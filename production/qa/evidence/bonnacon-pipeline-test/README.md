@@ -7,7 +7,9 @@ Test di Higgsfield (concept) → Blender 5.3.1 (modello) → Material Maker 1.8 
 | File | Contenuto |
 |---|---|
 | `bonnacon_34.png`, `bonnacon_laterale.png`, `bonnacon_frontale.png` | Render EEVEE 1600×1200, sfondo grigio neutro, rig a tre luci area |
-| `blender_viewport_wireframe_workbench.png` | Vista solida con wireframe (Workbench). Sostituisce lo screenshot del viewport: lo schermo del PC era bloccato |
+| `blender_viewport_screenshot.png` | Screenshot vero del viewport di Blender (Material Preview + wireframe), scattato tramite il bridge MCP |
+| `blender_viewport_wireframe_workbench.png` | Vista solida con wireframe renderizzata in Workbench (prima soluzione, quando il MCP non partiva) |
+| `materialmaker_grafo_pelo.png` | Finestra di Material Maker con il grafo `bonnacon_pelo.ptex` aperto e l'anteprima 3D del pelo (catturata con PrintWindow: il grafo è inquadrato solo in parte) |
 | `../../../../assets/art/concept/creatures/bonnacon/*.png` | 4 concept Higgsfield (seedream_5_5) |
 | `../../../../assets/art/creatures/bonnacon/bonnacon.blend` | Modello con materiali (0,6 MB) |
 | `../../../../assets/art/creatures/bonnacon/scripts/*.py` | Script riproducibili: `00_make_ptex.py`, `01_model.py`, `02_materials.py`, `03_render.py`, `04_viewport_wire.py`, `90_preview.py` |
@@ -24,12 +26,14 @@ Test di Higgsfield (concept) → Blender 5.3.1 (modello) → Material Maker 1.8 
 ## Esito
 
 - **Concept Higgsfield**: ok. Il 2 (pittorico) è il riferimento, l'1 (low-poly) ha guidato le forme semplificate della criniera a ciocche.
-- **Blender MCP**: non usato. Il Blender aperto sul PC non ascoltava sulla porta 9876 (autostart dell'add-on non attivo), e il server MCP
-  `blender` è configurato solo nel `.mcp.json` del repo, quindi la sessione lanciata da un'altra cartella non lo vedeva. Ho modellato con script
-  `blender --background`, come la skill blender-image-to-3d raccomanda comunque per la riproducibilità.
+- **Blender MCP**: funziona, ma la prima volta non partiva. L'add-on aveva l'autostart attivo, però si avvia solo se Blender ha l'accesso
+  online (Preferenze → Sistema → Accesso online, oppure `blender --online-mode`); senza, resta spento in silenzio. Rilanciato Blender con
+  `--online-mode`, il bridge risponde sulla porta 9876 e ci ho mandato codice Python (protocollo JSON + `\0`, tipo `execute`) per impostare il
+  viewport e fare lo screenshot. Il server MCP `blender` è configurato solo nel `.mcp.json` del repo: va avviato Claude da `C:\Dev\GameStudio`
+  per averlo come tool. Il modello resta costruito dagli script `blender --background`, come la skill blender-image-to-3d raccomanda.
 - **Material Maker**: i grafi `.ptex` si aprono nella GUI, ma l'export da riga di comando (`--export-material --target Blender`) va in crash
-  (access violation 0xC0000005) anche con un esempio di Material Maker, con Vulkan, D3D12 e OpenGL. L'export dalla GUI non era possibile
-  con lo schermo bloccato. Le mappe usate sono quindi generate in Blender con lo stesso schema dei grafi (perlin stirato + fbm, stessi gradienti),
+  (access violation 0xC0000005) anche con un esempio di Material Maker, con Vulkan, D3D12 e OpenGL. L'export dalla GUI richiede clic
+  nella finestra, impossibili con lo schermo bloccato (la GUI però apre il grafo e ne mostra l'anteprima 3D, vedi screenshot). Le mappe usate sono quindi generate in Blender con lo stesso schema dei grafi (perlin stirato + fbm, stessi gradienti),
   da rumore 4D su toro, quindi ripetibili senza cuciture. Per sostituirle basta esportare i `.ptex` da Material Maker (File → Export → Blender) in
   `materials/maps/` e rilanciare `02_materials.py`: lo script usa per prime le mappe con prefisso `bonnacon_pelo` e `bonnacon_corno`.
 - **Posteriore annerito**: maschera vertex color `Maschera` (R = carbonizzato, G = muso), con braci emissive da rumore.
