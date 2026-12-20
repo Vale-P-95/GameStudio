@@ -32,59 +32,70 @@ def mesh_obj(name, bm, coll=ENV):
     for p in me.polygons: p.use_smooth = True
     return ob
 
-def ground_h(x, y):
-    r = math.hypot(x, y)
-    fade = min(1.0, max(0.0, (r - 5.0) / 10.0))
-    return fade * (1.4 * noise.noise(Vector((x / 14, y / 14, 0.3))) + 0.6) + 0.05 * noise.noise(Vector((x / 2, y / 2, 1.7)))
+# ------------------------------------------------------------------ camera (3/4 dal davanti-destra) e direzioni di vista
+AZ, EL, DIST = math.radians(50), math.radians(4), 6.4
+TARGET = Vector((0.0, -0.2, 1.05))
+VIEW = Vector((-math.sin(AZ), math.cos(AZ), 0.0))     # dalla camera verso la creatura, sul piano
+SIDE = Vector((math.cos(AZ), math.sin(AZ), 0.0))      # destra dello schermo
+cd = bpy.data.cameras.new("CamStile"); cd.lens = 40
+CAM = bpy.data.objects.new("CamStile", cd); scn.collection.objects.link(CAM); scn.camera = CAM
+CAM.location = TARGET + Vector((DIST * math.sin(AZ) * math.cos(EL), -DIST * math.cos(AZ) * math.cos(EL), DIST * math.sin(EL)))
+CAM.rotation_euler = (TARGET - CAM.location).to_track_quat('-Z', 'Y').to_euler()
+CAM.rotation_euler.x += math.radians(3)              # orizzonte un po' piu' basso: piu' cielo sopra i monti
 
-# prato con colline dolci (piatto sotto la creatura)
+DETAIL = bpy.data.collections.new("Dettagli"); ENV.children.link(DETAIL)   # erba e fiori: niente contorni Freestyle
+
+def ground_h(x, y):
+    p = Vector((x, y, 0.0)) - TARGET
+    fwd = p.dot(VIEW)                                 # distanza davanti alla camera, oltre la creatura
+    fade = min(1.0, max(0.0, (math.hypot(x, y) - 4.0) / 12.0))
+    hills = 2.2 * noise.noise(Vector((x / 18, y / 18, 0.3))) + 1.2 + max(0.0, fwd - 10.0) * 0.06
+    return fade * hills + 0.04 * noise.noise(Vector((x / 2, y / 2, 1.7)))
+
+# prato con colline (piatto sotto la creatura, sale verso l'orizzonte)
 bm = bmesh.new()
-bmesh.ops.create_grid(bm, x_segments=110, y_segments=110, size=45)
+bmesh.ops.create_grid(bm, x_segments=160, y_segments=160, size=70)
 for v in bm.verts:
     v.co.z = ground_h(v.co.x, v.co.y)
 GROUND = mesh_obj("Prato", bm)
 
-# monti lontani
+# monti lontani, disposti lungo la direzione di vista
 MOUNTAINS = []
-for i, (x, y, sx, sz) in enumerate([(-30, 70, 26, 16), (5, 85, 30, 22), (40, 72, 24, 14), (-60, 90, 30, 18), (70, 95, 28, 20)]):
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+for i, (fwd, off, sx, sz) in enumerate([(130, -75, 45, 34), (150, -20, 55, 48), (125, 35, 38, 30), (160, 85, 52, 42), (140, 140, 45, 36)]):
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1.0)
     for v in bm.verts:
-        v.co.x *= sx; v.co.y *= sx * 0.6; v.co.z *= sz
-        v.co += Vector((0, 0, 0)) + 0.08 * sz * noise.noise(v.co * 0.15) * Vector((0, 0, 1))
-    bmesh.ops.translate(bm, vec=(x, y, -2), verts=bm.verts)
+        k = 1.0 - 0.55 * max(0.0, v.co.z)                         # piu' stretti in alto: profilo da monte
+        v.co.x *= sx * k; v.co.y *= sx * 0.7 * k; v.co.z *= sz
+        v.co.z += 0.10 * sz * noise.noise(v.co * 0.08)
+    c = TARGET + VIEW * fwd + SIDE * off
+    bmesh.ops.translate(bm, vec=(c.x, c.y, -4), verts=bm.verts)
     MOUNTAINS.append(mesh_obj("Monte", bm))
 
-# ciuffi d'erba (3 fili per ciuffo) e fiori, soprattutto verso la camera
+# fili d'erba sottili (piu' alti verso la camera) e fiori
 bm = bmesh.new()
-for k in range(2600):
-    r = 1.0 + 15 * math.sqrt(random.random()); a = random.uniform(-math.pi, math.pi)
-    x, y = r * math.cos(a), r * math.sin(a) - 1.0
-    if abs(x) < 0.75 and -1.7 < y < 1.6:
+for k in range(14000):
+    r = 0.9 + 14 * math.sqrt(random.random()); a = random.uniform(-math.pi, math.pi)
+    x, y = r * math.cos(a), r * math.sin(a) - 0.5
+    if abs(x) < 0.7 and -1.6 < y < 1.5:
         continue
-    z = ground_h(x, y); h = random.uniform(0.15, 0.45)
-    for b in range(3):
-        ang = random.uniform(0, math.pi * 2); lean = random.uniform(-0.12, 0.12)
-        dx, dy = math.cos(ang) * 0.035, math.sin(ang) * 0.035
-        v1 = bm.verts.new((x - dx, y - dy, z)); v2 = bm.verts.new((x + dx, y + dy, z))
-        v3 = bm.verts.new((x + lean, y + lean * 0.5, z + h * random.uniform(0.7, 1.1)))
-        bm.faces.new((v1, v2, v3))
-GRASS = mesh_obj("Erba", bm)
+    near = max(0.0, 1.0 - (Vector((x, y, 0)) - CAM.location).length / 8.0)
+    z = ground_h(x, y); h = random.uniform(0.08, 0.22) * (1.0 + 0.8 * near)
+    ang = random.uniform(0, math.pi * 2); lean = random.uniform(-0.06, 0.06)
+    dx, dy = math.cos(ang) * 0.012, math.sin(ang) * 0.012
+    v1 = bm.verts.new((x - dx, y - dy, z - 0.01)); v2 = bm.verts.new((x + dx, y + dy, z - 0.01))
+    v3 = bm.verts.new((x + lean, y + lean * 0.5, z + h))
+    bm.faces.new((v1, v2, v3))
+GRASS = mesh_obj("Erba", bm, DETAIL)
 bm = bmesh.new()
-for k in range(140):
-    r = 1.5 + 12 * math.sqrt(random.random()); a = random.uniform(-math.pi, math.pi)
-    x, y = r * math.cos(a), r * math.sin(a) - 3.0
+for k in range(220):
+    r = 1.2 + 11 * math.sqrt(random.random()); a = random.uniform(-math.pi, math.pi)
+    x, y = r * math.cos(a), r * math.sin(a) - 1.5
     if abs(x) < 0.8 and -2.0 < y < 1.6:
         continue
-    tmp = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=random.uniform(0.03, 0.05))
-    bmesh.ops.translate(bm, vec=(x, y, ground_h(x, y) + 0.25), verts=tmp["verts"])
-FLOWERS = mesh_obj("Fiori", bm)
+    tmp = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=random.uniform(0.025, 0.04))
+    bmesh.ops.translate(bm, vec=(x, y, ground_h(x, y) + random.uniform(0.12, 0.2)), verts=tmp["verts"])
+FLOWERS = mesh_obj("Fiori", bm, DETAIL)
 
-# ------------------------------------------------------------------ camera e luce comuni
-cd = bpy.data.cameras.new("CamStile"); cd.lens = 40
-CAM = bpy.data.objects.new("CamStile", cd); scn.collection.objects.link(CAM); scn.camera = CAM
-target = Vector((0.0, -0.3, 1.05)); az, el, d = math.radians(50), math.radians(7), 8.0
-CAM.location = target + Vector((d * math.sin(az) * math.cos(el), -d * math.cos(az) * math.cos(el), d * math.sin(el)))
-CAM.rotation_euler = (target - CAM.location).to_track_quat('-Z', 'Y').to_euler()
 sun_d = bpy.data.lights.new("Sole", 'SUN'); sun_d.angle = math.radians(6)
 SUN = bpy.data.objects.new("Sole", sun_d); scn.collection.objects.link(SUN)
 SUN.rotation_euler = (math.radians(52), 0, math.radians(150))   # luce calda alta, da davanti-sinistra
@@ -176,9 +187,12 @@ def masks(nb, alb):
     sep = nb.n("ShaderNodeSeparateColor"); nb.link(alb, sep.inputs[0])
     r, g, b = sep.outputs[0], sep.outputs[1], sep.outputs[2]
     lum = nb.math('ADD', nb.math('MULTIPLY', r, 0.3), nb.math('ADD', nb.math('MULTIPLY', g, 0.59), nb.math('MULTIPLY', b, 0.11)))
-    mane = nb.ramp(lum, [(0.30, (0, 0, 0)), (0.42, (1, 1, 1))])
+    gr = nb.math('DIVIDE', g, nb.math('ADD', r, 0.0001))           # criniera: piu' gialla (G/R alto) e non scura
+    mane = nb.mix(1.0, nb.ramp(gr, [(0.55, (0, 0, 0)), (0.62, (1, 1, 1))]), nb.ramp(lum, [(0.12, (0, 0, 0)), (0.2, (1, 1, 1))]), 'MULTIPLY')
     char = nb.ramp(lum, [(0.035, (1, 1, 1)), (0.07, (0, 0, 0))])
-    ember = nb.math('MULTIPLY', nb.math('SUBTRACT', r, nb.math('MULTIPLY', g, 2.2), clamp=True), 4.0, clamp=True)
+    # braci: rosso acceso quasi senza verde (G/R < 0.1) e luminoso; il corpo arancio ha G/R 0.2-0.5
+    ember = nb.math('MULTIPLY', nb.math('MULTIPLY', nb.math('SUBTRACT', r, 0.25), 4.0, clamp=True),
+                    nb.math('MULTIPLY', nb.math('SUBTRACT', 0.14, gr), 20.0, clamp=True), clamp=True)
     bw = lambda c: (lambda n_: (nb.link(c, n_.inputs[0]), n_.outputs[0])[1])(nb.n("ShaderNodeRGBToBW"))
     return bw(mane), bw(char), ember, lum
 
@@ -209,7 +223,19 @@ def world_gradient(stops, strength=1.0):
     while len(el) < len(stops): el.new(0.5)
     for e, (p, c) in zip(el, stops): e.position = p; e.color = (*c, 1)
     nt.links.new(tc.outputs["Generated"], sep.inputs[0]); nt.links.new(sep.outputs[2], r.inputs[0])
-    nt.links.new(r.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = strength
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 6
+    nt.links.new(tc.outputs["Generated"], nz.inputs["Vector"])
+    cl = nt.nodes.new("ShaderNodeValToRGB"); cl.color_ramp.elements[0].position = 0.45; cl.color_ramp.elements[1].position = 0.62
+    nt.links.new(nz.outputs["Fac"], cl.inputs[0])
+    hm = nt.nodes.new("ShaderNodeMapRange"); hm.inputs[1].default_value = 0.03; hm.inputs[2].default_value = 0.2
+    nt.links.new(sep.outputs[2], hm.inputs[0])
+    hz = nt.nodes.new("ShaderNodeMath"); hz.operation = 'MULTIPLY'; hz.use_clamp = True   # nuvole solo sopra l'orizzonte
+    nt.links.new(cl.outputs[0], hz.inputs[0]); nt.links.new(hm.outputs[0], hz.inputs[1])
+    m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = 'MULTIPLY'; m2.inputs[1].default_value = 0.75
+    nt.links.new(hz.outputs[0], m2.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (1.0, 0.99, 0.96, 1)
+    nt.links.new(m2.outputs[0], mx.inputs[0]); nt.links.new(r.outputs[0], mx.inputs[6])
+    nt.links.new(mx.outputs[2], bg.inputs[0]); bg.inputs[1].default_value = strength
     nt.links.new(bg.outputs[0], out.inputs[0])
 
 def freestyle(color, thickness, crease=135, alpha=1.0):
@@ -220,6 +246,8 @@ def freestyle(color, thickness, crease=135, alpha=1.0):
     ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("Linee")
     ls.select_by_visibility = True; ls.select_by_edge_types = True
     ls.select_silhouette = True; ls.select_border = True; ls.select_crease = True
+    ls.select_by_collection = True; ls.collection = DETAIL; ls.collection_negation = 'EXCLUSIVE'
+    if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new("Linea")
     st = ls.linestyle; st.color = color; st.thickness = thickness; st.alpha = alpha
     st.caps = 'ROUND'
     return ls
@@ -256,7 +284,7 @@ def style_04():
     for name in objects_for_style():
         mat = bpy.data.materials.new(f"S04_{name}"); nb = NB(mat)
         t = tint(nb, name)
-        pastel = toward(nb, t, 0.30, (1.0, 0.97, 0.93))                       # pigmento diluito
+        pastel = toward(nb, t, 0.14, (1.0, 0.97, 0.93))                       # pigmento diluito
         shade = nb.mix(1.0, scale(nb, t, 0.62), (0.92, 0.82, 1.0), 'MULTIPLY')  # ombra piu' fredda e violacea
         Lq = nb.ramp(nb.light(), [(0.22, (0, 0, 0)), (0.52, (1, 1, 1))])        # due toni morbidi
         col = nb.mix(Lq, shade, pastel)
@@ -275,7 +303,7 @@ def style_04():
     freestyle((0.35, 0.25, 0.2), 1.4, crease=120, alpha=0.5)
     def build(ng, img):
         kw = ng.nodes.new("CompositorNodeKuwahara")
-        for k, v in (("Size", 6), ("Uniformity", 4), ("Sharpness", 0.3), ("Eccentricity", 1.0)):
+        for k, v in (("Size", 4), ("Uniformity", 4), ("Sharpness", 0.5), ("Eccentricity", 1.0)):
             if k in kw.inputs: kw.inputs[k].default_value = v
         ng.links.new(img, kw.inputs[0])
         return kw.outputs[0]
@@ -312,6 +340,8 @@ def style_05():
         if name.startswith("Monte"):
             col = toward(nb, col, 0.5, PARCH)
             ink = hatch_ink(nb, L, [(-30, 9, 0.45)], 0.4)
+        elif name == "Prato":
+            ink = hatch_ink(nb, L, [(45, 7, 0.4)], 0.45)               # prato: una sola serie, solo nelle ombre
         else:
             ink = hatch_ink(nb, L, [(45, 6, 0.75), (-45, 6, 0.45), (0, 5, 0.2)], 0.6)
         col = nb.mix(ink, col, INK)
@@ -333,12 +363,14 @@ def style_08():
     for name in objects_for_style():
         mat = bpy.data.materials.new(f"S08_{name}"); nb = NB(mat)
         t = tint(nb, name)
-        sep_wash = nb.mix(0.55, PARCH, scale(nb, t, 1.1), 'MULTIPLY')       # seppia diluita sul tono del soggetto
+        sep_wash = toward(nb, t, 0.45, PARCH)                                 # colore del soggetto velato di pergamena
         L = nb.light()
+        if name == CREATURE:
+            L = nb.math('MULTIPLY', L, 0.55)                                # sulla creatura la luce satura: la riporto nei toni medi
         brush = nb.noise(nb.obj_coords(), 4.0, 5, 0.65)                     # pennellate: luce disturbata
         Lb = nb.math('ADD', L, nb.math('MULTIPLY', nb.math('SUBTRACT', brush, 0.5), 0.35))
         ramp = nb.ramp(Lb, [(0.18, (0, 0, 0)), (0.32, (0.33, 0.33, 0.33)), (0.55, (0.66, 0.66, 0.66)), (0.9, (1, 1, 1))], 'CONSTANT')
-        col = nb.mix(ramp, SEPIA, sep_wash)
+        col = nb.mix(ramp, nb.mix(0.5, scale(nb, t, 0.35), SEPIA), sep_wash)
         col = nb.mix(nb.math('GREATER_THAN', Lb, 0.9), col, PARCH)
         if name == CREATURE:
             mane, char, ember, _ = masks(nb, t)
@@ -397,7 +429,7 @@ def style_09():
         nb.link(bump.outputs[0], bs.inputs["Normal"])
         assign(name, mat)
     CAM.data.dof.use_dof = True                                                # tilt-shift: fuoco cortissimo sulla creatura
-    CAM.data.dof.focus_distance = (CAM.location - Vector((0, -0.5, 1.0))).length
+    CAM.data.dof.focus_distance = (CAM.location - TARGET).length
     CAM.data.dof.aperture_fstop = 0.35
     scn.render.use_freestyle = False
     compositor(lambda ng, img: img)
