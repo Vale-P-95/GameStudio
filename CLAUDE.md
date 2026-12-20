@@ -89,6 +89,12 @@ elsewhere in the repo, so they are restated here rather than lost:
 - Il repository ha già cartelle proprie: `assets/`, `audio/`, `design/`, `docs/`, `marketing/`, `steam/`, `tools/`, `builds/`, `src/`.
   Usale insieme alla struttura descritta in `.claude/docs/directory-structure.md`; non spostare né rinominare file esistenti senza chiedere.
 - La pubblicazione su Steam è rimandata: le skill di release e lancio non servono finché l'utente non lo chiede.
+- **Regola per i prompt Higgsfield (Valerio, 20/12/2026), valida per tutte le sessioni.** Ogni prompt per generare immagini,
+  video o render/modelli 3D deve essere super dettagliato in ogni aspetto (stile, soggetto, anatomia, materiali, posa, ambiente,
+  luce, inquadratura, vincoli) e deve attenersi alle informazioni delle altre sessioni di sviluppo: scheda del bestiario
+  (`design/bestiary/`), narrativa (`design/narrative/`), art direction (`design/art/art-direction.md`) e meccaniche
+  (`design/mechanics/`). Prima di scrivere il prompt si leggono quei documenti; ogni generazione va registrata in
+  `assets/ai-generated/AI_ASSET_LOG.md`. Modello di prompt: `design/art/art-direction.md`, sezione 5.
 - Guida originale del framework: `docs/ccgs/README.md`. Per iniziare: `/start`.
 - **Prompt Higgsfield (regola di Valerio, vale per ogni sessione).** Ogni prompt per Higgsfield, che sia immagine, video, render o modello 3D,
   deve essere estremamente dettagliato in ogni aspetto: soggetto, taglia e proporzioni, anatomia, materiali e superfici, tratti distintivi,
