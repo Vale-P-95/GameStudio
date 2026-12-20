@@ -1,5 +1,9 @@
 # Stack tool consigliato
 
+> **Cosa è già installato e in uso** è in [SETUP_PC.md](SETUP_PC.md). Questo file resta la panoramica di tutte le opzioni; le skill e i plugin di Claude Code sono in [third-party/claude-plugins.md](third-party/claude-plugins.md).
+>
+> In uso: Godot 4.7.2, VS Code, Git + LFS, Blender 5.3.1 (con MCP), Krita 5.3.5, Material Maker 1.8, Claude Code, Higgsfield (piano Plus, collegato a Claude come connettore). Rimandati: ArmorPaint, motore AI di Krita.
+
 Legenda costo: **Gratis** · **Freemium** (piano gratuito + piani a pagamento) · **Pagamento**. I prezzi non sono riportati di proposito: cambiano spesso, controllali sul sito ufficiale al momento dell'acquisto.
 
 ## Costi: si parte gratis
@@ -23,7 +27,7 @@ Unica spesa certa, ma più avanti: la tassa Steam Direct (100 USD per gioco) qua
 ## Engine
 | Tool | A cosa serve | Costo | Note licenza |
 |---|---|---|---|
-| Godot 4 | Engine consigliato per il primo titolo | Gratis (MIT) | Includi la nota di licenza nei crediti. Vedi [ADR 0001](decisions/0001-engine.md) |
+| Godot 4 (**scelto, 4.7.2**) | Engine del progetto | Gratis (MIT) | Includi la nota di licenza nei crediti. Vedi [ADR 0001](decisions/0001-engine.md) |
 | Unity 6 | Alternativa (C#, Asset Store) | Freemium (Personal sotto soglia di ricavi) | Vedi ADR 0001 |
 | Unreal Engine 5 | Alternativa per 3D fotorealistico | Gratis fino a soglia, poi royalty | Vedi ADR 0001 |
 

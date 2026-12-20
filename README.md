@@ -2,43 +2,56 @@
 
 Studio indie di una persona, con un obiettivo concreto: **pubblicare su Steam almeno un videogioco originale**, usando tutti gli strumenti utili (engine, AI per codice, arte e audio, automazioni).
 
-## Stato
+## Stato (20/12/2026)
 
 | Voce | Stato |
 |---|---|
-| Fase attuale | 0: setup dello studio e degli strumenti |
-| Engine | **Decisione aperta**: raccomandato Godot 4 ([ADR 0001](docs/decisions/0001-engine.md)) |
-| Concept di gioco | Da definire: 3 pitch a confronto ([template](docs/PITCH_TEMPLATE.md)) |
+| Gioco | **Fantasy action RPG open world in 3D stilizzato**, con creature da mitologie e folklore di tutto il mondo ([ADR 0002](docs/decisions/0002-direzione-gioco.md)) |
+| Engine | **Godot 4.7.2**, GDScript ([ADR 0001](docs/decisions/0001-engine.md)) |
+| Fase | Setup quasi completato; concept in definizione (bestiario in preparazione) |
+| Steam | **In pausa**: prima si crea il gioco |
 
 ## Piano in breve
 
-1. **Setup** di repo, tool gratuiti e Git LFS
-2. **Concept**: 3 pitch e prototipi da una settimana, poi la scelta di uno
-3. **Prototipo e vertical slice**
+1. **Setup** di repo, tool e PC: quasi fatto ([SETUP_PC.md](docs/SETUP_PC.md))
+2. **Concept**: bestiario, pitch definitivo, primi prototipi del combattimento
+3. **Prototipo e vertical slice**: una piccola regione con poche creature e un boss
 4. **Pre-produzione**: GDD completo, art bible, pipeline asset AI
 5. **Produzione → Alpha → Beta**: gioco completo e rifinito
 6. **Pubblicazione su Steam** (pagina, demo, lancio): **in pausa**, si riprende a gioco quasi finito
 
-Priorità attuale: **creare il gioco**. Dettagli e durate sono in [docs/ROADMAP.md](docs/ROADMAP.md).
+Dettagli e durate sono in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Cosa c'è già
+
+- **Progetto Godot** alla radice (`project.godot`) con gli addon GdUnit4, Dialogue Manager, Phantom Camera, LimboAI e Terrain3D
+- **Claude Code**: framework Claude Code Game Studios (49 agenti), circa 140 skill di game dev, plugin context7, playwright e security-guidance, MCP per Serena e Blender
+- **Qualità**: lint e formattazione GDScript, test GdUnit4, CI su GitHub Actions
+- **PC**: Git + LFS, VS Code, Godot, Blender con MCP, Krita, Material Maker; Higgsfield (piano Plus) collegato come connettore
 
 ## Struttura del repo
 
 | Cartella | Contenuto |
 |---|---|
 | `design/` | Concept, meccaniche, livelli, narrativa, UI/UX |
-| `src/` | Progetto dell'engine (struttura interna in base all'engine scelto) |
+| `src/` | Codice e scene del gioco (Godot) |
+| `addons/` | Addon Godot di terze parti |
+| `.claude/` | Agenti, skill, hook e regole di Claude Code |
+| `production/` | Stato delle sessioni e materiale di produzione del framework |
 | `assets/` | Arte 2D/3D, UI, font, VFX, asset generati da AI con registro |
 | `audio/` | Musica, effetti, voci, ambienti |
 | `tools/` | Script, pipeline, prompt e workflow AI |
 | `marketing/` | Trailer, screenshot, press kit, social, devlog |
 | `steam/` | Store page, achievement, config SteamPipe, documenti legali |
 | `builds/` | Build locali (ignorate da git) |
-| `docs/` | Roadmap, GDD, pitch, decisioni (ADR), tool |
+| `docs/` | Roadmap, GDD, pitch, decisioni (ADR), tool, documentazione di terze parti |
 
 ## Documenti chiave
 
 - [Roadmap](docs/ROADMAP.md)
-- [Scelta dell'engine (ADR 0001)](docs/decisions/0001-engine.md)
+- [Scelta dell'engine (ADR 0001)](docs/decisions/0001-engine.md) · [Direzione del gioco (ADR 0002)](docs/decisions/0002-direzione-gioco.md)
+- [Ambiente di sviluppo sul PC](docs/SETUP_PC.md)
+- Skill e plugin: [Claude Code](docs/third-party/claude-plugins.md) · [Addon Godot](docs/third-party/godot-addons.md) · [Lint, test e CI](docs/third-party/dev-tools.md)
 - [Template GDD](docs/GDD_TEMPLATE.md) · [Template pitch](docs/PITCH_TEMPLATE.md)
 - [Stack di tool e AI](docs/TOOLS.md)
 - [Come si lavora nel repo](CONTRIBUTING.md)

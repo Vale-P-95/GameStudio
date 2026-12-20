@@ -1,6 +1,6 @@
 # ADR 0001 — Scelta dell'engine
 
-- **Stato:** Proposta — decisione aperta
+- **Stato:** Accettata (20/12/2026)
 - **Data proposta:** 2026-12-20
 - **Decisore:** Valerio
 - **Da chiudere entro:** fine fase 2 (vertical slice), vedi [ROADMAP](../ROADMAP.md)
@@ -43,12 +43,14 @@ Eccezioni:
 Test prima di decidere: durante la fase 1 fare almeno un prototipo da 1 settimana in Godot e verificare (a) velocità di iterazione con Claude Code, (b) build Windows funzionante, (c) GodotSteam inizializzato con l'App ID di test 480 (Spacewar).
 
 ## Decisione
-> *Da compilare a fine fase 2.*
->
-> - Engine scelto:
-> - Versione:
-> - Motivazione (2–3 righe):
-> - Data:
+- **Engine scelto:** Godot 4 (GDScript)
+- **Versione:** 4.7.2, renderer Forward+ (`project.godot` alla radice del repo)
+- **Motivazione:** gratuito e senza royalty, file di progetto testuali adatti al lavoro con Claude Code, 3D stilizzato sufficiente per il gioco scelto ([ADR 0002](0002-direzione-gioco.md)), addon gratuiti per terreno open world (Terrain3D) e IA delle creature (LimboAI).
+- **Data:** 20/12/2026
 
 ## Conseguenze
-> *Da compilare dopo la decisione (impatti su pipeline asset, linguaggio, plugin, hardware, formazione).*
+- Il codice è in GDScript; lint e formattazione con gdtoolkit, test con GdUnit4, CI in GitHub Actions (`docs/third-party/dev-tools.md`).
+- Addon installati in `addons/`: GdUnit4, Dialogue Manager, Phantom Camera, Aseprite Wizard (spento), LimboAI, Terrain3D (`docs/third-party/godot-addons.md`).
+- **Vincolo di versione:** LimboAI 1.8.1 non funziona con Godot 4.8. Restare su 4.7.x finché non esce LimboAI 1.9.
+- Pipeline 3D: Blender → glTF → Godot. Texture con Material Maker; Blender collegato a Claude Code con l'MCP ufficiale.
+- Integrazione Steam (GodotSteam) rimandata, come tutta la fase di pubblicazione.
