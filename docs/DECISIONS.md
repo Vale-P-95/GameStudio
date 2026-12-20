@@ -1,0 +1,100 @@
+# Registro delle decisioni
+
+Una sola pagina dove ogni sessione trova **cosa ha già deciso Valerio**, cosa è solo proposto e quali conflitti sono aperti. Le regole per usarlo e per cambiarlo sono in [COORDINATION.md](COORDINATION.md).
+
+- **Chi lo legge:** ogni sessione, a inizio compito (passo 2 della checklist).
+- **Chi lo scrive:** chi riceve o applica una decisione di Valerio, nella stessa pull request che la applica. Una decisione non si scrive mai "per conto" di Valerio: serve un suo messaggio, un'opzione scelta da lui o un documento che la riporta con la sua data.
+- **Cosa non contiene:** le scelte tecniche con alternative e conseguenze, che stanno negli ADR in [decisions/](decisions/) (qui c'è solo il rimando); i contenuti del gioco, che stanno in `design/`.
+- **Stato:** *Approvata* (Valerio ha deciso), *Provvisoria* (Valerio ha deciso ma con una riserva scritta), *Sostituita* (vedi la riga che la sostituisce). Una decisione non si cancella e non si riscrive: se Valerio cambia idea si aggiunge una riga nuova e la vecchia diventa *Sostituita*.
+
+Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riporta una decisione senza dire chi l'ha presa, la riga lo dice.
+
+## Decisioni prese
+
+### Progetto e processo
+
+| ID | Data | Decisione | Fonte | Stato |
+| --- | --- | --- | --- | --- |
+| D-001 | 20/12/2026 | Engine: Godot 4.7.2, GDScript, Forward+. Restare sulla 4.7.x (LimboAI non funziona con la 4.8) | [ADR 0001](decisions/0001-engine.md), [SETUP_PC](SETUP_PC.md) | Approvata |
+| D-002 | 20/12/2026 | Primo gioco: fantasy action RPG open world in 3D stilizzato, con creature dalle mitologie di tutti i popoli. Riferimenti di genere (Monster Hunter, Fable) solo come riferimenti: niente nomi, mostri o interfacce riconoscibili | [ADR 0002](decisions/0002-direzione-gioco.md) | Approvata |
+| D-003 | 20/12/2026 | La pubblicazione su Steam è rimandata: prima si crea il gioco. Le skill di release, lancio e live ops non si usano finché Valerio non lo chiede | ADR 0002, [ROADMAP](ROADMAP.md), `CLAUDE.md` | Approvata |
+| D-004 | 20/12/2026 | Il gioco sarà in inglese. Nomi di persone e luoghi in inglese o inventati. Valerio parla con le sessioni in italiano e i documenti di design sono in italiano | [trama.md](../design/narrative/trama.md) (decisioni di Valerio), `CLAUDE.md` | Approvata |
+| D-005 | 20/12/2026 | Claude fa il merge delle pull request da solo, senza chiedere | Istruzioni del progetto | Approvata |
+| D-006 | 20/12/2026 | Regola Higgsfield: ogni prompt è dettagliatissimo e costruito sui documenti delle altre sessioni; ogni asset va nel registro con il prompt completo; i crediti si stimano prima di generare | `CLAUDE.md`, istruzioni del progetto | Approvata |
+| D-007 | 20/12/2026 | Regola skill: prima di ogni compito si consulta `docs/SKILLS.md`, si caricano ed eseguono davvero le skill della disciplina, e il riepilogo le elenca | `CLAUDE.md`, [SKILLS.md](SKILLS.md) | Approvata |
+| D-008 | 20/12/2026 | Regola coerenza: `design/` e `docs/` sono la fonte di verità condivisa; si leggono prima di lavorare, si aggiornano con PR, i conflitti con altre sessioni si segnalano invece di cambiarli | Istruzioni del progetto | Approvata |
+| D-009 | 20/12/2026 | Vincolo di prestazioni: PC di Valerio con GTX 1660 Super 6 GB, 1080p a 60 fps | [art-direction.md](../design/art/art-direction.md) (vincoli di partenza) | Approvata |
+
+### Narrativa e mondo
+
+| ID | Data | Decisione | Fonte | Stato |
+| --- | --- | --- | --- | --- |
+| D-010 | 20/12/2026 | Le creature tengono i nomi dei miti. Si rinominano solo quelli che indicano un luogo o un popolo reale (per esempio il Cinghiale calidonio) | trama.md, "Decisioni di Valerio" 1 | Approvata |
+| D-011 | 20/12/2026 | Protagonista: aspetto personalizzabile, storia fissa | trama.md 2 | Approvata |
+| D-012 | 20/12/2026 | Finale unico: "il libro aperto". Le varianti ("Il libro chiuso", "La pagina strappata") sono messe da parte. In esso il protagonista resta come nuova Voce del libro | trama.md 3, [story-bible.md](../design/narrative/story-bible.md) | Approvata |
+| D-013 | 20/12/2026 | Destino delle creature: nell'ultimo atto i Custodi maggiori possono essere restituiti alla loro terra e la pagina resta come ritratto; le creature benevole e neutre tornano nel libro con prove e patti, senza combattere | trama.md 4 | Approvata |
+| D-014 | 20/12/2026 | Tono: fiabesco e malinconico, momenti cupi nell'atto III, un po' di ironia nelle creature minori. Mai grimdark, mai parodia | trama.md 5, art-direction.md | Approvata |
+| D-015 | 20/12/2026 | Il gioco completo tiene sette terre; quanto spingersi si decide in corso d'opera | trama.md | Approvata |
+| D-016 | 20/12/2026 | Il vertical slice usa hodag, kappa e Tarantasio, a Stillmere | trama.md | Approvata |
+| D-017 | 20/12/2026 | Nomi consigliati di `nomi.md` approvati (titolo *The Last Word of the Bestiary*, Wren, Stillmere e gli altri), con la possibilità di cambiarli più avanti | [nomi.md](../design/narrative/nomi.md) | Provvisoria |
+| D-018 | 20/12/2026 | I sei spunti di originalità della revisione critica sono accettati e fanno parte della trama | trama.md (fine della revisione) | Approvata |
+| D-019 | 20/12/2026 | Tarantasio: due versioni attestate (cavaliere o sant'uomo dei barcaioli); il lago si ritira dopo l'impresa; la variante "il lago prosciugato" è tolta; le creature non muoiono mai | [world-lore.md](world-lore.md), PR #39 | Approvata |
+
+### Meccaniche
+
+| ID | Data | Decisione | Fonte | Stato |
+| --- | --- | --- | --- | --- |
+| D-020 | 20/12/2026 | Niente parti staccate dai corpi delle creature: si fabbrica con materiali del mondo, tracce lasciate dalle creature e doni delle vie pacifiche | [meccaniche-di-gioco.md](../design/mechanics/meccaniche-di-gioco.md) §10 | Approvata |
+| D-021 | 20/12/2026 | Una sola moneta, piccola: la paga della Chancery per ogni pagina catalogata | meccaniche §10 | Approvata |
+| D-022 | 20/12/2026 | Niente livelli: si cresce con i Passage, le loro forme, l'equipaggiamento e i segmenti di vita dai Warden | meccaniche §10 | Approvata |
+| D-023 | 20/12/2026 | Armi: tante, scoperte lungo la storia, personalizzabili e costruibili da zero combinando pezzi (testa, corpo, legatura); sei famiglie da mischia e due a distanza. Nel slice solo la famiglia Pole, la fionda e il banco con tre pezzi | meccaniche §3 e §10, PR #40 | Approvata |
+| D-024 | 20/12/2026 | Terre piccole e dense (al massimo 2 × 2 km, Stillmere circa 1,5 × 1,5 km); quanto spingersi si verifica durante lo sviluppo | meccaniche §10 | Provvisoria |
+| D-025 | 20/12/2026 | Nomi dei primi tre Passage: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio) | meccaniche §10 | Approvata |
+
+### Arte
+
+| ID | Data | Decisione | Fonte | Stato |
+| --- | --- | --- | --- | --- |
+| D-026 | 20/12/2026 | Stile del mondo: "libro illustrato vivo" (3D dipinto morbido, inchiostro per magia e stati, incisione solo per Bestiario e interfaccia). Pagina tagliata: bianco carta con bordo strappato; redatta: barre nere; intera: colore pieno con filo d'oro. Rendering Forward+ senza SDFGI, SSR e volumetrica. Budget poligonali: creatura media 8-15k, Warden 50-80k, Wren 25-30k | art-direction.md D1-D4 | Provvisoria: lo stile finale resta aperto finché il test Blender sul Bonnacon non è chiuso |
+| D-027 | 20/12/2026 | Crediti Higgsfield: al massimo 12 crediti per 8 tavole chiave, dopo il verdetto del test Blender | art-direction.md D5 | Approvata |
+| D-028 | 20/12/2026 | Pipeline delle creature: si parte da un concept o modello Higgsfield e si rifinisce a mano in Blender. Prima impressione di Valerio sul Bonnacon: la versione "base Higgsfield + rifinitura" è nettamente migliore | art-direction.md §6 | Provvisoria: da confermare a test chiuso |
+
+## Proposte aperte (decide Valerio)
+
+Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte insieme, così nessuna si perde.
+
+| ID | Proposta | Da chi | Dove |
+| --- | --- | --- | --- |
+| P-01 | Annotare una creatura libera la rende più vera e può renderla più pericolosa: tensione centrale dell'atto II | Sessione meccaniche | meccaniche §10, punto 6 |
+| P-02 | Correggere `.github/CODEOWNERS`: assegna ogni modifica a `@Donchitos`, che è l'autore del framework di partenza, non un membro del progetto. Proposta: `* @Vale-P-95` | Sessione coordinamento | questo file |
+| P-03 | Tenere un solo modello di PR: `.github/PULL_REQUEST_TEMPLATE.md` (inglese, del framework) e `.github/pull_request_template.md` (italiano) coesistono. Proposta: tenere l'italiano | Sessione coordinamento | `.github/` |
+| P-04 | Sostituire l'avvertenza della ADR 0002 ("per crescere ed equipaggiarsi") con un rimando a D-020, senza riscrivere la ADR accettata: una riga di nota in fondo | Sessione coordinamento | ADR 0002, meccaniche §10 conflitto 1 |
+| P-05 | Cancellare i branch `claude/*` già uniti a `main` (ne restano una quindicina sul repository) | Sessione coordinamento | repository |
+| P-06 | Dopo ogni PR di una sessione che tocca il canone, aggiungere in `design/registry/entities.yaml` i fatti che compaiono in più documenti (nomi, numeri, luoghi) | Sessione coordinamento | COORDINATION.md §6 |
+
+## Conflitti noti
+
+Un conflitto si chiude con la decisione di Valerio o con il documento di livello più alto (vedi la gerarchia in COORDINATION.md §3). Si aggiunge una riga appena se ne trova uno, anche se non si sa come risolverlo.
+
+| ID | Conflitto | Chi decide | Stato |
+| --- | --- | --- | --- |
+| C-01 | Finale: la story bible diceva che Wren "va avanti come persona", la trama e `world-lore.md` che Wren diventa la nuova Voce | Trama (D-012) | Risolto: la story bible ora è allineata |
+| C-02 | Tarantasio: variante "lago prosciugato" non attestata nel bestiario | Bestiario + trama (D-019) | Risolto in PR #39 |
+| C-03 | Regola Higgsfield duplicata in `CLAUDE.md` | Coordinamento | Risolto in PR #34 |
+| C-04 | Sessioni che usavano le skill solo come lettura | Coordinamento (D-007) | Risolto con la regola in COORDINATION.md §7 |
+| C-05 | `piano-bestiario.md` indica come regione iniziale le "Valli del Gerundo" e come slice Cinghiale e Tatzelwurm; la trama (D-016) indica Stillmere con hodag, kappa e Tarantasio | Valerio | **Aperto**. Per D-016 vale la trama. La sessione bestiario deve aggiornare il piano o marcarlo "superato" per regione e slice |
+| C-06 | Branch: `CONTRIBUTING.md` chiede `feat/12-…`; le sessioni usano `claude/project-thread-…`, assegnato dal sistema | Coordinamento | Risolto in COORDINATION.md §5: il nome assegnato vale per le sessioni, `CONTRIBUTING.md` per il lavoro a mano |
+| C-07 | Messaggi di commit: `CONTRIBUTING.md` in italiano; lo standard del framework in inglese con ID di storia | Coordinamento | Risolto in COORDINATION.md §5 |
+| C-08 | Gli ADR: lo standard del framework li mette in `docs/architecture/`, il repository li tiene in `docs/decisions/` | Coordinamento | Risolto: `docs/decisions/` (COORDINATION.md §6) |
+| C-09 | `docs/SKILLS.md` rimandava a `design/ui-ux/blender-mcp.md`, che non esiste (il file è `docs/tools/blender-mcp.md`) | Coordinamento | Risolto in questa PR |
+| C-10 | `design/README.md` non elencava `bestiary/`, `art/` e `registry/` | Coordinamento | Risolto in questa PR |
+| C-11 | ADR 0002 ("per crescere ed equipaggiarsi") contro D-020 (niente parti staccate) | Valerio | Aperto fino a P-04 |
+| C-12 | Una sola riga di `docs/SKILLS.md` indica `help` come nome vecchio, ma la skill `help` esiste ancora in `.claude/skills/` (ci sono anche `dev-story`, `story-done`, `launch-checklist`) | Coordinamento | Da verificare alla prossima revisione della mappa |
+
+## Come aggiungere una voce
+
+```text
+| D-0NN | gg/mm/aaaa | Cosa è stato deciso, in una frase | Dove è riportata (file o PR) | Approvata / Provvisoria |
+```
+
+Numeri progressivi, mai riusati. Se la decisione ha alternative e conseguenze da ricordare, scrivi anche un ADR in `docs/decisions/` e metti qui il rimando.
