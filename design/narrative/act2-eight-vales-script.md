@@ -142,7 +142,7 @@ else:
 => END
 
 ~ c7_orochi_binding
-It is in pieces, as in the tale, and the pieces are still very large.
+It lies undone across eight gates, as in the tale. Even undone, it is very large.
 In the fourth tail your blade strikes something that rings. A sword, older than the vales.
 do Story.give_item("tail_blade")
 Wren: What is told takes shape. What is written stays.
@@ -168,6 +168,8 @@ The highest ridge, dawn. Nothing to fight. Far above, on a peak nobody has climb
 From here you can see all eight vales, and the smoke of eight separate fires, and one bridge.
 Higher still, on the last peak, something large moves. Copper, when the sun catches it.
 Wren: That is not on any page I carry.
+if Story.tengu_passed:
+	Below, on the pine ridge, a red face watches you go. It bows, very slightly. It would deny it.
 It does not come closer. The three feathers in your coat are warm.
 You read the pages aloud, in order. There are more of them now. The margins are filling.
 do Story.save_at_rest()

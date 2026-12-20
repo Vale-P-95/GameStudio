@@ -1,0 +1,63 @@
+{
+  "questId": "M-08",
+  "name": "La brutta copia",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Raggiungere Pulpwater Mill",
+  "offer": {
+    "giverNpcId": "il_simurgh"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-04",
+      "state": "Completed"
+    },
+    {
+      "type": "QuestCount",
+      "of": [
+        "M-05",
+        "M-06",
+        "M-07"
+      ],
+      "state": "Completed",
+      "atLeast": 2
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_08_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_08_path_1",
+          "type": "Custom",
+          "description": "Con le chiavi di Master Bren"
+        },
+        {
+          "objectiveId": "m_08_path_2",
+          "type": "Custom",
+          "description": "dal canale del mulino"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Riscrivere. La scheda del personaggio si rivela"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "il_simurgh": {
+      "policy": "Essential"
+    }
+  }
+}

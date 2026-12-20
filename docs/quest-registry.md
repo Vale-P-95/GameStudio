@@ -21,28 +21,28 @@ Registro delle missioni, nel formato della skill `quest-narrative-coherence`. La
 | M-02 | Sai di libro | main | L’uomo selvatico | Stillmere | Nessuna | Passo del kappa, tecniche di tracciamento | M-01 | La storia del Bestiario |
 | M-03 | La guardia che non dorme | main | Lady Ilda | Stillmere | Signori delle terre, Ufficio del Correttore | Prima scorta di inchiostro vivo | M-02 | La storia del Bestiario |
 | M-04 | Il drago del lago | main | Lady Ilda | Stillmere | Signori delle terre, Ufficio del Correttore | Passo di Tarantasio, tre piume del Simurgh | M-03 | La storia del Bestiario |
-| M-05 | Il guardiano dei cedri | main | Signore del bosco | Cedar Deep | Signori delle terre, Gli Unbound | Passo di Ḫumbaba, appunti | M-04 | La storia del Bestiario |
+| M-05 | Il guardiano dei cedri | main | Lord Halvard Fell | Cedar Deep | Signori delle terre, Gli Unbound | Passo di Ḫumbaba, appunti | M-04 | La storia del Bestiario |
 | M-06 | Il ventre della pianura | main | Capifamiglia delle Piane | Le Hollow Plains | Signori delle terre | Passo di Khodumodumo | M-04 | La storia del Bestiario |
-| M-07 | Otto porte, otto tini | main | I due anziani | Le Eight Vales | Signori delle terre | La lama trovata nella coda, Passo del serpente | M-04 | La storia del Bestiario |
+| M-07 | Otto porte, otto tini | main | Old Tam e Old Edda | Le Eight Vales | Signori delle terre | La lama trovata nella coda, Passo del serpente | M-04 | La storia del Bestiario |
 | M-08 | La brutta copia | main | Il Simurgh | Pulpwater Mill | Vecchi archivisti | Riscrivere. La scheda del personaggio si rivela | Due tra M-05, M-06, M-07 | La storia del Bestiario |
 | M-09 | Le prime righe | main | Pim | Stillmere | Signori delle terre | Forma piena del Passo di Tarantasio | M-08 | La storia del Bestiario |
 | M-10 | La luna inghiottita | main | Capi delle due rive | I Narrows | Gli Unbound, Signori delle terre | Passo del Bakunawa | M-09 | La storia del Bestiario |
 | M-11 | Tracce sul ghiaccio | main | Cacciatori del Floe | Il Floe | Ufficio del Correttore | Passo dell’akhlut, righe tagliate da Calla | M-09 | La storia del Bestiario |
 | M-12 | Alle porte di Scrivenhold | main | Tessel, oppure Master Bren | Scrivenhold | Ufficio del Correttore, Gli Unbound | Passo del nue | M-10 | La storia del Bestiario |
 | M-13 | La prima pagina e l’ultima riga | main | Nessuno | Scrivenhold | Tutte | Il finale | M-12 | La storia del Bestiario |
-| F-01 | L’elenco aggiornato | faction | Calla | Stillmere | Ufficio del Correttore | Inchiostro vivo, fiducia di Calla o del Correttore | M-04 | L'ufficio del Correttore |
+| F-01 | L’elenco aggiornato | faction | Calla | Stillmere | Ufficio del Correttore | Fiducia di Calla, oppure del Correttore | M-04 | L'ufficio del Correttore |
 | F-02 | Un taglio pulito | faction | Tessel | Terre dell'atto II | Gli Unbound | Fiducia di Tessel, un rifugio in più | Una tra M-05, M-06, M-07 | Gli Unbound |
 | F-03 | Chi tiene il filo | faction | Tessel | I Narrows | Gli Unbound | Decide chi legge la pagina nel finale | M-09, F-02 | Gli Unbound |
 | S-AQ1 | La sorella di Pim | chain | Pim | Stillmere | Nessuna | Appunti sulla rusalka, la versione della nonna per M-09 | M-03 | La famiglia di Pim |
 | S-AQ2 | Il nome dell’anguana | side | Le lavandaie | Stillmere | Nessuna | Passo di esplorazione, oppure appunti e un’alleata | M-02 | Nessuno |
 | S-AQ3 | Latte e segreti | side | I pastori | Stillmere | Nessuna | Tracciamento migliorato | M-02 | L'uomo selvatico |
-| S-BO1 | Lacrime nel sacco | discovery | Un cacciatore | Cedar Deep | Nessuna | Appunti, inchiostro vivo | M-05 iniziata | Nessuno |
+| S-BO1 | Lacrime nel sacco | discovery | Un cacciatore | Cedar Deep | Nessuna | Appunti | M-05 iniziata | Nessuno |
 | S-BO2 | L’offerta al leshy | side | La moglie di un boscaiolo | Cedar Deep | Nessuna | Passo del leshy | M-05 iniziata | Nessuno |
 | S-BO3 | La perla della volpe | side | Un mercante ingannato | Cedar Deep | Nessuna | Appunti, un oggetto del mestiere | M-05 iniziata | Nessuno |
 | S-PI1 | Il corno che giudica | side | Due famiglie in lite | Le Hollow Plains | Signori delle terre | Appunti, fiducia dei capifamiglia | M-06 iniziata | Nessuno |
 | S-PI2 | Lo specchio e la donnola | side | Un contadino | Le Hollow Plains | Nessuna | Passo del basilisco | M-06 iniziata | Nessuno |
 | S-VA1 | La prova del tengu | chain | Un tengu | Le Eight Vales | Nessuna | Tecniche di lama | M-07 iniziata | Nessuno |
-| S-VA2 | Le case nella roccia | discovery | Un messo della Cancelleria | Le Eight Vales | Ufficio del Correttore | Inchiostro vivo, oppure appunti | M-07 iniziata | Nessuno |
+| S-VA2 | Le case nella roccia | discovery | Un messo della Cancelleria | Le Eight Vales | Ufficio del Correttore | Favore della Cancelleria, oppure appunti | M-07 iniziata | Nessuno |
 | S-ST1 | La pelle nascosta | side | Una donna del porto | I Narrows | Nessuna | Passo della selkie | M-10 iniziata | Nessuno |
 | S-ST2 | Costruito in una notte | timed | Un vecchio pescatore | I Narrows | Nessuna | Aiuto dei menehune per M-10 | M-10 iniziata | Nessuno |
 | S-ST3 | Sei per volta | escort | Un capitano | I Narrows | Nessuna | Appunti su Scilla | M-10 iniziata | Nessuno |
@@ -71,19 +71,19 @@ Nessuna moneta è ancora prevista: le ricompense sono Passi, inchiostro vivo, ap
 | M-11 | Nessuna | Passo dell’akhlut, righe tagliate da Calla | Da definire |
 | M-12 | Nessuna | Passo del nue | Da definire |
 | M-13 | Nessuna | Il finale | Da definire |
-| F-01 | Nessuna | Inchiostro vivo, fiducia di Calla o del Correttore | Da definire |
+| F-01 | Nessuna | Fiducia di Calla, oppure del Correttore | Da definire |
 | F-02 | Nessuna | Fiducia di Tessel, un rifugio in più | Da definire |
 | F-03 | Nessuna | Decide chi legge la pagina nel finale | Da definire |
 | S-AQ1 | Nessuna | Appunti sulla rusalka, la versione della nonna per M-09 | Da definire |
 | S-AQ2 | Nessuna | Passo di esplorazione, oppure appunti e un’alleata | Da definire |
 | S-AQ3 | Nessuna | Tracciamento migliorato | Da definire |
-| S-BO1 | Nessuna | Appunti, inchiostro vivo | Da definire |
+| S-BO1 | Nessuna | Appunti | Da definire |
 | S-BO2 | Nessuna | Passo del leshy | Da definire |
 | S-BO3 | Nessuna | Appunti, un oggetto del mestiere | Da definire |
 | S-PI1 | Nessuna | Appunti, fiducia dei capifamiglia | Da definire |
 | S-PI2 | Nessuna | Passo del basilisco | Da definire |
 | S-VA1 | Nessuna | Tecniche di lama | Da definire |
-| S-VA2 | Nessuna | Inchiostro vivo, oppure appunti | Da definire |
+| S-VA2 | Nessuna | Favore della Cancelleria, oppure appunti | Da definire |
 | S-ST1 | Nessuna | Passo della selkie | Da definire |
 | S-ST2 | Nessuna | Aiuto dei menehune per M-10 | Da definire |
 | S-ST3 | Nessuna | Appunti su Scilla | Da definire |

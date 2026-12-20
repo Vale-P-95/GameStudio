@@ -1,0 +1,48 @@
+{
+  "questId": "M-09",
+  "name": "Le prime righe",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Riscrivere la pagina di Tarantasio scegliendo una delle due versioni",
+  "offer": {
+    "giverNpcId": "pim"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-08",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_09_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "m_09_path_1",
+          "type": "Custom",
+          "description": "Riscrivere la pagina di Tarantasio scegliendo una delle due versioni"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Forma piena del Passo di Tarantasio"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "pim": {
+      "policy": "Essential"
+    }
+  }
+}

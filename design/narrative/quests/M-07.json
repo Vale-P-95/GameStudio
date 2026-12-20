@@ -1,0 +1,53 @@
+{
+  "questId": "M-07",
+  "name": "Otto porte, otto tini",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Salvare l’ultima figlia",
+  "offer": {
+    "giverNpcId": "old_tam_e_old_edda"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-04",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_07_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_07_path_1",
+          "type": "Custom",
+          "description": "Preparare gli otto tini del racconto"
+        },
+        {
+          "objectiveId": "m_07_path_2",
+          "type": "Custom",
+          "description": "affrontare il serpente sveglio"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "La lama trovata nella coda, Passo del serpente"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "old_tam_e_old_edda": {
+      "policy": "Essential"
+    }
+  }
+}

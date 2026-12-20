@@ -15,9 +15,9 @@ Una per capitolo della scaletta. Ognuna richiede di aver chiuso la precedente, s
 | M-02 | Sai di libro | main | L’uomo selvatico | Fermare il kappa al guado. Con l’inchino del racconto, oppure con la lotta, che lui ama | Passo del kappa, tecniche di tracciamento | M-01 |
 | M-03 | La guardia che non dorme | main | Lady Ilda | Scoprire cosa sorveglia le paludi. Affrontare il kelpie corretto, oppure prendergli la briglia e farlo obbedire | Prima scorta di inchiostro vivo | M-02 |
 | M-04 | Il drago del lago | main | Lady Ilda | Riportare Tarantasio. Scontro nel lago aperto, oppure attirarlo nelle acque basse. Poi la scelta sull’uomo selvatico | Passo di Tarantasio, tre piume del Simurgh | M-03 |
-| M-05 | Il guardiano dei cedri | main | Signore del bosco | Fermare Ḫumbaba. Togliere il motivo della sua collera, oppure spegnere i sette splendori con la forza | Passo di Ḫumbaba, appunti | M-04 |
+| M-05 | Il guardiano dei cedri | main | Lord Halvard Fell | Fermare Ḫumbaba. Togliere il motivo della sua collera, oppure spegnere i sette splendori con la forza | Passo di Ḫumbaba, appunti | M-04 |
 | M-06 | Il ventre della pianura | main | Capifamiglia delle Piane | Fermare Khodumodumo e liberare gli inghiottiti. Scontro in campo aperto, oppure dall’interno dopo essersi fatti inghiottire | Passo di Khodumodumo | M-04 |
-| M-07 | Otto porte, otto tini | main | I due anziani | Salvare l’ultima figlia. Preparare gli otto tini del racconto, oppure affrontare il serpente sveglio | La lama trovata nella coda, Passo del serpente | M-04 |
+| M-07 | Otto porte, otto tini | main | Old Tam e Old Edda | Salvare l’ultima figlia. Preparare gli otto tini del racconto, oppure affrontare il serpente sveglio | La lama trovata nella coda, Passo del serpente | M-04 |
 | M-08 | La brutta copia | main | Il Simurgh | Raggiungere Pulpwater Mill. Con le chiavi di Master Bren, oppure dal canale del mulino | Riscrivere. La scheda del personaggio si rivela | Due tra M-05, M-06, M-07 |
 | M-09 | Le prime righe | main | Pim | Riscrivere la pagina di Tarantasio scegliendo una delle due versioni | Forma piena del Passo di Tarantasio | M-08 |
 | M-10 | La luna inghiottita | main | Capi delle due rive | Far sputare la luna al Bakunawa. Convincere le due rive a fare rumore insieme, oppure far costruire i tamburi ai menehune in una notte | Passo del Bakunawa | M-09 |
@@ -29,7 +29,7 @@ Una per capitolo della scaletta. Ognuna richiede di aver chiuso la precedente, s
 
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e le due vie | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-01 | L’elenco aggiornato | faction | Calla | Consegnare al Correttore l’elenco delle creature riportate. Elenco completo, oppure con una pagina taciuta | Inchiostro vivo, fiducia di Calla o del Correttore | M-04 |
+| F-01 | L’elenco aggiornato | faction | Calla | Consegnare al Correttore l’elenco delle creature riportate. Elenco completo, oppure con una pagina taciuta | Fiducia di Calla, oppure del Correttore | M-04 |
 | F-02 | Un taglio pulito | faction | Tessel | Liberare una creatura dal libro per conto degli Unbound. Farlo subito, oppure prima completarne la pagina | Fiducia di Tessel, un rifugio in più | Una tra M-05, M-06, M-07 |
 | F-03 | Chi tiene il filo | faction | Tessel | Ai Narrows, decidere se gli Unbound useranno il Bakunawa come arma. Appoggiare Tessel, oppure i suoi rivali | Decide chi legge la pagina nel finale | M-09, F-02 |
 
@@ -49,7 +49,7 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
-| S-BO1 | Lacrime nel sacco | discovery | Un cacciatore | Catturare lo squonk. Non si può: nel sacco restano solo lacrime. La pagina resta con una riga sola, e va bene così | Appunti, inchiostro vivo | M-05 iniziata |
+| S-BO1 | Lacrime nel sacco | discovery | Un cacciatore | Catturare lo squonk. Non si può: nel sacco restano solo lacrime. La pagina resta con una riga sola, e va bene così | Appunti | M-05 iniziata |
 | S-BO2 | L’offerta al leshy | side | La moglie di un boscaiolo | Ritrovare boscaioli che girano in tondo da giorni. Il leshy protegge chi gli lascia un’offerta | Passo del leshy | M-05 iniziata |
 | S-BO3 | La perla della volpe | side | Un mercante ingannato | Ritrovare una perla. È della volpe a nove code, che senza perde il suo potere e mette alla prova chi gliela riporta | Appunti, un oggetto del mestiere | M-05 iniziata |
 
@@ -65,7 +65,7 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
 | S-VA1 | La prova del tengu | chain | Un tengu | Supera i suoi scherzi senza perdere la calma. Chi è degno impara la spada | Tecniche di lama | M-07 iniziata |
-| S-VA2 | Le case nella roccia | discovery | Un messo della Cancelleria | Registrare “case abbandonate” nella roccia. Sono le dimore delle janas, e tombe più vecchie di ogni memoria. Registrarle o lasciarle in pace | Inchiostro vivo, oppure appunti | M-07 iniziata |
+| S-VA2 | Le case nella roccia | discovery | Un messo della Cancelleria | Registrare “case abbandonate” nella roccia. Sono le dimore delle janas, e tombe più vecchie di ogni memoria. Registrarle o lasciarle in pace | Favore della Cancelleria, oppure appunti | M-07 iniziata |
 
 ### I Narrows
 
@@ -133,3 +133,21 @@ Controlli fatti a mano, sulle liste di verifica delle skill `quest-narrative-coh
 - Quante missioni possono restare aperte insieme. La skill consiglia poche, per non riempire la mappa di segnalini.
 - Che cosa conta come “fiducia” di Tessel, Calla e dei capifamiglia: un fatto registrato, non un punteggio visibile.
 - L’economia in monete, se ci sarà.
+
+## Verifica con le skill di narrativa
+
+Fatta il 20 dicembre 2026 eseguendo le skill del repository, non a mano.
+
+| Skill | Cosa è stato eseguito | Esito |
+| --- | --- | --- |
+| `game-quest-narrative-architect` | Le 34 missioni sono state scritte come dati in `design/narrative/quests/` e passate allo script `validate_quest_graph.py` | Nessun errore e nessun avviso: niente prerequisiti circolari, niente missioni irraggiungibili |
+| `quest-narrative-coherence` | Controllo in cinque passi contro `docs/world-lore.md` e `docs/quest-registry.md` | Tre ricompense contraddicevano una regola del mondo, e sono state corrette |
+| `gd-narrative-design` | Script `dialogue_audit.py` sui quattro file di dialogo | Nessun salto rotto. Le scelte senza seguito sono state classificate in `docs/narrative/2026-12-20-consequence-audit.md` |
+
+Correzioni fatte dopo la verifica:
+
+- **Inchiostro come ricompensa.** S-BO1, S-VA2 e F-01 davano inchiostro vivo. La regola del mondo dice che l’inchiostro si recupera solo sciogliendo una correzione, quindi quelle ricompense sono state cambiate.
+- **S-AQ3 e l’uomo selvatico.** Se il giocatore cataloga l’uomo selvatico alla fine di M-04, S-AQ3 non si può più completare. La missione ora si chiude da sola in quel caso, senza ricompensa, e i pastori lo dicono.
+- **S-ST2 è a tempo.** Se la notte passa, la missione fallisce senza bloccare M-10: mancano solo i tamburi dei menehune.
+- **Nessun personaggio può morire per mano del giocatore**, quindi nessuna missione resta senza chi la assegna.
+- **Chi legge nel finale.** Se F-02 e F-03 non vengono giocate, legge Master Bren oppure Pim, come già previsto.

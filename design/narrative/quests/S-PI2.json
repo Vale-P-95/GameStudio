@@ -1,0 +1,48 @@
+{
+  "questId": "S-PI2",
+  "name": "Lo specchio e la donnola",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Un basilisco brucia l’erba e spacca le pietre",
+  "offer": {
+    "giverNpcId": "un_contadino"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-06",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_pi2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_pi2_path_1",
+          "type": "Custom",
+          "description": "Teme la donnola e il proprio riflesso: il giocatore sceglie quale usare"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo del basilisco"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "un_contadino": {
+      "policy": "Essential"
+    }
+  }
+}

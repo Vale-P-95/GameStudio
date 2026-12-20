@@ -1,0 +1,58 @@
+{
+  "questId": "F-03",
+  "name": "Chi tiene il filo",
+  "type": "Faction",
+  "questKind": "faction",
+  "goal": "Ai Narrows, decidere se gli Unbound useranno il Bakunawa come arma",
+  "offer": {
+    "giverNpcId": "tessel"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-09",
+      "state": "Completed"
+    },
+    {
+      "type": "QuestState",
+      "questId": "F-02",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "f_03_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "f_03_path_1",
+          "type": "Custom",
+          "description": "Appoggiare Tessel"
+        },
+        {
+          "objectiveId": "f_03_path_2",
+          "type": "Custom",
+          "description": "i suoi rivali"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Decide chi legge la pagina nel finale"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "tessel": {
+      "policy": "Essential"
+    }
+  }
+}

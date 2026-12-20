@@ -1,5 +1,5 @@
-# Vertical slice dialogue. Generated from design/narrative/vertical-slice-script.md: edit the script, not this file.
-# `Slice` is a placeholder state object, see the hooks table in the script.
+# Generated from design/narrative/vertical-slice-script.md: edit the script, not this file.
+# `Slice` is a placeholder state object, see the hooks tables in the scripts.
 
 ~ p1_waking
 A cold cell. A candle burned to the dish. Ink on your fingers, as always.
@@ -106,6 +106,10 @@ Pim: That’s not what I asked.
 => END
 
 ~ s1_rest
+if Slice.pim_guides:
+	Pim: I showed you the tracks. So I get to stay for this bit.
+else:
+	Pim: I followed you all day and you never sent me home. So I’m staying.
 Wren: A page that is not read comes loose. So each night I read.
 Pim: Out loud?
 Wren: Out loud. That is the craft.
@@ -138,9 +142,11 @@ Wild Man: That’s me? There’s nothing on it. White as milk.
 You look. On his page there is one word: “Wild.”
 - Tell him what it says
 	Wren: It says “Wild”. One word.
+	set Slice.told_wild_man = true
 	Wild Man: Forty winters teaching herders to make cheese, and they kept one word.
 - Say nothing
 	Wren: You cannot see it?
+	set Slice.told_wild_man = false
 	Wild Man: White as milk, I said. Maybe a page doesn’t show itself to its owner.
 set Slice.clue_wild_man_page = true
 Wild Man: Something’s drowning cattle at the ford. Small. Green. Proud. Go and be polite to it.
@@ -243,6 +249,10 @@ Pim: It didn’t look at you once. Did you see?
 
 ~ s4_redactor
 Redactor: The apprentice. Three pages in six days. Excellent work.
+if Slice.kappa_bowed:
+	Redactor: And the kappa taken with a bow, I hear. How very old-fashioned.
+else:
+	Redactor: And the kappa wrestled down in a ford, I hear. Vigorous.
 Wren: Redactor.
 Redactor: A formality first. Clerk, the register of Archive staff.
 Clerk: Auvenn, Neride, Chronicler. Bren, keeper of stacks. Eleven copyists. No apprentice, sir.
@@ -282,7 +292,10 @@ Pim: He taught Gran’s father the cheese. You can’t.
 ~ s4_wild_man_catalogue
 The Wild Man is waiting on the path. He has put the club down.
 Wild Man: I heard the boat. I smelled him. He smells of nothing at all.
-Wild Man: One word, you said it was. Read it kindly, at least.
+if Slice.told_wild_man:
+	Wild Man: One word, you said it was. Read it kindly, at least.
+else:
+	Wild Man: You never told me what it says. Don’t tell me now. Just read it kindly.
 Wren: What is told takes shape. What is written stays.
 Wren: Wild Man. Stay.
 do Slice.catalogue("wild_man")

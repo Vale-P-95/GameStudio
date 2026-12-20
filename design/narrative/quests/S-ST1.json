@@ -1,0 +1,48 @@
+{
+  "questId": "S-ST1",
+  "name": "La pelle nascosta",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "È una selkie: qualcuno le ha nascosto la pelle e non può tornare in mare",
+  "offer": {
+    "giverNpcId": "una_donna_del_porto"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-10",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_st1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_st1_path_1",
+          "type": "Custom",
+          "description": "Trovarla e decidere a chi darla"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo della selkie"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "una_donna_del_porto": {
+      "policy": "Essential"
+    }
+  }
+}

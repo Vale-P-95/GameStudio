@@ -1,0 +1,44 @@
+{
+  "questId": "S-CA1",
+  "name": "Monete nel vicolo",
+  "type": "Side",
+  "questKind": "discovery",
+  "goal": "Il munaciello lascia monete a chi gli è simpatico e toglie i favori a chi parla di lui",
+  "offer": {
+    "trigger": "world"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-12",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_ca1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_ca1_path_1",
+          "type": "Custom",
+          "description": "La missione riesce solo se il giocatore non ne parla con nessuno"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "La via dei cunicoli per M-12"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {}
+}

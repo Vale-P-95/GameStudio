@@ -1,0 +1,53 @@
+{
+  "questId": "M-04",
+  "name": "Il drago del lago",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Riportare Tarantasio",
+  "offer": {
+    "giverNpcId": "lady_ilda"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-03",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_04_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_04_path_1",
+          "type": "Custom",
+          "description": "Scontro nel lago aperto"
+        },
+        {
+          "objectiveId": "m_04_path_2",
+          "type": "Custom",
+          "description": "attirarlo nelle acque basse. Poi la scelta sull’uomo selvatico"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo di Tarantasio, tre piume del Simurgh"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "lady_ilda": {
+      "policy": "Essential"
+    }
+  }
+}

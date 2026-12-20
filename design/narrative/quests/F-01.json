@@ -1,0 +1,53 @@
+{
+  "questId": "F-01",
+  "name": "L’elenco aggiornato",
+  "type": "Faction",
+  "questKind": "faction",
+  "goal": "Consegnare al Correttore l’elenco delle creature riportate",
+  "offer": {
+    "giverNpcId": "calla"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-04",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "f_01_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "f_01_path_1",
+          "type": "Custom",
+          "description": "Elenco completo"
+        },
+        {
+          "objectiveId": "f_01_path_2",
+          "type": "Custom",
+          "description": "con una pagina taciuta"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Fiducia di Calla, oppure del Correttore"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "calla": {
+      "policy": "Essential"
+    }
+  }
+}

@@ -160,8 +160,10 @@ Swallowed Man: It bleeds ink. I saw. It isn’t one of us.
 A stone lands near your feet. Then another, closer.
 - I will go
 	Wren: I will go. The page stays with me. It will not come out again.
+	set Story.answer_to_saved = "left"
 - You are alive because of what I am
 	Swallowed Woman: That’s what frightens us.
+	set Story.answer_to_saved = "stood"
 The haetae is sitting at the edge of the crowd. It lowers its horn. Raises it. Rings.
 set Story.driven_out = true
 => END
@@ -178,6 +180,8 @@ if Story.has_note("khodumodumo", "the_saved_feared_him"):
 else:
 	Wren: Nine villages. Not one of them said a word I can write down.
 Tessel: They threw stones at the one who cut the belly. They always do. It’s in the tale.
+if Story.answer_to_saved == "stood":
+	Tessel: I heard you answered them back. Good. Somebody should say it once.
 Wren: In the tale he got away by changing his shape.
 Tessel: And what shape are you going to change into, apprentice?
 Wren: I do not know that I have another.

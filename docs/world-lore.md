@@ -166,3 +166,13 @@ Aggiornamento del 20 dicembre 2026, sceneggiatura dell'atto II in inglese:
   - Eight Vales: il sorteggio cade sempre sulla valle più bassa. Servono otto tini, uno per valle; con meno tini alcune teste restano sveglie. Maren tiene una porta. La lama nella coda diventa l'arma di Wren.
   - Pagine tagliate: Ḫumbaba "Terrible. Kills those who enter the forest."; leshy "Misleads."; Khodumodumo "Immense. Swallows everything."; haetae "Horned."; bonnacon "Burns."; Yamata no Orochi "Eight heads. Eight tails. Invincible."; tengu "Deceives."
   - Creature corrette: sasabonsam (prende chi si mette tra l'ascia e l'albero), manticora (divora chi va verso est), tatzelwurm (avvelena i sentieri di chi parte). Sciogliere la correzione dà inchiostro vivo.
+
+Aggiornamento del 20 dicembre 2026, verifica con le skill e allineamento con le meccaniche:
+
+- Personaggi nuovi, tutti vivi: Lord Halvard Fell (signore di Cedar Deep, committente di M-05), Maren con i genitori Old Tam e Old Edda (Eight Vales, M-07), la vecchia nascosta delle Hollow Plains (racconta per intero Khodumodumo).
+- Le creature non muoiono mai: una creatura battuta cade e torna sulla sua pagina. Vale anche per Yamata no Orochi.
+- L'inchiostro vivo non è mai una ricompensa di missione: si recupera solo sciogliendo una correzione.
+- Finale: Wren resta la nuova voce del libro, non può allontanarsene a lungo e ha bisogno che qualcuno legga la sua pagina.
+- Tarantasio: qualcuno lo fermò (un cavaliere oppure un sant'uomo, secondo chi racconta) e dopo l'impresa il lago si ritirò nella terra.
+- Poteri confermati dal progetto delle meccaniche: Bellow (hodag), River grip (kappa), Marsh breath (Tarantasio).
+- Verifiche: `design/narrative/coherence-checks.md`, `docs/narrative/2026-12-20-consequence-audit.md`. Le 34 missioni sono anche in forma di dati in `design/narrative/quests/`.

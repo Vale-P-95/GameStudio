@@ -1,0 +1,48 @@
+{
+  "questId": "S-AQ2",
+  "name": "Il nome dell’anguana",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Qualcuno vuole sapere chi canta di notte al torrente",
+  "offer": {
+    "giverNpcId": "le_lavandaie"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-02",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_aq2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_aq2_path_1",
+          "type": "Custom",
+          "description": "L’anguana teme che il suo nome venga svelato. Svelarlo riempie la pagina e lei se ne va. Tacere la fa restare, e insegna"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo di esplorazione, oppure appunti e un’alleata"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "le_lavandaie": {
+      "policy": "Essential"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "questId": "M-06",
+  "name": "Il ventre della pianura",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Fermare Khodumodumo e liberare gli inghiottiti",
+  "offer": {
+    "giverNpcId": "capifamiglia_delle_piane"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-04",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_06_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_06_path_1",
+          "type": "Custom",
+          "description": "Scontro in campo aperto"
+        },
+        {
+          "objectiveId": "m_06_path_2",
+          "type": "Custom",
+          "description": "dall’interno dopo essersi fatti inghiottire"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo di Khodumodumo"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "capifamiglia_delle_piane": {
+      "policy": "Essential"
+    }
+  }
+}

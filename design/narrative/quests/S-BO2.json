@@ -1,0 +1,48 @@
+{
+  "questId": "S-BO2",
+  "name": "L’offerta al leshy",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Ritrovare boscaioli che girano in tondo da giorni",
+  "offer": {
+    "giverNpcId": "la_moglie_di_un_boscaiolo"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-05",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_bo2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_bo2_path_1",
+          "type": "Custom",
+          "description": "Il leshy protegge chi gli lascia un’offerta"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo del leshy"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "la_moglie_di_un_boscaiolo": {
+      "policy": "Essential"
+    }
+  }
+}

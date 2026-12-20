@@ -1,0 +1,48 @@
+{
+  "questId": "S-VA1",
+  "name": "La prova del tengu",
+  "type": "Side",
+  "questKind": "chain",
+  "goal": "Supera i suoi scherzi senza perdere la calma",
+  "offer": {
+    "giverNpcId": "un_tengu"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-07",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_va1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_va1_path_1",
+          "type": "Custom",
+          "description": "Chi è degno impara la spada"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Tecniche di lama"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "un_tengu": {
+      "policy": "Essential"
+    }
+  }
+}

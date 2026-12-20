@@ -75,7 +75,7 @@ In a world where tales take shape and living ink holds them still, the great Bes
 | Act II, three lands in any order | **Annotate.** Listens to people and writes margin notes. Meets Wardens whose tales do not match their pages | Midpoint at Pulpwater Mill: Wren finds a draft of a page about an apprentice |
 | Act III, back through the lands to Scrivenhold | **Rewrite.** Gives Wardens back their whole tales | The Author is beaten by rewriting his page, not by force. Someone reads Wren’s page aloud to Wren |
 
-**The ending, “The open book”.** The Bestiary stays unbound. Creatures keep whole pages and their place in the world. Wren hears the line the Chronicler struck out, chooses a last line, and goes on as a person.
+**The ending, “The open book”.** The Bestiary stays unbound. Creatures keep whole pages and their place in the world. Wren hears the line the Chronicler struck out and chooses a last line. Wren stays as the new Voice of the book and cannot go far from it. Since nobody can read their own page, Wren needs someone to read Wren. The last image is Wren teaching another person to read living ink.
 
 **The twist is planted nine times.** In the slice: a page Wren cannot read, one memory that never changes, black blood, “you smell of book”, the Wild Man seeing his own page blank, Wren missing from the register. Nobody on screen ever points at a clue.
 
@@ -84,7 +84,7 @@ In a world where tales take shape and living ink holds them still, the great Bes
 - Three verbs, one per act: catalogue, annotate, rewrite. Each new verb re-reads the old content.
 - Every creature has at least one solution that follows its tale. At least one creature per act is won without fighting.
 - The Bestiary page is the progress bar. It fills as the player studies and listens.
-- Reading at rest is the save.
+- Reading at rest is the save. Creatures never die: a beaten creature goes down and returns to its page.
 - Living ink is a resource, gained by undoing redactions and spent to write. How it is counted is for the mechanics design. Heavy rain weakens whoever is made of ink.
 - Different people tell different versions. In Act III the player chooses which to write, and the creature changes with it.
 - Wren’s character sheet is a nearly blank page until the midpoint.

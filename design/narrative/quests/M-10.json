@@ -1,0 +1,53 @@
+{
+  "questId": "M-10",
+  "name": "La luna inghiottita",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Far sputare la luna al Bakunawa",
+  "offer": {
+    "giverNpcId": "capi_delle_due_rive"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-09",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_10_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_10_path_1",
+          "type": "Custom",
+          "description": "Convincere le due rive a fare rumore insieme"
+        },
+        {
+          "objectiveId": "m_10_path_2",
+          "type": "Custom",
+          "description": "far costruire i tamburi ai menehune in una notte"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo del Bakunawa"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "capi_delle_due_rive": {
+      "policy": "Essential"
+    }
+  }
+}

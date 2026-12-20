@@ -1,0 +1,48 @@
+{
+  "questId": "S-ST2",
+  "name": "Costruito in una notte",
+  "type": "Side",
+  "questKind": "timed",
+  "goal": "I menehune costruiscono una peschiera in una notte in cambio di gamberi",
+  "offer": {
+    "giverNpcId": "un_vecchio_pescatore"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-10",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_st2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_st2_path_1",
+          "type": "Custom",
+          "description": "Bisogna portarli prima dell’alba"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Aiuto dei menehune per M-10"
+    }
+  ],
+  "isFailable": true,
+  "failureConditions": [
+    {
+      "type": "Timer",
+      "note": "The night passes: the menehune drums are not built. M-10 stays completable without them"
+    }
+  ],
+  "actorPolicies": {
+    "un_vecchio_pescatore": {
+      "policy": "Essential"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "questId": "S-BO1",
+  "name": "Lacrime nel sacco",
+  "type": "Side",
+  "questKind": "discovery",
+  "goal": "Catturare lo squonk",
+  "offer": {
+    "giverNpcId": "un_cacciatore"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-05",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_bo1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_bo1_path_1",
+          "type": "Custom",
+          "description": "Non si può: nel sacco restano solo lacrime. La pagina resta con una riga sola, e va bene così"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "un_cacciatore": {
+      "policy": "Essential"
+    }
+  }
+}
