@@ -1,8 +1,8 @@
 # Art direction — The Last Word of the Bestiary
 
-20 dicembre 2026 · Bozza 2 · Autore: sessione "Art direction" · Stato: **D1–D5 approvate da Valerio il 20/12/2026** (la proposta resta provvisoria sullo stile finché il test Blender non è chiuso)
+20 dicembre 2026 · Bozza 3 · Autore: sessione "Art direction" · Stato: **D1–D5 approvate da Valerio il 20/12/2026** · **Stile del mondo scelto da Valerio: variante c** (D-026), test Blender chiuso
 
-Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. Il test sul Bonnacon è in `production/qa/evidence/bonnacon-pipeline-test/`. Prima impressione di Valerio: la versione B (base Higgsfield + rifinitura) è nettamente migliore. La scelta dello stile (sezione 2) resta **provvisoria** finché il test non è chiuso, e ha un criterio di verifica esplicito. Questo documento non duplica quel test.
+Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. Il test sul Bonnacon è in `production/qa/evidence/bonnacon-pipeline-test/`. Prima impressione di Valerio: la versione B (base Higgsfield + rifinitura) è nettamente migliore. Valerio ha scelto la **variante c**: diorama 09 (materiali) + resa leggera 04 (grana di carta, pigmento nelle ombre) + contorno a inchiostro 08, con l'incisione 05 solo per Bestiario e interfaccia. Il criterio di verifica della sezione 2 resta il metro per gli shader di Godot. Questo documento non duplica quel test.
 
 Vincoli di partenza: sviluppatore solo, aiuto di AI e Blender, PC target GTX 1660 Super 6 GB, Godot 4.7.2 Forward+, 1080p a 60 fps.
 
@@ -46,7 +46,7 @@ Esito della prima tornata (vedi `esplorazione-stile.md`): 04, 05, 08 e 09 sono q
 **Raccomandazione D1: non scegliere uno solo, assegnare un ruolo a ciascuno.**
 
 - **Mondo e creature: 09 + 04.** Mesh semplici e morbide, materiali dipinti a mano come nel 09 (economici, adatti all'AI), con la resa leggera del 04: grana di carta sullo schermo, pigmento che si accumula nelle ombre, bordi appena sfumati. Tilt-shift escluso.
-- **Linee e magia: 08.** Contorno a inchiostro sulle creature e sugli oggetti interagibili (inverted hull, vedi sezione 6) e tutto ciò che è scritto con l'inchiostro vivo: poteri, stati delle pagine, filo d'oro. L'inchiostro è l'unico elemento emissivo del gioco.
+- **Linee e magia: 08.** Il contorno è un tratto d'incisione e di miniatura, a spessore variabile con tratto netto, mai un pennello sumi-e: il tratto a pennello è il riconoscimento di Okami e va evitato (idea I-19). Contorno a inchiostro sulle creature e sugli oggetti interagibili (inverted hull, vedi sezione 6) e tutto ciò che è scritto con l'inchiostro vivo: poteri, stati delle pagine, filo d'oro. L'inchiostro è l'unico elemento emissivo del gioco.
 - **Libro e interfaccia: 05.** Tavole del Bestiario e menu in stile incisione colorata a mano. Qui lo shader di tratteggio non è un costo, perché sono immagini e non una scena.
 
 Perché funziona: il giocatore vede il mondo dipinto e leggibile, e vede il *libro* quando guarda il Bestiario o usa l'inchiostro. Il passaggio tra i due è la metafora del gioco.
@@ -88,7 +88,7 @@ Hub e momenti speciali: **Archive** (prologo) in carta e seppia quasi monocromi,
 
 ### Luce e atmosfera
 
-- Una luce direzionale con ombre (3 cascate, 2048), cielo che fa da riempimento, ombre colorate di freddo e luci di caldo.
+- Una luce direzionale con ombre (2 cascate in Godot, che ne offre 1, 2 o 4; 2048), cielo che fa da riempimento, ombre colorate di freddo e luci di caldo.
 - Ombreggiatura a rampa morbida a tre toni, non a due: serve alla grana carta.
 - Rim light dorato sulle creature (fresnel), intensità legata al valore di pagina: più intera, più calda.
 - Nebbia in profondità con colore di terra, non volumetrica. La profondità si fa col **valore** (più chiaro e freddo in lontananza), non con il colore.
@@ -137,6 +137,8 @@ Scena completa a 1080p / 60 fps: **2–3 milioni di triangoli visibili**, **max 
 | **Tagliata** | Le parti che la pagina ha dimenticato sono **bianco carta**, con bordo strappato e piccola cucitura. La creatura è incompleta e *si muove peggio*, non solo ha un aspetto diverso | Akhlut tagliato: ha solo il corpo da lupo, la parte da orca è bianca |
 | **Redatta** | Barre nere piatte su gran parte del corpo, righe da modulo; la creatura obbedisce | Guardia di Lady Ilda |
 | **Corretta** | Forme raddrizzate, grigio Cancelleria, segni rossi da correttore | Kelpie di Lady Ilda, nue |
+
+**Il bianco non è mai solo colore (idea I-39).** Le parti tagliate hanno sempre anche una trama a sottili righe parallele (tratteggio) e un bordo strappato con cucitura, così si leggono con daltonismo o poca vista; le barre nere della redazione hanno righe da modulo. La parte tagliata ha inoltre un suono di carta che si strappa quando compare o si colpisce: lo specifica la sessione audio. Canale shader: la maschera R guida sia il bianco sia il tratteggio.
 
 La regola di gioco collegata ai quattro stati è competenza della sessione meccaniche. Qui si fissa solo cosa si vede.
 
@@ -282,3 +284,36 @@ Prossimi passi, in ordine:
 ## 9. Skill usate in questa revisione
 
 Come chiede `docs/SKILLS.md`: `godot-shaders` (trasparenza, `hint_screen_texture`, controllo di compilazione headless). `art-bible` caricata ma **non eseguita**: richiede `design/gdd/game-concept.md` o `design/game-brief.md`, che non esistono, e `docs/SKILLS.md` la prevede solo se lo stile cambia. Nel suo caricamento il comando di shell iniziale non è stato eseguito perché la cartella non è fidata in questa sessione, quindi nessun controllo di configurazione è stato verificato. Questo documento resta la fonte finché non esiste un brief di gioco.
+
+## 10. Tavole chiave (20/12/2026)
+
+Generate su Higgsfield (`seedream_5_5`, 12 crediti in tutto) a partire dagli stessi dati delle altre sessioni: schede dei personaggi, level design di Stillmere, meccaniche (gesto Catalogue, righe mancanti), art direction. File in `assets/art/concept/key-plates/`, prompt completi in `assets/ai-generated/prompts/key-plates-2026-12-20.md`, riga per ciascuna in `AI_ASSET_LOG.md`.
+
+| Tavola | Cosa fissa |
+| --- | --- |
+| 01 Wren, turnaround | Default del giocatore: cappotto color carta, dita nere d'inchiostro, un solo filo d'oro |
+| 02 Ostrand | La Cancelleria è rette, simmetria e grigio-azzurro, con rosso solo nei sigilli |
+| 03 Archive | Hub quasi monocromo carta e seppia, oro solo nell'inchiostro |
+| 04 Stillmere | Palette salvia, ocra e nebbia; torre storta come punto di riferimento |
+| 05 Scrivenhold di notte | Facciate a righe da registro, il bianco carta solo negli avvisi ufficiali |
+| 06 Bonnacon in tre stati | Intera, tagliata (bianco con strappo, cucitura e tratteggio), redatta (barre nere) |
+| 07 Schermata del Bestiario | La tavola si colora man mano che si studia: è la barra di progresso |
+| 08 Gesto Catalogue | L'inchiostro è l'unico elemento emissivo; nastri neri con bordo d'oro |
+
+Cose da correggere nelle prossime generazioni: nella 08 la scriba ha occhiali e chignon, ma vale il design della 01; nella 07 compare una scritta quasi leggibile che non va riprodotta. Il modello rende "illustrazione" più che "3D", come atteso per un concept: l'aspetto reale lo fanno gli shader.
+
+## 11. Shader dello stile (20/12/2026)
+
+Primo prototipo degli shader della variante c, in `assets/art/shaders/`, con scena di prova in `prototypes/art-style-test/` e immagini in `production/qa/evidence/art-style-test/`:
+
+| File | Cosa fa |
+| --- | --- |
+| `storybook_world.gdshader` | Materiale del mondo e delle creature: rampa a tre toni morbida, rim dorato, variazione di pigmento, e i quattro stati della pagina (intera, tagliata con bordo strappato, cucitura e tratteggio, redatta a barre, corretta in grigio). Opaco, non scrive `ALPHA` |
+| `ink_outline.gdshader` | Contorno a scafo rovesciato, sottile e a spessore variabile, che cresce con la distanza fino a un massimo |
+| `paper_post.gdshader` | Un passaggio a schermo intero: pigmento nelle ombre, grana di carta, tinta carta, vignettatura |
+
+Convenzione della maschera di pagina, nei colori dei vertici (il bianco predefinito non ha effetto): **R = 0** parte dimenticata dalla pagina, **B = 0** parte coperta dalle barre. Questo sostituisce il canale texture ipotizzato nella sezione 5 finché non serve la precisione di una texture: stesso significato, meno costo.
+
+Stato della verifica: gli shader compilano in Godot 4.7.2 e la scena gira; i quattro stati si distinguono a colpo d'occhio nelle immagini. **Il frame time sulla GTX 1660 Super non è misurato**: serve lanciare il benchmark sul PC di Valerio (comando nel README delle prove). Obiettivo invariato: contorno e carta insieme sotto 1,5 ms a 1080p.
+
+Skill usate in questo giro: `godot-shaders` (sintassi spaziale e canvas_item, controllo di compilazione headless, regola sull'`ALPHA`); `art-bible` non eseguita (manca il brief di gioco, vedi sezione 9).

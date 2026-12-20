@@ -1,6 +1,6 @@
 # Trama del gioco: l’ultima voce del Bestiario
 
-20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md), [personaggi.md](personaggi.md), [scaletta.md](scaletta.md), [regioni-e-creature.md](regioni-e-creature.md), [missioni.md](missioni.md), [vertical-slice.md](vertical-slice.md), [nomi.md](nomi.md) · In inglese: [story-bible.md](story-bible.md), [vertical-slice-script.md](vertical-slice-script.md), atto II: [act2-cedar-deep-script.md](act2-cedar-deep-script.md), [act2-hollow-plains-script.md](act2-hollow-plains-script.md), [act2-eight-vales-script.md](act2-eight-vales-script.md), atto III: [act3-pulpwater-stillmere-script.md](act3-pulpwater-stillmere-script.md), [act3-narrows-floe-script.md](act3-narrows-floe-script.md), [act3-scrivenhold-ending-script.md](act3-scrivenhold-ending-script.md), [lore-stillmere.md](lore-stillmere.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
+20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md), [personaggi.md](personaggi.md), [scaletta.md](scaletta.md) (superata da [macrotrama-rivista.md](macrotrama-rivista.md) e dalle schede [capitoli-prologo-atto1.md](capitoli-prologo-atto1.md), [capitoli-atto2.md](capitoli-atto2.md), [capitoli-atto3.md](capitoli-atto3.md)), [regioni-e-creature.md](regioni-e-creature.md), [missioni.md](missioni.md), [vertical-slice.md](vertical-slice.md), [nomi.md](nomi.md) · In inglese: [story-bible.md](story-bible.md), [vertical-slice-script.md](vertical-slice-script.md), atto II: [act2-cedar-deep-script.md](act2-cedar-deep-script.md), [act2-hollow-plains-script.md](act2-hollow-plains-script.md), [act2-eight-vales-script.md](act2-eight-vales-script.md), atto III: [act3-pulpwater-stillmere-script.md](act3-pulpwater-stillmere-script.md), [act3-narrows-floe-script.md](act3-narrows-floe-script.md), [act3-scrivenhold-ending-script.md](act3-scrivenhold-ending-script.md), [lore-stillmere.md](lore-stillmere.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
 
 Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto. Le decisioni già prese da Valerio e i punti ancora aperti sono in fondo, dopo la revisione critica. La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
 
@@ -8,7 +8,7 @@ Questa scheda è la trama di base. Lo sviluppo è nelle sei schede numerate: bib
 
 ## Premessa
 
-In questo mondo un racconto ripetuto abbastanza a lungo prende corpo: le creature nascono dalla terra e dalle storie che la gente si tramanda su di lei. Finché una storia è raccontata a voce, la creatura vive e cambia con lei. Secoli fa un uomo scoprì che una storia fissata con l’**inchiostro vivo** non cambia più, e che ciò che è scritto si può chiudere in un libro. Quel libro è il Bestiario.
+In questo mondo l’inchiostro vivo affiora dalla terra in pochi luoghi, e lì prende vita qualcosa di vero ma senza forma. Chi lo incontra racconta ciò che ha visto, e il racconto gli dà forma: la creatura diventa ciò che di lei si tramanda. Finché una storia è raccontata a voce, la creatura vive e cambia con lei. Secoli fa un uomo scoprì che una storia fissata con l’**inchiostro vivo** non cambia più, e che ciò che è scritto si può chiudere in un libro. Quel libro è il Bestiario.
 
 Il giocatore è l’apprendista dell’ultima Compilatrice, la donna che teneva legato il Bestiario con la propria voce. La notte in cui lei muore, il libro si sfalda e le creature tornano nel mondo. Il protagonista parte per riportarle indietro, e lungo la strada scopre tre cose, una per atto:
 
@@ -46,14 +46,16 @@ Oggi la Cancelleria è vecchia e stanca. Governa per abitudine, e quasi nessuno 
 
 Queste regole reggono tutta la trama e non hanno eccezioni.
 
+**Regola d’origine: prima la creatura, poi il racconto.** Le creature nascono dalle sorgenti di inchiostro vivo, senza forma. I racconti della gente sono testimonianze, e danno loro aspetto, abitudini e punto debole. Dettaglio in [bibbia-narrativa.md](bibbia-narrativa.md), “Come nasce una creatura”.
+
 1. **Ciò che è raccontato vive, ciò che è scritto resta fermo.** Un racconto a voce cambia con chi lo dice. Una pagina in inchiostro vivo fissa la creatura così com’è descritta.
 2. **Quello che la pagina dice di te, diventi.** Una creatura che esce dal libro ha solo ciò che la sua pagina contiene. Se la pagina dice soltanto “feroce”, esce soltanto feroce. Vale anche al contrario: se la pagina dice che puoi dubitare e scegliere, puoi.
 3. **Una pagina incompleta non è falsa, è mutilata.** I Compilatori non hanno inventato nulla: hanno tagliato. Completare la pagina con il racconto intero restituisce alla creatura la sua natura completa, che può restare pericolosa.
 4. **Leggere lega, scucire libera.** Una persona viva deve leggere il Bestiario ad alta voce, pagina per pagina, per tenere legato l’inchiostro: è il compito della Compilatrice. Una pagina esce dal libro solo se nessuno la legge più, o se qualcuno ne taglia la cucitura.
 5. **Nessuna voce può leggere la propria pagina.** A chi è scritto nel libro, la propria pagina appare bianca.
 6. **Scrivere una persona costa la voce di chi la scrive.** L’inchiostro di una persona scritta è la voce di chi l’ha scritta. Per questo nessuno lo fa, tranne due persone in tutta la storia.
-7. **L’inchiostro vivo non si crea.** Si sposta: da una pagina a un’altra, da una creatura a chi la riporta nel libro.
-8. **Una creatura ha un corpo solo.** Finché il suo corpo è fermo in una pagina, il racconto a voce non può dargliene un altro. Per questo in tre secoli le favole non hanno fatto rinascere nessuna creatura.
+7. **L’inchiostro vivo non si crea.** Affiora dalla terra, sempre lo stesso, e si sposta: dalla sorgente alla creatura, da una pagina a un’altra, da una creatura a chi la riporta nel libro. Quello grezzo delle sorgenti non scrive: scrive solo quello che ha già portato un racconto.
+8. **Una creatura ha un corpo solo.** Finché il suo corpo è fermo in una pagina, la sua sorgente resta quieta e non ne nasce un altro. Per questo in tre secoli non è rinata nessuna creatura.
 9. **L’inchiostro vivo lo legge solo chi ha imparato.** Compilatori, archivisti e funzionari della Cancelleria. Per la gente comune una pagina del Bestiario è una macchia che si muove.
 
 ### La storia del mondo, a ritroso

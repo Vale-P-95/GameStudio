@@ -1,0 +1,30 @@
+# Prova dello stile su Stillmere (20/12/2026)
+
+Scena `prototypes/art-style-test/style_test.tscn` con gli shader di `assets/art/shaders/` (variante c, D-026): rampa a tre toni, rim dorato, contorno a inchiostro con scafo rovesciato, grana di carta a schermo intero, e i quattro stati della pagina su un proxy del Bonnacon.
+
+## Come si usa
+
+```bash
+# dalla radice del repo, sul PC con la GTX 1660 Super
+godot --path . res://prototypes/art-style-test/style_test.tscn                 # comandi 1-4, I, P, M, B, A, D
+godot --path . res://prototypes/art-style-test/style_test.tscn -- --benchmark  # stampa la tabella e la salva in user://style_benchmark.txt
+godot --headless --path . --script res://tools/art/compile_shaders.gd 2>&1 | grep -E "SHADER ERROR|failed"
+```
+
+Il benchmark confronta quattro configurazioni (materiale standard, libro, libro + contorno, libro + contorno + carta) con 600 fotogrammi ciascuna, 6000 canne, 14 capanne e una torre, a vsync spento.
+
+## Cosa è verificato e cosa no
+
+| Cosa | Esito |
+| --- | --- |
+| Compilazione dei tre shader (Godot 4.7.2, renderer headless) | Superata, nessun `SHADER ERROR` |
+| Scena avviata con Vulkan software (llvmpipe), 1280×720 | Funziona, le quattro immagini qui accanto |
+| Lettura dei quattro stati della pagina | Intera, tagliata (metà posteriore bianca, si legge subito), redatta (barre nere) e corretta (grigia) si distinguono a colpo d'occhio |
+| **Frame time sulla GTX 1660 Super** | **Non misurato.** Il benchmark qui gira su una CPU: i numeri (circa 85-108 ms) non dicono nulla sulla GPU e non vanno usati. Va lanciato sul PC di Valerio; l'obiettivo è che stile (contorno + carta) costi meno di 1,5 ms |
+
+## Limiti della prova
+
+- Il proxy è fatto di sfere e capsule: serve a vedere materiale, contorno e stati, non la forma finale del Bonnacon. La mesh vera arriva dalla pipeline 3D (`tools/creature_pipeline/`) e la maschera si scrive nei colori dei vertici con la convenzione dello shader (R = 0 parte dimenticata, B = 0 parte coperta dalle barre).
+- A questa distanza il bordo strappato, la cucitura e il tratteggio della carta non si vedono: vanno controllati da vicino con la camera libera.
+- Il terreno e i canneti sono segnaposto di Stillmere, non l'arena di `design/levels/stillmere/`.
+- Il contorno a scafo rovesciato richiede normali smussate: con spigoli duri (le capanne) si apre ai bordi, lo si vede nelle immagini.

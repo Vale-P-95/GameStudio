@@ -20,14 +20,27 @@ Il protagonista parte dalla risposta dell’Autore senza saperlo, e arriva a que
 
 ## Come funziona il mondo
 
-L’unica cosa soprannaturale del mondo è questa: **un racconto ripetuto a lungo prende corpo, e un racconto scritto con l’inchiostro vivo resta fermo.** Tutto il resto è un medioevo semplice.
+L’unica cosa soprannaturale del mondo è l’**inchiostro vivo**: affiora dalla terra, prende vita, e diventa ciò che di lui si racconta. **Ciò che è raccontato prende forma, ciò che è scritto resta fermo.** Tutto il resto è un medioevo semplice.
 
-### I racconti che prendono corpo
+### Come nasce una creatura
 
-- Una creatura nasce quando la gente di un luogo racconta la stessa storia per generazioni. Nasce nel luogo del racconto e gli resta legata.
-- Finché il racconto è solo a voce, la creatura cambia piano con lui: per questo le versioni della gente non coincidono mai del tutto.
-- Una creatura ha un corpo solo. Finché quel corpo è fermo in una pagina, il racconto non può dargliene un altro.
-- I racconti non creano persone, oggetti o luoghi: solo creature. Nessuno nel mondo sa perché.
+Regola approvata da Valerio il 21 dicembre 2026 (D-042): prima la creatura, poi il racconto.
+
+1. **La sorgente.** L’inchiostro vivo affiora dalla terra in pochi luoghi: una polla nera in fondo a un lago, sotto le radici di un cedro, in una grotta. Nessuno lo crea. Nome proposto in inglese: *inkwell*, che è anche la parola per calamaio.
+2. **La cosa senza racconto.** Attorno a una sorgente l’inchiostro prende vita. È una cosa vera, ma senza forma stabile: un’ombra nell’acqua, qualcosa che si muove tra i tronchi. È pericolosa perché nessuno sa cosa farà.
+3. **La testimonianza.** Chi la incontra e sopravvive racconta ciò che ha visto. I racconti della gente non sono invenzioni: sono testimonianze, cresciute di bocca in bocca.
+4. **Il racconto dà forma.** Il racconto condiviso fissa la creatura: le dà un aspetto, delle abitudini, un punto debole. La creatura diventa ciò che di lei si racconta. Nasce nel luogo della sorgente e gli resta legata.
+5. **La voce cambia, la pagina ferma.** Finché il racconto è solo a voce, la creatura cambia piano con lui: per questo le versioni della gente non coincidono mai del tutto. Scritto con l’inchiostro vivo, il racconto la ferma del tutto.
+
+Conseguenze:
+
+- Non conta quante volte si racconta: conta che ci sia una sorgente. Senza sorgente non nasce niente, e ogni sorgente dà una creatura sola.
+- Una creatura ha un corpo solo. Finché quel corpo è fermo in una pagina, la sorgente resta quieta.
+- Le creature sono fatte di inchiostro: sanguinano nero, non muoiono mai, la pioggia forte indebolisce chi è fatto d’inchiostro.
+- Un racconto breve dà una creatura povera. Chi racconta per paura racconta corto: “la paura scrive corto”. Per questo le creature nate da un terrore (il nunda) sono le peggiori, e per questo tagliare una pagina fa un mostro.
+- L’inchiostro fa solo creature, non persone, oggetti o luoghi. Una persona si può scrivere, ma costa la voce di chi la scrive.
+- L’inchiostro grezzo di una sorgente non scrive. Scrive solo quello che ha già portato un racconto: per questo il protagonista lo recupera soltanto sciogliendo una correzione.
+- Scrivenhold sorge sulla sorgente più grande. Lì un uomo scoprì che scrivere un racconto con quell’inchiostro lega la creatura alla pagina.
 
 ### L’inchiostro vivo
 
