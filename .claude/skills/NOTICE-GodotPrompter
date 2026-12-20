@@ -6,3 +6,8 @@ Changes made for GameStudio: the "Related skills" references now point to the
 skills of this repository (dialogue-systems, localize, camera-systems,
 godot-animation) instead of GodotPrompter skills that are not installed here,
 and dialogue-manager carries a note on the Dialogue Manager version in addons/.
+
+Added later (same commit 27fb5b2): state-machine/, ability-system/, ai-navigation/ and
+multithreading/. Change: a section "Nota di GameStudio: skill correlate in questo
+repository" was appended to each SKILL.md, mapping GodotPrompter skills that are not
+installed here onto the skills of this repository.

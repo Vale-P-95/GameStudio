@@ -30,3 +30,21 @@ Copiate senza modifiche; dettagli, costi e avvertenze in `docs/third-party/claud
 - `dialogue-manager` e `phantom-camera` da [GodotPrompter](https://github.com/jame581/GodotPrompter) (commit 27fb5b2, licenza MIT:
   vedi `LICENSE-GodotPrompter` e `NOTICE-GodotPrompter`). Uso degli addon Dialogue Manager e Phantom Camera presenti in `addons/`.
   Modifiche minime: i rimandi ad altre skill puntano a quelle di questo repository, più una nota sulla versione di Dialogue Manager.
+
+## Skill per il fantasy RPG open world (aggiunte il 20/12/2026)
+
+Dettagli, licenze e motivi delle esclusioni in `docs/third-party/claude-plugins.md` (sezione "Skill per il fantasy RPG open world").
+
+- Open world: `godot-genre-open-world` (streaming a chunk, floating origin, HLOD, stato persistente, punti di interesse),
+  `godot-scene-management` (caricamento asincrono di scene e risorse), `multithreading` (WorkerThreadPool, caricamento in thread).
+- Combattimento action e boss: `godot-combat-system` (hitbox/hurtbox, danni, i-frame, combo), `design-action-combat`
+  (finestre di schivata e parata, postura, lock-on, test deterministici), `game-bosses` (boss a fasi, creature a più parti,
+  attacchi leggibili), `state-machine` (stati del giocatore, delle creature e delle fasi del boss).
+- Sistemi RPG: `godot-genre-action-rpg` (statistiche, loot, equipaggiamento), `godot-quest-system` (missioni),
+  `godot-inventory-system` (inventario, equipaggiamento, crafting), `ability-system` (abilità, buff e debuff, stati alterati).
+- Creature: `ai-navigation` (NavigationAgent3D, pattuglie, inseguimento).
+
+Fonti: [gd-agentic-skills](https://github.com/thedivergentai/gd-agentic-skills) (commit db004d7, LGPL-3.0:
+`LICENSE-gd-agentic-skills`, `NOTICE-gd-agentic-skills`), [GodotPrompter](https://github.com/jame581/GodotPrompter)
+(commit 27fb5b2, MIT) e [MengTo/Skills](https://github.com/MengTo/Skills) (commit b94a46d, MIT: `LICENSE-MengTo-Skills`,
+`NOTICE-MengTo-Skills`). Ogni skill Godot termina con una tabella che rimanda alle skill di questo repository.
