@@ -33,18 +33,17 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 ---
 
 ### Bonnacon
-*Ambigua · Chase · grande, circa 1,8 m al garrese, 3 m di lunghezza*
+*Ambigua · Pact · grande, circa 1,8 m al garrese, 3 m di lunghezza*
 
 **Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A large legendary grazing bull-beast, about 1.8 m at the shoulder and 3 m long, twice the bulk of a farm bull, a human herder beside it for scale; calm, wary, gentle posture, head slightly lowered, ears turned back toward the viewer. Barrel-shaped torso, heavy shoulders, high hump, shorter hindquarters, thick legs with broad cloven hooves, broad flat muzzle, small amber eyes with long lashes. Short tawny-straw hide `#D8B35A` with darker sienna shading on legs and belly, faint scars on the flanks. A very long flowing pale-blond horse mane runs from forehead to withers, in heavy wavy locks. Signature trait exaggerated by 30%: horns that curve backward and curl into tight closed spirals beside the ears, clearly harmless, ridged ivory with darker tips. Hindquarters and back legs charred like burnt wood, cracks glowing orange-gold with embers, thin grey smoke rising. Pose: grazing peacefully, mid-chew, scorched patches of grass behind it. Setting: wide dry grassy plain with low hills and boulders, dusty sky, late afternoon. Low warm sun from the left, soft cool fill, gold rim light on the mane. Full body, three-quarter front view, camera at shoulder height, 50 mm lens, subject centred. Original design, no text, no logos, no saddle or harness, not a bison or yak copy, not resembling any existing game or film creature.
 
 **Comportamento nel mondo.** Pascola tranquillo sugli spazi aperti e non attacca per primo. Se qualcosa lo insegue fugge al galoppo e lascia una scia bruciante che può coprire una distanza enorme. Per questo ha bisogno di pianura libera davanti a sé. Lascia a terra strisce di erba bruciata, che i villaggi vuoti usano come segnale di dove passa. Vede in Wren un possibile inseguitore e si tiene a distanza; teme il fuoco della sua stessa scia solo quando è bloccato in un angolo.
 
-**Combattimento o prova.** Chase, la Resolve scende quando lo si raggiunge senza farsi bruciare.
-- Fuga: parte al galoppo (tell: abbassa la testa e le orecchie vanno all'indietro). Va seguito sul lato, mai da dietro.
-- Scia bruciante: sterco ardente lasciato dietro (tell: fumo sulla groppa e puzzo acre che precede). Si schiva uscendo dalla linea.
+**Combattimento o prova.** Pact: si cataloga senza inseguirlo, come consiglia la sua storia (decisione della trama in `design/narrative/capitoli-atto2.md`, HP-3).
+- Via principale: offrirgli un pascolo aperto e protetto, senza inseguirlo. La Resolve scende mentre pascola tranquillo.
+- Via alternativa: rincorrerlo sul fianco, mai da dietro. Fuga al galoppo (tell: abbassa la testa e le orecchie vanno all'indietro).
+- Scia bruciante: sterco ardente lasciato dietro (tell: fumo sulla groppa e puzzo acre che precede). Chi lo insegue da dietro finisce nella scia; si schiva uscendo dalla linea.
 - Parti rompibili: nessuna; le corna ripiegate non sono armi.
-- Chiudere le vie di fuga con rocce, recinti o burroni lo ferma.
-- Via alternativa Pact: un pascolo aperto e protetto, offerto senza inseguirlo, lo calma. La lotta resta possibile ma lenta.
 - Azione del racconto: fermarlo in un luogo senza spazio per correre, così l'arma non ha dove scorrere.
 
 **Pagina.**
@@ -119,6 +118,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 **Comportamento nel mondo.** Pacifico, non fa male a nessun essere vivente. Si mostra di rado, solo nei tempi di grande virtù, ed evita i luoghi governati da sovrani ingiusti. Appare all'improvviso nelle pianure fertili e nei giardini dei re saggi, e poi sparisce per secoli. Con Wren è cauto: si lascia vedere solo se Wren ha già fatto bene, e si ritira se lo sente nell'ingiustizia.
 
 **Combattimento o prova.** Trial, la prova è lunga e fatta di gesti giusti.
+- Condizione: compare solo se nella lite di S-PI1 il campo è tornato a chi ne aveva diritto (`design/narrative/capitoli-atto2.md`, HP-9). Non si combatte e non si insegue. Torna nell'epilogo, a Scrivenhold.
 - Pazienza: seguirlo senza farsi vedere, mai inseguirlo.
 - Dimostrare giustizia: un gesto equo verso un villaggio (per esempio restituire una terra a chi la reclamava).
 - Rispondere a una domanda sul governo con gli appunti giusti.
@@ -218,6 +218,4 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 | "Of all prey, it loves men." | heard | Ascoltare: i capifamiglia che ne parlano a bassa voce | Dedurre: ossa di viandanti presso la sua postazione |
 
 **Note.**
-- Il Qilin appare "solo dove si governa con giustizia" (regioni-e-creature.md) ma il consiglio dei capifamiglia è un potere discutibile: da chiarire dove e come si incontra.
 - Il bestiario dà alla manticora "terre lontane e calde"; qui è collocata nelle Hollow Plains come creatura corretta, quindi la scheda dice "pianure aperte", coerente con la sua riga nel bestiario.
-- Il Bonnacon è ambiguo ma la via principale è Chase (fugge), non Pact: coerente con le Quattro vie ma da confermare.
