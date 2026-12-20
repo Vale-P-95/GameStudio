@@ -1,0 +1,258 @@
+# Generated from design/narrative/act3-pulpwater-stillmere-script.md: edit the script, not this file.
+# `Story` is a placeholder state object, see the hooks tables in the scripts.
+
+~ c8_rest
+A fire. The book closed beside you. You are tired enough to remember.
+You remember one thing from when you were small.
+A window. Rain on it. A hand guiding yours across a page.
+You know it by heart. It never changes.
+Wren: It never changes. Not a word. Not the order of the words.
+Wren: Pim tells one tale three ways before breakfast. I have told myself this one the same way for a year.
+if Story.clue_storm
+	Wren: Rain on a window. And rain is the one thing that makes me ill.
+if Story.tessel_read_page
+	Wren: Tessel said my page was in the book. I said she was lying.
+Three feathers in the satchel, the colour of copper. “Burn one when you have a question you can bear.”
+- Burn the first feather
+	=> c8_feather
+- Not yet
+	The fire burns down. The words do not change. You can come back to this.
+	=> END
+
+~ c8_feather
+The feather takes the flame without smoke. The sky above the fire goes dark, then bright.
+Wings wide enough to carry an ox. A dog’s head, a lion’s claws, feathers like beaten copper.
+Simurgh: Who taught you that memory?
+Wren: Nobody taught it to me. It is mine.
+Simurgh: Is a thing yours because nobody remembers giving it to you?
+Simurgh: Who made her paper? Who kept her keys?
+Wren: Master Bren kept the keys. At the Archive.
+The Simurgh lowers one wing to the ground, like a ramp.
+$> Story.feather_burned(1)
+$> Story.travel("archive")
+=> END
+
+~ c8_bren
+Master Bren: You came on a… No. Don’t tell me. I keep registers, I don’t keep secrets. Badly, both.
+Wren: She had a place where she made her paper. You have the keys.
+Master Bren: Pulpwater Mill. Yes. She went there to think. I went there to copy.
+Master Bren: Her rough drafts. Common ink. She wrote them long and I copied them fair, and then she cut them.
+Master Bren: I knew she cut them. Forgive me. I said nothing for forty years. It was a long nothing.
+- Why did you never open the mill after she died?
+	Master Bren: Because of what I thought I’d find. A cradle. Small clothes. I’m a foolish old man.
+	Master Bren: You have her way of looking. I counted the years. They nearly fit.
+- You think I am your child
+	Master Bren: I have thought it every morning since you could carry a ledger. Forgive me.
+	Master Bren: I never asked her. One doesn’t, with Neride. One copies.
+Master Bren: Here. The big one is the door. The small one is her desk. I never used the small one.
+$> Story.give_item("mill_keys")
+Master Bren: I loved her, you see. I’m telling you because I never told her, and the keys are the same thing.
+=> END
+
+~ c8_mill
+Paper everywhere. On lines, in stacks, pressed under stones. Brown ink, the plain kind.
+You can read every word. None of it moves.
+Wren: “Hodag. Hides near the cut woods and frightens the woodcutters without ever coming close.”
+Wren: “A timber merchant swore he had caught one, and showed it at a fair, behind a curtain.”
+Wren: That is a whole page. The book has three words.
+Wren: Kappa. Kelpie. Tarantasio. Every one of them longer than the book.
+In the margin of each, the same small hand: “Cut to here. Forgive me.”
+- Read the draft of Ḫumbaba
+	Wren: “Set over the cedars by the god of the wind. Killed doing what he was set to do.”
+	Wren: She knew. She wrote it down and then she cut it down.
+- Read the last sheet on the line
+	Wren: “To whoever reads after me: do not trust my short pages.”
+	Wren: She wrote that in the book too. In the margin. I thought it was modesty.
+- Go up to the desk
+	=> c8_desk
+=> c8_mill
+
+~ c8_desk
+A desk under a window. Rain on it.
+You have never been in this room. You know where the inkwell is without looking.
+$> Story.use_item("mill_keys")
+One sheet in the drawer. Plain ink. Her hand, slower than usual.
+Wren: “Wren. A small name, so that it can be said quickly when there is danger.”
+Wren: “Remembers one thing from childhood. A window. Rain on it. A hand guiding a hand across a page.”
+The words on the sheet and the words in your head are the same words.
+Wren: Not like them. Them.
+Wren: “Bleeds black and will think nothing of it. Sickens in the rain. Is not in any register.”
+Wren: “Reads aloud what the rest of us have agreed to forget.”
+if Story.tessel_read_page
+	Wren: Tessel read me this. In a hut that smelled of fish glue. I told her she was a liar.
+A line struck through, once, with care. You can still read it.
+Wren: “Goes out to find the creatures, and bring them back into the book.”
+Wren: And over it: “and bring them home.”
+The last line is ruled and empty. In the margin: “Not mine to write.”
+Wren: She was writing a person. It costs the writer’s voice. Everyone knows that. It is the first rule.
+Wren: She sat down at her desk at the Archive to copy this in living ink. And she got to the last line.
+Wren: I found her. I picked up the page in front of her. It was blank to me.
+Wren: Nobody can read their own page.
+- Take the draft with you
+	$> Story.draft_kept = "carried"
+	$> Story.give_item("wren_draft")
+	It folds in four. It weighs nothing. You put it next to the feathers.
+- Leave it where she left it
+	$> Story.draft_kept = "left"
+	You close the drawer. Some things belong to a desk.
+=> c8_sheet
+
+~ c8_sheet
+$> Story.open_menu("character_sheet")
+Wren. Page the last. In the hand of Neride Auvenn, the Chronicler.
+if Story.clue_blank_page
+	Could not read the page on her desk. It was this one.
+if Story.clue_wild_man_page
+	The Wild Man turned to a page and found it white as milk. He had found you.
+if Story.clue_not_in_register
+	Not in the Redactor’s list. Not in Master Bren’s registers. Pages are not people, to a register.
+if Story.clue_storm
+	Sickens in the rain. Ink runs.
+if Story.clue_brother
+	A Warden said “brother”. It was being exact.
+Last line: empty.
+$> Story.reveal_sheet()
+=> c8_plain
+
+~ c8_plain
+Simurgh: She asked me to watch you. I have watched you since the cell with the candle.
+Wren: You speak plainly now.
+Simurgh: You can bear it now. That was the only rule.
+Wren: I am a page.
+Simurgh: You are the last page. You are also standing in a yard with wet boots. Both are true.
+Simurgh: She cut every tale she wrote, because she was told to. Then she wrote one she would not cut.
+Simurgh: She gave you one true memory. Hers. The day she was taught to write.
+- Why leave the last line empty?
+	Simurgh: Because a page with a last line is finished. She wanted you to be able to go on.
+- Who wrote the first page?
+	Simurgh: A frightened man. You will meet him. Not yet.
+Simurgh: You have catalogued. You have written in margins. Margins can be cut off.
+Simurgh: Now do what she did here and never dared do there. Put the whole tale in the page.
+Simurgh: Rewrite. Aloud, in front of someone who knows the tale. The ink will hold what is agreed.
+$> Story.teach("rewrite")
+Simurgh: Start where you started. There is a lake with three words on it.
+Simurgh: Two feathers. Do not burn one to ask what you already know.
+=> END
+
+~ c9_landing
+Pim: You’re back! You look different. Did you get taller? No. You look like you slept.
+Wren: I found out why my pages are short.
+Pim: Because whoever wrote them never asked Gran.
+Wren: She asked. She wrote it all down, and then she was made to cut it.
+if Story.pim_guides
+	Pim: I showed you where the hodag drinks. You wrote three words. I counted.
+else
+	Pim: I followed you for a week and you wrote three words a beast. I counted.
+Pim: The lake’s wrong since you put the dragon in the book. No fever, fine. No fish either.
+Pim: The reeds don’t know which way to grow. Gran says a lake wants its owner.
+- I can write it whole now
+	Pim: Whole like Gran’s, or whole like the boatmen’s? They’re not the same whole.
+- What do the boatmen say?
+	Pim: Ask at the ferry. They’ll tell you for free. You can’t stop them.
+$> Story.first_lines_quest = true
+=> END
+
+~ c9_two_tales
+Ferryman: The dragon had the lake hundreds of years. Hid in the shallows. Breathed fever on us.
+Ferryman: Then a knight rode down for the glory of it and killed the thing. First lord of Wyrmcrest.
+Ferryman: That’s why there’s a serpent on the gate. And the lake sank after, and the bones are in the shrine.
+if Story.heard_gran
+	Pim: That’s not how I told you at the drying racks. There’s no knight in Gran’s.
+if Story.gran_told
+	Wren: Gran says a holy man came down to help the boatmen. No horse. No glory.
+	Ferryman: Gran’s people say that. Gran’s people never had a crest to polish.
+Wren: Both tellings agree on the lake, the reeds, the fever, the fear of drained marshes, the bones.
+Wren: They disagree on one line. I have to write one line.
+- Write the boatmen’s telling: a knight, for glory
+	$> Story.tarantasio_version = "boatmen"
+	Ferryman: Write it big. He’d have liked that.
+- Write Gran’s telling: a holy man, to help [if Story.gran_told /]
+	$> Story.tarantasio_version = "gran"
+	Pim: She’ll pretend she doesn’t care. Then she’ll ask you to read it twice.
+Wren: Then I read it at the lake. Aloud. Come and tell me if I get it wrong.
+=> END
+
+~ c9_rewrite
+The page says: “Tarantasio. Devours. Fouls the air. Kill.”
+You do not strike the words out. You write around them until they are small.
+Wren: For centuries the dragon held the lake and the land around it.
+Wren: It lies in the shallows, among the reeds. Its breath brings the fever.
+Ferryman: And it’s feared of them that drain marshes. Put that.
+Wren: It fears those who drain the marsh.
+if Story.tarantasio_version == "gran"
+	Wren: A holy man came down to help the boatmen, and stopped it.
+else
+	Wren: A knight came down for glory, and killed it, and his house wears a serpent still.
+Wren: After, the lake sank into the ground, and great bones are shown in a shrine.
+$> Story.rewrite("tarantasio")
+The ink lifts off the page like mist off water. The page stays written. Both things happen.
+The lake swells. Something long turns over in the shallows, green and gold and the brown of old reeds.
+Pim: It’s got colours. It never had colours.
+It looks at the shore. The shore holds its breath. It breathes out, away from the houses.
+The reeds nearest it turn yellow. The rest of the lake goes very still, the way it used to.
+Wren: It is still dangerous. Nobody should swim there. Nobody ever should have.
+Pim: It’s a dragon. It’s meant to be dangerous. It’s just meant to be dangerous there.
+$> Story.upgrade_passage("tarantasio")
+$> Story.warden_returned("stillmere")
+=> END
+
+~ c9_ilda
+Lady Ilda: I asked you to bring the dragon to the page. You have brought it back to my lake.
+Wren: To its lake. The page is whole. It has a place again, and the place is not your villages.
+if Story.tarantasio_version == "gran"
+	Lady Ilda: And my ancestor is gone from the tale. A holy man. On foot.
+	Lady Ilda: Four hundred years of shields, and the first one was painted by a liar.
+else
+	Lady Ilda: And my ancestor killed it. You wrote that. Yet there it swims.
+	Wren: Tales take shape. He killed it in the tale. The tale is whole, so the dragon is too.
+	Lady Ilda: Then my house is founded on a death that did not hold.
+Lady Ilda: I bought a guard from the Redactor so that I would owe nothing to a legend.
+Lady Ilda: You took the bars off my kelpie. He was gracious. He sent me your hodag in its place.
+Lady Ilda: It gores poachers. In spring it gored a boy who was not a poacher.
+- Give it back. You have a Warden now
+	$> Story.ilda_choice = "returned"
+	Lady Ilda: And owe my safety to a dragon. My grandfather would choke.
+	Lady Ilda: Take the bars off it, then. I will write to Ostrand that Wyrmcrest keeps its own marsh.
+	=> c9_hodag
+- Keep what you paid for. He will come to collect
+	$> Story.ilda_choice = "kept"
+	Lady Ilda: He always does. Politely.
+	Lady Ilda: I will keep it. A lady who can choose between two monsters is still choosing.
+	=> END
+
+~ c9_hodag
+After the fight at the gate. The hodag lies on its side, spines flat, four black bars across its page.
+$> Story.unredact("hodag")
+$> Story.gain_ink(3)
+Under the bars, your own first lines. “Horned, with a row of spines down its back.”
+Wren: “Bellows, but keeps away from those who fell the trees.” It never came close to anyone.
+Wren: What is told takes shape. What is written stays.
+Wren: Hodag. Three lines were mine. Here is the rest, from her draft.
+$> Story.rewrite("hodag")
+It gets up, shakes itself, bellows once at nobody, and walks off toward the cut woods.
+Lady Ilda: It never even looked at the gate.
+=> END
+
+~ c9_wild_man
+if Story.wild_man_choice == "spare"
+	Wild Man: Lake smells right again. Fever smell, where it should be. I came down to say so.
+	Wild Man: You left me out of your book. I didn’t forget. Wild folk don’t.
+	Wren: I would write you whole now, if you wanted. I know how.
+	Wild Man: Don’t want. Sit. Eat.
+else
+	The page says: “Wild.” One word, and a great deal of white.
+	Wren: Covered in hair, a club on his shoulder. Kind, unless wronged.
+	Wren: He taught the herders to make butter and cheese, forty winters, and kept his last secret.
+	Wren: He is glad in the rain and sorrowful in the sun, for he knows the weather will turn.
+	$> Story.rewrite("wild_man")
+	The woods smell of smoke and sour milk. He is sitting on the log as if he never left it.
+	Wild Man: One word. You kept me a whole season on one word.
+	Wren: I was told one word was safer.
+	Wild Man: Safer for who? Did you put the cheese in?
+	Wren: I put the cheese in.
+	Wild Man: Then sit. Eat.
+He cuts the cheese with his thumb. It is very good. Nobody speaks for a while.
+Wild Man: You still smell of book. That’s no insult. I know what kind of book now.
+Wild Man: Somebody will have to read you one day. Sit still when they do. It tickles.
+$> Story.save_at_rest()
+=> END

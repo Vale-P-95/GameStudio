@@ -176,3 +176,18 @@ Aggiornamento del 20 dicembre 2026, verifica con le skill e allineamento con le 
 - Tarantasio: qualcuno lo fermò (un cavaliere oppure un sant'uomo, secondo chi racconta) e dopo l'impresa il lago si ritirò nella terra.
 - Poteri confermati dal progetto delle meccaniche: Bellow (hodag), River grip (kappa), Marsh breath (Tarantasio).
 - Verifiche: `design/narrative/coherence-checks.md`, `docs/narrative/2026-12-20-consequence-audit.md`. Le 34 missioni sono anche in forma di dati in `design/narrative/quests/`.
+
+### Atto III, dalla sceneggiatura in inglese (20 dicembre 2026)
+
+- Nomi approvati da Valerio: Lord Halvard Fell, Maren, Old Tam, Old Edda. Nomi nuovi proposti: Ansa e Dorric (capi delle due rive dei Narrows), Corwen (rivale di Tessel tra gli Unbound), Edmer Reed (il vero nome dell'Autore).
+- La brutta copia della pagina di Wren è in inchiostro comune, a Pulpwater Mill, nel cassetto della scrivania. L'unico ricordo di Wren è della Compilatrice: il giorno in cui le insegnarono a scrivere. Master Bren credeva che Wren fosse suo figlio, e non lo è.
+- Riscrivere si fa ad alta voce, davanti a qualcuno che conosce il racconto. Le riscritture della storia principale non consumano inchiostro vivo.
+- Stillmere: Tarantasio torna intero e ha un posto, il lago. Il kelpie di Lady Ilda è stato sciolto in M-03; dopo l'atto I il Correttore le presta l'hodag corretto all'approdo. Lei lo restituisce (e cambia lo stemma) oppure se lo tiene (e l'hodag corretto fa la guardia a Scrivenhold).
+- L'uomo selvatico vive nei boschi fitti della valle che sale dal lago verso i pascoli alti: è lo stesso luogo dei "boschi in salita" e delle "valli d'alta montagna" della scheda del bestiario.
+- The Narrows: una custode delle maree conta le notti su una corda annodata. L'adaro corretto era stato comprato da Ansa per affondare le barche di Dorric. Il Bakunawa non si combatte: sputa la luna davanti al rumore delle due rive, e torna ogni dodici notti. Gli Unbound si dividono: Corwen vuole il serpente come arma; se Wren gli dà ragione, Tessel lascia gli Unbound.
+- Scilla non si combatte e non si lega: si sceglie cosa perdere, sei rematori oppure il carico.
+- The Floe (facoltativo): Calla tiene in un astuccio le righe tagliate, legate con filo rosso. La più vecchia è della mano di Ostrand: la sua prima correzione, sul kelpie, trent'anni fa.
+- Scrivenhold: i due lamassu lasciano passare chi legge una pagina intera. Il nue corretto ("fa ammalare i nemici della Cancelleria") si è posato sul tetto della Cancelleria. Ostrand taglia la cucitura della prima pagina con un tagliacarte. Se ha dubitato si fa da parte e sveglia il quartiere; se no, l'Autore lo cancella con quattro righe nere, e nell'epilogo Calla gliele toglie.
+- L'Autore: le tre righe cadono davanti a Ḫumbaba (giusto), alla luna che torna (eterno), agli appunti e alla frase cancellata della Compilatrice (senza errore). Le righe che si era tolto: scrivano in una città sul mare, nella casa di un re; teneva l'elenco di chi veniva divorato dal nunda; aveva paura. Il nunda è la seconda pagina del libro.
+- Le tre piume: la prima porta Wren da Master Bren, la seconda lo guarisce a Scrivenhold, la terza porta le righe mancanti dell'Autore.
+- Ultima riga di Wren: "And read aloud, so that the tales would go on." L'ultima immagine: Wren insegna a leggere a Pim, all'Archivio.

@@ -191,7 +191,7 @@ do Slice.save_at_rest()
 
 ### 2.1 You smell of book
 
-The sloping woods above the marsh. The Wild Man blocks the path, club on his shoulder, and sniffs. Clue 4. He teaches tracking. Then he leafs through the Bestiary out of curiosity and stops at his own page. Clue 5: he says it is blank. Wren can read one word on it.
+The thick woods of the valley that climbs from the marsh to the high pastures. The Wild Man blocks the path, club on his shoulder, and sniffs. Clue 4. He teaches tracking. Then he leafs through the Bestiary out of curiosity and stops at his own page. Clue 5: he says it is blank. Wren can read one word on it.
 
 ```
 ~ s2_wild_man

@@ -151,3 +151,10 @@ Correzioni fatte dopo la verifica:
 - **S-ST2 è a tempo.** Se la notte passa, la missione fallisce senza bloccare M-10: mancano solo i tamburi dei menehune.
 - **Nessun personaggio può morire per mano del giocatore**, quindi nessuna missione resta senza chi la assegna.
 - **Chi legge nel finale.** Se F-02 e F-03 non vengono giocate, legge Master Bren oppure Pim, come già previsto.
+
+## Precisazioni nate con l’atto III
+
+- **M-04 nella prima versione giocabile.** Nel gioco completo M-04 richiede M-03. La prima versione giocabile salta M-03: lì M-04 si apre dopo M-02, e la lettera di Lady Ilda sostituisce l’udienza alla rocca. Il kelpie corretto e la prima scorta di inchiostro arrivano con il gioco completo.
+- **La creatura di Lady Ilda in M-09.** Il kelpie viene sciolto in M-03. Dopo l’atto I il Correttore le presta l’hodag che ha corretto all’approdo: è questa la creatura che lei restituisce oppure si tiene.
+- **Chi legge nel finale.** Legge Tessel se il giocatore l’ha appoggiata in F-03, altrimenti Master Bren. Pim è nell’ultima immagine: è la persona a cui Wren insegna a leggere.
+- **Il finale non si blocca mai.** I tre racconti che servono contro l’Autore sono sempre disponibili: la luna viene da M-10, che è obbligatoria, gli appunti della Compilatrice sono nel libro dal prologo, e il racconto di Ḫumbaba è tra le brutte copie di Pulpwater Mill anche per chi ha saltato Cedar Deep.
