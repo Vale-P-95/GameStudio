@@ -53,7 +53,7 @@ Stillmere · circa il 5% · competenza: “so fare questo mestiere”
 
 1. **1-1.** Arrivo sulla strada rialzata, nella nebbia. Al villaggio nessuno esce dopo il tramonto: versi dalle paludi, un odore che fa lacrimare.
 2. **1-2.** All’approdo, tra gli avvisi, un’ordinanza della Cancelleria: dentro le mura di Scrivenhold non si tengono gatti. I barcaioli ne ridono. **(nuovo)** Terzo indizio sull’Autore.
-3. **1-3.** Pim, dodici anni circa, si offre come guida. Il giocatore sceglie se farsi mostrare le tracce oppure cercarle da solo con Pim che segue.
+3. **1-3.** Pim, dieci anni circa, si offre come guida. Il giocatore sceglie se farsi mostrare le tracce oppure cercarle da solo con Pim che segue.
 4. **1-4.** Tre osservazioni nei Cut Woods: le impronte con le spine, l’odore, il muggito da lontano. Ognuna aggiunge una riga in inchiostro comune alla pagina.
 5. **1-5.** Lo scontro nella radura. Al primo colpo subito Wren sanguina nero, e non ci fa caso. Indizio 3. Pim sì, e non dice niente.
 6. **1-6.** L’hodag a terra. Wren pronuncia la formula e la creatura torna sulla pagina. Primo Passo: Bellow.
