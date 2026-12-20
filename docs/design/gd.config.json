@@ -3,7 +3,7 @@
     "design/narrative/dialogue/*.dialogue"
   ],
   "flag_set_patterns": [
-    "(?:\\bset|\\$>)\\s+(?:Slice|Story)\\.(\\w+)\\s*="
+    "\\$>\\s+(?:Slice|Story)\\.(\\w+)\\s*="
   ],
   "flag_read_patterns": [
     "(?:if|elif)\\s+(?:Slice|Story)\\.(\\w+)\\b(?!\\()"

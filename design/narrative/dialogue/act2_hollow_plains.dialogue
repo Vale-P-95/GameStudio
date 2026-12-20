@@ -9,7 +9,7 @@ It lowers its horn at you. It holds it there. Then it raises it again, slowly.
 It lowers it. It raises it. The bell rings each time.
 Wren: You are choosing something. I do not know what the choices are.
 The haetae lies down in the road and goes on watching you.
-do Story.add_note("haetae", "hesitates")
+$> Story.add_note("haetae", "hesitates")
 => END
 
 ~ c6_council
@@ -25,7 +25,7 @@ First Head: You needed a book for that?
 Second Head: Kill it and go. And keep off the east road. We have a guard there for the curious.
 Wren: A guard that sings, I am told. Like a flute and a trumpet at once.
 First Head: The Redactor was kind enough to lend it.
-set Story.council_quest = true
+$> Story.council_quest = true
 => END
 
 ~ c6_bonnacon
@@ -35,12 +35,12 @@ Hunter: Burns? It’s a cow.
 - Let it graze
 	The bonnacon lifts its head, looks at you both, and goes back to the grass.
 	Wren: It does not attack first. I will write that. The burning, I do not need to see.
-	do Story.add_note("bonnacon", "never_first")
+	$> Story.add_note("bonnacon", "never_first")
 - Help them drive it
 	The bonnacon does not lower its horns. It runs. What it leaves behind it is on fire.
 	Hunter: My legs! My legs!
 	Wren: “Flees. Leaves a burning trail a long way behind it.” Noted. At some cost.
-	do Story.add_note("bonnacon", "burning_trail")
+	$> Story.add_note("bonnacon", "burning_trail")
 => END
 
 ~ c6_old_woman
@@ -48,16 +48,16 @@ Old Woman: Read me yours first. I like to know how short they’ve made it.
 Wren: “Immense. Swallows everything.”
 Old Woman: Three words for a thing that ate the world. Sit. Mine has a middle.
 Old Woman: It swallowed people and beasts until one woman was left. With child. Hidden, like me.
-do Story.add_note("khodumodumo", "one_woman_hid")
+$> Story.add_note("khodumodumo", "one_woman_hid")
 Old Woman: Her son was born and stood up a grown man the same day. He went out and killed it.
 Old Woman: Then he cut the belly open. And they all walked out. Alive. Every one.
-do Story.add_note("khodumodumo", "belly_holds_them_alive")
+$> Story.add_note("khodumodumo", "belly_holds_them_alive")
 Wren: Alive. Then the nine villages are not dead. They are inside.
 Old Woman: That’s the middle. Do you want the end?
 - Tell me the end
 	Old Woman: The people he saved were afraid of him. A man born grown, who cut open the sky.
 	Old Woman: They tried to kill him. More than once. He got away each time by changing his shape.
-	do Story.add_note("khodumodumo", "the_saved_feared_him")
+	$> Story.add_note("khodumodumo", "the_saved_feared_him")
 	Old Woman: Nobody tells that part. It doesn’t make anybody look well.
 - I have enough
 	Old Woman: You’ll get the end anyway. Everybody does who does the middle.
@@ -65,26 +65,26 @@ Old Woman: That’s the middle. Do you want the end?
 
 ~ c6_manticore_after
 The manticore lies on its side. Its face is a tired man’s face. The bars lift off under your hand.
-do Story.unredact("manticore")
-do Story.gain_ink(3)
+$> Story.unredact("manticore")
+$> Story.gain_ink(3)
 Manticore: Ah. There is the rest of me. I had a taste for travellers. Any travellers. Not only eastward ones.
-if Story.lands_done >= 1:
+if Story.lands_done >= 1
 	Manticore: I would have eaten you, little brother. But you smell of the same shelf as I do.
-	set Story.clue_brother = true
-else:
+	$> Story.clue_brother = true
+else
 	Manticore: I would have eaten you. You smell wrong. Like a meal someone wrote down.
 Wren: What is told takes shape. What is written stays.
 Wren: Manticore. Stay.
-do Story.catalogue("manticore")
+$> Story.catalogue("manticore")
 => END
 
 ~ c6_khodumodumo_approach
 The horizon is closer than it was. It has no face. It is not angry. It is only arriving.
 - Stand and fight it in the open
-	set Story.khodumodumo_path = "open"
+	$> Story.khodumodumo_path = "open"
 - Let it swallow you
 	Wren: The villages are inside, alive. Then inside is where the work is.
-	set Story.khodumodumo_path = "inside"
+	$> Story.khodumodumo_path = "inside"
 => END
 
 ~ c6_inside
@@ -99,12 +99,12 @@ Wren: It is daytime. I am going to open a door. Stand back from the wall.
 ~ c6_belly_opened
 It lies across the plain like a fallen hill. You cut where the tale says to cut.
 Light goes in. For a moment nothing comes out. Then a goat. Then a child. Then all of them.
-if Story.khodumodumo_path == "inside":
+if Story.khodumodumo_path == "inside"
 	Child: That’s the one! Came in on purpose. I told you!
 Wren: What is told takes shape. What is written stays.
 Wren: Khodumodumo. Stay.
-do Story.catalogue("khodumodumo")
-do Story.grant_passage("khodumodumo")
+$> Story.catalogue("khodumodumo")
+$> Story.grant_passage("khodumodumo")
 It goes into the book all at once, like water into sand. The page is heavy afterwards.
 Swallowed Man: Its hands. Look at its hands. They’re black to the wrist.
 Swallowed Woman: It cut the thing open and it isn’t even out of breath. What is it?
@@ -114,26 +114,26 @@ Swallowed Man: It bleeds ink. I saw. It isn’t one of us.
 A stone lands near your feet. Then another, closer.
 - I will go
 	Wren: I will go. The page stays with me. It will not come out again.
-	set Story.answer_to_saved = "left"
+	$> Story.answer_to_saved = "left"
 - You are alive because of what I am
 	Swallowed Woman: That’s what frightens us.
-	set Story.answer_to_saved = "stood"
+	$> Story.answer_to_saved = "stood"
 The haetae is sitting at the edge of the crowd. It lowers its horn. Raises it. Rings.
-set Story.driven_out = true
+$> Story.driven_out = true
 => END
 
 ~ c6_rest
-if Story.has_note("khodumodumo", "the_saved_feared_him"):
+if Story.has_note("khodumodumo", "the_saved_feared_him")
 	Wren: The old woman told me the end. I wrote it in the margin. I did not think it was about me.
-else:
+else
 	Wren: Nine villages. Not one of them said a word I can write down.
 Tessel: They threw stones at the one who cut the belly. They always do. It’s in the tale.
-if Story.answer_to_saved == "stood":
+if Story.answer_to_saved == "stood"
 	Tessel: I heard you answered them back. Good. Somebody should say it once.
 Wren: In the tale he got away by changing his shape.
 Tessel: And what shape are you going to change into, apprentice?
 Wren: I do not know that I have another.
 Tessel: Where I’m from we say: the river remembers the road. You’ll come back to that one.
 You read the pages aloud, in order. Khodumodumo’s takes a long time. It pulls.
-do Story.save_at_rest()
+$> Story.save_at_rest()
 => END

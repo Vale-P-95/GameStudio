@@ -179,7 +179,7 @@ Aggiornamento del 20 dicembre 2026, verifica con le skill e allineamento con le 
 
 ### Atto III, dalla sceneggiatura in inglese (20 dicembre 2026)
 
-- Nomi approvati da Valerio: Lord Halvard Fell, Maren, Old Tam, Old Edda. Nomi nuovi proposti: Ansa e Dorric (capi delle due rive dei Narrows), Corwen (rivale di Tessel tra gli Unbound), Edmer Reed (il vero nome dell'Autore).
+- Nomi approvati da Valerio: Lord Halvard Fell, Maren, Old Tam, Old Edda. Approvati anche i nomi dell'atto III: Ansa e Dorric (capi delle due rive dei Narrows), Corwen (rivale di Tessel tra gli Unbound), Edmer Reed (il vero nome dell'Autore).
 - La brutta copia della pagina di Wren è in inchiostro comune, a Pulpwater Mill, nel cassetto della scrivania. L'unico ricordo di Wren è della Compilatrice: il giorno in cui le insegnarono a scrivere. Master Bren credeva che Wren fosse suo figlio, e non lo è.
 - Riscrivere si fa ad alta voce, davanti a qualcuno che conosce il racconto. Le riscritture della storia principale non consumano inchiostro vivo.
 - Stillmere: Tarantasio torna intero e ha un posto, il lago. Il kelpie di Lady Ilda è stato sciolto in M-03; dopo l'atto I il Correttore le presta l'hodag corretto all'approdo. Lei lo restituisce (e cambia lo stemma) oppure se lo tiene (e l'hodag corretto fa la guardia a Scrivenhold).

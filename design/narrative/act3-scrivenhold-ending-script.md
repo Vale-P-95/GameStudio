@@ -4,7 +4,7 @@ English script for chapter 12, “At the gates of Scrivenhold”, and chapter 13
 
 There is one ending, “The open book”. What the player chose earlier changes who is on stage and what the epilogue shows, never whether the ending is reached.
 
-One new name is proposed: the Author’s true name, **Edmer Reed**.
+One new name, approved by Valerio: the Author’s true name, **Edmer Reed**.
 
 ## Beat sheet
 

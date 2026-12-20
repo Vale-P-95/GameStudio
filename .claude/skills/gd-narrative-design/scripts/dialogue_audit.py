@@ -36,7 +36,7 @@ from pathlib import Path
 RE_TITLE = re.compile(r"^~\s+(\S+)")
 RE_JUMP = re.compile(r"=><?\s*(\S+)")
 RE_CHOICE = re.compile(r"^(\s*)-\s+(.*)$")
-RE_EFFECT = re.compile(r"^\s*(?:do|set)\s+(.+)$")
+RE_EFFECT = re.compile(r"^\s*(?:do|set|\$>>?)\s+(.+)$")  # `$>` / `$>>`: Dialogue Manager 4 mutations
 RE_LITERAL = re.compile(r"\"([A-Za-z_][A-Za-z0-9_]+)\"")
 
 
