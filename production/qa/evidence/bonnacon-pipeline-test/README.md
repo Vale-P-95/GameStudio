@@ -10,7 +10,7 @@ Test di Higgsfield (concept) → Blender 5.3.1 (modello) → Material Maker 1.8 
 | `blender_viewport_wireframe_workbench.png` | Vista solida con wireframe (Workbench). Sostituisce lo screenshot del viewport: lo schermo del PC era bloccato |
 | `../../../../assets/art/concept/creatures/bonnacon/*.png` | 4 concept Higgsfield (seedream_5_5) |
 | `../../../../assets/art/creatures/bonnacon/bonnacon.blend` | Modello con materiali (0,6 MB) |
-| `../../../../assets/art/creatures/bonnacon/build/*.py` | Script riproducibili: `00_make_ptex.py`, `01_model.py`, `02_materials.py`, `03_render.py`, `04_viewport_wire.py`, `90_preview.py` |
+| `../../../../assets/art/creatures/bonnacon/scripts/*.py` | Script riproducibili: `00_make_ptex.py`, `01_model.py`, `02_materials.py`, `03_render.py`, `04_viewport_wire.py`, `90_preview.py` |
 | `../../../../assets/art/creatures/bonnacon/materials/*.ptex` | Grafi Material Maker del pelo e del corno |
 | `../../../../assets/art/creatures/bonnacon/materials/maps/T_*.png` | Mappe PBR 1024² (BC, R, N, H) generate con il **fallback Blender** |
 
