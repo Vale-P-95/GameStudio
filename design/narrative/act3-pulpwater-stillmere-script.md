@@ -2,7 +2,7 @@
 
 English script for chapter 8, “The rough draft”, and chapter 9, “The first lines”. Same format as tabs 8 and 11 to 13. Chapters 10 and 11 are in tab 15, chapters 12 and 13 in tab 16.
 
-From this tab on the scripts use the current Dialogue Manager notation: `$>` for a state change or a call, and `if`, `elif`, `else` with no colon at the end. The older tabs still use `set`, `do` and a colon. The addon in the repository (version 4.3.0) accepts both, but marks `set` and `do` as deprecated.
+The scripts use the current Dialogue Manager notation: `$>` for a state change or a call, and `if`, `elif`, `else` with no colon at the end. In the Claude document tabs 8 and 11 to 13 still show the older notation, while their copies in the repository have been converted. The older notation is `set`, `do` and a colon: the addon in the repository (version 4.3.0) accepts both, but marks `set` and `do` as deprecated.
 
 State set in the slice (`Slice.*`) is read here as `Story.*`: the game carries it over when Act II begins.
 

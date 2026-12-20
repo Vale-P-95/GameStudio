@@ -74,4 +74,4 @@ Quando Valerio approva o corregge questa lista, i nomi vanno sostituiti in tutte
 
 Approvati da Valerio il 20 dicembre 2026: **Lord Halvard Fell**, **Maren**, **Old Tam**, **Old Edda**.
 
-Proposti con l’atto III, in attesa di conferma: **Ansa** (capo della riva sottovento dei Narrows), **Dorric** (capo della riva sopravvento), **Corwen** (rivale di Tessel tra gli Unbound), **Edmer Reed** (il vero nome dell’Autore).
+Proposti con l’atto III e approvati da Valerio il 20 dicembre 2026: **Ansa** (capo della riva sottovento dei Narrows), **Dorric** (capo della riva sopravvento), **Corwen** (rivale di Tessel tra gli Unbound), **Edmer Reed** (il vero nome dell’Autore).

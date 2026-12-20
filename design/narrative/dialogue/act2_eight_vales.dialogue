@@ -13,7 +13,7 @@ Old Tam: There. Invincible. Even the book says to give her up.
 - What does the tale say, the one you tell?
 	Old Edda: We don’t tell it. It gives the young ones ideas.
 Maren: I tell it. I’ve had seven years to learn it. Come to the bridge tonight.
-set Story.elders_quest = true
+$> Story.elders_quest = true
 => END
 
 ~ c7_tatzelwurm_warning
@@ -25,12 +25,12 @@ Goatherd: The elders say it keeps itself. The elders say a lot at lot-drawing ti
 
 ~ c7_tatzelwurm_after
 A small thing, after all. A cat’s head on a lizard. It was sent to be bigger than it is.
-do Story.unredact("tatzelwurm")
-do Story.gain_ink(3)
+$> Story.unredact("tatzelwurm")
+$> Story.gain_ink(3)
 Under the bars: “Lives hidden. Seldom seen. Strikes when disturbed.” Nothing about passes.
 Wren: What is told takes shape. What is written stays.
 Wren: Tatzelwurm. Stay.
-do Story.catalogue("tatzelwurm")
+$> Story.catalogue("tatzelwurm")
 Wren: The pass is open. Nobody has to stay for the lot. They will have to choose to.
 => END
 
@@ -40,29 +40,29 @@ Wren: Return the Bestiary, please. It is in the pine. I can see it.
 Tengu: “Return the Bestiary, please.” So polite. Are you never angry, little page-turner?
 - I am asking you a third time
 	Tengu: Three times, and the voice has not gone up. Hm. Hm! Not proud, then. Only stubborn.
-	set Story.tengu_passed = true
+	$> Story.tengu_passed = true
 - Give it back or I will take it
 	The fan moves. You are sitting in a stream you were not standing near.
 	Tengu: Proud. Come back when you have dried.
-	set Story.tengu_passed = false
+	$> Story.tengu_passed = false
 	=> END
 Tengu: I taught a prince once, an exile, with nothing. He left a legend. You have even less than he did.
 Tengu: Good. Empty hands learn the sword fastest. You will want one. I hear something is drinking soon.
-if Story.lands_done >= 1:
+if Story.lands_done >= 1
 	Tengu: And you smell of my cousins, the kept ones. We are kin of a kind, little brother. Do not tell them I said so.
-	set Story.clue_brother = true
-do Story.teach("blade")
+	$> Story.clue_brother = true
+$> Story.teach("blade")
 => END
 
 ~ c7_bridge
 Maren: Every year it wants a girl. Everyone knows that part. That’s the part they kept.
 Maren: It’s greedy. It loves strong drink. And when it drinks too much, it sleeps like the dead.
-do Story.add_note("orochi", "loves_strong_drink")
+$> Story.add_note("orochi", "loves_strong_drink")
 Maren: A stranger came once. Thrown out of the sky, they say, for bad behaviour. He met two old people crying.
 Maren: Seven daughters gone. One left. He said: build a fence with eight gates. Behind each gate, a vat.
-do Story.add_note("orochi", "eight_gates_eight_vats")
+$> Story.add_note("orochi", "eight_gates_eight_vats")
 Maren: Eight heads, eight vats. It drank. It slept. He cut it apart, and in one tail there was a sword.
-do Story.add_note("orochi", "sword_in_the_tail")
+$> Story.add_note("orochi", "sword_in_the_tail")
 Wren: Then the tale is not a tale. It is a set of instructions.
 Maren: I’ve been saying so for seven years.
 - Why has nobody done it?
@@ -81,20 +81,20 @@ Wren: “Eight gates. Eight vats. It was cut apart asleep. There was a sword in 
 Elder of the Vales: Old wives’ nonsense.
 Maren: Your own mother told it to you. I was there. I was six.
 Goatherd: The pass is open. I could leave tonight. I’d rather bring a vat.
-if Story.vats_promised >= 8:
+if Story.vats_promised >= 8
 	One by one, eight carts come down to the bridge. Nobody from different vales stands together. But they come.
-else:
+else
 	Some carts come down to the bridge. Not eight. You count them twice.
-set Story.fence_built = true
+$> Story.fence_built = true
 => END
 
 ~ c7_orochi_drinks
 The hills move. Then you see they are not hills. Trees grow on its back. Its eyes are winter cherries.
 Each head finds a gate. Each head finds a vat. It is in no hurry. It has done this every year.
-if Story.vats_promised >= 8:
+if Story.vats_promised >= 8
 	One by one the heads go down, and stay down. The eighth snores.
 	Maren: Now. Before I think about it.
-else:
+else
 	Some heads go down. The others lift, and look for the girl they were promised.
 	Maren: I’m here! Over here, you greedy old thing! Wren, the waking ones first!
 => END
@@ -102,15 +102,15 @@ else:
 ~ c7_orochi_binding
 It lies undone across eight gates, as in the tale. Even undone, it is very large.
 In the fourth tail your blade strikes something that rings. A sword, older than the vales.
-do Story.give_item("tail_blade")
+$> Story.give_item("tail_blade")
 Wren: What is told takes shape. What is written stays.
 Wren: Yamata no Orochi. Stay.
-do Story.catalogue("orochi")
-do Story.grant_passage("orochi")
+$> Story.catalogue("orochi")
+$> Story.grant_passage("orochi")
 Old Edda: Eight beds. I’ll have to unmake seven. I don’t know how.
 Maren: I held a gate. Write that. Not “a daughter was saved”. Write that I held a gate.
 - Write it
-	do Story.add_note("orochi", "maren_held_a_gate")
+	$> Story.add_note("orochi", "maren_held_a_gate")
 	Wren: “The eighth daughter held a gate.” It is in the margin, in my hand.
 - The page is about the serpent
 	Maren: Every page is about the serpent. That’s what’s wrong with them.
@@ -120,9 +120,9 @@ Maren: I held a gate. Write that. Not “a daughter was saved”. Write that I h
 From here you can see all eight vales, and the smoke of eight separate fires, and one bridge.
 Higher still, on the last peak, something large moves. Copper, when the sun catches it.
 Wren: That is not on any page I carry.
-if Story.tengu_passed:
+if Story.tengu_passed
 	Below, on the pine ridge, a red face watches you go. It bows, very slightly. It would deny it.
 It does not come closer. The three feathers in your coat are warm.
 You read the pages aloud, in order. There are more of them now. The margins are filling.
-do Story.save_at_rest()
+$> Story.save_at_rest()
 => END

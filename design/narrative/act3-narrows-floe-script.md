@@ -4,7 +4,7 @@ English script for chapter 10, “The swallowed moon”, and for the optional ch
 
 Chapter 10 has no fight with its great creature. The tale says how the serpent was answered, and it takes two shores that hate each other to do it. The win is a feast.
 
-Three new names are proposed: **Ansa**, headwoman of the lee shore, **Dorric**, headman of the windward shore, and **Corwen**, Tessel’s rival among the Unbound.
+Three new names, approved by Valerio: **Ansa**, headwoman of the lee shore, **Dorric**, headman of the windward shore, and **Corwen**, Tessel’s rival among the Unbound.
 
 ## Beat sheet
 

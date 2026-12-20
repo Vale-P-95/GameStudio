@@ -20,7 +20,7 @@ A loose page lies under her fingers. The ink on her hand is still wet.
 - Close her eyes
 	Wren: The Bestiary says nothing about this. I have checked every page.
 	A loose page lies under her fingers. It is blank.
-set Slice.clue_blank_page = true
+$> Slice.clue_blank_page = true
 Behind you, in the great hall, something tears.
 => END
 
@@ -46,7 +46,7 @@ Messenger: Then you have one hundred and four errands. Start at Stillmere. They 
 - Who cut the thread?
 	Messenger: That is being looked into. It is not your errand.
 Messenger: One more thing. The Redactor will want to see your work. He always does.
-do Slice.give_item("bestiary")
+$> Slice.give_item("bestiary")
 => END
 
 ~ s1_landing
@@ -58,10 +58,10 @@ Boatman: Pim. Inside.
 Pim: I know where the tracks are. He doesn’t.
 - Show me the tracks
 	Pim: This way. Mind the planks, the third one’s rotten.
-	set Slice.pim_guides = true
+	$> Slice.pim_guides = true
 - Stay inside, as you were told
 	Pim: I’ll just follow you, then. That’s not the same as showing.
-	set Slice.pim_guides = false
+	$> Slice.pim_guides = false
 Boatman: If the dragon’s woken, a book won’t help you.
 Wren: The page for this one does not mention a dragon.
 => END
@@ -96,8 +96,8 @@ Wren: What is told takes shape. What is written stays.
 Wren: Hodag. Stay.
 The beast comes apart into lines. The lines run up your arm and onto the page.
 The page is warm. One passage on it glows and stays lit.
-do Slice.catalogue("hodag")
-do Slice.grant_passage("hodag")
+$> Slice.catalogue("hodag")
+$> Slice.grant_passage("hodag")
 Pim: It went in the book.
 Wren: It went back in the book. There is a difference.
 Pim: Is it dead?
@@ -106,9 +106,9 @@ Pim: That’s not what I asked.
 => END
 
 ~ s1_rest
-if Slice.pim_guides:
+if Slice.pim_guides
 	Pim: I showed you the tracks. So I get to stay for this bit.
-else:
+else
 	Pim: I followed you all day and you never sent me home. So I’m staying.
 Wren: A page that is not read comes loose. So each night I read.
 Pim: Out loud?
@@ -117,7 +117,7 @@ Wren: “Hodag. Savage. Horned. A sickening smell goes before it. Hides near cut
 Pim: That’s all?
 Wren: That is what is written.
 Pim: Gran tells things longer than that, and she can’t even read.
-do Slice.save_at_rest()
+$> Slice.save_at_rest()
 => END
 
 ~ s2_wild_man
@@ -132,7 +132,7 @@ Wild Man: I left it. I’m wild by nature. Wrong me, and I’ll give you a frigh
 	Wild Man: Orders. Sit down. You can’t even follow a goat yet.
 Wild Man: First watch where it drinks. Then decide if it’s wicked.
 Wild Man: Look low, look for water, look for what’s been eaten. Go on. Try the deer.
-do Slice.teach("tracking")
+$> Slice.teach("tracking")
 => END
 
 ~ s2_wild_man_book
@@ -142,13 +142,13 @@ Wild Man: That’s me? There’s nothing on it. White as milk.
 You look. On his page there is one word: “Wild.”
 - Tell him what it says
 	Wren: It says “Wild”. One word.
-	set Slice.told_wild_man = true
+	$> Slice.told_wild_man = true
 	Wild Man: Forty winters teaching herders to make cheese, and they kept one word.
 - Say nothing
 	Wren: You cannot see it?
-	set Slice.told_wild_man = false
+	$> Slice.told_wild_man = false
 	Wild Man: White as milk, I said. Maybe a page doesn’t show itself to its owner.
-set Slice.clue_wild_man_page = true
+$> Slice.clue_wild_man_page = true
 Wild Man: Something’s drowning cattle at the ford. Small. Green. Proud. Go and be polite to it.
 => END
 
@@ -159,8 +159,8 @@ Drover: Well, it does. But you don’t fight a river child. You bow to it.
 Wren: Bow.
 Drover: Low. It’s proud, it has to bow back. Then the water tips out of its head, and it’s weak as a kitten.
 Drover: My mother put cucumbers in the stream every spring. We stopped. That’s on us.
-do Slice.add_line("kappa", "bow")
-do Slice.add_line("kappa", "cucumbers")
+$> Slice.add_line("kappa", "bow")
+$> Slice.add_line("kappa", "cucumbers")
 Wren: None of this is on the page.
 Drover: Then who wrote your page never crossed a ford.
 => END
@@ -172,15 +172,15 @@ It looks at you. It rolls its shoulders, like a wrestler.
 	You bow. The kappa stiffens. Then, because it must, it bows back.
 	The water runs out of the dish and down its beak.
 	It sits down in the ford, very small.
-	set Slice.kappa_bowed = true
+	$> Slice.kappa_bowed = true
 - Step into the water
 	The kappa claps its hands, delighted. It has been waiting for someone to try.
-	set Slice.kappa_bowed = false
+	$> Slice.kappa_bowed = false
 	=> END
 Wren: What is told takes shape. What is written stays.
 Wren: Kappa. Stay.
-do Slice.catalogue("kappa")
-do Slice.grant_passage("kappa")
+$> Slice.catalogue("kappa")
+$> Slice.grant_passage("kappa")
 The drover puts a cucumber in the stream anyway.
 => END
 
@@ -188,8 +188,8 @@ The drover puts a cucumber in the stream anyway.
 The kappa lies on its shell, laughing. It taps the ground twice.
 Wren: What is told takes shape. What is written stays.
 Wren: Kappa. Stay.
-do Slice.catalogue("kappa")
-do Slice.grant_passage("kappa")
+$> Slice.catalogue("kappa")
+$> Slice.grant_passage("kappa")
 Drover: You could have just bowed.
 => END
 
@@ -215,7 +215,7 @@ Pim: That’s the short one. Want Gran’s?
 	Pim: After, the lake went down into the ground. They kept the bones in a shrine.
 	Wren: The keep says it was their ancestor.
 	Pim: Gran tells it different. There’s no knight in hers.
-	set Slice.heard_gran = true
+	$> Slice.heard_gran = true
 - Not now
 	Pim: It’ll still be longer than yours tomorrow.
 Wren: I can read a page. I do not know how to add to one.
@@ -238,20 +238,20 @@ It is very old. It looks at the water, not at you.
 Wren: What is told takes shape. What is written stays.
 Wren: Tarantasio. Stay.
 The dragon goes onto the page a coil at a time. It takes a long while.
-do Slice.catalogue("tarantasio")
-do Slice.grant_passage("tarantasio")
-if Slice.heard_gran:
+$> Slice.catalogue("tarantasio")
+$> Slice.grant_passage("tarantasio")
+if Slice.heard_gran
 	Three words on the page. You have heard at least ten more.
-else:
+else
 	Three words on the page, for something that held a lake for centuries.
 Pim: It didn’t look at you once. Did you see?
 => END
 
 ~ s4_redactor
 Redactor: The apprentice. Three pages in six days. Excellent work.
-if Slice.kappa_bowed:
+if Slice.kappa_bowed
 	Redactor: And the kappa taken with a bow, I hear. How very old-fashioned.
-else:
+else
 	Redactor: And the kappa wrestled down in a ford, I hear. Vigorous.
 Wren: Redactor.
 Redactor: A formality first. Clerk, the register of Archive staff.
@@ -261,7 +261,7 @@ Redactor: No apprentice. How untidy of someone.
 	Redactor: I do not doubt it for a moment. I only note what is written.
 - Then the register is wrong
 	Redactor: Registers are sometimes short. That is rather my field.
-set Slice.clue_not_in_register = true
+$> Slice.clue_not_in_register = true
 Redactor: May I? Thank you.
 He turns the pages quickly. Then he stops, and reads one page for a long time.
 You can see the page from where you stand. It is blank.
@@ -270,7 +270,7 @@ Redactor: Now. The hodag. Allow me one small correction.
 He draws four black lines across the page. He does not hurry.
 The hodag climbs back out of the book. Black bars cross its flank. Where words were, it is white as paper.
 It does not bellow. It does not hide. It stands at his heel.
-do Slice.redact("hodag")
+$> Slice.redact("hodag")
 Pim: What did you do to it?
 Redactor: I don’t hate the creature, child. I simplify it.
 Redactor: “Savage” was enough for it to guard a keep. The rest was only noise.
@@ -282,23 +282,23 @@ Redactor: Catalogue it before you leave. One word is a very easy page to keep.
 Pim: He taught Gran’s father the cheese. You can’t.
 - I will bring him in
 	Redactor: Of course you will. That is what you are for.
-	set Slice.wild_man_choice = "catalogue"
+	$> Slice.wild_man_choice = "catalogue"
 	=> s4_wild_man_catalogue
 - There is nothing in those woods but goats
 	Redactor: Goats. I shall write “goats”. I do like to have something written.
-	set Slice.wild_man_choice = "spare"
+	$> Slice.wild_man_choice = "spare"
 	=> s4_wild_man_spare
 
 ~ s4_wild_man_catalogue
 The Wild Man is waiting on the path. He has put the club down.
 Wild Man: I heard the boat. I smelled him. He smells of nothing at all.
-if Slice.told_wild_man:
+if Slice.told_wild_man
 	Wild Man: One word, you said it was. Read it kindly, at least.
-else:
+else
 	Wild Man: You never told me what it says. Don’t tell me now. Just read it kindly.
 Wren: What is told takes shape. What is written stays.
 Wren: Wild Man. Stay.
-do Slice.catalogue("wild_man")
+$> Slice.catalogue("wild_man")
 The page takes him. It still says one word.
 => s4_end
 
@@ -317,5 +317,5 @@ Wren: I wrote that. He crossed it out. So a page can be changed.
 Wren: Then the question is not what the page says.
 Wren: The question is what is missing.
 Pim: Read me the dragon one. This time I’ll say Gran’s bits, and you say yours.
-do Slice.save_at_rest()
+$> Slice.save_at_rest()
 => END
