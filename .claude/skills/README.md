@@ -68,3 +68,30 @@ Fonti: [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) (comm
 `LICENSE-EL4CTEO-blender-skills`, `NOTICE-EL4CTEO-blender-skills`) e
 [majidmanzarpour/blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills) (commit f5a1a73, MIT:
 `LICENSE-blender-game-skills`, `NOTICE-blender-game-skills`). Copiate senza modifiche.
+
+## Skill di narrativa, trame e lore (aggiunte il 20/12/2026)
+
+Aggiungono il mestiere della scrittura e del narrative design; l'implementazione resta a `dialogue-systems`,
+`dialogue-manager` e `godot-quest-system`, l'orchestrazione a `/team-narrative` e agli agenti `narrative-director`,
+`writer` e `world-builder`. Dettagli ed esclusioni in `docs/third-party/claude-plugins.md` (sezione "Skill di narrativa").
+
+- Mondo e lore: `worldbuilding` (bibbia del mondo, fazioni con obiettivi pubblici e nascosti, storia costruita a ritroso),
+  `worldbuilding-and-lore` (principio dell'iceberg, lore raccontata da oggetti e ambienti, mitologie come "storia profonda"),
+  `ai-authored-content-coherence` (canone fisso e testi generati che non lo contraddicono).
+- Trama e ritmo: `story-structure-game` (string of pearls o story machine, atti, potatura dei rami, finali),
+  `pacing-and-the-player-journey` (curva d'interesse, ritmo dell'esperienza), `design-plot-twist` (colpi di scena con indizi piantati).
+- Quest: `quest-mission-design` (tipi di quest, alberi di obiettivi, ricompense), `quest-narrative-coherence` (controllo di ogni
+  quest contro la lore e un registro delle quest), `narrative-and-quest-design`, `game-quest-narrative-architect` (quest come
+  macchine a stati, matrice dei softlock, validatore del grafo delle quest).
+- Personaggi e dialoghi: `character-design-narrative` (bibbia dei personaggi, alberi di dialogo), `game-narrative` (NPC con
+  iniziativa propria, scoperta non lineare, deduzione), `gd-narrative-design` (tabelle scelta e conseguenza; `dialogue_audit.py`
+  controlla i file `.dialogue` di Dialogue Manager: flag mai letti, salti rotti, rami irraggiungibili).
+- Creature: `design-fictional-creature` (creatura costruita dalla sua nicchia ecologica fino al folklore e al ruolo nella storia).
+
+Fonti: [fcsouza/agent-skills](https://github.com/fcsouza/agent-skills) (commit a4a46b8, MIT),
+[rondorkerin/gamestack](https://github.com/rondorkerin/gamestack) (commit 0419358, MIT),
+[ncdlek/game-dev-agent-skills](https://github.com/ncdlek/game-dev-agent-skills) (commit 20d63af, MIT),
+[mattstruble/skills](https://github.com/mattstruble/skills) (commit 1e9f522, MIT),
+[minh190902/gd-skills](https://github.com/minh190902/gd-skills) (commit 02d67f5, MIT),
+[hermes-hq/hodios-dist](https://github.com/hermes-hq/hodios-dist) (commit 88b52b6, CC0-1.0).
+Licenze e note nei file `LICENSE-*` e `NOTICE-*` di questa cartella. Copiate senza modifiche.

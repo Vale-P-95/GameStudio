@@ -276,3 +276,68 @@ Aggiunte il 20/12/2026 in `.claude/skills/`. Elenco per area in `.claude/skills/
 | MCP for Blender (`ahujasid/blender-mcp`) | Sostituito dal server ufficiale (vedi sopra). |
 | Pandora (database RPG per Godot) | Ancora in alpha secondo il suo README. Il bestiario si fa con `godot-resources` (una Resource per creatura) e il registro entità di CCGS (`design/registry/`). |
 | Skill per terreno e LOD in Godot | Nessuna skill gratuita dedicata trovata oltre a quelle aggiunte; Terrain3D ha una buona documentazione propria. |
+
+# Skill di narrativa, trame e lore (aggiunte il 20/12/2026)
+
+Ricerca su GitHub e nei cataloghi di skill (circa 40 repository letti) di skill gratuite per scrittura di storie,
+narrative design, worldbuilding, quest, personaggi, dialoghi ramificati e lore. Criteri: licenza aperta che permette
+l'uso commerciale, contenuto concreto (procedure, checklist, template), nessuna API a pagamento, nessun conflitto di nome
+o di ruolo con le skill e gli agenti già presenti. Elenco per area in `.claude/skills/README.md`.
+
+## Skill aggiunte
+
+- **fcsouza/agent-skills** (commit a4a46b8, MIT): `worldbuilding`, `story-structure-game`, `quest-mission-design`,
+  `quest-narrative-coherence`, `character-design-narrative`. Ogni skill ha template e fonti (Schell, GDC). Le skill di quest
+  tengono due file nel progetto: `docs/world-lore.md` (il mondo come stabilito) e `docs/quest-registry.md` (ogni quest con
+  NPC, luogo, fazioni e ricompense) e rifiutano una quest che contraddice la lore o usa un NPC già occupato.
+  `quest-mission-design` contiene un esempio in TypeScript (`boilerplate/quest-system.ts`): in Godot vale `godot-quest-system`.
+  Nominano `game-economy-design` e il comando `game-quest`, che qui non ci sono: per le ricompense usare `rpg` e `balance-check`.
+- **rondorkerin/gamestack** (commit 0419358, MIT): `worldbuilding-and-lore`, `narrative-and-quest-design`,
+  `pacing-and-the-player-journey`, `ai-authored-content-coherence`. Ognuna ha `GUIDE.md` (il perché, con esempi da
+  FromSoftware, Morrowind, Elden Ring, RDR2) e `CHECKLIST.md` (cosa fare e come verificarlo). Il plugin completo carica un
+  "preamble" che crea `.gamestack/bible/`: le quattro skill copiate non lo richiamano, quindi non viene creato nulla.
+  Rimandano ad altre skill del plugin (`open-world-design`, `procedural-generation`) non copiate: qui valgono
+  `godot-genre-open-world` e `procedural-gen`.
+- **ncdlek/game-dev-agent-skills** (commit 20d63af, MIT): `game-quest-narrative-architect`. Quest come macchine a stati
+  salvabili, matrice dei softlock (NPC morti, ordine imprevisto), rami che si ricongiungono, esempio completo di quest
+  secondaria e `scripts/validate_quest_graph.py` (solo libreria standard, legge un JSON e segnala prerequisiti circolari e
+  contenuti irraggiungibili).
+- **mattstruble/skills** (commit 1e9f522, MIT): `game-narrative`. NPC con agenda propria, narrativa scoperta in ordine libero,
+  meccaniche di deduzione, regola per cui ogni dialogo reattivo deve aggiungere informazione.
+- **minh190902/gd-skills** (commit 02d67f5, MIT): `gd-narrative-design`. Tabelle scelta e conseguenza, payoff dei flag,
+  archi dei personaggi. `scripts/dialogue_audit.py` (solo libreria standard, sola lettura) analizza i file `.dialogue` di
+  Dialogue Manager; la configurazione facoltativa va in `docs/design/gd.config.json`. La skill nomina file e skill del suo
+  framework (`PROJECT.md`, `gd-originality`, `moves_log.py`) che qui non ci sono: al posto di `PROJECT.md` leggere
+  i pilastri in `docs/decisions/0002-direzione-gioco.md`.
+- **hermes-hq/hodios-dist** (commit 88b52b6, CC0-1.0): `design-fictional-creature` (utile per il bestiario in
+  `design/bestiary/`: nicchia, anatomia, comportamento, folklore e ruolo di gioco, con il vincolo di non copiare creature di
+  altri franchise) e `design-plot-twist`. Sono prompt singoli con un formato d'uscita fisso.
+
+### Come convivono con l'esistente
+
+- Gli agenti CCGS restano i responsabili: `narrative-director` (struttura), `world-builder` (lore), `writer` (testi), coordinati
+  da `/team-narrative`. Le nuove skill sono il loro manuale di tecnica.
+- Due skill sul mondo: `worldbuilding` produce la bibbia del mondo, `worldbuilding-and-lore` decide come la lore arriva al giocatore.
+- Quest: progettazione con `quest-mission-design` e `narrative-and-quest-design`, controllo di coerenza con
+  `quest-narrative-coherence`, robustezza e softlock con `game-quest-narrative-architect`, codice con `godot-quest-system`.
+- Dialoghi: scrittura con `character-design-narrative`, implementazione con `dialogue-manager`, verifica con `gd-narrative-design`.
+
+## Valutati e lasciati fuori
+
+| Fonte | Motivo |
+|---|---|
+| gofastercloud/worldbuilder (MIT) | Ottimo per la lore causale, ma considera "progetto" qualunque cartella con `project.yaml`, e la radice del repository ne ha già uno (CCGS): si attiverebbe su tutto il repository. Ha anche skill `worldbuilding` e `writing` con nomi in conflitto. Si può usare in un repository separato. |
+| haowjy/creative-writing-skills (Apache-2.0) | Pensato per la narrativa in prosa; il suo agente `writer` si scontra con quello di CCGS e `story-memory` duplica `quest-narrative-coherence`. |
+| danjdewhurst/story-skills (MIT) | Buoni modelli di struttura (tre atti, viaggio dell'eroe, Save the Cat, Kishotenketsu), ma ogni skill dipende dalla sua CLI `story` e dalla sua struttura di progetto per romanzi. |
+| jtydhr88/screenwriting-skills (MIT) | Per cinema e TV; i file di riferimento contengono citazioni di libri protette da copyright che il NOTICE esclude dalla licenza MIT. |
+| revfactory/harness-100 `05-game-narrative` (Apache-2.0) | Pipeline a 5 agenti che richiede Agent Teams e duplica `/team-narrative`; agente `worldbuilder` in conflitto con `world-builder`. |
+| omer-metin/skills-for-antigravity (Apache-2.0) | Superficiale rispetto alle scelte sopra; diverse skill rimandano ad API a pagamento. |
+| ericrisco/rsc-harness `game-storytelling` (MIT) | Si sovrappone a `story-structure-game` e a `narrative-director`. |
+| cloud-oc/GameQuestDesignerSkill (Apache-2.0) | Metodo valido ma tutto in cinese; coperto da `quest-mission-design` e `game-quest-narrative-architect`. |
+| leapwithluvi/storycraft-skills, forsonny/The-Crucible-Writing-System (MIT) | Per romanzi; Crucible è legato alla sua struttura in 36 battute e fermo da un anno. |
+| Calliope-Editor/writing-skills (MIT) | Solo revisione di prosa, mai scrittura; utile per un romanzo, poco per un gioco. |
+| hiveforge-sh/hivemind, mm-weber/loremaester (MIT) | Server MCP per Obsidian; loremaester richiede Docker e Postgres. Da riconsiderare se la bibbia del mondo passa a Obsidian. |
+| chaoz23/inkcheck, spaceninja/narrative-ink-skills, Unveil-gg/twine-mcp (MIT) | Per Ink e Twine; il progetto usa Dialogue Manager. |
+| wlcarden/worldanvil-mcp (MIT) | Richiede un account WorldAnvil, API legata ai piani a pagamento. |
+| anotherpanacea-eng/apodictic | Licenza non commerciale (CC BY-NC-SA). |
+| jwynia/agent-skills, howells/fiction, Rukongai/Lorewalker, LocalGore/Game-Narrative-Skills, Ru5Kasper/game-narrative-design-skill e altri | Nessuna licenza: non utilizzabili. |
