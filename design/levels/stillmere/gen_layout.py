@@ -1,0 +1,637 @@
+#!/usr/bin/env python3
+"""Stillmere: fonte unica del layout.
+
+Da questo file escono, sempre coerenti tra loro:
+  - stillmere_layout.json   POI, percorsi, arene (coordinate in metri, schema Godot)
+  - stillmere_map.svg       mappa del livello con legenda
+  - stillmere_arenas.svg    le tre arene in dettaglio
+  - stillmere_height.r16    heightmap grezza (uint16 little-endian, 1536 x 1536)
+  - stillmere_height_preview.png  anteprima 512 px della heightmap
+
+Uso:  python3 gen_layout.py [--out DIR] [--no-r16]
+
+Sistema di coordinate (identico a Godot): X verso est, Z verso sud (-Z = nord),
+Y verso l'alto, 1 unita = 1 metro, origine al centro del terreno.
+Il piano d'acqua e a Y = 0. Il documento di design e stillmere-level-design.md.
+Dipende solo da numpy e Pillow.
+"""
+import argparse
+import base64
+import io
+import json
+import math
+import os
+import random
+
+import numpy as np
+from PIL import Image
+
+# ----------------------------------------------------------------- costanti
+N = 1536                     # campioni per lato = metri (vertex_spacing 1.0)
+HALF = N // 2                # 768
+H_MIN, H_MAX = -6.0, 60.0    # intervallo di altezze mappato sull'R16
+WATER_Y = 0.0
+SEED = 20261220
+
+LAKE = dict(c=(100.0, -60.0), a=330.0, b=240.0)
+HOLLOW = dict(c=(40.0, -40.0), r_deep=55.0)
+
+# ------------------------------------------------------------------ percorsi
+PATHS = {
+    "archive_road": dict(kind="road", slice=True, pts=[(-140, 600), (-140, 520), (-145, 442), (-165, 340), (-190, 230), (-215, 130), (-235, 85)]),
+    "shore_road": dict(kind="road", slice=True, pts=[(-215, 118), (-150, 175), (-60, 215), (40, 230), (110, 207), (150, 190), (230, 172), (320, 118), (395, 58)]),
+    "ford_road": dict(kind="road", slice=True, pts=[(40, 228), (38, 290), (25, 340)]),
+    "drove_road": dict(kind="road", slice=False, pts=[(25, 345), (80, 420), (150, 520), (230, 600)]),
+    "keep_road": dict(kind="road", slice=False, pts=[(395, 58), (440, -40), (455, -200), (440, -380), (430, -430)]),
+    "woods_path": dict(kind="trail", slice=True, pts=[(-235, 105), (-265, 150), (-310, 205), (-355, 258), (-410, 308)]),
+    "deer_trail": dict(kind="tracking", slice=True, pts=[(-410, 312), (-385, 360), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 352)]),
+    "cutwoods_boardwalk": dict(kind="boardwalk", slice=True, pts=[(-250, 32), (-295, 5), (-335, -35), (-370, -80), (-395, -125), (-410, -150)]),
+    "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (150, 160), (150, 128)]),
+    "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 70)]),
+    "mill_creek_path": dict(kind="trail", slice=False, pts=[(-410, -150), (-470, -230), (-520, -300), (-545, -335)]),
+    "old_goat_path": dict(kind="shortcut", slice=True, pts=[(-410, 308), (-370, 240), (-300, 160), (-262, 125)]),
+}
+STREAM = [(-500, 330), (-430, 375), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 350), (40, 310), (70, 262), (100, 215), (108, 182)]
+
+SLICE_POLY = [(-560, -270), (-330, -270), (-235, -130), (-60, -190), (260, -190), (400, -40), (400, 235), (-100, 600), (-560, 600)]
+
+# ---------------------------------------------------------------------- POI
+# kind: entry | quest | lore | rest | creature | vista | item | shortcut | barrier | reserved
+# phase: S = nel vertical slice, F = gioco completo (spazio riservato, solo sagoma)
+def poi(id, name, zone, phase, kind, x, z, r=8, quests=(), dialogue=(), lore=(), note=""):
+    return dict(id=id, name=name, zone=zone, phase=phase, kind=kind, x=x, z=z, r=r,
+                quests=list(quests), dialogue=list(dialogue), lore=list(lore), note=note)
+
+POIS = [
+    poi("S01", "Road Gate", "Approach", "S", "entry", -140, 590, 10, note="Inizio del livello: la strada dall'Archivio entra nella nebbia"),
+    poi("S02", "Plank Bridge", "Approach", "S", "vista", -145, 442, 8, note="Primo ponte sul torrente Slow; da qui si vede il bagliore del villaggio"),
+    poi("S03", "Chancery Notice Post", "Approach", "S", "lore", -168, 330, 6, lore=["Chancery notice"], note="Avviso incollato su avvisi piu vecchi"),
+    poi("S04a", "Landing Stone and Dock", "The Landing", "S", "quest", -195, 72, 14, ["M-01", "M-04"], ["s1_landing", "s3_letter", "s4_redactor", "s4_choice"], ["Stone at the landing", "Boatman's pole", "Black bandage"], "Cuore del villaggio: arrivo, lettera, barca della Cancelleria"),
+    poi("S04b", "Boatmen's Hall", "The Landing", "S", "lore", -250, 60, 9, lore=["Boatmen's tally", "Fair bill", "Things people say"], note="Stanza unica 8x6 m, facoltativa"),
+    poi("S04c", "Oldest House", "The Landing", "S", "lore", -270, 88, 8, ["S-AQ3"], lore=["Lintel inscription", "Herder's cheese"], note="Architrave con l'uomo selvatico dipinto"),
+    poi("S04d", "Drying Racks", "The Landing", "S", "quest", -225, 105, 10, ["M-04", "S-AQ1"], ["s4_gran"], ["Letter never sent"], "Pim racconta la versione di Gran"),
+    poi("S04e", "Pim's House", "The Landing", "S", "lore", -256, 114, 7, ["S-AQ1"], note="Finestra illuminata; Gran si sente ma non si vede"),
+    poi("S04f", "Reading Fire (R1)", "The Landing", "S", "rest", -210, 93, 7, ["M-01"], ["s1_rest", "s4_end"], ["Children's rhyme", "The Keeping of Pages"], "Sosta di lettura = salvataggio. Fuoco accanto alle barche"),
+    poi("S04g", "Reed Whistle Children", "The Landing", "S", "item", -212, 58, 5, lore=["Reed whistle"], note="Bambini con fischietti di canna verde"),
+    poi("S05", "Cut-Woods Boardwalk", "Cut Woods", "S", "shortcut", -330, -30, 12, ["M-01"], note="Passerella; la terza asse e marcia (Pim avvisa)"),
+    poi("S06a", "Boundary Stone", "Cut Woods", "S", "lore", -358, -68, 6, lore=["Boundary stone inscription"], note="'it watches you do it'"),
+    poi("S06b", "Gouged Stumps", "Cut Woods", "S", "quest", -382, -110, 9, ["M-01"], ["s1_tracks_found"], note="Indizio 1 della pagina dell'hodag: tracce"),
+    poi("S06c", "Reek Vent", "Cut Woods", "S", "quest", -405, -148, 10, ["M-01"], ["s1_smell_found"], note="Indizio 2: l'odore (uova e cane bagnato), nube visibile"),
+    poi("S06d", "Woodcutters' Lookout", "Cut Woods", "S", "vista", -360, -168, 7, ["M-01"], ["s1_bellow_heard"], note="Indizio 3: il verso; piattaforma a 3 m, vista sulla radura"),
+    poi("S06e", "Cut Clearing (Hodag arena)", "Cut Woods", "S", "creature", -425, -178, 38, ["M-01"], ["s1_first_wound", "s1_binding"], note="Arena dell'hodag"),
+    poi("S06f", "Woodcutters' Fire (R4)", "Cut Woods", "S", "rest", -345, -100, 6, ["M-01"], note="Sosta prima dello scontro"),
+    poi("S06g", "Hodag Lair", "Cut Woods", "S", "lore", -462, -218, 8, lore=["Fair ticket"], note="Tana: cassa da fiera di legno e filo di ferro, tenda a brandelli"),
+    poi("S06h", "Fair Wagon Wreck", "Cut Woods", "S", "lore", -322, -62, 7, lore=["Fair ticket", "Fair bill"], note="Carro da fiera marcio con i manifesti"),
+    poi("S07a", "Woods Trailhead", "Wild Man's Woods", "S", "quest", -265, 150, 9, ["M-04"], ["s4_wild_man_catalogue", "s4_wild_man_spare"], note="Qui aspetta l'uomo selvatico dopo la scelta (110 m dal molo)"),
+    poi("S07b", "Boundary Oak", "Wild Man's Woods", "S", "quest", -310, 205, 12, ["M-02"], ["s2_wild_man"], note="Incontro: 'Sai di libro'. Insegna il tracciamento"),
+    poi("S07c", "Wild Man's Glade", "Wild Man's Woods", "S", "quest", -410, 310, 14, ["M-02", "M-04"], ["s2_wild_man_book", "s4_wild_man_advice"], ["Herder's cheese"], "Il suo campo; sfoglia il Bestiario; consiglio prima del lago"),
+    poi("S07d", "Deer Drinking Place", "Wild Man's Woods", "S", "quest", -300, 428, 10, ["M-02"], note="Tappa 1 del tracciamento: dove beve il cervo (segni sul fango, poi la pista porta al guado)"),
+    poi("S07e", "Herders' High Pasture", "Wild Man's Woods", "S", "lore", -540, 385, 12, ["S-AQ3"], lore=["Herders' saying"], note="Capanna e pressa del formaggio; rilassa il percorso"),
+    poi("S07g", "Hill Crest Vista", "Wild Man's Woods", "S", "vista", -455, 395, 10, note="Il punto piu alto: primo sguardo su tutto Stillmere"),
+    poi("S08a", "Drover's Camp and Fire (R2)", "The Ford", "S", "rest", 45, 372, 9, ["M-02"], ["s2_ford"], note="Il mandriano; sosta"),
+    poi("S08b", "The Ford (Kappa arena)", "The Ford", "S", "creature", 20, 350, 20, ["M-02"], ["s2_kappa", "s2_kappa_after_fight"], ["BOW FIRST post"], "Arena del kappa"),
+    poi("S08c", "Offering Ledge", "The Ford", "S", "item", 0, 332, 5, lore=["Spring cucumber"], note="Sasso piatto per i cetrioli"),
+    poi("S08d", "Cucumber Patch", "The Ford", "S", "item", 78, 392, 7, lore=["Spring cucumber"], note="Orto del mandriano: cetrioli da raccogliere"),
+    poi("S08e", "Cattle Pastures", "The Ford", "S", "vista", 150, 450, 30, note="Bestiame; il mandriano ha perso due buoi"),
+    poi("S09a", "Stream Footbridge", "Shore Road", "S", "vista", 110, 207, 6, note="Passerella sul tratto finale dello Slow"),
+    poi("S09b", "Bone Shrine", "Shore Road", "S", "lore", 150, 128, 12, ["M-04"], ["s4_binding"], ["Shrine inscription"], "Santuario con la costola alta piu di una porta. Banco di approdo finale di Tarantasio"),
+    poi("S09c", "Shrine Lantern (R3) and Pim's Perch", "Shore Road", "S", "rest", 145, 175, 8, ["M-04"], ["s4_pim_shout"], note="Sosta prima del boss; Pim grida da qui"),
+    poi("S09d", "Bark Groves", "Shore Road", "S", "item", -120, 165, 8, lore=["Fever bark"], note="Corteccia della febbre; secondo gruppo vicino al santuario (120, 188)"),
+    poi("S09e", "Keep Road Barrier", "Shore Road", "S", "barrier", 395, 58, 10, lore=["Serpent token", "Keep gate motto"], note="Causeway allagato e canne gialle: chiuso fino a M-03"),
+    poi("S10", "The Hollow (Tarantasio arena)", "The Hollow", "S", "creature", 60, 10, 170, ["M-04"], ["s4_binding"], note="Arena di Tarantasio"),
+    poi("F01", "Keep of Wyrmcrest", "Wyrmcrest Crag", "F", "reserved", 430, -440, 40, ["M-03", "M-04"], note="Rocca di Lady Ilda: nello slice solo sagoma lontana"),
+    poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie corretto, di notte"),
+    poi("F04", "Still Pool", "West Bog", "F", "reserved", -515, -40, 30, ["S-AQ1"], note="Rusalka"),
+    poi("F05", "Open Lake (cuero)", "The Hollow", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
+    poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 8)"),
+    poi("F07", "Unbound Refuge", "North Reeds", "F", "reserved", -120, -290, 25, ["M-09"], note="Rifugio degli Unbound su un'isola di canne"),
+    poi("F08", "Washers' Brook", "Wild Man's Woods", "F", "reserved", -345, 150, 20, ["S-AQ2"], note="Anguana e lavandaie"),
+]
+
+# ------------------------------------------------------------------- arene
+rng_layout = random.Random(SEED)
+
+def scatter(rng, n, cx, cz, rx, rz, min_d, avoid=()):
+    pts = []
+    tries = 0
+    while len(pts) < n and tries < 5000:
+        tries += 1
+        a = rng.random() * 2 * math.pi
+        rr = math.sqrt(rng.random())
+        x, z = cx + rr * rx * math.cos(a), cz + rr * rz * math.sin(a)
+        if all(math.hypot(x - px, z - pz) >= min_d for px, pz in pts) and all(math.hypot(x - ax, z - az) >= ar for ax, az, ar in avoid):
+            pts.append((round(x, 1), round(z, 1)))
+    return pts
+
+HODAG = dict(
+    id="hodag", center=(-425, -178), rx=38, rz=30,
+    note="Radura tagliata. Creatura 'grande': circa 4 m di lunghezza, 2 m al garrese",
+    entrances=[dict(name="E (passerella)", x=-392, z=-150), dict(name="SW (sentiero di selvaggina)", x=-452, z=-150)],
+    lair=(-462, -218),
+    logs=[dict(x=-440, z=-190, len=8, yaw=20), dict(x=-408, z=-165, len=7, yaw=-35), dict(x=-420, z=-205, len=9, yaw=80),
+          dict(x=-395, z=-188, len=6, yaw=10), dict(x=-448, z=-168, len=7, yaw=60), dict(x=-430, z=-150, len=8, yaw=-10)],
+    pools=[dict(x=-414, z=-182, r=7), dict(x=-438, z=-170, r=6), dict(x=-425, z=-198, r=8)],
+    trap=dict(note="Opzione trappola (M-01, facoltativa): tronchi su rampa di 3 m, leva a corda sul belvedere", lever=(-360, -168), drop=(-433, -184)),
+)
+HODAG["stumps"] = scatter(random.Random(SEED + 1), 26, -425, -178, 36, 28, 4.5, [(p["x"], p["z"], p["r"] + 1) for p in HODAG["pools"]])
+
+FORD = dict(
+    id="kappa", center=(20, 350), r=16,
+    note="Guado: letto di ghiaia 14 x 6 m a 0,4 m, pozze fino a 1,3 m ai lati",
+    bow_spot=(8, 337), kappa_spot=(22, 351), wrestle_bar=dict(x=22, z=351, len=14, wid=6, yaw=-25),
+    offering_ledge=(0, 332), post=(16, 335),
+)
+
+BASIN = HOLLOW["c"]
+HOLLOW_ARENA = dict(
+    id="tarantasio", center=(60, 10), rx=170, rz=140,
+    note="Lago basso: bacino profondo, piattaforma di acque basse, isole di canne, relitti come coperture",
+    basin=dict(x=BASIN[0], z=BASIN[1], r_deep=55, r_slope=110, r_shelf=170),
+    thin_flats=dict(x=110, z=95, rx=75, rz=40),
+    islands=[dict(id=f"I{i+1}", x=x, z=z, r=r) for i, (x, z, r) in enumerate(
+        [(-45, 35, 10), (-5, 80, 9), (55, 85, 11), (110, 55, 8), (125, -10, 9), (-75, -35, 8), (85, -85, 10)])],
+    yellow_reeds=[dict(id=f"Y{i+1}", x=x, z=z, r=r) for i, (x, z, r) in enumerate(
+        [(-20, 55, 14), (80, 65, 16), (130, 25, 12), (-60, -10, 12), (100, -70, 13)])],
+    wrecks=[dict(id=f"W{i+1}", x=x, z=z, len=9, wid=3, yaw=yaw) for i, (x, z, yaw) in enumerate(
+        [(10, 30, 15), (70, 40, -30), (-20, -70, 80), (105, 5, 40)])],
+    mooring_posts=[dict(id=f"M{i+1}", x=x, z=z) for i, (x, z) in enumerate(
+        [(-60, 25), (-25, 62), (20, 90), (75, 100), (120, 70), (135, 5), (-85, -45), (70, -95)])],
+    safe_bank=dict(name="Pim's Perch", x=145, z=175),
+    binding_bank=dict(name="Bone Shrine spit", x=150, z=128, rx=20, rz=12),
+    access=[dict(name="Shrine spit (principale)", x=150, z=190), dict(name="Dock wading (ovest)", x=-190, z=70), dict(name="Causeway sud", x=40, z=228)],
+    sluice=dict(note="Opzione B, da approvare: due vecchie paratie di drenaggio abbassano l'acqua di 0,4 m", gates=[(60, 195), (-30, 185)]),
+)
+
+# ------------------------------------------------------------ geometria base
+def smoothstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+def fbm(seed, cell, octaves=4, persistence=0.5):
+    rng = np.random.default_rng(seed)
+    out = np.zeros((N, N), dtype=np.float32)
+    amp, total = 1.0, 0.0
+    for o in range(octaves):
+        c = max(2, cell // (2 ** o))
+        g = rng.random((N // c + 4, N // c + 4)).astype(np.float32)
+        im = Image.fromarray(g, "F").resize(((N // c + 4) * c, (N // c + 4) * c), Image.BICUBIC)
+        a = np.asarray(im)[c:c + N, c:c + N]
+        out += (a - 0.5) * amp
+        total += amp
+        amp *= persistence
+    return out / total * 2.0
+
+def dist_to_polyline(X, Z, pts):
+    d = np.full(X.shape, 1e9, dtype=np.float32)
+    for (x0, z0), (x1, z1) in zip(pts[:-1], pts[1:]):
+        dx, dz = x1 - x0, z1 - z0
+        L2 = dx * dx + dz * dz
+        t = np.clip(((X - x0) * dx + (Z - z0) * dz) / L2, 0, 1)
+        d = np.minimum(d, np.hypot(X - (x0 + t * dx), Z - (z0 + t * dz)))
+    return d
+
+def build_height():
+    ax = np.arange(N, dtype=np.float32) - HALF
+    X, Z = np.meshgrid(ax, ax)               # righe = z, colonne = x
+    noise_big = fbm(SEED, 192, 3)
+    noise_mid = fbm(SEED + 7, 48, 3)
+    noise_fine = fbm(SEED + 13, 10, 2)
+
+    # palude di base: 0,35 m con bitorzoli
+    h = 0.35 + 0.22 * noise_big + 0.12 * noise_mid + 0.05 * noise_fine
+
+    # rilievi: colline a sud-ovest, rocca a nord-est, cresta di bordo
+    def gauss(cx, cz, sx, sz, amp):
+        return amp * np.exp(-(((X - cx) / sx) ** 2 + ((Z - cz) / sz) ** 2))
+    hills = gauss(-450, 390, 160, 140, 36) + gauss(-540, 270, 100, 90, 22) + gauss(-330, 330, 80, 60, 9) + gauss(-520, 440, 90, 70, 16)
+    crag = gauss(430, -440, 70, 70, 48) + gauss(380, -380, 90, 60, 14)
+    mill = gauss(-545, -335, 70, 60, 5)
+    h += hills * (1 + 0.18 * noise_mid) + crag + mill
+
+    # lago ellisse con bordo irregolare
+    cx, cz = LAKE["c"]
+    d = np.sqrt(((X - cx) / LAKE["a"]) ** 2 + ((Z - cz) / LAKE["b"]) ** 2) * (1 + 0.10 * noise_big + 0.04 * noise_mid)
+    shore = smoothstep(1.06, 0.93, d)         # 0 fuori, 1 dentro
+    # profilo del fondo: piattaforma bassa, scarpata, bacino
+    rb = np.hypot((X - BASIN[0]) / 1.0, (Z - BASIN[1]) / 0.9)
+    bed = -0.30 - 0.50 * smoothstep(170, 110, rb) - 0.80 * smoothstep(110, 55, rb) - 1.00 * smoothstep(55, 0, rb)
+    bed += 0.06 * noise_mid
+    h = h * (1 - shore) + bed * shore
+    # piana di acque basse (thin flats) piu alta
+    tf = np.exp(-(((X - 110) / 75) ** 2 + ((Z - 95) / 40) ** 2))
+    h += tf * 0.38 * shore
+    # isole di canne
+    for isl in HOLLOW_ARENA["islands"]:
+        di = np.hypot(X - isl["x"], Z - isl["z"])
+        h = np.maximum(h, np.where(di < isl["r"] * 1.5, 0.35 * smoothstep(isl["r"] * 1.5, isl["r"] * 0.8, di) + (-0.7) * (1 - smoothstep(isl["r"] * 1.5, isl["r"] * 0.8, di)), h))
+    # spit del santuario
+    ds = dist_to_polyline(X, Z, PATHS["spit_boardwalk"]["pts"])
+    h = np.where(ds < 9, np.maximum(h, 0.55 * smoothstep(9, 4, ds)), h)
+    # banco di approdo
+    db = np.hypot((X - 150) / 20, (Z - 128) / 12)
+    h = np.where(db < 1.4, np.maximum(h, 0.45 * smoothstep(1.4, 0.7, db)), h)
+
+    # stagni di palude casuali, lontani da percorsi e arene
+    rng = random.Random(SEED + 99)
+    keepout = [(-235, 70, 70), (-425, -178, 55), (20, 350, 40), (150, 150, 45), (-410, 310, 50)]
+    allpaths = [p["pts"] for p in PATHS.values()]
+    ponds = 0
+    while ponds < 46:
+        px, pz = rng.uniform(-560, 560), rng.uniform(-560, 600)
+        pr = rng.uniform(6, 15)
+        if any(math.hypot(px - kx, pz - kz) < kr + pr for kx, kz, kr in keepout):
+            continue
+        if math.hypot((px - cx) / LAKE["a"], (pz - cz) / LAKE["b"]) < 1.2:
+            continue
+        if px < -300 and pz > 180:
+            continue                                  # colline: niente stagni
+        if min(min(math.hypot(px - a, pz - b) for a, b in pts) for pts in allpaths) < 20:
+            continue
+        dd = np.hypot(X - px, Z - pz)
+        h = np.minimum(h, np.where(dd < pr, -0.28 * smoothstep(pr, pr * 0.5, dd) + h * (1 - smoothstep(pr, pr * 0.5, dd)), h))
+        ponds += 1
+
+    # radura dell'hodag: pianeggiante con pozze
+    hc = HODAG["center"]
+    dh = np.hypot((X - hc[0]) / HODAG["rx"], (Z - hc[1]) / HODAG["rz"])
+    w = smoothstep(1.35, 0.9, dh)
+    h = h * (1 - w) + 0.55 * w
+    for p in HODAG["pools"]:
+        dd = np.hypot(X - p["x"], Z - p["z"])
+        h = np.where(dd < p["r"], h - 0.8 * smoothstep(p["r"], p["r"] * 0.4, dd), h)
+    # villaggio: piattaforma rialzata
+    dv = np.hypot(X + 235, Z - 80)
+    w = smoothstep(75, 45, dv)
+    h = h * (1 - w) + 0.95 * w
+    # strade rialzate sulla palude (colmo +0,3 sopra il terreno, minimo 0,6)
+    for nm in ("archive_road", "shore_road", "ford_road", "drove_road", "keep_road"):
+        dr = dist_to_polyline(X, Z, PATHS[nm]["pts"])
+        w = smoothstep(7, 2.5, dr)
+        low = np.maximum(h, 0.6)
+        h = np.where(h < 6, h * (1 - w) + low * w, h)     # in collina segue il terreno
+    # torrente Slow: letto a 0,9 m (pozze 1,3 m vicino al guado, barra 0,4 m)
+    dsr = dist_to_polyline(X, Z, STREAM)
+    width = 4.5 + 6.0 * np.exp(-(((X - 20) / 40) ** 2 + ((Z - 350) / 40) ** 2))
+    cut = smoothstep(width + 3, width * 0.5, dsr)
+    bed_s = np.minimum(h, 0.0) - 0.9 * 0 + 0.0
+    bed_level = -0.9 + 0.0 * h
+    # barra del guado
+    bar = np.exp(-(((X - 22) / 9) ** 2 + ((Z - 351) / 5) ** 2))
+    bed_level = bed_level + 0.55 * bar
+    upland = smoothstep(1.5, 4.0, h)                       # in collina il letto segue il terreno
+    bed_level = bed_level * (1 - upland) + (h - 0.9) * upland
+    h = np.where(dsr < width + 3, h * (1 - cut) + np.minimum(h, bed_level) * cut, h)
+    # il ponte e il ponticello restano mesh: terreno invariato
+    # cresta di bordo che chiude il mondo
+    edge = np.maximum(np.abs(X), np.abs(Z))
+    rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)
+    h = h + rim
+    return X, Z, np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
+
+def to_r16(h):
+    v = (h - H_MIN) / (H_MAX - H_MIN)
+    return np.clip(np.round(v * 65535), 0, 65535).astype("<u2")
+
+def sample_height(h, x, z):
+    j = int(round(x + HALF)); i = int(round(z + HALF))
+    j = min(max(j, 0), N - 1); i = min(max(i, 0), N - 1)
+    return float(h[i, j])
+
+# ----------------------------------------------------------- render della base
+def base_image(h, px_per_m_div=2):
+    s = px_per_m_div
+    hs = h[::s, ::s]
+    gy, gx = np.gradient(hs, s)
+    shade = np.clip(0.5 + (-gx * 0.6 + gy * 0.6) * 0.9, 0.2, 1.0)
+    img = np.zeros(hs.shape + (3,), dtype=np.float32)
+    land_lo = np.array([150, 168, 120], dtype=np.float32)    # palude
+    land_hi = np.array([176, 160, 118], dtype=np.float32)    # collina
+    rock = np.array([150, 142, 130], dtype=np.float32)
+    t = np.clip(hs / 28.0, 0, 1)[..., None]
+    land = land_lo * (1 - t) + land_hi * t
+    t2 = np.clip((hs - 24) / 24, 0, 1)[..., None]
+    land = land * (1 - t2) + rock * t2
+    wet = np.clip((0.6 - hs) / 0.6, 0, 1)[..., None]
+    land = land * (1 - 0.25 * wet) + np.array([112, 134, 104]) * 0.25 * wet
+    dep = np.clip(-hs / 2.6, 0, 1)[..., None]
+    water_lo = np.array([156, 192, 200], dtype=np.float32)
+    water_hi = np.array([70, 112, 140], dtype=np.float32)
+    water = water_lo * (1 - dep) + water_hi * dep
+    is_w = (hs < WATER_Y)[..., None]
+    img = np.where(is_w, water, land)
+    img = img * (0.72 + 0.4 * shade[..., None])
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
+
+# ------------------------------------------------------------------- SVG util
+COL = dict(quest="#d9a21b", lore="#3c6fb0", rest="#2f9e5f", creature="#c0392b", vista="#7d5ba6",
+           item="#4aa3a2", entry="#222222", barrier="#8a8a8a", reserved="#9a9a9a", shortcut="#c26b1a", landmark="#555555")
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+class Map:
+    def __init__(self, s, ox, oz, x0, z0):
+        self.s, self.ox, self.oz, self.x0, self.z0 = s, ox, oz, x0, z0
+    def P(self, x, z):
+        return (self.ox + (x - self.x0) * self.s, self.oz + (z - self.z0) * self.s)
+    def pts(self, ps):
+        return " ".join("%.1f,%.1f" % self.P(x, z) for x, z in ps)
+
+def svg_map(h, out_path, data):
+    s = 0.72
+    x0, z0 = -620.0, -620.0
+    W_MAP = int(1240 * s) + 40
+    W, H = W_MAP + 470, 1210
+    m = Map(s, 20, 70, x0, z0)
+    o = []
+    A = o.append
+    A('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Helvetica,Arial,sans-serif">' % (W, H, W, H))
+    A('<rect width="100%" height="100%" fill="#f4efe3"/>')
+    A('<text x="20" y="34" font-size="24" font-weight="700" fill="#2b2b2b">Stillmere: mappa del livello</text>')
+    A('<text x="20" y="54" font-size="12.5" fill="#555">Nord in alto. 1 quadro = 100 m. Coordinate Godot (X est, Z sud). Il vertical slice e il perimetro arancione tratteggiato.</text>')
+    # base
+    img = base_image(h)
+    c = img.crop(((HALF - 620) // 2, (HALF - 620) // 2, (HALF + 620) // 2, (HALF + 620) // 2)).resize((1240, 1240), Image.BICUBIC)
+    buf = io.BytesIO(); c.save(buf, "JPEG", quality=84)
+    bx, bz = m.P(-620, -620)
+    A('<image x="%.1f" y="%.1f" width="%.1f" height="%.1f" xlink:href="data:image/jpeg;base64,%s"/>' % (bx, bz, 1240 * s, 1240 * s, base64.b64encode(buf.getvalue()).decode()))
+    A('<defs><clipPath id="mapclip"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></clipPath>'
+      '<marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a5a00"/></marker></defs>' % (bx, bz, 1240 * s, 1240 * s))
+    A('<g clip-path="url(#mapclip)">')
+    # griglia 100 m
+    for g in range(-600, 601, 100):
+        a = m.P(g, -620); b = m.P(g, 620)
+        A('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#000" stroke-opacity="0.10" stroke-width="0.6"/>' % (a[0], a[1], b[0], b[1]))
+        a = m.P(-620, g); b = m.P(620, g)
+        A('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#000" stroke-opacity="0.10" stroke-width="0.6"/>' % (a[0], a[1], b[0], b[1]))
+    # nucleo giocabile della terra intera
+    A('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#444" stroke-width="1.2" stroke-dasharray="2 4"/>' % (*m.P(-600, -600), 1200 * s, 1200 * s))
+    # perimetro dello slice
+    A('<polygon points="%s" fill="#ff8c00" fill-opacity="0.05" stroke="#e67300" stroke-width="2.4" stroke-dasharray="9 5"/>' % m.pts(SLICE_POLY))
+    # zone riservate (F) sfumate
+    for p in POIS:
+        if p["phase"] == "F":
+            cx, cz = m.P(p["x"], p["z"])
+            A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff" fill-opacity="0.35" stroke="#777" stroke-width="1.4" stroke-dasharray="3 3"/>' % (cx, cz, p["r"] * s))
+    # torrente
+    A('<polyline points="%s" fill="none" stroke="#5e97bd" stroke-width="%.1f" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>' % (m.pts(STREAM), 7 * s))
+    # percorsi
+    style = dict(road=("#7a5a33", 7, ""), trail=("#7a5a33", 3.2, "6 3"), tracking=("#c06a00", 3.2, "2 4"), boardwalk=("#3b2a17", 4.5, "3 1.5"), shortcut=("#c26b1a", 3.2, "7 3"))
+    for nm, p in PATHS.items():
+        col, w, dash = style[p["kind"]]
+        op = 1 if p["slice"] else 0.55
+        A('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.1f" stroke-opacity="%.2f" stroke-dasharray="%s" stroke-linecap="round" stroke-linejoin="round"/>' % (m.pts(p["pts"]), col, w * s * (1.0 if p["kind"] != "road" else 1.0) * 1.5, op, dash))
+    # percorso critico
+    crit = data["critical_path"]
+    for leg in crit:
+        A('<polyline points="%s" fill="none" stroke="#8a5a00" stroke-width="2.4" stroke-opacity="0.9" marker-end="url(#arr)" stroke-linejoin="round"/>' % m.pts(leg["pts"]))
+    # arene
+    hc = HODAG["center"]; px, pz = m.P(*hc)
+    A('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#c0392b" fill-opacity="0.12" stroke="#c0392b" stroke-width="1.8"/>' % (px, pz, HODAG["rx"] * s, HODAG["rz"] * s))
+    px, pz = m.P(*FORD["center"])
+    A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#1b998b" fill-opacity="0.15" stroke="#1b998b" stroke-width="1.8"/>' % (px, pz, FORD["r"] * s * 1.4))
+    ha = HOLLOW_ARENA
+    px, pz = m.P(*ha["center"])
+    A('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#6a3d9a" fill-opacity="0.08" stroke="#6a3d9a" stroke-width="1.8" stroke-dasharray="6 3"/>' % (px, pz, ha["rx"] * s, ha["rz"] * s))
+    bpx, bpz = m.P(ha["basin"]["x"], ha["basin"]["z"])
+    A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#1d3b5c" fill-opacity="0.22" stroke="#1d3b5c" stroke-width="1.2"/>' % (bpx, bpz, ha["basin"]["r_deep"] * s))
+    for isl in ha["islands"]:
+        ix, iz = m.P(isl["x"], isl["z"])
+        A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#6aa84f" stroke="#2f6b2f" stroke-width="1"/>' % (ix, iz, isl["r"] * s))
+    for y in ha["yellow_reeds"]:
+        ix, iz = m.P(y["x"], y["z"])
+        A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#e8d44d" fill-opacity="0.65" stroke="#b39b00" stroke-width="1"/>' % (ix, iz, y["r"] * s))
+    # POI
+    for p in POIS:
+        x, z = m.P(p["x"], p["z"])
+        col = COL.get(p["kind"], "#333")
+        if p["phase"] == "F":
+            A('<circle cx="%.1f" cy="%.1f" r="6" fill="#fff" stroke="#777" stroke-width="1.4"/>' % (x, z))
+            A('<text x="%.1f" y="%.1f" font-size="9.5" font-weight="700" fill="#666" stroke="#fff" stroke-width="2.4" paint-order="stroke" text-anchor="middle">%s</text>' % (x, z + 3.3, p["id"]))
+            continue
+        if p["kind"] == "rest":
+            A('<rect x="%.1f" y="%.1f" width="13" height="13" rx="2" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (x - 6.5, z - 6.5, col))
+        elif p["kind"] in ("creature",):
+            A('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (x, z - 8, x + 8, z + 6, x - 8, z + 6, col))
+        elif p["kind"] == "vista":
+            A('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (x, z - 7.5, x + 7.5, z, x, z + 7.5, x - 7.5, z, col))
+        else:
+            A('<circle cx="%.1f" cy="%.1f" r="6.2" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (x, z, col))
+        A('<text x="%.1f" y="%.1f" font-size="10" font-weight="700" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="start">%s</text>' % (x + 9, z - 7, p["id"]))
+    # numeri del percorso critico
+    for i, leg in enumerate(crit):
+        x, z = m.P(*leg["pts"][-1])
+        A('<circle cx="%.1f" cy="%.1f" r="8.5" fill="#8a5a00" stroke="#fff" stroke-width="1.5"/><text x="%.1f" y="%.1f" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">%d</text>' % (x + 14, z + 12, x + 14, z + 15.5, i + 1))
+    A('</g>')
+    # etichette assi
+    for g in range(-600, 601, 200):
+        x, _ = m.P(g, 0)
+        A('<text x="%.1f" y="%.1f" font-size="10" fill="#555" text-anchor="middle">%d</text>' % (x, m.P(0, 620)[1] + 14, g))
+        _, z = m.P(0, g)
+        A('<text x="%.1f" y="%.1f" font-size="10" fill="#555" text-anchor="end">%d</text>' % (m.P(-620, 0)[0] + 24, z + 3, g))
+    # scala e bussola
+    sx, sz = m.P(-590, 590)
+    A('<g transform="translate(%.1f,%.1f)"><rect x="-4" y="-16" width="%.1f" height="26" fill="#fff" fill-opacity="0.8"/><line x1="0" y1="0" x2="%.1f" y2="0" stroke="#111" stroke-width="3"/><text x="0" y="-5" font-size="10">0</text><text x="%.1f" y="-5" font-size="10" text-anchor="end">100 m</text></g>' % (sx, sz, 100 * s + 8, 100 * s, 100 * s))
+    nx, nz = m.P(570, -560)
+    A('<g transform="translate(%.1f,%.1f)"><polygon points="0,-18 7,6 0,1 -7,6" fill="#222"/><text x="0" y="22" font-size="12" font-weight="700" text-anchor="middle">N</text></g>' % (nx, nz))
+    # legenda
+    lx = W_MAP + 10
+    y = 78
+    A('<text x="%d" y="%d" font-size="14" font-weight="700">Legenda</text>' % (lx, y)); y += 18
+    leg = [("rest", "Sosta di lettura (salvataggio)", "sq"), ("quest", "Scena o missione", "ci"), ("lore", "Testo di lore", "ci"),
+           ("creature", "Arena di creatura", "tr"), ("vista", "Belvedere", "di"), ("item", "Oggetti da raccogliere", "ci"), ("barrier", "Limite morbido", "ci")]
+    for k, t, shp in leg:
+        col = COL[k]
+        if shp == "sq": A('<rect x="%d" y="%d" width="12" height="12" rx="2" fill="%s"/>' % (lx, y - 10, col))
+        elif shp == "tr": A('<polygon points="%d,%d %d,%d %d,%d" fill="%s"/>' % (lx + 6, y - 11, lx + 13, y + 1, lx - 1, y + 1, col))
+        elif shp == "di": A('<polygon points="%d,%d %d,%d %d,%d %d,%d" fill="%s"/>' % (lx + 6, y - 12, lx + 13, y - 5, lx + 6, y + 2, lx - 1, y - 5, col))
+        else: A('<circle cx="%d" cy="%d" r="6" fill="%s"/>' % (lx + 6, y - 4, col))
+        A('<text x="%d" y="%d" font-size="11.5">%s</text>' % (lx + 22, y, t)); y += 17
+    A('<circle cx="%d" cy="%d" r="6" fill="#fff" stroke="#777" stroke-dasharray="3 2"/><text x="%d" y="%d" font-size="11.5">Gioco completo (spazio riservato, solo sagoma)</text>' % (lx + 6, y - 4, lx + 22, y)); y += 17
+    items = [("#8a5a00", "line", "Percorso critico dello slice (numerato)"), ("#7a5a33", "road", "Strada"), ("#3b2a17", "plank", "Passerella di tavole"),
+             ("#c06a00", "dot", "Sentiero del tracciamento (tracce di cervo)"), ("#c26b1a", "dash", "Scorciatoia (si apre dall'altro lato)"), ("#5e97bd", "line", "Torrente Slow")]
+    for col, k, t in items:
+        dash = {"line": "", "road": "", "plank": "3 1.5", "dot": "2 4", "dash": "7 3"}[k]
+        A('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="4" stroke-dasharray="%s"/><text x="%d" y="%d" font-size="11.5">%s</text>' % (lx, y - 4, lx + 16, y - 4, col, dash, lx + 22, y, t)); y += 17
+    A('<circle cx="%d" cy="%d" r="6" fill="#e8d44d"/><text x="%d" y="%d" font-size="11.5">Canne gialle (fiato che porta la febbre)</text>' % (lx + 6, y - 4, lx + 22, y)); y += 17
+    A('<circle cx="%d" cy="%d" r="6" fill="#6aa84f"/><text x="%d" y="%d" font-size="11.5">Isola di canne verdi</text>' % (lx + 6, y - 4, lx + 22, y)); y += 24
+    A('<text x="%d" y="%d" font-size="14" font-weight="700">Punti di interesse</text>' % (lx, y)); y += 16
+    shown = [p for p in POIS]
+    for p in shown:
+        tag = "(F) " if p["phase"] == "F" else ""
+        A('<text x="%d" y="%d" font-size="10.3"><tspan font-weight="700">%s</tspan> %s%s</text>' % (lx, y, p["id"], tag, esc(p["name"]))); y += 12.6
+    y += 8
+    A('<text x="%d" y="%d" font-size="14" font-weight="700">Percorso critico</text>' % (lx, y)); y += 16
+    for i, leg in enumerate(crit):
+        A('<text x="%d" y="%d" font-size="10.3"><tspan font-weight="700">%d.</tspan> %s (%d m)</text>' % (lx, y, i + 1, esc(leg["name"]), leg["length_m"])); y += 12.6
+    A('</svg>')
+    open(out_path, "w", encoding="utf-8").write("\n".join(o))
+    return H if y < H else y + 10
+
+# -------------------------------------------------------------- SVG arene
+def svg_arenas(out_path):
+    W, H = 1500, 1780
+    o = []
+    A = o.append
+    A('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Helvetica,Arial,sans-serif">' % (W, H, W, H))
+    A('<rect width="100%" height="100%" fill="#f4efe3"/>')
+    A('<text x="20" y="34" font-size="22" font-weight="700">Stillmere: le tre arene (pianta)</text>')
+    A('<text x="20" y="54" font-size="12.5" fill="#555">Nord in alto. Ogni riquadro ha la sua scala. Coordinate in metri come in stillmere_layout.json.</text>')
+
+    def panel(title, x0p, y0p, wp, hp, cx, cz, span_x, fn):
+        s = wp / span_x
+        m = Map(s, x0p, y0p, cx - span_x / 2, cz - hp / s / 2)
+        A('<rect x="%d" y="%d" width="%d" height="%d" fill="#e6e1c9" stroke="#444"/>' % (x0p, y0p, wp, hp))
+        A('<text x="%d" y="%d" font-size="15" font-weight="700">%s</text>' % (x0p, y0p - 8, esc(title)))
+        A('<clipPath id="c%d_%d"><rect x="%d" y="%d" width="%d" height="%d"/></clipPath><g clip-path="url(#c%d_%d)">' % (x0p, y0p, x0p, y0p, wp, hp, x0p, y0p))
+        fn(m, s)
+        # griglia 10 m / 50 m
+        step = 10 if span_x < 200 else 50
+        gx = math.floor((cx - span_x / 2) / step) * step
+        while gx < cx + span_x / 2:
+            a = m.P(gx, cz - hp / s / 2); b = m.P(gx, cz + hp / s / 2)
+            A('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#000" stroke-opacity="0.09"/>' % (a[0], a[1], b[0], b[1])); gx += step
+        gz = math.floor((cz - hp / s / 2) / step) * step
+        while gz < cz + hp / s / 2:
+            a = m.P(cx - span_x / 2, gz); b = m.P(cx + span_x / 2, gz)
+            A('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#000" stroke-opacity="0.09"/>' % (a[0], a[1], b[0], b[1])); gz += step
+        A('</g>')
+        A('<g transform="translate(%d,%d)"><line x1="0" y1="0" x2="%.1f" y2="0" stroke="#111" stroke-width="3"/><text x="0" y="-5" font-size="10">0</text><text x="%.1f" y="-5" font-size="10" text-anchor="end">%d m</text></g>' % (x0p + 10, y0p + hp - 12, step * s * (5 if step == 10 else 2), step * s * (5 if step == 10 else 2), step * (5 if step == 10 else 2)))
+        return m
+
+    def lab(m, x, z, t, size=10, dx=6, dy=-6, col="#222"):
+        px, pz = m.P(x, z)
+        A('<text x="%.1f" y="%.1f" font-size="%d" font-weight="700" fill="%s" stroke="#fff" stroke-width="3" paint-order="stroke">%s</text>' % (px + dx, pz + dy, size, col, esc(t)))
+
+    # --- hodag
+    def hodag(m, s):
+        cx, cz = HODAG["center"]; px, pz = m.P(cx, cz)
+        A('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#c6b98a" stroke="#8a7a45" stroke-width="2"/>' % (px, pz, HODAG["rx"] * s, HODAG["rz"] * s))
+        for p in HODAG["pools"]:
+            a, b = m.P(p["x"], p["z"]); A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#6f98a6" stroke="#47707e"/>' % (a, b, p["r"] * s))
+        for lg in HODAG["logs"]:
+            a, b = m.P(lg["x"], lg["z"])
+            A('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#7a5a33" stroke="#4d3920" transform="rotate(%d %.1f %.1f)"/>' % (a - lg["len"] * s / 2, b - 0.6 * s, lg["len"] * s, 1.2 * s, lg["yaw"], a, b))
+        for (x, z) in HODAG["stumps"]:
+            a, b = m.P(x, z); A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#a68a5b" stroke="#5c4526"/>' % (a, b, 0.55 * s))
+        for e in HODAG["entrances"]:
+            a, b = m.P(e["x"], e["z"]); A('<circle cx="%.1f" cy="%.1f" r="5" fill="#2f9e5f" stroke="#fff"/>' % (a, b)); lab(m, e["x"], e["z"], e["name"], 10, 8, 4)
+        a, b = m.P(*HODAG["lair"]); A('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="#c0392b" stroke="#fff"/>' % (a, b - 9, a + 9, b + 7, a - 9, b + 7)); lab(m, HODAG["lair"][0], HODAG["lair"][1], "Tana", 11, 12, 4)
+        a, b = m.P(*HODAG["trap"]["lever"]); A('<rect x="%.1f" y="%.1f" width="10" height="10" fill="#7d5ba6" stroke="#fff"/>' % (a - 5, b - 5)); lab(m, HODAG["trap"]["lever"][0], HODAG["trap"]["lever"][1], "Belvedere / leva trappola", 10, 10, 4)
+        a, b = m.P(*HODAG["trap"]["drop"]); A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="none" stroke="#7d5ba6" stroke-width="2" stroke-dasharray="4 3"/>' % (a, b, 4 * s)); lab(m, HODAG["trap"]["drop"][0], HODAG["trap"]["drop"][1], "Punto di caduta", 10, 8, -8)
+    panel("1. Cut Clearing: hodag (radura 76 x 60 m, 26 ceppi, 6 tronchi, 3 pozze)", 20, 100, 710, 560, HODAG["center"][0] + 15, HODAG["center"][1], 130, hodag)
+
+    # --- kappa
+    def kappa(m, s):
+        cx, cz = FORD["center"]
+        A('<polyline points="%s" fill="none" stroke="#5e97bd" stroke-width="%.1f" stroke-linecap="round"/>' % (m.pts([(-10, 400), (-5, 380), (5, 365), (22, 350), (35, 330), (45, 310), (55, 290)]), 22 * s))
+        px, pz = m.P(FORD["wrestle_bar"]["x"], FORD["wrestle_bar"]["z"])
+        A('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#cfc6a3" stroke="#8a7a45" transform="rotate(%d %.1f %.1f)"/>' % (px - 7 * s, pz - 3 * s, 14 * s, 6 * s, FORD["wrestle_bar"]["yaw"], px, pz))
+        for nm, (x, z), col in (("Punto dell'inchino", FORD["bow_spot"], "#d9a21b"), ("Kappa", FORD["kappa_spot"], "#c0392b"), ("Sasso delle offerte", FORD["offering_ledge"], "#4aa3a2"), ("Palo BOW FIRST", FORD["post"], "#3c6fb0")):
+            a, b = m.P(x, z); A('<circle cx="%.1f" cy="%.1f" r="7" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (a, b, col)); lab(m, x, z, nm, 11, 11, 4)
+        lab(m, 28, 346, "barra di ghiaia 14x6 m, 0,4 m", 10, 0, 28)
+        lab(m, -4, 372, "pozza 1,3 m", 10, 0, 0)
+        lab(m, 45, 318, "pozza 1,3 m", 10, 0, 0)
+        a, b = m.P(45, 372); A('<rect x="%.1f" y="%.1f" width="12" height="12" rx="2" fill="#2f9e5f" stroke="#fff"/>' % (a - 6, b - 6)); lab(m, 45, 372, "Fuoco del mandriano (R2)", 11, 12, 4)
+        A('<path d="M%.1f %.1f L%.1f %.1f" stroke="#666" stroke-dasharray="4 3"/>' % (*m.P(-14, 345), *m.P(-14, 345)))
+    panel("2. The Ford: kappa (guado largo 22 m)", 770, 100, 710, 560, 20, 350, 90, kappa)
+
+    # --- hollow
+    def hollow(m, s):
+        ha = HOLLOW_ARENA
+        A('<rect x="0" y="0" width="1500" height="2000" fill="#e6e1c9"/>')
+        cx, cz = LAKE["c"]
+        px, pz = m.P(cx, cz)
+        A('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#9fc3cf"/>' % (px, pz, LAKE["a"] * s, LAKE["b"] * s))
+        b = ha["basin"]; px, pz = m.P(b["x"], b["z"])
+        A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#7da9bd"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#4f7f9c"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#1d3b5c"/>' % (px, pz, b["r_shelf"] * s, px, pz, b["r_slope"] * s, px, pz, b["r_deep"] * s))
+        t = ha["thin_flats"]; px, pz = m.P(t["x"], t["z"])
+        A('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#b8d6dd" stroke="#6aa0b0" stroke-dasharray="3 3"/>' % (px, pz, t["rx"] * s, t["rz"] * s))
+        lab(m, t["x"] - 40, t["z"] + 4, "acque basse (thin flats)", 11, 0, 0, "#1d3b5c")
+        lab(m, b["x"] - 30, b["z"] + 38, "bacino 2,6 m", 12, 0, 0, "#17324a")
+        lab(m, b["x"] + 60, b["z"] + 115, "scarpata", 11, 0, 0, "#17324a")
+        px, pz = m.P(*ha["center"])
+        A('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="none" stroke="#6a3d9a" stroke-width="2" stroke-dasharray="7 4"/>' % (px, pz, ha["rx"] * s, ha["rz"] * s))
+        for i in ha["islands"]:
+            a, c = m.P(i["x"], i["z"]); A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#6aa84f" stroke="#2f6b2f"/>' % (a, c, i["r"] * s)); lab(m, i["x"], i["z"], i["id"], 10, -7, 4, "#0b2a0b")
+        for y in ha["yellow_reeds"]:
+            a, c = m.P(y["x"], y["z"]); A('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#e8d44d" fill-opacity="0.7" stroke="#b39b00"/>' % (a, c, y["r"] * s)); lab(m, y["x"], y["z"], y["id"], 9, -6, 3, "#5a4a00")
+        for w in ha["wrecks"]:
+            a, c = m.P(w["x"], w["z"]); A('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#5b4326" stroke="#fff" transform="rotate(%d %.1f %.1f)"/>' % (a - w["len"] * s / 2, c - w["wid"] * s / 2, w["len"] * s, w["wid"] * s, w["yaw"], a, c)); lab(m, w["x"], w["z"], w["id"], 9, 8, -4)
+        for q in ha["mooring_posts"]:
+            a, c = m.P(q["x"], q["z"]); A('<circle cx="%.1f" cy="%.1f" r="3.4" fill="#d9a21b" stroke="#222"/>' % (a, c)); lab(m, q["x"], q["z"], q["id"], 9, 5, -3)
+        bb = ha["binding_bank"]; a, c = m.P(bb["x"], bb["z"]); A('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#cfc6a3" stroke="#8a7a45" stroke-width="2"/>' % (a, c, bb["rx"] * s, bb["rz"] * s)); lab(m, bb["x"], bb["z"], "Banco di approdo / Bone Shrine", 11, 24, -2)
+        sb = ha["safe_bank"]; a, c = m.P(sb["x"], sb["z"]); A('<rect x="%.1f" y="%.1f" width="13" height="13" rx="2" fill="#2f9e5f" stroke="#fff"/>' % (a - 6.5, c - 6.5)); lab(m, sb["x"], sb["z"], "Pim's Perch + sosta R3", 11, 12, 4)
+        a, c = m.P(*BASIN); A('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="#c0392b" stroke="#fff"/>' % (a, c - 9, a + 9, c + 7, a - 9, c + 7))
+        lab(m, BASIN[0], BASIN[1], "Tana di Tarantasio", 11, 12, 4, "#fff")
+        for ac in ha["access"]:
+            a, c = m.P(ac["x"], ac["z"]); A('<circle cx="%.1f" cy="%.1f" r="5" fill="#fff" stroke="#2f9e5f" stroke-width="2.5"/>' % (a, c)); lab(m, ac["x"], ac["z"], "Accesso: " + ac["name"], 10, 8, 4)
+        for g in ha["sluice"]["gates"]:
+            a, c = m.P(*g); A('<rect x="%.1f" y="%.1f" width="9" height="9" fill="#7d5ba6" stroke="#fff"/>' % (a - 4.5, c - 4.5)); lab(m, g[0], g[1], "paratia (opz. B)", 9, 8, 4, "#4b2f75")
+        pts = [(150, 190), (150, 160), (150, 128)]
+        A('<polyline points="%s" fill="none" stroke="#3b2a17" stroke-width="%.1f" stroke-dasharray="3 1.5"/>' % (m.pts(pts), 3 * s))
+        A('<polyline points="%s" fill="none" stroke="#7a5a33" stroke-width="%.1f"/>' % (m.pts(PATHS["shore_road"]["pts"]), 6 * s))
+    panel("3. The Hollow: Tarantasio (ellisse 340 x 280 m; bacino profondo 110 m)", 20, 730, 1460, 1000, 60, 40, 470, hollow)
+    A('</svg>')
+    open(out_path, "w", encoding="utf-8").write("\n".join(o))
+
+# --------------------------------------------------------------- percorso critico
+def poly_len(pts):
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts[:-1], pts[1:]))
+
+def critical_path():
+    P = PATHS
+    def pid(i):
+        return next(p for p in POIS if p["id"] == i)
+    legs = [
+        ("Road Gate al Landing (arrivo nella nebbia)", [(-140, 590)] + P["archive_road"]["pts"][1:]),
+        ("Landing alle tracce dell'hodag (passerella)", [(-195, 72)] + P["cutwoods_boardwalk"]["pts"] + [(-425, -178)]),
+        ("Ritorno al fuoco R1 (salvataggio)", [(-425, -178)] + P["cutwoods_boardwalk"]["pts"][::-1] + [(-210, 93)]),
+        ("Landing all'uomo selvatico (Boundary Oak e radura)", [(-210, 93)] + P["woods_path"]["pts"]),
+        ("Sentiero del cervo, dalla radura al guado", P["deer_trail"]["pts"]),
+        ("Guado al santuario e a Pim's Perch", [(20, 352), (40, 310), (70, 262), (100, 215), (110, 207), (145, 190), (145, 175)]),
+        ("Santuario al Landing (lettera e racconto di Gran)", [(145, 175)] + P["shore_road"]["pts"][5:0:-1] + [(-215, 118), (-225, 105)]),
+        ("Landing al lago: boss e approdo", [(-225, 105), (-215, 118)] + P["shore_road"]["pts"][1:6] + [(150, 160), (150, 128)]),
+    ]
+    out = []
+    for name, pts in legs:
+        out.append(dict(name=name, pts=[list(p) for p in pts], length_m=int(round(poly_len(pts)))))
+    return out
+
+# ------------------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))
+    ap.add_argument("--no-r16", action="store_true", help="non scrive il file R16 (4,7 MB)")
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    X, Z, h = build_height()
+    crit = critical_path()
+    pois = []
+    for p in POIS:
+        q = dict(p)
+        q["y"] = round(sample_height(h, p["x"], p["z"]), 2)
+        pois.append(q)
+    data = dict(
+        schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
+        terrain=dict(size_m=N, region_size=256, regions="6 x 6", vertex_spacing=1.0, height_range=[H_MIN, H_MAX],
+                     r16_file="stillmere_height.r16", r16_format="uint16 little-endian, righe da nord (z=-768) a sud, colonne da ovest (x=-768) a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)",
+                     import_position=[-HALF, 0, -HALF], water_level_y=WATER_Y),
+        lake=LAKE, hollow=HOLLOW, slice_polygon=[list(p) for p in SLICE_POLY],
+        paths={k: dict(kind=v["kind"], slice=v["slice"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
+        stream=dict(name="The Slow", pts=[list(p) for p in STREAM]),
+        pois=pois, arenas=dict(hodag=HODAG, kappa=FORD, tarantasio=HOLLOW_ARENA), critical_path=crit,
+        critical_path_total_m=sum(c["length_m"] for c in crit),
+    )
+    with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+    svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
+    svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
+    prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)
+    Image.fromarray(prev).resize((512, 512), Image.BILINEAR).save(os.path.join(a.out, "stillmere_height_preview.png"))
+    if not a.no_r16:
+        to_r16(h).tofile(os.path.join(a.out, "stillmere_height.r16"))
+    print("ok: %d POI, percorso critico %d m, h min %.2f max %.2f" % (len(pois), data["critical_path_total_m"], h.min(), h.max()))
+
+if __name__ == "__main__":
+    main()

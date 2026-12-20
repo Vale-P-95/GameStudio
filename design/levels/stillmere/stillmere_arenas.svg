@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1780" width="1500" height="1780" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#f4efe3"/>
+<text x="20" y="34" font-size="22" font-weight="700">Stillmere: le tre arene (pianta)</text>
+<text x="20" y="54" font-size="12.5" fill="#555">Nord in alto. Ogni riquadro ha la sua scala. Coordinate in metri come in stillmere_layout.json.</text>
+<rect x="20" y="100" width="710" height="560" fill="#e6e1c9" stroke="#444"/>
+<text x="20" y="92" font-size="15" font-weight="700">1. Cut Clearing: hodag (radura 76 x 60 m, 26 ceppi, 6 tronchi, 3 pozze)</text>
+<clipPath id="c20_100"><rect x="20" y="100" width="710" height="560"/></clipPath><g clip-path="url(#c20_100)">
+<ellipse cx="293.1" cy="380.0" rx="207.5" ry="163.8" fill="#c6b98a" stroke="#8a7a45" stroke-width="2"/>
+<circle cx="353.2" cy="358.2" r="38.2" fill="#6f98a6" stroke="#47707e"/>
+<circle cx="222.1" cy="423.7" r="32.8" fill="#6f98a6" stroke="#47707e"/>
+<circle cx="293.1" cy="270.8" r="43.7" fill="#6f98a6" stroke="#47707e"/>
+<rect x="189.3" y="311.2" width="43.7" height="6.6" fill="#7a5a33" stroke="#4d3920" transform="rotate(20 211.2 314.5)"/>
+<rect x="366.8" y="447.7" width="38.2" height="6.6" fill="#7a5a33" stroke="#4d3920" transform="rotate(-35 385.9 451.0)"/>
+<rect x="295.8" y="229.3" width="49.2" height="6.6" fill="#7a5a33" stroke="#4d3920" transform="rotate(80 320.4 232.5)"/>
+<rect x="440.5" y="322.1" width="32.8" height="6.6" fill="#7a5a33" stroke="#4d3920" transform="rotate(10 456.9 325.4)"/>
+<rect x="148.3" y="431.3" width="38.2" height="6.6" fill="#7a5a33" stroke="#4d3920" transform="rotate(60 167.5 434.6)"/>
+<rect x="243.9" y="529.6" width="43.7" height="6.6" fill="#7a5a33" stroke="#4d3920" transform="rotate(-10 265.8 532.9)"/>
+<circle cx="245.0" cy="393.1" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="375.0" cy="402.4" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="206.2" cy="294.8" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="376.1" cy="467.9" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="447.6" cy="394.2" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="266.9" cy="344.0" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="147.8" cy="433.5" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="174.6" cy="441.2" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="143.4" cy="319.9" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="489.1" cy="380.5" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="231.9" cy="500.7" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="348.8" cy="250.6" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="442.2" cy="466.8" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="163.1" cy="381.6" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="266.9" cy="500.2" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="215.0" cy="319.9" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="234.6" cy="243.5" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="161.5" cy="351.6" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="348.8" cy="463.0" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="434.0" cy="437.3" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="313.8" cy="404.0" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="420.3" cy="279.0" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="243.4" cy="310.6" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="413.8" cy="458.1" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="367.4" cy="508.9" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="441.6" cy="360.9" r="3.0" fill="#a68a5b" stroke="#5c4526"/>
+<circle cx="473.3" cy="532.9" r="5" fill="#2f9e5f" stroke="#fff"/>
+<text x="481.3" y="536.9" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">E (passerella)</text>
+<circle cx="145.6" cy="532.9" r="5" fill="#2f9e5f" stroke="#fff"/>
+<text x="153.6" y="536.9" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">SW (sentiero di selvaggina)</text>
+<polygon points="91.0,152.5 100.0,168.5 82.0,168.5" fill="#c0392b" stroke="#fff"/>
+<text x="103.0" y="165.5" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Tana</text>
+<rect x="643.1" y="429.6" width="10" height="10" fill="#7d5ba6" stroke="#fff"/>
+<text x="658.1" y="438.6" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Belvedere / leva trappola</text>
+<circle cx="249.4" cy="347.2" r="21.8" fill="none" stroke="#7d5ba6" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="257.4" y="339.2" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Punto di caduta</text>
+<line x1="-7.3" y1="100.0" x2="-7.3" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="47.3" y1="100.0" x2="47.3" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="101.9" y1="100.0" x2="101.9" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="156.5" y1="100.0" x2="156.5" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="211.2" y1="100.0" x2="211.2" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="265.8" y1="100.0" x2="265.8" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="320.4" y1="100.0" x2="320.4" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="375.0" y1="100.0" x2="375.0" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="429.6" y1="100.0" x2="429.6" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="484.2" y1="100.0" x2="484.2" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="538.8" y1="100.0" x2="538.8" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="593.5" y1="100.0" x2="593.5" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="648.1" y1="100.0" x2="648.1" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="702.7" y1="100.0" x2="702.7" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="96.0" x2="730.0" y2="96.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="150.6" x2="730.0" y2="150.6" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="205.2" x2="730.0" y2="205.2" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="259.8" x2="730.0" y2="259.8" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="314.5" x2="730.0" y2="314.5" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="369.1" x2="730.0" y2="369.1" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="423.7" x2="730.0" y2="423.7" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="478.3" x2="730.0" y2="478.3" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="532.9" x2="730.0" y2="532.9" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="587.5" x2="730.0" y2="587.5" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="642.2" x2="730.0" y2="642.2" stroke="#000" stroke-opacity="0.09"/>
+</g>
+<g transform="translate(30,648)"><line x1="0" y1="0" x2="273.1" y2="0" stroke="#111" stroke-width="3"/><text x="0" y="-5" font-size="10">0</text><text x="273.1" y="-5" font-size="10" text-anchor="end">50 m</text></g>
+<rect x="770" y="100" width="710" height="560" fill="#e6e1c9" stroke="#444"/>
+<text x="770" y="92" font-size="15" font-weight="700">2. The Ford: kappa (guado largo 22 m)</text>
+<clipPath id="c770_100"><rect x="770" y="100" width="710" height="560"/></clipPath><g clip-path="url(#c770_100)">
+<polyline points="888.3,774.4 927.8,616.7 1006.7,498.3 1140.8,380.0 1243.3,222.2 1322.2,64.4 1401.1,-93.3" fill="none" stroke="#5e97bd" stroke-width="173.6" stroke-linecap="round"/>
+<rect x="1085.6" y="364.2" width="110.4" height="47.3" fill="#cfc6a3" stroke="#8a7a45" transform="rotate(-25 1140.8 387.9)"/>
+<circle cx="1030.3" cy="277.4" r="7" fill="#d9a21b" stroke="#fff" stroke-width="1.5"/>
+<text x="1041.3" y="281.4" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Punto dell'inchino</text>
+<circle cx="1140.8" cy="387.9" r="7" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
+<text x="1151.8" y="391.9" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Kappa</text>
+<circle cx="967.2" cy="238.0" r="7" fill="#4aa3a2" stroke="#fff" stroke-width="1.5"/>
+<text x="978.2" y="242.0" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Sasso delle offerte</text>
+<circle cx="1093.4" cy="261.7" r="7" fill="#3c6fb0" stroke="#fff" stroke-width="1.5"/>
+<text x="1104.4" y="265.7" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Palo BOW FIRST</text>
+<text x="1188.1" y="376.4" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">barra di ghiaia 14x6 m, 0,4 m</text>
+<text x="935.7" y="553.6" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">pozza 1,3 m</text>
+<text x="1322.2" y="127.6" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">pozza 1,3 m</text>
+<rect x="1316.2" y="547.6" width="12" height="12" rx="2" fill="#2f9e5f" stroke="#fff"/>
+<text x="1334.2" y="557.6" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Fuoco del mandriano (R2)</text>
+<path d="M856.8 340.6 L856.8 340.6" stroke="#666" stroke-dasharray="4 3"/>
+<line x1="730.6" y1="100.0" x2="730.6" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="809.4" y1="100.0" x2="809.4" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="888.3" y1="100.0" x2="888.3" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="967.2" y1="100.0" x2="967.2" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1046.1" y1="100.0" x2="1046.1" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1125.0" y1="100.0" x2="1125.0" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1203.9" y1="100.0" x2="1203.9" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1282.8" y1="100.0" x2="1282.8" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1361.7" y1="100.0" x2="1361.7" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1440.6" y1="100.0" x2="1440.6" y2="660.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="64.4" x2="1480.0" y2="64.4" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="143.3" x2="1480.0" y2="143.3" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="222.2" x2="1480.0" y2="222.2" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="301.1" x2="1480.0" y2="301.1" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="380.0" x2="1480.0" y2="380.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="458.9" x2="1480.0" y2="458.9" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="537.8" x2="1480.0" y2="537.8" stroke="#000" stroke-opacity="0.09"/>
+<line x1="770.0" y1="616.7" x2="1480.0" y2="616.7" stroke="#000" stroke-opacity="0.09"/>
+</g>
+<g transform="translate(780,648)"><line x1="0" y1="0" x2="394.4" y2="0" stroke="#111" stroke-width="3"/><text x="0" y="-5" font-size="10">0</text><text x="394.4" y="-5" font-size="10" text-anchor="end">50 m</text></g>
+<rect x="20" y="730" width="1460" height="1000" fill="#e6e1c9" stroke="#444"/>
+<text x="20" y="722" font-size="15" font-weight="700">3. The Hollow: Tarantasio (ellisse 340 x 280 m; bacino profondo 110 m)</text>
+<clipPath id="c20_730"><rect x="20" y="730" width="1460" height="1000"/></clipPath><g clip-path="url(#c20_730)">
+<rect x="0" y="0" width="1500" height="2000" fill="#e6e1c9"/>
+<ellipse cx="874.3" cy="919.4" rx="1025.1" ry="745.5" fill="#9fc3cf"/>
+<circle cx="687.9" cy="981.5" r="528.1" fill="#7da9bd"/><circle cx="687.9" cy="981.5" r="341.7" fill="#4f7f9c"/><circle cx="687.9" cy="981.5" r="170.9" fill="#1d3b5c"/>
+<ellipse cx="905.3" cy="1400.9" rx="233.0" ry="124.3" fill="#b8d6dd" stroke="#6aa0b0" stroke-dasharray="3 3"/>
+<text x="781.1" y="1413.3" font-size="11" font-weight="700" fill="#1d3b5c" stroke="#fff" stroke-width="3" paint-order="stroke">acque basse (thin flats)</text>
+<text x="594.7" y="1099.5" font-size="12" font-weight="700" fill="#17324a" stroke="#fff" stroke-width="3" paint-order="stroke">bacino 2,6 m</text>
+<text x="874.3" y="1338.7" font-size="11" font-weight="700" fill="#17324a" stroke="#fff" stroke-width="3" paint-order="stroke">scarpata</text>
+<ellipse cx="750.0" cy="1136.8" rx="528.1" ry="434.9" fill="none" stroke="#6a3d9a" stroke-width="2" stroke-dasharray="7 4"/>
+<circle cx="423.8" cy="1214.5" r="31.1" fill="#6aa84f" stroke="#2f6b2f"/>
+<text x="416.8" y="1218.5" font-size="10" font-weight="700" fill="#0b2a0b" stroke="#fff" stroke-width="3" paint-order="stroke">I1</text>
+<circle cx="548.1" cy="1354.3" r="28.0" fill="#6aa84f" stroke="#2f6b2f"/>
+<text x="541.1" y="1358.3" font-size="10" font-weight="700" fill="#0b2a0b" stroke="#fff" stroke-width="3" paint-order="stroke">I2</text>
+<circle cx="734.5" cy="1369.8" r="34.2" fill="#6aa84f" stroke="#2f6b2f"/>
+<text x="727.5" y="1373.8" font-size="10" font-weight="700" fill="#0b2a0b" stroke="#fff" stroke-width="3" paint-order="stroke">I3</text>
+<circle cx="905.3" cy="1276.6" r="24.9" fill="#6aa84f" stroke="#2f6b2f"/>
+<text x="898.3" y="1280.6" font-size="10" font-weight="700" fill="#0b2a0b" stroke="#fff" stroke-width="3" paint-order="stroke">I4</text>
+<circle cx="951.9" cy="1074.7" r="28.0" fill="#6aa84f" stroke="#2f6b2f"/>
+<text x="944.9" y="1078.7" font-size="10" font-weight="700" fill="#0b2a0b" stroke="#fff" stroke-width="3" paint-order="stroke">I5</text>
+<circle cx="330.6" cy="997.0" r="24.9" fill="#6aa84f" stroke="#2f6b2f"/>
+<text x="323.6" y="1001.0" font-size="10" font-weight="700" fill="#0b2a0b" stroke="#fff" stroke-width="3" paint-order="stroke">I6</text>
+<circle cx="827.7" cy="841.7" r="31.1" fill="#6aa84f" stroke="#2f6b2f"/>
+<text x="820.7" y="845.7" font-size="10" font-weight="700" fill="#0b2a0b" stroke="#fff" stroke-width="3" paint-order="stroke">I7</text>
+<circle cx="501.5" cy="1276.6" r="43.5" fill="#e8d44d" fill-opacity="0.7" stroke="#b39b00"/>
+<text x="495.5" y="1279.6" font-size="9" font-weight="700" fill="#5a4a00" stroke="#fff" stroke-width="3" paint-order="stroke">Y1</text>
+<circle cx="812.1" cy="1307.7" r="49.7" fill="#e8d44d" fill-opacity="0.7" stroke="#b39b00"/>
+<text x="806.1" y="1310.7" font-size="9" font-weight="700" fill="#5a4a00" stroke="#fff" stroke-width="3" paint-order="stroke">Y2</text>
+<circle cx="967.4" cy="1183.4" r="37.3" fill="#e8d44d" fill-opacity="0.7" stroke="#b39b00"/>
+<text x="961.4" y="1186.4" font-size="9" font-weight="700" fill="#5a4a00" stroke="#fff" stroke-width="3" paint-order="stroke">Y3</text>
+<circle cx="377.2" cy="1074.7" r="37.3" fill="#e8d44d" fill-opacity="0.7" stroke="#b39b00"/>
+<text x="371.2" y="1077.7" font-size="9" font-weight="700" fill="#5a4a00" stroke="#fff" stroke-width="3" paint-order="stroke">Y4</text>
+<circle cx="874.3" cy="888.3" r="40.4" fill="#e8d44d" fill-opacity="0.7" stroke="#b39b00"/>
+<text x="868.3" y="891.3" font-size="9" font-weight="700" fill="#5a4a00" stroke="#fff" stroke-width="3" paint-order="stroke">Y5</text>
+<rect x="580.7" y="1194.3" width="28.0" height="9.3" fill="#5b4326" stroke="#fff" transform="rotate(15 594.7 1198.9)"/>
+<text x="602.7" y="1194.9" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">W1</text>
+<rect x="767.1" y="1225.3" width="28.0" height="9.3" fill="#5b4326" stroke="#fff" transform="rotate(-30 781.1 1230.0)"/>
+<text x="789.1" y="1226.0" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">W2</text>
+<rect x="487.5" y="883.6" width="28.0" height="9.3" fill="#5b4326" stroke="#fff" transform="rotate(80 501.5 888.3)"/>
+<text x="509.5" y="884.3" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">W3</text>
+<rect x="875.8" y="1116.6" width="28.0" height="9.3" fill="#5b4326" stroke="#fff" transform="rotate(40 889.8 1121.3)"/>
+<text x="897.8" y="1117.3" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">W4</text>
+<circle cx="377.2" cy="1183.4" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="382.2" y="1180.4" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M1</text>
+<circle cx="486.0" cy="1298.3" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="491.0" y="1295.3" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M2</text>
+<circle cx="625.7" cy="1385.3" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="630.7" y="1382.3" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M3</text>
+<circle cx="796.6" cy="1416.4" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="801.6" y="1413.4" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M4</text>
+<circle cx="936.4" cy="1323.2" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="941.4" y="1320.2" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M5</text>
+<circle cx="983.0" cy="1121.3" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="988.0" y="1118.3" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M6</text>
+<circle cx="299.6" cy="966.0" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="304.6" y="963.0" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M7</text>
+<circle cx="781.1" cy="810.6" r="3.4" fill="#d9a21b" stroke="#222"/>
+<text x="786.1" y="807.6" font-size="9" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">M8</text>
+<ellipse cx="1029.6" cy="1503.4" rx="62.1" ry="37.3" fill="#cfc6a3" stroke="#8a7a45" stroke-width="2"/>
+<text x="1053.6" y="1501.4" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Banco di approdo / Bone Shrine</text>
+<rect x="1007.5" y="1642.9" width="13" height="13" rx="2" fill="#2f9e5f" stroke="#fff"/>
+<text x="1026.0" y="1653.4" font-size="11" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Pim's Perch + sosta R3</text>
+<polygon points="687.9,972.5 696.9,988.5 678.9,988.5" fill="#c0392b" stroke="#fff"/>
+<text x="699.9" y="985.5" font-size="11" font-weight="700" fill="#fff" stroke="#fff" stroke-width="3" paint-order="stroke">Tana di Tarantasio</text>
+<circle cx="1029.6" cy="1696.0" r="5" fill="#fff" stroke="#2f9e5f" stroke-width="2.5"/>
+<text x="1037.6" y="1700.0" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Accesso: Shrine spit (principale)</text>
+<circle cx="-26.6" cy="1323.2" r="5" fill="#fff" stroke="#2f9e5f" stroke-width="2.5"/>
+<text x="-18.6" y="1327.2" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Accesso: Dock wading (ovest)</text>
+<circle cx="687.9" cy="1814.0" r="5" fill="#fff" stroke="#2f9e5f" stroke-width="2.5"/>
+<text x="695.9" y="1818.0" font-size="10" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">Accesso: Causeway sud</text>
+<rect x="745.5" y="1707.0" width="9" height="9" fill="#7d5ba6" stroke="#fff"/>
+<text x="758.0" y="1715.5" font-size="9" font-weight="700" fill="#4b2f75" stroke="#fff" stroke-width="3" paint-order="stroke">paratia (opz. B)</text>
+<rect x="465.9" y="1675.9" width="9" height="9" fill="#7d5ba6" stroke="#fff"/>
+<text x="478.4" y="1684.4" font-size="9" font-weight="700" fill="#4b2f75" stroke="#fff" stroke-width="3" paint-order="stroke">paratia (opz. B)</text>
+<polyline points="1029.6,1696.0 1029.6,1602.8 1029.6,1503.4" fill="none" stroke="#3b2a17" stroke-width="9.3" stroke-dasharray="3 1.5"/>
+<polyline points="-104.3,1472.3 97.7,1649.4 377.2,1773.6 687.9,1820.2 905.3,1748.8 1029.6,1696.0 1278.1,1640.0 1557.7,1472.3 1790.6,1285.9" fill="none" stroke="#7a5a33" stroke-width="18.6"/>
+<line x1="-57.7" y1="730.0" x2="-57.7" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="97.7" y1="730.0" x2="97.7" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="253.0" y1="730.0" x2="253.0" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="408.3" y1="730.0" x2="408.3" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="563.6" y1="730.0" x2="563.6" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="718.9" y1="730.0" x2="718.9" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="874.3" y1="730.0" x2="874.3" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1029.6" y1="730.0" x2="1029.6" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1184.9" y1="730.0" x2="1184.9" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="1340.2" y1="730.0" x2="1340.2" y2="1730.0" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="639.8" x2="1480.0" y2="639.8" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="795.1" x2="1480.0" y2="795.1" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="950.4" x2="1480.0" y2="950.4" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="1105.7" x2="1480.0" y2="1105.7" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="1261.1" x2="1480.0" y2="1261.1" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="1416.4" x2="1480.0" y2="1416.4" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="1571.7" x2="1480.0" y2="1571.7" stroke="#000" stroke-opacity="0.09"/>
+<line x1="20.0" y1="1727.0" x2="1480.0" y2="1727.0" stroke="#000" stroke-opacity="0.09"/>
+</g>
+<g transform="translate(30,1718)"><line x1="0" y1="0" x2="310.6" y2="0" stroke="#111" stroke-width="3"/><text x="0" y="-5" font-size="10">0</text><text x="310.6" y="-5" font-size="10" text-anchor="end">100 m</text></g>
+</svg>
