@@ -88,7 +88,7 @@ Hub e momenti speciali: **Archive** (prologo) in carta e seppia quasi monocromi,
 
 ### Luce e atmosfera
 
-- Una luce direzionale con ombre (3 cascate, 2048), cielo che fa da riempimento, ombre colorate di freddo e luci di caldo.
+- Una luce direzionale con ombre (2 cascate in Godot, che ne offre 1, 2 o 4; 2048), cielo che fa da riempimento, ombre colorate di freddo e luci di caldo.
 - Ombreggiatura a rampa morbida a tre toni, non a due: serve alla grana carta.
 - Rim light dorato sulle creature (fresnel), intensità legata al valore di pagina: più intera, più calda.
 - Nebbia in profondità con colore di terra, non volumetrica. La profondità si fa col **valore** (più chiaro e freddo in lontananza), non con il colore.
@@ -301,3 +301,19 @@ Generate su Higgsfield (`seedream_5_5`, 12 crediti in tutto) a partire dagli ste
 | 08 Gesto Catalogue | L'inchiostro è l'unico elemento emissivo; nastri neri con bordo d'oro |
 
 Cose da correggere nelle prossime generazioni: nella 08 la scriba ha occhiali e chignon, ma vale il design della 01; nella 07 compare una scritta quasi leggibile che non va riprodotta. Il modello rende "illustrazione" più che "3D", come atteso per un concept: l'aspetto reale lo fanno gli shader.
+
+## 11. Shader dello stile (20/12/2026)
+
+Primo prototipo degli shader della variante c, in `assets/art/shaders/`, con scena di prova in `prototypes/art-style-test/` e immagini in `production/qa/evidence/art-style-test/`:
+
+| File | Cosa fa |
+| --- | --- |
+| `storybook_world.gdshader` | Materiale del mondo e delle creature: rampa a tre toni morbida, rim dorato, variazione di pigmento, e i quattro stati della pagina (intera, tagliata con bordo strappato, cucitura e tratteggio, redatta a barre, corretta in grigio). Opaco, non scrive `ALPHA` |
+| `ink_outline.gdshader` | Contorno a scafo rovesciato, sottile e a spessore variabile, che cresce con la distanza fino a un massimo |
+| `paper_post.gdshader` | Un passaggio a schermo intero: pigmento nelle ombre, grana di carta, tinta carta, vignettatura |
+
+Convenzione della maschera di pagina, nei colori dei vertici (il bianco predefinito non ha effetto): **R = 0** parte dimenticata dalla pagina, **B = 0** parte coperta dalle barre. Questo sostituisce il canale texture ipotizzato nella sezione 5 finché non serve la precisione di una texture: stesso significato, meno costo.
+
+Stato della verifica: gli shader compilano in Godot 4.7.2 e la scena gira; i quattro stati si distinguono a colpo d'occhio nelle immagini. **Il frame time sulla GTX 1660 Super non è misurato**: serve lanciare il benchmark sul PC di Valerio (comando nel README delle prove). Obiettivo invariato: contorno e carta insieme sotto 1,5 ms a 1080p.
+
+Skill usate in questo giro: `godot-shaders` (sintassi spaziale e canvas_item, controllo di compilazione headless, regola sull'`ALPHA`); `art-bible` non eseguita (manca il brief di gioco, vedi sezione 9).
