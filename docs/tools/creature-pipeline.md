@@ -87,7 +87,37 @@ Se un passo fallisce, quella creatura si ferma, le altre vanno avanti e i file i
 
 ## 4. Tempi e prova sul Bonnacon
 
-Prova sul Bonnacon in corso (2 varianti in parallelo, con e senza ritocchi): i tempi e il confronto con la versione B manuale verranno aggiunti qui. Stima dal lavoro manuale: 15-20 minuti di Blender a creatura, quasi tutti automatici.
+Prova del 20/12/2026 sul PC di sviluppo: i5-11400F (12 thread), 16 GB di RAM, GTX 1660 Super, Blender 5.3.1. Ho lanciato due varianti del Bonnacon in parallelo (`--jobs 2`) sullo stesso GLB grezzo Hunyuan (198.510 triangoli). Le immagini sono in `production/qa/evidence/creature-pipeline/`.
+
+| Passo | Con ritocchi (s) | Senza ritocchi (s) |
+|---|---|---|
+| 1 Preparazione | 9,0 | 9,0 |
+| 2 Ritocchi (`11_B_sculpt_fix.py`) | 8,0 | - |
+| 3 Decimate a 26.000 tris | 8,2 | 4,3 |
+| 4 UV | 3,5 | 2,7 |
+| 5 Bake 2048 (normal, colore, roughness, CPU) | 18,0 | 17,4 |
+| 6-7 Materiale e consegna | 4,5 | 6,5 |
+| 8-9 QA, export e verifica | 10,8 | 13,4 |
+| 10 Render di controllo | 4,9 | 5,7 |
+| **Totale per creatura** | **66,9 s** | **58,9 s** |
+| **Totale delle due in parallelo** | **1,1 min** | |
+
+Esito: entrambe hanno 26.000 triangoli, QA PASS ed export PASS.
+
+- L'orientamento automatico ha trovato la testa (`-X` nel GLB, girata a -Y).
+- La scala è identica alla versione manuale: 2,5948, altezza totale 1,865 m.
+- **Confronto con la B fatta a mano (40 min):** la variante con ritocchi è praticamente identica, in colore, clay e vista laterale (`confronto_pipeline_B.jpg`). Quella senza ritocchi differisce solo per le corna più lisce, senza anelli, e per le narici meno scavate.
+
+Tempi realistici per creatura, con il GLB già scaricato:
+- circa **1 minuto di macchina** con bake su CPU a 2048;
+- più **5-10 minuti di controllo umano**, per guardare i render di `review/` e correggere `facing` o l'altezza se serve;
+- più gli eventuali ritocchi scritti per quella creatura.
+
+Con `--jobs 3` una decina di creature richiede circa 5 minuti di macchina. Il limite resta la generazione su Higgsfield e il controllo visivo, non Blender.
+
+**Perché il bake non usa la GPU.** La skill `bake_maps` chiede la GPU (OptiX, poi CUDA), ma Blender 5.3 segnala la GTX 1660 Super con `meets_driver_requirement = False`, sia per OptiX sia per CUDA. Il driver NVIDIA installato è il **512.52** (CUDA 11.6, del 2022): troppo vecchio per i kernel Cycles di Blender 5.x. La skill quindi ripiega da sola sulla CPU, e la pipeline ora lo scrive nel report (`bake_note`).
+
+Per attivare la GPU serve aggiornare il driver NVIDIA a una versione recente (Game Ready o Studio) dal sito NVIDIA o da GeForce Experience. Va fatto a mano da chi usa il PC. Su questi bake a 2048 con 8 campioni il guadagno sarebbe di circa 10-15 s per creatura: utile, non indispensabile. EEVEE (render e prove di stile) usa OpenGL e non dipende da questo.
 
 ## 5. Limiti
 
