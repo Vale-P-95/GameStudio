@@ -1,4 +1,4 @@
-## Tunable numbers for the player character. One instance:
+## Tunable numbers for Wren. Health is called Ink in the UI. One instance:
 ## `src/resources/player/player_stats.tres`.
 class_name PlayerStats
 extends Resource
@@ -37,15 +37,28 @@ extends Resource
 @export_range(0.0, 1.0) var block_damage_scale: float = 0.2
 @export var block_stamina_per_damage: float = 1.0
 ## Seconds after raising the guard in which a hit counts as a parry.
-@export var parry_window: float = 0.18
+@export var parry_window: float = 0.2
 @export var hurt_iframes: float = 0.4
+@export var defense: float = 5.0
+
+@export_group("Flow")
+@export var max_flow: float = 100.0
+@export var flow_on_parry: float = 25.0
+@export var flow_on_close_dodge: float = 15.0
+@export var flow_on_hit: float = 4.0
+## A dodge that starts this close before a hit lands is a close dodge.
+@export var close_dodge_window: float = 0.15
+
+@export_group("Formula")
+## Seconds the catalogue button is held to speak the formula.
+@export var formula_time: float = 2.0
 
 @export_group("Attacks")
-@export var light_attack: AttackData
-@export var heavy_attack: AttackData
+## Weapons carried at start: two melee and one ranged (design section 3).
+@export var melee_weapons: Array[Weapon] = []
+@export var ranged_weapon: Weapon
 ## Seconds after an attack during which the next input chains a combo.
 @export var combo_window: float = 0.35
-@export var max_combo: int = 3
 
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0

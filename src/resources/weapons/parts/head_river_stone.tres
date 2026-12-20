@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_6li3w"]
+
+[resource]
+script = ExtResource("1_6li3w")
+id = &"head_river_stone"
+display_name = "River stones"
+description = "Smooth stones from the shallows."
+families = Array[StringName]([&"sling"])
+damage = 6.0

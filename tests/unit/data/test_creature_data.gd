@@ -35,8 +35,22 @@ func test_hodag_attacks_have_positive_timing() -> void:
 		assert_float(attack.damage).is_greater(0.0)
 
 
-func test_player_stats_reference_attacks() -> void:
+func test_hodag_uses_resolve_not_health() -> void:
+	var hodag: CreatureData = load(HODAG)
+	assert_float(hodag.max_resolve).is_greater(0.0)
+	assert_float(hodag.stun_damage_scale).is_equal(2.0)
+
+
+func test_hodag_charge_must_be_dodged() -> void:
+	var hodag: CreatureData = load(HODAG)
+	assert_bool(hodag.get_attack(&"hodag_charge").parryable).is_false()
+	assert_bool(hodag.get_attack(&"hodag_gore").parryable).is_true()
+
+
+func test_player_carries_two_melee_and_one_ranged() -> void:
 	var stats: PlayerStats = load("res://src/resources/player/player_stats.tres")
-	assert_object(stats.light_attack).is_not_null()
-	assert_object(stats.heavy_attack).is_not_null()
-	assert_float(stats.heavy_attack.damage).is_greater(stats.light_attack.damage)
+	assert_int(stats.melee_weapons.size()).is_equal(2)
+	assert_object(stats.ranged_weapon).is_not_null()
+	assert_bool(stats.ranged_weapon.family.ranged).is_true()
+	for weapon in stats.melee_weapons:
+		assert_array(weapon.validate()).is_empty()

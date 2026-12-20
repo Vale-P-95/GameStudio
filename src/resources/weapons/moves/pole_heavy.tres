@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_voi2h"]
+
+[resource]
+script = ExtResource("1_voi2h")
+id = &"pole_heavy"
+display_name = "Vault strike"
+damage = 2.4
+poise_damage = 3.0
+knockback = 5.0
+windup = 0.45
+active = 0.16
+recovery = 0.5
+hitstop = 0.1
+shake = 0.35
+stamina_cost = 2.5
+reach = 2.6

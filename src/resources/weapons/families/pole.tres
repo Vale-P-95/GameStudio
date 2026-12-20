@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_heavy.tres" id="1_7uabs"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_lsb5q"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_light_1.tres" id="3_d03pv"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_light_2.tres" id="4_1jrf6"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_light_3.tres" id="5_chguq"]
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="6_xjgug"]
+
+[resource]
+script = ExtResource("6_xjgug")
+id = &"pole"
+display_name = "Pole"
+light_moves = Array[ExtResource("2_lsb5q")]([ExtResource("3_d03pv"), ExtResource("4_1jrf6"), ExtResource("5_chguq")])
+heavy_move = ExtResource("1_7uabs")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/sling_shot.tres" id="1_ssbr1"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_yetf1"]
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="3_1ecct"]
+
+[resource]
+script = ExtResource("3_1ecct")
+id = &"sling"
+display_name = "Sling"
+ranged = true
+light_moves = Array[ExtResource("2_yetf1")]([ExtResource("1_ssbr1")])
+heavy_move = ExtResource("1_ssbr1")
+base_stamina_cost = 4.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_waxed_cord.tres" id="1_2a0b5"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/pole.tres" id="2_q6v86"]
+[ext_resource type="Script" path="res://src/data/weapons/graft.gd" id="3_50axe"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_ash_pole.tres" id="4_o3rij"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_billhook.tres" id="5_6gl7h"]
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="6_44ndr"]
+
+[resource]
+script = ExtResource("6_44ndr")
+display_name = "Pole billhook"
+family = ExtResource("2_q6v86")
+head = ExtResource("5_6gl7h")
+haft = ExtResource("4_o3rij")
+binding = ExtResource("1_2a0b5")

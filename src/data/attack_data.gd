@@ -1,7 +1,9 @@
 ## Data for one attack: numbers and timing, no animation.
 ##
 ## Timing is in seconds: windup (telegraph), active (hitbox on), recovery
-## (vulnerable). Values are placeholders until design/mechanics/ defines them.
+## (vulnerable). Creature attacks use absolute numbers. In a weapon family's
+## moveset `damage`, `poise_damage` and `reach` are multipliers of the
+## weapon's stats; `Weapon.build_attack()` turns them into absolute values.
 class_name AttackData
 extends Resource
 
@@ -11,6 +13,9 @@ extends Resource
 @export var damage: float = 10.0
 @export var poise_damage: float = 10.0
 @export var knockback: float = 2.0
+@export var hit_type := CombatTypes.HitType.BLUNT
+## White tell (true) can be parried; red-ink tell (false) must be dodged.
+@export var parryable := true
 @export_group("Timing")
 @export var windup: float = 0.25
 @export var active: float = 0.15
