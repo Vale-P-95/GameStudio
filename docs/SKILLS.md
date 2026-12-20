@@ -1,6 +1,6 @@
 # Mappa delle skill: quali usare e quando
 
-Regola di Valerio, vale per **ogni sessione**: prima di lavorare, controlla questa mappa e usa davvero le skill della tua disciplina. Le skill installate sono circa 180 (in `.claude/skills/`), più gli agenti di Claude Code Game Studios (`.claude/agents/`) e alcuni plugin e server MCP. Fonti e licenze: [third-party/claude-plugins.md](third-party/claude-plugins.md).
+Regola di Valerio, vale per **ogni sessione**: prima di lavorare, controlla questa mappa e usa davvero le skill della tua disciplina. Le altre regole condivise (proprietà dei file, gerarchia del canone, checklist) sono in [COORDINATION.md](COORDINATION.md); le decisioni già prese in [DECISIONS.md](DECISIONS.md). Le skill installate sono circa 180 (in `.claude/skills/`), più gli agenti di Claude Code Game Studios (`.claude/agents/`) e alcuni plugin e server MCP. Fonti e licenze: [third-party/claude-plugins.md](third-party/claude-plugins.md).
 
 ## Come si usa
 
@@ -25,12 +25,13 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Combattimento e boss | `design-action-combat`, `game-bosses` | `team-combat`, `godot-combat-system`, `ability-system`, `game-feel`, `state-machine` | `design/mechanics/`, scheda della creatura nel bestiario |
 | Level design e open world | `level-design`, `godot-genre-open-world` | `team-level`, `pacing-and-the-player-journey`, `procedural-gen`, `blender-environment-kits` | `design/levels/`, `design/narrative/regioni-e-creature.md` |
 | Arte, stile e Higgsfield | `art-bible` (se lo stile cambia), `asset-spec`, `create-game-assets` | `game-visuals`, `asset-audit`, `asset-gen` (solo con budget esplicito) | `design/art/art-direction.md`, `design/art/esplorazione-stile.md`, regola Higgsfield in `CLAUDE.md` |
-| Blender e 3D | `blender-core`, `blender-export-pipelines` (verso Godot, glTF) | vedi sezione Blender sotto | `design/ui-ux/blender-mcp.md`, `design/art/art-direction.md` |
+| Blender e 3D | `blender-core`, `blender-export-pipelines` (verso Godot, glTF) | vedi sezione Blender sotto | `docs/tools/blender-mcp.md`, `design/art/art-direction.md` |
 | Programmazione Godot | `godot-gdscript`, `godot-nodes-scenes`, `godot-resources` | vedi sezione Godot sotto | `docs/decisions/`, `docs/architecture/` |
 | IA delle creature | `game-ai`, `ai-behavior-trees-utility-ai` | `ai-navigation`, `state-machine` (LimboAI è installato) | scheda della creatura |
 | Test e QA | `godot-gdscript-headless-testing`, `smoke-check` | `qa-plan`, `test-helpers`, `regression-suite`, `playtest-report`, `bug-report`, `team-qa`, `webapp-testing` (prototipi web) | `docs/third-party/dev-tools.md` |
 | Audio | `audio-design` | `godot-audio`, `team-audio` | `design/art/art-direction.md` (tono) |
 | UI e UX | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review`, `team-ui`, `input-systems` | `design/ui-ux/` |
+| Coordinamento tra sessioni | `next-step`, `consistency-check` | `propagate-design-change`, `project-stage-detect`, `scope-check` | `docs/COORDINATION.md`, `docs/DECISIONS.md` |
 | Produzione e piano | `next-step` | `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
 | Architettura e decisioni | `architecture-decision` (per ogni scelta tecnica) | `create-architecture`, `architecture-review`, `create-control-manifest`, `propagate-design-change`, `tech-debt` | `docs/decisions/`, `docs/architecture/` |
 | Prototipi | `prototype-fast` | `prototype`, `vertical-slice`, `game-loop` | `design/narrative/vertical-slice.md` |

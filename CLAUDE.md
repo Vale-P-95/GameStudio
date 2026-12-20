@@ -99,11 +99,10 @@ elsewhere in the repo, so they are restated here rather than lost:
 
 ## Regole condivise per tutte le sessioni (regola di Valerio)
 
-1. **Usa le skill.** Prima di iniziare un compito consulta `docs/SKILLS.md`, carica le skill obbligatorie della tua disciplina e
-   seguine davvero il procedimento (passi, template, checklist, script). Se non sai quale serve, usa `router` o `next-step`.
-2. **Dichiara cosa hai usato.** Nel riepilogo finale elenca le skill (e gli agenti) usati. Se mancava una skill utile, segnalalo.
-3. **I documenti sono la fonte di verità.** I contenuti del gioco stanno in `design/` e `docs/`: leggili prima di scrivere o generare.
-   Le skill danno il metodo, non i contenuti.
-4. **Segnala i conflitti.** Se una skill, un documento o il lavoro di un'altra sessione si contraddicono, non scegliere in silenzio:
-   segui il documento approvato e segnala il conflitto all'utente.
-5. **Mappa aggiornata.** Chi aggiunge o rimuove una skill aggiorna `docs/SKILLS.md` nella stessa pull request.
+Le regole che le sessioni condividono stanno in un solo posto, per non duplicarle qui:
+
+- **[docs/COORDINATION.md](docs/COORDINATION.md)**: chi possiede cosa, quale documento vince in caso di conflitto, come si propone una modifica a un file altrui, convenzioni (lingua, nomi, branch, commit, PR), checklist di inizio e fine compito, regole per Higgsfield e per il PC.
+- **[docs/DECISIONS.md](docs/DECISIONS.md)**: decisioni già prese da Valerio, proposte aperte e conflitti noti.
+- **[docs/SKILLS.md](docs/SKILLS.md)**: quali skill usare per ogni disciplina. Le skill si **eseguono** (passi, modelli, script), non si leggono soltanto, e il riepilogo finale le elenca.
+
+Prima di ogni compito leggi COORDINATION.md (§1 e §8) e DECISIONS.md. Chi aggiunge o rimuove una skill aggiorna `docs/SKILLS.md` nella stessa pull request.
