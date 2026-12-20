@@ -1,6 +1,6 @@
 # Quest Registry
 
-Registro delle missioni, nel formato della skill `quest-narrative-coherence`. La tabella in cui sta una missione è il suo stato. Tutte le missioni sono per ora **bozze** (Planned): il dettaglio è in [design/narrative/missioni.md](../design/narrative/missioni.md), da cui questo file è generato. Per M-00, M-01, M-02 e M-04 esiste la sceneggiatura in inglese della prima versione giocabile: [vertical-slice-script.md](../design/narrative/vertical-slice-script.md). In quella versione M-03 è rimandata.
+Registro delle missioni, nel formato della skill `quest-narrative-coherence`. La tabella in cui sta una missione è il suo stato. Tutte le missioni sono per ora **bozze** (Planned): il dettaglio è in [design/narrative/missioni.md](../design/narrative/missioni.md), da cui questo file è generato. Per M-00, M-01, M-02 e M-04 esiste la sceneggiatura in inglese della prima versione giocabile: [vertical-slice-script.md](../design/narrative/vertical-slice-script.md). In quella versione M-03 è rimandata. Per M-05, M-06 e M-07 la sceneggiatura in inglese è nei file `design/narrative/act2-*-script.md`.
 
 ## Active Quests
 
