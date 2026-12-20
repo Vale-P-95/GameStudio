@@ -2,10 +2,7 @@
 
 Codice e scene del gioco, in **Godot 4.7.2** con GDScript ([ADR 0001](../docs/decisions/0001-engine.md)).
 
-`project.godot` sta alla **radice del repo** (`res://`), non qui; gli addon sono in `addons/`. Struttura consigliata:
-- `src/scenes/`: scene (`.tscn`) per livelli, creature, UI
-- `src/scripts/`: script GDScript non legati a una sola scena
-- `src/resources/`: Resource (`.tres`) per dati di creature, oggetti, abilità, missioni
+`project.godot` sta alla **radice del repo** (`res://`), non qui; gli addon sono in `addons/`. Struttura, autoload, segnali, dati e salvataggi: [ADR 0003](../docs/decisions/0003-architettura-gameplay.md).
 
 **Convenzioni**
 - Asset sorgente (file di lavoro) restano in `assets/` e `audio/`; qui solo i file importati/esportati usati dal gioco.

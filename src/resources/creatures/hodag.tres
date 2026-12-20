@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_gxve8"]
+[ext_resource type="Resource" path="res://src/resources/attacks/hodag_gore.tres" id="2_ea0il"]
+[ext_resource type="Resource" path="res://src/resources/attacks/hodag_spine_sweep.tres" id="3_8l8ge"]
+[ext_resource type="Resource" path="res://src/resources/attacks/hodag_charge.tres" id="4_heton"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="5_65wy7"]
+[ext_resource type="Resource" path="res://src/resources/passages/bellow.tres" id="6_y4qea"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="7_iitl6"]
+
+[sub_resource type="Resource" id="Resource_wnx1e"]
+script = ExtResource("5_65wy7")
+id = &"tracks"
+text = "Horned, with a row of spines down its back."
+
+[sub_resource type="Resource" id="Resource_brd7t"]
+script = ExtResource("5_65wy7")
+id = &"smell"
+text = "A sickening smell goes before it."
+
+[sub_resource type="Resource" id="Resource_uthjb"]
+script = ExtResource("5_65wy7")
+id = &"bellow"
+text = "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+
+[resource]
+script = ExtResource("7_iitl6")
+id = &"hodag"
+display_name = "Hodag"
+page_as_found = "Savage."
+page_lines = Array[ExtResource("5_65wy7")]([SubResource("Resource_wnx1e"), SubResource("Resource_brd7t"), SubResource("Resource_uthjb")])
+passage = ExtResource("6_y4qea")
+max_health = 220.0
+max_poise = 80.0
+poise_regen = 12.0
+walk_speed = 2.2
+run_speed = 5.0
+turn_speed = 4.0
+sight_range = 15.0
+sight_angle = 130.0
+leash_range = 28.0
+attacks = Array[ExtResource("1_gxve8")]([ExtResource("2_ea0il"), ExtResource("3_8l8ge"), ExtResource("4_heton")])
+phase_two_speed_scale = 1.3

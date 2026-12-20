@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_lswws"]
+
+[resource]
+script = ExtResource("1_lswws")
+id = &"player_light"
+display_name = "Light attack"
+damage = 12.0
+poise_damage = 12.0
+knockback = 1.5
+windup = 0.12
+active = 0.12
+recovery = 0.22
+hitstop = 0.04
+shake = 0.15

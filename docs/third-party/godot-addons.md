@@ -61,3 +61,12 @@ serve `git lfs pull`, altrimenti Godot non trova le librerie.
 
 Scaricare il tag nuovo, sostituire l'intera cartella `addons/<nome>` (non mescolare file
 di versioni diverse), aggiornare la tabella qui sopra e riaprire il progetto in Godot.
+
+## Modifiche locali agli addon
+
+Da riapplicare dopo ogni aggiornamento dell'addon.
+
+- **Phantom Camera**, `scripts/panel/updater/update_button.gd`: la risposta di GitHub è letta
+  come `Variant` e convertita in `Array` solo se lo è davvero. Quando GitHub limita le
+  richieste risponde con un `Dictionary`, e il codice originale dava uno `SCRIPT ERROR`
+  durante l'import headless, che fa fallire la CI.

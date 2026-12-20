@@ -1,0 +1,52 @@
+## Tunable numbers for the player character. One instance:
+## `src/resources/player/player_stats.tres`.
+class_name PlayerStats
+extends Resource
+
+@export_group("Movement")
+@export var walk_speed: float = 4.5
+@export var sprint_speed: float = 7.5
+@export var acceleration: float = 30.0
+@export var air_control: float = 0.35
+@export var turn_speed: float = 12.0
+@export var jump_velocity: float = 5.0
+## Extra gravity when falling, so jumps feel less floaty.
+@export var fall_gravity_scale: float = 1.6
+@export var coyote_time: float = 0.12
+@export var jump_buffer: float = 0.12
+
+@export_group("Dodge")
+@export var dodge_speed: float = 11.0
+@export var dodge_time: float = 0.35
+## Invulnerability window, measured from the start of the dodge.
+@export var dodge_iframes: float = 0.25
+@export var dodge_cooldown: float = 0.15
+
+@export_group("Stamina")
+@export var max_stamina: float = 100.0
+@export var stamina_regen: float = 30.0
+## Seconds after spending before regeneration starts.
+@export var stamina_regen_delay: float = 0.8
+@export var sprint_cost_per_second: float = 15.0
+@export var dodge_cost: float = 20.0
+@export var jump_cost: float = 5.0
+
+@export_group("Health and guard")
+@export var max_health: float = 100.0
+## Fraction of damage that still goes through a block.
+@export_range(0.0, 1.0) var block_damage_scale: float = 0.2
+@export var block_stamina_per_damage: float = 1.0
+## Seconds after raising the guard in which a hit counts as a parry.
+@export var parry_window: float = 0.18
+@export var hurt_iframes: float = 0.4
+
+@export_group("Attacks")
+@export var light_attack: AttackData
+@export var heavy_attack: AttackData
+## Seconds after an attack during which the next input chains a combo.
+@export var combo_window: float = 0.35
+@export var max_combo: int = 3
+
+@export_group("Lock-on")
+@export var lock_on_range: float = 18.0
+@export var lock_on_break_range: float = 24.0

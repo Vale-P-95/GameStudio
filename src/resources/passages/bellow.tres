@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassageData" format=3]
+
+[ext_resource type="Script" path="res://src/data/passage_data.gd" id="1_jj8rb"]
+
+[resource]
+script = ExtResource("1_jj8rb")
+id = &"bellow"
+display_name = "Bellow"
+description = "A roar that staggers what is near and sends small creatures running."
+cooldown = 10.0
+radius = 6.0
+poise_damage = 60.0

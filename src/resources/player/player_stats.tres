@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerStats" format=3]
+
+[ext_resource type="Resource" path="res://src/resources/attacks/player_heavy.tres" id="1_dluv3"]
+[ext_resource type="Resource" path="res://src/resources/attacks/player_light.tres" id="2_ksnur"]
+[ext_resource type="Script" path="res://src/data/player_stats.gd" id="3_0pkst"]
+
+[resource]
+script = ExtResource("3_0pkst")
+light_attack = ExtResource("2_ksnur")
+heavy_attack = ExtResource("1_dluv3")
