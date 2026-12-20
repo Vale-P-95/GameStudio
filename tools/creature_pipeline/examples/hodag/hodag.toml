@@ -1,0 +1,14 @@
+# Hodag (Stillmere, Cut Woods): quadrupede ostile e grande, corna e fila di spine sul dorso.
+# Misure: circa 4 m di lunghezza e 2 m al garrese (bestiario e level design di Stillmere).
+# Il GLB grezzo (Hunyuan 3D v3, 41 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "hodag"
+name = "Hodag"
+glb = "hodag.glb"
+height_m = 2.0
+height_mode = "withers"
+withers_exclude_bright_pct = 92   # le spine chiare del dorso non contano nel garrese
+facing = "-Y"                     # nel GLB la testa e' gia' verso -Y (la coda lunga verso +Y)
+target_tris = 28000
+bake_res = 2048
+bake_samples = 8
+touchups = []
