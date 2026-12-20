@@ -10,13 +10,18 @@ extends Node
 @warning_ignore("unused_signal")
 signal hit_landed(info: DamageInfo)
 
-## An actor with a HealthComponent reached zero health.
+## The player's Ink (health) reached zero.
 @warning_ignore("unused_signal")
 signal actor_died(actor: Node)
 
-## A creature was beaten in combat (or by its tale) and can be catalogued.
+## A creature's Resolve reached zero: it stops resisting and the formula
+## can be spoken. Creatures never die.
 @warning_ignore("unused_signal")
-signal creature_defeated(creature_id: StringName)
+signal creature_yielded(creature_id: StringName)
+
+## A creature's posture broke: stunned, every hit counts double.
+@warning_ignore("unused_signal")
+signal creature_stunned(creature_id: StringName)
 
 ## A creature went back onto its page.
 @warning_ignore("unused_signal")

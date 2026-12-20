@@ -17,6 +17,8 @@ var attack_light_pressed := false
 var attack_heavy_pressed := false
 var block_held := false
 var passage_pressed := false
+var sling_pressed := false
+var switch_weapon_pressed := false
 var lock_on_pressed := false
 var lock_cycle := 0
 var _dodge_held_time := -1.0
@@ -32,6 +34,8 @@ func read_device(delta: float) -> void:
 	attack_heavy_pressed = Input.is_action_just_pressed("attack_heavy")
 	block_held = Input.is_action_pressed("block")
 	passage_pressed = Input.is_action_just_pressed("passage")
+	sling_pressed = Input.is_action_just_pressed("sling")
+	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
 	lock_on_pressed = Input.is_action_just_pressed("lock_on")
 	lock_cycle = 0
 	if Input.is_action_just_pressed("lock_target_next"):
@@ -58,5 +62,7 @@ func clear_presses() -> void:
 	attack_light_pressed = false
 	attack_heavy_pressed = false
 	passage_pressed = false
+	sling_pressed = false
+	switch_weapon_pressed = false
 	lock_on_pressed = false
 	lock_cycle = 0

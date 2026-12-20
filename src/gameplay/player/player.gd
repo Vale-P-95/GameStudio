@@ -1,15 +1,19 @@
-## Third-person player controller: run, sprint, jump, dodge, lock-on.
+## Wren: third-person controller and melee/sling combat.
 ##
-## Numbers come from `stats` (PlayerStats .tres). Intent comes from `input`,
-## read from the device each physics frame unless `read_device_input` is
-## off (tests and cutscenes fill `input` themselves).
+## Numbers come from `stats` (PlayerStats .tres) and the carried weapons.
+## Intent comes from `input`, read from the device each physics frame unless
+## `read_device_input` is off (tests and cutscenes fill `input` themselves).
+## Combat rules: design/mechanics/meccaniche-di-gioco.md, section 3.
 class_name Player
 extends CharacterBody3D
 
 ## Emitted on every state change, for animation and debug HUD.
 signal state_changed(state: State)
+## Emitted when the active melee weapon changes.
+signal weapon_changed(weapon: Weapon)
 
-enum State { MOVE, DODGE }
+enum State { MOVE, DODGE, ATTACK, BLOCK, HURT, DEAD }
+enum Queued { NONE, LIGHT, HEAVY }
 
 @export var stats: PlayerStats
 @export var read_device_input := true
@@ -18,6 +22,7 @@ var state := State.MOVE
 var input := PlayerInput.new()
 ## Yaw the movement is relative to. Updated from the camera rig.
 var camera_yaw := 0.0
+var weapon_index := 0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _coyote_left := 0.0
@@ -25,17 +30,42 @@ var _jump_buffer_left := 0.0
 var _state_time := 0.0
 var _dodge_dir := Vector3.FORWARD
 var _dodge_cooldown_left := 0.0
+var _weapon_stats: WeaponStats
+var _light_attacks: Array[AttackData] = []
+var _heavy_attack: AttackData
+var _sling_attack: AttackData
+var _attack: AttackData
+var _combo_index := 0
+var _queued := Queued.NONE
+var _hit_active := false
+var _knockback := Vector3.ZERO
+var _spawn := Transform3D.IDENTITY
+var _pose_tween: Tween
 
 @onready var stamina: StaminaComponent = $StaminaComponent
+@onready var health: HealthComponent = $HealthComponent
+@onready var flow: FlowComponent = $FlowComponent
 @onready var lock_on: LockOn = $LockOn
 @onready var visual: Node3D = $Visual
+@onready var hitbox: Hitbox = $Visual/Hitbox
+@onready var hitbox_shape: CollisionShape3D = $Visual/Hitbox/CollisionShape3D
 @onready var camera_rig: PlayerCamera = get_node_or_null("PlayerCamera")
+@onready var weapon_pivot: Node3D = $Visual/WeaponPivot
 
 
 func _ready() -> void:
+	_spawn = global_transform
 	stamina.configure(stats)
+	health.max_health = stats.max_health
+	health.hurt_iframes = stats.hurt_iframes
+	health.reset()
+	flow.max_flow = stats.max_flow
 	lock_on.lock_range = stats.lock_on_range
 	lock_on.break_range = stats.lock_on_break_range
+	health.damaged.connect(_on_damaged)
+	health.died.connect(_on_died)
+	hitbox.hit_confirmed.connect(_on_hit_confirmed)
+	equip(0)
 
 
 func _physics_process(delta: float) -> void:
@@ -45,15 +75,45 @@ func _physics_process(delta: float) -> void:
 		camera_yaw = camera_rig.yaw
 	_state_time += delta
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
-	_handle_lock_on()
+	if state != State.DEAD:
+		_handle_lock_on()
 	match state:
 		State.MOVE:
 			_process_move(delta)
 		State.DODGE:
 			_process_dodge(delta)
+		State.ATTACK:
+			_process_attack(delta)
+		State.BLOCK:
+			_process_block(delta)
+		State.HURT:
+			_process_hurt(delta)
+		State.DEAD:
+			_process_dead(delta)
 	_apply_gravity(delta)
 	move_and_slide()
 	input.clear_presses()
+
+
+## Equips melee weapon `index` and rebuilds its attacks from the moveset.
+func equip(index: int) -> void:
+	if stats.melee_weapons.is_empty():
+		return
+	weapon_index = wrapi(index, 0, stats.melee_weapons.size())
+	var weapon := current_weapon()
+	_weapon_stats = weapon.compute_stats()
+	_light_attacks.clear()
+	for move in weapon.family.light_moves:
+		_light_attacks.append(weapon.build_attack(move, _weapon_stats))
+	_heavy_attack = weapon.build_attack(weapon.family.heavy_move, _weapon_stats)
+	if stats.ranged_weapon != null:
+		var ranged := stats.ranged_weapon
+		_sling_attack = ranged.build_attack(ranged.family.light_moves[0])
+	weapon_changed.emit(weapon)
+
+
+func current_weapon() -> Weapon:
+	return stats.melee_weapons[weapon_index]
 
 
 ## True during the dodge's invulnerability window.
@@ -64,6 +124,49 @@ func is_invulnerable() -> bool:
 ## Flat direction the character faces (-Z of the visual).
 func facing() -> Vector3:
 	return -visual.global_basis.z
+
+
+## Seconds the guard has been raised, or -1 if it is down.
+func guard_time() -> float:
+	return _state_time if state == State.BLOCK else -1.0
+
+
+## Hurtbox hook: dodge, parry and block decide what a hit does.
+func filter_hit(info: DamageInfo) -> bool:
+	if state == State.DEAD:
+		return false
+	if is_invulnerable():
+		if _state_time <= stats.close_dodge_window:
+			flow.add(stats.flow_on_close_dodge)
+		return false
+	match Guard.resolve(guard_time(), stats.parry_window, facing(), info.direction, info.parryable):
+		Guard.Result.PARRY:
+			info.parried = true
+			flow.add(stats.flow_on_parry)
+			if info.attacker != null and info.attacker.has_method("on_parried"):
+				info.attacker.on_parried(self, _weapon_stats.posture * 3.0)
+			Events.feedback_requested.emit(0.3, 0.08)
+			return false
+		Guard.Result.BLOCK:
+			var cost := info.amount * stats.block_stamina_per_damage
+			if stamina.current >= cost:
+				stamina.spend(cost)
+				info.blocked = true
+				info.amount = Guard.blocked_damage(info.amount, _weapon_stats.guard)
+			else:
+				# Guard break: the full hit goes through.
+				stamina.spend(stamina.current)
+	info.amount *= CombatTypes.defense_scale(stats.defense)
+	return true
+
+
+## Puts Wren back at the spawn point with full Ink and stamina.
+func respawn() -> void:
+	global_transform = _spawn
+	velocity = Vector3.ZERO
+	health.reset()
+	stamina.configure(stats)
+	_set_state(State.MOVE)
 
 
 func _handle_lock_on() -> void:
@@ -89,28 +192,38 @@ func _process_move(delta: float) -> void:
 	var speed := stats.sprint_speed if sprinting else stats.walk_speed
 	var accel := stats.acceleration * (1.0 if on_floor else stats.air_control)
 	velocity = MovementMath.approach(velocity, dir * speed, accel, delta)
-
 	_update_facing(dir, sprinting, delta)
 
+	if input.switch_weapon_pressed:
+		equip(weapon_index + 1)
 	if _jump_buffer_left > 0.0 and _coyote_left > 0.0 and stamina.spend(stats.jump_cost):
 		velocity.y = stats.jump_velocity
 		_jump_buffer_left = 0.0
 		_coyote_left = 0.0
-	elif input.dodge_pressed and on_floor and _dodge_cooldown_left <= 0.0:
+	elif not on_floor:
+		return
+	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
+	elif input.attack_light_pressed:
+		_start_attack(_light_attacks[0], 0)
+	elif input.attack_heavy_pressed:
+		_start_attack(_heavy_attack, -1)
+	elif input.sling_pressed:
+		_throw_sling()
+	elif input.block_held:
+		_set_state(State.BLOCK)
 
 
-func _update_facing(move_dir: Vector3, sprinting: bool, delta: float) -> void:
+func _update_facing(move_dir: Vector3, sprinting: bool, delta: float, speed_scale := 1.0) -> void:
 	var face_dir := move_dir
 	if lock_on.is_locked() and not sprinting:
 		face_dir = lock_on.target_point() - global_position
 		face_dir.y = 0.0
 	if face_dir.length_squared() < 0.01:
 		return
-	var yaw := MovementMath.turn_toward(
-		visual.rotation.y, MovementMath.yaw_of(face_dir), stats.turn_speed, delta
+	visual.rotation.y = MovementMath.turn_toward(
+		visual.rotation.y, MovementMath.yaw_of(face_dir), stats.turn_speed * speed_scale, delta
 	)
-	visual.rotation.y = yaw
 
 
 func _try_dodge(move_dir: Vector3) -> void:
@@ -132,6 +245,122 @@ func _process_dodge(_delta: float) -> void:
 		_set_state(State.MOVE)
 
 
+func _start_attack(attack: AttackData, combo_index: int) -> void:
+	if not stamina.spend(attack.stamina_cost):
+		return
+	_attack = attack
+	_combo_index = combo_index
+	_queued = Queued.NONE
+	_hit_active = false
+	_fit_hitbox(attack.reach)
+	# Snap toward the lock target, or the stick, before committing.
+	var dir := MovementMath.camera_relative(input.move, camera_yaw)
+	if lock_on.is_locked():
+		dir = lock_on.target_point() - global_position
+	dir.y = 0.0
+	if dir.length_squared() > 0.01:
+		visual.rotation.y = MovementMath.yaw_of(dir)
+	_set_state(State.ATTACK)
+	_play_attack_pose(attack)
+
+
+func _process_attack(delta: float) -> void:
+	if input.attack_light_pressed:
+		_queued = Queued.LIGHT
+	elif input.attack_heavy_pressed:
+		_queued = Queued.HEAVY
+	var a := _attack
+	var lunge := stats.attack_lunge if _state_time < a.windup else 0.0
+	var target := facing() * lunge
+	velocity = MovementMath.approach(velocity, target, stats.acceleration, delta)
+
+	var active_end := a.windup + a.active
+	if not _hit_active and _state_time >= a.windup and _state_time < active_end:
+		_hit_active = true
+		hitbox.activate(a)
+	elif _hit_active and _state_time >= active_end:
+		_hit_active = false
+		hitbox.deactivate()
+
+	# Chain from the start of recovery, inside the combo window.
+	if _state_time >= active_end and _state_time <= active_end + stats.combo_window:
+		var next := _combo_index + 1
+		if _queued == Queued.LIGHT and _combo_index >= 0 and next < _light_attacks.size():
+			_start_attack(_light_attacks[next], next)
+			return
+		if _queued == Queued.HEAVY:
+			_start_attack(_heavy_attack, -1)
+			return
+	if _state_time >= a.total_time():
+		_set_state(State.MOVE)
+
+
+func _process_block(delta: float) -> void:
+	var dir := MovementMath.camera_relative(input.move, camera_yaw)
+	velocity = MovementMath.approach(
+		velocity, dir * stats.walk_speed * 0.4, stats.acceleration, delta
+	)
+	_update_facing(dir, false, delta, 0.5)
+	if not input.block_held:
+		_set_state(State.MOVE)
+	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
+		_try_dodge(dir)
+
+
+func _process_hurt(delta: float) -> void:
+	velocity.x = _knockback.x
+	velocity.z = _knockback.z
+	_knockback = _knockback.move_toward(Vector3.ZERO, 20.0 * delta)
+	if _state_time >= stats.hurt_time:
+		_set_state(State.MOVE)
+
+
+func _process_dead(delta: float) -> void:
+	velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
+	if _state_time >= stats.respawn_delay:
+		respawn()
+
+
+func _throw_sling() -> void:
+	if _sling_attack == null or not stamina.spend(_sling_attack.stamina_cost):
+		return
+	var origin := global_position + Vector3.UP * 1.4 + facing() * 0.5
+	var aim := camera_rig.forward() if camera_rig != null else facing()
+	if lock_on.is_locked():
+		aim = lock_on.target_point() - origin
+		visual.rotation.y = MovementMath.yaw_of(Vector3(aim.x, 0.0, aim.z))
+	var stone := SlingStone.create(self, _sling_attack, aim, stats.sling_projectile_speed)
+	get_parent().add_child(stone)
+	stone.global_position = origin
+
+
+## Placeholder animation: pull the pole back in windup, thrust in active.
+func _play_attack_pose(attack: AttackData) -> void:
+	if _pose_tween != null:
+		_pose_tween.kill()
+	weapon_pivot.position.z = 0.0
+	_pose_tween = create_tween()
+	_pose_tween.tween_property(weapon_pivot, "position:z", 0.45, attack.windup)
+	_pose_tween.tween_property(weapon_pivot, "position:z", -0.6, attack.active)
+	_pose_tween.tween_property(weapon_pivot, "position:z", 0.0, attack.recovery)
+
+
+func _set_guard_pose(raised: bool) -> void:
+	if _pose_tween != null:
+		_pose_tween.kill()
+	_pose_tween = create_tween()
+	var angle := deg_to_rad(-60.0) if raised else 0.0
+	_pose_tween.tween_property(weapon_pivot, "rotation:z", angle, 0.08)
+
+
+func _fit_hitbox(reach: float) -> void:
+	var box := hitbox_shape.shape as BoxShape3D
+	if box == null:
+		return
+	box.size = Vector3(1.0, 1.2, reach)
+	hitbox_shape.position = Vector3(0.0, 1.0, -reach * 0.5)
+
+
 func _apply_gravity(delta: float) -> void:
 	if is_on_floor() and velocity.y <= 0.0:
 		return
@@ -140,6 +369,27 @@ func _apply_gravity(delta: float) -> void:
 
 
 func _set_state(new_state: State) -> void:
+	if state == State.ATTACK and new_state != State.ATTACK:
+		hitbox.deactivate()
+		_hit_active = false
+	if (state == State.BLOCK) != (new_state == State.BLOCK):
+		_set_guard_pose(new_state == State.BLOCK)
 	state = new_state
 	_state_time = 0.0
 	state_changed.emit(state)
+
+
+func _on_damaged(info: DamageInfo) -> void:
+	if health.is_dead() or info.blocked:
+		return
+	_knockback = info.direction * info.knockback
+	_set_state(State.HURT)
+
+
+func _on_died() -> void:
+	_set_state(State.DEAD)
+	Events.actor_died.emit(self)
+
+
+func _on_hit_confirmed(_info: DamageInfo) -> void:
+	flow.add(stats.flow_on_hit)

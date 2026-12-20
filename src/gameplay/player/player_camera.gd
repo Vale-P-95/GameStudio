@@ -10,11 +10,11 @@ extends Node
 @export var min_pitch_degrees: float = -60.0
 @export var max_pitch_degrees: float = 35.0
 ## Pitch used while locked on, looking slightly down at the target.
-@export var lock_pitch_degrees: float = -12.0
+@export var lock_pitch_degrees: float = -18.0
 @export var lock_follow_speed: float = 8.0
 
 var yaw := 0.0
-var pitch := deg_to_rad(-15.0)
+var pitch := deg_to_rad(-20.0)
 
 
 func _ready() -> void:
