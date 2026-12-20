@@ -1,0 +1,112 @@
+# Mappa delle skill: quali usare e quando
+
+Regola di Valerio, vale per **ogni sessione**: prima di lavorare, controlla questa mappa e usa davvero le skill della tua disciplina. Le skill installate sono circa 180 (in `.claude/skills/`), più gli agenti di Claude Code Game Studios (`.claude/agents/`) e alcuni plugin e server MCP. Fonti e licenze: [third-party/claude-plugins.md](third-party/claude-plugins.md).
+
+## Come si usa
+
+1. Trova la tua disciplina nella tabella qui sotto.
+2. Carica le skill **obbligatorie** (strumento Skill o `/nome-skill`) e segui davvero il procedimento: passi, template, checklist e script che contengono. Leggere solo il nome non conta.
+3. Aggiungi le skill **consigliate** quando il compito tocca il loro tema.
+4. Se non sai quale skill serve, usa `router` (sceglie la skill di game dev giusta) o `next-step` (dice il prossimo passo del progetto).
+5. Nel riepilogo finale elenca le skill usate. Se per il compito mancava una skill utile, segnalalo.
+
+La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill danno il **metodo**, i documenti danno i **contenuti**. Se una skill suggerisce qualcosa che contraddice un documento approvato, vince il documento e il conflitto va segnalato.
+
+## Panoramica per disciplina
+
+| Disciplina | Obbligatorie | Consigliate | Documenti da leggere prima |
+|---|---|---|---|
+| Trama e narrativa | `story-structure-game`, `quest-narrative-coherence` | `game-narrative`, `gd-narrative-design`, `design-plot-twist`, `character-design-narrative`, `pacing-and-the-player-journey`, `team-narrative` | `design/narrative/` (story-bible, trama, scaletta, personaggi), `docs/world-lore.md` |
+| Mondo e lore | `worldbuilding-and-lore` | `worldbuilding`, `ai-authored-content-coherence`, `consistency-check` | `docs/world-lore.md`, `design/narrative/bibbia-narrativa.md`, `design/registry/entities.yaml` |
+| Missioni e quest | `quest-mission-design`, `quest-narrative-coherence` | `narrative-and-quest-design`, `game-quest-narrative-architect`, `godot-quest-system` (codice) | `design/narrative/missioni.md`, `docs/quest-registry.md` |
+| Dialoghi | `dialogue-manager` (addon installato) | `dialogue-systems`, `gd-narrative-design`, `localize` | `design/narrative/dialogue/`, `design/narrative/personaggi.md` |
+| Creature e bestiario | `design-fictional-creature` | `game-ai`, `game-bosses`, `worldbuilding-and-lore`, `asset-spec` | `design/bestiary/bestiario.md`, `design/narrative/regioni-e-creature.md` |
+| Meccaniche e sistemi | `design-system` (GDD per sistema) | `map-systems`, `quick-design`, `rpg`, `godot-genre-action-rpg`, `survival-crafting`, `balance-check`, `design-review`, `game-docs` | `design/mechanics/meccaniche-di-gioco.md` |
+| Combattimento e boss | `design-action-combat`, `game-bosses` | `team-combat`, `godot-combat-system`, `ability-system`, `game-feel`, `state-machine` | `design/mechanics/`, scheda della creatura nel bestiario |
+| Level design e open world | `level-design`, `godot-genre-open-world` | `team-level`, `pacing-and-the-player-journey`, `procedural-gen`, `blender-environment-kits` | `design/levels/`, `design/narrative/regioni-e-creature.md` |
+| Arte, stile e Higgsfield | `art-bible` (se lo stile cambia), `asset-spec`, `create-game-assets` | `game-visuals`, `asset-audit`, `asset-gen` (solo con budget esplicito) | `design/art/art-direction.md`, `design/art/esplorazione-stile.md`, regola Higgsfield in `CLAUDE.md` |
+| Blender e 3D | `blender-core`, `blender-export-pipelines` (verso Godot, glTF) | vedi sezione Blender sotto | `design/ui-ux/blender-mcp.md`, `design/art/art-direction.md` |
+| Programmazione Godot | `godot-gdscript`, `godot-nodes-scenes`, `godot-resources` | vedi sezione Godot sotto | `docs/decisions/`, `docs/architecture/` |
+| IA delle creature | `game-ai`, `ai-behavior-trees-utility-ai` | `ai-navigation`, `state-machine` (LimboAI è installato) | scheda della creatura |
+| Test e QA | `godot-gdscript-headless-testing`, `smoke-check` | `qa-plan`, `test-helpers`, `regression-suite`, `playtest-report`, `bug-report`, `team-qa`, `webapp-testing` (prototipi web) | `docs/third-party/dev-tools.md` |
+| Audio | `audio-design` | `godot-audio`, `team-audio` | `design/art/art-direction.md` (tono) |
+| UI e UX | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review`, `team-ui`, `input-systems` | `design/ui-ux/` |
+| Produzione e piano | `next-step` | `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
+| Architettura e decisioni | `architecture-decision` (per ogni scelta tecnica) | `create-architecture`, `architecture-review`, `create-control-manifest`, `propagate-design-change`, `tech-debt` | `docs/decisions/`, `docs/architecture/` |
+| Prototipi | `prototype-fast` | `prototype`, `vertical-slice`, `game-loop` | `design/narrative/vertical-slice.md` |
+| Prestazioni | `performance-optimization` | `perf-profile`, `multithreading`, `blender-game-optimization`, `soak-test` | — |
+
+## Dettaglio per le discipline più ampie
+
+### Programmazione Godot (4.7.2, GDScript)
+
+| Quando | Skill |
+|---|---|
+| Qualunque script `.gd` | `godot-gdscript` |
+| Scene, istanze, autoload, percorsi `res://` | `godot-nodes-scenes` |
+| Dati di creature, oggetti, abilità come `.tres` | `godot-resources` |
+| Comunicazione tra nodi | `godot-signals-groups` |
+| Scena 3D, luci, ambiente, materiali | `godot-3d-essentials` |
+| Fisica, collisioni, raycast | `godot-physics`, `physics-tuning` |
+| Animazioni, AnimationTree, tween | `godot-animation` |
+| Caricamento a pezzi del mondo, cambio scena | `godot-scene-management`, `godot-genre-open-world`, `multithreading` |
+| Inventario, crafting dalle parti delle creature | `godot-inventory-system` |
+| Missioni | `godot-quest-system` |
+| Abilità, buff, stati alterati | `ability-system` |
+| Telecamera | `phantom-camera` (addon installato), `camera-systems` |
+| Input e controller | `input-systems` |
+| Salvataggi | `save-systems` |
+| Shader | `godot-shaders`, `shader-programming` |
+| Export delle build | `godot-export` |
+| Revisione del codice | `code-review` |
+
+Non usare `godot-csharp`, `godot-multiplayer`, `godot-2d-movement` e `godot-tilemap`: il progetto è in GDScript, single player e 3D.
+
+### Blender e 3D (Blender 5.3.1 con MCP)
+
+| Quando | Skill |
+|---|---|
+| Sempre, per usare Blender via MCP | `blender-core`, `blender-scene-setup` |
+| Creatura da un concept di Higgsfield | `blender-image-to-3d`, poi `blender-sculpting` |
+| Topologia e UV per il gioco | `blender-retopology-uv`, `blender-texture-baking` |
+| Materiali | `blender-pbr-materials`, `blender-stylized-npr` (stile stilizzato) |
+| Scheletro e animazioni | `blender-character-rigging`, `blender-animation`, `blender-facial-shapekeys` |
+| Pelliccia, piume, vestiti | `blender-hair-grooming`, `blender-clothing` |
+| Ambienti e oggetti di scena | `blender-environment-kits`, `blender-hardsurface-modeling`, `blender-geometry-nodes` |
+| Controllo qualità prima dell'export | `blender-asset-qa`, `blender-game-optimization` |
+| Export verso Godot | `blender-export-pipelines` (glTF/GLB) |
+| Render per presentazioni e concept | `blender-lighting-lookdev`, `blender-camera-framing`, `blender-rendering`, `blender-compositing`, `blender-weather-fx` |
+| Lavori in serie | `blender-pipeline-automation` |
+
+### Arte e Higgsfield
+
+1. Leggi `design/art/art-direction.md` e la scheda nel bestiario.
+2. Usa `asset-spec` per la specifica dell'asset e `create-game-assets` per il procedimento, il controllo qualità e il registro delle licenze.
+3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md`.
+4. Registra il risultato in `assets/ai-generated/AI_ASSET_LOG.md`.
+
+## Agenti di Claude Code Game Studios
+
+Per un lavoro grande che tocca più ruoli, usa la skill `team-*` della disciplina: coordina gli agenti giusti. Sono `team-narrative`, `team-combat`, `team-level`, `team-ui`, `team-audio`, `team-qa` e `team-polish`. Per un solo ruolo puoi chiamare direttamente l'agente, per esempio `narrative-director`, `world-builder`, `writer`, `game-designer`, `systems-designer`, `level-designer`, `art-director`, `gameplay-programmer`, `ai-programmer`, `godot-specialist`, `godot-gdscript-specialist`, `technical-artist` o `qa-tester`.
+
+## Plugin, MCP e connettori
+
+| Strumento | Quando |
+|---|---|
+| context7 | Prima di usare un'API di Godot, di un addon o di una libreria, per avere la documentazione aggiornata |
+| Serena (MCP) | Per cercare simboli e riferimenti nel codice GDScript senza leggere file interi (serve l'editor Godot aperto) |
+| Blender MCP | Per ogni lavoro in Blender, insieme alle skill `blender-*` |
+| Higgsfield (connettore) | Immagini e video AI, sempre con la regola dei prompt in `CLAUDE.md` |
+| security-guidance | Sempre attivo: avvisi su codice rischioso e segreti nei commit |
+| playwright | Per provare prototipi web e fare screenshot |
+
+## Da non usare per ora
+
+- **Pubblicazione e lancio** (rimandati): `release-checklist`, `launch-checklist`, `team-release`, `day-one-patch`, `hotfix`, `patch-notes`, `write-changelog`.
+- **Live ops**: `team-live-ops`.
+- **Generi diversi dal nostro**: `card-game`, `fps-shooter`, `platformer`, `puzzle`, `roguelike`, `tower-defense`, `visual-novel`, `game-jam`.
+- **Nomi vecchi** che rimandano ad altre skill: `help` (ora `next-step`), `settings` (ora `project-settings`), `changelog` (ora `write-changelog`).
+
+## Manutenzione
+
+Quando si aggiunge o si rimuove una skill, aggiorna questa mappa nella stessa pull request.
