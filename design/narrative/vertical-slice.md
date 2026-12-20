@@ -4,7 +4,7 @@ Fase 6 del piano di sviluppo: cosa entra nella prima versione giocabile, cosa si
 
 ## Il vertical slice in una frase
 
-Il vertical slice è il prologo ridotto più l’atto I nelle Acquemorte: una terra, tre creature giocabili, un mentore, uno scontro grande e la scena della correzione. Si ferma dove il giocatore capisce che una pagina si può cambiare.
+Il vertical slice è il prologo ridotto più l’atto I a Stillmere: una terra, tre creature giocabili, un mentore, uno scontro grande e la scena della correzione. Si ferma dove il giocatore capisce che una pagina si può cambiare.
 
 Deve rispondere a quattro domande, e a nient’altro:
 
@@ -17,10 +17,10 @@ Deve rispondere a quattro domande, e a nient’altro:
 
 | Elemento | Nel vertical slice | Rimandato |
 | --- | --- | --- |
-| Luoghi | Una stanza dell’Archivio, il villaggio dei barcaioli, un tratto di palude, il bosco dell’uomo selvatico, il lago | La rocca, la Cartiera, tutte le altre terre |
+| Luoghi | Una stanza dell’Archivio, il villaggio dei barcaioli, un tratto di palude, il bosco dell’uomo selvatico, il lago | La rocca, Pulpwater Mill, tutte le altre terre |
 | Creature giocabili | Hodag (caccia), kappa (si vince con un inchino), Tarantasio (grande scontro) | Kelpie, rusalka, anguana, cuero e tutte le altre |
 | Creatura corretta | L’hodag stesso, corretto dal Correttore nell’ultima scena: stesso modello con righe nere | Il kelpie corretto e la missione M-03 |
-| Personaggi | Pim, l’uomo selvatico, il Correttore in una scena | Dama Ilda diventa una lettera. Calla, Tessel e Maestro Bren non compaiono, salvo Tessel di sfuggita nel prologo |
+| Personaggi | Pim, l’uomo selvatico, il Correttore in una scena | Lady Ilda diventa una lettera. Calla, Tessel e Master Bren non compaiono, salvo Tessel di sfuggita nel prologo |
 | Missioni | M-00 ridotta, M-01, M-02, M-04 | M-03, tutte le secondarie e di fazione |
 | Gesti | Catalogare | Annotare e riscrivere. Il finale del slice li lascia intravedere |
 | Poteri | Due Passi: hodag e kappa | Il Passo di Tarantasio può arrivare come premio finale, senza uso |
@@ -49,15 +49,15 @@ La trama regge a ogni livello di questa lista. Si taglia dall’alto, e ci si fe
 
 | Ordine | Taglio | Cosa si perde | Come si ripara la storia |
 | --- | --- | --- | --- |
-| 1 | La Banchisa (capitolo 11) | L’akhlut e le righe tagliate da Calla | Niente da riparare: è già facoltativa. Calla consegna le righe a Calamo |
+| 1 | Il Floe (capitolo 11) | L’akhlut e le righe tagliate da Calla | Niente da riparare: è già facoltativa. Calla consegna le righe a Scrivenhold |
 | 2 | Calla come personaggio | Il volto umano della Cancelleria | Le sue battute passano a un messo senza nome. Cade S-CA2 |
 | 3 | Le missioni di fazione F-01 e F-02 | Sfumature sulla fiducia | Resta solo F-03, che decide chi legge nel finale |
-| 4 | Una delle tre terre dell’atto II | Una terra e il suo Custode | L’atto II diventa di due terre obbligatorie. Consiglio di tenere il Bosco dei Cedri e le Otto Valli |
-| 5 | Lo Stretto (capitolo 10) | La prova collettiva del Bakunawa | La seconda riga dell’Autore cade davanti a un altro racconto. L’atto III diventa: ritorno alle Acquemorte, poi Calamo |
+| 4 | Una delle tre terre dell’atto II | Una terra e il suo Custode | L’atto II diventa di due terre obbligatorie. Consiglio di tenere Cedar Deep e le Eight Vales |
+| 5 | I Narrows (capitolo 10) | La prova collettiva del Bakunawa | La seconda riga dell’Autore cade davanti a un altro racconto. L’atto III diventa: ritorno a Stillmere, poi Scrivenhold |
 | 6 | Le secondarie, fino a una per terra | Colore | Tenere S-AQ1, la sorella di Pim, che regge un arco |
 | 7 | Le due versioni del racconto | La scelta in M-09 | Una versione sola per Custode |
 
-Il gioco minimo che racconta ancora tutta la storia ha quattro luoghi: le Acquemorte, due terre dell’atto II e Calamo. Tre atti, dieci capitoli, circa trenta creature.
+Il gioco minimo che racconta ancora tutta la storia ha quattro luoghi: Stillmere, due terre dell’atto II e Scrivenhold. Tre atti, dieci capitoli, circa trenta creature.
 
 ## Cosa non tagliare mai
 

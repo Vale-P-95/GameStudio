@@ -1,6 +1,6 @@
 # Personaggi
 
-Fase 2 del piano di sviluppo: cinque personaggi principali, sei comprimari e le relazioni tra loro. I nomi sono segnaposto. Le battute d’esempio fissano la voce di ciascuno e stanno sotto i 120 caratteri.
+Fase 2 del piano di sviluppo: cinque personaggi principali, sei comprimari e le relazioni tra loro. I nomi sono quelli approvati il 20 dicembre 2026 e possono ancora cambiare. Le battute sono in inglese, la lingua del gioco. Le battute d’esempio fissano la voce di ciascuno e stanno sotto i 120 caratteri.
 
 ## Personaggi principali
 
@@ -18,9 +18,9 @@ Apprendista della Compilatrice. Nome da decidere, aspetto scelto dal giocatore, 
 | Funzione in gioco | Personaggio giocante |
 | Voce | Frasi precise e complete, da manuale. Cita le pagine. Nell’atto III prende in prestito i modi di dire della gente |
 
-- “La pagina dice che teme il fuoco. Non dice perché.”
-- “Ho un solo ricordo di quando ero piccolo. Lo conosco a memoria.”
-- “Non so cosa sono. So cosa posso ancora scrivere.”
+- “The page says it fears fire. It doesn’t say why.”
+- “I have one memory of being small. I know it by heart.”
+- “I don’t know what I am. I know what I can still write.”
 
 ### La Compilatrice, Neride Auvenn
 
@@ -36,9 +36,9 @@ Maestra del protagonista. Muore nel prologo e resta presente nelle pagine, negli
 | Funzione in gioco | Voce delle pagine. I suoi appunti guidano e insegnano |
 | Voce | Asciutta e impersonale nelle pagine vecchie. Calda, incerta e piena di domande negli appunti recenti |
 
-- “Morde. Avvelena. Abbattere a vista.” (una pagina di quarant’anni fa)
-- “Ho scritto ‘feroce’. Avrei dovuto scrivere ‘affamata’. Non è la stessa cosa.”
-- “A chi leggerà dopo di me: non fidarti delle mie pagine brevi.”
+- “Bites. Poisons. Kill on sight.” (a page from forty years ago)
+- “I wrote ‘savage’. I should have written ‘starving’. They are not the same word.”
+- “To whoever reads after me: do not trust my short pages.”
 
 ### L’Autore
 
@@ -54,13 +54,13 @@ Fondatore della Cancelleria, scritto nella prima pagina del Bestiario. Antagonis
 | Funzione in gioco | Scontro finale in più fasi, una per riga della sua pagina |
 | Voce | Parla solo con le frasi della propria pagina, ripetute. Quando una riga cade, per la prima volta dice una frase sua |
 
-- “Giusto. Eterno. Senza errore.”
-- “Ciò che è scritto resta. Ciò che resta è giusto.”
-- “Era un gatto. Era piccolo. Lo tenevo in braccio.” (dopo l’ultima riga)
+- “Just. Eternal. Without error.”
+- “What is written remains. What remains is just.”
+- “It was a cat. It was small. I used to carry it.” (after the last line)
 
 ### Tessel
 
-Archivista della Cancelleria, guida di “quelli del filo”. Figura grigia.
+Archivista della Cancelleria, guida degli Unbound. Figura grigia.
 
 |  |  |
 | --- | --- |
@@ -69,12 +69,12 @@ Archivista della Cancelleria, guida di “quelli del filo”. Figura grigia.
 | Segreto | Ha tagliato lei il filo della rilegatura. Nell’atto II scopre cosa è il protagonista |
 | Difetto | Agisce prima di capire |
 | Arco | Da sabotatrice a lettrice. Se il giocatore la aiuta impara a leggere una pagina prima di liberarla. Se la ostacola resta sola e sempre più dura |
-| Funzione in gioco | Rivale e possibile alleata. Dà le missioni di quelli del filo. Può essere chi legge la pagina nel finale |
+| Funzione in gioco | Rivale e possibile alleata. Dà le missioni degli Unbound. Può essere chi legge la pagina nel finale |
 | Voce | Veloce, concreta, frasi corte. Usa i detti della sua terra, e li spiega se servono |
 
-- “Tu li rimetti in gabbia. Io apro le gabbie. Uno dei due sbaglia.”
-- “Da noi si dice: il fiume ricorda la strada. Vuol dire che torna sempre.”
-- “C’è una pagina che non riesci a leggere. Chiediti perché.”
+- “You put them back in cages. I open cages. One of us is wrong.”
+- “Where I’m from we say: the river remembers the road. Means it always comes back.”
+- “There’s a page you can’t read. Ask yourself why.”
 
 ### Il Correttore, Ostrand
 
@@ -90,9 +90,9 @@ Alto funzionario della Cancelleria. Antagonista umano.
 | Funzione in gioco | Committente nell’atto I, avversario poi. Le sue creature corrette sono i nemici di fazione |
 | Voce | Cortese, formule d’ufficio, mai una parola in più. Non alza mai la voce |
 
-- “Ottimo lavoro. Permetta una piccola correzione.”
-- “Non la odio, la creatura. La semplifico.”
-- “Lei è uno strumento ben fatto. La sua maestra aveva una bella mano.”
+- “Excellent work. Allow me one small correction.”
+- “I don’t hate the creature. I simplify it.”
+- “You are a well-made instrument. Your teacher had a fine hand.”
 
 ## Comprimari
 
@@ -109,9 +109,9 @@ Grande uccello sacro, saggio e guaritore. Fedele al suo mito: alleva chi è stat
 | Funzione in gioco | Tre piume, tre aiuti in tutta la storia: una per atto. La terza si brucia davanti all’Autore |
 | Voce | Solo domande, lente. Dopo la rivelazione, frasi piane |
 
-- “Trenta uccelli mi cercarono a lungo. Sai chi trovarono?”
-- “Chi ti ha insegnato a leggere? E chi ha letto te?”
-- “Ora posso dirtelo senza domande: lei ti voleva libero.”
+- “Thirty birds searched for me a long time. Do you know who they found?”
+- “Who taught you to read? And who has read you?”
+- “Now I can say it plainly: she wanted you free.”
 
 ### L’uomo selvatico
 
@@ -126,11 +126,11 @@ L’homo salvadego del bestiario: vive solo nei boschi, conosce piante, animali 
 | Funzione in gioco | Insegna a seguire le tracce, a osservare, a non offendere una creatura |
 | Voce | Burbero, poche parole, tutte pratiche |
 
-- “Sono selvatico per natura. Chi mi offende, lo spavento.”
-- “Sai di libro. Non è un insulto. È un odore.”
-- “Prima guarda dove beve. Poi decidi se è cattiva.”
+- “I’m wild by nature. Wrong me, and I’ll give you a fright.”
+- “You smell of book. That’s no insult. It’s a smell.”
+- “First watch where it drinks. Then decide if it’s wicked.”
 
-### Maestro Bren, il vecchio archivista
+### Master Bren, il vecchio archivista
 
 Custode dei registri dell’Archivio. Ha lavorato quarant’anni accanto alla Compilatrice.
 
@@ -143,11 +143,11 @@ Custode dei registri dell’Archivio. Ha lavorato quarant’anni accanto alla Co
 | Funzione in gioco | Fonte di informazioni all’Archivio. Falsa pista sul “figlio” |
 | Voce | Divaga, si corregge, si scusa spesso |
 
-- “Non c’è nei registri, lei. Ma i registri, sa, li tengo io. Male.”
-- “Ha gli occhi di Neride. No. Mi scusi. Ha il suo modo di guardare.”
-- “Certe pagine erano più lunghe, una volta. Io me le ricordo lunghe.”
+- “You’re not in the registers. But I keep the registers, you see. Badly.”
+- “You have Neride’s eyes. No. Forgive me. You have her way of looking.”
+- “Some pages were longer, once. I remember them long.”
 
-### Dama Ilda della Serpe
+### Lady Ilda of Wyrmcrest
 
 Signora della terra delle paludi. La sua famiglia porta un serpente sullo stemma e discende, si dice, da chi uccise il drago del lago.
 
@@ -160,9 +160,9 @@ Signora della terra delle paludi. La sua famiglia porta un serpente sullo stemma
 | Funzione in gioco | Dà le prime missioni. Primo esempio di signore delle terre |
 | Voce | Diretta, orgogliosa, parla sempre a nome della casata |
 
-- “La mia casa ha ucciso quel drago una volta. Lo farà due.”
-- “Il Correttore mi ha offerto una guardia che non dorme. Ho detto sì.”
-- “Se lo stemma mente, lo voglio sapere da te. Non dalla piazza.”
+- “My house killed that dragon once. It will do it twice.”
+- “The Redactor offered me a guard that never sleeps. I said yes.”
+- “If the crest lies, I want to hear it from you. Not from the square.”
 
 ### Pim
 
@@ -177,9 +177,9 @@ Figlio di barcaioli della prima terra, dieci anni circa. Non sa leggere.
 | Funzione in gioco | Porta i racconti della gente. Nel finale può essere chi legge la pagina |
 | Voce | Domande a raffica, nessun filtro |
 
-- “Perché il tuo sangue è nero? Il mio è rosso. Guarda.”
-- “La nonna la racconta diversa. Nella sua non c’è nessun cavaliere.”
-- “Leggimela ancora. Stavolta la leggo io con te.”
+- “Why is your blood black? Mine’s red. Look.”
+- “Gran tells it different. There’s no knight in hers.”
+- “Read it to me again. This time I’ll read it with you.”
 
 ### Calla, la copista
 
@@ -194,9 +194,9 @@ Giovane copista nell’ufficio del Correttore. Segue il protagonista per conto d
 | Funzione in gioco | Volto umano della Cancelleria. Fonte di inchiostro e di righe perdute nell’atto III |
 | Voce | Formale come il suo capo, ma con esitazioni |
 
-- “Il Correttore chiede un elenco aggiornato. Entro sera, se possibile.”
-- “Io tolgo solo ciò che mi dicono di togliere. È il mio lavoro.”
-- “Queste righe le avevo tenute. Non so perché. Tenga.”
+- “The Redactor requests an updated list. By evening, if possible.”
+- “I only remove what I’m told to remove. That is my job.”
+- “I kept these lines. I don’t know why. Take them.”
 
 ## Relazioni
 
@@ -214,8 +214,8 @@ Chi prova cosa verso chi, e chi dei due comanda.
 | Autore | Protagonista | Nessuno: non lo vede come persona | L’Autore | Lo vede quando gli viene restituito il dubbio |
 | Simurgh | Protagonista | Cura paziente | Il Simurgh | Da enigmi a parole chiare |
 | Uomo selvatico | Protagonista | Diffidenza, poi lealtà ruvida | L’uomo selvatico, nel bosco | Dipende da come viene trattato alla fine dell’atto I |
-| Maestro Bren | Compilatrice | Amore mai detto | Lei | Lo confessa consegnando le chiavi |
-| Dama Ilda | Correttore | Debito | Il Correttore | Può rompere il patto |
+| Master Bren | Compilatrice | Amore mai detto | Lei | Lo confessa consegnando le chiavi |
+| Lady Ilda | Correttore | Debito | Il Correttore | Può rompere il patto |
 | Pim | Protagonista | Ammirazione senza riserve | Il protagonista | Diventa il suo primo allievo |
 | Calla | Correttore | Soggezione | Il Correttore | Può tradirlo con le righe tagliate |
 

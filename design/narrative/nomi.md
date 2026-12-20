@@ -1,6 +1,6 @@
 # Nomi
 
-Proposte di nomi in inglese o inventati, come chiesto da Valerio il 20 dicembre 2026: il gioco sarà in inglese. Per ogni voce c’è il nome consigliato e due alternative. Sono proposte: finché Valerio non sceglie, le altre schede tengono i nomi provvisori in italiano.
+Proposte di nomi in inglese o inventati, come chiesto da Valerio il 20 dicembre 2026: il gioco sarà in inglese. Per ogni voce c’è il nome consigliato e due alternative. Valerio ha approvato i nomi consigliati il 20 dicembre 2026, con la possibilità di cambiarli più avanti. Le altre schede usano già i nomi di persone e luoghi. I termini comuni del glossario restano in italiano nei documenti in italiano e valgono in inglese nei testi di gioco.
 
 I nomi delle creature non cambiano: restano quelli del mito, come già deciso.
 
@@ -66,6 +66,6 @@ I nomi inventati restano. Cambiano solo i titoli e un cognome in italiano.
 | Brutta copia | Draft |  |  |
 | Appunti | Margin notes |  |  |
 
-## Cosa succede dopo la scelta
+## Dopo la scelta (fatto il 20 dicembre 2026)
 
 Quando Valerio approva o corregge questa lista, i nomi vanno sostituiti in tutte le schede, in `docs/world-lore.md` e in `docs/quest-registry.md`. Le battute d’esempio dei personaggi andranno poi riscritte in inglese: una traduzione letterale non basta, perché la voce di ciascuno va ritrovata nella lingua del gioco.

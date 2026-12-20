@@ -1,10 +1,10 @@
 # Trama del gioco: l’ultima voce del Bestiario
 
-20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md), [personaggi.md](personaggi.md), [scaletta.md](scaletta.md), [regioni-e-creature.md](regioni-e-creature.md), [missioni.md](missioni.md), [vertical-slice.md](vertical-slice.md), [nomi.md](nomi.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
+20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md), [personaggi.md](personaggi.md), [scaletta.md](scaletta.md), [regioni-e-creature.md](regioni-e-creature.md), [missioni.md](missioni.md), [vertical-slice.md](vertical-slice.md), [nomi.md](nomi.md) · In inglese: [story-bible.md](story-bible.md), [vertical-slice-script.md](vertical-slice-script.md), [lore-stillmere.md](lore-stillmere.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
 
 Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto. Le decisioni già prese da Valerio e i punti ancora aperti sono in fondo, dopo la revisione critica. La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
 
-Questa scheda è la trama di base. Lo sviluppo è nelle sei schede numerate: bibbia narrativa, personaggi, scaletta, regioni e creature, missioni, vertical slice. Per i termini vale il glossario della scheda 1: dove qui si legge Scucitori, minute, note a margine e studio segreto, nelle altre schede si dice quelli del filo, brutte copie, appunti e la Cartiera.
+Questa scheda è la trama di base. Lo sviluppo è nelle sei schede numerate: bibbia narrativa, personaggi, scaletta, regioni e creature, missioni, vertical slice. Per i termini vale il glossario della scheda 1: dove qui si legge Scucitori, minute, note a margine e studio segreto, nelle altre schede si dice gli Unbound, brutte copie, appunti e Pulpwater Mill.
 
 ## Premessa
 
@@ -30,9 +30,9 @@ Il giocatore è l’apprendista dell’ultima Compilatrice, la donna che teneva 
 
 Il mondo è interamente inventato: la Terra, i suoi popoli e le sue culture non esistono e non vengono mai nominati. Le creature sono fedeli ai miti reali in aspetto, comportamento, ambiente e storia, ma nel gioco appartengono solo ai luoghi in cui vivono: la palude, la pietraia, il bosco, il deserto.
 
-### Le Terre Rilegate
+### Le Bound Lands
 
-Il mondo conosciuto si chiama **Terre Rilegate** (nome provvisorio): un insieme di terre diverse per paesaggio, tenute insieme da un’unica autorità, la Cancelleria. Ogni terra si riconosce dal suo ambiente e dalle sue creature, non da un popolo modellato su una cultura reale. Chi ci abita è gente comune di un medioevo inventato: contadini, barcaioli, pastori, carovanieri, ognuno con i racconti del proprio posto.
+Il mondo conosciuto si chiama **Bound Lands** (nome provvisorio): un insieme di terre diverse per paesaggio, tenute insieme da un’unica autorità, la Cancelleria. Ogni terra si riconosce dal suo ambiente e dalle sue creature, non da un popolo modellato su una cultura reale. Chi ci abita è gente comune di un medioevo inventato: contadini, barcaioli, pastori, carovanieri, ognuno con i racconti del proprio posto.
 
 Prima della Cancelleria ogni terra aveva i suoi **Custodi**: le creature nate dai suoi racconti. Alcune proteggevano, altre erano temute, tutte facevano parte del luogo. La gente sapeva come conviverci, perché il racconto intero diceva anche cosa la creatura vuole, cosa teme e cosa rispetta.
 
@@ -85,7 +85,7 @@ Ogni evento del passato è qui perché spiega qualcosa che il giocatore trova ne
 
 ## Il protagonista
 
-Il protagonista è il **Rilegatore**: così lo chiama la sua pagina. Il nome proprio è ancora da decidere.
+Il protagonista è il **Binder**: così lo chiama la sua pagina. Il nome proprio è Wren (può cambiare).
 
 **Chi crede di essere.** Un trovatello cresciuto nell’Archivio, apprendista della Compilatrice: sa preparare l’inchiostro, cucire le pagine, leggere le tracce descritte nei libri. Non ha mai visto una creatura viva.
 
@@ -147,7 +147,7 @@ Ogni personaggio ha un difetto e un modo di parlare riconoscibile anche senza le
 
 | Personaggio | Difetto | Come parla | Come cambia |
 | --- | --- | --- | --- |
-| Il Rilegatore | Sa solo ciò che è scritto | Frasi precise, da manuale. Cita le pagine | Da copista a narratore: impara i modi di dire della gente |
+| Wren (the Binder) | Sa solo ciò che è scritto | Frasi precise, da manuale. Cita le pagine | Da copista a narratore: impara i modi di dire della gente |
 | La Compilatrice | Ha rimediato in segreto invece di dirlo | Asciutta nelle pagine vecchie, calda e incerta nelle note recenti | Il giocatore la conosce a ritroso, dalle pagine |
 | Tessel | Agisce prima di capire | Veloce, concreta, piena di detti della sua terra | Se aiutata, impara a leggere prima di tagliare |
 | Il Correttore | Scambia l’ordine per il bene | Cortese, formule d’ufficio, mai una parola in più | Dubita solo alla fine, e solo se il giocatore gli ha mostrato una pagina intera |
@@ -385,7 +385,7 @@ Rilettura dell’intera trama del 20 dicembre 2026, alla ricerca di incoerenze, 
 ### Punti critici ancora aperti
 
 - **Dimensione.** Tre atti, sette o otto terre e quattro fazioni sono molto per uno sviluppatore solo. La trama regge anche ridotta: prologo e atto I sono il vertical slice, e l’atto III può scendere a una terra più la capitale.
-- **Troppi termini.** Voce, Custodi, Passi, Scucitori, minute, Compilatrice, Correttore, Rilegatore. Nel gioco vanno introdotti uno alla volta, e alcuni possono cadere.
+- **Troppi termini.** Voce, Custodi, Passi, Scucitori, minute, Compilatrice, Correttore, Binder. Nel gioco vanno introdotti uno alla volta, e alcuni possono cadere.
 - **L’atto I chiede di catalogare anche creature benevole.** È voluto: è il rimorso che il giocatore ripara nell’atto III. Va però evitato che il giocatore si senta ingannato: le creature benevole devono poter dire la loro prima di rientrare.
 - **La prima ora è carica.** Morte della maestra, libro che si sfalda, Tessel, la Cancelleria. Il prologo va tenuto corto e con poche parole.
 - **Il tema della conquista.** Va raccontato dai luoghi e dalle pagine, mai con discorsi. Nessuna terra deve ricordare un popolo reale.

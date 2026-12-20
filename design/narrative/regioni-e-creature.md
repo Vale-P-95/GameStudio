@@ -1,28 +1,28 @@
 # Regioni e creature
 
-Fase 4 del piano di sviluppo: sette terre, una per ambiente del bestiario. Ognuna ha un tema, un conflitto locale e una creatura chiave con il suo racconto intero da ricostruire. I racconti sono quelli delle schede del bestiario, senza aggiunte. I nomi dei luoghi sono segnaposto.
+Fase 4 del piano di sviluppo: sette terre, una per ambiente del bestiario. Ognuna ha un tema, un conflitto locale e una creatura chiave con il suo racconto intero da ricostruire. I racconti sono quelli delle schede del bestiario, senza aggiunte. I nomi dei luoghi sono quelli approvati il 20 dicembre 2026 e possono ancora cambiare.
 
 ## Le terre a colpo d’occhio
 
 | Terra | Ambiente | Tema | Creatura chiave | Come si risolve |
 | --- | --- | --- | --- | --- |
-| Le Acquemorte | Acque dolci e paludi | La paura ereditata | Tarantasio | Combattimento, poi riscrittura |
-| Il Bosco dei Cedri | Foreste e giungle | Il dovere scambiato per ferocia | Ḫumbaba | Prova e patto |
-| Le Piane Vuote | Pianure, deserti e steppe | L’ingratitudine verso chi salva | Khodumodumo | Combattimento |
-| Le Otto Valli | Montagne e cieli | L’astuzia contro la forza | Yamata no Orochi | Combattimento con l’inganno |
-| Lo Stretto | Mari e coste | Quello che si vince solo insieme | Bakunawa | Prova collettiva |
-| La Banchisa | Terre gelate | La doppia natura | Akhlut | Inseguimento |
-| Calamo | Città e notte | L’ordine che ammala | Nue, poi l’Autore | Combattimento, poi riscrittura |
+| Stillmere | Acque dolci e paludi | La paura ereditata | Tarantasio | Combattimento, poi riscrittura |
+| Cedar Deep | Foreste e giungle | Il dovere scambiato per ferocia | Ḫumbaba | Prova e patto |
+| Le Hollow Plains | Pianure, deserti e steppe | L’ingratitudine verso chi salva | Khodumodumo | Combattimento |
+| Le Eight Vales | Montagne e cieli | L’astuzia contro la forza | Yamata no Orochi | Combattimento con l’inganno |
+| I Narrows | Mari e coste | Quello che si vince solo insieme | Bakunawa | Prova collettiva |
+| Il Floe | Terre gelate | La doppia natura | Akhlut | Inseguimento |
+| Scrivenhold | Città e notte | L’ordine che ammala | Nue, poi l’Autore | Combattimento, poi riscrittura |
 
 Ogni scheda qui sotto ha la stessa forma: il luogo, il conflitto, la pagina tagliata, il racconto intero, la soluzione e cosa cambia quando il Custode ritrova la sua pagina.
 
-## Le Acquemorte
+## Stillmere
 
-Un grande lago paludoso di pianura: acque basse e fangose, canneti, nebbia. Un villaggio di barcaioli, la rocca dei signori della Serpe, boschi in salita dove vive l’uomo selvatico.
+Un grande lago paludoso di pianura: acque basse e fangose, canneti, nebbia. Un villaggio di barcaioli, la rocca dei signori di Wyrmcrest, boschi in salita dove vive l’uomo selvatico.
 
 - **Tema:** la paura ereditata. Tutti temono il drago, nessuno l’ha mai visto.
-- **Conflitto locale:** la casata della Serpe fonda il suo diritto a governare sull’uccisione del drago. Se il drago torna, il diritto vacilla. Dama Ilda ha accettato una creatura corretta per non dipendere da nessuno.
-- **Signore e creatura corretta:** Dama Ilda, un kelpie corretto tra le canne.
+- **Conflitto locale:** la casata di Wyrmcrest fonda il suo diritto a governare sull’uccisione del drago. Se il drago torna, il diritto vacilla. Lady Ilda ha accettato una creatura corretta per non dipendere da nessuno.
+- **Signore e creatura corretta:** Lady Ilda, un kelpie corretto tra le canne.
 
 **Creatura chiave: Tarantasio.**
 
@@ -36,7 +36,7 @@ Un grande lago paludoso di pianura: acque basse e fangose, canneti, nebbia. Un v
 
 **Altre creature della terra.** Hodag (ostile, prima caccia), kappa (ambiguo, si vince con un inchino), anguana (ambigua, generosa con chi la rispetta, teme che il suo nome venga svelato), rusalka (ostile, si placa con stoffe e ghirlande), cuero (ostile, sembra una pelle sull’acqua), kelpie (ostile, obbedisce a chi gli prende la briglia). Nei boschi: l’uomo selvatico.
 
-## Il Bosco dei Cedri
+## Cedar Deep
 
 Una foresta immensa di cedri su montagne lontane, così fitta che la luce arriva a fatica.
 
@@ -55,7 +55,7 @@ Una foresta immensa di cedri su montagne lontane, così fitta che la luce arriva
 
 **Altre creature della terra.** Leshy (ambiguo, fa girare in tondo, protegge chi lascia offerte), curupira (ambiguo, imita le voci e accetta offerte), squonk (benevolo, non si può catturare: si scioglie in lacrime), basajaun (benevolo, avvisa i pastori della tempesta), mapinguari (ostile, mangiatore di uomini), volpe a nove code (ambigua, mette alla prova con l’inganno).
 
-## Le Piane Vuote
+## Le Hollow Plains
 
 Altipiani erbosi e pianure aride. Villaggi interi vuoti e silenziosi.
 
@@ -74,7 +74,7 @@ Altipiani erbosi e pianure aride. Villaggi interi vuoti e silenziosi.
 
 **Altre creature della terra.** Bonnacon (ambiguo, fugge lasciando una scia bruciante), basilisco (ostile, teme la donnola e il proprio riflesso), haetae (benevolo, distingue colpevoli e innocenti), qilin (benevolo, compare solo dove si governa con giustizia), karkadann (ostile, nessuno lo doma con la forza), bulgasari (ambiguo, mangia il metallo e le armi).
 
-## Le Otto Valli
+## Le Eight Vales
 
 Valli e colline lungo i fiumi, sotto vette altissime. In cima, lontano, il nido del Simurgh.
 
@@ -93,12 +93,12 @@ Valli e colline lungo i fiumi, sotto vette altissime. In cima, lontano, il nido 
 
 **Altre creature della terra.** Tengu (ambiguo, mette alla prova i superbi e insegna la spada a chi è degno), grifone (ambiguo, rispetta solo forza e coraggio), tatzelwurm (ostile), janas (ambigue, piccole fate delle case nella roccia). Nei cieli: il Simurgh (benevolo) e Anzû (ostile, teme solo chi gli colpisce le ali).
 
-## Lo Stretto
+## I Narrows
 
 Una costa di villaggi di pescatori, uno stretto tra due rupi, il mare aperto.
 
 - **Tema:** quello che si vince solo insieme.
-- **Conflitto locale:** i villaggi delle due rive non si parlano da generazioni. Quelli del filo sono divisi: alcuni vogliono usare il serpente contro la Cancelleria.
+- **Conflitto locale:** i villaggi delle due rive non si parlano da generazioni. Gli Unbound sono divisi: alcuni vogliono usare il serpente contro la Cancelleria.
 - **Signore e creatura corretta:** i capi delle due rive, un adaro corretto che affonda le barche dell’altra riva.
 
 **Creatura chiave: Bakunawa.**
@@ -112,7 +112,7 @@ Una costa di villaggi di pescatori, uno stretto tra due rupi, il mare aperto.
 
 **Altre creature della terra.** Scilla (ostile, nessuna arma la ferisce: si può solo scegliere da che parte passare), selkie (ambigua, senza la sua pelle non può tornare in mare), menehune (benevoli, costruiscono in una notte in cambio di cibo).
 
-## La Banchisa
+## Il Floe
 
 Coste gelate del nord, al confine tra ghiaccio e mare aperto. Terra facoltativa.
 
@@ -131,7 +131,7 @@ Coste gelate del nord, al confine tra ghiaccio e mare aperto. Terra facoltativa.
 
 **Altre creature della terra.** Qalupalik (ostile, aspetta sotto il ghiaccio: lo annuncia un colpo sulle lastre), mahaha (ostile, lo annuncia una risatina nel vento), stallo (ostile, si lascia ingannare da chi è più astuto).
 
-## Calamo
+## Scrivenhold
 
 La capitale della Cancelleria: mura, archivi, palazzi, vicoli. Di notte la città è un’altra.
 
