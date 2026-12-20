@@ -1,0 +1,8 @@
+The skills dialogue-manager/ and phantom-camera/ come from GodotPrompter
+https://github.com/jame581/GodotPrompter (commit 27fb5b2, v1.18.1)
+Copyright (c) 2026 GodotPrompter Contributors, MIT License (see LICENSE-GodotPrompter).
+
+Changes made for GameStudio: the "Related skills" references now point to the
+skills of this repository (dialogue-systems, localize, camera-systems,
+godot-animation) instead of GodotPrompter skills that are not installed here,
+and dialogue-manager carries a note on the Dialogue Manager version in addons/.

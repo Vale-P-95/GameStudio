@@ -82,3 +82,88 @@ licenza Apache-2.0 (`.claude/skills/webapp-testing/LICENSE.txt`, `NOTICE`). Copi
   verifica il comportamento, cattura screenshot e log della console.
 - **Requisiti**: Python 3, `pip install playwright` e `playwright install chromium`. Lavora su `localhost`.
 - **Costo**: gratis.
+
+---
+
+# Ottimizzazione di Claude Code e risparmio token (aggiunti il 20/12/2026)
+
+Scelti per non entrare in conflitto con CCGS (agenti, skill, hook, statusline) e con le 46 skill di
+awesome-gamedev-agent-skills. Tutti gratuiti.
+
+## security-guidance (plugin ufficiale Anthropic)
+
+Abilitato in `.claude/settings.json` (`security-guidance@claude-plugins-official`), dal marketplace
+`claude-plugins-official` (commit c9308d8, Apache-2.0). Si installa come context7 e playwright:
+`claude plugin install security-guidance@claude-plugins-official --scope project`.
+
+- **Cosa fa qui**: avvisi istantanei (regex, nessun modello) quando Claude scrive codice pericoloso
+  (`innerHTML`, deserializzazione non sicura, segreti nel codice, TLS disattivato…) e, a ogni `git commit`,
+  cerca chiavi API vere nelle righe aggiunte. Tutto in locale, senza token.
+- **Revisioni con il modello spente**: il plugin di default manda il diff a Opus a ogni fine turno e a ogni
+  commit, il che consuma molti token. In `.claude/settings.json` c'è `"env": {"ENABLE_CODE_SECURITY_REVIEW": "0"}`, che
+  le spegne lasciando attivi avvisi e ricerca delle chiavi. Per riaccenderle prima di un rilascio togli quella riga.
+- **Requisiti**: Python 3.8+ sul PATH.
+- **Convivenza con CCGS**: aggiunge i propri hook a quelli di CCGS (che restano tutti attivi); `/security-audit`
+  di CCGS resta l'audit completo prima di una pubblicazione.
+
+## Serena (server MCP, solo lettura)
+
+Fonte: [oraios/serena](https://github.com/oraios/serena) (GPL-3.0/MIT). Configurazione in `.mcp.json` e `.serena/project.yml`.
+
+- **Cosa fa**: Claude trova simboli, riferimenti e definizioni nel codice GDScript tramite il language server
+  di Godot, invece di leggere file interi. Meno token per ogni ricerca nel codice.
+- **Perché in sola lettura** (`read_only: true`): gli strumenti di modifica di Serena scavalcherebbero gli hook
+  di CCGS su Write/Edit (`validate-write.sh`, ecc.). Le modifiche restano a Write/Edit di Claude Code.
+- **Memorie spente** (`ignored_memory_patterns: [".*"]`): la memoria di sessione del progetto è
+  `production/session-state/active.md`; due memorie parallele si contraddirebbero.
+- **Ignora** `addons/`, `.godot/`, `builds/`.
+- **Installazione sul PC** (una volta):
+  1. Installa [uv](https://docs.astral.sh/uv/getting-started/installation/) (Windows: `winget install astral-sh.uv`).
+  2. `uv tool install -p 3.13 serena-agent`
+  3. Apri Claude Code nella cartella del repository e approva il server `serena` quando lo chiede (`/mcp` per verificare).
+- **Requisito per GDScript**: l'editor Godot deve essere aperto sul progetto (il language server integrato
+  ascolta sulla porta 6008; Serena non avvia Godot da solo). Funziona solo dopo che esiste `project.godot`.
+- Se Serena non è installato, Claude Code segnala il server come non avviato e tutto il resto funziona.
+
+## RTK – Rust Token Killer (si installa sul PC, non nel repository)
+
+Fonte: [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (Apache-2.0; il motore a pipeline facoltativo è BUSL-1.1,
+gratuito per l'uso normale).
+
+- **Cosa fa**: un hook di Claude Code comprime l'output dei comandi (git, test, build, `ls`…) prima che Claude
+  lo legga. Fino al 90% di output in meno su quei comandi (non sul costo totale). `rtk gain` mostra il risparmio.
+- **Installazione** (Windows): `winget install rtk-ai.rtk`, poi `rtk init -g --agent claude`. Va nelle impostazioni utente (`~/.claude/settings.json`), non nel repository.
+- **Non attivare** le "pipeline" e `rtk-proxy`: mandano contenuti ad altri modelli con le tue chiavi.
+- **Convivenza con CCGS**: gli hook di CCGS su `git commit`/`git push` leggono il comando originale, quindi
+  continuano a funzionare.
+
+## ccusage (nessuna installazione)
+
+[ryoppippi/ccusage](https://github.com/ryoppippi/ccusage) (MIT). Legge i log locali di Claude Code e mostra token e costi
+per giorno, sessione e finestra di 5 ore: `npx ccusage@latest` (serve Node.js). Non tocca il progetto.
+
+## Comandi già inclusi in Claude Code
+
+`/context` (cosa occupa il contesto), `/usage` (quanto pesano skill, plugin e MCP, con suggerimenti),
+`/clear` tra un compito e l'altro (costa meno di `/compact`). Guida ufficiale: https://code.claude.com/docs/en/costs
+
+## Valutati e lasciati fuori (conflitti)
+
+| Strumento | Motivo |
+|---|---|
+| ccstatusline | CCGS ha già la sua statusline (`.claude/statusline.sh`); ne può esistere una sola. |
+| code-review (plugin ufficiale) | Stesso nome e scopo della skill `/code-review` di CCGS (e del comando integrato). |
+| Superpowers | Si sovrappone al flusso di CCGS (brainstorm, piano, review). |
+| GodotPrompter (plugin intero) | È costruito su Superpowers, aggiunge un hook di avvio, 9 agenti e circa 50 skill che duplicano CCGS e awesome-gamedev. Copiate solo le 2 skill sugli addon già installati (sotto). |
+| Godot-MCP (IvanMurzak) | Rimandato: richiede l'editor Godot **.NET**, l'SDK .NET 10 e una soluzione C# nel progetto, e la modalità predefinita passa dal relay cloud ai-game.dev. Va deciso quando esiste `project.godot` e se si usa il C#. |
+
+## Skill copiate da GodotPrompter
+
+Fonte: [jame581/GodotPrompter](https://github.com/jame581/GodotPrompter), commit 27fb5b2 (v1.18.1), licenza MIT
+(`.claude/skills/LICENSE-GodotPrompter`, `NOTICE-GodotPrompter`).
+
+- `dialogue-manager`: uso dell'addon Dialogue Manager (file `.dialogue`, balloon, condizioni, C#).
+- `phantom-camera`: uso dell'addon Phantom Camera v0.12 (priorità, follow, transizioni).
+- Modifiche: i rimandi alle "Related skills" puntano alle skill di questo repository; nota sulla versione 4.3.0 di Dialogue Manager.
+- Non copiata `limboai`: LimboAI non è ancora installato. **Attenzione**: LimboAI v1.8.1 non funziona con Godot 4.8
+  (issue limbonaut/limboai#477, l'editor diventa inutilizzabile); il supporto 4.8 è su `master` ma non ancora in una release.
