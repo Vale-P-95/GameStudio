@@ -10,6 +10,8 @@ Addon di terze parti copiati in `addons/` (cioè `res://addons/` una volta creat
 | Dialogue Manager | `addons/dialogue_manager` | 4.3.0 (`v4.3.0`) | MIT | https://github.com/nathanhoad/godot_dialogue_manager | Dialoghi ramificati scritti in stile copione (file `.dialogue`), editor dedicato e runtime stateless con balloon di esempio. | 4.6 |
 | Phantom Camera | `addons/phantom_camera` | 0.12.1.1 (`v0.12.1.1`) | MIT | https://github.com/ramokz/phantom-camera | Telecamere 2D/3D in stile Cinemachine: follow, gruppi, look-at, priorità e transizioni con tween. | 4.4 (badge README) |
 | Aseprite Wizard | `addons/AsepriteWizard` | 9.8.0 (`v9.8.0-4`, ramo Godot 4) | MIT | https://github.com/viniciusgerevini/godot-aseprite-wizard | Importa file `.aseprite`/`.ase` in SpriteFrames, AnimationPlayer, texture e tileset. Richiede Aseprite installato (o i "bake files" per CI). | 4.x (progetto demo upstream su 4.5; nessun minimo dichiarato) |
+| LimboAI | `addons/limboai` | 1.8.1 (`v1.8.1`, pacchetto `gdextension-4.6`) | MIT | https://github.com/limbonaut/limboai | Behavior tree e macchine a stati gerarchiche (LimboHSM) con editor visuale e debugger: l'IA delle creature e le fasi dei boss. È una GDExtension, non serve abilitarla tra i plugin. | 4.6 (la 1.8.x non funziona con Godot 4.8: per la 4.8 serve la 1.9.x) |
+| Terrain3D | `addons/terrain_3d` | 1.1.0 (`v1.1.0-stable`) | MIT | https://github.com/TokisanGames/Terrain3D | Terreni enormi con LOD automatico (clipmap), scultura e pittura di texture, erba e oggetti sparsi, navigazione. GDExtension più plugin dell'editor. | 4.5 |
 
 Note sulle versioni:
 
@@ -18,23 +20,34 @@ Note sulle versioni:
 
 ## Come abilitarli
 
-Dopo la creazione di `project.godot` alla radice del repo:
+`project.godot` (alla radice del repo, Godot 4.7.2, renderer Forward+) li abilita già:
 
-1. Apri il progetto nell'editor Godot 4.7.
-2. **Progetto > Impostazioni del progetto > Plugin**: spunta *Abilitato* per
-   gdUnit4, Dialogue Manager, Phantom Camera e Aseprite Wizard.
-3. Riavvia l'editor se un plugin lo chiede (Dialogue Manager e gdUnit4 registrano autoload
-   e pannelli).
-4. Aseprite Wizard: in **Editor > Impostazioni dell'editor** indica il percorso
-   dell'eseguibile Aseprite.
+- **Plugin attivi**: gdUnit4, Dialogue Manager, Phantom Camera e Terrain3D, con gli autoload
+  `DialogueManager` e `PhantomCameraManager`.
+- **LimboAI** è una GDExtension: si carica da sola, senza voce tra i plugin.
+- **Aseprite Wizard è disattivato**: richiede Aseprite, che non è installato. Per usarlo,
+  installa Aseprite, spunta il plugin in **Progetto > Impostazioni del progetto > Plugin** e
+  indica il percorso dell'eseguibile in **Editor > Impostazioni dell'editor**.
 
-## Non incluso: LimboAI
+Le cartelle `docs/`, `design/`, `marketing/`, `steam/` e `tools/` hanno un `.gdignore`,
+così Godot non le scansiona.
 
-LimboAI (https://github.com/limbonaut/limboai, MIT; behavior tree e state machine per
-l'IA dei nemici) **non è vendorizzato**: la versione GDExtension porta circa 88 MB di
-binari nativi e la versione dipende da quella di Godot (1.8.x per Godot 4.6-4.7, 1.9.x
-per Godot 4.8). Installarlo dall'Asset Library dell'editor quando il gioco avrà nemici o
-NPC e la versione di Godot sarà fissata con `/setup-engine`.
+## Estensioni native (LimboAI, Terrain3D)
+
+Aggiunte il 2026-12-20 insieme a `project.godot`, scaricate dalle release ufficiali su
+GitHub e verificate con il digest SHA-256 pubblicato da GitHub:
+
+- LimboAI `limboai+v1.8.1.gdextension-4.6.zip`
+  (`0910411f8dbc0da8920f6c8bbbb6397c347cd9f2f193942468a702dfb11d5f0e`)
+- Terrain3D `Terrain3D_v1.1.0-stable.zip`
+  (`51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243`)
+
+Copiata solo la cartella `addons/` di ogni pacchetto (i progetti `demo/` sono esclusi).
+Le librerie native di tutte le piattaforme (circa 130 MB in totale) sono in **Git LFS**
+(`addons/limboai/bin/**` e `addons/terrain_3d/bin/**` in `.gitattributes`): dopo il clone
+serve `git lfs pull`, altrimenti Godot non trova le librerie.
+
+**Non aggiornare Godot alla 4.8** senza passare prima LimboAI alla 1.9.x.
 
 ## Note su `.gitignore` e Git LFS
 

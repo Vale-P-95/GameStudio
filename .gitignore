@@ -167,6 +167,9 @@ bin/
 # ...but not an addon's own scripts: gdUnit4's test runner lives in
 # addons/gdUnit4/bin/, and without it neither /smoke-check nor CI can run tests.
 !addons/gdUnit4/bin/
+# ...e nemmeno le librerie native delle GDExtension (in Git LFS, vedi .gitattributes).
+!addons/limboai/bin/
+!addons/terrain_3d/bin/
 obj/
 out/
 dist/
@@ -175,6 +178,9 @@ dist/
 *.so
 *.dylib
 *.app
+# Eccezione: le librerie native delle GDExtension servono al progetto (in Git LFS).
+!addons/limboai/bin/**
+!addons/terrain_3d/bin/**
 
 # === Engine: Godot ===
 # Two subtleties:
