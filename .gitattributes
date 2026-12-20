@@ -100,3 +100,8 @@
 # .gitattributes governs the INDEX. It does not retro-fix a working tree that
 # predates the rule -- run `git add --renormalize .` for that.
 .claude/**/*.md text eol=lf
+
+# Addon di terze parti vendorizzati: icone e font piccoli restano nel normale
+# storico git (niente LFS), così il clone funziona anche senza git-lfs.
+addons/**/*.png -filter -diff -merge -text
+addons/**/*.ttf -filter -diff -merge -text

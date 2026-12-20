@@ -1,0 +1,5 @@
+# Strumenti di sviluppo Python (non servono a eseguire il gioco).
+# Installazione: pip install -r tools/requirements-dev.txt
+# Dettagli: docs/third-party/dev-tools.md
+gdtoolkit==4.8.0   # gdlint, gdformat, gdparse, gdradon (GDScript per Godot 4)
+pre-commit==4.7.0

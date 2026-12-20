@@ -17,3 +17,13 @@ Si aggiungono copiando la cartella della skill dal repository originale.
 
 Le altre skill (es. `/start`, `/brainstorm`, `/prototype`, `/sprint-plan`, `/team-*`) insieme ai 49 agenti in `.claude/agents/`
 vengono da [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (commit abc0de7, v1.3.0, licenza MIT).
+
+## Skill di terze parti aggiunte
+
+Copiate senza modifiche; dettagli, costi e avvertenze in `docs/third-party/claude-plugins.md`.
+
+- `engine-guide` e `asset-gen` da [godogen](https://github.com/htdt/godogen) (commit 07eaa1d, licenza MIT: vedi `LICENSE-godogen` e `NOTICE-godogen`).
+  `engine-guide`: scelta dell'engine (Godot C#/GDScript, Bevy, Babylon.js, three.js, HTML), setup, cattura headless di screenshot e video, trappole silenziose.
+  `asset-gen`: generazione di immagini, sprite, 3D e audio. **Usa API a pagamento** (OpenAI, xAI, Gemini, Tripo) se trova le chiavi; la generazione locale gratuita richiede una GPU NVIDIA.
+- `webapp-testing` da [anthropics/skills](https://github.com/anthropics/skills) (commit c82f95b, licenza Apache-2.0: `webapp-testing/LICENSE.txt`):
+  test di pagine web locali con script Python Playwright (utile per i prototipi web di `/prototype`).

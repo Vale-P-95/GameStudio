@@ -1,0 +1,12 @@
+# Hook pre-commit per GDScript (gdtoolkit). Limitati al codice del gioco (src/) e ai test
+# (tests/): addons/ e' vendorizzato e non va lintato ne' riformattato.
+# Setup: pip install -r tools/requirements-dev.txt && pre-commit install
+# Dettagli: docs/third-party/dev-tools.md
+repos:
+  - repo: https://github.com/Scony/godot-gdscript-toolkit
+    rev: 4.8.0  # tenere allineato a gdtoolkit in tools/requirements-dev.txt
+    hooks:
+      - id: gdformat
+        files: ^(src|tests)/
+      - id: gdlint
+        files: ^(src|tests)/
