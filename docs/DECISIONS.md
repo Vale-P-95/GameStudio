@@ -68,16 +68,12 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-027 | 20/12/2026 | Crediti Higgsfield: al massimo 12 crediti per 8 tavole chiave, dopo il verdetto del test Blender | art-direction.md D5 | Approvata |
 | D-028 | 20/12/2026 | Pipeline delle creature: si parte da un concept o modello Higgsfield e si rifinisce a mano in Blender. Prima impressione di Valerio sul Bonnacon: la versione "base Higgsfield + rifinitura" è nettamente migliore | art-direction.md §6 | Provvisoria: da confermare a test chiuso |
 
-### Stillmere e regole (risposte di Valerio, 20/12/2026, "Ok per tutto")
+### Regole (risposte di Valerio, 20/12/2026, "Ok per tutto")
 
-Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime quattro riguardano il livello di Stillmere ([PR 43](https://github.com/Vale-P-95/GameStudio/pull/43)): il dettaglio sta in `design/levels/`, che resta della sessione level design; qui c'è solo la scelta.
+Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime quattro, su Stillmere, sono D-029..D-032 nella tabella "Livelli" qui sopra, registrate dalla sessione level design.
 
 | ID | Data | Decisione | Fonte | Stato |
 | --- | --- | --- | --- | --- |
-| D-029 | 20/12/2026 | Tarantasio si attira in acque basse con due paratie di drenaggio | Domanda 1 del coordinatore, PR 43 | Approvata |
-| D-030 | 20/12/2026 | La missione secondaria "Latte e segreti" entra nel vertical slice | Domanda 2 | Approvata |
-| D-031 | 20/12/2026 | La trappola per l'hodag va nel vertical slice | Domanda 3 | Approvata |
-| D-032 | 20/12/2026 | Luce fissa per ogni scena invece del ciclo giorno-notte, per il vertical slice | Domanda 4 | Approvata |
 | D-033 | 20/12/2026 | Il merge autonomo non vale per le PR che fissano scelte di canone senza una decisione di Valerio. Nota all'ADR 0002 sul crafting. Prima di lavorare ogni sessione controlla le PR aperte | Domande 5-8, COORDINATION.md §4 e §8 | Approvata |
 | D-034 | 20/12/2026 | `.github/CODEOWNERS` assegna a `@Vale-P-95`; resta solo il modello di PR italiano; si cancellano i branch `claude/*` già uniti | Domande 6-8 | Approvata, applicata |
 
