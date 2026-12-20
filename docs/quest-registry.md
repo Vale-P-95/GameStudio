@@ -29,8 +29,8 @@ Registro delle missioni, nel formato della skill `quest-narrative-coherence`. La
 | M-08 | La brutta copia | main | Il Simurgh | Pulpwater Mill | Vecchi archivisti | Riscrivere. La scheda del personaggio si rivela | Due tra M-05, M-06, M-07 | La storia del Bestiario |
 | M-09 | Le prime righe | main | Pim | Stillmere | Signori delle terre | Forma piena del Passo di Tarantasio | M-08 | La storia del Bestiario |
 | M-10 | La luna inghiottita | main | Capi delle due rive | I Narrows | Gli Unbound, Signori delle terre | Passo del Bakunawa | M-09 | La storia del Bestiario |
-| M-11 | Tracce sul ghiaccio | main | Cacciatori del Floe | Il Floe | Ufficio del Correttore | Passo dell’akhlut, righe tagliate da Calla | M-09 | La storia del Bestiario |
-| M-12 | Alle porte di Scrivenhold | main | Tessel, oppure Master Bren | Scrivenhold | Ufficio del Correttore, Gli Unbound | Passo del nue | M-10 | La storia del Bestiario |
+| M-11 | Tracce sul ghiaccio | main | Cacciatori del Floe | Il Floe | Ufficio del Correttore | Passo dell’akhlut, righe tagliate da Calla | M-10 | La storia del Bestiario |
+| M-12 | Alle porte di Scrivenhold | main | Tessel, oppure Master Bren | Scrivenhold | Ufficio del Correttore, Gli Unbound | Passo del nue | M-11, M-05, M-06, M-07 | La storia del Bestiario |
 | M-13 | La prima pagina e l’ultima riga | main | Nessuno | Scrivenhold | Tutte | Il finale | M-12 | La storia del Bestiario |
 | F-01 | L’elenco aggiornato | faction | Calla | Stillmere | Ufficio del Correttore | Fiducia di Calla, oppure del Correttore | M-04 | L'ufficio del Correttore |
 | F-02 | Un taglio pulito | faction | Tessel | Terre dell'atto II | Gli Unbound | Fiducia di Tessel, un rifugio in più | Una tra M-05, M-06, M-07 | Gli Unbound |

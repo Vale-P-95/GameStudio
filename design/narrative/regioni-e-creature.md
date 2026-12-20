@@ -72,7 +72,7 @@ Altipiani erbosi e pianure aride. Villaggi interi vuoti e silenziosi.
 | Come si risolve | Combattimento. Dopo lo scontro il giocatore gli apre il ventre e libera gli inghiottiti. Non c’è patto possibile: non si sazia mai |
 | Se ritrova la pagina | Resta legato nel libro: è una delle creature che il protagonista continuerà a leggere. I villaggi si ripopolano |
 
-**Altre creature della terra.** Bonnacon (ambiguo, fugge lasciando una scia bruciante), basilisco (ostile, teme la donnola e il proprio riflesso), haetae (benevolo, distingue colpevoli e innocenti), qilin (benevolo, compare solo dove si governa con giustizia), karkadann (ostile, nessuno lo doma con la forza), bulgasari (ambiguo, mangia il metallo e le armi).
+**Altre creature della terra.** Bonnacon (ambiguo, fugge lasciando una scia bruciante: la storia consiglia di non inseguirlo e di offrirgli un pascolo aperto; rincorrerlo sul fianco resta possibile), basilisco (ostile, teme la donnola e il proprio riflesso), haetae (benevolo, distingue colpevoli e innocenti), qilin (benevolo, compare solo dove si governa con giustizia: si mostra dopo M-06 se in S-PI1 il campo è tornato a chi ne aveva diritto, e nell’epilogo a Scrivenhold), karkadann (ostile, nessuno lo doma con la forza), bulgasari (ambiguo, mangia il metallo e le armi).
 
 ## Le Eight Vales
 
@@ -91,7 +91,7 @@ Valli e colline lungo i fiumi, sotto vette altissime. In cima, lontano, il nido 
 | Come si risolve | Combattimento con l’inganno. Senza i tini lo scontro è quasi impossibile. Con i tini, ogni testa addormentata è una fase in meno |
 | Se ritrova la pagina | Resta legato nel libro. Le valli smettono di consegnare giovani e devono imparare a parlarsi |
 
-**Altre creature della terra.** Tengu (ambiguo, mette alla prova i superbi e insegna la spada a chi è degno), grifone (ambiguo, rispetta solo forza e coraggio), tatzelwurm (ostile), janas (ambigue, piccole fate delle case nella roccia). Nei cieli: il Simurgh (benevolo) e Anzû (ostile, teme solo chi gli colpisce le ali).
+**Altre creature della terra.** Tengu (ambiguo, mette alla prova i superbi e insegna la spada a chi è degno), grifone (ambiguo, rispetta solo forza e coraggio), tatzelwurm (ostile se disturbato: è lo stesso individuo corretto dagli anziani, dopo che la correzione è stata sciolta), janas (ambigue, piccole fate delle case nella roccia). Nei cieli: il Simurgh (benevolo) e Anzû (ostile, teme solo chi gli colpisce le ali).
 
 ## I Narrows
 

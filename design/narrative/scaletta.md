@@ -187,3 +187,7 @@ Nel primo di questi tre capitoli che il giocatore affronta, un temporale lo inde
 6. Ultima riga: il nome dell’Autore e la sua storia vera. Torna un vecchio scrivano.
 7. Qualcuno legge al protagonista la sua pagina. Lui scrive l’ultima riga e ricuce il libro, lento.
 8. Epilogo: le terre, le creature, e il protagonista che insegna a leggere.
+
+## Nota: questa scaletta è superata dalle schede dei capitoli
+
+Dal 20 dicembre 2026 valgono [macrotrama-rivista.md](macrotrama-rivista.md) e le schede dei capitoli: [capitoli-prologo-atto1.md](capitoli-prologo-atto1.md), [capitoli-atto2.md](capitoli-atto2.md), [capitoli-atto3.md](capitoli-atto3.md). Ordine nuovo: capitoli 5 e 6 due terre a scelta, 7 Pulpwater Mill, 8 ritorno a Stillmere, 9 la terza terra, 10 The Narrows, 11 The Floe (obbligatorio e breve), 12 e 13 Scrivenhold. Dove questa scaletta e le schede differiscono, vincono le schede.
