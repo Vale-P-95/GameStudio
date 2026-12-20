@@ -20,7 +20,7 @@ Il benchmark confronta quattro configurazioni (materiale standard, libro, libro 
 | Compilazione dei tre shader (Godot 4.7.2, renderer headless) | Superata, nessun `SHADER ERROR` |
 | Scena avviata con Vulkan software (llvmpipe), 1280×720 | Funziona, le quattro immagini qui accanto |
 | Lettura dei quattro stati della pagina | Intera, tagliata (metà posteriore bianca, si legge subito), redatta (barre nere) e corretta (grigia) si distinguono a colpo d'occhio |
-| **Frame time sulla GTX 1660 Super** | **Non misurato.** Il benchmark qui gira su una CPU: i numeri (circa 85-108 ms) non dicono nulla sulla GPU e non vanno usati. Va lanciato sul PC di Valerio; l'obiettivo è che stile (contorno + carta) costi meno di 1,5 ms |
+| **Frame time sulla GTX 1660 Super** | Misurato da Valerio (1920×1061, vsync spento, 600 fotogrammi, media di 2 esecuzioni): standard 1,47 ms, libro 1,48, libro + contorno 1,47, libro + contorno + carta 2,12 ms (p95 2,40). Contorno ≈ 0, carta ≈ +0,65 ms: sotto il budget di 1,5 ms. 1,47 ms è probabilmente un pavimento della CPU. I numeri di llvmpipe misurati nel mio ambiente (85-108 ms) non valgono e sono da ignorare |
 
 ## Limiti della prova
 

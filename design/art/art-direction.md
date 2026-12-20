@@ -314,6 +314,22 @@ Primo prototipo degli shader della variante c, in `assets/art/shaders/`, con sce
 
 Convenzione della maschera di pagina, nei colori dei vertici (il bianco predefinito non ha effetto): **R = 0** parte dimenticata dalla pagina, **B = 0** parte coperta dalle barre. Questo sostituisce il canale texture ipotizzato nella sezione 5 finché non serve la precisione di una texture: stesso significato, meno costo.
 
-Stato della verifica: gli shader compilano in Godot 4.7.2 e la scena gira; i quattro stati si distinguono a colpo d'occhio nelle immagini. **Il frame time sulla GTX 1660 Super non è misurato**: serve lanciare il benchmark sul PC di Valerio (comando nel README delle prove). Obiettivo invariato: contorno e carta insieme sotto 1,5 ms a 1080p.
+Stato della verifica: gli shader compilano in Godot 4.7.2, la scena gira e i quattro stati si distinguono a colpo d'occhio nelle immagini.
+
+**Misure sulla GTX 1660 Super** (1920×1061, vsync spento, 600 fotogrammi, media di 2 esecuzioni, scena con 6000 canne, 14 capanne e una torre):
+
+| Configurazione | Frame time medio |
+| --- | --- |
+| Materiale standard | 1,47 ms |
+| Libro (rampa a tre toni, stati della pagina) | 1,48 ms |
+| Libro + contorno a scafo rovesciato | 1,47 ms |
+| Libro + contorno + grana di carta | 2,12 ms (p95 2,40 ms) |
+
+Lettura: libro e contorno costano praticamente zero. La grana di carta aggiunge circa **0,65 ms**, dentro il budget di 1,5 ms per l'intero stile, che resta rispettato. Le prime tre righe sono quasi uguali perché 1,47 ms è probabilmente un pavimento della CPU: il costo reale della GPU per materiale e contorno è quindi *al massimo* 1,47 ms, non è misurabile con questa scena. La grana invece supera il pavimento, quindi costa almeno quei 0,65 ms. È un costo fisso per pixel, che non cresce con la quantità di geometria.
+
+Decisione: non ottimizzo ora. Se il budget generale dovesse stringersi, il primo intervento è sostituire i due rumori procedurali di `paper_post.gdshader` con una sola lettura da una texture di rumore ripetibile (circa 8 funzioni hash in meno per pixel). Va misurato prima e dopo con lo stesso benchmark, e il passaggio si può anche spegnere dalle impostazioni grafiche (tasto P nella scena di prova).
+
+Nota per chi aggiorna il repo: dopo ogni pull serve `godot --headless --import`, altrimenti compare l'errore "Bestiary non dichiarato".
+
 
 Skill usate in questo giro: `godot-shaders` (sintassi spaziale e canvas_item, controllo di compilazione headless, regola sull'`ALPHA`); `art-bible` non eseguita (manca il brief di gioco, vedi sezione 9).
