@@ -1,0 +1,59 @@
+extends GdUnitTestSuite
+
+var _fx: CombatFeedback
+
+
+func before_test() -> void:
+	Engine.time_scale = 1.0
+	GameSession.accessibility = AccessibilitySettings.new()
+	_fx = auto_free(CombatFeedback.new())
+	add_child(_fx)
+
+
+func after_test() -> void:
+	Engine.time_scale = 1.0
+
+
+func _wait_real(seconds: float) -> void:
+	await get_tree().create_timer(seconds, true, false, true).timeout
+	await get_tree().process_frame
+
+
+func test_overlapping_hitstops_restore_normal_speed() -> void:
+	_fx.hitstop(0.05)
+	await get_tree().create_timer(0.03, true, false, true).timeout
+	_fx.hitstop(0.05)
+	assert_float(Engine.time_scale).is_equal(_fx.hitstop_scale)
+	await _wait_real(0.12)
+	assert_float(Engine.time_scale).is_equal(1.0)
+	assert_bool(_fx.is_slowed()).is_false()
+
+
+func test_slow_motion_inside_hitstop_keeps_the_slowest() -> void:
+	_fx.slow_time(0.4, 0.1)
+	_fx.hitstop(0.03)
+	assert_float(Engine.time_scale).is_equal(_fx.hitstop_scale)
+	await _wait_real(0.16)
+	assert_float(Engine.time_scale).is_equal(1.0)
+
+
+func test_trauma_follows_the_shake_option() -> void:
+	GameSession.accessibility.shake_strength = 0.0
+	_fx.add_trauma(0.8)
+	assert_float(_fx.trauma).is_equal(0.0)
+	GameSession.accessibility.shake_strength = 1.0
+	_fx.add_trauma(2.0)
+	assert_float(_fx.trauma).is_equal(1.0)
+
+
+func test_trauma_decays_to_zero_in_real_time() -> void:
+	_fx.add_trauma(0.3)
+	_fx.hitstop(0.5)
+	await _wait_real(0.3)
+	assert_float(_fx.trauma).is_equal(0.0)
+
+
+func test_tier_event_adds_the_tier_trauma() -> void:
+	_fx.enable_hitstop = false
+	Feedback.emit(Feedback.Tier.LARGE, Vector3.ZERO)
+	assert_float(_fx.trauma).is_equal_approx(_fx.tiers.trauma_for(Feedback.Tier.LARGE), 0.05)

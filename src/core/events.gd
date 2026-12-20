@@ -39,6 +39,11 @@ signal passage_granted(passage_id: StringName)
 @warning_ignore("unused_signal")
 signal feedback_requested(trauma: float, hitstop: float)
 
+## A tiered feedback bundle (Feedback.Tier) at a world position. Fire it with
+## `Feedback.emit()`; `hitstop` < 0 means "use the tier's value".
+@warning_ignore("unused_signal")
+signal feedback_event(tier: int, position: Vector3, kind: StringName, hitstop: float)
+
 ## The player's lock-on target changed. `target` is null when lock-on ends.
 @warning_ignore("unused_signal")
 signal lock_on_changed(target: Node3D)

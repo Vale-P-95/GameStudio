@@ -12,13 +12,21 @@ extends Node
 ## Pitch used while locked on, looking slightly down at the target.
 @export var lock_pitch_degrees: float = -18.0
 @export var lock_follow_speed: float = 8.0
+## Extra field of view while sprinting, in degrees (piano, sezione camera).
+@export var sprint_fov_kick: float = 6.0
+
+## Set by the player each frame: true while sprinting.
+var sprinting := false
 
 var yaw := 0.0
 var pitch := deg_to_rad(-20.0)
+var _base_fov := 75.0
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if pcam != null:
+		_base_fov = pcam.fov
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -47,6 +55,20 @@ func _process(delta: float) -> void:
 		pitch -= stick.y * stick_sensitivity * delta
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
+	_update_fov(delta)
+
+
+## Widens the view while sprinting: 0.3 s out, 0.5 s back. Off with the
+## reduce-camera-motion option.
+func _update_fov(delta: float) -> void:
+	var kick := sprint_fov_kick if sprinting else 0.0
+	if GameSession.accessibility.reduce_camera_motion:
+		kick = 0.0
+	var rate := 1.0 / 0.3 if sprinting else 1.0 / 0.5
+	var target := _base_fov + kick
+	var fov := move_toward(pcam.fov, target, sprint_fov_kick * rate * delta)
+	if absf(fov - pcam.fov) > 0.01:
+		pcam.fov = fov
 
 
 ## Flat forward direction of the camera, for movement and lock-on picks.

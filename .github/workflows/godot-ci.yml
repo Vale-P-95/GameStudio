@@ -77,6 +77,9 @@ jobs:
           set -euo pipefail
           # Su un checkout pulito la cache .godot/ non esiste: senza import i class_name
           # non sono registrati e i test falliscono con errori di parsing.
+          # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
+          # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
+          find . -name '*.blend' -not -path './.godot/*' -print -delete
           timeout 300 godot --headless --path . --import 2>&1 | tee import.log
           if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
             echo "::error::Errori durante l'import del progetto."
@@ -175,6 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$OUT")"
+          find . -name '*.blend' -not -path './.godot/*' -delete
           timeout 300 godot --headless --path . --import
           timeout 900 godot --headless --path . --export-release "$PRESET" "$OUT" 2>&1 | tee export.log
           test -s "$OUT" || { echo "::error::Export non prodotto: $OUT"; exit 1; }

@@ -1,0 +1,60 @@
+extends GdUnitTestSuite
+
+const TEST_RANGE := "res://src/levels/test_range/test_range.tscn"
+
+var _runner: GdUnitSceneRunner
+var _player: Player
+var _animator: PlayerAnimator
+
+
+func before_test() -> void:
+	_runner = scene_runner(TEST_RANGE)
+	_player = _runner.find_child("Player")
+	_animator = _runner.find_child("PlayerAnimator")
+	_player.read_device_input = false
+	_runner.find_child("CombatFeedback").enable_hitstop = false
+	await PhysicsTicks.run(self, 20)
+
+
+func test_reversing_a_sprint_skids_then_turns() -> void:
+	_player.camera_rig.yaw = 0.0
+	_player.input.sprint = true
+	_player.input.move = Vector2(1, 0)
+	await PhysicsTicks.run(self, 50)
+	_player.input.move = Vector2(-1, 0)
+	await PhysicsTicks.run(self, 2)
+	assert_int(_player.state).is_equal(Player.State.SKID)
+	await PhysicsTicks.run(self, 20)
+	assert_int(_player.state).is_equal(Player.State.MOVE)
+	assert_float(_player.velocity.x).is_less(0.0)
+
+
+func test_walking_turn_does_not_skid() -> void:
+	_player.camera_rig.yaw = 0.0
+	_player.input.move = Vector2(1, 0)
+	await PhysicsTicks.run(self, 40)
+	_player.input.move = Vector2(-1, 0)
+	await PhysicsTicks.run(self, 3)
+	assert_int(_player.state).is_equal(Player.State.MOVE)
+
+
+func test_jump_lands_with_a_signal() -> void:
+	var state := {"landed": false}
+	_player.landed.connect(func(_speed: float) -> void: state.landed = true)
+	_player.input.jump_pressed = true
+	await PhysicsTicks.run(self, 90)
+	assert_bool(state.landed).is_true()
+
+
+func test_body_follows_dodge_and_attack() -> void:
+	_player.input.dodge_pressed = true
+	await PhysicsTicks.run(self, 2)
+	assert_str(String(_animator.current)).is_equal("roll")
+	await PhysicsTicks.run(self, 40)
+	_player.input.attack_light_pressed = true
+	await PhysicsTicks.run(self, 2)
+	assert_str(String(_animator.current)).is_equal("attack")
+
+
+func test_pole_rides_in_the_hand() -> void:
+	assert_str(String(_player.weapon_pivot.get_parent().name)).is_equal("PoleSocket")

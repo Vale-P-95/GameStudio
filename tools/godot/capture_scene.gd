@@ -7,7 +7,8 @@
 ## Actions: lock_on, dodge, attack_light, attack_heavy, block, move_forward,
 ## move_stop, near_creature (puts Wren 6 m in front of the first Creature,
 ## facing it), close_creature (same, 2.2 m), yield_creature (Resolve to 0),
-## interact (holds the formula button), bestiary (opens the book). The last frame of the sequence is the evidence screenshot.
+## interact (holds the formula button), bestiary (opens the book),
+## sprint, move_left, move_right, jump. The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
 var _player: Node
@@ -65,6 +66,14 @@ func _apply(action: String) -> void:
 				resolve.call("apply_tale_action", resolve.get("max_resolve"))
 		"interact":
 			input.interact_held = true
+		"sprint":
+			input.sprint = true
+		"move_left":
+			input.move = Vector2(-1, 0)
+		"move_right":
+			input.move = Vector2(1, 0)
+		"jump":
+			input.jump_pressed = true
 		"bestiary":
 			var panels := root.find_children("*", "BestiaryPanel", true, false)
 			if not panels.is_empty():

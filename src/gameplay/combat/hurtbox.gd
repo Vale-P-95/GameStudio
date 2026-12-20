@@ -38,6 +38,7 @@ func receive_hit(info: DamageInfo) -> bool:
 		damageable.apply_damage(info)
 	hit_received.emit(info)
 	Events.hit_landed.emit(info)
-	var trauma := 0.15 if info.blocked else 0.35
-	Events.feedback_requested.emit(trauma, info.hitstop)
+	var tier := Feedback.Tier.SMALL if info.blocked else Feedback.Tier.MEDIUM
+	var stop := 0.0 if info.blocked else info.hitstop
+	Feedback.emit(tier, global_position + Vector3.UP * 0.9, Feedback.INK, stop)
 	return true

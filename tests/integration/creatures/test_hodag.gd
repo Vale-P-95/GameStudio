@@ -13,7 +13,7 @@ func before_test() -> void:
 	_hodag = _runner.find_child("Hodag")
 	_player.read_device_input = false
 	_runner.find_child("CombatFeedback").enable_hitstop = false
-	await _runner.simulate_frames(5, 16)
+	await PhysicsTicks.run(self, 5)
 
 
 func _place_player_in_front(distance: float) -> void:
@@ -24,14 +24,14 @@ func test_hodag_spots_player_and_attacks() -> void:
 	_place_player_in_front(5.0)
 	var state := {"attacks": 0}
 	_hodag.attack_started.connect(func(_a: AttackData) -> void: state.attacks += 1)
-	await _runner.simulate_frames(240, 16)
+	await PhysicsTicks.run(self, 240)
 	assert_object(_hodag.target()).is_equal(_player)
 	assert_int(state.attacks).is_greater(0)
 
 
 func test_hodag_hits_an_idle_player() -> void:
 	_place_player_in_front(3.0)
-	await _runner.simulate_frames(300, 16)
+	await PhysicsTicks.run(self, 300)
 	assert_float(_player.health.current).is_less(_player.stats.max_health)
 
 
@@ -46,7 +46,7 @@ func test_zero_resolve_yields_and_stops_attacking() -> void:
 	Events.creature_yielded.connect(func(_id: StringName) -> void: state.yielded = true)
 	_place_player_in_front(3.0)
 	_hodag.resolve.apply_tale_action(_hodag.data.max_resolve)
-	await _runner.simulate_frames(120, 16)
+	await PhysicsTicks.run(self, 120)
 	assert_bool(state.yielded).is_true()
 	assert_bool(_hodag.is_attacking()).is_false()
 	assert_float(_player.health.current).is_equal(_player.stats.max_health)
@@ -54,10 +54,10 @@ func test_zero_resolve_yields_and_stops_attacking() -> void:
 
 func test_hodag_recovers_half_when_player_fades() -> void:
 	_place_player_in_front(4.0)
-	await _runner.simulate_frames(60, 16)
+	await PhysicsTicks.run(self, 60)
 	_hodag.resolve.apply_tale_action(60.0)
 	var lost := _hodag.data.max_resolve - _hodag.resolve.resolve
 	_player.health.spend(_player.health.current)
-	await _runner.simulate_frames(2, 16)
+	await PhysicsTicks.run(self, 2)
 	var expected := _hodag.data.max_resolve - lost * 0.5
 	assert_float(_hodag.resolve.resolve).is_equal_approx(expected, 0.01)

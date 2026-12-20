@@ -12,6 +12,14 @@ extends Resource
 @export var jump_velocity: float = 5.0
 ## Extra gravity when falling, so jumps feel less floaty.
 @export var fall_gravity_scale: float = 1.6
+## Reversing the stick past this angle while sprinting plants a foot and turns.
+@export var skid_angle_degrees: float = 135.0
+@export var skid_min_speed: float = 5.5
+@export var skid_time: float = 0.2
+## Body lean into turns, visual only.
+@export var lean_max_degrees: float = 12.0
+## Downward speed (m/s) from which a landing counts as heavy (squash, dust).
+@export var heavy_landing_speed: float = 6.0
 @export var coyote_time: float = 0.12
 @export var jump_buffer: float = 0.12
 

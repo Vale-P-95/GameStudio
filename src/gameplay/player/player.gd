@@ -13,8 +13,12 @@ signal state_changed(state: State)
 signal weapon_changed(weapon: Weapon)
 ## Formula progress 0-1 while it is spoken; -1 when it stops or completes.
 signal formula_progress(ratio: float)
+## Touched the ground after being airborne, falling at `fall_speed` m/s.
+signal landed(fall_speed: float)
+## A melee attack began (every combo step), for animation and effects.
+signal attack_started(attack: AttackData)
 
-enum State { MOVE, DODGE, ATTACK, BLOCK, HURT, DEAD, FORMULA }
+enum State { MOVE, DODGE, ATTACK, BLOCK, HURT, DEAD, FORMULA, SKID }
 enum Queued { NONE, LIGHT, HEAVY }
 
 @export var stats: PlayerStats
@@ -44,6 +48,10 @@ var _knockback := Vector3.ZERO
 var _spawn := Transform3D.IDENTITY
 var _pose_tween: Tween
 var _formula_target: Node3D
+var _was_on_floor := true
+var _sprinting := false
+var _skid_dir := Vector3.ZERO
+var _last_yaw := 0.0
 
 @onready var stamina: StaminaComponent = $StaminaComponent
 @onready var health: HealthComponent = $HealthComponent
@@ -55,6 +63,8 @@ var _formula_target: Node3D
 @onready var camera_rig: PlayerCamera = get_node_or_null("PlayerCamera")
 @onready var weapon_pivot: Node3D = $Visual/WeaponPivot
 @onready var passage_caster: PassageCaster = get_node_or_null("PassageCaster")
+## Animated body (mannequin); null keeps the placeholder capsule poses.
+@onready var body: Node3D = get_node_or_null("Visual/Body3D")
 
 
 func _ready() -> void:
@@ -69,6 +79,8 @@ func _ready() -> void:
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	hitbox.hit_confirmed.connect(_on_hit_confirmed)
+	_last_yaw = visual.rotation.y
+	_mount_weapon()
 	equip(0)
 
 
@@ -96,8 +108,13 @@ func _physics_process(delta: float) -> void:
 			_process_dead(delta)
 		State.FORMULA:
 			_process_formula(delta)
+		State.SKID:
+			_process_skid(delta)
 	_apply_gravity(delta)
+	var fall_speed := -velocity.y
 	move_and_slide()
+	_check_landing(fall_speed)
+	_update_lean(delta)
 	input.clear_presses()
 
 
@@ -156,7 +173,7 @@ func filter_hit(info: DamageInfo) -> bool:
 			flow.add(stats.flow_on_parry)
 			if info.attacker != null and info.attacker.has_method("on_parried"):
 				info.attacker.on_parried(self, _weapon_stats.posture * 3.0)
-			Events.feedback_requested.emit(0.3, 0.08)
+			Feedback.emit(Feedback.Tier.MEDIUM, weapon_pivot.global_position, Feedback.INK, 0.08)
 			return false
 		Guard.Result.BLOCK:
 			var cost := info.amount * stats.block_stamina_per_damage
@@ -215,6 +232,15 @@ func _process_move(delta: float) -> void:
 	var sprinting := (
 		input.sprint and moving and on_floor and stamina.drain(stats.sprint_cost_per_second, delta)
 	)
+	if sprinting and not _sprinting:
+		Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
+	_sprinting = sprinting
+	if camera_rig != null:
+		camera_rig.sprinting = sprinting
+	if on_floor and moving and _should_skid(dir):
+		_skid_dir = dir.normalized()
+		_set_state(State.SKID)
+		return
 	var speed := stats.sprint_speed if sprinting else stats.walk_speed
 	var accel := stats.acceleration * (1.0 if on_floor else stats.air_control)
 	velocity = MovementMath.approach(velocity, dir * speed, accel, delta)
@@ -292,7 +318,9 @@ func _start_attack(attack: AttackData, combo_index: int) -> void:
 	if dir.length_squared() > 0.01:
 		visual.rotation.y = MovementMath.yaw_of(dir)
 	_set_state(State.ATTACK)
-	_play_attack_pose(attack)
+	attack_started.emit(attack)
+	if body == null:
+		_play_attack_pose(attack)
 
 
 func _process_attack(delta: float) -> void:
@@ -364,6 +392,65 @@ func _process_formula(delta: float) -> void:
 		_set_state(State.MOVE)
 
 
+## Sprinting and reversing the stick: plant a foot and turn (piano, mossa 3).
+func _should_skid(dir: Vector3) -> bool:
+	var flat := Vector3(velocity.x, 0.0, velocity.z)
+	if flat.length() < stats.skid_min_speed or lock_on.is_locked():
+		return false
+	return rad_to_deg(flat.angle_to(dir)) >= stats.skid_angle_degrees
+
+
+func _process_skid(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, stats.acceleration * 1.5 * delta)
+	velocity.z = move_toward(velocity.z, 0.0, stats.acceleration * 1.5 * delta)
+	if _state_time >= stats.skid_time:
+		visual.rotation.y = MovementMath.yaw_of(_skid_dir)
+		velocity.x = _skid_dir.x * stats.walk_speed
+		velocity.z = _skid_dir.z * stats.walk_speed
+		_set_state(State.MOVE)
+
+
+func _check_landing(fall_speed: float) -> void:
+	var on_floor := is_on_floor()
+	if on_floor and not _was_on_floor:
+		landed.emit(fall_speed)
+		if fall_speed >= stats.heavy_landing_speed:
+			Feedback.emit(Feedback.Tier.MEDIUM, global_position, Feedback.DUST, 0.0)
+			_squash(Vector3(1.15, 0.82, 1.15))
+		else:
+			Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
+	_was_on_floor = on_floor
+
+
+## Leans the body into turns, scaled by speed (visual only, never collision).
+func _update_lean(delta: float) -> void:
+	var target := body if body != null else visual
+	var yaw_rate := wrapf(visual.rotation.y - _last_yaw, -PI, PI) / maxf(delta, 0.0001)
+	_last_yaw = visual.rotation.y
+	var speed_ratio := Vector3(velocity.x, 0.0, velocity.z).length() / stats.sprint_speed
+	var lean := clampf(-yaw_rate * 0.06 * speed_ratio, -1.0, 1.0)
+	var wanted := deg_to_rad(stats.lean_max_degrees) * lean
+	target.rotation.z = lerpf(target.rotation.z, wanted, 1.0 - exp(-10.0 * delta))
+
+
+## With an animated body, the pole rides in the right hand.
+func _mount_weapon() -> void:
+	var socket := get_node_or_null("Visual/Body3D/Rig/Skeleton3D/HandR/PoleSocket")
+	if body == null or socket == null:
+		return
+	weapon_pivot.reparent(socket, false)
+	weapon_pivot.transform = Transform3D.IDENTITY
+
+
+## Squash then spring back with overshoot (skill `game-feel`, pattern 3).
+func _squash(amount: Vector3) -> void:
+	var target := body if body != null else visual
+	target.scale = amount
+	var tween := create_tween()
+	var spring := tween.tween_property(target, "scale", Vector3.ONE, 0.22)
+	spring.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func _process_dead(delta: float) -> void:
 	velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
 	if _state_time >= stats.respawn_delay:
@@ -421,8 +508,12 @@ func _set_state(new_state: State) -> void:
 	if state == State.ATTACK and new_state != State.ATTACK:
 		hitbox.deactivate()
 		_hit_active = false
-	if (state == State.BLOCK) != (new_state == State.BLOCK):
+	if body == null and (state == State.BLOCK) != (new_state == State.BLOCK):
 		_set_guard_pose(new_state == State.BLOCK)
+	if new_state != State.MOVE and _sprinting:
+		_sprinting = false
+		if camera_rig != null:
+			camera_rig.sprinting = false
 	if state == State.FORMULA and new_state != State.FORMULA:
 		_formula_target = null
 		formula_progress.emit(-1.0)
