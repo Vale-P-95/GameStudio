@@ -1,6 +1,6 @@
 # The Last Word of the Bestiary — Meccaniche di gioco
 
-20 dicembre 2026 · Proposta di design, da approvare · Copia del documento Claude: https://claude.ai/artifact/VTUxmnwQXLnXGki5my8xNx
+20 dicembre 2026 · Proposta di design, con le decisioni di Valerio del 20 dicembre 2026 · Copia del documento Claude: https://claude.ai/artifact/VTUxmnwQXLnXGki5my8xNx
 
 Documento delle meccaniche principali, coerente con la trama in `design/narrative/` e con il bestiario in `design/bestiary/`. È la base per i GDD di sistema in `design/gdd/`.
 
@@ -122,15 +122,76 @@ Il combattimento è action in terza persona, deliberato e leggibile: ogni attacc
 
 ### Armi
 
-Il protagonista è un apprendista rilegatore, non un guerriero: le armi vengono dal mestiere e dal mondo. Tre famiglie bastano per tutto il gioco, e ognuna ha un ruolo diverso.
+Valerio ha deciso il 20 dicembre 2026 che le armi devono essere tante, scoperte lungo la storia, personalizzabili e costruibili da zero combinando oggetti ottenuti nella storia e nelle battaglie. Il sistema regge questo con un trucco di scope: **le armi sono tante, le serie di mosse poche.** Ogni arma appartiene a una famiglia che condivide le animazioni di base; a distinguerla sono i pezzi, le proprietà e una mossa speciale propria.
 
-| Famiglia | Ruolo | Punto forte | Punto debole | Quando arriva |
-| --- | --- | --- | --- | --- |
-| **Bastone** (*quarterstaff*, la pertica da barcaiolo) | Bilanciata, a distanza media | Tiene le creature a distanza, buona parata | Danno medio alle parti | Vertical slice |
-| **Coltello e punteruolo** (*binder's knife and awl*) | Veloce, ravvicinata | Rompe le parti e le cancellature delle creature corrette | Poca portata, parata difficile | Atto I avanzato o atto II |
-| **Maglio** (*bookbinder's mallet*) | Lenta e pesante | Abbatte la postura, fa cadere le creature grandi | Lascia scoperti a lungo | Atto II |
+#### Famiglie
 
-La **fionda** è sempre con sé: colpisce parti lontane, interrompe alcuni attacchi caricati e lancia sassi, argilla o palline di colore per marcare una creatura e seguirla. Non esiste altra magia oltre all'inchiostro vivo, quindi niente incantesimi: i poteri sono i Passage (sezione 5).
+Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie vengono dagli attrezzi del mondo. Sei famiglie da mischia e due a distanza coprono tutto il gioco.
+
+| Famiglia | Esempi di armi | Ruolo | Punto forte | Punto debole | Da quando |
+| --- | --- | --- | --- | --- | --- |
+| **Pole** (asta) | Pertica da barcaiolo, roncola in asta, forcone | Distanza media, bilanciata | Tiene le creature lontane, buona parata; la versione a uncino tira giù le creature che volano o nuotano | Danno medio alle parti | Vertical slice |
+| **Blade** (lama) | Falcetto, coltellaccio da canne, la lama trovata nella coda del serpente (M-07) | Veloce e versatile | Taglio, combo lunghe | Poco efficace sulle corazze | Atto I |
+| **Twin tools** (attrezzi doppi) | Coltello e punteruolo da rilegatore, ago e tranciafilo | Molto veloce, ravvicinata | Rompe le parti e le cancellature delle creature corrette | Poca portata, parata difficile | Atto I avanzato |
+| **Maul** (maglio) | Maglio da rilegatore, mazza da carpentiere, pestello da cartiera | Lenta e pesante | Abbatte la postura, fa cadere le creature grandi | Lascia scoperti a lungo | Atto II |
+| **Flail** (correggiato) | Correggiato da trebbiatura, catena con peso | Colpi ad arco che girano attorno alle guardie | Colpisce più parti insieme, buono contro gli sciami | Difficile da controllare vicino ai muri | Atto II |
+| **Hook and line** (uncino e corda) | Arpione da pescatore, rampino | Mischia corta più aggancio a distanza | Aggancia una parte e la tira, apre le creature che fuggono | Danno basso | Atto III |
+| **Sling** (fionda) | Fionda di cuoio, fionda a bastone | Distanza, sempre con sé | Colpisce parti lontane, interrompe attacchi caricati, marca le creature | Danno basso | Vertical slice |
+| **Crossbow** (balestra) | Balestra da caccia, balestra della Cancelleria | Distanza, colpo pesante | Rompe le parti lontane | Ricarica lenta | Atto II |
+
+#### Com'è fatta un'arma
+
+Ogni arma si compone di tre pezzi più gli innesti. I pezzi si possono smontare e rimontare dagli artigiani o al banco del rifugio.
+
+| Pezzo | Cosa decide | Esempi |
+| --- | --- | --- |
+| **Head** (testa) | Danno base e tipo di colpo: taglio, punta o botta | Lama di ferro, uncino, testa di maglio, punta d'osso |
+| **Haft** (corpo) | Portata, velocità, peso, quindi la stamina per colpo | Asta di frassino, manico corto di quercia, catena |
+| **Binding** (legatura) | Stabilità: danno alla postura e tenuta in parata | Cuoio, filo cerato, colla e corda, fascette di ferro |
+| **Grafts** (innesti), da 1 a 3 | Una proprietà ciascuno | Una spina dell'hodag, una scaglia, un dono |
+
+Le proprietà sono sempre fisiche: una spina che fa presa, una scaglia che non si impantana, un manico che galleggia. L'unica magia del mondo è l'inchiostro vivo e gli oggetti non si incantano, perché i racconti creano solo creature.
+
+**Tipi di colpo e corazze.** Taglio, punta e botta si confrontano con tre tipi di pelle (morbida, coriacea, corazzata) con moltiplicatori 0,5 / 1 / 2, come consiglia la skill `rpg`: bastano a far scegliere l'arma giusta per la creatura, e lo studio dice quale serve.
+
+#### Da dove vengono armi e pezzi
+
+| Fonte | Cosa dà | Esempio |
+| --- | --- | --- |
+| **Storia** | Armi uniche con una mossa speciale e una storia | La lama trovata nella coda del serpente delle Eight Vales |
+| **Luoghi** | Armi da trovare in tombe e archivi della Chancery, santuari, rifugi | Una balestra della Cancelleria in una torre di guardia |
+| **Battaglie** | Tracce lasciate a terra quando si rompe una parte, materiali trovati nelle tane dopo lo scontro | Spina dell'hodag dopo aver rotto le spine del dorso |
+| **Doni** | Innesti speciali dalle vie pacifiche | Il dono del kappa dopo l'inchino |
+| **Artigiani** | Teste, corpi e legature di grado più alto, in cambio di monete e materiali | Il fabbro di Wyrmcrest forgia una testa d'acciaio |
+| **Smontaggio** | Ogni arma trovata si può smontare nei suoi pezzi | La roncola del taglialegna dà un uncino e un'asta |
+
+Ogni arma unica e ogni pezzo hanno una riga di descrizione con la loro storia, scritta come le pagine: chi l'ha fatta, dove è stata trovata.
+
+#### Costruire da zero
+
+Al banco del rifugio o da un artigiano il giocatore sceglie una famiglia, poi combina una testa, un corpo e una legatura compatibili, e infine monta gli innesti. Il gioco mostra subito portata, velocità, danno, postura e proprietà, e permette di provare l'arma su un fantoccio di paglia prima di confermare. Il giocatore può dare un nome all'arma. Le ricette non servono: ogni combinazione compatibile funziona. Le combinazioni migliori le suggeriscono gli artigiani e le note dei pezzi.
+
+Regole che tengono il sistema sano, prese dalle skill `rpg` e `survival-crafting`:
+
+- **Costruire è un'azione unica.** Il gioco controlla prima che ci siano tutti i pezzi, poi li consuma e crea l'arma nello stesso passo.
+- **Smontare restituisce tutti i pezzi**, così sperimentare non costa nulla.
+- **Le proprietà si sommano per strato, mai a cascata**: due innesti uguali sommano le percentuali, non le moltiplicano, e i numeri non esplodono a fine gioco.
+- **Niente usura delle armi.** Riparare sarebbe una corvée; la crescita è nel combinare, non nel mantenere.
+- **Ogni pezzo è raggiungibile** dai materiali di inizio gioco o da una fonte della storia: un test controllerà che nessuna arma chieda un pezzo che non si può ottenere.
+
+#### Cosa porta il giocatore
+
+Due armi da mischia e una a distanza, cambiate in combattimento con un tasto. Tutte le altre armi e i pezzi stanno nella rastrelliera dei rifugi, sempre accessibile alla sosta.
+
+#### Numeri di partenza
+
+Da verificare con un foglio di bilanciamento, come chiede la skill `rpg`:
+
+- Senza vie del racconto, una creatura minore cede dopo 8-15 colpi a parità di equipaggiamento; un Warden dopo 40-70. Con le vie del racconto, la metà o meno.
+- La difesa riduce il danno con la formula a rapporto `dmg × K / (K + def)`, così nessuna creatura diventa immune.
+- In tutto il gioco il danno di un'arma cresce di circa il 60% con i gradi dei pezzi; il resto della crescita viene dagli innesti e dai Passage.
+
+La **fionda** è sempre con sé, in aggiunta alle due armi da mischia: colpisce parti lontane, interrompe alcuni attacchi caricati e lancia sassi, argilla o palline di colore per marcare una creatura e seguirla. Non esiste altra magia oltre all'inchiostro vivo, quindi niente incantesimi: i poteri sono i Passage (sezione 5).
 
 ### Difesa: tre risposte, tre usi
 
@@ -341,7 +402,7 @@ Il gioco non ha livelli né punti esperienza. Il protagonista cresce in quattro 
 
 L'equipaggiamento resta semplice, per contenere modelli e bilanciamento:
 
-- **Arma**: una delle tre famiglie della sezione 3, ognuna con 4 gradi di qualità.
+- **Armi**: due da mischia e una a distanza, scelte tra molte armi trovate o costruite pezzo per pezzo (sezione 3). Ogni pezzo ha 4 gradi di qualità.
 - **Mantello rilegato** (*bound coat*): l'armatura, fatta di cuoio, carta oleata e cuciture. 4 gradi, più 3 varianti per le resistenze (acqua, febbre, freddo).
 - **Kit del rilegatore** (*binder's kit*): fionda, esche, fumo, bende, strumenti per le trappole. Si ricarica alla sosta, entro un limite per oggetto.
 - **Niente amuleti magici.** L'unica magia del mondo è l'inchiostro vivo, quindi non esistono oggetti incantati.
@@ -476,12 +537,12 @@ Il vertical slice è quello già fissato in `design/narrative/vertical-slice.md`
 | Movimento | Corsa, sprint, salto basso, scavalco, nuoto, poche superfici da arrampicare, barchino | Traversal delle altre terre, Passage di movimento dei Warden |
 | Mappa ed esplorazione | Mappa disegnata, bussola con segni, 2 rifugi, ciclo giorno e notte, nebbia | Pioggia forte e suo effetto (dall’atto II), viaggio rapido esteso, routine degli NPC |
 | Tracciamento | Rumors, signs, pagina che si scalda, osservazione con appunti | Passage di senso, inseguimenti |
-| Combattimento | Bastone, fionda, schivata, guardia, parata, lock-on, Resolve, postura, parti rompibili | Coltello e maglio, numeri di danno opzionali |
+| Combattimento | Famiglia Pole (pertica e roncola in asta, trovata nel bosco tagliato), fionda, banco per smontare e rimontare tre pezzi, un innesto (spina dell'hodag), schivata, guardia, parata, lock-on, Resolve, postura, parti rompibili | Le altre cinque famiglie, armi uniche della storia, artigiani, numeri di danno opzionali |
 | Boss | Tarantasio a 3 fasi | Gli altri Warden |
 | Creature | Hodag (caccia, due vie), kappa (patto o lotta), uomo selvatico (dialogo e scelta), hodag corretto (solo scena) | Tutte le altre; il kelpie corretto e M-03 |
 | Bestiario | *As found*, righe viste in inchiostro comune, catalogare, la pagina che si riempie, la nota del curatore, la pagina del protagonista quasi bianca | Annotare e riscrivere, versioni, confronto con le brutte copie |
 | Passage | *Bellow* (hodag) e *River grip* (kappa) in forma Catalogued; *Marsh breath* solo sulla pagina, 3 slot, Inkweight base | Forme Annotated e Rewritten, slot extra, sinergie |
-| Progressione | Un grado di bastone e di mantello in più dal barcaiolo | Equipaggiamento completo, segmenti dai Warden |
+| Progressione | Un grado di testa e di mantello in più dal barcaiolo | Equipaggiamento completo, segmenti dai Warden |
 | Crafting ed economia | Banco del rifugio per esche e bende; una ricetta dono (il rimedio del kappa) | Artigiani, monete, paga della Chancery |
 | Living ink | Assente come risorsa | Tutto il sistema |
 | Quest e fatti | M-00 ridotta, M-01, M-02, M-04; registro di fatti con la scelta sull'uomo selvatico | Fazioni, secondarie |
@@ -533,15 +594,17 @@ Il documento è stato controllato contro `design/narrative/` (trama, bibbia, sca
 | 6 | La story bible dice che nel finale Wren "goes on as a person"; trama e world-lore dicono che Wren diventa la nuova voce del libro | `story-bible.md`, `trama.md` | Da chiarire nella sessione della trama. Per le meccaniche conta solo che il finale non chieda il libro completo |
 | 7 | La trama chiama l'atto II "Leggere", ma il gesto dell'atto II è "annotare" | `trama.md` | Nessun cambio necessario: il documento usa *Annotate* come gesto e lascia "Leggere" come titolo dell'atto |
 
-### Decisioni che servono a Valerio
+### Decisioni di Valerio
 
-1. **Crafting senza parti di creatura.** Si fabbrica con materiali del mondo, tracce lasciate dalle creature e doni delle vie pacifiche. Consiglio: sì.
-2. **Una moneta piccola.** La Chancery paga per ogni pagina catalogata, e smette quando si restituiscono i Warden. Consiglio: sì; l'alternativa è un'economia solo di baratto.
-3. **Niente livelli.** Si cresce con i Passage, le forme dei Passage, l'equipaggiamento e i segmenti di vita dai Warden. Consiglio: sì.
-4. **Armi del mestiere.** Bastone, coltello e punteruolo, maglio, più la fionda. Consiglio: sì, con solo bastone e fionda nel slice.
-5. **Annotare una creatura libera la rende più vera, e può renderla più pericolosa.** È la tensione centrale dell'atto II. Consiglio: sì.
-6. **Terre piccole e dense**, al massimo 2 × 2 km, Stillmere circa 1,5 × 1,5 km. Consiglio: sì.
-7. **Nomi dei primi tre Passage.** Confermati i nomi proposti dalla sessione della trama: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio), con le forme della sezione 5. I nomi di persone e luoghi sono quelli approvati in `nomi.md`.
+Valerio ha risposto il 20 dicembre 2026:
+
+1. **Crafting senza parti di creatura**: approvato.
+2. **Una moneta piccola**: approvata.
+3. **Niente livelli**: approvato.
+4. **Armi**: tre famiglie erano troppo poche. Le armi diventano tante, scoperte lungo la storia, personalizzabili e costruibili da zero combinando pezzi; il sistema è nella sezione 3.
+5. **Terre piccole e dense**: approvate per ora; quanto spingersi si verifica durante lo sviluppo.
+6. **Annotare una creatura libera la rende più vera, e può renderla più pericolosa**: proposta, ancora da confermare.
+7. **Nomi dei primi tre Passage**: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio), proposti dalla sessione della trama e confermati qui.
 
 ### Prossimi passi
 
