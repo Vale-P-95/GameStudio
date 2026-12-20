@@ -33,6 +33,7 @@ Ogni cartella ha **una** sessione proprietaria. Le altre leggono, e se serve pro
 | `design/ui-ux/**` | **Meccaniche** finché non c'è una sessione UI | leggere; proporre |
 | `src/**`, `tests/**`, `project.godot`, `addons/**`, `docs/architecture/**`, ADR tecnici in `docs/decisions/` (dal 0003) | **Prototipo Godot** | leggere; segnalare bug come proposta |
 | `assets/art/3d/**`, `assets/art/creatures/**`, `production/qa/evidence/`, `docs/tools/blender-mcp.md`, `tools/pipelines/**` | **Pipeline 3D** (sul PC, `C:\Dev\GameStudio`) | leggere; proporre |
+| `docs/IDEAS.md` | **Ispirazioni** (sessione di studio dei giochi simili) | leggere; cambiare *stato* e *priorità* della riga che le riguarda con una PR, e aggiungere righe nuove |
 | `assets/ai-generated/AI_ASSET_LOG.md` | **Condiviso, solo aggiunte**: chi genera un asset aggiunge la sua riga | non modificare le righe altrui |
 | `design/registry/entities.yaml` | **Condiviso**: lo aggiorna chi introduce un fatto che compare in più documenti, senza cancellare (si segna `deprecated`) | leggere |
 | `CLAUDE.md`, `docs/COORDINATION.md`, `docs/DECISIONS.md`, `docs/SKILLS.md`, `CONTRIBUTING.md`, `.github/**`, `.claude/**`, `docs/ROADMAP.md`, `docs/TOOLS.md`, `docs/SETUP_PC.md`, `docs/third-party/**`, `docs/decisions/0001`-`0002` | **Coordinamento** | proporre; la mappa delle skill la aggiorna chi aggiunge o toglie una skill (regola 5 di `CLAUDE.md`) |

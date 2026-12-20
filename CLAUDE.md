@@ -105,4 +105,6 @@ Le regole che le sessioni condividono stanno in un solo posto, per non duplicarl
 - **[docs/DECISIONS.md](docs/DECISIONS.md)**: decisioni già prese da Valerio, proposte aperte e conflitti noti.
 - **[docs/SKILLS.md](docs/SKILLS.md)**: quali skill usare per ogni disciplina. Le skill si **eseguono** (passi, modelli, script), non si leggono soltanto, e il riepilogo finale le elenca.
 
+- **[docs/IDEAS.md](docs/IDEAS.md)**: registro delle idee e ispirazioni tratte da altri giochi (mai copiate), con destinatario, priorità e stato. Consultalo prima di lavorare sulla tua area e aggiorna lo stato con una PR.
+
 Prima di ogni compito leggi COORDINATION.md (§1 e §8) e DECISIONS.md. Chi aggiunge o rimuove una skill aggiorna `docs/SKILLS.md` nella stessa pull request.
