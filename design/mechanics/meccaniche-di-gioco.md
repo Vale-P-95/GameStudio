@@ -267,6 +267,8 @@ Ogni pagina ha la forma già usata nella sceneggiatura del slice (`design/narrat
 
 Le righe si scoprono come **appunti** nel taccuino. Un appunto è un fatto preciso, con la sua fonte: "Pim's gran: it fears those who drain the marsh". Un appunto visto diventa subito una riga vista; un appunto udito aspetta l'atto II per diventare una margin note.
 
+**Righe mancanti.** Sulla pagina ogni riga non ancora scritta è un segnaposto bianco che dice solo la sua categoria: aspetto, luogo, abitudine, paura o rispetto, racconto. Indica dove guardare, non cosa fare, e non diventa mai una lista di compiti (I-38).
+
 ### Come si scrive una riga: più vie per ogni riga
 
 Ogni riga ha almeno due vie per essere scritta, così il giocatore sceglie il suo stile: chi studia, chi combatte, chi parla (idee I-01, I-34, I-35 di `docs/IDEAS.md`).
@@ -526,7 +528,7 @@ Nessuna minimappa, nessun numero di danno di default (attivabili nelle opzioni),
 
 ### Schermate principali
 
-1. **Bestiario.** Il libro aperto: pagina a destra, indice per terre a sinistra, appunti in attesa a margine. Si annota trascinando un appunto su una riga.
+1. **Bestiario.** Il libro aperto: pagina a destra, indice per terre a sinistra, appunti in attesa a margine. Si annota trascinando un appunto su una riga. Si riapre sempre sull'ultima pagina letta, e un tasto salta alla pagina della creatura che si scalda più vicino (I-37).
 2. **Taccuino.** Missioni, appunti non ancora scritti, racconti raccolti con le fonti.
 3. **Mappa.** Il foglio della Chancery con i disegni del protagonista e le zone dei racconti.
 4. **La pagina del protagonista.** Scheda del personaggio, slot dei Passage, equipaggiamento; quasi bianca fino al capitolo 8.
