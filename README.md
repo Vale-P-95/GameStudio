@@ -51,6 +51,7 @@ Dettagli e durate sono in [docs/ROADMAP.md](docs/ROADMAP.md).
 - [Roadmap](docs/ROADMAP.md)
 - [Scelta dell'engine (ADR 0001)](docs/decisions/0001-engine.md) · [Direzione del gioco (ADR 0002)](docs/decisions/0002-direzione-gioco.md)
 - [Ambiente di sviluppo sul PC](docs/SETUP_PC.md)
+- [Mappa delle skill per disciplina](docs/SKILLS.md)
 - Skill e plugin: [Claude Code](docs/third-party/claude-plugins.md) · [Addon Godot](docs/third-party/godot-addons.md) · [Lint, test e CI](docs/third-party/dev-tools.md)
 - [Template GDD](docs/GDD_TEMPLATE.md) · [Template pitch](docs/PITCH_TEMPLATE.md)
 - [Stack di tool e AI](docs/TOOLS.md)

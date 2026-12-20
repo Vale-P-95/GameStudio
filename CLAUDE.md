@@ -85,7 +85,7 @@ elsewhere in the repo, so they are restated here rather than lost:
 
 - Comunica con l'utente in italiano.
 - Il framework Claude Code Game Studios (CCGS, v1.3.0, licenza MIT: `docs/ccgs/LICENSE-claude-code-game-studios`)
-  convive con le 46 skill di awesome-gamedev-agent-skills in `.claude/skills/` (vedi `.claude/skills/README.md`).
+  convive con le altre skill in `.claude/skills/` (mappa per disciplina: `docs/SKILLS.md`).
 - Il repository ha già cartelle proprie: `assets/`, `audio/`, `design/`, `docs/`, `marketing/`, `steam/`, `tools/`, `builds/`, `src/`.
   Usale insieme alla struttura descritta in `.claude/docs/directory-structure.md`; non spostare né rinominare file esistenti senza chiedere.
 - La pubblicazione su Steam è rimandata: le skill di release e lancio non servono finché l'utente non lo chiede.
@@ -96,3 +96,14 @@ elsewhere in the repo, so they are restated here rather than lost:
   Prima di scriverlo, raccogli e usa le informazioni già prodotte dalle altre sessioni di sviluppo: scheda della creatura in `design/bestiary/bestiario.md`,
   trama e lore in `design/narrative/`, stile grafico in `design/art/` (modello di prompt in `design/art/esplorazione-stile.md`), concept già approvati
   in `assets/art/concept/`. Registra ogni asset generato con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md`, e stima i crediti prima di generare.
+
+## Regole condivise per tutte le sessioni (regola di Valerio)
+
+1. **Usa le skill.** Prima di iniziare un compito consulta `docs/SKILLS.md`, carica le skill obbligatorie della tua disciplina e
+   seguine davvero il procedimento (passi, template, checklist, script). Se non sai quale serve, usa `router` o `next-step`.
+2. **Dichiara cosa hai usato.** Nel riepilogo finale elenca le skill (e gli agenti) usati. Se mancava una skill utile, segnalalo.
+3. **I documenti sono la fonte di verità.** I contenuti del gioco stanno in `design/` e `docs/`: leggili prima di scrivere o generare.
+   Le skill danno il metodo, non i contenuti.
+4. **Segnala i conflitti.** Se una skill, un documento o il lavoro di un'altra sessione si contraddicono, non scegliere in silenzio:
+   segui il documento approvato e segnala il conflitto all'utente.
+5. **Mappa aggiornata.** Chi aggiunge o rimuove una skill aggiorna `docs/SKILLS.md` nella stessa pull request.
