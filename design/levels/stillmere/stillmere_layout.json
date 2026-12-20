@@ -483,6 +483,44 @@
    ]
   ]
  },
+ "inkwells": [
+  {
+   "id": "S06i",
+   "creature": "hodag",
+   "x": -448,
+   "y": 0.49,
+   "z": -236,
+   "r": 7,
+   "states": {
+    "alive": "inchiostro nero che si muove piano, filo nero verso la tana (D-042)",
+    "quiet": "dopo il binding: inchiostro fermo, nessun movimento, la creatura e nella pagina"
+   }
+  },
+  {
+   "id": "S08f",
+   "creature": "kappa",
+   "x": 46,
+   "y": -0.9,
+   "z": 304,
+   "r": 7,
+   "states": {
+    "alive": "inchiostro nero che si muove piano, filo nero verso la tana (D-042)",
+    "quiet": "dopo il binding: inchiostro fermo, nessun movimento, la creatura e nella pagina"
+   }
+  },
+  {
+   "id": "S10i",
+   "creature": "tarantasio",
+   "x": 40,
+   "y": -2.62,
+   "z": -40,
+   "r": 12,
+   "states": {
+    "alive": "inchiostro nero che si muove piano, filo nero verso la tana (D-042)",
+    "quiet": "dopo il binding: inchiostro fermo, nessun movimento, la creatura e nella pagina"
+   }
+  }
+ ],
  "pois": [
   {
    "id": "S01",
@@ -1182,6 +1220,57 @@
    "y": -1.59
   },
   {
+   "id": "S06i",
+   "name": "Hodag Inkwell",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "inkwell",
+   "x": -448,
+   "z": -236,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool under the cedar stump"
+   ],
+   "note": "Sorgente di inchiostro vivo (D-042): polla nera sotto le radici del grande cedro tagliato, 20 m dalla tana. Facoltativa, fuori dal percorso critico; si trova seguendo il filo nero dalla tana",
+   "y": 0.49
+  },
+  {
+   "id": "S08f",
+   "name": "Kappa Inkwell",
+   "zone": "The Ford",
+   "phase": "S",
+   "kind": "inkwell",
+   "x": 46,
+   "z": 304,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black spring in the Slow"
+   ],
+   "note": "Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio",
+   "y": -0.9
+  },
+  {
+   "id": "S10i",
+   "name": "Tarantasio Inkwell",
+   "zone": "The Hollow",
+   "phase": "S",
+   "kind": "inkwell",
+   "x": 40,
+   "z": -40,
+   "r": 12,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool at the lake bottom"
+   ],
+   "note": "Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice",
+   "y": -2.62
+  },
+  {
    "id": "F01",
    "name": "Keep of Wyrmcrest",
    "zone": "Wyrmcrest Crag",
@@ -1262,7 +1351,7 @@
    ],
    "dialogue": [],
    "lore": [],
-   "note": "Il mulino delle brutte copie (capitolo 8)",
+   "note": "Il mulino delle brutte copie (capitolo 7)",
    "y": 5.42
   },
   {
@@ -1325,6 +1414,10 @@
    "lair": [
     -462,
     -218
+   ],
+   "inkwell": [
+    -448,
+    -236
    ],
    "logs": [
     {
@@ -1529,6 +1622,10 @@
    "post": [
     16,
     335
+   ],
+   "inkwell": [
+    46,
+    304
    ]
   },
   "tarantasio": {
@@ -1547,6 +1644,10 @@
     "r_slope": 110,
     "r_shelf": 170
    },
+   "inkwell": [
+    40.0,
+    -40.0
+   ],
    "thin_flats": {
     "x": 110,
     "z": 95,
