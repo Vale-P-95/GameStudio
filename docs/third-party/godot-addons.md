@@ -41,8 +41,8 @@ NPC e la versione di Godot sarà fissata con `/setup-engine`.
 - La regola `examples/` del `.gitignore` esclude `addons/phantom_camera/examples/`:
   sono solo scene di esempio, l'addon funziona senza.
 - La cartella `test/` interna di gdUnit4 è stata rimossa, come nel pacchetto ufficiale.
-- I `.png` e `.ttf` degli addon passano da Git LFS secondo `.gitattributes`
-  (serve `git lfs install` prima del clone).
+- I `.png` e `.ttf` degli addon restano nel normale storico git, non in LFS
+  (eccezione in `.gitattributes`): sono icone e font piccoli.
 
 ## Aggiornare un addon
 
