@@ -99,6 +99,10 @@ Le creature hanno abitudini con un orario: bevono all'alba, cacciano di notte, d
 
 Osservare una creatura senza farsi vedere è il cuore dello studio. Il giocatore si nasconde nelle canne o sottovento, apre il taccuino e guarda: quando la creatura compie un'abitudine scritta nel suo racconto, nel taccuino compare un appunto. Se la creatura lo nota, lo studio si interrompe e la creatura reagisce secondo la sua indole.
 
+**Ecologia osservabile.** Le creature si comportano anche tra loro: un predatore caccia una preda, due creature litigano per il territorio, il kappa evita l'hodag (I-08). Sono solo regole di IA, senza asset nuovi, e ogni comportamento visto può diventare un appunto.
+
+**Lo schizzo.** Dopo qualche secondo di osservazione la pagina disegna da sola uno schizzo della creatura (stato Sighted). Più comportamenti il giocatore ha visto, più lo schizzo è ricco. Non c'è un minigioco di fotografia (I-27).
+
 ## 3. Combattimento action
 
 Il combattimento è action in terza persona, deliberato e leggibile: ogni attacco della creatura ha un segnale chiaro, ogni azione del giocatore ha un impegno. Il ritmo sta a metà tra la caccia pesante e l'action veloce, con colpi che pesano ma senza animazioni lunghissime. Le creature non muoiono mai: si combatte per far cadere la loro *Resolve*, la volontà di opporsi, finché la formula le riporta sulla pagina.
@@ -153,6 +157,8 @@ Ogni arma si compone di tre pezzi più gli innesti. I pezzi si possono smontare 
 | **Grafts** (innesti), da 1 a 3 | Una proprietà ciascuno | Una spina dell'hodag, una scaglia, un dono |
 
 Le proprietà sono sempre fisiche: una spina che fa presa, una scaglia che non si impantana, un manico che galleggia. L'unica magia del mondo è l'inchiostro vivo e gli oggetti non si incantano, perché i racconti creano solo creature.
+
+**Tag dei pezzi.** Ogni pezzo e ogni innesto hanno da 1 a 3 tag fisici (affilato, flessibile, pesante, spinato, impermeabile) e il banco applica regole fisse: affilato più flessibile dà un taglio che segue la curva, pesante più spinato aumenta il danno alla postura (I-05). Le combinazioni nascono dalle regole, non da asset nuovi. Le famiglie restano sei, ognuna con un ritmo suo, perché i pezzi non rendano tutte le armi uguali (I-07).
 
 **Tipi di colpo e corazze.** Taglio, punta e botta si confrontano con tre tipi di pelle (morbida, coriacea, corazzata) con moltiplicatori 0,5 / 1 / 2, come consiglia la skill `rpg`: bastano a far scegliere l'arma giusta per la creatura, e lo studio dice quale serve.
 
@@ -260,6 +266,21 @@ Ogni pagina ha la forma già usata nella sceneggiatura del slice (`design/narrat
 | **Versions** | Varianti vere dello stesso mito | Scelta al momento del Rewrite | Non ne ha. Tarantasio ne ha due: i barcaioli e la nonna di Pim |
 
 Le righe si scoprono come **appunti** nel taccuino. Un appunto è un fatto preciso, con la sua fonte: "Pim's gran: it fears those who drain the marsh". Un appunto visto diventa subito una riga vista; un appunto udito aspetta l'atto II per diventare una margin note.
+
+### Come si scrive una riga: più vie per ogni riga
+
+Ogni riga ha almeno due vie per essere scritta, così il giocatore sceglie il suo stile: chi studia, chi combatte, chi parla (idee I-01, I-34, I-35 di `docs/IDEAS.md`).
+
+| Via | Come funziona | Esempio: hodag |
+| --- | --- | --- |
+| **Osservare** | Guardare la creatura senza farsi vedere mentre compie un'abitudine | Lo si vede evitare chi taglia gli alberi |
+| **Dedurre** | Collegare due appunti del taccuino; il libro conferma se il collegamento è giusto | "Odore nauseante" + "versi nel bosco tagliato" → la riga sull'odore che lo precede |
+| **Combattere** | Rompere una parte, parare un attacco preciso, usare il terreno o l'esca giusta scrive una riga *vista in battaglia* | Rompere le spine del dorso scrive la riga sulle spine |
+| **Ascoltare** | Un racconto della gente o un testo trovato in un luogo | Il cartello della fiera nella taverna |
+
+Le righe dedotte da appunti visti e le righe viste in battaglia valgono come righe viste: si scrivono subito in inchiostro comune. Quelle che nascono da un racconto restano righe udite fino all'atto II. Ogni appunto è un fatto diverso, mai un contatore come "osserva 5 volte" (I-16).
+
+**Conferma a blocchi.** Per le pagine dei Warden il libro conferma i collegamenti solo a blocchi di tre, così non si indovina a tentativi (I-32, adattata). Per le creature minori, che hanno 3-5 righe, la conferma è immediata: un blocco di tre coprirebbe quasi tutta la pagina e renderebbe meno chiaro come si riempie, che è una delle quattro domande del slice.
 
 ### Gli stati di una creatura
 
@@ -511,9 +532,11 @@ Nessuna minimappa, nessun numero di danno di default (attivabili nelle opzioni),
 4. **La pagina del protagonista.** Scheda del personaggio, slot dei Passage, equipaggiamento; quasi bianca fino al capitolo 8.
 5. **La lettura alla sosta.** Schermata del rifugio: leggere le pagine (salvataggio e riposo), cambiare i Passage, annotare, craftare le cose piccole, far passare il tempo fino all'alba o alla notte.
 
+La sosta è breve e sempre uguale: leggere, salvare e cambiare i Passage richiede meno di due minuti, e il rifugio non è mai una base da gestire (I-21).
+
 ### Salvataggio
 
-La lettura alla sosta è il salvataggio principale, come vuole la trama. Per non far perdere progressi, il gioco salva anche in automatico all'uscita e dopo ogni creatura riportata, in uno slot separato. Morire (il protagonista sbiadisce) riporta all'ultimo rifugio letto senza perdere appunti né Passage; la creatura affrontata recupera la sua Resolve.
+La lettura alla sosta è il salvataggio principale, come vuole la trama. Per non far perdere progressi, il gioco salva anche in automatico all'uscita e dopo ogni creatura riportata, in uno slot separato. Se il protagonista sbiadisce, torna all'ultimo rifugio letto senza perdere appunti né Passage. Perdere una caccia non ferma il gioco: la creatura fugge in un'altra parte del suo territorio, recupera metà della Resolve persa, e il taccuino registra una riga su come è andata (I-33).
 
 ### Accessibilità
 
