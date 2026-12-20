@@ -1,0 +1,189 @@
+# CI Godot: test GdUnit4 headless ed export Windows/Linux/Web come artifact.
+# Immagine: barichello/godot-ci (https://github.com/abarichello/godot-ci).
+# Ogni job si salta in modo pulito (successo) finche' mancano i prerequisiti:
+#   - tests:  project.godot, addons/gdUnit4 e la cartella tests/
+#   - export: project.godot ed export_presets.cfg (solo push su main e avvio manuale)
+# Nessun upload su itch.io o Steam. Vedi docs/third-party/dev-tools.md.
+name: Godot CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Deve coincidere con la versione dell'editor usata dal team e con il tag dell'immagine.
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  check:
+    name: Controllo prerequisiti
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      has_project: ${{ steps.check.outputs.has_project }}
+      has_tests: ${{ steps.check.outputs.has_tests }}
+      has_presets: ${{ steps.check.outputs.has_presets }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verifica file
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          has_project=false; has_tests=false; has_presets=false
+          if [ -f project.godot ]; then has_project=true; fi
+          if [ "$has_project" = true ] && [ -f addons/gdUnit4/bin/GdUnitCmdTool.gd ] \
+             && [ -d tests ] && [ -n "$(find tests -type f -name '*.gd' -print -quit)" ]; then
+            has_tests=true
+          fi
+          if [ "$has_project" = true ] && [ -f export_presets.cfg ]; then has_presets=true; fi
+          {
+            echo "has_project=$has_project"
+            echo "has_tests=$has_tests"
+            echo "has_presets=$has_presets"
+          } >> "$GITHUB_OUTPUT"
+          [ "$has_project" = true ] || echo "::notice::project.godot non trovato: test ed export saltati."
+          [ "$has_tests" = true ] || echo "::notice::Test GdUnit4 saltati (servono project.godot, addons/gdUnit4 e file .gd in tests/)."
+          [ "$has_presets" = true ] || echo "::notice::export_presets.cfg non trovato: export saltato."
+
+  tests:
+    name: Test GdUnit4 (headless)
+    needs: check
+    if: needs.check.outputs.has_tests == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Import del progetto
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Su un checkout pulito la cache .godot/ non esiste: senza import i class_name
+          # non sono registrati e i test falliscono con errori di parsing.
+          timeout 300 godot --headless --path . --import 2>&1 | tee import.log
+          if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
+            echo "::error::Errori durante l'import del progetto."
+            exit 1
+          fi
+
+      - name: Esegui GdUnit4
+        shell: bash
+        run: |
+          set -uo pipefail
+          timeout 900 godot --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
+            res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode \
+            2>&1 | tee test.log
+          code=${PIPESTATUS[0]}
+          # GdUnit4: 0 = ok, 100 = test falliti, 101 = ok con warning (es. orfani).
+          case "$code" in
+            0|101) echo "GdUnit4 terminato con codice $code" ;;
+            *) echo "::error::GdUnit4 terminato con codice $code"; exit "$code" ;;
+          esac
+
+      - name: Carica report dei test
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdunit4-reports
+          path: |
+            reports/
+            import.log
+            test.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  export:
+    name: Export ${{ matrix.platform }}
+    needs: check
+    if: >-
+      needs.check.outputs.has_presets == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: barichello/godot-ci:4.7.2
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            preset: Windows Desktop
+            file: game.exe
+          - platform: linux
+            preset: Linux
+            file: game.x86_64
+          - platform: web
+            preset: Web
+            file: index.html
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Verifica preset
+        id: preset
+        shell: bash
+        env:
+          PRESET: ${{ matrix.preset }}
+        run: |
+          if grep -Fq "name=\"$PRESET\"" export_presets.cfg; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Preset \"$PRESET\" assente in export_presets.cfg: export saltato."
+          fi
+
+      - name: Prepara export template
+        if: steps.preset.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # L'immagine installa i template sotto /root, ma in un container di GitHub Actions
+          # HOME e' /github/home: vanno spostati dove Godot li cerca.
+          mkdir -p "$HOME/.local/share/godot/export_templates" "$HOME/.config"
+          if [ "$HOME" != "/root" ]; then
+            mv "/root/.local/share/godot/export_templates/${GODOT_VERSION}.stable" \
+               "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+            if [ -d /root/.config/godot ]; then mv /root/.config/godot "$HOME/.config/godot"; fi
+          fi
+
+      - name: Export
+        if: steps.preset.outputs.present == 'true'
+        shell: bash
+        env:
+          PRESET: ${{ matrix.preset }}
+          OUT: build/${{ matrix.platform }}/${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "$OUT")"
+          timeout 300 godot --headless --path . --import
+          timeout 900 godot --headless --path . --export-release "$PRESET" "$OUT" 2>&1 | tee export.log
+          test -s "$OUT" || { echo "::error::Export non prodotto: $OUT"; exit 1; }
+
+      - name: Carica build
+        if: steps.preset.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.platform }}-${{ github.sha }}
+          path: build/${{ matrix.platform }}/
+          if-no-files-found: error
+          retention-days: 14

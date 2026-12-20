@@ -1,0 +1,12 @@
+godogen
+Copyright 2026 Alex Ermolov
+
+Le cartelle `engine-guide/` e `asset-gen/` sono copiate senza modifiche da
+https://github.com/htdt/godogen (cartella `skills/`), commit
+07eaa1d11e82dc15bfdee1fcda994ec09cb6d965 (21 novembre 2026).
+
+Distribuite con licenza MIT (vedi LICENSE-godogen).
+
+Game engine, framework e servizi citati nelle skill (Godot, Bevy, Babylon.js,
+three.js, OpenAI, xAI, Google Gemini, Tripo, Blender, NVIDIA) sono marchi dei
+rispettivi proprietari.

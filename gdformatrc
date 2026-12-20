@@ -1,0 +1,10 @@
+# Configurazione gdformat (gdtoolkit 4.8.0), generata con `gdformat --dump-default-config`.
+# Esclude addons/ (vendorizzati), .godot/ e builds/. use_spaces: null = indentazione a tab (stile Godot).
+excluded_directories: !!set
+  .git: null
+  .godot: null
+  addons: null
+  builds: null
+line_length: 100
+safety_checks: null
+use_spaces: null

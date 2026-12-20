@@ -1,0 +1,67 @@
+# Lint e controllo formattazione GDScript con gdtoolkit (gdlint + gdformat --check).
+# Controlla solo src/ e tests/ (addons/ e' vendorizzato). Se non ci sono ancora file .gd
+# il job termina con successo. Vedi docs/third-party/dev-tools.md.
+name: GDScript lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gdscript-lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: gdlint + gdformat
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cerca file GDScript
+        id: find
+        shell: bash
+        run: |
+          set -euo pipefail
+          dirs=()
+          for d in src tests; do
+            [ -d "$d" ] && dirs+=("$d")
+          done
+          count=0
+          if [ "${#dirs[@]}" -gt 0 ]; then
+            count=$(find "${dirs[@]}" -type f -name '*.gd' | wc -l)
+          fi
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "dirs=${dirs[*]}" >> "$GITHUB_OUTPUT"
+          if [ "$count" -eq 0 ]; then
+            echo "::notice::Nessun file .gd in src/ o tests/: lint saltato."
+          else
+            echo "Trovati $count file .gd in: ${dirs[*]}"
+          fi
+
+      - name: Setup Python
+        if: steps.find.outputs.count != '0'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements-dev.txt
+
+      - name: Installa gdtoolkit
+        if: steps.find.outputs.count != '0'
+        run: pip install -r tools/requirements-dev.txt
+
+      - name: gdlint
+        if: steps.find.outputs.count != '0'
+        run: gdlint ${{ steps.find.outputs.dirs }}
+
+      - name: gdformat --check
+        if: steps.find.outputs.count != '0'
+        run: gdformat --check --diff ${{ steps.find.outputs.dirs }}
