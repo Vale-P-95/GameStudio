@@ -42,14 +42,21 @@ In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove st
 | Tessel | Archivista, figura grigia | Quelli del filo | Impulsiva, concreta | Viva | Una terra avanti al protagonista |
 | Ostrand, il Correttore | Antagonista umano | Ufficio del Correttore | Cortese, convinto di fare ordine | Vivo | Nelle terre, poi nella capitale |
 | L'Autore | Antagonista finale | Fondatore della Cancelleria | Non può dubitare | Scritto nella prima pagina | Nel Bestiario |
-| La creatura guida | Mentore | Nessuna | Sa e tace | Libera | Da definire con il bestiario |
+| Il Simurgh | Guida. Dona tre piume, una per atto | Nessuna | Saggio, parla per domande | Libero | Sulle alte vette |
+| L'uomo selvatico | Mentore della caccia | Nessuna | Burbero, pratico | Libero | Boschi della terra delle paludi |
+| Maestro Bren | Vecchio archivista, custode dei registri | Vecchi archivisti | Divaga, si scusa | Vivo | L'Archivio |
+| Dama Ilda della Serpe | Signora della terra delle paludi | Signori delle terre | Orgogliosa, diretta | Viva | La rocca sulle paludi |
+| Pim | Figlio di barcaioli, dieci anni | Nessuna | Curioso, senza filtri | Vivo | Villaggio dei barcaioli, poi al seguito |
+| Calla | Copista del Correttore | Ufficio del Correttore | Formale, esitante | Viva | Al seguito del Correttore |
+
+Schede complete: [design/narrative/personaggi.md](../design/narrative/personaggi.md).
 
 ## History / Timeline
 
 | Date/Era | Event | Significance |
 |----------|-------|--------------|
 | Prima della Cancelleria | Ogni terra convive con i suoi Custodi | La gente ha ancora racconti, usanze e divieti legati alle creature |
-| Circa tre secoli fa | Una creatura ostile distrugge il villaggio di uno scrivano, che scopre l'inchiostro vivo | Origine del Bestiario |
+| Circa tre secoli fa | Il nunda svuota la città di uno scrivano, che scopre l'inchiostro vivo e lo chiude nella seconda pagina del libro | Origine del Bestiario |
 | Nei cinquant'anni seguenti | I Compilatori catalogano i Custodi terra per terra. Nasce la Cancelleria | Strade, tombe e archivi in ogni terra; santuari vuoti |
 | Alla fine della conquista | Lo scrivano, ormai vecchio, si scrive nella prima pagina e perde la voce | Si governa "in nome dell'Autore"; la prima pagina è sigillata; il libro ha bisogno della voce di un altro |
 | Da allora | Una voce per generazione legge il libro | Le creature diventano favole |
