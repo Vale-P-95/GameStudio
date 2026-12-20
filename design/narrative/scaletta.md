@@ -7,19 +7,19 @@ Fase 3 del piano di sviluppo: la storia battuta per battuta, in un prologo e tre
 | Cap. | Titolo | Terra | Custode o creatura chiave | Emozione cercata |
 | --- | --- | --- | --- | --- |
 | P | L’ultima notte | L’Archivio | Nessuna: le pagine si svuotano | Smarrimento |
-| 1 | Il primo nome sulla pagina | Le Acquemorte (paludi) | Hodag | Competenza: “so fare questo mestiere” |
-| 2 | Sai di libro | Le Acquemorte | Uomo selvatico, kappa | Curiosità, primo dubbio |
-| 3 | La guardia che non dorme | Le Acquemorte | Kelpie corretto | Disagio |
-| 4 | Il drago del lago | Le Acquemorte | Tarantasio | Trionfo, poi gelo |
-| 5 | Il guardiano dei cedri | Il Bosco dei Cedri (foreste) | Ḫumbaba | Rispetto |
-| 6 | Il ventre della pianura | Le Piane Vuote (pianure e deserti) | Khodumodumo | Paura, poi amarezza |
-| 7 | Otto porte, otto tini | Le Otto Valli (montagne e cieli) | Yamata no Orochi | Astuzia, meraviglia |
-| 8 | La brutta copia | La Cartiera, nelle Acquemorte | Simurgh | Vertigine, lutto |
-| 9 | Le prime righe | Le Acquemorte | Tarantasio, di nuovo | Riparazione |
-| 10 | La luna inghiottita | Lo Stretto (mari e coste) | Bakunawa | Comunità, gioia |
-| 11 | Tracce sul ghiaccio (facoltativo) | La Banchisa (terre gelate) | Akhlut | Solitudine |
-| 12 | Alle porte di Calamo | Calamo, la capitale | Lamassu, nue | Tensione |
-| 13 | La prima pagina e l’ultima riga | Calamo | L’Autore, il nunda | Catarsi, quiete |
+| 1 | Il primo nome sulla pagina | Stillmere (paludi) | Hodag | Competenza: “so fare questo mestiere” |
+| 2 | Sai di libro | Stillmere | Uomo selvatico, kappa | Curiosità, primo dubbio |
+| 3 | La guardia che non dorme | Stillmere | Kelpie corretto | Disagio |
+| 4 | Il drago del lago | Stillmere | Tarantasio | Trionfo, poi gelo |
+| 5 | Il guardiano dei cedri | Cedar Deep (foreste) | Ḫumbaba | Rispetto |
+| 6 | Il ventre della pianura | Le Hollow Plains (pianure e deserti) | Khodumodumo | Paura, poi amarezza |
+| 7 | Otto porte, otto tini | Le Eight Vales (montagne e cieli) | Yamata no Orochi | Astuzia, meraviglia |
+| 8 | La brutta copia | Pulpwater Mill, a Stillmere | Simurgh | Vertigine, lutto |
+| 9 | Le prime righe | Stillmere | Tarantasio, di nuovo | Riparazione |
+| 10 | La luna inghiottita | I Narrows (mari e coste) | Bakunawa | Comunità, gioia |
+| 11 | Tracce sul ghiaccio (facoltativo) | Il Floe (terre gelate) | Akhlut | Solitudine |
+| 12 | Alle porte di Scrivenhold | Scrivenhold, la capitale | Lamassu, nue | Tensione |
+| 13 | La prima pagina e l’ultima riga | Scrivenhold | L’Autore, il nunda | Catarsi, quiete |
 
 I capitoli 5, 6 e 7 si giocano in qualunque ordine, e ne bastano due per aprire il capitolo 8. I capitoli 10 e 11 si giocano in qualunque ordine dopo il 9.
 
@@ -45,7 +45,7 @@ In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Corretto
 
 1. Il protagonista si sveglia nell’Archivio. Una didascalia gli dà il suo unico ricordo d’infanzia (indizio 2).
 2. Trova la Compilatrice morta alla scrivania, davanti a una pagina bianca (indizio 1).
-3. Corre da Maestro Bren. Mentre parlano, il Bestiario comincia a perdere inchiostro.
+3. Corre da Master Bren. Mentre parlano, il Bestiario comincia a perdere inchiostro.
 4. La rilegatura cede. Le pagine si svuotano una dopo l’altra e le creature fuggono dalle finestre. Tessel scappa con un filo rosso in mano.
 5. All’alba i messi della Cancelleria gli consegnano il libro vuoto e un ordine: riportarle tutte.
 
@@ -55,7 +55,7 @@ In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Corretto
 
 **Obiettivo:** la prima caccia completa. **Rivelazione:** riportare una creatura nel libro lascia un Passo.
 
-1. Arrivo alle Acquemorte. Il villaggio dei barcaioli è terrorizzato da versi nelle paludi. Incontro con Pim.
+1. Arrivo a Stillmere. Il villaggio dei barcaioli è terrorizzato da versi nelle paludi. Incontro con Pim.
 2. Tracce, osservazione, scontro con l’hodag. Al primo colpo subito il protagonista sanguina nero (indizio 3).
 3. Pronuncia la formula: l’hodag torna sulla pagina. Primo Passo.
 4. Prima lettura alla sosta: legge la pagina ad alta voce per tenerla legata. Pim ascolta.
@@ -73,7 +73,7 @@ In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Corretto
 
 **Obiettivo:** scoprire cosa sorveglia le paludi di notte. **Rivelazione:** esistono creature che obbediscono a qualcuno.
 
-1. Dama Ilda lo riceve alla rocca e gli chiede il drago. Ammette di avere “una guardia”.
+1. Lady Ilda lo riceve alla rocca e gli chiede il drago. Ammette di avere “una guardia”.
 2. Di notte, tra le canne, un kelpie attira i passanti: ha righe nere sul corpo come cancellature e non si comporta come dice il racconto.
 3. Pim racconta della sorella sparita nell’acqua ferma.
 4. Scontro con il kelpie corretto. Sciolta la correzione, resta inchiostro vivo: la prima scorta.
@@ -92,7 +92,7 @@ In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Corretto
 
 ## Atto II. Leggere
 
-In ogni terra il giocatore trova un rifugio di quelli del filo, la gente che ricorda il racconto, le creature corrette concesse al signore locale e il Custode. Qui impara a prendere appunti sulle pagine.
+In ogni terra il giocatore trova un rifugio degli Unbound, la gente che ricorda il racconto, le creature corrette concesse al signore locale e il Custode. Qui impara a prendere appunti sulle pagine.
 
 ### Capitolo 5. Il guardiano dei cedri
 
@@ -130,8 +130,8 @@ Nel primo di questi tre capitoli che il giocatore affronta, un temporale lo inde
 **Obiettivo:** scoprire cosa la Compilatrice teneva nascosto. **Rivelazione:** il protagonista è una pagina, e lei è morta scrivendola.
 
 1. Alla sosta il solito ricordo torna con le stesse identiche parole (indizio 9).
-2. Brucia la prima piuma. Il Simurgh lo porta da Maestro Bren, che consegna le chiavi della Cartiera, il vecchio mulino dove lei faceva la sua carta.
-3. Nella Cartiera: le brutte copie in inchiostro comune. Pagine più lunghe di quelle del libro.
+2. Brucia la prima piuma. Il Simurgh lo porta da Master Bren, che consegna le chiavi di Pulpwater Mill, il vecchio mulino dove lei faceva la sua carta.
+3. A Pulpwater Mill: le brutte copie in inchiostro comune. Pagine più lunghe di quelle del libro.
 4. Trova la brutta copia della propria pagina. Riconosce il ricordo parola per parola. Legge la frase cancellata e l’ultima riga vuota.
 5. Nel menu, la scheda del personaggio si scrive per intero.
 6. Il Simurgh parla chiaro per la prima volta. Il protagonista impara a riscrivere.
@@ -142,18 +142,18 @@ Nel primo di questi tre capitoli che il giocatore affronta, un temporale lo inde
 
 **Obiettivo:** riscrivere la prima pagina intera. **Rivelazione:** una terra che ritrova il suo Custode cambia.
 
-1. Ritorno alle Acquemorte. Le pagine dell’atto I appaiono ora per quello che sono: tagliate.
+1. Ritorno a Stillmere. Le pagine dell’atto I appaiono ora per quello che sono: tagliate.
 2. Due versioni del racconto di Tarantasio: quella dei barcaioli e quella della nonna di Pim. Il giocatore sceglie quale scrivere.
 3. Tarantasio esce intero, con tutti i suoi colori. Resta pericoloso, ma ora ha un posto: il lago.
-4. Dama Ilda decide: lo stemma di famiglia nasce da un’uccisione. Restituisce la creatura corretta oppure se la tiene.
+4. Lady Ilda decide: lo stemma di famiglia nasce da un’uccisione. Restituisce la creatura corretta oppure se la tiene.
 5. Conseguenza del capitolo 4: l’uomo selvatico accoglie il protagonista, oppure va liberato da una pagina che dice solo “selvatico”.
 
 ### Capitolo 10. La luna inghiottita
 
 **Obiettivo:** fermare le eclissi sulla costa. **Rivelazione:** certe creature si vincono solo tutti insieme.
 
-1. Allo Stretto la luna sparisce una notte sì e una no. Le maree impazziscono.
-2. Quelli del filo sono divisi: alcuni vogliono usare il Bakunawa contro la Cancelleria. Tessel deve scegliere, e il giocatore pesa.
+1. Ai Narrows la luna sparisce una notte sì e una no. Le maree impazziscono.
+2. Gli Unbound sono divisi: alcuni vogliono usare il Bakunawa contro la Cancelleria. Tessel deve scegliere, e il giocatore pesa.
 3. Passaggio tra Scilla e il gorgo: nessuna arma la ferisce, si può solo scegliere cosa perdere.
 4. Il racconto dice che il Bakunawa teme il frastuono. Il giocatore convince i villaggi della costa a battere pentole e tamburi durante l’eclissi.
 5. Il serpente sputa la luna. Nessuno scontro: una festa.
@@ -162,11 +162,11 @@ Nel primo di questi tre capitoli che il giocatore affronta, un temporale lo inde
 
 **Obiettivo:** seguire impronte di lupo che finiscono nell’acqua. **Rivelazione:** le righe tagliate esistono ancora.
 
-1. Sulla Banchisa, tracce che entrano in mare ed escono come orme d’orca: l’akhlut.
+1. Sul Floe, tracce che entrano in mare ed escono come orme d’orca: l’akhlut.
 2. Calla, mandata a sorvegliarlo, resta bloccata con lui dalla tempesta.
 3. Se il giocatore le ha dato motivo di fidarsi, Calla consegna le righe che il Correttore ha fatto tagliare.
 
-### Capitolo 12. Alle porte di Calamo
+### Capitolo 12. Alle porte di Scrivenhold
 
 **Obiettivo:** entrare nella capitale. **Rivelazione:** il Correttore sa tutto dall’inizio.
 

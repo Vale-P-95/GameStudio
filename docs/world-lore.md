@@ -4,7 +4,7 @@ Canone **provvisorio**, distillato da [design/narrative/trama.md](../design/narr
 
 ## World Overview
 
-- **Mondo:** le Terre Rilegate, un medioevo interamente inventato. La Terra, i suoi popoli e le sue culture non esistono e non vengono mai nominati.
+- **Mondo:** le Bound Lands, un medioevo interamente inventato. La Terra, i suoi popoli e le sue culture non esistono e non vengono mai nominati.
 - **L'unica cosa strana:** un racconto ripetuto a lungo prende corpo. Le creature nascono dalla terra e dalle storie che la gente si tramanda. Un racconto scritto con l'inchiostro vivo resta fermo e si può chiudere in un libro: il Bestiario.
 - **Creature:** ispirate ai miti reali e fedeli in aspetto, comportamento, ambiente e storia. Nel gioco appartengono solo ai luoghi in cui vivono.
 - **Temi:** chi ha il diritto di scrivere la storia di un altro; conoscere prima di cacciare; essere scritti e scegliere lo stesso.
@@ -14,9 +14,9 @@ Canone **provvisorio**, distillato da [design/narrative/trama.md](../design/narr
 
 | Fazione | Scopo dichiarato | Scopo nascosto | Alleati | Nemici | Stato attuale |
 |---|---|---|---|---|---|
-| Ufficio del Correttore (Cancelleria) | Riportare ordine e sicurezza | Dare al libro una nuova voce e risvegliare la prima pagina | Signori delle terre che ricevono creature corrette | Quelli del filo | In ascesa |
+| Ufficio del Correttore (Cancelleria) | Riportare ordine e sicurezza | Dare al libro una nuova voce e risvegliare la prima pagina | Signori delle terre che ricevono creature corrette | Gli Unbound | In ascesa |
 | Vecchi archivisti (Cancelleria) | Custodire il libro così com'è | Che nessuno scopra cosa è stato tagliato | Nessuno dichiarato; alcuni aiutavano la Compilatrice | Nessuno dichiarato | In declino |
-| Quelli del filo | Restituire i Custodi alle loro terre | Alcuni vogliono usarli contro la Cancelleria | La gente delle terre che ricorda i racconti | Ufficio del Correttore | Clandestini, sparsi |
+| Gli Unbound | Restituire i Custodi alle loro terre | Alcuni vogliono usarli contro la Cancelleria | La gente delle terre che ricorda i racconti | Ufficio del Correttore | Clandestini, sparsi |
 | Signori delle terre | Proteggere la propria gente | Tenersi le creature corrette come potere personale | Varia per terra | Varia per terra | Varia per terra |
 
 Le creature non sono una fazione, salvo quelle corrette, che obbediscono al Correttore.
@@ -28,16 +28,16 @@ Nomi segnaposto. Ogni terra corrisponde a un ambiente del bestiario (`design/bes
 | Luogo | Ambiente | Cosa è | Custode o creatura chiave | Capitoli |
 |---|---|---|---|---|
 | L'Archivio | Edificio | Dove è custodito il Bestiario e dove viveva la Compilatrice | Nessuna | Prologo |
-| Le Acquemorte | Acque dolci e paludi | Regione iniziale: lago paludoso, canneti, nebbia, villaggio dei barcaioli, rocca di Dama Ilda, boschi dell'uomo selvatico | Tarantasio | 1-4, 9 |
-| La Cartiera | Edificio, nelle Acquemorte | Vecchio mulino dove la Compilatrice faceva la sua carta. Contiene le brutte copie | Nessuna | 8 |
-| Il Bosco dei Cedri | Foreste e giungle | Foresta fitta di grandi cedri | Ḫumbaba | 5 |
-| Le Piane Vuote | Pianure, deserti e steppe | Altipiani erbosi con villaggi svuotati | Khodumodumo | 6 |
-| Le Otto Valli | Montagne e cieli | Valli fluviali sotto alte vette; in cima il nido del Simurgh | Yamata no Orochi | 7 |
-| Lo Stretto | Mari e coste | Costa di villaggi di pescatori e uno stretto pericoloso | Bakunawa | 10 |
-| La Banchisa | Terre gelate | Costa ghiacciata del nord. Facoltativa | Akhlut | 11 |
-| Calamo | Città e notte | Capitale della Cancelleria. Due lamassu alle porte | L'Autore, il nunda | 12-13 |
+| Stillmere | Acque dolci e paludi | Regione iniziale: lago paludoso, canneti, nebbia, villaggio dei barcaioli, rocca di Lady Ilda, boschi dell'uomo selvatico | Tarantasio | 1-4, 9 |
+| Pulpwater Mill | Edificio, a Stillmere | Vecchio mulino dove la Compilatrice faceva la sua carta. Contiene le brutte copie | Nessuna | 8 |
+| Cedar Deep | Foreste e giungle | Foresta fitta di grandi cedri | Ḫumbaba | 5 |
+| Le Hollow Plains | Pianure, deserti e steppe | Altipiani erbosi con villaggi svuotati | Khodumodumo | 6 |
+| Le Eight Vales | Montagne e cieli | Valli fluviali sotto alte vette; in cima il nido del Simurgh | Yamata no Orochi | 7 |
+| I Narrows | Mari e coste | Costa di villaggi di pescatori e uno stretto pericoloso | Bakunawa | 10 |
+| Il Floe | Terre gelate | Costa ghiacciata del nord. Facoltativa | Akhlut | 11 |
+| Scrivenhold | Città e notte | Capitale della Cancelleria. Due lamassu alle porte | L'Autore, il nunda | 12-13 |
 
-In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio di quelli del filo. Le creature della notte compaiono nei villaggi di tutte le terre.
+In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio degli Unbound. Le creature della notte compaiono nei villaggi di tutte le terre.
 
 Scaletta completa: [design/narrative/scaletta.md](../design/narrative/scaletta.md). Tema, conflitto locale, signore e racconto intero di ogni terra: [design/narrative/regioni-e-creature.md](../design/narrative/regioni-e-creature.md).
 
@@ -45,15 +45,15 @@ Scaletta completa: [design/narrative/scaletta.md](../design/narrative/scaletta.m
 
 | Personaggio | Ruolo | Fazione | Carattere | Stato | Dove |
 |---|---|---|---|---|---|
-| Il Rilegatore (nome da decidere) | Protagonista. Ultima voce del Bestiario | Nessuna | Preciso, sa solo ciò che è scritto | Vivo | In viaggio |
+| Wren, sulla sua pagina "the Binder" (nome provvisorio) | Protagonista. Ultima voce del Bestiario | Nessuna | Preciso, sa solo ciò che è scritto | Vivo | In viaggio |
 | Neride Auvenn, la Compilatrice | Maestra del protagonista | Cancelleria, in segreto contro | Rigorosa, pentita | Morta nel prologo | Presente nelle pagine e nelle minute |
-| Tessel | Archivista, figura grigia | Quelli del filo | Impulsiva, concreta | Viva | Una terra avanti al protagonista |
+| Tessel | Archivista, figura grigia | Gli Unbound | Impulsiva, concreta | Viva | Una terra avanti al protagonista |
 | Ostrand, il Correttore | Antagonista umano | Ufficio del Correttore | Cortese, convinto di fare ordine | Vivo | Nelle terre, poi nella capitale |
 | L'Autore | Antagonista finale | Fondatore della Cancelleria | Non può dubitare | Scritto nella prima pagina | Nel Bestiario |
 | Il Simurgh | Guida. Dona tre piume, una per atto | Nessuna | Saggio, parla per domande | Libero | Sulle alte vette |
 | L'uomo selvatico | Mentore della caccia | Nessuna | Burbero, pratico | Libero | Boschi della terra delle paludi |
-| Maestro Bren | Vecchio archivista, custode dei registri | Vecchi archivisti | Divaga, si scusa | Vivo | L'Archivio |
-| Dama Ilda della Serpe | Signora della terra delle paludi | Signori delle terre | Orgogliosa, diretta | Viva | La rocca sulle paludi |
+| Master Bren | Vecchio archivista, custode dei registri | Vecchi archivisti | Divaga, si scusa | Vivo | L'Archivio |
+| Lady Ilda of Wyrmcrest | Signora della terra delle paludi | Signori delle terre | Orgogliosa, diretta | Viva | La rocca sulle paludi |
 | Pim | Figlio di barcaioli, dieci anni | Nessuna | Curioso, senza filtri | Vivo | Villaggio dei barcaioli, poi al seguito |
 | Calla | Copista del Correttore | Ufficio del Correttore | Formale, esitante | Viva | Al seguito del Correttore |
 
@@ -75,18 +75,18 @@ Schede complete: [design/narrative/personaggi.md](../design/narrative/personaggi
 ## Active Conflicts
 
 - **Creature nel mondo.** Uscite dal libro con pagine mutilate, sono confuse e pericolose.
-- **Correttore contro quelli del filo.** Ricatturare e correggere, oppure restituire alle terre.
+- **Correttore contro gli Unbound.** Ricatturare e correggere, oppure restituire alle terre.
 - **Terre contro Cancelleria.** Una terra che ritrova il suo Custode torna difficile da governare.
 
 Conflitti locali, uno per terra:
 
-- *Acquemorte:* la casata della Serpe fonda il suo diritto sull'uccisione del drago del lago.
-- *Bosco dei Cedri:* il signore vuole il legno dei grandi cedri e dà la colpa dei morti al guardiano.
-- *Piane Vuote:* i rimasti si contendono le terre dei villaggi svuotati.
-- *Otto Valli:* ogni anno una valle consegna una giovane per salvare le altre.
-- *Stretto:* le due rive non si parlano, e quelli del filo sono divisi sull'uso del serpente.
-- *Banchisa:* i cacciatori non escono più sul ghiaccio.
-- *Calamo:* i quartieri alti si ammalano per una creatura corretta sfuggita di mano.
+- *Stillmere:* la casata di Wyrmcrest fonda il suo diritto sull'uccisione del drago del lago.
+- *Cedar Deep:* il signore vuole il legno dei grandi cedri e dà la colpa dei morti al guardiano.
+- *Hollow Plains:* i rimasti si contendono le terre dei villaggi svuotati.
+- *Eight Vales:* ogni anno una valle consegna una giovane per salvare le altre.
+- *Narrows:* le due rive non si parlano, e gli Unbound sono divisi sull'uso del serpente.
+- *Floe:* i cacciatori non escono più sul ghiaccio.
+- *Scrivenhold:* i quartieri alti si ammalano per una creatura corretta sfuggita di mano.
 
 Misteri aperti e loro risposta vera (il giocatore le scopre tardi o in parte):
 
@@ -123,7 +123,7 @@ Limiti dell'inchiostro vivo (dettaglio in [design/narrative/bibbia-narrativa.md]
 - Annotare e riscrivere costano inchiostro vivo, che si recupera solo sciogliendo le correzioni del Correttore.
 - I racconti creano solo creature, mai persone, oggetti o luoghi.
 
-Glossario essenziale (nove termini): Bestiario, pagina, inchiostro vivo, Compilatrice, Cancelleria, Passo, Correttore, Custode, Voce. "Voce" indica solo chi legge il libro. Il gruppo di Tessel si chiama "quelli del filo".
+Glossario essenziale (nove termini): Bestiario, pagina, inchiostro vivo, Compilatrice, Cancelleria, Passo, Correttore, Custode, Voce. "Voce" indica solo chi legge il libro. Il gruppo di Tessel si chiama "gli Unbound".
 
 Cosa non può esistere e cosa rompe il tono:
 
@@ -141,3 +141,16 @@ Decisioni di Valerio del 20 dicembre 2026:
 - Il gioco sarà in inglese: i nomi di personaggi, luoghi e termini saranno in inglese o inventati. Le proposte sono in `design/narrative/nomi.md` e aspettano la sua scelta; fino ad allora valgono i nomi provvisori in italiano.
 - Creature della prima versione giocabile: hodag, kappa, Tarantasio.
 - Racconto del Tarantasio: due versioni discordanti su chi ferma il drago (un cavaliere che cerca gloria e uno stemma, oppure un sant'uomo che aiuta i barcaioli). In entrambe il lago si ritira dopo. La variante "il drago muore quando il lago viene prosciugato" è stata tolta perché le fonti non la riportano.
+
+Aggiornamento del 20 dicembre 2026, nomi e testi in inglese:
+
+- Valerio ha approvato i nomi in inglese (possono cambiare): elenco completo in `design/narrative/nomi.md`. Il protagonista si chiama Wren; sulla sua pagina è "the Binder". Nei documenti in italiano i nomi di persone e luoghi sono già quelli nuovi; i termini comuni (pagina, inchiostro vivo, Custode, Passo) restano in italiano e valgono in inglese nei testi di gioco: Page, Living ink, Warden, Passage, the Chancery, the Chronicler, the Redactor, the Author, the Unbound.
+- Testi di gioco in inglese: `design/narrative/vertical-slice-script.md` (prologo e atto I, con le pagine del Bestiario), `design/narrative/dialogue/vertical_slice.dialogue` (gli stessi dialoghi in formato Dialogue Manager, generati dallo script), `design/narrative/lore-stillmere.md`, `design/narrative/story-bible.md`.
+- Canone aggiunto dalla sceneggiatura:
+  - Formula del catalogare, detta dal protagonista: "What is told takes shape. What is written stays. [Name]. Stay."
+  - Pagine tagliate all'inizio: hodag "Savage."; kappa "Drowns."; Tarantasio "Devours. Fouls the air. Kill."; uomo selvatico "Wild."
+  - Dopo la correzione di Ostrand l'hodag ha quattro righe nere sulla pagina e sorveglia ciò che gli si ordina.
+  - A Stillmere: al guado c'è un palo con scritto "BOW FIRST"; il motto di Wyrmcrest è "Once is proof"; la Cancelleria ha affisso l'ordine di raccontare le bestie "as written".
+  - Comparse senza nome: un barcaiolo, un mandriano al guado, un messo e uno scrivano della Cancelleria. La nonna di Pim (Gran) è citata e non compare.
+  - Nomi dei Passi (Bellow, River grip, Marsh breath): proposte narrative, da confermare con il progetto delle meccaniche.
+- Nella prima versione giocabile Lady Ilda compare solo con una lettera; Master Bren, Calla, il kelpie corretto (M-03) e le piume del Simurgh sono rimandati al gioco completo.

@@ -80,10 +80,10 @@ Termini tagliati o sostituiti:
 | Prima | Ora | Perché |
 | --- | --- | --- |
 | “Voce” nel senso di pagina | Pagina | Il doppio senso resta solo nel titolo. Nel gioco “Voce” è chi legge |
-| Rilegatore | Compare solo scritto, sulla pagina del protagonista | Non serve come titolo: la gente lo chiama per nome o “l’apprendista” |
-| Scucitori | “Quelli del filo” | Un soprannome che la gente capisce da solo |
+| Binder | Compare solo scritto, sulla pagina del protagonista | Non serve come titolo: la gente lo chiama per nome o “l’apprendista” |
+| Scucitori | “Gli Unbound” | Un soprannome che la gente capisce da solo |
 | Minute | Brutte copie | Parola comune |
 | Note a margine | Appunti | Parola comune |
 | Creature corrette | Resta descrittivo, senza maiuscola | Non è un nome proprio |
-| Terre Rilegate | Resta come nome del mondo, usato di rado | Nel parlato si dice “le terre” |
+| Bound Lands | Resta come nome del mondo, usato di rado | Nel parlato si dice “le terre” |
 | Custode maggiore | “Il Custode” della terra | Ogni terra ne ha uno che conta per la storia |
