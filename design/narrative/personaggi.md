@@ -1,0 +1,222 @@
+# Personaggi
+
+Fase 2 del piano di sviluppo: cinque personaggi principali, sei comprimari e le relazioni tra loro. I nomi sono segnaposto. Le battute d’esempio fissano la voce di ciascuno e stanno sotto i 120 caratteri.
+
+## Personaggi principali
+
+### Il protagonista
+
+Apprendista della Compilatrice. Nome da decidere, aspetto scelto dal giocatore, storia fissa.
+
+|  |  |
+| --- | --- |
+| Desiderio | Finire il lavoro della maestra e rimettere ogni cosa al suo posto |
+| Paura | Non avere un posto suo. Che i suoi ricordi siano troppo pochi |
+| Segreto | Non lo conosce: è una pagina del Bestiario, scritta l’ultima notte |
+| Difetto | Crede solo a ciò che è scritto |
+| Arco | Da copista che cataloga a narratore che ascolta. Smette di chiedere “cosa dice la pagina” e chiede “cosa manca” |
+| Funzione in gioco | Personaggio giocante |
+| Voce | Frasi precise e complete, da manuale. Cita le pagine. Nell’atto III prende in prestito i modi di dire della gente |
+
+- “La pagina dice che teme il fuoco. Non dice perché.”
+- “Ho un solo ricordo di quando ero piccolo. Lo conosco a memoria.”
+- “Non so cosa sono. So cosa posso ancora scrivere.”
+
+### La Compilatrice, Neride Auvenn
+
+Maestra del protagonista. Muore nel prologo e resta presente nelle pagine, negli appunti e nelle brutte copie.
+
+|  |  |
+| --- | --- |
+| Desiderio | Rimediare a ciò che ha tagliato da giovane, prima di morire |
+| Paura | Che dopo di lei il libro finisca in mano al Correttore |
+| Segreto | Ha catalogato le ultime creature libere. Ha scritto il protagonista sapendo di morire |
+| Difetto | Rimedia in silenzio. Non ha mai detto la verità a nessuno |
+| Arco | Rovesciato: il giocatore la conosce a ritroso. Prima la maestra severa, poi la giovane che ha fatto il danno, infine la vecchia che ha provato a ripararlo |
+| Funzione in gioco | Voce delle pagine. I suoi appunti guidano e insegnano |
+| Voce | Asciutta e impersonale nelle pagine vecchie. Calda, incerta e piena di domande negli appunti recenti |
+
+- “Morde. Avvelena. Abbattere a vista.” (una pagina di quarant’anni fa)
+- “Ho scritto ‘feroce’. Avrei dovuto scrivere ‘affamata’. Non è la stessa cosa.”
+- “A chi leggerà dopo di me: non fidarti delle mie pagine brevi.”
+
+### L’Autore
+
+Fondatore della Cancelleria, scritto nella prima pagina del Bestiario. Antagonista finale.
+
+|  |  |
+| --- | --- |
+| Desiderio | Che niente cambi più |
+| Paura | La creatura che svuotò la sua città. Non può più sentirla: si è scritto “senza paura” |
+| Segreto | Il suo nome e la sua storia, che ha tolto dalla propria pagina. Era uno scrivano, non un re |
+| Difetto | Non può dubitare. La sua pagina non lo prevede |
+| Arco | Non cambia da solo. Ogni riga che il protagonista gli riscrive gli restituisce un pezzo: il dubbio, la paura, il nome |
+| Funzione in gioco | Scontro finale in più fasi, una per riga della sua pagina |
+| Voce | Parla solo con le frasi della propria pagina, ripetute. Quando una riga cade, per la prima volta dice una frase sua |
+
+- “Giusto. Eterno. Senza errore.”
+- “Ciò che è scritto resta. Ciò che resta è giusto.”
+- “Era un gatto. Era piccolo. Lo tenevo in braccio.” (dopo l’ultima riga)
+
+### Tessel
+
+Archivista della Cancelleria, guida di “quelli del filo”. Figura grigia.
+
+|  |  |
+| --- | --- |
+| Desiderio | Riportare a casa il Custode della sua terra |
+| Paura | Aver fatto più danni di quelli che voleva riparare |
+| Segreto | Ha tagliato lei il filo della rilegatura. Nell’atto II scopre cosa è il protagonista |
+| Difetto | Agisce prima di capire |
+| Arco | Da sabotatrice a lettrice. Se il giocatore la aiuta impara a leggere una pagina prima di liberarla. Se la ostacola resta sola e sempre più dura |
+| Funzione in gioco | Rivale e possibile alleata. Dà le missioni di quelli del filo. Può essere chi legge la pagina nel finale |
+| Voce | Veloce, concreta, frasi corte. Usa i detti della sua terra, e li spiega se servono |
+
+- “Tu li rimetti in gabbia. Io apro le gabbie. Uno dei due sbaglia.”
+- “Da noi si dice: il fiume ricorda la strada. Vuol dire che torna sempre.”
+- “C’è una pagina che non riesci a leggere. Chiediti perché.”
+
+### Il Correttore, Ostrand
+
+Alto funzionario della Cancelleria. Antagonista umano.
+
+|  |  |
+| --- | --- |
+| Desiderio | Un mondo in cui nessuno debba più avere paura di una creatura |
+| Paura | Il disordine. Una pagina che cambia da sola |
+| Segreto | Sa dall’atto I che il protagonista è una pagina. Vuole essere lui la nuova Voce |
+| Difetto | Scambia l’ordine per il bene |
+| Arco | Sale fino a tagliare la cucitura della prima pagina, lo stesso gesto di Tessel. Dubita solo se il giocatore gli ha mostrato una pagina intera |
+| Funzione in gioco | Committente nell’atto I, avversario poi. Le sue creature corrette sono i nemici di fazione |
+| Voce | Cortese, formule d’ufficio, mai una parola in più. Non alza mai la voce |
+
+- “Ottimo lavoro. Permetta una piccola correzione.”
+- “Non la odio, la creatura. La semplifico.”
+- “Lei è uno strumento ben fatto. La sua maestra aveva una bella mano.”
+
+## Comprimari
+
+### Il Simurgh, la guida
+
+Grande uccello sacro, saggio e guaritore. Fedele al suo mito: alleva chi è stato abbandonato e dona tre piume, e chi ne brucia una lo chiama.
+
+|  |  |
+| --- | --- |
+| Desiderio | Che qualcuno ricordi le storie intere |
+| Paura | Che l’ultimo che sa leggere scelga di chiudere il libro |
+| Segreto | Riconosce il protagonista dal primo incontro. La Compilatrice gli aveva chiesto di vegliare su di lui |
+| Arco | Da guida che parla per enigmi a testimone che parla chiaro |
+| Funzione in gioco | Tre piume, tre aiuti in tutta la storia: una per atto. La terza si brucia davanti all’Autore |
+| Voce | Solo domande, lente. Dopo la rivelazione, frasi piane |
+
+- “Trenta uccelli mi cercarono a lungo. Sai chi trovarono?”
+- “Chi ti ha insegnato a leggere? E chi ha letto te?”
+- “Ora posso dirtelo senza domande: lei ti voleva libero.”
+
+### L’uomo selvatico
+
+L’homo salvadego del bestiario: vive solo nei boschi, conosce piante, animali e tempo, e spaventa a morte chi lo offende. Mentore della caccia nella prima terra.
+
+|  |  |
+| --- | --- |
+| Desiderio | Essere lasciato in pace nel suo bosco |
+| Paura | Tornare dentro una pagina che di lui dice solo “selvatico” |
+| Segreto | Sente l’odore d’inchiostro sul protagonista dal primo giorno |
+| Arco | Da diffidente a primo alleato. È la prima creatura benevola che il giocatore deve decidere se catalogare |
+| Funzione in gioco | Insegna a seguire le tracce, a osservare, a non offendere una creatura |
+| Voce | Burbero, poche parole, tutte pratiche |
+
+- “Sono selvatico per natura. Chi mi offende, lo spavento.”
+- “Sai di libro. Non è un insulto. È un odore.”
+- “Prima guarda dove beve. Poi decidi se è cattiva.”
+
+### Maestro Bren, il vecchio archivista
+
+Custode dei registri dell’Archivio. Ha lavorato quarant’anni accanto alla Compilatrice.
+
+|  |  |
+| --- | --- |
+| Desiderio | Che l’Archivio resti com’è fino alla sua morte |
+| Paura | Che si scopra che sapeva dei tagli e ha taciuto |
+| Segreto | Copiava per lei le brutte copie. Crede che il protagonista sia suo figlio |
+| Arco | Da custode che tace a testimone che consegna le chiavi dello studio segreto |
+| Funzione in gioco | Fonte di informazioni all’Archivio. Falsa pista sul “figlio” |
+| Voce | Divaga, si corregge, si scusa spesso |
+
+- “Non c’è nei registri, lei. Ma i registri, sa, li tengo io. Male.”
+- “Ha gli occhi di Neride. No. Mi scusi. Ha il suo modo di guardare.”
+- “Certe pagine erano più lunghe, una volta. Io me le ricordo lunghe.”
+
+### Dama Ilda della Serpe
+
+Signora della terra delle paludi. La sua famiglia porta un serpente sullo stemma e discende, si dice, da chi uccise il drago del lago.
+
+|  |  |
+| --- | --- |
+| Desiderio | Tenere al sicuro la sua gente, e il nome della famiglia |
+| Paura | Che il drago torni, e che la leggenda di famiglia sia falsa |
+| Segreto | Ha accettato dal Correttore una creatura corretta per sorvegliare le paludi |
+| Arco | Da signora che compra sicurezza a signora che sceglie: restituire la creatura o tenersela |
+| Funzione in gioco | Dà le prime missioni. Primo esempio di signore delle terre |
+| Voce | Diretta, orgogliosa, parla sempre a nome della casata |
+
+- “La mia casa ha ucciso quel drago una volta. Lo farà due.”
+- “Il Correttore mi ha offerto una guardia che non dorme. Ho detto sì.”
+- “Se lo stemma mente, lo voglio sapere da te. Non dalla piazza.”
+
+### Pim
+
+Figlio di barcaioli della prima terra, dieci anni circa. Non sa leggere.
+
+|  |  |
+| --- | --- |
+| Desiderio | Vedere un drago vero. Poi: imparare a leggere |
+| Paura | L’acqua ferma tra le canne, dove è sparita sua sorella |
+| Segreto | Conosce a memoria il racconto intero del drago del lago, nella versione di sua nonna |
+| Arco | Da curioso che segue il protagonista a prima persona a cui lui insegna l’inchiostro vivo |
+| Funzione in gioco | Porta i racconti della gente. Nel finale può essere chi legge la pagina |
+| Voce | Domande a raffica, nessun filtro |
+
+- “Perché il tuo sangue è nero? Il mio è rosso. Guarda.”
+- “La nonna la racconta diversa. Nella sua il drago aveva freddo.”
+- “Leggimela ancora. Stavolta la leggo io con te.”
+
+### Calla, la copista
+
+Giovane copista nell’ufficio del Correttore. Segue il protagonista per conto di Ostrand.
+
+|  |  |
+| --- | --- |
+| Desiderio | Fare carriera con un lavoro pulito |
+| Paura | Sbagliare una riga davanti al Correttore |
+| Segreto | Tiene le righe che il Correttore fa tagliare. Non riesce a buttarle |
+| Arco | Da esecutrice a persona che consegna le righe tagliate, se il giocatore le ha dato motivo di fidarsi |
+| Funzione in gioco | Volto umano della Cancelleria. Fonte di inchiostro e di righe perdute nell’atto III |
+| Voce | Formale come il suo capo, ma con esitazioni |
+
+- “Il Correttore chiede un elenco aggiornato. Entro sera, se possibile.”
+- “Io tolgo solo ciò che mi dicono di togliere. È il mio lavoro.”
+- “Queste righe le avevo tenute. Non so perché. Tenga.”
+
+## Relazioni
+
+Chi prova cosa verso chi, e chi dei due comanda.
+
+| Da | Verso | Sentimento | Chi ha più potere | Come cambia |
+| --- | --- | --- | --- | --- |
+| Protagonista | Compilatrice | Devozione, poi rabbia, poi gratitudine | Lei, anche da morta | La rabbia arriva con la brutta copia, la gratitudine con l’ultima riga |
+| Protagonista | Tessel | Diffidenza | Pari | Alleanza o rivalità, secondo le scelte |
+| Tessel | Protagonista | Disprezzo, poi pietà, poi rispetto | Pari | Cambia quando legge la sua pagina |
+| Protagonista | Correttore | Rispetto per l’autorità | Il Correttore | Si rompe con la prima correzione |
+| Correttore | Protagonista | Stima per uno strumento | Il Correttore | Diventa timore quando lui impara a riscrivere |
+| Correttore | Tessel | Ostilità fredda | Il Correttore | Alla fine compie il suo stesso gesto |
+| Correttore | Autore | Venerazione | L’Autore | L’Autore non lo riconosce |
+| Autore | Protagonista | Nessuno: non lo vede come persona | L’Autore | Lo vede quando gli viene restituito il dubbio |
+| Simurgh | Protagonista | Cura paziente | Il Simurgh | Da enigmi a parole chiare |
+| Uomo selvatico | Protagonista | Diffidenza, poi lealtà ruvida | L’uomo selvatico, nel bosco | Dipende da come viene trattato alla fine dell’atto I |
+| Maestro Bren | Compilatrice | Amore mai detto | Lei | Lo confessa consegnando le chiavi |
+| Dama Ilda | Correttore | Debito | Il Correttore | Può rompere il patto |
+| Pim | Protagonista | Ammirazione senza riserve | Il protagonista | Diventa il suo primo allievo |
+| Calla | Correttore | Soggezione | Il Correttore | Può tradirlo con le righe tagliate |
+
+Una nota sull’Autore: la creatura che svuotò la sua città è il nunda del bestiario, nato come un gattino innocuo e cresciuto fino a divorare tutti. È la seconda pagina del libro, subito dopo la sua.

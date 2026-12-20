@@ -1,6 +1,6 @@
 # Trama del gioco: l’ultima voce del Bestiario
 
-20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
+20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md), [personaggi.md](personaggi.md), [scaletta.md](scaletta.md), [regioni-e-creature.md](regioni-e-creature.md), [missioni.md](missioni.md), [vertical-slice.md](vertical-slice.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
 
 Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto. Le decisioni già prese da Valerio e i punti ancora aperti sono in fondo, dopo la revisione critica. La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
 
@@ -61,7 +61,7 @@ Ogni evento del passato è qui perché spiega qualcosa che il giocatore trova ne
 | Quando | Evento | Cosa spiega oggi |
 | --- | --- | --- |
 | Prima della Cancelleria | Ogni terra convive con i suoi Custodi | La gente ha ancora racconti, usanze e divieti legati alle creature, anche se le crede favole |
-| Circa tre secoli fa | Una creatura ostile distrugge il villaggio di uno scrivano. Lui scopre l’inchiostro vivo e la chiude in una pagina | L’origine del Bestiario, e la paura da cui nasce |
+| Circa tre secoli fa | Il nunda svuota la città di uno scrivano. Lui scopre l’inchiostro vivo e la chiude in una pagina | L’origine del Bestiario, e la paura da cui nasce |
 | Nei cinquant’anni seguenti | I Compilatori catalogano i Custodi una terra dopo l’altra. Nasce la Cancelleria | Strade, tombe e archivi uguali in ogni terra. Santuari vuoti dove stavano i Custodi |
 | Alla fine della conquista | Lo scrivano, ormai vecchio, perde la voce scrivendosi: da allora il libro ha bisogno della voce di un altro. Ormai l’Autore, si scrive nella prima pagina | Si governa “in nome dell’Autore”. La prima pagina è sigillata e nessuno sa il suo nome |
 | Da allora | Una Compilatrice o un Compilatore per generazione legge il libro ad alta voce | Il ruolo della voce. Le creature diventano favole |
@@ -278,7 +278,7 @@ Queste sono le verità della storia, anche dove il giocatore le scopre tardi o s
 - **Chi ha ucciso la Compilatrice.** Nessuno. Ha speso la propria voce per scrivere il protagonista (regola 6). Sapeva che sarebbe morta.
 - **Perché lo ha scritto.** Era vecchia, senza eredi, e la Cancelleria stava per affiancarle il Correttore. Voleva qualcuno che potesse finire il suo lavoro di completare le pagine, e che le creature riconoscessero come uno di loro.
 - **Cosa voleva da lui.** Nella minuta la frase “perché le riporti nel libro” è cancellata e sostituita con “perché le riporti a casa”. L’ultima riga della pagina è vuota. Non ha deciso lei che cosa sia “casa”: lo ha lasciato a lui.
-- **Chi è l’Autore.** Uno scrivano di un villaggio distrutto da una creatura davvero ostile. Ha cominciato a scrivere per paura, e ha finito per chiudere nel libro anche ciò che non faceva male a nessuno. Il suo nome non compare da nessuna parte perché lo ha tolto lui dalla propria pagina.
+- **Chi è l’Autore.** Uno scrivano di una città svuotata dal nunda, la belva nata come un gattino innocuo e cresciuta fino a divorare tutti. Ha cominciato a scrivere per paura, e ha finito per chiudere nel libro anche ciò che non faceva male a nessuno. Il suo nome non compare da nessuna parte perché lo ha tolto lui dalla propria pagina.
 - **Cosa sa Tessel.** Sa che i Custodi erano liberi e che il libro li ha presi. All’inizio non sa delle pagine mutilate, né della natura del protagonista. La seconda la scopre nell’atto II, leggendo la sua pagina.
 
 ## Il finale
