@@ -32,6 +32,7 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Audio | `audio-design` | `godot-audio`, `team-audio` | `design/art/art-direction.md` (tono) |
 | UI e UX | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review`, `team-ui`, `input-systems` | `design/ui-ux/` |
 | Coordinamento tra sessioni | `next-step`, `consistency-check` | `propagate-design-change`, `project-stage-detect`, `scope-check` | `docs/COORDINATION.md`, `docs/DECISIONS.md` |
+| Ispirazioni da altri giochi | `pacing-and-the-player-journey`, `game-bosses`, `godot-genre-open-world` (metodo) | `worldbuilding-and-lore`, `design-action-combat` | `docs/IDEAS.md` (registro delle idee: consultalo prima di lavorare sulla tua area) |
 | Produzione e piano | `next-step` | `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
 | Architettura e decisioni | `architecture-decision` (per ogni scelta tecnica) | `create-architecture`, `architecture-review`, `create-control-manifest`, `propagate-design-change`, `tech-debt` | `docs/decisions/`, `docs/architecture/` |
 | Prototipi | `prototype-fast` | `prototype`, `vertical-slice`, `game-loop` | `design/narrative/vertical-slice.md` |

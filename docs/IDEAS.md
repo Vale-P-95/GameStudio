@@ -1,0 +1,82 @@
+# Registro idee e ispirazioni
+
+20 dicembre 2026 · Copia del documento Claude: https://claude.ai/artifact/6LpxMuSaLvnRbPwQUnjF17 · Documento vivo: aggiornalo con una PR.
+
+## Come si usa questo registro
+
+Questo è il registro vivo degli spunti che il gioco può trarre da giochi già usciti: ogni riga è un'idea nostra, non una copia, con la fonte che l'ha ispirata. Le sessioni lo leggono prima di lavorare sulla loro area e aggiornano lo stato con una PR su `docs/IDEAS.md`.
+
+- **Stato**: *proposta* (consiglio non ancora deciso), *accettata* (Valerio o la sessione competente la adotta), *scartata* (con il motivo).
+- **Priorità**: Alta = serve al vertical slice o riduce lo scope; Media = utile nel gioco completo; Bassa = da riprendere se resta tempo.
+- **Regola anti-copia**: si prende il principio, mai il nome, il design di una creatura, l'interfaccia o la meccanica firma. Ogni riga dice come la rendiamo nostra, coerente con i quattro pilastri di `design/mechanics/meccaniche-di-gioco.md` (conoscere prima di cacciare, la pagina è il gioco, ogni creatura ha la sua via, piccolo denso fatto a mano).
+- **Limite**: le schede sui giochi vengono dalla conoscenza del modello, non da fonti consultate online. Prima di citare un dato (numero, data, brevetto) in un documento pubblico va verificato.
+- **Conflitti**: se un'idea contraddice un documento approvato in `design/` o `docs/`, vince il documento; segnala il conflitto nella riga, non cambiare il documento.
+
+## Registro delle idee
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-01 | Una riga della pagina si sblocca collegando due appunti, non uccidendo la creatura | Outer Wilds (ship log), Return of the Obra Dinn | Lo stato Studied chiede di unire due appunti del taccuino (es. "teme il fumo" + "vive nel bosco tagliato") per scrivere la riga. Il giocatore deduce, il libro conferma | Meccaniche e sistemi, UI/UX | Alta | proposta |
+| I-02 | Mappa degli appunti come fili d'oro tra pagine | Outer Wilds, Witcher 3 (bestiario) | Nel Bestiario una vista a fili mostra quali appunti sono collegati e quali righe mancano. Riusa l'inchiostro vivo come unico elemento emissivo | UI/UX, Arte | Media | proposta |
+| I-03 | Il progresso è conoscenza: porte che si aprono solo sapendo una cosa | Outer Wilds, Tunic | Alcuni luoghi di ogni terra si raggiungono solo con un appunto giusto (una frase udita, un segno letto), non con un livello. Coerente con "niente livelli" | Level design, Meccaniche | Alta | proposta |
+| I-04 | Frammenti di pagina trovati nel mondo, con testo che si capisce a poco a poco | Tunic (pagine del manuale) | Pagine strappate del Bestiario sparse nelle terre: all'inizio solo le righe As found, poi si completano. Il testo è nostro e già in lingua, non un alfabeto inventato | Narrativa, Level design | Media | proposta |
+| I-05 | Le armi sono pezzi con regole (tag), non oggetti unici | Zelda TotK (Fuse), Monster Hunter | Ogni pezzo ha 2-3 tag (affilato, flessibile, caldo) e il banco applica regole fisse. Le combinazioni emergono senza asset nuovi. Si usano i nostri termini (innesto, banco), mai "fondere" | Meccaniche, Combattimento | Alta | proposta |
+| I-06 | Niente armi che si rompono a caso; usura leggibile e riparabile al banco | Zelda BotW (durabilità divisiva) | L'usura si vede sul pezzo e si ripara al rifugio. Mai perdita improvvisa in un momento chiave | Meccaniche | Alta | proposta |
+| I-07 | Sei famiglie di armi, ognuna con un verbo e un ritmo suo | Monster Hunter | Ogni famiglia insegna un ritmo (pertica = distanza, ecc.), così i pezzi modulari non rendono tutte le armi uguali. Meglio 6 famiglie ben distinte che 14 simili | Combattimento | Alta | proposta |
+| I-08 | Le creature si comportano tra loro: predatore e preda, litigi di territorio | Monster Hunter (ecologia), Dragon's Dogma | Nello Study il giocatore vede il kappa evitare l'hodag. È informazione per la caccia e costa solo regole d'IA, non asset | IA, Creature e bestiario | Alta | proposta |
+| I-09 | Un solo momento "scalata" per Warden scelti, non per tutti | Shadow of the Colossus, Dragon's Dogma | Tarantasio ha una fase in cui il corpo è terreno. Gli altri Warden usano altro verbo. Evita il boss-con-arrampicata ripetuto | Combattimento | Media | proposta |
+| I-10 | Il Warden si annuncia: lungo avvicinamento in silenzio e solo poi la musica | Shadow of the Colossus, Hollow Knight | L'arena si vede da lontano, il sonoro si abbassa, la musica parte al primo contatto. Costo basso, effetto alto | Level design, Audio | Alta | proposta |
+| I-11 | Un tema musicale per terra che la creatura "canta" sempre più intero quando la pagina si completa | Final Fantasy (leitmotiv), Hollow Knight | La stessa melodia a strati: pochi strumenti con Catalogued, tutti con Rewritten. Un compositore, poca musica | Audio | Alta | proposta |
+| I-12 | L'addio come momento: una creatura benevola rientra nel libro con una scena breve | Spiritfarer, Ni no Kuni | Le benevole tornano con un gesto (un oggetto lasciato, una frase) e il fatto va nel registro. Poche animazioni, molta emozione | Narrativa | Alta | proposta |
+| I-13 | Il mondo reagisce con piccole sostituzioni di oggetti e battute | Fable | Dopo ogni creatura il villaggio cambia con 3-5 props e una battuta nuova, scelte dal registro di fatti. Niente moralità visibile sul corpo | Narrativa, Level design | Alta | proposta |
+| I-14 | Un solo landmark verticale riconoscibile per terra, senza torri che rivelano la mappa | Zelda BotW | Ogni terra ha un punto alto che si vede da ovunque. Non svela la mappa: serve solo a orientarsi | Level design | Media | proposta |
+| I-15 | La mappa si compra a pagine e mostra solo ciò di cui si ha un appunto | Hollow Knight (cartografo), Tunic | Un cartografo della Chancery vende fogli per zona; i luoghi appaiono solo se noti. Meno marker da gestire | Level design, UI/UX | Alta | proposta |
+| I-16 | Studio con scadenza: ogni osservazione è un fatto, non un contatore | Pokémon Legends Arceus (da evitare), Witcher 3 | Niente compiti tipo "osserva 5 volte". Ogni appunto è un'osservazione diversa e dura al massimo 20 secondi | Meccaniche | Alta | proposta |
+| I-17 | Il senso del cacciatore è la pagina che si scalda, non la vista evidenziata | The Witcher 3 (sensi del Witcher) | Niente colorazione di ogni traccia. Solo la pagina vuota che si scalda e un'opzione di evidenziazione per l'accessibilità | UI/UX, Accessibilità | Alta | proposta |
+| I-18 | Pose tenute (animazione "a scatti") come stile del libro | Ni no Kuni, Okami (stampa) | Le creature si animano su pose chiave tenute: sembra pagina illustrata e dimezza il lavoro d'animazione. Va provata sul Bonnacon | Arte, Technical art | Alta | proposta |
+| I-19 | Contorno a inchiostro e carta, ma con riferimenti occidentali (incisione e miniatura) | Okami (sumi-e) | Okami è il rischio di somiglianza maggiore sul tratto: noi usiamo incisione, miniatura e bianco = mancante. Il pennello non entra | Arte | Media | proposta |
+| I-20 | La notte aggiunge pagine, non solo pericolo | Dragon's Dogma | Alcune creature compaiono solo di notte e solo con la luce d'inchiostro. Il ciclo giorno-notte diventa informazione, non difficoltà | Level design, Creature | Media | proposta |
+| I-21 | Rifugio breve e sempre uguale, mai una base da gestire | Cult of the Lamb, Monster Hunter (hub) | La sosta serve a leggere, salvare e cambiare Passage in meno di due minuti. Niente gestione di risorse in background | Meccaniche, Produzione | Alta | proposta |
+| I-22 | Una sola regola d'ambiente per terra che cambia le creature | Zelda BotW/TotK (sistemi) | Una regola semplice per terra (nebbia, pioggia, secco) cambia comportamento e Passage. Poche regole, tutte leggibili | Meccaniche, IA | Media | proposta |
+| I-23 | Opzioni di aiuto nel combattimento, presentate come "bozza" | Tunic, Hollow Knight (accessibilità) | Postura più lenta, finestre allargate, invulnerabilità opzionale. Il nome in gioco: pagine a matita | UI/UX, Accessibilità | Media | proposta |
+| I-24 | Voce che suggerisce solo ciò che si è già scoperto | Dragon's Dogma (pawn), Witcher 3 | La lettura ad alta voce ripete gli appunti del giocatore come consiglio vago in combattimento. Non rivela nulla di nuovo | Narrativa, UI/UX | Bassa | proposta |
+| I-25 | Calendario di scope: un solo biome pronto prima di aprirne un altro | Cult of the Lamb, Hollow Knight (team piccoli) | Ogni terra chiude con un criterio di "pronta" (creature, mappa, musica) prima della successiva. Cut list a ogni terra | Produzione | Alta | proposta |
+
+## Schede per gioco di riferimento
+
+| Gioco | Cosa funziona e perché | Cosa evitare | Idee |
+| --- | --- | --- | --- |
+| Fable | Il mondo reagisce con segni piccoli e visibili, e il tono è fiaba con ironia | Moralità a punti con aspetto che cambia (già esclusa dalla trama) | I-13 |
+| Zelda BotW / TotK | Landmark leggibili, sistemi a regole che producono emergenza, esplorazione senza checklist | Armi che si rompono, torri che svelano la mappa, scope di fisica che non regge per un solo dev | I-05, I-06, I-14, I-22 |
+| Monster Hunter | Mosse leggibili, armi con identità forte, ecologia che si osserva, studio premiato | Parti staccate dal corpo (esclusa), 14 armi troppo simili, loop di grind | I-05, I-07, I-08 |
+| Final Fantasy | Musica che identifica personaggi e luoghi, bestiario come ricompensa | Evocazioni, Scan come potere, battaglie a turni | I-11 |
+| Pokémon Legends Arceus | Osservare le creature nel mondo senza schermate di battaglia | Compiti numerici ripetuti, cattura con sfera e creatura evocata | I-16 |
+| Okami | Stile unico "disegnato", il gesto come potere, mondo di miti | Pennello celeste e sumi-e come tratto: troppo riconoscibile | I-18, I-19 |
+| Hollow Knight | Mappa guadagnata, narrazione frammentaria, un team piccolo, boss che insegnano | Perdita punitiva della morte, mondo labirintico senza guida | I-10, I-11, I-15, I-23 |
+| Ni no Kuni | 3D che sembra illustrato, creature care, mondo da fiaba | Compagni evocati, combattimento a comando | I-12, I-18 |
+| Shadow of the Colossus | Solitudine, silenzio, boss come luogo; ogni incontro è un evento | Struttura "solo boss e mondo vuoto" (contraddice "piccolo e denso") | I-09, I-10 |
+| Tunic | Il manuale come mappa della conoscenza, scoperta senza tutorial, opzioni di aiuto | Alfabeto inventato illeggibile, enigmi che richiedono guide esterne | I-03, I-04, I-15, I-23 |
+| Outer Wilds | La conoscenza è l'unica progressione, deduzione e collegamenti, curiosità guidata | Dipendere da un anello temporale, rischio di blocchi se non si capisce un indizio | I-01, I-02, I-03 |
+| The Witcher 3 | Il bestiario, le tracce e la preparazione prima del contratto | Sensi che evidenziano tutto, contratti tutti uguali | I-16, I-17, I-24 |
+| Spiritfarer | Il congedo come gioco emotivo, creature con storie personali | Gestione di risorse a ripetizione | I-12 |
+| Cult of the Lamb | Un team molto piccolo, due fasi chiare, tono fiaba nera | Gestione continua della base, tono troppo ironico per noi | I-21, I-25 |
+| Dragon's Dogma | Scalare creature enormi, notte pericolosa che cambia il mondo | Sistema di pawn, viaggio senza scorciatoie | I-08, I-09, I-20, I-24 |
+
+## Rischi di somiglianza
+
+| Punto di contatto | Con chi | Rischio | Come lo evitiamo |
+| --- | --- | --- | --- |
+| Catalogo di creature da completare | Pokémon, Witcher 3 | Alto: sembra un Pokédex | La pagina si scrive, non si colleziona. Nessun contatore "x su 104" in primo piano |
+| Catturare e usare le creature | Pokémon, Palworld, Ni no Kuni | Alto, anche legale: la cattura con evocazione in battaglia è stata oggetto di cause sui brevetti | Il Passage è un potere del protagonista, la creatura non combatte per lui e non si evoca. Va confermato con una verifica legale prima della pubblicazione |
+| Caccia a grandi creature con parti rompibili | Monster Hunter | Medio | Niente parti staccate come materiale, niente bacheca delle cacce, niente gilda di cacciatori |
+| Armi combinate | Zelda TotK | Medio | Pezzi con tag e banco proprio; nessun "fondere" su qualsiasi oggetto del mondo |
+| Boss grandi da scalare | Shadow of the Colossus | Medio | Scalata solo in una fase di pochi Warden, con punto debole mai segnato da una luce |
+| Stile a inchiostro e carta | Okami | Medio | Incisione, miniatura e bianco = mancante; niente pennello celeste |
+| Mondo aperto e paraglider/torri | Zelda BotW | Basso | Terre piccole, nessuna torre-mappa, nessun volo |
+| Bestiario come libro vivo | Witcher 3, Tunic | Basso | Il libro è la storia e il gioco, non un menu |
+
+Le note sui brevetti vengono dalla memoria e non sono consulenza legale: se il gioco va su Steam, serve una verifica prima di fissare Passage e cattura.
+
+## Skill usate nella redazione
+
+`pacing-and-the-player-journey`, `game-bosses`, `godot-genre-open-world` (metodo per pacing, boss e densità del mondo), più la lettura di `design/mechanics/`, `design/art/`, `design/narrative/concept-macrotrama.md` e `docs/decisions/0002-direzione-gioco.md`.
