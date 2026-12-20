@@ -1,0 +1,34 @@
+name: "Task"
+description: "Attività generica (setup, tooling, marketing, Steam, documentazione)."
+title: "[Task] "
+body:
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Cosa fare
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definizione di "fatto"
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - design
+        - tooling
+        - docs
+        - marketing
+        - steam
+        - audio
+        - altro
+  - type: textarea
+    id: note
+    attributes:
+      label: Note / link

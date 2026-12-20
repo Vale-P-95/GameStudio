@@ -1,0 +1,17 @@
+# tools/
+
+Strumenti di supporto alla produzione (non fanno parte della build del gioco).
+
+| Cartella | Contenuto |
+|---|---|
+| `scripts/` | Script singoli: rinomina asset, export batch, build automatiche |
+| `pipelines/` | Pipeline multi-step (es. export Blender → engine, build + upload SteamPipe) |
+| `ai/` | Prompt, template e workflow per tool AI (immagini, audio, codice, testi) |
+
+**Convenzioni**
+- Nomi file in `snake_case` con verbo: `export_sprites.py`, `build_release.sh`.
+- Linguaggi preferiti: Python 3 e Bash/PowerShell; ogni script con commento d'uso in testa.
+- Dipendenze Python in `requirements.txt` nella cartella dello strumento.
+- `ai/`: un file per prompt riutilizzabile (`ai/prompts/<categoria>/<nome>.md`) con tool, parametri
+  ed esempi di output; workflow (es. ComfyUI) come `.json` in `ai/workflows/`.
+- Mai committare chiavi API: leggerle da variabili d'ambiente o `.env` (ignorato da git).

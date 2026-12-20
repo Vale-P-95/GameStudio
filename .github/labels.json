@@ -1,0 +1,14 @@
+[
+  {"name": "bug",       "color": "d73a4a", "description": "Comportamento errato o crash"},
+  {"name": "feature",   "color": "0e8a16", "description": "Nuova meccanica o funzionalità di gioco"},
+  {"name": "asset",     "color": "fbca04", "description": "Richiesta o produzione di asset"},
+  {"name": "design",    "color": "c5def5", "description": "Game design, GDD, bilanciamento"},
+  {"name": "audio",     "color": "5319e7", "description": "Musica, SFX, voce"},
+  {"name": "marketing", "color": "f9a8d4", "description": "Social, trailer, community, press kit"},
+  {"name": "steam",     "color": "1b2838", "description": "Steamworks, pagina store, build, achievement"},
+  {"name": "tooling",   "color": "bfd4f2", "description": "Script, pipeline, CI, editor tools"},
+  {"name": "docs",      "color": "0075ca", "description": "Documentazione"},
+  {"name": "p0",        "color": "b60205", "description": "Priorità massima: bloccante"},
+  {"name": "p1",        "color": "ff9f1c", "description": "Priorità alta: da fare nella milestone"},
+  {"name": "p2",        "color": "c2e0c6", "description": "Priorità bassa: se c'è tempo"}
+]
