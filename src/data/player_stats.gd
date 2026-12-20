@@ -53,6 +53,8 @@ extends Resource
 @export_group("Formula")
 ## Seconds the catalogue button is held to speak the formula.
 @export var formula_time: float = 2.0
+## Wren must stand this close to a yielded creature to speak the formula.
+@export var formula_range: float = 3.0
 
 @export_group("Attacks")
 ## Weapons carried at start: two melee and one ranged (design section 3).

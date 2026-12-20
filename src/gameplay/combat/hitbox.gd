@@ -1,7 +1,9 @@
 ## Area that deals one AttackData while active.
 ##
-## Off by default. `activate()` turns it on for one swing; each hurtbox is
-## hit at most once per activation. Layer 0, mask = the opposing hurtbox
+## Off by default. `activate()` turns it on for one swing; each receiver is
+## hit at most once per activation. When one swing overlaps several
+## hurtboxes of the same receiver (body and a breakable part), the one with
+## the highest `Hurtbox.hit_priority` takes the hit. Layer 0, mask = the opposing hurtbox
 ## layer (creature_hurtbox for the player, player_hurtbox for creatures).
 class_name Hitbox
 extends Area3D
@@ -14,7 +16,7 @@ signal hit_confirmed(info: DamageInfo)
 
 var attack: AttackData
 var _active := false
-var _already_hit: Array[Area3D] = []
+var _already_hit: Array[Node] = []
 
 
 func _ready() -> void:
@@ -22,14 +24,20 @@ func _ready() -> void:
 	monitoring = false
 	if attacker == null:
 		attacker = owner
-	area_entered.connect(_try_hit)
 
 
 func _physics_process(_delta: float) -> void:
 	if not _active or not monitoring:
 		return
+	var hurtboxes: Array[Hurtbox] = []
 	for area in get_overlapping_areas():
-		_try_hit(area)
+		if area is Hurtbox:
+			hurtboxes.append(area)
+	hurtboxes.sort_custom(
+		func(a: Hurtbox, b: Hurtbox) -> bool: return a.hit_priority > b.hit_priority
+	)
+	for hurtbox in hurtboxes:
+		_try_hit(hurtbox)
 
 
 ## Starts a swing with `attack_data`.
@@ -50,13 +58,11 @@ func is_active() -> bool:
 	return _active
 
 
-func _try_hit(area: Area3D) -> void:
-	if not _active or not (area is Hurtbox) or area in _already_hit:
+func _try_hit(hurtbox: Hurtbox) -> void:
+	var key: Node = hurtbox.receiver if hurtbox.receiver != null else hurtbox
+	if not _active or key in _already_hit or hurtbox.receiver == attacker:
 		return
-	var hurtbox: Hurtbox = area
-	if hurtbox.receiver == attacker:
-		return
-	_already_hit.append(area)
+	_already_hit.append(key)
 	var info := DamageInfo.from_attack(attack, attacker, hurtbox.receiver)
 	var from := (attacker as Node3D).global_position if attacker is Node3D else global_position
 	var dir := hurtbox.global_position - from
