@@ -227,6 +227,41 @@ Configurato in `.mcp.json` come server `blender`:
 - **Sicurezza**: il server può eseguire codice Python dentro Blender. Salva il file `.blend` prima di chiedere modifiche grandi.
 - Se Blender è chiuso, Claude Code segnala il server come non connesso e tutto il resto funziona.
 
+## Skill per Blender
+
+Aggiunte il 20/12/2026 in `.claude/skills/`. Elenco per area in `.claude/skills/README.md`.
+
+- **EL4CTEO/blender-skills** (commit 164b01d, MIT): 26 skill `blender-*` su 28, scritte per Blender 5.2 LTS e 5.3
+  (sul PC c'è la 5.3.1, la versione consigliata dal progetto). Ogni skill ha script `bpy` verificabili: QA di
+  topologia e UV, retopologia e decimazione con budget di triangoli, bake, Rigify, LOD, export con preset `godot`
+  e reimport del GLB per confrontare mesh, skin e animazione fotogramma per fotogramma.
+  - Usano il Blender MCP ufficiale quando la scena è aperta ("Blender bridge"), altrimenti lanciano Blender in
+    background su un `.blend` salvato: `python .claude/skills/blender-core/scripts/run_in_blender.py --list`.
+    Richiede Python 3.9+; il percorso di Blender si imposta con `BLENDER_EXE` se non lo trova da solo.
+  - Nessuna chiamata di rete o telemetria negli script (controllato con grep su `urllib`, `requests`, `socket`, URL e chiavi).
+  - Escluse `blender-gaussian-splats` (scansioni 3D Gaussian) e `blender-video-editing` (montaggio e camera tracking):
+    non servono al gioco. `blender-core` le nomina ancora nella sua tabella; se servissero, si copiano dalla stessa fonte.
+- **majidmanzarpour/blender-game-skills** (commit f5a1a73, MIT): `blender-image-to-3d`. Da concept art o
+  turnaround (anche generati con Higgsfield) a un asset di gioco riggato ed esportato in GLB, a fasi: ogni fase passa
+  solo se i render confrontati con il riferimento rientrano nella tolleranza. Copre esplicitamente creature,
+  quadrupedi e personaggi. Tutto locale, solo `bpy` e Pillow.
+- **Come convivono con le skill esistenti**: per un modello 3D da un'immagine usa `blender-image-to-3d`; per un
+  modello generato da IA (Tripo, Higgsfield) resta `asset-gen`, poi `blender-retopology-uv` e `blender-asset-qa`
+  per pulirlo; `create-game-assets` e `asset-spec` restano il riferimento per stile e licenze. Su Godot dopo
+  l'import valgono `godot-3d-essentials` e `godot-animation`.
+
+### Skill Blender valutate e lasciate fuori
+
+| Fonte | Motivo |
+|---|---|
+| arjun988/blender-skills (95 skill) | Scritte per il server MCP della community (`ahujasid`), in conflitto con quello ufficiale sulla porta 9876; soprattutto linee guida di stile senza script, con nomi generici (`rigging`, `animation`, `materials`) che si scontrano con le skill esistenti. |
+| RobLe3/cc-blender-skill (30 skill) | Si sovrappone quasi del tutto a EL4CTEO, con un orchestratore `text-to-blender` che competerebbe con `blender-core`. |
+| gokayfem/image-to-sculpt | Usa API a pagamento di fal.ai per le viste generate; `blender-image-to-3d` fa lo stesso lavoro in locale. |
+| Somiona/OpenVibeModel (19 skill) | Pensate per personaggi umani in stile anime, documentazione principalmente in cinese, si sovrappongono a EL4CTEO. |
+| luccacerfz/character-factory-skills | La pipeline finisce in Unity, non in Godot. |
+| new-experement/blender-asset-studio | Una sola skill che si sovrappone a `blender-asset-qa` e `blender-image-to-3d`. |
+| scenario-labs/skills | Pensate per il servizio a pagamento Scenario. |
+
 ## Valutati e lasciati fuori
 
 | Strumento | Motivo |

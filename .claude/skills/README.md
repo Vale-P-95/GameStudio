@@ -48,3 +48,23 @@ Fonti: [gd-agentic-skills](https://github.com/thedivergentai/gd-agentic-skills) 
 `LICENSE-gd-agentic-skills`, `NOTICE-gd-agentic-skills`), [GodotPrompter](https://github.com/jame581/GodotPrompter)
 (commit 27fb5b2, MIT) e [MengTo/Skills](https://github.com/MengTo/Skills) (commit b94a46d, MIT: `LICENSE-MengTo-Skills`,
 `NOTICE-MengTo-Skills`). Ogni skill Godot termina con una tabella che rimanda alle skill di questo repository.
+
+## Skill per Blender (aggiunte il 20/12/2026)
+
+Lavorano con il Blender MCP ufficiale già configurato in `.mcp.json` (scena aperta) oppure in background
+su un `.blend` salvato con `python .claude/skills/blender-core/scripts/run_in_blender.py`. Gratuite, locali,
+nessuna API a pagamento. Dettagli ed esclusioni in `docs/third-party/claude-plugins.md` (sezione "Skill per Blender").
+
+- Punto di partenza: `blender-core` (instrada verso le altre e spiega il runner), `blender-asset-qa` (topologia, UV, pesi, anteprime).
+- Creature da concept art: `blender-image-to-3d` (da immagini di riferimento a GLB riggato, a fasi verificate con render).
+- Modellazione e scultura: `blender-sculpting`, `blender-hardsurface-modeling`, `blender-geometry-nodes`, `blender-environment-kits`.
+- Low-poly, UV e texture: `blender-retopology-uv`, `blender-pbr-materials`, `blender-texture-baking`, `blender-stylized-npr`, `blender-game-optimization` (LOD e budget).
+- Rigging e animazione: `blender-character-rigging`, `blender-animation`, `blender-facial-shapekeys`, `blender-hair-grooming`, `blender-clothing`.
+- Export verso Godot: `blender-export-pipelines` (preset `godot`, reimport e confronto del GLB), `blender-pipeline-automation` (conversioni in blocco).
+- Scripting bpy: `blender-addon-development`, più gli esempi in `blender-core/references/`.
+- Render e materiale promozionale: `blender-scene-setup`, `blender-lighting-lookdev`, `blender-rendering`, `blender-camera-framing`, `blender-compositing`, `blender-weather-fx`, `blender-simulation`.
+
+Fonti: [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) (commit 164b01d, MIT:
+`LICENSE-EL4CTEO-blender-skills`, `NOTICE-EL4CTEO-blender-skills`) e
+[majidmanzarpour/blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills) (commit f5a1a73, MIT:
+`LICENSE-blender-game-skills`, `NOTICE-blender-game-skills`). Copiate senza modifiche.
