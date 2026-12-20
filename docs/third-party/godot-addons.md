@@ -70,3 +70,6 @@ Da riapplicare dopo ogni aggiornamento dell'addon.
   come `Variant` e convertita in `Array` solo se lo è davvero. Quando GitHub limita le
   richieste risponde con un `Dictionary`, e il codice originale dava uno `SCRIPT ERROR`
   durante l'import headless, che fa fallire la CI.
+- **Terrain3D**, `src/double_slider.gd`: se manca l'impostazione `interface/editor/display_scale`
+  (primo import headless in CI, senza impostazioni dell'editor) usa il valore automatico
+  invece di assegnare `null` a un `int`, che dava uno `SCRIPT ERROR`.

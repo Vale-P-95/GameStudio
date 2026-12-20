@@ -22,7 +22,9 @@ func _ready() -> void:
 	# Setup Display Scale
 	# 0 auto, 1 75%, 2 100%, 3 125%, 4 150%, 5 175%, 6 200%, 7 custom
 	var es: EditorSettings = EditorInterface.get_editor_settings()
-	var ds: int = es.get_setting("interface/editor/display_scale")
+	# GameStudio patch: the setting is missing on a fresh headless import (CI), and
+	# assigning null to an int raised a SCRIPT ERROR. See docs/third-party/godot-addons.md.
+	var ds: int = es.get_setting("interface/editor/display_scale") if es.has_setting("interface/editor/display_scale") else 0
 	if ds == 0:
 		ds = 2
 	elif ds == 7:

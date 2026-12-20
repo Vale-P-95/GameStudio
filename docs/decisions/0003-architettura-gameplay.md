@@ -77,5 +77,5 @@ Azioni di input in `project.godot`, tastiera e mouse più gamepad: `move_*`, `lo
 
 - Ogni sistema si prova da solo con GdUnit4, senza avviare il gioco.
 - Quando `design/mechanics/` fisserà le regole (inchiostro vivo, danni, resistenza), cambieranno soprattutto i `.tres` e poche funzioni pure.
-- La modifica locale a Phantom Camera è documentata in `docs/third-party/godot-addons.md`.
+- Le modifiche locali a Phantom Camera e Terrain3D sono documentate in `docs/third-party/godot-addons.md`.
 - La sceneggiatura usa `do Slice.catalogue("hodag")`: lo stato `Slice` per Dialogue Manager sarà un oggetto che inoltra al Bestiario, da aggiungere con i dialoghi.
