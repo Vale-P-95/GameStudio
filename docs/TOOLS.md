@@ -91,3 +91,50 @@ Uso consigliato: AI per **ideazione e prime bozze**, ritocco manuale per **coere
 | Steam Playtest | Playtest chiusi/aperti via Steam | Gratis | |
 | SteamDB / Gamalytic / VG Insights | Ricerca di mercato: comparabili, stime vendite, tag | Freemium | Le stime vendite sono approssimative |
 | presskit() / pagina press kit | Press kit per stampa e creator | Gratis | |
+
+---
+
+## Software open source per l'RPG open world 3D (aggiornato il 20/12/2026)
+
+Cosa installare oltre a Blender. Solo software open source usato davvero in produzione. Dove lo standard dell'industria
+è un software a pagamento lo diciamo, così la scelta è consapevole.
+
+### Da installare subito
+| Software | Perché serve | Licenza |
+|---|---|---|
+| Godot 4.7.x (versione standard) | L'engine. La 4.7 è consigliata perché LimboAI non funziona ancora con la 4.8 e le skill di gd-agentic-skills sono scritte per la 4.7+. Si fissa con `/setup-engine` | MIT |
+| Git + Git LFS | Versioni del progetto; LFS per modelli, texture e audio | GPL-2.0 / MIT |
+| Python 3 + uv | Servono a Serena e al Blender MCP | PSF / MIT |
+| Node.js LTS | Serve al plugin playwright e agli script di `game-bosses` | MIT |
+| Visual Studio Code + estensione godot-tools | Editor del codice GDScript | MIT |
+
+### Nel progetto Godot (dall'AssetLib, quando esiste `project.godot`)
+| Addon | Perché serve | Licenza |
+|---|---|---|
+| Terrain3D | Terreni enormi con LOD automatico, pittura di texture, erba e oggetti sparsi. È l'addon di terreno più usato in Godot. La 1.1.0 richiede Godot 4.5 o successivo | MIT |
+| LimboAI (facoltativo) | Alberi di comportamento e macchine a stati con editor visuale per le creature. Solo su Godot 4.7 finché non esce una release per la 4.8 | MIT |
+
+### Arte e pipeline 3D
+| Software | Perché serve | Licenza | Standard a pagamento |
+|---|---|---|---|
+| Blender 5.1+ | Modellazione, sculpt, rigging, animazione, baking, export glTF. Il Blender MCP richiede la 5.1 | GPL | Maya, ZBrush |
+| Krita | Concept art e pittura di texture | GPL | Photoshop |
+| Material Maker | Materiali procedurali a nodi (texture tileable per rocce, cortecce, pelli) | MIT | Substance Designer |
+| Meshroom | Fotogrammetria: da foto reali a modelli e texture (rocce, tronchi, rovine) | MPL-2.0 | RealityScan |
+| Inkscape | Icone, interfaccia, logo | GPL | Illustrator |
+
+Il texture painting 3D si fa in Blender. ArmorPaint ha il codice aperto ma le versioni pronte sono a pagamento, quindi non è in lista.
+
+### Prestazioni e debug
+| Software | Perché serve | Licenza |
+|---|---|---|
+| RenderDoc | Analisi dei singoli frame della GPU: draw call, shader, texture. Lo usano anche gli studi AAA | MIT |
+
+### Audio e video
+| Software | Perché serve | Licenza |
+|---|---|---|
+| Audacity | Taglio e pulizia di effetti sonori e voci | GPL |
+| OBS Studio | Registrazione di gameplay per playtest, devlog e trailer | GPL |
+| Kdenlive | Montaggio di trailer e video | GPL |
+
+Per la musica non c'è un software open source al livello delle DAW professionali (Reaper, Ableton, Bitwig, tutti a pagamento).

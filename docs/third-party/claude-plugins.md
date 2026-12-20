@@ -167,3 +167,78 @@ Fonte: [jame581/GodotPrompter](https://github.com/jame581/GodotPrompter), commit
 - Modifiche: i rimandi alle "Related skills" puntano alle skill di questo repository; nota sulla versione 4.3.0 di Dialogue Manager.
 - Non copiata `limboai`: LimboAI non è ancora installato. **Attenzione**: LimboAI v1.8.1 non funziona con Godot 4.8
   (issue limbonaut/limboai#477, l'editor diventa inutilizzabile); il supporto 4.8 è su `master` ma non ancora in una release.
+
+---
+
+# Skill per il fantasy RPG open world (aggiunte il 20/12/2026)
+
+Gioco di riferimento: fantasy RPG open world 3D in Godot con creature da mitologie e folklore, combattimento action
+e boss a più fasi. Tutto gratuito. Prima di aggiungere ogni skill è stato verificato che il nome non esista già
+e che non copra lo stesso compito di una skill presente.
+
+## Skill aggiunte
+
+| Skill | Fonte | A cosa serve qui | Perché non è un doppione |
+|---|---|---|---|
+| `godot-genre-open-world` | gd-agentic-skills | Streaming a chunk, floating origin oltre i 5000 m, HLOD, stato persistente delle zone scaricate, scoperta dei punti di interesse | Nessuna skill esistente tratta il mondo aperto |
+| `godot-scene-management` | gd-agentic-skills | Cambio scena e caricamento asincrono di risorse senza scatti | `godot-nodes-scenes` copre la struttura delle scene, non il caricamento in background |
+| `multithreading` | GodotPrompter | WorkerThreadPool, Mutex, `call_deferred`, caricamento in thread | Nessuna skill esistente sui thread |
+| `godot-combat-system` | gd-agentic-skills | Hitbox/hurtbox, `DamageData`, componente salute, i-frame, combo | `game-feel` copre solo la sensazione dei colpi, `rpg` solo le formule |
+| `design-action-combat` | MengTo/Skills | Progettazione di ogni azione (avvio, finestra attiva, recupero), schivata e parata, postura, lock-on, test deterministici | Breve e indipendente dall'engine; `team-combat` di CCGS la può usare |
+| `game-bosses` | MengTo/Skills | Boss con segnali leggibili, attacchi a impegno, cambi di fase, creature a più parti, ricompense | Nessuna skill esistente sui boss. Gli script in `scripts/` sono JavaScript (Node) per controllare i dati dell'incontro |
+| `state-machine` | GodotPrompter | Macchine a stati (enum, nodi, Resource) per giocatore, creature e fasi del boss | `game-ai` sceglie il modello di IA, non implementa FSM in Godot |
+| `godot-genre-action-rpg` | gd-agentic-skills | Progressione, loot con rarità e affissi, slot di equipaggiamento, abilità ad area | `rpg` è indipendente dall'engine; questa dà il codice Godot |
+| `godot-quest-system` | gd-agentic-skills | Missioni come Resource, obiettivi, catene ramificate, salvataggio | `rpg` tratta le missioni solo in breve |
+| `godot-inventory-system` | gd-agentic-skills | Slot, stack, peso, equipaggiamento, drag and drop, crafting dalle parti dei mostri | Scelta al posto di `inventory-system` di GodotPrompter (sotto) |
+| `ability-system` | GodotPrompter | Abilità con costo e ricarica, buff e debuff, stati alterati (veleno, stordimento), tag | Più completa della parte abilità di `godot-genre-action-rpg` |
+| `ai-navigation` | GodotPrompter | NavigationAgent3D, steering, pattuglie, inseguimento per le creature | `game-ai` è teoria indipendente dall'engine |
+
+**Modifiche**: le skill di gd-agentic-skills e GodotPrompter rimandano a molte altre skill della loro libreria che qui
+non ci sono. In fondo a ogni SKILL.md c'è una tabella "Nota di GameStudio" che indica la skill da usare in questo
+repository. Le due skill di MengTo/Skills sono copiate senza modifiche.
+
+**Licenza LGPL-3.0 (gd-agentic-skills)**: vale per i file delle skill. Se copi uno degli script `.gd` di esempio nel
+gioco, mantieni l'intestazione di licenza o riscrivilo; il resto del gioco non ne è toccato.
+
+**Versione di Godot**: gd-agentic-skills è scritto per Godot 4.7+, GodotPrompter per 4.3+.
+
+## Blender MCP ufficiale (Blender Lab)
+
+Configurato in `.mcp.json` come server `blender`:
+
+```json
+"blender": {
+  "type": "stdio",
+  "command": "uvx",
+  "args": ["--from", "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp", "blender-mcp"]
+}
+```
+
+- **Cosa fa**: Claude legge la scena di Blender e ne usa l'API Python (modellazione, materiali, export glTF per Godot).
+- **Perché questo e non `ahujasid/blender-mcp`**: è il progetto ufficiale di Blender Lab, GPL-3.0, senza telemetria
+  né piani a pagamento. Il server della community invia di default dati d'uso anonimi e offre un piano Premium per
+  la generazione 3D. Entrambi usano la porta 9876: non attivarli insieme.
+- **Requisiti**: **Blender 5.1 o successivo**, `uv` (già richiesto da Serena) e Git.
+- **Installazione sul PC** (una volta):
+  1. In Blender: Modifica > Preferenze > Sistema, attiva "Allow Online Access".
+  2. Preferenze > Get Extensions: aggiungi il repository `https://lab.blender.org/`, poi installa e attiva l'add-on "MCP".
+  3. Nel pannello dell'add-on lascia host `localhost` e porta `9876`, e attiva Auto Start (o premi il pulsante di avvio).
+  4. Apri Claude Code nella cartella del repository con Blender aperto e approva il server `blender` (`/mcp` per verificare).
+- **Sicurezza**: il server può eseguire codice Python dentro Blender. Salva il file `.blend` prima di chiedere modifiche grandi.
+- Se Blender è chiuso, Claude Code segnala il server come non connesso e tutto il resto funziona.
+
+## Valutati e lasciati fuori
+
+| Strumento | Motivo |
+|---|---|
+| `inventory-system` (GodotPrompter) | Doppione di `godot-inventory-system`, che copre anche equipaggiamento e crafting. |
+| `component-system` (GodotPrompter) | Hitbox, hurtbox e salute come componenti sono già in `godot-combat-system`. |
+| `godot-rpg-stats`, `godot-economy-system` (gd-agentic-skills) | Si sovrappongono a `rpg`, `survival-crafting` e `balance-check`. |
+| `godot-3d-world-building` (gd-agentic-skills) | Tratta GridMap e CSG per livelli a blocchi, non terreni aperti. |
+| `godot-animation-tree-mastery` (gd-agentic-skills) | Si sovrappone a `godot-animation`. |
+| `design-game-encounters`, `build-game-monster-system` (MengTo/Skills) | Scritti per Three.js e giochi web. |
+| Libreria completa gd-agentic-skills (184 skill) | Duplica gran parte delle skill Godot esistenti e include Bevy. |
+| MCP for Blender (`ahujasid/blender-mcp`) | Sostituito dal server ufficiale (vedi sopra). |
+| Pandora (database RPG per Godot) | Ancora in alpha secondo il suo README. Il bestiario si fa con `godot-resources` (una Resource per creatura) e il registro entità di CCGS (`design/registry/`). |
+| Terrain3D (addon Godot) | Lo strumento di riferimento per i terreni in Godot (MIT), ma è un'estensione binaria legata alla versione di Godot. Si installa dall'AssetLib quando esiste `project.godot` e la versione di Godot è fissata (vedi `docs/TOOLS.md`). |
+| Skill per terreno e LOD in Godot | Nessuna skill gratuita dedicata trovata oltre a quelle aggiunte; Terrain3D ha una buona documentazione propria. |

@@ -9,6 +9,15 @@
         "claude-code",
         "--project-from-cwd"
       ]
+    },
+    "blender": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp",
+        "blender-mcp"
+      ]
     }
   }
 }

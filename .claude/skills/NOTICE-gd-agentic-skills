@@ -1,0 +1,10 @@
+The skills godot-genre-open-world/, godot-scene-management/, godot-combat-system/,
+godot-genre-action-rpg/, godot-quest-system/ and godot-inventory-system/ come from
+Game Dev Agentic Skills (GDAS) https://github.com/thedivergentai/gd-agentic-skills
+(commit db004d7), GNU Lesser General Public License v3.0 (see LICENSE-gd-agentic-skills).
+
+Changes made for GameStudio: a section "Nota di GameStudio: skill correlate in questo
+repository" was appended to the end of each SKILL.md, mapping references to GDAS skills
+that are not installed here onto the skills of this repository. Nothing else was changed.
+The scripts in these skills are reference code: if you copy one into the game, keep its
+LGPL-3.0 notice, or rewrite it.
