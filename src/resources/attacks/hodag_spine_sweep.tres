@@ -16,3 +16,7 @@ recovery = 0.6
 shake = 0.25
 stamina_cost = 0.0
 reach = 3.0
+cooldown = 2.5
+min_phase = 1
+travel_speed = 0
+aim_cutoff = 0.5

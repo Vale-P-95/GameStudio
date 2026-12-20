@@ -5,7 +5,8 @@
 ##     --quit-after 120 -s res://tools/godot/capture_scene.gd -- <scene> <steps>
 ## <steps> is a comma list of frame:action, e.g. "20:lock_on,40:move_forward".
 ## Actions: lock_on, dodge, attack_light, attack_heavy, block, move_forward,
-## move_stop. The last frame of the sequence is the evidence screenshot.
+## move_stop, near_creature (puts Wren 6 m in front of the first Creature,
+## facing it). The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
 var _player: Node
@@ -38,7 +39,7 @@ func _physics_process(_delta: float) -> bool:
 
 
 func _apply(action: String) -> void:
-	var input: PlayerInput = _player.input
+	var input: Object = _player.get("input")
 	match action:
 		"lock_on":
 			input.lock_on_pressed = true
@@ -52,6 +53,17 @@ func _apply(action: String) -> void:
 			input.block_held = true
 		"move_forward":
 			input.move = Vector2(0, -1)
+		"near_creature":
+			var creatures := root.find_children("*", "Creature", true, false)
+			if not creatures.is_empty():
+				# Untyped on purpose: typed game classes would compile before the
+				# autoloads exist when this runs as a --script.
+				var creature: Node3D = creatures[0]
+				var forward: Vector3 = creature.call("facing")
+				var spot := creature.global_position + forward * 6.0
+				_player.global_position = spot + Vector3.UP * 0.1
+				var to := creature.global_position - spot
+				_player.get("camera_rig").set("yaw", atan2(-to.x, -to.z))
 		"move_stop":
 			input.move = Vector2.ZERO
 			input.block_held = false
