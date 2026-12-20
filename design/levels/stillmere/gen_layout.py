@@ -49,6 +49,7 @@ PATHS = {
     "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (150, 160), (150, 128)]),
     "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 70)]),
     "mill_creek_path": dict(kind="trail", slice=False, pts=[(-410, -150), (-470, -230), (-520, -300), (-545, -335)]),
+    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 72), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
     "old_goat_path": dict(kind="shortcut", slice=True, pts=[(-410, 308), (-370, 240), (-300, 160), (-262, 125)]),
 }
 STREAM = [(-500, 330), (-430, 375), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 350), (40, 310), (70, 262), (100, 215), (108, 182)]
@@ -67,6 +68,7 @@ POIS = [
     poi("S02", "Plank Bridge", "Approach", "S", "vista", -145, 442, 8, note="Primo ponte sul torrente Slow; da qui si vede il bagliore del villaggio"),
     poi("S03", "Chancery Notice Post", "Approach", "S", "lore", -168, 330, 6, lore=["Chancery notice"], note="Avviso incollato su avvisi piu vecchi"),
     poi("S04a", "Landing Stone and Dock", "The Landing", "S", "quest", -195, 72, 14, ["M-01", "M-04"], ["s1_landing", "s3_letter", "s4_redactor", "s4_choice"], ["Stone at the landing", "Boatman's pole", "Black bandage"], "Cuore del villaggio: arrivo, lettera, barca della Cancelleria"),
+    poi("S04h", "Punt Mooring (village)", "The Landing", "S", "shortcut", -182, 76, 6, note="Partenza del barchino (traversal di Stillmere): barca a pertica fino al santuario, 260 m"),
     poi("S04b", "Boatmen's Hall", "The Landing", "S", "lore", -250, 60, 9, lore=["Boatmen's tally", "Fair bill", "Things people say"], note="Stanza unica 8x6 m, facoltativa"),
     poi("S04c", "Oldest House", "The Landing", "S", "lore", -270, 88, 8, ["S-AQ3"], lore=["Lintel inscription", "Herder's cheese"], note="Architrave con l'uomo selvatico dipinto"),
     poi("S04d", "Drying Racks", "The Landing", "S", "quest", -225, 105, 10, ["M-04", "S-AQ1"], ["s4_gran"], ["Letter never sent"], "Pim racconta la versione di Gran"),
@@ -96,6 +98,7 @@ POIS = [
     poi("S09a", "Stream Footbridge", "Shore Road", "S", "vista", 110, 207, 6, note="Passerella sul tratto finale dello Slow"),
     poi("S09b", "Bone Shrine", "Shore Road", "S", "lore", 150, 128, 12, ["M-04"], ["s4_binding"], ["Shrine inscription"], "Santuario con la costola alta piu di una porta. Banco di approdo finale di Tarantasio"),
     poi("S09c", "Shrine Lantern (R3) and Pim's Perch", "Shore Road", "S", "rest", 145, 175, 8, ["M-04"], ["s4_pim_shout"], note="Sosta prima del boss; Pim grida da qui"),
+    poi("S09f", "Punt Mooring (shrine)", "Shore Road", "S", "shortcut", 128, 148, 6, note="Arrivo del barchino accanto al santuario"),
     poi("S09d", "Bark Groves", "Shore Road", "S", "item", -120, 165, 8, lore=["Fever bark"], note="Corteccia della febbre; secondo gruppo vicino al santuario (120, 188)"),
     poi("S09e", "Keep Road Barrier", "Shore Road", "S", "barrier", 395, 58, 10, lore=["Serpent token", "Keep gate motto"], note="Causeway allagato e canne gialle: chiuso fino a M-03"),
     poi("S10", "The Hollow (Tarantasio arena)", "The Hollow", "S", "creature", 60, 10, 170, ["M-04"], ["s4_binding"], note="Arena di Tarantasio"),
@@ -376,7 +379,7 @@ def svg_map(h, out_path, data):
     # torrente
     A('<polyline points="%s" fill="none" stroke="#5e97bd" stroke-width="%.1f" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>' % (m.pts(STREAM), 7 * s))
     # percorsi
-    style = dict(road=("#7a5a33", 7, ""), trail=("#7a5a33", 3.2, "6 3"), tracking=("#c06a00", 3.2, "2 4"), boardwalk=("#3b2a17", 4.5, "3 1.5"), shortcut=("#c26b1a", 3.2, "7 3"))
+    style = dict(road=("#7a5a33", 7, ""), trail=("#7a5a33", 3.2, "6 3"), tracking=("#c06a00", 3.2, "2 4"), boardwalk=("#3b2a17", 4.5, "3 1.5"), shortcut=("#c26b1a", 3.2, "7 3"), punt=("#1f5f8b", 3.2, "1 4"))
     for nm, p in PATHS.items():
         col, w, dash = style[p["kind"]]
         op = 1 if p["slice"] else 0.55
@@ -449,7 +452,7 @@ def svg_map(h, out_path, data):
         A('<text x="%d" y="%d" font-size="11.5">%s</text>' % (lx + 22, y, t)); y += 17
     A('<circle cx="%d" cy="%d" r="6" fill="#fff" stroke="#777" stroke-dasharray="3 2"/><text x="%d" y="%d" font-size="11.5">Gioco completo (spazio riservato, solo sagoma)</text>' % (lx + 6, y - 4, lx + 22, y)); y += 17
     items = [("#8a5a00", "line", "Percorso critico dello slice (numerato)"), ("#7a5a33", "road", "Strada"), ("#3b2a17", "plank", "Passerella di tavole"),
-             ("#c06a00", "dot", "Sentiero del tracciamento (tracce di cervo)"), ("#c26b1a", "dash", "Scorciatoia (si apre dall'altro lato)"), ("#5e97bd", "line", "Torrente Slow")]
+             ("#c06a00", "dot", "Sentiero del tracciamento (tracce di cervo)"), ("#c26b1a", "dash", "Scorciatoia (si apre dall'altro lato)"), ("#1f5f8b", "dot", "Rotta del barchino (punt)"), ("#5e97bd", "line", "Torrente Slow")]
     for col, k, t in items:
         dash = {"line": "", "road": "", "plank": "3 1.5", "dot": "2 4", "dash": "7 3"}[k]
         A('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="4" stroke-dasharray="%s"/><text x="%d" y="%d" font-size="11.5">%s</text>' % (lx, y - 4, lx + 16, y - 4, col, dash, lx + 22, y, t)); y += 17

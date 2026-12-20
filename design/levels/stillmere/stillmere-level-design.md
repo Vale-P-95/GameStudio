@@ -11,7 +11,7 @@ Prima terra di *The Last Word of the Bestiary* e livello del vertical slice (pro
 | `stillmere_layout.json` | Fonte dati per Godot: POI con coordinate e quota, percorsi, arene, percorso critico |
 | `gen_layout.py` | Genera mappa, arene, JSON e heightmap `stillmere_height.r16` (4,7 MB, non versionata). Lanciarlo dopo ogni modifica al layout |
 
-Fonti usate: `design/narrative/` (scaletta, `vertical-slice.md`, `vertical-slice-script.md`, `lore-stillmere.md`, `story-bible.md`, `regioni-e-creature.md`, `missioni.md`), `docs/quest-registry.md`, `docs/world-lore.md`, `design/bestiary/bestiario.md` (schede di hodag, kappa, Tarantasio, uomo selvatico), `design/art/esplorazione-stile.md`, ADR 0001 e 0002. `design/mechanics/` e `design/art/` (art bible) non esistono ancora: tutto ciò che dipende da loro è marcato **[da allineare]**.
+Fonti usate: `design/narrative/` (scaletta, `vertical-slice.md`, `vertical-slice-script.md`, `lore-stillmere.md`, `story-bible.md`, `regioni-e-creature.md`, `missioni.md`), `docs/quest-registry.md`, `docs/world-lore.md`, `design/bestiary/bestiario.md` (schede di hodag, kappa, Tarantasio, uomo selvatico), `design/art/esplorazione-stile.md`, ADR 0001 e 0002. `design/mechanics/meccaniche-di-gioco.md` (PR 31 e 40), allineato il 20 dicembre 2026. L'art bible non esiste ancora: ciò che ne dipende è marcato **[da allineare]**.
 
 Convenzioni: coordinate Godot (X est, Z sud, nord = -Z, Y su), 1 unità = 1 m, origine al centro del terreno, acqua a Y = 0. `S` = nel vertical slice, `F` = gioco completo (si riserva lo spazio, si costruisce solo la sagoma).
 
@@ -79,7 +79,7 @@ La mappa è `stillmere_map.png`/`.svg`. I valori esatti sono in `stillmere_layou
 | Misura | Valore | Motivo |
 | --- | --- | --- |
 | Terreno totale | 1.536 × 1.536 m (6 × 6 regioni Terrain3D da 256 m, 1 m per vertice) | Potenza di 2, memoria ridotta (circa 30 MB di regioni) |
-| Nucleo giocabile di Stillmere (gioco completo) | 1,2 × 1,2 km | Il resto è cresta di bordo e nebbia |
+| Nucleo giocabile di Stillmere (gioco completo) | 1,2 × 1,2 km dentro un terreno di 1,5 km | Le meccaniche fissano Stillmere a circa 1,5 × 1,5 km: il resto è cresta di bordo e nebbia |
 | Area giocabile del vertical slice | circa 0,67 km² | Metà del nucleo: il lago nord, la rocca e il mulino sono fuori |
 | Percorso critico | 3.174 m, 8 tratti | Vedi sotto |
 | Distanza massima tra percorso critico e un POI dello slice | 113 m (circa 25 secondi a 4,5 m/s) | Obiettivo della skill open-world: un POI ogni 30 secondi |
@@ -134,6 +134,7 @@ Dopo il binding la scena `s4_redactor` parte con dissolvenza sul molo S04a, senz
 | --- | --- | --- |
 | Old goat path | Radura dell'uomo selvatico → villaggio, 237 m | Si apre dal basso: una corda cala dal sentiero la prima volta che si scende. Scorciatoia in discesa, unidirezionale finché non si arriva dall'alto |
 | Causeway dei barcaioli | Villaggio → santuario sul lato lago | Si attraversa una volta camminando; poi compare l'asse mancante |
+| **Barchino (punt)**, rotta `punt_lane` | Molo S04h → santuario S09f, 260 m (a piedi 440 m) | Traversal tipico di Stillmere (meccaniche): barca a pertica solo su canali e lago. Si prende dai barcaioli dopo la prima caccia. Mai obbligatorio |
 | Pontile S02 → binario delle canne | Ponte → pista del cervo | Libera dall'inizio, ma poco segnalata: premia chi esplora |
 | Posti di ormeggio (8) in The Hollow | Isole del lago | Richiedono **River grip** (Passo del kappa). Mai sul percorso critico |
 | Belvedere S07g | Collina a ovest | Facoltativo: primo sguardo su tutta la terra |
@@ -146,6 +147,8 @@ Dopo il binding la scena `s4_redactor` parte con dissolvenza sul molo S04a, senz
 | R4 | Fuoco dei boscaioli, Cut Woods (-345, -100) | Subito prima dell'hodag |
 | R2 | Fuoco del mandriano, guado (45, 372) | Prima del kappa |
 | R3 | Lanterna del santuario (145, 175) | Prima del boss |
+
+Il viaggio rapido (meccaniche) è solo tra rifugi già letti: nello slice due, **R1 e R3**, via barchino dei barcaioli. R1 ha il **banco del rifugio** (esche e bende).
 
 Distanza massima tra due soste lungo il percorso critico: circa 520 m (da R1 a R2 passando dal bosco). In ogni sosta niente combattimento.
 
@@ -188,7 +191,7 @@ L'elenco completo con coordinate e quota è nel JSON (43 POI, 36 dello slice). Q
 | S06b Gouged Stumps | Ceppi con due solchi alla stessa altezza | `s1_tracks_found` | Linea di pagina: "Horned, with a row of spines" |
 | S06c Reek Vent | Nube gialla bassa, odore | `s1_smell_found` | Linea: "A sickening smell goes before it" |
 | S06d Woodcutters' Lookout | Piattaforma a 3 m sulla radura | `s1_bellow_heard` | Linea: "Hides in marsh and cut woods..." |
-| S06f Fuoco R4 | | | |
+| S06f Fuoco R4 | Il bosco tagliato è dove si trova la pertica con roncola in asta (famiglia Pole), prima arma dello slice | | |
 | S06g Hodag Lair | Cassa da fiera di legno e filo di ferro, tenda a brandelli | | "wood and wire. We had all seen it move": la tana è il trucco dell'hodag raccontato dal mercante |
 | S06e Cut Clearing | Arena | `s1_first_wound` (sangue nero), `s1_binding` | |
 
@@ -247,7 +250,7 @@ Nello slice sono giocabili M-01, M-02, M-04 (M-00 è nell'Archivio, M-03 è rima
 
 ## 4. Arene e habitat
 
-Le piante sono in `stillmere_arenas.png`. Le misure dei mostri sono proposte coerenti con le schede (hodag "grande", kappa "piccola", Tarantasio "enorme") **[da allineare con design/bestiary e meccaniche]**.
+Le piante sono in `stillmere_arenas.png`. Le misure dei mostri sono proposte coerenti con le schede (hodag "grande", kappa "piccola", Tarantasio "enorme") (da confermare con gli asset).
 
 ### 4.1 Hodag: Cut Clearing (S06e)
 
@@ -279,31 +282,38 @@ Le piante sono in `stillmere_arenas.png`. Le misure dei mostri sono proposte coe
 
 ### 4.3 Tarantasio: The Hollow (S10)
 
-Il drago (circa 28 m di lunghezza, testa a 3 m sul pelo dell'acqua nei punti bassi). Tre fasi, una per zona. Il combattimento è del documento di meccaniche; qui i requisiti di spazio.
+Il drago (circa 28 m di lunghezza, testa a 3 m sul pelo dell'acqua nei punti bassi). Le tre fasi sono quelle di `meccaniche-di-gioco.md`, una per riga della pagina ("Devours. Fouls the air. Kill."). Qui lo spazio che ogni fase chiede.
+
+| Fase (meccaniche) | Cosa chiede al livello | Dove |
+| --- | --- | --- |
+| 1. *Devours*: assalti dalle canne, morsi e affondi rapidi | Canne alte da cui esce, increspature leggibili sull'acqua, bordi dove schivare | Isole di canne verdi I1-I7 e piattaforma di acque basse. Il giocatore si muove a piedi o in barchino |
+| 2. *Fouls the air*: nebbia di febbre che toglie stamina; il drago si sposta nella nebbia | Banchi di nebbia gialla, fumo o vento che li disperdono, bersagli per la fionda (sacche del fiato) | Canne gialle Y1-Y5 (si allargano del 30%), **3 bracieri di fumo di canna** sulle isole I1, I3, I5, creste dei relitti come appostamenti per la fionda |
+| 3. *Kill*: si getta sulla riva, cariche e coda non parabili | Una riva su cui si getta, acque basse dove si incaglia e la postura cede, coperture piene | Banco di approdo accanto al santuario (150, 128) e **thin flats** (110, 95). Chi ha studiato le acque basse salta quasi tutta la fase |
 
 | Zona | Quote | Funzione |
 | --- | --- | --- |
-| Bacino profondo, raggio 55 m | -2,6 m | Fase 1. Il drago si muove libero, può immergersi |
-| Scarpata, 55-110 m | da -1,6 a -0,75 m | Passaggio. Il giocatore non può entrare a nuoto (opzione sotto) |
-| Piattaforma di acque basse, 110-170 m | -0,3 / -0,75 m | Acque guadabili al 65%. Qui si combatte a piedi |
-| Thin flats (110, 95), 150 × 80 m | circa -0,35 m | Acque sottili: il drago non può immergersi, è lento, ma il fiato rimane. Fase 2 |
-| Banco di approdo (150, 128), 40 × 24 m | +0,45 m | Fase 3 e binding. Vicino al santuario: il drago si ferma accanto alle ossa |
+| Bacino profondo, raggio 55 m | -2,6 m | Il drago si immerge; per Wren è nuoto con stamina doppia: serve a scappare dal fiato, non a combattere |
+| Scarpata, 55-110 m | da -1,6 a -0,75 m | Passaggio tra bacino e piattaforma |
+| Piattaforma di acque basse, 110-170 m | -0,3 / -0,75 m | Guadabile, lento (lo Stillmere-set dei Passage annulla il rallentamento) |
+| Thin flats (110, 95), 150 × 80 m | circa -0,35 m | Acque sottili: il drago si incaglia |
+| Banco di approdo (150, 128), 40 × 24 m | +0,45 m | Fase 3 e binding |
 
 | Elemento | Quantità | Misura | Ruolo |
 | --- | --- | --- | --- |
-| Isole di canne verdi (I1-I7) | 7 | raggio 8-11 m | Riposo, vista, copertura bassa |
-| Canne gialle (Y1-Y5) | 5 | raggio 12-16 m | Febbre: accumulo di malattia a chi ci resta. Si allargano del 30% in fase 2 |
-| Relitti (W1-W4) | 4 | 9 × 3 m, alti 2,5 m | **Coperture piene** contro cariche e coda |
-| Pali d'ormeggio (M1-M8) | 8 | | Ancoraggi del River grip, per scappare dal fiato |
-| Perch di Pim | 1 | (145, 175) | Bordo sicuro, nessun effetto malattia. Pim grida da qui quando il giocatore sta nelle canne gialle (`s4_pim_shout`) |
+| Isole di canne verdi (I1-I7) | 7 | raggio 8-11 m | Riposo, vista, coperture basse |
+| Canne gialle (Y1-Y5) | 5 | raggio 12-16 m | Fiato: tolgono stamina a chi ci resta |
+| Relitti (W1-W4) | 4 | 9 × 3 m, alti 2,5 m | **Coperture piene** (nessun attacco colpisce attraverso le coperture) |
+| Pali d'ormeggio (M1-M8) | 8 | | Ancoraggi del River grip e attracchi del barchino |
+| Bracieri di fumo | 3 | | Disperdono la nebbia (fase 2) |
+| Perch di Pim | 1 | (145, 175) | Bordo sicuro e sosta R3. Pim grida da qui (`s4_pim_shout`) |
 
-**Accessi:** spit del santuario (principale, 150, 190), guado a ovest dal molo (-190, 70), causeway sud (40, 228). Il percorso a piedi dal molo costa 70 secondi di guado: è il tempo di prepararsi.
+**Accessi:** spit del santuario (principale, 150, 190), barchino da S04h, guado a ovest dal molo (-190, 70), causeway sud (40, 228).
 
-**Leggibilità del fiato.** Il fiato si vede: nube giallastra bassa, canne che ingialliscono dove passa, cielo coperto con tinta calda. Il giocatore non può mai respirare "al buio" della sua pagina.
+**Leggibilità.** Il fiato si vede (nube gialla bassa, canne che ingialliscono). I segnali d'attacco hanno luce propria (bianco parabile, rosso inchiostro da schivare, regola delle meccaniche): il fondale del lago è quindi scuro e desaturato, per non coprirli.
 
-**Due modi di vincere** (da M-04): lotta in acque profonde (più spazio, più pericolo), oppure attirarlo nelle acque basse (meno spazio per lui, ma canne gialle e fiato). **Opzione B, da approvare:** due vecchie paratie di drenaggio (60, 195), (-30, 185) abbassano l'acqua di 0,4 m. Rispecchia il racconto (teme chi prosciuga le paludi) senza dire che il lago prosciugato uccide il drago. Se Valerio la scarta, resta il solo attirarlo.
+**Resolve e racconto.** Le azioni "dal racconto" abbassano molto la Resolve (meccaniche): per Tarantasio sono le acque basse. Il livello le rende premianti: sulle thin flats l'incaglio dà una finestra lunga.
 
-**Nuoto** **[da allineare]**: il livello presume acque guadabili fino a 0,9 m e acque profonde (>1,3 m) non attraversabili a piedi. Se le meccaniche prevedono il nuoto, il bacino è il luogo giusto (lento, senza attacchi, senza annegamento). Se non lo prevedono, il bacino è un vuoto tattico: il giocatore ci arriva solo col River grip.
+**Opzione B, da approvare:** due paratie di drenaggio (60, 195), (-30, 185) abbassano l'acqua di 0,4 m e allargano le thin flats. Rispecchia il racconto (teme chi prosciuga le paludi) senza dire che il drago muore per questo.
 
 ### 4.4 Altre creature del livello (non nello slice)
 
@@ -317,21 +327,23 @@ L'arena si ricostruisce con la pagina riscritta: se vince la versione dei barcai
 
 ## 5. Specifiche tecniche
 
-### 5.1 Scala e metriche del giocatore **[da allineare con design/mechanics]**
+### 5.1 Scala e metriche del giocatore
 
-Valori proposti. Vanno misurati sul controller reale con il test di salto della skill `level-design` (adattato a `CharacterBody3D`) prima di fissare qualsiasi spazio sul percorso critico.
+Valori in parte presi da `meccaniche-di-gioco.md` (scavalco, nuoto, schivata, arrampicata, barchino), in parte proposti (velocità, salto). Vanno misurati sul controller reale con il test di salto della skill `level-design` (adattato a `CharacterBody3D`) prima di fissare qualsiasi spazio sul percorso critico.
 
 | Metrica | Valore proposto | Uso nel livello |
 | --- | --- | --- |
 | Capsula | raggio 0,35 m, altezza 1,75 m | Porte 1,1 × 2,1 m |
-| Cammino / corsa / sprint | 2,0 / 4,5 / 6,5 m/s | Tempi di percorso |
-| Salto | apice circa 1,1 m, gittata di corsa circa 3,6 m | Vuoti obbligatori ≤ 2,5 m (0,7 della gittata), facoltativi ≤ 3,3 m |
+| Cammino / corsa / sprint | 2,0 / 4,5 / 6,5 m/s (lo sprint consuma stamina) | Tempi di percorso: la corsa è la base |
+| Salto | Salto basso, senza doppio salto (meccaniche). Apice circa 1,1 m, gittata di corsa circa 3,6 m da misurare | Vuoti obbligatori ≤ 2,5 m (0,7 della gittata), facoltativi ≤ 3,3 m |
 | Scalino automatico | 0,35 m | Soglie delle case |
-| Ostacolo scavalcabile | ≤ 0,9 m | Tronchi e ceppi |
+| Scavalco automatico | ≤ 1,2 m (meccaniche) | Tronchi, ceppi, parapetti |
+| Schivata | 20 stamina, 0,25 s di invulnerabilità | Corridoi di carica larghi almeno 3 m |
+| Arrampicata | Solo superfici segnate dal mondo (scale di corda, travi) | Belvedere S06d con scala di corda |
 | Pendenza camminabile | ≤ 40° | Colline, scarpate |
 | Acque basse (≤ 0,4 m) | 85% | Pozze |
 | Acque guadabili (0,4-0,9 m) | 65%, niente sprint | Piattaforma del lago |
-| Acque profonde (> 1,3 m) | non attraversabile a piedi | Bacino |
+| Acque profonde (> 1,3 m) | Si nuota consumando stamina; per l'inchiostro il doppio (Inkweight) | Bacino: attraversabile, ma costoso e senza combattere |
 | Camera | Terza persona (Phantom Camera), braccio 4,0 m, minimo 2,2 m, FOV 65° | Canne ≤ 1,3 m lungo i percorsi, canne alte 2,5 m solo nelle zone vietate; le canne **non** collidono con la camera (layer dedicato) |
 
 ### 5.2 Griglia e moduli
@@ -454,6 +466,8 @@ Non ho cambiato trama né meccaniche. Segnalo.
 
 ### Conflitti con la trama
 
+Il 20 dicembre 2026 la sessione trama prende in carico i punti 1, 2 e 3; la scheda di Tarantasio è già corretta (PR 39).
+
 | # | Cosa | Dove | Come l'ho trattato |
 | --- | --- | --- | --- |
 | 1 | M-04 richiede M-03 nel registro, ma lo slice salta M-03 e dà solo la lettera | `docs/quest-registry.md` vs `vertical-slice-script.md` | Il livello lascia la rocca chiusa. Va annotato nel registro che nello slice il prerequisito di M-04 è M-02 |
@@ -462,9 +476,11 @@ Non ho cambiato trama né meccaniche. Segnalo.
 | 4 | Lo script dice "tre pagine in sei giorni", mentre lo slice dura 3-4 giorni di gioco | `vertical-slice-script.md` | Il livello usa preset di luce per scena, quindi il numero esatto dei giorni non incide |
 | 5 | `s4_wild_man_catalogue` dice "aspetta sul sentiero" senza dire dove | script | Messo al Trailhead S07a, a 110 m dal molo |
 
-### Dubbi aperti per le meccaniche
+### Allineamento con le meccaniche (fatto il 20 dicembre 2026)
 
-Nuoto e acque profonde (4.3), barche (assenti: il livello non ne richiede), misure del giocatore (5.1), effetto preciso di Bellow e River grip (2.7), malattia da febbre come misuratore o come stato, e struttura delle fasi del boss.
+Allineati a `meccaniche-di-gioco.md`: scavalco a 1,2 m, nuoto con stamina (doppia per l'inchiostro), barchino come traversal di Stillmere, viaggio rapido tra due rifugi, tre fasi di Tarantasio (*Devours*, *Fouls the air*, *Kill*), pertica trovata nel bosco tagliato, nessuna minimappa, nessuna pioggia forte nello slice.
+
+Ancora aperti: velocità e salto veri (da misurare, passo 1 del blockout), quanta stamina toglie la nebbia di febbre, se il barchino si pilota in combattimento (qui: no), e la dimensione di Stillmere, che le meccaniche danno a circa 1,5 × 1,5 km (il terreno è 1,5 km, il nucleo giocabile 1,2).
 
 ### Decisioni per Valerio
 

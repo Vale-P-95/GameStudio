@@ -379,6 +379,33 @@
     ]
    ]
   },
+  "punt_lane": {
+   "kind": "punt",
+   "slice": true,
+   "length_m": 313,
+   "pts": [
+    [
+     -180,
+     72
+    ],
+    [
+     -110,
+     95
+    ],
+    [
+     -40,
+     125
+    ],
+    [
+     50,
+     150
+    ],
+    [
+     120,
+     145
+    ]
+   ]
+  },
   "old_goat_path": {
    "kind": "shortcut",
    "slice": true,
@@ -530,6 +557,21 @@
    ],
    "note": "Cuore del villaggio: arrivo, lettera, barca della Cancelleria",
    "y": 0.95
+  },
+  {
+   "id": "S04h",
+   "name": "Punt Mooring (village)",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "shortcut",
+   "x": -182,
+   "z": 76,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Partenza del barchino (traversal di Stillmere): barca a pertica fino al santuario, 260 m",
+   "y": 0.78
   },
   {
    "id": "S04b",
@@ -1069,6 +1111,21 @@
    "lore": [],
    "note": "Sosta prima del boss; Pim grida da qui",
    "y": 0.49
+  },
+  {
+   "id": "S09f",
+   "name": "Punt Mooring (shrine)",
+   "zone": "Shore Road",
+   "phase": "S",
+   "kind": "shortcut",
+   "x": 128,
+   "z": 148,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Arrivo del barchino accanto al santuario",
+   "y": -0.23
   },
   {
    "id": "S09d",
