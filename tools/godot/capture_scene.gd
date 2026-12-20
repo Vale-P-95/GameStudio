@@ -6,7 +6,8 @@
 ## <steps> is a comma list of frame:action, e.g. "20:lock_on,40:move_forward".
 ## Actions: lock_on, dodge, attack_light, attack_heavy, block, move_forward,
 ## move_stop, near_creature (puts Wren 6 m in front of the first Creature,
-## facing it). The last frame of the sequence is the evidence screenshot.
+## facing it), close_creature (same, 2.2 m), yield_creature (Resolve to 0),
+## interact (holds the formula button), bestiary (opens the book). The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
 var _player: Node
@@ -54,16 +55,38 @@ func _apply(action: String) -> void:
 		"move_forward":
 			input.move = Vector2(0, -1)
 		"near_creature":
-			var creatures := root.find_children("*", "Creature", true, false)
-			if not creatures.is_empty():
-				# Untyped on purpose: typed game classes would compile before the
-				# autoloads exist when this runs as a --script.
-				var creature: Node3D = creatures[0]
-				var forward: Vector3 = creature.call("facing")
-				var spot := creature.global_position + forward * 6.0
-				_player.global_position = spot + Vector3.UP * 0.1
-				var to := creature.global_position - spot
-				_player.get("camera_rig").set("yaw", atan2(-to.x, -to.z))
+			_place_near_creature(6.0)
+		"close_creature":
+			_place_near_creature(2.2)
+		"yield_creature":
+			var creature := _first_creature()
+			if creature != null:
+				var resolve: Object = creature.get("resolve")
+				resolve.call("apply_tale_action", resolve.get("max_resolve"))
+		"interact":
+			input.interact_held = true
+		"bestiary":
+			var panels := root.find_children("*", "BestiaryPanel", true, false)
+			if not panels.is_empty():
+				panels[0].call("toggle")
 		"move_stop":
 			input.move = Vector2.ZERO
 			input.block_held = false
+
+
+func _first_creature() -> Node3D:
+	var creatures := root.find_children("*", "Creature", true, false)
+	return creatures[0] if not creatures.is_empty() else null
+
+
+func _place_near_creature(distance: float) -> void:
+	# Untyped on purpose: typed game classes would compile before the
+	# autoloads exist when this runs as a --script.
+	var creature := _first_creature()
+	if creature == null:
+		return
+	var forward: Vector3 = creature.call("facing")
+	var spot := creature.global_position + forward * distance
+	_player.global_position = spot + Vector3.UP * 0.1
+	var to := creature.global_position - spot
+	_player.get("camera_rig").set("yaw", atan2(-to.x, -to.z))

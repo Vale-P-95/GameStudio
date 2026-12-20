@@ -134,7 +134,7 @@ Dopo il binding la scena `s4_redactor` parte con dissolvenza sul molo S04a, senz
 | --- | --- | --- |
 | Old goat path | Radura dell'uomo selvatico → villaggio, 237 m | Si apre dal basso: una corda cala dal sentiero la prima volta che si scende. Scorciatoia in discesa, unidirezionale finché non si arriva dall'alto |
 | Causeway dei barcaioli | Villaggio → santuario sul lato lago | Si attraversa una volta camminando; poi compare l'asse mancante |
-| **Barchino (punt)**, rotta `punt_lane` | Molo S04h → santuario S09f, 260 m (a piedi 440 m) | Traversal tipico di Stillmere (meccaniche): barca a pertica solo su canali e lago. Si prende dai barcaioli dopo la prima caccia. Mai obbligatorio |
+| **Barchino (punt)**, rotta `punt_lane` | Molo S04h → santuario S09f, 260 m (a piedi 440 m) | Traversal tipico di Stillmere (meccaniche): barca a pertica solo su canali e lago. Si prende dai barcaioli dopo la prima caccia. Mai obbligatorio: **P2, rimandabile dopo lo slice** (I-45), perché il livello non ne dipende |
 | Pontile S02 → binario delle canne | Ponte → pista del cervo | Libera dall'inizio, ma poco segnalata: premia chi esplora |
 | Posti di ormeggio (8) in The Hollow | Isole del lago | Richiedono **River grip** (Passo del kappa). Mai sul percorso critico |
 | Belvedere S07g | Collina a ovest | Facoltativo: primo sguardo su tutta la terra |

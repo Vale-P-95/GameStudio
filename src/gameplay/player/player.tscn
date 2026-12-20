@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://src/gameplay/components/flow_component.gd" id="10_flow"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="11_hitbox"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="12_hurtbox"]
+[ext_resource type="Script" path="res://src/gameplay/bestiary/passage_caster.gd" id="13_passage"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_marker"]
 shading_mode = 0
@@ -114,6 +115,12 @@ script = ExtResource("9_health")
 
 [node name="FlowComponent" type="Node" parent="."]
 script = ExtResource("10_flow")
+
+[node name="PassageCaster" type="Node" parent="." node_paths=PackedStringArray("flow", "health", "origin_node")]
+script = ExtResource("13_passage")
+flow = NodePath("../FlowComponent")
+health = NodePath("../HealthComponent")
+origin_node = NodePath("..")
 
 [node name="StaminaComponent" type="Node" parent="."]
 script = ExtResource("3_stamina")

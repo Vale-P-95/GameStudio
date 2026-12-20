@@ -15,6 +15,8 @@ signal hit_received(info: DamageInfo)
 @export var damageable: Node
 ## Node that owns this hurtbox. Defaults to the scene owner.
 @export var receiver: Node
+## Wins over the receiver's other hurtboxes hit by the same swing.
+@export var hit_priority := 0
 
 
 func _ready() -> void:
