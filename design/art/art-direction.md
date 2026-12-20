@@ -46,7 +46,7 @@ Esito della prima tornata (vedi `esplorazione-stile.md`): 04, 05, 08 e 09 sono q
 **Raccomandazione D1: non scegliere uno solo, assegnare un ruolo a ciascuno.**
 
 - **Mondo e creature: 09 + 04.** Mesh semplici e morbide, materiali dipinti a mano come nel 09 (economici, adatti all'AI), con la resa leggera del 04: grana di carta sullo schermo, pigmento che si accumula nelle ombre, bordi appena sfumati. Tilt-shift escluso.
-- **Linee e magia: 08.** Contorno a inchiostro sulle creature e sugli oggetti interagibili (inverted hull, vedi sezione 6) e tutto ciò che è scritto con l'inchiostro vivo: poteri, stati delle pagine, filo d'oro. L'inchiostro è l'unico elemento emissivo del gioco.
+- **Linee e magia: 08.** Il contorno è un tratto d'incisione e di miniatura, a spessore variabile con tratto netto, mai un pennello sumi-e: il tratto a pennello è il riconoscimento di Okami e va evitato (idea I-19). Contorno a inchiostro sulle creature e sugli oggetti interagibili (inverted hull, vedi sezione 6) e tutto ciò che è scritto con l'inchiostro vivo: poteri, stati delle pagine, filo d'oro. L'inchiostro è l'unico elemento emissivo del gioco.
 - **Libro e interfaccia: 05.** Tavole del Bestiario e menu in stile incisione colorata a mano. Qui lo shader di tratteggio non è un costo, perché sono immagini e non una scena.
 
 Perché funziona: il giocatore vede il mondo dipinto e leggibile, e vede il *libro* quando guarda il Bestiario o usa l'inchiostro. Il passaggio tra i due è la metafora del gioco.
@@ -137,6 +137,8 @@ Scena completa a 1080p / 60 fps: **2–3 milioni di triangoli visibili**, **max 
 | **Tagliata** | Le parti che la pagina ha dimenticato sono **bianco carta**, con bordo strappato e piccola cucitura. La creatura è incompleta e *si muove peggio*, non solo ha un aspetto diverso | Akhlut tagliato: ha solo il corpo da lupo, la parte da orca è bianca |
 | **Redatta** | Barre nere piatte su gran parte del corpo, righe da modulo; la creatura obbedisce | Guardia di Lady Ilda |
 | **Corretta** | Forme raddrizzate, grigio Cancelleria, segni rossi da correttore | Kelpie di Lady Ilda, nue |
+
+**Il bianco non è mai solo colore (idea I-39).** Le parti tagliate hanno sempre anche una trama a sottili righe parallele (tratteggio) e un bordo strappato con cucitura, così si leggono con daltonismo o poca vista; le barre nere della redazione hanno righe da modulo. La parte tagliata ha inoltre un suono di carta che si strappa quando compare o si colpisce: lo specifica la sessione audio. Canale shader: la maschera R guida sia il bianco sia il tratteggio.
 
 La regola di gioco collegata ai quattro stati è competenza della sessione meccaniche. Qui si fissa solo cosa si vede.
 
