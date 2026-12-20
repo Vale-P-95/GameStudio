@@ -68,6 +68,19 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-027 | 20/12/2026 | Crediti Higgsfield: al massimo 12 crediti per 8 tavole chiave, dopo il verdetto del test Blender | art-direction.md D5 | Approvata |
 | D-028 | 20/12/2026 | Pipeline delle creature: si parte da un concept o modello Higgsfield e si rifinisce a mano in Blender. Prima impressione di Valerio sul Bonnacon: la versione "base Higgsfield + rifinitura" è nettamente migliore | art-direction.md §6 | Provvisoria: da confermare a test chiuso |
 
+### Stillmere e regole (risposte di Valerio, 20/12/2026, "Ok per tutto")
+
+Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime quattro riguardano il livello di Stillmere ([PR 43](https://github.com/Vale-P-95/GameStudio/pull/43)): il dettaglio sta in `design/levels/`, che resta della sessione level design; qui c'è solo la scelta.
+
+| ID | Data | Decisione | Fonte | Stato |
+| --- | --- | --- | --- | --- |
+| D-029 | 20/12/2026 | Tarantasio si attira in acque basse con due paratie di drenaggio | Domanda 1 del coordinatore, PR 43 | Approvata |
+| D-030 | 20/12/2026 | La missione secondaria "Latte e segreti" entra nel vertical slice | Domanda 2 | Approvata |
+| D-031 | 20/12/2026 | La trappola per l'hodag va nel vertical slice | Domanda 3 | Approvata |
+| D-032 | 20/12/2026 | Luce fissa per ogni scena invece del ciclo giorno-notte, per il vertical slice | Domanda 4 | Approvata |
+| D-033 | 20/12/2026 | Il merge autonomo non vale per le PR che fissano scelte di canone senza una decisione di Valerio. Nota all'ADR 0002 sul crafting. Prima di lavorare ogni sessione controlla le PR aperte | Domande 5-8, COORDINATION.md §4 e §8 | Approvata |
+| D-034 | 20/12/2026 | `.github/CODEOWNERS` assegna a `@Vale-P-95`; resta solo il modello di PR italiano; si cancellano i branch `claude/*` già uniti | Domande 6-8 | Approvata, applicata |
+
 ## Proposte aperte (decide Valerio)
 
 Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte insieme, così nessuna si perde.
@@ -75,10 +88,7 @@ Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte
 | ID | Proposta | Da chi | Dove |
 | --- | --- | --- | --- |
 | P-01 | Annotare una creatura libera la rende più vera e può renderla più pericolosa: tensione centrale dell'atto II | Sessione meccaniche | meccaniche §10, punto 6 |
-| P-02 | Correggere `.github/CODEOWNERS`: assegna ogni modifica a `@Donchitos`, che è l'autore del framework di partenza, non un membro del progetto. Proposta: `* @Vale-P-95` | Sessione coordinamento | questo file |
-| P-03 | Tenere un solo modello di PR: `.github/PULL_REQUEST_TEMPLATE.md` (inglese, del framework) e `.github/pull_request_template.md` (italiano) coesistono. Proposta: tenere l'italiano | Sessione coordinamento | `.github/` |
-| P-04 | Sostituire l'avvertenza della ADR 0002 ("per crescere ed equipaggiarsi") con un rimando a D-020, senza riscrivere la ADR accettata: una riga di nota in fondo | Sessione coordinamento | ADR 0002, meccaniche §10 conflitto 1 |
-| P-05 | Cancellare i branch `claude/*` già uniti a `main` (ne restano una quindicina sul repository) | Sessione coordinamento | repository |
+| P-05 | Cancellare i branch `claude/*` con PR già unita e nessuna PR aperta: `blender-mcp-setup`, `style-exploration`, `higgsfield-prompt-rule`, `project-thread-bfz6dc`, `-d6j43p`, `-hle6fu`, `-oiy05p`, più `-ilaake` e `-tovm5n` a lavoro finito. Approvata da Valerio (D-034) ma bloccata dalle sessioni cloud: va fatta da GitHub o dal PC. I branch senza PR (`bonnacon-*`, `-1fe9o9`, `-aox44q`, `-cz01gz`, `-e8vjmu`, `-e95kzn`, `-kyoece`, `-xlcbha`) vanno controllati a mano prima | Sessione coordinamento | repository |
 | P-06 | Dopo ogni PR di una sessione che tocca il canone, aggiungere in `design/registry/entities.yaml` i fatti che compaiono in più documenti (nomi, numeri, luoghi) | Sessione coordinamento | COORDINATION.md §6 |
 
 ## Conflitti noti
@@ -97,7 +107,7 @@ Un conflitto si chiude con la decisione di Valerio o con il documento di livello
 | C-08 | Gli ADR: lo standard del framework li mette in `docs/architecture/`, il repository li tiene in `docs/decisions/` | Coordinamento | Risolto: `docs/decisions/` (COORDINATION.md §6) |
 | C-09 | `docs/SKILLS.md` rimandava a `design/ui-ux/blender-mcp.md`, che non esiste (il file è `docs/tools/blender-mcp.md`) | Coordinamento | Risolto in questa PR |
 | C-10 | `design/README.md` non elencava `bestiary/`, `art/` e `registry/` | Coordinamento | Risolto in questa PR |
-| C-11 | ADR 0002 ("per crescere ed equipaggiarsi") contro D-020 (niente parti staccate) | Valerio | Aperto fino a P-04 |
+| C-11 | ADR 0002 ("per crescere ed equipaggiarsi") contro D-020 (niente parti staccate) | Valerio | Risolto: nota in fondo alla ADR 0002 (D-033) |
 | C-12 | Una sola riga di `docs/SKILLS.md` indica `help` come nome vecchio, ma la skill `help` esiste ancora in `.claude/skills/` (ci sono anche `dev-story`, `story-done`, `launch-checklist`) | Coordinamento | Da verificare alla prossima revisione della mappa |
 
 ## Come aggiungere una voce
