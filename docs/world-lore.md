@@ -5,7 +5,7 @@ Canone **provvisorio**, distillato da [design/narrative/trama.md](../design/narr
 ## World Overview
 
 - **Mondo:** le Bound Lands, un medioevo interamente inventato. La Terra, i suoi popoli e le sue culture non esistono e non vengono mai nominati.
-- **L'unica cosa strana:** un racconto ripetuto a lungo prende corpo. Le creature nascono dalla terra e dalle storie che la gente si tramanda. Un racconto scritto con l'inchiostro vivo resta fermo e si può chiudere in un libro: il Bestiario.
+- **L'unica cosa strana:** l'inchiostro vivo. Affiora dalla terra in pochi luoghi (sorgenti, in inglese *inkwell*) e lì prende vita qualcosa di vero ma senza forma. Chi lo incontra racconta ciò che ha visto, e il racconto gli dà forma: la creatura diventa ciò che di lei si racconta. Prima la creatura, poi il racconto (D-042). Un racconto scritto con l'inchiostro vivo resta fermo e si può chiudere in un libro: il Bestiario.
 - **Creature:** ispirate ai miti reali e fedeli in aspetto, comportamento, ambiente e storia. Nel gioco appartengono solo ai luoghi in cui vivono.
 - **Temi:** chi ha il diritto di scrivere la storia di un altro; conoscere prima di cacciare; essere scritti e scegliere lo stesso.
 - **Tono:** fiabesco, malinconico, concreto. Un mondo artigianale di carta, inchiostro, filo e colla. Ironia lieve nelle creature minori.
@@ -205,3 +205,15 @@ Fonte: `design/narrative/macrotrama-rivista.md` e le schede dei capitoli.
 - Bonnacon: la pagina dice solo "Burns." Chi lo insegue da dietro trova la scia. Si cataloga offrendogli un pascolo aperto, oppure rincorrendolo sul fianco.
 - Qilin: compare nelle Hollow Plains all'alba dopo Khodumodumo, solo se in S-PI1 il campo è tornato a chi ne aveva diritto. Nell'epilogo uno attraversa il cortile della Cancelleria a Scrivenhold.
 - Tatzelwurm: ne esiste uno solo. Quello corretto degli anziani delle Eight Vales, sciolta la correzione, torna la creatura schiva del racconto e resta al valico.
+
+### Origine delle creature, approvata da Valerio (21 dicembre 2026)
+
+Fonte: `design/narrative/bibbia-narrativa.md`, "Come nasce una creatura".
+
+- L'inchiostro vivo affiora dalla terra in pochi luoghi. Ogni sorgente dà una creatura sola, legata a quel luogo.
+- I racconti della gente sono testimonianze di ciò che è stato visto. Il racconto condiviso dà alla creatura aspetto, abitudini e punto debole.
+- Un racconto breve e spaventato dà una creatura povera e pericolosa. Il nunda nacque così, nella città sul mare.
+- Le creature sono fatte di inchiostro: sanguinano nero e non muoiono mai.
+- L'inchiostro grezzo delle sorgenti non scrive: scrive solo quello che ha già portato un racconto.
+- Scrivenhold sorge sulla sorgente più grande.
+- La formula del catalogare non cambia: "What is told takes shape. What is written stays."

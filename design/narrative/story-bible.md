@@ -10,13 +10,13 @@ In a world where tales take shape and living ink holds them still, the great Bes
 
 ## How the world works
 
-1. Tales that are told long enough take a body.
+1. Living ink wells up from the ground in a few places (inkwells). There it comes alive as something real but shapeless. People who meet it tell what they saw, and the telling gives it shape: a creature becomes what is told of it. The creature comes first, the tale second. A short, frightened tale makes a poor, dangerous creature.
 2. Living ink fixes a tale on a page. Whatever the page says, the creature becomes. A page that says only “savage” gives a creature that is only savage.
 3. Reading a page aloud binds the creature. Cutting the binding stitch frees it.
 4. A cut page shows on the body: parts white as paper. A redacted page shows as black bars. Players must be able to read this at a glance.
 5. Nobody can read their own page. To its owner it looks blank.
 6. Writing a person, rather than a beast, costs the writer their voice.
-7. One body per creature. There is one kappa, one hodag, one Tarantasio.
+7. One body per creature, one creature per inkwell. There is one kappa, one hodag, one Tarantasio.
 8. Only trained readers can read living ink. Everyone else knows the tales by heart, in longer and kinder versions than the pages.
 9. There is no other magic. No prophecy, no chosen one, no bloodline.
 
@@ -85,7 +85,8 @@ In a world where tales take shape and living ink holds them still, the great Bes
 - Every creature has at least one solution that follows its tale. At least one creature per act is won without fighting.
 - The Bestiary page is the progress bar. It fills as the player studies and listens.
 - Reading at rest is the save. Creatures never die: a beaten creature goes down and returns to its page.
-- Living ink is a resource, gained by undoing redactions and spent to write. How it is counted is for the mechanics design. Heavy rain weakens whoever is made of ink.
+- Each creature has an inkwell somewhere in its land: a black spring in a lake bed, under cedar roots, in a cave. It is a place design can use as a landmark. Scrivenhold stands on the largest one.
+- Living ink is a resource, gained by undoing redactions and spent to write. Raw ink from an inkwell cannot write. How it is counted is for the mechanics design. Heavy rain weakens whoever is made of ink.
 - Different people tell different versions. In Act III the player chooses which to write, and the creature changes with it.
 - Wren’s character sheet is a nearly blank page until the midpoint.
 
