@@ -1,0 +1,12 @@
+blender-skills (Blender Agent Skills)
+Copyright (c) 2026 EL4CTEO
+
+Le cartelle `blender-*` (tranne `blender-image-to-3d`) sono copiate senza modifiche da
+https://github.com/EL4CTEO/blender-skills (cartella `skills/`), commit
+164b01d081a3a45920402b527c0dddb4b02a3b14 (16 dicembre 2026).
+Non copiate: `blender-gaussian-splats` e `blender-video-editing` (fuori dallo scopo del gioco);
+`blender-core` le cita ancora nella tabella di instradamento.
+
+Distribuite con licenza MIT (vedi LICENSE-EL4CTEO-blender-skills).
+
+Blender, Godot, Unity, Unreal, Roblox e gli altri prodotti citati sono marchi dei rispettivi proprietari.
