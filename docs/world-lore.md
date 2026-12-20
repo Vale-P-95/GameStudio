@@ -217,3 +217,12 @@ Fonte: `design/narrative/bibbia-narrativa.md`, "Come nasce una creatura".
 - L'inchiostro grezzo delle sorgenti non scrive: scrive solo quello che ha già portato un racconto.
 - Scrivenhold sorge sulla sorgente più grande.
 - La formula del catalogare non cambia: "What is told takes shape. What is written stays."
+
+### Personaggi, dagli archi approvati da Valerio (21 dicembre 2026)
+
+Fonte: `design/narrative/archi-personaggi.md`.
+
+- Tessel viene dai Narrows. Il Bakunawa è il Custode che voleva riportare a casa quando tagliò il filo della rilegatura.
+- L'Autore, Edmer Reed, era lo scrivano di una città sul mare costruita sopra una sorgente di inchiostro vivo. Il nunda ne uscì piccolo, come un gatto che lui portava in braccio. Edmer fu il primo a raccontarlo, e per paura lo raccontò con una parola sola: la creatura diventò quella parola. Non lo creò: lo raccontò male.
+- Master Bren manda a Wren due biglietti durante l'atto II: nei registri rimessi in ordine il nome di Wren continua a mancare.
+- Pim ha dieci anni. È al campo fuori Scrivenhold nel capitolo 12.

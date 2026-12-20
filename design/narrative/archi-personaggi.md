@@ -4,7 +4,7 @@
 
 Fatta con la skill `character-design-narrative`: funzione in gioco, desiderio e difetto, tratti mostrati con azioni, rete delle relazioni su due assi, trasformazione visibile, vita del personaggio quando il giocatore non c’è, controllo dei difetti tipici.
 
-Le voci segnate **(nuovo)** sono proposte che non stanno ancora nelle schede dei capitoli. Sono raccolte in fondo.
+Le voci segnate **(nuovo)** erano proposte: Valerio le ha approvate tutte e cinque il 21 dicembre 2026 (D-043) e ora sono canone. Sono raccolte in fondo.
 
 Numeri dei capitoli: P prologo; 1–4 Stillmere; 5–6 le prime due terre; 7 Pulpwater Mill; 8 ritorno a Stillmere; 9 terza terra; 10 The Narrows; 11 The Floe; 12–13 Scrivenhold.
 
