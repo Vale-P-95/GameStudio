@@ -105,3 +105,11 @@
 # storico git (niente LFS), così il clone funziona anche senza git-lfs.
 addons/**/*.png -filter -diff -merge -text
 addons/**/*.ttf -filter -diff -merge -text
+
+# Librerie native delle GDExtension (LimboAI, Terrain3D): binari pesanti, in LFS.
+# I file .gdextension e .uid accanto restano testo normale.
+addons/limboai/bin/** filter=lfs diff=lfs merge=lfs -text
+addons/terrain_3d/bin/** filter=lfs diff=lfs merge=lfs -text
+addons/*/bin/**/*.gdextension text -filter -diff -merge
+addons/*/bin/**/*.uid text -filter -diff -merge
+addons/*/*.gdextension text

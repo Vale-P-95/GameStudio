@@ -165,7 +165,7 @@ Fonte: [jame581/GodotPrompter](https://github.com/jame581/GodotPrompter), commit
 - `dialogue-manager`: uso dell'addon Dialogue Manager (file `.dialogue`, balloon, condizioni, C#).
 - `phantom-camera`: uso dell'addon Phantom Camera v0.12 (priorità, follow, transizioni).
 - Modifiche: i rimandi alle "Related skills" puntano alle skill di questo repository; nota sulla versione 4.3.0 di Dialogue Manager.
-- Non copiata `limboai`: LimboAI non è ancora installato. **Attenzione**: LimboAI v1.8.1 non funziona con Godot 4.8
+- Non copiata `limboai` (LimboAI è ora installato in `addons/limboai`, v1.8.1: vedi `docs/third-party/godot-addons.md`). **Attenzione**: LimboAI v1.8.1 non funziona con Godot 4.8
   (issue limbonaut/limboai#477, l'editor diventa inutilizzabile); il supporto 4.8 è su `master` ma non ancora in una release.
 
 ---
@@ -240,5 +240,4 @@ Configurato in `.mcp.json` come server `blender`:
 | Libreria completa gd-agentic-skills (184 skill) | Duplica gran parte delle skill Godot esistenti e include Bevy. |
 | MCP for Blender (`ahujasid/blender-mcp`) | Sostituito dal server ufficiale (vedi sopra). |
 | Pandora (database RPG per Godot) | Ancora in alpha secondo il suo README. Il bestiario si fa con `godot-resources` (una Resource per creatura) e il registro entità di CCGS (`design/registry/`). |
-| Terrain3D (addon Godot) | Lo strumento di riferimento per i terreni in Godot (MIT), ma è un'estensione binaria legata alla versione di Godot. Si installa dall'AssetLib quando esiste `project.godot` e la versione di Godot è fissata (vedi `docs/TOOLS.md`). |
 | Skill per terreno e LOD in Godot | Nessuna skill gratuita dedicata trovata oltre a quelle aggiunte; Terrain3D ha una buona documentazione propria. |
