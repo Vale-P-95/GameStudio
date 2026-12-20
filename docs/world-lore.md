@@ -152,5 +152,5 @@ Aggiornamento del 20 dicembre 2026, nomi e testi in inglese:
   - Dopo la correzione di Ostrand l'hodag ha quattro righe nere sulla pagina e sorveglia ciò che gli si ordina.
   - A Stillmere: al guado c'è un palo con scritto "BOW FIRST"; il motto di Wyrmcrest è "Once is proof"; la Cancelleria ha affisso l'ordine di raccontare le bestie "as written".
   - Comparse senza nome: un barcaiolo, un mandriano al guado, un messo e uno scrivano della Cancelleria. La nonna di Pim (Gran) è citata e non compare.
-  - Nomi dei Passi (Bellow, River grip, Marsh breath): proposte narrative, da confermare con il progetto delle meccaniche.
+  - Nomi dei Passi (Bellow, River grip, Marsh breath): confermati dal documento delle meccaniche, `design/mechanics/meccaniche-di-gioco.md`, che ne descrive le tre forme.
 - Nella prima versione giocabile Lady Ilda compare solo con una lettera; Master Bren, Calla, il kelpie corretto (M-03) e le piume del Simurgh sono rimandati al gioco completo.
