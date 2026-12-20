@@ -17,7 +17,7 @@ La configurazione dello script è in `docs/design/gd.config.json`.
 | --- | --- | --- |
 | Salti verso titoli che non esistono | 0 | 0 |
 | Titoli irraggiungibili | 0 | 0 |
-| Variabili scritte e mai lette | 22 su 22 | 16 su 25 |
+| Variabili scritte e mai lette | 19 su 22 | 16 su 25 |
 | Variabili lette e mai scritte | 0 | 2, entrambe scritte dal gioco e non dai dialoghi |
 | Scelte senza alcun effetto | 31 | 26 |
 
