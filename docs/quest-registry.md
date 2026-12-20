@@ -1,0 +1,103 @@
+# Quest Registry
+
+Registro delle missioni, nel formato della skill `quest-narrative-coherence`. La tabella in cui sta una missione è il suo stato. Tutte le missioni sono per ora **bozze** (Planned): il dettaglio è in [design/narrative/missioni.md](../design/narrative/missioni.md), da cui questo file è generato.
+
+## Active Quests
+
+| Quest ID | Name | Type | Quest Giver NPC | Primary Location | Factions Affected | Rewards Summary | Prerequisites | Story Arc |
+|----------|------|------|-----------------|------------------|-------------------|-----------------|---------------|-----------|
+
+## Completed Quests
+
+| Quest ID | Name | Type | Quest Giver NPC | Primary Location | Factions Affected | Rewards Summary | Prerequisites | Story Arc |
+|----------|------|------|-----------------|------------------|-------------------|-----------------|---------------|-----------|
+
+## Planned Quests
+
+| Quest ID | Name | Type | Quest Giver NPC | Primary Location | Factions Affected | Rewards Summary | Prerequisites | Story Arc |
+|----------|------|------|-----------------|------------------|-------------------|-----------------|---------------|-----------|
+| M-00 | L’ultima notte | main | Maestro Bren | L'Archivio | Nessuna | Il Bestiario vuoto | Nessuno | La storia del Bestiario |
+| M-01 | Il primo nome sulla pagina | main | Barcaioli delle Acquemorte | Le Acquemorte | Nessuna | Passo dell’hodag | M-00 | La storia del Bestiario |
+| M-02 | Sai di libro | main | L’uomo selvatico | Le Acquemorte | Nessuna | Passo del kappa, tecniche di tracciamento | M-01 | La storia del Bestiario |
+| M-03 | La guardia che non dorme | main | Dama Ilda | Le Acquemorte | Signori delle terre, Ufficio del Correttore | Prima scorta di inchiostro vivo | M-02 | La storia del Bestiario |
+| M-04 | Il drago del lago | main | Dama Ilda | Le Acquemorte | Signori delle terre, Ufficio del Correttore | Passo di Tarantasio, tre piume del Simurgh | M-03 | La storia del Bestiario |
+| M-05 | Il guardiano dei cedri | main | Signore del bosco | Il Bosco dei Cedri | Signori delle terre, Quelli del filo | Passo di Ḫumbaba, appunti | M-04 | La storia del Bestiario |
+| M-06 | Il ventre della pianura | main | Capifamiglia delle Piane | Le Piane Vuote | Signori delle terre | Passo di Khodumodumo | M-04 | La storia del Bestiario |
+| M-07 | Otto porte, otto tini | main | I due anziani | Le Otto Valli | Signori delle terre | La lama trovata nella coda, Passo del serpente | M-04 | La storia del Bestiario |
+| M-08 | La brutta copia | main | Il Simurgh | La Cartiera | Vecchi archivisti | Riscrivere. La scheda del personaggio si rivela | Due tra M-05, M-06, M-07 | La storia del Bestiario |
+| M-09 | Le prime righe | main | Pim | Le Acquemorte | Signori delle terre | Forma piena del Passo di Tarantasio | M-08 | La storia del Bestiario |
+| M-10 | La luna inghiottita | main | Capi delle due rive | Lo Stretto | Quelli del filo, Signori delle terre | Passo del Bakunawa | M-09 | La storia del Bestiario |
+| M-11 | Tracce sul ghiaccio | main | Cacciatori della Banchisa | La Banchisa | Ufficio del Correttore | Passo dell’akhlut, righe tagliate da Calla | M-09 | La storia del Bestiario |
+| M-12 | Alle porte di Calamo | main | Tessel, oppure Maestro Bren | Calamo | Ufficio del Correttore, Quelli del filo | Passo del nue | M-10 | La storia del Bestiario |
+| M-13 | La prima pagina e l’ultima riga | main | Nessuno | Calamo | Tutte | Il finale | M-12 | La storia del Bestiario |
+| F-01 | L’elenco aggiornato | faction | Calla | Le Acquemorte | Ufficio del Correttore | Inchiostro vivo, fiducia di Calla o del Correttore | M-04 | L'ufficio del Correttore |
+| F-02 | Un taglio pulito | faction | Tessel | Terre dell'atto II | Quelli del filo | Fiducia di Tessel, un rifugio in più | Una tra M-05, M-06, M-07 | Quelli del filo |
+| F-03 | Chi tiene il filo | faction | Tessel | Lo Stretto | Quelli del filo | Decide chi legge la pagina nel finale | M-09, F-02 | Quelli del filo |
+| S-AQ1 | La sorella di Pim | chain | Pim | Le Acquemorte | Nessuna | Appunti sulla rusalka, la versione della nonna per M-09 | M-03 | La famiglia di Pim |
+| S-AQ2 | Il nome dell’anguana | side | Le lavandaie | Le Acquemorte | Nessuna | Passo di esplorazione, oppure appunti e un’alleata | M-02 | Nessuno |
+| S-AQ3 | Latte e segreti | side | I pastori | Le Acquemorte | Nessuna | Tracciamento migliorato | M-02 | L'uomo selvatico |
+| S-BO1 | Lacrime nel sacco | discovery | Un cacciatore | Il Bosco dei Cedri | Nessuna | Appunti, inchiostro vivo | M-05 iniziata | Nessuno |
+| S-BO2 | L’offerta al leshy | side | La moglie di un boscaiolo | Il Bosco dei Cedri | Nessuna | Passo del leshy | M-05 iniziata | Nessuno |
+| S-BO3 | La perla della volpe | side | Un mercante ingannato | Il Bosco dei Cedri | Nessuna | Appunti, un oggetto del mestiere | M-05 iniziata | Nessuno |
+| S-PI1 | Il corno che giudica | side | Due famiglie in lite | Le Piane Vuote | Signori delle terre | Appunti, fiducia dei capifamiglia | M-06 iniziata | Nessuno |
+| S-PI2 | Lo specchio e la donnola | side | Un contadino | Le Piane Vuote | Nessuna | Passo del basilisco | M-06 iniziata | Nessuno |
+| S-VA1 | La prova del tengu | chain | Un tengu | Le Otto Valli | Nessuna | Tecniche di lama | M-07 iniziata | Nessuno |
+| S-VA2 | Le case nella roccia | discovery | Un messo della Cancelleria | Le Otto Valli | Ufficio del Correttore | Inchiostro vivo, oppure appunti | M-07 iniziata | Nessuno |
+| S-ST1 | La pelle nascosta | side | Una donna del porto | Lo Stretto | Nessuna | Passo della selkie | M-10 iniziata | Nessuno |
+| S-ST2 | Costruito in una notte | timed | Un vecchio pescatore | Lo Stretto | Nessuna | Aiuto dei menehune per M-10 | M-10 iniziata | Nessuno |
+| S-ST3 | Sei per volta | escort | Un capitano | Lo Stretto | Nessuna | Appunti su Scilla | M-10 iniziata | Nessuno |
+| S-BA1 | La risata nel vento | escort | Un cacciatore | La Banchisa | Nessuna | Passo del mahaha | M-11 iniziata | Nessuno |
+| S-BA2 | Più furbo dello stallo | side | Una famiglia assediata | La Banchisa | Nessuna | Appunti, un oggetto del mestiere | M-11 iniziata | Nessuno |
+| S-CA1 | Monete nel vicolo | discovery | Nessuno: si trova | Calamo | Nessuna | La via dei cunicoli per M-12 | Arrivo a Calamo | Nessuno |
+| S-CA2 | I sogni di un copista | side | Calla | Calamo | Ufficio del Correttore | Fiducia di Calla | Arrivo a Calamo, F-01 | L'ufficio del Correttore |
+
+## Economy Impact Log
+
+Nessuna moneta è ancora prevista: le ricompense sono Passi, inchiostro vivo, appunti e oggetti del mestiere. Il livello del giocatore non è ancora definito.
+
+| Quest ID | Currency Given | Items Given | Estimated Player Level |
+|----------|----------------|-------------|------------------------|
+| M-00 | Nessuna | Il Bestiario vuoto | Da definire |
+| M-01 | Nessuna | Passo dell’hodag | Da definire |
+| M-02 | Nessuna | Passo del kappa, tecniche di tracciamento | Da definire |
+| M-03 | Nessuna | Prima scorta di inchiostro vivo | Da definire |
+| M-04 | Nessuna | Passo di Tarantasio, tre piume del Simurgh | Da definire |
+| M-05 | Nessuna | Passo di Ḫumbaba, appunti | Da definire |
+| M-06 | Nessuna | Passo di Khodumodumo | Da definire |
+| M-07 | Nessuna | La lama trovata nella coda, Passo del serpente | Da definire |
+| M-08 | Nessuna | Riscrivere. La scheda del personaggio si rivela | Da definire |
+| M-09 | Nessuna | Forma piena del Passo di Tarantasio | Da definire |
+| M-10 | Nessuna | Passo del Bakunawa | Da definire |
+| M-11 | Nessuna | Passo dell’akhlut, righe tagliate da Calla | Da definire |
+| M-12 | Nessuna | Passo del nue | Da definire |
+| M-13 | Nessuna | Il finale | Da definire |
+| F-01 | Nessuna | Inchiostro vivo, fiducia di Calla o del Correttore | Da definire |
+| F-02 | Nessuna | Fiducia di Tessel, un rifugio in più | Da definire |
+| F-03 | Nessuna | Decide chi legge la pagina nel finale | Da definire |
+| S-AQ1 | Nessuna | Appunti sulla rusalka, la versione della nonna per M-09 | Da definire |
+| S-AQ2 | Nessuna | Passo di esplorazione, oppure appunti e un’alleata | Da definire |
+| S-AQ3 | Nessuna | Tracciamento migliorato | Da definire |
+| S-BO1 | Nessuna | Appunti, inchiostro vivo | Da definire |
+| S-BO2 | Nessuna | Passo del leshy | Da definire |
+| S-BO3 | Nessuna | Appunti, un oggetto del mestiere | Da definire |
+| S-PI1 | Nessuna | Appunti, fiducia dei capifamiglia | Da definire |
+| S-PI2 | Nessuna | Passo del basilisco | Da definire |
+| S-VA1 | Nessuna | Tecniche di lama | Da definire |
+| S-VA2 | Nessuna | Inchiostro vivo, oppure appunti | Da definire |
+| S-ST1 | Nessuna | Passo della selkie | Da definire |
+| S-ST2 | Nessuna | Aiuto dei menehune per M-10 | Da definire |
+| S-ST3 | Nessuna | Appunti su Scilla | Da definire |
+| S-BA1 | Nessuna | Passo del mahaha | Da definire |
+| S-BA2 | Nessuna | Appunti, un oggetto del mestiere | Da definire |
+| S-CA1 | Nessuna | La via dei cunicoli per M-12 | Da definire |
+| S-CA2 | Nessuna | Fiducia di Calla | Da definire |
+
+## Story Arcs
+
+| Arc | Theme | Quests |
+|-----|-------|--------|
+| La storia del Bestiario | Chi è il protagonista e cosa farà del libro | M-00 a M-13 |
+| Quelli del filo | Liberare è abbastanza? | F-02, F-03 |
+| L'ufficio del Correttore | Chi esegue può scegliere | F-01, S-CA2, M-11 |
+| La famiglia di Pim | Imparare il racconto intero da chi non sa leggere | S-AQ1, M-09 |
+| L'uomo selvatico | Rispetto prima della caccia | M-02, S-AQ3, M-04, M-09 |

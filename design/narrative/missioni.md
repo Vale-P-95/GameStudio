@@ -1,0 +1,135 @@
+# Missioni
+
+Fase 5 del piano di sviluppo: 14 missioni principali, 3 di fazione e 17 secondarie, tutte allo stato di bozza. Seguono le regole delle skill sulle quest del repo: ogni missione principale o di fazione ha almeno due vie, ogni secondaria ha un motivo per esistere in quel momento e un dettaglio che si ricorda. In fondo c’è la verifica di coerenza e dei blocchi.
+
+Le ricompense non sono monete. Sono quattro: un **Passo** (potere), **inchiostro vivo** (per scrivere), **appunti** (righe che completano una pagina) e **oggetti del mestiere**. L’economia in monete non è ancora progettata.
+
+## Missioni principali
+
+Una per capitolo della scaletta. Ognuna richiede di aver chiuso la precedente, salvo dove indicato.
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e le due vie | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| M-00 | L’ultima notte | main | Maestro Bren | Attraversare l’Archivio mentre il libro si sfalda. Si esce dalle sale o dai tetti | Il Bestiario vuoto | Nessuno |
+| M-01 | Il primo nome sulla pagina | main | Barcaioli delle Acquemorte | Riportare l’hodag. Scontro diretto, oppure trappola nel bosco tagliato | Passo dell’hodag | M-00 |
+| M-02 | Sai di libro | main | L’uomo selvatico | Fermare il kappa al guado. Con l’inchino del racconto, oppure con la lotta, che lui ama | Passo del kappa, tecniche di tracciamento | M-01 |
+| M-03 | La guardia che non dorme | main | Dama Ilda | Scoprire cosa sorveglia le paludi. Affrontare il kelpie corretto, oppure prendergli la briglia e farlo obbedire | Prima scorta di inchiostro vivo | M-02 |
+| M-04 | Il drago del lago | main | Dama Ilda | Riportare Tarantasio. Scontro nel lago aperto, oppure attirarlo nelle acque basse. Poi la scelta sull’uomo selvatico | Passo di Tarantasio, tre piume del Simurgh | M-03 |
+| M-05 | Il guardiano dei cedri | main | Signore del bosco | Fermare Ḫumbaba. Togliere il motivo della sua collera, oppure spegnere i sette splendori con la forza | Passo di Ḫumbaba, appunti | M-04 |
+| M-06 | Il ventre della pianura | main | Capifamiglia delle Piane | Fermare Khodumodumo e liberare gli inghiottiti. Scontro in campo aperto, oppure dall’interno dopo essersi fatti inghiottire | Passo di Khodumodumo | M-04 |
+| M-07 | Otto porte, otto tini | main | I due anziani | Salvare l’ultima figlia. Preparare gli otto tini del racconto, oppure affrontare il serpente sveglio | La lama trovata nella coda, Passo del serpente | M-04 |
+| M-08 | La brutta copia | main | Il Simurgh | Raggiungere la Cartiera. Con le chiavi di Maestro Bren, oppure dal canale del mulino | Riscrivere. La scheda del personaggio si rivela | Due tra M-05, M-06, M-07 |
+| M-09 | Le prime righe | main | Pim | Riscrivere la pagina di Tarantasio scegliendo una delle due versioni | Forma piena del Passo di Tarantasio | M-08 |
+| M-10 | La luna inghiottita | main | Capi delle due rive | Far sputare la luna al Bakunawa. Convincere le due rive a fare rumore insieme, oppure far costruire i tamburi ai menehune in una notte | Passo del Bakunawa | M-09 |
+| M-11 | Tracce sul ghiaccio | main, facoltativa | Cacciatori della Banchisa | Raggiungere l’akhlut. Seguirlo a terra e in mare con gli appunti giusti, oppure aspettarlo dove riemerge | Passo dell’akhlut, righe tagliate da Calla | M-09 |
+| M-12 | Alle porte di Calamo | main | Tessel, oppure Maestro Bren | Entrare a Calamo e fermare il nue. Passare dai lamassu con una pagina intera in mano, oppure dai cunicoli del munaciello | Passo del nue | M-10 |
+| M-13 | La prima pagina e l’ultima riga | main | Nessuno | Riscrivere l’Autore riga per riga, fermare il nunda, scrivere l’ultima riga | Il finale | M-12 |
+
+## Missioni di fazione
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e le due vie | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| F-01 | L’elenco aggiornato | faction | Calla | Consegnare al Correttore l’elenco delle creature riportate. Elenco completo, oppure con una pagina taciuta | Inchiostro vivo, fiducia di Calla o del Correttore | M-04 |
+| F-02 | Un taglio pulito | faction | Tessel | Liberare una creatura dal libro per conto di quelli del filo. Farlo subito, oppure prima completarne la pagina | Fiducia di Tessel, un rifugio in più | Una tra M-05, M-06, M-07 |
+| F-03 | Chi tiene il filo | faction | Tessel | Allo Stretto, decidere se quelli del filo useranno il Bakunawa come arma. Appoggiare Tessel, oppure i suoi rivali | Decide chi legge la pagina nel finale | M-09, F-02 |
+
+## Missioni secondarie
+
+Due o tre per terra. Nessuna è necessaria per finire la storia.
+
+### Le Acquemorte
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| S-AQ1 | La sorella di Pim | chain | Pim | Scoprire cosa è successo alla sorella sparita nell’acqua ferma. Le tracce portano a una rusalka: si placa con stoffe e ghirlande, e Pim le porta la sua | Appunti sulla rusalka, la versione della nonna per M-09 | M-03 |
+| S-AQ2 | Il nome dell’anguana | side | Le lavandaie | Qualcuno vuole sapere chi canta di notte al torrente. L’anguana teme che il suo nome venga svelato. Svelarlo riempie la pagina e lei se ne va. Tacere la fa restare, e insegna | Passo di esplorazione, oppure appunti e un’alleata | M-02 |
+| S-AQ3 | Latte e segreti | side | I pastori | Hanno offeso l’uomo selvatico, che non insegna più a lavorare il latte. Riparare l’offesa | Tracciamento migliorato | M-02 |
+
+### Il Bosco dei Cedri
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| S-BO1 | Lacrime nel sacco | discovery | Un cacciatore | Catturare lo squonk. Non si può: nel sacco restano solo lacrime. La pagina resta con una riga sola, e va bene così | Appunti, inchiostro vivo | M-05 iniziata |
+| S-BO2 | L’offerta al leshy | side | La moglie di un boscaiolo | Ritrovare boscaioli che girano in tondo da giorni. Il leshy protegge chi gli lascia un’offerta | Passo del leshy | M-05 iniziata |
+| S-BO3 | La perla della volpe | side | Un mercante ingannato | Ritrovare una perla. È della volpe a nove code, che senza perde il suo potere e mette alla prova chi gliela riporta | Appunti, un oggetto del mestiere | M-05 iniziata |
+
+### Le Piane Vuote
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| S-PI1 | Il corno che giudica | side | Due famiglie in lite | Si contendono un campo di gente inghiottita. L’haetae colpisce il colpevole e risparmia l’innocente: il giocatore raccoglie le prove e lo porta alla disputa | Appunti, fiducia dei capifamiglia | M-06 iniziata |
+| S-PI2 | Lo specchio e la donnola | side | Un contadino | Un basilisco brucia l’erba e spacca le pietre. Teme la donnola e il proprio riflesso: il giocatore sceglie quale usare | Passo del basilisco | M-06 iniziata |
+
+### Le Otto Valli
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| S-VA1 | La prova del tengu | chain | Un tengu | Supera i suoi scherzi senza perdere la calma. Chi è degno impara la spada | Tecniche di lama | M-07 iniziata |
+| S-VA2 | Le case nella roccia | discovery | Un messo della Cancelleria | Registrare “case abbandonate” nella roccia. Sono le dimore delle janas, e tombe più vecchie di ogni memoria. Registrarle o lasciarle in pace | Inchiostro vivo, oppure appunti | M-07 iniziata |
+
+### Lo Stretto
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| S-ST1 | La pelle nascosta | side | Una donna del porto | È una selkie: qualcuno le ha nascosto la pelle e non può tornare in mare. Trovarla e decidere a chi darla | Passo della selkie | M-10 iniziata |
+| S-ST2 | Costruito in una notte | timed | Un vecchio pescatore | I menehune costruiscono una peschiera in una notte in cambio di gamberi. Bisogna portarli prima dell’alba | Aiuto dei menehune per M-10 | M-10 iniziata |
+| S-ST3 | Sei per volta | escort | Un capitano | Passare lo stretto. Vicino a Scilla si perdono sei uomini, vicino al gorgo si rischia la nave: il giocatore sceglie | Appunti su Scilla | M-10 iniziata |
+
+### La Banchisa
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| S-BA1 | La risata nel vento | escort | Un cacciatore | Accompagnare chi deve viaggiare solo nel gelo. Una risatina annuncia il mahaha | Passo del mahaha | M-11 iniziata |
+| S-BA2 | Più furbo dello stallo | side | Una famiglia assediata | Il gigante è collerico e poco sveglio: si lascia ingannare da chi è più astuto | Appunti, un oggetto del mestiere | M-11 iniziata |
+
+### Calamo
+
+| ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
+| --- | --- | --- | --- | --- | --- | --- |
+| S-CA1 | Monete nel vicolo | discovery | Nessuno: si trova | Il munaciello lascia monete a chi gli è simpatico e toglie i favori a chi parla di lui. La missione riesce solo se il giocatore non ne parla con nessuno | La via dei cunicoli per M-12 | Arrivo a Calamo |
+| S-CA2 | I sogni di un copista | side | Calla | Chiama il baku ogni notte per i suoi incubi. Chiamato troppo spesso mangia anche speranze e desideri: va convinta a smettere | Fiducia di Calla | Arrivo a Calamo, F-01 |
+
+## Archi narrativi
+
+| Arco | Tema | Missioni |
+| --- | --- | --- |
+| La storia del Bestiario | Chi è il protagonista e cosa farà del libro | M-00 a M-13 |
+| Quelli del filo | Liberare è abbastanza? | F-02, F-03 |
+| L’ufficio del Correttore | Chi esegue può scegliere | F-01, S-CA2, M-11 |
+| La famiglia di Pim | Imparare il racconto intero da chi non sa leggere | S-AQ1, M-09 |
+| L’uomo selvatico | Rispetto prima della caccia | M-02, S-AQ3, M-04, M-09 |
+
+## Verifica di coerenza e dei blocchi
+
+Controlli fatti a mano, sulle liste di verifica delle skill `quest-narrative-coherence`, `quest-mission-design` e `game-quest-narrative-architect`.
+
+### Coerenza con il mondo
+
+| Controllo | Esito |
+| --- | --- |
+| Ogni missione nomina un luogo, un personaggio o una creatura già nel canone | Sì. Nessuna creatura fuori dal bestiario |
+| Nessun personaggio dà missioni in due luoghi nello stesso momento | Sì. Tessel e Calla si spostano con la storia, una terra alla volta |
+| Nessuna creatura agisce contro la sua scheda | Sì. Le soluzioni vengono dal comportamento scritto nel bestiario |
+| Le ricompense non gonfiano un’economia | Nessuna moneta. Passi e appunti sono unici per creatura |
+| I tipi di missione variano | Ogni terra mescola almeno due tipi diversi. Nelle Acquemorte e nel Bosco due secondarie sono dello stesso tipo: da variare in scrittura |
+
+### Blocchi possibili e come sono evitati
+
+| Rischio | Soluzione |
+| --- | --- |
+| Il giocatore finisce l’inchiostro vivo e non può riscrivere in M-09 o M-13 | Le riscritture della storia principale non consumano la scorta. L’inchiostro serve solo per le pagine facoltative |
+| Lo squonk non si può catturare, quindi il Bestiario non si completa mai | Nessuna missione e nessun finale chiede il libro completo |
+| Il giocatore tratta male Tessel e nel finale manca chi legge la pagina | Legge Maestro Bren, oppure Pim |
+| Ḫumbaba viene abbattuto con la forza | La storia prosegue. Il bosco non si riprende, e nell’epilogo si vede |
+| Le due rive dello Stretto restano nemiche | I menehune costruiscono i tamburi in una notte (S-ST2) |
+| M-11 è facoltativa ma dà le righe tagliate | Le righe servono solo a far dubitare il Correttore. Lo scontro finale non le richiede |
+| M-08 chiede due terre su tre | La terza resta giocabile dopo, con la riscrittura già disponibile |
+| Le tre piume sono una risorsa che si può sprecare | Si bruciano solo in tre scene fisse della storia |
+| La versione della nonna dipende da una secondaria | Senza S-AQ1 il giocatore scrive la versione dei barcaioli. La storia non cambia |
+| Una secondaria viene accettata per sbaglio | Tutte si possono abbandonare e riprendere da chi le ha date |
+
+### Decisioni lasciate al design
+
+- Quante missioni possono restare aperte insieme. La skill consiglia poche, per non riempire la mappa di segnalini.
+- Che cosa conta come “fiducia” di Tessel, Calla e dei capifamiglia: un fatto registrato, non un punteggio visibile.
+- L’economia in monete, se ci sarà.
