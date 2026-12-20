@@ -57,6 +57,24 @@ Questo è il registro vivo degli spunti che il gioco può trarre da giochi già 
 | I-34 | Il combattimento scrive sulla pagina: ogni scontro lascia righe | Monster Hunter (note del cacciatore), Horizon Zero Dawn (punti deboli) | Rompere una parte, parare un attacco preciso, usare il terreno o l'esca giusta annota una riga *vista in battaglia*. Così la pagina cresce anche per chi preferisce combattere. Richiesta di Valerio il 20/12/2026 | Meccaniche, Combattimento | Alta | accettata (meccaniche, sezione 4: righe viste in battaglia) |
 | I-35 | Ogni riga ha almeno due vie per scriversi (osservare, battaglia, NPC, testi, luoghi) | Witcher 3, Outer Wilds | Il giocatore sceglie il suo stile: chi studia, chi combatte, chi parla. Rinforza il pilastro "ogni creatura ha la sua via". Richiesta di Valerio il 20/12/2026 | Meccaniche, UI/UX | Alta | accettata (meccaniche, sezione 4: quattro vie per riga) |
 
+### Terza tornata: UI, audio, scope (20/12/2026)
+
+Prima di adottare una riga di UI controlla la sezione HUD di `design/mechanics/meccaniche-di-gioco.md`, per non duplicare.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-36 | HUD che compare solo quando serve | Zelda BotW, Ghost of Tsushima | Barre e Resolve solo in combattimento; in esplorazione schermo pulito, con la bussola a segni. Meno asset UI e più mondo visibile | UI/UX | Alta | proposta |
+| I-37 | Segnalibro automatico: il Bestiario si apre dove eri | Tunic (manuale), Outer Wilds (ship log) | Riaprendo il libro si torna all'ultima pagina letta, con un tasto per saltare alla creatura più vicina. Evita la ricerca in 104 pagine | UI/UX | Media | proposta |
+| I-38 | Le righe mancanti sono segnaposto che dicono dove guardare, non cosa fare | Outer Wilds (indizi con "?") | Sulla pagina una riga bianca mostra solo la categoria (abitudine, paura, luogo). Guida senza una lista di compiti | UI/UX, Meccaniche | Alta | proposta |
+| I-39 | Il bianco "mancante" ha anche tratteggio e suono, non solo colore | The Last of Us Part II (accessibilità) | La pagina tagliata sul corpo usa una trama a righe e un suono di carta che si strappa, così si legge anche con daltonismo o poca vista | UI/UX, Arte, Audio | Alta | proposta |
+| I-40 | Musica rada in esplorazione, con lunghi silenzi | Zelda BotW | Pochi brani brevi, che partono ogni tanto; il resto è il suono del mondo. Poca musica da produrre e più effetto dei temi di I-11 | Audio | Alta | proposta |
+| I-41 | Una sola voce che legge il libro e commenta | Bastion (narratore reattivo) | La lettura ad alta voce delle pagine è un'unica voce, riusata anche per i commenti brevi. Un solo attore, nessun doppiaggio per creatura. Va controllato con I-31 | Audio, Narrativa | Alta | proposta |
+| I-42 | Una libreria di versi per famiglia di creature, rimixata | Monster Hunter | Un set di versi per quadrupedi, serpenti, uccelli, variato di altezza e tempo, poi il dettaglio per le creature importanti | Audio | Media | proposta |
+| I-43 | Ogni attacco pericoloso ha un suono prima del colpo | Sekiro, Elden Ring | Un segnale sonoro preciso prima dell'attacco, in più a quello visivo. Riduce il costo di animazioni di anticipo e aiuta l'accessibilità | Combattimento, Audio | Alta | proposta |
+| I-44 | Nel slice una sola parte rompibile per creatura | Monster Hunter | Una parte per creatura che, rompendosi, scrive una riga (vedi I-34). Il resto delle parti torna nel gioco completo | Combattimento | Alta | proposta |
+| I-45 | Nel slice solo nuoto, rimandare il barchino se il livello lo consente | Principio di scope (A Short Hike, Cult of the Lamb) | Da verificare con Level design: se Stillmere non dipende dal barchino, si rimanda. Se serve, resta | Level design, Produzione | Media | proposta |
+| I-46 | Il prototipo grigio deve divertire in 10 minuti prima di fare arte | Pratica generale di produzione | Un criterio scritto sul combattimento contro l'hodag di cubi: se dopo 10 minuti non è piacevole, si rivede prima di produrre asset | Produzione, Combattimento | Alta | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
