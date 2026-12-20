@@ -1,0 +1,93 @@
+# World Lore
+
+Canone **provvisorio**, distillato da [design/narrative/trama.md](../design/narrative/trama.md) con la skill `worldbuilding`. La trama è la fonte: se i due file divergono, vale la trama. Tutti i nomi sono segnaposto. Questo file è quello che `quest-narrative-coherence` legge prima di ogni nuova quest, personaggio o luogo.
+
+## World Overview
+
+- **Mondo:** le Terre Rilegate, un medioevo interamente inventato. La Terra, i suoi popoli e le sue culture non esistono e non vengono mai nominati.
+- **L'unica cosa strana:** un racconto ripetuto a lungo prende corpo. Le creature nascono dalla terra e dalle storie che la gente si tramanda. Un racconto scritto con l'inchiostro vivo resta fermo e si può chiudere in un libro: il Bestiario.
+- **Creature:** ispirate ai miti reali e fedeli in aspetto, comportamento, ambiente e storia. Nel gioco appartengono solo ai luoghi in cui vivono.
+- **Temi:** chi ha il diritto di scrivere la storia di un altro; conoscere prima di cacciare; essere scritti e scegliere lo stesso.
+- **Tono:** fiabesco, malinconico, concreto. Un mondo artigianale di carta, inchiostro, filo e colla. Ironia lieve nelle creature minori.
+
+## Factions
+
+| Fazione | Scopo dichiarato | Scopo nascosto | Alleati | Nemici | Stato attuale |
+|---|---|---|---|---|---|
+| Ufficio del Correttore (Cancelleria) | Riportare ordine e sicurezza | Dare al libro una nuova voce e risvegliare la prima pagina | Signori delle terre che ricevono creature corrette | Scucitori | In ascesa |
+| Vecchi archivisti (Cancelleria) | Custodire il libro così com'è | Che nessuno scopra cosa è stato tagliato | Nessuno dichiarato; alcuni aiutavano la Compilatrice | Nessuno dichiarato | In declino |
+| Scucitori | Restituire i Custodi alle loro terre | Alcuni vogliono usarli contro la Cancelleria | La gente delle terre che ricorda i racconti | Ufficio del Correttore | Clandestini, sparsi |
+| Signori delle terre | Proteggere la propria gente | Tenersi le creature corrette come potere personale | Varia per terra | Varia per terra | Varia per terra |
+
+Le creature non sono una fazione, salvo quelle corrette, che obbediscono al Correttore.
+
+## Locations
+
+| Luogo | Cosa è | Stato |
+|---|---|---|
+| L'Archivio | Dove è custodito il Bestiario e dove viveva la Compilatrice. Luogo del prologo | Stabilito in trama |
+| Terra delle paludi (nome da decidere) | Regione iniziale: pianura paludosa, canneti, nebbia, un lago. Custode maggiore: il drago del lago | Stabilito in trama |
+| Studio segreto della Compilatrice | Contiene le minute. Luogo della rivelazione di metà gioco | Stabilito in trama, posizione da decidere |
+| Capitale della Cancelleria | Dove il Correttore legge la prima pagina. Luogo del finale | Stabilito in trama |
+| Tre terre dell'atto II e terre dell'atto III | Una per ambiente, ognuna con un Custode maggiore | Da definire con il bestiario |
+
+In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio degli Scucitori.
+
+## Characters / Notable NPCs
+
+| Personaggio | Ruolo | Fazione | Carattere | Stato | Dove |
+|---|---|---|---|---|---|
+| Il Rilegatore (nome da decidere) | Protagonista. Ultima voce del Bestiario | Nessuna | Preciso, sa solo ciò che è scritto | Vivo | In viaggio |
+| Neride Auvenn, la Compilatrice | Maestra del protagonista | Cancelleria, in segreto contro | Rigorosa, pentita | Morta nel prologo | Presente nelle pagine e nelle minute |
+| Tessel | Archivista, figura grigia | Scucitori | Impulsiva, concreta | Viva | Una terra avanti al protagonista |
+| Ostrand, il Correttore | Antagonista umano | Ufficio del Correttore | Cortese, convinto di fare ordine | Vivo | Nelle terre, poi nella capitale |
+| L'Autore | Antagonista finale | Fondatore della Cancelleria | Non può dubitare | Scritto nella prima pagina | Nel Bestiario |
+| La creatura guida | Mentore | Nessuna | Sa e tace | Libera | Da definire con il bestiario |
+
+## History / Timeline
+
+| Date/Era | Event | Significance |
+|----------|-------|--------------|
+| Prima della Cancelleria | Ogni terra convive con i suoi Custodi | La gente ha ancora racconti, usanze e divieti legati alle creature |
+| Circa tre secoli fa | Una creatura ostile distrugge il villaggio di uno scrivano, che scopre l'inchiostro vivo | Origine del Bestiario |
+| Nel secolo seguente | I Compilatori catalogano i Custodi terra per terra. Nasce la Cancelleria | Strade, tombe e archivi in ogni terra; santuari vuoti |
+| Alla fine della conquista | Lo scrivano, ormai l'Autore, si scrive nella prima pagina | Si governa "in nome dell'Autore"; la prima pagina è sigillata |
+| Da allora | Una voce per generazione legge il libro | Le creature diventano favole |
+| Circa quarant'anni fa | Neride diventa Compilatrice e cataloga le ultime creature libere | Le pagine più dure sono sue |
+| Ultimi dieci anni | Neride completa di nascosto le pagine. Viene nominato il Correttore | Le minute, lo studio segreto |
+| L'ultima notte | Neride scrive il protagonista e muore. Tessel taglia il filo della rilegatura | Inizio del gioco |
+
+## Active Conflicts
+
+- **Creature nel mondo.** Uscite dal libro con pagine mutilate, sono confuse e pericolose.
+- **Correttore contro Scucitori.** Ricatturare e correggere, oppure restituire alle terre.
+- **Terre contro Cancelleria.** Una terra che ritrova il suo Custode torna difficile da governare.
+
+Misteri aperti e loro risposta vera (il giocatore le scopre tardi o in parte):
+
+- *Perché il libro si è aperto:* la Compilatrice è morta e, la stessa notte, Tessel ha tagliato il filo.
+- *Chi ha ucciso la Compilatrice:* nessuno. Ha speso la voce per scrivere il protagonista.
+- *Chi è il protagonista:* una pagina del Bestiario con l'ultima riga vuota.
+- *Chi è l'Autore:* lo scrivano di tre secoli fa. Ha tolto il proprio nome dalla sua pagina.
+
+## Rules and Constraints
+
+Regole che non hanno eccezioni:
+
+1. Ciò che è raccontato vive, ciò che è scritto resta fermo.
+2. Quello che la pagina dice di te, diventi.
+3. Una pagina incompleta non è falsa, è mutilata. Completarla restituisce la natura intera della creatura, che può restare pericolosa.
+4. Il libro ha bisogno di una persona viva che lo legga ad alta voce.
+5. Nessuna voce può leggere la propria pagina: le appare bianca.
+6. Scrivere una persona costa la voce di chi la scrive.
+7. L'inchiostro vivo non si crea: si sposta.
+
+Cosa non può esistere e cosa rompe il tono:
+
+- Riferimenti alla Terra, a popoli, culture, luoghi o religioni reali.
+- Altra magia oltre all'inchiostro vivo.
+- Profezie, prescelti, stirpi speciali.
+- Creature che combattono al posto del protagonista o che si evocano.
+- Un punteggio di bontà.
+- Elementi riconoscibili di Fable, Zelda, Monster Hunter, Final Fantasy, Pokémon.
+- Una creatura che si comporta in modo contrario al suo mito.
