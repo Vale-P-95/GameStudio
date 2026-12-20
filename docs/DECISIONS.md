@@ -101,7 +101,7 @@ Un conflitto si chiude con la decisione di Valerio o con il documento di livello
 | C-02 | Tarantasio: variante "lago prosciugato" non attestata nel bestiario | Bestiario + trama (D-019) | Risolto in PR #39 |
 | C-03 | Regola Higgsfield duplicata in `CLAUDE.md` | Coordinamento | Risolto in PR #34 |
 | C-04 | Sessioni che usavano le skill solo come lettura | Coordinamento (D-007) | Risolto con la regola in COORDINATION.md §7 |
-| C-05 | `piano-bestiario.md` indica come regione iniziale le "Valli del Gerundo" e come slice Cinghiale e Tatzelwurm; la trama (D-016) indica Stillmere con hodag, kappa e Tarantasio | Valerio | **Aperto**. Per D-016 vale la trama. La sessione bestiario deve aggiornare il piano o marcarlo "superato" per regione e slice |
+| C-05 | `piano-bestiario.md` indica come regione iniziale le "Valli del Gerundo" e come slice Cinghiale e Tatzelwurm; la trama (D-016) indica Stillmere con hodag, kappa e Tarantasio | Valerio | Risolto in PR 48: il piano indica Stillmere e lo slice di D-016 |
 | C-06 | Branch: `CONTRIBUTING.md` chiede `feat/12-…`; le sessioni usano `claude/project-thread-…`, assegnato dal sistema | Coordinamento | Risolto in COORDINATION.md §5: il nome assegnato vale per le sessioni, `CONTRIBUTING.md` per il lavoro a mano |
 | C-07 | Messaggi di commit: `CONTRIBUTING.md` in italiano; lo standard del framework in inglese con ID di storia | Coordinamento | Risolto in COORDINATION.md §5 |
 | C-08 | Gli ADR: lo standard del framework li mette in `docs/architecture/`, il repository li tiene in `docs/decisions/` | Coordinamento | Risolto: `docs/decisions/` (COORDINATION.md §6) |
