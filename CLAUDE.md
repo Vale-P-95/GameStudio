@@ -90,3 +90,9 @@ elsewhere in the repo, so they are restated here rather than lost:
   Usale insieme alla struttura descritta in `.claude/docs/directory-structure.md`; non spostare né rinominare file esistenti senza chiedere.
 - La pubblicazione su Steam è rimandata: le skill di release e lancio non servono finché l'utente non lo chiede.
 - Guida originale del framework: `docs/ccgs/README.md`. Per iniziare: `/start`.
+- **Prompt Higgsfield (regola di Valerio, vale per ogni sessione).** Ogni prompt per Higgsfield, che sia immagine, video, render o modello 3D,
+  deve essere estremamente dettagliato in ogni aspetto: soggetto, taglia e proporzioni, anatomia, materiali e superfici, tratti distintivi,
+  posa e azione, ambientazione, luce, inquadratura e obiettivo, stile, movimento e durata per i video, vincoli (niente testo, loghi o design esistenti).
+  Prima di scriverlo, raccogli e usa le informazioni già prodotte dalle altre sessioni di sviluppo: scheda della creatura in `design/bestiary/bestiario.md`,
+  trama e lore in `design/narrative/`, stile grafico in `design/art/` (modello di prompt in `design/art/esplorazione-stile.md`), concept già approvati
+  in `assets/art/concept/`. Registra ogni asset generato con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md`, e stima i crediti prima di generare.
