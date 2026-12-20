@@ -39,7 +39,7 @@ Nomi segnaposto. Ogni terra corrisponde a un ambiente del bestiario (`design/bes
 
 In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio di quelli del filo. Le creature della notte compaiono nei villaggi di tutte le terre.
 
-Scaletta completa: [design/narrative/scaletta.md](../design/narrative/scaletta.md).
+Scaletta completa: [design/narrative/scaletta.md](../design/narrative/scaletta.md). Tema, conflitto locale, signore e racconto intero di ogni terra: [design/narrative/regioni-e-creature.md](../design/narrative/regioni-e-creature.md).
 
 ## Characters / Notable NPCs
 
@@ -77,6 +77,16 @@ Schede complete: [design/narrative/personaggi.md](../design/narrative/personaggi
 - **Creature nel mondo.** Uscite dal libro con pagine mutilate, sono confuse e pericolose.
 - **Correttore contro quelli del filo.** Ricatturare e correggere, oppure restituire alle terre.
 - **Terre contro Cancelleria.** Una terra che ritrova il suo Custode torna difficile da governare.
+
+Conflitti locali, uno per terra:
+
+- *Acquemorte:* la casata della Serpe fonda il suo diritto sull'uccisione del drago del lago.
+- *Bosco dei Cedri:* il signore vuole il legno dei grandi cedri e dà la colpa dei morti al guardiano.
+- *Piane Vuote:* i rimasti si contendono le terre dei villaggi svuotati.
+- *Otto Valli:* ogni anno una valle consegna una giovane per salvare le altre.
+- *Stretto:* le due rive non si parlano, e quelli del filo sono divisi sull'uso del serpente.
+- *Banchisa:* i cacciatori non escono più sul ghiaccio.
+- *Calamo:* i quartieri alti si ammalano per una creatura corretta sfuggita di mano.
 
 Misteri aperti e loro risposta vera (il giocatore le scopre tardi o in parte):
 
