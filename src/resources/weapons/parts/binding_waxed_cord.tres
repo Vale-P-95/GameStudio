@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_lyxyx"]
+
+[resource]
+script = ExtResource("1_lyxyx")
+id = &"binding_waxed_cord"
+display_name = "Waxed cord"
+description = "Bookbinder's thread, waxed and wound tight."
+slot = 2
+posture = 12.0

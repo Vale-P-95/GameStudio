@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_waxed_cord.tres" id="1_4m06j"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/pole.tres" id="2_wekfi"]
+[ext_resource type="Script" path="res://src/data/weapons/graft.gd" id="3_5d3m8"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_ash_pole.tres" id="4_riepg"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_iron_cap.tres" id="5_qnfim"]
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="6_xe1s2"]
+
+[resource]
+script = ExtResource("6_xe1s2")
+display_name = "Punt pole"
+family = ExtResource("2_wekfi")
+head = ExtResource("5_qnfim")
+haft = ExtResource("4_riepg")
+binding = ExtResource("1_4m06j")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_d5k3g"]
+
+[resource]
+script = ExtResource("1_d5k3g")
+id = &"pole_light_1"
+display_name = "Thrust"
+damage = 1.0
+poise_damage = 1.0
+knockback = 1.5
+windup = 0.14
+active = 0.12
+recovery = 0.24
+hitstop = 0.04
+shake = 0.15
+stamina_cost = 1.0
+reach = 2.4
