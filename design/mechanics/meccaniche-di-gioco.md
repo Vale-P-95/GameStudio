@@ -57,11 +57,11 @@ Il mondo è aperto dentro ogni atto ma piccolo e denso: Stillmere, la regione de
 | Salto e scavalco | Salto basso, scavalco automatico di ostacoli fino a 1,2 m | Niente salti acrobatici o doppi salti | Sì |
 | Arrampicata | Solo su superfici segnate dal mondo: rampicanti, scale di corda, rocce con appigli, travi | Non su ogni parete: evita il costo di animazione e level design di un'arrampicata libera | Sì, poche superfici |
 | Nuoto | In acqua bassa si cammina lenti; in acqua alta si nuota consumando stamina | Il protagonista è fatto d'inchiostro: l'acqua profonda lo stanca il doppio (vedi Inkweight) | Sì |
-| Barchino (*punt*) | A Stillmere ci si sposta tra i canneti con una barca a pertica dei barcaioli | Solo nei canali e nel lago | Sì: è il traversal tipico della terra |
+| Barchino (*punt*) | A Stillmere ci si sposta tra i canneti con una barca a pertica dei barcaioli | Solo nei canali e nel lago | No: rimandato a dopo lo slice (I-45). Nel slice Stillmere si gira a piedi e a nuoto |
 | Passage di movimento | Alcune creature lasciano un modo di muoversi: il *River grip* del kappa tira il protagonista oltre un breve tratto d'acqua, altri fanno nuotare sott'acqua o correre sui tetti | Uno solo attivo per volta | Kappa |
-| Viaggio rapido | Solo tra rifugi già letti, con barcaioli, carri o sentieri | Mai da un punto qualsiasi | Due rifugi |
+| Viaggio rapido | Solo tra rifugi già letti, con barcaioli, carri o sentieri | Mai da un punto qualsiasi | Sì, tra i rifugi: una dissolvenza con i barcaioli |
 
-Ogni terra ha un traversal suo, preso dal luogo: il barchino a Stillmere, le funi tra i cedri a Cedar Deep, le carovane nelle Hollow Plains, i ponti sospesi delle Eight Vales. È una variazione economica, perché riusa le stesse animazioni base.
+Ogni terra ha un traversal suo, preso dal luogo: il barchino a Stillmere (dopo il vertical slice), le funi tra i cedri a Cedar Deep, le carovane nelle Hollow Plains, i ponti sospesi delle Eight Vales. È una variazione economica, perché riusa le stesse animazioni base.
 
 ### Mappa
 
@@ -561,7 +561,7 @@ Il vertical slice è quello già fissato in `design/narrative/vertical-slice.md`
 
 | Sistema | Nel vertical slice | Rimandato al gioco completo |
 | --- | --- | --- |
-| Movimento | Corsa, sprint, salto basso, scavalco, nuoto, poche superfici da arrampicare, barchino | Traversal delle altre terre, Passage di movimento dei Warden |
+| Movimento | Corsa, sprint, salto basso, scavalco, nuoto, poche superfici da arrampicare; viaggio rapido tra i rifugi come dissolvenza con i barcaioli | Barchino, traversal delle altre terre, Passage di movimento dei Warden |
 | Mappa ed esplorazione | Mappa disegnata, bussola con segni, 2 rifugi, ciclo giorno e notte, nebbia | Pioggia forte e suo effetto (dall’atto II), viaggio rapido esteso, routine degli NPC |
 | Tracciamento | Rumors, signs, pagina che si scalda, osservazione con appunti | Passage di senso, inseguimenti |
 | Combattimento | Famiglia Pole (pertica e roncola in asta, trovata nel bosco tagliato), fionda, banco per smontare e rimontare tre pezzi, un innesto (spina dell'hodag), schivata, guardia, parata, lock-on, Resolve, postura, parti rompibili | Le altre cinque famiglie, armi uniche della storia, artigiani, numeri di danno opzionali |
