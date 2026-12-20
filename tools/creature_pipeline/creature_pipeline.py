@@ -149,6 +149,9 @@ class Creature:
                                 "--device", "GPU" if got_gpu else "CPU", "--out", tex, "--name", c["name"],
                                 "--save", w / f"{ID}_baked.blend"], user_prefs=got_gpu)
                 self.report["bake_device"] = r.get("device")
+                if got_gpu and r.get("device") == "CPU":
+                    self.report["bake_note"] = ("GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto "
+                                                "(meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4")
             finally:
                 if got_gpu: GPU.release()
             self.skill("6_materiale", "build_pbr_material", w / f"{ID}_baked.blend",
