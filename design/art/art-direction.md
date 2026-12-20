@@ -1,8 +1,8 @@
 # Art direction — The Last Word of the Bestiary
 
-20 dicembre 2026 · Bozza 1 · Autore: sessione "Art direction" · Stato: **proposta, da approvare**
+20 dicembre 2026 · Bozza 2 · Autore: sessione "Art direction" · Stato: **D1–D5 approvate da Valerio il 20/12/2026** (la proposta resta provvisoria sullo stile finché il test Blender non è chiuso)
 
-Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. La sessione parallela che prova i 4 stili sul Bonnacon in Blender non ha ancora consegnato i risultati: la scelta dello stile (sezione 2) è quindi **provvisoria** e ha un criterio di verifica esplicito. Questo documento non duplica quel test.
+Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. Il test sul Bonnacon è in `production/qa/evidence/bonnacon-pipeline-test/`. Prima impressione di Valerio: la versione B (base Higgsfield + rifinitura) è nettamente migliore. La scelta dello stile (sezione 2) resta **provvisoria** finché il test non è chiuso, e ha un criterio di verifica esplicito. Questo documento non duplica quel test.
 
 Vincoli di partenza: sviluppatore solo, aiuto di AI e Blender, PC target GTX 1660 Super 6 GB, Godot 4.7.2 Forward+, 1080p a 60 fps.
 
@@ -178,6 +178,7 @@ La regola di gioco collegata ai quattro stati è competenza della sessione mecca
 
 ### Flusso
 
+0. **Regola dal test Bonnacon: base Higgsfield + rifinitura.** La versione che parte da un concept/modello Higgsfield e poi si rifinisce a mano in Blender batte quella costruita tutta a mano. Vale per tutte le creature medie e piccole; i Warden si rifiniscono di più.
 1. **Concept** su Higgsfield, a partire dalla scheda del bestiario (modello qui sotto).
 2. **Viste pulite** (frontale, laterale, tre quarti) su sfondo grigio, per riferimento.
 3. **Modello base**: generazione 3D da immagine (come nel test Bonnacon) oppure blocco a mano.
@@ -246,6 +247,9 @@ Per i tre stati della stessa creatura: stesso seme e stesso prompt, cambiando so
 - **Post-process**: un solo passaggio di schermo con grana di carta, vignettatura leggera, bordi sfumati. Obiettivo ≤ 1,5 ms a 1080p sulla GTX 1660 Super. Kuwahara e altri filtri larghi solo su mezza risoluzione, se mai.
 - **Luce**: niente SDFGI, niente SSR, niente volumetrica. Luce baked (LightmapGI) per hub e interni, nebbia di profondità.
 - **Terreno e vegetazione**: shader unico per terreno con pennellate triplanari, ciuffi d'erba a carte, alberi con LOD e imposter lontani.
+- **Trasparenza**: un materiale spaziale che scrive `ALPHA` passa alla pipeline trasparente, anche con alpha sempre 1: ordine di disegno sbagliato, niente ombre, niente SSAO. Le parti tagliate (bordo strappato) si fanno con `ALPHA_SCISSOR_THRESHOLD`, che resta nel passaggio opaco, oppure restano opache con la texture di carta.
+- **Lettura dello schermo**: per il post-process si usa `hint_screen_texture` con `SCREEN_UV`, non il vecchio `SCREEN_TEXTURE`.
+- **Controllo dei shader**: ogni `.gdshader` si compila in headless con lo script della skill `godot-shaders` (`tests/compile_shaders.gd`) e il log non deve contenere `SHADER ERROR`. Il compilatore headless non prova il driver della GPU: il frame time si misura sulla GTX 1660 Super.
 - **Esportazione**: `.glb`, un solo materiale per creatura, test d'import automatico (conteggio triangoli e dimensione texture) prima del merge.
 - **Verifica** (regola del progetto): una schermata catturata in `production/qa/evidence/` per ogni asset che cambia l'aspetto del gioco, e un profilo di frame time per lo stile.
 
@@ -265,10 +269,16 @@ Per i tre stati della stessa creatura: stesso seme e stesso prompt, cambiando so
 | Costo di 104 creature per una persona | Tre classi di qualità: Warden (a mano), medie (da base AI ritoccata), piccole (da base AI quasi diretta). Vertical slice con 5–8 creature |
 | Prestazioni sulla GTX 1660 Super | Budget della sezione 3, misurato a ogni terra completata |
 
+Dati dal test Bonnacon da tenere presenti: 19 428 triangoli (dentro la fascia 20–35k per le creature grandi, criniera 10 340), un solo materiale con maschera vertex color, contorno con Solidify, fumo da fare in Godot come particelle. Material Maker non esporta da riga di comando (crash): le mappe PBR restano generate in Blender con lo script del test.
+
 Prossimi passi, in ordine:
 
-1. Verdetto del test Blender e conferma di D1.
+1. Chiudere il test Blender e confermare D1 sui criteri della sezione 2.
 2. Prototipo dello shader materiale e del post-process, misurati sulla GTX 1660 Super.
 3. Le 8 tavole chiave (12 crediti).
 4. `/art-bible` per trasformare questo documento nell'art bible ufficiale e `/asset-spec` per le schede per asset.
 5. Vertical slice: Archive e Stillmere con Hodag, Kappa, Tarantasio.
+
+## 9. Skill usate in questa revisione
+
+Come chiede `docs/SKILLS.md`: `godot-shaders` (trasparenza, `hint_screen_texture`, controllo di compilazione headless). `art-bible` caricata ma **non eseguita**: richiede `design/gdd/game-concept.md` o `design/game-brief.md`, che non esistono, e `docs/SKILLS.md` la prevede solo se lo stile cambia. Nel suo caricamento il comando di shell iniziale non è stato eseguito perché la cartella non è fidata in questa sessione, quindi nessun controllo di configurazione è stato verificato. Questo documento resta la fonte finché non esiste un brief di gioco.
