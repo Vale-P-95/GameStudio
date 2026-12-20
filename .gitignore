@@ -308,3 +308,7 @@ $RECYCLE.BIN/
 # Serena (MCP): cache e log locali
 .serena/cache/
 .serena/logs/
+
+# Stillmere: file generati o pesanti
+design/levels/stillmere/*.r16
+design/levels/stillmere/__pycache__/

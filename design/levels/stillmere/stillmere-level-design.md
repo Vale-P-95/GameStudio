@@ -1,0 +1,489 @@
+# Stillmere: design del livello
+
+Prima terra di *The Last Word of the Bestiary* e livello del vertical slice (prologo ridotto più atto I, 60-90 minuti). Il documento è scritto per due lettori: Valerio, che decide, e la sessione che costruisce il prototipo Godot, che deve poter lavorare senza chiedere.
+
+**File collegati** (tutti in `design/levels/stillmere/`)
+
+| File | Cosa contiene |
+| --- | --- |
+| `stillmere_map.svg` / `.png` | Mappa del livello con legenda, POI, percorso critico, perimetro dello slice |
+| `stillmere_arenas.svg` / `.png` | Pianta in scala delle tre arene |
+| `stillmere_layout.json` | Fonte dati per Godot: POI con coordinate e quota, percorsi, arene, percorso critico |
+| `gen_layout.py` | Genera mappa, arene, JSON e heightmap `stillmere_height.r16` (4,7 MB, non versionata). Lanciarlo dopo ogni modifica al layout |
+
+Fonti usate: `design/narrative/` (scaletta, `vertical-slice.md`, `vertical-slice-script.md`, `lore-stillmere.md`, `story-bible.md`, `regioni-e-creature.md`, `missioni.md`), `docs/quest-registry.md`, `docs/world-lore.md`, `design/bestiary/bestiario.md` (schede di hodag, kappa, Tarantasio, uomo selvatico), `design/art/esplorazione-stile.md`, ADR 0001 e 0002. `design/mechanics/` e `design/art/` (art bible) non esistono ancora: tutto ciò che dipende da loro è marcato **[da allineare]**.
+
+Convenzioni: coordinate Godot (X est, Z sud, nord = -Z, Y su), 1 unità = 1 m, origine al centro del terreno, acqua a Y = 0. `S` = nel vertical slice, `F` = gioco completo (si riserva lo spazio, si costruisce solo la sagoma).
+
+---
+
+## 1. Concept del livello
+
+### 1.1 Idea in una frase
+
+Un lago basso e nebbioso dove tutti hanno paura di un drago che nessuno ha mai visto, e dove ogni creatura ha un racconto più lungo della sua pagina.
+
+### 1.2 Tema, emozione, regola di leggibilità
+
+| Voce | Scelta |
+| --- | --- |
+| Tema | La paura ereditata (da `regioni-e-creature.md`) |
+| Emozione per atto | Cap. 1 competenza ("so fare questo mestiere"), cap. 2 curiosità e primo dubbio, cap. 4 trionfo poi gelo |
+| Tono | Fiaba calda con una burocrazia fredda che preme. Meraviglia prima, minaccia poi, mai grimdark |
+| Verbo del livello | **Catalogare**: studiare, affrontare, riportare nel libro |
+| Regola di leggibilità del mondo | **Carta bianca = tagliato. Nero = corretto dalla Cancelleria. Giallo malato = fiato del drago.** Il bianco carta si usa nel livello solo per avvisi della Cancelleria e per le parti tagliate delle creature, così il giocatore lo associa subito a "qualcuno ha tolto qualcosa" |
+| Cosa il livello deve far sentire | Piccolezza davanti al lago, calore del villaggio contro la nebbia, un'ombra amministrativa che arriva in barca |
+
+### 1.3 Le quattro domande del slice e dove trovano risposta
+
+| Domanda (`vertical-slice.md`) | Dove nel livello |
+| --- | --- |
+| 1. Studiare, affrontare e riportare è divertente? | Tre cacce con tre verbi diversi: S06 (studio e scontro), S08b (inchino), S10 (grande scontro) |
+| 2. La pagina che si riempie si capisce? | Ogni indizio è un luogo con un trigger e una riga di pagina: S06b, S06c, S06d, S08a, S04d |
+| 3. Le parti bianche come carta si leggono? | Scena della Cancelleria al molo, S04a, con luce serale piatta e fondale scuro |
+| 4. La correzione lascia voglia di sapere cosa manca? | Chiusura al fuoco R1: l'ultima scena sta nel punto più calmo del livello |
+
+### 1.4 Flusso e ritmo (60-90 minuti)
+
+Il livello è un **hub con tre raggi e un anello**: il villaggio (The Landing) è la base, ogni caccia parte da lì e ci ritorna. Il tempo è **scritto per capitolo, non libero**: ogni momento ha un'illuminazione fissa (preset), e la sosta di lettura fa avanzare al preset seguente. È più economico di un ciclo giorno-notte e dà all'art direction luce controllata per scena.
+
+| # | Momento (script) | Luogo | Preset luce | Min | Ritmo | Intensità 0-1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Arrivo, scena 1.1 | S01 → S04a | Alba nebbiosa | 5 | Quiete e scoperta | 0,1 |
+| 2 | Tracce, odore, verso (1.2) | S05 → S06b-d | Mattina nebbia che si alza | 8 | Scoperta | 0,3 |
+| 3 | Hodag, ferita nera, binding (1.3-1.4) | S06e | Mattina | 7 | **Tensione 1** | 0,7 |
+| 4 | Lettura al fuoco (1.5) | S04f | Sera | 3 | Quiete (salvataggio) | 0,2 |
+| 5 | Uomo selvatico, tracciamento (2.1) | S07a-d | Mattina del giorno dopo | 10 | Scoperta e dubbio | 0,3 |
+| 6 | Guado e kappa (2.2-2.3) | S08 | Tramonto | 9 | Gioco, poi comicità | 0,5 |
+| 7 | Passaggio al santuario, prima vista della costola | S09 | Crepuscolo | 4 | Scoperta, presagio | 0,2 |
+| 8 | Lettera e racconto di Gran (3, 4.1) | S04a, S04d | Mattina, poi sera | 6 | Disagio | 0,2 |
+| 9 | Preparazione facoltativa (4.2) | S07c, S09d, S09c | Pomeriggio coperto | 5 | Quiete tesa | 0,2 |
+| 10 | **Tarantasio** (4.3) | S10 | Cielo coperto, luce piatta giallastra | 12 | **Boss** | 1,0 |
+| 11 | Cancelleria e scelta (4.4-4.5) | S04a, S07a | Sera, lanterne | 7 | Tensione fredda | 0,6 |
+| 12 | Cosa manca (4.6) | S04f | Notte | 2 | Quiete finale | 0,1 |
+
+Totale sul percorso critico circa 78 minuti, di cui circa 12 di cammino. Gli oggetti facoltativi aggiungono 10-15 minuti. Il percorso critico misura **3.174 m** (circa 11 minuti a 4,5 m/s): il tempo vero lo fanno le attività, non la strada.
+
+**Controllo di ritmo** (regole della skill `level-design`, applicate a mano alla tabella): si apre con un beat di insegnamento (1); mai due beat ad alta intensità di fila (0,7 poi 0,2); c'è un beat di riposo con sosta (9) subito prima del climax (10); il climax è seguito da una scena fredda e poi da una quiete. Passa tutte e tre le regole. Va ripetuto quando il prototipo darà i tempi reali.
+
+**Sorveglianza del tempo.** Nessuna pioggia nello slice. La pioggia forte indebolisce chi è fatto d'inchiostro ed è l'indizio 7, riservato ai capitoli 5-7. Nello slice solo nebbia e cielo coperto.
+
+---
+
+## 2. Mappa
+
+La mappa è `stillmere_map.png`/`.svg`. I valori esatti sono in `stillmere_layout.json`.
+
+### 2.1 Dimensioni (realistiche per uno sviluppatore solo)
+
+| Misura | Valore | Motivo |
+| --- | --- | --- |
+| Terreno totale | 1.536 × 1.536 m (6 × 6 regioni Terrain3D da 256 m, 1 m per vertice) | Potenza di 2, memoria ridotta (circa 30 MB di regioni) |
+| Nucleo giocabile di Stillmere (gioco completo) | 1,2 × 1,2 km | Il resto è cresta di bordo e nebbia |
+| Area giocabile del vertical slice | circa 0,67 km² | Metà del nucleo: il lago nord, la rocca e il mulino sono fuori |
+| Percorso critico | 3.174 m, 8 tratti | Vedi sotto |
+| Distanza massima tra percorso critico e un POI dello slice | 113 m (circa 25 secondi a 4,5 m/s) | Obiettivo della skill open-world: un POI ogni 30 secondi |
+| Raggio hub | tutto a meno di 350 m dal molo del villaggio | Ogni caccia è una gita breve da casa |
+
+Il lago è un'ellisse di 660 × 480 m al centro. Circa metà (la parte nord) nello slice è **vista ma non raggiungibile**: canne fitte con collisione (la filastrocca dei bambini: "tre per le canne dove non vai mai da solo"), nebbia. Dà scala al lago senza costruirlo.
+
+### 2.2 Zone
+
+| Zona | Dove (m) | Carattere | Fase |
+| --- | --- | --- | --- |
+| Approach | strada sud, da (-140, 590) a (-145, 442) | Strada rialzata nella nebbia, una sola direzione, ritmo calmo | S |
+| The Landing | (-235, 70), raggio 60 | Villaggio di barcaioli su palafitte e piattaforma rialzata a +0,95 m. Hub, fuoco R1, molo | S |
+| Cut Woods | (-400, -150) | Palude con ceppi e alberi tagliati, passerella da 247 m, radura dell'hodag | S |
+| Wild Man's Woods | (-380, 300), colline a +36 m | Boschi in salita. Più alto, asciutto, luce che filtra: contrasto con la palude | S |
+| The Ford | (20, 350) | Torrente Slow, mandriano, guado del kappa | S |
+| Shore Road e Bone Shrine | strada a sud del lago, santuario (150, 128) | Passaggio che introduce il lago e la costola | S |
+| The Hollow | ellisse (60, 10), 340 × 280 m | Arena di Tarantasio | S |
+| Wyrmcrest Crag e Keep Road | (430, -440) | Rocca di Lady Ilda. Nello slice solo sagoma lontana e causeway allagato chiuso | F |
+| North Reeds | (250, -230), (-120, -290) | Whisper Reeds (kelpie corretto, M-03), rifugio degli Unbound | F |
+| West Bog | (-515, -40) | Still Pool, rusalka (S-AQ1) | F |
+| Mill Creek | (-545, -335) | Pulpwater Mill (cap. 8) | F |
+
+### 2.3 Landmark (visibili da lontano, per orientarsi senza minimappa)
+
+| Landmark | Dove | Si vede da |
+| --- | --- | --- |
+| Costola del santuario (bianca, alta più di una porta) | (150, 128) | Tutta la riva sud e dal belvedere S07g. È il punto più chiaro del livello |
+| Lanterna del villaggio (luce calda in nebbia) | (-210, 93) | Dal ponte S02 e dalla strada. Guida l'arrivo |
+| Crinale delle colline con la quercia del confine | (-310, 205) | Dal villaggio: indica "il bosco" |
+| Sagoma della rocca di Wyrmcrest | (430, -440) | Da tutto il lago, in nebbia. Mai raggiungibile nello slice |
+| Belvedere dei boscaioli (piattaforma a 3 m) | (-360, -168) | Dalla passerella del Cut Woods |
+
+### 2.4 Percorso critico (tratti numerati sulla mappa)
+
+| # | Tratto | m | Scena all'arrivo |
+| --- | --- | --- | --- |
+| 1 | Road Gate → The Landing | 517 | `s1_landing` (S04a) |
+| 2 | Landing → radura dell'hodag per la passerella | 346 | tracce, odore, verso, `s1_first_wound`, `s1_binding` |
+| 3 | Radura → fuoco R1 | 351 | `s1_rest` |
+| 4 | Landing → Boundary Oak → radura dell'uomo selvatico | 297 | `s2_wild_man`, `s2_wild_man_book` |
+| 5 | Pista del cervo, dalla radura al guado | 520 | `s2_ford`, `s2_kappa` |
+| 6 | Guado → santuario e Pim's Perch | 226 | prima vista della costola |
+| 7 | Santuario → Landing | 435 | `s3_letter`, `s4_gran` |
+| 8 | Landing → santuario → arena | 482 | `s4_binding` |
+
+Dopo il binding la scena `s4_redactor` parte con dissolvenza sul molo S04a, senza tragitto a piedi: la barca della Cancelleria arriva "la stessa sera".
+
+### 2.5 Percorsi opzionali e scorciatoie
+
+| Percorso | Da → a | Come si apre |
+| --- | --- | --- |
+| Old goat path | Radura dell'uomo selvatico → villaggio, 237 m | Si apre dal basso: una corda cala dal sentiero la prima volta che si scende. Scorciatoia in discesa, unidirezionale finché non si arriva dall'alto |
+| Causeway dei barcaioli | Villaggio → santuario sul lato lago | Si attraversa una volta camminando; poi compare l'asse mancante |
+| Pontile S02 → binario delle canne | Ponte → pista del cervo | Libera dall'inizio, ma poco segnalata: premia chi esplora |
+| Posti di ormeggio (8) in The Hollow | Isole del lago | Richiedono **River grip** (Passo del kappa). Mai sul percorso critico |
+| Belvedere S07g | Collina a ovest | Facoltativo: primo sguardo su tutta la terra |
+
+### 2.6 Punti di riposo (lettura a riposo = salvataggio)
+
+| ID | Dove | Quando si incontra |
+| --- | --- | --- |
+| R1 | Fuoco accanto alle barche, villaggio (-210, 93) | Hub |
+| R4 | Fuoco dei boscaioli, Cut Woods (-345, -100) | Subito prima dell'hodag |
+| R2 | Fuoco del mandriano, guado (45, 372) | Prima del kappa |
+| R3 | Lanterna del santuario (145, 175) | Prima del boss |
+
+Distanza massima tra due soste lungo il percorso critico: circa 520 m (da R1 a R2 passando dal bosco). In ogni sosta niente combattimento.
+
+### 2.7 Gating morbido con i poteri
+
+Nel slice **nessun punto del percorso critico richiede un Passo**. Un Passo apre solo scorciatoie e segreti, così non esistono soft lock da potere mancante (regola della skill `level-design`: verificare l'ordine, non solo la connessione).
+
+| Potere (scheda del bestiario) | Quando arriva | Cosa apre nel livello |
+| --- | --- | --- |
+| **Bellow** (hodag): ruggito che stordisce e fa fuggire le creature piccole | Capitolo 1, dopo l'hodag | Stormi e nidi che bloccano sentieri minori nel Cut Woods e vicino al santuario: scacciarli rivela un testo di lore e una scorciatoia |
+| **River grip** (kappa): tira un nemico o se stessi sull'acqua, per tratti brevi | Capitolo 2 | I 8 pali d'ormeggio in The Hollow, un guado alternativo sullo Slow, due sassi-isola vicino al ponte |
+| **Marsh breath** (Tarantasio), non usabile nello slice | Dopo il boss | Gioco completo: attraversare banchi di nebbia da febbre che chiudono la strada della rocca |
+| **Tracciamento** (abilità, uomo selvatico) | Capitolo 2 | Tracce facoltative: tane, un nido, la via per S-AQ3 |
+
+---
+
+## 3. Punti di interesse, quest, scene e lore
+
+L'elenco completo con coordinate e quota è nel JSON (43 POI, 36 dello slice). Qui la lettura per luogo. I nomi delle scene sono i titoli del file `design/narrative/dialogue/vertical_slice.dialogue`: usarli come ID dei trigger.
+
+### 3.1 The Landing (villaggio dei barcaioli)
+
+| POI | Contenuto | Scena o missione | Lore collocato |
+| --- | --- | --- | --- |
+| S04a Landing Stone e molo | Barcaiolo e Pim; lettera di Ilda; barca della Cancelleria. Il molo è lungo 52 m, la barca 14 m | `s1_landing`, `s3_letter`, `s4_redactor`, `s4_choice` (M-01, M-04) | Pietra "HERE THE LORD OF WYRMCREST LANDED..." con il graffio *no he didnt*; boatman's pole |
+| S04b Boatmen's Hall | Stanza 8 × 6 m con tavolo e bacheca | Barks | Tally dei barcaioli (ultima pagina), fair bill, le battute di sottofondo |
+| S04c Oldest House | La casa più vecchia, architrave | Aggancio S-AQ3 | Architrave con l'uomo selvatico dipinto: "I am a wild man by nature..." |
+| S04d Drying Racks | Griglie per il pesce | `s4_gran` | Lettera mai spedita (sorella di Pim) |
+| S04e Pim's House | Finestra illuminata, Gran si sente e non si vede | S-AQ1 (F) | |
+| S04f Reading Fire R1 | Fuoco tra le barche | `s1_rest`, `s4_end` | Filastrocca dei bambini sullo scafo; manuale *The Keeping of Pages* |
+| S04g Bambini | Fischietti di canna **verde** | | Reed whistle |
+
+### 3.2 Cut Woods e radura dell'hodag
+
+| POI | Contenuto | Scena | Lore |
+| --- | --- | --- | --- |
+| S05 Passerella | Tavole su palude, 247 m. La terza tavola è marcia: lo dice Pim (il giocatore vede la tavola incrinata, non cade se guarda) | M-01 | |
+| S06a Boundary Stone | Pietra di confine | | "Felled by leave of the keep... it watches you do it" |
+| S06h Fair Wagon Wreck | Carro da fiera marcio | | Fair ticket, fair bill |
+| S06b Gouged Stumps | Ceppi con due solchi alla stessa altezza | `s1_tracks_found` | Linea di pagina: "Horned, with a row of spines" |
+| S06c Reek Vent | Nube gialla bassa, odore | `s1_smell_found` | Linea: "A sickening smell goes before it" |
+| S06d Woodcutters' Lookout | Piattaforma a 3 m sulla radura | `s1_bellow_heard` | Linea: "Hides in marsh and cut woods..." |
+| S06f Fuoco R4 | | | |
+| S06g Hodag Lair | Cassa da fiera di legno e filo di ferro, tenda a brandelli | | "wood and wire. We had all seen it move": la tana è il trucco dell'hodag raccontato dal mercante |
+| S06e Cut Clearing | Arena | `s1_first_wound` (sangue nero), `s1_binding` | |
+
+Le tre tracce sono tre luoghi in una sequenza da quasi-tutorial (circa 100 m uno dall'altro), ognuno con un indizio fisico visibile ancora prima di aprire la pagina.
+
+### 3.3 Wild Man's Woods
+
+| POI | Contenuto | Scena |
+| --- | --- | --- |
+| S07a Trailhead (-265, 150) | Inizio del sentiero. **Dopo la scelta di `s4_choice` l'uomo selvatico aspetta qui**, a 110 m dal molo | `s4_wild_man_catalogue` / `s4_wild_man_spare` |
+| S07b Boundary Oak (-310, 205) | Quercia enorme. Incontro: "You smell of book" (indizio 4) | `s2_wild_man` |
+| S07c Wild Man's Glade (-410, 310) | Il suo campo. Sfoglia il Bestiario e vede la pagina bianca (indizio 5). Consiglio prima del lago | `s2_wild_man_book`, `s4_wild_man_advice` |
+| S07d Deer Drinking Place (-300, 428) | Prima tappa del tracciamento: segni sul fango | tutorial di tracciamento |
+| S07e Herders' High Pasture | Capanna e pressa del formaggio | Lore, S-AQ3 (F) |
+| S07g Hill Crest | Belvedere | Nessuna scena |
+| F08 Washers' Brook | Anguana | S-AQ2 (F) |
+
+**Tutorial di tracciamento** (l'uomo selvatico: "Try the deer"): la pista del cervo (520 m) va dalla radura a S07d, segue lo Slow sotto il ponte S02 e arriva al guado S08. Serve a tre cose: insegna il verbo, fa attraversare il bosco senza combattere e porta al guado senza una freccia sulla mappa.
+
+### 3.4 The Ford
+
+| POI | Contenuto | Scena | Lore |
+| --- | --- | --- | --- |
+| S08a Drover's Camp (R2) | Il mandriano che ha perso due buoi | `s2_ford` | Detto dei pastori sulla pressa |
+| S08b The Ford | Guado e arena | `s2_kappa`, `s2_kappa_after_fight` | Palo **BOW FIRST**, più vecchio del villaggio |
+| S08c Offering Ledge | Sasso piatto | Offerta di cetrioli | Spring cucumber |
+| S08d Cucumber Patch | Orto: 4-6 cetrioli da raccogliere | | |
+
+### 3.5 Shore Road, Bone Shrine, The Hollow
+
+| POI | Contenuto | Scena |
+| --- | --- | --- |
+| S09a Footbridge | Ponticello sul tratto finale dello Slow | |
+| S09b Bone Shrine | Spit di 62 m; costola alta più di una porta | `s4_binding`. Iscrizione "These bones were great once. Leave the water where it lies." |
+| S09c Shrine Lantern (R3) e Pim's Perch | Pontile sicuro, sosta | `s4_pim_shout` |
+| S09d Bark Groves | Corteccia della febbre: gruppi vicino al villaggio e al santuario | Curativo |
+| S09e Keep Road Barrier | Causeway allagato con canne gialle, chiuso fino a M-03. Pilastro con "ONCE IS PROOF" e un serpent token caduto | Limite morbido |
+| S10 The Hollow | Arena | `s4_binding` |
+
+### 3.6 Missioni nel livello
+
+Nello slice sono giocabili M-01, M-02, M-04 (M-00 è nell'Archivio, M-03 è rimandata). Le secondarie sono tutte rimandate, ma tre hanno già il loro posto.
+
+| Missione | Dove | Vincolo di livello |
+| --- | --- | --- |
+| M-01 Il primo nome sulla pagina | S04a → S06 | Due soluzioni: scontro diretto, oppure trappola (tronchi su rampa, leva sul belvedere S06d). La trappola è **P2**: costruirla solo se resta tempo |
+| M-02 Sai di libro | S07b → S08b | Due soluzioni: inchino o lotta. Il livello dà spazio a entrambe (vedi 4.2) |
+| M-03 La guardia che non dorme | F: Keep, Whisper Reeds | Nel gioco completo apre la strada della rocca (S09e) |
+| M-04 Il drago del lago | S10 | Scontro in acque profonde oppure in acque basse |
+| S-AQ1 La sorella di Pim | F04 Still Pool, S04d | La lettera di S04d c'è già nello slice come seme |
+| S-AQ2 Il nome dell'anguana | F08 | Rimandata |
+| S-AQ3 Latte e segreti | S04c, S07e, S07c | Candidata a **estensione dello slice**: costa poco (nessuna creatura, solo dialoghi e uno scambio di oggetti), ripaga il tema "rispetto prima della caccia" |
+| M-08, M-09 (ritorni a Stillmere) | F06 Mill, S10 | Vedi 4.5: l'arena deve poter cambiare con la pagina riscritta |
+
+---
+
+## 4. Arene e habitat
+
+Le piante sono in `stillmere_arenas.png`. Le misure dei mostri sono proposte coerenti con le schede (hodag "grande", kappa "piccola", Tarantasio "enorme") **[da allineare con design/bestiary e meccaniche]**.
+
+### 4.1 Hodag: Cut Clearing (S06e)
+
+| Voce | Valore |
+| --- | --- |
+| Centro | (-425, -178) |
+| Forma | Ellisse 76 × 60 m, quota +0,55 m, pavimento di fango con segatura |
+| Creatura | circa 4 m di lunghezza, 2 m al garrese, corna e fila di spine. Si nasconde, evita i boscaioli, ma carica quando è spinta |
+| Coperture | 26 ceppi (0,6-1,0 m: coperture basse, saltabili), 6 tronchi abbattuti (6-9 m, copertura piena), 3 pozze (0,3 m, rallentano al 75%) |
+| Ingressi | E, dalla passerella (-392, -150); SW, dal sentiero di selvaggina (-452, -150). Un'uscita sicura a ogni ingresso |
+| Tana | (-462, -218): fuori dall'arena, il combattimento inizia quando la creatura ne esce |
+| Piste di carica | Almeno 12 m liberi in 3 direzioni, per leggere la carica da lontano |
+| Trappola (M-01, P2) | Leva sul belvedere (-360, -168), punto di caduta (-433, -184), rampa di 3 m |
+| Tono | Tensione 1: la prima caccia, lo scontro più semplice del livello |
+| Sangue nero | Il primo colpo subito dal giocatore in questa arena: telecamera lenta sul braccio, Pim a distanza di voce |
+
+### 4.2 Kappa: The Ford (S08b)
+
+| Voce | Valore |
+| --- | --- |
+| Centro | (20, 350), raggio 16 m |
+| Torrente | Largo 22 m al guado, ghiaia a 0,4 m su una barra di 14 × 6 m, pozze a 1,3 m a monte e a valle |
+| Creatura | Circa 1,1 m, ma la telecamera deve vederla: il piatto d'acqua sul capo è il punto di lettura, con riflesso |
+| Punto dell'inchino | Sasso piatto di 3 m sulla sponda nord (8, 337): inchino con la creatura a 3-4 m |
+| Lotta | La barra di ghiaia è l'unico terreno piano. Nessuna copertura (la lotta è corpo a corpo), 8 m liberi in ogni direzione |
+| Tono | Gioco, poi lieve comicità; "prima creatura portata senza un colpo" |
+| Sponda | Argine di 1,5 m sul lato sud: dà al kappa un posto dove scomparire dopo la lotta |
+| Oggetti | Sasso delle offerte (0, 332): lasciare un cetriolo accorcia la lotta (facoltativo) |
+
+### 4.3 Tarantasio: The Hollow (S10)
+
+Il drago (circa 28 m di lunghezza, testa a 3 m sul pelo dell'acqua nei punti bassi). Tre fasi, una per zona. Il combattimento è del documento di meccaniche; qui i requisiti di spazio.
+
+| Zona | Quote | Funzione |
+| --- | --- | --- |
+| Bacino profondo, raggio 55 m | -2,6 m | Fase 1. Il drago si muove libero, può immergersi |
+| Scarpata, 55-110 m | da -1,6 a -0,75 m | Passaggio. Il giocatore non può entrare a nuoto (opzione sotto) |
+| Piattaforma di acque basse, 110-170 m | -0,3 / -0,75 m | Acque guadabili al 65%. Qui si combatte a piedi |
+| Thin flats (110, 95), 150 × 80 m | circa -0,35 m | Acque sottili: il drago non può immergersi, è lento, ma il fiato rimane. Fase 2 |
+| Banco di approdo (150, 128), 40 × 24 m | +0,45 m | Fase 3 e binding. Vicino al santuario: il drago si ferma accanto alle ossa |
+
+| Elemento | Quantità | Misura | Ruolo |
+| --- | --- | --- | --- |
+| Isole di canne verdi (I1-I7) | 7 | raggio 8-11 m | Riposo, vista, copertura bassa |
+| Canne gialle (Y1-Y5) | 5 | raggio 12-16 m | Febbre: accumulo di malattia a chi ci resta. Si allargano del 30% in fase 2 |
+| Relitti (W1-W4) | 4 | 9 × 3 m, alti 2,5 m | **Coperture piene** contro cariche e coda |
+| Pali d'ormeggio (M1-M8) | 8 | | Ancoraggi del River grip, per scappare dal fiato |
+| Perch di Pim | 1 | (145, 175) | Bordo sicuro, nessun effetto malattia. Pim grida da qui quando il giocatore sta nelle canne gialle (`s4_pim_shout`) |
+
+**Accessi:** spit del santuario (principale, 150, 190), guado a ovest dal molo (-190, 70), causeway sud (40, 228). Il percorso a piedi dal molo costa 70 secondi di guado: è il tempo di prepararsi.
+
+**Leggibilità del fiato.** Il fiato si vede: nube giallastra bassa, canne che ingialliscono dove passa, cielo coperto con tinta calda. Il giocatore non può mai respirare "al buio" della sua pagina.
+
+**Due modi di vincere** (da M-04): lotta in acque profonde (più spazio, più pericolo), oppure attirarlo nelle acque basse (meno spazio per lui, ma canne gialle e fiato). **Opzione B, da approvare:** due vecchie paratie di drenaggio (60, 195), (-30, 185) abbassano l'acqua di 0,4 m. Rispecchia il racconto (teme chi prosciuga le paludi) senza dire che il lago prosciugato uccide il drago. Se Valerio la scarta, resta il solo attirarlo.
+
+**Nuoto** **[da allineare]**: il livello presume acque guadabili fino a 0,9 m e acque profonde (>1,3 m) non attraversabili a piedi. Se le meccaniche prevedono il nuoto, il bacino è il luogo giusto (lento, senza attacchi, senza annegamento). Se non lo prevedono, il bacino è un vuoto tattico: il giocatore ci arriva solo col River grip.
+
+### 4.4 Altre creature del livello (non nello slice)
+
+Riservato il posto, nessun asset. Il kelpie corretto sta alle Whisper Reeds di notte, la rusalka allo Still Pool, l'anguana al Washers' Brook, il cuero nel lago aperto.
+
+### 4.5 Ritorno a Stillmere (capitoli 8 e 9)
+
+L'arena si ricostruisce con la pagina riscritta: se vince la versione dei barcaioli il drago è più aggressivo, se vince quella di Gran è più legato all'acqua. Il livello deve quindi poter **cambiare la densità delle canne** (canneti più fitti dopo il ritorno), il livello dell'acqua nell'arena e la presenza dei relitti. Tutto parametrico in un unico nodo `StillmereArenaState`.
+
+---
+
+## 5. Specifiche tecniche
+
+### 5.1 Scala e metriche del giocatore **[da allineare con design/mechanics]**
+
+Valori proposti. Vanno misurati sul controller reale con il test di salto della skill `level-design` (adattato a `CharacterBody3D`) prima di fissare qualsiasi spazio sul percorso critico.
+
+| Metrica | Valore proposto | Uso nel livello |
+| --- | --- | --- |
+| Capsula | raggio 0,35 m, altezza 1,75 m | Porte 1,1 × 2,1 m |
+| Cammino / corsa / sprint | 2,0 / 4,5 / 6,5 m/s | Tempi di percorso |
+| Salto | apice circa 1,1 m, gittata di corsa circa 3,6 m | Vuoti obbligatori ≤ 2,5 m (0,7 della gittata), facoltativi ≤ 3,3 m |
+| Scalino automatico | 0,35 m | Soglie delle case |
+| Ostacolo scavalcabile | ≤ 0,9 m | Tronchi e ceppi |
+| Pendenza camminabile | ≤ 40° | Colline, scarpate |
+| Acque basse (≤ 0,4 m) | 85% | Pozze |
+| Acque guadabili (0,4-0,9 m) | 65%, niente sprint | Piattaforma del lago |
+| Acque profonde (> 1,3 m) | non attraversabile a piedi | Bacino |
+| Camera | Terza persona (Phantom Camera), braccio 4,0 m, minimo 2,2 m, FOV 65° | Canne ≤ 1,3 m lungo i percorsi, canne alte 2,5 m solo nelle zone vietate; le canne **non** collidono con la camera (layer dedicato) |
+
+### 5.2 Griglia e moduli
+
+| Elemento | Misura |
+| --- | --- |
+| Unità base | 1 m; griglia di costruzione 0,5 m |
+| Modulo passerella | 4 × 1,6 m, a 0,35 m sopra l'acqua; tavole 0,25 m |
+| Modulo molo | 4 × 2 m |
+| Casa su palafitte | 6 × 8 m, colmo 5,5 m, palafitte 1,2 m |
+| Chunk di scena | 8 × 8 chunk da 192 m coprono il terreno (si caricano per zona, non per griglia fitta) |
+
+### 5.3 Piano Terrain3D (1.1.0, già in `addons/terrain_3d`)
+
+I nomi di API sono da verificare sull'addon installato (v1.1.0-stable) prima di scriverli: il piano indica l'intento.
+
+1. **Heightmap.** `python3 design/levels/stillmere/gen_layout.py` genera `stillmere_height.r16`: 1536 × 1536 campioni `uint16` little-endian, righe da nord a sud, altezza = -6 + v/65535 × 66 m (intervallo -6 .. 60). Importare con `Terrain3DUtil.load_image` (formato R16, `r16_range = Vector2(-6, 60)`, `r16_size = Vector2i(1536, 1536)`) e `Terrain3DData.import_images` a posizione `(-768, 0, -768)`, scala 1, offset 0.
+2. **Regioni.** `region_size = 256`, `vertex_spacing = 1.0`, 6 × 6 regioni. Salvare in `res://src/levels/stillmere/terrain/`.
+3. **Acqua.** Un unico piano a Y = 0 su tutta la pianura più i ruscelli come ribbon sopra i +1,5 m (nelle colline). Lo shader di acqua: profondità con `depth_texture`, normali scorrevoli, niente riflessi planari. Il terreno sotto lo 0 è già "acqua".
+4. **Strati di texture** (12, albedo+altezza 1024² e normale+ruvidezza 1024²):
+
+| # | Strato | Dove |
+| --- | --- | --- |
+| 0 | Torba scura (base) | Palude |
+| 1 | Limo bagnato | Rive, fondo del lago |
+| 2 | Erba di palude a ciuffi | Palude |
+| 3 | Prato | Villaggio, pascoli |
+| 4 | Humus e foglie | Bosco |
+| 5 | Terra battuta | Strade, piazza |
+| 6 | Ghiaia di torrente | Guado, ruscelli |
+| 7 | Roccia | Pendenze > 40°, rocca |
+| 8 | Segatura e trucioli | Radura dell'hodag |
+| 9 | Fango giallastro (malato) | Sotto le canne gialle |
+| 10 | Sabbia del fondo | Lago, acque sottili |
+| 11 | Erba corta di colle | Colline |
+
+5. **Pittura.** Base torba, auto shader per roccia sulle pendenze, poi pittura da script lungo le polilinee del JSON (`paths`: strade, sentieri) e dentro i cerchi/ellissi delle arene.
+6. **Istanze.** Canne, erba e ceppi con l'istanziatore di Terrain3D o `MultiMeshInstance3D`; mai nodi singoli (regola open-world).
+7. **Collisione e navigazione.** Collisione dinamica attorno alla camera. Navigazione solo nelle zone attive (villaggio, radure, guado, riva sud), non su tutto il lago.
+
+### 5.4 Lista dei props modulari (priorità P0 = serve per il blockout giocabile, P1 = slice completo, P2 = rifinitura)
+
+| Kit | Pezzi | Tri massimi | Quantità | P |
+| --- | --- | --- | --- | --- |
+| Passerelle | Modulo dritto, curva, scala, tavola marcia | 150 | 90 moduli | P0 |
+| Palafitta | Casa A/B/C, tetto di canne, finestre | 800 | 12 case | P0 |
+| Molo | Modulo, palo d'ormeggio, barca a remo, barca della Cancelleria | 600 (barca), 100 (resto) | 12 + 2 barche | P0 |
+| Canneto | Ciuffo verde, ciuffo giallo, ciuffo basso | 60 | 40.000 istanze | P0 |
+| Alberi | Ontano tagliato, ceppo, tronco abbattuto, albero vivo del bosco, quercia del confine | 300-1200 | 80 + 26 + 6 + 120 + 1 | P0/P1 |
+| Pietre e ossa | Costola del santuario, pietra del molo, pietre del guado | 200-500 | 10 | P1 |
+| Arredi del villaggio | Griglia essiccatoio, tavolo, rete, nasse, fuoco | 100-300 | 40 | P1 |
+| Fuochi di sosta | Fuoco con ceppo e luce | 150 | 4 | P0 |
+| Carro da fiera, gabbia di legno e filo | Gruppo | 900 | 2 | P1 |
+| Relitti | Scafo semisommerso | 500 | 4 | P0 |
+| Avvisi della Cancelleria | Foglio bianco su palo | 20 | 6 | P1 |
+| Sagoma della rocca | Mesh a bassa risoluzione | 2000 | 1 | P2 |
+
+### 5.5 Budget prestazioni (GTX 1660, 6 GB, 1080p, 60 fps)
+
+| Voce | Budget |
+| --- | --- |
+| Tempo frame | 16,6 ms (GPU 13, CPU 8, con margine) |
+| Triangoli visibili | ≤ 1,5 M |
+| Draw call | ≤ 1.000 |
+| VRAM | ≤ 4,5 GB, texture ≤ 3 GB |
+| Ombre | Una luce direzionale, 3 cascate, distanza 150 m. Luci omni con ombra: 0. Luci senza ombra in vista: ≤ 12 |
+| Nebbia | Nebbia di profondità e di altezza dell'`Environment`. Nebbia volumetrica spenta di default, opzione "Alta" |
+| Illuminazione globale | Niente SDFGI. Ambiente dal cielo, poche `ReflectionProbe` |
+| Post | Niente SSR. SSAO bassa. Scaling 3D con FSR 2.2 in modalità Qualità se si scende sotto i 55 fps |
+| Vegetazione | `MultiMesh` con alpha scissor (niente blend). Distanza di visibilità 150 m, impostori oltre i 60 m. Overdraw massimo 2 strati di canne |
+| Acqua | Un solo mesh grande con LOD a chunk, depth fade, nessuna rifrazione |
+| Streaming | Zone come scene separate caricate con `ResourceLoader.load_threaded_request()` e aggiunte con `call_deferred`. Il lago e la collina non sono chunk: sono sempre presenti, a bassa risoluzione |
+| Persistenza | Solo variazioni (cetrioli raccolti, trappole usate, scene viste), non lo stato del mondo |
+| Misura | Prima di ogni PR di prototipo: profiler, screenshot in `production/qa/evidence/` |
+
+### 5.6 Struttura delle cartelle e dei nomi
+
+```
+src/levels/stillmere/
+  stillmere_world.tscn        # radice: Terrain3D, acqua, ambiente, zone
+  zones/                      # landing.tscn, cut_woods.tscn, wild_woods.tscn, ford.tscn, shore.tscn, hollow.tscn
+  arenas/                     # hodag_arena.tscn, kappa_ford.tscn, tarantasio_hollow.tscn
+  props/                      # moduli
+  data/stillmere_layout.json  # copia di design/levels/stillmere/stillmere_layout.json
+  terrain/                    # regioni salvate
+```
+
+Nodi POI: `Marker3D` con nome = ID (`S04a`), gruppo `poi`, metadati `quests`, `dialogue`, `lore`. Trigger di scena: `Area3D` con nome = titolo della scena (`s1_landing`).
+
+---
+
+## 6. Piano di blockout per la sessione prototipo
+
+Ogni passo ha un controllo di fine e, quando cambia ciò che si vede, uno screenshot in `production/qa/evidence/` (regola di CLAUDE.md: un controllo di sintassi non è un'esecuzione).
+
+| Passo | Cosa fare | Controllo |
+| --- | --- | --- |
+| 0 | `git lfs pull`. Aprire il progetto, verificare che Terrain3D e LimboAI si carichino. Leggere questo documento e il JSON | Il progetto si apre senza errori |
+| 1 | Stanza di prova delle metriche (`metrics_room.tscn`): vuoti da 2, 2,5, 3, 3,5 m, gradini, rampe a 30-45°, acqua a 0,3-1,3 m. Misurare salto e velocità del controller con lo script della skill `level-design` e **riscrivere la tabella 5.1 con i valori veri** | Tabella 5.1 aggiornata |
+| 2 | Lanciare `gen_layout.py`. Importare l'R16 in Terrain3D, quote e regioni come in 5.3. Aggiungere camera libera | Screenshot del terreno dall'alto: lago, colline, rocca |
+| 3 | Piano d'acqua e rallentamento per profondità: un `Area3D` per zona che calcola la profondità dall'altezza del terreno | A piedi si passa dal guado e non si cammina nel bacino |
+| 4 | Importare i POI dal JSON come `Marker3D` con etichette di debug. Strade e sentieri come `Path3D` | Camminare tutto il percorso critico: 3,2 km, 8 tratti, tempi vicini a quelli di 1.4 |
+| 5 | Blockout del villaggio: palafitte e molo come scatole alla misura giusta, fuoco R1, essiccatoio. Bloccare gli accessi con canne fitte | Pim, barcaiolo e molo posizionabili. Screenshot dal ponte S02 |
+| 6 | Cut Woods: passerella, tre postazioni di indizio, radura con ceppi (MultiMesh), tronchi e pozze. Collegare i trigger di scena | Il giocatore sente tracce, odore e verso nell'ordine giusto |
+| 7 | Hodag: arena con le distanze del punto 4.1 e piste di carica. Sostituire il mostro con un cubo che carica | Si può girare attorno a un tronco e uscire da entrambi gli ingressi |
+| 8 | Boschi dell'uomo selvatico: sentiero, quercia, radura, pista del cervo con tappe | Si arriva al guado seguendo solo le tracce |
+| 9 | Guado e arena del kappa: ghiaia, pozze, sasso dell'inchino, argine | Inchino e lotta funzionano con un segnaposto |
+| 10 | The Hollow: terreno con bacino, isole, relitti, pali, canne gialle (Area3D di febbre). Tarantasio come segnaposto che si muove tra le zone | Le tre fasi hanno spazio; accessi e Perch di Pim raggiungibili |
+| 11 | Preset di luce per i 12 momenti, nebbia, riposo che avanza al preset seguente, salvataggio alla sosta | Screenshot di ogni preset |
+| 12 | Passaggio prestazioni: profilo su GTX 1660 (o equivalente), rientro nei budget 5.5 | Profilo allegato |
+| 13 | Verifica del livello: raggiungibilità (nessun Passo richiesto sul percorso), uscite dalle arene, nessun punto che intrappoli, percorso giocato a freddo | Lista in `production/qa/` |
+
+**Cosa non costruire finché lo slice non gira:** rocca, mulino, kelpie, rusalka, anguana, secondarie, prima trappola dell'hodag, opzione B delle paratie.
+
+---
+
+## 7. Conflitti, dubbi e decisioni
+
+Non ho cambiato trama né meccaniche. Segnalo.
+
+### Conflitti con la trama
+
+| # | Cosa | Dove | Come l'ho trattato |
+| --- | --- | --- | --- |
+| 1 | M-04 richiede M-03 nel registro, ma lo slice salta M-03 e dà solo la lettera | `docs/quest-registry.md` vs `vertical-slice-script.md` | Il livello lascia la rocca chiusa. Va annotato nel registro che nello slice il prerequisito di M-04 è M-02 |
+| 2 | La scheda dell'uomo selvatico dice "boschi fitti delle valli d'alta montagna", mentre trama e livello lo mettono nei boschi in salita sopra la palude | `bestiario.md` vs `regioni-e-creature.md` | Ho usato le colline (36 m). Se serve la coerenza con la scheda, va ritoccata la scheda |
+| 3 | La scheda di Tarantasio dice che il lago "fu prosciugato", la decisione di Valerio dice che "si ritira dopo" | `bestiario.md` vs `vertical-slice.md` | Ho seguito la decisione. L'opzione B delle paratie rimane un'ipotesi: richiede l'ok della narrativa |
+| 4 | Lo script dice "tre pagine in sei giorni", mentre lo slice dura 3-4 giorni di gioco | `vertical-slice-script.md` | Il livello usa preset di luce per scena, quindi il numero esatto dei giorni non incide |
+| 5 | `s4_wild_man_catalogue` dice "aspetta sul sentiero" senza dire dove | script | Messo al Trailhead S07a, a 110 m dal molo |
+
+### Dubbi aperti per le meccaniche
+
+Nuoto e acque profonde (4.3), barche (assenti: il livello non ne richiede), misure del giocatore (5.1), effetto preciso di Bellow e River grip (2.7), malattia da febbre come misuratore o come stato, e struttura delle fasi del boss.
+
+### Decisioni per Valerio
+
+1. **Opzione B delle paratie** per attirare Tarantasio in acque basse: sì o no?
+2. **S-AQ3 (Latte e segreti)** nello slice come estensione economica: sì o no?
+3. **Trappola per l'hodag** (M-01, seconda soluzione): costruirla nello slice (circa mezza giornata in più) o solo nel gioco completo?
+4. **Tempo scritto, non libero**: confermi preset di luce per scena al posto di un ciclo giorno-notte?
+
+### Controllo di coerenza con registro e lore (`quest-narrative-coherence`)
+
+- **NPC liberi:** l'uomo selvatico dà M-02 e S-AQ3 in due momenti diversi nello stesso luogo, nessuna sovrapposizione. Pim regge S-AQ1 e M-09. Lady Ilda compare solo come lettera, quindi non occupa la rocca.
+- **Luoghi nuovi non ancora in `docs/world-lore.md`:** The Landing, Cut Woods, Wild Man's Woods, The Ford, Bone Shrine, The Hollow, North Reeds, West Bog, Mill Creek, Wyrmcrest Crag, torrente The Slow. Il mandriano del guado è un NPC nuovo già presente nello script. Non ho toccato `world-lore.md`: propongo di aggiungerli nella sezione Locations quando Valerio approva il livello.
+- **Ricompense:** il livello non introduce ricompense nuove. Gli oggetti raccoglibili sono già nel file di lore (cetrioli, corteccia della febbre, formaggio, serpent token).
+- **Nessuna contraddizione trovata** con motivazioni o cronologia. Gli unici punti da decidere sono i cinque conflitti qui sopra.
+
+### Aggancio con la gestione delle scene (`godot-scene-management`)
+
+Ogni zona è una scena separata. Il passaggio da una zona all'altra usa il caricamento threaded (`async_scene_manager.gd`), l'anticipo del carico mentre si cammina verso la zona seguente (`background_resource_loader.gd`: ponte S02 → guado, passerella → radura) e lo stato persistente fuori dalle scene (`scene_state_manager.gd` per cetrioli raccolti, scene viste, scelta sull'uomo selvatico). Mai `change_scene` per ricominciare uno scontro: si azzera lo stato e si riporta il giocatore al punto di sosta.
+
+### Skill del repository usate
+
+`level-design` (metriche, ritmo, soft lock, struttura del blockout), `godot-genre-open-world` (densità dei POI, streaming a zone, MultiMesh, persistenza a variazioni), `quest-narrative-coherence` (controllo contro registro e lore), `godot-scene-management` (caricamento per zone e stato persistente).
