@@ -120,6 +120,8 @@ Il combattimento è action in terza persona, deliberato e leggibile: ogni attacc
 | Croce direzionale / 1-4 | Strumenti rapidi: esche, fumo, cetrioli, bende |
 | Touchpad o Select / M | Taccuino e Bestiario |
 
+Il salto basso è su A del gamepad e Ctrl sulla tastiera; lo scavalco degli ostacoli bassi è automatico.
+
 ### Armi
 
 Valerio ha deciso il 20 dicembre 2026 che le armi devono essere tante, scoperte lungo la storia, personalizzabili e costruibili da zero combinando oggetti ottenuti nella storia e nelle battaglie. Il sistema regge questo con un trucco di scope: **le armi sono tante, le serie di mosse poche.** Ogni arma appartiene a una famiglia che condivide le animazioni di base; a distinguerla sono i pezzi, le proprietà e una mossa speciale propria.
