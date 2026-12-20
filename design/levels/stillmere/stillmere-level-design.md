@@ -101,7 +101,7 @@ Il lago è un'ellisse di 660 × 480 m al centro. Circa metà (la parte nord) nel
 | Wyrmcrest Crag e Keep Road | (430, -440) | Rocca di Lady Ilda. Nello slice solo sagoma lontana e causeway allagato chiuso | F |
 | North Reeds | (250, -230), (-120, -290) | Whisper Reeds (kelpie corretto, M-03), rifugio degli Unbound | F |
 | West Bog | (-515, -40) | Still Pool, rusalka (S-AQ1) | F |
-| Mill Creek | (-545, -335) | Pulpwater Mill (cap. 8) | F |
+| Mill Creek | (-545, -335) | Pulpwater Mill (cap. 7, D-041) | F |
 
 ### 2.3 Landmark (visibili da lontano, per orientarsi senza minimappa)
 
@@ -319,7 +319,24 @@ Il drago (circa 28 m di lunghezza, testa a 3 m sul pelo dell'acqua nei punti bas
 
 Riservato il posto, nessun asset. Il kelpie corretto sta alle Whisper Reeds di notte, la rusalka allo Still Pool, l'anguana al Washers' Brook, il cuero nel lago aperto.
 
-### 4.5 Ritorno a Stillmere (capitoli 8 e 9)
+### 4.4b Le tre sorgenti di inchiostro vivo (D-042)
+
+Per D-042 ogni creatura nasce da una **sorgente** (inkwell) nel suo ambiente: prima la creatura, poi il racconto. Il livello le mostra come tre punti di riferimento facoltativi, fuori dal percorso critico. Dati in `stillmere_layout.json` (`inkwells`, `kind: inkwell` nei POI, campo `inkwell` nelle tre arene) e sulla mappa (cerchio nero con anello oro).
+
+| ID | Creatura | Posizione | Aspetto | Come si trova |
+| --- | --- | --- | --- | --- |
+| S06i | Hodag | (-448, -236), 20 m dalla tana S06g | Polla nera tra le radici del grande cedro tagliato, 4 m di diametro | Un filo nero parte dalla tana e porta alla polla. L'hodag la guarda prima della carica (segnale per il giocatore) |
+| S08f | Kappa | (46, 304), 45 m a monte del guado | Sorgiva nera che alimenta lo Slow; fango liscio e scuro attorno | Seguendo l'acqua scura controcorrente dal guado (I-26: il filo d'inchiostro lungo la pista del cervo passa qui vicino) |
+| S10i | Tarantasio | (40, -40), centro del bacino profondo | Macchia nera sul fondo, visibile dalla superficie come un'ombra che si muove | Solo vista: dalla riva o dal barchino. Nessuna immersione nello slice (nuoto nell'inchiostro costa doppia stamina) |
+
+**Regole di livello.**
+- **Una sorgente per creatura, mai spostata.** La creatura resta legata al luogo: le arene (4.1-4.3) non cambiano, la sorgente sta al loro margine o al centro.
+- **Due stati** (`StillmereArenaState`, vedi 4.5): `alive` (inchiostro in movimento lento, particelle, filo nero) e `quiet` (liscio e fermo, nessun movimento). Dopo il binding la sorgente passa a `quiet`: è il segno visibile che "il corpo è fermo in una pagina" e che la terra è liberata. Con un ritorno a Stillmere (cap. 8) la pagina riscritta può farla ridestare in parte, come per canne e livello dell'acqua.
+- **Nessuna sorgente grezza è utilizzabile.** L'inchiostro grezzo non scrive (bibbia): niente raccolta, solo lettura ambientale e una nota nel catalogo (I-03).
+- **Leggibilità.** Colore blu-nero con anello oro (distinto dal bianco "cancellato", dal nero "annerito" della Cancelleria e dal giallo di Tarantasio): il nero fermo e liscio è l'inchiostro naturale, il nero con la retinatura è la censura.
+- **Gating.** Nessun potere richiesto. Il tracciamento può evidenziare S06i e S08f; S10i è sempre visibile.
+
+### 4.5 Ritorno a Stillmere (capitolo 8, "Le prime righe", D-041)
 
 L'arena si ricostruisce con la pagina riscritta: se vince la versione dei barcaioli il drago è più aggressivo, se vince quella di Gran è più legato all'acqua. Il livello deve quindi poter **cambiare la densità delle canne** (canneti più fitti dopo il ritorno), il livello dell'acqua nell'arena e la presenza dei relitti. Tutto parametrico in un unico nodo `StillmereArenaState`.
 
@@ -492,6 +509,11 @@ Ancora aperti: velocità e salto veri (da misurare, passo 1 del blockout), quant
 ### Idee adottate da `docs/IDEAS.md`
 
 I-10 (il Warden si annuncia: sonoro che cala negli ultimi 80 m verso The Hollow), I-13 (3 props nuovi al villaggio dopo ogni creatura), I-14 (landmark verticale: la costola bianca, senza torri-mappa), I-26 (filo d'inchiostro nell'acqua lungo la pista del cervo), I-28 (lanterna d'inchiostro dorata a ogni sosta, visibile da 80 m). I-03 e I-15 (D-039) valgono già: i luoghi facoltativi si aprono con un appunto, la mappa mostra solo ciò che si è visto. I-20 (notte che aggiunge pagine) non vale nello slice (D-032).
+
+### Nuovo canone dalla trama (21 dicembre 2026)
+
+- **D-042** (origine delle creature): aggiunte le tre sorgenti S06i, S08f, S10i (4.4b). Il livello ora ha 48 POI. Dubbio per la trama: S06g (tana dell'hodag come "trucco da fiera") convive con una sorgente vera a 20 m: la lettura è che il trucco copre ciò che il racconto delle cose vive ha già reso reale; se la trama preferisce altro, basta spostare S06i.
+- **D-041** (nuovo ordine dei capitoli): Pulpwater Mill è il capitolo 7, il ritorno a Stillmere è il capitolo 8 ("Le prime righe"), il 9 è la terza terra; corretti i riferimenti nel documento e nel generatore.
 
 ### Controllo di coerenza con registro e lore (`quest-narrative-coherence`)
 

@@ -154,6 +154,12 @@
 <text x="759.8" y="551.2" font-size="10" font-weight="700" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="start">S09e</text>
 <polygon points="509.6,515.6 517.6,529.6 501.6,529.6" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
 <text x="518.6" y="516.6" font-size="10" font-weight="700" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="start">S10</text>
+<circle cx="143.8" cy="346.5" r="7.5" fill="#14122b" stroke="#e8c14a" stroke-width="2"/>
+<text x="152.8" y="339.5" font-size="10" font-weight="700" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="start">S06i</text>
+<circle cx="499.5" cy="735.3" r="7.5" fill="#14122b" stroke="#e8c14a" stroke-width="2"/>
+<text x="508.5" y="728.3" font-size="10" font-weight="700" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="start">S08f</text>
+<circle cx="495.2" cy="487.6" r="7.5" fill="#14122b" stroke="#e8c14a" stroke-width="2"/>
+<text x="504.2" y="480.6" font-size="10" font-weight="700" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="start">S10i</text>
 <circle cx="776.0" cy="199.6" r="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
 <text x="776.0" y="202.9" font-size="9.5" font-weight="700" fill="#666" stroke="#fff" stroke-width="2.4" paint-order="stroke" text-anchor="middle">F01</text>
 <circle cx="646.4" cy="350.8" r="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
@@ -208,69 +214,74 @@
 <text x="964" y="181" font-size="11.5">Oggetti da raccogliere</text>
 <circle cx="948" cy="194" r="6" fill="#8a8a8a"/>
 <text x="964" y="198" font-size="11.5">Limite morbido</text>
-<circle cx="948" cy="211" r="6" fill="#fff" stroke="#777" stroke-dasharray="3 2"/><text x="964" y="215" font-size="11.5">Gioco completo (spazio riservato, solo sagoma)</text>
-<line x1="942" y1="228" x2="958" y2="228" stroke="#8a5a00" stroke-width="4" stroke-dasharray=""/><text x="964" y="232" font-size="11.5">Percorso critico dello slice (numerato)</text>
-<line x1="942" y1="245" x2="958" y2="245" stroke="#7a5a33" stroke-width="4" stroke-dasharray=""/><text x="964" y="249" font-size="11.5">Strada</text>
-<line x1="942" y1="262" x2="958" y2="262" stroke="#3b2a17" stroke-width="4" stroke-dasharray="3 1.5"/><text x="964" y="266" font-size="11.5">Passerella di tavole</text>
-<line x1="942" y1="279" x2="958" y2="279" stroke="#c06a00" stroke-width="4" stroke-dasharray="2 4"/><text x="964" y="283" font-size="11.5">Sentiero del tracciamento (tracce di cervo)</text>
-<line x1="942" y1="296" x2="958" y2="296" stroke="#c26b1a" stroke-width="4" stroke-dasharray="7 3"/><text x="964" y="300" font-size="11.5">Scorciatoia (si apre dall'altro lato)</text>
-<line x1="942" y1="313" x2="958" y2="313" stroke="#1f5f8b" stroke-width="4" stroke-dasharray="2 4"/><text x="964" y="317" font-size="11.5">Rotta del barchino (punt)</text>
-<line x1="942" y1="330" x2="958" y2="330" stroke="#5e97bd" stroke-width="4" stroke-dasharray=""/><text x="964" y="334" font-size="11.5">Torrente Slow</text>
-<circle cx="948" cy="347" r="6" fill="#e8d44d"/><text x="964" y="351" font-size="11.5">Canne gialle (fiato che porta la febbre)</text>
-<circle cx="948" cy="364" r="6" fill="#6aa84f"/><text x="964" y="368" font-size="11.5">Isola di canne verdi</text>
-<text x="942" y="392" font-size="14" font-weight="700">Punti di interesse</text>
-<text x="942" y="408" font-size="10.3"><tspan font-weight="700">S01</tspan> Road Gate</text>
-<text x="942" y="420" font-size="10.3"><tspan font-weight="700">S02</tspan> Plank Bridge</text>
-<text x="942" y="433" font-size="10.3"><tspan font-weight="700">S03</tspan> Chancery Notice Post</text>
-<text x="942" y="445" font-size="10.3"><tspan font-weight="700">S04a</tspan> Landing Stone and Dock</text>
-<text x="942" y="458" font-size="10.3"><tspan font-weight="700">S04h</tspan> Punt Mooring (village)</text>
-<text x="942" y="471" font-size="10.3"><tspan font-weight="700">S04b</tspan> Boatmen's Hall</text>
-<text x="942" y="483" font-size="10.3"><tspan font-weight="700">S04c</tspan> Oldest House</text>
-<text x="942" y="496" font-size="10.3"><tspan font-weight="700">S04d</tspan> Drying Racks</text>
-<text x="942" y="508" font-size="10.3"><tspan font-weight="700">S04e</tspan> Pim's House</text>
-<text x="942" y="521" font-size="10.3"><tspan font-weight="700">S04f</tspan> Reading Fire (R1)</text>
-<text x="942" y="534" font-size="10.3"><tspan font-weight="700">S04g</tspan> Reed Whistle Children</text>
-<text x="942" y="546" font-size="10.3"><tspan font-weight="700">S05</tspan> Cut-Woods Boardwalk</text>
-<text x="942" y="559" font-size="10.3"><tspan font-weight="700">S06a</tspan> Boundary Stone</text>
-<text x="942" y="571" font-size="10.3"><tspan font-weight="700">S06b</tspan> Gouged Stumps</text>
-<text x="942" y="584" font-size="10.3"><tspan font-weight="700">S06c</tspan> Reek Vent</text>
-<text x="942" y="597" font-size="10.3"><tspan font-weight="700">S06d</tspan> Woodcutters' Lookout</text>
-<text x="942" y="609" font-size="10.3"><tspan font-weight="700">S06e</tspan> Cut Clearing (Hodag arena)</text>
-<text x="942" y="622" font-size="10.3"><tspan font-weight="700">S06f</tspan> Woodcutters' Fire (R4)</text>
-<text x="942" y="634" font-size="10.3"><tspan font-weight="700">S06g</tspan> Hodag Lair</text>
-<text x="942" y="647" font-size="10.3"><tspan font-weight="700">S06h</tspan> Fair Wagon Wreck</text>
-<text x="942" y="660" font-size="10.3"><tspan font-weight="700">S07a</tspan> Woods Trailhead</text>
-<text x="942" y="672" font-size="10.3"><tspan font-weight="700">S07b</tspan> Boundary Oak</text>
-<text x="942" y="685" font-size="10.3"><tspan font-weight="700">S07c</tspan> Wild Man's Glade</text>
-<text x="942" y="697" font-size="10.3"><tspan font-weight="700">S07d</tspan> Deer Drinking Place</text>
-<text x="942" y="710" font-size="10.3"><tspan font-weight="700">S07e</tspan> Herders' High Pasture</text>
-<text x="942" y="723" font-size="10.3"><tspan font-weight="700">S07g</tspan> Hill Crest Vista</text>
-<text x="942" y="735" font-size="10.3"><tspan font-weight="700">S08a</tspan> Drover's Camp and Fire (R2)</text>
-<text x="942" y="748" font-size="10.3"><tspan font-weight="700">S08b</tspan> The Ford (Kappa arena)</text>
-<text x="942" y="760" font-size="10.3"><tspan font-weight="700">S08c</tspan> Offering Ledge</text>
-<text x="942" y="773" font-size="10.3"><tspan font-weight="700">S08d</tspan> Cucumber Patch</text>
-<text x="942" y="786" font-size="10.3"><tspan font-weight="700">S08e</tspan> Cattle Pastures</text>
-<text x="942" y="798" font-size="10.3"><tspan font-weight="700">S09a</tspan> Stream Footbridge</text>
-<text x="942" y="811" font-size="10.3"><tspan font-weight="700">S09b</tspan> Bone Shrine</text>
-<text x="942" y="823" font-size="10.3"><tspan font-weight="700">S09c</tspan> Shrine Lantern (R3) and Pim's Perch</text>
-<text x="942" y="836" font-size="10.3"><tspan font-weight="700">S09f</tspan> Punt Mooring (shrine)</text>
-<text x="942" y="849" font-size="10.3"><tspan font-weight="700">S09d</tspan> Bark Groves</text>
-<text x="942" y="861" font-size="10.3"><tspan font-weight="700">S09e</tspan> Keep Road Barrier</text>
-<text x="942" y="874" font-size="10.3"><tspan font-weight="700">S10</tspan> The Hollow (Tarantasio arena)</text>
-<text x="942" y="886" font-size="10.3"><tspan font-weight="700">F01</tspan> (F) Keep of Wyrmcrest</text>
-<text x="942" y="899" font-size="10.3"><tspan font-weight="700">F03</tspan> (F) Whisper Reeds</text>
-<text x="942" y="912" font-size="10.3"><tspan font-weight="700">F04</tspan> (F) Still Pool</text>
-<text x="942" y="924" font-size="10.3"><tspan font-weight="700">F05</tspan> (F) Open Lake (cuero)</text>
-<text x="942" y="937" font-size="10.3"><tspan font-weight="700">F06</tspan> (F) Pulpwater Mill</text>
-<text x="942" y="949" font-size="10.3"><tspan font-weight="700">F07</tspan> (F) Unbound Refuge</text>
-<text x="942" y="962" font-size="10.3"><tspan font-weight="700">F08</tspan> (F) Washers' Brook</text>
-<text x="942" y="983" font-size="14" font-weight="700">Percorso critico</text>
-<text x="942" y="999" font-size="10.3"><tspan font-weight="700">1.</tspan> Road Gate al Landing (arrivo nella nebbia) (517 m)</text>
-<text x="942" y="1011" font-size="10.3"><tspan font-weight="700">2.</tspan> Landing alle tracce dell'hodag (passerella) (346 m)</text>
-<text x="942" y="1024" font-size="10.3"><tspan font-weight="700">3.</tspan> Ritorno al fuoco R1 (salvataggio) (351 m)</text>
-<text x="942" y="1036" font-size="10.3"><tspan font-weight="700">4.</tspan> Landing all'uomo selvatico (Boundary Oak e radura) (297 m)</text>
-<text x="942" y="1049" font-size="10.3"><tspan font-weight="700">5.</tspan> Sentiero del cervo, dalla radura al guado (520 m)</text>
-<text x="942" y="1062" font-size="10.3"><tspan font-weight="700">6.</tspan> Guado al santuario e a Pim's Perch (226 m)</text>
-<text x="942" y="1074" font-size="10.3"><tspan font-weight="700">7.</tspan> Santuario al Landing (lettera e racconto di Gran) (435 m)</text>
-<text x="942" y="1087" font-size="10.3"><tspan font-weight="700">8.</tspan> Landing al lago: boss e approdo (482 m)</text>
+<circle cx="948" cy="211" r="6" fill="#14122b"/>
+<text x="964" y="215" font-size="11.5">Sorgente di inchiostro vivo</text>
+<circle cx="948" cy="228" r="6" fill="#fff" stroke="#777" stroke-dasharray="3 2"/><text x="964" y="232" font-size="11.5">Gioco completo (spazio riservato, solo sagoma)</text>
+<line x1="942" y1="245" x2="958" y2="245" stroke="#8a5a00" stroke-width="4" stroke-dasharray=""/><text x="964" y="249" font-size="11.5">Percorso critico dello slice (numerato)</text>
+<line x1="942" y1="262" x2="958" y2="262" stroke="#7a5a33" stroke-width="4" stroke-dasharray=""/><text x="964" y="266" font-size="11.5">Strada</text>
+<line x1="942" y1="279" x2="958" y2="279" stroke="#3b2a17" stroke-width="4" stroke-dasharray="3 1.5"/><text x="964" y="283" font-size="11.5">Passerella di tavole</text>
+<line x1="942" y1="296" x2="958" y2="296" stroke="#c06a00" stroke-width="4" stroke-dasharray="2 4"/><text x="964" y="300" font-size="11.5">Sentiero del tracciamento (tracce di cervo)</text>
+<line x1="942" y1="313" x2="958" y2="313" stroke="#c26b1a" stroke-width="4" stroke-dasharray="7 3"/><text x="964" y="317" font-size="11.5">Scorciatoia (si apre dall'altro lato)</text>
+<line x1="942" y1="330" x2="958" y2="330" stroke="#1f5f8b" stroke-width="4" stroke-dasharray="2 4"/><text x="964" y="334" font-size="11.5">Rotta del barchino (punt)</text>
+<line x1="942" y1="347" x2="958" y2="347" stroke="#5e97bd" stroke-width="4" stroke-dasharray=""/><text x="964" y="351" font-size="11.5">Torrente Slow</text>
+<circle cx="948" cy="364" r="6" fill="#e8d44d"/><text x="964" y="368" font-size="11.5">Canne gialle (fiato che porta la febbre)</text>
+<circle cx="948" cy="381" r="6" fill="#6aa84f"/><text x="964" y="385" font-size="11.5">Isola di canne verdi</text>
+<text x="942" y="409" font-size="14" font-weight="700">Punti di interesse</text>
+<text x="942" y="425" font-size="10.3"><tspan font-weight="700">S01</tspan> Road Gate</text>
+<text x="942" y="437" font-size="10.3"><tspan font-weight="700">S02</tspan> Plank Bridge</text>
+<text x="942" y="450" font-size="10.3"><tspan font-weight="700">S03</tspan> Chancery Notice Post</text>
+<text x="942" y="462" font-size="10.3"><tspan font-weight="700">S04a</tspan> Landing Stone and Dock</text>
+<text x="942" y="475" font-size="10.3"><tspan font-weight="700">S04h</tspan> Punt Mooring (village)</text>
+<text x="942" y="488" font-size="10.3"><tspan font-weight="700">S04b</tspan> Boatmen's Hall</text>
+<text x="942" y="500" font-size="10.3"><tspan font-weight="700">S04c</tspan> Oldest House</text>
+<text x="942" y="513" font-size="10.3"><tspan font-weight="700">S04d</tspan> Drying Racks</text>
+<text x="942" y="525" font-size="10.3"><tspan font-weight="700">S04e</tspan> Pim's House</text>
+<text x="942" y="538" font-size="10.3"><tspan font-weight="700">S04f</tspan> Reading Fire (R1)</text>
+<text x="942" y="551" font-size="10.3"><tspan font-weight="700">S04g</tspan> Reed Whistle Children</text>
+<text x="942" y="563" font-size="10.3"><tspan font-weight="700">S05</tspan> Cut-Woods Boardwalk</text>
+<text x="942" y="576" font-size="10.3"><tspan font-weight="700">S06a</tspan> Boundary Stone</text>
+<text x="942" y="588" font-size="10.3"><tspan font-weight="700">S06b</tspan> Gouged Stumps</text>
+<text x="942" y="601" font-size="10.3"><tspan font-weight="700">S06c</tspan> Reek Vent</text>
+<text x="942" y="614" font-size="10.3"><tspan font-weight="700">S06d</tspan> Woodcutters' Lookout</text>
+<text x="942" y="626" font-size="10.3"><tspan font-weight="700">S06e</tspan> Cut Clearing (Hodag arena)</text>
+<text x="942" y="639" font-size="10.3"><tspan font-weight="700">S06f</tspan> Woodcutters' Fire (R4)</text>
+<text x="942" y="651" font-size="10.3"><tspan font-weight="700">S06g</tspan> Hodag Lair</text>
+<text x="942" y="664" font-size="10.3"><tspan font-weight="700">S06h</tspan> Fair Wagon Wreck</text>
+<text x="942" y="677" font-size="10.3"><tspan font-weight="700">S07a</tspan> Woods Trailhead</text>
+<text x="942" y="689" font-size="10.3"><tspan font-weight="700">S07b</tspan> Boundary Oak</text>
+<text x="942" y="702" font-size="10.3"><tspan font-weight="700">S07c</tspan> Wild Man's Glade</text>
+<text x="942" y="714" font-size="10.3"><tspan font-weight="700">S07d</tspan> Deer Drinking Place</text>
+<text x="942" y="727" font-size="10.3"><tspan font-weight="700">S07e</tspan> Herders' High Pasture</text>
+<text x="942" y="740" font-size="10.3"><tspan font-weight="700">S07g</tspan> Hill Crest Vista</text>
+<text x="942" y="752" font-size="10.3"><tspan font-weight="700">S08a</tspan> Drover's Camp and Fire (R2)</text>
+<text x="942" y="765" font-size="10.3"><tspan font-weight="700">S08b</tspan> The Ford (Kappa arena)</text>
+<text x="942" y="777" font-size="10.3"><tspan font-weight="700">S08c</tspan> Offering Ledge</text>
+<text x="942" y="790" font-size="10.3"><tspan font-weight="700">S08d</tspan> Cucumber Patch</text>
+<text x="942" y="803" font-size="10.3"><tspan font-weight="700">S08e</tspan> Cattle Pastures</text>
+<text x="942" y="815" font-size="10.3"><tspan font-weight="700">S09a</tspan> Stream Footbridge</text>
+<text x="942" y="828" font-size="10.3"><tspan font-weight="700">S09b</tspan> Bone Shrine</text>
+<text x="942" y="840" font-size="10.3"><tspan font-weight="700">S09c</tspan> Shrine Lantern (R3) and Pim's Perch</text>
+<text x="942" y="853" font-size="10.3"><tspan font-weight="700">S09f</tspan> Punt Mooring (shrine)</text>
+<text x="942" y="866" font-size="10.3"><tspan font-weight="700">S09d</tspan> Bark Groves</text>
+<text x="942" y="878" font-size="10.3"><tspan font-weight="700">S09e</tspan> Keep Road Barrier</text>
+<text x="942" y="891" font-size="10.3"><tspan font-weight="700">S10</tspan> The Hollow (Tarantasio arena)</text>
+<text x="942" y="903" font-size="10.3"><tspan font-weight="700">S06i</tspan> Hodag Inkwell</text>
+<text x="942" y="916" font-size="10.3"><tspan font-weight="700">S08f</tspan> Kappa Inkwell</text>
+<text x="942" y="929" font-size="10.3"><tspan font-weight="700">S10i</tspan> Tarantasio Inkwell</text>
+<text x="942" y="941" font-size="10.3"><tspan font-weight="700">F01</tspan> (F) Keep of Wyrmcrest</text>
+<text x="942" y="954" font-size="10.3"><tspan font-weight="700">F03</tspan> (F) Whisper Reeds</text>
+<text x="942" y="966" font-size="10.3"><tspan font-weight="700">F04</tspan> (F) Still Pool</text>
+<text x="942" y="979" font-size="10.3"><tspan font-weight="700">F05</tspan> (F) Open Lake (cuero)</text>
+<text x="942" y="992" font-size="10.3"><tspan font-weight="700">F06</tspan> (F) Pulpwater Mill</text>
+<text x="942" y="1004" font-size="10.3"><tspan font-weight="700">F07</tspan> (F) Unbound Refuge</text>
+<text x="942" y="1017" font-size="10.3"><tspan font-weight="700">F08</tspan> (F) Washers' Brook</text>
+<text x="942" y="1037" font-size="14" font-weight="700">Percorso critico</text>
+<text x="942" y="1053" font-size="10.3"><tspan font-weight="700">1.</tspan> Road Gate al Landing (arrivo nella nebbia) (517 m)</text>
+<text x="942" y="1066" font-size="10.3"><tspan font-weight="700">2.</tspan> Landing alle tracce dell'hodag (passerella) (346 m)</text>
+<text x="942" y="1079" font-size="10.3"><tspan font-weight="700">3.</tspan> Ritorno al fuoco R1 (salvataggio) (351 m)</text>
+<text x="942" y="1091" font-size="10.3"><tspan font-weight="700">4.</tspan> Landing all'uomo selvatico (Boundary Oak e radura) (297 m)</text>
+<text x="942" y="1104" font-size="10.3"><tspan font-weight="700">5.</tspan> Sentiero del cervo, dalla radura al guado (520 m)</text>
+<text x="942" y="1116" font-size="10.3"><tspan font-weight="700">6.</tspan> Guado al santuario e a Pim's Perch (226 m)</text>
+<text x="942" y="1129" font-size="10.3"><tspan font-weight="700">7.</tspan> Santuario al Landing (lettera e racconto di Gran) (435 m)</text>
+<text x="942" y="1142" font-size="10.3"><tspan font-weight="700">8.</tspan> Landing al lago: boss e approdo (482 m)</text>
 </svg>

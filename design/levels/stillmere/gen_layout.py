@@ -102,11 +102,14 @@ POIS = [
     poi("S09d", "Bark Groves", "Shore Road", "S", "item", -120, 165, 8, lore=["Fever bark"], note="Corteccia della febbre; secondo gruppo vicino al santuario (120, 188)"),
     poi("S09e", "Keep Road Barrier", "Shore Road", "S", "barrier", 395, 58, 10, lore=["Serpent token", "Keep gate motto"], note="Causeway allagato e canne gialle: chiuso fino a M-03"),
     poi("S10", "The Hollow (Tarantasio arena)", "The Hollow", "S", "creature", 60, 10, 170, ["M-04"], ["s4_binding"], note="Arena di Tarantasio"),
+    poi("S06i", "Hodag Inkwell", "Cut Woods", "S", "inkwell", -448, -236, 7, lore=["Black pool under the cedar stump"], note="Sorgente di inchiostro vivo (D-042): polla nera sotto le radici del grande cedro tagliato, 20 m dalla tana. Facoltativa, fuori dal percorso critico; si trova seguendo il filo nero dalla tana"),
+    poi("S08f", "Kappa Inkwell", "The Ford", "S", "inkwell", 46, 304, 7, lore=["Black spring in the Slow"], note="Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio"),
+    poi("S10i", "Tarantasio Inkwell", "The Hollow", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
     poi("F01", "Keep of Wyrmcrest", "Wyrmcrest Crag", "F", "reserved", 430, -440, 40, ["M-03", "M-04"], note="Rocca di Lady Ilda: nello slice solo sagoma lontana"),
     poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie corretto, di notte"),
     poi("F04", "Still Pool", "West Bog", "F", "reserved", -515, -40, 30, ["S-AQ1"], note="Rusalka"),
     poi("F05", "Open Lake (cuero)", "The Hollow", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
-    poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 8)"),
+    poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 7)"),
     poi("F07", "Unbound Refuge", "North Reeds", "F", "reserved", -120, -290, 25, ["M-09"], note="Rifugio degli Unbound su un'isola di canne"),
     poi("F08", "Washers' Brook", "Wild Man's Woods", "F", "reserved", -345, 150, 20, ["S-AQ2"], note="Anguana e lavandaie"),
 ]
@@ -130,7 +133,7 @@ HODAG = dict(
     id="hodag", center=(-425, -178), rx=38, rz=30,
     note="Radura tagliata. Creatura 'grande': circa 4 m di lunghezza, 2 m al garrese",
     entrances=[dict(name="E (passerella)", x=-392, z=-150), dict(name="SW (sentiero di selvaggina)", x=-452, z=-150)],
-    lair=(-462, -218),
+    lair=(-462, -218), inkwell=(-448, -236),
     logs=[dict(x=-440, z=-190, len=8, yaw=20), dict(x=-408, z=-165, len=7, yaw=-35), dict(x=-420, z=-205, len=9, yaw=80),
           dict(x=-395, z=-188, len=6, yaw=10), dict(x=-448, z=-168, len=7, yaw=60), dict(x=-430, z=-150, len=8, yaw=-10)],
     pools=[dict(x=-414, z=-182, r=7), dict(x=-438, z=-170, r=6), dict(x=-425, z=-198, r=8)],
@@ -142,7 +145,7 @@ FORD = dict(
     id="kappa", center=(20, 350), r=16,
     note="Guado: letto di ghiaia 14 x 6 m a 0,4 m, pozze fino a 1,3 m ai lati",
     bow_spot=(8, 337), kappa_spot=(22, 351), wrestle_bar=dict(x=22, z=351, len=14, wid=6, yaw=-25),
-    offering_ledge=(0, 332), post=(16, 335),
+    offering_ledge=(0, 332), post=(16, 335), inkwell=(46, 304),
 )
 
 BASIN = HOLLOW["c"]
@@ -150,6 +153,7 @@ HOLLOW_ARENA = dict(
     id="tarantasio", center=(60, 10), rx=170, rz=140,
     note="Lago basso: bacino profondo, piattaforma di acque basse, isole di canne, relitti come coperture",
     basin=dict(x=BASIN[0], z=BASIN[1], r_deep=55, r_slope=110, r_shelf=170),
+    inkwell=(BASIN[0], BASIN[1]),
     thin_flats=dict(x=110, z=95, rx=75, rz=40),
     islands=[dict(id=f"I{i+1}", x=x, z=z, r=r) for i, (x, z, r) in enumerate(
         [(-45, 35, 10), (-5, 80, 9), (55, 85, 11), (110, 55, 8), (125, -10, 9), (-75, -35, 8), (85, -85, 10)])],
@@ -327,7 +331,7 @@ def base_image(h, px_per_m_div=2):
 
 # ------------------------------------------------------------------- SVG util
 COL = dict(quest="#d9a21b", lore="#3c6fb0", rest="#2f9e5f", creature="#c0392b", vista="#7d5ba6",
-           item="#4aa3a2", entry="#222222", barrier="#8a8a8a", reserved="#9a9a9a", shortcut="#c26b1a", landmark="#555555")
+           item="#4aa3a2", entry="#222222", barrier="#8a8a8a", reserved="#9a9a9a", shortcut="#c26b1a", landmark="#555555", inkwell="#14122b")
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -416,6 +420,8 @@ def svg_map(h, out_path, data):
             A('<rect x="%.1f" y="%.1f" width="13" height="13" rx="2" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (x - 6.5, z - 6.5, col))
         elif p["kind"] in ("creature",):
             A('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (x, z - 8, x + 8, z + 6, x - 8, z + 6, col))
+        elif p["kind"] == "inkwell":
+            A('<circle cx="%.1f" cy="%.1f" r="7.5" fill="%s" stroke="#e8c14a" stroke-width="2"/>' % (x, z, col))
         elif p["kind"] == "vista":
             A('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s" stroke="#fff" stroke-width="1.5"/>' % (x, z - 7.5, x + 7.5, z, x, z + 7.5, x - 7.5, z, col))
         else:
@@ -442,7 +448,7 @@ def svg_map(h, out_path, data):
     y = 78
     A('<text x="%d" y="%d" font-size="14" font-weight="700">Legenda</text>' % (lx, y)); y += 18
     leg = [("rest", "Sosta di lettura (salvataggio)", "sq"), ("quest", "Scena o missione", "ci"), ("lore", "Testo di lore", "ci"),
-           ("creature", "Arena di creatura", "tr"), ("vista", "Belvedere", "di"), ("item", "Oggetti da raccogliere", "ci"), ("barrier", "Limite morbido", "ci")]
+           ("creature", "Arena di creatura", "tr"), ("vista", "Belvedere", "di"), ("item", "Oggetti da raccogliere", "ci"), ("barrier", "Limite morbido", "ci"), ("inkwell", "Sorgente di inchiostro vivo", "ci")]
     for k, t, shp in leg:
         col = COL[k]
         if shp == "sq": A('<rect x="%d" y="%d" width="12" height="12" rx="2" fill="%s"/>' % (lx, y - 10, col))
@@ -623,6 +629,9 @@ def main():
         lake=LAKE, hollow=HOLLOW, slice_polygon=[list(p) for p in SLICE_POLY],
         paths={k: dict(kind=v["kind"], slice=v["slice"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         stream=dict(name="The Slow", pts=[list(p) for p in STREAM]),
+        inkwells=[dict(id=q["id"], creature=c, x=q["x"], y=q["y"], z=q["z"], r=q["r"],
+                       states=dict(alive="inchiostro nero che si muove piano, filo nero verso la tana (D-042)", quiet="dopo il binding: inchiostro fermo, nessun movimento, la creatura e nella pagina"))
+                  for q, c in [(q, {"S06i": "hodag", "S08f": "kappa", "S10i": "tarantasio"}[q["id"]]) for q in pois if q["kind"] == "inkwell"]],
         pois=pois, arenas=dict(hodag=HODAG, kappa=FORD, tarantasio=HOLLOW_ARENA), critical_path=crit,
         critical_path_total_m=sum(c["length_m"] for c in crit),
     )
