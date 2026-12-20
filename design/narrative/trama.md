@@ -4,6 +4,8 @@
 
 Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto. Le decisioni già prese da Valerio e i punti ancora aperti sono in fondo, dopo la revisione critica. La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
 
+Questa scheda è la trama di base. Lo sviluppo è nelle sei schede numerate: bibbia narrativa, personaggi, scaletta, regioni e creature, missioni, vertical slice. Per i termini vale il glossario della scheda 1: dove qui si legge Scucitori, minute, note a margine e studio segreto, nelle altre schede si dice quelli del filo, brutte copie, appunti e la Cartiera.
+
 ## Premessa
 
 In questo mondo un racconto ripetuto abbastanza a lungo prende corpo: le creature nascono dalla terra e dalle storie che la gente si tramanda su di lei. Finché una storia è raccontata a voce, la creatura vive e cambia con lei. Secoli fa un uomo scoprì che una storia fissata con l’**inchiostro vivo** non cambia più, e che ciò che è scritto si può chiudere in un libro. Quel libro è il Bestiario.
