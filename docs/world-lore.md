@@ -154,3 +154,15 @@ Aggiornamento del 20 dicembre 2026, nomi e testi in inglese:
   - Comparse senza nome: un barcaiolo, un mandriano al guado, un messo e uno scrivano della Cancelleria. La nonna di Pim (Gran) è citata e non compare.
   - Nomi dei Passi (Bellow, River grip, Marsh breath): proposte narrative, da confermare con il progetto delle meccaniche.
 - Nella prima versione giocabile Lady Ilda compare solo con una lettera; Master Bren, Calla, il kelpie corretto (M-03) e le piume del Simurgh sono rimandati al gioco completo.
+
+Aggiornamento del 20 dicembre 2026, sceneggiatura dell'atto II in inglese:
+
+- File: `design/narrative/act2-cedar-deep-script.md` (capitolo 5 e le scene comuni dell'atto II), `act2-hollow-plains-script.md` (capitolo 6), `act2-eight-vales-script.md` (capitolo 7). Gli stessi dialoghi in formato Dialogue Manager sono in `design/narrative/dialogue/`.
+- Nomi nuovi, proposti: il signore del bosco è Lord Halvard Fell; nelle Eight Vales l'ultima figlia è Maren, i genitori Old Tam e Old Edda.
+- Scene comuni dell'atto II: il rifugio degli Unbound dove Tessel indica i margini (da lì Wren impara ad annotare), il temporale (indizio 7, prima terra), la lettura di Tessel (seconda terra). L'indizio 8 ("brother") lo dice Ḫumbaba, la manticora oppure il tengu, secondo la terra giocata per seconda.
+- Canone aggiunto:
+  - Cedar Deep: undici boscaioli morti, tutti mandati ai grandi cedri. Con il patto Wren legge la pagina con i margini nel cantiere e il taglio si ferma; Ḫumbaba resta di guardia e non entra nel libro finché la prima parola della pagina è "Terrible". Con la forza entra nel libro e il taglio riprende. Lo squonk non entra mai nel libro.
+  - Hollow Plains: i capifamiglia hanno seminato i campi degli inghiottiti. Khodumodumo si può affrontare in campo aperto oppure da dentro. I salvati scacciano Wren a sassate. L'haetae non riesce a decidere se Wren è colpevole o innocente.
+  - Eight Vales: il sorteggio cade sempre sulla valle più bassa. Servono otto tini, uno per valle; con meno tini alcune teste restano sveglie. Maren tiene una porta. La lama nella coda diventa l'arma di Wren.
+  - Pagine tagliate: Ḫumbaba "Terrible. Kills those who enter the forest."; leshy "Misleads."; Khodumodumo "Immense. Swallows everything."; haetae "Horned."; bonnacon "Burns."; Yamata no Orochi "Eight heads. Eight tails. Invincible."; tengu "Deceives."
+  - Creature corrette: sasabonsam (prende chi si mette tra l'ascia e l'albero), manticora (divora chi va verso est), tatzelwurm (avvelena i sentieri di chi parte). Sciogliere la correzione dà inchiostro vivo.
