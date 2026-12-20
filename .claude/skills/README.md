@@ -27,3 +27,6 @@ Copiate senza modifiche; dettagli, costi e avvertenze in `docs/third-party/claud
   `asset-gen`: generazione di immagini, sprite, 3D e audio. **Usa API a pagamento** (OpenAI, xAI, Gemini, Tripo) se trova le chiavi; la generazione locale gratuita richiede una GPU NVIDIA.
 - `webapp-testing` da [anthropics/skills](https://github.com/anthropics/skills) (commit c82f95b, licenza Apache-2.0: `webapp-testing/LICENSE.txt`):
   test di pagine web locali con script Python Playwright (utile per i prototipi web di `/prototype`).
+- `dialogue-manager` e `phantom-camera` da [GodotPrompter](https://github.com/jame581/GodotPrompter) (commit 27fb5b2, licenza MIT:
+  vedi `LICENSE-GodotPrompter` e `NOTICE-GodotPrompter`). Uso degli addon Dialogue Manager e Phantom Camera presenti in `addons/`.
+  Modifiche minime: i rimandi ad altre skill puntano a quelle di questo repository, più una nota sulla versione di Dialogue Manager.

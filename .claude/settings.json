@@ -7,6 +7,9 @@
   "worktree": {
     "baseRef": "head"
   },
+  "env": {
+    "ENABLE_CODE_SECURITY_REVIEW": "0"
+  },
   "permissions": {
     "defaultMode": "default",
     "allow": [
@@ -321,6 +324,7 @@
   },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true
+    "playwright@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true
   }
 }
