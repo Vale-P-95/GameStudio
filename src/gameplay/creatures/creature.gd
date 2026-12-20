@@ -1,0 +1,242 @@
+## A creature of the Bestiary in the world: body, Resolve, attacks and senses.
+##
+## The behaviour tree (LimboAI BTPlayer child) decides; this script executes:
+## moving, turning, the attack timeline (windup with telegraph, aim cutoff,
+## active hitbox, recovery), stun and yielding. Phase changes wait for the
+## end of an attack. Creatures never die (design section 3).
+class_name Creature
+extends CharacterBody3D
+
+signal attack_started(attack: AttackData)
+signal phase_changed(phase: int)
+
+const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
+const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
+
+@export var data: CreatureData
+## Patrol route. Empty means the creature idles where it starts.
+@export var patrol_points: Array[Node3D] = []
+
+var phase := 1
+var home := Vector3.ZERO
+var current_attack: AttackData
+var cooldowns: Dictionary[StringName, float] = {}
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _attack_time := -1.0
+var _hit_active := false
+var _speed_scale := 1.0
+
+@onready var resolve: ResolveComponent = $ResolveComponent
+@onready var hitbox: Hitbox = $Visual/Hitbox
+@onready var hitbox_shape: CollisionShape3D = $Visual/Hitbox/CollisionShape3D
+@onready var visual: Node3D = $Visual
+@onready var bt_player: BTPlayer = $BTPlayer
+@onready var _tell_material: StandardMaterial3D = _find_tell_material()
+
+
+func _ready() -> void:
+	home = global_position
+	add_to_group(LockOn.GROUP)
+	resolve.configure(data)
+	resolve.posture_broken.connect(_on_posture_broken)
+	resolve.yielded.connect(_on_yielded)
+	Events.actor_died.connect(_on_actor_died)
+	if bt_player.behavior_tree == null:
+		bt_player.behavior_tree = CreatureBrain.build_hunter()
+
+
+func _physics_process(delta: float) -> void:
+	for id in cooldowns:
+		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
+	if is_attacking():
+		_step_attack(delta)
+	else:
+		_update_phase()
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	move_and_slide()
+
+
+## Lock-on point: chest height.
+func get_lock_on_point() -> Vector3:
+	return global_position + Vector3.UP * 1.0
+
+
+## Lock-on stays available; a yielded creature is still on screen.
+func is_targetable() -> bool:
+	return true
+
+
+## Flat forward direction (-Z of the visual).
+func facing() -> Vector3:
+	return -visual.global_basis.z
+
+
+## Moves toward `point` at `speed` (walk/run), turning to face it.
+func move_toward_point(point: Vector3, speed: float, delta: float) -> void:
+	var to := point - global_position
+	to.y = 0.0
+	if to.length() < 0.1:
+		stop()
+		return
+	var dir := to.normalized()
+	velocity.x = dir.x * speed * _speed_scale
+	velocity.z = dir.z * speed * _speed_scale
+	face(point, delta)
+
+
+## Turns toward `point` at the creature's turn speed.
+func face(point: Vector3, delta: float, speed_scale := 1.0) -> void:
+	var to := point - global_position
+	to.y = 0.0
+	if to.length_squared() < 0.001:
+		return
+	visual.rotation.y = MovementMath.turn_toward(
+		visual.rotation.y, MovementMath.yaw_of(to), data.turn_speed * speed_scale, delta
+	)
+
+
+func stop() -> void:
+	velocity.x = 0.0
+	velocity.z = 0.0
+
+
+## Flat distance to a node.
+func distance_to(node: Node3D) -> float:
+	var d := node.global_position - global_position
+	d.y = 0.0
+	return d.length()
+
+
+## True if `node` is within sight range and field of view.
+func can_see(node: Node3D) -> bool:
+	if distance_to(node) > data.sight_range:
+		return false
+	var to := node.global_position - global_position
+	to.y = 0.0
+	return rad_to_deg(facing().angle_to(to.normalized())) <= data.sight_angle * 0.5
+
+
+## Starts `attack`. Returns false while another attack runs.
+func start_attack(attack: AttackData) -> bool:
+	if is_attacking() or resolve.is_stunned() or resolve.has_yielded():
+		return false
+	current_attack = attack
+	_attack_time = 0.0
+	_hit_active = false
+	var box := hitbox_shape.shape as BoxShape3D
+	if box != null:
+		box.size.z = maxf(attack.reach, 1.0) if attack.travel_speed <= 0.0 else 2.0
+		hitbox_shape.position.z = -box.size.z * 0.5
+	_set_tell(attack.parryable, true)
+	attack_started.emit(attack)
+	return true
+
+
+func is_attacking() -> bool:
+	return _attack_time >= 0.0
+
+
+## Ends the current attack at once (stun, parry, yield).
+func cancel_attack() -> void:
+	if current_attack != null and is_attacking():
+		cooldowns[current_attack.id] = current_attack.cooldown
+	_attack_time = -1.0
+	_hit_active = false
+	hitbox.deactivate()
+	_set_tell(true, false)
+	stop()
+
+
+## Called by Wren's guard on a parry: posture damage and a broken attack.
+func on_parried(_by: Node, posture_damage: float) -> void:
+	cancel_attack()
+	resolve.damage_posture(posture_damage)
+
+
+## Current BT target, if any.
+func target() -> Node3D:
+	var bb := bt_player.blackboard
+	return bb.get_var(&"target", null, false) if bb != null else null
+
+
+func _step_attack(delta: float) -> void:
+	var a := current_attack
+	_attack_time += delta
+	var t := _attack_time
+	var foe := target()
+	if t < a.windup:
+		stop()
+		if foe != null and t < a.windup * a.aim_cutoff:
+			face(foe.global_position, delta, 2.0)
+	elif t < a.windup + a.active:
+		if not _hit_active:
+			_hit_active = true
+			_set_tell(true, false)
+			hitbox.activate(a)
+		var push := facing() * a.travel_speed
+		velocity.x = push.x
+		velocity.z = push.z
+	elif t < a.total_time():
+		if _hit_active:
+			_hit_active = false
+			hitbox.deactivate()
+		stop()
+	else:
+		cooldowns[a.id] = a.cooldown
+		_attack_time = -1.0
+
+
+func _update_phase() -> void:
+	var thresholds: Array[float] = [data.phase_two_threshold]
+	var new_phase := AttackSelector.phase_for(resolve.ratio(), thresholds)
+	if new_phase != phase:
+		phase = new_phase
+		_speed_scale = data.phase_two_speed_scale if phase >= 2 else 1.0
+		phase_changed.emit(phase)
+
+
+func _on_posture_broken() -> void:
+	cancel_attack()
+	visual.rotation.z = deg_to_rad(18.0)
+	Events.creature_stunned.emit(data.id)
+	await get_tree().create_timer(resolve.stun_time).timeout
+	visual.rotation.z = 0.0
+
+
+func _on_yielded() -> void:
+	cancel_attack()
+	visual.position.y = -0.35
+	Events.creature_yielded.emit(data.id)
+
+
+## Losing the hunt (design section 4): when Wren fades, the creature
+## recovers half the Resolve it lost and goes back to its ground.
+func _on_actor_died(actor: Node) -> void:
+	if actor != target() or resolve.has_yielded():
+		return
+	cancel_attack()
+	bt_player.blackboard.set_var(&"target", null)
+	resolve.apply_offense((resolve.max_resolve - resolve.resolve) * 0.5)
+
+
+func _set_tell(parryable: bool, on: bool) -> void:
+	if _tell_material == null:
+		return
+	_tell_material.emission_enabled = on
+	_tell_material.emission = TELEGRAPH_PARRYABLE if parryable else TELEGRAPH_DODGE
+	_tell_material.emission_energy_multiplier = 1.5
+
+
+func _find_tell_material() -> StandardMaterial3D:
+	var body := get_node_or_null("Visual/Body") as MeshInstance3D
+	if body == null or body.mesh == null:
+		return null
+	# Unique copy so two creatures never share a glowing material.
+	var mat := body.mesh.surface_get_material(0)
+	if mat is StandardMaterial3D:
+		var copy: StandardMaterial3D = mat.duplicate()
+		body.material_override = copy
+		return copy
+	return null

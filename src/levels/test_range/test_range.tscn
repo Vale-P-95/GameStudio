@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://src/gameplay/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://src/levels/test_range/target_dummy.tscn" id="2_dummy"]
 [ext_resource type="Script" path="res://src/gameplay/combat/combat_feedback.gd" id="3_feedback"]
+[ext_resource type="PackedScene" path="res://src/gameplay/creatures/hodag/hodag.tscn" id="4_hodag"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.42, 0.55, 0.7, 1)
@@ -79,3 +80,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
 [node name="CombatFeedback" type="Node" parent="." node_paths=PackedStringArray("camera")]
 script = ExtResource("3_feedback")
 camera = NodePath("../Player/CameraRig/MainCamera")
+
+[node name="Creatures" type="Node3D" parent="."]
+
+[node name="PatrolA" type="Marker3D" parent="Creatures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -20)
+
+[node name="PatrolB" type="Marker3D" parent="Creatures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -22)
+
+[node name="PatrolC" type="Marker3D" parent="Creatures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="Hodag" parent="Creatures" node_paths=PackedStringArray("patrol_points") instance=ExtResource("4_hodag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -20)
+patrol_points = [NodePath("../PatrolA"), NodePath("../PatrolB"), NodePath("../PatrolC")]

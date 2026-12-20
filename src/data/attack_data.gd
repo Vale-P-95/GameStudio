@@ -30,6 +30,17 @@ extends Resource
 ## Distance at which an AI considers this attack in range.
 @export var reach: float = 2.0
 
+@export_group("AI")
+## Seconds before a creature may use this attack again.
+@export var cooldown: float = 0.0
+## First boss phase (1-based) in which the attack is used.
+@export var min_phase: int = 1
+## Fraction of the windup during which the creature still turns to aim.
+## After it the attack is committed (design: "a moment of commitment").
+@export_range(0.0, 1.0) var aim_cutoff: float = 0.6
+## Forward speed during the active window (charges, lunges), m/s.
+@export var travel_speed: float = 0.0
+
 
 ## Total duration of the attack from start to end of recovery.
 func total_time() -> float:

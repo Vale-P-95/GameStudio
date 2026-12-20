@@ -17,3 +17,7 @@ hitstop = 0.1
 shake = 0.5
 stamina_cost = 0.0
 reach = 9.0
+cooldown = 7
+min_phase = 2
+travel_speed = 9
+aim_cutoff = 0.4

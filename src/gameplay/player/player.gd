@@ -121,6 +121,11 @@ func is_invulnerable() -> bool:
 	return state == State.DODGE and _state_time < stats.dodge_iframes
 
 
+## Creatures drop Wren as a target while Wren has faded.
+func is_targetable_by_creatures() -> bool:
+	return state != State.DEAD
+
+
 ## Flat direction the character faces (-Z of the visual).
 func facing() -> Vector3:
 	return -visual.global_basis.z
