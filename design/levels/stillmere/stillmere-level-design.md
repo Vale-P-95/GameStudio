@@ -205,7 +205,7 @@ Le tre tracce sono tre luoghi in una sequenza da quasi-tutorial (circa 100 m uno
 | S07b Boundary Oak (-310, 205) | Quercia enorme. Incontro: "You smell of book" (indizio 4) | `s2_wild_man` |
 | S07c Wild Man's Glade (-410, 310) | Il suo campo. Sfoglia il Bestiario e vede la pagina bianca (indizio 5). Consiglio prima del lago | `s2_wild_man_book`, `s4_wild_man_advice` |
 | S07d Deer Drinking Place (-300, 428) | Prima tappa del tracciamento: segni sul fango | tutorial di tracciamento |
-| S07e Herders' High Pasture | Capanna e pressa del formaggio | Lore, S-AQ3 (F) |
+| S07e Herders' High Pasture | Capanna e pressa del formaggio | Lore, S-AQ3 |
 | S07g Hill Crest | Belvedere | Nessuna scena |
 | F08 Washers' Brook | Anguana | S-AQ2 (F) |
 
@@ -237,13 +237,13 @@ Nello slice sono giocabili M-01, M-02, M-04 (M-00 è nell'Archivio, M-03 è rima
 
 | Missione | Dove | Vincolo di livello |
 | --- | --- | --- |
-| M-01 Il primo nome sulla pagina | S04a → S06 | Due soluzioni: scontro diretto, oppure trappola (tronchi su rampa, leva sul belvedere S06d). La trappola è **P2**: costruirla solo se resta tempo |
+| M-01 Il primo nome sulla pagina | S04a → S06 | Due soluzioni: scontro diretto, oppure trappola (tronchi su rampa, leva sul belvedere S06d). La trappola è nello slice (D-031) |
 | M-02 Sai di libro | S07b → S08b | Due soluzioni: inchino o lotta. Il livello dà spazio a entrambe (vedi 4.2) |
 | M-03 La guardia che non dorme | F: Keep, Whisper Reeds | Nel gioco completo apre la strada della rocca (S09e) |
 | M-04 Il drago del lago | S10 | Scontro in acque profonde oppure in acque basse |
 | S-AQ1 La sorella di Pim | F04 Still Pool, S04d | La lettera di S04d c'è già nello slice come seme |
 | S-AQ2 Il nome dell'anguana | F08 | Rimandata |
-| S-AQ3 Latte e segreti | S04c, S07e, S07c | Candidata a **estensione dello slice**: costa poco (nessuna creatura, solo dialoghi e uno scambio di oggetti), ripaga il tema "rispetto prima della caccia" |
+| S-AQ3 Latte e segreti | S04c, S07e, S07c | **Nello slice (D-030)**: costa poco (nessuna creatura, solo dialoghi e uno scambio di oggetti), ripaga il tema "rispetto prima della caccia" |
 | M-08, M-09 (ritorni a Stillmere) | F06 Mill, S10 | Vedi 4.5: l'arena deve poter cambiare con la pagina riscritta |
 
 ---
@@ -263,7 +263,7 @@ Le piante sono in `stillmere_arenas.png`. Le misure dei mostri sono proposte coe
 | Ingressi | E, dalla passerella (-392, -150); SW, dal sentiero di selvaggina (-452, -150). Un'uscita sicura a ogni ingresso |
 | Tana | (-462, -218): fuori dall'arena, il combattimento inizia quando la creatura ne esce |
 | Piste di carica | Almeno 12 m liberi in 3 direzioni, per leggere la carica da lontano |
-| Trappola (M-01, P2) | Leva sul belvedere (-360, -168), punto di caduta (-433, -184), rampa di 3 m |
+| Trappola (M-01, **nello slice**, D-031) | Leva sul belvedere (-360, -168), punto di caduta (-433, -184), rampa di 3 m |
 | Tono | Tensione 1: la prima caccia, lo scontro più semplice del livello |
 | Sangue nero | Il primo colpo subito dal giocatore in questa arena: telecamera lenta sul braccio, Pim a distanza di voce |
 
@@ -313,7 +313,7 @@ Il drago (circa 28 m di lunghezza, testa a 3 m sul pelo dell'acqua nei punti bas
 
 **Resolve e racconto.** Le azioni "dal racconto" abbassano molto la Resolve (meccaniche): per Tarantasio sono le acque basse. Il livello le rende premianti: sulle thin flats l'incaglio dà una finestra lunga.
 
-**Opzione B, da approvare:** due paratie di drenaggio (60, 195), (-30, 185) abbassano l'acqua di 0,4 m e allargano le thin flats. Rispecchia il racconto (teme chi prosciuga le paludi) senza dire che il drago muore per questo.
+**Opzione B, approvata (D-029):** due paratie di drenaggio (60, 195), (-30, 185) abbassano l'acqua di 0,4 m e allargano le thin flats. Rispecchia il racconto (teme chi prosciuga le paludi) senza dire che il drago muore per questo.
 
 ### 4.4 Altre creature del livello (non nello slice)
 
@@ -456,7 +456,7 @@ Ogni passo ha un controllo di fine e, quando cambia ciò che si vede, uno screen
 | 12 | Passaggio prestazioni: profilo su GTX 1660 (o equivalente), rientro nei budget 5.5 | Profilo allegato |
 | 13 | Verifica del livello: raggiungibilità (nessun Passo richiesto sul percorso), uscite dalle arene, nessun punto che intrappoli, percorso giocato a freddo | Lista in `production/qa/` |
 
-**Cosa non costruire finché lo slice non gira:** rocca, mulino, kelpie, rusalka, anguana, secondarie, prima trappola dell'hodag, opzione B delle paratie.
+**Cosa non costruire finché lo slice non gira:** rocca, mulino, kelpie, rusalka, anguana, secondarie diverse da S-AQ3. Trappola dell'hodag e paratie sono nello slice ma vengono dopo la versione base degli scontri (passi 7 e 10).
 
 ---
 
@@ -482,12 +482,12 @@ Allineati a `meccaniche-di-gioco.md`: scavalco a 1,2 m, nuoto con stamina (doppi
 
 Ancora aperti: velocità e salto veri (da misurare, passo 1 del blockout), quanta stamina toglie la nebbia di febbre, se il barchino si pilota in combattimento (qui: no), e la dimensione di Stillmere, che le meccaniche danno a circa 1,5 × 1,5 km (il terreno è 1,5 km, il nucleo giocabile 1,2).
 
-### Decisioni per Valerio
+### Decisioni di Valerio (20 dicembre 2026, in `docs/DECISIONS.md`)
 
-1. **Opzione B delle paratie** per attirare Tarantasio in acque basse: sì o no?
-2. **S-AQ3 (Latte e segreti)** nello slice come estensione economica: sì o no?
-3. **Trappola per l'hodag** (M-01, seconda soluzione): costruirla nello slice (circa mezza giornata in più) o solo nel gioco completo?
-4. **Tempo scritto, non libero**: confermi preset di luce per scena al posto di un ciclo giorno-notte?
+1. **D-029** Opzione B: paratie di drenaggio per attirare Tarantasio. Sì.
+2. **D-030** S-AQ3 nello slice. Sì.
+3. **D-031** Trappola per l'hodag nello slice. Sì.
+4. **D-032** Tempo scritto per scena. Sì.
 
 ### Controllo di coerenza con registro e lore (`quest-narrative-coherence`)
 
