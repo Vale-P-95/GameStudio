@@ -1,6 +1,6 @@
 # Trama del gioco: l’ultima voce del Bestiario
 
-20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md), [personaggi.md](personaggi.md), [scaletta.md](scaletta.md), [regioni-e-creature.md](regioni-e-creature.md), [missioni.md](missioni.md), [vertical-slice.md](vertical-slice.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
+20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md), [personaggi.md](personaggi.md), [scaletta.md](scaletta.md), [regioni-e-creature.md](regioni-e-creature.md), [missioni.md](missioni.md), [vertical-slice.md](vertical-slice.md), [nomi.md](nomi.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
 
 Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto. Le decisioni già prese da Valerio e i punti ancora aperti sono in fondo, dopo la revisione critica. La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
 
@@ -422,6 +422,8 @@ Il 20 dicembre 2026 Valerio ha risposto alle cinque domande della prima bozza.
 3. **Il finale.** Uno solo, per ora: il libro aperto. Le varianti sono messe da parte.
 4. **Il destino delle creature.** Nell’ultimo atto i Custodi maggiori possono essere restituiti alla loro terra, e la pagina resta come ritratto. Le creature benevole e neutre tornano nel libro con prove e patti, senza combattere.
 5. **Il tono.** Fiabesco e malinconico, con momenti cupi nell’atto III e un po’ di ironia nelle creature minori.
+
+Decisioni successive, sempre del 20 dicembre 2026: il gioco completo tiene sette terre, e quanto spingersi si decide in corso d’opera. Il gioco sarà in inglese, con nomi in inglese o inventati (proposte nella scheda 7). Il vertical slice usa hodag, kappa e Tarantasio.
 
 Restano aperti: il nome del protagonista e della regione iniziale, i punti critici della revisione, e quali spunti di originalità adottare.
 
