@@ -4,6 +4,8 @@
 
 Questo bestiario descrive 104 creature del mondo di gioco, raggruppate per l’ambiente in cui vivono. Il mondo è inventato: le creature sono ispirate ai miti e al folklore della Terra e restano fedeli ad aspetto, comportamento, ambientazione e storia, ma le schede non nominano popoli, paesi o religioni reali.
 
+Nel mondo di gioco ogni creatura nasce da una sorgente di inchiostro vivo, prima senza forma. Le testimonianze di chi la incontra le danno aspetto, abitudini e punto debole, e la scrittura con l'inchiostro vivo la ferma. Per questo le creature sanguinano nero e non muoiono mai. La regola completa è in [bibbia-narrativa.md](../narrative/bibbia-narrativa.md), "Come nasce una creatura".
+
 Ogni scheda indica ambiente, indole (benevola, ambigua od ostile) e taglia, poi descrive la creatura in cinque parti: descrizione, aspetto, comportamento, ambientazione e storia. Il mito reale da cui nasce ogni creatura, con le fonti, è nella scheda separata **Note interne**, che serve solo al team.
 
 ## Acque dolci e paludi

@@ -87,7 +87,7 @@ Stato: Provisional. Le storie e i tratti vengono da `design/bestiary/bestiario.m
 - Soffio velenoso: tell, nube verde che si gonfia dalle fauci; si evita fuori dalla nuvola.
 - Balzo corto: tell, il corpo si rannicchia.
 - Parti rompibili: le zampe (lo rallentano) e le fauci (fermano il veleno). Azione del racconto: colpire il corpo quando il fiato ha finito di soffiare.
-- Variante corretta del signore locale: stesso corpo ma raddrizzato, grigio Cancelleria, con segni rossi da correttore sul dorso. Avvelena i sentieri di chi cerca di fuggire dalle valli. Va affrontata e poi le si scioglie la correzione.
+- Il tatzelwurm è uno solo (`design/narrative/capitoli-atto2.md`, EV-2). All'inizio è corretto dagli anziani delle valli: stesso corpo ma raddrizzato, grigio Cancelleria, con segni da correttore sul dorso, e avvelena i sentieri di chi cerca di fuggire. Va affrontato e poi gli si scioglie la correzione. Da quel momento torna quello del racconto: si nasconde tra le rocce del valico e morde solo se disturbato.
 
 **Pagina.**
 - As found: "Spits poison."
