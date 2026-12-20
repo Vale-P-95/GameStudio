@@ -1,0 +1,58 @@
+## Drives a THIRD_PERSON PhantomCamera3D from mouse and right stick, and
+## swings it toward the lock-on target while one is held.
+class_name PlayerCamera
+extends Node
+
+@export var pcam: PhantomCamera3D
+@export var lock_on: LockOn
+@export var mouse_sensitivity: float = 0.0025
+@export var stick_sensitivity: float = 3.0
+@export var min_pitch_degrees: float = -60.0
+@export var max_pitch_degrees: float = 35.0
+## Pitch used while locked on, looking slightly down at the target.
+@export var lock_pitch_degrees: float = -12.0
+@export var lock_follow_speed: float = 8.0
+
+var yaw := 0.0
+var pitch := deg_to_rad(-15.0)
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var motion: InputEventMouseMotion = event
+		if not _locked():
+			yaw -= motion.relative.x * mouse_sensitivity
+			pitch -= motion.relative.y * mouse_sensitivity
+	elif event.is_action_pressed("pause"):
+		var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if captured else Input.MOUSE_MODE_CAPTURED
+	elif event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _process(delta: float) -> void:
+	if _locked():
+		var origin := pcam.follow_target.global_position
+		var to_target := lock_on.target_point() - origin
+		var target_yaw := MovementMath.yaw_of(to_target)
+		yaw = MovementMath.turn_toward(yaw, target_yaw, lock_follow_speed, delta)
+		pitch = lerpf(pitch, deg_to_rad(lock_pitch_degrees), 1.0 - exp(-lock_follow_speed * delta))
+	else:
+		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		yaw -= stick.x * stick_sensitivity * delta
+		pitch -= stick.y * stick_sensitivity * delta
+	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
+	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
+
+
+## Flat forward direction of the camera, for movement and lock-on picks.
+func forward() -> Vector3:
+	return Vector3.FORWARD.rotated(Vector3.UP, yaw)
+
+
+func _locked() -> bool:
+	return lock_on != null and lock_on.is_locked()
