@@ -2,7 +2,7 @@
 
 20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
 
-Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto, e le scelte importanti restano a Valerio (vedi le domande in fondo). La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
+Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto. Le decisioni già prese da Valerio e i punti ancora aperti sono in fondo, dopo la revisione critica. La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
 
 ## Premessa
 
@@ -20,7 +20,7 @@ Il giocatore è l’apprendista dell’ultima Compilatrice, la donna che teneva 
 
 - **Chi ha il diritto di scrivere la storia di un altro.** Una creatura ridotta a “bestia pericolosa” diventa solo quello. Conoscerla per intero la cambia, e cambia chi la conosce.
 - **Conoscere prima di cacciare.** Il giocatore vince meglio se studia, ascolta e ricostruisce la storia vera della creatura.
-- **Essere scritti e scegliere lo stesso.** La pagina del protagonista ha l’ultima riga vuota: il finale è la riga che il giocatore decide di scrivere.
+- **Essere scritti e scegliere lo stesso.** La pagina del protagonista ha l’ultima riga vuota: il finale è il momento in cui quella riga viene scritta.
 
 “Voce” ha due sensi voluti: la voce di un catalogo (una pagina del libro) e la voce di chi lo legge ad alta voce. Il doppio senso funziona in italiano e va adattato in traduzione.
 
@@ -45,12 +45,14 @@ Oggi la Cancelleria è vecchia e stanca. Governa per abitudine, e quasi nessuno 
 Queste regole reggono tutta la trama e non hanno eccezioni.
 
 1. **Ciò che è raccontato vive, ciò che è scritto resta fermo.** Un racconto a voce cambia con chi lo dice. Una pagina in inchiostro vivo fissa la creatura così com’è descritta.
-2. **Quello che la pagina dice di te, diventi.** Una creatura che esce dal libro ha solo ciò che la sua pagina contiene. Se la pagina dice soltanto “feroce”, esce soltanto feroce.
+2. **Quello che la pagina dice di te, diventi.** Una creatura che esce dal libro ha solo ciò che la sua pagina contiene. Se la pagina dice soltanto “feroce”, esce soltanto feroce. Vale anche al contrario: se la pagina dice che puoi dubitare e scegliere, puoi.
 3. **Una pagina incompleta non è falsa, è mutilata.** I Compilatori non hanno inventato nulla: hanno tagliato. Completare la pagina con il racconto intero restituisce alla creatura la sua natura completa, che può restare pericolosa.
-4. **Il libro ha bisogno di una voce.** Una persona viva deve leggere il Bestiario ad alta voce, pagina per pagina, per tenere legato l’inchiostro. È il compito della Compilatrice.
+4. **Leggere lega, scucire libera.** Una persona viva deve leggere il Bestiario ad alta voce, pagina per pagina, per tenere legato l’inchiostro: è il compito della Compilatrice. Una pagina esce dal libro solo se nessuno la legge più, o se qualcuno ne taglia la cucitura.
 5. **Nessuna voce può leggere la propria pagina.** A chi è scritto nel libro, la propria pagina appare bianca.
-6. **Scrivere una persona costa la voce di chi la scrive.** Per questo nessuno lo fa, tranne due persone in tutta la storia.
+6. **Scrivere una persona costa la voce di chi la scrive.** L’inchiostro di una persona scritta è la voce di chi l’ha scritta. Per questo nessuno lo fa, tranne due persone in tutta la storia.
 7. **L’inchiostro vivo non si crea.** Si sposta: da una pagina a un’altra, da una creatura a chi la riporta nel libro.
+8. **Una creatura ha un corpo solo.** Finché il suo corpo è fermo in una pagina, il racconto a voce non può dargliene un altro. Per questo in tre secoli le favole non hanno fatto rinascere nessuna creatura.
+9. **L’inchiostro vivo lo legge solo chi ha imparato.** Compilatori, archivisti e funzionari della Cancelleria. Per la gente comune una pagina del Bestiario è una macchia che si muove.
 
 ### La storia del mondo, a ritroso
 
@@ -60,8 +62,8 @@ Ogni evento del passato è qui perché spiega qualcosa che il giocatore trova ne
 | --- | --- | --- |
 | Prima della Cancelleria | Ogni terra convive con i suoi Custodi | La gente ha ancora racconti, usanze e divieti legati alle creature, anche se le crede favole |
 | Circa tre secoli fa | Una creatura ostile distrugge il villaggio di uno scrivano. Lui scopre l’inchiostro vivo e la chiude in una pagina | L’origine del Bestiario, e la paura da cui nasce |
-| Nel secolo seguente | I Compilatori catalogano i Custodi una terra dopo l’altra. Nasce la Cancelleria | Strade, tombe e archivi uguali in ogni terra. Santuari vuoti dove stavano i Custodi |
-| Alla fine della conquista | Lo scrivano, ormai l’Autore, si scrive nella prima pagina | Si governa “in nome dell’Autore”. La prima pagina è sigillata e nessuno sa il suo nome |
+| Nei cinquant’anni seguenti | I Compilatori catalogano i Custodi una terra dopo l’altra. Nasce la Cancelleria | Strade, tombe e archivi uguali in ogni terra. Santuari vuoti dove stavano i Custodi |
+| Alla fine della conquista | Lo scrivano, ormai vecchio, perde la voce scrivendosi: da allora il libro ha bisogno della voce di un altro. Ormai l’Autore, si scrive nella prima pagina | Si governa “in nome dell’Autore”. La prima pagina è sigillata e nessuno sa il suo nome |
 | Da allora | Una Compilatrice o un Compilatore per generazione legge il libro ad alta voce | Il ruolo della voce. Le creature diventano favole |
 | Circa quarant’anni fa | Neride diventa Compilatrice e cataloga le ultime creature rimaste libere | Le pagine più dure del libro sono sue. È il suo rimorso |
 | Ultimi dieci anni | Neride completa di nascosto le pagine mutilate. La Cancelleria sospetta e nomina il Correttore | Le minute, lo studio segreto, la fretta dell’ultima notte |
@@ -89,7 +91,7 @@ Il protagonista è il **Rilegatore**: così lo chiama la sua pagina. Il nome pro
 
 **Cosa vuole.** All’inizio finire il lavoro della maestra e rimettere ordine. Dopo la rivelazione, capire che cosa lei volesse davvero da lui, e se è obbligato a volerlo anche lui.
 
-**Perché prende i poteri delle creature.** È fatto dello stesso inchiostro. Quando una creatura torna nel libro attraverso di lui, un passo della sua pagina gli resta addosso (vedi “Legame con le meccaniche”).
+**Perché prende i poteri delle creature.** È fatto dello stesso inchiostro. Dopo la morte della Compilatrice è lui a tenere legate le creature che riporta nel libro: le legge ad alta voce a ogni sosta, e finché lo fa restano sulla pagina. Quando una creatura torna nel libro attraverso di lui, un passo della sua pagina gli resta addosso (vedi “Legame con le meccaniche”).
 
 **Il suo difetto.** Sa solo quello che è scritto. Deve imparare ad ascoltare ciò che viene raccontato: dalla gente, dai luoghi, dalle creature stesse.
 
@@ -110,9 +112,9 @@ La storia principale vive in cinque figure. I nomi sono segnaposto.
 | --- | --- | --- | --- |
 | **La Compilatrice** (Neride Auvenn) | Maestra del protagonista, muore nel prologo. Resta presente come voce delle pagine e nelle sue minute | Rimediare: negli ultimi anni completava di nascosto le pagine mutilate | Da giovane ha catalogato creature come tutti i Compilatori. È morta perché ha scritto il protagonista |
 | **L’archivista** (Tessel) | Figura grigia: alleata, rivale o nemica secondo le scelte del giocatore | Restituire i Custodi alle loro terre. Viene da una terra che ha perso i suoi | La notte della morte della Compilatrice ha tagliato il filo della rilegatura. Non sapeva che le creature sarebbero uscite mutilate |
-| **Il Correttore** (Ostrand) | Antagonista umano. Alto funzionario della Cancelleria, incaricato di “correggere” le pagine | Ricatturare le creature con descrizioni più dure e usarle come forza della Cancelleria | Vuole diventare la nuova voce del libro e leggere ad alta voce la prima pagina |
+| **Il Correttore** (Ostrand) | Antagonista umano. Alto funzionario della Cancelleria, incaricato di “correggere” le pagine | Ricatturare le creature con descrizioni più dure e usarle come forza della Cancelleria | Vuole diventare la nuova voce del libro e scucire la prima pagina. Dalla fine dell’atto I sa che il protagonista è una pagina, e lo lascia lavorare |
 | **L’Autore** | Antagonista finale. Fondatore della Cancelleria, il primo a usare l’inchiostro vivo | Che niente cambi più | Si è scritto nella prima pagina del Bestiario per non morire. È diventato ciò che ha scritto di sé |
-| **La creatura guida** | Una creatura benevola antica (candidata: il Simurgh del piano del bestiario) | Che qualcuno ricordi le storie intere | Conosce la natura del protagonista dal primo incontro, e non gliela dice |
+| **La creatura guida** | Una creatura benevola antica (candidata: il Simurgh del piano del bestiario) | Che qualcuno ricordi le storie intere | Conosce la natura del protagonista dal primo incontro. Glielo dice per enigmi, e lui non capisce |
 
 ### Il Correttore
 
@@ -174,9 +176,9 @@ La storia ha un prologo e tre atti, ognuno con un verbo: **catalogare, leggere, 
 | Atto | Dove | Cosa fa il giocatore | Cosa scopre | Come si chiude |
 | --- | --- | --- | --- | --- |
 | **Prologo. L’ultima notte** | L’Archivio | Impara a muoversi, a leggere una pagina, a preparare l’inchiostro | La Compilatrice è morta alla scrivania, l’inchiostro ancora fresco | Il libro si sfalda, le creature fuggono, qualcuno scappa con il filo della rilegatura |
-| **Atto I. Catalogare** | La terra delle paludi (regione iniziale) | Caccia e riporta nel libro le prime creature con la formula della Cancelleria | Le pagine dicono meno di quello che la gente racconta | Il Correttore prende le pagine recuperate e ne “corregge” una davanti a lui |
+| **Atto I. Catalogare** | La terra delle paludi (regione iniziale) | Caccia e riporta nel libro le prime creature con la formula della Cancelleria | Le pagine dicono meno di quello che la gente racconta | Il Correttore esamina il libro pagina per pagina e ne “corregge” una davanti a lui |
 | **Atto II. Leggere** | Tre terre, in ordine libero | Studia le creature, raccoglie i racconti, aggiunge note a margine alle pagine | Le pagine sono mutilate di proposito. Lui stesso è una pagina | Trova la minuta della propria pagina nello studio segreto della Compilatrice |
-| **Atto III. Riscrivere** | Le terre restanti e la capitale della Cancelleria | Completa le pagine, decide il destino dei Custodi maggiori | Il Bestiario è nato per conquistare. La prima pagina è un uomo | Affronta l’Autore e scrive l’ultima riga della propria pagina |
+| **Atto III. Riscrivere** | Le terre restanti e la capitale della Cancelleria | Completa le pagine, decide il destino dei Custodi maggiori | Il Bestiario è nato per conquistare. La prima pagina è un uomo | Riscrive la pagina dell’Autore e scrive l’ultima riga della propria pagina |
 
 ### Prologo. L’ultima notte
 
@@ -190,21 +192,21 @@ La prima terra è una pianura di paludi, canneti e nebbia. Le creature uscite da
 
 Qui incontra la prima creatura benevola, uno spirito dei boschi che gli insegna a cacciare e lo annusa a lungo prima di fidarsi. E nota la prima crepa: del drago del lago la pagina dice solo che il suo fiato porta la febbre e che va ucciso, mentre i barcaioli ne raccontano molto di più.
 
-L’atto si chiude con il drago del lago, primo grande scontro. Subito dopo arriva il Correttore: si complimenta, ritira le pagine e ne corregge una sul posto. La creatura che ne esce è più feroce di prima, e gli obbedisce. Il protagonista capisce che una pagina si può cambiare, e che non sempre va bene come viene cambiata.
+L’atto si chiude con il drago del lago, primo grande scontro. Subito dopo arriva il Correttore: si complimenta, sfoglia il Bestiario pagina per pagina, si ferma a lungo su una che al protagonista sembra bianca, e ne corregge un’altra sul posto. La creatura che ne esce è più feroce di prima, e gli obbedisce. Il protagonista capisce che una pagina si può cambiare, e che non sempre va bene come viene cambiata.
 
 ### Atto II. Leggere
 
 Il mondo si apre: tre terre da affrontare in qualunque ordine. In ognuna c’è un Custode maggiore, una comunità che ne ricorda il racconto intero, e le creature corrette che il Correttore ha concesso al signore locale.
 
-Il protagonista scopre le **note a margine**: ciò che impara su una creatura lo può scrivere accanto alla descrizione ufficiale, e una pagina più completa dà una creatura meno cieca e un potere diverso. Tessel compare in ogni terra, sempre un passo avanti: cerca i Custodi per liberarli e sbaglia spesso, perché libera creature ancora mutilate. Il giocatore può aiutarla, ostacolarla o ignorarla.
+Il protagonista scopre le **note a margine**: ciò che impara su una creatura lo può scrivere accanto alla descrizione ufficiale, e una pagina più completa dà una creatura meno cieca e un potere diverso. Tessel compare in ogni terra, sempre un passo avanti: cerca i Custodi per liberarli e sbaglia spesso, perché libera creature ancora mutilate. Il giocatore può aiutarla, ostacolarla o ignorarla. In una delle terre Tessel riesce a sfogliare il Bestiario, legge la pagina che lui vede bianca e glielo dice chiaro. Lui non le crede: non ha modo di verificarlo.
 
-Gli indizi sulla sua natura si accumulano fino a metà gioco. Con le tre terre risolte, la creatura guida lo porta allo studio segreto della Compilatrice. Lì ci sono le sue **minute**, le brutte copie in inchiostro comune, che chiunque può leggere. Una è la sua pagina. Il protagonista legge la propria descrizione, riconosce parola per parola i suoi ricordi, e scopre che lei è morta scrivendola.
+Gli indizi sulla sua natura si accumulano fino a metà gioco. Risolte due terre su tre, la creatura guida lo porta allo studio segreto della Compilatrice. Lì ci sono le sue **minute**, le brutte copie in inchiostro comune, che chiunque può leggere. Una è la sua pagina. Il protagonista legge la propria descrizione, riconosce parola per parola i suoi ricordi, e scopre che lei è morta scrivendola.
 
 ### Atto III. Riscrivere
 
 Ora che sa di essere inchiostro, il protagonista può fare ciò che faceva la Compilatrice: **riscrivere** una pagina per intero. Le terre restanti si aprono, e per ogni Custode maggiore c’è una decisione (vedi “Legame con le meccaniche”).
 
-Le terre che ritrovano i loro Custodi tornano difficili da governare, e la Cancelleria reagisce. Il Correttore porta il Bestiario delle creature corrette nella capitale e legge ad alta voce la prima pagina, convinto di risvegliare un’arma. Ne esce l’Autore, che non riconosce alcun servitore: la sua pagina non ne prevede. Il Correttore finisce assorbito o messo da parte, secondo come il giocatore lo ha trattato.
+Le terre che ritrovano i loro Custodi tornano difficili da governare, e la Cancelleria reagisce. Il Correttore porta il Bestiario delle creature corrette nella capitale e taglia la cucitura della prima pagina, lo stesso gesto per cui dava la caccia a Tessel, convinto di liberare un’arma. Ne esce l’Autore, che non riconosce alcun servitore: la sua pagina non ne prevede. Il Correttore finisce assorbito o messo da parte, secondo come il giocatore lo ha trattato.
 
 Lo scontro finale è contro l’Autore, e non si vince con la sola forza: ogni fase corrisponde a una riga della sua descrizione, e ogni riga cade quando il protagonista le oppone un racconto intero raccolto nelle terre. L’ultima riga è il suo vero nome e la sua storia vera. Sconfitto l’Autore, resta una pagina sola da sistemare: quella del protagonista.
 
@@ -277,29 +279,38 @@ Queste sono le verità della storia, anche dove il giocatore le scopre tardi o s
 - **Perché lo ha scritto.** Era vecchia, senza eredi, e la Cancelleria stava per affiancarle il Correttore. Voleva qualcuno che potesse finire il suo lavoro di completare le pagine, e che le creature riconoscessero come uno di loro.
 - **Cosa voleva da lui.** Nella minuta la frase “perché le riporti nel libro” è cancellata e sostituita con “perché le riporti a casa”. L’ultima riga della pagina è vuota. Non ha deciso lei che cosa sia “casa”: lo ha lasciato a lui.
 - **Chi è l’Autore.** Uno scrivano di un villaggio distrutto da una creatura davvero ostile. Ha cominciato a scrivere per paura, e ha finito per chiudere nel libro anche ciò che non faceva male a nessuno. Il suo nome non compare da nessuna parte perché lo ha tolto lui dalla propria pagina.
-- **Cosa sa Tessel.** Sa che i Custodi erano liberi e che il libro li ha presi. Non sa delle pagine mutilate, né della natura del protagonista.
+- **Cosa sa Tessel.** Sa che i Custodi erano liberi e che il libro li ha presi. All’inizio non sa delle pagine mutilate, né della natura del protagonista. La seconda la scopre nell’atto II, leggendo la sua pagina.
 
-## Finali
+## Il finale
 
-La proposta è di tre finali, scelti dal giocatore nell’ultima scena scrivendo la riga mancante della propria pagina. Sono una proposta da discutere: Valerio può preferire un finale unico.
+Il gioco ha un finale solo: **il libro aperto**. Lo ha deciso Valerio il 20 dicembre 2026. Le varianti a più finali sono messe da parte e restano annotate in fondo alla sezione.
 
-| Finale | La riga che scrive | Cosa succede al mondo | Cosa succede al protagonista |
-| --- | --- | --- | --- |
-| **Il libro chiuso** | “E tornò nel libro con le altre.” | Tutte le voci rientrano e il Bestiario si chiude. Le terre sono sicure e silenziose. La Cancelleria sopravvive, senza Autore | Torna pagina. L’ultima immagine è il libro sullo scaffale, con una pagina in più |
-| **La pagina strappata** | Nessuna: strappa la pagina dal libro | Il Bestiario non potrà mai più chiudersi del tutto. Le creature restituite restano libere, le altre dormono | Vive da mortale, invecchia, dimentica i poteri. Una creatura benevola scelta dal giocatore resta con lui |
-| **Il libro aperto** | “E lesse ad alta voce, perché le storie continuassero.” | Il Bestiario diventa una biblioteca: le creature entrano ed escono, le pagine tornano a cambiare. Il mondo è più vivo e meno sicuro | Diventa la nuova voce del libro. Non potrà mai allontanarsene a lungo |
+### L’ultima scena
 
-Nessun finale è quello “buono”. Il primo dà sicurezza e toglie libertà, il secondo salva il protagonista e lascia il lavoro a metà, il terzo restituisce le creature al mondo con tutti i rischi.
+Riscritta per intero la sua pagina, l’Autore torna ciò che era: un vecchio scrivano che ricorda il proprio nome, e che finalmente può smettere. Al protagonista restano il Bestiario, il filo rosso della rilegatura e la propria pagina, con l’ultima riga vuota.
 
-Le condizioni sono concrete, non un punteggio morale:
+Non può scriverla da solo, perché la sua pagina gli appare bianca (regola 5). Qualcuno deve leggergliela ad alta voce. Per la prima volta sente la propria descrizione dalla voce di un altro, compresa la frase cancellata dalla Compilatrice. Poi scrive la riga che manca: “E lesse ad alta voce, perché le storie continuassero.”
 
-- **Il libro chiuso** è sempre disponibile.
-- **La pagina strappata** richiede di aver trovato la minuta completa nello studio della Compilatrice.
-- **Il libro aperto** richiede di aver riscritto per intero le pagine di tutti i Custodi maggiori.
+Ricuce il libro con il filo rosso, ma lento: le pagine possono uscire e rientrare. Il Bestiario smette di essere una prigione e diventa una biblioteca.
 
-Il destino di Tessel e del Correttore nell’epilogo dipende da come il giocatore li ha trattati negli atti II e III.
+### Cosa succede dopo
 
-Un avvertimento dalla skill sulla struttura della storia: più finali equivalenti spingono il giocatore a chiedersi quale sia quello vero. Per questo l’ultima scena è una sola, uguale per tutti, e cambia solo la riga scritta. Ogni epilogo è breve e si riempie di fatti già tracciati: quali Custodi sono tornati, che fine hanno fatto Tessel e il Correttore. Se Valerio preferisce un finale unico, il più coerente con i temi è “Il libro aperto”, con le stesse variazioni.
+- **Le creature.** I Custodi con la pagina intera tornano alle loro terre e possono rientrare nel libro quando vogliono. Le creature ostili restano legate, e lui continua a leggerle. Le pagine rimaste mutilate restano com’erano: sono il lavoro ancora da fare.
+- **Il mondo.** È più vivo e meno sicuro. La Cancelleria, senza Autore, è solo un archivio.
+- **Il protagonista.** È la nuova voce del libro e non può allontanarsene a lungo. E poiché non può leggere la propria pagina, ha bisogno che qualcuno legga lui. L’ultima immagine è il protagonista che insegna a un’altra persona a leggere l’inchiostro vivo.
+
+Il finale chiude i tre temi. Chi scrive la storia di un altro: nessuno più da solo. Conoscere prima di cacciare: le pagine tornano a cambiare con ciò che si impara. Essere scritti e scegliere: l’ultima voce del libro ha bisogno di una voce, come tutte le altre.
+
+La scena è la stessa per tutti. Cambiano i dettagli, secondo fatti precisi della partita e non secondo un punteggio:
+
+- **Chi gli legge la pagina.** Tessel se è diventata un’alleata, altrimenti un vecchio archivista o qualcuno della prima terra.
+- **Quali terre rifioriscono.** Solo quelle il cui Custode maggiore ha la pagina intera.
+- **Che fine fa il Correttore.** Assorbito dall’Autore, oppure vivo e ridotto a copista, se il giocatore gli ha mostrato una pagina intera.
+- **Quanto è pieno il libro.** Le pagine complete, annotate o ancora mutilate si vedono nell’epilogo una per una.
+
+Varianti messe da parte, da riprendere solo se Valerio vorrà più finali: “Il libro chiuso” (il protagonista torna pagina e il Bestiario si richiude) e “La pagina strappata” (strappa la propria pagina e vive da mortale).
+
+Un finale solo segue anche il consiglio della skill sulla struttura della storia: meglio un finale modellato dalle scelte tracciate che più finali equivalenti, davanti ai quali il giocatore si chiede quale sia quello vero.
 
 ## Legame con le meccaniche
 
@@ -341,14 +352,66 @@ I riferimenti restano riferimenti di genere. Questi sono i punti in cui la trama
 
 Un punto da tenere d’occhio: la decisione di design 0002 parla di usare ciò che si ricava dalle creature “per crescere ed equipaggiarsi”. Se l’equipaggiamento nascerà da parti delle creature, va pensato in modo diverso dalla forgia di Monster Hunter.
 
-## Domande per Valerio
+## Revisione critica
 
-Cinque scelte che non voglio chiudere senza di te. Finché non rispondi, il documento usa la mia proposta come ipotesi di lavoro: si cambia senza riscrivere la trama.
+Rilettura dell’intera trama del 20 dicembre 2026, alla ricerca di incoerenze, punti deboli e somiglianze. Le incoerenze sono già corrette nel testo sopra. I punti critici e gli spunti sono proposte: decide Valerio.
 
-1. **I nomi delle creature.** Teniamo i nomi dei miti (Basilisco, Bonnacon, Tatzelwurm) o ne inventiamo di nuovi? Proposta: tenere i nomi che non indicano un luogo o un popolo, e rinominare gli altri. Il Cinghiale calidonio, per esempio, porta il nome di una città reale.
-2. **Il protagonista.** Personaggio fisso con nome e voce, oppure personalizzabile? Proposta: aspetto personalizzabile, storia fissa. Il twist regge bene, perché è la Compilatrice ad averlo “descritto” così.
-3. **I finali.** Tre finali scelti dal giocatore, come proposto, oppure un finale unico? Proposta: tre.
-4. **Restituire le creature.** La tua idea è che la creatura sconfitta torni nel bestiario. Ti va bene che, nell’ultimo atto, i Custodi maggiori possano anche essere restituiti alla loro terra, lasciando la pagina come ritratto? E che le creature benevole e neutre tornino nel libro con prove e patti, senza combattere?
-5. **Il tono.** Proposta: fiabesco e malinconico, con momenti cupi nell’atto III e un po’ di ironia nelle creature minori. Ti ci ritrovi, o lo vuoi più epico e serio?
+### Incoerenze trovate e corrette
 
-I passi dopo le tue risposte: schede complete dei cinque personaggi, il capitolo della regione iniziale scena per scena, e la regola di scrittura delle pagine del Bestiario in gioco.
+| Problema | Correzione |
+| --- | --- |
+| Morta la Compilatrice il libro non ha più una voce: che cosa teneva dentro le creature riportate nell’atto I? | È il protagonista a tenerle legate, leggendole ad alta voce a ogni sosta |
+| Se i racconti prendono corpo, in tre secoli le favole avrebbero dovuto far rinascere le creature | Regola 8: una creatura ha un corpo solo, e finché è fermo in una pagina non può averne un altro |
+| Chiunque sfogliasse il Bestiario avrebbe letto la pagina del protagonista e scoperto il twist nell’atto I | Regola 9: l’inchiostro vivo lo legge solo chi ha imparato. Il Correttore lo scopre e tace, Tessel lo scopre e glielo dice, lui non le crede |
+| Una pagina incompleta rende la creatura più povera, ma la pagina incompiuta del protagonista lo renderebbe libero | Il protagonista è libero perché la Compilatrice lo ha scritto capace di dubitare e scegliere, non perché la pagina è incompleta |
+| Leggere ad alta voce lega le creature: il Correttore non poteva risvegliare l’Autore leggendo la sua pagina | Il Correttore taglia la cucitura della prima pagina, lo stesso gesto di Tessel |
+| La conquista dura un secolo, ma l’Autore la guida dall’inizio alla fine | La conquista dura cinquant’anni, e l’Autore si scrive da vecchio |
+| L’Autore ha scritto una persona, sé stesso, senza pagarne il prezzo | Ha perso la voce: per questo parla solo con le frasi della sua pagina, e il libro ha bisogno della voce di un altro |
+| Il Correttore “ritirava” le pagine recuperate, togliendo al giocatore bestiario e poteri | Le esamina e ne corregge una, il libro resta al giocatore |
+| La creatura guida sapeva tutto e taceva senza motivo | Glielo dice per enigmi, e lui non capisce |
+| La rivelazione di metà gioco richiedeva tre terre intere, troppo tardi | Bastano due terre su tre |
+
+### Punti critici ancora aperti
+
+- **Dimensione.** Tre atti, sette o otto terre e quattro fazioni sono molto per uno sviluppatore solo. La trama regge anche ridotta: prologo e atto I sono il vertical slice, e l’atto III può scendere a una terra più la capitale.
+- **Troppi termini.** Voce, Custodi, Passi, Scucitori, minute, Compilatrice, Correttore, Rilegatore. Nel gioco vanno introdotti uno alla volta, e alcuni possono cadere.
+- **L’atto I chiede di catalogare anche creature benevole.** È voluto: è il rimorso che il giocatore ripara nell’atto III. Va però evitato che il giocatore si senta ingannato: le creature benevole devono poter dire la loro prima di rientrare.
+- **La prima ora è carica.** Morte della maestra, libro che si sfalda, Tessel, la Cancelleria. Il prologo va tenuto corto e con poche parole.
+- **Il tema della conquista.** Va raccontato dai luoghi e dalle pagine, mai con discorsi. Nessuna terra deve ricordare un popolo reale.
+- **Equipaggiamento.** Non è ancora deciso da dove vengano armi e armature, né quale sia l’arma di un rilegatore. Tocca al design, ma la trama suggerisce attrezzi del mestiere: ago, filo, lama da carta, sigilli.
+
+### Somiglianze da tenere d’occhio
+
+La regola del progetto nomina cinque giochi, ma le somiglianze più vicine alla premessa stanno altrove.
+
+| Opera | Cosa le somiglia | Come ce ne teniamo lontani |
+| --- | --- | --- |
+| Cardcaptor Sakura (manga e anime) | Un libro si apre, le creature che conteneva si disperdono, la protagonista le ricattura una a una e ne usa i poteri | È la somiglianza più forte. Da noi non ci sono carte né sigilli, il libro non lo apre il protagonista, i poteri non sono creature richiamate, e il cuore è la pagina mutilata |
+| Inkheart (romanzo) | Leggere ad alta voce fa uscire i personaggi dai libri | Da noi è il contrario: leggere tiene dentro. Nessuno entra nel libro in cambio di chi esce |
+| Ōkami | Inchiostro e pennello come potere | Il nostro inchiostro non si disegna in battaglia: si scrive sulla pagina, fuori dallo scontro |
+| The Witcher | Un bestiario che si riempie studiando i mostri | Da noi la pagina cambia la creatura, non solo le informazioni sul giocatore |
+
+### Spunti di originalità
+
+Proposte non ancora inserite nella trama. Ognuna nasce da una regola del mondo, quindi non aggiunge lore.
+
+1. **Le creature mutilate si vedono.** Una creatura con la pagina tagliata ha parti mancanti, bianche come carta, e contorni incerti. Completando la pagina prende colore e dettaglio. Le creature corrette portano righe nere come cancellature. È un’identità visiva che nessun altro gioco ha, e spiega la trama senza parole.
+2. **La lettura alla sosta.** A ogni rifugio il protagonista legge ad alta voce le pagine per tenerle legate. È il momento di riposo e di salvataggio, ed è lì che il giocatore incontra la storia. Chi non legge da troppo tempo rischia che una pagina si allenti.
+3. **Le versioni che non coincidono.** I racconti della gente differiscono. Per alcuni Custodi il giocatore sceglie quale versione scrivere, tra varianti vere dello stesso mito, e la creatura cambia di conseguenza. Il Bestiario di ogni giocatore è un po’ diverso.
+4. **La pagina del protagonista è la sua scheda.** Nel menu la scheda del personaggio è una pagina che appare quasi bianca, con solo le note a margine. Dopo la rivelazione il giocatore la vede scritta per intero. Il twist passa anche dall’interfaccia.
+5. **L’inchiostro è una risorsa.** Annotare e riscrivere costano inchiostro vivo, che non si crea (regola 7): si recupera sciogliendo le correzioni del Correttore. Sconfiggere le creature corrette serve così a curare le altre.
+6. **Lo scontro finale si vince scrivendo.** Già nella trama, ma è il punto più originale e va protetto: ogni riga della pagina dell’Autore cade davanti a un racconto intero raccolto nelle terre.
+
+## Decisioni di Valerio e punti aperti
+
+Il 20 dicembre 2026 Valerio ha risposto alle cinque domande della prima bozza.
+
+1. **I nomi delle creature.** Si tengono i nomi dei miti. Si rinominano solo quelli che indicano un luogo o un popolo reale, come il Cinghiale calidonio.
+2. **Il protagonista.** Aspetto personalizzabile, storia fissa.
+3. **Il finale.** Uno solo, per ora: il libro aperto. Le varianti sono messe da parte.
+4. **Il destino delle creature.** Nell’ultimo atto i Custodi maggiori possono essere restituiti alla loro terra, e la pagina resta come ritratto. Le creature benevole e neutre tornano nel libro con prove e patti, senza combattere.
+5. **Il tono.** Fiabesco e malinconico, con momenti cupi nell’atto III e un po’ di ironia nelle creature minori.
+
+Restano aperti: il nome del protagonista e della regione iniziale, i punti critici della revisione, e quali spunti di originalità adottare.
+
+I prossimi passi: schede complete dei cinque personaggi, il capitolo della regione iniziale scena per scena, e la regola di scrittura delle pagine del Bestiario in gioco.

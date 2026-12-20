@@ -50,8 +50,8 @@ In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove st
 |----------|-------|--------------|
 | Prima della Cancelleria | Ogni terra convive con i suoi Custodi | La gente ha ancora racconti, usanze e divieti legati alle creature |
 | Circa tre secoli fa | Una creatura ostile distrugge il villaggio di uno scrivano, che scopre l'inchiostro vivo | Origine del Bestiario |
-| Nel secolo seguente | I Compilatori catalogano i Custodi terra per terra. Nasce la Cancelleria | Strade, tombe e archivi in ogni terra; santuari vuoti |
-| Alla fine della conquista | Lo scrivano, ormai l'Autore, si scrive nella prima pagina | Si governa "in nome dell'Autore"; la prima pagina è sigillata |
+| Nei cinquant'anni seguenti | I Compilatori catalogano i Custodi terra per terra. Nasce la Cancelleria | Strade, tombe e archivi in ogni terra; santuari vuoti |
+| Alla fine della conquista | Lo scrivano, ormai vecchio, si scrive nella prima pagina e perde la voce | Si governa "in nome dell'Autore"; la prima pagina è sigillata; il libro ha bisogno della voce di un altro |
 | Da allora | Una voce per generazione legge il libro | Le creature diventano favole |
 | Circa quarant'anni fa | Neride diventa Compilatrice e cataloga le ultime creature libere | Le pagine più dure sono sue |
 | Ultimi dieci anni | Neride completa di nascosto le pagine. Viene nominato il Correttore | Le minute, lo studio segreto |
@@ -68,19 +68,26 @@ Misteri aperti e loro risposta vera (il giocatore le scopre tardi o in parte):
 - *Perché il libro si è aperto:* la Compilatrice è morta e, la stessa notte, Tessel ha tagliato il filo.
 - *Chi ha ucciso la Compilatrice:* nessuno. Ha speso la voce per scrivere il protagonista.
 - *Chi è il protagonista:* una pagina del Bestiario con l'ultima riga vuota.
+- *Chi sa del protagonista:* il Correttore dalla fine dell'atto I, e tace. Tessel dall'atto II, e glielo dice senza essere creduta.
 - *Chi è l'Autore:* lo scrivano di tre secoli fa. Ha tolto il proprio nome dalla sua pagina.
+
+Finale stabilito (20 dicembre 2026): uno solo, "il libro aperto". Il protagonista diventa la nuova voce, il Bestiario diventa una biblioteca da cui le pagine escono e rientrano.
+
+Decisioni di Valerio (20 dicembre 2026): nomi dei miti mantenuti, salvo quelli che indicano un luogo o un popolo reale; protagonista dall'aspetto personalizzabile e storia fissa; creature benevole e neutre riportate con prove e patti; tono fiabesco e malinconico.
 
 ## Rules and Constraints
 
 Regole che non hanno eccezioni:
 
 1. Ciò che è raccontato vive, ciò che è scritto resta fermo.
-2. Quello che la pagina dice di te, diventi.
+2. Quello che la pagina dice di te, diventi. Vale anche al contrario: se la pagina dice che puoi dubitare e scegliere, puoi.
 3. Una pagina incompleta non è falsa, è mutilata. Completarla restituisce la natura intera della creatura, che può restare pericolosa.
-4. Il libro ha bisogno di una persona viva che lo legga ad alta voce.
+4. Leggere lega, scucire libera. Una persona viva deve leggere il libro ad alta voce per tenere legato l'inchiostro. Una pagina esce solo se nessuno la legge più o se qualcuno ne taglia la cucitura.
 5. Nessuna voce può leggere la propria pagina: le appare bianca.
-6. Scrivere una persona costa la voce di chi la scrive.
+6. Scrivere una persona costa la voce di chi la scrive. L'inchiostro di una persona scritta è la voce di chi l'ha scritta.
 7. L'inchiostro vivo non si crea: si sposta.
+8. Una creatura ha un corpo solo. Finché è fermo in una pagina, il racconto a voce non può dargliene un altro.
+9. L'inchiostro vivo lo legge solo chi ha imparato: Compilatori, archivisti, funzionari della Cancelleria.
 
 Cosa non può esistere e cosa rompe il tono:
 
