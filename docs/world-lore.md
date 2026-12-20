@@ -14,9 +14,9 @@ Canone **provvisorio**, distillato da [design/narrative/trama.md](../design/narr
 
 | Fazione | Scopo dichiarato | Scopo nascosto | Alleati | Nemici | Stato attuale |
 |---|---|---|---|---|---|
-| Ufficio del Correttore (Cancelleria) | Riportare ordine e sicurezza | Dare al libro una nuova voce e risvegliare la prima pagina | Signori delle terre che ricevono creature corrette | Scucitori | In ascesa |
+| Ufficio del Correttore (Cancelleria) | Riportare ordine e sicurezza | Dare al libro una nuova voce e risvegliare la prima pagina | Signori delle terre che ricevono creature corrette | Quelli del filo | In ascesa |
 | Vecchi archivisti (Cancelleria) | Custodire il libro così com'è | Che nessuno scopra cosa è stato tagliato | Nessuno dichiarato; alcuni aiutavano la Compilatrice | Nessuno dichiarato | In declino |
-| Scucitori | Restituire i Custodi alle loro terre | Alcuni vogliono usarli contro la Cancelleria | La gente delle terre che ricorda i racconti | Ufficio del Correttore | Clandestini, sparsi |
+| Quelli del filo | Restituire i Custodi alle loro terre | Alcuni vogliono usarli contro la Cancelleria | La gente delle terre che ricorda i racconti | Ufficio del Correttore | Clandestini, sparsi |
 | Signori delle terre | Proteggere la propria gente | Tenersi le creature corrette come potere personale | Varia per terra | Varia per terra | Varia per terra |
 
 Le creature non sono una fazione, salvo quelle corrette, che obbediscono al Correttore.
@@ -31,7 +31,7 @@ Le creature non sono una fazione, salvo quelle corrette, che obbediscono al Corr
 | Capitale della Cancelleria | Dove il Correttore legge la prima pagina. Luogo del finale | Stabilito in trama |
 | Tre terre dell'atto II e terre dell'atto III | Una per ambiente, ognuna con un Custode maggiore | Da definire con il bestiario |
 
-In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio degli Scucitori.
+In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio di quelli del filo.
 
 ## Characters / Notable NPCs
 
@@ -39,7 +39,7 @@ In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove st
 |---|---|---|---|---|---|
 | Il Rilegatore (nome da decidere) | Protagonista. Ultima voce del Bestiario | Nessuna | Preciso, sa solo ciò che è scritto | Vivo | In viaggio |
 | Neride Auvenn, la Compilatrice | Maestra del protagonista | Cancelleria, in segreto contro | Rigorosa, pentita | Morta nel prologo | Presente nelle pagine e nelle minute |
-| Tessel | Archivista, figura grigia | Scucitori | Impulsiva, concreta | Viva | Una terra avanti al protagonista |
+| Tessel | Archivista, figura grigia | Quelli del filo | Impulsiva, concreta | Viva | Una terra avanti al protagonista |
 | Ostrand, il Correttore | Antagonista umano | Ufficio del Correttore | Cortese, convinto di fare ordine | Vivo | Nelle terre, poi nella capitale |
 | L'Autore | Antagonista finale | Fondatore della Cancelleria | Non può dubitare | Scritto nella prima pagina | Nel Bestiario |
 | La creatura guida | Mentore | Nessuna | Sa e tace | Libera | Da definire con il bestiario |
@@ -60,7 +60,7 @@ In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove st
 ## Active Conflicts
 
 - **Creature nel mondo.** Uscite dal libro con pagine mutilate, sono confuse e pericolose.
-- **Correttore contro Scucitori.** Ricatturare e correggere, oppure restituire alle terre.
+- **Correttore contro quelli del filo.** Ricatturare e correggere, oppure restituire alle terre.
 - **Terre contro Cancelleria.** Una terra che ritrova il suo Custode torna difficile da governare.
 
 Misteri aperti e loro risposta vera (il giocatore le scopre tardi o in parte):
@@ -88,6 +88,17 @@ Regole che non hanno eccezioni:
 7. L'inchiostro vivo non si crea: si sposta.
 8. Una creatura ha un corpo solo. Finché è fermo in una pagina, il racconto a voce non può dargliene un altro.
 9. L'inchiostro vivo lo legge solo chi ha imparato: Compilatori, archivisti, funzionari della Cancelleria.
+
+Limiti dell'inchiostro vivo (dettaglio in [design/narrative/bibbia-narrativa.md](../design/narrative/bibbia-narrativa.md)):
+
+- Non scrive il futuro: nel mondo non esistono profezie.
+- Non riporta in vita i morti.
+- Non inventa: una pagina che dice il falso non regge. La Cancelleria ha tagliato, non mentito.
+- Non agisce a distanza: servono la pagina in mano e la creatura davanti.
+- Annotare e riscrivere costano inchiostro vivo, che si recupera solo sciogliendo le correzioni del Correttore.
+- I racconti creano solo creature, mai persone, oggetti o luoghi.
+
+Glossario essenziale (nove termini): Bestiario, pagina, inchiostro vivo, Compilatrice, Cancelleria, Passo, Correttore, Custode, Voce. "Voce" indica solo chi legge il libro. Il gruppo di Tessel si chiama "quelli del filo".
 
 Cosa non può esistere e cosa rompe il tono:
 

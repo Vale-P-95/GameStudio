@@ -1,6 +1,6 @@
 # Trama del gioco: l’ultima voce del Bestiario
 
-20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
+20 dicembre 2026 · Bozza, canone provvisorio · Sviluppa le direzioni A e B di [concept-macrotrama.md](concept-macrotrama.md) · Sviluppo per fasi: [bibbia-narrativa.md](bibbia-narrativa.md) · Canone distillato in [docs/world-lore.md](../../docs/world-lore.md) · Copia del documento Claude: https://claude.ai/artifact/XaJJxAEirUx3H7V9SPs1Cd
 
 Bozza di trama che unisce le direzioni A e B del concept. Livello di canone: **provvisorio**. Tutti i nomi di persone e luoghi sono segnaposto. Le decisioni già prese da Valerio e i punti ancora aperti sono in fondo, dopo la revisione critica. La bozza è stata rifinita con le skill di narrativa del repo: struttura della storia, ritmo, colpi di scena, worldbuilding, personaggi.
 
@@ -327,6 +327,15 @@ La trama sblocca un gesto nuovo per atto, e ogni gesto è un modo diverso di tra
 - **Il mondo risponde.** Una terra che riottiene il suo Custode maggiore cambia: nel paesaggio, nella gente, nei pericoli.
 - **Le scelte non hanno un contatore.** Non esiste un punteggio di bontà. Contano fatti precisi: quali pagine sono intere, quali Custodi sono tornati, come sono stati trattati Tessel e il Correttore.
 
+Sei elementi rendono visibile questo legame, e sono parte della trama:
+
+- **Le pagine tagliate si vedono sul corpo.** Una creatura mutilata ha parti bianche come carta e contorni incerti; completando la pagina prende colore. Le creature corrette portano righe nere come cancellature.
+- **La lettura alla sosta.** A ogni rifugio il protagonista legge ad alta voce le pagine per tenerle legate. È il riposo, il salvataggio e il momento in cui il giocatore incontra la storia.
+- **Le versioni che non coincidono.** Per alcuni Custodi il giocatore sceglie quale versione del racconto scrivere, tra varianti vere dello stesso mito.
+- **La scheda del protagonista è la sua pagina.** Nel menu appare quasi bianca fino alla rivelazione di metà gioco.
+- **L’inchiostro è una risorsa.** Annotare e riscrivere costano inchiostro vivo, che si recupera sciogliendo le correzioni del Correttore.
+- **Lo scontro finale si vince scrivendo.**
+
 ## Come la storia arriva al giocatore
 
 Il giocatore vede circa un decimo del mondo scritto qui, e quasi mai attraverso una spiegazione. La storia sta dove lui guarda già.
@@ -391,9 +400,9 @@ La regola del progetto nomina cinque giochi, ma le somiglianze più vicine alla 
 | Ōkami | Inchiostro e pennello come potere | Il nostro inchiostro non si disegna in battaglia: si scrive sulla pagina, fuori dallo scontro |
 | The Witcher | Un bestiario che si riempie studiando i mostri | Da noi la pagina cambia la creatura, non solo le informazioni sul giocatore |
 
-### Spunti di originalità
+### Spunti di originalità adottati
 
-Proposte non ancora inserite nella trama. Ognuna nasce da una regola del mondo, quindi non aggiunge lore.
+Valerio li ha accettati tutti e sei il 20 dicembre 2026: fanno parte della trama. Ognuno nasce da una regola del mondo, quindi non aggiunge lore. Lo sviluppo di ciascuno è nelle altre schede di questo documento.
 
 1. **Le creature mutilate si vedono.** Una creatura con la pagina tagliata ha parti mancanti, bianche come carta, e contorni incerti. Completando la pagina prende colore e dettaglio. Le creature corrette portano righe nere come cancellature. È un’identità visiva che nessun altro gioco ha, e spiega la trama senza parole.
 2. **La lettura alla sosta.** A ogni rifugio il protagonista legge ad alta voce le pagine per tenerle legate. È il momento di riposo e di salvataggio, ed è lì che il giocatore incontra la storia. Chi non legge da troppo tempo rischia che una pagina si allenti.
