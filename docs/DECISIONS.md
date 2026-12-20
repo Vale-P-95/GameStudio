@@ -51,6 +51,15 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-024 | 20/12/2026 | Terre piccole e dense (al massimo 2 × 2 km, Stillmere circa 1,5 × 1,5 km); quanto spingersi si verifica durante lo sviluppo | meccaniche §10 | Provvisoria |
 | D-025 | 20/12/2026 | Nomi dei primi tre Passage: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio) | meccaniche §10 | Approvata |
 
+### Livelli
+
+| ID | Data | Decisione | Fonte | Stato |
+| --- | --- | --- | --- | --- |
+| D-029 | 20/12/2026 | Tarantasio si può attirare in acque basse con due paratie di drenaggio (opzione B): abbassano l'acqua dell'arena di 0,4 m e allargano le thin flats | [Stillmere](../design/levels/stillmere/stillmere-level-design.md) §4.3 | Approvata |
+| D-030 | 20/12/2026 | La secondaria S-AQ3 "Latte e segreti" entra nel vertical slice | Stillmere §3.6 | Approvata |
+| D-031 | 20/12/2026 | La trappola per l'hodag (seconda soluzione di M-01) entra nel vertical slice | Stillmere §4.1 | Approvata |
+| D-032 | 20/12/2026 | Il tempo è scritto per scena (preset di luce fissi), non un ciclo giorno-notte | Stillmere §1.4 | Approvata |
+
 ### Arte
 
 | ID | Data | Decisione | Fonte | Stato |
