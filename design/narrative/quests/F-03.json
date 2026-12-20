@@ -10,8 +10,8 @@
   "prerequisites": [
     {
       "type": "QuestState",
-      "questId": "M-09",
-      "state": "Completed"
+      "questId": "M-10",
+      "state": "Active"
     },
     {
       "type": "QuestState",

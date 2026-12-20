@@ -1,0 +1,58 @@
+{
+  "questId": "F-05",
+  "name": "Pagine nulle",
+  "type": "Faction",
+  "questKind": "faction",
+  "goal": "La Cancelleria ha dichiarato nulle le pagine riscritte e Calla viene a ritirarle a Stillmere",
+  "offer": {
+    "giverNpcId": "calla"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "F-01",
+      "state": "Completed"
+    },
+    {
+      "type": "QuestState",
+      "questId": "M-08",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "f_05_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "f_05_path_1",
+          "type": "Custom",
+          "description": "Consegnare una copia in inchiostro comune"
+        },
+        {
+          "objectiveId": "f_05_path_2",
+          "type": "Custom",
+          "description": "Non consegnare niente: il racconto lo sa a memoria la gente"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Calla ha sentito un racconto intero"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "calla": {
+      "policy": "Essential"
+    }
+  }
+}

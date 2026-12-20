@@ -17,12 +17,17 @@
   "stages": [
     {
       "stageId": "s_pi2_s1",
-      "completionMode": "All",
+      "completionMode": "AnyOne",
       "objectives": [
         {
           "objectiveId": "s_pi2_path_1",
           "type": "Custom",
-          "description": "Teme la donnola e il proprio riflesso: il giocatore sceglie quale usare"
+          "description": "Lo specchio: lo ferma dov’è, a guardarsi, in mezzo al campo"
+        },
+        {
+          "objectiveId": "s_pi2_path_2",
+          "type": "Custom",
+          "description": "La donnola: lo scaccia, nel campo del vicino"
         }
       ]
     }

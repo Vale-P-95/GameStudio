@@ -3,14 +3,14 @@
   "name": "I sogni di un copista",
   "type": "Side",
   "questKind": "side",
-  "goal": "Chiama il baku ogni notte per i suoi incubi",
+  "goal": "Sul Floe, nel riparo, Calla chiama il baku ogni notte per i suoi incubi",
   "offer": {
     "giverNpcId": "calla"
   },
   "prerequisites": [
     {
       "type": "QuestState",
-      "questId": "M-12",
+      "questId": "M-11",
       "state": "Active"
     },
     {
@@ -35,7 +35,7 @@
   "rewards": [
     {
       "type": "Narrative",
-      "description": "Fiducia di Calla"
+      "description": "Fiducia di Calla: è ciò che le fa aprire l’astuccio"
     }
   ],
   "isFailable": false,

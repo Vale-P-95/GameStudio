@@ -79,7 +79,7 @@ The Narrows · circa il 10% · comunità, gioia
 | Si semina | Chi accompagna Wren a Scrivenhold. “Niente dura perché è scritto una volta”: l’argomento contro “eterno” |
 | Si raccoglie | Le Eight Vales: una comunità che vince insieme. Il dubbio di Tessel |
 | Il giocatore impara | Un grande capitolo senza scontro finale |
-| Missioni | M-10, F-03, S-ST1, S-ST2, S-ST3 |
+| Missioni | M-10, F-03, S-ST1, S-ST2 |
 | Aggancio | **(nuovo)** La Cancelleria ha chiuso la strada del sud contro gli Unbound. Per Scrivenhold resta la via d’inverno, sul ghiaccio |
 
 ## Capitolo 11. Tracce sul ghiaccio
@@ -112,7 +112,7 @@ The Floe · circa il 5% · solitudine, quiete tesa
 | Si semina | La striscia con la macchia. Il filo rosso dell’astuccio |
 | Si raccoglie | Il margine tagliato nell’ispezione. Il bambino annegato dell’offerta. Le tracce del capitolo 2 |
 | Il giocatore impara | Niente di nuovo, apposta: è la pausa prima del finale |
-| Missioni | M-11, S-BA1, S-BA2 |
+| Missioni | M-11, S-BA1, S-BA2, S-CA2 |
 | Aggancio | Oltre il ghiaccio, le mura di Scrivenhold. Sta arrivando la pioggia |
 
 ## Capitolo 12. Alle porte di Scrivenhold
@@ -144,7 +144,7 @@ Scrivenhold · circa l’8% · tensione
 | Scelte | Cosa mostrare a Ostrand. Decide se si fa da parte oppure viene cancellato |
 | Si semina | “Qualcun altro deve leggerti.” Una piuma sola |
 | Si raccoglie | L’ispezione, l’offerta, Calla. Lady Ilda. Le Hollow Plains. Il gesto di Tessel nel prologo. La pioggia |
-| Missioni | M-12, S-CA1, S-CA2 |
+| Missioni | M-12, S-CA1 |
 | Aggancio | L’Autore è in piedi |
 
 ## Capitolo 13. La prima pagina e l’ultima riga
@@ -191,3 +191,11 @@ Scrivenhold · circa l’8% · catarsi, quiete
 ## Cosa va riallineato dopo
 
 Le sceneggiature in inglese già scritte seguono la numerazione vecchia e non hanno le scene nuove: l’ispezione, l’offerta, le rovine, gli indizi sull’Autore, il Floe obbligatorio, le chiusure con riscrivere delle tre terre. Si aggiornano quando Valerio approva queste schede, come lui ha chiesto: prima la struttura, poi i dialoghi.
+
+## Missioni di fazione aggiunte (approvate il 21 dicembre 2026)
+
+- **Capitolo 8:** F-05 Pagine nulle (Calla viene a ritirare le pagine riscritte) e F-07 Il conto (le lettere di Lady Ilda agli altri signori). F-07 spiega perché la strada del sud è chiusa.
+- **Capitolo 9:** F-04 Ciò che torna (la creatura liberata in F-02 ricompare davanti a Tessel).
+- **Capitolo 11:** S-CA2 I sogni di un copista, nel riparo: è ciò che fa nascere la fiducia di Calla.
+- **Capitolo 12:** al campo arriva chi ha rifiutato il conto in F-07.
+- **In tutte le terre:** S-X1 Il primo testimone, una tappa vicino alla sorgente di ogni Custode.

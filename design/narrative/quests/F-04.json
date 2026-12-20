@@ -1,0 +1,58 @@
+{
+  "questId": "F-04",
+  "name": "Ciò che torna",
+  "type": "Faction",
+  "questKind": "faction",
+  "goal": "Nella terza terra, la creatura liberata in F-02 ricompare: decidere cosa farne",
+  "offer": {
+    "giverNpcId": "tessel"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "F-02",
+      "state": "Completed"
+    },
+    {
+      "type": "QuestState",
+      "questId": "M-09",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "f_04_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "f_04_path_1",
+          "type": "Custom",
+          "description": "Riscriverla davanti agli Unbound"
+        },
+        {
+          "objectiveId": "f_04_path_2",
+          "type": "Custom",
+          "description": "Aiutare il villaggio a starle lontano"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Il dubbio di Tessel, che pesa ai Narrows"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "tessel": {
+      "policy": "Essential"
+    }
+  }
+}

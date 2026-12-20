@@ -1,0 +1,53 @@
+{
+  "questId": "F-07",
+  "name": "Il conto",
+  "type": "Faction",
+  "questKind": "faction",
+  "goal": "La Cancelleria presenta il conto ai signori delle terre: portare o no le lettere di Lady Ilda",
+  "offer": {
+    "giverNpcId": "lady_ilda"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-09",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "f_07_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "f_07_path_1",
+          "type": "Custom",
+          "description": "Portare le lettere agli altri signori"
+        },
+        {
+          "objectiveId": "f_07_path_2",
+          "type": "Custom",
+          "description": "Non portarle: ognuno decide da solo"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Quali signori rifiutano il conto e arrivano al campo fuori Scrivenhold"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "lady_ilda": {
+      "policy": "Essential"
+    }
+  }
+}

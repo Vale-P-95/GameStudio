@@ -1,0 +1,48 @@
+{
+  "questId": "S-X1",
+  "name": "Il primo testimone",
+  "type": "Side",
+  "questKind": "discovery",
+  "goal": "Trovare, vicino alla sorgente di ogni Custode, la testimonianza più antica del suo racconto",
+  "offer": {
+    "giverNpcId": "nessuno_si_trova"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-01",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_x1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_x1_path_1",
+          "type": "Custom",
+          "description": "Trovare la testimonianza più antica vicino a una sorgente: una tappa per terra, nessuna obbligatoria"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Una riga che nessun altro ha, per ogni terra"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "nessuno_si_trova": {
+      "policy": "Essential"
+    }
+  }
+}
