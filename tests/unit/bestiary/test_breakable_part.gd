@@ -1,0 +1,56 @@
+extends GdUnitTestSuite
+
+var _resolve: ResolveComponent
+var _part: BreakablePart
+var _mesh: Node3D
+
+
+func before_test() -> void:
+	GameSession.bestiary.load_state({})
+	_resolve = auto_free(ResolveComponent.new())
+	_resolve.max_resolve = 100.0
+	_resolve.max_poise = 100.0
+	_resolve.skin = CombatTypes.SkinType.SOFT
+	_resolve.defense = 0.0
+	add_child(_resolve)
+	_resolve.reset()
+	_mesh = auto_free(Node3D.new())
+	_part = auto_free(BreakablePart.new())
+	_part.max_hp = 30.0
+	_part.resolve = _resolve
+	_part.creature_id = &"hodag"
+	_part.line_id = &"tracks"
+	_part.posture_damage_on_break = 60.0
+	_part.hide_on_break = [_mesh]
+	add_child(_part)
+
+
+func _hit(amount: float) -> DamageInfo:
+	var info := DamageInfo.new()
+	info.amount = amount
+	info.hit_type = CombatTypes.HitType.PIERCE
+	return info
+
+
+func test_hits_lower_resolve_too() -> void:
+	_part.apply_damage(_hit(10.0))
+	assert_float(_part.hp).is_equal(20.0)
+	assert_float(_resolve.resolve).is_less(100.0)
+	assert_bool(_part.is_broken()).is_false()
+
+
+func test_breaking_writes_the_line_and_hides_the_part() -> void:
+	_part.apply_damage(_hit(20.0))
+	_part.apply_damage(_hit(20.0))
+	assert_bool(_part.is_broken()).is_true()
+	assert_bool(_mesh.visible).is_false()
+	assert_bool(GameSession.bestiary.has_line(&"hodag", &"tracks")).is_true()
+	assert_float(_resolve.poise).is_less_equal(40.0)
+
+
+func test_breaks_only_once() -> void:
+	var state := {"count": 0}
+	_part.broken.connect(func() -> void: state.count += 1)
+	for i in 4:
+		_part.apply_damage(_hit(20.0))
+	assert_int(state.count).is_equal(1)

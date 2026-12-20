@@ -22,5 +22,6 @@ func _tick(_delta: float) -> Status:
 		var close := creature.distance_to(foe) < creature.data.sight_range * 0.5
 		if creature.can_see(foe) or (hurt and close):
 			blackboard.set_var(target_var, foe)
+			GameSession.bestiary.sight(creature.data.id)
 			return SUCCESS
 	return FAILURE

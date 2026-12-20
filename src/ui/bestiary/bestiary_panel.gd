@@ -1,0 +1,145 @@
+## The Bestiary as a book (design section 8, "Schermate principali"): an
+## index of known creatures on the left, the selected page on the right.
+##
+## Prototype: the page shows As found in living ink, the seen lines in
+## common ink, blank space for lines still missing and the Passage once the
+## creature is back. Opens with the "bestiary" action and pauses the game.
+class_name BestiaryPanel
+extends CanvasLayer
+
+const STATE_NAMES := {
+	Bestiary.State.UNKNOWN: "Unknown",
+	Bestiary.State.SIGHTED: "Sighted",
+	Bestiary.State.STUDIED: "Studied",
+	Bestiary.State.CATALOGUED: "Catalogued",
+	Bestiary.State.REDACTED: "Redacted",
+}
+
+var _book: PanelContainer
+var _index: ItemList
+var _page: RichTextLabel
+var _ids: Array[StringName] = []
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 10
+	_build()
+	_book.visible = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("bestiary"):
+		toggle()
+		get_viewport().set_input_as_handled()
+	elif is_open() and event.is_action_pressed("ui_cancel"):
+		toggle()
+		get_viewport().set_input_as_handled()
+
+
+func is_open() -> bool:
+	return _book.visible
+
+
+## Opens or closes the book. The world waits while it is open.
+func toggle() -> void:
+	_book.visible = not _book.visible
+	get_tree().paused = _book.visible
+	if _book.visible:
+		refresh()
+
+
+## Rebuilds the index from the Bestiary and shows the first page.
+func refresh() -> void:
+	_index.clear()
+	_ids.clear()
+	for id in GameSession.data.creature_ids():
+		if GameSession.bestiary.state_of(id) == Bestiary.State.UNKNOWN:
+			continue
+		var data := GameSession.data.get_creature(id)
+		_ids.append(id)
+		_index.add_item(data.display_name)
+	if _ids.is_empty():
+		_page.text = "[i]The pages are empty. Go and look.[/i]"
+		return
+	_index.select(0)
+	show_page(_ids[0])
+
+
+## Writes the page of creature `id` on the right side.
+func show_page(id: StringName) -> void:
+	_page.text = page_bbcode(GameSession.data.get_creature(id), GameSession.bestiary)
+
+
+## BBCode for one page. Static so tests can check it without a scene.
+static func page_bbcode(data: CreatureData, book: Bestiary) -> String:
+	var state := book.state_of(data.id)
+	var out := "[font_size=30]%s[/font_size]\n" % data.display_name
+	out += "[i]%s[/i]\n\n" % STATE_NAMES.get(state, "")
+	out += (
+		"[color=#%s][b]As found:[/b] %s[/color]\n\n"
+		% [UiPalette.LIVING_INK.to_html(false), data.page_as_found]
+	)
+	for line in data.page_lines:
+		if book.has_line(data.id, line.id):
+			out += "%s\n\n" % line.text
+		else:
+			out += (
+				"[color=#%s]. . . . . . . . . . . .[/color]\n\n" % UiPalette.GRAPHITE.to_html(false)
+			)
+	if state >= Bestiary.State.CATALOGUED and data.passage != null:
+		out += (
+			"[color=#%s][b]Passage: %s[/b][/color]\n%s\n"
+			% [UiPalette.GOLD.to_html(false), data.passage.display_name, data.passage.description]
+		)
+	return out
+
+
+func _build() -> void:
+	_book = PanelContainer.new()
+	_book.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_book.offset_left = 120
+	_book.offset_right = -120
+	_book.offset_top = 70
+	_book.offset_bottom = -70
+	var style := UiPalette.box(UiPalette.PAPER, UiPalette.SEPIA, 3)
+	style.set_content_margin_all(28.0)
+	_book.add_theme_stylebox_override("panel", style)
+	add_child(_book)
+
+	var spread := HBoxContainer.new()
+	spread.add_theme_constant_override("separation", 32)
+	_book.add_child(spread)
+
+	var left := VBoxContainer.new()
+	left.custom_minimum_size.x = 260
+	spread.add_child(left)
+	var title := Label.new()
+	title.text = "Bestiary"
+	title.add_theme_font_size_override("font_size", 34)
+	title.add_theme_color_override("font_color", UiPalette.SEPIA)
+	left.add_child(title)
+	_index = ItemList.new()
+	_index.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_index.add_theme_stylebox_override("panel", UiPalette.box(Color.TRANSPARENT))
+	_index.add_theme_color_override("font_color", UiPalette.SEPIA)
+	_index.add_theme_color_override("font_selected_color", UiPalette.LIVING_INK)
+	_index.add_theme_font_size_override("font_size", 22)
+	_index.item_selected.connect(func(i: int) -> void: show_page(_ids[i]))
+	left.add_child(_index)
+	var hint := Label.new()
+	hint.text = "[M] close"
+	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)
+	left.add_child(hint)
+
+	var fold := VSeparator.new()
+	spread.add_child(fold)
+
+	_page = RichTextLabel.new()
+	_page.bbcode_enabled = true
+	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_page.add_theme_color_override("default_color", UiPalette.SEPIA)
+	_page.add_theme_font_size_override("normal_font_size", 20)
+	_page.add_theme_font_size_override("italics_font_size", 20)
+	_page.add_theme_font_size_override("bold_font_size", 20)
+	spread.add_child(_page)

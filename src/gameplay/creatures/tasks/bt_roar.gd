@@ -24,5 +24,6 @@ func _tick(delta: float) -> Status:
 	if get_elapsed_time() >= duration:
 		_roared = true
 		Events.feedback_requested.emit(0.25, 0.0)
+		creature.on_roared()
 		return SUCCESS
 	return RUNNING

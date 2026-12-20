@@ -11,8 +11,10 @@ extends CharacterBody3D
 signal state_changed(state: State)
 ## Emitted when the active melee weapon changes.
 signal weapon_changed(weapon: Weapon)
+## Formula progress 0-1 while it is spoken; -1 when it stops or completes.
+signal formula_progress(ratio: float)
 
-enum State { MOVE, DODGE, ATTACK, BLOCK, HURT, DEAD }
+enum State { MOVE, DODGE, ATTACK, BLOCK, HURT, DEAD, FORMULA }
 enum Queued { NONE, LIGHT, HEAVY }
 
 @export var stats: PlayerStats
@@ -41,6 +43,7 @@ var _hit_active := false
 var _knockback := Vector3.ZERO
 var _spawn := Transform3D.IDENTITY
 var _pose_tween: Tween
+var _formula_target: Node3D
 
 @onready var stamina: StaminaComponent = $StaminaComponent
 @onready var health: HealthComponent = $HealthComponent
@@ -51,6 +54,7 @@ var _pose_tween: Tween
 @onready var hitbox_shape: CollisionShape3D = $Visual/Hitbox/CollisionShape3D
 @onready var camera_rig: PlayerCamera = get_node_or_null("PlayerCamera")
 @onready var weapon_pivot: Node3D = $Visual/WeaponPivot
+@onready var passage_caster: PassageCaster = get_node_or_null("PassageCaster")
 
 
 func _ready() -> void:
@@ -90,6 +94,8 @@ func _physics_process(delta: float) -> void:
 			_process_hurt(delta)
 		State.DEAD:
 			_process_dead(delta)
+		State.FORMULA:
+			_process_formula(delta)
 	_apply_gravity(delta)
 	move_and_slide()
 	input.clear_presses()
@@ -165,6 +171,21 @@ func filter_hit(info: DamageInfo) -> bool:
 	return true
 
 
+## The nearest creature within reach that can be written back onto its
+## page, or null. Drives the HUD prompt and the formula.
+func formula_candidate() -> Node3D:
+	var best: Node3D = null
+	var best_dist := stats.formula_range
+	for node in get_tree().get_nodes_in_group(LockOn.GROUP):
+		if not (node is Node3D and node.has_method("can_be_catalogued")):
+			continue
+		var d: float = (node as Node3D).global_position.distance_to(global_position)
+		if d <= best_dist and node.can_be_catalogued():
+			best = node
+			best_dist = d
+	return best
+
+
 ## Puts Wren back at the spawn point with full Ink and stamina.
 func respawn() -> void:
 	global_transform = _spawn
@@ -215,6 +236,11 @@ func _process_move(delta: float) -> void:
 		_start_attack(_heavy_attack, -1)
 	elif input.sling_pressed:
 		_throw_sling()
+	elif input.passage_pressed and passage_caster != null:
+		passage_caster.try_cast()
+	elif input.interact_held and formula_candidate() != null:
+		_formula_target = formula_candidate()
+		_set_state(State.FORMULA)
 	elif input.block_held:
 		_set_state(State.BLOCK)
 
@@ -320,6 +346,24 @@ func _process_hurt(delta: float) -> void:
 		_set_state(State.MOVE)
 
 
+## Holding the button speaks the formula (design section 4): 2 s, standing
+## still. Letting go or taking a hit (HURT) interrupts it.
+func _process_formula(delta: float) -> void:
+	velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
+	if not is_instance_valid(_formula_target) or not _formula_target.can_be_catalogued():
+		_set_state(State.MOVE)
+		return
+	_update_facing(_formula_target.global_position - global_position, false, delta)
+	if not input.interact_held:
+		_set_state(State.MOVE)
+		return
+	var ratio := clampf(_state_time / stats.formula_time, 0.0, 1.0)
+	formula_progress.emit(ratio)
+	if ratio >= 1.0:
+		_formula_target.write_into_page()
+		_set_state(State.MOVE)
+
+
 func _process_dead(delta: float) -> void:
 	velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
 	if _state_time >= stats.respawn_delay:
@@ -379,6 +423,9 @@ func _set_state(new_state: State) -> void:
 		_hit_active = false
 	if (state == State.BLOCK) != (new_state == State.BLOCK):
 		_set_guard_pose(new_state == State.BLOCK)
+	if state == State.FORMULA and new_state != State.FORMULA:
+		_formula_target = null
+		formula_progress.emit(-1.0)
 	state = new_state
 	_state_time = 0.0
 	state_changed.emit(state)

@@ -9,6 +9,8 @@ extends CharacterBody3D
 
 signal attack_started(attack: AttackData)
 signal phase_changed(phase: int)
+## The formula was spoken and the creature went back onto its page.
+signal catalogued
 
 const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
@@ -16,6 +18,14 @@ const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 @export var data: CreatureData
 ## Patrol route. Empty means the creature idles where it starts.
 @export var patrol_points: Array[Node3D] = []
+
+@export_group("Study clues")
+## Page line written the first time Wren comes within `smell_radius`.
+@export var smell_line: StringName
+@export var smell_radius: float = 7.0
+## Page line written when Wren hears the aggro roar.
+@export var roar_line: StringName
+@export var hearing_range: float = 30.0
 
 var phase := 1
 var home := Vector3.ZERO
@@ -26,6 +36,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _attack_time := -1.0
 var _hit_active := false
 var _speed_scale := 1.0
+var _clue_timer := 0.0
 
 @onready var resolve: ResolveComponent = $ResolveComponent
 @onready var hitbox: Hitbox = $Visual/Hitbox
@@ -49,6 +60,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	for id in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
+	_check_clues(delta)
 	if is_attacking():
 		_step_attack(delta)
 	else:
@@ -155,6 +167,36 @@ func on_parried(_by: Node, posture_damage: float) -> void:
 	resolve.damage_posture(posture_damage)
 
 
+## True when the formula can be spoken over this creature.
+func can_be_catalogued() -> bool:
+	return (
+		resolve.has_yielded() and GameSession.bestiary.state_of(data.id) < Bestiary.State.CATALOGUED
+	)
+
+
+## The formula is complete: the creature comes apart into lines of ink and
+## runs onto its page. Returns false if it cannot be catalogued now.
+func write_into_page() -> bool:
+	if not can_be_catalogued():
+		return false
+	var passage_id: StringName = data.passage.id if data.passage != null else &""
+	GameSession.bestiary.catalogue(data.id, passage_id)
+	bt_player.set_active(false)
+	remove_from_group(LockOn.GROUP)
+	catalogued.emit()
+	var tween := create_tween()
+	tween.tween_property(visual, "scale", Vector3(0.05, 0.05, 0.05), 0.8)
+	tween.tween_callback(queue_free)
+	return true
+
+
+## Called by the roar task: Wren hears it if close enough.
+func on_roared() -> void:
+	var foe := target()
+	if roar_line != &"" and foe != null and distance_to(foe) <= hearing_range:
+		GameSession.bestiary.add_line(data.id, roar_line)
+
+
 ## Current BT target, if any.
 func target() -> Node3D:
 	var bb := bt_player.blackboard
@@ -186,6 +228,16 @@ func _step_attack(delta: float) -> void:
 	else:
 		cooldowns[a.id] = a.cooldown
 		_attack_time = -1.0
+
+
+func _check_clues(delta: float) -> void:
+	_clue_timer -= delta
+	if _clue_timer > 0.0 or smell_line == &"":
+		return
+	_clue_timer = 0.25
+	for node in get_tree().get_nodes_in_group(&"player"):
+		if node is Node3D and distance_to(node) <= smell_radius:
+			GameSession.bestiary.add_line(data.id, smell_line)
 
 
 func _update_phase() -> void:

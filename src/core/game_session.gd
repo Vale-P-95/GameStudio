@@ -12,8 +12,24 @@ const DEFAULT_SLOT := 0
 var data := DataRegistry.new()
 ## File layer. Replace in tests with one pointing at a temp folder.
 var save_service := SaveService.new()
+## The player's book. Saved under "bestiary".
+var bestiary := Bestiary.new()
 
 var _saveables: Dictionary[String, Object] = {}
+
+
+func _ready() -> void:
+	register_saveable("bestiary", bestiary)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Debug only: reading at rest is the real save (story bible).
+	if not OS.is_debug_build():
+		return
+	if event.is_action_pressed("debug_save"):
+		save_game()
+	elif event.is_action_pressed("debug_load"):
+		load_game()
 
 
 ## Registers `provider` under `key`. Re-registering a key replaces it.
