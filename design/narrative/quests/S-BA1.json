@@ -1,0 +1,48 @@
+{
+  "questId": "S-BA1",
+  "name": "La risata nel vento",
+  "type": "Side",
+  "questKind": "escort",
+  "goal": "Accompagnare chi deve viaggiare solo nel gelo",
+  "offer": {
+    "giverNpcId": "un_cacciatore"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-11",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_ba1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_ba1_path_1",
+          "type": "Custom",
+          "description": "Una risatina annuncia il mahaha"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo del mahaha"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "un_cacciatore": {
+      "policy": "Essential"
+    }
+  }
+}

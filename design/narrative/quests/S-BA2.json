@@ -1,0 +1,48 @@
+{
+  "questId": "S-BA2",
+  "name": "Più furbo dello stallo",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Il gigante è collerico e poco sveglio: si lascia ingannare da chi è più astuto",
+  "offer": {
+    "giverNpcId": "una_famiglia_assediata"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-11",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_ba2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_ba2_path_1",
+          "type": "Custom",
+          "description": "Il gigante è collerico e poco sveglio: si lascia ingannare da chi è più astuto"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti, un oggetto del mestiere"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "una_famiglia_assediata": {
+      "policy": "Essential"
+    }
+  }
+}

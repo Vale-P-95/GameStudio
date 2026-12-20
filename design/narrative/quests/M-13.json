@@ -1,0 +1,44 @@
+{
+  "questId": "M-13",
+  "name": "La prima pagina e l’ultima riga",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Riscrivere l’Autore riga per riga, fermare il nunda, scrivere l’ultima riga",
+  "offer": {
+    "trigger": "world"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-12",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_13_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "m_13_path_1",
+          "type": "Custom",
+          "description": "Riscrivere l’Autore riga per riga, fermare il nunda, scrivere l’ultima riga"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Il finale"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {}
+}

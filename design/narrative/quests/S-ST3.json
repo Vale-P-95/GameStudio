@@ -1,0 +1,48 @@
+{
+  "questId": "S-ST3",
+  "name": "Sei per volta",
+  "type": "Side",
+  "questKind": "escort",
+  "goal": "Passare lo stretto",
+  "offer": {
+    "giverNpcId": "un_capitano"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-10",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_st3_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_st3_path_1",
+          "type": "Custom",
+          "description": "Vicino a Scilla si perdono sei uomini, vicino al gorgo si rischia la nave: il giocatore sceglie"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti su Scilla"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "un_capitano": {
+      "policy": "Essential"
+    }
+  }
+}

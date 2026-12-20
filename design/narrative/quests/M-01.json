@@ -1,0 +1,53 @@
+{
+  "questId": "M-01",
+  "name": "Il primo nome sulla pagina",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Riportare l’hodag",
+  "offer": {
+    "giverNpcId": "barcaioli_di_stillmere"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-00",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_01_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_01_path_1",
+          "type": "Custom",
+          "description": "Scontro diretto"
+        },
+        {
+          "objectiveId": "m_01_path_2",
+          "type": "Custom",
+          "description": "trappola nel bosco tagliato"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo dell’hodag"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "barcaioli_di_stillmere": {
+      "policy": "Essential"
+    }
+  }
+}

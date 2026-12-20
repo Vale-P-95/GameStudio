@@ -1,0 +1,53 @@
+{
+  "questId": "M-11",
+  "name": "Tracce sul ghiaccio",
+  "type": "Main",
+  "questKind": "main, facoltativa",
+  "goal": "Raggiungere l’akhlut",
+  "offer": {
+    "giverNpcId": "cacciatori_del_floe"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-09",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_11_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_11_path_1",
+          "type": "Custom",
+          "description": "Seguirlo a terra e in mare con gli appunti giusti"
+        },
+        {
+          "objectiveId": "m_11_path_2",
+          "type": "Custom",
+          "description": "aspettarlo dove riemerge"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo dell’akhlut, righe tagliate da Calla"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "cacciatori_del_floe": {
+      "policy": "Essential"
+    }
+  }
+}

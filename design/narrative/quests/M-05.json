@@ -1,0 +1,53 @@
+{
+  "questId": "M-05",
+  "name": "Il guardiano dei cedri",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Fermare Ḫumbaba",
+  "offer": {
+    "giverNpcId": "lord_halvard_fell"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-04",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_05_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_05_path_1",
+          "type": "Custom",
+          "description": "Togliere il motivo della sua collera"
+        },
+        {
+          "objectiveId": "m_05_path_2",
+          "type": "Custom",
+          "description": "spegnere i sette splendori con la forza"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo di Ḫumbaba, appunti"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "lord_halvard_fell": {
+      "policy": "Essential"
+    }
+  }
+}

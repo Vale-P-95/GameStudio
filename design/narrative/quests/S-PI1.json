@@ -1,0 +1,48 @@
+{
+  "questId": "S-PI1",
+  "name": "Il corno che giudica",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Si contendono un campo di gente inghiottita",
+  "offer": {
+    "giverNpcId": "due_famiglie_in_lite"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-06",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_pi1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_pi1_path_1",
+          "type": "Custom",
+          "description": "L’haetae colpisce il colpevole e risparmia l’innocente: il giocatore raccoglie le prove e lo porta alla disputa"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti, fiducia dei capifamiglia"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "due_famiglie_in_lite": {
+      "policy": "Essential"
+    }
+  }
+}

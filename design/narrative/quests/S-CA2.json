@@ -1,0 +1,53 @@
+{
+  "questId": "S-CA2",
+  "name": "I sogni di un copista",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Chiama il baku ogni notte per i suoi incubi",
+  "offer": {
+    "giverNpcId": "calla"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-12",
+      "state": "Active"
+    },
+    {
+      "type": "QuestState",
+      "questId": "F-01",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_ca2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_ca2_path_1",
+          "type": "Custom",
+          "description": "Chiamato troppo spesso mangia anche speranze e desideri: va convinta a smettere"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Fiducia di Calla"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "calla": {
+      "policy": "Essential"
+    }
+  }
+}

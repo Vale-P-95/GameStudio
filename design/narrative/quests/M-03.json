@@ -1,0 +1,53 @@
+{
+  "questId": "M-03",
+  "name": "La guardia che non dorme",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Scoprire cosa sorveglia le paludi",
+  "offer": {
+    "giverNpcId": "lady_ilda"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-02",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_03_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_03_path_1",
+          "type": "Custom",
+          "description": "Affrontare il kelpie corretto"
+        },
+        {
+          "objectiveId": "m_03_path_2",
+          "type": "Custom",
+          "description": "prendergli la briglia e farlo obbedire"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Prima scorta di inchiostro vivo"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "lady_ilda": {
+      "policy": "Essential"
+    }
+  }
+}

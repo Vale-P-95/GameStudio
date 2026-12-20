@@ -1,0 +1,53 @@
+{
+  "questId": "M-02",
+  "name": "Sai di libro",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Fermare il kappa al guado",
+  "offer": {
+    "giverNpcId": "luomo_selvatico"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-01",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_02_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_02_path_1",
+          "type": "Custom",
+          "description": "Con l’inchino del racconto"
+        },
+        {
+          "objectiveId": "m_02_path_2",
+          "type": "Custom",
+          "description": "con la lotta, che lui ama"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo del kappa, tecniche di tracciamento"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "luomo_selvatico": {
+      "policy": "Essential"
+    }
+  }
+}

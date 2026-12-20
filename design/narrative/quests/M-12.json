@@ -1,0 +1,53 @@
+{
+  "questId": "M-12",
+  "name": "Alle porte di Scrivenhold",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Entrare a Scrivenhold e fermare il nue",
+  "offer": {
+    "giverNpcId": "tessel_oppure_master_bren"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-10",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "m_12_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "m_12_path_1",
+          "type": "Custom",
+          "description": "Passare dai lamassu con una pagina intera in mano"
+        },
+        {
+          "objectiveId": "m_12_path_2",
+          "type": "Custom",
+          "description": "dai cunicoli del munaciello"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Passo del nue"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "tessel_oppure_master_bren": {
+      "policy": "Essential"
+    }
+  }
+}

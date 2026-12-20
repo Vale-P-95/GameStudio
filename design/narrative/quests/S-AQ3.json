@@ -1,0 +1,49 @@
+{
+  "questId": "S-AQ3",
+  "name": "Latte e segreti",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Hanno offeso l’uomo selvatico, che non insegna più a lavorare il latte",
+  "offer": {
+    "giverNpcId": "i_pastori"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-02",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_aq3_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_aq3_path_1",
+          "type": "Custom",
+          "description": "Riparare l’offesa"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Tracciamento migliorato"
+    }
+  ],
+  "isFailable": true,
+  "failureConditions": [
+    {
+      "type": "WorldFlag",
+      "flag": "wild_man_choice == catalogue",
+      "note": "If the Wild Man is catalogued at the end of M-04 the quest closes with no reward and the herders say so"
+    }
+  ],
+  "actorPolicies": {
+    "i_pastori": {
+      "policy": "Essential"
+    }
+  }
+}

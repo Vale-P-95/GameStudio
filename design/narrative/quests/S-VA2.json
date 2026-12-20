@@ -1,0 +1,48 @@
+{
+  "questId": "S-VA2",
+  "name": "Le case nella roccia",
+  "type": "Side",
+  "questKind": "discovery",
+  "goal": "Registrare “case abbandonate” nella roccia",
+  "offer": {
+    "giverNpcId": "un_messo_della_cancelleria"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-07",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_va2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_va2_path_1",
+          "type": "Custom",
+          "description": "Sono le dimore delle janas, e tombe più vecchie di ogni memoria. Registrarle o lasciarle in pace"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Favore della Cancelleria, oppure appunti"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "un_messo_della_cancelleria": {
+      "policy": "Essential"
+    }
+  }
+}

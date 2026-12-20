@@ -138,6 +138,7 @@ Wren: “Squonk.” The page has the name and nothing else.
 	Wren: One line. It is true, and it is all there is.
 - Write nothing
 	Wren: It did not want to be looked at. I will not make the page look.
+	set Story.squonk_left_blank = true
 Hunter: So nobody gets paid.
 Wren: Nobody gets hurt either. Some pages are short because the creature wishes it.
 => END
@@ -259,6 +260,8 @@ Pact path, the heart of the forest again. No axes sound. The first of the seven 
 ~ c5_pact
 Ḫumbaba: It is quiet. I had forgotten the forest made other sounds.
 Wren: The cutting has stopped at the great cedars. It continues at the edge.
+if Story.leshy_offered:
+	Ḫumbaba: You left bread for the small lord of the low woods. The trees told me. Good.
 Ḫumbaba: The edge was never mine. Read me what you have written. Aloud.
 Wren: “Set there to keep the trees and to frighten people. He watches without rest.”
 Wren: “Seven splendours. Seven sons. A king and his companion killed them for fame and timber.”

@@ -1,0 +1,48 @@
+{
+  "questId": "S-BO3",
+  "name": "La perla della volpe",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Ritrovare una perla",
+  "offer": {
+    "giverNpcId": "un_mercante_ingannato"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-05",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_bo3_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_bo3_path_1",
+          "type": "Custom",
+          "description": "È della volpe a nove code, che senza perde il suo potere e mette alla prova chi gliela riporta"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti, un oggetto del mestiere"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "un_mercante_ingannato": {
+      "policy": "Essential"
+    }
+  }
+}

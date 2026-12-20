@@ -1,0 +1,48 @@
+{
+  "questId": "S-AQ1",
+  "name": "La sorella di Pim",
+  "type": "Side",
+  "questKind": "chain",
+  "goal": "Scoprire cosa è successo alla sorella sparita nell’acqua ferma",
+  "offer": {
+    "giverNpcId": "pim"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-03",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_aq1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_aq1_path_1",
+          "type": "Custom",
+          "description": "Le tracce portano a una rusalka: si placa con stoffe e ghirlande, e Pim le porta la sua"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti sulla rusalka, la versione della nonna per M-09"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "pim": {
+      "policy": "Essential"
+    }
+  }
+}

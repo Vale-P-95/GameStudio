@@ -1,0 +1,7 @@
+{
+  "flag_sources": ["design/narrative/dialogue/*.dialogue"],
+  "flag_set_patterns": ["\\bset\\s+(?:Slice|Story)\\.(\\w+)\\s*="],
+  "flag_read_patterns": ["(?:if|elif)\\s+(?:Slice|Story)\\.(\\w+)\\b(?!\\()"],
+  "entry_title_patterns": ["^p\\d_", "^s\\d_", "^a\\d_", "^c\\d_"],
+  "ignore_dirs": ["addons", ".godot", "test", "tests", "prototypes"]
+}

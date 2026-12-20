@@ -1,0 +1,63 @@
+{
+  "questId": "F-02",
+  "name": "Un taglio pulito",
+  "type": "Faction",
+  "questKind": "faction",
+  "goal": "Liberare una creatura dal libro per conto degli Unbound",
+  "offer": {
+    "giverNpcId": "tessel"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-04",
+      "state": "Completed"
+    },
+    {
+      "type": "QuestCount",
+      "of": [
+        "M-05",
+        "M-06",
+        "M-07"
+      ],
+      "state": "Completed",
+      "atLeast": 1
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "f_02_s1",
+      "completionMode": "AnyOne",
+      "objectives": [
+        {
+          "objectiveId": "f_02_path_1",
+          "type": "Custom",
+          "description": "Farlo subito"
+        },
+        {
+          "objectiveId": "f_02_path_2",
+          "type": "Custom",
+          "description": "prima completarne la pagina"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Fiducia di Tessel, un rifugio in più"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "tessel": {
+      "policy": "Essential"
+    }
+  }
+}

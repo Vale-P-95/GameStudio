@@ -1,0 +1,42 @@
+{
+  "questId": "M-00",
+  "name": "L’ultima notte",
+  "type": "Main",
+  "questKind": "main",
+  "goal": "Attraversare l’Archivio mentre il libro si sfalda",
+  "offer": {
+    "giverNpcId": "master_bren"
+  },
+  "prerequisites": [],
+  "stages": [
+    {
+      "stageId": "m_00_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "m_00_path_1",
+          "type": "Custom",
+          "description": "Si esce dalle sale o dai tetti"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Il Bestiario vuoto"
+    }
+  ],
+  "isFailable": false,
+  "failureConditions": [
+    {
+      "type": "None",
+      "note": "Cannot fail: no NPC can be killed, no timer ends the quest"
+    }
+  ],
+  "actorPolicies": {
+    "master_bren": {
+      "policy": "Essential"
+    }
+  }
+}
