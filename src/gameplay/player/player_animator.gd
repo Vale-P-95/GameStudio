@@ -1,0 +1,173 @@
+## Plays the body's clips from Wren's gameplay state (skill `godot-animation`).
+##
+## Builds an AnimationTree in code: a state machine whose "move" state is a
+## 1D blend space over ground speed, plus one-shot states (jump, land, roll,
+## attack, hit, guard, formula, death). One-shot clips are stretched to the
+## gameplay timing (attack total, dodge time) so the pose never runs late.
+## The player never waits on an animation: gameplay owns timing, this only
+## shows it.
+class_name PlayerAnimator
+extends Node
+
+## Clip used by each state. Names are the imported mannequin's clips.
+const CLIPS := {
+	&"jump": &"Jump_Start",
+	&"fall": &"Jump",
+	&"land": &"Jump_Land",
+	&"roll": &"Roll",
+	&"attack": &"Sword_Attack",
+	&"hit": &"Hit_Chest",
+	&"guard": &"Sword_Idle",
+	&"formula": &"Interact",
+	&"death": &"Death01",
+	&"skid": &"Jump_Land",
+}
+## Blend points of the "move" state: clip -> ground speed in m/s.
+const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 7.5}
+## Seconds each one-shot lasts when not tied to a gameplay timer.
+const DEFAULT_TIMES := {&"jump": 0.25, &"land": 0.3, &"skid": 0.2, &"hit": 0.33}
+const XFADE := 0.1
+## Gameplay states that map to one animation state whatever the ground.
+const STATE_CLIPS := {
+	Player.State.DODGE: &"roll",
+	Player.State.ATTACK: &"attack",
+	Player.State.BLOCK: &"guard",
+	Player.State.HURT: &"hit",
+	Player.State.DEAD: &"death",
+	Player.State.FORMULA: &"formula",
+	Player.State.SKID: &"skid",
+}
+
+@export var player: Player
+@export var animation_player: AnimationPlayer
+
+var tree: AnimationTree
+var current: StringName = &""
+var _playback: AnimationNodeStateMachinePlayback
+var _machine: AnimationNodeStateMachine
+var _was_on_floor := true
+
+
+func _ready() -> void:
+	if player == null or animation_player == null:
+		return
+	_build_tree()
+	player.state_changed.connect(_on_state_changed)
+	player.landed.connect(_on_landed)
+	player.attack_started.connect(_on_attack_started)
+
+
+func _physics_process(_delta: float) -> void:
+	if tree == null:
+		return
+	var flat := Vector3(player.velocity.x, 0.0, player.velocity.z)
+	tree.set(&"parameters/move/blend_position", flat.length())
+	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
+	# One-shots that end on their own (land, skid) return to "move" by timer.
+	if current in [&"land", &"skid"] and wanted == &"move":
+		return
+	if wanted != current and wanted in [&"move", &"fall", &"guard"]:
+		_go(wanted)
+	_was_on_floor = player.is_on_floor()
+
+
+## The animation state for a gameplay state. Pure, so tests can check it.
+static func pick(state: Player.State, on_floor: bool, vertical_speed: float) -> StringName:
+	if STATE_CLIPS.has(state):
+		return STATE_CLIPS[state]
+	if on_floor:
+		return &"move"
+	return &"jump" if vertical_speed > 0.5 else &"fall"
+
+
+## Restarts state `id`, stretched to `seconds` when given (> 0).
+func play_one_shot(id: StringName, seconds: float = -1.0) -> void:
+	if tree == null:
+		return
+	var node := _machine.get_node(id) as AnimationNodeAnimation
+	var length := seconds if seconds > 0.0 else float(DEFAULT_TIMES.get(id, 0.0))
+	if node != null and length > 0.0:
+		node.use_custom_timeline = true
+		node.timeline_length = length
+		node.stretch_time_scale = true
+	_playback.start(id, true)
+	current = id
+	if id in [&"land", &"skid"]:
+		get_tree().create_timer(length).timeout.connect(_end_one_shot.bind(id))
+
+
+func _go(id: StringName) -> void:
+	_playback.travel(id)
+	current = id
+
+
+func _end_one_shot(id: StringName) -> void:
+	if current == id:
+		_go(pick(player.state, player.is_on_floor(), player.velocity.y))
+
+
+func _on_state_changed(state: Player.State) -> void:
+	match state:
+		Player.State.DODGE:
+			play_one_shot(&"roll", player.stats.dodge_time)
+		Player.State.HURT:
+			play_one_shot(&"hit", player.stats.hurt_time)
+		Player.State.DEAD:
+			play_one_shot(&"death", 2.0)
+		Player.State.FORMULA:
+			play_one_shot(&"formula", player.stats.formula_time)
+		Player.State.SKID:
+			play_one_shot(&"skid", player.stats.skid_time)
+		Player.State.BLOCK:
+			_go(&"guard")
+		Player.State.MOVE:
+			if player.is_on_floor():
+				_go(&"move")
+			elif player.velocity.y > 0.5:
+				play_one_shot(&"jump")
+
+
+func _on_landed(fall_speed: float) -> void:
+	if player.state == Player.State.MOVE and fall_speed >= player.stats.heavy_landing_speed:
+		play_one_shot(&"land")
+
+
+func _on_attack_started(attack: AttackData) -> void:
+	play_one_shot(&"attack", attack.total_time())
+
+
+func _build_tree() -> void:
+	var guard := animation_player.get_animation(&"Sword_Idle")
+	if guard != null:
+		guard.loop_mode = Animation.LOOP_LINEAR
+	_machine = AnimationNodeStateMachine.new()
+	var move := AnimationNodeBlendSpace1D.new()
+	move.min_space = 0.0
+	move.max_space = 8.0
+	for clip: StringName in MOVE_POINTS:
+		var anim := AnimationNodeAnimation.new()
+		anim.animation = clip
+		move.add_blend_point(anim, MOVE_POINTS[clip])
+	_machine.add_node(&"move", move)
+	for id: StringName in CLIPS:
+		var anim := AnimationNodeAnimation.new()
+		anim.animation = CLIPS[id]
+		_machine.add_node(id, anim)
+	var ids: Array[StringName] = [&"move"]
+	ids.append_array(CLIPS.keys())
+	for from in ids:
+		for to in ids:
+			if from != to:
+				var t := AnimationNodeStateMachineTransition.new()
+				t.xfade_time = XFADE
+				_machine.add_transition(from, to, t)
+	tree = AnimationTree.new()
+	tree.name = "AnimationTree"
+	tree.tree_root = _machine
+	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	animation_player.get_parent().add_child(tree)
+	tree.anim_player = tree.get_path_to(animation_player)
+	tree.active = true
+	_playback = tree.get(&"parameters/playback")
+	_playback.start(&"move")
+	current = &"move"

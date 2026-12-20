@@ -15,15 +15,15 @@ func before_test() -> void:
 	_runner.find_child("CombatFeedback").enable_hitstop = false
 	# Stand next to dummy A and face it.
 	_player.global_position = _dummy.global_position + Vector3(0, 0.1, 1.6)
-	await _runner.simulate_frames(15, 16)
+	await PhysicsTicks.run(self, 15)
 
 
 func test_light_attack_lowers_dummy_resolve() -> void:
 	var before := _dummy.resolve.resolve
 	_player.input.lock_on_pressed = true
-	await _runner.simulate_frames(2, 16)
+	await PhysicsTicks.run(self, 2)
 	_player.input.attack_light_pressed = true
-	await _runner.simulate_frames(40, 16)
+	await PhysicsTicks.run(self, 40)
 	assert_float(_dummy.resolve.resolve).is_less(before)
 	assert_float(_player.flow.current).is_greater(0.0)
 
@@ -31,10 +31,10 @@ func test_light_attack_lowers_dummy_resolve() -> void:
 func test_combo_chains_three_light_attacks() -> void:
 	var states: Array[int] = []
 	_player.input.lock_on_pressed = true
-	await _runner.simulate_frames(2, 16)
+	await PhysicsTicks.run(self, 2)
 	for i in 3:
 		_player.input.attack_light_pressed = true
-		await _runner.simulate_frames(18, 16)
+		await PhysicsTicks.run(self, 18)
 		states.append(_player._combo_index)
 	assert_array(states).contains([1, 2])
 
@@ -42,13 +42,13 @@ func test_combo_chains_three_light_attacks() -> void:
 func test_attack_needs_stamina() -> void:
 	_player.stamina.current = 0.0
 	_player.input.attack_light_pressed = true
-	await _runner.simulate_frames(2, 16)
+	await PhysicsTicks.run(self, 2)
 	assert_int(_player.state).is_not_equal(Player.State.ATTACK)
 
 
 func test_parry_returns_flow_and_takes_no_damage() -> void:
 	_player.input.block_held = true
-	await _runner.simulate_frames(2, 16)
+	await PhysicsTicks.run(self, 2)
 	assert_int(_player.state).is_equal(Player.State.BLOCK)
 	var info := DamageInfo.new()
 	info.amount = 20.0

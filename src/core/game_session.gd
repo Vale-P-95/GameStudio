@@ -14,6 +14,8 @@ var data := DataRegistry.new()
 var save_service := SaveService.new()
 ## The player's book. Saved under "bestiary".
 var bestiary := Bestiary.new()
+## Comfort options read by camera and feedback.
+var accessibility := AccessibilitySettings.new()
 
 var _saveables: Dictionary[String, Object] = {}
 

@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="11_hitbox"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="12_hurtbox"]
 [ext_resource type="Script" path="res://src/gameplay/bestiary/passage_caster.gd" id="13_passage"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/mannequin/char_mannequin_ual_v01.glb" id="14_body"]
+[ext_resource type="Script" path="res://src/gameplay/player/player_animator.gd" id="15_anim"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_marker"]
 shading_mode = 0
@@ -32,6 +34,9 @@ material = SubResource("Mat_pole")
 top_radius = 0.035
 bottom_radius = 0.045
 height = 2.4
+
+[sub_resource type="SphereShape3D" id="Shape_camera"]
+radius = 0.2
 
 [sub_resource type="BoxShape3D" id="Shape_hitbox"]
 size = Vector3(1, 1.2, 2.4)
@@ -73,11 +78,25 @@ shape = SubResource("CapsuleShape3D_body")
 
 [node name="Body" type="MeshInstance3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_body")
 
 [node name="Facing" type="MeshInstance3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.35)
+visible = false
 mesh = SubResource("BoxMesh_nose")
+
+[node name="Body3D" parent="Visual" instance=ExtResource("14_body")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="HandR" type="BoneAttachment3D" parent="Visual/Body3D/Rig/Skeleton3D"]
+bone_name = "DEF-hand.R"
+
+[node name="PoleSocket" type="Node3D" parent="Visual/Body3D/Rig/Skeleton3D/HandR"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.08, 0)
+
+[node name="Mannequin" parent="Visual/Body3D/Rig/Skeleton3D" index="0"]
+material_override = SubResource("Mat_body")
 
 [node name="WeaponPivot" type="Node3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.1, 0)
@@ -116,6 +135,11 @@ script = ExtResource("9_health")
 [node name="FlowComponent" type="Node" parent="."]
 script = ExtResource("10_flow")
 
+[node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("player", "animation_player")]
+script = ExtResource("15_anim")
+player = NodePath("..")
+animation_player = NodePath("../Visual/Body3D/AnimationPlayer")
+
 [node name="PassageCaster" type="Node" parent="." node_paths=PackedStringArray("flow", "health", "origin_node")]
 script = ExtResource("13_passage")
 flow = NodePath("../FlowComponent")
@@ -146,6 +170,7 @@ follow_target = NodePath("../..")
 follow_offset = Vector3(0, 1.5, 0)
 follow_damping = true
 spring_length = 5.0
+shape = SubResource("Shape_camera")
 
 [node name="PlayerCamera" type="Node" parent="." node_paths=PackedStringArray("pcam", "lock_on")]
 script = ExtResource("5_cam")

@@ -58,7 +58,7 @@ func _apply(passage: PassageData) -> void:
 	match passage.id:
 		&"bellow":
 			_bellow(passage)
-	Events.feedback_requested.emit(0.45, 0.0)
+	Feedback.emit(Feedback.Tier.LARGE, origin_node.global_position, Feedback.INK, 0.0)
 
 
 func _bellow(passage: PassageData) -> void:
