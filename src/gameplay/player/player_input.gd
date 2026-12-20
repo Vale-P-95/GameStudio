@@ -1,0 +1,68 @@
+## One frame of player intent. Filled from the device by `Player`, or by a
+## test or replay that sets the fields directly.
+##
+## Dodge and sprint share a button (B / Space, design section 3): a tap
+## shorter than `TAP_TIME` dodges on release, holding longer sprints.
+## The extra `sprint` action (Shift) sprints at once.
+class_name PlayerInput
+extends RefCounted
+
+const TAP_TIME := 0.2
+
+var move := Vector2.ZERO
+var sprint := false
+var jump_pressed := false
+var dodge_pressed := false
+var attack_light_pressed := false
+var attack_heavy_pressed := false
+var block_held := false
+var passage_pressed := false
+var sling_pressed := false
+var switch_weapon_pressed := false
+var lock_on_pressed := false
+var lock_cycle := 0
+var _dodge_held_time := -1.0
+
+
+## Reads the InputMap actions defined in project.godot.
+func read_device(delta: float) -> void:
+	move = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	update_dodge_button(Input.is_action_pressed("dodge"), delta)
+	sprint = sprint or Input.is_action_pressed("sprint")
+	jump_pressed = Input.is_action_just_pressed("jump")
+	attack_light_pressed = Input.is_action_just_pressed("attack_light")
+	attack_heavy_pressed = Input.is_action_just_pressed("attack_heavy")
+	block_held = Input.is_action_pressed("block")
+	passage_pressed = Input.is_action_just_pressed("passage")
+	sling_pressed = Input.is_action_just_pressed("sling")
+	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
+	lock_on_pressed = Input.is_action_just_pressed("lock_on")
+	lock_cycle = 0
+	if Input.is_action_just_pressed("lock_target_next"):
+		lock_cycle = 1
+	elif Input.is_action_just_pressed("lock_target_prev"):
+		lock_cycle = -1
+
+
+## Splits the shared dodge/sprint button into a tap (dodge) or hold (sprint).
+func update_dodge_button(held: bool, delta: float) -> void:
+	sprint = false
+	if held:
+		_dodge_held_time = 0.0 if _dodge_held_time < 0.0 else _dodge_held_time + delta
+		sprint = _dodge_held_time >= TAP_TIME
+	elif _dodge_held_time >= 0.0:
+		dodge_pressed = _dodge_held_time < TAP_TIME
+		_dodge_held_time = -1.0
+
+
+## Clears one-shot presses after they are consumed.
+func clear_presses() -> void:
+	jump_pressed = false
+	dodge_pressed = false
+	attack_light_pressed = false
+	attack_heavy_pressed = false
+	passage_pressed = false
+	sling_pressed = false
+	switch_weapon_pressed = false
+	lock_on_pressed = false
+	lock_cycle = 0

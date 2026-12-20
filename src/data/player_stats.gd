@@ -33,12 +33,13 @@ extends Resource
 
 @export_group("Health and guard")
 @export var max_health: float = 100.0
-## Fraction of damage that still goes through a block.
-@export_range(0.0, 1.0) var block_damage_scale: float = 0.2
 @export var block_stamina_per_damage: float = 1.0
 ## Seconds after raising the guard in which a hit counts as a parry.
 @export var parry_window: float = 0.2
 @export var hurt_iframes: float = 0.4
+## Seconds of hit reaction after an unblocked hit or a guard break.
+@export var hurt_time: float = 0.4
+@export var respawn_delay: float = 3.0
 @export var defense: float = 5.0
 
 @export_group("Flow")
@@ -59,6 +60,9 @@ extends Resource
 @export var ranged_weapon: Weapon
 ## Seconds after an attack during which the next input chains a combo.
 @export var combo_window: float = 0.35
+## Forward push during an attack's windup, metres per second.
+@export var attack_lunge: float = 2.5
+@export var sling_projectile_speed: float = 28.0
 
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0

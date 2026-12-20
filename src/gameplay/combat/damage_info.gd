@@ -12,6 +12,10 @@ var amount: float = 0.0
 var poise_damage: float = 0.0
 ## Horizontal push, metres per second, away from the attacker.
 var knockback: float = 0.0
+## Slash, pierce or blunt, compared with the target's skin.
+var hit_type := CombatTypes.HitType.BLUNT
+## False for red-ink attacks that cannot be blocked or parried.
+var parryable := true
 ## Hit-stop duration in seconds requested by the attack.
 var hitstop: float = 0.0
 ## World direction from attacker to target, flattened on the XZ plane.
@@ -30,4 +34,6 @@ static func from_attack(attack: AttackData, from: Node, to: Node) -> DamageInfo:
 	info.poise_damage = attack.poise_damage
 	info.knockback = attack.knockback
 	info.hitstop = attack.hitstop
+	info.hit_type = attack.hit_type
+	info.parryable = attack.parryable
 	return info
