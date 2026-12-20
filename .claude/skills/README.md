@@ -12,3 +12,8 @@ Provengono da [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/a
 
 Non incluse per ora: Unity, Unreal, altri engine, steam-publish, itch-publish.
 Si aggiungono copiando la cartella della skill dal repository originale.
+
+## Claude Code Game Studios
+
+Le altre skill (es. `/start`, `/brainstorm`, `/prototype`, `/sprint-plan`, `/team-*`) insieme ai 49 agenti in `.claude/agents/`
+vengono da [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (commit abc0de7, v1.3.0, licenza MIT).
