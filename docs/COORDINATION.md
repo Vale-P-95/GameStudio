@@ -216,7 +216,7 @@ La regola dei prompt è in `CLAUDE.md` (non si ripete qui). In più:
 
 ## 10. Miglioramenti proposti alle regole esistenti
 
-Raccolti leggendo `CLAUDE.md`, le istruzioni del progetto e i documenti. Sono tutti proposte **[P]**; quelli che toccano file miei li ho già applicati in questa PR, gli altri sono in DECISIONS.md.
+Raccolti leggendo `CLAUDE.md`, le istruzioni del progetto e i documenti. Il 20/12/2026 Valerio ha approvato tutte le proposte (D-033, D-034 in DECISIONS.md): sono ora applicate, tranne dove la colonna "Stato" dice altro.
 
 | # | Spunto | Dove | Stato |
 | --- | --- | --- | --- |
@@ -225,11 +225,11 @@ Raccolti leggendo `CLAUDE.md`, le istruzioni del progetto e i documenti. Sono tu
 | 3 | Non c'era un ordine tra documenti che si contraddicono: §3, con la correzione sulla story bible | questo file | Fatto |
 | 4 | Le decisioni di Valerio erano sparse in sei documenti: ricostruite in DECISIONS.md | DECISIONS.md | Fatto |
 | 5 | `docs/SKILLS.md` rimandava a un file inesistente; `design/README.md` era incompleto | entrambi | Fatto |
-| 6 | `.github/CODEOWNERS` assegna tutto a un autore del framework di partenza | `.github/` | Proposta P-02 |
-| 7 | Due modelli di PR in due lingue | `.github/` | Proposta P-03 |
+| 6 | `.github/CODEOWNERS` assegna tutto a un autore del framework di partenza | `.github/` | Fatto (D-034) |
+| 7 | Due modelli di PR in due lingue | `.github/` | Fatto (D-034) |
 | 8 | "Usa le skill" era controllabile solo a parole: la PR deve avere la riga "Skill usate" e per le skill con script va indicato lo script eseguito | §5, §7 | Prassi **[P]** |
 | 9 | Il merge autonomo non distingue una correzione da una nuova decisione di canone: regola 5 del §4 | §4 | Prassi **[P]** |
 | 10 | Nessuno guarda le PR aperte di altre sessioni prima di lavorare: passo 3 della checklist | §8 | Prassi **[P]** |
-| 11 | Branch già uniti ancora presenti (circa 15) | repository | Proposta P-05 |
+| 11 | Branch già uniti ancora presenti (circa 15) | repository | Approvata (D-034), non ancora fatta: vedi P-05 |
 | 12 | `piano-bestiario.md` indica ancora una regione iniziale e uno slice superati | `design/bestiary/` | Conflitto C-05, tocca alla sessione bestiario |
 | 13 | Controllo automatico: uno script di CI potrebbe verificare i rimandi tra file, e che ogni PR di documenti abbia "Skill usate" e "Da allineare". Il repository ha già `.claude/scripts/` e `godot-ci`; è un lavoro da fare solo se i conflitti si ripresentano | `.github/workflows/` | Idea, non fatta |

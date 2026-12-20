@@ -29,3 +29,7 @@ Il primo gioco dello studio è un **fantasy action RPG open world in 3D stilizza
 1. Bestiario: elenco delle creature con origine, storia e aspetto (in preparazione).
 2. Pitch definitivo con [PITCH_TEMPLATE.md](../PITCH_TEMPLATE.md) e GDD da [GDD_TEMPLATE.md](../GDD_TEMPLATE.md).
 3. Prototipo del combattimento contro una creatura e un boss in una piccola area.
+
+## Nota del 20/12/2026
+
+"Per crescere ed equipaggiarsi" non vuol dire ricavare pezzi dai corpi delle creature: Valerio ha deciso che si fabbrica con materiali del mondo, tracce e doni, mai con parti staccate (D-020 in [DECISIONS.md](../DECISIONS.md)). La decisione sopra resta com'è.
