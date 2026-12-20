@@ -50,6 +50,8 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-023 | 20/12/2026 | Armi: tante, scoperte lungo la storia, personalizzabili e costruibili da zero combinando pezzi (testa, corpo, legatura); sei famiglie da mischia e due a distanza. Nel slice solo la famiglia Pole, la fionda e il banco con tre pezzi | meccaniche §3 e §10, PR #40 | Approvata |
 | D-024 | 20/12/2026 | Terre piccole e dense (al massimo 2 × 2 km, Stillmere circa 1,5 × 1,5 km); quanto spingersi si verifica durante lo sviluppo | meccaniche §10 | Provvisoria |
 | D-025 | 20/12/2026 | Nomi dei primi tre Passage: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio) | meccaniche §10 | Approvata |
+| D-033 | 20/12/2026 | Il Bestiario si arricchisce in più modi, non solo deducendo: osservazione, deduzione dagli appunti e anche la battaglia. Accettata l'idea di una riga che si scrive collegando appunti, come una via tra più | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-01, I-34, I-35 | Approvata |
+| D-034 | 20/12/2026 | Le creature mostrano un'ecologia osservabile (predatori, prede, territori), a costo solo di regole d'IA | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-08 | Approvata |
 
 ### Livelli
 
@@ -59,6 +61,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-030 | 20/12/2026 | La secondaria S-AQ3 "Latte e segreti" entra nel vertical slice | Stillmere §3.6 | Approvata |
 | D-031 | 20/12/2026 | La trappola per l'hodag (seconda soluzione di M-01) entra nel vertical slice | Stillmere §4.1 | Approvata |
 | D-032 | 20/12/2026 | Il tempo è scritto per scena (preset di luce fissi), non un ciclo giorno-notte | Stillmere §1.4 | Approvata |
+| D-035 | 20/12/2026 | Luoghi raggiungibili solo con la conoscenza giusta (un appunto, non un livello) e mappa che mostra solo ciò di cui si ha un appunto | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-03, I-15 | Approvata |
 
 ### Arte
 
@@ -67,6 +70,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-026 | 20/12/2026 | Stile del mondo: "libro illustrato vivo" (3D dipinto morbido, inchiostro per magia e stati, incisione solo per Bestiario e interfaccia). Pagina tagliata: bianco carta con bordo strappato; redatta: barre nere; intera: colore pieno con filo d'oro. Rendering Forward+ senza SDFGI, SSR e volumetrica. Budget poligonali: creatura media 8-15k, Warden 50-80k, Wren 25-30k | art-direction.md D1-D4 | Provvisoria: lo stile finale resta aperto finché il test Blender sul Bonnacon non è chiuso |
 | D-027 | 20/12/2026 | Crediti Higgsfield: al massimo 12 crediti per 8 tavole chiave, dopo il verdetto del test Blender | art-direction.md D5 | Approvata |
 | D-028 | 20/12/2026 | Pipeline delle creature: si parte da un concept o modello Higgsfield e si rifinisce a mano in Blender. Prima impressione di Valerio sul Bonnacon: la versione "base Higgsfield + rifinitura" è nettamente migliore | art-direction.md §6 | Provvisoria: da confermare a test chiuso |
+| D-036 | 20/12/2026 | Scartata l'animazione a pose tenute come stile delle creature | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-18 | Approvata |
 
 ### Regole (risposte di Valerio, 20/12/2026, "Ok per tutto")
 
