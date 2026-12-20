@@ -2,6 +2,15 @@
 
 Legenda costo: **Gratis** · **Freemium** (piano gratuito + piani a pagamento) · **Pagamento**. I prezzi non sono riportati di proposito: cambiano spesso, controllali sul sito ufficiale al momento dell'acquisto.
 
+## Costi: si parte gratis
+**Nessun abbonamento è obbligatorio.** Per creare il gioco bastano tool gratuiti: Godot (engine), VS Code, Git/GitHub, Krita, Blender, Audacity, OBS, Stable Diffusion in locale se hai una GPU.
+
+Gli abbonamenti (Midjourney, Higgsfield, Suno, ElevenLabs...) servono solo per due motivi: generare più contenuti AI di quanti ne dia il piano gratuito, e ottenere i **diritti d'uso commerciale** degli asset, che molti servizi concedono solo ai piani a pagamento. Quindi:
+- in prototipo usa i piani gratuiti e asset placeholder;
+- valuta un abbonamento solo quando sai quali asset finiranno nel gioco venduto, e solo per il tool che usi davvero.
+
+Unica spesa certa, ma più avanti: la tassa Steam Direct (100 USD per gioco) quando si pubblica.
+
 ## Regole per i contenuti generati con AI (leggere prima di usare qualunque tool AI)
 1. **Leggi i termini di servizio del piano che usi**: per molti servizi i diritti d'uso commerciale dipendono dal piano (spesso solo i piani a pagamento li concedono). Salva una copia/screenshot dei termini alla data di generazione.
 2. **Registro provenienza asset**: per ogni asset AI annota tool, piano, data, prompt/reference e ritocchi manuali (es. un CSV in `docs/` o accanto agli asset). Serve per la sezione "Pre-Generated" del questionario AI di Steam ([fonte](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)) e in caso di contestazioni.

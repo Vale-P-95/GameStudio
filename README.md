@@ -12,15 +12,14 @@ Studio indie di una persona, con un obiettivo concreto: **pubblicare su Steam al
 
 ## Piano in breve
 
-1. **Setup** di repo, tool, Git LFS e account Steamworks
+1. **Setup** di repo, tool gratuiti e Git LFS
 2. **Concept**: 3 pitch e prototipi da una settimana, poi la scelta di uno
 3. **Prototipo e vertical slice**
 4. **Pre-produzione**: GDD completo, art bible, pipeline asset AI
-5. **Pagina Steam "Coming Soon"** il prima possibile, per raccogliere wishlist
-6. **Alpha → Demo / Next Fest → Beta**
-7. **Lancio 1.0** e supporto post-lancio
+5. **Produzione → Alpha → Beta**: gioco completo e rifinito
+6. **Pubblicazione su Steam** (pagina, demo, lancio): **in pausa**, si riprende a gioco quasi finito
 
-Dettagli, durate e checklist Steamworks sono in [docs/ROADMAP.md](docs/ROADMAP.md).
+Priorità attuale: **creare il gioco**. Dettagli e durate sono in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Struttura del repo
 
@@ -38,7 +37,7 @@ Dettagli, durate e checklist Steamworks sono in [docs/ROADMAP.md](docs/ROADMAP.m
 
 ## Documenti chiave
 
-- [Roadmap verso Steam](docs/ROADMAP.md)
+- [Roadmap](docs/ROADMAP.md)
 - [Scelta dell'engine (ADR 0001)](docs/decisions/0001-engine.md)
 - [Template GDD](docs/GDD_TEMPLATE.md) · [Template pitch](docs/PITCH_TEMPLATE.md)
 - [Stack di tool e AI](docs/TOOLS.md)
@@ -48,7 +47,7 @@ Dettagli, durate e checklist Steamworks sono in [docs/ROADMAP.md](docs/ROADMAP.m
 
 ```bash
 git lfs install                          # prima di aggiungere file binari
-tools/scripts/setup_github.sh            # crea etichette e milestone su GitHub
+tools/scripts/setup_github.sh            # crea etichette e milestone M0–M5 su GitHub
 tools/scripts/setup_github.sh --issues   # ...e anche le issue iniziali di M0/M1
 ```
 

@@ -1,9 +1,11 @@
-# Roadmap verso il lancio su Steam
+# Roadmap: prima il gioco, poi Steam
 
 Studio: one-person indie studio (Valerio). Obiettivo: pubblicare su Steam almeno un videogioco originale.
 Orizzonte: **9–12 mesi**. Le durate sono stime per uno sviluppatore solo, part-time o full-time ridotto, con forte uso di AI e tool.
 
-> Regola d'oro: **pagina Steam "Coming Soon" il prima possibile** (appena ci sono capsule art e un trailer/gif decente). Le wishlist si accumulano nel tempo: ogni settimana senza pagina è una settimana di wishlist persa.
+> **Priorità attuale: creare il gioco.** La pubblicazione su Steam (fasi 6–8) è **in pausa** e si riprende quando il gioco è in Beta o quasi. Le fasi 0–5 non richiedono account Steam né spese.
+>
+> Quando si riprende la pubblicazione, conviene aprire presto la pagina "Coming Soon": le wishlist si accumulano nel tempo.
 
 Dati verificati il 20/12/2026: vedi [Fonti](#fonti). Le regole Steam cambiano: ricontrollare la documentazione Steamworks prima di ogni scadenza.
 
@@ -19,11 +21,11 @@ Dati verificati il 20/12/2026: vedi [Fonti](#fonti). Le regole Steam cambiano: r
 | 3 | Pre-produzione | 3–4 settimane | M4–M5 |
 | 4 | Produzione (→ Alpha) | 3–4 mesi | M5–M8 |
 | 5 | Beta e playtest | 6–8 settimane | M8–M10 |
-| 6 | Steam: store page, demo, Next Fest | **in parallelo** da fine fase 2 | M4 → lancio |
+| 6 | Steam: store page, demo, Next Fest | **in pausa**, dopo la fase 5 | da decidere |
 | 7 | Lancio | 2–4 settimane | M10–M12 |
 | 8 | Post-lancio | 1–3 mesi | M11+ |
 
-La fase 6 non è sequenziale: parte appena il vertical slice è presentabile e corre in parallelo alle fasi 3–5.
+Le fasi 6–8 (pubblicazione) sono **rimandate**: per ora si lavora solo sulle fasi 0–5. Le durate di 6–8 restano indicative.
 
 ---
 
@@ -32,10 +34,9 @@ La fase 6 non è sequenziale: parte appena il vertical slice è presentabile e c
 - **Deliverable:**
   - Repo GitHub con struttura, issue template, project board (Kanban).
   - Engine installato e scelto in via provvisoria (vedi [ADR 0001](decisions/0001-engine.md)).
-  - Stack tool definito ([TOOLS.md](TOOLS.md)), account creati, abbonamenti AI scelti verificando le licenze commerciali.
+  - Stack tool definito ([TOOLS.md](TOOLS.md)): si parte con tool **gratuiti**; un abbonamento AI si valuta solo quando serve davvero (vedi "Costi" in TOOLS.md).
   - Cartella progetto locale + backup (Git LFS per asset pesanti, backup offsite).
-  - Account Steamworks aperto e onboarding avviato (vedi checklist: ci sono tempi di verifica fiscale e un'attesa di 30 giorni dal pagamento del fee).
-- **Criterio di uscita:** un progetto "hello world" dell'engine buildato ed eseguito, committato su GitHub; onboarding Steamworks iniziato.
+- **Criterio di uscita:** un progetto "hello world" dell'engine buildato ed eseguito, committato su GitHub.
 - **Durata:** 1–2 settimane.
 
 ## Fase 1 — Ideazione e scelta concept
@@ -53,9 +54,9 @@ La fase 6 non è sequenziale: parte appena il vertical slice è presentabile e c
 - **Deliverable:**
   - Vertical slice: 5–15 minuti di gioco con qualità vicina a quella finale (arte, audio, UI, game feel).
   - Prima versione del look (base per l'art bible).
-  - Materiale per la store page: capsule art provvisoria, 5+ screenshot, gif/trailer breve.
+  - Screenshot e gif di gameplay (utili per playtest e, più avanti, per Steam).
   - Engine confermato (ADR 0001 chiuso).
-- **Criterio di uscita:** playtest con 5+ persone; il core loop regge senza spiegazioni; materiale sufficiente per aprire la pagina Coming Soon.
+- **Criterio di uscita:** playtest con 5+ persone; il core loop regge senza spiegazioni.
 - **Durata:** 6–8 settimane.
 
 ## Fase 3 — Pre-produzione
@@ -73,9 +74,7 @@ La fase 6 non è sequenziale: parte appena il vertical slice è presentabile e c
 - **Obiettivo:** gioco completo dall'inizio alla fine, anche se non rifinito.
 - **Deliverable:**
   - Tutte le feature implementate, tutti i contenuti presenti (anche placeholder di qualità).
-  - Integrazione Steamworks base (achievement, cloud save se previsti).
-  - Build settimanale giocabile; devlog/social regolari (1 post a settimana minimo).
-  - Demo pubblica in preparazione (sottoinsieme rifinito).
+  - Build settimanale giocabile; devlog facoltativo.
 - **Criterio di uscita (Alpha):** giocabile dall'inizio alla fine senza crash bloccanti; nessuna feature nuova dopo questo punto.
 - **Durata:** 3–4 mesi.
 
@@ -83,22 +82,24 @@ La fase 6 non è sequenziale: parte appena il vertical slice è presentabile e c
 - **Obiettivo:** rifinire, bilanciare, eliminare i bug.
 - **Deliverable:**
   - Content complete + bilanciamento.
-  - Playtest esterni (Steam Playtest, Discord, amici di amici) con form di feedback.
+  - Playtest esterni (amici, Discord, itch.io privato) con form di feedback.
   - Bug tracker a zero bug critici/alti.
   - Opzioni: rebinding controlli, supporto controller, impostazioni grafiche/audio, salvataggi robusti.
   - Localizzazione (almeno EN + IT; valutare altre lingue in base al target).
-- **Criterio di uscita (Beta → Release Candidate):** 0 bug bloccanti, sessione completa testata su almeno 2 PC diversi, build passata dalla review Steam.
+- **Criterio di uscita (Beta → Release Candidate):** 0 bug bloccanti, sessione completa testata su almeno 2 PC diversi, gioco pronto per essere pubblicato.
 - **Durata:** 6–8 settimane.
 
-## Fase 6 — Steam: Coming Soon, demo, Next Fest (in parallelo)
+## Fase 6 — Steam: Coming Soon, demo, Next Fest (IN PAUSA)
+
+> Rimandata per scelta: si riprende quando il gioco è in Beta. Include anche l'integrazione Steamworks (achievement, cloud save).
 - **Obiettivo:** massimizzare le wishlist prima del lancio.
 - **Deliverable:**
-  - **Pagina Coming Soon pubblica appena possibile** (fine fase 2): capsule art, descrizione, tag corretti, trailer, 5+ screenshot di gameplay.
+  - **Pagina Coming Soon pubblica appena si riprende la pubblicazione**: capsule art, descrizione, tag corretti, trailer, 5+ screenshot di gameplay.
   - Demo gratuita su Steam (pagina demo separata).
   - Partecipazione a **una** Steam Next Fest (ogni gioco può partecipare a una sola edizione: sceglierla bene, idealmente 1–4 mesi prima del lancio).
   - Press kit, lista di creator/stampa da contattare, Discord del gioco.
 - **Criterio di uscita:** pagina pubblica da più di 2 settimane, demo pubblicata, Next Fest fatta (o scelta consapevole di non farla).
-- **Durata:** continua, da M4 al lancio.
+- **Durata:** da definire quando si riprende (almeno 2–3 mesi prima del lancio).
 - **Note Next Fest (verificato):** le edizioni sono a febbraio, giugno e ottobre. L'edizione di **febbraio 2027 risulta CANCELLATA**; quella di **giugno 2027** è 14–21 giugno, registrazione entro il 25 aprile 2027, build e store page in review entro il 10 maggio (Press Preview) o il 24 maggio. Requisiti: gioco non ancora uscito, store page pubblica, demo giocabile all'avvio, nessuna partecipazione precedente. ([fonte](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest), [giugno 2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027))
 
 ## Fase 7 — Lancio
@@ -122,7 +123,7 @@ La fase 6 non è sequenziale: parte appena il vertical slice è presentabile e c
 
 ---
 
-## Steamworks checklist
+## Steamworks checklist (per quando si riprende la pubblicazione)
 
 | # | Voce | Stato | Note verificate |
 |---|---|---|---|

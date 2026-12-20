@@ -1,20 +1,26 @@
 [
-  {"title": "M0 Setup studio",
-   "description": "Repo, tool, account e processi pronti. Uscita: repo con LFS, template, engine scelto (ADR 0001), pipeline asset AI documentata."},
-  {"title": "M1 Concept scelto",
-   "description": "Dai pitch a un concept unico. Uscita: pitch approvato, pilastri di design e one-page GDD scritti."},
-  {"title": "M2 Prototipo",
-   "description": "Core loop giocabile con placeholder. Uscita: 5-10 minuti giocabili, playtest con almeno 3 persone, decisione go/no-go."},
-  {"title": "M3 Vertical slice",
-   "description": "Un livello con qualità finale. Uscita: art style, audio e UI definitivi su una porzione di gioco rappresentativa."},
-  {"title": "M4 Pagina Steam Coming Soon",
-   "description": "Pagina store pubblica per raccogliere wishlist. Uscita: capsule, screenshot, trailer, descrizione e pagina approvata da Valve."},
-  {"title": "M5 Alpha",
-   "description": "Tutte le feature implementate. Uscita: gioco completabile dall'inizio alla fine, contenuti anche non rifiniti."},
-  {"title": "M6 Demo / Next Fest",
-   "description": "Demo pubblica e partecipazione a Steam Next Fest. Uscita: demo stabile pubblicata, iscrizione al Next Fest confermata."},
-  {"title": "M7 Beta",
-   "description": "Contenuti completi, focus su bug e polish. Uscita: nessun bug p0 aperto, achievement e salvataggi cloud funzionanti, review build approvata."},
-  {"title": "M8 Lancio 1.0",
-   "description": "Release su Steam. Uscita: gioco pubblicato, press kit inviato, piano patch post-lancio pronto."}
+  {
+    "title": "M0 Setup studio",
+    "description": "Repo, tool, account e processi pronti. Uscita: repo con LFS, template, engine scelto (ADR 0001), pipeline asset AI documentata."
+  },
+  {
+    "title": "M1 Concept scelto",
+    "description": "Dai pitch a un concept unico. Uscita: pitch approvato, pilastri di design e one-page GDD scritti."
+  },
+  {
+    "title": "M2 Prototipo",
+    "description": "Core loop giocabile con placeholder. Uscita: 5-10 minuti giocabili, playtest con almeno 3 persone, decisione go/no-go."
+  },
+  {
+    "title": "M3 Vertical slice",
+    "description": "Un livello con qualità finale. Uscita: art style, audio e UI definitivi su una porzione di gioco rappresentativa."
+  },
+  {
+    "title": "M4 Alpha",
+    "description": "Tutte le feature implementate. Uscita: gioco completabile dall'inizio alla fine, contenuti anche non rifiniti."
+  },
+  {
+    "title": "M5 Beta",
+    "description": "Contenuti completi, focus su bug e polish. Uscita: nessun bug p0 aperto, salvataggi funzionanti, gioco pronto da pubblicare."
+  }
 ]
