@@ -1,15 +1,11 @@
 # src/
 
-Qui vivrà il progetto dell'engine (codice, scene, configurazione).
+Codice e scene del gioco, in **Godot 4.7.2** con GDScript ([ADR 0001](../docs/decisions/0001-engine.md)).
 
-La struttura interna **dipende dall'engine scelto**, documentato in
-[`docs/decisions/0001-engine.md`](../docs/decisions/0001-engine.md)
-(raccomandazione attuale: Godot 4; alternative: Unity, Unreal).
-
-Indicativamente:
-- **Godot 4**: `project.godot` in questa cartella, poi `scenes/`, `scripts/`, `addons/`, `resources/`.
-- **Unity**: `Assets/`, `Packages/`, `ProjectSettings/` (non versionare `Library/`, `Temp/`).
-- **Unreal**: `<Progetto>.uproject`, `Source/`, `Content/`, `Config/`.
+`project.godot` sta alla **radice del repo** (`res://`), non qui; gli addon sono in `addons/`. Struttura consigliata:
+- `src/scenes/`: scene (`.tscn`) per livelli, creature, UI
+- `src/scripts/`: script GDScript non legati a una sola scena
+- `src/resources/`: Resource (`.tres`) per dati di creature, oggetti, abilità, missioni
 
 **Convenzioni**
 - Asset sorgente (file di lavoro) restano in `assets/` e `audio/`; qui solo i file importati/esportati usati dal gioco.

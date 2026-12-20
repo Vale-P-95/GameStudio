@@ -5,11 +5,12 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Technology Stack
 
-- **Engine**: [CHOOSE: Web / Godot 4 / Unity / Unreal Engine 5]
-- **Language**: [CHOOSE: TypeScript / GDScript / C# / C++ / Blueprint]
+- **Engine**: Godot 4.7.2 (Forward+), see `docs/decisions/0001-engine.md`
+- **Language**: GDScript
 - **Version Control**: Git with trunk-based development
-- **Build System**: [SPECIFY after choosing engine]
-- **Asset Pipeline**: [SPECIFY after choosing engine]
+- **Build System**: Godot export templates; CI in `.github/workflows/` (godot-ci 4.7.2)
+- **Asset Pipeline**: Blender 5.3 → glTF → Godot; Krita, Material Maker; AI assets logged in `assets/ai-generated/AI_ASSET_LOG.md`
+- **Game**: original stylized 3D fantasy open-world action RPG with creatures from world mythologies (`docs/decisions/0002-direzione-gioco.md`)
 
 > **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
 > dedicated sub-specialists. Use the set matching your engine.

@@ -11,6 +11,12 @@ Dati verificati il 20/12/2026: vedi [Fonti](#fonti). Le regole Steam cambiano: r
 
 ---
 
+## Stato al 20/12/2026
+
+- **Fase 0 (setup): quasi completata.** Repo strutturato, Godot 4.7.2 scelto e progetto creato, addon e skill installati, PC configurato ([SETUP_PC.md](SETUP_PC.md)). Manca un primo "hello world" buildato ed eseguito.
+- **Fase 1 (concept): direzione scelta** ([ADR 0002](decisions/0002-direzione-gioco.md)): fantasy RPG open world 3D stilizzato con creature da mitologie e folklore. Prossimi passi: bestiario, pitch definitivo e primi prototipi del combattimento.
+- **Fasi 6–8 (Steam): in pausa.**
+
 ## Panoramica
 
 | Fase | Nome | Durata stimata | Mese indicativo |
@@ -33,7 +39,7 @@ Le fasi 6–8 (pubblicazione) sono **rimandate**: per ora si lavora solo sulle f
 - **Obiettivo:** ambiente di lavoro pronto, nessun attrito tecnico per i mesi successivi.
 - **Deliverable:**
   - Repo GitHub con struttura, issue template, project board (Kanban).
-  - Engine installato e scelto in via provvisoria (vedi [ADR 0001](decisions/0001-engine.md)).
+  - Engine scelto: Godot 4.7.2 (vedi [ADR 0001](decisions/0001-engine.md)).
   - Stack tool definito ([TOOLS.md](TOOLS.md)): si parte con tool **gratuiti**; un abbonamento AI si valuta solo quando serve davvero (vedi "Costi" in TOOLS.md).
   - Cartella progetto locale + backup (Git LFS per asset pesanti, backup offsite).
 - **Criterio di uscita:** un progetto "hello world" dell'engine buildato ed eseguito, committato su GitHub.
