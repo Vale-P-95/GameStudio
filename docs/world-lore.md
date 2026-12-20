@@ -23,15 +23,23 @@ Le creature non sono una fazione, salvo quelle corrette, che obbediscono al Corr
 
 ## Locations
 
-| Luogo | Cosa è | Stato |
-|---|---|---|
-| L'Archivio | Dove è custodito il Bestiario e dove viveva la Compilatrice. Luogo del prologo | Stabilito in trama |
-| Terra delle paludi (nome da decidere) | Regione iniziale: pianura paludosa, canneti, nebbia, un lago. Custode maggiore: il drago del lago | Stabilito in trama |
-| Studio segreto della Compilatrice | Contiene le minute. Luogo della rivelazione di metà gioco | Stabilito in trama, posizione da decidere |
-| Capitale della Cancelleria | Dove il Correttore legge la prima pagina. Luogo del finale | Stabilito in trama |
-| Tre terre dell'atto II e terre dell'atto III | Una per ambiente, ognuna con un Custode maggiore | Da definire con il bestiario |
+Nomi segnaposto. Ogni terra corrisponde a un ambiente del bestiario (`design/bestiary/bestiario.md`).
 
-In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio di quelli del filo.
+| Luogo | Ambiente | Cosa è | Custode o creatura chiave | Capitoli |
+|---|---|---|---|---|
+| L'Archivio | Edificio | Dove è custodito il Bestiario e dove viveva la Compilatrice | Nessuna | Prologo |
+| Le Acquemorte | Acque dolci e paludi | Regione iniziale: lago paludoso, canneti, nebbia, villaggio dei barcaioli, rocca di Dama Ilda, boschi dell'uomo selvatico | Tarantasio | 1-4, 9 |
+| La Cartiera | Edificio, nelle Acquemorte | Vecchio mulino dove la Compilatrice faceva la sua carta. Contiene le brutte copie | Nessuna | 8 |
+| Il Bosco dei Cedri | Foreste e giungle | Foresta fitta di grandi cedri | Ḫumbaba | 5 |
+| Le Piane Vuote | Pianure, deserti e steppe | Altipiani erbosi con villaggi svuotati | Khodumodumo | 6 |
+| Le Otto Valli | Montagne e cieli | Valli fluviali sotto alte vette; in cima il nido del Simurgh | Yamata no Orochi | 7 |
+| Lo Stretto | Mari e coste | Costa di villaggi di pescatori e uno stretto pericoloso | Bakunawa | 10 |
+| La Banchisa | Terre gelate | Costa ghiacciata del nord. Facoltativa | Akhlut | 11 |
+| Calamo | Città e notte | Capitale della Cancelleria. Due lamassu alle porte | L'Autore, il nunda | 12-13 |
+
+In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio di quelli del filo. Le creature della notte compaiono nei villaggi di tutte le terre.
+
+Scaletta completa: [design/narrative/scaletta.md](../design/narrative/scaletta.md).
 
 ## Characters / Notable NPCs
 
