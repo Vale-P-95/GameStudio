@@ -68,9 +68,11 @@ Il gioco minimo che racconta ancora tutta la storia ha quattro luoghi: le Acquem
 - Lo scontro finale vinto scrivendo.
 - Qualcuno che legge al protagonista la sua pagina.
 
-## Decisioni che servono da Valerio
+## Decisioni di Valerio
 
-1. **Dimensione del gioco completo.** Sette terre sono troppe per uno sviluppatore solo. La proposta è puntare al gioco minimo da quattro luoghi e aggiungere terre solo dopo.
-2. **Nomi.** Il protagonista non ha ancora un nome, e i nomi dei luoghi (Acquemorte, Calamo, Bosco dei Cedri) sono segnaposto.
-3. **Le creature del slice.** Hodag, kappa e Tarantasio sostituiscono il cinghiale e il tatzelwurm del vecchio piano.
-4. **Una variante da verificare.** La versione in cui il drago del lago muore quando il lago viene prosciugato va controllata sulle fonti del bestiario prima di usarla.
+Valerio ha risposto il 20 dicembre 2026.
+
+1. **Dimensione del gioco completo.** Si tengono tutte e sette le terre. Il gioco si sviluppa un pezzo alla volta, e quanto spingersi si decide in corso d’opera. L’ordine dei tagli qui sopra resta come riserva, non come piano.
+2. **Nomi e lingua.** Il gioco sarà in inglese. I nomi di personaggi e luoghi devono essere in inglese o inventati: le proposte sono nella scheda 7.
+3. **Le creature del slice.** Approvate: hodag, kappa e Tarantasio.
+4. **La variante del drago.** Verificata e corretta. Le fonti non dicono che il drago muore perché il lago viene prosciugato: dicono che qualcuno lo ferma, e che il lago si ritira dopo. Le due versioni del gioco sono ora quella del cavaliere e quella del sant’uomo.

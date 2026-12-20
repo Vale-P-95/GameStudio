@@ -30,7 +30,7 @@ Un grande lago paludoso di pianura: acque basse e fangose, canneti, nebbia. Un v
 | --- | --- |
 | La pagina tagliata | “Divora. Ammorba l’aria. Uccidere.” |
 | Il racconto intero | Per secoli il drago tenne in pugno il lago. Si nasconde tra acque basse e canne, il suo fiato fa ammalare, teme chi prosciuga le paludi. Un eroe lo uccise, e la sua famiglia porta un serpente sullo stemma. Poi il lago fu prosciugato, e in alcuni santuari si mostrano ancora grandi ossa |
-| Le due versioni | I barcaioli dicono che lo uccise un eroe. La nonna di Pim dice che morì quando gli tolsero il lago. Il giocatore sceglie quale scrivere, e il drago cambia: più aggressivo nella prima, più legato all’acqua nella seconda |
+| Le due versioni | Verificate sulle fonti del mito, che non concordano su chi lo fermò. I barcaioli dicono che fu un cavaliere in cerca di gloria e di uno stemma. La nonna di Pim dice che fu un sant’uomo sceso ad aiutare i barcaioli. In entrambe il lago si ritira nella terra dopo l’impresa. Il giocatore sceglie quale scrivere, e il drago cambia: più aggressivo nella prima, più legato all’acqua nella seconda |
 | Come si risolve | Atto I: grande scontro nel lago, tra febbre e acque basse. Atto III: riscrittura |
 | Se ritrova la pagina | Resta pericoloso, ma ha un posto. Il lago non verrà più prosciugato, i canneti tornano fitti, e la gente riprende le vecchie regole: mai i bambini soli tra le canne |
 

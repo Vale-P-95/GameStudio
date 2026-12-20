@@ -178,7 +178,7 @@ Figlio di barcaioli della prima terra, dieci anni circa. Non sa leggere.
 | Voce | Domande a raffica, nessun filtro |
 
 - “Perché il tuo sangue è nero? Il mio è rosso. Guarda.”
-- “La nonna la racconta diversa. Nella sua il drago aveva freddo.”
+- “La nonna la racconta diversa. Nella sua non c’è nessun cavaliere.”
 - “Leggimela ancora. Stavolta la leggo io con te.”
 
 ### Calla, la copista

@@ -134,3 +134,10 @@ Cosa non può esistere e cosa rompe il tono:
 - Un punteggio di bontà.
 - Elementi riconoscibili di Fable, Zelda, Monster Hunter, Final Fantasy, Pokémon.
 - Una creatura che si comporta in modo contrario al suo mito.
+
+Decisioni di Valerio del 20 dicembre 2026:
+
+- Le terre restano sette; quanto spingersi si decide in corso d'opera, sviluppando un pezzo alla volta.
+- Il gioco sarà in inglese: i nomi di personaggi, luoghi e termini saranno in inglese o inventati. Le proposte sono in `design/narrative/nomi.md` e aspettano la sua scelta; fino ad allora valgono i nomi provvisori in italiano.
+- Creature della prima versione giocabile: hodag, kappa, Tarantasio.
+- Racconto del Tarantasio: due versioni discordanti su chi ferma il drago (un cavaliere che cerca gloria e uno stemma, oppure un sant'uomo che aiuta i barcaioli). In entrambe il lago si ritira dopo. La variante "il drago muore quando il lago viene prosciugato" è stata tolta perché le fonti non la riportano.
