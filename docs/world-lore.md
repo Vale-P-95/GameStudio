@@ -186,8 +186,22 @@ Aggiornamento del 20 dicembre 2026, verifica con le skill e allineamento con le 
 - L'uomo selvatico vive nei boschi fitti della valle che sale dal lago verso i pascoli alti: è lo stesso luogo dei "boschi in salita" e delle "valli d'alta montagna" della scheda del bestiario.
 - The Narrows: una custode delle maree conta le notti su una corda annodata. L'adaro corretto era stato comprato da Ansa per affondare le barche di Dorric. Il Bakunawa non si combatte: sputa la luna davanti al rumore delle due rive, e torna ogni dodici notti. Gli Unbound si dividono: Corwen vuole il serpente come arma; se Wren gli dà ragione, Tessel lascia gli Unbound.
 - Scilla non si combatte e non si lega: si sceglie cosa perdere, sei rematori oppure il carico.
-- The Floe (facoltativo): Calla tiene in un astuccio le righe tagliate, legate con filo rosso. La più vecchia è della mano di Ostrand: la sua prima correzione, sul kelpie, trent'anni fa.
+- The Floe (obbligatorio dalla macrotrama rivista): Calla tiene in un astuccio le righe tagliate, legate con filo rosso. La più vecchia è della mano di Ostrand: la sua prima correzione, sul kelpie, trent'anni fa.
 - Scrivenhold: i due lamassu lasciano passare chi legge una pagina intera. Il nue corretto ("fa ammalare i nemici della Cancelleria") si è posato sul tetto della Cancelleria. Ostrand taglia la cucitura della prima pagina con un tagliacarte. Se ha dubitato si fa da parte e sveglia il quartiere; se no, l'Autore lo cancella con quattro righe nere, e nell'epilogo Calla gliele toglie.
 - L'Autore: le tre righe cadono davanti a Ḫumbaba (giusto), alla luna che torna (eterno), agli appunti e alla frase cancellata della Compilatrice (senza errore). Le righe che si era tolto: scrivano in una città sul mare, nella casa di un re; teneva l'elenco di chi veniva divorato dal nunda; aveva paura. Il nunda è la seconda pagina del libro.
 - Le tre piume: la prima porta Wren da Master Bren, la seconda lo guarisce a Scrivenhold, la terza porta le righe mancanti dell'Autore.
 - Ultima riga di Wren: "And read aloud, so that the tales would go on." L'ultima immagine: Wren insegna a leggere a Pim, all'Archivio.
+
+### Macrotrama rivista, approvata da Valerio (20 dicembre 2026)
+
+Fonte: `design/narrative/macrotrama-rivista.md` e le schede dei capitoli.
+
+- Ordine dei capitoli: 5 e 6 due terre a scelta tra Cedar Deep, Hollow Plains ed Eight Vales; 7 Pulpwater Mill; 8 ritorno a Stillmere; 9 la terza terra, giocata con riscrivere; 10 The Narrows; 11 The Floe; 12 e 13 Scrivenhold. I capitoli 9 e 10 si possono scambiare.
+- Ogni terra dell'atto II ha due chiusure: con annotare (se giocata prima di Pulpwater Mill) o con riscrivere (se giocata dopo).
+- Il Correttore torna due volte nell'atto II. L'ispezione, alla fine della prima terra: con il tagliacarte rifila il margine di una pagina annotata; Calla conserva la striscia, che torna sul Floe. L'offerta, dopo la seconda terra: offre a Wren un posto e una pagina "protetta", e racconta del ragazzo annegato.
+- Il Floe è obbligatorio e breve: la Cancelleria ha chiuso la strada del sud. Resta facoltativo solo l'esito con Calla.
+- Indizi sull'Autore: la statua con le dita macchiate d'inchiostro (prologo); le prime due pagine del Bestiario che non si aprono, con "Devours." nell'indice; l'ordinanza "nessun gatto entro le mura di Scrivenhold" (Stillmere); Ḫumbaba: "la paura scrive corto"; le rovine di una città sul mare ai margini delle Hollow Plains, con segni di artigli e un elenco di nomi; il Simurgh: "un uomo spaventato"; i lamassu: "pagine con i buchi". Piste false: l'inno della Cancelleria lo chiama re; Ostrand vuole essere la Voce.
+- Le lettere di Pim: prima "correzioni della nonna", poi di suo pugno. L'Archivio è il luogo a cui si torna.
+- Bonnacon: la pagina dice solo "Burns." Chi lo insegue da dietro trova la scia. Si cataloga offrendogli un pascolo aperto, oppure rincorrendolo sul fianco.
+- Qilin: compare nelle Hollow Plains all'alba dopo Khodumodumo, solo se in S-PI1 il campo è tornato a chi ne aveva diritto. Nell'epilogo uno attraversa il cortile della Cancelleria a Scrivenhold.
+- Tatzelwurm: ne esiste uno solo. Quello corretto degli anziani delle Eight Vales, sciolta la correzione, torna la creatura schiva del racconto e resta al valico.

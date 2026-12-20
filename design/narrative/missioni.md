@@ -21,7 +21,7 @@ Una per capitolo della scaletta. Ognuna richiede di aver chiuso la precedente, s
 | M-08 | La brutta copia | main | Il Simurgh | Raggiungere Pulpwater Mill. Con le chiavi di Master Bren, oppure dal canale del mulino | Riscrivere. La scheda del personaggio si rivela | Due tra M-05, M-06, M-07 |
 | M-09 | Le prime righe | main | Pim | Riscrivere la pagina di Tarantasio scegliendo una delle due versioni | Forma piena del Passo di Tarantasio | M-08 |
 | M-10 | La luna inghiottita | main | Capi delle due rive | Far sputare la luna al Bakunawa. Convincere le due rive a fare rumore insieme, oppure far costruire i tamburi ai menehune in una notte | Passo del Bakunawa | M-09 |
-| M-11 | Tracce sul ghiaccio | main, facoltativa | Cacciatori del Floe | Raggiungere l’akhlut. Seguirlo a terra e in mare con gli appunti giusti, oppure aspettarlo dove riemerge | Passo dell’akhlut, righe tagliate da Calla | M-09 |
+| M-11 | Tracce sul ghiaccio | main | Cacciatori del Floe | Raggiungere l’akhlut. Seguirlo a terra e in mare con gli appunti giusti, oppure aspettarlo dove riemerge | Passo dell’akhlut, righe tagliate da Calla | M-09 |
 | M-12 | Alle porte di Scrivenhold | main | Tessel, oppure Master Bren | Entrare a Scrivenhold e fermare il nue. Passare dai lamassu con una pagina intera in mano, oppure dai cunicoli del munaciello | Passo del nue | M-10 |
 | M-13 | La prima pagina e l’ultima riga | main | Nessuno | Riscrivere l’Autore riga per riga, fermare il nunda, scrivere l’ultima riga | Il finale | M-12 |
 
@@ -122,7 +122,7 @@ Controlli fatti a mano, sulle liste di verifica delle skill `quest-narrative-coh
 | Il giocatore tratta male Tessel e nel finale manca chi legge la pagina | Legge Master Bren, oppure Pim |
 | Ḫumbaba viene abbattuto con la forza | La storia prosegue. Il bosco non si riprende, e nell’epilogo si vede |
 | Le due rive dei Narrows restano nemiche | I menehune costruiscono i tamburi in una notte (S-ST2) |
-| M-11 è facoltativa ma dà le righe tagliate | Le righe servono solo a far dubitare il Correttore. Lo scontro finale non le richiede |
+| M-11 è obbligatoria, l’esito con Calla no | La strada del sud è chiusa dalla Cancelleria, quindi si passa dal Floe. Le righe tagliate servono solo a far dubitare il Correttore: lo scontro finale non le richiede |
 | M-08 chiede due terre su tre | La terza resta giocabile dopo, con la riscrittura già disponibile |
 | Le tre piume sono una risorsa che si può sprecare | Si bruciano solo in tre scene fisse della storia |
 | La versione della nonna dipende da una secondaria | Senza S-AQ1 il giocatore scrive la versione dei barcaioli. La storia non cambia |
@@ -158,3 +158,10 @@ Correzioni fatte dopo la verifica:
 - **La creatura di Lady Ilda in M-09.** Il kelpie viene sciolto in M-03. Dopo l’atto I il Correttore le presta l’hodag che ha corretto all’approdo: è questa la creatura che lei restituisce oppure si tiene.
 - **Chi legge nel finale.** Legge Tessel se il giocatore l’ha appoggiata in F-03, altrimenti Master Bren. Pim è nell’ultima immagine: è la persona a cui Wren insegna a leggere.
 - **Il finale non si blocca mai.** I tre racconti che servono contro l’Autore sono sempre disponibili: la luna viene da M-10, che è obbligatoria, gli appunti della Compilatrice sono nel libro dal prologo, e il racconto di Ḫumbaba è tra le brutte copie di Pulpwater Mill anche per chi ha saltato Cedar Deep.
+
+## Dopo la macrotrama rivista (20 dicembre 2026)
+
+- **M-11 è obbligatoria** e si apre dopo M-10. Resta facoltativo solo l’esito con Calla.
+- **M-12 richiede M-11 e le tre terre** (M-05, M-06, M-07): la terza terra si gioca nell’atto III, dopo M-09, con riscrivere.
+- **Le due scene nuove del Correttore** nell’atto II (l’ispezione e l’offerta) sono eventi di storia, non missioni.
+- **Bonnacon, qilin, tatzelwurm.** Il bonnacon si cataloga senza inseguirlo (un pascolo aperto e protetto) oppure rincorrendolo sul fianco. Il qilin si mostra nelle Hollow Plains solo se in S-PI1 il campo torna a chi ne ha diritto, e torna nell’epilogo a Scrivenhold. Il tatzelwurm è uno solo: quello corretto degli anziani, una volta sciolto, è la creatura selvatica delle Eight Vales.

@@ -39,6 +39,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-017 | 20/12/2026 | Nomi consigliati di `nomi.md` approvati (titolo *The Last Word of the Bestiary*, Wren, Stillmere e gli altri), con la possibilità di cambiarli più avanti | [nomi.md](../design/narrative/nomi.md) | Provvisoria |
 | D-018 | 20/12/2026 | I sei spunti di originalità della revisione critica sono accettati e fanno parte della trama | trama.md (fine della revisione) | Approvata |
 | D-019 | 20/12/2026 | Tarantasio: due versioni attestate (cavaliere o sant'uomo dei barcaioli); il lago si ritira dopo l'impresa; la variante "il lago prosciugato" è tolta; le creature non muoiono mai | [world-lore.md](world-lore.md), PR #39 | Approvata |
+| D-041 | 20/12/2026 | Macrotrama rivista: il Correttore torna due volte nell'atto II; sette indizi preparano l'Autore; la terza terra dell'atto II è obbligatoria e si gioca nell'atto III con riscrivere; il Floe è obbligatorio e breve. Nuovo ordine dei capitoli da 5 a 13 | [macrotrama-rivista.md](../design/narrative/macrotrama-rivista.md), scelta di Valerio sulla scheda di decisione | Approvata |
 
 ### Meccaniche
 
