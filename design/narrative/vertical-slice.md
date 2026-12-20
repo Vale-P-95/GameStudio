@@ -76,3 +76,5 @@ Valerio ha risposto il 20 dicembre 2026.
 2. **Nomi e lingua.** Il gioco sarà in inglese. I nomi di personaggi e luoghi devono essere in inglese o inventati: le proposte sono nella scheda 7.
 3. **Le creature del slice.** Approvate: hodag, kappa e Tarantasio.
 4. **La variante del drago.** Verificata e corretta. Le fonti non dicono che il drago muore perché il lago viene prosciugato: dicono che qualcuno lo ferma, e che il lago si ritira dopo. Le due versioni del gioco sono ora quella del cavaliere e quella del sant’uomo.
+
+**Ordine delle missioni nello slice.** Nel gioco completo M-04 richiede M-03. Lo slice salta M-03, quindi qui M-04 si apre dopo M-02: la lettera di Lady Ilda sostituisce l’udienza alla rocca.

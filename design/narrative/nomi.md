@@ -69,3 +69,9 @@ I nomi inventati restano. Cambiano solo i titoli e un cognome in italiano.
 ## Dopo la scelta (fatto il 20 dicembre 2026)
 
 Quando Valerio approva o corregge questa lista, i nomi vanno sostituiti in tutte le schede, in `docs/world-lore.md` e in `docs/quest-registry.md`. Le battute d’esempio dei personaggi andranno poi riscritte in inglese: una traduzione letterale non basta, perché la voce di ciascuno va ritrovata nella lingua del gioco.
+
+## Nomi aggiunti con le sceneggiature
+
+Approvati da Valerio il 20 dicembre 2026: **Lord Halvard Fell**, **Maren**, **Old Tam**, **Old Edda**.
+
+Proposti con l’atto III, in attesa di conferma: **Ansa** (capo della riva sottovento dei Narrows), **Dorric** (capo della riva sopravvento), **Corwen** (rivale di Tessel tra gli Unbound), **Edmer Reed** (il vero nome dell’Autore).

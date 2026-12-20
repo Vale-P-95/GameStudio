@@ -18,7 +18,7 @@ Ogni scheda qui sotto ha la stessa forma: il luogo, il conflitto, la pagina tagl
 
 ## Stillmere
 
-Un grande lago paludoso di pianura: acque basse e fangose, canneti, nebbia. Un villaggio di barcaioli, la rocca dei signori di Wyrmcrest, boschi in salita dove vive l’uomo selvatico.
+Un grande lago paludoso di pianura: acque basse e fangose, canneti, nebbia. Un villaggio di barcaioli, la rocca dei signori di Wyrmcrest, i boschi fitti della valle che sale dal lago verso i pascoli alti, dove vive l’uomo selvatico.
 
 - **Tema:** la paura ereditata. Tutti temono il drago, nessuno l’ha mai visto.
 - **Conflitto locale:** la casata di Wyrmcrest fonda il suo diritto a governare sull’uccisione del drago. Se il drago torna, il diritto vacilla. Lady Ilda ha accettato una creatura corretta per non dipendere da nessuno.
