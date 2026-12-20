@@ -9,7 +9,7 @@ Stato al 20/12/2026. Il PC di sviluppo è Windows; il progetto è clonato in `C:
 | Git + Git LFS | 2.55 | LFS attivo per gli asset binari (`.gitattributes`) |
 | Visual Studio Code | 1.151 | Editor di codice |
 | Godot | 4.7.2 | `C:\Godot`. Restare sulla 4.7.x: LimboAI 1.8.1 non funziona con la 4.8 |
-| Blender | 5.3.1 | Con l'add-on MCP ufficiale di Blender Lab: Claude Code controlla Blender (server `blender` in `.mcp.json`) |
+| Blender | 5.3.1 | Con l'add-on MCP ufficiale di Blender Lab: Claude Code controlla Blender (server `blender` in `.mcp.json`). Procedura e problemi noti in [tools/blender-mcp.md](tools/blender-mcp.md) |
 | Krita | 5.3.5 | Con il plugin AI Diffusion, ma **senza motore** di generazione (rimandato) |
 | Material Maker | 1.8 | Texture procedurali per i modelli 3D |
 | uv | — | Serve a Serena e al Blender MCP |
