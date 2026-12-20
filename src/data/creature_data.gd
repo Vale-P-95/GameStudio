@@ -1,8 +1,10 @@
 ## Everything the game needs to know about one creature of the Bestiary.
 ##
 ## One `.tres` per creature in `src/resources/creatures/`. Text comes from
-## design/narrative/vertical-slice-script.md ("Bestiary pages"); numbers are
-## placeholders until design/mechanics/ defines them.
+## design/narrative/vertical-slice-script.md ("Bestiary pages"). Creatures
+## never die: combat lowers Resolve, and at zero the formula can be spoken
+## (design/mechanics/meccaniche-di-gioco.md, sections 3-4). Numbers are
+## provisional until the balance sheet.
 class_name CreatureData
 extends Resource
 
@@ -21,11 +23,20 @@ enum Size { SMALL, MEDIUM, LARGE, HUGE }
 @export var page_lines: Array[PageLineData] = []
 @export var passage: PassageData
 
-@export_group("Stats")
-@export var max_health: float = 100.0
-## Poise breaks into a stagger when it reaches zero.
+@export_group("Resolve and posture")
+## Will to resist. Hits lower it a little, tale actions a lot, offences raise it.
+@export var max_resolve: float = 100.0
+## Hidden posture meter. At zero the creature is stunned.
 @export var max_poise: float = 50.0
 @export var poise_regen: float = 10.0
+## Seconds a posture break keeps the creature down (design: 3-4 s).
+@export var stun_time: float = 3.5
+## Damage multiplier while stunned (design: every hit counts double).
+@export var stun_damage_scale: float = 2.0
+@export var skin := CombatTypes.SkinType.TOUGH
+@export var defense: float = 10.0
+
+@export_group("Movement")
 @export var walk_speed: float = 2.0
 @export var run_speed: float = 5.5
 @export var turn_speed: float = 6.0
@@ -39,7 +50,7 @@ enum Size { SMALL, MEDIUM, LARGE, HUGE }
 
 @export_group("Combat")
 @export var attacks: Array[AttackData] = []
-## Health fraction below which the creature enters its second phase.
+## Resolve fraction below which the creature enters its second phase.
 @export_range(0.0, 1.0) var phase_two_threshold: float = 0.5
 ## Speed multiplier in phase two.
 @export var phase_two_speed_scale: float = 1.25

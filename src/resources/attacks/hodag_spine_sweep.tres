@@ -9,6 +9,7 @@ display_name = "Spine sweep"
 damage = 12.0
 poise_damage = 15.0
 knockback = 4.0
+hit_type = 1
 windup = 0.5
 active = 0.25
 recovery = 0.6
