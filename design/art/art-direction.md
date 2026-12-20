@@ -1,8 +1,8 @@
 # Art direction — The Last Word of the Bestiary
 
-20 dicembre 2026 · Bozza 2 · Autore: sessione "Art direction" · Stato: **D1–D5 approvate da Valerio il 20/12/2026** (la proposta resta provvisoria sullo stile finché il test Blender non è chiuso)
+20 dicembre 2026 · Bozza 3 · Autore: sessione "Art direction" · Stato: **D1–D5 approvate da Valerio il 20/12/2026** · **Stile del mondo scelto da Valerio: variante c** (D-026), test Blender chiuso
 
-Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. Il test sul Bonnacon è in `production/qa/evidence/bonnacon-pipeline-test/`. Prima impressione di Valerio: la versione B (base Higgsfield + rifinitura) è nettamente migliore. La scelta dello stile (sezione 2) resta **provvisoria** finché il test non è chiuso, e ha un criterio di verifica esplicito. Questo documento non duplica quel test.
+Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. Il test sul Bonnacon è in `production/qa/evidence/bonnacon-pipeline-test/`. Prima impressione di Valerio: la versione B (base Higgsfield + rifinitura) è nettamente migliore. Valerio ha scelto la **variante c**: diorama 09 (materiali) + resa leggera 04 (grana di carta, pigmento nelle ombre) + contorno a inchiostro 08, con l'incisione 05 solo per Bestiario e interfaccia. Il criterio di verifica della sezione 2 resta il metro per gli shader di Godot. Questo documento non duplica quel test.
 
 Vincoli di partenza: sviluppatore solo, aiuto di AI e Blender, PC target GTX 1660 Super 6 GB, Godot 4.7.2 Forward+, 1080p a 60 fps.
 
@@ -284,3 +284,20 @@ Prossimi passi, in ordine:
 ## 9. Skill usate in questa revisione
 
 Come chiede `docs/SKILLS.md`: `godot-shaders` (trasparenza, `hint_screen_texture`, controllo di compilazione headless). `art-bible` caricata ma **non eseguita**: richiede `design/gdd/game-concept.md` o `design/game-brief.md`, che non esistono, e `docs/SKILLS.md` la prevede solo se lo stile cambia. Nel suo caricamento il comando di shell iniziale non è stato eseguito perché la cartella non è fidata in questa sessione, quindi nessun controllo di configurazione è stato verificato. Questo documento resta la fonte finché non esiste un brief di gioco.
+
+## 10. Tavole chiave (20/12/2026)
+
+Generate su Higgsfield (`seedream_5_5`, 12 crediti in tutto) a partire dagli stessi dati delle altre sessioni: schede dei personaggi, level design di Stillmere, meccaniche (gesto Catalogue, righe mancanti), art direction. File in `assets/art/concept/key-plates/`, prompt completi in `assets/ai-generated/prompts/key-plates-2026-12-20.md`, riga per ciascuna in `AI_ASSET_LOG.md`.
+
+| Tavola | Cosa fissa |
+| --- | --- |
+| 01 Wren, turnaround | Default del giocatore: cappotto color carta, dita nere d'inchiostro, un solo filo d'oro |
+| 02 Ostrand | La Cancelleria è rette, simmetria e grigio-azzurro, con rosso solo nei sigilli |
+| 03 Archive | Hub quasi monocromo carta e seppia, oro solo nell'inchiostro |
+| 04 Stillmere | Palette salvia, ocra e nebbia; torre storta come punto di riferimento |
+| 05 Scrivenhold di notte | Facciate a righe da registro, il bianco carta solo negli avvisi ufficiali |
+| 06 Bonnacon in tre stati | Intera, tagliata (bianco con strappo, cucitura e tratteggio), redatta (barre nere) |
+| 07 Schermata del Bestiario | La tavola si colora man mano che si studia: è la barra di progresso |
+| 08 Gesto Catalogue | L'inchiostro è l'unico elemento emissivo; nastri neri con bordo d'oro |
+
+Cose da correggere nelle prossime generazioni: nella 08 la scriba ha occhiali e chignon, ma vale il design della 01; nella 07 compare una scritta quasi leggibile che non va riprodotta. Il modello rende "illustrazione" più che "3D", come atteso per un concept: l'aspetto reale lo fanno gli shader.
