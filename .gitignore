@@ -312,3 +312,6 @@ $RECYCLE.BIN/
 # Stillmere: file generati o pesanti
 design/levels/stillmere/*.r16
 design/levels/stillmere/__pycache__/
+
+# esempi di configurazione della pipeline creature (la regola generica "examples/" sopra li escludeva)
+!tools/creature_pipeline/examples/

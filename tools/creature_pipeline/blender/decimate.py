@@ -19,11 +19,20 @@ low = src.copy(); low.data = src.data.copy(); low.name = low.data.name = job["id
 src.users_collection[0].objects.link(low)
 for m in list(low.modifiers): low.modifiers.remove(m)
 before = sum(len(p.vertices) - 2 for p in low.data.polygons)
+protect = job.get("protect_top_frac")          # protegge dalla riduzione la fascia piu' alta (es. il piatto del kappa)
+if protect:
+    zs = [v.co.z for v in low.data.vertices]; z0, z1 = min(zs), max(zs); cut = z1 - protect * (z1 - z0)
+    vg = low.vertex_groups.new(name="protetto")
+    vg.add([v.index for v in low.data.vertices if v.co.z >= cut], 1.0, 'REPLACE')
 d = low.modifiers.new("Decimate", "DECIMATE"); d.decimate_type = "COLLAPSE"
 d.ratio = min(1.0, job["target_tris"] / before); d.use_collapse_triangulate = True
+if protect:
+    d.vertex_group = "protetto"; d.invert_vertex_group = True; d.vertex_group_factor = job.get("protect_strength", 1.0)
 bpy.context.view_layer.objects.active = low
 for o in bpy.context.view_layer.objects: o.select_set(o == low)
 bpy.ops.object.modifier_apply(modifier=d.name)
+if protect:
+    low.vertex_groups.remove(low.vertex_groups["protetto"])
 bm = bmesh.new(); bm.from_mesh(low.data)
 flipped = sum(1 for e in bm.edges if len(e.link_faces) == 2 and e.link_faces[0].normal.dot(e.link_faces[1].normal) < 0)
 n_edges = len(bm.edges); bm.free()
