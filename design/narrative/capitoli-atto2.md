@@ -18,7 +18,7 @@ Le tre terre sono Cedar Deep, le Hollow Plains e le Eight Vales. Il giocatore ne
 | Dopo, sulla strada | **L’offerta. (nuovo)** Ostrand riceve Wren da solo, su una chiatta della Cancelleria. Gli offre un posto e una pagina “protetta”. Racconta il bambino annegato di trent’anni fa e la prima parola che tagliò. Calla serve il tè e ascolta. Wren risponde, e la storia prosegue uguale | Il nemico ha una ragione. Cambia il tono del confronto nel capitolo 12 |
 | Alla prima sosta dopo | Il ricordo torna con le stesse identiche parole. Indizio 9. Wren brucia la prima piuma | Apre il capitolo 7 |
 
-**Le lettere di Pim. (nuovo)** A ogni rifugio arriva una “correzione della nonna” sulla creatura appena affrontata. Le prime sono dettate a un barcaiolo che sa scrivere. Le ultime sono di mano di Pim, storte.
+**Le lettere di Pim. (nuovo)** A ogni rifugio arriva una “correzione della nonna” sulla creatura appena affrontata. Le prime sono dettate a un barcaiolo che sa scrivere. Le ultime sono di mano di Pim, storte. Con le lettere arrivano anche due biglietti di Master Bren, uno per terra: ha “rimesso in ordine” i registri dell’Archivio e il nome di Wren continua a mancare. Se ne scusa.
 
 **Ogni terra ha due chiusure.** Se è tra le prime due, Wren annota la pagina e la legge ad alta voce. Se è la terza, giocata dopo la rivelazione, la riscrive per intero davanti a tutti. Le schede qui sotto danno entrambe.
 

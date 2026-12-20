@@ -41,6 +41,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-019 | 20/12/2026 | Tarantasio: due versioni attestate (cavaliere o sant'uomo dei barcaioli); il lago si ritira dopo l'impresa; la variante "il lago prosciugato" è tolta; le creature non muoiono mai | [world-lore.md](world-lore.md), PR #39 | Approvata |
 | D-041 | 20/12/2026 | Macrotrama rivista: il Correttore torna due volte nell'atto II; sette indizi preparano l'Autore; la terza terra dell'atto II è obbligatoria e si gioca nell'atto III con riscrivere; il Floe è obbligatorio e breve. Nuovo ordine dei capitoli da 5 a 13 | [macrotrama-rivista.md](../design/narrative/macrotrama-rivista.md), scelta di Valerio sulla scheda di decisione | Approvata |
 | D-042 | 21/12/2026 | Origine delle creature: prima la creatura, poi il racconto. L'inchiostro vivo affiora dalla terra in poche sorgenti e prende vita senza forma; la gente racconta ciò che ha visto e il racconto dà alla creatura aspetto, abitudini e punto debole. Sostituisce "un racconto ripetuto a lungo prende corpo" | [bibbia-narrativa.md](../design/narrative/bibbia-narrativa.md), messaggio di Valerio | Approvata |
+| D-043 | 21/12/2026 | Archi dei personaggi: Tessel viene dai Narrows e il suo Custode è il Bakunawa; l'Autore non creò il nunda ma lo raccontò con una parola sola; Master Bren scrive due biglietti nell'atto II; Pim è al campo nel capitolo 12 e ha dieci anni | [archi-personaggi.md](../design/narrative/archi-personaggi.md), scelta di Valerio sulla scheda di decisione | Approvata |
 
 ### Meccaniche
 

@@ -48,6 +48,7 @@ Fondatore della Cancelleria, scritto nella prima pagina del Bestiario. Antagonis
 | --- | --- |
 | Desiderio | Che niente cambi più |
 | Paura | La creatura che svuotò la sua città. Non può più sentirla: si è scritto “senza paura” |
+| Colpa | Non creò il nunda: uscì piccolo dalla sorgente sotto la città, e lui lo portava in braccio. Fu il primo a raccontarlo e per paura lo raccontò con una parola sola, “Divora”. La creatura diventò quella parola |
 | Segreto | Il suo nome e la sua storia, che ha tolto dalla propria pagina. Era uno scrivano, non un re |
 | Difetto | Non può dubitare. La sua pagina non lo prevede |
 | Arco | Non cambia da solo. Ogni riga che il protagonista gli riscrive gli restituisce un pezzo: il dubbio, la paura, il nome |
@@ -64,7 +65,7 @@ Archivista della Cancelleria, guida degli Unbound. Figura grigia.
 
 |  |  |
 | --- | --- |
-| Desiderio | Riportare a casa il Custode della sua terra |
+| Desiderio | Riportare a casa il Custode della sua terra: viene dai Narrows, e il Custode è il Bakunawa |
 | Paura | Aver fatto più danni di quelli che voleva riparare |
 | Segreto | Ha tagliato lei il filo della rilegatura. Nell’atto II scopre cosa è il protagonista |
 | Difetto | Agisce prima di capire |

@@ -65,7 +65,7 @@ The Narrows · circa il 10% · comunità, gioia
 **Eventi in ordine**
 
 1. **10-1.** La luna sparisce una notte sì e una no. La custode delle maree ha finito i nodi sulla corda. Ogni riva accusa l’altra.
-2. **10-2.** Alla capanna, gli Unbound sono divisi. Corwen vuole tagliare la cucitura del serpente e farlo salire sotto il molo della Cancelleria. Tessel chiede a Wren, che ha visto entrambe le cose: una pagina tagliata e una riscritta. Il giocatore pesa.
+2. **10-2.** Alla capanna, gli Unbound sono divisi. Corwen vuole tagliare la cucitura del serpente e farlo salire sotto il molo della Cancelleria. I Narrows sono la terra di Tessel, e il Bakunawa è il Custode che lei voleva riportare a casa quando tagliò il filo. Tessel chiede a Wren, che ha visto entrambe le cose: una pagina tagliata e una riscritta. Il giocatore pesa.
 3. **10-3.** Lo stretto. Nessuna arma ferisce Scilla: si sceglie cosa perdere, sei rematori sotto la rupe oppure il carico di rame nel gorgo.
 4. **10-4.** L’adaro corretto affonda le barche della riva sopravvento. Scontro sulla scogliera, inchiostro vivo. Sul sigillo c’è il marchio di Ansa.
 5. **10-5.** Sul banco di sabbia, l’unica terra di nessuno. La custode racconta. Il rumore di una riva sola spinge il serpente verso l’altra: servono tutte e due. Wren le convince, oppure lascia che ognuna suoni per conto suo con i tamburi dei menehune.
@@ -129,7 +129,7 @@ Scrivenhold · circa l’8% · tensione
 
 **Eventi in ordine**
 
-1. **12-1.** Il campo. Chi accompagna Wren dipende dai Narrows. Arriva gente dalle terre attraversate: la donna uscita dal ventre con un pane, le barche di Wyrmcrest se Lady Ilda ha restituito l’hodag.
+1. **12-1.** Il campo. Chi accompagna Wren dipende dai Narrows. Arriva gente dalle terre attraversate, e tra loro Pim, venuto con le barche oppure a piedi: la donna uscita dal ventre con un pane, le barche di Wyrmcrest se Lady Ilda ha restituito l’hodag.
 2. **12-2.** I lamassu lasciano passare chi non minaccia la città. Wren legge loro una pagina intera. Ciò che sta dentro le mura, dicono, è fatto di pagine con i buchi. Ultimo indizio sull’Autore. In alternativa, i cunicoli del munaciello.
 3. **12-3.** Il canale. Se Lady Ilda si è tenuta l’hodag, è lì di guardia: Wren affronta la sua prima pagina.
 4. **12-4.** I quartieri alti. Febbre, poi tristezza, poi non ci si alza. Cominciò con chi aveva firmato una petizione, poi i vicini, poi i funzionari che l’avevano ricevuta.
