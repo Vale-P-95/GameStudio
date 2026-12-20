@@ -1,0 +1,61 @@
+## Session state and save/load entry point (autoload "GameSession").
+##
+## Systems that need saving register a provider with `register_saveable()`:
+## any object with `save_state() -> Dictionary` and `load_state(Dictionary)`.
+## GameSession never knows what the systems are; it only routes dictionaries
+## by key. Reading at rest (story bible) calls `save_game()`.
+extends Node
+
+const DEFAULT_SLOT := 0
+
+## Creature and passage definitions, loaded once.
+var data := DataRegistry.new()
+## File layer. Replace in tests with one pointing at a temp folder.
+var save_service := SaveService.new()
+
+var _saveables: Dictionary[String, Object] = {}
+
+
+## Registers `provider` under `key`. Re-registering a key replaces it.
+func register_saveable(key: String, provider: Object) -> void:
+	assert(provider.has_method("save_state") and provider.has_method("load_state"))
+	_saveables[key] = provider
+
+
+## Removes a provider, e.g. when its scene is freed.
+func unregister_saveable(key: String) -> void:
+	_saveables.erase(key)
+
+
+## Collects every provider's state into one Dictionary.
+func collect_state() -> Dictionary:
+	var state := {}
+	for key in _saveables:
+		state[key] = _saveables[key].save_state()
+	return state
+
+
+## Hands each provider its part of `state`. Missing keys are skipped.
+func apply_state(state: Dictionary) -> void:
+	for key in _saveables:
+		if state.has(key):
+			_saveables[key].load_state(state[key])
+
+
+## Saves every registered system to `slot`.
+func save_game(slot: int = DEFAULT_SLOT) -> Error:
+	var err := save_service.save_slot(slot, collect_state())
+	if err == OK:
+		Events.game_saved.emit(slot)
+	return err
+
+
+## Loads `slot` into every registered system. Returns false if the slot is
+## missing or unreadable.
+func load_game(slot: int = DEFAULT_SLOT) -> bool:
+	var state := save_service.load_slot(slot)
+	if state.is_empty():
+		return false
+	apply_state(state)
+	Events.game_loaded.emit(slot)
+	return true

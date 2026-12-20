@@ -59,8 +59,11 @@ func _request_request_completed(result: int, response_code: int, headers: Packed
 	var current_version: String = editor_plugin.get_version()
 
 	# Work out the next version from the releases information on GitHub
-	var response: Array = JSON.parse_string(body.get_string_from_utf8())
-	if typeof(response) != TYPE_ARRAY: return
+	# GameStudio patch: GitHub answers a Dictionary when rate-limited; typing it as
+	# Array raised a SCRIPT ERROR on import and failed CI. See docs/third-party/dev-tools.md.
+	var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
+	if typeof(parsed) != TYPE_ARRAY: return
+	var response: Array = parsed
 
 	# GitHub releases are in order of creation, not order of version
 	var versions: Array = response.filter(func(release):

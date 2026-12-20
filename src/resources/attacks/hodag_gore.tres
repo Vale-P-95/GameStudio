@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_6dk1q"]
+
+[resource]
+script = ExtResource("1_6dk1q")
+id = &"hodag_gore"
+display_name = "Horn gore"
+damage = 18.0
+poise_damage = 25.0
+knockback = 6.0
+windup = 0.7
+active = 0.2
+recovery = 0.8
+hitstop = 0.07
+shake = 0.35
+stamina_cost = 0.0
+reach = 2.6

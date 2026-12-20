@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_f6tno"]
+
+[resource]
+script = ExtResource("1_f6tno")
+id = &"hodag_spine_sweep"
+display_name = "Spine sweep"
+damage = 12.0
+poise_damage = 15.0
+knockback = 4.0
+windup = 0.5
+active = 0.25
+recovery = 0.6
+shake = 0.25
+stamina_cost = 0.0
+reach = 3.0
