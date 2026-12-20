@@ -4,7 +4,7 @@
 
 ## Obiettivo e principi
 
-Il bestiario è il catalogo di tutte le creature del gioco: ogni creatura ha una scheda unica che serve a design, narrativa, concept art e dati di gioco. Si parte con **8 creature per la regione iniziale del vertical slice**, poi si cresce a regioni culturali successive fino a circa 100 creature.
+Il bestiario è il catalogo di tutte le creature del gioco: ogni creatura ha una scheda unica che serve a design, narrativa, concept art e dati di gioco. Si parte con **le creature del vertical slice a Stillmere** (vedi la sezione sulle fasi), poi si cresce a regioni culturali successive fino a circa 100 creature.
 
 Principi che valgono per ogni scheda:
 
@@ -89,25 +89,12 @@ L’area Artico e Oceania è volutamente piccola: molte delle sue figure sono sa
 
 ## Fasi di lavoro e regione iniziale
 
-La regione iniziale del vertical slice è **Valli del Gerundo**: un lago paludoso di pianura con boschi, pascoli, colline, una necropoli romana e pietraie alpine sullo sfondo. È ispirata al lago Gerundo, scomparso, tra Lodi, Cremona e Bergamo, dove la leggenda mette il drago Tarantasio. La scelta dà al gioco un’apertura originale e italiana, con fonti abbondanti.
-
-| Creatura | Origine | Ruolo | Perché nella prima regione |
-| --- | --- | --- | --- |
-| Tarantasio | Lombardia, lago Gerundo | Boss | Drago poco conosciuto; il suo fiato porta la febbre, e le sue “ossa” erano esposte nelle chiese |
-| Cinghiale calidonio | Grecia (Omero, Ovidio) | Grande | Primo mostro da caccia: cariche con un segnale chiaro, insegna le regole |
-| Tatzelwurm | Alpi | Medio | Esce dalle fessure delle pietraie, fischia e avvelena; tono quasi comico |
-| Bonnacon | Bestiario medievale | Medio | Le corna sono innocue, il pericolo è alle spalle: rovescia l’abitudine di girare attorno al mostro |
-| Versipellis | Roma (Petronio) | Medio, notturno | Lupo mannaro romano con mini indagine: i vestiti diventati pietra |
-| Basilisco | Plinio | Piccolo | Piccolo serpente letale che teme la donnola: insegna a usare le esche |
-| Ercinia | Plinio | Fauna | Uccelli dalle piume luminose da catturare di notte: illuminano il bosco |
-| Homo salvadego | Valtellina, affresco del 1464 | Spirito non ostile | Mentore della caccia; ostile solo se offeso |
-
-Il Cinghiale calidonio e il Versipellis vengono da fuori Lombardia: nel mondo di gioco si spiegano come creature arrivate lungo le antiche strade romane.
+> **Aggiornamento del 20 dicembre 2026.** La regione iniziale e le creature del vertical slice proposte nella prima versione di questo piano (Valli del Gerundo, con Cinghiale calidonio, Tatzelwurm e altre cinque creature) sono **superate**. Vale la decisione D-016 in [docs/DECISIONS.md](../../docs/DECISIONS.md): il vertical slice si svolge a **Stillmere** con hodag, kappa e Tarantasio, più l'uomo selvatico come creatura benevola. Terra, creature e motivi sono descritti in [vertical-slice.md](../narrative/vertical-slice.md) e [regioni-e-creature.md](../narrative/regioni-e-creature.md), che sono la fonte. Le schede delle creature sono in [bestiario.md](bestiario.md).
 
 Fasi di lavoro:
 
 1. **Fase 0, impianto (1 settimana).** Template della scheda, cartella `design/bestiary/`, risorsa `CreatureData` in Godot, script di conversione, prompt base per Higgsfield.
-2. **Fase 1, vertical slice (3-4 settimane).** Le 8 schede delle Valli del Gerundo complete, concept art approvata, Cinghiale e Tatzelwurm giocabili con IA LimboAI, Tarantasio come boss del vertical slice.
+2. **Fase 1, vertical slice (3-4 settimane).** Le schede delle creature di Stillmere complete (hodag, kappa, Tarantasio, uomo selvatico), concept art approvata, hodag e kappa giocabili con IA LimboAI, Tarantasio come grande scontro del vertical slice.
 3. **Fase 2, prime regioni (circa 3 mesi).** Altre 3 regioni da 8-10 creature, scelte dalle aree con rischio culturale basso: per esempio Mediterraneo e Persia, Asia orientale, Africa occidentale e centrale.
 4. **Fase 3, mondo completo.** Le restanti regioni fino a circa 96 creature, con consulenti culturali per le aree a sensibilità media e alta.
 5. **Fase continua, revisione.** Ogni scheda passa le verifiche delle fonti, del rispetto culturale e dell’originalità prima di entrare nel gioco.
@@ -158,7 +145,7 @@ Per ogni creatura si chiedono quattro immagini: vista intera, foglio di turnarou
 
 ## Schede di esempio
 
-Quattro schede scritte con la struttura proposta: tre della regione iniziale e una di un’altra area, per mostrare come il formato regge culture diverse. Sono bozze: i valori numerici si fissano in fase di bilanciamento.
+Quattro schede scritte con la struttura proposta, per mostrare come il formato regge culture diverse. Sono esempi di formato: i fatti validi sono quelli di [bestiario.md](bestiario.md). I valori numerici si fissano in fase di bilanciamento.
 
 ### Tarantasio, il drago del Gerundo
 
@@ -174,7 +161,7 @@ Quattro schede scritte con la struttura proposta: tre della regione iniziale e u
 
 **Descrizione.** Un drago-serpente che dorme sotto il fango del Gerundo. Quando respira, sul lago sale una nebbia che porta la febbre.
 
-**Storia e origine culturale.** I paesi attorno all’antico lago Gerundo raccontavano di un drago che divorava bambini e appestava l’aria. Si diceva che le sue ossa fossero conservate nelle chiese della zona, e la leggenda si collega al serpente dello stemma dei Visconti. Quando il lago fu bonificato, il drago sarebbe morto. Nel gioco il lago esiste ancora, e il drago si sta svegliando.
+**Storia e origine culturale.** I paesi attorno all’antico lago Gerundo raccontavano di un drago che divorava bambini e appestava l’aria. Si diceva che le sue ossa fossero conservate nelle chiese della zona, e la leggenda si collega al serpente dello stemma dei Visconti. Le versioni attestate non concordano su chi lo fermò: un cavaliere in cerca di gloria oppure un sant’uomo che aiutava i barcaioli; dopo l’impresa il lago si ritirò. Nel gioco le creature non muoiono mai, e il drago dorme ancora.
 
 **Aspetto.** Corpo lungo da serpente con quattro zampe corte e palmate. Testa enorme e piatta, due corna ricurve all’indietro, mascella da luccio. Scaglie verde palude incrostate di alghe e conchiglie d’acqua dolce. Ghiandole gonfie sulla gola che pulsano di luce giallastra prima del fiato.
 
@@ -255,14 +242,14 @@ Quattro schede scritte con la struttura proposta: tre della regione iniziale e u
 
 Scelte prese senza poter chiedere, tutte modificabili:
 
-- Regione iniziale: Valli del Gerundo, con folklore lombardo e alpino al centro.
+- Regione iniziale: superata. Vale D-016, Stillmere con hodag, kappa e Tarantasio (vedi la sezione sulle fasi).
 - Bestiario finale di circa 96 creature su otto aree, con quote che evitano il predominio europeo.
 - Wendigo, skinwalker, figure del Dreaming, taniwha, orisha, jinn, naga, Garuda e Simurgh esclusi come prede.
 - Le schede vivono in `design/bestiary/` come Markdown con dati YAML, e diventano risorse `CreatureData` in Godot.
 
 Domande aperte:
 
-- [ ] Valerio approva le Valli del Gerundo come regione iniziale, o preferisce un’altra area?
+- [x] Regione iniziale decisa da Valerio: Stillmere (D-016).
 - [ ] Verificare la cronaca medievale su Tarantasio citata da Il Giorno prima di metterla nel bestiario.
 - [ ] Trovare fonti primarie di pubblico dominio per Leshy (Afanasyev), Cuélebre (Constantino Cabal), Anguana (Karl Felix Wolff) e per le creature dello Shanhaijing (traduzione di Strassberg).
 - [ ] Decidere se coinvolgere consulenti culturali già dalla Fase 2 o solo per le aree a sensibilità media e alta.
