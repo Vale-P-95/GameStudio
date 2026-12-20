@@ -1,0 +1,555 @@
+{
+ "total_seconds": 59.3,
+ "jobs": 2,
+ "creatures": [
+  {
+   "id": "hodag",
+   "steps": {
+    "1_prep": {
+     "ok": true,
+     "seconds": 8.6,
+     "result": {
+      "step": "prep",
+      "tris_raw": 196756,
+      "welded_verts": 37234,
+      "parts_found": 1,
+      "parts_kept": 1,
+      "holes_filled": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "facing": "-Y",
+      "scale": 4.9015,
+      "height_total_m": 2.261,
+      "tris_high": 196756,
+      "dimensions_m": [
+       0.315,
+       1.174,
+       0.461
+      ],
+      "seconds": 6.3
+     }
+    },
+    "3_decimate": {
+     "ok": true,
+     "seconds": 4.3,
+     "result": {
+      "step": "decimate",
+      "tris_before": 196756,
+      "tris_low": 28000,
+      "opposite_face_edges": 2429,
+      "edges": 42000,
+      "seconds": 2.4
+     }
+    },
+    "4_uv": {
+     "ok": true,
+     "seconds": 2.6,
+     "result": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00391,
+      "objects": {
+       "hodag": {
+        "uv_maps": [
+         "UVMap"
+        ]
+       }
+      },
+      "warnings": [],
+      "saved": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\_work\\hodag_uv.blend"
+     }
+    },
+    "5_bake": {
+     "ok": true,
+     "seconds": 22.2,
+     "result": {
+      "ok": true,
+      "device": "CPU",
+      "extrusion": 0.12742,
+      "res": 2048,
+      "maps": {
+       "normal": "//..\\textures\\T_Hodag_N.png",
+       "basecolor": "//..\\textures\\T_Hodag_BC.png",
+       "roughness": "//..\\textures\\T_Hodag_R.png"
+      },
+      "saved": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\_work\\hodag_baked.blend"
+     }
+    },
+    "6_materiale": {
+     "ok": true,
+     "seconds": 3.0,
+     "result": {
+      "ok": true,
+      "material": "M_Hodag",
+      "maps": {
+       "basecolor": "T_Hodag_BC.png",
+       "roughness": "T_Hodag_R.png",
+       "normal": "T_Hodag_N.png"
+      },
+      "assigned": [
+       "hodag"
+      ],
+      "saved": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\_work\\hodag_mat.blend"
+     }
+    },
+    "7_finalize": {
+     "ok": true,
+     "seconds": 2.1,
+     "result": {
+      "step": "finalize",
+      "materials": [
+       "M_Hodag"
+      ],
+      "images": [
+       "//textures\\T_Hodag_BC.png",
+       "//textures\\T_Hodag_N.png",
+       "//textures\\T_Hodag_R.png"
+      ],
+      "tris": 28000
+     }
+    },
+    "8_qa": {
+     "ok": true,
+     "seconds": 4.4,
+     "result": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "skipped": [],
+      "ground_z": -0.0002,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "hodag": {
+        "verts": 13880,
+        "faces": 28000,
+        "tris": 28000,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.86,
+        "uv_coverage_pct": 20.0
+       }
+      }
+     }
+    },
+    "9_export": {
+     "ok": true,
+     "seconds": 3.1,
+     "result": {
+      "ok": true,
+      "preset": "godot",
+      "format": "gltf",
+      "files": [
+       {
+        "file": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\hodag.glb",
+        "ok": true,
+        "kb": 10462.5,
+        "objects": [
+         "hodag"
+        ],
+        "summary": {
+         "nodes": 1,
+         "meshes": 1,
+         "materials": 1,
+         "images": 3,
+         "animations": 0,
+         "skins": 0,
+         "tris": 28000,
+         "extensions": [],
+         "animation_names": []
+        }
+       }
+      ],
+      "warnings": []
+     }
+    },
+    "9_check_export": {
+     "ok": true,
+     "seconds": 2.7,
+     "result": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "file": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\hodag.glb",
+      "bytes": 10713596,
+      "frame": 1,
+      "source": {
+       "meshes": 1,
+       "tris": 28000,
+       "materials": 1,
+       "skinned": 0,
+       "morphs": 0,
+       "morph_names": [],
+       "dimensions_m": [
+        1.5434,
+        5.7520826,
+        2.2624984
+       ],
+       "center_m": [
+        0.0009258091449737549,
+        0.0001589059829711914,
+        1.1310391356164473
+       ],
+       "uv_issues": null,
+       "empty_meshes": [],
+       "missing_uv": [],
+       "missing_material": []
+      },
+      "imported": {
+       "meshes": 1,
+       "tris": 28000,
+       "materials": 1,
+       "skinned": 0,
+       "morphs": 0,
+       "morph_names": [],
+       "dimensions_m": [
+        1.5434,
+        5.7520826,
+        2.2624984
+       ],
+       "center_m": [
+        0.0009258091449737549,
+        0.0001589059829711914,
+        1.1310391356164473
+       ],
+       "uv_issues": null,
+       "empty_meshes": [],
+       "missing_uv": [],
+       "missing_material": [],
+       "images": 3,
+       "missing_images": [],
+       "armatures": 0,
+       "bones": 0,
+       "actions": 0,
+       "clips": [],
+       "clip_ranges": {},
+       "fps": 24.0
+      },
+      "positions": null
+     }
+    },
+    "10_review": {
+     "ok": true,
+     "seconds": 5.9,
+     "result": {
+      "step": "review",
+      "files": [
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\review\\hodag_clay_34.png",
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\review\\hodag_color_34.png",
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\review\\hodag_clay_laterale.png",
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\hodag\\review\\hodag_color_laterale.png"
+      ]
+     }
+    }
+   },
+   "ok": true,
+   "bake_device": "CPU",
+   "qa_pass": true,
+   "qa_errors": [],
+   "export_pass": true,
+   "tris": 28000,
+   "dimensions_m": [
+    1.5434,
+    5.7520826,
+    2.2624984
+   ],
+   "seconds": 58.9
+  },
+  {
+   "id": "kappa",
+   "steps": {
+    "1_prep": {
+     "ok": true,
+     "seconds": 8.4,
+     "result": {
+      "step": "prep",
+      "tris_raw": 199402,
+      "welded_verts": 28970,
+      "parts_found": 1,
+      "parts_kept": 1,
+      "holes_filled": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "facing": "-Y",
+      "scale": 1.4931,
+      "height_total_m": 1.1,
+      "tris_high": 199402,
+      "dimensions_m": [
+       0.835,
+       0.99,
+       0.737
+      ],
+      "seconds": 6.1
+     }
+    },
+    "3_decimate": {
+     "ok": true,
+     "seconds": 4.5,
+     "result": {
+      "step": "decimate",
+      "tris_before": 199402,
+      "tris_low": 26000,
+      "opposite_face_edges": 815,
+      "edges": 39000,
+      "seconds": 2.4
+     }
+    },
+    "4_uv": {
+     "ok": true,
+     "seconds": 2.6,
+     "result": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00391,
+      "objects": {
+       "kappa": {
+        "uv_maps": [
+         "UVMap"
+        ]
+       }
+      },
+      "warnings": [],
+      "saved": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\_work\\kappa_uv.blend"
+     }
+    },
+    "5_bake": {
+     "ok": true,
+     "seconds": 23.8,
+     "result": {
+      "ok": true,
+      "device": "CPU",
+      "extrusion": 0.04454,
+      "res": 2048,
+      "maps": {
+       "normal": "//..\\textures\\T_Kappa_N.png",
+       "basecolor": "//..\\textures\\T_Kappa_BC.png",
+       "roughness": "//..\\textures\\T_Kappa_R.png"
+      },
+      "saved": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\_work\\kappa_baked.blend"
+     }
+    },
+    "6_materiale": {
+     "ok": true,
+     "seconds": 2.3,
+     "result": {
+      "ok": true,
+      "material": "M_Kappa",
+      "maps": {
+       "basecolor": "T_Kappa_BC.png",
+       "roughness": "T_Kappa_R.png",
+       "normal": "T_Kappa_N.png"
+      },
+      "assigned": [
+       "kappa"
+      ],
+      "saved": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\_work\\kappa_mat.blend"
+     }
+    },
+    "7_finalize": {
+     "ok": true,
+     "seconds": 2.0,
+     "result": {
+      "step": "finalize",
+      "materials": [
+       "M_Kappa"
+      ],
+      "images": [
+       "//textures\\T_Kappa_BC.png",
+       "//textures\\T_Kappa_N.png",
+       "//textures\\T_Kappa_R.png"
+      ],
+      "tris": 26000
+     }
+    },
+    "8_qa": {
+     "ok": true,
+     "seconds": 4.2,
+     "result": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "skipped": [],
+      "ground_z": -0.0002,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "kappa": {
+        "verts": 12936,
+        "faces": 26000,
+        "tris": 26000,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.79,
+        "uv_coverage_pct": 29.5
+       }
+      }
+     }
+    },
+    "9_export": {
+     "ok": true,
+     "seconds": 3.1,
+     "result": {
+      "ok": true,
+      "preset": "godot",
+      "format": "gltf",
+      "files": [
+       {
+        "file": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\kappa.glb",
+        "ok": true,
+        "kb": 9798.9,
+        "objects": [
+         "kappa"
+        ],
+        "summary": {
+         "nodes": 1,
+         "meshes": 1,
+         "materials": 1,
+         "images": 3,
+         "animations": 0,
+         "skins": 0,
+         "tris": 26000,
+         "extensions": [],
+         "animation_names": []
+        }
+       }
+      ],
+      "warnings": []
+     }
+    },
+    "9_check_export": {
+     "ok": true,
+     "seconds": 2.6,
+     "result": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "file": "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\kappa.glb",
+      "bytes": 10034056,
+      "frame": 1,
+      "source": {
+       "meshes": 1,
+       "tris": 26000,
+       "materials": 1,
+       "skinned": 0,
+       "morphs": 0,
+       "morph_names": [],
+       "dimensions_m": [
+        1.2454954,
+        1.4827519,
+        1.1002385
+       ],
+       "center_m": [
+        0.00028318166732788086,
+        -0.003119438886642456,
+        0.5498807937838137
+       ],
+       "uv_issues": null,
+       "empty_meshes": [],
+       "missing_uv": [],
+       "missing_material": []
+      },
+      "imported": {
+       "meshes": 1,
+       "tris": 26000,
+       "materials": 1,
+       "skinned": 0,
+       "morphs": 0,
+       "morph_names": [],
+       "dimensions_m": [
+        1.2454954,
+        1.4827519,
+        1.1002385
+       ],
+       "center_m": [
+        0.00028318166732788086,
+        -0.003119438886642456,
+        0.5498807937838137
+       ],
+       "uv_issues": null,
+       "empty_meshes": [],
+       "missing_uv": [],
+       "missing_material": [],
+       "images": 3,
+       "missing_images": [],
+       "armatures": 0,
+       "bones": 0,
+       "actions": 0,
+       "clips": [],
+       "clip_ranges": {},
+       "fps": 24.0
+      },
+      "positions": null
+     }
+    },
+    "10_review": {
+     "ok": true,
+     "seconds": 5.8,
+     "result": {
+      "step": "review",
+      "files": [
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\review\\kappa_clay_34.png",
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\review\\kappa_color_34.png",
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\review\\kappa_clay_laterale.png",
+       "C:\\Dev\\GameStudio-hk\\assets\\art\\creatures\\kappa\\review\\kappa_color_laterale.png"
+      ]
+     }
+    }
+   },
+   "ok": true,
+   "bake_device": "CPU",
+   "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+   "qa_pass": true,
+   "qa_errors": [],
+   "export_pass": true,
+   "tris": 26000,
+   "dimensions_m": [
+    1.2454954,
+    1.4827519,
+    1.1002385
+   ],
+   "seconds": 59.3
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# Kappa (Stillmere, guado): spirito d'acqua ambiguo e piccolo, bipede con guscio, becco e il "piatto" d'acqua sulla testa.
+# Misure: alto circa 1,1 m (grande come un bambino, bestiario). Il piatto e' il punto di lettura: la fascia piu' alta
+# della mesh e' protetta nella riduzione (protect_top_frac).
+# Il GLB grezzo (Hunyuan 3D v3, 41 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "kappa"
+name = "Kappa"
+glb = "kappa.glb"
+height_m = 1.1
+height_mode = "total"             # bipede: altezza totale, piatto compreso
+facing = "-Y"                     # nel GLB guarda gia' verso -Y (guscio e coda verso +Y)
+target_tris = 26000
+protect_top_frac = 0.14           # piatto d'acqua e bordo: decimati il meno possibile
+bake_res = 2048
+bake_samples = 8
+touchups = []

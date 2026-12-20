@@ -1,0 +1,22 @@
+# Configurazione di esempio della pipeline creature (tools/creature_pipeline/creature_pipeline.py).
+# Il GLB grezzo non e' nel repo (47 MB): scaricalo dall'URL in assets/ai-generated/AI_ASSET_LOG.md
+# e mettilo accanto a questo file come bonnacon.glb.
+
+id = "bonnacon"            # nome dei file e della mesh
+name = "Bonnacon"          # nome delle texture (T_Bonnacon_N.png...) e del materiale (M_Bonnacon)
+glb = "bonnacon.glb"       # GLB grezzo, relativo a questo file
+
+height_m = 1.8             # altezza in metri (dalla scheda del bestiario)
+height_mode = "withers"    # withers = al garrese (quadrupedi) | total = altezza totale (bipedi, volanti)
+withers_exclude_bright_pct = 85   # esclude dal dorso i vertici piu' chiari (la criniera bionda) nel misurare il garrese
+facing = "auto"            # dove guarda la testa nel GLB: auto | -Y | +Y | -X | +X (auto sceglie l'estremita' piu' voluminosa)
+
+target_tris = 26000        # budget della low poly (15-30 mila per le creature medie)
+bake_res = 2048            # lato delle texture cotte
+bake_samples = 8
+
+# Ritocchi facoltativi, nell'ordine: ogni script riceve "-- <out.blend> [args]" e trova la mesh high
+# con il nome indicato in "object". Per il Bonnacon: anelli delle corna, narici, solchi della criniera, zoccoli.
+touchups = [
+  { script = "../../../../assets/art/creatures/bonnacon/scripts/11_B_sculpt_fix.py", object = "B_high" },
+]
