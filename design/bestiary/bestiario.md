@@ -240,11 +240,11 @@ Ogni scheda indica ambiente, indole (benevola, ambigua od ostile) e taglia, poi 
 
 **Aspetto.** È un grande drago o serpente d’acqua. Il suo alito è pestilenziale. Porta febbre e malattia. Intorno a lui l’aria è greve e malsana.
 
-**Comportamento.** Divora i bambini dei villaggi vicini. Con il fiato ammorba l’aria e rende malati gli abitanti. Si nasconde tra le acque basse e le canne. Teme chi prosciuga le paludi.
+**Comportamento.** Divora i bambini dei villaggi vicini. Con il fiato ammorba l’aria e rende malati gli abitanti. Si nasconde tra le acque basse e le canne. Quando le acque calano si ritira nel fango più profondo.
 
 **Ambientazione.** Vive in un vasto lago paludoso di pianura. Le acque sono basse, fangose e piene di canne.
 
-**Storia.** Per secoli il drago tenne in pugno il lago e le terre intorno. Un giorno un eroe lo affrontò e lo uccise. Alcuni dicono fosse il capostipite di una famiglia di signori. Da allora quella famiglia porta un serpente sul suo stemma. Il lago fu prosciugato, e in alcuni santuari si mostrano ancora grandi ossa del drago.
+**Storia.** Per secoli il drago tenne in pugno il lago e le terre intorno. I racconti non concordano su chi lo affrontò. Per alcuni fu un cavaliere in cerca di gloria, da cui discese una famiglia di signori con un serpente sullo stemma. Per altri fu un sant’uomo che aiutava i barcaioli ad attraversare il lago. Dopo lo scontro il drago sparì nel fango, e solo allora le acque del lago si ritirarono. Come tutte le creature del mondo, però, il Tarantasio non è morto: in alcuni santuari si mostrano grandi ossa, ma lui dorme ancora sotto la pianura.
 
 ## Mari e coste
 
