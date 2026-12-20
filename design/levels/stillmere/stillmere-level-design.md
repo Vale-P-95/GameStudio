@@ -489,6 +489,10 @@ Ancora aperti: velocità e salto veri (da misurare, passo 1 del blockout), quant
 3. **D-031** Trappola per l'hodag nello slice. Sì.
 4. **D-032** Tempo scritto per scena. Sì.
 
+### Idee adottate da `docs/IDEAS.md`
+
+I-10 (il Warden si annuncia: sonoro che cala negli ultimi 80 m verso The Hollow), I-13 (3 props nuovi al villaggio dopo ogni creatura), I-14 (landmark verticale: la costola bianca, senza torri-mappa), I-26 (filo d'inchiostro nell'acqua lungo la pista del cervo), I-28 (lanterna d'inchiostro dorata a ogni sosta, visibile da 80 m). I-03 e I-15 (D-039) valgono già: i luoghi facoltativi si aprono con un appunto, la mappa mostra solo ciò che si è visto. I-20 (notte che aggiunge pagine) non vale nello slice (D-032).
+
 ### Controllo di coerenza con registro e lore (`quest-narrative-coherence`)
 
 - **NPC liberi:** l'uomo selvatico dà M-02 e S-AQ3 in due momenti diversi nello stesso luogo, nessuna sovrapposizione. Pim regge S-AQ1 e M-09. Lady Ilda compare solo come lettera, quindi non occupa la rocca.
