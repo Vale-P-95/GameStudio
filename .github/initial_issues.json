@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Scegliere l'engine (ADR 0001)",
+    "body": "Confrontare Godot, Unity e Unreal (licenze, export Steam/Steam Deck, curva di apprendimento, supporto 2D/3D).\n\n**Fatto quando:**\n- [ ] Tabella di confronto\n- [ ] Mini-test \"hello world\" con export\n- [ ] Decisione scritta in `docs/decisions/0001-engine.md`",
+    "labels": [
+      "tooling",
+      "docs",
+      "p0"
+    ],
+    "milestone": "M0 Setup studio"
+  },
+  {
+    "title": "Configurare Git LFS",
+    "body": "Installare Git LFS e definire `.gitattributes` per immagini, audio, modelli, video e file sorgente (psd, blend, kra...).\n\n**Fatto quando:**\n- [ ] `.gitattributes` committato\n- [ ] Verificata quota LFS su GitHub\n- [ ] Istruzioni in CONTRIBUTING.md",
+    "labels": [
+      "tooling",
+      "p0"
+    ],
+    "milestone": "M0 Setup studio"
+  },
+  {
+    "title": "Definire pipeline asset AI",
+    "body": "Scegliere i tool AI (immagini, audio, testo), verificare termini di licenza per uso commerciale e definire il flusso: prompt -> generazione -> rifinitura -> import.\n\n**Fatto quando:**\n- [ ] Elenco tool con licenze in `docs/`\n- [ ] Template di `assets/ai-generated/AI_ASSET_LOG.md`\n- [ ] Nota sulla disclosure AI richiesta da Steam",
+    "labels": [
+      "asset",
+      "tooling",
+      "docs",
+      "p0"
+    ],
+    "milestone": "M0 Setup studio"
+  },
+  {
+    "title": "Creare etichette, milestone e board del progetto",
+    "body": "Eseguire `tools/scripts/setup_github.sh` e creare una GitHub Project board (Backlog / In corso / Fatto).",
+    "labels": [
+      "tooling",
+      "p1"
+    ],
+    "milestone": "M0 Setup studio"
+  },
+  {
+    "title": "Definire convenzioni di naming e struttura cartelle",
+    "body": "Formalizzare naming di file, scene, script e asset; verificare coerenza con la struttura della repo.\n\n**Fatto quando:**\n- [ ] Sezione naming in CONTRIBUTING.md approvata",
+    "labels": [
+      "docs",
+      "p2"
+    ],
+    "milestone": "M0 Setup studio"
+  },
+  {
+    "title": "Brainstorming 3 pitch",
+    "body": "Scrivere 3 pitch di una pagina ciascuno: hook, genere, riferimenti, core loop, scope stimato, punti di forza sul mercato Steam.\n\n**Fatto quando:**\n- [ ] 3 pitch in `docs/design/pitch/`",
+    "labels": [
+      "design",
+      "p0"
+    ],
+    "milestone": "M1 Concept scelto"
+  },
+  {
+    "title": "Analisi di mercato dei generi candidati",
+    "body": "Per ogni pitch: 5-10 giochi comparabili su Steam con prezzo, numero recensioni, stima vendite, tag principali.\n\n**Fatto quando:**\n- [ ] Tabella comparativa in `docs/`",
+    "labels": [
+      "marketing",
+      "steam",
+      "p1"
+    ],
+    "milestone": "M1 Concept scelto"
+  },
+  {
+    "title": "Paper prototype / test rapido dei pitch",
+    "body": "Testare il core loop di ogni pitch con un paper prototype o un mockup di 1-2 giorni e raccogliere feedback.",
+    "labels": [
+      "design",
+      "p1"
+    ],
+    "milestone": "M1 Concept scelto"
+  },
+  {
+    "title": "Scegliere il concept e scrivere i pilastri di design",
+    "body": "Scegliere un pitch e definire 3-4 pilastri di design.\n\n**Fatto quando:**\n- [ ] Decisione motivata documentata\n- [ ] Pilastri e one-page GDD in `docs/design/`",
+    "labels": [
+      "design",
+      "docs",
+      "p0"
+    ],
+    "milestone": "M1 Concept scelto"
+  },
+  {
+    "title": "Moodboard e direzione artistica iniziale",
+    "body": "Raccogliere riferimenti visivi e sonori per il concept scelto e fare 2-3 test di stile (anche con AI, registrandoli nel log).",
+    "labels": [
+      "asset",
+      "design",
+      "p2"
+    ],
+    "milestone": "M1 Concept scelto"
+  }
+]

@@ -1,0 +1,54 @@
+name: "Feature / meccanica"
+description: "Proponi una meccanica o funzionalità di gioco."
+title: "[Feature] "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: obiettivo
+    attributes:
+      label: Obiettivo per il giocatore
+      description: Quale esperienza o problema risolve? Come si lega ai pilastri di design?
+    validations:
+      required: true
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Descrizione della meccanica
+      description: Regole, input, feedback, interazioni con altri sistemi.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Gameplay core
+        - Progressione / economia
+        - UI / UX
+        - Level design
+        - Narrativa
+        - Audio
+        - Sistema tecnico
+        - Altro
+  - type: textarea
+    id: accettazione
+    attributes:
+      label: Criteri di accettazione
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: dimensione
+    attributes:
+      label: Stima
+      options:
+        - "S (< 1 giorno)"
+        - "M (1-3 giorni)"
+        - "L (> 3 giorni, da spezzare)"
+  - type: textarea
+    id: riferimenti
+    attributes:
+      label: Riferimenti
+      description: Giochi, video, sketch, link al GDD.

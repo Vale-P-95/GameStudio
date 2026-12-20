@@ -1,0 +1,58 @@
+name: "Bug"
+description: "Segnala un comportamento errato del gioco o degli strumenti."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Descrizione
+      description: Cosa succede?
+    validations:
+      required: true
+  - type: textarea
+    id: passi
+    attributes:
+      label: Passi per riprodurre
+      placeholder: |
+        1. Avvia la scena ...
+        2. Premi ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: atteso
+    attributes:
+      label: Comportamento atteso
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Build / commit
+      placeholder: "es. v0.2.1 o abc1234"
+  - type: dropdown
+    id: piattaforma
+    attributes:
+      label: Piattaforma
+      multiple: true
+      options:
+        - Windows
+        - Linux / Steam Deck
+        - macOS
+        - Editor
+  - type: dropdown
+    id: gravita
+    attributes:
+      label: Gravità
+      options:
+        - "p0 - bloccante (crash, perdita salvataggi)"
+        - "p1 - importante"
+        - "p2 - minore / estetico"
+    validations:
+      required: true
+  - type: textarea
+    id: allegati
+    attributes:
+      label: Log, screenshot, video
+      description: Trascina qui i file.

@@ -1,0 +1,81 @@
+name: "Richiesta asset"
+description: "Richiedi un asset grafico, audio o di altro tipo."
+title: "[Asset] "
+labels: ["asset"]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo di asset
+      options:
+        - Sprite / 2D
+        - Modello 3D
+        - Texture / materiale
+        - UI / icone
+        - Animazione
+        - VFX
+        - Musica
+        - SFX
+        - Voce
+        - Marketing (capsule, trailer, screenshot)
+        - Altro
+    validations:
+      required: true
+  - type: textarea
+    id: specifiche
+    attributes:
+      label: Specifiche
+      description: Dimensioni/risoluzione, formato, durata, palette, poligoni, stile, varianti.
+      placeholder: |
+        - Formato: PNG 512x512, sfondo trasparente
+        - Stile: vedi docs/art-bible
+        - Varianti: 3
+    validations:
+      required: true
+  - type: input
+    id: destinazione
+    attributes:
+      label: Percorso di destinazione
+      placeholder: "es. assets/sprites/chr_hero_idle_01.png"
+  - type: dropdown
+    id: origine
+    attributes:
+      label: Origine
+      options:
+        - Generato con AI
+        - Fatto a mano
+        - AI + rifinitura manuale
+        - Asset store / libreria esterna
+    validations:
+      required: true
+  - type: input
+    id: tool_ai
+    attributes:
+      label: Tool AI previsto
+      description: Nome e versione/modello (se applicabile).
+      placeholder: "es. Stable Diffusion XL, Suno v4, ..."
+  - type: dropdown
+    id: licenza
+    attributes:
+      label: Licenza
+      options:
+        - "Proprietaria (creata dallo studio)"
+        - "Output AI con diritti d'uso commerciale"
+        - CC0
+        - CC-BY (attribuzione richiesta)
+        - Licenza asset store
+        - Da verificare
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Se generato con AI, lo registrerò in assets/ai-generated/AI_ASSET_LOG.md (tool, prompt, data, licenza).
+        - label: Ho verificato che la licenza consente l'uso commerciale su Steam.
+        - label: I file sorgente pesanti andranno su Git LFS.
+  - type: textarea
+    id: riferimenti
+    attributes:
+      label: Riferimenti visivi / sonori
