@@ -18,7 +18,10 @@
    "light_cycle_s": 0.5,
    "light_chain": 3,
    "family_trait": "keep_away: il colpo pesante respinge di 2 m; parata +0.1 di guardia",
-   "special_move": "Vault strike: salto sull'asta e colpo dall'alto"
+   "special_move": "Vault strike: salto sull'asta e colpo dall'alto",
+   "special_unlock": {
+    "from_start": true
+   }
   },
   {
    "id": "blade",
@@ -29,7 +32,11 @@
    "light_cycle_s": 0.4,
    "light_chain": 4,
    "family_trait": "long_combo: il 4o colpo della catena fa +20% danno",
-   "special_move": "Sweep: fendente circolare che colpisce due parti vicine"
+   "special_move": "Sweep: fendente circolare che colpisce due parti vicine",
+   "special_unlock": {
+    "rule": "parts>=2",
+    "text": "prima pagina completa di una creatura con almeno due parti rompibili"
+   }
   },
   {
    "id": "twin",
@@ -40,7 +47,11 @@
    "light_cycle_s": 0.28,
    "light_chain": 5,
    "family_trait": "part_breaker: x1.5 danno alle parti rompibili",
-   "special_move": "Stitch: serie di colpi sulla stessa parte, la postura non si rigenera per 2 s"
+   "special_move": "Stitch: serie di colpi sulla stessa parte, la postura non si rigenera per 2 s",
+   "special_unlock": {
+    "rule": "parts>=1",
+    "text": "prima pagina completa di una creatura con una parte rompibile"
+   }
   },
   {
    "id": "maul",
@@ -51,7 +62,11 @@
    "light_cycle_s": 0.85,
    "light_chain": 2,
    "family_trait": "stagger: x1.5 danno alla postura",
-   "special_move": "Drop: colpo caricato che atterra le creature grandi se la postura e' sotto il 30%"
+   "special_move": "Drop: colpo caricato che atterra le creature grandi se la postura e' sotto il 30%",
+   "special_unlock": {
+    "rule": "skin=tough,size=large",
+    "text": "prima pagina completa di una creatura grande con pelle coriacea"
+   }
   },
   {
    "id": "flail",
@@ -62,7 +77,11 @@
    "light_cycle_s": 0.7,
    "light_chain": 3,
    "family_trait": "arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature",
-   "special_move": "Whirl: rotazione che tiene lontani gli sciami"
+   "special_move": "Whirl: rotazione che tiene lontani gli sciami",
+   "special_unlock": {
+    "rule": "trait=swarm",
+    "text": "prima pagina completa di uno sciame"
+   }
   },
   {
    "id": "hook",
@@ -73,7 +92,11 @@
    "light_cycle_s": 0.5,
    "light_chain": 3,
    "family_trait": "hook: aggancio a 8 m, tira a se' una parte o una creatura piccola",
-   "special_move": "Reel: aggancia e trascina a terra una creatura che fugge o vola"
+   "special_move": "Reel: aggancia e trascina a terra una creatura che fugge o vola",
+   "special_unlock": {
+    "rule": "trait=swims|trait=flies",
+    "text": "prima pagina completa di una creatura che nuota o vola"
+   }
   },
   {
    "id": "sling",
@@ -84,7 +107,10 @@
    "light_cycle_s": 0.6,
    "light_chain": 1,
    "family_trait": "mark: le munizioni da marcatura lasciano una traccia seguibile per 3 minuti",
-   "special_move": "Charged shot: tenuto premuto, interrompe un attacco caricato"
+   "special_move": "Charged shot: tenuto premuto, interrompe un attacco caricato",
+   "special_unlock": {
+    "from_start": true
+   }
   },
   {
    "id": "crossbow",
@@ -95,7 +121,11 @@
    "light_cycle_s": 2.0,
    "light_chain": 1,
    "family_trait": "heavy_bolt: ignora 20 punti di difesa sulle parti",
-   "special_move": "Pin: inchioda una parte al terreno per 3 s"
+   "special_move": "Pin: inchioda una parte al terreno per 3 s",
+   "special_unlock": {
+    "rule": "boss,defense>=20",
+    "text": "prima pagina completa di un Warden con difesa 20 o più"
+   }
   }
  ],
  "parts": [
@@ -667,7 +697,8 @@
    "pct": {
     "damage": 5,
     "posture": 20
-   }
+   },
+   "needs_line": "hodag.tracks"
   },
   {
    "id": "graft_kappa_gift",
@@ -680,7 +711,8 @@
    "pct": {
     "guard": 15,
     "stamina": -10
-   }
+   },
+   "needs_outcome": "kappa.bowed"
   },
   {
    "id": "graft_tarantasio_scale",
@@ -694,7 +726,8 @@
    "pct": {
     "damage": 8,
     "guard": 10
-   }
+   },
+   "needs_line": "tarantasio.seen"
   },
   {
    "id": "graft_lead_weight",
@@ -782,7 +815,8 @@
    "pct": {
     "posture": 15,
     "speed": 5
-   }
+   },
+   "needs_outcome": "humbaba.pact"
   },
   {
    "id": "graft_plains_trace",
@@ -1701,5 +1735,24 @@
   "sell_ratio": 0.25,
   "scale_per_land": 0.25,
   "scale_note": "Entrate e prezzo degli oggetti maggiori crescono del 25% per terra; i materiali comuni no."
+ },
+ "progression": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §12 (proposta di Ispirazioni, design/mechanics/proposte-progressione-wren.md)",
+  "complete_page": "tutte le righe della pagina scritte, viste e udite; una riga solo per scelta conta se scritta",
+  "base_slots": {
+   "technique": 1,
+   "stride": 1,
+   "sense": 1
+  },
+  "margin_slots_at_complete_pages": [
+   4,
+   12,
+   24
+  ],
+  "worn_trait_damage_cap_pct": 12,
+  "encounter_files": [
+   "design/mechanics/data/incontri-slice.json",
+   "design/mechanics/data/incontri-cedar-deep.json"
+  ]
  }
 }
