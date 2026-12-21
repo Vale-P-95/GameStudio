@@ -7,7 +7,7 @@ Material Maker sul PC, e si esporta da riga di comando anche in cloud.
 | File | Cosa fa |
 | --- | --- |
 | `ptex.py` | Costruttore di grafi (nodi della libreria base, porte numerate come nel modello del nodo) |
-| `painted_terrain.py` | **Texture in uso.** I sei terreni dai dipinti di Muse (Higgsfield): `make_tileable`, ripetizione 2×2, altezza dalla luminanza, normali |
+| `painted_terrain.py` | **Texture in uso.** Quindici terreni dai dipinti di Muse (Higgsfield): `make_tileable`, ripetizione 2×2, altezza dalla luminanza, normali. In uso nei livelli: marsh, hill, mud, humus, needles, cedar; pronti per i livelli: gravel, woods, silt (Stillmere), roots, ridge (Cedar Deep), straw, dirt (Hollow Plains), terrace, slate (Eight Vales) |
 | `terrain_materials.py` | Versione procedurale dei sei terreni (`marsh`, `hill`, `mud`, `humus`, `needles`, `cedar`), di riserva |
 | `pack_terrain.py` | Impacchetta l'export per Terrain3D: albedo RGB + altezza in A, normali RGB + rugosità in A; `--flatten` attenua le macchie grandi che si ripetono |
 | `ground_shots.gd/.tscn` | Screenshot dei terreni nei livelli veri, dall'altezza della telecamera, con i preset di luce |
