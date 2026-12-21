@@ -1,91 +1,77 @@
 
 ===== 1_prep =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\prep.py -- C:\Dev\rm_work\out\rusalka\_work\job.json
-17:11:36 | INFO: Data are loaded, start creating Blender stuff
-17:11:36 | INFO: Blender create Mesh node node_0
-17:11:37 | INFO: glTF import finished in 1.13s
+/tmp/bwrap/blender -b --factory-startup --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/prep.py -- <work>/out/rusalka/_work/job.json
+19:44:06 | INFO: Data are loaded, start creating Blender stuff
+19:44:06 | INFO: Blender create Mesh node node_0
+19:44:07 | INFO: glTF import finished in 0.93s
 Info: Saved as "rusalka_high.blend"
-RESULT {"step": "prep", "tris_raw": 499912, "welded_verts": 71578, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 1.3856, "height_total_m": 1.6, "tris_high": 499912, "dimensions_m": [0.618, 0.449, 1.155], "seconds": 9.2}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+RESULT {"step": "prep", "tris_raw": 499912, "welded_verts": 71578, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 1.3856, "height_total_m": 1.6, "tris_high": 499912, "dimensions_m": [0.618, 0.449, 1.155], "seconds": 8.2}
 Blender quit
-C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<repo>/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   if m and m.use_nodes:
 
 ===== 3_decimate =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\rm_work\out\rusalka\_work\rusalka_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\decimate.py -- C:\Dev\rm_work\out\rusalka\_work\job.json
-00:01.593  blend            | Read blend: "C:\Dev\rm_work\out\rusalka\_work\rusalka_high.blend"
+/tmp/bwrap/blender -b <work>/out/rusalka/_work/rusalka_high.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/decimate.py -- <work>/out/rusalka/_work/job.json
+00:00.307  blend            | Read blend: "<work>/out/rusalka/_work/rusalka_high.blend"
 Info: Saved as "rusalka_low.blend"
-RESULT {"step": "decimate", "tris_before": 499912, "tris_low": 88026, "opposite_face_edges": 1847, "protected_faces_before": 105711, "ratio_protected": 0.3241, "ratio_rest": 0.1414, "edges": 132039, "seconds": 6.2}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+RESULT {"step": "decimate", "tris_before": 499912, "tris_low": 88026, "opposite_face_edges": 1847, "protected_faces_before": 105711, "ratio_protected": 0.3241, "ratio_rest": 0.1414, "edges": 132039, "seconds": 5.2}
 Blender quit
 
 ===== 4_uv =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\rm_work\out\rusalka\_work\rusalka_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\face_uv.py -- rusalka --head-frac 0.16 --head-axis z --density 3.5 --res 4096 --save C:\Dev\rm_work\out\rusalka\_work\rusalka_uv.blend
-00:01.500  blend            | Read blend: "C:\Dev\rm_work\out\rusalka\_work\rusalka_low.blend"
+/tmp/bwrap/blender -b <work>/out/rusalka/_work/rusalka_low.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/face_uv.py -- rusalka --head-frac 0.16 --head-axis z --density 3.5 --res 4096 --save <work>/out/rusalka/_work/rusalka_uv.blend
+00:00.272  blend            | Read blend: "<work>/out/rusalka/_work/rusalka_low.blend"
 Info: Saved as "rusalka_uv.blend"
 RESULT {"head_faces": 15550, "scala_testa": 0.513, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
 Blender quit
 
 ===== 5_bake =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\_work\rusalka_uv.blend C:\Dev\GameStudio-rm\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low rusalka --high rusalka_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out C:\Dev\rm_work\out\rusalka\textures --name Rusalka --save C:\Dev\rm_work\out\rusalka\_work\rusalka_baked.blend
-{"ok":true,"device":"CPU","extrusion":0.03837,"res":4096,"maps":{"normal":"//..\\textures\\T_Rusalka_N.png","basecolor":"//..\\textures\\T_Rusalka_BC.png","roughness":"//..\\textures\\T_Rusalka_R.png","ao":"//..\\textures\\T_Rusalka_AO.png"},"saved":"C:\\Dev\\rm_work\\out\\rusalka\\_work\\rusalka_baked.blend"}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/_work/rusalka_uv.blend <repo>/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low rusalka --high rusalka_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out <work>/out/rusalka/textures --name Rusalka --save <work>/out/rusalka/_work/rusalka_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.03837,"res":4096,"maps":{"normal":"//../textures/T_Rusalka_N.png","basecolor":"//../textures/T_Rusalka_BC.png","roughness":"//../textures/T_Rusalka_R.png","ao":"//../textures/T_Rusalka_AO.png"},"saved":"<work>/out/rusalka/_work/rusalka_baked.blend"}
 
 ===== 6_materiale =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\_work\rusalka_baked.blend C:\Dev\GameStudio-rm\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Rusalka --textures C:\Dev\rm_work\out\rusalka\textures --objects rusalka --save C:\Dev\rm_work\out\rusalka\_work\rusalka_mat.blend
-{"ok":true,"material":"M_Rusalka","maps":{"basecolor":"T_Rusalka_BC.png","roughness":"T_Rusalka_R.png","ao":"T_Rusalka_AO.png","normal":"T_Rusalka_N.png"},"assigned":["rusalka"],"saved":"C:\\Dev\\rm_work\\out\\rusalka\\_work\\rusalka_mat.blend"}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/_work/rusalka_baked.blend <repo>/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Rusalka --textures <work>/out/rusalka/textures --objects rusalka --save <work>/out/rusalka/_work/rusalka_mat.blend
+{"ok":true,"material":"M_Rusalka","maps":{"basecolor":"T_Rusalka_BC.png","roughness":"T_Rusalka_R.png","ao":"T_Rusalka_AO.png","normal":"T_Rusalka_N.png"},"assigned":["rusalka"],"saved":"<work>/out/rusalka/_work/rusalka_mat.blend"}
 
 ===== 7_finalize =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\rm_work\out\rusalka\_work\rusalka_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\finalize.py -- C:\Dev\rm_work\out\rusalka\_work\job.json
-00:01.812  blend            | Read blend: "C:\Dev\rm_work\out\rusalka\_work\rusalka_mat.blend"
+/tmp/bwrap/blender -b <work>/out/rusalka/_work/rusalka_mat.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/finalize.py -- <work>/out/rusalka/_work/job.json
+00:00.238  blend            | Read blend: "<work>/out/rusalka/_work/rusalka_mat.blend"
 Info: Deleted 5 data-block(s)
 Info: Saved as "rusalka.blend"
 Info: Total files 4 | Changed 4 | Failed 0
 Info: Saved "rusalka.blend"
-RESULT {"step": "finalize", "materials": ["M_Rusalka"], "images": ["//textures\\T_Rusalka_AO.png", "//textures\\T_Rusalka_BC.png", "//textures\\T_Rusalka_N.png", "//textures\\T_Rusalka_R.png"], "tris": 88026}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+RESULT {"step": "finalize", "materials": ["M_Rusalka"], "images": ["//textures/T_Rusalka_AO.png", "//textures/T_Rusalka_BC.png", "//textures/T_Rusalka_N.png", "//textures/T_Rusalka_R.png"], "tris": 88026}
 Blender quit
 
 ===== 8_qa =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\rusalka.blend C:\Dev\GameStudio-rm\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects rusalka --profile game --max-tris 94500
-{"ok":true,"pass":true,"errors":[],"warnings":["rusalka: ~5.34% UV overlap (ok only if mirrored/stacked on purpose; bakes break)","hidden back-to-back faces: rusalka (5 pairs) - delete to save tris"],"skipped":[],"ground_z":0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"rusalka","tri_pairs":5}],"enclosed":[],"objects":{"rusalka":{"verts":43845,"faces":88026,"tris":88026,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":5.34,"uv_coverage_pct":15.2}}}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/rusalka.blend <repo>/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects rusalka --profile game --max-tris 94500
+{"ok":true,"pass":true,"errors":[],"warnings":["rusalka: ~5.43% UV overlap (ok only if mirrored/stacked on purpose; bakes break)","hidden back-to-back faces: rusalka (5 pairs) - delete to save tris"],"skipped":[],"ground_z":0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"rusalka","tri_pairs":5}],"enclosed":[],"objects":{"rusalka":{"verts":43845,"faces":88026,"tris":88026,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":5.43,"uv_coverage_pct":14.9}}}
 
 ===== 8_lod =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\rusalka.blend C:\Dev\GameStudio-rm\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects rusalka --mode collapse --ratios 0.5 0.2 --save C:\Dev\rm_work\out\rusalka\rusalka.blend
-{"ok":true,"mode":"collapse","lods":{"rusalka":{"LOD0":88026,"LOD1":44012,"LOD2":17604}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\rm_work\\out\\rusalka\\rusalka.blend"}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/rusalka.blend <repo>/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects rusalka --mode collapse --ratios 0.5 0.2 --save <work>/out/rusalka/rusalka.blend
+{"ok":true,"mode":"collapse","lods":{"rusalka":{"LOD0":88026,"LOD1":44012,"LOD2":17604}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"<work>/out/rusalka/rusalka.blend"}
 
 ===== 9_export =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\rusalka.blend C:\Dev\GameStudio-rm\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects rusalka --out C:\Dev\rm_work\out\rusalka\rusalka.glb
-{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\rm_work\\out\\rusalka\\rusalka.glb","ok":true,"kb":34568.9,"objects":["rusalka"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":88026,"extensions":[],"animation_names":[]}}],"warnings":[]}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/rusalka.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects rusalka --out <work>/out/rusalka/rusalka.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/rusalka/rusalka.glb","ok":true,"kb":34418.1,"objects":["rusalka"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":88026,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 9_check_export =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\rusalka.blend C:\Dev\GameStudio-rm\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\rm_work\out\rusalka\rusalka.glb --source-objects rusalka --max-tris 94500 --max-materials 1
-{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\rm_work\\out\\rusalka\\rusalka.glb","bytes":35398532,"frame":1,"source":{"meshes":1,"tris":88026,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.8566476,0.6216842,1.6000643],"center_m":[9.149312973022461e-06,-0.00012221932411193848,0.800034015216454],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":88026,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.8566476,0.6216842,1.6000643],"center_m":[9.149312973022461e-06,-0.00012221932411193848,0.800034015216454],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/rusalka.blend <repo>/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file <work>/out/rusalka/rusalka.glb --source-objects rusalka --max-tris 94500 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"<work>/out/rusalka/rusalka.glb","bytes":35244084,"frame":1,"source":{"meshes":1,"tris":88026,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.8566476,0.6216842,1.6000643],"center_m":[9.149312973022461e-06,-0.00012221932411193848,0.800034015216454],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":88026,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.8566476,0.6216842,1.6000643],"center_m":[9.149312973022461e-06,-0.00012221932411193848,0.800034015216454],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
 
 ===== 9_export_lod1 =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\rusalka.blend C:\Dev\GameStudio-rm\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects rusalka_LOD1 --out C:\Dev\rm_work\out\rusalka\rusalka_LOD1.glb
-{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\rm_work\\out\\rusalka\\rusalka_LOD1.glb","ok":true,"kb":32398.9,"objects":["rusalka_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":44012,"extensions":[],"animation_names":[]}}],"warnings":[]}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/rusalka.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects rusalka_LOD1 --out <work>/out/rusalka/rusalka_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/rusalka/rusalka_LOD1.glb","ok":true,"kb":32248.0,"objects":["rusalka_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":44012,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 9_export_lod2 =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-rm\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\rm_work\out\rusalka\rusalka.blend C:\Dev\GameStudio-rm\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects rusalka_LOD2 --out C:\Dev\rm_work\out\rusalka\rusalka_LOD2.glb
-{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\rm_work\\out\\rusalka\\rusalka_LOD2.glb","ok":true,"kb":31318.4,"objects":["rusalka_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":17604,"extensions":[],"animation_names":[]}}],"warnings":[]}
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/rusalka/rusalka.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects rusalka_LOD2 --out <work>/out/rusalka/rusalka_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/rusalka/rusalka_LOD2.glb","ok":true,"kb":31167.5,"objects":["rusalka_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":17604,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 10_review =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\rm_work\out\rusalka\rusalka.blend --python-exit-code 1 --python C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\review_render.py -- C:\Dev\rm_work\out\rusalka\_work\job.json
-00:01.531  blend            | Read blend: "C:\Dev\rm_work\out\rusalka\rusalka.blend"
-00:02.687  render           | Saved: 'C:\Dev\rm_work\out\rusalka\review\rusalka_clay_34.png'
-00:03.687  render           | Saved: 'C:\Dev\rm_work\out\rusalka\review\rusalka_color_34.png'
-00:04.140  render           | Saved: 'C:\Dev\rm_work\out\rusalka\review\rusalka_clay_laterale.png'
-00:04.609  render           | Saved: 'C:\Dev\rm_work\out\rusalka\review\rusalka_color_laterale.png'
-RESULT {"step": "review", "files": ["C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_clay_34.png", "C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_color_34.png", "C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_clay_laterale.png", "C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_color_laterale.png"]}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
-Blender quit
-C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+/tmp/bwrap/blender -b <work>/out/rusalka/rusalka.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/review_render.py -- <work>/out/rusalka/_work/job.json
+00:00.244  blend            | Read blend: "<work>/out/rusalka/rusalka.blend"
+00:00.282  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+<repo>/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
-C:\Dev\GameStudio-rm\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<repo>/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
