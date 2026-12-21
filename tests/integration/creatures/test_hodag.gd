@@ -61,3 +61,17 @@ func test_hodag_recovers_half_when_player_fades() -> void:
 	await PhysicsTicks.run(self, 2)
 	var expected := _hodag.data.max_resolve - lost * 0.5
 	assert_float(_hodag.resolve.resolve).is_equal_approx(expected, 0.01)
+
+
+func test_hodag_wears_its_3d_model_and_glows_during_the_tell() -> void:
+	var model := _hodag.get_node_or_null("Visual/Model")
+	assert_object(model).is_not_null()
+	assert_bool(model.find_children("*", "MeshInstance3D", true, false).is_empty()).is_false()
+	assert_bool(_hodag.is_telling()).is_false()
+	var attack := AttackData.new()
+	attack.windup = 0.5
+	_hodag.bt_player.active = false
+	_hodag.start_attack(attack)
+	assert_bool(_hodag.is_telling()).is_true()
+	_hodag.cancel_attack()
+	assert_bool(_hodag.is_telling()).is_false()
