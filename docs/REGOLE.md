@@ -1,0 +1,40 @@
+# Regole fissate da Valerio
+
+Elenco unico delle regole che Valerio ha dato alle sessioni. **Ogni sessione lo legge e lo rispetta prima di ogni compito.** Le istruzioni del progetto contengono una sola riga che rimanda qui, così le nuove regole si aggiungono con una pull request senza toccare le istruzioni.
+
+Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova. Il dettaglio sta nei documenti collegati: qui si trova la regola in breve e dove leggerla per intero. In caso di conflitto vale la gerarchia di [COORDINATION.md](COORDINATION.md) §3 e le decisioni di [DECISIONS.md](DECISIONS.md).
+
+## 1. Come lavorano le sessioni
+
+1. **Merge.** Valerio autorizza in modo permanente il merge delle pull request da parte di Claude: non gli si chiede di fare il merge, lo si fa direttamente.
+2. **Skill.** Prima di ogni compito si consulta la mappa [SKILLS.md](SKILLS.md), si caricano ed eseguono davvero le skill pertinenti (procedimenti, modelli, script di verifica), non solo le si legge. Il riepilogo finale elenca le skill usate. Se manca una skill utile, la si segnala.
+3. **Coerenza.** I documenti in `design/` e `docs/` sono la fonte di verità condivisa: si leggono prima di lavorare, si aggiornano con una PR e i conflitti con altre sessioni si segnalano invece di cambiare il lavoro altrui ([COORDINATION.md](COORDINATION.md) §1, §3, §4).
+4. **Lingua.** Si comunica con Valerio in italiano.
+5. **Risposte di Valerio.** Un 👍 (like) di Valerio su una domanda sì/no vale come "sì". Su una domanda con più opzioni non basta: si chiede quale.
+6. **Mandato della notte (D-048).** Quando Valerio è assente e ha dato tutti i permessi, le sessioni non restano senza compiti e riprendono al ripristino dei limiti. La pausa chiesta da Valerio ha la precedenza: si ferma tutto dopo aver salvato il lavoro su GitHub.
+
+## 2. Higgsfield e immagini
+
+1. **Prompt super dettagliati** ([CLAUDE.md](../CLAUDE.md), sezione Higgsfield): ogni prompt per immagini, video, render o modelli 3D descrive soggetto, taglia e proporzioni, anatomia, materiali, colori, ambientazione, luce, inquadratura, stile, scopo e vincoli (niente testo, loghi o design esistenti). Si basa sulle informazioni delle altre sessioni: bestiario (`design/bestiary/`), trama e lore (`design/narrative/`, `docs/world-lore.md`), art direction (`design/art/`), meccaniche (`design/mechanics/`), livelli (`design/levels/`).
+2. **Stima prima di generare** e registro di ogni asset con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md` ([COORDINATION.md](COORDINATION.md) §9).
+3. **Niente immagini superflue.** Più viste e più dettagli in una sola tavola. `muse_image_2_0` (0,25 crediti) per esplorazioni, ambienti e prop; `seedream_5_5` (1,5 crediti) solo per la tavola finale di una creatura. Confronto e verdetto in `assets/ai-generated/prompts/confronto-muse-seedream-2026-12-21.md`.
+4. **Niente doppioni:** prima di generare si controlla in `assets/art/concept/` e nel registro.
+5. **Crediti e token** ([PIANO-CONSUMI.md](PIANO-CONSUMI.md)): ondate di massimo 3 sessioni in ordine di priorità, Sonnet come modello normale e Opus solo dove serve, contesto sotto i 150 mila token, nessun giro a vuoto, avvisi solo alle sessioni interessate, nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender, avviso a Valerio quando i crediti scendono sotto 60 (lui ricarica). Il piano è una proposta finché Valerio non lo approva.
+
+## 3. Creature, 3D e aspetto
+
+1. **Qualità delle creature 3D (D-049).** Dettaglio massimo, chiaro e pulito su tutta la creatura (volto, occhi, capelli o pelo, corpo, mani, vestiti), prompt specifici per ogni creatura dalla scheda del bestiario, contorno seppia sottile come su leshy e curupira. Il volto e gli occhi vanno curati con particolare attenzione. Standard completo: [standard-qualita-creature-3d.md](../design/art/standard-qualita-creature-3d.md).
+2. **Creature a gruppi di 2** (D-048): finito un gruppo si passa al successivo, al ritmo di Blender.
+3. **Bestiario illustrato.** Le creature che non hanno un modello 3D compaiono nel Bestiario come pagine illustrate; il testo di ogni pagina segue la scheda del bestiario, che vince sull'aspetto e sul comportamento ([COORDINATION.md](COORDINATION.md) §3).
+4. **Ambienti fedeli ai concept.** Gli ambienti 3D devono somigliare ai concept approvati in `assets/art/concept/`: il concept è il riferimento visivo, ma non batte il bestiario né le decisioni di Valerio.
+5. **Filtro carta rimosso (D-050).** Valerio ha abbandonato il filtro carta in post-produzione: il look del gioco non passa più da `paper_post`. Non lo si reintroduce senza una sua nuova decisione.
+6. **Wren.** Aspetto di default come D-047 (variante H); personalizzazione con armi, vestiti e oggetti in stile fantasy medievale con creature mitologiche.
+
+## 4. Sospensioni attuali
+
+- **Trama sospesa** (21/12/2026): il focus è su world building, creature, ambientazioni e meccaniche. Dove un punto dipende dal ruolo della Cancelleria (P-07) si annota e si va avanti.
+- **Steam** rimandato finché Valerio non lo chiede.
+
+## Come si aggiunge una regola
+
+Quando Valerio dà una regola nuova, il coordinatore la scrive qui con una PR, la mette nella sezione giusta con la data e il riferimento (messaggio o decisione), e se è una decisione la registra anche in [DECISIONS.md](DECISIONS.md). Le sessioni non modificano questo file: propongono la modifica al coordinatore.
