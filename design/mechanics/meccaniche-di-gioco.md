@@ -115,16 +115,18 @@ Il combattimento è action in terza persona, deliberato e leggibile: ogni attacc
 | Stick destro / mouse | Camera |
 | R1 / clic sinistro | Attacco leggero |
 | R2 / clic destro | Attacco pesante, si carica tenendo premuto |
-| B / Spazio | Schivata (tocco) e sprint (tenuto) |
+| B / Alt sinistro | Schivata; sul gamepad B tenuto è anche lo sprint |
+| Shift (tenuto) | Sprint |
+| C | Camminata lenta (alterna); sul gamepad basta spingere poco lo stick |
 | L1 / Q | Guardia; premuta al momento giusto diventa parata |
-| L2 / tasto centrale | Fionda: mira e tiro |
-| R3 / Tab | Lock-on e cambio bersaglio (parti del corpo comprese) |
+| L2 / X | Fionda: tenere premuto per mirare, clic sinistro per tirare, tocco per il tiro rapido |
+| R3 / clic centrale | Lock-on e cambio bersaglio (parti del corpo comprese) |
 | Y / E | Interagire, esaminare, pronunciare la formula |
 | X / F | Passage tecnico attivo |
 | Croce direzionale / 1-4 | Strumenti rapidi: esche, fumo, cetrioli, bende |
-| Touchpad o Select / M | Taccuino e Bestiario |
+| Touchpad o Select / Tab (anche M) | Taccuino e Bestiario |
 
-Il salto basso è su A del gamepad e Ctrl sulla tastiera; lo scavalco degli ostacoli bassi è automatico.
+Il salto basso è su A del gamepad e Spazio sulla tastiera (mappa aggiornata dopo il playtest del 21/12/2026); lo scavalco degli ostacoli bassi è automatico.
 
 ### Armi
 

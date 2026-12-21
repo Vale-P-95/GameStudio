@@ -168,7 +168,7 @@ Quando una creatura è unita su main, chi l'ha prodotta avvisa la sessione del b
 
 Per le creature grandi (boss) la base Higgsfield si genera da un riferimento senza effetti sospesi (fiato, anelli di luce, fumo): l'image-to-3D li trasformerebbe in geometria. Gli effetti si aggiungono in Blender come oggetti separati, che nel gioco possono diventare parti rompibili.
 
-## Metodo fedele: proiezione delle viste (D-051, collaudo sul basajaun 21/12)
+## Metodo fedele: proiezione delle viste (D-051, collaudo sul basajaun, poi kelpie e anguana, 21/12)
 
 Procedura ripetibile dopo la pipeline, con gli script di `.claude/skills/fedelta-riferimento/scripts/`
 (dettagli nello SKILL.md della skill; esempio completo in `assets/art/creatures/basajaun/README.md`):
@@ -183,6 +183,8 @@ Procedura ripetibile dopo la pipeline, con gli script di `.claude/skills/fedelta
    `_coverage.png`.
 4. **Confronto.** `render_views.py --res 2048` (Khronos PBR Neutral, look None), foglio affiancato con le viste,
    primi piani (volto, barba, mani, piedi), `color_check.py` per zona: ΔE00 ≤ 5.
+   Poi `guard_projection.py --schiarite 10 --blur 1.5` (kelpie e anguana, 21/12) e controllo della roughness di
+   Hunyuan (quasi a 0 su entrambe: rimappata con un pavimento 0,5-0,62).
 5. **Riesporta i LOD** (`export_asset`, `check_export`, `qa_check` su ognuno): i GLB della pipeline hanno ancora la
    base color di Hunyuan.
 6. **Hair card:** non automatiche. La prova con `groom.py` (guide su gruppi di vertici, card colorate dalla texture

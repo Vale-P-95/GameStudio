@@ -37,3 +37,12 @@ func test_lock_on_picks_dummy_in_front() -> void:
 	await PhysicsTicks.run(self, 2)
 	assert_object(_player.lock_on.target).is_not_null()
 	assert_str(_player.lock_on.target.name).is_equal("DummyA")
+
+
+func test_walk_toggle_slows_to_stroll_speed() -> void:
+	_player.camera_rig.yaw = 0.0
+	_player.input.walking = true
+	_player.input.move = Vector2(0, -1)
+	await PhysicsTicks.run(self, 40)
+	var flat := Vector2(_player.velocity.x, _player.velocity.z).length()
+	assert_float(flat).is_equal_approx(_player.stats.stroll_speed, 0.2)

@@ -1,0 +1,19 @@
+# Kelpie (Stillmere): cavallo da tiro di circa 1,6 m al garrese, criniera e coda di alghe (bestiario-note-interne.md).
+# Base fedele (D-051): Hunyuan 3.1 Pro da 4 viste, 500k, PBR; GLB grezzo fuori dal repo (URL nel registro).
+id = "kelpie"
+name = "Kelpie"
+glb = "kelpie.glb"
+height_m = 1.6
+height_mode = "withers"
+facing = "-Y"                      # base 3.1 da 4 viste: testa gia' verso -Y, asse lungo dritto (89,6 gradi)
+min_part_ratio = 0.002
+target_tris = 90000                # standard 21/12 (LOD0 80-100k)
+protect_boxes = [ [0.0, 0.0, 0.45, 1.0, 0.4, 1.0], [0.0, 0.0, 0.0, 1.0, 1.0, 0.08] ]   # testa e collo con la criniera, zoccoli
+protect_density = 1.8
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.3
+head_axis = "y"
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []
