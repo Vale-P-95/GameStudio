@@ -10,6 +10,8 @@ const HUSH_GROUP := &"land_audio"
 
 @export var breath: AudioStream
 @export var warning: AudioStream
+## Attacks with a warning of their own, by attack id. The others use `warning`.
+@export var attack_warnings: Dictionary[StringName, AudioStream] = {}
 @export var bellow: AudioStream
 
 @export_group("Breath")
@@ -32,6 +34,7 @@ const HUSH_GROUP := &"land_audio"
 var _breath_wait := 0.0
 var _call_volume := 0.0
 var _fade: Tween
+var _warning_playing := false
 
 @onready var _creature := get_parent() as Creature
 
@@ -53,7 +56,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if playing:
 		# A parry or a sling stone can end the attack before it lands.
-		if stream == warning and _fade == null and not _creature.is_attacking():
+		if _warning_playing and _fade == null and not _creature.is_attacking():
 			_fade_out()
 		return
 	if _creature.is_attacking():
@@ -69,10 +72,14 @@ func _on_attack_started(attack: AttackData) -> void:
 	# The bellow is the bigger warning: let it finish.
 	if playing and stream == bellow:
 		return
+	var call: AudioStream = attack_warnings.get(attack.id, warning)
+	if call == null:
+		return
 	if attack.parryable:
-		_say(warning, parryable_pitch, parryable_volume_db)
+		_say(call, parryable_pitch, parryable_volume_db)
 	else:
-		_say(warning, 1.0, 0.0)
+		_say(call, 1.0, 0.0)
+	_warning_playing = true
 
 
 func _on_roared() -> void:
@@ -86,7 +93,7 @@ func _on_catalogued() -> void:
 
 
 func _on_creature_stopped(creature_id: StringName) -> void:
-	if playing and stream == warning and creature_id == _creature.data.id:
+	if playing and _warning_playing and creature_id == _creature.data.id:
 		_fade_out()
 
 
@@ -96,6 +103,7 @@ func _say(what: AudioStream, pitch: float, offset_db: float) -> void:
 	if _fade != null:
 		_fade.kill()
 		_fade = null
+	_warning_playing = false
 	stream = what
 	pitch_scale = pitch
 	volume_db = _call_volume + offset_db
