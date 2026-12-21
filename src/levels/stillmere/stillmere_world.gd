@@ -122,6 +122,7 @@ func _ready() -> void:
 	lighting = StillmereLighting.load_file(lighting_path)
 	if lighting != null:
 		apply_preset(start_preset)
+	_build_atmosphere()
 	if with_player:
 		_spawn_player()
 
@@ -183,6 +184,7 @@ func apply_quality(high: bool) -> void:
 func apply_preset(preset_name: String) -> bool:
 	if lighting == null or not lighting.apply(preset_name, sun, environment):
 		return false
+	StorybookAtmosphere.apply_sky(environment.sky, lighting.presets[preset_name])
 	current_preset = preset_name
 	return true
 
@@ -215,12 +217,7 @@ func height_at(x: float, z: float) -> float:
 
 
 func _build_environment() -> void:
-	var sky_material := ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color(0.5, 0.56, 0.6)
-	sky_material.sky_horizon_color = Color(0.72, 0.72, 0.66)
-	sky_material.ground_horizon_color = Color(0.72, 0.72, 0.66)
-	var sky := Sky.new()
-	sky.sky_material = sky_material
+	var sky := StorybookAtmosphere.make_sky()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
@@ -229,6 +226,8 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.72, 0.74, 0.7)
 	env.fog_density = 0.0016
+	# The fog veils the painted sky only in part, so the clouds still read through the haze.
+	env.fog_sky_affect = 0.3
 	environment = env
 	var world_env := WorldEnvironment.new()
 	world_env.name = "WorldEnvironment"
@@ -241,6 +240,23 @@ func _build_environment() -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 150.0
 	add_child(sun)
+
+
+## Reflection probes and low mist from the `atmosphere` block of the preset file. The mist
+## lies on the lake: cards scattered over the lake ellipse of the layout (bible section 7,
+## "always keep a low band of mist on the lake").
+func _build_atmosphere() -> void:
+	if lighting == null or lighting.atmosphere.is_empty():
+		return
+	StorybookAtmosphere.build_probes(self, lighting.atmosphere.get("reflection_probes", []))
+	var mist: Dictionary = lighting.atmosphere.get("mist", {})
+	if not mist.is_empty() and layout.data.has("lake"):
+		var surface := func(x: float, z: float) -> float:
+			return maxf(height_at(x, z), layout.water_level()) - 0.5
+		var points := StorybookAtmosphere.ellipse_points(
+			layout.data["lake"], int(mist.get("count", 40)), int(mist.get("seed", 7)), surface
+		)
+		StorybookAtmosphere.build_mist_spec(self, points, mist)
 
 
 func _build_terrain() -> void:
@@ -312,10 +328,7 @@ func _build_water() -> void:
 	var size := layout.terrain_size()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size, size)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.16, 0.3, 0.38, 0.62)
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.roughness = 0.15
+	var material := StorybookAtmosphere.make_water_material("lake")
 	var water := MeshInstance3D.new()
 	water.name = "Water"
 	water.mesh = plane
@@ -366,7 +379,11 @@ func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color
 			(points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]).normalized()
 		)
 		var side := tangent.cross(Vector3.UP).normalized() * width * 0.5
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(0.0, float(i)))
 		surface.add_vertex(points[i] - side)
+		surface.set_normal(Vector3.UP)
+		surface.set_uv(Vector2(1.0, float(i)))
 		surface.add_vertex(points[i] + side)
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color

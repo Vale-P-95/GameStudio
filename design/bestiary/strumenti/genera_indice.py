@@ -51,7 +51,7 @@ def main() -> None:
         s = slug(name)
         scheda = schede.get(name, "")
         concept = (ROOT / "assets/art/concept/creatures" / s).is_dir()
-        model = (ROOT / "assets/art/creatures" / s).is_dir()
+        model = any((ROOT / "assets/art/creatures" / v).is_dir() for v in (s, s.replace("-", "_")))
         prompt = re.search(rf"^## {re.escape(s)}-ref", prompts, re.M | re.I) is not None
         flags = [bool(scheda), concept, model, name in imgs, prompt]
         for k, v in zip(tot, flags):

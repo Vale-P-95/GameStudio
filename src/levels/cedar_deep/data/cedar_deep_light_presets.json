@@ -1,5 +1,10 @@
 {
  "source": "provvisorio: Cedar Deep non ha ancora una bibbia visiva. Luci in ordine di giornata (moment), da rivedere con l'art director",
+ "atmosphere": {
+  "source": "decisione del 21/12/2026 (acqua, cielo e nuvole): quasi niente cielo, raggi di luce dorati e nebbia bassa tra i tronchi",
+  "light_shafts": {"per_poi": 2, "height": 38, "color": "#E8C468", "spread": 14, "seed": 5},
+  "ground_mist": {"per_poi": 2, "size": [26, 5], "color": "#B9C8B4", "opacity": 0.4, "spread": 22, "seed": 9}
+ },
  "presets": {
   "cedar_morning": {"moment": 1, "light_color": "#FFE3B0", "energy": 1.1, "rot_x": -25, "rot_y": 50,  "ambient_color": "#9FB59B", "ambient_energy": 0.8, "fog_color": "#A7B8A4", "fog_density": 0.010},
   "cedar_noon":    {"moment": 2, "light_color": "#FFF2D0", "energy": 1.4, "rot_x": -62, "rot_y": 90,  "ambient_color": "#8FA88F", "ambient_energy": 0.8, "fog_color": "#9DB19D", "fog_density": 0.006},

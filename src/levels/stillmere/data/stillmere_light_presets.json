@@ -1,5 +1,10 @@
 {
  "source": "design/art/stillmere-bibbia-visiva.md, sezione 3 (D-032)",
+ "atmosphere": {
+  "source": "decisione del 21/12/2026 (acqua, cielo e nuvole): shader dipinti, sonda riflessi sul villaggio, nebbia a carte sul lago",
+  "reflection_probes": [{"at": [-190, 6, 70], "extents": [90, 22, 90]}],
+  "mist": {"count": 40, "size": [34, 7], "color": "#C9D4CF", "opacity": 0.45, "seed": 7}
+ },
  "presets": {
   "dawn_fog":      {"moment": 1,  "light_color": "#FFD9A8", "energy": 0.9,  "rot_x": -12, "rot_y": 40,  "ambient_color": "#C9D3CE", "ambient_energy": 0.9,  "fog_color": "#B9C6C2", "fog_density": 0.012},
   "morning_lift":  {"moment": 2,  "light_color": "#FFE9C4", "energy": 1.2,  "rot_x": -28, "rot_y": 55,  "ambient_color": "#BFD0D0", "ambient_energy": 1.0,  "fog_color": "#BFCBC8", "fog_density": 0.008},
