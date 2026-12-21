@@ -31,7 +31,10 @@ Una per capitolo della scaletta. Ognuna richiede di aver chiuso la precedente, s
 | --- | --- | --- | --- | --- | --- | --- |
 | F-01 | L’elenco aggiornato | faction | Calla | Consegnare al Correttore l’elenco delle creature riportate. Elenco completo, oppure con una pagina taciuta | Fiducia di Calla, oppure del Correttore | M-04 |
 | F-02 | Un taglio pulito | faction | Tessel | Liberare una creatura dal libro per conto degli Unbound. Farlo subito, oppure prima completarne la pagina | Fiducia di Tessel, un rifugio in più | Una tra M-05, M-06, M-07 |
-| F-03 | Chi tiene il filo | faction | Tessel | Ai Narrows, decidere se gli Unbound useranno il Bakunawa come arma. Appoggiare Tessel, oppure i suoi rivali | Decide chi legge la pagina nel finale | M-09, F-02 |
+| F-03 | Chi tiene il filo | faction | Tessel | Ai Narrows, decidere se gli Unbound useranno il Bakunawa come arma. Appoggiare Tessel, oppure i suoi rivali | Decide chi legge la pagina nel finale | M-10 iniziata, F-02 |
+| F-04 | Ciò che torna | faction | Tessel | Nella terza terra la creatura liberata in F-02 ricompare: informe e pericolosa se era uscita con poche parole, in pace se era uscita intera. Riscriverla davanti agli Unbound, oppure aiutare il villaggio a starle lontano | Il dubbio di Tessel | F-02, M-09 |
+| F-05 | Pagine nulle | faction | Calla | La Cancelleria dichiara nulle le pagine riscritte e Calla viene a ritirarle a Stillmere. Consegnare una copia in inchiostro comune, oppure niente: il racconto lo sa a memoria la gente | Calla ha sentito un racconto intero | F-01, M-08 |
+| F-07 | Il conto | faction | Lady Ilda | La Cancelleria presenta il conto ai signori: chiudere la strada del sud e consegnare i racconti “non conformi”. Portare le lettere di Lady Ilda agli altri signori, oppure no | Quali signori rifiutano, e chi arriva al campo di M-12 | M-09 |
 
 ## Missioni secondarie
 
@@ -58,7 +61,7 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
 | S-PI1 | Il corno che giudica | side | Due famiglie in lite | Si contendono un campo di gente inghiottita. L’haetae colpisce il colpevole e risparmia l’innocente: il giocatore raccoglie le prove e lo porta alla disputa | Appunti, fiducia dei capifamiglia | M-06 iniziata |
-| S-PI2 | Lo specchio e la donnola | side | Un contadino | Un basilisco brucia l’erba e spacca le pietre. Teme la donnola e il proprio riflesso: il giocatore sceglie quale usare | Passo del basilisco | M-06 iniziata |
+| S-PI2 | Lo specchio e la donnola | side | Un contadino | Un basilisco brucia l’erba e spacca le pietre. Teme la donnola e il proprio riflesso: lo specchio lo ferma dov’è, in mezzo al campo; la donnola lo scaccia nel campo del vicino. Il giocatore sceglie quale campo resta bruciato | Passo del basilisco | M-06 iniziata |
 
 ### Le Eight Vales
 
@@ -73,7 +76,6 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 | --- | --- | --- | --- | --- | --- | --- |
 | S-ST1 | La pelle nascosta | side | Una donna del porto | È una selkie: qualcuno le ha nascosto la pelle e non può tornare in mare. Trovarla e decidere a chi darla | Passo della selkie | M-10 iniziata |
 | S-ST2 | Costruito in una notte | timed | Un vecchio pescatore | I menehune costruiscono una peschiera in una notte in cambio di gamberi. Bisogna portarli prima dell’alba | Aiuto dei menehune per M-10 | M-10 iniziata |
-| S-ST3 | Sei per volta | escort | Un capitano | Passare lo stretto. Vicino a Scilla si perdono sei uomini, vicino al gorgo si rischia la nave: il giocatore sceglie | Appunti su Scilla | M-10 iniziata |
 
 ### Il Floe
 
@@ -81,21 +83,23 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 | --- | --- | --- | --- | --- | --- | --- |
 | S-BA1 | La risata nel vento | escort | Un cacciatore | Accompagnare chi deve viaggiare solo nel gelo. Una risatina annuncia il mahaha | Passo del mahaha | M-11 iniziata |
 | S-BA2 | Più furbo dello stallo | side | Una famiglia assediata | Il gigante è collerico e poco sveglio: si lascia ingannare da chi è più astuto | Appunti, un oggetto del mestiere | M-11 iniziata |
+| S-CA2 | I sogni di un copista | side | Calla | Nel riparo, di notte, Calla chiama il baku per i suoi incubi. Chiamato troppo spesso mangia anche speranze e desideri: convincerla a smettere, oppure lasciarla dormire | Fiducia di Calla: è ciò che le fa aprire l’astuccio | M-11 iniziata, F-01 |
 
 ### Scrivenhold
 
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
 | S-CA1 | Monete nel vicolo | discovery | Nessuno: si trova | Il munaciello lascia monete a chi gli è simpatico e toglie i favori a chi parla di lui. La missione riesce solo se il giocatore non ne parla con nessuno | La via dei cunicoli per M-12 | Arrivo a Scrivenhold |
-| S-CA2 | I sogni di un copista | side | Calla | Chiama il baku ogni notte per i suoi incubi. Chiamato troppo spesso mangia anche speranze e desideri: va convinta a smettere | Fiducia di Calla | Arrivo a Scrivenhold, F-01 |
 
 ## Archi narrativi
 
 | Arco | Tema | Missioni |
 | --- | --- | --- |
 | La storia del Bestiario | Chi è il protagonista e cosa farà del libro | M-00 a M-13 |
-| Gli Unbound | Liberare è abbastanza? | F-02, F-03 |
-| L’ufficio del Correttore | Chi esegue può scegliere | F-01, S-CA2, M-11 |
+| Gli Unbound | Liberare è abbastanza? | F-02, F-04, F-03 |
+| L’ufficio del Correttore | Chi esegue può scegliere | F-01, F-05, S-CA2, M-11 |
+| I signori delle terre | La sicurezza comprata si paga | M-03, M-05, M-06, M-07, F-07, M-12 |
+| Le sorgenti | Il racconto prima che qualcuno lo accorciasse | S-X1 |
 | La famiglia di Pim | Imparare il racconto intero da chi non sa leggere | S-AQ1, M-09 |
 | L’uomo selvatico | Rispetto prima della caccia | M-02, S-AQ3, M-04, M-09 |
 
@@ -165,3 +169,14 @@ Correzioni fatte dopo la verifica:
 - **M-12 richiede M-11 e le tre terre** (M-05, M-06, M-07): la terza terra si gioca nell’atto III, dopo M-09, con riscrivere.
 - **Le due scene nuove del Correttore** nell’atto II (l’ispezione e l’offerta) sono eventi di storia, non missioni.
 - **Bonnacon, qilin, tatzelwurm.** Il bonnacon si cataloga senza inseguirlo (un pascolo aperto e protetto) oppure rincorrendolo sul fianco. Il qilin si mostra nelle Hollow Plains solo se in S-PI1 il campo torna a chi ne ha diritto, e torna nell’epilogo a Scrivenhold. Il tatzelwurm è uno solo: quello corretto degli anziani, una volta sciolto, è la creatura selvatica delle Eight Vales.
+
+## Missioni approvate da Valerio il 21 dicembre 2026
+
+Dettaglio e ragioni in [missioni-come-storie.md](missioni-come-storie.md). Le tabelle qui sopra sono già aggiornate.
+
+- **Nuove missioni di fazione:** F-04 Ciò che torna, F-05 Pagine nulle, F-07 Il conto. Ogni fazione ha ora un arco in tre tempi.
+- **S-X1 Il primo testimone** (discovery, una tappa per terra, nessuna obbligatoria): vicino alla sorgente di ogni Custode c’è la testimonianza più antica del suo racconto. Chi le dà: nessuno, si trova. Ricompensa: una riga che nessun altro ha. Prerequisito: M-01. Si chiude a Scrivenhold, dove il primo testimone era l’Autore.
+- **S-CA2** si gioca sul Floe, non a Scrivenhold.
+- **S-ST3 è tolta**: la scelta tra i sei rematori e il carico è già una scena di M-10.
+- **S-PI2** ha un costo: lo specchio o la donnola lasciano bruciato un campo diverso.
+- **F-03** si apre con M-10 iniziata e F-02.

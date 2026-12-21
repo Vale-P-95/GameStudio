@@ -4,7 +4,7 @@
 
 Fatta con le skill `quest-mission-design` (tipi, due vie per le missioni di fazione, varietà), `narrative-and-quest-design` (ogni missione deve avere almeno una cosa memorabile; ogni scelta scrive un fatto che qualcuno legge più tardi) e `quest-narrative-coherence` (controllo in cinque passi, in fondo).
 
-Le voci segnate **(nuovo)** sono proposte, raccolte in fondo. Il resto è già nella scheda 5.
+Le voci segnate **(nuovo)** erano proposte: Valerio le ha approvate tutte e sette il 21 dicembre 2026 e ora sono canone. Sono raccolte in fondo. Il resto è già nella scheda 5.
 
 ## Come le ho giudicate
 

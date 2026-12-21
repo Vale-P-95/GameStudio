@@ -226,3 +226,12 @@ Fonte: `design/narrative/archi-personaggi.md`.
 - L'Autore, Edmer Reed, era lo scrivano di una città sul mare costruita sopra una sorgente di inchiostro vivo. Il nunda ne uscì piccolo, come un gatto che lui portava in braccio. Edmer fu il primo a raccontarlo, e per paura lo raccontò con una parola sola: la creatura diventò quella parola. Non lo creò: lo raccontò male.
 - Master Bren manda a Wren due biglietti durante l'atto II: nei registri rimessi in ordine il nome di Wren continua a mancare.
 - Pim ha dieci anni. È al campo fuori Scrivenhold nel capitolo 12.
+
+### Fazioni e missioni, approvate da Valerio (21 dicembre 2026)
+
+Fonte: `design/narrative/missioni-come-storie.md`.
+
+- Gli Unbound: una creatura liberata con poche parole torna verso la sua sorgente, informe e pericolosa; liberata intera, vive in pace (F-02, F-04). Ai Narrows gli Unbound si dividono tra Tessel e Corwen (F-03).
+- L'ufficio del Correttore: dopo il ritorno a Stillmere la Cancelleria dichiara nulle le pagine riscritte e manda Calla a ritirarle (F-05). Sul Floe Calla chiama il baku per i suoi incubi (S-CA2).
+- I signori delle terre: la Cancelleria presenta il conto delle guardie prestate, cioè chiudere la strada del sud e consegnare i racconti "non conformi". Lady Ilda scrive agli altri signori (F-07). Chi rifiuta arriva al campo fuori Scrivenhold.
+- Vicino alla sorgente di ogni Custode resta la testimonianza più antica del suo racconto (S-X1). Sotto la Cancelleria, a Scrivenhold, il primo testimone era l'Autore.
