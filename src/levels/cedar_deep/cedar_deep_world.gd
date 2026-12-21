@@ -45,6 +45,49 @@ func _build_level_content() -> void:
 	_build_cedar_placeholders()
 
 
+## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
+## light shafts between the trunks and low mist on the forest floor, both scattered around
+## the points of interest so the player meets them along the paths.
+func _build_atmosphere() -> void:
+	super._build_atmosphere()
+	if lighting == null:
+		return
+	var shafts: Dictionary = lighting.atmosphere.get("light_shafts", {})
+	if not shafts.is_empty():
+		var light_dir := -sun.global_transform.basis.z
+		StorybookAtmosphere.build_light_shafts(
+			self,
+			_points_around_pois(shafts),
+			light_dir,
+			float(shafts.get("height", 38.0)),
+			Color(shafts.get("color", "#E8C468"))
+		)
+	var mist: Dictionary = lighting.atmosphere.get("ground_mist", {})
+	if not mist.is_empty():
+		var size: Array = mist.get("size", [26.0, 5.0])
+		StorybookAtmosphere.build_mist(
+			self,
+			_points_around_pois(mist),
+			Vector2(size[0], size[1]),
+			Color(mist.get("color", "#B9C8B4")),
+			float(mist.get("opacity", 0.4))
+		)
+
+
+## Ground points scattered around every POI: `per_poi` of them within `spread` metres.
+func _points_around_pois(spec: Dictionary) -> PackedVector3Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(spec.get("seed", 1))
+	var spread := float(spec.get("spread", 15.0))
+	var points := PackedVector3Array()
+	for poi: Dictionary in layout.data["pois"]:
+		for i in int(spec.get("per_poi", 1)):
+			var x := float(poi["x"]) + rng.randf_range(-spread, spread)
+			var z := float(poi["z"]) + rng.randf_range(-spread, spread)
+			points.append(_ground(x, z) - Vector3(0.0, 0.3, 0.0))
+	return points
+
+
 func _ground(x: float, z: float) -> Vector3:
 	return Vector3(x, height_at(x, z), z)
 
@@ -59,6 +102,8 @@ func _build_river() -> void:
 	root.name = "River"
 	add_child(root)
 	_add_ribbon(root, points, RIVER_WIDTH, Color(0.16, 0.3, 0.38))
+	var ribbon := root.get_node("Ribbon") as MeshInstance3D
+	ribbon.material_override = StorybookAtmosphere.make_water_material("river")
 
 
 func _build_timber_yard() -> void:
