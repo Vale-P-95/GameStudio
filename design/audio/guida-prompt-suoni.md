@@ -1,6 +1,6 @@
 # Guida ai prompt per i suoni con Higgsfield
 
-Regola di Valerio (21/12/2026): i prompt audio sono molto dettagliati, scritti come farebbe un sound designer di videogiochi. Se il modello lo permette, si allega l'immagine della creatura o dell'ambiente. Prima si leggono la scheda del bestiario e le firme sonore (`sfx-e-firme-sonore.md`).
+**Regola di Valerio (21/12/2026).** Ogni suono si genera con un prompt da sound designer esperto **e** con l'immagine di riferimento della creatura o dell'ambiente allegata. Il ruggito dell'hodag fatto così è risultato nettamente superiore agli altri. Prima si leggono la scheda del bestiario e le firme sonore (`sfx-e-firme-sonore.md`), e si parte dal concept approvato in `assets/art/concept/`.
 
 ## Struttura
 
@@ -20,4 +20,7 @@ Regola di Valerio (21/12/2026): i prompt audio sono molto dettagliati, scritti c
 | `elevenlabs_music_v2`, `v2_5` | Musica | No | 3,84 e 8,72 al minuto |
 | `seed_audio` | Voce; provato anche per un verso | Sì, una | Cresce con la lunghezza del prompt: 2,6 con circa 400 caratteri, 8,1 con circa 1.400 |
 
-Dove l'immagine non si può allegare, i dettagli visivi che contano per il suono (taglia, muso, torace, materiali, terreno) vanno scritti nel campo Sorgente. **Primo confronto (21/12/2026):** per il ruggito dell'hodag Valerio ha scelto la versione `seed_audio` con immagine e prompt breve, su quattro fatte con Mirelo. Per i versi importanti delle creature si prova quindi anche `seed_audio` con il concept e un prompt sotto i 400 caratteri; per il resto Mirelo. È una sola prova, da confermare sulle prossime creature (`assets/ai-generated/prompts/audio-pilota-stillmere-2026-12-21.md`).
+- **Versi di creature e suoni legati a un soggetto o a un luogo:** `seed_audio` con il concept allegato (`image_references`, una sola immagine) e un prompt compatto da circa 400 caratteri che tiene tutti i punti della struttura. Riferimento riuscito: `sfx_hodag_bellow_08` in `assets/ai-generated/prompts/audio-pilota-stillmere-2026-12-21.md`.
+- **Musica:** i modelli non accettano immagini. I dettagli visivi del luogo si scrivono nel prompt.
+- **Mirelo** resta per i suoni senza un'immagine utile (carta, interfaccia, passi).
+- Prima di generare si legge sempre il preventivo: un prompt tre volte più lungo costa circa il triplo.
