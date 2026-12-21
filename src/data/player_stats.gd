@@ -111,6 +111,8 @@ extends Resource
 @export_group("Quick tools")
 ## The four belt slots (piano del moveset, mosse 28-31; I-51).
 @export var quick_tools: Array[QuickToolData] = []
+## Seconds Wren holds the bow gesture.
+@export var bow_time: float = 1.2
 
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0

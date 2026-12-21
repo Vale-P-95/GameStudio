@@ -326,3 +326,7 @@ Skill usate in questo giro: `godot-shaders` (sintassi spaziale e canvas_item, co
 ## Concept degli ambienti delle prossime terre (21/12/2026)
 
 Tre tavole in `assets/art/concept/environments/`: Cedar Deep (`cedar-deep.jpg`), Hollow Plains (`hollow-plains.jpg`), Eight Vales (`eight-vales.jpg`), nello stile c e con le palette della sezione sulle sette terre. Servono a fissare atmosfera e luce prima di una bibbia visiva per terra (come `stillmere-bibbia-visiva.md`). Da ricontrollare: sette raggi di luce (sono 5-6), otto porte e tini (sono dieci). Prompt e job in `assets/ai-generated/prompts/environments-2026-12-21.md`.
+
+### Prop sparsi di Stillmere e Cedar Deep (21 dicembre)
+
+Cedro, canna e roccia low-poly (88, 27 e 20 triangoli) in `assets/art/3d/environments/props/`, modellati con `tools/blender/make_props.py` sul concept `assets/art/concept/environments/props-cedro-canna-roccia.jpg`. Sono forme di blockout rifinito, non gli asset finali (nessuna texture dipinta, nessun contorno). Le regole di spargimento stanno in `src/levels/*/data/*_dressing.json`.

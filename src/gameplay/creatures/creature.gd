@@ -350,3 +350,10 @@ func _make_tell_overlay(model: Node) -> StandardMaterial3D:
 	for node in model.find_children("*", "MeshInstance3D", true, false):
 		(node as MeshInstance3D).material_overlay = overlay
 	return overlay
+
+
+## An offering it accepts lowers its Resolve by the tool's share (a tale
+## action). Subclasses may refuse it (a kappa already fighting).
+func accept_offering(offering: QuickToolData) -> bool:
+	resolve.apply_tale_action(resolve.max_resolve * offering.amount)
+	return true

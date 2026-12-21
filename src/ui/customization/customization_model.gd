@@ -12,6 +12,11 @@ const GRAFTS_DIR := "res://src/resources/weapons/grafts/"
 const FAMILIES_DIR := "res://src/resources/weapons/families/"
 const OUTFITS_DIR := "res://src/resources/equipment/outfits/"
 const NO_GRAFT := -1
+## Bestiary catalogs that name the lines grafts ask for.
+const CATALOGS := [
+	"res://src/resources/bestiary/slice_catalog.tres",
+	"res://src/resources/bestiary/cedar_deep_catalog.tres",
+]
 
 var parts: Array[WeaponPart] = []
 var grafts: Array[Graft] = []
@@ -26,6 +31,10 @@ var binding: WeaponPart
 ## Up to Weapon.MAX_GRAFTS chosen grafts (null for an empty socket).
 var chosen_grafts: Array[Graft] = [null, null, null]
 var outfit: Outfit
+## Lines Wren has written and outcomes reached, as "creature.line" or
+## "creature.outcome". Gated grafts not in here show locked and cannot be chosen.
+var known: Array[StringName] = []
+var catalogs: Array[BestiaryCatalog] = []
 
 
 ## Loads everything from the default folders. Folders can be swapped in tests.
@@ -38,6 +47,10 @@ func load_all(
 	parts.assign(_load_dir(parts_dir))
 	grafts.assign(_load_dir(grafts_dir))
 	outfits.assign(_load_dir(outfits_dir))
+	catalogs.clear()
+	for path: String in CATALOGS:
+		if ResourceLoader.exists(path):
+			catalogs.append(load(path))
 	for family: WeaponFamily in _load_dir(families_dir):
 		families[family.id] = family
 	for part in parts:
@@ -105,10 +118,47 @@ func select_part(part: WeaponPart) -> void:
 			binding = part
 
 
-## Puts `graft` in socket `index` (0-2); null empties it.
+## Puts `graft` in socket `index` (0-2); null empties it. A locked graft is
+## refused and the socket keeps what it had.
 func select_graft(index: int, graft: Graft) -> void:
+	if graft != null and is_locked(graft):
+		return
 	if index >= 0 and index < chosen_grafts.size():
 		chosen_grafts[index] = graft
+
+
+## True when the graft asks for a line or outcome Wren does not have yet.
+func is_locked(graft: Graft) -> bool:
+	if graft.needs_line != &"" and not known.has(graft.needs_line):
+		return true
+	return graft.needs_outcome != &"" and not known.has(graft.needs_outcome)
+
+
+## What a locked graft is waiting for, for its greyed entry: the category of
+## the missing line ("Appearance line on the Hodag page") or the outcome.
+## Empty when the graft is free.
+func lock_reason(graft: Graft) -> String:
+	if not is_locked(graft):
+		return ""
+	if graft.needs_line != &"" and not known.has(graft.needs_line):
+		var parts := String(graft.needs_line).split(".")
+		var creature := StringName(parts[0])
+		var page_name := String(creature).capitalize()
+		var category := "a"
+		for catalog in catalogs:
+			var page := catalog.page(creature)
+			if page == null:
+				continue
+			page_name = page.display_name
+			var line := page.line(StringName(parts[1]) if parts.size() > 1 else &"")
+			if line != null:
+				category = String(PageLineData.Category.keys()[line.category])
+				category = category.replace("_", "/").capitalize()
+			break
+		return "%s line on the %s page" % [category, page_name]
+	var bits := String(graft.needs_outcome).split(".")
+	var outcome := bits[1] if bits.size() > 1 else String(graft.needs_outcome)
+	return "%s: %s" % [bits[0].capitalize(), outcome.replace("_", " ")]
 
 
 ## The weapon as chosen right now.

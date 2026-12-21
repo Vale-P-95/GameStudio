@@ -59,17 +59,9 @@ Cosa impara il giocatore: si nasconde tra canne e acque basse, il suo fiato dà 
 
 Punto debole: l’acqua bassa, dove si incaglia.
 
-### Una cosa da decidere con il bestiario
+### Le prime parole di ogni pagina (chiuso)
 
-Le poche parole iniziali di ogni pagina non coincidono tra i documenti:
-
-| Creatura | Nel copione della versione giocabile | Nella scheda del bestiario |
-| --- | --- | --- |
-| Hodag | “Savage.” | “Horned. Stinks.” |
-| Kappa | “Drowns.” | “Drowns. Bow first.” |
-| Tarantasio | “Devours. Fouls the air. Kill.” | “Devours. Fouls the air.” |
-
-Proposta della trama: quella riga dice solo il pericolo, mai la soluzione. Quindi “Savage.”, “Drowns.” e “Devours. Fouls the air.”. “Bow first.” resta inciso sul palo del guado, dove il giocatore lo trova da sé: se fosse già sulla pagina, non ci sarebbe nulla da scoprire. Non tocco la scheda del bestiario: lo segnalo.
+Deciso con il Bestiario il 21 dicembre 2026 (C-14): la riga iniziale dice solo il pericolo, mai la soluzione. Hodag “Savage.”, kappa “Drowns.”, Tarantasio “Devours. Fouls the air. Kill.”. Copione e schede del bestiario ora coincidono. “Bow first.” resta inciso sul palo del guado, dove il giocatore lo trova da sé.
 
 ## 2. Pim
 

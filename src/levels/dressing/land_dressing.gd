@@ -118,7 +118,9 @@ func _scatter(rule: Dictionary) -> void:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
-	multi.mesh = _mesh_for(String(rule["shape"]))
+	multi.mesh = _mesh_from_scene(String(rule.get("mesh", "")))
+	if multi.mesh == null:
+		multi.mesh = _mesh_for(String(rule["shape"]))
 	multi.instance_count = transforms.size()
 	for i in transforms.size():
 		multi.set_instance_transform(i, transforms[i])
@@ -135,6 +137,24 @@ func _scatter(rule: Dictionary) -> void:
 		else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	)
 	add_child(instance)
+
+
+## First mesh found in a glb/scene (the modelled props of tools/blender/make_props.py), or
+## null when `path` is empty or cannot be loaded. Its vertex colours are kept: the instance
+## colour of the rule multiplies them, so rules with a mesh use near-white tints.
+func _mesh_from_scene(path: String) -> Mesh:
+	if path == "" or not ResourceLoader.exists(path):
+		return null
+	var scene: PackedScene = load(path)
+	if scene == null:
+		return null
+	var root := scene.instantiate()
+	var found: Mesh = null
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		found = (node as MeshInstance3D).mesh
+		break
+	root.free()
+	return found
 
 
 ## Low-poly shapes, all one colour (the instance colour tints them). Unit size.
