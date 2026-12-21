@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_haft_hemp_rope.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"haft_hemp_rope"
+display_name = "Hemp rope"
+description = "A short grip and a coil of hemp rope."
+slot = 1
+families = Array[StringName]([&"flail", &"hook"])
+reach = 1.2
+speed = 1.0
+weight = 0.95
+visual = ExtResource("2_visual")

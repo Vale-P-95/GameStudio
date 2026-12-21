@@ -13,3 +13,6 @@ extends Resource
 @export var speed_pct: float = 0.0
 @export var stamina_pct: float = 0.0
 @export var guard_pct: float = 0.0
+## Model tied onto the weapon at one of the haft's GraftSocket markers.
+## Null shows nothing.
+@export var visual: PackedScene

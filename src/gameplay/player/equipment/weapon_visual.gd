@@ -8,6 +8,8 @@ extends RefCounted
 
 const HEAD_SOCKET := &"HeadSocket"
 const BINDING_SOCKET := &"BindingSocket"
+## Grafts go on GraftSocket1..3, in the order of Weapon.grafts.
+const GRAFT_SOCKET_PREFIX := "GraftSocket"
 ## Group of every node built here, so callers can find and clear them.
 const GROUP := &"weapon_visual"
 
@@ -24,6 +26,16 @@ static func build(weapon: Weapon) -> Node3D:
 	root.add_child(haft)
 	_attach(root, haft, HEAD_SOCKET, weapon.head, "Head")
 	_attach(root, haft, BINDING_SOCKET, weapon.binding, "Binding")
+	for i in mini(weapon.grafts.size(), Weapon.MAX_GRAFTS):
+		var graft := weapon.grafts[i]
+		if graft != null:
+			_place(
+				root,
+				haft,
+				StringName("%s%d" % [GRAFT_SOCKET_PREFIX, i + 1]),
+				graft.visual,
+				"Graft%d" % (i + 1)
+			)
 	return root
 
 
@@ -38,10 +50,17 @@ static func is_complete(weapon: Weapon) -> bool:
 static func _attach(
 	root: Node3D, haft: Node3D, socket_name: StringName, part: WeaponPart, label: String
 ) -> void:
-	if part == null or part.visual == null:
+	if part != null:
+		_place(root, haft, socket_name, part.visual, label)
+
+
+static func _place(
+	root: Node3D, haft: Node3D, socket_name: StringName, scene: PackedScene, label: String
+) -> void:
+	if scene == null:
 		return
 	var socket := haft.find_child(String(socket_name), true, false) as Node3D
-	var node := part.visual.instantiate() as Node3D
+	var node := scene.instantiate() as Node3D
 	node.name = label
 	root.add_child(node)
 	if socket != null:
