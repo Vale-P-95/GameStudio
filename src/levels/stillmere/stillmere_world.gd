@@ -1,0 +1,623 @@
+## Blockout of Stillmere built at runtime from `stillmere_layout.json`
+## (design/levels/stillmere/stillmere-level-design.md, section 6).
+## Everything is untextured primitives at true scale: terrain, water, POI pillars,
+## paths, the village boxes and the three arenas. The geometry numbers come from the
+## JSON, never from this script, so a new run of gen_layout.py changes the level.
+class_name StillmereWorld
+extends Node3D
+
+const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
+const LAYER_WORLD := 1
+## Terrain3D collision mode "Dynamic / Game" (the addon exposes no named constant).
+const COLLISION_DYNAMIC_GAME := 1
+
+const KIND_COLORS := {
+	"entry": Color(0.1, 0.1, 0.1),
+	"quest": Color(0.85, 0.64, 0.1),
+	"lore": Color(0.24, 0.43, 0.69),
+	"rest": Color(0.18, 0.62, 0.37),
+	"creature": Color(0.75, 0.22, 0.17),
+	"vista": Color(0.49, 0.36, 0.65),
+	"item": Color(0.29, 0.64, 0.64),
+	"shortcut": Color(0.76, 0.42, 0.1),
+	"barrier": Color(0.54, 0.54, 0.54),
+	"inkwell": Color(0.08, 0.07, 0.17),
+	"reserved": Color(0.6, 0.6, 0.6),
+}
+const PATH_STYLE := {
+	"road": [Color(0.45, 0.33, 0.2), 4.0],
+	"trail": [Color(0.5, 0.4, 0.25), 1.6],
+	"tracking": [Color(0.8, 0.5, 0.15), 1.0],
+	"shortcut": [Color(0.76, 0.42, 0.1), 1.2],
+	"boardwalk": [Color(0.35, 0.25, 0.15), 1.6],
+	"punt": [Color(0.2, 0.4, 0.6), 1.0],
+}
+## Boardwalk planks float this far above the higher of terrain and water (design 5.2).
+const BOARDWALK_LIFT := 0.35
+
+@export var layout_path: String = StillmereLayout.DEFAULT_PATH
+@export var heightmap_path: String = StillmereLayout.HEIGHTMAP_PATH
+@export var spawn_poi: String = "S01"
+@export var with_player: bool = true
+@export var show_poi_labels: bool = true
+
+var layout: StillmereLayout
+var terrain: Terrain3D
+var player: Node3D
+var arena_state: StillmereArenaState
+
+var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
+
+
+func _ready() -> void:
+	layout = StillmereLayout.load_file(layout_path)
+	if layout == null:
+		push_error("Stillmere: layout not found at %s" % layout_path)
+		return
+	arena_state = StillmereArenaState.new()
+	arena_state.name = "ArenaState"
+	arena_state.inkwell_changed.connect(_on_inkwell_changed)
+	add_child(arena_state)
+	_build_environment()
+	_build_terrain()
+	_build_water()
+	_build_paths()
+	_build_pois()
+	_build_village()
+	_build_hodag_arena()
+	_build_kappa_ford()
+	_build_hollow()
+	if with_player:
+		_spawn_player()
+
+
+## Terrain height at a world position, from Terrain3D.
+func height_at(x: float, z: float) -> float:
+	return terrain.data.get_height(Vector3(x, 0.0, z))
+
+
+func _build_environment() -> void:
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.5, 0.56, 0.6)
+	sky_material.sky_horizon_color = Color(0.72, 0.72, 0.66)
+	sky_material.ground_horizon_color = Color(0.72, 0.72, 0.66)
+	var sky := Sky.new()
+	sky.sky_material = sky_material
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.72, 0.74, 0.7)
+	env.fog_density = 0.0016
+	var world_env := WorldEnvironment.new()
+	world_env.name = "WorldEnvironment"
+	world_env.environment = env
+	add_child(world_env)
+	var sun := DirectionalLight3D.new()
+	sun.name = "Sun"
+	sun.rotation_degrees = Vector3(-50.0, -35.0, 0.0)
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 150.0
+	add_child(sun)
+
+
+func _build_terrain() -> void:
+	terrain = Terrain3D.new()
+	terrain.name = "Terrain"
+	terrain.region_size = Terrain3D.SIZE_256
+	terrain.vertex_spacing = 1.0
+	# Blockout: no texture layers yet, but a real renderer needs an assets list and a material.
+	terrain.assets = Terrain3DAssets.new()
+	terrain.material = Terrain3DMaterial.new()
+	add_child(terrain)
+	var half := layout.terrain_size() / 2.0
+	var size := int(layout.terrain_size())
+	var image: Image = Terrain3DUtil.load_image(
+		heightmap_path,
+		ResourceLoader.CACHE_MODE_IGNORE,
+		layout.height_range(),
+		Vector2i(size, size)
+	)
+	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
+	terrain.collision_mode = COLLISION_DYNAMIC_GAME
+
+
+func _build_water() -> void:
+	var size := layout.terrain_size()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(size, size)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.16, 0.3, 0.38, 0.62)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.roughness = 0.15
+	var water := MeshInstance3D.new()
+	water.name = "Water"
+	water.mesh = plane
+	water.material_override = material
+	water.position.y = layout.water_level()
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(water)
+
+
+func _build_paths() -> void:
+	var root := Node3D.new()
+	root.name = "Paths"
+	add_child(root)
+	var paths := layout.paths()
+	for key: String in paths:
+		var info: Dictionary = paths[key]
+		var style: Array = PATH_STYLE.get(info["kind"], [Color.WHITE, 1.0])
+		var points := PackedVector3Array()
+		for pt: Array in info["pts"]:
+			var x := float(pt[0])
+			var z := float(pt[1])
+			var lift := 0.08
+			var y := height_at(x, z)
+			if info["kind"] == "boardwalk":
+				y = maxf(y, layout.water_level()) + BOARDWALK_LIFT
+				lift = 0.0
+			points.append(Vector3(x, y + lift, z))
+		var curve := Curve3D.new()
+		for p in points:
+			curve.add_point(p)
+		var path := Path3D.new()
+		path.name = key
+		path.curve = curve
+		path.set_meta("kind", info["kind"])
+		path.set_meta("in_slice", info["slice"])
+		root.add_child(path)
+		if info["kind"] == "boardwalk":
+			_add_boardwalk(path, points, float(style[1]), style[0])
+		elif info["kind"] != "punt":
+			_add_ribbon(path, points, float(style[1]), style[0])
+
+
+func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in points.size():
+		var tangent := (
+			(points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]).normalized()
+		)
+		var side := tangent.cross(Vector3.UP).normalized() * width * 0.5
+		surface.add_vertex(points[i] - side)
+		surface.add_vertex(points[i] + side)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var instance := MeshInstance3D.new()
+	instance.name = "Ribbon"
+	instance.mesh = surface.commit()
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(instance)
+
+
+func _add_boardwalk(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
+	for i in points.size() - 1:
+		var a := points[i]
+		var b := points[i + 1]
+		var length := a.distance_to(b)
+		var body := StaticBody3D.new()
+		body.name = "Plank%d" % i
+		body.collision_layer = LAYER_WORLD
+		var mid := (a + b) * 0.5
+		body.position = mid
+		body.look_at_from_position(mid, b, Vector3.UP)
+		var size := Vector3(width, 0.25, length)
+		_add_box_shape(body, size)
+		_add_box_mesh(body, size, color)
+		parent.add_child(body)
+
+
+func _build_pois() -> void:
+	var root := Node3D.new()
+	root.name = "POIs"
+	add_child(root)
+	for entry: Dictionary in layout.pois():
+		var marker := Marker3D.new()
+		marker.name = entry["id"]
+		marker.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
+		marker.add_to_group("poi")
+		for key: String in ["name", "zone", "phase", "kind", "quests", "dialogue", "lore", "note"]:
+			marker.set_meta(key, entry[key])
+		root.add_child(marker)
+		var color: Color = KIND_COLORS.get(entry["kind"], Color.GRAY)
+		if entry["phase"] == "F":
+			color = Color(0.7, 0.7, 0.7, 0.5)
+		_add_pillar(marker, color, entry["phase"] == "F")
+		if show_poi_labels:
+			var label := Label3D.new()
+			label.text = entry["id"]
+			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			label.fixed_size = true
+			label.pixel_size = 0.0007
+			label.no_depth_test = true
+			label.position.y = 7.5
+			marker.add_child(label)
+		if entry["kind"] == "inkwell":
+			_add_inkwell(marker, entry)
+
+
+func _add_pillar(parent: Node3D, color: Color, ghost: bool) -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.25
+	mesh.bottom_radius = 0.25
+	mesh.height = 6.0
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if ghost:
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var instance := MeshInstance3D.new()
+	instance.name = "Pillar"
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position.y = 3.0
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(instance)
+
+
+## Black pool of living ink (D-042): a dark disc whose glow switches off when quiet.
+func _add_inkwell(parent: Node3D, entry: Dictionary) -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = float(entry["r"]) * 0.5
+	mesh.bottom_radius = mesh.top_radius
+	mesh.height = 0.1
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.02, 0.02, 0.06)
+	material.emission_enabled = true
+	material.emission = Color(0.55, 0.45, 0.1)
+	material.emission_energy_multiplier = 0.6
+	var instance := MeshInstance3D.new()
+	instance.name = "InkPool"
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position.y = maxf(0.05, layout.water_level() - float(entry["y"]) + 0.05)
+	parent.add_child(instance)
+	_inkwell_materials[entry["id"]] = material
+
+
+func _on_inkwell_changed(inkwell_id: String, state: StringName) -> void:
+	var material: StandardMaterial3D = _inkwell_materials.get(inkwell_id)
+	if material != null:
+		material.emission_enabled = state == StillmereArenaState.ALIVE
+
+
+## The Landing: houses on stilts and drying racks, sized as in design 5.2 (6 x 8 m, ridge 5.5 m).
+func _build_village() -> void:
+	var root := Node3D.new()
+	root.name = "Village"
+	add_child(root)
+	var houses := {
+		"S04b": Vector3(8.0, 4.5, 6.0),
+		"S04c": Vector3(6.0, 5.5, 8.0),
+		"S04e": Vector3(6.0, 5.5, 8.0)
+	}
+	for id: String in houses:
+		var pos := layout.poi_position(id)
+		var size: Vector3 = houses[id]
+		_add_solid(
+			root,
+			id + "_house",
+			pos + Vector3(0.0, 1.2 + size.y * 0.5, 0.0),
+			size,
+			Color(0.55, 0.45, 0.35)
+		)
+		_add_solid(
+			root,
+			id + "_stilts",
+			pos + Vector3(0.0, 0.6, 0.0),
+			Vector3(size.x - 0.6, 1.2, size.z - 0.6),
+			Color(0.3, 0.22, 0.15)
+		)
+	var racks := layout.poi_position("S04d")
+	_add_solid(
+		root,
+		"DryingRacks",
+		racks + Vector3(0.0, 1.0, 0.0),
+		Vector3(6.0, 2.0, 1.0),
+		Color(0.5, 0.4, 0.3)
+	)
+	var dock := layout.poi_position("S04a")
+	_add_solid(
+		root,
+		"DockStone",
+		dock + Vector3(0.0, 0.7, 0.0),
+		Vector3(1.2, 1.4, 1.2),
+		Color(0.5, 0.5, 0.5)
+	)
+
+
+func _build_hodag_arena() -> void:
+	var data := layout.arena("hodag")
+	var root := Node3D.new()
+	root.name = "HodagArena"
+	add_child(root)
+	var center: Array = data["center"]
+	_add_ring(
+		root,
+		Vector3(float(center[0]), height_at(float(center[0]), float(center[1])), float(center[1])),
+		float(data["rx"]),
+		Color(0.75, 0.22, 0.17)
+	)
+	for i in (data["logs"] as Array).size():
+		var log_data: Dictionary = data["logs"][i]
+		var length := float(log_data["len"])
+		var pos := Vector3(float(log_data["x"]), 0.0, float(log_data["z"]))
+		pos.y = height_at(pos.x, pos.z) + 0.6
+		var body := StaticBody3D.new()
+		body.name = "Log%d" % i
+		body.collision_layer = LAYER_WORLD
+		body.position = pos
+		body.rotation_degrees.y = float(log_data["yaw"])
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = 0.6
+		mesh.bottom_radius = 0.6
+		mesh.height = length
+		var shape := CylinderShape3D.new()
+		shape.radius = 0.6
+		shape.height = length
+		var mesh_instance := MeshInstance3D.new()
+		mesh_instance.mesh = mesh
+		mesh_instance.material_override = _flat(Color(0.4, 0.28, 0.16))
+		var collider := CollisionShape3D.new()
+		collider.shape = shape
+		for node: Node3D in [mesh_instance, collider]:
+			node.rotation_degrees.x = 90.0
+			body.add_child(node)
+		root.add_child(body)
+	var stumps := StaticBody3D.new()
+	stumps.name = "Stumps"
+	stumps.collision_layer = LAYER_WORLD
+	root.add_child(stumps)
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	var stump_mesh := CylinderMesh.new()
+	stump_mesh.top_radius = 0.4
+	stump_mesh.bottom_radius = 0.5
+	stump_mesh.height = 0.8
+	multimesh.mesh = stump_mesh
+	var stump_points: Array = data["stumps"]
+	multimesh.instance_count = stump_points.size()
+	for i in stump_points.size():
+		var pt: Array = stump_points[i]
+		var pos := Vector3(float(pt[0]), height_at(float(pt[0]), float(pt[1])) + 0.4, float(pt[1]))
+		multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, pos))
+		var collider := CollisionShape3D.new()
+		var shape := CylinderShape3D.new()
+		shape.radius = 0.45
+		shape.height = 0.8
+		collider.shape = shape
+		collider.position = pos
+		stumps.add_child(collider)
+	var stump_instance := MultiMeshInstance3D.new()
+	stump_instance.multimesh = multimesh
+	stump_instance.material_override = _flat(Color(0.45, 0.33, 0.2))
+	root.add_child(stump_instance)
+	for pool: Dictionary in data["pools"]:
+		var pos := Vector3(
+			float(pool["x"]), height_at(float(pool["x"]), float(pool["z"])) + 0.05, float(pool["z"])
+		)
+		_add_disc(root, pos, float(pool["r"]), Color(0.2, 0.15, 0.1), "Pool")
+	var lever: Array = data["trap"]["lever"]
+	_add_solid(
+		root,
+		"TrapLever",
+		Vector3(
+			float(lever[0]), height_at(float(lever[0]), float(lever[1])) + 0.5, float(lever[1])
+		),
+		Vector3(0.4, 1.0, 0.4),
+		Color(0.9, 0.7, 0.2)
+	)
+
+
+func _build_kappa_ford() -> void:
+	var data := layout.arena("kappa")
+	var root := Node3D.new()
+	root.name = "KappaFord"
+	add_child(root)
+	var center: Array = data["center"]
+	_add_ring(
+		root,
+		Vector3(float(center[0]), height_at(float(center[0]), float(center[1])), float(center[1])),
+		float(data["r"]),
+		Color(0.75, 0.22, 0.17)
+	)
+	var bar: Dictionary = data["wrestle_bar"]
+	var bar_node := _add_solid(
+		root,
+		"WrestleBar",
+		Vector3(
+			float(bar["x"]), height_at(float(bar["x"]), float(bar["z"])) + 0.2, float(bar["z"])
+		),
+		Vector3(float(bar["wid"]), 0.4, float(bar["len"])),
+		Color(0.55, 0.5, 0.42)
+	)
+	bar_node.rotation_degrees.y = float(bar["yaw"])
+	for key: String in ["bow_spot", "kappa_spot", "offering_ledge", "post"]:
+		var spot: Array = data[key]
+		var marker := Marker3D.new()
+		marker.name = key
+		marker.position = Vector3(
+			float(spot[0]), height_at(float(spot[0]), float(spot[1])), float(spot[1])
+		)
+		root.add_child(marker)
+
+
+func _build_hollow() -> void:
+	var data := layout.arena("tarantasio")
+	var root := Node3D.new()
+	root.name = "Hollow"
+	add_child(root)
+	var center: Array = data["center"]
+	_add_ring(
+		root,
+		Vector3(float(center[0]), 0.1, float(center[1])),
+		float(data["rx"]),
+		Color(0.75, 0.22, 0.17)
+	)
+	for island: Dictionary in data["islands"]:
+		var pos := Vector3(float(island["x"]), 0.4, float(island["z"]))
+		_add_solid_cylinder(
+			root, island["id"], pos, float(island["r"]), 0.8, Color(0.3, 0.42, 0.25)
+		)
+	for wreck: Dictionary in data["wrecks"]:
+		var pos := Vector3(float(wreck["x"]), 0.6, float(wreck["z"]))
+		var node := _add_solid(
+			root,
+			wreck["id"],
+			pos,
+			Vector3(float(wreck["wid"]), 1.2, float(wreck["len"])),
+			Color(0.4, 0.3, 0.2)
+		)
+		node.rotation_degrees.y = float(wreck["yaw"])
+	for post: Dictionary in data["mooring_posts"]:
+		_add_solid_cylinder(
+			root,
+			post["id"],
+			Vector3(float(post["x"]), 1.0, float(post["z"])),
+			0.2,
+			2.0,
+			Color(0.35, 0.25, 0.15)
+		)
+	for reed: Dictionary in data["yellow_reeds"]:
+		_add_fever_zone(root, reed)
+
+
+## Yellow reeds exhale the fever fog: an Area3D in the group `fever_fog` (design 4.3, phase 2).
+func _add_fever_zone(parent: Node3D, reed: Dictionary) -> void:
+	var area := Area3D.new()
+	area.name = reed["id"]
+	area.add_to_group("fever_fog")
+	area.collision_layer = 0
+	area.collision_mask = 2
+	area.position = Vector3(float(reed["x"]), 1.0, float(reed["z"]))
+	var shape := CylinderShape3D.new()
+	shape.radius = float(reed["r"])
+	shape.height = 3.0
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	area.add_child(collider)
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = shape.radius
+	mesh.bottom_radius = shape.radius
+	mesh.height = 2.0
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.9, 0.82, 0.2, 0.35)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	area.add_child(instance)
+	parent.add_child(area)
+
+
+func _spawn_player() -> void:
+	var spawn := layout.poi_position(spawn_poi)
+	# Loaded at run time: the player scripts need the Events autoload, which tools may start late.
+	var player_scene: PackedScene = load(PLAYER_SCENE_PATH)
+	player = player_scene.instantiate()
+	player.name = "Player"
+	player.position = Vector3(spawn.x, spawn.y + 0.5, spawn.z)
+	add_child(player)
+	terrain.collision_target = player
+
+
+func _add_box_shape(body: Node3D, size: Vector3) -> void:
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	body.add_child(collider)
+
+
+func _add_box_mesh(body: Node3D, size: Vector3, color: Color) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = _flat(color)
+	body.add_child(instance)
+
+
+## A static box with collision, centred on `pos`.
+func _add_solid(
+	parent: Node3D, node_name: String, pos: Vector3, size: Vector3, color: Color
+) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = LAYER_WORLD
+	body.position = pos
+	_add_box_shape(body, size)
+	_add_box_mesh(body, size, color)
+	parent.add_child(body)
+	return body
+
+
+func _add_solid_cylinder(
+	parent: Node3D, node_name: String, pos: Vector3, radius: float, height: float, color: Color
+) -> void:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = LAYER_WORLD
+	body.position = pos
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = height
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	body.add_child(collider)
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = _flat(color)
+	body.add_child(instance)
+	parent.add_child(body)
+
+
+func _add_disc(
+	parent: Node3D, pos: Vector3, radius: float, color: Color, node_name: String
+) -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = 0.05
+	var instance := MeshInstance3D.new()
+	instance.name = node_name
+	instance.mesh = mesh
+	instance.material_override = _flat(color)
+	instance.position = pos
+	parent.add_child(instance)
+
+
+## Thin unshaded ring that shows the footprint of an arena; no collision.
+func _add_ring(parent: Node3D, pos: Vector3, radius: float, color: Color) -> void:
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = radius - 0.4
+	mesh.outer_radius = radius
+	mesh.rings = 48
+	mesh.ring_segments = 4
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var instance := MeshInstance3D.new()
+	instance.name = "ArenaRing"
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = pos + Vector3(0.0, 0.3, 0.0)
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(instance)
+
+
+func _flat(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	return material
