@@ -4,7 +4,7 @@
 
 Questo documento trasforma le regole delle armi già approvate da Valerio in dati e classi che il codice può usare subito. I numeri stanno in un solo catalogo, [data/armi-oggetti.json](data/armi-oggetti.json), e lo script [tools/balance/check_weapons.py](../../tools/balance/check_weapons.py) li controlla. Le tabelle qui sotto sono generate da quel catalogo: se cambia un numero, si cambia il catalogo e si rilancia lo script.
 
-Skill usate: `rpg` (pila dei modificatori, formula a rapporto, obiettivi di colpi), `survival-crafting` (crafting atomico, raggiungibilità, ricarica alla sosta), `godot-resources` (dati statici condivisi, stato di gioco separato), `godot-inventory-system` (scorte e limiti del kit).
+Skill usate: `rpg` (pila dei modificatori, formula a rapporto, obiettivi di colpi), `survival-crafting` (crafting atomico, raggiungibilità, ricarica alla sosta), `godot-resources` (dati statici condivisi, stato di gioco separato).
 
 **In sospeso, perché dipende dalla Cancelleria** (Valerio la sta ripensando da zero): il nome della moneta, la paga per pagina catalogata, la "balestra della Cancelleria" tra gli esempi di armi e gli archivi della Cancelleria come luogo dove trovare armi. Tutto il resto funziona anche senza.
 
