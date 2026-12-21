@@ -25,6 +25,8 @@ from mathutils import Matrix, Vector
 ap = argparse.ArgumentParser()
 ap.add_argument("id"); ap.add_argument("out")
 ap.add_argument("--calib"); ap.add_argument("--width", type=int, default=1600)
+ap.add_argument("--fronte", action="store_true", help="aggiunge il render frontale <id>_c_fronte (props, edifici)")
+ap.add_argument("--aspect", type=float, default=0.75, help="altezza/larghezza dei render senza calib (1,5 per torri e oggetti alti)")
 ap.add_argument("--resa", default="viva", choices=["viva", "spenta"],
                 help="viva (default dal 21/12): Standard con look Medium High Contrast, sole piu' caldo e forte, ombre meno grigie; spenta: la resa di prima "
                      "(Standard, ombra moltiplicata 0,58), che Valerio trovava opaca e scura")
@@ -155,7 +157,7 @@ scn.view_settings.view_transform = 'Standard'; scn.view_settings.look = 'None'
 if a.resa == "viva":                                                               # Standard a contrasto medio-alto: colori pieni,
     looks = [i.identifier for i in scn.view_settings.bl_rna.properties['look'].enum_items]   # carta che resta chiara
     scn.view_settings.look = next((l for l in looks if "Medium High Contrast" in l), 'None'); print("LOOK", scn.view_settings.look)
-scn.render.resolution_x, scn.render.resolution_y = a.width, int(a.width * 0.75)
+scn.render.resolution_x, scn.render.resolution_y = a.width, int(a.width * a.aspect)
 bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
 lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
 center = (lo + hi) / 2; size = (hi - lo).length
@@ -169,8 +171,8 @@ def place(view):
         cam.location = tgt + Vector((d * math.sin(az) * math.cos(el), -d * math.cos(az) * math.cos(el), d * math.sin(el)))
         cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.rotation_euler.rotate_axis('Z', math.radians(c["roll"]))
         return
-    cd.lens = 62.5; scn.render.resolution_y = int(a.width * 0.75)
-    az, el = (math.radians(56.7), math.radians(6.25)) if view == "34" else (math.radians(90), math.radians(3))
+    cd.lens = 62.5; scn.render.resolution_y = int(a.width * a.aspect)
+    az, el = {"34": (math.radians(56.7), math.radians(6.25)), "fronte": (0.0, math.radians(4))}.get(view, (math.radians(90), math.radians(3)))
     dist = size * 0.62 / math.tan(math.atan(cd.sensor_width / 2 / cd.lens))
     cam.location = center + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam.rotation_euler = (center - cam.location).to_track_quat('-Z', 'Y').to_euler()
@@ -204,7 +206,7 @@ def compositor(mist_col=None):
 os.makedirs(a.out, exist_ok=True)
 files = []
 world((0.62, 0.61, 0.58), (0.7, 0.69, 0.66), 1.0); compositor()                    # sfondo neutro
-for view in ("34", "laterale"):
+for view in ("34", "laterale") + (("fronte",) if a.fronte else ()):
     place(view); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_{view}.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
 
 def face_shots(prefix, part="volto"):              # primi piani di verifica (volto e occhi, o piedi)
@@ -228,7 +230,7 @@ def face_shots(prefix, part="volto"):              # primi piani di verifica (vo
         cam.location = tgt + d * Vector((math.sin(az_) * math.cos(el_), -math.cos(az_) * math.cos(el_), math.sin(el_)))
         cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
         scn.render.filepath = os.path.join(a.out, f"{a.id}_{prefix}_{part}_{nm}.png"); bpy.ops.render.render(write_still=True); out.append(scn.render.filepath)
-    scn.render.resolution_y = int(a.width * 0.75)
+    scn.render.resolution_y = int(a.width * a.aspect)
     return out
 
 if a.feet:

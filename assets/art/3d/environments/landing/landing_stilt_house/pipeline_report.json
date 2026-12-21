@@ -1,0 +1,374 @@
+{
+ "id": "landing_stilt_house",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 10.4,
+   "result": {
+    "step": "prep",
+    "tris_raw": 497836,
+    "welded_verts": 73987,
+    "parts_found": 2,
+    "parts_kept": 2,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 8.3827,
+    "height_total_m": 6.7,
+    "tris_high": 497836,
+    "dimensions_m": [
+     0.62,
+     0.844,
+     0.799
+    ],
+    "seconds": 7.9
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 9.9,
+   "result": {
+    "step": "decimate",
+    "tris_before": 497836,
+    "tris_low": 19500,
+    "opposite_face_edges": 3066,
+    "edges": 29250,
+    "seconds": 7.7
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "landing_stilt_house": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\_work\\landing_stilt_house_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 112.3,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.22093,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_LandingStiltHouse_N.png",
+     "basecolor": "//..\\textures\\T_LandingStiltHouse_BC.png",
+     "roughness": "//..\\textures\\T_LandingStiltHouse_R.png",
+     "ao": "//..\\textures\\T_LandingStiltHouse_AO.png"
+    },
+    "saved": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\_work\\landing_stilt_house_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 4.9,
+   "result": {
+    "ok": true,
+    "material": "M_LandingStiltHouse",
+    "maps": {
+     "basecolor": "T_LandingStiltHouse_BC.png",
+     "roughness": "T_LandingStiltHouse_R.png",
+     "ao": "T_LandingStiltHouse_AO.png",
+     "normal": "T_LandingStiltHouse_N.png"
+    },
+    "assigned": [
+     "landing_stilt_house"
+    ],
+    "saved": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\_work\\landing_stilt_house_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.0,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_LandingStiltHouse"
+    ],
+    "images": [
+     "//textures\\T_LandingStiltHouse_AO.png",
+     "//textures\\T_LandingStiltHouse_BC.png",
+     "//textures\\T_LandingStiltHouse_N.png",
+     "//textures\\T_LandingStiltHouse_R.png"
+    ],
+    "tris": 19500
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 4.0,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "1 parts fully enclosed, not touching (eyes/internals?): ['landing_stilt_house']"
+    ],
+    "skipped": [],
+    "ground_z": -0.0019,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [
+     {
+      "object": "landing_stilt_house",
+      "island_verts": 146,
+      "center": [
+       0.346,
+       2.176,
+       2.039
+      ]
+     }
+    ],
+    "objects": {
+     "landing_stilt_house": {
+      "verts": 9576,
+      "faces": 19500,
+      "tris": 19500,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.07,
+      "uv_coverage_pct": 37.1
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "landing_stilt_house": {
+      "LOD0": 19500,
+      "LOD1": 9750,
+      "LOD2": 3900
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house.glb",
+      "ok": true,
+      "kb": 33730.0,
+      "objects": [
+       "landing_stilt_house"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 19500,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house.glb",
+    "bytes": 34539568,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 19500,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      5.1945336,
+      7.0776005,
+      6.7041435
+     ],
+     "center_m": [
+      6.830692291259766e-05,
+      -0.0010597705841064453,
+      3.350153915118426
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 19500,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      5.1945336,
+      7.0776005,
+      6.7041435
+     ],
+     "center_m": [
+      6.830692291259766e-05,
+      -0.0010597705841064453,
+      3.350153915118426
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house_LOD1.glb",
+      "ok": true,
+      "kb": 33254.7,
+      "objects": [
+       "landing_stilt_house_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 9750,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house_LOD2.glb",
+      "ok": true,
+      "kb": 32928.1,
+      "objects": [
+       "landing_stilt_house_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 3900,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 7.1,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_clay_34.png",
+     "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_color_34.png",
+     "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_clay_laterale.png",
+     "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 19500,
+ "dimensions_m": [
+  5.1945336,
+  7.0776005,
+  6.7041435
+ ],
+ "seconds": 172.2
+}

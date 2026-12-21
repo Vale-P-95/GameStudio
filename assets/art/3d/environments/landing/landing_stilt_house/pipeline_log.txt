@@ -1,0 +1,86 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\job.json
+12:51:21 | INFO: Data are loaded, start creating Blender stuff
+12:51:21 | INFO: Blender create Mesh node material
+12:51:22 | INFO: glTF import finished in 1.19s
+Info: Saved as "landing_stilt_house_high.blend"
+RESULT {"step": "prep", "tris_raw": 497836, "welded_verts": 73987, "parts_found": 2, "parts_kept": 2, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 8.3827, "height_total_m": 6.7, "tris_high": 497836, "dimensions_m": [0.62, 0.844, 0.799], "seconds": 7.9}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\job.json
+00:01.797  blend            | Read blend: "C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_high.blend"
+Info: Saved as "landing_stilt_house_low.blend"
+RESULT {"step": "decimate", "tris_before": 497836, "tris_low": 19500, "opposite_face_edges": 3066, "edges": 29250, "seconds": 7.7}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_low.blend C:\Dev\GameStudio-lp\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects landing_stilt_house --method smart --res 4096 --margin-px 8 --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_uv.blend
+{"ok":true,"method":"smart","margin_fraction":0.00195,"objects":{"landing_stilt_house":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\_work\\landing_stilt_house_uv.blend"}
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_uv.blend C:\Dev\GameStudio-lp\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low landing_stilt_house --high landing_stilt_house_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\textures --name LandingStiltHouse --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.22093,"res":4096,"maps":{"normal":"//..\\textures\\T_LandingStiltHouse_N.png","basecolor":"//..\\textures\\T_LandingStiltHouse_BC.png","roughness":"//..\\textures\\T_LandingStiltHouse_R.png","ao":"//..\\textures\\T_LandingStiltHouse_AO.png"},"saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\_work\\landing_stilt_house_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_baked.blend C:\Dev\GameStudio-lp\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_LandingStiltHouse --textures C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\textures --objects landing_stilt_house --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_mat.blend
+{"ok":true,"material":"M_LandingStiltHouse","maps":{"basecolor":"T_LandingStiltHouse_BC.png","roughness":"T_LandingStiltHouse_R.png","ao":"T_LandingStiltHouse_AO.png","normal":"T_LandingStiltHouse_N.png"},"assigned":["landing_stilt_house"],"saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\_work\\landing_stilt_house_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\job.json
+00:01.625  blend            | Read blend: "C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\landing_stilt_house_mat.blend"
+Info: Deleted 3 data-block(s)
+Info: Saved as "landing_stilt_house.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "landing_stilt_house.blend"
+RESULT {"step": "finalize", "materials": ["M_LandingStiltHouse"], "images": ["//textures\\T_LandingStiltHouse_AO.png", "//textures\\T_LandingStiltHouse_BC.png", "//textures\\T_LandingStiltHouse_N.png", "//textures\\T_LandingStiltHouse_R.png"], "tris": 19500}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend C:\Dev\GameStudio-lp\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects landing_stilt_house --profile game --max-tris 20475
+{"ok":true,"pass":true,"errors":[],"warnings":["1 parts fully enclosed, not touching (eyes/internals?): ['landing_stilt_house']"],"skipped":[],"ground_z":-0.0019,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[{"object":"landing_stilt_house","island_verts":146,"center":[0.346,2.176,2.039]}],"objects":{"landing_stilt_house":{"verts":9576,"faces":19500,"tris":19500,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":2,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.07,"uv_coverage_pct":37.1}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend C:\Dev\GameStudio-lp\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects landing_stilt_house --mode collapse --ratios 0.5 0.2 --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend
+{"ok":true,"mode":"collapse","lods":{"landing_stilt_house":{"LOD0":19500,"LOD1":9750,"LOD2":3900}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects landing_stilt_house --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house.glb","ok":true,"kb":33730.0,"objects":["landing_stilt_house"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":19500,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.glb --source-objects landing_stilt_house --max-tris 20475 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house.glb","bytes":34539568,"frame":1,"source":{"meshes":1,"tris":19500,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[5.1945336,7.0776005,6.7041435],"center_m":[6.830692291259766e-05,-0.0010597705841064453,3.350153915118426],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":19500,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[5.1945336,7.0776005,6.7041435],"center_m":[6.830692291259766e-05,-0.0010597705841064453,3.350153915118426],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects landing_stilt_house_LOD1 --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house_LOD1.glb","ok":true,"kb":33254.7,"objects":["landing_stilt_house_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":9750,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects landing_stilt_house_LOD2 --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\landing_stilt_house_LOD2.glb","ok":true,"kb":32928.1,"objects":["landing_stilt_house_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":3900,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\_work\job.json
+00:01.688  blend            | Read blend: "C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\landing_stilt_house.blend"
+00:03.329  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\review\landing_stilt_house_clay_34.png'
+00:05.110  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\review\landing_stilt_house_color_34.png'
+00:05.625  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\review\landing_stilt_house_clay_laterale.png'
+00:06.438  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_stilt_house\review\landing_stilt_house_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_clay_34.png", "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_color_34.png", "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_clay_laterale.png", "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_stilt_house\\review\\landing_stilt_house_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
