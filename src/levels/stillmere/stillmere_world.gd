@@ -8,6 +8,8 @@ extends Node3D
 
 ## A scene trigger was entered for the first time (the id is the dialogue title).
 signal scene_triggered(scene_id: String)
+## The player rested at a rest point and the light moved on to `preset_name`.
+signal rested(poi_id: String, preset_name: String)
 
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
@@ -51,6 +53,8 @@ const BOARDWALK_LIFT := 0.35
 @export var show_poi_labels: bool = true
 ## Light preset applied at the start (see data/stillmere_light_presets.json).
 @export var start_preset: String = "dawn_fog"
+## Light preset file of this land.
+@export var lighting_path: String = StillmereLighting.DEFAULT_PATH
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
 @export var hodag_phase_2_enabled: bool = false
 
@@ -61,6 +65,8 @@ var arena_state: StillmereArenaState
 var lighting: StillmereLighting
 var sun: DirectionalLight3D
 var environment: Environment
+## Name of the light preset currently applied.
+var current_preset: String = ""
 
 var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
 var _fired_triggers: Dictionary[String, bool] = {}
@@ -77,20 +83,48 @@ func _ready() -> void:
 	add_child(arena_state)
 	_build_environment()
 	_build_terrain()
-	_build_water()
+	if layout.has_water():
+		_build_water()
 	_build_paths()
 	_build_pois()
+	_build_level_content()
+	_build_triggers()
+	_build_rest_points()
+	lighting = StillmereLighting.load_file(lighting_path)
+	if lighting != null:
+		apply_preset(start_preset)
+	if with_player:
+		_spawn_player()
+
+
+## Hook for the subclasses: the village, the arenas and the creature placeholders of a land.
+## Stillmere builds the Landing and its three arenas here.
+func _build_level_content() -> void:
 	_build_village()
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
 	_build_placeholders()
-	_build_triggers()
-	lighting = StillmereLighting.load_file()
-	if lighting != null:
-		lighting.apply(start_preset, sun, environment)
-	if with_player:
-		_spawn_player()
+
+
+## Applies a light preset by name and remembers it. Returns false for an unknown name.
+func apply_preset(preset_name: String) -> bool:
+	if lighting == null or not lighting.apply(preset_name, sun, environment):
+		return false
+	current_preset = preset_name
+	return true
+
+
+## Rest at a rest point: the light moves on to the next preset of the chapter. Returns the
+## name of the new preset, or an empty string when there is no light data.
+func rest(poi_id: String = "") -> String:
+	if lighting == null:
+		return ""
+	var next := lighting.next_preset(current_preset)
+	if next == "" or not apply_preset(next):
+		return ""
+	rested.emit(poi_id, next)
+	return next
 
 
 func _physics_process(_delta: float) -> void:
@@ -234,7 +268,7 @@ func _build_paths() -> void:
 		path.name = key
 		path.curve = curve
 		path.set_meta("kind", info["kind"])
-		path.set_meta("in_slice", info["slice"])
+		path.set_meta("in_slice", info.get("slice", false))
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
 			_add_boardwalk(path, points, float(style[1]), style[0])
@@ -606,13 +640,47 @@ func _build_triggers() -> void:
 			root.add_child(area)
 
 
+## One Area3D per rest POI (kind "rest"): the interact action there calls `rest()`.
+func _build_rest_points() -> void:
+	var root := Node3D.new()
+	root.name = "RestPoints"
+	add_child(root)
+	for entry: Dictionary in layout.pois():
+		if entry["kind"] != "rest":
+			continue
+		var area := Area3D.new()
+		area.name = entry["id"]
+		area.add_to_group("rest_point")
+		area.collision_layer = 0
+		area.collision_mask = LAYER_PLAYER_BODY
+		area.position = Vector3(float(entry["x"]), float(entry["y"]) + 1.0, float(entry["z"]))
+		area.set_meta("poi_id", entry["id"])
+		var shape := SphereShape3D.new()
+		shape.radius = maxf(float(entry["r"]), TRIGGER_MIN_RADIUS)
+		var collider := CollisionShape3D.new()
+		collider.shape = shape
+		area.add_child(collider)
+		root.add_child(area)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player == null or not event.is_action_pressed("interact"):
+		return
+	for node in get_tree().get_nodes_in_group("rest_point"):
+		var area := node as Area3D
+		if area != null and area.overlaps_body(player):
+			rest(String(area.get_meta("poi_id")))
+			get_viewport().set_input_as_handled()
+			return
+
+
 func _on_trigger_entered(body: Node3D, scene_id: String) -> void:
 	if body != player or _fired_triggers.has(scene_id):
 		return
 	_fired_triggers[scene_id] = true
 	var preset := lighting.preset_for_scene(scene_id) if lighting != null else ""
 	if preset != "":
-		lighting.apply(preset, sun, environment)
+		apply_preset(preset)
 	scene_triggered.emit(scene_id)
 
 

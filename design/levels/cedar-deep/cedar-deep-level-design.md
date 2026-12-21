@@ -225,3 +225,20 @@ Stessa pipeline di Stillmere (`src/levels/stillmere/`: `StillmereLayout`, `Still
 
 ### Controllo di coerenza (`quest-narrative-coherence`)
 Luoghi nuovi non in `docs/world-lore.md`: Timber Yard, Lower Forest, Squonk Glen, Old Cutters' Camp, Watch Ridge, Hunter's Hollow, Great Cedars, Cedar Run. NPC liberi: Lord Fell, la moglie del boscaiolo, il giovane boscaiolo, i vecchi boscaioli, un cacciatore; nessun doppio impegno. Non ho toccato `world-lore.md`.
+
+## 8. Stato del blockout (21 dicembre)
+
+Il blockout giocabile esiste: `src/levels/cedar_deep/cedar_deep_world.tscn` (classe `CedarDeepWorld`, che estende `StillmereWorld`).
+Dati in `src/levels/cedar_deep/data/` (JSON, R16, luci provvisorie). Controllo: `godot --headless --script res://tools/godot/verify_cedar_deep.gd`.
+Screenshot (renderer Compatibility) in `production/qa/evidence/cedar-deep/`.
+
+| Pezzo | Stato |
+|---|---|
+| Terreno 1024 m, 48 POI, 17 sentieri, trigger di scena, punti di riposo | fatto |
+| Anello del leshy (6 indizi, ceppo dell'offerta, uscita), Timber Yard, fiume | fatto, primitive |
+| Watch Ridge: 5 cedri, piattaforme a 12 m, 4 ponti di corda, ganci, coperture | fatto, primitive |
+| Great Cedars: grande cedro, 7 fuochi con luce, linea d'ascia | fatto, primitive |
+| Segnaposto sasabonsam e Humbaba | fatto (dimensioni provvisorie) |
+| Luci | 6 preset provvisori, in attesa dell'art director |
+| Il riposo (tasto `interact` su un POI di riposo) avanza al preset seguente | fatto, vale anche per Stillmere |
+| Texture reali, prop, profilo GTX 1660 | da fare |

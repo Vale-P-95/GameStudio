@@ -1,0 +1,20 @@
+{
+ "source": "provvisorio: Cedar Deep non ha ancora una bibbia visiva. Luci in ordine di giornata (moment), da rivedere con l'art director",
+ "presets": {
+  "cedar_morning": {"moment": 1, "light_color": "#FFE3B0", "energy": 1.1, "rot_x": -25, "rot_y": 50,  "ambient_color": "#9FB59B", "ambient_energy": 0.8, "fog_color": "#A7B8A4", "fog_density": 0.010},
+  "cedar_noon":    {"moment": 2, "light_color": "#FFF2D0", "energy": 1.4, "rot_x": -62, "rot_y": 90,  "ambient_color": "#8FA88F", "ambient_energy": 0.8, "fog_color": "#9DB19D", "fog_density": 0.006},
+  "cedar_storm":   {"moment": 3, "light_color": "#C9D0C8", "energy": 0.5, "rot_x": -45, "rot_y": 120, "ambient_color": "#7B8A82", "ambient_energy": 0.8, "fog_color": "#8C998F", "fog_density": 0.014},
+  "cedar_dusk":    {"moment": 4, "light_color": "#FF9A5C", "energy": 0.9, "rot_x": -7,  "rot_y": 260, "ambient_color": "#8A8499", "ambient_energy": 0.6, "fog_color": "#A08F8C", "fog_density": 0.012},
+  "cedar_fires":   {"moment": 5, "light_color": "#FFB070", "energy": 0.5, "rot_x": -5,  "rot_y": 265, "ambient_color": "#5E5A70", "ambient_energy": 0.5, "fog_color": "#6F6670", "fog_density": 0.013},
+  "cedar_night":   {"moment": 6, "light_color": "#7F90C0", "energy": 0.2, "rot_x": -30, "rot_y": 200, "ambient_color": "#2A3A44", "ambient_energy": 0.45, "fog_color": "#2F3F48", "fog_density": 0.010}
+ },
+ "scene_presets": {
+  "a1_refuge": "cedar_morning", "c5_rest": "cedar_morning",
+  "c5_lord_fell": "cedar_noon", "c5_yard_reading": "cedar_noon",
+  "a2_storm": "cedar_storm",
+  "c5_leshy_wife": "cedar_noon", "c5_leshy": "cedar_noon", "c5_squonk": "cedar_noon",
+  "c5_old_cutters": "cedar_dusk",
+  "c5_sasabonsam_warning": "cedar_dusk", "c5_sasabonsam_after": "cedar_dusk",
+  "c5_humbaba": "cedar_fires"
+ }
+}

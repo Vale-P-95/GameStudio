@@ -42,3 +42,24 @@ func apply(preset_name: String, sun: DirectionalLight3D, env: Environment) -> bo
 	env.fog_light_color = Color(p["fog_color"])
 	env.fog_density = float(p["fog_density"])
 	return true
+
+
+## Names of the presets sorted by their `moment` (the order of the chapter).
+func ordered_names() -> PackedStringArray:
+	var names: Array = presets.keys()
+	names.sort_custom(func(a: String, b: String) -> bool: return _moment(a) < _moment(b))
+	return PackedStringArray(names)
+
+
+## The preset that follows `current` in moment order, wrapping to the first. This is what a
+## rest does: the day moves on. An unknown or empty `current` gives the first preset.
+func next_preset(current: String) -> String:
+	var names := ordered_names()
+	if names.is_empty():
+		return ""
+	var index := names.find(current)
+	return names[(index + 1) % names.size()]
+
+
+func _moment(preset_name: String) -> int:
+	return int(presets[preset_name].get("moment", 0))

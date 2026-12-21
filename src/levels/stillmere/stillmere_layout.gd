@@ -5,6 +5,8 @@ class_name StillmereLayout
 extends RefCounted
 
 const DEFAULT_PATH := "res://src/levels/stillmere/data/stillmere_layout.json"
+## Water level reported by a land without water: so deep that no depth is ever positive.
+const NO_WATER_LEVEL := -10000.0
 const HEIGHTMAP_PATH := "res://src/levels/stillmere/data/stillmere_height.r16"
 
 ## The whole parsed JSON document.
@@ -35,7 +37,14 @@ func height_range() -> Vector2:
 
 
 func water_level() -> float:
+	if not has_water():
+		return NO_WATER_LEVEL
 	return float(data["terrain"]["water_level_y"])
+
+
+## True when the land has a global water plane (Stillmere yes, Cedar Deep no).
+func has_water() -> bool:
+	return data["terrain"].get("water_level_y") != null
 
 
 ## All points of interest as dictionaries (id, name, zone, phase, kind, x, y, z, r, ...).
@@ -87,7 +96,7 @@ func inkwells() -> Array:
 	return data["inkwells"]
 
 
-## Arena data by id: "hodag", "kappa" or "tarantasio".
+## Arena data by id ("hodag", "kappa", "tarantasio", "leshy", "sasabonsam", "humbaba", ...).
 func arena(id: String) -> Dictionary:
 	return data["arenas"][id]
 
