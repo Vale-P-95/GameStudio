@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 11 · modelli 3D: 11 · immagini nel bestiario: 11.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 13 · modelli 3D: 13 · immagini nel bestiario: 13.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -10,7 +10,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Ahuizotl | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Amaru | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
-| Anguana | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
+| Anguana | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Camahueto | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Cuero | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
 | Hodag | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
@@ -18,7 +18,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Inkanyamba | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Jorōgumo | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Kappa | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
-| Kelpie | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
+| Kelpie | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Makara | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
 | Mokele-mbembe | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Naga | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
