@@ -11,16 +11,20 @@ Materiale della creatura (lo stesso schema di assets/art/environments/stillmere_
   di default circa 1% dell'altezza;
 - oro emissivo #D9A441 solo con --emit-mask embers (braci rosse dell'albedo, come il Bonnacon); default nessuno.
 Post-process: grana di carta come unico passaggio di schermo.
-Scrive <id>_c_34, <id>_c_laterale (sfondo neutro) e <id>_c_stillmere (palette di Stillmere: salvia, ocra canna, nebbia, fango).
+Scrive <id>_c_34, <id>_c_laterale (sfondo neutro) e <id>_c_<palette> nella palette della terra:
+stillmere (salvia, ocra canna, nebbia, fango) o cedardeep (verde nero, rosso cedro, raggi d'oro).
+Con --human aggiunge una figura umana di 1,70 m accanto alla creatura e un render <id>_c_scala.
 La vista 3/4 usa la camera calibrata sul riferimento (--calib, json di calib.py) se c'e', altrimenti 56,7 gradi.
 """
 import argparse, bpy, json, math, os, sys
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ap = argparse.ArgumentParser()
 ap.add_argument("id"); ap.add_argument("out")
 ap.add_argument("--calib"); ap.add_argument("--width", type=int, default=1600)
 ap.add_argument("--emit-mask", default="none"); ap.add_argument("--hull", type=float, default=None)
+ap.add_argument("--palette", default="stillmere", choices=["stillmere", "cedardeep"])
+ap.add_argument("--human", action="store_true", help="aggiunge una figura umana di 1,70 m e un render <id>_c_scala")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 scn = bpy.context.scene
 ob = bpy.data.objects[a.id]
@@ -163,29 +167,74 @@ world((0.62, 0.61, 0.58), (0.7, 0.69, 0.66), 1.0); compositor()                 
 for view in ("34", "laterale"):
     place(view); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_{view}.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
 
-# palette di Stillmere: prato salvia con fango, qualche canna ocra, nebbia
+# ambiente nella palette della terra
 import bmesh, random
 random.seed(1)
-R = max(size * 3, 8)
-bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, radius=R * 4, segments=64)
-me = bpy.data.meshes.new("Prato"); bm.to_mesh(me); bm.free(); gr = bpy.data.objects.new("Prato", me); scn.collection.objects.link(gr)
-gm = bpy.data.materials.new("C_prato"); g = NB(gm)
+GREENBLACK, CEDAR, RAYS = lin("#1F3A2E"), lin("#7A3E2A"), lin("#E8C468")
+if a.palette == "stillmere":
+    G1, G2, VERT, FOGC = SAGE, MUD, REED, tuple(0.55 * x + 0.45 * y for x, y in zip(FOG, PAPER))
+    SKY_TOP, SKY_HOR = tuple(0.5 * x + 0.5 * y for x, y in zip(FOG, PAPER)), tuple(x * 1.05 for x in FOG)
+else:
+    G1, G2, VERT = GREENBLACK, tuple(0.6 * x + 0.4 * y for x, y in zip(CEDAR, GREENBLACK)), CEDAR
+    FOGC = tuple(0.55 * x + 0.25 * y + 0.2 * z for x, y, z in zip(FOG, GREENBLACK, RAYS))
+    SKY_TOP, SKY_HOR = tuple(0.4 * x + 0.6 * y for x, y in zip(GREENBLACK, FOG)), FOGC
+bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, radius=max(size * 12, 40), segments=64)
+me = bpy.data.meshes.new("Suolo"); bm.to_mesh(me); bm.free(); gr = bpy.data.objects.new("Suolo", me); scn.collection.objects.link(gr)
+gm = bpy.data.materials.new("C_suolo"); g = NB(gm)
 z = g.noise(0.25 / max(height, 0.5), "Object", 3, 0.5)
-gt = g.mix(g.ramp(z, [(0.46, (0, 0, 0)), (0.56, (1, 1, 1))]), SAGE, MUD)
+gt = g.mix(g.ramp(z, [(0.46, (0, 0, 0)), (0.56, (1, 1, 1))]), G1, G2)
 ge = g.n("ShaderNodeEmission"); g.link(three_tone(g, gt, 3.0), ge.inputs["Color"]); g.link(ge.outputs[0], g.out.inputs[0])
 me.materials.append(gm)
 bm = bmesh.new()
-for k in range(260):                                                                 # canne a carte, dietro la creatura
-    ang = random.uniform(-0.9, 0.9) + math.pi / 2 + math.radians(56.7); r = random.uniform(size * 0.9, size * 3.0)
-    x, y = center.x + r * math.cos(ang) * 0.9, center.y + r * math.sin(ang); h = random.uniform(1.4, 2.4) * max(1.0, height / 1.6)
-    w = 0.02 * h; v = [bm.verts.new(p) for p in ((x - w, y, 0), (x + w, y, 0), (x + w * 0.3, y, h), (x - w * 0.3, y, h))]
-    bm.faces.new(v)
-me = bpy.data.meshes.new("Canne"); bm.to_mesh(me); bm.free(); rd = bpy.data.objects.new("Canne", me); scn.collection.objects.link(rd)
-rm = bpy.data.materials.new("C_canne"); r_ = NB(rm); re = r_.n("ShaderNodeEmission"); r_.link(three_tone(r_, r_.rgb(REED), 2.0), re.inputs["Color"])
+cam_dir = math.pi / 2 + math.radians(56.7)
+if a.palette == "stillmere":                        # canne a carte (1,4-2,6 m, misura vera), dietro la creatura
+    for k in range(int(260 * max(1.0, size / 6))):
+        ang = random.uniform(-0.9, 0.9) + cam_dir; r = random.uniform(size * 0.7, size * 2.5)
+        x, y = center.x + r * math.cos(ang) * 0.9, center.y + r * math.sin(ang); h = random.uniform(1.4, 2.6)
+        w = 0.02 * h; bm.faces.new([bm.verts.new(p) for p in ((x - w, y, 0), (x + w, y, 0), (x + w * 0.3, y, h), (x - w * 0.3, y, h))])
+else:                                               # tronchi di cedro (1-2,4 m di diametro) che escono dall'inquadratura
+    for k in range(26):
+        ang = random.uniform(-1.0, 1.0) + cam_dir; r = random.uniform(size * 1.6, size * 4.5)
+        x, y = center.x + r * math.cos(ang), center.y + r * math.sin(ang); d = random.uniform(0.8, 1.8); h = max(30, size * 8)
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=d * 0.62, radius2=d * 0.45, depth=h,
+                              matrix=Matrix.Translation((x, y, h / 2)))
+me = bpy.data.meshes.new("Verticali"); bm.to_mesh(me); bm.free(); rd = bpy.data.objects.new("Verticali", me); scn.collection.objects.link(rd)
+rm = bpy.data.materials.new("C_verticali"); r_ = NB(rm); re = r_.n("ShaderNodeEmission"); r_.link(three_tone(r_, r_.rgb(VERT), 2.0), re.inputs["Color"])
 r_.link(re.outputs[0], r_.out.inputs[0]); me.materials.append(rm)
-world(tuple(0.5 * x + 0.5 * y for x, y in zip(FOG, PAPER)), tuple(x * 1.05 for x in FOG), 1.0)
+if a.palette == "cedardeep":                        # raggi d'oro: lame inclinate, emissive e trasparenti
+    bm = bmesh.new()
+    for k in range(5):
+        x = center.x + random.uniform(-1.5, 1.5) * size; y = center.y + random.uniform(0.6, 2.0) * size; w = random.uniform(0.4, 1.2) * max(1, size / 4)
+        v = [bm.verts.new(p) for p in ((x - w, y, 0), (x + w, y, 0), (x + w + size * 1.2, y + size * 0.3, size * 4), (x - w + size * 1.2, y + size * 0.3, size * 4))]
+        bm.faces.new(v)
+    me = bpy.data.meshes.new("Raggi"); bm.to_mesh(me); bm.free(); ry = bpy.data.objects.new("Raggi", me); scn.collection.objects.link(ry)
+    ym = bpy.data.materials.new("C_raggi"); y_ = NB(ym); ye = y_.n("ShaderNodeEmission"); ye.inputs["Color"].default_value = (*RAYS, 1)
+    tr = y_.n("ShaderNodeBsdfTransparent"); mx = y_.n("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.22
+    y_.link(tr.outputs[0], mx.inputs[1]); y_.link(ye.outputs[0], mx.inputs[2]); y_.link(mx.outputs[0], y_.out.inputs[0])
+    ym.surface_render_method = 'BLENDED'; me.materials.append(ym)
+    sun.data.color = (1.0, 0.86, 0.6)
+world(SKY_TOP, SKY_HOR, 1.0)
 scn.world.mist_settings.start, scn.world.mist_settings.depth = size * 0.8, size * 6
-compositor(tuple(0.55 * x + 0.45 * y for x, y in zip(FOG, PAPER)))
-place("34"); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_stillmere.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
+compositor(FOGC)
+place("34"); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_{a.palette}.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
+
+if a.human:                                         # figura umana di 1,70 m, davanti alla creatura verso la camera
+    hm = bpy.data.materials.new("C_figura"); h_ = NB(hm); he_ = h_.n("ShaderNodeEmission")
+    h_.link(three_tone(h_, h_.rgb(lin("#5E6B42")), 4.0), he_.inputs["Color"]); h_.link(he_.outputs[0], h_.out.inputs[0])
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.26, radius2=0.17, depth=1.42, matrix=Matrix.Translation((0, 0, 0.71)))
+    bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.12, matrix=Matrix.Translation((0, 0, 1.58)))
+    me = bpy.data.meshes.new("Figura_170"); bm.to_mesh(me); bm.free(); me.materials.append(hm)
+    fig = bpy.data.objects.new("Figura_170", me); scn.collection.objects.link(fig)
+    fig.location = (hi.x + 1.5, lo.y + 0.1 * (hi.y - lo.y), 0)                  # accanto alle zampe anteriori, sul lato camera
+    fsol = fig.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); fig.data.materials.append(hull)
+    fsol.thickness = -0.012; fsol.offset = 1.0; fsol.use_flip_normals = True; fsol.use_rim = False; fsol.material_offset = 1
+    cd.lens = 32; scn.render.resolution_y = int(a.width * 9 / 16)       # camera bassa vicino alla figura, verso la creatura
+    tgt = Vector((fig.location.x - 0.25 * (hi.x - lo.x), fig.location.y + 0.12 * (hi.y - lo.y), hi.z * 0.45))
+    az, el = math.radians(68), math.radians(4)
+    dist = 0.72 * hi.z / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
+    cam.location = tgt + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
+    cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    scn.render.filepath = os.path.join(a.out, f"{a.id}_c_scala.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(a.out, f"{a.id}_stile_c.blend"), copy=True)
 print("RESULT " + json.dumps({"ok": True, "files": [f.replace("\\", "/") for f in files]}))

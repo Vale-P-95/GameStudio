@@ -1,0 +1,84 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-th\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\job.json
+01:13:45 | INFO: Data are loaded, start creating Blender stuff
+01:13:45 | INFO: Blender create Mesh node material
+01:13:45 | INFO: glTF import finished in 0.39s
+Info: Saved as "tarantasio_high.blend"
+RESULT {"step": "prep", "tris_raw": 199536, "welded_verts": 25399, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "+X", "scale": 6.7437, "height_total_m": 4.0, "tris_high": 199536, "dimensions_m": [0.962, 0.819, 0.593], "seconds": 5.7}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-th\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 2_ritocco_1 =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_high.blend --python-exit-code 1 --python-expr pass --python-expr print('RESULT {}') --python C:\Dev\th_work\scripts_tarantasio\01_distendi.py -- C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_touch1.blend 1.3 28
+00:01.672  blend            | Read blend: "C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_high.blend"
+RESULT {}
+Info: Saved as "tarantasio_touch1.blend"
+RESULT {"step": "distendi", "tail_bins": 45, "tail_length_before_scale": 7.335, "trunk_stretch": 1.3, "stretch_zone_y": [-0.6, 1.198], "length_m": 28.0, "withers_m": 7.55, "length_over_withers": 3.71, "height_m": 8.2, "width_m": 5.87}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_touch1.blend --python-exit-code 1 --python C:\Dev\GameStudio-th\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\job.json
+00:01.781  blend            | Read blend: "C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_touch1.blend"
+Info: Saved as "tarantasio_low.blend"
+RESULT {"step": "decimate", "tris_before": 199536, "tris_low": 59876, "opposite_face_edges": 518, "protected_faces_before": 26329, "ratio_protected": 0.7517, "ratio_rest": 0.2321, "edges": 89814, "seconds": 2.0}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-th\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_low.blend C:\Dev\GameStudio-th\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects tarantasio --method smart --res 2048 --margin-px 8 --save C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_uv.blend
+{"ok":true,"method":"smart","margin_fraction":0.00391,"objects":{"tarantasio":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\_work\\tarantasio_uv.blend"}
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-th\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_uv.blend C:\Dev\GameStudio-th\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low tarantasio --high tarantasio_high --maps normal basecolor roughness --res 2048 --samples 8 --margin-px 8 --device CPU --out C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\textures --name Tarantasio --save C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.59524,"res":2048,"maps":{"normal":"//..\\textures\\T_Tarantasio_N.png","basecolor":"//..\\textures\\T_Tarantasio_BC.png","roughness":"//..\\textures\\T_Tarantasio_R.png"},"saved":"C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\_work\\tarantasio_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-th\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_baked.blend C:\Dev\GameStudio-th\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Tarantasio --textures C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\textures --objects tarantasio --save C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_mat.blend
+{"ok":true,"material":"M_Tarantasio","maps":{"basecolor":"T_Tarantasio_BC.png","roughness":"T_Tarantasio_R.png","normal":"T_Tarantasio_N.png"},"assigned":["tarantasio"],"saved":"C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\_work\\tarantasio_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-th\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\job.json
+00:01.579  blend            | Read blend: "C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\tarantasio_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "tarantasio.blend"
+Info: Total files 3 | Changed 3 | Failed 0
+Info: Saved "tarantasio.blend"
+RESULT {"step": "finalize", "materials": ["M_Tarantasio"], "images": ["//textures\\T_Tarantasio_BC.png", "//textures\\T_Tarantasio_N.png", "//textures\\T_Tarantasio_R.png"], "tris": 59876}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-th\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\tarantasio.blend C:\Dev\GameStudio-th\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects tarantasio --profile game --max-tris 63000
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":0.0003,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"tarantasio":{"verts":29914,"faces":59876,"tris":59876,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.11,"uv_coverage_pct":21.3}}}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-th\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\tarantasio.blend C:\Dev\GameStudio-th\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects tarantasio --out C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\tarantasio.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\tarantasio.glb","ok":true,"kb":9932.3,"objects":["tarantasio"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":59876,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-th\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\tarantasio.blend C:\Dev\GameStudio-th\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\tarantasio.glb --source-objects tarantasio --max-tris 63000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\tarantasio.glb","bytes":10170656,"frame":1,"source":{"meshes":1,"tris":59876,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[5.865593,28.0012598,8.2032416],"center_m":[-0.0008215904235839844,0.0006299018859863281,4.101898998051183],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":59876,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[5.865593,28.0012598,8.2032416],"center_m":[-0.0008215904235839844,0.0006299018859863281,4.101898998051183],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\tarantasio.blend --python-exit-code 1 --python C:\Dev\GameStudio-th\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\_work\job.json
+00:01.735  blend            | Read blend: "C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\tarantasio.blend"
+00:02.891  render           | Saved: 'C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\review\tarantasio_clay_34.png'
+00:03.250  render           | Saved: 'C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\review\tarantasio_color_34.png'
+00:03.657  render           | Saved: 'C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\review\tarantasio_clay_laterale.png'
+00:04.047  render           | Saved: 'C:\Dev\GameStudio-th\assets\art\creatures\tarantasio\review\tarantasio_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\review\\tarantasio_clay_34.png", "C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\review\\tarantasio_color_34.png", "C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\review\\tarantasio_clay_laterale.png", "C:\\Dev\\GameStudio-th\\assets\\art\\creatures\\tarantasio\\review\\tarantasio_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-th\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-th\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

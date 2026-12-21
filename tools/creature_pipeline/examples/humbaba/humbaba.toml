@@ -1,0 +1,19 @@
+# Ḫumbaba (Cedar Deep, capitolo 5): gigante guardiano dei cedri, bipede, circa 4,5 m (schede-dettaglio/cedar-deep.md).
+# Boss grande visto da vicino: budget fino a 45k triangoli, LOD1 al 50% fatto dopo la pipeline.
+# I sette splendori (anelli emissivi Splendor_1..7, parti rompibili) si aggiungono dopo, con
+# assets/art/creatures/humbaba/scripts/01_splendori.py.
+# Il GLB grezzo (Hunyuan 3D v3, 48 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "humbaba"
+name = "Humbaba"
+glb = "humbaba.glb"
+height_m = 4.5
+height_mode = "total"
+facing = "-Y"                     # nel GLB il volto guarda gia' verso -Y
+target_tris = 45000
+# testa e volto (le pieghe "a intestino" sono il tratto distintivo) e le due mani, protetti nella riduzione
+protect_top_frac = 0.2
+protect_density = 1.6              # densita' delle zone protette rispetto al resto (default 2,5: qui sono un terzo della mesh)
+protect_boxes = [ [0.0, 0.0, 0.22, 0.2, 1.0, 0.5], [0.8, 0.0, 0.22, 1.0, 1.0, 0.5] ]
+bake_res = 2048
+bake_samples = 8
+touchups = []

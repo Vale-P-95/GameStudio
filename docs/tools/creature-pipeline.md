@@ -127,3 +127,9 @@ Per attivare la GPU serve aggiornare il driver NVIDIA a una versione recente (Ga
 - **Ritocchi.** Sono script specifici per creatura e con soglie legate al colore e alla posizione. Si riusano solo su creature molto simili.
 - **Rig e animazioni.** Non sono nella pipeline.
 - **Memoria.** Ogni istanza di Blender con una high poly da 200 mila triangoli e un bake a 2048 usa 2-3 GB di RAM. Con 16 GB, 3 job in parallelo sono il massimo; la GPU da 6 GB ne regge uno alla volta.
+
+## 6. A creatura finita (regola di Valerio)
+
+Quando una creatura è unita su main, chi l'ha prodotta avvisa la sessione del bestiario (thread "Scrivere il bestiario delle creature") con i percorsi di riferimento, concept in scena, render in stile c e tavola, così le immagini entrano nel documento del bestiario man mano. I prompt completi vanno in `assets/ai-generated/prompts/creature-<nomi>.md`, con il rimando nelle righe di `AI_ASSET_LOG.md`.
+
+Per le creature grandi (boss) la base Higgsfield si genera da un riferimento senza effetti sospesi (fiato, anelli di luce, fumo): l'image-to-3D li trasformerebbe in geometria. Gli effetti si aggiungono in Blender come oggetti separati, che nel gioco possono diventare parti rompibili.
