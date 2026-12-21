@@ -1,4 +1,5 @@
-## Builds the model of a Weapon from the models of its parts.
+## Builds the model of a Weapon from the models of its parts, or shows its
+## whole-weapon hero model when it has one.
 ##
 ## The Haft is placed with its grip at the origin; the Head goes on the Haft's
 ## HeadSocket marker and the Binding on its BindingSocket marker. A part
@@ -19,6 +20,11 @@ static func build(weapon: Weapon) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Weapon_%s" % weapon.display_name.validate_node_name().replace(" ", "_")
 	root.add_to_group(GROUP)
+	if weapon.hero_scene != null:
+		var hero := weapon.hero_scene.instantiate() as Node3D
+		hero.name = "Hero"
+		root.add_child(hero)
+		return root
 	if weapon.haft == null or weapon.haft.visual == null:
 		return root
 	var haft := weapon.haft.visual.instantiate() as Node3D

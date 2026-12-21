@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_ash_pole.tres" id="4_o3rij"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/head_billhook.tres" id="5_6gl7h"]
 [ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="6_44ndr"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_hero_halberd.glb" id="7_hero"]
 
 [resource]
 script = ExtResource("6_44ndr")
@@ -14,3 +15,4 @@ family = ExtResource("2_q6v86")
 head = ExtResource("5_6gl7h")
 haft = ExtResource("4_o3rij")
 binding = ExtResource("1_2a0b5")
+hero_scene = ExtResource("7_hero")

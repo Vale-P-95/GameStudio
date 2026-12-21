@@ -13,6 +13,8 @@ const ACCESSORY_GROUP := &"equipment_accessory"
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
 ## Prefix of the BoneAttachment3D nodes this rig creates.
 const SLOT_PREFIX := "Equip_"
+## Name of the dressed-body mesh an outfit with a body_scene adds to the skeleton.
+const OUTFIT_BODY := "OutfitBody"
 
 ## Player whose weapon_changed drives the weapon models. Optional in tests.
 @export var player: Player
@@ -106,6 +108,7 @@ func is_two_handed(weapon: Weapon) -> bool:
 ## Applies `look`: body colours and accessories. Null restores the default.
 func apply_outfit(look: Outfit) -> void:
 	outfit = look
+	_apply_body_scene(look.body_scene if look != null else null)
 	_refresh_body_material()
 	for node in _accessories():
 		node.get_parent().remove_child(node)
@@ -140,14 +143,56 @@ func slot(bone: StringName) -> BoneAttachment3D:
 	return attachment
 
 
-## The skinned body mesh under the skeleton (first MeshInstance3D).
+## The skinned body mesh under the skeleton (first MeshInstance3D that is not
+## an outfit's dressed body).
 func body_mesh() -> MeshInstance3D:
 	if skeleton == null:
 		return null
 	for child in skeleton.get_children():
-		if child is MeshInstance3D:
+		if child is MeshInstance3D and child.name != OUTFIT_BODY:
 			return child
 	return null
+
+
+## The dressed body added by the current outfit, or null.
+func outfit_body() -> MeshInstance3D:
+	if skeleton == null:
+		return null
+	return skeleton.get_node_or_null(OUTFIT_BODY) as MeshInstance3D
+
+
+## Swaps the body for `scene`'s skinned mesh (null restores Wren's own body).
+## The mesh keeps the Skin from its glTF, whose binds name Wren's bones.
+func _apply_body_scene(scene: PackedScene) -> void:
+	var old := outfit_body()
+	if old != null:
+		skeleton.remove_child(old)
+		old.queue_free()
+	var body := body_mesh()
+	if body != null:
+		body.visible = scene == null
+	if scene == null or skeleton == null:
+		return
+	var root := scene.instantiate()
+	var source: MeshInstance3D = null
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		if (node as MeshInstance3D).skin != null:
+			source = node
+			break
+	if source == null:
+		root.free()
+		if body != null:
+			body.visible = true
+		return
+	var dressed := MeshInstance3D.new()
+	dressed.name = OUTFIT_BODY
+	dressed.mesh = source.mesh
+	dressed.skin = source.skin
+	for i in source.get_surface_override_material_count():
+		dressed.set_surface_override_material(i, source.get_surface_override_material(i))
+	root.free()
+	skeleton.add_child(dressed)
+	dressed.skeleton = dressed.get_path_to(skeleton)
 
 
 func _on_weapon_changed(weapon: Weapon) -> void:
@@ -164,10 +209,13 @@ func apply_wear(look: CoatWear) -> void:
 	_refresh_body_material()
 
 
-## Rebuilds the body's override material from the outfit's colours and the
-## wear's detail layer; no override when both are default.
+## Rebuilds the visible body's override material (the outfit's dressed body
+## when there is one) from the outfit's colours and the wear's detail layer;
+## no override when both are default.
 func _refresh_body_material() -> void:
-	var mesh := body_mesh()
+	var mesh := outfit_body()
+	if mesh == null:
+		mesh = body_mesh()
 	if mesh == null:
 		return
 	var texture: Texture2D = outfit.body_texture if outfit != null else null
