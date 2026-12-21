@@ -473,6 +473,26 @@ Ogni passo ha un controllo di fine e, quando cambia ciò che si vede, uno screen
 | 12 | Passaggio prestazioni: profilo su GTX 1660 (o equivalente), rientro nei budget 5.5 | Profilo allegato |
 | 13 | Verifica del livello: raggiungibilità (nessun Passo richiesto sul percorso), uscite dalle arene, nessun punto che intrappoli, percorso giocato a freddo | Lista in `production/qa/` |
 
+### Stato del blockout (21 dicembre 2026)
+
+Costruito in `src/levels/stillmere/` (`stillmere_world.tscn`, dati in `data/`, copia del JSON e dell'R16 del generatore). Tutto è costruito a runtime dal JSON: rilanciare `gen_layout.py` e copiare i due file in `data/` cambia il livello.
+
+| Passo | Stato | Note |
+| --- | --- | --- |
+| 0 | Fatto | Terrain3D carica; servono `git lfs pull` per le librerie native |
+| 1 | **Da fare** | Stanza delle metriche: la tabella 5.1 resta da misurare con il controller vero |
+| 2 | Fatto | R16 importato in 36 regioni da 256 m; il giocatore si ferma sul terreno (verificato) |
+| 3 | Parziale | Piano d'acqua a Y = 0; manca il rallentamento per profondità (Area3D per zona) |
+| 4 | Fatto | 48 POI come `Marker3D` nel gruppo `poi` (metadati quests, dialogue, lore), percorsi come `Path3D` con nastro; passerelle con collisione a 0,35 m sopra l'acqua |
+| 5, 6, 7, 9, 10 | Parziale | Villaggio a scatole, radura dell'hodag (6 tronchi, 26 ceppi, 3 pozze, leva), guado del kappa, Hollow (7 isole, 4 relitti, 8 pali, 5 canne gialle come `Area3D` nel gruppo `fever_fog`); mancano mostri segnaposto, trigger di scena, trappola e paratie |
+| 8 | Non fatto | Boschi dell'uomo selvatico: solo percorsi e POI |
+| 11 | Non fatto | Preset di luce: c'è un solo ambiente con nebbia |
+| 12, 13 | Parziale | Verifica automatica in `tools/godot/verify_stillmere.gd`; profilo su GTX 1660 non fatto |
+
+Nodo `ArenaState` (`StillmereArenaState`): stato delle tre sorgenti (`alive`, `quiet`), con salvataggio delle sole variazioni. Prove: `tests/unit/levels/` (9 test), `verify_stillmere.gd` (48 POI, giocatore a 0,00 m dal terreno), cinque screenshot in `production/qa/evidence/stillmere/` (renderer Compatibility su llvmpipe: Terrain3D con Forward+ va in crash su questo software renderer; il terreno ha la scacchiera di default perché non ci sono ancora strati di texture).
+
+**Risultato della verifica sul percorso critico.** Pendenza massima 32° (limite 40°), 0 m di acqua profonda, ma **429 m di guado** (0,4-1,3 m): 237 m nel tratto 5 (pista del cervo, che segue lo Slow) e 163 m nel tratto 6. Il guado costa il 35% di velocità e vieta lo sprint: circa 40 secondi in più sull'intero percorso. È accettabile solo se voluto: da decidere (alzare il letto del torrente lungo la pista o accettare il guado come ritmo).
+
 **Cosa non costruire finché lo slice non gira:** rocca, mulino, kelpie, rusalka, anguana, secondarie diverse da S-AQ3. Trappola dell'hodag e paratie sono nello slice ma vengono dopo la versione base degli scontri (passi 7 e 10).
 
 ---
