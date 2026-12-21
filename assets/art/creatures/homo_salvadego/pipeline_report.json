@@ -1,0 +1,367 @@
+{
+ "id": "homo_salvadego",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 12.1,
+   "result": {
+    "step": "prep",
+    "tris_raw": 491666,
+    "welded_verts": 76677,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 1.8312,
+    "height_total_m": 2.1,
+    "tris_high": 491666,
+    "dimensions_m": [
+     0.703,
+     0.537,
+     1.147
+    ],
+    "seconds": 9.5
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 8.2,
+   "result": {
+    "step": "decimate",
+    "tris_before": 491666,
+    "tris_low": 88402,
+    "opposite_face_edges": 2967,
+    "protected_faces_before": 163067,
+    "ratio_protected": 0.3295,
+    "ratio_rest": 0.1104,
+    "edges": 132603,
+    "seconds": 6.2
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 9.6,
+   "result": {
+    "head_faces": 21342,
+    "scala_testa": 0.613,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 112.8,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.05305,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Homo_Salvadego_N.png",
+     "basecolor": "//..\\textures\\T_Homo_Salvadego_BC.png",
+     "roughness": "//..\\textures\\T_Homo_Salvadego_R.png",
+     "ao": "//..\\textures\\T_Homo_Salvadego_AO.png"
+    },
+    "saved": "C:\\Dev\\hc_work\\out\\homo_salvadego\\_work\\homo_salvadego_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 5.1,
+   "result": {
+    "ok": true,
+    "material": "M_Homo_Salvadego",
+    "maps": {
+     "basecolor": "T_Homo_Salvadego_BC.png",
+     "roughness": "T_Homo_Salvadego_R.png",
+     "ao": "T_Homo_Salvadego_AO.png",
+     "normal": "T_Homo_Salvadego_N.png"
+    },
+    "assigned": [
+     "homo_salvadego"
+    ],
+    "saved": "C:\\Dev\\hc_work\\out\\homo_salvadego\\_work\\homo_salvadego_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Homo_Salvadego"
+    ],
+    "images": [
+     "//textures\\T_Homo_Salvadego_AO.png",
+     "//textures\\T_Homo_Salvadego_BC.png",
+     "//textures\\T_Homo_Salvadego_N.png",
+     "//textures\\T_Homo_Salvadego_R.png"
+    ],
+    "tris": 88402
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 15.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: homo_salvadego (3 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": -0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "homo_salvadego",
+      "tri_pairs": 3
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "homo_salvadego": {
+      "verts": 44139,
+      "faces": 88402,
+      "tris": 88402,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.3,
+      "uv_coverage_pct": 8.1
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "homo_salvadego": {
+      "LOD0": 88402,
+      "LOD1": 44200,
+      "LOD2": 17680
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego.glb",
+      "ok": true,
+      "kb": 32552.0,
+      "objects": [
+       "homo_salvadego"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 88402,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego.glb",
+    "bytes": 33333232,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 88402,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.287708,
+      0.9830561,
+      2.1000304
+     ],
+     "center_m": [
+      3.0040740966796875e-05,
+      -3.992021083831787e-05,
+      1.0500095018412594
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 88402,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.287708,
+      0.9830561,
+      2.1000304
+     ],
+     "center_m": [
+      3.0040740966796875e-05,
+      -3.992021083831787e-05,
+      1.0500095018412594
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego_LOD1.glb",
+      "ok": true,
+      "kb": 30333.1,
+      "objects": [
+       "homo_salvadego_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 44200,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego_LOD2.glb",
+      "ok": true,
+      "kb": 29209.3,
+      "objects": [
+       "homo_salvadego_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 17680,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 6.0,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_clay_34.png",
+     "C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_color_34.png",
+     "C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_clay_laterale.png",
+     "C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 88402,
+ "dimensions_m": [
+  1.287708,
+  0.9830561,
+  2.1000304
+ ],
+ "seconds": 193.0
+}

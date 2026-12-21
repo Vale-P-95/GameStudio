@@ -2,9 +2,11 @@
 class_name SlingStone
 extends Hitbox
 
+const DEFAULT_GRAVITY_SCALE := 0.3
+
 @export var speed: float = 28.0
 @export var lifetime: float = 2.0
-@export var gravity_scale: float = 0.3
+@export var gravity_scale: float = DEFAULT_GRAVITY_SCALE
 
 var velocity := Vector3.ZERO
 var _age := 0.0
@@ -34,6 +36,16 @@ static func create(
 	stone.add_child(mesh)
 	stone.attack = attack_data
 	return stone
+
+
+## The point to throw at so a stone thrown at `speed` drops onto `target`.
+## Lifts the target by the fall over the flight time (small at sling speeds).
+static func lead_for_drop(
+	origin: Vector3, target: Vector3, speed: float, gravity := DEFAULT_GRAVITY_SCALE
+) -> Vector3:
+	var flight := origin.distance_to(target) / maxf(speed, 0.01)
+	var drop := 0.5 * 9.8 * gravity * flight * flight
+	return target + Vector3.UP * drop
 
 
 func _ready() -> void:
