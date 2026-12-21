@@ -158,11 +158,22 @@ def economy(cat: dict) -> list[str]:
     issues = []
     e = cat["economy"]
     f = e["faucets_per_land"]
+    pr = cat.get("page_rewards")
     base = f["sell_materials"]["value_per_land"] + f["side_quests"]["value_per_land"] + f["found_purses"]["value_per_land"]
-    pages = 5 * f["page_pay"]["value"]
+    if pr:
+        m = pr["model"]
+        n_pages = m["pages_per_land"]
+        pages = n_pages * pr["catalogued"]["coins"]
+        n_complete = round(n_pages * m["complete_share"])
+        discount = min(n_complete, pr["complete"]["discount_max_pages"]) * pr["complete"]["artisan_discount_pct"] / 100
+        free_items = pr["land_complete"]["free_major_items"]
+        print(f"\nMonete per terra ({n_pages} pagine catalogate, {n_complete} complete: sconto {discount:.0%} dall'artigiano)")
+    else:
+        pages = 5 * f["page_pay"]["value"]
+        discount, free_items = 0.0, 0
+        print("\nMonete per terra (5 pagine catalogate per terra, paga per pagina SOSPESA)")
     lo, hi = e["artisan_major_items"]["price_range"]
     up = cat["grades"]["upgrade"]
-    print("\nMonete per terra (5 pagine catalogate per terra, paga per pagina SOSPESA)")
     k = e.get("scale_per_land", 0.0)
     for land in range(1, 8):
         scale = 1 + k * (land - 1)
@@ -170,12 +181,19 @@ def economy(cat: dict) -> list[str]:
         upgrades = sum(u["coins"] for i, u in enumerate(up) if u and u["min_land"] == land) * 3  # head, haft, binding
         travel = 10 * e["prices"]["boatman_travel"]
         spare = income - upgrades - travel
-        major = spare / ((lo + hi) / 2 * scale)
-        print(f"  T{land}: entrate {income}, gradi {upgrades}, viaggi {travel}, resta {spare} = {major:.1f} oggetti maggiori")
+        price = (lo + hi) / 2 * scale
+        major = spare / price
+        with_pages = spare / (price * (1 - discount))
+        line = f"  T{land}: entrate {income}, gradi {upgrades}, viaggi {travel}, resta {spare} = {major:.1f} oggetti maggiori"
+        if pr:
+            line += f", {with_pages:.1f} con lo sconto, {with_pages + free_items:.1f} a terra completa"
+        print(line)
         if major >= 2.5:
             issues.append(f"terra {land}: si comprano quasi tutti gli oggetti maggiori, la scelta sparisce")
         if major < 0.5 and land > 1:
             issues.append(f"terra {land}: non resta nulla per gli oggetti maggiori")
+        if pr and with_pages + free_items > e["artisan_major_items"]["per_land"][1]:
+            issues.append(f"terra {land}: a terra completa si comprano più oggetti maggiori di quanti l'artigiano ne abbia")
     return issues
 
 

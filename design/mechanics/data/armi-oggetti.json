@@ -1688,7 +1688,7 @@
    "page_pay": {
     "value": 10,
     "per": "pagina catalogata",
-    "status": "SOSPESO: dipende dalla Cancelleria"
+    "status": "sostituita da page_rewards.catalogued (gratitudine di chi vive con la creatura, non dipende dalla Cancelleria)"
    },
    "sell_materials": {
     "value_per_land": 60
@@ -1736,6 +1736,34 @@
   "scale_per_land": 0.25,
   "scale_note": "Entrate e prezzo degli oggetti maggiori crescono del 25% per terra; i materiali comuni no."
  },
+ "page_rewards": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §14",
+  "rule": "Ogni ricompensa si prende una volta sola per pagina, mai ripetibile (D-022). Paga chi vive con la creatura, non un'istituzione. Nessuna parte del corpo (D-020).",
+  "catalogued": {
+   "coins": 10,
+   "from": "la comunità che vive con la creatura (villaggio, barcaioli, pastori)",
+   "scaled": true
+  },
+  "complete": {
+   "artisan_discount_pct": 5,
+   "discount_max_pages": 4,
+   "gift": "un fascio di materiali comuni della terra, valore circa 12 monete",
+   "gift_value": 12,
+   "note": "lo sconto vale sugli oggetti maggiori dell'artigiano della stessa terra"
+  },
+  "land_complete": {
+   "condition": "tutte le pagine della terra complete, Warden compreso",
+   "reward": "l'artigiano principale fa un oggetto maggiore a scelta senza monete, solo materiali",
+   "free_major_items": 1
+  },
+  "model": {
+   "pages_per_land": 5,
+   "complete_share": 0.6,
+   "land_complete_share": 0.3,
+   "note": "Ipotesi per lo script: 5 pagine per terra, il 60% complete, un giocatore su tre completa tutta la terra."
+  },
+  "scale_note": "La scala per terra segue le terre giocate, non il nome: nell'atto II la seconda terra può essere Cedar Deep, le Hollow Plains o le Eight Vales."
+ },
  "progression": {
   "source": "design/mechanics/armi-oggetti-valuta.md §12 (proposta di Ispirazioni, design/mechanics/proposte-progressione-wren.md)",
   "complete_page": "tutte le righe della pagina scritte, viste e udite; una riga solo per scelta conta se scritta",
@@ -1752,7 +1780,8 @@
   "worn_trait_damage_cap_pct": 12,
   "encounter_files": [
    "design/mechanics/data/incontri-slice.json",
-   "design/mechanics/data/incontri-cedar-deep.json"
+   "design/mechanics/data/incontri-cedar-deep.json",
+   "design/mechanics/data/incontri-comuni.json"
   ]
  },
  "coat": {
