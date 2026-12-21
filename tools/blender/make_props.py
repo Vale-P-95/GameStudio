@@ -113,6 +113,41 @@ def make_rock():
     return obj
 
 
+def make_tree():
+    """Living wood tree: straight trunk and three rounded crown masses (bibbia visiva, sez. 5)."""
+    obj, mesh = new_mesh("prop_tree")
+    bm = bmesh.new()
+    sides = 6
+    rings = [(0.0, 0.5), (4.0, 0.35)]
+    verts = [[bm.verts.new((math.cos(math.tau * i / sides) * r, math.sin(math.tau * i / sides) * r, z))
+              for i in range(sides)] for z, r in rings]
+    for i in range(sides):
+        bm.faces.new((verts[0][i], verts[0][(i + 1) % sides], verts[1][(i + 1) % sides], verts[1][i]))
+    for (x, y, z, r) in [(0.0, 0.0, 6.5, 2.6), (1.4, 0.6, 8.4, 2.0), (-1.2, -0.8, 9.6, 1.8)]:
+        ret = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+        bmesh.ops.translate(bm, verts=ret["verts"], vec=(x, y, z))
+    bark, crown, shade = hexc("#5A4A38"), hexc("#5F7B47"), hexc("#4F6B3F")
+    paint(mesh, bm, lambda co, f: bark if co.z < 4.1 and abs(co.x) < 0.6 and abs(co.y) < 0.6 else (crown if co.z > 8.0 else shade))
+    return obj
+
+
+def make_stump():
+    """Cut stump: pale cut top (#C9A06A) on dark bark (#5A4A38)."""
+    obj, mesh = new_mesh("prop_stump")
+    bm = bmesh.new()
+    sides = 8
+    rings = [(0.0, 0.95), (0.15, 0.8), (0.8, 0.7)]
+    verts = [[bm.verts.new((math.cos(math.tau * i / sides) * r, math.sin(math.tau * i / sides) * r, z))
+              for i in range(sides)] for z, r in rings]
+    for a, b in zip(verts, verts[1:]):
+        for i in range(sides):
+            bm.faces.new((a[i], a[(i + 1) % sides], b[(i + 1) % sides], b[i]))
+    bm.faces.new(list(reversed(verts[-1])))
+    bark, cut = hexc("#5A4A38"), hexc("#C9A06A")
+    paint(mesh, bm, lambda co, f: cut if f.normal.z > 0.9 else bark)
+    return obj
+
+
 def export(obj, path):
     for o in bpy.data.objects:
         o.select_set(o is obj)
@@ -124,6 +159,7 @@ def export(obj, path):
 
 if __name__ == "__main__":
     out = sys.argv[-1]
-    for fn, name in ((make_cedar, "prop_cedar"), (make_reed, "prop_reed"), (make_rock, "prop_rock")):
+    for fn, name in ((make_cedar, "prop_cedar"), (make_reed, "prop_reed"), (make_rock, "prop_rock"),
+                     (make_tree, "prop_tree"), (make_stump, "prop_stump")):
         reset()
         export(fn(), f"{out}/{name}.glb")

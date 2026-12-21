@@ -15,6 +15,7 @@ const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
 const TERRAIN_TEXTURE_SIZE := 64
+const TERRAIN_TEXTURE_DIR := "res://assets/art/environments/terrain"
 ## Slope (0-1) above which the auto shader shows the hill layer.
 const TERRAIN_AUTO_SLOPE := 1.0
 ## A scene trigger is never smaller than this (m).
@@ -225,11 +226,20 @@ func _make_terrain_assets() -> Terrain3DAssets:
 	for i in layers.size():
 		var asset := Terrain3DTextureAsset.new()
 		asset.name = layers[i][0]
-		asset.albedo_texture = _flat_texture(layers[i][1], true)
-		asset.normal_texture = _flat_texture(Color(0.5, 0.5, 1.0), false)
+		asset.albedo_texture = _layer_texture(layers[i][0], "albedo", layers[i][1], true)
+		asset.normal_texture = _layer_texture(layers[i][0], "normal", Color(0.5, 0.5, 1.0), false)
 		asset.uv_scale = 0.05
 		assets.set_texture_asset(i, asset)
 	return assets
+
+
+## The painted texture of a ground layer (tools/art/make_terrain_textures.py), or the flat
+## fallback when the file is missing. Albedo and normal must share one size for Terrain3D.
+func _layer_texture(layer: String, kind: String, color: Color, noisy: bool) -> Texture2D:
+	var path := "%s/terrain_%s_%s.png" % [TERRAIN_TEXTURE_DIR, layer, kind]
+	if ResourceLoader.exists(path):
+		return load(path)
+	return _flat_texture(color, noisy)
 
 
 func _flat_texture(color: Color, noisy: bool) -> ImageTexture:

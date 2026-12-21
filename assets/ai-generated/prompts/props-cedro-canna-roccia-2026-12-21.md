@@ -10,3 +10,7 @@ Environment prop design sheet for a stylized 3D fantasy open-world game, hand-pa
 ## Modelli
 
 I tre glb sono modellati a mano con `tools/blender/make_props.py` (bpy 5.3 da pip, senza Blender installato), non generati: cedro 88 triangoli, canna 27, roccia 20. Colori a vertice dalla palette; le istanze li moltiplicano con tinte quasi bianche.
+
+## Aggiunta: albero del bosco e ceppo
+
+Albero vivo (tronco diritto, tre masse tonde, `#5F7B47`/`#4F6B3F`, 72 triangoli) e ceppo tagliato (cima chiara `#C9A06A` su corteccia `#5A4A38`, 38 triangoli) da `design/art/stillmere-bibbia-visiva.md` sez. 5, modellati con lo stesso script. Nessuna nuova generazione Higgsfield. Le texture di terreno sono dipinte in modo procedurale da `tools/art/make_terrain_textures.py` (rumore periodico filtrato, pennellate e grana di carta): niente crediti.
