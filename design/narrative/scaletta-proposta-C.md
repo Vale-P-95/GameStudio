@@ -82,7 +82,7 @@ In ogni terra, quattro scene fisse:
 
 1. **L’arrivo.** Cosa c’è sopra la sorgente, e chi ne vive.
 2. **Fuori posto.** Due o tre creature minori che fanno danni cercando il loro luogo. Il libro dice dove si nascondono, mai da dove vengono.
-3. **Il Custode.** È il più grande e il più fuori posto di tutti.
+3. **Il Warden.** È il più grande e il più fuori posto di tutti.
 4. **La versione.** Qualcuno racconta la notte della fuga, e chiede a Wren se ne sa qualcosa.
 
 Per terra:

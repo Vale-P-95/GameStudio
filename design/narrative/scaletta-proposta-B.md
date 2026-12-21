@@ -37,7 +37,7 @@ Stillmere.
 2. I boscaioli e il verso al tramonto.
 3. Le tracce, la tana. Vicino, una rete tagliata e un picchetto di ferro: qualcuno ha già provato.
 4. Scontro nella radura.
-5. La formula. Primo Passo.
+5. La formula. Primo Passage.
 
 Prima versione della notte, dai barcaioli: “Gente a cavallo è passata prima delle bestie.”
 
@@ -81,7 +81,7 @@ In ogni terra, quattro scene fisse:
 
 1. **L’arrivo.** Cosa ha fatto la guerra a questa terra: uomini partiti, strade chiuse, grano requisito.
 2. **La corsa.** Due o tre creature minori, contese con i cacciatori. Chi ha i racconti arriva prima.
-3. **Il Custode.** Wren e i cacciatori lo vogliono entrambi. Tessel compare, sempre un passo avanti o indietro.
+3. **Il Warden.** Wren e i cacciatori lo vogliono entrambi. Tessel compare, sempre un passo avanti o indietro.
 4. **La versione.** Qualcuno racconta la notte del furto a modo suo.
 
 Per terra:
@@ -117,8 +117,8 @@ Scrivenhold. Pausa.
 
 ### Capitolo 9. La terza terra
 
-1. Il re è arrivato prima: il Custode di questa terra è già nel Muster.
-2. La terra senza il suo Custode.
+1. Il re è arrivato prima: il Warden di questa terra è già nel Muster.
+2. La terra senza il suo Warden.
 3. Wren e Tessel salvano le creature minori rimaste.
 4. Torna la scelta dell’uomo selvatico.
 
@@ -127,10 +127,10 @@ Scrivenhold. Pausa.
 I Narrows.
 
 1. Le due rive sono divise: una vuole il re, l’altra no.
-2. Il re porta il Custode preso e lo usa contro la riva che resiste.
+2. Il re porta il Warden preso e lo usa contro la riva che resiste.
 3. La gente comincia a temere tutte le creature, anche quelle di Wren.
 4. La prova del Bakunawa, con le due rive insieme.
-5. Tessel decide se il suo Custode entra nel Bestiario o resta libero.
+5. Tessel decide se il suo Warden entra nel Bestiario o resta libero.
 
 ### Capitolo 11. Tracce sul ghiaccio
 
@@ -162,7 +162,7 @@ Il campo del re. Finale.
 ### Epilogo
 
 1. Il Muster vuoto viene riportato dov’era la sua carta: restituito, non distrutto.
-2. I Custodi tornano alle loro terre. Le ostili entrano nel Bestiario.
+2. I Warden tornano alle loro terre. Le ostili entrano nel Bestiario.
 3. Ostrand resta vivo, senza esercito.
 4. Scrivenhold. Wren legge. Pim ascolta.
 

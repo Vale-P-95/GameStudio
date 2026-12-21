@@ -18,7 +18,7 @@ Decisioni già prese che restano:
 
 - Le creature nascono dalle sorgenti di inchiostro vivo, già con la loro forma (D-042, D-046).
 - Ogni creatura ha una forma sola. I racconti servono a Wren per trovarla, affrontarla e conoscerla (D-046).
-- Sette terre, un Custode per terra, un solo finale, nomi in inglese o inventati.
+- Sette terre, un Warden per terra, un solo finale, nomi in inglese o inventati.
 - Wren, apprendista rilegatore. La Compilatrice muore nel prologo.
 
 Cosa cambia: chi è l’avversario, perché le creature sono uscite, perché vanno riportate indietro.
@@ -61,13 +61,13 @@ Le tre proposte rispondono a quella domanda in una riga.
 - Le neutre e le buone sono prede. Nel libro il Divoratore non le raggiunge.
 - Ogni creatura che il Divoratore mangia lo rende più forte e gli dà la sua abilità. Ogni creatura salvata dà quella abilità a Wren.
 
-**L’avversario.** Il Divoratore non parla e non ha piani: ha fame. Il giocatore lo incontra in ogni terra come una presenza: carcasse d’inchiostro, villaggi vuoti, il Custode della terra che si nasconde. Ogni tanto lo vede da lontano. È una corsa: se Wren arriva tardi a una creatura minore, la trova mangiata, e alla fine il Divoratore userà la sua abilità.
+**L’avversario.** Il Divoratore non parla e non ha piani: ha fame. Il giocatore lo incontra in ogni terra come una presenza: carcasse d’inchiostro, villaggi vuoti, il Warden della terra che si nasconde. Ogni tanto lo vede da lontano. È una corsa: se Wren arriva tardi a una creatura minore, la trova mangiata, e alla fine il Divoratore userà la sua abilità.
 
 **I tre atti.**
 
 1. **Raccogliere.** Stillmere. Wren crede a un’evasione e ricattura le prime creature come fuggiasche. Alla fine dell’atto vede il Divoratore mangiare una creatura che lui stava inseguendo. Capisce che non stanno scappando dal libro.
-2. **Proteggere.** Le terre, in ordine libero. Le creature buone tornano nel libro da sole se Wren si guadagna la loro fiducia. Le neutre vanno convinte. I Custodi rifiutano: non vogliono nascondersi, vogliono la loro terra. A metà atto il Divoratore mangia un Custode che Wren non ha fatto in tempo a convincere (sempre lo stesso, deciso dalla storia).
-3. **Legare.** Wren scopre come fu legato la prima volta: non da un uomo solo, ma con tutte le creature insieme. Torna dai Custodi a chiedere aiuto, e l’aiuto che riceve dipende da come ha trattato le loro terre. Scontro finale nella città vuota sul mare.
+2. **Proteggere.** Le terre, in ordine libero. Le creature buone tornano nel libro da sole se Wren si guadagna la loro fiducia. Le neutre vanno convinte. I Warden rifiutano: non vogliono nascondersi, vogliono la loro terra. A metà atto il Divoratore mangia un Warden che Wren non ha fatto in tempo a convincere (sempre lo stesso, deciso dalla storia).
+3. **Legare.** Wren scopre come fu legato la prima volta: non da un uomo solo, ma con tutte le creature insieme. Torna dai Warden a chiedere aiuto, e l’aiuto che riceve dipende da come ha trattato le loro terre. Scontro finale nella città vuota sul mare.
 
 **Colpi di scena.**
 
@@ -75,16 +75,16 @@ Le tre proposte rispondono a quella domanda in una riga.
 - **Il libro è un’arca.** Le pagine dicevano solo il pericolo perché lo scrivano scriveva in fretta, con il Divoratore alle spalle. Non è una menzogna: è fretta e paura.
 - **Wren è una pagina** (resta, se piace). La Compilatrice sapeva che la voce le stava cedendo e ha scritto un lettore che il Divoratore non può mangiare, perché non è fatto di carne. Le è costato la voce: per questo quella notte non è arrivata in fondo.
 
-**Finale.** Il Divoratore non si può uccidere: è inchiostro. Va legato di nuovo, e la sua pagina va scritta per intero, non con una parola sola. Wren la scrive durante lo scontro, riga per riga, usando ciò che ha imparato su di lui nelle sette terre. Poi diventa il nuovo lettore. Con il Divoratore legato, il libro non serve più da rifugio: i Custodi tornano alle loro terre, le ostili restano legate.
+**Finale.** Il Divoratore non si può uccidere: è inchiostro. Va legato di nuovo, e la sua pagina va scritta per intero, non con una parola sola. Wren la scrive durante lo scontro, riga per riga, usando ciò che ha imparato su di lui nelle sette terre. Poi diventa il nuovo lettore. Con il Divoratore legato, il libro non serve più da rifugio: i Warden tornano alle loro terre, le ostili restano legate.
 
 **Cosa cambia nei personaggi.**
 
 - **Ostrand** non è più un funzionario. Diventa un cacciatore che ha perso qualcuno e vuole le creature morte, tutte: è l’uomo che ha torto per una buona ragione. Oppure sparisce.
-- **Tessel** non taglia più il filo. È una ragazza dei Narrows che vuole il suo Custode fuori dal libro, e ostacola Wren perché non crede al Divoratore finché non lo vede.
+- **Tessel** non taglia più il filo. È una ragazza dei Narrows che vuole il suo Warden fuori dal libro, e ostacola Wren perché non crede al Divoratore finché non lo vede.
 - **L’Autore** resta: è lo scrivano della città sul mare. La sua statua e la sua pagina restano come indizi.
 - **Pim, Bren, i signori delle terre** restano come sono.
 
-**Cosa si salva.** Le sette terre e i Custodi. Quasi tutte le missioni secondarie. La catena delle sorgenti. L’origine del nunda e la città sul mare. Lo scontro finale nella città vuota. Vanno riscritti: le missioni della Cancelleria (F-05, F-06, F-07), l’ispezione e l’offerta di Ostrand, Pulpwater Mill.
+**Cosa si salva.** Le sette terre e i Warden. Quasi tutte le missioni secondarie. La catena delle sorgenti. L’origine del nunda e la città sul mare. Lo scontro finale nella città vuota. Vanno riscritti: le missioni della Cancelleria (F-05, F-06, F-07), l’ispezione e l’offerta di Ostrand, Pulpwater Mill.
 
 **Punti forti.** Si spiega in una riga. Dà un motivo per riportare indietro anche le creature buone. Il nemico si vede e fa paura. Ogni creatura salvata conta due volte: un’abilità per Wren, una in meno per lui.
 
@@ -105,7 +105,7 @@ Le tre proposte rispondono a quella domanda in una riga.
 **I tre atti.**
 
 1. **Raccogliere.** Wren ricattura le prime creature e scopre che qualcun altro fa lo stesso. Alla fine dell’atto una creatura che lui stava studiando viene presa davanti ai suoi occhi e ricompare con i colori del re.
-2. **La corsa.** Le terre, in ordine libero. In ogni terra si arriva prima o dopo i cacciatori: chi conosce il racconto trova la creatura prima. Tessel, tradita dal re, passa dalla parte di Wren. A metà atto il re prende un Custode e lo usa contro una città.
+2. **La corsa.** Le terre, in ordine libero. In ogni terra si arriva prima o dopo i cacciatori: chi conosce il racconto trova la creatura prima. Tessel, tradita dal re, passa dalla parte di Wren. A metà atto il re prende un Warden e lo usa contro una città.
 3. **Sciogliere.** Wren entra nel campo del re per arrivare al Muster. Le creature del Bestiario scelgono se aiutarlo.
 
 **Colpi di scena.**
@@ -114,11 +114,11 @@ Le tre proposte rispondono a quella domanda in una riga.
 - **Il re non può leggere il suo libro.** Chi lega con un ordine ne paga il prezzo: ogni creatura nel Muster gli toglie qualcosa. Alla fine è un uomo vuoto, e il Muster comanda lui.
 - **Wren è una pagina** (resta, se piace): l’unico lettore che il Muster non può prendere.
 
-**Finale.** Wren non brucia il Muster: lo legge ad alta voce, pagina per pagina, con il racconto vero di ogni creatura al posto dell’ordine. Le creature si sciolgono. Le ostili tornano nel Bestiario, i Custodi alle loro terre. Ostrand resta vivo, senza esercito.
+**Finale.** Wren non brucia il Muster: lo legge ad alta voce, pagina per pagina, con il racconto vero di ogni creatura al posto dell’ordine. Le creature si sciolgono. Le ostili tornano nel Bestiario, i Warden alle loro terre. Ostrand resta vivo, senza esercito.
 
 **Cosa cambia nei personaggi.** Ostrand da Correttore diventa re. Tessel da archivista diventa ladra pentita. L’Autore diventa secondario. La Cancelleria non esiste.
 
-**Cosa si salva.** Le terre, i Custodi, le missioni secondarie. Molte scene di Ostrand cambiano poco, con un altro titolo. Vanno riscritti: l’origine del libro, il ruolo dell’Autore, il finale a Scrivenhold.
+**Cosa si salva.** Le terre, i Warden, le missioni secondarie. Molte scene di Ostrand cambiano poco, con un altro titolo. Vanno riscritti: l’origine del libro, il ruolo dell’Autore, il finale a Scrivenhold.
 
 **Punti forti.** Un nemico umano con cui si parla. La corsa dà urgenza a ogni terra e premia chi ascolta i racconti. Facile da spiegare.
 
@@ -150,9 +150,9 @@ Le tre proposte rispondono a quella domanda in una riga.
 
 **Finale.** Wren riapre l’ultima sorgente e lascia all’Autore la scelta: uscire dalla pagina e vedere com’è il mondo senza paura, oppure restare. Il Bestiario resta a Wren, ma diverso: un libro che si apre. Le ostili ci restano, lette ogni giorno. Le altre hanno un luogo, e la gente del luogo ha di nuovo il racconto per viverci accanto.
 
-**Cosa cambia nei personaggi.** Ostrand diventa il signore di una terra, uno dei sette, non il nemico di tutto il gioco. Tessel vuole il suo Custode a casa e ha ragione prima di Wren. L’Autore diventa l’avversario, sempre presente come voce. La Cancelleria non esiste.
+**Cosa cambia nei personaggi.** Ostrand diventa il signore di una terra, uno dei sette, non il nemico di tutto il gioco. Tessel vuole il suo Warden a casa e ha ragione prima di Wren. L’Autore diventa l’avversario, sempre presente come voce. La Cancelleria non esiste.
 
-**Cosa si salva.** Quasi tutto: le terre, i Custodi, i signori locali, le sorgenti (già canone), la catena S-X1, la restituzione dei Custodi, l’Autore e la sua pagina, la lettura alla sosta, che qui diventa il momento in cui la voce parla. Vanno riscritti: il prologo, le scene di Ostrand, le missioni della Cancelleria.
+**Cosa si salva.** Quasi tutto: le terre, i Warden, i signori locali, le sorgenti (già canone), la catena S-X1, la restituzione dei Warden, l’Autore e la sua pagina, la lettura alla sosta, che qui diventa il momento in cui la voce parla. Vanno riscritti: il prologo, le scene di Ostrand, le missioni della Cancelleria.
 
 **Punti forti.** È la più originale: non conosco un gioco di creature in cui la colpa è del protagonista e la guida è l’avversario. Non servono nemici umani. Usa al massimo ciò che è già scritto. Le creature buone, neutre e cattive hanno ognuna un esito diverso e chiaro.
 
@@ -169,7 +169,7 @@ Dalla quinta tornata di `docs/IDEAS.md` (I-62 a I-72), ecco dove entrano. Sono s
 | I-66 Un avversario con ragioni condivisibili, che vuole il libro chiuso | In A è Ostrand il cacciatore. In C è l’Autore |
 | I-67 La causa è interna: la prima pagina | In A (il Divoratore rompe la sua pagina) e in C (la voce del libro) |
 | I-71 Wren è un lettore, non il padrone del libro | In tutte e tre: il libro non è suo, lo legge soltanto |
-| I-72 Ogni Custode riportato chiede qualcosa a Wren | In C, alla riapertura di ogni sorgente. In A, quando i Custodi decidono se aiutarlo |
+| I-72 Ogni Warden riportato chiede qualcosa a Wren | In C, alla riapertura di ogni sorgente. In A, quando i Warden decidono se aiutarlo |
 | I-64 Il nome vero | In A: la pagina intera del Divoratore finisce con il suo nome. Da valutare con le meccaniche |
 | I-63, I-68 Il libro sbaglia, classificare imprigiona | Scartate come trama: chiedono che la pagina cambi la creatura, cosa esclusa da D-046 |
 | I-69 Leggere a qualcuno che ascolta | In tutte: Pim ascolta la lettura alla sosta |
@@ -179,7 +179,7 @@ Somiglianze da tenere d’occhio, segnalate dalla stessa sessione: storie in cui
 
 ## Cosa consiglio
 
-**A come spina dorsale, con il finale di C.** Il Divoratore dà subito un motivo chiaro e visibile per riportare indietro le creature, comprese le buone, e toglie ogni ufficio dalla storia. Da C prenderei una cosa sola: dopo che il Divoratore è legato, i Custodi tornano alle loro sorgenti, così il viaggio lascia il mondo diverso da come l’ha trovato.
+**A come spina dorsale, con il finale di C.** Il Divoratore dà subito un motivo chiaro e visibile per riportare indietro le creature, comprese le buone, e toglie ogni ufficio dalla storia. Da C prenderei una cosa sola: dopo che il Divoratore è legato, i Warden tornano alle loro sorgenti, così il viaggio lascia il mondo diverso da come l’ha trovato.
 
 Se invece Valerio vuole un avversario umano con cui parlare, la scelta è B, sapendo che è la meno originale.
 

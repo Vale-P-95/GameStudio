@@ -20,7 +20,7 @@ Si può costruire adesso.
 | Creature | Hodag (caccia), kappa (si vince con un inchino), Tarantasio (grande scontro), uomo selvatico (si parla). Una forma sola per ognuna (D-046) |
 | Personaggi | Wren, Pim, l’uomo selvatico, la Compilatrice nel prologo |
 | Missioni | M-01 Il primo nome sulla pagina, M-02 Sai di libro, M-04 Il drago del lago |
-| Gesti e poteri | Catalogare. Due Passi: hodag e kappa |
+| Gesti e poteri | Catalogare. Due Passage: hodag e kappa |
 | Bestiario | Tre pagine che si riempiono, più quella dell’uomo selvatico. Le righe dicono dove trovare la creatura e come affrontarla |
 | Sosta | La lettura ad alta voce come salvataggio. Pim ascolta |
 | Scelta | Catalogare o no l’uomo selvatico |
