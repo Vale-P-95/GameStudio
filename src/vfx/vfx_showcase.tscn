@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/vfx/vfx_showcase.gd" id="1_showcase"]
+[ext_resource type="Shader" path="res://assets/art/shaders/vfx_wind_sway.gdshader" id="2_wind"]
+[ext_resource type="Material" path="res://src/vfx/wind_foliage.tres" id="3_foliage"]
+[ext_resource type="Shader" path="res://assets/art/shaders/storybook_water.gdshader" id="5_water"]
+[ext_resource type="PackedScene" path="res://src/vfx/fire.tscn" id="6_fire"]
+[ext_resource type="PackedScene" path="res://src/vfx/falling_leaves.tscn" id="7_leaves"]
+[ext_resource type="PackedScene" path="res://src/vfx/drifting_fog.tscn" id="8_fog"]
+[ext_resource type="PackedScene" path="res://src/vfx/fireflies.tscn" id="9_flies"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_dusk"]
+sky_top_color = Color(0.26, 0.32, 0.52, 1)
+sky_horizon_color = Color(0.84, 0.64, 0.54, 1)
+ground_bottom_color = Color(0.12, 0.12, 0.16, 1)
+ground_horizon_color = Color(0.6, 0.42, 0.36, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_dusk")
+
+[sub_resource type="Environment" id="Env_dusk"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 4
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.1
+fog_enabled = true
+fog_light_color = Color(0.6, 0.6, 0.66, 1)
+fog_density = 0.006
+
+[sub_resource type="ShaderMaterial" id="Mat_ground"]
+render_priority = 0
+shader = ExtResource("2_wind")
+shader_parameter/base_color = Color(0.3, 0.42, 0.26, 1)
+shader_parameter/tip_color = Color(0.3, 0.42, 0.26, 1)
+shader_parameter/wind_strength = 0.0
+shader_parameter/flutter_strength = 0.0
+shader_parameter/pigment_variation = 0.14
+
+[sub_resource type="ShaderMaterial" id="Mat_bed"]
+render_priority = 0
+shader = ExtResource("2_wind")
+shader_parameter/base_color = Color(0.34, 0.32, 0.27, 1)
+shader_parameter/tip_color = Color(0.34, 0.32, 0.27, 1)
+shader_parameter/wind_strength = 0.0
+shader_parameter/flutter_strength = 0.0
+shader_parameter/pigment_variation = 0.14
+
+[sub_resource type="ShaderMaterial" id="Mat_trunk"]
+render_priority = 0
+shader = ExtResource("2_wind")
+shader_parameter/base_color = Color(0.36, 0.26, 0.2, 1)
+shader_parameter/tip_color = Color(0.36, 0.26, 0.2, 1)
+shader_parameter/wind_strength = 0.0
+shader_parameter/flutter_strength = 0.0
+shader_parameter/pigment_variation = 0.14
+
+[sub_resource type="ShaderMaterial" id="Mat_water"]
+render_priority = 0
+shader = ExtResource("5_water")
+shader_parameter/deep_color = Color(0.25, 0.34, 0.38, 1)
+shader_parameter/shallow_color = Color(0.48, 0.58, 0.6, 1)
+shader_parameter/foam_distance = 0.25
+
+[sub_resource type="ShaderMaterial" id="Mat_grass"]
+render_priority = 0
+shader = ExtResource("2_wind")
+shader_parameter/base_color = Color(0.16, 0.3, 0.16, 1)
+shader_parameter/tip_color = Color(0.5, 0.66, 0.32, 1)
+shader_parameter/wind_strength = 0.12
+shader_parameter/height_min = -0.25
+shader_parameter/height_max = 0.25
+shader_parameter/stiffness = 1.6
+
+[sub_resource type="ShaderMaterial" id="Mat_crown"]
+render_priority = 0
+shader = ExtResource("2_wind")
+shader_parameter/base_color = Color(0.16, 0.28, 0.18, 1)
+shader_parameter/tip_color = Color(0.38, 0.54, 0.28, 1)
+shader_parameter/wind_strength = 0.06
+shader_parameter/wind_speed = 1.1
+shader_parameter/flutter_strength = 0.025
+shader_parameter/height_min = -1.1
+shader_parameter/height_max = 1.1
+shader_parameter/stiffness = 1.0
+
+[sub_resource type="PrismMesh" id="Mesh_blade"]
+material = SubResource("Mat_grass")
+left_to_right = 0.5
+size = Vector3(0.07, 0.5, 0.015)
+subdivide_height = 3
+
+[sub_resource type="MultiMesh" id="Multi_grass"]
+transform_format = 1
+mesh = SubResource("Mesh_blade")
+
+[sub_resource type="SphereMesh" id="Mesh_crown"]
+material = SubResource("Mat_crown")
+radius = 1.3
+height = 2.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_trunk"]
+material = SubResource("Mat_trunk")
+top_radius = 0.14
+bottom_radius = 0.22
+height = 2.6
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_reed"]
+size = Vector3(0.05, 1, 0.05)
+subdivide_height = 4
+
+[sub_resource type="SphereMesh" id="Mesh_bush"]
+radius = 0.5
+height = 0.8
+radial_segments = 12
+rings = 6
+
+[sub_resource type="PlaneMesh" id="Mesh_water"]
+material = SubResource("Mat_water")
+size = Vector2(5.5, 4.5)
+
+[node name="VfxShowcase" type="Node3D" node_paths=PackedStringArray("water", "grass")]
+script = ExtResource("1_showcase")
+water = NodePath("Pond/Water")
+grass = NodePath("Grass")
+grass_holes = Array[Vector4]([Vector4(3.6, 0, -0.3, 2.5), Vector4(0.4, 0, 1.6, 0.8), Vector4(-3.2, 0, -1.5, 0.5)])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_dusk")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5, 0.35, -0.79, 0, 0.91, 0.41, 0.87, -0.2, 0.45, 0, 8, 0)
+light_color = Color(1, 0.8, 0.64, 1)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Ground" type="CSGCombiner3D" parent="."]
+
+[node name="Field" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2)
+size = Vector3(20, 1, 16)
+material = SubResource("Mat_ground")
+
+[node name="PondHole" type="CSGCylinder3D" parent="Ground"]
+transform = Transform3D(1.3, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -0.3)
+operation = 2
+radius = 1.8
+height = 1.2
+sides = 24
+material = SubResource("Mat_bed")
+
+[node name="Grass" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("Multi_grass")
+
+[node name="Tree" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -1.5)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+mesh = SubResource("Mesh_crown")
+
+[node name="CrownSmall" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.9, 2.6, 0.5)
+mesh = SubResource("Mesh_crown")
+
+[node name="FallingLeaves" parent="Tree" instance=ExtResource("7_leaves")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+
+[node name="Reeds" type="Node3D" parent="."]
+
+[node name="ReedA" type="MeshInstance3D" parent="Reeds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -1.2)
+mesh = SubResource("Mesh_reed")
+surface_material_override/0 = ExtResource("3_foliage")
+
+[node name="ReedB" type="MeshInstance3D" parent="Reeds"]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 1.55, 0, -0.95)
+mesh = SubResource("Mesh_reed")
+surface_material_override/0 = ExtResource("3_foliage")
+
+[node name="ReedC" type="MeshInstance3D" parent="Reeds"]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 1.3, 0, -0.8)
+mesh = SubResource("Mesh_reed")
+surface_material_override/0 = ExtResource("3_foliage")
+
+[node name="BushA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.3, -2.6)
+mesh = SubResource("Mesh_bush")
+surface_material_override/0 = SubResource("Mat_crown")
+
+[node name="BushB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 1, 0, 0, 0, 1.3, 6.2, 0.3, -2.8)
+mesh = SubResource("Mesh_bush")
+surface_material_override/0 = SubResource("Mat_crown")
+
+[node name="Pond" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, -0.08, -0.3)
+
+[node name="Water" type="MeshInstance3D" parent="Pond"]
+cast_shadow = 0
+mesh = SubResource("Mesh_water")
+
+[node name="Fire" parent="." instance=ExtResource("6_fire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 1.6)
+
+[node name="DriftingFog" parent="." instance=ExtResource("8_fog")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2.5)
+
+[node name="Fireflies" parent="." instance=ExtResource("9_flies")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.1, -0.5)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.95, 0.31, 0, -0.31, 0.95, 0.4, 2.8, 8.2)
+fov = 60.0

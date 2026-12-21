@@ -99,3 +99,21 @@ func test_skid_uses_the_sprint_brake_when_wren_has_it() -> void:
 	assert_str(PlayerAnimator.clip_for(&"skid", with_clip)).is_equal("Sprint_Stop")
 	assert_str(PlayerAnimator.clip_for(&"skid", without)).is_equal("Jump_Land")
 	assert_str(PlayerAnimator.clip_for(&"roll", with_clip)).is_equal("Roll")
+
+
+func test_third_wave_clips_replace_the_stand_ins() -> void:
+	var all := func(_clip: StringName) -> bool: return true
+	var none := func(_clip: StringName) -> bool: return false
+	var expected := {
+		&"vault": "Vault",
+		&"ledge": "Ledge_Climb",
+		&"slide": "Slide",
+		&"climb": "Climb",
+		&"bow": "Bow",
+		&"use": "Use_Tool",
+		&"hit": "Hit_Front",
+		&"death": "Knock_Down",
+	}
+	for id: StringName in expected:
+		assert_str(PlayerAnimator.clip_for(id, all)).is_equal(expected[id])
+		assert_str(PlayerAnimator.clip_for(id, none)).is_equal(PlayerAnimator.CLIPS[id])
