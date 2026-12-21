@@ -198,6 +198,22 @@ Controllo di correttezza: la voce non mente mai. Dice sempre cose vere e utili p
 - **Cadono:** F-01, F-05, F-07, S-VA2.
 - **Nuove:** una riapertura di sorgente per terra, che è il lavoro più grosso.
 
+## Altri spunti dalla sessione Ispirazioni (I-79 a I-87)
+
+Settima tornata di `docs/IDEAS.md`. Tutte restano proposte finché Valerio non sceglie la trama.
+
+| Idea | Trama | Cosa ne faccio |
+| --- | --- | --- |
+| I-79 Il Divoratore porta i tratti delle creature mangiate, e ogni creatura riportata glieli toglie | A | Presa per le abilità, non per l’aspetto: il Divoratore ha una forma sola (D-046) e usa le mosse delle creature mangiate. Nel finale ha solo quelle che Wren non ha salvato |
+| I-80 Ha fame di una pagina non finita | A | Presa: è il motivo per cui alla fine cerca il libro, e Wren. Si lega a “Wren è una pagina”, se resta |
+| I-81 Un predatore in cima cambia l’ecologia di ogni terra | A | Presa: è già nella tabella delle terre. Le creature minori cambiano tana e orari quando lui è vicino, e il giocatore lo legge dalle tracce |
+| I-82 Tessel rivale ricorrente, che cambia con lo stile del giocatore | B | Presa per B. Utile anche in C, dove Tessel arriva alle sorgenti prima di Wren |
+| I-83 Se il rivale arriva prima, la creatura si recupera dopo: nessun game over | A e B | Presa, ed è la regola che mancava. In A una creatura minore mangiata torna quando il Divoratore viene legato. In B si libera dal Muster nel finale |
+| I-84 La guerra vista dai villaggi | B | Presa: la guerra non si vede mai in campo aperto, solo nei suoi effetti sulle terre |
+| I-85 La colpa del gesto resta nel registro e i personaggi la nominano | C | Presa: Pim, Tessel e Master Bren sanno cosa ha fatto Wren, e lo dicono in momenti diversi |
+| I-86 Sopra ogni sorgente vive una comunità: dilemmi senza cattivo | C | Presa: è il cuore di C. Riaprire una sorgente toglie qualcosa a qualcuno, ogni volta |
+| I-87 Il libro come barca che porta ogni creatura al suo porto | C | Presa: è l’immagine del finale |
+
 ## Il conto del lavoro
 
 | | A. Il Divoratore | B. Due libri | C. La cucitura |
