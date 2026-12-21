@@ -370,7 +370,8 @@ func _process_move(delta: float) -> void:
 		_skid_dir = dir.normalized()
 		_set_state(State.SKID)
 		return
-	var speed := (stats.sprint_speed if sprinting else stats.walk_speed) * environment_speed_scale
+	var pace := stats.stroll_speed if input.walking else stats.walk_speed
+	var speed := (stats.sprint_speed if sprinting else pace) * environment_speed_scale
 	var accel := stats.acceleration * (1.0 if on_floor else stats.air_control)
 	velocity = MovementMath.approach(velocity, dir * speed, accel, delta)
 	_update_facing(dir, sprinting, delta)

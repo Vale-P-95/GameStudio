@@ -29,5 +29,12 @@ static func key_label(action_name: StringName) -> String:
 				code = key_event.keycode
 			return OS.get_keycode_string(code)
 		if event is InputEventMouseButton:
-			return "Mouse %d" % (event as InputEventMouseButton).button_index
+			return mouse_label((event as InputEventMouseButton).button_index)
 	return ""
+
+
+## A readable, translated name for a mouse button ("KEY.MOUSE_3" -> middle click).
+static func mouse_label(button_index: int) -> String:
+	var key := "KEY.MOUSE_%d" % button_index
+	var label := TranslationServer.translate(key)
+	return "Mouse %d" % button_index if label == key else label

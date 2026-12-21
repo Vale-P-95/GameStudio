@@ -4,7 +4,10 @@ class_name PlayerStats
 extends Resource
 
 @export_group("Movement")
+## Normal pace (a brisk jog). The name stays for saved .tres files.
 @export var walk_speed: float = 4.5
+## Slow walk, toggled with the walk key (C).
+@export var stroll_speed: float = 1.8
 @export var sprint_speed: float = 7.5
 @export var acceleration: float = 30.0
 @export var air_control: float = 0.35

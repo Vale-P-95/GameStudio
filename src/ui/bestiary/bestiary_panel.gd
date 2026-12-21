@@ -44,11 +44,16 @@ func _ready() -> void:
 	_book.visible = false
 
 
-func _unhandled_input(event: InputEvent) -> void:
+## The book key is read before the GUI: Tab would otherwise only move the
+## focus between the book's buttons and never close it.
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("bestiary"):
 		toggle()
 		get_viewport().set_input_as_handled()
-	elif is_open() and event.is_action_pressed("ui_cancel"):
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_open() and event.is_action_pressed("ui_cancel"):
 		toggle()
 		get_viewport().set_input_as_handled()
 
