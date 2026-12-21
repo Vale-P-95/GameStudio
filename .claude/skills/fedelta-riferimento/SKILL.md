@@ -70,7 +70,8 @@ blender -b assets/art/creatures/<id>/<id>.blend -P .claude/skills/fedelta-riferi
   --object <Oggetto> --views viste/<id> --out assets/art/creatures/<id>/textures/T_<Nome>_BC.png --res 4096 --apply --save
 ```
 
-- Ogni vista ortografica viene proiettata solo sulle superfici che la guardano e che vede davvero (ray cast), con un
+- Ogni vista ortografica viene proiettata solo sulle superfici che la guardano e che vede davvero (dal 21/12 per texel,
+  con un bake della luce diretta di un sole nella direzione della vista; `--vis vertex` torna al ray cast per vertice), con un
   passaggio morbido tra le viste. Dove nessuna vista arriva (sommità della testa, pancia, interno delle zampe) resta la
   base color cotta da Hunyuan.
 - Controlla `<out>_coverage.png`: bianco = colore dal concept, nero = colore originale. Le zone grigie di passaggio e
@@ -137,5 +138,6 @@ standard §4, affiancati al concept.
 | `scripts/render_views.py` | Blender 5.3 | Render ortografici in luce neutra con l'inquadratura delle viste, per il confronto |
 | `scripts/color_check.py` | Python 3 con numpy e Pillow | Confronta i colori di render e concept zona per zona (CIEDE2000) |
 | `scripts/prova_andata_ritorno.py` | Blender 5.3 | Verifica gli altri due su un oggetto di colore noto |
+| `scripts/fix_roughness.py` | Python 3 con numpy e Pillow | Rialza la roughness quasi a 0 delle basi Hunyuan con un pavimento, anche per zona |
 
 Gli script emettono osservazioni, non verdetti (regola dei helper in `CLAUDE.md`).
