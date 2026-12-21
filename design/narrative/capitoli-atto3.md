@@ -157,7 +157,7 @@ Scrivenhold · circa l’8% · catarsi, quiete
 | Posta in gioco | Tutte le pagine: se la prima resta com’è, ogni riscrittura è nulla. Per Wren: l’ultima riga |
 | Luoghi | La sala senza tetto, la piazza, i gradini della Cancelleria, poi l’Archivio |
 | Chi c’è | Wren, l’Autore, Ostrand, il Simurgh, Tessel oppure Master Bren, Pim |
-| Creatura e racconto | L’Autore: “Just. Eternal. Without error.” Il nunda, seconda pagina del libro: un gattino nella casa di un re, cresciuto fino a svuotare una città |
+| Creatura e racconto | L’Autore: “Just. Eternal. Without error.” Il nunda, seconda pagina del libro: un gattino nella casa di un re, cresciuto fino a terrorizzare e spopolare una città |
 
 **Eventi in ordine**
 
