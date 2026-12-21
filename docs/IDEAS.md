@@ -75,6 +75,38 @@ Prima di adottare una riga di UI controlla la sezione HUD di `design/mechanics/m
 | I-45 | Nel slice solo nuoto, rimandare il barchino se il livello lo consente | Principio di scope (A Short Hike, Cult of the Lamb) | Da verificare con Level design: se Stillmere non dipende dal barchino, si rimanda. Se serve, resta | Level design, Produzione | Media | accettata dal livello: Stillmere non dipende dal barchino (nessun punto del percorso critico lo richiede, tutto è raggiungibile a piedi o a nuoto). Barchino P2: si rimanda dopo lo slice; il viaggio rapido R1-R3 è una dissolvenza con i barcaioli, senza guida della barca. Le meccaniche lo danno come "Sì" nello slice: serve il loro assenso |
 | I-46 | Il prototipo grigio deve divertire in 10 minuti prima di fare arte | Pratica generale di produzione | Un criterio scritto sul combattimento contro l'hodag di cubi: se dopo 10 minuti non è piacevole, si rivede prima di produrre asset | Produzione, Combattimento | Alta | accettata dalla sessione prototipo: prova di 10 minuti con Valerio dopo la PR D del moveset, prima degli asset di Wren |
 
+### Quarta tornata: movimento e combattimento, incontri non letali, progressione (21/12/2026)
+
+#### Movimento, attacco, difesa, oggetti
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-47 | Correre senza barra; un limite di presa solo sulle scalate lunghe | Shadow of the Colossus (presa), Zelda BotW (stamina da evitare) | Niente stamina per corsa e sprint. Solo le scalate lunghe hanno una presa che si consuma, così il movimento resta fluido e si prova meno | Prototipo, Level design | Media | proposta |
+| I-48 | La schivata riuscita apre una finestra di colpo sulla parte segnalata, senza rallentare il tempo | Sekiro, Hollow Knight, Bayonetta (finestra dopo schivata) | Schivare all'ultimo istante dà 1 secondo di danno extra alla parte che la pagina indica. Non si usa il rallentatore, che è firma di Bayonetta | Prototipo, Combattimento | Alta | proposta |
+| I-49 | Attacchi leggeri cancellabili in schivata, attacchi pesanti impegnati | Monster Hunter (impegno), Elden Ring | Un colpo pesante non si annulla ma ha danno e postura alti; i leggeri si annullano in schivata in una finestra breve. Da provare con la tabella dei tempi del prototipo | Prototipo | Alta | proposta |
+| I-50 | Un colpo sul punto giusto fa schizzare inchiostro dorato e fermo immagine di 4 fotogrammi | Monster Hunter, Hades (hit-stop) | Feedback economico e leggibile: schizzo d'oro, scossa piccola, suono secco. Coerente con l'inchiostro unico emissivo | Prototipo, Arte | Alta | proposta |
+| I-51 | Usare un oggetto richiede un gesto impegnato di circa 1 secondo, annullabile in schivata | Monster Hunter (uso degli oggetti), Dragon's Dogma | Niente menu in pausa: ruota rapida a 4 posti, uso a gesto. Bende ed esche vanno preparate prima, non spammate | Prototipo, UI/UX | Media | proposta |
+| I-52 | Si scala solo dove l'inchiostro o una corda segna l'appiglio | Horizon Zero Dawn (appigli gialli), Uncharted | Evita il costo di far scalare ovunque. Gli appigli sono parte del level design e si leggono a colpo d'occhio | Level design, Prototipo | Alta | proposta |
+
+#### Incontri non letali e boss
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-53 | Il patto è offrire la cosa giusta al momento giusto, con la creatura che reagisce | Pokémon Legends Arceus (offrire cibo), Monster Hunter | Il kappa non vuole un menu: vuole l'inchino al momento in cui apre il piatto d'acqua. Reazioni visibili, niente barra di simpatia | Meccaniche, Bestiario | Alta | proposta |
+| I-54 | Ogni creatura ambigua ha almeno due esiti veri, con conseguenze nel registro | The Witcher 3 (il Botchling: liberare o uccidere) | L'esito si decide dalla conoscenza accumulata e finisce nel registro di fatti. Coerente con "ogni creatura ha la sua via" | Bestiario, Narrativa | Alta | proposta |
+| I-55 | Un boss fa tre domande, una per fase, e l'ultima combina le prime due | Hollow Knight, Sekiro | Per Tarantasio: fase 1 lettura dei segnali, fase 2 uso del terreno, fase 3 le due insieme. Ogni fase insegna e verifica una sola abilità | Combattimento, Bestiario | Alta | proposta |
+| I-56 | Ogni creatura minore insegna un verbo che il Warden poi richiede | Monster Hunter (creature piccole che insegnano) | L'hodag insegna la parata, il kappa il patto, e il primo Warden chiede entrambe. Meno tutorial, più coerenza | Meccaniche, Bestiario | Alta | proposta |
+| I-57 | L'inseguimento è un puzzle di percorso, non di velocità | Pokémon Legends Arceus, Monster Hunter | Una creatura che fugge segue un percorso legato alle sue abitudini; chi ha studiato la intercetta. Lo studio ripaga | Meccaniche, IA | Media | proposta |
+
+#### Progressione e motivazione senza livelli
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-58 | Un pezzo d'arma si "scrive" con l'uso: dopo alcuni scontri guadagna una riga di storia e un tratto | Hades (reliquie che crescono), Monster Hunter | Non sono statistiche: un tratto leggibile (un innesto in più, un segno sul pezzo). Premia chi mantiene la stessa arma | Meccaniche | Media | proposta |
+| I-59 | Moneta scarsa con pochi acquisti importanti, ognuno una scelta | Hollow Knight (Geo), Dark Souls | Solo tre artigiani vendono, a prezzi alti; ogni acquisto va nel registro di fatti. Lo scopo è decidere, non accumulare | Meccaniche, Economia | Alta | proposta |
+| I-60 | Kit di caccia salvabili per creatura | Monster Hunter (assetti) | La pagina suggerisce un assetto (arma e Passage) in base agli appunti, e il giocatore lo salva. Riduce la fatica di cambiare equipaggiamento | UI/UX, Meccaniche | Alta | proposta |
+| I-61 | La pagina di Wren si scrive con lo stile di gioco | Disco Elysium (pensieri che si formano), Pyre | Studiare, combattere, fare patti lasciano righe diverse sulla pagina del protagonista: un'identità che cresce senza livelli. Si lega a I-35 | Meccaniche, Narrativa | Alta | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
