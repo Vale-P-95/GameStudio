@@ -3,7 +3,7 @@
  "steps": {
   "1_prep": {
    "ok": true,
-   "seconds": 7.9,
+   "seconds": 8.0,
    "result": {
     "step": "prep",
     "tris_raw": 198326,
@@ -22,73 +22,69 @@
      0.377,
      1.12
     ],
-    "seconds": 5.5
+    "seconds": 5.8
    }
   },
   "3_decimate": {
    "ok": true,
-   "seconds": 4.1,
+   "seconds": 4.0,
    "result": {
     "step": "decimate",
     "tris_before": 198326,
-    "tris_low": 26888,
-    "opposite_face_edges": 1839,
+    "tris_low": 89702,
+    "opposite_face_edges": 1835,
     "protected_faces_before": 72620,
-    "ratio_protected": 0.2118,
-    "ratio_rest": 0.1004,
-    "edges": 40332,
+    "ratio_protected": 0.8168,
+    "ratio_rest": 0.2441,
+    "edges": 134553,
     "seconds": 2.2
    }
   },
   "4_uv": {
    "ok": true,
-   "seconds": 2.4,
+   "seconds": 9.7,
    "result": {
-    "ok": true,
-    "method": "smart",
-    "margin_fraction": 0.00391,
-    "objects": {
-     "leshy": {
-      "uv_maps": [
-       "UVMap"
-      ]
-     }
-    },
-    "warnings": [],
-    "saved": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\_work\\leshy_uv.blend"
+    "head_faces": 18590,
+    "scala_testa": 0.636,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
    }
   },
   "5_bake": {
    "ok": true,
-   "seconds": 26.4,
+   "seconds": 126.1,
    "result": {
     "ok": true,
     "device": "CPU",
-    "extrusion": 0.05221,
-    "res": 2048,
+    "extrusion": 0.05222,
+    "res": 4096,
     "maps": {
      "normal": "//..\\textures\\T_Leshy_N.png",
      "basecolor": "//..\\textures\\T_Leshy_BC.png",
-     "roughness": "//..\\textures\\T_Leshy_R.png"
+     "roughness": "//..\\textures\\T_Leshy_R.png",
+     "ao": "//..\\textures\\T_Leshy_AO.png"
     },
-    "saved": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\_work\\leshy_baked.blend"
+    "saved": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\_work\\leshy_baked.blend"
    }
   },
   "6_materiale": {
    "ok": true,
-   "seconds": 2.4,
+   "seconds": 2.3,
    "result": {
     "ok": true,
     "material": "M_Leshy",
     "maps": {
      "basecolor": "T_Leshy_BC.png",
      "roughness": "T_Leshy_R.png",
+     "ao": "T_Leshy_AO.png",
      "normal": "T_Leshy_N.png"
     },
     "assigned": [
      "leshy"
     ],
-    "saved": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\_work\\leshy_mat.blend"
+    "saved": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\_work\\leshy_mat.blend"
    }
   },
   "7_finalize": {
@@ -100,16 +96,17 @@
      "M_Leshy"
     ],
     "images": [
+     "//textures\\T_Leshy_AO.png",
      "//textures\\T_Leshy_BC.png",
      "//textures\\T_Leshy_N.png",
      "//textures\\T_Leshy_R.png"
     ],
-    "tris": 26888
+    "tris": 89702
    }
   },
   "8_qa": {
    "ok": true,
-   "seconds": 4.4,
+   "seconds": 6.0,
    "result": {
     "ok": true,
     "pass": true,
@@ -118,26 +115,26 @@
      "1 parts fully enclosed, not touching (eyes/internals?): ['leshy']"
     ],
     "skipped": [],
-    "ground_z": 0.0002,
+    "ground_z": -0.0,
     "zfighting": [],
     "floating": [],
     "back_to_back": [],
     "enclosed": [
      {
       "object": "leshy",
-      "island_verts": 127,
+      "island_verts": 339,
       "center": [
        0.16,
-       -0.105,
+       -0.106,
        0.752
       ]
      }
     ],
     "objects": {
      "leshy": {
-      "verts": 13366,
-      "faces": 26888,
-      "tris": 26888,
+      "verts": 44773,
+      "faces": 89702,
+      "tris": 89702,
       "ngons": 0,
       "boundary_edges": 0,
       "nonmanifold_edges": 0,
@@ -158,24 +155,47 @@
       "uv_maps": 1,
       "uv_oob_pct": 0.0,
       "uv_zero_area_faces": 0,
-      "uv_overlap_pct": 0.24,
-      "uv_coverage_pct": 25.8
+      "uv_overlap_pct": 0.26,
+      "uv_coverage_pct": 14.2
      }
     }
    }
   },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.1,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "leshy": {
+      "LOD0": 89702,
+      "LOD1": 44850,
+      "LOD2": 17940
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy.blend"
+   }
+  },
   "9_export": {
    "ok": true,
-   "seconds": 3.3,
+   "seconds": 4.5,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\leshy.glb",
+      "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy.glb",
       "ok": true,
-      "kb": 10878.7,
+      "kb": 34221.1,
       "objects": [
        "leshy"
       ],
@@ -186,7 +206,7 @@
        "images": 3,
        "animations": 0,
        "skins": 0,
-       "tris": 26888,
+       "tris": 89702,
        "extensions": [],
        "animation_names": []
       }
@@ -197,30 +217,30 @@
   },
   "9_check_export": {
    "ok": true,
-   "seconds": 2.6,
+   "seconds": 2.7,
    "result": {
     "ok": true,
     "pass": true,
     "errors": [],
-    "file": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\leshy.glb",
-    "bytes": 11139784,
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy.glb",
+    "bytes": 35042392,
     "frame": 1,
     "source": {
      "meshes": 1,
-     "tris": 26888,
+     "tris": 89702,
      "materials": 1,
      "skinned": 0,
      "morphs": 0,
      "morph_names": [],
      "dimensions_m": [
-      1.194743,
-      0.7408711,
-      2.1993621
+      1.1948014,
+      0.7405713,
+      2.2000323
      ],
      "center_m": [
-      0.00017717480659484863,
-      -0.00026553869247436523,
-      1.099859344016295
+      -1.665949821472168e-05,
+      -7.855892181396484e-05,
+      1.0999838756579265
      ],
      "uv_issues": null,
      "empty_meshes": [],
@@ -229,20 +249,20 @@
     },
     "imported": {
      "meshes": 1,
-     "tris": 26888,
+     "tris": 89702,
      "materials": 1,
      "skinned": 0,
      "morphs": 0,
      "morph_names": [],
      "dimensions_m": [
-      1.194743,
-      0.7408711,
-      2.1993621
+      1.1948014,
+      0.7405713,
+      2.2000323
      ],
      "center_m": [
-      0.00017717480659484863,
-      -0.00026553869247436523,
-      1.099859344016295
+      -1.665949821472168e-05,
+      -7.855892181396484e-05,
+      1.0999838756579265
      ],
      "uv_issues": null,
      "empty_meshes": [],
@@ -260,16 +280,78 @@
     "positions": null
    }
   },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy_LOD1.glb",
+      "ok": true,
+      "kb": 32141.6,
+      "objects": [
+       "leshy_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 44850,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy_LOD2.glb",
+      "ok": true,
+      "kb": 31059.4,
+      "objects": [
+       "leshy_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 17940,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
   "10_review": {
    "ok": true,
-   "seconds": 6.3,
+   "seconds": 5.3,
    "result": {
     "step": "review",
     "files": [
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_clay_34.png",
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_color_34.png",
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_clay_laterale.png",
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_color_laterale.png"
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\review\\leshy_clay_34.png",
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\review\\leshy_color_34.png",
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\review\\leshy_clay_laterale.png",
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\review\\leshy_color_laterale.png"
     ]
    }
   }
@@ -280,11 +362,11 @@
  "qa_pass": true,
  "qa_errors": [],
  "export_pass": true,
- "tris": 26888,
+ "tris": 89702,
  "dimensions_m": [
-  1.194743,
-  0.7408711,
-  2.1993621
+  1.1948014,
+  0.7405713,
+  2.2000323
  ],
- "seconds": 61.8
+ "seconds": 182.3
 }

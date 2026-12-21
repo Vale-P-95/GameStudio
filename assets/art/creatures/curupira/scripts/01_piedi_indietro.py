@@ -6,11 +6,12 @@ cosi' la mesh resta chiusa (nessun buco, nessun vertice staccato). La fascia vie
 anelli e una torsione morbida. Le UV seguono i vertici, quindi la texture del piede ruota col piede.
 
 Uso: blender -b curupira.blend --python 01_piedi_indietro.py -- [--save curupira.blend]
+Come ritocco della pipeline (sulla high, prima della riduzione) sta nel TOML: touchups = [{script=..., args=["--obj", "curupira_high"]}].
 """
 import bpy, bmesh, sys, json, math, argparse
 from mathutils import Vector, Matrix
 
-ap = argparse.ArgumentParser(); ap.add_argument("--obj", default="curupira"); ap.add_argument("--save")
+ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?", help="file di uscita, come ritocco della pipeline"); ap.add_argument("--obj", default="curupira"); ap.add_argument("--save")
 ap.add_argument("--z0", type=float, default=0.055, help="sotto questa quota (m) il piede e' girato di 180 gradi")
 ap.add_argument("--z1", type=float, default=0.125, help="sopra questa quota (m) la gamba resta ferma")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -49,5 +50,5 @@ bm.to_mesh(me); bm.free(); me.update()
 info["tris"] = sum(len(p.vertices) - 2 for p in me.polygons)
 info["boundary_edges"] = 0
 bm2 = bmesh.new(); bm2.from_mesh(me); info["boundary_edges"] = sum(1 for e in bm2.edges if e.is_boundary); bm2.free()
-if a.save: bpy.ops.wm.save_as_mainfile(filepath=a.save)
+if a.save or a.out: bpy.ops.wm.save_as_mainfile(filepath=a.save or a.out)
 print("RESULT " + json.dumps(info))
