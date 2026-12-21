@@ -582,7 +582,7 @@ Il vertical slice è quello già fissato in `design/narrative/vertical-slice.md`
 | Sistema | Nel vertical slice | Rimandato al gioco completo |
 | --- | --- | --- |
 | Movimento | Corsa, sprint, salto basso, scavalco, nuoto, poche superfici da arrampicare; viaggio rapido tra i rifugi come dissolvenza con i barcaioli | Barchino, traversal delle altre terre, Passage di movimento dei Warden |
-| Mappa ed esplorazione | Mappa disegnata, bussola con segni, 2 rifugi, ciclo giorno e notte, nebbia | Pioggia forte e suo effetto (dall’atto II), viaggio rapido esteso, routine degli NPC |
+| Mappa ed esplorazione | Mappa disegnata, bussola con segni, 2 rifugi, luce fissa per scena (D-032), nebbia | Pioggia forte e suo effetto (dall’atto II), viaggio rapido esteso, routine degli NPC |
 | Tracciamento | Rumors, signs, pagina che si scalda, osservazione con appunti | Passage di senso, inseguimenti |
 | Combattimento | Famiglia Pole (pertica e roncola in asta, trovata nel bosco tagliato), fionda, banco per smontare e rimontare tre pezzi, un innesto (spina dell'hodag), schivata, guardia, parata, lock-on, Resolve, postura, parti rompibili | Le altre cinque famiglie, armi uniche della storia, artigiani, numeri di danno opzionali |
 | Boss | Tarantasio a 3 fasi | Gli altri Warden |
