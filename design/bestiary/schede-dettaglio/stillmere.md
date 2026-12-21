@@ -21,7 +21,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Il drago non muore: a Resolve zero torna nel fango e viene riportato al libro.
 
 **Pagina.**
-- As found: "Devours. Fouls the air."
+- As found: "Devours. Fouls the air. Kill."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Azione del racconto: catturarlo, come fece il mercante, con la trappola del belvedere (M-01). Vale come colpo forte.
 
 **Pagina.**
-- As found: "Horned. Stinks."
+- As found: "Savage."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Nessuna parte rompibile: il piatto si svuota, non si spezza.
 
 **Pagina.**
-- As found: "Drowns. Bow first."
+- As found: "Drowns."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
