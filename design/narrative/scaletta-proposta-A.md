@@ -10,7 +10,7 @@ Spunti integrati: la pagina che resta quando il libro si svuota (spunto 3), una 
 
 ## Regole di questa trama
 
-- Il Divoratore è il nunda del bestiario: nato come un gattino, mangia tutto ciò che trova, non si sazia mai, e la sua fame cresce con il corpo.
+- Il Divoratore è il nunda del bestiario: era il gatto di casa di un re, già feroce; mangia tutto ciò che trova, non si sazia mai, e la sua fame cresce con il corpo.
 - Le creature non muoiono. Una creatura mangiata resta dentro di lui e torna quando viene legato.
 - Chi arriva tardi non perde: quella creatura si recupera nel finale, e fino ad allora il Divoratore usa la sua mossa.
 - Ogni creatura riportata nel libro è una preda in meno: nel finale lui è grande quanto il giocatore gli ha lasciato da mangiare.
