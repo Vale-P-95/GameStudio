@@ -27,6 +27,8 @@ signal resisting_again
 
 var resolve: float = -1.0
 var poise: float = -1.0
+## While true no hit gets through (the Tarantasio diving between phases).
+var immune := false
 var _stun_left := 0.0
 
 
@@ -78,6 +80,17 @@ func apply_damage(info: DamageInfo) -> float:
 	return amount
 
 
+## Breaks posture at once for `seconds` (the Tarantasio stranded on the flats).
+func stun_for(seconds: float) -> void:
+	if has_yielded():
+		return
+	var was_stunned := is_stunned()
+	poise = max_poise
+	_stun_left = maxf(_stun_left, seconds)
+	if not was_stunned:
+		posture_broken.emit()
+
+
 ## Removes posture; breaks it into a stun at zero.
 func damage_posture(amount: float) -> void:
 	if is_stunned() or has_yielded():
@@ -113,7 +126,7 @@ func tick(delta: float) -> void:
 
 
 func can_be_hit() -> bool:
-	return not has_yielded()
+	return not has_yielded() and not immune
 
 
 func is_stunned() -> bool:

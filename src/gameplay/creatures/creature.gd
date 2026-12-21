@@ -249,6 +249,8 @@ func _check_clues(delta: float) -> void:
 
 func _update_phase() -> void:
 	var thresholds: Array[float] = [data.phase_two_threshold]
+	if not data.phase_thresholds.is_empty():
+		thresholds = data.phase_thresholds
 	var new_phase := AttackSelector.phase_for(resolve.ratio(), thresholds)
 	if new_phase != phase:
 		phase = new_phase

@@ -17,3 +17,4 @@ shake = 0.05
 stamina_cost = 1.0
 reach = 25.0
 interrupts_charge = true
+ranged = true

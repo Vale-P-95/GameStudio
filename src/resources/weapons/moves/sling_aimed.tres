@@ -17,3 +17,4 @@ shake = 0.1
 stamina_cost = 1.5
 reach = 35.0
 part_bonus = 1.5
+ranged = true
