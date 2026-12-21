@@ -11,6 +11,7 @@ const PARTS_DIR := "res://src/resources/weapons/parts/"
 const GRAFTS_DIR := "res://src/resources/weapons/grafts/"
 const FAMILIES_DIR := "res://src/resources/weapons/families/"
 const OUTFITS_DIR := "res://src/resources/equipment/outfits/"
+const WEAR_DIR := "res://src/resources/equipment/wear/"
 const NO_GRAFT := -1
 ## Bestiary catalogs that name the lines grafts ask for.
 const CATALOGS := [
@@ -31,6 +32,9 @@ var binding: WeaponPart
 ## Up to Weapon.MAX_GRAFTS chosen grafts (null for an empty socket).
 var chosen_grafts: Array[Graft] = [null, null, null]
 var outfit: Outfit
+## Land wear choices and the one shown; null is a clean coat.
+var wears: Array[CoatWear] = []
+var wear: CoatWear
 ## Lines Wren has written and outcomes reached, as "creature.line" or
 ## "creature.outcome". Gated grafts not in here show locked and cannot be chosen.
 var known: Array[StringName] = []
@@ -47,6 +51,8 @@ func load_all(
 	parts.assign(_load_dir(parts_dir))
 	grafts.assign(_load_dir(grafts_dir))
 	outfits.assign(_load_dir(outfits_dir))
+	wears.assign(_load_dir(WEAR_DIR))
+	wear = null
 	catalogs.clear()
 	for path: String in CATALOGS:
 		if ResourceLoader.exists(path):

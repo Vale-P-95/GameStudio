@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CoatWear" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/coat_wear.gd" id="1_wear"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/wear/T_Wren_Wear_eight_vales.png" id="2_col"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/wear/T_Wren_WearMask_eight_vales.png" id="3_mask"]
+
+[resource]
+script = ExtResource("1_wear")
+id = &"wear_eight_vales"
+land = "Eight Vales"
+display_name = "Slate grit"
+description = "Slate grit at the knees and hem, a few specks of vermilion dust."
+albedo = ExtResource("2_col")
+mask = ExtResource("3_mask")

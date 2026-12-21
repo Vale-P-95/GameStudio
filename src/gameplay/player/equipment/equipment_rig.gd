@@ -51,12 +51,14 @@ const SLOT_PREFIX := "Equip_"
 	Vector3(-0.1600, 0.1075, 0.0867)
 )
 @export var outfit: Outfit
+## Land wear over the coat; null is a clean coat.
+@export var wear: CoatWear
 
 
 func _ready() -> void:
 	if player != null:
 		player.weapon_changed.connect(_on_weapon_changed)
-	if outfit != null:
+	if outfit != null or wear != null:
 		apply_outfit(outfit)
 
 
@@ -101,7 +103,7 @@ func is_two_handed(weapon: Weapon) -> bool:
 ## Applies `look`: body colours and accessories. Null restores the default.
 func apply_outfit(look: Outfit) -> void:
 	outfit = look
-	_apply_body_texture(look.body_texture if look != null else null)
+	_refresh_body_material()
 	for node in _accessories():
 		node.get_parent().remove_child(node)
 		node.queue_free()
@@ -152,18 +154,36 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	show_weapons(weapon, stowed, player.stats.ranged_weapon)
 
 
-func _apply_body_texture(texture: Texture2D) -> void:
+## Lays a land's wear over the coat (null cleans it). Cosmetic only.
+func apply_wear(look: CoatWear) -> void:
+	wear = look
+	_refresh_body_material()
+
+
+## Rebuilds the body's override material from the outfit's colours and the
+## wear's detail layer; no override when both are default.
+func _refresh_body_material() -> void:
 	var mesh := body_mesh()
 	if mesh == null:
 		return
-	if texture == null:
-		mesh.set_surface_override_material(0, null)
+	var texture: Texture2D = outfit.body_texture if outfit != null else null
+	var has_wear := wear != null and wear.albedo != null and wear.mask != null
+	mesh.set_surface_override_material(0, null)
+	if texture == null and not has_wear:
 		return
 	var base := mesh.get_active_material(0)
-	if base is BaseMaterial3D:
-		var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
+	if not base is BaseMaterial3D:
+		return
+	var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
+	if texture != null:
 		material.albedo_texture = texture
-		mesh.set_surface_override_material(0, material)
+	if has_wear:
+		material.detail_enabled = true
+		material.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+		material.detail_uv_layer = BaseMaterial3D.DETAIL_UV_1
+		material.detail_albedo = wear.albedo
+		material.detail_mask = wear.mask
+	mesh.set_surface_override_material(0, material)
 
 
 func _clear_weapons(parent: Node) -> void:
