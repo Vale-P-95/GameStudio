@@ -158,6 +158,30 @@ Spunti per `design/narrative/macrotrame-alternative.md` (PR 116 e 120). Nessun n
 | I-86 | (C) Sopra ogni sorgente c'è una comunità: come riportare la creatura senza distruggere la casa di nessuno | La città incantata (il fiume interrato), Principessa Mononoke | Un dilemma concreto per terra, senza cattivo: il mulino sopra la sorgente, la miniera, la città. Il giocatore cerca la via che costa meno | Trama, Level design | Alta | proposta |
 | I-87 | (C) Il libro è una barca: si traghettano le creature a casa, ognuna con il suo porto | Spiritfarer, Caronte e l'Arca (folklore) | Le ultime pagine sono un viaggio: ogni creatura scende al suo porto con un addio breve (I-12). Dà al finale una forma fisica e commovente | Trama, Narrativa | Media | proposta |
 
+### Ottava tornata: onboarding e tutorial dei primi 15 minuti dello slice (21/12/2026)
+
+Basata su [market-notes.md](market-notes.md): quattro giochi su otto sono criticati per l'inizio (lento, poco guidato o con meccaniche spiegate male). Sequenza proposta per i 15 minuti, da verificare con Level design (il livello ha già il tutorial di tracciamento dell'uomo selvatico). La scena della correzione e il resto della trama dello slice possono cambiare con la nuova macrotrama; qui si lavora solo sul ritmo dei verbi.
+
+| Minuti | Verbo | Idee collegate |
+| --- | --- | --- |
+| 0-2 | Muoversi e leggere una riga | I-88 |
+| 2-5 | Studiare una creatura piccola e innocua | I-91 |
+| 5-8 | Seguire una traccia | I-94 |
+| 8-12 | Parare, schivare, primo scontro | I-89, I-92 |
+| 12-15 | Catalogare e restare con una domanda | I-95 |
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-88 | Nessun menu iniziale: il primo gesto è muoversi, poi leggere una riga. I comandi compaiono solo quando servono | Tunic (comandi poco chiari, critica), Hollow Knight (inizio senza direzione, critica) | Suggerimenti contestuali di una riga, che spariscono dopo la prima volta e si rileggono nella pagina d'aiuto. Niente schermata di controlli a inizio gioco | UI/UX, Prototipo | Alta | proposta |
+| I-89 | Un solo verbo nuovo ogni 2-3 minuti, con ripasso prima del successivo | Monster Hunter: World (inizio travolgente), schema insegna-prova-complica | Ordine: muoversi, leggere, studiare, parare, schivare, catalogare. Ogni verbo si usa due volte prima del nuovo | Meccaniche, Level design | Alta | proposta |
+| I-90 | La pagina d'aiuto è il Bestiario: ogni meccanica si può rileggere in un libro, anche dopo ore | Tunic (il manuale, lodato), Cult of the Lamb (meccaniche spiegate male, critica) | Una pagina per verbo, scritta nella voce di Wren, sempre consultabile dal quaderno. Evita il "punisce chi non capisce" | UI/UX, Narrativa | Alta | proposta |
+| I-91 | La prima ricompensa è una riga sulla pagina, entro 5 minuti, osservando una creatura innocua | Outer Wilds, Pokémon Legends Arceus | Una creatura piccola da guardare senza rischio: la pagina si scrive subito e il giocatore capisce il gioco prima di combattere | Level design, Bestiario | Alta | proposta |
+| I-92 | Il primo scontro, intorno al minuto 8-12, ha segnali forti e nessuna morte punitiva | Kena (difficoltà e cure, critica), Tunic (morti giuste, lode) | L'hodag parte con attacchi lenti e leggibili. La prima sconfitta applica I-33: la creatura fugge e lascia una riga | Combattimento, Prototipo | Alta | proposta |
+| I-93 | Gli aiuti si offrono dopo la prima sconfitta, non all'inizio | Tunic (opzioni di aiuto), Kena (difficoltà) | Una proposta di una riga ("pagine a matita", I-23) quando serve davvero, e non una scelta di difficoltà prima di aver giocato | UI/UX | Media | proposta |
+| I-94 | Un landmark e la bussola compaiono solo dopo il primo segno trovato | Hollow Knight (senza mappa, critica), Zelda BotW | Il giocatore vede una cosa da seguire entro un minuto; la bussola a segni si attiva quando trova la prima traccia | Level design, UI/UX | Media | proposta |
+| I-95 | I 15 minuti finiscono con una domanda aperta, non con una ricompensa | Outer Wilds | La pagina bianca dell'uomo selvatico o una riga mancante: voglia di sapere cosa manca. Risponde alla quarta domanda del slice | Narrativa, Level design | Alta | proposta |
+| I-96 | Playtest cronometrato dei 15 minuti con tre persone, senza spiegazioni | Pratica di playtest | Quattro misure: quando capiscono la pagina, la parata, il catalogare e dove andare. Si annotano con `playtest-report` | Produzione, Prototipo | Alta | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
