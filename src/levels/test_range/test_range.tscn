@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://src/levels/test_range/traversal_course.tscn" id="7_course"]
 [ext_resource type="PackedScene" path="res://src/gameplay/creatures/kappa/kappa.tscn" id="8_kappa"]
 [ext_resource type="Script" path="res://src/gameplay/onboarding/hint_director.gd" id="9_hints"]
+[ext_resource type="Script" path="res://src/gameplay/world/map_landmark.gd" id="10_landmark"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.42, 0.55, 0.7, 1)
@@ -117,3 +118,35 @@ script = ExtResource("6_book")
 [node name="HintDirector" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("9_hints")
 player = NodePath("../Player")
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="Shelter" type="Node3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+script = ExtResource("10_landmark")
+id = &"shelter"
+kind = 0
+
+[node name="Stone" type="Node3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -6)
+script = ExtResource("10_landmark")
+id = &"standing_stone"
+kind = 3
+
+[node name="Water" type="Node3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 8)
+script = ExtResource("10_landmark")
+id = &"kappa_pond"
+kind = 2
+
+[node name="Lair" type="Node3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -26)
+script = ExtResource("10_landmark")
+id = &"hodag_lair"
+kind = 4
+
+[node name="Grove" type="Node3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 14)
+script = ExtResource("10_landmark")
+id = &"east_grove"
+kind = 1

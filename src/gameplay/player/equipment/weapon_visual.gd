@@ -20,7 +20,7 @@ static func build(weapon: Weapon) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Weapon_%s" % weapon.display_name.validate_node_name().replace(" ", "_")
 	root.add_to_group(GROUP)
-	if weapon.hero_scene != null:
+	if weapon.shows_hero():
 		var hero := weapon.hero_scene.instantiate() as Node3D
 		hero.name = "Hero"
 		root.add_child(hero)

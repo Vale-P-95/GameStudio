@@ -8,7 +8,8 @@
 ## (`BestiaryPageText`: categories of missing lines, heard lines, tales);
 ## the Notebook button shows the notes owned. The Help button lists the
 ## onboarding hints already shown (I-90), and the language button switches
-## the game's language (docs/tech/localizzazione.md, section 4).
+## the game's language (docs/tech/localizzazione.md, section 4). The Map
+## button turns the right side into the notebook map (MapPage, I-15, I-76).
 class_name BestiaryPanel
 extends CanvasLayer
 
@@ -26,6 +27,8 @@ const STATE_NAMES := {
 var _book: PanelContainer
 var _notebook_button: Button
 var _help_button: Button
+var _map_button: Button
+var _map_page: MapPage
 var _language_button: Button
 var _comfort_button: Button
 var _close_label: Label
@@ -97,6 +100,7 @@ func refresh() -> void:
 
 ## Writes the page of creature `id` on the right side.
 func show_page(id: StringName) -> void:
+	_show_text()
 	_showing_notebook = false
 	_notebook_button.text = tr("Notebook")
 	var page: BestiaryPage = catalog.page(id) if catalog != null else null
@@ -124,6 +128,7 @@ func toggle_notebook() -> void:
 		if not selected.is_empty():
 			show_page(_ids[selected[0]])
 		return
+	_show_text()
 	_showing_notebook = true
 	_notebook_button.text = tr("Pages")
 	_page.text = BestiaryPageText.notebook_bbcode(catalog, GameSession.bestiary)
@@ -131,8 +136,33 @@ func toggle_notebook() -> void:
 
 ## Shows the help page: every hint already shown, one per line.
 func show_help() -> void:
+	_show_text()
 	_showing_notebook = false
 	_page.text = help_bbcode(GameSession.hints, tr)
+
+
+## Shows the map of the noted places on the right side.
+func show_map() -> void:
+	_showing_notebook = false
+	_page.visible = false
+	_map_page.visible = true
+	var creatures: Array[CreatureData] = []
+	for id in GameSession.data.creature_ids():
+		if GameSession.bestiary.state_of(id) != Bestiary.State.UNKNOWN:
+			creatures.append(GameSession.data.get_creature(id))
+	var landmarks := get_tree().get_nodes_in_group(MapLandmark.GROUP)
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	_map_page.show_world(GameSession.map, landmarks, player, creatures)
+
+
+## True while the right side shows the map.
+func is_showing_map() -> bool:
+	return _map_page != null and _map_page.visible
+
+
+func _show_text() -> void:
+	_page.visible = true
+	_map_page.visible = false
 
 
 ## BBCode for the help page. Static so tests can check it without a scene.
@@ -235,6 +265,11 @@ func _build() -> void:
 	_help_button.focus_mode = Control.FOCUS_ALL
 	_help_button.pressed.connect(show_help)
 	left.add_child(_help_button)
+	_map_button = Button.new()
+	_map_button.text = "UI.BESTIARY.MAP"
+	_map_button.focus_mode = Control.FOCUS_ALL
+	_map_button.pressed.connect(show_map)
+	left.add_child(_map_button)
 	_language_button = Button.new()
 	_language_button.focus_mode = Control.FOCUS_ALL
 	_language_button.pressed.connect(_on_language_pressed)
@@ -261,3 +296,8 @@ func _build() -> void:
 	_page.add_theme_font_size_override("italics_font_size", 20)
 	_page.add_theme_font_size_override("bold_font_size", 20)
 	spread.add_child(_page)
+
+	_map_page = MapPage.new()
+	_map_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_map_page.visible = false
+	spread.add_child(_map_page)

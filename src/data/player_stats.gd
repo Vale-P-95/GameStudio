@@ -8,7 +8,7 @@ extends Resource
 @export var walk_speed: float = 4.5
 ## Slow walk, toggled with the walk key (C).
 @export var stroll_speed: float = 1.8
-@export var sprint_speed: float = 7.5
+@export var sprint_speed: float = 6.0
 @export var acceleration: float = 30.0
 @export var air_control: float = 0.35
 @export var turn_speed: float = 12.0

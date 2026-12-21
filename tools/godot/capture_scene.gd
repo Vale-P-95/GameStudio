@@ -12,8 +12,9 @@
 ## course_climb (start spots on the traversal course), near_kappa (Wren 4.5 m
 ## in front of the node named Kappa, facing it), bow (the bow gesture),
 ## hint_<id> (shows that onboarding hint), help (opens the book on its help
-## page), language_<code> (switches the game language), presets (opens the
-## comfort preset screen), wren_falls (Wren's Ink to zero).
+## page), map (opens the book on its map page), language_<code> (switches
+## the game language), presets (opens the comfort preset screen), wren_falls
+## (Wren's Ink to zero), wren_hurt (Wren loses a quarter of her max Ink).
 ## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
@@ -123,11 +124,19 @@ func _apply(action: String) -> void:
 			if not books.is_empty():
 				books[0].call("toggle")
 				books[0].call("show_help")
+		"map":
+			var maps := root.find_children("*", "BestiaryPanel", true, false)
+			if not maps.is_empty():
+				maps[0].call("toggle")
+				maps[0].call("show_map")
 		"presets":
 			root.get_node("GameSession").call("open_presets")
 		"wren_falls":
 			var health: Object = _player.get("health")
 			health.call("spend", health.get("current"))
+		"wren_hurt":
+			var hurt: Object = _player.get("health")
+			hurt.call("spend", float(hurt.get("max_health")) * 0.25)
 		_:
 			var session := root.get_node("GameSession")
 			if action.begins_with("hint_"):
