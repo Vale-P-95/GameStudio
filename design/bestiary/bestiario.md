@@ -8,6 +8,8 @@ Nel mondo di gioco ogni creatura nasce da una sorgente di inchiostro vivo, prima
 
 Ogni scheda indica ambiente, indole (benevola, ambigua od ostile) e taglia, poi descrive la creatura in cinque parti: descrizione, aspetto, comportamento, ambientazione e storia. Il mito reale da cui nasce ogni creatura, con le fonti, è nella scheda separata **Note interne**, che serve solo al team.
 
+Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue immagini entrano nella scheda, in fondo, sotto **Immagini**: il riferimento Higgsfield e una vista del modello 3D. Vale sia per questo file sia per il documento Claude.
+
 ## Acque dolci e paludi
 
 ### Ahuizotl
@@ -94,6 +96,12 @@ Ogni scheda indica ambiente, indole (benevola, ambigua od ostile) e taglia, poi 
 
 **Storia.** Un mercante di legname raccontò di averne catturato uno. Qualche anno dopo lo mostrò a una fiera, dietro una tenda. La bestia si muoveva e lanciava versi spaventosi. Molti pagarono per vederla. Più tardi il mercante ammise che era una beffa, ma la fama dell’hodag continuò a crescere.
 
+**Immagini.**
+
+![Hodag, riferimento Higgsfield](../../assets/art/concept/creatures/hodag/hodag_riferimento_higgsfield.jpg)
+
+![Hodag, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/hodag/hodag_stile_c_34.jpg)
+
 ### Idra
 
 *Acque · ostile · enorme*
@@ -149,6 +157,12 @@ Ogni scheda indica ambiente, indole (benevola, ambigua od ostile) e taglia, poi 
 **Ambientazione.** Vive in fiumi, stagni e canali di campagna. Spesso si nasconde vicino ai guadi e agli abbeveratoi.
 
 **Storia.** Un contadino vide un kappa trascinare il suo cavallo nel fiume. Il cavallo invece tirò il kappa fino alla stalla. Il contadino lo afferrò e gli strappò un braccio. Il kappa pianse e chiese indietro il braccio. In cambio promise di non fare più del male e gli rivelò la ricetta di una medicina. Ancora oggi la gente offre cetrioli al fiume per placarlo.
+
+**Immagini.**
+
+![Kappa, riferimento Higgsfield](../../assets/art/concept/creatures/kappa/kappa_riferimento_higgsfield.jpg)
+
+![Kappa, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/kappa/kappa_stile_c_34.jpg)
 
 ### Kelpie
 
@@ -927,6 +941,12 @@ Ogni scheda indica ambiente, indole (benevola, ambigua od ostile) e taglia, poi 
 **Ambientazione.** Vive in vaste pianure erbose e pascoli aperti. Ha bisogno di spazio libero per fuggire.
 
 **Storia.** Si racconta di un gruppo di cacciatori che volle catturare un bonnacon. Lo circondarono con lance e cani, sicuri della vittoria. Il bonnacon non abbassò le corna e fuggì. Dietro di sé lasciò una scia di sterco infuocato. I cacciatori tornarono a casa bruciati e scornati, e la bestia continuò a pascolare.
+
+**Immagini.**
+
+![Bonnacon, riferimento Higgsfield](../../production/qa/evidence/bonnacon-style-tests/riferimento_higgsfield.png)
+
+![Bonnacon, modello 3D rifinito in Blender (vista 3/4)](../../production/qa/evidence/bonnacon-style-tests/confronto_AB/B_color_34.png)
 
 ### Bulgasari
 
