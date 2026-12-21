@@ -1,0 +1,365 @@
+{
+ "id": "stillmere_alder_a",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 10.6,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 26613,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 7.9748,
+    "height_total_m": 9.0,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.762,
+     0.819,
+     1.129
+    ],
+    "seconds": 7.2
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 9.4,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 1500,
+    "opposite_face_edges": 151,
+    "edges": 2250,
+    "seconds": 7.3
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "stillmere_alder_a": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\_work\\stillmere_alder_a_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 118.0,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.25382,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Stillmere_Alder_A_N.png",
+     "basecolor": "//..\\textures\\T_Stillmere_Alder_A_BC.png",
+     "roughness": "//..\\textures\\T_Stillmere_Alder_A_R.png",
+     "ao": "//..\\textures\\T_Stillmere_Alder_A_AO.png"
+    },
+    "saved": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\_work\\stillmere_alder_a_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.9,
+   "result": {
+    "ok": true,
+    "material": "M_Stillmere_Alder_A",
+    "maps": {
+     "basecolor": "T_Stillmere_Alder_A_BC.png",
+     "roughness": "T_Stillmere_Alder_A_R.png",
+     "ao": "T_Stillmere_Alder_A_AO.png",
+     "normal": "T_Stillmere_Alder_A_N.png"
+    },
+    "assigned": [
+     "stillmere_alder_a"
+    ],
+    "saved": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\_work\\stillmere_alder_a_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.4,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Stillmere_Alder_A"
+    ],
+    "images": [
+     "//textures\\T_Stillmere_Alder_A_AO.png",
+     "//textures\\T_Stillmere_Alder_A_BC.png",
+     "//textures\\T_Stillmere_Alder_A_N.png",
+     "//textures\\T_Stillmere_Alder_A_R.png"
+    ],
+    "tris": 1500
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=0.0033 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": 0.0033,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "stillmere_alder_a": {
+      "verts": 728,
+      "faces": 1500,
+      "tris": 1500,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.08,
+      "uv_coverage_pct": 40.2
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.0,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "stillmere_alder_a": {
+      "LOD0": 1500,
+      "LOD1": 600,
+      "LOD2": 198
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\stillmere_alder_a.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\stillmere_alder_a.glb",
+      "ok": true,
+      "kb": 22669.2,
+      "objects": [
+       "stillmere_alder_a"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1500,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\stillmere_alder_a.glb",
+    "bytes": 23213264,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 1500,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      6.1279902,
+      6.5313263,
+      8.9914563
+     ],
+     "center_m": [
+      0.002841949462890625,
+      0.018921852111816406,
+      4.49905239243526
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 1500,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      6.1279902,
+      6.5313263,
+      8.9914563
+     ],
+     "center_m": [
+      0.002841949462890625,
+      0.018921852111816406,
+      4.49905239243526
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\stillmere_alder_a_LOD1.glb",
+      "ok": true,
+      "kb": 22618.4,
+      "objects": [
+       "stillmere_alder_a_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 600,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\stillmere_alder_a_LOD2.glb",
+      "ok": true,
+      "kb": 22588.1,
+      "objects": [
+       "stillmere_alder_a_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 198,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 6.2,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\review\\stillmere_alder_a_clay_34.png",
+     "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\review\\stillmere_alder_a_color_34.png",
+     "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\review\\stillmere_alder_a_clay_laterale.png",
+     "C:\\Dev\\alb_work\\out\\stillmere_alder_a\\review\\stillmere_alder_a_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 1500,
+ "dimensions_m": [
+  6.1279902,
+  6.5313263,
+  8.9914563
+ ],
+ "seconds": 172.5
+}
