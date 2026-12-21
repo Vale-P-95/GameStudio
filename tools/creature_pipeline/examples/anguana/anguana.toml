@@ -1,0 +1,20 @@
+# Anguana (Stillmere): ragazza di 1,65 m con zoccoli di capra, capelli fino alle ginocchia, veste di lino e cintura
+# intrecciata (bestiario-note-interne.md). Base fedele (D-051): Hunyuan 3.1 Pro da 4 viste, 500k, PBR; GLB grezzo fuori
+# dal repo (URL nel registro). Volto, mani e zoccoli protetti con densita' alta.
+id = "anguana"
+name = "Anguana"
+glb = "anguana.glb"
+height_m = 1.65
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.005              # tiene i capi della cintura e le ciocche
+target_tris = 90000                # standard 21/12 (LOD0 80-100k)
+protect_top_frac = 0.18
+protect_density = 1.8
+protect_boxes = [ [0.0, 0.0, 0.3, 0.25, 1.0, 0.55], [0.75, 0.0, 0.3, 1.0, 1.0, 0.55], [0.0, 0.0, 0.0, 1.0, 1.0, 0.1] ]   # mani, zoccoli
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.18
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []

@@ -1,0 +1,91 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\prep.py -- C:\Dev\kf_work\out\anguana\_work\job.json
+14:29:28 | INFO: Data are loaded, start creating Blender stuff
+14:29:28 | INFO: Blender create Mesh node node_0
+14:29:29 | INFO: glTF import finished in 1.11s
+Info: Saved as "anguana_high.blend"
+RESULT {"step": "prep", "tris_raw": 499854, "welded_verts": 62718, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 1.4323, "height_total_m": 1.65, "tris_high": 499854, "dimensions_m": [0.682, 0.344, 1.152], "seconds": 8.9}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\kf_work\out\anguana\_work\anguana_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\decimate.py -- C:\Dev\kf_work\out\anguana\_work\job.json
+00:02.000  blend            | Read blend: "C:\Dev\kf_work\out\anguana\_work\anguana_high.blend"
+Info: Saved as "anguana_low.blend"
+RESULT {"step": "decimate", "tris_before": 499854, "tris_low": 88618, "opposite_face_edges": 1701, "protected_faces_before": 124725, "ratio_protected": 0.3241, "ratio_rest": 0.1322, "edges": 132927, "seconds": 6.9}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\kf_work\out\anguana\_work\anguana_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\face_uv.py -- anguana --head-frac 0.18 --head-axis z --density 3.5 --res 4096 --save C:\Dev\kf_work\out\anguana\_work\anguana_uv.blend
+00:01.718  blend            | Read blend: "C:\Dev\kf_work\out\anguana\_work\anguana_low.blend"
+Info: Saved as "anguana_uv.blend"
+RESULT {"head_faces": 24913, "scala_testa": 0.713, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\_work\anguana_uv.blend C:\Dev\GameStudio-kf\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low anguana --high anguana_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out C:\Dev\kf_work\out\anguana\textures --name Anguana --save C:\Dev\kf_work\out\anguana\_work\anguana_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.0396,"res":4096,"maps":{"normal":"//..\\textures\\T_Anguana_N.png","basecolor":"//..\\textures\\T_Anguana_BC.png","roughness":"//..\\textures\\T_Anguana_R.png","ao":"//..\\textures\\T_Anguana_AO.png"},"saved":"C:\\Dev\\kf_work\\out\\anguana\\_work\\anguana_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\_work\anguana_baked.blend C:\Dev\GameStudio-kf\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Anguana --textures C:\Dev\kf_work\out\anguana\textures --objects anguana --save C:\Dev\kf_work\out\anguana\_work\anguana_mat.blend
+{"ok":true,"material":"M_Anguana","maps":{"basecolor":"T_Anguana_BC.png","roughness":"T_Anguana_R.png","ao":"T_Anguana_AO.png","normal":"T_Anguana_N.png"},"assigned":["anguana"],"saved":"C:\\Dev\\kf_work\\out\\anguana\\_work\\anguana_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\kf_work\out\anguana\_work\anguana_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\finalize.py -- C:\Dev\kf_work\out\anguana\_work\job.json
+00:01.593  blend            | Read blend: "C:\Dev\kf_work\out\anguana\_work\anguana_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "anguana.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "anguana.blend"
+RESULT {"step": "finalize", "materials": ["M_Anguana"], "images": ["//textures\\T_Anguana_AO.png", "//textures\\T_Anguana_BC.png", "//textures\\T_Anguana_N.png", "//textures\\T_Anguana_R.png"], "tris": 88618}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\anguana.blend C:\Dev\GameStudio-kf\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects anguana --profile game --max-tris 94500
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: anguana (1 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0001,"zfighting":[],"floating":[],"back_to_back":[{"where":"anguana","tri_pairs":1}],"enclosed":[],"objects":{"anguana":{"verts":44175,"faces":88618,"tris":88618,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.6,"uv_coverage_pct":13.2}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\anguana.blend C:\Dev\GameStudio-kf\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects anguana --mode collapse --ratios 0.5 0.2 --save C:\Dev\kf_work\out\anguana\anguana.blend
+{"ok":true,"mode":"collapse","lods":{"anguana":{"LOD0":88618,"LOD1":44308,"LOD2":17722}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\kf_work\\out\\anguana\\anguana.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\anguana.blend C:\Dev\GameStudio-kf\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects anguana --out C:\Dev\kf_work\out\anguana\anguana.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\kf_work\\out\\anguana\\anguana.glb","ok":true,"kb":33224.5,"objects":["anguana"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":88618,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\anguana.blend C:\Dev\GameStudio-kf\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\kf_work\out\anguana\anguana.glb --source-objects anguana --max-tris 94500 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\kf_work\\out\\anguana\\anguana.glb","bytes":34021904,"frame":1,"source":{"meshes":1,"tris":88618,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.9768881,0.4932432,1.6502261],"center_m":[0.00010059773921966553,-5.327165126800537e-05,0.8250242570466071],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":88618,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.9768881,0.4932432,1.6502261],"center_m":[0.00010059773921966553,-5.327165126800537e-05,0.8250242570466071],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\anguana.blend C:\Dev\GameStudio-kf\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects anguana_LOD1 --out C:\Dev\kf_work\out\anguana\anguana_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\kf_work\\out\\anguana\\anguana_LOD1.glb","ok":true,"kb":31034.3,"objects":["anguana_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":44308,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-kf\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\kf_work\out\anguana\anguana.blend C:\Dev\GameStudio-kf\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects anguana_LOD2 --out C:\Dev\kf_work\out\anguana\anguana_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\kf_work\\out\\anguana\\anguana_LOD2.glb","ok":true,"kb":29959.4,"objects":["anguana_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":17722,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\kf_work\out\anguana\anguana.blend --python-exit-code 1 --python C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\review_render.py -- C:\Dev\kf_work\out\anguana\_work\job.json
+00:01.438  blend            | Read blend: "C:\Dev\kf_work\out\anguana\anguana.blend"
+00:02.672  render           | Saved: 'C:\Dev\kf_work\out\anguana\review\anguana_clay_34.png'
+00:03.375  render           | Saved: 'C:\Dev\kf_work\out\anguana\review\anguana_color_34.png'
+00:03.813  render           | Saved: 'C:\Dev\kf_work\out\anguana\review\anguana_clay_laterale.png'
+00:04.313  render           | Saved: 'C:\Dev\kf_work\out\anguana\review\anguana_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_clay_34.png", "C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_color_34.png", "C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_clay_laterale.png", "C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-kf\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

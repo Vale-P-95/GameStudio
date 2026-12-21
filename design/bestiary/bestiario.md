@@ -54,6 +54,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Si racconta che un’anguana si innamorò di un uomo del villaggio. Accettò di sposarlo, ma gli impose un divieto: non doveva mai rivelare chi fosse. Per anni vissero felici e lei portò prosperità alla casa. Un giorno il marito, in un momento d’ira, pronunciò il suo nome segreto. L’anguana tornò nell’acqua e non riapparve mai più.
 
+**Immagini.**
+
+![Anguana, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/anguana/anguana_tavola_multivista.jpg)
+
+![Anguana, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/anguana/anguana_stile_c_34.jpg)
+
 ### Camahueto
 
 *Acque · ostile · enorme*
@@ -177,6 +183,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Vive in fiumi e laghi profondi. Aspetta sulle rive, vicino ai guadi.
 
 **Storia.** Un giorno alcuni bambini giocavano vicino a un lago. Videro un bel cavallo grigio, mansueto, che brucava sulla riva. Uno dopo l’altro salirono sulla sua groppa. Il cavallo si allungò per accoglierli tutti e corse verso l’acqua. Da allora le madri raccontano questa storia per tenere i figli lontani dai laghi.
+
+**Immagini.**
+
+![Kelpie, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/kelpie/kelpie_tavola_multivista.jpg)
+
+![Kelpie, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/kelpie/kelpie_stile_c_34.jpg)
 
 ### Makara
 
