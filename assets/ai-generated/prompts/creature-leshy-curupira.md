@@ -2,15 +2,26 @@
 
 Prompt completi usati il 2026-12-21. Fonte principale: `design/bestiary/schede-dettaglio/cedar-deep.md` (aspetto per i prompt, usato parola per parola e adattato a fondo neutro per il riferimento 3D); poi `design/bestiary/bestiario.md`, `design/art/art-direction.md`, D-026.
 
-## leshy-ref (base del 3D)
+## leshy-ref (scartato)
 
 - Modello: seedream_5_5, 3:4, 2k (circa 1,5 crediti)
 - Job: `78fc8905-7163-42d3-a2c8-d5684572a58f`
 - Risultato: https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_004620_78fc8905-7163-42d3-a2c8-d5684572a58f.png
-- Nota: Base per image-to-3D.
+- Nota: Scartato come base dopo la verifica del canone (PR 181): il leshy abbottona i vestiti dal lato sbagliato, mette le scarpe al piede sbagliato e ha gli occhi verdi.
 
 ```text
 Stylized 3D game creature reference sheet in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A forest spirit with a human shape, about 2.2 m tall. Pale greenish skin like damp birch bark, a long beard and hair made of living grass and moss with small ferns, long thin fingers, calm unblinking pale eyes. Signature trait exaggerated by about 30%: its clothes are worn inside out, with visible seams and stitching on the outside, and it casts no shadow, so the ground under its feet is clean and bright. Rough robes of undyed sacking in muted green. PAGE STATE: complete page, full color. REFERENCE SHEET VERSION FOR 3D: same creature, but POSE: neutral standing pose, arms slightly away from the body, hands and feet clearly visible and separated, head toward the viewer, no motion blur. CAMERA: full body, three-quarter front view, camera at chest height, 50 mm lens, entire creature in frame with margin. SETTING: replace any setting above with a plain flat light grey background, even soft studio lighting, no cast shadow on the background, no ground, no props, no humans, nothing floating, clean silhouette for 3D reconstruction. Original design, single creature, no text, no logos, no frame.
+```
+
+## leshy-ref-v2 (base del 3D)
+
+- Modello: seedream_5_5, 3:4, 2k (circa 1,5 crediti)
+- Job: `16550629-048d-48cd-9e24-e4b4bbb08edb`
+- Risultato: https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_050412_16550629-048d-48cd-9e24-e4b4bbb08edb.png
+- Nota: Rifatto sul canone verificato (`design/bestiary/bestiario-note-interne.md`, PR 181): giacca abbottonata dal lato sbagliato, scarpe al piede sbagliato, occhi verdi, barba di licheni.
+
+```text
+STYLE: stylized 3D game creature reference sheet in a living storybook look: soft hand-painted materials, simple rounded forms with readable chunky silhouette, subtle paper grain, thin sepia ink outline, warm gold ink accents only on glowing or magical details, muted-to-medium saturation, painted gradients, no photographic noise. SUBJECT: the Leshy, lord of the forest, an ambiguous forest spirit with a human shape, about 2.2 m tall, lean and tall, calm and unsettling. ANATOMY AND PROPORTIONS: tall thin human figure with long arms and long thin fingers, a long pale face like damp birch bark with a faint greenish tint, calm unblinking bright green eyes, a long beard of grey-green lichen hanging to the chest, long green-grey hair with small ferns and moss tufts. SIGNATURE TRAIT exaggerated by about 30 percent: he dresses wrongly: a long plain peasant coat of undyed sacking in muted green buttoned on the wrong side, the row of large wooden buttons and the overlapping flap clearly on the opposite side to a normal coat, a rope belt, loose trousers, and a pair of simple bast-and-leather peasant shoes worn on the wrong feet, the toes visibly curving outward away from each other; he casts no shadow. SURFACES: rough woven sacking with visible weave, wooden buttons, bark-like pale skin, lichen beard, moss in the hair, bast shoes. POSE: neutral standing pose, arms hanging slightly away from the body with a clear gap, hands open, legs slightly apart so both shoes are clearly visible, head toward the viewer, no motion blur. CAMERA: full body, three-quarter front view, camera at chest height, 50 mm lens, entire figure in frame with margin. SETTING: plain flat light grey background, even soft studio lighting, no cast shadow at all, no ground, no props, no humans, nothing floating, clean silhouette for 3D reconstruction. CONSTRAINTS: original design, single figure, no text, no logos, no frame, not a treant, not a dryad, not a wizard, not resembling any existing game or film character.
 ```
 
 ## curupira-ref (base del 3D)
