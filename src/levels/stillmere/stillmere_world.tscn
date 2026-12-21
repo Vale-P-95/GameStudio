@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/stillmere/stillmere_world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://src/levels/audio/stillmere_audio.tscn" id="2_audio"]
 
 [node name="StillmereWorld" type="Node3D"]
 script = ExtResource("1_world")
+
+[node name="LandAudio" parent="." instance=ExtResource("2_audio")]

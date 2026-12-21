@@ -1,0 +1,16 @@
+# Basilisco: base fedele D-051 (Hunyuan 3.1 Pro da 4 viste, 500k, PBR), regola "Volto dalla base": nessun ritocco sul volto.
+id = "basilisco"
+name = "Basilisco"
+glb = "basilisco.glb"
+height_m = 0.25
+height_mode = "length"
+facing = "auto"
+min_part_ratio = 0.005
+target_tris = 60000
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.2
+head_axis = "y"
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []

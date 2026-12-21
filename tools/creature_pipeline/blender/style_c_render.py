@@ -7,7 +7,7 @@ Materiale della creatura (lo stesso schema di assets/art/environments/stillmere_
 - rampa morbida a tre toni dalla luce (Shader to RGB): ombra fredda con granulazione del pigmento, mezzotono = albedo cotta,
   luce calda;
 - rim dorato leggero (pagina intera);
-- contorno a inchiostro seppia #2B1D14 con inverted hull (Solidify a normali invertite, facce posteriori), spessore
+- contorno a inchiostro seppia #2B1D14 con inverted hull (con --viso-senza-contorno niente contorno sul viso) (Solidify a normali invertite, facce posteriori), spessore
   di default circa 0,3% dell'altezza (un filo; era 1% fino al 21/12), colore #4A3021; se la mesh ha il gruppo "Contorno_spessore" (face_pass.py) lo spessore lo segue
   (meta' sul viso); gli occhi separati <id>_Occhio_* tengono il loro materiale;
 - oro emissivo #D9A441 solo con --emit-mask embers (braci rosse dell'albedo, come il Bonnacon); default nessuno.
@@ -40,6 +40,12 @@ ap.add_argument("--face", type=float, default=None,
 ap.add_argument("--face-z", type=float, default=None, help="quota degli occhi in frazione dell'altezza (centra il primo piano)")
 ap.add_argument("--feet", type=float, default=None,
                 help="primi piani dei piedi (<id>_c_piedi_fronte, _34, _laterale): frazione bassa dell'altezza da inquadrare")
+ap.add_argument("--face-mode", default="alto", choices=["alto", "davanti"],
+                help="dove sta la testa: alto (bipedi, --face = frazione alta dell'altezza) o davanti (quadrupedi e serpenti, "
+                     "--face = frazione anteriore della lunghezza lungo -Y)")
+ap.add_argument("--viso-senza-contorno", action="store_true",
+                help="niente contorno a inchiostro sul viso (zona di --face, meta' anteriore della testa): l'inverted hull "
+                     "sporgeva dalle pieghe di sopracciglia, palpebre e baffi e disegnava righe doppie attorno agli occhi")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 scn = bpy.context.scene
 ob = bpy.data.objects[a.id]
@@ -150,6 +156,21 @@ for o_ in bpy.data.objects:                           # parti staccabili (clava.
         s_ = o_.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); s_.thickness = sol.thickness; s_.offset = 1.0
         s_.use_flip_normals = sol.use_flip_normals; s_.material_offset = sol.material_offset
 sol.use_flip_normals = True; sol.use_rim = False; sol.material_offset = 1
+def zona_viso(co, frac):
+    """Maschera dei vertici del viso: la parte anteriore (-Y) della testa. co: coordinate mondo (N, 3)."""
+    import numpy as np
+    z0, z1 = co[:, 2].min(), co[:, 2].max(); y0, y1 = co[:, 1].min(), co[:, 1].max()
+    if a.face_mode == "alto":
+        testa = co[:, 2] > z1 - frac * (z1 - z0) - 0.015 * (z1 - z0)
+        yc = co[testa, 1].mean(); return testa & (co[:, 1] < yc + 0.01 * (z1 - z0))
+    L = y1 - y0; testa = co[:, 1] < y0 + frac * L
+    zc = np.median(co[testa, 2]); return testa & (co[:, 2] > zc - 0.6 * (co[testa, 2].max() - zc))
+if a.viso_senza_contorno and a.face:
+    import numpy as np
+    co_ = np.array([ob.matrix_world @ v.co for v in ob.data.vertices]); m_ = zona_viso(co_, a.face)
+    g_ = ob.vertex_groups.get("Contorno_spessore") or ob.vertex_groups.new(name="Contorno_spessore")
+    g_.add([int(i) for i in np.nonzero(~m_)[0]], 1.0, 'REPLACE'); g_.add([int(i) for i in np.nonzero(m_)[0]], 0.0, 'REPLACE')
+    print("viso senza contorno:", int(m_.sum()), "vertici su", len(m_))
 if ob.vertex_groups.get("Contorno_spessore"):            # passata volto: contorno a meta' spessore sul viso
     sol.vertex_group = "Contorno_spessore"; sol.thickness_vertex_group = 0.0
 
@@ -219,7 +240,13 @@ for view in ("34", "laterale") + (("fronte",) if a.fronte else ()):
 def face_shots(prefix, part="volto"):              # primi piani di verifica (volto e occhi, o piedi)
     import numpy as np
     co = np.array([ob.matrix_world @ v.co for v in ob.data.vertices]); H = hi.z - lo.z
-    if part == "volto":
+    if part == "volto" and a.face_mode == "davanti":
+        L = hi.y - lo.y; frac = a.face; band = co[co[:, 1] < lo.y + frac * L]
+        fz = lo.z + a.face_z * H if a.face_z is not None else float(np.median(band[:, 2]) + 0.25 * (band[:, 2].max() - np.median(band[:, 2])))
+        tgt = Vector((float(np.median(band[:, 0])), float(band[:, 1].min()) + 0.4 * frac * L, fz))
+        frac = float(max(frac * L, band[:, 2].max() - band[:, 2].min()) / H)
+        views = (("fronte", 0.0, 4), ("34", 35.0, 4))
+    elif part == "volto":
         frac = a.face; band = co[co[:, 2] > hi.z - frac * H]
         fz = lo.z + a.face_z * H if a.face_z is not None else float(np.median(band[:, 2]))
         front = band[band[:, 1] < band[:, 1].min() + 0.3 * frac * H]          # il davanti della testa: naso, occhi, bocca

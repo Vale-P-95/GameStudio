@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://src/gameplay/creatures/kappa/kappa.tscn" id="8_kappa"]
 [ext_resource type="Script" path="res://src/gameplay/onboarding/hint_director.gd" id="9_hints"]
 [ext_resource type="Script" path="res://src/gameplay/world/map_landmark.gd" id="10_landmark"]
+[ext_resource type="PackedScene" path="res://src/levels/audio/stillmere_audio.tscn" id="20_audio"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.42, 0.55, 0.7, 1)
@@ -150,3 +151,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 14)
 script = ExtResource("10_landmark")
 id = &"east_grove"
 kind = 1
+
+[node name="LandAudio" parent="." instance=ExtResource("20_audio")]

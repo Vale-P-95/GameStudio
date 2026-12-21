@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/audio/land_audio.gd" id="1_land"]
+[ext_resource type="AudioStream" path="res://audio/music/mus_stillmere_theme_01.ogg" id="2_theme"]
+[ext_resource type="AudioStream" path="res://audio/ambience/amb_marsh_day_01.ogg" id="3_marsh"]
+
+[node name="LandAudio" type="Node"]
+script = ExtResource("1_land")
+music = ExtResource("2_theme")
+ambience = ExtResource("3_marsh")
