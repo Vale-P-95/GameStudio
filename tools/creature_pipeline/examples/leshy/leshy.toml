@@ -1,0 +1,20 @@
+# Leshy (Cedar Deep): spirito del bosco in forma d'uomo alto, circa 2,2 m (schede-dettaglio/cedar-deep.md).
+# Costume del canone (PR 181): giacca abbottonata dal lato sbagliato, scarpe di corteccia al piede sbagliato, occhi verdi.
+# Il GLB grezzo (Hunyuan 3D v3, 39 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "leshy"
+name = "Leshy"
+glb = "leshy.glb"
+height_m = 2.2
+height_mode = "total"
+facing = "-Y"                     # nel GLB il volto guarda gia' verso -Y, come per l'Humbaba
+target_tris = 90000                # standard 21/12: ~90k a LOD0 per la taglia umana
+# testa con volto e occhi (priorita'), le due mani e le scarpe, protette nella riduzione
+protect_top_frac = 0.2
+protect_density = 1.8              # volto, mani, scarpe e costume piu' densi
+protect_boxes = [ [0.0, 0.0, 0.28, 0.22, 1.0, 0.5], [0.78, 0.0, 0.28, 1.0, 1.0, 0.5], [0.0, 0.0, 0.0, 1.0, 1.0, 0.09] ]
+bake_res = 4096
+head_density = 3.5                 # texel della testa rispetto al corpo
+head_frac = 0.2
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []

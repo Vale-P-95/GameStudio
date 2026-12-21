@@ -11,7 +11,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 **Comportamento nel mondo.** Per secoli ha tenuto in pugno il lago. Si nasconde tra le acque basse e le canne, e da lì divora i bambini dei villaggi vicini. Con il fiato ammorba l'aria: chi vive sul lago si ammala di febbre. Quando le acque calano si ritira nel fango più profondo; teme chi prosciuga le paludi. Non muore mai: dopo lo scontro antico sparì nel fango, il lago si ritirò nella terra, e nei santuari si mostrano grandi ossa, ma lui dorme ancora sotto la pianura. Le altre creature del lago gli lasciano il bacino profondo. Per Wren è una minaccia da lontano: lo si sente nell'aria prima di vederlo.
 
-**Combattimento o prova.** Hunt, il grande scontro nel lago (The Hollow), tra febbre e acque basse. Le tre fasi seguono la pagina.
+**Combattimento o prova.** Hunt, il grande scontro nel lago (The Sink), tra febbre e acque basse. Le tre fasi seguono la pagina.
 - Assalto dalle canne: esce di colpo con un morso o un affondo (tell: increspatura che corre verso Wren, le canne si piegano in fila). Si schiva di lato, mai all'indietro nell'acqua alta.
 - Fiato di febbre: una nube gialla bassa che toglie stamina (tell: la gola si gonfia, i barbigli si alzano, le canne vicine ingialliscono). Si esce dal cono o si disperde la nube con il fumo dei bracieri.
 - Carica sulla riva e colpo di coda (tell: si ritira nell'acqua profonda e la pinna della coda emerge dritta). Non parabili: si usa una copertura piena, come i relitti.
@@ -21,7 +21,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Il drago non muore: a Resolve zero torna nel fango e viene riportato al libro.
 
 **Pagina.**
-- As found: "Devours. Fouls the air."
+- As found: "Devours. Fouls the air. Kill."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Azione del racconto: catturarlo, come fece il mercante, con la trappola del belvedere (M-01). Vale come colpo forte.
 
 **Pagina.**
-- As found: "Horned. Stinks."
+- As found: "Savage."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Nessuna parte rompibile: il piatto si svuota, non si spezza.
 
 **Pagina.**
-- As found: "Drowns. Bow first."
+- As found: "Drowns."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -214,7 +214,36 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 ---
 
+### Makara (proposta: guardiano benevolo del lago)
+*Benevola · Trial · grande, circa 1,8 m al garrese e 5 m di lunghezza con la coda*
+
+Palette dell'ambiente (grande fiume e soglia di un santuario sull'acqua): verde fiume `#5C8A7E`, arenaria calda `#C29A6B`, cielo caldo `#EAD9B5`, fango d'argine `#7A6447`; luce calda del pomeriggio, acqua larga e lenta che riflette.
+
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A sacred composite water guardian, about 1.8 m at the shoulder and 5 m long with its tail, a human figure of 1.7 m standing on the steps beside it for scale; calm, powerful, dignified posture. The front half is a land beast: two strong elephant-like forelegs with broad pads, a heavy chest, and a long crocodile jaw from which a curled elephant trunk rises; two short curved boar tusks at the corners of the mouth; round, warm, intelligent monkey-like eyes under a heavy brow. The back half is aquatic: a long fish body covered in large rounded scales, river green `#5C8A7E` shading to pale jade on the belly, with fine gold edges on each scale. Signature trait exaggerated by 30%: the tail opens into a great fan like a peacock's tail, made of translucent fin-feathers with eye-spots in teal and gold. Pose: resting on the lowest step of a sandstone stairway, front legs on the stone, fish body still in the water, trunk lifted as if greeting, the fan tail spread on the surface. Setting: the wide slow river below the stairway and arched gate of an invented sanctuary, warm sandstone `#C29A6B` with carved water patterns, muddy banks `#7A6447`, warm hazy sky `#EAD9B5`. Warm afternoon light from the left, soft reflections, cool teal fill, warm gold rim on the scales and tusks. Full body, three-quarter front view, camera at step height, 35 mm lens, centred under the arch. Original design, no text, no logos, no real religious symbols or temple architecture, not a crocodile copy, not resembling any existing game or film creature.
+
+**Comportamento nel mondo.** Vive nei grandi fiumi e nelle acque profonde, e la sua immagine sorveglia porte, archi e scalinate dei luoghi sacri. È un guardiano calmo e potente, che porta sul dorso le divinità delle acque. Protegge gli ingressi e non attacca chi entra con rispetto. Con Wren è calmo e lo osserva dalla soglia.
+
+**Combattimento o prova.** Trial, Wren dimostra di entrare con rispetto.
+- Fermarsi alla soglia e attendere il suo cenno prima di salire i gradini.
+- Passare sotto l'arco nel modo giusto: entrare dalle fauci di un lato e uscire da quelle dell'altro, come raccontano gli archi sacri.
+- Riportare alla soglia qualcosa che il fiume ha portato via dal santuario.
+- Se Wren entra senza rispetto: gli sbarra la strada (tell: la proboscide si abbassa e il ventaglio della coda si chiude). Non attacca, ma la prova ricomincia.
+- Nessuna parte rompibile: non è un nemico.
+
+**Pagina.**
+- As found: "Guards the threshold."
+
+| Riga (EN) | Tipo | Via 1 | Via 2 |
+| --- | --- | --- | --- |
+| "Front of a land beast, back of a fish. A crocodile's jaw, an elephant's trunk." | seen | Osservare: dalla scalinata mentre riposa | Dedurre: le sculture su ogni soglia + le impronte larghe sui gradini bagnati |
+| "It carries the gods of the waters on its back." | heard | Ascoltare: la storia della dea del fiume scesa dal cielo | Dedurre: le sculture che lo mostrano con una figura sul dorso |
+| "It guards gates and stairs of sacred places." | seen | Osservare: dove si ferma, sempre sulla soglia | Ascoltare: un costruttore che scolpisce l'arco |
+| "It does not attack those who enter with respect." | heard | Ascoltare: chi attraversa la soglia ogni giorno | Osservare: lascia passare chi si ferma ad aspettare |
+
+---
+
 **Note.**
+- **Makara (proposta del Bestiario, modificabile, 21/12/2026):** spostato qui da `acque-dolci.md` perché Stillmere non aveva creature benevole né prove Trial, e questa è la terra che insegna i verbi (`../audit-coerenza.md` §2). La scheda resta quella scritta per il fiume; il luogo nel lago (per esempio una vecchia scala di pietra che scende in acqua) va deciso con il level design.
 - **D-046.** Ogni creatura ha la sua sola forma, quella del mito. Il vertical slice parla di un hodag e di un kelpie "corretti" con sigillo rosso: qui non c'è nessuna versione corretta né segno sul corpo.
 - **Kelpie al servizio di Lady Ilda.** Come lo tenga al suo servizio dipende dal nuovo ruolo della Cancelleria, ancora da decidere. Ipotesi mia, da confermare con la trama: la briglia del mito potrebbe essere il legame, se Lady Ilda la tiene.
 - **Tarantasio.** Prompt allineato al concept approvato e al 3D (28 m, garrese circa 7,5 m, quattro zampe, niente ali, barbigli gialli, coda a pala). La "testa a 3 m sul pelo dell'acqua" del level design arriva con il rig. Gli hex `#5E6B3A` e `#C2A250` sono miei, derivati dal concept; il giallo `#C8B93A` è quello della bibbia visiva di Stillmere. Le parti rompibili (placche, barbigli) sono una mia proposta. As found ridotto alle prime due parole della vecchia pagina tagliata ("Devours. Fouls the air."), senza "Kill". Il bestiario dice che il drago sparì nel fango e solo allora il lago si ritirò; la scheda segue questa versione e la decisione che il drago non muore.

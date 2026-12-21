@@ -1,0 +1,21 @@
+# Curupira (Cedar Deep): piccolo guardiano della foresta, circa 0,9 m (schede-dettaglio/cedar-deep.md).
+# Il tratto distintivo sono i piedi rivolti all'indietro: nel riferimento sono normali, li gira il ritocco
+# assets/art/creatures/curupira/scripts/01_piedi_indietro.py, dopo la pipeline.
+# Il GLB grezzo (Hunyuan 3D v3, 45 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "curupira"
+name = "Curupira"
+glb = "curupira.glb"
+height_m = 0.9
+height_mode = "total"
+facing = "-Y"                     # nel GLB il volto guarda gia' verso -Y, come per l'Humbaba
+target_tris = 80000                # standard 21/12 (taglia di un bambino, testa grande)
+# testa grande con volto, occhi e denti (priorita'), le mani e i piedi, protetti nella riduzione
+protect_top_frac = 0.33
+protect_density = 1.4              # testa e capelli sono quasi meta' della mesh
+protect_boxes = [ [0.0, 0.0, 0.2, 0.22, 1.0, 0.45], [0.78, 0.0, 0.2, 1.0, 1.0, 0.45], [0.0, 0.0, 0.0, 1.0, 1.0, 0.06] ]
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.33
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = [ { script = "../../../../assets/art/creatures/curupira/scripts/01_piedi_indietro.py", args = ["--obj", "curupira_high"] } ]   # piedi all'indietro sulla high, prima del bake

@@ -8,6 +8,7 @@ var _hodag: Creature
 
 
 func before_test() -> void:
+	GameSession.onboarding.load_state({"first_parry": true, "first_defeat": true})
 	_runner = scene_runner(TEST_RANGE)
 	_player = _runner.find_child("Player")
 	_hodag = _runner.find_child("Hodag")
@@ -53,6 +54,7 @@ func test_zero_resolve_yields_and_stops_attacking() -> void:
 
 
 func test_hodag_recovers_half_when_player_fades() -> void:
+	GameSession.onboarding.load_state({"first_defeat": true})
 	_place_player_in_front(4.0)
 	await PhysicsTicks.run(self, 60)
 	_hodag.resolve.apply_tale_action(60.0)
@@ -61,3 +63,56 @@ func test_hodag_recovers_half_when_player_fades() -> void:
 	await PhysicsTicks.run(self, 2)
 	var expected := _hodag.data.max_resolve - lost * 0.5
 	assert_float(_hodag.resolve.resolve).is_equal_approx(expected, 0.01)
+
+
+func test_hodag_wears_its_3d_model_and_glows_during_the_tell() -> void:
+	var model := _hodag.get_node_or_null("Visual/Model")
+	assert_object(model).is_not_null()
+	assert_bool(model.find_children("*", "MeshInstance3D", true, false).is_empty()).is_false()
+	assert_bool(_hodag.is_telling()).is_false()
+	var attack := AttackData.new()
+	attack.windup = 0.5
+	_hodag.bt_player.active = false
+	_hodag.start_attack(attack)
+	assert_bool(_hodag.is_telling()).is_true()
+	_hodag.cancel_attack()
+	assert_bool(_hodag.is_telling()).is_false()
+
+
+func test_the_first_defeat_sends_the_hodag_back_to_its_lair() -> void:
+	GameSession.onboarding.load_state({})
+	var state := {"fled": false}
+	Events.creature_fled.connect(func(_id: StringName) -> void: state.fled = true)
+	_place_player_in_front(4.0)
+	await PhysicsTicks.run(self, 60)
+	_hodag.resolve.apply_tale_action(60.0)
+	_player.health.spend(_player.health.current)
+	await PhysicsTicks.run(self, 2)
+	assert_bool(state.fled).is_true()
+	assert_float(_hodag.resolve.resolve).is_equal(_hodag.data.max_resolve)
+	assert_object(_hodag.target()).is_null()
+	assert_bool(GameSession.onboarding.first_defeat_done).is_true()
+
+
+func test_the_first_white_tell_lasts_longer_until_the_first_parry() -> void:
+	GameSession.onboarding.load_state({})
+	_hodag.bt_player.active = false
+	var gore := AttackData.new()
+	gore.windup = 0.5
+	gore.active = 0.2
+	gore.recovery = 0.3
+	gore.parryable = true
+	_hodag.start_attack(gore)
+	await PhysicsTicks.run(self, ceili((gore.windup + 0.1) * 60.0))
+	assert_bool(_hodag.is_telling()).is_true()
+	await PhysicsTicks.run(self, ceili(_hodag.first_parry_extra_windup * 60.0))
+	assert_bool(_hodag.is_telling()).is_false()
+	var info := DamageInfo.new()
+	info.target = _player
+	info.parried = true
+	Events.hit_landed.emit(info)
+	assert_bool(GameSession.onboarding.first_parry_done).is_true()
+	await PhysicsTicks.run(self, 60)
+	_hodag.start_attack(gore)
+	await PhysicsTicks.run(self, ceili((gore.windup + 0.05) * 60.0))
+	assert_bool(_hodag.is_telling()).is_false()

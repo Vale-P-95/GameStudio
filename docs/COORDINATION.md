@@ -206,7 +206,8 @@ La regola dei prompt è in `CLAUDE.md` (non si ripete qui). In più:
 2. **Niente doppioni:** prima di generare controlla in `assets/art/concept/` e nel registro che l'immagine non esista già. Genera in lotti, non una alla volta, quando i soggetti sono indipendenti. **[P]**
 3. **Registro:** ogni risultato tenuto o scartato per motivi utili entra in `AI_ASSET_LOG.md` (file, modello, prompt completo, job, crediti, data, ritocchi). **[V]**
 4. **Il concept approvato è un documento di livello 5**: serve da riferimento ma non batte il bestiario (§3).
-5. Sessioni cloud e sessioni sul PC possono avere il connettore: chi genera lo dice nella PR, così non si genera due volte la stessa immagine. **[P]**
+5. **Risparmio (regola di Valerio, 21/12/2026):** niente immagini superflue; metti più viste e più dettagli in una sola tavola (viste, riquadri di dettaglio); usa `muse_image_2_0` (0,25 crediti, 2k) per esplorazioni, ambienti e prop e `seedream_5_5` (1,5) solo per la tavola finale di una creatura. Confronto e verdetto: `assets/ai-generated/prompts/confronto-muse-seedream-2026-12-21.md`. **[P]**
+6. Sessioni cloud e sessioni sul PC possono avere il connettore: chi genera lo dice nella PR, così non si genera due volte la stessa immagine. **[P]**
 
 ### PC di Valerio (`C:\Dev\GameStudio`)
 

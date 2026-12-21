@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_graft")
 id = &"graft_kappa_gift"
+needs_outcome = &"kappa.bowed"
 display_name = "Kappa's gift"
 description = "A cup of river water from the kappa, never spilled."
 guard_pct = 15.0

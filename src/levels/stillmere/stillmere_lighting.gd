@@ -1,0 +1,65 @@
+## Applies the light presets of the visual bible (D-032) to the sun and the environment.
+## Values live in `data/stillmere_light_presets.json`, one preset per moment of the chapter.
+class_name StillmereLighting
+extends RefCounted
+
+const DEFAULT_PATH := "res://src/levels/stillmere/data/stillmere_light_presets.json"
+
+var presets: Dictionary = {}
+var scene_presets: Dictionary = {}
+
+
+## Loads the preset file. Returns null when it is missing or not valid JSON.
+static func load_file(path: String = DEFAULT_PATH) -> StillmereLighting:
+	if not FileAccess.file_exists(path):
+		return null
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not parsed is Dictionary:
+		return null
+	var lighting := StillmereLighting.new()
+	lighting.presets = parsed["presets"]
+	lighting.scene_presets = parsed["scene_presets"]
+	return lighting
+
+
+## Preset name for a dialogue/scene id, or an empty string when the scene keeps the light.
+func preset_for_scene(scene_id: String) -> String:
+	return scene_presets.get(scene_id, "")
+
+
+## Sets sun and environment to a preset. Returns false for an unknown name.
+func apply(preset_name: String, sun: DirectionalLight3D, env: Environment) -> bool:
+	if not presets.has(preset_name):
+		return false
+	var p: Dictionary = presets[preset_name]
+	sun.light_color = Color(p["light_color"])
+	sun.light_energy = float(p["energy"])
+	sun.rotation_degrees = Vector3(float(p["rot_x"]), float(p["rot_y"]), 0.0)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(p["ambient_color"])
+	env.ambient_light_energy = float(p["ambient_energy"])
+	env.fog_enabled = true
+	env.fog_light_color = Color(p["fog_color"])
+	env.fog_density = float(p["fog_density"])
+	return true
+
+
+## Names of the presets sorted by their `moment` (the order of the chapter).
+func ordered_names() -> PackedStringArray:
+	var names: Array = presets.keys()
+	names.sort_custom(func(a: String, b: String) -> bool: return _moment(a) < _moment(b))
+	return PackedStringArray(names)
+
+
+## The preset that follows `current` in moment order, wrapping to the first. This is what a
+## rest does: the day moves on. An unknown or empty `current` gives the first preset.
+func next_preset(current: String) -> String:
+	var names := ordered_names()
+	if names.is_empty():
+		return ""
+	var index := names.find(current)
+	return names[(index + 1) % names.size()]
+
+
+func _moment(preset_name: String) -> int:
+	return int(presets[preset_name].get("moment", 0))

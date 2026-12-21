@@ -81,9 +81,9 @@ Stato: Provisional. Le storie e i tratti vengono da `design/bestiary/bestiario.m
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
 | "A cat larger than any animal known." | seen | Osservare: la sua ombra sulle facciate della piazza | Dedurre: le impronte di gatto larghe come una porta + i graffi alti sui muri |
-| "It eats beasts and people, and is never full." | seen | Combattere: si volta verso le case anche durante lo scontro | Ascoltare: il racconto di chi fuggì dalla città vuota |
+| "It eats beasts and people, and is never full." | seen | Combattere: si volta verso le case anche durante lo scontro | Ascoltare: il racconto di chi fuggì dalla città chiusa nel terrore |
 | "It was a small cat once, in the house of a king. It grew every day." | heard | Ascoltare: le righe dello scrivano che aveva paura | Dedurre: la ciotola minuscola e il collare nella casa del re + i segni di crescita sullo stipite |
-| "The king's youngest went out to end it." | heard | Ascoltare: una canzone della città vuota | Combattere: affrontarlo da solo e da vicino scrive la riga come colpo del racconto |
+| "The king's youngest went out to end it." | heard | Ascoltare: una canzone della città chiusa nel terrore | Combattere: affrontarlo da solo e da vicino scrive la riga come colpo del racconto |
 
 ---
 
@@ -198,7 +198,7 @@ Stato: Provisional. Le storie e i tratti vengono da `design/bestiary/bestiario.m
 - Ipotesi: la pagina "As found" del nue ("Sickens.") è mia. Quella del copione usava la versione redatta del corpo e del testo, superata da D-046.
 - Ipotesi: le pagine "As found" di munaciello ("Hides things."), baku ("Eats dreams."), cadejo ("Follows at night.") e banshee ("Weeps before a death.") sono mie; il copione non le contiene.
 - Ipotesi sulle taglie: il bestiario dà solo "grande", "enorme", "piccola", "umana". Ho usato lamassu 3,5 m di altezza (il bestiario dice "più di tre metri"), nue 2,5 m di lunghezza, nunda 4,5 m al garrese, munaciello 0,9 m, baku 1,8 m al garrese, cadejo 1,4 m al garrese ("grosso come una mucca"). Da verificare.
-- Il nunda ha una sola forma, quella adulta. Il gattino resta solo nel racconto, come riga della pagina.
+- Il nunda ha una sola forma, quella adulta. Il gatto di casa che era resta solo nel racconto, come riga della pagina.
 - Ipotesi: per la banshee, che il bestiario mostra come vecchia curva o come giovane donna, ho scelto la giovane donna per avere un'unica forma (D-046). Anche la scelta del mantello grigio sopra l'abito bianco unisce le due varianti del bestiario.
 - Ipotesi: il cadejo ha una scheda unica per i due cani (bianco e nero), con la stessa forma e colori diversi; la via Pact vale con il bianco, il nero va tenuto lontano.
 - Ipotesi: le prove di munaciello (tenere il segreto, restituire un oggetto), baku (chiamarlo una volta sola per chi ha un incubo) e banshee (lasciarla piangere, avvertire la famiglia) sono mie, ricavate dal racconto del bestiario. Il patto del munaciello che apre i cunicoli viene dal copione dell'atto 3 (S-CA1).

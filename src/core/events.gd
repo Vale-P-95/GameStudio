@@ -10,6 +10,11 @@ extends Node
 @warning_ignore("unused_signal")
 signal hit_landed(info: DamageInfo)
 
+## A creature that beat Wren for the first time ran back to its lair
+## instead of standing over her (I-92, I-33).
+@warning_ignore("unused_signal")
+signal creature_fled(creature_id: StringName)
+
 ## The player's Ink (health) reached zero.
 @warning_ignore("unused_signal")
 signal actor_died(actor: Node)

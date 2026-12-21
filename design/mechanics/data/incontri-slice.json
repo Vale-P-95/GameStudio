@@ -512,7 +512,10 @@
      "effect": "il kappa resta; la Resolve torna piena dopo 60 s"
     }
    ],
-   "pending": []
+   "pending": [],
+   "traits": [
+    "swims"
+   ]
   },
   {
    "id": "tarantasio",
@@ -921,7 +924,10 @@
      "effect": "il drago torna nel bacino e recupera metà della Resolve persa; Wren riparte dalla sosta R3"
     }
    ],
-   "pending": []
+   "pending": [],
+   "traits": [
+    "swims"
+   ]
   },
   {
    "id": "wild_man",

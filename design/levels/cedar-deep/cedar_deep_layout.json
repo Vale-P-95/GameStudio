@@ -1,0 +1,1827 @@
+{
+ "schema": 1,
+ "units": "metri",
+ "axes": "X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
+ "terrain": {
+  "size_m": 1024,
+  "region_size": 256,
+  "regions": "4 x 4",
+  "vertex_spacing": 1.0,
+  "height_range": [
+   -4.0,
+   180.0
+  ],
+  "r16_file": "cedar_deep_height.r16",
+  "r16_format": "uint16 little-endian, righe da nord (z=-512) a sud, colonne da ovest (x=-512) a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)",
+  "import_position": [
+   -512,
+   0,
+   -512
+  ],
+  "water_level_y": null
+ },
+ "great_cedars": {
+  "c": [
+   -20.0,
+   -300.0
+  ],
+  "r": 150.0,
+  "floor": 84.0
+ },
+ "timber_yard": {
+  "c": [
+   -40.0,
+   380.0
+  ],
+  "r": 62.0
+ },
+ "leshy_loop": {
+  "c": [
+   -190.0,
+   250.0
+  ],
+  "r": 120.0
+ },
+ "river": {
+  "name": "Cedar Run",
+  "pts": [
+   [
+    -30,
+    -330
+   ],
+   [
+    -55,
+    -210
+   ],
+   [
+    -45,
+    -90
+   ],
+   [
+    -10,
+    10
+   ],
+   [
+    30,
+    90
+   ],
+   [
+    60,
+    180
+   ],
+   [
+    90,
+    280
+   ],
+   [
+    120,
+    380
+   ],
+   [
+    140,
+    500
+   ]
+  ],
+  "bed_depth_m": 3.4
+ },
+ "paths": {
+  "road_gate_refuge": {
+   "kind": "road",
+   "length_m": 58,
+   "pts": [
+    [
+     -100,
+     470
+    ],
+    [
+     -122,
+     456
+    ],
+    [
+     -150,
+     440
+    ]
+   ]
+  },
+  "road_refuge_yard": {
+   "kind": "road",
+   "length_m": 128,
+   "pts": [
+    [
+     -150,
+     440
+    ],
+    [
+     -125,
+     415
+    ],
+    [
+     -85,
+     395
+    ],
+    [
+     -40,
+     380
+    ]
+   ]
+  },
+  "yard_to_loop": {
+   "kind": "road",
+   "length_m": 180,
+   "pts": [
+    [
+     -40,
+     380
+    ],
+    [
+     -70,
+     345
+    ],
+    [
+     -110,
+     310
+    ],
+    [
+     -150,
+     280
+    ],
+    [
+     -175,
+     262
+    ]
+   ]
+  },
+  "leshy_loop": {
+   "kind": "loop",
+   "length_m": 735,
+   "pts": [
+    [
+     -77.27527445831453,
+     291.14773689465414
+    ],
+    [
+     -139.38742595077164,
+     358.8042616266081
+    ],
+    [
+     -231.14773689465417,
+     362.7247255416855
+    ],
+    [
+     -298.8042616266081,
+     300.6125740492284
+    ],
+    [
+     -302.7247255416855,
+     208.85226310534586
+    ],
+    [
+     -240.6125740492284,
+     141.19573837339198
+    ],
+    [
+     -148.8522631053459,
+     137.27527445831453
+    ],
+    [
+     -81.19573837339196,
+     199.38742595077156
+    ],
+    [
+     -77.27527445831451,
+     291.1477368946541
+    ]
+   ]
+  },
+  "loop_to_glen": {
+   "kind": "trail",
+   "length_m": 238,
+   "pts": [
+    [
+     -90,
+     215
+    ],
+    [
+     -130,
+     175
+    ],
+    [
+     -190,
+     150
+    ],
+    [
+     -250,
+     185
+    ],
+    [
+     -290,
+     210
+    ]
+   ]
+  },
+  "glen_to_camp": {
+   "kind": "trail",
+   "length_m": 254,
+   "pts": [
+    [
+     -290,
+     210
+    ],
+    [
+     -240,
+     170
+    ],
+    [
+     -190,
+     140
+    ],
+    [
+     -130,
+     130
+    ],
+    [
+     -60,
+     120
+    ]
+   ]
+  },
+  "camp_to_watch": {
+   "kind": "trail",
+   "length_m": 262,
+   "pts": [
+    [
+     -60,
+     120
+    ],
+    [
+     -20,
+     75
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     60,
+     -35
+    ],
+    [
+     85,
+     -95
+    ]
+   ]
+  },
+  "rope_bridge_1": {
+   "kind": "rope",
+   "length_m": 28,
+   "pts": [
+    [
+     -8,
+     62
+    ],
+    [
+     12,
+     42
+    ]
+   ]
+  },
+  "rope_bridge_2": {
+   "kind": "rope",
+   "length_m": 26,
+   "pts": [
+    [
+     72,
+     -58
+    ],
+    [
+     86,
+     -80
+    ]
+   ]
+  },
+  "watch_to_hollow": {
+   "kind": "trail",
+   "length_m": 128,
+   "pts": [
+    [
+     85,
+     -95
+    ],
+    [
+     75,
+     -150
+    ],
+    [
+     50,
+     -190
+    ],
+    [
+     30,
+     -205
+    ]
+   ]
+  },
+  "dark_approach": {
+   "kind": "trail",
+   "length_m": 108,
+   "pts": [
+    [
+     30,
+     -205
+    ],
+    [
+     10,
+     -235
+    ],
+    [
+     -5,
+     -265
+    ],
+    [
+     -20,
+     -300
+    ]
+   ]
+  },
+  "pact_return": {
+   "kind": "return",
+   "length_m": 730,
+   "pts": [
+    [
+     -20,
+     -300
+    ],
+    [
+     -45,
+     -200
+    ],
+    [
+     -60,
+     -80
+    ],
+    [
+     -35,
+     20
+    ],
+    [
+     0,
+     100
+    ],
+    [
+     30,
+     200
+    ],
+    [
+     40,
+     290
+    ],
+    [
+     -10,
+     350
+    ],
+    [
+     -40,
+     380
+    ]
+   ]
+  },
+  "log_slide": {
+   "kind": "slide",
+   "length_m": 250,
+   "pts": [
+    [
+     -60,
+     120
+    ],
+    [
+     -55,
+     200
+    ],
+    [
+     -50,
+     290
+    ],
+    [
+     -45,
+     370
+    ]
+   ]
+  },
+  "basajaun_trail": {
+   "kind": "tracking",
+   "length_m": 322,
+   "pts": [
+    [
+     30,
+     200
+    ],
+    [
+     130,
+     190
+    ],
+    [
+     230,
+     160
+    ],
+    [
+     330,
+     100
+    ]
+   ]
+  },
+  "curupira_trail": {
+   "kind": "tracking",
+   "length_m": 184,
+   "pts": [
+    [
+     -290,
+     210
+    ],
+    [
+     -340,
+     130
+    ],
+    [
+     -345,
+     40
+    ]
+   ]
+  },
+  "fox_trail": {
+   "kind": "tracking",
+   "length_m": 330,
+   "pts": [
+    [
+     -60,
+     -80
+    ],
+    [
+     -170,
+     -110
+    ],
+    [
+     -300,
+     -125
+    ],
+    [
+     -385,
+     -125
+    ]
+   ]
+  },
+  "mapinguari_trail": {
+   "kind": "tracking",
+   "length_m": 188,
+   "pts": [
+    [
+     120,
+     380
+    ],
+    [
+     210,
+     340
+    ],
+    [
+     290,
+     300
+    ]
+   ]
+  }
+ },
+ "pois": [
+  {
+   "id": "C01",
+   "name": "Road Gate",
+   "zone": "Approach",
+   "phase": "L",
+   "kind": "entry",
+   "x": -100,
+   "z": 470,
+   "r": 10,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Ingresso della terra: la strada sale dal passo nella foresta bassa",
+   "y": 5.92
+  },
+  {
+   "id": "C02a",
+   "name": "The Refuge",
+   "zone": "The Refuge",
+   "phase": "L",
+   "kind": "rest",
+   "x": -150,
+   "z": 440,
+   "r": 14,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "a1_refuge",
+    "c5_rest"
+   ],
+   "lore": [],
+   "note": "Rifugio e punto di riposo R1 (A1 e 5.10). Tessel, il margine",
+   "y": 6.66
+  },
+  {
+   "id": "C02b",
+   "name": "Refuge Cistern Notes",
+   "zone": "The Refuge",
+   "phase": "L",
+   "kind": "lore",
+   "x": -175,
+   "z": 455,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Margin notes"
+   ],
+   "note": "Appunti sul muro del rifugio, facoltativi",
+   "y": 6.91
+  },
+  {
+   "id": "C03a",
+   "name": "Timber Yard",
+   "zone": "Timber Yard",
+   "phase": "L",
+   "kind": "quest",
+   "x": -40,
+   "z": 380,
+   "r": 40,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "c5_lord_fell"
+   ],
+   "lore": [
+    "Fell's tally"
+   ],
+   "note": "Il cantiere, tronchi larghi come case. Hub di 5.1 e di 5.7",
+   "y": 10.22
+  },
+  {
+   "id": "C03b",
+   "name": "Lord Fell's Table",
+   "zone": "Timber Yard",
+   "phase": "L",
+   "kind": "quest",
+   "x": -25,
+   "z": 395,
+   "r": 8,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "c5_lord_fell",
+    "c5_yard_reading"
+   ],
+   "lore": [],
+   "note": "Dove il signore conta e dove il giocatore legge ad alta voce (5.7)",
+   "y": 10.22
+  },
+  {
+   "id": "C03c",
+   "name": "Yard Fire (R4)",
+   "zone": "Timber Yard",
+   "phase": "L",
+   "kind": "rest",
+   "x": -62,
+   "z": 372,
+   "r": 6,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Riposo del cantiere; viaggio rapido con R1, R2, R3",
+   "y": 10.22
+  },
+  {
+   "id": "C03d",
+   "name": "Felled Cedar Row",
+   "zone": "Timber Yard",
+   "phase": "L",
+   "kind": "vista",
+   "x": -5,
+   "z": 350,
+   "r": 10,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "File di cedri abbattuti: scala di cio che e in gioco",
+   "y": 10.68
+  },
+  {
+   "id": "C03e",
+   "name": "Fell's Ledger Post",
+   "zone": "Timber Yard",
+   "phase": "L",
+   "kind": "lore",
+   "x": -70,
+   "z": 400,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Fell's tally"
+   ],
+   "note": "Conti dei morti e dei tronchi",
+   "y": 10.22
+  },
+  {
+   "id": "C04a",
+   "name": "Storm Road",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "quest",
+   "x": -105,
+   "z": 312,
+   "r": 18,
+   "quests": [],
+   "dialogue": [
+    "a2_storm"
+   ],
+   "lore": [],
+   "note": "Tratto della tempesta (A2): pioggia che indebolisce Wren, senza scontro. Lontano dai picchi",
+   "y": 14.26
+  },
+  {
+   "id": "C04b",
+   "name": "Woodcutter's Wife Hut",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "quest",
+   "x": -165,
+   "z": 285,
+   "r": 8,
+   "quests": [
+    "S-BO2"
+   ],
+   "dialogue": [
+    "c5_leshy_wife"
+   ],
+   "lore": [],
+   "note": "La moglie del boscaiolo: pane e sale, cappotto rovesciato",
+   "y": 21.32
+  },
+  {
+   "id": "C04c",
+   "name": "Bread-and-Salt Stump",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "quest",
+   "x": -190,
+   "z": 250,
+   "r": 7,
+   "quests": [
+    "S-BO2"
+   ],
+   "dialogue": [
+    "c5_leshy"
+   ],
+   "lore": [
+    "Leshy offering"
+   ],
+   "note": "Ceppo dell'offerta, al centro del labirinto; il leshy appare qui",
+   "y": 27.7
+  },
+  {
+   "id": "C04d",
+   "name": "Loop Clue 1: Axe Blaze",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "item",
+   "x": -83,
+   "z": 262,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Indizio del labirinto 1: un segno d'ascia, sempre sullo stesso albero",
+   "y": 19.64
+  },
+  {
+   "id": "C04e",
+   "name": "Loop Clue 2: Backwards Coat",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "item",
+   "x": -131,
+   "z": 330,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Indizio 2: un cappotto rovesciato appeso a un ramo",
+   "y": 14.53
+  },
+  {
+   "id": "C04f",
+   "name": "Loop Clue 3: Moss Beard",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "item",
+   "x": -243,
+   "z": 316,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Indizio 3: muschio che cresce al contrario",
+   "y": 32.12
+  },
+  {
+   "id": "C04g",
+   "name": "Loop Clue 4: No Shadow Stump",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "item",
+   "x": -295,
+   "z": 250,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Indizio 4: un ceppo senza ombra",
+   "y": 53.05
+  },
+  {
+   "id": "C04h",
+   "name": "Loop Clue 5: Echo Calls",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "item",
+   "x": -243,
+   "z": 184,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Indizio 5: le voci dei boscaioli, da lontano",
+   "y": 48.76
+  },
+  {
+   "id": "C04i",
+   "name": "Loop Clue 6: Salt Crust",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "item",
+   "x": -131,
+   "z": 170,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Indizio 6: sale sul ceppo di una vecchia offerta",
+   "y": 30.46
+  },
+  {
+   "id": "C04j",
+   "name": "Loop Exit (Opened)",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "shortcut",
+   "x": -250,
+   "z": 185,
+   "r": 8,
+   "quests": [
+    "S-BO2"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Uscita verso la Squonk Glen: si apre dopo l'offerta o il cappotto rovesciato",
+   "y": 50.23
+  },
+  {
+   "id": "C05a",
+   "name": "Squonk Glen",
+   "zone": "Squonk Glen",
+   "phase": "L",
+   "kind": "quest",
+   "x": -290,
+   "z": 210,
+   "r": 14,
+   "quests": [
+    "S-BO1"
+   ],
+   "dialogue": [
+    "c5_squonk"
+   ],
+   "lore": [
+    "Tears in the sack"
+   ],
+   "note": "Radura del squonk: non si cattura, si scioglie in lacrime (5.3)",
+   "y": 56.95
+  },
+  {
+   "id": "C05b",
+   "name": "Hunter's Sack Stone",
+   "zone": "Squonk Glen",
+   "phase": "L",
+   "kind": "item",
+   "x": -272,
+   "z": 226,
+   "r": 5,
+   "quests": [
+    "S-BO1"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Il cacciatore e il sacco; la pagina resta quasi vuota",
+   "y": 55.29
+  },
+  {
+   "id": "C06a",
+   "name": "Old Cutters' Camp",
+   "zone": "Old Cutters' Camp",
+   "phase": "L",
+   "kind": "quest",
+   "x": -60,
+   "z": 120,
+   "r": 16,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "c5_old_cutters"
+   ],
+   "lore": [
+    "Cutters' songs"
+   ],
+   "note": "Campo dei vecchi boscaioli: primo Annotate su un Warden (5.4)",
+   "y": 51.93
+  },
+  {
+   "id": "C06b",
+   "name": "Camp Fire (R2)",
+   "zone": "Old Cutters' Camp",
+   "phase": "L",
+   "kind": "rest",
+   "x": -78,
+   "z": 112,
+   "r": 6,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Riposo R2; punto di partenza della scorciatoia del log slide",
+   "y": 51.91
+  },
+  {
+   "id": "C06c",
+   "name": "Cutters' Spring",
+   "zone": "Old Cutters' Camp",
+   "phase": "L",
+   "kind": "lore",
+   "x": -40,
+   "z": 150,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Cutters' songs"
+   ],
+   "note": "Sorgente del campo, facoltativa",
+   "y": 45.0
+  },
+  {
+   "id": "C06d",
+   "name": "Log Slide Top",
+   "zone": "Old Cutters' Camp",
+   "phase": "L",
+   "kind": "shortcut",
+   "x": -60,
+   "z": 135,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Scivolo per i tronchi: discesa a senso unico verso il Timber Yard (si apre dall'alto)",
+   "y": 51.58
+  },
+  {
+   "id": "C07a",
+   "name": "Rope Bridge 1",
+   "zone": "Watchman's Path",
+   "phase": "L",
+   "kind": "shortcut",
+   "x": 2,
+   "z": 52,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Ponte di corda su un burrone; telegrafa la verticalita",
+   "y": 61.62
+  },
+  {
+   "id": "C07b",
+   "name": "Climbing Rope Marker",
+   "zone": "Watchman's Path",
+   "phase": "L",
+   "kind": "vista",
+   "x": 35,
+   "z": 15,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Superfice segnata da arrampicare (solo qui il mondo la marca)",
+   "y": 70.16
+  },
+  {
+   "id": "C07c",
+   "name": "Young Cutter's Warning",
+   "zone": "Watchman's Path",
+   "phase": "L",
+   "kind": "quest",
+   "x": 50,
+   "z": -20,
+   "r": 7,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "c5_sasabonsam_warning"
+   ],
+   "lore": [],
+   "note": "Il giovane boscaiolo: 'guarda sempre in su'",
+   "y": 73.99
+  },
+  {
+   "id": "C07d",
+   "name": "Rope Bridge 2",
+   "zone": "Watchman's Path",
+   "phase": "L",
+   "kind": "shortcut",
+   "x": 79,
+   "z": -69,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Secondo ponte, sull'arena: uscita alta per il giocatore",
+   "y": 78.11
+  },
+  {
+   "id": "C07e",
+   "name": "Watch Ridge (Sasabonsam arena)",
+   "zone": "Watch Ridge",
+   "phase": "L",
+   "kind": "creature",
+   "x": 85,
+   "z": -95,
+   "r": 45,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "c5_sasabonsam_after"
+   ],
+   "lore": [],
+   "note": "Arena del sasabonsam: cedri enormi, piattaforme, ganci. [da allineare: redazione]",
+   "y": 80.9
+  },
+  {
+   "id": "C07f",
+   "name": "Hanging Low Branch",
+   "zone": "Watch Ridge",
+   "phase": "L",
+   "kind": "item",
+   "x": 100,
+   "z": -90,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Ramo basso dove il sasabonsam pende dai ganci a fine scontro",
+   "y": 78.54
+  },
+  {
+   "id": "C08a",
+   "name": "Hunter's Hollow (R3)",
+   "zone": "Hunter's Hollow",
+   "phase": "L",
+   "kind": "rest",
+   "x": 30,
+   "z": -205,
+   "r": 10,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Riposo R3 dopo il picco di 5.5 e prima del guardiano",
+   "y": 84.5
+  },
+  {
+   "id": "C08b",
+   "name": "Seven Fires Far View",
+   "zone": "Dark Approach",
+   "phase": "L",
+   "kind": "vista",
+   "x": 8,
+   "z": -240,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Da qui si vedono i sette fuochi da lontano e il suono si ritira (I-10)",
+   "y": 83.9
+  },
+  {
+   "id": "C08c",
+   "name": "Axe Line",
+   "zone": "Dark Approach",
+   "phase": "L",
+   "kind": "barrier",
+   "x": -12,
+   "z": -278,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Boundary of the cedars"
+   ],
+   "note": "Linea d'ascia: soglia del sacro bosco, il suono cala negli ultimi 80 m",
+   "y": 84.21
+  },
+  {
+   "id": "C09a",
+   "name": "The Keeper's Place (Humbaba)",
+   "zone": "Great Cedars",
+   "phase": "L",
+   "kind": "creature",
+   "x": -20,
+   "z": -300,
+   "r": 150,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "c5_humbaba"
+   ],
+   "lore": [],
+   "note": "Arena di Humbaba: prova e patto o i sette fuochi",
+   "y": 83.77
+  },
+  {
+   "id": "C09b",
+   "name": "Great Cedar Inkwell",
+   "zone": "Great Cedars",
+   "phase": "L",
+   "kind": "inkwell",
+   "x": -30,
+   "z": -322,
+   "r": 14,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool under the cedar roots"
+   ],
+   "note": "Sorgente maggiore sotto le radici del grande cedro (D-042): luogo di 5.6 e 5.8. Non ricarica",
+   "y": 80.21
+  },
+  {
+   "id": "C09c",
+   "name": "Seventh Splendour Stone",
+   "zone": "Great Cedars",
+   "phase": "L",
+   "kind": "lore",
+   "x": 25,
+   "z": -330,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Pietra con sette segni: i sette splendori",
+   "y": 83.78
+  },
+  {
+   "id": "C10a",
+   "name": "Cedar Run Ford",
+   "zone": "Cedar Run",
+   "phase": "L",
+   "kind": "shortcut",
+   "x": -30,
+   "z": 40,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Guado a pietre sul Cedar Run lungo il ritorno",
+   "y": 56.63
+  },
+  {
+   "id": "C10b",
+   "name": "Inkwell: Road Pool",
+   "zone": "Lower Forest",
+   "phase": "L",
+   "kind": "inkwell",
+   "x": -135,
+   "z": 345,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool by the road"
+   ],
+   "note": "Sorgente minore lungo la strada: landmark (I-14, I-28), si legge una riga, niente ricarica",
+   "y": 12.36
+  },
+  {
+   "id": "C10c",
+   "name": "Inkwell: Cutters' Pool",
+   "zone": "Old Cutters' Camp",
+   "phase": "L",
+   "kind": "inkwell",
+   "x": -20,
+   "z": 165,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool by the camp"
+   ],
+   "note": "Sorgente minore al campo: landmark",
+   "y": 33.95
+  },
+  {
+   "id": "C10d",
+   "name": "Inkwell: Ridge Pool",
+   "zone": "Watchman's Path",
+   "phase": "L",
+   "kind": "inkwell",
+   "x": 40,
+   "z": 5,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool on the ridge"
+   ],
+   "note": "Sorgente minore sulla salita: landmark verso la cresta",
+   "y": 70.9
+  },
+  {
+   "id": "C10e",
+   "name": "Fallen Giant Cedar",
+   "zone": "Cedar Run",
+   "phase": "L",
+   "kind": "vista",
+   "x": -52,
+   "z": -160,
+   "r": 9,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Un cedro caduto da solo, largo come una casa: landmark sul ritorno",
+   "y": 75.24
+  },
+  {
+   "id": "C10f",
+   "name": "Eleven Cairns",
+   "zone": "Cedar Run",
+   "phase": "L",
+   "kind": "lore",
+   "x": -58,
+   "z": -100,
+   "r": 8,
+   "quests": [
+    "M-05"
+   ],
+   "dialogue": [
+    "c5_lord_fell"
+   ],
+   "lore": [
+    "Eleven dead woodcutters"
+   ],
+   "note": "Undici cumuli di sassi dove sono morti i boscaioli: tutti ai grandi cedri, non al margine (risposta alla domanda di 5.1)",
+   "y": 62.59
+  },
+  {
+   "id": "C11a",
+   "name": "Fox Pearl Shrine",
+   "zone": "West Woods",
+   "phase": "L",
+   "kind": "lore",
+   "x": -385,
+   "z": -125,
+   "r": 9,
+   "quests": [
+    "S-BO3"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Altare della volpe a nove code (S-BO3): facoltativo, sulla pista della volpe",
+   "y": 124.34
+  },
+  {
+   "id": "C11b",
+   "name": "Basajaun's Shelter",
+   "zone": "East Pasture",
+   "phase": "L",
+   "kind": "lore",
+   "x": 330,
+   "z": 100,
+   "r": 10,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Rifugio del basajaun che avvisa della tempesta; facoltativo",
+   "y": 79.37
+  },
+  {
+   "id": "C11c",
+   "name": "Curupira's Hollow",
+   "zone": "West Woods",
+   "phase": "L",
+   "kind": "lore",
+   "x": -345,
+   "z": 40,
+   "r": 9,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Tana del curupira che imita le voci; facoltativa",
+   "y": 91.05
+  },
+  {
+   "id": "F01",
+   "name": "Mapinguari Marsh",
+   "zone": "South East",
+   "phase": "F",
+   "kind": "reserved",
+   "x": 290,
+   "z": 300,
+   "r": 35,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Il mapinguari, ostile: riservato",
+   "y": 33.93
+  },
+  {
+   "id": "F02",
+   "name": "Fox Court",
+   "zone": "West Woods",
+   "phase": "F",
+   "kind": "reserved",
+   "x": -390,
+   "z": -150,
+   "r": 30,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Corte della volpe: riservato",
+   "y": 129.37
+  },
+  {
+   "id": "F03",
+   "name": "Eight Vales Pass",
+   "zone": "North Pass",
+   "phase": "F",
+   "kind": "reserved",
+   "x": 300,
+   "z": -380,
+   "r": 40,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Passo verso gli altri paesi: riservato",
+   "y": 131.29
+  }
+ ],
+ "inkwells": [
+  {
+   "id": "C09b",
+   "scale": "major",
+   "note": "Grande cedro: 5.6 e 5.8",
+   "x": -30,
+   "y": 80.21,
+   "z": -322,
+   "r": 14,
+   "states": {
+    "alive": "inchiostro che si muove piano (D-042)",
+    "quiet": "fermo: nessuna creatura legata"
+   }
+  },
+  {
+   "id": "C10b",
+   "scale": "minor",
+   "note": "Landmark sulla strada",
+   "x": -135,
+   "y": 12.36,
+   "z": 345,
+   "r": 7,
+   "states": {
+    "alive": "inchiostro che si muove piano (D-042)",
+    "quiet": "fermo: nessuna creatura legata"
+   }
+  },
+  {
+   "id": "C10c",
+   "scale": "minor",
+   "note": "Landmark al campo",
+   "x": -20,
+   "y": 33.95,
+   "z": 165,
+   "r": 7,
+   "states": {
+    "alive": "inchiostro che si muove piano (D-042)",
+    "quiet": "fermo: nessuna creatura legata"
+   }
+  },
+  {
+   "id": "C10d",
+   "scale": "minor",
+   "note": "Landmark sulla salita",
+   "x": 40,
+   "y": 70.9,
+   "z": 5,
+   "r": 7,
+   "states": {
+    "alive": "inchiostro che si muove piano (D-042)",
+    "quiet": "fermo: nessuna creatura legata"
+   }
+  }
+ ],
+ "arenas": {
+  "leshy": {
+   "id": "leshy",
+   "center": [
+    -190.0,
+    250.0
+   ],
+   "r": 120.0,
+   "note": "Anello di bosco fitto: nessuno scontro. Un indizio nuovo ogni 90 secondi di giro; l'uscita si apre con l'offerta o con il cappotto rovesciato",
+   "ring_length_m": 754,
+   "clue_interval_s": 90,
+   "clues": [
+    {
+     "id": "C04d",
+     "x": -83,
+     "z": 262
+    },
+    {
+     "id": "C04e",
+     "x": -131,
+     "z": 330
+    },
+    {
+     "id": "C04f",
+     "x": -243,
+     "z": 316
+    },
+    {
+     "id": "C04g",
+     "x": -295,
+     "z": 250
+    },
+    {
+     "id": "C04h",
+     "x": -243,
+     "z": 184
+    },
+    {
+     "id": "C04i",
+     "x": -131,
+     "z": 170
+    }
+   ],
+   "offering_stump": [
+    -190,
+    250
+   ],
+   "exit": [
+    -250,
+    185
+   ],
+   "entry": [
+    -175,
+    262
+   ]
+  },
+  "sasabonsam": {
+   "id": "sasabonsam",
+   "center": [
+    85,
+    -95
+   ],
+   "rx": 55,
+   "rz": 45,
+   "note": "Cresta con cinque cedri giganti (tronco 3,5 m di raggio). Il sasabonsam sta in alto, pende dai ganci a fine scontro",
+   "cedars": [
+    {
+     "id": "T1",
+     "x": 60,
+     "z": -80,
+     "trunk_r": 3.5,
+     "platform_y": 12
+    },
+    {
+     "id": "T2",
+     "x": 95,
+     "z": -70,
+     "trunk_r": 3.5,
+     "platform_y": 12
+    },
+    {
+     "id": "T3",
+     "x": 115,
+     "z": -105,
+     "trunk_r": 3.5,
+     "platform_y": 12
+    },
+    {
+     "id": "T4",
+     "x": 80,
+     "z": -120,
+     "trunk_r": 3.5,
+     "platform_y": 12
+    },
+    {
+     "id": "T5",
+     "x": 50,
+     "z": -108,
+     "trunk_r": 3.5,
+     "platform_y": 12
+    }
+   ],
+   "rope_bridges": [
+    {
+     "a": "T1",
+     "b": "T2"
+    },
+    {
+     "a": "T2",
+     "b": "T3"
+    },
+    {
+     "a": "T3",
+     "b": "T4"
+    },
+    {
+     "a": "T4",
+     "b": "T5"
+    }
+   ],
+   "hook_anchors": [
+    {
+     "x": 70,
+     "z": -100
+    },
+    {
+     "x": 100,
+     "z": -85
+    },
+    {
+     "x": 88,
+     "z": -115
+    }
+   ],
+   "cover": [
+    {
+     "x": 75,
+     "z": -75,
+     "len": 9,
+     "yaw": 30
+    },
+    {
+     "x": 105,
+     "z": -95,
+     "len": 8,
+     "yaw": -40
+    },
+    {
+     "x": 65,
+     "z": -115,
+     "len": 7,
+     "yaw": 75
+    }
+   ],
+   "entrances": [
+    {
+     "name": "S (sentiero)",
+     "x": 60,
+     "z": -35
+    },
+    {
+     "name": "E ponte di corda 2",
+     "x": 79,
+     "z": -69
+    },
+    {
+     "name": "N (verso Hunter's Hollow)",
+     "x": 75,
+     "z": -150
+    }
+   ]
+  },
+  "humbaba": {
+   "id": "humbaba",
+   "center": [
+    -20.0,
+    -300.0
+   ],
+   "r": 150.0,
+   "floor_y": 84.0,
+   "note": "Plateau del guardiano: la prova si fa alla linea d'ascia, la via FORZA gira sui sette fuochi",
+   "great_cedar": {
+    "x": -30,
+    "z": -322,
+    "trunk_r": 7.0
+   },
+   "keeper_spot": [
+    -20,
+    -300
+   ],
+   "axe_line": {
+    "x": -12,
+    "z": -278,
+    "len": 30
+   },
+   "fires": [
+    {
+     "id": "F1",
+     "x": -20.0,
+     "z": -370.0,
+     "r": 16
+    },
+    {
+     "id": "F2",
+     "x": 34.7,
+     "z": -343.6,
+     "r": 16
+    },
+    {
+     "id": "F3",
+     "x": 48.2,
+     "z": -284.4,
+     "r": 16
+    },
+    {
+     "id": "F4",
+     "x": 10.4,
+     "z": -236.9,
+     "r": 16
+    },
+    {
+     "id": "F5",
+     "x": -50.4,
+     "z": -236.9,
+     "r": 16
+    },
+    {
+     "id": "F6",
+     "x": -88.2,
+     "z": -284.4,
+     "r": 16
+    },
+    {
+     "id": "F7",
+     "x": -74.7,
+     "z": -343.6,
+     "r": 16
+    }
+   ],
+   "approach": {
+    "note": "Avvicinamento di circa 220 m dal Hunter's Hollow: i sette fuochi si vedono da lontano, il sonoro cala negli ultimi 80 m (I-10)"
+   },
+   "micro_rest_s": 20
+  }
+ },
+ "critical_path": [
+  {
+   "leg": "1",
+   "name": "Road Gate al Refuge (A1) e al Timber Yard (5.1)",
+   "length_m": 186,
+   "climb_m": 5,
+   "pts": [
+    [
+     -100,
+     470
+    ],
+    [
+     -122,
+     456
+    ],
+    [
+     -150,
+     440
+    ],
+    [
+     -125,
+     415
+    ],
+    [
+     -85,
+     395
+    ],
+    [
+     -40,
+     380
+    ]
+   ]
+  },
+  {
+   "leg": "2",
+   "name": "Timber Yard al labirinto del leshy (A2 la tempesta, 5.2)",
+   "length_m": 180,
+   "climb_m": 14,
+   "pts": [
+    [
+     -40,
+     380
+    ],
+    [
+     -70,
+     345
+    ],
+    [
+     -110,
+     310
+    ],
+    [
+     -150,
+     280
+    ],
+    [
+     -175,
+     262
+    ]
+   ]
+  },
+  {
+   "leg": "3",
+   "name": "Dal labirinto alla Squonk Glen (5.3)",
+   "length_m": 238,
+   "climb_m": 33,
+   "pts": [
+    [
+     -90,
+     215
+    ],
+    [
+     -130,
+     175
+    ],
+    [
+     -190,
+     150
+    ],
+    [
+     -250,
+     185
+    ],
+    [
+     -290,
+     210
+    ]
+   ]
+  },
+  {
+   "leg": "4",
+   "name": "Dalla Glen al campo dei vecchi boscaioli (5.4)",
+   "length_m": 254,
+   "climb_m": 16,
+   "pts": [
+    [
+     -290,
+     210
+    ],
+    [
+     -240,
+     170
+    ],
+    [
+     -190,
+     140
+    ],
+    [
+     -130,
+     130
+    ],
+    [
+     -60,
+     120
+    ]
+   ]
+  },
+  {
+   "leg": "5",
+   "name": "Dal campo alla Watch Ridge (5.5)",
+   "length_m": 262,
+   "climb_m": 29,
+   "pts": [
+    [
+     -60,
+     120
+    ],
+    [
+     -20,
+     75
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     60,
+     -35
+    ],
+    [
+     85,
+     -95
+    ]
+   ]
+  },
+  {
+   "leg": "6",
+   "name": "Dalla cresta al Hunter's Hollow e ai Great Cedars (5.6)",
+   "length_m": 236,
+   "climb_m": 5,
+   "pts": [
+    [
+     85,
+     -95
+    ],
+    [
+     75,
+     -150
+    ],
+    [
+     50,
+     -190
+    ],
+    [
+     30,
+     -205
+    ],
+    [
+     10,
+     -235
+    ],
+    [
+     -5,
+     -265
+    ],
+    [
+     -20,
+     -300
+    ]
+   ]
+  },
+  {
+   "leg": "7",
+   "name": "Via PATTO: ritorno al Timber Yard (5.7) e di nuovo ai cedri (5.8)",
+   "length_m": 730,
+   "climb_m": 8,
+   "pts": [
+    [
+     -20,
+     -300
+    ],
+    [
+     -45,
+     -200
+    ],
+    [
+     -60,
+     -80
+    ],
+    [
+     -35,
+     20
+    ],
+    [
+     0,
+     100
+    ],
+    [
+     30,
+     200
+    ],
+    [
+     40,
+     290
+    ],
+    [
+     -10,
+     350
+    ],
+    [
+     -40,
+     380
+    ]
+   ]
+  }
+ ],
+ "critical_path_total_m": 2086,
+ "max_distance_to_poi_m": 102,
+ "walk_speed_mps": 4.5
+}

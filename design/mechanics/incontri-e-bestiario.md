@@ -115,7 +115,7 @@ Due esiti veri (I-54): inchino o lotta. Entrambi riportano il kappa sulla pagina
 
 ## 4. Tarantasio: il grande scontro
 
-Arena S10 The Hollow, ellisse 340 × 280 m: bacino profondo, scarpata, piattaforma di acque basse, thin flats (110, 95), banco di approdo (150, 128), 7 isole di canne verdi, 5 di canne gialle, 4 relitti come coperture piene, 3 bracieri di fumo, 8 pali d'ormeggio. Sosta R3 al perch di Pim. Resolve 480, postura 200, pelle coriacea, difesa 15. Chiede **entrambi i verbi**: parare (fase 1) e usare il racconto (fase 3).
+Arena S10 The Sink, ellisse 340 × 280 m: bacino profondo, scarpata, piattaforma di acque basse, thin flats (110, 95), banco di approdo (150, 128), 7 isole di canne verdi, 5 di canne gialle, 4 relitti come coperture piene, 3 bracieri di fumo, 8 pali d'ormeggio. Sosta R3 al perch di Pim. Resolve 480, postura 200, pelle coriacea, difesa 15. Chiede **entrambi i verbi**: parare (fase 1) e usare il racconto (fase 3).
 
 **Cambio di fase:** il cambio di fase scatta solo alla fine dell'azione in corso, con un'immersione di 3 s nel bacino profondo (finestra di respiro per il giocatore).
 
@@ -191,7 +191,7 @@ Tempo per azzerare la Resolve (Resolve tolta al secondo in uno scontro vero)
   hodag          : senza racconto  1.4 min, con racconto  0.2 min, risparmio  89%
   kappa_wrestle  : senza racconto  1.2 min, con racconto  0.2 min, risparmio  80%
   tarantasio     : senza racconto  5.3 min, con racconto  1.1 min, risparmio  80%
-  kappa (inchino): Resolve a zero con un gesto, circa 0,1 min
+  kappa (bow): Resolve a zero con un gesto, circa 0,1 min
 
 Nessuna osservazione: tutte le regole rispettate.
 ```
@@ -288,6 +288,8 @@ In `tests/unit/encounters/` e `tests/unit/bestiary/` con GdUnit4:
 10. Lo script `check_encounters.py --strict` passa sui dati del slice.
 
 ## 10. Cosa resta da fare
+
+- **Interfaccia del Bestiario**: la versione minima legge la Resource (`BestiaryPageText` in `src/ui/bestiary/`): righe scritte, righe udite non ancora scritte, segnaposto con la sola categoria (I-38), collegamenti in attesa dei Warden e taccuino. Screenshot in `production/qa/evidence/bestiary/` (04-06). Il testo degli appunti oggi è la nota di design in italiano (`where`): la Narrativa deve scrivere il testo in inglese che il giocatore legge.
 
 - **Trama**: Redactor e Cancelleria nelle scene 4.4 e 4.5.
 - **Prototipo**: le classi delle sezioni 7 e 8 e i test della sezione 9, partendo da `EncounterDirector` per il kappa (il più piccolo) e dall'estensione di `PageLineData`.

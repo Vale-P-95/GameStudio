@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"t_fog_lunge"
+display_name = "Fog lunge"
+damage = 20.0
+poise_damage = 35.0
+knockback = 8.0
+hit_type = 1
+parryable = true
+windup = 0.9
+active = 0.25
+recovery = 1.2
+hitstop = 0.08
+shake = 0.45
+stamina_cost = 0.0
+reach = 13.0
+cooldown = 0.0
+min_phase = 2
+max_phase = 2
+aim_cutoff = 0.6
+travel_speed = 0.0
+hit_width = 3.0
+hit_centered = false

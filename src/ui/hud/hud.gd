@@ -1,7 +1,9 @@
 ## Minimal combat HUD on paper (design/mechanics/meccaniche-di-gioco.md,
 ## section 8 "HUD"): Ink and stamina lines bottom left, Flow above them,
 ## the locked creature's name and Resolve top centre, the formula prompt,
-## and a margin note when a page line is written.
+## a margin note when a page line is written, and the one-line onboarding
+## hint at the bottom (design/levels/stillmere/onboarding-15-minuti.md, section 5).
+## Every visible text goes through tr() with an AREA.ENTITY.FIELD key.
 ##
 ## Listens to the player's components and to Events; owns no game state.
 class_name Hud
@@ -23,6 +25,7 @@ var _formula_bar: ProgressBar
 var _note: PanelContainer
 var _note_label: Label
 var _note_tween: Tween
+var _hint: Label
 
 
 func _ready() -> void:
@@ -30,6 +33,11 @@ func _ready() -> void:
 	Events.page_line_unlocked.connect(_on_page_line)
 	Events.creature_catalogued.connect(_on_catalogued)
 	Events.passage_granted.connect(_on_passage_granted)
+	Events.creature_fled.connect(_on_creature_fled)
+	GameSession.hints.shown.connect(_on_hint_shown)
+	GameSession.hints.cleared.connect(_on_hint_cleared)
+	if GameSession.hints.current != null:
+		_on_hint_shown(GameSession.hints.current)
 	if player == null:
 		return
 	player.health.health_changed.connect(_on_ratio.bind(_ink_bar))
@@ -46,13 +54,19 @@ func _process(_delta: float) -> void:
 	_update_prompt()
 	var caster := player.passage_caster
 	if caster != null and caster.technique != null:
-		_passage_label.text = "[F] %s" % caster.technique.display_name
+		var key := HintData.key_label(&"passage")
+		_passage_label.text = "[%s] %s" % [key, caster.technique.display_name]
 		_passage_label.modulate.a = 1.0 if caster.can_cast() else 0.4
 
 
 ## Text of the margin note currently shown ("" if none). For tests.
 func note_text() -> String:
 	return _note_label.text if _note.visible else ""
+
+
+## Text of the hint line currently shown ("" if none). For tests.
+func hint_text() -> String:
+	return _hint.text if _hint.visible else ""
 
 
 func _update_target() -> void:
@@ -73,7 +87,7 @@ func _update_prompt() -> void:
 	_prompt.visible = candidate != null
 	_formula_bar.visible = false
 	if candidate != null:
-		_prompt.text = "Hold [E] to speak the formula"
+		_prompt.text = tr("UI.HUD.FORMULA_PROMPT").format({"key": HintData.key_label(&"interact")})
 
 
 func _on_ratio(current: float, maximum: float, bar: ProgressBar) -> void:
@@ -84,7 +98,7 @@ func _on_formula_progress(ratio: float) -> void:
 	_formula_bar.visible = ratio >= 0.0
 	_prompt.visible = ratio >= 0.0
 	if ratio >= 0.0:
-		_prompt.text = "Speaking the formula..."
+		_prompt.text = tr("UI.HUD.FORMULA_SPEAKING")
 		_formula_bar.value = ratio
 
 
@@ -94,19 +108,42 @@ func _on_page_line(creature_id: StringName, line_id: StringName) -> void:
 		return
 	var line := data.get_line(line_id)
 	if line != null:
-		_show_note("%s, new line:\n%s" % [data.display_name, line.text])
+		_show_note(tr("UI.HUD.NEW_LINE").format({"creature": data.display_name, "line": line.text}))
 
 
 func _on_catalogued(creature_id: StringName) -> void:
 	var data := GameSession.data.get_creature(creature_id)
 	var creature_name := data.display_name if data != null else String(creature_id)
-	_show_note("%s is back on its page." % creature_name)
+	_show_note(tr("UI.HUD.BACK_ON_PAGE").format({"creature": creature_name}))
+
+
+func _on_creature_fled(creature_id: StringName) -> void:
+	var data := GameSession.data.get_creature(creature_id)
+	var creature_name := data.display_name if data != null else String(creature_id)
+	_show_note(tr("UI.HUD.CREATURE_FLED").format({"creature": creature_name}))
 
 
 func _on_passage_granted(passage_id: StringName) -> void:
 	var passage := GameSession.data.get_passage(passage_id)
 	if passage != null:
-		_show_note("Passage learned: %s\n%s" % [passage.display_name, passage.description])
+		var text := tr("UI.HUD.PASSAGE_LEARNED")
+		_show_note(text.format({"name": passage.display_name, "description": passage.description}))
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _hint != null and _hint.visible:
+		_on_hint_shown(GameSession.hints.current)
+
+
+func _on_hint_shown(hint_data: HintData) -> void:
+	if hint_data == null:
+		return
+	_hint.text = hint_data.text(tr)
+	_hint.show()
+
+
+func _on_hint_cleared(_hint_data: HintData) -> void:
+	_hint.hide()
 
 
 func _show_note(text: String) -> void:
@@ -171,6 +208,17 @@ func _build() -> void:
 	_formula_bar.value = 0.0
 	_formula_bar.visible = false
 	centre.add_child(_formula_bar)
+
+	# Bottom centre: the one-line hint, under the scene.
+	_hint = _label(18, UiPalette.SEPIA)
+	_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint.position.y -= 56
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_hint.visible = false
+	root.add_child(_hint)
 
 	# Right margin: the note that appears and withdraws.
 	_note = PanelContainer.new()

@@ -75,4 +75,4 @@ Elementi nuovi e loro ragione nel mondo:
 | Il capitano, la medica, i cacciatori | Comparse senza nome, legate al conflitto locale |
 | Edmer Reed | Il nome che l'Autore si era tolto dalla pagina, previsto dalla scaletta |
 
-Non controllato: le ricompense in numeri, che spettano al progetto delle meccaniche, e i nomi dei due Passi nuovi (Bakunawa, akhlut, nue).
+Non controllato: le ricompense in numeri, che spettano al progetto delle meccaniche, e i nomi dei due Passage nuovi (Bakunawa, akhlut, nue).

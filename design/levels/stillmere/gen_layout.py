@@ -36,6 +36,8 @@ SEED = 20261220
 LAKE = dict(c=(100.0, -60.0), a=330.0, b=240.0)
 HOLLOW = dict(c=(40.0, -40.0), r_deep=55.0)
 
+FORD_ROUTE = [(20, 352), (40, 310), (70, 262), (100, 215), (110, 207)]
+
 # ------------------------------------------------------------------ percorsi
 PATHS = {
     "archive_road": dict(kind="road", slice=True, pts=[(-140, 600), (-140, 520), (-145, 442), (-165, 340), (-190, 230), (-215, 130), (-235, 85)]),
@@ -67,6 +69,7 @@ POIS = [
     poi("S01", "Road Gate", "Approach", "S", "entry", -140, 590, 10, note="Inizio del livello: la strada dall'Archivio entra nella nebbia"),
     poi("S02", "Plank Bridge", "Approach", "S", "vista", -145, 442, 8, note="Primo ponte sul torrente Slow; da qui si vede il bagliore del villaggio"),
     poi("S03", "Chancery Notice Post", "Approach", "S", "lore", -168, 330, 6, lore=["Chancery notice"], note="Avviso incollato su avvisi piu vecchi"),
+    poi("S03b", "Road Page Stop", "Approach", "S", "quest", -180, 280, 10, ["M-01"], ["s1_road_page"], note="Sosta sulla strada: Wren apre il quaderno e legge la prima pagina (onboarding dei 15 minuti)"),
     poi("S04a", "Landing Stone and Dock", "The Landing", "S", "quest", -195, 72, 14, ["M-01", "M-04"], ["s1_landing", "s3_letter", "s4_redactor", "s4_choice"], ["Stone at the landing", "Boatman's pole", "Black bandage"], "Cuore del villaggio: arrivo, lettera, barca della Cancelleria"),
     poi("S04h", "Punt Mooring (village)", "The Landing", "S", "shortcut", -182, 76, 6, note="Partenza del barchino (traversal di Stillmere): barca a pertica fino al santuario, 260 m"),
     poi("S04b", "Boatmen's Hall", "The Landing", "S", "lore", -250, 60, 9, lore=["Boatmen's tally", "Fair bill", "Things people say"], note="Stanza unica 8x6 m, facoltativa"),
@@ -101,14 +104,14 @@ POIS = [
     poi("S09f", "Punt Mooring (shrine)", "Shore Road", "S", "shortcut", 128, 148, 6, note="Arrivo del barchino accanto al santuario"),
     poi("S09d", "Bark Groves", "Shore Road", "S", "item", -120, 165, 8, lore=["Fever bark"], note="Corteccia della febbre; secondo gruppo vicino al santuario (120, 188)"),
     poi("S09e", "Keep Road Barrier", "Shore Road", "S", "barrier", 395, 58, 10, lore=["Serpent token", "Keep gate motto"], note="Causeway allagato e canne gialle: chiuso fino a M-03"),
-    poi("S10", "The Hollow (Tarantasio arena)", "The Hollow", "S", "creature", 60, 10, 170, ["M-04"], ["s4_binding"], note="Arena di Tarantasio"),
+    poi("S10", "The Sink (Tarantasio arena)", "The Sink", "S", "creature", 60, 10, 170, ["M-04"], ["s4_binding"], note="Arena di Tarantasio"),
     poi("S06i", "Hodag Inkwell", "Cut Woods", "S", "inkwell", -448, -236, 7, lore=["Black pool under the cedar stump"], note="Sorgente di inchiostro vivo (D-042): polla nera sotto le radici del grande cedro tagliato, 20 m dalla tana. Facoltativa, fuori dal percorso critico; si trova seguendo il filo nero dalla tana"),
     poi("S08f", "Kappa Inkwell", "The Ford", "S", "inkwell", 46, 304, 7, lore=["Black spring in the Slow"], note="Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio"),
-    poi("S10i", "Tarantasio Inkwell", "The Hollow", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
+    poi("S10i", "Tarantasio Inkwell", "The Sink", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
     poi("F01", "Keep of Wyrmcrest", "Wyrmcrest Crag", "F", "reserved", 430, -440, 40, ["M-03", "M-04"], note="Rocca di Lady Ilda: nello slice solo sagoma lontana"),
     poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie corretto, di notte"),
     poi("F04", "Still Pool", "West Bog", "F", "reserved", -515, -40, 30, ["S-AQ1"], note="Rusalka"),
-    poi("F05", "Open Lake (cuero)", "The Hollow", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
+    poi("F05", "Open Lake (cuero)", "The Sink", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
     poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 7)"),
     poi("F07", "Unbound Refuge", "North Reeds", "F", "reserved", -120, -290, 25, ["M-09"], note="Rifugio degli Unbound su un'isola di canne"),
     poi("F08", "Washers' Brook", "Wild Man's Woods", "F", "reserved", -345, 150, 20, ["S-AQ2"], note="Anguana e lavandaie"),
@@ -289,6 +292,15 @@ def build_height():
     bed_level = bed_level * (1 - upland) + (h - 0.9) * upland
     h = np.where(dsr < width + 3, h * (1 - cut) + np.minimum(h, bed_level) * cut, h)
     # il ponte e il ponticello restano mesh: terreno invariato
+    # letto rialzato lungo il percorso critico (guado accorciato): il torrente resta profondo solo
+    # nel tratto breve vicino al belvedere S07g e nel guado dell'arena del kappa
+    exceptions = [(-430, 372, 45), (20, 350, 32)]
+    keep = np.zeros_like(h)
+    for ex, ez, er in exceptions:
+        keep = np.maximum(keep, smoothstep(er + 14, er, np.hypot(X - ex, Z - ez)))
+    for pts in (PATHS["deer_trail"]["pts"], FORD_ROUTE):
+        wd = smoothstep(5.0, 1.8, dist_to_polyline(X, Z, pts)) * (1 - keep)
+        h = h * (1 - wd) + np.maximum(h, -0.12) * wd
     # cresta di bordo che chiude il mondo
     edge = np.maximum(np.abs(X), np.abs(Z))
     rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)
@@ -580,7 +592,7 @@ def svg_arenas(out_path):
         pts = [(150, 190), (150, 160), (150, 128)]
         A('<polyline points="%s" fill="none" stroke="#3b2a17" stroke-width="%.1f" stroke-dasharray="3 1.5"/>' % (m.pts(pts), 3 * s))
         A('<polyline points="%s" fill="none" stroke="#7a5a33" stroke-width="%.1f"/>' % (m.pts(PATHS["shore_road"]["pts"]), 6 * s))
-    panel("3. The Hollow: Tarantasio (ellisse 340 x 280 m; bacino profondo 110 m)", 20, 730, 1460, 1000, 60, 40, 470, hollow)
+    panel("3. The Sink: Tarantasio (ellisse 340 x 280 m; bacino profondo 110 m)", 20, 730, 1460, 1000, 60, 40, 470, hollow)
     A('</svg>')
     open(out_path, "w", encoding="utf-8").write("\n".join(o))
 
@@ -598,7 +610,7 @@ def critical_path():
         ("Ritorno al fuoco R1 (salvataggio)", [(-425, -178)] + P["cutwoods_boardwalk"]["pts"][::-1] + [(-210, 93)]),
         ("Landing all'uomo selvatico (Boundary Oak e radura)", [(-210, 93)] + P["woods_path"]["pts"]),
         ("Sentiero del cervo, dalla radura al guado", P["deer_trail"]["pts"]),
-        ("Guado al santuario e a Pim's Perch", [(20, 352), (40, 310), (70, 262), (100, 215), (110, 207), (145, 190), (145, 175)]),
+        ("Guado al santuario e a Pim's Perch", FORD_ROUTE + [(145, 190), (145, 175)]),
         ("Santuario al Landing (lettera e racconto di Gran)", [(145, 175)] + P["shore_road"]["pts"][5:0:-1] + [(-215, 118), (-225, 105)]),
         ("Landing al lago: boss e approdo", [(-225, 105), (-215, 118)] + P["shore_road"]["pts"][1:6] + [(150, 160), (150, 128)]),
     ]

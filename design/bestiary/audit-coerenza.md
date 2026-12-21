@@ -11,7 +11,7 @@ Fonti: le 13 schede in `schede-dettaglio/`, `bestiario.md`, `../narrative/region
 | Stillmere | 8 | 5 / 3 / 0 | 5 Hunt, 3 Pact |
 | Cedar Deep | 8 | 2 / 4 / 2 | 2 Hunt, 3 Pact, 3 Trial |
 | Hollow Plains | 8 | 4 / 2 / 2 | 4 Hunt, 2 Pact, 2 Trial |
-| Eight Vales | 7 | 3 / 3 / 1 | 3 Hunt, 3 Pact, 1 Trial |
+| Eight Vales | 6 (era 7) | 3 / 2 / 1 | 3 Hunt, 2 Pact, 1 Trial |
 | Narrows | 5 | 3 / 1 / 1 | 1 Hunt, 1 Pact, 3 Trial |
 | Floe | 4 | 4 / 0 / 0 | 2 Hunt, 1 Chase, 1 Trial |
 | Scrivenhold e notte | 7 | 2 / 3 / 2 | 2 Hunt, 3 Pact, 2 Trial |
@@ -21,15 +21,15 @@ Fonti: le 13 schede in `schede-dettaglio/`, `bestiario.md`, `../narrative/region
 
 ## 2. Terre sbilanciate
 
-1. **Stillmere non ha creature benevole né prove Trial.** È la terra che insegna i verbi (I-56): manca proprio la prova benevola. Proposta: aggiungere il **makara** (benevolo, Trial, 1,8 m al garrese, acque dolci, oggi senza terra) come guardiano del lago, oppure la **naga** se serve una creatura più grande.
-2. **Il Floe ha solo ostili.** Il suo tema è la doppia natura. Proposta: spostare la **selkie** dai Narrows al Floe. È ambigua (Pact), è foca in mare e donna a terra, e il bestiario la mette nei mari freddi. I Narrows restano con quattro creature e il Bakunawa.
+1. **Stillmere non ha creature benevole né prove Trial.** È la terra che insegna i verbi (I-56): manca proprio la prova benevola. Proposta: aggiungere il **makara** (benevolo, Trial, 1,8 m al garrese, acque dolci, oggi senza terra) come guardiano del lago, oppure la **naga** se serve una creatura più grande. *Scheda spostata in `stillmere.md` come proposta.*
+2. **Il Floe ha solo ostili.** Il suo tema è la doppia natura. Proposta: spostare la **selkie** dai Narrows al Floe. È ambigua (Pact), è foca in mare e donna a terra, e il bestiario la mette nei mari freddi. I Narrows restano con quattro creature e il Bakunawa. *Scheda spostata in `floe.md` come proposta.*
 3. **Le montagne senza terra sono quasi tutte ostili** (9 su 12). Non è un problema finché restano riserva; se una terra di montagna entra in trama, va abbinata a **yali** (benevolo) e **almas** (ambiguo).
 
 ## 3. Doppioni di ruolo
 
 | Gruppo | Creature | Problema | Proposta |
 | --- | --- | --- | --- |
-| Tre grandi alati nella stessa terra | Grifone, Simurgh, Anzû (Eight Vales) | Silhouette e combattimento simili | Tenere il Simurgh (benevolo) e uno solo tra grifone e Anzû nella terra; l'altro diventa riserva |
+| Tre grandi alati nella stessa terra | Grifone, Simurgh, Anzû (Eight Vales) | Silhouette e combattimento simili | **Applicata (modificabile):** restano Simurgh e Anzû; il grifone passa in `montagne.md` come riserva |
 | Due "giusti" quadrupedi nella stessa terra | Haetae, Qilin (Hollow Plains) | Due bestie sacre che giudicano | Restano entrambi solo se le loro prove sono diverse: haetae giudica e protegge dal fuoco, il qilin compare solo dopo una giustizia fatta (HP-9) |
 | Due donne d'acqua a Stillmere | Anguana, Rusalka | Sagome vicine | Tenerle, ma con forme lontane nei prompt: anguana con piedi di capra e vesti di canneto, rusalka pallida con capelli bagnati e ghirlande |
 | Teste o busti che si staccano | Krasue, Manananggal, Penanggalan | Stessa meccanica, stesso effetto | Usarne una sola in una terra; le altre due solo come voci o in terre lontane tra loro |
@@ -54,6 +54,16 @@ Tre su sei (kelpie, manticora, adaro) hanno già nel mito un modo per essere com
 
 ## 5. Ordine di produzione 3D a coppie
 
+I prompt delle coppie 1-4 sono pronti in [prompt-produzione/coppie-01-04.md](prompt-produzione/coppie-01-04.md).
+
+I prompt delle coppie 5-8 sono pronti in [prompt-produzione/coppie-05-08.md](prompt-produzione/coppie-05-08.md).
+
+I prompt delle coppie 9-12 sono pronti in [prompt-produzione/coppie-09-12.md](prompt-produzione/coppie-09-12.md).
+
+I prompt delle coppie 13-16 sono pronti in [prompt-produzione/coppie-13-16.md](prompt-produzione/coppie-13-16.md).
+
+I prompt delle coppie 17-20 sono pronti in [prompt-produzione/coppie-17-20.md](prompt-produzione/coppie-17-20.md).
+
 Già fatte: Bonnacon, Hodag, Kappa, Tarantasio, Ḫumbaba, Khodumodumo, Yamata no Orochi.
 
 Criteri: prima le terre giocabili prima (Stillmere è il vertical slice), poi una creatura chiave o grande con una minore, e in ogni coppia corpi diversi, così la pipeline prova un rig nuovo alla volta. Le creature dei doppioni e quelle legate alla Cancelleria vengono dopo, perché il loro ruolo può cambiare.
@@ -71,7 +81,7 @@ Criteri: prima le terre giocabili prima (Stillmere è il vertical slice), poi un
 | 9 | Bulgasari e Manticora | Hollow Plains | Quadrupede metallico e felino con coda |
 | 10 | Tengu e Janas | Eight Vales | Umanoide alato e creature piccole |
 | 11 | Simurgh e Tatzelwurm | Eight Vales | Grande alato e piccolo rettile |
-| 12 | Grifone o Anzû, e Sasabonsam | Eight Vales, Cedar Deep | Dopo la decisione sul doppione degli alati |
+| 12 | Anzû e Sasabonsam | Eight Vales, Cedar Deep | Grande alato e bipede dalle gambe lunghe |
 | 13 | Bakunawa e Menehune | Narrows | Serpente colossale e creature piccole |
 | 14 | Scilla e Adaro | Narrows | Creatura a più colli e umanoide marino |
 | 15 | Akhlut e Selkie | Floe | Due creature a doppia natura: due modelli ciascuna |

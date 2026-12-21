@@ -129,6 +129,7 @@ Scena completa a 1080p / 60 fps: **2–3 milioni di triangoli visibili**, **max 
 - **Silhouette**: test del nero pieno a 64 px. Ogni creatura ha una silhouette distinta dalle altre della stessa terra. Ogni 4 creature almeno una ha una forma impossibile da confondere (alata, serpentina, enorme).
 - **Leggibilità in combattimento**: il punto debole ha un accento d'oro. L'attacco ha un **tratto d'inchiostro** (arco d'oro) che compare 0,3–0,5 s prima del colpo. Nessuna informazione solo con il colore: sempre anche forma o movimento.
 - **Indole** (benevola / ambigua / ostile): linguaggio della postura e dei contorni. Benevola: forme tonde, contorno sottile. Ostile: spigoli, contorno spesso. Ambigua: entrambe.
+- **Qualità del 3D (D-049, 21/12/2026):** dettaglio massimo, leggibile e pulito su tutta la creatura (volto, occhi, capelli o pelo, corpo, mani, vestiti), prompt Higgsfield scritti per ogni creatura dalla sua scheda, contorno seppia sottile. Regole e controlli in [`standard-qualita-creature-3d.md`](standard-qualita-creature-3d.md).
 - **Una sola forma per creatura: quella intera (D-046, 21/12/2026).** Le creature escono dal libro già nella loro forma definitiva. Gli stati visivi del corpo (tagliata, redatta, corretta, inchiostro amorfo) sono stati **abbandonati**: costerebbero a ogni creatura una seconda versione. Ciò che la pagina racconta (dove trovarla, come batterla, i suoi punti deboli) passa dalla pagina del Bestiario e dal gioco, non da un cambio di aspetto del corpo. Colore pieno, filo d'oro lungo i contorni, grana di pittura. Le prove sono nella storia del repository (`design/art/stati-pagina-proposte.md`, tavola 6 e prove d'inchiostro, ora superate).
 
 ### Personaggi
@@ -235,7 +236,7 @@ Per i tre stati della stessa creatura: stesso seme e stesso prompt, cambiando so
 
 - **Contorno**: *inverted hull* (seconda superficie con normali invertite) su creature e oggetti interagibili. È economico e stabile in movimento. Un contorno a schermo (depth + normal) solo se serve per il terreno. Da misurare.
 - **Materiale creatura**: ombreggiatura a rampa, rim fresnel dorato, canale maschera di pagina, grana di carta in coordinate schermo.
-- **Post-process**: un solo passaggio di schermo con grana di carta, vignettatura leggera, bordi sfumati. Obiettivo ≤ 1,5 ms a 1080p sulla GTX 1660 Super. Kuwahara e altri filtri larghi solo su mezza risoluzione, se mai.
+- **Post-process**: **nessuno** dal 22/12/2026 (filtro carta abbandonato, D-050): la resa si ottiene da materiali, luce e tonemap. Il testo originale diceva: un solo passaggio di schermo con grana di carta, vignettatura leggera, bordi sfumati. Obiettivo ≤ 1,5 ms a 1080p sulla GTX 1660 Super. Kuwahara e altri filtri larghi solo su mezza risoluzione, se mai.
 - **Luce**: niente SDFGI, niente SSR, niente volumetrica. Luce baked (LightmapGI) per hub e interni, nebbia di profondità.
 - **Terreno e vegetazione**: shader unico per terreno con pennellate triplanari, ciuffi d'erba a carte, alberi con LOD e imposter lontani.
 - **Trasparenza**: un materiale spaziale che scrive `ALPHA` passa alla pipeline trasparente, anche con alpha sempre 1: ordine di disegno sbagliato, niente ombre, niente SSAO. Le parti tagliate (bordo strappato) si fanno con `ALPHA_SCISSOR_THRESHOLD`, che resta nel passaggio opaco, oppure restano opache con la texture di carta.
@@ -299,7 +300,7 @@ Primo prototipo degli shader della variante c, in `assets/art/shaders/`, con sce
 | --- | --- |
 | `storybook_world.gdshader` | Materiale del mondo e delle creature: rampa a tre toni morbida, rim dorato, variazione di pigmento. Una sola forma per creatura (D-046): gli stati della pagina sono stati rimossi. Opaco, non scrive `ALPHA` |
 | `ink_outline.gdshader` | Contorno a scafo rovesciato, sottile e a spessore variabile, che cresce con la distanza fino a un massimo |
-| `paper_post.gdshader` | Un passaggio a schermo intero: pigmento nelle ombre, grana di carta, tinta carta, vignettatura |
+| ~~`paper_post.gdshader`~~ | **Rimosso il 22/12/2026 (D-050).** Era un passaggio a schermo intero con pigmento, grana, tinta carta e vignettatura |
 
 Convenzione della maschera di pagina nei colori dei vertici: **rimossa** insieme agli stati (D-046); i colori dei vertici sono liberi.
 
@@ -326,3 +327,36 @@ Skill usate in questo giro: `godot-shaders` (sintassi spaziale e canvas_item, co
 ## Concept degli ambienti delle prossime terre (21/12/2026)
 
 Tre tavole in `assets/art/concept/environments/`: Cedar Deep (`cedar-deep.jpg`), Hollow Plains (`hollow-plains.jpg`), Eight Vales (`eight-vales.jpg`), nello stile c e con le palette della sezione sulle sette terre. Servono a fissare atmosfera e luce prima di una bibbia visiva per terra (come `stillmere-bibbia-visiva.md`). Da ricontrollare: sette raggi di luce (sono 5-6), otto porte e tini (sono dieci). Prompt e job in `assets/ai-generated/prompts/environments-2026-12-21.md`.
+
+### Prop sparsi di Stillmere e Cedar Deep (21 dicembre)
+
+Cedro, canna e roccia low-poly (88, 27 e 20 triangoli) in `assets/art/3d/environments/props/`, modellati con `tools/blender/make_props.py` sul concept `assets/art/concept/environments/props-cedro-canna-roccia.jpg`. Sono forme di blockout rifinito, non gli asset finali (nessuna texture dipinta, nessun contorno). Le regole di spargimento stanno in `src/levels/*/data/*_dressing.json`.
+
+## Aumento moderato della qualità grafica (21/12/2026)
+
+Partenza misurata sulla GTX 1660 Super (1080p, libro + contorno + carta): 1,9-2,5 ms a frame, con il contorno quasi a costo zero. Il budget di frame è 16,6 ms (GPU 13), quindi c'è margine. Si spende una piccola parte di quel margine, non tutto, perché la scena reale (terreno, 40.000 canne, creature) costerà molto di più del test.
+
+**Cosa si accende** (`style_test.gd`, `_apply_quality`, tasto `Q`, `--quality=off` per la partenza):
+
+| Voce | Partenza | Qualità alta | Perché |
+| --- | --- | --- | --- |
+| Atlante ombre direzionali | 2048 | 4096 | Nello screenshot di Valerio i bordi delle ombre sono scalettati |
+| Filtro ombre | morbido basso, sfocatura 1,0 | morbido alto, sfocatura 1,6 | Ombre da acquerello, non da pixel |
+| MSAA 3D | spento | 2x | Bordi di canne e contorni a larghezza variabile |
+| Anisotropico | spento | 8x | Strade, passerelle e terreno visti di taglio |
+| SSAO | spento | **tolta dopo la misura** (era media, raggio 1,2, intensità 1,4) | Dava peso a props e creature, ma costava troppo (vedi misura) |
+| Bagliore | spento | leggero (0,35), soglia 1,0 | Solo emissivo (oro, fuochi): non sbianca la scena |
+
+Non si accende: SDFGI, SSR, nebbia volumetrica, ombre sulle luci omni (restano fuori budget, `stillmere-level-design.md` §5.5).
+
+**Misura** (protocollo `docs/tech/ottimizzazione-godot-gtx1660.md` §7): `godot --path . prototypes/art-style-test/style_test.tscn -- --benchmark` esegue ora cinque configurazioni da 600 fotogrammi; la quinta è "tutto + qualità alta" e il confronto utile è fra la quarta (partenza) e la quinta. Risultato in `user://style_benchmark.txt`. Soglie: la quinta deve restare entro +2 ms dalla quarta; se supera, taglio in ordine SSAO, bagliore, MSAA a spento, ombre 2048. **Misura su GPU reale da fare** (da questo ambiente non è possibile: render software).
+
+**Misura sulla GTX 1660 Super (1080p, 21/12/2026, a cura del coordinamento):** partenza (config 4) 1,86 ms, p95 2,18; qualità alta con SSAO (config 5) 4,21 ms, p95 4,72; differenza +2,35 ms, oltre la soglia di +2 ms. Primo taglio dell'ordine previsto: **SSAO tolta**. Resta: ombre 4096 con filtro alto, MSAA 2x, anisotropico 8x, bagliore leggero. Da rimisurare dopo il taglio (flag `--bench-quality=high` per far girare anche le configurazioni 0-3 a qualità alta; nel caso la differenza sia ancora sopra soglia, prossimo taglio: bagliore, poi MSAA, poi ombre 2048).
+
+## Resa colori: nuovo standard (22/12/2026)
+
+Il test di stile risultava opaco, sbiadito e scuro rispetto ai render Higgsfield/Blender. Corretti tonemap (ACES), rampa di luce (non più sotto 1), saturazione dell'albedo, riflessi a macchia, nebbia, cielo e carta (grana, tinta e vignetta ridotte). Tabella e valori in `stillmere-bibbia-visiva.md` §1b. Nel test: tasto `G` e `--grade=old` per il confronto. **Da verificare sulla GTX 1660 Super**: qui il render è software e non rappresentativo. Costo atteso nullo (valori e un termine speculare nella `light()`), ma il benchmark va rilanciato.
+
+## Filtro carta abbandonato (22/12/2026, D-050)
+
+Valerio: "abbandoniamo il filtro carta, usiamo un filtro più simile a quello di Higgsfield". Rimosso `paper_post.gdshader` (grana, tinta carta, vignettatura, pigmento) e il suo passaggio dal test di stile; ridotta anche la variazione di pigmento del materiale (0,07). La carta resta solo nell'interfaccia e nel Bestiario, non nel mondo 3D. Il benchmark ha ora quattro configurazioni: standard, libro, libro + contorno, libro + contorno + qualità alta. Risparmio atteso: circa 0,65 ms (misura del 20/12 sulla grana).

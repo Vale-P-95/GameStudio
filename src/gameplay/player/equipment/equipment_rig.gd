@@ -9,6 +9,8 @@ extends Node
 
 ## Group of accessory models, so they can be cleared on outfit change.
 const ACCESSORY_GROUP := &"equipment_accessory"
+## Group of the quick-tool model held during the gesture.
+const QUICK_TOOL_GROUP := &"quick_tool_visual"
 ## Prefix of the BoneAttachment3D nodes this rig creates.
 const SLOT_PREFIX := "Equip_"
 
@@ -21,8 +23,12 @@ const SLOT_PREFIX := "Equip_"
 @export var placeholder: Node3D
 ## Twin tools put a second copy of the weapon in the left hand.
 @export var off_hand_bone: StringName = &"DEF-hand.L"
-## Same grip as the right hand's PoleSocket.
-@export var off_hand_offset := Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0.0, 0.08, 0.0))
+## Fist grip: the weapon's forward (-Z) leaves the thumb side of the fist
+## (bone +Z), its up runs along the fingers. Mirror of the right hand's PoleSocket.
+@export var off_hand_offset := Transform3D(
+	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, -1.0)),
+	Vector3(0.02, 0.07, 0.0)
+)
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
 @export var back_bone: StringName = &"DEF-spine.003"
@@ -47,12 +53,15 @@ const SLOT_PREFIX := "Equip_"
 	Vector3(-0.1600, 0.1075, 0.0867)
 )
 @export var outfit: Outfit
+## Land wear over the coat; null is a clean coat.
+@export var wear: CoatWear
 
 
 func _ready() -> void:
 	if player != null:
 		player.weapon_changed.connect(_on_weapon_changed)
-	if outfit != null:
+		player.state_changed.connect(_on_state_changed)
+	if outfit != null or wear != null:
 		apply_outfit(outfit)
 
 
@@ -97,7 +106,7 @@ func is_two_handed(weapon: Weapon) -> bool:
 ## Applies `look`: body colours and accessories. Null restores the default.
 func apply_outfit(look: Outfit) -> void:
 	outfit = look
-	_apply_body_texture(look.body_texture if look != null else null)
+	_refresh_body_material()
 	for node in _accessories():
 		node.get_parent().remove_child(node)
 		node.queue_free()
@@ -112,6 +121,7 @@ func apply_outfit(look: Outfit) -> void:
 		model.transform = accessory.offset
 		model.add_to_group(ACCESSORY_GROUP)
 		parent.add_child(model)
+		ClothRig.attach(model, skeleton, accessory)
 
 
 ## BoneAttachment3D that follows `bone`, created the first time. Null if the
@@ -148,18 +158,36 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	show_weapons(weapon, stowed, player.stats.ranged_weapon)
 
 
-func _apply_body_texture(texture: Texture2D) -> void:
+## Lays a land's wear over the coat (null cleans it). Cosmetic only.
+func apply_wear(look: CoatWear) -> void:
+	wear = look
+	_refresh_body_material()
+
+
+## Rebuilds the body's override material from the outfit's colours and the
+## wear's detail layer; no override when both are default.
+func _refresh_body_material() -> void:
 	var mesh := body_mesh()
 	if mesh == null:
 		return
-	if texture == null:
-		mesh.set_surface_override_material(0, null)
+	var texture: Texture2D = outfit.body_texture if outfit != null else null
+	var has_wear := wear != null and wear.albedo != null and wear.mask != null
+	mesh.set_surface_override_material(0, null)
+	if texture == null and not has_wear:
 		return
 	var base := mesh.get_active_material(0)
-	if base is BaseMaterial3D:
-		var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
+	if not base is BaseMaterial3D:
+		return
+	var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
+	if texture != null:
 		material.albedo_texture = texture
-		mesh.set_surface_override_material(0, material)
+	if has_wear:
+		material.detail_enabled = true
+		material.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+		material.detail_uv_layer = BaseMaterial3D.DETAIL_UV_1
+		material.detail_albedo = wear.albedo
+		material.detail_mask = wear.mask
+	mesh.set_surface_override_material(0, material)
 
 
 func _clear_weapons(parent: Node) -> void:
@@ -182,3 +210,31 @@ func _accessories() -> Array[Node]:
 			if model.is_in_group(ACCESSORY_GROUP):
 				found.append(model)
 	return found
+
+
+## Puts `tool`'s model in the off hand (null clears it). A twin weapon's
+## off-hand copy hides while the tool is held.
+func show_quick_tool(tool: QuickToolData) -> void:
+	var hand := slot(off_hand_bone)
+	if hand == null:
+		return
+	for child in hand.get_children():
+		if child.is_in_group(QUICK_TOOL_GROUP):
+			hand.remove_child(child)
+			child.queue_free()
+		elif child.is_in_group(WeaponVisual.GROUP):
+			child.visible = tool == null
+	if tool == null or tool.hand_model == null:
+		return
+	var model := tool.hand_model.instantiate() as Node3D
+	model.name = "Tool_" + String(tool.id)
+	model.transform = off_hand_offset
+	model.add_to_group(QUICK_TOOL_GROUP)
+	hand.add_child(model)
+
+
+func _on_state_changed(state: Player.State) -> void:
+	if state == Player.State.TOOL:
+		show_quick_tool(player.belt.tool_at(player.tools.slot) if player.belt != null else null)
+	else:
+		show_quick_tool(null)

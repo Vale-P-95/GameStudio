@@ -24,11 +24,18 @@ extends Resource
 @export var jump_buffer: float = 0.12
 
 @export_group("Dodge")
-@export var dodge_speed: float = 11.0
-@export var dodge_time: float = 0.35
+## The dodge takes two shapes (piano del moveset, mosse 25-26): a short side
+## step while locked on, a long roll otherwise. `dodge_*` is the step.
+@export var dodge_distance: float = 2.5
+@export var dodge_time: float = 0.25
 ## Invulnerability window, measured from the start of the dodge.
-@export var dodge_iframes: float = 0.25
+@export var dodge_iframes: float = 0.2
 @export var dodge_cooldown: float = 0.15
+## Roll without lock-on (mossa 26).
+@export var roll_distance: float = 4.0
+@export var roll_time: float = 0.45
+@export var roll_iframes: float = 0.25
+@export var roll_cost: float = 20.0
 
 @export_group("Stamina")
 @export var max_stamina: float = 100.0
@@ -39,7 +46,7 @@ extends Resource
 @export var sprint_cost_per_second: float = 15.0
 ## Out of combat (no creature has spotted Wren) sprinting is free (I-47).
 @export var sprint_free_out_of_combat: bool = true
-@export var dodge_cost: float = 20.0
+@export var dodge_cost: float = 15.0
 @export var jump_cost: float = 5.0
 
 @export_group("Health and guard")
@@ -60,6 +67,16 @@ extends Resource
 @export var flow_on_hit: float = 4.0
 ## A dodge that starts this close before a hit lands is a close dodge.
 @export var close_dodge_window: float = 0.15
+## A close dodge is a perfect dodge (mossa 27, I-48): for this long, hits on
+## the part the page marks deal `perfect_part_bonus` times their damage.
+## A second perfect dodge restarts the window, it never stacks.
+@export var perfect_window: float = 1.0
+@export var perfect_part_bonus: float = 1.5
+## A light pressed this long after a parry or perfect dodge is the
+## counter (mossa 24).
+@export var counter_window: float = 0.5
+## A light this close to a stunned creature is the page strike (mossa 19).
+@export var page_strike_range: float = 2.8
 
 @export_group("Formula")
 ## Seconds the catalogue button is held to speak the formula.
@@ -76,6 +93,26 @@ extends Resource
 ## Forward push during an attack's windup, metres per second.
 @export var attack_lunge: float = 2.5
 @export var sling_projectile_speed: float = 28.0
+## Sling held longer than this aims (mossa 21); a shorter tap throws at
+## once (mossa 20).
+@export var sling_tap_time: float = 0.2
+## Seconds of aiming to reach a full-power shot.
+@export var sling_charge_time: float = 1.0
+## Full-power shot: speed and damage multipliers.
+@export var sling_charged_speed: float = 1.5
+@export var sling_charged_damage: float = 1.6
+## Seconds between two aimed shots.
+@export var sling_reload_time: float = 0.4
+## Walk speed multiplier while aiming.
+@export var sling_aim_walk: float = 0.45
+## A light pressed this long after a dodge ends becomes the sweep (mossa 18).
+@export var dodge_attack_window: float = 0.25
+
+@export_group("Quick tools")
+## The four belt slots (piano del moveset, mosse 28-31; I-51).
+@export var quick_tools: Array[QuickToolData] = []
+## Seconds Wren holds the bow gesture.
+@export var bow_time: float = 1.2
 
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0

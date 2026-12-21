@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Accessory" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="1_acc"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/accessories/acc_oilskin_hat.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_acc")
+id = &"oilskin_hat"
+display_name = "Oilskin hat"
+description = "A waxed hat with a long back brim that sheds the rain off the neck."
+scene = ExtResource("2_scene")
+bone = &"DEF-head"
+offset = Transform3D(1, 0, 0, 0, 0.99621, 0.08698, 0, -0.08698, 0.99621, 0, 0, 0)

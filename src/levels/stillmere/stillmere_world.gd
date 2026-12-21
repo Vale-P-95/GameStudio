@@ -6,10 +6,40 @@
 class_name StillmereWorld
 extends Node3D
 
+## A scene trigger was entered for the first time (the id is the dialogue title).
+signal scene_triggered(scene_id: String)
+## The player rested at a rest point and the light moved on to `preset_name`.
+signal rested(poi_id: String, preset_name: String)
+
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
+const LAYER_PLAYER_BODY := 2
+## Physics layer of the creature bodies (layer 3 = bit value 4).
+const LAYER_CREATURE_BODY := 4
+const THIN_FLATS_SCRIPT := "res://src/gameplay/creatures/tarantasio/thin_flats.gd"
+const THIN_FLATS_SIDES := 24
+const THIN_FLATS_DEPTH := 2.0
+const THIN_FLATS_HEIGHT := 2.0
+const TERRAIN_TEXTURE_SIZE := 64
+const TERRAIN_TEXTURE_DIR := "res://assets/art/environments/terrain"
+## Slope (0-1) above which the auto shader shows the hill layer.
+const TERRAIN_AUTO_SLOPE := 1.0
+## A scene trigger is never smaller than this (m).
+const TRIGGER_MIN_RADIUS := 4.0
 ## Terrain3D collision mode "Dynamic / Game" (the addon exposes no named constant).
 const COLLISION_DYNAMIC_GAME := 1
+
+## Finished creature scenes by arena id. A creature whose scene is missing (or not merged yet)
+## keeps its coloured box. Each one stands with its feet on the ground at the spot of the layout.
+const CREATURE_SCENES := {
+	"hodag": "res://src/gameplay/creatures/hodag/hodag.tscn",
+	"kappa": "res://src/gameplay/creatures/kappa/kappa.tscn",
+	"tarantasio": "res://src/gameplay/creatures/tarantasio/tarantasio.tscn",
+}
+
+const PROP_STILT_HOUSE := "res://assets/art/3d/environments/props/prop_stilt_house.glb"
+const PROP_DRYING_RACK := "res://assets/art/3d/environments/props/prop_drying_rack.glb"
+const PROP_LOG_PILE := "res://assets/art/3d/environments/props/prop_log_pile.glb"
 
 const KIND_COLORS := {
 	"entry": Color(0.1, 0.1, 0.1),
@@ -40,13 +70,32 @@ const BOARDWALK_LIFT := 0.35
 @export var spawn_poi: String = "S01"
 @export var with_player: bool = true
 @export var show_poi_labels: bool = true
+## Light preset applied at the start (see data/stillmere_light_presets.json).
+@export var start_preset: String = "dawn_fog"
+## Prop scatter rules of this land (empty: no vegetation).
+@export_file("*.json") var landing_path := "res://src/levels/stillmere/data/stillmere_landing.json"
+@export var dressing_path: String = "res://src/levels/stillmere/data/stillmere_dressing.json"
+## Higher graphics quality measured on the GTX 1660 Super (design/art/art-direction.md, PR 215
+## and 216): soft shadows on a 4096 atlas, MSAA 2x, anisotropic 8x, light glow. SSAO stays off.
+@export var high_quality: bool = true
+## Light preset file of this land.
+@export var lighting_path: String = StillmereLighting.DEFAULT_PATH
+## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
+@export var hodag_phase_2_enabled: bool = false
 
 var layout: StillmereLayout
 var terrain: Terrain3D
 var player: Node3D
 var arena_state: StillmereArenaState
+var lighting: StillmereLighting
+var sun: DirectionalLight3D
+var environment: Environment
+## Name of the light preset currently applied.
+var current_preset: String = ""
+var dressing: LandDressing
 
 var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
+var _fired_triggers: Dictionary[String, bool] = {}
 
 
 func _ready() -> void:
@@ -59,16 +108,104 @@ func _ready() -> void:
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	_build_environment()
+	apply_quality(high_quality)
 	_build_terrain()
-	_build_water()
+	if layout.has_water():
+		_build_water()
 	_build_paths()
 	_build_pois()
+	_build_level_content()
+	_build_triggers()
+	_build_rest_points()
+	_build_dressing()
+	lighting = StillmereLighting.load_file(lighting_path)
+	if lighting != null:
+		apply_preset(start_preset)
+	if with_player:
+		_spawn_player()
+
+
+## Vegetation and rocks scattered by LandDressing from `dressing_path`.
+func _build_dressing() -> void:
+	var rules := LandDressing.load_rules(dressing_path)
+	if rules.is_empty():
+		return
+	dressing = LandDressing.new()
+	dressing.name = "Dressing"
+	add_child(dressing)
+	dressing.build(rules, layout, layout.terrain_size(), height_at)
+
+
+## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
+## Layer 0 is the flat ground, 1 the steep ground, 2 the banks. Subclasses override this.
+func _terrain_layers() -> Array:
+	return [["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]]
+
+
+## Hook for the subclasses: the village, the arenas and the creature placeholders of a land.
+## Stillmere builds the Landing and its three arenas here.
+func _build_level_content() -> void:
 	_build_village()
+	_build_landing_set()
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
-	if with_player:
-		_spawn_player()
+	_build_placeholders()
+	_build_thin_flats()
+
+
+## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
+## restores the starting values.
+func apply_quality(high: bool) -> void:
+	RenderingServer.directional_shadow_atlas_set_size(4096 if high else 2048, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		(
+			RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+			if high
+			else RenderingServer.SHADOW_QUALITY_SOFT_LOW
+		)
+	)
+	sun.shadow_blur = 1.6 if high else 1.0
+	var viewport := get_viewport()
+	viewport.msaa_3d = Viewport.MSAA_2X if high else Viewport.MSAA_DISABLED
+	viewport.anisotropic_filtering_level = (
+		Viewport.ANISOTROPY_8X if high else Viewport.ANISOTROPY_DISABLED
+	)
+	environment.ssao_enabled = false
+	environment.glow_enabled = high
+	environment.glow_intensity = 0.35
+	environment.glow_bloom = 0.0
+	environment.glow_hdr_threshold = 1.0
+
+
+## Applies a light preset by name and remembers it. Returns false for an unknown name.
+func apply_preset(preset_name: String) -> bool:
+	if lighting == null or not lighting.apply(preset_name, sun, environment):
+		return false
+	current_preset = preset_name
+	return true
+
+
+## Rest at a rest point: the light moves on to the next preset of the chapter. Returns the
+## name of the new preset, or an empty string when there is no light data.
+func rest(poi_id: String = "") -> String:
+	if lighting == null:
+		return ""
+	var next := lighting.next_preset(current_preset)
+	if next == "" or not apply_preset(next):
+		return ""
+	rested.emit(poi_id, next)
+	return next
+
+
+func _physics_process(_delta: float) -> void:
+	if player == null or terrain == null:
+		return
+	var depth := (
+		layout.water_level() - height_at(player.global_position.x, player.global_position.z)
+	)
+	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
+	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 
 
 ## Terrain height at a world position, from Terrain3D.
@@ -91,11 +228,12 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.72, 0.74, 0.7)
 	env.fog_density = 0.0016
+	environment = env
 	var world_env := WorldEnvironment.new()
 	world_env.name = "WorldEnvironment"
 	world_env.environment = env
 	add_child(world_env)
-	var sun := DirectionalLight3D.new()
+	sun = DirectionalLight3D.new()
 	sun.name = "Sun"
 	sun.rotation_degrees = Vector3(-50.0, -35.0, 0.0)
 	sun.shadow_enabled = true
@@ -110,8 +248,12 @@ func _build_terrain() -> void:
 	terrain.region_size = Terrain3D.SIZE_256
 	terrain.vertex_spacing = 1.0
 	# Blockout: no texture layers yet, but a real renderer needs an assets list and a material.
-	terrain.assets = Terrain3DAssets.new()
+	terrain.assets = _make_terrain_assets()
 	terrain.material = Terrain3DMaterial.new()
+	terrain.material.auto_shader_enabled = true
+	terrain.material.set_shader_param("auto_base_texture", 0)
+	terrain.material.set_shader_param("auto_overlay_texture", 1)
+	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
 	add_child(terrain)
 	var half := layout.terrain_size() / 2.0
 	var size := int(layout.terrain_size())
@@ -123,6 +265,43 @@ func _build_terrain() -> void:
 	)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
+
+
+## Placeholder ground layers from the colour palette of the visual bible (section 4): sage
+## grass for the flat marsh, ochre earth where the slope is steep, dark mud for the banks.
+func _make_terrain_assets() -> Terrain3DAssets:
+	var assets := Terrain3DAssets.new()
+	var layers := _terrain_layers()
+	for i in layers.size():
+		var asset := Terrain3DTextureAsset.new()
+		asset.name = layers[i][0]
+		asset.albedo_texture = _layer_texture(layers[i][0], "albedo", layers[i][1], true)
+		asset.normal_texture = _layer_texture(layers[i][0], "normal", Color(0.5, 0.5, 1.0), false)
+		asset.uv_scale = 0.05
+		assets.set_texture_asset(i, asset)
+	return assets
+
+
+## The painted texture of a ground layer (tools/art/make_terrain_textures.py), or the flat
+## fallback when the file is missing. Albedo and normal must share one size for Terrain3D.
+func _layer_texture(layer: String, kind: String, color: Color, noisy: bool) -> Texture2D:
+	var path := "%s/terrain_%s_%s.png" % [TERRAIN_TEXTURE_DIR, layer, kind]
+	if ResourceLoader.exists(path):
+		return load(path)
+	return _flat_texture(color, noisy)
+
+
+func _flat_texture(color: Color, noisy: bool) -> ImageTexture:
+	var image := Image.create(TERRAIN_TEXTURE_SIZE, TERRAIN_TEXTURE_SIZE, true, Image.FORMAT_RGBA8)
+	image.fill(color)
+	if noisy:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(color.to_html())
+		for y in TERRAIN_TEXTURE_SIZE:
+			for x in TERRAIN_TEXTURE_SIZE:
+				image.set_pixel(x, y, color.lightened(rng.randf_range(-0.06, 0.06)))
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
 
 
 func _build_water() -> void:
@@ -167,7 +346,7 @@ func _build_paths() -> void:
 		path.name = key
 		path.curve = curve
 		path.set_meta("kind", info["kind"])
-		path.set_meta("in_slice", info["slice"])
+		path.set_meta("in_slice", info.get("slice", false))
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
 			_add_boardwalk(path, points, float(style[1]), style[0])
@@ -292,35 +471,30 @@ func _build_village() -> void:
 	var root := Node3D.new()
 	root.name = "Village"
 	add_child(root)
+	# House id -> footprint (x, z) of the box collider; the model is 6 x 8 m and turns to fit.
 	var houses := {
 		"S04b": Vector3(8.0, 4.5, 6.0),
 		"S04c": Vector3(6.0, 5.5, 8.0),
 		"S04e": Vector3(6.0, 5.5, 8.0)
 	}
 	for id: String in houses:
-		var pos := layout.poi_position(id)
 		var size: Vector3 = houses[id]
-		_add_solid(
+		var yaw := 90.0 if size.x > size.z else 0.0
+		_add_prop(
 			root,
 			id + "_house",
-			pos + Vector3(0.0, 1.2 + size.y * 0.5, 0.0),
-			size,
-			Color(0.55, 0.45, 0.35)
+			PROP_STILT_HOUSE,
+			layout.poi_position(id),
+			yaw,
+			Vector3(minf(size.x, size.z), 5.5, maxf(size.x, size.z))
 		)
-		_add_solid(
-			root,
-			id + "_stilts",
-			pos + Vector3(0.0, 0.6, 0.0),
-			Vector3(size.x - 0.6, 1.2, size.z - 0.6),
-			Color(0.3, 0.22, 0.15)
-		)
-	var racks := layout.poi_position("S04d")
-	_add_solid(
+	_add_prop(
 		root,
 		"DryingRacks",
-		racks + Vector3(0.0, 1.0, 0.0),
-		Vector3(6.0, 2.0, 1.0),
-		Color(0.5, 0.4, 0.3)
+		PROP_DRYING_RACK,
+		layout.poi_position("S04d"),
+		0.0,
+		Vector3(6.0, 2.0, 1.0)
 	)
 	var dock := layout.poi_position("S04a")
 	_add_solid(
@@ -330,6 +504,70 @@ func _build_village() -> void:
 		Vector3(1.2, 1.4, 1.2),
 		Color(0.5, 0.5, 0.5)
 	)
+
+
+## The Landing set pieces (pier, tower, boats) from `LANDING_PATH`. Entries use their glb when it
+## exists and a box placeholder otherwise, so the concept models drop in without code changes.
+func _build_landing_set() -> void:
+	if not FileAccess.file_exists(landing_path):
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(landing_path))
+	var root := Node3D.new()
+	root.name = "LandingSet"
+	add_child(root)
+	var pier: Dictionary = data["pier"]
+	var size_a: Array = pier["module_size"]
+	var module := Vector3(float(size_a[0]), float(size_a[1]), float(size_a[2]))
+	var start := layout.poi_position(String(pier["from_poi"]))
+	var yaw := deg_to_rad(float(pier["yaw_degrees"]))
+	var step := Vector3(sin(yaw), 0.0, cos(yaw)) * module.x
+	for i in int(pier["modules"]):
+		var pos := start + step * (float(i) + 0.5)
+		pos.y = float(pier["deck_y"]) - module.y * 0.5
+		var body := _add_solid(root, "PierModule%d" % i, pos, module, Color(0.55, 0.4, 0.28))
+		body.rotation.y = yaw
+	for entry: Dictionary in data["props"]:
+		var x := float(entry["x"])
+		var z := float(entry["z"])
+		var c: Array = entry["collider"]
+		_add_prop(
+			root,
+			String(entry["id"]),
+			String(entry["glb"]),
+			Vector3(x, height_at(x, z), z),
+			float(entry["yaw_degrees"]),
+			Vector3(float(c[0]), float(c[1]), float(c[2]))
+		)
+
+
+## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;
+## when the glb is missing a plain box of the collider size stands in.
+func _add_prop(
+	parent: Node3D, node_name: String, path: String, pos: Vector3, yaw: float, collider: Vector3
+) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = LAYER_WORLD
+	body.position = pos
+	body.rotation_degrees.y = yaw
+	var box := BoxShape3D.new()
+	box.size = collider
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	shape.position.y = collider.y * 0.5
+	body.add_child(shape)
+	if ResourceLoader.exists(path):
+		var model := (load(path) as PackedScene).instantiate()
+		body.add_child(model)
+		# The models are painted with vertex colours; the glb material does not read them.
+		var paint := StandardMaterial3D.new()
+		paint.vertex_color_use_as_albedo = true
+		for node in model.find_children("*", "MeshInstance3D", true, false):
+			(node as MeshInstance3D).material_override = paint
+	else:
+		_add_box_mesh(body, collider, Color(0.55, 0.45, 0.35))
+	parent.add_child(body)
+	return body
 
 
 func _build_hodag_arena() -> void:
@@ -515,6 +753,145 @@ func _add_fever_zone(parent: Node3D, reed: Dictionary) -> void:
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	area.add_child(instance)
 	parent.add_child(area)
+
+
+## One Area3D per scene (dialogue title) at its POI: fires once when the player enters.
+func _build_triggers() -> void:
+	var root := Node3D.new()
+	root.name = "SceneTriggers"
+	add_child(root)
+	for entry: Dictionary in layout.pois():
+		for scene_id: String in entry["dialogue"]:
+			var area := Area3D.new()
+			area.name = scene_id
+			area.add_to_group("scene_trigger")
+			area.collision_layer = 0
+			area.collision_mask = LAYER_PLAYER_BODY
+			area.position = Vector3(float(entry["x"]), float(entry["y"]) + 1.0, float(entry["z"]))
+			var shape := SphereShape3D.new()
+			shape.radius = maxf(float(entry["r"]) * 0.8, TRIGGER_MIN_RADIUS)
+			var collider := CollisionShape3D.new()
+			collider.shape = shape
+			area.add_child(collider)
+			area.body_entered.connect(_on_trigger_entered.bind(scene_id))
+			root.add_child(area)
+
+
+## One Area3D per rest POI (kind "rest"): the interact action there calls `rest()`.
+func _build_rest_points() -> void:
+	var root := Node3D.new()
+	root.name = "RestPoints"
+	add_child(root)
+	for entry: Dictionary in layout.pois():
+		if entry["kind"] != "rest":
+			continue
+		var area := Area3D.new()
+		area.name = entry["id"]
+		area.add_to_group("rest_point")
+		area.collision_layer = 0
+		area.collision_mask = LAYER_PLAYER_BODY
+		area.position = Vector3(float(entry["x"]), float(entry["y"]) + 1.0, float(entry["z"]))
+		area.set_meta("poi_id", entry["id"])
+		var shape := SphereShape3D.new()
+		shape.radius = maxf(float(entry["r"]), TRIGGER_MIN_RADIUS)
+		var collider := CollisionShape3D.new()
+		collider.shape = shape
+		area.add_child(collider)
+		root.add_child(area)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player == null or not event.is_action_pressed("interact"):
+		return
+	for node in get_tree().get_nodes_in_group("rest_point"):
+		var area := node as Area3D
+		if area != null and area.overlaps_body(player):
+			rest(String(area.get_meta("poi_id")))
+			get_viewport().set_input_as_handled()
+			return
+
+
+func _on_trigger_entered(body: Node3D, scene_id: String) -> void:
+	if body != player or _fired_triggers.has(scene_id):
+		return
+	_fired_triggers[scene_id] = true
+	var preset := lighting.preset_for_scene(scene_id) if lighting != null else ""
+	if preset != "":
+		apply_preset(preset)
+	scene_triggered.emit(scene_id)
+
+
+## Boxes at the size of the bestiary sheets, standing where each creature will be.
+func _build_placeholders() -> void:
+	var root := Node3D.new()
+	root.name = "CreaturePlaceholders"
+	add_child(root)
+	var hodag := layout.arena("hodag")
+	var kappa := layout.arena("kappa")
+	var tara := layout.arena("tarantasio")
+	var specs := [
+		["hodag", hodag["lair"], Vector3(2.0, 2.0, 4.0)],
+		["kappa", kappa["kappa_spot"], Vector3(0.8, 1.1, 0.8)],
+		["tarantasio", tara["center"], Vector3(4.0, 3.0, 18.0)],
+	]
+	for spec: Array in specs:
+		var at: Array = spec[1]
+		var size: Vector3 = spec[2]
+		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
+		var ground := maxf(height_at(pos.x, pos.z), layout.water_level())
+		var scene_path: String = CREATURE_SCENES.get(spec[0], "")
+		if scene_path != "" and ResourceLoader.exists(scene_path):
+			var creature: Node3D = (load(scene_path) as PackedScene).instantiate()
+			creature.name = String(spec[0]).capitalize()
+			creature.position = Vector3(pos.x, ground, pos.z)
+			creature.add_to_group("creature_spawn")
+			creature.set_meta("creature_id", spec[0])
+			if spec[0] == "hodag":
+				creature.set_meta("phase_2_enabled", hodag_phase_2_enabled)
+			root.add_child(creature)
+			continue
+		pos.y = ground + size.y * 0.5
+		var node := _add_solid(
+			root, "%sPlaceholder" % spec[0], pos, size, Color(0.7, 0.2, 0.2, 1.0)
+		)
+		node.add_to_group("creature_placeholder")
+		node.add_to_group("creature_spawn")
+		node.set_meta("creature_id", spec[0])
+		if spec[0] == "hodag":
+			node.set_meta("phase_2_enabled", hodag_phase_2_enabled)
+
+
+## The thin flats of the Sink: an Area3D on the layout ellipse that strands any creature with
+## `strand()` (the Tarantasio) entering it. The ellipse is a convex prism, as non-uniform scales
+## are not reliable on physics shapes. Skipped when the script is not in the project.
+func _build_thin_flats() -> void:
+	if not ResourceLoader.exists(THIN_FLATS_SCRIPT):
+		return
+	var flats: Dictionary = layout.arena("tarantasio").get("thin_flats", {})
+	if flats.is_empty():
+		return
+	var area := Area3D.new()
+	area.name = "ThinFlats"
+	area.set_script(load(THIN_FLATS_SCRIPT))
+	area.collision_layer = 0
+	area.collision_mask = LAYER_CREATURE_BODY
+	var centre := Vector3(float(flats["x"]), 0.0, float(flats["z"]))
+	centre.y = maxf(height_at(centre.x, centre.z), layout.water_level())
+	area.position = centre
+	var points := PackedVector3Array()
+	for i in THIN_FLATS_SIDES:
+		var angle := TAU * i / THIN_FLATS_SIDES
+		var x := cos(angle) * float(flats["rx"])
+		var z := sin(angle) * float(flats["rz"])
+		points.append(Vector3(x, -THIN_FLATS_DEPTH, z))
+		points.append(Vector3(x, THIN_FLATS_HEIGHT, z))
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = points
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	area.add_child(collider)
+	area.add_to_group("thin_flats")
+	add_child(area)
 
 
 func _spawn_player() -> void:

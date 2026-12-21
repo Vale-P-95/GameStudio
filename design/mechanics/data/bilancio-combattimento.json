@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "source": "design/mechanics/boss-non-letali.md",
+ "player": {
+  "source": "src/data/player_stats.gd (valori di default)",
+  "max_health": 100,
+  "max_stamina": 100,
+  "stamina_regen": 30,
+  "stamina_regen_delay": 0.8,
+  "dodge_cost": 15,
+  "roll_cost": 20,
+  "block_stamina_per_damage": 1.0,
+  "parry_cost": 0,
+  "reaction_s": 0.35,
+  "start_stamina_pct": 60
+ },
+ "reference": {
+  "family": "pole",
+  "light": {
+   "move": "pole_light_1",
+   "damage": 1.0,
+   "stamina": 1.0,
+   "time_s": 0.5
+  },
+  "heavy": {
+   "move": "pole_heavy",
+   "damage": 2.4,
+   "stamina": 2.5,
+   "time_s": 0.49
+  },
+  "note": "Build migliore attesa per terra dal catalogo armi (check_weapons.py), tre innesti al massimo; danni e stamina delle mosse dai file in src/resources/weapons/moves/"
+ },
+ "bosses": [
+  {
+   "id": "tarantasio",
+   "file": "design/mechanics/data/incontri-slice.json",
+   "land": 1,
+   "idle_between_attacks_s": 1.2,
+   "exposed_fraction": 0.6,
+   "exposed_note": "nelle fasi 1 e 2 resta nelle canne e nel bacino profondo; si immerge 3 s a ogni cambio di fase"
+  },
+  {
+   "id": "humbaba",
+   "file": "design/mechanics/data/incontri-cedar-deep.json",
+   "land": 2,
+   "idle_between_attacks_s": 1.0,
+   "path": "force",
+   "exposed_fraction": 0.85,
+   "exposed_note": "sempre nel cerchio; i 20 s di respiro tra i fuochi non contano nel tempo di combattimento"
+  },
+  {
+   "id": "nunda",
+   "file": "design/mechanics/data/incontri-nunda.json",
+   "land": 7,
+   "idle_between_attacks_s": 0.9,
+   "exposed_fraction": 0.8,
+   "exposed_note": "sempre nella sala o nella piazza; durante nu_hunger_turn si colpisce sul fianco, ma il passaggio dalla sala alla piazza toglie qualche secondo"
+  }
+ ],
+ "targets": {
+  "max_hit_pct_of_health": 30,
+  "min_hits_to_fade": 4,
+  "effective_over_theoretical": [
+   0.25,
+   0.6
+  ],
+  "defence_only_stamina_floor": 15,
+  "effective_note": "teorico = ogni finestra di punizione usata al meglio mentre il boss è raggiungibile; un giocatore medio ne usa una su due-quattro"
+ }
+}

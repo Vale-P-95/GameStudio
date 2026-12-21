@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_reed_lunge.tres" id="2_t_reed_lunge"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_bite_pair.tres" id="3_t_bite_pair"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_tail_slap.tres" id="4_t_tail_slap"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_fever_breath.tres" id="5_t_fever_breath"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_fog_lunge.tres" id="6_t_fog_lunge"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_shore_slam.tres" id="7_t_shore_slam"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_tail_sweep.tres" id="8_t_tail_sweep"]
+[ext_resource type="Resource" path="res://src/resources/attacks/t_beach_charge.tres" id="9_t_beach_charge"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="20_line"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="21_data"]
+
+[sub_resource type="Resource" id="Line_seen"]
+script = ExtResource("20_line")
+id = &"seen"
+text = "A great water serpent. It lies in the shallows, among the reeds."
+reveals = Array[StringName]([&"highlight_part:head"])
+
+[sub_resource type="Resource" id="Line_breath"]
+script = ExtResource("20_line")
+id = &"breath"
+text = "Its breath brings fever. The reeds yellow where it has breathed."
+category = 2
+reveals = Array[StringName]([&"highlight_part:breath_sacs", &"outline:fever_zones"])
+
+[sub_resource type="Resource" id="Line_drain"]
+script = ExtResource("20_line")
+id = &"drain"
+text = "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground."
+category = 3
+kind = 1
+reveals = Array[StringName]([&"map_hint:thin_flats", &"prompt:tale_action:open_sluices"])
+
+[resource]
+script = ExtResource("21_data")
+id = &"tarantasio"
+display_name = "Tarantasio"
+disposition = 0
+size = 3
+page_as_found = "Devours. Fouls the air. Kill."
+page_lines = Array[ExtResource("20_line")]([SubResource("Line_seen"), SubResource("Line_breath"), SubResource("Line_drain")])
+max_resolve = 480.0
+max_poise = 200.0
+poise_regen = 12.0
+stun_time = 4.0
+skin = 1
+defense = 15.0
+walk_speed = 3.0
+run_speed = 7.0
+turn_speed = 1.6
+sight_range = 40.0
+sight_angle = 160.0
+leash_range = 90.0
+attacks = Array[ExtResource("1_attack")]([ExtResource("2_t_reed_lunge"), ExtResource("3_t_bite_pair"), ExtResource("4_t_tail_slap"), ExtResource("5_t_fever_breath"), ExtResource("6_t_fog_lunge"), ExtResource("7_t_shore_slam"), ExtResource("8_t_tail_sweep"), ExtResource("9_t_beach_charge")])
+phase_thresholds = Array[float]([0.66, 0.33])

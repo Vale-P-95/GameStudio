@@ -18,3 +18,6 @@ enum Kind { SEEN, HEARD }
 ## At least two ways to write it (design rule).
 @export var routes: Array[DiscoveryRoute] = []
 @export var reveals: Array[StringName] = []
+## Written only by a choice in dialogue (the squonk's one line): routes make
+## the choice possible, they never write the line by themselves.
+@export var by_choice := false

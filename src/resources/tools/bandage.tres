@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuickToolData" format=3]
+
+[ext_resource type="Script" path="res://src/data/quick_tool_data.gd" id="1_tool"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/props/quick_tools/tool_bandage.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"bandage"
+display_name = "Bandage"
+hand_model = ExtResource("2_model")
+kind = 3
+charges_per_rest = 3
+gesture_time = 1.2
+amount = 35.0
+heal_time = 3.0

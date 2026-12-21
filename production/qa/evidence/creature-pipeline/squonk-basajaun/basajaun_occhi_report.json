@@ -1,0 +1,282 @@
+{
+ "occhi": {
+  "occhi": [
+   {
+    "occhio": "R",
+    "centro": [
+     -0.095,
+     -0.84,
+     3.15
+    ]
+   },
+   {
+    "occhio": "L",
+    "centro": [
+     0.102,
+     -0.84,
+     3.15
+    ]
+   }
+  ],
+  "distanza_occhi_m": 0.197,
+  "raggio_occhio_m": 0.039,
+  "texture": "C:/Dev/GameStudio-sb/assets/art/creatures/basajaun/textures/T_Basajaun_Occhi.png",
+  "vertici_viso_assottigliati": 6508
+ },
+ "export_0": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun.glb",
+    "ok": true,
+    "kb": 33476.2,
+    "objects": [
+     "basajaun",
+     "basajaun_Occhio_L",
+     "basajaun_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 95703,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_0": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun.glb",
+  "bytes": 34279608,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 95703,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    2.8970096,
+    1.4788221,
+    3.5001311
+   ],
+   "center_m": [
+    0.0,
+    -0.30805259943008423,
+    1.7499344617681345
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_1": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun_LOD1.glb",
+    "ok": true,
+    "kb": 31222.0,
+    "objects": [
+     "basajaun_LOD1",
+     "basajaun_Occhio_L",
+     "basajaun_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 48203,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_1": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun_LOD1.glb",
+  "bytes": 31971288,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 48203,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    2.8969946,
+    1.4785029,
+    3.5007505
+   ],
+   "center_m": [
+    0.00018703937530517578,
+    -0.30789297819137573,
+    1.7499042009585537
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_2": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun_LOD2.glb",
+    "ok": true,
+    "kb": 30027.9,
+    "objects": [
+     "basajaun_LOD2",
+     "basajaun_Occhio_L",
+     "basajaun_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 19703,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_2": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun_LOD2.glb",
+  "bytes": 30748592,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 19703,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    2.8996847,
+    1.4709569,
+    3.4994628
+   ],
+   "center_m": [
+    -0.0003598928451538086,
+    -0.3117687255144119,
+    1.749798675358761
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "qa": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "warnings": [
+   "basajaun: non-manifold edges=0 wire=124",
+   "hidden back-to-back faces: basajaun (1 pairs) - delete to save tris"
+  ],
+  "skipped": [],
+  "ground_z": -0.0001,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [
+   {
+    "where": "basajaun",
+    "tri_pairs": 1
+   }
+  ],
+  "enclosed": [],
+  "objects": {
+   "basajaun": {
+    "verts": 47364,
+    "faces": 95000,
+    "tris": 95000,
+    "ngons": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "wire_edges": 124,
+    "loose_verts": 0,
+    "degenerate_faces": 0,
+    "zero_length_edges": 0,
+    "inconsistent_normals_edges": 0,
+    "duplicate_verts": 0,
+    "islands": 1,
+    "inside_out_islands": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "materials": 1,
+    "uv_maps": 1,
+    "uv_oob_pct": 0.0,
+    "uv_zero_area_faces": 0,
+    "uv_overlap_pct": 1.3,
+    "uv_coverage_pct": 6.1
+   }
+  }
+ }
+}

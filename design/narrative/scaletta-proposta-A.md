@@ -10,7 +10,7 @@ Spunti integrati: la pagina che resta quando il libro si svuota (spunto 3), una 
 
 ## Regole di questa trama
 
-- Il Divoratore è il nunda del bestiario: nato come un gattino, mangia tutto ciò che trova, non si sazia mai, e la sua fame cresce con il corpo.
+- Il Divoratore è il nunda del bestiario: era il gatto di casa di un re, già feroce; mangia tutto ciò che trova, non si sazia mai, e la sua fame cresce con il corpo.
 - Le creature non muoiono. Una creatura mangiata resta dentro di lui e torna quando viene legato.
 - Chi arriva tardi non perde: quella creatura si recupera nel finale, e fino ad allora il Divoratore usa la sua mossa.
 - Ogni creatura riportata nel libro è una preda in meno: nel finale lui è grande quanto il giocatore gli ha lasciato da mangiare.
@@ -39,7 +39,7 @@ Stillmere. Novità: studiare, cacciare, catalogare.
 2. I boscaioli: un verso al tramonto, mai visto da vicino.
 3. Le tracce, l’odore, la tana: una vecchia cassa da fiera. L’ingresso guarda l’entroterra.
 4. Scontro nella radura. L’hodag minaccia più di quanto colpisca.
-5. Wren pronuncia la formula. La pagina si riempie. Primo Passo.
+5. Wren pronuncia la formula. La pagina si riempie. Primo Passage.
 
 Prima versione della notte, dai barcaioli: “Un tuono dal mare, e poi le bestie sono passate di corsa.”
 
@@ -87,7 +87,7 @@ In ogni terra, quattro scene fisse:
 
 1. **L’arrivo.** Il segno che lui è già passato o sta arrivando: tane vuote, bestie che cambiano orari.
 2. **La corsa.** Due o tre creature minori. Chi conosce il racconto le trova prima di lui.
-3. **Il Custode.** Rifiuta di nascondersi nel libro. Wren deve guadagnarne il rispetto, o fermarlo se è ostile.
+3. **Il Warden.** Rifiuta di nascondersi nel libro. Wren deve guadagnarne il rispetto, o fermarlo se è ostile.
 4. **La versione.** Qualcuno racconta la notte della fuga a modo suo.
 
 Per terra:
@@ -98,17 +98,17 @@ Per terra:
 
 Ostrand, il cacciatore, compare in entrambe le terre scelte: uccide ciò che trova, per non lasciargli cibo. Non funziona: le creature non muoiono, restano ferite e lente.
 
-### Capitolo 7. Il Custode perduto
+### Capitolo 7. Il Warden perduto
 
 La terza terra, quella lasciata per ultima. Punto di mezzo.
 
 1. Wren arriva e la terra è già silenziosa.
-2. Il Custode combatte il Divoratore. Wren assiste, troppo lontano per fare qualcosa.
+2. Il Warden combatte il Divoratore. Wren assiste, troppo lontano per fare qualcosa.
 3. Il Divoratore lo mangia. Cresce davanti agli occhi di Wren. Usa subito la sua mossa.
 4. Tessel è lì: ha visto tutto. Fino a ieri non ci credeva.
-5. Wren apre il libro. La pagina del Custode è vuota, ma non è strappata.
+5. Wren apre il libro. La pagina del Warden è vuota, ma non è strappata.
 
-Niente game over: il Custode torna nel finale.
+Niente game over: il Warden torna nel finale.
 
 ### Capitolo 8. La casa vuota
 
@@ -128,10 +128,10 @@ Rivelazione: Wren è una pagina. Vale solo se Valerio la conferma.
 
 La terra del capitolo 7. Novità: si vede il prezzo.
 
-1. Senza Custode la terra si guasta: il bosco, la pianura o le valli non sono più le stesse.
+1. Senza Warden la terra si guasta: il bosco, la pianura o le valli non sono più le stesse.
 2. Wren salva le creature minori rimaste, ora con la riscrittura.
 3. Torna la scelta del capitolo 4: l’uomo selvatico è dove il giocatore lo ha lasciato, e se ne vedono le conseguenze.
-4. Tessel chiede di viaggiare con lui fino ai Narrows: lì c’è il suo Custode.
+4. Tessel chiede di viaggiare con lui fino ai Narrows: lì c’è il suo Warden.
 
 ### Capitolo 10. La luna inghiottita
 
@@ -159,7 +159,7 @@ Il Floe. Novità: l’inseguimento, il punto debole.
 
 Tutte le terre. Pausa prima del finale.
 
-1. Wren torna dai Custodi e chiede aiuto.
+1. Wren torna dai Warden e chiede aiuto.
 2. Risponde chi è stato trattato bene. Ogni risposta è una scena breve.
 3. In ogni terra una persona si offre di tenere il racconto della creatura del posto: la nonna di Pim per il drago, un boscaiolo per Ḫumbaba.
 4. A Stillmere, Pim legge ad alta voce per la prima volta.
@@ -171,13 +171,13 @@ La città vuota. Finale.
 1. La città dell’Autore: case intatte, nessuno. Una statua senza nome. Una polla nera sotto la piazza.
 2. Il Divoratore arriva. È grande quanto il giocatore gli ha lasciato mangiare, e usa le mosse di chi ha dentro.
 3. Scontro in più tempi. A ogni tempo Wren scrive una riga della sua pagina: dove nasce, cosa mangia, cosa lo fa crescere, cosa lo fa rimpicciolire.
-4. I Custodi che hanno risposto entrano uno alla volta.
+4. I Warden che hanno risposto entrano uno alla volta.
 5. L’ultima riga è il suo nome, quello di quando era piccolo. Lo dice la voce dell’Autore, dalla statua.
 6. Il Divoratore torna gatto, poi pagina. Le creature mangiate escono, intere.
 
 ### Epilogo
 
-1. I Custodi tornano alle loro terre. Le creature ostili restano nel libro.
+1. I Warden tornano alle loro terre. Le creature ostili restano nel libro.
 2. In ogni terra, chi ha adottato il racconto lo dice ai bambini.
 3. Scrivenhold. Wren legge la prima pagina ad alta voce, fino in fondo. Pim ascolta, e poi legge la seconda.
 

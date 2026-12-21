@@ -54,6 +54,9 @@ enum Size { SMALL, MEDIUM, LARGE, HUGE }
 @export_range(0.0, 1.0) var phase_two_threshold: float = 0.5
 ## Speed multiplier in phase two.
 @export var phase_two_speed_scale: float = 1.25
+## Descending Resolve fractions for bosses with more than two phases
+## (Tarantasio: 0.66, 0.33). When set, it replaces `phase_two_threshold`.
+@export var phase_thresholds: Array[float] = []
 
 
 ## Returns the line with `line_id`, or null.

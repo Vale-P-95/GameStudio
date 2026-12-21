@@ -19,6 +19,29 @@ Questo documento dice **come deve apparire** Stillmere e dà valori pronti da us
 
 Il saturo massimo (oro, rosso) sta solo su creature, oggetti chiave e segni. L'ambiente resta a saturazione media (S 25-45%).
 
+## 1b. Resa colori e grading (standard dal 22/12/2026)
+
+Valerio ha giudicato la resa del test "opaca, sbiadita e più scura, come con un filtro", e ha chiesto di avvicinarla ai render Higgsfield/Blender. Cause trovate nel confronto fra lo screenshot del test (GTX 1660 Super) e i render di revisione delle creature:
+
+| Causa | Valore vecchio | Valore nuovo (standard) |
+| --- | --- | --- |
+| Tonemap | Filmic (comprime e desatura) | ACES, esposizione 1,0, regolazione finale saturazione 1,1 e contrasto 1,05 |
+| Rampa di luce | ombre `(0.50, 0.54, 0.68)`, mezzi toni `(0.86, 0.82, 0.78)`, luci `(1.0, 0.96, 0.88)`: tutto sotto 1, quindi ogni colore usciva più scuro | ombre `(0.64, 0.62, 0.84)` (fredde ma colorate), mezzi toni `(1.0, 0.97, 0.94)`, luci `(1.12, 1.05, 0.92)` (sopra 1 per compensare) |
+| Saturazione dell'albedo | nessuna | `albedo_saturation` 1,25 nello shader del libro |
+| Riflessi | opaco al 100% (`SPECULAR` 0) | riflesso a macchia morbida: 0,12 sul mondo, 0,45 sulle creature (smalto dipinto, come i render) |
+| Nebbia | densità 0,012, grigio-verde `#C9D4CF`: grigiava tutto il terreno | densità 0,005, azzurro chiaro `#BCD2DC`; la profondità resta di valore, ma senza il velo |
+| Luce | sole 1,0, ambiente 0,8 | sole 1,15, ambiente 1,0 |
+| Cielo | `#A7B8B4` / `#E7D9B8` | `#8FB4CC` / `#F2E3BF` |
+| Carta (post) | grana 0,07, tinta 0,22, vignetta 0,28 | **rimossa del tutto il 22/12/2026 (D-050)**: nessun filtro a schermo; materiali morbidi e luce danno lo stile |
+
+**Regola per i preset di luce della sezione 3:** i valori di energia di quella tabella valgono come rapporti; con il nuovo standard si moltiplicano per 1,15 (sole) e l'ambiente va a 1,0. Le nebbie si usano a metà della densità indicata e con una tinta più azzurra o più calda a seconda del momento, non grigia. La profondità si fa ancora col valore, non con la desaturazione.
+
+**Riferimento di colore:** le immagini Higgsfield (tavole chiave, concept) e i render di revisione delle creature. Chi fa render o texture confronta la propria resa con quelle prima di consegnare; se appare più spenta, ha ragione la tavola.
+
+**Filtro carta:** abbandonato (D-050). Resta solo la resa dei materiali.
+
+**Come confrontare nel test** (stessa scena, stessa camera): `godot --path . prototypes/art-style-test/style_test.tscn -- --orbit=0.5 --screenshot=nuovo.png` e lo stesso con `--grade=old` per la resa vecchia; con `--models --focus=1` per il kappa. Nel test, tasto `G` alterna le due rese. Nota: nell'ambiente di sviluppo senza GPU il render è software e sovraesposto; il confronto va fatto sulla GTX.
+
 ## 2. Palette del livello
 
 Base di terra (da `art-direction.md`): salvia `#7E8F5A`, ocra canneto `#C9A961`, nebbia `#A7B8B4`, fango `#5A4A38`. Per zona, con una tinta dominante e un accento:
@@ -31,7 +54,7 @@ Base di terra (da `art-direction.md`): salvia `#7E8F5A`, ocra canneto `#C9A961`,
 | Wild Man's Woods | verde bosco `#4F6B3F`, humus `#6B5236` | luce filtrata `#E8D9A0` | muschio `#8FA85A` | `#34402F` |
 | The Ford | acqua verde-grigia `#7C9A92`, ghiaia `#A39A88` | erba di riva `#8CA060` | cetrioli `#7FAE4B` | `#3F4A4A` |
 | Shore Road e Bone Shrine | grigio-azzurro `#98A8A8`, sabbia `#B9AE92` | canne `#C9A961` | costola `#F2EBDA` | `#505A5E` |
-| The Hollow | giallo malato `#B5A845`, fango `#6A6232` | cielo piatto `#CFC59A` | acqua scura `#3E4A3C` | `#3A3820` |
+| The Sink | giallo malato `#B5A845`, fango `#6A6232` | cielo piatto `#CFC59A` | acqua scura `#3E4A3C` | `#3A3820` |
 
 Regola di profondità: in lontananza i colori **si schiariscono e si raffreddano** verso `#A7B8B4` (valore, non saturazione), come in un acquerello.
 
@@ -78,7 +101,7 @@ Contorno: sepia `#2B1D14` sottile e a larghezza variabile (nessun pennello). **E
 | Elemento | Forma | Colore | Note per la costruzione |
 | --- | --- | --- | --- |
 | Canneto verde | Ciuffi alti 1,2-2 m di 6-10 lame, punte leggermente ricurve | base `#6F8A4A`, punta `#A9B56B` | `MultiMesh`, alpha scissor, ≤ 60 tri a ciuffo, 3 varianti (alto, medio, basso) |
-| Canneto giallo (malato) | Stesso mesh, più storto e spoglio | `#C8B93A`, base `#8A8A3C` | Solo causeway e The Hollow; segnale di pericolo |
+| Canneto giallo (malato) | Stesso mesh, più storto e spoglio | `#C8B93A`, base `#8A8A3C` | Solo causeway e The Sink; segnale di pericolo |
 | Erba di palude | Ciuffi bassi 0,3-0,6 m a lame larghe | `#7E8F5A` con strisce `#A3B070` | Strato terreno + istanze rade vicino ai percorsi |
 | Ontano tagliato | Ceppo largo con cima mozza e rametti di ricrescita | corteccia `#5A4A38`, taglio `#C9A06A` | 300-600 tri |
 | Albero vivo del bosco | Tronco diritto, chioma a 3 masse tonde (non fogliame singolo) | chioma `#4F6B3F`/`#5F7B47`, ombre `#34402F` | Chiome a card con alpha scissor, 2 varianti di colore; il valore cambia con l'altezza |
@@ -104,7 +127,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - Piano d'acqua unico a Y = 0, colore profondo `#4F6B66`, basso fondale `#8FAEA3`, depth fade 1,5 m, schiuma di riva `#DDE8E2` a bande sottili dipinte. Niente rifrazione. Riflesso: gradiente del cielo, non planare.
 - Superficie con onde lente a due normali scorrevoli, ruvidezza 0,25. È l'unica superficie con un minimo di brillantezza.
 - Acqua del guado: più chiara e trasparente `#9AB8B0`, ciottoli visibili.
-- The Hollow: acqua torbida `#4A5040`, strisce giallastre in superficie.
+- The Sink: acqua torbida `#4A5040`, strisce giallastre in superficie.
 - Nebbia = luce: la profondità del livello si legge soprattutto dalla nebbia; tenerne sempre una fascia bassa sul lago.
 
 ## 8. Inchiostro e segnali (VFX)
@@ -120,13 +143,13 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 2. **Un preset di luce alla volta**, salvato come risorsa (`Environment` + rotazione luce), a partire dai preset 1, 3, 6 e 10. Un file per preset in `res://src/levels/stillmere/lighting/`.
 3. **Terrain3D:** le 12 texture della sezione 5.3 del level design. Colori base e carattere dalla sezione 4.
 4. **Props P0** (passerelle, palafitte, moli, canneto, alberi, fuochi) con il materiale unico; poi P1.
-5. **Post:** `ink_outline` sulle creature e sugli edifici, `paper_post` come ultimo strato, **misurato** (benchmark già fatto: 2,12 ms con tutto acceso, budget 1,5 ms per la sola carta: se serve, prima ottimizzazione nel README del test).
+5. **Post:** `ink_outline` sulle creature e sugli edifici, nessun post-process (D-050), **misurato** (benchmark già fatto: 2,12 ms con tutto acceso, budget 1,5 ms per la sola carta: se serve, prima ottimizzazione nel README del test).
 6. **Evidenza:** uno screenshot per preset in `production/qa/evidence/stillmere/`.
 
 ## 10. Da definire e dubbi
 
 - Il ruolo della Cancelleria è in revisione (messaggio di Valerio del 21/12/2026): barca, avvisi e sigilli sono provvisori e isolati in pochi oggetti, facili da cambiare o togliere.
 - Texture del terreno: valutare 3-4 tile generati su Higgsfield e rifiniti (budget da concordare), oppure dipinte a mano; non ancora decisi.
-- Wild Man's Woods e The Hollow hanno meno riferimenti: i colori della sezione 2 sono una proposta da provare in scena.
+- Wild Man's Woods e The Sink hanno meno riferimenti: i colori della sezione 2 sono una proposta da provare in scena.
 
 Skill usate: `art-bible` (struttura delle sezioni, non eseguita per intero), `godot-3d-essentials` e `godot-shaders` come riferimento per i valori.

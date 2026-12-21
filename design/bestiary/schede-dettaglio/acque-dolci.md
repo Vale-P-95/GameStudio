@@ -175,33 +175,6 @@ Palette dell'ambiente (cascata e pozza profonda tra i boschi): verde bosco scuro
 
 ---
 
-### Makara
-*Benevola · Trial · grande, circa 1,8 m al garrese e 5 m di lunghezza con la coda*
-
-Palette dell'ambiente (grande fiume e soglia di un santuario sull'acqua): verde fiume `#5C8A7E`, arenaria calda `#C29A6B`, cielo caldo `#EAD9B5`, fango d'argine `#7A6447`; luce calda del pomeriggio, acqua larga e lenta che riflette.
-
-**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A sacred composite water guardian, about 1.8 m at the shoulder and 5 m long with its tail, a human figure of 1.7 m standing on the steps beside it for scale; calm, powerful, dignified posture. The front half is a land beast: two strong elephant-like forelegs with broad pads, a heavy chest, and a long crocodile jaw from which a curled elephant trunk rises; two short curved boar tusks at the corners of the mouth; round, warm, intelligent monkey-like eyes under a heavy brow. The back half is aquatic: a long fish body covered in large rounded scales, river green `#5C8A7E` shading to pale jade on the belly, with fine gold edges on each scale. Signature trait exaggerated by 30%: the tail opens into a great fan like a peacock's tail, made of translucent fin-feathers with eye-spots in teal and gold. Pose: resting on the lowest step of a sandstone stairway, front legs on the stone, fish body still in the water, trunk lifted as if greeting, the fan tail spread on the surface. Setting: the wide slow river below the stairway and arched gate of an invented sanctuary, warm sandstone `#C29A6B` with carved water patterns, muddy banks `#7A6447`, warm hazy sky `#EAD9B5`. Warm afternoon light from the left, soft reflections, cool teal fill, warm gold rim on the scales and tusks. Full body, three-quarter front view, camera at step height, 35 mm lens, centred under the arch. Original design, no text, no logos, no real religious symbols or temple architecture, not a crocodile copy, not resembling any existing game or film creature.
-
-**Comportamento nel mondo.** Vive nei grandi fiumi e nelle acque profonde, e la sua immagine sorveglia porte, archi e scalinate dei luoghi sacri. È un guardiano calmo e potente, che porta sul dorso le divinità delle acque. Protegge gli ingressi e non attacca chi entra con rispetto. Con Wren è calmo e lo osserva dalla soglia.
-
-**Combattimento o prova.** Trial, Wren dimostra di entrare con rispetto.
-- Fermarsi alla soglia e attendere il suo cenno prima di salire i gradini.
-- Passare sotto l'arco nel modo giusto: entrare dalle fauci di un lato e uscire da quelle dell'altro, come raccontano gli archi sacri.
-- Riportare alla soglia qualcosa che il fiume ha portato via dal santuario.
-- Se Wren entra senza rispetto: gli sbarra la strada (tell: la proboscide si abbassa e il ventaglio della coda si chiude). Non attacca, ma la prova ricomincia.
-- Nessuna parte rompibile: non è un nemico.
-
-**Pagina.**
-- As found: "Guards the threshold."
-
-| Riga (EN) | Tipo | Via 1 | Via 2 |
-| --- | --- | --- | --- |
-| "Front of a land beast, back of a fish. A crocodile's jaw, an elephant's trunk." | seen | Osservare: dalla scalinata mentre riposa | Dedurre: le sculture su ogni soglia + le impronte larghe sui gradini bagnati |
-| "It carries the gods of the waters on its back." | heard | Ascoltare: la storia della dea del fiume scesa dal cielo | Dedurre: le sculture che lo mostrano con una figura sul dorso |
-| "It guards gates and stairs of sacred places." | seen | Osservare: dove si ferma, sempre sulla soglia | Ascoltare: un costruttore che scolpisce l'arco |
-| "It does not attack those who enter with respect." | heard | Ascoltare: chi attraversa la soglia ogni giorno | Osservare: lascia passare chi si ferma ad aspettare |
-
----
 
 ### Mokele-mbembe
 *Ostile · Hunt · enorme, circa 3 m al dorso e 10 m di lunghezza*
@@ -266,7 +239,7 @@ Palette dell'ambiente (mangrovie e acquitrini lungo un grande fiume): verde mang
 
 **Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A dragon-like swamp reptile, about 12 m long, lurking among mangrove roots; a small human figure of 1.7 m in a canoe far in the background for scale, turned away. Long low body between a serpent and a crocodile: sinuous and snake-like in the middle, with four short clawed legs, a long crocodile snout full of uneven teeth, and a very long tapering tail sunk in the water. Skin of thick rough scales and knobbly plates, dark mangrove green `#3E5B3A` and mud brown, with lichen-like pale patches and dripping weed. Signature trait exaggerated by 30%: a tall crest on the head, like a fan of thin fins, glowing with a cold eerie light in pale gold and sick green, the only bright thing in the scene, its glow reflected on the murky water. Small heavy-lidded eyes, half closed, staring. Pose: most of the body hidden in shallow brown water `#6B6243` among the arching roots `#3A3128`, only the head, crest and a line of back plates above the surface, the crest slowly rising. Setting: dense mangrove swamp along a great river, shallow murky water, pale haze `#C9C7A4`, tangled roots and hanging moss. Low warm light filtered through haze from behind, deep cool shadows, warm gold rim on the plates, the crest glowing on its own. Three-quarter side view at water level, 50 mm lens, the creature in the middle ground, readable silhouette. Original design, no text, no logos, no gore, no sick or dying people shown, not a Chinese dragon, not a crocodile copy, not resembling any existing game or film creature.
 
-**Comportamento nel mondo.** Si nasconde tra le mangrovie e negli acquitrini lungo un grande fiume, nelle acque basse e torbide. Non ha bisogno di attaccare: basta il suo sguardo. Chi lo vede si ammala gravemente e muore poco dopo, e chi scorge la sua cresta luminosa avrebbe pochi giorni di vita. Per questo nessuno si avventura da solo tra gli acquitrini. Con Wren è ostile e paziente: aspetta di essere visto.
+**Comportamento nel mondo.** Si nasconde tra le mangrovie e negli acquitrini lungo un grande fiume, nelle acque basse e torbide. Non ha bisogno di attaccare: basta il suo sguardo. Chi lo vede si ammala gravemente e muore poco dopo, e chi scorge la sua corona avrebbe pochi giorni di vita. Per questo nessuno si avventura da solo tra gli acquitrini. Con Wren è ostile e paziente: aspetta di essere visto.
 
 **Combattimento o prova.** Hunt, uno scontro in cui il pericolo è guardare.
 - Cresta: la cresta si alza e brilla (tell: un bagliore verde-oro tra le radici e la nebbia che si accende). Guardarlo consuma la salute di Wren; si volta lo sguardo o ci si copre gli occhi.
@@ -299,5 +272,5 @@ Palette dell'ambiente (mangrovie e acquitrini lungo un grande fiume): verde mang
 - Makara: il bestiario dà molte combinazioni. Scelgo quella del "trattato antico" (mascella di coccodrillo, proboscide, zanne di cinghiale, occhi di scimmia, squame di pesce, coda di pavone) con zampe anteriori da elefante. Il passaggio "dalle fauci di un lato a quelle dell'altro" nasce dalla storia degli archi sacri; la prova del fiume è un'ipotesi.
 - Mokele-mbembe: il bestiario dice che le descrizioni non coincidono e che nessuno lo ha visto chiaramente fuori dall'acqua. Per questo il prompt lo tiene in gran parte sommerso e dà una forma solo al dorso, alla testa, alla coda e alle impronte a tre dita, tutte ipotesi mie; esclude in modo esplicito il dinosauro. Attirarlo sulla riva è un'ipotesi.
 - Naga: i Naga sono un popolo con forme diverse (cobra, umani col cappuccio, metà uomo e metà serpente). Scelgo il grande cobra a sette cappucci, legato alla storia del re naga che ripara il saggio. Le prove (non toccare sorgente e termitaio, restituire un oggetto) sono ipotesi.
-- Ninki Nanka: il bestiario dà anche una testa di cavallo in alcune versioni; scelgo il corpo tra serpente e coccodrillo con la cresta luminosa, la forma più citata. Il compagno che guarda per Wren è un'ipotesi tratta dalla regola "nessuno si avventura da solo".
+- Ninki Nanka: il bestiario dà anche una testa di cavallo in alcune versioni; scelgo il corpo tra serpente e coccodrillo con la cresta o corona, la forma più citata. Il bagliore della cresta è una nostra invenzione per leggere il tell (verifica delle fonti del 21/12/2026: nelle fonti la corona non brilla). Il compagno che guarda per Wren è un'ipotesi tratta dalla regola "nessuno si avventura da solo".
 - Gli As found di tutte le creature sono inventati e vanno validati.

@@ -48,6 +48,8 @@ Concept degli ambienti: `assets/art/concept/environments/` (Cedar Deep, Hollow P
 
 Apprendista rilegatore (genere non fissato nei documenti), più abituato ai libri che alle armi: copia, rilega, ripara. Sa solo ciò che è scritto, e il gioco fa crescere il personaggio sapendo di più, non colpendo più forte. Aspetto di default approvato: variante H (D-047), cappotto a metà coscia aperto in pannelli, sciarpa, niente mantellina. Strumento personale: un coltellino da copista, mai usato. Immagini: `assets/art/concept/characters/wren/wren_look_H_approvato.jpg`, turnaround in `key-plates/01-wren-turnaround.jpg`. Cresce con quattro assi: più Passage, forme migliori, equipaggiamento (circa +60% di danno in tutto il gioco), più vita e stamina (7+7 segmenti).
 
+Personalizzazione: armi componibili (8 famiglie, testa, manico, legatura e fino a tre innesti), quattro mantelli e accessori agganciati al modello di gioco, con una schermata dove Wren ruota in anteprima. Sei look di presentazione renderizzati in Godot: `assets/art/concept/characters/wren/looks/wren_looks_tavola.jpg`; dettagli in `design/art/wren-personalizzazione.md`.
+
 ## Stile visivo ("libro illustrato vivo", D-026)
 
 3D dipinto morbido, ombreggiatura a rampa a tre toni, contorni seppia, inchiostro vivo solo per magia e stati, incisione solo per Bestiario e interfaccia; ogni creatura ha un tratto firma esagerato di circa il 30%. Palette comune carta `#F2E6CB`, seppia `#2B1D14`, oro d'inchiostro `#D9A441`; solo i mezzitoni cambiano per terra. Riferimenti già nel repo:

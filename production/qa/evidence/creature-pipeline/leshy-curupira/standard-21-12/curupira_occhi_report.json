@@ -1,0 +1,281 @@
+{
+ "occhi": {
+  "occhi": [
+   {
+    "occhio": "R",
+    "centro": [
+     -0.058,
+     -0.141,
+     0.657
+    ]
+   },
+   {
+    "occhio": "L",
+    "centro": [
+     0.06,
+     -0.141,
+     0.657
+    ]
+   }
+  ],
+  "distanza_occhi_m": 0.118,
+  "raggio_occhio_m": 0.024,
+  "texture": "C:/Dev/GameStudio-lv/assets/art/creatures/curupira/textures/T_Curupira_Occhi.png",
+  "vertici_viso_assottigliati": 18685
+ },
+ "export_0": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.glb",
+    "ok": true,
+    "kb": 33679.6,
+    "objects": [
+     "curupira",
+     "curupira_Occhio_L",
+     "curupira_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 79672,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_0": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.glb",
+  "bytes": 34487952,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 79672,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    0.5817706,
+    0.4934928,
+    0.9001137
+   ],
+   "center_m": [
+    -1.4901161193847656e-08,
+    0.04305316507816315,
+    0.4500179481510713
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_1": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD1.glb",
+    "ok": true,
+    "kb": 31759.0,
+    "objects": [
+     "curupira_LOD1",
+     "curupira_Occhio_L",
+     "curupira_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 40188,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_1": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD1.glb",
+  "bytes": 32521196,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 40188,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    0.5817913,
+    0.4937148,
+    0.9000878
+   ],
+   "center_m": [
+    -0.0001125633716583252,
+    0.042982928454875946,
+    0.4500308651022351
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_2": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD2.glb",
+    "ok": true,
+    "kb": 30757.3,
+    "objects": [
+     "curupira_LOD2",
+     "curupira_Occhio_L",
+     "curupira_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 16496,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_2": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD2.glb",
+  "bytes": 31495468,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 16496,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    0.5822808,
+    0.4936875,
+    0.8998032
+   ],
+   "center_m": [
+    -0.00022365152835845947,
+    0.042969293892383575,
+    0.44993206737672153
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "qa": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "warnings": [
+   "hidden back-to-back faces: curupira (122 pairs) - delete to save tris"
+  ],
+  "skipped": [],
+  "ground_z": -0.0,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [
+   {
+    "where": "curupira",
+    "tri_pairs": 122
+   }
+  ],
+  "enclosed": [],
+  "objects": {
+   "curupira": {
+    "verts": 39230,
+    "faces": 78968,
+    "tris": 78968,
+    "ngons": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "wire_edges": 0,
+    "loose_verts": 0,
+    "degenerate_faces": 0,
+    "zero_length_edges": 0,
+    "inconsistent_normals_edges": 0,
+    "duplicate_verts": 0,
+    "islands": 1,
+    "inside_out_islands": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "materials": 1,
+    "uv_maps": 1,
+    "uv_oob_pct": 0.0,
+    "uv_zero_area_faces": 0,
+    "uv_overlap_pct": 0.47,
+    "uv_coverage_pct": 9.0
+   }
+  }
+ }
+}

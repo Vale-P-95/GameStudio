@@ -10,6 +10,9 @@ extends Area3D
 
 ## Emitted after a hit got through the filter.
 signal hit_received(info: DamageInfo)
+## Emitted when a hit lands on a receiver that cannot take it now (a
+## yielded creature): the kappa takes it as an offence after its bow.
+signal hit_refused(info: DamageInfo)
 
 ## Node with `apply_damage(DamageInfo) -> float` and `can_be_hit() -> bool`.
 @export var damageable: Node
@@ -29,8 +32,12 @@ func _ready() -> void:
 ## Called by a Hitbox. Returns true if the hit was taken (even if blocked).
 func receive_hit(info: DamageInfo) -> bool:
 	if damageable != null and not damageable.can_be_hit():
+		info.target = receiver
+		hit_refused.emit(info)
 		return false
 	info.target = receiver
+	# A part still standing is "the right spot" (I-50).
+	var weak_point: bool = damageable is BreakablePart and not damageable.is_broken()
 	if receiver != null and receiver.has_method("filter_hit"):
 		if not receiver.filter_hit(info):
 			return false
@@ -38,7 +45,11 @@ func receive_hit(info: DamageInfo) -> bool:
 		damageable.apply_damage(info)
 	hit_received.emit(info)
 	Events.hit_landed.emit(info)
-	var tier := Feedback.Tier.SMALL if info.blocked else Feedback.Tier.MEDIUM
-	var stop := 0.0 if info.blocked else info.hitstop
-	Feedback.emit(tier, global_position + Vector3.UP * 0.9, Feedback.INK, stop)
+	var at := global_position + Vector3.UP * 0.9
+	if info.blocked:
+		Feedback.emit(Feedback.Tier.SMALL, at, Feedback.INK, 0.0)
+	elif weak_point:
+		Feedback.emit(Feedback.Tier.MEDIUM, at, Feedback.GOLD, Feedback.WEAK_POINT_HITSTOP)
+	else:
+		Feedback.emit(Feedback.Tier.MEDIUM, at, Feedback.INK, info.hitstop)
 	return true

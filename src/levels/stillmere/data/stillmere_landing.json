@@ -1,0 +1,31 @@
+{
+  "_note": "Landing set pieces. Each entry uses a glb when it exists, otherwise a box of the collider size. Positions are world X/Z; Y follows the terrain unless fixed_y is set.",
+  "pier": {
+    "from_poi": "S04a",
+    "yaw_degrees": 90.0,
+    "modules": 13,
+    "module_size": [4.0, 0.3, 2.0],
+    "deck_y": 0.9,
+    "glb": "res://assets/art/3d/environments/landing/landing_pier_module.glb"
+  },
+  "props": [
+    {
+      "id": "lantern_tower",
+      "glb": "res://assets/art/3d/environments/landing/landing_lantern_tower.glb",
+      "x": -240.0, "z": 35.0, "yaw_degrees": 0.0,
+      "collider": [3.0, 14.0, 3.0]
+    },
+    {
+      "id": "reed_boat_a",
+      "glb": "res://assets/art/3d/environments/landing/landing_reed_boat.glb",
+      "x": -190.0, "z": 64.0, "yaw_degrees": 20.0,
+      "collider": [1.6, 0.8, 5.0]
+    },
+    {
+      "id": "reed_boat_b",
+      "glb": "res://assets/art/3d/environments/landing/landing_reed_boat.glb",
+      "x": -186.0, "z": 67.0, "yaw_degrees": 35.0,
+      "collider": [1.6, 0.8, 5.0]
+    }
+  ]
+}

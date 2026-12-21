@@ -11,6 +11,9 @@ const MAX_SLOPE_DEGREES := 40.0
 ## Deep water starts at 1.3 m (5.1); the critical path must stay out of it.
 const DEEP_WATER := 1.3
 const POI_HEIGHT_TOLERANCE := 0.6
+## The coordinator's limit: wading may cost at most this many extra seconds (design 2.4).
+const MAX_WADING_DELAY := 15.0
+const WALK_SPEED := 4.5
 
 
 func _initialize() -> void:
@@ -23,6 +26,7 @@ func _initialize() -> void:
 	problems.append_array(world.layout.validate())
 	_check_poi_heights(world, problems)
 	_check_critical_path(world, problems)
+	_check_scene_triggers(world, problems)
 	for i in 90:
 		await physics_frame
 	var ground := world.height_at(world.player.global_position.x, world.player.global_position.z)
@@ -89,4 +93,39 @@ func _check_critical_path(world: StillmereWorld, problems: PackedStringArray) ->
 			)
 	if deep_total > 0.0:
 		problems.append("critical path crosses %.0f m of deep water" % deep_total)
-	print("critical path: %.0f m of wading, %.0f m of deep water" % [wading_total, deep_total])
+	var delay := wading_total / (WALK_SPEED * StillmereWater.SCALE_WADE) - wading_total / WALK_SPEED
+	print(
+		(
+			"critical path: %.0f m of wading, %.0f m of deep water, %.0f s lost"
+			% [wading_total, deep_total, delay]
+		)
+	)
+	if delay > MAX_WADING_DELAY:
+		problems.append("wading costs %.0f s, over the %.0f s limit" % [delay, MAX_WADING_DELAY])
+
+
+func _check_scene_triggers(world: StillmereWorld, problems: PackedStringArray) -> void:
+	var expected := {}
+	for entry: Dictionary in world.layout.pois():
+		for scene_id: String in entry["dialogue"]:
+			expected[scene_id] = true
+	var found := {}
+	for trigger in get_nodes_in_group("scene_trigger"):
+		found[String(trigger.name)] = true
+	for scene_id: String in expected:
+		if not found.has(scene_id):
+			problems.append("no trigger for scene %s" % scene_id)
+	if not expected.has("s1_road_page"):
+		problems.append("the onboarding trigger s1_road_page is missing")
+	for scene_id: String in world.lighting.scene_presets:
+		var preset: String = world.lighting.scene_presets[scene_id]
+		if not world.lighting.presets.has(preset):
+			problems.append("scene %s uses unknown light preset %s" % [scene_id, preset])
+	if get_nodes_in_group("creature_spawn").size() != 3:
+		problems.append("expected three creature placeholders")
+	var flats := get_nodes_in_group("thin_flats")
+	if flats.size() != 1:
+		problems.append("expected one thin flats area")
+	elif (flats[0] as Area3D).collision_mask != 4:
+		problems.append("thin flats must watch creature layer 3")
+	print("scene triggers: %d, placeholders: 3" % expected.size())

@@ -57,3 +57,25 @@ func test_tier_event_adds_the_tier_trauma() -> void:
 	_fx.enable_hitstop = false
 	Feedback.emit(Feedback.Tier.LARGE, Vector3.ZERO)
 	assert_float(_fx.trauma).is_equal_approx(_fx.tiers.trauma_for(Feedback.Tier.LARGE), 0.05)
+
+
+func test_hitstop_strength_zero_never_freezes() -> void:
+	GameSession.accessibility.hitstop_strength = 0.0
+	_fx.hitstop(0.1)
+	assert_float(Engine.time_scale).is_equal(1.0)
+	assert_bool(_fx.is_slowed()).is_false()
+
+
+func test_no_more_than_three_flashes_per_second() -> void:
+	var allowed := 0
+	for i in 6:
+		if _fx.allow_flash():
+			allowed += 1
+	assert_int(allowed).is_equal(CombatFeedback.MAX_FLASHES_PER_SECOND)
+	await _wait_real(1.05)
+	assert_bool(_fx.allow_flash()).is_true()
+
+
+func test_reduced_flashing_blocks_every_flash() -> void:
+	GameSession.accessibility.reduce_flashing = true
+	assert_bool(_fx.allow_flash()).is_false()

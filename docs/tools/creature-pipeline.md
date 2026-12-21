@@ -34,14 +34,45 @@ Tutto in headless, con gli script delle skill Blender del repo dove esistono:
 |---|---|---|---|
 | 1 | Preparazione | `blender/prep.py` | Import del GLB e saldatura dei vertici; tiene solo le parti grandi in un pezzo unico e chiude i buchi piccoli. Gira la testa verso -Y e porta la creatura all'altezza della scheda (al garrese o totale), piedi a z = 0. Scrive il colore per vertice `Col` per le maschere dei ritocchi |
 | 2 | Ritocchi (facoltativi) | script della creatura | Per esempio anelli delle corna, narici o fessure degli zoccoli, come `assets/art/creatures/bonnacon/scripts/11_B_sculpt_fix.py` |
-| 3 | Low poly | `blender/decimate.py` | Decimate (collasso) al budget di triangoli, senza Shrinkwrap |
-| 4 | UV | skill **blender-retopology-uv**, `uv_pack.py` | Smart UV e pack con margine di 8 px |
-| 5 | Bake | skill **blender-texture-baking**, `bake_maps.py` | Normal, colore e roughness dalla high poly. La GPU va a un solo job alla volta, gli altri usano la CPU |
+| 3 | Low poly | `blender/decimate.py` | Decimate (collasso) al budget di triangoli (default 90.000), senza Shrinkwrap; zone protette (`protect_top_frac`, `protect_boxes`) piu' dense |
+| 4 | UV | `blender/face_uv.py` (con `head_density` 0 o 1: skill **blender-retopology-uv**, `uv_pack.py`) | Smart UV di testa e corpo a parte, isole della testa ingrandite a `head_density` volte i texel del corpo (default 3,5), pack con margine di 8 px |
+| 5 | Bake | skill **blender-texture-baking**, `bake_maps.py` | Normal, colore, roughness e AO dalla high poly grezza (circa 200k facce), a 4096 px. La GPU va a un solo job alla volta, gli altri usano la CPU |
 | 6 | Materiale | skill **blender-pbr-materials**, `build_pbr_material.py` | Materiale PBR dalle texture cotte |
 | 7 | Consegna | `blender/finalize.py` | `<id>.blend` con la sola low poly e percorsi relativi |
 | 8 | QA | skill **blender-asset-qa**, `qa_check.py` (profilo game) | Normali, parti staccate, non-manifold, UV, scala, materiali |
-| 9 | Export | skill **blender-export-pipelines**, `export_asset.py --preset godot` e `check_export.py` | GLB per Godot, poi lo rilegge e lo confronta con la sorgente (triangoli, materiali, dimensioni) |
+| 8b | LOD | skill **blender-game-optimization**, `make_lods.py` | `<id>_LOD1` al 50% e `<id>_LOD2` al 20% (`lod_ratios`) |
+| 9 | Export | skill **blender-export-pipelines**, `export_asset.py --preset godot` e `check_export.py` | GLB per Godot, poi lo rilegge e lo confronta con la sorgente (triangoli, materiali, dimensioni); `<id>_LOD1.glb` e `<id>_LOD2.glb` |
 | 10 | Controllo visivo | `blender/review_render.py` | Render 3/4 e laterale, clay e colore, con la luce standard dello studio |
+
+Dopo la pipeline, per ogni creatura con un volto:
+
+| # | Passo | Script | Cosa fa |
+|---|---|---|---|
+| 11 | Occhi | `face_pass.py` (usa `blender/face_eyes.py`) | Bulbi `<id>_Occhio_L/_R` con materiale proprio: iride dipinta del colore della scheda (`--iris`), pupilla netta, riflesso, palpebra; niente emissivo salvo scheda. Gruppo `Contorno_spessore` per il contorno sottile sul viso. Riesporta LOD0, LOD1 e LOD2 con gli occhi |
+
+### Standard di dettaglio (dal 21/12/2026)
+
+Valerio ha chiesto piu' dettaglio e un contorno meno marcato. Valori di default di `creature_pipeline.py`, da tenere
+anche nei TOML:
+
+- **Triangoli:** circa 90.000 a LOD0 per una creatura di taglia umana (`target_tris`); proporzionale per le piu'
+  grandi o piccole. LOD1 al 50%, LOD2 al 20%. Densita' piu' alta su volto, mani, piedi e dettagli del costume
+  (`protect_top_frac`, `protect_boxes`, `protect_density` 1,4-1,8).
+- **Dettaglio dalla base:** normal e AO cotte dalla mesh grezza Higgsfield prima della riduzione, cosi' pieghe,
+  cuciture e grana restano dove i poligoni calano.
+- **Texture:** 4096 px (`bake_res`); la testa a 3-4 volte i texel del corpo (`head_density` 3,5, `head_frac` la fascia
+  della testa, `head_axis` z per i bipedi, y per i quadrupedi a muso basso).
+- **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
+- **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
+  viso 0,3 di quello del corpo.
+- **Render:** primi piani del volto (fronte e 3/4, stile c e clay) per ogni creatura.
+- **Resa dei render** (`style_c_render.py --resa`, dal 21/12): `viva` e' il default. AO cotta moltiplicata nelle pieghe,
+  sole quasi neutro (energia 2,9, #FFF5E6) invece del velo caldo, ombre meno grigie, rim dorato leggero, nessuna
+  desaturazione. `--resa spenta` torna alla resa di prima, che Valerio trovava opaca e scura. Confronto:
+  `production/qa/evidence/creature-pipeline/squonk-basajaun/colore_prima_dopo.jpg`. Le texture restano con i colori
+  pieni del riferimento: in Godot lo shader del libro aggiunge da se' saturazione 1,25.
+- **Qualità su tutta la creatura (D-049):** capelli o pelo, corpo, mani e vestiti curati quanto il volto, con primi
+  piani dedicati. Checklist parte per parte in [`design/art/standard-qualita-creature-3d.md`](../../design/art/standard-qualita-creature-3d.md).
 
 ## 3. Come si lancia
 

@@ -1,0 +1,1351 @@
+{
+ "version": 1,
+ "source": "design/bestiary/schede-dettaglio/stillmere.md e cedar-deep.md (PR 181, Provisional), design/bestiary/bestiario.md",
+ "encounters": [
+  {
+   "id": "anguana",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "humanoid",
+   "land": 1,
+   "arena": "ruscello e grotte umide sopra il lago (secondaria S-AQ2)",
+   "rest_before": null,
+   "resolve": 120,
+   "page_as_found": "Sings. Hides.",
+   "notes": [
+    {
+     "id": "hoof_and_bare_prints",
+     "where": "riva del ruscello: impronte di zoccolo di capra accanto a piedi nudi"
+    },
+    {
+     "id": "washing_at_dawn",
+     "where": "all'alba, panni lavati stesi sulle pietre e nessuno intorno"
+    },
+    {
+     "id": "empty_house_by_brook",
+     "where": "una casa vuota vicino al ruscello, la culla ancora dentro"
+    },
+    {
+     "id": "cradle_without_mother",
+     "where": "nei racconti del villaggio, un bambino cresciuto senza madre"
+    }
+   ],
+   "lines": [
+    {
+     "id": "goat_feet",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A young woman with long loose hair. Under her dress, goat's feet.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "anguana_washing",
+       "where": "da lontano, mentre lava di notte"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "hoof_and_bare_prints",
+        "washing_at_dawn"
+       ],
+       "where": "impronte di zoccolo + panni stesi senza nessuno"
+      }
+     ],
+     "reveals": [
+      "outline:anguana_at_brook"
+     ]
+    },
+    {
+     "id": "sings_at_night",
+     "category": "habit",
+     "kind": "heard",
+     "text": "At night she washes clothes in the brook and sings.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "anguana_song",
+       "where": "il canto vicino all'acqua dopo il tramonto"
+      },
+      {
+       "type": "observe",
+       "clue": "washing_at_dawn",
+       "where": "all'alba, panni lavati stesi sulle pietre"
+      }
+     ],
+     "reveals": [
+      "map_hint:anguana_brook"
+     ]
+    },
+    {
+     "id": "generous",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "She is generous to those who respect her. She teaches useful work.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "cheese_shepherdess",
+       "where": "la pastora che ha imparato da lei a fare il formaggio"
+      },
+      {
+       "type": "observe",
+       "clue": "anguana_gift",
+       "where": "il dono lasciato dopo un gesto rispettoso"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:help_with_washing"
+     ]
+    },
+    {
+     "id": "never_her_name",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Her name must never be spoken. Say it, and she goes back to the water.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "husband_tale",
+       "where": "la storia del marito che disse il nome in un momento d'ira"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "empty_house_by_brook",
+        "cradle_without_mother"
+       ],
+       "where": "casa vuota + bambino senza madre"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:promise_silence",
+      "warn:offence:speak_name"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "Sings. Hides.",
+     "enter_at": 1.0,
+     "attacks": [],
+     "question": "Rispetto e segreto: aiutare senza guardare e senza nominare",
+     "behaviour": "lava e canta; si lascia avvicinare a passo lento; non attacca mai"
+    }
+   ],
+   "attacks": [],
+   "tale_actions": [
+    {
+     "id": "approach_slowly",
+     "name": "Avvicinarsi al passo mentre canta",
+     "trigger": "entrare entro 5 m camminando, mentre canta",
+     "resolve_pct": -20,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "continua a cantare e fa spazio sulla pietra",
+     "fact": null,
+     "signpost": "riga sings_at_night"
+    },
+    {
+     "id": "help_with_washing",
+     "name": "Aiutarla a stendere i panni",
+     "trigger": "gesto Aiutare vicino ai panni",
+     "resolve_pct": -40,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "ti passa un lenzuolo; il canto si fa più basso",
+     "fact": null,
+     "signpost": "riga generous"
+    },
+    {
+     "id": "promise_silence",
+     "name": "Promettere di non dire chi è",
+     "trigger": "scelta di dialogo dopo l'aiuto",
+     "resolve_pct": -40,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "chiude il patto",
+     "fact": "anguana_promise",
+     "signpost": "riga never_her_name"
+    }
+   ],
+   "offences": [
+    {
+     "id": "speak_name",
+     "trigger": "pronunciare il suo nome o indicarla a qualcuno",
+     "resolve_pct": 100,
+     "effect": "il canto si interrompe di colpo e torna nell'acqua: la prova fallisce per quella notte",
+     "fact": null
+    },
+    {
+     "id": "look_under_dress",
+     "trigger": "abbassare la camera sotto la veste a meno di 4 m",
+     "resolve_pct": 15,
+     "effect": "tira l'orlo, smette di lavare e si ritira di qualche passo",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero con i gesti di rispetto",
+     "facts": {
+      "anguana_pact": true
+     },
+     "effect": "dono: insegna a filare una corda (ricetta della corda, materiale rope)"
+    },
+    {
+     "id": "left",
+     "condition": "offesa speak_name",
+     "facts": {
+      "anguana_fled": true
+     },
+     "effect": "si ripresenta la notte dopo; la Resolve torna piena"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "rusalka",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "humanoid",
+   "land": 1,
+   "arena": "Still Pool, prato con quattro betulle attorno allo stagno (secondaria S-AQ1), scena d'inizio estate",
+   "rest_before": null,
+   "resolve": 120,
+   "poise": 40,
+   "poise_regen": 10,
+   "stun_time": 3.0,
+   "skin": "soft",
+   "defense": 10,
+   "page_as_found": "Dances. Drowns.",
+   "notes": [
+    {
+     "id": "faded_cloth_on_birches",
+     "where": "stoffe sbiadite sui rami delle betulle"
+    },
+    {
+     "id": "no_drowned_by_cloth",
+     "where": "il registro del villaggio: nessun annegato dove le stoffe sono più fitte"
+    }
+   ],
+   "lines": [
+    {
+     "id": "pale_girl",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A pale girl with long wet green hair, in a white dress.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "rusalka_at_dusk",
+       "where": "dal margine delle betulle, al tramonto"
+      },
+      {
+       "type": "fight",
+       "event": "lure_resisted",
+       "detail": "vederla da vicino durante l'invito"
+      }
+     ],
+     "reveals": [
+      "outline:rusalka_reflection"
+     ]
+    },
+    {
+     "id": "summer_dance",
+     "category": "habit",
+     "kind": "seen",
+     "text": "At the start of summer she leaves the water and dances in the meadows.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "trampled_ring",
+       "where": "l'erba schiacciata in cerchio nel prato dopo la notte"
+      },
+      {
+       "type": "listen",
+       "source": "rusalka_week_women",
+       "where": "le donne che contano i giorni della settimana delle rusalki"
+      }
+     ],
+     "reveals": [
+      "map_hint:still_pool_meadow"
+     ]
+    },
+    {
+     "id": "lures",
+     "category": "habit",
+     "kind": "heard",
+     "text": "She lures young men into the water, or tickles them to death.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "drowned_youth_tale",
+       "where": "la storia del giovane trovato all'alba sulla riva"
+      },
+      {
+       "type": "fight",
+       "event": "tickle_broken",
+       "detail": "spezzare il solletico con una schivata"
+      }
+     ],
+     "reveals": [
+      "sense:pull_direction"
+     ]
+    },
+    {
+     "id": "garlands",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Cloth and garlands on the birches calm her.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "ribbon_women",
+       "where": "le donne che legano nastri ai rami"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "faded_cloth_on_birches",
+        "no_drowned_by_cloth"
+       ],
+       "where": "stoffe sbiadite + nessun annegato dove sono fitte"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:garland_birch",
+      "map_hint:four_birches"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "Dances. Drowns.",
+     "enter_at": 1.0,
+     "attacks": [
+      "ru_dance_lure",
+      "ru_drag"
+     ],
+     "question": "Non farsi tirare verso l'acqua",
+     "behaviour": "danza nel prato; tende la mano e la musica tira Wren verso lo stagno a 1,5 m/s"
+    },
+    {
+     "id": 2,
+     "line": "Dances. Drowns.",
+     "enter_at": 0.5,
+     "attacks": [
+      "ru_dance_lure",
+      "ru_drag",
+      "ru_tickle"
+     ],
+     "question": "Spezzare la presa con la schivata",
+     "behaviour": "si avvicina ridendo; prova la presa del solletico"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "ru_dance_lure",
+     "name": "Dance lure",
+     "damage": 0,
+     "poise_damage": 0,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 3.0,
+     "recovery": 1.2,
+     "reach": 12,
+     "min_phase": 1,
+     "cooldown": 8,
+     "travel_speed": 0,
+     "hit_type": "pull",
+     "tell": "rosso, da schivare: i capelli si alzano come nell'acqua e il prato si piega verso lo stagno; musica leggera; tira Wren verso l'acqua per 3 s",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "allontanarsi controvento",
+      "rompere il contatto visivo (camera altrove)"
+     ],
+     "next": [
+      "ru_drag"
+     ]
+    },
+    {
+     "id": "ru_drag",
+     "name": "Drag under",
+     "damage": 14,
+     "poise_damage": 25,
+     "parryable": false,
+     "windup": 0.8,
+     "active": 0.4,
+     "recovery": 1.0,
+     "reach": 2.5,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: il riflesso nello stagno si muove prima di lei; solo se Wren è entro 3 m dal bordo",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata di lato verso l'erba alta"
+     ],
+     "next": [
+      "pausa",
+      "ru_dance_lure"
+     ]
+    },
+    {
+     "id": "ru_tickle",
+     "name": "Tickle",
+     "damage": 4,
+     "poise_damage": 0,
+     "parryable": false,
+     "windup": 0.7,
+     "active": 2.0,
+     "recovery": 1.1,
+     "reach": 2.0,
+     "min_phase": 2,
+     "cooldown": 7,
+     "travel_speed": 0,
+     "hit_type": "grab",
+     "tell": "rosso, da schivare: una risata lontana, le mani che si aprono; se prende, toglie 10 di stamina ogni 0,5 s finché Wren non schiva",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "schivata durante la presa la spezza"
+     ],
+     "next": [
+      "ru_drag"
+     ]
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "garland_birch",
+     "name": "Ghirlanda sulla betulla",
+     "trigger": "legare stoffa o ghirlanda (consumabile offering) a una delle quattro betulle; una per betulla",
+     "resolve_pct": -25,
+     "stun_s": 0,
+     "once": false,
+     "needs_line": null,
+     "effect": "si ferma a guardare il nastro per 3 s; con quattro doni la caccia si chiude senza colpi",
+     "fact": "rusalka_garlands",
+     "signpost": "riga garlands: le quattro betulle sulla mappa"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "calmed",
+     "condition": "quattro ghirlande, nessun colpo",
+     "facts": {
+      "rusalka_calmed": true,
+      "rusalka_catalogued": true
+     }
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "rusalka_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce o finisce nello stagno profondo",
+     "facts": {
+      "rusalka_lost_hunt": true
+     },
+     "effect": "torna nello stagno con metà della Resolve persa; il taccuino scrive una riga (I-33)"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "cuero",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "large",
+   "land": 1,
+   "arena": "lago aperto di Stillmere, dal barchino; acqua profonda ovunque",
+   "rest_before": "molo del Landing",
+   "resolve": 120,
+   "poise": 60,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "tough",
+   "defense": 10,
+   "page_as_found": "A skin that drowns.",
+   "notes": [
+    {
+     "id": "torn_nets",
+     "where": "reti strappate dove il lago è più calmo"
+    },
+    {
+     "id": "missing_oars",
+     "where": "remi spariti nello stesso tratto"
+    },
+    {
+     "id": "thorns_in_old_boats",
+     "where": "rovi tagliati tenuti a prua nelle barche dei vecchi pescatori"
+    }
+   ],
+   "lines": [
+    {
+     "id": "hide",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "It looks like a cow's hide floating on the water. Claws line its edges.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "still_hide",
+       "where": "dal molo, una pelle ferma dove la corrente non la porta"
+      },
+      {
+       "type": "fight",
+       "event": "part_seen",
+       "part": "edge_claws",
+       "detail": "vedere gli artigli quando si alza"
+      }
+     ],
+     "reveals": [
+      "highlight_part:edge_claws"
+     ]
+    },
+    {
+     "id": "wraps",
+     "category": "habit",
+     "kind": "heard",
+     "text": "It wraps whoever enters the water and drags them to the bottom.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "lake_fishermen",
+       "where": "i pescatori che non ripescano mai una pelle"
+      },
+      {
+       "type": "fight",
+       "event": "wrap_escaped",
+       "detail": "liberarsi dall'avvolgimento"
+      }
+     ],
+     "reveals": [
+      "sense:wrap_warning"
+     ]
+    },
+    {
+     "id": "seizes",
+     "category": "habit",
+     "kind": "seen",
+     "text": "It seizes anything that falls into the water.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "branch_vanishes",
+       "where": "un ramo che cade e sparisce"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "torn_nets",
+        "missing_oars"
+       ],
+       "where": "reti strappate + remi spariti"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:thorn_branch"
+     ]
+    },
+    {
+     "id": "thorns",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Throw it a thorny branch. It grabs it like prey and wounds itself.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "healer_tale",
+       "where": "la storia della guaritrice che salvò un villaggio"
+      },
+      {
+       "type": "observe",
+       "clue": "thorns_in_old_boats",
+       "where": "rovi a prua nelle barche dei vecchi pescatori"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:thorn_branch",
+      "map_hint:bramble_shore"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "A skin that drowns.",
+     "enter_at": 1.0,
+     "attacks": [
+      "cu_wrap",
+      "cu_seize"
+     ],
+     "question": "Restare fuori dalla sua portata e colpire il bordo che si alza",
+     "behaviour": "galleggia immobile; si sposta solo verso ciò che tocca l'acqua"
+    },
+    {
+     "id": 2,
+     "line": "A skin that drowns.",
+     "enter_at": 0.5,
+     "attacks": [
+      "cu_wrap",
+      "cu_drag",
+      "cu_seize"
+     ],
+     "question": "Liberarsi colpendo il centro",
+     "behaviour": "segue il barchino; dopo un avvolgimento riuscito trascina"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "cu_wrap",
+     "name": "Wrap",
+     "damage": 12,
+     "poise_damage": 25,
+     "parryable": false,
+     "windup": 0.7,
+     "active": 0.4,
+     "recovery": 1.1,
+     "reach": 3.0,
+     "min_phase": 1,
+     "cooldown": 5,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: gli artigli del bordo si alzano tutti insieme, bagliore rosso sul bordo",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "remare via",
+      "colpo al bordo che si alza (interrompe)"
+     ],
+     "next": [
+      "cu_drag",
+      "pausa"
+     ]
+    },
+    {
+     "id": "cu_drag",
+     "name": "Drag down",
+     "damage": 16,
+     "poise_damage": 30,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 1.5,
+     "recovery": 1.2,
+     "reach": 0.5,
+     "min_phase": 2,
+     "cooldown": 0,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: la superficie attorno si fa liscia e scura; solo dopo un avvolgimento riuscito",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "tre colpi rapidi al centro"
+     ],
+     "next": [
+      "pausa 1,5 s in superficie (centro scoperto)"
+     ]
+    },
+    {
+     "id": "cu_seize",
+     "name": "Seize",
+     "damage": 0,
+     "poise_damage": 0,
+     "parryable": false,
+     "windup": 0.8,
+     "active": 0.3,
+     "recovery": 1.0,
+     "reach": 6.0,
+     "min_phase": 1,
+     "cooldown": 4,
+     "travel_speed": 0,
+     "hit_type": "grab",
+     "tell": "rosso, da schivare: un'increspatura corre verso l'oggetto caduto; prende remi, armi o esche",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "non far cadere nulla vicino",
+      "lanciare apposta il ramo di rovi"
+     ],
+     "next": [
+      "cu_wrap"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "edge_claws",
+     "breakable": true,
+     "hp": 50,
+     "effect": "avvolge più lentamente (preparazione +0,3 s)"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "thorn_branch",
+     "name": "Il ramo di rovi",
+     "trigger": "gettare in acqua un ramo di rovi (raccolto sulla riva dei rovi) entro 6 m dal cuero",
+     "resolve_pct": -40,
+     "stun_s": 4.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "lo afferra come una preda e si ferisce: si richiude su se stesso per 4 s",
+     "fact": "cuero_thorned",
+     "signpost": "riga thorns: la riva dei rovi sulla mappa"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s dal barchino",
+     "facts": {
+      "cuero_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce o il barchino si rovescia",
+     "facts": {
+      "cuero_lost_hunt": true
+     },
+     "effect": "torna immobile al largo con metà della Resolve persa; Wren riparte dal molo"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "mapinguari",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "huge",
+   "land": 2,
+   "arena": "bosco umido di Cedar Deep lungo il fiume, palme piegate; scena di giorno di festa",
+   "rest_before": "inkwell minore del bosco basso",
+   "resolve": 180,
+   "poise": 110,
+   "poise_regen": 14,
+   "stun_time": 3.5,
+   "skin": "tough",
+   "defense": 15,
+   "resolve_note": "creatura minore enorme: 1,33 volte la Resolve di tabella della seconda terra (135)",
+   "page_as_found": "Devours.",
+   "notes": [
+    {
+     "id": "backward_prints",
+     "where": "orme che puntano all'indietro"
+    },
+    {
+     "id": "barrel_sized_prints",
+     "where": "orme grandi come il fondo di un barile"
+    },
+    {
+     "id": "fallen_fruit",
+     "where": "frutti caduti sotto le palme"
+    },
+    {
+     "id": "strong_smell",
+     "where": "un odore forte nell'aria vicino al fiume"
+    }
+   ],
+   "lines": [
+    {
+     "id": "one_eye",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "mapinguari_far",
+       "where": "da lontano, nel giorno di festa"
+      },
+      {
+       "type": "fight",
+       "event": "part_broken",
+       "part": "belly_mouth",
+       "detail": "rompergli la bocca ventrale"
+      }
+     ],
+     "reveals": [
+      "highlight_part:belly_mouth"
+     ]
+    },
+    {
+     "id": "backward_hooves",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "He walks upright on donkey hooves turned backward.",
+     "routes": [
+      {
+       "type": "deduce",
+       "notes": [
+        "backward_prints",
+        "barrel_sized_prints"
+       ],
+       "where": "orme all'indietro + grandi come un barile"
+      },
+      {
+       "type": "observe",
+       "clue": "hoof_prints_mud",
+       "where": "le orme nel fango"
+      }
+     ],
+     "reveals": [
+      "sense:true_heading"
+     ]
+    },
+    {
+     "id": "navel",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Bullets bounce off his fur. His navel is his only weakness.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "cd_hunters",
+       "where": "il cacciatore al campo"
+      },
+      {
+       "type": "fight",
+       "event": "navel_struck",
+       "detail": "colpire l'ombelico, che il libro registra"
+      }
+     ],
+     "reveals": [
+      "highlight_part:navel",
+      "prompt:tale_action:navel_strike"
+     ]
+    },
+    {
+     "id": "bends_palms",
+     "category": "habit",
+     "kind": "heard",
+     "text": "He bends palm trees to eat their fruit.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "bent_palms",
+       "where": "le palme piegate lungo il fiume"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "fallen_fruit",
+        "strong_smell"
+       ],
+       "where": "frutti caduti + odore forte"
+      }
+     ],
+     "reveals": [
+      "map_hint:bent_palms"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "Devours.",
+     "enter_at": 1.0,
+     "attacks": [
+      "mp_ambush_leap",
+      "mp_vertical_bite"
+     ],
+     "question": "Leggere l'agguato dalle fronde e dall'odore",
+     "behaviour": "sta nel folto; si sposta sempre al contrario di dove puntano gli zoccoli"
+    },
+    {
+     "id": 2,
+     "line": "Devours.",
+     "enter_at": 0.5,
+     "attacks": [
+      "mp_vertical_bite",
+      "mp_howl",
+      "mp_palm_swing"
+     ],
+     "question": "Colpire l'ombelico mentre urla",
+     "behaviour": "esce allo scoperto, urla e usa una palma piegata come clava"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "mp_ambush_leap",
+     "name": "Ambush leap",
+     "damage": 22,
+     "poise_damage": 40,
+     "parryable": false,
+     "windup": 1.5,
+     "active": 0.4,
+     "recovery": 1.3,
+     "reach": 9.0,
+     "min_phase": 1,
+     "cooldown": 8,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: le fronde si piegano e arriva un odore forte; bagliore rosso nel folto",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "mp_vertical_bite",
+      "pausa"
+     ]
+    },
+    {
+     "id": "mp_vertical_bite",
+     "name": "Vertical bite",
+     "damage": 18,
+     "poise_damage": 30,
+     "parryable": true,
+     "windup": 0.6,
+     "active": 0.25,
+     "recovery": 0.9,
+     "reach": 2.5,
+     "min_phase": 1,
+     "cooldown": 0,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "bianco, parabile: la bocca si apre dal naso al ventre, arco bianco verticale",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "mp_howl",
+      "pausa"
+     ]
+    },
+    {
+     "id": "mp_howl",
+     "name": "Howl",
+     "damage": 0,
+     "poise_damage": 50,
+     "parryable": false,
+     "windup": 0.8,
+     "active": 1.0,
+     "recovery": 1.4,
+     "reach": 6.0,
+     "min_phase": 2,
+     "cooldown": 9,
+     "travel_speed": 0,
+     "hit_type": "push",
+     "tell": "rosso, da schivare: il pelo si rizza e l'aria vibra; chi è entro 6 m perde la guardia per 2 s; mentre urla l'ombelico è scoperto",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "allontanarsi oltre 6 m",
+      "colpo all'ombelico"
+     ],
+     "next": [
+      "mp_palm_swing"
+     ]
+    },
+    {
+     "id": "mp_palm_swing",
+     "name": "Palm swing",
+     "damage": 20,
+     "poise_damage": 35,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 0.4,
+     "recovery": 1.1,
+     "reach": 5.0,
+     "min_phase": 2,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: piega una palma con un braccio, le foglie frusciano, bagliore rosso sull'arco",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "mp_vertical_bite",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "belly_mouth",
+     "breakable": true,
+     "hp": 70,
+     "effect": "niente più morso verticale"
+    },
+    {
+     "id": "navel",
+     "breakable": false,
+     "note": "l'unico punto senza pelo; scoperto mentre urla"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "navel_strike",
+     "name": "Il colpo all'ombelico",
+     "trigger": "colpo pesante all'ombelico durante mp_howl",
+     "resolve_pct": -25,
+     "stun_s": 3.5,
+     "once": false,
+     "needs_line": null,
+     "effect": "si piega in due e barcolla 3,5 s",
+     "fact": null,
+     "signpost": "riga navel: l'ombelico evidenziato"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "mapinguari_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "mapinguari_lost_hunt": true
+     },
+     "effect": "torna nel folto con metà della Resolve persa; il taccuino scrive una riga (I-33)"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "nine_tailed_fox",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "small",
+   "land": 2,
+   "arena": "radura sulle colline di Cedar Deep, una piccola corte in rovina",
+   "rest_before": null,
+   "resolve": 135,
+   "poise": 45,
+   "poise_regen": 12,
+   "stun_time": 3.0,
+   "skin": "soft",
+   "defense": 15,
+   "page_as_found": "Deceives.",
+   "notes": [
+    {
+     "id": "white_hairs_on_path",
+     "where": "peli bianchi sul sentiero"
+    },
+    {
+     "id": "gold_hairs_on_branch",
+     "where": "peli dorati su un ramo"
+    },
+    {
+     "id": "king_without_realm",
+     "where": "un vecchio re senza regno che mendica alla corte"
+    },
+    {
+     "id": "woman_without_name",
+     "where": "nessuno alla corte sa il nome della dama"
+    }
+   ],
+   "lines": [
+    {
+     "id": "nine_tails",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A fox with nine bushy tails, white for the old and gold for the new.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "fox_tails_from_behind",
+       "where": "vederla di spalle mentre scuote le code"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "white_hairs_on_path",
+        "gold_hairs_on_branch"
+       ],
+       "where": "peli bianchi + peli dorati"
+      }
+     ],
+     "reveals": [
+      "highlight_part:tails"
+     ]
+    },
+    {
+     "id": "woman_shape",
+     "category": "habit",
+     "kind": "seen",
+     "text": "She often takes the shape of a beautiful woman.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "tail_under_cloak",
+       "where": "la dama con l'ombra di una coda sotto il mantello"
+      },
+      {
+       "type": "fight",
+       "event": "scared_shape",
+       "detail": "spaventarla e vedere la coda scoprirsi"
+      }
+     ],
+     "reveals": [
+      "outline:true_form",
+      "prompt:trial:name_the_fox"
+     ]
+    },
+    {
+     "id": "pearl",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Her power lives in a small pearl.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "storyteller",
+       "where": "il cantastorie al rifugio"
+      },
+      {
+       "type": "fight",
+       "event": "part_broken",
+       "part": "pearl",
+       "detail": "strapparle la perla"
+      }
+     ],
+     "reveals": [
+      "highlight_part:pearl"
+     ]
+    },
+    {
+     "id": "tests_men",
+     "category": "tale",
+     "kind": "heard",
+     "text": "She tests men with tricks, and some she ruins.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "fallen_court_tale",
+       "where": "la storia della corte caduta in rovina"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "king_without_realm",
+        "woman_without_name"
+       ],
+       "where": "re senza regno + dama senza nome"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:show_the_flaw"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "Deceives.",
+     "enter_at": 1.0,
+     "attacks": [
+      "fx_mirage_step",
+      "fx_tail_flick"
+     ],
+     "question": "Riconoscere la volpe nella dama e rispondere all'indovinello",
+     "behaviour": "propone un indovinello o un servizio; se Wren attacca, si sdoppia in miraggi"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "fx_tail_flick",
+     "name": "Tail flick",
+     "damage": 8,
+     "poise_damage": 20,
+     "parryable": true,
+     "windup": 0.5,
+     "active": 0.2,
+     "recovery": 0.8,
+     "reach": 2.2,
+     "min_phase": 1,
+     "cooldown": 0,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "bianco, parabile: le nove code si aprono a ventaglio, bagliore bianco sulle punte d'oro",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "fx_mirage_step"
+     ]
+    },
+    {
+     "id": "fx_mirage_step",
+     "name": "Mirage step",
+     "damage": 6,
+     "poise_damage": 15,
+     "parryable": false,
+     "windup": 0.7,
+     "active": 0.3,
+     "recovery": 1.0,
+     "reach": 4.0,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: si sdoppia in tre volpi; solo quella vera ha la perla che brilla; le false si dissolvono al contatto",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "colpire quella con la perla"
+     ],
+     "next": [
+      "fx_tail_flick",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "pearl",
+     "breakable": true,
+     "hp": 40,
+     "effect": "niente più miraggi; la Resolve scende del 30%"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "answer_riddle",
+     "name": "Rispondere all'indovinello",
+     "trigger": "scelta di dialogo giusta (la risposta si capisce dagli appunti della corte)",
+     "resolve_pct": -50,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "ride e si siede sulla radice",
+     "fact": "fox_riddle_solved",
+     "signpost": "riga tests_men"
+    },
+    {
+     "id": "name_the_fox",
+     "name": "Chiamarla volpe",
+     "trigger": "indicare la coda che non sparisce mentre è in forma di donna",
+     "resolve_pct": -30,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "la forma di donna cade",
+     "fact": null,
+     "signpost": "riga woman_shape"
+    },
+    {
+     "id": "show_the_flaw",
+     "name": "Mostrarle l'errore",
+     "trigger": "scelta di dialogo: indicare l'inganno che lei stessa ha lasciato scoperto",
+     "resolve_pct": -40,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il suo sogno svanisce: non può più fingere con Wren",
+     "fact": null,
+     "signpost": "riga tests_men"
+    },
+    {
+     "id": "pearl_break",
+     "name": "Strappare la perla",
+     "trigger": "rompere la parte pearl nella lotta",
+     "resolve_pct": -30,
+     "stun_s": 3.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "perde i miraggi e barcolla",
+     "fact": "fox_pearl_taken",
+     "signpost": "riga pearl"
+    }
+   ],
+   "offences": [
+    {
+     "id": "dishonest_service",
+     "trigger": "accettare il servizio e non farlo",
+     "resolve_pct": 30,
+     "effect": "ride di Wren: la prova ricomincia con un indovinello più difficile",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "indovinello e forma vera, senza colpi",
+     "facts": {
+      "fox_pact": true
+     },
+     "effect": "dono: una perla di vetro (innesto da dono, da definire nel catalogo armi); si offre al libro"
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero con la lotta",
+     "facts": {
+      "fox_catalogued": true,
+      "fox_pearl_taken": true
+     }
+    }
+   ],
+   "pending": []
+  }
+ ],
+ "simulation": {
+  "effective_dps": {
+   "rusalka": 1.3,
+   "cuero": 1.2,
+   "mapinguari": 1.4,
+   "nine_tailed_fox": 1.2
+  },
+  "note": "Stesso modello del slice: circa un colpo a segno ogni 6-8 secondi. Il cuero si combatte dal barchino, quindi un po' più lento.",
+  "tale_uses": {
+   "rusalka_hunt": {
+    "garland_birch": 2
+   },
+   "cuero_hunt": {
+    "thorn_branch": 1
+   },
+   "mapinguari_hunt": {
+    "navel_strike": 2
+   },
+   "nine_tailed_fox_fight": {
+    "name_the_fox": 1,
+    "pearl_break": 1
+   }
+  },
+  "stun_bonus_s": {
+   "cuero": 4.0,
+   "mapinguari": 7.0,
+   "nine_tailed_fox": 3.0
+  },
+  "targets": {
+   "tale_saves_min_pct": 40,
+   "minor_minutes": [
+    1,
+    3
+   ],
+   "boss_minutes": [
+    4,
+    9
+   ]
+  },
+  "stun_dps": 10.0
+ }
+}

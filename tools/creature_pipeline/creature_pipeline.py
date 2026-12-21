@@ -43,9 +43,13 @@ TOOL = {
     "qa_check": SKILLS / "blender-asset-qa" / "scripts" / "qa_check.py",
     "export_asset": SKILLS / "blender-export-pipelines" / "scripts" / "export_asset.py",
     "check_export": SKILLS / "blender-export-pipelines" / "scripts" / "check_export.py",
+    "make_lods": SKILLS / "blender-game-optimization" / "scripts" / "make_lods.py",
 }
-DEFAULTS = {"height_mode": "withers", "facing": "auto", "target_tris": 26000, "bake_res": 2048,
-            "bake_samples": 8, "min_part_ratio": 0.002, "touchups": [], "review_width": 1200}
+# standard del 21/12/2026 (Valerio: piu' dettaglio): ~90k triangoli a LOD0 per una creatura di taglia umana, texture
+# 4096 con la testa a 3,5 volte i texel del corpo, AO cotta dalla high, LOD1 al 50% e LOD2 al 20%
+DEFAULTS = {"height_mode": "withers", "facing": "auto", "target_tris": 90000, "bake_res": 4096,
+            "bake_samples": 8, "min_part_ratio": 0.002, "touchups": [], "review_width": 1200,
+            "head_density": 3.5, "head_frac": 0.2, "head_axis": "z", "lod_ratios": [0.5, 0.2]}
 GPU = threading.Lock()
 PRINT = threading.Lock()
 
@@ -139,12 +143,17 @@ class Creature:
                     raise RuntimeError(f"il ritocco {script.name} non ha salvato {nxt}")
                 high = nxt
             self.ours("3_decimate", "decimate.py", high)
-            self.skill("4_uv", "uv_pack", w / f"{ID}_low.blend",
-                       ["--objects", ID, "--method", "smart", "--res", c["bake_res"], "--margin-px", 8, "--save", w / f"{ID}_uv.blend"])
+            if c["head_density"] > 1:                     # piu' texel sulla testa (blender/face_uv.py)
+                self._run("4_uv", [self.exe, "-b", w / f"{ID}_low.blend", "--python-exit-code", "1", "--python",
+                                   HERE / "blender" / "face_uv.py", "--", ID, "--head-frac", c["head_frac"], "--head-axis",
+                                   c["head_axis"], "--density", c["head_density"], "--res", c["bake_res"], "--save", w / f"{ID}_uv.blend"])
+            else:
+                self.skill("4_uv", "uv_pack", w / f"{ID}_low.blend",
+                           ["--objects", ID, "--method", "smart", "--res", c["bake_res"], "--margin-px", 8, "--save", w / f"{ID}_uv.blend"])
             got_gpu = self.use_gpu and GPU.acquire(blocking=False)
             try:
                 r = self.skill("5_bake", "bake_maps", w / f"{ID}_uv.blend",
-                               ["--low", ID, "--high", f"{ID}_high", "--maps", "normal", "basecolor", "roughness",
+                               ["--low", ID, "--high", f"{ID}_high", "--maps", "normal", "basecolor", "roughness", "ao",
                                 "--res", c["bake_res"], "--samples", c["bake_samples"], "--margin-px", 8,
                                 "--device", "GPU" if got_gpu else "CPU", "--out", tex, "--name", c["name"],
                                 "--save", w / f"{ID}_baked.blend"], user_prefs=got_gpu)
@@ -164,10 +173,15 @@ class Creature:
                 qa = self.report["steps"]["8_qa"]["result"] or {}
             self.report["qa_pass"] = bool(qa.get("pass"))
             self.report["qa_errors"] = qa.get("errors", [])
+            if c["lod_ratios"]:
+                self.skill("8_lod", "make_lods", final, ["--objects", ID, "--mode", "collapse", "--ratios"] + list(c["lod_ratios"]) + ["--save", final])
             glb = self.out / f"{ID}.glb"
             self.skill("9_export", "export_asset", final, ["--preset", "godot", "--objects", ID, "--out", glb])
             ce = self.skill("9_check_export", "check_export", final,
                             ["--file", glb, "--source-objects", ID, "--max-tris", int(c["target_tris"] * 1.05), "--max-materials", 1])
+            for i, _ in enumerate(c["lod_ratios"]):          # LOD1, LOD2: glb a parte per la distanza
+                self.skill(f"9_export_lod{i + 1}", "export_asset", final,
+                           ["--preset", "godot", "--objects", f"{ID}_LOD{i + 1}", "--out", self.out / f"{ID}_LOD{i + 1}.glb"])
             self.report["export_pass"] = bool(ce.get("pass"))
             self.report["tris"] = ce.get("imported", {}).get("tris")
             self.report["dimensions_m"] = ce.get("imported", {}).get("dimensions_m")

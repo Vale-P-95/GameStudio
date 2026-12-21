@@ -124,7 +124,7 @@ Palette dell'ambiente (monti aspri con un monte che manda fiamme): roccia vulcan
 
 Palette dell'ambiente (grotta con fonte in una valle verde e umida): muschio verde scuro `#3E5A3A`, pietra calcarea bagnata `#8E8A7E`, acqua di fonte `#7FA8A4`, oro del tesoro `#D9B24C`; luce diffusa e umida, raggi pallidi all'ingresso della grotta.
 
-**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A huge winged serpent, about 18 m long, a human figure of 1.7 m at the cave mouth for scale. Long heavy serpent body without legs, thick at the middle, tapering to a long tail. A pair of broad bat-like wings with leathery membranes and finger bones, folded along the back. Large wedge head with a heavy jaw, nostrils puffing mist, deep-set amber eyes. Signature trait exaggerated by 30%: the scales, huge, thick, overlapping plates like old stone tiles, dark green-grey `#4A5A48` with moss in the cracks, layered and almost impenetrable; only the throat and the inside of the mouth are soft and pale pink-cream `#D9B8A4`, clearly visible when the jaw opens. Pose: coiled in a cave around a heap of gold coins and objects `#D9B24C`, head raised toward the entrance, jaw slightly open showing the soft palate. Deeper in the cave, behind it, a small calm figure of a spring nymph with long hair sits by a pool, enchanted. Setting: a mountain cave beside a spring, wet limestone `#8E8A7E`, dark moss `#3E5A3A`, clear spring water `#7FA8A4` running out to a green humid valley. Soft damp light from the cave mouth, pale rays through mist, cool fill, gold rim light on the scale edges and the treasure. Wide shot from the cave entrance, 28 mm lens, low camera. Original design, no text, no logos, no gore, not a classic four-legged dragon, not resembling any existing game or film creature.
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A huge winged serpent, about 18 m long, a human figure of 1.7 m at the cave mouth for scale. Long heavy serpent body without legs, thick at the middle, tapering to a long tail. A pair of broad bat-like wings with leathery membranes and finger bones, folded along the back. Large wedge head with a heavy jaw, nostrils puffing mist, deep-set amber eyes. Signature trait exaggerated by 30%: the scales, huge, thick, overlapping plates like old stone tiles, dark green-grey `#4A5A48` with moss in the cracks, layered and almost impenetrable; only the throat and the inside of the mouth are soft and pale pink-cream `#D9B8A4`, clearly visible when the jaw opens. Pose: coiled in a cave around a heap of gold coins and objects `#D9B24C`, head raised toward the entrance, jaw slightly open, the pale soft throat under the neck clearly visible. Deeper in the cave, behind it, a small calm figure of a spring nymph with long hair sits by a pool, enchanted. Setting: a mountain cave beside a spring, wet limestone `#8E8A7E`, dark moss `#3E5A3A`, clear spring water `#7FA8A4` running out to a green humid valley. Soft damp light from the cave mouth, pale rays through mist, cool fill, gold rim light on the scale edges and the treasure. Wide shot from the cave entrance, 28 mm lens, low camera. Original design, no text, no logos, no gore, not a classic four-legged dragon, not resembling any existing game or film creature.
 
 **Comportamento nel mondo.** Vive in grotte di montagna, spesso vicino a una fonte, nelle valli verdi e umide. Fa la guardia a ricchezze nascoste e a giovani donne prigioniere di un incantesimo. Esce dalla grotta per divorare il bestiame, e i contadini vicini lo temono. Quando invecchia troppo lascia la grotta e va verso il mare. Con Wren è ostile appena entra nella grotta.
 
@@ -133,7 +133,7 @@ Palette dell'ambiente (grotta con fonte in una valle verde e umida): muschio ver
 - Colpo di coda: la coda spazza il pavimento della grotta (tell: monete che scivolano verso la coda). Si salta.
 - Battito d'ali: le ali si aprono e soffiano Wren indietro (tell: le ali si sollevano sopra il dorso).
 - Scaglie: i colpi sul corpo rimbalzano. Nessuna parte rompibile sul corpo.
-- Azione del racconto: colpirlo nella gola o nel palato quando apre le fauci, con l'astuzia del pastore. Nella notte più corta dell'anno il colpo spezza anche l'incantesimo e libera la ninfa.
+- Azione del racconto: colpirlo nella gola, sotto il collo, quando solleva la testa, con l'astuzia del pastore. Nella notte più corta dell'anno il colpo spezza anche l'incantesimo e libera la ninfa.
 
 **Pagina.**
 - As found: "Scales stop blades."
@@ -142,7 +142,7 @@ Palette dell'ambiente (grotta con fonte in una valle verde e umida): muschio ver
 | --- | --- | --- | --- |
 | "A great serpent with bat wings, in a cave by a spring." | seen | Osservare: dall'ingresso della grotta | Dedurre: impronte di corpo strisciante nel fango + ossa di bestiame alla fonte |
 | "Its scales turn every blade. They thicken with age." | seen | Combattere: i colpi che rimbalzano | Ascoltare: i guerrieri che non riuscirono a ferirlo |
-| "Only its throat and palate are soft." | heard | Ascoltare: il racconto del giovane pastore | Combattere: colpire la gola quando morde |
+| "Only its throat is soft." | heard | Ascoltare: il racconto del giovane pastore | Combattere: colpire la gola quando morde |
 | "On the shortest night, spells can be broken." | heard | Ascoltare: i contadini della valle | Dedurre: la ninfa ferma da anni + i fuochi accesi solo in quella notte |
 
 ---
@@ -345,7 +345,34 @@ Palette dell'ambiente (santuari di pietra e strade che salgono ai templi): pietr
 
 ---
 
+### Grifone (riserva: tolto dalle Eight Vales)
+*Ambigua · Pact (rispetto di forza e coraggio) · grande: circa 3 m di lunghezza, ali aperte oltre 6 m*
+
+**Aspetto per i prompt.** Original winged lion-eagle guardian for a stylized 3D fantasy game, living storybook look with soft hand-painted materials, simple rounded forms, subtle paper grain and thin sepia ink outline. About 3 m long from chest to tail and 1.8 m high at the shoulder, wingspan about 6.5 m, roughly four times Wren's mass. The body, back legs and tail are those of a lion, short tawny-gold fur (#C9A961 base) with darker brown shading on the legs and a pale belly, a tufted tail tip. The head, hooked beak and large wings are those of an eagle: ivory-gold beak with a darker tip, round fierce amber eyes, upright pointed ears and a short feathered crest on the neck. The front legs end in large eagle talons, scaled and grey-bronze. Wing feathers layered in slate (#6C7FA3) with pale tips and gold edging. Distinct trait, exaggerated about 30 percent: the talons and the hooked beak. Pose: standing on a rocky ledge guarding a seam of raw gold in the cliff, wings half raised, head turned toward the viewer, alert and unblinking. Setting: high Eight Vales cliffs, bare rock and snow, gold veins glinting, jade terraces and clouds far below. Light: low hard sun from the left, warm key, cool fill, gold rim light on feathers and gold ore. Camera: full body, three-quarter view, camera at shoulder height, 50 mm lens, subject centered. Original design, no text, no logos, not resembling any existing game or film creature, not a Monster Hunter or Witcher monster, no heraldic shield pose.
+
+**Comportamento nel mondo.** Veglia sulle vene d'oro di giorno e di notte, senza mai dormire profondamente. Sorvola le valli ma non scende per l'Orochi, e ignora il tengu. Non caccia chi passa lontano dal suo oro. Con Wren è diffidente: guarda, non attacca, finché non si avvicina all'oro. Rispetta chi sostiene il suo sguardo.
+
+**Combattimento o prova.**
+- Pact: sostenere lo sguardo e mostrare coraggio senza toccare l'oro. Una risposta di forza (sfida, parata ferma) vale più di una offerta.
+- Lotta possibile ma lenta: più volte la creatura si ritira in volo e ritorna.
+- Picchiata dall'alto: tell, ombra che ingrandisce sul terreno e un grido breve.
+- Artigliata laterale: tell, zampa anteriore che si solleva.
+- Parti rompibili: il becco (scrive la riga sul becco) e le ali (la costringono a terra). Azione del racconto: colpire quando è a terra davanti all'oro.
+
+**Pagina.**
+- As found: "Guards gold."
+
+| Riga (EN) | Tipo (seen/heard) | Via 1 | Via 2 |
+| --- | --- | --- | --- |
+| "Lion's body. Eagle's head and wings." | seen | Osservare: da una roccia lontana, mentre si posa | Combattere: parare una picchiata e vederla da vicino |
+| "It nests among bare rocks and gorges." | seen | Osservare: il nido tra le gole | Dedurre: "piume sulla cresta" + "ossa ripulite" |
+| "It guards the gold mines." | heard | Ascoltare: il minatore che non risale più oltre la soglia | Dedurre: "filoni d'oro" + "nessun sentiero fino a lì" |
+| "It respects only strength and courage." | heard | Ascoltare: il cavaliere che racconta come l'ha affrontato | Combattere: non arretrare davanti alla picchiata |
+
+---
+
 **Note.**
+- **Grifone (scelta del Bestiario, modificabile, 21/12/2026):** tolto dalle Eight Vales, dove c'erano tre grandi alati (grifone, Simurgh, Anzû). Restano il Simurgh, benevolo e dalla sagoma unica, e Anzû, che ruba le tavole del destino: è il mito più vicino al tema del libro e delle pagine. Il grifone torna tra le creature di montagna senza terra, come riserva.
 - Terre: nessuna delle dodici creature ha una terra né un ruolo nella trama. Le palette sono ipotesi costruite sull'ambiente del bestiario, con hex miei; quando una creatura verrà assegnata a una terra, la palette va sostituita con quella di `art-direction.md`.
 - Taglie: tutte in metri sono ipotesi mie, partite dalla taglia del bestiario (umana, grande, enorme, colossale).
 - Gli As found di tutte le creature sono inventati e vanno validati.

@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_graft")
 id = &"graft_tarantasio_scale"
+needs_line = &"tarantasio.seen"
 display_name = "Tarantasio scale"
 description = "A scale of the lake serpent, heavy and slick."
 damage_pct = 8.0

@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_set_to_guard_0"]
+script = ExtResource("route")
+kind = 3
+key = &"old_cutters"
+where = "5.4, la capanna dei vecchi boscaioli (c5_old_cutters)"
+
+[sub_resource type="Resource" id="route_set_to_guard_1"]
+script = ExtResource("route")
+kind = 0
+key = &"keeper_stones"
+where = "le pietre di confine all'inizio dei grandi cedri: un gigante scolpito con le mani aperte sopra gli alberi"
+
+[sub_resource type="Resource" id="line_set_to_guard"]
+script = ExtResource("line")
+id = &"set_to_guard"
+text = "Set there to keep the trees and to frighten people. He watches without rest."
+category = 3
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_set_to_guard_0"), SubResource("route_set_to_guard_1")])
+reveals = Array[StringName]([&"map_hint:cedar_ring", &"prompt:tale_action:step_out_of_ring", &"dialogue:c5_humbaba_margin"])
+
+[sub_resource type="Resource" id="route_felling_calls_him_0"]
+script = ExtResource("route")
+kind = 3
+key = &"old_cutters"
+where = "5.4, il secondo boscaiolo (c5_old_cutters)"
+
+[sub_resource type="Resource" id="route_felling_calls_him_1"]
+script = ExtResource("route")
+kind = 1
+note_a = &"stumps_at_great_cedars"
+note_b = &"edge_paths_unharmed"
+where = "appunti: undici ceppi con le croci ai grandi cedri + nessuna croce sui sentieri del margine"
+
+[sub_resource type="Resource" id="line_felling_calls_him"]
+script = ExtResource("line")
+id = &"felling_calls_him"
+text = "It is felling a great cedar that calls him. Not walking. Cutting."
+category = 2
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_felling_calls_him_0"), SubResource("route_felling_calls_him_1")])
+reveals = Array[StringName]([&"map_hint:felling_sites", &"prompt:tale_action:read_aloud"])
+
+[sub_resource type="Resource" id="route_seven_splendours_0"]
+script = ExtResource("route")
+kind = 3
+key = &"old_cutters"
+where = "5.4, il vecchio boscaiolo"
+
+[sub_resource type="Resource" id="route_seven_splendours_1"]
+script = ExtResource("route")
+kind = 0
+key = &"seven_fires_far"
+where = "nell'avvicinamento a 5.6, i sette fuochi visti da lontano tra i tronchi"
+
+[sub_resource type="Resource" id="route_seven_splendours_2"]
+script = ExtResource("route")
+kind = 2
+key = &"splendour_out:1"
+where = "il primo fuoco spento nella via della forza"
+
+[sub_resource type="Resource" id="line_seven_splendours"]
+script = ExtResource("line")
+id = &"seven_splendours"
+text = "Seven splendours wrap him like armour. He lives with his seven sons."
+category = 0
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_seven_splendours_0"), SubResource("route_seven_splendours_1"), SubResource("route_seven_splendours_2")])
+reveals = Array[StringName]([&"highlight_part:splendours", &"hud:fires_left"])
+
+[sub_resource type="Resource" id="route_king_and_companion_0"]
+script = ExtResource("route")
+kind = 3
+key = &"old_cutters_ending"
+where = "5.4, la domanda 'How does the tale end?'"
+
+[sub_resource type="Resource" id="route_king_and_companion_1"]
+script = ExtResource("route")
+kind = 0
+key = &"worn_relief"
+where = "un bassorilievo consumato vicino all'inkwell sotto le radici: due uomini e un gigante, uno lo colpisce al collo"
+
+[sub_resource type="Resource" id="line_king_and_companion"]
+script = ExtResource("line")
+id = &"king_and_companion"
+text = "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+category = 4
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_king_and_companion_0"), SubResource("route_king_and_companion_1")])
+reveals = Array[StringName]([&"highlight_part:neck", &"prompt:tale_action:neck_strike"])
+
+[sub_resource type="Resource" id="note_keeper_stones"]
+script = ExtResource("note")
+id = &"keeper_stones"
+text = "le pietre di confine all'inizio dei grandi cedri: un gigante scolpito con le mani aperte sopra gli alberi"
+
+[sub_resource type="Resource" id="note_seven_fires_far"]
+script = ExtResource("note")
+id = &"seven_fires_far"
+text = "nell'avvicinamento a 5.6, i sette fuochi visti da lontano tra i tronchi"
+
+[sub_resource type="Resource" id="note_worn_relief"]
+script = ExtResource("note")
+id = &"worn_relief"
+text = "un bassorilievo consumato vicino all'inkwell sotto le radici: due uomini e un gigante, uno lo colpisce al collo"
+
+[sub_resource type="Resource" id="note_stumps_at_great_cedars"]
+script = ExtResource("note")
+id = &"stumps_at_great_cedars"
+text = "undici ceppi freschi ai grandi cedri, ognuno vicino a una croce di legno"
+
+[sub_resource type="Resource" id="note_edge_paths_unharmed"]
+script = ExtResource("note")
+id = &"edge_paths_unharmed"
+text = "i sentieri del margine, battuti da chi raccoglie funghi: nessuna croce"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "The keeper of the great cedar forest, a man of the mountain with a strange and dreadful face. “His voice is the flood, his word is fire, his breath is death.” He was set there to guard the trees and to frighten people, and he watches without rest. Seven splendours wrap him like armour, and he lives with his seven sons. A king and his companion entered the forest for fame and for the wood. They overcame him: the king struck his neck, the companion finished him, and they killed the sons. Those who had set the keeper there were angry, and the companion was doomed to die."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"humbaba"
+display_name = "Ḫumbaba"
+warden = true
+as_found = "Terrible. Kills those who enter the forest."
+lines = Array[ExtResource("line")]([SubResource("line_set_to_guard"), SubResource("line_felling_calls_him"), SubResource("line_seven_splendours"), SubResource("line_king_and_companion")])
+notes = Array[ExtResource("note")]([SubResource("note_keeper_stones"), SubResource("note_seven_fires_far"), SubResource("note_worn_relief"), SubResource("note_stumps_at_great_cedars"), SubResource("note_edge_paths_unharmed")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Ḫumbaba (Huwawa): guardian of the Cedar Forest in Mesopotamian myth, set there by Enlil. Gilgamesh and Enkidu kill him in the Epic of Gilgamesh (tablet V); the seven auras and the curse on Enkidu come from the Sumerian and Babylonian versions."

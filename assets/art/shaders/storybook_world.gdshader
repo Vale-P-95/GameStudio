@@ -12,16 +12,24 @@ render_mode cull_back;
 group_uniforms surface;
 uniform vec4 albedo_color : source_color = vec4(1.0);
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
-uniform float pigment_variation : hint_range(0.0, 0.5) = 0.12;
+uniform float pigment_variation : hint_range(0.0, 0.5) = 0.07;
 uniform float pigment_scale : hint_range(0.1, 8.0) = 1.3;
+// Saturazione dell'albedo: 1 = invariato. Valori sopra 1 avvicinano il colore ai render Higgsfield/Blender (22/12/2026)
+uniform float albedo_saturation : hint_range(0.5, 1.8) = 1.25;
 
 group_uniforms ramp;
-uniform vec3 shadow_tint : source_color = vec3(0.50, 0.54, 0.68);
-uniform vec3 mid_tint : source_color = vec3(0.86, 0.82, 0.78);
-uniform vec3 light_tint : source_color = vec3(1.0, 0.96, 0.88);
+// Rampa riaccordata il 21/12/2026: le ombre restano fredde ma più chiare e colorate, le luci superano 1 e compensano il resto
+uniform vec3 shadow_tint : source_color = vec3(0.64, 0.62, 0.84);
+uniform vec3 mid_tint : source_color = vec3(1.0, 0.97, 0.94);
+uniform vec3 light_tint : source_color = vec3(1.12, 1.05, 0.92);
 uniform float band_low : hint_range(0.0, 1.0) = 0.12;
 uniform float band_high : hint_range(0.0, 1.0) = 0.55;
 uniform float band_softness : hint_range(0.001, 0.3) = 0.06;
+
+group_uniforms gloss;
+// Riflesso a macchia morbida (stile smalto dipinto): 0 spento. Le creature lo alzano da script
+uniform float spec_strength : hint_range(0.0, 1.0) = 0.12;
+uniform float spec_threshold : hint_range(0.8, 0.999) = 0.965;
 
 group_uniforms rim;
 uniform vec3 rim_color : source_color = vec3(0.85, 0.64, 0.25);
@@ -57,6 +65,10 @@ void fragment() {
 	float pig = value_noise(v_world * pigment_scale) - 0.5;
 	base *= 1.0 + pig * pigment_variation * 2.0;
 
+	// Saturazione: allontana il colore dal grigio della sua luminanza
+	float base_luma = dot(base, vec3(0.299, 0.587, 0.114));
+	base = clamp(mix(vec3(base_luma), base, albedo_saturation), 0.0, 1.0);
+
 	vec3 emission = vec3(0.0);
 
 	ALBEDO = base;
@@ -76,4 +88,8 @@ void light() {
 	vec3 tone = mix(shadow_tint, mid_tint, t1);
 	tone = mix(tone, light_tint, t2);
 	DIFFUSE_LIGHT += LIGHT_COLOR * tone * (1.0 / PI);
+	// Riflesso a macchia: soglia netta ma con bordo morbido, solo dove la luce arriva
+	float nh = clamp(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0, 1.0);
+	float glint = smoothstep(spec_threshold - 0.012, spec_threshold + 0.012, nh) * step(0.05, lit);
+	SPECULAR_LIGHT += LIGHT_COLOR * glint * spec_strength * ATTENUATION;
 }

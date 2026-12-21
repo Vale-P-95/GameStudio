@@ -1,0 +1,4940 @@
+{
+ "version": 1,
+ "source": "design/bestiary/schede-dettaglio/{hollow-plains,eight-vales,narrows,floe,scrivenhold}.md (Provisional), design/narrative/regioni-e-creature.md, scala per terra di design/mechanics/data/armi-oggetti.json",
+ "land_note": "La Resolve è quella della posizione della terra nel catalogo armi. Nell'atto II le Hollow Plains e le Eight Vales possono essere la seconda, la terza o la quarta terra giocata: il gioco legge minor.resolve[terra giocata].",
+ "excluded": [
+  {
+   "id": "manticore",
+   "why": "al servizio del consiglio dei capifamiglia: dipende dal ruolo della Cancelleria (P-07)"
+  },
+  {
+   "id": "adaro",
+   "why": "al servizio dei capi delle due rive: dipende dal ruolo della Cancelleria (P-07)"
+  },
+  {
+   "id": "tatzelwurm",
+   "why": "gli anziani lo usano per avvelenare i sentieri: come lo tengano dipende dal ruolo della Cancelleria (P-07)"
+  },
+  {
+   "id": "nunda",
+   "why": "è l'ultimo combattimento di Scrivenhold: va trattato come un boss, non come creatura comune"
+  },
+  {
+   "id": "griffin",
+   "why": "spostato come riserva in montagne.md dal Bestiario, senza scheda delle Eight Vales"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "bonnacon",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "large",
+   "land": 3,
+   "land_name": "Hollow Plains",
+   "arena": "pascolo aperto della piana, con una forra stretta a est e strisce di erba bruciata",
+   "rest_before": null,
+   "resolve": 150,
+   "poise": 110,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "neutral",
+   "defense": 20,
+   "page_as_found": "Flees, burning.",
+   "notes": [
+    {
+     "id": "nessun_segno_scontro_nei",
+     "where": "nessun segno di scontro nei pascoli"
+    },
+    {
+     "id": "erba_bruciata_linea",
+     "where": "erba bruciata in linea"
+    },
+    {
+     "id": "erba_bruciata",
+     "where": "erba bruciata"
+    },
+    {
+     "id": "puzzo_acre_nell_aria",
+     "where": "puzzo acre nell'aria"
+    },
+    {
+     "id": "dove_pascola_mai_tra",
+     "where": "dove non pascola mai (tra colline strette)"
+    }
+   ],
+   "lines": [
+    {
+     "id": "body",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Bull's body. Horse's mane. Horns curled back, useless.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "distanza_bruca",
+       "where": "dalla distanza mentre bruca"
+      },
+      {
+       "type": "fight",
+       "detail": "le corna non feriscono mai durante lo scontro",
+       "where": "le corna non feriscono mai durante lo scontro"
+      }
+     ],
+     "reveals": [
+      "outline:bonnacon"
+     ]
+    },
+    {
+     "id": "would_rather_run",
+     "category": "habit",
+     "kind": "seen",
+     "text": "It would rather run than fight.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "vede_allontanarsi_ogni_ombra",
+       "where": "lo si vede allontanarsi da ogni ombra"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "nessun_segno_scontro_nei",
+        "erba_bruciata_linea"
+       ],
+       "where": "nessun segno di scontro nei pascoli + erba bruciata in linea"
+      }
+     ],
+     "reveals": [
+      "outline:bonnacon"
+     ]
+    },
+    {
+     "id": "burning_dung",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Its dung burns whoever follows it.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "pastore_mano_scottata",
+       "where": "un pastore con la mano scottata"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "erba_bruciata",
+        "puzzo_acre_nell_aria"
+       ],
+       "where": "erba bruciata + puzzo acre nell'aria"
+      }
+     ],
+     "reveals": [
+      "warn:burning_trail"
+     ]
+    },
+    {
+     "id": "open_ground",
+     "category": "place",
+     "kind": "heard",
+     "text": "It needs open ground to escape.",
+     "routes": [
+      {
+       "type": "deduce",
+       "notes": [
+        "dove_pascola_mai_tra"
+       ],
+       "where": "dove non pascola mai (tra colline strette)"
+      },
+      {
+       "type": "fight",
+       "detail": "chiuderlo in una forra lo immobilizza",
+       "where": "chiuderlo in una forra lo immobilizza"
+      }
+     ],
+     "reveals": [
+      "map_hint:bonnacon_gorge"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "bo_flee",
+      "bo_burning_trail"
+     ],
+     "question": "Non inseguirlo: dargli spazio o chiuderlo dove non può correre",
+     "behaviour": "pascola; se Wren si avvicina di corsa fugge e lascia la scia; non attacca mai per primo"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "bo_flee",
+     "name": "Flight at a gallop",
+     "damage": 0,
+     "poise_damage": 0,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 3.0,
+     "recovery": 2.0,
+     "reach": 0,
+     "min_phase": 1,
+     "cooldown": 10,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: abbassa la testa e le orecchie vanno all'indietro; galoppo lontano da Wren",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "stare di fianco",
+      "non inseguire"
+     ],
+     "next": [
+      "bo_burning_trail",
+      "pausa"
+     ]
+    },
+    {
+     "id": "bo_burning_trail",
+     "name": "Burning trail",
+     "damage": 16,
+     "poise_damage": 20,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 4.0,
+     "recovery": 1.5,
+     "reach": 12,
+     "min_phase": 1,
+     "cooldown": 12,
+     "travel_speed": 0,
+     "hit_type": "fire",
+     "tell": "rosso, da schivare: fumo sulla groppa e un puzzo acre che arriva prima; la scia resta a terra 6 s",
+     "aim_cutoff": 0.3,
+     "defenses": [
+      "uscire dalla linea dietro di lui",
+      "inseguire dal fianco"
+     ],
+     "next": [
+      "pausa"
+     ]
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "open_pasture",
+     "name": "Il pascolo aperto e protetto",
+     "trigger": "accompagnarlo al pascolo libero senza correre, restando a più di 8 m",
+     "resolve_pct": -60,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "si mette a brucare e abbassa le orecchie",
+     "fact": "bonnacon_pasture",
+     "signpost": "riga open_ground: il pascolo largo sulla mappa",
+     "path": "patto"
+    },
+    {
+     "id": "hold_in_gorge",
+     "name": "Fermarlo nella forra",
+     "trigger": "spingerlo dal fianco nella forra stretta, dove non ha spazio per correre",
+     "resolve_pct": -40,
+     "stun_s": 4.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "si ferma: la scia non ha dove scorrere",
+     "fact": null,
+     "signpost": "riga open_ground: la forra sulla mappa",
+     "path": "lotta"
+    }
+   ],
+   "offences": [
+    {
+     "id": "chase_from_behind",
+     "trigger": "inseguirlo da dietro entro 6 m",
+     "resolve_pct": 20,
+     "effect": "fugge più lontano e la scia si allunga",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero senza inseguirlo",
+     "facts": {
+      "bonnacon_pact": true
+     },
+     "effect": "dono dei pastori: un fascio di cuoio e canapa"
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero nella forra e formula tenuta 2 s",
+     "facts": {
+      "bonnacon_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren lo insegue da dietro tre volte",
+     "facts": {
+      "bonnacon_fled": true
+     },
+     "effect": "lascia la piana per un giorno; la Resolve torna piena"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "basilisk",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "tiny",
+   "land": 3,
+   "land_name": "Hollow Plains",
+   "arena": "tana al margine del deserto: un cerchio di erba morta e rocce spaccate, 20 m, con massi da usare come copertura",
+   "rest_before": null,
+   "resolve": 150,
+   "poise": 35,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "soft",
+   "defense": 20,
+   "page_as_found": "Kills by sight.",
+   "notes": [
+    {
+     "id": "erba_secca",
+     "where": "erba secca"
+    },
+    {
+     "id": "rocce_spaccate_punto_preciso",
+     "where": "rocce spaccate in un punto preciso"
+    }
+   ],
+   "lines": [
+    {
+     "id": "crown",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "No longer than a dozen fingers. A white crown on its head.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "lontano_prende_sole",
+       "where": "da lontano mentre prende il sole"
+      },
+      {
+       "type": "fight",
+       "detail": "rompere la macchia bianca",
+       "where": "rompere la macchia bianca"
+      }
+     ],
+     "reveals": [
+      "highlight_part:white_crown"
+     ]
+    },
+    {
+     "id": "dead_ground",
+     "category": "place",
+     "kind": "seen",
+     "text": "Where it lives, the grass is dead and the stones are split.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "cerchio_terra_morta_intorno",
+       "where": "il cerchio di terra morta intorno alla tana"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "erba_secca",
+        "rocce_spaccate_punto_preciso"
+       ],
+       "where": "erba secca + rocce spaccate in un punto preciso"
+      }
+     ],
+     "reveals": [
+      "map_hint:basilisk_den"
+     ]
+    },
+    {
+     "id": "rises",
+     "category": "habit",
+     "kind": "seen",
+     "text": "It rises on the front of its body when it walks.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "vede_muoversi_senza_strisciare",
+       "where": "lo si vede muoversi senza strisciare"
+      },
+      {
+       "type": "listen",
+       "source": "racconto_carovaniere_evita",
+       "where": "il racconto del carovaniere che lo evita"
+      }
+     ],
+     "reveals": [
+      "outline:basilisk"
+     ]
+    },
+    {
+     "id": "fears_weasel",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "It fears the weasel, and its own reflection.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "cacciatori_serpenti_piana",
+       "where": "i cacciatori di serpenti della piana"
+      },
+      {
+       "type": "fight",
+       "detail": "usare uno specchio durante lo scontro",
+       "where": "usare uno specchio durante lo scontro"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:show_mirror"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "ba_gaze",
+      "ba_bite"
+     ],
+     "question": "Non incrociare lo sguardo",
+     "behaviour": "resta sulla roccia, eretto; fissa Wren appena entra nel cerchio"
+    },
+    {
+     "id": 2,
+     "line": "",
+     "enter_at": 0.5,
+     "attacks": [
+      "ba_gaze",
+      "ba_breath",
+      "ba_bite"
+     ],
+     "question": "Uscire dal cono del respiro e colpire la corona",
+     "behaviour": "scende dalla roccia e soffia; lo sguardo dura di più"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "ba_gaze",
+     "name": "Gaze",
+     "damage": 0,
+     "poise_damage": 35,
+     "parryable": false,
+     "windup": 1.2,
+     "active": 2.0,
+     "recovery": 1.0,
+     "reach": 12,
+     "min_phase": 1,
+     "cooldown": 9,
+     "travel_speed": 0,
+     "hit_type": "gaze",
+     "tell": "rosso, da schivare: gli occhi si schiariscono e un'aura pallida corre sul terreno verso Wren",
+     "aim_cutoff": 0.8,
+     "defenses": [
+      "voltarsi",
+      "copertura piena",
+      "specchio"
+     ],
+     "next": [
+      "ba_bite",
+      "pausa"
+     ]
+    },
+    {
+     "id": "ba_breath",
+     "name": "Withering breath",
+     "damage": 18,
+     "poise_damage": 25,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 1.2,
+     "recovery": 1.1,
+     "reach": 5,
+     "min_phase": 2,
+     "cooldown": 8,
+     "travel_speed": 0,
+     "hit_type": "poison",
+     "tell": "rosso, da schivare: la gola si gonfia e la polvere si alza davanti a lui",
+     "aim_cutoff": 0.4,
+     "defenses": [
+      "uscire dal cono"
+     ],
+     "next": [
+      "ba_bite",
+      "pausa"
+     ]
+    },
+    {
+     "id": "ba_bite",
+     "name": "Upright strike",
+     "damage": 14,
+     "poise_damage": 15,
+     "parryable": true,
+     "windup": 0.5,
+     "active": 0.2,
+     "recovery": 0.9,
+     "reach": 1.5,
+     "min_phase": 1,
+     "cooldown": 4,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "bianco, si para: si solleva ancora di più ed è ben visibile",
+     "aim_cutoff": 0.3,
+     "defenses": [
+      "parata",
+      "schivata"
+     ],
+     "next": [
+      "ba_gaze",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "white_crown",
+     "breakable": true,
+     "hp": 25,
+     "effect": "niente più sguardo"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "show_mirror",
+     "name": "Lo specchio o la donnola",
+     "trigger": "mostrargli uno specchio durante ba_gaze, o liberare una donnola entro 4 m",
+     "resolve_pct": -40,
+     "stun_s": 4.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "si paralizza davanti al riflesso",
+     "fact": null,
+     "signpost": "riga fears_weasel: lo specchio tra i consumabili"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "basilisk_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "basilisk_lost_hunt": true
+     },
+     "effect": "torna sulla roccia con metà della Resolve persa"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "haetae",
+   "way": "trial",
+   "disposition": "benevolent",
+   "size": "large",
+   "land": 3,
+   "land_name": "Hollow Plains",
+   "arena": "la soglia di una sala vuota con i seggi in cerchio, al centro di un villaggio della piana",
+   "rest_before": null,
+   "resolve": 150,
+   "page_as_found": "Judges. Burns not.",
+   "notes": [
+    {
+     "id": "suono_campanella",
+     "where": "il suono della campanella"
+    },
+    {
+     "id": "statua_davanti_sala",
+     "where": "la statua davanti alla sala"
+    },
+    {
+     "id": "case_intatte_vicino_statua",
+     "where": "case intatte vicino alla sua statua"
+    },
+    {
+     "id": "sale_vuote_seggi_disposti",
+     "where": "le sale vuote con i seggi disposti in cerchio"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A lion's shape. Scales. One horn. A bell at the neck.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "vicino_siede",
+       "where": "da vicino mentre siede"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "suono_campanella",
+        "statua_davanti_sala"
+       ],
+       "where": "il suono della campanella + la statua davanti alla sala"
+      }
+     ],
+     "reveals": [
+      "outline:haetae_hall"
+     ]
+    },
+    {
+     "id": "strikes_guilty",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "It strikes the guilty and spares the innocent.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "racconto_capofamiglia",
+       "where": "il racconto di un capofamiglia"
+      },
+      {
+       "type": "observe",
+       "clue": "reazione_durante_litigio",
+       "where": "la sua reazione durante un litigio"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:true_answer"
+     ]
+    },
+    {
+     "id": "guards_fire",
+     "category": "habit",
+     "kind": "heard",
+     "text": "It guards houses from fire.",
+     "routes": [
+      {
+       "type": "deduce",
+       "notes": [
+        "case_intatte_vicino_statua"
+       ],
+       "where": "case intatte vicino alla sua statua"
+      },
+      {
+       "type": "listen",
+       "source": "vecchio_ricorda_l_incendio",
+       "where": "un vecchio che ricorda l'incendio della piana"
+      }
+     ],
+     "reveals": [
+      "map_hint:haetae_houses"
+     ]
+    },
+    {
+     "id": "sits_judgment",
+     "category": "place",
+     "kind": "seen",
+     "text": "It sits where judgment is done.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "dove_ferma",
+       "where": "dove si ferma"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "sale_vuote_seggi_disposti"
+       ],
+       "where": "le sale vuote con i seggi disposti in cerchio"
+      }
+     ],
+     "reveals": [
+      "map_hint:haetae_hall"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "trial_steps": [
+    {
+     "id": "listen",
+     "text": "Wren si siede nella sala e l'haetae lo guarda a lungo: nessuna domanda finché Wren non parla."
+    },
+    {
+     "id": "questions",
+     "text": "Tre domande su cosa Wren ha visto nella piana. Si risponde con gli appunti; una risposta senza appunto non è una menzogna, ma non basta."
+    },
+    {
+     "id": "proof",
+     "text": "Portare un fatto verificato del villaggio (chi ha acceso il fuoco nella casa vuota) che il giudizio richiede."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "true_answer",
+     "name": "Rispondere con gli appunti giusti",
+     "trigger": "ogni risposta sostenuta da un appunto della pagina o del taccuino",
+     "resolve_pct": -34,
+     "stun_s": 0.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "la campanella resta muta e l'haetae abbassa la testa",
+     "fact": null,
+     "signpost": "riga strikes_guilty"
+    },
+    {
+     "id": "verified_fact",
+     "name": "Il fatto verificato",
+     "trigger": "portare la prova raccolta nel villaggio",
+     "resolve_pct": -34,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "si alza e si avvicina",
+     "fact": null,
+     "signpost": "missione del villaggio"
+    }
+   ],
+   "offences": [
+    {
+     "id": "lie",
+     "trigger": "una risposta che contraddice un appunto scritto",
+     "resolve_pct": 34,
+     "effect": "la campanella suona una nota sola e il corno colpisce: 12 danni, nessuna morte",
+     "fact": "haetae_lied"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "judged",
+     "condition": "Resolve a zero con risposte vere",
+     "facts": {
+      "haetae_judged": true,
+      "haetae_catalogued": true
+     },
+     "effect": "veglia sulle case del villaggio: nessun incendio nelle missioni della piana"
+    },
+    {
+     "id": "refused",
+     "condition": "tre menzogne",
+     "facts": {
+      "haetae_refused": true
+     },
+     "effect": "la prova si ripete il giorno dopo"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "qilin",
+   "way": "trial",
+   "disposition": "benevolent",
+   "size": "large",
+   "land": 3,
+   "land_name": "Hollow Plains",
+   "arena": "un prato fertile nella piana secca, dopo la lite di S-PI1",
+   "rest_before": null,
+   "resolve": 150,
+   "requires": {
+    "fact": "spi1_field_returned",
+    "note": "compare solo se nella lite di S-PI1 il campo è tornato a chi ne aveva diritto (HP-9)"
+   },
+   "page_as_found": "Appears for the just.",
+   "notes": [
+    {
+     "id": "impronte_leggere_piegano_l",
+     "where": "le impronte leggere che non piegano l'erba"
+    },
+    {
+     "id": "giardino_intatto_dove_fermato",
+     "where": "il giardino intatto dove si è fermato"
+    },
+    {
+     "id": "fioritura_dura_dopo_partenza",
+     "where": "la fioritura che dura dopo la sua partenza"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A deer's body, an ox's tail, one horn.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "momento_cui_compare",
+       "where": "nel momento in cui compare"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_leggere_piegano_l"
+       ],
+       "where": "le impronte leggere che non piegano l'erba"
+      }
+     ],
+     "reveals": [
+      "outline:qilin_meadow"
+     ]
+    },
+    {
+     "id": "fire_not_burn",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Its fire does not burn.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "l_erba_intatta_sotto",
+       "where": "l'erba intatta sotto le fiamme"
+      },
+      {
+       "type": "listen",
+       "source": "storia_bambina_ha_toccato",
+       "where": "la storia di una bambina che lo ha toccato"
+      }
+     ],
+     "reveals": [
+      "sense:qilin_fire"
+     ]
+    },
+    {
+     "id": "just_rule",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "It comes only where rule is just.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "capifamiglia_parlano_favore",
+       "where": "i capifamiglia che ne parlano come di un favore"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "giardino_intatto_dove_fermato"
+       ],
+       "where": "il giardino intatto dove si è fermato"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:just_deed"
+     ]
+    },
+    {
+     "id": "harms_none",
+     "category": "habit",
+     "kind": "heard",
+     "text": "It harms no living thing.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "calpesta_insetti_fiori",
+       "where": "non calpesta insetti né fiori"
+      },
+      {
+       "type": "listen",
+       "source": "racconto_contadino",
+       "where": "il racconto di un contadino"
+      }
+     ],
+     "reveals": [
+      "sense:qilin_path"
+     ]
+    },
+    {
+     "id": "leaves",
+     "category": "tale",
+     "kind": "heard",
+     "text": "It leaves again, for ages.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "canzone_piana",
+       "where": "una canzone della piana"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "fioritura_dura_dopo_partenza"
+       ],
+       "where": "la fioritura che dura dopo la sua partenza"
+      }
+     ],
+     "reveals": [
+      "map_hint:qilin_bloom"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "trial_steps": [
+    {
+     "id": "patience",
+     "text": "Seguirlo senza farsi vedere per tre tratti del prato; mai correre."
+    },
+    {
+     "id": "deed",
+     "text": "Un gesto equo verso il villaggio vicino (restituire una terra, dividere un raccolto)."
+    },
+    {
+     "id": "question",
+     "text": "Una domanda sul governo; si risponde con gli appunti della piana."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "follow_unseen",
+     "name": "Seguirlo senza farsi vedere",
+     "trigger": "restare oltre 10 m e fuori dalla sua vista per 30 s",
+     "resolve_pct": -30,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "si ferma a brucare",
+     "fact": null,
+     "signpost": "riga harms_none"
+    },
+    {
+     "id": "just_deed",
+     "name": "Il gesto giusto",
+     "trigger": "completare il gesto equo del villaggio",
+     "resolve_pct": -40,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "le fiamme si alzano senza bruciare",
+     "fact": null,
+     "signpost": "riga just_rule"
+    },
+    {
+     "id": "good_answer",
+     "name": "La risposta sul governo",
+     "trigger": "rispondere con un appunto della piana",
+     "resolve_pct": -30,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "si avvicina e si lascia guardare",
+     "fact": null,
+     "signpost": "riga just_rule"
+    }
+   ],
+   "offences": [
+    {
+     "id": "unjust",
+     "trigger": "correre verso di lui o un gesto ingiusto nel villaggio",
+     "resolve_pct": 30,
+     "effect": "le fiamme si spengono e le orecchie si abbassano; si ritira",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "seen",
+     "condition": "Resolve a zero con la prova",
+     "facts": {
+      "qilin_catalogued": true
+     },
+     "effect": "torna nell'epilogo a Scrivenhold"
+    },
+    {
+     "id": "withdrew",
+     "condition": "offesa unjust due volte",
+     "facts": {
+      "qilin_withdrew": true
+     },
+     "effect": "sparisce fino all'epilogo"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "karkadann",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "large",
+   "land": 3,
+   "land_name": "Hollow Plains",
+   "arena": "pascolo vicino a un corso d'acqua basso, 50 × 40 m; l'acqua rallenta la carica",
+   "rest_before": null,
+   "resolve": 150,
+   "poise": 110,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "tough",
+   "defense": 20,
+   "traits": [
+    "charger"
+   ],
+   "page_as_found": "Charges. Tames not.",
+   "notes": [
+    {
+     "id": "forma_tracce_fango",
+     "where": "la forma delle tracce sul fango"
+    },
+    {
+     "id": "nessun_grande_animale_intorno",
+     "where": "nessun grande animale intorno al suo pascolo"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Black scaly skin. A buffalo's frame. One horn on the nose.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "lontano_pascola",
+       "where": "da lontano mentre pascola"
+      },
+      {
+       "type": "fight",
+       "detail": "rompere il corno",
+       "where": "rompere il corno"
+      }
+     ],
+     "reveals": [
+      "highlight_part:horn"
+     ]
+    },
+    {
+     "id": "hooves",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Three yellow hooves on each foot.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "impronte_vicino_all_acqua",
+       "where": "le impronte vicino all'acqua"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "forma_tracce_fango"
+       ],
+       "where": "la forma delle tracce sul fango"
+      }
+     ],
+     "reveals": [
+      "sense:karkadann_tracks"
+     ]
+    },
+    {
+     "id": "drives_elephants",
+     "category": "habit",
+     "kind": "heard",
+     "text": "It drives even elephants from its plain.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "mercante_ha_perso_carro",
+       "where": "un mercante che ha perso un carro"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "nessun_grande_animale_intorno"
+       ],
+       "where": "nessun grande animale intorno al suo pascolo"
+      }
+     ],
+     "reveals": [
+      "map_hint:karkadann_plain"
+     ]
+    },
+    {
+     "id": "force_never",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Force never tames it.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "cacciatori_falliti_locanda",
+       "where": "cacciatori falliti nella locanda"
+      },
+      {
+       "type": "fight",
+       "detail": "cariche inutili contro la sua forza",
+       "where": "cariche inutili contro la sua forza"
+      }
+     ],
+     "reveals": [
+      "warn:force_useless"
+     ]
+    },
+    {
+     "id": "calm_before_pure",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "It grows calm before a pure girl.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "canzone_nonna",
+       "where": "la canzone di una nonna"
+      },
+      {
+       "type": "observe",
+       "clue": "ferma_fronte_persona_disarmata",
+       "where": "si ferma di fronte a una persona disarmata e pura"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:pure_presence"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "ka_charge",
+      "ka_gore"
+     ],
+     "question": "Scartare all'ultimo e portarlo nell'acqua",
+     "behaviour": "carica a vista; dopo ogni carica si ferma e raschia"
+    },
+    {
+     "id": 2,
+     "line": "",
+     "enter_at": 0.5,
+     "attacks": [
+      "ka_charge",
+      "ka_gore",
+      "ka_stomp"
+     ],
+     "question": "Rompere il corno o calmarlo",
+     "behaviour": "carica più spesso e si impenna"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "ka_charge",
+     "name": "Charge",
+     "damage": 26,
+     "poise_damage": 45,
+     "parryable": false,
+     "windup": 1.3,
+     "active": 1.0,
+     "recovery": 1.6,
+     "reach": 20,
+     "min_phase": 1,
+     "cooldown": 7,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: abbassa la testa e la polvere si alza dai tre zoccoli",
+     "aim_cutoff": 0.9,
+     "defenses": [
+      "schivata laterale all'ultimo",
+      "acqua bassa"
+     ],
+     "next": [
+      "ka_gore",
+      "pausa"
+     ]
+    },
+    {
+     "id": "ka_gore",
+     "name": "Upward gore",
+     "damage": 22,
+     "poise_damage": 35,
+     "parryable": true,
+     "windup": 0.7,
+     "active": 0.3,
+     "recovery": 1.0,
+     "reach": 3,
+     "min_phase": 1,
+     "cooldown": 5,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "bianco, si para: il corno si abbassa fino a terra e brilla in ambra",
+     "aim_cutoff": 0.4,
+     "defenses": [
+      "parata",
+      "schivata"
+     ],
+     "next": [
+      "ka_charge",
+      "ka_stomp"
+     ]
+    },
+    {
+     "id": "ka_stomp",
+     "name": "Rearing stomp",
+     "damage": 20,
+     "poise_damage": 40,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 0.4,
+     "recovery": 1.2,
+     "reach": 4,
+     "min_phase": 2,
+     "cooldown": 9,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: si impenna e resta su due zampe mezzo secondo",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "uscire dal cerchio"
+     ],
+     "next": [
+      "ka_charge",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "horn",
+     "breakable": true,
+     "hp": 70,
+     "effect": "niente più carica; la cornata colpisce meno lontano"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "pure_presence",
+     "name": "La presenza pura",
+     "trigger": "avvicinarsi disarmata (armi riposte) e lenta mentre raschia dopo una carica",
+     "resolve_pct": -40,
+     "stun_s": 3.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "si calma e abbassa il corno",
+     "fact": null,
+     "signpost": "riga calm_before_pure",
+     "path": "lotta o patto"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "calmed",
+     "condition": "Resolve a zero con la presenza pura, nessun colpo",
+     "facts": {
+      "karkadann_calmed": true,
+      "karkadann_catalogued": true
+     }
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "karkadann_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "karkadann_lost_hunt": true
+     },
+     "effect": "torna al pascolo con metà della Resolve persa"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "bulgasari",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "large",
+   "land": 3,
+   "land_name": "Hollow Plains",
+   "arena": "un villaggio svuotato della piana: case senza chiodi, una fucina fredda, un recinto sicuro fuori dal paese",
+   "rest_before": null,
+   "resolve": 150,
+   "poise": 110,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "neutral",
+   "defense": 20,
+   "page_as_found": "Eats iron. Cannot be killed.",
+   "notes": [
+    {
+     "id": "dimensioni_diverse_sue_impronte",
+     "where": "le dimensioni diverse delle sue impronte"
+    },
+    {
+     "id": "effigie_sulle_colonne_camini",
+     "where": "la sua effigie sulle colonne e sui camini"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A bear's body, an elephant's trunk, a rhino's eyes, a tiger's claws.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "vicino_mangia",
+       "where": "da vicino mentre mangia"
+      },
+      {
+       "type": "fight",
+       "detail": "rompere la proboscide",
+       "where": "rompere la proboscide"
+      }
+     ],
+     "reveals": [
+      "highlight_part:trunk"
+     ]
+    },
+    {
+     "id": "grows",
+     "category": "tale",
+     "kind": "heard",
+     "text": "It is born tiny and grows with every piece of metal.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchia_ricorda_piccolo",
+       "where": "una vecchia che ne ricorda uno piccolo"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "dimensioni_diverse_sue_impronte"
+       ],
+       "where": "le dimensioni diverse delle sue impronte"
+      }
+     ],
+     "reveals": [
+      "sense:bulgasari_size"
+     ]
+    },
+    {
+     "id": "eats_weapons",
+     "category": "habit",
+     "kind": "seen",
+     "text": "It eats needles, nails, tools and, above all, weapons.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "resti_metallo_nelle_case",
+       "where": "i resti del metallo nelle case svuotate"
+      },
+      {
+       "type": "fight",
+       "detail": "gli sfila un'arma",
+       "where": "gli sfila un'arma"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:metal_offering"
+     ]
+    },
+    {
+     "id": "fire_burns",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Fire does not kill it. It makes it burn.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "contadini_bruciarono_campo",
+       "where": "i contadini che bruciarono un campo"
+      },
+      {
+       "type": "fight",
+       "detail": "il fuoco lo infuria",
+       "where": "il fuoco lo infuria"
+      }
+     ],
+     "reveals": [
+      "warn:fire_enrages"
+     ]
+    },
+    {
+     "id": "effigy",
+     "category": "habit",
+     "kind": "heard",
+     "text": "Its image on a wall keeps nightmares and plague away.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "gente_villaggi_vuoti",
+       "where": "la gente dei villaggi vuoti"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "effigie_sulle_colonne_camini"
+       ],
+       "where": "la sua effigie sulle colonne e sui camini"
+      }
+     ],
+     "reveals": [
+      "map_hint:bulgasari_effigies"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "bu_snatch",
+      "bu_trample"
+     ],
+     "question": "Offrire metallo comune, mai l'arma",
+     "behaviour": "fiuta il metallo; segue chi lo porta"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "bu_snatch",
+     "name": "Trunk snatch",
+     "damage": 0,
+     "poise_damage": 30,
+     "parryable": true,
+     "windup": 0.6,
+     "active": 0.3,
+     "recovery": 1.0,
+     "reach": 4,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "bianco, si para: la proboscide scatta in avanti verso l'arma sguainata",
+     "aim_cutoff": 0.4,
+     "defenses": [
+      "parata",
+      "riporre l'arma"
+     ],
+     "next": [
+      "bu_trample",
+      "pausa"
+     ]
+    },
+    {
+     "id": "bu_trample",
+     "name": "Trample",
+     "damage": 20,
+     "poise_damage": 35,
+     "parryable": false,
+     "windup": 1.1,
+     "active": 0.6,
+     "recovery": 1.3,
+     "reach": 5,
+     "min_phase": 1,
+     "cooldown": 8,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: le fessure del corpo si arrossano e scava con gli artigli",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "schivata"
+     ],
+     "next": [
+      "bu_snatch",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "trunk",
+     "breakable": true,
+     "hp": 60,
+     "effect": "non strappa più le armi"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "metal_offering",
+     "name": "L'offerta di metallo",
+     "trigger": "posare chiodi o attrezzi (2 ferro) a distanza e farlo seguire fino al recinto",
+     "resolve_pct": -60,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "mangia, poi si siede nel recinto",
+     "fact": "bulgasari_fed",
+     "signpost": "riga eats_weapons: le case svuotate",
+     "path": "patto"
+    },
+    {
+     "id": "effigy",
+     "name": "L'effigie sul camino",
+     "trigger": "mostrargli un'effigie della sua forma presa da un camino",
+     "resolve_pct": -40,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "la guarda e si calma",
+     "fact": null,
+     "signpost": "riga effigy"
+    }
+   ],
+   "offences": [
+    {
+     "id": "fire",
+     "trigger": "usare il fuoco contro di lui",
+     "resolve_pct": 30,
+     "effect": "le fessure diventano rosse: più forte e più veloce per 20 s",
+     "fact": null
+    },
+    {
+     "id": "offer_weapon",
+     "trigger": "offrirgli l'arma di Wren",
+     "resolve_pct": 0,
+     "effect": "la mangia davvero: il pezzo è perso",
+     "fact": "bulgasari_ate_weapon"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero con l'offerta",
+     "facts": {
+      "bulgasari_pact": true
+     },
+     "effect": "dono dei contadini: 2 ferro e la ricetta di una testa di ferro grezzo"
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero con la lotta lenta e formula tenuta 2 s",
+     "facts": {
+      "bulgasari_catalogued": true
+     }
+    },
+    {
+     "id": "left",
+     "condition": "Wren sbiadisce o gli dà fuoco tre volte",
+     "facts": {
+      "bulgasari_left": true
+     },
+     "effect": "si sposta al villaggio vicino; la Resolve torna piena"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "tengu",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "humanoid",
+   "land": 4,
+   "land_name": "Eight Vales",
+   "arena": "il santuario sul crinale: un ponte di corda, un cedro alto e la lanterna di pietra",
+   "rest_before": null,
+   "resolve": 165,
+   "poise": 60,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "neutral",
+   "defense": 25,
+   "page_as_found": "Tricks. Proud.",
+   "notes": [
+    {
+     "id": "scherzi_sentiero",
+     "where": "scherzi sul sentiero"
+    },
+    {
+     "id": "piume_rami_alti",
+     "where": "piume sui rami alti"
+    },
+    {
+     "id": "cartelli_spostati",
+     "where": "cartelli spostati"
+    },
+    {
+     "id": "se_vantava",
+     "where": "chi se ne vantava"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Half bird, half man. Red face, long nose, feather fan.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "bosco_scende_ramo",
+       "where": "dal bosco, mentre scende sul ramo"
+      },
+      {
+       "type": "fight",
+       "detail": "il ventaglio viene colpito e cade",
+       "where": "il ventaglio viene colpito e cade"
+      }
+     ],
+     "reveals": [
+      "highlight_part:fan"
+     ]
+    },
+    {
+     "id": "peaks_shrines",
+     "category": "place",
+     "kind": "seen",
+     "text": "It lives on high wooded peaks.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "piume_nere_rami_cedri",
+       "where": "le piume nere sui rami dei cedri"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "scherzi_sentiero",
+        "piume_rami_alti"
+       ],
+       "where": "\"scherzi sul sentiero\" + \"piume sui rami alti\""
+      }
+     ],
+     "reveals": [
+      "map_hint:tengu_shrine"
+     ]
+    },
+    {
+     "id": "tests_proud",
+     "category": "habit",
+     "kind": "heard",
+     "text": "It tests the proud with tricks.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "viaggiatori_raccontano_essere_stati",
+       "where": "i viaggiatori che raccontano di essere stati beffati"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "cartelli_spostati",
+        "se_vantava"
+       ],
+       "where": "\"cartelli spostati\" + \"chi se ne vantava\""
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:no_boasting"
+     ]
+    },
+    {
+     "id": "teaches_sword",
+     "category": "tale",
+     "kind": "heard",
+     "text": "It teaches the sword to the worthy.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "spadaccino_ricorda_monte_sacro",
+       "where": "lo spadaccino che ricorda il monte sacro"
+      },
+      {
+       "type": "fight",
+       "detail": "parare un colpo preciso al momento giusto",
+       "where": "parare un colpo preciso al momento giusto"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:sword_lesson"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "te_gust",
+      "te_disarm"
+     ],
+     "question": "Non vantarsi; se si lotta, restare lontano dal bordo del ponte",
+     "behaviour": "salta tra i rami e scende solo per disarmare"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "te_gust",
+     "name": "Fan gust",
+     "damage": 10,
+     "poise_damage": 35,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 0.6,
+     "recovery": 1.0,
+     "reach": 10,
+     "min_phase": 1,
+     "cooldown": 7,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: il ventaglio si apre e le foglie si ritirano dal terreno; arco d'oro dal ventaglio",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "schivata",
+      "copertura piena",
+      "lontano dal bordo"
+     ],
+     "next": [
+      "te_disarm",
+      "pausa"
+     ]
+    },
+    {
+     "id": "te_disarm",
+     "name": "Disarm",
+     "damage": 8,
+     "poise_damage": 25,
+     "parryable": true,
+     "windup": 0.6,
+     "active": 0.2,
+     "recovery": 0.9,
+     "reach": 2.5,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "bianco, si para: scende dal ramo con il ventaglio chiuso puntato all'arma",
+     "aim_cutoff": 0.3,
+     "defenses": [
+      "parata al momento giusto"
+     ],
+     "next": [
+      "te_gust",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "fan",
+     "breakable": true,
+     "hp": 45,
+     "effect": "niente più raffica; scrive la riga sul vento"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "no_boasting",
+     "name": "Le tre prove senza vantarsi",
+     "trigger": "passare il ponte, rispondere alla domanda, inchinarsi; mai scegliere la battuta di vanto",
+     "resolve_pct": -34,
+     "stun_s": 0.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "ride e scende dal ramo",
+     "fact": null,
+     "signpost": "riga tests_proud",
+     "path": "patto"
+    },
+    {
+     "id": "sword_lesson",
+     "name": "Parare il colpo giusto",
+     "trigger": "parare te_disarm con la parata perfetta",
+     "resolve_pct": -30,
+     "stun_s": 0.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "annuisce: è degno della lezione",
+     "fact": null,
+     "signpost": "riga teaches_sword",
+     "path": "lotta"
+    },
+    {
+     "id": "turn_the_fan",
+     "name": "Il ventaglio contro di lui",
+     "trigger": "raccogliere il ventaglio rotto e usarlo una volta",
+     "resolve_pct": -40,
+     "stun_s": 4.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "la sua stessa raffica lo fa cadere dal ramo",
+     "fact": null,
+     "signpost": "parte fan",
+     "path": "lotta"
+    }
+   ],
+   "offences": [
+    {
+     "id": "boast",
+     "trigger": "scegliere una battuta di vanto o colpire il cedro",
+     "resolve_pct": 30,
+     "effect": "sposta il cartello del sentiero e la prova ricomincia",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero con le tre prove",
+     "facts": {
+      "tengu_pact": true
+     },
+     "effect": "insegna la parata perfetta alla Blade: la finestra di parata sale a 0,25 s con le armi della famiglia"
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero con la lotta e formula tenuta 2 s",
+     "facts": {
+      "tengu_catalogued": true
+     }
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "janas",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "tiny",
+   "land": 4,
+   "land_name": "Eight Vales",
+   "arena": "una casa di roccia sul colle sopra i terrazzi, di notte: la porticina, tre telai d'oro",
+   "rest_before": null,
+   "resolve": 165,
+   "page_as_found": "Rock-house fairies.",
+   "notes": [
+    {
+     "id": "stanze_scavate",
+     "where": "stanze scavate"
+    },
+    {
+     "id": "nessuna_orma_costruttori",
+     "where": "nessuna orma di costruttori"
+    },
+    {
+     "id": "filo_d_oro",
+     "where": "filo d'oro"
+    },
+    {
+     "id": "rumore_colle",
+     "where": "rumore dal colle"
+    },
+    {
+     "id": "sentiero_spostato",
+     "where": "sentiero spostato"
+    },
+    {
+     "id": "dispetti_dopo_offesa",
+     "where": "dispetti dopo un'offesa"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Tiny, lovely women in fine dress and a bright kerchief.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "soglia_notte",
+       "where": "dalla soglia, di notte"
+      },
+      {
+       "type": "fight",
+       "detail": "le si vede quando la luce le fa scappare",
+       "where": "le si vede quando la luce le fa scappare"
+      }
+     ],
+     "reveals": [
+      "outline:janas_room"
+     ]
+    },
+    {
+     "id": "rock_rooms",
+     "category": "place",
+     "kind": "seen",
+     "text": "They live in small rooms cut in the rock.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "porticine_roccia",
+       "where": "porticine nella roccia"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "stanze_scavate",
+        "nessuna_orma_costruttori"
+       ],
+       "where": "\"stanze scavate\" + \"nessuna orma di costruttori\""
+      }
+     ],
+     "reveals": [
+      "map_hint:janas_houses"
+     ]
+    },
+    {
+     "id": "golden_looms",
+     "category": "habit",
+     "kind": "heard",
+     "text": "They weave on golden looms by night.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "canto_telai_notte",
+       "where": "il canto dei telai nella notte"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "filo_d_oro",
+        "rumore_colle"
+       ],
+       "where": "\"filo d'oro\" + \"rumore dal colle\""
+      }
+     ],
+     "reveals": [
+      "sense:janas_looms"
+     ]
+    },
+    {
+     "id": "help_respect",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "They help who respects them and punish who offends.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchio_racconta_casa_aiutata",
+       "where": "il vecchio che racconta di una casa aiutata"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "sentiero_spostato",
+        "dispetti_dopo_offesa"
+       ],
+       "where": "\"sentiero spostato\" + \"dispetti dopo un'offesa\""
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:silent_gift"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "tale_actions": [
+    {
+     "id": "silent_gift",
+     "name": "Silenzio e un dono",
+     "trigger": "entrare di notte, senza lanterna accesa, e lasciare un filo o un piccolo dono sulla soglia",
+     "resolve_pct": -50,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "una delle janas si volta e canta più piano",
+     "fact": "janas_gift",
+     "signpost": "riga help_respect"
+    },
+    {
+     "id": "mend_thread",
+     "name": "Riannodare il filo",
+     "trigger": "riportare il filo d'oro caduto sul sentiero",
+     "resolve_pct": -50,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "lo prendono e lo rimettono sul telaio",
+     "fact": null,
+     "signpost": "riga golden_looms"
+    }
+   ],
+   "offences": [
+    {
+     "id": "daylight",
+     "trigger": "entrare di giorno o con una luce accesa",
+     "resolve_pct": 50,
+     "effect": "spariscono nelle crepe; dispetti per la notte: nodi, sentieri spostati, oggetti spariti",
+     "fact": "janas_offended"
+    },
+    {
+     "id": "strike",
+     "trigger": "colpire una delle janas o un telaio",
+     "resolve_pct": 100,
+     "effect": "la prova fallisce per quella notte e la riga dei telai si scrive solo come danno",
+     "fact": "janas_struck"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero con il silenzio e il dono",
+     "facts": {
+      "janas_pact": true
+     },
+     "effect": "dono: un rocchetto di filo d'oro (materiale waxed_thread ×3 e la legatura di filo d'oro)"
+    },
+    {
+     "id": "mischief",
+     "condition": "offesa daylight",
+     "facts": {
+      "janas_offended": true
+     },
+     "effect": "dispetti fino alla notte dopo; poi si può riprovare"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "simurgh",
+   "way": "trial",
+   "disposition": "benevolent",
+   "size": "huge",
+   "land": 4,
+   "land_name": "Eight Vales",
+   "arena": "la vetta sopra le nuvole, sotto il grande albero",
+   "rest_before": null,
+   "resolve": 165,
+   "page_as_found": "Sacred. Heals.",
+   "notes": [
+    {
+     "id": "piume_color_rame",
+     "where": "piume color rame"
+    },
+    {
+     "id": "orme_artigli",
+     "where": "orme di artigli"
+    },
+    {
+     "id": "semi_sparsi_vento",
+     "where": "semi sparsi dal vento"
+    },
+    {
+     "id": "albero_invisibile",
+     "where": "albero invisibile"
+    },
+    {
+     "id": "tre_piume",
+     "where": "tre piume"
+    },
+    {
+     "id": "chiamata_giovane",
+     "where": "la chiamata del giovane"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A huge peacock-like bird with a dog's head and lion's claws.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "cresta_leva",
+       "where": "dalla cresta, quando si leva"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "piume_color_rame",
+        "orme_artigli"
+       ],
+       "where": "\"piume color rame\" + \"orme di artigli\""
+      }
+     ],
+     "reveals": [
+      "outline:simurgh_tree"
+     ]
+    },
+    {
+     "id": "carries_elephant",
+     "category": "habit",
+     "kind": "seen",
+     "text": "It carries an elephant.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "l_ombra_valle",
+       "where": "l'ombra sulla valle"
+      },
+      {
+       "type": "listen",
+       "source": "vecchio_ricorda_volo",
+       "where": "il vecchio che ne ricorda il volo"
+      }
+     ],
+     "reveals": [
+      "sense:simurgh_shadow"
+     ]
+    },
+    {
+     "id": "tree_of_life",
+     "category": "place",
+     "kind": "heard",
+     "text": "It rests on the Tree of Life.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "racconto_dell_albero_mare",
+       "where": "il racconto dell'albero nel mare"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "semi_sparsi_vento",
+        "albero_invisibile"
+       ],
+       "where": "\"semi sparsi dal vento\" + \"albero invisibile\""
+      }
+     ],
+     "reveals": [
+      "map_hint:simurgh_tree"
+     ]
+    },
+    {
+     "id": "burn_feather",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Burn a feather and it will come.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "storia_bambino_abbandonato",
+       "where": "la storia del bambino abbandonato"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "tre_piume",
+        "chiamata_giovane"
+       ],
+       "where": "\"tre piume\" + \"la chiamata del giovane\""
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:answer_well"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "trial_steps": [
+    {
+     "id": "climb",
+     "text": "Salire alla vetta (percorso del Level design); il Simurgh guarda e aspetta."
+    },
+    {
+     "id": "questions",
+     "text": "Tre domande sulla sua storia: il bambino abbandonato, le tre piume, i trenta uccelli."
+    },
+    {
+     "id": "choice",
+     "text": "Prima della formula il Simurgh parla: il giocatore può scegliere di non catalogarlo. La pagina si scrive comunque con le righe raccolte."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "answer_well",
+     "name": "Rispondere con la sua storia",
+     "trigger": "ogni risposta sostenuta da un appunto",
+     "resolve_pct": -34,
+     "stun_s": 0.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "abbassa la testa verso Wren",
+     "fact": null,
+     "signpost": "riga burn_feather"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "catalogued",
+     "condition": "Resolve a zero e formula",
+     "facts": {
+      "simurgh_catalogued": true
+     },
+     "effect": "dona una piuma: bruciata, la chiama una volta in aiuto (guarisce Wren del tutto)"
+    },
+    {
+     "id": "let_be",
+     "condition": "il giocatore sceglie di non catalogarlo",
+     "facts": {
+      "simurgh_let_be": true
+     },
+     "effect": "dona la piuma lo stesso; la pagina resta senza formula"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "anzu",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "huge",
+   "land": 4,
+   "land_name": "Eight Vales",
+   "arena": "la cresta delle vette, con due ponti di corda e un nido di rocce",
+   "rest_before": null,
+   "resolve": 220,
+   "poise": 140,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "tough",
+   "defense": 25,
+   "resolve_note": "creatura minore enorme: 1,33 volte la Resolve di tabella della quarta terra (165)",
+   "page_as_found": "Steals destiny.",
+   "notes": [
+    {
+     "id": "ossa_nido",
+     "where": "ossa sul nido"
+    },
+    {
+     "id": "ombre_valichi",
+     "where": "ombre sui valichi"
+    },
+    {
+     "id": "silenzio_mondo",
+     "where": "silenzio sul mondo"
+    },
+    {
+     "id": "vento_improvviso",
+     "where": "vento improvviso"
+    },
+    {
+     "id": "charm_rule",
+     "where": "regola: un colpo al corpo trasforma per 10 s la testa dell'arma nel suo materiale grezzo (danno ×0,5); un colpo alle ali no"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A giant eagle with a lion's head.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "vetta_plana",
+       "where": "dalla vetta, quando plana"
+      },
+      {
+       "type": "fight",
+       "detail": "sopravvivere alla picchiata",
+       "where": "sopravvivere alla picchiata"
+      }
+     ],
+     "reveals": [
+      "outline:anzu_peak"
+     ]
+    },
+    {
+     "id": "nest",
+     "category": "place",
+     "kind": "seen",
+     "text": "It nests on the highest peaks.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "nido_tra_rocce_piu",
+       "where": "il nido tra le rocce più alte"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "ossa_nido",
+        "ombre_valichi"
+       ],
+       "where": "\"ossa sul nido\" + \"ombre sui valichi\""
+      }
+     ],
+     "reveals": [
+      "map_hint:anzu_nest"
+     ]
+    },
+    {
+     "id": "tablet",
+     "category": "tale",
+     "kind": "heard",
+     "text": "It stole the Tablet of Fates.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "racconto_furto",
+       "where": "il racconto del furto"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "silenzio_mondo",
+        "vento_improvviso"
+       ],
+       "where": "\"silenzio sul mondo\" + \"vento improvviso\""
+      }
+     ],
+     "reveals": [
+      "sense:anzu_wind"
+     ]
+    },
+    {
+     "id": "weapon_charm",
+     "category": "habit",
+     "kind": "heard",
+     "text": "Its charm turns weapons to raw stuff.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "cacciatore_ricorda_frecce_diventate",
+       "where": "il cacciatore che ricorda frecce diventate legno e piume"
+      },
+      {
+       "type": "fight",
+       "detail": "vedere l'arma trasformarsi",
+       "where": "vedere l'arma trasformarsi"
+      }
+     ],
+     "reveals": [
+      "warn:weapon_charm"
+     ]
+    },
+    {
+     "id": "wings_undo",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Only a strike to the wings undoes it.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchio_dice_dove_colpirlo",
+       "where": "il vecchio che dice dove colpirlo"
+      },
+      {
+       "type": "fight",
+       "detail": "ferire un'ala e vedere la fuga",
+       "where": "ferire un'ala e vedere la fuga"
+      }
+     ],
+     "reveals": [
+      "highlight_part:left_wing",
+      "highlight_part:right_wing"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "an_dive",
+      "an_wing_gust"
+     ],
+     "question": "Sopravvivere alla picchiata e capire che il corpo non va colpito",
+     "behaviour": "plana alto e scende solo per la picchiata"
+    },
+    {
+     "id": 2,
+     "line": "",
+     "enter_at": 0.5,
+     "attacks": [
+      "an_dive",
+      "an_wing_gust",
+      "an_talons"
+     ],
+     "question": "Colpire le ali quando si posa",
+     "behaviour": "si posa sul nido e attacca con gli artigli"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "an_dive",
+     "name": "Dive",
+     "damage": 26,
+     "poise_damage": 45,
+     "parryable": false,
+     "windup": 1.4,
+     "active": 0.5,
+     "recovery": 1.6,
+     "reach": 14,
+     "min_phase": 1,
+     "cooldown": 9,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: un'ombra che si allarga sul terreno e un grido",
+     "aim_cutoff": 0.8,
+     "defenses": [
+      "schivata laterale",
+      "copertura piena"
+     ],
+     "next": [
+      "an_talons",
+      "pausa"
+     ]
+    },
+    {
+     "id": "an_wing_gust",
+     "name": "Wing gust",
+     "damage": 8,
+     "poise_damage": 50,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 1.0,
+     "recovery": 1.1,
+     "reach": 12,
+     "min_phase": 1,
+     "cooldown": 8,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: le ali si sollevano e il vento cambia direzione; sui ponti spinge verso il vuoto",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "accucciarsi",
+      "lontano dal bordo"
+     ],
+     "next": [
+      "an_dive",
+      "pausa"
+     ]
+    },
+    {
+     "id": "an_talons",
+     "name": "Talon rake",
+     "damage": 20,
+     "poise_damage": 30,
+     "parryable": true,
+     "windup": 0.7,
+     "active": 0.3,
+     "recovery": 1.0,
+     "reach": 3,
+     "min_phase": 2,
+     "cooldown": 5,
+     "travel_speed": 0,
+     "hit_type": "slash",
+     "tell": "bianco, si para: si solleva sulle zampe e apre gli artigli",
+     "aim_cutoff": 0.4,
+     "defenses": [
+      "parata",
+      "schivata"
+     ],
+     "next": [
+      "an_wing_gust",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "left_wing",
+     "breakable": true,
+     "hp": 70,
+     "effect": "annulla l'incantesimo e lo fa cadere"
+    },
+    {
+     "id": "right_wing",
+     "breakable": true,
+     "hp": 70,
+     "effect": "annulla l'incantesimo e lo fa cadere"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "cut_wings",
+     "name": "Colpire le ali",
+     "trigger": "un colpo pesante a un'ala mentre è posato",
+     "resolve_pct": -25,
+     "stun_s": 4.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "cade dal nido e barcolla; l'incantesimo si spezza per 10 s",
+     "fact": null,
+     "signpost": "riga wings_undo: le ali evidenziate"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "anzu_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce o cade da un ponte",
+     "facts": {
+      "anzu_lost_hunt": true
+     },
+     "effect": "torna al nido con metà della Resolve persa"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "scylla",
+   "way": "trial",
+   "disposition": "hostile",
+   "size": "huge",
+   "land": 5,
+   "land_name": "Narrows",
+   "arena": "lo stretto tra le due rupi, dalla barca: la grotta da un lato, il gorgo dall'altro",
+   "rest_before": null,
+   "resolve": 180,
+   "page_as_found": "Takes sailors.",
+   "notes": [
+    {
+     "id": "segni_denti_remi_spezzati",
+     "where": "i segni di denti sui remi spezzati"
+    },
+    {
+     "id": "banchi_vuoti_barche_passate",
+     "where": "i banchi vuoti delle barche passate"
+    },
+    {
+     "id": "scelta_fatta_nello_stretto",
+     "where": "la scelta fatta nello stretto"
+    },
+    {
+     "id": "nota_margine_scritta_dopo",
+     "where": "la nota a margine scritta dopo il passaggio"
+    }
+   ],
+   "lines": [
+    {
+     "id": "necks",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Six long necks in a cave on the cliff. Three rows of teeth on every head.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "barca_colli_scendono",
+       "where": "dalla barca, quando i colli scendono"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "segni_denti_remi_spezzati",
+        "banchi_vuoti_barche_passate"
+       ],
+       "where": "i segni di denti sui remi spezzati + i banchi vuoti delle barche passate"
+      }
+     ],
+     "reveals": [
+      "outline:scylla_cave"
+     ]
+    },
+    {
+     "id": "whelp_voice",
+     "category": "habit",
+     "kind": "heard",
+     "text": "Her voice is like a whelp's.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "guaito_grotta_prima_scenda",
+       "where": "il guaito dalla grotta prima che scenda"
+      },
+      {
+       "type": "listen",
+       "source": "capitano_racconta_aver_sentito",
+       "where": "il capitano che racconta di aver sentito un cucciolo nella nebbia"
+      }
+     ],
+     "reveals": [
+      "warn:whelp_cry"
+     ]
+    },
+    {
+     "id": "takes_six",
+     "category": "fear_respect",
+     "kind": "seen",
+     "text": "No weapon wounds her. She takes six, always six.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "l_arpione_ancora_piantato",
+       "where": "l'arpione ancora piantato nel collo"
+      },
+      {
+       "type": "listen",
+       "source": "capitano_racconta_padre_dell",
+       "where": "il capitano racconta di suo padre e dell'arpione"
+      }
+     ],
+     "reveals": [
+      "warn:no_weapon"
+     ]
+    },
+    {
+     "id": "nymph",
+     "category": "tale",
+     "kind": "heard",
+     "text": "She was a nymph once. A jealous witch poisoned her water. A hero chose to lose six, to save the ship.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchia_riva_sottovento_racconta",
+       "where": "una vecchia della riva sottovento racconta la storia della ninfa"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "scelta_fatta_nello_stretto",
+        "nota_margine_scritta_dopo"
+       ],
+       "where": "la scelta fatta nello stretto + la nota a margine scritta dopo il passaggio"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:choose_side"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "trial_steps": [
+    {
+     "id": "approach",
+     "text": "La barca entra nello stretto; il guaito dalla grotta e il mare che gira si sentono insieme."
+    },
+    {
+     "id": "choose",
+     "text": "Scegliere da che parte passare. Sotto la rupe: sei uomini persi, barca e carico salvi. Vicino al gorgo: nessuno perso, carico e mezza barca persi."
+    },
+    {
+     "id": "note",
+     "text": "La scelta resta sulla pagina come nota a margine. Le armi non servono: ogni colpo è inutile."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "choose_side",
+     "name": "Scegliere il passaggio",
+     "trigger": "una delle due rotte, prima che i colli scendano",
+     "resolve_pct": -100,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "la barca passa",
+     "fact": "scylla_side",
+     "signpost": "riga takes_six"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "cliff",
+     "condition": "passare sotto la rupe",
+     "facts": {
+      "scylla_side": "cliff",
+      "scylla_catalogued": true
+     },
+     "effect": "sei marinai persi; la missione dei tamburi ha meno braccia"
+    },
+    {
+     "id": "whirlpool",
+     "condition": "passare vicino al gorgo",
+     "facts": {
+      "scylla_side": "whirlpool",
+      "scylla_catalogued": true
+     },
+     "effect": "carico perso: i materiali della barca vanno ricomprati"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "menehune",
+   "way": "trial",
+   "disposition": "benevolent",
+   "size": "small",
+   "land": 5,
+   "land_name": "Narrows",
+   "arena": "la foce del fiume di notte, con le due rive dove servono i tamburi",
+   "rest_before": null,
+   "resolve": 180,
+   "page_as_found": "Builds in one night.",
+   "notes": [
+    {
+     "id": "impronte_piccolissime_fango_fiume",
+     "where": "impronte piccolissime nel fango del fiume"
+    },
+    {
+     "id": "attrezzi_miniatura",
+     "where": "attrezzi in miniatura"
+    },
+    {
+     "id": "peschiera_incompiuta_lungo_fiume",
+     "where": "la peschiera incompiuta lungo il fiume"
+    },
+    {
+     "id": "pietre_lasciate_meta",
+     "where": "le pietre lasciate a metà"
+    },
+    {
+     "id": "cesti_vuoti_mattino",
+     "where": "i cesti vuoti al mattino"
+    },
+    {
+     "id": "briciole_lungo_canale",
+     "where": "le briciole lungo il canale"
+    }
+   ],
+   "lines": [
+    {
+     "id": "small_folk",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Small folk, like people, only very small.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "l_aiuto_discendente_durante",
+       "where": "con l'aiuto di un loro discendente, durante il lavoro"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_piccolissime_fango_fiume",
+        "attrezzi_miniatura"
+       ],
+       "where": "impronte piccolissime nel fango del fiume + attrezzi in miniatura"
+      }
+     ],
+     "reveals": [
+      "outline:menehune_work"
+     ]
+    },
+    {
+     "id": "before_dawn",
+     "category": "habit",
+     "kind": "seen",
+     "text": "They build in one night, and must finish before dawn.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "l_opera_finita_all",
+       "where": "l'opera finita all'alba dove la sera non c'era nulla"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "peschiera_incompiuta_lungo_fiume",
+        "pietre_lasciate_meta"
+       ],
+       "where": "la peschiera incompiuta lungo il fiume + le pietre lasciate a metà"
+      }
+     ],
+     "reveals": [
+      "sense:menehune_dawn"
+     ]
+    },
+    {
+     "id": "food_pay",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "They take food as pay, most of all small river shrimp.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "discendente_lascia_cesti_gamberi",
+       "where": "un discendente che lascia cesti di gamberi sulla roccia"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "cesti_vuoti_mattino",
+        "briciole_lungo_canale"
+       ],
+       "where": "i cesti vuoti al mattino + le briciole lungo il canale"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:pay_shrimp"
+     ]
+    },
+    {
+     "id": "descendants",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Only their own descendants can see them, and hear their hum.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "brusio_voci_notte_vicino",
+       "where": "il brusio delle voci di notte, vicino al fiume"
+      },
+      {
+       "type": "listen",
+       "source": "famiglia_riva_racconta_suoi",
+       "where": "una famiglia della riva che racconta dei suoi antenati"
+      }
+     ],
+     "reveals": [
+      "map_hint:menehune_hum"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "trial_steps": [
+    {
+     "id": "find",
+     "text": "Seguire il brusio lungo il fiume con un loro discendente."
+    },
+    {
+     "id": "pay",
+     "text": "Portare cibo, soprattutto gamberi d'acqua dolce, prima del tramonto."
+    },
+    {
+     "id": "guard",
+     "text": "Proteggere la notte: tre curiosi con le lanterne arrivano dalla riva; vanno fermati o portati via senza luce. Il lavoro dura 4 minuti di gioco."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "pay_shrimp",
+     "name": "La paga in gamberi",
+     "trigger": "lasciare il cesto sulla roccia prima del tramonto",
+     "resolve_pct": -30,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il brusio comincia",
+     "fact": null,
+     "signpost": "riga food_pay"
+    },
+    {
+     "id": "guard_night",
+     "name": "Proteggere la notte",
+     "trigger": "nessuna luce entro 15 m dal cantiere per tutto il lavoro",
+     "resolve_pct": -70,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "all'alba i tamburi sono finiti",
+     "fact": null,
+     "signpost": "riga before_dawn"
+    }
+   ],
+   "offences": [
+    {
+     "id": "bring_light",
+     "trigger": "portare una luce accesa vicino al cantiere",
+     "resolve_pct": 70,
+     "effect": "il brusio si ferma di colpo: se ne vanno e il lavoro resta a metà",
+     "fact": "menehune_left"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "built",
+     "condition": "Resolve a zero: tamburi finiti",
+     "facts": {
+      "menehune_built": true,
+      "menehune_catalogued": true
+     },
+     "effect": "i tamburi su entrambe le rive per l'eclissi del Bakunawa"
+    },
+    {
+     "id": "half",
+     "condition": "offesa bring_light",
+     "facts": {
+      "menehune_left": true
+     },
+     "effect": "lavoro a metà: si riprova la notte dopo con un nuovo cesto"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "qalupalik",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "humanoid",
+   "land": 6,
+   "land_name": "Floe",
+   "arena": "il bordo della banchisa, con crepe e un campo a 40 m dal mare",
+   "rest_before": null,
+   "resolve": 195,
+   "poise": 60,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "soft",
+   "defense": 35,
+   "page_as_found": "Under the ice. Takes children.",
+   "notes": [
+    {
+     "id": "impronte_piccole_fermano_bordo",
+     "where": "impronte piccole che si fermano al bordo"
+    },
+    {
+     "id": "buco_ghiaccio_richiuso",
+     "where": "un buco nel ghiaccio richiuso"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Shaped like a person. A big hood. Long trailing strands, and claws.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "affiora_crepa",
+       "where": "quando affiora da una crepa"
+      },
+      {
+       "type": "fight",
+       "detail": "vederlo da vicino dopo una presa evitata",
+       "where": "vederlo da vicino dopo una presa evitata"
+      }
+     ],
+     "reveals": [
+      "highlight_part:hood"
+     ]
+    },
+    {
+     "id": "knock",
+     "category": "habit",
+     "kind": "heard",
+     "text": "Before you see it, you hear it knock on the ice.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "rimbombo_sotto_lastre",
+       "where": "il rimbombo sotto le lastre"
+      },
+      {
+       "type": "listen",
+       "source": "madre_campo_chiama_via",
+       "where": "una madre del campo che chiama via i figli dal bordo"
+      }
+     ],
+     "reveals": [
+      "warn:ice_knock"
+     ]
+    },
+    {
+     "id": "takes_children",
+     "category": "tale",
+     "kind": "heard",
+     "text": "It takes those who play near the edge, and carries them under the sea.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "anziani_campo",
+       "where": "gli anziani del campo"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_piccole_fermano_bordo",
+        "buco_ghiaccio_richiuso"
+       ],
+       "where": "impronte piccole che si fermano al bordo + un buco nel ghiaccio richiuso"
+      }
+     ],
+     "reveals": [
+      "map_hint:qalupalik_edge"
+     ]
+    },
+    {
+     "id": "false_animal",
+     "category": "habit",
+     "kind": "seen",
+     "text": "Sometimes it looks like an animal, to lure you close.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "animale_lascia_tracce",
+       "where": "un animale che non lascia tracce"
+      },
+      {
+       "type": "fight",
+       "detail": "colpire l'esca la fa sparire in acqua",
+       "where": "colpire l'esca la fa sparire in acqua"
+      }
+     ],
+     "reveals": [
+      "sense:false_animal"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "qa_knock",
+      "qa_grab",
+      "qa_lure"
+     ],
+     "question": "Stare lontano dal bordo e non seguire l'esca",
+     "behaviour": "bussa sotto il ghiaccio; affiora solo per afferrare"
+    },
+    {
+     "id": 2,
+     "line": "",
+     "enter_at": 0.5,
+     "attacks": [
+      "qa_grab",
+      "qa_drag"
+     ],
+     "question": "Liberarsi prima dell'acqua e trascinarlo fuori",
+     "behaviour": "esce a metà dalla crepa e trascina"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "qa_knock",
+     "name": "Knock on the ice",
+     "damage": 0,
+     "poise_damage": 10,
+     "parryable": false,
+     "windup": 1.5,
+     "active": 0.2,
+     "recovery": 1.0,
+     "reach": 0,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "segnale sonoro: un rimbombo sordo sotto i piedi e la neve che salta, con sottotitolo",
+     "aim_cutoff": 0.0,
+     "defenses": [
+      "allontanarsi dal bordo"
+     ],
+     "next": [
+      "qa_grab"
+     ]
+    },
+    {
+     "id": "qa_grab",
+     "name": "Grab from a crack",
+     "damage": 14,
+     "poise_damage": 30,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 0.4,
+     "recovery": 1.2,
+     "reach": 3,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: filamenti che affiorano e il ghiaccio che si incrina a raggiera",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "arretrare",
+      "colpire le mani se presi"
+     ],
+     "next": [
+      "qa_drag",
+      "pausa"
+     ]
+    },
+    {
+     "id": "qa_drag",
+     "name": "Drag under",
+     "damage": 18,
+     "poise_damage": 40,
+     "parryable": false,
+     "windup": 0.8,
+     "active": 2.0,
+     "recovery": 1.4,
+     "reach": 3,
+     "min_phase": 2,
+     "cooldown": 10,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da liberarsi: il cappuccio si apre; Wren scivola verso l'acqua a 1 m/s",
+     "aim_cutoff": 0.0,
+     "defenses": [
+      "colpi alle mani",
+      "schivata per spezzare la presa"
+     ],
+     "next": [
+      "pausa"
+     ]
+    },
+    {
+     "id": "qa_lure",
+     "name": "False animal",
+     "damage": 0,
+     "poise_damage": 0,
+     "parryable": false,
+     "windup": 2.0,
+     "active": 6.0,
+     "recovery": 1.0,
+     "reach": 0,
+     "min_phase": 1,
+     "cooldown": 20,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "esca: un animale che non lascia tracce, o le lascia solo verso l'acqua",
+     "aim_cutoff": 0.0,
+     "defenses": [
+      "non seguirlo",
+      "colpirlo"
+     ],
+     "next": [
+      "qa_grab"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "strands",
+     "breakable": true,
+     "hp": 50,
+     "effect": "la presa è più lenta (preparazione +0,3 s)"
+    },
+    {
+     "id": "hood",
+     "breakable": true,
+     "hp": 60,
+     "effect": "non può più trascinare sotto"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "drag_out",
+     "name": "Trascinarlo sul ghiaccio",
+     "trigger": "colpo pesante mentre è a metà fuori dalla crepa, poi tirarlo lontano dall'acqua",
+     "resolve_pct": -40,
+     "stun_s": 4.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "lontano dall'acqua si affloscia",
+     "fact": null,
+     "signpost": "riga takes_children: il campo lontano dal bordo"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "qalupalik_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce o finisce in acqua",
+     "facts": {
+      "qalupalik_lost_hunt": true
+     },
+     "effect": "torna sotto il ghiaccio con metà della Resolve persa"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "mahaha",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "small",
+   "land": 6,
+   "land_name": "Floe",
+   "arena": "una distesa nella tormenta con un ruscello che non gela",
+   "rest_before": null,
+   "resolve": 195,
+   "poise": 45,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "soft",
+   "defense": 35,
+   "page_as_found": "Laughs. Kills.",
+   "notes": [
+    {
+     "id": "impronte_nude_fermano_ruscello",
+     "where": "impronte nude che si fermano a un ruscello"
+    },
+    {
+     "id": "nessuna_riparte",
+     "where": "nessuna che riparte"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Small. A wicked grin, long fingers, razor claws. Barefoot in the snow.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "crinale_neve_prima_avventi",
+       "where": "sul crinale di neve prima che si avventi"
+      },
+      {
+       "type": "fight",
+       "detail": "vederlo da vicino dopo un solletico evitato",
+       "where": "vederlo da vicino dopo un solletico evitato"
+      }
+     ],
+     "reveals": [
+      "highlight_part:long_fingers"
+     ]
+    },
+    {
+     "id": "laugh_wind",
+     "category": "habit",
+     "kind": "heard",
+     "text": "You hear it laugh on the wind before it comes.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "risatina_tormenta",
+       "where": "la risatina nella tormenta"
+      },
+      {
+       "type": "listen",
+       "source": "viandante_campo_viaggia_piu",
+       "where": "un viandante del campo che non viaggia più da solo"
+      }
+     ],
+     "reveals": [
+      "warn:wind_laugh"
+     ]
+    },
+    {
+     "id": "tickles",
+     "category": "habit",
+     "kind": "heard",
+     "text": "It tickles its victims until they die laughing.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "anziani_campo",
+       "where": "gli anziani del campo"
+      },
+      {
+       "type": "fight",
+       "detail": "il solletico che toglie il fiato durante lo scontro",
+       "where": "il solletico che toglie il fiato durante lo scontro"
+      }
+     ],
+     "reveals": [
+      "sense:mahaha_close"
+     ]
+    },
+    {
+     "id": "last_drink",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Ask it for one last drink at the water. When it bends, push it in.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "racconto_degli_anziani_su",
+       "where": "il racconto degli anziani su come sfuggirgli"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_nude_fermano_ruscello",
+        "nessuna_riparte"
+       ],
+       "where": "impronte nude che si fermano a un ruscello + nessuna che riparte"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:last_drink"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "ma_tickle",
+      "ma_rake"
+     ],
+     "question": "Seguire la risata e non farsi prendere",
+     "behaviour": "gira intorno a Wren nella tormenta; la risata viene da una direzione sola"
+    },
+    {
+     "id": 2,
+     "line": "",
+     "enter_at": 0.5,
+     "attacks": [
+      "ma_tickle",
+      "ma_rake"
+     ],
+     "question": "Portarlo al ruscello",
+     "behaviour": "si avvicina di più e attacca più spesso"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "ma_tickle",
+     "name": "Tickle",
+     "damage": 6,
+     "poise_damage": 30,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 0.8,
+     "recovery": 1.1,
+     "reach": 2.5,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: le dita si allargano e si muovono; la risata vicinissima",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "scarto"
+     ],
+     "next": [
+      "ma_rake",
+      "pausa"
+     ]
+    },
+    {
+     "id": "ma_rake",
+     "name": "Claw rake",
+     "damage": 16,
+     "poise_damage": 20,
+     "parryable": true,
+     "windup": 0.5,
+     "active": 0.2,
+     "recovery": 0.9,
+     "reach": 2,
+     "min_phase": 1,
+     "cooldown": 4,
+     "travel_speed": 0,
+     "hit_type": "slash",
+     "tell": "bianco, si para: si accovaccia e il ghigno si allarga",
+     "aim_cutoff": 0.3,
+     "defenses": [
+      "parata",
+      "schivata"
+     ],
+     "next": [
+      "ma_tickle",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "long_fingers",
+     "breakable": true,
+     "hp": 40,
+     "effect": "niente più solletico"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "break_fingers",
+     "name": "Spezzare le dita",
+     "trigger": "colpo pesante alle dita lunghe mentre prova il solletico",
+     "resolve_pct": -25,
+     "stun_s": 3.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "le unghie si spezzano e barcolla",
+     "fact": null,
+     "signpost": "riga tickles: le dita evidenziate"
+    },
+    {
+     "id": "last_drink",
+     "name": "L'ultimo sorso",
+     "trigger": "dialogo: chiedergli un ultimo sorso insieme al ruscello; quando si china, spingerlo",
+     "resolve_pct": -100,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": "mahaha.last_drink",
+     "effect": "finisce nella corrente: lo scontro si chiude",
+     "fact": null,
+     "signpost": "riga last_drink"
+    },
+    {
+     "id": "not_alone",
+     "name": "Non viaggiare da soli",
+     "trigger": "camminare con un compagno del campo",
+     "resolve_pct": -20,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "attacca la metà delle volte",
+     "fact": null,
+     "signpost": "riga laugh_wind"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "pushed",
+     "condition": "Resolve a zero con l'ultimo sorso",
+     "facts": {
+      "mahaha_catalogued": true,
+      "mahaha_pushed": true
+     }
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "mahaha_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "mahaha_lost_hunt": true
+     },
+     "effect": "torna nella tormenta con metà della Resolve persa"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "stallo",
+   "way": "trial",
+   "disposition": "hostile",
+   "size": "large",
+   "land": 6,
+   "land_name": "Floe",
+   "arena": "un lago gelato con crinali, una tana e una spada di gigante piantata nel ghiaccio",
+   "rest_before": null,
+   "resolve": 195,
+   "poise": 110,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "tough",
+   "defense": 35,
+   "page_as_found": "Giant. Eats men.",
+   "notes": [
+    {
+     "id": "spada_gigante_ghiaccio",
+     "where": "una spada di gigante nel ghiaccio"
+    },
+    {
+     "id": "lago_verde_senza_pesci",
+     "where": "un lago verde senza pesci"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Half man, half troll, far bigger than a man. He often carries a sword.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "dietro_crinale_attraversa_lago",
+       "where": "da dietro un crinale mentre attraversa il lago"
+      },
+      {
+       "type": "fight",
+       "detail": "vederlo da vicino durante un fendente schivato",
+       "where": "vederlo da vicino durante un fendente schivato"
+      }
+     ],
+     "reveals": [
+      "highlight_part:sword_grip"
+     ]
+    },
+    {
+     "id": "quick_anger",
+     "category": "habit",
+     "kind": "seen",
+     "text": "He hates people and eats them. He is quick to anger and slow to think.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "vede_infuriarsi_provocazione",
+       "where": "lo si vede infuriarsi per una provocazione"
+      },
+      {
+       "type": "listen",
+       "source": "cacciatori_campo_evitano",
+       "where": "i cacciatori del campo, che lo evitano"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:enrage_and_trick"
+     ]
+    },
+    {
+     "id": "seer",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Some of his kind can see what is coming.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchio_racconta_inganno_fallito",
+       "where": "un vecchio che racconta un inganno fallito"
+      },
+      {
+       "type": "fight",
+       "detail": "vederlo prevedere una mossa ovvia",
+       "where": "vederlo prevedere una mossa ovvia"
+      }
+     ],
+     "reveals": [
+      "warn:seer"
+     ]
+    },
+    {
+     "id": "small_clever",
+     "category": "tale",
+     "kind": "heard",
+     "text": "The small, clever one always beats him, once with his own sword.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "racconto_bambini_campo",
+       "where": "il racconto per i bambini del campo"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "spada_gigante_ghiaccio",
+        "lago_verde_senza_pesci"
+       ],
+       "where": "una spada di gigante nel ghiaccio + un lago verde senza pesci"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:own_sword"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "st_overhead",
+      "st_sweep",
+      "st_stomp"
+     ],
+     "question": "Farlo infuriare, poi ingannarlo; se si lotta, togliergli la spada",
+     "behaviour": "cammina sul lago; prevede le mosse ovvie (si ferma e tocca il sacchetto)"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "st_overhead",
+     "name": "Overhead cut",
+     "damage": 28,
+     "poise_damage": 50,
+     "parryable": false,
+     "windup": 1.3,
+     "active": 0.4,
+     "recovery": 1.8,
+     "reach": 4,
+     "min_phase": 1,
+     "cooldown": 7,
+     "travel_speed": 0,
+     "hit_type": "slash",
+     "tell": "rosso, da schivare: la solleva con due mani sopra la testa, si sente il ringhio; può restare piantata nel ghiaccio",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "scarto"
+     ],
+     "next": [
+      "st_sweep",
+      "pausa"
+     ]
+    },
+    {
+     "id": "st_sweep",
+     "name": "Wide sweep",
+     "damage": 22,
+     "poise_damage": 35,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 0.4,
+     "recovery": 1.1,
+     "reach": 4.5,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "slash",
+     "tell": "rosso, da schivare: le spalle girano all'indietro",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "abbassarsi",
+      "salto"
+     ],
+     "next": [
+      "st_overhead",
+      "st_stomp"
+     ]
+    },
+    {
+     "id": "st_stomp",
+     "name": "Rage stomp",
+     "damage": 14,
+     "poise_damage": 40,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 0.6,
+     "recovery": 1.3,
+     "reach": 5,
+     "min_phase": 1,
+     "cooldown": 10,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: il volto diventa rosso e urla; crepe nel ghiaccio intorno",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "uscire dal cerchio"
+     ],
+     "next": [
+      "st_overhead",
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "sword_grip",
+     "breakable": true,
+     "hp": 60,
+     "effect": "la spada cade: si può raccogliere"
+    }
+   ],
+   "trial_steps": [
+    {
+     "id": "enrage",
+     "text": "Farlo arrabbiare con una provocazione: perde la vista del futuro mentre è furioso (12 s)."
+    },
+    {
+     "id": "trick",
+     "text": "Durante la rabbia, un inganno: una falsa pista, un tranello sul ghiaccio sottile. Un inganno ovvio fuori dalla rabbia non funziona: lo prevede."
+    },
+    {
+     "id": "sword",
+     "text": "Togliergli la spada (colpire le mani o farla piantare nel ghiaccio) e usarla contro di lui."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "enrage_and_trick",
+     "name": "Rabbia e inganno",
+     "trigger": "un inganno riuscito durante la rabbia (falsa pista, ghiaccio sottile)",
+     "resolve_pct": -30,
+     "stun_s": 3.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "cade nel tranello e ruggisce",
+     "fact": null,
+     "signpost": "riga quick_anger",
+     "path": "prova"
+    },
+    {
+     "id": "own_sword",
+     "name": "La sua spada",
+     "trigger": "raccogliere la spada caduta e colpirlo una volta",
+     "resolve_pct": -100,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": "stallo.small_clever",
+     "effect": "si arrende come nel racconto: la prova si chiude",
+     "fact": null,
+     "signpost": "riga small_clever",
+     "path": "prova o lotta"
+    }
+   ],
+   "offences": [
+    {
+     "id": "obvious_trick",
+     "trigger": "un inganno fuori dalla rabbia",
+     "resolve_pct": 15,
+     "effect": "lo prevede: si ferma e guarda dove Wren andrà, poi colpisce lì",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "tricked",
+     "condition": "Resolve a zero con gli inganni o la spada",
+     "facts": {
+      "stallo_tricked": true,
+      "stallo_catalogued": true
+     }
+    },
+    {
+     "id": "caught",
+     "condition": "Resolve a zero con la lotta e formula tenuta 2 s",
+     "facts": {
+      "stallo_catalogued": true
+     }
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "stallo_lost": true
+     },
+     "effect": "torna alla tana con metà della Resolve persa"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "selkie",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "humanoid",
+   "land": 6,
+   "land_name": "Floe",
+   "arena": "una spiaggia isolata di ghiaccio e scogli, e un villaggio della costa con una cassa chiusa",
+   "rest_before": null,
+   "resolve": 195,
+   "page_as_found": "Seal by sea. Woman by land.",
+   "notes": [
+    {
+     "id": "impronte_foca_finiscono_impronte",
+     "where": "impronte di foca che finiscono e impronte di piedi che cominciano"
+    },
+    {
+     "id": "pelle_foca_chiusa_cassa",
+     "where": "una pelle di foca chiusa in una cassa"
+    },
+    {
+     "id": "donna_guarda_sempre_mare",
+     "where": "la donna che guarda sempre il mare"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "In the sea, a seal. Without her skin, a person, very fair.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "spiaggia_isolata_notte_danza",
+       "where": "sulla spiaggia isolata, di notte, quando danza"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_foca_finiscono_impronte"
+       ],
+       "where": "impronte di foca che finiscono e impronte di piedi che cominciano"
+      }
+     ],
+     "reveals": [
+      "outline:selkie_beach"
+     ]
+    },
+    {
+     "id": "cannot_return",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Without her skin she cannot go back to the sea.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchia_parla_moglie_venuta",
+       "where": "una vecchia che parla di una moglie venuta dal mare"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "pelle_foca_chiusa_cassa",
+        "donna_guarda_sempre_mare"
+       ],
+       "where": "una pelle di foca chiusa in una cassa + la donna che guarda sempre il mare"
+      }
+     ],
+     "reveals": [
+      "map_hint:selkie_chest"
+     ]
+    },
+    {
+     "id": "webbed_hands",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Her children sometimes have webs between their fingers.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "mani_bambino_villaggio",
+       "where": "le mani di un bambino del villaggio"
+      },
+      {
+       "type": "listen",
+       "source": "altre_madri_parlano_bassa",
+       "where": "le altre madri che ne parlano a bassa voce"
+      }
+     ],
+     "reveals": [
+      "sense:webbed_hands"
+     ]
+    },
+    {
+     "id": "goes_back",
+     "category": "tale",
+     "kind": "heard",
+     "text": "When she finds her skin, she goes back, and leaves them on the shore.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "storia_pescatore_nascose_pelle",
+       "where": "la storia del pescatore che nascose la pelle"
+      },
+      {
+       "type": "observe",
+       "clue": "scelta_patto_pelle_torna",
+       "where": "la scelta del patto, quando la pelle torna a lei"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:return_skin"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "tale_actions": [
+    {
+     "id": "keep_distance",
+     "name": "Non toccare la pelle",
+     "trigger": "avvicinarla restando lontano dalla roccia con la pelle",
+     "resolve_pct": -30,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "smette di guardare la pelle e ascolta",
+     "fact": null,
+     "signpost": "riga cannot_return"
+    },
+    {
+     "id": "return_skin",
+     "name": "Restituire la pelle",
+     "trigger": "trovare la pelle nascosta nel villaggio e riportarla",
+     "resolve_pct": -70,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "torna in mare e lascia chi l'aveva tenuta sulla riva",
+     "fact": "selkie_skin",
+     "signpost": "riga goes_back"
+    }
+   ],
+   "offences": [
+    {
+     "id": "touch_skin",
+     "trigger": "andare verso la roccia della pelle",
+     "resolve_pct": 30,
+     "effect": "afferra la pelle e torna in mare per la notte",
+     "fact": null
+    },
+    {
+     "id": "keep_skin",
+     "trigger": "tenere la pelle per sé",
+     "resolve_pct": 100,
+     "effect": "il patto si rompe: non si mostra più",
+     "fact": "selkie_skin_kept"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "returned",
+     "condition": "pelle restituita",
+     "facts": {
+      "selkie_skin": "returned",
+      "selkie_catalogued": true
+     },
+     "effect": "la famiglia del pescatore resta sola; il villaggio ne parla nelle missioni"
+    },
+    {
+     "id": "left",
+     "condition": "pelle lasciata nella cassa",
+     "facts": {
+      "selkie_skin": "left"
+     },
+     "effect": "la selkie resta sulla terra e guarda il mare; la pagina si completa con le righe raccolte"
+    },
+    {
+     "id": "broken",
+     "condition": "pelle tenuta per sé",
+     "facts": {
+      "selkie_skin": "kept"
+     },
+     "effect": "non si mostra più"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "lamassu",
+   "way": "trial",
+   "disposition": "benevolent",
+   "size": "large",
+   "land": 7,
+   "land_name": "Scrivenhold",
+   "arena": "la grande porta di Scrivenhold, i due guardiani ai lati",
+   "rest_before": null,
+   "resolve": 210,
+   "page_as_found": "Guards the gate.",
+   "notes": [
+    {
+     "id": "piume_scolpite_pilastri",
+     "where": "le piume scolpite sui pilastri"
+    },
+    {
+     "id": "statue_gemelle_nei_cortili",
+     "where": "le statue gemelle nei cortili dei palazzi"
+    },
+    {
+     "id": "impronte_ferme_davanti_quelle",
+     "where": "le impronte ferme davanti e quelle in cammino di lato"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A winged bull with a bearded human face and a horned cap.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "vicino_davanti_porta",
+       "where": "da vicino, davanti alla porta"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "piume_scolpite_pilastri",
+        "statue_gemelle_nei_cortili"
+       ],
+       "where": "le piume scolpite sui pilastri + le statue gemelle nei cortili dei palazzi"
+      }
+     ],
+     "reveals": [
+      "outline:lamassu_gate"
+     ]
+    },
+    {
+     "id": "five_legs",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "From the front it stands. From the side it walks.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "girargli_intorno_contare_cinque",
+       "where": "girargli intorno e contare cinque zampe"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_ferme_davanti_quelle"
+       ],
+       "where": "le impronte ferme davanti e quelle in cammino di lato"
+      }
+     ],
+     "reveals": [
+      "sense:five_legs"
+     ]
+    },
+    {
+     "id": "pair",
+     "category": "place",
+     "kind": "seen",
+     "text": "Always one of a pair, on each side of a gate.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "ogni_grande_porta_ha",
+       "where": "ogni grande porta ne ha due"
+      },
+      {
+       "type": "listen",
+       "source": "guardie_porta_parlano_coppia",
+       "where": "le guardie della porta che ne parlano come di una coppia"
+      }
+     ],
+     "reveals": [
+      "map_hint:lamassu_gates"
+     ]
+    },
+    {
+     "id": "never_without_cause",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "It never attacks without cause.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "mercante_fu_respinto_senza",
+       "where": "un mercante che fu respinto senza un graffio"
+      },
+      {
+       "type": "observe",
+       "clue": "lasciano_passare_minaccia_citta",
+       "where": "come lasciano passare chi non minaccia la città"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:whole_page"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "trial_steps": [
+    {
+     "id": "approach",
+     "text": "Avvicinarsi a mani vuote e lentamente."
+    },
+    {
+     "id": "page",
+     "text": "Mostrare una pagina intera (una pagina completa del Bestiario)."
+    },
+    {
+     "id": "questions",
+     "text": "Rispondere alle domande dei due guardiani con gli appunti, senza mentire."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "empty_hands",
+     "name": "A mani vuote",
+     "trigger": "arrivare alla porta camminando, con le armi riposte",
+     "resolve_pct": -20,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "le lampade sui volti restano accese",
+     "fact": null,
+     "signpost": "riga never_without_cause"
+    },
+    {
+     "id": "whole_page",
+     "name": "La pagina intera",
+     "trigger": "mostrare una pagina completa",
+     "resolve_pct": -50,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "abbassano la testa",
+     "fact": null,
+     "signpost": "riga never_without_cause"
+    },
+    {
+     "id": "true_answers",
+     "name": "Risposte vere",
+     "trigger": "ogni risposta sostenuta da un appunto",
+     "resolve_pct": -15,
+     "stun_s": 0.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "una delle ali si richiude",
+     "fact": null,
+     "signpost": "riga pair"
+    }
+   ],
+   "offences": [
+    {
+     "id": "threat",
+     "trigger": "correre verso la porta o sguainare un'arma",
+     "resolve_pct": 50,
+     "effect": "le ali si aprono appena e le lampade si spengono: la porta resta chiusa, Wren respinto ma non ferito",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "passed",
+     "condition": "Resolve a zero",
+     "facts": {
+      "lamassu_passed": true,
+      "lamassu_catalogued": true
+     },
+     "effect": "la porta si apre"
+    },
+    {
+     "id": "tunnels",
+     "condition": "porta chiusa, ma il patto del munaciello è stretto",
+     "facts": {
+      "lamassu_bypassed": true
+     },
+     "effect": "si entra dai cunicoli; la pagina si completa dopo, in città"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "munaciello",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "small",
+   "land": 7,
+   "land_name": "Scrivenhold",
+   "arena": "i vicoli e i pozzi di Scrivenhold, di notte",
+   "rest_before": null,
+   "resolve": 210,
+   "page_as_found": "Hides things.",
+   "notes": [
+    {
+     "id": "case_monete",
+     "where": "le case con le monete"
+    },
+    {
+     "id": "case_oggetti_spariti",
+     "where": "le case con gli oggetti spariti"
+    },
+    {
+     "id": "impronte_piccole_bordo_pozzo",
+     "where": "impronte piccole sul bordo del pozzo"
+    },
+    {
+     "id": "cunicolo_dietro_cantina",
+     "where": "il cunicolo dietro la cantina"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A little man in a friar's habit, with a hood.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "all_imbocco_pozzo_notte",
+       "where": "all'imbocco di un pozzo, di notte"
+      },
+      {
+       "type": "listen",
+       "source": "bambino_ha_visto_vicolo",
+       "where": "un bambino che lo ha visto nel vicolo"
+      }
+     ],
+     "reveals": [
+      "outline:munaciello_well"
+     ]
+    },
+    {
+     "id": "red_black_hood",
+     "category": "habit",
+     "kind": "seen",
+     "text": "Red hood, good luck. Black hood, trouble.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "cappuccio_cambia_colore_secondo",
+       "where": "il cappuccio cambia colore secondo come lo si tratta"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "case_monete",
+        "case_oggetti_spariti"
+       ],
+       "where": "le case con le monete + le case con gli oggetti spariti"
+      }
+     ],
+     "reveals": [
+      "sense:hood_colour"
+     ]
+    },
+    {
+     "id": "wells",
+     "category": "place",
+     "kind": "heard",
+     "text": "He comes in through wells and the tunnels under the houses.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchio_custode_pozzi",
+       "where": "un vecchio custode dei pozzi"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_piccole_bordo_pozzo",
+        "cunicolo_dietro_cantina"
+       ],
+       "where": "impronte piccole sul bordo del pozzo + il cunicolo dietro la cantina"
+      }
+     ],
+     "reveals": [
+      "map_hint:munaciello_tunnels"
+     ]
+    },
+    {
+     "id": "speaks_loses",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Whoever speaks of him loses his favour.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "donna_tempo_trovava_monete",
+       "where": "una donna che un tempo trovava monete e ora non più"
+      },
+      {
+       "type": "observe",
+       "clue": "cosa_succede_qualcuno_parla",
+       "where": "cosa succede quando qualcuno parla di lui ad alta voce"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:keep_secret"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "tale_actions": [
+    {
+     "id": "keep_secret",
+     "name": "Tenere il segreto",
+     "trigger": "rispondere senza nominarlo alle tre domande degli abitanti su chi lascia le monete",
+     "resolve_pct": -60,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il cappuccio resta rosso",
+     "fact": "munaciello_secret",
+     "signpost": "riga speaks_loses"
+    },
+    {
+     "id": "return_object",
+     "name": "Il servizio",
+     "trigger": "rimettere al suo posto l'oggetto nascosto, senza dire chi l'ha preso",
+     "resolve_pct": -40,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "lascia una moneta sul davanzale di Wren",
+     "fact": null,
+     "signpost": "riga red_black_hood"
+    }
+   ],
+   "offences": [
+    {
+     "id": "speak_of_him",
+     "trigger": "parlare di lui a qualcuno",
+     "resolve_pct": 100,
+     "effect": "il cappuccio diventa nero e sparisce nel pozzo: nasconde gli oggetti di Wren",
+     "fact": "munaciello_betrayed"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero con il segreto e il servizio",
+     "facts": {
+      "munaciello_pact": true
+     },
+     "effect": "apre i cunicoli sotto le case: la via alternativa per la porta di Scrivenhold"
+    },
+    {
+     "id": "betrayed",
+     "condition": "offesa speak_of_him",
+     "facts": {
+      "munaciello_betrayed": true
+     },
+     "effect": "nasconde un consumabile a ogni sosta in città"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "baku",
+   "way": "trial",
+   "disposition": "benevolent",
+   "size": "large",
+   "land": 7,
+   "land_name": "Scrivenhold",
+   "arena": "una casa dove un bambino si sveglia urlando, di notte",
+   "rest_before": null,
+   "resolve": 210,
+   "page_as_found": "Eats dreams.",
+   "notes": [
+    {
+     "id": "impronte_tigre_sotto_finestra",
+     "where": "le impronte di tigre sotto la finestra"
+    },
+    {
+     "id": "peli_scuri_soffici_davanzale",
+     "where": "peli scuri e soffici sul davanzale"
+    },
+    {
+     "id": "casa_dove_chiamano_ogni",
+     "where": "la casa dove lo chiamano ogni notte"
+    },
+    {
+     "id": "abitanti_spenti_senza_desideri",
+     "where": "gli abitanti spenti e senza desideri"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A bear's body, an elephant's trunk and tusks, a tiger's paws, an ox's tail.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "soglia_mangia_incubo",
+       "where": "dalla soglia, mentre mangia un incubo"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_tigre_sotto_finestra",
+        "peli_scuri_soffici_davanzale"
+       ],
+       "where": "le impronte di tigre sotto la finestra + peli scuri e soffici sul davanzale"
+      }
+     ],
+     "reveals": [
+      "outline:baku_room"
+     ]
+    },
+    {
+     "id": "sleeper_calls",
+     "category": "habit",
+     "kind": "seen",
+     "text": "It comes when a sleeper calls it, and swallows the nightmare.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "chiamarlo_bambino_guardare",
+       "where": "chiamarlo per un bambino e guardare"
+      },
+      {
+       "type": "listen",
+       "source": "madre_parla_amico",
+       "where": "una madre che ne parla come di un amico"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:call_once"
+     ]
+    },
+    {
+     "id": "never_harms",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "It never harms people.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "anziani_villaggio",
+       "where": "gli anziani del villaggio"
+      },
+      {
+       "type": "observe",
+       "clue": "passa_accanto_dorme_senza",
+       "where": "passa accanto a chi dorme senza svegliarlo"
+      }
+     ],
+     "reveals": [
+      "sense:baku_gentle"
+     ]
+    },
+    {
+     "id": "eats_hopes",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Call it too often, and it eats your hopes too.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "uomo_sogna_piu_nulla",
+       "where": "un uomo che non sogna più nulla"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "casa_dove_chiamano_ogni",
+        "abitanti_spenti_senza_desideri"
+       ],
+       "where": "la casa dove lo chiamano ogni notte + gli abitanti spenti e senza desideri"
+      }
+     ],
+     "reveals": [
+      "warn:eats_hopes"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "trial_steps": [
+    {
+     "id": "find",
+     "text": "Trovare chi ha davvero un incubo (la casa dove nessuno dorme)."
+    },
+    {
+     "id": "call",
+     "text": "Chiamarlo una volta sola, per un altro."
+    },
+    {
+     "id": "let_eat",
+     "text": "Lasciarlo mangiare senza interromperlo e senza seguirlo quando se ne va."
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "call_once",
+     "name": "Chiamarlo una volta",
+     "trigger": "chiamarlo per il bambino, una volta nella notte",
+     "resolve_pct": -50,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "arriva e mangia l'incubo",
+     "fact": null,
+     "signpost": "riga sleeper_calls"
+    },
+    {
+     "id": "let_go",
+     "name": "Lasciarlo andare",
+     "trigger": "non seguirlo per 20 s dopo che ha mangiato",
+     "resolve_pct": -50,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "si volta sulla soglia e si lascia guardare",
+     "fact": null,
+     "signpost": "riga never_harms"
+    }
+   ],
+   "offences": [
+    {
+     "id": "call_again",
+     "trigger": "chiamarlo di nuovo o per sé",
+     "resolve_pct": 50,
+     "effect": "la proboscide si allunga anche dopo l'incubo e la fumata diventa d'oro: mangia un desiderio, la prova fallisce per la notte",
+     "fact": "baku_overcalled"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "calm_night",
+     "condition": "Resolve a zero",
+     "facts": {
+      "baku_catalogued": true
+     },
+     "effect": "il bambino dorme; la famiglia aiuta Wren nella missione della città"
+    },
+    {
+     "id": "emptied",
+     "condition": "offesa call_again",
+     "facts": {
+      "baku_overcalled": true
+     },
+     "effect": "la famiglia si sveglia spenta; si riprova la notte dopo"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "cadejo",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "large",
+   "land": 7,
+   "land_name": "Scrivenhold",
+   "arena": "la strada di campagna tra due villaggi fuori dalle mura, di notte, con cippi incisi",
+   "rest_before": null,
+   "resolve": 210,
+   "poise": 110,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "neutral",
+   "defense": 40,
+   "page_as_found": "Follows at night.",
+   "notes": [
+    {
+     "id": "impronte_capra_troppo_grandi",
+     "where": "impronte di capra troppo grandi"
+    },
+    {
+     "id": "odore_capra_strada",
+     "where": "odore di capra sulla strada"
+    },
+    {
+     "id": "parole_sante_incise_cippi",
+     "where": "le parole sante incise sui cippi della strada"
+    },
+    {
+     "id": "racconto_dell_oste",
+     "where": "il racconto dell'oste"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A shaggy dog as big as a cow, with goat's hooves.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "luce_lampione",
+       "where": "alla luce di un lampione"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_capra_troppo_grandi",
+        "odore_capra_strada"
+       ],
+       "where": "impronte di capra troppo grandi + odore di capra sulla strada"
+      }
+     ],
+     "reveals": [
+      "outline:cadejo_road"
+     ]
+    },
+    {
+     "id": "white_black",
+     "category": "habit",
+     "kind": "seen",
+     "text": "Two of them. The white guards the walker, the black hunts him.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "camminare_soli_notte_guardare",
+       "where": "camminare soli di notte e guardare chi ti affianca"
+      },
+      {
+       "type": "listen",
+       "source": "ubriaco_riportato_casa_sano",
+       "where": "un ubriaco riportato a casa sano e salvo"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:walk_with_white"
+     ]
+    },
+    {
+     "id": "eyes_chains",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Blue eyes when calm, red when hostile. The black drags chains.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "occhi_buio",
+       "where": "gli occhi nel buio"
+      },
+      {
+       "type": "listen",
+       "source": "catene_strada_prima_vederlo",
+       "where": "le catene sulla strada prima di vederlo"
+      }
+     ],
+     "reveals": [
+      "highlight_part:black_chains"
+     ]
+    },
+    {
+     "id": "go_mad",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "Turn your back on it, or speak to it, and you go mad.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "famiglia_viandante_impazzito",
+       "where": "la famiglia di un viandante impazzito"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "parole_sante_incise_cippi",
+        "racconto_dell_oste"
+       ],
+       "where": "le parole sante incise sui cippi della strada + il racconto dell'oste"
+      }
+     ],
+     "reveals": [
+      "warn:dont_turn"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "",
+     "enter_at": 1.0,
+     "attacks": [
+      "ca_black_lunge"
+     ],
+     "question": "Camminare con il bianco senza voltarsi e senza parlare; tenere lontano il nero",
+     "behaviour": "il bianco cammina accanto a Wren; il nero segue a distanza e prova ad attaccare"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "ca_black_lunge",
+     "name": "Black dog's lunge",
+     "damage": 20,
+     "poise_damage": 35,
+     "parryable": false,
+     "windup": 1.1,
+     "active": 0.4,
+     "recovery": 1.3,
+     "reach": 6,
+     "min_phase": 1,
+     "cooldown": 9,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "rosso, da schivare: le catene smettono di tintinnare e gli occhi rossi si fanno più vicini",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "schivata",
+      "parole sante",
+      "restare accanto al bianco"
+     ],
+     "next": [
+      "pausa"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "black_chains",
+     "breakable": true,
+     "hp": 50,
+     "effect": "non si sente più quando il nero si avvicina"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "walk_with_white",
+     "name": "Camminare con il bianco",
+     "trigger": "percorrere la strada fino al villaggio senza voltarsi e senza parlare",
+     "resolve_pct": -70,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il bianco si ferma sulla soglia e si siede",
+     "fact": "cadejo_walked",
+     "signpost": "riga white_black"
+    },
+    {
+     "id": "holy_words",
+     "name": "Le parole sante",
+     "trigger": "leggere le parole di un cippo quando il nero si avvicina",
+     "resolve_pct": -30,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il nero si allontana nel buio",
+     "fact": null,
+     "signpost": "riga go_mad"
+    }
+   ],
+   "offences": [
+    {
+     "id": "turn_or_speak",
+     "trigger": "voltare le spalle a uno dei due o parlargli",
+     "resolve_pct": 30,
+     "effect": "un ronzio sottile, la strada si sdoppia: Wren perde l'orientamento per 15 s",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero camminando con il bianco",
+     "facts": {
+      "cadejo_pact": true
+     },
+     "effect": "il bianco accompagna Wren di notte fuori dalle mura: il nero non attacca più"
+    },
+    {
+     "id": "black_slain",
+     "condition": "il nero abbattuto con la lotta",
+     "facts": {
+      "cadejo_black_slain": true
+     },
+     "effect": "il fetore allontana i villaggi per due giorni: niente mercanti sulla strada"
+    },
+    {
+     "id": "lost",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "cadejo_lost": true
+     },
+     "effect": "si riparte dal villaggio"
+    }
+   ],
+   "pending": []
+  },
+  {
+   "id": "banshee",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "humanoid",
+   "land": 7,
+   "land_name": "Scrivenhold",
+   "arena": "il cortile di una casa antica vicino a un tumulo, di notte",
+   "rest_before": null,
+   "resolve": 210,
+   "page_as_found": "Weeps before a death.",
+   "notes": [
+    {
+     "id": "casa_malato",
+     "where": "la casa con un malato"
+    },
+    {
+     "id": "cammino_tumulo_porta",
+     "where": "il suo cammino dal tumulo alla porta"
+    },
+    {
+     "id": "nomi_famiglie_antiche_sulle",
+     "where": "i nomi delle famiglie antiche sulle tombe vicino al tumulo"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A woman with long loose hair, combing it, in a grey cloak.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "fondo_cortile_luce_finestra",
+       "where": "dal fondo del cortile, alla luce della finestra"
+      },
+      {
+       "type": "listen",
+       "source": "figlia_l_ha_vista",
+       "where": "una figlia che l'ha vista dal letto della madre"
+      }
+     ],
+     "reveals": [
+      "outline:banshee_yard"
+     ]
+    },
+    {
+     "id": "weeps_by_house",
+     "category": "habit",
+     "kind": "heard",
+     "text": "She weeps by the house of one about to die.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "lamento_acuto_notte",
+       "where": "il lamento acuto nella notte"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "casa_malato",
+        "cammino_tumulo_porta"
+       ],
+       "where": "la casa con un malato + il suo cammino dal tumulo alla porta"
+      }
+     ],
+     "reveals": [
+      "map_hint:banshee_house"
+     ]
+    },
+    {
+     "id": "does_not_bring",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "She does not bring death. She only tells of it.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "capofamiglia_casa_antica",
+       "where": "il capofamiglia di una casa antica"
+      },
+      {
+       "type": "observe",
+       "clue": "malato_era_gia_grave",
+       "where": "il malato era già grave prima che lei arrivasse"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:let_her_weep"
+     ]
+    },
+    {
+     "id": "old_families",
+     "category": "tale",
+     "kind": "heard",
+     "text": "She follows only a few old families.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "vecchia_ricorda_notti_pianto",
+       "where": "una vecchia che ricorda le notti del suo pianto"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "nomi_famiglie_antiche_sulle"
+       ],
+       "where": "i nomi delle famiglie antiche sulle tombe vicino al tumulo"
+      }
+     ],
+     "reveals": [
+      "sense:old_families"
+     ]
+    }
+   ],
+   "phases": [],
+   "attacks": [],
+   "tale_actions": [
+    {
+     "id": "let_her_weep",
+     "name": "Lasciarla piangere",
+     "trigger": "ascoltare il lamento fino in fondo, senza avvicinarsi",
+     "resolve_pct": -50,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il lamento si abbassa",
+     "fact": null,
+     "signpost": "riga does_not_bring"
+    },
+    {
+     "id": "warn_family",
+     "name": "Avvertire la famiglia",
+     "trigger": "dire alla famiglia di prepararsi",
+     "resolve_pct": -50,
+     "stun_s": 0.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "smette di pettinarsi e guarda la finestra",
+     "fact": "banshee_family_warned",
+     "signpost": "riga weeps_by_house"
+    }
+   ],
+   "offences": [
+    {
+     "id": "silence_her",
+     "trigger": "cercare di farla tacere o scacciarla",
+     "resolve_pct": 100,
+     "effect": "i capelli si sollevano e le finestre tremano: Wren stordito, lei sparisce fino alla notte dopo",
+     "fact": "banshee_silenced"
+    },
+    {
+     "id": "touch_comb",
+     "trigger": "toccare il pettine o avvicinarsi mentre si pettina",
+     "resolve_pct": 30,
+     "effect": "il lamento copre ogni suono per 10 s",
+     "fact": null
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pact",
+     "condition": "Resolve a zero ascoltando e avvertendo",
+     "facts": {
+      "banshee_pact": true,
+      "banshee_catalogued": true
+     },
+     "effect": "la famiglia saluta il suo malato; il capofamiglia apre a Wren l'archivio di casa"
+    },
+    {
+     "id": "silenced",
+     "condition": "offesa silence_her",
+     "facts": {
+      "banshee_silenced": true
+     },
+     "effect": "torna la notte dopo; la Resolve è piena"
+    }
+   ],
+   "pending": []
+  }
+ ],
+ "simulation": {
+  "effective_dps": {
+   "basilisk": 1.4,
+   "karkadann": 1.4,
+   "tengu": 1.2,
+   "anzu": 1.6,
+   "qalupalik": 1.6,
+   "mahaha": 1.6,
+   "stallo": 1.5
+  },
+  "note": "Stesso modello dello slice: un colpo a segno ogni 6-8 secondi, un po' più veloce nelle terre avanzate perché le armi crescono di grado.",
+  "tale_uses": {
+   "basilisk_hunt": {
+    "show_mirror": 1
+   },
+   "karkadann_hunt": {
+    "pure_presence": 1
+   },
+   "tengu_fight": {
+    "sword_lesson": 1,
+    "turn_the_fan": 1
+   },
+   "anzu_hunt": {
+    "cut_wings": 2
+   },
+   "qalupalik_hunt": {
+    "drag_out": 1
+   },
+   "mahaha_hunt": {
+    "not_alone": 1,
+    "break_fingers": 1
+   },
+   "stallo_hunt": {
+    "enrage_and_trick": 2
+   }
+  },
+  "stun_bonus_s": {
+   "basilisk": 4.0,
+   "karkadann": 3.0,
+   "tengu": 4.0,
+   "anzu": 8.0,
+   "qalupalik": 4.0,
+   "mahaha": 3.0,
+   "stallo": 6.0
+  },
+  "targets": {
+   "tale_saves_min_pct": 40,
+   "minor_minutes": [
+    1,
+    3
+   ],
+   "boss_minutes": [
+    4,
+    9
+   ]
+  },
+  "stun_dps": 10.0
+ }
+}

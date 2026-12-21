@@ -12,6 +12,11 @@ enum Tier { SMALL, MEDIUM, LARGE }
 ## Burst looks: ink for combat, dust for feet and landings.
 const INK := &"ink"
 const DUST := &"dust"
+## Gold ink: a hit on the right spot (a weak or breakable part, I-50).
+const GOLD := &"gold"
+
+## Hit-stop for a hit on the right spot: four frames at 60 fps (I-50).
+const WEAK_POINT_HITSTOP := 4.0 / 60.0
 
 
 ## Fires the bundle for `tier` at `position`. `hitstop` overrides the

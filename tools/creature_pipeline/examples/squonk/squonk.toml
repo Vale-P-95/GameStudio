@@ -1,0 +1,21 @@
+# Squonk (Cedar Deep): piccolo quadrupede piangente, circa 0,5 m di lunghezza (schede-dettaglio/cedar-deep.md).
+# Gli occhi tristi sono il tratto distintivo: testa e occhi protetti con densita' alta. Le lacrime restano dipinte
+# nella texture; le gocce staccate della base le toglie min_part_ratio.
+# Il GLB grezzo (Hunyuan 3D v3, 42 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "squonk"
+name = "Squonk"
+glb = "squonk.glb"
+height_m = 0.23                   # altezza totale che, con le proporzioni della base (coda compresa), da' 0,5 m di lunghezza
+height_mode = "total"
+facing = "-Y"                     # nel GLB il muso guarda gia' verso -Y
+min_part_ratio = 0.01
+target_tris = 80000                # standard 21/12
+protect_boxes = [ [0.0, 0.0, 0.0, 1.0, 0.33, 1.0] ]   # la testa (davanti, verso -Y dopo la rotazione)
+protect_density = 1.8
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.33                   # la testa e' il terzo davanti
+head_axis = "y"                   # quadrupede a muso basso: la testa e' verso -Y
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []

@@ -17,6 +17,16 @@ signal formula_progress(ratio: float)
 signal landed(fall_speed: float)
 ## A melee attack began (every combo step), for animation and effects.
 signal attack_started(attack: AttackData)
+## Charge level of a held heavy attack changed (0 when the charge ends).
+signal charge_level_changed(level: int)
+## A dodge slipped a hit at the last moment (mossa 27): the I-48 window opens.
+signal perfect_dodge
+## Wren bowed (a tale action: the kappa must bow back).
+signal bowed
+## A quick tool's gesture landed (mosse 28-31).
+signal tool_used(slot: int, tool: QuickToolData)
+## A sling stone left Wren's hand (quick or aimed).
+signal stone_thrown(stone: SlingStone)
 
 ## States after SKID are the traversal moves (piano del moveset, mosse 5-10):
 ## VAULT and LEDGE drive the body along a path, CLIMB moves on a marked wall,
@@ -36,11 +46,19 @@ enum State {
 	CLIMB,
 	ROLL,
 	LAND_HARD,
+	AIM,
+	TOOL,
+	BOW,
 }
 enum Queued { NONE, LIGHT, HEAVY }
 
 @export var stats: PlayerStats
 @export var read_device_input := true
+
+## Set by the level (water, mud): scales walk and sprint speed. 1.0 means no change.
+var environment_speed_scale := 1.0
+## Set by the level: false while wading, where sprinting is not allowed.
+var sprint_allowed := true
 
 var state := State.MOVE
 var input := PlayerInput.new()
@@ -49,6 +67,12 @@ var camera_yaw := 0.0
 var weapon_index := 0
 ## Seconds of grip left on a long climb (I-47).
 var grip := 0.0
+## Vault, ledge, slide, climb and landings (mosse 5-10).
+var traversal := PlayerTraversal.new(self)
+## Bait, smoke, offering and bandage slots (I-51).
+var belt: QuickToolBelt
+## Uses the belt's tools (mosse 28-31).
+var tools := PlayerTools.new(self)
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _coyote_left := 0.0
@@ -59,7 +83,27 @@ var _dodge_cooldown_left := 0.0
 var _weapon_stats: WeaponStats
 var _light_attacks: Array[AttackData] = []
 var _heavy_attack: AttackData
+var _heavy_followup: AttackData
+var _running_attack: AttackData
+var _air_attack: AttackData
+var _dodge_attack: AttackData
+var _counter_attack: AttackData
+var _page_strike: AttackData
+var _counter_left := 0.0
+var _perfect_left := 0.0
+var _dodge_time := 0.25
+var _dodge_iframes := 0.2
+var _dodge_speed := 15.0
+var _charge_open := false
+var _charge_held := 0.0
+var _charge_level := 0
+var _dodge_attack_left := 0.0
+var _sweep_queued := false
 var _sling_attack: AttackData
+var _sling_aimed: AttackData
+var _sling_quick := false
+var _sling_fired := false
+var _sling_reload_left := 0.0
 var _attack: AttackData
 var _combo_index := 0
 var _queued := Queued.NONE
@@ -74,15 +118,6 @@ var _skid_dir := Vector3.ZERO
 var _last_yaw := 0.0
 var _air_peak_y := 0.0
 var _dodge_buffer_left := 0.0
-var _path_from := Vector3.ZERO
-var _path_to := Vector3.ZERO
-var _path_arc := 0.0
-var _path_time := 0.0
-var _path_exit_velocity := Vector3.ZERO
-var _slide_dir := Vector3.FORWARD
-var _slide_start_speed := 0.0
-var _climb_normal := Vector3.BACK
-var _climb_time := 0.0
 var _stand_height := 1.8
 
 @onready var stamina: StaminaComponent = $StaminaComponent
@@ -98,6 +133,7 @@ var _stand_height := 1.8
 ## Animated body (mannequin); null keeps the placeholder capsule poses.
 @onready var body: Node3D = get_node_or_null("Visual/Body3D")
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
+@onready var trail: WeaponTrail = get_node_or_null("WeaponTrail")
 
 
 func _ready() -> void:
@@ -112,11 +148,13 @@ func _ready() -> void:
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	hitbox.hit_confirmed.connect(_on_hit_confirmed)
+	charge_level_changed.connect(_tint_weapon)
 	_last_yaw = visual.rotation.y
 	# Own copy: the slide changes the capsule height.
 	body_shape.shape = body_shape.shape.duplicate()
 	_stand_height = (body_shape.shape as CapsuleShape3D).height
 	grip = stats.climb_grip
+	belt = QuickToolBelt.new(stats.quick_tools)
 	_air_peak_y = global_position.y
 	_mount_weapon()
 	equip(0)
@@ -130,6 +168,10 @@ func _physics_process(delta: float) -> void:
 	_state_time += delta
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
+	_dodge_attack_left = maxf(_dodge_attack_left - delta, 0.0)
+	_counter_left = maxf(_counter_left - delta, 0.0)
+	_perfect_left = maxf(_perfect_left - delta, 0.0)
+	tools.tick(delta)
 	if state != State.DEAD:
 		_handle_lock_on()
 	match state:
@@ -150,21 +192,31 @@ func _physics_process(delta: float) -> void:
 		State.SKID:
 			_process_skid(delta)
 		State.VAULT, State.LEDGE:
-			_process_path(delta)
+			traversal.process_path(delta)
 		State.SLIDE:
-			_process_slide(delta)
+			traversal.process_slide(delta)
 		State.CLIMB:
-			_process_climb(delta)
+			traversal.process_climb(delta)
 		State.ROLL:
-			_process_roll(delta)
+			traversal.process_roll(delta)
 		State.LAND_HARD:
-			_process_hard_landing(delta)
+			traversal.process_hard_landing(delta)
+		State.AIM:
+			_process_aim(delta)
+		State.TOOL:
+			tools.process(delta)
+		State.BOW:
+			velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
+			if _state_time >= stats.bow_time:
+				_set_state(State.MOVE)
 	if state != State.VAULT and state != State.LEDGE:
 		_apply_gravity(delta)
 		var fall_speed := -velocity.y
 		move_and_slide()
 		_check_landing(fall_speed)
 	_update_lean(delta)
+	if camera_rig != null:
+		camera_rig.aiming = is_aiming()
 	input.clear_presses()
 
 
@@ -179,9 +231,17 @@ func equip(index: int) -> void:
 	for move in weapon.family.light_moves:
 		_light_attacks.append(weapon.build_attack(move, _weapon_stats))
 	_heavy_attack = weapon.build_attack(weapon.family.heavy_move, _weapon_stats)
+	var family := weapon.family
+	_heavy_followup = _build_optional(weapon, family.heavy_followup_move, _heavy_attack)
+	_running_attack = _build_optional(weapon, family.running_move, _light_attacks[0])
+	_air_attack = _build_optional(weapon, family.air_move, null)
+	_dodge_attack = _build_optional(weapon, family.dodge_move, _light_attacks[0])
+	_counter_attack = _build_optional(weapon, family.counter_move, null)
+	_page_strike = _build_optional(weapon, family.page_strike_move, null)
 	if stats.ranged_weapon != null:
 		var ranged := stats.ranged_weapon
 		_sling_attack = ranged.build_attack(ranged.family.light_moves[0])
+		_sling_aimed = ranged.build_attack(ranged.family.heavy_move)
 	weapon_changed.emit(weapon)
 
 
@@ -199,12 +259,22 @@ func is_in_combat() -> bool:
 
 ## True during the dodge's invulnerability window.
 func is_invulnerable() -> bool:
-	return state == State.DODGE and _state_time < stats.dodge_iframes
+	return state == State.DODGE and _state_time < _dodge_iframes
+
+
+## True while the perfect-dodge window (I-48) is open.
+func is_perfect_window_open() -> bool:
+	return _perfect_left > 0.0
+
+
+## True while a light becomes the counter (after a parry or perfect dodge).
+func can_counter() -> bool:
+	return _counter_left > 0.0 and _counter_attack != null
 
 
 ## Creatures drop Wren as a target while Wren has faded.
 func is_targetable_by_creatures() -> bool:
-	return state != State.DEAD
+	return state != State.DEAD and not SmokeCloud.hides(get_tree(), global_position)
 
 
 ## Flat direction the character faces (-Z of the visual).
@@ -223,12 +293,13 @@ func filter_hit(info: DamageInfo) -> bool:
 		return false
 	if is_invulnerable():
 		if _state_time <= stats.close_dodge_window:
-			flow.add(stats.flow_on_close_dodge)
+			_on_perfect_dodge()
 		return false
 	match Guard.resolve(guard_time(), stats.parry_window, facing(), info.direction, info.parryable):
 		Guard.Result.PARRY:
 			info.parried = true
 			flow.add(stats.flow_on_parry)
+			_counter_left = stats.counter_window
 			if info.attacker != null and info.attacker.has_method("on_parried"):
 				info.attacker.on_parried(self, _weapon_stats.posture * 3.0)
 			Feedback.emit(Feedback.Tier.MEDIUM, weapon_pivot.global_position, Feedback.INK, 0.08)
@@ -287,19 +358,19 @@ func _process_move(delta: float) -> void:
 
 	var dir := MovementMath.camera_relative(input.move, camera_yaw)
 	var moving := dir.length_squared() > 0.01
-	var sprinting := input.sprint and moving and on_floor and _pay_sprint(delta)
+	var sprinting := input.sprint and moving and on_floor and sprint_allowed and _pay_sprint(delta)
 	if sprinting and not _sprinting:
 		Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
 	_sprinting = sprinting
 	if camera_rig != null:
 		camera_rig.sprinting = sprinting
-	if _try_traversal(dir, on_floor):
+	if traversal.try_start(dir, on_floor):
 		return
 	if on_floor and moving and _should_skid(dir):
 		_skid_dir = dir.normalized()
 		_set_state(State.SKID)
 		return
-	var speed := stats.sprint_speed if sprinting else stats.walk_speed
+	var speed := (stats.sprint_speed if sprinting else stats.walk_speed) * environment_speed_scale
 	var accel := stats.acceleration * (1.0 if on_floor else stats.air_control)
 	velocity = MovementMath.approach(velocity, dir * speed, accel, delta)
 	_update_facing(dir, sprinting, delta)
@@ -313,17 +384,35 @@ func _process_move(delta: float) -> void:
 	elif not on_floor:
 		if input.dodge_pressed:
 			_dodge_buffer_left = stats.landing_roll_buffer
+		elif (input.attack_light_pressed or input.attack_heavy_pressed) and _air_attack != null:
+			_start_attack(_air_attack, -1)
 		return
 	elif input.dodge_pressed and sprinting and not lock_on.is_locked():
-		_start_slide()
+		traversal.start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
+	elif input.attack_light_pressed and _page_strike_target() != null:
+		_start_attack(_page_strike, -1)
+	elif input.attack_light_pressed and can_counter():
+		_start_attack(_counter_attack, -1)
+	elif input.attack_light_pressed and _dodge_attack_left > 0.0:
+		_start_attack(_dodge_attack, -1)
+	elif input.attack_light_pressed and sprinting:
+		_start_attack(_running_attack, -1)
 	elif input.attack_light_pressed:
 		_start_attack(_light_attacks[0], 0)
 	elif input.attack_heavy_pressed:
 		_start_attack(_heavy_attack, -1)
-	elif input.sling_pressed:
-		_throw_sling()
+	elif input.bow_pressed:
+		_set_state(State.BOW)
+		bowed.emit()
+	elif input.tool_pressed >= 0 and belt.can_use(input.tool_pressed):
+		tools.start(input.tool_pressed)
+	elif input.sling_pressed and _sling_attack != null:
+		_sling_quick = false
+		_sling_fired = false
+		_sling_reload_left = 0.0
+		_set_state(State.AIM)
 	elif input.passage_pressed and passage_caster != null:
 		passage_caster.try_cast()
 	elif input.interact_held and formula_candidate() != null:
@@ -346,22 +435,35 @@ func _update_facing(move_dir: Vector3, sprinting: bool, delta: float, speed_scal
 
 
 func _try_dodge(move_dir: Vector3) -> void:
-	if not stamina.spend(stats.dodge_cost):
+	# Side step near a locked creature, long roll in the open (mosse 25-26).
+	var step := lock_on.is_locked()
+	if not stamina.spend(stats.dodge_cost if step else stats.roll_cost):
 		return
+	_dodge_time = stats.dodge_time if step else stats.roll_time
+	_dodge_iframes = stats.dodge_iframes if step else stats.roll_iframes
+	var distance := stats.dodge_distance if step else stats.roll_distance
+	# Speed eases out as (1 - t^2), which covers 2/3 of speed * time.
+	_dodge_speed = 1.5 * distance / _dodge_time
+	Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.INK, 0.0)
 	# No input: step back, as in most action games.
 	_dodge_dir = move_dir.normalized() if move_dir.length_squared() > 0.01 else -facing()
 	_set_state(State.DODGE)
 
 
 func _process_dodge(_delta: float) -> void:
-	var t := _state_time / stats.dodge_time
+	if input.attack_light_pressed:
+		_sweep_queued = true
+	var t := minf(_state_time / _dodge_time, 1.0)
 	# Ease out: fast start, slower end.
-	var speed := stats.dodge_speed * (1.0 - t * t)
+	var speed := _dodge_speed * (1.0 - t * t)
 	velocity.x = _dodge_dir.x * speed
 	velocity.z = _dodge_dir.z * speed
-	if _state_time >= stats.dodge_time:
+	if _state_time >= _dodge_time:
 		_dodge_cooldown_left = stats.dodge_cooldown
+		_dodge_attack_left = stats.dodge_attack_window
 		_set_state(State.MOVE)
+		if _sweep_queued and is_on_floor():
+			_start_attack(_dodge_attack, -1)
 
 
 func _start_attack(attack: AttackData, combo_index: int) -> void:
@@ -371,7 +473,14 @@ func _start_attack(attack: AttackData, combo_index: int) -> void:
 	_combo_index = combo_index
 	_queued = Queued.NONE
 	_hit_active = false
-	_fit_hitbox(attack.reach)
+	_sweep_queued = false
+	_dodge_attack_left = 0.0
+	if _charge_level > 0:
+		charge_level_changed.emit(0)
+	_charge_open = attack.charge_time > 0.0
+	_charge_held = 0.0
+	_charge_level = 0
+	_fit_hitbox(attack)
 	# Snap toward the lock target, or the stick, before committing.
 	var dir := MovementMath.camera_relative(input.move, camera_yaw)
 	if lock_on.is_locked():
@@ -390,19 +499,43 @@ func _process_attack(delta: float) -> void:
 		_queued = Queued.LIGHT
 	elif input.attack_heavy_pressed:
 		_queued = Queued.HEAVY
+	if _charge_open and _state_time >= _attack.windup and _hold_charge(delta):
+		return
 	var a := _attack
-	var lunge := stats.attack_lunge if _state_time < a.windup else 0.0
-	var target := facing() * lunge
-	velocity = MovementMath.approach(velocity, target, stats.acceleration, delta)
-
 	var active_end := a.windup + a.active
+	if a.until_ground and _state_time >= a.windup:
+		if not is_on_floor():
+			# Falling strike: the hit stays live until Wren lands.
+			_state_time = minf(_state_time, active_end - 0.001)
+			velocity.y = -a.dive_speed
+		elif _state_time < active_end:
+			_state_time = active_end
+			Feedback.emit(Feedback.Tier.MEDIUM, global_position, Feedback.INK, 0.0)
+	if not a.until_ground:
+		var lunge := stats.attack_lunge if _state_time < a.windup else 0.0
+		if a.travel_speed > 0.0 and _state_time >= a.windup and _state_time < active_end:
+			lunge = a.travel_speed
+		var target := facing() * lunge
+		velocity = MovementMath.approach(velocity, target, stats.acceleration, delta)
+
 	if not _hit_active and _state_time >= a.windup and _state_time < active_end:
 		_hit_active = true
-		hitbox.activate(a)
+		hitbox.activate(_with_window_bonus(a))
+		if a.page_strike and camera_rig != null:
+			camera_rig.focus(0.4)
+		if trail != null:
+			trail.start(a.trail_color, a.trail_life)
 	elif _hit_active and _state_time >= active_end:
 		_hit_active = false
 		hitbox.deactivate()
+		if trail != null:
+			trail.stop()
 
+	# Lights can be cut by a dodge once the hit is over; heavies commit (I-49).
+	if a.cancel_into_dodge and _state_time >= active_end and input.dodge_pressed:
+		_try_dodge(MovementMath.camera_relative(input.move, camera_yaw))
+		if state == State.DODGE:
+			return
 	# Chain from the start of recovery, inside the combo window.
 	if _state_time >= active_end and _state_time <= active_end + stats.combo_window:
 		var next := _combo_index + 1
@@ -410,10 +543,41 @@ func _process_attack(delta: float) -> void:
 			_start_attack(_light_attacks[next], next)
 			return
 		if _queued == Queued.HEAVY:
-			_start_attack(_heavy_attack, -1)
+			_start_attack(_heavy_followup if _combo_index >= 0 else _heavy_attack, -1)
 			return
 	if _state_time >= a.total_time():
 		_set_state(State.MOVE)
+
+
+## Holds a charged heavy at the end of its windup (mossa 14). Returns true
+## while the charge goes on; on release the attack carries the level reached.
+func _hold_charge(delta: float) -> bool:
+	var a := _attack
+	if input.attack_heavy_held and _charge_held < a.charge_time:
+		_charge_held += delta
+		_state_time = a.windup
+		velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
+		var level := a.charge_level(_charge_held)
+		if level != _charge_level:
+			_charge_level = level
+			charge_level_changed.emit(level)
+			Feedback.emit(Feedback.Tier.SMALL, weapon_pivot.global_position, Feedback.INK, 0.0)
+		if input.dodge_pressed:
+			_try_dodge(MovementMath.camera_relative(input.move, camera_yaw))
+		return state == State.ATTACK
+	_charge_open = false
+	if _charge_level > 0:
+		_attack = a.charged(_charge_level)
+	return false
+
+
+## Charge level of the heavy being held, 0 when none.
+func charge_level() -> int:
+	return _charge_level
+
+
+func _build_optional(weapon: Weapon, move: AttackData, fallback: AttackData) -> AttackData:
+	return weapon.build_attack(move, _weapon_stats) if move != null else fallback
 
 
 func _process_block(delta: float) -> void:
@@ -480,7 +644,7 @@ func _check_landing(fall_speed: float) -> void:
 		_air_peak_y = global_position.y if _was_on_floor else maxf(_air_peak_y, global_position.y)
 	if on_floor and not _was_on_floor:
 		landed.emit(fall_speed)
-		_on_touchdown(_air_peak_y - global_position.y)
+		traversal.on_touchdown(_air_peak_y - global_position.y)
 		if fall_speed >= stats.heavy_landing_speed:
 			Feedback.emit(Feedback.Tier.MEDIUM, global_position, Feedback.DUST, 0.0)
 			_squash(Vector3(1.15, 0.82, 1.15))
@@ -524,17 +688,73 @@ func _process_dead(delta: float) -> void:
 		respawn()
 
 
-func _throw_sling() -> void:
-	if _sling_attack == null or not stamina.spend(_sling_attack.stamina_cost):
+## Sling (piano del moveset, mosse 20-21). A tap throws a quick stone that
+## breaks long creature windups; holding aims over the shoulder, and each
+## light press throws a shot charged by how long Wren has aimed.
+func _process_aim(delta: float) -> void:
+	_sling_reload_left = maxf(_sling_reload_left - delta, 0.0)
+	if not _sling_quick and not input.sling_held and _state_time < stats.sling_tap_time:
+		_sling_quick = true
+	if _sling_quick:
+		velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
+		if not _sling_fired and _state_time >= _sling_attack.windup:
+			_sling_fired = _throw_sling(_sling_attack, 0.0)
+		if _state_time >= _sling_attack.windup + _sling_attack.recovery:
+			_set_state(State.MOVE)
 		return
-	var origin := global_position + Vector3.UP * 1.4 + facing() * 0.5
+	if not input.sling_held:
+		_set_state(State.MOVE)
+		return
+	var dir := MovementMath.camera_relative(input.move, camera_yaw)
+	var speed := stats.walk_speed * stats.sling_aim_walk
+	velocity = MovementMath.approach(velocity, dir * speed, stats.acceleration, delta)
+	visual.rotation.y = MovementMath.yaw_of(_aim_direction())
+	if input.dodge_pressed and _dodge_cooldown_left <= 0.0:
+		_try_dodge(dir)
+	elif input.attack_light_pressed and _sling_reload_left <= 0.0:
+		_throw_sling(_sling_aimed, sling_charge())
+		_sling_reload_left = stats.sling_reload_time
+
+
+## Aim charge 0-1: time spent aiming past the tap, over `sling_charge_time`.
+func sling_charge() -> float:
+	if state != State.AIM or _sling_quick:
+		return 0.0
+	var held := _state_time - stats.sling_tap_time
+	return clampf(held / maxf(stats.sling_charge_time, 0.01), 0.0, 1.0)
+
+
+## True while Wren aims the sling over the shoulder.
+func is_aiming() -> bool:
+	return state == State.AIM and not _sling_quick and _state_time >= stats.sling_tap_time
+
+
+func _aim_direction() -> Vector3:
 	var aim := camera_rig.forward() if camera_rig != null else facing()
 	if lock_on.is_locked():
+		aim = lock_on.target_point() - global_position
+	aim.y = 0.0
+	return aim.normalized() if aim.length_squared() > 0.0001 else facing()
+
+
+func _throw_sling(attack: AttackData, charge: float) -> bool:
+	if attack == null or not stamina.spend(attack.stamina_cost):
+		return false
+	var origin := global_position + Vector3.UP * 1.4 + facing() * 0.5
+	var aim := _aim_direction()
+	if lock_on.is_locked():
 		aim = lock_on.target_point() - origin
-		visual.rotation.y = MovementMath.yaw_of(Vector3(aim.x, 0.0, aim.z))
-	var stone := SlingStone.create(self, _sling_attack, aim, stats.sling_projectile_speed)
+	visual.rotation.y = MovementMath.yaw_of(Vector3(aim.x, 0.0, aim.z))
+	var shot := attack
+	if charge > 0.0:
+		shot = attack.duplicate()
+		shot.damage = attack.damage * lerpf(1.0, stats.sling_charged_damage, charge)
+	var speed := stats.sling_projectile_speed * lerpf(1.0, stats.sling_charged_speed, charge)
+	var stone := SlingStone.create(self, shot, aim, speed)
 	get_parent().add_child(stone)
 	stone.global_position = origin
+	stone_thrown.emit(stone)
+	return true
 
 
 ## Placeholder animation: pull the pole back in windup, thrust in active.
@@ -556,12 +776,16 @@ func _set_guard_pose(raised: bool) -> void:
 	_pose_tween.tween_property(weapon_pivot, "rotation:z", angle, 0.08)
 
 
-func _fit_hitbox(reach: float) -> void:
+func _fit_hitbox(attack: AttackData) -> void:
 	var box := hitbox_shape.shape as BoxShape3D
 	if box == null:
 		return
-	box.size = Vector3(1.0, 1.2, reach)
-	hitbox_shape.position = Vector3(0.0, 1.0, -reach * 0.5)
+	if attack.hit_centered:
+		box.size = Vector3(attack.hit_width, 1.2, attack.hit_width)
+		hitbox_shape.position = Vector3(0.0, 1.0, 0.0)
+	else:
+		box.size = Vector3(attack.hit_width, 1.2, attack.reach)
+		hitbox_shape.position = Vector3(0.0, 1.0, -attack.reach * 0.5)
 
 
 func _apply_gravity(delta: float) -> void:
@@ -575,6 +799,12 @@ func _set_state(new_state: State) -> void:
 	if state == State.ATTACK and new_state != State.ATTACK:
 		hitbox.deactivate()
 		_hit_active = false
+		if trail != null:
+			trail.stop()
+		if _charge_level > 0 or _charge_open:
+			_charge_open = false
+			_charge_level = 0
+			charge_level_changed.emit(0)
 	if body == null and (state == State.BLOCK) != (new_state == State.BLOCK):
 		_set_guard_pose(new_state == State.BLOCK)
 	if new_state != State.MOVE and _sprinting:
@@ -585,7 +815,7 @@ func _set_state(new_state: State) -> void:
 		_formula_target = null
 		formula_progress.emit(-1.0)
 	if state == State.SLIDE and new_state != State.SLIDE:
-		_set_body_height(_stand_height)
+		traversal.set_body_height(_stand_height)
 	if state in [State.CLIMB, State.VAULT, State.LEDGE]:
 		# A fall is measured from where the traversal move ended.
 		_air_peak_y = global_position.y
@@ -607,8 +837,53 @@ func _on_died() -> void:
 	Events.actor_died.emit(self)
 
 
-func _on_hit_confirmed(_info: DamageInfo) -> void:
+func _on_hit_confirmed(info: DamageInfo) -> void:
 	flow.add(stats.flow_on_hit)
+	if _attack != null and _attack.page_strike:
+		var at: Vector3 = global_position
+		if info.target is Node3D:
+			at = (info.target as Node3D).global_position
+		Feedback.emit(Feedback.Tier.LARGE, at + Vector3.UP, Feedback.GOLD, -1.0)
+
+
+## Seconds of dodge left in the current dodge's shape (step or roll).
+func dodge_duration() -> float:
+	return _dodge_time
+
+
+func _on_perfect_dodge() -> void:
+	flow.add(stats.flow_on_close_dodge)
+	# The window restarts, it never stacks (piano del moveset, regola 3).
+	_perfect_left = stats.perfect_window
+	_counter_left = stats.counter_window
+	perfect_dodge.emit()
+	Feedback.emit(Feedback.Tier.MEDIUM, global_position + Vector3.UP, Feedback.GOLD, 0.0)
+
+
+## The attack as the hitbox should deal it: inside the I-48 window it hits
+## the marked part harder.
+func _with_window_bonus(attack: AttackData) -> AttackData:
+	if _perfect_left <= 0.0:
+		return attack
+	var copy: AttackData = attack.duplicate()
+	copy.marked_bonus = stats.perfect_part_bonus
+	return copy
+
+
+## The stunned creature a light would turn into a page strike, or null.
+func _page_strike_target() -> Node3D:
+	if _page_strike == null:
+		return null
+	for node in get_tree().get_nodes_in_group(LockOn.GROUP):
+		var creature := node as Node3D
+		if creature == null or not ("resolve" in creature):
+			continue
+		var resolve: Variant = creature.get("resolve")
+		if resolve == null or not resolve.is_stunned():
+			continue
+		if creature.global_position.distance_to(global_position) <= stats.page_strike_range:
+			return creature
+	return null
 
 
 func _pay_sprint(delta: float) -> bool:
@@ -622,237 +897,19 @@ func _pay_sprint(delta: float) -> bool:
 
 ## Vault, ledge grab or climb, if the terrain ahead allows one. Returns true
 ## when a traversal move started.
-func _try_traversal(dir: Vector3, on_floor: bool) -> bool:
-	var moving := dir.length_squared() > 0.01
-	var wants_ledge := _jump_buffer_left > 0.0
-	if not moving and not wants_ledge:
-		return false
-	var ahead := dir.normalized() if moving else facing()
-	var obstacle := _scan(ahead)
-	if not obstacle.found:
-		return false
-	var into := -obstacle.normal
-	var facing_wall := ahead.dot(into) > 0.6
-	var feet := global_position
-	if wants_ledge and obstacle.has_top and facing_wall:
-		if obstacle.height > stats.vault_max_height and obstacle.height <= stats.ledge_max_height:
-			_jump_buffer_left = 0.0
-			_start_ledge(obstacle)
-			return true
-	if obstacle.climbable and facing_wall and moving:
-		var near := Vector2(obstacle.face_point.x - feet.x, obstacle.face_point.z - feet.z).length()
-		if near < 0.5 and (not obstacle.has_top or obstacle.height > stats.vault_max_height):
-			_start_climb(obstacle)
-			return true
-	var flat_speed := Vector3(velocity.x, 0.0, velocity.z).length()
-	if (
-		on_floor
-		and facing_wall
-		and obstacle.has_top
-		and obstacle.thin
-		and flat_speed >= stats.vault_min_speed
-		and obstacle.height >= stats.vault_min_height
-		and obstacle.height <= stats.vault_max_height
-	):
-		_start_vault(obstacle, flat_speed)
-		return true
-	return false
-
-
-func _scan(ahead: Vector3) -> TraversalProbe.Obstacle:
-	return TraversalProbe.scan(
-		get_world_3d().direct_space_state,
-		global_position,
-		ahead,
-		stats.traversal_reach,
-		stats.vault_max_depth,
-		collision_mask,
-		[get_rid()]
-	)
-
-
-## Mossa 6: hand on the obstacle, legs over, speed kept.
-func _start_vault(obstacle: TraversalProbe.Obstacle, speed: float) -> void:
-	var into := -obstacle.normal
-	var face := Vector3(obstacle.face_point.x, global_position.y, obstacle.face_point.z)
-	var landing := face + into * (stats.vault_max_depth + 0.45)
-	landing.y = _ground_height(landing, obstacle.top_point.y + 0.5, global_position.y)
-	visual.rotation.y = MovementMath.yaw_of(into)
-	var arc := obstacle.top_point.y + 0.25 - maxf(global_position.y, landing.y)
-	_start_path(landing, arc, stats.vault_time, into * speed)
-	_set_state(State.VAULT)
-
-
-## Mossa 7: grabs the edge and pulls up onto it.
-func _start_ledge(obstacle: TraversalProbe.Obstacle) -> void:
-	var into := -obstacle.normal
-	var top := obstacle.top_point + into * 0.35
-	visual.rotation.y = MovementMath.yaw_of(into)
-	_start_path(top, 0.0, stats.ledge_time, Vector3.ZERO)
-	Feedback.emit(Feedback.Tier.SMALL, obstacle.top_point, Feedback.DUST, 0.0)
-	_set_state(State.LEDGE)
-
-
-func _start_path(to: Vector3, arc: float, seconds: float, exit_velocity: Vector3) -> void:
-	_path_from = global_position
-	_path_to = to
-	_path_arc = maxf(arc, 0.0)
-	_path_time = seconds
-	_path_exit_velocity = exit_velocity
-	velocity = Vector3.ZERO
-
-
-## Moves the body along the vault arc or the ledge climb. Collision is off the
-## hook here: the sensors already checked the path.
-func _process_path(_delta: float) -> void:
-	var t := clampf(_state_time / _path_time, 0.0, 1.0)
-	global_position = path_point(_path_from, _path_to, _path_arc, t, state == State.LEDGE)
-	if t >= 1.0:
-		velocity = _path_exit_velocity
-		_set_state(State.MOVE)
-
-
-## Point at [param t] (0-1) of a traversal path. A vault is an arc of height
-## [param arc] over the straight line; a ledge climb rises first, then steps in.
-static func path_point(
-	from: Vector3, to: Vector3, arc: float, t: float, rise_first: bool
-) -> Vector3:
-	if rise_first:
-		var up := clampf(t / 0.6, 0.0, 1.0)
-		var across := clampf((t - 0.6) / 0.4, 0.0, 1.0)
-		var p := from.lerp(Vector3(to.x, from.y, to.z), across)
-		p.y = lerpf(from.y, to.y, up)
-		return p
-	var point := from.lerp(to, t)
-	point.y += arc * 4.0 * t * (1.0 - t)
-	return point
-
-
-func _ground_height(point: Vector3, from_y: float, fallback: float) -> float:
-	var query := PhysicsRayQueryParameters3D.create(
-		Vector3(point.x, from_y, point.z),
-		Vector3(point.x, fallback - 3.0, point.z),
-		collision_mask,
-		[get_rid()]
-	)
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.position.y if not hit.is_empty() else fallback
-
-
-## Mossa 8: from a sprint, drop low and slide.
-func _start_slide() -> void:
-	_slide_dir = facing()
-	_slide_dir.y = 0.0
-	_slide_dir = _slide_dir.normalized()
-	_slide_start_speed = maxf(Vector3(velocity.x, 0.0, velocity.z).length(), stats.walk_speed)
-	_set_body_height(stats.slide_height)
-	Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
-	_set_state(State.SLIDE)
-
-
-func _process_slide(_delta: float) -> void:
-	var t := clampf(_state_time / stats.slide_time, 0.0, 1.0)
-	var speed := lerpf(_slide_start_speed, stats.slide_end_speed, t)
-	velocity.x = _slide_dir.x * speed
-	velocity.z = _slide_dir.z * speed
-	var room := _has_headroom()
-	if input.jump_pressed and room and is_on_floor():
-		_set_state(State.MOVE)
-		velocity.y = stats.jump_velocity
-	elif t >= 1.0 and room:
-		_set_state(State.MOVE)
-
-
-func _has_headroom() -> bool:
-	return TraversalProbe.has_headroom(
-		get_world_3d().direct_space_state,
-		global_position,
-		_stand_height,
-		collision_mask,
-		[get_rid()]
-	)
-
-
-func _set_body_height(height: float) -> void:
-	var capsule := body_shape.shape as CapsuleShape3D
-	capsule.height = height
-	body_shape.position.y = height * 0.5
-
-
-## Mossa 10: climbs on surfaces marked for it (I-52).
-func _start_climb(obstacle: TraversalProbe.Obstacle) -> void:
-	_climb_normal = obstacle.normal
-	_climb_time = 0.0
-	visual.rotation.y = MovementMath.yaw_of(-_climb_normal)
-	velocity = Vector3.ZERO
-	_set_state(State.CLIMB)
-
-
-func _process_climb(delta: float) -> void:
-	_climb_time += delta
-	if is_resting_on_hold():
-		grip = minf(grip + stats.climb_grip_regen * delta, stats.climb_grip)
-	elif _climb_time > stats.climb_free_time:
-		grip = maxf(grip - delta, 0.0)
-	var right := (-_climb_normal).cross(Vector3.UP).normalized()
-	var climb_up := -input.move.y
-	velocity = (Vector3.UP * climb_up + right * input.move.x) * stats.climb_speed
-	velocity -= _climb_normal * 0.5
-	if input.jump_pressed:
-		velocity = _climb_normal * stats.climb_jump_back + Vector3.UP * stats.climb_jump_up
-		_set_state(State.MOVE)
-		return
-	if grip <= 0.0 or input.dodge_pressed:
-		velocity = _climb_normal
-		_set_state(State.MOVE)
-		return
-	var wall := _scan(-_climb_normal)
-	if wall.found and wall.has_top and wall.height <= stats.ledge_max_height and climb_up > 0.0:
-		_start_ledge(wall)
-	elif not wall.found or not wall.climbable:
-		_set_state(State.MOVE)
-	elif climb_up < 0.0 and is_on_floor():
-		_set_state(State.MOVE)
-
-
-## True while Wren overlaps a rest hold (an Area3D in group "climb_rest").
+## True while Wren overlaps a rest hold on a climb (I-47).
 func is_resting_on_hold() -> bool:
-	for node in get_tree().get_nodes_in_group(&"climb_rest"):
-		var area := node as Area3D
-		if area != null and area.overlaps_body(self):
-			return true
-	return false
+	return traversal.is_resting_on_hold()
 
 
-## Mossa 5: what a touchdown does after a fall of [param height] metres.
-func _on_touchdown(height: float) -> void:
-	if state == State.CLIMB:
-		return
-	grip = stats.climb_grip
-	if height > stats.fall_damage_height:
-		health.spend((height - stats.fall_damage_height) * stats.fall_damage_per_metre)
-	if state != State.MOVE or height < stats.roll_fall_height or health.current <= 0.0:
-		return
-	var dir := MovementMath.camera_relative(input.move, camera_yaw)
-	if dir.length_squared() > 0.01 or _dodge_buffer_left > 0.0:
-		_dodge_dir = dir.normalized() if dir.length_squared() > 0.01 else facing()
-		_dodge_buffer_left = 0.0
-		_set_state(State.ROLL)
-	else:
-		_set_state(State.LAND_HARD)
-
-
-func _process_roll(_delta: float) -> void:
-	var t := _state_time / stats.dodge_time
-	var speed := lerpf(stats.sprint_speed, stats.walk_speed, clampf(t, 0.0, 1.0))
-	velocity.x = _dodge_dir.x * speed
-	velocity.z = _dodge_dir.z * speed
-	if _state_time >= stats.dodge_time:
-		_set_state(State.MOVE)
-
-
-func _process_hard_landing(delta: float) -> void:
-	velocity.x = move_toward(velocity.x, 0.0, stats.acceleration * delta)
-	velocity.z = move_toward(velocity.z, 0.0, stats.acceleration * delta)
-	if _state_time >= stats.hard_landing_time:
-		_set_state(State.MOVE)
+## The pole takes on gold with each charge level (mossa 14).
+func _tint_weapon(level: int) -> void:
+	var overlay: StandardMaterial3D = null
+	if level > 0:
+		overlay = StandardMaterial3D.new()
+		overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var strength := float(level) / maxf(float(_heavy_attack.charge_levels), 1.0)
+		overlay.albedo_color = Color(0.95, 0.72, 0.25, 0.25 + 0.5 * strength)
+	for node in weapon_pivot.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).material_overlay = overlay

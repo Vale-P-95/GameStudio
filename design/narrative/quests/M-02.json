@@ -35,7 +35,7 @@
   "rewards": [
     {
       "type": "Narrative",
-      "description": "Passo del kappa, tecniche di tracciamento"
+      "description": "Passage del kappa, tecniche di tracciamento"
     }
   ],
   "isFailable": false,

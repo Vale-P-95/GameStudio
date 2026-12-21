@@ -8,7 +8,8 @@ Materiale della creatura (lo stesso schema di assets/art/environments/stillmere_
   luce calda;
 - rim dorato leggero (pagina intera);
 - contorno a inchiostro seppia #2B1D14 con inverted hull (Solidify a normali invertite, facce posteriori), spessore
-  di default circa 1% dell'altezza;
+  di default circa 0,3% dell'altezza (un filo; era 1% fino al 21/12), colore #4A3021; se la mesh ha il gruppo "Contorno_spessore" (face_pass.py) lo spessore lo segue
+  (meta' sul viso); gli occhi separati <id>_Occhio_* tengono il loro materiale;
 - oro emissivo #D9A441 solo con --emit-mask embers (braci rosse dell'albedo, come il Bonnacon); default nessuno.
 Post-process: grana di carta come unico passaggio di schermo.
 Scrive <id>_c_34, <id>_c_laterale (sfondo neutro) e <id>_c_<palette> nella palette della terra:
@@ -24,18 +25,30 @@ from mathutils import Matrix, Vector
 ap = argparse.ArgumentParser()
 ap.add_argument("id"); ap.add_argument("out")
 ap.add_argument("--calib"); ap.add_argument("--width", type=int, default=1600)
+ap.add_argument("--resa", default="viva", choices=["viva", "spenta"],
+                help="viva (default dal 21/12): Standard con look Medium High Contrast, sole piu' caldo e forte, ombre meno grigie; spenta: la resa di prima "
+                     "(Standard, ombra moltiplicata 0,58), che Valerio trovava opaca e scura")
 ap.add_argument("--emit-mask", default="none"); ap.add_argument("--hull", type=float, default=None)
 ap.add_argument("--palette", default="stillmere", choices=["stillmere", "cedardeep", "hollowplains", "eightvales"])
 ap.add_argument("--human", action="store_true", help="aggiunge una figura umana di 1,70 m e un render <id>_c_scala")
+ap.add_argument("--human-az", type=float, default=68.0, help="azimut della camera del render di scala (68 quadrupedi, ~20 bipedi)")
+ap.add_argument("--face", type=float, default=None,
+                help="primi piani di volto e occhi (<id>_c_volto_fronte, <id>_c_volto_34): frazione alta dell'altezza che contiene la testa")
+ap.add_argument("--face-z", type=float, default=None, help="quota degli occhi in frazione dell'altezza (centra il primo piano)")
+ap.add_argument("--feet", type=float, default=None,
+                help="primi piani dei piedi (<id>_c_piedi_fronte, _34, _laterale): frazione bassa dell'altezza da inquadrare")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 scn = bpy.context.scene
 ob = bpy.data.objects[a.id]
+for o_ in bpy.data.objects:                           # i LOD stanno sopra il LOD0: fuori dal render
+    if o_.name.startswith(a.id + "_LOD"): o_.hide_render = True
 
 def lin(h):
     c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
 SAGE, REED, FOG, MUD = lin("#7E8F5A"), lin("#C9A961"), lin("#A7B8B4"), lin("#5A4A38")
 PAPER, SEPIA, GOLD = lin("#F2E6CB"), lin("#2B1D14"), lin("#D9A441")
+INK = lin("#4A3021")                     # contorno: filo seppia scuro, non nero (standard del 21/12)
 
 class NB:
     def __init__(self, mat):
@@ -75,7 +88,8 @@ class NB:
 
 def three_tone(nb, t, gran_scale):
     L = nb.light()
-    shade = nb.mix(1.0, nb.mix(1.0, t, (0.58, 0.58, 0.6), 'MULTIPLY'), (0.86, 0.9, 1.0), 'MULTIPLY')
+    sh, cool = ((0.58, 0.58, 0.6), (0.86, 0.9, 1.0)) if a.resa == "spenta" else ((0.66, 0.62, 0.64), (0.92, 0.94, 1.0))
+    shade = nb.mix(1.0, nb.mix(1.0, t, sh, 'MULTIPLY'), cool, 'MULTIPLY')
     shade = nb.mix(nb.math('MULTIPLY', nb.math('GREATER_THAN', nb.noise(gran_scale), 0.55), 0.45), shade,
                    nb.mix(1.0, shade, (0.8, 0.78, 0.8), 'MULTIPLY'))          # pigmento che si accumula nelle ombre
     lightc = nb.mix(1.0, t, (1.06, 1.02, 0.96), 'MULTIPLY')
@@ -89,10 +103,22 @@ alb = next(n.image for n in src_mat.node_tree.nodes if n.type == 'TEX_IMAGE' and
            ("_BC" in n.image.name or "basecolor" in n.image.name.lower()))
 mat = bpy.data.materials.new("C_" + a.id); nb = NB(mat)
 tx = nb.n("ShaderNodeTexImage"); tx.image = alb; t = tx.outputs["Color"]
+if a.resa == "viva":                                    # AO cotta nelle pieghe, colore pieno: piu' vicino alle tavole Higgsfield
+    aoim = next((n.image for n in src_mat.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and "_AO" in n.image.name), None)
+    if aoim is None:
+        import os
+        pth = bpy.path.abspath(alb.filepath).replace("_BC.", "_AO.")
+        if os.path.exists(pth): aoim = bpy.data.images.load(pth)
+    if aoim:
+        aoim.colorspace_settings.name = 'Non-Color'; ta = nb.n("ShaderNodeTexImage"); ta.image = aoim
+        t = nb.mix(0.6, t, nb.mix(1.0, ta.outputs["Color"], t, 'MULTIPLY'))
+    hs = nb.n("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.0; nb.link(t, hs.inputs["Color"])
+    bc = nb.n("ShaderNodeBrightContrast"); bc.inputs["Contrast"].default_value = 0.06; nb.link(hs.outputs[0], bc.inputs["Color"])
+    t = bc.outputs[0]
 height = ob.dimensions.z
 col = three_tone(nb, t, 6.0 / max(height, 0.5))
 lw = nb.n("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.25
-col = nb.mix(nb.math('MULTIPLY', lw.outputs["Facing"], 0.3), col, GOLD)          # rim dorato: pagina intera
+col = nb.mix(nb.math('MULTIPLY', lw.outputs["Facing"], 0.3 if a.resa == "spenta" else 0.12), col, GOLD)   # rim dorato: pagina intera (piu' leggero nella resa viva)
 em = nb.n("ShaderNodeEmission"); nb.link(col, em.inputs["Color"]); last = em.outputs[0]
 if a.emit_mask == "texture":                      # mappa emissiva gia' preparata (T_<Name>_E), oro solo dove e' accesa
     etex = next((nd.image for nd in src_mat.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image and "_E" in nd.image.name), None)
@@ -110,19 +136,25 @@ if a.emit_mask == "embers":
 nb.link(last, nb.out.inputs[0])
 ob.data.materials.clear(); ob.data.materials.append(mat)
 hull = bpy.data.materials.new("Inchiostro_contorno"); hb = NB(hull)
-he = hb.n("ShaderNodeEmission"); hb.link(hb.rgb(SEPIA), he.inputs["Color"]); hb.link(he.outputs[0], hb.out.inputs[0])
+he = hb.n("ShaderNodeEmission"); hb.link(hb.rgb(INK), he.inputs["Color"]); hb.link(he.outputs[0], hb.out.inputs[0])
 hull.use_backface_culling = True
 ob.data.materials.append(hull)
-sol = ob.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); sol.thickness = -(a.hull or 0.0095 * height); sol.offset = 1.0
+sol = ob.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); sol.thickness = -(a.hull or 0.0032 * height); sol.offset = 1.0
 sol.use_flip_normals = True; sol.use_rim = False; sol.material_offset = 1
+if ob.vertex_groups.get("Contorno_spessore"):            # passata volto: contorno a meta' spessore sul viso
+    sol.vertex_group = "Contorno_spessore"; sol.thickness_vertex_group = 0.0
 
 # ------------------------------------------------------------------ luce, camera, compositor
 for o in list(bpy.data.objects):
     if o.type in ('LIGHT', 'CAMERA'): bpy.data.objects.remove(o)
 sd = bpy.data.lights.new("Sole", 'SUN'); sd.energy = 2.8; sd.color = (1.0, 0.9, 0.76); sd.angle = math.radians(6)
+if a.resa == "viva": sd.energy, sd.color = 2.9, (1.0, 0.96, 0.9)                 # luce chiave piena e quasi neutra (le tavole Higgsfield non hanno il velo caldo)
 sun = bpy.data.objects.new("Sole", sd); scn.collection.objects.link(sun); sun.rotation_euler = (math.radians(50), 0, math.radians(130))
 scn.render.engine = 'BLENDER_EEVEE'; scn.eevee.taa_render_samples = 64
 scn.view_settings.view_transform = 'Standard'; scn.view_settings.look = 'None'
+if a.resa == "viva":                                                               # Standard a contrasto medio-alto: colori pieni,
+    looks = [i.identifier for i in scn.view_settings.bl_rna.properties['look'].enum_items]   # carta che resta chiara
+    scn.view_settings.look = next((l for l in looks if "Medium High Contrast" in l), 'None'); print("LOOK", scn.view_settings.look)
 scn.render.resolution_x, scn.render.resolution_y = a.width, int(a.width * 0.75)
 bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
 lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
@@ -174,6 +206,48 @@ files = []
 world((0.62, 0.61, 0.58), (0.7, 0.69, 0.66), 1.0); compositor()                    # sfondo neutro
 for view in ("34", "laterale"):
     place(view); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_{view}.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
+
+def face_shots(prefix, part="volto"):              # primi piani di verifica (volto e occhi, o piedi)
+    import numpy as np
+    co = np.array([ob.matrix_world @ v.co for v in ob.data.vertices]); H = hi.z - lo.z
+    if part == "volto":
+        frac = a.face; band = co[co[:, 2] > hi.z - frac * H]
+        fz = lo.z + a.face_z * H if a.face_z is not None else float(np.median(band[:, 2]))
+        front = band[band[:, 1] < band[:, 1].min() + 0.3 * frac * H]          # il davanti della testa: naso, occhi, bocca
+        tgt = Vector((float(np.median(front[:, 0])), float(band[:, 1].min()) + 0.15 * frac * H, fz))
+        views = (("fronte", 0.0, 4), ("34", 35.0, 4))
+    else:
+        frac = a.feet; band = co[co[:, 2] < lo.z + frac * H]
+        tgt = Vector((float(np.median(band[:, 0])), float(np.median(band[:, 1])), lo.z + 0.4 * frac * H))
+        frac *= 3.2; views = (("fronte", 0.0, 12), ("34", 40.0, 12), ("laterale", 90.0, 6))
+    cd.lens = 85; scn.render.resolution_y = a.width
+    d = 1.15 * frac * H / (2 * math.tan(math.atan(cd.sensor_width / 2 / cd.lens)))
+    out = []
+    for nm, az, el in views:
+        az_, el_ = math.radians(az), math.radians(el)
+        cam.location = tgt + d * Vector((math.sin(az_) * math.cos(el_), -math.cos(az_) * math.cos(el_), math.sin(el_)))
+        cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        scn.render.filepath = os.path.join(a.out, f"{a.id}_{prefix}_{part}_{nm}.png"); bpy.ops.render.render(write_still=True); out.append(scn.render.filepath)
+    scn.render.resolution_y = int(a.width * 0.75)
+    return out
+
+if a.feet:
+    files += face_shots("c", "piedi")
+if a.face:
+    files += face_shots("c")
+    saved = {s_.material.name: s_.material for s_ in ob.material_slots if s_.material}
+    clay = bpy.data.materials.new("Clay"); clay.use_nodes = True                     # stesso primo piano in clay (forma senza texture)
+    bs = clay.node_tree.nodes.get("Principled BSDF"); bs.inputs["Base Color"].default_value = (0.55, 0.53, 0.5, 1); bs.inputs["Roughness"].default_value = 0.6
+    mods = [m for m in ob.modifiers if m.show_render]
+    for m in mods: m.show_render = False
+    old = [s_.material for s_ in ob.material_slots]
+    for s_ in ob.material_slots: s_.material = clay
+    wsave = scn.world; world((0.7, 0.7, 0.7), (0.5, 0.5, 0.5), 0.75)
+    ng_save = scn.compositing_node_group; scn.compositing_node_group = None
+    files += face_shots("clay")
+    for s_, m_ in zip(ob.material_slots, old): s_.material = m_
+    for m in mods: m.show_render = True
+    scn.world = wsave; scn.compositing_node_group = ng_save
 
 # ambiente nella palette della terra
 import bmesh, random
@@ -254,6 +328,8 @@ compositor(FOGC)
 place("34"); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_{a.palette}.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
 
 if a.human:                                         # figura umana di 1,70 m, davanti alla creatura verso la camera
+    if hi.z <= 6.0:                                 # creatura piccola: nebbia sulla scala della figura, non della creatura
+        sz = max(size, 2.5); scn.world.mist_settings.start, scn.world.mist_settings.depth = sz * 0.8, sz * 6
     hm = bpy.data.materials.new("C_figura"); h_ = NB(hm); he_ = h_.n("ShaderNodeEmission")
     h_.link(three_tone(h_, h_.rgb(lin("#5E6B42")), 4.0), he_.inputs["Color"]); h_.link(he_.outputs[0], h_.out.inputs[0])
     bm = bmesh.new()
@@ -261,13 +337,22 @@ if a.human:                                         # figura umana di 1,70 m, da
     bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.12, matrix=Matrix.Translation((0, 0, 1.58)))
     me = bpy.data.meshes.new("Figura_170"); bm.to_mesh(me); bm.free(); me.materials.append(hm)
     fig = bpy.data.objects.new("Figura_170", me); scn.collection.objects.link(fig)
-    fig.location = (hi.x + 1.5, lo.y + 0.1 * (hi.y - lo.y), 0)                  # accanto alle zampe anteriori, sul lato camera
+    if hi.z > 6.0:
+        fig.location = (hi.x + 1.5, lo.y + 0.1 * (hi.y - lo.y), 0)              # accanto alle zampe anteriori, sul lato camera
+    else:                                                                       # creatura piccola o a misura d'uomo: figura di fianco
+        r_ = 0.5 * (hi.x - lo.x) + 0.55; az0 = math.radians(a.human_az)        # stessa profondita' della creatura per la camera
+        fig.location = (center.x + r_ * math.cos(az0), center.y + r_ * math.sin(az0), 0)
     fsol = fig.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); fig.data.materials.append(hull)
-    fsol.thickness = -0.012; fsol.offset = 1.0; fsol.use_flip_normals = True; fsol.use_rim = False; fsol.material_offset = 1
+    fsol.thickness = -0.004; fsol.offset = 1.0; fsol.use_flip_normals = True; fsol.use_rim = False; fsol.material_offset = 1
     cd.lens = 32; scn.render.resolution_y = int(a.width * 9 / 16)       # camera bassa vicino alla figura, verso la creatura
-    tgt = Vector((fig.location.x - 0.25 * (hi.x - lo.x), fig.location.y + 0.12 * (hi.y - lo.y), hi.z * 0.45))
-    az, el = math.radians(68), math.radians(4)
-    dist = 0.72 * hi.z / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
+    az, el = math.radians(a.human_az), math.radians(4)
+    if hi.z > 6.0:
+        tgt = Vector((fig.location.x - 0.25 * (hi.x - lo.x), fig.location.y + 0.12 * (hi.y - lo.y), hi.z * 0.45))
+        dist = 0.72 * hi.z / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
+    else:                                                                       # inquadra creatura e figura per intero
+        Hs = max(hi.z, 1.7); cd.lens = 50
+        tgt = Vector(((center.x + fig.location.x) / 2, (center.y + fig.location.y) / 2, 0.5 * Hs))
+        dist = 0.68 * Hs / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
     cam.location = tgt + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
     scn.render.filepath = os.path.join(a.out, f"{a.id}_c_scala.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
