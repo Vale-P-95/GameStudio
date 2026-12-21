@@ -14,6 +14,12 @@ signal rested(poi_id: String, preset_name: String)
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
+## Physics layer of the creature bodies (layer 3 = bit value 4).
+const LAYER_CREATURE_BODY := 4
+const THIN_FLATS_SCRIPT := "res://src/gameplay/creatures/tarantasio/thin_flats.gd"
+const THIN_FLATS_SIDES := 24
+const THIN_FLATS_DEPTH := 2.0
+const THIN_FLATS_HEIGHT := 2.0
 const TERRAIN_TEXTURE_SIZE := 64
 const TERRAIN_TEXTURE_DIR := "res://assets/art/environments/terrain"
 ## Slope (0-1) above which the auto shader shows the hill layer.
@@ -135,6 +141,7 @@ func _build_level_content() -> void:
 	_build_kappa_ford()
 	_build_hollow()
 	_build_placeholders()
+	_build_thin_flats()
 
 
 ## Applies a light preset by name and remembers it. Returns false for an unknown name.
@@ -759,6 +766,39 @@ func _build_placeholders() -> void:
 		node.set_meta("creature_id", spec[0])
 		if spec[0] == "hodag":
 			node.set_meta("phase_2_enabled", hodag_phase_2_enabled)
+
+
+## The thin flats of the Sink: an Area3D on the layout ellipse that strands any creature with
+## `strand()` (the Tarantasio) entering it. The ellipse is a convex prism, as non-uniform scales
+## are not reliable on physics shapes. Skipped when the script is not in the project.
+func _build_thin_flats() -> void:
+	if not ResourceLoader.exists(THIN_FLATS_SCRIPT):
+		return
+	var flats: Dictionary = layout.arena("tarantasio").get("thin_flats", {})
+	if flats.is_empty():
+		return
+	var area := Area3D.new()
+	area.name = "ThinFlats"
+	area.set_script(load(THIN_FLATS_SCRIPT))
+	area.collision_layer = 0
+	area.collision_mask = LAYER_CREATURE_BODY
+	var centre := Vector3(float(flats["x"]), 0.0, float(flats["z"]))
+	centre.y = maxf(height_at(centre.x, centre.z), layout.water_level())
+	area.position = centre
+	var points := PackedVector3Array()
+	for i in THIN_FLATS_SIDES:
+		var angle := TAU * i / THIN_FLATS_SIDES
+		var x := cos(angle) * float(flats["rx"])
+		var z := sin(angle) * float(flats["rz"])
+		points.append(Vector3(x, -THIN_FLATS_DEPTH, z))
+		points.append(Vector3(x, THIN_FLATS_HEIGHT, z))
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = points
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	area.add_child(collider)
+	area.add_to_group("thin_flats")
+	add_child(area)
 
 
 func _spawn_player() -> void:
