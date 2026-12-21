@@ -1,0 +1,77 @@
+
+===== 1_prep =====
+/tmp/bwrap/blender -b --factory-startup --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/prep.py -- <work>/out/sasabonsam/_work/job.json
+20:05:50 | INFO: Data are loaded, start creating Blender stuff
+20:05:50 | INFO: Blender create Mesh node node_0
+20:05:51 | INFO: glTF import finished in 0.81s
+Info: Saved as "sasabonsam_high.blend"
+RESULT {"step": "prep", "tris_raw": 500000, "welded_verts": 59450, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 4.8752, "height_total_m": 5.5, "tris_high": 500000, "dimensions_m": [0.612, 0.461, 1.128], "seconds": 8.5}
+Blender quit
+<repo>/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+/tmp/bwrap/blender -b <work>/out/sasabonsam/_work/sasabonsam_high.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/decimate.py -- <work>/out/sasabonsam/_work/job.json
+00:00.243  blend            | Read blend: "<work>/out/sasabonsam/_work/sasabonsam_high.blend"
+Info: Saved as "sasabonsam_low.blend"
+RESULT {"step": "decimate", "tris_before": 500000, "tris_low": 100000, "opposite_face_edges": 480, "edges": 150000, "seconds": 6.4}
+Blender quit
+
+===== 4_uv =====
+/tmp/bwrap/blender -b <work>/out/sasabonsam/_work/sasabonsam_low.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/face_uv.py -- sasabonsam --head-frac 0.16 --head-axis z --density 3.5 --res 4096 --save <work>/out/sasabonsam/_work/sasabonsam_uv.blend
+00:00.259  blend            | Read blend: "<work>/out/sasabonsam/_work/sasabonsam_low.blend"
+Info: Saved as "sasabonsam_uv.blend"
+RESULT {"head_faces": 20421, "scala_testa": 2.056, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender quit
+
+===== 5_bake =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/_work/sasabonsam_uv.blend <repo>/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low sasabonsam --high sasabonsam_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out <work>/out/sasabonsam/textures --name Sasabonsam --save <work>/out/sasabonsam/_work/sasabonsam_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.13294,"res":4096,"maps":{"normal":"//../textures/T_Sasabonsam_N.png","basecolor":"//../textures/T_Sasabonsam_BC.png","roughness":"//../textures/T_Sasabonsam_R.png","ao":"//../textures/T_Sasabonsam_AO.png"},"saved":"<work>/out/sasabonsam/_work/sasabonsam_baked.blend"}
+
+===== 6_materiale =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/_work/sasabonsam_baked.blend <repo>/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Sasabonsam --textures <work>/out/sasabonsam/textures --objects sasabonsam --save <work>/out/sasabonsam/_work/sasabonsam_mat.blend
+{"ok":true,"material":"M_Sasabonsam","maps":{"basecolor":"T_Sasabonsam_BC.png","roughness":"T_Sasabonsam_R.png","ao":"T_Sasabonsam_AO.png","normal":"T_Sasabonsam_N.png"},"assigned":["sasabonsam"],"saved":"<work>/out/sasabonsam/_work/sasabonsam_mat.blend"}
+
+===== 7_finalize =====
+/tmp/bwrap/blender -b <work>/out/sasabonsam/_work/sasabonsam_mat.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/finalize.py -- <work>/out/sasabonsam/_work/job.json
+00:00.253  blend            | Read blend: "<work>/out/sasabonsam/_work/sasabonsam_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "sasabonsam.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "sasabonsam.blend"
+RESULT {"step": "finalize", "materials": ["M_Sasabonsam"], "images": ["//textures/T_Sasabonsam_AO.png", "//textures/T_Sasabonsam_BC.png", "//textures/T_Sasabonsam_N.png", "//textures/T_Sasabonsam_R.png"], "tris": 100000}
+Blender quit
+
+===== 8_qa =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/sasabonsam.blend <repo>/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects sasabonsam --profile game --max-tris 105000
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":-0.0001,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"sasabonsam":{"verts":49998,"faces":100000,"tris":100000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.18,"uv_coverage_pct":10.2}}}
+
+===== 8_lod =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/sasabonsam.blend <repo>/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects sasabonsam --mode collapse --ratios 0.5 0.2 --save <work>/out/sasabonsam/sasabonsam.blend
+{"ok":true,"mode":"collapse","lods":{"sasabonsam":{"LOD0":100000,"LOD1":50000,"LOD2":20000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"<work>/out/sasabonsam/sasabonsam.blend"}
+
+===== 9_export =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/sasabonsam.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects sasabonsam --out <work>/out/sasabonsam/sasabonsam.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/sasabonsam/sasabonsam.glb","ok":true,"kb":33426.8,"objects":["sasabonsam"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":100000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/sasabonsam.blend <repo>/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file <work>/out/sasabonsam/sasabonsam.glb --source-objects sasabonsam --max-tris 105000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"<work>/out/sasabonsam/sasabonsam.glb","bytes":34229048,"frame":1,"source":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[2.9818606,2.2460498,5.4999172],"center_m":[6.473064422607422e-05,0.00040858983993530273,2.7499050177448225],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[2.9818606,2.2460498,5.4999172],"center_m":[6.473064422607422e-05,0.00040858983993530273,2.7499050177448225],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/sasabonsam.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects sasabonsam_LOD1 --out <work>/out/sasabonsam/sasabonsam_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/sasabonsam/sasabonsam_LOD1.glb","ok":true,"kb":31113.6,"objects":["sasabonsam_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":50000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/sasabonsam/sasabonsam.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects sasabonsam_LOD2 --out <work>/out/sasabonsam/sasabonsam_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/sasabonsam/sasabonsam_LOD2.glb","ok":true,"kb":29972.5,"objects":["sasabonsam_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":20000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/bwrap/blender -b <work>/out/sasabonsam/sasabonsam.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/review_render.py -- <work>/out/sasabonsam/_work/job.json
+00:00.237  blend            | Read blend: "<work>/out/sasabonsam/sasabonsam.blend"
+00:00.281  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+<repo>/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+<repo>/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory

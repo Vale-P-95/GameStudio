@@ -1,0 +1,77 @@
+
+===== 1_prep =====
+/tmp/bwrap/blender -b --factory-startup --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/prep.py -- <work>/out/haetae/_work/job.json
+19:53:23 | INFO: Data are loaded, start creating Blender stuff
+19:53:23 | INFO: Blender create Mesh node node_0
+19:53:24 | INFO: glTF import finished in 1.06s
+Info: Saved as "haetae_high.blend"
+RESULT {"step": "prep", "tris_raw": 500000, "welded_verts": 48435, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing_auto": {"axis": "Y", "area_neg": 1.7836, "area_pos": 1.5007}, "facing": "-Y", "scale": 2.0068, "height_total_m": 1.503, "tris_high": 500000, "dimensions_m": [0.31, 0.973, 0.749], "seconds": 9.2}
+Blender quit
+<repo>/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+/tmp/bwrap/blender -b <work>/out/haetae/_work/haetae_high.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/decimate.py -- <work>/out/haetae/_work/job.json
+00:00.338  blend            | Read blend: "<work>/out/haetae/_work/haetae_high.blend"
+Info: Saved as "haetae_low.blend"
+RESULT {"step": "decimate", "tris_before": 500000, "tris_low": 100000, "opposite_face_edges": 842, "edges": 150000, "seconds": 6.5}
+Blender quit
+
+===== 4_uv =====
+/tmp/bwrap/blender -b <work>/out/haetae/_work/haetae_low.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/face_uv.py -- haetae --head-frac 0.3 --head-axis y --density 3.5 --res 4096 --save <work>/out/haetae/_work/haetae_uv.blend
+00:00.265  blend            | Read blend: "<work>/out/haetae/_work/haetae_low.blend"
+Info: Saved as "haetae_uv.blend"
+RESULT {"head_faces": 47083, "scala_testa": 2.396, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender quit
+
+===== 5_bake =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/_work/haetae_uv.blend <repo>/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low haetae --high haetae_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out <work>/out/haetae/textures --name Haetae --save <work>/out/haetae/_work/haetae_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.05083,"res":4096,"maps":{"normal":"//../textures/T_Haetae_N.png","basecolor":"//../textures/T_Haetae_BC.png","roughness":"//../textures/T_Haetae_R.png","ao":"//../textures/T_Haetae_AO.png"},"saved":"<work>/out/haetae/_work/haetae_baked.blend"}
+
+===== 6_materiale =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/_work/haetae_baked.blend <repo>/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Haetae --textures <work>/out/haetae/textures --objects haetae --save <work>/out/haetae/_work/haetae_mat.blend
+{"ok":true,"material":"M_Haetae","maps":{"basecolor":"T_Haetae_BC.png","roughness":"T_Haetae_R.png","ao":"T_Haetae_AO.png","normal":"T_Haetae_N.png"},"assigned":["haetae"],"saved":"<work>/out/haetae/_work/haetae_mat.blend"}
+
+===== 7_finalize =====
+/tmp/bwrap/blender -b <work>/out/haetae/_work/haetae_mat.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/finalize.py -- <work>/out/haetae/_work/job.json
+00:00.270  blend            | Read blend: "<work>/out/haetae/_work/haetae_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "haetae.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "haetae.blend"
+RESULT {"step": "finalize", "materials": ["M_Haetae"], "images": ["//textures/T_Haetae_AO.png", "//textures/T_Haetae_BC.png", "//textures/T_Haetae_N.png", "//textures/T_Haetae_R.png"], "tris": 100000}
+Blender quit
+
+===== 8_qa =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/haetae.blend <repo>/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects haetae --profile game --max-tris 105000
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":-0.0001,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"haetae":{"verts":49990,"faces":100000,"tris":100000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.11,"uv_coverage_pct":11.1}}}
+
+===== 8_lod =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/haetae.blend <repo>/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects haetae --mode collapse --ratios 0.5 0.2 --save <work>/out/haetae/haetae.blend
+{"ok":true,"mode":"collapse","lods":{"haetae":{"LOD0":100000,"LOD1":50000,"LOD2":20000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"<work>/out/haetae/haetae.blend"}
+
+===== 9_export =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/haetae.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects haetae --out <work>/out/haetae/haetae.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/haetae/haetae.glb","ok":true,"kb":37199.4,"objects":["haetae"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":100000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/haetae.blend <repo>/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file <work>/out/haetae/haetae.glb --source-objects haetae --max-tris 105000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"<work>/out/haetae/haetae.glb","bytes":38092172,"frame":1,"source":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.621217,1.9532289,1.5030628],"center_m":[-4.947185516357422e-06,-4.723668098449707e-05,0.7514118718281679],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.621217,1.9532289,1.5030628],"center_m":[-4.947185516357422e-06,-4.723668098449707e-05,0.7514118718281679],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/haetae.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects haetae_LOD1 --out <work>/out/haetae/haetae_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/haetae/haetae_LOD1.glb","ok":true,"kb":34869.3,"objects":["haetae_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":50000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/haetae/haetae.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects haetae_LOD2 --out <work>/out/haetae/haetae_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/haetae/haetae_LOD2.glb","ok":true,"kb":33727.7,"objects":["haetae_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":20000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/bwrap/blender -b <work>/out/haetae/haetae.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/review_render.py -- <work>/out/haetae/_work/job.json
+00:00.302  blend            | Read blend: "<work>/out/haetae/haetae.blend"
+00:00.378  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+<repo>/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+<repo>/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
