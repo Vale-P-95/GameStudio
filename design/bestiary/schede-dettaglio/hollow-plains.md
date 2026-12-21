@@ -27,7 +27,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 | "It is too large to see whole. It looks like a hill that walks." | seen | Osservare: guardarlo dall'altopiano più alto e notare che l'orizzonte si muove | Dedurre: l'ombra che cammina sui villaggi vuoti + il silenzio delle mandrie |
 | "It never stops eating. Nothing is too small or too large." | seen | Combattere: vederlo inghiottire senza scegliere durante lo scontro | Osservare: resti di recinti, aratri e carri tutti ugualmente scomparsi lungo la rotta |
 | "Those it swallowed are still alive inside." | heard | Ascoltare: il racconto dei capifamiglia sulle voci udite dentro la terra | Dedurre: il bagliore dorato nelle pieghe del ventre + le case sigillate con le porte aperte |
-| "Its son was born grown, and killed it." | heard | Ascoltare: la ninna nanna di una vecchia nel villaggio vuoto | Combattere: aprire il ventre scrive la riga come colpo del racconto |
+| "The son of the woman it missed was born grown." | heard | Ascoltare: la ninna nanna di una vecchia nel villaggio vuoto | Combattere: aprire il ventre scrive la riga come colpo del racconto |
 | "The people it freed feared the one who freed them." | heard | Ascoltare: i capifamiglia che non vogliono gli inghiottiti di ritorno | Dedurre: il segno di molte armi sulle porte dei ritornati + i racconti di una pietra del villaggio |
 
 ---
