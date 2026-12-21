@@ -1,5 +1,8 @@
 extends GdUnitTestSuite
 
+const SPINE := "res://src/resources/weapons/grafts/graft_hodag_spine.tres"
+const WAX := "res://src/resources/weapons/grafts/graft_beeswax.tres"
+
 var _model: CustomizationModel
 
 
@@ -44,8 +47,8 @@ func test_a_part_from_another_family_is_ignored() -> void:
 
 func test_grafts_go_into_the_weapon_in_socket_order() -> void:
 	_model.select_family(&"pole")
-	var spine: Graft = load("res://src/resources/weapons/grafts/graft_hodag_spine.tres")
-	var wax: Graft = load("res://src/resources/weapons/grafts/graft_beeswax.tres")
+	var spine: Graft = load("res://src/resources/weapons/grafts/graft_pike_tooth.tres")
+	var wax: Graft = load(WAX)
 	_model.select_graft(0, spine)
 	_model.select_graft(2, wax)
 	var weapon := _model.build()
@@ -56,3 +59,37 @@ func test_grafts_go_into_the_weapon_in_socket_order() -> void:
 
 func test_default_coat_is_selected_first() -> void:
 	assert_str(String(_model.outfit.id)).is_equal("default")
+
+
+func test_a_graft_waiting_for_a_line_is_locked_with_its_category() -> void:
+	var spine: Graft = load(SPINE)
+	assert_bool(_model.is_locked(spine)).is_true()
+	assert_str(_model.lock_reason(spine)).contains("Appearance line")
+	assert_str(_model.lock_reason(spine)).contains("Hodag")
+
+
+func test_a_locked_graft_cannot_be_chosen() -> void:
+	var spine: Graft = load(SPINE)
+	_model.select_graft(0, spine)
+	assert_object(_model.chosen_grafts[0]).is_null()
+
+
+func test_writing_the_line_unlocks_the_graft() -> void:
+	var spine: Graft = load(SPINE)
+	_model.known.append(&"hodag.tracks")
+	assert_bool(_model.is_locked(spine)).is_false()
+	assert_str(_model.lock_reason(spine)).is_empty()
+	_model.select_graft(0, spine)
+	assert_object(_model.chosen_grafts[0]).is_same(spine)
+
+
+func test_a_gift_waits_for_its_outcome() -> void:
+	var gift: Graft = load("res://src/resources/weapons/grafts/graft_kappa_gift.tres")
+	assert_str(_model.lock_reason(gift)).is_equal("Kappa: bowed")
+	_model.known.append(&"kappa.bowed")
+	assert_bool(_model.is_locked(gift)).is_false()
+
+
+func test_free_grafts_are_never_locked() -> void:
+	var wax: Graft = load(WAX)
+	assert_bool(_model.is_locked(wax)).is_false()
