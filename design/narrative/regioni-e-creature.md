@@ -91,7 +91,7 @@ Valli e colline lungo i fiumi, sotto vette altissime. In cima, lontano, il nido 
 | Come si risolve | Combattimento con l’inganno. Senza i tini lo scontro è quasi impossibile. Con i tini, ogni testa addormentata è una fase in meno |
 | Se ritrova la pagina | Resta legato nel libro. Le valli smettono di consegnare giovani e devono imparare a parlarsi |
 
-**Altre creature della terra.** Tengu (ambiguo, mette alla prova i superbi e insegna la spada a chi è degno), grifone (ambiguo, rispetta solo forza e coraggio), tatzelwurm (ostile se disturbato: è lo stesso individuo corretto dagli anziani, dopo che la correzione è stata sciolta), janas (ambigue, piccole fate delle case nella roccia). Nei cieli: il Simurgh (benevolo) e Anzû (ostile, teme solo chi gli colpisce le ali).
+**Altre creature della terra.** Tengu (ambiguo, mette alla prova i superbi e insegna la spada a chi è degno), grifone (ambiguo, rispetta solo forza e coraggio), tatzelwurm (ostile se disturbato: è lo stesso individuo sigillato dagli anziani, dopo che il sigillo è stato rotto), janas (ambigue, piccole fate delle case nella roccia). Nei cieli: il Simurgh (benevolo) e Anzû (ostile, teme solo chi gli colpisce le ali).
 
 ## I Narrows
 

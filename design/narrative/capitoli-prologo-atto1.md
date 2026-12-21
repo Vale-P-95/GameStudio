@@ -115,11 +115,11 @@ Non fa parte della prima versione giocabile, che passa dal capitolo 2 al 4 con l
 **Eventi in ordine**
 
 1. **3-1.** Alla rocca Lady Ilda riceve Wren sotto gli scudi con il serpente. Vuole il drago del lago sulla pagina: la sua casata governa perché un antenato lo uccise, e un drago tornato vivo le toglie il diritto. Ammette di avere “una guardia” per le paludi.
-2. **3-2.** Di notte, ai Whisper Reeds, un cavallo nero invita i passanti a montare. Il suo inchiostro è asciugato, opaco e rigido, e non si comporta come dicono i barcaioli.
+2. **3-2.** Di notte, ai Whisper Reeds, un cavallo nero invita i passanti a montare. Non si comporta come dicono i barcaioli: non porta nessuno in acqua, sbarra il guado a chi non paga Lady Ilda.
 3. **3-3.** Pim racconta della sorella sparita nell’acqua ferma, due inverni fa. Non accusa il cavallo: lo chiede.
 4. **3-4.** Wren legge la pagina del kelpie nel Bestiario: è intatta e vuota come le altre. Quella che cammina nei canneti è un’altra versione. Per la prima volta due testi della stessa creatura.
 5. **3-5.** Lo scontro, oppure la briglia: chi ha ascoltato i barcaioli può prendergliela e farlo obbedire. In entrambi i casi la correzione si scioglie.
-6. **3-6.** Sulla briglia, un sigillo rosso della Cancelleria. Rotto il sigillo, l’inchiostro asciugato torna vivo: è il primo che Wren raccoglie.
+6. **3-6.** Sulla briglia, un sigillo rosso della Cancelleria. Rotto il sigillo, il kelpie smette di obbedire e il sigillo si scioglie in inchiostro vivo: è il primo che Wren raccoglie.
 7. **3-7.** Wren riporta il sigillo a Lady Ilda. Lei non nega: l’ha avuta dal Correttore, in cambio di obbedienza. Chiede di nuovo il drago, con più urgenza.
 
 | Voce | Contenuto |
@@ -150,7 +150,7 @@ Stillmere · circa il 6% · trionfo, poi gelo
 3. **4-3.** Il grande scontro nel lago. Tarantasio torna sulla pagina. Terzo Passo: Marsh breath. Il villaggio festeggia.
 4. **4-4.** La sera stessa una chiatta della Cancelleria attracca all’approdo. Ostrand, cortese, controlla il registro del personale dell’Archivio: l’apprendista non c’è. Indizio 6. Calla, alle sue spalle, annota.
 5. **4-5.** Ostrand sfoglia il Bestiario e si ferma a lungo su una pagina che a Wren appare bianca. Dice solo che la Compilatrice aveva una bella mano.
-6. **4-6.** Poi corregge sul posto la pagina dell’hodag: quattro righe nere sulla pagina, un sigillo rosso sulla bestia. Ne esce un hodag dall’inchiostro asciugato, più povero e più feroce, che gli obbedisce. La destina alla rocca di Lady Ilda, al posto del kelpie che Wren ha sciolto.
+6. **4-6.** Poi corregge sul posto la pagina dell’hodag: quattro righe nere sulla pagina, un sigillo rosso sulla bestia. L’hodag è lo stesso di prima, ma ora gli obbedisce. La destina alla rocca di Lady Ilda, al posto del kelpie che Wren ha sciolto.
 7. **4-7.** Ultimo ordine: catalogare l’uomo selvatico, che non ha fatto male a nessuno. Il giocatore sceglie.
 8. **4-8.** Rimasto solo sulla riva, Wren riceve dal Simurgh tre piume color rame: bruciarne una lo chiama. Il Simurgh fa solo domande.
 

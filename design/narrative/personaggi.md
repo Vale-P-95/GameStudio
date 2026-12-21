@@ -48,7 +48,7 @@ Fondatore della Cancelleria, scritto nella prima pagina del Bestiario. Antagonis
 | --- | --- |
 | Desiderio | Che niente cambi più |
 | Paura | La creatura che svuotò la sua città. Non può più sentirla: si è scritto “senza paura” |
-| Colpa | Non creò il nunda: uscì piccolo dalla sorgente sotto la città, e lui lo portava in braccio. Fu il primo a raccontarlo e per paura lo raccontò con una parola sola, “Divora”. La creatura diventò quella parola |
+| Colpa | Non creò il nunda: uscì piccolo dalla sorgente sotto la città, e lui lo portava in braccio. Fu il primo a raccontarlo e per paura lo raccontò con una parola sola, “Divora”. La città non seppe mai altro di lui, e nessuno imparò come fermarlo |
 | Segreto | Il suo nome e la sua storia, che ha tolto dalla propria pagina. Era uno scrivano, non un re |
 | Difetto | Non può dubitare. La sua pagina non lo prevede |
 | Arco | Non cambia da solo. Ogni riga che il protagonista gli riscrive gli restituisce un pezzo: il dubbio, la paura, il nome |

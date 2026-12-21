@@ -18,8 +18,8 @@ Ogni fazione ha una domanda e un arco in tre tempi. Ogni tempo ha due vie.
 
 | Tempo | Missione | Quando | La storia | Le due vie | Cosa lascia |
 | --- | --- | --- | --- | --- | --- |
-| 1 | F-02 Un taglio pulito | Atto II, dopo la prima terra | Tessel chiede a Wren di liberare una creatura minore dal libro | Tagliare subito, oppure prima completarne la pagina | Come esce la creatura: povera oppure intera |
-| 2 | **(nuovo)** F-04 Ciò che torna | Capitolo 9, terza terra | La creatura liberata in F-02 ricompare. Se era uscita con poche parole è tornata verso la sua sorgente, informe, e spaventa un villaggio. Se era uscita intera vive in pace, e la gente le lascia offerte. Tessel la vede con i suoi occhi | Riscriverla davanti agli Unbound, oppure aiutare il villaggio a starle lontano | Il dubbio di Tessel, che pesa ai Narrows |
+| 1 | F-02 Un taglio pulito | Atto II, dopo la prima terra | Tessel chiede a Wren di liberare una creatura minore dal libro | Tagliare subito, oppure prima completarne la pagina | Come la gente la accoglie: senza saperne nulla, oppure con il racconto intero |
+| 2 | **(nuovo)** F-04 Ciò che torna | Capitolo 9, terza terra | La creatura liberata in F-02 ricompare. È tornata alla sua sorgente. Se era stata liberata subito, il villaggio vicino non sa nulla di lei e ne ha paura: qualcuno si è già fatto male. Se prima Wren ne aveva completato la pagina, la gente conosce il racconto, le lascia offerte e ci vive accanto. Tessel lo vede con i suoi occhi | Completarne la pagina e leggerla al villaggio davanti agli Unbound, oppure aiutare il villaggio a starle lontano | Il dubbio di Tessel, che pesa ai Narrows |
 | 3 | F-03 Chi tiene il filo | Capitolo 10, The Narrows | Corwen vuole usare il Bakunawa come arma. Per Tessel è il Custode di casa sua | Appoggiare Tessel, oppure Corwen | Chi legge la pagina di Wren nel finale |
 
 ### L’ufficio del Correttore: chi esegue può scegliere?

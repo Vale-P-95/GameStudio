@@ -13,31 +13,31 @@ Il gioco non risponde con un discorso. Risponde con quello che il giocatore fa a
 | Chi | La sua risposta | Dove sbaglia |
 | --- | --- | --- |
 | L’Autore | Sì, sempre. La paura è una ragione sufficiente | Ha rinchiuso anche ciò che non faceva male a nessuno, e alla fine sé stesso |
-| Tessel | No, mai. Tutto va liberato subito | Libera creature ancora mutilate, e la gente ne paga il prezzo |
+| Tessel | No, mai. Tutto va liberato subito | Libera creature di cui nessuno sa più nulla, e la gente ne paga il prezzo |
 | La Compilatrice | Solo se prima le restituisci la storia intera | Lo ha fatto di nascosto e troppo tardi |
 
 Il protagonista parte dalla risposta dell’Autore senza saperlo, e arriva a quella della Compilatrice facendo un passo in più: lo fa davanti a tutti.
 
 ## Come funziona il mondo
 
-L’unica cosa soprannaturale del mondo è l’**inchiostro vivo**: affiora dalla terra, prende vita, e diventa ciò che di lui si racconta. **Ciò che è raccontato prende forma, ciò che è scritto resta fermo.** Tutto il resto è un medioevo semplice.
+L’unica cosa soprannaturale del mondo è l’**inchiostro vivo**: affiora dalla terra e da lì nascono le creature; scritto su una pagina, lega ciò che descrive. **Ciò che è raccontato vive, ciò che è scritto resta fermo.** Tutto il resto è un medioevo semplice.
 
 ### Come nasce una creatura
 
-Regola approvata da Valerio il 21 dicembre 2026 (D-042): prima la creatura, poi il racconto.
+Regola approvata da Valerio il 21 dicembre 2026 (D-042, corretta da D-046): prima la creatura, poi il racconto. La creatura nasce già con la sua forma.
 
 1. **La sorgente.** L’inchiostro vivo affiora dalla terra in pochi luoghi: una polla nera in fondo a un lago, sotto le radici di un cedro, in una grotta. Nessuno lo crea. Nome proposto in inglese: *inkwell*, che è anche la parola per calamaio.
-2. **La cosa senza racconto.** Attorno a una sorgente l’inchiostro prende vita. È una cosa vera, ma senza forma stabile: un’ombra nell’acqua, qualcosa che si muove tra i tronchi. È pericolosa perché nessuno sa cosa farà.
+2. **La creatura.** Attorno a una sorgente l’inchiostro prende vita e ne esce una creatura già fatta, con il suo aspetto e le sue abitudini. Nessuno la disegna e nessuno la decide. È pericolosa soprattutto perché nessuno la conosce ancora.
 3. **La testimonianza.** Chi la incontra e sopravvive racconta ciò che ha visto. I racconti della gente non sono invenzioni: sono testimonianze, cresciute di bocca in bocca.
-4. **Il racconto dà forma.** Il racconto condiviso fissa la creatura: le dà un aspetto, delle abitudini, un punto debole. La creatura diventa ciò che di lei si racconta. Nasce nel luogo della sorgente e gli resta legata.
-5. **La voce cambia, la pagina ferma.** Finché il racconto è solo a voce, la creatura cambia piano con lui: per questo le versioni della gente non coincidono mai del tutto. Scritto con l’inchiostro vivo, il racconto la ferma del tutto.
+4. **Il racconto la fa conoscere.** Il racconto condiviso non cambia la creatura: dice alla gente dov’è, cosa fa, cosa teme e come viverci accanto. La creatura nasce nel luogo della sorgente e gli resta legata.
+5. **La voce cambia, la pagina ferma.** A voce il racconto cambia un po’ a ogni bocca: per questo le versioni della gente non coincidono mai del tutto, e ognuna tiene un dettaglio vero. Scritto con l’inchiostro vivo, il racconto lega la creatura alla pagina e la toglie dal mondo.
 
 Conseguenze:
 
 - Non conta quante volte si racconta: conta che ci sia una sorgente. Senza sorgente non nasce niente, e ogni sorgente dà una creatura sola.
 - Una creatura ha un corpo solo. Finché quel corpo è fermo in una pagina, la sorgente resta quieta.
 - Le creature sono fatte di inchiostro: sanguinano nero, non muoiono mai, la pioggia forte indebolisce chi è fatto d’inchiostro.
-- Un racconto breve dà una creatura povera. Chi racconta per paura racconta corto: “la paura scrive corto”. Per questo le creature nate da un terrore (il nunda) sono le peggiori, e per questo tagliare una pagina fa un mostro.
+- Un racconto breve lascia la gente indifesa. Chi racconta per paura racconta corto: “la paura scrive corto”. Del nunda si disse una parola sola, e nessuno seppe mai come fermarlo. Per questo tagliare una pagina è pericoloso: non cambia la creatura, toglie a tutti il modo di affrontarla.
 - L’inchiostro fa solo creature, non persone, oggetti o luoghi. Una persona si può scrivere, ma costa la voce di chi la scrive.
 - L’inchiostro grezzo di una sorgente non scrive. Scrive solo quello che ha già portato un racconto: per questo il protagonista lo recupera soltanto sciogliendo una correzione.
 - Scrivenhold sorge sulla sorgente più grande. Lì un uomo scoprì che scrivere un racconto con quell’inchiostro lega la creatura alla pagina.
@@ -46,8 +46,9 @@ Conseguenze:
 
 - Scrivere una creatura con l’inchiostro vivo la toglie dal mondo e la ferma sulla pagina, esattamente come è descritta.
 - **Leggere lega, scucire libera.** Una pagina resta ferma finché una persona viva la legge ad alta voce di tanto in tanto. Esce dal libro se nessuno la legge più, o se qualcuno ne taglia la cucitura.
-- Una creatura che esce ha solo ciò che la pagina contiene. Una pagina tagliata dà una creatura più povera: torna in parte inchiostro senza forma, con nitide solo le parti che la pagina nomina, e un comportamento ridotto a una cosa sola.
-- Completare la pagina con il racconto intero restituisce alla creatura la sua natura completa. Può restare pericolosa.
+- Una creatura esce dal libro com’era quando è entrata: intera, con il suo aspetto e le sue abitudini. La pagina non la cambia. Una pagina tagliata toglie invece alla gente ciò che sapeva di lei: dove sta, cosa teme, come conviverci.
+- Completare la pagina con il racconto intero restituisce quel sapere: a Wren per trovarla e affrontarla, alla gente per viverci accanto. La creatura può restare pericolosa.
+- Le persone scritte sono un caso diverso: una persona scritta è fatta dalla pagina, quindi è ciò che la pagina dice. Una creatura esisteva prima della pagina, che la lega e la descrive soltanto.
 - L’inchiostro vivo lo legge solo chi ha imparato. Per gli altri è una macchia che si muove.
 - Nessuno può leggere la propria pagina: gli appare bianca.
 
@@ -101,29 +102,21 @@ Termini tagliati o sostituiti:
 | Bound Lands | Resta come nome del mondo, usato di rado | Nel parlato si dice “le terre” |
 | Custode maggiore | “Il Custode” della terra | Ogni terra ne ha uno che conta per la storia |
 
-## Come si vede una creatura: tre gradi
+## Come si vede una creatura: una forma sola
 
-Approvato da Valerio il 21 dicembre 2026 (D-045). Sostituisce le parti “bianche come carta” e le righe nere sul corpo. Resa visiva: `design/art/stati-pagina-proposte.md`.
+Deciso da Valerio il 21 dicembre 2026 (D-046). Sostituisce i tre gradi (D-045) e la parte “senza forma” dell’origine (D-042).
 
-Una creatura si vede quanto è raccontata. I gradi sono tre e seguono la pagina del Bestiario.
+- **Una forma sola.** Ogni creatura ha un solo aspetto, quello del mito, dal primo all’ultimo incontro. Esce dal libro già intera. Non esistono versioni informi, tagliate o corrette del corpo.
+- **A cosa servono i racconti.** Servono a Wren e alla gente, non alla creatura: dicono dove trovarla, quando, cosa teme o rispetta, qual è il punto debole, come calmarla o batterla, come viverci accanto.
+- **Cosa cambia quando una pagina si riempie.** Cambia ciò che Wren sa e può fare: trova la creatura, la affronta meglio, ne ricava un Passage più pieno. E cambia la gente: una terra a cui si restituisce il racconto torna a saper vivere con la sua creatura.
+- **Le righe nere** stanno solo sulla pagina del libro. Sul corpo della creatura non si vede nulla.
 
-**Perché escono informi.** Non perché il giocatore non le conosce: perché il libro le ha ridotte così. Secoli fa erano libere e intere, come la gente le raccontava. La Cancelleria le ha scritte nel libro e ha accorciato le pagine fino a poche parole, e ciò che è scritto con l’inchiostro vivo resta fermo: una creatura è solo ciò che la sua pagina dice. Quando nel prologo il filo viene tagliato e nessuno legge più, escono come la pagina le ha lasciate: nitido solo ciò che quelle parole nominano, il resto inchiostro senza forma. Il racconto a voce della gente non basta a ridare loro forma, perché la pagina scritta vince sulla voce. Può farlo solo chi scrive nel libro. Le creature mai finite nel libro (l’uomo selvatico, il Simurgh) sono intere.
+## Il ruolo della Cancelleria
 
-| Grado | Cosa c’è sulla pagina | Come si vede | Come si comporta |
-| --- | --- | --- | --- |
-| **Informe** | Solo le poche parole trovate | Una massa di inchiostro vivo che cola. È nitida solo la parte che quelle parole nominano | Fa una cosa sola: quella che la pagina dice |
-| **Intravista** | Le righe che il protagonista scrive osservando e ascoltando | Il corpo prende forma una parte per riga | Guadagna abitudini, e con esse modi per affrontarla senza combattere |
-| **Intera** | Il racconto intero | Tutta formata, a colori, senza colature | È quella del racconto: può restare pericolosa, ma ha un posto |
+1. **Chi è.** L’ufficio che tiene il Bestiario a Scrivenhold. Da secoli lega le creature nel libro e le tiene ferme leggendole.
+2. **Cosa ha fatto.** Non ha cambiato le creature. Ha tagliato le pagine fino al solo pericolo (“Burns.”, “Drowns.”, “Savage.”) e ha lasciato che la gente dimenticasse il resto. Chi vuole sapere come trattare una creatura deve chiedere alla Cancelleria: è così che comanda sulle terre.
+3. **Perché conta quando il libro si apre.** Le creature escono intere, ma nessuno sa più dove stanno, cosa temono, come conviverci. Per questo fanno danni, anche quelle benevole: la gente le tratta tutte da mostri.
+4. **Cosa fa il Redactor.** Riprende le creature, taglia altre righe dalle pagine e ad alcune mette un **sigillo rosso** scritto con inchiostro vivo. La creatura sigillata ha lo stesso aspetto di prima, ma obbedisce a chi tiene il sigillo. Ostrand le presta ai signori locali come guardie, in cambio di fedeltà. Rompere il sigillo scioglie la correzione e libera l’inchiostro vivo che Wren raccoglie.
+5. **Nella trama.** Nell’atto I è il datore di lavoro di Wren. Dall’atto II è l’avversario: Wren restituisce i racconti, la Cancelleria li toglie. Ostrand vuole diventare la Voce; dietro tutti c’è l’Autore, che ha cominciato per paura.
 
-Quale riga rende nitida quale parte:
-
-- **Le parole trovate (il pericolo):** la parte che fa male. Bonnacon “Burns.”: groppa e scia di fuoco. Kappa “Drowns.”: braccia e mani palmate. Hodag “Savage.”: fauci e artigli. Tabelle complete per le creature della prima versione giocabile in [pagine-e-parti.md](pagine-e-parti.md).
-- **Aspetto:** sagoma, proporzioni, pelle o pelo, una regione del corpo per riga.
-- **Luogo e tracce:** zampe e parte bassa, e la materia del suo ambiente che porta addosso.
-- **Abitudine:** postura e movimento. La massa smette di scorrere e si muove come un animale.
-- **Paura o rispetto:** testa, occhi e punto debole. È la riga che le dà uno sguardo.
-- **Racconto intero:** il colore.
-
-Da ricordare: prima si vede ciò che fa paura, per ultimo il volto.
-
-**Le creature della Cancelleria.** Non sono un quarto grado. Sono creature informi il cui inchiostro è stato **asciugato**: opaco, rigido, senza colature, con un sigillo rosso. Obbediscono a chi tiene il sigillo. Rompere il sigillo scioglie la correzione e l’inchiostro torna vivo: è quello che il protagonista raccoglie. Le righe nere restano solo sulla pagina del libro, non sul corpo.
+Il sigillo rosso come segno visibile della correzione è la proposta della trama, in attesa della conferma di Valerio. L’alternativa è una Cancelleria che controlla solo il sapere, senza creature al suo servizio.
