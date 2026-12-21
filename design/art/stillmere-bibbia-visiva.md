@@ -19,6 +19,27 @@ Questo documento dice **come deve apparire** Stillmere e dà valori pronti da us
 
 Il saturo massimo (oro, rosso) sta solo su creature, oggetti chiave e segni. L'ambiente resta a saturazione media (S 25-45%).
 
+## 1b. Resa colori e grading (standard dal 22/12/2026)
+
+Valerio ha giudicato la resa del test "opaca, sbiadita e più scura, come con un filtro", e ha chiesto di avvicinarla ai render Higgsfield/Blender. Cause trovate nel confronto fra lo screenshot del test (GTX 1660 Super) e i render di revisione delle creature:
+
+| Causa | Valore vecchio | Valore nuovo (standard) |
+| --- | --- | --- |
+| Tonemap | Filmic (comprime e desatura) | ACES, esposizione 1,0, regolazione finale saturazione 1,1 e contrasto 1,05 |
+| Rampa di luce | ombre `(0.50, 0.54, 0.68)`, mezzi toni `(0.86, 0.82, 0.78)`, luci `(1.0, 0.96, 0.88)`: tutto sotto 1, quindi ogni colore usciva più scuro | ombre `(0.64, 0.62, 0.84)` (fredde ma colorate), mezzi toni `(1.0, 0.97, 0.94)`, luci `(1.12, 1.05, 0.92)` (sopra 1 per compensare) |
+| Saturazione dell'albedo | nessuna | `albedo_saturation` 1,25 nello shader del libro |
+| Riflessi | opaco al 100% (`SPECULAR` 0) | riflesso a macchia morbida: 0,12 sul mondo, 0,45 sulle creature (smalto dipinto, come i render) |
+| Nebbia | densità 0,012, grigio-verde `#C9D4CF`: grigiava tutto il terreno | densità 0,005, azzurro chiaro `#BCD2DC`; la profondità resta di valore, ma senza il velo |
+| Luce | sole 1,0, ambiente 0,8 | sole 1,15, ambiente 1,0 |
+| Cielo | `#A7B8B4` / `#E7D9B8` | `#8FB4CC` / `#F2E3BF` |
+| Carta (post) | grana 0,07, tinta 0,22, vignetta 0,28 | grana 0,035, tinta 0,07, vignetta 0,12: la carta si sente ma non copre i colori |
+
+**Regola per i preset di luce della sezione 3:** i valori di energia di quella tabella valgono come rapporti; con il nuovo standard si moltiplicano per 1,15 (sole) e l'ambiente va a 1,0. Le nebbie si usano a metà della densità indicata e con una tinta più azzurra o più calda a seconda del momento, non grigia. La profondità si fa ancora col valore, non con la desaturazione.
+
+**Riferimento di colore:** le immagini Higgsfield (tavole chiave, concept) e i render di revisione delle creature. Chi fa render o texture confronta la propria resa con quelle prima di consegnare; se appare più spenta, ha ragione la tavola.
+
+**Come confrontare nel test** (stessa scena, stessa camera): `godot --path . prototypes/art-style-test/style_test.tscn -- --orbit=0.5 --screenshot=nuovo.png` e lo stesso con `--grade=old` per la resa vecchia; con `--models --focus=1` per il kappa. Nel test, tasto `G` alterna le due rese. Nota: nell'ambiente di sviluppo senza GPU il render è software e sovraesposto; il confronto va fatto sulla GTX.
+
 ## 2. Palette del livello
 
 Base di terra (da `art-direction.md`): salvia `#7E8F5A`, ocra canneto `#C9A961`, nebbia `#A7B8B4`, fango `#5A4A38`. Per zona, con una tinta dominante e un accento:
