@@ -16,3 +16,7 @@ Lavorano in `/tmp/w3d/` (cartella di lavoro fissa) e richiedono Blender, numpy e
 
 `dump_any.py` scrive posizioni, normali e UV della mesh in un `.npz` per gli script in Python puro.
 Prove: `production/qa/evidence/wren-volto/`.
+4. `strand_cut.py` (variabili `GLB`, `BCNAME`, `OUT`, `GAP`): toglie dalla mesh le facce dei capelli che stanno davanti
+   all'angolo esterno degli occhi e staccate dalla pelle di almeno `GAP` metri (raggio verso l'interno della testa),
+   più le facce collegate davanti al volto. Esporta come `rig_outfit_body.py` (pelle, niente clip). Usato su
+   outfit di base e del freddo.
