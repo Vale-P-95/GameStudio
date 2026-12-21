@@ -39,6 +39,8 @@ data = ExtResource("2_data")
 smell_line = &"smell"
 roar_line = &"bellow"
 bait_smell_range = 15.0
+first_parry_extra_windup = 0.3
+flee_on_first_defeat = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)

@@ -33,6 +33,7 @@ func _ready() -> void:
 	Events.page_line_unlocked.connect(_on_page_line)
 	Events.creature_catalogued.connect(_on_catalogued)
 	Events.passage_granted.connect(_on_passage_granted)
+	Events.creature_fled.connect(_on_creature_fled)
 	GameSession.hints.shown.connect(_on_hint_shown)
 	GameSession.hints.cleared.connect(_on_hint_cleared)
 	if GameSession.hints.current != null:
@@ -114,6 +115,12 @@ func _on_catalogued(creature_id: StringName) -> void:
 	var data := GameSession.data.get_creature(creature_id)
 	var creature_name := data.display_name if data != null else String(creature_id)
 	_show_note(tr("UI.HUD.BACK_ON_PAGE").format({"creature": creature_name}))
+
+
+func _on_creature_fled(creature_id: StringName) -> void:
+	var data := GameSession.data.get_creature(creature_id)
+	var creature_name := data.display_name if data != null else String(creature_id)
+	_show_note(tr("UI.HUD.CREATURE_FLED").format({"creature": creature_name}))
 
 
 func _on_passage_granted(passage_id: StringName) -> void:
