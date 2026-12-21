@@ -80,3 +80,45 @@ extends Resource
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0
 @export var lock_on_break_range: float = 24.0
+
+@export_group("Traversal")
+## Piano del moveset, mosse 5-10. Heights are measured from Wren's feet.
+## Lowest obstacle top that triggers a vault (lower ones are stepped over).
+@export var vault_min_height: float = 0.35
+## Highest obstacle top that is vaulted while running (mossa 6).
+@export var vault_max_height: float = 1.2
+## Deepest obstacle that is vaulted; deeper ones are climbed onto as ledges.
+@export var vault_max_depth: float = 1.0
+## Minimum ground speed for an automatic vault, m/s.
+@export var vault_min_speed: float = 3.0
+@export var vault_time: float = 0.4
+## How far ahead the sensors look for obstacles, metres.
+@export var traversal_reach: float = 0.7
+## Highest ledge Wren grabs with the jump button (mossa 7).
+@export var ledge_max_height: float = 2.2
+@export var ledge_time: float = 0.6
+## Slide from a sprint with the dodge button (mossa 8).
+@export var slide_time: float = 0.7
+## Body height while sliding: passes under 1 m of clearance.
+@export var slide_height: float = 0.9
+## Ground speed at the end of a slide, m/s.
+@export var slide_end_speed: float = 2.5
+## Falls higher than this roll on landing when moving, or lock Wren (mossa 5).
+@export var roll_fall_height: float = 3.0
+## Seconds of lock after a high fall without a roll.
+@export var hard_landing_time: float = 0.3
+## Above this fall height every metre costs health.
+@export var fall_damage_height: float = 6.0
+@export var fall_damage_per_metre: float = 10.0
+## A dodge press this long before touching down turns into a landing roll.
+@export var landing_roll_buffer: float = 0.3
+## Climbing on marked surfaces (mossa 10, I-47 and I-52).
+@export var climb_speed: float = 1.5
+## Seconds of climbing that cost nothing: short climbs are free.
+@export var climb_free_time: float = 2.5
+## Grip, in seconds, spent on long climbs after the free time; refills on rest holds.
+@export var climb_grip: float = 5.0
+@export var climb_grip_regen: float = 2.0
+## Push away from the wall when jumping off it, m/s (back and up).
+@export var climb_jump_back: float = 4.0
+@export var climb_jump_up: float = 4.0

@@ -22,7 +22,14 @@ const CLIPS := {
 	&"formula": &"Interact",
 	&"death": &"Death01",
 	&"skid": &"Jump_Land",
+	# Traversal stand-ins until Wren has her own clips (PR B del moveset).
+	&"vault": &"Jump_Start",
+	&"ledge": &"PickUp_Table",
+	&"slide": &"Crouch_Fwd",
+	&"climb": &"Push",
 }
+## Clips that loop while their state lasts.
+const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push"]
 ## Blend points of the "move" state: clip -> ground speed in m/s.
 const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 7.5}
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
@@ -37,6 +44,12 @@ const STATE_CLIPS := {
 	Player.State.DEAD: &"death",
 	Player.State.FORMULA: &"formula",
 	Player.State.SKID: &"skid",
+	Player.State.VAULT: &"vault",
+	Player.State.LEDGE: &"ledge",
+	Player.State.SLIDE: &"slide",
+	Player.State.CLIMB: &"climb",
+	Player.State.ROLL: &"roll",
+	Player.State.LAND_HARD: &"land",
 }
 
 @export var player: Player
@@ -121,6 +134,18 @@ func _on_state_changed(state: Player.State) -> void:
 			play_one_shot(&"skid", player.stats.skid_time)
 		Player.State.BLOCK:
 			_go(&"guard")
+		Player.State.VAULT:
+			play_one_shot(&"vault", player.stats.vault_time)
+		Player.State.LEDGE:
+			play_one_shot(&"ledge", player.stats.ledge_time)
+		Player.State.SLIDE:
+			_go(&"slide")
+		Player.State.CLIMB:
+			_go(&"climb")
+		Player.State.ROLL:
+			play_one_shot(&"roll", player.stats.dodge_time)
+		Player.State.LAND_HARD:
+			play_one_shot(&"land", player.stats.hard_landing_time)
 		Player.State.MOVE:
 			if player.is_on_floor():
 				_go(&"move")
@@ -138,9 +163,10 @@ func _on_attack_started(attack: AttackData) -> void:
 
 
 func _build_tree() -> void:
-	var guard := animation_player.get_animation(&"Sword_Idle")
-	if guard != null:
-		guard.loop_mode = Animation.LOOP_LINEAR
+	for clip: StringName in LOOPING:
+		var anim := animation_player.get_animation(clip)
+		if anim != null:
+			anim.loop_mode = Animation.LOOP_LINEAR
 	_machine = AnimationNodeStateMachine.new()
 	var move := AnimationNodeBlendSpace1D.new()
 	move.min_space = 0.0
