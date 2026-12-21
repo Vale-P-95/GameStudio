@@ -1,5 +1,12 @@
 # Makara (Stillmere, acque dolci): metodo fedele (D-051)
 
+> **Rifatta il 21/12/2026 con la regola "Volto dalla base"** (skill `fedelta-riferimento` passo 5, E-22 in `docs/ERRORI.md`).
+> La texture è cotta dalla base Hunyuan senza proiezione del concept e senza ridipinture: gli aloni attorno agli occhi
+> nascevano da lì. Niente occhi modellati a parte: restano quelli dipinti della base, che coincidono con la forma.
+> LOD0 100.000 tris, LOD1 e LOD2 al 50% e al 20%, texture 4K (BC, N, R, AO). Pipeline cloud `creature_pipeline.py --no-gpu`
+> con la stessa configurazione e nessun ritocco. Primi piani del volto: `production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/makara-volto-base-pulita.jpg`.
+> I render di controllo e gli scatti in gioco li rifà il PC. La sezione qui sotto descrive la versione precedente.
+
 Guardiano d'acqua composito, 1,7 m al garrese, 5 m di lunghezza: davanti zampe e testa d'elefante con mascella di
 coccodrillo, proboscide arricciata e zanne corte; dietro corpo di pesce a squame con il bordo d'oro e ventaglio a coda
 di pavone.

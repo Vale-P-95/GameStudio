@@ -3,7 +3,7 @@
  "steps": {
   "1_prep": {
    "ok": true,
-   "seconds": 11.6,
+   "seconds": 9.1,
    "result": {
     "step": "prep",
     "tris_raw": 499912,
@@ -22,12 +22,12 @@
      0.449,
      1.155
     ],
-    "seconds": 9.2
+    "seconds": 8.2
    }
   },
   "3_decimate": {
    "ok": true,
-   "seconds": 8.3,
+   "seconds": 6.0,
    "result": {
     "step": "decimate",
     "tris_before": 499912,
@@ -37,12 +37,12 @@
     "ratio_protected": 0.3241,
     "ratio_rest": 0.1414,
     "edges": 132039,
-    "seconds": 6.2
+    "seconds": 5.2
    }
   },
   "4_uv": {
    "ok": true,
-   "seconds": 16.9,
+   "seconds": 5.8,
    "result": {
     "head_faces": 15550,
     "scala_testa": 0.513,
@@ -54,24 +54,24 @@
   },
   "5_bake": {
    "ok": true,
-   "seconds": 151.1,
+   "seconds": 216.4,
    "result": {
     "ok": true,
     "device": "CPU",
     "extrusion": 0.03837,
     "res": 4096,
     "maps": {
-     "normal": "//..\\textures\\T_Rusalka_N.png",
-     "basecolor": "//..\\textures\\T_Rusalka_BC.png",
-     "roughness": "//..\\textures\\T_Rusalka_R.png",
-     "ao": "//..\\textures\\T_Rusalka_AO.png"
+     "normal": "//../textures/T_Rusalka_N.png",
+     "basecolor": "//../textures/T_Rusalka_BC.png",
+     "roughness": "//../textures/T_Rusalka_R.png",
+     "ao": "//../textures/T_Rusalka_AO.png"
     },
-    "saved": "C:\\Dev\\rm_work\\out\\rusalka\\_work\\rusalka_baked.blend"
+    "saved": "<work>/out/rusalka/_work/rusalka_baked.blend"
    }
   },
   "6_materiale": {
    "ok": true,
-   "seconds": 2.2,
+   "seconds": 0.8,
    "result": {
     "ok": true,
     "material": "M_Rusalka",
@@ -84,35 +84,35 @@
     "assigned": [
      "rusalka"
     ],
-    "saved": "C:\\Dev\\rm_work\\out\\rusalka\\_work\\rusalka_mat.blend"
+    "saved": "<work>/out/rusalka/_work/rusalka_mat.blend"
    }
   },
   "7_finalize": {
    "ok": true,
-   "seconds": 2.3,
+   "seconds": 0.6,
    "result": {
     "step": "finalize",
     "materials": [
      "M_Rusalka"
     ],
     "images": [
-     "//textures\\T_Rusalka_AO.png",
-     "//textures\\T_Rusalka_BC.png",
-     "//textures\\T_Rusalka_N.png",
-     "//textures\\T_Rusalka_R.png"
+     "//textures/T_Rusalka_AO.png",
+     "//textures/T_Rusalka_BC.png",
+     "//textures/T_Rusalka_N.png",
+     "//textures/T_Rusalka_R.png"
     ],
     "tris": 88026
    }
   },
   "8_qa": {
    "ok": true,
-   "seconds": 6.7,
+   "seconds": 3.4,
    "result": {
     "ok": true,
     "pass": true,
     "errors": [],
     "warnings": [
-     "rusalka: ~5.34% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "rusalka: ~5.43% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
      "hidden back-to-back faces: rusalka (5 pairs) - delete to save tris"
     ],
     "skipped": [],
@@ -151,15 +151,15 @@
       "uv_maps": 1,
       "uv_oob_pct": 0.0,
       "uv_zero_area_faces": 0,
-      "uv_overlap_pct": 5.34,
-      "uv_coverage_pct": 15.2
+      "uv_overlap_pct": 5.43,
+      "uv_coverage_pct": 14.9
      }
     }
    }
   },
   "8_lod": {
    "ok": true,
-   "seconds": 3.6,
+   "seconds": 2.0,
    "result": {
     "ok": true,
     "mode": "collapse",
@@ -177,21 +177,21 @@
      "LOD3": 0.125
     },
     "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
-    "saved": "C:\\Dev\\rm_work\\out\\rusalka\\rusalka.blend"
+    "saved": "<work>/out/rusalka/rusalka.blend"
    }
   },
   "9_export": {
    "ok": true,
-   "seconds": 5.1,
+   "seconds": 2.6,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\rm_work\\out\\rusalka\\rusalka.glb",
+      "file": "<work>/out/rusalka/rusalka.glb",
       "ok": true,
-      "kb": 34568.9,
+      "kb": 34418.1,
       "objects": [
        "rusalka"
       ],
@@ -213,13 +213,13 @@
   },
   "9_check_export": {
    "ok": true,
-   "seconds": 3.2,
+   "seconds": 0.8,
    "result": {
     "ok": true,
     "pass": true,
     "errors": [],
-    "file": "C:\\Dev\\rm_work\\out\\rusalka\\rusalka.glb",
-    "bytes": 35398532,
+    "file": "<work>/out/rusalka/rusalka.glb",
+    "bytes": 35244084,
     "frame": 1,
     "source": {
      "meshes": 1,
@@ -278,16 +278,16 @@
   },
   "9_export_lod1": {
    "ok": true,
-   "seconds": 4.9,
+   "seconds": 2.5,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\rm_work\\out\\rusalka\\rusalka_LOD1.glb",
+      "file": "<work>/out/rusalka/rusalka_LOD1.glb",
       "ok": true,
-      "kb": 32398.9,
+      "kb": 32248.0,
       "objects": [
        "rusalka_LOD1"
       ],
@@ -309,16 +309,16 @@
   },
   "9_export_lod2": {
    "ok": true,
-   "seconds": 4.2,
+   "seconds": 2.5,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\rm_work\\out\\rusalka\\rusalka_LOD2.glb",
+      "file": "<work>/out/rusalka/rusalka_LOD2.glb",
       "ok": true,
-      "kb": 31318.4,
+      "kb": 31167.5,
       "objects": [
        "rusalka_LOD2"
       ],
@@ -339,20 +339,12 @@
    }
   },
   "10_review": {
-   "ok": true,
-   "seconds": 5.2,
-   "result": {
-    "step": "review",
-    "files": [
-     "C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_clay_34.png",
-     "C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_color_34.png",
-     "C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_clay_laterale.png",
-     "C:\\Dev\\rm_work\\out\\rusalka\\review\\rusalka_color_laterale.png"
-    ]
-   }
+   "ok": false,
+   "seconds": 0.4,
+   "result": null
   }
  },
- "ok": true,
+ "ok": false,
  "bake_device": "CPU",
  "qa_pass": true,
  "qa_errors": [],
@@ -363,5 +355,6 @@
   0.6216842,
   1.6000643
  ],
- "seconds": 225.3
+ "error": "10_review fallito (codice -6); vedi <work>/out/rusalka/pipeline_log.txt",
+ "seconds": 253.0
 }
