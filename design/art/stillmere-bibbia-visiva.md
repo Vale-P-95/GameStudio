@@ -136,7 +136,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Acqua:** tipi `lake`, `ford`, `sink` e `river` con i colori di questa sezione. Riflesso: radiance del cielo più una ReflectionProbe `UPDATE_ONCE` sul villaggio (−190, 6, 70; 180×44×180 m).
 - **Nebbia bassa:** 40 carte verticali (34×7 m) sparse sull'ellisse del lago; svaniscono dove toccano il terreno e vicino alla camera, e oltre 260 m spariscono.
 - **Cedar Deep:** raggi di luce dorati `#E8C468` (coni additivi inclinati lungo il sole, 2 per POI) e nebbia a terra (2 carte per POI). Nessun cielo da curare: si vede poco.
-- **Costo stimato sulla GTX 1660 Super:** 1-1,5 ms a 1080p in tutto, **da misurare sul PC**. Prova: `production/qa/evidence/atmosphere/` (render software in Compatibility, non rappresentativo del Forward+).
+- **Costo misurato sulla GTX 1660 Super** (21/12/2026, Forward+, 1920×1061 in finestra, vsync spento, `tools/godot/atmosphere_bench.tscn`): differenza di tempo GPU fra atmosfera accesa e spenta. Lago verso il villaggio 1,01 ms (8,12 contro 7,11), cielo sul lago 0,33, guado al tramonto 0,09, raggi a Cedar Deep 0,70, Cedar Deep a mezzogiorno 0,17. Tutte le viste restano fra 6,9 e 8,1 ms, contro i 16,6 ms dei 60 fps. Il costo più alto viene dalla sonda riflessi e dalla nebbia sul lago. Prova: `production/qa/evidence/atmosphere/` (render software in Compatibility, non rappresentativo del Forward+).
 
 ## 8. Inchiostro e segnali (VFX)
 
