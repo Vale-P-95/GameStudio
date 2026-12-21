@@ -334,7 +334,7 @@ Le creature benevole devono poter dire la loro prima di rientrare (`trama.md`, r
 
 ### Consultare il Bestiario
 
-Gli incontri del slice (fasi, segnali, azioni del racconto, esiti) e il Bestiario come classi Godot sono specificati in [incontri-e-bestiario.md](incontri-e-bestiario.md), con i dati in `data/incontri-slice.json` e lo script `tools/balance/check_encounters.py`.
+Gli incontri del slice (fasi, segnali, azioni del racconto, esiti) e il Bestiario come classi Godot sono specificati in [incontri-e-bestiario.md](incontri-e-bestiario.md), con i dati in `data/incontri-slice.json` e lo script `tools/balance/check_encounters.py`. Gli incontri di Cedar Deep (leshy, squonk, curupira, basajaun, Ḫumbaba) sono in [incontri-cedar-deep.md](incontri-cedar-deep.md), con i dati in `data/incontri-cedar-deep.json`.
 
 Il Bestiario si apre come un libro vero, con le pagine che si girano. È diviso per terra, poi per ambiente, come il bestiario di design.
 

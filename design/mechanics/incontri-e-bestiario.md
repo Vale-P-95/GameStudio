@@ -191,7 +191,7 @@ Tempo per azzerare la Resolve (Resolve tolta al secondo in uno scontro vero)
   hodag          : senza racconto  1.4 min, con racconto  0.2 min, risparmio  89%
   kappa_wrestle  : senza racconto  1.2 min, con racconto  0.2 min, risparmio  80%
   tarantasio     : senza racconto  5.3 min, con racconto  1.1 min, risparmio  80%
-  kappa (inchino): Resolve a zero con un gesto, circa 0,1 min
+  kappa (bow): Resolve a zero con un gesto, circa 0,1 min
 
 Nessuna osservazione: tutte le regole rispettate.
 ```

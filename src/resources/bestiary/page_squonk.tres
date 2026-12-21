@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_tears_0"]
+script = ExtResource("route")
+kind = 0
+key = &"empty_sack"
+where = "5.3: il sacco del cacciatore, dentro solo acqua e qualche bolla"
+
+[sub_resource type="Resource" id="route_tears_1"]
+script = ExtResource("route")
+kind = 3
+key = &"squonk_hunter"
+where = "5.3, il cacciatore (c5_squonk)"
+
+[sub_resource type="Resource" id="line_tears"]
+script = ExtResource("line")
+id = &"tears"
+text = "Cannot be caught. Dissolves into tears."
+category = 2
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_tears_0"), SubResource("route_tears_1")])
+reveals = Array[StringName]([&"outline:tear_trail"])
+by_choice = true
+
+[sub_resource type="Resource" id="note_empty_sack"]
+script = ExtResource("note")
+id = &"empty_sack"
+text = "5.3: il sacco del cacciatore, dentro solo acqua e qualche bolla"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "A small shy animal of the cold fir woods, always unhappy. Its skin fits badly and hangs loose, covered in warts. It goes out only at dusk so as not to be seen, and leaves a trail of tears. A hunter followed the trail, shut it in a sack and set off home. The sack grew light. Inside were only tears and bubbles."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"squonk"
+display_name = "Squonk"
+as_found = ""
+lines = Array[ExtResource("line")]([SubResource("line_tears")])
+notes = Array[ExtResource("note")]([SubResource("note_empty_sack")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Squonk: a 'fearsome critter' of lumberjack folklore in the hemlock forests of Pennsylvania, written down by William T. Cox in Fearsome Creatures of the Lumberwoods (1910)."

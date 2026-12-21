@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_backward_feet_0"]
+script = ExtResource("route")
+kind = 0
+key = &"backward_tracks"
+where = "orme nel fango che sembrano andare verso il campo dei cacciatori, ma la rugiada è rotta nell'altro senso"
+
+[sub_resource type="Resource" id="route_backward_feet_1"]
+script = ExtResource("route")
+kind = 2
+key = &"posture_broken"
+where = "la prima volta che barcolla, i piedi si vedono da vicino"
+
+[sub_resource type="Resource" id="line_backward_feet"]
+script = ExtResource("line")
+id = &"backward_feet"
+text = "Small and red-haired, with feet turned backwards. Its tracks point the wrong way."
+category = 0
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_backward_feet_0"), SubResource("route_backward_feet_1")])
+reveals = Array[StringName]([&"outline:true_trail", &"map_hint:curupira_hollow"])
+
+[sub_resource type="Resource" id="route_voices_0"]
+script = ExtResource("route")
+kind = 3
+key = &"cd_hunters"
+where = "campo dei cacciatori: 'Ho sentito mio fratello chiamare dal burrone. Mio fratello era a casa.'"
+
+[sub_resource type="Resource" id="route_voices_1"]
+script = ExtResource("route")
+kind = 0
+key = &"double_whistle"
+where = "un fischio che risponde da due punti insieme, sopra la radura"
+
+[sub_resource type="Resource" id="line_voices"]
+script = ExtResource("line")
+id = &"voices"
+text = "It whistles like a forest bird and speaks in borrowed voices, to draw hunters off the path."
+category = 2
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_voices_0"), SubResource("route_voices_1")])
+reveals = Array[StringName]([&"sense:false_voice_marker", &"prompt:tale_action:answer_whistle"])
+
+[sub_resource type="Resource" id="route_offering_0"]
+script = ExtResource("route")
+kind = 3
+key = &"cd_hunters"
+where = "campo dei cacciatori, il più vecchio"
+
+[sub_resource type="Resource" id="route_offering_1"]
+script = ExtResource("route")
+kind = 0
+key = &"hollow_tree_gifts"
+where = "un tronco cavo con piume vecchie, punte di freccia e un rotolo di tabacco"
+
+[sub_resource type="Resource" id="line_offering"]
+script = ExtResource("line")
+id = &"offering"
+text = "Leave it tobacco and it lets you hunt. Take too much and you never find the way home."
+category = 3
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_offering_0"), SubResource("route_offering_1")])
+reveals = Array[StringName]([&"prompt:tale_action:leave_tobacco", &"map_hint:hollow_tree"])
+
+[sub_resource type="Resource" id="note_backward_tracks"]
+script = ExtResource("note")
+id = &"backward_tracks"
+text = "orme nel fango che sembrano andare verso il campo dei cacciatori, ma la rugiada è rotta nell'altro senso"
+
+[sub_resource type="Resource" id="note_double_whistle"]
+script = ExtResource("note")
+id = &"double_whistle"
+text = "un fischio che risponde da due punti insieme, sopra la radura"
+
+[sub_resource type="Resource" id="note_hollow_tree_gifts"]
+script = ExtResource("note")
+id = &"hollow_tree_gifts"
+text = "un tronco cavo con piume vecchie, punte di freccia e un rotolo di tabacco"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "A guardian spirit of the great forest, small and wild-haired, with feet turned backwards so that its tracks lead the wrong way. It whistles like a forest bird and calls in human voices to draw hunters off the path. The old ones feared it and left feathers and arrows to calm it. Later hunters left tobacco and drink for its favour. Who hunts with respect comes home. Who takes too much is lost for good."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"curupira"
+display_name = "Curupira"
+as_found = "Leads astray."
+lines = Array[ExtResource("line")]([SubResource("line_backward_feet"), SubResource("line_voices"), SubResource("line_offering")])
+notes = Array[ExtResource("note")]([SubResource("note_backward_tracks"), SubResource("note_double_whistle"), SubResource("note_hollow_tree_gifts")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Curupira: forest guardian of Brazilian folklore, of Tupi origin, first described by the Jesuit José de Anchieta in 1560. Its backward feet and its fondness for tobacco offerings are part of the oldest accounts."
