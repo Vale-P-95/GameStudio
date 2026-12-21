@@ -251,11 +251,11 @@ func on_touchdown(height: float) -> void:
 
 
 func process_roll(_delta: float) -> void:
-	var t := p._state_time / p.stats.dodge_time
+	var t := p._state_time / p.stats.roll_time
 	var speed := lerpf(p.stats.sprint_speed, p.stats.walk_speed, clampf(t, 0.0, 1.0))
 	p.velocity.x = p._dodge_dir.x * speed
 	p.velocity.z = p._dodge_dir.z * speed
-	if p._state_time >= p.stats.dodge_time:
+	if p._state_time >= p.stats.roll_time:
 		p._set_state(Player.State.MOVE)
 
 

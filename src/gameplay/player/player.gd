@@ -19,6 +19,8 @@ signal landed(fall_speed: float)
 signal attack_started(attack: AttackData)
 ## Charge level of a held heavy attack changed (0 when the charge ends).
 signal charge_level_changed(level: int)
+## A dodge slipped a hit at the last moment (mossa 27): the I-48 window opens.
+signal perfect_dodge
 
 ## States after SKID are the traversal moves (piano del moveset, mosse 5-10):
 ## VAULT and LEDGE drive the body along a path, CLIMB moves on a marked wall,
@@ -67,6 +69,13 @@ var _heavy_followup: AttackData
 var _running_attack: AttackData
 var _air_attack: AttackData
 var _dodge_attack: AttackData
+var _counter_attack: AttackData
+var _page_strike: AttackData
+var _counter_left := 0.0
+var _perfect_left := 0.0
+var _dodge_time := 0.25
+var _dodge_iframes := 0.2
+var _dodge_speed := 15.0
 var _charge_open := false
 var _charge_held := 0.0
 var _charge_level := 0
@@ -137,6 +146,8 @@ func _physics_process(delta: float) -> void:
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
 	_dodge_attack_left = maxf(_dodge_attack_left - delta, 0.0)
+	_counter_left = maxf(_counter_left - delta, 0.0)
+	_perfect_left = maxf(_perfect_left - delta, 0.0)
 	if state != State.DEAD:
 		_handle_lock_on()
 	match state:
@@ -191,6 +202,8 @@ func equip(index: int) -> void:
 	_running_attack = _build_optional(weapon, family.running_move, _light_attacks[0])
 	_air_attack = _build_optional(weapon, family.air_move, null)
 	_dodge_attack = _build_optional(weapon, family.dodge_move, _light_attacks[0])
+	_counter_attack = _build_optional(weapon, family.counter_move, null)
+	_page_strike = _build_optional(weapon, family.page_strike_move, null)
 	if stats.ranged_weapon != null:
 		var ranged := stats.ranged_weapon
 		_sling_attack = ranged.build_attack(ranged.family.light_moves[0])
@@ -211,7 +224,17 @@ func is_in_combat() -> bool:
 
 ## True during the dodge's invulnerability window.
 func is_invulnerable() -> bool:
-	return state == State.DODGE and _state_time < stats.dodge_iframes
+	return state == State.DODGE and _state_time < _dodge_iframes
+
+
+## True while the perfect-dodge window (I-48) is open.
+func is_perfect_window_open() -> bool:
+	return _perfect_left > 0.0
+
+
+## True while a light becomes the counter (after a parry or perfect dodge).
+func can_counter() -> bool:
+	return _counter_left > 0.0 and _counter_attack != null
 
 
 ## Creatures drop Wren as a target while Wren has faded.
@@ -235,12 +258,13 @@ func filter_hit(info: DamageInfo) -> bool:
 		return false
 	if is_invulnerable():
 		if _state_time <= stats.close_dodge_window:
-			flow.add(stats.flow_on_close_dodge)
+			_on_perfect_dodge()
 		return false
 	match Guard.resolve(guard_time(), stats.parry_window, facing(), info.direction, info.parryable):
 		Guard.Result.PARRY:
 			info.parried = true
 			flow.add(stats.flow_on_parry)
+			_counter_left = stats.counter_window
 			if info.attacker != null and info.attacker.has_method("on_parried"):
 				info.attacker.on_parried(self, _weapon_stats.posture * 3.0)
 			Feedback.emit(Feedback.Tier.MEDIUM, weapon_pivot.global_position, Feedback.INK, 0.08)
@@ -332,6 +356,10 @@ func _process_move(delta: float) -> void:
 		traversal.start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
+	elif input.attack_light_pressed and _page_strike_target() != null:
+		_start_attack(_page_strike, -1)
+	elif input.attack_light_pressed and can_counter():
+		_start_attack(_counter_attack, -1)
 	elif input.attack_light_pressed and _dodge_attack_left > 0.0:
 		_start_attack(_dodge_attack, -1)
 	elif input.attack_light_pressed and sprinting:
@@ -364,8 +392,16 @@ func _update_facing(move_dir: Vector3, sprinting: bool, delta: float, speed_scal
 
 
 func _try_dodge(move_dir: Vector3) -> void:
-	if not stamina.spend(stats.dodge_cost):
+	# Side step near a locked creature, long roll in the open (mosse 25-26).
+	var step := lock_on.is_locked()
+	if not stamina.spend(stats.dodge_cost if step else stats.roll_cost):
 		return
+	_dodge_time = stats.dodge_time if step else stats.roll_time
+	_dodge_iframes = stats.dodge_iframes if step else stats.roll_iframes
+	var distance := stats.dodge_distance if step else stats.roll_distance
+	# Speed eases out as (1 - t^2), which covers 2/3 of speed * time.
+	_dodge_speed = 1.5 * distance / _dodge_time
+	Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.INK, 0.0)
 	# No input: step back, as in most action games.
 	_dodge_dir = move_dir.normalized() if move_dir.length_squared() > 0.01 else -facing()
 	_set_state(State.DODGE)
@@ -374,12 +410,12 @@ func _try_dodge(move_dir: Vector3) -> void:
 func _process_dodge(_delta: float) -> void:
 	if input.attack_light_pressed:
 		_sweep_queued = true
-	var t := _state_time / stats.dodge_time
+	var t := minf(_state_time / _dodge_time, 1.0)
 	# Ease out: fast start, slower end.
-	var speed := stats.dodge_speed * (1.0 - t * t)
+	var speed := _dodge_speed * (1.0 - t * t)
 	velocity.x = _dodge_dir.x * speed
 	velocity.z = _dodge_dir.z * speed
-	if _state_time >= stats.dodge_time:
+	if _state_time >= _dodge_time:
 		_dodge_cooldown_left = stats.dodge_cooldown
 		_dodge_attack_left = stats.dodge_attack_window
 		_set_state(State.MOVE)
@@ -441,7 +477,9 @@ func _process_attack(delta: float) -> void:
 
 	if not _hit_active and _state_time >= a.windup and _state_time < active_end:
 		_hit_active = true
-		hitbox.activate(a)
+		hitbox.activate(_with_window_bonus(a))
+		if a.page_strike and camera_rig != null:
+			camera_rig.focus(0.4)
 		if trail != null:
 			trail.start(a.trail_color, a.trail_life)
 	elif _hit_active and _state_time >= active_end:
@@ -700,8 +738,53 @@ func _on_died() -> void:
 	Events.actor_died.emit(self)
 
 
-func _on_hit_confirmed(_info: DamageInfo) -> void:
+func _on_hit_confirmed(info: DamageInfo) -> void:
 	flow.add(stats.flow_on_hit)
+	if _attack != null and _attack.page_strike:
+		var at: Vector3 = global_position
+		if info.target is Node3D:
+			at = (info.target as Node3D).global_position
+		Feedback.emit(Feedback.Tier.LARGE, at + Vector3.UP, Feedback.GOLD, -1.0)
+
+
+## Seconds of dodge left in the current dodge's shape (step or roll).
+func dodge_duration() -> float:
+	return _dodge_time
+
+
+func _on_perfect_dodge() -> void:
+	flow.add(stats.flow_on_close_dodge)
+	# The window restarts, it never stacks (piano del moveset, regola 3).
+	_perfect_left = stats.perfect_window
+	_counter_left = stats.counter_window
+	perfect_dodge.emit()
+	Feedback.emit(Feedback.Tier.MEDIUM, global_position + Vector3.UP, Feedback.GOLD, 0.0)
+
+
+## The attack as the hitbox should deal it: inside the I-48 window it hits
+## the marked part harder.
+func _with_window_bonus(attack: AttackData) -> AttackData:
+	if _perfect_left <= 0.0:
+		return attack
+	var copy: AttackData = attack.duplicate()
+	copy.marked_bonus = stats.perfect_part_bonus
+	return copy
+
+
+## The stunned creature a light would turn into a page strike, or null.
+func _page_strike_target() -> Node3D:
+	if _page_strike == null:
+		return null
+	for node in get_tree().get_nodes_in_group(LockOn.GROUP):
+		var creature := node as Node3D
+		if creature == null or not ("resolve" in creature):
+			continue
+		var resolve: Variant = creature.get("resolve")
+		if resolve == null or not resolve.is_stunned():
+			continue
+		if creature.global_position.distance_to(global_position) <= stats.page_strike_range:
+			return creature
+	return null
 
 
 func _pay_sprint(delta: float) -> bool:

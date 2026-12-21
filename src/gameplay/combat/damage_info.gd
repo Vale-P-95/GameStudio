@@ -23,6 +23,10 @@ var direction := Vector3.ZERO
 ## Set by the receiver: the hit was blocked or parried.
 var blocked := false
 var parried := false
+## Damage multiplier against any breakable part.
+var part_bonus: float = 1.0
+## Extra multiplier against the part the page marks (I-48 window).
+var marked_bonus: float = 1.0
 
 
 ## Convenience constructor from an AttackData resource.
@@ -36,4 +40,6 @@ static func from_attack(attack: AttackData, from: Node, to: Node) -> DamageInfo:
 	info.hitstop = attack.hitstop
 	info.hit_type = attack.hit_type
 	info.parryable = attack.parryable
+	info.part_bonus = attack.part_bonus
+	info.marked_bonus = attack.marked_bonus
 	return info

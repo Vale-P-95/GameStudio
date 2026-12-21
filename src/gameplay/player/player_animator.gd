@@ -127,7 +127,7 @@ func _end_one_shot(id: StringName) -> void:
 func _on_state_changed(state: Player.State) -> void:
 	match state:
 		Player.State.DODGE:
-			play_one_shot(&"roll", player.stats.dodge_time)
+			play_one_shot(&"roll", player.dodge_duration())
 		Player.State.HURT:
 			play_one_shot(&"hit", player.stats.hurt_time)
 		Player.State.DEAD:
@@ -147,7 +147,7 @@ func _on_state_changed(state: Player.State) -> void:
 		Player.State.CLIMB:
 			_go(&"climb")
 		Player.State.ROLL:
-			play_one_shot(&"roll", player.stats.dodge_time)
+			play_one_shot(&"roll", player.stats.roll_time)
 		Player.State.LAND_HARD:
 			play_one_shot(&"land", player.stats.hard_landing_time)
 		Player.State.MOVE:

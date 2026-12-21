@@ -64,6 +64,11 @@ func _apply(action: String) -> void:
 		"heavy_hold":
 			input.attack_heavy_pressed = true
 			input.attack_heavy_held = true
+		"stun_creature":
+			var stunned := _first_creature()
+			if stunned != null:
+				var res: Object = stunned.get("resolve")
+				res.call("damage_posture", float(res.get("max_poise")) * 2.0)
 		"heavy_release":
 			input.attack_heavy_held = false
 		"block":

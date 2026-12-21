@@ -20,5 +20,9 @@ extends Resource
 @export var air_move: AttackData
 ## Light right after a dodge (mossa 18). Null: first light.
 @export var dodge_move: AttackData
+## Light right after a parry or a perfect dodge (mossa 24). Empty: none.
+@export var counter_move: AttackData
+## Light next to a stunned creature (mossa 19). Empty: none.
+@export var page_strike_move: AttackData
 ## Base stamina per swing before the haft's weight.
 @export var base_stamina_cost: float = 10.0

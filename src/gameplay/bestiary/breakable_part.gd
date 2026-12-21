@@ -19,6 +19,8 @@ signal broken
 @export var posture_damage_on_break: float = 60.0
 ## Meshes hidden once broken.
 @export var hide_on_break: Array[Node3D] = []
+## The page points at this part: the perfect-dodge window (I-48) hits it harder.
+@export var marked := false
 
 var hp := -1.0
 
@@ -39,10 +41,16 @@ func can_be_hit() -> bool:
 ## Damages the part with the raw hit, then forwards it to Resolve.
 func apply_damage(info: DamageInfo) -> float:
 	if not is_broken():
-		hp = maxf(hp - info.amount, 0.0)
+		hp = maxf(hp - part_damage(info), 0.0)
 		if is_broken():
 			_break()
 	return resolve.apply_damage(info) if resolve != null else 0.0
+
+
+## Damage the part itself takes from a hit, after part bonuses.
+func part_damage(info: DamageInfo) -> float:
+	var bonus := info.part_bonus * (info.marked_bonus if marked else 1.0)
+	return info.amount * bonus
 
 
 func _break() -> void:
