@@ -8,7 +8,7 @@ Scritto il 21/12/2026 alle 09:30 UTC (10:30 in Italia), su richiesta di Valerio 
 - **Cosa fa salire il conto**: modello caro su lavori di documentazione, contesti cresciuti fino a 300-360 mila token che vengono riletti a ogni passo, undici sessioni che girano insieme tutta la notte sullo **stesso limite di 5 ore**, giri programmati che fanno scadere la cache, avvisi mandati a dieci sessioni insieme, e lavoro rifatto dopo i cambi di canone (D-045 superata da D-046).
 - **Crediti Higgsfield.** Dalle 18:13 UTC del 20/12 sono stati spesi **414,5 crediti** (saldo ora 213,5, dopo la ricarica da 500). Il **69%** (285 crediti) è andato in **15 basi 3D Hunyuan da 19 crediti l'una**. Sei di queste basi (114 crediti) aspettano ancora Blender, perché il PC era spento nella notte.
 - **Trama sospesa** (Valerio, 21/12/2026): il focus è su world building, creature, ambientazioni e meccaniche.
-- **Proposta**: lavorare a **ondate di massimo 3 sessioni**, in ordine di priorità (§5); Sonnet come modello normale, Opus solo dove serve; contesto sotto i 150 mila token; niente giri a vuoto; **nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender**.
+- **Proposta**: lavorare a **ondate di massimo 3 sessioni**, in ordine di priorità (§5); Sonnet come modello normale, Opus solo dove serve; contesto sotto i 150 mila token; niente giri a vuoto; **nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender**; avviso a Valerio quando i crediti scendono sotto 60, e lui ricarica.
 
 ## 2. Token di Claude: chi consuma di più
 
@@ -71,7 +71,7 @@ Per sessione, con i dati del coordinatore e del registro:
 3. **Concept superati**: le tavole degli stati della pagina e delle creature d'inchiostro (circa 20 crediti) sono state superate da D-046 nel giro di poche ore.
 4. **Rifacimenti delle immagini di riferimento**: Tarantasio (3 versioni), Ḫumbaba, Orochi e leshy (2 versioni): circa 9 crediti. È una spesa normale, ma conviene fermarsi a 2 versioni.
 
-Con 213,5 crediti si possono fare circa **9 creature complete** in più. Lo scenario B della decisione aperta 2 (circa 50 creature, circa 1.490 crediti) richiede ricariche: la decisione resta di Valerio.
+Con 213,5 crediti si possono fare circa **9 creature complete** in più. Valerio ricarica quando il saldo sta per finire (regola 6 del §6), quindi il limite vero per le creature è il lavoro in Blender sul PC, non i crediti.
 
 ## 4. Skill usate e scaricate per questo piano
 
@@ -90,9 +90,7 @@ Le stime di costo sono in dollari di uso equivalente, sulla base del costo per P
 | # | Lavoro | Sessione | Modello | Token | Crediti |
 | --- | --- | --- | --- | --- | ---: |
 | 0.1 | Rimettere verdi i due test del bestiario su `main`, poi unire le PR aperte 211, 212 e 213 | Prototipo Godot | Sonnet | 2 / 4 / 8 $ | 0 |
-| 0.2 | Decisione 2 (quanto fare con Higgsfield) in [DECISIONI-APERTE.md](DECISIONI-APERTE.md) | **Valerio** | | 0 | 0 |
-
-La decisione 2 fissa il budget dei crediti. La trama è **sospesa** per scelta di Valerio (messaggio del 21/12/2026, 09:14 UTC): la sessione trama resta ferma e la decisione 1 non blocca il piano. Il focus va su world building, creature, ambientazioni e meccaniche.
+La trama è **sospesa** per scelta di Valerio (messaggio del 21/12/2026, 09:14 UTC): la sessione trama resta ferma e la decisione 1 non blocca il piano. Il focus va su world building, creature, ambientazioni e meccaniche.
 
 ### Ondata 1: il PC e quello che si vede (finestra corrente o successiva)
 
@@ -108,7 +106,7 @@ La decisione 2 fissa il budget dei crediti. La trama è **sospesa** per scelta d
 | --- | --- | --- | --- | --- | ---: |
 | 2.1 | Le sei creature nuove nel prototipo e nel bestiario illustrato | Prototipo Godot e Bestiario | Opus per il codice, Sonnet per le schede | 15 / 25 / 45 $ | 0 |
 | 2.2 | Wren: modelli 3D di armi e look dai concept approvati | Wren | Opus | 15 / 25 / 40 $ | 0 / 19 / 38 |
-| 2.3 | Prossima coppia di creature, solo se le basi in attesa sono al massimo 2 | Pipeline 3D | Opus | 8 / 12 / 20 $ | 44 / 47 / 50 |
+| 2.3 | Prossima coppia di creature, solo se le basi in attesa sono al massimo 2 (poi una coppia alla volta, al ritmo di Blender) | Pipeline 3D | Opus | 8 / 12 / 20 $ | 44 / 47 / 50 |
 
 ### Ondata 3: il resto, a turno
 
@@ -119,7 +117,6 @@ World building e ambientazioni (lore delle terre, bibbia visiva delle terre succ
 ### Da tenere fermo finché Valerio non sceglie
 
 - Tutta la sessione trama (sospesa da Valerio), comprese nuove macrotrame e tavole concept che dipendono dalla trama.
-- Nuove creature in 3D oltre al budget della decisione 2.
 
 ## 6. Regole per non esaurire il limite in anticipo
 
@@ -144,7 +141,7 @@ Proposte per il §9 di [COORDINATION.md](COORDINATION.md), da applicare dopo l'a
 3. **Le basi 3D si generano solo quando il PC è acceso** e la sessione Blender può lavorarle nella stessa finestra.
 4. **Al massimo 2 versioni** di un'immagine di riferimento; alla terza si rivede il prompt con la sessione art direction.
 5. **Niente concept su temi non decisi** (oggi: trama e Cancelleria, P-07).
-6. **Riserva**: tenere almeno 60 crediti per i concept di Wren e i rifacimenti, finché Valerio non decide il budget (decisione 2).
+6. **Avviso di ricarica**: i crediti non sono un vincolo (Valerio, 21/12/2026, 09:18 UTC: "quando si stanno per esaurire dimmelo che li ricarico"). Quando il saldo scende **sotto 60 crediti**, chi se ne accorge lo dice al coordinatore, che avvisa Valerio; nel frattempo si finiscono i lavori già pagati e non si avviano nuove basi 3D. Le regole 2-5 restano: servono a non sprecare crediti, non a risparmiarli.
 7. **Ogni generazione nel registro**, compresa la base 3D di Wren delle 05:05 UTC che oggi manca.
 
 ## 7. PC spento nella notte
