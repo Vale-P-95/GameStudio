@@ -1,0 +1,370 @@
+{
+ "id": "makara",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 11.9,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 51408,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 4.5033,
+    "height_total_m": 1.721,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.457,
+     1.11,
+     0.382
+    ],
+    "seconds": 9.4
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.9,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 100000,
+    "opposite_face_edges": 1589,
+    "edges": 150000,
+    "seconds": 5.8
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "makara": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\rm_work\\out\\makara\\_work\\makara_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 144.1,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.11349,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Makara_N.png",
+     "basecolor": "//..\\textures\\T_Makara_BC.png",
+     "roughness": "//..\\textures\\T_Makara_R.png",
+     "ao": "//..\\textures\\T_Makara_AO.png"
+    },
+    "saved": "C:\\Dev\\rm_work\\out\\makara\\_work\\makara_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 6.2,
+   "result": {
+    "ok": true,
+    "material": "M_Makara",
+    "maps": {
+     "basecolor": "T_Makara_BC.png",
+     "roughness": "T_Makara_R.png",
+     "ao": "T_Makara_AO.png",
+     "normal": "T_Makara_N.png"
+    },
+    "assigned": [
+     "makara"
+    ],
+    "saved": "C:\\Dev\\rm_work\\out\\makara\\_work\\makara_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Makara"
+    ],
+    "images": [
+     "//textures\\T_Makara_AO.png",
+     "//textures\\T_Makara_BC.png",
+     "//textures\\T_Makara_N.png",
+     "//textures\\T_Makara_R.png"
+    ],
+    "tris": 100000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 11.3,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: makara (3 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": -0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "makara",
+      "tri_pairs": 3
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "makara": {
+      "verts": 49956,
+      "faces": 100000,
+      "tris": 100000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.43,
+      "uv_coverage_pct": 12.7
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.6,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "makara": {
+      "LOD0": 100000,
+      "LOD1": 50000,
+      "LOD2": 20000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\rm_work\\out\\makara\\makara.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\rm_work\\out\\makara\\makara.glb",
+      "ok": true,
+      "kb": 36684.8,
+      "objects": [
+       "makara"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 100000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\rm_work\\out\\makara\\makara.glb",
+    "bytes": 37565236,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.0587927,
+      4.9999661,
+      1.7209708
+     ],
+     "center_m": [
+      0.0001118779182434082,
+      -7.414817810058594e-05,
+      0.8604823624827986
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.0587927,
+      4.9999661,
+      1.7209708
+     ],
+     "center_m": [
+      0.0001118779182434082,
+      -7.414817810058594e-05,
+      0.8604823624827986
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 5.0,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\rm_work\\out\\makara\\makara_LOD1.glb",
+      "ok": true,
+      "kb": 34353.8,
+      "objects": [
+       "makara_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 50000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\rm_work\\out\\makara\\makara_LOD2.glb",
+      "ok": true,
+      "kb": 33198.6,
+      "objects": [
+       "makara_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 20000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 6.1,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\rm_work\\out\\makara\\review\\makara_clay_34.png",
+     "C:\\Dev\\rm_work\\out\\makara\\review\\makara_color_34.png",
+     "C:\\Dev\\rm_work\\out\\makara\\review\\makara_clay_laterale.png",
+     "C:\\Dev\\rm_work\\out\\makara\\review\\makara_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 100000,
+ "dimensions_m": [
+  2.0587927,
+  4.9999661,
+  1.7209708
+ ],
+ "seconds": 215.6
+}
