@@ -191,5 +191,5 @@ Se invece Valerio vuole un avversario umano con cui parlare, la scelta è B, sap
 
 ## Prossimi passi, in autonomia
 
-- Dettagliare ogni alternativa: capitoli, cosa succede in ogni terra, cosa cambia nelle missioni.
+- Fatto: il dettaglio di ogni alternativa (capitoli, terre, personaggi, missioni, conto del lavoro) è in [macrotrame-alternative-dettaglio.md](macrotrame-alternative-dettaglio.md).
 - Controllo di somiglianza con altri giochi per ognuna (finora fatto a memoria, non verificato).
