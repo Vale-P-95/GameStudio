@@ -10,7 +10,9 @@
 ## interact (holds the formula button), bestiary (opens the book),
 ## sprint, move_left, move_right, jump, course_vault, course_slide, course_ledge,
 ## course_climb (start spots on the traversal course), near_kappa (Wren 4.5 m
-## in front of the node named Kappa, facing it), bow (the bow gesture).
+## in front of the node named Kappa, facing it), bow (the bow gesture),
+## hint_<id> (shows that onboarding hint), help (opens the book on its help
+## page), language_<code> (switches the game language).
 ## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
@@ -115,6 +117,17 @@ func _apply(action: String) -> void:
 			input.block_held = false
 		"course_vault", "course_slide", "course_ledge", "course_climb":
 			_place_on_course(COURSE_SPOTS[action])
+		"help":
+			var books := root.find_children("*", "BestiaryPanel", true, false)
+			if not books.is_empty():
+				books[0].call("toggle")
+				books[0].call("show_help")
+		_:
+			var session := root.get_node("GameSession")
+			if action.begins_with("hint_"):
+				session.get("hints").call("request", StringName(action.trim_prefix("hint_")))
+			elif action.begins_with("language_"):
+				session.get("language").call("set_language", action.trim_prefix("language_"))
 
 
 func _first_creature() -> Node3D:
