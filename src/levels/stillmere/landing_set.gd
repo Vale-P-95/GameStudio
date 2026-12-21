@@ -39,5 +39,13 @@ static func _build_pier(world: StillmereWorld, root: Node3D, pier: Dictionary) -
 	for i in int(pier["modules"]):
 		var pos := start + step * (float(i) + 0.5)
 		pos.y = float(pier["deck_y"]) - module.y * 0.5
+		var glb := String(pier["glb"])
+		if ResourceLoader.exists(glb):
+			# The refined module stands on the ground (posts below the deck) and carries its own
+			# collider up to the deck.
+			var base := Vector3(pos.x, 0.0, pos.z)
+			var collider := Vector3(module.x, float(pier["deck_y"]), module.z)
+			world._add_prop(root, "PierModule%d" % i, glb, base, rad_to_deg(yaw), collider, true)
+			continue
 		var body := world._add_solid(root, "PierModule%d" % i, pos, module, Color(0.55, 0.4, 0.28))
 		body.rotation.y = yaw
