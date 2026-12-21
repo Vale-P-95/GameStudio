@@ -54,3 +54,22 @@ func test_breaks_only_once() -> void:
 	for i in 4:
 		_part.apply_damage(_hit(20.0))
 	assert_int(state.count).is_equal(1)
+
+
+func test_hit_on_a_standing_part_splashes_gold_with_four_frame_stop() -> void:
+	var events: Array = []
+	var record := func(_tier: int, _pos: Vector3, kind: StringName, stop: float) -> void:
+		events.append([kind, stop])
+	Events.feedback_event.connect(record)
+	var hurtbox: Hurtbox = auto_free(Hurtbox.new())
+	hurtbox.damageable = _part
+	add_child(hurtbox)
+	hurtbox.receive_hit(_hit(10.0))
+	_part.hp = 0.0
+	hurtbox.receive_hit(_hit(10.0))
+	Events.feedback_event.disconnect(record)
+	assert_array(events).has_size(2)
+	assert_str(String(events[0][0])).is_equal(String(Feedback.GOLD))
+	assert_float(events[0][1]).is_equal_approx(Feedback.WEAK_POINT_HITSTOP, 0.001)
+	# A broken part is no longer the right spot.
+	assert_str(String(events[1][0])).is_equal(String(Feedback.INK))

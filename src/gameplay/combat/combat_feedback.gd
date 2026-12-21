@@ -10,6 +10,8 @@ class_name CombatFeedback
 extends Node
 
 const POOL_SIZE := 6
+## Bright bursts allowed per real second (WCAG 2.3.1, I-103).
+const MAX_FLASHES_PER_SECOND := 3
 
 @export var camera: Camera3D
 @export var tiers: FeedbackTiers
@@ -28,6 +30,7 @@ var _slow_until := 0
 var _speed_before := 1.0
 var _pools: Dictionary[StringName, Array] = {}
 var _next: Dictionary[StringName, int] = {}
+var _flash_times: Array[int] = []
 
 
 func _ready() -> void:
@@ -40,6 +43,7 @@ func _ready() -> void:
 	Events.feedback_event.connect(_on_feedback_event)
 	_pools[Feedback.INK] = _make_pool(_ink_material(), 0.05)
 	_pools[Feedback.DUST] = _make_pool(_dust_material(), 0.12)
+	_pools[Feedback.GOLD] = _make_pool(_gold_material(), 0.06)
 
 
 func _process(_delta: float) -> void:
@@ -67,10 +71,26 @@ func add_trauma(value: float) -> void:
 	trauma = minf(trauma + maxf(value, 0.0) * strength, 1.0)
 
 
-## Freezes the game for `seconds` of real time.
+## Freezes the game for `seconds` of real time, scaled by the comfort
+## setting (0 never freezes).
 func hitstop(seconds: float) -> void:
 	if enable_hitstop:
-		slow_time(hitstop_scale, seconds)
+		slow_time(hitstop_scale, seconds * GameSession.accessibility.hitstop_strength)
+
+
+## True if a bright burst may play now: never with reduced flashing, and
+## at most `MAX_FLASHES_PER_SECOND` in any second. Counts the flash when
+## it returns true.
+func allow_flash() -> bool:
+	if GameSession.accessibility.reduce_flashing:
+		return false
+	var now := Time.get_ticks_usec()
+	while not _flash_times.is_empty() and now - _flash_times[0] >= 1_000_000:
+		_flash_times.pop_front()
+	if _flash_times.size() >= MAX_FLASHES_PER_SECOND:
+		return false
+	_flash_times.append(now)
+	return true
 
 
 ## Runs the game at `scale` for `seconds` of real time. Overlapping calls
@@ -116,6 +136,12 @@ func _on_feedback_requested(value: float, seconds: float) -> void:
 func _on_feedback_event(tier: int, position: Vector3, kind: StringName, stop: float) -> void:
 	add_trauma(tiers.trauma_for(tier))
 	hitstop(stop if stop >= 0.0 else tiers.hitstop_for(tier))
+	# Large ink bursts and gold splashes are the bright ones: past the
+	# flash limit they play as a plain medium ink burst.
+	var bright := kind == Feedback.GOLD or (kind == Feedback.INK and tier == Feedback.Tier.LARGE)
+	if bright and not allow_flash():
+		kind = Feedback.INK
+		tier = mini(tier, Feedback.Tier.MEDIUM)
 	burst(kind, position, tiers.particles_for(tier))
 
 
@@ -154,6 +180,13 @@ func _ink_material() -> ParticleProcessMaterial:
 	mat.scale_min = 0.6
 	mat.scale_max = 1.6
 	mat.color_ramp = _ramp(UiPalette.LIVING_INK, Color(UiPalette.GOLD, 0.0))
+	return mat
+
+
+func _gold_material() -> ParticleProcessMaterial:
+	var mat := _ink_material()
+	mat.initial_velocity_max = 6.5
+	mat.color_ramp = _ramp(UiPalette.GOLD, Color(UiPalette.GOLD, 0.0))
 	return mat
 
 
