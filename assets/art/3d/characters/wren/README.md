@@ -27,6 +27,18 @@ I punti di riferimento dello scheletro (spalle, gomiti, polsi, anche, ginocchia,
 
 ## Limiti noti
 
-- I lembi del cappotto seguono le cosce: nella corsa e nella capriola si stirano tra le gambe. Il passo successivo è aggiungere 2-4 ossa per i lembi (o una simulazione a molla in Godot).
+- I lembi del cappotto ora seguono soprattutto il bacino (vedi sotto). Nelle pose molto ampie restano piccole compenetrazioni. Il passo successivo, se servirà, è una simulazione a molla in Godot (SpringBoneSimulator3D).
 - La borsa segue il bacino, non oscilla.
 - Il retarget copia l'orientamento di ogni osso del manichino: le clip con le mani vicine al corpo (Interact, Crouch) possono compenetrare un po' il cappotto.
+
+## Pesi del cappotto e della borsa (21/12/2026)
+
+`scripts/wren_coat_weights.py` corregge i pesi automatici. I pannelli del cappotto e la borsa ora seguono soprattutto il bacino. Il pannello davanti segue di più la gamba, così il ginocchio alzato non lo buca. Si esegue sul .blend animato prima di `wren_export.py`:
+
+```
+blender -b char_wren_v01.blend --python scripts/wren_coat_weights.py -- wren_coat.blend
+blender -b wren_coat.blend --python scripts/wren_export.py -- char_wren_v01.glb
+```
+
+Il confronto prima e dopo è in `production/qa/evidence/wren-equipment/02-cappotto-prima-dopo.jpg`. Le falde laterali restano aperte perché sono modellate così.
+

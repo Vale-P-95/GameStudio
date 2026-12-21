@@ -564,7 +564,10 @@ Requisiti da copiare in `design/accessibility-requirements.md` quando si scriver
 - **Testo.** Tre dimensioni di testo, un font ad alta leggibilità per chi ha la dislessia come opzione per la grafia delle pagine, sfondo opaco dietro i sottotitoli.
 - **Lettura ad alta voce.** Le pagine del Bestiario e gli appunti si possono ascoltare. È coerente con la storia: il protagonista legge ad alta voce.
 - **Comandi.** Rimappatura completa, tenere premuto o premere una volta per guardia, sprint e mira, lock-on assistito.
-- **Combattimento.** Finestre di parata e schivata allargabili, velocità di gioco ridotta, opzione di difficoltà della storia in cui la Resolve scende più in fretta.
+- **Combattimento: "pagine a matita"** (I-102). Al posto dei livelli di difficoltà, quattro cursori: finestre di parata e schivata fino a ×2, velocità di rottura della postura, danni subiti fino al 25%, velocità della partita fino al 70%. Nessun contenuto è bloccato da queste opzioni.
+- **Segnali visibili senza audio** (I-97, I-98). I suoni importanti hanno un sottotitolo con la direzione ("[low rumble, left]", "[water parts, ahead]"), e un indicatore sul bordo dello schermo mostra da dove arriva un attacco, con il colore e la forma del segnale. Si attiva dal menu e non cambia il combattimento di base.
+- **Preset** (I-99). Tre preset (vista, udito, movimento) proposti al primo avvio e dopo la prima caccia persa; impostano in blocco testo, contrasto, sottotitoli, indicatori, scosse e finestre, e ogni voce resta regolabile.
+- **Audio** (I-104). Quattro cursori (Musica, Effetti, Voce, Ambiente) e audio mono.
 - **Movimento e camera.** Riduzione di scossoni e sfocature di movimento, campo visivo regolabile.
 - **Indizi di studio.** Opzione che evidenzia le tracce e le abitudini osservabili, per chi non riesce a cogliere dettagli visivi piccoli.
 

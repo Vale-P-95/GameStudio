@@ -17,7 +17,7 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Disciplina | Obbligatorie | Consigliate | Documenti da leggere prima |
 |---|---|---|---|
 | Trama e narrativa | `story-structure-game`, `quest-narrative-coherence` | `game-narrative`, `gd-narrative-design`, `design-plot-twist`, `character-design-narrative`, `pacing-and-the-player-journey`, `team-narrative` | `design/narrative/` (story-bible, trama, scaletta, personaggi), `docs/world-lore.md` |
-| Mondo e lore | `worldbuilding-and-lore` | `worldbuilding`, `ai-authored-content-coherence`, `consistency-check` | `docs/world-lore.md`, `design/narrative/bibbia-narrativa.md`, `design/registry/entities.yaml` |
+| Mondo e lore | `worldbuilding-and-lore`, `verifica-fonti` (miti, libri, date) | `worldbuilding`, `ai-authored-content-coherence`, `consistency-check` | `docs/world-lore.md`, `design/narrative/bibbia-narrativa.md`, `design/registry/entities.yaml` |
 | Missioni e quest | `quest-mission-design`, `quest-narrative-coherence` | `narrative-and-quest-design`, `game-quest-narrative-architect`, `godot-quest-system` (codice) | `design/narrative/missioni.md`, `docs/quest-registry.md` |
 | Dialoghi | `dialogue-manager` (addon installato) | `dialogue-systems`, `gd-narrative-design`, `localize` | `design/narrative/dialogue/`, `design/narrative/personaggi.md` |
 | Creature e bestiario | `design-fictional-creature` | `game-ai`, `game-bosses`, `worldbuilding-and-lore`, `asset-spec` | `design/bestiary/bestiario.md`, `design/narrative/regioni-e-creature.md` |
@@ -32,7 +32,7 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Audio | `audio-design` | `godot-audio`, `team-audio` | `design/art/art-direction.md` (tono) |
 | UI e UX | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review`, `team-ui`, `input-systems` | `design/ui-ux/` |
 | Coordinamento tra sessioni | `next-step`, `consistency-check` | `propagate-design-change`, `project-stage-detect`, `scope-check` | `docs/COORDINATION.md`, `docs/DECISIONS.md` |
-| Ispirazioni da altri giochi | `pacing-and-the-player-journey`, `game-bosses`, `godot-genre-open-world` (metodo) | `worldbuilding-and-lore`, `design-action-combat` | `docs/IDEAS.md` (registro delle idee: consultalo prima di lavorare sulla tua area) |
+| Ispirazioni da altri giochi | `analisi-giochi-riferimento` (procedura, scheda, anti-copia), `verifica-fonti`, `pacing-and-the-player-journey`, `game-bosses`, `godot-genre-open-world` (metodo) | `worldbuilding-and-lore`, `design-action-combat` | `docs/IDEAS.md` (registro delle idee: consultalo prima di lavorare sulla tua area) |
 | Produzione e piano | `next-step` | `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
 | Architettura e decisioni | `architecture-decision` (per ogni scelta tecnica) | `create-architecture`, `architecture-review`, `create-control-manifest`, `propagate-design-change`, `tech-debt` | `docs/decisions/`, `docs/architecture/` |
 | Prototipi | `prototype-fast` | `prototype`, `vertical-slice`, `game-loop` | `design/narrative/vertical-slice.md` |

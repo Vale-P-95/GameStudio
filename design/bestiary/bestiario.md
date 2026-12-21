@@ -910,6 +910,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Un dio della tempesta, cacciato dal cielo, incontra due anziani che piangono. Il serpente ha già divorato sette delle loro otto figlie. Il dio promette di ucciderlo in cambio della mano dell’ultima, che trasforma in un pettine tra i capelli. Fa preparare otto tini di vino forte dietro otto porte. Il serpente beve, si addormenta e il dio lo fa a pezzi, trovando nella coda una spada leggendaria.
 
+**Immagini.**
+
+![Yamata no Orochi, riferimento Higgsfield](../../assets/art/concept/creatures/orochi/orochi_riferimento_higgsfield.jpg)
+
+![Yamata no Orochi, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/orochi/orochi_stile_c_34.jpg)
+
 ## Pianure, deserti e steppe
 
 ### Aigamuxa
@@ -1057,6 +1063,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Percorre le vaste pianure e gli altipiani erbosi. Lascia dietro di sé terre vuote e silenziose.
 
 **Storia.** Il mostro divorò uomini e animali finché restò viva solo una donna incinta, nascosta. Lei partorì un figlio che diventò subito adulto. Il giovane affrontò Khodumodumo, lo uccise e gli aprì il ventre. Così liberò tutte le persone inghiottite. Ma il popolo salvato ebbe paura di lui e cercò più volte di ucciderlo. L’eroe si salvò sempre trasformandosi.
+
+**Immagini.**
+
+![Khodumodumo, riferimento Higgsfield](../../assets/art/concept/creatures/khodumodumo/khodumodumo_riferimento_higgsfield.jpg)
+
+![Khodumodumo, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/khodumodumo/khodumodumo_stile_c_34.jpg)
 
 ### Manticora
 

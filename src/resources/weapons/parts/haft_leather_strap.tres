@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponPart" format=3]
 
 [ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_hcwpi"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_haft_leather_strap.glb" id="2_visual"]
 
 [resource]
 script = ExtResource("1_hcwpi")
@@ -9,3 +10,4 @@ display_name = "Leather strap"
 description = "A sling's two cords and a cradle."
 slot = 1
 families = Array[StringName]([&"sling"])
+visual = ExtResource("2_visual")
