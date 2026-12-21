@@ -87,7 +87,7 @@ Stato: Provisional. Le storie e i tratti vengono da `design/bestiary/bestiario.m
 - Soffio velenoso: tell, nube verde che si gonfia dalle fauci; si evita fuori dalla nuvola.
 - Balzo corto: tell, il corpo si rannicchia.
 - Parti rompibili: le zampe (lo rallentano) e le fauci (fermano il veleno). Azione del racconto: colpire il corpo quando il fiato ha finito di soffiare.
-- Il tatzelwurm è uno solo (`design/narrative/capitoli-atto2.md`, EV-2). All'inizio è corretto dagli anziani delle valli: stesso corpo ma raddrizzato, grigio Cancelleria, con segni da correttore sul dorso, e avvelena i sentieri di chi cerca di fuggire. Va affrontato e poi gli si scioglie la correzione. Da quel momento torna quello del racconto: si nasconde tra le rocce del valico e morde solo se disturbato.
+- Il tatzelwurm è uno solo (`design/narrative/capitoli-atto2.md`, EV-2). All'inizio gli anziani delle valli lo usano per avvelenare i sentieri di chi cerca di fuggire; ha già l'aspetto del racconto (D-046: una forma sola). Va affrontato e poi liberato. Da quel momento si nasconde tra le rocce del valico e morde solo se disturbato. Come gli anziani lo tengano al loro servizio dipende dal nuovo ruolo della Cancelleria.
 
 **Pagina.**
 - As found: "Spits poison."
@@ -170,6 +170,6 @@ Stato: Provisional. Le storie e i tratti vengono da `design/bestiary/bestiario.m
 | "Only a strike to the wings undoes it." | heard | Ascoltare: il vecchio che dice dove colpirlo | Combattere: ferire un'ala e vedere la fuga |
 
 **Note.**
-- Il tatzelwurm compare due volte in `regioni-e-creature.md` (ostile della terra e "creatura corretta" del signore locale): l'ho trattato in un'unica scheda, con la variante corretta come sezione a parte. Da confermare.
+- Il tatzelwurm compare due volte in `regioni-e-creature.md` (ostile della terra e creatura al servizio del signore locale): è un'unica scheda e un unico aspetto, come vuole D-046.
 - Il bestiario non specifica l'esito dell'ultimo atto del grifone verso chi lo rispetta; ho preso la via Pact dall'indole ambigua.
 - Le righe e le vie sono proposte provvisorie: vanno verificate con la sessione meccaniche.
