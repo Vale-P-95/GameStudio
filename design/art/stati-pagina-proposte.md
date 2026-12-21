@@ -64,3 +64,16 @@ La sessione trama, con la nuova origine (D-042: la creatura nasce informe da una
 Resta valido il resto del documento: la proposta A (pagina e corpo) si adatta a qualunque idea, perché lega le righe vuote della pagina alla parte incerta del corpo con lo stesso filo d'oro.
 
 Nota: nell'idea 3 il rendering è più realistico dello stile scelto, perché il modello ha seguito il prompt in modo meno stretto; vale come schema, non come riferimento di stile.
+
+## La creatura d'inchiostro che si fa conoscere (21/12/2026)
+
+Idea di Valerio: finché la creatura non è nota, non si vede con la sagoma esatta e tutti i dettagli, ma come un mostro amorfo d'inchiostro che lascia nitidi solo i dettagli che la pagina già racconta. Prove: `assets/art/concept/page-states/ink1-bonnacon-gradi.jpg`, `ink2-scena-di-gioco.jpg`, `ink3-kappa-gradi.jpg`.
+
+**Parere.** È la risposta giusta al problema della tavola 6, e coerente con D-042 (la creatura nasce informe dall'inchiostro vivo e diventa ciò che se ne racconta). Funziona perché: il verbo è visibile (annotare = l'inchiostro prende forma), non c'è bianco né barre da decifrare, e i dettagli nitidi sono indizi di gioco. Lettura delle prove: la scena di gioco (ink2) è la più riuscita, il kappa (ink3) legge benissimo, nel Bonnacon (ink1) il primo grado è ancora troppo "toro": la sagoma è già corretta. Va ordinato nel prompt e nello shader: al grado 0 la sagoma deve essere una massa senza arti riconoscibili.
+
+**Tre modi per svilupparla.**
+1. **Gameplay.** Ogni riga della pagina è un dettaglio nitido sul corpo. Il grado di conoscenza decide cosa si legge in combattimento: da ignota si vedono solo i telegrafi (bagliore bianco = parabile, inchiostro rosso = schivata), da intravista anche le zone dure, da nota i punti deboli. Annotare una parte la fa solidificare, e le parti ancora d'inchiostro si attraversano a metà danno (regola già nelle meccaniche delle parti non scritte).
+2. **Shader.** Una maschera di conoscenza per parte (il canale R dei vertex color già in uso, esteso a 0-1) pilota un materiale inchiostro lucido nero con colature; lo stesso `page_progress` oggi usato per il fronte dell'inchiostro fa da transizione. Il contorno sepia si assottiglia con la conoscenza, e le parti nitide restano a colori. Un solo stato in più nel materiale, costo atteso vicino a zero perché riusa il ramo dissolvimento; da misurare.
+3. **Coerenza con la trama (D-042).** L'inchiostro è la materia di partenza di ogni creatura: la Cancelleria non toglie dettagli, ma "asciuga" la creatura in una forma corretta con sigillo rosso, mentre il Redattore la copre. Le tre cose (informe, corretta, redatta) restano distinguibili: lucido con colature, opaca con sigillo, barra nera.
+
+Da decidere con Valerio: scegliere tra le idee 1/2/3 sopra; questa si combina con l'idea 1 (due stati) trasformandola in una scala continua con solo i gradi estremi obbligatori.
