@@ -17,7 +17,8 @@ permissions:
 
 concurrency:
   group: godot-ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Su main non si annulla: un giro annullato non salva le cache e il successivo riparte da zero.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Deve coincidere con la versione dell'editor usata dal team e con il tag dell'immagine.
@@ -64,8 +65,8 @@ jobs:
     needs: check
     if: needs.check.outputs.has_tests == 'true'
     runs-on: ubuntu-24.04
-    # 60: con la cache dell'import mancante l'import da zero dura circa 24 minuti e i test 11 (PR 285).
-    timeout-minutes: 60
+    # 75: senza cache dell'import, import fino a 45 minuti più 11 di test e il salvataggio delle cache.
+    timeout-minutes: 75
     container:
       image: barichello/godot-ci:4.7.2
     steps:
@@ -137,8 +138,8 @@ jobs:
           # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
           # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
           find . -name '*.blend' -not -path './.godot/*' -print -delete
-          # 1500 s: con creature, outfit e oggetti a 4K l'import da zero (senza cache) supera i 900 s (PR 259: 15 min).
-          timeout 1500 godot --headless --path . --import 2>&1 | tee import.log
+          # 2700 s: con creature, outfit e oggetti a 4K l'import da zero (senza cache) supera ormai i 25 minuti.
+          timeout 2700 godot --headless --path . --import 2>&1 | tee import.log
           if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
             echo "::error::Errori durante l'import del progetto."
             exit 1
