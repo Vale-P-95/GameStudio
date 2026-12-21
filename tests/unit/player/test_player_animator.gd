@@ -19,9 +19,7 @@ func test_actions_map_to_their_clips() -> void:
 
 
 func test_every_clip_name_is_in_the_wren_body() -> void:
-	var scene: PackedScene = load(
-		"res://assets/art/3d/characters/wren/char_wren_v01.glb"
-	)
+	var scene: PackedScene = load("res://assets/art/3d/characters/wren/char_wren_v01.glb")
 	var body := scene.instantiate()
 	var player: AnimationPlayer = body.find_children("*", "AnimationPlayer", true, false)[0]
 	for clip: StringName in PlayerAnimator.CLIPS.values():
