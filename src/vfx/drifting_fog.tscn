@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/vfx_fog_card.gdshader" id="1_fog"]
+
+[sub_resource type="ParticleProcessMaterial" id="Process_fog"]
+emission_shape = 3
+emission_box_extents = Vector3(7, 0.15, 3)
+direction = Vector3(1, 0, 0.2)
+spread = 15.0
+initial_velocity_min = 0.08
+initial_velocity_max = 0.18
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.4
+
+[sub_resource type="ShaderMaterial" id="Mat_fog"]
+render_priority = 0
+shader = ExtResource("1_fog")
+
+[sub_resource type="QuadMesh" id="Quad_fog"]
+material = SubResource("Mat_fog")
+size = Vector2(5, 1.6)
+
+[node name="DriftingFog" type="GPUParticles3D"]
+amount = 12
+lifetime = 24.0
+preprocess = 24.0
+randomness = 0.5
+visibility_aabb = AABB(-12, -2, -7, 24, 5, 14)
+process_material = SubResource("Process_fog")
+draw_pass_1 = SubResource("Quad_fog")

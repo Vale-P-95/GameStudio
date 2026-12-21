@@ -2,6 +2,11 @@ extends GdUnitTestSuite
 
 const KAPPA_CLIPS := "res://src/resources/creatures/animations/kappa_clips.res"
 const WILD_MAN_CLIPS := "res://src/resources/creatures/animations/homo_salvadego_clips.res"
+const MORE_CLIPS: Array[String] = [
+	"res://src/resources/creatures/animations/humbaba_clips.res",
+	"res://src/resources/creatures/animations/basajaun_clips.res",
+	"res://src/resources/creatures/animations/leshy_clips.res",
+]
 const CLIPS: Array[StringName] = [&"Idle", &"Walk", &"Run", &"Attack", &"Hit", &"Yield"]
 
 
@@ -35,7 +40,7 @@ func test_attack_scale_without_windup_is_normal() -> void:
 
 
 func test_libraries_hold_the_six_clips() -> void:
-	for path in [KAPPA_CLIPS, WILD_MAN_CLIPS]:
+	for path in [KAPPA_CLIPS, WILD_MAN_CLIPS] + MORE_CLIPS:
 		var lib := load(path) as AnimationLibrary
 		assert_object(lib).is_not_null()
 		for clip in CLIPS:
