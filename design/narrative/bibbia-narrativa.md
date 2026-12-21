@@ -113,6 +113,8 @@ Deciso da Valerio il 21 dicembre 2026 (D-046). Sostituisce i tre gradi (D-045) e
 
 ## Il ruolo della Cancelleria
 
+> **Non approvato.** Valerio ha letto questa spiegazione il 21 dicembre 2026 e non gli piace: il ruolo della Cancelleria va ripensato da zero, o tolto. Le alternative sono in [macrotrame-alternative.md](macrotrame-alternative.md). Il testo qui sotto resta solo come riferimento di ciò che è stato scartato.
+
 1. **Chi è.** L’ufficio che tiene il Bestiario a Scrivenhold. Da secoli lega le creature nel libro e le tiene ferme leggendole.
 2. **Cosa ha fatto.** Non ha cambiato le creature. Ha tagliato le pagine fino al solo pericolo (“Burns.”, “Drowns.”, “Savage.”) e ha lasciato che la gente dimenticasse il resto. Chi vuole sapere come trattare una creatura deve chiedere alla Cancelleria: è così che comanda sulle terre.
 3. **Perché conta quando il libro si apre.** Le creature escono intere, ma nessuno sa più dove stanno, cosa temono, come conviverci. Per questo fanno danni, anche quelle benevole: la gente le tratta tutte da mostri.
