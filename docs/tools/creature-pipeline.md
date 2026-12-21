@@ -236,6 +236,20 @@ Ossa (nomi per Godot): `root`, `hips`, `spine_01..`, `chest`, `neck_01..`, `head
 `front|hind_upper|lower|foot|toe.L|.R`. Ogni creatura ha `<id>_rigged.glb` accanto al GLB statico, che resta com'era
 finché le scene di Godot non passano alla versione con lo scheletro.
 
+### Creature a catene: Orochi (21/12/2026)
+
+Per creature con più colli o più code, `blender/rig_chains.py` costruisce lo scheletro da un JSON di catene
+(`examples/orochi/orochi_chains.json`: corpo, 8 colli con testa, 8 code; 124 ossa). Sull'Orochi, lungo 80 m, il
+proxy voxel con 124 ossa supera i 10 GB di memoria e il processo viene ucciso: si usa `--method segments`, che pesa
+ogni vertice in base alla distanza dai segmenti delle ossa vicine (1/d^4, solo ossa entro 1,6 volte la più vicina),
+poi tre passate di Smooth. Il bind dura 50 secondi; rig_check profilo game PASS, nessun vertice senza pesi.
+`blender/rig_clips_chains.py` crea le sei clip: onda laterale lungo le code per Walk e Run, i tre colli più avanti
+che mordono in Attack, colli che si afflosciano in Yield. Verifica in Godot 4.7.2: Attack 1,20 s, Hit 0,50 s,
+Idle 3,03 s, Run 0,97 s, Walk 1,63 s, Yield 1,50 s.
+
+Limite noto: nella base i colli sono fusi a gruppi di quattro, quindi quando un collo si muove molto (Attack, Yield)
+la pelle tra due colli vicini si stira. Per un boss in primo piano conviene una base con i colli separati.
+
 ## Props ed edifici con la stessa pipeline
 
 La pipeline funziona anche per i props (esempio: `assets/art/3d/environments/landing/`): `height_mode = "total"` con
