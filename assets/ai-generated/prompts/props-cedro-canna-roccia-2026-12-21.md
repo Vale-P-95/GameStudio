@@ -14,3 +14,7 @@ I tre glb sono modellati a mano con `tools/blender/make_props.py` (bpy 5.3 da pi
 ## Aggiunta: albero del bosco e ceppo
 
 Albero vivo (tronco diritto, tre masse tonde, `#5F7B47`/`#4F6B3F`, 72 triangoli) e ceppo tagliato (cima chiara `#C9A06A` su corteccia `#5A4A38`, 38 triangoli) da `design/art/stillmere-bibbia-visiva.md` sez. 5, modellati con lo stesso script. Nessuna nuova generazione Higgsfield. Le texture di terreno sono dipinte in modo procedurale da `tools/art/make_terrain_textures.py` (rumore periodico filtrato, pennellate e grana di carta): niente crediti.
+
+## Aggiunta: prop dei POI principali
+
+Casa su palafitte (6 x 8 m, colmo a 6,7 m dal suolo, un palo inclinato e una falda più lunga, finestra gialla `#F0B050`: 102 triangoli), catasta di tronchi (228) e rastrelliera con reti (60), modellati con `tools/blender/make_poi_props.py` dalla bibbia visiva (sez. 2 e 6). Nessuna nuova generazione Higgsfield, 0 crediti. Il contorno sepia (`ink_outline.gdshader`) è sugli alberi grandi (cedri e alberi del bosco).

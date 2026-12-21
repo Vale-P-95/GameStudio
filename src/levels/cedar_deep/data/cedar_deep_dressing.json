@@ -20,7 +20,9 @@
    ],
    "shadow": true,
    "visible_to": 450,
-   "mesh": "res://assets/art/3d/environments/props/prop_cedar.glb"
+   "mesh": "res://assets/art/3d/environments/props/prop_cedar.glb",
+   "outline": true,
+   "outline_to": 200
   },
   {
    "id": "ferns",

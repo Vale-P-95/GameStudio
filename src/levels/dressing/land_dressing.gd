@@ -14,6 +14,7 @@ const PATH_CLEARANCE := 3.0
 const SLOPE_STEP := 2.0
 ## Attempts per requested instance before the rule gives up.
 const ATTEMPTS_PER_INSTANCE := 6
+const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
 
 var _rules: Array = []
 var _seed := 1
@@ -137,6 +138,51 @@ func _scatter(rule: Dictionary) -> void:
 		else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	)
 	add_child(instance)
+	if rule.get("outline", false):
+		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
+
+
+## Sepia ink outline (design/art/art-direction.md, variante c): a second MultiMesh with the
+## same transforms and a smoothed copy of the mesh, drawn by the inverted-hull shader.
+func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: float) -> void:
+	var shader := load(OUTLINE_SHADER) as Shader
+	if shader == null:
+		return
+	var hull := MultiMesh.new()
+	hull.transform_format = MultiMesh.TRANSFORM_3D
+	hull.mesh = _smoothed(multi.mesh)
+	hull.instance_count = multi.instance_count
+	for i in multi.instance_count:
+		hull.set_instance_transform(i, multi.get_instance_transform(i))
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "%s_outline" % source.name
+	instance.multimesh = hull
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.visibility_range_end = visible_to
+	add_child(instance)
+
+
+## Copy of a mesh whose normals are averaged over the vertices that share a position, so the
+## inverted hull does not open at hard edges.
+func _smoothed(mesh: Mesh) -> Mesh:
+	var arrays := mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: Dictionary[Vector3i, Vector3] = {}
+	for i in verts.size():
+		var key := Vector3i((verts[i] * 100.0).round())
+		var old: Vector3 = (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)[i]
+		normals[key] = normals.get(key, Vector3.ZERO) + old
+	var smooth := PackedVector3Array()
+	for v in verts:
+		smooth.append(normals[Vector3i((v * 100.0).round())].normalized())
+	arrays[Mesh.ARRAY_NORMAL] = smooth
+	arrays[Mesh.ARRAY_COLOR] = null
+	var result := ArrayMesh.new()
+	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return result
 
 
 ## First mesh found in a glb/scene (the modelled props of tools/blender/make_props.py), or
