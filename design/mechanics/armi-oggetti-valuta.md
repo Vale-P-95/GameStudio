@@ -358,3 +358,67 @@ Da scrivere in `tests/unit/weapons/` con GdUnit4:
 - **Sessione del bestiario**: gli innesti dei Warden dalla seconda terra in poi e le offerte del racconto per ogni creatura con la via del patto.
 - **Sessione di Wren**: la resa visiva della personalizzazione. Ogni arma ha quattro punti di aggancio (testa, manico, legatura, fino a tre innesti) e ogni pezzo è un modello separato che si monta su quei punti.
 - **Prototipo**: le classi nuove e i test della sezione 10, partendo da `WeaponBench` e `PartInstance`.
+
+## 12. Progressione di Wren: il banco legge la pagina
+
+Valuta e integra la proposta di Ispirazioni [proposte-progressione-wren.md](proposte-progressione-wren.md). L'idea regge ed è coerente con *Know before you hunt*: Wren non diventa più forte con le ore, diventa più informato, e l'informazione apre cose da fare. Non aggiunge livelli, punti, costi d'inchiostro o parti staccate (D-020, D-022, D-046).
+
+### Cosa entra, cosa cambia, cosa no
+
+| Punto della proposta | Esito | Perché |
+| --- | --- | --- |
+| Gli slot si aprono con le pagine **complete**, non catalogate | **Entra, con le soglie mie** | Base 3 slot (Technique, Stride, Sense) come oggi; gli slot di margine si aprono a **4, 12 e 24 pagine complete** invece di 8, 20 e 35 pagine riportate. La formula `1 + floor(pagine/4)` toglierebbe i tre slot tipizzati che danno forma alle build |
+| La forma del Passage dipende dalla via usata | **Entra come variante** | Lo stato della pagina decide ancora la forza della forma (Catalogued, Annotated, Rewritten); la via usata (caccia, prova, patto, inseguimento) decide quale delle due varianti. È già così per Ḫumbaba (*Keeper's ward*: protegge nel patto, spaventa nella forza) e per il kappa (inchino o lotta) |
+| Le righe come moneta di sblocco, una cosa per campo | **Entra, già nei dati** | Le categorie della pagina sono i campi della proposta: place = dove sta (`map_hint`), fear_respect = cosa teme (`prompt:tale_action`), appearance = punto debole (`highlight_part`), habit = abitudine, tale = racconto. "Una cosa per campo" vale per gli sblocchi di progressione (innesti, mosse, slot), non per gli aiuti che una riga dà in combattimento |
+| Regola 1: un innesto da creatura si monta solo con la riga giusta | **Entra** | Solo per gli innesti da traccia (`needs_line`) e da dono (`needs_outcome`); teste, manici e legature restano liberi (D-023). Nella personalizzazione un innesto bloccato si vede in grigio con la categoria della riga mancante |
+| Regola 2: la nota del pezzo rodato scrive una riga di battaglia | **Non entra** | Le righe vengono dal mondo, con almeno due vie pensate per ognuna. Una riga che si scrive usando un'arma abbastanza a lungo premia il grind, contro D-022. Il pezzo rodato tiene la sua nota sul pezzo, che nomina la creatura |
+| Regola 3: la mossa speciale di una famiglia arriva con una pagina | **Entra** | Pole e Sling hanno la mossa dall'inizio; le altre la sbloccano con la prima pagina completa di una creatura che la "chiede" (tabella sotto). Se la pagina c'è già quando si trova la famiglia, la mossa c'è subito |
+| Ritmo per atto, una novità di sblocco per terra | **Entra come regola di contenuto** | Da verificare terra per terra quando le schede saranno pronte |
+| Danno con `bonus_tratti ≤ 0,15` | **Entra come tetto** | I tratti dei pezzi rodati arrivano al massimo a +12% sul danno (`worn_trait_damage_cap_pct`), dentro lo strato additivo con tetto +60% |
+| Nessun costo nuovo di inchiostro | **Confermato** | Il bilancio dell'inchiostro dipende dalla Cancelleria (P-07) |
+| Personalizzazione di Wren estetica | **Confermato** | Vestiti e accessori senza statistiche; contano solo i gradi e le tre varianti di resistenza del mantello |
+
+Una **pagina completa** ha tutte le righe scritte, viste e udite. La riga dello squonk, che si scrive solo per scelta, conta se il giocatore l'ha scritta.
+
+### Mossa speciale per famiglia
+
+| Famiglia | Si sblocca con |
+| --- | --- |
+| Pole, Sling | dall'inizio |
+| Blade | prima pagina completa di una creatura con almeno due parti rompibili |
+| Twin tools | prima pagina completa di una creatura con una parte rompibile |
+| Maul | prima pagina completa di una creatura grande con pelle coriacea |
+| Flail | prima pagina completa di uno sciame |
+| Hook and line | prima pagina completa di una creatura che nuota o vola |
+| Crossbow | prima pagina completa di un Warden con difesa 20 o più |
+
+### Verifica
+
+`check_weapons.py` legge ora anche i file degli incontri: controlla che ogni `needs_line` e `needs_outcome` esista e trova la prima creatura che sblocca ogni mossa.
+
+```text
+Il banco legge la pagina (innesti da creatura)
+  graft_hodag_spine        needs_line    hodag.tracks           ok
+  graft_kappa_gift         needs_outcome kappa.bowed            ok
+  graft_tarantasio_scale   needs_line    tarantasio.seen        ok
+  graft_cedar_trace        needs_outcome humbaba.pact           ok
+
+Mossa speciale di famiglia: prima pagina completa che la sblocca
+  pole      dall'inizio
+  blade     parts>=2                 tarantasio (terra 1)
+  twin      parts>=1                 hodag (terra 1)
+  maul      skin=tough,size=large    hodag (terra 1)
+  flail     trait=swarm              nessuna creatura nei dati di oggi
+  hook      trait=swims|trait=flies  kappa (terra 1)
+  sling     dall'inizio
+  crossbow  boss,defense>=20         humbaba (terra 2)
+
+Slot di margine a 4, 12, 24 pagine complete (base 3)
+```
+
+Il Flail non ha ancora una creatura che lo sblocchi, perché gli sciami arrivano nelle Hollow Plains, la sua terra: va controllato quando quelle schede saranno pronte.
+
+### Cosa deve fare il codice
+
+- `Graft.needs_line` e `Graft.needs_outcome` (sessione di Wren, che li legge già dalle risorse degli innesti): `WeaponBench` rifiuta il montaggio se manca la riga, con il motivo `needs_line:<categoria>`.
+- `Bestiary.is_complete(catalog, id)` e il conteggio delle pagine complete per gli slot di margine: da aggiungere quando arriva la schermata dei Passage.

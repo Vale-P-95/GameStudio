@@ -4,6 +4,9 @@
 ## Prototype: the page shows As found in living ink, the seen lines in
 ## common ink, blank space for lines still missing and the Passage once the
 ## creature is back. Opens with the "bestiary" action and pauses the game.
+## When `catalog` has a page for the creature, the page comes from it
+## (`BestiaryPageText`: categories of missing lines, heard lines, tales);
+## the Notebook button shows the notes owned.
 class_name BestiaryPanel
 extends CanvasLayer
 
@@ -15,7 +18,12 @@ const STATE_NAMES := {
 	Bestiary.State.REDACTED: "Redacted",
 }
 
+## Static pages; the slice catalog when left empty.
+@export var catalog: BestiaryCatalog
+
 var _book: PanelContainer
+var _notebook_button: Button
+var _showing_notebook := false
 var _index: ItemList
 var _page: RichTextLabel
 var _ids: Array[StringName] = []
@@ -24,6 +32,8 @@ var _ids: Array[StringName] = []
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
+	if catalog == null:
+		catalog = load("res://src/resources/bestiary/slice_catalog.tres")
 	_build()
 	_book.visible = false
 
@@ -59,6 +69,14 @@ func refresh() -> void:
 		var data := GameSession.data.get_creature(id)
 		_ids.append(id)
 		_index.add_item(data.display_name)
+	if catalog != null:
+		for page in catalog.pages:
+			var id := page.creature_id
+			var known := GameSession.bestiary.state_of(id) != Bestiary.State.UNKNOWN
+			known = known or not GameSession.bestiary.heard_of(id).is_empty()
+			if known and not _ids.has(id):
+				_ids.append(id)
+				_index.add_item(page.display_name)
 	if _ids.is_empty():
 		_page.text = "[i]The pages are empty. Go and look.[/i]"
 		return
@@ -68,7 +86,36 @@ func refresh() -> void:
 
 ## Writes the page of creature `id` on the right side.
 func show_page(id: StringName) -> void:
+	_showing_notebook = false
+	_notebook_button.text = tr("Notebook")
+	var page: BestiaryPage = catalog.page(id) if catalog != null else null
+	if page != null:
+		_page.text = BestiaryPageText.page_bbcode(page, GameSession.bestiary)
+		var state := GameSession.bestiary.state_of(id)
+		var data := GameSession.data.get_creature(id)
+		if state >= Bestiary.State.CATALOGUED and data != null and data.passage != null:
+			_page.text += (
+				"\n[color=#%s][b]Passage: %s[/b][/color]\n%s\n"
+				% [
+					UiPalette.GOLD.to_html(false),
+					data.passage.display_name,
+					data.passage.description
+				]
+			)
+		return
 	_page.text = page_bbcode(GameSession.data.get_creature(id), GameSession.bestiary)
+
+
+## Switches the right side between the selected page and the notebook.
+func toggle_notebook() -> void:
+	if _showing_notebook:
+		var selected := _index.get_selected_items()
+		if not selected.is_empty():
+			show_page(_ids[selected[0]])
+		return
+	_showing_notebook = true
+	_notebook_button.text = tr("Pages")
+	_page.text = BestiaryPageText.notebook_bbcode(catalog, GameSession.bestiary)
 
 
 ## BBCode for one page. Static so tests can check it without a scene.
@@ -127,6 +174,11 @@ func _build() -> void:
 	_index.add_theme_font_size_override("font_size", 22)
 	_index.item_selected.connect(func(i: int) -> void: show_page(_ids[i]))
 	left.add_child(_index)
+	_notebook_button = Button.new()
+	_notebook_button.text = tr("Notebook")
+	_notebook_button.focus_mode = Control.FOCUS_ALL
+	_notebook_button.pressed.connect(toggle_notebook)
+	left.add_child(_notebook_button)
 	var hint := Label.new()
 	hint.text = "[M] close"
 	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)

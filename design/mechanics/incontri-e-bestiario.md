@@ -289,6 +289,8 @@ In `tests/unit/encounters/` e `tests/unit/bestiary/` con GdUnit4:
 
 ## 10. Cosa resta da fare
 
+- **Interfaccia del Bestiario**: la versione minima legge la Resource (`BestiaryPageText` in `src/ui/bestiary/`): righe scritte, righe udite non ancora scritte, segnaposto con la sola categoria (I-38), collegamenti in attesa dei Warden e taccuino. Screenshot in `production/qa/evidence/bestiary/` (04-06). Il testo degli appunti oggi è la nota di design in italiano (`where`): la Narrativa deve scrivere il testo in inglese che il giocatore legge.
+
 - **Trama**: Redactor e Cancelleria nelle scene 4.4 e 4.5.
 - **Prototipo**: le classi delle sezioni 7 e 8 e i test della sezione 9, partendo da `EncounterDirector` per il kappa (il più piccolo) e dall'estensione di `PageLineData`.
 - **Audio**: i segnali delle mosse hanno bisogno di un suono ciascuno; l'elenco è nella colonna "Segnale".

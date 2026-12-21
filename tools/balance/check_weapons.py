@@ -179,6 +179,79 @@ def economy(cat: dict) -> list[str]:
     return issues
 
 
+def _breakable_parts(enc: dict) -> int:
+    parts = {pt["id"] for pt in enc.get("parts", []) if pt.get("breakable")}
+    parts |= {r["part"] for ln in enc.get("lines", []) for r in ln["routes"] if r.get("part")}
+    return len(parts)
+
+
+def _matches(enc: dict, rule: str) -> bool:
+    """True when the creature satisfies every comma term; '|' means either side."""
+    for term in rule.split(","):
+        ok = False
+        for alt in term.split("|"):
+            key, _, val = alt.partition("=") if "=" in alt else alt.partition(">=")
+            if alt == "boss":
+                ok = ok or bool(enc.get("boss"))
+            elif alt.startswith("parts>="):
+                ok = ok or _breakable_parts(enc) >= int(alt.split(">=")[1])
+            elif ">=" in alt:
+                k, v = alt.split(">=")
+                ok = ok or enc.get(k, 0) >= float(v)
+            elif key == "trait":
+                ok = ok or val in enc.get("traits", [])
+            else:
+                ok = ok or str(enc.get(key)) == val
+        if not ok:
+            return False
+    return True
+
+
+def progression(cat: dict, root: Path) -> list[str]:
+    """Bench reads the page: graft needs a written line or an outcome; family moves come with a page."""
+    out = []
+    prog = cat.get("progression")
+    if not prog:
+        return out
+    encs = []
+    for i, f in enumerate(prog["encounter_files"]):
+        for enc in json.loads((root / f).read_text(encoding="utf-8"))["encounters"]:
+            enc["_land"] = i + 1
+            encs.append(enc)
+    by_id = {e["id"]: e for e in encs}
+    print("\nIl banco legge la pagina (innesti da creatura)")
+    for g in cat["grafts"]:
+        for key in ("needs_line", "needs_outcome"):
+            if key not in g:
+                continue
+            cid, _, ref = g[key].partition(".")
+            enc = by_id.get(cid)
+            pool = [ln["id"] for ln in enc.get("lines", [])] if enc and key == "needs_line" else \
+                   [o["id"] for o in enc.get("outcomes", [])] if enc else []
+            state = "ok" if ref in pool else "MANCA"
+            print(f"  {g['id']:24} {key:13} {g[key]:22} {state}")
+            if ref not in pool:
+                out.append(f"{g['id']}: {key} {g[key]} non esiste nei dati degli incontri")
+        if g["source"] == "trace" and g["id"].split("_")[1] in by_id and "needs_line" not in g:
+            out.append(f"{g['id']}: innesto da traccia di creatura senza needs_line")
+    print("\nMossa speciale di famiglia: prima pagina completa che la sblocca")
+    for f in cat["families"]:
+        u = f.get("special_unlock", {})
+        if u.get("from_start"):
+            print(f"  {f['id']:9} dall'inizio")
+            continue
+        first = next((e for e in encs if _matches(e, u["rule"])), None)
+        where = f"{first['id']} (terra {first['_land']})" if first else "nessuna creatura nei dati di oggi"
+        print(f"  {f['id']:9} {u['rule']:24} {where}")
+        if not first and f["land"] <= len(prog["encounter_files"]):
+            out.append(f"{f['id']}: nessuna creatura della sua terra o prima sblocca la mossa speciale")
+        elif first and first["_land"] > f["land"]:
+            out.append(f"{f['id']}: la mossa arriva solo nella terra {first['_land']}, dopo la famiglia (terra {f['land']})")
+    slots = prog["margin_slots_at_complete_pages"]
+    print(f"\nSlot di margine a {', '.join(map(str, slots))} pagine complete (base 3)")
+    return out
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     strict = "--strict" in sys.argv
@@ -191,6 +264,7 @@ def main() -> int:
     print()
     issues += caps_check(cat)
     issues += economy(cat)
+    issues += progression(cat, Path(__file__).resolve().parents[2])
     print("\nOsservazioni fuori range:" if issues else "\nNessuna osservazione fuori range.")
     for i in issues:
         print("  - " + i)
