@@ -73,6 +73,7 @@ const BOARDWALK_LIFT := 0.35
 ## Light preset applied at the start (see data/stillmere_light_presets.json).
 @export var start_preset: String = "dawn_fog"
 ## Prop scatter rules of this land (empty: no vegetation).
+@export_file("*.json") var landing_path := "res://src/levels/stillmere/data/stillmere_landing.json"
 @export var dressing_path: String = "res://src/levels/stillmere/data/stillmere_dressing.json"
 ## Higher graphics quality measured on the GTX 1660 Super (design/art/art-direction.md, PR 215
 ## and 216): soft shadows on a 4096 atlas, MSAA 2x, anisotropic 8x, light glow. SSAO stays off.
@@ -145,6 +146,7 @@ func _terrain_layers() -> Array:
 ## Stillmere builds the Landing and its three arenas here.
 func _build_level_content() -> void:
 	_build_village()
+	_build_landing_set()
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -502,6 +504,40 @@ func _build_village() -> void:
 		Vector3(1.2, 1.4, 1.2),
 		Color(0.5, 0.5, 0.5)
 	)
+
+
+## The Landing set pieces (pier, tower, boats) from `LANDING_PATH`. Entries use their glb when it
+## exists and a box placeholder otherwise, so the concept models drop in without code changes.
+func _build_landing_set() -> void:
+	if not FileAccess.file_exists(landing_path):
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(landing_path))
+	var root := Node3D.new()
+	root.name = "LandingSet"
+	add_child(root)
+	var pier: Dictionary = data["pier"]
+	var size_a: Array = pier["module_size"]
+	var module := Vector3(float(size_a[0]), float(size_a[1]), float(size_a[2]))
+	var start := layout.poi_position(String(pier["from_poi"]))
+	var yaw := deg_to_rad(float(pier["yaw_degrees"]))
+	var step := Vector3(sin(yaw), 0.0, cos(yaw)) * module.x
+	for i in int(pier["modules"]):
+		var pos := start + step * (float(i) + 0.5)
+		pos.y = float(pier["deck_y"]) - module.y * 0.5
+		var body := _add_solid(root, "PierModule%d" % i, pos, module, Color(0.55, 0.4, 0.28))
+		body.rotation.y = yaw
+	for entry: Dictionary in data["props"]:
+		var x := float(entry["x"])
+		var z := float(entry["z"])
+		var c: Array = entry["collider"]
+		_add_prop(
+			root,
+			String(entry["id"]),
+			String(entry["glb"]),
+			Vector3(x, height_at(x, z), z),
+			float(entry["yaw_degrees"]),
+			Vector3(float(c[0]), float(c[1]), float(c[2]))
+		)
 
 
 ## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;

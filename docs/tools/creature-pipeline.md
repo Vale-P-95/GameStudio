@@ -66,6 +66,11 @@ anche nei TOML:
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.
 - **Render:** primi piani del volto (fronte e 3/4, stile c e clay) per ogni creatura.
+- **Resa dei render** (`style_c_render.py --resa`, dal 21/12): `viva` e' il default. AO cotta moltiplicata nelle pieghe,
+  sole quasi neutro (energia 2,9, #FFF5E6) invece del velo caldo, ombre meno grigie, rim dorato leggero, nessuna
+  desaturazione. `--resa spenta` torna alla resa di prima, che Valerio trovava opaca e scura. Confronto:
+  `production/qa/evidence/creature-pipeline/squonk-basajaun/colore_prima_dopo.jpg`. Le texture restano con i colori
+  pieni del riferimento: in Godot lo shader del libro aggiunge da se' saturazione 1,25.
 - **Qualità su tutta la creatura (D-049):** capelli o pelo, corpo, mani e vestiti curati quanto il volto, con primi
   piani dedicati. Checklist parte per parte in [`design/art/standard-qualita-creature-3d.md`](../../design/art/standard-qualita-creature-3d.md).
 

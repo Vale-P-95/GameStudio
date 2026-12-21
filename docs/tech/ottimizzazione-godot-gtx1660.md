@@ -62,7 +62,7 @@ Regole dalla doc dell'instancer di Terrain3D (1.2.0):
 Misure già fatte (art-direction §11, GTX 1660 Super): grana carta ≈0,65 ms, budget stile 1,5 ms.
 - **Outline hull invertito**: raddoppia i triangoli degli oggetti con outline. Applicalo a Wren, creature e props chiave, **non** a vegetazione e terreno (usano macchia di colore e bordo nello shader). Taglia il contorno oltre 40-50 m con visibility range (da misurare).
 - Sostituisci due rumori procedurali con **una sola lettura di texture di rumore** (suggerimento già in §11): meno ALU.
-- Post-process `paper_post` a schermo intero: un solo passaggio, niente blur multipli. Con FSR attivo, applica il post dopo l'upscale (verifica l'ordine in progetto).
+- (Rimosso il 22/12/2026, D-050: nessun post-process di carta.) Era: post-process `paper_post` a schermo intero: un solo passaggio, niente blur multipli. Con FSR attivo, applica il post dopo l'upscale (verifica l'ordine in progetto).
 - Evita trasparenze sovrapposte (billboard in alpha blend saturano il fill rate, doc Godot).
 
 ## 6. Acqua e atmosfera
