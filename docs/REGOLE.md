@@ -42,6 +42,9 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 4. **Controlli rossi.** Non si unisce una PR con un controllo rosso, e un controllo deve contare anche i test falliti, non solo quelli in corso (E-09).
 5. **CI.** Dopo una modifica alla CI si verifica un giro completo su `main` (E-10).
 6. **Creature e prop.** Prima di unire si guardano i primi piani (volto, occhi, mani) e si confronta con il concept e con la scheda (E-12, E-13).
+7. **Prima di ogni commit** si controlla con `git diff --cached` che non ci siano file `.import` né texture estratte da Godot (E-18..E-21, PR 279).
+8. **Dopo ogni export** si verifica l'orario dei file GLB, per essere sicuri che siano quelli appena esportati (E-18..E-21, PR 279).
+9. **Spazio su disco.** Prima di commit, rebase ed export si controlla lo spazio libero e ci si ferma sotto i 3 GB (E-18..E-21, PR 279).
 
 ## 5. Sospensioni attuali
 
