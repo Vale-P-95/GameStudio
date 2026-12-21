@@ -74,14 +74,15 @@
     512
    ],
    "colors": [
-    "#7A3E2A",
-    "#5A4A38"
+    "#FFFFFF",
+    "#F0E8E0"
    ],
    "scale": [
     0.9,
     1.8
    ],
-   "visible_to": 250
+   "visible_to": 250,
+   "mesh": "res://assets/art/3d/environments/props/prop_stump.glb"
   }
  ]
 }
