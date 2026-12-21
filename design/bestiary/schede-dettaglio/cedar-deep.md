@@ -56,14 +56,14 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 ---
 
 ### Curupira
-*Ambigua · Pact · piccola, circa 0,9 m*
+*Ambigua · Hunt (si chiude con l'offerta di tabacco) · piccola, circa 0,9 m*
 
 **Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A small forest trickster about 0.9 m tall, half the height of a human, next to a human figure for scale. Compact, wiry body, long arms, big head, mischievous grin showing blue-green teeth. Signature trait exaggerated by about 30%: both feet are turned completely backward, heels forward, so the footprints in the mud point the wrong way. Rust-red wild hair standing up in tufts, olive skin with small leaf-like freckles, a ragged loincloth of woven bark, a small whistle made from a bird bone at the neck. Pose: crouched on a root, one hand cupped to its mouth as if whistling, head cocked toward the viewer, eyes bright. Setting: cedar forest floor, thick roots, ferns, green-black `#1F3A2E` shade, gold shafts `#E8C468`, rust highlights `#7A3E2A`. Light: shaft from above left, warm key, cool green fill, gold rim. Full body, three-quarter front view, camera at shoulder height, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a goblin or imp.
 
 **Comportamento nel mondo.** Vive nel cuore del bosco, lontano dal villaggio. Imita il fischio degli uccelli e le voci umane per portare i cacciatori fuori dai sentieri. Punisce chi taglia troppi alberi o caccia senza misura. Accetta offerte di tabacco e liquore. Con Wren fischia per metterla alla prova, e se lei risponde con rispetto ride e le lascia andare. Teme chi lo guarda negli occhi senza paura.
 
 **Combattimento o prova.**
-- Patto: lasciare un'offerta e non rispondere alle voci che chiamano. Riconoscere la voce falsa in un coro di richiami.
+- Hunt che si chiude con un gesto di rispetto (verdetto C-13 del 21/12/2026): lasciare l'offerta di tabacco azzera la sua Resolve e chiude lo scontro senza abbatterlo. Prima, non rispondere alle voci che chiamano. Riconoscere la voce falsa in un coro di richiami.
 - Seguire le orme alla rovescia: andare dove puntano i talloni.
 - Via di lotta: lenta. Colpire la bocca quando fischia, per spezzarne l'imitazione. L'azione del racconto è invertire il senso delle sue orme.
 
