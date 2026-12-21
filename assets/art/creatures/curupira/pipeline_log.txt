@@ -1,74 +1,101 @@
 
 ===== 1_prep =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\job.json
-10:39:06 | INFO: Data are loaded, start creating Blender stuff
-10:39:06 | INFO: Blender create Mesh node material
-10:39:06 | INFO: glTF import finished in 0.42s
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\job.json
+11:17:05 | INFO: Data are loaded, start creating Blender stuff
+11:17:05 | INFO: Blender create Mesh node material
+11:17:05 | INFO: glTF import finished in 0.41s
 Info: Saved as "curupira_high.blend"
-RESULT {"step": "prep", "tris_raw": 195820, "welded_verts": 36429, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 0.808, "height_total_m": 0.9, "tris_high": 195820, "dimensions_m": [0.72, 0.505, 1.114], "seconds": 5.7}
+RESULT {"step": "prep", "tris_raw": 195820, "welded_verts": 36429, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 0.808, "height_total_m": 0.9, "tris_high": 195820, "dimensions_m": [0.72, 0.505, 1.114], "seconds": 6.0}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
 
 Blender quit
-C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   if m and m.use_nodes:
 
+===== 2_ritocco_1 =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_high.blend --python-exit-code 1 --python-expr pass --python-expr print('RESULT {}') --python C:\Dev\GameStudio-lv\assets\art\creatures\curupira\scripts\01_piedi_indietro.py -- C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_touch1.blend --obj curupira_high
+00:01.485  blend            | Read blend: "C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_high.blend"
+RESULT {}
+Info: Saved as "curupira_touch1.blend"
+RESULT {"lato_destro": {"asse_caviglia": [-0.085, 0.107], "vertici": 11234}, "lato_sinistro": {"asse_caviglia": [0.087, 0.107], "vertici": 11006}, "tris": 220752, "boundary_edges": 0}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
 ===== 3_decimate =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\job.json
-00:01.531  blend            | Read blend: "C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_high.blend"
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_touch1.blend --python-exit-code 1 --python C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\job.json
+00:01.625  blend            | Read blend: "C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_touch1.blend"
 Info: Saved as "curupira_low.blend"
-RESULT {"step": "decimate", "tris_before": 195820, "tris_low": 26750, "opposite_face_edges": 2934, "protected_faces_before": 110191, "ratio_protected": 0.1859, "ratio_rest": 0.0878, "edges": 40125, "seconds": 2.3}
+RESULT {"step": "decimate", "tris_before": 220752, "tris_low": 78968, "opposite_face_edges": 3744, "protected_faces_before": 115043, "ratio_protected": 0.5074, "ratio_rest": 0.2046, "edges": 118452, "seconds": 2.4}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
 
 Blender quit
 
 ===== 4_uv =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_low.blend C:\Dev\GameStudio-lc\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects curupira --method smart --res 2048 --margin-px 8 --save C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_uv.blend
-{"ok":true,"method":"smart","margin_fraction":0.00391,"objects":{"curupira":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\_work\\curupira_uv.blend"}
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\face_uv.py -- curupira --head-frac 0.33 --head-axis z --density 3.5 --res 4096 --save C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_uv.blend
+00:01.391  blend            | Read blend: "C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_low.blend"
+Info: Saved as "curupira_uv.blend"
+RESULT {"head_faces": 37631, "scala_testa": 1.554, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
 
 ===== 5_bake =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_uv.blend C:\Dev\GameStudio-lc\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low curupira --high curupira_high --maps normal basecolor roughness --res 2048 --samples 8 --margin-px 8 --device CPU --out C:\Dev\GameStudio-lc\assets\art\creatures\curupira\textures --name Curupira --save C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_baked.blend
-{"ok":true,"device":"CPU","extrusion":0.02294,"res":2048,"maps":{"normal":"//..\\textures\\T_Curupira_N.png","basecolor":"//..\\textures\\T_Curupira_BC.png","roughness":"//..\\textures\\T_Curupira_R.png"},"saved":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\_work\\curupira_baked.blend"}
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_uv.blend C:\Dev\GameStudio-lv\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low curupira --high curupira_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out C:\Dev\GameStudio-lv\assets\art\creatures\curupira\textures --name Curupira --save C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.0236,"res":4096,"maps":{"normal":"//..\\textures\\T_Curupira_N.png","basecolor":"//..\\textures\\T_Curupira_BC.png","roughness":"//..\\textures\\T_Curupira_R.png","ao":"//..\\textures\\T_Curupira_AO.png"},"saved":"C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\_work\\curupira_baked.blend"}
 
 ===== 6_materiale =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_baked.blend C:\Dev\GameStudio-lc\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Curupira --textures C:\Dev\GameStudio-lc\assets\art\creatures\curupira\textures --objects curupira --save C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_mat.blend
-{"ok":true,"material":"M_Curupira","maps":{"basecolor":"T_Curupira_BC.png","roughness":"T_Curupira_R.png","normal":"T_Curupira_N.png"},"assigned":["curupira"],"saved":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\_work\\curupira_mat.blend"}
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_baked.blend C:\Dev\GameStudio-lv\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Curupira --textures C:\Dev\GameStudio-lv\assets\art\creatures\curupira\textures --objects curupira --save C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_mat.blend
+{"ok":true,"material":"M_Curupira","maps":{"basecolor":"T_Curupira_BC.png","roughness":"T_Curupira_R.png","ao":"T_Curupira_AO.png","normal":"T_Curupira_N.png"},"assigned":["curupira"],"saved":"C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\_work\\curupira_mat.blend"}
 
 ===== 7_finalize =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\job.json
-00:01.547  blend            | Read blend: "C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\curupira_mat.blend"
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\job.json
+00:01.672  blend            | Read blend: "C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\curupira_mat.blend"
 Info: Deleted 5 data-block(s)
 Info: Saved as "curupira.blend"
-Info: Total files 3 | Changed 3 | Failed 0
+Info: Total files 4 | Changed 4 | Failed 0
 Info: Saved "curupira.blend"
-RESULT {"step": "finalize", "materials": ["M_Curupira"], "images": ["//textures\\T_Curupira_BC.png", "//textures\\T_Curupira_N.png", "//textures\\T_Curupira_R.png"], "tris": 26750}
+RESULT {"step": "finalize", "materials": ["M_Curupira"], "images": ["//textures\\T_Curupira_AO.png", "//textures\\T_Curupira_BC.png", "//textures\\T_Curupira_N.png", "//textures\\T_Curupira_R.png"], "tris": 78968}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
 
 Blender quit
 
 ===== 8_qa =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lc\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects curupira --profile game --max-tris 29400
-{"ok":true,"pass":false,"errors":["z-fighting: curupira (16 overlapping coplanar tri pairs)"],"warnings":["hidden back-to-back faces: curupira (21 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0,"zfighting":[{"where":"curupira","tri_pairs":16}],"floating":[],"back_to_back":[{"where":"curupira","tri_pairs":21}],"enclosed":[],"objects":{"curupira":{"verts":13121,"faces":26750,"tris":26750,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.28,"uv_coverage_pct":19.7}}}
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lv\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects curupira --profile game --max-tris 84000
+{"ok":true,"pass":false,"errors":["z-fighting: curupira (22 overlapping coplanar tri pairs)"],"warnings":["hidden back-to-back faces: curupira (126 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0,"zfighting":[{"where":"curupira","tri_pairs":22}],"floating":[],"back_to_back":[{"where":"curupira","tri_pairs":126}],"enclosed":[],"objects":{"curupira":{"verts":39230,"faces":78968,"tris":78968,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.47,"uv_coverage_pct":9.0}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lv\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects curupira --mode collapse --ratios 0.5 0.2 --save C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend
+{"ok":true,"mode":"collapse","lods":{"curupira":{"LOD0":78968,"LOD1":39484,"LOD2":15792}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.blend"}
 
 ===== 9_export =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects curupira --out C:\Dev\GameStudio-lc\assets\art\creatures\curupira\curupira.glb
-{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\curupira.glb","ok":true,"kb":11775.0,"objects":["curupira"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":26750,"extensions":[],"animation_names":[]}}],"warnings":[]}
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lv\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects curupira --out C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.glb","ok":true,"kb":33622.6,"objects":["curupira"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":78968,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 9_check_export =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lc\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-lc\assets\art\creatures\curupira\curupira.glb --source-objects curupira --max-tris 29400 --max-materials 1
-{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\curupira.glb","bytes":12057620,"frame":1,"source":{"meshes":1,"tris":26750,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.5820087,0.4081183,0.9001109],"center_m":[-7.607042789459229e-05,-0.00013624876737594604,0.4500193094390852],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":26750,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.5820087,0.4081183,0.9001109],"center_m":[-7.607042789459229e-05,-0.00013624876737594604,0.4500193094390852],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lv\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.glb --source-objects curupira --max-tris 84000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.glb","bytes":34429560,"frame":1,"source":{"meshes":1,"tris":78968,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.5817706,0.4934928,0.9001137],"center_m":[-1.4901161193847656e-08,0.04305316507816315,0.4500179481510713],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":78968,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.5817706,0.4934928,0.9001137],"center_m":[-1.4901161193847656e-08,0.04305316507816315,0.4500179481510713],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lv\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects curupira_LOD1 --out C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD1.glb","ok":true,"kb":31701.4,"objects":["curupira_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":39484,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lv\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend C:\Dev\GameStudio-lv\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects curupira_LOD2 --out C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD2.glb","ok":true,"kb":30699.7,"objects":["curupira_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":15792,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 10_review =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lc\assets\art\creatures\curupira\curupira.blend --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-lc\assets\art\creatures\curupira\_work\job.json
-00:01.672  blend            | Read blend: "C:\Dev\GameStudio-lc\assets\art\creatures\curupira\curupira.blend"
-00:03.453  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\curupira\review\curupira_clay_34.png'
-00:04.047  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\curupira\review\curupira_color_34.png'
-00:04.844  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\curupira\review\curupira_clay_laterale.png'
-00:05.609  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\curupira\review\curupira_color_laterale.png'
-RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_clay_34.png", "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_color_34.png", "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_clay_laterale.png", "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_color_laterale.png"]}
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend --python-exit-code 1 --python C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-lv\assets\art\creatures\curupira\_work\job.json
+00:01.469  blend            | Read blend: "C:\Dev\GameStudio-lv\assets\art\creatures\curupira\curupira.blend"
+00:03.125  render           | Saved: 'C:\Dev\GameStudio-lv\assets\art\creatures\curupira\review\curupira_clay_34.png'
+00:03.859  render           | Saved: 'C:\Dev\GameStudio-lv\assets\art\creatures\curupira\review\curupira_color_34.png'
+00:04.516  render           | Saved: 'C:\Dev\GameStudio-lv\assets\art\creatures\curupira\review\curupira_clay_laterale.png'
+00:05.250  render           | Saved: 'C:\Dev\GameStudio-lv\assets\art\creatures\curupira\review\curupira_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_clay_34.png", "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_color_34.png", "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_clay_laterale.png", "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_color_laterale.png"]}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
 
 Blender quit
-C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
-C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+C:\Dev\GameStudio-lv\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
