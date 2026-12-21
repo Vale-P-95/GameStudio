@@ -2,6 +2,7 @@
 ##
 ## Uso: godot --path . res://tools/godot/creature_ingame_shots.tscn -- <out_dir> <cedar_deep|stillmere> <id> [<id>...]
 ## Per ogni creatura scrive <id>_gioco.png (camera del giocatore, creatura davanti a Wren) e <id>_volto.png (primo piano).
+## Opzioni di diagnosi dopo gli id: --senza-ombre-sole, --senza-cast, --senza-ssao, --cull-back, --suffisso=<s>.
 extends Node
 
 const WORLDS := {
@@ -43,9 +44,51 @@ func _ready() -> void:
 	var right := fwd.cross(Vector3.UP)
 	# un po' fuori dal punto di partenza (li' c'e' il palo del segnavia)
 	player.global_position += right * 6.0 + fwd * 4.0
-	for id: String in args.slice(2):
+	var opts: Array[String] = []
+	var ids: Array[String] = []
+	for a: String in args.slice(2):
+		if a.begins_with("--"):
+			opts.append(a)
+		else:
+			ids.append(a)
+	var suffix := ""
+	for o: String in opts:
+		if o.begins_with("--suffisso="):
+			suffix = o.trim_prefix("--suffisso=")
+	if "--senza-ombre-sole" in opts:
+		for l in world.find_children("*", "DirectionalLight3D", true, false):
+			(l as DirectionalLight3D).shadow_enabled = false
+	if "--senza-lod" in opts:
+		get_viewport().mesh_lod_threshold = 0.0  # niente LOD automatici di Godot: sempre la mesh piena
+	if "--senza-ssao" in opts:
+		for we in world.find_children("*", "WorldEnvironment", true, false):
+			var env := (we as WorldEnvironment).environment
+			env.ssao_enabled = false
+			env.ssil_enabled = false
+	for l in world.find_children("*", "DirectionalLight3D", true, false):
+		var dl := l as DirectionalLight3D
+		print("luce ", dl.name, " ombre ", dl.shadow_enabled, " bias ", dl.shadow_bias, " normal_bias ", dl.shadow_normal_bias, " blur ", dl.shadow_blur, " max_dist ", dl.directional_shadow_max_distance, " mode ", dl.directional_shadow_mode)
+	for id: String in ids:
 		var creature: Node3D = load("res://assets/art/creatures/%s/%s.glb" % [id, id]).instantiate()
 		world.add_child(creature)
+		for mi in creature.find_children("*", "MeshInstance3D", true, false):
+			var m := mi as MeshInstance3D
+			if "--senza-cast" in opts:
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if "--senza-ao" in opts:
+				for si in m.mesh.get_surface_count():
+					var mat_ao := m.mesh.surface_get_material(si) as BaseMaterial3D
+					if mat_ao:
+						print("ao ", mat_ao.resource_name, " ", mat_ao.ao_enabled, " ", mat_ao.ao_light_affect, " uv2 ", mat_ao.ao_on_uv2)
+						mat_ao.ao_enabled = false
+						if "--senza-normali" in opts:
+							mat_ao.normal_enabled = false
+			if "--cull-back" in opts:
+				for si in m.mesh.get_surface_count():
+					var mat := m.mesh.surface_get_material(si) as BaseMaterial3D
+					if mat:
+						print("materiale ", mat.resource_name, " cull ", mat.cull_mode, " transp ", mat.transparency)
+						mat.cull_mode = BaseMaterial3D.CULL_BACK
 		var box := _aabb(creature)
 		var size := maxf(box.size.x, maxf(box.size.y, box.size.z))
 		var pos := player.global_position + fwd * (1.8 + size * 0.6) + right * (0.5 + size * 0.3)
@@ -66,23 +109,35 @@ func _ready() -> void:
 		game_cam.current = true
 		for i in 20:
 			await get_tree().process_frame
-		get_viewport().get_texture().get_image().save_png("%s/%s_gioco.png" % [out_dir, id])
+		get_viewport().get_texture().get_image().save_png("%s/%s_gioco%s.png" % [out_dir, id, suffix])
 		# primo piano: testa = parte alta della sagoma, davanti al muso (+Z locale della creatura)
 		box = _aabb(creature)
 		var face_dir := creature.global_basis.z.normalized()
-		var head := box.position + box.size * 0.5
-		head.y = box.position.y + box.size.y * 0.9
-		var fr := _front_point(creature, face_dir, head.y)
+		# mira agli occhi: gli oggetti occhio se ci sono, se no il 90% dell'altezza
+		var eye := Vector3.ZERO
+		var n_eyes := 0
+		for mi in creature.find_children("*", "MeshInstance3D", true, false):
+			if (mi as MeshInstance3D).name.contains("Occhio"):
+				var eb := (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+				eye += eb.position + eb.size * 0.5
+				n_eyes += 1
+		var fr: Vector3
+		if n_eyes > 0 and id != "cuero":  # il cuero ha gli occhi sul dorso: si inquadra il bordo davanti
+			eye /= n_eyes
+			fr = eye
+		else:
+			fr = _front_point(creature, face_dir, box.position.y + box.size.y * 0.9)
+			fr.y = box.position.y + box.size.y * 0.88
 		var cam := Camera3D.new()
 		cam.fov = 30.0
 		world.add_child(cam)
-		var dist := clampf(box.size.y * 0.7, 1.1, 4.0)
-		cam.global_position = fr + face_dir * dist + Vector3.UP * 0.05
-		cam.look_at(fr - face_dir * 0.1 + Vector3.UP * box.size.y * 0.03, Vector3.UP)
+		var dist := clampf(box.size.y * 0.6, 1.0, 3.5)
+		cam.global_position = fr + face_dir * dist + Vector3.UP * 0.03
+		cam.look_at(fr - Vector3.UP * dist * 0.04, Vector3.UP)
 		cam.current = true
 		for i in 12:
 			await get_tree().process_frame
-		get_viewport().get_texture().get_image().save_png("%s/%s_volto.png" % [out_dir, id])
+		get_viewport().get_texture().get_image().save_png("%s/%s_volto%s.png" % [out_dir, id, suffix])
 		print("saved ", id)
 		cam.queue_free()
 		game_cam.queue_free()
