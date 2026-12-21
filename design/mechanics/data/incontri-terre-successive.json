@@ -978,6 +978,9 @@
    "stun_time": 3.5,
    "skin": "tough",
    "defense": 20,
+   "traits": [
+    "charger"
+   ],
    "page_as_found": "Charges. Tames not.",
    "notes": [
     {
