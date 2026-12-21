@@ -23,3 +23,17 @@ func test_unknown_preset_changes_nothing() -> void:
 	var env := Environment.new()
 	assert_bool(lighting.apply("nope", sun, env)).is_false()
 	assert_str(lighting.preset_for_scene("unknown_scene")).is_empty()
+
+
+func test_ordered_names_follow_the_moment() -> void:
+	var lighting := StillmereLighting.load_file()
+	var names := lighting.ordered_names()
+	assert_str(names[0]).is_equal("dawn_fog")
+	assert_str(names[names.size() - 1]).is_equal("night")
+
+
+func test_next_preset_advances_and_wraps() -> void:
+	var lighting := StillmereLighting.load_file()
+	assert_str(lighting.next_preset("dawn_fog")).is_equal("morning_lift")
+	assert_str(lighting.next_preset("night")).is_equal("dawn_fog")
+	assert_str(lighting.next_preset("")).is_equal("dawn_fog")

@@ -1,0 +1,253 @@
+## Blockout of Cedar Deep built at runtime from `cedar_deep_layout.json`
+## (design/levels/cedar-deep/cedar-deep-level-design.md, section 6).
+## It reuses the generic parts of StillmereWorld (terrain, paths, POIs, scene triggers, rest
+## points, light presets) and adds the land's own pieces as untextured primitives: the
+## Timber Yard, the leshy ring, the Watch Ridge cedars with platforms and rope bridges, the
+## Great Cedars plateau with its seven fires, the river and the creature placeholders.
+## All positions come from the JSON; the sizes below are blockout values, not gameplay values.
+class_name CedarDeepWorld
+extends StillmereWorld
+
+const CEDAR_HEIGHT := 45.0
+const GREAT_CEDAR_HEIGHT := 70.0
+const PLATFORM_RADIUS := 4.5
+const PLATFORM_THICKNESS := 0.4
+const ROPE_BRIDGE_WIDTH := 1.2
+const RIVER_WIDTH := 5.0
+const FIRE_HEIGHT := 1.2
+const FIRE_LIGHT_RANGE := 22.0
+const CLUE_COLOR := Color(0.24, 0.43, 0.69)
+const BARK := Color(0.33, 0.22, 0.14)
+const LOG_WOOD := Color(0.5, 0.36, 0.2)
+
+
+func _init() -> void:
+	layout_path = "res://src/levels/cedar_deep/data/cedar_deep_layout.json"
+	heightmap_path = "res://src/levels/cedar_deep/data/cedar_deep_height.r16"
+	lighting_path = "res://src/levels/cedar_deep/data/cedar_deep_light_presets.json"
+	spawn_poi = "C01"
+	start_preset = "cedar_morning"
+
+
+func _build_level_content() -> void:
+	_build_river()
+	_build_timber_yard()
+	_build_leshy_ring()
+	_build_watch_ridge()
+	_build_great_cedars()
+	_build_cedar_placeholders()
+
+
+func _ground(x: float, z: float) -> Vector3:
+	return Vector3(x, height_at(x, z), z)
+
+
+func _build_river() -> void:
+	var river: Dictionary = layout.data["river"]
+	var points := PackedVector3Array()
+	for pt: Array in river["pts"]:
+		var ground := _ground(float(pt[0]), float(pt[1]))
+		points.append(ground + Vector3(0.0, 0.15, 0.0))
+	var root := Node3D.new()
+	root.name = "River"
+	add_child(root)
+	_add_ribbon(root, points, RIVER_WIDTH, Color(0.16, 0.3, 0.38))
+
+
+func _build_timber_yard() -> void:
+	var yard: Dictionary = layout.data["timber_yard"]
+	var center: Array = yard["c"]
+	var root := Node3D.new()
+	root.name = "TimberYard"
+	add_child(root)
+	var origin := _ground(float(center[0]), float(center[1]))
+	_add_ring(root, origin, float(yard["r"]), Color(0.76, 0.42, 0.1))
+	# Log piles: four stacks at the corners of the yard, 3 m x 2 m x 8 m each.
+	for i in 4:
+		var angle := deg_to_rad(45.0 + 90.0 * i)
+		var at := origin + Vector3(cos(angle), 0.0, sin(angle)) * float(yard["r"]) * 0.5
+		var pos := Vector3(at.x, height_at(at.x, at.z) + 1.0, at.z)
+		var pile := _add_solid(root, "LogPile%d" % i, pos, Vector3(3.0, 2.0, 8.0), LOG_WOOD)
+		pile.rotation_degrees.y = 90.0 * i
+
+
+func _build_leshy_ring() -> void:
+	var data := layout.arena("leshy")
+	var center: Array = data["center"]
+	var root := Node3D.new()
+	root.name = "LeshyRing"
+	add_child(root)
+	_add_ring(
+		root, _ground(float(center[0]), float(center[1])), float(data["r"]), Color(0.18, 0.62, 0.37)
+	)
+	for clue: Dictionary in data["clues"]:
+		var at := _ground(float(clue["x"]), float(clue["z"]))
+		var marker := Marker3D.new()
+		marker.name = "Clue_%s" % clue["id"]
+		marker.position = at
+		marker.add_to_group("leshy_clue")
+		root.add_child(marker)
+		_add_pillar(marker, CLUE_COLOR, false)
+	var stump: Array = data["offering_stump"]
+	var stump_at := _ground(float(stump[0]), float(stump[1]))
+	_add_solid_cylinder(
+		root, "OfferingStump", stump_at + Vector3(0.0, 0.5, 0.0), 0.8, 1.0, Color(0.4, 0.28, 0.16)
+	)
+	var exit_at: Array = data["exit"]
+	var exit_marker := Marker3D.new()
+	exit_marker.name = "Exit"
+	exit_marker.position = _ground(float(exit_at[0]), float(exit_at[1]))
+	exit_marker.add_to_group("leshy_exit")
+	root.add_child(exit_marker)
+	_add_pillar(exit_marker, Color(0.85, 0.64, 0.1), false)
+
+
+## The five giant cedars of the Watch Ridge, their platforms and the rope bridges between.
+func _build_watch_ridge() -> void:
+	var data := layout.arena("sasabonsam")
+	var root := Node3D.new()
+	root.name = "WatchRidge"
+	add_child(root)
+	var platform_tops: Dictionary[String, Vector3] = {}
+	for cedar: Dictionary in data["cedars"]:
+		var ground := _ground(float(cedar["x"]), float(cedar["z"]))
+		var radius := float(cedar["trunk_r"])
+		_add_solid_cylinder(
+			root,
+			"Cedar_%s" % cedar["id"],
+			ground + Vector3(0.0, CEDAR_HEIGHT * 0.5, 0.0),
+			radius,
+			CEDAR_HEIGHT,
+			BARK
+		)
+		var top := ground + Vector3(0.0, float(cedar["platform_y"]), 0.0)
+		platform_tops[cedar["id"]] = top
+		_add_solid_cylinder(
+			root,
+			"Platform_%s" % cedar["id"],
+			top - Vector3(0.0, PLATFORM_THICKNESS * 0.5, 0.0),
+			PLATFORM_RADIUS,
+			PLATFORM_THICKNESS,
+			LOG_WOOD
+		)
+	for bridge: Dictionary in data["rope_bridges"]:
+		var a: Vector3 = platform_tops[bridge["a"]]
+		var b: Vector3 = platform_tops[bridge["b"]]
+		var mid := (a + b) * 0.5
+		var plank := StaticBody3D.new()
+		plank.name = "RopeBridge_%s_%s" % [bridge["a"], bridge["b"]]
+		plank.collision_layer = LAYER_WORLD
+		plank.position = mid - Vector3(0.0, PLATFORM_THICKNESS * 0.5, 0.0)
+		plank.look_at_from_position(plank.position, b - Vector3(0.0, PLATFORM_THICKNESS * 0.5, 0.0))
+		var size := Vector3(ROPE_BRIDGE_WIDTH, 0.15, a.distance_to(b))
+		_add_box_shape(plank, size)
+		_add_box_mesh(plank, size, Color(0.35, 0.25, 0.15))
+		root.add_child(plank)
+	for hook: Dictionary in data["hook_anchors"]:
+		var at := _ground(float(hook["x"]), float(hook["z"]))
+		var marker := _add_marker(root, "HookAnchor", at + Vector3(0.0, 8.0, 0.0))
+		marker.add_to_group("hook_anchor")
+	for cover: Dictionary in data["cover"]:
+		var at := _ground(float(cover["x"]), float(cover["z"]))
+		var box := _add_solid(
+			root,
+			"Cover",
+			at + Vector3(0.0, 1.0, 0.0),
+			Vector3(1.5, 2.0, float(cover["len"])),
+			Color(0.3, 0.25, 0.2)
+		)
+		box.rotation_degrees.y = float(cover["yaw"])
+
+
+## The plateau of the Great Cedars: the great cedar, the seven fires and the axe line.
+func _build_great_cedars() -> void:
+	var data := layout.arena("humbaba")
+	var root := Node3D.new()
+	root.name = "GreatCedars"
+	add_child(root)
+	var center: Array = data["center"]
+	_add_ring(
+		root, _ground(float(center[0]), float(center[1])), float(data["r"]), Color(0.75, 0.22, 0.17)
+	)
+	var cedar: Dictionary = data["great_cedar"]
+	var cedar_at := _ground(float(cedar["x"]), float(cedar["z"]))
+	_add_solid_cylinder(
+		root,
+		"GreatCedar",
+		cedar_at + Vector3(0.0, GREAT_CEDAR_HEIGHT * 0.5, 0.0),
+		float(cedar["trunk_r"]),
+		GREAT_CEDAR_HEIGHT,
+		BARK
+	)
+	for fire: Dictionary in data["fires"]:
+		var at := _ground(float(fire["x"]), float(fire["z"]))
+		_add_fire(root, String(fire["id"]), at)
+	var axe: Dictionary = data["axe_line"]
+	var axe_at := _ground(float(axe["x"]), float(axe["z"]))
+	var line := _add_solid(
+		root,
+		"AxeLine",
+		axe_at + Vector3(0.0, 0.05, 0.0),
+		Vector3(float(axe["len"]), 0.1, 0.6),
+		Color(0.85, 0.64, 0.1)
+	)
+	line.collision_layer = 0
+
+
+func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
+	var holder := Node3D.new()
+	holder.name = "Fire_%s" % fire_id
+	holder.position = at
+	holder.add_to_group("humbaba_fire")
+	parent.add_child(holder)
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.7
+	mesh.bottom_radius = 0.9
+	mesh.height = FIRE_HEIGHT
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.9, 0.45, 0.1)
+	material.emission_enabled = true
+	material.emission = Color(1.0, 0.55, 0.15)
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position.y = FIRE_HEIGHT * 0.5
+	holder.add_child(instance)
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.65, 0.3)
+	light.omni_range = FIRE_LIGHT_RANGE
+	light.position.y = 2.0
+	holder.add_child(light)
+
+
+## Boxes standing where the two fights happen: sasabonsam up on a platform, Humbaba at the
+## keeper's spot. Sizes are provisional until the bestiary sheets give final dimensions.
+func _build_cedar_placeholders() -> void:
+	var root := Node3D.new()
+	root.name = "CreaturePlaceholders"
+	add_child(root)
+	var sasa := layout.arena("sasabonsam")
+	var top_cedar: Dictionary = sasa["cedars"][2]
+	var sasa_pos := _ground(float(top_cedar["x"]), float(top_cedar["z"]))
+	sasa_pos.y += float(top_cedar["platform_y"]) + 1.5
+	var size_sasa := Vector3(1.6, 3.0, 1.6)
+	var hum := layout.arena("humbaba")
+	var keeper: Array = hum["keeper_spot"]
+	var hum_pos := _ground(float(keeper[0]), float(keeper[1]))
+	hum_pos.y += 3.0
+	var size_hum := Vector3(3.0, 6.0, 3.0)
+	var specs := [["sasabonsam", sasa_pos, size_sasa], ["humbaba", hum_pos, size_hum]]
+	for spec: Array in specs:
+		var node := _add_solid(
+			root, "%sPlaceholder" % spec[0], spec[1], spec[2], Color(0.7, 0.2, 0.2, 1.0)
+		)
+		node.add_to_group("creature_placeholder")
+		node.set_meta("creature_id", spec[0])
+
+
+func _add_marker(parent: Node3D, node_name: String, pos: Vector3) -> Marker3D:
+	var marker := Marker3D.new()
+	marker.name = node_name
+	marker.position = pos
+	parent.add_child(marker)
+	return marker
