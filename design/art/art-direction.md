@@ -322,3 +322,7 @@ Nota per chi aggiorna il repo: dopo ogni pull serve `godot --headless --import`,
 
 
 Skill usate in questo giro: `godot-shaders` (sintassi spaziale e canvas_item, controllo di compilazione headless, regola sull'`ALPHA`); `art-bible` non eseguita (manca il brief di gioco, vedi sezione 9).
+
+## Concept degli ambienti delle prossime terre (21/12/2026)
+
+Tre tavole in `assets/art/concept/environments/`: Cedar Deep (`cedar-deep.jpg`), Hollow Plains (`hollow-plains.jpg`), Eight Vales (`eight-vales.jpg`), nello stile c e con le palette della sezione sulle sette terre. Servono a fissare atmosfera e luce prima di una bibbia visiva per terra (come `stillmere-bibbia-visiva.md`). Da ricontrollare: sette raggi di luce (sono 5-6), otto porte e tini (sono dieci). Prompt e job in `assets/ai-generated/prompts/environments-2026-12-21.md`.
