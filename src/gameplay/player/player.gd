@@ -118,6 +118,11 @@ var _skid_dir := Vector3.ZERO
 var _last_yaw := 0.0
 var _air_peak_y := 0.0
 var _dodge_buffer_left := 0.0
+## Input buffer (piano animazioni e controlli, PR 2): an attack or dodge
+## pressed while Wren is busy waits this long for the first frame she can act.
+var _attack_buffer_left := 0.0
+var _buffered_attack := Queued.NONE
+var _dodge_press_left := 0.0
 var _stand_height := 1.8
 
 @onready var stamina: StaminaComponent = $StaminaComponent
@@ -168,6 +173,12 @@ func _physics_process(delta: float) -> void:
 	_state_time += delta
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
+	_attack_buffer_left = maxf(_attack_buffer_left - delta, 0.0)
+	_dodge_press_left = maxf(_dodge_press_left - delta, 0.0)
+	if state == State.MOVE:
+		_replay_buffered_presses()
+	else:
+		_buffer_presses()
 	_dodge_attack_left = maxf(_dodge_attack_left - delta, 0.0)
 	_counter_left = maxf(_counter_left - delta, 0.0)
 	_perfect_left = maxf(_perfect_left - delta, 0.0)
@@ -349,6 +360,38 @@ func _handle_lock_on() -> void:
 		lock_on.cycle(input.lock_cycle)
 
 
+## Keeps presses made while Wren is busy, so they are not lost (I-49 keeps
+## heavies committed: the buffer only waits, it never cuts an attack short).
+func _buffer_presses() -> void:
+	if input.attack_light_pressed:
+		_buffered_attack = Queued.LIGHT
+		_attack_buffer_left = stats.input_buffer
+	elif input.attack_heavy_pressed:
+		_buffered_attack = Queued.HEAVY
+		_attack_buffer_left = stats.input_buffer
+	if input.dodge_pressed:
+		_dodge_press_left = stats.input_buffer
+
+
+## Turns a press still in the buffer into this frame's press.
+func _replay_buffered_presses() -> void:
+	if _dodge_press_left > 0.0:
+		input.dodge_pressed = true
+		_dodge_press_left = 0.0
+	if _attack_buffer_left > 0.0:
+		if _buffered_attack == Queued.LIGHT:
+			input.attack_light_pressed = true
+		elif _buffered_attack == Queued.HEAVY:
+			input.attack_heavy_pressed = true
+		_attack_buffer_left = 0.0
+		_buffered_attack = Queued.NONE
+
+
+## True while a buffered press can still fire.
+func has_buffered_press() -> bool:
+	return _attack_buffer_left > 0.0 or _dodge_press_left > 0.0
+
+
 func _process_move(delta: float) -> void:
 	var on_floor := is_on_floor()
 	_coyote_left = stats.coyote_time if on_floor else maxf(_coyote_left - delta, 0.0)
@@ -448,6 +491,7 @@ func _try_dodge(move_dir: Vector3) -> void:
 	Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.INK, 0.0)
 	# No input: step back, as in most action games.
 	_dodge_dir = move_dir.normalized() if move_dir.length_squared() > 0.01 else -facing()
+	_dodge_press_left = 0.0
 	_set_state(State.DODGE)
 
 
@@ -473,6 +517,8 @@ func _start_attack(attack: AttackData, combo_index: int) -> void:
 	_attack = attack
 	_combo_index = combo_index
 	_queued = Queued.NONE
+	_attack_buffer_left = 0.0
+	_buffered_attack = Queued.NONE
 	_hit_active = false
 	_sweep_queued = false
 	_dodge_attack_left = 0.0
@@ -533,7 +579,8 @@ func _process_attack(delta: float) -> void:
 			trail.stop()
 
 	# Lights can be cut by a dodge once the hit is over; heavies commit (I-49).
-	if a.cancel_into_dodge and _state_time >= active_end and input.dodge_pressed:
+	var dodge_wanted := input.dodge_pressed or _dodge_press_left > 0.0
+	if a.cancel_into_dodge and _state_time >= active_end and dodge_wanted:
 		_try_dodge(MovementMath.camera_relative(input.move, camera_yaw))
 		if state == State.DODGE:
 			return
@@ -546,6 +593,16 @@ func _process_attack(delta: float) -> void:
 		if _queued == Queued.HEAVY:
 			_start_attack(_heavy_followup if _combo_index >= 0 else _heavy_attack, -1)
 			return
+	# The tail of a light's recovery gives way to the stick (heavies commit).
+	var move_cancel_at := active_end + a.recovery * (1.0 - stats.move_cancel_fraction)
+	if (
+		a.cancel_into_dodge
+		and _queued == Queued.NONE
+		and _state_time >= move_cancel_at
+		and input.move.length() > 0.2
+	):
+		_set_state(State.MOVE)
+		return
 	if _state_time >= a.total_time():
 		_set_state(State.MOVE)
 
