@@ -30,7 +30,7 @@
   "rewards": [
     {
       "type": "Narrative",
-      "description": "Passo del leshy"
+      "description": "Passage del leshy"
     }
   ],
   "isFailable": false,

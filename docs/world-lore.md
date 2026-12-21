@@ -16,7 +16,7 @@ Canone **provvisorio**, distillato da [design/narrative/trama.md](../design/narr
 |---|---|---|---|---|---|
 | Ufficio del Correttore (Cancelleria) | Riportare ordine e sicurezza | Dare al libro una nuova voce e risvegliare la prima pagina | Signori delle terre che ricevono creature corrette | Gli Unbound | In ascesa |
 | Vecchi archivisti (Cancelleria) | Custodire il libro così com'è | Che nessuno scopra cosa è stato tagliato | Nessuno dichiarato; alcuni aiutavano la Compilatrice | Nessuno dichiarato | In declino |
-| Gli Unbound | Restituire i Custodi alle loro terre | Alcuni vogliono usarli contro la Cancelleria | La gente delle terre che ricorda i racconti | Ufficio del Correttore | Clandestini, sparsi |
+| Gli Unbound | Restituire i Warden alle loro terre | Alcuni vogliono usarli contro la Cancelleria | La gente delle terre che ricorda i racconti | Ufficio del Correttore | Clandestini, sparsi |
 | Signori delle terre | Proteggere la propria gente | Tenersi le creature corrette come potere personale | Varia per terra | Varia per terra | Varia per terra |
 
 Le creature non sono una fazione, salvo quelle corrette, che obbediscono al Correttore.
@@ -25,7 +25,7 @@ Le creature non sono una fazione, salvo quelle corrette, che obbediscono al Corr
 
 Nomi segnaposto. Ogni terra corrisponde a un ambiente del bestiario (`design/bestiary/bestiario.md`).
 
-| Luogo | Ambiente | Cosa è | Custode o creatura chiave | Capitoli |
+| Luogo | Ambiente | Cosa è | Warden o creatura chiave | Capitoli |
 |---|---|---|---|---|
 | L'Archivio | Edificio | Dove è custodito il Bestiario e dove viveva la Compilatrice | Nessuna | Prologo |
 | Stillmere | Acque dolci e paludi | Regione iniziale: lago paludoso, canneti, nebbia, villaggio dei barcaioli, rocca di Lady Ilda, boschi dell'uomo selvatico | Tarantasio | 1-4, 9 |
@@ -37,7 +37,7 @@ Nomi segnaposto. Ogni terra corrisponde a un ambiente del bestiario (`design/bes
 | Il Floe | Terre gelate | Costa ghiacciata del nord. Facoltativa | Akhlut | 11 |
 | Scrivenhold | Città e notte | Capitale della Cancelleria. Due lamassu alle porte | L'Autore, il nunda | 12-13 |
 
-In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Custode; un rifugio degli Unbound. Le creature della notte compaiono nei villaggi di tutte le terre.
+In ogni terra: strade, tombe e archivi della Cancelleria; santuari vuoti dove stava un Warden; un rifugio degli Unbound. Le creature della notte compaiono nei villaggi di tutte le terre.
 
 Scaletta completa: [design/narrative/scaletta.md](../design/narrative/scaletta.md). Tema, conflitto locale, signore e racconto intero di ogni terra: [design/narrative/regioni-e-creature.md](../design/narrative/regioni-e-creature.md).
 
@@ -63,9 +63,9 @@ Schede complete: [design/narrative/personaggi.md](../design/narrative/personaggi
 
 | Date/Era | Event | Significance |
 |----------|-------|--------------|
-| Prima della Cancelleria | Ogni terra convive con i suoi Custodi | La gente ha ancora racconti, usanze e divieti legati alle creature |
+| Prima della Cancelleria | Ogni terra convive con i suoi Warden | La gente ha ancora racconti, usanze e divieti legati alle creature |
 | Circa tre secoli fa | Il nunda svuota la città di uno scrivano, che scopre l'inchiostro vivo e lo chiude nella seconda pagina del libro | Origine del Bestiario |
-| Nei cinquant'anni seguenti | I Compilatori catalogano i Custodi terra per terra. Nasce la Cancelleria | Strade, tombe e archivi in ogni terra; santuari vuoti |
+| Nei cinquant'anni seguenti | I Compilatori catalogano i Warden terra per terra. Nasce la Cancelleria | Strade, tombe e archivi in ogni terra; santuari vuoti |
 | Alla fine della conquista | Lo scrivano, ormai vecchio, si scrive nella prima pagina e perde la voce | Si governa "in nome dell'Autore"; la prima pagina è sigillata; il libro ha bisogno della voce di un altro |
 | Da allora | Una voce per generazione legge il libro | Le creature diventano favole |
 | Circa quarant'anni fa | Neride diventa Compilatrice e cataloga le ultime creature libere | Le pagine più dure sono sue |
@@ -76,7 +76,7 @@ Schede complete: [design/narrative/personaggi.md](../design/narrative/personaggi
 
 - **Creature nel mondo.** Escono dal libro intere, ma nessuno sa più come trattarle: per questo fanno danni.
 - **Correttore contro gli Unbound.** Ricatturare e correggere, oppure restituire alle terre.
-- **Terre contro Cancelleria.** Una terra che ritrova il suo Custode torna difficile da governare.
+- **Terre contro Cancelleria.** Una terra che ritrova il suo Warden torna difficile da governare.
 
 Conflitti locali, uno per terra:
 
@@ -123,7 +123,7 @@ Limiti dell'inchiostro vivo (dettaglio in [design/narrative/bibbia-narrativa.md]
 - Annotare e riscrivere costano inchiostro vivo, che si recupera solo sciogliendo le correzioni del Correttore.
 - I racconti creano solo creature, mai persone, oggetti o luoghi.
 
-Glossario essenziale (nove termini): Bestiario, pagina, inchiostro vivo, Compilatrice, Cancelleria, Passo, Correttore, Custode, Voce. "Voce" indica solo chi legge il libro. Il gruppo di Tessel si chiama "gli Unbound".
+Glossario essenziale (nove termini): Bestiario, pagina, inchiostro vivo, Compilatrice, Cancelleria, Passage, Correttore, Warden, Voce. "Voce" indica solo chi legge il libro. Il gruppo di Tessel si chiama "gli Unbound".
 
 Cosa non può esistere e cosa rompe il tono:
 
@@ -144,7 +144,7 @@ Decisioni di Valerio del 20 dicembre 2026:
 
 Aggiornamento del 20 dicembre 2026, nomi e testi in inglese:
 
-- Valerio ha approvato i nomi in inglese (possono cambiare): elenco completo in `design/narrative/nomi.md`. Il protagonista si chiama Wren; sulla sua pagina è "the Binder". Nei documenti in italiano i nomi di persone e luoghi sono già quelli nuovi; i termini comuni (pagina, inchiostro vivo, Custode, Passo) restano in italiano e valgono in inglese nei testi di gioco: Page, Living ink, Warden, Passage, the Chancery, the Chronicler, the Redactor, the Author, the Unbound.
+- Valerio ha approvato i nomi in inglese (possono cambiare): elenco completo in `design/narrative/nomi.md`. Il protagonista si chiama Wren; sulla sua pagina è "the Binder". Nei documenti in italiano i nomi di persone e luoghi sono già quelli nuovi; i termini comuni (pagina, inchiostro vivo, Warden, Passage) restano in italiano e valgono in inglese nei testi di gioco: Page, Living ink, Warden, Passage, the Chancery, the Chronicler, the Redactor, the Author, the Unbound.
 - Testi di gioco in inglese: `design/narrative/vertical-slice-script.md` (prologo e atto I, con le pagine del Bestiario), `design/narrative/dialogue/vertical_slice.dialogue` (gli stessi dialoghi in formato Dialogue Manager, generati dallo script), `design/narrative/lore-stillmere.md`, `design/narrative/story-bible.md`.
 - Canone aggiunto dalla sceneggiatura:
   - Formula del catalogare, detta dal protagonista: "What is told takes shape. What is written stays. [Name]. Stay."
@@ -152,7 +152,7 @@ Aggiornamento del 20 dicembre 2026, nomi e testi in inglese:
   - Dopo la correzione di Ostrand l'hodag ha quattro righe nere sulla pagina e sorveglia ciò che gli si ordina.
   - A Stillmere: al guado c'è un palo con scritto "BOW FIRST"; il motto di Wyrmcrest è "Once is proof"; la Cancelleria ha affisso l'ordine di raccontare le bestie "as written".
   - Comparse senza nome: un barcaiolo, un mandriano al guado, un messo e uno scrivano della Cancelleria. La nonna di Pim (Gran) è citata e non compare.
-  - Nomi dei Passi (Bellow, River grip, Marsh breath): confermati dal documento delle meccaniche, `design/mechanics/meccaniche-di-gioco.md`, che ne descrive le tre forme.
+  - Nomi dei Passage (Bellow, River grip, Marsh breath): confermati dal documento delle meccaniche, `design/mechanics/meccaniche-di-gioco.md`, che ne descrive le tre forme.
 - Nella prima versione giocabile Lady Ilda compare solo con una lettera; Master Bren, Calla, il kelpie corretto (M-03) e le piume del Simurgh sono rimandati al gioco completo.
 
 Aggiornamento del 20 dicembre 2026, sceneggiatura dell'atto II in inglese:
@@ -222,7 +222,7 @@ Fonte: `design/narrative/bibbia-narrativa.md`, "Come nasce una creatura".
 
 Fonte: `design/narrative/archi-personaggi.md`.
 
-- Tessel viene dai Narrows. Il Bakunawa è il Custode che voleva riportare a casa quando tagliò il filo della rilegatura.
+- Tessel viene dai Narrows. Il Bakunawa è il Warden che voleva riportare a casa quando tagliò il filo della rilegatura.
 - L'Autore, Edmer Reed, era lo scrivano di una città sul mare costruita sopra una sorgente di inchiostro vivo. Il nunda ne uscì piccolo, come un gatto che lui portava in braccio. Edmer fu il primo a raccontarlo, e per paura lo raccontò con una parola sola: la città non seppe mai altro di lui, e nessuno imparò come fermarlo. Non lo creò: lo raccontò male.
 - Master Bren manda a Wren due biglietti durante l'atto II: nei registri rimessi in ordine il nome di Wren continua a mancare.
 - Pim ha dieci anni. È al campo fuori Scrivenhold nel capitolo 12.
@@ -234,7 +234,7 @@ Fonte: `design/narrative/missioni-come-storie.md`.
 - Gli Unbound: una creatura liberata torna alla sua sorgente. Se la gente del posto non sa nulla di lei, la teme e si fa male; se ne conosce il racconto, ci vive accanto (F-02, F-04). Ai Narrows gli Unbound si dividono tra Tessel e Corwen (F-03).
 - L'ufficio del Correttore: dopo il ritorno a Stillmere la Cancelleria dichiara nulle le pagine riscritte e manda Calla a ritirarle (F-05). Sul Floe Calla chiama il baku per i suoi incubi (S-CA2).
 - I signori delle terre: la Cancelleria presenta il conto delle guardie prestate, cioè chiudere la strada del sud e consegnare i racconti "non conformi". Lady Ilda scrive agli altri signori (F-07). Chi rifiuta arriva al campo fuori Scrivenhold.
-- Vicino alla sorgente di ogni Custode resta la testimonianza più antica del suo racconto (S-X1). Sotto la Cancelleria, a Scrivenhold, il primo testimone era l'Autore.
+- Vicino alla sorgente di ogni Warden resta la testimonianza più antica del suo racconto (S-X1). Sotto la Cancelleria, a Scrivenhold, il primo testimone era l'Autore.
 
 ### Una forma sola, e il ruolo della Cancelleria (decisione di Valerio, 21 dicembre 2026, D-046)
 

@@ -50,7 +50,7 @@
   "rewards": [
     {
       "type": "Narrative",
-      "description": "Passo del nue"
+      "description": "Passage del nue"
     }
   ],
   "isFailable": false,

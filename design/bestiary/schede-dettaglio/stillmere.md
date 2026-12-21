@@ -11,7 +11,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 **Comportamento nel mondo.** Per secoli ha tenuto in pugno il lago. Si nasconde tra le acque basse e le canne, e da lì divora i bambini dei villaggi vicini. Con il fiato ammorba l'aria: chi vive sul lago si ammala di febbre. Quando le acque calano si ritira nel fango più profondo; teme chi prosciuga le paludi. Non muore mai: dopo lo scontro antico sparì nel fango, il lago si ritirò nella terra, e nei santuari si mostrano grandi ossa, ma lui dorme ancora sotto la pianura. Le altre creature del lago gli lasciano il bacino profondo. Per Wren è una minaccia da lontano: lo si sente nell'aria prima di vederlo.
 
-**Combattimento o prova.** Hunt, il grande scontro nel lago (The Hollow), tra febbre e acque basse. Le tre fasi seguono la pagina.
+**Combattimento o prova.** Hunt, il grande scontro nel lago (The Sink), tra febbre e acque basse. Le tre fasi seguono la pagina.
 - Assalto dalle canne: esce di colpo con un morso o un affondo (tell: increspatura che corre verso Wren, le canne si piegano in fila). Si schiva di lato, mai all'indietro nell'acqua alta.
 - Fiato di febbre: una nube gialla bassa che toglie stamina (tell: la gola si gonfia, i barbigli si alzano, le canne vicine ingialliscono). Si esce dal cono o si disperde la nube con il fumo dei bracieri.
 - Carica sulla riva e colpo di coda (tell: si ritira nell'acqua profonda e la pinna della coda emerge dritta). Non parabili: si usa una copertura piena, come i relitti.

@@ -4,7 +4,7 @@ Fase 3 del piano di sviluppo: la storia battuta per battuta, in un prologo e tre
 
 ## Quadro generale
 
-| Cap. | Titolo | Terra | Custode o creatura chiave | Emozione cercata |
+| Cap. | Titolo | Terra | Warden o creatura chiave | Emozione cercata |
 | --- | --- | --- | --- | --- |
 | P | L’ultima notte | L’Archivio | Nessuna: le pagine si svuotano | Smarrimento |
 | 1 | Il primo nome sulla pagina | Stillmere (paludi) | Hodag | Competenza: “so fare questo mestiere” |
@@ -34,7 +34,7 @@ I capitoli 5, 6 e 7 si giocano in qualunque ordine, e ne bastano due per aprire 
 | 5 | Una creatura vede bianca la propria pagina | 2 | L’uomo selvatico sfoglia il Bestiario |
 | 6 | Il suo nome manca dai registri | 4 | Il Correttore controlla l’elenco |
 | 7 | La pioggia forte lo indebolisce | Il primo tra 5, 6 e 7 | Un temporale durante la caccia |
-| 8 | “Fratello.” | Il secondo tra 5, 6 e 7 | Detto dal Custode di quella terra |
+| 8 | “Fratello.” | Il secondo tra 5, 6 e 7 | Detto dal Warden di quella terra |
 | 9 | Lo stesso ricordo, con le stesse parole | Sosta prima del capitolo 8 | Lettura serale al rifugio |
 
 In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Correttore si ferma a lungo su una pagina che al protagonista sembra bianca, e nel secondo tra i capitoli 5, 6 e 7 Tessel legge quella pagina e glielo dice.
@@ -53,11 +53,11 @@ In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Corretto
 
 ### Capitolo 1. Il primo nome sulla pagina
 
-**Obiettivo:** la prima caccia completa. **Rivelazione:** riportare una creatura nel libro lascia un Passo.
+**Obiettivo:** la prima caccia completa. **Rivelazione:** riportare una creatura nel libro lascia un Passage.
 
 1. Arrivo a Stillmere. Il villaggio dei barcaioli è terrorizzato da versi nelle paludi. Incontro con Pim.
 2. Tracce, osservazione, scontro con l’hodag. Al primo colpo subito il protagonista sanguina nero (indizio 3).
-3. Pronuncia la formula: l’hodag torna sulla pagina. Primo Passo.
+3. Pronuncia la formula: l’hodag torna sulla pagina. Primo Passage.
 4. Prima lettura alla sosta: legge la pagina ad alta voce per tenerla legata. Pim ascolta.
 
 ### Capitolo 2. Sai di libro
@@ -92,11 +92,11 @@ In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Corretto
 
 ## Atto II. Leggere
 
-In ogni terra il giocatore trova un rifugio degli Unbound, la gente che ricorda il racconto, le creature corrette concesse al signore locale e il Custode. Qui impara a prendere appunti sulle pagine.
+In ogni terra il giocatore trova un rifugio degli Unbound, la gente che ricorda il racconto, le creature corrette concesse al signore locale e il Warden. Qui impara a prendere appunti sulle pagine.
 
 ### Capitolo 5. Il guardiano dei cedri
 
-**Obiettivo:** fermare il “mostro” che uccide i taglialegna. **Rivelazione:** il Custode fa esattamente ciò per cui è nato.
+**Obiettivo:** fermare il “mostro” che uccide i taglialegna. **Rivelazione:** il Warden fa esattamente ciò per cui è nato.
 
 1. Il signore del bosco vuole i grandi cedri e offre una ricompensa per il mostro.
 2. Creature lungo la strada: un leshy che fa girare in tondo, uno squonk che non si può catturare perché si scioglie in lacrime. Il giocatore impara che certe pagine restano vuote.
@@ -123,7 +123,7 @@ In ogni terra il giocatore trova un rifugio degli Unbound, la gente che ricorda 
 4. Scontro con Yamata no Orochi addormentato a metà. Nella coda trova una lama: la sua arma per il resto del gioco.
 5. In cima alle valli vede da lontano il nido del Simurgh.
 
-Nel primo di questi tre capitoli che il giocatore affronta, un temporale lo indebolisce (indizio 7). Nel secondo, il Custode lo chiama “fratello” (indizio 8), e Tessel riesce a sfogliare il Bestiario: legge la pagina bianca e glielo dice. Lui non le crede.
+Nel primo di questi tre capitoli che il giocatore affronta, un temporale lo indebolisce (indizio 7). Nel secondo, il Warden lo chiama “fratello” (indizio 8), e Tessel riesce a sfogliare il Bestiario: legge la pagina bianca e glielo dice. Lui non le crede.
 
 ### Capitolo 8. La brutta copia
 
@@ -140,7 +140,7 @@ Nel primo di questi tre capitoli che il giocatore affronta, un temporale lo inde
 
 ### Capitolo 9. Le prime righe
 
-**Obiettivo:** riscrivere la prima pagina intera. **Rivelazione:** una terra che ritrova il suo Custode cambia.
+**Obiettivo:** riscrivere la prima pagina intera. **Rivelazione:** una terra che ritrova il suo Warden cambia.
 
 1. Ritorno a Stillmere. Le pagine dell’atto I appaiono ora per quello che sono: tagliate.
 2. Due versioni del racconto di Tarantasio: quella dei barcaioli e quella della nonna di Pim. Il giocatore sceglie quale scrivere.
