@@ -33,7 +33,8 @@ enum Kind { BAIT, SMOKE, OFFERING, BANDAGE }
 @export var accepted_by: Array[StringName] = []
 ## Offering: reach in metres to the creature.
 @export var offer_range: float = 3.0
-## Offering: Resolve lowered (a tale action). Bandage: Ink restored.
+## Offering: share of the creature's max Resolve lowered (a tale action,
+## 0-1). Bandage: Ink restored.
 @export var amount: float = 35.0
 ## Bandage: seconds over which the Ink comes back.
 @export var heal_time: float = 3.0

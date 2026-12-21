@@ -11,4 +11,4 @@ charges_per_rest = 2
 gesture_time = 1.0
 accepted_by = Array[StringName]([&"kappa"])
 offer_range = 3.0
-amount = 30.0
+amount = 0.3

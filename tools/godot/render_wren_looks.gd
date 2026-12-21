@@ -19,7 +19,6 @@ const LOOKS := [
 		"parts": ["head_iron_cap", "haft_ash_pole", "binding_waxed_cord"],
 		"grafts": [],
 		"yaw": 25.0,
-		"upright": true,
 	},
 	{
 		"name": "marsh",
@@ -28,7 +27,6 @@ const LOOKS := [
 		"parts": ["head_billhook", "haft_oak_pole", "binding_tarred_hemp"],
 		"grafts": ["graft_beeswax"],
 		"yaw": 15.0,
-		"upright": true,
 	},
 	{
 		"name": "fever",
@@ -67,6 +65,7 @@ const LOOKS := [
 var _viewport: SubViewport
 var _turntable: Node3D
 var _rig: EquipmentRig
+var _anim: AnimationPlayer
 
 
 func _ready() -> void:
@@ -121,10 +120,10 @@ func _build_stage() -> void:
 	_turntable.add_child(body)
 	var players := body.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
-		var player := players[0] as AnimationPlayer
-		player.play(&"Idle")
-		player.seek(0.4, true)
-		player.pause()
+		_anim = players[0] as AnimationPlayer
+		_anim.play(&"Idle")
+		_anim.seek(0.4, true)
+		_anim.pause()
 	_rig = EquipmentRig.new()
 	_rig.skeleton = body.find_children("*", "Skeleton3D", true, false)[0]
 	var hand := Node3D.new()
@@ -145,8 +144,14 @@ func _dress(look: Dictionary) -> void:
 	weapon.binding = load(PARTS % look.parts[2])
 	for id: String in look.grafts:
 		weapon.grafts.append(load(GRAFTS % id))
-	# Long hafts are shown held upright; short tools hang from the hand.
-	var flip := Basis(Vector3.RIGHT, PI) if look.get("upright", false) else Basis.IDENTITY
-	_rig.hand_mount.transform = _rig.off_hand_offset * Transform3D(flip, Vector3.ZERO)
+	# Right-hand fist grip (mirror of the off hand), posed in the family's grip idle.
+	var grip: Transform3D = _rig.off_hand_offset
+	grip.origin.x = -grip.origin.x
+	_rig.hand_mount.transform = grip
+	var idle := PlayerAnimator.idle_clip(family.id, &"Idle")
+	if _anim != null and _anim.has_animation(idle):
+		_anim.play(idle)
+		_anim.seek(0.4, true)
+		_anim.pause()
 	_rig.show_weapons(weapon, [], null)
 	_turntable.rotation_degrees.y = look.yaw

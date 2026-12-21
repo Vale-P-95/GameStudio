@@ -96,6 +96,6 @@ func _offer(t: QuickToolData) -> void:
 		if creature == null or creature.data == null or not t.accepted_by.has(creature.data.id):
 			continue
 		if creature.global_position.distance_to(p.global_position) <= t.offer_range:
-			creature.resolve.apply_tale_action(t.amount)
+			creature.accept_offering(t)
 			Feedback.emit(Feedback.Tier.SMALL, creature.get_lock_on_point(), Feedback.GOLD, 0.0)
 			return

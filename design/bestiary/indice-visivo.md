@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 22 · concept 2D: 7 · modelli 3D: 7 · immagini nel bestiario: 7.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 30 · concept 2D: 7 · modelli 3D: 7 · immagini nel bestiario: 7.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -48,7 +48,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Leshy | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Mapinguari | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Rakshasa | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
-| Sasabonsam | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) |  |  |  |  |
+| Sasabonsam | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Squonk | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Tikbalang | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Volpe a nove code | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
@@ -61,37 +61,37 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Div bianco | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Fenrir | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Grifone | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
-| Janas | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) |  |  |  |  |
+| Janas | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Níðhöggr | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Patupaiarehe | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Qiongqi | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
-| Tatzelwurm | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) |  |  |  |  |
-| Tengu | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) |  |  |  |  |
+| Tatzelwurm | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
+| Tengu | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Teriel | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Yali | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Yamata no Orochi | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì | sì | sì | sì |
 | Aigamuxa | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Basilisco | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Bonnacon | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) |  | sì | sì | sì |
-| Bulgasari | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) |  |  |  |  |
+| Bulgasari | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Catoblepa | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Chupacabra | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Ghūl | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Haetae | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Karkadann | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Khodumodumo | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
-| Manticora | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) |  |  |  |  |
+| Manticora | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Nunda | Pianure, deserti e steppe | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
 | Púca | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Qilin | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Taotie | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Tepegöz | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
-| Anzû | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) |  |  |  |  |
+| Anzû | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Garuda | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
 | Impundulu | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
 | Pazuzu | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
 | Rukh | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
-| Simurgh | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) |  |  |  |  |
+| Simurgh | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Adze | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Ammit | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Baku | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |

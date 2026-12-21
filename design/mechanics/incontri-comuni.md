@@ -311,7 +311,7 @@ Le schede sono Provisional; la sceneggiatura dell'atto II (`design/narrative/act
 
 - **As found di leshy e curupira scambiati.** Risolto il 21/12/2026 (C-13): le schede ora dicono leshy "Misleads." e curupira "Leads astray.", come lo script, la specifica, i dati e il prototipo.
 - **As found di Ḫumbaba.** Risolto: la scheda usa la riga dello script, "Terrible. Kills those who enter the forest.".
-- **Via del curupira.** Risolto (C-13): vale la scheda, patto. I dati di Cedar Deep ora dicono `pact`, e la lotta resta l'alternativa lenta.
+- **Via del curupira.** Risolto il 21/12/2026: Hunt, come nella specifica e nei dati; la scheda del bestiario è allineata. Il tabacco chiude la caccia, azzerando la Resolve.
 
 ## 10. Cosa resta da fare
 

@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_77rme")
 id = &"graft_hodag_spine"
+needs_line = &"hodag.tracks"
 display_name = "Hodag spine"
 description = "A spine the hodag lost in the cut woods. It bites into whatever it strikes."
 damage_pct = 5.0

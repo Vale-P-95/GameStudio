@@ -98,7 +98,7 @@ Il crepuscolo sotto gli abeti. Niente combattimento, niente caccia: **è la lezi
 
 ## 4. Curupira: il fischio nel sottobosco (proposta)
 
-Una radura di caccia nel bosco basso, con felci alte e tre tronchi cavi (proposta: 50 × 40 m). Incontro facoltativo, tensione 3, 6-8 minuti. Va messo **lontano da 5.5**: il ritmo chiede un riposo dopo ogni picco, quindi il posto giusto è il tratto tra 5.1 e 5.2 o tra 5.3 e 5.4. Insegna a **non fidarsi di ciò che si sente**: la voce falsa ha sempre un sottotitolo con l'eco, così funziona anche senza audio. Resolve 135 e difesa 15, come una creatura minore della seconda terra nel catalogo armi. **Via: patto** (C-13, come la scheda del Bestiario): il tabacco e il fischio di risposta chiudono l'incontro senza colpi, e la lotta con le fasi e le mosse qui sotto resta l'alternativa lenta.
+Una radura di caccia nel bosco basso, con felci alte e tre tronchi cavi (proposta: 50 × 40 m). Incontro facoltativo, tensione 3, 6-8 minuti. Va messo **lontano da 5.5**: il ritmo chiede un riposo dopo ogni picco, quindi il posto giusto è il tratto tra 5.1 e 5.2 o tra 5.3 e 5.4. Insegna a **non fidarsi di ciò che si sente**: la voce falsa ha sempre un sottotitolo con l'eco, così funziona anche senza audio. Resolve 135 e difesa 15, come una creatura minore della seconda terra nel catalogo armi.
 
 ### Righe della pagina
 
