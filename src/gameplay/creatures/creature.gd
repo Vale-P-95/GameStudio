@@ -9,6 +9,8 @@ extends CharacterBody3D
 
 signal attack_started(attack: AttackData)
 signal phase_changed(phase: int)
+## The aggro bellow, once per encounter.
+signal roared
 ## The formula was spoken and the creature went back onto its page.
 signal catalogued
 
@@ -211,6 +213,7 @@ func write_into_page() -> bool:
 
 ## Called by the roar task: Wren hears it if close enough.
 func on_roared() -> void:
+	roared.emit()
 	var foe := target()
 	if roar_line != &"" and foe != null and distance_to(foe) <= hearing_range:
 		GameSession.bestiary.add_line(data.id, roar_line)

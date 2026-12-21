@@ -1,0 +1,77 @@
+
+===== 1_prep =====
+/tmp/bwrap/blender -b --factory-startup --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/prep.py -- <work>/out/basilisco/_work/job.json
+19:53:23 | INFO: Data are loaded, start creating Blender stuff
+19:53:23 | INFO: Blender create Mesh node node_0
+19:53:24 | INFO: glTF import finished in 0.95s
+Info: Saved as "basilisco_high.blend"
+RESULT {"step": "prep", "tris_raw": 500000, "welded_verts": 30148, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing_auto": {"axis": "Y", "area_neg": 3.6335, "area_pos": 0.9696}, "facing": "-Y", "scale": 0.358, "height_total_m": 0.309, "tris_high": 500000, "dimensions_m": [0.589, 0.698, 0.862], "seconds": 8.8}
+Blender quit
+<repo>/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+/tmp/bwrap/blender -b <work>/out/basilisco/_work/basilisco_high.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/decimate.py -- <work>/out/basilisco/_work/job.json
+00:00.343  blend            | Read blend: "<work>/out/basilisco/_work/basilisco_high.blend"
+Info: Saved as "basilisco_low.blend"
+RESULT {"step": "decimate", "tris_before": 500000, "tris_low": 60000, "opposite_face_edges": 460, "edges": 90000, "seconds": 6.8}
+Blender quit
+
+===== 4_uv =====
+/tmp/bwrap/blender -b <work>/out/basilisco/_work/basilisco_low.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/face_uv.py -- basilisco --head-frac 0.2 --head-axis y --density 3.5 --res 4096 --save <work>/out/basilisco/_work/basilisco_uv.blend
+00:00.315  blend            | Read blend: "<work>/out/basilisco/_work/basilisco_low.blend"
+Info: Saved as "basilisco_uv.blend"
+RESULT {"head_faces": 7159, "scala_testa": 1.722, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender quit
+
+===== 5_bake =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/_work/basilisco_uv.blend <repo>/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low basilisco --high basilisco_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out <work>/out/basilisco/textures --name Basilisco --save <work>/out/basilisco/_work/basilisco_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.00899,"res":4096,"maps":{"normal":"//../textures/T_Basilisco_N.png","basecolor":"//../textures/T_Basilisco_BC.png","roughness":"//../textures/T_Basilisco_R.png","ao":"//../textures/T_Basilisco_AO.png"},"saved":"<work>/out/basilisco/_work/basilisco_baked.blend"}
+
+===== 6_materiale =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/_work/basilisco_baked.blend <repo>/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Basilisco --textures <work>/out/basilisco/textures --objects basilisco --save <work>/out/basilisco/_work/basilisco_mat.blend
+{"ok":true,"material":"M_Basilisco","maps":{"basecolor":"T_Basilisco_BC.png","roughness":"T_Basilisco_R.png","ao":"T_Basilisco_AO.png","normal":"T_Basilisco_N.png"},"assigned":["basilisco"],"saved":"<work>/out/basilisco/_work/basilisco_mat.blend"}
+
+===== 7_finalize =====
+/tmp/bwrap/blender -b <work>/out/basilisco/_work/basilisco_mat.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/finalize.py -- <work>/out/basilisco/_work/job.json
+00:00.255  blend            | Read blend: "<work>/out/basilisco/_work/basilisco_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "basilisco.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "basilisco.blend"
+RESULT {"step": "finalize", "materials": ["M_Basilisco"], "images": ["//textures/T_Basilisco_AO.png", "//textures/T_Basilisco_BC.png", "//textures/T_Basilisco_N.png", "//textures/T_Basilisco_R.png"], "tris": 60000}
+Blender quit
+
+===== 8_qa =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/basilisco.blend <repo>/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects basilisco --profile game --max-tris 63000
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":0.0,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"basilisco":{"verts":29990,"faces":60000,"tris":60000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":24.0}}}
+
+===== 8_lod =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/basilisco.blend <repo>/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects basilisco --mode collapse --ratios 0.5 0.2 --save <work>/out/basilisco/basilisco.blend
+{"ok":true,"mode":"collapse","lods":{"basilisco":{"LOD0":60000,"LOD1":30000,"LOD2":12000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"<work>/out/basilisco/basilisco.blend"}
+
+===== 9_export =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/basilisco.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects basilisco --out <work>/out/basilisco/basilisco.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/basilisco/basilisco.glb","ok":true,"kb":28905.4,"objects":["basilisco"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":60000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/basilisco.blend <repo>/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file <work>/out/basilisco/basilisco.glb --source-objects basilisco --max-tris 63000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"<work>/out/basilisco/basilisco.glb","bytes":29599180,"frame":1,"source":{"meshes":1,"tris":60000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.210714,0.2500239,0.3087499],"center_m":[1.13658607006073e-05,-9.447336196899414e-06,0.15437635704216746],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":60000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.210714,0.2500239,0.3087499],"center_m":[1.13658607006073e-05,-9.447336196899414e-06,0.15437635704216746],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/basilisco.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects basilisco_LOD1 --out <work>/out/basilisco/basilisco_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/basilisco/basilisco_LOD1.glb","ok":true,"kb":27910.0,"objects":["basilisco_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":30000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/usr/local/bin/python3 <repo>/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/basilisco/basilisco.blend <repo>/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects basilisco_LOD2 --out <work>/out/basilisco/basilisco_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/basilisco/basilisco_LOD2.glb","ok":true,"kb":27283.7,"objects":["basilisco_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":12000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/bwrap/blender -b <work>/out/basilisco/basilisco.blend --python-exit-code 1 --python <repo>/tools/creature_pipeline/blender/review_render.py -- <work>/out/basilisco/_work/job.json
+00:00.234  blend            | Read blend: "<work>/out/basilisco/basilisco.blend"
+00:00.267  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+<repo>/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+<repo>/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
