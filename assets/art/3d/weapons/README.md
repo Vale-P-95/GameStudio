@@ -93,6 +93,12 @@ Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle
 | `wpn_hero_grapnel.glb` | 1,5 m | 0,20 | — |
 | `wpn_hero_crossbow.glb` | 0,75 m | 0,35 | — |
 | `wpn_hero_punt_pole.glb` | 2,1 m | 0,32 | — (`punt_pole.tres` resta modulare: è l'arma dei test e del banco) |
+| `wpn_hero_serpent_blade.glb` | 0,95 m | 0,12 | — (testa `head_serpent_blade`, famiglia `blade` non ancora giocabile) |
+| `wpn_hero_marsh_fork.glb` | 1,9 m | 0,32 | `marsh_fork.tres` (testa `head_pitchfork`, asta di frassino, filo cerato) |
+| `wpn_hero_mill_pestle.glb` | 1,15 m | 0,16 | — (testa `head_paper_pestle`, famiglia `maul` non ancora giocabile) |
+| `wpn_hero_needle_cutter.glb` | 0,38 m | 0,18 | — (testa `head_needle_cutter`, famiglia `twin` non ancora giocabile) |
+
+Le ultime quattro (21/12/2026) vengono da tavole multivista Muse e basi Hunyuan 3.1. Per lame e aghi si passa `--head-end max`: la scelta automatica prende l'estremo più largo, che qui può essere il manico.
 
 ## Da fare
 

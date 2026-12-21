@@ -13,6 +13,11 @@ Addon di terze parti copiati in `addons/` (cioè `res://addons/` una volta creat
 | LimboAI | `addons/limboai` | 1.8.1 (`v1.8.1`, pacchetto `gdextension-4.6`) | MIT | https://github.com/limbonaut/limboai | Behavior tree e macchine a stati gerarchiche (LimboHSM) con editor visuale e debugger: l'IA delle creature e le fasi dei boss. È una GDExtension, non serve abilitarla tra i plugin. | 4.6 (la 1.8.x non funziona con Godot 4.8: per la 4.8 serve la 1.9.x) |
 | Terrain3D | `addons/terrain_3d` | 1.1.0 (`v1.1.0-stable`) | MIT | https://github.com/TokisanGames/Terrain3D | Terreni enormi con LOD automatico (clipmap), scultura e pittura di texture, erba e oggetti sparsi, navigazione. GDExtension più plugin dell'editor. | 4.5 |
 
+Valutati e non installati ([ADR 0004](../decisions/0004-fisica-jolt-effetti.md)):
+
+- **godot-jolt** 0.9.0: non serve, Jolt è integrato in Godot e attivo in `project.godot`.
+- **Effekseer per Godot 4** 1.80.5.1 (MIT): funziona con la 4.7.2, ma duplica `GPUParticles3D`. Da rivalutare con gli effetti dei Passi.
+
 Note sulle versioni:
 
 - **Dialogue Manager 4.x richiede Godot 4.6+**; per 4.4/4.5 esiste il ramo 3.10.

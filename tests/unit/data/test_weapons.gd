@@ -90,3 +90,10 @@ func test_build_attack_scales_move_by_weapon() -> void:
 	assert_int(attack.hit_type).is_equal(CombatTypes.HitType.SLASH)
 	# The moveset resource itself stays untouched.
 	assert_float(move.damage).is_less(attack.damage)
+
+
+func test_marsh_fork_is_valid_and_shows_its_whole_model() -> void:
+	var weapon: Weapon = load(W + "marsh_fork.tres")
+	assert_array(weapon.validate()).is_empty()
+	assert_bool(weapon.shows_hero()).is_true()
+	assert_int(weapon.compute_stats().hit_type).is_equal(weapon.head.hit_type)

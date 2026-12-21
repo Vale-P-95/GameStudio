@@ -124,6 +124,8 @@ func _surface() -> void:
 	visual.position.y = 0.0
 	bt_player.set_active(true)
 	dive_changed.emit(false)
+	# It comes back up roaring: the new phase is heard as well as seen.
+	roared.emit()
 
 
 func _on_attack_started(attack: AttackData) -> void:
