@@ -10,6 +10,8 @@ Material Maker sul PC, e si esporta da riga di comando anche in cloud.
 | `painted_terrain.py` | **Texture in uso.** Quindici terreni dai dipinti di Muse (Higgsfield): `make_tileable`, ripetizione 2×2, altezza dalla luminanza, normali. In uso nei livelli: marsh, hill, mud, humus, needles, cedar; pronti per i livelli: gravel, woods, silt (Stillmere), roots, ridge (Cedar Deep), straw, dirt (Hollow Plains), terrace, slate (Eight Vales) |
 | `terrain_materials.py` | Versione procedurale dei sei terreni (`marsh`, `hill`, `mud`, `humus`, `needles`, `cedar`), di riserva |
 | `pack_terrain.py` | Impacchetta l'export per Terrain3D: albedo RGB + altezza in A, normali RGB + rugosità in A; `--flatten` attenua le macchie grandi che si ripetono |
+| `surface_materials.py` | Dieci materiali di edifici e prop dai dipinti di Muse (legno, corteccia, paglia del tetto, pietra, tela, ferro), 4096 px in `assets/art/environments/materials/surfaces/`; misura reale di un tile in `SIZES` |
+| `quality_options.gd/.tscn` | Confronto delle strade per la qualità del terreno dalla stessa inquadratura (4K, 8K, dettaglio da vicino, anti-ripetizione, fusione tra strati, nebbia ridotta); non cambia i livelli |
 | `ground_shots.gd/.tscn` | Screenshot dei terreni nei livelli veri, dall'altezza della telecamera, con i preset di luce |
 
 I grafi generati stanno in `assets/art/environments/materials/`, le texture in `assets/art/environments/terrain/`

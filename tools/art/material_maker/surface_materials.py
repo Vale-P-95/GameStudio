@@ -1,0 +1,62 @@
+"""Building and prop surface materials from Higgsfield (Muse) paintings, finished in Material Maker.
+
+Same method as painted_terrain.py: a 2048 px painting of a 1-2 m patch, generated from the
+concept of its land (prompts in assets/ai-generated/prompts/surfaces-muse-2026-12-21.md),
+made seamless (make_tileable), repeated 2x2 so the 4096 px export keeps the painting's native
+resolution, with height from luminance, normal, and flat high roughness (visual bible section 4:
+no specular, except water). Iron gets a slightly lower roughness.
+
+Real size of one 4096 tile (two paintings across): see SIZES; use it for the UV scale on models.
+
+Usage: python tools/art/material_maker/surface_materials.py <out_dir> [names]
+Export: --export-material -t "Godot/Godot 4 Standard" --size 4096 (albedo, normal, orm, heightmap).
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from ptex import Graph  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+PAINTED = os.path.join(ROOT, "assets", "art", "environments", "materials", "painted")
+
+# name: (make_tileable width, height ramp, normal strength, roughness)
+RECIPES = {
+    "wood_wet": (0.10, [(0.0, 0.0), (0.2, 0.5), (0.6, 1.0)], 0.40, 1.0),
+    "wood_cut": (0.08, [(0.0, 0.0), (0.2, 0.6), (0.5, 1.0)], 0.40, 1.0),
+    "bark_alder": (0.12, [(0.0, 0.0), (0.3, 0.5), (0.7, 1.0)], 0.45, 1.0),
+    "bark_cedar": (0.12, [(0.0, 0.0), (0.25, 0.4), (0.6, 1.0)], 0.55, 1.0),
+    "thatch": (0.10, [(0.0, 0.0), (0.3, 0.5), (0.75, 1.0)], 0.45, 1.0),
+    "stone_wall": (0.08, [(0.0, 0.0), (0.2, 0.3), (0.45, 0.9), (0.7, 1.0)], 0.55, 1.0),
+    "stone_cedar": (0.08, [(0.0, 0.0), (0.2, 0.3), (0.45, 0.9), (0.7, 1.0)], 0.50, 1.0),
+    "canvas": (0.14, [(0.0, 0.2), (0.5, 0.6), (0.9, 0.9)], 0.25, 1.0),
+    "iron": (0.12, [(0.0, 0.0), (0.3, 0.5), (0.7, 1.0)], 0.35, 0.8),
+    "wood_cedar": (0.10, [(0.0, 0.0), (0.2, 0.5), (0.6, 1.0)], 0.40, 1.0),
+}
+# metres covered by one 4096 tile (2x2 paintings)
+SIZES = {"wood_wet": 4, "wood_cut": 2, "bark_alder": 2, "bark_cedar": 2, "thatch": 2,
+         "stone_wall": 4, "stone_cedar": 4, "canvas": 2, "iron": 2, "wood_cedar": 4}
+
+
+def build(name):
+    width, ramp, strength, roughness = RECIPES[name]
+    g = Graph("surface_%s" % name)
+    src = g.node("image", image=os.path.join(PAINTED, "surface_%s_muse.png" % name))
+    albedo = g.repeat(g.link(src, g.node("make_tileable", w=width)), 2)
+    height = g.remap(albedo, ramp)
+    g.material(albedo, height, normal_strength=strength, roughness_value=roughness,
+               depth_scale=0.3, size=12)
+    return g
+
+
+def main():
+    out = sys.argv[1]
+    names = sys.argv[2:] or list(RECIPES)
+    os.makedirs(out, exist_ok=True)
+    for name in names:
+        build(name).save(os.path.join(out, "surface_%s.ptex" % name))
+        print("wrote", name)
+
+
+if __name__ == "__main__":
+    main()
