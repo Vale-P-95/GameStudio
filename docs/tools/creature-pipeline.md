@@ -206,3 +206,9 @@ La pipeline funziona anche per i props (esempio: `assets/art/3d/environments/lan
 l'altezza reale, `facing = "-Y"`, `head_density = 1` (niente testa), `min_part_ratio` basso per tenere scale e pezzi
 staccati. Per i render `style_c_render.py` ha `--fronte` (render frontale) e `--aspect` (altezza/larghezza, 1,5 per le
 torri); `--emit-mask texture` accende la mappa `T_<Nome>_E`.
+
+Dal 21/12: `height_mode = "length"` scala sul lato orizzontale piu' lungo (moli, barche, edifici dati in pianta).
+Colori fedeli al concept senza proiezione (tavole di props con una sola vista per oggetto): `tools/environment/render_confronto.py`
+(render neutro da azimut ed elevazione dati) e `tools/environment/colore_dal_concept.py` (sposta L*, croma e tinta della
+base color finche' la sagoma del render ha il colore medio del soggetto nella tavola). Esempi in
+`assets/art/3d/environments/cedar_deep/README.md`.

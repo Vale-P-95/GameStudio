@@ -1,0 +1,363 @@
+{
+ "id": "landing_reed_boat",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 10.7,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 43895,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 4.2769,
+    "height_total_m": 1.262,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.761,
+     1.169,
+     0.295
+    ],
+    "seconds": 7.6
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 10.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 12000,
+    "opposite_face_edges": 211,
+    "edges": 18000,
+    "seconds": 7.9
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "landing_reed_boat": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\_work\\landing_reed_boat_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 118.5,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.12195,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_LandingReedBoat_N.png",
+     "basecolor": "//..\\textures\\T_LandingReedBoat_BC.png",
+     "roughness": "//..\\textures\\T_LandingReedBoat_R.png",
+     "ao": "//..\\textures\\T_LandingReedBoat_AO.png"
+    },
+    "saved": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\_work\\landing_reed_boat_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "material": "M_LandingReedBoat",
+    "maps": {
+     "basecolor": "T_LandingReedBoat_BC.png",
+     "roughness": "T_LandingReedBoat_R.png",
+     "ao": "T_LandingReedBoat_AO.png",
+     "normal": "T_LandingReedBoat_N.png"
+    },
+    "assigned": [
+     "landing_reed_boat"
+    ],
+    "saved": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\_work\\landing_reed_boat_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_LandingReedBoat"
+    ],
+    "images": [
+     "//textures\\T_LandingReedBoat_AO.png",
+     "//textures\\T_LandingReedBoat_BC.png",
+     "//textures\\T_LandingReedBoat_N.png",
+     "//textures\\T_LandingReedBoat_R.png"
+    ],
+    "tris": 12000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 3.8,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": -0.0001,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "landing_reed_boat": {
+      "verts": 5996,
+      "faces": 12000,
+      "tris": 12000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 48.7
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "landing_reed_boat": {
+      "LOD0": 12000,
+      "LOD1": 6000,
+      "LOD2": 2400
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\landing_reed_boat.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\landing_reed_boat.glb",
+      "ok": true,
+      "kb": 24624.2,
+      "objects": [
+       "landing_reed_boat"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 12000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\landing_reed_boat.glb",
+    "bytes": 25215216,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 12000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.2527851,
+      5.000809,
+      1.2613921
+     ],
+     "center_m": [
+      0.00028842687606811523,
+      0.00021898746490478516,
+      0.630622769054753
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 12000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.2527851,
+      5.000809,
+      1.2613921
+     ],
+     "center_m": [
+      0.00028842687606811523,
+      0.00021898746490478516,
+      0.630622769054753
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\landing_reed_boat_LOD1.glb",
+      "ok": true,
+      "kb": 24399.4,
+      "objects": [
+       "landing_reed_boat_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 6000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\landing_reed_boat\\landing_reed_boat_LOD2.glb",
+      "ok": true,
+      "kb": 24252.8,
+      "objects": [
+       "landing_reed_boat_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 2400,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.6,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\amb_work\\out\\landing_reed_boat\\review\\landing_reed_boat_clay_34.png",
+     "C:\\Dev\\amb_work\\out\\landing_reed_boat\\review\\landing_reed_boat_color_34.png",
+     "C:\\Dev\\amb_work\\out\\landing_reed_boat\\review\\landing_reed_boat_clay_laterale.png",
+     "C:\\Dev\\amb_work\\out\\landing_reed_boat\\review\\landing_reed_boat_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 12000,
+ "dimensions_m": [
+  3.2527851,
+  5.000809,
+  1.2613921
+ ],
+ "seconds": 175.1
+}

@@ -1,0 +1,73 @@
+// Painted still water (design/art/stillmere-bibbia-visiva.md section 7).
+// Depth fade from shallow to deep colour, slow waves from two scrolling normal maps, thin
+// painted foam bands on the shore. No refraction and no screen-space reflection: the
+// reflection is the sky radiance plus any ReflectionProbe the level places (village).
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
+
+uniform vec3 deep_color : source_color = vec3(0.31, 0.42, 0.4);
+uniform vec3 shallow_color : source_color = vec3(0.56, 0.68, 0.64);
+uniform vec3 foam_color : source_color = vec3(0.87, 0.91, 0.89);
+// Metres of water over which the colour goes from shallow to deep.
+uniform float depth_fade = 1.5;
+uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.55;
+uniform float alpha_deep : hint_range(0.0, 1.0) = 0.94;
+// Width of the foam strip on the shore (m) and how many painted bands it has.
+uniform float foam_distance = 0.45;
+uniform float foam_bands = 2.0;
+uniform float foam_speed = 0.12;
+
+uniform sampler2D normal_a : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D normal_b : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform float wave_scale = 0.045;
+uniform vec2 wave_dir_a = vec2(0.012, 0.006);
+uniform vec2 wave_dir_b = vec2(-0.007, 0.01);
+uniform float wave_strength : hint_range(0.0, 1.0) = 0.25;
+uniform float roughness : hint_range(0.0, 1.0) = 0.25;
+// Brighter, sky-coloured edge where the water is seen at a grazing angle.
+uniform float fresnel_power = 4.0;
+uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.2;
+uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
+
+uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
+
+varying vec2 world_xz;
+
+void vertex() {
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
+
+void fragment() {
+	// Water depth along the view ray: scene depth behind the surface minus the surface depth.
+	float raw = texture(depth_texture, SCREEN_UV).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	vec4 ndc = vec4(vec3(SCREEN_UV, raw) * 2.0 - 1.0, 1.0);
+#else
+	vec4 ndc = vec4(SCREEN_UV * 2.0 - 1.0, raw, 1.0);
+#endif
+	vec4 view = INV_PROJECTION_MATRIX * ndc;
+	view.xyz /= view.w;
+	float depth = max(VERTEX.z - view.z, 0.0);
+
+	float deep = clamp(depth / depth_fade, 0.0, 1.0);
+	vec3 col = mix(shallow_color, deep_color, deep);
+
+	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), fresnel_power);
+	col = mix(col, fresnel_color, rim * fresnel_strength);
+
+	float shore = 1.0 - clamp(depth / foam_distance, 0.0, 1.0);
+	float bands = step(0.55, fract(shore * foam_bands + TIME * foam_speed));
+	float foam = clamp(step(0.85, shore) + bands * smoothstep(0.0, 0.25, shore), 0.0, 1.0);
+	col = mix(col, foam_color, foam);
+
+	vec2 uv = world_xz * wave_scale;
+	vec3 na = texture(normal_a, uv + wave_dir_a * TIME).rgb;
+	vec3 nb = texture(normal_b, uv * 1.7 + wave_dir_b * TIME).rgb;
+	NORMAL_MAP = normalize(mix(na, nb, 0.5));
+	NORMAL_MAP_DEPTH = wave_strength;
+
+	ALBEDO = col;
+	ROUGHNESS = mix(roughness, 1.0, foam);
+	SPECULAR = 0.5;
+	ALPHA = clamp(mix(alpha_shallow, alpha_deep, deep) + foam, 0.0, 1.0);
+}
