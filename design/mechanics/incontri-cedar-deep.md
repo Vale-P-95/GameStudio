@@ -77,7 +77,7 @@ Il crepuscolo sotto gli abeti. Niente combattimento, niente caccia: **è la lezi
 
 ### Righe della pagina
 
-*As found*: solo il nome.
+*As found*: "Unseen."
 
 | Riga | Categoria | Tipo | Testo | Vie per scriverla | Cosa rivela |
 | --- | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ I pascoli alti, sopra il bosco. Incontro facoltativo, benevolo, senza combattime
 
 ### Righe della pagina
 
-*As found*: "Howls in the hills."
+*As found*: "Watches."
 
 | Riga | Categoria | Tipo | Testo | Vie per scriverla | Cosa rivela |
 | --- | --- | --- | --- | --- | --- |
