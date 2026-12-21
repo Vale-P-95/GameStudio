@@ -115,7 +115,7 @@ Una creatura si vede quanto è raccontata. I gradi sono tre e seguono la pagina 
 
 Quale riga rende nitida quale parte:
 
-- **Le parole trovate (il pericolo):** la parte che fa male. Bonnacon “Burns.”: groppa e scia di fuoco. Kappa “Drowns.”: braccia e mani palmate. Hodag “Horns. Spines. Savage.”: corna e spine.
+- **Le parole trovate (il pericolo):** la parte che fa male. Bonnacon “Burns.”: groppa e scia di fuoco. Kappa “Drowns.”: braccia e mani palmate. Hodag “Savage.”: fauci e artigli. Tabelle complete per le creature della prima versione giocabile in [pagine-e-parti.md](pagine-e-parti.md).
 - **Aspetto:** sagoma, proporzioni, pelle o pelo, una regione del corpo per riga.
 - **Luogo e tracce:** zampe e parte bassa, e la materia del suo ambiente che porta addosso.
 - **Abitudine:** postura e movimento. La massa smette di scorrere e si muove come un animale.
