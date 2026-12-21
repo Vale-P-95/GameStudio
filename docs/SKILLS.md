@@ -69,7 +69,7 @@ Non usare `godot-csharp`, `godot-multiplayer`, `godot-2d-movement` e `godot-tile
 | Quando | Skill |
 |---|---|
 | Sempre, per usare Blender via MCP | `blender-core`, `blender-scene-setup` |
-| Creatura da un concept di Higgsfield | `blender-image-to-3d`, poi `blender-sculpting` |
+| Creatura da un concept di Higgsfield | `fedelta-riferimento` (tavola multivista, proiezione, colori), `blender-image-to-3d`, poi `blender-sculpting` |
 | Topologia e UV per il gioco | `blender-retopology-uv`, `blender-texture-baking` |
 | Materiali | `blender-pbr-materials`, `blender-stylized-npr` (stile stilizzato) |
 | Scheletro e animazioni | `blender-character-rigging`, `blender-animation`, `blender-facial-shapekeys` |
@@ -86,6 +86,7 @@ Non usare `godot-csharp`, `godot-multiplayer`, `godot-2d-movement` e `godot-tile
 2. Usa `asset-spec` per la specifica dell'asset e `create-game-assets` per il procedimento, il controllo qualità e il registro delle licenze.
 3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md` e la guida con i modelli per creature, ambienti, prop e armi in `design/art/guida-prompt-higgsfield.md` (modello: Muse 0,25 per esplorazioni, ambienti e prop; Seedream 1,5 solo per la tavola finale di una creatura).
 4. Registra il risultato in `assets/ai-generated/AI_ASSET_LOG.md`.
+5. Per una base 3D (creatura, personaggio, prop) segui la skill `fedelta-riferimento`: tavola multivista prima del 3D, concept proiettato sulla texture, confronto dei colori.
 
 ## Agenti di Claude Code Game Studios
 

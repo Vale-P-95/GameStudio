@@ -1,5 +1,7 @@
 # Pipeline creature: da Higgsfield a Godot con un comando
 
+> **Dal 21/12/2026** la base si genera con il metodo di fedeltà al riferimento (skill `fedelta-riferimento`): tavola multivista, Hunyuan 3.1 Pro da più viste (`hunyuan3d_v3_1_image_to_3d`, `face_count` 500000, `enable_pbr`, 17 crediti), proiezione del concept sulla texture dopo il passo 11. I punti 1-3 qui sotto descrivono il metodo di prima e restano validi per il resto.
+
 Workflow approvato da Valerio il 20/12/2026, dopo il confronto sul Bonnacon descritto in `production/qa/evidence/bonnacon-style-tests/README.md`.
 
 1. Higgsfield genera un modello grezzo con Hunyuan 3D v3.
@@ -49,6 +51,7 @@ Dopo la pipeline, per ogni creatura con un volto:
 | # | Passo | Script | Cosa fa |
 |---|---|---|---|
 | 11 | Occhi | `face_pass.py` (usa `blender/face_eyes.py`) | Bulbi `<id>_Occhio_L/_R` con materiale proprio: iride dipinta del colore della scheda (`--iris`), pupilla netta, riflesso, palpebra; niente emissivo salvo scheda. Gruppo `Contorno_spessore` per il contorno sottile sul viso. Riesporta LOD0, LOD1 e LOD2 con gli occhi |
+| 12 | Concept sulla texture | `project_reference.py` della skill `fedelta-riferimento` | Proietta le viste della tavola multivista sulla UV e cuoce la base color 4K e la mappa di copertura; poi riesportare LOD0-2 |
 
 ### Standard di dettaglio (dal 21/12/2026)
 

@@ -34,6 +34,7 @@ Lunghezza: 200–300 parole. Meno non basta, più fa ignorare le ultime righe: l
 | --- | --- |
 | Creatura | Sinistra: vista 3/4 anteriore grande in posa viva. Centro: laterale e posteriore piccole, stesse proporzioni. Destra: tre riquadri (volto, tratto distintivo, mano o zampa). Per le creature grandi aggiungi una sagoma umana per la scala. |
 | Creatura per il 3D | Come sopra, ma con pose neutre e arti staccati dal corpo nelle viste frontale/laterale/posteriore (turnaround ortografico), così Blender ha le proporzioni. |
+| Creatura per il 3D, multivista (metodo dal 21/12/2026) | Quattro figure intere affiancate, da sinistra: fronte, fianco sinistro, retro, fianco destro. Stessa altezza, stessa posa neutra, proiezione ortografica, spazio vuoto tra le figure, nessun riquadro. È la tavola da cui si ritagliano le viste per Hunyuan 3.1 e per la proiezione della texture (skill `fedelta-riferimento`). |
 | Ambiente | Scena larga a livello occhi, più due riquadri di dettaglio (un prop, un edificio o una texture). Indica primo piano, piano medio, sfondo. |
 | Prop | Vista 3/4 grande, frontale e laterale, un riquadro di materiali e uno in uso (in mano o a terra). |
 | Arma | Vista 3/4 grande, profilo a lunghezza intera con scala (lunghezza in cm), impugnatura in dettaglio, punta o lama in dettaglio, come si porta (schiena, cintura). |
@@ -80,6 +81,12 @@ CONSTRAINTS: no text, no labels, no logos, no watermark, no existing franchise d
 Concept art character model sheet for a stylized 3D fantasy action RPG creature, one single 16:9 plate on a plain warm parchment-cream background. Subject: [nome], [taglia reale], [proporzioni e silhouette]. Anatomy: [testa, occhi con pupilla, bocca, arti, coda, tratto distintivo]. Materials: [pelle/pelo/guscio con #RRGGBB e finitura]. Pose and mood: [posa leggibile, emozione]. Layout: left large three-quarter front view full body; centre side and back views, smaller, same proportions; right three detail insets: [volto], [tratto distintivo], [mano o zampa]. Lighting: soft even studio lighting. STYLE. CONSTRAINTS.
 ```
 
+**Creatura per il 3D, multivista** (`seedream_5_5`, 16:9, 2K, concept approvato come `image_references`)
+
+```text
+Orthographic character turnaround plate of a stylized 3D fantasy action RPG creature, made as the exact reference for building a 3D model, one single 16:9 image on a plain flat neutral mid-grey background (#8C8C8C), no floor, no cast shadows. Four full-body views of the SAME creature in one row, left to right: front view, left side view (the creature's left), back view, right side view. All four figures exactly the same height and scale, feet on the same baseline, generous empty space between figures, nothing overlapping, nothing cropped by the frame. Subject: [nome], [taglia reale], [proporzioni e silhouette]. Anatomy: [testa, occhi con iride e pupilla, bocca, mani o zampe con dita separate, coda staccata dal corpo, tratto distintivo]. Hair, fur, beard, feathers: [lunghezza, ciocche o ciuffi con direzione, colore #RRGGBB], drawn as clearly separated locks. Materials: [pelle/pelo/stoffa/metallo con #RRGGBB e finitura]. Clothing and accessories: [ogni pezzo, lato di chiusure e bottoni]. Pose: neutral relaxed A-pose, arms slightly away from the body, legs apart, mouth closed, identical pose in every view. Lighting: flat, even, shadowless studio light from the front, no rim light, no highlights painted on the surfaces, so the colours read as pure local colour. STYLE. CONSTRAINTS, no smoke, no glow rings, no particles, no props touching the creature, no extra views or insets.
+```
+
 **Ambiente**
 
 ```text
@@ -104,4 +111,5 @@ Concept art weapon sheet for a stylized 3D fantasy action RPG, one single 16:9 p
 - Controlla che non siano comparsi accessori, testo o marchi.
 - Confronta i colori con la bibbia: la resa su Higgsfield è il riferimento del look, ma i valori finali si fissano in Godot sulla GTX.
 - Se l'immagine serve per il 3D, controlla che le viste abbiano le stesse proporzioni; se no, una seconda tavola di sole viste ortografiche con la prima come `image_references`.
+- Tavola multivista: passa la tavola a `split_views.py` (skill `fedelta-riferimento`): deve trovare quattro figure e una differenza di altezza sotto il 3%. Se fallisce, un solo ritocco della tavola.
 - Tieni solo ciò che serve e registra: file in `assets/art/concept/...` (JPEG qualità 88–90), riga in `AI_ASSET_LOG.md`, prompt in `assets/ai-generated/prompts/`.
