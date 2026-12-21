@@ -49,7 +49,7 @@ Le tre proposte rispondono a quella domanda in una riga.
 
 **In una frase.** La prima creatura del libro ha rotto la sua pagina e dà la caccia alle altre: Wren deve riportarle nel Bestiario prima che le mangi.
 
-**Antefatto.** Sotto una città sul mare c’era una sorgente di inchiostro vivo. Ne uscì il nunda, un gatto grande come una casa, che divora tutto. Mangiò la città, poi cominciò a mangiare le altre creature, e ogni creatura mangiata lo rendeva più grande. L’ultimo scrivano della città scoprì che un racconto scritto con l’inchiostro vivo lega una creatura alla pagina. Non riuscì a legare il nunda da solo: prima scrisse le altre, una per una, per metterle al sicuro. Il Bestiario nasce così: è un’arca. Il nunda fu legato per ultimo, nella prima pagina, con l’aiuto di tutte.
+**Antefatto.** Sotto una città sul mare c’era una sorgente di inchiostro vivo. Ne uscì il nunda, un gatto grande come una casa, che divora tutto. Mangiò il bestiame e poi le persone, finché chi restava lasciò la città. Poi cominciò a mangiare le altre creature, e ogni creatura mangiata lo rendeva più grande. L’ultimo scrivano della città scoprì che un racconto scritto con l’inchiostro vivo lega una creatura alla pagina. Non riuscì a legare il nunda da solo: prima scrisse le altre, una per una, per metterle al sicuro. Il Bestiario nasce così: è un’arca. Il nunda fu legato per ultimo, nella prima pagina, con l’aiuto di tutte.
 
 **Chi tiene il libro.** Non un ufficio: una casa. Una sola persona, la Compilatrice, legge il libro ad alta voce ogni giorno, con un apprendista. È sempre stato così, da maestro ad allievo.
 
