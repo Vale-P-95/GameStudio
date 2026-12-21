@@ -185,6 +185,10 @@ func _build() -> void:
 	if player != null:
 		wheel.bind(player)
 
+	var minimap := Minimap.new()
+	minimap.player = player
+	root.add_child(minimap)
+
 	# Bottom left: Flow drop, Ink line, graphite stamina line.
 	var vitals := VBoxContainer.new()
 	vitals.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)

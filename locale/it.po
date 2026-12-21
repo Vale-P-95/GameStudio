@@ -68,6 +68,27 @@ msgstr "Il {creature} torna di corsa nella sua tana."
 msgid "UI.BESTIARY.COMFORT"
 msgstr "Comodità"
 
+msgid "UI.BESTIARY.MAP"
+msgstr "Mappa"
+
+msgid "UI.MAP.KIND_SHELTER"
+msgstr "Rifugio"
+
+msgid "UI.MAP.KIND_GROVE"
+msgstr "Bosco"
+
+msgid "UI.MAP.KIND_WATER"
+msgstr "Stagno"
+
+msgid "UI.MAP.KIND_STONE"
+msgstr "Pietra ritta"
+
+msgid "UI.MAP.KIND_LAIR"
+msgstr "Tana"
+
+msgid "UI.MAP.KIND_BRIDGE"
+msgstr "Ponte"
+
 msgid "UI.PRESETS.TITLE"
 msgstr "Prima di partire"
 
