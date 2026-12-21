@@ -73,13 +73,19 @@ jobs:
 
       # Cache dell'import: con le creature a 4K l'import da zero dura oltre 10 minuti.
       # Su una chiave nuova si riparte dalla cache più vicina e Godot reimporta solo i file cambiati.
+      # Godot estrae le texture dei .glb accanto al modello (*_T_*.png, non in git):
+      # vanno in cache con .godot, altrimenti un .glb non cambiato non viene
+      # reimportato e le sue texture mancano. v2: le cache vecchie non le hanno.
       - name: Cache dell'import Godot
         uses: actions/cache@v4
         with:
-          path: .godot
-          key: godot-import-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
+          path: |
+            .godot
+            assets/**/*_T_*.png
+            assets/**/*_T_*.png.import
+          key: godot-import-v2-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
           restore-keys: |
-            godot-import-${{ runner.os }}-
+            godot-import-v2-${{ runner.os }}-
 
       - name: Import del progetto
         shell: bash
