@@ -63,9 +63,9 @@ func test_the_squonk_line_is_never_written_by_a_route() -> void:
 	assert_array(_book.lines_of(&"squonk")).is_empty()
 
 
-func test_the_squonk_page_has_only_its_name() -> void:
+func test_the_squonk_page_has_one_line_written_by_choice() -> void:
 	var page: BestiaryPage = CATALOG.page(&"squonk")
-	assert_str(page.as_found).is_empty()
+	assert_str(page.as_found).is_equal("Unseen.")
 	assert_int(page.lines.size()).is_equal(1)
 	assert_bool(page.lines[0].by_choice).is_true()
 

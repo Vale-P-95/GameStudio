@@ -41,9 +41,9 @@ func test_a_written_heard_line_is_in_the_slanted_hand() -> void:
 	assert_str(text).is_equal("[i]%s[/i]" % page_line.text)
 
 
-func test_the_squonk_page_says_only_the_name() -> void:
+func test_the_squonk_page_shows_its_first_words() -> void:
 	var text := BestiaryPageText.page_bbcode(CEDAR.page(&"squonk"), _book)
-	assert_str(text).contains("Only the name.")
+	assert_str(text).contains("Unseen.")
 	assert_str(text).contains("(What it does)")
 
 
