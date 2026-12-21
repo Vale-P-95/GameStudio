@@ -9,6 +9,8 @@ extends Node
 
 ## Group of accessory models, so they can be cleared on outfit change.
 const ACCESSORY_GROUP := &"equipment_accessory"
+## Group of the quick-tool model held during the gesture.
+const QUICK_TOOL_GROUP := &"quick_tool_visual"
 ## Prefix of the BoneAttachment3D nodes this rig creates.
 const SLOT_PREFIX := "Equip_"
 
@@ -58,6 +60,7 @@ const SLOT_PREFIX := "Equip_"
 func _ready() -> void:
 	if player != null:
 		player.weapon_changed.connect(_on_weapon_changed)
+		player.state_changed.connect(_on_state_changed)
 	if outfit != null or wear != null:
 		apply_outfit(outfit)
 
@@ -206,3 +209,31 @@ func _accessories() -> Array[Node]:
 			if model.is_in_group(ACCESSORY_GROUP):
 				found.append(model)
 	return found
+
+
+## Puts `tool`'s model in the off hand (null clears it). A twin weapon's
+## off-hand copy hides while the tool is held.
+func show_quick_tool(tool: QuickToolData) -> void:
+	var hand := slot(off_hand_bone)
+	if hand == null:
+		return
+	for child in hand.get_children():
+		if child.is_in_group(QUICK_TOOL_GROUP):
+			hand.remove_child(child)
+			child.queue_free()
+		elif child.is_in_group(WeaponVisual.GROUP):
+			child.visible = tool == null
+	if tool == null or tool.hand_model == null:
+		return
+	var model := tool.hand_model.instantiate() as Node3D
+	model.name = "Tool_" + String(tool.id)
+	model.transform = off_hand_offset
+	model.add_to_group(QUICK_TOOL_GROUP)
+	hand.add_child(model)
+
+
+func _on_state_changed(state: Player.State) -> void:
+	if state == Player.State.TOOL:
+		show_quick_tool(player.belt.tool_at(player.tools.slot) if player.belt != null else null)
+	else:
+		show_quick_tool(null)
