@@ -12,7 +12,7 @@ render_mode cull_back;
 group_uniforms surface;
 uniform vec4 albedo_color : source_color = vec4(1.0);
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
-uniform float pigment_variation : hint_range(0.0, 0.5) = 0.12;
+uniform float pigment_variation : hint_range(0.0, 0.5) = 0.07;
 uniform float pigment_scale : hint_range(0.1, 8.0) = 1.3;
 // Saturazione dell'albedo: 1 = invariato. Valori sopra 1 avvicinano il colore ai render Higgsfield/Blender (22/12/2026)
 uniform float albedo_saturation : hint_range(0.5, 1.8) = 1.25;

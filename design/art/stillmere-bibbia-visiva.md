@@ -32,11 +32,13 @@ Valerio ha giudicato la resa del test "opaca, sbiadita e più scura, come con un
 | Nebbia | densità 0,012, grigio-verde `#C9D4CF`: grigiava tutto il terreno | densità 0,005, azzurro chiaro `#BCD2DC`; la profondità resta di valore, ma senza il velo |
 | Luce | sole 1,0, ambiente 0,8 | sole 1,15, ambiente 1,0 |
 | Cielo | `#A7B8B4` / `#E7D9B8` | `#8FB4CC` / `#F2E3BF` |
-| Carta (post) | grana 0,07, tinta 0,22, vignetta 0,28 | grana 0,035, tinta 0,07, vignetta 0,12: la carta si sente ma non copre i colori |
+| Carta (post) | grana 0,07, tinta 0,22, vignetta 0,28 | **rimossa del tutto il 22/12/2026 (D-047)**: nessun filtro a schermo; materiali morbidi e luce danno lo stile |
 
 **Regola per i preset di luce della sezione 3:** i valori di energia di quella tabella valgono come rapporti; con il nuovo standard si moltiplicano per 1,15 (sole) e l'ambiente va a 1,0. Le nebbie si usano a metà della densità indicata e con una tinta più azzurra o più calda a seconda del momento, non grigia. La profondità si fa ancora col valore, non con la desaturazione.
 
 **Riferimento di colore:** le immagini Higgsfield (tavole chiave, concept) e i render di revisione delle creature. Chi fa render o texture confronta la propria resa con quelle prima di consegnare; se appare più spenta, ha ragione la tavola.
+
+**Filtro carta:** abbandonato (D-047). Resta solo la resa dei materiali.
 
 **Come confrontare nel test** (stessa scena, stessa camera): `godot --path . prototypes/art-style-test/style_test.tscn -- --orbit=0.5 --screenshot=nuovo.png` e lo stesso con `--grade=old` per la resa vecchia; con `--models --focus=1` per il kappa. Nel test, tasto `G` alterna le due rese. Nota: nell'ambiente di sviluppo senza GPU il render è software e sovraesposto; il confronto va fatto sulla GTX.
 
@@ -141,7 +143,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 2. **Un preset di luce alla volta**, salvato come risorsa (`Environment` + rotazione luce), a partire dai preset 1, 3, 6 e 10. Un file per preset in `res://src/levels/stillmere/lighting/`.
 3. **Terrain3D:** le 12 texture della sezione 5.3 del level design. Colori base e carattere dalla sezione 4.
 4. **Props P0** (passerelle, palafitte, moli, canneto, alberi, fuochi) con il materiale unico; poi P1.
-5. **Post:** `ink_outline` sulle creature e sugli edifici, `paper_post` come ultimo strato, **misurato** (benchmark già fatto: 2,12 ms con tutto acceso, budget 1,5 ms per la sola carta: se serve, prima ottimizzazione nel README del test).
+5. **Post:** `ink_outline` sulle creature e sugli edifici, nessun post-process (D-047), **misurato** (benchmark già fatto: 2,12 ms con tutto acceso, budget 1,5 ms per la sola carta: se serve, prima ottimizzazione nel README del test).
 6. **Evidenza:** uno screenshot per preset in `production/qa/evidence/stillmere/`.
 
 ## 10. Da definire e dubbi

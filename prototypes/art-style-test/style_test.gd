@@ -6,7 +6,7 @@ extends Node3D
 ## e permette di accendere e spegnere i tre ingredienti dello stile per misurarne il costo.
 ##
 ## Comandi: I e O contorno, Q qualità alta/partenza, G resa colori nuova/vecchia (`--grade=old`),
-## P grana di carta, M materiale del libro o materiale standard, B benchmark automatico,
+## M materiale del libro o materiale standard, B benchmark automatico,
 ## A e D ruotano la camera. Da riga di comando (dopo `--`): `--benchmark` esegue il benchmark e chiude, `--models` mostra (con `--focus=0..2` inquadra uno) hodag, kappa e Tarantasio al posto del proxy,
 ## `--screenshot=<file.png>` salva una immagine e chiude,
 ## `--orbit=<radianti>` l'angolo della camera (1.57 = vista laterale), `--bench-frames=<N>` i fotogrammi per configurazione.
@@ -21,7 +21,6 @@ const BENCH_FRAMES_ARG: String = "--bench-frames="
 
 var _world_mat: ShaderMaterial
 var _outline_mat: ShaderMaterial
-var _post: ColorRect
 var _camera: Camera3D
 var _creature: Node3D
 var _outline_nodes: Array[MeshInstance3D] = []
@@ -69,7 +68,6 @@ func _ready() -> void:
 			if arg.begins_with("--focus="):
 				_focus_model(int(arg.get_slice("=", 1)))
 	_build_camera()
-	_build_post()
 	if _grade_old_requested:
 		_apply_grade(false)
 	var run_benchmark: bool = false
@@ -111,7 +109,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	match key.keycode:
 		KEY_I, KEY_O: _set_outline(not _outline_nodes[0].visible)
-		KEY_P: _post.visible = not _post.visible
 		KEY_Q: _apply_quality(not _quality_high)
 		KEY_G: _apply_grade(not _grade_new)
 		KEY_M: _set_world_material(not (_styled_nodes[0].material_override is ShaderMaterial))
@@ -170,12 +167,6 @@ func _apply_grade(new_look: bool) -> void:
 		mat.set_shader_parameter("mid_tint", mid)
 		mat.set_shader_parameter("light_tint", light)
 		mat.set_shader_parameter("spec_strength", (0.45 if mat.has_meta("creature") else 0.12) if new_look else 0.0)
-	var post: ShaderMaterial = _post.material as ShaderMaterial
-	if post != null:
-		post.set_shader_parameter("grain_strength", 0.035 if new_look else 0.07)
-		post.set_shader_parameter("paper_mix", 0.07 if new_look else 0.22)
-		post.set_shader_parameter("vignette", 0.12 if new_look else 0.28)
-		post.set_shader_parameter("pigment", 0.30 if new_look else 0.35)
 
 
 func _set_outline(enabled: bool) -> void:
@@ -456,19 +447,8 @@ func _update_camera() -> void:
 	_camera.look_at(center)
 
 
-func _build_post() -> void:
-	var layer: CanvasLayer = CanvasLayer.new()
-	layer.layer = 10
-	add_child(layer)
-	_post = ColorRect.new()
-	_post.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_post.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_post.material = _make_material("paper_post.gdshader")
-	layer.add_child(_post)
-
-
-# Benchmark: cinque configurazioni, 600 fotogrammi ciascuna dopo 60 di riscaldamento (`--bench-frames=N` per cambiarli).
-# 0 materiale standard, 1 libro, 2 libro + contorno, 3 libro + contorno + grana di carta, 4 = tutto più qualità alta (ombre morbide, MSAA 2x, bagliore). Con `--bench-quality=high` anche le configurazioni 0-3 girano a qualità alta.
+# Benchmark: quattro configurazioni, 600 fotogrammi ciascuna dopo 60 di riscaldamento (`--bench-frames=N` per cambiarli).
+# 0 materiale standard, 1 libro, 2 libro + contorno, 3 = libro + contorno + qualità alta (ombre morbide, MSAA 2x, bagliore). Con `--bench-quality=high` anche 0-2 girano a qualità alta.
 func _start_benchmark() -> void:
 	_auto_orbit = false
 	_bench_results.clear()
@@ -481,8 +461,7 @@ func _enter_bench_config(config: int) -> void:
 	_bench_warmup = BENCH_WARMUP_FRAMES
 	_set_world_material(config >= 1)
 	_set_outline(config >= 2)
-	_post.visible = config >= 3
-	_apply_quality(config >= 4 or _bench_quality_high)
+	_apply_quality(config >= 3 or _bench_quality_high)
 
 
 func _bench_step(delta: float) -> void:
@@ -497,9 +476,9 @@ func _bench_step(delta: float) -> void:
 	var total: float = 0.0
 	for s: float in _bench_samples:
 		total += s
-	var names: PackedStringArray = ["standard", "libro", "libro+contorno", "libro+contorno+carta", "tutto + qualità alta"]
+	var names: PackedStringArray = ["standard", "libro", "libro+contorno", "libro+contorno+qualità alta"]
 	_bench_results.append("%-22s media %.2f ms  p95 %.2f ms" % [names[_bench_config], total / _bench_samples.size(), sorted[int(sorted.size() * 0.95)]])
-	if _bench_config < 4:
+	if _bench_config < 3:
 		_enter_bench_config(_bench_config + 1)
 		return
 	_bench_config = -1
