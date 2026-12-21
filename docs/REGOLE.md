@@ -20,6 +20,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 3. **Niente immagini superflue.** Più viste e più dettagli in una sola tavola. `muse_image_2_0` (0,25 crediti) per esplorazioni, ambienti e prop; `seedream_5_5` (1,5 crediti) solo per la tavola finale di una creatura. Confronto e verdetto in `assets/ai-generated/prompts/confronto-muse-seedream-2026-12-21.md`. Struttura del brief e modelli per tipo: [design/art/guida-prompt-higgsfield.md](../design/art/guida-prompt-higgsfield.md).
 4. **Niente doppioni:** prima di generare si controlla in `assets/art/concept/` e nel registro.
 5. **Crediti e token** ([PIANO-CONSUMI.md](PIANO-CONSUMI.md)): ondate di massimo 3 sessioni in ordine di priorità, Sonnet come modello normale e Opus solo dove serve, contesto sotto i 150 mila token, nessun giro a vuoto, avvisi solo alle sessioni interessate, nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender, avviso a Valerio quando i crediti scendono sotto 60 (lui ricarica). Il piano è **approvato da Valerio** (21/12/2026, messaggio "si").
+6. **Su GitHub solo i file finali** (richiesta di Valerio, 21/12/2026: i file pesanti stanno sul disco del PC). Vanno su GitHub i GLB con le texture incorporate (LOD1 e LOD2 con texture a 2K e 1K), i README, gli script, i `.toml` e le evidenze JPEG. I `.blend`, i PNG separati delle texture e gli intermedi restano sul disco del PC. Oltre circa 150 MB per creatura c'è dentro qualcosa che non va. Vedi anche §4.11 e la skill `fedelta-riferimento` (PR 293).
 
 ## 3. Creature, 3D e aspetto
 
