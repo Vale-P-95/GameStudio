@@ -42,3 +42,20 @@ blender -b wren_coat.blend --python scripts/wren_export.py -- char_wren_v01.glb
 
 Il confronto prima e dopo è in `production/qa/evidence/wren-equipment/02-cappotto-prima-dopo.jpg`. Le falde laterali restano aperte perché sono modellate così.
 
+## Look e accessori (21/12/2026)
+
+Il mantello rilegato ha tre varianti per le resistenze (meccaniche §6). Ognuna è un `Outfit` in `src/resources/equipment/outfits/` che tinge la tela del corpo e aggiunge il suo accessorio:
+
+| Look | Texture | Accessori |
+| --- | --- | --- |
+| `outfit_default` (Bound coat) | quella di base | kit del rilegatore |
+| `outfit_water` (Oiled coat) | `outfits/T_Wren_BC_water.png`, tela cerata ocra-oliva | kit, cappello di tela cerata |
+| `outfit_fever` (Fever-bark coat) | `outfits/T_Wren_BC_fever.png`, tinta ruggine di corteccia | kit, maschera di corteccia |
+| `outfit_cold` (Wool coat) | `outfits/T_Wren_BC_cold.png`, lana blu-grigia | kit, berretto di pelliccia |
+
+- `scripts/wren_outfit_variants.py` trova la tela dal colore (chiara e poco satura, ma non rosata come la pelle) e cambia tinta e saturazione mantenendo le ombre.
+- `scripts/build_accessories.py` modella gli accessori sulle misure del corpo e li esporta con l'origine sulla testa dell'osso che seguono (`DEF-head`, `DEF-hips`). L'offset dell'`Accessory` annulla la rotazione di riposo dell'osso.
+- Sono tutti low poly (200-340 triangoli) e usano solo materiali a colore pieno.
+
+Limiti: la tela delle maniche e dei pantaloni ha una tinta più rosata, quindi resta per lo più chiara e cambia colore soprattutto il cappotto. Cappello e berretto coprono i capelli, che però non si schiacciano sotto.
+
