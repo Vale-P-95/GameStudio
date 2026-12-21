@@ -182,6 +182,22 @@ Basata su [market-notes.md](market-notes.md): quattro giochi su otto sono critic
 | I-95 | I 15 minuti finiscono con una domanda aperta, non con una ricompensa | Outer Wilds | La pagina bianca dell'uomo selvatico o una riga mancante: voglia di sapere cosa manca. Risponde alla quarta domanda del slice | Narrativa, Level design | Alta | proposta |
 | I-96 | Playtest cronometrato dei 15 minuti con tre persone, senza spiegazioni | Pratica di playtest | Quattro misure: quando capiscono la pagina, la parata, il catalogare e dove andare. Si annotano con `playtest-report` | Produzione, Prototipo | Alta | proposta |
 
+### Nona tornata: accessibilità (21/12/2026)
+
+Fonti generali: le [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com) e le opzioni di accessibilità dei giochi citati. Prima di adottare una riga controlla la sezione accessibilità di `design/mechanics/meccaniche-di-gioco.md` (già prevede rimappatura, sottotitoli, dimensione del testo, finestre allargabili e segnali ridondanti).
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-97 | I sottotitoli descrivono anche i suoni importanti, con direzione | The Last of Us Part II, Game Accessibility Guidelines | Righe tipo "[basso profondo, a sinistra]" per il basso dell'avversario (I-77) e per i segnali d'attacco (I-43). Chi non sente sa dove guardare | UI/UX, Audio | Alta | proposta |
+| I-98 | Indicatori visivi direzionali per i segnali d'attacco, regolabili | God of War Ragnarök, The Last of Us Part II | Un arco o un segno sul bordo dello schermo verso la parte che attacca. Si attiva da menu e non cambia il combattimento di base | Combattimento, UI/UX | Alta | proposta |
+| I-99 | Tre preset di accessibilità: vista, udito, movimento | God of War Ragnarök, The Last of Us Part II | Un solo passaggio all'inizio o dopo la prima sconfitta (I-93) che imposta in blocco sottotitoli, contrasto, finestre e cursori | UI/UX | Alta | proposta |
+| I-100 | Contrasto alto e testo grande per le pagine, con lettura ad alta voce | The Last of Us Part II | La pagina si legge con testo ingrandito e voce (già prevista). Il bianco "mancante" resta distinguibile da tratteggio e suono (I-39) | UI/UX, Arte | Media | proposta |
+| I-101 | Rimappatura completa e schemi a una mano | The Last of Us Part II, Game Accessibility Guidelines | `InputMap` di Godot lo rende economico: ogni azione rimappabile, anche su un solo lato del controller | Prototipo | Alta | proposta |
+| I-102 | Una scala per i tempi del combattimento, non una difficoltà a livelli | Celeste (Assist Mode) | Cursori per ampiezza di parata e schivata, velocità di postura e danni subiti, con il nome in gioco "pagine a matita" (I-23) | Combattimento, UI/UX | Alta | proposta |
+| I-103 | Riduzione di scosse, fermo immagine e lampi | Game Accessibility Guidelines (fotosensibilità), God of War Ragnarök | Cursori per scossa, hit-stop (I-50) e lampi d'inchiostro. Nessun lampo sopra tre al secondo | Prototipo, Arte | Alta | proposta |
+| I-104 | Cursori audio separati e audio mono | Game Accessibility Guidelines | Quattro cursori (Musica, Effetti, Voce, Ambiente) e un interruttore mono: già coerenti con le bus di `design/audio/direzione-audio.md` | Audio, UI/UX | Alta | proposta |
+| I-105 | Una lista di controllo di accessibilità prima di ogni playtest | Game Accessibility Guidelines (livello base) | Un foglio di dieci voci da spuntare nella `playtest-report` prima di far giocare qualcuno | Produzione, QA | Media | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
