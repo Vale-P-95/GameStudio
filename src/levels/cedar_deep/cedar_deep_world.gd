@@ -27,6 +27,12 @@ func _init() -> void:
 	lighting_path = "res://src/levels/cedar_deep/data/cedar_deep_light_presets.json"
 	spawn_poi = "C01"
 	start_preset = "cedar_morning"
+	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
+
+
+## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
+func _terrain_layers() -> Array:
+	return [["humus", Color("#4A4034")], ["needles", Color("#2F4A3A")], ["cedar", Color("#7A5A46")]]
 
 
 func _build_level_content() -> void:
