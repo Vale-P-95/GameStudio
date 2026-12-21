@@ -14,7 +14,7 @@ leather wraps, guards, pommels, forged chain links) and small tileable painted
 textures made here with numpy (wood grain along the weapon, hammered iron,
 brushed steel, mottled leather, twisted cord), packed into each GLB.
 Grafts are not rebuilt here: v1 still makes them."""
-import bpy, bmesh, math, sys, os
+import bpy, bmesh, math, sys, os, zlib
 import numpy as np
 from mathutils import Vector, Matrix
 
@@ -116,7 +116,7 @@ def mat(name):
     b.inputs['Metallic'].default_value = metal
     img = _TEX_CACHE.get(name)
     if img is None or img.name not in bpy.data.images:
-        img = make_texture(kind, col, abs(hash(name)) % 1000)
+        img = make_texture(kind, col, zlib.crc32(name.encode()) % 1000)
         _TEX_CACHE[name] = img
     t = nt.nodes.new('ShaderNodeTexImage'); t.image = img
     nt.links.new(t.outputs['Color'], b.inputs['Base Color'])

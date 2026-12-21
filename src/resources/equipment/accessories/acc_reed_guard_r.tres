@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Accessory" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="1_acc"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/accessories/acc_reed_guard_r.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_acc")
+id = &"reed_guard_r"
+display_name = "Reed armguard (right)"
+description = "Reeds lashed around the forearm, light and quick to dry."
+scene = ExtResource("2_scene")
+bone = &"DEF-forearm.R"
+offset = Transform3D(-0.94695, 0.32096, 0.01633, -0.3022, -0.90659, 0.29458, 0.10935, 0.27402, 0.95549, 0, 0, 0)

@@ -468,6 +468,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Gli antichi lo temevano come un demone che assaliva chi entrava nella boscaglia. Per placarlo lasciavano piume, frecce e altri doni. Col tempo la sua fama cambiò. Oggi i cacciatori gli offrono tabacco e acquavite in cambio del suo favore. Chi caccia con rispetto torna a casa, chi esagera si perde per sempre.
 
+**Immagini.**
+
+![Curupira, riferimento Higgsfield](../../assets/art/concept/creatures/curupira/curupira_riferimento_higgsfield.jpg)
+
+![Curupira, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/curupira/curupira_stile_c_34.jpg)
+
 ### Diavolo delle pinete
 
 *Foreste · ostile · umana*
@@ -571,6 +577,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Vive nelle foreste profonde e antiche. Si mostra nei sentieri meno battuti.
 
 **Storia.** Un cacciatore entrò nel bosco senza lasciare offerte. Per tutto il giorno camminò in tondo, senza mai trovare l’uscita. Al tramonto ricordò un vecchio consiglio. Si tolse i vestiti e li indossò al rovescio. Subito il sentiero ricomparve davanti a lui.
+
+**Immagini.**
+
+![Leshy, riferimento Higgsfield](../../assets/art/concept/creatures/leshy/leshy_riferimento_higgsfield.jpg)
+
+![Leshy, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/leshy/leshy_stile_c_34.jpg)
 
 ### Mapinguari
 

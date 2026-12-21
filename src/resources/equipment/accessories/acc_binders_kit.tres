@@ -10,4 +10,4 @@ display_name = "Binder's kit"
 description = "Pouches on the belt: bandages, smoke, clay shot and laces."
 scene = ExtResource("2_scene")
 bone = &"DEF-hips"
-offset = Transform3D(1, 0, 0, 0, 0.86719, -0.497978, 0, 0.497978, 0.86719, 0, 0, 0)
+offset = Transform3D(1, 0, 0, 0, 0.86719, 0.497978, 0, -0.497978, 0.86719, 0, 0, 0)

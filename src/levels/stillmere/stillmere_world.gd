@@ -37,6 +37,10 @@ const CREATURE_SCENES := {
 	"tarantasio": "res://src/gameplay/creatures/tarantasio/tarantasio.tscn",
 }
 
+const PROP_STILT_HOUSE := "res://assets/art/3d/environments/props/prop_stilt_house.glb"
+const PROP_DRYING_RACK := "res://assets/art/3d/environments/props/prop_drying_rack.glb"
+const PROP_LOG_PILE := "res://assets/art/3d/environments/props/prop_log_pile.glb"
+
 const KIND_COLORS := {
 	"entry": Color(0.1, 0.1, 0.1),
 	"quest": Color(0.85, 0.64, 0.1),
@@ -70,6 +74,9 @@ const BOARDWALK_LIFT := 0.35
 @export var start_preset: String = "dawn_fog"
 ## Prop scatter rules of this land (empty: no vegetation).
 @export var dressing_path: String = "res://src/levels/stillmere/data/stillmere_dressing.json"
+## Higher graphics quality measured on the GTX 1660 Super (design/art/art-direction.md, PR 215
+## and 216): soft shadows on a 4096 atlas, MSAA 2x, anisotropic 8x, light glow. SSAO stays off.
+@export var high_quality: bool = true
 ## Light preset file of this land.
 @export var lighting_path: String = StillmereLighting.DEFAULT_PATH
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
@@ -100,6 +107,7 @@ func _ready() -> void:
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	_build_environment()
+	apply_quality(high_quality)
 	_build_terrain()
 	if layout.has_water():
 		_build_water()
@@ -142,6 +150,30 @@ func _build_level_content() -> void:
 	_build_hollow()
 	_build_placeholders()
 	_build_thin_flats()
+
+
+## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
+## restores the starting values.
+func apply_quality(high: bool) -> void:
+	RenderingServer.directional_shadow_atlas_set_size(4096 if high else 2048, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		(
+			RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+			if high
+			else RenderingServer.SHADOW_QUALITY_SOFT_LOW
+		)
+	)
+	sun.shadow_blur = 1.6 if high else 1.0
+	var viewport := get_viewport()
+	viewport.msaa_3d = Viewport.MSAA_2X if high else Viewport.MSAA_DISABLED
+	viewport.anisotropic_filtering_level = (
+		Viewport.ANISOTROPY_8X if high else Viewport.ANISOTROPY_DISABLED
+	)
+	environment.ssao_enabled = false
+	environment.glow_enabled = high
+	environment.glow_intensity = 0.35
+	environment.glow_bloom = 0.0
+	environment.glow_hdr_threshold = 1.0
 
 
 ## Applies a light preset by name and remembers it. Returns false for an unknown name.
@@ -437,35 +469,30 @@ func _build_village() -> void:
 	var root := Node3D.new()
 	root.name = "Village"
 	add_child(root)
+	# House id -> footprint (x, z) of the box collider; the model is 6 x 8 m and turns to fit.
 	var houses := {
 		"S04b": Vector3(8.0, 4.5, 6.0),
 		"S04c": Vector3(6.0, 5.5, 8.0),
 		"S04e": Vector3(6.0, 5.5, 8.0)
 	}
 	for id: String in houses:
-		var pos := layout.poi_position(id)
 		var size: Vector3 = houses[id]
-		_add_solid(
+		var yaw := 90.0 if size.x > size.z else 0.0
+		_add_prop(
 			root,
 			id + "_house",
-			pos + Vector3(0.0, 1.2 + size.y * 0.5, 0.0),
-			size,
-			Color(0.55, 0.45, 0.35)
+			PROP_STILT_HOUSE,
+			layout.poi_position(id),
+			yaw,
+			Vector3(minf(size.x, size.z), 5.5, maxf(size.x, size.z))
 		)
-		_add_solid(
-			root,
-			id + "_stilts",
-			pos + Vector3(0.0, 0.6, 0.0),
-			Vector3(size.x - 0.6, 1.2, size.z - 0.6),
-			Color(0.3, 0.22, 0.15)
-		)
-	var racks := layout.poi_position("S04d")
-	_add_solid(
+	_add_prop(
 		root,
 		"DryingRacks",
-		racks + Vector3(0.0, 1.0, 0.0),
-		Vector3(6.0, 2.0, 1.0),
-		Color(0.5, 0.4, 0.3)
+		PROP_DRYING_RACK,
+		layout.poi_position("S04d"),
+		0.0,
+		Vector3(6.0, 2.0, 1.0)
 	)
 	var dock := layout.poi_position("S04a")
 	_add_solid(
@@ -475,6 +502,36 @@ func _build_village() -> void:
 		Vector3(1.2, 1.4, 1.2),
 		Color(0.5, 0.5, 0.5)
 	)
+
+
+## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;
+## when the glb is missing a plain box of the collider size stands in.
+func _add_prop(
+	parent: Node3D, node_name: String, path: String, pos: Vector3, yaw: float, collider: Vector3
+) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = LAYER_WORLD
+	body.position = pos
+	body.rotation_degrees.y = yaw
+	var box := BoxShape3D.new()
+	box.size = collider
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	shape.position.y = collider.y * 0.5
+	body.add_child(shape)
+	if ResourceLoader.exists(path):
+		var model := (load(path) as PackedScene).instantiate()
+		body.add_child(model)
+		# The models are painted with vertex colours; the glb material does not read them.
+		var paint := StandardMaterial3D.new()
+		paint.vertex_color_use_as_albedo = true
+		for node in model.find_children("*", "MeshInstance3D", true, false):
+			(node as MeshInstance3D).material_override = paint
+	else:
+		_add_box_mesh(body, collider, Color(0.55, 0.45, 0.35))
+	parent.add_child(body)
+	return body
 
 
 func _build_hodag_arena() -> void:

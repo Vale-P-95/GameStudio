@@ -57,7 +57,9 @@
    ],
    "shadow": true,
    "visible_to": 400,
-   "mesh": "res://assets/art/3d/environments/props/prop_tree.glb"
+   "mesh": "res://assets/art/3d/environments/props/prop_tree.glb",
+   "outline": true,
+   "outline_to": 200
   },
   {
    "id": "rocks",
