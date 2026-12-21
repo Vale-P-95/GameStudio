@@ -1,0 +1,414 @@
+{
+ "version": 1,
+ "source": "design/bestiary/schede-dettaglio/scrivenhold.md (Nunda, Provisional), design/narrative/regioni-e-creature.md, catalogo armi",
+ "encounters": [
+  {
+   "id": "nunda",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "huge",
+   "boss": true,
+   "land": 7,
+   "land_name": "Scrivenhold",
+   "arena": "la sala senza tetto (40 × 30 m) e poi la piazza della città (60 × 50 m), con le finestre accese tutt'intorno",
+   "rest_before": "l'ultimo rifugio in città",
+   "arena_note": "i lamassu tengono chiusa la porta: la piazza è chiusa da ogni lato",
+   "resolve": 960,
+   "poise": 200,
+   "poise_regen": 10,
+   "stun_time": 4.0,
+   "skin": "neutral",
+   "defense": 45,
+   "resolve_note": "Resolve di un Warden della settima terra (960) dal catalogo armi: è l'ultimo scontro anche se non è il Warden della terra",
+   "minutes_target": [
+    4,
+    9
+   ],
+   "max_phase_minutes": 3,
+   "phase_rest_s": 10,
+   "page_as_found": "Devours.",
+   "notes": [
+    {
+     "id": "impronte_gatto_larghe_porta",
+     "where": "le impronte di gatto larghe come una porta"
+    },
+    {
+     "id": "graffi_alti_muri",
+     "where": "i graffi alti sui muri"
+    },
+    {
+     "id": "ciotola_minuscola_collare_casa",
+     "where": "la ciotola minuscola e il collare nella casa del re"
+    },
+    {
+     "id": "segni_crescita_sullo_stipite",
+     "where": "i segni di crescita sullo stipite"
+    }
+   ],
+   "lines": [
+    {
+     "id": "shape",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A cat larger than any animal known.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "ombra_sulle_facciate_piazza",
+       "where": "la sua ombra sulle facciate della piazza"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "impronte_gatto_larghe_porta",
+        "graffi_alti_muri"
+       ],
+       "where": "le impronte di gatto larghe come una porta + i graffi alti sui muri"
+      }
+     ],
+     "reveals": [
+      "outline:nunda_plaza"
+     ]
+    },
+    {
+     "id": "never_full",
+     "category": "habit",
+     "kind": "seen",
+     "text": "It eats beasts and people, and is never full.",
+     "routes": [
+      {
+       "type": "fight",
+       "detail": "si volta verso le case anche durante lo scontro",
+       "where": "si volta verso le case anche durante lo scontro"
+      },
+      {
+       "type": "listen",
+       "source": "racconto_fuggi_citta_chiusa",
+       "where": "il racconto di chi fuggì dalla città chiusa nel terrore"
+      }
+     ],
+     "reveals": [
+      "warn:hunger_turn",
+      "map_hint:lit_houses"
+     ]
+    },
+    {
+     "id": "small_cat",
+     "category": "tale",
+     "kind": "heard",
+     "text": "It was a small cat once, in the house of a king. It grew every day.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "righe_dello_scrivano_aveva",
+       "where": "le righe dello scrivano che aveva paura"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "ciotola_minuscola_collare_casa",
+        "segni_crescita_sullo_stipite"
+       ],
+       "where": "la ciotola minuscola e il collare nella casa del re + i segni di crescita sullo stipite"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:show_collar"
+     ]
+    },
+    {
+     "id": "youngest",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "The king's youngest went out to end it.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "canzone_citta_chiusa_terrore",
+       "where": "una canzone della città chiusa nel terrore"
+      },
+      {
+       "type": "fight",
+       "detail": "affrontarlo da solo e da vicino scrive la riga come colpo del racconto",
+       "where": "affrontarlo da solo e da vicino scrive la riga come colpo del racconto"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:youngest_alone"
+     ]
+    }
+   ],
+   "phase_change_rule": "la fase cambia solo a fine azione; il passaggio dalla sala alla piazza è un balzo sul muro senza danno",
+   "phases": [
+    {
+     "id": 1,
+     "line": "Devours.",
+     "enter_at": 1.0,
+     "attacks": [
+      "nu_pounce",
+      "nu_paw_sweep"
+     ],
+     "question": "Leggere la coda ferma e il corpo basso",
+     "behaviour": "nella sala senza tetto; balza e spazza; tra un balzo e l'altro gira lungo le pareti"
+    },
+    {
+     "id": 2,
+     "line": "Devours.",
+     "enter_at": 0.66,
+     "attacks": [
+      "nu_pounce",
+      "nu_paw_sweep",
+      "nu_bite",
+      "nu_hunger_turn"
+     ],
+     "question": "Tenerlo lontano dalle case",
+     "behaviour": "sfonda nella piazza; quando non trova Wren si volta verso le finestre accese"
+    },
+    {
+     "id": 3,
+     "line": "Devours.",
+     "enter_at": 0.33,
+     "attacks": [
+      "nu_pounce",
+      "nu_paw_sweep",
+      "nu_bite",
+      "nu_tail_lash"
+     ],
+     "question": "Affrontarlo da soli e da vicino",
+     "behaviour": "i lamassu tengono chiusa la porta: la belva ha solo la piazza; attacca senza pause lunghe"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "nu_pounce",
+     "name": "Pounce",
+     "damage": 28,
+     "poise_damage": 55,
+     "parryable": false,
+     "windup": 1.3,
+     "active": 0.5,
+     "recovery": 1.8,
+     "reach": 12,
+     "min_phase": 1,
+     "cooldown": 8,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "rosso, da schivare: si appiattisce a terra, le spalle si alzano e la coda smette di oscillare",
+     "aim_cutoff": 0.9,
+     "defenses": [
+      "schivata laterale all'ultimo"
+     ],
+     "next": [
+      "nu_paw_sweep",
+      "nu_bite",
+      "pausa"
+     ]
+    },
+    {
+     "id": "nu_paw_sweep",
+     "name": "Paw sweep",
+     "damage": 22,
+     "poise_damage": 40,
+     "parryable": true,
+     "windup": 0.8,
+     "active": 0.4,
+     "recovery": 1.1,
+     "reach": 6,
+     "min_phase": 1,
+     "cooldown": 5,
+     "travel_speed": 0,
+     "hit_type": "slash",
+     "tell": "bianco, si para: la zampa anteriore si alza alta e gli artigli escono, bagliore bianco sugli artigli",
+     "aim_cutoff": 0.5,
+     "defenses": [
+      "parata",
+      "schivata all'indietro"
+     ],
+     "next": [
+      "nu_bite",
+      "nu_pounce"
+     ]
+    },
+    {
+     "id": "nu_bite",
+     "name": "Swallowing bite",
+     "damage": 26,
+     "poise_damage": 50,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 0.4,
+     "recovery": 1.6,
+     "reach": 4,
+     "min_phase": 2,
+     "cooldown": 7,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "rosso, da schivare: la bocca si apre e le pupille si stringono; un ringhio basso",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "uscire dal muso",
+      "schivata laterale"
+     ],
+     "next": [
+      "nu_paw_sweep",
+      "pausa"
+     ]
+    },
+    {
+     "id": "nu_hunger_turn",
+     "name": "Hunger turn",
+     "damage": 0,
+     "poise_damage": 0,
+     "parryable": false,
+     "windup": 2.0,
+     "active": 4.0,
+     "recovery": 1.2,
+     "reach": 0,
+     "min_phase": 2,
+     "cooldown": 25,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "segnale di fame: annusa l'aria e gira la testa verso le finestre accese; le finestre si evidenziano",
+     "aim_cutoff": 0.0,
+     "defenses": [
+      "colpirlo sul fianco",
+      "gridare (gesto Richiamo)",
+      "mostrare il collare"
+     ],
+     "next": [
+      "nu_pounce"
+     ]
+    },
+    {
+     "id": "nu_tail_lash",
+     "name": "Tail lash",
+     "damage": 18,
+     "poise_damage": 35,
+     "parryable": true,
+     "windup": 0.7,
+     "active": 0.3,
+     "recovery": 1.0,
+     "reach": 5,
+     "min_phase": 3,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "bianco, si para: la coda si arrotola su se stessa e poi si tende",
+     "aim_cutoff": 0.4,
+     "defenses": [
+      "parata",
+      "salto"
+     ],
+     "next": [
+      "nu_pounce",
+      "nu_bite"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "front_claws",
+     "breakable": true,
+     "hp": 120,
+     "effect": "la zampata colpisce meno lontano"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "youngest_alone",
+     "name": "Da soli e da vicino",
+     "trigger": "nella fase 3, un colpo pesante entro 3 m subito dopo il recupero di nu_bite, senza compagni né armi a distanza",
+     "resolve_pct": -15,
+     "stun_s": 4.0,
+     "once": false,
+     "needs_line": null,
+     "effect": "barcolla come davanti al figlio minore del re",
+     "fact": null,
+     "signpost": "riga youngest: il prompt del colpo da vicino"
+    },
+    {
+     "id": "show_collar",
+     "name": "Il collare del gattino",
+     "trigger": "mostrare il collare trovato nella casa del re durante nu_hunger_turn",
+     "resolve_pct": -15,
+     "stun_s": 5.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "si ferma a guardarlo e dimentica le case per un momento",
+     "fact": null,
+     "signpost": "riga small_cat: il collare tra gli oggetti"
+    },
+    {
+     "id": "break_claws",
+     "name": "Gli artigli rotti",
+     "trigger": "rompere gli artigli delle zampe anteriori",
+     "resolve_pct": -10,
+     "stun_s": 2.0,
+     "once": true,
+     "needs_line": null,
+     "effect": "la zampata arriva meno lontano (portata 6 → 4 m)",
+     "fact": null,
+     "signpost": "riga shape: gli artigli evidenziati"
+    }
+   ],
+   "offences": [
+    {
+     "id": "houses_reached",
+     "trigger": "nu_hunger_turn arriva alla fine senza che Wren lo richiami",
+     "resolve_pct": 10,
+     "effect": "sfonda una finestra e mangia: la Resolve risale e una casa resta vuota",
+     "fact": "nunda_house_lost"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "rewritten",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "nunda_page_whole": true,
+      "nunda_catalogued": true
+     },
+     "effect": "non muore: torna alla sua pagina, e la pagina è intera"
+    },
+    {
+     "id": "faded",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "nunda_retry": true
+     },
+     "effect": "si riparte dall'inizio della fase in corso, con le case già perse ancora perse"
+    }
+   ],
+   "pending": [],
+   "independent_of_plot": "Lo scontro non dipende da chi apre la pagina del nunda né dalla scena prima: funziona come ultimo scontro di Scrivenhold in qualunque versione della trama."
+  }
+ ],
+ "simulation": {
+  "effective_dps": {
+   "nunda": 2.2
+  },
+  "note": "Come gli altri boss: circa un colpo a segno ogni 6-8 s con la build attesa della settima terra.",
+  "tale_uses": {
+   "nunda_hunt": {
+    "youngest_alone": 2,
+    "show_collar": 1,
+    "break_claws": 1
+   }
+  },
+  "stun_bonus_s": {
+   "nunda": 15.0
+  },
+  "targets": {
+   "tale_saves_min_pct": 40,
+   "minor_minutes": [
+    1,
+    3
+   ],
+   "boss_minutes": [
+    4,
+    9
+   ]
+  },
+  "stun_dps": 10.0
+ }
+}
