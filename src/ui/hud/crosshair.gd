@@ -53,13 +53,4 @@ func _draw() -> void:
 	draw_circle(c, 2.0, color)
 	if charge > 0.0:
 		var start := -PI / 2.0
-		draw_arc(
-			c,
-			radius + 5.0,
-			start,
-			start + TAU * charge,
-			48,
-			color,
-			thickness + 1.0,
-			true
-		)
+		draw_arc(c, radius + 5.0, start, start + TAU * charge, 48, color, thickness + 1.0, true)

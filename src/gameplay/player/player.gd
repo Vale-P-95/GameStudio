@@ -917,6 +917,21 @@ func dodge_duration() -> float:
 	return _dodge_time
 
 
+## True when the current dodge is the short side step (locked on), false for
+## the long roll in the open (mosse 25-26).
+func dodge_is_step() -> bool:
+	return is_equal_approx(_dodge_time, stats.dodge_time)
+
+
+## The dodge direction seen from Wren: x = right, y = forward.
+func dodge_local_direction() -> Vector2:
+	var fwd := facing()
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	var right := fwd.cross(Vector3.UP)
+	return Vector2(_dodge_dir.dot(right), _dodge_dir.dot(fwd))
+
+
 func _on_perfect_dodge() -> void:
 	flow.add(stats.flow_on_close_dodge)
 	# The window restarts, it never stacks (piano del moveset, regola 3).
