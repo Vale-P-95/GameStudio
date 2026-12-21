@@ -14,3 +14,6 @@ Inquadratura di gioco da sopra la spalla: lo scriba con libro quasi vuoto davant
 
 ## ink3-kappa-gradi (job 40a9e24f-1709-47ff-ab7f-9dc7236c8071, 21:9)
 Tre pannelli con puntini d'oro: solo il piatto d'acqua sulla testa nitido su massa d'inchiostro accovacciata; piatto, guscio e mani palmate nitidi; kappa a colori pieni con filo d'oro che si inchina. Guado al tramonto con molo e lanterna, ragazzina scriba con libro e bastone. Nessun testo.
+
+## tavola6-creature-inchiostro (job 039b268b-2ac7-4a0d-958b-b577e64b8ac1, 21:9, riferimento ink1)
+Trittico richiesto (il modello ha reso quattro pannelli): stessa collina, stesso scriba in tunica crema, puntini d'oro di conoscenza. Pannello 1 IGNOTO: massa informe di inchiostro lucido, senza testa, corna, zampe, coda né sagoma riconoscibile, solo colature e pozza, tentacoli verso lo scriba, nitidi solo brace e fumo dove sta la parte bruciata e una linea d'oro punteggiata. Pannello 2 INTRAVISTO: posteriore formato e a colori (groppa bruciata con crepe di brace, due zampe, scia fumante), metà anteriore ancora inchiostro senza volto né corna. Pannello 3 SCRITTO: creatura intera a colori, criniera bionda, volto calmo, corna a spirale avorio innocue, filo d'oro. Palette: pergamena #F2E6CB, seppia #2B1D14, oro #D9A441 solo per inchiostro vivo e filo. Nessun testo, logo, design esistente, fotorealismo.

@@ -8,7 +8,7 @@ extends Node3D
 ## Comandi: 1-4 stato della pagina (intera, tagliata, redatta, corretta), I e O contorno,
 ## P grana di carta, M materiale del libro o materiale standard, B benchmark automatico,
 ## A e D ruotano la camera. Da riga di comando (dopo `--`): `--benchmark` esegue il benchmark e chiude,
-## `--screenshot=<file.png>` salva una immagine e chiude, `--state=<0..3>` sceglie lo stato iniziale,
+## `--screenshot=<file.png>` salva una immagine e chiude, `--state=<0..4>`, `--knowledge=<0..1>` sceglie lo stato iniziale,
 ## `--orbit=<radianti>` l'angolo della camera (1.57 = vista laterale), `--bench-frames=<N>` i fotogrammi per configurazione.
 
 const SHADER_DIR: String = "res://assets/art/shaders/"
@@ -36,6 +36,7 @@ var _screenshot_path: String = ""
 var _screenshot_wait: int = 0
 var _auto_orbit: bool = true
 var _bench_frames: int = BENCH_FRAMES
+var _knowledge: float = 0.0
 
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_build_camera()
 	_build_post()
 	var start_state: int = 0
+	var start_knowledge: float = 0.0
 	var run_benchmark: bool = false
 	for arg: String in OS.get_cmdline_user_args():
 		if arg == "--benchmark":
@@ -62,9 +64,12 @@ func _ready() -> void:
 			_orbit = float(arg.get_slice("=", 1))
 		elif arg.begins_with(BENCH_FRAMES_ARG):
 			_bench_frames = maxi(10, int(arg.get_slice("=", 1)))
+		elif arg.begins_with("--knowledge="):
+			start_knowledge = arg.get_slice("=", 1).to_float()
 		elif arg.begins_with("--state="):
-			start_state = clampi(int(arg.get_slice("=", 1)), 0, 3)
+			start_state = clampi(int(arg.get_slice("=", 1)), 0, 4)
 	_set_page_state(start_state)
+	_set_knowledge(start_knowledge)
 	if run_benchmark:
 		_start_benchmark()
 
@@ -91,6 +96,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_2: _set_page_state(1)
 		KEY_3: _set_page_state(2)
 		KEY_4: _set_page_state(3)
+		KEY_5: _set_page_state(4)
+		KEY_K: _set_knowledge(_knowledge - 0.1)
+		KEY_L: _set_knowledge(_knowledge + 0.1)
 		KEY_I, KEY_O: _set_outline(not _outline_nodes[0].visible)
 		KEY_P: _post.visible = not _post.visible
 		KEY_M: _set_world_material(not (_styled_nodes[0].material_override is ShaderMaterial))
@@ -99,7 +107,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_D: _orbit += 0.15
 
 
-## Sceglie lo stato della pagina del proxy (0 intera, 1 tagliata, 2 redatta, 3 corretta).
+## Sceglie lo stato della pagina del proxy (0 intera, 1 tagliata, 2 redatta, 3 corretta, 4 inchiostro).
+func _set_knowledge(value: float) -> void:
+	_knowledge = clampf(value, 0.0, 1.0)
+	for mat: ShaderMaterial in _page_materials:
+		mat.set_shader_parameter("page_knowledge", _knowledge)
+
+
+## Sceglie lo stato della pagina del proxy.
 func _set_page_state(state: int) -> void:
 	for mat: ShaderMaterial in _page_materials:
 		mat.set_shader_parameter("page_state", state)
@@ -274,24 +289,25 @@ func _build_creature() -> Node3D:
 	var leg: CapsuleMesh = CapsuleMesh.new()
 	leg.radius = 0.2
 	leg.height = 1.2
-	_add_mesh(root, _masked(body, 1.2), Color("#b98a4a"), true, Vector3(0.0, 1.45, 0.0)).scale = Vector3(0.95, 1.0, 1.55)
-	_add_mesh(root, _masked(head, 0.0, false), Color("#b98a4a"), true, Vector3(0.0, 1.55, -1.55))
-	_add_mesh(root, _masked(mane, 0.0, false), Color("#e6cf8c"), true, Vector3(0.0, 1.85, -1.1))
+	_add_mesh(root, _masked(body, 1.2, true, 0.7), Color("#b98a4a"), true, Vector3(0.0, 1.45, 0.0)).scale = Vector3(0.95, 1.0, 1.55)
+	_add_mesh(root, _masked(head, 0.0, false, 0.1), Color("#b98a4a"), true, Vector3(0.0, 1.55, -1.55))
+	_add_mesh(root, _masked(mane, 0.0, false, 0.3), Color("#e6cf8c"), true, Vector3(0.0, 1.85, -1.1))
 	for lx: float in [-0.5, 0.5]:
 		for lz: float in [-0.85, 0.95]:
-			_add_mesh(root, _masked(leg, 0.9 if lz > 0.0 else 0.0), Color("#7a5a32"), true, Vector3(lx, 0.6, lz))
+			_add_mesh(root, _masked(leg, 0.9 if lz > 0.0 else 0.0, true, 1.0 if lz > 0.0 else 0.5), Color("#7a5a32"), true, Vector3(lx, 0.6, lz))
 	return root
 
 
 ## Copia la mesh e scrive la maschera nei colori dei vertici. `cut_z` > 0: la metà posteriore (z > 0) è la parte tagliata.
+## `reveal_g`: ordine di rivelazione nello stato inchiostro (1 = prima, 0 = ultima; prima ciò che fa paura, per ultimo il volto).
 ## `redacted`: la parte è coperta dalle barre nello stato redatto (testa e criniera restano visibili).
-func _masked(source: Mesh, cut_z: float, redacted: bool = true) -> ArrayMesh:
+func _masked(source: Mesh, cut_z: float, redacted: bool = true, reveal_g: float = 1.0) -> ArrayMesh:
 	var arrays: Array = source.surface_get_arrays(0)
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var colors: PackedColorArray = PackedColorArray()
 	for v: Vector3 in verts:
 		var intact: float = 0.0 if (cut_z > 0.0 and v.z > 0.0) else 1.0
-		colors.append(Color(intact, 1.0, 0.0 if redacted else 1.0, 1.0))
+		colors.append(Color(intact, reveal_g, 0.0 if redacted else 1.0, 1.0))
 	arrays[Mesh.ARRAY_COLOR] = colors
 	var out: ArrayMesh = ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

@@ -2,10 +2,14 @@
 // Materiale unico del mondo e delle creature ("libro illustrato vivo", D-026, variante c).
 // - rampa a tre toni, morbida, con la luce direzionale e le ombre del motore
 // - rim dorato (fresnel) che si intensifica con la pagina intera
-// - stato della pagina: 0 intera, 1 tagliata, 2 redatta, 3 corretta (design/art/art-direction.md, sezione 4)
+// - stato della pagina: 0 intera, 1 tagliata, 2 redatta, 3 corretta, 4 inchiostro (D-045: creatura che si fa conoscere)
+//   (design/art/art-direction.md, sezione 4; design/art/stati-pagina-proposte.md)
 // Maschera nei colori dei vertici (il bianco predefinito = nessun effetto, quindi una mesh senza maschera resta intera):
 //   R = 0  parte dimenticata dalla pagina (diventa carta quando lo stato è "tagliata")
 //   B = 0  parte coperta dalle barre quando lo stato è "redatta"
+//   G      ordine di rivelazione nello stato "inchiostro": una parte si forma quando page_knowledge >= 1 - G
+//          (G = 1 si forma subito, il bianco predefinito; la regola della trama: prima ciò che fa paura, per ultimo il volto)
+// Obiettivo: Forward+, GTX 1660 Super 6 GB; nessun campionamento aggiuntivo, ramo scelto da un uniform (costo da misurare).
 // Il materiale resta opaco: non scrive ALPHA, così non passa alla pipeline trasparente (ombre e SSAO restano).
 shader_type spatial;
 render_mode cull_back;
@@ -30,7 +34,11 @@ uniform float rim_power : hint_range(0.5, 8.0) = 3.0;
 uniform float rim_strength : hint_range(0.0, 2.0) = 0.35;
 
 group_uniforms page;
-uniform int page_state : hint_range(0, 3) = 0;
+uniform int page_state : hint_range(0, 4) = 0;
+// 0..1: grado di conoscenza della creatura (solo stato 4): 0 massa d'inchiostro, 1 forma intera a colori
+uniform float page_knowledge : hint_range(0.0, 1.0) = 0.0;
+uniform float ink_gloss_power : hint_range(2.0, 64.0) = 18.0;
+uniform float ink_sag : hint_range(0.0, 0.1) = 0.03;
 // 0..1: l'inchiostro che torna sulle parti tagliate (solo stato 1)
 uniform float page_progress : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 paper_color : source_color = vec3(0.969, 0.953, 0.918);
@@ -47,6 +55,7 @@ varying vec3 v_local;
 varying vec3 v_world;
 varying float v_cut;
 varying float v_redact;
+varying float v_unknown;
 
 float hash13(vec3 p) {
 	p = fract(p * 0.1031);
@@ -68,6 +77,11 @@ void vertex() {
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_cut = 1.0 - COLOR.r;
 	v_redact = 1.0 - COLOR.b;
+	// Stato "inchiostro": 1 = parte ancora non conosciuta (massa), 0 = formata
+	float reveal_at = 1.0 - COLOR.g;
+	v_unknown = page_state == 4 ? 1.0 - smoothstep(reveal_at - 0.06, reveal_at + 0.06, page_knowledge) : 0.0;
+	// La massa non formata cede verso il basso, come inchiostro che cola (solo spostamento in y, silhouette poco leggibile)
+	VERTEX.y -= v_unknown * ink_sag * (0.5 + value_noise(VERTEX * 3.0));
 }
 
 void fragment() {
@@ -116,13 +130,23 @@ void fragment() {
 		albedo = mix(albedo, proof_red, mark);
 	}
 
+	if (page_state == 4) {
+		// Inchiostro vivo: nero lucido con riflesso a banda; le parti formate restano a colori (nitide) e senza colature
+		float gloss = pow(clamp(dot(reflect(-VIEW, NORMAL), normalize(vec3(-0.3, 0.8, 0.5))), 0.0, 1.0), ink_gloss_power);
+		albedo = mix(base, ink_color * 0.35, v_unknown);
+		emission += vec3(1.0, 0.95, 0.85) * gloss * v_unknown * 0.8;
+		// Filo d'oro sul bordo della parte che si sta formando
+		float forming = v_unknown * (1.0 - v_unknown) * 4.0;
+		emission += gold_ink * forming * 0.6;
+	}
+
 	ALBEDO = albedo;
 	ROUGHNESS = 1.0;
 	METALLIC = 0.0;
 	SPECULAR = 0.0;
 
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), rim_power);
-	float rim_scale = page_state == 0 ? 1.0 : (page_state == 1 ? 0.5 : 0.0);
+	float rim_scale = page_state == 0 ? 1.0 : (page_state == 1 ? 0.5 : (page_state == 4 ? 1.0 - v_unknown : 0.0));
 	emission += rim_color * fres * rim_strength * rim_scale;
 	EMISSION = emission;
 }
