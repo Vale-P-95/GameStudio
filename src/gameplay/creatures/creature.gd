@@ -16,6 +16,8 @@ const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 
 @export var data: CreatureData
+## Windups at least this long count as charged: a sling stone breaks them.
+@export var interruptible_windup: float = 0.6
 ## Patrol route. Empty means the creature idles where it starts.
 @export var patrol_points: Array[Node3D] = []
 
@@ -52,6 +54,7 @@ func _ready() -> void:
 	resolve.configure(data)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.yielded.connect(_on_yielded)
+	resolve.damaged.connect(_on_damaged_interrupt)
 	Events.actor_died.connect(_on_actor_died)
 	if bt_player.behavior_tree == null:
 		bt_player.behavior_tree = CreatureBrain.build_hunter()
@@ -292,3 +295,11 @@ func _find_tell_material() -> StandardMaterial3D:
 		body.material_override = copy
 		return copy
 	return null
+
+
+## A sling stone breaks a long windup (piano del moveset, mossa 20).
+func _on_damaged_interrupt(info: DamageInfo) -> void:
+	if not info.interrupts_charge or not is_attacking() or current_attack == null:
+		return
+	if current_attack.windup >= interruptible_windup and _attack_time < current_attack.windup:
+		cancel_attack()

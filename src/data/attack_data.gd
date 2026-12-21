@@ -64,6 +64,8 @@ extends Resource
 @export var part_bonus: float = 1.0
 ## Large feedback, a brief tight camera and long hit-stop on contact.
 @export var page_strike := false
+## A hit that breaks a creature's long (charged) windup (the quick sling).
+@export var interrupts_charge := false
 @export_group("Trail")
 ## Colour of the weapon trail drawn during the active window.
 @export var trail_color := Color(0.12, 0.09, 0.06, 0.85)

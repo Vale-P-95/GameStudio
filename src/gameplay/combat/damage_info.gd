@@ -27,6 +27,8 @@ var parried := false
 var part_bonus: float = 1.0
 ## Extra multiplier against the part the page marks (I-48 window).
 var marked_bonus: float = 1.0
+## Breaks a long creature windup (quick sling, mossa 20).
+var interrupts_charge := false
 
 
 ## Convenience constructor from an AttackData resource.
@@ -42,4 +44,5 @@ static func from_attack(attack: AttackData, from: Node, to: Node) -> DamageInfo:
 	info.parryable = attack.parryable
 	info.part_bonus = attack.part_bonus
 	info.marked_bonus = attack.marked_bonus
+	info.interrupts_charge = attack.interrupts_charge
 	return info

@@ -93,6 +93,18 @@ extends Resource
 ## Forward push during an attack's windup, metres per second.
 @export var attack_lunge: float = 2.5
 @export var sling_projectile_speed: float = 28.0
+## Sling held longer than this aims (mossa 21); a shorter tap throws at
+## once (mossa 20).
+@export var sling_tap_time: float = 0.2
+## Seconds of aiming to reach a full-power shot.
+@export var sling_charge_time: float = 1.0
+## Full-power shot: speed and damage multipliers.
+@export var sling_charged_speed: float = 1.5
+@export var sling_charged_damage: float = 1.6
+## Seconds between two aimed shots.
+@export var sling_reload_time: float = 0.4
+## Walk speed multiplier while aiming.
+@export var sling_aim_walk: float = 0.45
 ## A light pressed this long after a dodge ends becomes the sweep (mossa 18).
 @export var dodge_attack_window: float = 0.25
 
