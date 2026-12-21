@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_binding_tarred_hemp.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"binding_tarred_hemp"
+display_name = "Tarred hemp"
+description = "Hemp wound and sealed with tar."
+slot = 2
+families = Array[StringName]([])
+posture = 14.0
+guard = 0.78
+visual = ExtResource("2_visual")

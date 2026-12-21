@@ -3,7 +3,7 @@
   "name": "Il primo testimone",
   "type": "Side",
   "questKind": "discovery",
-  "goal": "Trovare, vicino alla sorgente di ogni Custode, la testimonianza più antica del suo racconto",
+  "goal": "Trovare, vicino alla sorgente di ogni Warden, la testimonianza più antica del suo racconto",
   "offer": {
     "giverNpcId": "nessuno_si_trova"
   },

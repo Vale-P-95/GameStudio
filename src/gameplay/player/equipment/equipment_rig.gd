@@ -19,6 +19,12 @@ const SLOT_PREFIX := "Equip_"
 @export var hand_mount: Node3D
 ## Placeholder mesh hidden when the active weapon has a model.
 @export var placeholder: Node3D
+## Twin tools put a second copy of the weapon in the left hand.
+@export var off_hand_bone: StringName = &"DEF-hand.L"
+## Same grip as the right hand's PoleSocket.
+@export var off_hand_offset := Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0.0, 0.08, 0.0))
+## Families held in both hands.
+@export var two_handed_families: Array[StringName] = [&"twin"]
 @export var back_bone: StringName = &"DEF-spine.003"
 ## Stowed weapons cross the back diagonally, head up over the right shoulder.
 ## Solved from the bone's rest frame: see the equipment README.
@@ -54,6 +60,7 @@ func _ready() -> void:
 ## `ranged` on the hip. Any of them may be null or empty.
 func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void:
 	_clear_weapons(hand_mount)
+	_clear_weapons(slot(off_hand_bone))
 	_clear_weapons(slot(back_bone))
 	_clear_weapons(slot(hip_bone))
 	var has_model := false
@@ -63,6 +70,11 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		has_model = model.get_child_count() > 0
 	if placeholder != null:
 		placeholder.visible = not has_model
+	var off_hand := slot(off_hand_bone)
+	if active != null and off_hand != null and is_two_handed(active):
+		var copy := WeaponVisual.build(active)
+		copy.transform = off_hand_offset
+		off_hand.add_child(copy)
 	var back := slot(back_bone)
 	for i in stowed.size():
 		if stowed[i] == null or back == null:
@@ -75,6 +87,11 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		var model := WeaponVisual.build(ranged)
 		model.transform = hip_offset
 		hip.add_child(model)
+
+
+## True when `weapon` is held in both hands (one copy each).
+func is_two_handed(weapon: Weapon) -> bool:
+	return weapon.family != null and two_handed_families.has(weapon.family.id)
 
 
 ## Applies `look`: body colours and accessories. Null restores the default.

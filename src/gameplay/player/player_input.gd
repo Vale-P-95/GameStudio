@@ -15,6 +15,7 @@ var jump_pressed := false
 var dodge_pressed := false
 var attack_light_pressed := false
 var attack_heavy_pressed := false
+var attack_heavy_held := false
 var block_held := false
 var interact_held := false
 var passage_pressed := false
@@ -33,6 +34,7 @@ func read_device(delta: float) -> void:
 	jump_pressed = Input.is_action_just_pressed("jump")
 	attack_light_pressed = Input.is_action_just_pressed("attack_light")
 	attack_heavy_pressed = Input.is_action_just_pressed("attack_heavy")
+	attack_heavy_held = Input.is_action_pressed("attack_heavy")
 	block_held = Input.is_action_pressed("block")
 	interact_held = Input.is_action_pressed("interact")
 	passage_pressed = Input.is_action_just_pressed("passage")

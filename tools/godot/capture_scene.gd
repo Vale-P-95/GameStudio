@@ -61,6 +61,11 @@ func _apply(action: String) -> void:
 			input.attack_light_pressed = true
 		"attack_heavy":
 			input.attack_heavy_pressed = true
+		"heavy_hold":
+			input.attack_heavy_pressed = true
+			input.attack_heavy_held = true
+		"heavy_release":
+			input.attack_heavy_held = false
 		"block":
 			input.block_held = true
 		"move_forward":

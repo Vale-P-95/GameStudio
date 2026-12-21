@@ -33,7 +33,7 @@ Regola seguita: poche missioni aperte insieme. Dove una proposta tocca una creat
 | P-CD-01 Il sacco bucato | Squonk | Unire a S-BO1 | Lo squonk ha già S-BO1. La scia di lacrime diventa il modo di trovarlo |
 | P-CD-02 La moglie del boscaiolo | Leshy | Unire a S-BO2 | Stessa persona e stessa creatura di S-BO2: fare le cose “al contrario” diventa la soluzione |
 | P-CD-03 Il guardiano che non dorme | Sasabonsam | Ferma | Nel canone attuale era una creatura corretta. Il suo ruolo dipende dalla trama |
-| P-CD-04 I sette fuochi | Ḫumbaba | Unire a M-05 | È il punto debole del Custode: va dentro la missione principale, non accanto. Costo alto |
+| P-CD-04 I sette fuochi | Ḫumbaba | Unire a M-05 | È il punto debole del Warden: va dentro la missione principale, non accanto. Costo alto |
 | P-CD-05 Il registro del cantiere | Ḫumbaba | Unire a M-05 | Costa poco e dà peso al conflitto con Lord Fell |
 
 Risultato: due missioni nuove (P-SQ-02, P-SQ-04), sei unite a missioni che esistono, due ferme.

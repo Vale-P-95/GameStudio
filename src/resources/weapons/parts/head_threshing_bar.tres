@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_head_threshing_bar.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"head_threshing_bar"
+display_name = "Threshing swingle"
+description = "The swinging bar of a threshing flail."
+families = Array[StringName]([&"flail"])
+damage = 16.0
+hit_type = 2
+visual = ExtResource("2_visual")

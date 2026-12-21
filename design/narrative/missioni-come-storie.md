@@ -20,7 +20,7 @@ Ogni fazione ha una domanda e un arco in tre tempi. Ogni tempo ha due vie.
 | --- | --- | --- | --- | --- | --- |
 | 1 | F-02 Un taglio pulito | Atto II, dopo la prima terra | Tessel chiede a Wren di liberare una creatura minore dal libro | Tagliare subito, oppure prima completarne la pagina | Come la gente la accoglie: senza saperne nulla, oppure con il racconto intero |
 | 2 | **(nuovo)** F-04 Ciò che torna | Capitolo 9, terza terra | La creatura liberata in F-02 ricompare. È tornata alla sua sorgente. Se era stata liberata subito, il villaggio vicino non sa nulla di lei e ne ha paura: qualcuno si è già fatto male. Se prima Wren ne aveva completato la pagina, la gente conosce il racconto, le lascia offerte e ci vive accanto. Tessel lo vede con i suoi occhi | Completarne la pagina e leggerla al villaggio davanti agli Unbound, oppure aiutare il villaggio a starle lontano | Il dubbio di Tessel, che pesa ai Narrows |
-| 3 | F-03 Chi tiene il filo | Capitolo 10, The Narrows | Corwen vuole usare il Bakunawa come arma. Per Tessel è il Custode di casa sua | Appoggiare Tessel, oppure Corwen | Chi legge la pagina di Wren nel finale |
+| 3 | F-03 Chi tiene il filo | Capitolo 10, The Narrows | Corwen vuole usare il Bakunawa come arma. Per Tessel è il Warden di casa sua | Appoggiare Tessel, oppure Corwen | Chi legge la pagina di Wren nel finale |
 
 ### L’ufficio del Correttore: chi esegue può scegliere?
 
@@ -100,7 +100,7 @@ A Scrivenhold resta una sola missione secondaria, ed è voluto: nell’ultimo tr
 
 ### Una catena che attraversa tutte le terre
 
-**(nuovo)** **S-X1 Il primo testimone.** Nasce dalla nuova origine delle creature. In ogni terra c’è la sorgente del suo Custode, e vicino alla sorgente la testimonianza più antica: un’incisione, una filastrocca, un vecchio che la sa come gliela dissero. È il racconto prima che la paura o la Cancelleria lo accorciassero. Chi la trova ottiene una riga che nessun altro ha.
+**(nuovo)** **S-X1 Il primo testimone.** Nasce dalla nuova origine delle creature. In ogni terra c’è la sorgente del suo Warden, e vicino alla sorgente la testimonianza più antica: un’incisione, una filastrocca, un vecchio che la sa come gliela dissero. È il racconto prima che la paura o la Cancelleria lo accorciassero. Chi la trova ottiene una riga che nessun altro ha.
 
 - Tipo: discovery, una tappa per terra. Nessuna è obbligatoria.
 - Si chiude a Scrivenhold: la sorgente più grande è sotto la Cancelleria, e il primo testimone era l’Autore.

@@ -13,7 +13,7 @@ Le tre terre sono Cedar Deep, le Hollow Plains e le Eight Vales. Il giocatore ne
 | Arrivo nella prima terra | Il rifugio degli Unbound. Tessel, la figura incappucciata del prologo, si presenta. Indica a Wren il margine della pagina | Il verbo annotare. La fazione degli Unbound |
 | Durante la prima terra | Un temporale durante la caccia indebolisce Wren. Indizio 7 | Il sospetto: perché la pioggia? |
 | Fine della prima terra | **L’ispezione. (nuovo)** Ostrand e Calla raggiungono Wren per aggiornare l’elenco. Ostrand trova gli appunti a margine e ne rifila uno con il tagliacarte. Il giocatore sceglie quale pagina porgergli. Calla raccoglie la striscia caduta e la mette nell’astuccio | I margini si possono tagliare. Il giocatore perde gli appunti di una creatura. La striscia torna sul Floe |
-| Durante la seconda terra | Il Custode chiama Wren “fratello”. Indizio 8 | Le creature lo riconoscono |
+| Durante la seconda terra | Il Warden chiama Wren “fratello”. Indizio 8 | Le creature lo riconoscono |
 | Fine della seconda terra | Tessel riesce a sfogliare il Bestiario, legge la pagina bianca e dice a Wren cosa c’è scritto. Lui non le crede | La verità detta troppo presto |
 | Dopo, sulla strada | **L’offerta. (nuovo)** Ostrand riceve Wren da solo, su una chiatta della Cancelleria. Gli offre un posto e una pagina “protetta”. Racconta il bambino annegato di trent’anni fa e la prima parola che tagliò. Calla serve il tè e ascolta. Wren risponde, e la storia prosegue uguale | Il nemico ha una ragione. Cambia il tono del confronto nel capitolo 12 |
 | Alla prima sosta dopo | Il ricordo torna con le stesse identiche parole. Indizio 9. Wren brucia la prima piuma | Apre il capitolo 7 |

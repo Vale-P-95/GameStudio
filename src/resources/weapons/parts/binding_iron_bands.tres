@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_binding_iron_bands.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"binding_iron_bands"
+display_name = "Iron bands"
+description = "Three iron bands, hammered tight."
+slot = 2
+families = Array[StringName]([])
+posture = 15.0
+guard = 0.8
+visual = ExtResource("2_visual")

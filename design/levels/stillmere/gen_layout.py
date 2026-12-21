@@ -101,14 +101,14 @@ POIS = [
     poi("S09f", "Punt Mooring (shrine)", "Shore Road", "S", "shortcut", 128, 148, 6, note="Arrivo del barchino accanto al santuario"),
     poi("S09d", "Bark Groves", "Shore Road", "S", "item", -120, 165, 8, lore=["Fever bark"], note="Corteccia della febbre; secondo gruppo vicino al santuario (120, 188)"),
     poi("S09e", "Keep Road Barrier", "Shore Road", "S", "barrier", 395, 58, 10, lore=["Serpent token", "Keep gate motto"], note="Causeway allagato e canne gialle: chiuso fino a M-03"),
-    poi("S10", "The Hollow (Tarantasio arena)", "The Hollow", "S", "creature", 60, 10, 170, ["M-04"], ["s4_binding"], note="Arena di Tarantasio"),
+    poi("S10", "The Sink (Tarantasio arena)", "The Sink", "S", "creature", 60, 10, 170, ["M-04"], ["s4_binding"], note="Arena di Tarantasio"),
     poi("S06i", "Hodag Inkwell", "Cut Woods", "S", "inkwell", -448, -236, 7, lore=["Black pool under the cedar stump"], note="Sorgente di inchiostro vivo (D-042): polla nera sotto le radici del grande cedro tagliato, 20 m dalla tana. Facoltativa, fuori dal percorso critico; si trova seguendo il filo nero dalla tana"),
     poi("S08f", "Kappa Inkwell", "The Ford", "S", "inkwell", 46, 304, 7, lore=["Black spring in the Slow"], note="Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio"),
-    poi("S10i", "Tarantasio Inkwell", "The Hollow", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
+    poi("S10i", "Tarantasio Inkwell", "The Sink", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
     poi("F01", "Keep of Wyrmcrest", "Wyrmcrest Crag", "F", "reserved", 430, -440, 40, ["M-03", "M-04"], note="Rocca di Lady Ilda: nello slice solo sagoma lontana"),
     poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie corretto, di notte"),
     poi("F04", "Still Pool", "West Bog", "F", "reserved", -515, -40, 30, ["S-AQ1"], note="Rusalka"),
-    poi("F05", "Open Lake (cuero)", "The Hollow", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
+    poi("F05", "Open Lake (cuero)", "The Sink", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
     poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 7)"),
     poi("F07", "Unbound Refuge", "North Reeds", "F", "reserved", -120, -290, 25, ["M-09"], note="Rifugio degli Unbound su un'isola di canne"),
     poi("F08", "Washers' Brook", "Wild Man's Woods", "F", "reserved", -345, 150, 20, ["S-AQ2"], note="Anguana e lavandaie"),
@@ -580,7 +580,7 @@ def svg_arenas(out_path):
         pts = [(150, 190), (150, 160), (150, 128)]
         A('<polyline points="%s" fill="none" stroke="#3b2a17" stroke-width="%.1f" stroke-dasharray="3 1.5"/>' % (m.pts(pts), 3 * s))
         A('<polyline points="%s" fill="none" stroke="#7a5a33" stroke-width="%.1f"/>' % (m.pts(PATHS["shore_road"]["pts"]), 6 * s))
-    panel("3. The Hollow: Tarantasio (ellisse 340 x 280 m; bacino profondo 110 m)", 20, 730, 1460, 1000, 60, 40, 470, hollow)
+    panel("3. The Sink: Tarantasio (ellisse 340 x 280 m; bacino profondo 110 m)", 20, 730, 1460, 1000, 60, 40, 470, hollow)
     A('</svg>')
     open(out_path, "w", encoding="utf-8").write("\n".join(o))
 

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"pole_running"
+display_name = "Running thrust"
+damage = 1.3
+poise_damage = 1.2
+knockback = 2.5
+windup = 0.15
+active = 0.18
+recovery = 0.4
+hitstop = 0.05
+shake = 0.2
+stamina_cost = 1.2
+reach = 2.6
+travel_speed = 9.0
+anim = &"thrust"
+trail_life = 0.25

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"pole_air"
+display_name = "Falling strike"
+damage = 1.6
+poise_damage = 2.0
+knockback = 3.0
+windup = 0.12
+active = 0.4
+recovery = 0.45
+hitstop = 0.06
+shake = 0.3
+stamina_cost = 1.4
+reach = 2.2
+anim = &"slam"
+until_ground = true
+dive_speed = 6.0

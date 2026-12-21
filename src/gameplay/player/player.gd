@@ -17,6 +17,8 @@ signal formula_progress(ratio: float)
 signal landed(fall_speed: float)
 ## A melee attack began (every combo step), for animation and effects.
 signal attack_started(attack: AttackData)
+## Charge level of a held heavy attack changed (0 when the charge ends).
+signal charge_level_changed(level: int)
 
 ## States after SKID are the traversal moves (piano del moveset, mosse 5-10):
 ## VAULT and LEDGE drive the body along a path, CLIMB moves on a marked wall,
@@ -59,6 +61,15 @@ var _dodge_cooldown_left := 0.0
 var _weapon_stats: WeaponStats
 var _light_attacks: Array[AttackData] = []
 var _heavy_attack: AttackData
+var _heavy_followup: AttackData
+var _running_attack: AttackData
+var _air_attack: AttackData
+var _dodge_attack: AttackData
+var _charge_open := false
+var _charge_held := 0.0
+var _charge_level := 0
+var _dodge_attack_left := 0.0
+var _sweep_queued := false
 var _sling_attack: AttackData
 var _attack: AttackData
 var _combo_index := 0
@@ -98,6 +109,7 @@ var _stand_height := 1.8
 ## Animated body (mannequin); null keeps the placeholder capsule poses.
 @onready var body: Node3D = get_node_or_null("Visual/Body3D")
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
+@onready var trail: WeaponTrail = get_node_or_null("WeaponTrail")
 
 
 func _ready() -> void:
@@ -112,6 +124,7 @@ func _ready() -> void:
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	hitbox.hit_confirmed.connect(_on_hit_confirmed)
+	charge_level_changed.connect(_tint_weapon)
 	_last_yaw = visual.rotation.y
 	# Own copy: the slide changes the capsule height.
 	body_shape.shape = body_shape.shape.duplicate()
@@ -130,6 +143,7 @@ func _physics_process(delta: float) -> void:
 	_state_time += delta
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
+	_dodge_attack_left = maxf(_dodge_attack_left - delta, 0.0)
 	if state != State.DEAD:
 		_handle_lock_on()
 	match state:
@@ -179,6 +193,11 @@ func equip(index: int) -> void:
 	for move in weapon.family.light_moves:
 		_light_attacks.append(weapon.build_attack(move, _weapon_stats))
 	_heavy_attack = weapon.build_attack(weapon.family.heavy_move, _weapon_stats)
+	var family := weapon.family
+	_heavy_followup = _build_optional(weapon, family.heavy_followup_move, _heavy_attack)
+	_running_attack = _build_optional(weapon, family.running_move, _light_attacks[0])
+	_air_attack = _build_optional(weapon, family.air_move, null)
+	_dodge_attack = _build_optional(weapon, family.dodge_move, _light_attacks[0])
 	if stats.ranged_weapon != null:
 		var ranged := stats.ranged_weapon
 		_sling_attack = ranged.build_attack(ranged.family.light_moves[0])
@@ -313,11 +332,17 @@ func _process_move(delta: float) -> void:
 	elif not on_floor:
 		if input.dodge_pressed:
 			_dodge_buffer_left = stats.landing_roll_buffer
+		elif (input.attack_light_pressed or input.attack_heavy_pressed) and _air_attack != null:
+			_start_attack(_air_attack, -1)
 		return
 	elif input.dodge_pressed and sprinting and not lock_on.is_locked():
 		_start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
+	elif input.attack_light_pressed and _dodge_attack_left > 0.0:
+		_start_attack(_dodge_attack, -1)
+	elif input.attack_light_pressed and sprinting:
+		_start_attack(_running_attack, -1)
 	elif input.attack_light_pressed:
 		_start_attack(_light_attacks[0], 0)
 	elif input.attack_heavy_pressed:
@@ -354,6 +379,8 @@ func _try_dodge(move_dir: Vector3) -> void:
 
 
 func _process_dodge(_delta: float) -> void:
+	if input.attack_light_pressed:
+		_sweep_queued = true
 	var t := _state_time / stats.dodge_time
 	# Ease out: fast start, slower end.
 	var speed := stats.dodge_speed * (1.0 - t * t)
@@ -361,7 +388,10 @@ func _process_dodge(_delta: float) -> void:
 	velocity.z = _dodge_dir.z * speed
 	if _state_time >= stats.dodge_time:
 		_dodge_cooldown_left = stats.dodge_cooldown
+		_dodge_attack_left = stats.dodge_attack_window
 		_set_state(State.MOVE)
+		if _sweep_queued and is_on_floor():
+			_start_attack(_dodge_attack, -1)
 
 
 func _start_attack(attack: AttackData, combo_index: int) -> void:
@@ -371,7 +401,14 @@ func _start_attack(attack: AttackData, combo_index: int) -> void:
 	_combo_index = combo_index
 	_queued = Queued.NONE
 	_hit_active = false
-	_fit_hitbox(attack.reach)
+	_sweep_queued = false
+	_dodge_attack_left = 0.0
+	if _charge_level > 0:
+		charge_level_changed.emit(0)
+	_charge_open = attack.charge_time > 0.0
+	_charge_held = 0.0
+	_charge_level = 0
+	_fit_hitbox(attack)
 	# Snap toward the lock target, or the stick, before committing.
 	var dir := MovementMath.camera_relative(input.move, camera_yaw)
 	if lock_on.is_locked():
@@ -390,19 +427,41 @@ func _process_attack(delta: float) -> void:
 		_queued = Queued.LIGHT
 	elif input.attack_heavy_pressed:
 		_queued = Queued.HEAVY
+	if _charge_open and _state_time >= _attack.windup and _hold_charge(delta):
+		return
 	var a := _attack
-	var lunge := stats.attack_lunge if _state_time < a.windup else 0.0
-	var target := facing() * lunge
-	velocity = MovementMath.approach(velocity, target, stats.acceleration, delta)
-
 	var active_end := a.windup + a.active
+	if a.until_ground and _state_time >= a.windup:
+		if not is_on_floor():
+			# Falling strike: the hit stays live until Wren lands.
+			_state_time = minf(_state_time, active_end - 0.001)
+			velocity.y = -a.dive_speed
+		elif _state_time < active_end:
+			_state_time = active_end
+			Feedback.emit(Feedback.Tier.MEDIUM, global_position, Feedback.INK, 0.0)
+	if not a.until_ground:
+		var lunge := stats.attack_lunge if _state_time < a.windup else 0.0
+		if a.travel_speed > 0.0 and _state_time >= a.windup and _state_time < active_end:
+			lunge = a.travel_speed
+		var target := facing() * lunge
+		velocity = MovementMath.approach(velocity, target, stats.acceleration, delta)
+
 	if not _hit_active and _state_time >= a.windup and _state_time < active_end:
 		_hit_active = true
 		hitbox.activate(a)
+		if trail != null:
+			trail.start(a.trail_color, a.trail_life)
 	elif _hit_active and _state_time >= active_end:
 		_hit_active = false
 		hitbox.deactivate()
+		if trail != null:
+			trail.stop()
 
+	# Lights can be cut by a dodge once the hit is over; heavies commit (I-49).
+	if a.cancel_into_dodge and _state_time >= active_end and input.dodge_pressed:
+		_try_dodge(MovementMath.camera_relative(input.move, camera_yaw))
+		if state == State.DODGE:
+			return
 	# Chain from the start of recovery, inside the combo window.
 	if _state_time >= active_end and _state_time <= active_end + stats.combo_window:
 		var next := _combo_index + 1
@@ -410,10 +469,41 @@ func _process_attack(delta: float) -> void:
 			_start_attack(_light_attacks[next], next)
 			return
 		if _queued == Queued.HEAVY:
-			_start_attack(_heavy_attack, -1)
+			_start_attack(_heavy_followup if _combo_index >= 0 else _heavy_attack, -1)
 			return
 	if _state_time >= a.total_time():
 		_set_state(State.MOVE)
+
+
+## Holds a charged heavy at the end of its windup (mossa 14). Returns true
+## while the charge goes on; on release the attack carries the level reached.
+func _hold_charge(delta: float) -> bool:
+	var a := _attack
+	if input.attack_heavy_held and _charge_held < a.charge_time:
+		_charge_held += delta
+		_state_time = a.windup
+		velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
+		var level := a.charge_level(_charge_held)
+		if level != _charge_level:
+			_charge_level = level
+			charge_level_changed.emit(level)
+			Feedback.emit(Feedback.Tier.SMALL, weapon_pivot.global_position, Feedback.INK, 0.0)
+		if input.dodge_pressed:
+			_try_dodge(MovementMath.camera_relative(input.move, camera_yaw))
+		return state == State.ATTACK
+	_charge_open = false
+	if _charge_level > 0:
+		_attack = a.charged(_charge_level)
+	return false
+
+
+## Charge level of the heavy being held, 0 when none.
+func charge_level() -> int:
+	return _charge_level
+
+
+func _build_optional(weapon: Weapon, move: AttackData, fallback: AttackData) -> AttackData:
+	return weapon.build_attack(move, _weapon_stats) if move != null else fallback
 
 
 func _process_block(delta: float) -> void:
@@ -556,12 +646,16 @@ func _set_guard_pose(raised: bool) -> void:
 	_pose_tween.tween_property(weapon_pivot, "rotation:z", angle, 0.08)
 
 
-func _fit_hitbox(reach: float) -> void:
+func _fit_hitbox(attack: AttackData) -> void:
 	var box := hitbox_shape.shape as BoxShape3D
 	if box == null:
 		return
-	box.size = Vector3(1.0, 1.2, reach)
-	hitbox_shape.position = Vector3(0.0, 1.0, -reach * 0.5)
+	if attack.hit_centered:
+		box.size = Vector3(attack.hit_width, 1.2, attack.hit_width)
+		hitbox_shape.position = Vector3(0.0, 1.0, 0.0)
+	else:
+		box.size = Vector3(attack.hit_width, 1.2, attack.reach)
+		hitbox_shape.position = Vector3(0.0, 1.0, -attack.reach * 0.5)
 
 
 func _apply_gravity(delta: float) -> void:
@@ -575,6 +669,12 @@ func _set_state(new_state: State) -> void:
 	if state == State.ATTACK and new_state != State.ATTACK:
 		hitbox.deactivate()
 		_hit_active = false
+		if trail != null:
+			trail.stop()
+		if _charge_level > 0 or _charge_open:
+			_charge_open = false
+			_charge_level = 0
+			charge_level_changed.emit(0)
 	if body == null and (state == State.BLOCK) != (new_state == State.BLOCK):
 		_set_guard_pose(new_state == State.BLOCK)
 	if new_state != State.MOVE and _sprinting:
@@ -856,3 +956,16 @@ func _process_hard_landing(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, 0.0, stats.acceleration * delta)
 	if _state_time >= stats.hard_landing_time:
 		_set_state(State.MOVE)
+
+
+## The pole takes on gold with each charge level (mossa 14).
+func _tint_weapon(level: int) -> void:
+	var overlay: StandardMaterial3D = null
+	if level > 0:
+		overlay = StandardMaterial3D.new()
+		overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var strength := float(level) / maxf(float(_heavy_attack.charge_levels), 1.0)
+		overlay.albedo_color = Color(0.95, 0.72, 0.25, 0.25 + 0.5 * strength)
+	for node in weapon_pivot.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).material_overlay = overlay

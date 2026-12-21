@@ -1202,8 +1202,8 @@
   },
   {
    "id": "S10",
-   "name": "The Hollow (Tarantasio arena)",
-   "zone": "The Hollow",
+   "name": "The Sink (Tarantasio arena)",
+   "zone": "The Sink",
    "phase": "S",
    "kind": "creature",
    "x": 60,
@@ -1256,7 +1256,7 @@
   {
    "id": "S10i",
    "name": "Tarantasio Inkwell",
-   "zone": "The Hollow",
+   "zone": "The Sink",
    "phase": "S",
    "kind": "inkwell",
    "x": 40,
@@ -1325,7 +1325,7 @@
   {
    "id": "F05",
    "name": "Open Lake (cuero)",
-   "zone": "The Hollow",
+   "zone": "The Sink",
    "phase": "F",
    "kind": "reserved",
    "x": 150,
