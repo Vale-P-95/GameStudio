@@ -54,6 +54,11 @@ const STEP_CLIPS := {
 	&"step_left": &"Dodge_Left",
 	&"step_right": &"Dodge_Right",
 }
+## Clips from the Wren session that replace a stand-in when the .glb has them:
+## state -> clip. The sprint brake replaces the landing used for the skid.
+const UPGRADES := {&"skid": &"Sprint_Stop"}
+## Aiming while walking: the arms of Sling_Aim on the legs of the walk.
+const AIM_WALK_CLIP := &"Sling_Aim_Walk"
 ## Shown for a side step without its own clip.
 const STEP_FALLBACK := &"skid"
 ## Clips that loop while their state lasts.
@@ -71,10 +76,20 @@ const FAMILY_IDLES := {
 }
 ## Blend points of the "move" state: clip -> ground speed in m/s. The three
 ## gaits match the player's speeds: slow walk (C), normal pace, sprint.
-const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 7.5}
+const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 6.0}
 ## The .glb names these clips Walk_Loop, Jog_Fwd_Loop and Sprint_Loop: Godot
 ## strips the _Loop suffix on import and loops them. New cycles from the Wren
 ## session replace them under the same names (piano animazioni, PR 3).
+## Ground speed in m/s at which each gait clip plays at 1x, measured on the
+## new cycles (design/art/wren-animazioni.md). The move state scales playback
+## by speed / natural speed so the feet keep their grip at the player's speeds.
+const NATURAL_SPEEDS := {&"Walk": 1.3, &"Jog_Fwd": 3.5, &"Sprint": 3.9}
+## Playback scale of the gaits is kept within this range.
+const GAIT_SCALE_MIN := 0.5
+const GAIT_SCALE_MAX := 2.0
+## Second of Sling_Throw where the stone leaves the pouch. The stone is
+## already flying when the clip starts, so it starts from here.
+const THROW_RELEASE := 0.17
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
 const DEFAULT_TIMES := {&"jump": 0.25, &"land": 0.3, &"skid": 0.2, &"hit": 0.33}
 const XFADE := 0.1
@@ -108,6 +123,7 @@ var _machine: AnimationNodeStateMachine
 var _was_on_floor := true
 var _idle_node: AnimationNodeAnimation
 var _guard_node: AnimationNodeAnimation
+var _aim_walk := false
 
 
 func _ready() -> void:
@@ -117,7 +133,7 @@ func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
 	player.landed.connect(_on_landed)
 	player.attack_started.connect(_on_attack_started)
-	player.stone_thrown.connect(func(_stone: SlingStone) -> void: play_one_shot(&"throw", 0.3))
+	player.stone_thrown.connect(_on_stone_thrown)
 	player.weapon_changed.connect(_on_weapon_changed)
 	_on_weapon_changed(player.current_weapon())
 
@@ -126,7 +142,12 @@ func _physics_process(_delta: float) -> void:
 	if tree == null:
 		return
 	var flat := Vector3(player.velocity.x, 0.0, player.velocity.z)
-	tree.set(&"parameters/move/blend_position", flat.length())
+	tree.set(&"parameters/move/gait/blend_position", flat.length())
+	tree.set(&"parameters/move/scale/scale", gait_time_scale(flat.length()))
+	if _aim_walk:
+		var aim_speed := player.stats.walk_speed * player.stats.sling_aim_walk
+		tree.set(&"parameters/aim/gait/blend_position", clampf(flat.length() / aim_speed, 0.0, 1.0))
+		tree.set(&"parameters/aim/scale/scale", gait_time_scale(minf(flat.length(), aim_speed)))
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
 	# One-shots that end on their own (land, skid) return to "move" by timer.
 	if current in [&"land", &"skid"] and wanted == &"move":
@@ -137,6 +158,34 @@ func _physics_process(_delta: float) -> void:
 
 
 ## The animation state for a gameplay state. Pure, so tests can check it.
+## Playback scale of the gait blend at ground speed `speed`: the speed over
+## the natural speed of the clips blended there. Below the walk it eases from
+## 1x at rest, so the idle never slows down. Pure, so tests can check it.
+static func gait_time_scale(speed: float) -> float:
+	var walk: float = MOVE_POINTS[&"Walk"]
+	if speed <= walk:
+		var walk_scale: float = walk / NATURAL_SPEEDS[&"Walk"]
+		return lerpf(1.0, walk_scale, clampf(speed / walk, 0.0, 1.0))
+	var gaits: Array[StringName] = [&"Walk", &"Jog_Fwd", &"Sprint"]
+	var natural: float = NATURAL_SPEEDS[&"Sprint"]
+	for i in gaits.size() - 1:
+		var a: float = MOVE_POINTS[gaits[i]]
+		var b: float = MOVE_POINTS[gaits[i + 1]]
+		if speed <= b:
+			var t := (speed - a) / (b - a)
+			natural = lerpf(NATURAL_SPEEDS[gaits[i]], NATURAL_SPEEDS[gaits[i + 1]], t)
+			break
+	return clampf(speed / natural, GAIT_SCALE_MIN, GAIT_SCALE_MAX)
+
+
+## Clip of state `id`: the Wren session's own clip when the .glb has it, else
+## the stand-in in CLIPS. Pure, so tests can check it.
+static func clip_for(id: StringName, has_clip: Callable) -> StringName:
+	if UPGRADES.has(id) and has_clip.call(UPGRADES[id]):
+		return UPGRADES[id]
+	return CLIPS[id]
+
+
 static func pick(state: Player.State, on_floor: bool, vertical_speed: float) -> StringName:
 	if STATE_CLIPS.has(state):
 		return STATE_CLIPS[state]
@@ -159,6 +208,23 @@ func play_one_shot(id: StringName, seconds: float = -1.0) -> void:
 	current = id
 	if id in [&"land", &"skid"]:
 		get_tree().create_timer(length).timeout.connect(_end_one_shot.bind(id))
+
+
+## The stone already flies when this fires: the throw clip starts at its
+## release frame and plays the follow-through at its own pace.
+func _on_stone_thrown(_stone: SlingStone) -> void:
+	if tree == null:
+		return
+	var node := _machine.get_node(&"throw") as AnimationNodeAnimation
+	var anim := animation_player.get_animation(CLIPS[&"throw"])
+	if node != null and anim != null:
+		var offset := minf(THROW_RELEASE, anim.length * 0.5)
+		node.use_custom_timeline = true
+		node.start_offset = offset
+		node.timeline_length = anim.length - offset
+		node.stretch_time_scale = false
+	_playback.start(&"throw", true)
+	current = &"throw"
 
 
 func _go(id: StringName) -> void:
@@ -263,6 +329,25 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	_guard_node.animation = idle if idle != &"Idle" else CLIPS[&"guard"]
 
 
+## A synced 1D blend (clip -> position) behind a time scale, as a blend tree
+## with "gait" and "scale" nodes.
+func _gait_blend(points: Dictionary) -> AnimationNodeBlendTree:
+	var blend := AnimationNodeBlendSpace1D.new()
+	blend.min_space = 0.0
+	blend.max_space = 1.0
+	blend.sync = true
+	for clip: StringName in points:
+		var anim := AnimationNodeAnimation.new()
+		anim.animation = clip
+		blend.add_blend_point(anim, points[clip])
+	var tree_node := AnimationNodeBlendTree.new()
+	tree_node.add_node(&"gait", blend)
+	tree_node.add_node(&"scale", AnimationNodeTimeScale.new())
+	tree_node.connect_node(&"scale", 0, &"gait")
+	tree_node.connect_node(&"output", 0, &"scale")
+	return tree_node
+
+
 func _build_tree() -> void:
 	for clip: StringName in LOOPING:
 		var anim := animation_player.get_animation(clip)
@@ -281,10 +366,20 @@ func _build_tree() -> void:
 		move.add_blend_point(anim, MOVE_POINTS[clip])
 		if MOVE_POINTS[clip] == 0.0:
 			_idle_node = anim
-	_machine.add_node(&"move", move)
+	# The gait blend runs through a time scale set from the ground speed.
+	var move_tree := AnimationNodeBlendTree.new()
+	move_tree.add_node(&"gait", move)
+	move_tree.add_node(&"scale", AnimationNodeTimeScale.new())
+	move_tree.connect_node(&"scale", 0, &"gait")
+	move_tree.connect_node(&"output", 0, &"scale")
+	_machine.add_node(&"move", move_tree)
+	_aim_walk = animation_player.has_animation(AIM_WALK_CLIP)
 	for id: StringName in CLIPS:
+		if id == &"aim" and _aim_walk:
+			_machine.add_node(id, _gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
+			continue
 		var anim := AnimationNodeAnimation.new()
-		anim.animation = CLIPS[id]
+		anim.animation = clip_for(id, animation_player.has_animation)
 		_machine.add_node(id, anim)
 		if id == &"guard":
 			_guard_node = anim
