@@ -23,7 +23,7 @@ In tutte e tre: le creature sono uscite dal Bestiario, Wren le riporta indietro,
 
 | | A | B | C |
 | --- | --- | --- | --- |
-| Sette terre, Custodi, creature | Restano | Restano | Restano |
+| Sette terre, Warden, creature | Restano | Restano | Restano |
 | Hodag, kappa, Tarantasio, Pim, uomo selvatico | Restano | Restano | Restano |
 | Missioni principali da rifare | 6 su 14 | 4 su 14 | 4 su 14 |
 | Missioni di fazione | 3 cadono, una catena nuova | 6 da rifare | 3 cadono |
@@ -35,7 +35,7 @@ In tutte e tre: le creature sono uscite dal Bestiario, Wren le riporta indietro,
 
 ## Cosa consiglio
 
-**A, con il finale di C.** È la più chiara e la più vicina alla tua idea di partenza. Dal finale di C prende una cosa: una volta legato il Divoratore, i Custodi tornano alle loro terre.
+**A, con il finale di C.** È la più chiara e la più vicina alla tua idea di partenza. Dal finale di C prende una cosa: una volta legato il Divoratore, i Warden tornano alle loro terre.
 
 Seconda scelta: **C**, se preferisci una storia più originale e accetti un inizio senza cattivo.
 
