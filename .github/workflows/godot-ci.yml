@@ -73,13 +73,12 @@ jobs:
 
       # Cache dell'import: con le creature a 4K l'import da zero dura oltre 10 minuti.
       # Su una chiave nuova si riparte dalla cache più vicina e Godot reimporta solo i file cambiati.
+      # Godot estrae le texture dei .glb accanto al modello (*_T_*.png, non in git):
+      # vanno in cache con .godot, altrimenti un .glb non cambiato non viene
+      # reimportato e le sue texture mancano. v2: le cache vecchie non le hanno.
       - name: Cache dell'import Godot
         uses: actions/cache@v4
         with:
-          # Le texture che Godot estrae dai .glb (embedded_image_handling=1) finiscono accanto al modello come
-          # <nome>_T_<materiale>.png, fuori da .godot e fuori da git. Con la sola .godot in cache il .glb risulta già
-          # importato, Godot non le riscrive e le scene non si caricano: vanno in cache insieme. v2 scarta le cache
-          # salvate senza di loro.
           path: |
             .godot
             assets/**/*_T_*.png
