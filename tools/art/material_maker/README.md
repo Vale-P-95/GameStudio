@@ -46,3 +46,24 @@ terreno è visibile nei concept approvati: The Landing (erba d'isola `#5D614C`-`
 con chiari `#BC783D`, suolo in ombra `#4A3021`, segatura `#A45227`-`#CC6F39`). I concept sono illuminati
 e annebbiati, quindi l'albedo resta sui valori della bibbia e il confronto vero va fatto in gioco.
 Tavola: `production/qa/evidence/material-maker-terrain/confronto-concept-materiali.jpg`.
+
+## Qualità del terreno: strada scelta da Valerio (21 dicembre)
+
+Confronto in `production/qa/evidence/material-maker-terrain/opzioni-qualita-*.jpg` (`quality_options.gd`).
+Scelta: **4K + texture di dettaglio da vicino + anti-ripetizione** (niente 8K: si vede solo entro pochi
+metri e porta la memoria video di un livello da circa 134 a 537 MB). Da applicare in `src/levels/*_world.gd`
+(file della sessione dei livelli), con i valori provati:
+
+- **Anti-ripetizione**, per ogni `Terrain3DTextureAsset`: `detiling_rotation = 0.25`, `detiling_shift = 0.25`.
+  Sul materiale: `macro_variation_enabled = true`, `macro_variation1 = Color(0.93, 0.96, 0.9)`,
+  `macro_variation2 = Color(1.0, 0.95, 0.88)`; `dual_scaling_enabled = true` con `dual_scale_texture` = strato
+  piano, `dual_scale_reduction = 0.25`, `dual_scale_near = 30`, `dual_scale_far = 90`. Costo in memoria nullo.
+- **Dettaglio da vicino**: `shader_override_enabled = true`, poi nel codice del materiale una uniform
+  `detail_tex` e, dopo `ALBEDO = mat.albedo_height.rgb * color_map.rgb;`, la moltiplicazione per
+  `mix(vec3(1.0), texture(detail_tex, v_vertex.xz / 2.5).rgb * 2.0, 0.55 * (1.0 - smoothstep(4.0, 22.0, length(VERTEX))))`
+  (codice completo in `quality_options.gd`, funzione `_detail`). Texture in `assets/art/environments/terrain/detail/`
+  (una per strato, generate da `detail_textures.py`; per un livello basta quella dello strato piano: marsh a
+  Stillmere, humus a Cedar Deep). Circa 6 MB di memoria.
+- **Quadratini da vicino**: vengono dalla fusione tra strati dell'auto shader, che lavora a celle di 1 m;
+  `blend_sharpness` basso non basta. Strade possibili: dipingere la mappa di controllo con pennellate più morbide,
+  o aumentare l'influenza dell'altezza nella fusione (canale alfa dell'albedo). Da decidere con i livelli.
