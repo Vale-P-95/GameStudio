@@ -57,3 +57,32 @@ func test_every_part_model_loads() -> void:
 		var node := part.visual.instantiate()
 		assert_object(node).override_failure_message(file).is_not_null()
 		node.free()
+
+
+func test_grafts_sit_on_the_graft_sockets_in_order() -> void:
+	var weapon := (load(PUNT_POLE) as Weapon).duplicate()
+	var grafts: Array[Graft] = [
+		load("res://src/resources/weapons/grafts/graft_hodag_spine.tres"),
+		load("res://src/resources/weapons/grafts/graft_beeswax.tres"),
+	]
+	weapon.grafts = grafts
+	var model := WeaponVisual.build(weapon)
+	var haft := model.get_node("Haft")
+	for i in 2:
+		var graft := model.get_node("Graft%d" % (i + 1)) as Node3D
+		var socket := haft.find_child("GraftSocket%d" % (i + 1)) as Node3D
+		assert_vector(graft.position).is_equal_approx(socket.position, Vector3.ONE * 0.001)
+	assert_object(model.get_node_or_null("Graft3")).is_null()
+	model.free()
+
+
+func test_every_catalog_part_and_graft_has_a_model() -> void:
+	var catalog: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string("res://design/mechanics/data/armi-oggetti.json")
+	)
+	for entry: Dictionary in catalog.parts:
+		var part: WeaponPart = load(PARTS + "%s.tres" % entry.id)
+		assert_object(part.visual).override_failure_message(entry.id).is_not_null()
+	for entry: Dictionary in catalog.grafts:
+		var graft: Graft = load("res://src/resources/weapons/grafts/%s.tres" % entry.id)
+		assert_object(graft.visual).override_failure_message(entry.id).is_not_null()

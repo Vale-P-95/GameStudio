@@ -14,7 +14,7 @@ var _placeholder: Node3D
 func before_test() -> void:
 	_root = auto_free(Node3D.new())
 	var skeleton := Skeleton3D.new()
-	for bone in ["DEF-hips", "DEF-spine.003", "DEF-head"]:
+	for bone in ["DEF-hips", "DEF-spine.003", "DEF-head", "DEF-hand.L"]:
 		skeleton.add_bone(bone)
 	_root.add_child(skeleton)
 	_hand = Node3D.new()
@@ -75,3 +75,19 @@ func test_outfit_attaches_accessories_and_clears_them() -> void:
 	assert_object(_rig.slot(&"DEF-head").get_node_or_null("test_cap")).is_not_null()
 	_rig.apply_outfit(null)
 	assert_object(_rig.slot(&"DEF-head").get_node_or_null("test_cap")).is_null()
+
+
+func test_twin_tools_fill_both_hands() -> void:
+	var family := WeaponFamily.new()
+	family.id = &"twin"
+	var twin := Weapon.new()
+	twin.display_name = "Awl pair"
+	twin.family = family
+	twin.head = load("res://src/resources/weapons/parts/head_binder_awl.tres")
+	twin.haft = load("res://src/resources/weapons/parts/haft_bone_grip.tres")
+	twin.binding = load("res://src/resources/weapons/parts/binding_sinew_twist.tres")
+	_rig.show_weapons(twin, [], null)
+	assert_int(_weapons_in(_hand)).is_equal(1)
+	assert_int(_weapons_in(_rig.slot(&"DEF-hand.L"))).is_equal(1)
+	_rig.show_weapons(load(PUNT_POLE), [], null)
+	assert_int(_weapons_in(_rig.slot(&"DEF-hand.L"))).is_equal(0)
