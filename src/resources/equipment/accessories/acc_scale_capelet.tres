@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Accessory" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="1_acc"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/accessories/acc_scale_capelet.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_acc")
+id = &"scale_capelet"
+display_name = "Bark-scale capelet"
+description = "A short hooded capelet of bark-dyed leather scales, shed by the fever-bark tanners."
+scene = ExtResource("2_scene")
+bone = &"DEF-spine.003"
+offset = Transform3D(1, 0, 0, 0, 0.99999, -0.00415, 0, 0.00415, 0.99999, 0, 0, 0)

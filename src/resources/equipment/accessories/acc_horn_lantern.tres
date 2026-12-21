@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Accessory" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="1_acc"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/accessories/acc_horn_lantern.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_acc")
+id = &"horn_lantern"
+display_name = "Horn lantern"
+description = "A small iron lantern with scraped-horn panes, hung from the belt."
+scene = ExtResource("2_scene")
+bone = &"DEF-hips"
+offset = Transform3D(1, 0, 0, 0, 0.86719, 0.49798, 0, -0.49798, 0.86719, 0, 0, 0)

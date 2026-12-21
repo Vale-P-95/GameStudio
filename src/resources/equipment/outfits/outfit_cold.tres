@@ -3,13 +3,16 @@
 [ext_resource type="Script" path="res://src/data/equipment/outfit.gd" id="1_outfit"]
 [ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="2_acc"]
 [ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_binders_kit.tres" id="3_binders_kit"]
-[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_fur_cap.tres" id="4_fur_cap"]
-[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/outfits/T_Wren_BC_cold.png" id="9_tex"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_scribe_belt.tres" id="4_scribe_belt"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_wool_shawl.tres" id="5_wool_shawl"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_fur_cap.tres" id="6_fur_cap"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_horn_lantern.tres" id="7_horn_lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/outfits/T_Wren_BC_cold.png" id="20_tex"]
 
 [resource]
 script = ExtResource("1_outfit")
 id = &"cold"
 display_name = "Wool coat"
 description = "Felted blue-grey wool and a fur-lined cap for the cold lands."
-body_texture = ExtResource("9_tex")
-accessories = Array[ExtResource("2_acc")]([ExtResource("3_binders_kit"), ExtResource("4_fur_cap")])
+body_texture = ExtResource("20_tex")
+accessories = Array[ExtResource("2_acc")]([ExtResource("3_binders_kit"), ExtResource("4_scribe_belt"), ExtResource("5_wool_shawl"), ExtResource("6_fur_cap"), ExtResource("7_horn_lantern")])
