@@ -1,5 +1,8 @@
 # Kelpie (Stillmere): metodo fedele (D-051)
 
+> **21/12/2026, sera:** `kelpie_rigged.glb` è rifatto sul Kelpie ricotto dalla base senza proiezione (la fascia chiara sul muso
+> non c'è più): stesso scheletro, stessi nomi delle ossa, stesse clip; cambiano solo mesh e texture.
+
 Cavallo da tiro d'acqua, 1,6 m al garrese, criniera e coda d'alghe a nastri, briglia di cuoio con due anelli
 d'ottone, niente corno, gambe staccate. Sostituisce la versione provvisoria del ramo claude/kelpie-anguana (99f06df).
 
