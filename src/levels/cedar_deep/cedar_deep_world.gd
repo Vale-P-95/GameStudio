@@ -37,6 +37,7 @@ func _init() -> void:
 	start_preset = "cedar_morning"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""
+	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
 
 
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
