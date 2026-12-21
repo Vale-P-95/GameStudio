@@ -315,3 +315,6 @@ design/levels/stillmere/__pycache__/
 
 # esempi di configurazione della pipeline creature (la regola generica "examples/" sopra li escludeva)
 !tools/creature_pipeline/examples/
+
+design/levels/cedar-deep/*.r16
+design/levels/cedar-deep/__pycache__/
