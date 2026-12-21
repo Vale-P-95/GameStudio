@@ -34,7 +34,16 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 
 9. **Volto libero (regola di Valerio, 21/12/2026).** Nelle tavole multivista fronte, occhi, naso e guance restano liberi in ogni vista, capelli e sopracciglia sono in masse compatte, e prima di generare la base 3D si controllano i primi piani della testa (skill `fedelta-riferimento`, passi 1 e 3b; guida prompt, clausola FACE CLEAR, PR 266). Scopo: evitare ciocche davanti alla pelle non colorate come la pelle, che creano problemi in Blender; si risolve a monte, nella generazione del 3D.
 
-## 4. Sospensioni attuali
+## 4. Errori e controlli prima di consegnare (regola di Valerio, 21/12/2026)
+
+1. **Ogni errore diventa una regola.** Quando una sessione commette un errore e si trova la soluzione, la scrive qui come regola (con il coordinatore, via PR) e la registra in [ERRORI.md](ERRORI.md).
+2. **Ogni sessione registra i propri errori** in [ERRORI.md](ERRORI.md): ID, data, sessione, cosa è successo, causa, impatto, soluzione, regola nata, stato. Il registro copre l'intero progetto; le lezioni per i progetti futuri stanno in fondo al file.
+3. **Immagini.** Prima di consegnare o unire un file immagine si controlla con `file` che sia davvero un PNG o un JPEG e non un puntatore Git LFS o un riferimento a GitHub (E-08).
+4. **Controlli rossi.** Non si unisce una PR con un controllo rosso, e un controllo deve contare anche i test falliti, non solo quelli in corso (E-09).
+5. **CI.** Dopo una modifica alla CI si verifica un giro completo su `main` (E-10).
+6. **Creature e prop.** Prima di unire si guardano i primi piani (volto, occhi, mani) e si confronta con il concept e con la scheda (E-12, E-13).
+
+## 5. Sospensioni attuali
 
 - **Trama sospesa** (21/12/2026): il focus è su world building, creature, ambientazioni e meccaniche. Dove un punto dipende dal ruolo della Cancelleria (P-07) si annota e si va avanti.
 - **Steam** rimandato finché Valerio non lo chiede.
