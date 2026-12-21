@@ -1,0 +1,10 @@
+id = "cedar_tree_platform"
+name = "CedarTreePlatform"
+glb = "base Hunyuan, vedi AI_ASSET_LOG"
+height_m = 6.0
+height_mode = "length"
+facing = "-Y"
+target_tris = 22000
+min_part_ratio = 0.0003
+head_density = 1
+lod_ratios = [0.5, 0.2]

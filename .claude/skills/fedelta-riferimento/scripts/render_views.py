@@ -17,6 +17,7 @@ ap.add_argument("--extra", nargs="*", default=[]); ap.add_argument("--res", type
 ap.add_argument("--views", default="front,left,back,right"); ap.add_argument("--world", type=float, default=1.0)
 ap.add_argument("--key", type=float, default=1.2); ap.add_argument("--margin", type=float, default=0.04)
 ap.add_argument("--fondo", type=float, default=0.82, help="grigio del fondo (come le viste Seedream)")
+ap.add_argument("--elev", type=float, default=0.0, help="elevazione della camera sopra l'orizzonte, come le viste")
 ap.add_argument("--view-transform", default="Khronos PBR Neutral")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 scn = bpy.context.scene; ob = bpy.data.objects[a.object]
@@ -39,11 +40,13 @@ me = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); vs = [ob
 os.makedirs(a.out, exist_ok=True)
 for name in a.views.split(","):
     az = math.radians(DIRS[name]); r = Vector((math.cos(az), math.sin(az), 0)); f = Vector((math.sin(az), -math.cos(az), 0))
-    xs = [p.dot(r) for p in vs]; zs = [p.z for p in vs]
+    el = math.radians(a.elev); dv = (-f * math.cos(el) + Vector((0, 0, -math.sin(el)))).normalized()   # verso di vista
+    u = r.cross(dv).normalized()                                       # alto dell'immagine (Z se elev = 0)
+    xs = [p.dot(r) for p in vs]; zs = [p.dot(u) for p in vs]
     cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2; side = max(max(xs) - min(xs), max(zs) - min(zs))
     cd.ortho_scale = side / (1 - 2 * a.margin)
-    c = r * cx + Vector((0, 0, cz)); cam.location = c + f * 20
-    cam.rotation_euler = (-f).to_track_quat('-Z', 'Y').to_euler(); cd.clip_end = 60
+    c = r * cx + u * cz; cam.location = c - dv * 20
+    cam.rotation_euler = dv.to_track_quat('-Z', 'Y').to_euler(); cd.clip_end = 60
     # chiave dall'alto a sinistra della camera
     kd = (-r * 0.6 + Vector((0, 0, 1.0)) + f * 0.8).normalized(); sun.rotation_euler = (-kd).to_track_quat('-Z', 'Y').to_euler()
     scn.render.filepath = os.path.join(a.out, name + ".png"); bpy.ops.render.render(write_still=True)

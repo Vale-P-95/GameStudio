@@ -1,0 +1,10 @@
+id = "landing_reed_boat"
+name = "LandingReedBoat"
+glb = "base Hunyuan, vedi AI_ASSET_LOG"
+height_m = 5.0
+height_mode = "length"
+facing = "-Y"
+target_tris = 12000
+min_part_ratio = 0.0003
+head_density = 1
+lod_ratios = [0.5, 0.2]
