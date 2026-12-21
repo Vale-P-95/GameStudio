@@ -68,13 +68,20 @@ func _build_timber_yard() -> void:
 	add_child(root)
 	var origin := _ground(float(center[0]), float(center[1]))
 	_add_ring(root, origin, float(yard["r"]), Color(0.76, 0.42, 0.1))
-	# Log piles: four stacks at the corners of the yard, 3 m x 2 m x 8 m each.
+	# Log piles: four stacks at the corners of the yard, 3 m x 2 m x 8 m each, and a drying rack.
 	for i in 4:
 		var angle := deg_to_rad(45.0 + 90.0 * i)
 		var at := origin + Vector3(cos(angle), 0.0, sin(angle)) * float(yard["r"]) * 0.5
-		var pos := Vector3(at.x, height_at(at.x, at.z) + 1.0, at.z)
-		var pile := _add_solid(root, "LogPile%d" % i, pos, Vector3(3.0, 2.0, 8.0), LOG_WOOD)
-		pile.rotation_degrees.y = 90.0 * i
+		var pos := Vector3(at.x, height_at(at.x, at.z), at.z)
+		_add_prop(root, "LogPile%d" % i, PROP_LOG_PILE, pos, 90.0 * i, Vector3(3.0, 2.0, 8.0))
+	_add_prop(
+		root,
+		"DryingRack",
+		PROP_DRYING_RACK,
+		origin + Vector3(8.0, 0.0, 8.0),
+		20.0,
+		Vector3(6.0, 2.0, 1.0)
+	)
 
 
 func _build_leshy_ring() -> void:

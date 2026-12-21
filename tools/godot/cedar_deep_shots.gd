@@ -31,6 +31,10 @@ func _ready() -> void:
 	world.show_poi_labels = true
 	add_child(world)
 	await get_tree().process_frame
+	# The comfort preset screen opens on a first launch and would cover every shot.
+	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		node.queue_free()
+	await get_tree().process_frame
 	for view_name: String in VIEWS:
 		var view: Array = VIEWS[view_name]
 		camera.fov = view[2]
