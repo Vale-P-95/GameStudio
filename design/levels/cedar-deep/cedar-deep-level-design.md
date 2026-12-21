@@ -85,7 +85,7 @@ Nessun potere è richiesto sul percorso critico. I poteri aprono solo ciò che �
 - **Scivolo dei tronchi** (C06d → cantiere): discesa a senso unico, si apre dall'alto, riduce il ritorno al cantiere.
 - **Tracciamento** (uomo selvatico): evidenzia le piste facoltative (basajaun, volpe, curupira).
 - **Bellow** (hodag): scaccia gli stormi lungo la salita (sciami di calabroni sul sentiero della cresta).
-- **Passo del leshy** (si guadagna qui, S-BO2): non serve in questa terra.
+- **Passage del leshy** (si guadagna qui, S-BO2): non serve in questa terra.
 - Il **guado a pietre** sul Cedar Run (C10a) è la scorciatoia del ritorno, praticabile anche a piedi.
 
 ### 2.4 Punti di riposo (lettura = salvataggio)
@@ -130,7 +130,7 @@ Salita con due ponti di corda (C07a, C07d) e una superficie segnata da arrampica
 | --- | --- | --- |
 | M-05 Il guardiano dei cedri | tutto l'asse | Prerequisito M-04: vedi conflitti |
 | S-BO1 Lacrime nel sacco | C05a, C05b | Riposo emotivo, nessun combattimento |
-| S-BO2 L'offerta al leshy | C04b, C04c | Passo del leshy (da non usare qui) |
+| S-BO2 L'offerta al leshy | C04b, C04c | Passage del leshy (da non usare qui) |
 | S-BO3 La perla della volpe | C11a | Sulla pista della volpe, a ovest |
 
 ---
