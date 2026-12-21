@@ -262,6 +262,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Per secoli il drago tenne in pugno il lago e le terre intorno. I racconti non concordano su chi lo affrontò. Per alcuni fu un cavaliere in cerca di gloria, da cui discese una famiglia di signori con un serpente sullo stemma. Per altri fu un sant’uomo che aiutava i barcaioli ad attraversare il lago. Dopo lo scontro il drago sparì nel fango, e solo allora le acque del lago si ritirarono. Come tutte le creature del mondo, però, il Tarantasio non è morto: in alcuni santuari si mostrano grandi ossa, ma lui dorme ancora sotto la pianura.
 
+**Immagini.**
+
+![Tarantasio, riferimento Higgsfield](../../assets/art/concept/creatures/tarantasio/tarantasio_riferimento_higgsfield.jpg)
+
+![Tarantasio, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/tarantasio/tarantasio_stile_c_34.jpg)
+
 ## Mari e coste
 
 ### Adaro
@@ -517,6 +523,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Abita una foresta immensa di cedri su montagne lontane. Il bosco è così fitto che la luce arriva a fatica.
 
 **Storia.** Un re eroe e il suo compagno selvaggio entrarono nella foresta per sfidarlo. Volevano fama e il legno dei grandi cedri. Ḫumbaba li affrontò, ma i due eroi lo vinsero. Il re lo colpì al collo e il compagno lo finì. Uccisero anche i suoi sette figli. Gli dèi, irati per la morte del loro guardiano, condannarono il compagno a morire.
+
+**Immagini.**
+
+![Ḫumbaba, riferimento Higgsfield](../../assets/art/concept/creatures/humbaba/humbaba_riferimento_higgsfield.jpg)
+
+![Ḫumbaba, modello 3D in stile C con i sette splendori (vista 3/4)](../../assets/art/concept/creatures/humbaba/humbaba_stile_c_34.jpg)
 
 ### Kalanoro
 
