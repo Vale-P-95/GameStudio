@@ -70,14 +70,14 @@ Convenzione dei riquadri qui sotto: `[living ink]`, `[grafite]` e `[corsivo]` in
 | `creature_id` | `kappa` |
 | `display_name` | `Kappa` |
 | `warden` | `false` |
-| `as_found` | `Drowns. Bow first.` |
+| `as_found` | `Drowns.` |
 | Prova | Pact, The Ford (S08b) |
 
 ### Pagina completa (stato `CATALOGUED`, tutte le righe scritte)
 
 ```text
 Kappa
-[living ink] As found: Drowns. Bow first.
+[living ink] As found: Drowns.
 
 The size of a child. A beak, a shell, and a dish of water on its head.
 
@@ -131,7 +131,7 @@ Esempio: Wren ha osservato il kappa sulla ghiaia (`seen`), ha collegato il palo 
 
 ```text
 Kappa
-[living ink] As found: Drowns. Bow first.
+[living ink] As found: Drowns.
 
 The size of a child. A beak, a shell, and a dish of water on its head.
 
@@ -153,14 +153,14 @@ Progresso: `lines_of(&"kappa") = [&"seen", &"bow"]`, `heard_of(&"kappa") = [&"cu
 | `creature_id` | `hodag` |
 | `display_name` | `Hodag` |
 | `warden` | `false` |
-| `as_found` | `Horned. Stinks.` |
+| `as_found` | `Savage.` |
 | Prova | Hunt, Cut Clearing (S06e) |
 
 ### Pagina completa (stato `CATALOGUED`)
 
 ```text
 Hodag
-[living ink] As found: Horned. Stinks.
+[living ink] As found: Savage.
 
 Horned, with a row of spines.
 
@@ -214,7 +214,7 @@ Wren ha visto i ceppi (`tracks`) e collegato nube e boscaioli (`smell`), ha sent
 
 ```text
 Hodag
-[living ink] As found: Horned. Stinks.
+[living ink] As found: Savage.
 
 Horned, with a row of spines.
 
@@ -443,12 +443,12 @@ Nuovi id di `reveals` usati qui, da aggiungere dove UI e incontri li leggono: `h
 
 ### Differenze con i dati già nel codice
 
-Kappa e Hodag hanno già una pagina in `src/resources/bestiary/` (generata da `design/mechanics/data/incontri-slice.json`). Questo documento segue le schede di dettaglio, che sono più recenti, e quindi differisce:
+Kappa e Hodag hanno già una pagina in `src/resources/bestiary/` (generata da `design/mechanics/data/incontri-slice.json`). Le prime parole (As found) seguono il canone C-14 del 21/12/2026, uguali allo script e ai `.tres`: una riga di pagina dice solo il pericolo, e "Bow first." resta sul palo del guado. Le righe seguono le schede di dettaglio e quindi differiscono ancora:
 
 | Creatura | Nel codice | In questo documento (dalla scheda) |
 | --- | --- | --- |
-| Kappa | As found `Drowns.`; 3 righe, tutte seen; testo `seen` più lungo ("Green, beaked, web-handed...") | As found `Drowns. Bow first.`; 4 righe (nuova `drowns`, heard); `cucumbers` diventa heard |
-| Hodag | As found `Savage.`; 3 righe; `bellow` seen con "Bellows, but keeps away from those who fell the trees" | As found `Horned. Stinks.`; 4 righe (nuova `fair`, heard); `bellow` heard con il testo della scheda |
+| Kappa | 3 righe, tutte seen; testo `seen` più lungo ("Green, beaked, web-handed...") | 4 righe (nuova `drowns`, heard); `cucumbers` diventa heard |
+| Hodag | 3 righe; `bellow` seen con "Bellows, but keeps away from those who fell the trees" | 4 righe (nuova `fair`, heard); `bellow` heard con il testo della scheda |
 | Note | Testo degli appunti = nota `where` in italiano | Testo in inglese, voce di Wren |
 
 Chi possiede i dati degli incontri decide quale versione vale; questo file non cambia nulla in `src/` né nel JSON.
@@ -467,7 +467,7 @@ Formato del file degli incontri letto da `tools/scripts/gen_bestiary_pages.py` (
     {
       "id": "kappa",
       "display_name": "Kappa",
-      "page_as_found": "Drowns. Bow first.",
+      "page_as_found": "Drowns.",
       "lines": [
         {
           "id": "seen", "category": "appearance", "kind": "seen",
@@ -520,7 +520,7 @@ Formato del file degli incontri letto da `tools/scripts/gen_bestiary_pages.py` (
     {
       "id": "hodag",
       "display_name": "Hodag",
-      "page_as_found": "Horned. Stinks.",
+      "page_as_found": "Savage.",
       "lines": [
         {
           "id": "tracks", "category": "appearance", "kind": "seen",
