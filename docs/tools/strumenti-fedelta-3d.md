@@ -109,12 +109,12 @@ esaurire la memoria video: restare a 500k e 4K, e usare la CPU per i bake più p
 
 ## 5. Skill
 
-Le skill Blender del repo coprono già sculpt, hair, bake, materiali, luci e QA. Mancano due procedure, da segnalare:
+Le skill Blender del repo coprono già sculpt, hair, bake, materiali, luci e QA. Le due procedure che mancavano sono state
+aggiunte il 21/12/2026, dopo l'approvazione di Valerio (D-051):
 
-1. **Fedeltà al riferimento** (nuova skill o estensione di `creature-pipeline`): tavola multivista, ritaglio delle
-   viste, proiezione del concept sulle UV, confronto numerico dei colori, primi piani concept contro render.
-2. **Modello della tavola multivista** in [guida-prompt-higgsfield.md](../../design/art/guida-prompt-higgsfield.md):
-   oggi la guida prevede una sola vista in 3/4 per il 3D.
+1. **Skill `fedelta-riferimento`** (`.claude/skills/fedelta-riferimento/`): tavola multivista, ritaglio delle viste,
+   base Hunyuan 3.1, proiezione del concept sulle UV, confronto numerico dei colori, primi piani concept contro render.
+2. **Modello della tavola multivista** in [guida-prompt-higgsfield.md](../../design/art/guida-prompt-higgsfield.md) §3 e §7.
 
 ## 6. Fonti
 
