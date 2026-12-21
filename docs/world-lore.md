@@ -235,3 +235,12 @@ Fonte: `design/narrative/missioni-come-storie.md`.
 - L'ufficio del Correttore: dopo il ritorno a Stillmere la Cancelleria dichiara nulle le pagine riscritte e manda Calla a ritirarle (F-05). Sul Floe Calla chiama il baku per i suoi incubi (S-CA2).
 - I signori delle terre: la Cancelleria presenta il conto delle guardie prestate, cioè chiudere la strada del sud e consegnare i racconti "non conformi". Lady Ilda scrive agli altri signori (F-07). Chi rifiuta arriva al campo fuori Scrivenhold.
 - Vicino alla sorgente di ogni Custode resta la testimonianza più antica del suo racconto (S-X1). Sotto la Cancelleria, a Scrivenhold, il primo testimone era l'Autore.
+
+### Come si vede una creatura, approvato da Valerio (21 dicembre 2026)
+
+Fonte: `design/narrative/bibbia-narrativa.md`, "Come si vede una creatura: tre gradi"; resa visiva in `design/art/stati-pagina-proposte.md`.
+
+- Tre gradi: informe (massa d'inchiostro vivo, nitida solo la parte che le parole trovate nominano), intravista (il corpo si forma una parte per riga scritta), intera (racconto intero: formata e a colori).
+- Prima si vede ciò che fa paura, per ultimo il volto.
+- Le creature della Cancelleria hanno l'inchiostro asciugato, opaco e rigido, e un sigillo rosso: obbediscono a chi lo tiene. Rompere il sigillo scioglie la correzione.
+- Le righe nere restano solo sulla pagina del libro. Le parti "bianche come carta" non esistono più.
