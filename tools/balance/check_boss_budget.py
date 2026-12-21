@@ -176,7 +176,7 @@ def main() -> int:
         print(f"Resolve/s nello scontro vero {eff} = {eff / theo:.0%} del teorico")
         if not (lo <= eff / theo <= hi):
             issues.append(f"{enc['id']}: effective_dps {eff} è il {eff / theo:.0%} del teorico (atteso {lo:.0%}-{hi:.0%})")
-        key = next(k for k in sim["tale_uses"] if k.split("_")[0] == enc["id"])
+        key = next(k for k in sim["tale_uses"] if k == enc["id"] or k.startswith(enc["id"] + "_"))
         print("\nMinuti risparmiati da ogni riga (togliendo le azioni del racconto che indica)")
         for name, m in line_savings(enc, sim, key):
             label = "minuti" if name in ("tutte le righe", "nessuna riga") else "in più senza"
