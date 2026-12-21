@@ -7,6 +7,7 @@ Scritto il 21/12/2026 alle 09:30 UTC (10:30 in Italia), su richiesta di Valerio 
 - **Token di Claude.** Dalle 15:00 UTC del 20/12 le sessioni del progetto hanno consumato circa **460 dollari di uso equivalente** (la stima che Claude Code registra per ogni sessione). Circa l'**88%** viene da sei sessioni che girano su **Opus 5.5 o Fable 5.2**, i modelli più cari. Le quattro sessioni su Sonnet 5.5 hanno speso il 12% e hanno unito 64 delle 169 PR attribuibili.
 - **Cosa fa salire il conto**: modello caro su lavori di documentazione, contesti cresciuti fino a 300-360 mila token che vengono riletti a ogni passo, undici sessioni che girano insieme tutta la notte sullo **stesso limite di 5 ore**, giri programmati che fanno scadere la cache, avvisi mandati a dieci sessioni insieme, e lavoro rifatto dopo i cambi di canone (D-045 superata da D-046).
 - **Crediti Higgsfield.** Dalle 18:13 UTC del 20/12 sono stati spesi **414,5 crediti** (saldo ora 213,5, dopo la ricarica da 500). Il **69%** (285 crediti) è andato in **15 basi 3D Hunyuan da 19 crediti l'una**. Sei di queste basi (114 crediti) aspettano ancora Blender, perché il PC era spento nella notte.
+- **Trama sospesa** (Valerio, 21/12/2026): il focus è su world building, creature, ambientazioni e meccaniche.
 - **Proposta**: lavorare a **ondate di massimo 3 sessioni**, in ordine di priorità (§5); Sonnet come modello normale, Opus solo dove serve; contesto sotto i 150 mila token; niente giri a vuoto; **nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender**.
 
 ## 2. Token di Claude: chi consuma di più
@@ -89,9 +90,9 @@ Le stime di costo sono in dollari di uso equivalente, sulla base del costo per P
 | # | Lavoro | Sessione | Modello | Token | Crediti |
 | --- | --- | --- | --- | --- | ---: |
 | 0.1 | Rimettere verdi i due test del bestiario su `main`, poi unire le PR aperte 211, 212 e 213 | Prototipo Godot | Sonnet | 2 / 4 / 8 $ | 0 |
-| 0.2 | Decisioni 1 (trama) e 2 (quanto fare con Higgsfield) in [DECISIONI-APERTE.md](DECISIONI-APERTE.md) | **Valerio** | | 0 | 0 |
+| 0.2 | Decisione 2 (quanto fare con Higgsfield) in [DECISIONI-APERTE.md](DECISIONI-APERTE.md) | **Valerio** | | 0 | 0 |
 
-Le due decisioni vengono prima di tutto perché evitano altro lavoro rifatto (punto 6 del §2) e fissano il budget dei crediti.
+La decisione 2 fissa il budget dei crediti. La trama è **sospesa** per scelta di Valerio (messaggio del 21/12/2026, 09:14 UTC): la sessione trama resta ferma e la decisione 1 non blocca il piano. Il focus va su world building, creature, ambientazioni e meccaniche.
 
 ### Ondata 1: il PC e quello che si vede (finestra corrente o successiva)
 
@@ -99,7 +100,7 @@ Le due decisioni vengono prima di tutto perché evitano altro lavoro rifatto (pu
 | --- | --- | --- | --- | --- | ---: |
 | 1.1 | Blender sulle 6 basi già pagate (gruppi 4, 5 e 6), con primi piani di verifica su volto e occhi come chiesto da Valerio | Pipeline 3D (sul PC) | Opus | 15 / 25 / 40 $ | 0 |
 | 1.2 | Wren: concept fantasy medievale per armi e look con Higgsfield, prompt dettagliati secondo la regola | Wren | Sonnet per i prompt, Opus solo per il 3D | 8 / 15 / 25 $ | 6 / 9 / 15 |
-| 1.3 | Allineamento della trama alla macrotrama scelta (solo se Valerio ha deciso) | Trama | Sonnet; Fable solo per i testi finali | 10 / 20 / 35 $ | 0 |
+| 1.3 | Meccaniche: sistemi dello slice ancora aperti (creature delle terre, Bestiario come gioco) | Meccaniche | Sonnet | 8 / 15 / 25 $ | 0 |
 
 ### Ondata 2: integrare
 
@@ -111,11 +112,13 @@ Le due decisioni vengono prima di tutto perché evitano altro lavoro rifatto (pu
 
 ### Ondata 3: il resto, a turno
 
-Livelli, art direction, meccaniche, bestiario (testi), ispirazioni e audio, una o due sessioni alla volta, tutte su Sonnet. Le sessioni di coordinamento si accendono per un controllo dopo un'ondata, non a orario fisso.
+World building e ambientazioni (lore delle terre, bibbia visiva delle terre successive, blockout dei livelli), bestiario (testi), ispirazioni e audio, una o due sessioni alla volta, tutte su Sonnet. Il world building si appoggia a `docs/world-lore.md` senza toccare la trama sospesa: dove un punto dipende dalla Cancelleria (P-07), si annota e si va avanti.
+
+**Grafica un po' più spinta sulla GTX 1660 Super.** Valerio approva di usare il margine emerso dal test, senza esagerare: un compito per art direction (che cosa alzare: ombre, vegetazione, luce volumetrica) e uno per il prototipo (applicarlo e rimisurare gli fps sul PC). Stima 8 / 15 / 25 $, 0 crediti; la misura si fa sul PC, quindi nella stessa ondata della pipeline 3D o subito dopo. Le sessioni di coordinamento si accendono per un controllo dopo un'ondata, non a orario fisso.
 
 ### Da tenere fermo finché Valerio non sceglie
 
-- Nuove macrotrame, nuove proposte di stile e nuove tavole concept che dipendono dalla trama (decisione 1).
+- Tutta la sessione trama (sospesa da Valerio), comprese nuove macrotrame e tavole concept che dipendono dalla trama.
 - Nuove creature in 3D oltre al budget della decisione 2.
 
 ## 6. Regole per non esaurire il limite in anticipo
