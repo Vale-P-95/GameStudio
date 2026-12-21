@@ -46,7 +46,7 @@ Concept degli ambienti: `assets/art/concept/environments/` (Cedar Deep, Hollow P
 
 ## Wren
 
-Apprendista rilegatrice, più abituata ai libri che alle armi: copia, rilega, ripara. Sa solo ciò che è scritto, e il gioco la fa crescere sapendo di più, non colpendo più forte. Aspetto di default approvato: variante H (D-047), cappotto a metà coscia aperto in pannelli, sciarpa, niente mantellina. Strumento personale: un coltellino da copista, mai usato. Immagini: `assets/art/concept/characters/wren/wren_look_H_approvato.jpg`, turnaround in `key-plates/01-wren-turnaround.jpg`. Cresce con quattro assi: più Passage, forme migliori, equipaggiamento (circa +60% di danno in tutto il gioco), più vita e stamina (7+7 segmenti).
+Apprendista rilegatore (genere non fissato nei documenti), più abituato ai libri che alle armi: copia, rilega, ripara. Sa solo ciò che è scritto, e il gioco fa crescere il personaggio sapendo di più, non colpendo più forte. Aspetto di default approvato: variante H (D-047), cappotto a metà coscia aperto in pannelli, sciarpa, niente mantellina. Strumento personale: un coltellino da copista, mai usato. Immagini: `assets/art/concept/characters/wren/wren_look_H_approvato.jpg`, turnaround in `key-plates/01-wren-turnaround.jpg`. Cresce con quattro assi: più Passage, forme migliori, equipaggiamento (circa +60% di danno in tutto il gioco), più vita e stamina (7+7 segmenti).
 
 ## Stile visivo ("libro illustrato vivo", D-026)
 
