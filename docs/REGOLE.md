@@ -33,6 +33,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 8. **Tre filoni in parallelo** (proposta di Valerio, 21/12/2026): design del protagonista con armi e oggetti, creature, ambienti. Si accendono nei limiti del piano consumi (§2.5).
 
 9. **Volto libero (regola di Valerio, 21/12/2026).** Nelle tavole multivista fronte, occhi, naso e guance restano liberi in ogni vista, capelli e sopracciglia sono in masse compatte, e prima di generare la base 3D si controllano i primi piani della testa (skill `fedelta-riferimento`, passi 1 e 3b; guida prompt, clausola FACE CLEAR, PR 266). Scopo: evitare ciocche davanti alla pelle non colorate come la pelle, che creano problemi in Blender; si risolve a monte, nella generazione del 3D.
+10. **Volto dalla base (regola di Valerio, 21/12/2026).** Sulla testa di creature e personaggi non si proietta il concept e non si ridipinge nulla: il volto resta la texture della base Higgsfield. Se il primo piano mostra aloni, ciocche sul viso o occhi sbagliati, si corregge la tavola e si rigenera. Blender serve solo per ritocchi senza bordi. Primi piani della base, di Blender e di Godot prima del merge (E-22, PR 281). Valerio non vuole più vedere questo tipo di errori su nessuna creatura o personaggio.
 
 ## 4. Errori e controlli prima di consegnare (regola di Valerio, 21/12/2026)
 
