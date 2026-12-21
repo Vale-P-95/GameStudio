@@ -226,6 +226,12 @@ blender -b -P tools/creature_pipeline/blender/rig_quadruped.py -- --glb assets/a
 blender -b kelpie_rig.blend -P tools/creature_pipeline/blender/rig_pose_test.py -- --out kelpie_pose.jpg
 ```
 
+**Clip di gioco** (`blender/rig_clips_quadruped.py`, richiesta del CreatureAnimator, PR 292): `Idle`, `Walk`, `Run`
+in loop e sul posto, `Attack`, `Hit`, `Yield` una volta sola, a 30 fps, scritte come curve sulle rotazioni (passo
+laterale a quattro tempi, galoppo con le coppie sfasate, morso o carica a testa bassa scelti con `[clips] attack`).
+Si esportano come azioni nel `<id>_rigged.glb`; in Godot 4.7.2 compaiono con questi nomi nell'AnimationPlayer. Il loop
+lo imposta chi le usa (il glTF non lo porta).
+
 Ossa (nomi per Godot): `root`, `hips`, `spine_01..`, `chest`, `neck_01..`, `head`, `tail_01..`, e per ogni zampa
 `front|hind_upper|lower|foot|toe.L|.R`. Ogni creatura ha `<id>_rigged.glb` accanto al GLB statico, che resta com'era
 finché le scene di Godot non passano alla versione con lo scheletro.

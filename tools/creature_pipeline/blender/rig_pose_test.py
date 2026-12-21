@@ -6,6 +6,7 @@ Y torce). Il risultato è una tavola JPEG con una riga per posa e due inquadratu
 Uso:
   blender -b rigged.blend -P rig_pose_test.py -- --out tavola.jpg [--samples 24] [--size 520]
 """
+import json
 import math
 import os
 import sys
@@ -79,15 +80,23 @@ def main():
     p.add_argument("--samples", type=int, default=24)
     p.add_argument("--size", type=int, default=520)
     p.add_argument("--poses", nargs="*", default=None)
+    p.add_argument("--pose-file", help="JSON {posa: {osso: [x, y, z]}} al posto delle pose da quattro zampe")
+    p.add_argument("--views", default="fianco,tre quarti")
     a = p.parse_args(argv)
+    poses = POSES
+    if a.pose_file:
+        with open(a.pose_file) as fh:
+            poses = json.load(fh)
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     mesh = next(o for o in bpy.data.objects if o.type == "MESH")
     sc = setup_scene(a.size, a.samples)
     tmp = os.path.splitext(a.out)[0] + "_frames"
     os.makedirs(tmp, exist_ok=True)
-    views = {"fianco": (1, 0.05, 0.15), "tre quarti": (0.8, -0.9, 0.45)}
+    all_views = {"fianco": (1, 0.05, 0.15), "tre quarti": (0.8, -0.9, 0.45), "fronte": (0.05, -1, 0.3),
+                 "alto": (0.02, 0.3, 1)}
+    views = {k: all_views[k] for k in a.views.split(",")}
     frames = []
-    for name, rot in POSES.items():
+    for name, rot in poses.items():
         if a.poses and name not in a.poses:
             continue
         for pb in arm.pose.bones:
@@ -107,7 +116,7 @@ def main():
         frames.append((name, row))
     from PIL import Image, ImageDraw
     w, h = a.size, int(a.size * 0.75)
-    sheet = Image.new("RGB", (w * 2, h * len(frames)), "white")
+    sheet = Image.new("RGB", (w * len(views), h * len(frames)), "white")
     for r, (name, row) in enumerate(frames):
         for c, path in enumerate(row):
             sheet.paste(Image.open(path).convert("RGB"), (c * w, r * h))

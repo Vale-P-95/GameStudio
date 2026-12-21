@@ -17,3 +17,9 @@ y = 0.49
 joints = [0.50, 0.30, 0.14, 0.04]
 radius = 0.05
 top_x = 0.7
+
+[clips]
+attack = "head"
+tail_sway = 14.0
+leg_swing = 18.0
+run_swing = 28.0
