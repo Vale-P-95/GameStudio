@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+[ext_resource type="Resource" path="res://src/resources/attacks/kappa_grab.tres" id="2_grab"]
+[ext_resource type="Resource" path="res://src/resources/attacks/kappa_shove.tres" id="3_shove"]
+[ext_resource type="Resource" path="res://src/resources/attacks/kappa_shell_spin.tres" id="4_spin"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="5_line"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="6_data"]
+
+[sub_resource type="Resource" id="Line_seen"]
+script = ExtResource("5_line")
+id = &"seen"
+text = "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head."
+
+[sub_resource type="Resource" id="Line_bow"]
+script = ExtResource("5_line")
+id = &"bow"
+text = "Bow to it and it must bow back. The dish empties and its strength goes."
+
+[sub_resource type="Resource" id="Line_cucumbers"]
+script = ExtResource("5_line")
+id = &"cucumbers"
+text = "Fond of cucumbers, and of wrestling."
+
+[resource]
+script = ExtResource("6_data")
+id = &"kappa"
+display_name = "Kappa"
+disposition = 1
+size = 0
+page_as_found = "Drowns."
+page_lines = Array[ExtResource("5_line")]([SubResource("Line_seen"), SubResource("Line_bow"), SubResource("Line_cucumbers")])
+max_resolve = 90.0
+max_poise = 50.0
+poise_regen = 10.0
+stun_time = 3.5
+skin = 0
+defense = 5.0
+walk_speed = 1.8
+run_speed = 4.0
+turn_speed = 6.0
+sight_range = 10.0
+sight_angle = 140.0
+leash_range = 16.0
+attacks = Array[ExtResource("1_attack")]([ExtResource("2_grab"), ExtResource("3_shove"), ExtResource("4_spin")])

@@ -36,6 +36,7 @@ const CLIPS := {
 	&"throw": &"Pistol_Shoot",
 	# Quick-tool gesture stand-in (PR F).
 	&"use": &"Interact",
+	&"bow": &"Crouch_Idle",
 }
 ## Clips that loop while their state lasts.
 const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Pistol_Aim_Neutral"]
@@ -61,6 +62,7 @@ const STATE_CLIPS := {
 	Player.State.LAND_HARD: &"land",
 	Player.State.AIM: &"aim",
 	Player.State.TOOL: &"use",
+	Player.State.BOW: &"bow",
 }
 
 @export var player: Player
@@ -160,6 +162,8 @@ func _on_state_changed(state: Player.State) -> void:
 			play_one_shot(&"land", player.stats.hard_landing_time)
 		Player.State.AIM:
 			_go(&"aim")
+		Player.State.BOW:
+			play_one_shot(&"bow", player.stats.bow_time)
 		Player.State.TOOL:
 			var used := player.belt.tool_at(player.tools.slot)
 			play_one_shot(&"use", used.gesture_time if used != null else 1.0)

@@ -29,6 +29,8 @@ var part_bonus: float = 1.0
 var marked_bonus: float = 1.0
 ## Breaks a long creature windup (quick sling, mossa 20).
 var interrupts_charge := false
+## The hit came from a heavy blow.
+var heavy := false
 
 
 ## Convenience constructor from an AttackData resource.
@@ -45,4 +47,5 @@ static func from_attack(attack: AttackData, from: Node, to: Node) -> DamageInfo:
 	info.part_bonus = attack.part_bonus
 	info.marked_bonus = attack.marked_bonus
 	info.interrupts_charge = attack.interrupts_charge
+	info.heavy = attack.heavy
 	return info

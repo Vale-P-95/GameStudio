@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://src/ui/hud/hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://src/ui/bestiary/bestiary_panel.gd" id="6_book"]
 [ext_resource type="PackedScene" path="res://src/levels/test_range/traversal_course.tscn" id="7_course"]
+[ext_resource type="PackedScene" path="res://src/gameplay/creatures/kappa/kappa.tscn" id="8_kappa"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.42, 0.55, 0.7, 1)
@@ -101,6 +102,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
 [node name="Hodag" parent="Creatures" node_paths=PackedStringArray("patrol_points") instance=ExtResource("4_hodag")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -20)
 patrol_points = [NodePath("../PatrolA"), NodePath("../PatrolB"), NodePath("../PatrolC")]
+
+[node name="Kappa" parent="Creatures" instance=ExtResource("8_kappa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14, 0.1, 6)
 
 [node name="Hud" type="CanvasLayer" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("5_hud")
