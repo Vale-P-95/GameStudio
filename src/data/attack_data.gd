@@ -60,14 +60,22 @@ extends Resource
 @export var until_ground := false
 ## Downward speed while an air attack waits to land, m/s.
 @export var dive_speed: float = 0.0
+## Damage multiplier against breakable parts (the page strike breaks them).
+@export var part_bonus: float = 1.0
+## Large feedback, a brief tight camera and long hit-stop on contact.
+@export var page_strike := false
 @export_group("Trail")
 ## Colour of the weapon trail drawn during the active window.
 @export var trail_color := Color(0.12, 0.09, 0.06, 0.85)
 ## Seconds a trail point stays visible.
 @export var trail_life: float = 0.15
 
-
 ## Total duration of the attack from start to end of recovery.
+## Set at run time on a copy (never saved): extra damage against the part
+## the page marks, for the perfect-dodge window (I-48).
+var marked_bonus: float = 1.0
+
+
 func total_time() -> float:
 	return windup + active + recovery
 

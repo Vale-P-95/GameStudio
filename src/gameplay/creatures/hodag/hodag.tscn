@@ -141,5 +141,6 @@ resolve = NodePath("../ResolveComponent")
 creature_id = &"hodag"
 line_id = &"tracks"
 hide_on_break = [NodePath("../Visual/Spines")]
+marked = true
 
 [node name="BTPlayer" type="BTPlayer" parent="."]

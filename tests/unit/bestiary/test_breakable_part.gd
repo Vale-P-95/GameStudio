@@ -73,3 +73,17 @@ func test_hit_on_a_standing_part_splashes_gold_with_four_frame_stop() -> void:
 	assert_float(events[0][1]).is_equal_approx(Feedback.WEAK_POINT_HITSTOP, 0.001)
 	# A broken part is no longer the right spot.
 	assert_str(String(events[1][0])).is_equal(String(Feedback.INK))
+
+
+func test_marked_part_takes_the_window_bonus_unmarked_does_not() -> void:
+	var info := _hit(10.0)
+	info.marked_bonus = 1.5
+	assert_float(_part.part_damage(info)).is_equal(10.0)
+	_part.marked = true
+	assert_float(_part.part_damage(info)).is_equal(15.0)
+
+
+func test_page_strike_bonus_hits_every_part() -> void:
+	var info := _hit(10.0)
+	info.part_bonus = 3.0
+	assert_float(_part.part_damage(info)).is_equal(30.0)
