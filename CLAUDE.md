@@ -103,6 +103,7 @@ Le regole che le sessioni condividono stanno in un solo posto, per non duplicarl
 
 - **[docs/COORDINATION.md](docs/COORDINATION.md)**: chi possiede cosa, quale documento vince in caso di conflitto, come si propone una modifica a un file altrui, convenzioni (lingua, nomi, branch, commit, PR), checklist di inizio e fine compito, regole per Higgsfield e per il PC.
 - **[docs/DECISIONS.md](docs/DECISIONS.md)**: decisioni già prese da Valerio, proposte aperte e conflitti noti.
+- **[docs/REGOLE.md](docs/REGOLE.md)**: tutte le regole date da Valerio (merge, skill, coerenza, Higgsfield, qualità 3D, consumi). Ogni sessione lo legge prima di ogni compito.
 - **[docs/SKILLS.md](docs/SKILLS.md)**: quali skill usare per ogni disciplina. Le skill si **eseguono** (passi, modelli, script), non si leggono soltanto, e il riepilogo finale le elenca.
 
 - **[docs/IDEAS.md](docs/IDEAS.md)**: registro delle idee e ispirazioni tratte da altri giochi (mai copiate), con destinatario, priorità e stato. Consultalo prima di lavorare sulla tua area e aggiorna lo stato con una PR.
