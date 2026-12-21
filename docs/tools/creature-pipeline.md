@@ -66,6 +66,8 @@ anche nei TOML:
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.
 - **Render:** primi piani del volto (fronte e 3/4, stile c e clay) per ogni creatura.
+- **Qualità su tutta la creatura (D-049):** capelli o pelo, corpo, mani e vestiti curati quanto il volto, con primi
+  piani dedicati. Checklist parte per parte in [`design/art/standard-qualita-creature-3d.md`](../../design/art/standard-qualita-creature-3d.md).
 
 ## 3. Come si lancia
 
