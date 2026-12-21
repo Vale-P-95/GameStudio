@@ -148,7 +148,7 @@ Una nota sulle prime parole: quelle delle schede del bestiario a volte contengon
 
 | Campo | Testo |
 | --- | --- |
-| First words | Misleads. Punishes. |
+| First words | Leads astray. Punishes. |
 | Where | The heart of the great warm forests, far from villages. |
 | What it does | It copies the sharp whistle of a forest bird, and human voices, and draws hunters off the paths. It punishes those who fell too many trees or hunt without measure. |
 | What it fears or respects | Offerings. Sometimes it is only a trickster. |
