@@ -46,7 +46,7 @@ Conseguenze:
 
 - Scrivere una creatura con l’inchiostro vivo la toglie dal mondo e la ferma sulla pagina, esattamente come è descritta.
 - **Leggere lega, scucire libera.** Una pagina resta ferma finché una persona viva la legge ad alta voce di tanto in tanto. Esce dal libro se nessuno la legge più, o se qualcuno ne taglia la cucitura.
-- Una creatura che esce ha solo ciò che la pagina contiene. Una pagina tagliata dà una creatura più povera: parti del corpo bianche come carta, contorni incerti, comportamento ridotto a una cosa sola.
+- Una creatura che esce ha solo ciò che la pagina contiene. Una pagina tagliata dà una creatura più povera: torna in parte inchiostro senza forma, con nitide solo le parti che la pagina nomina, e un comportamento ridotto a una cosa sola.
 - Completare la pagina con il racconto intero restituisce alla creatura la sua natura completa. Può restare pericolosa.
 - L’inchiostro vivo lo legge solo chi ha imparato. Per gli altri è una macchia che si muove.
 - Nessuno può leggere la propria pagina: gli appare bianca.
@@ -100,3 +100,28 @@ Termini tagliati o sostituiti:
 | Creature corrette | Resta descrittivo, senza maiuscola | Non è un nome proprio |
 | Bound Lands | Resta come nome del mondo, usato di rado | Nel parlato si dice “le terre” |
 | Custode maggiore | “Il Custode” della terra | Ogni terra ne ha uno che conta per la storia |
+
+## Come si vede una creatura: tre gradi
+
+Approvato da Valerio il 21 dicembre 2026 (D-045). Sostituisce le parti “bianche come carta” e le righe nere sul corpo. Resa visiva: `design/art/stati-pagina-proposte.md`.
+
+Una creatura si vede quanto è raccontata. I gradi sono tre e seguono la pagina del Bestiario.
+
+| Grado | Cosa c’è sulla pagina | Come si vede | Come si comporta |
+| --- | --- | --- | --- |
+| **Informe** | Solo le poche parole trovate | Una massa di inchiostro vivo che cola. È nitida solo la parte che quelle parole nominano | Fa una cosa sola: quella che la pagina dice |
+| **Intravista** | Le righe che il protagonista scrive osservando e ascoltando | Il corpo prende forma una parte per riga | Guadagna abitudini, e con esse modi per affrontarla senza combattere |
+| **Intera** | Il racconto intero | Tutta formata, a colori, senza colature | È quella del racconto: può restare pericolosa, ma ha un posto |
+
+Quale riga rende nitida quale parte:
+
+- **Le parole trovate (il pericolo):** la parte che fa male. Bonnacon “Burns.”: groppa e scia di fuoco. Kappa “Drowns.”: braccia e mani palmate. Hodag “Horns. Spines. Savage.”: corna e spine.
+- **Aspetto:** sagoma, proporzioni, pelle o pelo, una regione del corpo per riga.
+- **Luogo e tracce:** zampe e parte bassa, e la materia del suo ambiente che porta addosso.
+- **Abitudine:** postura e movimento. La massa smette di scorrere e si muove come un animale.
+- **Paura o rispetto:** testa, occhi e punto debole. È la riga che le dà uno sguardo.
+- **Racconto intero:** il colore.
+
+Da ricordare: prima si vede ciò che fa paura, per ultimo il volto.
+
+**Le creature della Cancelleria.** Non sono un quarto grado. Sono creature informi il cui inchiostro è stato **asciugato**: opaco, rigido, senza colature, con un sigillo rosso. Obbediscono a chi tiene il sigillo. Rompere il sigillo scioglie la correzione e l’inchiostro torna vivo: è quello che il protagonista raccoglie. Le righe nere restano solo sulla pagina del libro, non sul corpo.
