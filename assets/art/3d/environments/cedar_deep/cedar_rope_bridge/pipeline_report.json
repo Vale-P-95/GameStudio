@@ -1,0 +1,363 @@
+{
+ "id": "cedar_rope_bridge",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 9.4,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 41861,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 5.2073,
+    "height_total_m": 1.866,
+    "tris_high": 500000,
+    "dimensions_m": [
+     1.152,
+     0.309,
+     0.358
+    ],
+    "seconds": 7.1
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 10.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 14000,
+    "opposite_face_edges": 435,
+    "edges": 21000,
+    "seconds": 7.9
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "cedar_rope_bridge": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\_work\\cedar_rope_bridge_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 97.7,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.12976,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_CedarRopeBridge_N.png",
+     "basecolor": "//..\\textures\\T_CedarRopeBridge_BC.png",
+     "roughness": "//..\\textures\\T_CedarRopeBridge_R.png",
+     "ao": "//..\\textures\\T_CedarRopeBridge_AO.png"
+    },
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\_work\\cedar_rope_bridge_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 5.4,
+   "result": {
+    "ok": true,
+    "material": "M_CedarRopeBridge",
+    "maps": {
+     "basecolor": "T_CedarRopeBridge_BC.png",
+     "roughness": "T_CedarRopeBridge_R.png",
+     "ao": "T_CedarRopeBridge_AO.png",
+     "normal": "T_CedarRopeBridge_N.png"
+    },
+    "assigned": [
+     "cedar_rope_bridge"
+    ],
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\_work\\cedar_rope_bridge_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 5.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_CedarRopeBridge"
+    ],
+    "images": [
+     "//textures\\T_CedarRopeBridge_AO.png",
+     "//textures\\T_CedarRopeBridge_BC.png",
+     "//textures\\T_CedarRopeBridge_N.png",
+     "//textures\\T_CedarRopeBridge_R.png"
+    ],
+    "tris": 14000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0005,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cedar_rope_bridge": {
+      "verts": 6868,
+      "faces": 14000,
+      "tris": 14000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.5,
+      "uv_coverage_pct": 35.5
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cedar_rope_bridge": {
+      "LOD0": 14000,
+      "LOD1": 7000,
+      "LOD2": 2800
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\cedar_rope_bridge.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\cedar_rope_bridge.glb",
+      "ok": true,
+      "kb": 28119.0,
+      "objects": [
+       "cedar_rope_bridge"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 14000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\cedar_rope_bridge.glb",
+    "bytes": 28793892,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 14000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      6.0012097,
+      1.611679,
+      1.8664465
+     ],
+     "center_m": [
+      -0.0005230903625488281,
+      0.000569760799407959,
+      0.9337144066521432
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 14000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      6.0012097,
+      1.611679,
+      1.8664465
+     ],
+     "center_m": [
+      -0.0005230903625488281,
+      0.000569760799407959,
+      0.9337144066521432
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\cedar_rope_bridge_LOD1.glb",
+      "ok": true,
+      "kb": 27831.0,
+      "objects": [
+       "cedar_rope_bridge_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 7000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\cedar_rope_bridge_LOD2.glb",
+      "ok": true,
+      "kb": 27643.0,
+      "objects": [
+       "cedar_rope_bridge_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 2800,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.7,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\review\\cedar_rope_bridge_clay_34.png",
+     "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\review\\cedar_rope_bridge_color_34.png",
+     "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\review\\cedar_rope_bridge_clay_laterale.png",
+     "C:\\Dev\\amb_work\\out\\cedar_rope_bridge\\review\\cedar_rope_bridge_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 14000,
+ "dimensions_m": [
+  6.0012097,
+  1.611679,
+  1.8664465
+ ],
+ "seconds": 157.8
+}

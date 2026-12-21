@@ -1,0 +1,369 @@
+{
+ "id": "landing_dock_module",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 10.8,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499970,
+    "welded_verts": 42478,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 3.6626,
+    "height_total_m": 1.496,
+    "tris_high": 499970,
+    "dimensions_m": [
+     0.509,
+     1.092,
+     0.408
+    ],
+    "seconds": 7.6
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 10.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499970,
+    "tris_low": 9000,
+    "opposite_face_edges": 794,
+    "edges": 13500,
+    "seconds": 7.9
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "landing_dock_module": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\amb_work\\out\\landing_dock_module\\_work\\landing_dock_module_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 111.2,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.09319,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_LandingDockModule_N.png",
+     "basecolor": "//..\\textures\\T_LandingDockModule_BC.png",
+     "roughness": "//..\\textures\\T_LandingDockModule_R.png",
+     "ao": "//..\\textures\\T_LandingDockModule_AO.png"
+    },
+    "saved": "C:\\Dev\\amb_work\\out\\landing_dock_module\\_work\\landing_dock_module_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 5.8,
+   "result": {
+    "ok": true,
+    "material": "M_LandingDockModule",
+    "maps": {
+     "basecolor": "T_LandingDockModule_BC.png",
+     "roughness": "T_LandingDockModule_R.png",
+     "ao": "T_LandingDockModule_AO.png",
+     "normal": "T_LandingDockModule_N.png"
+    },
+    "assigned": [
+     "landing_dock_module"
+    ],
+    "saved": "C:\\Dev\\amb_work\\out\\landing_dock_module\\_work\\landing_dock_module_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.3,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_LandingDockModule"
+    ],
+    "images": [
+     "//textures\\T_LandingDockModule_AO.png",
+     "//textures\\T_LandingDockModule_BC.png",
+     "//textures\\T_LandingDockModule_N.png",
+     "//textures\\T_LandingDockModule_R.png"
+    ],
+    "tris": 9000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: landing_dock_module (1 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": 0.0002,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "landing_dock_module",
+      "tri_pairs": 1
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "landing_dock_module": {
+      "verts": 4394,
+      "faces": 9000,
+      "tris": 9000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.02,
+      "uv_coverage_pct": 33.9
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "landing_dock_module": {
+      "LOD0": 9000,
+      "LOD1": 4500,
+      "LOD2": 1800
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\amb_work\\out\\landing_dock_module\\landing_dock_module.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\landing_dock_module\\landing_dock_module.glb",
+      "ok": true,
+      "kb": 21662.1,
+      "objects": [
+       "landing_dock_module"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 9000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\amb_work\\out\\landing_dock_module\\landing_dock_module.glb",
+    "bytes": 22182004,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 9000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.8625876,
+      3.9997852,
+      1.4980764
+     ],
+     "center_m": [
+      0.00020387768745422363,
+      -9.167194366455078e-05,
+      0.7492236148100346
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 9000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.8625876,
+      3.9997852,
+      1.4980764
+     ],
+     "center_m": [
+      0.00020387768745422363,
+      -9.167194366455078e-05,
+      0.7492236148100346
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\landing_dock_module\\landing_dock_module_LOD1.glb",
+      "ok": true,
+      "kb": 21476.3,
+      "objects": [
+       "landing_dock_module_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 4500,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\landing_dock_module\\landing_dock_module_LOD2.glb",
+      "ok": true,
+      "kb": 21345.8,
+      "objects": [
+       "landing_dock_module_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1800,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.7,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\amb_work\\out\\landing_dock_module\\review\\landing_dock_module_clay_34.png",
+     "C:\\Dev\\amb_work\\out\\landing_dock_module\\review\\landing_dock_module_color_34.png",
+     "C:\\Dev\\amb_work\\out\\landing_dock_module\\review\\landing_dock_module_clay_laterale.png",
+     "C:\\Dev\\amb_work\\out\\landing_dock_module\\review\\landing_dock_module_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 9000,
+ "dimensions_m": [
+  1.8625876,
+  3.9997852,
+  1.4980764
+ ],
+ "seconds": 171.5
+}

@@ -117,6 +117,8 @@ if job.get("height_mode", "withers") == "withers":
     if pct:                                          # esclude criniere e piume chiare dal dorso
         sel &= lum <= np.percentile(lum, pct)
     raw = float(np.percentile(co[sel, 2], 99.5) - lo[2]) if sel.sum() > 20 else float(hi[2] - lo[2])
+elif job.get("height_mode") == "length":            # props: misura data = lato orizzontale piu' lungo (molo, barca, sala)
+    raw = float(max(hi[0] - lo[0], hi[1] - lo[1]))
 else:
     raw = float(hi[2] - lo[2])
 s = job["height_m"] / raw
