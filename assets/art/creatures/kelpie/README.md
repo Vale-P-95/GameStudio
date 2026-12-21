@@ -33,3 +33,7 @@ Evidenze: `production/qa/evidence/creature-pipeline/kelpie-anguana-fedele/` (kel
 - **Muso** un poco più chiaro della vista (ΔE00 5,2); le altre zone 1,6–4,1.
 - La geometria della base ha il collo un filo più corto e il corpo un filo più basso della vista.
 - Le frange della criniera non hanno buchi da chiudere: i nastri sono pieni.
+
+## Scheletro (21/12/2026)
+
+`kelpie_rigged.glb`: stessa mesh del GLB statico con uno scheletro da 29 ossa (schiena, collo, testa, coda in 5 pezzi, quattro zampe da 4 ossa), pesi al massimo 4 per vertice, `rig_check` PASS. Punti di riferimento in `tools/creature_pipeline/examples/kelpie/kelpie_rig.toml`, pose di prova in `production/qa/evidence/creature-pipeline/scheletri-quadrupedi/`. Metodo in `docs/tools/creature-pipeline.md`, sezione Scheletro.

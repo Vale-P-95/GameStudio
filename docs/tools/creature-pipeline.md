@@ -200,6 +200,36 @@ Procedura ripetibile dopo la pipeline, con gli script di `.claude/skills/fedelta
 - Occhi multipli sui bulbi di Hunyuan e armi staccate dalla mano: vedi SKILL.md della skill `fedelta-riferimento`,
   paragrafo 7b, ed esempi in `assets/art/creatures/cuero/` e `assets/art/creatures/homo_salvadego/`.
 
+## Scheletro per le creature a quattro zampe (21/12/2026)
+
+`blender/rig_quadruped.py` costruisce uno scheletro da gioco sulla mesh finale e la lega. `blender/rig_pose_test.py`
+rende le pose di prova. Si eseguono le skill `blender-character-rigging` (`bind_mesh.run`, `rig_check.run`) dentro lo
+script.
+
+1. **Punti di riferimento** nel toml `examples/<id>/<id>_rig.toml`, sezione `[rig]`, in frazioni del riquadro della mesh
+   (y da 0 al muso, lato -Y, a 1 in fondo; z da 0 a terra a 1 in cima): schiena, collo, punta della testa, coda, e per
+   ogni coppia di zampe la posizione y e le altezze dei quattro giunti (spalla o anca, gomito o ginocchio, carpo o garretto,
+   nodello).
+2. **Zampe dentro il volume**: ogni giunto va al centro della sezione della zampa a quell'altezza, cercato dal basso verso
+   l'alto attorno al giunto sotto, così criniere e pancia non lo spostano. Lo scheletro è simmetrico (media delle due
+   zampe), perché le animazioni si specchino.
+3. **Rollio uniforme**: l'asse X locale di ogni osso è il +X del mondo. Una rotazione positiva attorno a X porta sempre la
+   punta in basso o all'indietro: collo +40° abbassa la testa, zampa -30° va avanti.
+4. **Pesi**: calore delle ossa con ripiego sul proxy voxel (le mesh di Hunyuan non sono chiuse), i vertici rimasti senza
+   peso prendono quelli del vicino, al massimo 4 ossa per vertice. `rig_check` profilo game deve dare PASS.
+5. **Controllo**: sovrapposizione dello scheletro su fianco, fronte e alto; pose riposo, passo, testa bassa, impennata,
+   curva e coda in Cycles; import in Godot 4.7.2 headless (29 ossa, skin presente, la testa si muove ruotando il collo).
+
+```bash
+blender -b -P tools/creature_pipeline/blender/rig_quadruped.py -- --glb assets/art/creatures/kelpie/kelpie.glb \
+  --config tools/creature_pipeline/examples/kelpie/kelpie_rig.toml --out kelpie_rig.blend --glb-out kelpie_rigged.glb
+blender -b kelpie_rig.blend -P tools/creature_pipeline/blender/rig_pose_test.py -- --out kelpie_pose.jpg
+```
+
+Ossa (nomi per Godot): `root`, `hips`, `spine_01..`, `chest`, `neck_01..`, `head`, `tail_01..`, e per ogni zampa
+`front|hind_upper|lower|foot|toe.L|.R`. Ogni creatura ha `<id>_rigged.glb` accanto al GLB statico, che resta com'era
+finché le scene di Godot non passano alla versione con lo scheletro.
+
 ## Props ed edifici con la stessa pipeline
 
 La pipeline funziona anche per i props (esempio: `assets/art/3d/environments/landing/`): `height_mode = "total"` con
