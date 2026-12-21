@@ -50,7 +50,9 @@ func test_body_follows_dodge_and_attack() -> void:
 	_player.input.dodge_pressed = true
 	await PhysicsTicks.run(self, 2)
 	assert_str(String(_animator.current)).is_equal("roll")
-	await PhysicsTicks.run(self, 40)
+	# Past the roll and its dodge-attack window, so the light is a plain thrust.
+	var wait := _player.stats.roll_time + _player.stats.dodge_attack_window
+	await PhysicsTicks.run(self, ceili(wait * 60.0) + 4)
 	_player.input.attack_light_pressed = true
 	await PhysicsTicks.run(self, 2)
 	# The first pole light is a thrust (PR C moveset).

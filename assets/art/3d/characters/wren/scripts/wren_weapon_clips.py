@@ -10,8 +10,9 @@ grip socket in Godot (weapon -Z on bone +Z, see player.tscn PoleSocket). Legs,
 hips and head come from the base clip; the spine adds the pose's twist and lean.
 Fingers close into a fist on any hand that holds something.
 
-Clips ending in _Loop loop in Godot (the importer strips the suffix)."""
-import bpy, sys, math
+Clips ending in _Loop loop in Godot (the importer strips the suffix).
+Set WREN_CLIPS_ONLY=Sling_Aim,Sling_Throw to rebuild only the clips with those prefixes."""
+import bpy, sys, math, os
 from mathutils import Matrix, Vector, Quaternion
 from bpy_extras import anim_utils
 
@@ -44,6 +45,37 @@ FLAIL_READY = P(r=(-0.12, -0.2, 0.18), rdir=V(-0.2, 0.75, 0.6), lshaft=0.18, twi
 HOOK_READY = P(r=(-0.2, -0.15, 0.15), rdir=V(0.1, 0.7, 0.7), l=(0.16, -0.22, 0.12), ldir=V(0.0, -0.4, 1.0), twist=15)
 SLING_READY = P(r=(-0.24, -0.38, 0.05), rdir=V(0.0, -1.0, 0.25), twist=5)
 XBOW_READY = P(r=(-0.12, -0.18, 0.22), rdir=V(0.0, 0.1, 1.0), lshaft=0.26, twist=10)
+
+SLING_LEFT = dict(l=(0.16, 0.16, 0.44), ldir=V(0.0, 0.2, 1.0))   # left arm points at the target
+
+
+def sling_spin(frames, revs, centre=(-0.1, 0.56, 0.0), radius=0.07, twist=18, lean=0.0, phase=0.0):
+    """Keys for a sling whirled flat above the head: the right fist circles the centre and the
+    cord (hand +Z) points outward, so the pouch sweeps a wide circle. One key per frame."""
+    keys = []
+    for f in range(frames + 1):
+        a = phase + 2.0 * math.pi * revs * f / frames
+        out = Vector((math.cos(a), 0.12, math.sin(a))).normalized()
+        c = Vector(centre)
+        keys.append((f, P(r=(c.x + radius * math.cos(a), c.y, c.z + radius * math.sin(a)), rdir=out,
+                          rfing=(0.0, -1.0, 0.0), twist=twist, lean=lean, **SLING_LEFT)))
+    return keys
+
+
+def sling_throw():
+    """From the Sling_Aim_Loop first frame: three frames of faster, wider whirl (back, right
+    side moving forward), release in front at frame 4, follow-through, back to SLING_READY."""
+    keys = []
+    for f, a, rad in ((0, 0.0, 0.07), (1, -1.6, 0.11), (2, -3.0, 0.17), (3, -4.1, 0.22)):
+        out = Vector((math.cos(a), 0.12, math.sin(a))).normalized()
+        keys.append((f, P(r=(-0.1 + rad * math.cos(a), 0.56 - 0.04 * f, rad * math.sin(a)), rdir=out,
+                          rfing=(0.0, -1.0, 0.0), twist=18 + 6 * f, **SLING_LEFT)))
+    keys += [
+        (4, P(r=(-0.12, 0.36, 0.36), rdir=V(0.0, 0.35, 1.0), l=(0.2, -0.05, 0.2), ldir=V(0.0, -0.4, 1.0), twist=-12, lean=8)),
+        (7, P(r=(-0.02, -0.08, 0.36), rdir=V(0.1, -0.6, 0.8), l=(0.2, -0.2, 0.08), ldir=V(0.0, -0.6, 1.0), twist=-20, lean=12)),
+        (11, SLING_READY)]
+    return keys
+
 
 CLIPS = [
     ('Pole_Idle_Loop', 'Sword_Idle', 40, [(0, POLE_READY)], True),
@@ -94,12 +126,13 @@ CLIPS = [
         (15, P(r=(-0.18, -0.05, 0.05), rdir=V(0.1, 0.4, 1.0), l=(0.16, -0.2, 0.12), ldir=V(0.0, -0.4, 1.0), twist=10)),
         (22, HOOK_READY)], False),
     ('Sling_Idle_Loop', 'Idle_Loop', 60, [(0, SLING_READY)], True),
-    ('Sling_Aim_Loop', 'Idle_Loop', 40, [(0, P(r=(-0.24, 0.3, -0.12), rdir=V(0.0, 0.6, -0.8), l=(0.14, 0.2, 0.42), ldir=V(0.0, 0.25, 1.0), twist=20))], True),
-    ('Sling_Throw', 'Idle_Loop', 16, [
-        (0, P(r=(-0.24, 0.3, -0.12), rdir=V(0.0, 0.6, -0.8), l=(0.14, 0.2, 0.42), ldir=V(0.0, 0.25, 1.0), twist=20)),
-        (4, P(r=(-0.28, 0.38, -0.22), rdir=V(0.0, 1.0, -0.2), l=(0.14, 0.2, 0.42), ldir=V(0.0, 0.25, 1.0), twist=28)),
-        (7, P(r=(-0.12, 0.2, 0.42), rdir=V(0.0, 0.1, 1.0), l=(0.18, -0.15, 0.1), ldir=V(0.0, -0.5, 1.0), twist=-15, lean=10)),
-        (16, SLING_READY)], False),
+    # Aim: two turns a second over the head. 24 frames = the Walk_Loop cycle, so the
+    # walking version keeps step and whirl in phase (Godot plays it on the upper body).
+    ('Sling_Aim_Loop', 'Idle_Loop', 24, sling_spin(24, -2), True),
+    ('Sling_Aim_Walk_Loop', 'Walk_Loop', 24, sling_spin(24, -2), True),
+    # Throw (0.46 s): the whirl carries on and widens for a quarter turn, the pouch is
+    # released in front at frame 4 (0.17 s), then follow-through and back to the idle grip.
+    ('Sling_Throw', 'Idle_Loop', 11, sling_throw(), False),
     ('Crossbow_Idle_Loop', 'Sword_Idle', 40, [(0, XBOW_READY)], True),
     ('Crossbow_Aim_Loop', 'Sword_Idle', 40, [(0, P(r=(-0.15, 0.1, 0.24), rdir=V(0.0, 0.0, 1.0), lshaft=0.3, twist=12))], True),
     ('Crossbow_Shoot', 'Sword_Idle', 18, [
@@ -337,7 +370,10 @@ update()
 CURL['R'] = find_curl_sign('R')
 CURL['L'] = find_curl_sign('L')
 made = []
+ONLY = [x for x in os.environ.get('WREN_CLIPS_ONLY', '').split(',') if x]
 for name, base, frames, keys, loop in CLIPS:
+    if ONLY and not any(name.startswith(o) for o in ONLY):
+        continue
     keys = [(f, dict(p, r=Vector(p['r']) if p['r'] else None, l=Vector(p['l']) if p['l'] else None)) for f, p in keys]
     bake_clip(name, base, frames, keys, loop)
     made.append(name)

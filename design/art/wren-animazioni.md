@@ -1,0 +1,90 @@
+# Wren: clip di andature, schivata e fionda (seconda ondata)
+
+> Responsabile: sessione Wren (scheletro, clip nel modello, Blender). Il codice in Godot
+> (animator, buffer, cancel, tasti, mirino, camera) resta alla sessione Prototipo.
+> Piano di riferimento: "Piano: animazioni e controlli di Wren dopo il playtest" (PR 3, 4 e 5).
+> Data: 21/12/2026.
+
+## Da dove vengono
+
+Le fonti gratuite del piano (Universal Animation Library 2 di Quaternius e Mixamo) non si
+raggiungono da questo ambiente: la rete blocca itch.io e mixamo.com. Su GitHub c'è solo la
+prima versione della libreria, cioè le 46 clip che Wren ha già.
+
+Quindi le clip nuove vengono dalla **libreria animazioni di Higgsfield** (strada A del piano):
+
+1. La mesh di Wren in posa A (`wren_static.glb`) va a `3d_rigging` con un'animazione del catalogo.
+2. Higgsfield rigga la mesh di Wren e applica la clip. Lo scheletro Meshy ha 24 ossi e niente dita.
+3. `scripts/wren_meshy_retarget.py` trasferisce la clip sugli ossi `DEF-*`. I due scheletri sono
+   adattati alla stessa mesh nella stessa posa di riposo. Per questo ogni osso copia la rotazione
+   del suo corrispondente rispetto al riposo, senza correzioni di proporzione. Il bacino si scala
+   sulla lunghezza della gamba (0,89–0,90). Le dita prendono la posa della clip vecchia
+   corrispondente.
+4. `scripts/wren_clips_assemble.py` sostituisce le clip con lo stesso nome nel modello e crea
+   `Sprint_Start`.
+5. `scripts/wren_weapon_clips.py` rifà le clip della fionda (`WREN_CLIPS_ONLY=Sling_Aim,Sling_Throw`).
+6. `scripts/wren_clips_export.py` esporta `char_wren_v01.glb`.
+
+Ogni clip è registrata in `assets/ai-generated/AI_ASSET_LOG.md`, anche le otto scartate.
+In tutto 15 clip a 8 crediti, cioè 120 crediti, dentro il budget approvato (120–190).
+
+## Le clip
+
+Tempi a 24 fps nel file. Godot le importa a 30 fps.
+
+| Clip | Fonte | Durata | Note per il codice |
+|---|---|---|---|
+| `Walk_Loop` | Quick_Walk (115) | 1,00 s, 24 frame | sul posto; **velocità di riferimento 1,28 m/s** |
+| `Jog_Fwd_Loop` | Run_02 (14) | 0,71 s | sul posto; **3,47 m/s** |
+| `Sprint_Loop` | Lean_Forward_Sprint (509) | 0,58 s | sul posto, busto in avanti; **3,86 m/s** |
+| `Sprint_Start` | fusione Idle_Loop → Sprint_Loop | 0,29 s, 7 frame | finisce esattamente sul primo frame di `Sprint_Loop` |
+| `Sprint_Stop` | Sprint_and_Sudden_Stop (531) | 0,38 s | frenata con busto all'indietro; poi fondere su `Idle_Loop` |
+| `Dodge_Left` | Stand_Dodge_3 (164) | 0,42 s | balzo laterale in guardia, sul posto (lo spostamento lo fa il codice) |
+| `Dodge_Right` | specchio di `Dodge_Left` | 0,42 s | come sopra |
+| `Dodge_Back` | Step_Back (543) | 0,38 s | passo indietro in guardia, sul posto |
+| `Dodge_Fwd` | `Dodge_Back` al contrario | 0,38 s | passo avanti, sul posto |
+| `Roll` | Roll_Dodge (158) | 0,88 s | capriola in avanti, sul posto; in piedi da circa 0,7 s |
+| `Roll_RM` | come `Roll` | 0,88 s | lo spostamento (2,1 m in avanti) sta sull'osso `root`, come la Roll_RM di prima |
+| `Sling_Aim_Loop` | pose chiave (script) | 1,00 s, 24 frame | braccio destro sopra la testa, due giri al secondo; il sinistro indica il bersaglio |
+| `Sling_Aim_Walk_Loop` | pose chiave su `Walk_Loop` | 1,00 s, 24 frame | stesso busto, gambe della camminata in fase con `Walk_Loop` |
+| `Sling_Throw` | pose chiave (script) | 0,46 s, 11 frame | parte dal primo frame di `Sling_Aim_Loop`; **rilascio al frame 4 (0,17 s)** |
+
+### Velocità di riferimento e passo allineato
+
+La velocità di riferimento è quella a cui il piede d'appoggio non scivola, già misurata sulle
+gambe di Wren. Per eliminare lo scivolamento, il codice imposta la velocità di riproduzione così:
+`time_scale = velocità reale / velocità di riferimento`.
+
+Con le velocità attuali del gioco servono questi fattori:
+
+| Andatura | Velocità del gioco | Riferimento | Fattore |
+|---|---|---|---|
+| camminata | 1,8 m/s | 1,28 m/s | 1,4× |
+| passo veloce | 4,5 m/s | 3,47 m/s | 1,3× |
+| corsa | 7,5 m/s | 3,86 m/s | 1,9× |
+
+Le gambe di Wren sono corte (bacino a 0,74 m), quindi la corsa a 7,5 m/s si vede quasi al doppio
+della velocità. **Da decidere alla sessione Prototipo:** accettare il fattore, oppure scendere a
+circa 5,5–6 m/s, dove il fattore torna sotto 1,5×.
+
+### Differenze dal piano
+
+- **Capriola 0,88 s invece di 0,55 s.** La capriola catturata dura così alla velocità naturale.
+  Sotto i 0,8 s finisce con Wren ancora a terra. Per un recupero più rapido si può aprire il cancel
+  quando Wren è in piedi (circa 0,7 s).
+- **Schivate 0,38–0,42 s invece di 0,3 s.** Sono tagliate, non accelerate, come chiede il piano.
+  Il cancel a 0,2 s resta possibile.
+- **`Dodge_Fwd` è `Dodge_Back` al contrario.** Nella libreria non c'è un passo avanti rapido: i
+  passi in guardia (Walk_Fight) durano 0,8 s. Se in gioco si nota, è la prima clip da sostituire.
+- **Fionda con pose chiave.** La libreria non ha una fionda che gira sopra la testa, e
+  Over_Shoulder_Throw è una proiezione da lotta. La strada B del piano (video più motion capture)
+  non si può fare da qui, perché nessun servizio di cattura è raggiungibile. Le pose chiave sono
+  più fitte di prima: un tasto per frame lungo la rotazione. Il pugno destro gira su un cerchio
+  sopra la testa, con la corda verso l'esterno, così la fionda appesa al pugno descrive un cerchio
+  largo. Il verso è quello giusto per il rilascio in avanti: il sasso passa sul lato destro andando
+  avanti.
+
+## Prove
+
+- Fogli di controllo (vista laterale e frontale): `production/qa/evidence/wren-animazioni/`.
+- Test del giocatore e dell'equipaggiamento in Godot: vedi la PR.

@@ -53,3 +53,25 @@ func test_attack_without_anim_uses_the_family_base_attack() -> void:
 
 func test_attack_without_family_clip_falls_back_to_the_swing() -> void:
 	assert_str(String(PlayerAnimator.attack_state(&"", &"lute"))).is_equal("attack")
+
+
+func test_gait_points_match_the_three_player_speeds() -> void:
+	var stats := PlayerStats.new()
+	assert_float(PlayerAnimator.MOVE_POINTS[&"Walk"]).is_equal(stats.stroll_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"Jog_Fwd"]).is_equal(stats.walk_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"Sprint"]).is_equal(stats.sprint_speed)
+
+
+func test_side_step_picks_its_direction() -> void:
+	var all := func(_id: StringName) -> bool: return true
+	assert_str(String(PlayerAnimator.step_state(Vector2(0, 1), all))).is_equal("step_fwd")
+	assert_str(String(PlayerAnimator.step_state(Vector2(0, -1), all))).is_equal("step_back")
+	assert_str(String(PlayerAnimator.step_state(Vector2(1, 0.2), all))).is_equal("step_right")
+	assert_str(String(PlayerAnimator.step_state(Vector2(-1, -0.2), all))).is_equal("step_left")
+
+
+func test_side_step_without_its_clip_is_a_low_dip_not_a_roll() -> void:
+	var none := func(_id: StringName) -> bool: return false
+	var id := PlayerAnimator.step_state(Vector2(1, 0), none)
+	assert_str(String(id)).is_equal(String(PlayerAnimator.STEP_FALLBACK))
+	assert_str(String(id)).is_not_equal("roll")
