@@ -1,5 +1,7 @@
 # Stati della pagina: tre proposte di resa visiva
 
+> **SUPERATO il 21/12/2026 (D-046).** Valerio ha abbandonato gli stati visivi delle creature: una sola forma, quella intera. Questo documento resta come storia delle prove (tavola 6 e prove d'inchiostro). Non produrre nuove versioni amorfe, tagliate o redatte.
+
 20 dicembre 2026 · Proposta, da approvare · Autore: sessione "Art direction"
 
 Valerio non ha capito la tavola 6 (il Bonnacon in tre stati), sia come idea sia come resa. Questo documento dice perché, e propone tre rese più leggibili. Il concetto lo ripensa la sessione trama; qui si decide solo come si vede. Meccaniche di riferimento: `design/mechanics/meccaniche-di-gioco.md` (le parti bianche sono "non scritte"; ogni riga mancante è un segnaposto con la sua categoria).

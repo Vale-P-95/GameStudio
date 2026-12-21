@@ -129,18 +129,7 @@ Scena completa a 1080p / 60 fps: **2–3 milioni di triangoli visibili**, **max 
 - **Silhouette**: test del nero pieno a 64 px. Ogni creatura ha una silhouette distinta dalle altre della stessa terra. Ogni 4 creature almeno una ha una forma impossibile da confondere (alata, serpentina, enorme).
 - **Leggibilità in combattimento**: il punto debole ha un accento d'oro. L'attacco ha un **tratto d'inchiostro** (arco d'oro) che compare 0,3–0,5 s prima del colpo. Nessuna informazione solo con il colore: sempre anche forma o movimento.
 - **Indole** (benevola / ambigua / ostile): linguaggio della postura e dei contorni. Benevola: forme tonde, contorno sottile. Ostile: spigoli, contorno spesso. Ambigua: entrambe.
-- **Gli stati della pagina** (canale colore dedicato, vedi sezione 6):
-
-| Stato | Come appare | Esempio |
-| --- | --- | --- |
-| **Intera** | Colore pieno, filo d'oro lungo i contorni, grana di pittura | Akhlut con la pagina ritrovata: orca e lupo uniti |
-| **Tagliata** | Le parti che la pagina ha dimenticato sono **bianco carta**, con bordo strappato e piccola cucitura. La creatura è incompleta e *si muove peggio*, non solo ha un aspetto diverso | Akhlut tagliato: ha solo il corpo da lupo, la parte da orca è bianca |
-| **Redatta** | Barre nere piatte su gran parte del corpo, righe da modulo; la creatura obbedisce | Guardia di Lady Ilda |
-| **Corretta** | Forme raddrizzate, grigio Cancelleria, segni rossi da correttore | Kelpie di Lady Ilda, nue |
-
-**Il bianco non è mai solo colore (idea I-39).** Le parti tagliate hanno sempre anche una trama a sottili righe parallele (tratteggio) e un bordo strappato con cucitura, così si leggono con daltonismo o poca vista; le barre nere della redazione hanno righe da modulo. La parte tagliata ha inoltre un suono di carta che si strappa quando compare o si colpisce: lo specifica la sessione audio. Canale shader: la maschera R guida sia il bianco sia il tratteggio.
-
-La regola di gioco collegata ai quattro stati è competenza della sessione meccaniche. Qui si fissa solo cosa si vede.
+- **Una sola forma per creatura: quella intera (D-046, 21/12/2026).** Le creature escono dal libro già nella loro forma definitiva. Gli stati visivi del corpo (tagliata, redatta, corretta, inchiostro amorfo) sono stati **abbandonati**: costerebbero a ogni creatura una seconda versione. Ciò che la pagina racconta (dove trovarla, come batterla, i suoi punti deboli) passa dalla pagina del Bestiario e dal gioco, non da un cambio di aspetto del corpo. Colore pieno, filo d'oro lungo i contorni, grana di pittura. Le prove sono nella storia del repository (`design/art/stati-pagina-proposte.md`, tavola 6 e prove d'inchiostro, ora superate).
 
 ### Personaggi
 
@@ -165,7 +154,7 @@ La regola di gioco collegata ai quattro stati è competenza della sessione mecca
 - **Il Bestiario è lo schermo principale.** Pagina sinistra: tavola della creatura in stile incisione (05). Sconosciuta = solo contorno; più la si studia, più si colora a mano, e la barra di progresso *è* la tavola. Pagina destra: testo e note a margine in grafia a mano.
 - **Salvare = leggere a riposo**: il gesto di girare pagina è l'animazione del salvataggio.
 - Font da valutare (licenza da verificare, solo OFL): un serif da incisione (es. IM Fell) per il testo, una grafia a mano per le note. Testo italiano con accenti e ė̈ per i nomi come Ḫumbaba.
-- Accessibilità: contrasto minimo 4,5:1 su carta, testo scalabile, ogni stato di pagina con una forma oltre al colore (tratteggio per il taglio, barre per la censura). Va controllato anche con daltonismo.
+- Accessibilità: contrasto minimo 4,5:1 su carta, testo scalabile, ogni informazione con una forma oltre al colore. Va controllato anche con daltonismo.
 - Colore: l'oro solo per ciò che si può usare, il rosso solo per la Cancelleria.
 
 ### VFX dei poteri
@@ -216,7 +205,7 @@ Texture `crt_{slug}_mask.png`, canali:
 | B | Inchiostro/oro emissivo (filo, punti deboli) |
 | A | Usura e grana di pittura |
 
-Parametro shader unico per creatura: `page_state` (0 intera, 1 tagliata, 2 redatta, 3 corretta) e `page_progress` (0–1) per la transizione. L'effetto di ritorno dell'inchiostro è una soglia di rumore che scorre dai contorni verso l'interno.
+Nessun parametro di stato per creatura (D-046): una sola forma, quella intera.
 
 ### Modello di prompt Higgsfield (da scheda a immagine)
 
@@ -258,7 +247,7 @@ Per i tre stati della stessa creatura: stesso seme e stesso prompt, cambiando so
 ## 7. Coerenza con le altre sessioni
 
 - **Test Blender del Bonnacon**: questo documento dà il criterio di verifica della sezione 2. Quando i risultati arrivano, si aggiorna solo D1 e il prompt di stile della sezione 5.
-- **Meccaniche** (`design/mechanics/`, in scrittura): servono a questa art direction i quattro stati della pagina (intera, tagliata, redatta, corretta) e come si guadagna/spende l'inchiostro. Cosa fa ciascuno stato in gioco lo decide quella sessione, qui si fissa solo come appare.
+- **Meccaniche** (`design/mechanics/`, in scrittura): serve a questa art direction come si guadagna e si spende l'inchiostro. Gli stati visivi delle creature sono abbandonati (D-046).
 - **Narrativa**: i colori firma e i motivi delle terre vengono da `regioni-e-creature.md`; se un nome o un'ambientazione cambia, si aggiorna la tabella delle terre.
 
 ## 8. Rischi e prossimi passi
@@ -308,13 +297,13 @@ Primo prototipo degli shader della variante c, in `assets/art/shaders/`, con sce
 
 | File | Cosa fa |
 | --- | --- |
-| `storybook_world.gdshader` | Materiale del mondo e delle creature: rampa a tre toni morbida, rim dorato, variazione di pigmento, e i quattro stati della pagina (intera, tagliata con bordo strappato, cucitura e tratteggio, redatta a barre, corretta in grigio). Opaco, non scrive `ALPHA` |
+| `storybook_world.gdshader` | Materiale del mondo e delle creature: rampa a tre toni morbida, rim dorato, variazione di pigmento. Una sola forma per creatura (D-046): gli stati della pagina sono stati rimossi. Opaco, non scrive `ALPHA` |
 | `ink_outline.gdshader` | Contorno a scafo rovesciato, sottile e a spessore variabile, che cresce con la distanza fino a un massimo |
 | `paper_post.gdshader` | Un passaggio a schermo intero: pigmento nelle ombre, grana di carta, tinta carta, vignettatura |
 
-Convenzione della maschera di pagina, nei colori dei vertici (il bianco predefinito non ha effetto): **R = 0** parte dimenticata dalla pagina, **B = 0** parte coperta dalle barre. Questo sostituisce il canale texture ipotizzato nella sezione 5 finché non serve la precisione di una texture: stesso significato, meno costo.
+Convenzione della maschera di pagina nei colori dei vertici: **rimossa** insieme agli stati (D-046); i colori dei vertici sono liberi.
 
-Stato della verifica: gli shader compilano in Godot 4.7.2, la scena gira e i quattro stati si distinguono a colpo d'occhio nelle immagini.
+Stato della verifica: gli shader compilano in Godot 4.7.2, la scena gira. I quattro stati della pagina, verificati qui, sono poi stati rimossi (D-046).
 
 **Misure sulla GTX 1660 Super** (1920×1061, vsync spento, 600 fotogrammi, media di 2 esecuzioni, scena con 6000 canne, 14 capanne e una torre):
 
