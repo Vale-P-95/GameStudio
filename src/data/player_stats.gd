@@ -35,7 +35,10 @@ extends Resource
 @export var stamina_regen: float = 30.0
 ## Seconds after spending before regeneration starts.
 @export var stamina_regen_delay: float = 0.8
+## Stamina per second while sprinting in combat.
 @export var sprint_cost_per_second: float = 15.0
+## Out of combat (no creature has spotted Wren) sprinting is free (I-47).
+@export var sprint_free_out_of_combat: bool = true
 @export var dodge_cost: float = 20.0
 @export var jump_cost: float = 5.0
 
