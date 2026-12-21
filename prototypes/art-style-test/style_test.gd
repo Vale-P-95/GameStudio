@@ -41,6 +41,7 @@ var _show_models: bool = false
 var _env: Environment
 var _sun: DirectionalLight3D
 var _quality_high: bool = true
+var _bench_quality_high: bool = false
 var _cam_radius: float = 9.0
 var _cam_center: Vector3 = Vector3(0.0, 1.5, 4.0)
 
@@ -72,6 +73,8 @@ func _ready() -> void:
 			_screenshot_path = arg.get_slice("=", 1)
 			_screenshot_wait = 8
 			_auto_orbit = false
+		elif arg == "--bench-quality=high":
+			_bench_quality_high = true
 		elif arg == "--quality=off":
 			_apply_quality(false)
 		elif arg.begins_with("--orbit="):
@@ -110,7 +113,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 ## Livello di qualità grafica (D-026, aumento moderato del 21/12/2026). `high` = ombre morbide su atlas 4096,
-## MSAA 2x, anisotropico 8x, SSAO media e bagliore leggero sull'oro. `false` = valori di partenza (misurati il 20/12).
+## MSAA 2x, anisotropico 8x, bagliore leggero sull'oro (SSAO tolta dopo la misura). `false` = valori di partenza (misurati il 20/12).
 ## Misura: il benchmark confronta la configurazione 3 (partenza) con la 4 (qualità alta) sullo stesso percorso.
 func _apply_quality(high: bool) -> void:
 	_quality_high = high
@@ -122,7 +125,8 @@ func _apply_quality(high: bool) -> void:
 	var vp: Viewport = get_viewport()
 	vp.msaa_3d = Viewport.MSAA_2X if high else Viewport.MSAA_DISABLED
 	vp.anisotropic_filtering_level = Viewport.ANISOTROPY_8X if high else Viewport.ANISOTROPY_DISABLED
-	_env.ssao_enabled = high
+	# SSAO tolto il 21/12/2026: misurato +2,35 ms con tutto il resto (soglia +2 ms); si riprova solo se resta margine
+	_env.ssao_enabled = false
 	_env.ssao_radius = 1.2
 	_env.ssao_intensity = 1.4
 	_env.ssao_power = 1.6
@@ -411,7 +415,7 @@ func _build_post() -> void:
 
 
 # Benchmark: cinque configurazioni, 600 fotogrammi ciascuna dopo 60 di riscaldamento (`--bench-frames=N` per cambiarli).
-# 0 materiale standard, 1 libro, 2 libro + contorno, 3 libro + contorno + grana di carta, 4 = tutto più qualità alta (ombre morbide, MSAA 2x, SSAO, bagliore).
+# 0 materiale standard, 1 libro, 2 libro + contorno, 3 libro + contorno + grana di carta, 4 = tutto più qualità alta (ombre morbide, MSAA 2x, bagliore). Con `--bench-quality=high` anche le configurazioni 0-3 girano a qualità alta.
 func _start_benchmark() -> void:
 	_auto_orbit = false
 	_bench_results.clear()
@@ -425,7 +429,7 @@ func _enter_bench_config(config: int) -> void:
 	_set_world_material(config >= 1)
 	_set_outline(config >= 2)
 	_post.visible = config >= 3
-	_apply_quality(config >= 4)
+	_apply_quality(config >= 4 or _bench_quality_high)
 
 
 func _bench_step(delta: float) -> void:
