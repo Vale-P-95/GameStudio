@@ -45,6 +45,17 @@ const CLIPS := {
 	&"use": &"Interact",
 	&"bow": &"Crouch_Idle",
 }
+## Directional side steps (piano animazioni e controlli, PR 4). Added to the
+## tree only when Wren's .glb has the clip; until then the step shows a quick
+## low dip instead of a roll squeezed into a quarter second.
+const STEP_CLIPS := {
+	&"step_fwd": &"Dodge_Fwd",
+	&"step_back": &"Dodge_Back",
+	&"step_left": &"Dodge_Left",
+	&"step_right": &"Dodge_Right",
+}
+## Shown for a side step without its own clip.
+const STEP_FALLBACK := &"skid"
 ## Clips that loop while their state lasts.
 const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Sling_Aim"]
 ## Grip idle of each weapon family: shown standing still and on guard.
@@ -58,8 +69,12 @@ const FAMILY_IDLES := {
 	&"sling": &"Sling_Idle",
 	&"crossbow": &"Crossbow_Idle",
 }
-## Blend points of the "move" state: clip -> ground speed in m/s.
+## Blend points of the "move" state: clip -> ground speed in m/s. The three
+## gaits match the player's speeds: slow walk (C), normal pace, sprint.
 const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 7.5}
+## The .glb names these clips Walk_Loop, Jog_Fwd_Loop and Sprint_Loop: Godot
+## strips the _Loop suffix on import and loops them. New cycles from the Wren
+## session replace them under the same names (piano animazioni, PR 3).
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
 const DEFAULT_TIMES := {&"jump": 0.25, &"land": 0.3, &"skid": 0.2, &"hit": 0.33}
 const XFADE := 0.1
@@ -159,7 +174,10 @@ func _end_one_shot(id: StringName) -> void:
 func _on_state_changed(state: Player.State) -> void:
 	match state:
 		Player.State.DODGE:
-			play_one_shot(&"roll", player.dodge_duration())
+			var id := &"roll"
+			if player.dodge_is_step():
+				id = step_state(player.dodge_local_direction(), _machine.has_node)
+			play_one_shot(id, player.dodge_duration())
 		Player.State.HURT:
 			play_one_shot(&"hit", player.stats.hurt_time)
 		Player.State.DEAD:
@@ -217,6 +235,17 @@ static func attack_state(anim: StringName, family: StringName) -> StringName:
 	return family_attack if CLIPS.has(family_attack) else &"attack"
 
 
+## The animation state for a side step toward `local` (x right, y forward):
+## its directional clip when the tree has it, else the low-dip fallback.
+static func step_state(local: Vector2, has_state: Callable) -> StringName:
+	var id := &"step_fwd"
+	if absf(local.x) > absf(local.y):
+		id = &"step_right" if local.x > 0.0 else &"step_left"
+	elif local.y < 0.0:
+		id = &"step_back"
+	return id if has_state.call(id) else STEP_FALLBACK
+
+
 ## The grip idle clip for a weapon family, or `fallback` for none.
 static func idle_clip(family: StringName, fallback: StringName) -> StringName:
 	return FAMILY_IDLES.get(family, fallback)
@@ -243,6 +272,9 @@ func _build_tree() -> void:
 	var move := AnimationNodeBlendSpace1D.new()
 	move.min_space = 0.0
 	move.max_space = 8.0
+	# Keeps the gait cycles in step while blending, so the feet do not stutter
+	# when Wren speeds up from walk to jog to sprint.
+	move.sync = true
 	for clip: StringName in MOVE_POINTS:
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = clip
@@ -258,6 +290,12 @@ func _build_tree() -> void:
 			_guard_node = anim
 	var ids: Array[StringName] = [&"move"]
 	ids.append_array(CLIPS.keys())
+	for id: StringName in STEP_CLIPS:
+		if animation_player.has_animation(STEP_CLIPS[id]):
+			var step := AnimationNodeAnimation.new()
+			step.animation = STEP_CLIPS[id]
+			_machine.add_node(id, step)
+			ids.append(id)
 	for from in ids:
 		for to in ids:
 			if from != to:

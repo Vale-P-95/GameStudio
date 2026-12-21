@@ -1,0 +1,20 @@
+# Cuero (Chiloe'): pelle viva piatta di circa 3 m di lunghezza, quattro occhi rossi sul dorso, bordo di artigli.
+# Base fedele (D-051): Hunyuan 3.1 Pro da 4 viste riprese da 25 gradi, 500k, PBR; GLB grezzo fuori dal repo.
+# Altezza: la base e' lunga 1,081 e alta 0,308; per 3 m di lunghezza l'altezza totale e' circa 0,85 m (lobo alzato).
+id = "cuero"
+name = "Cuero"
+glb = "cuero.glb"
+height_m = 0.85
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 90000
+protect_density = 1.8
+protect_boxes = [ [0.0, 0.0, 0.0, 1.0, 0.35, 1.0] ]   # lobo anteriore con gli occhi
+bake_res = 4096
+head_density = 2.5
+head_frac = 0.3
+head_axis = "y"
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []

@@ -36,7 +36,7 @@ extends Resource
 @export var dodge_cooldown: float = 0.15
 ## Roll without lock-on (mossa 26).
 @export var roll_distance: float = 4.0
-@export var roll_time: float = 0.45
+@export var roll_time: float = 0.55
 @export var roll_iframes: float = 0.25
 @export var roll_cost: float = 20.0
 

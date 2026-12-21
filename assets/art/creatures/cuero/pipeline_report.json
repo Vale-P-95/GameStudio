@@ -1,0 +1,359 @@
+{
+ "id": "cuero",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 12.2,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499998,
+    "welded_verts": 60586,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 2.7555,
+    "height_total_m": 0.85,
+    "tris_high": 499998,
+    "dimensions_m": [
+     0.986,
+     1.081,
+     0.308
+    ],
+    "seconds": 9.8
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.3,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499998,
+    "tris_low": 89226,
+    "opposite_face_edges": 1061,
+    "protected_faces_before": 142972,
+    "ratio_protected": 0.324,
+    "ratio_rest": 0.1223,
+    "edges": 133839,
+    "seconds": 5.3
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 10.8,
+   "result": {
+    "head_faces": 32458,
+    "scala_testa": 0.807,
+    "densita_testa_su_corpo": 2.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 138.7,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.0824,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Cuero_N.png",
+     "basecolor": "//..\\textures\\T_Cuero_BC.png",
+     "roughness": "//..\\textures\\T_Cuero_R.png",
+     "ao": "//..\\textures\\T_Cuero_AO.png"
+    },
+    "saved": "C:\\Dev\\hc_work\\out\\cuero\\_work\\cuero_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "material": "M_Cuero",
+    "maps": {
+     "basecolor": "T_Cuero_BC.png",
+     "roughness": "T_Cuero_R.png",
+     "ao": "T_Cuero_AO.png",
+     "normal": "T_Cuero_N.png"
+    },
+    "assigned": [
+     "cuero"
+    ],
+    "saved": "C:\\Dev\\hc_work\\out\\cuero\\_work\\cuero_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.0,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Cuero"
+    ],
+    "images": [
+     "//textures\\T_Cuero_AO.png",
+     "//textures\\T_Cuero_BC.png",
+     "//textures\\T_Cuero_N.png",
+     "//textures\\T_Cuero_R.png"
+    ],
+    "tris": 89226
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 6.3,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0002,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cuero": {
+      "verts": 44613,
+      "faces": 89226,
+      "tris": 89226,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.66,
+      "uv_coverage_pct": 21.3
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cuero": {
+      "LOD0": 89226,
+      "LOD1": 44612,
+      "LOD2": 17844
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\hc_work\\out\\cuero\\cuero.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\hc_work\\out\\cuero\\cuero.glb",
+      "ok": true,
+      "kb": 40537.3,
+      "objects": [
+       "cuero"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 89226,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\hc_work\\out\\cuero\\cuero.glb",
+    "bytes": 41510188,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 89226,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.717487,
+      2.9778595,
+      0.8497607
+     ],
+     "center_m": [
+      -0.00017279386520385742,
+      -9.775161743164062e-06,
+      0.42503904902696377
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 89226,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.717487,
+      2.9778595,
+      0.8497607
+     ],
+     "center_m": [
+      -0.00017279386520385742,
+      -9.775161743164062e-06,
+      0.42503904902696377
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\hc_work\\out\\cuero\\cuero_LOD1.glb",
+      "ok": true,
+      "kb": 38464.1,
+      "objects": [
+       "cuero_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 44612,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\hc_work\\out\\cuero\\cuero_LOD2.glb",
+      "ok": true,
+      "kb": 37437.6,
+      "objects": [
+       "cuero_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 17844,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.0,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_clay_34.png",
+     "C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_color_34.png",
+     "C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_clay_laterale.png",
+     "C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 89226,
+ "dimensions_m": [
+  2.717487,
+  2.9778595,
+  0.8497607
+ ],
+ "seconds": 205.0
+}
