@@ -1,0 +1,150 @@
+## Plays a creature's skeletal clips from its state (design: animazioni
+## delle creature, ondata 2). Child of a Creature; finds the AnimationPlayer
+## inside `Visual/Model` and adds `library` to it.
+##
+## The library holds six clips with fixed names: Idle, Walk, Run (looping)
+## and Attack, Hit, Yield (one-shot). The Attack clip is time-scaled so its
+## contact frame lands when the hitbox turns on (end of the windup).
+class_name CreatureAnimator
+extends Node
+
+const LIBRARY := &"creature"
+const IDLE := &"Idle"
+const WALK := &"Walk"
+const RUN := &"Run"
+const ATTACK := &"Attack"
+const HIT := &"Hit"
+const YIELD := &"Yield"
+
+@export var library: AnimationLibrary
+## Ground speed (m/s) at which the Walk clip's feet do not slide.
+@export var walk_speed: float = 1.2
+## Ground speed (m/s) at which the Run clip's feet do not slide.
+@export var run_speed: float = 4.0
+## Below this speed the creature stands.
+@export var idle_threshold: float = 0.15
+## Fraction of the Attack clip where the blow connects.
+@export_range(0.05, 0.95) var attack_contact: float = 0.4
+## Crossfade between clips, seconds.
+@export var blend_time: float = 0.2
+
+var _player: AnimationPlayer
+var _creature: Creature
+var _one_shot := &""
+
+
+func _ready() -> void:
+	_creature = get_parent() as Creature
+	_player = _find_player()
+	if _creature == null or _player == null or library == null:
+		push_warning("CreatureAnimator: missing creature, model AnimationPlayer or library")
+		set_physics_process(false)
+		return
+	if not _creature.is_node_ready():
+		# Children are ready before the parent fills its @onready fields.
+		set_physics_process(false)
+		await _creature.ready
+		set_physics_process(true)
+	if not _player.has_animation_library(LIBRARY):
+		_player.add_animation_library(LIBRARY, library)
+	_creature.animated = true
+	_creature.attack_started.connect(_on_attack_started)
+	_creature.resolve.damaged.connect(_on_damaged)
+	_creature.resolve.posture_broken.connect(_play_one_shot.bind(HIT, 1.0))
+	_creature.resolve.yielded.connect(_play_one_shot.bind(YIELD, 1.0))
+	if _creature.has_signal(&"bowed_back"):
+		_creature.connect(&"bowed_back", _play_one_shot.bind(YIELD, 1.0))
+	if _creature.has_signal(&"offended"):
+		_creature.connect(&"offended", _clear_one_shot)
+	_player.animation_finished.connect(_on_animation_finished)
+	_play(IDLE, 1.0)
+
+
+func _physics_process(_delta: float) -> void:
+	if _one_shot == YIELD or (_one_shot != &"" and _player.is_playing()):
+		return
+	_one_shot = &""
+	var v := _creature.velocity
+	var speed := Vector2(v.x, v.z).length()
+	var clip := locomotion_clip(speed, idle_threshold, walk_speed, run_speed)
+	_play(clip, locomotion_scale(clip, speed, walk_speed, run_speed))
+
+
+## Idle, Walk or Run for a ground speed: Run past the midpoint of the two
+## natural speeds.
+static func locomotion_clip(
+	speed: float, idle_below: float, walk_natural: float, run_natural: float
+) -> StringName:
+	if speed < idle_below:
+		return IDLE
+	if speed < (walk_natural + run_natural) * 0.5:
+		return WALK
+	return RUN
+
+
+## Playback speed that keeps the feet planted, clamped to stay readable.
+static func locomotion_scale(
+	clip: StringName, speed: float, walk_natural: float, run_natural: float
+) -> float:
+	match clip:
+		WALK:
+			return clampf(speed / walk_natural, 0.6, 1.8)
+		RUN:
+			return clampf(speed / run_natural, 0.6, 1.8)
+	return 1.0
+
+
+## Playback speed that brings the contact frame to the end of `windup`.
+static func attack_scale(clip_length: float, contact: float, windup: float) -> float:
+	if windup <= 0.0:
+		return 1.0
+	return clampf(clip_length * contact / windup, 0.5, 3.0)
+
+
+func _on_attack_started(attack: AttackData) -> void:
+	var length := library.get_animation(ATTACK).length
+	_play_one_shot(ATTACK, attack_scale(length, attack_contact, attack.windup))
+
+
+func _on_damaged(_info: DamageInfo) -> void:
+	if _creature.is_attacking() or _one_shot == YIELD:
+		return
+	_play_one_shot(HIT, 1.0)
+
+
+func _play_one_shot(clip: StringName, speed: float) -> void:
+	_one_shot = clip
+	_player.stop()
+	_play(clip, speed)
+
+
+func _clear_one_shot() -> void:
+	_one_shot = &""
+
+
+func _on_animation_finished(anim: StringName) -> void:
+	if anim == _full(YIELD):
+		return
+	if anim == _full(_one_shot):
+		_one_shot = &""
+
+
+func _play(clip: StringName, speed: float) -> void:
+	var full := _full(clip)
+	if _player.current_animation == full:
+		_player.speed_scale = speed
+		return
+	_player.play(full, blend_time)
+	_player.speed_scale = speed
+
+
+static func _full(clip: StringName) -> StringName:
+	return StringName("%s/%s" % [LIBRARY, clip])
+
+
+func _find_player() -> AnimationPlayer:
+	var model := get_parent().get_node_or_null("Visual/Model")
+	if model == null:
+		return null
+	var found := model.find_children("*", "AnimationPlayer", true, false)
+	return found[0] as AnimationPlayer if not found.is_empty() else null

@@ -5,7 +5,9 @@
 [ext_resource type="Script" path="res://src/gameplay/components/resolve_component.gd" id="3_resolve"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="4_hitbox"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
-[ext_resource type="PackedScene" path="res://assets/art/creatures/kappa/kappa.glb" id="6_model"]
+[ext_resource type="PackedScene" path="res://assets/ai-generated/rigs/kappa_rigged.glb" id="6_model"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="7_anim"]
+[ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/kappa_clips.res" id="8_clips"]
 
 [sub_resource type="CylinderShape3D" id="Shape_body"]
 height = 1.1
@@ -60,3 +62,10 @@ shape = SubResource("Shape_hurt")
 script = ExtResource("3_resolve")
 
 [node name="BTPlayer" type="BTPlayer" parent="."]
+
+[node name="CreatureAnimator" type="Node" parent="."]
+script = ExtResource("7_anim")
+library = ExtResource("8_clips")
+walk_speed = 1.4
+run_speed = 3.5
+attack_contact = 0.45
