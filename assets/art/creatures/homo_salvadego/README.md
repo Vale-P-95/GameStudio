@@ -51,3 +51,11 @@ piani, volto in stile c, occhi vista/render, `homo_salvadego_colori.md`).
 - **ΔE00** (21/12): pelle 1,1, barba 1,0, pelo del torso 2,1, cintura 1,9, mano 3,7, clava 2,8, pelo delle gambe 3,4,
   piedi 4,0.
 - LOD0: 3 coppie di facce dorso a dorso nascoste (avviso QA, non errore).
+
+## Sopracciglia morbide (21/12)
+
+Le sopracciglia erano una frangia di punte sottili, scure con le cime chiare, che in gioco facevano un bordo seghettato
+sopra gli occhi. `scripts/05_ciocche_e_punte_via_dal_volto.py` toglie le punte che stanno davanti alla palpebra (due
+passate, la seconda con raggi dal basso); `scripts/07_sopracciglia_lisce.py` liscia il bordo sotto le sopracciglia;
+`scripts/06_sopracciglia_morbide.py` le ridipinge come due masse morbide del loro colore e riporta a pelle le ciocche
+grigie dipinte su naso e guance. Resta qualche scaglia chiara sulle palpebre. Export e QA PASS sui tre LOD.
