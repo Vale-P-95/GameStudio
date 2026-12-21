@@ -13,8 +13,15 @@ func _sickle() -> Weapon:
 	return weapon
 
 
+## The punt pole built from its parts, as after a change at the bench.
+func _modular_pole() -> Weapon:
+	var weapon: Weapon = (load(PUNT_POLE) as Weapon).duplicate()
+	weapon.hero_scene = null
+	return weapon
+
+
 func test_punt_pole_builds_haft_head_and_binding() -> void:
-	var model := WeaponVisual.build(load(PUNT_POLE))
+	var model := WeaponVisual.build(_modular_pole())
 	assert_object(model.get_node_or_null("Haft")).is_not_null()
 	assert_object(model.get_node_or_null("Head")).is_not_null()
 	assert_object(model.get_node_or_null("Binding")).is_not_null()
@@ -22,7 +29,7 @@ func test_punt_pole_builds_haft_head_and_binding() -> void:
 
 
 func test_head_sits_on_the_haft_head_socket() -> void:
-	var model := WeaponVisual.build(load(PUNT_POLE))
+	var model := WeaponVisual.build(_modular_pole())
 	var socket := model.get_node("Haft").find_child("HeadSocket") as Node3D
 	var head := model.get_node("Head") as Node3D
 	assert_vector(head.position).is_equal_approx(socket.position, Vector3.ONE * 0.001)
@@ -96,3 +103,29 @@ func test_a_hero_model_replaces_the_parts() -> void:
 	assert_object(model.get_node_or_null("Haft")).is_null()
 	assert_bool(model.is_in_group(WeaponVisual.GROUP)).is_true()
 	model.free()
+
+
+func test_stock_punt_pole_shows_the_whole_model() -> void:
+	var model := WeaponVisual.build(load(PUNT_POLE))
+	assert_object(model.get_node_or_null("Hero")).is_not_null()
+	assert_object(model.get_node_or_null("Haft")).is_null()
+	model.free()
+
+
+func test_a_changed_part_or_a_graft_brings_the_parts_back() -> void:
+	var changed: Weapon = (load(PUNT_POLE) as Weapon).duplicate()
+	changed.head = load(PARTS + "head_sickle.tres")
+	assert_bool(changed.shows_hero()).is_false()
+	var model := WeaponVisual.build(changed)
+	assert_object(model.get_node_or_null("Haft")).is_not_null()
+	assert_object(model.get_node_or_null("Hero")).is_null()
+	model.free()
+	var grafted: Weapon = (load(PUNT_POLE) as Weapon).duplicate()
+	grafted.grafts = [Graft.new()]
+	assert_bool(grafted.shows_hero()).is_false()
+
+
+func test_hero_without_stock_parts_always_shows() -> void:
+	var weapon := _sickle()
+	weapon.hero_scene = (load(PUNT_POLE) as Weapon).hero_scene
+	assert_bool(weapon.shows_hero()).is_true()

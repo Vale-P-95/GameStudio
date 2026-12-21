@@ -17,6 +17,25 @@ const MAX_GRAFTS := 3
 ## on +Y). When set it is shown instead of the parts; stats still come from the
 ## parts.
 @export var hero_scene: PackedScene
+## Stock parts of the hero model. The hero model shows only while the weapon
+## still has exactly these parts and no grafts; once a part changes at the
+## bench it is built from its parts again. Leave all three empty to always
+## show the hero model.
+@export var hero_head: WeaponPart
+@export var hero_haft: WeaponPart
+@export var hero_binding: WeaponPart
+
+
+## True when the whole-weapon model stands in for the parts.
+func shows_hero() -> bool:
+	if hero_scene == null:
+		return false
+	if hero_head == null and hero_haft == null and hero_binding == null:
+		return true
+	for graft in grafts:
+		if graft != null:
+			return false
+	return head == hero_head and haft == hero_haft and binding == hero_binding
 
 
 ## Lists what is wrong with the assembly. Empty means valid.

@@ -68,6 +68,27 @@ msgstr "The {creature} runs back to its lair."
 msgid "UI.BESTIARY.COMFORT"
 msgstr "Comfort"
 
+msgid "UI.BESTIARY.MAP"
+msgstr "Map"
+
+msgid "UI.MAP.KIND_SHELTER"
+msgstr "Shelter"
+
+msgid "UI.MAP.KIND_GROVE"
+msgstr "Grove"
+
+msgid "UI.MAP.KIND_WATER"
+msgstr "Pond"
+
+msgid "UI.MAP.KIND_STONE"
+msgstr "Standing stone"
+
+msgid "UI.MAP.KIND_LAIR"
+msgstr "Lair"
+
+msgid "UI.MAP.KIND_BRIDGE"
+msgstr "Bridge"
+
 msgid "UI.PRESETS.TITLE"
 msgstr "Before you go"
 
