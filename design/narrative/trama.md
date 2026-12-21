@@ -8,7 +8,7 @@ Questa scheda è la trama di base. Lo sviluppo è nelle sei schede numerate: bib
 
 ## Premessa
 
-In questo mondo l’inchiostro vivo affiora dalla terra in pochi luoghi, e lì prende vita qualcosa di vero ma senza forma. Chi lo incontra racconta ciò che ha visto, e il racconto gli dà forma: la creatura diventa ciò che di lei si tramanda. Finché una storia è raccontata a voce, la creatura vive e cambia con lei. Secoli fa un uomo scoprì che una storia fissata con l’**inchiostro vivo** non cambia più, e che ciò che è scritto si può chiudere in un libro. Quel libro è il Bestiario.
+In questo mondo l’inchiostro vivo affiora dalla terra in pochi luoghi, e lì nascono le creature, già con la loro forma. Chi le incontra racconta ciò che ha visto, e i racconti insegnano alla gente dove stanno, cosa temono e come viverci accanto. Secoli fa un uomo scoprì che un racconto scritto con l’**inchiostro vivo** lega la creatura alla pagina, e che ciò che è scritto si può chiudere in un libro. Quel libro è il Bestiario.
 
 Il giocatore è l’apprendista dell’ultima Compilatrice, la donna che teneva legato il Bestiario con la propria voce. La notte in cui lei muore, il libro si sfalda e le creature tornano nel mondo. Il protagonista parte per riportarle indietro, e lungo la strada scopre tre cose, una per atto:
 
@@ -20,7 +20,7 @@ Il giocatore è l’apprendista dell’ultima Compilatrice, la donna che teneva 
 
 ### Temi
 
-- **Chi ha il diritto di scrivere la storia di un altro.** Una creatura ridotta a “bestia pericolosa” diventa solo quello. Conoscerla per intero la cambia, e cambia chi la conosce.
+- **Chi ha il diritto di scrivere la storia di un altro.** Di una creatura ridotta a “bestia pericolosa” la gente non sa più altro, e la tratta solo da mostro. Conoscerla per intero cambia come ci si vive accanto, e cambia chi la conosce.
 - **Conoscere prima di cacciare.** Il giocatore vince meglio se studia, ascolta e ricostruisce la storia vera della creatura.
 - **Essere scritti e scegliere lo stesso.** La pagina del protagonista ha l’ultima riga vuota: il finale è il momento in cui quella riga viene scritta.
 
@@ -46,11 +46,11 @@ Oggi la Cancelleria è vecchia e stanca. Governa per abitudine, e quasi nessuno 
 
 Queste regole reggono tutta la trama e non hanno eccezioni.
 
-**Regola d’origine: prima la creatura, poi il racconto.** Le creature nascono dalle sorgenti di inchiostro vivo, senza forma. I racconti della gente sono testimonianze, e danno loro aspetto, abitudini e punto debole. Dettaglio in [bibbia-narrativa.md](bibbia-narrativa.md), “Come nasce una creatura”.
+**Regola d’origine: prima la creatura, poi il racconto.** Le creature nascono dalle sorgenti di inchiostro vivo già con la loro forma. I racconti della gente sono testimonianze: dicono dove stanno, cosa fanno, cosa temono. Non le cambiano (D-046). Dettaglio in [bibbia-narrativa.md](bibbia-narrativa.md), “Come nasce una creatura”.
 
-1. **Ciò che è raccontato vive, ciò che è scritto resta fermo.** Un racconto a voce cambia con chi lo dice. Una pagina in inchiostro vivo fissa la creatura così com’è descritta.
-2. **Quello che la pagina dice di te, diventi.** Una creatura che esce dal libro ha solo ciò che la sua pagina contiene. Se la pagina dice soltanto “feroce”, esce soltanto feroce. Vale anche al contrario: se la pagina dice che puoi dubitare e scegliere, puoi.
-3. **Una pagina incompleta non è falsa, è mutilata.** I Compilatori non hanno inventato nulla: hanno tagliato. Completare la pagina con il racconto intero restituisce alla creatura la sua natura completa, che può restare pericolosa.
+1. **Ciò che è raccontato vive, ciò che è scritto resta fermo.** Un racconto a voce cambia con chi lo dice. Una pagina in inchiostro vivo lega la creatura e la toglie dal mondo.
+2. **La pagina dice ciò che si sa di te.** Una creatura esce dal libro intera, com’era quando è entrata: la pagina non la cambia. Ma se la pagina dice soltanto “feroce”, è tutto ciò che la gente sa di lei. Per le persone scritte è diverso: sono fatte dalla pagina, quindi sono ciò che la pagina dice. Se la pagina dice che puoi dubitare e scegliere, puoi.
+3. **Una pagina incompleta non è falsa, è mutilata.** I Compilatori non hanno inventato nulla: hanno tagliato. Completare la pagina con il racconto intero restituisce ciò che si sapeva della creatura: dove trovarla, come affrontarla, come viverci accanto. La creatura può restare pericolosa.
 4. **Leggere lega, scucire libera.** Una persona viva deve leggere il Bestiario ad alta voce, pagina per pagina, per tenere legato l’inchiostro: è il compito della Compilatrice. Una pagina esce dal libro solo se nessuno la legge più, o se qualcuno ne taglia la cucitura.
 5. **Nessuna voce può leggere la propria pagina.** A chi è scritto nel libro, la propria pagina appare bianca.
 6. **Scrivere una persona costa la voce di chi la scrive.** L’inchiostro di una persona scritta è la voce di chi l’ha scritta. Per questo nessuno lo fa, tranne due persone in tutta la storia.
@@ -115,14 +115,14 @@ La storia principale vive in cinque figure. I nomi sono segnaposto.
 | Personaggio | Ruolo | Cosa vuole | Cosa nasconde |
 | --- | --- | --- | --- |
 | **La Compilatrice** (Neride Auvenn) | Maestra del protagonista, muore nel prologo. Resta presente come voce delle pagine e nelle sue minute | Rimediare: negli ultimi anni completava di nascosto le pagine mutilate | Da giovane ha catalogato creature come tutti i Compilatori. È morta perché ha scritto il protagonista |
-| **L’archivista** (Tessel) | Figura grigia: alleata, rivale o nemica secondo le scelte del giocatore | Restituire i Custodi alle loro terre. Viene da una terra che ha perso i suoi | La notte della morte della Compilatrice ha tagliato il filo della rilegatura. Non sapeva che le creature sarebbero uscite mutilate |
+| **L’archivista** (Tessel) | Figura grigia: alleata, rivale o nemica secondo le scelte del giocatore | Restituire i Custodi alle loro terre. Viene da una terra che ha perso i suoi | La notte della morte della Compilatrice ha tagliato il filo della rilegatura. Non sapeva che nessuno avrebbe più saputo come trattarle |
 | **Il Correttore** (Ostrand) | Antagonista umano. Alto funzionario della Cancelleria, incaricato di “correggere” le pagine | Ricatturare le creature con descrizioni più dure e usarle come forza della Cancelleria | Vuole diventare la nuova voce del libro e scucire la prima pagina. Dalla fine dell’atto I sa che il protagonista è una pagina, e lo lascia lavorare |
 | **L’Autore** | Antagonista finale. Fondatore della Cancelleria, il primo a usare l’inchiostro vivo | Che niente cambi più | Si è scritto nella prima pagina del Bestiario per non morire. È diventato ciò che ha scritto di sé |
 | **La creatura guida** | Una creatura benevola antica (candidata: il Simurgh del piano del bestiario) | Che qualcuno ricordi le storie intere | Conosce la natura del protagonista dal primo incontro. Glielo dice per enigmi, e lui non capisce |
 
 ### Il Correttore
 
-È un uomo educato, convinto di fare ordine. Per lui una creatura libera è un errore di copiatura. Riscrive le pagine ricatturate togliendo altre righe: le sue **creature corrette** escono ancora più povere e più feroci, e obbediscono. Le concede ai signori locali in cambio di fedeltà. Così il giocatore lo incontra in ogni terra anche quando lui non c’è.
+È un uomo educato, convinto di fare ordine. Per lui una creatura libera è un errore di copiatura. Riscrive le pagine ricatturate togliendo altre righe, e ad alcune creature mette un sigillo rosso: le sue **creature corrette** hanno lo stesso aspetto di prima, ma obbediscono a chi tiene il sigillo. Le concede ai signori locali in cambio di fedeltà. Così il giocatore lo incontra in ogni terra anche quando lui non c’è.
 
 Non è un mostro: ha ragione sul fatto che alcune creature uccidono, e che la gente ha paura. Ha torto sul rimedio.
 
@@ -162,14 +162,14 @@ Le creature non sono buone o cattive perché lo dice un contatore: lo sono per i
 
 | Tipo | Chi sono | Come tornano nel libro | Ruolo nella storia |
 | --- | --- | --- | --- |
-| **Benevole** | Custodi che nel mito proteggono, guidano o insegnano. Hanno conservato sé stesse anche da mutilate | Con una prova: il giocatore dimostra di conoscerle. Alcune tornano di loro volontà | Mentori e testimoni. Riconoscono il protagonista come uno di loro e seminano gli indizi del primo twist |
+| **Benevole** | Custodi che nel mito proteggono, guidano o insegnano. Sono benevole fin da quando escono, ma la gente le teme perché la pagina dice solo il pericolo | Con una prova: il giocatore dimostra di conoscerle. Alcune tornano di loro volontà | Mentori e testimoni. Riconoscono il protagonista come uno di loro e seminano gli indizi del primo twist |
 | **Neutre** | Creature che non cercano l’uomo: stanno nel loro ambiente e reagiscono se disturbate o offese | Con un patto, un enigma, un servizio o un inseguimento. Lo scontro è possibile ma è la via peggiore | Mostrano che “riportarle indietro” non è sempre giusto: molte non fanno male a nessuno |
 | **Ostili** | Creature che nel mito predano, avvelenano, ingannano o divorano | Con la caccia: studio, preparazione, scontro. Sono i grandi combattimenti e i boss | Sono il pericolo reale, e la ragione per cui il Correttore non ha tutti i torti |
-| **Corrette** | Qualunque creatura riscritta dal Correttore: più povera, più feroce, obbediente | Solo con lo scontro, e dopo va ricucita la pagina | Sono il nemico “di fazione” e la prova visibile di cosa fa una pagina tagliata |
+| **Corrette** | Qualunque creatura sigillata dal Correttore: stesso aspetto, un sigillo rosso, obbedisce a chi lo tiene | Rompendo il sigillo, con lo scontro o con l’astuzia, e dopo va ricucita la pagina | Sono il nemico “di fazione” e la prova visibile di cosa fa la Cancelleria |
 
 Tre conseguenze per la scrittura delle creature:
 
-- **La pagina mutilata spiega perché all’inizio sembrano tutte mostri.** Appena uscite dal libro, anche le benevole e le neutre sono confuse e aggressive, perché la loro pagina dice solo “pericolosa”. È la situazione di partenza che Valerio ha descritto: creature che fanno danni e vanno fermate.
+- **La pagina mutilata spiega perché all’inizio sembrano tutte mostri.** Le creature escono dal libro intere, ma lontane dalla loro terra e in mezzo a gente che di loro sa solo “pericolosa”. Nessuno ricorda cosa temono o come viverci accanto, e così anche le benevole e le neutre fanno danni. È la situazione di partenza che Valerio ha descritto: creature che fanno danni e vanno fermate.
 - **Il racconto intero è il mito fedele.** Ciò che il giocatore ricostruisce parlando con la gente e osservando la creatura è la storia vera del mito: abitudini, ambiente, debolezze, ciò che rispetta. La fedeltà al mito diventa così materia di gioco.
 - **Ogni terra ha un Custode maggiore.** È la creatura più legata al luogo e il capitolo principale di quella regione. Nella regione iniziale è il drago del lago.
 
@@ -202,7 +202,7 @@ L’atto si chiude con il drago del lago, primo grande scontro. Subito dopo arri
 
 Il mondo si apre: tre terre da affrontare in qualunque ordine. In ognuna c’è un Custode maggiore, una comunità che ne ricorda il racconto intero, e le creature corrette che il Correttore ha concesso al signore locale.
 
-Il protagonista scopre le **note a margine**: ciò che impara su una creatura lo può scrivere accanto alla descrizione ufficiale, e una pagina più completa dà una creatura meno cieca e un potere diverso. Tessel compare in ogni terra, sempre un passo avanti: cerca i Custodi per liberarli e sbaglia spesso, perché libera creature ancora mutilate. Il giocatore può aiutarla, ostacolarla o ignorarla. In una delle terre Tessel riesce a sfogliare il Bestiario, legge la pagina che lui vede bianca e glielo dice chiaro. Lui non le crede: non ha modo di verificarlo.
+Il protagonista scopre le **note a margine**: ciò che impara su una creatura lo può scrivere accanto alla descrizione ufficiale, e una pagina più completa gli dice dove trovarla e come affrontarla, e gli dà un potere diverso. Tessel compare in ogni terra, sempre un passo avanti: cerca i Custodi per liberarli e sbaglia spesso, perché libera creature di cui nessuno sa più nulla. Il giocatore può aiutarla, ostacolarla o ignorarla. In una delle terre Tessel riesce a sfogliare il Bestiario, legge la pagina che lui vede bianca e glielo dice chiaro. Lui non le crede: non ha modo di verificarlo.
 
 Gli indizi sulla sua natura si accumulano fino a metà gioco. Risolte due terre su tre, la creatura guida lo porta allo studio segreto della Compilatrice. Lì ci sono le sue **minute**, le brutte copie in inchiostro comune, che chiunque può leggere. Una è la sua pagina. Il protagonista legge la propria descrizione, riconosce parola per parola i suoi ricordi, e scopre che lei è morta scrivendola.
 
@@ -333,7 +333,7 @@ La trama sblocca un gesto nuovo per atto, e ogni gesto è un modo diverso di tra
 
 Sei elementi rendono visibile questo legame, e sono parte della trama:
 
-- **Una creatura si vede quanto è raccontata.** Con poche parole è una massa d’inchiostro vivo, nitida solo dove la pagina la nomina (informe); prende forma una parte per riga (intravista); con il racconto intero è formata e a colori (intera). Le creature corrette hanno l’inchiostro asciugato e un sigillo rosso. Dettaglio in [bibbia-narrativa.md](bibbia-narrativa.md).
+- **Una forma sola.** Ogni creatura ha un solo aspetto, quello del mito, ed esce dal libro già intera (D-046). I racconti servono a trovarla e ad affrontarla. Le creature corrette hanno lo stesso aspetto e un sigillo rosso. Dettaglio in [bibbia-narrativa.md](bibbia-narrativa.md).
 - **La lettura alla sosta.** A ogni rifugio il protagonista legge ad alta voce le pagine per tenerle legate. È il riposo, il salvataggio e il momento in cui il giocatore incontra la storia.
 - **Le versioni che non coincidono.** Per alcuni Custodi il giocatore sceglie quale versione del racconto scrivere, tra varianti vere dello stesso mito.
 - **La scheda del protagonista è la sua pagina.** Nel menu appare quasi bianca fino alla rivelazione di metà gioco.
@@ -376,7 +376,7 @@ Rilettura dell’intera trama del 20 dicembre 2026, alla ricerca di incoerenze, 
 | Morta la Compilatrice il libro non ha più una voce: che cosa teneva dentro le creature riportate nell’atto I? | È il protagonista a tenerle legate, leggendole ad alta voce a ogni sosta |
 | Se i racconti prendono corpo, in tre secoli le favole avrebbero dovuto far rinascere le creature | Regola 8: una creatura ha un corpo solo, e finché è fermo in una pagina non può averne un altro |
 | Chiunque sfogliasse il Bestiario avrebbe letto la pagina del protagonista e scoperto il twist nell’atto I | Regola 9: l’inchiostro vivo lo legge solo chi ha imparato. Il Correttore lo scopre e tace, Tessel lo scopre e glielo dice, lui non le crede |
-| Una pagina incompleta rende la creatura più povera, ma la pagina incompiuta del protagonista lo renderebbe libero | Il protagonista è libero perché la Compilatrice lo ha scritto capace di dubitare e scegliere, non perché la pagina è incompleta |
+| Una pagina incompleta toglie qualcosa, ma la pagina incompiuta del protagonista lo renderebbe libero | Il protagonista è libero perché la Compilatrice lo ha scritto capace di dubitare e scegliere, non perché la pagina è incompleta |
 | Leggere ad alta voce lega le creature: il Correttore non poteva risvegliare l’Autore leggendo la sua pagina | Il Correttore taglia la cucitura della prima pagina, lo stesso gesto di Tessel |
 | La conquista dura un secolo, ma l’Autore la guida dall’inizio alla fine | La conquista dura cinquant’anni, e l’Autore si scrive da vecchio |
 | L’Autore ha scritto una persona, sé stesso, senza pagarne il prezzo | Ha perso la voce: per questo parla solo con le frasi della sua pagina, e il libro ha bisogno della voce di un altro |
@@ -402,13 +402,13 @@ La regola del progetto nomina cinque giochi, ma le somiglianze più vicine alla 
 | Cardcaptor Sakura (manga e anime) | Un libro si apre, le creature che conteneva si disperdono, la protagonista le ricattura una a una e ne usa i poteri | È la somiglianza più forte. Da noi non ci sono carte né sigilli, il libro non lo apre il protagonista, i poteri non sono creature richiamate, e il cuore è la pagina mutilata |
 | Inkheart (romanzo) | Leggere ad alta voce fa uscire i personaggi dai libri | Da noi è il contrario: leggere tiene dentro. Nessuno entra nel libro in cambio di chi esce |
 | Ōkami | Inchiostro e pennello come potere | Il nostro inchiostro non si disegna in battaglia: si scrive sulla pagina, fuori dallo scontro |
-| The Witcher | Un bestiario che si riempie studiando i mostri | Da noi la pagina cambia la creatura, non solo le informazioni sul giocatore |
+| The Witcher | Un bestiario che si riempie studiando i mostri | Da noi il sapere è stato tagliato di proposito, e restituirlo alla gente è la trama. La pagina dà anche i poteri |
 
 ### Spunti di originalità adottati
 
 Valerio li ha accettati tutti e sei il 20 dicembre 2026: fanno parte della trama. Ognuno nasce da una regola del mondo, quindi non aggiunge lore. Lo sviluppo di ciascuno è nelle altre schede di questo documento.
 
-1. **Le creature si vedono quanto sono raccontate.** Una creatura con la pagina tagliata è in parte inchiostro senza forma, nitida solo dove la pagina la nomina. Completando la pagina prende forma, poi colore. Le creature corrette hanno l’inchiostro asciugato, rigido, con un sigillo rosso. È un’identità visiva che nessun altro gioco ha, e spiega la trama senza parole.
+1. **Il sapere tagliato.** Sostituisce “le creature si vedono quanto sono raccontate”, tolto da Valerio il 21 dicembre 2026 (D-046). Le creature hanno una forma sola. Ciò che cambia con la pagina è quello che Wren e la gente sanno: ogni riga ritrovata dice dove trovare la creatura, come affrontarla, come viverci accanto.
 2. **La lettura alla sosta.** A ogni rifugio il protagonista legge ad alta voce le pagine per tenerle legate. È il momento di riposo e di salvataggio, ed è lì che il giocatore incontra la storia. Chi non legge da troppo tempo rischia che una pagina si allenti.
 3. **Le versioni che non coincidono.** I racconti della gente differiscono. Per alcuni Custodi il giocatore sceglie quale versione scrivere, tra varianti vere dello stesso mito, e la creatura cambia di conseguenza. Il Bestiario di ogni giocatore è un po’ diverso.
 4. **La pagina del protagonista è la sua scheda.** Nel menu la scheda del personaggio è una pagina che appare quasi bianca, con solo le note a margine. Dopo la rivelazione il giocatore la vede scritta per intero. Il twist passa anche dall’interfaccia.

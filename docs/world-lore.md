@@ -5,7 +5,7 @@ Canone **provvisorio**, distillato da [design/narrative/trama.md](../design/narr
 ## World Overview
 
 - **Mondo:** le Bound Lands, un medioevo interamente inventato. La Terra, i suoi popoli e le sue culture non esistono e non vengono mai nominati.
-- **L'unica cosa strana:** l'inchiostro vivo. Affiora dalla terra in pochi luoghi (sorgenti, in inglese *inkwell*) e lì prende vita qualcosa di vero ma senza forma. Chi lo incontra racconta ciò che ha visto, e il racconto gli dà forma: la creatura diventa ciò che di lei si racconta. Prima la creatura, poi il racconto (D-042). Un racconto scritto con l'inchiostro vivo resta fermo e si può chiudere in un libro: il Bestiario.
+- **L'unica cosa strana:** l'inchiostro vivo. Affiora dalla terra in pochi luoghi (sorgenti, in inglese *inkwell*) e lì nascono le creature, già con la loro forma. Chi le incontra racconta ciò che ha visto, e i racconti insegnano dove stanno, cosa temono e come viverci accanto. Prima la creatura, poi il racconto (D-042, D-046). Un racconto scritto con l'inchiostro vivo resta fermo e si può chiudere in un libro: il Bestiario.
 - **Creature:** ispirate ai miti reali e fedeli in aspetto, comportamento, ambiente e storia. Nel gioco appartengono solo ai luoghi in cui vivono.
 - **Temi:** chi ha il diritto di scrivere la storia di un altro; conoscere prima di cacciare; essere scritti e scegliere lo stesso.
 - **Tono:** fiabesco, malinconico, concreto. Un mondo artigianale di carta, inchiostro, filo e colla. Ironia lieve nelle creature minori.
@@ -74,7 +74,7 @@ Schede complete: [design/narrative/personaggi.md](../design/narrative/personaggi
 
 ## Active Conflicts
 
-- **Creature nel mondo.** Uscite dal libro con pagine mutilate, sono confuse e pericolose.
+- **Creature nel mondo.** Escono dal libro intere, ma nessuno sa più come trattarle: per questo fanno danni.
 - **Correttore contro gli Unbound.** Ricatturare e correggere, oppure restituire alle terre.
 - **Terre contro Cancelleria.** Una terra che ritrova il suo Custode torna difficile da governare.
 
@@ -105,8 +105,8 @@ Decisioni di Valerio (20 dicembre 2026): nomi dei miti mantenuti, salvo quelli c
 Regole che non hanno eccezioni:
 
 1. Ciò che è raccontato vive, ciò che è scritto resta fermo.
-2. Quello che la pagina dice di te, diventi. Vale anche al contrario: se la pagina dice che puoi dubitare e scegliere, puoi.
-3. Una pagina incompleta non è falsa, è mutilata. Completarla restituisce la natura intera della creatura, che può restare pericolosa.
+2. La pagina dice ciò che si sa di te. Le creature escono dal libro intere: la pagina non le cambia. Le persone scritte invece sono ciò che la pagina dice: se dice che puoi dubitare e scegliere, puoi.
+3. Una pagina incompleta non è falsa, è mutilata. Completarla restituisce ciò che si sapeva della creatura, che può restare pericolosa.
 4. Leggere lega, scucire libera. Una persona viva deve leggere il libro ad alta voce per tenere legato l'inchiostro. Una pagina esce solo se nessuno la legge più o se qualcuno ne taglia la cucitura.
 5. Nessuna voce può leggere la propria pagina: le appare bianca.
 6. Scrivere una persona costa la voce di chi la scrive. L'inchiostro di una persona scritta è la voce di chi l'ha scritta.
@@ -204,15 +204,15 @@ Fonte: `design/narrative/macrotrama-rivista.md` e le schede dei capitoli.
 - Le lettere di Pim: prima "correzioni della nonna", poi di suo pugno. L'Archivio è il luogo a cui si torna.
 - Bonnacon: la pagina dice solo "Burns." Chi lo insegue da dietro trova la scia. Si cataloga offrendogli un pascolo aperto, oppure rincorrendolo sul fianco.
 - Qilin: compare nelle Hollow Plains all'alba dopo Khodumodumo, solo se in S-PI1 il campo è tornato a chi ne aveva diritto. Nell'epilogo uno attraversa il cortile della Cancelleria a Scrivenhold.
-- Tatzelwurm: ne esiste uno solo. Quello corretto degli anziani delle Eight Vales, sciolta la correzione, torna la creatura schiva del racconto e resta al valico.
+- Tatzelwurm: ne esiste uno solo. Quello sigillato dagli anziani delle Eight Vales, rotto il sigillo, smette di obbedire e resta al valico, schivo come nel racconto.
 
 ### Origine delle creature, approvata da Valerio (21 dicembre 2026)
 
 Fonte: `design/narrative/bibbia-narrativa.md`, "Come nasce una creatura".
 
 - L'inchiostro vivo affiora dalla terra in pochi luoghi. Ogni sorgente dà una creatura sola, legata a quel luogo.
-- I racconti della gente sono testimonianze di ciò che è stato visto. Il racconto condiviso dà alla creatura aspetto, abitudini e punto debole.
-- Un racconto breve e spaventato dà una creatura povera e pericolosa. Il nunda nacque così, nella città sul mare.
+- I racconti della gente sono testimonianze di ciò che è stato visto. Dicono dove sta la creatura, cosa fa e cosa teme. La creatura nasce già con la sua forma: il racconto non la cambia (D-046).
+- Un racconto breve e spaventato lascia la gente indifesa. Del nunda, nella città sul mare, si disse una parola sola.
 - Le creature sono fatte di inchiostro: sanguinano nero e non muoiono mai.
 - L'inchiostro grezzo delle sorgenti non scrive: scrive solo quello che ha già portato un racconto.
 - Scrivenhold sorge sulla sorgente più grande.
@@ -223,7 +223,7 @@ Fonte: `design/narrative/bibbia-narrativa.md`, "Come nasce una creatura".
 Fonte: `design/narrative/archi-personaggi.md`.
 
 - Tessel viene dai Narrows. Il Bakunawa è il Custode che voleva riportare a casa quando tagliò il filo della rilegatura.
-- L'Autore, Edmer Reed, era lo scrivano di una città sul mare costruita sopra una sorgente di inchiostro vivo. Il nunda ne uscì piccolo, come un gatto che lui portava in braccio. Edmer fu il primo a raccontarlo, e per paura lo raccontò con una parola sola: la creatura diventò quella parola. Non lo creò: lo raccontò male.
+- L'Autore, Edmer Reed, era lo scrivano di una città sul mare costruita sopra una sorgente di inchiostro vivo. Il nunda ne uscì piccolo, come un gatto che lui portava in braccio. Edmer fu il primo a raccontarlo, e per paura lo raccontò con una parola sola: la città non seppe mai altro di lui, e nessuno imparò come fermarlo. Non lo creò: lo raccontò male.
 - Master Bren manda a Wren due biglietti durante l'atto II: nei registri rimessi in ordine il nome di Wren continua a mancare.
 - Pim ha dieci anni. È al campo fuori Scrivenhold nel capitolo 12.
 
@@ -231,17 +231,18 @@ Fonte: `design/narrative/archi-personaggi.md`.
 
 Fonte: `design/narrative/missioni-come-storie.md`.
 
-- Gli Unbound: una creatura liberata con poche parole torna verso la sua sorgente, informe e pericolosa; liberata intera, vive in pace (F-02, F-04). Ai Narrows gli Unbound si dividono tra Tessel e Corwen (F-03).
+- Gli Unbound: una creatura liberata torna alla sua sorgente. Se la gente del posto non sa nulla di lei, la teme e si fa male; se ne conosce il racconto, ci vive accanto (F-02, F-04). Ai Narrows gli Unbound si dividono tra Tessel e Corwen (F-03).
 - L'ufficio del Correttore: dopo il ritorno a Stillmere la Cancelleria dichiara nulle le pagine riscritte e manda Calla a ritirarle (F-05). Sul Floe Calla chiama il baku per i suoi incubi (S-CA2).
 - I signori delle terre: la Cancelleria presenta il conto delle guardie prestate, cioè chiudere la strada del sud e consegnare i racconti "non conformi". Lady Ilda scrive agli altri signori (F-07). Chi rifiuta arriva al campo fuori Scrivenhold.
 - Vicino alla sorgente di ogni Custode resta la testimonianza più antica del suo racconto (S-X1). Sotto la Cancelleria, a Scrivenhold, il primo testimone era l'Autore.
 
-### Come si vede una creatura, approvato da Valerio (21 dicembre 2026)
+### Una forma sola, e il ruolo della Cancelleria (decisione di Valerio, 21 dicembre 2026, D-046)
 
-Fonte: `design/narrative/bibbia-narrativa.md`, "Come si vede una creatura: tre gradi"; resa visiva in `design/art/stati-pagina-proposte.md`.
+Fonte: `design/narrative/bibbia-narrativa.md`, "Come si vede una creatura: una forma sola" e "Il ruolo della Cancelleria". Sostituisce i tre gradi (D-045).
 
-- Tre gradi: informe (massa d'inchiostro vivo, nitida solo la parte che le parole trovate nominano), intravista (il corpo si forma una parte per riga scritta), intera (racconto intero: formata e a colori).
-- Prima si vede ciò che fa paura, per ultimo il volto.
-- Le creature escono informi perché il libro le ha ridotte: sono solo ciò che la pagina tagliata dice. La pagina scritta vince sul racconto a voce, quindi solo chi scrive nel libro può ridare loro forma. Le creature mai legate al libro sono intere.
-- Le creature della Cancelleria hanno l'inchiostro asciugato, opaco e rigido, e un sigillo rosso: obbediscono a chi lo tiene. Rompere il sigillo scioglie la correzione.
-- Le righe nere restano solo sulla pagina del libro. Le parti "bianche come carta" non esistono più.
+- Ogni creatura ha una sola forma, quella del mito, ed esce dal libro già intera.
+- I racconti servono a Wren e alla gente: dove trovarla, cosa teme, qual è il punto debole, come viverci accanto. Non cambiano la creatura.
+- La Cancelleria non ha cambiato le creature: ha tagliato le pagine fino al solo pericolo e ha lasciato che la gente dimenticasse il resto. Per questo, uscite dal libro, fanno danni.
+- Il Redactor taglia altre righe e mette ad alcune creature un sigillo rosso (proposta della trama, da confermare): stesso aspetto, ma obbediscono a chi tiene il sigillo. Rompere il sigillo scioglie la correzione e dà inchiostro vivo.
+- Le righe nere restano solo sulla pagina del libro.
+- Le persone scritte (Wren, la pagina dell'Autore) sono fatte dalla pagina, quindi sono ciò che la pagina dice.
