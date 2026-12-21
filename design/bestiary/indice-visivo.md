@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 30 · concept 2D: 7 · modelli 3D: 7 · immagini nel bestiario: 7.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 36 · concept 2D: 7 · modelli 3D: 7 · immagini nel bestiario: 7.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -25,13 +25,13 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Ninki Nanka | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Rusalka | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
 | Tarantasio | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
-| Adaro | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) |  |  |  |  |
+| Adaro | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) | sì |  |  |  |
 | Bahamut | Mari e coste | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
-| Bakunawa | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) |  |  |  |  |
+| Bakunawa | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) | sì |  |  |  |
 | Iku-Turso | Mari e coste | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
 | Jörmungandr | Mari e coste | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
-| Menehune | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) |  |  |  |  |
-| Scilla | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) |  |  |  |  |
+| Menehune | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) | sì |  |  |  |
+| Scilla | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) | sì |  |  |  |
 | Selkie | Mari e coste | Floe | [floe](schede-dettaglio/floe.md) |  |  |  |  |
 | Tupilaq | Mari e coste | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
 | Baba Jaga | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
@@ -110,5 +110,5 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Soucouyant | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Akhlut | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) |  |  |  |  |
 | Mahaha | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) |  |  |  |  |
-| Qalupalik | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) |  |  |  |  |
-| Stallo | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) |  |  |  |  |
+| Qalupalik | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) | sì |  |  |  |
+| Stallo | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) | sì |  |  |  |
