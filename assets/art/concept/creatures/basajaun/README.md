@@ -31,3 +31,18 @@ e capi leggibili nel 3/4. `02_separa_facce_coplanari.py` toglie 3 coppie di facc
 
 Render: `basajaun_stile_c_34.jpg` (camera calibrata), `_laterale.jpg`, `_cedardeep.jpg`, `_scala_umana.jpg` (figura di 1,70 m).
 Contorno a inchiostro sottile, seppia #4A3021. Nessuna parte rompibile, nessun emissivo.
+
+## Ritocchi verso il riferimento (21/12, `04_volto_barba_pelo.py`)
+
+Ogni texel della base color viene riportato sul corpo in 3D, cosi' i ritocchi seguono la forma e non le isole UV:
+- **naso:** l'arancione piatto (10.559 texel) diventa color pelle, con un rosato leggero solo sulla punta e due narici;
+- **bocca:** linea del sorriso calmo, staccata dal naso; nel gruppo `Contorno_spessore` naso e bocca vanno a 0, sul volto
+  restano solo le linee di silhouette;
+- **barba:** castana dagli zigomi al petto sul mento che era quasi glabro, a ciocche verticali morbide (solo texture: la
+  mesh della base non ha ciocche sul mento);
+- **pelo:** il 60% del muschio torna castano a strisce lunghe (rumore 3D allungato in verticale), il resto resta muschio
+  piu' scuro; contrasto locale sulle ciocche;
+- **piedi:** le sbavature verdi sul dorso tornano color pelle (1.853 texel); le unghie, verdi scure nel riferimento, restano.
+
+**Limiti:** la barba e' dipinta e non in rilievo; le dita dei piedi della base hanno ancora qualche striatura di texture.
+I rametti di cedro del riferimento nella base 3D sono quasi assenti e non sono stati aggiunti.
