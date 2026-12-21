@@ -36,3 +36,13 @@ func test_shoulder_offset_turns_with_the_view() -> void:
 	var turned := PlayerCamera.shoulder_offset(Vector3(0.6, 0.0, 0.0), PI / 2.0)
 	assert_vector(right).is_equal_approx(Vector3(0.6, 0, 0), Vector3.ONE * 0.001)
 	assert_vector(turned).is_equal_approx(Vector3(0, 0, -0.6), Vector3.ONE * 0.001)
+
+
+func test_nibs_close_in_as_the_aim_charges() -> void:
+	var crosshair := Crosshair.new()
+	assert_float(crosshair.nib_gap(1.0)).is_less(crosshair.nib_gap(0.0))
+	assert_float(crosshair.nib_gap(2.0)).is_equal(crosshair.nib_gap(1.0))
+	var nib := crosshair.nib_points(Vector2.ZERO, Vector2.UP, crosshair.nib_gap(0.0))
+	assert_int(nib.size()).is_equal(4)
+	assert_float(nib[2].y).is_equal(-crosshair.radius)
+	crosshair.free()
