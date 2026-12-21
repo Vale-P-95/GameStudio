@@ -77,6 +77,22 @@ Per rifarli:
 blender -b --factory-startup --python scripts/build_weapon_parts.py -- parts
 ```
 
+## Armi intere dai concept (`hero/`, 21/12/2026)
+
+Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle creature (riferimento pulito, Hunyuan 3D v3, `tools/creature_pipeline` con texture 4K). `scripts/prepare_hero_weapon.py -- <in.glb> <out.glb> --length L --grip G` mette l'impugnatura all'origine e la testa su +Y. Se un'arma ha `hero_scene`, `WeaponVisual` usa il modello intero al posto dei tre pezzi.
+
+| File | Lunghezza | Impugnatura (frazione dal fondo) | In uso |
+| --- | --- | --- | --- |
+| `wpn_hero_halberd.glb` | 2,0 m | 0,32 | `pole_billhook.tres` |
+| `wpn_hero_sling.glb` | 0,85 m | 0,06 | `leather_sling.tres` |
+| `wpn_hero_sword.glb` | 0,95 m | 0,12 | — |
+| `wpn_hero_knife.glb` | 0,28 m | 0,18 | — |
+| `wpn_hero_awl.glb` | 0,22 m | 0,30 | — |
+| `wpn_hero_maul.glb` | 1,0 m | 0,15 | — |
+| `wpn_hero_flail.glb` | 0,8 m | 0,15 | — |
+| `wpn_hero_grapnel.glb` | 1,5 m | 0,20 | — |
+| `wpn_hero_crossbow.glb` | 0,75 m | 0,35 | — |
+
 ## Da fare
 
 Mancano ancora il segno dei pezzi rodati (serve prima lo stato "rodato" nei dati) e i modelli definitivi delle tracce dei Warden.

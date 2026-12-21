@@ -1,6 +1,6 @@
 # Wren: personalizzazione e look di presentazione
 
-21 dicembre 2026 · Autore: sessione "Personalizzare Wren con armi e vestiti" · Stato: **bozza, render pronti**
+21 dicembre 2026 · Autore: sessione "Personalizzare Wren con armi e vestiti" · Stato: **bozza, modelli dai concept in gioco**
 
 Fonti: aspetto di default approvato in D-047 (variante H), `design/art/art-direction.md` (§3 Wren, palette, budget), catalogo armi in `design/mechanics/data/armi-oggetti.json`, sistema di montaggio in `src/gameplay/player/equipment/` (PR 132, 146, 158). Questo documento mostra cosa si può già combinare in gioco. Non decide statistiche: quelle restano della sessione Meccaniche.
 
@@ -11,7 +11,7 @@ Fonti: aspetto di default approvato in D-047 (variante H), `design/art/art-direc
 | Arma, per famiglia | `src/resources/weapons/parts/`, modelli in `assets/art/3d/weapons/parts/` | 8 famiglie, 35 pezzi (testa, manico, legatura) | Il modello si costruisce dai tre pezzi; le armi gemelle vanno in entrambe le mani |
 | Innesti | `src/resources/weapons/grafts/` | 16, fino a tre per arma | Gli innesti da tracce e doni restano bloccati (grigi nella schermata) finché Wren non scrive la riga (`needs_line`) o raggiunge l'esito (`needs_outcome`) |
 | Animazioni per famiglia | clip `<Famiglia>_Idle` e `_Attack` nel GLB di Wren, `PlayerAnimator.FAMILY_IDLES` | 8 famiglie, 20 clip | Impugnatura a pugno: l'arma esce dal lato del pollice. Script: `assets/art/3d/characters/wren/scripts/wren_weapon_clips.py` |
-| Mantello | `src/resources/equipment/outfits/` | 4: di default, acqua, febbre, freddo | Cambia la texture del corpo; le tre varianti portano la resistenza già nel catalogo |
+| Mantello | `src/resources/equipment/outfits/` | 4: di default, acqua, febbre, freddo | Dal 21/12 ogni mantello è un corpo vestito intero (`body_scene`) fatto dal concept e legato alle ossa di Wren; le tre varianti portano la resistenza già nel catalogo |
 | Usura per terra | `src/resources/equipment/wear/`, texture in `assets/art/3d/characters/wren/wear/` | 7, una per terra | Fango di Stillmere, resina di Cedar Deep, sole e polvere delle Hollow Plains, graniglia d'ardesia delle Eight Vales, sale dei Narrows, brina del Floe, inchiostro e fuliggine di Scrivenhold, con le palette di `art-direction.md`. Strato di dettaglio sopra qualunque mantello; solo estetica. Script: `wren_land_wear.py` |
 | Accessori | `src/resources/equipment/accessories/` | 4: cappello cerato, berretto di pelliccia, maschera di corteccia, kit del rilegatore | Agganciati alle ossa; solo estetici |
 | Armi riposte | `EquipmentRig.show_weapons()` | schiena e fianco | L'arma attiva in mano, le altre riposte sul corpo |
@@ -58,6 +58,24 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 - Tessuti: mantellina a scaglie (Fever), mantella cerata (Water) e scialle di lana (Cold) hanno uno scheletro proprio con 8 catene radiali da 2 ossa (`CLOTH-root`, `CLOTH-k.1`, `CLOTH-k.2`), pesato da `build_outfit_v2.py`. In gioco `src/gameplay/player/equipment/cloth_rig.gd` (ClothRig) monta uno `SpringBoneSimulator3D` con una impostazione per catena e 4 capsule sulle braccia di Wren, aggiornate a ogni frame. Rigidità, attrito, gravità e raggio stanno nell'`Accessory` (`cloth_stiffness`, `cloth_drag`, `cloth_gravity`, `cloth_radius`). Costo pensato per la GTX 1660: 16 ossa per mantello, 4 collisori, nessuna simulazione di stoffa per vertice. Prova: `production/qa/evidence/wren-cloth/`.
 - Import in ambiente pulito: `project.godot` disattiva l'import dei `.blend` (`filesystem/import/blender/enabled=false`). Senza Blender installato Godot interrompeva l'import di tutte le scene, `.glb` compresi, appena trovava un `.blend`. I `.glb.import` degli oggetti rapidi e dei nuovi accessori sono ora nel repo.
 - Gli accessori del catalogo concept (astuccio per pergamene, corno da inchiostro, bussola) non sono ancora oggetti di gioco.
+
+## Modelli 3D dai concept (21/12/2026, sostituiscono quelli da script)
+
+Valerio ha giudicato "orrendi" i pezzi costruiti via script. Armi, outfit e oggetti rapidi si rifanno con il metodo delle creature approvate (regola qualità 3D):
+
+1. pezzo isolato dalla tavola concept approvata e riferimento pulito con Higgsfield (`assets/art/concept/characters/wren/riferimenti-3d/`);
+2. base image-to-3D con Hunyuan 3D v3 (PBR);
+3. rifinitura con `tools/creature_pipeline/`: decimazione con zone protette, UV, bake 4K, LOD, QA ed export;
+4. preparazione per il gioco e confronto col concept a colori pieni, contorno seppia sottile.
+
+Prompt e job: `assets/ai-generated/prompts/wren-3d-dai-concept-2026-12-21.md`; registro in `AI_ASSET_LOG.md`.
+
+- **Outfit**: `assets/art/3d/characters/wren/outfits/wren_outfit_{default,water,fever,cold}.glb`. Sono corpi vestiti interi in posa A. `scripts/rig_outfit_body.py` abbassa le braccia del rig di Wren fino alla posa del modello, trasferisce i pesi dal corpo di Wren e salva quella posa come riposo di una copia dello scheletro (stessi nomi e ordine delle ossa). In gioco `EquipmentRig._apply_body_scene()` monta la mesh sotto lo `Skeleton3D` di Wren come `OutfitBody` e nasconde il corpo base: la `Skin` del glTF porta le sue pose di bind, quindi le animazioni di Wren lo muovono senza ritocchi. `Outfit.body_scene` è il nuovo campo; gli accessori separati non servono più per questi quattro.
+- **Armi**: `assets/art/3d/weapons/hero/wpn_hero_*.glb`, una per famiglia (alabarda, spada, coltello, lesina, maglio, correggiato, rampino, fionda, balestra). `scripts/prepare_hero_weapon.py` trova l'asse lungo, mette la testa su +Y e l'impugnatura all'origine, alla lunghezza reale. `Weapon.hero_scene` sostituisce il montaggio dai tre pezzi; oggi lo usano la roncola (`pole_billhook.tres`) e la fionda (`leather_sling.tres`). Le altre famiglie non sono ancora giocabili: i modelli sono pronti per quando avranno un'arma di catalogo.
+- **Oggetti rapidi**: `assets/art/3d/props/quick_tools/tool_*.glb` sostituiti dai modelli nuovi (`prepare_quick_tool_v3.py`, stesse dimensioni di prima).
+- Prova: `production/qa/evidence/wren-3d-dai-concept/`.
+
+Limiti di questa ondata: ogni corpo vestito porta la testa generata insieme all'outfit, non quella curata di Wren (occhi modellati a parte): il prossimo passo è innestare la testa del modello base sui quattro corpi; l'outfit Water non ha la reticella al fianco e il Cold non ha il colbacco (il riferimento generato ne era privo); i lembi lunghi dei cappotti seguono le cosce con i pesi, senza SpringBone; teste, manici e legature del catalogo cambiano le statistiche ma non il modello quando c'è un `hero_scene`.
 
 ## Limiti noti
 

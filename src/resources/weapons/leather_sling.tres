@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_leather_strap.tres" id="4_r63k1"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/head_river_stone.tres" id="5_2vcs6"]
 [ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="6_hdspq"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_hero_sling.glb" id="7_hero"]
 
 [resource]
 script = ExtResource("6_hdspq")
@@ -14,3 +15,4 @@ family = ExtResource("2_eekyp")
 head = ExtResource("5_2vcs6")
 haft = ExtResource("4_r63k1")
 binding = ExtResource("1_530qy")
+hero_scene = ExtResource("7_hero")
