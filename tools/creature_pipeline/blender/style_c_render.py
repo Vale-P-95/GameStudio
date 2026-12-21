@@ -27,6 +27,12 @@ ap.add_argument("--calib"); ap.add_argument("--width", type=int, default=1600)
 ap.add_argument("--emit-mask", default="none"); ap.add_argument("--hull", type=float, default=None)
 ap.add_argument("--palette", default="stillmere", choices=["stillmere", "cedardeep", "hollowplains", "eightvales"])
 ap.add_argument("--human", action="store_true", help="aggiunge una figura umana di 1,70 m e un render <id>_c_scala")
+ap.add_argument("--human-az", type=float, default=68.0, help="azimut della camera del render di scala (68 quadrupedi, ~20 bipedi)")
+ap.add_argument("--face", type=float, default=None,
+                help="primi piani di volto e occhi (<id>_c_volto_fronte, <id>_c_volto_34): frazione alta dell'altezza che contiene la testa")
+ap.add_argument("--face-z", type=float, default=None, help="quota degli occhi in frazione dell'altezza (centra il primo piano)")
+ap.add_argument("--feet", type=float, default=None,
+                help="primi piani dei piedi (<id>_c_piedi_fronte, _34, _laterale): frazione bassa dell'altezza da inquadrare")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 scn = bpy.context.scene
 ob = bpy.data.objects[a.id]
@@ -175,6 +181,48 @@ world((0.62, 0.61, 0.58), (0.7, 0.69, 0.66), 1.0); compositor()                 
 for view in ("34", "laterale"):
     place(view); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_{view}.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
 
+def face_shots(prefix, part="volto"):              # primi piani di verifica (volto e occhi, o piedi)
+    import numpy as np
+    co = np.array([ob.matrix_world @ v.co for v in ob.data.vertices]); H = hi.z - lo.z
+    if part == "volto":
+        frac = a.face; band = co[co[:, 2] > hi.z - frac * H]
+        fz = lo.z + a.face_z * H if a.face_z is not None else float(np.median(band[:, 2]))
+        front = band[band[:, 1] < band[:, 1].min() + 0.3 * frac * H]          # il davanti della testa: naso, occhi, bocca
+        tgt = Vector((float(np.median(front[:, 0])), float(band[:, 1].min()) + 0.15 * frac * H, fz))
+        views = (("fronte", 0.0, 4), ("34", 35.0, 4))
+    else:
+        frac = a.feet; band = co[co[:, 2] < lo.z + frac * H]
+        tgt = Vector((float(np.median(band[:, 0])), float(np.median(band[:, 1])), lo.z + 0.4 * frac * H))
+        frac *= 3.2; views = (("fronte", 0.0, 12), ("34", 40.0, 12), ("laterale", 90.0, 6))
+    cd.lens = 85; scn.render.resolution_y = a.width
+    d = 1.15 * frac * H / (2 * math.tan(math.atan(cd.sensor_width / 2 / cd.lens)))
+    out = []
+    for nm, az, el in views:
+        az_, el_ = math.radians(az), math.radians(el)
+        cam.location = tgt + d * Vector((math.sin(az_) * math.cos(el_), -math.cos(az_) * math.cos(el_), math.sin(el_)))
+        cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        scn.render.filepath = os.path.join(a.out, f"{a.id}_{prefix}_{part}_{nm}.png"); bpy.ops.render.render(write_still=True); out.append(scn.render.filepath)
+    scn.render.resolution_y = int(a.width * 0.75)
+    return out
+
+if a.feet:
+    files += face_shots("c", "piedi")
+if a.face:
+    files += face_shots("c")
+    saved = {s_.material.name: s_.material for s_ in ob.material_slots if s_.material}
+    clay = bpy.data.materials.new("Clay"); clay.use_nodes = True                     # stesso primo piano in clay (forma senza texture)
+    bs = clay.node_tree.nodes.get("Principled BSDF"); bs.inputs["Base Color"].default_value = (0.55, 0.53, 0.5, 1); bs.inputs["Roughness"].default_value = 0.6
+    mods = [m for m in ob.modifiers if m.show_render]
+    for m in mods: m.show_render = False
+    old = [s_.material for s_ in ob.material_slots]
+    for s_ in ob.material_slots: s_.material = clay
+    wsave = scn.world; world((0.7, 0.7, 0.7), (0.5, 0.5, 0.5), 0.75)
+    ng_save = scn.compositing_node_group; scn.compositing_node_group = None
+    files += face_shots("clay")
+    for s_, m_ in zip(ob.material_slots, old): s_.material = m_
+    for m in mods: m.show_render = True
+    scn.world = wsave; scn.compositing_node_group = ng_save
+
 # ambiente nella palette della terra
 import bmesh, random
 random.seed(1)
@@ -261,13 +309,22 @@ if a.human:                                         # figura umana di 1,70 m, da
     bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.12, matrix=Matrix.Translation((0, 0, 1.58)))
     me = bpy.data.meshes.new("Figura_170"); bm.to_mesh(me); bm.free(); me.materials.append(hm)
     fig = bpy.data.objects.new("Figura_170", me); scn.collection.objects.link(fig)
-    fig.location = (hi.x + 1.5, lo.y + 0.1 * (hi.y - lo.y), 0)                  # accanto alle zampe anteriori, sul lato camera
+    if hi.z > 3.0:
+        fig.location = (hi.x + 1.5, lo.y + 0.1 * (hi.y - lo.y), 0)              # accanto alle zampe anteriori, sul lato camera
+    else:                                                                       # creatura piccola o a misura d'uomo: figura di fianco
+        r_ = 0.5 * (hi.x - lo.x) + 0.55; az0 = math.radians(a.human_az)        # stessa profondita' della creatura per la camera
+        fig.location = (center.x + r_ * math.cos(az0), center.y + r_ * math.sin(az0), 0)
     fsol = fig.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); fig.data.materials.append(hull)
     fsol.thickness = -0.012; fsol.offset = 1.0; fsol.use_flip_normals = True; fsol.use_rim = False; fsol.material_offset = 1
     cd.lens = 32; scn.render.resolution_y = int(a.width * 9 / 16)       # camera bassa vicino alla figura, verso la creatura
-    tgt = Vector((fig.location.x - 0.25 * (hi.x - lo.x), fig.location.y + 0.12 * (hi.y - lo.y), hi.z * 0.45))
-    az, el = math.radians(68), math.radians(4)
-    dist = 0.72 * hi.z / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
+    az, el = math.radians(a.human_az), math.radians(4)
+    if hi.z > 3.0:
+        tgt = Vector((fig.location.x - 0.25 * (hi.x - lo.x), fig.location.y + 0.12 * (hi.y - lo.y), hi.z * 0.45))
+        dist = 0.72 * hi.z / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
+    else:                                                                       # inquadra creatura e figura per intero
+        Hs = max(hi.z, 1.7); cd.lens = 50
+        tgt = Vector(((center.x + fig.location.x) / 2, (center.y + fig.location.y) / 2, 0.5 * Hs))
+        dist = 0.68 * Hs / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
     cam.location = tgt + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
     scn.render.filepath = os.path.join(a.out, f"{a.id}_c_scala.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
