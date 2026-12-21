@@ -79,14 +79,14 @@ export('oilskin_hat', 'head')
 
 # Cold: felted wool cap with a fur rim and ear flaps
 reset()
-bm = bmesh.new(); sphere(bm, HEAD_C + Vector((0, 0.005, 0.0)), 0.162, (1.0, 1.08, 0.95), 16); cut_below(bm, 1.57)
+bm = bmesh.new(); sphere(bm, HEAD_C + Vector((0, 0.005, 0.02)), 0.162, (1.0, 1.08, 0.95), 16); cut_below(bm, 1.59)
 add('cap_crown', bm, 'felt')
 bm = bmesh.new()
 bmesh.ops.create_cone(bm, cap_ends=False, segments=18, radius1=0.17, radius2=0.17, depth=0.05,
-                      matrix=Matrix.Translation((0, -0.012, 1.575)) @ Matrix.Diagonal((1.0, 1.08, 1.0, 1)))
+                      matrix=Matrix.Translation((0, -0.012, 1.598)) @ Matrix.Diagonal((1.0, 1.08, 1.0, 1)))
 add('cap_fur', bm, 'fur')
 for sx in (-1, 1):
-    bm = bmesh.new(); sphere(bm, Vector((0.15 * sx, 0.0, 1.51)), 0.05, (0.35, 0.9, 1.1), 10)
+    bm = bmesh.new(); sphere(bm, Vector((0.15 * sx, 0.0, 1.53)), 0.05, (0.35, 0.9, 1.1), 10)
     add(f'cap_flap_{sx}', bm, 'fur')
 export('fur_cap', 'head')
 
