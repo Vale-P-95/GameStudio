@@ -49,6 +49,14 @@ Valerio ha giudicato troppo basici armi, look e oggetti fatti finora (geometria 
 
 Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico tocco magico. Le teste e le impugnature restano quelle dei cataloghi: cambia la fattura, non la famiglia.
 
+### Stato dei modelli (21/12/2026)
+
+- Armi: i 35 pezzi rifatti con `assets/art/3d/weapons/scripts/build_weapon_parts_v2.py` (PR 221).
+- Oggetti rapidi: rifatti con `assets/art/3d/props/quick_tools/build_quick_tools_v2.py`.
+- Outfit: `assets/art/3d/characters/wren/scripts/build_outfit_v2.py` aggiunge cintura da scrivano, bracciali allacciati, mantellina a scaglie, mantella cerata, parabracci di canne, corda e galleggiante, scialle di lana e lanterna di corno, e rifà cappello cerato, berretto di pelliccia e maschera. Ogni outfit li monta come accessori (`src/resources/equipment/outfits/`): giacca rilegata con cintura e bracciali; Fever con mantellina, maschera e bracciali; Water con mantella, cappello, parabracci, corda; Cold con scialle, berretto e lanterna.
+- Corretto l'orientamento degli accessori: l'offset nei `.tres` era la rotazione di riposo dell'osso invece della sua inversa. Su testa e bacino lo scarto era piccolo (5 e 30 gradi), sugli avambracci era evidente. Ora lo script stampa l'offset giusto.
+- Gli accessori del catalogo concept (astuccio per pergamene, corno da inchiostro, bussola) non sono ancora oggetti di gioco.
+
 ## Limiti noti
 
 - L'usura arriva fino al ginocchio e alle spalle: i pannelli lunghi del cappotto restano quasi puliti. È voluto leggera; si regola in `LANDS` dello script.
@@ -56,12 +64,10 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 - I sei render qui sotto sono precedenti alle clip per famiglia: le armi pendono dalla mano. Da rifare con `render_wren_looks.tscn`, che ora usa l'idle della famiglia.
 - Le clip sono pose chiave generate da script: leggibili, ma rigide (catena del correggiato e corda dell'uncino senza fisica).
 - Cappello e berretto stanno sopra i capelli, che non si schiacciano.
-- La maschera di corteccia è una fascia piatta, da rifare con un modello vero (panno e corteccia legati, senza i filtri laterali che il concept mostra).
 - Il cappotto non ha ancora fisica (SpringBone): segue le cosce con i pesi.
 
 ## Prossimi passi
 
-0. Rifare in Blender armi, outfit e oggetti dalle tre tavole fantasy (ondata 2.2), poi rifare i sei render.
 1. Collegare l'usura alla terra in cui si trova Wren (oggi si sceglie solo nella schermata) e farla crescere con i giorni di viaggio.
 2. Collegare la schermata all'equipaggiamento reale del giocatore al rifugio ("Rest and read").
 3. Segno d'inchiostro "rodato" sui pezzi usati, quando la sessione Meccaniche aggiunge lo stato.

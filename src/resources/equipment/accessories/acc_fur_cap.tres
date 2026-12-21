@@ -10,4 +10,4 @@ display_name = "Fur-lined cap"
 description = "Felted wool with a fur rim and ear flaps, for the cold lands."
 scene = ExtResource("2_scene")
 bone = &"DEF-head"
-offset = Transform3D(1, 0, 0, 0, 0.99621, -0.08698, 0, 0.08698, 0.99621, 0, 0, 0)
+offset = Transform3D(1, 0, 0, 0, 0.99621, 0.08698, 0, -0.08698, 0.99621, 0, 0, 0)

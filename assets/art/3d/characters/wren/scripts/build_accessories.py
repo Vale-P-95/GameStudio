@@ -1,4 +1,6 @@
 """Build Wren's accessories as GLBs, fitted to the body of char_wren_v01.
+v01: build_outfit_v2.py now rebuilds the oilskin hat, fur cap and bark mask (and adds the
+medieval outfit pieces); this script still makes the binder's kit.
 Usage: blender -b --factory-startup --python build_accessories.py -- <out_dir>
 
 Each accessory is modelled in Wren's body space (Blender: metres, Wren faces -Y,
