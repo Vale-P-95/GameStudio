@@ -1,0 +1,19 @@
+# Makara (Stillmere/acque dolci): guardiano d'acqua composito, 1,8 m al garrese, 5 m di lunghezza, due sole zampe davanti.
+# Base fedele (D-051): Hunyuan 3.1 Pro da 4 viste (griglia 2x2), 500k, PBR; GLB grezzo fuori dal repo (URL nel registro).
+id = "makara"
+name = "Makara"
+glb = "makara.glb"
+height_m = 5.0
+height_mode = "length"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 100000
+protect_top_frac = 0.0
+protect_density = 1.0
+protect_boxes = []
+bake_res = 4096
+head_density = 1.0
+head_frac = 0.18
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []

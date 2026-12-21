@@ -34,6 +34,7 @@ ap.add_argument("--emit-mask", default="none"); ap.add_argument("--hull", type=f
 ap.add_argument("--palette", default="stillmere", choices=["stillmere", "cedardeep", "hollowplains", "eightvales"])
 ap.add_argument("--human", action="store_true", help="aggiunge una figura umana di 1,70 m e un render <id>_c_scala")
 ap.add_argument("--human-az", type=float, default=68.0, help="azimut della camera del render di scala (68 quadrupedi, ~20 bipedi)")
+ap.add_argument("--el34", type=float, default=6.25, help="elevazione (gradi) della camera 3/4: alzala per creature basse e piatte (cuero: 30)")
 ap.add_argument("--face", type=float, default=None,
                 help="primi piani di volto e occhi (<id>_c_volto_fronte, <id>_c_volto_34): frazione alta dell'altezza che contiene la testa")
 ap.add_argument("--face-z", type=float, default=None, help="quota degli occhi in frazione dell'altezza (centra il primo piano)")
@@ -142,6 +143,12 @@ he = hb.n("ShaderNodeEmission"); hb.link(hb.rgb(INK), he.inputs["Color"]); hb.li
 hull.use_backface_culling = True
 ob.data.materials.append(hull)
 sol = ob.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); sol.thickness = -(a.hull or 0.0032 * height); sol.offset = 1.0
+for o_ in bpy.data.objects:                           # parti staccabili (clava...) col materiale del corpo: stessa resa e contorno
+    if o_ is ob or o_.type != 'MESH' or "_Occhio" in o_.name or o_.name.startswith(a.id + "_LOD"): continue
+    if src_mat.name in [m_.name for m_ in o_.data.materials if m_]:
+        o_.data.materials.clear(); o_.data.materials.append(mat); o_.data.materials.append(hull)
+        s_ = o_.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); s_.thickness = sol.thickness; s_.offset = 1.0
+        s_.use_flip_normals = sol.use_flip_normals; s_.material_offset = sol.material_offset
 sol.use_flip_normals = True; sol.use_rim = False; sol.material_offset = 1
 if ob.vertex_groups.get("Contorno_spessore"):            # passata volto: contorno a meta' spessore sul viso
     sol.vertex_group = "Contorno_spessore"; sol.thickness_vertex_group = 0.0
@@ -172,7 +179,7 @@ def place(view):
         cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.rotation_euler.rotate_axis('Z', math.radians(c["roll"]))
         return
     cd.lens = 62.5; scn.render.resolution_y = int(a.width * a.aspect)
-    az, el = {"34": (math.radians(56.7), math.radians(6.25)), "fronte": (0.0, math.radians(4))}.get(view, (math.radians(90), math.radians(3)))
+    az, el = {"34": (math.radians(56.7), math.radians(a.el34)), "fronte": (0.0, math.radians(4))}.get(view, (math.radians(90), math.radians(3)))
     dist = size * 0.62 / math.tan(math.atan(cd.sensor_width / 2 / cd.lens))
     cam.location = center + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam.rotation_euler = (center - cam.location).to_track_quat('-Z', 'Y').to_euler()
