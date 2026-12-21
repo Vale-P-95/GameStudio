@@ -92,8 +92,8 @@ def simulate(cat: dict) -> list[str]:
     t = sim["targets"]
     print("\nTempo per azzerare la Resolve (Resolve tolta al secondo in uno scontro vero)")
     for key, uses in sim["tale_uses"].items():
-        cid = key.split("_")[0]
-        enc = next(e for e in cat["encounters"] if e["id"] == cid)
+        enc = max((e for e in cat["encounters"] if key == e["id"] or key.startswith(e["id"] + "_")), key=lambda e: len(e["id"]))
+        cid = enc["id"]
         dps = sim["effective_dps"][cid]
         base = enc["resolve"] / dps
         by_id = {ta["id"]: ta for ta in enc["tale_actions"]}
