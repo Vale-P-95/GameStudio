@@ -21,7 +21,7 @@ Il gioco si regge su quattro pilastri: ogni meccanica proposta in questo documen
 
 **Il minuto: leggere, muoversi, rispondere.** Il giocatore segue una traccia, ascolta un verso, osserva una creatura che beve o si nasconde. In combattimento legge il segnale d'attacco, schiva o para, colpisce la parte giusta. Ogni minuto produce un'informazione o una decisione.
 
-**L'ora: la caccia di una creatura** (in inglese *a Reading*). È il ciclo che il giocatore ripete per tutto il gioco:
+**L'ora: la caccia di una creatura** (in inglese *a Reading*). "A Reading" indica solo questo ciclo; "Read" è il gesto del prologo; "Reading at rest" è la sosta che salva il gioco. È il ciclo che il giocatore ripete per tutto il gioco:
 
 1. **Rumor.** La gente racconta un pezzo della storia della creatura e indica una zona, mai un punto preciso.
 2. **Track.** Tracce, versi, odori e la pagina vuota che si scalda quando la creatura è vicina portano al suo territorio.
@@ -304,6 +304,8 @@ La pagina di una creatura passa per questi stati. La creatura nel mondo resta se
 | Rewritten | Pagina completa, miniata e a colori | Dall'atto III |
 | Redacted | Righe nere sopra il testo: una creatura corretta dal Redactor | Dalla fine dell'atto I |
 | Returned | Solo per i Warden: la creatura torna alla sua terra, la pagina resta come ritratto | Atto III |
+
+Questi sono **stati della pagina**, cioè di ciò che il giocatore ha scritto o la Cancelleria ha tolto, non del corpo della creatura: la creatura ha una sola forma, quella intera (D-046). "Guardian" è invece una *parola* che Wren scrive sulla pagina al posto di "Terrible" (atto III); **Warden** è il ruolo di una creatura legata a una terra. I due non si scambiano.
 
 ### I tre gesti
 
