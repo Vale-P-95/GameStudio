@@ -38,3 +38,27 @@ Nessuna contraddizione tra D-029..D-048 e i numeri di dimensione (Stillmere 1,5 
 Meccaniche (C1), Level design (C3, primi minuti), Prototipo (C6), Trama/Narrativa (C4, §2, §4), Coordinamento (C2, C7).
 
 Skill usate: `verifica-fonti`, `scope-check`, `consistency-check` (metodo), `docs/SKILLS.md`.
+
+## Giro 2 (21/12/2026, 05:45 UTC): PR dalla 172 alla 203
+Controllate con ricerche mirate le PR unite dopo la 171 (circa 35: Wren, incontri, Tarantasio, Cedar Deep, prompt del Bestiario, registro notte).
+
+**Risolte dalle sessioni**
+| Punto | Esito |
+|---|---|
+| C1 ciclo giorno-notte | Riga 98 di meccaniche riscritta con le finestre di scena (PR 193) |
+| C3 "Passo del leshy" in Cedar Deep | Corretto (PR 166, 168) |
+| C4 Custode e The Hollow nelle proposte | Nessuna occorrenza residua in macrotrame e scalette A/B (PR 168) |
+| C6 elenco POT | I tre `.dialogue` act3 sono in `project.godot` |
+
+**Ancora aperte**
+| Punto | Stato | Chi |
+|---|---|---|
+| C2 D-045 (sigillo rosso, Cancelleria) | Il testo di D-045 in DECISIONS.md non è ancora segnato come superato | Coordinamento |
+| C5 Wren neutro o "lui" | Decisione 5 ancora aperta | Valerio |
+| C7 roadmap da ricalcolare | Il lavoro fatto (blockout Stillmere e Cedar Deep, Tarantasio e kappa giocabili, boss non letali) supera le stime di M1: ricalcolare dopo la decisione 2 | io, a decisione presa |
+
+**Nuovi punti, nessuna contraddizione grave**
+- Le sessioni si correggono già da sole: C-13, C-14 e C-15 in DECISIONS.md (prime parole delle pagine, curupira, selkie). C-15 coincide con la decisione 6, già in DECISIONI-APERTE.
+- Le tre nuove righe di dettaglio (curupira e basajaun facoltativi, Resolve doppia di Ḫumbaba, *Keeper's ward*) sono già nella tabella della decisione 10.
+- Da tenere d'occhio: Tarantasio giocabile "con tre fasi" (PR 200) contro la scheda del Bestiario ("le tre fasi seguono la pagina"): coerente; verificare solo che le fasi del prototipo seguano le righe della pagina e non un valore a parte.
+- Le skill mancanti sono in `docs/SKILLS.md` (PR 196).
