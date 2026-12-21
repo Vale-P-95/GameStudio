@@ -77,10 +77,10 @@
    "light_cycle_s": 0.7,
    "light_chain": 3,
    "family_trait": "arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature",
-   "special_move": "Whirl: rotazione che tiene lontani gli sciami",
+   "special_move": "Whirl: rotazione che tiene lontano chi carica e chi arriva in gruppo",
    "special_unlock": {
-    "rule": "trait=swarm",
-    "text": "prima pagina completa di uno sciame"
+    "rule": "trait=charger",
+    "text": "prima pagina completa di una creatura che carica"
    }
   },
   {
