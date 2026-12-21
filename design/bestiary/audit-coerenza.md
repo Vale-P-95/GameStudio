@@ -62,6 +62,8 @@ I prompt delle coppie 9-12 sono pronti in [prompt-produzione/coppie-09-12.md](pr
 
 I prompt delle coppie 13-16 sono pronti in [prompt-produzione/coppie-13-16.md](prompt-produzione/coppie-13-16.md).
 
+I prompt delle coppie 17-20 sono pronti in [prompt-produzione/coppie-17-20.md](prompt-produzione/coppie-17-20.md).
+
 Già fatte: Bonnacon, Hodag, Kappa, Tarantasio, Ḫumbaba, Khodumodumo, Yamata no Orochi.
 
 Criteri: prima le terre giocabili prima (Stillmere è il vertical slice), poi una creatura chiave o grande con una minore, e in ogni coppia corpi diversi, così la pipeline prova un rig nuovo alla volta. Le creature dei doppioni e quelle legate alla Cancelleria vengono dopo, perché il loro ruolo può cambiare.
