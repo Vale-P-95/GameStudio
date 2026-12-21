@@ -1,0 +1,349 @@
+{
+ "id": "sasabonsam",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 9.6,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 59450,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 4.8752,
+    "height_total_m": 5.5,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.612,
+     0.461,
+     1.128
+    ],
+    "seconds": 8.5
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 100000,
+    "opposite_face_edges": 480,
+    "edges": 150000,
+    "seconds": 6.4
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 6.7,
+   "result": {
+    "head_faces": 20421,
+    "scala_testa": 2.056,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 105.9,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.13294,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Sasabonsam_N.png",
+     "basecolor": "//../textures/T_Sasabonsam_BC.png",
+     "roughness": "//../textures/T_Sasabonsam_R.png",
+     "ao": "//../textures/T_Sasabonsam_AO.png"
+    },
+    "saved": "<work>/out/sasabonsam/_work/sasabonsam_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "material": "M_Sasabonsam",
+    "maps": {
+     "basecolor": "T_Sasabonsam_BC.png",
+     "roughness": "T_Sasabonsam_R.png",
+     "ao": "T_Sasabonsam_AO.png",
+     "normal": "T_Sasabonsam_N.png"
+    },
+    "assigned": [
+     "sasabonsam"
+    ],
+    "saved": "<work>/out/sasabonsam/_work/sasabonsam_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Sasabonsam"
+    ],
+    "images": [
+     "//textures/T_Sasabonsam_AO.png",
+     "//textures/T_Sasabonsam_BC.png",
+     "//textures/T_Sasabonsam_N.png",
+     "//textures/T_Sasabonsam_R.png"
+    ],
+    "tris": 100000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 2.9,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": -0.0001,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "sasabonsam": {
+      "verts": 49998,
+      "faces": 100000,
+      "tris": 100000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.18,
+      "uv_coverage_pct": 10.2
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "sasabonsam": {
+      "LOD0": 100000,
+      "LOD1": 50000,
+      "LOD2": 20000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "<work>/out/sasabonsam/sasabonsam.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/sasabonsam/sasabonsam.glb",
+      "ok": true,
+      "kb": 33426.8,
+      "objects": [
+       "sasabonsam"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 100000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "<work>/out/sasabonsam/sasabonsam.glb",
+    "bytes": 34229048,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.9818606,
+      2.2460498,
+      5.4999172
+     ],
+     "center_m": [
+      6.473064422607422e-05,
+      0.00040858983993530273,
+      2.7499050177448225
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.9818606,
+      2.2460498,
+      5.4999172
+     ],
+     "center_m": [
+      6.473064422607422e-05,
+      0.00040858983993530273,
+      2.7499050177448225
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/sasabonsam/sasabonsam_LOD1.glb",
+      "ok": true,
+      "kb": 31113.6,
+      "objects": [
+       "sasabonsam_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 50000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/sasabonsam/sasabonsam_LOD2.glb",
+      "ok": true,
+      "kb": 29972.5,
+      "objects": [
+       "sasabonsam_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 20000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.4,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 100000,
+ "dimensions_m": [
+  2.9818606,
+  2.2460498,
+  5.4999172
+ ],
+ "error": "10_review fallito (codice -6); vedi <work>/out/sasabonsam/pipeline_log.txt",
+ "seconds": 144.8
+}

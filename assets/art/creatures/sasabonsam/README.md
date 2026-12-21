@@ -1,0 +1,26 @@
+# Sasabonsam: volto dalla base (D-051 + regola del 21/12/2026)
+
+Sasabonsam: mostro akan delle cime dei cedri, 5,5 m in piedi.
+
+| File | Cosa |
+| --- | --- |
+| `sasabonsam.glb` | LOD0, 100000 tris, texture 4K (BC, N, R, AO) |
+| `sasabonsam_LOD1.glb`, `sasabonsam_LOD2.glb` | 50% e 20% dei triangoli |
+| `sasabonsam.blend` | i tre LOD e il materiale |
+
+## Come è fatto
+
+1. Tavola multivista Seedream e base Hunyuan 3.1 Pro da quattro viste (job `68aad48d`), prompt in
+   `assets/ai-generated/prompts/creature-basilisco-haetae-squonk-sasabonsam-tepegoz-fedeli.md`.
+2. Pipeline `tools/creature_pipeline/creature_pipeline.py --no-gpu` (cloud, Blender 5.3 headless), configurazione in
+   `tools/creature_pipeline/examples/sasabonsam/sasabonsam.toml`: saldatura, decimazione, UV, cottura dalla base a 4096 con la testa a
+   densità maggiore, materiale PBR, QA ed export Godot PASS sui tre LOD.
+3. **Volto dalla base** (skill `fedelta-riferimento` passo 5): nessuna proiezione del concept, nessuna ridipintura,
+   occhi dipinti della base. Primo piano del volto del LOD0 in quattro viste:
+   `production/qa/evidence/creature-pipeline/cinque-creature-volto-base/sasabonsam-volto.jpg`.
+
+## Da fare
+
+- Render di controllo e in stile C, con il contorno escluso dal viso come sull'Homo salvadego v2, e scatti in gioco: sul PC
+  (il cloud non ha EGL).
+- Orientamento forzato a `facing = "-Y"`: il rilevamento automatico lo girava di 90°.

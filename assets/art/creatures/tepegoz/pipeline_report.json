@@ -1,0 +1,349 @@
+{
+ "id": "tepegoz",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 9.3,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499856,
+    "welded_verts": 61587,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 7.2403,
+    "height_total_m": 8.0,
+    "tris_high": 499856,
+    "dimensions_m": [
+     0.811,
+     0.503,
+     1.105
+    ],
+    "seconds": 8.1
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.3,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499856,
+    "tris_low": 100000,
+    "opposite_face_edges": 1609,
+    "edges": 150000,
+    "seconds": 6.6
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 6.2,
+   "result": {
+    "head_faces": 13956,
+    "scala_testa": 1.965,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 97.3,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.21144,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Tepeg_z_N.png",
+     "basecolor": "//../textures/T_Tepeg_z_BC.png",
+     "roughness": "//../textures/T_Tepeg_z_R.png",
+     "ao": "//../textures/T_Tepeg_z_AO.png"
+    },
+    "saved": "<work>/out/tepegoz/_work/tepegoz_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 1.0,
+   "result": {
+    "ok": true,
+    "material": "M_Tepeg\u00f6z",
+    "maps": {
+     "basecolor": "T_Tepeg_z_BC.png",
+     "roughness": "T_Tepeg_z_R.png",
+     "ao": "T_Tepeg_z_AO.png",
+     "normal": "T_Tepeg_z_N.png"
+    },
+    "assigned": [
+     "tepegoz"
+    ],
+    "saved": "<work>/out/tepegoz/_work/tepegoz_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Tepeg\u00f6z"
+    ],
+    "images": [
+     "//textures/T_Tepeg_z_AO.png",
+     "//textures/T_Tepeg_z_BC.png",
+     "//textures/T_Tepeg_z_N.png",
+     "//textures/T_Tepeg_z_R.png"
+    ],
+    "tris": 100000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0002,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "tepegoz": {
+      "verts": 49986,
+      "faces": 100000,
+      "tris": 100000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.22,
+      "uv_coverage_pct": 8.3
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.3,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "tepegoz": {
+      "LOD0": 100000,
+      "LOD1": 50000,
+      "LOD2": 20000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "<work>/out/tepegoz/tepegoz.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/tepegoz/tepegoz.glb",
+      "ok": true,
+      "kb": 36116.5,
+      "objects": [
+       "tepegoz"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 100000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.0,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "<work>/out/tepegoz/tepegoz.glb",
+    "bytes": 36983292,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      5.8730752,
+      3.6437324,
+      7.9996388
+     ],
+     "center_m": [
+      0.00011456012725830078,
+      -0.0004374384880065918,
+      4.000067611734266
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      5.8730752,
+      3.6437324,
+      7.9996388
+     ],
+     "center_m": [
+      0.00011456012725830078,
+      -0.0004374384880065918,
+      4.000067611734266
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/tepegoz/tepegoz_LOD1.glb",
+      "ok": true,
+      "kb": 33670.6,
+      "objects": [
+       "tepegoz_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 50000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/tepegoz/tepegoz_LOD2.glb",
+      "ok": true,
+      "kb": 32466.7,
+      "objects": [
+       "tepegoz_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 20000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.5,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 100000,
+ "dimensions_m": [
+  5.8730752,
+  3.6437324,
+  7.9996388
+ ],
+ "error": "10_review fallito (codice -6); vedi <work>/out/tepegoz/pipeline_log.txt",
+ "seconds": 136.9
+}
