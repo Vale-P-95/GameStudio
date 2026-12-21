@@ -56,7 +56,18 @@ const STEP_CLIPS := {
 }
 ## Clips from the Wren session that replace a stand-in when the .glb has them:
 ## state -> clip. The sprint brake replaces the landing used for the skid.
-const UPGRADES := {&"skid": &"Sprint_Stop"}
+const UPGRADES := {
+	&"skid": &"Sprint_Stop",
+	# Third wave (design/art/wren-animazioni.md): traversal and interactions.
+	&"vault": &"Vault",
+	&"ledge": &"Ledge_Climb",
+	&"slide": &"Slide",
+	&"climb": &"Climb",
+	&"bow": &"Bow",
+	&"use": &"Use_Tool",
+	&"hit": &"Hit_Front",
+	&"death": &"Knock_Down",
+}
 ## Aiming while walking: the arms of Sling_Aim on the legs of the walk.
 const AIM_WALK_CLIP := &"Sling_Aim_Walk"
 ## Shown for a side step without its own clip.
