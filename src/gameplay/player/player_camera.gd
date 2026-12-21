@@ -16,9 +16,13 @@ extends Node
 @export var sprint_fov_kick: float = 6.0
 ## Degrees the view narrows during a page strike (mossa 19).
 @export var focus_fov: float = 12.0
+## Degrees the view narrows while aiming the sling (mossa 21).
+@export var aim_fov: float = 15.0
 
 ## Set by the player each frame: true while sprinting.
 var sprinting := false
+## Set by the player while aiming the sling.
+var aiming := false
 
 var yaw := 0.0
 var pitch := deg_to_rad(-20.0)
@@ -80,10 +84,12 @@ func _update_fov(delta: float) -> void:
 	var kick := sprint_fov_kick if sprinting else 0.0
 	if GameSession.accessibility.reduce_camera_motion:
 		kick = 0.0
+	if aiming:
+		kick = -aim_fov
 	if _focus_left > 0.0:
 		kick = -focus_fov
 	var rate := 1.0 / 0.3 if sprinting else 1.0 / 0.5
-	if _focus_left > 0.0:
+	if _focus_left > 0.0 or aiming:
 		rate = 1.0 / 0.1
 	var target := _base_fov + kick
 	var fov := move_toward(pcam.fov, target, maxf(absf(kick), sprint_fov_kick) * rate * delta)

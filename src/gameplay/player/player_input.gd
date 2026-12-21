@@ -20,6 +20,7 @@ var block_held := false
 var interact_held := false
 var passage_pressed := false
 var sling_pressed := false
+var sling_held := false
 var switch_weapon_pressed := false
 var lock_on_pressed := false
 var lock_cycle := 0
@@ -39,6 +40,7 @@ func read_device(delta: float) -> void:
 	interact_held = Input.is_action_pressed("interact")
 	passage_pressed = Input.is_action_just_pressed("passage")
 	sling_pressed = Input.is_action_just_pressed("sling")
+	sling_held = Input.is_action_pressed("sling")
 	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
 	lock_on_pressed = Input.is_action_just_pressed("lock_on")
 	lock_cycle = 0

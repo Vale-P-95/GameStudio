@@ -31,9 +31,12 @@ const CLIPS := {
 	&"thrust": &"Punch_Jab",
 	&"spin": &"Spell_Simple_Shoot",
 	&"slam": &"Sword_Attack",
+	# Sling stand-ins (PR E): aim pose and the throw.
+	&"aim": &"Pistol_Aim_Neutral",
+	&"throw": &"Pistol_Shoot",
 }
 ## Clips that loop while their state lasts.
-const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push"]
+const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Pistol_Aim_Neutral"]
 ## Blend points of the "move" state: clip -> ground speed in m/s.
 const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 7.5}
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
@@ -54,6 +57,7 @@ const STATE_CLIPS := {
 	Player.State.CLIMB: &"climb",
 	Player.State.ROLL: &"roll",
 	Player.State.LAND_HARD: &"land",
+	Player.State.AIM: &"aim",
 }
 
 @export var player: Player
@@ -73,6 +77,7 @@ func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
 	player.landed.connect(_on_landed)
 	player.attack_started.connect(_on_attack_started)
+	player.stone_thrown.connect(func(_stone: SlingStone) -> void: play_one_shot(&"throw", 0.3))
 
 
 func _physics_process(_delta: float) -> void:
@@ -150,6 +155,8 @@ func _on_state_changed(state: Player.State) -> void:
 			play_one_shot(&"roll", player.stats.roll_time)
 		Player.State.LAND_HARD:
 			play_one_shot(&"land", player.stats.hard_landing_time)
+		Player.State.AIM:
+			_go(&"aim")
 		Player.State.MOVE:
 			if player.is_on_floor():
 				_go(&"move")

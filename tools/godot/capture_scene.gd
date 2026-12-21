@@ -69,6 +69,11 @@ func _apply(action: String) -> void:
 			if stunned != null:
 				var res: Object = stunned.get("resolve")
 				res.call("damage_posture", float(res.get("max_poise")) * 2.0)
+		"sling_tap":
+			input.sling_pressed = true
+		"sling_aim":
+			input.sling_pressed = true
+			input.sling_held = true
 		"heavy_release":
 			input.attack_heavy_held = false
 		"block":
