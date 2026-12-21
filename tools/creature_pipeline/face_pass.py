@@ -7,7 +7,7 @@ La pipeline fa gia' testa con piu' texel (head_density), bake 4096 con AO, LOD1 
 Gli occhi si trovano da soli per tinta (--eye-hue h0,h1) o si danno a mano (--eyes "x,z;x,z", metri, vista frontale).
 
 Uso: uv run -p 3.12 python tools/creature_pipeline/face_pass.py <toml> --iris "#4E9A3A" (--eye-hue 0.2,0.45 | --eyes "x,z;x,z")
-       [--eye-sat 0.45] [--eye-val 0.4] [--eye-r 0.02]
+       [--eye-sat 0.45] [--eye-val 0.4] [--eye-r 0.02] [--eye-depth 0.45]
 """
 import argparse, json, os, subprocess, sys, tomllib
 from pathlib import Path
@@ -19,6 +19,7 @@ DEF = {"head_frac": 0.2, "head_axis": "z", "lod_ratios": [0.5, 0.2], "target_tri
 ap = argparse.ArgumentParser(); ap.add_argument("toml"); ap.add_argument("--iris", required=True)
 ap.add_argument("--eye-hue"); ap.add_argument("--eye-sat", default="0.35"); ap.add_argument("--eye-val", default="0.3")
 ap.add_argument("--eyes"); ap.add_argument("--eye-r")
+ap.add_argument("--eye-depth", help="quanto il bulbo affonda nel viso, in raggi (default 0,45; occhi in orbite profonde ~0,75)")
 a = ap.parse_args()
 cfg = dict(DEF); cfg.update(tomllib.load(open(a.toml, "rb"))); ID, NAME = cfg["id"], cfg["name"]
 out = ROOT / "assets" / "art" / "creatures" / ID; final = out / f"{ID}.blend"; work = out / "_volto"; work.mkdir(exist_ok=True)
@@ -41,7 +42,7 @@ def skill(step, tool, args): return run(step, [sys.executable, RUN, "--blend", f
 
 eyes = [f"--eyes={a.eyes}"] if a.eyes else ["--eye-hue", a.eye_hue, "--eye-sat", a.eye_sat, "--eye-val", a.eye_val]
 run("occhi", [EXE, "-b", final, "--python-exit-code", "1", "--python", HERE / "blender" / "face_eyes.py", "--", ID, "--name", NAME,
-              "--iris", a.iris] + eyes + (["--eye-r", a.eye_r] if a.eye_r else []) +
+              "--iris", a.iris] + eyes + (["--eye-r", a.eye_r] if a.eye_r else []) + (["--eye-depth", a.eye_depth] if a.eye_depth else []) +
     ["--head-frac", cfg["head_frac"], "--head-axis", cfg["head_axis"], "--tex-dir", out / "textures", "--save", final])
 E = [f"{ID}_Occhio_L", f"{ID}_Occhio_R"]
 for i, body in enumerate([ID] + [f"{ID}_LOD{k + 1}" for k in range(len(cfg["lod_ratios"]))]):

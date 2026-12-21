@@ -1,0 +1,20 @@
+# Basajaun (Cedar Deep): signore dei boschi basco, bipede peloso, circa 3,5 m (schede-dettaglio/cedar-deep.md).
+# Volto e occhi protetti, e le mani, che il mantello di pelo non deve inglobare.
+# Il GLB grezzo (Hunyuan 3D v3, 39 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "basajaun"
+name = "Basajaun"
+glb = "basajaun.glb"
+height_m = 3.5
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.01
+target_tris = 95000                # standard 21/12 (3,5 m): volto e mani piu' densi
+protect_top_frac = 0.2
+protect_density = 1.8
+protect_boxes = [ [0.0, 0.0, 0.3, 0.2, 1.0, 0.52], [0.8, 0.0, 0.3, 1.0, 1.0, 0.52] ]
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.2
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = [ { script = "../../../../assets/art/creatures/basajaun/scripts/01_pelo_al_ginocchio.py", args = ["--obj", "basajaun_high"] } ]   # pelo fino al ginocchio, sulla high prima del bake

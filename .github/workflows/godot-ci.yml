@@ -80,7 +80,8 @@ jobs:
           # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
           # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
           find . -name '*.blend' -not -path './.godot/*' -print -delete
-          timeout 300 godot --headless --path . --import 2>&1 | tee import.log
+          # 900 s: con le creature a 4K (LOD0-2 per ognuna) l'import da zero supera i 300 s.
+          timeout 900 godot --headless --path . --import 2>&1 | tee import.log
           if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
             echo "::error::Errori durante l'import del progetto."
             exit 1
@@ -179,7 +180,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$(dirname "$OUT")"
           find . -name '*.blend' -not -path './.godot/*' -delete
-          timeout 300 godot --headless --path . --import
+          timeout 900 godot --headless --path . --import
           timeout 900 godot --headless --path . --export-release "$PRESET" "$OUT" 2>&1 | tee export.log
           test -s "$OUT" || { echo "::error::Export non prodotto: $OUT"; exit 1; }
 
