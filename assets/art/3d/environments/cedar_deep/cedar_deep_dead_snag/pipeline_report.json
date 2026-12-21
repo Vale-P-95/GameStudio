@@ -1,0 +1,364 @@
+{
+ "id": "cedar_deep_dead_snag",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 6.1,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499942,
+    "welded_verts": 36606,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 8.5638,
+    "height_total_m": 9.0,
+    "tris_high": 499942,
+    "dimensions_m": [
+     0.499,
+     0.506,
+     1.051
+    ],
+    "seconds": 5.5
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.5,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499942,
+    "tris_low": 8000,
+    "opposite_face_edges": 420,
+    "edges": 12000,
+    "seconds": 6.9
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "cedar_deep_dead_snag": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/envq/out/cedar_deep_dead_snag/_work/cedar_deep_dead_snag_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 65.2,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.21745,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Cedar_Deep_Dead_Snag_N.png",
+     "basecolor": "//../textures/T_Cedar_Deep_Dead_Snag_BC.png",
+     "roughness": "//../textures/T_Cedar_Deep_Dead_Snag_R.png",
+     "ao": "//../textures/T_Cedar_Deep_Dead_Snag_AO.png"
+    },
+    "saved": "/tmp/envq/out/cedar_deep_dead_snag/_work/cedar_deep_dead_snag_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "material": "M_Cedar_Deep_Dead_Snag",
+    "maps": {
+     "basecolor": "T_Cedar_Deep_Dead_Snag_BC.png",
+     "roughness": "T_Cedar_Deep_Dead_Snag_R.png",
+     "ao": "T_Cedar_Deep_Dead_Snag_AO.png",
+     "normal": "T_Cedar_Deep_Dead_Snag_N.png"
+    },
+    "assigned": [
+     "cedar_deep_dead_snag"
+    ],
+    "saved": "/tmp/envq/out/cedar_deep_dead_snag/_work/cedar_deep_dead_snag_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Cedar_Deep_Dead_Snag"
+    ],
+    "images": [
+     "//textures/T_Cedar_Deep_Dead_Snag_AO.png",
+     "//textures/T_Cedar_Deep_Dead_Snag_BC.png",
+     "//textures/T_Cedar_Deep_Dead_Snag_N.png",
+     "//textures/T_Cedar_Deep_Dead_Snag_R.png"
+    ],
+    "tris": 8000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-0.0023 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -0.0023,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cedar_deep_dead_snag": {
+      "verts": 3946,
+      "faces": 8000,
+      "tris": 8000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.02,
+      "uv_coverage_pct": 30.5
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 0.5,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cedar_deep_dead_snag": {
+      "LOD0": 8000,
+      "LOD1": 2400,
+      "LOD2": 800
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/envq/out/cedar_deep_dead_snag/cedar_deep_dead_snag.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_dead_snag/cedar_deep_dead_snag.glb",
+      "ok": true,
+      "kb": 18457.2,
+      "objects": [
+       "cedar_deep_dead_snag"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 8000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/envq/out/cedar_deep_dead_snag/cedar_deep_dead_snag.glb",
+    "bytes": 18900168,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 8000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      4.2693877,
+      4.3391187,
+      9.0084615
+     ],
+     "center_m": [
+      -0.0005276203155517578,
+      2.1576881408691406e-05,
+      4.501892771804705
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 8000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      4.2693877,
+      4.3391187,
+      9.0084615
+     ],
+     "center_m": [
+      -0.0005276203155517578,
+      2.1576881408691406e-05,
+      4.501892771804705
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_dead_snag/cedar_deep_dead_snag_LOD1.glb",
+      "ok": true,
+      "kb": 18222.8,
+      "objects": [
+       "cedar_deep_dead_snag_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 2400,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_dead_snag/cedar_deep_dead_snag_LOD2.glb",
+      "ok": true,
+      "kb": 18139.4,
+      "objects": [
+       "cedar_deep_dead_snag_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 800,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 73.5,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/envq/out/cedar_deep_dead_snag/review/cedar_deep_dead_snag_clay_34.png",
+     "/tmp/envq/out/cedar_deep_dead_snag/review/cedar_deep_dead_snag_color_34.png",
+     "/tmp/envq/out/cedar_deep_dead_snag/review/cedar_deep_dead_snag_clay_laterale.png",
+     "/tmp/envq/out/cedar_deep_dead_snag/review/cedar_deep_dead_snag_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 8000,
+ "dimensions_m": [
+  4.2693877,
+  4.3391187,
+  9.0084615
+ ],
+ "seconds": 163.3
+}

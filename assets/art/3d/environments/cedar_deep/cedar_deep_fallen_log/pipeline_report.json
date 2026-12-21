@@ -1,0 +1,519 @@
+{
+ "id": "cedar_deep_fallen_log",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 6.2,
+   "result": {
+    "step": "prep",
+    "tris_raw": 498768,
+    "welded_verts": 47407,
+    "parts_found": 15,
+    "parts_kept": 15,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 5.3154,
+    "height_total_m": 1.4,
+    "tris_high": 498768,
+    "dimensions_m": [
+     1.074,
+     0.766,
+     0.263
+    ],
+    "seconds": 5.6
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 498768,
+    "tris_low": 10000,
+    "opposite_face_edges": 1130,
+    "edges": 15000,
+    "seconds": 6.5
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "cedar_deep_fallen_log": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/envq/out/cedar_deep_fallen_log/_work/cedar_deep_fallen_log_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 63.3,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.14302,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Cedar_Deep_Fallen_Log_N.png",
+     "basecolor": "//../textures/T_Cedar_Deep_Fallen_Log_BC.png",
+     "roughness": "//../textures/T_Cedar_Deep_Fallen_Log_R.png",
+     "ao": "//../textures/T_Cedar_Deep_Fallen_Log_AO.png"
+    },
+    "saved": "/tmp/envq/out/cedar_deep_fallen_log/_work/cedar_deep_fallen_log_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "material": "M_Cedar_Deep_Fallen_Log",
+    "maps": {
+     "basecolor": "T_Cedar_Deep_Fallen_Log_BC.png",
+     "roughness": "T_Cedar_Deep_Fallen_Log_R.png",
+     "ao": "T_Cedar_Deep_Fallen_Log_AO.png",
+     "normal": "T_Cedar_Deep_Fallen_Log_N.png"
+    },
+    "assigned": [
+     "cedar_deep_fallen_log"
+    ],
+    "saved": "/tmp/envq/out/cedar_deep_fallen_log/_work/cedar_deep_fallen_log_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Cedar_Deep_Fallen_Log"
+    ],
+    "images": [
+     "//textures/T_Cedar_Deep_Fallen_Log_AO.png",
+     "//textures/T_Cedar_Deep_Fallen_Log_BC.png",
+     "//textures/T_Cedar_Deep_Fallen_Log_N.png",
+     "//textures/T_Cedar_Deep_Fallen_Log_R.png"
+    ],
+    "tris": 10000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 1.1,
+   "result": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+     "floating/detached part in cedar_deep_fallen_log (382 verts at [-0.708, -1.367, 0.52])",
+     "floating/detached part in cedar_deep_fallen_log (110 verts at [0.798, 1.51, 0.172])",
+     "floating/detached part in cedar_deep_fallen_log (91 verts at [1.552, 1.446, 1.083])",
+     "floating/detached part in cedar_deep_fallen_log (123 verts at [-0.961, -0.599, 0.136])",
+     "floating/detached part in cedar_deep_fallen_log (74 verts at [-0.487, -1.327, 0.102])",
+     "floating/detached part in cedar_deep_fallen_log (114 verts at [-1.079, 1.648, 0.145])",
+     "floating/detached part in cedar_deep_fallen_log (70 verts at [-1.765, -0.684, 0.103])",
+     "floating/detached part in cedar_deep_fallen_log (90 verts at [-2.446, 0.714, 0.685])",
+     "floating/detached part in cedar_deep_fallen_log (90 verts at [-1.509, -1.109, 0.176])",
+     "floating/detached part in cedar_deep_fallen_log (94 verts at [-0.319, -1.944, 0.203])",
+     "floating/detached part in cedar_deep_fallen_log (161 verts at [0.673, 0.392, 0.321])",
+     "floating/detached part in cedar_deep_fallen_log (66 verts at [-2.611, 0.581, 0.205])",
+     "floating/detached part in cedar_deep_fallen_log (92 verts at [-1.065, -1.482, 0.166])",
+     "floating/detached part in cedar_deep_fallen_log (34 verts at [-0.54, -1.037, 0.788])"
+    ],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": -0.0009,
+    "zfighting": [],
+    "floating": [
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 382,
+      "center": [
+       -0.708,
+       -1.367,
+       0.52
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 110,
+      "center": [
+       0.798,
+       1.51,
+       0.172
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 91,
+      "center": [
+       1.552,
+       1.446,
+       1.083
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 123,
+      "center": [
+       -0.961,
+       -0.599,
+       0.136
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 74,
+      "center": [
+       -0.487,
+       -1.327,
+       0.102
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 114,
+      "center": [
+       -1.079,
+       1.648,
+       0.145
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 70,
+      "center": [
+       -1.765,
+       -0.684,
+       0.103
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 90,
+      "center": [
+       -2.446,
+       0.714,
+       0.685
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 90,
+      "center": [
+       -1.509,
+       -1.109,
+       0.176
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 94,
+      "center": [
+       -0.319,
+       -1.944,
+       0.203
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 161,
+      "center": [
+       0.673,
+       0.392,
+       0.321
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 66,
+      "center": [
+       -2.611,
+       0.581,
+       0.205
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 92,
+      "center": [
+       -1.065,
+       -1.482,
+       0.166
+      ]
+     },
+     {
+      "object": "cedar_deep_fallen_log",
+      "island_verts": 34,
+      "center": [
+       -0.54,
+       -1.037,
+       0.788
+      ]
+     }
+    ],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cedar_deep_fallen_log": {
+      "verts": 5020,
+      "faces": 10000,
+      "tris": 10000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 15,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.23,
+      "uv_coverage_pct": 36.9
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cedar_deep_fallen_log": {
+      "LOD0": 10000,
+      "LOD1": 3000,
+      "LOD2": 1000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/envq/out/cedar_deep_fallen_log/cedar_deep_fallen_log.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_fallen_log/cedar_deep_fallen_log.glb",
+      "ok": true,
+      "kb": 25879.7,
+      "objects": [
+       "cedar_deep_fallen_log"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 10000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/envq/out/cedar_deep_fallen_log/cedar_deep_fallen_log.glb",
+    "bytes": 26500824,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 10000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      5.7082121,
+      4.0733421,
+      1.401012
+     ],
+     "center_m": [
+      0.001536250114440918,
+      0.0010646581649780273,
+      0.6996060404053424
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 10000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      5.7082121,
+      4.0733421,
+      1.401012
+     ],
+     "center_m": [
+      0.001536250114440918,
+      0.0010646581649780273,
+      0.6996060404053424
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_fallen_log/cedar_deep_fallen_log_LOD1.glb",
+      "ok": true,
+      "kb": 25521.8,
+      "objects": [
+       "cedar_deep_fallen_log_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 3000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_fallen_log/cedar_deep_fallen_log_LOD2.glb",
+      "ok": true,
+      "kb": 25404.8,
+      "objects": [
+       "cedar_deep_fallen_log_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 64.8,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/envq/out/cedar_deep_fallen_log/review/cedar_deep_fallen_log_clay_34.png",
+     "/tmp/envq/out/cedar_deep_fallen_log/review/cedar_deep_fallen_log_color_34.png",
+     "/tmp/envq/out/cedar_deep_fallen_log/review/cedar_deep_fallen_log_clay_laterale.png",
+     "/tmp/envq/out/cedar_deep_fallen_log/review/cedar_deep_fallen_log_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": false,
+ "qa_errors": [
+  "floating/detached part in cedar_deep_fallen_log (382 verts at [-0.708, -1.367, 0.52])",
+  "floating/detached part in cedar_deep_fallen_log (110 verts at [0.798, 1.51, 0.172])",
+  "floating/detached part in cedar_deep_fallen_log (91 verts at [1.552, 1.446, 1.083])",
+  "floating/detached part in cedar_deep_fallen_log (123 verts at [-0.961, -0.599, 0.136])",
+  "floating/detached part in cedar_deep_fallen_log (74 verts at [-0.487, -1.327, 0.102])",
+  "floating/detached part in cedar_deep_fallen_log (114 verts at [-1.079, 1.648, 0.145])",
+  "floating/detached part in cedar_deep_fallen_log (70 verts at [-1.765, -0.684, 0.103])",
+  "floating/detached part in cedar_deep_fallen_log (90 verts at [-2.446, 0.714, 0.685])",
+  "floating/detached part in cedar_deep_fallen_log (90 verts at [-1.509, -1.109, 0.176])",
+  "floating/detached part in cedar_deep_fallen_log (94 verts at [-0.319, -1.944, 0.203])",
+  "floating/detached part in cedar_deep_fallen_log (161 verts at [0.673, 0.392, 0.321])",
+  "floating/detached part in cedar_deep_fallen_log (66 verts at [-2.611, 0.581, 0.205])",
+  "floating/detached part in cedar_deep_fallen_log (92 verts at [-1.065, -1.482, 0.166])",
+  "floating/detached part in cedar_deep_fallen_log (34 verts at [-0.54, -1.037, 0.788])"
+ ],
+ "export_pass": true,
+ "tris": 10000,
+ "dimensions_m": [
+  5.7082121,
+  4.0733421,
+  1.401012
+ ],
+ "seconds": 152.6
+}
