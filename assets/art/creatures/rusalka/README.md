@@ -35,3 +35,9 @@ piedi nudi, foglie di betulla nei capelli (una sola con il riflesso d'oro).
   (avviso della pipeline).
 
 Evidenze: `production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/`.
+
+## Profilo pulito (21/12)
+
+Di profilo si vedevano macchie scure sotto e accanto agli occhi e sulle guance, stese dalle viste di lato del concept.
+`scripts/03_profilo_pulito.py` riempie dai vicini puliti i texel della pelle piu' scuri della pelle attorno, solo sotto
+e accanto agli occhi e sulle guance; ciglia, palpebre e sopracciglia restano. Export PASS sui tre LOD.

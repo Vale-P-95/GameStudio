@@ -36,3 +36,12 @@ di pavone.
   ha le penne più chiare).
 
 Evidenze: `production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/`.
+
+## Occhi rifatti (21/12)
+
+Gli occhi della prima versione erano piccoli e spostati verso l'angolo dell'orbita, e l'iride della proiezione restava
+dipinta a pezzi sulla pelle intorno: da vicino iride e pupilla sembravano sbriciolate, con una macchia chiara sopra
+l'occhio. `scripts/04_occhi_rifatti.py` mette due sfere nuove al centro del bulbo modellato, con lo sguardo a 75° verso
+l'esterno, e ne dipinge la texture: iride arancio come la tavola, pupilla rotonda, riflesso, palpebra superiore.
+Sull'orbita i resti arancio e chiari diventano pelle scura della palpebra. Export e QA PASS sui tre LOD.
+Prova: `production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/volti-prima-dopo.jpg`.
