@@ -89,6 +89,30 @@ msgstr "Lair"
 msgid "UI.MAP.KIND_BRIDGE"
 msgstr "Bridge"
 
+msgid "UI.BESTIARY.AUDIO"
+msgstr "Sound"
+
+msgid "UI.AUDIO.TITLE"
+msgstr "Sound"
+
+msgid "UI.AUDIO.MUSIC"
+msgstr "Music"
+
+msgid "UI.AUDIO.EFFECTS"
+msgstr "Effects"
+
+msgid "UI.AUDIO.AMBIENCE"
+msgstr "Ambience"
+
+msgid "UI.AUDIO.VOICE"
+msgstr "Voice"
+
+msgid "UI.AUDIO.MONO"
+msgstr "Mono: the same sound in both ears"
+
+msgid "UI.AUDIO.DONE"
+msgstr "Done"
+
 msgid "UI.PRESETS.TITLE"
 msgstr "Before you go"
 
