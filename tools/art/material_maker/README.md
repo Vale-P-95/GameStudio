@@ -1,0 +1,37 @@
+# Material Maker: materiali tileable dei terreni
+
+Material Maker 1.x (MIT) genera i materiali procedurali ripetibili del mondo. Ogni materiale è una
+**ricetta Python** che scrive un grafo `.ptex`: il grafo si apre e si ritocca nella GUI di
+Material Maker sul PC, e si esporta da riga di comando anche in cloud.
+
+| File | Cosa fa |
+| --- | --- |
+| `ptex.py` | Costruttore di grafi (nodi della libreria base, porte numerate come nel modello del nodo) |
+| `terrain_materials.py` | I sei terreni: `marsh`, `hill`, `mud` (Stillmere), `humus`, `needles`, `cedar` (Cedar Deep) |
+| `pack_terrain.py` | Impacchetta l'export per Terrain3D: albedo RGB + altezza in A, normali RGB + rugosità in A |
+| `ground_shots.gd/.tscn` | Screenshot dei terreni nei livelli veri, dall'altezza della telecamera, con i preset di luce |
+
+I grafi generati stanno in `assets/art/environments/materials/`, le texture in `assets/art/environments/terrain/`
+(2048 px = 20 m di terreno, perché `uv_scale` è 0,05). Import: VRAM compresso con mipmap.
+
+## Rigenerare
+
+```bash
+python tools/art/material_maker/terrain_materials.py assets/art/environments/materials
+# export (Godot 4.7 + sorgenti di Material Maker; in cloud con xvfb e lavapipe, sul PC con l'eseguibile):
+godot --path <material-maker> --export-material -t "Godot/Godot 4 Standard" -o /tmp/mm --size 2048 assets/art/environments/materials/terrain_*.ptex
+python tools/art/material_maker/pack_terrain.py /tmp/mm assets/art/environments/terrain
+```
+
+Nota: lo scena di avvio di Material Maker (`start.tscn`) passa la misura sbagliata all'export, ed è
+probabilmente il crash visto sul PC nel test Bonnacon. L'export funziona se la scena principale è
+`parse_args.tscn` (quella predefinita del progetto): lanciare Godot **senza** `--` prima degli argomenti.
+
+## Palette dai concept
+
+Colori base dalla bibbia visiva (`design/art/stillmere-bibbia-visiva.md` §4), variazioni campionate dove il
+terreno è visibile nei concept approvati: The Landing (erba d'isola `#5D614C`-`#707258`, erba secca
+`#8F8362`-`#A59D73`, fango del falò `#7C5E46`, riva `#6B5A49`) e Timber Yard (sentiero `#93592B`
+con chiari `#BC783D`, suolo in ombra `#4A3021`, segatura `#A45227`-`#CC6F39`). I concept sono illuminati
+e annebbiati, quindi l'albedo resta sui valori della bibbia e il confronto vero va fatto in gioco.
+Tavola: `production/qa/evidence/material-maker-terrain/confronto-concept-materiali.jpg`.
