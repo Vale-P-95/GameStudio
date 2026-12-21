@@ -24,7 +24,8 @@ La base grezza è in `/mnt/project-files/creature-test/3d/manticora_base.glb`.
    `01_stacco_colore.py` sfuma una riga orizzontale di tinta che la base ha all'altezza degli occhi (presente anche in una seconda
    base di prova, `e13fe0e1`, scartata);
    `03_occhi_lucidi_e_rilievo.py` rende lucidi gli occhi (roughness 0,18, la pupilla torna scura) e spiana la stessa riga nella mappa
-   dei rilievi. Ordine: 02, 01, 03.
+   dei rilievi. `04_narice.py` corregge la macchia sulla narice e la piega del sopracciglio
+   copiando il colore dal lato opposto del volto. Ordine: 02, 01, 03, 04.
 4. Roughness con pavimento 0,6 (la mappa della base era quasi lucida, media 0,26).
 
 Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline/manticora-camazotz/`.
@@ -32,6 +33,5 @@ Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline
 ## Da fare
 
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL).
-- Difetti minori noti, visibili solo da pochi centimetri: una macchia più scura su una narice, una piega nel sopracciglio destro e qualche
-  bordo irregolare tra i denti.
+- Difetto minore noto: qualche bordo irregolare tra i denti, visibile solo da pochi centimetri.
 - Per le animazioni: gli aculei sono fusi con la coda; servono come parti separate se devono staccarsi quando li lancia.

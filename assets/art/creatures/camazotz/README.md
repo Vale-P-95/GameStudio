@@ -20,12 +20,12 @@ La base grezza è in `/mnt/project-files/creature-test/3d/camazotz_base.glb`.
 3. **Volto dalla base**: texture della testa intatta. La base ha due bulbi ambra lisci, senza pupilla: `scripts/01_occhi.py` ci mette
    sopra due sfere con lo stesso centro (fit con errore medio 0,2 mm) e raggio +5%, con iride, pupilla verticale e riflesso. Restano sotto le
    palpebre della base e non coprono nessun occhio dipinto. Oggetti `camazotz_Occhio_L` e `_R`, materiale `M_Camazotz_Occhi`, in tutti i LOD.
-4. Roughness con pavimento 0,55.
+4. `scripts/02_zanne.py`: le punte delle zanne tornano color avorio, con il colore preso dalla stessa zanna.
+5. Roughness con pavimento 0,55.
 
 Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline/manticora-camazotz/`.
 
 ## Da fare
 
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL).
-- Le punte delle zanne sono più scure che nella tavola, dove sono avorio pulito.
 - Ali ripiegate: per il volo serve un rig con le dita dell'ala; le lame degli avambracci sono fuse con la mesh.
