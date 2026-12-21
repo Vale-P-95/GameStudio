@@ -240,7 +240,7 @@ Il modello `Bestiary` esistente tiene già stato, righe e Passage. Si aggiunge:
 | `pending_links: Array` | Per i Warden: collegamenti in attesa del blocco di tre (I-32) |
 | `facts` | Restano nel registro di fatti di `GameSession`, non nel Bestiario |
 
-Metodi nuovi, tutti puri e testabili:
+Metodi nuovi, tutti puri e testabili. Nel codice `route_completed` e `reveals_for` stanno nella classe statica `BestiaryDiscovery` (`src/gameplay/bestiary/bestiary_discovery.gd`), per tenere `Bestiary` sotto il limite di metodi pubblici di gdlint; le pagine sono `BestiaryPage` in `src/resources/bestiary/`, generate da `tools/scripts/gen_bestiary_pages.py`:
 
 - `add_note(note_id)`: aggiunge un appunto; se completa una `DeduceRoute` di una creatura minore, scrive subito la riga.
 - `try_link(note_a, note_b) -> LinkResult`: per le creature minori conferma subito (giusto o sbagliato); per i Warden mette in attesa e conferma solo quando ci sono tre collegamenti, dicendo quanti sono giusti.
