@@ -242,5 +242,6 @@ Fonte: `design/narrative/bibbia-narrativa.md`, "Come si vede una creatura: tre g
 
 - Tre gradi: informe (massa d'inchiostro vivo, nitida solo la parte che le parole trovate nominano), intravista (il corpo si forma una parte per riga scritta), intera (racconto intero: formata e a colori).
 - Prima si vede ciò che fa paura, per ultimo il volto.
+- Le creature escono informi perché il libro le ha ridotte: sono solo ciò che la pagina tagliata dice. La pagina scritta vince sul racconto a voce, quindi solo chi scrive nel libro può ridare loro forma. Le creature mai legate al libro sono intere.
 - Le creature della Cancelleria hanno l'inchiostro asciugato, opaco e rigido, e un sigillo rosso: obbediscono a chi lo tiene. Rompere il sigillo scioglie la correzione.
 - Le righe nere restano solo sulla pagina del libro. Le parti "bianche come carta" non esistono più.
