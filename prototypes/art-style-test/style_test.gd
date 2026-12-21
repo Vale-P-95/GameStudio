@@ -5,7 +5,7 @@ extends Node3D
 ## Costruisce da codice un lago basso con canneti, capanne, una torre storta e un proxy del Bonnacon,
 ## e permette di accendere e spegnere i tre ingredienti dello stile per misurarne il costo.
 ##
-## Comandi: I e O contorno, Q qualità alta/partenza,
+## Comandi: I e O contorno, Q qualità alta/partenza, G resa colori nuova/vecchia (`--grade=old`),
 ## P grana di carta, M materiale del libro o materiale standard, B benchmark automatico,
 ## A e D ruotano la camera. Da riga di comando (dopo `--`): `--benchmark` esegue il benchmark e chiude, `--models` mostra (con `--focus=0..2` inquadra uno) hodag, kappa e Tarantasio al posto del proxy,
 ## `--screenshot=<file.png>` salva una immagine e chiude,
@@ -41,6 +41,10 @@ var _show_models: bool = false
 var _env: Environment
 var _sun: DirectionalLight3D
 var _quality_high: bool = true
+var _grade_new: bool = true
+var _sky_mat: ProceduralSkyMaterial
+var _grade_old_requested: bool = false
+var _grade_mats: Array[ShaderMaterial] = []
 var _bench_quality_high: bool = false
 var _cam_radius: float = 9.0
 var _cam_center: Vector3 = Vector3(0.0, 1.5, 4.0)
@@ -56,6 +60,7 @@ func _ready() -> void:
 	_build_reeds()
 	_creature = _build_creature()
 	_show_models = OS.get_cmdline_user_args().has("--models")
+	_grade_old_requested = OS.get_cmdline_user_args().has("--grade=old")
 	if _show_models:
 		_creature.visible = false
 		_build_creature_models()
@@ -65,6 +70,8 @@ func _ready() -> void:
 				_focus_model(int(arg.get_slice("=", 1)))
 	_build_camera()
 	_build_post()
+	if _grade_old_requested:
+		_apply_grade(false)
 	var run_benchmark: bool = false
 	for arg: String in OS.get_cmdline_user_args():
 		if arg == "--benchmark":
@@ -106,6 +113,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_I, KEY_O: _set_outline(not _outline_nodes[0].visible)
 		KEY_P: _post.visible = not _post.visible
 		KEY_Q: _apply_quality(not _quality_high)
+		KEY_G: _apply_grade(not _grade_new)
 		KEY_M: _set_world_material(not (_styled_nodes[0].material_override is ShaderMaterial))
 		KEY_B: _start_benchmark()
 		KEY_A: _orbit -= 0.15
@@ -136,6 +144,40 @@ func _apply_quality(high: bool) -> void:
 	_env.glow_hdr_threshold = 1.0
 
 
+## Resa colori: `true` = grading del 22/12/2026 (più vivo, vicino ai render Higgsfield/Blender), `false` = quello del
+## 20/12/2026 (opaco, per il confronto prima/dopo). Tasto `G`, oppure `--grade=old` da riga di comando.
+func _apply_grade(new_look: bool) -> void:
+	_grade_new = new_look
+	_env.tonemap_mode = Environment.TONE_MAPPER_ACES if new_look else Environment.TONE_MAPPER_FILMIC
+	_env.tonemap_exposure = 1.0
+	_env.adjustment_enabled = new_look
+	_env.adjustment_saturation = 1.1
+	_env.adjustment_contrast = 1.05
+	_env.ambient_light_energy = 1.0 if new_look else 0.8
+	_env.fog_density = 0.005 if new_look else 0.012
+	_env.fog_light_color = Color("#bcd2dc") if new_look else Color("#c9d4cf")
+	_env.fog_sky_affect = 0.35 if new_look else 0.5
+	_sun.light_energy = 1.15 if new_look else 1.0
+	_sky_mat.sky_top_color = Color("#8fb4cc") if new_look else Color("#a7b8b4")
+	_sky_mat.sky_horizon_color = Color("#f2e3bf") if new_look else Color("#e7d9b8")
+	var sat: float = 1.25 if new_look else 1.0
+	var shadow: Color = Color(0.64, 0.62, 0.84) if new_look else Color(0.50, 0.54, 0.68)
+	var mid: Color = Color(1.0, 0.97, 0.94) if new_look else Color(0.86, 0.82, 0.78)
+	var light: Color = Color(1.12, 1.05, 0.92) if new_look else Color(1.0, 0.96, 0.88)
+	for mat: ShaderMaterial in _grade_mats:
+		mat.set_shader_parameter("albedo_saturation", sat)
+		mat.set_shader_parameter("shadow_tint", shadow)
+		mat.set_shader_parameter("mid_tint", mid)
+		mat.set_shader_parameter("light_tint", light)
+		mat.set_shader_parameter("spec_strength", (0.45 if mat.has_meta("creature") else 0.12) if new_look else 0.0)
+	var post: ShaderMaterial = _post.material as ShaderMaterial
+	if post != null:
+		post.set_shader_parameter("grain_strength", 0.035 if new_look else 0.07)
+		post.set_shader_parameter("paper_mix", 0.07 if new_look else 0.22)
+		post.set_shader_parameter("vignette", 0.12 if new_look else 0.28)
+		post.set_shader_parameter("pigment", 0.30 if new_look else 0.35)
+
+
 func _set_outline(enabled: bool) -> void:
 	for node: MeshInstance3D in _outline_nodes:
 		node.visible = enabled
@@ -154,6 +196,7 @@ func _make_material(shader_file: String) -> ShaderMaterial:
 
 func _tinted(color: Color) -> ShaderMaterial:
 	var mat: ShaderMaterial = _world_mat.duplicate() as ShaderMaterial
+	_grade_mats.append(mat)
 	mat.set_shader_parameter("albedo_color", color)
 	return mat
 
@@ -185,8 +228,9 @@ func _build_environment() -> void:
 	var env: Environment = Environment.new()
 	_env = env
 	var sky_mat: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color("#a7b8b4")
-	sky_mat.sky_horizon_color = Color("#e7d9b8")
+	_sky_mat = sky_mat
+	sky_mat.sky_top_color = Color("#8fb4cc")
+	sky_mat.sky_horizon_color = Color("#f2e3bf")
 	sky_mat.ground_horizon_color = Color("#a7b8b4")
 	sky_mat.ground_bottom_color = Color("#7e8f5a")
 	var sky: Sky = Sky.new()
@@ -194,12 +238,17 @@ func _build_environment() -> void:
 	env.sky = sky
 	env.background_mode = Environment.BG_SKY
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.8
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ambient_light_energy = 1.0
+	# Resa colori (22/12/2026): ACES dà contrasto e colori pieni, il Filmic li spegneva; regolazione finale leggera
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.0
+	env.adjustment_enabled = true
+	env.adjustment_saturation = 1.1
+	env.adjustment_contrast = 1.05
 	env.fog_enabled = true
-	env.fog_light_color = Color("#c9d4cf")
-	env.fog_density = 0.012
-	env.fog_sky_affect = 0.5
+	env.fog_light_color = Color("#bcd2dc")
+	env.fog_density = 0.005
+	env.fog_sky_affect = 0.35
 	var we: WorldEnvironment = WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -207,6 +256,7 @@ func _build_environment() -> void:
 	_sun = sun
 	sun.rotation_degrees = Vector3(-28.0, 42.0, 0.0)
 	sun.light_color = Color("#ffe9c4")
+	sun.light_energy = 1.15
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 90.0
@@ -373,8 +423,11 @@ func _style_model_mesh(mi: MeshInstance3D) -> void:
 	if src != null:
 		tex = src.albedo_texture
 	var mat: ShaderMaterial = _world_mat.duplicate() as ShaderMaterial
+	_grade_mats.append(mat)
 	mat.set_shader_parameter("albedo_tex", tex)
 	mat.set_shader_parameter("albedo_color", Color.WHITE)
+	mat.set_shader_parameter("spec_strength", 0.45 if _grade_new else 0.0)
+	mat.set_meta("creature", true)
 	mi.material_override = mat
 	var line: MeshInstance3D = MeshInstance3D.new()
 	line.mesh = mi.mesh

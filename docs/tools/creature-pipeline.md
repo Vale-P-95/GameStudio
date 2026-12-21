@@ -71,6 +71,8 @@ anche nei TOML:
   desaturazione. `--resa spenta` torna alla resa di prima, che Valerio trovava opaca e scura. Confronto:
   `production/qa/evidence/creature-pipeline/squonk-basajaun/colore_prima_dopo.jpg`. Le texture restano con i colori
   pieni del riferimento: in Godot lo shader del libro aggiunge da se' saturazione 1,25.
+- **Qualità su tutta la creatura (D-049):** capelli o pelo, corpo, mani e vestiti curati quanto il volto, con primi
+  piani dedicati. Checklist parte per parte in [`design/art/standard-qualita-creature-3d.md`](../../design/art/standard-qualita-creature-3d.md).
 
 ## 3. Come si lancia
 
