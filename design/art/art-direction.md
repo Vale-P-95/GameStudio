@@ -343,9 +343,11 @@ Partenza misurata sulla GTX 1660 Super (1080p, libro + contorno + carta): 1,9-2,
 | Filtro ombre | morbido basso, sfocatura 1,0 | morbido alto, sfocatura 1,6 | Ombre da acquerello, non da pixel |
 | MSAA 3D | spento | 2x | Bordi di canne e contorni a larghezza variabile |
 | Anisotropico | spento | 8x | Strade, passerelle e terreno visti di taglio |
-| SSAO | spento | media (raggio 1,2, intensità 1,4) | Dà peso a props e creature in una scena piatta, senza texture di ombra |
+| SSAO | spento | **tolta dopo la misura** (era media, raggio 1,2, intensità 1,4) | Dava peso a props e creature, ma costava troppo (vedi misura) |
 | Bagliore | spento | leggero (0,35), soglia 1,0 | Solo emissivo (oro, fuochi): non sbianca la scena |
 
 Non si accende: SDFGI, SSR, nebbia volumetrica, ombre sulle luci omni (restano fuori budget, `stillmere-level-design.md` §5.5).
 
 **Misura** (protocollo `docs/tech/ottimizzazione-godot-gtx1660.md` §7): `godot --path . prototypes/art-style-test/style_test.tscn -- --benchmark` esegue ora cinque configurazioni da 600 fotogrammi; la quinta è "tutto + qualità alta" e il confronto utile è fra la quarta (partenza) e la quinta. Risultato in `user://style_benchmark.txt`. Soglie: la quinta deve restare entro +2 ms dalla quarta; se supera, taglio in ordine SSAO, bagliore, MSAA a spento, ombre 2048. **Misura su GPU reale da fare** (da questo ambiente non è possibile: render software).
+
+**Misura sulla GTX 1660 Super (1080p, 21/12/2026, a cura del coordinamento):** partenza (config 4) 1,86 ms, p95 2,18; qualità alta con SSAO (config 5) 4,21 ms, p95 4,72; differenza +2,35 ms, oltre la soglia di +2 ms. Primo taglio dell'ordine previsto: **SSAO tolta**. Resta: ombre 4096 con filtro alto, MSAA 2x, anisotropico 8x, bagliore leggero. Da rimisurare dopo il taglio (flag `--bench-quality=high` per far girare anche le configurazioni 0-3 a qualità alta; nel caso la differenza sia ancora sopra soglia, prossimo taglio: bagliore, poi MSAA, poi ombre 2048).
