@@ -236,7 +236,7 @@ Per i tre stati della stessa creatura: stesso seme e stesso prompt, cambiando so
 
 - **Contorno**: *inverted hull* (seconda superficie con normali invertite) su creature e oggetti interagibili. È economico e stabile in movimento. Un contorno a schermo (depth + normal) solo se serve per il terreno. Da misurare.
 - **Materiale creatura**: ombreggiatura a rampa, rim fresnel dorato, canale maschera di pagina, grana di carta in coordinate schermo.
-- **Post-process**: **nessuno** dal 22/12/2026 (filtro carta abbandonato, D-047): la resa si ottiene da materiali, luce e tonemap. Il testo originale diceva: un solo passaggio di schermo con grana di carta, vignettatura leggera, bordi sfumati. Obiettivo ≤ 1,5 ms a 1080p sulla GTX 1660 Super. Kuwahara e altri filtri larghi solo su mezza risoluzione, se mai.
+- **Post-process**: **nessuno** dal 22/12/2026 (filtro carta abbandonato, D-050): la resa si ottiene da materiali, luce e tonemap. Il testo originale diceva: un solo passaggio di schermo con grana di carta, vignettatura leggera, bordi sfumati. Obiettivo ≤ 1,5 ms a 1080p sulla GTX 1660 Super. Kuwahara e altri filtri larghi solo su mezza risoluzione, se mai.
 - **Luce**: niente SDFGI, niente SSR, niente volumetrica. Luce baked (LightmapGI) per hub e interni, nebbia di profondità.
 - **Terreno e vegetazione**: shader unico per terreno con pennellate triplanari, ciuffi d'erba a carte, alberi con LOD e imposter lontani.
 - **Trasparenza**: un materiale spaziale che scrive `ALPHA` passa alla pipeline trasparente, anche con alpha sempre 1: ordine di disegno sbagliato, niente ombre, niente SSAO. Le parti tagliate (bordo strappato) si fanno con `ALPHA_SCISSOR_THRESHOLD`, che resta nel passaggio opaco, oppure restano opache con la texture di carta.
@@ -300,7 +300,7 @@ Primo prototipo degli shader della variante c, in `assets/art/shaders/`, con sce
 | --- | --- |
 | `storybook_world.gdshader` | Materiale del mondo e delle creature: rampa a tre toni morbida, rim dorato, variazione di pigmento. Una sola forma per creatura (D-046): gli stati della pagina sono stati rimossi. Opaco, non scrive `ALPHA` |
 | `ink_outline.gdshader` | Contorno a scafo rovesciato, sottile e a spessore variabile, che cresce con la distanza fino a un massimo |
-| ~~`paper_post.gdshader`~~ | **Rimosso il 22/12/2026 (D-047).** Era un passaggio a schermo intero con pigmento, grana, tinta carta e vignettatura |
+| ~~`paper_post.gdshader`~~ | **Rimosso il 22/12/2026 (D-050).** Era un passaggio a schermo intero con pigmento, grana, tinta carta e vignettatura |
 
 Convenzione della maschera di pagina nei colori dei vertici: **rimossa** insieme agli stati (D-046); i colori dei vertici sono liberi.
 
@@ -357,6 +357,6 @@ Non si accende: SDFGI, SSR, nebbia volumetrica, ombre sulle luci omni (restano f
 
 Il test di stile risultava opaco, sbiadito e scuro rispetto ai render Higgsfield/Blender. Corretti tonemap (ACES), rampa di luce (non più sotto 1), saturazione dell'albedo, riflessi a macchia, nebbia, cielo e carta (grana, tinta e vignetta ridotte). Tabella e valori in `stillmere-bibbia-visiva.md` §1b. Nel test: tasto `G` e `--grade=old` per il confronto. **Da verificare sulla GTX 1660 Super**: qui il render è software e non rappresentativo. Costo atteso nullo (valori e un termine speculare nella `light()`), ma il benchmark va rilanciato.
 
-## Filtro carta abbandonato (22/12/2026, D-047)
+## Filtro carta abbandonato (22/12/2026, D-050)
 
 Valerio: "abbandoniamo il filtro carta, usiamo un filtro più simile a quello di Higgsfield". Rimosso `paper_post.gdshader` (grana, tinta carta, vignettatura, pigmento) e il suo passaggio dal test di stile; ridotta anche la variazione di pigmento del materiale (0,07). La carta resta solo nell'interfaccia e nel Bestiario, non nel mondo 3D. Il benchmark ha ora quattro configurazioni: standard, libro, libro + contorno, libro + contorno + qualità alta. Risparmio atteso: circa 0,65 ms (misura del 20/12 sulla grana).
