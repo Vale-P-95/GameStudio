@@ -1,6 +1,6 @@
 # Pilota audio: Stillmere e hodag (21/12/2026)
 
-Approvato da Valerio il 21/12/2026 (scheda di decisione, massimo 40 crediti). Spesi **39,28 crediti**, letti dal registro delle transazioni Higgsfield. I suoni sono **prove da ascoltare**: nessuno è ancora approvato né inserito nel gioco.
+Approvato da Valerio il 21/12/2026 (scheda di decisione, massimo 40 crediti). Spesi **39,28 crediti**, letti dal registro delle transazioni Higgsfield. **Scelte di Valerio dopo l'ascolto (21/12/2026):** Tema A (`mus_stillmere_v25_01`), Avviso C (`sfx_hodag_charge_tell_03`) e Ambiente B (`amb_marsh_day_02`) approvati. Respiro e ruggito dell'hodag da rifare: vedi "Secondo giro". Nessun suono è ancora collegato nel gioco.
 
 Fonti: scheda dell'hodag (`design/bestiary/schede-dettaglio/stillmere.md`), `design/audio/direzione-audio.md`, `design/audio/sfx-e-firme-sonore.md`, `design/art/stillmere-bibbia-visiva.md`.
 
@@ -91,3 +91,89 @@ Controlli fatti con ffmpeg (volume e andamento nel tempo). Il giudizio all'ascol
 ## Lavorazioni per l'ascolto
 
 Volume livellato con ffmpeg (musica -20 LUFS, effetti -18, ambienti -26) e limitatore. `scena_di_prova.mp3` (45 s) unisce ambiente 02, tema `v25_02`, respiro 01, avviso 03 e ruggito 02.
+
+## Secondo giro: respiro e ruggito dell'hodag
+
+Rifatti perché Valerio ha scartato tutte le versioni del primo giro. Spesi 10,6 crediti, 9 file. Originali in `/mnt/project-files/audio/pilota-2026-12-21/secondo-giro/`. Da ascoltare.
+
+| File | Modello | Job | Crediti | Nota |
+| --- | --- | --- | --- | --- |
+| `sfx_hodag_breath_04.mp3` | mirelo_text_to_audio, 4 s | 2a54033b-944d-4241-9997-42e94d58cff5 | 1 | -39,5 LUFS, quasi muto: scartato |
+| `sfx_hodag_breath_05.mp3` | mirelo_text_to_audio, 4 s | 04a7f1f8-1ceb-4641-b443-a5690d64f7e0 | 1 | Respiro D, -21,6 LUFS |
+| `sfx_hodag_breath_06.mp3` | mirelo_text_to_audio, 4 s | 65e6d7b0-9b73-4fd1-b95b-e6a253fa610c | 1 | Respiro E, -18,9 LUFS |
+| `sfx_hodag_breath_07.mp3` | mirelo_text_to_audio, 4 s | 9b0aa331-1fea-42e4-bbee-4f09576226d3 | 1 | Respiro F, -24,6 LUFS, pausa quasi muta a metà |
+| `sfx_hodag_bellow_04.mp3` | mirelo_text_to_audio, 4 s | d1b2e3fc-a730-4fa4-96af-766eb536753c | 1 | Ruggito D, -19,0 LUFS |
+| `sfx_hodag_bellow_05.mp3` | mirelo_text_to_audio, 4 s | 447f516b-8991-4dc4-b94a-4705f50c4d5c | 1 | Ruggito E, -14,6 LUFS |
+| `sfx_hodag_bellow_06.mp3` | mirelo_text_to_audio, 4 s | 832415de-2cf6-45b2-a82a-3cf7661e4240 | 1 | Ruggito F, -23,7 LUFS |
+| `sfx_hodag_bellow_07.mp3` | mirelo_text_to_audio, 4 s | 2b9d65ff-3086-4221-96de-23c05e3e247c | 1 | Ruggito G, -19,7 LUFS |
+| `sfx_hodag_bellow_08.wav` | seed_audio (Seed Audio 1.0), 48 kHz, con immagine `assets/art/concept/creatures/hodag/hodag_concept_in_scena.jpg` | da16f103-f841-47f2-92d2-4bd62209307c | 2,6 | Ruggito H, -13,1 LUFS, 4,5 s |
+
+**`sfx_hodag_breath_04.mp3`**
+
+```text
+Breathing of a huge old bull resting very close to the microphone: one slow deep inhale through wide wet nostrils, then one long heavy exhale with a low chest rumble. Massive lungs, warm and organic, loud and clear from start to end. Real animal field recording, dry, one animal only. No growl, no roar, no music, no human voice, no background.
+```
+
+**`sfx_hodag_breath_05.mp3`**
+
+```text
+Hoarse raspy breath of a giant four-legged swamp beast with a barrel chest and a wide blunt muzzle: a rough gurgling inhale full of mud and phlegm, a short pause, then a long rattling exhale that sinks lower in pitch. Deep, wet, slow, menacing but calm. Close recording, loud and even, dry room. No roar, no music, no human voice, no background.
+```
+
+**`sfx_hodag_breath_06.mp3`**
+
+```text
+Slow breath of a creature as heavy as an ox and as old as a tree: deep low animal exhale through the nose, layered with the soft creak of a thick wooden beam bending under weight, falling in two descending tones. Low frequencies, intimate, clearly audible, close microphone, dry. No growl, no roar, no music, no human voice, no background.
+```
+
+**`sfx_hodag_breath_07.mp3`**
+
+```text
+Isolated creature sound effect for a video game: one complete idle breath.
+Source: a 2 metre tall, 5.7 metre long swamp beast with an ox-sized barrel chest and a broad blunt muzzle with wide wet nostrils, standing still and alert.
+Timeline: 0.0-1.3 s a slow, rough inhale through the nose, air rushing through wet passages, slightly rising. 1.3-1.6 s a held pause with one small throat click. 1.6-3.7 s a long heavy exhale, starting full and sinking in two descending steps, with a low chest rumble under it. 3.7-4.0 s it fades to silence.
+Texture layers: resting ox breath for size and warmth, hoarse phlegmy rattle for age, very quiet creak of a thick wooden beam bending under weight on the exhale.
+Intent: a loop heard when the beast is near but not attacking; heavy, calm, uneasy, never aggressive.
+Mix: mono, close microphone, dry, no reverb, even and clearly audible level, solid 70-200 Hz rumble, soft airy detail at 2-5 kHz, no clipping.
+Avoid: growl, roar, human snoring, human voice, synthetic monster effects, music, footsteps, wind, water.
+```
+
+**`sfx_hodag_bellow_04.mp3`**
+
+```text
+Bellow of a huge angry bull with a very deep chest: a sharp snort, then one long powerful open-mouthed bellow that starts on a higher tone and drops to a lower one, ending in a rough breath. Loud, full, low and natural, a real large animal recorded close in the open air. No lion, no dinosaur, no monster effects, no music, no human voice.
+```
+
+**`sfx_hodag_bellow_05.mp3`**
+
+```text
+Threatening roar of a giant wild boar the size of a cart: guttural grunts that swell into one hoarse, wet, rasping bellow in two descending tones, teeth and throat close to the microphone, then a short breathy growl. Raw, boastful, more bluster than pain. Dry close recording, strong low end. No lion, no dinosaur, no electronic effects, no music, no human voice.
+```
+
+**`sfx_hodag_bellow_06.mp3`**
+
+```text
+Deep bellow of an ancient swamp beast, part red deer stag rut call, part groan of a thick tree trunk slowly splitting: one long hoarse descending call with a resonant wooden cavity, low, rough and proud, with a clear strong attack and a short dying rattle at the end. Outdoor close recording, no echo. No lion, no dinosaur, no electronic effects, no music, no human voice.
+```
+
+**`sfx_hodag_bellow_07.mp3`**
+
+```text
+Isolated creature sound effect for a video game: one threat bellow.
+Source: a 2 metre tall, 5.7 metre long swamp beast with an ox-sized barrel chest, a massive wide head and a broad blunt muzzle, mouth open.
+Timeline: 0.0-0.4 s a wet, forceful snort through wide nostrils. 0.4-1.8 s the main bellow with an instant hard attack, open throat, first tone around 110 Hz. 1.8-2.8 s the pitch falls to a second, lower tone around 75 Hz and the voice breaks into a coarse rasp. 2.8-3.7 s a short breathy growl, then silence.
+Texture layers: chest resonance of a bull for weight, guttural boar grunt for midrange grit, groan of a thick tree trunk splitting for a woody creak on the falling tone, light saliva and throat clicks close to the microphone.
+Intent: a proud, blustering threat display, more noise than pain; it must read clearly over marsh ambience and stop the player for an instant.
+Mix: mono, close microphone, dry, no reverb, no echo, strong 80-250 Hz body, clear 1-3 kHz rasp, no clipping.
+Avoid: lion or tiger roar, dinosaur screech, synthetic monster effects, human voice, music, footsteps, wind, water.
+```
+
+**`sfx_hodag_bellow_08.wav`**
+
+```text
+Isolated game sound effect, no speech, no music. The huge beast in the image bellows once, 3 seconds: wet snort through wide nostrils, hard attack, deep hoarse open-throat bellow around 110 Hz falling to 75 Hz, coarse rasp, short breathy growl. Bull chest weight, boar grit, splitting-trunk creak. Close microphone, dry, no reverb. No lion, no dinosaur, no human voice, no background.
+```
+
+## File pronti per il gioco
+
+Partono dai tre originali approvati, a 48 kHz: `audio/music/mus_stillmere_theme_01.ogg` (-20 LUFS), `audio/sfx/sfx_hodag_charge_tell_01.wav` (-18 LUFS), `audio/ambience/amb_marsh_day_01.ogg` (-26 LUFS, loop di 7,75 s con dissolvenza incrociata). Il tema non è ancora montato come loop.
