@@ -1,6 +1,6 @@
 # Pipeline creature: da Higgsfield a Godot con un comando
 
-> **Dal 21/12/2026** la base si genera con il metodo di fedeltà al riferimento (skill `fedelta-riferimento`): tavola multivista, Hunyuan 3.1 Pro da più viste (`hunyuan3d_v3_1_image_to_3d`, `face_count` 500000, `enable_pbr`, 17 crediti), proiezione del concept sulla texture dopo il passo 11. I punti 1-3 qui sotto descrivono il metodo di prima e restano validi per il resto.
+> **Dal 21/12/2026** la base si genera con il metodo di fedeltà al riferimento (skill `fedelta-riferimento`): tavola multivista, Hunyuan 3.1 Pro da più viste (`hunyuan3d_v3_1_image_to_3d`, `face_count` 500000, `enable_pbr`, 22 crediti con 4 viste), proiezione del concept sulla texture dopo il passo 11. I punti 1-3 qui sotto descrivono il metodo di prima e restano validi per il resto.
 
 Workflow approvato da Valerio il 20/12/2026, dopo il confronto sul Bonnacon descritto in `production/qa/evidence/bonnacon-style-tests/README.md`.
 
@@ -167,6 +167,27 @@ Per attivare la GPU serve aggiornare il driver NVIDIA a una versione recente (Ga
 Quando una creatura è unita su main, chi l'ha prodotta avvisa la sessione del bestiario (thread "Scrivere il bestiario delle creature") con i percorsi di riferimento, concept in scena, render in stile c e tavola, così le immagini entrano nel documento del bestiario man mano. I prompt completi vanno in `assets/ai-generated/prompts/creature-<nomi>.md`, con il rimando nelle righe di `AI_ASSET_LOG.md`.
 
 Per le creature grandi (boss) la base Higgsfield si genera da un riferimento senza effetti sospesi (fiato, anelli di luce, fumo): l'image-to-3D li trasformerebbe in geometria. Gli effetti si aggiungono in Blender come oggetti separati, che nel gioco possono diventare parti rompibili.
+
+## Metodo fedele: proiezione delle viste (D-051, collaudo sul basajaun 21/12)
+
+Procedura ripetibile dopo la pipeline, con gli script di `.claude/skills/fedelta-riferimento/scripts/`
+(dettagli nello SKILL.md della skill; esempio completo in `assets/art/creatures/basajaun/README.md`):
+
+1. **Viste in una tavola.** Se sono file separati, affiancale su un'unica immagine; `split_views.py tavola --out
+   viste/<id> --names front,left,back,right` (alfa stretta di 5 px). `left` = camera alla sinistra della creatura (+X):
+   è la vista in cui la creatura guarda verso sinistra dell'immagine, anche se il file si chiama "profilo destro".
+2. **Orientamento.** Pipeline normale, poi `render_views.py` e confronto della vista di fronte: se la base guarda di
+   sbieco, ritocco `blender/rotate_z.py --deg N` nella toml e pipeline da capo (basajaun: 36°).
+3. **Proiezione in due passate** se i profili sono 3/4: (a) `project_reference.py` con solo left e right, senza
+   `--apply`; (b) con solo front e back, `--base` = risultato di (a), `--power 2 --apply --save`. Controlla la mappa
+   `_coverage.png`.
+4. **Confronto.** `render_views.py --res 2048` (Khronos PBR Neutral, look None), foglio affiancato con le viste,
+   primi piani (volto, barba, mani, piedi), `color_check.py` per zona: ΔE00 ≤ 5.
+5. **Riesporta i LOD** (`export_asset`, `check_export`, `qa_check` su ognuno): i GLB della pipeline hanno ancora la
+   base color di Hunyuan.
+6. **Hair card:** non automatiche. La prova con `groom.py` (guide su gruppi di vertici, card colorate dalla texture
+   sotto: `assets/art/creatures/basajaun/scripts/05_hair_card.py`) dà ciocche che sembrano paglia sopra il pelo già
+   dipinto; vanno disegnate a mano o non messe.
 
 ## Props ed edifici con la stessa pipeline
 

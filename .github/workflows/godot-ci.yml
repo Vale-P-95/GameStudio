@@ -62,7 +62,7 @@ jobs:
     needs: check
     if: needs.check.outputs.has_tests == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 40
     container:
       image: barichello/godot-ci:4.7.2
     steps:
@@ -70,6 +70,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           lfs: true
+
+      # Cache dell'import: con le creature a 4K l'import da zero dura oltre 10 minuti.
+      # Su una chiave nuova si riparte dalla cache più vicina e Godot reimporta solo i file cambiati.
+      - name: Cache dell'import Godot
+        uses: actions/cache@v4
+        with:
+          path: .godot
+          key: godot-import-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
+          restore-keys: |
+            godot-import-${{ runner.os }}-
 
       - name: Import del progetto
         shell: bash
