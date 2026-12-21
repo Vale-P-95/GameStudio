@@ -24,7 +24,7 @@ Skill usate: `verifica-fonti` (controlli Steam e conteggi nei documenti), `world
 | Lo Stretto | The Narrows | |
 | La Banchisa | The Floe | Facoltativa |
 | Calamo | **Scrivenhold** | Capitale; dipende dal ruolo della Cancelleria |
-| The Hollow | The Hollow | Arena di Tarantasio a Stillmere (non confondere con The Hollow Plains) |
+| The Sink (prima "The Hollow") | The Sink | Arena di Tarantasio a Stillmere. Rinominata il 21/12/2026 per non confondersi con The Hollow Plains; nome provvisorio, non è in `nomi.md` |
 
 ## 3. Personaggi
 
@@ -91,13 +91,13 @@ Conteggi su `design/` e `docs/` del 21/12/2026 (parole trovate nei file `.md`).
 
 | N. | Incoerenza | Dove | Proposta |
 | --- | --- | --- | --- |
-| 1 | **Passo (72) e Passage (108)** usati per lo stesso concetto nei testi italiani | `meccaniche-di-gioco.md` usa Passage, `nomi.md` usa entrambi | Nei testi italiani usare **Passage** (è il nome del gioco) |
-| 2 | **Custode (68) e Warden (77)** | `DECISIONS.md` usa Custodi, `meccaniche` Warden | Idem: **Warden** nei testi italiani, "Custode" solo nel parlato dei personaggi |
+| 1 | **Passo (72) e Passage (108)** usati per lo stesso concetto nei testi italiani | `meccaniche-di-gioco.md` usa Passage, `nomi.md` usa entrambi | Applicata il 21/12/2026 (PR di coordinamento): Passage ovunque nei testi italiani. Era: Nei testi italiani usare **Passage** (è il nome del gioco) |
+| 2 | **Custode (68) e Warden (77)** | `DECISIONS.md` usa Custodi, `meccaniche` Warden | Applicata il 21/12/2026: Warden ovunque. Era: Idem: **Warden** nei testi italiani, "Custode" solo nel parlato dei personaggi |
 | 3 | **Correttore (128) e Redactor (94)** | `world-lore.md` usa Correttore, script usano Redactor | Corretto come traduzione, ma va deciso insieme al ruolo (P-07). Le fazioni di `world-lore.md` ("Ufficio del Correttore") sono in sospeso |
 | 4 | **Compilatrice (107) e Chronicler (22)**; "Compiler" non compare come nome del personaggio | `nomi.md` | Corretto: Chronicler è la forma inglese |
-| 5 | **Protagonista**: `personaggi.md` dice "Nome da decidere, aspetto scelto dal giocatore" | `personaggi.md`, contro D-017 (Wren) e D-047 (aspetto di default) | Aggiornare la scheda; confermare se l'aspetto resta personalizzabile (sì, per Valerio la personalizzazione continua) |
+| 5 | **Protagonista**: `personaggi.md` dice "Nome da decidere, aspetto scelto dal giocatore" | `personaggi.md`, contro D-017 (Wren) e D-047 (aspetto di default) | Applicata il 21/12/2026: `personaggi.md` dice Wren e variante H. Era: Aggiornare la scheda; confermare se l'aspetto resta personalizzabile (sì, per Valerio la personalizzazione continua) |
 | 6 | **Genere di Wren**: i documenti usano "rilegatore" e "rilegatrice", gli script mescolano pronomi | `design/` e script | Decidere se Wren ha pronomi fissi; fino ad allora il pitch usa forme neutre |
-| 7 | **"The Hollow" e "The Hollow Plains"** | Stillmere (arena) e la terza terra | Rinominare l'arena (es. "The Sink") o la terra; evita equivoci nei documenti e nei sottotitoli |
+| 7 | **"The Hollow" e "The Hollow Plains"** | Stillmere (arena) e la terza terra | Applicata il 21/12/2026: l'arena è **The Sink**. Era: Rinominare l'arena (es. "The Sink") o la terra; evita equivoci nei documenti e nei sottotitoli |
 | 8 | **"Reading"** è sia il nome del ciclo di caccia ("a Reading") sia il gesto "Read" del prologo | `meccaniche` §1 | Usare "a Reading" solo per la caccia, "Read" per il gesto |
 | 9 | **Stati della pagina** includono "Redacted" e "Returned" mentre D-046 dice una sola forma per creatura | `meccaniche` §4, D-045/D-046 | Chiarire: sono stati della pagina (cosa il giocatore ha scritto), non del corpo. Già detto nel testo, ma non nelle schede dei livelli |
 | 10 | **Guardian** compare come parola che Wren scrive al posto di "Terrible" ma anche come ruolo (Warden) | script atto II/III | Distinguere nei testi: Guardian (parola sulla pagina) e Warden (ruolo) |
@@ -167,3 +167,6 @@ Consiglio: tenere il titolo attuale a meno che il test di percezione sulla pagin
 ## 9. Limiti
 
 Il controllo Steam non sostituisce una ricerca di marchi; per molte parole si leggono solo i primi 50 risultati; i termini con "non cercato" non sono stati controllati; il conteggio delle parole è una grep sui file `.md` e include citazioni e codice.
+
+
+**Applicato il 21/12/2026:** incoerenze 1, 2, 5 e 7. Esclusi dalla sostituzione Passo/Custode i file legati alla trama in revisione (`macrotrame-alternative*.md`, `slice-nelle-tre-trame.md`, `scelta-trama-sintesi.md`, `macrotrama-rivista.md`) e le tabelle di corrispondenza (`nomi.md`, COORDINATION.md, questo file). "Passi" e "Passo" nel senso comune (passi sul legno, passo di una procedura) non sono stati toccati.
