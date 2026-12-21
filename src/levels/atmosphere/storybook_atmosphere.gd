@@ -106,6 +106,28 @@ static func make_reflection_probe(at: Vector3, extents: Vector3) -> ReflectionPr
 	return probe
 
 
+## One reflection probe per {"at": [x, y, z], "extents": [x, y, z]} entry.
+static func build_probes(parent: Node3D, specs: Array) -> void:
+	for spec: Dictionary in specs:
+		var at: Array = spec["at"]
+		var ext: Array = spec["extents"]
+		parent.add_child(
+			make_reflection_probe(Vector3(at[0], at[1], at[2]), Vector3(ext[0], ext[1], ext[2]))
+		)
+
+
+## Mist cards from a preset-file block {"size": [w, h], "color": "#...", "opacity": a}.
+static func build_mist_spec(parent: Node3D, points: PackedVector3Array, spec: Dictionary) -> Node3D:
+	var size: Array = spec.get("size", [30.0, 6.0])
+	return build_mist(
+		parent,
+		points,
+		Vector2(size[0], size[1]),
+		Color(spec.get("color", "#C9D4CF")),
+		float(spec.get("opacity", 0.45))
+	)
+
+
 ## Upright mist cards at the given positions, each `size` wide and tall (m).
 static func build_mist(
 	parent: Node3D, points: PackedVector3Array, size: Vector2, color: Color, opacity: float
@@ -134,6 +156,24 @@ static func build_mist(
 		card.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		root.add_child(card)
 	return root
+
+
+## `count` points scattered evenly over an ellipse {"c": [x, z], "a": rx, "b": rz}, with
+## their height from `height_of(x, z)`. The same seed always gives the same points.
+static func ellipse_points(
+	ellipse: Dictionary, count: int, rng_seed: int, height_of: Callable
+) -> PackedVector3Array:
+	var centre: Array = ellipse["c"]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = rng_seed
+	var points := PackedVector3Array()
+	for i in count:
+		var angle := rng.randf() * TAU
+		var radius := sqrt(rng.randf_range(0.15, 1.0))
+		var x := float(centre[0]) + cos(angle) * float(ellipse["a"]) * radius
+		var z := float(centre[1]) + sin(angle) * float(ellipse["b"]) * radius
+		points.append(Vector3(x, height_of.call(x, z), z))
+	return points
 
 
 ## Light shafts standing on the given ground points and leaning along `light_dir`, the

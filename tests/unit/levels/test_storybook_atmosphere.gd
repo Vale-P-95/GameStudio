@@ -42,4 +42,22 @@ func test_every_water_kind_has_its_bible_colours() -> void:
 	for kind: String in StorybookAtmosphere.WATER_KINDS:
 		var spec: Dictionary = StorybookAtmosphere.WATER_KINDS[kind]
 		for key: String in ["deep", "shallow", "foam", "fade"]:
-			assert_bool(spec.has(key)).override_failure_message("%s lacks %s" % [kind, key]).is_true()
+			(
+				assert_bool(spec.has(key))
+				. override_failure_message("%s lacks %s" % [kind, key])
+				. is_true()
+			)
+
+
+func test_ellipse_points_stay_inside_and_repeat_with_the_seed() -> void:
+	var lake := {"c": [100.0, -60.0], "a": 30.0, "b": 20.0}
+	var flat := func(_x: float, _z: float) -> float: return 2.0
+	var first := StorybookAtmosphere.ellipse_points(lake, 25, 7, flat)
+	var again := StorybookAtmosphere.ellipse_points(lake, 25, 7, flat)
+	assert_int(first.size()).is_equal(25)
+	assert_bool(first == again).is_true()
+	for p in first:
+		var u := (p.x - 100.0) / 30.0
+		var v := (p.z + 60.0) / 20.0
+		assert_bool(u * u + v * v <= 1.0001).is_true()
+		assert_float(p.y).is_equal(2.0)

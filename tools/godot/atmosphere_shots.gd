@@ -11,14 +11,16 @@ const LEVELS := {
 }
 ## name: [camera position, look-at target, fov, preset]
 const VIEWS := {
-	"stillmere": {
+	"stillmere":
+	{
 		"lake_village": [Vector3(-110, 1.8, 20), Vector3(-200, 4, 80), 60.0, "dawn_fog"],
 		"lake_morning": [Vector3(-110, 1.8, 20), Vector3(-200, 10, 80), 60.0, "morning_hodag"],
 		"lake_sky": [Vector3(60, 2.3, -40), Vector3(200, 30, -140), 70.0, "morning_lift"],
 		"ford_sunset": [Vector3(-20, 4.3, 392), Vector3(20, 0, 350), 70.0, "sunset_ford"],
 		"tarantasio": [Vector3(60, 2.3, -40), Vector3(200, 12, -140), 70.0, "tarantasio"],
 	},
-	"cedar_deep": {
+	"cedar_deep":
+	{
 		"forest_rays": [Vector3(-45, 0, 405), Vector3(-30, 8, 360), 65.0, "cedar_morning"],
 		"forest_noon": [Vector3(-95, 0, 335), Vector3(-130, 10, 290), 65.0, "cedar_noon"],
 	},

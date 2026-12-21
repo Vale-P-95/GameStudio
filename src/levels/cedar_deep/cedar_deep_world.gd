@@ -64,14 +64,7 @@ func _build_atmosphere() -> void:
 		)
 	var mist: Dictionary = lighting.atmosphere.get("ground_mist", {})
 	if not mist.is_empty():
-		var size: Array = mist.get("size", [26.0, 5.0])
-		StorybookAtmosphere.build_mist(
-			self,
-			_points_around_pois(mist),
-			Vector2(size[0], size[1]),
-			Color(mist.get("color", "#B9C8B4")),
-			float(mist.get("opacity", 0.4))
-		)
+		StorybookAtmosphere.build_mist_spec(self, _points_around_pois(mist), mist)
 
 
 ## Ground points scattered around every POI: `per_poi` of them within `spread` metres.

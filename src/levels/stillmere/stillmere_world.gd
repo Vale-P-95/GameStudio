@@ -248,37 +248,15 @@ func _build_environment() -> void:
 func _build_atmosphere() -> void:
 	if lighting == null or lighting.atmosphere.is_empty():
 		return
-	var atmo := lighting.atmosphere
-	for spec: Dictionary in atmo.get("reflection_probes", []):
-		var at: Array = spec["at"]
-		var ext: Array = spec["extents"]
-		add_child(
-			StorybookAtmosphere.make_reflection_probe(
-				Vector3(at[0], at[1], at[2]), Vector3(ext[0], ext[1], ext[2])
-			)
+	StorybookAtmosphere.build_probes(self, lighting.atmosphere.get("reflection_probes", []))
+	var mist: Dictionary = lighting.atmosphere.get("mist", {})
+	if not mist.is_empty() and layout.data.has("lake"):
+		var surface := func(x: float, z: float) -> float:
+			return maxf(height_at(x, z), layout.water_level()) - 0.5
+		var points := StorybookAtmosphere.ellipse_points(
+			layout.data["lake"], int(mist.get("count", 40)), int(mist.get("seed", 7)), surface
 		)
-	var mist: Dictionary = atmo.get("mist", {})
-	if mist.is_empty() or not layout.data.has("lake"):
-		return
-	var lake: Dictionary = layout.data["lake"]
-	var centre: Array = lake["c"]
-	var rng := RandomNumberGenerator.new()
-	rng.seed = int(mist.get("seed", 7))
-	var points := PackedVector3Array()
-	for i in int(mist.get("count", 40)):
-		var angle := rng.randf() * TAU
-		var radius := sqrt(rng.randf_range(0.15, 1.0))
-		var x := float(centre[0]) + cos(angle) * float(lake["a"]) * radius
-		var z := float(centre[1]) + sin(angle) * float(lake["b"]) * radius
-		points.append(Vector3(x, maxf(height_at(x, z), layout.water_level()) - 0.5, z))
-	var size: Array = mist.get("size", [34.0, 7.0])
-	StorybookAtmosphere.build_mist(
-		self,
-		points,
-		Vector2(size[0], size[1]),
-		Color(mist.get("color", "#C9D4CF")),
-		float(mist.get("opacity", 0.45))
-	)
+		StorybookAtmosphere.build_mist_spec(self, points, mist)
 
 
 func _build_terrain() -> void:
