@@ -13,3 +13,5 @@ extends Resource
 @export var reduce_camera_motion := false
 ## Lets the perfect-dodge slow motion run (off keeps time steady).
 @export var allow_slow_motion := true
+## Writes on screen what important sounds say (the hodag's hoof scrape).
+@export var sound_captions := false

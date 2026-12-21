@@ -58,3 +58,33 @@ msgstr "Ancora niente da ricordare."
 
 msgid "UI.BESTIARY.LANGUAGE"
 msgstr "Lingua: {name}"
+
+msgid "HINT.COMFORT"
+msgstr "{key}: nel libro ci sono le opzioni di comodità, se ti servono"
+
+msgid "UI.HUD.CREATURE_FLED"
+msgstr "Il {creature} torna di corsa nella sua tana."
+
+msgid "UI.BESTIARY.COMFORT"
+msgstr "Comodità"
+
+msgid "UI.PRESETS.TITLE"
+msgstr "Prima di partire"
+
+msgid "UI.PRESETS.NOTE"
+msgstr "Attiva quello che ti aiuta. Puoi cambiare tutto dopo, dal libro."
+
+msgid "UI.PRESETS.SIGHT"
+msgstr "Vista: niente lampi forti, pause più brevi sui colpi"
+
+msgid "UI.PRESETS.HEARING"
+msgstr "Udito: i suoni importanti scritti sullo schermo"
+
+msgid "UI.PRESETS.MOTION"
+msgstr "Movimento: niente scosse, niente colpi di camera, niente rallentatore"
+
+msgid "UI.PRESETS.START"
+msgstr "Inizia"
+
+msgid "UI.PRESETS.KEEP_DEFAULT"
+msgstr "Lascia com'è"
