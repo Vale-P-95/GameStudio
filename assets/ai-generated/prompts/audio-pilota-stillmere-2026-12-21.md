@@ -1,6 +1,6 @@
 # Pilota audio: Stillmere e hodag (21/12/2026)
 
-Approvato da Valerio il 21/12/2026 (scheda di decisione, massimo 40 crediti). Spesi **39,28 crediti**, letti dal registro delle transazioni Higgsfield. **Scelte di Valerio dopo l'ascolto (21/12/2026):** Tema A (`mus_stillmere_v25_01`), Avviso C (`sfx_hodag_charge_tell_03`) e Ambiente B (`amb_marsh_day_02`) approvati. Respiro e ruggito dell'hodag da rifare: vedi "Secondo giro". Nessun suono è ancora collegato nel gioco.
+Approvato da Valerio il 21/12/2026 (scheda di decisione, massimo 40 crediti). Spesi **39,28 crediti**, letti dal registro delle transazioni Higgsfield. **Scelte di Valerio dopo l'ascolto (21/12/2026):** Tema A (`mus_stillmere_v25_01`), Avviso C (`sfx_hodag_charge_tell_03`) e Ambiente B (`amb_marsh_day_02`) approvati. Dal "Secondo giro" approvati Respiro D (`sfx_hodag_breath_05`) e Ruggito H (`sfx_hodag_bellow_08`, fatto con l'immagine). Nessun suono è ancora collegato nel gioco.
 
 Fonti: scheda dell'hodag (`design/bestiary/schede-dettaglio/stillmere.md`), `design/audio/direzione-audio.md`, `design/audio/sfx-e-firme-sonore.md`, `design/art/stillmere-bibbia-visiva.md`.
 
@@ -94,7 +94,7 @@ Volume livellato con ffmpeg (musica -20 LUFS, effetti -18, ambienti -26) e limit
 
 ## Secondo giro: respiro e ruggito dell'hodag
 
-Rifatti perché Valerio ha scartato tutte le versioni del primo giro. Spesi 10,6 crediti, 9 file. Originali in `/mnt/project-files/audio/pilota-2026-12-21/secondo-giro/`. Da ascoltare.
+Rifatti perché Valerio ha scartato tutte le versioni del primo giro. Spesi 10,6 crediti, 9 file. Originali in `/mnt/project-files/audio/pilota-2026-12-21/secondo-giro/`. Valerio ha scelto Respiro D e Ruggito H.
 
 | File | Modello | Job | Crediti | Nota |
 | --- | --- | --- | --- | --- |
@@ -176,4 +176,4 @@ Isolated game sound effect, no speech, no music. The huge beast in the image bel
 
 ## File pronti per il gioco
 
-Partono dai tre originali approvati, a 48 kHz: `audio/music/mus_stillmere_theme_01.ogg` (-20 LUFS), `audio/sfx/sfx_hodag_charge_tell_01.wav` (-18 LUFS), `audio/ambience/amb_marsh_day_01.ogg` (-26 LUFS, loop di 7,75 s con dissolvenza incrociata). Il tema non è ancora montato come loop.
+Partono dai cinque originali approvati, a 48 kHz: `audio/sfx/sfx_hodag_breath_01.wav` (-20 LUFS), `audio/sfx/sfx_hodag_bellow_01.wav` (-16 LUFS), `audio/music/mus_stillmere_theme_01.ogg` (-20 LUFS), `audio/sfx/sfx_hodag_charge_tell_01.wav` (-18 LUFS), `audio/ambience/amb_marsh_day_01.ogg` (-26 LUFS, loop di 7,75 s con dissolvenza incrociata). Il tema non è ancora montato come loop.
