@@ -76,6 +76,20 @@
 | Ciclo giorno-notte | Nel gioco completo? (conflitto con D-032, solo scene scritte) | No, restare con i preset di scena | I-20 in [IDEAS.md](IDEAS.md) |
 | Terra senza trama | Dove mettere un Custode "senza terra" | Riserva per le secondarie | [audit-coerenza.md](../design/bestiary/audit-coerenza.md) |
 
+## 11. Lingua sorgente dei testi e lingue al lancio
+
+- **Opzioni:** testi scritti in inglese come lingua sorgente, italiano come prima traduzione · restare in italiano e tradurre in inglese prima del vertical slice. Per il lancio: EN + IT per la demo, poi ZH-Hans, RU, ES (dati Steam ottobre 2026: EN 39,04%, ZH-Hans 21,98%, RU 10,14%, ES 4,83%) e le altre da verificare.
+- **Consiglio:** sorgente in inglese, chiavi stabili, PO; allargare le lingue solo dopo aver visto il conteggio parole del Bestiario.
+- **Sblocca:** chiavi di traduzione nel prototipo, budget di traduzione.
+- **Leggi:** [localizzazione.md](tech/localizzazione.md).
+
+## 12. Terrain3D: restare sulla 1.1.0 o passare alla 1.2.0
+
+- **Opzioni:** restare sulla 1.1.0 del repo (la documentazione letta descrive la 1.2.0, i nomi delle proprietà possono differire) · aggiornare l'addon con una prova a parte nel prototipo.
+- **Consiglio:** restare sulla 1.1.0 fino alla fine del vertical slice, salvo un problema bloccante; aggiornare solo con una prova e le misure di prestazioni.
+- **Sblocca:** impostazioni di vegetazione e collisione del terreno.
+- **Leggi:** [ottimizzazione-godot-gtx1660.md](tech/ottimizzazione-godot-gtx1660.md) §0 e §9.
+
 ## Già chiuse (non servono più)
 
 P-01 (annotare rende più vera una creatura): superata da D-046. Nome arena di Tarantasio: ora **The Sink**. Passage e Warden nei testi italiani: applicati (PR 153).
