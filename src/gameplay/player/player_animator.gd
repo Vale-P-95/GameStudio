@@ -27,18 +27,36 @@ const CLIPS := {
 	&"ledge": &"PickUp_Table",
 	&"slide": &"Crouch_Fwd",
 	&"climb": &"Push",
-	# Pole moveset stand-ins (PR C): thrusts, spins and overhead slams.
-	&"thrust": &"Punch_Jab",
-	&"spin": &"Spell_Simple_Shoot",
-	&"slam": &"Sword_Attack",
-	# Sling stand-ins (PR E): aim pose and the throw.
-	&"aim": &"Pistol_Aim_Neutral",
-	&"throw": &"Pistol_Shoot",
+	# Pole moveset (PR C): thrusts, spins and overhead slams, Wren's own clips.
+	&"thrust": &"Pole_Thrust",
+	&"spin": &"Pole_Spin",
+	&"slam": &"Pole_Slam",
+	# Sling (PR E): aim pose and the throw.
+	&"aim": &"Sling_Aim",
+	&"throw": &"Sling_Throw",
+	# Base attack of each family without its own moveset yet ("<family>_attack").
+	&"blade_attack": &"Blade_Attack",
+	&"twin_attack": &"Twin_Attack",
+	&"maul_attack": &"Maul_Attack",
+	&"flail_attack": &"Flail_Attack",
+	&"hook_attack": &"Hook_Attack",
+	&"crossbow_attack": &"Crossbow_Shoot",
 	# Quick-tool gesture stand-in (PR F).
 	&"use": &"Interact",
 }
 ## Clips that loop while their state lasts.
-const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Pistol_Aim_Neutral"]
+const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Sling_Aim"]
+## Grip idle of each weapon family: shown standing still and on guard.
+const FAMILY_IDLES := {
+	&"pole": &"Pole_Idle",
+	&"blade": &"Blade_Idle",
+	&"twin": &"Twin_Idle",
+	&"maul": &"Maul_Idle",
+	&"flail": &"Flail_Idle",
+	&"hook": &"Hook_Idle",
+	&"sling": &"Sling_Idle",
+	&"crossbow": &"Crossbow_Idle",
+}
 ## Blend points of the "move" state: clip -> ground speed in m/s.
 const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 7.5}
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
@@ -71,6 +89,8 @@ var current: StringName = &""
 var _playback: AnimationNodeStateMachinePlayback
 var _machine: AnimationNodeStateMachine
 var _was_on_floor := true
+var _idle_node: AnimationNodeAnimation
+var _guard_node: AnimationNodeAnimation
 
 
 func _ready() -> void:
@@ -81,6 +101,8 @@ func _ready() -> void:
 	player.landed.connect(_on_landed)
 	player.attack_started.connect(_on_attack_started)
 	player.stone_thrown.connect(func(_stone: SlingStone) -> void: play_one_shot(&"throw", 0.3))
+	player.weapon_changed.connect(_on_weapon_changed)
+	_on_weapon_changed(player.current_weapon())
 
 
 func _physics_process(_delta: float) -> void:
@@ -176,8 +198,36 @@ func _on_landed(fall_speed: float) -> void:
 
 
 func _on_attack_started(attack: AttackData) -> void:
-	var id := attack.anim if CLIPS.has(attack.anim) else &"attack"
-	play_one_shot(id, attack.total_time())
+	var weapon := player.current_weapon()
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	play_one_shot(attack_state(attack.anim, family), attack.total_time())
+
+
+## The one-shot state for an attack: its own `anim` when known (other than the
+## default "attack"), else the family's base attack, else the generic swing.
+## Pure, so tests can check it.
+static func attack_state(anim: StringName, family: StringName) -> StringName:
+	if anim != &"attack" and CLIPS.has(anim):
+		return anim
+	var family_attack := StringName("%s_attack" % family)
+	return family_attack if CLIPS.has(family_attack) else &"attack"
+
+
+## The grip idle clip for a weapon family, or `fallback` for none.
+static func idle_clip(family: StringName, fallback: StringName) -> StringName:
+	return FAMILY_IDLES.get(family, fallback)
+
+
+## Swaps the standing and guard clips to the new weapon's grip.
+func _on_weapon_changed(weapon: Weapon) -> void:
+	if tree == null:
+		return
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	var idle := idle_clip(family, &"Idle")
+	if not animation_player.has_animation(idle):
+		idle = &"Idle"
+	_idle_node.animation = idle
+	_guard_node.animation = idle if idle != &"Idle" else CLIPS[&"guard"]
 
 
 func _build_tree() -> void:
@@ -193,11 +243,15 @@ func _build_tree() -> void:
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = clip
 		move.add_blend_point(anim, MOVE_POINTS[clip])
+		if MOVE_POINTS[clip] == 0.0:
+			_idle_node = anim
 	_machine.add_node(&"move", move)
 	for id: StringName in CLIPS:
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = CLIPS[id]
 		_machine.add_node(id, anim)
+		if id == &"guard":
+			_guard_node = anim
 	var ids: Array[StringName] = [&"move"]
 	ids.append_array(CLIPS.keys())
 	for from in ids:

@@ -26,4 +26,30 @@ func test_every_clip_name_is_in_the_wren_body() -> void:
 		assert_bool(player.has_animation(clip)).override_failure_message(String(clip)).is_true()
 	for clip: StringName in PlayerAnimator.MOVE_POINTS:
 		assert_bool(player.has_animation(clip)).override_failure_message(String(clip)).is_true()
+	for clip: StringName in PlayerAnimator.FAMILY_IDLES.values():
+		assert_bool(player.has_animation(clip)).override_failure_message(String(clip)).is_true()
 	body.free()
+
+
+func test_every_catalog_family_has_a_grip_idle() -> void:
+	for family: String in ["pole", "blade", "twin", "maul", "flail", "hook", "sling", "crossbow"]:
+		var clip := PlayerAnimator.idle_clip(StringName(family), &"Idle")
+		assert_str(String(clip)).override_failure_message(family).is_not_equal("Idle")
+
+
+func test_unknown_family_keeps_the_plain_idle() -> void:
+	assert_str(String(PlayerAnimator.idle_clip(&"lute", &"Idle"))).is_equal("Idle")
+
+
+func test_attack_uses_its_own_anim_first() -> void:
+	assert_str(String(PlayerAnimator.attack_state(&"thrust", &"pole"))).is_equal("thrust")
+
+
+func test_attack_without_anim_uses_the_family_base_attack() -> void:
+	assert_str(String(PlayerAnimator.attack_state(&"attack_x", &"maul"))).is_equal("maul_attack")
+	assert_str(String(PlayerAnimator.attack_state(&"", &"crossbow"))).is_equal("crossbow_attack")
+	assert_str(String(PlayerAnimator.attack_state(&"attack", &"blade"))).is_equal("blade_attack")
+
+
+func test_attack_without_family_clip_falls_back_to_the_swing() -> void:
+	assert_str(String(PlayerAnimator.attack_state(&"", &"lute"))).is_equal("attack")

@@ -21,8 +21,12 @@ const SLOT_PREFIX := "Equip_"
 @export var placeholder: Node3D
 ## Twin tools put a second copy of the weapon in the left hand.
 @export var off_hand_bone: StringName = &"DEF-hand.L"
-## Same grip as the right hand's PoleSocket.
-@export var off_hand_offset := Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0.0, 0.08, 0.0))
+## Fist grip: the weapon's forward (-Z) leaves the thumb side of the fist
+## (bone +Z), its up runs along the fingers. Mirror of the right hand's PoleSocket.
+@export var off_hand_offset := Transform3D(
+	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, -1.0)),
+	Vector3(0.02, 0.07, 0.0)
+)
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
 @export var back_bone: StringName = &"DEF-spine.003"

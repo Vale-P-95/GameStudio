@@ -4,7 +4,8 @@
 ##
 ## Left: family, head, haft, binding, three graft sockets, the coat, and the
 ## weapon's numbers. Right: Wren in a SubViewport, turning slowly; drag with
-## the mouse to turn by hand. All choices go through CustomizationModel.
+## the mouse to turn by hand. Grafts that wait for a page line or an outcome
+## are listed greyed with what they need. All choices go through CustomizationModel.
 class_name CustomizationScreen
 extends Control
 
@@ -24,6 +25,7 @@ var _stats: Label
 var _note: Label
 var _turntable: Node3D
 var _dragging := false
+var _anim: AnimationPlayer
 
 
 func _ready() -> void:
@@ -49,6 +51,7 @@ func _gui_input(event: InputEvent) -> void:
 func refresh_preview() -> void:
 	var weapon := model.build()
 	rig.show_weapons(weapon, [], null)
+	_play_idle()
 	var lines := model.stats_lines(weapon)
 	_stats.text = "\n".join(lines) if not lines.is_empty() else "Incomplete weapon"
 	_note.text = (
@@ -129,18 +132,31 @@ func _build_preview() -> void:
 	var body := (load(BODY) as PackedScene).instantiate() as Node3D
 	_turntable.add_child(body)
 	var player := body.find_children("*", "AnimationPlayer", true, false)
-	if not player.is_empty() and (player[0] as AnimationPlayer).has_animation(IDLE_CLIP):
-		var anim := (player[0] as AnimationPlayer).get_animation(IDLE_CLIP)
-		anim.loop_mode = Animation.LOOP_LINEAR
-		(player[0] as AnimationPlayer).play(IDLE_CLIP)
+	if not player.is_empty():
+		_anim = player[0] as AnimationPlayer
 	rig = EquipmentRig.new()
 	rig.skeleton = body.find_children("*", "Skeleton3D", true, false)[0]
 	var hand := Node3D.new()
 	hand.name = "PoleSocket"
-	hand.transform = rig.off_hand_offset
+	var grip: Transform3D = rig.off_hand_offset
+	grip.origin.x = -grip.origin.x
+	hand.transform = grip
 	rig.slot(&"DEF-hand.R").add_child(hand)
 	rig.hand_mount = hand
 	add_child(rig)
+
+
+## Wren holds the weapon in the family's grip idle (Sword_Idle when none).
+func _play_idle() -> void:
+	if _anim == null:
+		return
+	var clip := PlayerAnimator.idle_clip(model.family_id, IDLE_CLIP)
+	if not _anim.has_animation(clip):
+		clip = IDLE_CLIP
+	if not _anim.has_animation(clip) or _anim.current_animation == clip:
+		return
+	_anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	_anim.play(clip)
 
 
 func _refresh_all() -> void:
@@ -154,7 +170,15 @@ func _refresh_all() -> void:
 		button.clear()
 		button.add_item("(empty)")
 		for graft in model.grafts:
-			button.add_item(graft.display_name)
+			var reason := model.lock_reason(graft)
+			if reason.is_empty():
+				button.add_item(graft.display_name)
+				continue
+			# Locked: greyed and not selectable, with what it waits for.
+			button.add_item("%s (locked: %s)" % [graft.display_name, reason])
+			var item := button.item_count - 1
+			button.set_item_disabled(item, true)
+			button.set_item_tooltip(item, "Needs: " + reason)
 		button.select(0)
 	_outfit.clear()
 	for look in model.outfits:

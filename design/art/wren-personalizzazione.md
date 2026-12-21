@@ -9,7 +9,8 @@ Fonti: aspetto di default approvato in D-047 (variante H), `design/art/art-direc
 | Elemento | Dove vive | Quante varianti | Note |
 | --- | --- | --- | --- |
 | Arma, per famiglia | `src/resources/weapons/parts/`, modelli in `assets/art/3d/weapons/parts/` | 8 famiglie, 35 pezzi (testa, manico, legatura) | Il modello si costruisce dai tre pezzi; le armi gemelle vanno in entrambe le mani |
-| Innesti | `src/resources/weapons/grafts/` | 16, fino a tre per arma | Gli innesti da tracce di creatura saranno bloccati finché Wren non scrive la riga corrispondente (campo `needs_line`, in arrivo dalla sessione Meccaniche) |
+| Innesti | `src/resources/weapons/grafts/` | 16, fino a tre per arma | Gli innesti da tracce e doni restano bloccati (grigi nella schermata) finché Wren non scrive la riga (`needs_line`) o raggiunge l'esito (`needs_outcome`) |
+| Animazioni per famiglia | clip `<Famiglia>_Idle` e `_Attack` nel GLB di Wren, `PlayerAnimator.FAMILY_IDLES` | 8 famiglie, 20 clip | Impugnatura a pugno: l'arma esce dal lato del pollice. Script: `assets/art/3d/characters/wren/scripts/wren_weapon_clips.py` |
 | Mantello | `src/resources/equipment/outfits/` | 4: di default, acqua, febbre, freddo | Cambia la texture del corpo; le tre varianti portano la resistenza già nel catalogo |
 | Accessori | `src/resources/equipment/accessories/` | 4: cappello cerato, berretto di pelliccia, maschera di corteccia, kit del rilegatore | Agganciati alle ossa; solo estetici |
 | Armi riposte | `EquipmentRig.show_weapons()` | schiena e fianco | L'arma attiva in mano, le altre riposte sul corpo |
@@ -39,14 +40,15 @@ Le immagini sono in `assets/art/concept/characters/wren/looks/`.
 
 ## Limiti noti
 
-- Nella posa di riposo le armi puntano verso il basso; nei render i manici lunghi sono raddrizzati a mano.
+- I sei render qui sotto sono precedenti alle clip per famiglia: le armi pendono dalla mano. Da rifare con `render_wren_looks.tscn`, che ora usa l'idle della famiglia.
+- Le clip sono pose chiave generate da script: leggibili, ma rigide (catena del correggiato e corda dell'uncino senza fisica).
 - Cappello e berretto stanno sopra i capelli, che non si schiacciano.
 - La maschera di corteccia è una fascia piatta, da rifare con un modello vero.
 - Il cappotto non ha ancora fisica (SpringBone): segue le cosce con i pesi.
 
 ## Prossimi passi
 
-1. Innesti bloccati in grigio nella schermata, appena `needs_line` è nel catalogo.
+1. Varianti di colore e usura del mantello per ciascuna terra.
 2. Collegare la schermata all'equipaggiamento reale del giocatore al rifugio ("Rest and read").
 3. Segno d'inchiostro "rodato" sui pezzi usati, quando la sessione Meccaniche aggiunge lo stato.
 4. Modelli finali degli innesti da tracce dei Warden.
