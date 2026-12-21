@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Outfit" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/outfit.gd" id="1_outfit"]
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="2_acc"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_binders_kit.tres" id="3_binders_kit"]
+
+[resource]
+script = ExtResource("1_outfit")
+id = &"default"
+display_name = "Bound coat"
+description = "The binder's apprentice coat, undyed linen, with the kit on the belt."
+accessories = Array[ExtResource("2_acc")]([ExtResource("3_binders_kit")])

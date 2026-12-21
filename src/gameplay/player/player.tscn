@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/char_wren_v01.glb" id="14_body"]
 [ext_resource type="Script" path="res://src/gameplay/player/player_animator.gd" id="15_anim"]
 [ext_resource type="Script" path="res://src/gameplay/player/equipment/equipment_rig.gd" id="16_equip"]
+[ext_resource type="Resource" path="res://src/resources/equipment/outfits/outfit_default.tres" id="17_outfit"]
 
 [ext_resource type="Script" path="res://src/gameplay/feedback/weapon_trail.gd" id="20_trail"]
 
@@ -146,6 +147,7 @@ player = NodePath("..")
 skeleton = NodePath("../Visual/Body3D/Rig/Skeleton3D")
 hand_mount = NodePath("../Visual/WeaponPivot")
 placeholder = NodePath("../Visual/WeaponPivot/PoleMesh")
+outfit = ExtResource("17_outfit")
 
 [node name="PassageCaster" type="Node" parent="." node_paths=PackedStringArray("flow", "health", "origin_node")]
 script = ExtResource("13_passage")
