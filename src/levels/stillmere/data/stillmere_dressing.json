@@ -1,0 +1,17 @@
+{
+ "source": "design/art/stillmere-bibbia-visiva.md, sezioni 2 e 5 (colori e vegetazione). Numeri di blockout, non di gioco",
+ "seed": 4242,
+ "rules": [
+  {"id": "reeds_green", "shape": "reed", "count": 5000, "min_h": -1.0, "max_h": 1.2, "max_slope": 0.5,
+   "colors": ["#6F8A4A", "#7F9A55", "#A9B56B"], "scale": [0.8, 1.4], "visible_to": 150},
+  {"id": "marsh_grass", "shape": "reed", "count": 1500, "min_h": 0.5, "max_h": 6.0, "max_slope": 0.6,
+   "colors": ["#7E8F5A", "#A3B070"], "scale": [0.3, 0.5], "visible_to": 90},
+  {"id": "woods_trees", "shape": "tree", "count": 450, "min_h": 4.0, "max_h": 60.0, "max_slope": 0.7,
+   "colors": ["#4F6B3F", "#5F7B47"], "scale": [0.8, 1.3], "shadow": true, "visible_to": 400},
+  {"id": "rocks", "shape": "rock", "count": 160, "min_h": -0.5, "max_h": 60.0, "max_slope": 1.0,
+   "colors": ["#9A978C", "#8A8578"], "scale": [0.6, 1.6], "visible_to": 250},
+  {"id": "cut_stumps", "shape": "stump", "count": 90, "min_h": 3.0, "max_h": 60.0, "max_slope": 0.5,
+   "area": [-768, -300, 100, 300],
+   "colors": ["#5A4A38"], "scale": [0.8, 1.4], "visible_to": 250}
+ ]
+}

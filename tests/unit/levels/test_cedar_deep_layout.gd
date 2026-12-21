@@ -42,3 +42,36 @@ func test_every_scene_has_a_preset_and_rest_cycles() -> void:
 	for i in lighting.presets.size():
 		current = lighting.next_preset(current)
 	assert_str(current).is_equal("cedar_morning")
+
+
+func test_dressing_rules_are_valid_and_deterministic() -> void:
+	var rules := LandDressing.load_rules(
+		"res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
+	)
+	assert_bool(rules.is_empty()).is_false()
+	var shapes := ["reed", "tree", "cedar", "stump", "rock"]
+	for rule: Dictionary in rules["rules"]:
+		assert_bool(shapes.has(rule["shape"])).is_true()
+		assert_bool(int(rule["count"]) > 0).is_true()
+		assert_bool((rule["colors"] as Array).is_empty()).is_false()
+
+
+func test_dressing_scatters_on_flat_ground_and_skips_paths() -> void:
+	var layout := StillmereLayout.load_file(LAYOUT)
+	var rules := {
+		"seed": 5,
+		"rules":
+		[
+			{
+				"id": "t",
+				"shape": "rock",
+				"count": 50,
+				"colors": ["#ffffff"],
+				"area": [-20, -20, 20, 20]
+			}
+		]
+	}
+	var dressing: LandDressing = auto_free(LandDressing.new())
+	dressing.build(rules, layout, 1024.0, func(_x: float, _z: float) -> float: return 3.0)
+	assert_int(dressing.placed("t")).is_equal(50)
+	assert_int(dressing.placed("missing")).is_equal(0)

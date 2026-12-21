@@ -53,6 +53,8 @@ const BOARDWALK_LIFT := 0.35
 @export var show_poi_labels: bool = true
 ## Light preset applied at the start (see data/stillmere_light_presets.json).
 @export var start_preset: String = "dawn_fog"
+## Prop scatter rules of this land (empty: no vegetation).
+@export var dressing_path: String = "res://src/levels/stillmere/data/stillmere_dressing.json"
 ## Light preset file of this land.
 @export var lighting_path: String = StillmereLighting.DEFAULT_PATH
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
@@ -67,6 +69,7 @@ var sun: DirectionalLight3D
 var environment: Environment
 ## Name of the light preset currently applied.
 var current_preset: String = ""
+var dressing: LandDressing
 
 var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
 var _fired_triggers: Dictionary[String, bool] = {}
@@ -90,11 +93,29 @@ func _ready() -> void:
 	_build_level_content()
 	_build_triggers()
 	_build_rest_points()
+	_build_dressing()
 	lighting = StillmereLighting.load_file(lighting_path)
 	if lighting != null:
 		apply_preset(start_preset)
 	if with_player:
 		_spawn_player()
+
+
+## Vegetation and rocks scattered by LandDressing from `dressing_path`.
+func _build_dressing() -> void:
+	var rules := LandDressing.load_rules(dressing_path)
+	if rules.is_empty():
+		return
+	dressing = LandDressing.new()
+	dressing.name = "Dressing"
+	add_child(dressing)
+	dressing.build(rules, layout, layout.terrain_size(), height_at)
+
+
+## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
+## Layer 0 is the flat ground, 1 the steep ground, 2 the banks. Subclasses override this.
+func _terrain_layers() -> Array:
+	return [["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]]
 
 
 ## Hook for the subclasses: the village, the arenas and the creature placeholders of a land.
@@ -200,9 +221,7 @@ func _build_terrain() -> void:
 ## grass for the flat marsh, ochre earth where the slope is steep, dark mud for the banks.
 func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := Terrain3DAssets.new()
-	var layers := [
-		["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]
-	]
+	var layers := _terrain_layers()
 	for i in layers.size():
 		var asset := Terrain3DTextureAsset.new()
 		asset.name = layers[i][0]
