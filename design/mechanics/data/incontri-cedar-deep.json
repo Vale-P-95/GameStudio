@@ -1,0 +1,1244 @@
+{
+  "version": 1,
+  "source": "design/narrative/act2-cedar-deep-script.md (capitolo 5), design/levels/cedar-deep/cedar-deep-pacing.md, design/bestiary/bestiario.md, design/narrative/regioni-e-creature.md",
+  "encounters": [
+    {
+      "id": "leshy",
+      "way": "pact",
+      "disposition": "ambiguous",
+      "size": "humanoid",
+      "arena": "5.2_lower_forest_loop",
+      "rest_before": "A1",
+      "resolve": 135,
+      "page_as_found": "Misleads.",
+      "maze": {
+        "clue_every_s": 90,
+        "max_stuck_s": 300,
+        "rule": "Ogni 90 secondi di giro compare un indizio nuovo, sempre nello stesso ordine. Gli indizi trovati restano anche se il giro ricomincia.",
+        "clues": [
+          "old_offering_stump",
+          "no_shadow_mark",
+          "coat_on_branch",
+          "moss_on_bark"
+        ],
+        "exit_lines": [
+          "offering",
+          "inside_out"
+        ]
+      },
+      "notes": [
+        {
+          "id": "no_shadow_mark",
+          "where": "secondo indizio del giro (180 s): erba schiacciata in pieno sole, e nessuna ombra sopra"
+        },
+        {
+          "id": "moss_on_bark",
+          "where": "quarto indizio del giro (360 s): muschio strappato dalla corteccia ad altezza d'uomo, come una barba strofinata"
+        }
+      ],
+      "lines": [
+        {
+          "id": "no_shadow",
+          "category": "appearance",
+          "kind": "seen",
+          "text": "Man-shaped, bearded with moss, his coat on backwards. He casts no shadow.",
+          "routes": [
+            {
+              "type": "observe",
+              "clue": "shadowless_man",
+              "where": "5.2: un uomo tra i tronchi al margine del giro, visto dalla radura dove cade la luce; non si avvicina mai oltre i 20 m"
+            },
+            {
+              "type": "deduce",
+              "notes": [
+                "no_shadow_mark",
+                "moss_on_bark"
+              ],
+              "where": "appunti: erba schiacciata in pieno sole senza ombra + muschio strappato a altezza d'uomo"
+            }
+          ],
+          "reveals": [
+            "highlight_part:coat",
+            "outline:leshy_in_trunks"
+          ]
+        },
+        {
+          "id": "offering",
+          "category": "fear_respect",
+          "kind": "heard",
+          "text": "Protects hunters and herders who leave him an offering.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "woodcutter_wife",
+              "where": "5.2, la moglie del boscaiolo (c5_leshy_wife)"
+            },
+            {
+              "type": "observe",
+              "clue": "old_offering_stump",
+              "where": "primo indizio del giro (90 s): un ceppo con briciole vecchie e cristalli di sale"
+            }
+          ],
+          "reveals": [
+            "prompt:tale_action:bread_and_salt",
+            "map_hint:offering_stump"
+          ]
+        },
+        {
+          "id": "inside_out",
+          "category": "fear_respect",
+          "kind": "heard",
+          "text": "If he turns you round, wear your coat inside out and the path returns.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "woodcutter_wife",
+              "where": "5.2, la moglie del boscaiolo (c5_leshy_wife)"
+            },
+            {
+              "type": "observe",
+              "clue": "coat_on_branch",
+              "where": "terzo indizio del giro (270 s): una giacca appesa al rovescio su un ramo, proprio dove il sentiero si apre"
+            }
+          ],
+          "reveals": [
+            "prompt:tale_action:coat_inside_out"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "id": 1,
+          "line": "Misleads.",
+          "enter_at": 1.0,
+          "attacks": [],
+          "question": "Capire che il bosco non si combatte: offrire o girarsi il cappotto",
+          "behaviour": "non attacca mai; il sentiero riporta Wren al punto di partenza; ogni giro cambia un suono (un picchio, un ruscello, le voci dei tre boscaioli)"
+        }
+      ],
+      "attacks": [],
+      "tale_actions": [
+        {
+          "id": "bread_and_salt",
+          "name": "Pane e sale sul ceppo",
+          "trigger": "posare l'offerta (pane e sale, consumabile offering) sul ceppo del primo indizio",
+          "resolve_pct": -100,
+          "stun_s": 0,
+          "once": true,
+          "needs_line": null,
+          "effect": "il leshy guarda il pane a lungo, poi si sposta: il sentiero compare dove stava e i tre boscaioli escono dal giro",
+          "fact": "leshy_offered",
+          "signpost": "riga offering: il ceppo sulla mappa e il prompt"
+        },
+        {
+          "id": "coat_inside_out",
+          "name": "Il cappotto al rovescio",
+          "trigger": "gesto Cappotto al rovescio in qualunque punto del giro",
+          "resolve_pct": -100,
+          "stun_s": 0,
+          "once": true,
+          "needs_line": null,
+          "effect": "una risata senza suono, come vento in una siepe: il sentiero torna e il leshy sparisce",
+          "fact": null,
+          "signpost": "riga inside_out: il gesto compare come prompt"
+        }
+      ],
+      "offences": [
+        {
+          "id": "strike_leshy",
+          "trigger": "colpire il leshy o un albero vivo dentro il giro",
+          "resolve_pct": 0,
+          "effect": "sparisce e il giro ricomincia da capo (+90 s prima del prossimo indizio); gli indizi già trovati restano",
+          "fact": null
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "offered",
+          "condition": "pane e sale sul ceppo",
+          "facts": {
+            "leshy_offered": true
+          },
+          "effect": "i tre boscaioli escono dal giro; il leshy si offre al libro (offer_catalogue): Wren sceglie se catalogarlo"
+        },
+        {
+          "id": "outwitted",
+          "condition": "cappotto al rovescio",
+          "facts": {
+            "leshy_offered": false
+          },
+          "effect": "il sentiero torna; il leshy si offre comunque al libro; in 5.8 Ḫumbaba non lo nomina"
+        }
+      ],
+      "pending": [
+        "Nello script le due righe arrivano con Story.add_note, che costa inchiostro vivo (Annotate). Qui sono righe udite: il costo in inchiostro dipende dalla Cancelleria e dalla revisione della trama"
+      ]
+    },
+    {
+      "id": "squonk",
+      "way": "trial",
+      "disposition": "benevolent",
+      "size": "small",
+      "arena": "5.3_firs_at_dusk",
+      "rest_before": null,
+      "page_as_found": "",
+      "lines": [
+        {
+          "id": "tears",
+          "category": "habit",
+          "kind": "seen",
+          "by_choice": true,
+          "text": "Cannot be caught. Dissolves into tears.",
+          "routes": [
+            {
+              "type": "observe",
+              "clue": "empty_sack",
+              "where": "5.3: il sacco del cacciatore, dentro solo acqua e qualche bolla"
+            },
+            {
+              "type": "listen",
+              "source": "squonk_hunter",
+              "where": "5.3, il cacciatore (c5_squonk)"
+            }
+          ],
+          "reveals": [
+            "outline:tear_trail"
+          ]
+        }
+      ],
+      "trial_steps": [
+        {
+          "id": "listen",
+          "text": "ascoltare il cacciatore e guardare dentro il sacco (le due vie rendono possibile la riga, non la scrivono)"
+        },
+        {
+          "id": "choose",
+          "text": "scegliere: scrivere la riga 'Cannot be caught. Dissolves into tears.' oppure lasciare la pagina vuota"
+        },
+        {
+          "id": "dusk",
+          "text": "facoltativo: ad altri crepuscoli, sotto gli abeti, lo squonk si può vedere da più di 12 m restando accucciati; sotto i 6 m o correndo si scioglie e torna il crepuscolo dopo in un altro punto (D-038)"
+        }
+      ],
+      "tale_actions": [],
+      "outcomes": [
+        {
+          "id": "written",
+          "facts": {
+            "squonk_tears_written": true
+          },
+          "effect": "una riga sola: la pagina è completa"
+        },
+        {
+          "id": "left_blank",
+          "facts": {
+            "squonk_left_blank": true
+          },
+          "effect": "la pagina resta col solo nome"
+        }
+      ],
+      "pending": [
+        "La paga della Chancery al cacciatore ('Chancery pays for anything...') dipende dalla Cancelleria"
+      ]
+    },
+    {
+      "id": "curupira",
+      "way": "hunt",
+      "disposition": "ambiguous",
+      "size": "small",
+      "arena": "cd_hunters_hollow",
+      "rest_before": "inkwell minore del bosco basso",
+      "proposal": "Incontro secondario proposto da Meccaniche: non è nello script. Luogo, battute e cacciatori vanno scritti dalla Narrativa e posati dal Level design.",
+      "resolve": 135,
+      "poise": 45,
+      "poise_regen": 12,
+      "stun_time": 3.0,
+      "skin": "soft",
+      "defense": 15,
+      "page_as_found": "Leads astray.",
+      "notes": [],
+      "lines": [
+        {
+          "id": "backward_feet",
+          "category": "appearance",
+          "kind": "seen",
+          "text": "Small and red-haired, with feet turned backwards. Its tracks point the wrong way.",
+          "routes": [
+            {
+              "type": "observe",
+              "clue": "backward_tracks",
+              "where": "orme nel fango che sembrano andare verso il campo dei cacciatori, ma la rugiada è rotta nell'altro senso"
+            },
+            {
+              "type": "fight",
+              "event": "posture_broken",
+              "detail": "la prima volta che barcolla, i piedi si vedono da vicino"
+            }
+          ],
+          "reveals": [
+            "outline:true_trail",
+            "map_hint:curupira_hollow"
+          ]
+        },
+        {
+          "id": "voices",
+          "category": "habit",
+          "kind": "heard",
+          "text": "It whistles like a forest bird and speaks in borrowed voices, to draw hunters off the path.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "cd_hunters",
+              "where": "campo dei cacciatori: 'Ho sentito mio fratello chiamare dal burrone. Mio fratello era a casa.'"
+            },
+            {
+              "type": "observe",
+              "clue": "double_whistle",
+              "where": "un fischio che risponde da due punti insieme, sopra la radura"
+            }
+          ],
+          "reveals": [
+            "sense:false_voice_marker",
+            "prompt:tale_action:answer_whistle"
+          ]
+        },
+        {
+          "id": "offering",
+          "category": "fear_respect",
+          "kind": "heard",
+          "text": "Leave it tobacco and it lets you hunt. Take too much and you never find the way home.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "cd_hunters",
+              "where": "campo dei cacciatori, il più vecchio"
+            },
+            {
+              "type": "observe",
+              "clue": "hollow_tree_gifts",
+              "where": "un tronco cavo con piume vecchie, punte di freccia e un rotolo di tabacco"
+            }
+          ],
+          "reveals": [
+            "prompt:tale_action:leave_tobacco",
+            "map_hint:hollow_tree"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "id": 1,
+          "line": "Leads astray.",
+          "enter_at": 1.0,
+          "attacks": [
+            "cp_branch_lash",
+            "cp_vine_snare",
+            "cp_decoy_call"
+          ],
+          "question": "Riconoscere la voce falsa e non seguirla",
+          "behaviour": "non resta mai allo scoperto: chiama con voci prese in prestito da un punto e attacca da un altro, tra le felci alte"
+        },
+        {
+          "id": 2,
+          "line": "Leads astray.",
+          "enter_at": 0.5,
+          "attacks": [
+            "cp_branch_lash",
+            "cp_vine_snare",
+            "cp_seed_volley"
+          ],
+          "question": "Seguire le orme al contrario fino alla tana",
+          "behaviour": "velocità ×1,2; corre tra tre tronchi cavi e tira baccelli; le orme che lascia portano nel senso sbagliato"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "cp_branch_lash",
+          "name": "Branch lash",
+          "damage": 9,
+          "poise_damage": 20,
+          "parryable": true,
+          "windup": 0.5,
+          "active": 0.2,
+          "recovery": 0.7,
+          "reach": 2.5,
+          "min_phase": 1,
+          "cooldown": 0,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "bianco, parabile: tira indietro un ramo flessibile, scricchiolio, bagliore bianco sul ramo",
+          "aim_cutoff": 0.6,
+          "defenses": [
+            "parata",
+            "guardia",
+            "schivata"
+          ],
+          "next": [
+            "cp_vine_snare",
+            "pausa"
+          ]
+        },
+        {
+          "id": "cp_vine_snare",
+          "name": "Vine snare",
+          "damage": 6,
+          "poise_damage": 25,
+          "parryable": false,
+          "windup": 0.8,
+          "active": 0.4,
+          "recovery": 0.9,
+          "reach": 2.0,
+          "min_phase": 1,
+          "cooldown": 5,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "rosso, da schivare: le felci davanti a Wren si chinano tutte verso di lui, fischio basso, cerchio rosso di 2 m a terra; se prende, Wren resta fermo 1,5 s",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "schivata fuori dal cerchio"
+          ],
+          "next": [
+            "cp_branch_lash",
+            "cp_decoy_call"
+          ]
+        },
+        {
+          "id": "cp_decoy_call",
+          "name": "Voice decoy",
+          "damage": 0,
+          "poise_damage": 0,
+          "parryable": false,
+          "windup": 1.0,
+          "active": 0.0,
+          "recovery": 1.2,
+          "reach": 0,
+          "min_phase": 1,
+          "cooldown": 8,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "rosso, da schivare: si porta le mani alla bocca; una voce nota chiama da un altro punto; sottotitolo con l'eco per l'accessibilità",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "non seguire la voce; con la riga voices la voce falsa ha un segno"
+          ],
+          "next": [
+            "cp_vine_snare"
+          ]
+        },
+        {
+          "id": "cp_seed_volley",
+          "name": "Seed volley",
+          "damage": 7,
+          "poise_damage": 15,
+          "parryable": false,
+          "windup": 0.7,
+          "active": 0.6,
+          "recovery": 1.0,
+          "reach": 14,
+          "min_phase": 2,
+          "cooldown": 6,
+          "travel_speed": 14,
+          "hit_type": "projectile",
+          "tell": "rosso, da schivare: si arrampica su un tronco cavo e carica tre baccelli, bagliore rosso sulla mano, schiocco di guscio",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "schivata",
+            "copertura piena"
+          ],
+          "next": [
+            "pausa 1 s a terra (fianco scoperto)"
+          ]
+        }
+      ],
+      "tale_actions": [
+        {
+          "id": "leave_tobacco",
+          "name": "Il tabacco nel tronco cavo",
+          "trigger": "posare l'offerta (tabacco, consumabile offering) nel tronco cavo prima di colpirlo, o se Wren non l'ha colpito negli ultimi 30 s",
+          "resolve_pct": -100,
+          "stun_s": 0,
+          "once": true,
+          "needs_line": null,
+          "effect": "un fischio d'uccello vero, una volta; la voce falsa tace e il curupira si siede sul tronco",
+          "fact": "curupira_offered",
+          "signpost": "riga offering: il tronco cavo sulla mappa"
+        },
+        {
+          "id": "reverse_tracks",
+          "name": "Le orme al contrario",
+          "trigger": "seguire le orme nel senso opposto a quello che indicano fino alla tana (tronco cavo grande) durante la fase 2",
+          "resolve_pct": -20,
+          "stun_s": 3.0,
+          "once": true,
+          "needs_line": null,
+          "effect": "lo sorprende nella tana: postura rotta per 3 s",
+          "fact": null,
+          "signpost": "riga backward_feet: la pista vera è evidenziata"
+        },
+        {
+          "id": "answer_whistle",
+          "name": "Rispondere al fischio",
+          "trigger": "gesto Fischio entro 1 s dal suo fischio d'uccello",
+          "resolve_pct": -10,
+          "stun_s": 0,
+          "once": false,
+          "needs_line": null,
+          "effect": "incuriosito, esce dalle felci e resta scoperto 4 s",
+          "fact": null,
+          "signpost": "riga voices"
+        }
+      ],
+      "offences": [
+        {
+          "id": "fell_young_tree",
+          "trigger": "colpo pesante su un albero vivo nella radura, o colpirlo dopo l'offerta",
+          "resolve_pct": 40,
+          "effect": "per 60 s la mappa perde i segnalini: Wren deve ritrovare la strada da sé; l'offerta non vale più",
+          "fact": "curupira_offended"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "offered",
+          "condition": "tabacco nel tronco cavo",
+          "facts": {
+            "curupira_offered": true
+          },
+          "effect": "dono: in Cedar Deep le orme ingannevoli non confondono più la mappa; il curupira si offre al libro"
+        },
+        {
+          "id": "caught",
+          "condition": "Resolve a zero e formula tenuta 2 s",
+          "facts": {
+            "curupira_catalogued": true
+          }
+        },
+        {
+          "id": "fled",
+          "condition": "Wren sbiadisce o esce dalla radura oltre 30 m",
+          "facts": {
+            "curupira_lost_hunt": true
+          },
+          "effect": "torna nella tana con metà della Resolve persa; il taccuino scrive una riga su com'è andata (I-33)"
+        }
+      ],
+      "pending": [
+        "Il cacciatore che 'si perde per sempre' se esagera: va legato a un sistema di caccia agli animali che oggi non esiste"
+      ]
+    },
+    {
+      "id": "basajaun",
+      "way": "trial",
+      "disposition": "benevolent",
+      "size": "large",
+      "arena": "cd_high_pastures",
+      "rest_before": null,
+      "proposal": "Incontro secondario proposto da Meccaniche: non è nello script. Il pastore e le sue battute vanno scritti dalla Narrativa. La scena A2 (la tempesta) non cambia: il basajaun avvisa delle tempeste che vengono dopo.",
+      "page_as_found": "Howls in the hills.",
+      "notes": [],
+      "lines": [
+        {
+          "id": "bells",
+          "category": "habit",
+          "kind": "seen",
+          "text": "When he is near, the sheep shake their bells.",
+          "routes": [
+            {
+              "type": "observe",
+              "clue": "bells_without_wind",
+              "where": "pascoli alti: tutto il gregge suona insieme e non c'è vento"
+            },
+            {
+              "type": "listen",
+              "source": "cd_shepherd",
+              "where": "il pastore dei pascoli alti"
+            }
+          ],
+          "reveals": [
+            "sense:bell_direction"
+          ]
+        },
+        {
+          "id": "storm_cry",
+          "category": "habit",
+          "kind": "seen",
+          "text": "He cries out before the storm and the wolf, to warn the herders.",
+          "routes": [
+            {
+              "type": "observe",
+              "clue": "cry_before_rain",
+              "where": "sul pendio: un grido enorme, e mezzo minuto dopo la pioggia"
+            },
+            {
+              "type": "listen",
+              "source": "cd_shepherd",
+              "where": "il pastore dei pascoli alti"
+            }
+          ],
+          "reveals": [
+            "sense:storm_warning_30s",
+            "map_hint:shelters"
+          ]
+        },
+        {
+          "id": "crafts",
+          "category": "tale",
+          "kind": "heard",
+          "text": "Once only the basajaun knew how to sow wheat and work iron. A man tricked them and carried the secrets away.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "cd_shepherd_tale",
+              "where": "il pastore, la sera, se Wren chiede da dove viene il grano"
+            },
+            {
+              "type": "observe",
+              "clue": "cave_tools",
+              "where": "in fondo alla grotta: attrezzi antichissimi e un sacco di semi"
+            }
+          ],
+          "reveals": [
+            "prompt:trial:ask_not_take"
+          ]
+        }
+      ],
+      "trial_steps": [
+        {
+          "id": "find",
+          "text": "trovarlo: si muove senza farsi vedere; i campanacci dicono la direzione; si vede solo restando fermi vicino al gregge per 10 s"
+        },
+        {
+          "id": "heed",
+          "text": "quando grida, raggiungere un riparo prima della pioggia (30 s); la pioggia indebolisce Wren (stamina massima -30% finché è bagnato, legato all'indizio della scena A2)"
+        },
+        {
+          "id": "ask_or_take",
+          "text": "nella sua grotta scegliere: chiedere un mestiere, oppure prenderlo come l'uomo del racconto"
+        }
+      ],
+      "tale_actions": [],
+      "outcomes": [
+        {
+          "id": "taught",
+          "facts": {
+            "basajaun_trust": true
+          },
+          "effect": "dono: una ricetta di legatura dal catalogo armi (da scegliere); in Cedar Deep le tempeste arrivano con il suo grido; si offre al libro"
+        },
+        {
+          "id": "took",
+          "facts": {
+            "basajaun_tricked": true
+          },
+          "effect": "Wren ha la stessa ricetta, ma il basajaun non grida più per lei: le tempeste arrivano senza avviso"
+        }
+      ],
+      "pending": [
+        "Quale ricetta di legatura: va aggiunta al catalogo armi (design/mechanics/data/armi-oggetti.json) quando la Narrativa conferma la scena"
+      ]
+    },
+    {
+      "id": "humbaba",
+      "way": "trial",
+      "disposition": "ambiguous",
+      "size": "large",
+      "boss": true,
+      "arena": "5.6_great_cedar_heart",
+      "rest_before": "inkwell maggiore sotto le radici del grande cedro",
+      "arena_note": "cerchio dei grandi cedri, raggio proposto 45 m, 9 tronchi come coperture piene, radici in superficie che corrono dal centro; oltre il cerchio Ḫumbaba non insegue",
+      "resolve": 1120,
+      "poise": 260,
+      "poise_regen": 18,
+      "stun_time": 6.0,
+      "skin": "tough",
+      "defense": 20,
+      "resolve_note": "7 fuochi da 160 di Resolve: il doppio del Warden di tabella per la seconda terra (560), per scelta. La via della forza è la via lunga; il racconto la accorcia.",
+      "minutes_target": [
+        9,
+        16
+      ],
+      "max_phase_minutes": 3.0,
+      "phase_rest_s": 20,
+      "page_as_found": "Terrible. Kills those who enter the forest.",
+      "notes": [
+        {
+          "id": "stumps_at_great_cedars",
+          "where": "undici ceppi freschi ai grandi cedri, ognuno vicino a una croce di legno"
+        },
+        {
+          "id": "edge_paths_unharmed",
+          "where": "i sentieri del margine, battuti da chi raccoglie funghi: nessuna croce"
+        }
+      ],
+      "lines": [
+        {
+          "id": "set_to_guard",
+          "category": "fear_respect",
+          "kind": "heard",
+          "text": "Set there to keep the trees and to frighten people. He watches without rest.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "old_cutters",
+              "where": "5.4, la capanna dei vecchi boscaioli (c5_old_cutters)"
+            },
+            {
+              "type": "observe",
+              "clue": "keeper_stones",
+              "where": "le pietre di confine all'inizio dei grandi cedri: un gigante scolpito con le mani aperte sopra gli alberi"
+            }
+          ],
+          "reveals": [
+            "map_hint:cedar_ring",
+            "prompt:tale_action:step_out_of_ring",
+            "dialogue:c5_humbaba_margin"
+          ]
+        },
+        {
+          "id": "felling_calls_him",
+          "category": "habit",
+          "kind": "heard",
+          "text": "It is felling a great cedar that calls him. Not walking. Cutting.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "old_cutters",
+              "where": "5.4, il secondo boscaiolo (c5_old_cutters)"
+            },
+            {
+              "type": "deduce",
+              "notes": [
+                "stumps_at_great_cedars",
+                "edge_paths_unharmed"
+              ],
+              "where": "appunti: undici ceppi con le croci ai grandi cedri + nessuna croce sui sentieri del margine"
+            }
+          ],
+          "reveals": [
+            "map_hint:felling_sites",
+            "prompt:tale_action:read_aloud"
+          ]
+        },
+        {
+          "id": "seven_splendours",
+          "category": "appearance",
+          "kind": "seen",
+          "text": "Seven splendours wrap him like armour. He lives with his seven sons.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "old_cutters",
+              "where": "5.4, il vecchio boscaiolo"
+            },
+            {
+              "type": "observe",
+              "clue": "seven_fires_far",
+              "where": "nell'avvicinamento a 5.6, i sette fuochi visti da lontano tra i tronchi"
+            },
+            {
+              "type": "fight",
+              "event": "splendour_out",
+              "phase": 1,
+              "detail": "il primo fuoco spento nella via della forza"
+            }
+          ],
+          "reveals": [
+            "highlight_part:splendours",
+            "hud:fires_left"
+          ]
+        },
+        {
+          "id": "king_and_companion",
+          "category": "tale",
+          "kind": "heard",
+          "text": "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "old_cutters_ending",
+              "where": "5.4, la domanda 'How does the tale end?'"
+            },
+            {
+              "type": "observe",
+              "clue": "worn_relief",
+              "where": "un bassorilievo consumato vicino all'inkwell sotto le radici: due uomini e un gigante, uno lo colpisce al collo"
+            }
+          ],
+          "reveals": [
+            "highlight_part:neck",
+            "prompt:tale_action:neck_strike"
+          ]
+        }
+      ],
+      "trial": {
+        "scene": "5.6",
+        "question": "Una sola domanda, due risposte",
+        "answers": [
+          {
+            "id": "pact",
+            "text": "What would make you stop?",
+            "fact": {
+              "humbaba_path": "pact"
+            }
+          },
+          {
+            "id": "force",
+            "text": "I was sent to put you on the page",
+            "fact": {
+              "humbaba_path": "force"
+            }
+          }
+        ],
+        "line_effects": "con la riga set_to_guard Wren cita il margine e Ḫumbaba risponde 'That is new' (variante già nello script)"
+      },
+      "phase_change_rule": "a fine azione: il fuoco si spegne, Ḫumbaba si inginocchia e respira per 20 s; in quei 20 s non attacca e non perde Resolve, il suono si ritira (I-78). Se Wren sbiadisce, i fuochi spenti restano spenti: si riparte dal fuoco in corso",
+      "phases": [
+        {
+          "id": 1,
+          "line": "Terrible.",
+          "enter_at": 1.0,
+          "attacks": [
+            "h_fist_sweep",
+            "h_backhand"
+          ],
+          "question": "Parare i pugni",
+          "behaviour": "lento, a due passi dal grande cedro; ogni pugno è largo e leggibile"
+        },
+        {
+          "id": 2,
+          "line": "Terrible.",
+          "enter_at": 0.86,
+          "attacks": [
+            "h_fist_sweep",
+            "h_backhand",
+            "h_stomp"
+          ],
+          "question": "Schivare il pestone e colpire il collo mentre è inginocchiato",
+          "behaviour": "si avvicina; dopo il pestone resta in ginocchio 1,5 s"
+        },
+        {
+          "id": 3,
+          "line": "Terrible.",
+          "enter_at": 0.71,
+          "attacks": [
+            "h_fist_sweep",
+            "h_flood_voice"
+          ],
+          "question": "La voce è il diluvio: ripararsi dietro un tronco",
+          "behaviour": "si allontana al centro del cerchio e grida"
+        },
+        {
+          "id": 4,
+          "line": "Terrible.",
+          "enter_at": 0.57,
+          "attacks": [
+            "h_stomp",
+            "h_fire_word"
+          ],
+          "question": "La parola è fuoco: stare fuori dalle radici",
+          "behaviour": "le radici dei cedri si accendono a turno"
+        },
+        {
+          "id": 5,
+          "line": "Terrible.",
+          "enter_at": 0.43,
+          "attacks": [
+            "h_backhand",
+            "h_death_breath"
+          ],
+          "question": "Il respiro è morte: stare sopravvento",
+          "behaviour": "il vento gira ogni 20 s; le foglie lo mostrano"
+        },
+        {
+          "id": 6,
+          "line": "Terrible.",
+          "enter_at": 0.29,
+          "attacks": [
+            "h_root_grasp",
+            "h_flood_voice"
+          ],
+          "question": "Le radici: non stare fermi",
+          "behaviour": "le radici cercano Wren dove resta fermo più di 2 s"
+        },
+        {
+          "id": 7,
+          "line": "Terrible.",
+          "enter_at": 0.14,
+          "attacks": [
+            "h_fist_sweep",
+            "h_stomp",
+            "h_flood_voice",
+            "h_fire_word",
+            "h_death_breath",
+            "h_root_grasp"
+          ],
+          "question": "Tutto insieme: l'ultimo fuoco chiede tutto ciò che hanno insegnato gli altri (I-55)",
+          "behaviour": "usa ogni mossa, mai due rosse di fila"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "h_fist_sweep",
+          "name": "Fist sweep",
+          "damage": 22,
+          "poise_damage": 35,
+          "parryable": true,
+          "windup": 0.8,
+          "active": 0.3,
+          "recovery": 1.0,
+          "reach": 4.5,
+          "min_phase": 1,
+          "cooldown": 0,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "bianco, parabile: ritira il braccio fino alla spalla, i nodi del volto si stringono, bagliore bianco sul pugno, legno che si piega",
+          "aim_cutoff": 0.6,
+          "defenses": [
+            "parata",
+            "guardia",
+            "schivata"
+          ],
+          "next": [
+            "h_backhand",
+            "pausa"
+          ]
+        },
+        {
+          "id": "h_backhand",
+          "name": "Backhand",
+          "damage": 16,
+          "poise_damage": 25,
+          "parryable": true,
+          "windup": 0.6,
+          "active": 0.25,
+          "recovery": 0.8,
+          "reach": 4.0,
+          "min_phase": 1,
+          "cooldown": 0,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "bianco, parabile: ruota il busto dall'altra parte, il dorso della mano si illumina di bianco",
+          "aim_cutoff": 0.6,
+          "defenses": [
+            "parata",
+            "guardia",
+            "schivata"
+          ],
+          "next": [
+            "h_fist_sweep",
+            "pausa"
+          ]
+        },
+        {
+          "id": "h_stomp",
+          "name": "Stomp",
+          "damage": 26,
+          "poise_damage": 45,
+          "parryable": false,
+          "windup": 1.0,
+          "active": 0.3,
+          "recovery": 1.4,
+          "reach": 7.0,
+          "min_phase": 2,
+          "cooldown": 6,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "rosso, da schivare: alza un piede grande come un tronco, cadono aghi di cedro, anello rosso a terra",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "schivata",
+            "copertura piena",
+            "salto"
+          ],
+          "next": [
+            "inginocchiato 1,5 s (collo scoperto)"
+          ]
+        },
+        {
+          "id": "h_flood_voice",
+          "name": "Flood voice",
+          "damage": 12,
+          "poise_damage": 60,
+          "parryable": false,
+          "windup": 1.2,
+          "active": 1.5,
+          "recovery": 1.2,
+          "reach": 18.0,
+          "min_phase": 3,
+          "cooldown": 10,
+          "travel_speed": 0,
+          "hit_type": "push",
+          "tell": "rosso, da schivare: gonfia il petto, i sette fuochi si piegano verso Wren, il bosco tace un attimo, cono rosso di 60 gradi; spinge indietro di 6 m",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "copertura piena dietro un tronco di cedro",
+            "schivata fuori dal cono"
+          ],
+          "next": [
+            "h_fist_sweep",
+            "pausa"
+          ]
+        },
+        {
+          "id": "h_fire_word",
+          "name": "Word of fire",
+          "damage": 18,
+          "poise_damage": 20,
+          "parryable": false,
+          "windup": 0.9,
+          "active": 2.0,
+          "recovery": 1.1,
+          "reach": 20.0,
+          "min_phase": 4,
+          "cooldown": 9,
+          "travel_speed": 9,
+          "hit_type": "fire",
+          "tell": "rosso, da schivare: dice una parola sola, le radici si accendono di rosso e il fuoco corre lungo le radici verso Wren; le radici accese restano 6 s",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "stare fuori dalle radici",
+            "salto",
+            "schivata"
+          ],
+          "next": [
+            "h_stomp",
+            "pausa"
+          ]
+        },
+        {
+          "id": "h_death_breath",
+          "name": "Death breath",
+          "damage": 5,
+          "poise_damage": 0,
+          "parryable": false,
+          "windup": 1.3,
+          "active": 3.0,
+          "recovery": 1.5,
+          "reach": 12.0,
+          "min_phase": 5,
+          "cooldown": 14,
+          "travel_speed": 0,
+          "hit_type": "cloud",
+          "tell": "rosso, da schivare: si china e inspira a lungo, le foglie a terra corrono verso di lui, poi una nube grigia di 12 m che va col vento (le foglie mostrano il vento); 5 danni al secondo dentro",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "stare sopravvento",
+            "uscire dal cerchio dei cedri"
+          ],
+          "next": [
+            "h_backhand"
+          ]
+        },
+        {
+          "id": "h_root_grasp",
+          "name": "Root grasp",
+          "damage": 14,
+          "poise_damage": 30,
+          "parryable": false,
+          "windup": 0.9,
+          "active": 0.5,
+          "recovery": 1.2,
+          "reach": 2.5,
+          "min_phase": 6,
+          "cooldown": 7,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "rosso, da schivare: la terra si crepa sotto Wren, aghi che saltano, scricchiolio, cerchio rosso di 2,5 m sotto i piedi; se prende, tiene Wren 1 s",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "schivata fuori dal cerchio"
+          ],
+          "next": [
+            "h_flood_voice",
+            "h_fist_sweep"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "splendours",
+          "count": 7,
+          "breakable": true,
+          "hp": 80,
+          "effect": "uno per fuoco: colpirlo mentre Ḫumbaba è in recupero lo spegne prima; Resolve -3% (azione douse_splendour)"
+        },
+        {
+          "id": "neck",
+          "breakable": false,
+          "note": "punto debole quando è inginocchiato dopo h_stomp"
+        }
+      ],
+      "tale_actions": [
+        {
+          "id": "neck_strike",
+          "name": "Il colpo al collo",
+          "path": "force",
+          "trigger": "colpo pesante al collo mentre è inginocchiato dopo h_stomp",
+          "resolve_pct": -4,
+          "stun_s": 2.0,
+          "once": false,
+          "needs_line": null,
+          "effect": "barcolla 2 s (danno doppio)",
+          "fact": null,
+          "signpost": "riga king_and_companion: il collo è evidenziato"
+        },
+        {
+          "id": "douse_splendour",
+          "name": "Spegnere lo splendore",
+          "path": "force",
+          "trigger": "rompere lo splendore del fuoco in corso (80 punti) durante i suoi recuperi",
+          "resolve_pct": -3,
+          "stun_s": 0,
+          "once": false,
+          "needs_line": null,
+          "effect": "il fuoco in corso cala; con tutti e sette spenti resta un vecchio grande come una collina",
+          "fact": null,
+          "signpost": "riga seven_splendours"
+        },
+        {
+          "id": "step_out_of_ring",
+          "name": "Uscire dal cerchio",
+          "path": "force",
+          "trigger": "uscire dal cerchio dei grandi cedri",
+          "resolve_pct": 0,
+          "stun_s": 0,
+          "once": false,
+          "needs_line": null,
+          "effect": "torna al grande cedro e non insegue: Wren respira; se resta fuori oltre 20 s Ḫumbaba recupera metà della Resolve persa nel fuoco in corso",
+          "fact": null,
+          "signpost": "riga set_to_guard: il cerchio sulla mappa"
+        },
+        {
+          "id": "read_aloud",
+          "name": "Leggere ad alta voce al cantiere",
+          "path": "pact",
+          "trigger": "5.7: leggere la pagina a Lord Fell davanti ai boscaioli, con le righe set_to_guard e felling_calls_him",
+          "resolve_pct": -100,
+          "stun_s": 0,
+          "once": true,
+          "needs_line": [
+            "set_to_guard",
+            "felling_calls_him"
+          ],
+          "effect": "le seghe si fermano; in 5.8 il primo splendore si spegne da solo",
+          "fact": "felling_stopped",
+          "signpost": "riga felling_calls_him; se manca una riga, Wren dice che deve tornare dai vecchi boscaioli"
+        }
+      ],
+      "offences": [
+        {
+          "id": "felling_blow",
+          "trigger": "colpo pesante su un grande cedro dentro il cerchio",
+          "resolve_pct": 10,
+          "effect": "il fuoco in corso cresce del 10% e la mossa seguente è h_flood_voice; nella via del patto Ḫumbaba si alza e la scena 5.8 aspetta che Wren esca dal cerchio",
+          "fact": null
+        }
+      ],
+      "paths": {
+        "pact": {
+          "scenes": [
+            "5.6",
+            "5.7",
+            "5.8"
+          ],
+          "minutes": 28,
+          "min_minutes": 15,
+          "decisions": [
+            "la domanda di 5.6",
+            "trovare set_to_guard (ascoltare o le pietre)",
+            "trovare felling_calls_him (ascoltare o dedurre)",
+            "cosa dire a Lord Fell in 5.7",
+            "l'offerta al leshy che torna in 5.8",
+            "quali righe leggergli in 5.8",
+            "se Wren ha scritto i figli (king_and_companion)"
+          ]
+        },
+        "force": {
+          "scenes": [
+            "5.6",
+            "5.9"
+          ],
+          "minutes": 26,
+          "decisions": [
+            "fuoco 1: parare",
+            "fuoco 2: schivare e colpire il collo",
+            "fuoco 3: ripararsi dal diluvio",
+            "fuoco 4: fuori dalle radici",
+            "fuoco 5: sopravvento",
+            "fuoco 6: non stare fermi",
+            "fuoco 7: tutto insieme"
+          ]
+        }
+      },
+      "outcomes": [
+        {
+          "id": "pact",
+          "condition": "via del patto: lettura al cantiere (5.7) e lettura a Ḫumbaba (5.8)",
+          "facts": {
+            "humbaba_path": "pact",
+            "felling_stopped": true,
+            "humbaba_bound": false
+          },
+          "passage": "keeper_ward",
+          "passage_note": "forma del patto: protegge"
+        },
+        {
+          "id": "force",
+          "condition": "via della forza: sette fuochi spenti e formula tenuta 2 s (5.9)",
+          "facts": {
+            "humbaba_path": "force",
+            "humbaba_bound": true,
+            "humbaba_catalogued": true
+          },
+          "passage": "keeper_ward",
+          "passage_note": "forma della forza: spaventa"
+        },
+        {
+          "id": "fled",
+          "condition": "Wren sbiadisce nei sette fuochi",
+          "facts": {
+            "humbaba_lost_hunt": true
+          },
+          "effect": "torna al grande cedro; il fuoco in corso si riaccende pieno, quelli spenti restano spenti; Wren riparte dall'inkwell maggiore"
+        }
+      ],
+      "pending": [
+        "Lord Fell cita la Chancery e il Redactor (5.1 e 5.7) e il sasabonsam redatto (5.5) è fuori da questo documento: dipendono dalla Cancelleria",
+        "Nome e numeri del Passage keeper_ward sono una proposta: decide Valerio"
+      ]
+    }
+  ],
+  "simulation": {
+    "effective_dps": {
+      "curupira": 1.3,
+      "humbaba": 1.6
+    },
+    "note": "Stesso modello del slice: circa un colpo a segno ogni 6-8 secondi. Ḫumbaba ha un DPS un po' più alto perché è grande e lento, ma ogni fuoco chiede una cosa nuova.",
+    "tale_uses": {
+      "curupira_hunt": {
+        "reverse_tracks": 1,
+        "answer_whistle": 2
+      },
+      "humbaba_force": {
+        "neck_strike": 7,
+        "douse_splendour": 7
+      }
+    },
+    "stun_bonus_s": {
+      "curupira": 3.0,
+      "humbaba": 14.0
+    },
+    "targets": {
+      "tale_saves_min_pct": 40,
+      "minor_minutes": [
+        1,
+        3
+      ],
+      "boss_minutes": [
+        4,
+        9
+      ]
+    },
+    "stun_dps": 10.0
+  }
+}

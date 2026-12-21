@@ -1,26 +1,34 @@
 #!/usr/bin/env python3
 """Generates the Bestiary page resources from the encounter data.
 
-Reads design/mechanics/data/incontri-slice.json (lines, routes, reveals) and
-writes one BestiaryPage .tres per creature plus the catalog into
-src/resources/bestiary/. Tales and curator notes come from the TEXTS table
-below (source: design/narrative/vertical-slice-script.md, "Bestiary pages").
+Reads an encounter file (lines, routes, reveals, loose notes) and writes one
+BestiaryPage .tres per creature plus a catalog into src/resources/bestiary/.
+Tales and curator notes come from the TEXTS table below (sources:
+design/narrative/vertical-slice-script.md and act2-cedar-deep-script.md,
+"Bestiary pages", and design/bestiary/bestiario.md for creatures the scripts
+do not cover yet).
 
-Usage: python3 tools/scripts/gen_bestiary_pages.py
+Usage: python3 tools/scripts/gen_bestiary_pages.py            (both sets)
+       python3 tools/scripts/gen_bestiary_pages.py slice      (one set)
 """
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "design/mechanics/data/incontri-slice.json"
+SETS = {
+    "slice": (ROOT / "design/mechanics/data/incontri-slice.json", "slice_catalog.tres"),
+    "cedar_deep": (ROOT / "design/mechanics/data/incontri-cedar-deep.json", "cedar_deep_catalog.tres"),
+}
 OUT = ROOT / "src/resources/bestiary"
 CATEGORY = {"appearance": 0, "place": 1, "habit": 2, "fear_respect": 3, "tale": 4}
 KIND = {"seen": 0, "heard": 1}
 ROUTE = {"observe": 0, "deduce": 1, "fight": 2, "listen": 3}
-WARDENS = {"tarantasio"}
-NAMES = {"hodag": "Hodag", "kappa": "Kappa", "tarantasio": "Tarantasio"}
+WARDENS = {"tarantasio", "humbaba"}
+NAMES = {"hodag": "Hodag", "kappa": "Kappa", "tarantasio": "Tarantasio", "leshy": "Leshy", "squonk": "Squonk",
+         "curupira": "Curupira", "basajaun": "Basajaun", "humbaba": "Ḫumbaba"}
 TEXTS = {
     "hodag": {
         "tales": [("whole", "", "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true.")],
@@ -36,6 +44,26 @@ TEXTS = {
             ("gran", "Gran", "For centuries the dragon held the lake and the land around it. A holy man came down to help the boatmen and stopped it. After, the lake sank away, and great bones are still shown in a shrine."),
         ],
         "curator": "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages.",
+    },
+    "leshy": {
+        "tales": [("whole", "", "Lord of the forest, keeper of trees and wild animals. Man-shaped, pale or greenish, bearded with grass and moss, tall as the trees or small as a blade of grass. He wears his clothes the wrong way round and casts no shadow. He makes travellers walk in circles. In autumn he goes under the ground until spring. A hunter who left no offering walked in circles all day, until he remembered old advice, turned his clothes inside out, and saw the path again.")],
+        "curator": "Leshy: forest spirit of Slavic folklore. The offerings of bread and salt and the clothes turned inside out to break his spell are recorded across Russian and Belarusian village lore.",
+    },
+    "squonk": {
+        "tales": [("whole", "", "A small shy animal of the cold fir woods, always unhappy. Its skin fits badly and hangs loose, covered in warts. It goes out only at dusk so as not to be seen, and leaves a trail of tears. A hunter followed the trail, shut it in a sack and set off home. The sack grew light. Inside were only tears and bubbles.")],
+        "curator": "Squonk: a 'fearsome critter' of lumberjack folklore in the hemlock forests of Pennsylvania, written down by William T. Cox in Fearsome Creatures of the Lumberwoods (1910).",
+    },
+    "curupira": {
+        "tales": [("whole", "", "A guardian spirit of the great forest, small and wild-haired, with feet turned backwards so that its tracks lead the wrong way. It whistles like a forest bird and calls in human voices to draw hunters off the path. The old ones feared it and left feathers and arrows to calm it. Later hunters left tobacco and drink for its favour. Who hunts with respect comes home. Who takes too much is lost for good.")],
+        "curator": "Curupira: forest guardian of Brazilian folklore, of Tupi origin, first described by the Jesuit José de Anchieta in 1560. Its backward feet and its fondness for tobacco offerings are part of the oldest accounts.",
+    },
+    "basajaun": {
+        "tales": [("whole", "", "The lord of the wood: a giant covered in long hair, who lives in the mountain forests and caves and moves unseen. He watches over the flocks, and cries out to warn the herders before a storm or a wolf, and the sheep shake their bells when he is near. Once only the basajaunak knew how to sow wheat and work iron. A clever man went to their cave, tricked them, and ran off with the seeds and the secrets of the crafts. Since then people know how to work the land.")],
+        "curator": "Basajaun: the 'lord of the forest' of Basque mythology, guardian of flocks and keeper of the crafts that a man stole from him, recorded by José Miguel de Barandiarán.",
+    },
+    "humbaba": {
+        "tales": [("whole", "", "The keeper of the great cedar forest, a man of the mountain with a strange and dreadful face. \u201cHis voice is the flood, his word is fire, his breath is death.\u201d He was set there to guard the trees and to frighten people, and he watches without rest. Seven splendours wrap him like armour, and he lives with his seven sons. A king and his companion entered the forest for fame and for the wood. They overcame him: the king struck his neck, the companion finished him, and they killed the sons. Those who had set the keeper there were angry, and the companion was doomed to die.")],
+        "curator": "\u1e2aumbaba (Huwawa): guardian of the Cedar Forest in Mesopotamian myth, set there by Enlil. Gilgamesh and Enkidu kill him in the Epic of Gilgamesh (tablet V); the seven auras and the curse on Enkidu come from the Sumerian and Babylonian versions.",
     },
 }
 
@@ -87,7 +115,13 @@ def page_tres(enc: dict) -> str:
         out.append(f"kind = {KIND[ln['kind']]}")
         out.append('routes = Array[ExtResource("route")]([' + ", ".join(f'SubResource("{r}")' for r in route_ids) + "])")
         out.append("reveals = Array[StringName]([" + ", ".join(f"&{q(v)}" for v in ln["reveals"]) + "])")
+        if ln.get("by_choice"):
+            out.append("by_choice = true")
         out.append("")
+    for n in enc.get("notes", []):
+        if n["id"] not in seen_notes:
+            seen_notes.add(n["id"])
+            notes.append((n["id"], n.get("where", "")))
     note_ids = []
     for nid, text in notes:
         sid = f"note_{nid}"
@@ -108,8 +142,8 @@ def page_tres(enc: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def main() -> None:
-    data = json.loads(DATA.read_text(encoding="utf-8"))
+def write_set(data_path: Path, catalog_name: str) -> None:
+    data = json.loads(data_path.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     ids = []
     for enc in data["encounters"]:
@@ -124,8 +158,14 @@ def main() -> None:
         cat.append(f'[ext_resource type="Resource" path="res://src/resources/bestiary/page_{cid}.tres" id="p_{cid}"]')
     cat += ["", "[resource]", 'script = ExtResource("catalog")',
             'pages = Array[ExtResource("page")]([' + ", ".join(f'ExtResource("p_{c}")' for c in ids) + "])"]
-    (OUT / "slice_catalog.tres").write_text("\n".join(cat) + "\n", encoding="utf-8")
-    print("written:", ", ".join(ids))
+    (OUT / catalog_name).write_text("\n".join(cat) + "\n", encoding="utf-8")
+    print(f"{catalog_name}:", ", ".join(ids))
+
+
+def main() -> None:
+    names = sys.argv[1:] or list(SETS)
+    for name in names:
+        write_set(*SETS[name])
 
 
 if __name__ == "__main__":

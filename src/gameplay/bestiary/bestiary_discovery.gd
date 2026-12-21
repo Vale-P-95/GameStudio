@@ -10,9 +10,15 @@ extends RefCounted
 
 ## A route was completed in the world (a clue observed, a part broken, a
 ## tale heard). Observing also adds the clue's note. Seen lines are
-## written, heard lines remembered. Returns the line ids written or heard.
+## written, heard lines remembered, or written too once Act II allows it
+## (`write_heard_lines`). Lines marked `by_choice` are left to dialogue.
+## Returns the line ids written or heard.
 static func route_completed(
-	book: Bestiary, catalog: BestiaryCatalog, kind: DiscoveryRoute.Kind, key: StringName
+	book: Bestiary,
+	catalog: BestiaryCatalog,
+	kind: DiscoveryRoute.Kind,
+	key: StringName,
+	write_heard_lines := false
 ) -> Array[StringName]:
 	var out: Array[StringName] = []
 	if kind == DiscoveryRoute.Kind.OBSERVE and catalog.creature_of_note(key) != &"":
@@ -21,12 +27,25 @@ static func route_completed(
 		var creature: StringName = pair[0]
 		var page_line: PageLineData = pair[1]
 		var changed := false
-		if page_line.kind == PageLineData.Kind.HEARD:
+		if page_line.by_choice:
+			continue
+		if page_line.kind == PageLineData.Kind.HEARD and not write_heard_lines:
 			changed = book.hear_line(creature, page_line.id)
 		else:
 			changed = book.add_line(creature, page_line.id)
 		if changed:
 			out.append(page_line.id)
+	return out
+
+
+## Act II teaches writing what was heard: every remembered heard line is
+## written now. Returns the line ids written, page by page.
+static func write_heard(book: Bestiary, catalog: BestiaryCatalog) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for page in catalog.pages:
+		for line_id in book.heard_of(page.creature_id):
+			if book.add_line(page.creature_id, line_id):
+				out.append(line_id)
 	return out
 
 
