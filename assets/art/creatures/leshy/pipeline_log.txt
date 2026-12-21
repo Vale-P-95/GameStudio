@@ -1,0 +1,74 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\job.json
+10:39:06 | INFO: Data are loaded, start creating Blender stuff
+10:39:06 | INFO: Blender create Mesh node material
+10:39:06 | INFO: glTF import finished in 0.41s
+Info: Saved as "leshy_high.blend"
+RESULT {"step": "prep", "tris_raw": 198326, "welded_verts": 32303, "parts_found": 2, "parts_kept": 2, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 1.9642, "height_total_m": 2.2, "tris_high": 198326, "dimensions_m": [0.608, 0.377, 1.12], "seconds": 5.5}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\job.json
+00:01.531  blend            | Read blend: "C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_high.blend"
+Info: Saved as "leshy_low.blend"
+RESULT {"step": "decimate", "tris_before": 198326, "tris_low": 26888, "opposite_face_edges": 1839, "protected_faces_before": 72620, "ratio_protected": 0.2118, "ratio_rest": 0.1004, "edges": 40332, "seconds": 2.2}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_low.blend C:\Dev\GameStudio-lc\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects leshy --method smart --res 2048 --margin-px 8 --save C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_uv.blend
+{"ok":true,"method":"smart","margin_fraction":0.00391,"objects":{"leshy":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\_work\\leshy_uv.blend"}
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --user-prefs --blend C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_uv.blend C:\Dev\GameStudio-lc\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low leshy --high leshy_high --maps normal basecolor roughness --res 2048 --samples 8 --margin-px 8 --device GPU --out C:\Dev\GameStudio-lc\assets\art\creatures\leshy\textures --name Leshy --save C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.05221,"res":2048,"maps":{"normal":"//..\\textures\\T_Leshy_N.png","basecolor":"//..\\textures\\T_Leshy_BC.png","roughness":"//..\\textures\\T_Leshy_R.png"},"saved":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\_work\\leshy_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_baked.blend C:\Dev\GameStudio-lc\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Leshy --textures C:\Dev\GameStudio-lc\assets\art\creatures\leshy\textures --objects leshy --save C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_mat.blend
+{"ok":true,"material":"M_Leshy","maps":{"basecolor":"T_Leshy_BC.png","roughness":"T_Leshy_R.png","normal":"T_Leshy_N.png"},"assigned":["leshy"],"saved":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\_work\\leshy_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\job.json
+00:01.547  blend            | Read blend: "C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\leshy_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "leshy.blend"
+Info: Total files 3 | Changed 3 | Failed 0
+Info: Saved "leshy.blend"
+RESULT {"step": "finalize", "materials": ["M_Leshy"], "images": ["//textures\\T_Leshy_BC.png", "//textures\\T_Leshy_N.png", "//textures\\T_Leshy_R.png"], "tris": 26888}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\leshy\leshy.blend C:\Dev\GameStudio-lc\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects leshy --profile game --max-tris 29400
+{"ok":true,"pass":true,"errors":[],"warnings":["1 parts fully enclosed, not touching (eyes/internals?): ['leshy']"],"skipped":[],"ground_z":0.0002,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[{"object":"leshy","island_verts":127,"center":[0.16,-0.105,0.752]}],"objects":{"leshy":{"verts":13366,"faces":26888,"tris":26888,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":2,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.24,"uv_coverage_pct":25.8}}}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\leshy\leshy.blend C:\Dev\GameStudio-lc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects leshy --out C:\Dev\GameStudio-lc\assets\art\creatures\leshy\leshy.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\leshy.glb","ok":true,"kb":10878.7,"objects":["leshy"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":26888,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lc\assets\art\creatures\leshy\leshy.blend C:\Dev\GameStudio-lc\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-lc\assets\art\creatures\leshy\leshy.glb --source-objects leshy --max-tris 29400 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\leshy.glb","bytes":11139784,"frame":1,"source":{"meshes":1,"tris":26888,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.194743,0.7408711,2.1993621],"center_m":[0.00017717480659484863,-0.00026553869247436523,1.099859344016295],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":26888,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.194743,0.7408711,2.1993621],"center_m":[0.00017717480659484863,-0.00026553869247436523,1.099859344016295],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lc\assets\art\creatures\leshy\leshy.blend --python-exit-code 1 --python C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-lc\assets\art\creatures\leshy\_work\job.json
+00:01.688  blend            | Read blend: "C:\Dev\GameStudio-lc\assets\art\creatures\leshy\leshy.blend"
+00:03.531  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\leshy\review\leshy_clay_34.png'
+00:04.110  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\leshy\review\leshy_color_34.png'
+00:04.891  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\leshy\review\leshy_clay_laterale.png'
+00:05.672  render           | Saved: 'C:\Dev\GameStudio-lc\assets\art\creatures\leshy\review\leshy_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_clay_34.png", "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_color_34.png", "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_clay_laterale.png", "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\leshy\\review\\leshy_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-lc\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
