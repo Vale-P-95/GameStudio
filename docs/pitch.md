@@ -115,7 +115,7 @@ Ritmo: i momenti 1-5 sono il primo atto, 6-11 il suo culmine e il respiro, 12-15
 
 ## Cosa manca prima di poterlo usare
 
-- Un nome definitivo per Wren e per i termini (D-048 ha confermato i provvisori); un titolo che non confonda con "Bestiary" dei collezionisti.
+- Un nome definitivo per Wren e per i termini di gioco (oggi provvisori, `design/narrative/nomi.md`); un titolo che non confonda con "Bestiary" dei collezionisti.
 - Un trailer o una scena giocabile: le immagini sono concept, non gioco.
 - Voce e musica (decisioni aperte per Valerio, vedi `design/audio/direzione-audio.md`).
 - Il finale e il ruolo dell'antagonista, finché la trama è in sospeso: per questo non compaiono qui.
