@@ -55,6 +55,8 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 - Oggetti rapidi: rifatti con `assets/art/3d/props/quick_tools/build_quick_tools_v2.py`.
 - Outfit: `assets/art/3d/characters/wren/scripts/build_outfit_v2.py` aggiunge cintura da scrivano, bracciali allacciati, mantellina a scaglie, mantella cerata, parabracci di canne, corda e galleggiante, scialle di lana e lanterna di corno, e rifà cappello cerato, berretto di pelliccia e maschera. Ogni outfit li monta come accessori (`src/resources/equipment/outfits/`): giacca rilegata con cintura e bracciali; Fever con mantellina, maschera e bracciali; Water con mantella, cappello, parabracci, corda; Cold con scialle, berretto e lanterna.
 - Corretto l'orientamento degli accessori: l'offset nei `.tres` era la rotazione di riposo dell'osso invece della sua inversa. Su testa e bacino lo scarto era piccolo (5 e 30 gradi), sugli avambracci era evidente. Ora lo script stampa l'offset giusto.
+- Tessuti: mantellina a scaglie (Fever), mantella cerata (Water) e scialle di lana (Cold) hanno uno scheletro proprio con 8 catene radiali da 2 ossa (`CLOTH-root`, `CLOTH-k.1`, `CLOTH-k.2`), pesato da `build_outfit_v2.py`. In gioco `src/gameplay/player/equipment/cloth_rig.gd` (ClothRig) monta uno `SpringBoneSimulator3D` con una impostazione per catena e 4 capsule sulle braccia di Wren, aggiornate a ogni frame. Rigidità, attrito, gravità e raggio stanno nell'`Accessory` (`cloth_stiffness`, `cloth_drag`, `cloth_gravity`, `cloth_radius`). Costo pensato per la GTX 1660: 16 ossa per mantello, 4 collisori, nessuna simulazione di stoffa per vertice. Prova: `production/qa/evidence/wren-cloth/`.
+- Import in ambiente pulito: `project.godot` disattiva l'import dei `.blend` (`filesystem/import/blender/enabled=false`). Senza Blender installato Godot interrompeva l'import di tutte le scene, `.glb` compresi, appena trovava un `.blend`. I `.glb.import` degli oggetti rapidi e dei nuovi accessori sono ora nel repo.
 - Gli accessori del catalogo concept (astuccio per pergamene, corno da inchiostro, bussola) non sono ancora oggetti di gioco.
 
 ## Limiti noti
@@ -64,7 +66,7 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 - I sei render qui sotto sono precedenti alle clip per famiglia: le armi pendono dalla mano. Da rifare con `render_wren_looks.tscn`, che ora usa l'idle della famiglia.
 - Le clip sono pose chiave generate da script: leggibili, ma rigide (catena del correggiato e corda dell'uncino senza fisica).
 - Cappello e berretto stanno sopra i capelli, che non si schiacciano.
-- Il cappotto non ha ancora fisica (SpringBone): segue le cosce con i pesi.
+- Il cappotto lungo non ha ancora fisica: segue le cosce con i pesi. Mantelline e scialle invece usano SpringBone.
 
 ## Prossimi passi
 
