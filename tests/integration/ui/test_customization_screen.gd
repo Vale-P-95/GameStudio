@@ -41,4 +41,7 @@ func test_choosing_a_coat_dresses_wren() -> void:
 			index = i
 	coat.item_selected.emit(index)
 	await _runner.simulate_frames(2)
-	assert_object(_screen.rig.slot(&"DEF-head").get_node_or_null("fur_cap")).is_not_null()
+	var dressed: MeshInstance3D = _screen.rig.outfit_body()
+	assert_object(dressed).is_not_null()
+	assert_object(dressed.skin).is_not_null()
+	assert_bool(_screen.rig.body_mesh().visible).is_false()

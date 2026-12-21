@@ -2,14 +2,12 @@
 
 [ext_resource type="Script" path="res://src/data/equipment/outfit.gd" id="1_outfit"]
 [ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="2_acc"]
-[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_binders_kit.tres" id="3_binders_kit"]
-[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_scribe_belt.tres" id="4_scribe_belt"]
-[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_bracer_l.tres" id="5_bracer_l"]
-[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_bracer_r.tres" id="6_bracer_r"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/outfits/wren_outfit_default.glb" id="3_body"]
 
 [resource]
 script = ExtResource("1_outfit")
 id = &"default"
 display_name = "Bound coat"
 description = "The binder's apprentice coat, undyed linen, with the kit on the belt."
-accessories = Array[ExtResource("2_acc")]([ExtResource("3_binders_kit"), ExtResource("4_scribe_belt"), ExtResource("5_bracer_l"), ExtResource("6_bracer_r")])
+accessories = Array[ExtResource("2_acc")]([])
+body_scene = ExtResource("3_body")

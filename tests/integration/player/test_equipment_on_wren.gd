@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 
+const WATER_COAT := "res://src/resources/equipment/outfits/outfit_water.tres"
+
 const TEST_RANGE := "res://src/levels/test_range/test_range.tscn"
 
 var _runner: GdUnitSceneRunner
@@ -30,47 +32,67 @@ func test_switching_moves_the_other_pole_to_the_back() -> void:
 	assert_str(String(back.get_child(back.get_child_count() - 1).name)).is_not_equal(first)
 
 
-func test_default_look_carries_the_binders_kit() -> void:
+func test_default_look_is_the_dressed_binder() -> void:
 	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
-	assert_object(rig.slot(&"DEF-hips").get_node_or_null("binders_kit")).is_not_null()
-	assert_object(rig.body_mesh().get_surface_override_material(0)).is_null()
+	_assert_dressed(rig, "default")
+	assert_object(rig.outfit_body().get_surface_override_material(0)).is_null()
 
 
-func test_each_coat_variant_dyes_the_body_and_adds_its_gear() -> void:
+func test_each_coat_variant_dresses_wren_in_its_own_body() -> void:
 	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
-	var gear := {"water": "oilskin_hat", "fever": "bark_mask", "cold": "fur_cap"}
-	for variant: String in gear:
+	var meshes := {}
+	for variant: String in ["default", "water", "fever", "cold"]:
 		var look: Outfit = load("res://src/resources/equipment/outfits/outfit_%s.tres" % variant)
 		rig.apply_outfit(look)
-		var material := rig.body_mesh().get_surface_override_material(0) as BaseMaterial3D
-		assert_object(material).override_failure_message(variant).is_not_null()
-		assert_object(material.albedo_texture).is_same(look.body_texture)
-		var head := rig.slot(&"DEF-head")
-		assert_object(head.get_node_or_null(String(gear[variant]))).is_not_null()
-		assert_int(head.get_child_count()).override_failure_message(variant).is_equal(1)
+		await get_tree().process_frame
+		_assert_dressed(rig, variant)
+		meshes[rig.outfit_body().mesh] = variant
+		assert_int(rig.skeleton.find_children("OutfitBody*", "", false, false).size()).is_equal(1)
+	assert_int(meshes.size()).is_equal(4)
 
 
 func test_land_wear_lays_over_any_coat_and_cleans_off() -> void:
 	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
-	var coat: Outfit = load("res://src/resources/equipment/outfits/outfit_water.tres")
+	var coat: Outfit = load(WATER_COAT)
 	var wear: CoatWear = load("res://src/resources/equipment/wear/wear_stillmere.tres")
 	rig.apply_outfit(coat)
 	rig.apply_wear(wear)
-	var material := rig.body_mesh().get_surface_override_material(0) as BaseMaterial3D
+	var visible_body := rig.outfit_body() if coat.body_scene != null else rig.body_mesh()
+	var material := visible_body.get_surface_override_material(0) as BaseMaterial3D
 	assert_bool(material.detail_enabled).is_true()
 	assert_object(material.detail_albedo).is_same(wear.albedo)
 	assert_object(material.detail_mask).is_same(wear.mask)
-	assert_object(material.albedo_texture).is_same(coat.body_texture)
+	if coat.body_texture != null:
+		assert_object(material.albedo_texture).is_same(coat.body_texture)
 	rig.apply_wear(null)
-	material = rig.body_mesh().get_surface_override_material(0) as BaseMaterial3D
-	assert_bool(material.detail_enabled).is_false()
+	assert_object(visible_body.get_surface_override_material(0)).is_null()
+
+
+func test_a_dressed_outfit_swaps_the_body_and_back() -> void:
+	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
+	var coat: Outfit = load(WATER_COAT)
+	rig.apply_outfit(coat)
+	_assert_dressed(rig, "water")
+	rig.apply_outfit(null)
+	await get_tree().process_frame
+	assert_object(rig.outfit_body()).is_null()
+	assert_bool(rig.body_mesh().visible).is_true()
+
+
+func _assert_dressed(rig: EquipmentRig, variant: String) -> void:
+	var dressed := rig.outfit_body()
+	assert_object(dressed).override_failure_message(variant).is_not_null()
+	assert_object(dressed.skin).override_failure_message(variant).is_not_null()
+	assert_object(dressed.get_node(dressed.skeleton)).is_same(rig.skeleton)
+	assert_bool(rig.body_mesh().visible).override_failure_message(variant).is_false()
 
 
 func test_wear_alone_keeps_the_default_colours() -> void:
 	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
-	var base := rig.body_mesh().get_active_material(0) as BaseMaterial3D
+	var body := rig.outfit_body() if rig.outfit_body() != null else rig.body_mesh()
+	var base := body.get_active_material(0) as BaseMaterial3D
 	rig.apply_wear(load("res://src/resources/equipment/wear/wear_floe.tres"))
-	var material := rig.body_mesh().get_surface_override_material(0) as BaseMaterial3D
+	var material := body.get_surface_override_material(0) as BaseMaterial3D
 	assert_object(material.albedo_texture).is_same(base.albedo_texture)
 	assert_bool(material.detail_enabled).is_true()
 

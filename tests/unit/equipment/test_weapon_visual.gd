@@ -86,3 +86,13 @@ func test_every_catalog_part_and_graft_has_a_model() -> void:
 	for entry: Dictionary in catalog.grafts:
 		var graft: Graft = load("res://src/resources/weapons/grafts/%s.tres" % entry.id)
 		assert_object(graft.visual).override_failure_message(entry.id).is_not_null()
+
+
+func test_a_hero_model_replaces_the_parts() -> void:
+	var weapon: Weapon = load("res://src/resources/weapons/pole_billhook.tres")
+	assert_object(weapon.hero_scene).is_not_null()
+	var model := WeaponVisual.build(weapon)
+	assert_object(model.get_node_or_null("Hero")).is_not_null()
+	assert_object(model.get_node_or_null("Haft")).is_null()
+	assert_bool(model.is_in_group(WeaponVisual.GROUP)).is_true()
+	model.free()

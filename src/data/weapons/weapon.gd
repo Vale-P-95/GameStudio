@@ -13,6 +13,10 @@ const MAX_GRAFTS := 3
 @export var haft: WeaponPart
 @export var binding: WeaponPart
 @export var grafts: Array[Graft] = []
+## Whole-weapon model made from the Higgsfield concept (grip at the origin, head
+## on +Y). When set it is shown instead of the parts; stats still come from the
+## parts.
+@export var hero_scene: PackedScene
 
 
 ## Lists what is wrong with the assembly. Empty means valid.
