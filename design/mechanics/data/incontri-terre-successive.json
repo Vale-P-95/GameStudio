@@ -1594,7 +1594,7 @@
      "id": "peaks_shrines",
      "category": "place",
      "kind": "seen",
-     "text": "It lives on high wooded peaks and shrines.",
+     "text": "It lives on high wooded peaks.",
      "routes": [
       {
        "type": "observe",
