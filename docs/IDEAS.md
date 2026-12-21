@@ -198,6 +198,21 @@ Fonti generali: le [Game Accessibility Guidelines](https://gameaccessibilityguid
 | I-104 | Cursori audio separati e audio mono | Game Accessibility Guidelines | Quattro cursori (Musica, Effetti, Voce, Ambiente) e un interruttore mono: già coerenti con le bus di `design/audio/direzione-audio.md` | Audio, UI/UX | Alta | proposta |
 | I-105 | Una lista di controllo di accessibilità prima di ogni playtest | Game Accessibility Guidelines (livello base) | Un foglio di dieci voci da spuntare nella `playtest-report` prima di far giocare qualcuno | Produzione, QA | Media | proposta |
 
+### Decima tornata: spunti di trama da folklore e letteratura (21/12/2026)
+
+Dettaglio, fonti, antagonisti e rischi in [design/narrative/spunti-fuga-e-antagonisti.md](../design/narrative/spunti-fuga-e-antagonisti.md). Sono proposte per la sessione Trama; l'idea di base senza Cancelleria resta quella di Valerio.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-106 | Una parola cambiata libera le creature | Il Golem (leggenda di Praga) | Vedi il file: legato a I-64, con A e C | Trama | Alta | proposta |
+| I-107 | Il racconto che rinvia la fine | Le mille e una notte | Vedi il file: con B e I-69 | Trama | Media | proposta |
+| I-108 | Il vaso aperto: sul fondo resta una creatura | Pandora (Esiodo) | Vedi il file: con C, il gesto è di pietà | Trama | Alta | proposta |
+| I-109 | Le storie possedute da un custode antico | Anansi (folklore akan) | Vedi il file: con B, tradizione viva da rispettare | Trama | Media | proposta |
+| I-110 | Il libro rubato da restituire | Setne e il libro di Thoth | Vedi il file: il verbo di Wren è restituire | Trama | Media | proposta |
+| I-111 | Il libro stesso è vivo e stanco | Tsukumogami (folklore giapponese) | Vedi il file: con C, il libro come barca | Trama | Alta | proposta |
+| I-112 | Ogni creatura ha un lettore che la adotta | L'ombra del vento (Zafón) | Vedi il file: con A e B | Trama | Media | proposta |
+| I-113 | Il custode che chiude per paura | Il nome della rosa (Eco) | Vedi il file: con A e C | Trama | Media | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
