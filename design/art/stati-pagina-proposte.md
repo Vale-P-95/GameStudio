@@ -77,3 +77,11 @@ Idea di Valerio: finché la creatura non è nota, non si vede con la sagoma esat
 3. **Coerenza con la trama (D-042).** L'inchiostro è la materia di partenza di ogni creatura: la Cancelleria non toglie dettagli, ma "asciuga" la creatura in una forma corretta con sigillo rosso, mentre il Redattore la copre. Le tre cose (informe, corretta, redatta) restano distinguibili: lucido con colature, opaca con sigillo, barra nera.
 
 Da decidere con Valerio: scegliere tra le idee 1/2/3 sopra; questa si combina con l'idea 1 (due stati) trasformandola in una scala continua con solo i gradi estremi obbligatori.
+
+### Decisione D-045 e applicazione (21/12/2026)
+
+Valerio ha approvato ("Ok mi piace") la creatura d'inchiostro fusa con l'idea 1 della trama. Regola: informe → intravista → intera, **prima ciò che fa paura, per ultimo il volto**; la Cancelleria asciuga la creatura con sigillo rosso; barre nere solo sulla pagina.
+
+- **Tavola 6 rifatta:** `assets/art/concept/page-states/tavola6-creature-inchiostro.jpg` (job 039b268b-2ac7-4a0d-958b-b577e64b8ac1). Il primo grado non ha più testa, corna né zampe: colonne che colano. Il modello ha prodotto quattro pannelli invece di tre; leggono comunque bene la scala (informe, groppa formata, quasi intera, scritta). Resta un'ombra di "toro" nella massa: nello shader e nel modello 3D la massa informe va tenuta bassa e senza arti.
+- **Shader:** `storybook_world.gdshader` ha il nuovo `page_state` 4 (inchiostro) e `page_knowledge` 0-1. Ordine di rivelazione nel canale G dei colori dei vertici (G = 1 si forma subito). Inchiostro lucido a banda, colatura verso il basso, filo d'oro sulla parte che si sta formando. Compila in Godot 4.7.2 headless. Prova nel prototipo con `5` e `K`/`L` (o `--state=4 --knowledge=0.5`); evidenza in `production/qa/evidence/art-style-test/stato-inchiostro-conoscenza-0-05-1.jpg` (render software, colori slavati: vale come prova di funzionamento, non come look finale). Costo su GPU da misurare.
+- **Ancora da fare:** contorno che si assottiglia con la conoscenza, sigillo rosso come oggetto, mappatura riga-parte per ogni creatura (a cura di bestiario e trama).
