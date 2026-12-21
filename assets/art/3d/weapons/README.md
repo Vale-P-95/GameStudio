@@ -1,0 +1,82 @@
+# Pezzi d'arma modulari
+
+Ogni `WeaponPart` (`src/resources/weapons/parts/*.tres`) ha nel campo `visual` il suo modello GLB, preso da `parts/`. `WeaponVisual` (`src/gameplay/player/equipment/weapon_visual.gd`) monta l'arma a partire dai pezzi. `EquipmentRig` la aggancia a Wren: l'arma attiva va in mano, le altre armi da mischia sulla schiena e quella a distanza sul fianco.
+
+## Convenzioni
+
+- L'unità è il metro. In Blender l'asse dell'arma è +Y, che in Godot diventa -Z dopo l'export Y-up.
+- L'origine di un **Haft** (manico) è il punto della presa. Il manico contiene due empty: `HeadSocket` (dove inizia la testa) e `BindingSocket` (dove sta la legatura).
+- **Head** (testa) e **Binding** (legatura) partono dalla propria origine e crescono lungo +Y.
+- Stile: low poly, colori pieni dalla palette dell'art direction, niente texture. Ogni pezzo ha al massimo qualche centinaio di triangoli.
+
+## Pezzi e innesti (v01)
+
+Ci sono tutti i 35 pezzi e i 16 innesti del catalogo delle meccaniche (`design/mechanics/data/armi-oggetti.json`). Il foglio di riepilogo è in `production/qa/evidence/wren-equipment/03-pezzi-e-innesti-v01.jpg`.
+
+| Pezzo | Nome nel catalogo | Tipo | Famiglie | Tag e resa |
+| --- | --- | --- | --- | --- |
+| `wpn_head_iron_cap.glb` | Puntale di ferro | head | pole | pesante |
+| `wpn_head_billhook.glb` | Lama di roncola | head | pole | affilato, uncinato |
+| `wpn_head_pitchfork.glb` | Rebbi di forcone | head | pole | spinato |
+| `wpn_head_reed_knife.glb` | Coltellaccio da canne | head | blade | affilato, leggero |
+| `wpn_head_sickle.glb` | Falcetto | head | blade | affilato, uncinato |
+| `wpn_head_serpent_blade.glb` | Lama dalla coda del serpente | head | blade | affilato, pesante |
+| `wpn_head_binder_awl.glb` | Punteruolo e coltello da rilegatore | head | twin | affilato, leggero |
+| `wpn_head_needle_cutter.glb` | Ago e tranciafilo | head | twin | affilato, spinato |
+| `wpn_head_binder_mallet.glb` | Testa di maglio da rilegatore | head | maul | pesante |
+| `wpn_head_paper_pestle.glb` | Pestello da cartiera | head | maul | pesante, impermeabile |
+| `wpn_head_threshing_bar.glb` | Battitoio da trebbiatura | head | flail | pesante |
+| `wpn_head_chain_weight.glb` | Peso con punte | head | flail | pesante, spinato |
+| `wpn_head_harpoon.glb` | Arpione da pescatore | head | hook | uncinato, spinato |
+| `wpn_head_grapnel.glb` | Rampino | head | hook | uncinato, pesante |
+| `wpn_head_river_stone.glb` | Sassi di fiume | head | sling | pesante |
+| `wpn_head_clay_shot.glb` | Pallottole d'argilla | head | sling | leggero |
+| `wpn_head_hunting_bolt.glb` | Dardi da caccia | head | crossbow | affilato |
+| `wpn_head_barbed_bolt.glb` | Dardi uncinati | head | crossbow | spinato, uncinato |
+| `wpn_haft_ash_pole.glb` | Pertica di frassino | haft | pole | flessibile |
+| `wpn_haft_oak_pole.glb` | Asta di quercia | haft | pole, maul | pesante |
+| `wpn_haft_reed_bundle.glb` | Fascio di canne legate | haft | pole, blade | leggero, flessibile |
+| `wpn_haft_short_oak.glb` | Manico corto di quercia | haft | blade, twin, maul | pesante |
+| `wpn_haft_bone_grip.glb` | Impugnatura d'osso di bue | haft | blade, twin | leggero |
+| `wpn_haft_iron_chain.glb` | Catena di ferro | haft | flail, hook | pesante, flessibile |
+| `wpn_haft_hemp_rope.glb` | Corda di canapa | haft | flail, hook | flessibile, leggero |
+| `wpn_haft_leather_strap.glb` | Cinghia di cuoio | haft | sling | flessibile |
+| `wpn_haft_forked_stick.glb` | Fionda a bastone | haft | sling | leggero |
+| `wpn_haft_hunting_stock.glb` | Calcio da caccia | haft | crossbow | pesante |
+| `wpn_haft_light_stock.glb` | Calcio leggero di tiglio | haft | crossbow | leggero |
+| `wpn_binding_waxed_cord.glb` | Filo cerato | binding | tutte | flessibile, impermeabile |
+| `wpn_binding_leather_wrap.glb` | Fascia di cuoio | binding | tutte | flessibile |
+| `wpn_binding_glue_rope.glb` | Colla e corda | binding | tutte | pesante |
+| `wpn_binding_iron_bands.glb` | Fascette di ferro | binding | tutte | pesante |
+| `wpn_binding_tarred_hemp.glb` | Canapa catramata | binding | tutte | impermeabile, pesante |
+| `wpn_binding_sinew_twist.glb` | Tendine ritorto | binding | tutte | flessibile, spinato |
+| `wpn_graft_hodag_spine.glb` | Spina dell'hodag | innesto | tutte | spinato |
+| `wpn_graft_kappa_gift.glb` | Dono del kappa: tazza d'acqua di fiume | innesto | tutte | impermeabile |
+| `wpn_graft_tarantasio_scale.glb` | Scaglia di Tarantasio | innesto | tutte | pesante, impermeabile |
+| `wpn_graft_lead_weight.glb` | Contrappeso di piombo | innesto | tutte | pesante |
+| `wpn_graft_heron_feather.glb` | Penna d'airone | innesto | tutte | leggero |
+| `wpn_graft_beeswax.glb` | Cera d'api | innesto | tutte | impermeabile |
+| `wpn_graft_pitch.glb` | Pece | innesto | tutte | pesante |
+| `wpn_graft_pike_tooth.glb` | Dente di luccio | innesto | tutte | spinato |
+| `wpn_graft_cedar_resin.glb` | Resina di cedro | innesto | tutte | impermeabile, flessibile |
+| `wpn_graft_cedar_trace.glb` | Traccia del Warden di Cedar Deep (da definire) | innesto | tutte | flessibile |
+| `wpn_graft_plains_trace.glb` | Traccia del Warden delle Hollow Plains (da definire) | innesto | tutte | pesante |
+| `wpn_graft_vales_trace.glb` | Traccia del Warden delle Eight Vales (da definire) | innesto | tutte | affilato |
+| `wpn_graft_narrows_trace.glb` | Traccia del Warden dei Narrows (da definire) | innesto | tutte | impermeabile |
+| `wpn_graft_floe_trace.glb` | Traccia del Warden del Floe (da definire) | innesto | tutte | leggero, affilato |
+| `wpn_graft_copper_wire.glb` | Filo di rame avvolto | innesto | tutte | flessibile |
+| `wpn_graft_ox_horn.glb` | Corno di bue inciso | innesto | tutte | pesante, spinato |
+
+I tag guidano la resa: i pezzi impermeabili (pece, cera, resina) sono lucidi e quelli di metallo sono metallici. Le cinque tracce dei Warden usano per ora un solo gettone macchiato d'inchiostro, perché il loro design non è ancora definito.
+
+Ogni manico ha tre empty `GraftSocket1..3` attorno alla legatura. `WeaponVisual` lega lì gli innesti, nell'ordine di `Weapon.grafts`. Gli attrezzi doppi (twin) vanno in entrambe le mani: l'`EquipmentRig` mette una seconda copia sull'osso `DEF-hand.L`.
+
+Per rifarli:
+
+```
+blender -b --factory-startup --python scripts/build_weapon_parts.py -- parts
+```
+
+## Da fare
+
+Mancano ancora il segno dei pezzi rodati (serve prima lo stato "rodato" nei dati) e i modelli definitivi delle tracce dei Warden.

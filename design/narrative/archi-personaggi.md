@@ -42,7 +42,7 @@ Da chi taglia per liberare a chi legge prima di tagliare. Difetto: agisce prima 
 | 5 | Chi cataloga è un carceriere | Si presenta al rifugio. Indica a Wren il margine | Disprezzo aperto, ma gli insegna qualcosa senza volerlo |
 | 6 | La verità va detta subito | Legge la pagina bianca e la dice a Wren, con rabbia | Lui non le crede. Lei capisce di averlo ferito e non sa rimediare |
 | 9 | Liberare basta | Vede per la prima volta una pagina riscritta invece di tagliata | Il primo dubbio: resta a guardare invece di andarsene |
-| 10 | Forse ho fatto più danni di quanti volevo ripararne | **(nuovo)** I Narrows sono la sua terra e il Bakunawa è il Custode che voleva riportare a casa. Corwen vuole usarlo come arma | Chiede a Wren di decidere. Se lui la appoggia, legge una pagina prima di toccarla. Se no, se ne va sola |
+| 10 | Forse ho fatto più danni di quanti volevo ripararne | **(nuovo)** I Narrows sono la sua terra e il Bakunawa è il Warden che voleva riportare a casa. Corwen vuole usarlo come arma | Chiede a Wren di decidere. Se lui la appoggia, legge una pagina prima di toccarla. Se no, se ne va sola |
 | 12 | Dipende dai Narrows | Se appoggiata, accompagna Wren al campo. Vede Ostrand fare il suo stesso gesto | Riconosce il rumore della cucitura tagliata |
 | 13 | Leggere è un modo di tenere, non di chiudere | Se appoggiata, legge a Wren la sua pagina | Da sabotatrice a lettrice. Altrimenti compare solo nell’epilogo, lontana |
 
@@ -180,7 +180,7 @@ Un arco breve ciascuno, chiuso dentro il proprio capitolo e ripreso nell’epilo
 | La vecchia nascosta | Hollow Plains | Tace la fine del racconto che nessuno vuole ricordare | La racconta per intero |
 | Maren | Eight Vales | L’ottava figlia, la più calma della stanza | Tiene una delle otto porte |
 | Ansa e Dorric | The Narrows | Due rive che si affondano le barche | Fanno rumore insieme, oppure ognuno per sé |
-| Corwen | The Narrows | Vuole usare un Custode come arma | Resta con gli Unbound più duri, oppure li perde |
+| Corwen | The Narrows | Vuole usare un Warden come arma | Resta con gli Unbound più duri, oppure li perde |
 
 ## Rete delle relazioni
 
@@ -225,7 +225,7 @@ Un personaggio che esiste solo quando il giocatore lo guarda sembra finto. Ognun
 
 | Chi | Cosa porta avanti |
 | --- | --- |
-| Tessel | Cerca i Custodi una terra avanti a Wren. Tiene insieme gli Unbound, che non sono d’accordo tra loro |
+| Tessel | Cerca i Warden una terra avanti a Wren. Tiene insieme gli Unbound, che non sono d’accordo tra loro |
 | Ostrand | Presta creature corrette ai signori in cambio di obbedienza. Prepara la propria candidatura a Voce |
 | Calla | Tiene l’elenco. Riempie l’astuccio |
 | Pim | Aiuta sulla barca. Impara le lettere da un barcaiolo |
@@ -246,7 +246,7 @@ Un personaggio che esiste solo quando il giocatore lo guarda sembra finto. Ognun
 
 ## Proposte per Valerio
 
-1. **Tessel viene dai Narrows.** Il Bakunawa è il Custode che voleva riportare a casa. Così la scelta tra lei e Corwen al capitolo 10 è personale, e il suo detto sul fiume che ricorda la strada trova casa.
+1. **Tessel viene dai Narrows.** Il Bakunawa è il Warden che voleva riportare a casa. Così la scelta tra lei e Corwen al capitolo 10 è personale, e il suo detto sul fiume che ricorda la strada trova casa.
 2. **L’Autore ha raccontato male il nunda.** Non lo ha creato: lo ha descritto con una parola sola, per paura, e la creatura è diventata quella parola. È la nuova regola applicata a lui.
 3. **Master Bren scrive a Wren nell’atto II.** Due biglietti brevi con i registri “rimessi in ordine”, in cui il nome di Wren continua a mancare. Chiude il suo buco tra il prologo e il capitolo 7.
 4. **Pim è al campo fuori Scrivenhold nel capitolo 12**, arrivato con le barche oppure a piedi, così non sparisce per quattro capitoli.

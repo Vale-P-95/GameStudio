@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponPart" format=3]
 
 [ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_nvu7l"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_haft_ash_pole.glb" id="2_visual"]
 
 [resource]
 script = ExtResource("1_nvu7l")
@@ -9,3 +10,4 @@ display_name = "Ash punt pole"
 description = "Long and springy. The boatmen cut them at the lake's edge."
 slot = 1
 families = Array[StringName]([&"pole"])
+visual = ExtResource("2_visual")

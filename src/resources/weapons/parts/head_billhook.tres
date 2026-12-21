@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponPart" format=3]
 
 [ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_208lq"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_head_billhook.glb" id="2_visual"]
 
 [resource]
 script = ExtResource("1_208lq")
@@ -10,3 +11,4 @@ description = "A woodcutter's billhook, found in the cut woods."
 families = Array[StringName]([&"pole"])
 damage = 11.0
 hit_type = 0
+visual = ExtResource("2_visual")

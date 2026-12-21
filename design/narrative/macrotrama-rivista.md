@@ -85,8 +85,8 @@ Intensità da 0 a 10 per capitolo, con la quota indicativa del tempo di gioco. I
 | Prologo | 2% | 7 | La Compilatrice morta, la pagina bianca | Il viaggio verso Stillmere |
 | 1-3 Stillmere | 15% | 4, 5, 6 | L’hodag, l’inchino del kappa, il kelpie corretto | Le serate con Pim |
 | 4 Il drago | 6% | 8 | Tarantasio, poi il Correttore che corregge l’hodag | Le tre piume |
-| 5 Prima terra | 12% | 7 | Il Custode, poi l’ispezione | Il rifugio degli Unbound |
-| 6 Seconda terra | 12% | 8 | Il Custode, Tessel legge la pagina, l’offerta | La sosta con il ricordo |
+| 5 Prima terra | 12% | 7 | Il Warden, poi l’ispezione | Il rifugio degli Unbound |
+| 6 Seconda terra | 12% | 8 | Il Warden, Tessel legge la pagina, l’offerta | La sosta con il ricordo |
 | 7 Pulpwater Mill | 4% | 9, senza combattere | La brutta copia | Il mulino, le pagine lunghe |
 | 8 Stillmere | 6% | 5 | Tarantasio intero | Il formaggio |
 | 9 Terza terra | 10% | 7 | La prima riscrittura davanti a tutti | Il rifugio |

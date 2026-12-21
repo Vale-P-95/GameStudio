@@ -8,8 +8,22 @@
 ## move_stop, near_creature (puts Wren 6 m in front of the first Creature,
 ## facing it), close_creature (same, 2.2 m), yield_creature (Resolve to 0),
 ## interact (holds the formula button), bestiary (opens the book),
-## sprint, move_left, move_right, jump. The last frame of the sequence is the evidence screenshot.
+## sprint, move_left, move_right, jump, course_vault, course_slide, course_ledge,
+## course_climb (start spots on the traversal course), near_kappa (Wren 4.5 m
+## in front of the node named Kappa, facing it), bow (the bow gesture),
+## hint_<id> (shows that onboarding hint), help (opens the book on its help
+## page), language_<code> (switches the game language), presets (opens the
+## comfort preset screen), wren_falls (Wren's Ink to zero).
+## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
+
+## Start spots on the traversal course, local to it.
+const COURSE_SPOTS := {
+	"course_vault": Vector3(0.0, 0.1, 14.0),
+	"course_slide": Vector3(0.0, 0.1, 1.5),
+	"course_ledge": Vector3(0.0, 0.1, -9.0),
+	"course_climb": Vector3(0.0, 0.1, -18.0),
+}
 
 var _player: Node
 var _steps: Dictionary[int, String] = {}
@@ -51,6 +65,23 @@ func _apply(action: String) -> void:
 			input.attack_light_pressed = true
 		"attack_heavy":
 			input.attack_heavy_pressed = true
+		"heavy_hold":
+			input.attack_heavy_pressed = true
+			input.attack_heavy_held = true
+		"stun_creature":
+			var stunned := _first_creature()
+			if stunned != null:
+				var res: Object = stunned.get("resolve")
+				res.call("damage_posture", float(res.get("max_poise")) * 2.0)
+		"sling_tap":
+			input.sling_pressed = true
+		"sling_aim":
+			input.sling_pressed = true
+			input.sling_held = true
+		"tool_1", "tool_2", "tool_3", "tool_4":
+			input.tool_pressed = int(action.right(1)) - 1
+		"heavy_release":
+			input.attack_heavy_held = false
 		"block":
 			input.block_held = true
 		"move_forward":
@@ -59,6 +90,10 @@ func _apply(action: String) -> void:
 			_place_near_creature(6.0)
 		"close_creature":
 			_place_near_creature(2.2)
+		"near_kappa":
+			_place_near_creature(4.5, root.find_child("Kappa", true, false) as Node3D)
+		"bow":
+			input.bow_pressed = true
 		"yield_creature":
 			var creature := _first_creature()
 			if creature != null:
@@ -81,6 +116,24 @@ func _apply(action: String) -> void:
 		"move_stop":
 			input.move = Vector2.ZERO
 			input.block_held = false
+		"course_vault", "course_slide", "course_ledge", "course_climb":
+			_place_on_course(COURSE_SPOTS[action])
+		"help":
+			var books := root.find_children("*", "BestiaryPanel", true, false)
+			if not books.is_empty():
+				books[0].call("toggle")
+				books[0].call("show_help")
+		"presets":
+			root.get_node("GameSession").call("open_presets")
+		"wren_falls":
+			var health: Object = _player.get("health")
+			health.call("spend", health.get("current"))
+		_:
+			var session := root.get_node("GameSession")
+			if action.begins_with("hint_"):
+				session.get("hints").call("request", StringName(action.trim_prefix("hint_")))
+			elif action.begins_with("language_"):
+				session.get("language").call("set_language", action.trim_prefix("language_"))
 
 
 func _first_creature() -> Node3D:
@@ -88,10 +141,21 @@ func _first_creature() -> Node3D:
 	return creatures[0] if not creatures.is_empty() else null
 
 
-func _place_near_creature(distance: float) -> void:
+## Puts Wren on the traversal course, facing along it (-Z).
+func _place_on_course(spot: Vector3) -> void:
+	var course := root.find_child("TraversalCourse", true, false) as Node3D
+	if course == null:
+		return
+	_player.global_position = course.global_position + spot
+	_player.get("visual").set("rotation", Vector3.ZERO)
+	_player.get("camera_rig").set("yaw", 0.0)
+
+
+func _place_near_creature(distance: float, creature: Node3D = null) -> void:
 	# Untyped on purpose: typed game classes would compile before the
 	# autoloads exist when this runs as a --script.
-	var creature := _first_creature()
+	if creature == null:
+		creature = _first_creature()
 	if creature == null:
 		return
 	var forward: Vector3 = creature.call("facing")
@@ -99,3 +163,4 @@ func _place_near_creature(distance: float) -> void:
 	_player.global_position = spot + Vector3.UP * 0.1
 	var to := creature.global_position - spot
 	_player.get("camera_rig").set("yaw", atan2(-to.x, -to.z))
+	_player.get("visual").set("rotation", Vector3(0.0, atan2(-to.x, -to.z), 0.0))

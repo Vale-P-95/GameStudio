@@ -16,12 +16,30 @@ var save_service := SaveService.new()
 var bestiary := Bestiary.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
+## Onboarding hints, shown once each. Saved under "hints".
+var hints := HintBook.new(_load_hints())
+## Game language, kept in user settings.
+var language := LanguageSettings.new()
+## Lessons of the first quarter hour already given. Saved under "onboarding".
+var onboarding := OnboardingState.new()
+## The first-launch comfort switches, kept in user settings.
+var presets := ComfortPresets.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
 
 func _ready() -> void:
 	register_saveable("bestiary", bestiary)
+	register_saveable("hints", hints)
+	register_saveable("onboarding", onboarding)
+	Events.hit_landed.connect(onboarding.on_hit_landed)
+	language.load_saved()
+	if presets.load_saved():
+		presets.apply(accessibility)
+	elif DisplayServer.get_name() != "headless" and Engine.get_write_movie_path() == "":
+		open_presets.call_deferred()
+	if PlaytestStopwatch.requested():
+		get_tree().root.add_child.call_deferred(PlaytestStopwatch.new())
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -32,6 +50,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		save_game()
 	elif event.is_action_pressed("debug_load"):
 		load_game()
+
+
+## Opens the comfort preset screen (first launch, or from the book).
+func open_presets() -> PresetScreen:
+	var screen := PresetScreen.new()
+	get_tree().root.add_child(screen)
+	return screen
 
 
 ## Registers `provider` under `key`. Re-registering a key replaces it.
@@ -77,3 +102,8 @@ func load_game(slot: int = DEFAULT_SLOT) -> bool:
 	apply_state(state)
 	Events.game_loaded.emit(slot)
 	return true
+
+
+static func _load_hints() -> Array[HintData]:
+	var catalog := load("res://src/resources/hints/onboarding_hints.tres") as HintCatalog
+	return catalog.hints if catalog != null else ([] as Array[HintData])

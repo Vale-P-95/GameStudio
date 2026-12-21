@@ -1,0 +1,239 @@
+## Shows what Wren carries and wears on the animated body.
+##
+## The active melee weapon rides in the hand mount (the WeaponPivot under
+## HandR/PoleSocket), the other melee weapons hang on the back and the ranged
+## weapon on the hip. An Outfit swaps the body's colours and attaches its
+## accessories to bones. Slots are BoneAttachment3D nodes made on demand.
+class_name EquipmentRig
+extends Node
+
+## Group of accessory models, so they can be cleared on outfit change.
+const ACCESSORY_GROUP := &"equipment_accessory"
+## Group of the quick-tool model held during the gesture.
+const QUICK_TOOL_GROUP := &"quick_tool_visual"
+## Prefix of the BoneAttachment3D nodes this rig creates.
+const SLOT_PREFIX := "Equip_"
+
+## Player whose weapon_changed drives the weapon models. Optional in tests.
+@export var player: Player
+@export var skeleton: Skeleton3D
+## Node that holds the active weapon (grip at origin, forward -Z).
+@export var hand_mount: Node3D
+## Placeholder mesh hidden when the active weapon has a model.
+@export var placeholder: Node3D
+## Twin tools put a second copy of the weapon in the left hand.
+@export var off_hand_bone: StringName = &"DEF-hand.L"
+## Fist grip: the weapon's forward (-Z) leaves the thumb side of the fist
+## (bone +Z), its up runs along the fingers. Mirror of the right hand's PoleSocket.
+@export var off_hand_offset := Transform3D(
+	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, -1.0)),
+	Vector3(0.02, 0.07, 0.0)
+)
+## Families held in both hands.
+@export var two_handed_families: Array[StringName] = [&"twin"]
+@export var back_bone: StringName = &"DEF-spine.003"
+## Stowed weapons cross the back diagonally, head up over the right shoulder.
+## Solved from the bone's rest frame: see the equipment README.
+@export var back_offset := Transform3D(
+	Basis(
+		Vector3(-0.8233, -0.3132, 0.4734),
+		Vector3(-0.3168, -0.4385, -0.8410),
+		Vector3(0.4710, -0.8424, 0.2619)
+	),
+	Vector3(0.0917, -0.2688, -0.0008)
+)
+@export var hip_bone: StringName = &"DEF-hips"
+## The sling hangs coiled on the right hip.
+@export var hip_offset := Transform3D(
+	Basis(
+		Vector3(-0.2267, -0.0045, -0.9740),
+		Vector3(-0.9716, -0.0687, 0.2265),
+		Vector3(-0.0680, 0.9976, 0.0112)
+	),
+	Vector3(-0.1600, 0.1075, 0.0867)
+)
+@export var outfit: Outfit
+## Land wear over the coat; null is a clean coat.
+@export var wear: CoatWear
+
+
+func _ready() -> void:
+	if player != null:
+		player.weapon_changed.connect(_on_weapon_changed)
+		player.state_changed.connect(_on_state_changed)
+	if outfit != null or wear != null:
+		apply_outfit(outfit)
+
+
+## Rebuilds every weapon model: `active` in the hand, `stowed` on the back,
+## `ranged` on the hip. Any of them may be null or empty.
+func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void:
+	_clear_weapons(hand_mount)
+	_clear_weapons(slot(off_hand_bone))
+	_clear_weapons(slot(back_bone))
+	_clear_weapons(slot(hip_bone))
+	var has_model := false
+	if active != null and hand_mount != null:
+		var model := WeaponVisual.build(active)
+		hand_mount.add_child(model)
+		has_model = model.get_child_count() > 0
+	if placeholder != null:
+		placeholder.visible = not has_model
+	var off_hand := slot(off_hand_bone)
+	if active != null and off_hand != null and is_two_handed(active):
+		var copy := WeaponVisual.build(active)
+		copy.transform = off_hand_offset
+		off_hand.add_child(copy)
+	var back := slot(back_bone)
+	for i in stowed.size():
+		if stowed[i] == null or back == null:
+			continue
+		var model := WeaponVisual.build(stowed[i])
+		model.transform = back_offset.translated_local(Vector3(0.06 * i, 0.0, 0.0))
+		back.add_child(model)
+	var hip := slot(hip_bone)
+	if ranged != null and hip != null:
+		var model := WeaponVisual.build(ranged)
+		model.transform = hip_offset
+		hip.add_child(model)
+
+
+## True when `weapon` is held in both hands (one copy each).
+func is_two_handed(weapon: Weapon) -> bool:
+	return weapon.family != null and two_handed_families.has(weapon.family.id)
+
+
+## Applies `look`: body colours and accessories. Null restores the default.
+func apply_outfit(look: Outfit) -> void:
+	outfit = look
+	_refresh_body_material()
+	for node in _accessories():
+		node.get_parent().remove_child(node)
+		node.queue_free()
+	if look == null:
+		return
+	for accessory in look.accessories:
+		var parent := slot(accessory.bone)
+		if parent == null or accessory.scene == null:
+			continue
+		var model := accessory.scene.instantiate() as Node3D
+		model.name = String(accessory.id)
+		model.transform = accessory.offset
+		model.add_to_group(ACCESSORY_GROUP)
+		parent.add_child(model)
+
+
+## BoneAttachment3D that follows `bone`, created the first time. Null if the
+## skeleton is missing or has no such bone.
+func slot(bone: StringName) -> BoneAttachment3D:
+	if skeleton == null or skeleton.find_bone(bone) < 0:
+		return null
+	var node_name := SLOT_PREFIX + String(bone).validate_node_name()
+	var existing := skeleton.get_node_or_null(node_name) as BoneAttachment3D
+	if existing != null:
+		return existing
+	var attachment := BoneAttachment3D.new()
+	attachment.name = node_name
+	attachment.bone_name = bone
+	skeleton.add_child(attachment)
+	return attachment
+
+
+## The skinned body mesh under the skeleton (first MeshInstance3D).
+func body_mesh() -> MeshInstance3D:
+	if skeleton == null:
+		return null
+	for child in skeleton.get_children():
+		if child is MeshInstance3D:
+			return child
+	return null
+
+
+func _on_weapon_changed(weapon: Weapon) -> void:
+	var stowed: Array[Weapon] = []
+	for other in player.stats.melee_weapons:
+		if other != weapon:
+			stowed.append(other)
+	show_weapons(weapon, stowed, player.stats.ranged_weapon)
+
+
+## Lays a land's wear over the coat (null cleans it). Cosmetic only.
+func apply_wear(look: CoatWear) -> void:
+	wear = look
+	_refresh_body_material()
+
+
+## Rebuilds the body's override material from the outfit's colours and the
+## wear's detail layer; no override when both are default.
+func _refresh_body_material() -> void:
+	var mesh := body_mesh()
+	if mesh == null:
+		return
+	var texture: Texture2D = outfit.body_texture if outfit != null else null
+	var has_wear := wear != null and wear.albedo != null and wear.mask != null
+	mesh.set_surface_override_material(0, null)
+	if texture == null and not has_wear:
+		return
+	var base := mesh.get_active_material(0)
+	if not base is BaseMaterial3D:
+		return
+	var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
+	if texture != null:
+		material.albedo_texture = texture
+	if has_wear:
+		material.detail_enabled = true
+		material.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+		material.detail_uv_layer = BaseMaterial3D.DETAIL_UV_1
+		material.detail_albedo = wear.albedo
+		material.detail_mask = wear.mask
+	mesh.set_surface_override_material(0, material)
+
+
+func _clear_weapons(parent: Node) -> void:
+	if parent == null:
+		return
+	for child in parent.get_children():
+		if child.is_in_group(WeaponVisual.GROUP):
+			parent.remove_child(child)
+			child.queue_free()
+
+
+func _accessories() -> Array[Node]:
+	var found: Array[Node] = []
+	if skeleton == null:
+		return found
+	for child in skeleton.get_children():
+		if not String(child.name).begins_with(SLOT_PREFIX):
+			continue
+		for model in child.get_children():
+			if model.is_in_group(ACCESSORY_GROUP):
+				found.append(model)
+	return found
+
+
+## Puts `tool`'s model in the off hand (null clears it). A twin weapon's
+## off-hand copy hides while the tool is held.
+func show_quick_tool(tool: QuickToolData) -> void:
+	var hand := slot(off_hand_bone)
+	if hand == null:
+		return
+	for child in hand.get_children():
+		if child.is_in_group(QUICK_TOOL_GROUP):
+			hand.remove_child(child)
+			child.queue_free()
+		elif child.is_in_group(WeaponVisual.GROUP):
+			child.visible = tool == null
+	if tool == null or tool.hand_model == null:
+		return
+	var model := tool.hand_model.instantiate() as Node3D
+	model.name = "Tool_" + String(tool.id)
+	model.transform = off_hand_offset
+	model.add_to_group(QUICK_TOOL_GROUP)
+	hand.add_child(model)
+
+
+func _on_state_changed(state: Player.State) -> void:
+	if state == Player.State.TOOL:
+		show_quick_tool(player.belt.tool_at(player.tools.slot) if player.belt != null else null)
+	else:
+		show_quick_tool(null)

@@ -81,7 +81,7 @@ colpo      = danno × mossa.moltiplicatore × tipo[colpo][pelle] × K / (K + dif
 | Blade (lama) | Stillmere | 8 | 0.4 s | 4 | long_combo: il 4o colpo della catena fa +20% danno | Sweep: fendente circolare che colpisce due parti vicine |
 | Twin tools (attrezzi doppi) | Stillmere | 6 | 0.28 s | 5 | part_breaker: x1.5 danno alle parti rompibili | Stitch: serie di colpi sulla stessa parte, la postura non si rigenera per 2 s |
 | Maul (maglio) | Cedar Deep | 16 | 0.85 s | 2 | stagger: x1.5 danno alla postura | Drop: colpo caricato che atterra le creature grandi se la postura e' sotto il 30% |
-| Flail (correggiato) | Hollow Plains | 13 | 0.7 s | 3 | arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature | Whirl: rotazione che tiene lontani gli sciami |
+| Flail (correggiato) | Hollow Plains | 13 | 0.7 s | 3 | arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature | Whirl: rotazione che tiene lontano chi carica e chi arriva in gruppo |
 | Hook and line (uncino e corda) | Narrows | 9 | 0.5 s | 3 | hook: aggancio a 8 m, tira a se' una parte o una creatura piccola | Reel: aggancia e trascina a terra una creatura che fugge o vola |
 | Sling (fionda) | Stillmere | 4 | 0.6 s | 1 | mark: le munizioni da marcatura lasciano una traccia seguibile per 3 minuti | Charged shot: tenuto premuto, interrompe un attacco caricato |
 | Crossbow (balestra) | Eight Vales | 0 | 2.0 s | 1 | heavy_bolt: ignora 20 punti di difesa sulle parti | Pin: inchioda una parte al terreno per 3 s |
@@ -252,7 +252,7 @@ Le regole sono quelle della skill `survival-crafting`, già nel documento delle 
 
 ## 7. Consumabili e kit del rilegatore
 
-Il kit ha un limite per oggetto. Bende e fumo si ricaricano gratis alla sosta fino al limite, come le fiaschette dei giochi d'azione: il giocatore non deve fare la spesa per curarsi. Tutto il resto si fabbrica al banco o si compra. Il limite sale con le borse cucite dall'artigiano (+1 per borsa, fino al massimo).
+Il kit ha un limite per oggetto. Le cure sono poche e impegnate (I-74): bendarsi è un gesto di 1 s che si interrompe se Wren viene colpito. Bende e fumo si ricaricano gratis alla sosta fino al limite, come le fiaschette dei giochi d'azione: il giocatore non deve fare la spesa per curarsi. Tutto il resto si fabbrica al banco o si compra. Il limite sale con le borse cucite dall'artigiano (+1 per borsa, fino al massimo).
 
 | Consumabile | Limite nel kit (base, massimo) | Come si ricarica | Effetto | Ricetta | Da |
 | --- | --- | --- | --- | --- | --- |
@@ -280,7 +280,7 @@ Una moneta sola, poca, con il nome ancora da decidere: il nome provvisorio *chan
 | Vendita di materiali trovati (al 25% del prezzo) | 60 | Pronto |
 | Missioni secondarie | 120 | Pronto |
 | Borse trovate nel mondo | 40 | Pronto |
-| Paga per pagina catalogata (10 per pagina, circa 5 pagine per terra) | 50 | **In sospeso**: dipende dal ruolo della Cancelleria. Se la Cancelleria sparisce, la stessa cifra può arrivare da chi ha bisogno che le creature tornino (villaggi, barcaioli) |
+| Gratitudine per pagina catalogata (10 per pagina, circa 5 pagine per terra) | 50 | Pronto: la paga viene da chi vive con la creatura, non dalla Cancelleria (§14) |
 
 Entrate e prezzo degli oggetti maggiori crescono del 25% per terra; i materiali comuni costano sempre uguale.
 
@@ -322,14 +322,14 @@ tetto posture : massimo teorico +75% (innesti 50, regole 25), tetto +80%
 tetto speed   : massimo teorico +33% (innesti 23, regole 10), tetto +30%
 tetto guard   : massimo teorico +40% (innesti 40, regole 0), tetto +30%
 
-Monete per terra (5 pagine catalogate per terra, paga per pagina SOSPESA)
-  T1: entrate 270, gradi 0, viaggi 50, resta 220 = 1.1 oggetti maggiori
-  T2: entrate 338, gradi 90, viaggi 50, resta 198 = 0.8 oggetti maggiori
-  T3: entrate 405, gradi 0, viaggi 50, resta 355 = 1.2 oggetti maggiori
-  T4: entrate 472, gradi 210, viaggi 50, resta 212 = 0.6 oggetti maggiori
-  T5: entrate 540, gradi 0, viaggi 50, resta 490 = 1.2 oggetti maggiori
-  T6: entrate 608, gradi 300, viaggi 50, resta 258 = 0.6 oggetti maggiori
-  T7: entrate 675, gradi 0, viaggi 50, resta 625 = 1.2 oggetti maggiori
+Monete per terra (5 pagine catalogate, 3 complete: sconto 15% dall'artigiano)
+  T1: entrate 270, gradi 0, viaggi 50, resta 220 = 1.1 oggetti maggiori, 1.3 con lo sconto, 2.3 a terra completa
+  T2: entrate 338, gradi 90, viaggi 50, resta 198 = 0.8 oggetti maggiori, 0.9 con lo sconto, 1.9 a terra completa
+  T3: entrate 405, gradi 0, viaggi 50, resta 355 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T4: entrate 472, gradi 210, viaggi 50, resta 212 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T5: entrate 540, gradi 0, viaggi 50, resta 490 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T6: entrate 608, gradi 300, viaggi 50, resta 258 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T7: entrate 675, gradi 0, viaggi 50, resta 625 = 1.2 oggetti maggiori, 1.5 con lo sconto, 2.5 a terra completa
 
 Osservazioni fuori range:
   - blade terra 4: 15 s su un Warden (obiettivo 15-40 s)
@@ -358,3 +358,144 @@ Da scrivere in `tests/unit/weapons/` con GdUnit4:
 - **Sessione del bestiario**: gli innesti dei Warden dalla seconda terra in poi e le offerte del racconto per ogni creatura con la via del patto.
 - **Sessione di Wren**: la resa visiva della personalizzazione. Ogni arma ha quattro punti di aggancio (testa, manico, legatura, fino a tre innesti) e ogni pezzo è un modello separato che si monta su quei punti.
 - **Prototipo**: le classi nuove e i test della sezione 10, partendo da `WeaponBench` e `PartInstance`.
+
+## 12. Progressione di Wren: il banco legge la pagina
+
+Valuta e integra la proposta di Ispirazioni [proposte-progressione-wren.md](proposte-progressione-wren.md). L'idea regge ed è coerente con *Know before you hunt*: Wren non diventa più forte con le ore, diventa più informato, e l'informazione apre cose da fare. Non aggiunge livelli, punti, costi d'inchiostro o parti staccate (D-020, D-022, D-046).
+
+### Cosa entra, cosa cambia, cosa no
+
+| Punto della proposta | Esito | Perché |
+| --- | --- | --- |
+| Gli slot si aprono con le pagine **complete**, non catalogate | **Entra, con le soglie mie** | Base 3 slot (Technique, Stride, Sense) come oggi; gli slot di margine si aprono a **4, 12 e 24 pagine complete** invece di 8, 20 e 35 pagine riportate. La formula `1 + floor(pagine/4)` toglierebbe i tre slot tipizzati che danno forma alle build |
+| La forma del Passage dipende dalla via usata | **Entra come variante** | Lo stato della pagina decide ancora la forza della forma (Catalogued, Annotated, Rewritten); la via usata (caccia, prova, patto, inseguimento) decide quale delle due varianti. È già così per Ḫumbaba (*Keeper's ward*: protegge nel patto, spaventa nella forza) e per il kappa (inchino o lotta) |
+| Le righe come moneta di sblocco, una cosa per campo | **Entra, già nei dati** | Le categorie della pagina sono i campi della proposta: place = dove sta (`map_hint`), fear_respect = cosa teme (`prompt:tale_action`), appearance = punto debole (`highlight_part`), habit = abitudine, tale = racconto. "Una cosa per campo" vale per gli sblocchi di progressione (innesti, mosse, slot), non per gli aiuti che una riga dà in combattimento |
+| Regola 1: un innesto da creatura si monta solo con la riga giusta | **Entra** | Solo per gli innesti da traccia (`needs_line`) e da dono (`needs_outcome`); teste, manici e legature restano liberi (D-023). Nella personalizzazione un innesto bloccato si vede in grigio con la categoria della riga mancante |
+| Regola 2: la nota del pezzo rodato scrive una riga di battaglia | **Non entra** | Le righe vengono dal mondo, con almeno due vie pensate per ognuna. Una riga che si scrive usando un'arma abbastanza a lungo premia il grind, contro D-022. Il pezzo rodato tiene la sua nota sul pezzo, che nomina la creatura |
+| Regola 3: la mossa speciale di una famiglia arriva con una pagina | **Entra** | Pole e Sling hanno la mossa dall'inizio; le altre la sbloccano con la prima pagina completa di una creatura che la "chiede" (tabella sotto). Se la pagina c'è già quando si trova la famiglia, la mossa c'è subito |
+| Ritmo per atto, una novità di sblocco per terra | **Entra come regola di contenuto** | Da verificare terra per terra quando le schede saranno pronte |
+| Danno con `bonus_tratti ≤ 0,15` | **Entra come tetto** | I tratti dei pezzi rodati arrivano al massimo a +12% sul danno (`worn_trait_damage_cap_pct`), dentro lo strato additivo con tetto +60% |
+| Nessun costo nuovo di inchiostro | **Confermato** | Il bilancio dell'inchiostro dipende dalla Cancelleria (P-07) |
+| Personalizzazione di Wren estetica | **Confermato** | Vestiti e accessori senza statistiche; contano solo i gradi e le tre varianti di resistenza del mantello |
+
+Una **pagina completa** ha tutte le righe scritte, viste e udite. La riga dello squonk, che si scrive solo per scelta, conta se il giocatore l'ha scritta.
+
+### Mossa speciale per famiglia
+
+| Famiglia | Si sblocca con |
+| --- | --- |
+| Pole, Sling | dall'inizio |
+| Blade | prima pagina completa di una creatura con almeno due parti rompibili |
+| Twin tools | prima pagina completa di una creatura con una parte rompibile |
+| Maul | prima pagina completa di una creatura grande con pelle coriacea |
+| Flail | prima pagina completa di una creatura che carica |
+| Hook and line | prima pagina completa di una creatura che nuota o vola |
+| Crossbow | prima pagina completa di un Warden con difesa 20 o più |
+
+### Verifica
+
+`check_weapons.py` legge ora anche i file degli incontri: controlla che ogni `needs_line` e `needs_outcome` esista e trova la prima creatura che sblocca ogni mossa.
+
+```text
+Il banco legge la pagina (innesti da creatura)
+  graft_hodag_spine        needs_line    hodag.tracks           ok
+  graft_kappa_gift         needs_outcome kappa.bowed            ok
+  graft_tarantasio_scale   needs_line    tarantasio.seen        ok
+  graft_cedar_trace        needs_outcome humbaba.pact           ok
+
+Mossa speciale di famiglia: prima pagina completa che la sblocca
+  pole      dall'inizio
+  blade     parts>=2                 tarantasio (terra 1)
+  twin      parts>=1                 hodag (terra 1)
+  maul      skin=tough,size=large    hodag (terra 1)
+  flail     trait=charger            karkadann (terra 3)
+  hook      trait=swims|trait=flies  kappa (terra 1)
+  sling     dall'inizio
+  crossbow  boss,defense>=20         humbaba (terra 2)
+
+Slot di margine a 4, 12, 24 pagine complete (base 3)
+```
+
+Il Flail chiedeva uno sciame, ma le schede delle Hollow Plains non ne hanno (21/12/2026). La regola diventa **una creatura che carica** (tratto `charger`): nella sua terra è il karkadann, e la Whirl serve proprio a tenere lontano chi carica. Se il Bestiario aggiunge uno sciame, la regola può tornare com'era.
+
+### Cosa deve fare il codice
+
+- `Graft.needs_line` e `Graft.needs_outcome` (sessione di Wren, che li legge già dalle risorse degli innesti): `WeaponBench` rifiuta il montaggio se manca la riga, con il motivo `needs_line:<categoria>`.
+- `Bestiary.is_complete(catalog, id)` e il conteggio delle pagine complete per gli slot di margine: da aggiungere quando arriva la schermata dei Passage.
+
+## 13. Il mantello rilegato
+
+Il mantello è l'unica armatura (meccaniche-di-gioco.md §6): cuoio, carta oleata e cuciture. Ha **4 gradi** che riducono il danno e **una fodera alla volta**, che si cambia alla sosta. L'aspetto di ogni fodera è già un vestito di Wren (`src/resources/equipment/outfits/`: default, fever, water, cold); qui ci sono i numeri. Dati in `armi-oggetti.json`, blocco `coat`.
+
+```text
+danno_subito = round(danno × (1 - riduzione_grado/100) × (1 - resistenza_fodera/100))
+```
+
+| Grado | Riduzione | Da | Materiali |
+| --- | --- | --- | --- |
+| 1 | 0% | Stillmere | il mantello dell'Archivio |
+| 2 | 6% | Cedar Deep | 2 cuoio, 2 carta |
+| 3 | 12% | quarta terra | 3 cuoio, 2 filo cerato |
+| 4 | 18% | sesta terra | 3 cuoio, 2 tendine, 1 colla |
+
+| Fodera | Vestito | Da | Materiali | Effetto |
+| --- | --- | --- | --- | --- |
+| Semplice | `default` | Stillmere | — | La stamina si ricarica il 10% più in fretta |
+| Corteccia della febbre | `fever` | Stillmere | 2 erbe, 1 lino | Metà danno dal fiato di febbre; la nebbia toglie 4 di stamina al secondo invece di 8 |
+| Cera d'api | `water` | Cedar Deep | 2 cera, 1 carta | Pioggia forte e acqua profonda pesano la metà sull'Inkweight (la pioggia forte arriva con l'indizio 7) |
+| Pesante | `cold` | sesta terra | 2 cuoio, 2 canapa | Il freddo del Floe consuma la metà |
+
+Regole:
+
+- **La fodera è una scelta, non un accumulo.** Scegliere una fodera speciale significa rinunciare al +10% di ricarica della fodera semplice.
+- **Il grado è un oggetto maggiore.** Ogni grado si compra dalla conciatrice della terra ed è uno dei suoi 2-3 oggetti maggiori (prezzo nella fascia di §8). Non aggiunge spese fuori dalla scelta, quindi il bilancio delle monete resta quello di §9.
+- **Riduzione massima 18%.** Il mantello non rende mai Wren insensibile. I limiti del bilancio (un colpo non toglie più del 30% dell'Ink, ne servono almeno 4 per sbiadire) valgono anche senza mantello.
+- **Niente statistiche dai vestiti.** Gli altri vestiti e accessori restano estetici (§12).
+
+`check_weapons.py` controlla che ogni grado e ogni fodera si possano fabbricare nella loro terra. `check_boss_budget.py` mostra il danno subito con il mantello atteso contro Tarantasio e Ḫumbaba ([boss-non-letali.md](boss-non-letali.md) §4).
+
+## 14. Ricompense delle pagine
+
+Le pagine del Bestiario sono la cosa che Wren fa meglio di chiunque, quindi la ricompensa segue le pagine. La paga per pagina della §8 era in sospeso perché la pagava la Cancelleria. Qui la paga **chi vive con la creatura**: il villaggio, i barcaioli, i pastori. Così non dipende dal ruolo della Cancelleria (P-07). Il nome della moneta resta da decidere. I numeri stanno nel blocco `page_rewards` di [data/armi-oggetti.json](data/armi-oggetti.json).
+
+### Tre gradini
+
+| Quando | Ricompensa | Da chi | Perché |
+| --- | --- | --- | --- |
+| **Pagina catalogata**: l'incontro è risolto, con qualunque via | 10 monete, ×1,25 per terra giocata | la comunità che vive con la creatura | È la stessa cifra della vecchia paga: il bilancio della §9 non cambia |
+| **Pagina completa**: tutte le righe scritte, viste e udite | un fascio di materiali comuni della terra (circa 12 monete) e il 5% di sconto sugli oggetti maggiori dell'artigiano di quella terra, fino a 4 pagine (20%) | chi ha raccontato la creatura a Wren, poi l'artigiano | Chi conosce le creature conosce anche chi lavora lì. Lo sconto rende la conoscenza utile senza dare forza in più |
+| **Terra completa**: tutte le pagine della terra complete, Warden compreso | l'artigiano principale fa un oggetto maggiore a scelta senza monete, solo con i materiali | l'artigiano principale | Un premio per chi ha ascoltato tutti, una volta per terra |
+
+Le ricompense di progressione già decise restano dove sono, nella §12: gli slot di margine a 4, 12 e 24 pagine complete, la mossa speciale di famiglia con la prima pagina completa che la chiede, e gli innesti da creatura che chiedono una riga o un esito.
+
+### Regole
+
+1. **Una volta sola.** Ogni ricompensa si prende una volta per pagina e non si ripete. Ricombattere una creatura non paga di nuovo (D-022).
+2. **Nessuna parte del corpo.** Doni e materiali sono cose della gente del posto, mai pezzi della creatura (D-020).
+3. **La via non conta.** Caccia, prova, patto o inseguimento pagano uguale. Le vie cambiano la variante del Passage, non le monete.
+4. **Quello che si è preso resta.** Se una pagina perde righe dopo essere stata completata, le ricompense già date restano.
+5. **La scala segue le terre giocate**, non il nome della terra: nell'atto II la seconda terra può essere Cedar Deep, le Hollow Plains o le Eight Vales.
+6. **Lo sconto vale solo nella terra della pagina**, sugli oggetti maggiori del suo artigiano. Non si somma tra terre.
+
+### Verifica
+
+`check_weapons.py` usa ora `page_rewards`. Il modello di prova ha 5 pagine per terra, di cui 3 complete, e controlla che a terra completa non si possano comprare più oggetti maggiori di quanti l'artigiano ne abbia (al massimo 3).
+
+```text
+Monete per terra (5 pagine catalogate, 3 complete: sconto 15% dall'artigiano)
+  T1: entrate 270, gradi 0, viaggi 50, resta 220 = 1.1 oggetti maggiori, 1.3 con lo sconto, 2.3 a terra completa
+  T2: entrate 338, gradi 90, viaggi 50, resta 198 = 0.8 oggetti maggiori, 0.9 con lo sconto, 1.9 a terra completa
+  T3: entrate 405, gradi 0, viaggi 50, resta 355 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T4: entrate 472, gradi 210, viaggi 50, resta 212 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T5: entrate 540, gradi 0, viaggi 50, resta 490 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T6: entrate 608, gradi 300, viaggi 50, resta 258 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T7: entrate 675, gradi 0, viaggi 50, resta 625 = 1.2 oggetti maggiori, 1.5 con lo sconto, 2.5 a terra completa
+```
+
+Con le pagine complete si compra in media un oggetto maggiore in più ogni tre terre. Con la terra completa se ne aggiunge uno, ma non si arriva mai a tutti e tre: la scelta della §8 resta.
+
+### Cosa deve fare il codice
+
+- `Bestiary.is_complete(catalog, id)`: già richiesto dalla §12.
+- Un registro delle ricompense prese, per pagina, nel salvataggio del giocatore (`page_rewards_claimed`), così nessuna si prende due volte.
+- Il prezzo degli oggetti maggiori dell'artigiano legge il numero di pagine complete della sua terra.

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Graft" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/graft.gd" id="1_graft"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_graft_plains_trace.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_graft")
+id = &"graft_plains_trace"
+display_name = "Hollow Plains Warden trace"
+description = "A trace of the Warden of the Hollow Plains (to be defined)."
+damage_pct = 10.0
+posture_pct = 10.0
+visual = ExtResource("2_visual")

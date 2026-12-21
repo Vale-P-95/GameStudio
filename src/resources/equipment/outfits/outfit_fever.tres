@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Outfit" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/outfit.gd" id="1_outfit"]
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="2_acc"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_binders_kit.tres" id="3_binders_kit"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_bark_mask.tres" id="4_bark_mask"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/outfits/T_Wren_BC_fever.png" id="9_tex"]
+
+[resource]
+script = ExtResource("1_outfit")
+id = &"fever"
+display_name = "Fever-bark coat"
+description = "Dyed in fever bark, with a soaked mask for the marsh breath."
+body_texture = ExtResource("9_tex")
+accessories = Array[ExtResource("2_acc")]([ExtResource("3_binders_kit"), ExtResource("4_bark_mask")])

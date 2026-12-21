@@ -17,30 +17,30 @@ Come leggere: ogni proposta ha i capitoli, cosa succede in ogni terra, i persona
 | 2 | Sai di libro | Stillmere | Il kappa e l’uomo selvatico. Il kappa non attacca: si nasconde | Le vie senza scontro |
 | 3 | Ciò che resta | Stillmere | Tracce di una creatura mangiata: una pozza d’inchiostro e nient’altro. I barcaioli parlano di un’ombra grande venuta dal mare | Le tracce del Divoratore |
 | 4 | Il drago del lago | Stillmere | Tarantasio. Alla fine il Divoratore compare e mangia una creatura minore che Wren inseguiva dall’inizio | Primo grande scontro. Fine atto I |
-| 5–6 | Due terre a scelta | Cedar Deep, Hollow Plains, Eight Vales | In ogni terra: salvare le creature minori prima di lui, e convincere il Custode | Le note a margine. La corsa |
-| 7 | Il Custode perduto | La terra non scelta | Wren arriva tardi. Il Divoratore mangia il Custode di quella terra, davanti a lui | Punto di mezzo. Da qui il Divoratore ha un’abilità in più |
+| 5–6 | Due terre a scelta | Cedar Deep, Hollow Plains, Eight Vales | In ogni terra: salvare le creature minori prima di lui, e convincere il Warden | Le note a margine. La corsa |
+| 7 | Il Warden perduto | La terra non scelta | Wren arriva tardi. Il Divoratore mangia il Warden di quella terra, davanti a lui | Punto di mezzo. Da qui il Divoratore ha un’abilità in più |
 | 8 | La casa vuota | Stillmere e Scrivenhold | Ritorno. Nelle carte della Compilatrice: come fu legato la prima volta, e la pagina di Wren | La riscrittura. Rivelazione su Wren |
-| 9 | La terra ferita | La terra del capitolo 7 | Senza Custode la terra va in rovina. Wren salva ciò che resta | Si vede il prezzo |
-| 10 | La luna inghiottita | I Narrows | Il Bakunawa. Il Divoratore arriva durante la prova: per la prima volta le due rive e un Custode lo respingono insieme | La prova collettiva. Si impara che si può fermarlo |
+| 9 | La terra ferita | La terra del capitolo 7 | Senza Warden la terra va in rovina. Wren salva ciò che resta | Si vede il prezzo |
+| 10 | La luna inghiottita | I Narrows | Il Bakunawa. Il Divoratore arriva durante la prova: per la prima volta le due rive e un Warden lo respingono insieme | La prova collettiva. Si impara che si può fermarlo |
 | 11 | Tracce sul ghiaccio | Il Floe | L’akhlut. Sul ghiaccio c’è poco da mangiare: per la prima volta il Divoratore è affamato, e più piccolo. Wren capisce che ogni creatura messa al sicuro lo indebolisce | Inseguimento. Il punto debole |
-| 12 | La chiamata | Tutte le terre | Wren chiede aiuto ai Custodi. Risponde chi è stato trattato bene | Le scelte tornano |
+| 12 | La chiamata | Tutte le terre | Wren chiede aiuto ai Warden. Risponde chi è stato trattato bene | Le scelte tornano |
 | 13 | La città sul mare | La città vuota | Scontro finale. Wren scrive la pagina intera del Divoratore riga per riga | Tutti i poteri insieme |
 
-Pause dopo i picchi: capitolo 2 dopo la prima caccia, capitolo 8 dopo la perdita del Custode, capitolo 12 prima del finale.
+Pause dopo i picchi: capitolo 2 dopo la prima caccia, capitolo 8 dopo la perdita del Warden, capitolo 12 prima del finale.
 
 ### Le terre
 
-| Terra | Cosa fa il Divoratore qui | Il Custode | Cosa vuole il signore del posto |
+| Terra | Cosa fa il Divoratore qui | Il Warden | Cosa vuole il signore del posto |
 | --- | --- | --- | --- |
 | Stillmere | È appena passato: le creature sono nascoste | Tarantasio non lo teme, è troppo grosso. È l’unico che gli tiene testa da solo | Lady Ilda vuole il drago morto per il suo stemma |
 | Cedar Deep | Entra nella foresta: Ḫumbaba la chiude a tutti, Wren compreso | Ḫumbaba fa il suo dovere di guardiano: è l’alleato più naturale | Lord Halvard vuole il legname e approfitta del caos |
 | Hollow Plains | Due cose che inghiottono nella stessa pianura | Khodumodumo è ostile: va fermato, e nessuno piange se resta nel libro | I capifamiglia vogliono indietro i loro |
-| Eight Vales | Sale di valle in valle | Yamata no Orochi è ostile. Qui il Divoratore e il Custode si scontrano tra loro | Gli anziani offrono una figlia a chi dei due vince |
+| Eight Vales | Sale di valle in valle | Yamata no Orochi è ostile. Qui il Divoratore e il Warden si scontrano tra loro | Gli anziani offrono una figlia a chi dei due vince |
 | I Narrows | Viene dal mare, come la prima volta | Il Bakunawa, respinto solo insieme | Le due rive non si parlano |
 | Il Floe | Trova poco da mangiare e rimpicciolisce | L’akhlut gli sfugge passando da terra a mare | I cacciatori seguono le tracce sbagliate |
 | Scrivenhold | Ci torna per ultimo: vuole il libro, dove sono le altre | La Nue, che porta la malattia in città | Master Bren tiene la casa |
 
-Nota di fedeltà: quale Custode viene mangiato nel capitolo 7 è sempre quello della terra che il giocatore lascia per ultima. Nessun mito viene cambiato: il Custode non muore, è inchiostro, e torna quando il Divoratore viene legato.
+Nota di fedeltà: quale Warden viene mangiato nel capitolo 7 è sempre quello della terra che il giocatore lascia per ultima. Nessun mito viene cambiato: il Warden non muore, è inchiostro, e torna quando il Divoratore viene legato.
 
 ### Personaggi
 
@@ -79,7 +79,7 @@ Falsa pista onesta: Tarantasio. Tutti a Stillmere danno a lui la colpa di ogni s
 ### Missioni
 
 - **Restano come sono:** M-01, M-02, M-04, M-05, M-06, M-07, M-10, M-11; tutte le secondarie di terra (S-AQ, S-BO, S-PI, S-VA, S-ST, S-BA, S-CA1); S-X1, la catena delle sorgenti; F-02 e F-04 con Tessel.
-- **Cambiano:** M-00 (il prologo), M-03 (non più una guardia della Cancelleria: la prima traccia del Divoratore), M-08 (non più Pulpwater Mill: il Custode perduto), M-09, M-12, M-13 (il finale).
+- **Cambiano:** M-00 (il prologo), M-03 (non più una guardia della Cancelleria: la prima traccia del Divoratore), M-08 (non più Pulpwater Mill: il Warden perduto), M-09, M-12, M-13 (il finale).
 - **Cadono:** F-01, F-05, F-07 (Cancelleria), S-VA2 (messo della Cancelleria), S-CA2 nella forma attuale.
 - **Nuove:** una catena di Ostrand il cacciatore in tre tempi, al posto delle missioni della Cancelleria.
 
@@ -96,8 +96,8 @@ Falsa pista onesta: Tarantasio. Tutti a Stillmere danno a lui la colpa di ogni s
 | 5–6 | Due terre a scelta | | Corsa contro i cacciatori. Chi conosce il racconto arriva prima |
 | 7 | Il campo del re | Confine orientale | Wren vede il Muster e la guerra. Ostrand gli offre un posto. Tessel, la ladra, è prigioniera |
 | 8 | La casa vuota | Scrivenhold | Le carte della Compilatrice: il primo “ordine” è suo |
-| 9 | La terza terra | | Con Tessel. Qui il re ha già preso il Custode |
-| 10–11 | I Narrows, il Floe | | Il re usa un Custode contro una città. La gente delle terre comincia a temere tutte le creature, anche quelle di Wren |
+| 9 | La terza terra | | Con Tessel. Qui il re ha già preso il Warden |
+| 10–11 | I Narrows, il Floe | | Il re usa un Warden contro una città. La gente delle terre comincia a temere tutte le creature, anche quelle di Wren |
 | 12–13 | Il Muster | Il campo del re | Wren legge il Muster ad alta voce con i racconti veri |
 
 ### Le terre
@@ -193,10 +193,26 @@ Controllo di correttezza: la voce non mente mai. Dice sempre cose vere e utili p
 
 ### Missioni
 
-- **Restano:** tutte le missioni di terra, tutte le secondarie, S-X1 che diventa la spina dorsale, F-02, F-03 e F-04 con Tessel, M-09 e la restituzione dei Custodi, M-13 quasi com’è.
+- **Restano:** tutte le missioni di terra, tutte le secondarie, S-X1 che diventa la spina dorsale, F-02, F-03 e F-04 con Tessel, M-09 e la restituzione dei Warden, M-13 quasi com’è.
 - **Cambiano:** M-00, M-03, M-08, M-12.
 - **Cadono:** F-01, F-05, F-07, S-VA2.
 - **Nuove:** una riapertura di sorgente per terra, che è il lavoro più grosso.
+
+## Altri spunti dalla sessione Ispirazioni (I-79 a I-87)
+
+Settima tornata di `docs/IDEAS.md`. Tutte restano proposte finché Valerio non sceglie la trama.
+
+| Idea | Trama | Cosa ne faccio |
+| --- | --- | --- |
+| I-79 Il Divoratore porta i tratti delle creature mangiate, e ogni creatura riportata glieli toglie | A | Presa per le abilità, non per l’aspetto: il Divoratore ha una forma sola (D-046) e usa le mosse delle creature mangiate. Nel finale ha solo quelle che Wren non ha salvato |
+| I-80 Ha fame di una pagina non finita | A | Presa: è il motivo per cui alla fine cerca il libro, e Wren. Si lega a “Wren è una pagina”, se resta |
+| I-81 Un predatore in cima cambia l’ecologia di ogni terra | A | Presa: è già nella tabella delle terre. Le creature minori cambiano tana e orari quando lui è vicino, e il giocatore lo legge dalle tracce |
+| I-82 Tessel rivale ricorrente, che cambia con lo stile del giocatore | B | Presa per B. Utile anche in C, dove Tessel arriva alle sorgenti prima di Wren |
+| I-83 Se il rivale arriva prima, la creatura si recupera dopo: nessun game over | A e B | Presa, ed è la regola che mancava. In A una creatura minore mangiata torna quando il Divoratore viene legato. In B si libera dal Muster nel finale |
+| I-84 La guerra vista dai villaggi | B | Presa: la guerra non si vede mai in campo aperto, solo nei suoi effetti sulle terre |
+| I-85 La colpa del gesto resta nel registro e i personaggi la nominano | C | Presa: Pim, Tessel e Master Bren sanno cosa ha fatto Wren, e lo dicono in momenti diversi |
+| I-86 Sopra ogni sorgente vive una comunità: dilemmi senza cattivo | C | Presa: è il cuore di C. Riaprire una sorgente toglie qualcosa a qualcuno, ogni volta |
+| I-87 Il libro come barca che porta ogni creatura al suo porto | C | Presa: è l’immagine del finale |
 
 ## Il conto del lavoro
 
@@ -219,5 +235,5 @@ Fatto contro `docs/world-lore.md` e `docs/quest-registry.md`, come chiede `quest
 - Nessuna delle tre contraddice l’origine delle creature (D-042), la forma unica (D-046), le sette terre, i nomi approvati.
 - Tutte e tre tolgono la Cancelleria come fazione. Le righe del registro di F-01, F-05, F-07 e S-VA2 vanno aggiornate solo dopo la scelta di Valerio.
 - A e C tengono l’Autore e la città sul mare come sono oggi. B li mette da parte.
-- In A il nunda diventa il nemico di tutto il gioco. Controllato sulla scheda di `design/bestiary/bestiario.md`: nasce come un gattino, cresce, mangia tutto ciò che trova (animali e persone), non si sazia mai, svuota una città, e alla fine lo ferma il figlio minore di un re dopo un lungo viaggio. La proposta resta dentro il mito. Una cosa da decidere con il bestiario: nel mito viene ucciso, da noi le creature non muoiono e viene legato.
+- In A il nunda diventa il nemico di tutto il gioco. Controllato sulla scheda di `design/bestiary/bestiario.md`: è il gatto di casa di un re, già feroce; cresce, mangia tutto ciò che trova (prima gli animali, poi le persone), non si sazia mai, la città vive nel terrore e si spopola, e alla fine lo ferma il figlio minore di un re dopo un lungo viaggio. La proposta resta dentro il mito. Aggiornato dopo la verifica delle fonti del Bestiario (PR 181): nel racconto non nasce gattino e la città non resta vuota. Nella proposta la città sul mare è vuota perché la gente che restava se n’è andata, non perché il nunda li ha mangiati tutti: questa parte è nostra invenzione. Una cosa da decidere con il bestiario: nel mito viene ucciso, da noi le creature non muoiono e viene legato.
 - Somiglianze con altre opere: valutate a memoria, non verificate.

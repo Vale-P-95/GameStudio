@@ -1,0 +1,88 @@
+{
+ "source": "design/art/art-direction.md (Cedar Deep: verde nero, rosso cedro). Numeri di blockout, non di gioco",
+ "seed": 777,
+ "rules": [
+  {
+   "id": "cedars",
+   "shape": "cedar",
+   "count": 1800,
+   "min_h": 2.0,
+   "max_h": 170.0,
+   "max_slope": 0.75,
+   "colors": [
+    "#FFFFFF",
+    "#F0F4EC",
+    "#FFF0E8"
+   ],
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "shadow": true,
+   "visible_to": 450,
+   "mesh": "res://assets/art/3d/environments/props/prop_cedar.glb"
+  },
+  {
+   "id": "ferns",
+   "shape": "reed",
+   "count": 3500,
+   "min_h": 2.0,
+   "max_h": 170.0,
+   "max_slope": 0.6,
+   "colors": [
+    "#FFFFFF",
+    "#F0F4EC",
+    "#FFF0E8"
+   ],
+   "scale": [
+    0.4,
+    0.9
+   ],
+   "visible_to": 80,
+   "mesh": "res://assets/art/3d/environments/props/prop_reed.glb"
+  },
+  {
+   "id": "rocks",
+   "shape": "rock",
+   "count": 220,
+   "min_h": 2.0,
+   "max_h": 175.0,
+   "max_slope": 1.2,
+   "colors": [
+    "#FFFFFF",
+    "#F0F4EC",
+    "#FFF0E8"
+   ],
+   "scale": [
+    0.7,
+    2.2
+   ],
+   "visible_to": 250,
+   "mesh": "res://assets/art/3d/environments/props/prop_rock.glb"
+  },
+  {
+   "id": "felled_stumps",
+   "shape": "stump",
+   "count": 120,
+   "min_h": 2.0,
+   "max_h": 60.0,
+   "max_slope": 0.5,
+   "area": [
+    -250,
+    250,
+    100,
+    512
+   ],
+   "colors": [
+    "#FFFFFF",
+    "#F0E8E0"
+   ],
+   "scale": [
+    0.9,
+    1.8
+   ],
+   "visible_to": 250,
+   "mesh": "res://assets/art/3d/environments/props/prop_stump.glb"
+  }
+ ]
+}

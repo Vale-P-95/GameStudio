@@ -35,7 +35,7 @@
   "rewards": [
     {
       "type": "Narrative",
-      "description": "Passo del basilisco"
+      "description": "Passage del basilisco"
     }
   ],
   "isFailable": false,

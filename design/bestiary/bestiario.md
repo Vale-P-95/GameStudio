@@ -46,7 +46,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Le anguane sono donne delle acque di montagna. Abitano sorgenti, torrenti, laghetti e grotte. Per natura non sono né buone né cattive.
 
-**Aspetto.** Sembrano giovani donne belle, con lunghi capelli sciolti. Sotto la veste nascondono spesso un tratto animale: piedi di capra o d’oca. In alcune valli hanno invece una coda di serpente. Di notte si sente il loro canto vicino all’acqua.
+**Aspetto.** Sembrano giovani donne belle, con lunghi capelli sciolti. Sotto la veste nascondono spesso un tratto animale: piedi di capra. In alcune valli, dalla vita in giù, hanno il corpo di un pesce o di un’anguilla. Di notte si sente il loro canto vicino all’acqua.
 
 **Comportamento.** Lavano i panni nei torrenti durante la notte e cantano. Sono generose con chi le rispetta. Insegnano a pastori e donne lavori utili, come filare o fare il formaggio. Temono che il loro nome e la loro natura vengano svelati.
 
@@ -124,7 +124,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** È un serpente enorme che vive immerso nell’acqua. Alcuni racconti gli danno una testa simile a quella di un cavallo. Si annuncia con nubi scure e vento forte.
 
-**Comportamento.** Dimora nelle pozze profonde sotto le cascate. Nei mesi estivi parte in cerca di un compagno. I suoi spostamenti scatenano tempeste violente e trombe d’aria. Chi ne disturba la pozza attira la sua collera.
+**Comportamento.** Dimora nelle pozze profonde sotto le cascate. D’estate è più attivo e si arrabbia facilmente. La sua collera scatena tempeste violente e trombe d’aria. Chi ne disturba la pozza attira la sua collera.
 
 **Ambientazione.** Abita le pozze profonde ai piedi delle grandi cascate. Viaggia lungo i fiumi e attraverso il cielo in tempesta.
 
@@ -226,13 +226,13 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il ninki nanka è una creatura simile a un drago. Vive nelle paludi e lungo un grande fiume. Chi lo guarda si ammala e muore.
 
-**Aspetto.** È un grande rettile dal corpo lungo, simile a un serpente o a un coccodrillo. Molti racconti gli danno una cresta sulla testa che brilla. Alcune versioni parlano di una testa simile a quella di un cavallo.
+**Aspetto.** È un grande rettile dal corpo lungo, simile a un serpente o a un coccodrillo. Molti racconti gli danno una cresta o una corona sulla testa. Alcune versioni parlano di una testa simile a quella di un cavallo.
 
 **Comportamento.** Si nasconde tra le mangrovie e negli acquitrini. Non ha bisogno di attaccare: basta il suo sguardo. Chi lo vede si ammala gravemente e muore poco dopo.
 
 **Ambientazione.** Abita le mangrovie e le paludi lungo un grande fiume. Preferisce le acque basse e torbide.
 
-**Storia.** Gli adulti raccontano del ninki nanka ai bambini per tenerli lontani dalle paludi. Si dice che chi scorge la sua cresta luminosa tra le mangrovie abbia pochi giorni di vita. Per questo nessuno si avventura da solo tra gli acquitrini. Il suo nome è conosciuto in ogni villaggio lungo il fiume. Alcuni stranieri sono venuti a cercarlo, senza trovarlo.
+**Storia.** Gli adulti raccontano del ninki nanka ai bambini per tenerli lontani dalle paludi. Si dice che chi scorge la sua corona tra gli acquitrini abbia pochi giorni di vita. Per questo nessuno si avventura da solo tra gli acquitrini. Il suo nome è conosciuto in ogni villaggio lungo il fiume. Alcuni stranieri sono venuti a cercarlo, senza trovarlo.
 
 ### Rusalka
 
@@ -316,7 +316,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 *Mari · ostile · enorme*
 
-**Descrizione.** Iku-Turso è un mostro degli abissi marini. Il suo nome significa più o meno “Turso eterno”. Un tempo era temuto come una divinità oscura.
+**Descrizione.** Iku-Turso è un mostro degli abissi marini. Il suo nome significa più o meno “gigante eterno”. Un tempo era temuto come una divinità oscura.
 
 **Aspetto.** Poco si sa del suo aspetto. Alcuni canti gli danno mille corna. Il suo nome ricorda quello del polpo. Sorge dalle profondità del mare.
 
@@ -432,7 +432,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il basajaun è il signore del bosco. È un essere selvatico gigantesco che vive tra foreste e grotte di montagna. La sua compagna si chiama basandere.
 
-**Aspetto.** È altissimo e di forza enorme. Il corpo è coperto da lunghi peli o capelli che arrivano quasi ai piedi. Si muove nel bosco senza farsi vedere. Si annuncia con grida potenti che rimbombano tra gli alberi.
+**Aspetto.** È altissimo e di forza enorme. Il corpo è coperto da lunghi peli che arrivano fino alle ginocchia. Si muove nel bosco senza farsi vedere. Si annuncia con grida potenti che rimbombano tra gli alberi.
 
 **Comportamento.** Protegge le greggi dei pastori. Quando arriva una tempesta o si avvicina il lupo, grida per dare l’allarme. Le pecore scuotono i campanacci quando lo sentono vicino. Custodisce con gelosia i segreti dei campi e dei mestieri.
 
@@ -540,7 +540,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Comportamento.** Ruba il cibo dalle case quando nessuno guarda. Può rapire le persone che si avventurano da sole. In alcune zone si lega a guaritori e veggenti, ai quali parla. Evita i luoghi affollati.
 
-**Ambientazione.** Vive in foreste isolate e grotte, spesso vicino all’acqua. Abita una grande isola ricca di boschi.
+**Ambientazione.** Vive in foreste isolate e grotte. Abita una grande isola ricca di boschi.
 
 **Storia.** Ogni valle dell’isola racconta il kalanoro in modo diverso. In alcune è un ladro di cibo che lascia piccole impronte rovesciate. In altre rapisce chi si perde nel bosco. Altrove è l’amico segreto dei guaritori, che ascoltano la sua voce. Nessuno sa quale versione sia vera.
 
@@ -556,7 +556,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Ambientazione.** Vivono nei boschi e vicino alle acque delle campagne. Compaiono quando l’arcobaleno attraversa il cielo.
 
-**Storia.** Una povera orfana filava da sola fino a tarda notte. Una laumė la vide e ne ebbe pietà. Le portò fili splendidi e tessuti finissimi. Una vicina avida provò a ottenere lo stesso dono. Filava però in un giorno proibito, e la laumė la punì.
+**Storia.** Una povera orfana filava da sola fino a tarda notte. Una laumė la vide e ne ebbe pietà. Le portò fili splendidi e tessuti finissimi. Una vicina avida provò a ottenere lo stesso dono con un inganno. La laumė scoprì l’inganno e la punì.
 
 ### Leshy
 
@@ -564,7 +564,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il leshy è lo spirito signore della foresta. Protegge gli alberi e gli animali selvatici. Chi entra nel suo bosco deve rispettarlo.
 
-**Aspetto.** Ha forma umana ma è pallido o verdastro. Barba e capelli sono di erba o muschio. Può essere alto come gli alberi o piccolo come un filo d’erba. Porta i vestiti al rovescio e non fa ombra.
+**Aspetto.** Ha forma umana ma è pallido o verdastro. Ha capelli verdi e una barba di licheni. Può essere alto come gli alberi o piccolo come un filo d’erba. Abbottona i vestiti dal lato sbagliato, mette le scarpe al piede sbagliato e non fa ombra.
 
 **Comportamento.** Fa perdere la strada ai viandanti e li fa girare in tondo. Protegge gli animali del bosco. Concede la sua protezione a cacciatori e pastori che gli lasciano offerte. In autunno sparisce sotto terra fino alla primavera.
 
@@ -608,7 +608,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** È alto, magro e peloso, con gambe lunghissime. I piedi terminano con uncini, a volte rivolti in due direzioni. In alcune versioni ha denti di ferro e occhi rossi.
 
-**Comportamento.** Sta seduto sui rami alti e lascia penzolare le gambe. Afferra con i piedi chi passa sotto e lo solleva tra le fronde. Si muove insieme ai piccoli esseri maligni della foresta. Preferisce i cacciatori solitari.
+**Comportamento.** Sta seduto sui rami alti e lascia penzolare le gambe. Afferra con i piedi chi passa sotto e lo solleva tra le fronde. Colpisce soprattutto chi entra nella foresta nel giorno proibito. Preferisce i cacciatori solitari.
 
 **Ambientazione.** Vive sulle chiome degli alberi più alti della foresta fitta. Sceglie i sentieri di caccia poco battuti.
 
@@ -694,7 +694,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** È un serpente enorme, avvolto in innumerevoli spire. Il suo corpo si perde nel buio del mondo sotterraneo. Porta spesso i segni dei coltelli e delle ferite inferte dagli dèi.
 
-**Comportamento.** Attacca ogni notte la barca del sole per impedirgli di sorgere. Non muore mai del tutto e torna sempre all’assalto. Tuoni, terremoti ed eclissi sono segni dei suoi attacchi. Teme le formule dei sacerdoti e il fuoco che brucia le sue immagini.
+**Comportamento.** Attacca ogni notte la barca del sole per impedirgli di sorgere. Non muore mai del tutto e torna sempre all’assalto. Tuoni, terremoti e tempeste sono segni dei suoi attacchi. Teme le formule dei sacerdoti e il fuoco che brucia le sue immagini.
 
 **Ambientazione.** Vive nelle tenebre del mondo sotterraneo. Si annida lungo il fiume notturno che la barca del sole deve attraversare.
 
@@ -734,7 +734,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il cuélebre è un grande serpente alato. Vive in grotte, fonti e caverne. Custodisce tesori e spesso anche ninfe incantate.
 
-**Aspetto.** È un serpente enorme con ali da pipistrello. Le scaglie sono dure e quasi impenetrabili. Con gli anni diventano ancora più spesse. Solo la gola e il palato restano molli.
+**Aspetto.** È un serpente enorme con ali da pipistrello. Le scaglie sono dure e quasi impenetrabili. Con gli anni diventano ancora più spesse. Solo la gola, sotto il collo, resta molle.
 
 **Comportamento.** Fa la guardia a ricchezze nascoste e a giovani donne prigioniere di un incantesimo. Esce dalla grotta per divorare il bestiame. I contadini dei villaggi vicini lo temono. Quando invecchia troppo lascia la grotta e va verso il mare.
 
@@ -792,7 +792,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** Sono donne piccolissime, delicate e bellissime. Indossano vesti fini. A volte portano un fazzoletto rosso o colorato sul capo. Si muovono in silenzio e cantano mentre tessono.
 
-**Comportamento.** Escono solo quando fa buio. Di notte tessono su telai d’oro. Aiutano chi le rispetta e fanno dispetti a chi le offende. Temono la luce del sole.
+**Comportamento.** Escono solo quando fa buio. Di notte tessono fili d’oro e d’argento. Aiutano chi le rispetta e fanno dispetti a chi le offende. Temono la luce del sole.
 
 **Ambientazione.** Vivono nelle piccole stanze scavate nella roccia, sparse per colline e campagne. Le chiamano “case delle fate”.
 
@@ -860,7 +860,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** I tengu sono esseri delle montagne e dei boschi, a metà tra uccello e uomo. In origine erano spiriti dispettosi e superbi. Col tempo divennero saggi guardiani, e alcuni sono venerati come divinità della montagna.
 
-**Aspetto.** I tengu più antichi somigliano a nibbi capaci di prendere forma umana. I grandi tengu hanno volto rosso e naso lunghissimo. I piccoli tengu corvo hanno becco e ali nere. Vestono come asceti di montagna e portano un ventaglio di piume che solleva il vento.
+**Aspetto.** Nel mito ha più aspetti, dal nibbio al tengu corvo col becco; nel gioco ha una sola forma, quella del grande tengu: volto rosso, naso lunghissimo e ali scure. Vestono come asceti di montagna e portano un ventaglio di piume che solleva il vento.
 
 **Comportamento.** Mettono alla prova i superbi con scherzi e inganni. Proteggono foreste e montagne da chi le offende. Sono grandi maestri di spada e di arti marziali. Con chi è degno condividono la loro sapienza.
 
@@ -876,7 +876,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** È una donna gigantesca e selvatica dall’aspetto spaventoso. Ha capelli lunghi e unghie lunghe. Mangia carne umana cruda.
 
-**Comportamento.** Porta le sue prede nella propria dimora per mangiarle. È forte ma non molto furba. Gli eroi la sconfiggono con l’astuzia più che con la forza. A volte si lascia commuovere e protegge chi la inganna con abilità.
+**Comportamento.** Porta le sue prede nella propria dimora per mangiarle. È forte e astuta. Gli eroi la sconfiggono con un’astuzia ancora più grande. A volte si lascia commuovere e protegge chi la inganna con abilità.
 
 **Ambientazione.** Abita luoghi selvaggi e isolati, tra montagne e boscaglie. La sua dimora è lontana dai villaggi.
 
@@ -909,6 +909,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Vive tra le valli e le colline dei monti, lungo i fiumi. Il suo corpo si confonde con le foreste che lo ricoprono.
 
 **Storia.** Un dio della tempesta, cacciato dal cielo, incontra due anziani che piangono. Il serpente ha già divorato sette delle loro otto figlie. Il dio promette di ucciderlo in cambio della mano dell’ultima, che trasforma in un pettine tra i capelli. Fa preparare otto tini di vino forte dietro otto porte. Il serpente beve, si addormenta e il dio lo fa a pezzi, trovando nella coda una spada leggendaria.
+
+**Immagini.**
+
+![Yamata no Orochi, riferimento Higgsfield](../../assets/art/concept/creatures/orochi/orochi_riferimento_higgsfield.jpg)
+
+![Yamata no Orochi, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/orochi/orochi_stile_c_34.jpg)
 
 ## Pianure, deserti e steppe
 
@@ -1056,7 +1062,13 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Ambientazione.** Percorre le vaste pianure e gli altipiani erbosi. Lascia dietro di sé terre vuote e silenziose.
 
-**Storia.** Il mostro divorò uomini e animali finché restò viva solo una donna incinta, nascosta. Lei partorì un figlio che diventò subito adulto. Il giovane affrontò Khodumodumo, lo uccise e gli aprì il ventre. Così liberò tutte le persone inghiottite. Ma il popolo salvato ebbe paura di lui e cercò più volte di ucciderlo. L’eroe si salvò sempre trasformandosi.
+**Storia.** Il mostro divorò uomini e animali finché restò viva solo una donna incinta, nascosta. Lei partorì un figlio che diventò subito adulto. Il giovane affrontò Khodumodumo, lo uccise e gli aprì il ventre. Così liberò tutte le persone inghiottite. Ma il popolo salvato ebbe paura di lui e cercò più volte di ucciderlo. L’eroe si salvò ogni volta con l’astuzia. Una volta si trasformò in una pietra.
+
+**Immagini.**
+
+![Khodumodumo, riferimento Higgsfield](../../assets/art/concept/creatures/khodumodumo/khodumodumo_riferimento_higgsfield.jpg)
+
+![Khodumodumo, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/khodumodumo/khodumodumo_stile_c_34.jpg)
 
 ### Manticora
 
@@ -1076,15 +1088,15 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 *Pianure · ostile · enorme*
 
-**Descrizione.** Il nunda è una belva felina gigantesca che divora persone. È nato come un innocuo gattino. Cresciuto, ha svuotato un’intera città.
+**Descrizione.** Il nunda è una belva felina gigantesca che divora persone. All’inizio era il gatto di casa di un re. Cresciuto, ha seminato il terrore in un’intera città.
 
-**Aspetto.** All’inizio sembra un normale gattino. Poi diventa un felino enorme, più grande di qualsiasi animale conosciuto. La sua fame cresce insieme al suo corpo.
+**Aspetto.** All’inizio sembra un normale gatto di casa. Poi diventa un felino enorme, più grande di qualsiasi animale conosciuto. La sua fame cresce insieme al suo corpo.
 
 **Comportamento.** Mangia tutto ciò che trova: animali e persone. Non si sazia mai. Caccia di notte e di giorno senza distinzione. Solo un eroe coraggioso può fermarlo.
 
 **Ambientazione.** Si aggira tra le città della costa e le terre selvagge vicine. Si nasconde nella boscaglia fuori dalle mura.
 
-**Storia.** Nella città di un re viveva un piccolo gatto. Cresceva ogni giorno e cominciò a divorare gli animali. Poi passò alle persone, finché la città rimase vuota. Il figlio minore del re partì per affrontarlo. Dopo un lungo viaggio lo trovò e lo uccise.
+**Storia.** Nella città di un re viveva un piccolo gatto. Cresceva ogni giorno e cominciò a divorare gli animali. Poi passò alle persone, e nessuno osava più uscire di casa. Il figlio minore del re partì per affrontarlo. Dopo un lungo viaggio lo trovò e lo uccise.
 
 ### Púca
 
@@ -1092,13 +1104,13 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il púca è uno spirito mutaforma delle campagne. Può portare fortuna o guai. Nessuno sa mai cosa aspettarsi da lui.
 
-**Aspetto.** Prende spesso la forma di un cavallo nero con occhi di fuoco. Può apparire anche come capra, aquila o lepre. A volte parla con voce umana.
+**Aspetto.** Prende spesso la forma di un cavallo nero con occhi dorati e luminosi. Può apparire anche come capra, aquila o lepre. A volte parla con voce umana.
 
 **Comportamento.** Compare soprattutto a inizio inverno. Prende i viandanti sulla schiena e li porta in una corsa folle. A volte aiuta i contadini nei lavori. Rivendica come sue le more rimaste sui rovi a fine stagione.
 
 **Ambientazione.** Vive nelle campagne aperte, tra colline e campi. Si aggira lungo le strade di notte.
 
-**Storia.** Dopo la festa di fine raccolto nessuno raccoglie più le more. Si dice che il púca ci sputi sopra, e chi le mangia ne paga le conseguenze. Una notte un contadino tornava a casa da solo. Un cavallo nero dagli occhi di fuoco lo caricò sulla schiena. Lo portò in una corsa folle per campi e colline, e poi sparì.
+**Storia.** Dopo la festa di fine raccolto nessuno raccoglie più le more. Si dice che il púca ci sputi sopra, e chi le mangia ne paga le conseguenze. Una notte un contadino tornava a casa da solo. Un cavallo nero dagli occhi dorati lo caricò sulla schiena. Lo portò in una corsa folle per campi e colline, e poi sparì.
 
 ### Qilin
 
@@ -1238,7 +1250,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** Di solito è una lucciola, un piccolo punto di luce che danza nell’oscurità. Se viene catturata riprende forma umana. Di giorno può nascondersi sotto l’aspetto di una persona qualunque.
 
-**Comportamento.** Entra nelle case di notte, anche a porte chiuse, scivolando nelle fessure. Beve il sangue dei dormienti, che si ammalano e deperiscono. Ama anche l’olio di palma e l’acqua di cocco. Teme di essere catturata, perché perde la sua forma di insetto.
+**Comportamento.** Entra nelle case di notte, anche a porte chiuse, scivolando nelle fessure. Beve il sangue dei dormienti, che si ammalano e deperiscono. Teme di essere catturata, perché perde la sua forma di insetto.
 
 **Ambientazione.** Vive ai margini dei villaggi circondati da foreste e palmeti. Si muove soprattutto nelle notti buie, tra le capanne.
 
@@ -1308,7 +1320,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** Si lascia vedere di rado, e le descrizioni sono vaghe. Di solito è piccola, magra e curva. Ha i capelli scompigliati. Di notte si sente il rumore del suo fuso.
 
-**Comportamento.** Di notte fila, fa rumore e disturba il sonno. Se la casa è in disordine, tormenta la famiglia. Spaventa anche il pollame. In una casa ordinata resta più tranquilla.
+**Comportamento.** Di notte fila, fa rumore e disturba il sonno. Se la casa è in disordine, tormenta la famiglia. In una casa ordinata resta tranquilla e accudisce le galline.
 
 **Ambientazione.** Abita le case dei villaggi. Si nasconde dietro la stufa o in cantina.
 
@@ -1368,7 +1380,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Ambientazione.** Vive nei vicoli stretti delle città antiche. Entra nelle case dai pozzi e dai cunicoli sotterranei.
 
-**Storia.** Una giovane di buona famiglia amava un garzone, che fu ucciso. Lei ebbe un figlio piccolo e deforme, che vestiva con un saio. Il bambino morì, ma il popolo continuò a vederlo nei vicoli. Altri dicono che il munaciello sia un vecchio custode dei pozzi. Grazie ai cunicoli può entrare in ogni casa.
+**Storia.** Una giovane di buona famiglia amava un garzone, che fu ucciso. Lei ebbe un figlio piccolo e deforme, che vestiva con un saio. Una sera il bambino sparì, ma il popolo continuò a vederlo nei vicoli. Altri dicono che il munaciello sia un vecchio custode dei pozzi. Grazie ai cunicoli può entrare in ogni casa.
 
 ### Mušḫuššu
 

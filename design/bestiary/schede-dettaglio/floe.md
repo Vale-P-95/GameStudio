@@ -114,7 +114,34 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 ---
 
+### Selkie (proposta: spostata dai Narrows)
+*Ambigua · Pact · umana, circa 1,70 m come persona e 1,8 m come foca*
+
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A sea being who lives in the sea as a seal and on land as a human by taking off her skin; here shown on the shore at night as a beautiful woman about 1.7 m tall, the same height as the human scale reference, her loose seal skin lying beside her on a rock. Slender body, long dark wet hair falling over the shoulders, large dark seal-like eyes, calm and distant, pale skin with a faint silver sheen from the moon `#C9D6E8`, wrapped from shoulder to knee in a simple length of grey sea cloth. Signature trait exaggerated by 30%: the seal skin itself, a whole soft grey-brown pelt with dark spots, the empty head and flippers still in shape, glistening wet, laid over a rock within reach of her hand, painted large and clear as the most important object in the scene. Her bare feet are in the foam, her body half turned toward the sea. Pose: dancing slowly on the sand, arms open, but her head turned back toward the skin. Setting: an isolated rocky beach at the edge of the strait, dark rocks, foam `#A9D6CF`, dark teal sea `#2F7F86`, a few seals watching from the water. Cold silver moonlight from above, deep blue fill, soft gold rim on her hair and the edge of the pelt. Full body, three-quarter view, camera at chest height, 50 mm lens, centred, sea behind. Original design, no text, no logos, no mermaid tail, no jewellery, no nudity, not resembling any existing game or film creature.
+
+**Comportamento nel mondo.** Vive in mare come foca e sale a riva sulle spiagge isolate. Lì si toglie la pelle per danzare. Se qualcuno nasconde la pelle, deve restare sulla terra: senza quella pelle non può tornare in mare. Il mare la richiama sempre, anche dopo anni. Con Wren è diffidente: chi si avvicina alla sua pelle potrebbe volerla rubare. Se Wren la rispetta, ascolta.
+
+**Combattimento o prova.** Pact, un patto intorno alla pelle.
+- Avvicinarla senza toccare la pelle: se Wren va verso la roccia, lei la afferra e torna in mare (tell: si irrigidisce e guarda la pelle).
+- La pelle nascosta: in un villaggio della costa qualcuno tiene nascosta la pelle di una selkie che vive sulla terra da anni. Wren la trova seguendo i suoi racconti e le tracce.
+- La scelta del patto: restituire la pelle o lasciarla dov'è. Restituita, la selkie torna in mare e lascia sulla riva chi l'aveva tenuta, figli compresi.
+- Se Wren tiene la pelle per sé: il patto si rompe e la selkie non si mostra più.
+- Nessuna parte rompibile: non è un nemico.
+
+**Pagina.**
+- As found: "Seal by sea. Woman by land."
+
+| Riga (EN) | Tipo | Via 1 | Via 2 |
+| --- | --- | --- | --- |
+| "In the sea, a seal. Without her skin, a person, very fair." | seen | Osservare: sulla spiaggia isolata, di notte, quando danza | Dedurre: impronte di foca che finiscono e impronte di piedi che cominciano |
+| "Without her skin she cannot go back to the sea." | heard | Ascoltare: una vecchia che parla di una moglie venuta dal mare | Dedurre: una pelle di foca chiusa in una cassa + la donna che guarda sempre il mare |
+| "Her children sometimes have webs between their fingers." | seen | Osservare: le mani di un bambino del villaggio | Ascoltare: le altre madri che ne parlano a bassa voce |
+| "When she finds her skin, she goes back, and leaves them on the shore." | heard | Ascoltare: la storia del pescatore che nascose la pelle | Osservare: la scelta del patto, quando la pelle torna a lei |
+
+---
+
 **Note.**
+- **Selkie (proposta del Bestiario, modificabile, 21/12/2026):** spostata qui da `narrows.md`. Il Floe aveva solo creature ostili e il suo tema è la doppia natura: la selkie è foca in mare e donna a terra, e il bestiario la mette nei mari freddi. Le spiagge rocciose dello stretto citate nella scheda diventano coste di ghiaccio e scogli; palette del Floe.
 - **Taglie (ipotesi mie):** il bestiario dice solo "grande", "piccola", "umana". L'orca di circa 7 m, il lupo di circa 1,2 m al garrese (lo script dice impronte "the size of a plate"), il qalupalik di circa 1,6 m, il mahaha di circa 1,1 m e lo stallo di circa 3 m sono scelte mie.
 - **Akhlut, due nature:** D-046 vale anche qui. È una sola creatura con due nature del mito, mai un corpo misto. Il prompt usa il riflesso nell'acqua (orca sotto il lupo) per mostrarle insieme: è un'idea di inquadratura mia. In produzione servono comunque due modelli interi, il lupo e l'orca, perché entrambi sono la creatura del mito.
 - **Akhlut, colori del lupo:** il bestiario non dà il colore del lupo. Il manto blu notte e osso, con la macchia chiara sopra l'occhio che ricorda l'orca, è un'ipotesi mia per legare le due forme.

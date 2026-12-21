@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Graft" format=3]
 
 [ext_resource type="Script" path="res://src/data/weapons/graft.gd" id="1_77rme"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_graft_hodag_spine.glb" id="2_visual"]
 
 [resource]
 script = ExtResource("1_77rme")
 id = &"graft_hodag_spine"
+needs_line = &"hodag.tracks"
 display_name = "Hodag spine"
 description = "A spine the hodag lost in the cut woods. It bites into whatever it strikes."
 damage_pct = 5.0
 posture_pct = 20.0
+visual = ExtResource("2_visual")

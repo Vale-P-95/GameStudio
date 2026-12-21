@@ -1,0 +1,90 @@
+# The Last Word of the Bestiary: UI text (it).
+# Keys follow AREA.ENTITY.FIELD (docs/tech/localizzazione.md, section 3).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "HINT.MOVE"
+msgstr "{key}: muoviti"
+
+msgid "HINT.OPEN_PAGE"
+msgstr "{key}: apri la pagina"
+
+msgid "HINT.JUMP"
+msgstr "{key}: salta"
+
+msgid "HINT.LOCK_ON"
+msgstr "{key}: aggancia"
+
+msgid "HINT.GUARD"
+msgstr "{key}: guardia, premi quando arriva il colpo"
+
+msgid "HINT.DODGE"
+msgstr "{key}: schiva"
+
+msgid "HINT.FORMULA"
+msgstr "Tieni premuto {key}: pronuncia le parole"
+
+msgid "UI.HUD.FORMULA_PROMPT"
+msgstr "Tieni premuto [{key}] per pronunciare la formula"
+
+msgid "UI.HUD.FORMULA_SPEAKING"
+msgstr "Pronunci la formula..."
+
+msgid "UI.HUD.NEW_LINE"
+msgstr "{creature}, riga nuova:\n{line}"
+
+msgid "UI.HUD.BACK_ON_PAGE"
+msgstr "{creature} è tornato sulla sua pagina."
+
+msgid "UI.HUD.PASSAGE_LEARNED"
+msgstr "Passage imparato: {name}\n{description}"
+
+msgid "UI.BESTIARY.TITLE"
+msgstr "Bestiario"
+
+msgid "UI.BESTIARY.CLOSE"
+msgstr "[{key}] chiudi"
+
+msgid "UI.BESTIARY.EMPTY"
+msgstr "Le pagine sono vuote. Va' a guardare."
+
+msgid "UI.BESTIARY.HELP"
+msgstr "Aiuto"
+
+msgid "UI.BESTIARY.HELP_EMPTY"
+msgstr "Ancora niente da ricordare."
+
+msgid "UI.BESTIARY.LANGUAGE"
+msgstr "Lingua: {name}"
+
+msgid "HINT.COMFORT"
+msgstr "{key}: nel libro ci sono le opzioni di comodità, se ti servono"
+
+msgid "UI.HUD.CREATURE_FLED"
+msgstr "Il {creature} torna di corsa nella sua tana."
+
+msgid "UI.BESTIARY.COMFORT"
+msgstr "Comodità"
+
+msgid "UI.PRESETS.TITLE"
+msgstr "Prima di partire"
+
+msgid "UI.PRESETS.NOTE"
+msgstr "Attiva quello che ti aiuta. Puoi cambiare tutto dopo, dal libro."
+
+msgid "UI.PRESETS.SIGHT"
+msgstr "Vista: niente lampi forti, pause più brevi sui colpi"
+
+msgid "UI.PRESETS.HEARING"
+msgstr "Udito: i suoni importanti scritti sullo schermo"
+
+msgid "UI.PRESETS.MOTION"
+msgstr "Movimento: niente scosse, niente colpi di camera, niente rallentatore"
+
+msgid "UI.PRESETS.START"
+msgstr "Inizia"
+
+msgid "UI.PRESETS.KEEP_DEFAULT"
+msgstr "Lascia com'è"

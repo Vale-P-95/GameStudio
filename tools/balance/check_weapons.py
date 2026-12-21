@@ -158,11 +158,22 @@ def economy(cat: dict) -> list[str]:
     issues = []
     e = cat["economy"]
     f = e["faucets_per_land"]
+    pr = cat.get("page_rewards")
     base = f["sell_materials"]["value_per_land"] + f["side_quests"]["value_per_land"] + f["found_purses"]["value_per_land"]
-    pages = 5 * f["page_pay"]["value"]
+    if pr:
+        m = pr["model"]
+        n_pages = m["pages_per_land"]
+        pages = n_pages * pr["catalogued"]["coins"]
+        n_complete = round(n_pages * m["complete_share"])
+        discount = min(n_complete, pr["complete"]["discount_max_pages"]) * pr["complete"]["artisan_discount_pct"] / 100
+        free_items = pr["land_complete"]["free_major_items"]
+        print(f"\nMonete per terra ({n_pages} pagine catalogate, {n_complete} complete: sconto {discount:.0%} dall'artigiano)")
+    else:
+        pages = 5 * f["page_pay"]["value"]
+        discount, free_items = 0.0, 0
+        print("\nMonete per terra (5 pagine catalogate per terra, paga per pagina SOSPESA)")
     lo, hi = e["artisan_major_items"]["price_range"]
     up = cat["grades"]["upgrade"]
-    print("\nMonete per terra (5 pagine catalogate per terra, paga per pagina SOSPESA)")
     k = e.get("scale_per_land", 0.0)
     for land in range(1, 8):
         scale = 1 + k * (land - 1)
@@ -170,13 +181,120 @@ def economy(cat: dict) -> list[str]:
         upgrades = sum(u["coins"] for i, u in enumerate(up) if u and u["min_land"] == land) * 3  # head, haft, binding
         travel = 10 * e["prices"]["boatman_travel"]
         spare = income - upgrades - travel
-        major = spare / ((lo + hi) / 2 * scale)
-        print(f"  T{land}: entrate {income}, gradi {upgrades}, viaggi {travel}, resta {spare} = {major:.1f} oggetti maggiori")
+        price = (lo + hi) / 2 * scale
+        major = spare / price
+        with_pages = spare / (price * (1 - discount))
+        line = f"  T{land}: entrate {income}, gradi {upgrades}, viaggi {travel}, resta {spare} = {major:.1f} oggetti maggiori"
+        if pr:
+            line += f", {with_pages:.1f} con lo sconto, {with_pages + free_items:.1f} a terra completa"
+        print(line)
         if major >= 2.5:
             issues.append(f"terra {land}: si comprano quasi tutti gli oggetti maggiori, la scelta sparisce")
         if major < 0.5 and land > 1:
             issues.append(f"terra {land}: non resta nulla per gli oggetti maggiori")
+        if pr and with_pages + free_items > e["artisan_major_items"]["per_land"][1]:
+            issues.append(f"terra {land}: a terra completa si comprano più oggetti maggiori di quanti l'artigiano ne abbia")
     return issues
+
+
+def coat_check(cat: dict) -> list[str]:
+    """Bound coat: every grade and variant is craftable in its land, reductions grow, none passes the cap."""
+    out = []
+    coat = cat.get("coat")
+    if not coat:
+        return out
+    mats = {m["id"]: m["land"] for m in cat["materials"]}
+    print("\nMantello rilegato")
+    prev = -1
+    for g in coat["grades"]:
+        print(f"  grado {g['grade']}: -{g['damage_reduction_pct']}% danno, dalla terra {g['min_land']}")
+        if g["damage_reduction_pct"] <= prev:
+            out.append(f"mantello grado {g['grade']}: la riduzione non cresce")
+        prev = g["damage_reduction_pct"]
+        for m in g["materials"]:
+            if m not in mats or mats[m] > g["min_land"]:
+                out.append(f"mantello grado {g['grade']}: materiale {m} non disponibile entro la terra {g['min_land']}")
+    if prev > 25:
+        out.append(f"mantello: riduzione massima {prev}% oltre il 25%")
+    for v in coat["variants"]:
+        print(f"  variante {v['id']:8} dalla terra {v['land']}: {v['text']}")
+        for m in v["materials"]:
+            if m not in mats or mats[m] > v["land"]:
+                out.append(f"mantello {v['id']}: materiale {m} non disponibile entro la terra {v['land']}")
+    return out
+
+
+def _breakable_parts(enc: dict) -> int:
+    parts = {pt["id"] for pt in enc.get("parts", []) if pt.get("breakable")}
+    parts |= {r["part"] for ln in enc.get("lines", []) for r in ln["routes"] if r.get("part")}
+    return len(parts)
+
+
+def _matches(enc: dict, rule: str) -> bool:
+    """True when the creature satisfies every comma term; '|' means either side."""
+    for term in rule.split(","):
+        ok = False
+        for alt in term.split("|"):
+            key, _, val = alt.partition("=") if "=" in alt else alt.partition(">=")
+            if alt == "boss":
+                ok = ok or bool(enc.get("boss"))
+            elif alt.startswith("parts>="):
+                ok = ok or _breakable_parts(enc) >= int(alt.split(">=")[1])
+            elif ">=" in alt:
+                k, v = alt.split(">=")
+                ok = ok or enc.get(k, 0) >= float(v)
+            elif key == "trait":
+                ok = ok or val in enc.get("traits", [])
+            else:
+                ok = ok or str(enc.get(key)) == val
+        if not ok:
+            return False
+    return True
+
+
+def progression(cat: dict, root: Path) -> list[str]:
+    """Bench reads the page: graft needs a written line or an outcome; family moves come with a page."""
+    out = []
+    prog = cat.get("progression")
+    if not prog:
+        return out
+    encs = []
+    for i, f in enumerate(prog["encounter_files"]):
+        for enc in json.loads((root / f).read_text(encoding="utf-8"))["encounters"]:
+            enc["_land"] = enc.get("land", i + 1)
+            encs.append(enc)
+    by_id = {e["id"]: e for e in encs}
+    print("\nIl banco legge la pagina (innesti da creatura)")
+    for g in cat["grafts"]:
+        for key in ("needs_line", "needs_outcome"):
+            if key not in g:
+                continue
+            cid, _, ref = g[key].partition(".")
+            enc = by_id.get(cid)
+            pool = [ln["id"] for ln in enc.get("lines", [])] if enc and key == "needs_line" else \
+                   [o["id"] for o in enc.get("outcomes", [])] if enc else []
+            state = "ok" if ref in pool else "MANCA"
+            print(f"  {g['id']:24} {key:13} {g[key]:22} {state}")
+            if ref not in pool:
+                out.append(f"{g['id']}: {key} {g[key]} non esiste nei dati degli incontri")
+        if g["source"] == "trace" and g["id"].split("_")[1] in by_id and "needs_line" not in g:
+            out.append(f"{g['id']}: innesto da traccia di creatura senza needs_line")
+    print("\nMossa speciale di famiglia: prima pagina completa che la sblocca")
+    for f in cat["families"]:
+        u = f.get("special_unlock", {})
+        if u.get("from_start"):
+            print(f"  {f['id']:9} dall'inizio")
+            continue
+        first = next((e for e in encs if _matches(e, u["rule"])), None)
+        where = f"{first['id']} (terra {first['_land']})" if first else "nessuna creatura nei dati di oggi"
+        print(f"  {f['id']:9} {u['rule']:24} {where}")
+        if not first and f["land"] <= len(prog["encounter_files"]):
+            out.append(f"{f['id']}: nessuna creatura della sua terra o prima sblocca la mossa speciale")
+        elif first and first["_land"] > f["land"]:
+            out.append(f"{f['id']}: la mossa arriva solo nella terra {first['_land']}, dopo la famiglia (terra {f['land']})")
+    slots = prog["margin_slots_at_complete_pages"]
+    print(f"\nSlot di margine a {', '.join(map(str, slots))} pagine complete (base 3)")
+    return out
 
 
 def main() -> int:
@@ -191,6 +309,8 @@ def main() -> int:
     print()
     issues += caps_check(cat)
     issues += economy(cat)
+    issues += progression(cat, Path(__file__).resolve().parents[2])
+    issues += coat_check(cat)
     print("\nOsservazioni fuori range:" if issues else "\nNessuna osservazione fuori range.")
     for i in issues:
         print("  - " + i)

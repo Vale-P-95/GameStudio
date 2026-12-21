@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/gameplay/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://src/gameplay/combat/combat_feedback.gd" id="2_feedback"]
+[ext_resource type="PackedScene" path="res://src/gameplay/creatures/tarantasio/tarantasio.tscn" id="3_tara"]
+[ext_resource type="Script" path="res://src/ui/hud/hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://src/ui/bestiary/bestiary_panel.gd" id="5_book"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/tarantasio/thin_flats.gd" id="6_flats"]
+[ext_resource type="Script" path="res://src/gameplay/onboarding/hint_director.gd" id="7_hints"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.5, 0.56, 0.6, 1)
+sky_horizon_color = Color(0.74, 0.74, 0.66, 1)
+ground_horizon_color = Color(0.74, 0.74, 0.66, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+tonemap_mode = 4
+fog_enabled = true
+fog_density = 0.006
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.42, 0.4, 0.3, 1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_water"]
+transparency = 1
+albedo_color = Color(0.22, 0.32, 0.3, 0.7)
+roughness = 0.1
+
+[sub_resource type="PlaneMesh" id="Mesh_water"]
+size = Vector2(120, 70)
+
+[sub_resource type="StandardMaterial3D" id="Mat_flats"]
+albedo_color = Color(0.3, 0.25, 0.18, 1)
+roughness = 0.4
+
+[sub_resource type="PlaneMesh" id="Mesh_flats"]
+size = Vector2(24, 16)
+
+[sub_resource type="BoxShape3D" id="Shape_flats"]
+size = Vector3(24, 4, 16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wreck"]
+albedo_color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="SinkArena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Ground" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(160, 1, 160)
+material = SubResource("Mat_ground")
+
+[node name="Water" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -30)
+mesh = SubResource("Mesh_water")
+surface_material_override/0 = SubResource("Mat_water")
+
+[node name="WreckA" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, -12, 0.6, 4)
+use_collision = true
+size = Vector3(3, 1.2, 9)
+material = SubResource("Mat_wreck")
+
+[node name="WreckB" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 12, 0.6, -2)
+use_collision = true
+size = Vector3(3, 1.2, 9)
+material = SubResource("Mat_wreck")
+
+[node name="ThinFlats" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 18)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("6_flats")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ThinFlats"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("Shape_flats")
+
+[node name="Mud" type="MeshInstance3D" parent="ThinFlats"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_flats")
+surface_material_override/0 = SubResource("Mat_flats")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 14)
+
+[node name="CombatFeedback" type="Node" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("2_feedback")
+camera = NodePath("../Player/CameraRig/MainCamera")
+
+[node name="Creatures" type="Node3D" parent="."]
+
+[node name="Tarantasio" parent="Creatures" instance=ExtResource("3_tara")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.1, -18)
+
+[node name="Hud" type="CanvasLayer" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("4_hud")
+player = NodePath("../Player")
+
+[node name="BestiaryPanel" type="CanvasLayer" parent="."]
+script = ExtResource("5_book")
+
+[node name="HintDirector" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("7_hints")
+player = NodePath("../Player")

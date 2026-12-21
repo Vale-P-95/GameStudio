@@ -1,0 +1,90 @@
+# The Last Word of the Bestiary: UI text (en).
+# Keys follow AREA.ENTITY.FIELD (docs/tech/localizzazione.md, section 3).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "HINT.MOVE"
+msgstr "{key}: move"
+
+msgid "HINT.OPEN_PAGE"
+msgstr "{key}: open the page"
+
+msgid "HINT.JUMP"
+msgstr "{key}: jump"
+
+msgid "HINT.LOCK_ON"
+msgstr "{key}: lock on"
+
+msgid "HINT.GUARD"
+msgstr "{key}: guard, tap as it lands"
+
+msgid "HINT.DODGE"
+msgstr "{key}: dodge"
+
+msgid "HINT.FORMULA"
+msgstr "Hold {key}: speak the words"
+
+msgid "UI.HUD.FORMULA_PROMPT"
+msgstr "Hold [{key}] to speak the formula"
+
+msgid "UI.HUD.FORMULA_SPEAKING"
+msgstr "Speaking the formula..."
+
+msgid "UI.HUD.NEW_LINE"
+msgstr "{creature}, new line:\n{line}"
+
+msgid "UI.HUD.BACK_ON_PAGE"
+msgstr "{creature} is back on its page."
+
+msgid "UI.HUD.PASSAGE_LEARNED"
+msgstr "Passage learned: {name}\n{description}"
+
+msgid "UI.BESTIARY.TITLE"
+msgstr "Bestiary"
+
+msgid "UI.BESTIARY.CLOSE"
+msgstr "[{key}] close"
+
+msgid "UI.BESTIARY.EMPTY"
+msgstr "The pages are empty. Go and look."
+
+msgid "UI.BESTIARY.HELP"
+msgstr "Help"
+
+msgid "UI.BESTIARY.HELP_EMPTY"
+msgstr "Nothing to remember yet."
+
+msgid "UI.BESTIARY.LANGUAGE"
+msgstr "Language: {name}"
+
+msgid "HINT.COMFORT"
+msgstr "{key}: the book has comfort settings, if you want them"
+
+msgid "UI.HUD.CREATURE_FLED"
+msgstr "The {creature} runs back to its lair."
+
+msgid "UI.BESTIARY.COMFORT"
+msgstr "Comfort"
+
+msgid "UI.PRESETS.TITLE"
+msgstr "Before you go"
+
+msgid "UI.PRESETS.NOTE"
+msgstr "Turn on what helps. Everything can be changed later from the book."
+
+msgid "UI.PRESETS.SIGHT"
+msgstr "Sight: no bright flashes, shorter freezes on hits"
+
+msgid "UI.PRESETS.HEARING"
+msgstr "Hearing: important sounds written on screen"
+
+msgid "UI.PRESETS.MOTION"
+msgstr "Motion: no shaking, no camera punches, no slow motion"
+
+msgid "UI.PRESETS.START"
+msgstr "Start"
+
+msgid "UI.PRESETS.KEEP_DEFAULT"
+msgstr "Keep default"

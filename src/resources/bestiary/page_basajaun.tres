@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_bells_0"]
+script = ExtResource("route")
+kind = 0
+key = &"bells_without_wind"
+where = "pascoli alti: tutto il gregge suona insieme e non c'è vento"
+
+[sub_resource type="Resource" id="route_bells_1"]
+script = ExtResource("route")
+kind = 3
+key = &"cd_shepherd"
+where = "il pastore dei pascoli alti"
+
+[sub_resource type="Resource" id="line_bells"]
+script = ExtResource("line")
+id = &"bells"
+text = "When he is near, the sheep shake their bells."
+category = 2
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_bells_0"), SubResource("route_bells_1")])
+reveals = Array[StringName]([&"sense:bell_direction"])
+
+[sub_resource type="Resource" id="route_storm_cry_0"]
+script = ExtResource("route")
+kind = 0
+key = &"cry_before_rain"
+where = "sul pendio: un grido enorme, e mezzo minuto dopo la pioggia"
+
+[sub_resource type="Resource" id="route_storm_cry_1"]
+script = ExtResource("route")
+kind = 3
+key = &"cd_shepherd"
+where = "il pastore dei pascoli alti"
+
+[sub_resource type="Resource" id="line_storm_cry"]
+script = ExtResource("line")
+id = &"storm_cry"
+text = "He cries out before the storm and the wolf, to warn the herders."
+category = 2
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_storm_cry_0"), SubResource("route_storm_cry_1")])
+reveals = Array[StringName]([&"sense:storm_warning_30s", &"map_hint:shelters"])
+
+[sub_resource type="Resource" id="route_crafts_0"]
+script = ExtResource("route")
+kind = 3
+key = &"cd_shepherd_tale"
+where = "il pastore, la sera, se Wren chiede da dove viene il grano"
+
+[sub_resource type="Resource" id="route_crafts_1"]
+script = ExtResource("route")
+kind = 0
+key = &"cave_tools"
+where = "in fondo alla grotta: attrezzi antichissimi e un sacco di semi"
+
+[sub_resource type="Resource" id="line_crafts"]
+script = ExtResource("line")
+id = &"crafts"
+text = "Once only the basajaun knew how to sow wheat and work iron. A man tricked them and carried the secrets away."
+category = 4
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_crafts_0"), SubResource("route_crafts_1")])
+reveals = Array[StringName]([&"prompt:trial:ask_not_take"])
+
+[sub_resource type="Resource" id="note_bells_without_wind"]
+script = ExtResource("note")
+id = &"bells_without_wind"
+text = "pascoli alti: tutto il gregge suona insieme e non c'è vento"
+
+[sub_resource type="Resource" id="note_cry_before_rain"]
+script = ExtResource("note")
+id = &"cry_before_rain"
+text = "sul pendio: un grido enorme, e mezzo minuto dopo la pioggia"
+
+[sub_resource type="Resource" id="note_cave_tools"]
+script = ExtResource("note")
+id = &"cave_tools"
+text = "in fondo alla grotta: attrezzi antichissimi e un sacco di semi"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "The lord of the wood: a giant covered in long hair, who lives in the mountain forests and caves and moves unseen. He watches over the flocks, and cries out to warn the herders before a storm or a wolf, and the sheep shake their bells when he is near. Once only the basajaunak knew how to sow wheat and work iron. A clever man went to their cave, tricked them, and ran off with the seeds and the secrets of the crafts. Since then people know how to work the land."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"basajaun"
+display_name = "Basajaun"
+as_found = "Watches."
+lines = Array[ExtResource("line")]([SubResource("line_bells"), SubResource("line_storm_cry"), SubResource("line_crafts")])
+notes = Array[ExtResource("note")]([SubResource("note_bells_without_wind"), SubResource("note_cry_before_rain"), SubResource("note_cave_tools")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Basajaun: the 'lord of the forest' of Basque mythology, guardian of flocks and keeper of the crafts that a man stole from him, recorded by José Miguel de Barandiarán."

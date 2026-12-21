@@ -4,6 +4,11 @@
 ## Prototype: the page shows As found in living ink, the seen lines in
 ## common ink, blank space for lines still missing and the Passage once the
 ## creature is back. Opens with the "bestiary" action and pauses the game.
+## When `catalog` has a page for the creature, the page comes from it
+## (`BestiaryPageText`: categories of missing lines, heard lines, tales);
+## the Notebook button shows the notes owned. The Help button lists the
+## onboarding hints already shown (I-90), and the language button switches
+## the game's language (docs/tech/localizzazione.md, section 4).
 class_name BestiaryPanel
 extends CanvasLayer
 
@@ -15,7 +20,16 @@ const STATE_NAMES := {
 	Bestiary.State.REDACTED: "Redacted",
 }
 
+## Static pages; the slice catalog when left empty.
+@export var catalog: BestiaryCatalog
+
 var _book: PanelContainer
+var _notebook_button: Button
+var _help_button: Button
+var _language_button: Button
+var _comfort_button: Button
+var _close_label: Label
+var _showing_notebook := false
 var _index: ItemList
 var _page: RichTextLabel
 var _ids: Array[StringName] = []
@@ -24,6 +38,8 @@ var _ids: Array[StringName] = []
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
+	if catalog == null:
+		catalog = load("res://src/resources/bestiary/slice_catalog.tres")
 	_build()
 	_book.visible = false
 
@@ -59,8 +75,16 @@ func refresh() -> void:
 		var data := GameSession.data.get_creature(id)
 		_ids.append(id)
 		_index.add_item(data.display_name)
+	if catalog != null:
+		for page in catalog.pages:
+			var id := page.creature_id
+			var known := GameSession.bestiary.state_of(id) != Bestiary.State.UNKNOWN
+			known = known or not GameSession.bestiary.heard_of(id).is_empty()
+			if known and not _ids.has(id):
+				_ids.append(id)
+				_index.add_item(page.display_name)
 	if _ids.is_empty():
-		_page.text = "[i]The pages are empty. Go and look.[/i]"
+		_page.text = "[i]%s[/i]" % tr("UI.BESTIARY.EMPTY")
 		return
 	_index.select(0)
 	show_page(_ids[0])
@@ -68,7 +92,76 @@ func refresh() -> void:
 
 ## Writes the page of creature `id` on the right side.
 func show_page(id: StringName) -> void:
+	_showing_notebook = false
+	_notebook_button.text = tr("Notebook")
+	var page: BestiaryPage = catalog.page(id) if catalog != null else null
+	if page != null:
+		_page.text = BestiaryPageText.page_bbcode(page, GameSession.bestiary)
+		var state := GameSession.bestiary.state_of(id)
+		var data := GameSession.data.get_creature(id)
+		if state >= Bestiary.State.CATALOGUED and data != null and data.passage != null:
+			_page.text += (
+				"\n[color=#%s][b]Passage: %s[/b][/color]\n%s\n"
+				% [
+					UiPalette.GOLD.to_html(false),
+					data.passage.display_name,
+					data.passage.description
+				]
+			)
+		return
 	_page.text = page_bbcode(GameSession.data.get_creature(id), GameSession.bestiary)
+
+
+## Switches the right side between the selected page and the notebook.
+func toggle_notebook() -> void:
+	if _showing_notebook:
+		var selected := _index.get_selected_items()
+		if not selected.is_empty():
+			show_page(_ids[selected[0]])
+		return
+	_showing_notebook = true
+	_notebook_button.text = tr("Pages")
+	_page.text = BestiaryPageText.notebook_bbcode(catalog, GameSession.bestiary)
+
+
+## Shows the help page: every hint already shown, one per line.
+func show_help() -> void:
+	_showing_notebook = false
+	_page.text = help_bbcode(GameSession.hints, tr)
+
+
+## BBCode for the help page. Static so tests can check it without a scene.
+static func help_bbcode(book: HintBook, translate: Callable) -> String:
+	var out := "[font_size=30]%s[/font_size]\n\n" % translate.call("UI.BESTIARY.HELP")
+	var seen := book.help_page()
+	if seen.is_empty():
+		return out + "[i]%s[/i]" % translate.call("UI.BESTIARY.HELP_EMPTY")
+	for hint in seen:
+		out += "%s\n\n" % hint.text(translate)
+	return out
+
+
+func _on_comfort_pressed() -> void:
+	var screen := GameSession.open_presets()
+	screen.closed.connect(func() -> void: get_tree().paused = is_open())
+
+
+func _on_language_pressed() -> void:
+	GameSession.language.cycle()
+	_update_language_button()
+
+
+func _update_language_button() -> void:
+	var language := GameSession.language
+	var label := tr("UI.BESTIARY.LANGUAGE")
+	_language_button.text = label.format({"name": language.display_name(language.current())})
+	var close := tr("UI.BESTIARY.CLOSE")
+	_close_label.text = close.format({"key": HintData.key_label(&"bestiary")})
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _language_button != null:
+		_update_language_button()
 
 
 ## BBCode for one page. Static so tests can check it without a scene.
@@ -115,7 +208,7 @@ func _build() -> void:
 	left.custom_minimum_size.x = 260
 	spread.add_child(left)
 	var title := Label.new()
-	title.text = "Bestiary"
+	title.text = "UI.BESTIARY.TITLE"
 	title.add_theme_font_size_override("font_size", 34)
 	title.add_theme_color_override("font_color", UiPalette.SEPIA)
 	left.add_child(title)
@@ -127,10 +220,30 @@ func _build() -> void:
 	_index.add_theme_font_size_override("font_size", 22)
 	_index.item_selected.connect(func(i: int) -> void: show_page(_ids[i]))
 	left.add_child(_index)
-	var hint := Label.new()
-	hint.text = "[M] close"
+	_notebook_button = Button.new()
+	_notebook_button.text = tr("Notebook")
+	_notebook_button.focus_mode = Control.FOCUS_ALL
+	_notebook_button.pressed.connect(toggle_notebook)
+	left.add_child(_notebook_button)
+	_help_button = Button.new()
+	_help_button.text = "UI.BESTIARY.HELP"
+	_help_button.focus_mode = Control.FOCUS_ALL
+	_help_button.pressed.connect(show_help)
+	left.add_child(_help_button)
+	_language_button = Button.new()
+	_language_button.focus_mode = Control.FOCUS_ALL
+	_language_button.pressed.connect(_on_language_pressed)
+	left.add_child(_language_button)
+	_comfort_button = Button.new()
+	_comfort_button.text = "UI.BESTIARY.COMFORT"
+	_comfort_button.focus_mode = Control.FOCUS_ALL
+	_comfort_button.pressed.connect(_on_comfort_pressed)
+	left.add_child(_comfort_button)
+	_close_label = Label.new()
+	var hint := _close_label
 	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)
 	left.add_child(hint)
+	_update_language_button()
 
 	var fold := VSeparator.new()
 	spread.add_child(fold)

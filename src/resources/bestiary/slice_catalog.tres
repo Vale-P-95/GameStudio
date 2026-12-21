@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BestiaryCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_catalog.gd" id="catalog"]
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Resource" path="res://src/resources/bestiary/page_hodag.tres" id="p_hodag"]
+[ext_resource type="Resource" path="res://src/resources/bestiary/page_kappa.tres" id="p_kappa"]
+[ext_resource type="Resource" path="res://src/resources/bestiary/page_tarantasio.tres" id="p_tarantasio"]
+
+[resource]
+script = ExtResource("catalog")
+pages = Array[ExtResource("page")]([ExtResource("p_hodag"), ExtResource("p_kappa"), ExtResource("p_tarantasio")])

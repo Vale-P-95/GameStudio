@@ -1,0 +1,26 @@
+{
+ "source": "design/art/stillmere-bibbia-visiva.md, sezione 3 (D-032)",
+ "presets": {
+  "dawn_fog":      {"moment": 1,  "light_color": "#FFD9A8", "energy": 0.9,  "rot_x": -12, "rot_y": 40,  "ambient_color": "#C9D3CE", "ambient_energy": 0.9,  "fog_color": "#B9C6C2", "fog_density": 0.012},
+  "morning_lift":  {"moment": 2,  "light_color": "#FFE9C4", "energy": 1.2,  "rot_x": -28, "rot_y": 55,  "ambient_color": "#BFD0D0", "ambient_energy": 1.0,  "fog_color": "#BFCBC8", "fog_density": 0.008},
+  "morning_hodag": {"moment": 3,  "light_color": "#FFF1D6", "energy": 1.4,  "rot_x": -38, "rot_y": 70,  "ambient_color": "#B9CDD2", "ambient_energy": 1.0,  "fog_color": "#C4D0CC", "fog_density": 0.005},
+  "evening_fire":  {"moment": 4,  "light_color": "#FFB070", "energy": 1.0,  "rot_x": -8,  "rot_y": 250, "ambient_color": "#8E8FA6", "ambient_energy": 0.7,  "fog_color": "#A9A4A8", "fog_density": 0.010},
+  "morning_woods": {"moment": 5,  "light_color": "#FFE8C0", "energy": 1.3,  "rot_x": -30, "rot_y": 60,  "ambient_color": "#BCCFC4", "ambient_energy": 1.0,  "fog_color": "#C0CCC4", "fog_density": 0.006},
+  "sunset_ford":   {"moment": 6,  "light_color": "#FF9E5E", "energy": 1.1,  "rot_x": -6,  "rot_y": 265, "ambient_color": "#B09A9C", "ambient_energy": 0.8,  "fog_color": "#B7A59F", "fog_density": 0.009},
+  "dusk":          {"moment": 7,  "light_color": "#E8A27C", "energy": 0.6,  "rot_x": -3,  "rot_y": 270, "ambient_color": "#7E86A0", "ambient_energy": 0.6,  "fog_color": "#8E93A3", "fog_density": 0.014},
+  "overcast":      {"moment": 9,  "light_color": "#E8E4D8", "energy": 0.7,  "rot_x": -45, "rot_y": 120, "ambient_color": "#A9B3B0", "ambient_energy": 0.9,  "fog_color": "#B5BDB8", "fog_density": 0.010},
+  "tarantasio":    {"moment": 10, "light_color": "#E5E0A8", "energy": 0.55, "rot_x": -60, "rot_y": 100, "ambient_color": "#B9B58A", "ambient_energy": 0.85, "fog_color": "#B3AE72", "fog_density": 0.016},
+  "evening_lanterns": {"moment": 11, "light_color": "#9AA6C4", "energy": 0.4, "rot_x": -4, "rot_y": 255, "ambient_color": "#4C5878", "ambient_energy": 0.5, "fog_color": "#59627C", "fog_density": 0.013},
+  "night":         {"moment": 12, "light_color": "#7F90C0", "energy": 0.2,  "rot_x": -30, "rot_y": 200, "ambient_color": "#2A3452", "ambient_energy": 0.45, "fog_color": "#313B58", "fog_density": 0.010}
+ },
+ "scene_presets": {
+  "s1_landing": "dawn_fog", "s1_road_page": "dawn_fog",
+  "s1_tracks_found": "morning_lift", "s1_smell_found": "morning_lift", "s1_bellow_heard": "morning_lift",
+  "s1_first_wound": "morning_hodag", "s1_binding": "morning_hodag",
+  "s1_rest": "evening_fire", "s4_end": "evening_fire",
+  "s2_wild_man": "morning_woods", "s2_wild_man_catalogue": "morning_woods", "s4_wild_man_catalogue": "morning_woods",
+  "s2_ford": "sunset_ford", "s2_kappa": "sunset_ford", "s2_kappa_after_fight": "sunset_ford",
+  "s3_letter": "overcast", "s4_gran": "overcast",
+  "s4_binding": "tarantasio"
+ }
+}

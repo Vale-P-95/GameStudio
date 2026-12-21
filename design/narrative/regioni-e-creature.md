@@ -14,7 +14,7 @@ Fase 4 del piano di sviluppo: sette terre, una per ambiente del bestiario. Ognun
 | Il Floe | Terre gelate | La doppia natura | Akhlut | Inseguimento |
 | Scrivenhold | Città e notte | L’ordine che ammala | Nue, poi l’Autore | Combattimento, poi riscrittura |
 
-Ogni scheda qui sotto ha la stessa forma: il luogo, il conflitto, la pagina tagliata, il racconto intero, la soluzione e cosa cambia quando il Custode ritrova la sua pagina.
+Ogni scheda qui sotto ha la stessa forma: il luogo, il conflitto, la pagina tagliata, il racconto intero, la soluzione e cosa cambia quando il Warden ritrova la sua pagina.
 
 ## Stillmere
 
@@ -146,7 +146,7 @@ La capitale della Cancelleria: mura, archivi, palazzi, vicoli. Di notte la citt�
 | Lamassu | Tori alati dal volto umano, sempre in coppia ai lati delle porte. Vegliano su chi entra e chi esce e non attaccano mai senza motivo | Prova: passa chi non minaccia la città. Con una pagina intera in mano, il protagonista passa |
 | Nue | Si posa di notte sui tetti delle grandi dimore e con il suo verso fa ammalare. Preghiere e medicine non servono | Combattimento sui tetti, poi va sciolta la correzione |
 | L’Autore | Uno scrivano che si è scritto “giusto, eterno, senza errore” | Riscrittura, riga per riga |
-| Nunda | Nella città di un re viveva un piccolo gatto. Crebbe ogni giorno, mangiò gli animali, poi le persone, finché la città rimase vuota | Ultimo combattimento, quando all’Autore torna la paura |
+| Nunda | Nella città di un re viveva un piccolo gatto. Crebbe ogni giorno, mangiò gli animali, poi le persone, finché la città si spopolò, tra il terrore | Ultimo combattimento, quando all’Autore torna la paura |
 
 **Altre creature della città e della notte.** Nei villaggi di tutte le terre, di notte: munaciello (ambiguo, lascia monete a chi gli è simpatico), baku (benevolo, mangia gli incubi ma va chiamato con misura), cadejo (ambiguo, il bianco protegge chi cammina solo), banshee (ambigua, annuncia una morte ma non la porta).
 

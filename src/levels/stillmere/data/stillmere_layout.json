@@ -1,0 +1,2167 @@
+{
+ "schema": 1,
+ "units": "metri",
+ "axes": "X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
+ "terrain": {
+  "size_m": 1536,
+  "region_size": 256,
+  "regions": "6 x 6",
+  "vertex_spacing": 1.0,
+  "height_range": [
+   -6.0,
+   60.0
+  ],
+  "r16_file": "stillmere_height.r16",
+  "r16_format": "uint16 little-endian, righe da nord (z=-768) a sud, colonne da ovest (x=-768) a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)",
+  "import_position": [
+   -768,
+   0,
+   -768
+  ],
+  "water_level_y": 0.0
+ },
+ "lake": {
+  "c": [
+   100.0,
+   -60.0
+  ],
+  "a": 330.0,
+  "b": 240.0
+ },
+ "hollow": {
+  "c": [
+   40.0,
+   -40.0
+  ],
+  "r_deep": 55.0
+ },
+ "slice_polygon": [
+  [
+   -560,
+   -270
+  ],
+  [
+   -330,
+   -270
+  ],
+  [
+   -235,
+   -130
+  ],
+  [
+   -60,
+   -190
+  ],
+  [
+   260,
+   -190
+  ],
+  [
+   400,
+   -40
+  ],
+  [
+   400,
+   235
+  ],
+  [
+   -100,
+   600
+  ],
+  [
+   -560,
+   600
+  ]
+ ],
+ "paths": {
+  "archive_road": {
+   "kind": "road",
+   "slice": true,
+   "length_m": 527,
+   "pts": [
+    [
+     -140,
+     600
+    ],
+    [
+     -140,
+     520
+    ],
+    [
+     -145,
+     442
+    ],
+    [
+     -165,
+     340
+    ],
+    [
+     -190,
+     230
+    ],
+    [
+     -215,
+     130
+    ],
+    [
+     -235,
+     85
+    ]
+   ]
+  },
+  "shore_road": {
+   "kind": "road",
+   "slice": true,
+   "length_m": 686,
+   "pts": [
+    [
+     -215,
+     118
+    ],
+    [
+     -150,
+     175
+    ],
+    [
+     -60,
+     215
+    ],
+    [
+     40,
+     230
+    ],
+    [
+     110,
+     207
+    ],
+    [
+     150,
+     190
+    ],
+    [
+     230,
+     172
+    ],
+    [
+     320,
+     118
+    ],
+    [
+     395,
+     58
+    ]
+   ]
+  },
+  "ford_road": {
+   "kind": "road",
+   "slice": true,
+   "length_m": 114,
+   "pts": [
+    [
+     40,
+     228
+    ],
+    [
+     38,
+     290
+    ],
+    [
+     25,
+     340
+    ]
+   ]
+  },
+  "drove_road": {
+   "kind": "road",
+   "slice": false,
+   "length_m": 328,
+   "pts": [
+    [
+     25,
+     345
+    ],
+    [
+     80,
+     420
+    ],
+    [
+     150,
+     520
+    ],
+    [
+     230,
+     600
+    ]
+   ]
+  },
+  "keep_road": {
+   "kind": "road",
+   "slice": false,
+   "length_m": 500,
+   "pts": [
+    [
+     395,
+     58
+    ],
+    [
+     440,
+     -40
+    ],
+    [
+     455,
+     -200
+    ],
+    [
+     440,
+     -380
+    ],
+    [
+     430,
+     -430
+    ]
+   ]
+  },
+  "woods_path": {
+   "kind": "trail",
+   "slice": true,
+   "length_m": 269,
+   "pts": [
+    [
+     -235,
+     105
+    ],
+    [
+     -265,
+     150
+    ],
+    [
+     -310,
+     205
+    ],
+    [
+     -355,
+     258
+    ],
+    [
+     -410,
+     308
+    ]
+   ]
+  },
+  "deer_trail": {
+   "kind": "tracking",
+   "slice": true,
+   "length_m": 520,
+   "pts": [
+    [
+     -410,
+     312
+    ],
+    [
+     -385,
+     360
+    ],
+    [
+     -340,
+     415
+    ],
+    [
+     -250,
+     438
+    ],
+    [
+     -145,
+     442
+    ],
+    [
+     -60,
+     425
+    ],
+    [
+     -10,
+     392
+    ],
+    [
+     20,
+     352
+    ]
+   ]
+  },
+  "cutwoods_boardwalk": {
+   "kind": "boardwalk",
+   "slice": true,
+   "length_m": 247,
+   "pts": [
+    [
+     -250,
+     32
+    ],
+    [
+     -295,
+     5
+    ],
+    [
+     -335,
+     -35
+    ],
+    [
+     -370,
+     -80
+    ],
+    [
+     -395,
+     -125
+    ],
+    [
+     -410,
+     -150
+    ]
+   ]
+  },
+  "spit_boardwalk": {
+   "kind": "boardwalk",
+   "slice": true,
+   "length_m": 62,
+   "pts": [
+    [
+     150,
+     190
+    ],
+    [
+     150,
+     160
+    ],
+    [
+     150,
+     128
+    ]
+   ]
+  },
+  "landing_dock": {
+   "kind": "boardwalk",
+   "slice": true,
+   "length_m": 52,
+   "pts": [
+    [
+     -232,
+     72
+    ],
+    [
+     -205,
+     72
+    ],
+    [
+     -180,
+     70
+    ]
+   ]
+  },
+  "mill_creek_path": {
+   "kind": "trail",
+   "slice": false,
+   "length_m": 229,
+   "pts": [
+    [
+     -410,
+     -150
+    ],
+    [
+     -470,
+     -230
+    ],
+    [
+     -520,
+     -300
+    ],
+    [
+     -545,
+     -335
+    ]
+   ]
+  },
+  "punt_lane": {
+   "kind": "punt",
+   "slice": true,
+   "length_m": 313,
+   "pts": [
+    [
+     -180,
+     72
+    ],
+    [
+     -110,
+     95
+    ],
+    [
+     -40,
+     125
+    ],
+    [
+     50,
+     150
+    ],
+    [
+     120,
+     145
+    ]
+   ]
+  },
+  "old_goat_path": {
+   "kind": "shortcut",
+   "slice": true,
+   "length_m": 237,
+   "pts": [
+    [
+     -410,
+     308
+    ],
+    [
+     -370,
+     240
+    ],
+    [
+     -300,
+     160
+    ],
+    [
+     -262,
+     125
+    ]
+   ]
+  }
+ },
+ "stream": {
+  "name": "The Slow",
+  "pts": [
+   [
+    -500,
+    330
+   ],
+   [
+    -430,
+    375
+   ],
+   [
+    -340,
+    415
+   ],
+   [
+    -250,
+    438
+   ],
+   [
+    -145,
+    442
+   ],
+   [
+    -60,
+    425
+   ],
+   [
+    -10,
+    392
+   ],
+   [
+    20,
+    350
+   ],
+   [
+    40,
+    310
+   ],
+   [
+    70,
+    262
+   ],
+   [
+    100,
+    215
+   ],
+   [
+    108,
+    182
+   ]
+  ]
+ },
+ "inkwells": [
+  {
+   "id": "S06i",
+   "creature": "hodag",
+   "x": -448,
+   "y": 0.49,
+   "z": -236,
+   "r": 7,
+   "states": {
+    "alive": "inchiostro nero che si muove piano, filo nero verso la tana (D-042)",
+    "quiet": "dopo il binding: inchiostro fermo, nessun movimento, la creatura e nella pagina"
+   }
+  },
+  {
+   "id": "S08f",
+   "creature": "kappa",
+   "x": 46,
+   "y": -0.12,
+   "z": 304,
+   "r": 7,
+   "states": {
+    "alive": "inchiostro nero che si muove piano, filo nero verso la tana (D-042)",
+    "quiet": "dopo il binding: inchiostro fermo, nessun movimento, la creatura e nella pagina"
+   }
+  },
+  {
+   "id": "S10i",
+   "creature": "tarantasio",
+   "x": 40,
+   "y": -2.62,
+   "z": -40,
+   "r": 12,
+   "states": {
+    "alive": "inchiostro nero che si muove piano, filo nero verso la tana (D-042)",
+    "quiet": "dopo il binding: inchiostro fermo, nessun movimento, la creatura e nella pagina"
+   }
+  }
+ ],
+ "pois": [
+  {
+   "id": "S01",
+   "name": "Road Gate",
+   "zone": "Approach",
+   "phase": "S",
+   "kind": "entry",
+   "x": -140,
+   "z": 590,
+   "r": 10,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Inizio del livello: la strada dall'Archivio entra nella nebbia",
+   "y": 2.47
+  },
+  {
+   "id": "S02",
+   "name": "Plank Bridge",
+   "zone": "Approach",
+   "phase": "S",
+   "kind": "vista",
+   "x": -145,
+   "z": 442,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Primo ponte sul torrente Slow; da qui si vede il bagliore del villaggio",
+   "y": -0.12
+  },
+  {
+   "id": "S03",
+   "name": "Chancery Notice Post",
+   "zone": "Approach",
+   "phase": "S",
+   "kind": "lore",
+   "x": -168,
+   "z": 330,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Chancery notice"
+   ],
+   "note": "Avviso incollato su avvisi piu vecchi",
+   "y": 1.7
+  },
+  {
+   "id": "S03b",
+   "name": "Road Page Stop",
+   "zone": "Approach",
+   "phase": "S",
+   "kind": "quest",
+   "x": -180,
+   "z": 280,
+   "r": 10,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [
+    "s1_road_page"
+   ],
+   "lore": [],
+   "note": "Sosta sulla strada: Wren apre il quaderno e legge la prima pagina (onboarding dei 15 minuti)",
+   "y": 1.69
+  },
+  {
+   "id": "S04a",
+   "name": "Landing Stone and Dock",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "quest",
+   "x": -195,
+   "z": 72,
+   "r": 14,
+   "quests": [
+    "M-01",
+    "M-04"
+   ],
+   "dialogue": [
+    "s1_landing",
+    "s3_letter",
+    "s4_redactor",
+    "s4_choice"
+   ],
+   "lore": [
+    "Stone at the landing",
+    "Boatman's pole",
+    "Black bandage"
+   ],
+   "note": "Cuore del villaggio: arrivo, lettera, barca della Cancelleria",
+   "y": 0.95
+  },
+  {
+   "id": "S04h",
+   "name": "Punt Mooring (village)",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "shortcut",
+   "x": -182,
+   "z": 76,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Partenza del barchino (traversal di Stillmere): barca a pertica fino al santuario, 260 m",
+   "y": 0.78
+  },
+  {
+   "id": "S04b",
+   "name": "Boatmen's Hall",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "lore",
+   "x": -250,
+   "z": 60,
+   "r": 9,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Boatmen's tally",
+    "Fair bill",
+    "Things people say"
+   ],
+   "note": "Stanza unica 8x6 m, facoltativa",
+   "y": 0.95
+  },
+  {
+   "id": "S04c",
+   "name": "Oldest House",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "lore",
+   "x": -270,
+   "z": 88,
+   "r": 8,
+   "quests": [
+    "S-AQ3"
+   ],
+   "dialogue": [],
+   "lore": [
+    "Lintel inscription",
+    "Herder's cheese"
+   ],
+   "note": "Architrave con l'uomo selvatico dipinto",
+   "y": 0.95
+  },
+  {
+   "id": "S04d",
+   "name": "Drying Racks",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "quest",
+   "x": -225,
+   "z": 105,
+   "r": 10,
+   "quests": [
+    "M-04",
+    "S-AQ1"
+   ],
+   "dialogue": [
+    "s4_gran"
+   ],
+   "lore": [
+    "Letter never sent"
+   ],
+   "note": "Pim racconta la versione di Gran",
+   "y": 0.95
+  },
+  {
+   "id": "S04e",
+   "name": "Pim's House",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "lore",
+   "x": -256,
+   "z": 114,
+   "r": 7,
+   "quests": [
+    "S-AQ1"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Finestra illuminata; Gran si sente ma non si vede",
+   "y": 0.95
+  },
+  {
+   "id": "S04f",
+   "name": "Reading Fire (R1)",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "rest",
+   "x": -210,
+   "z": 93,
+   "r": 7,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [
+    "s1_rest",
+    "s4_end"
+   ],
+   "lore": [
+    "Children's rhyme",
+    "The Keeping of Pages"
+   ],
+   "note": "Sosta di lettura = salvataggio. Fuoco accanto alle barche",
+   "y": 0.95
+  },
+  {
+   "id": "S04g",
+   "name": "Reed Whistle Children",
+   "zone": "The Landing",
+   "phase": "S",
+   "kind": "item",
+   "x": -212,
+   "z": 58,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Reed whistle"
+   ],
+   "note": "Bambini con fischietti di canna verde",
+   "y": 0.95
+  },
+  {
+   "id": "S05",
+   "name": "Cut-Woods Boardwalk",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "shortcut",
+   "x": -330,
+   "z": -30,
+   "r": 12,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Passerella; la terza asse e marcia (Pim avvisa)",
+   "y": 0.39
+  },
+  {
+   "id": "S06a",
+   "name": "Boundary Stone",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "lore",
+   "x": -358,
+   "z": -68,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Boundary stone inscription"
+   ],
+   "note": "'it watches you do it'",
+   "y": 0.29
+  },
+  {
+   "id": "S06b",
+   "name": "Gouged Stumps",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "quest",
+   "x": -382,
+   "z": -110,
+   "r": 9,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [
+    "s1_tracks_found"
+   ],
+   "lore": [],
+   "note": "Indizio 1 della pagina dell'hodag: tracce",
+   "y": 0.35
+  },
+  {
+   "id": "S06c",
+   "name": "Reek Vent",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "quest",
+   "x": -405,
+   "z": -148,
+   "r": 10,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [
+    "s1_smell_found"
+   ],
+   "lore": [],
+   "note": "Indizio 2: l'odore (uova e cane bagnato), nube visibile",
+   "y": 0.48
+  },
+  {
+   "id": "S06d",
+   "name": "Woodcutters' Lookout",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "vista",
+   "x": -360,
+   "z": -168,
+   "r": 7,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [
+    "s1_bellow_heard"
+   ],
+   "lore": [],
+   "note": "Indizio 3: il verso; piattaforma a 3 m, vista sulla radura",
+   "y": 0.41
+  },
+  {
+   "id": "S06e",
+   "name": "Cut Clearing (Hodag arena)",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "creature",
+   "x": -425,
+   "z": -178,
+   "r": 38,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [
+    "s1_first_wound",
+    "s1_binding"
+   ],
+   "lore": [],
+   "note": "Arena dell'hodag",
+   "y": 0.55
+  },
+  {
+   "id": "S06f",
+   "name": "Woodcutters' Fire (R4)",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "rest",
+   "x": -345,
+   "z": -100,
+   "r": 6,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Sosta prima dello scontro",
+   "y": 0.27
+  },
+  {
+   "id": "S06g",
+   "name": "Hodag Lair",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "lore",
+   "x": -462,
+   "z": -218,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Fair ticket"
+   ],
+   "note": "Tana: cassa da fiera di legno e filo di ferro, tenda a brandelli",
+   "y": 0.42
+  },
+  {
+   "id": "S06h",
+   "name": "Fair Wagon Wreck",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "lore",
+   "x": -322,
+   "z": -62,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Fair ticket",
+    "Fair bill"
+   ],
+   "note": "Carro da fiera marcio con i manifesti",
+   "y": 0.29
+  },
+  {
+   "id": "S07a",
+   "name": "Woods Trailhead",
+   "zone": "Wild Man's Woods",
+   "phase": "S",
+   "kind": "quest",
+   "x": -265,
+   "z": 150,
+   "r": 9,
+   "quests": [
+    "M-04"
+   ],
+   "dialogue": [
+    "s4_wild_man_catalogue",
+    "s4_wild_man_spare"
+   ],
+   "lore": [],
+   "note": "Qui aspetta l'uomo selvatico dopo la scelta (110 m dal molo)",
+   "y": 0.73
+  },
+  {
+   "id": "S07b",
+   "name": "Boundary Oak",
+   "zone": "Wild Man's Woods",
+   "phase": "S",
+   "kind": "quest",
+   "x": -310,
+   "z": 205,
+   "r": 12,
+   "quests": [
+    "M-02"
+   ],
+   "dialogue": [
+    "s2_wild_man"
+   ],
+   "lore": [],
+   "note": "Incontro: 'Sai di libro'. Insegna il tracciamento",
+   "y": 3.58
+  },
+  {
+   "id": "S07c",
+   "name": "Wild Man's Glade",
+   "zone": "Wild Man's Woods",
+   "phase": "S",
+   "kind": "quest",
+   "x": -410,
+   "z": 310,
+   "r": 14,
+   "quests": [
+    "M-02",
+    "M-04"
+   ],
+   "dialogue": [
+    "s2_wild_man_book",
+    "s4_wild_man_advice"
+   ],
+   "lore": [
+    "Herder's cheese"
+   ],
+   "note": "Il suo campo; sfoglia il Bestiario; consiglio prima del lago",
+   "y": 34.77
+  },
+  {
+   "id": "S07d",
+   "name": "Deer Drinking Place",
+   "zone": "Wild Man's Woods",
+   "phase": "S",
+   "kind": "quest",
+   "x": -300,
+   "z": 428,
+   "r": 10,
+   "quests": [
+    "M-02"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Tappa 1 del tracciamento: dove beve il cervo (segni sul fango, poi la pista porta al guado)",
+   "y": 14.62
+  },
+  {
+   "id": "S07e",
+   "name": "Herders' High Pasture",
+   "zone": "Wild Man's Woods",
+   "phase": "S",
+   "kind": "lore",
+   "x": -540,
+   "z": 385,
+   "r": 12,
+   "quests": [
+    "S-AQ3"
+   ],
+   "dialogue": [],
+   "lore": [
+    "Herders' saying"
+   ],
+   "note": "Capanna e pressa del formaggio; rilassa il percorso",
+   "y": 42.89
+  },
+  {
+   "id": "S07g",
+   "name": "Hill Crest Vista",
+   "zone": "Wild Man's Woods",
+   "phase": "S",
+   "kind": "vista",
+   "x": -455,
+   "z": 395,
+   "r": 10,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Il punto piu alto: primo sguardo su tutto Stillmere",
+   "y": 41.59
+  },
+  {
+   "id": "S08a",
+   "name": "Drover's Camp and Fire (R2)",
+   "zone": "The Ford",
+   "phase": "S",
+   "kind": "rest",
+   "x": 45,
+   "z": 372,
+   "r": 9,
+   "quests": [
+    "M-02"
+   ],
+   "dialogue": [
+    "s2_ford"
+   ],
+   "lore": [],
+   "note": "Il mandriano; sosta",
+   "y": 0.6
+  },
+  {
+   "id": "S08b",
+   "name": "The Ford (Kappa arena)",
+   "zone": "The Ford",
+   "phase": "S",
+   "kind": "creature",
+   "x": 20,
+   "z": 350,
+   "r": 20,
+   "quests": [
+    "M-02"
+   ],
+   "dialogue": [
+    "s2_kappa",
+    "s2_kappa_after_fight"
+   ],
+   "lore": [
+    "BOW FIRST post"
+   ],
+   "note": "Arena del kappa",
+   "y": -0.4
+  },
+  {
+   "id": "S08c",
+   "name": "Offering Ledge",
+   "zone": "The Ford",
+   "phase": "S",
+   "kind": "item",
+   "x": 0,
+   "z": 332,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Spring cucumber"
+   ],
+   "note": "Sasso piatto per i cetrioli",
+   "y": 0.42
+  },
+  {
+   "id": "S08d",
+   "name": "Cucumber Patch",
+   "zone": "The Ford",
+   "phase": "S",
+   "kind": "item",
+   "x": 78,
+   "z": 392,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Spring cucumber"
+   ],
+   "note": "Orto del mandriano: cetrioli da raccogliere",
+   "y": 0.36
+  },
+  {
+   "id": "S08e",
+   "name": "Cattle Pastures",
+   "zone": "The Ford",
+   "phase": "S",
+   "kind": "vista",
+   "x": 150,
+   "z": 450,
+   "r": 30,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Bestiame; il mandriano ha perso due buoi",
+   "y": 0.25
+  },
+  {
+   "id": "S09a",
+   "name": "Stream Footbridge",
+   "zone": "Shore Road",
+   "phase": "S",
+   "kind": "vista",
+   "x": 110,
+   "z": 207,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Passerella sul tratto finale dello Slow",
+   "y": 0.6
+  },
+  {
+   "id": "S09b",
+   "name": "Bone Shrine",
+   "zone": "Shore Road",
+   "phase": "S",
+   "kind": "lore",
+   "x": 150,
+   "z": 128,
+   "r": 12,
+   "quests": [
+    "M-04"
+   ],
+   "dialogue": [
+    "s4_binding"
+   ],
+   "lore": [
+    "Shrine inscription"
+   ],
+   "note": "Santuario con la costola alta piu di una porta. Banco di approdo finale di Tarantasio",
+   "y": 0.55
+  },
+  {
+   "id": "S09c",
+   "name": "Shrine Lantern (R3) and Pim's Perch",
+   "zone": "Shore Road",
+   "phase": "S",
+   "kind": "rest",
+   "x": 145,
+   "z": 175,
+   "r": 8,
+   "quests": [
+    "M-04"
+   ],
+   "dialogue": [
+    "s4_pim_shout"
+   ],
+   "lore": [],
+   "note": "Sosta prima del boss; Pim grida da qui",
+   "y": 0.49
+  },
+  {
+   "id": "S09f",
+   "name": "Punt Mooring (shrine)",
+   "zone": "Shore Road",
+   "phase": "S",
+   "kind": "shortcut",
+   "x": 128,
+   "z": 148,
+   "r": 6,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Arrivo del barchino accanto al santuario",
+   "y": -0.23
+  },
+  {
+   "id": "S09d",
+   "name": "Bark Groves",
+   "zone": "Shore Road",
+   "phase": "S",
+   "kind": "item",
+   "x": -120,
+   "z": 165,
+   "r": 8,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Fever bark"
+   ],
+   "note": "Corteccia della febbre; secondo gruppo vicino al santuario (120, 188)",
+   "y": 0.34
+  },
+  {
+   "id": "S09e",
+   "name": "Keep Road Barrier",
+   "zone": "Shore Road",
+   "phase": "S",
+   "kind": "barrier",
+   "x": 395,
+   "z": 58,
+   "r": 10,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Serpent token",
+    "Keep gate motto"
+   ],
+   "note": "Causeway allagato e canne gialle: chiuso fino a M-03",
+   "y": 0.6
+  },
+  {
+   "id": "S10",
+   "name": "The Sink (Tarantasio arena)",
+   "zone": "The Sink",
+   "phase": "S",
+   "kind": "creature",
+   "x": 60,
+   "z": 10,
+   "r": 170,
+   "quests": [
+    "M-04"
+   ],
+   "dialogue": [
+    "s4_binding"
+   ],
+   "lore": [],
+   "note": "Arena di Tarantasio",
+   "y": -1.59
+  },
+  {
+   "id": "S06i",
+   "name": "Hodag Inkwell",
+   "zone": "Cut Woods",
+   "phase": "S",
+   "kind": "inkwell",
+   "x": -448,
+   "z": -236,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool under the cedar stump"
+   ],
+   "note": "Sorgente di inchiostro vivo (D-042): polla nera sotto le radici del grande cedro tagliato, 20 m dalla tana. Facoltativa, fuori dal percorso critico; si trova seguendo il filo nero dalla tana",
+   "y": 0.49
+  },
+  {
+   "id": "S08f",
+   "name": "Kappa Inkwell",
+   "zone": "The Ford",
+   "phase": "S",
+   "kind": "inkwell",
+   "x": 46,
+   "z": 304,
+   "r": 7,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black spring in the Slow"
+   ],
+   "note": "Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio",
+   "y": -0.12
+  },
+  {
+   "id": "S10i",
+   "name": "Tarantasio Inkwell",
+   "zone": "The Sink",
+   "phase": "S",
+   "kind": "inkwell",
+   "x": 40,
+   "z": -40,
+   "r": 12,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Black pool at the lake bottom"
+   ],
+   "note": "Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice",
+   "y": -2.62
+  },
+  {
+   "id": "F01",
+   "name": "Keep of Wyrmcrest",
+   "zone": "Wyrmcrest Crag",
+   "phase": "F",
+   "kind": "reserved",
+   "x": 430,
+   "z": -440,
+   "r": 40,
+   "quests": [
+    "M-03",
+    "M-04"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Rocca di Lady Ilda: nello slice solo sagoma lontana",
+   "y": 51.98
+  },
+  {
+   "id": "F03",
+   "name": "Whisper Reeds",
+   "zone": "North Reeds",
+   "phase": "F",
+   "kind": "reserved",
+   "x": 250,
+   "z": -230,
+   "r": 45,
+   "quests": [
+    "M-03"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Il kelpie corretto, di notte",
+   "y": -0.3
+  },
+  {
+   "id": "F04",
+   "name": "Still Pool",
+   "zone": "West Bog",
+   "phase": "F",
+   "kind": "reserved",
+   "x": -515,
+   "z": -40,
+   "r": 30,
+   "quests": [
+    "S-AQ1"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Rusalka",
+   "y": 0.41
+  },
+  {
+   "id": "F05",
+   "name": "Open Lake (cuero)",
+   "zone": "The Sink",
+   "phase": "F",
+   "kind": "reserved",
+   "x": 150,
+   "z": -190,
+   "r": 40,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Cuero, 'una pelle sull'acqua'",
+   "y": -0.3
+  },
+  {
+   "id": "F06",
+   "name": "Pulpwater Mill",
+   "zone": "Mill Creek",
+   "phase": "F",
+   "kind": "reserved",
+   "x": -545,
+   "z": -335,
+   "r": 35,
+   "quests": [
+    "M-08"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Il mulino delle brutte copie (capitolo 7)",
+   "y": 5.42
+  },
+  {
+   "id": "F07",
+   "name": "Unbound Refuge",
+   "zone": "North Reeds",
+   "phase": "F",
+   "kind": "reserved",
+   "x": -120,
+   "z": -290,
+   "r": 25,
+   "quests": [
+    "M-09"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Rifugio degli Unbound su un'isola di canne",
+   "y": 0.28
+  },
+  {
+   "id": "F08",
+   "name": "Washers' Brook",
+   "zone": "Wild Man's Woods",
+   "phase": "F",
+   "kind": "reserved",
+   "x": -345,
+   "z": 150,
+   "r": 20,
+   "quests": [
+    "S-AQ2"
+   ],
+   "dialogue": [],
+   "lore": [],
+   "note": "Anguana e lavandaie",
+   "y": 1.61
+  }
+ ],
+ "arenas": {
+  "hodag": {
+   "id": "hodag",
+   "center": [
+    -425,
+    -178
+   ],
+   "rx": 38,
+   "rz": 30,
+   "note": "Radura tagliata. Creatura 'grande': circa 4 m di lunghezza, 2 m al garrese",
+   "entrances": [
+    {
+     "name": "E (passerella)",
+     "x": -392,
+     "z": -150
+    },
+    {
+     "name": "SW (sentiero di selvaggina)",
+     "x": -452,
+     "z": -150
+    }
+   ],
+   "lair": [
+    -462,
+    -218
+   ],
+   "inkwell": [
+    -448,
+    -236
+   ],
+   "logs": [
+    {
+     "x": -440,
+     "z": -190,
+     "len": 8,
+     "yaw": 20
+    },
+    {
+     "x": -408,
+     "z": -165,
+     "len": 7,
+     "yaw": -35
+    },
+    {
+     "x": -420,
+     "z": -205,
+     "len": 9,
+     "yaw": 80
+    },
+    {
+     "x": -395,
+     "z": -188,
+     "len": 6,
+     "yaw": 10
+    },
+    {
+     "x": -448,
+     "z": -168,
+     "len": 7,
+     "yaw": 60
+    },
+    {
+     "x": -430,
+     "z": -150,
+     "len": 8,
+     "yaw": -10
+    }
+   ],
+   "pools": [
+    {
+     "x": -414,
+     "z": -182,
+     "r": 7
+    },
+    {
+     "x": -438,
+     "z": -170,
+     "r": 6
+    },
+    {
+     "x": -425,
+     "z": -198,
+     "r": 8
+    }
+   ],
+   "trap": {
+    "note": "Opzione trappola (M-01, facoltativa): tronchi su rampa di 3 m, leva a corda sul belvedere",
+    "lever": [
+     -360,
+     -168
+    ],
+    "drop": [
+     -433,
+     -184
+    ]
+   },
+   "stumps": [
+    [
+     -433.8,
+     -175.6
+    ],
+    [
+     -410.0,
+     -173.9
+    ],
+    [
+     -440.9,
+     -193.6
+    ],
+    [
+     -409.8,
+     -161.9
+    ],
+    [
+     -396.7,
+     -175.4
+    ],
+    [
+     -429.8,
+     -184.6
+    ],
+    [
+     -451.6,
+     -168.2
+    ],
+    [
+     -446.7,
+     -166.8
+    ],
+    [
+     -452.4,
+     -189.0
+    ],
+    [
+     -389.1,
+     -177.9
+    ],
+    [
+     -436.2,
+     -155.9
+    ],
+    [
+     -414.8,
+     -201.7
+    ],
+    [
+     -397.7,
+     -162.1
+    ],
+    [
+     -448.8,
+     -177.7
+    ],
+    [
+     -429.8,
+     -156.0
+    ],
+    [
+     -439.3,
+     -189.0
+    ],
+    [
+     -435.7,
+     -203.0
+    ],
+    [
+     -449.1,
+     -183.2
+    ],
+    [
+     -414.8,
+     -162.8
+    ],
+    [
+     -399.2,
+     -167.5
+    ],
+    [
+     -421.2,
+     -173.6
+    ],
+    [
+     -401.7,
+     -196.5
+    ],
+    [
+     -434.1,
+     -190.7
+    ],
+    [
+     -402.9,
+     -163.7
+    ],
+    [
+     -411.4,
+     -154.4
+    ],
+    [
+     -397.8,
+     -181.5
+    ]
+   ]
+  },
+  "kappa": {
+   "id": "kappa",
+   "center": [
+    20,
+    350
+   ],
+   "r": 16,
+   "note": "Guado: letto di ghiaia 14 x 6 m a 0,4 m, pozze fino a 1,3 m ai lati",
+   "bow_spot": [
+    8,
+    337
+   ],
+   "kappa_spot": [
+    22,
+    351
+   ],
+   "wrestle_bar": {
+    "x": 22,
+    "z": 351,
+    "len": 14,
+    "wid": 6,
+    "yaw": -25
+   },
+   "offering_ledge": [
+    0,
+    332
+   ],
+   "post": [
+    16,
+    335
+   ],
+   "inkwell": [
+    46,
+    304
+   ]
+  },
+  "tarantasio": {
+   "id": "tarantasio",
+   "center": [
+    60,
+    10
+   ],
+   "rx": 170,
+   "rz": 140,
+   "note": "Lago basso: bacino profondo, piattaforma di acque basse, isole di canne, relitti come coperture",
+   "basin": {
+    "x": 40.0,
+    "z": -40.0,
+    "r_deep": 55,
+    "r_slope": 110,
+    "r_shelf": 170
+   },
+   "inkwell": [
+    40.0,
+    -40.0
+   ],
+   "thin_flats": {
+    "x": 110,
+    "z": 95,
+    "rx": 75,
+    "rz": 40
+   },
+   "islands": [
+    {
+     "id": "I1",
+     "x": -45,
+     "z": 35,
+     "r": 10
+    },
+    {
+     "id": "I2",
+     "x": -5,
+     "z": 80,
+     "r": 9
+    },
+    {
+     "id": "I3",
+     "x": 55,
+     "z": 85,
+     "r": 11
+    },
+    {
+     "id": "I4",
+     "x": 110,
+     "z": 55,
+     "r": 8
+    },
+    {
+     "id": "I5",
+     "x": 125,
+     "z": -10,
+     "r": 9
+    },
+    {
+     "id": "I6",
+     "x": -75,
+     "z": -35,
+     "r": 8
+    },
+    {
+     "id": "I7",
+     "x": 85,
+     "z": -85,
+     "r": 10
+    }
+   ],
+   "yellow_reeds": [
+    {
+     "id": "Y1",
+     "x": -20,
+     "z": 55,
+     "r": 14
+    },
+    {
+     "id": "Y2",
+     "x": 80,
+     "z": 65,
+     "r": 16
+    },
+    {
+     "id": "Y3",
+     "x": 130,
+     "z": 25,
+     "r": 12
+    },
+    {
+     "id": "Y4",
+     "x": -60,
+     "z": -10,
+     "r": 12
+    },
+    {
+     "id": "Y5",
+     "x": 100,
+     "z": -70,
+     "r": 13
+    }
+   ],
+   "wrecks": [
+    {
+     "id": "W1",
+     "x": 10,
+     "z": 30,
+     "len": 9,
+     "wid": 3,
+     "yaw": 15
+    },
+    {
+     "id": "W2",
+     "x": 70,
+     "z": 40,
+     "len": 9,
+     "wid": 3,
+     "yaw": -30
+    },
+    {
+     "id": "W3",
+     "x": -20,
+     "z": -70,
+     "len": 9,
+     "wid": 3,
+     "yaw": 80
+    },
+    {
+     "id": "W4",
+     "x": 105,
+     "z": 5,
+     "len": 9,
+     "wid": 3,
+     "yaw": 40
+    }
+   ],
+   "mooring_posts": [
+    {
+     "id": "M1",
+     "x": -60,
+     "z": 25
+    },
+    {
+     "id": "M2",
+     "x": -25,
+     "z": 62
+    },
+    {
+     "id": "M3",
+     "x": 20,
+     "z": 90
+    },
+    {
+     "id": "M4",
+     "x": 75,
+     "z": 100
+    },
+    {
+     "id": "M5",
+     "x": 120,
+     "z": 70
+    },
+    {
+     "id": "M6",
+     "x": 135,
+     "z": 5
+    },
+    {
+     "id": "M7",
+     "x": -85,
+     "z": -45
+    },
+    {
+     "id": "M8",
+     "x": 70,
+     "z": -95
+    }
+   ],
+   "safe_bank": {
+    "name": "Pim's Perch",
+    "x": 145,
+    "z": 175
+   },
+   "binding_bank": {
+    "name": "Bone Shrine spit",
+    "x": 150,
+    "z": 128,
+    "rx": 20,
+    "rz": 12
+   },
+   "access": [
+    {
+     "name": "Shrine spit (principale)",
+     "x": 150,
+     "z": 190
+    },
+    {
+     "name": "Dock wading (ovest)",
+     "x": -190,
+     "z": 70
+    },
+    {
+     "name": "Causeway sud",
+     "x": 40,
+     "z": 228
+    }
+   ],
+   "sluice": {
+    "note": "Opzione B, da approvare: due vecchie paratie di drenaggio abbassano l'acqua di 0,4 m",
+    "gates": [
+     [
+      60,
+      195
+     ],
+     [
+      -30,
+      185
+     ]
+    ]
+   }
+  }
+ },
+ "critical_path": [
+  {
+   "name": "Road Gate al Landing (arrivo nella nebbia)",
+   "pts": [
+    [
+     -140,
+     590
+    ],
+    [
+     -140,
+     520
+    ],
+    [
+     -145,
+     442
+    ],
+    [
+     -165,
+     340
+    ],
+    [
+     -190,
+     230
+    ],
+    [
+     -215,
+     130
+    ],
+    [
+     -235,
+     85
+    ]
+   ],
+   "length_m": 517
+  },
+  {
+   "name": "Landing alle tracce dell'hodag (passerella)",
+   "pts": [
+    [
+     -195,
+     72
+    ],
+    [
+     -250,
+     32
+    ],
+    [
+     -295,
+     5
+    ],
+    [
+     -335,
+     -35
+    ],
+    [
+     -370,
+     -80
+    ],
+    [
+     -395,
+     -125
+    ],
+    [
+     -410,
+     -150
+    ],
+    [
+     -425,
+     -178
+    ]
+   ],
+   "length_m": 346
+  },
+  {
+   "name": "Ritorno al fuoco R1 (salvataggio)",
+   "pts": [
+    [
+     -425,
+     -178
+    ],
+    [
+     -410,
+     -150
+    ],
+    [
+     -395,
+     -125
+    ],
+    [
+     -370,
+     -80
+    ],
+    [
+     -335,
+     -35
+    ],
+    [
+     -295,
+     5
+    ],
+    [
+     -250,
+     32
+    ],
+    [
+     -210,
+     93
+    ]
+   ],
+   "length_m": 351
+  },
+  {
+   "name": "Landing all'uomo selvatico (Boundary Oak e radura)",
+   "pts": [
+    [
+     -210,
+     93
+    ],
+    [
+     -235,
+     105
+    ],
+    [
+     -265,
+     150
+    ],
+    [
+     -310,
+     205
+    ],
+    [
+     -355,
+     258
+    ],
+    [
+     -410,
+     308
+    ]
+   ],
+   "length_m": 297
+  },
+  {
+   "name": "Sentiero del cervo, dalla radura al guado",
+   "pts": [
+    [
+     -410,
+     312
+    ],
+    [
+     -385,
+     360
+    ],
+    [
+     -340,
+     415
+    ],
+    [
+     -250,
+     438
+    ],
+    [
+     -145,
+     442
+    ],
+    [
+     -60,
+     425
+    ],
+    [
+     -10,
+     392
+    ],
+    [
+     20,
+     352
+    ]
+   ],
+   "length_m": 520
+  },
+  {
+   "name": "Guado al santuario e a Pim's Perch",
+   "pts": [
+    [
+     20,
+     352
+    ],
+    [
+     40,
+     310
+    ],
+    [
+     70,
+     262
+    ],
+    [
+     100,
+     215
+    ],
+    [
+     110,
+     207
+    ],
+    [
+     145,
+     190
+    ],
+    [
+     145,
+     175
+    ]
+   ],
+   "length_m": 226
+  },
+  {
+   "name": "Santuario al Landing (lettera e racconto di Gran)",
+   "pts": [
+    [
+     145,
+     175
+    ],
+    [
+     150,
+     190
+    ],
+    [
+     110,
+     207
+    ],
+    [
+     40,
+     230
+    ],
+    [
+     -60,
+     215
+    ],
+    [
+     -150,
+     175
+    ],
+    [
+     -215,
+     118
+    ],
+    [
+     -225,
+     105
+    ]
+   ],
+   "length_m": 435
+  },
+  {
+   "name": "Landing al lago: boss e approdo",
+   "pts": [
+    [
+     -225,
+     105
+    ],
+    [
+     -215,
+     118
+    ],
+    [
+     -150,
+     175
+    ],
+    [
+     -60,
+     215
+    ],
+    [
+     40,
+     230
+    ],
+    [
+     110,
+     207
+    ],
+    [
+     150,
+     190
+    ],
+    [
+     150,
+     160
+    ],
+    [
+     150,
+     128
+    ]
+   ],
+   "length_m": 482
+  }
+ ],
+ "critical_path_total_m": 3174
+}

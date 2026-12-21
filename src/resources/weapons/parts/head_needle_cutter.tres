@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_head_needle_cutter.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"head_needle_cutter"
+display_name = "Needle and wire cutter"
+description = "A long binding needle and the cutter for the thread."
+families = Array[StringName]([&"twin"])
+damage = 6.5
+hit_type = 0
+visual = ExtResource("2_visual")

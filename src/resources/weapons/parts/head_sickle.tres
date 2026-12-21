@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_head_sickle.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"head_sickle"
+display_name = "Reed sickle"
+description = "A reaper's sickle, the edge worn bright by the cane beds."
+damage = 9.0
+hit_type = 0
+families = Array[StringName]([&"blade"])
+visual = ExtResource("2_visual")

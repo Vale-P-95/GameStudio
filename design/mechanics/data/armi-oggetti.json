@@ -18,7 +18,10 @@
    "light_cycle_s": 0.5,
    "light_chain": 3,
    "family_trait": "keep_away: il colpo pesante respinge di 2 m; parata +0.1 di guardia",
-   "special_move": "Vault strike: salto sull'asta e colpo dall'alto"
+   "special_move": "Vault strike: salto sull'asta e colpo dall'alto",
+   "special_unlock": {
+    "from_start": true
+   }
   },
   {
    "id": "blade",
@@ -29,7 +32,11 @@
    "light_cycle_s": 0.4,
    "light_chain": 4,
    "family_trait": "long_combo: il 4o colpo della catena fa +20% danno",
-   "special_move": "Sweep: fendente circolare che colpisce due parti vicine"
+   "special_move": "Sweep: fendente circolare che colpisce due parti vicine",
+   "special_unlock": {
+    "rule": "parts>=2",
+    "text": "prima pagina completa di una creatura con almeno due parti rompibili"
+   }
   },
   {
    "id": "twin",
@@ -40,7 +47,11 @@
    "light_cycle_s": 0.28,
    "light_chain": 5,
    "family_trait": "part_breaker: x1.5 danno alle parti rompibili",
-   "special_move": "Stitch: serie di colpi sulla stessa parte, la postura non si rigenera per 2 s"
+   "special_move": "Stitch: serie di colpi sulla stessa parte, la postura non si rigenera per 2 s",
+   "special_unlock": {
+    "rule": "parts>=1",
+    "text": "prima pagina completa di una creatura con una parte rompibile"
+   }
   },
   {
    "id": "maul",
@@ -51,7 +62,11 @@
    "light_cycle_s": 0.85,
    "light_chain": 2,
    "family_trait": "stagger: x1.5 danno alla postura",
-   "special_move": "Drop: colpo caricato che atterra le creature grandi se la postura e' sotto il 30%"
+   "special_move": "Drop: colpo caricato che atterra le creature grandi se la postura e' sotto il 30%",
+   "special_unlock": {
+    "rule": "skin=tough,size=large",
+    "text": "prima pagina completa di una creatura grande con pelle coriacea"
+   }
   },
   {
    "id": "flail",
@@ -62,7 +77,11 @@
    "light_cycle_s": 0.7,
    "light_chain": 3,
    "family_trait": "arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature",
-   "special_move": "Whirl: rotazione che tiene lontani gli sciami"
+   "special_move": "Whirl: rotazione che tiene lontano chi carica e chi arriva in gruppo",
+   "special_unlock": {
+    "rule": "trait=charger",
+    "text": "prima pagina completa di una creatura che carica"
+   }
   },
   {
    "id": "hook",
@@ -73,7 +92,11 @@
    "light_cycle_s": 0.5,
    "light_chain": 3,
    "family_trait": "hook: aggancio a 8 m, tira a se' una parte o una creatura piccola",
-   "special_move": "Reel: aggancia e trascina a terra una creatura che fugge o vola"
+   "special_move": "Reel: aggancia e trascina a terra una creatura che fugge o vola",
+   "special_unlock": {
+    "rule": "trait=swims|trait=flies",
+    "text": "prima pagina completa di una creatura che nuota o vola"
+   }
   },
   {
    "id": "sling",
@@ -84,7 +107,10 @@
    "light_cycle_s": 0.6,
    "light_chain": 1,
    "family_trait": "mark: le munizioni da marcatura lasciano una traccia seguibile per 3 minuti",
-   "special_move": "Charged shot: tenuto premuto, interrompe un attacco caricato"
+   "special_move": "Charged shot: tenuto premuto, interrompe un attacco caricato",
+   "special_unlock": {
+    "from_start": true
+   }
   },
   {
    "id": "crossbow",
@@ -95,7 +121,11 @@
    "light_cycle_s": 2.0,
    "light_chain": 1,
    "family_trait": "heavy_bolt: ignora 20 punti di difesa sulle parti",
-   "special_move": "Pin: inchioda una parte al terreno per 3 s"
+   "special_move": "Pin: inchioda una parte al terreno per 3 s",
+   "special_unlock": {
+    "rule": "boss,defense>=20",
+    "text": "prima pagina completa di un Warden con difesa 20 o più"
+   }
   }
  ],
  "parts": [
@@ -667,7 +697,8 @@
    "pct": {
     "damage": 5,
     "posture": 20
-   }
+   },
+   "needs_line": "hodag.tracks"
   },
   {
    "id": "graft_kappa_gift",
@@ -680,7 +711,8 @@
    "pct": {
     "guard": 15,
     "stamina": -10
-   }
+   },
+   "needs_outcome": "kappa.bowed"
   },
   {
    "id": "graft_tarantasio_scale",
@@ -694,7 +726,8 @@
    "pct": {
     "damage": 8,
     "guard": 10
-   }
+   },
+   "needs_line": "tarantasio.seen"
   },
   {
    "id": "graft_lead_weight",
@@ -782,7 +815,8 @@
    "pct": {
     "posture": 15,
     "speed": 5
-   }
+   },
+   "needs_outcome": "humbaba.pact"
   },
   {
    "id": "graft_plains_trace",
@@ -1654,7 +1688,7 @@
    "page_pay": {
     "value": 10,
     "per": "pagina catalogata",
-    "status": "SOSPESO: dipende dalla Cancelleria"
+    "status": "sostituita da page_rewards.catalogued (gratitudine di chi vive con la creatura, non dipende dalla Cancelleria)"
    },
    "sell_materials": {
     "value_per_land": 60
@@ -1701,5 +1735,164 @@
   "sell_ratio": 0.25,
   "scale_per_land": 0.25,
   "scale_note": "Entrate e prezzo degli oggetti maggiori crescono del 25% per terra; i materiali comuni no."
+ },
+ "page_rewards": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §14",
+  "rule": "Ogni ricompensa si prende una volta sola per pagina, mai ripetibile (D-022). Paga chi vive con la creatura, non un'istituzione. Nessuna parte del corpo (D-020).",
+  "catalogued": {
+   "coins": 10,
+   "from": "la comunità che vive con la creatura (villaggio, barcaioli, pastori)",
+   "scaled": true
+  },
+  "complete": {
+   "artisan_discount_pct": 5,
+   "discount_max_pages": 4,
+   "gift": "un fascio di materiali comuni della terra, valore circa 12 monete",
+   "gift_value": 12,
+   "note": "lo sconto vale sugli oggetti maggiori dell'artigiano della stessa terra"
+  },
+  "land_complete": {
+   "condition": "tutte le pagine della terra complete, Warden compreso",
+   "reward": "l'artigiano principale fa un oggetto maggiore a scelta senza monete, solo materiali",
+   "free_major_items": 1
+  },
+  "model": {
+   "pages_per_land": 5,
+   "complete_share": 0.6,
+   "land_complete_share": 0.3,
+   "note": "Ipotesi per lo script: 5 pagine per terra, il 60% complete, un giocatore su tre completa tutta la terra."
+  },
+  "scale_note": "La scala per terra segue le terre giocate, non il nome: nell'atto II la seconda terra può essere Cedar Deep, le Hollow Plains o le Eight Vales."
+ },
+ "progression": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §12 (proposta di Ispirazioni, design/mechanics/proposte-progressione-wren.md)",
+  "complete_page": "tutte le righe della pagina scritte, viste e udite; una riga solo per scelta conta se scritta",
+  "base_slots": {
+   "technique": 1,
+   "stride": 1,
+   "sense": 1
+  },
+  "margin_slots_at_complete_pages": [
+   4,
+   12,
+   24
+  ],
+  "worn_trait_damage_cap_pct": 12,
+  "encounter_files": [
+   "design/mechanics/data/incontri-slice.json",
+   "design/mechanics/data/incontri-cedar-deep.json",
+   "design/mechanics/data/incontri-comuni.json",
+   "design/mechanics/data/incontri-terre-successive.json"
+  ]
+ },
+ "coat": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §13; aspetto in src/resources/equipment/outfits/ (sessione di Wren)",
+  "formula": "danno_subito = round(danno × (1 - riduzione_grado/100) × (1 - resistenza_variante/100))",
+  "grades": [
+   {
+    "grade": 1,
+    "damage_reduction_pct": 0,
+    "min_land": 1,
+    "materials": {},
+    "note": "cuoio e carta oleata, il mantello dell'Archivio"
+   },
+   {
+    "grade": 2,
+    "damage_reduction_pct": 6,
+    "min_land": 2,
+    "materials": {
+     "leather": 2,
+     "paper": 2
+    },
+    "note": "seconda fodera di carta oleata"
+   },
+   {
+    "grade": 3,
+    "damage_reduction_pct": 12,
+    "min_land": 4,
+    "materials": {
+     "leather": 3,
+     "waxed_thread": 2
+    },
+    "note": "cuciture doppie"
+   },
+   {
+    "grade": 4,
+    "damage_reduction_pct": 18,
+    "min_land": 6,
+    "materials": {
+     "leather": 3,
+     "sinew": 2,
+     "hide_glue": 1
+    },
+    "note": "cuoio indurito a colla"
+   }
+  ],
+  "grade_price": "ogni grado è uno degli oggetti maggiori della conciatrice della terra (prezzo nella fascia artisan_major_items): non aggiunge spese fuori dalla scelta",
+  "expected_grade_by_land": [
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4
+  ],
+  "variants": [
+   {
+    "id": "default",
+    "outfit": "default",
+    "land": 1,
+    "materials": {},
+    "effect": {
+     "stamina_regen_pct": 10
+    },
+    "text": "fodera semplice: la stamina si ricarica il 10% più in fretta"
+   },
+   {
+    "id": "fever",
+    "outfit": "fever",
+    "land": 1,
+    "materials": {
+     "herbs": 2,
+     "linen": 1
+    },
+    "effect": {
+     "resist_pct": 50,
+     "applies_to": [
+      "t_fever_breath"
+     ],
+     "fever_fog_stamina_per_s": 4
+    },
+    "text": "corteccia della febbre: metà danno dal fiato di febbre, la nebbia toglie 4 di stamina al secondo invece di 8"
+   },
+   {
+    "id": "water",
+    "outfit": "water",
+    "land": 2,
+    "materials": {
+     "beeswax": 2,
+     "paper": 1
+    },
+    "effect": {
+     "inkweight_rain_malus_pct": 50
+    },
+    "text": "cera d'api: la pioggia forte e l'acqua profonda pesano la metà sull'Inkweight (la pioggia forte arriva con l'indizio 7, atto II)"
+   },
+   {
+    "id": "cold",
+    "outfit": "cold",
+    "land": 6,
+    "materials": {
+     "leather": 2,
+     "hemp": 2
+    },
+    "effect": {
+     "cold_drain_pct": 50
+    },
+    "text": "fodera pesante: il freddo del Floe consuma la metà"
+   }
+  ],
+  "rule": "una variante alla volta, si cambia solo alla sosta; ogni variante diversa da default rinuncia al +10% di ricarica"
  }
 }
