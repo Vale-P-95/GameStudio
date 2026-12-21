@@ -1,0 +1,57 @@
+# Wren: personalizzazione e look di presentazione
+
+21 dicembre 2026 · Autore: sessione "Personalizzare Wren con armi e vestiti" · Stato: **bozza, render pronti**
+
+Fonti: aspetto di default approvato in D-047 (variante H), `design/art/art-direction.md` (§3 Wren, palette, budget), catalogo armi in `design/mechanics/data/armi-oggetti.json`, sistema di montaggio in `src/gameplay/player/equipment/` (PR 132, 146, 158). Questo documento mostra cosa si può già combinare in gioco. Non decide statistiche: quelle restano della sessione Meccaniche.
+
+## Cosa si può cambiare oggi
+
+| Elemento | Dove vive | Quante varianti | Note |
+| --- | --- | --- | --- |
+| Arma, per famiglia | `src/resources/weapons/parts/`, modelli in `assets/art/3d/weapons/parts/` | 8 famiglie, 35 pezzi (testa, manico, legatura) | Il modello si costruisce dai tre pezzi; le armi gemelle vanno in entrambe le mani |
+| Innesti | `src/resources/weapons/grafts/` | 16, fino a tre per arma | Gli innesti da tracce e doni restano bloccati (grigi nella schermata) finché Wren non scrive la riga (`needs_line`) o raggiunge l'esito (`needs_outcome`) |
+| Animazioni per famiglia | clip `<Famiglia>_Idle` e `_Attack` nel GLB di Wren, `PlayerAnimator.FAMILY_IDLES` | 8 famiglie, 20 clip | Impugnatura a pugno: l'arma esce dal lato del pollice. Script: `assets/art/3d/characters/wren/scripts/wren_weapon_clips.py` |
+| Mantello | `src/resources/equipment/outfits/` | 4: di default, acqua, febbre, freddo | Cambia la texture del corpo; le tre varianti portano la resistenza già nel catalogo |
+| Usura per terra | `src/resources/equipment/wear/`, texture in `assets/art/3d/characters/wren/wear/` | 7, una per terra | Fango di Stillmere, resina di Cedar Deep, sole e polvere delle Hollow Plains, graniglia d'ardesia delle Eight Vales, sale dei Narrows, brina del Floe, inchiostro e fuliggine di Scrivenhold, con le palette di `art-direction.md`. Strato di dettaglio sopra qualunque mantello; solo estetica. Script: `wren_land_wear.py` |
+| Accessori | `src/resources/equipment/accessories/` | 4: cappello cerato, berretto di pelliccia, maschera di corteccia, kit del rilegatore | Agganciati alle ossa; solo estetici |
+| Armi riposte | `EquipmentRig.show_weapons()` | schiena e fianco | L'arma attiva in mano, le altre riposte sul corpo |
+
+## Schermata di personalizzazione
+
+`src/ui/customization/customization_screen.tscn`, "Binder's bench". A sinistra si scelgono famiglia, testa, manico, legatura, tre innesti e mantello, con le statistiche calcolate dall'arma montata. A destra Wren ruota su un piatto girevole; si trascina col mouse per girarlo. Per ora è solo anteprima: non scrive nell'equipaggiamento del giocatore. Le famiglie senza moveset sono marcate come non ancora giocabili.
+
+![Schermata di personalizzazione](../../production/qa/evidence/wren-customization/01-schermata-personalizzazione.png)
+
+## Sei look di presentazione
+
+Render dal modello di gioco in Godot (`tools/godot/render_wren_looks.tscn`), stessa luce e sfondo carta per tutti. Nessun credito Higgsfield usato.
+
+![Tavola dei sei look](../../assets/art/concept/characters/wren/looks/wren_looks_tavola.jpg)
+
+| # | Look | Mantello | Arma (testa / manico / legatura) | Innesto | Immagine |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Apprendista | di default | puntale di ferro / pertica di frassino / spago cerato | — | `looks/wren_look_1_apprentice.png` |
+| 2 | Palude | acqua | roncola / pertica di quercia / canapa catramata | cera d'api | `looks/wren_look_2_marsh.png` |
+| 3 | Febbre | febbre | lesina gemella / impugnatura d'osso / tendine | dente di luccio | `looks/wren_look_3_fever.png` |
+| 4 | Freddo | freddo | mazzuolo / manico corto di quercia / fasce di ferro | corno di bue | `looks/wren_look_4_cold.png` |
+| 5 | Cacciatore | di default | dardo da balestra / calcio da caccia / fascia di cuoio | penna d'airone | `looks/wren_look_5_hunter.png` |
+| 6 | Barcaiolo | acqua | arpione a uncino / corda di canapa / spago cerato | scaglia del Tarantasio | `looks/wren_look_6_boatman.png` |
+
+Le immagini sono in `assets/art/concept/characters/wren/looks/`.
+
+## Limiti noti
+
+- L'usura arriva fino al ginocchio e alle spalle: i pannelli lunghi del cappotto restano quasi puliti. È voluto leggera; si regola in `LANDS` dello script.
+
+- I sei render qui sotto sono precedenti alle clip per famiglia: le armi pendono dalla mano. Da rifare con `render_wren_looks.tscn`, che ora usa l'idle della famiglia.
+- Le clip sono pose chiave generate da script: leggibili, ma rigide (catena del correggiato e corda dell'uncino senza fisica).
+- Cappello e berretto stanno sopra i capelli, che non si schiacciano.
+- La maschera di corteccia è una fascia piatta, da rifare con un modello vero.
+- Il cappotto non ha ancora fisica (SpringBone): segue le cosce con i pesi.
+
+## Prossimi passi
+
+1. Collegare l'usura alla terra in cui si trova Wren (oggi si sceglie solo nella schermata) e farla crescere con i giorni di viaggio.
+2. Collegare la schermata all'equipaggiamento reale del giocatore al rifugio ("Rest and read").
+3. Segno d'inchiostro "rodato" sui pezzi usati, quando la sessione Meccaniche aggiunge lo stato.
+4. Modelli finali degli innesti da tracce dei Warden.

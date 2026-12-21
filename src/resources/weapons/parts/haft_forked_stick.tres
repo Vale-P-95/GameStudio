@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_haft_forked_stick.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"haft_forked_stick"
+display_name = "Forked stick"
+description = "A forked stick with a leather pouch."
+slot = 1
+families = Array[StringName]([&"sling"])
+reach = 1.2
+speed = 0.9
+weight = 1.0
+visual = ExtResource("2_visual")

@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_no_shadow_0"]
+script = ExtResource("route")
+kind = 0
+key = &"shadowless_man"
+where = "5.2: un uomo tra i tronchi al margine del giro, visto dalla radura dove cade la luce; non si avvicina mai oltre i 20 m"
+
+[sub_resource type="Resource" id="route_no_shadow_1"]
+script = ExtResource("route")
+kind = 1
+note_a = &"no_shadow_mark"
+note_b = &"moss_on_bark"
+where = "appunti: erba schiacciata in pieno sole senza ombra + muschio strappato a altezza d'uomo"
+
+[sub_resource type="Resource" id="line_no_shadow"]
+script = ExtResource("line")
+id = &"no_shadow"
+text = "Man-shaped, bearded with moss, his coat on backwards. He casts no shadow."
+category = 0
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_no_shadow_0"), SubResource("route_no_shadow_1")])
+reveals = Array[StringName]([&"highlight_part:coat", &"outline:leshy_in_trunks"])
+
+[sub_resource type="Resource" id="route_offering_0"]
+script = ExtResource("route")
+kind = 3
+key = &"woodcutter_wife"
+where = "5.2, la moglie del boscaiolo (c5_leshy_wife)"
+
+[sub_resource type="Resource" id="route_offering_1"]
+script = ExtResource("route")
+kind = 0
+key = &"old_offering_stump"
+where = "primo indizio del giro (90 s): un ceppo con briciole vecchie e cristalli di sale"
+
+[sub_resource type="Resource" id="line_offering"]
+script = ExtResource("line")
+id = &"offering"
+text = "Protects hunters and herders who leave him an offering."
+category = 3
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_offering_0"), SubResource("route_offering_1")])
+reveals = Array[StringName]([&"prompt:tale_action:bread_and_salt", &"map_hint:offering_stump"])
+
+[sub_resource type="Resource" id="route_inside_out_0"]
+script = ExtResource("route")
+kind = 3
+key = &"woodcutter_wife"
+where = "5.2, la moglie del boscaiolo (c5_leshy_wife)"
+
+[sub_resource type="Resource" id="route_inside_out_1"]
+script = ExtResource("route")
+kind = 0
+key = &"coat_on_branch"
+where = "terzo indizio del giro (270 s): una giacca appesa al rovescio su un ramo, proprio dove il sentiero si apre"
+
+[sub_resource type="Resource" id="line_inside_out"]
+script = ExtResource("line")
+id = &"inside_out"
+text = "If he turns you round, wear your coat inside out and the path returns."
+category = 3
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_inside_out_0"), SubResource("route_inside_out_1")])
+reveals = Array[StringName]([&"prompt:tale_action:coat_inside_out"])
+
+[sub_resource type="Resource" id="note_shadowless_man"]
+script = ExtResource("note")
+id = &"shadowless_man"
+text = "5.2: un uomo tra i tronchi al margine del giro, visto dalla radura dove cade la luce; non si avvicina mai oltre i 20 m"
+
+[sub_resource type="Resource" id="note_old_offering_stump"]
+script = ExtResource("note")
+id = &"old_offering_stump"
+text = "primo indizio del giro (90 s): un ceppo con briciole vecchie e cristalli di sale"
+
+[sub_resource type="Resource" id="note_coat_on_branch"]
+script = ExtResource("note")
+id = &"coat_on_branch"
+text = "terzo indizio del giro (270 s): una giacca appesa al rovescio su un ramo, proprio dove il sentiero si apre"
+
+[sub_resource type="Resource" id="note_no_shadow_mark"]
+script = ExtResource("note")
+id = &"no_shadow_mark"
+text = "secondo indizio del giro (180 s): erba schiacciata in pieno sole, e nessuna ombra sopra"
+
+[sub_resource type="Resource" id="note_moss_on_bark"]
+script = ExtResource("note")
+id = &"moss_on_bark"
+text = "quarto indizio del giro (360 s): muschio strappato dalla corteccia ad altezza d'uomo, come una barba strofinata"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "Lord of the forest, keeper of trees and wild animals. Man-shaped, pale or greenish, bearded with grass and moss, tall as the trees or small as a blade of grass. He wears his clothes the wrong way round and casts no shadow. He makes travellers walk in circles. In autumn he goes under the ground until spring. A hunter who left no offering walked in circles all day, until he remembered old advice, turned his clothes inside out, and saw the path again."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"leshy"
+display_name = "Leshy"
+as_found = "Misleads."
+lines = Array[ExtResource("line")]([SubResource("line_no_shadow"), SubResource("line_offering"), SubResource("line_inside_out")])
+notes = Array[ExtResource("note")]([SubResource("note_shadowless_man"), SubResource("note_old_offering_stump"), SubResource("note_coat_on_branch"), SubResource("note_no_shadow_mark"), SubResource("note_moss_on_bark")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Leshy: forest spirit of Slavic folklore. The offerings of bread and salt and the clothes turned inside out to break his spell are recorded across Russian and Belarusian village lore."

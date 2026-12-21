@@ -13,7 +13,9 @@ static func choose(
 	var in_reach: AttackData = null
 	var longest: AttackData = null
 	for attack in attacks:
-		if attack.min_phase > phase or cooldowns.get(attack.id, 0.0) > 0.0:
+		if attack.min_phase > phase or (attack.max_phase > 0 and phase > attack.max_phase):
+			continue
+		if cooldowns.get(attack.id, 0.0) > 0.0:
 			continue
 		if distance <= attack.reach:
 			if in_reach == null or attack.damage > in_reach.damage:

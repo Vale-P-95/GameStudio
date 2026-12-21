@@ -4,6 +4,8 @@
 
 Le voci segnate **(nuovo)** non sono nella scaletta precedente.
 
+> **Nota del 21 dicembre 2026 (D-046, P-07).** Ogni creatura ha una forma sola. Le creature al servizio di un signore (sasabonsam in CD-5, manticora in HP-6, tatzelwurm in EV-2) sono la stessa creatura del bestiario, con lo stesso aspetto, tenuta al servizio di un signore: non esiste un corpo “corretto” diverso. Il modo in cui un signore la tiene (il sigillo rosso della Cancelleria) non è approvato da Valerio ed è in ripensamento con le tre macrotrame della proposta P-07: queste scene verranno riscritte dopo la sua scelta. Il tengu è uno solo: il grande tengu dal volto rosso, senza santuari.
+
 ## Come funziona l’atto II
 
 Le tre terre sono Cedar Deep, le Hollow Plains e le Eight Vales. Il giocatore ne sceglie due, in qualunque ordine. Alcune scene non appartengono a una terra ma al **numero** di terre giocate: così la storia di Wren avanza uguale per tutti.
@@ -13,7 +15,7 @@ Le tre terre sono Cedar Deep, le Hollow Plains e le Eight Vales. Il giocatore ne
 | Arrivo nella prima terra | Il rifugio degli Unbound. Tessel, la figura incappucciata del prologo, si presenta. Indica a Wren il margine della pagina | Il verbo annotare. La fazione degli Unbound |
 | Durante la prima terra | Un temporale durante la caccia indebolisce Wren. Indizio 7 | Il sospetto: perché la pioggia? |
 | Fine della prima terra | **L’ispezione. (nuovo)** Ostrand e Calla raggiungono Wren per aggiornare l’elenco. Ostrand trova gli appunti a margine e ne rifila uno con il tagliacarte. Il giocatore sceglie quale pagina porgergli. Calla raccoglie la striscia caduta e la mette nell’astuccio | I margini si possono tagliare. Il giocatore perde gli appunti di una creatura. La striscia torna sul Floe |
-| Durante la seconda terra | Il Custode chiama Wren “fratello”. Indizio 8 | Le creature lo riconoscono |
+| Durante la seconda terra | Il Warden chiama Wren “fratello”. Indizio 8 | Le creature lo riconoscono |
 | Fine della seconda terra | Tessel riesce a sfogliare il Bestiario, legge la pagina bianca e dice a Wren cosa c’è scritto. Lui non le crede | La verità detta troppo presto |
 | Dopo, sulla strada | **L’offerta. (nuovo)** Ostrand riceve Wren da solo, su una chiatta della Cancelleria. Gli offre un posto e una pagina “protetta”. Racconta il bambino annegato di trent’anni fa e la prima parola che tagliò. Calla serve il tè e ascolta. Wren risponde, e la storia prosegue uguale | Il nemico ha una ragione. Cambia il tono del confronto nel capitolo 12 |
 | Alla prima sosta dopo | Il ricordo torna con le stesse identiche parole. Indizio 9. Wren brucia la prima piuma | Apre il capitolo 7 |
@@ -32,7 +34,7 @@ Foreste · circa il 12% · rispetto
 | Posta in gioco | I grandi cedri, e la vita di chi viene mandato a tagliarli. Per Wren: scoprire che una pagina può condannare chi fa il suo dovere |
 | Luoghi | Il cantiere di Lord Fell, il bosco di margine, la capanna dei vecchi boscaioli, i grandi cedri, il rifugio |
 | Chi c’è | Wren, Lord Halvard Fell, i vecchi boscaioli, Tessel |
-| Creatura e racconto | Ḫumbaba. La pagina comincia con “Terrible”. Il racconto intero: fu messo a guardia dei cedri dal dio del vento, ha sette splendori, e fu ucciso mentre faceva ciò per cui era stato posto lì. Lungo la strada: leshy, squonk. Creatura corretta di Lord Fell: un sasabonsam tra i rami |
+| Creatura e racconto | Ḫumbaba. La pagina comincia con “Terrible”. Il racconto intero: fu messo a guardia dei cedri dal dio del vento, ha sette splendori, e fu ucciso mentre faceva ciò per cui era stato posto lì. Lungo la strada: leshy, squonk. Creatura al servizio di Lord Fell: un sasabonsam tra i rami |
 
 **Eventi in ordine**
 
@@ -40,7 +42,7 @@ Foreste · circa il 12% · rispetto
 2. **CD-2.** Il leshy fa girare Wren in tondo. Si passa con un’offerta di pane e sale, oppure rovesciando i vestiti come dice il racconto.
 3. **CD-3.** Lo squonk: catturato, nel sacco restano solo lacrime. Certe pagine restano con una riga, e va bene.
 4. **CD-4.** I vecchi boscaioli raccontano: chi abbatte un cedro lo chiama. Sessant’anni che li lascia camminare nel bosco.
-5. **CD-5.** Il sasabonsam corretto sorveglia il margine per conto di Lord Fell e fa cadere chi protesta. Scontro, inchiostro vivo.
+5. **CD-5.** Il sasabonsam al servizio di Lord Fell sorveglia il margine e fa cadere chi protesta. Scontro, inchiostro vivo.
 6. **CD-6.** Davanti a Ḫumbaba. Non è una caccia, è una prova. Il giocatore sceglie: chiedere cosa lo farebbe smettere, oppure dichiarare che è venuto a metterlo sulla pagina.
 7. **CD-7.** Via del patto: Wren torna al cantiere e legge la pagina con i margini davanti a tutti. Il taglio dei grandi cedri si ferma. Ḫumbaba resta di guardia e non entra nel libro finché la prima parola dice “terribile”.
 8. **CD-8.** Via della forza: sette splendori da spegnere, uno per volta. Ḫumbaba entra nel libro. Il giorno dopo ci sono asce ai grandi cedri, e un vecchio boscaiolo non guarda più Wren.
@@ -50,7 +52,7 @@ Foreste · circa il 12% · rispetto
 | Scelte | Patto oppure forza. Torna nel finale, davanti alla parola “giusto”, e nell’epilogo |
 | Chiusura con annotare | Come sopra: la pagina resta “Terrible”, con la verità a margine |
 | Chiusura con riscrivere | Wren cambia la prima parola in “Guardian” davanti al cantiere. Ḫumbaba entra nel libro da sé, e la pagina resta come ritratto mentre lui torna ai cedri. Il patto e la forza restano entrambi possibili: con la forza la riscrittura arriva dopo, come riparazione |
-| Si semina | “La paura scrive corto”, detto da Ḫumbaba: indizio sull’Autore. Un signore che compra una creatura corretta |
+| Si semina | “La paura scrive corto”, detto da Ḫumbaba: indizio sull’Autore. Un signore che compra una creatura al suo servizio |
 | Si raccoglie | La lezione del kappa: la soluzione sta nel racconto |
 | Il giocatore impara | Una prova al posto di una caccia. Leggere ad alta voce davanti a qualcuno |
 | Missioni | M-05, S-BO1, S-BO2, S-BO3 |
@@ -65,7 +67,7 @@ Pianure · circa il 12% · paura, poi amarezza
 | Posta in gioco | La gente inghiottita è ancora viva. Chi è rimasto ha già seminato i loro campi. Per Wren: essere temuto da chi ha salvato |
 | Luoghi | Il villaggio vuoto, la casa dei capifamiglia, la strada, il nascondiglio della vecchia, **le rovine della città sul mare (nuovo)**, la pianura aperta, il ventre |
 | Chi c’è | Wren, i capifamiglia, la vecchia nascosta, la donna inghiottita, l’haetae, Tessel |
-| Creatura e racconto | Khodumodumo. Il racconto intero: una massa che avanza inghiottendo villaggi interi; una donna si nasconde, e chi nasce da lei apre il ventre e libera tutti; poi i salvati lo temono e lo scacciano. Lungo la strada: bonnacon, haetae. Creatura corretta: una manticora |
+| Creatura e racconto | Khodumodumo. Il racconto intero: una massa che avanza inghiottendo villaggi interi; una donna si nasconde, e chi nasce da lei apre il ventre e libera tutti; poi i salvati lo temono e lo scacciano. Lungo la strada: bonnacon, haetae. Creatura al servizio dei capifamiglia: una manticora |
 
 **Eventi in ordine**
 
@@ -74,7 +76,7 @@ Pianure · circa il 12% · paura, poi amarezza
 3. **HP-3.** Il bonnacon. La pagina dice solo “Burns.” Due cacciatori lo inseguono e tornano bruciati, come nel racconto: chi lo insegue da dietro trova la scia. Il giocatore lo cataloga senza inseguirlo, offrendogli un pascolo aperto e protetto (la via consigliata dalla storia), oppure lo rincorre stando sul fianco e chiudendogli le vie di fuga (la via difficile). È la lezione del capitolo: leggere prima di agire.
 4. **HP-4.** La vecchia che si nascose racconta tutto il racconto, compresa la fine che nessuno vuole ricordare.
 5. **HP-5.** **(nuovo)** Per raggiungere la pianura aperta Wren attraversa le rovine di una città sul mare. Stipiti con segni di artigli troppo in alto. Su un muro, un elenco di nomi in una grafia ordinatissima, lunghissimo. Nessuno sa dire chi la svuotò: “prima di Khodumodumo, molto prima”. Indizio sull’Autore.
-6. **HP-6.** La manticora corretta fa la guardia ai campi nuovi dei capifamiglia. Scontro, inchiostro vivo.
+6. **HP-6.** La manticora al servizio dei capifamiglia fa la guardia ai campi nuovi dei capifamiglia. Scontro, inchiostro vivo.
 7. **HP-7.** Khodumodumo all’orizzonte. Il giocatore lo affronta in campo aperto, oppure si lascia inghiottire e lo apre da dentro, come nel racconto.
 8. **HP-8.** La gente esce dal ventre. Guarda Wren, che ha il sangue nero sulle mani, e ha paura. Gli tirano sassi. Wren risponde che se ne va, oppure che sono vivi per ciò che lui è.
 9. **HP-9.** La prima sera amara dopo una vittoria. All’alba, lontano tra i campi, un qilin: compare solo dove si governa con giustizia. Si mostra soltanto se nella lite di S-PI1 il campo è tornato a chi ne aveva diritto. Non si combatte e non si insegue: si lascia catalogare da chi è stato giusto, altrimenti resta una sagoma all’orizzonte. Torna nell’epilogo.
@@ -99,12 +101,12 @@ Montagne · circa il 12% · astuzia, meraviglia
 | Posta in gioco | Maren, l’ottava figlia. Il sorteggio cade sempre sulla valle più bassa. Per Wren: capire che un racconto intero è anche un piano |
 | Luoghi | La casa di Old Tam e Old Edda, il valico avvelenato, la cresta dei pini, il ponte, le otto valli, la cima |
 | Chi c’è | Wren, Maren, Old Tam, Old Edda, gli anziani delle valli, il tengu, Tessel |
-| Creatura e racconto | Yamata no Orochi. La pagina dice “Eight heads. Eight tails. Invincible.” Il racconto intero: ama le bevande forti; otto tini dietro otto porte lo addormentano; nella coda c’è una lama. Lungo la strada: tengu. Creatura corretta degli anziani: un tatzelwurm che avvelena il valico a chi vuole andarsene |
+| Creatura e racconto | Yamata no Orochi. La pagina dice “Eight heads. Eight tails. Invincible.” Il racconto intero: ama le bevande forti; otto tini dietro otto porte lo addormentano; nella coda c’è una lama. Lungo la strada: tengu. Creatura al servizio degli anziani: un tatzelwurm che avvelena il valico a chi vuole andarsene |
 
 **Eventi in ordine**
 
 1. **EV-1.** Due anziani piangono davanti a sette letti rifatti. Maren è la più calma della stanza.
-2. **EV-2.** Il tatzelwurm corretto chiude il valico a chi fugge dal sorteggio. Scontro, inchiostro vivo. Ora chi resta, resta per scelta. Il tatzelwurm è uno solo: sciolta la correzione torna quello del racconto, si nasconde tra le rocce del valico e morde solo chi lo disturba. Da qui in poi è la creatura selvatica della terra, e non compare una seconda volta come nemico diverso.
+2. **EV-2.** Il tatzelwurm al servizio degli anziani chiude il valico a chi fugge dal sorteggio. Scontro, inchiostro vivo. Ora chi resta, resta per scelta. Il tatzelwurm è uno solo: liberato, resta quello del racconto, si nasconde tra le rocce del valico e morde solo chi lo disturba. Da qui in poi è la creatura selvatica della terra, e non compare una seconda volta come nemico diverso.
 3. **EV-3.** Il tengu mette alla prova Wren con tre scherzi. Chi non perde la calma impara la lama.
 4. **EV-4.** Al ponte, di notte, Maren racconta il racconto che gli anziani vietano perché “mette idee ai giovani”.
 5. **EV-5.** Servono otto tini, uno per valle, e le valli si odiano. Il giocatore le convince una per una. Con meno tini, alcune teste restano sveglie.

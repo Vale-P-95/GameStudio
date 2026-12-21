@@ -1,0 +1,18 @@
+# Khodumodumo (Warden delle Hollow Plains, capitoli 5-6): la bestia-collina che inghiotte. Scheda:
+# design/bestiary/schede-dettaglio/hollow-plains.md (circa 60 m alla gobba, oltre 200 m di lunghezza).
+# Scala scelta: 60 m alla gobba. Con la sagoma del riferimento (lunghezza circa 2,3 volte l'altezza) la lunghezza
+# viene circa 139 m: per arrivare a 200 m la sagoma andrebbe allungata, oppure l'altezza salirebbe a circa 86 m.
+# Colossale e visto da lontano: 50k triangoli, LOD1 al 50% e LOD2 al 20% fatti dopo la pipeline.
+# Il GLB grezzo (Hunyuan 3D v3, 43 MB) non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "khodumodumo"
+name = "Khodumodumo"
+glb = "khodumodumo.glb"
+height_m = 60.0
+height_mode = "total"             # il punto piu' alto e' la gobba
+facing = "-X"                     # nel GLB la bocca e' verso -X
+min_part_ratio = 0.01
+target_tris = 50000
+protect_boxes = [ [0.0, 0.0, 0.0, 1.0, 0.24, 1.0] ]   # testa: bocca, denti e occhi (a -Y dopo la preparazione)
+bake_res = 2048
+bake_samples = 8
+touchups = []

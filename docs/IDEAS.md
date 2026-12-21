@@ -25,7 +25,7 @@ Questo è il registro vivo degli spunti che il gioco può trarre da giochi già 
 | I-07 | Sei famiglie di armi, ognuna con un verbo e un ritmo suo | Monster Hunter | Ogni famiglia insegna un ritmo (pertica = distanza, ecc.), così i pezzi modulari non rendono tutte le armi uguali. Meglio 6 famiglie ben distinte che 14 simili | Combattimento | Alta | accettata (meccaniche, sezione 3: sei famiglie da mischia) |
 | I-08 | Le creature si comportano tra loro: predatore e preda, litigi di territorio | Monster Hunter (ecologia), Dragon's Dogma | Nello Study il giocatore vede il kappa evitare l'hodag. È informazione per la caccia e costa solo regole d'IA, non asset | IA, Creature e bestiario | Alta | accettata |
 | I-09 | Un solo momento "scalata" per Warden scelti, non per tutti | Shadow of the Colossus, Dragon's Dogma | Tarantasio ha una fase in cui il corpo è terreno. Gli altri Warden usano altro verbo. Evita il boss-con-arrampicata ripetuto | Combattimento | Media | proposta |
-| I-10 | Il Warden si annuncia: lungo avvicinamento in silenzio e solo poi la musica | Shadow of the Colossus, Hollow Knight | L'arena si vede da lontano, il sonoro si abbassa, la musica parte al primo contatto. Costo basso, effetto alto | Level design, Audio | Alta | accettata per Stillmere: la costola e The Hollow si vedono dalla strada, il sonoro cala negli ultimi 80 m, la musica parte al primo contatto (livello §4.3) |
+| I-10 | Il Warden si annuncia: lungo avvicinamento in silenzio e solo poi la musica | Shadow of the Colossus, Hollow Knight | L'arena si vede da lontano, il sonoro si abbassa, la musica parte al primo contatto. Costo basso, effetto alto | Level design, Audio | Alta | accettata per Stillmere: la costola e The Sink si vedono dalla strada, il sonoro cala negli ultimi 80 m, la musica parte al primo contatto (livello §4.3) |
 | I-11 | Un tema musicale per terra che la creatura "canta" sempre più intero quando la pagina si completa | Final Fantasy (leitmotiv), Hollow Knight | La stessa melodia a strati: pochi strumenti con Catalogued, tutti con Rewritten. Un compositore, poca musica | Audio | Alta | proposta |
 | I-12 | L'addio come momento: una creatura benevola rientra nel libro con una scena breve | Spiritfarer, Ni no Kuni | Le benevole tornano con un gesto (un oggetto lasciato, una frase) e il fatto va nel registro. Poche animazioni, molta emozione | Narrativa | Alta | proposta |
 | I-13 | Il mondo reagisce con piccole sostituzioni di oggetti e battute | Fable | Dopo ogni creatura il villaggio cambia con 3-5 props e una battuta nuova, scelte dal registro di fatti. Niente moralità visibile sul corpo | Narrativa, Level design | Alta | accettata per Stillmere, 3 props dopo hodag, kappa e Tarantasio (livello §3.1); narrativa sceglie le battute |
@@ -128,6 +128,90 @@ Richiesta di Valerio (21/12/2026): rivedere da zero il ruolo della Cancelleria o
 Rischi di somiglianza per la trama: Inkheart (creature che escono dalla lettura ad alta voce) e Sandman (recupero di ciò che è sfuggito) sono i più vicini all'idea di base. La nostra lettura ad alta voce serve a riposare, non a far uscire le creature; la causa della fuga non è mai "qualcuno ha letto". Il Nulla de La storia infinita è il rischio di I-62.
 
 Opzioni per la Cancelleria, per la sessione Trama: (a) sparisce; (b) diventa un'abitudine di classificare (I-68); (c) resta come popolo che vuole richiudere il libro con buone ragioni (I-66).
+
+### Sesta tornata: meccaniche, UI, audio (21/12/2026)
+
+Prima di adottare le righe sulle armi e sui consumabili controlla la specifica di armi modulari, consumabili e valuta già in main (PR 117), per non duplicare.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-73 | Ogni pezzo d'arma viene da un luogo o da un'azione precisi, mai da un lancio di dadi | Monster Hunter (drop casuali da evitare), Zelda | Il giocatore sa dove cercare e cosa fare: un pezzo per ogni risoluzione di creatura o scoperta. Niente rigiocare per fortuna, coerente con "piccolo e denso" | Meccaniche | Alta | accettata: è già la regola della specifica armi (`armi-oggetti-valuta.md`): ogni pezzo ha una fonte fissa, niente drop casuali |
+| I-74 | Poche cure, che si ricaricano solo al rifugio, usate con un gesto impegnato | Sekiro (zucca), Dark Souls (Estus), Hollow Knight (cura impegnata) | Un numero basso di bende per sosta. Ogni uso è una scelta di rischio e non un riflesso. Va provato nel prototipo grigio con I-51 | Meccaniche, Prototipo | Alta | accettata con modifica: 3 bende (fino a 6 con le borse) ricaricate solo alla sosta, gesto di 1 s interrompibile; il rimedio d'erbe resta fabbricabile ed è lento |
+| I-75 | Dopo una caccia fallita il taccuino mostra l'unico indizio che era sfuggito | Outer Wilds (ship log), Return of the Obra Dinn | Un solo appunto mancato, detto con una riga e senza rimprovero. Complementa I-33 e rende il fallimento utile | UI/UX, Meccaniche | Media | accettata: dopo una caccia persa il taccuino aggiunge una riga con l'unico indizio non trovato (`incontri-e-bestiario.md`, regola 6) |
+| I-76 | Un solo quaderno del rifugio con quattro schede: Pagine, Banco, Kit, Mappa | Hollow Knight (inventario unico) | Meno schermate da progettare. Tutto si legge a colpo d'occhio e si collega a I-60 (kit) e I-15 (mappa) | UI/UX | Media | accettata con modifica: il libro della sosta ha quattro schede (Pagine, Banco, Kit, Mappa); la pagina di Wren sta in Pagine |
+| I-77 | Il grande avversario si sente prima di vederlo: un basso nel mix cresce con la vicinanza | Lo squalo (leitmotiv a due note), Monster Hunter (ruggiti) | Un suono grave unico, riconoscibile, che copre tutto il resto quando è vicino. Costo minimo, tensione alta | Audio | Alta | proposta |
+| I-78 | Dopo la formula di Catalogue arriva un secondo di silenzio con la sola pagina che si chiude | Shadow of the Colossus | Il mix cala e si sente solo la carta. Dà peso a ogni creatura riportata senza una cutscene | Audio, UI/UX | Media | proposta |
+
+### Settima tornata: trama sulle tre alternative A, B e C (21/12/2026)
+
+Spunti per `design/narrative/macrotrame-alternative.md` (PR 116 e 120). Nessun nome o scena si riprende dalle fonti. La scelta è di Valerio e della sessione Trama. Coerenti con D-046 (ogni creatura ha una forma sola, le pagine non la cambiano).
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-79 | (A) Il Divoratore porta addosso i tratti delle creature mangiate; ogni creatura riportata glieli toglie | Dark Souls (Soul of Cinder usa le mosse dei boss passati), Shadow of the Colossus | Il combattimento finale è la somma di ciò che il giocatore ha imparato: ogni tratto tolto semplifica una fase. Premia lo studio e rende leggibile il progresso | Trama, Combattimento | Alta | proposta |
+| I-80 | (A) Il Divoratore ha fame di una pagina non finita, non di cattiveria | Frankenstein (Shelley), Principessa Mononoke (Nago) | Una ragione triste e semplice dà un volto all'avversario e non lo rende un mostro finale già visto. La sua pagina si legge sempre più completa man mano che il giocatore avanza | Trama, Bestiario | Media | proposta |
+| I-81 | (A) Un predatore apicale cambia l'ecologia di ogni terra | Monster Hunter World (Nergigante e le altre creature), Princess Mononoke | Le creature fuggono dalla direzione del Divoratore e cambiano abitudini nelle sue vicinanze. Le tracce raccontano dove è passato. Si lega a I-08 | Trama, IA | Alta | proposta |
+| I-82 | (B) Un rivale ricorrente che cambia a seconda dello stile del giocatore | Hollow Knight (Hornet), Pokémon (rivale) | Tessel si incontra tre volte: con chi studia diventa alleata, con chi caccia è rivale, con chi fa patti è curiosa. Si lega a I-61 | Trama | Media | proposta |
+| I-83 | (B) La gara a chi scrive prima: a volte il rivale arriva prima e il giocatore ritrova la creatura più avanti | Pyre | Perdere la gara non è un game over: la creatura è già nel Muster e si recupera con una missione. Coerente con I-33 e senza timer in tempo reale | Trama, Meccaniche | Alta | proposta |
+| I-84 | (B) La guerra vista dal basso: i villaggi pagano il costo di una causa che non capiscono | Principessa Mononoke, The Witcher 3 (Velen) | Le missioni minori mostrano gli effetti della guerra del re: requisizioni, profughi. Dà peso morale senza cattivi assoluti | Trama, Narrativa | Media | proposta |
+| I-85 | (C) La colpa è del giocatore, e il gioco non la nasconde né la punisce | Shadow of the Colossus, Undertale | Wren allenta la cucitura per pietà: il registro di fatti ricorda che l'ha fatto lui. Nessun punteggio, solo conseguenze che i personaggi nominano | Trama | Media | proposta |
+| I-86 | (C) Sopra ogni sorgente c'è una comunità: come riportare la creatura senza distruggere la casa di nessuno | La città incantata (il fiume interrato), Principessa Mononoke | Un dilemma concreto per terra, senza cattivo: il mulino sopra la sorgente, la miniera, la città. Il giocatore cerca la via che costa meno | Trama, Level design | Alta | proposta |
+| I-87 | (C) Il libro è una barca: si traghettano le creature a casa, ognuna con il suo porto | Spiritfarer, Caronte e l'Arca (folklore) | Le ultime pagine sono un viaggio: ogni creatura scende al suo porto con un addio breve (I-12). Dà al finale una forma fisica e commovente | Trama, Narrativa | Media | proposta |
+
+### Ottava tornata: onboarding e tutorial dei primi 15 minuti dello slice (21/12/2026)
+
+Basata su [market-notes.md](market-notes.md): quattro giochi su otto sono criticati per l'inizio (lento, poco guidato o con meccaniche spiegate male). Sequenza proposta per i 15 minuti, da verificare con Level design (il livello ha già il tutorial di tracciamento dell'uomo selvatico). La scena della correzione e il resto della trama dello slice possono cambiare con la nuova macrotrama; qui si lavora solo sul ritmo dei verbi.
+
+| Minuti | Verbo | Idee collegate |
+| --- | --- | --- |
+| 0-2 | Muoversi e leggere una riga | I-88 |
+| 2-5 | Studiare una creatura piccola e innocua | I-91 |
+| 5-8 | Seguire una traccia | I-94 |
+| 8-12 | Parare, schivare, primo scontro | I-89, I-92 |
+| 12-15 | Catalogare e restare con una domanda | I-95 |
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-88 | Nessun menu iniziale: il primo gesto è muoversi, poi leggere una riga. I comandi compaiono solo quando servono | Tunic (comandi poco chiari, critica), Hollow Knight (inizio senza direzione, critica) | Suggerimenti contestuali di una riga, che spariscono dopo la prima volta e si rileggono nella pagina d'aiuto. Niente schermata di controlli a inizio gioco | UI/UX, Prototipo | Alta | accettata dalla sessione prototipo: suggerimenti contestuali di una riga, mostrati la prima volta che un verbo serve e poi rileggibili; arrivano nel prototipo dopo la PR D del moveset, prima della prova di 15 minuti |
+| I-89 | Un solo verbo nuovo ogni 2-3 minuti, con ripasso prima del successivo | Monster Hunter: World (inizio travolgente), schema insegna-prova-complica | Ordine: muoversi, leggere, studiare, parare, schivare, catalogare. Ogni verbo si usa due volte prima del nuovo | Meccaniche, Level design | Alta | proposta |
+| I-90 | La pagina d'aiuto è il Bestiario: ogni meccanica si può rileggere in un libro, anche dopo ore | Tunic (il manuale, lodato), Cult of the Lamb (meccaniche spiegate male, critica) | Una pagina per verbo, scritta nella voce di Wren, sempre consultabile dal quaderno. Evita il "punisce chi non capisce" | UI/UX, Narrativa | Alta | proposta |
+| I-91 | La prima ricompensa è una riga sulla pagina, entro 5 minuti, osservando una creatura innocua | Outer Wilds, Pokémon Legends Arceus | Una creatura piccola da guardare senza rischio: la pagina si scrive subito e il giocatore capisce il gioco prima di combattere | Level design, Bestiario | Alta | proposta |
+| I-92 | Il primo scontro, intorno al minuto 8-12, ha segnali forti e nessuna morte punitiva | Kena (difficoltà e cure, critica), Tunic (morti giuste, lode) | L'hodag parte con attacchi lenti e leggibili. La prima sconfitta applica I-33: la creatura fugge e lascia una riga | Combattimento, Prototipo | Alta | accettata dalla sessione prototipo: quando Wren cade contro l'hodag, la creatura fugge e lascia una riga (I-33) invece di una morte punitiva; i primi attacchi dell'hodag restano lenti e leggibili. Arriva insieme ai suggerimenti (I-88) |
+| I-93 | Gli aiuti si offrono dopo la prima sconfitta, non all'inizio | Tunic (opzioni di aiuto), Kena (difficoltà) | Una proposta di una riga ("pagine a matita", I-23) quando serve davvero, e non una scelta di difficoltà prima di aver giocato | UI/UX | Media | proposta |
+| I-94 | Un landmark e la bussola compaiono solo dopo il primo segno trovato | Hollow Knight (senza mappa, critica), Zelda BotW | Il giocatore vede una cosa da seguire entro un minuto; la bussola a segni si attiva quando trova la prima traccia | Level design, UI/UX | Media | proposta |
+| I-95 | I 15 minuti finiscono con una domanda aperta, non con una ricompensa | Outer Wilds | La pagina bianca dell'uomo selvatico o una riga mancante: voglia di sapere cosa manca. Risponde alla quarta domanda del slice | Narrativa, Level design | Alta | proposta |
+| I-96 | Playtest cronometrato dei 15 minuti con tre persone, senza spiegazioni | Pratica di playtest | Quattro misure: quando capiscono la pagina, la parata, il catalogare e dove andare. Si annotano con `playtest-report` | Produzione, Prototipo | Alta | accettata dalla sessione prototipo: si fa con `playtest-report` dopo la PR D e i suggerimenti, ed estende la prova di 10 minuti di I-46 |
+
+### Nona tornata: accessibilità (21/12/2026)
+
+Fonti generali: le [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com) e le opzioni di accessibilità dei giochi citati. Prima di adottare una riga controlla la sezione accessibilità di `design/mechanics/meccaniche-di-gioco.md` (già prevede rimappatura, sottotitoli, dimensione del testo, finestre allargabili e segnali ridondanti).
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-97 | I sottotitoli descrivono anche i suoni importanti, con direzione | The Last of Us Part II, Game Accessibility Guidelines | Righe tipo "[basso profondo, a sinistra]" per il basso dell'avversario (I-77) e per i segnali d'attacco (I-43). Chi non sente sa dove guardare | UI/UX, Audio | Alta | accettata: nei requisiti di accessibilità delle meccaniche (sezione 8); i testi dei suoni vengono dalla colonna Segnale di `incontri-e-bestiario.md` |
+| I-98 | Indicatori visivi direzionali per i segnali d'attacco, regolabili | God of War Ragnarök, The Last of Us Part II | Un arco o un segno sul bordo dello schermo verso la parte che attacca. Si attiva da menu e non cambia il combattimento di base | Combattimento, UI/UX | Alta | accettata: indicatore sul bordo dello schermo con il colore del segnale (bianco o rosso) e una forma diversa, attivabile dal menu |
+| I-99 | Tre preset di accessibilità: vista, udito, movimento | God of War Ragnarök, The Last of Us Part II | Un solo passaggio all'inizio o dopo la prima sconfitta (I-93) che imposta in blocco sottotitoli, contrasto, finestre e cursori | UI/UX | Alta | accettata: tre preset (vista, udito, movimento) proposti al primo avvio e dopo la prima caccia persa; ogni voce resta regolabile a mano |
+| I-100 | Contrasto alto e testo grande per le pagine, con lettura ad alta voce | The Last of Us Part II | La pagina si legge con testo ingrandito e voce (già prevista). Il bianco "mancante" resta distinguibile da tratteggio e suono (I-39) | UI/UX, Arte | Media | proposta |
+| I-101 | Rimappatura completa e schemi a una mano | The Last of Us Part II, Game Accessibility Guidelines | `InputMap` di Godot lo rende economico: ogni azione rimappabile, anche su un solo lato del controller | Prototipo | Alta | accettata dalla sessione prototipo: tutte le azioni sono già in `InputMap`; la schermata di rimappatura e gli schemi a una mano servono la sessione UI/UX, il prototipo fornisce le azioni |
+| I-102 | Una scala per i tempi del combattimento, non una difficoltà a livelli | Celeste (Assist Mode) | Cursori per ampiezza di parata e schivata, velocità di postura e danni subiti, con il nome in gioco "pagine a matita" (I-23) | Combattimento, UI/UX | Alta | accettata dalla sessione prototipo: nel codice diventa una scala nelle opzioni di accessibilità (`AccessibilitySettings`) che allarga le finestre di parata e schivata e rallenta la postura; il nome in gioco e la schermata sono della sessione UI/UX |
+| I-103 | Riduzione di scosse, fermo immagine e lampi | Game Accessibility Guidelines (fotosensibilità), God of War Ragnarök | Cursori per scossa, hit-stop (I-50) e lampi d'inchiostro. Nessun lampo sopra tre al secondo | Prototipo, Arte | Alta | accettata e in parte fatta dalla sessione prototipo: forza della scossa, meno lampi e meno movimento della camera ci sono già (PR #87); mancano il cursore per l'hit-stop e il limite di tre lampi al secondo, che arrivano con la PR C del moveset |
+| I-104 | Cursori audio separati e audio mono | Game Accessibility Guidelines | Quattro cursori (Musica, Effetti, Voce, Ambiente) e un interruttore mono: già coerenti con le bus di `design/audio/direzione-audio.md` | Audio, UI/UX | Alta | accettata: quattro cursori (Musica, Effetti, Voce, Ambiente) e audio mono nei requisiti delle meccaniche |
+| I-105 | Una lista di controllo di accessibilità prima di ogni playtest | Game Accessibility Guidelines (livello base) | Un foglio di dieci voci da spuntare nella `playtest-report` prima di far giocare qualcuno | Produzione, QA | Media | proposta |
+
+### Decima tornata: spunti di trama da folklore e letteratura (21/12/2026)
+
+Dettaglio, fonti, antagonisti e rischi in [design/narrative/spunti-fuga-e-antagonisti.md](../design/narrative/spunti-fuga-e-antagonisti.md). Sono proposte per la sessione Trama; l'idea di base senza Cancelleria resta quella di Valerio.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-106 | Una parola cambiata libera le creature | Il Golem (leggenda di Praga) | Vedi il file: legato a I-64, con A e C | Trama | Alta | proposta |
+| I-107 | Il racconto che rinvia la fine | Le mille e una notte | Vedi il file: con B e I-69 | Trama | Media | proposta |
+| I-108 | Il vaso aperto: sul fondo resta una creatura | Pandora (Esiodo) | Vedi il file: con C, il gesto è di pietà | Trama | Alta | proposta |
+| I-109 | Le storie possedute da un custode antico | Anansi (folklore akan) | Vedi il file: con B, tradizione viva da rispettare | Trama | Media | proposta |
+| I-110 | Il libro rubato da restituire | Setne e il libro di Thoth | Vedi il file: il verbo di Wren è restituire | Trama | Media | proposta |
+| I-111 | Il libro stesso è vivo e stanco | Tsukumogami (folklore giapponese) | Vedi il file: con C, il libro come barca | Trama | Alta | proposta |
+| I-112 | Ogni creatura ha un lettore che la adotta | L'ombra del vento (Zafón) | Vedi il file: con A e B | Trama | Media | proposta |
+| I-113 | Il custode che chiude per paura | Il nome della rosa (Eco) | Vedi il file: con A e C | Trama | Media | proposta |
 
 ## Schede per gioco di riferimento
 

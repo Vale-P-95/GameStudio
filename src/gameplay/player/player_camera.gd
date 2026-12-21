@@ -14,13 +14,20 @@ extends Node
 @export var lock_follow_speed: float = 8.0
 ## Extra field of view while sprinting, in degrees (piano, sezione camera).
 @export var sprint_fov_kick: float = 6.0
+## Degrees the view narrows during a page strike (mossa 19).
+@export var focus_fov: float = 12.0
+## Degrees the view narrows while aiming the sling (mossa 21).
+@export var aim_fov: float = 15.0
 
 ## Set by the player each frame: true while sprinting.
 var sprinting := false
+## Set by the player while aiming the sling.
+var aiming := false
 
 var yaw := 0.0
 var pitch := deg_to_rad(-20.0)
 var _base_fov := 75.0
+var _focus_left := 0.0
 
 
 func _ready() -> void:
@@ -55,7 +62,20 @@ func _process(delta: float) -> void:
 		pitch -= stick.y * stick_sensitivity * delta
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
+	_focus_left = maxf(_focus_left - delta, 0.0)
 	_update_fov(delta)
+
+
+## Narrows the view for [param seconds] (the page strike's tight shot).
+## Off with the reduce-camera-motion option.
+func focus(seconds: float) -> void:
+	if not GameSession.accessibility.reduce_camera_motion:
+		_focus_left = maxf(_focus_left, seconds)
+
+
+## True while a focus shot narrows the view.
+func is_focused() -> bool:
+	return _focus_left > 0.0
 
 
 ## Widens the view while sprinting: 0.3 s out, 0.5 s back. Off with the
@@ -64,9 +84,15 @@ func _update_fov(delta: float) -> void:
 	var kick := sprint_fov_kick if sprinting else 0.0
 	if GameSession.accessibility.reduce_camera_motion:
 		kick = 0.0
+	if aiming:
+		kick = -aim_fov
+	if _focus_left > 0.0:
+		kick = -focus_fov
 	var rate := 1.0 / 0.3 if sprinting else 1.0 / 0.5
+	if _focus_left > 0.0 or aiming:
+		rate = 1.0 / 0.1
 	var target := _base_fov + kick
-	var fov := move_toward(pcam.fov, target, sprint_fov_kick * rate * delta)
+	var fov := move_toward(pcam.fov, target, maxf(absf(kick), sprint_fov_kick) * rate * delta)
 	if absf(fov - pcam.fov) > 0.01:
 		pcam.fov = fov
 

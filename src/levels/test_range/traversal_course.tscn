@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.6, 0.58, 0.52, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(0.83, 0.65, 0.25, 1)
+emission_enabled = true
+emission = Color(0.83, 0.62, 0.2, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxShape3D" id="Shape_VaultLow"]
+size = Vector3(3, 0.9, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_VaultLow"]
+material = SubResource("Mat_stone")
+size = Vector3(3, 0.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="Shape_VaultHigh"]
+size = Vector3(3, 1.2, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_VaultHigh"]
+material = SubResource("Mat_stone")
+size = Vector3(3, 1.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_SlideBar"]
+size = Vector3(3, 0.9, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_SlideBar"]
+material = SubResource("Mat_stone")
+size = Vector3(3, 0.9, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_PostLeft"]
+size = Vector3(0.2, 1.1, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_PostLeft"]
+material = SubResource("Mat_stone")
+size = Vector3(0.2, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_PostRight"]
+size = Vector3(0.2, 1.1, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_PostRight"]
+material = SubResource("Mat_stone")
+size = Vector3(0.2, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_Ledge"]
+size = Vector3(3, 2.0, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_Ledge"]
+material = SubResource("Mat_stone")
+size = Vector3(3, 2.0, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_ClimbWall"]
+size = Vector3(3, 6, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_ClimbWall"]
+material = SubResource("Mat_stone")
+size = Vector3(3, 6, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_thread"]
+material = SubResource("Mat_gold")
+size = Vector3(0.06, 5.8, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_rest"]
+material = SubResource("Mat_gold")
+size = Vector3(3, 0.12, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_rest"]
+size = Vector3(3, 1.2, 1.2)
+
+[node name="TraversalCourse" type="Node3D"]
+
+[node name="VaultLow" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VaultLow"]
+shape = SubResource("Shape_VaultLow")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VaultLow"]
+mesh = SubResource("Mesh_VaultLow")
+
+[node name="VaultHigh" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VaultHigh"]
+shape = SubResource("Shape_VaultHigh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VaultHigh"]
+mesh = SubResource("Mesh_VaultHigh")
+
+[node name="SlideBar" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlideBar"]
+shape = SubResource("Shape_SlideBar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SlideBar"]
+mesh = SubResource("Mesh_SlideBar")
+
+[node name="PostLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.55, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PostLeft"]
+shape = SubResource("Shape_PostLeft")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PostLeft"]
+mesh = SubResource("Mesh_PostLeft")
+
+[node name="PostRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.55, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PostRight"]
+shape = SubResource("Shape_PostRight")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PostRight"]
+mesh = SubResource("Mesh_PostRight")
+
+[node name="Ledge" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ledge"]
+shape = SubResource("Shape_Ledge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ledge"]
+mesh = SubResource("Mesh_Ledge")
+
+[node name="ClimbWall" type="StaticBody3D" parent="." groups=["climbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, -20)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClimbWall"]
+shape = SubResource("Shape_ClimbWall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ClimbWall"]
+mesh = SubResource("Mesh_ClimbWall")
+
+[node name="Thread0" type="MeshInstance3D" parent="ClimbWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0, 0.52)
+mesh = SubResource("Mesh_thread")
+
+[node name="Thread1" type="MeshInstance3D" parent="ClimbWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, 0.52)
+mesh = SubResource("Mesh_thread")
+
+[node name="Thread2" type="MeshInstance3D" parent="ClimbWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, 0.52)
+mesh = SubResource("Mesh_thread")
+
+[node name="RestHold" type="Area3D" parent="." groups=["climb_rest"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, -19.2)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RestHold"]
+shape = SubResource("Shape_rest")
+
+[node name="Hold" type="MeshInstance3D" parent="RestHold"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+mesh = SubResource("Mesh_rest")

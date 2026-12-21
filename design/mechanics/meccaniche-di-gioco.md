@@ -21,7 +21,7 @@ Il gioco si regge su quattro pilastri: ogni meccanica proposta in questo documen
 
 **Il minuto: leggere, muoversi, rispondere.** Il giocatore segue una traccia, ascolta un verso, osserva una creatura che beve o si nasconde. In combattimento legge il segnale d'attacco, schiva o para, colpisce la parte giusta. Ogni minuto produce un'informazione o una decisione.
 
-**L'ora: la caccia di una creatura** (in inglese *a Reading*). È il ciclo che il giocatore ripete per tutto il gioco:
+**L'ora: la caccia di una creatura** (in inglese *a Reading*). "A Reading" indica solo questo ciclo; "Read" è il gesto del prologo; "Reading at rest" è la sosta che salva il gioco. È il ciclo che il giocatore ripete per tutto il gioco:
 
 1. **Rumor.** La gente racconta un pezzo della storia della creatura e indica una zona, mai un punto preciso.
 2. **Track.** Tracce, versi, odori e la pagina vuota che si scalda quando la creatura è vicina portano al suo territorio.
@@ -95,7 +95,7 @@ Trovare una creatura è una piccola indagine, non un segnalino da seguire. Gli s
 3. **The blank page.** La pagina vuota della creatura nel Bestiario si scalda e trema quando la creatura è entro circa 60 m. È un senso diegetico, debole e senza direzione precisa: conferma, non guida.
 4. **Passage di senso.** Alcuni Passage aggiungono un senso: sentire l'odore a distanza, vedere le impronte fresche più marcate, sentire il battito di una creatura nascosta.
 
-Le creature hanno abitudini con un orario: bevono all'alba, cacciano di notte, dormono nella tana a mezzogiorno. Il ciclo giorno e notte dura 40 minuti reali. Il meteo ha tre stati (sereno, nebbia, pioggia forte) e la pioggia forte indebolisce il protagonista, come dice la trama. La pioggia forte compare solo dall’atto II, quando la scaletta la usa come indizio 7: prima di allora non piove forte.
+Le creature hanno abitudini legate a finestre di scena: bevono quando la scena è all'alba, cacciano nelle scene di notte, dormono nella tana nelle scene di mezzogiorno. Non c'è un ciclo giorno e notte: la luce è fissata per scena (D-032). Il meteo ha tre stati (sereno, nebbia, pioggia forte) e la pioggia forte indebolisce il protagonista, come dice la trama. La pioggia forte compare solo dall’atto II, quando la scaletta la usa come indizio 7: prima di allora non piove forte.
 
 Osservare una creatura senza farsi vedere è il cuore dello studio. Il giocatore si nasconde nelle canne o sottovento, apre il taccuino e guarda: quando la creatura compie un'abitudine scritta nel suo racconto, nel taccuino compare un appunto. Se la creatura lo nota, lo studio si interrompe e la creatura reagisce secondo la sua indole.
 
@@ -144,6 +144,8 @@ Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie veng
 | **Hook and line** (uncino e corda) | Arpione da pescatore, rampino | Mischia corta più aggancio a distanza | Aggancia una parte e la tira, apre le creature che fuggono | Danno basso | Atto III |
 | **Sling** (fionda) | Fionda di cuoio, fionda a bastone | Distanza, sempre con sé | Colpisce parti lontane, interrompe attacchi caricati, marca le creature | Danno basso | Vertical slice |
 | **Crossbow** (balestra) | Balestra da caccia, balestra della Cancelleria | Distanza, colpo pesante | Rompe le parti lontane | Ricarica lenta | Atto II |
+
+**Specifica implementabile.** Nessun pezzo arriva da un lancio di dadi: ognuno ha una fonte fissa, un luogo o un'azione (I-73). Pezzi, statistiche, regole di tag, ricette, consumabili e valuta sono dettagliati come classi Godot e dati in [armi-oggetti-valuta.md](armi-oggetti-valuta.md), con il catalogo in `data/armi-oggetti.json` e lo script di verifica `tools/balance/check_weapons.py`.
 
 #### Com'è fatta un'arma
 
@@ -303,6 +305,8 @@ La pagina di una creatura passa per questi stati. La creatura nel mondo resta se
 | Redacted | Righe nere sopra il testo: una creatura corretta dal Redactor | Dalla fine dell'atto I |
 | Returned | Solo per i Warden: la creatura torna alla sua terra, la pagina resta come ritratto | Atto III |
 
+Questi sono **stati della pagina**, cioè di ciò che il giocatore ha scritto o la Cancelleria ha tolto, non del corpo della creatura: la creatura ha una sola forma, quella intera (D-046). "Guardian" è invece una *parola* che Wren scrive sulla pagina al posto di "Terrible" (atto III); **Warden** è il ruolo di una creatura legata a una terra. I due non si scambiano.
+
 ### I tre gesti
 
 I gesti sono quelli della trama, uno per atto. Ognuno vale sia per le pagine nel libro sia per una creatura che il giocatore ha davanti, perché l'inchiostro vivo non agisce a distanza: servono la pagina in mano e la creatura davanti (o la sua pagina nel libro).
@@ -329,6 +333,8 @@ Tutte le vie portano allo stesso punto, la Resolve a zero, ma ci arrivano in mod
 Le creature benevole devono poter dire la loro prima di rientrare (`trama.md`, revisione critica). In pratica, prima della formula una creatura benevola o ambigua parla, o si esprime con un gesto, e il giocatore può scegliere di non catalogarla. È così che funziona la scelta sull'uomo selvatico.
 
 ### Consultare il Bestiario
+
+Gli incontri del slice (fasi, segnali, azioni del racconto, esiti) e il Bestiario come classi Godot sono specificati in [incontri-e-bestiario.md](incontri-e-bestiario.md), con i dati in `data/incontri-slice.json` e lo script `tools/balance/check_encounters.py`. Gli incontri di Cedar Deep (leshy, squonk, curupira, basajaun, Ḫumbaba) sono in [incontri-cedar-deep.md](incontri-cedar-deep.md), con i dati in `data/incontri-cedar-deep.json`. Le creature comuni delle prime due terre (anguana, rusalka, cuero, mapinguari, volpe a nove code) sono in [incontri-comuni.md](incontri-comuni.md), con i dati in `data/incontri-comuni.json`. Quelle delle terre 3-7 (Hollow Plains, Eight Vales, Narrows, Floe, Scrivenhold) sono in [incontri-terre-successive.md](incontri-terre-successive.md), con i dati in `data/incontri-terre-successive.json`. Le regole non letali dei boss e il bilancio di stamina e danni di Wren sono in [boss-non-letali.md](boss-non-letali.md), verificati da `tools/balance/check_boss_budget.py`.
 
 Il Bestiario si apre come un libro vero, con le pagine che si girano. È diviso per terra, poi per ambiente, come il bestiario di design.
 
@@ -365,7 +371,7 @@ Un Passage è una riga della pagina che resta addosso al protagonista quando una
 
 ### Tre forme, una per gesto
 
-Ogni Passage ha tre forme, che seguono lo stato della pagina. La forma cambia da sola quando la pagina cambia: non serve comprarla o potenziarla.
+Ogni Passage ha tre forme, che seguono lo stato della pagina. La forma cambia da sola quando la pagina cambia: non serve comprarla o potenziarla. La via con cui Wren ha vinto (caccia, prova, patto, inseguimento) sceglie tra due varianti della forma, quando la creatura ne ha due: il *Keeper's ward* di Ḫumbaba protegge dopo il patto e spaventa dopo la forza.
 
 | Forma | Pagina | Carattere | Hodag: *Bellow* | Kappa: *River grip* | Tarantasio: *Marsh breath* |
 | --- | --- | --- | --- | --- | --- |
@@ -379,7 +385,7 @@ Con l'annotazione la direzione della forma dipende da quali righe il giocatore h
 
 Il protagonista porta i Passage nella propria pagina, e la sua pagina ha poco margine. I Passage si cambiano solo alla sosta, durante la lettura.
 
-- **Slot.** All'inizio: 1 Technique, 1 Stride, 1 Sense. Un quarto slot libero (*margin*) si apre a 8 pagine riportate, un quinto a 20, un sesto a 35.
+- **Slot.** All'inizio: 1 Technique, 1 Stride, 1 Sense. Un quarto slot libero (*margin*) si apre a 4 pagine complete, un quinto a 12, un sesto a 24 (una pagina è completa quando tutte le sue righe sono scritte; vedi [armi-oggetti-valuta.md](armi-oggetti-valuta.md) §12).
 - **Inkweight.** Ogni Passage pesa da 1 a 3, secondo la taglia della creatura (piccola 1, grande 2, enorme o colossale 3). La somma decide quanto il protagonista è fatto d'inchiostro:
 
 **Kit di caccia.** Alla sosta il giocatore può salvare un assetto per creatura (armi, Passage, strumenti). La pagina suggerisce un assetto solo in base alle righe già scritte (I-60).
@@ -560,7 +566,10 @@ Requisiti da copiare in `design/accessibility-requirements.md` quando si scriver
 - **Testo.** Tre dimensioni di testo, un font ad alta leggibilità per chi ha la dislessia come opzione per la grafia delle pagine, sfondo opaco dietro i sottotitoli.
 - **Lettura ad alta voce.** Le pagine del Bestiario e gli appunti si possono ascoltare. È coerente con la storia: il protagonista legge ad alta voce.
 - **Comandi.** Rimappatura completa, tenere premuto o premere una volta per guardia, sprint e mira, lock-on assistito.
-- **Combattimento.** Finestre di parata e schivata allargabili, velocità di gioco ridotta, opzione di difficoltà della storia in cui la Resolve scende più in fretta.
+- **Combattimento: "pagine a matita"** (I-102). Al posto dei livelli di difficoltà, quattro cursori: finestre di parata e schivata fino a ×2, velocità di rottura della postura, danni subiti fino al 25%, velocità della partita fino al 70%. Nessun contenuto è bloccato da queste opzioni.
+- **Segnali visibili senza audio** (I-97, I-98). I suoni importanti hanno un sottotitolo con la direzione ("[low rumble, left]", "[water parts, ahead]"), e un indicatore sul bordo dello schermo mostra da dove arriva un attacco, con il colore e la forma del segnale. Si attiva dal menu e non cambia il combattimento di base.
+- **Preset** (I-99). Tre preset (vista, udito, movimento) proposti al primo avvio e dopo la prima caccia persa; impostano in blocco testo, contrasto, sottotitoli, indicatori, scosse e finestre, e ogni voce resta regolabile.
+- **Audio** (I-104). Quattro cursori (Musica, Effetti, Voce, Ambiente) e audio mono.
 - **Movimento e camera.** Riduzione di scossoni e sfocature di movimento, campo visivo regolabile.
 - **Indizi di studio.** Opzione che evidenzia le tracce e le abitudini osservabili, per chi non riesce a cogliere dettagli visivi piccoli.
 
@@ -573,7 +582,7 @@ Il vertical slice è quello già fissato in `design/narrative/vertical-slice.md`
 | Sistema | Nel vertical slice | Rimandato al gioco completo |
 | --- | --- | --- |
 | Movimento | Corsa, sprint, salto basso, scavalco, nuoto, poche superfici da arrampicare; viaggio rapido tra i rifugi come dissolvenza con i barcaioli | Barchino, traversal delle altre terre, Passage di movimento dei Warden |
-| Mappa ed esplorazione | Mappa disegnata, bussola con segni, 2 rifugi, ciclo giorno e notte, nebbia | Pioggia forte e suo effetto (dall’atto II), viaggio rapido esteso, routine degli NPC |
+| Mappa ed esplorazione | Mappa disegnata, bussola con segni, 2 rifugi, luce fissa per scena (D-032), nebbia | Pioggia forte e suo effetto (dall’atto II), viaggio rapido esteso, routine degli NPC |
 | Tracciamento | Rumors, signs, pagina che si scalda, osservazione con appunti | Passage di senso, inseguimenti |
 | Combattimento | Famiglia Pole (pertica e roncola in asta, trovata nel bosco tagliato), fionda, banco per smontare e rimontare tre pezzi, un innesto (spina dell'hodag), schivata, guardia, parata, lock-on, Resolve, postura, parti rompibili | Le altre cinque famiglie, armi uniche della storia, artigiani, numeri di danno opzionali |
 | Boss | Tarantasio a 3 fasi | Gli altri Warden |
@@ -630,7 +639,7 @@ Il documento è stato controllato contro `design/narrative/` (trama, bibbia, sca
 | 5 | Il racconto intero di Tarantasio in italiano dice ancora "poi il lago fu prosciugato"; la sceneggiatura inglese e la decisione di Valerio dicono che il lago si ritira dopo l'impresa | `regioni-e-creature.md` riga 32, scheda in `bestiario.md` | Da allineare nella sessione della trama; per le meccaniche non cambia nulla |
 | 6 | La story bible dice che nel finale Wren "goes on as a person"; trama e world-lore dicono che Wren diventa la nuova voce del libro | `story-bible.md`, `trama.md` | Da chiarire nella sessione della trama. Per le meccaniche conta solo che il finale non chieda il libro completo |
 | 7 | La trama chiama l'atto II "Leggere", ma il gesto dell'atto II è "annotare" | `trama.md` | Nessun cambio necessario: il documento usa *Annotate* come gesto e lascia "Leggere" come titolo dell'atto |
-| 8 | Valerio ha abbandonato gli stati visivi delle creature (D-045) e non ha chiaro il ruolo della Cancelleria; trama e art direction descrivono ancora inchiostro asciugato e sigillo rosso | `bibbia-narrativa.md`, `trama.md`, `design/art/stati-pagina-proposte.md` | Le meccaniche tengono solo le righe nere sulla pagina e l'obbedienza alla Cancelleria; il segno della correzione nel mondo si decide con la trama |
+| 8 | ~~Stati visivi delle creature e sigillo rosso della Cancelleria (D-045)~~ | — | **Chiuso**: D-045 è superata da D-046 (una sola forma per creatura, niente sigillo né inchiostro asciugato). Il ruolo della Cancelleria è in revisione (P-07) |
 
 ### Decisioni di Valerio
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1520" viewBox="0 0 1500 1520" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#f3efe2"/>
+<text x="20" y="30" font-size="22" font-weight="700">Cedar Deep: le tre aree di gioco</text>
+<g><text x="20" y="52" font-size="15" font-weight="700">1. Il labirinto del leshy (anello 120 m di raggio)</text>
+<rect x="20" y="60" width="700" height="700" fill="#dfe6cf" stroke="#444"/>
+<clipPath id="c20_60"><rect x="20" y="60" width="700" height="700"/></clipPath><g clip-path="url(#c20_60)">
+<polyline points="633.0,506.0 488.1,663.9 274.0,673.0 116.1,528.1 107.0,314.0 251.9,156.1 466.0,147.0 623.9,291.9 633.0,506.0" fill="none" stroke="#b04a1a" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="619.7" cy="438.0" r="8" fill="#4aa3a2" stroke="#fff"/><text x="629.7" y="430.0" font-size="10" font-weight="700">d</text>
+<circle cx="507.7" cy="596.7" r="8" fill="#4aa3a2" stroke="#fff"/><text x="517.7" y="588.7" font-size="10" font-weight="700">e</text>
+<circle cx="246.3" cy="564.0" r="8" fill="#4aa3a2" stroke="#fff"/><text x="256.3" y="556.0" font-size="10" font-weight="700">f</text>
+<circle cx="125.0" cy="410.0" r="8" fill="#4aa3a2" stroke="#fff"/><text x="135.0" y="402.0" font-size="10" font-weight="700">g</text>
+<circle cx="246.3" cy="256.0" r="8" fill="#4aa3a2" stroke="#fff"/><text x="256.3" y="248.0" font-size="10" font-weight="700">h</text>
+<circle cx="507.7" cy="223.3" r="8" fill="#4aa3a2" stroke="#fff"/><text x="517.7" y="215.3" font-size="10" font-weight="700">i</text>
+<circle cx="370.0" cy="410.0" r="9" fill="#d9a21b" stroke="#fff" stroke-width="1.5"/><text x="382.0" y="414.0" font-size="11" font-weight="700">ceppo dell'offerta</text>
+<circle cx="230.0" cy="258.3" r="9" fill="#2f9e5f" stroke="#fff" stroke-width="1.5"/><text x="242.0" y="262.3" font-size="11" font-weight="700">uscita</text>
+<circle cx="405.0" cy="438.0" r="9" fill="#222" stroke="#fff" stroke-width="1.5"/><text x="417.0" y="442.0" font-size="11" font-weight="700">ingresso</text>
+</g><text x="26" y="750" font-size="11" fill="#444">Scala: la barra misura 50 m</text><line x1="26" y1="738" x2="142" y2="738" stroke="#000" stroke-width="3"/></g>
+<g><text x="780" y="52" font-size="15" font-weight="700">2. Watch Ridge: il sasabonsam</text>
+<rect x="780" y="60" width="700" height="700" fill="#dfe6cf" stroke="#444"/>
+<clipPath id="c780_60"><rect x="780" y="60" width="700" height="700"/></clipPath><g clip-path="url(#c780_60)">
+<ellipse cx="1130.0" cy="410.0" rx="256.7" ry="210.0" fill="#c9d6b0" stroke="#c0392b" stroke-dasharray="5 3" stroke-width="2"/>
+<line x1="1013.3" y1="480.0" x2="1176.7" y2="526.7" stroke="#5a3a1a" stroke-width="2.4" stroke-dasharray="3 3"/>
+<line x1="1176.7" y1="526.7" x2="1270.0" y2="363.3" stroke="#5a3a1a" stroke-width="2.4" stroke-dasharray="3 3"/>
+<line x1="1270.0" y1="363.3" x2="1106.7" y2="293.3" stroke="#5a3a1a" stroke-width="2.4" stroke-dasharray="3 3"/>
+<line x1="1106.7" y1="293.3" x2="966.7" y2="349.3" stroke="#5a3a1a" stroke-width="2.4" stroke-dasharray="3 3"/>
+<circle cx="1013.3" cy="480.0" r="22.9" fill="#3d6b2a" stroke="#1f3a12" stroke-width="2"/><text x="1013.3" y="484.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">T1</text>
+<circle cx="1176.7" cy="526.7" r="22.9" fill="#3d6b2a" stroke="#1f3a12" stroke-width="2"/><text x="1176.7" y="530.7" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">T2</text>
+<circle cx="1270.0" cy="363.3" r="22.9" fill="#3d6b2a" stroke="#1f3a12" stroke-width="2"/><text x="1270.0" y="367.3" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">T3</text>
+<circle cx="1106.7" cy="293.3" r="22.9" fill="#3d6b2a" stroke="#1f3a12" stroke-width="2"/><text x="1106.7" y="297.3" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">T4</text>
+<circle cx="966.7" cy="349.3" r="22.9" fill="#3d6b2a" stroke="#1f3a12" stroke-width="2"/><text x="966.7" y="353.3" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">T5</text>
+<polygon points="1060.0,379.7 1066.0,391.7 1054.0,391.7" fill="#c0392b"/>
+<polygon points="1200.0,449.7 1206.0,461.7 1194.0,461.7" fill="#c0392b"/>
+<polygon points="1144.0,309.7 1150.0,321.7 1138.0,321.7" fill="#c0392b"/>
+<rect x="1062.3" y="498.7" width="42.0" height="9.3" fill="#6a4a2a" transform="rotate(30 1083.3 503.3)"/>
+<rect x="1204.7" y="405.3" width="37.3" height="9.3" fill="#6a4a2a" transform="rotate(-40 1223.3 410.0)"/>
+<rect x="1020.3" y="312.0" width="32.7" height="9.3" fill="#6a4a2a" transform="rotate(75 1036.7 316.7)"/>
+<circle cx="1013.3" cy="690.0" r="6" fill="#222"/><text x="1022.3" y="694.0" font-size="10">S (sentiero)</text>
+<circle cx="1102.0" cy="531.3" r="6" fill="#222"/><text x="1111.0" y="535.3" font-size="10">E ponte di corda 2</text>
+<circle cx="1083.3" cy="153.3" r="6" fill="#222"/><text x="1092.3" y="157.3" font-size="10">N (verso Hunter's Hollow)</text>
+</g><text x="786" y="750" font-size="11" fill="#444">Scala: la barra misura 50 m</text><line x1="786" y1="738" x2="1019" y2="738" stroke="#000" stroke-width="3"/></g>
+<g><text x="380" y="802" font-size="15" font-weight="700">3. Great Cedars: Humbaba, la prova e i sette fuochi</text>
+<rect x="380" y="810" width="740" height="690" fill="#dfe6cf" stroke="#444"/>
+<clipPath id="c380_810"><rect x="380" y="810" width="740" height="690"/></clipPath><g clip-path="url(#c380_810)">
+<circle cx="750.0" cy="1144.7" r="308.3" fill="#cfd9b8" stroke="#c0392b" stroke-dasharray="6 4" stroke-width="2"/>
+<circle cx="750.0" cy="1144.7" r="143.9" fill="none" stroke="#f0a020" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="750.0" cy="1000.8" r="32.9" fill="#f0a020" fill-opacity="0.25" stroke="#f0a020" stroke-width="1.5"/><circle cx="750.0" cy="1000.8" r="6" fill="#f0a020" stroke="#fff"/><text x="759.0" y="992.8" font-size="11" font-weight="700">F1</text>
+<circle cx="862.4" cy="1055.1" r="32.9" fill="#f0a020" fill-opacity="0.25" stroke="#f0a020" stroke-width="1.5"/><circle cx="862.4" cy="1055.1" r="6" fill="#f0a020" stroke="#fff"/><text x="871.4" y="1047.1" font-size="11" font-weight="700">F2</text>
+<circle cx="890.2" cy="1176.8" r="32.9" fill="#f0a020" fill-opacity="0.25" stroke="#f0a020" stroke-width="1.5"/><circle cx="890.2" cy="1176.8" r="6" fill="#f0a020" stroke="#fff"/><text x="899.2" y="1168.8" font-size="11" font-weight="700">F3</text>
+<circle cx="812.5" cy="1274.4" r="32.9" fill="#f0a020" fill-opacity="0.25" stroke="#f0a020" stroke-width="1.5"/><circle cx="812.5" cy="1274.4" r="6" fill="#f0a020" stroke="#fff"/><text x="821.5" y="1266.4" font-size="11" font-weight="700">F4</text>
+<circle cx="687.5" cy="1274.4" r="32.9" fill="#f0a020" fill-opacity="0.25" stroke="#f0a020" stroke-width="1.5"/><circle cx="687.5" cy="1274.4" r="6" fill="#f0a020" stroke="#fff"/><text x="696.5" y="1266.4" font-size="11" font-weight="700">F5</text>
+<circle cx="609.8" cy="1176.8" r="32.9" fill="#f0a020" fill-opacity="0.25" stroke="#f0a020" stroke-width="1.5"/><circle cx="609.8" cy="1176.8" r="6" fill="#f0a020" stroke="#fff"/><text x="618.8" y="1168.8" font-size="11" font-weight="700">F6</text>
+<circle cx="637.6" cy="1055.1" r="32.9" fill="#f0a020" fill-opacity="0.25" stroke="#f0a020" stroke-width="1.5"/><circle cx="637.6" cy="1055.1" r="6" fill="#f0a020" stroke="#fff"/><text x="646.6" y="1047.1" font-size="11" font-weight="700">F7</text>
+<circle cx="729.4" cy="1099.5" r="14.4" fill="#3d6b2a" stroke="#1f3a12" stroke-width="2"/><text x="729.4" y="1103.5" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">cedro</text>
+<circle cx="719.4" cy="1095.5" r="9" fill="#14122b" stroke="#e8c14a" stroke-width="2"/>
+<polygon points="750.0,1135.7 759.0,1151.7 741.0,1151.7" fill="#c0392b" stroke="#fff"/><text x="762.0" y="1148.7" font-size="11" font-weight="700">Humbaba</text>
+<line x1="735.6" y1="1189.9" x2="797.3" y2="1189.9" stroke="#222" stroke-width="3"/><text x="803.3" y="1193.9" font-size="11">linea d'ascia (prova)</text>
+<polyline points="852.8,1340.0 811.7,1278.3 780.8,1216.7 750.0,1144.7" fill="none" stroke="#8a6a3a" stroke-width="3"/>
+</g><text x="386" y="1490" font-size="11" fill="#444">Scala: la barra misura 50 m</text><line x1="386" y1="1478" x2="488" y2="1478" stroke="#000" stroke-width="3"/></g>
+</svg>

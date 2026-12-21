@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_seen_0"]
+script = ExtResource("route")
+kind = 0
+key = &"serpent_in_reeds"
+where = "dallo spit del santuario (150,190) con il cannocchiale, o dal barchino"
+
+[sub_resource type="Resource" id="route_seen_1"]
+script = ExtResource("route")
+kind = 2
+key = &"phase_reached:1"
+where = "il primo affondo visto da vicino"
+
+[sub_resource type="Resource" id="line_seen"]
+script = ExtResource("line")
+id = &"seen"
+text = "A great water serpent. It lies in the shallows, among the reeds."
+category = 0
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_seen_0"), SubResource("route_seen_1")])
+reveals = Array[StringName]([&"highlight_part:head"])
+
+[sub_resource type="Resource" id="route_breath_0"]
+script = ExtResource("route")
+kind = 0
+key = &"yellow_reeds"
+where = "canne gialle Y1-Y5 viste prima dello scontro"
+
+[sub_resource type="Resource" id="route_breath_1"]
+script = ExtResource("route")
+kind = 3
+key = &"wild_man_4_2"
+where = "Wild Man prima del lago (4.2): 'fever smell'"
+
+[sub_resource type="Resource" id="route_breath_2"]
+script = ExtResource("route")
+kind = 2
+key = &"phase_reached:2"
+
+[sub_resource type="Resource" id="line_breath"]
+script = ExtResource("line")
+id = &"breath"
+text = "Its breath brings fever. The reeds yellow where it has breathed."
+category = 2
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_breath_0"), SubResource("route_breath_1"), SubResource("route_breath_2")])
+reveals = Array[StringName]([&"highlight_part:breath_sacs", &"outline:fever_zones"])
+
+[sub_resource type="Resource" id="route_drain_0"]
+script = ExtResource("route")
+kind = 3
+key = &"gran_4_1"
+where = "rastrelliere, sera (4.1): il racconto di Gran"
+
+[sub_resource type="Resource" id="route_drain_1"]
+script = ExtResource("route")
+kind = 3
+key = &"boatmen"
+where = "Landing: il racconto dei barcaioli"
+
+[sub_resource type="Resource" id="line_drain"]
+script = ExtResource("line")
+id = &"drain"
+text = "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground."
+category = 3
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_drain_0"), SubResource("route_drain_1")])
+reveals = Array[StringName]([&"map_hint:thin_flats", &"prompt:tale_action:open_sluices"])
+
+[sub_resource type="Resource" id="note_serpent_in_reeds"]
+script = ExtResource("note")
+id = &"serpent_in_reeds"
+text = "dallo spit del santuario (150,190) con il cannocchiale, o dal barchino"
+
+[sub_resource type="Resource" id="note_yellow_reeds"]
+script = ExtResource("note")
+id = &"yellow_reeds"
+text = "canne gialle Y1-Y5 viste prima dello scontro"
+
+[sub_resource type="Resource" id="tale_boatmen"]
+script = ExtResource("tale")
+id = &"boatmen"
+teller = "The boatmen"
+text = "For centuries the dragon held the lake and the land around it. A knight came for glory and killed it, and his house has carried a serpent on its crest ever since. After, the lake sank away, and great bones are still shown in a shrine."
+
+[sub_resource type="Resource" id="tale_gran"]
+script = ExtResource("tale")
+id = &"gran"
+teller = "Gran"
+text = "For centuries the dragon held the lake and the land around it. A holy man came down to help the boatmen and stopped it. After, the lake sank away, and great bones are still shown in a shrine."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"tarantasio"
+display_name = "Tarantasio"
+warden = true
+as_found = "Devours. Fouls the air. Kill."
+lines = Array[ExtResource("line")]([SubResource("line_seen"), SubResource("line_breath"), SubResource("line_drain")])
+notes = Array[ExtResource("note")]([SubResource("note_serpent_in_reeds"), SubResource("note_yellow_reeds")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_boatmen"), SubResource("tale_gran")])
+curator_note = "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."

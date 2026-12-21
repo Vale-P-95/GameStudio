@@ -12,7 +12,7 @@ Stillmere · circa il 6% · riparazione
 | --- | --- |
 | Obiettivo del giocatore | Riscrivere la prima pagina intera |
 | Posta in gioco | Da quando il drago è nel libro il lago è malato: niente febbre, ma neanche pesci. Per Wren: riparare la prima cosa che ha fatto |
-| Luoghi | The Landing, la rimessa del traghetto, la riva di The Hollow, Wyrmcrest Crag, Wild Man’s Woods |
+| Luoghi | The Landing, la rimessa del traghetto, la riva di The Sink, Wyrmcrest Crag, Wild Man’s Woods |
 | Chi c’è | Wren, Pim, la nonna, il traghettatore, Lady Ilda, l’uomo selvatico |
 | Creatura e racconto | Tarantasio, riscritto. Due versioni: per i barcaioli lo uccise un cavaliere per la gloria, per la nonna lo fermò un sant’uomo sceso ad aiutare. Creatura corretta: l’hodag, di guardia alla rocca |
 
@@ -21,7 +21,7 @@ Stillmere · circa il 6% · riparazione
 1. **8-1.** Ritorno all’approdo. Nel Bestiario le pagine dell’atto I mostrano ora il bordo rifilato. Pim ha contato le parole: tre per bestia.
 2. **8-2.** Alla rimessa il traghettatore racconta la versione dei barcaioli. Se il giocatore ha chiuso la storia della sorella di Pim, ha sentito la nonna raccontare la sua, e può scegliere quale scrivere.
 3. **8-3.** Sulla riva, davanti a mezzo villaggio, Wren riscrive la pagina ad alta voce. La gente aggiunge le righe che sa. Nessuno scontro.
-4. **8-4.** Tarantasio esce intero, con i suoi colori. Soffia lontano dalle case. Resta pericoloso, ma ha un posto: il lago. La terra ritrova il suo Custode e cambia.
+4. **8-4.** Tarantasio esce intero, con i suoi colori. Soffia lontano dalle case. Resta pericoloso, ma ha un posto: il lago. La terra ritrova il suo Warden e cambia.
 5. **8-5.** Alla rocca Lady Ilda ha sentito la lettura dalle mura. La sua casata nasce da un’uccisione che non ha tenuto, oppure da un antenato che non c’era. Wren le chiede di restituire l’hodag corretto, oppure le dice di tenersi ciò che ha pagato.
 6. **8-6.** Se lo restituisce: scontro al cancello, la correzione si scioglie, e Wren riscrive per intero la pagina dell’hodag dalla brutta copia. La prima creatura catalogata è la seconda riscritta.
 7. **8-7.** Nei boschi l’uomo selvatico. Se Wren lo aveva lasciato libero, scende lui a dire che il lago ha di nuovo l’odore giusto. Se lo aveva catalogato, va riscritto fuori da una pagina che dice una parola. In entrambi i casi finisce con del formaggio, e con un consiglio: quando leggeranno te, stai fermo, fa il solletico.
@@ -43,9 +43,9 @@ La terra rimasta tra Cedar Deep, Hollow Plains ed Eight Vales · circa il 10% ·
 
 | Voce | Contenuto |
 | --- | --- |
-| Obiettivo del giocatore | Affrontare l’ultimo Custode dell’atto II con il verbo nuovo |
+| Obiettivo del giocatore | Affrontare l’ultimo Warden dell’atto II con il verbo nuovo |
 | Posta in gioco | A Stillmere la gente voleva la pagina intera. Qui qualcuno non la vuole: un signore, dei capifamiglia, degli anziani. È la prima volta che riscrivere ha un avversario |
-| Cosa cambia rispetto alle prime due terre | Wren sa cos’è. Il Custode non lo chiama “fratello” per la prima volta: glielo conferma. Tessel è presente e vede per la prima volta una pagina riscritta invece di una tagliata |
+| Cosa cambia rispetto alle prime due terre | Wren sa cos’è. Il Warden non lo chiama “fratello” per la prima volta: glielo conferma. Tessel è presente e vede per la prima volta una pagina riscritta invece di una tagliata |
 | Il Correttore | Non compare. Arriva però la sua risposta: un avviso della Cancelleria affisso al rifugio dichiara nulle le pagine “alterate” |
 | Si semina | Il dubbio di Tessel: liberare basta? Prepara la scelta ai Narrows |
 | Missioni | La principale della terra (M-05, M-06 oppure M-07) e le sue secondarie |
@@ -65,7 +65,7 @@ The Narrows · circa il 10% · comunità, gioia
 **Eventi in ordine**
 
 1. **10-1.** La luna sparisce una notte sì e una no. La custode delle maree ha finito i nodi sulla corda. Ogni riva accusa l’altra.
-2. **10-2.** Alla capanna, gli Unbound sono divisi. Corwen vuole tagliare la cucitura del serpente e farlo salire sotto il molo della Cancelleria. I Narrows sono la terra di Tessel, e il Bakunawa è il Custode che lei voleva riportare a casa quando tagliò il filo. Tessel chiede a Wren, che ha visto entrambe le cose: una pagina tagliata e una riscritta. Il giocatore pesa.
+2. **10-2.** Alla capanna, gli Unbound sono divisi. Corwen vuole tagliare la cucitura del serpente e farlo salire sotto il molo della Cancelleria. I Narrows sono la terra di Tessel, e il Bakunawa è il Warden che lei voleva riportare a casa quando tagliò il filo. Tessel chiede a Wren, che ha visto entrambe le cose: una pagina tagliata e una riscritta. Il giocatore pesa.
 3. **10-3.** Lo stretto. Nessuna arma ferisce Scilla: si sceglie cosa perdere, sei rematori sotto la rupe oppure il carico di rame nel gorgo.
 4. **10-4.** L’adaro corretto affonda le barche della riva sopravvento. Scontro sulla scogliera, inchiostro vivo. Sul sigillo c’è il marchio di Ansa.
 5. **10-5.** Sul banco di sabbia, l’unica terra di nessuno. La custode racconta. Il rumore di una riva sola spinge il serpente verso l’altra: servono tutte e due. Wren le convince, oppure lascia che ognuna suoni per conto suo con i tamburi dei menehune.
@@ -157,7 +157,7 @@ Scrivenhold · circa l’8% · catarsi, quiete
 | Posta in gioco | Tutte le pagine: se la prima resta com’è, ogni riscrittura è nulla. Per Wren: l’ultima riga |
 | Luoghi | La sala senza tetto, la piazza, i gradini della Cancelleria, poi l’Archivio |
 | Chi c’è | Wren, l’Autore, Ostrand, il Simurgh, Tessel oppure Master Bren, Pim |
-| Creatura e racconto | L’Autore: “Just. Eternal. Without error.” Il nunda, seconda pagina del libro: un gattino nella casa di un re, cresciuto fino a svuotare una città |
+| Creatura e racconto | L’Autore: “Just. Eternal. Without error.” Il nunda, seconda pagina del libro: un gattino nella casa di un re, cresciuto fino a terrorizzare e spopolare una città |
 
 **Eventi in ordine**
 
@@ -198,4 +198,4 @@ Le sceneggiature in inglese già scritte seguono la numerazione vecchia e non ha
 - **Capitolo 9:** F-04 Ciò che torna (la creatura liberata in F-02 ricompare davanti a Tessel).
 - **Capitolo 11:** S-CA2 I sogni di un copista, nel riparo: è ciò che fa nascere la fiducia di Calla.
 - **Capitolo 12:** al campo arriva chi ha rifiutato il conto in F-07.
-- **In tutte le terre:** S-X1 Il primo testimone, una tappa vicino alla sorgente di ogni Custode.
+- **In tutte le terre:** S-X1 Il primo testimone, una tappa vicino alla sorgente di ogni Warden.

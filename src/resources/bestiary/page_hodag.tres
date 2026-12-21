@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_tracks_0"]
+script = ExtResource("route")
+kind = 0
+key = &"stump_gouges"
+where = "S06 Cut Woods, 3 ceppi con due solchi alla stessa altezza"
+
+[sub_resource type="Resource" id="route_tracks_1"]
+script = ExtResource("route")
+kind = 2
+key = &"part_broken:spines"
+
+[sub_resource type="Resource" id="line_tracks"]
+script = ExtResource("line")
+id = &"tracks"
+text = "Horned, with a row of spines down its back."
+category = 0
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_tracks_0"), SubResource("route_tracks_1")])
+reveals = Array[StringName]([&"highlight_part:spines", &"highlight_part:horns"])
+
+[sub_resource type="Resource" id="route_smell_0"]
+script = ExtResource("route")
+kind = 0
+key = &"smell_zone"
+where = "scia d'odore sottovento alla tana, 15 m"
+
+[sub_resource type="Resource" id="route_smell_1"]
+script = ExtResource("route")
+kind = 2
+key = &"close_contact"
+where = "la prima volta che l'hodag arriva entro 4 m"
+
+[sub_resource type="Resource" id="line_smell"]
+script = ExtResource("line")
+id = &"smell"
+text = "A sickening smell goes before it."
+category = 1
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_smell_0"), SubResource("route_smell_1")])
+reveals = Array[StringName]([&"sense:smell_ring_15m"])
+
+[sub_resource type="Resource" id="route_bellow_0"]
+script = ExtResource("route")
+kind = 0
+key = &"bellow_heard"
+where = "radura S06e, il verso dalla tana"
+
+[sub_resource type="Resource" id="route_bellow_1"]
+script = ExtResource("route")
+kind = 3
+key = &"fair_poster"
+where = "Landing, taverna: il cartello della fiera"
+
+[sub_resource type="Resource" id="route_bellow_2"]
+script = ExtResource("route")
+kind = 1
+note_a = &"smell_zone"
+note_b = &"stump_gouges"
+where = "odore + solchi sui ceppi dove si taglia"
+
+[sub_resource type="Resource" id="line_bellow"]
+script = ExtResource("line")
+id = &"bellow"
+text = "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+category = 2
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_bellow_0"), SubResource("route_bellow_1"), SubResource("route_bellow_2")])
+reveals = Array[StringName]([&"map_hint:lair_S06g", &"prompt:tale_action:chop_stump"])
+
+[sub_resource type="Resource" id="note_stump_gouges"]
+script = ExtResource("note")
+id = &"stump_gouges"
+text = "S06 Cut Woods, 3 ceppi con due solchi alla stessa altezza"
+
+[sub_resource type="Resource" id="note_smell_zone"]
+script = ExtResource("note")
+id = &"smell_zone"
+text = "scia d'odore sottovento alla tana, 15 m"
+
+[sub_resource type="Resource" id="note_bellow_heard"]
+script = ExtResource("note")
+id = &"bellow_heard"
+text = "radura S06e, il verso dalla tana"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"hodag"
+display_name = "Hodag"
+as_found = "Savage."
+lines = Array[ExtResource("line")]([SubResource("line_tracks"), SubResource("line_smell"), SubResource("line_bellow")])
+notes = Array[ExtResource("note")]([SubResource("note_stump_gouges"), SubResource("note_smell_zone"), SubResource("note_bellow_heard")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Hodag: lumberjack folklore of northern Wisconsin, made famous by Eugene Shepard's staged capture near Rhinelander (1893-1896), later admitted to be a hoax."

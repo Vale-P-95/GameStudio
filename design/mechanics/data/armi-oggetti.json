@@ -1,0 +1,1898 @@
+{
+ "lands": [
+  "Stillmere",
+  "Cedar Deep",
+  "Hollow Plains",
+  "Eight Vales",
+  "Narrows",
+  "Floe",
+  "Scrivenhold"
+ ],
+ "families": [
+  {
+   "id": "pole",
+   "name": "Pole (asta)",
+   "ranged": false,
+   "land": 1,
+   "base_stamina_cost": 10,
+   "light_cycle_s": 0.5,
+   "light_chain": 3,
+   "family_trait": "keep_away: il colpo pesante respinge di 2 m; parata +0.1 di guardia",
+   "special_move": "Vault strike: salto sull'asta e colpo dall'alto",
+   "special_unlock": {
+    "from_start": true
+   }
+  },
+  {
+   "id": "blade",
+   "name": "Blade (lama)",
+   "ranged": false,
+   "land": 1,
+   "base_stamina_cost": 8,
+   "light_cycle_s": 0.4,
+   "light_chain": 4,
+   "family_trait": "long_combo: il 4o colpo della catena fa +20% danno",
+   "special_move": "Sweep: fendente circolare che colpisce due parti vicine",
+   "special_unlock": {
+    "rule": "parts>=2",
+    "text": "prima pagina completa di una creatura con almeno due parti rompibili"
+   }
+  },
+  {
+   "id": "twin",
+   "name": "Twin tools (attrezzi doppi)",
+   "ranged": false,
+   "land": 1,
+   "base_stamina_cost": 6,
+   "light_cycle_s": 0.28,
+   "light_chain": 5,
+   "family_trait": "part_breaker: x1.5 danno alle parti rompibili",
+   "special_move": "Stitch: serie di colpi sulla stessa parte, la postura non si rigenera per 2 s",
+   "special_unlock": {
+    "rule": "parts>=1",
+    "text": "prima pagina completa di una creatura con una parte rompibile"
+   }
+  },
+  {
+   "id": "maul",
+   "name": "Maul (maglio)",
+   "ranged": false,
+   "land": 2,
+   "base_stamina_cost": 16,
+   "light_cycle_s": 0.85,
+   "light_chain": 2,
+   "family_trait": "stagger: x1.5 danno alla postura",
+   "special_move": "Drop: colpo caricato che atterra le creature grandi se la postura e' sotto il 30%",
+   "special_unlock": {
+    "rule": "skin=tough,size=large",
+    "text": "prima pagina completa di una creatura grande con pelle coriacea"
+   }
+  },
+  {
+   "id": "flail",
+   "name": "Flail (correggiato)",
+   "ranged": false,
+   "land": 3,
+   "base_stamina_cost": 13,
+   "light_cycle_s": 0.7,
+   "light_chain": 3,
+   "family_trait": "arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature",
+   "special_move": "Whirl: rotazione che tiene lontani gli sciami",
+   "special_unlock": {
+    "rule": "trait=swarm",
+    "text": "prima pagina completa di uno sciame"
+   }
+  },
+  {
+   "id": "hook",
+   "name": "Hook and line (uncino e corda)",
+   "ranged": false,
+   "land": 5,
+   "base_stamina_cost": 9,
+   "light_cycle_s": 0.5,
+   "light_chain": 3,
+   "family_trait": "hook: aggancio a 8 m, tira a se' una parte o una creatura piccola",
+   "special_move": "Reel: aggancia e trascina a terra una creatura che fugge o vola",
+   "special_unlock": {
+    "rule": "trait=swims|trait=flies",
+    "text": "prima pagina completa di una creatura che nuota o vola"
+   }
+  },
+  {
+   "id": "sling",
+   "name": "Sling (fionda)",
+   "ranged": true,
+   "land": 1,
+   "base_stamina_cost": 4,
+   "light_cycle_s": 0.6,
+   "light_chain": 1,
+   "family_trait": "mark: le munizioni da marcatura lasciano una traccia seguibile per 3 minuti",
+   "special_move": "Charged shot: tenuto premuto, interrompe un attacco caricato",
+   "special_unlock": {
+    "from_start": true
+   }
+  },
+  {
+   "id": "crossbow",
+   "name": "Crossbow (balestra)",
+   "ranged": true,
+   "land": 4,
+   "base_stamina_cost": 0,
+   "light_cycle_s": 2.0,
+   "light_chain": 1,
+   "family_trait": "heavy_bolt: ignora 20 punti di difesa sulle parti",
+   "special_move": "Pin: inchioda una parte al terreno per 3 s",
+   "special_unlock": {
+    "rule": "boss,defense>=20",
+    "text": "prima pagina completa di un Warden con difesa 20 o più"
+   }
+  }
+ ],
+ "parts": [
+  {
+   "id": "head_iron_cap",
+   "name": "Puntale di ferro",
+   "slot": "head",
+   "families": [
+    "pole"
+   ],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "pesante"
+   ],
+   "damage": 12,
+   "hit": "blunt"
+  },
+  {
+   "id": "head_billhook",
+   "name": "Lama di roncola",
+   "slot": "head",
+   "families": [
+    "pole"
+   ],
+   "land": 1,
+   "source": "world",
+   "tags": [
+    "affilato",
+    "uncinato"
+   ],
+   "damage": 11,
+   "hit": "slash"
+  },
+  {
+   "id": "head_pitchfork",
+   "name": "Rebbi di forcone",
+   "slot": "head",
+   "families": [
+    "pole"
+   ],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "spinato"
+   ],
+   "damage": 11,
+   "hit": "pierce"
+  },
+  {
+   "id": "head_reed_knife",
+   "name": "Coltellaccio da canne",
+   "slot": "head",
+   "families": [
+    "blade"
+   ],
+   "land": 1,
+   "source": "world",
+   "tags": [
+    "affilato",
+    "leggero"
+   ],
+   "damage": 9.5,
+   "hit": "slash"
+  },
+  {
+   "id": "head_sickle",
+   "name": "Falcetto",
+   "slot": "head",
+   "families": [
+    "blade"
+   ],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "affilato",
+    "uncinato"
+   ],
+   "damage": 9,
+   "hit": "slash"
+  },
+  {
+   "id": "head_serpent_blade",
+   "name": "Lama dalla coda del serpente",
+   "slot": "head",
+   "families": [
+    "blade"
+   ],
+   "land": 4,
+   "source": "story",
+   "tags": [
+    "affilato",
+    "pesante"
+   ],
+   "damage": 12,
+   "hit": "slash",
+   "story": "M-07, Eight Vales; unica, mossa speciale propria"
+  },
+  {
+   "id": "head_binder_awl",
+   "name": "Punteruolo e coltello da rilegatore",
+   "slot": "head",
+   "families": [
+    "twin"
+   ],
+   "land": 1,
+   "source": "story",
+   "tags": [
+    "affilato",
+    "leggero"
+   ],
+   "damage": 6,
+   "hit": "pierce",
+   "story": "Attrezzi di Wren, fine dell'atto I"
+  },
+  {
+   "id": "head_needle_cutter",
+   "name": "Ago e tranciafilo",
+   "slot": "head",
+   "families": [
+    "twin"
+   ],
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "affilato",
+    "spinato"
+   ],
+   "damage": 6.5,
+   "hit": "slash"
+  },
+  {
+   "id": "head_binder_mallet",
+   "name": "Testa di maglio da rilegatore",
+   "slot": "head",
+   "families": [
+    "maul"
+   ],
+   "land": 2,
+   "source": "world",
+   "tags": [
+    "pesante"
+   ],
+   "damage": 20,
+   "hit": "blunt"
+  },
+  {
+   "id": "head_paper_pestle",
+   "name": "Pestello da cartiera",
+   "slot": "head",
+   "families": [
+    "maul"
+   ],
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "pesante",
+    "impermeabile"
+   ],
+   "damage": 21,
+   "hit": "blunt"
+  },
+  {
+   "id": "head_threshing_bar",
+   "name": "Battitoio da trebbiatura",
+   "slot": "head",
+   "families": [
+    "flail"
+   ],
+   "land": 3,
+   "source": "world",
+   "tags": [
+    "pesante"
+   ],
+   "damage": 16,
+   "hit": "blunt"
+  },
+  {
+   "id": "head_chain_weight",
+   "name": "Peso con punte",
+   "slot": "head",
+   "families": [
+    "flail"
+   ],
+   "land": 3,
+   "source": "recipe",
+   "tags": [
+    "pesante",
+    "spinato"
+   ],
+   "damage": 15.5,
+   "hit": "pierce"
+  },
+  {
+   "id": "head_harpoon",
+   "name": "Arpione da pescatore",
+   "slot": "head",
+   "families": [
+    "hook"
+   ],
+   "land": 5,
+   "source": "world",
+   "tags": [
+    "uncinato",
+    "spinato"
+   ],
+   "damage": 10,
+   "hit": "pierce"
+  },
+  {
+   "id": "head_grapnel",
+   "name": "Rampino",
+   "slot": "head",
+   "families": [
+    "hook"
+   ],
+   "land": 5,
+   "source": "recipe",
+   "tags": [
+    "uncinato",
+    "pesante"
+   ],
+   "damage": 10.5,
+   "hit": "blunt"
+  },
+  {
+   "id": "head_river_stone",
+   "name": "Sassi di fiume",
+   "slot": "head",
+   "families": [
+    "sling"
+   ],
+   "land": 1,
+   "source": "world",
+   "tags": [
+    "pesante"
+   ],
+   "damage": 6,
+   "hit": "blunt",
+   "ammo": "infinite"
+  },
+  {
+   "id": "head_clay_shot",
+   "name": "Pallottole d'argilla",
+   "slot": "head",
+   "families": [
+    "sling"
+   ],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "leggero"
+   ],
+   "damage": 4,
+   "hit": "blunt",
+   "ammo": "consumable",
+   "note": "marca la creatura"
+  },
+  {
+   "id": "head_hunting_bolt",
+   "name": "Dardi da caccia",
+   "slot": "head",
+   "families": [
+    "crossbow"
+   ],
+   "land": 4,
+   "source": "recipe",
+   "tags": [
+    "affilato"
+   ],
+   "damage": 24,
+   "hit": "pierce",
+   "ammo": "infinite"
+  },
+  {
+   "id": "head_barbed_bolt",
+   "name": "Dardi uncinati",
+   "slot": "head",
+   "families": [
+    "crossbow"
+   ],
+   "land": 4,
+   "source": "recipe",
+   "tags": [
+    "spinato",
+    "uncinato"
+   ],
+   "damage": 22,
+   "hit": "pierce",
+   "ammo": "consumable"
+  },
+  {
+   "id": "haft_ash_pole",
+   "name": "Pertica di frassino",
+   "slot": "haft",
+   "families": [
+    "pole"
+   ],
+   "land": 1,
+   "source": "world",
+   "tags": [
+    "flessibile"
+   ],
+   "reach": 1.0,
+   "speed": 1.0,
+   "weight": 1.0
+  },
+  {
+   "id": "haft_oak_pole",
+   "name": "Asta di quercia",
+   "slot": "haft",
+   "families": [
+    "pole",
+    "maul"
+   ],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "pesante"
+   ],
+   "reach": 1.05,
+   "speed": 0.92,
+   "weight": 1.15
+  },
+  {
+   "id": "haft_reed_bundle",
+   "name": "Fascio di canne legate",
+   "slot": "haft",
+   "families": [
+    "pole",
+    "blade"
+   ],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "leggero",
+    "flessibile"
+   ],
+   "reach": 0.95,
+   "speed": 1.1,
+   "weight": 0.85
+  },
+  {
+   "id": "haft_short_oak",
+   "name": "Manico corto di quercia",
+   "slot": "haft",
+   "families": [
+    "blade",
+    "twin",
+    "maul"
+   ],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "pesante"
+   ],
+   "reach": 1.0,
+   "speed": 0.95,
+   "weight": 1.05
+  },
+  {
+   "id": "haft_bone_grip",
+   "name": "Impugnatura d'osso di bue",
+   "slot": "haft",
+   "families": [
+    "blade",
+    "twin"
+   ],
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "leggero"
+   ],
+   "reach": 0.95,
+   "speed": 1.08,
+   "weight": 0.9
+  },
+  {
+   "id": "haft_iron_chain",
+   "name": "Catena di ferro",
+   "slot": "haft",
+   "families": [
+    "flail",
+    "hook"
+   ],
+   "land": 3,
+   "source": "recipe",
+   "tags": [
+    "pesante",
+    "flessibile"
+   ],
+   "reach": 1.1,
+   "speed": 0.95,
+   "weight": 1.1
+  },
+  {
+   "id": "haft_hemp_rope",
+   "name": "Corda di canapa",
+   "slot": "haft",
+   "families": [
+    "flail",
+    "hook"
+   ],
+   "land": 3,
+   "source": "world",
+   "tags": [
+    "flessibile",
+    "leggero"
+   ],
+   "reach": 1.2,
+   "speed": 1.0,
+   "weight": 0.95
+  },
+  {
+   "id": "haft_leather_strap",
+   "name": "Cinghia di cuoio",
+   "slot": "haft",
+   "families": [
+    "sling"
+   ],
+   "land": 1,
+   "source": "world",
+   "tags": [
+    "flessibile"
+   ],
+   "reach": 1.0,
+   "speed": 1.0,
+   "weight": 1.0
+  },
+  {
+   "id": "haft_forked_stick",
+   "name": "Fionda a bastone",
+   "slot": "haft",
+   "families": [
+    "sling"
+   ],
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "leggero"
+   ],
+   "reach": 1.2,
+   "speed": 0.9,
+   "weight": 1.0
+  },
+  {
+   "id": "haft_hunting_stock",
+   "name": "Calcio da caccia",
+   "slot": "haft",
+   "families": [
+    "crossbow"
+   ],
+   "land": 4,
+   "source": "world",
+   "tags": [
+    "pesante"
+   ],
+   "reach": 1.0,
+   "speed": 1.0,
+   "weight": 1.0
+  },
+  {
+   "id": "haft_light_stock",
+   "name": "Calcio leggero di tiglio",
+   "slot": "haft",
+   "families": [
+    "crossbow"
+   ],
+   "land": 5,
+   "source": "recipe",
+   "tags": [
+    "leggero"
+   ],
+   "reach": 0.9,
+   "speed": 1.15,
+   "weight": 0.9
+  },
+  {
+   "id": "binding_waxed_cord",
+   "name": "Filo cerato",
+   "slot": "binding",
+   "families": [],
+   "land": 1,
+   "source": "world",
+   "tags": [
+    "flessibile",
+    "impermeabile"
+   ],
+   "posture": 12,
+   "guard": 0.7
+  },
+  {
+   "id": "binding_leather_wrap",
+   "name": "Fascia di cuoio",
+   "slot": "binding",
+   "families": [],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "flessibile"
+   ],
+   "posture": 11,
+   "guard": 0.75
+  },
+  {
+   "id": "binding_glue_rope",
+   "name": "Colla e corda",
+   "slot": "binding",
+   "families": [],
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "pesante"
+   ],
+   "posture": 14,
+   "guard": 0.65
+  },
+  {
+   "id": "binding_iron_bands",
+   "name": "Fascette di ferro",
+   "slot": "binding",
+   "families": [],
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "pesante"
+   ],
+   "posture": 15,
+   "guard": 0.8
+  },
+  {
+   "id": "binding_tarred_hemp",
+   "name": "Canapa catramata",
+   "slot": "binding",
+   "families": [],
+   "land": 3,
+   "source": "recipe",
+   "tags": [
+    "impermeabile",
+    "pesante"
+   ],
+   "posture": 14,
+   "guard": 0.78
+  },
+  {
+   "id": "binding_sinew_twist",
+   "name": "Tendine ritorto",
+   "slot": "binding",
+   "families": [],
+   "land": 4,
+   "source": "recipe",
+   "tags": [
+    "flessibile",
+    "spinato"
+   ],
+   "posture": 13,
+   "guard": 0.72
+  }
+ ],
+ "grafts": [
+  {
+   "id": "graft_hodag_spine",
+   "name": "Spina dell'hodag",
+   "land": 1,
+   "source": "trace",
+   "tags": [
+    "spinato"
+   ],
+   "pct": {
+    "damage": 5,
+    "posture": 20
+   },
+   "needs_line": "hodag.tracks"
+  },
+  {
+   "id": "graft_kappa_gift",
+   "name": "Dono del kappa: tazza d'acqua di fiume",
+   "land": 1,
+   "source": "gift",
+   "tags": [
+    "impermeabile"
+   ],
+   "pct": {
+    "guard": 15,
+    "stamina": -10
+   },
+   "needs_outcome": "kappa.bowed"
+  },
+  {
+   "id": "graft_tarantasio_scale",
+   "name": "Scaglia di Tarantasio",
+   "land": 1,
+   "source": "trace",
+   "tags": [
+    "pesante",
+    "impermeabile"
+   ],
+   "pct": {
+    "damage": 8,
+    "guard": 10
+   },
+   "needs_line": "tarantasio.seen"
+  },
+  {
+   "id": "graft_lead_weight",
+   "name": "Contrappeso di piombo",
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "pesante"
+   ],
+   "pct": {
+    "damage": 8,
+    "stamina": 10
+   }
+  },
+  {
+   "id": "graft_heron_feather",
+   "name": "Penna d'airone",
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "leggero"
+   ],
+   "pct": {
+    "speed": 8
+   }
+  },
+  {
+   "id": "graft_beeswax",
+   "name": "Cera d'api",
+   "land": 1,
+   "source": "recipe",
+   "tags": [
+    "impermeabile"
+   ],
+   "pct": {
+    "guard": 5
+   }
+  },
+  {
+   "id": "graft_pitch",
+   "name": "Pece",
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "pesante"
+   ],
+   "pct": {
+    "posture": 10
+   }
+  },
+  {
+   "id": "graft_pike_tooth",
+   "name": "Dente di luccio",
+   "land": 1,
+   "source": "world",
+   "tags": [
+    "spinato"
+   ],
+   "pct": {
+    "damage": 6
+   }
+  },
+  {
+   "id": "graft_cedar_resin",
+   "name": "Resina di cedro",
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "impermeabile",
+    "flessibile"
+   ],
+   "pct": {
+    "speed": 5,
+    "guard": 5
+   }
+  },
+  {
+   "id": "graft_cedar_trace",
+   "name": "Traccia del Warden di Cedar Deep (da definire)",
+   "land": 2,
+   "source": "gift",
+   "tags": [
+    "flessibile"
+   ],
+   "pct": {
+    "posture": 15,
+    "speed": 5
+   },
+   "needs_outcome": "humbaba.pact"
+  },
+  {
+   "id": "graft_plains_trace",
+   "name": "Traccia del Warden delle Hollow Plains (da definire)",
+   "land": 3,
+   "source": "trace",
+   "tags": [
+    "pesante"
+   ],
+   "pct": {
+    "damage": 10,
+    "posture": 10
+   }
+  },
+  {
+   "id": "graft_vales_trace",
+   "name": "Traccia del Warden delle Eight Vales (da definire)",
+   "land": 4,
+   "source": "trace",
+   "tags": [
+    "affilato"
+   ],
+   "pct": {
+    "damage": 12
+   }
+  },
+  {
+   "id": "graft_narrows_trace",
+   "name": "Traccia del Warden dei Narrows (da definire)",
+   "land": 5,
+   "source": "gift",
+   "tags": [
+    "impermeabile"
+   ],
+   "pct": {
+    "guard": 15,
+    "stamina": -10
+   }
+  },
+  {
+   "id": "graft_floe_trace",
+   "name": "Traccia del Warden del Floe (da definire)",
+   "land": 6,
+   "source": "trace",
+   "tags": [
+    "leggero",
+    "affilato"
+   ],
+   "pct": {
+    "speed": 10,
+    "damage": 5
+   }
+  },
+  {
+   "id": "graft_copper_wire",
+   "name": "Filo di rame avvolto",
+   "land": 3,
+   "source": "recipe",
+   "tags": [
+    "flessibile"
+   ],
+   "pct": {
+    "stamina": -8
+   }
+  },
+  {
+   "id": "graft_ox_horn",
+   "name": "Corno di bue inciso",
+   "land": 2,
+   "source": "recipe",
+   "tags": [
+    "pesante",
+    "spinato"
+   ],
+   "pct": {
+    "posture": 15,
+    "stamina": 5
+   }
+  }
+ ],
+ "tag_rules": [
+  {
+   "id": "follow_cut",
+   "tags": [
+    "affilato",
+    "flessibile"
+   ],
+   "name": "Taglio che segue",
+   "pct": {
+    "damage": 10
+   },
+   "flag": ""
+  },
+  {
+   "id": "crushing_barbs",
+   "tags": [
+    "pesante",
+    "spinato"
+   ],
+   "name": "Punte che schiacciano",
+   "pct": {
+    "posture": 25
+   },
+   "flag": ""
+  },
+  {
+   "id": "whip",
+   "tags": [
+    "leggero",
+    "flessibile"
+   ],
+   "name": "Frusta",
+   "pct": {
+    "speed": 10
+   },
+   "flag": ""
+  },
+  {
+   "id": "double_weight",
+   "tags": [
+    "pesante",
+    "pesante"
+   ],
+   "name": "Doppio peso",
+   "pct": {
+    "damage": 15,
+    "stamina": 20
+   },
+   "flag": ""
+  },
+  {
+   "id": "floats",
+   "tags": [
+    "impermeabile",
+    "leggero"
+   ],
+   "name": "Galleggia",
+   "pct": {},
+   "flag": "water_ok"
+  },
+  {
+   "id": "long_line",
+   "tags": [
+    "uncinato",
+    "flessibile"
+   ],
+   "name": "Lenza lunga",
+   "pct": {},
+   "flag": "hook_range_plus_2m"
+  },
+  {
+   "id": "tearing",
+   "tags": [
+    "affilato",
+    "spinato"
+   ],
+   "name": "Strappo",
+   "pct": {},
+   "flag": "part_damage_plus_15"
+  },
+  {
+   "id": "storm_grip",
+   "tags": [
+    "impermeabile",
+    "pesante"
+   ],
+   "name": "Presa nella tempesta",
+   "pct": {},
+   "flag": "rain_posture_plus_10"
+  },
+  {
+   "id": "featherweight",
+   "tags": [
+    "leggero",
+    "leggero"
+   ],
+   "name": "Leggerissima",
+   "pct": {
+    "stamina": -20,
+    "guard": -10
+   },
+   "flag": ""
+  },
+  {
+   "id": "snag",
+   "tags": [
+    "spinato",
+    "uncinato"
+   ],
+   "name": "Arpionare",
+   "pct": {},
+   "flag": "hooked_part_posture_plus_20"
+  }
+ ],
+ "materials": [
+  {
+   "id": "ash_wood",
+   "name": "Legno di frassino",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "oak_wood",
+   "name": "Legno di quercia",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "reed",
+   "name": "Canne",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "rush",
+   "name": "Giunchi",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "leather",
+   "name": "Cuoio",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "iron",
+   "name": "Ferro",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "waxed_thread",
+   "name": "Filo cerato",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "hide_glue",
+   "name": "Colla di pelle",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "rope",
+   "name": "Corda",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "beeswax",
+   "name": "Cera d'api",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "lead",
+   "name": "Piombo",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "heron_feather",
+   "name": "Penna d'airone",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "clay",
+   "name": "Argilla",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "river_stone",
+   "name": "Sassi di fiume",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "linen",
+   "name": "Lino per bende",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "herbs",
+   "name": "Erbe medicinali",
+   "land": 1,
+   "how": "raccolta"
+  },
+  {
+   "id": "common_ink",
+   "name": "Inchiostro comune",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "paper",
+   "name": "Carta",
+   "land": 1,
+   "how": "acquisto"
+  },
+  {
+   "id": "pitch",
+   "name": "Pece",
+   "land": 2,
+   "how": "raccolta"
+  },
+  {
+   "id": "cedar_resin",
+   "name": "Resina di cedro",
+   "land": 2,
+   "how": "raccolta"
+  },
+  {
+   "id": "ox_bone",
+   "name": "Osso di bue",
+   "land": 2,
+   "how": "acquisto"
+  },
+  {
+   "id": "ox_horn",
+   "name": "Corno di bue",
+   "land": 2,
+   "how": "acquisto"
+  },
+  {
+   "id": "hemp",
+   "name": "Canapa",
+   "land": 3,
+   "how": "acquisto"
+  },
+  {
+   "id": "copper",
+   "name": "Rame",
+   "land": 3,
+   "how": "acquisto"
+  },
+  {
+   "id": "tar",
+   "name": "Catrame",
+   "land": 3,
+   "how": "acquisto"
+  },
+  {
+   "id": "sinew",
+   "name": "Tendine",
+   "land": 4,
+   "how": "acquisto"
+  },
+  {
+   "id": "steel",
+   "name": "Acciaio",
+   "land": 4,
+   "how": "acquisto"
+  },
+  {
+   "id": "linden_wood",
+   "name": "Legno di tiglio",
+   "land": 5,
+   "how": "raccolta"
+  }
+ ],
+ "recipes": {
+  "head_iron_cap": [
+   {
+    "iron": 2
+   },
+   10,
+   "bench"
+  ],
+  "head_pitchfork": [
+   {
+    "iron": 2,
+    "oak_wood": 1
+   },
+   15,
+   "artisan"
+  ],
+  "head_sickle": [
+   {
+    "iron": 2,
+    "leather": 1
+   },
+   15,
+   "artisan"
+  ],
+  "head_needle_cutter": [
+   {
+    "iron": 1,
+    "waxed_thread": 1
+   },
+   20,
+   "artisan"
+  ],
+  "head_paper_pestle": [
+   {
+    "oak_wood": 2,
+    "iron": 1,
+    "beeswax": 1
+   },
+   30,
+   "artisan"
+  ],
+  "head_chain_weight": [
+   {
+    "iron": 3
+   },
+   35,
+   "artisan"
+  ],
+  "head_grapnel": [
+   {
+    "iron": 3,
+    "rope": 1
+   },
+   45,
+   "artisan"
+  ],
+  "head_clay_shot": [
+   {
+    "clay": 1
+   },
+   0,
+   "bench"
+  ],
+  "head_hunting_bolt": [
+   {
+    "ash_wood": 1,
+    "iron": 1,
+    "heron_feather": 1
+   },
+   0,
+   "bench"
+  ],
+  "head_barbed_bolt": [
+   {
+    "ash_wood": 1,
+    "iron": 2
+   },
+   0,
+   "bench"
+  ],
+  "haft_oak_pole": [
+   {
+    "oak_wood": 2
+   },
+   5,
+   "bench"
+  ],
+  "haft_reed_bundle": [
+   {
+    "reed": 3,
+    "rush": 2
+   },
+   0,
+   "bench"
+  ],
+  "haft_short_oak": [
+   {
+    "oak_wood": 1
+   },
+   0,
+   "bench"
+  ],
+  "haft_bone_grip": [
+   {
+    "ox_bone": 2,
+    "leather": 1
+   },
+   20,
+   "artisan"
+  ],
+  "haft_iron_chain": [
+   {
+    "iron": 4
+   },
+   40,
+   "artisan"
+  ],
+  "haft_forked_stick": [
+   {
+    "ash_wood": 1,
+    "leather": 1
+   },
+   0,
+   "bench"
+  ],
+  "haft_light_stock": [
+   {
+    "linden_wood": 2,
+    "iron": 1
+   },
+   50,
+   "artisan"
+  ],
+  "binding_leather_wrap": [
+   {
+    "leather": 1
+   },
+   0,
+   "bench"
+  ],
+  "binding_glue_rope": [
+   {
+    "hide_glue": 1,
+    "rope": 1
+   },
+   0,
+   "bench"
+  ],
+  "binding_iron_bands": [
+   {
+    "iron": 2
+   },
+   20,
+   "artisan"
+  ],
+  "binding_tarred_hemp": [
+   {
+    "hemp": 2,
+    "tar": 1
+   },
+   25,
+   "artisan"
+  ],
+  "binding_sinew_twist": [
+   {
+    "sinew": 2
+   },
+   30,
+   "artisan"
+  ],
+  "graft_lead_weight": [
+   {
+    "lead": 1
+   },
+   0,
+   "bench"
+  ],
+  "graft_heron_feather": [
+   {
+    "heron_feather": 2
+   },
+   0,
+   "bench"
+  ],
+  "graft_beeswax": [
+   {
+    "beeswax": 2
+   },
+   0,
+   "bench"
+  ],
+  "graft_pitch": [
+   {
+    "pitch": 2
+   },
+   0,
+   "bench"
+  ],
+  "graft_cedar_resin": [
+   {
+    "cedar_resin": 2
+   },
+   0,
+   "bench"
+  ],
+  "graft_copper_wire": [
+   {
+    "copper": 2
+   },
+   15,
+   "artisan"
+  ],
+  "graft_ox_horn": [
+   {
+    "ox_horn": 1
+   },
+   10,
+   "artisan"
+  ]
+ },
+ "grades": {
+  "head_damage": [
+   1.0,
+   1.2,
+   1.4,
+   1.6
+  ],
+  "binding_posture": [
+   1.0,
+   1.2,
+   1.4,
+   1.6
+  ],
+  "binding_guard_add": [
+   0.0,
+   0.03,
+   0.06,
+   0.09
+  ],
+  "haft_weight": [
+   1.0,
+   0.95,
+   0.9,
+   0.85
+  ],
+  "upgrade": [
+   null,
+   {
+    "materials": {
+     "iron": 2
+    },
+    "coins": 30,
+    "min_land": 2
+   },
+   {
+    "materials": {
+     "iron": 2,
+     "copper": 1
+    },
+    "coins": 70,
+    "min_land": 4
+   },
+   {
+    "materials": {
+     "steel": 2
+    },
+    "coins": 100,
+    "min_land": 6
+   }
+  ],
+  "expected_grade_by_land": [
+   1,
+   1,
+   2,
+   3,
+   3,
+   4,
+   4
+  ]
+ },
+ "caps": {
+  "damage": 60,
+  "posture": 80,
+  "speed": 30,
+  "guard": 30,
+  "stamina_min": -40,
+  "stamina_max": 50
+ },
+ "creatures": {
+  "minor": {
+   "resolve": [
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210
+   ],
+   "defense": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40
+   ]
+  },
+  "warden": {
+   "resolve": [
+    480,
+    560,
+    640,
+    720,
+    800,
+    880,
+    960
+   ],
+   "defense": [
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+   ]
+  },
+  "K": 50,
+  "targets": {
+   "minor_seconds": [
+    3,
+    9
+   ],
+   "warden_seconds": [
+    15,
+    40
+   ],
+   "note": "Obiettivi in secondi di attacchi leggeri continui, a parità di build attesa: i colpi cambiano per famiglia, il tempo no. I conteggi di colpi del documento (8-15 e 40-70) valgono per Pole, la famiglia di riferimento."
+  }
+ },
+ "consumables": [
+  {
+   "id": "bandage",
+   "name": "Bende",
+   "kit_limit": [
+    3,
+    6
+   ],
+   "refill": "gratis alla sosta fino al limite",
+   "effect": "ripristina 30% di Ink in 1 s; interrompibile",
+   "recipe": null,
+   "land": 1
+  },
+  {
+   "id": "herbal_remedy",
+   "name": "Rimedio d'erbe",
+   "kit_limit": [
+    2,
+    4
+   ],
+   "refill": "crafting",
+   "effect": "ripristina 40% di Ink in 8 s e toglie la febbre",
+   "recipe": {
+    "herbs": 2
+   },
+   "land": 1
+  },
+  {
+   "id": "smoke_pouch",
+   "name": "Sacchetto di fumo",
+   "kit_limit": [
+    2,
+    4
+   ],
+   "refill": "gratis alla sosta fino al limite",
+   "effect": "nube di 4 m per 6 s: la creatura perde di vista Wren e rompe l'aggancio",
+   "recipe": null,
+   "land": 1
+  },
+  {
+   "id": "clay_shot",
+   "name": "Pallottole d'argilla",
+   "kit_limit": [
+    10,
+    20
+   ],
+   "refill": "crafting",
+   "effect": "munizione della fionda: marca la creatura per 3 minuti",
+   "recipe": {
+    "clay": 1
+   },
+   "land": 1
+  },
+  {
+   "id": "colour_ball",
+   "name": "Palline di colore",
+   "kit_limit": [
+    5,
+    10
+   ],
+   "refill": "crafting",
+   "effect": "munizione della fionda: marca a vista per 10 minuti, si vede sulla mappa",
+   "recipe": {
+    "clay": 1,
+    "common_ink": 1
+   },
+   "land": 1
+  },
+  {
+   "id": "lure",
+   "name": "Esca",
+   "kit_limit": [
+    2,
+    4
+   ],
+   "refill": "crafting",
+   "effect": "attira una creatura secondo la sua abitudine scritta sulla pagina; senza la riga di abitudine non funziona",
+   "recipe": {
+    "herbs": 1,
+    "rush": 1
+   },
+   "land": 1
+  },
+  {
+   "id": "offering",
+   "name": "Offerta del racconto",
+   "kit_limit": [
+    1,
+    1
+   ],
+   "refill": "crafting dalla ricetta del dono",
+   "effect": "oggetto del mito per la via del patto (il cetriolo per il kappa); una per creatura",
+   "recipe": "per creatura",
+   "land": 1
+  },
+  {
+   "id": "snare_kit",
+   "name": "Laccio da trappola",
+   "kit_limit": [
+    1,
+    3
+   ],
+   "refill": "crafting",
+   "effect": "trappola a terra: blocca 3 s una creatura piccola o una zampa di una grande",
+   "recipe": {
+    "rope": 1,
+    "iron": 1
+   },
+   "land": 2
+  },
+  {
+   "id": "warming_broth",
+   "name": "Brodo caldo",
+   "kit_limit": [
+    2,
+    4
+   ],
+   "refill": "acquisto",
+   "effect": "per 5 minuti niente malus del freddo (Floe)",
+   "recipe": null,
+   "land": 6
+  },
+  {
+   "id": "barbed_bolt",
+   "name": "Dardi uncinati",
+   "kit_limit": [
+    6,
+    12
+   ],
+   "refill": "crafting",
+   "effect": "munizione della balestra: inchioda la parte per 3 s",
+   "recipe": {
+    "ash_wood": 1,
+    "iron": 2
+   },
+   "land": 4
+  }
+ ],
+ "kit_pouches": [
+  {
+   "id": "pouch_bandage",
+   "target": "bandage",
+   "step": 1,
+   "cost": {
+    "leather": 2
+   },
+   "coins": 30
+  },
+  {
+   "id": "pouch_smoke",
+   "target": "smoke_pouch",
+   "step": 1,
+   "cost": {
+    "leather": 1,
+    "waxed_thread": 1
+   },
+   "coins": 25
+  }
+ ],
+ "economy": {
+  "currency_name": "(nome da decidere: dipende dal ruolo della Cancelleria)",
+  "faucets_per_land": {
+   "page_pay": {
+    "value": 10,
+    "per": "pagina catalogata",
+    "status": "sostituita da page_rewards.catalogued (gratitudine di chi vive con la creatura, non dipende dalla Cancelleria)"
+   },
+   "sell_materials": {
+    "value_per_land": 60
+   },
+   "side_quests": {
+    "value_per_land": 120
+   },
+   "found_purses": {
+    "value_per_land": 40
+   }
+  },
+  "prices": {
+   "boatman_travel": 5,
+   "meal": 3,
+   "material_iron": 6,
+   "material_leather": 4,
+   "material_waxed_thread": 3,
+   "material_hide_glue": 3,
+   "material_rope": 2,
+   "material_lead": 5,
+   "material_linen": 2,
+   "material_common_ink": 4,
+   "material_paper": 2,
+   "material_ox_bone": 4,
+   "material_ox_horn": 8,
+   "material_hemp": 4,
+   "material_copper": 8,
+   "material_tar": 5,
+   "material_sinew": 6,
+   "material_steel": 15,
+   "warming_broth": 6,
+   "toll": 10
+  },
+  "artisan_major_items": {
+   "per_land": [
+    2,
+    3
+   ],
+   "price_range": [
+    150,
+    250
+   ]
+  },
+  "sell_ratio": 0.25,
+  "scale_per_land": 0.25,
+  "scale_note": "Entrate e prezzo degli oggetti maggiori crescono del 25% per terra; i materiali comuni no."
+ },
+ "page_rewards": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §14",
+  "rule": "Ogni ricompensa si prende una volta sola per pagina, mai ripetibile (D-022). Paga chi vive con la creatura, non un'istituzione. Nessuna parte del corpo (D-020).",
+  "catalogued": {
+   "coins": 10,
+   "from": "la comunità che vive con la creatura (villaggio, barcaioli, pastori)",
+   "scaled": true
+  },
+  "complete": {
+   "artisan_discount_pct": 5,
+   "discount_max_pages": 4,
+   "gift": "un fascio di materiali comuni della terra, valore circa 12 monete",
+   "gift_value": 12,
+   "note": "lo sconto vale sugli oggetti maggiori dell'artigiano della stessa terra"
+  },
+  "land_complete": {
+   "condition": "tutte le pagine della terra complete, Warden compreso",
+   "reward": "l'artigiano principale fa un oggetto maggiore a scelta senza monete, solo materiali",
+   "free_major_items": 1
+  },
+  "model": {
+   "pages_per_land": 5,
+   "complete_share": 0.6,
+   "land_complete_share": 0.3,
+   "note": "Ipotesi per lo script: 5 pagine per terra, il 60% complete, un giocatore su tre completa tutta la terra."
+  },
+  "scale_note": "La scala per terra segue le terre giocate, non il nome: nell'atto II la seconda terra può essere Cedar Deep, le Hollow Plains o le Eight Vales."
+ },
+ "progression": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §12 (proposta di Ispirazioni, design/mechanics/proposte-progressione-wren.md)",
+  "complete_page": "tutte le righe della pagina scritte, viste e udite; una riga solo per scelta conta se scritta",
+  "base_slots": {
+   "technique": 1,
+   "stride": 1,
+   "sense": 1
+  },
+  "margin_slots_at_complete_pages": [
+   4,
+   12,
+   24
+  ],
+  "worn_trait_damage_cap_pct": 12,
+  "encounter_files": [
+   "design/mechanics/data/incontri-slice.json",
+   "design/mechanics/data/incontri-cedar-deep.json",
+   "design/mechanics/data/incontri-comuni.json",
+   "design/mechanics/data/incontri-terre-successive.json"
+  ]
+ },
+ "coat": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §13; aspetto in src/resources/equipment/outfits/ (sessione di Wren)",
+  "formula": "danno_subito = round(danno × (1 - riduzione_grado/100) × (1 - resistenza_variante/100))",
+  "grades": [
+   {
+    "grade": 1,
+    "damage_reduction_pct": 0,
+    "min_land": 1,
+    "materials": {},
+    "note": "cuoio e carta oleata, il mantello dell'Archivio"
+   },
+   {
+    "grade": 2,
+    "damage_reduction_pct": 6,
+    "min_land": 2,
+    "materials": {
+     "leather": 2,
+     "paper": 2
+    },
+    "note": "seconda fodera di carta oleata"
+   },
+   {
+    "grade": 3,
+    "damage_reduction_pct": 12,
+    "min_land": 4,
+    "materials": {
+     "leather": 3,
+     "waxed_thread": 2
+    },
+    "note": "cuciture doppie"
+   },
+   {
+    "grade": 4,
+    "damage_reduction_pct": 18,
+    "min_land": 6,
+    "materials": {
+     "leather": 3,
+     "sinew": 2,
+     "hide_glue": 1
+    },
+    "note": "cuoio indurito a colla"
+   }
+  ],
+  "grade_price": "ogni grado è uno degli oggetti maggiori della conciatrice della terra (prezzo nella fascia artisan_major_items): non aggiunge spese fuori dalla scelta",
+  "expected_grade_by_land": [
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4
+  ],
+  "variants": [
+   {
+    "id": "default",
+    "outfit": "default",
+    "land": 1,
+    "materials": {},
+    "effect": {
+     "stamina_regen_pct": 10
+    },
+    "text": "fodera semplice: la stamina si ricarica il 10% più in fretta"
+   },
+   {
+    "id": "fever",
+    "outfit": "fever",
+    "land": 1,
+    "materials": {
+     "herbs": 2,
+     "linen": 1
+    },
+    "effect": {
+     "resist_pct": 50,
+     "applies_to": [
+      "t_fever_breath"
+     ],
+     "fever_fog_stamina_per_s": 4
+    },
+    "text": "corteccia della febbre: metà danno dal fiato di febbre, la nebbia toglie 4 di stamina al secondo invece di 8"
+   },
+   {
+    "id": "water",
+    "outfit": "water",
+    "land": 2,
+    "materials": {
+     "beeswax": 2,
+     "paper": 1
+    },
+    "effect": {
+     "inkweight_rain_malus_pct": 50
+    },
+    "text": "cera d'api: la pioggia forte e l'acqua profonda pesano la metà sull'Inkweight (la pioggia forte arriva con l'indizio 7, atto II)"
+   },
+   {
+    "id": "cold",
+    "outfit": "cold",
+    "land": 6,
+    "materials": {
+     "leather": 2,
+     "hemp": 2
+    },
+    "effect": {
+     "cold_drain_pct": 50
+    },
+    "text": "fodera pesante: il freddo del Floe consuma la metà"
+   }
+  ],
+  "rule": "una variante alla volta, si cambia solo alla sosta; ogni variante diversa da default rinuncia al +10% di ricarica"
+ }
+}

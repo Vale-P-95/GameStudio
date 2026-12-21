@@ -14,8 +14,14 @@ signal catalogued
 
 const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
+## Opacity of the tell glow laid over a 3D model.
+const TELL_OVERLAY_ALPHA := 0.45
 
 @export var data: CreatureData
+## Windups at least this long count as charged: a sling stone breaks them.
+@export var interruptible_windup: float = 0.6
+## Metres from which the creature smells bait; 0 ignores bait (mossa 28).
+@export var bait_smell_range: float = 0.0
 ## Patrol route. Empty means the creature idles where it starts.
 @export var patrol_points: Array[Node3D] = []
 
@@ -52,6 +58,7 @@ func _ready() -> void:
 	resolve.configure(data)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.yielded.connect(_on_yielded)
+	resolve.damaged.connect(_on_damaged_interrupt)
 	Events.actor_died.connect(_on_actor_died)
 	if bt_player.behavior_tree == null:
 		bt_player.behavior_tree = CreatureBrain.build_hunter()
@@ -242,6 +249,8 @@ func _check_clues(delta: float) -> void:
 
 func _update_phase() -> void:
 	var thresholds: Array[float] = [data.phase_two_threshold]
+	if not data.phase_thresholds.is_empty():
+		thresholds = data.phase_thresholds
 	var new_phase := AttackSelector.phase_for(resolve.ratio(), thresholds)
 	if new_phase != phase:
 		phase = new_phase
@@ -276,12 +285,29 @@ func _on_actor_died(actor: Node) -> void:
 func _set_tell(parryable: bool, on: bool) -> void:
 	if _tell_material == null:
 		return
+	var color := TELEGRAPH_PARRYABLE if parryable else TELEGRAPH_DODGE
+	if _tell_material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
+		# Overlay on a 3D model: a see-through glow over the whole body.
+		_tell_material.albedo_color = Color(color, TELL_OVERLAY_ALPHA if on else 0.0)
+		return
 	_tell_material.emission_enabled = on
-	_tell_material.emission = TELEGRAPH_PARRYABLE if parryable else TELEGRAPH_DODGE
+	_tell_material.emission = color
 	_tell_material.emission_energy_multiplier = 1.5
 
 
+## True while the white or red tell shows (for tests and the HUD).
+func is_telling() -> bool:
+	if _tell_material == null:
+		return false
+	if _tell_material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
+		return _tell_material.albedo_color.a > 0.0
+	return _tell_material.emission_enabled
+
+
 func _find_tell_material() -> StandardMaterial3D:
+	var model := get_node_or_null("Visual/Model")
+	if model != null:
+		return _make_tell_overlay(model)
 	var body := get_node_or_null("Visual/Body") as MeshInstance3D
 	if body == null or body.mesh == null:
 		return null
@@ -292,3 +318,44 @@ func _find_tell_material() -> StandardMaterial3D:
 		body.material_override = copy
 		return copy
 	return null
+
+
+## A sling stone breaks a long windup (piano del moveset, mossa 20).
+func _on_damaged_interrupt(info: DamageInfo) -> void:
+	if not info.interrupts_charge or not is_attacking() or current_attack == null:
+		return
+	if current_attack.windup >= interruptible_windup and _attack_time < current_attack.windup:
+		cancel_attack()
+
+
+## A bait landed: a hungry creature within smell range follows it for
+## `seconds`, then forgets it (mossa 28).
+func smell_bait(bait: Node3D, seconds: float) -> void:
+	if bait_smell_range <= 0.0 or resolve.is_stunned() or resolve.has_yielded():
+		return
+	if global_position.distance_to(bait.global_position) > bait_smell_range:
+		return
+	cancel_attack()
+	bt_player.blackboard.set_var(&"target", bait)
+	await get_tree().create_timer(seconds).timeout
+	if is_instance_valid(bait) and target() == bait:
+		bt_player.blackboard.set_var(&"target", null)
+
+
+## A 3D model's materials come from the art pipeline: the tell glows as a
+## transparent overlay on every mesh of the model instead.
+func _make_tell_overlay(model: Node) -> StandardMaterial3D:
+	var overlay := StandardMaterial3D.new()
+	overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	overlay.albedo_color = Color(TELEGRAPH_PARRYABLE, 0.0)
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).material_overlay = overlay
+	return overlay
+
+
+## An offering it accepts lowers its Resolve by the tool's share (a tale
+## action). Subclasses may refuse it (a kappa already fighting).
+func accept_offering(offering: QuickToolData) -> bool:
+	resolve.apply_tale_action(resolve.max_resolve * offering.amount)
+	return true

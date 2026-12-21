@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_head_harpoon.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"head_harpoon"
+display_name = "Fisher's harpoon"
+description = "A barbed harpoon point from the lake boats."
+families = Array[StringName]([&"hook"])
+damage = 10.0
+hit_type = 1
+visual = ExtResource("2_visual")

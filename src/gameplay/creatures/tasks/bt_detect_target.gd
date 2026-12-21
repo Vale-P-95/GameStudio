@@ -18,6 +18,8 @@ func _tick(_delta: float) -> Status:
 		var foe := node as Node3D
 		if foe == null:
 			continue
+		if foe.has_method("is_targetable_by_creatures") and not foe.is_targetable_by_creatures():
+			continue
 		var hurt := creature.resolve.ratio() < 1.0
 		var close := creature.distance_to(foe) < creature.data.sight_range * 0.5
 		if creature.can_see(foe) or (hurt and close):

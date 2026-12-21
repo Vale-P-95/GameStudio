@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_haft_bone_grip.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"haft_bone_grip"
+display_name = "Ox-bone grip"
+description = "A grip carved from an ox bone."
+slot = 1
+families = Array[StringName]([&"blade", &"twin"])
+reach = 0.95
+speed = 1.08
+weight = 0.9
+visual = ExtResource("2_visual")

@@ -19,7 +19,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Azione del racconto: far cadere un cedro su di lui con l'ascia del boscaiolo. Vale come colpo forte, ma conta come tagliare un cedro.
 
 **Pagina.**
-- As found: "Terrible."
+- As found: "Terrible. Kills those who enter the forest."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 ### Leshy
 *Ambigua · Pact · taglia variabile, di solito circa 2,2 m (alto come un albero o piccolo come un filo d'erba)*
 
-**Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A forest spirit with a human shape, about 2.2 m tall, lean and tall next to a human figure for scale. Pale greenish skin like damp birch bark, a long beard and hair made of living grass and moss with small ferns, long thin fingers, calm unblinking pale eyes. Signature trait exaggerated by about 30%: its clothes are worn inside out, with visible seams and stitching on the outside, and it casts no shadow, so the ground under its feet is clean and bright. Rough robes of undyed sacking in muted green. Pose: standing still on a barely visible side path, head tilted, one hand open palm-up in a gesture that could be a welcome or a warning. Setting: dense cedar forest, trunks like columns, green-black `#1F3A2E` shade, gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter front view, camera at shoulder height, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a treant, not a dryad.
+**Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A forest spirit with a human shape, about 2.2 m tall, lean and tall next to a human figure for scale. Pale greenish skin like damp birch bark, a long beard and hair made of living grass and moss with small ferns, long thin fingers, calm unblinking pale eyes. Signature trait exaggerated by about 30%: its coat is buttoned on the wrong side and its shoes are on the wrong feet, with visible seams and stitching on the outside, and it casts no shadow, so the ground under its feet is clean and bright. Rough robes of undyed sacking in muted green. Pose: standing still on a barely visible side path, head tilted, one hand open palm-up in a gesture that could be a welcome or a warning. Setting: dense cedar forest, trunks like columns, green-black `#1F3A2E` shade, gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter front view, camera at shoulder height, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a treant, not a dryad.
 
 **Comportamento nel mondo.** Gira per i sentieri meno battuti e fa girare in tondo chi entra senza rispetto. Protegge gli animali del bosco e dà la sua protezione a cacciatori e pastori che gli lasciano offerte. In autunno sparisce sotto terra fino alla primavera. Con Wren è curioso e dispettoso, e diventa cordiale se trova un'offerta sul ceppo. Teme chi taglia senza chiedere.
 
@@ -44,7 +44,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Via di lotta: lenta. Seguirlo senza ombra e prendergli la barba di muschio.
 
 **Pagina.**
-- As found: "Leads astray."
+- As found: "Misleads."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -56,19 +56,18 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 ---
 
 ### Curupira
-*Ambigua · Pact · piccola, circa 0,9 m*
+*Ambigua · Hunt · piccola, circa 0,9 m*
 
 **Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A small forest trickster about 0.9 m tall, half the height of a human, next to a human figure for scale. Compact, wiry body, long arms, big head, mischievous grin showing blue-green teeth. Signature trait exaggerated by about 30%: both feet are turned completely backward, heels forward, so the footprints in the mud point the wrong way. Rust-red wild hair standing up in tufts, olive skin with small leaf-like freckles, a ragged loincloth of woven bark, a small whistle made from a bird bone at the neck. Pose: crouched on a root, one hand cupped to its mouth as if whistling, head cocked toward the viewer, eyes bright. Setting: cedar forest floor, thick roots, ferns, green-black `#1F3A2E` shade, gold shafts `#E8C468`, rust highlights `#7A3E2A`. Light: shaft from above left, warm key, cool green fill, gold rim. Full body, three-quarter front view, camera at shoulder height, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a goblin or imp.
 
 **Comportamento nel mondo.** Vive nel cuore del bosco, lontano dal villaggio. Imita il fischio degli uccelli e le voci umane per portare i cacciatori fuori dai sentieri. Punisce chi taglia troppi alberi o caccia senza misura. Accetta offerte di tabacco e liquore. Con Wren fischia per metterla alla prova, e se lei risponde con rispetto ride e le lascia andare. Teme chi lo guarda negli occhi senza paura.
 
 **Combattimento o prova.**
-- Patto: lasciare un'offerta e non rispondere alle voci che chiamano. Riconoscere la voce falsa in un coro di richiami.
-- Seguire le orme alla rovescia: andare dove puntano i talloni.
-- Via di lotta: lenta. Colpire la bocca quando fischia, per spezzarne l'imitazione. L'azione del racconto è invertire il senso delle sue orme.
+- Caccia (via della specifica `incontri-cedar-deep.md`, C-13 chiuso il 21/12/2026): riconoscere la voce falsa in un coro di richiami e non rispondere; seguire le orme alla rovescia, andando dove puntano i talloni; colpire la bocca quando fischia, per spezzarne l'imitazione. L'azione del racconto è invertire il senso delle sue orme.
+- Il tabacco lasciato in offerta chiude la caccia: azzera la Resolve e il curupira ride e lascia andare. Nel mito è il modo di placarlo, ma non basta da solo: prima va smascherato.
 
 **Pagina.**
-- As found: "Misleads."
+- As found: "Leads astray."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -178,10 +177,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 ---
 
-### Sasabonsam (versione corretta)
+### Sasabonsam (al servizio del signore del bosco)
 *Ostile · Hunt · grande, circa 3,5 m seduto sui rami (gambe fino a 4 m)*
 
-**Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A tall thin hairy canopy-dweller about 3.5 m tall when seated, with legs up to 4 m long, next to a human figure for scale. Narrow ribcage, long arms, small head with red eyes and teeth like rusted iron. Signature trait exaggerated by about 30%: extremely long, thin hairy legs ending in iron-like hooks, some pointing forward and some backward. The corrected version is drawn straightened, with rigid, ruled lines, Chancery-grey `#5B6B7A` skin patches, and red correction marks `#B23A2E` like proofreader signs on the shoulders and thighs. Pose: sitting on a high cedar branch with legs dangling down, hooks open, head lowered watching the path below. Setting: cedar canopy at twenty meters, trunks like columns, green-black `#1F3A2E` shade with gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter low view from below, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a giant spider.
+**Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A tall thin hairy canopy-dweller about 3.5 m tall when seated, with legs up to 4 m long, next to a human figure for scale. Narrow ribcage, long arms, small head with red eyes and teeth like rusted iron. Signature trait exaggerated by about 30%: extremely long, thin hairy legs ending in iron-like hooks, some pointing forward and some backward. Coarse dark brown hair over grey-brown skin, long bony fingers, the whole figure loose and gangly. Pose: sitting on a high cedar branch with legs dangling down, hooks open, head lowered watching the path below. Setting: cedar canopy at twenty meters, trunks like columns, green-black `#1F3A2E` shade with gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter low view from below, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a giant spider.
 
 **Comportamento nel mondo.** Resta immobile sulle chiome più alte, vicino ai sentieri di caccia poco battuti. Prende chi passa con i piedi e lo solleva tra le fronde. Preferisce i cacciatori solitari. Qui è il braccio del signore del bosco, appostato per colpire chi difende gli alberi. Con Wren colpisce dall'alto e non parla. Teme chi guarda in alto.
 
@@ -201,10 +200,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 | "He snatches hunters passing below." | heard | Ascoltare: il boscaiolo che racconta di un compagno sparito | Combattere: schivare la presa e leggere il tell |
 | "He prefers a hunter who walks alone." | heard | Ascoltare: l'avvertimento "mai da soli" alla locanda | Dedurre: unire "sentieri deserti" e "cacciatori scomparsi" |
 
-**Differenze della versione corretta.** Forme raddrizzate, pelo cancellato dal Redactor, segni rossi da correttore e grigio Cancelleria, obbedisce al signore del bosco. Nel mito è un mostro della foresta profonda, qui è usato contro chi difende gli alberi.
+**Ruolo.** Ha lo stesso aspetto del mito (D-046: una forma sola). Nel mito è un mostro della foresta profonda; qui il signore del bosco lo usa contro chi difende gli alberi. Come lo tenga al suo servizio dipende dal nuovo ruolo della Cancelleria, ancora da decidere.
 
 ---
 
 **Note.**
-- Il Sasabonsam è descritto come creatura corretta solo nella sezione Cedar Deep, ma nel bestiario non ha una scheda "corretta": le differenze sono dedotte da `design/art/art-direction.md` (stato Corretta).
+- Il Sasabonsam è al servizio del signore del bosco solo nella trama di Cedar Deep. Con D-046 non esiste più una versione "corretta" del corpo: la scheda usa l'aspetto del bestiario.
 - Il leshy e il curupira hanno taglia diversa nelle schede (umana e piccola): ho usato 2,2 m e 0,9 m come ipotesi, da verificare.

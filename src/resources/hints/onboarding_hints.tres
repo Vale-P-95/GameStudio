@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="HintCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/core/hints/hint_data.gd" id="1_hint"]
+[ext_resource type="Script" path="res://src/core/hints/hint_catalog.gd" id="2_catalog"]
+
+[sub_resource type="Resource" id="Hint_move"]
+script = ExtResource("1_hint")
+id = &"move"
+text_key = "HINT.MOVE"
+action = &"move_forward"
+
+[sub_resource type="Resource" id="Hint_open_page"]
+script = ExtResource("1_hint")
+id = &"open_page"
+text_key = "HINT.OPEN_PAGE"
+action = &"bestiary"
+
+[sub_resource type="Resource" id="Hint_jump"]
+script = ExtResource("1_hint")
+id = &"jump"
+text_key = "HINT.JUMP"
+action = &"jump"
+
+[sub_resource type="Resource" id="Hint_lock_on"]
+script = ExtResource("1_hint")
+id = &"lock_on"
+text_key = "HINT.LOCK_ON"
+action = &"lock_on"
+
+[sub_resource type="Resource" id="Hint_guard"]
+script = ExtResource("1_hint")
+id = &"guard"
+text_key = "HINT.GUARD"
+action = &"block"
+
+[sub_resource type="Resource" id="Hint_dodge"]
+script = ExtResource("1_hint")
+id = &"dodge"
+text_key = "HINT.DODGE"
+action = &"dodge"
+
+[sub_resource type="Resource" id="Hint_formula"]
+script = ExtResource("1_hint")
+id = &"formula"
+text_key = "HINT.FORMULA"
+action = &"interact"
+
+[resource]
+script = ExtResource("2_catalog")
+hints = Array[ExtResource("1_hint")]([SubResource("Hint_move"), SubResource("Hint_open_page"), SubResource("Hint_jump"), SubResource("Hint_lock_on"), SubResource("Hint_guard"), SubResource("Hint_dodge"), SubResource("Hint_formula")])

@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/creatures/kappa/kappa.gd" id="1_kappa"]
+[ext_resource type="Resource" path="res://src/resources/creatures/kappa.tres" id="2_data"]
+[ext_resource type="Script" path="res://src/gameplay/components/resolve_component.gd" id="3_resolve"]
+[ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/kappa/kappa.glb" id="6_model"]
+
+[sub_resource type="CylinderShape3D" id="Shape_body"]
+height = 1.1
+radius = 0.45
+
+[sub_resource type="BoxShape3D" id="Shape_hurt"]
+size = Vector3(1.0, 1.1, 1.0)
+
+[sub_resource type="BoxShape3D" id="Shape_hit"]
+size = Vector3(1.2, 1.0, 1.8)
+
+[node name="Kappa" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_kappa")
+data = ExtResource("2_data")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" parent="Visual" instance=ExtResource("6_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Hitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("attacker")]
+collision_layer = 0
+collision_mask = 8
+monitoring = false
+monitorable = false
+script = ExtResource("4_hitbox")
+attacker = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.9)
+shape = SubResource("Shape_hit")
+
+[node name="Hurtbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("damageable", "receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+damageable = NodePath("../../ResolveComponent")
+receiver = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Shape_hurt")
+
+[node name="ResolveComponent" type="Node" parent="."]
+script = ExtResource("3_resolve")
+
+[node name="BTPlayer" type="BTPlayer" parent="."]

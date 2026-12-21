@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Graft" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/graft.gd" id="1_graft"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_graft_kappa_gift.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_graft")
+id = &"graft_kappa_gift"
+needs_outcome = &"kappa.bowed"
+display_name = "Kappa's gift"
+description = "A cup of river water from the kappa, never spilled."
+guard_pct = 15.0
+stamina_pct = -10.0
+visual = ExtResource("2_visual")

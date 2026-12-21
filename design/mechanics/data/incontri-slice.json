@@ -1,0 +1,1011 @@
+{
+ "version": 1,
+ "source": "design/mechanics/incontri-e-bestiario.md",
+ "encounters": [
+  {
+   "id": "hodag",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "large",
+   "arena": "S06e_cut_clearing",
+   "rest_before": "R4",
+   "resolve": 120,
+   "poise": 80,
+   "poise_regen": 12,
+   "stun_time": 3.5,
+   "skin": "tough",
+   "defense": 10,
+   "page_as_found": "Savage.",
+   "lines": [
+    {
+     "id": "tracks",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "Horned, with a row of spines down its back.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "stump_gouges",
+       "where": "S06 Cut Woods, 3 ceppi con due solchi alla stessa altezza"
+      },
+      {
+       "type": "fight",
+       "event": "part_broken",
+       "part": "spines"
+      }
+     ],
+     "reveals": [
+      "highlight_part:spines",
+      "highlight_part:horns"
+     ]
+    },
+    {
+     "id": "smell",
+     "category": "place",
+     "kind": "seen",
+     "text": "A sickening smell goes before it.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "smell_zone",
+       "where": "scia d'odore sottovento alla tana, 15 m"
+      },
+      {
+       "type": "fight",
+       "event": "close_contact",
+       "detail": "la prima volta che l'hodag arriva entro 4 m"
+      }
+     ],
+     "reveals": [
+      "sense:smell_ring_15m"
+     ]
+    },
+    {
+     "id": "bellow",
+     "category": "habit",
+     "kind": "seen",
+     "text": "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "bellow_heard",
+       "where": "radura S06e, il verso dalla tana"
+      },
+      {
+       "type": "listen",
+       "source": "fair_poster",
+       "where": "Landing, taverna: il cartello della fiera"
+      },
+      {
+       "type": "deduce",
+       "notes": [
+        "smell_zone",
+        "stump_gouges"
+       ],
+       "detail": "odore + solchi sui ceppi dove si taglia"
+      }
+     ],
+     "reveals": [
+      "map_hint:lair_S06g",
+      "prompt:tale_action:chop_stump"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "Savage.",
+     "enter_at": 1.0,
+     "attacks": [
+      "hodag_gore",
+      "hodag_spine_sweep"
+     ],
+     "question": "Leggere il colpo di corna e pararlo",
+     "behaviour": "esce dalla tana, gira attorno ai ceppi, colpisce di corna"
+    },
+    {
+     "id": 2,
+     "line": "Savage.",
+     "enter_at": 0.5,
+     "attacks": [
+      "hodag_gore",
+      "hodag_spine_sweep",
+      "hodag_charge",
+      "hodag_bellow"
+     ],
+     "question": "Leggere la carica da lontano e usare i tronchi",
+     "behaviour": "velocità ×1,3, carica dopo aver guardato la polla nera S06i"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "hodag_gore",
+     "name": "Horn gore",
+     "damage": 18,
+     "poise_damage": 25,
+     "parryable": true,
+     "windup": 0.7,
+     "active": 0.2,
+     "recovery": 0.8,
+     "reach": 2.6,
+     "min_phase": 1,
+     "cooldown": 0,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "abbassa la testa e raspa: bagliore bianco sulle corna, sbuffo",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "hodag_spine_sweep",
+      "pausa"
+     ]
+    },
+    {
+     "id": "hodag_spine_sweep",
+     "name": "Spine sweep",
+     "damage": 12,
+     "poise_damage": 15,
+     "parryable": true,
+     "windup": 0.5,
+     "active": 0.25,
+     "recovery": 0.6,
+     "reach": 3.0,
+     "min_phase": 1,
+     "cooldown": 2.5,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "si gira di fianco, le spine si alzano con un fruscio",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "hodag_gore",
+      "pausa"
+     ]
+    },
+    {
+     "id": "hodag_charge",
+     "name": "Charge",
+     "damage": 24,
+     "poise_damage": 40,
+     "parryable": false,
+     "windup": 0.9,
+     "active": 0.6,
+     "recovery": 1.1,
+     "reach": 9.0,
+     "min_phase": 2,
+     "cooldown": 7,
+     "travel_speed": 9,
+     "hit_type": "pierce",
+     "tell": "guarda la polla nera, poi bagliore rosso inchiostro e zoccoli che raspano due volte",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "pausa 1,5 s (fianco scoperto)"
+     ]
+    },
+    {
+     "id": "hodag_bellow",
+     "name": "Bellow",
+     "damage": 0,
+     "poise_damage": 30,
+     "parryable": false,
+     "windup": 0.8,
+     "active": 0.3,
+     "recovery": 0.9,
+     "reach": 4.0,
+     "min_phase": 2,
+     "cooldown": 12,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "si impenna e gonfia il petto: bagliore rosso; chi è entro 4 m barcolla",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "hodag_charge"
+     ]
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "trap_m01",
+     "name": "La trappola dei boscaioli (M-01)",
+     "trigger": "leva sul belvedere (-360,-168) mentre l'hodag è nel punto di caduta (-433,-184)",
+     "resolve_pct": -40,
+     "stun_s": 3.5,
+     "once": true,
+     "needs_line": null,
+     "fact": "hodag_trapped",
+     "signpost": "riga bellow + missione M-01"
+    },
+    {
+     "id": "chop_stump",
+     "name": "Il colpo d'ascia sul ceppo",
+     "trigger": "colpo pesante su un ceppo entro 8 m dall'hodag",
+     "resolve_pct": -10,
+     "stun_s": 0,
+     "effect": "l'hodag indietreggia per 4 s e scopre il fianco (postura -30)",
+     "cooldown_s": 20,
+     "needs_line": null,
+     "fact": null,
+     "signpost": "riga bellow: 'keeps away from those who fell the trees'"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "catalogued",
+     "condition": "Resolve a zero e formula tenuta 2 s",
+     "facts": {
+      "hodag_catalogued": true
+     },
+     "passage": "bellow",
+     "note": "la formula si interrompe se Wren viene colpito"
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce o esce dall'arena oltre il guinzaglio di 28 m",
+     "facts": {
+      "hodag_lost_hunt": true
+     },
+     "effect": "torna alla tana, recupera metà della Resolve persa, il taccuino scrive una riga su com'è andata (I-33)"
+    }
+   ],
+   "pending": [
+    "La scena del Redactor che corregge l'hodag (4.4) dipende dalla Cancelleria, che Valerio sta ripensando (D-046): resta fuori da questi dati"
+   ]
+  },
+  {
+   "id": "kappa",
+   "way": "pact",
+   "disposition": "ambiguous",
+   "size": "small",
+   "arena": "S08b_the_ford",
+   "rest_before": "R2",
+   "resolve": 90,
+   "poise": 50,
+   "poise_regen": 10,
+   "stun_time": 3.5,
+   "skin": "soft",
+   "defense": 5,
+   "page_as_found": "Drowns.",
+   "lines": [
+    {
+     "id": "seen",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "kappa_in_shallows",
+       "where": "dal sasso piatto della sponda nord, senza farsi vedere, al tramonto"
+      },
+      {
+       "type": "fight",
+       "event": "grabbed",
+       "detail": "la prima presa nella lotta"
+      }
+     ],
+     "reveals": [
+      "highlight_part:dish"
+     ]
+    },
+    {
+     "id": "bow",
+     "category": "fear_respect",
+     "kind": "seen",
+     "text": "Bow to it and it must bow back. The dish empties and its strength goes.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "drover",
+       "where": "S08 guado, il mandriano (s2_ford)"
+      },
+      {
+       "type": "observe",
+       "clue": "bow_first_post",
+       "where": "palo BOW FIRST sulla sponda, più vecchio del villaggio"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:bow"
+     ]
+    },
+    {
+     "id": "cucumbers",
+     "category": "habit",
+     "kind": "seen",
+     "text": "Fond of cucumbers, and of wrestling.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "drover",
+       "where": "S08 guado, il mandriano (s2_ford)"
+      },
+      {
+       "type": "observe",
+       "clue": "offering_stone",
+       "where": "sasso delle offerte (0,332): bucce vecchie e un cesto rotto"
+      }
+     ],
+     "reveals": [
+      "prompt:tale_action:leave_cucumber"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "Drowns.",
+     "enter_at": 1.0,
+     "attacks": [
+      "kappa_grab",
+      "kappa_shove",
+      "kappa_shell_spin"
+     ],
+     "question": "Sfida o rispetto: inchinarsi o entrare in acqua",
+     "behaviour": "sta nel basso fondale e rotea le spalle come un lottatore (posa di sfida); se Wren entra nella barra di ghiaia la lotta comincia"
+    }
+   ],
+   "attacks": [
+    {
+     "id": "kappa_grab",
+     "name": "Grab",
+     "damage": 10,
+     "poise_damage": 20,
+     "parryable": false,
+     "windup": 0.6,
+     "active": 0.3,
+     "recovery": 0.9,
+     "reach": 1.8,
+     "min_phase": 1,
+     "cooldown": 0,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "si accuccia e allarga le mani palmate: bagliore rosso; se prende, trascina verso la pozza profonda",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "kappa_shove",
+      "pausa"
+     ]
+    },
+    {
+     "id": "kappa_shove",
+     "name": "Shove",
+     "damage": 8,
+     "poise_damage": 25,
+     "parryable": true,
+     "windup": 0.45,
+     "active": 0.15,
+     "recovery": 0.6,
+     "reach": 1.6,
+     "min_phase": 1,
+     "cooldown": 0,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "spinge il petto in fuori, bagliore bianco sulle mani",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "kappa_grab"
+     ]
+    },
+    {
+     "id": "kappa_shell_spin",
+     "name": "Shell spin",
+     "damage": 12,
+     "poise_damage": 20,
+     "parryable": false,
+     "windup": 0.7,
+     "active": 0.8,
+     "recovery": 1.0,
+     "reach": 2.5,
+     "min_phase": 1,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "si butta sulla schiena con uno spruzzo: bagliore rosso, gira sul guscio",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "pausa 1 s sulla schiena (piatto esposto)"
+     ]
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "bow",
+     "name": "L'inchino",
+     "trigger": "gesto Inchino a 3-6 m dal kappa, di fronte, mentre è in posa di sfida e Wren non l'ha colpito negli ultimi 30 s",
+     "resolve_pct": -100,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il kappa si irrigidisce e ricambia l'inchino; l'acqua esce dal piatto e si siede nel guado",
+     "fact": "kappa_bowed",
+     "signpost": "riga bow: il gesto compare come prompt vicino al kappa"
+    },
+    {
+     "id": "leave_cucumber",
+     "name": "Il cetriolo sul sasso delle offerte",
+     "trigger": "posare un cetriolo sul sasso delle offerte prima di entrare nella barra",
+     "resolve_pct": -30,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "il kappa lo mangia e batte le mani: la lotta parte con il 30% di Resolve in meno",
+     "fact": "kappa_cucumber_left",
+     "signpost": "riga cucumbers"
+    },
+    {
+     "id": "dish_spill",
+     "name": "Il piatto che si rovescia",
+     "trigger": "colpo pesante mentre il kappa barcolla (postura rotta): il piatto si inclina",
+     "resolve_pct": -25,
+     "stun_s": 0,
+     "once": false,
+     "needs_line": null,
+     "effect": "parte dell'acqua esce; il kappa rallenta",
+     "fact": null,
+     "signpost": "riga seen: il piatto è evidenziato"
+    }
+   ],
+   "offences": [
+    {
+     "id": "hit_after_bow",
+     "trigger": "colpire il kappa dopo che ha ricambiato l'inchino",
+     "resolve_pct": 50,
+     "effect": "si rialza offeso: lotta per forza, l'inchino non funziona per 30 s",
+     "fact": "kappa_offended"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "bowed",
+     "condition": "via dell'inchino, Resolve a zero senza colpi",
+     "facts": {
+      "kappa_bowed": true
+     },
+     "passage": "river_grip",
+     "passage_form_note": "la forma del Passage legata al patto",
+     "gift": "graft_kappa_gift"
+    },
+    {
+     "id": "wrestled",
+     "condition": "Resolve a zero con la lotta",
+     "facts": {
+      "kappa_bowed": false,
+      "kappa_wrestled": true
+     },
+     "passage": "river_grip",
+     "effect": "il kappa ride sul guscio e batte due colpi a terra (s2_kappa_after_fight)"
+    },
+    {
+     "id": "left",
+     "condition": "Wren esce dal guado senza finire",
+     "facts": {},
+     "effect": "il kappa resta; la Resolve torna piena dopo 60 s"
+    }
+   ],
+   "pending": [],
+   "traits": [
+    "swims"
+   ]
+  },
+  {
+   "id": "tarantasio",
+   "way": "hunt",
+   "disposition": "hostile",
+   "size": "huge",
+   "arena": "S10_the_hollow",
+   "rest_before": "R3",
+   "boss": true,
+   "resolve": 480,
+   "poise": 200,
+   "poise_regen": 15,
+   "stun_time": 4.0,
+   "skin": "tough",
+   "defense": 15,
+   "page_as_found": "Devours. Fouls the air. Kill.",
+   "lines": [
+    {
+     "id": "seen",
+     "category": "appearance",
+     "kind": "seen",
+     "text": "A great water serpent. It lies in the shallows, among the reeds.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "serpent_in_reeds",
+       "where": "dallo spit del santuario (150,190) con il cannocchiale, o dal barchino"
+      },
+      {
+       "type": "fight",
+       "event": "phase_reached",
+       "phase": 1,
+       "detail": "il primo affondo visto da vicino"
+      }
+     ],
+     "reveals": [
+      "highlight_part:head"
+     ]
+    },
+    {
+     "id": "breath",
+     "category": "habit",
+     "kind": "seen",
+     "text": "Its breath brings fever. The reeds yellow where it has breathed.",
+     "routes": [
+      {
+       "type": "observe",
+       "clue": "yellow_reeds",
+       "where": "canne gialle Y1-Y5 viste prima dello scontro"
+      },
+      {
+       "type": "listen",
+       "source": "wild_man_4_2",
+       "where": "Wild Man prima del lago (4.2): 'fever smell'"
+      },
+      {
+       "type": "fight",
+       "event": "phase_reached",
+       "phase": 2
+      }
+     ],
+     "reveals": [
+      "highlight_part:breath_sacs",
+      "outline:fever_zones"
+     ]
+    },
+    {
+     "id": "drain",
+     "category": "fear_respect",
+     "kind": "heard",
+     "text": "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground.",
+     "routes": [
+      {
+       "type": "listen",
+       "source": "gran_4_1",
+       "where": "rastrelliere, sera (4.1): il racconto di Gran"
+      },
+      {
+       "type": "listen",
+       "source": "boatmen",
+       "where": "Landing: il racconto dei barcaioli"
+      }
+     ],
+     "reveals": [
+      "map_hint:thin_flats",
+      "prompt:tale_action:open_sluices"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "line": "Devours",
+     "enter_at": 1.0,
+     "attacks": [
+      "t_reed_lunge",
+      "t_bite_pair",
+      "t_tail_slap"
+     ],
+     "question": "Leggere le increspature, schivare l'affondo, colpire la testa dopo",
+     "behaviour": "assalti dalle isole di canne verdi I1-I7; increspature 1,2 s prima dell'affondo"
+    },
+    {
+     "id": 2,
+     "line": "Fouls the air",
+     "enter_at": 0.66,
+     "attacks": [
+      "t_fever_breath",
+      "t_fog_lunge",
+      "t_bite_pair"
+     ],
+     "question": "Uscire dalla nebbia e usare fumo e fionda",
+     "behaviour": "soffia la nebbia di febbre dalle canne gialle (si allargano del 30%) e si sposta dentro; la nebbia toglie 8 stamina al secondo"
+    },
+    {
+     "id": 3,
+     "line": "Kill",
+     "enter_at": 0.33,
+     "attacks": [
+      "t_shore_slam",
+      "t_tail_sweep",
+      "t_beach_charge"
+     ],
+     "question": "Attirarlo nelle acque basse, dove si incaglia",
+     "behaviour": "si getta sulla riva del banco di approdo (150,128); se insegue Wren sulle thin flats si incaglia"
+    }
+   ],
+   "phase_change_rule": "il cambio di fase scatta solo alla fine dell'azione in corso, con un'immersione di 3 s nel bacino profondo (finestra di respiro per il giocatore)",
+   "attacks": [
+    {
+     "id": "t_reed_lunge",
+     "name": "Reed lunge",
+     "damage": 22,
+     "poise_damage": 35,
+     "parryable": true,
+     "windup": 0.8,
+     "active": 0.25,
+     "recovery": 1.2,
+     "reach": 7.0,
+     "min_phase": 1,
+     "cooldown": 3,
+     "travel_speed": 12,
+     "hit_type": "pierce",
+     "tell": "increspatura sull'acqua 1,2 s prima, poi la testa esce dalle canne con bagliore bianco",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "t_bite_pair",
+      "immersione"
+     ]
+    },
+    {
+     "id": "t_bite_pair",
+     "name": "Bite pair",
+     "damage": 14,
+     "poise_damage": 20,
+     "parryable": true,
+     "windup": 0.55,
+     "active": 0.35,
+     "recovery": 0.9,
+     "reach": 4.0,
+     "min_phase": 1,
+     "cooldown": 2,
+     "travel_speed": 0,
+     "hit_type": "pierce",
+     "tell": "apre le fauci due volte: due bagliori bianchi, ritmo lento-veloce",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "t_tail_slap",
+      "immersione"
+     ]
+    },
+    {
+     "id": "t_tail_slap",
+     "name": "Tail slap",
+     "damage": 18,
+     "poise_damage": 30,
+     "parryable": false,
+     "windup": 0.7,
+     "active": 0.3,
+     "recovery": 1.0,
+     "reach": 6.0,
+     "min_phase": 1,
+     "cooldown": 5,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "la coda si solleva dall'acqua dietro di lui: bagliore rosso, spruzzo",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "immersione"
+     ]
+    },
+    {
+     "id": "t_fever_breath",
+     "name": "Fever breath",
+     "damage": 6,
+     "poise_damage": 0,
+     "parryable": false,
+     "windup": 1.2,
+     "active": 2.0,
+     "recovery": 1.4,
+     "reach": 14.0,
+     "min_phase": 2,
+     "cooldown": 14,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "gonfia le sacche del fiato (si illuminano di giallo), sibilo lungo: nube di 10 m che resta 20 s",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "uscire dalla nube",
+      "fumo dei bracieri",
+      "rompere le sacche"
+     ],
+     "next": [
+      "t_fog_lunge"
+     ]
+    },
+    {
+     "id": "t_fog_lunge",
+     "name": "Fog lunge",
+     "damage": 20,
+     "poise_damage": 35,
+     "parryable": true,
+     "windup": 0.9,
+     "active": 0.25,
+     "recovery": 1.2,
+     "reach": 7.0,
+     "min_phase": 2,
+     "cooldown": 4,
+     "travel_speed": 12,
+     "hit_type": "pierce",
+     "tell": "dentro la nebbia: solo il suono dell'acqua che si apre e un'ombra, poi bagliore bianco; sottotitolo 'Water parts' per l'accessibilità",
+     "aim_cutoff": 0.6,
+     "defenses": [
+      "parata",
+      "guardia",
+      "schivata"
+     ],
+     "next": [
+      "t_bite_pair",
+      "immersione"
+     ]
+    },
+    {
+     "id": "t_shore_slam",
+     "name": "Shore slam",
+     "damage": 28,
+     "poise_damage": 45,
+     "parryable": false,
+     "windup": 1.0,
+     "active": 0.4,
+     "recovery": 1.4,
+     "reach": 8.0,
+     "min_phase": 3,
+     "cooldown": 6,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "si alza fuori dall'acqua, ombra sulla riva: bagliore rosso",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "t_tail_sweep"
+     ]
+    },
+    {
+     "id": "t_tail_sweep",
+     "name": "Tail sweep",
+     "damage": 20,
+     "poise_damage": 35,
+     "parryable": false,
+     "windup": 0.85,
+     "active": 0.5,
+     "recovery": 1.1,
+     "reach": 10.0,
+     "min_phase": 3,
+     "cooldown": 5,
+     "travel_speed": 0,
+     "hit_type": "blunt",
+     "tell": "la coda striscia sulla riva in un arco: bagliore rosso lungo tutta la coda",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "t_beach_charge",
+      "pausa"
+     ]
+    },
+    {
+     "id": "t_beach_charge",
+     "name": "Beach charge",
+     "damage": 30,
+     "poise_damage": 60,
+     "parryable": false,
+     "windup": 1.1,
+     "active": 0.9,
+     "recovery": 1.6,
+     "reach": 20.0,
+     "min_phase": 3,
+     "cooldown": 9,
+     "travel_speed": 10,
+     "hit_type": "pierce",
+     "tell": "si ritira nel bacino, poi un'onda si alza verso Wren: bagliore rosso; se Wren è sulle thin flats l'onda si spegne e il drago si incaglia",
+     "aim_cutoff": 0.45,
+     "defenses": [
+      "schivata",
+      "copertura piena"
+     ],
+     "next": [
+      "incaglio se thin flats, altrimenti immersione"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "id": "head",
+     "breakable": false,
+     "note": "punto debole dopo l'affondo"
+    },
+    {
+     "id": "breath_sacs",
+     "count": 2,
+     "breakable": true,
+     "hp": 60,
+     "effect": "la nebbia si dissolve per 20 s; Resolve -5% ciascuna; scrive la riga breath se manca"
+    },
+    {
+     "id": "tail",
+     "breakable": true,
+     "hp": 90,
+     "effect": "niente più tail sweep in fase 3"
+    }
+   ],
+   "tale_actions": [
+    {
+     "id": "strand",
+     "name": "L'incaglio sulle thin flats",
+     "trigger": "il drago entra nelle thin flats (110,95) inseguendo Wren o durante una beach charge",
+     "resolve_pct": -10,
+     "stun_s": 8.0,
+     "once": false,
+     "cooldown_s": 25,
+     "needs_line": null,
+     "effect": "postura rotta per 8 s (danno doppio): chi lo sa salta quasi tutta la fase 3",
+     "fact": "tarantasio_stranded",
+     "signpost": "riga drain: le thin flats sulla mappa"
+    },
+    {
+     "id": "open_sluices",
+     "name": "Le paratie di drenaggio (D-029)",
+     "trigger": "aprire le due paratie (60,195) e (-30,185) prima o durante lo scontro",
+     "resolve_pct": 0,
+     "stun_s": 0,
+     "once": true,
+     "needs_line": null,
+     "effect": "l'acqua cala di 0,4 m e le thin flats si allargano del 40%",
+     "fact": "sluices_opened",
+     "signpost": "riga drain"
+    },
+    {
+     "id": "smoke_braziers",
+     "name": "I bracieri di fumo di canna",
+     "trigger": "accendere un braciere sulle isole I1, I3, I5",
+     "resolve_pct": 0,
+     "stun_s": 0,
+     "once": false,
+     "effect": "disperde la nebbia in 12 m per 30 s",
+     "fact": null,
+     "signpost": "Pim dal perch: 'The yellow reeds!'"
+    }
+   ],
+   "offences": [],
+   "outcomes": [
+    {
+     "id": "catalogued",
+     "condition": "Resolve a zero sul banco di approdo e formula tenuta 2 s (s4_binding)",
+     "facts": {
+      "tarantasio_catalogued": true
+     },
+     "passage": "marsh_breath",
+     "passage_note": "non usabile nello slice"
+    },
+    {
+     "id": "fled",
+     "condition": "Wren sbiadisce",
+     "facts": {
+      "tarantasio_lost_hunt": true
+     },
+     "effect": "il drago torna nel bacino e recupera metà della Resolve persa; Wren riparte dalla sosta R3"
+    }
+   ],
+   "pending": [],
+   "traits": [
+    "swims"
+   ]
+  },
+  {
+   "id": "wild_man",
+   "way": "trial",
+   "disposition": "benevolent",
+   "size": "humanoid",
+   "arena": "S07_wild_mans_woods",
+   "page_as_found": "Wild.",
+   "lines": [],
+   "trial_steps": [
+    {
+     "id": "listen",
+     "text": "ascoltare senza parlare quando dice 'Stop there. Don't talk yet.' (parlare subito non chiude nulla, lo fa solo brontolare)"
+    },
+    {
+     "id": "track_deer",
+     "text": "seguire il cervo come insegna: guardare in basso, cercare l'acqua, cercare cosa è stato mangiato (Slice.teach tracking)"
+    },
+    {
+     "id": "read_kindly",
+     "text": "nel 4.5 scegliere: catalogarlo leggendo la sua pagina con gentilezza, oppure risparmiarlo mentendo al Redactor"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "catalogue",
+     "facts": {
+      "wild_man_choice": "catalogue"
+     }
+    },
+    {
+     "id": "spare",
+     "facts": {
+      "wild_man_choice": "spare"
+     }
+    }
+   ],
+   "pending": [
+    "La scelta nel 4.5 passa dal Redactor: la scena va riscritta quando la trama decide il ruolo della Cancelleria"
+   ]
+  }
+ ],
+ "simulation": {
+  "effective_dps": {
+   "hodag": 1.4,
+   "kappa": 1.2,
+   "tarantasio": 1.5
+  },
+  "note": "Resolve tolta al secondo in uno scontro vero: circa un colpo a segno ogni 6-8 secondi, con schivate, attese e riposizionamenti. Durante una postura rotta il giocatore colpisce di continuo a danno doppio, ma deve avvicinarsi: stun_dps vale circa metà del danno continuo raddoppiato.",
+  "tale_uses": {
+   "hodag": {
+    "trap_m01": 1,
+    "chop_stump": 2
+   },
+   "kappa_wrestle": {
+    "leave_cucumber": 1,
+    "dish_spill": 2
+   },
+   "tarantasio": {
+    "strand": 3,
+    "open_sluices": 1
+   }
+  },
+  "stun_bonus_s": {
+   "hodag": 3.5,
+   "tarantasio": 24.0
+  },
+  "targets": {
+   "tale_saves_min_pct": 40,
+   "minor_minutes": [
+    1,
+    3
+   ],
+   "boss_minutes": [
+    4,
+    9
+   ]
+  },
+  "stun_dps": 10.0
+ }
+}

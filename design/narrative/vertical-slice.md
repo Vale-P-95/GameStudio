@@ -23,7 +23,7 @@ Deve rispondere a quattro domande, e a nient’altro:
 | Personaggi | Pim, l’uomo selvatico, il Correttore in una scena | Lady Ilda diventa una lettera. Calla, Tessel e Master Bren non compaiono, salvo Tessel di sfuggita nel prologo |
 | Missioni | M-00 ridotta, M-01, M-02, M-04 | M-03, tutte le secondarie e di fazione |
 | Gesti | Catalogare | Annotare e riscrivere. Il finale del slice li lascia intravedere |
-| Poteri | Due Passi: hodag e kappa | Il Passo di Tarantasio può arrivare come premio finale, senza uso |
+| Poteri | Due Passage: hodag e kappa | Il Passage di Tarantasio può arrivare come premio finale, senza uso |
 | Bestiario | Tre pagine che si riempiono, più quella dell’uomo selvatico | Appunti, versioni diverse, inchiostro come risorsa |
 | Lettura alla sosta | Sì: è il salvataggio e costa poco | La pagina che si allenta se non la leggi |
 | Indizi del twist | I primi sei: pagina bianca, ricordo, sangue nero, “sai di libro”, pagina bianca dell’uomo selvatico, nome assente dai registri | Gli altri tre |
@@ -52,10 +52,10 @@ La trama regge a ogni livello di questa lista. Si taglia dall’alto, e ci si fe
 | 1 | Il Floe (capitolo 11) | L’akhlut e le righe tagliate da Calla | Niente da riparare: è già facoltativa. Calla consegna le righe a Scrivenhold |
 | 2 | Calla come personaggio | Il volto umano della Cancelleria | Le sue battute passano a un messo senza nome. Cade S-CA2 |
 | 3 | Le missioni di fazione F-01 e F-02 | Sfumature sulla fiducia | Resta solo F-03, che decide chi legge nel finale |
-| 4 | Una delle tre terre dell’atto II | Una terra e il suo Custode | L’atto II diventa di due terre obbligatorie. Consiglio di tenere Cedar Deep e le Eight Vales |
+| 4 | Una delle tre terre dell’atto II | Una terra e il suo Warden | L’atto II diventa di due terre obbligatorie. Consiglio di tenere Cedar Deep e le Eight Vales |
 | 5 | I Narrows (capitolo 10) | La prova collettiva del Bakunawa | La seconda riga dell’Autore cade davanti a un altro racconto. L’atto III diventa: ritorno a Stillmere, poi Scrivenhold |
 | 6 | Le secondarie, fino a una per terra | Colore | Tenere S-AQ1, la sorella di Pim, che regge un arco |
-| 7 | Le due versioni del racconto | La scelta in M-09 | Una versione sola per Custode |
+| 7 | Le due versioni del racconto | La scelta in M-09 | Una versione sola per Warden |
 
 Il gioco minimo che racconta ancora tutta la storia ha quattro luoghi: Stillmere, due terre dell’atto II e Scrivenhold. Tre atti, dieci capitoli, circa trenta creature.
 

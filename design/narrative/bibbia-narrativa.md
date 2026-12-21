@@ -62,7 +62,7 @@ La magia del mondo è poca e si paga sempre.
 | Annotare o riscrivere una pagina | Inchiostro vivo, che non si crea | Si recupera solo sciogliendo le correzioni del Correttore |
 | Riportare una creatura nel libro | Bisogna prima vincerla, convincerla o superare la sua prova | La formula funziona solo su una creatura che ha smesso di opporsi |
 | Scrivere una persona | La voce di chi scrive, per sempre | È successo due volte: l’Autore con sé stesso, la Compilatrice con il protagonista |
-| Portare un Passo | Nessuno in monete: ma più pagine tieni, più sei fatto d’inchiostro | La pioggia forte indebolisce chi è fatto d’inchiostro |
+| Portare un Passage | Nessuno in monete: ma più pagine tieni, più sei fatto d’inchiostro | La pioggia forte indebolisce chi è fatto d’inchiostro |
 
 Quello che l’inchiostro vivo **non può** fare, senza eccezioni:
 
@@ -84,9 +84,9 @@ La revisione ha segnalato troppi termini propri. Ne restano nove, da introdurre 
 | Inchiostro vivo | Ciò con cui le pagine sono scritte | Prologo |
 | Compilatrice | Chi scrive e legge il Bestiario. La maestra del protagonista | Prologo |
 | Cancelleria | L’impero di scrivani che governa le terre | Prologo |
-| Passo | Il potere che una creatura lascia al protagonista | Atto I |
+| Passage | Il potere che una creatura lascia al protagonista | Atto I |
 | Correttore | Il funzionario che riscrive le pagine togliendo righe | Fine atto I |
-| Custode | Una creatura legata a una terra, com’era prima del libro | Atto II |
+| Warden | Una creatura legata a una terra, com’era prima del libro | Atto II |
 | Voce | Chi legge il libro ad alta voce e lo tiene legato | Atto II |
 
 Termini tagliati o sostituiti:
@@ -100,7 +100,7 @@ Termini tagliati o sostituiti:
 | Note a margine | Appunti | Parola comune |
 | Creature corrette | Resta descrittivo, senza maiuscola | Non è un nome proprio |
 | Bound Lands | Resta come nome del mondo, usato di rado | Nel parlato si dice “le terre” |
-| Custode maggiore | “Il Custode” della terra | Ogni terra ne ha uno che conta per la storia |
+| Warden maggiore | “Il Warden” della terra | Ogni terra ne ha uno che conta per la storia |
 
 ## Come si vede una creatura: una forma sola
 
@@ -112,6 +112,8 @@ Deciso da Valerio il 21 dicembre 2026 (D-046). Sostituisce i tre gradi (D-045) e
 - **Le righe nere** stanno solo sulla pagina del libro. Sul corpo della creatura non si vede nulla.
 
 ## Il ruolo della Cancelleria
+
+> **Non approvato.** Valerio ha letto questa spiegazione il 21 dicembre 2026 e non gli piace: il ruolo della Cancelleria va ripensato da zero, o tolto. Le alternative sono in [macrotrame-alternative.md](macrotrame-alternative.md). Il testo qui sotto resta solo come riferimento di ciò che è stato scartato.
 
 1. **Chi è.** L’ufficio che tiene il Bestiario a Scrivenhold. Da secoli lega le creature nel libro e le tiene ferme leggendole.
 2. **Cosa ha fatto.** Non ha cambiato le creature. Ha tagliato le pagine fino al solo pericolo (“Burns.”, “Drowns.”, “Savage.”) e ha lasciato che la gente dimenticasse il resto. Chi vuole sapere come trattare una creatura deve chiedere alla Cancelleria: è così che comanda sulle terre.

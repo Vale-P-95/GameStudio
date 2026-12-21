@@ -17,7 +17,7 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Disciplina | Obbligatorie | Consigliate | Documenti da leggere prima |
 |---|---|---|---|
 | Trama e narrativa | `story-structure-game`, `quest-narrative-coherence` | `game-narrative`, `gd-narrative-design`, `design-plot-twist`, `character-design-narrative`, `pacing-and-the-player-journey`, `team-narrative` | `design/narrative/` (story-bible, trama, scaletta, personaggi), `docs/world-lore.md` |
-| Mondo e lore | `worldbuilding-and-lore` | `worldbuilding`, `ai-authored-content-coherence`, `consistency-check` | `docs/world-lore.md`, `design/narrative/bibbia-narrativa.md`, `design/registry/entities.yaml` |
+| Mondo e lore | `worldbuilding-and-lore`, `verifica-fonti` (miti, libri, date) | `worldbuilding`, `ai-authored-content-coherence`, `consistency-check` | `docs/world-lore.md`, `design/narrative/bibbia-narrativa.md`, `design/registry/entities.yaml` |
 | Missioni e quest | `quest-mission-design`, `quest-narrative-coherence` | `narrative-and-quest-design`, `game-quest-narrative-architect`, `godot-quest-system` (codice) | `design/narrative/missioni.md`, `docs/quest-registry.md` |
 | Dialoghi | `dialogue-manager` (addon installato) | `dialogue-systems`, `gd-narrative-design`, `localize` | `design/narrative/dialogue/`, `design/narrative/personaggi.md` |
 | Creature e bestiario | `design-fictional-creature` | `game-ai`, `game-bosses`, `worldbuilding-and-lore`, `asset-spec` | `design/bestiary/bestiario.md`, `design/narrative/regioni-e-creature.md` |
@@ -31,9 +31,9 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Test e QA | `godot-gdscript-headless-testing`, `smoke-check` | `qa-plan`, `test-helpers`, `regression-suite`, `playtest-report`, `bug-report`, `team-qa`, `webapp-testing` (prototipi web) | `docs/third-party/dev-tools.md` |
 | Audio | `audio-design` | `godot-audio`, `team-audio` | `design/art/art-direction.md` (tono) |
 | UI e UX | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review`, `team-ui`, `input-systems` | `design/ui-ux/` |
-| Coordinamento tra sessioni | `next-step`, `consistency-check` | `propagate-design-change`, `project-stage-detect`, `scope-check` | `docs/COORDINATION.md`, `docs/DECISIONS.md` |
-| Ispirazioni da altri giochi | `pacing-and-the-player-journey`, `game-bosses`, `godot-genre-open-world` (metodo) | `worldbuilding-and-lore`, `design-action-combat` | `docs/IDEAS.md` (registro delle idee: consultalo prima di lavorare sulla tua area) |
-| Produzione e piano | `next-step` | `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
+| Coordinamento tra sessioni | `next-step`, `consistency-check`, `stay-within-limits` (ondate di massimo 3 sessioni, stop al 95% del limite) | `propagate-design-change`, `project-stage-detect`, `scope-check` | `docs/COORDINATION.md`, `docs/DECISIONS.md` |
+| Ispirazioni da altri giochi | `analisi-giochi-riferimento` (procedura, scheda, anti-copia), `verifica-fonti`, `pacing-and-the-player-journey`, `game-bosses`, `godot-genre-open-world` (metodo) | `worldbuilding-and-lore`, `design-action-combat` | `docs/IDEAS.md` (registro delle idee: consultalo prima di lavorare sulla tua area) |
+| Produzione e piano | `next-step` | `stay-within-limits` (consumi e limite di 5 ore, vedi [PIANO-CONSUMI.md](PIANO-CONSUMI.md)), `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
 | Architettura e decisioni | `architecture-decision` (per ogni scelta tecnica) | `create-architecture`, `architecture-review`, `create-control-manifest`, `propagate-design-change`, `tech-debt` | `docs/decisions/`, `docs/architecture/` |
 | Prototipi | `prototype-fast` | `prototype`, `vertical-slice`, `game-loop` | `design/narrative/vertical-slice.md` |
 | Prestazioni | `performance-optimization` | `perf-profile`, `multithreading`, `blender-game-optimization`, `soak-test` | — |
@@ -108,6 +108,33 @@ Per un lavoro grande che tocca più ruoli, usa la skill `team-*` della disciplin
 - **Live ops**: `team-live-ops`.
 - **Generi diversi dal nostro**: `card-game`, `fps-shooter`, `platformer`, `puzzle`, `roguelike`, `tower-defense`, `visual-novel`, `game-jam`.
 - **Nomi vecchi** che rimandano ad altre skill: `help` (ora `next-step`), `settings` (ora `project-settings`), `changelog` (ora `write-changelog`).
+
+## Altre skill installate non ancora in tabella
+
+Sono nel framework CCGS o nei pacchetti Blender e non erano in nessuna riga della mappa. Usale quando il compito le richiama.
+
+| Skill | Quando |
+|---|---|
+| `start`, `onboard`, `adopt` | Prima sessione, nuovo contributore, controllo di un lavoro già avviato |
+| `brainstorm` | Cercare o cambiare un'idea di gioco |
+| `setup-engine` | Cambiare o aggiornare la versione di Godot (D-001: restare sulla 4.7.x) |
+| `review-all-gdds`, `content-audit` | Controllo incrociato tra GDD, o tra contenuti pianificati e fatti |
+| `bug-triage`, `test-setup`, `test-evidence-review`, `test-flakiness` | Gestione di bug e test |
+| `security-audit` | Prima di una build pubblica (salvataggi, input) |
+| `retrospective` | Fine di uno sprint o di una tornata di lavoro |
+| `reverse-document` | Scrivere un documento a partire dal codice |
+| `skill-test`, `skill-improve` | Controllare o migliorare una skill |
+| `engine-guide` | Confronti tra motori (il motore è deciso: Godot) |
+| `blender-addon-development`, `blender-simulation` | Add-on per Blender, tessuti e simulazioni (non servono allo slice) |
+
+## Skill mancanti segnalate
+
+- **Coordinamento tra sessioni.** Nessuna skill dice come tenere coerenti i documenti di più sessioni. Per ora la funzione la svolge [COORDINATION.md](COORDINATION.md); se serve ripeterla spesso conviene trasformarla in una skill.
+- **Controllo notturno di coerenza** (ID duplicati, file troncati, vecchi termini). Oggi è un elenco di comandi nel registro [ATTIVITA-NOTTE.md](ATTIVITA-NOTTE.md); uno script in `.claude/scripts/` lo renderebbe ripetibile.
+- **`art-bible`** (sessione art direction, 21/12/2026): non è stata eseguita perché richiede un brief di gioco che non esiste; manca un modello di brief che parta da `docs/pitch.md`.
+- **Traduzione dei testi di gioco** (italiano a inglese, con le voci dei personaggi): lo chiede il piano di localizzazione; la skill `localize` copre le stringhe, non la resa dei dialoghi.
+
+- **Misura dell'uso nelle sessioni cloud** (21/12/2026): `stay-within-limits` suggerisce `ccusage`, che legge i log locali e non funziona in cloud. Oggi il coordinatore legge lo stato del limite e il costo cumulato dai metadati delle sessioni; uno script che li riassuma per ondata renderebbe il controllo ripetibile.
 
 ## Manutenzione
 

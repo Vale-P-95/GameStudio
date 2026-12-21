@@ -6,6 +6,12 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_light_2.tres" id="4_1jrf6"]
 [ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_light_3.tres" id="5_chguq"]
 [ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="6_xjgug"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_heavy_followup.tres" id="7_follow"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_running.tres" id="8_run"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_air.tres" id="9_air"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_dodge_sweep.tres" id="10_sweep"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_counter.tres" id="11_counter"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/pole_page_strike.tres" id="12_page"]
 
 [resource]
 script = ExtResource("6_xjgug")
@@ -13,3 +19,9 @@ id = &"pole"
 display_name = "Pole"
 light_moves = Array[ExtResource("2_lsb5q")]([ExtResource("3_d03pv"), ExtResource("4_1jrf6"), ExtResource("5_chguq")])
 heavy_move = ExtResource("1_7uabs")
+heavy_followup_move = ExtResource("7_follow")
+running_move = ExtResource("8_run")
+air_move = ExtResource("9_air")
+dodge_move = ExtResource("10_sweep")
+counter_move = ExtResource("11_counter")
+page_strike_move = ExtResource("12_page")
