@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 7 · modelli 3D: 7 · immagini nel bestiario: 7.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 9 · modelli 3D: 9 · immagini nel bestiario: 9.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -38,14 +38,14 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Bake-danuki | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Basajaun | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Boitatá | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
-| Curupira | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
+| Curupira | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Diavolo delle pinete | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Eloko | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Homo salvadego | Foreste e giungle | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
 | Ḫumbaba | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Kalanoro | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Laumė | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
-| Leshy | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
+| Leshy | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Mapinguari | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Rakshasa | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Sasabonsam | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
