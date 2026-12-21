@@ -8,6 +8,7 @@ extends Node
 const VIEWS := {
 	"top": [Vector3(0, 1500, 0), Vector3(0, 0, 0), 40.0, "overcast"],
 	"village": [Vector3(-160, 28, 150), Vector3(-215, 3, 85), 70.0, "dawn_fog"],
+	"landing": [Vector3(-200, 16, 135), Vector3(-235, 6, 70), 62.0, "dawn_fog"],
 	"hodag": [Vector3(-380, 30, -120), Vector3(-425, 1, -178), 70.0, "morning_hodag"],
 	"ford": [Vector3(-20, 22, 392), Vector3(20, 0, 350), 70.0, "sunset_ford"],
 	"hollow": [Vector3(-190, 60, 60), Vector3(60, 0, -20), 70.0, "tarantasio"],
