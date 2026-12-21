@@ -93,6 +93,10 @@ extends Resource
 @export var ranged_weapon: Weapon
 ## Seconds after an attack during which the next input chains a combo.
 @export var combo_window: float = 0.35
+## Seconds an attack or dodge pressed while busy waits for Wren to be free.
+@export var input_buffer: float = 0.2
+## Last part of a light attack's recovery that moving the stick cuts short.
+@export_range(0.0, 1.0) var move_cancel_fraction: float = 0.34
 ## Forward push during an attack's windup, metres per second.
 @export var attack_lunge: float = 2.5
 @export var sling_projectile_speed: float = 28.0
