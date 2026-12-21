@@ -105,6 +105,9 @@ def main():
     ap.add_argument("--size", type=int, default=2048, help="lato del quadrato in uscita")
     ap.add_argument("--thr", type=float, default=28.0, help="distanza RGB dal fondo oltre cui un pixel è figura")
     ap.add_argument("--close", type=int, default=6, help="pixel di chiusura dei varchi nel contorno della sagoma")
+    ap.add_argument("--erode", type=int, default=5,
+                    help="pixel di cui stringere l'alfa (in uscita): il bordo antialias della figura porta il grigio del "
+                         "fondo, che proiettato fa puntini chiari sui ciuffi di pelo. 0 = sagoma intera")
     ap.add_argument("--min-gap", type=float, default=0.01, help="spazio vuoto minimo tra figure, frazione della larghezza")
     a = ap.parse_args()
 
@@ -141,6 +144,9 @@ def main():
         canvas = canvas.resize((a.size, a.size), Image.LANCZOS)
         alpha = alpha.resize((a.size, a.size), Image.LANCZOS)
         canvas.save(os.path.join(a.out, f"{name}.png"))
+        if a.erode > 0:
+            from PIL import ImageFilter
+            alpha = alpha.filter(ImageFilter.MinFilter(2 * a.erode + 1))
         rgba = canvas.copy()
         rgba.putalpha(alpha)
         rgba.save(os.path.join(a.out, f"{name}_rgba.png"))
