@@ -4,9 +4,9 @@ Fase 2 del piano di sviluppo: cinque personaggi principali, sei comprimari e le 
 
 ## Personaggi principali
 
-### Il protagonista
+### Il protagonista, Wren
 
-Apprendista della Compilatrice. Nome da decidere, aspetto scelto dal giocatore, storia fissa.
+Apprendista della Compilatrice. Si chiama **Wren** (D-017); sulla sua pagina il nome scritto dalla Compilatrice è **the Binder**. Storia fissa; l'aspetto è personalizzabile e quello di default è la variante H (D-047: volto A, abiti E con cappotto a metà coscia aperto in pannelli, sciarpa di G, niente mantellina). Nei testi si usano forme neutre finché non si decide se Wren ha pronomi fissi (glossario, incoerenza 6). Dove sotto si legge "il protagonista", è Wren.
 
 |  |  |
 | --- | --- |
@@ -65,7 +65,7 @@ Archivista della Cancelleria, guida degli Unbound. Figura grigia.
 
 |  |  |
 | --- | --- |
-| Desiderio | Riportare a casa il Custode della sua terra: viene dai Narrows, e il Custode è il Bakunawa |
+| Desiderio | Riportare a casa il Warden della sua terra: viene dai Narrows, e il Warden è il Bakunawa |
 | Paura | Aver fatto più danni di quelli che voleva riparare |
 | Segreto | Ha tagliato lei il filo della rilegatura. Nell’atto II scopre cosa è il protagonista |
 | Difetto | Agisce prima di capire |
@@ -133,7 +133,7 @@ L’homo salvadego del bestiario: vive solo nei boschi, conosce piante, animali 
 
 ### Master Bren, il vecchio archivista
 
-Custode dei registri dell’Archivio. Ha lavorato quarant’anni accanto alla Compilatrice.
+Warden dei registri dell’Archivio. Ha lavorato quarant’anni accanto alla Compilatrice.
 
 |  |  |
 | --- | --- |

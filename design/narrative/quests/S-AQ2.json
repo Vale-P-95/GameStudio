@@ -30,7 +30,7 @@
   "rewards": [
     {
       "type": "Narrative",
-      "description": "Passo di esplorazione, oppure appunti e un’alleata"
+      "description": "Passage di esplorazione, oppure appunti e un’alleata"
     }
   ],
   "isFailable": false,

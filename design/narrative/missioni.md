@@ -2,7 +2,7 @@
 
 Fase 5 del piano di sviluppo: 14 missioni principali, 3 di fazione e 17 secondarie, tutte allo stato di bozza. Seguono le regole delle skill sulle quest del repo: ogni missione principale o di fazione ha almeno due vie, ogni secondaria ha un motivo per esistere in quel momento e un dettaglio che si ricorda. In fondo c’è la verifica di coerenza e dei blocchi.
 
-Le ricompense non sono monete. Sono quattro: un **Passo** (potere), **inchiostro vivo** (per scrivere), **appunti** (righe che completano una pagina) e **oggetti del mestiere**. L’economia in monete non è ancora progettata.
+Le ricompense non sono monete. Sono quattro: un **Passage** (potere), **inchiostro vivo** (per scrivere), **appunti** (righe che completano una pagina) e **oggetti del mestiere**. L’economia in monete non è ancora progettata.
 
 ## Missioni principali
 
@@ -11,18 +11,18 @@ Una per capitolo della scaletta. Ognuna richiede di aver chiuso la precedente, s
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e le due vie | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
 | M-00 | L’ultima notte | main | Master Bren | Attraversare l’Archivio mentre il libro si sfalda. Si esce dalle sale o dai tetti | Il Bestiario vuoto | Nessuno |
-| M-01 | Il primo nome sulla pagina | main | Barcaioli di Stillmere | Riportare l’hodag. Scontro diretto, oppure trappola nel bosco tagliato | Passo dell’hodag | M-00 |
-| M-02 | Sai di libro | main | L’uomo selvatico | Fermare il kappa al guado. Con l’inchino del racconto, oppure con la lotta, che lui ama | Passo del kappa, tecniche di tracciamento | M-01 |
+| M-01 | Il primo nome sulla pagina | main | Barcaioli di Stillmere | Riportare l’hodag. Scontro diretto, oppure trappola nel bosco tagliato | Passage dell’hodag | M-00 |
+| M-02 | Sai di libro | main | L’uomo selvatico | Fermare il kappa al guado. Con l’inchino del racconto, oppure con la lotta, che lui ama | Passage del kappa, tecniche di tracciamento | M-01 |
 | M-03 | La guardia che non dorme | main | Lady Ilda | Scoprire cosa sorveglia le paludi. Affrontare il kelpie corretto, oppure prendergli la briglia e farlo obbedire | Prima scorta di inchiostro vivo | M-02 |
-| M-04 | Il drago del lago | main | Lady Ilda | Riportare Tarantasio. Scontro nel lago aperto, oppure attirarlo nelle acque basse. Poi la scelta sull’uomo selvatico | Passo di Tarantasio, tre piume del Simurgh | M-03 |
-| M-05 | Il guardiano dei cedri | main | Lord Halvard Fell | Fermare Ḫumbaba. Togliere il motivo della sua collera, oppure spegnere i sette splendori con la forza | Passo di Ḫumbaba, appunti | M-04 |
-| M-06 | Il ventre della pianura | main | Capifamiglia delle Piane | Fermare Khodumodumo e liberare gli inghiottiti. Scontro in campo aperto, oppure dall’interno dopo essersi fatti inghiottire | Passo di Khodumodumo | M-04 |
-| M-07 | Otto porte, otto tini | main | Old Tam e Old Edda | Salvare l’ultima figlia. Preparare gli otto tini del racconto, oppure affrontare il serpente sveglio | La lama trovata nella coda, Passo del serpente | M-04 |
+| M-04 | Il drago del lago | main | Lady Ilda | Riportare Tarantasio. Scontro nel lago aperto, oppure attirarlo nelle acque basse. Poi la scelta sull’uomo selvatico | Passage di Tarantasio, tre piume del Simurgh | M-03 |
+| M-05 | Il guardiano dei cedri | main | Lord Halvard Fell | Fermare Ḫumbaba. Togliere il motivo della sua collera, oppure spegnere i sette splendori con la forza | Passage di Ḫumbaba, appunti | M-04 |
+| M-06 | Il ventre della pianura | main | Capifamiglia delle Piane | Fermare Khodumodumo e liberare gli inghiottiti. Scontro in campo aperto, oppure dall’interno dopo essersi fatti inghiottire | Passage di Khodumodumo | M-04 |
+| M-07 | Otto porte, otto tini | main | Old Tam e Old Edda | Salvare l’ultima figlia. Preparare gli otto tini del racconto, oppure affrontare il serpente sveglio | La lama trovata nella coda, Passage del serpente | M-04 |
 | M-08 | La brutta copia | main | Il Simurgh | Raggiungere Pulpwater Mill. Con le chiavi di Master Bren, oppure dal canale del mulino | Riscrivere. La scheda del personaggio si rivela | Due tra M-05, M-06, M-07 |
-| M-09 | Le prime righe | main | Pim | Riscrivere la pagina di Tarantasio scegliendo una delle due versioni | Forma piena del Passo di Tarantasio | M-08 |
-| M-10 | La luna inghiottita | main | Capi delle due rive | Far sputare la luna al Bakunawa. Convincere le due rive a fare rumore insieme, oppure far costruire i tamburi ai menehune in una notte | Passo del Bakunawa | M-09 |
-| M-11 | Tracce sul ghiaccio | main | Cacciatori del Floe | Raggiungere l’akhlut. Seguirlo a terra e in mare con gli appunti giusti, oppure aspettarlo dove riemerge | Passo dell’akhlut, righe tagliate da Calla | M-09 |
-| M-12 | Alle porte di Scrivenhold | main | Tessel, oppure Master Bren | Entrare a Scrivenhold e fermare il nue. Passare dai lamassu con una pagina intera in mano, oppure dai cunicoli del munaciello | Passo del nue | M-10 |
+| M-09 | Le prime righe | main | Pim | Riscrivere la pagina di Tarantasio scegliendo una delle due versioni | Forma piena del Passage di Tarantasio | M-08 |
+| M-10 | La luna inghiottita | main | Capi delle due rive | Far sputare la luna al Bakunawa. Convincere le due rive a fare rumore insieme, oppure far costruire i tamburi ai menehune in una notte | Passage del Bakunawa | M-09 |
+| M-11 | Tracce sul ghiaccio | main | Cacciatori del Floe | Raggiungere l’akhlut. Seguirlo a terra e in mare con gli appunti giusti, oppure aspettarlo dove riemerge | Passage dell’akhlut, righe tagliate da Calla | M-09 |
+| M-12 | Alle porte di Scrivenhold | main | Tessel, oppure Master Bren | Entrare a Scrivenhold e fermare il nue. Passare dai lamassu con una pagina intera in mano, oppure dai cunicoli del munaciello | Passage del nue | M-10 |
 | M-13 | La prima pagina e l’ultima riga | main | Nessuno | Riscrivere l’Autore riga per riga, fermare il nunda, scrivere l’ultima riga | Il finale | M-12 |
 
 ## Missioni di fazione
@@ -45,7 +45,7 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
 | S-AQ1 | La sorella di Pim | chain | Pim | Scoprire cosa è successo alla sorella sparita nell’acqua ferma. Le tracce portano a una rusalka: si placa con stoffe e ghirlande, e Pim le porta la sua | Appunti sulla rusalka, la versione della nonna per M-09 | M-03 |
-| S-AQ2 | Il nome dell’anguana | side | Le lavandaie | Qualcuno vuole sapere chi canta di notte al torrente. L’anguana teme che il suo nome venga svelato. Svelarlo riempie la pagina e lei se ne va. Tacere la fa restare, e insegna | Passo di esplorazione, oppure appunti e un’alleata | M-02 |
+| S-AQ2 | Il nome dell’anguana | side | Le lavandaie | Qualcuno vuole sapere chi canta di notte al torrente. L’anguana teme che il suo nome venga svelato. Svelarlo riempie la pagina e lei se ne va. Tacere la fa restare, e insegna | Passage di esplorazione, oppure appunti e un’alleata | M-02 |
 | S-AQ3 | Latte e segreti | side | I pastori | Hanno offeso l’uomo selvatico, che non insegna più a lavorare il latte. Riparare l’offesa | Tracciamento migliorato | M-02 |
 
 ### Cedar Deep
@@ -53,7 +53,7 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
 | S-BO1 | Lacrime nel sacco | discovery | Un cacciatore | Catturare lo squonk. Non si può: nel sacco restano solo lacrime. La pagina resta con una riga sola, e va bene così | Appunti | M-05 iniziata |
-| S-BO2 | L’offerta al leshy | side | La moglie di un boscaiolo | Ritrovare boscaioli che girano in tondo da giorni. Il leshy protegge chi gli lascia un’offerta | Passo del leshy | M-05 iniziata |
+| S-BO2 | L’offerta al leshy | side | La moglie di un boscaiolo | Ritrovare boscaioli che girano in tondo da giorni. Il leshy protegge chi gli lascia un’offerta | Passage del leshy | M-05 iniziata |
 | S-BO3 | La perla della volpe | side | Un mercante ingannato | Ritrovare una perla. È della volpe a nove code, che senza perde il suo potere e mette alla prova chi gliela riporta | Appunti, un oggetto del mestiere | M-05 iniziata |
 
 ### Le Hollow Plains
@@ -61,7 +61,7 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
 | S-PI1 | Il corno che giudica | side | Due famiglie in lite | Si contendono un campo di gente inghiottita. L’haetae colpisce il colpevole e risparmia l’innocente: il giocatore raccoglie le prove e lo porta alla disputa | Appunti, fiducia dei capifamiglia | M-06 iniziata |
-| S-PI2 | Lo specchio e la donnola | side | Un contadino | Un basilisco brucia l’erba e spacca le pietre. Teme la donnola e il proprio riflesso: lo specchio lo ferma dov’è, in mezzo al campo; la donnola lo scaccia nel campo del vicino. Il giocatore sceglie quale campo resta bruciato | Passo del basilisco | M-06 iniziata |
+| S-PI2 | Lo specchio e la donnola | side | Un contadino | Un basilisco brucia l’erba e spacca le pietre. Teme la donnola e il proprio riflesso: lo specchio lo ferma dov’è, in mezzo al campo; la donnola lo scaccia nel campo del vicino. Il giocatore sceglie quale campo resta bruciato | Passage del basilisco | M-06 iniziata |
 
 ### Le Eight Vales
 
@@ -74,14 +74,14 @@ Due o tre per terra. Nessuna è necessaria per finire la storia.
 
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
-| S-ST1 | La pelle nascosta | side | Una donna del porto | È una selkie: qualcuno le ha nascosto la pelle e non può tornare in mare. Trovarla e decidere a chi darla | Passo della selkie | M-10 iniziata |
+| S-ST1 | La pelle nascosta | side | Una donna del porto | È una selkie: qualcuno le ha nascosto la pelle e non può tornare in mare. Trovarla e decidere a chi darla | Passage della selkie | M-10 iniziata |
 | S-ST2 | Costruito in una notte | timed | Un vecchio pescatore | I menehune costruiscono una peschiera in una notte in cambio di gamberi. Bisogna portarli prima dell’alba | Aiuto dei menehune per M-10 | M-10 iniziata |
 
 ### Il Floe
 
 | ID | Nome | Tipo | Chi la dà | Cosa chiede e come si risolve | Ricompensa | Prerequisiti |
 | --- | --- | --- | --- | --- | --- | --- |
-| S-BA1 | La risata nel vento | escort | Un cacciatore | Accompagnare chi deve viaggiare solo nel gelo. Una risatina annuncia il mahaha | Passo del mahaha | M-11 iniziata |
+| S-BA1 | La risata nel vento | escort | Un cacciatore | Accompagnare chi deve viaggiare solo nel gelo. Una risatina annuncia il mahaha | Passage del mahaha | M-11 iniziata |
 | S-BA2 | Più furbo dello stallo | side | Una famiglia assediata | Il gigante è collerico e poco sveglio: si lascia ingannare da chi è più astuto | Appunti, un oggetto del mestiere | M-11 iniziata |
 | S-CA2 | I sogni di un copista | side | Calla | Nel riparo, di notte, Calla chiama il baku per i suoi incubi. Chiamato troppo spesso mangia anche speranze e desideri: convincerla a smettere, oppure lasciarla dormire | Fiducia di Calla: è ciò che le fa aprire l’astuccio | M-11 iniziata, F-01 |
 
@@ -114,7 +114,7 @@ Controlli fatti a mano, sulle liste di verifica delle skill `quest-narrative-coh
 | Ogni missione nomina un luogo, un personaggio o una creatura già nel canone | Sì. Nessuna creatura fuori dal bestiario |
 | Nessun personaggio dà missioni in due luoghi nello stesso momento | Sì. Tessel e Calla si spostano con la storia, una terra alla volta |
 | Nessuna creatura agisce contro la sua scheda | Sì. Le soluzioni vengono dal comportamento scritto nel bestiario |
-| Le ricompense non gonfiano un’economia | Nessuna moneta. Passi e appunti sono unici per creatura |
+| Le ricompense non gonfiano un’economia | Nessuna moneta. Passage e appunti sono unici per creatura |
 | I tipi di missione variano | Ogni terra mescola almeno due tipi diversi. A Stillmere e a Cedar Deep due secondarie sono dello stesso tipo: da variare in scrittura |
 
 ### Blocchi possibili e come sono evitati
@@ -175,7 +175,7 @@ Correzioni fatte dopo la verifica:
 Dettaglio e ragioni in [missioni-come-storie.md](missioni-come-storie.md). Le tabelle qui sopra sono già aggiornate.
 
 - **Nuove missioni di fazione:** F-04 Ciò che torna, F-05 Pagine nulle, F-07 Il conto. Ogni fazione ha ora un arco in tre tempi.
-- **S-X1 Il primo testimone** (discovery, una tappa per terra, nessuna obbligatoria): vicino alla sorgente di ogni Custode c’è la testimonianza più antica del suo racconto. Chi le dà: nessuno, si trova. Ricompensa: una riga che nessun altro ha. Prerequisito: M-01. Si chiude a Scrivenhold, dove il primo testimone era l’Autore.
+- **S-X1 Il primo testimone** (discovery, una tappa per terra, nessuna obbligatoria): vicino alla sorgente di ogni Warden c’è la testimonianza più antica del suo racconto. Chi le dà: nessuno, si trova. Ricompensa: una riga che nessun altro ha. Prerequisito: M-01. Si chiude a Scrivenhold, dove il primo testimone era l’Autore.
 - **S-CA2** si gioca sul Floe, non a Scrivenhold.
 - **S-ST3 è tolta**: la scelta tra i sei rematori e il carico è già una scena di M-10.
 - **S-PI2** ha un costo: lo specchio o la donnola lasciano bruciato un campo diverso.

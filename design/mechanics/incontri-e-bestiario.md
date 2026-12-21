@@ -115,7 +115,7 @@ Due esiti veri (I-54): inchino o lotta. Entrambi riportano il kappa sulla pagina
 
 ## 4. Tarantasio: il grande scontro
 
-Arena S10 The Hollow, ellisse 340 × 280 m: bacino profondo, scarpata, piattaforma di acque basse, thin flats (110, 95), banco di approdo (150, 128), 7 isole di canne verdi, 5 di canne gialle, 4 relitti come coperture piene, 3 bracieri di fumo, 8 pali d'ormeggio. Sosta R3 al perch di Pim. Resolve 480, postura 200, pelle coriacea, difesa 15. Chiede **entrambi i verbi**: parare (fase 1) e usare il racconto (fase 3).
+Arena S10 The Sink, ellisse 340 × 280 m: bacino profondo, scarpata, piattaforma di acque basse, thin flats (110, 95), banco di approdo (150, 128), 7 isole di canne verdi, 5 di canne gialle, 4 relitti come coperture piene, 3 bracieri di fumo, 8 pali d'ormeggio. Sosta R3 al perch di Pim. Resolve 480, postura 200, pelle coriacea, difesa 15. Chiede **entrambi i verbi**: parare (fase 1) e usare il racconto (fase 3).
 
 **Cambio di fase:** il cambio di fase scatta solo alla fine dell'azione in corso, con un'immersione di 3 s nel bacino profondo (finestra di respiro per il giocatore).
 

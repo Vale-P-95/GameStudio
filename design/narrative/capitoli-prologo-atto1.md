@@ -56,7 +56,7 @@ Stillmere · circa il 5% · competenza: “so fare questo mestiere”
 3. **1-3.** Pim, dieci anni circa, si offre come guida. Il giocatore sceglie se farsi mostrare le tracce oppure cercarle da solo con Pim che segue.
 4. **1-4.** Tre osservazioni nei Cut Woods: le impronte con le spine, l’odore, il muggito da lontano. Ognuna aggiunge una riga in inchiostro comune alla pagina.
 5. **1-5.** Lo scontro nella radura. Al primo colpo subito Wren sanguina nero, e non ci fa caso. Indizio 3. Pim sì, e non dice niente.
-6. **1-6.** L’hodag a terra. Wren pronuncia la formula e la creatura torna sulla pagina. Primo Passo: Bellow.
+6. **1-6.** L’hodag a terra. Wren pronuncia la formula e la creatura torna sulla pagina. Primo Passage: Bellow.
 7. **1-7.** Sera al fuoco. Wren legge la pagina ad alta voce per tenerla legata. Pim ascolta e osserva che tre parole sono poche: sua nonna ne racconta dieci volte tante.
 
 | Voce | Contenuto |
@@ -64,7 +64,7 @@ Stillmere · circa il 5% · competenza: “so fare questo mestiere”
 | Scelte | Pim mostra le tracce oppure segue. Cambia come Pim parla di Wren, qui e nel capitolo 8 (il ritorno) |
 | Si semina | Il sangue nero. Le pagine corte contro quello che la gente racconta. La nonna di Pim. L’ordinanza sui gatti |
 | Si raccoglie | L’ordine del prologo |
-| Il giocatore impara | Il ciclo intero di una caccia, la formula, il Passo, la lettura alla sosta |
+| Il giocatore impara | Il ciclo intero di una caccia, la formula, il Passage, la lettura alla sosta |
 | Missioni | M-01 |
 | Aggancio | Un mandriano arriva al fuoco: qualcosa gli annega le bestie al guado. E nei boschi sopra c’è “quello peloso”, che è meglio non offendere |
 
@@ -86,7 +86,7 @@ Stillmere · circa il 5% · curiosità, primo dubbio
 2. **2-2.** Gli insegna a seguire le tracce: guardare in basso, cercare l’acqua, cercare cosa è stato mangiato. Prima vedere dove beve, poi decidere se è cattiva.
 3. **2-3.** Per curiosità sfoglia il Bestiario e si ferma su una pagina: bianca come il latte. Crede sia la sua e si offende. Era quella di Wren. Indizio 5. Il giocatore può dirgli cosa c’è scritto sulla sua vera pagina, una parola sola, oppure tacere.
 4. **2-4.** Al guado il mandriano mostra le bestie annegate. La pagina del kappa ha una parola. I barcaioli sanno dell’inchino.
-5. **2-5.** Il kappa. Il giocatore lo vince con un inchino oppure lottando nel guado. Con l’inchino è la prima creatura riportata senza combattere. Secondo Passo: River grip.
+5. **2-5.** Il kappa. Il giocatore lo vince con un inchino oppure lottando nel guado. Con l’inchino è la prima creatura riportata senza combattere. Secondo Passage: River grip.
 6. **2-6.** Sera. Wren si accorge che la soluzione non era nella pagina ma in bocca a un mandriano.
 
 | Voce | Contenuto |
@@ -139,7 +139,7 @@ Stillmere · circa il 6% · trionfo, poi gelo
 | --- | --- |
 | Obiettivo del giocatore | Affrontare Tarantasio |
 | Posta in gioco | La febbre nei villaggi e il diritto di Lady Ilda. Per Wren: la prima volta che obbedire gli costa |
-| Luoghi | Il fuoco del villaggio, Shore Road e Bone Shrine, The Hollow, The Landing |
+| Luoghi | Il fuoco del villaggio, Shore Road e Bone Shrine, The Sink, The Landing |
 | Chi c’è | Wren, Pim, la nonna, l’uomo selvatico, il Correttore Ostrand, Calla, il Simurgh |
 | Creatura e racconto | Tarantasio. La pagina dice “Devours. Fouls the air. Kill.” Il racconto intero: per secoli tenne il lago, il suo fiato porta la febbre, teme chi prosciuga le paludi, qualcuno lo fermò e poi il lago si ritirò nella terra. Due versioni su chi lo fermò |
 
@@ -147,7 +147,7 @@ Stillmere · circa il 6% · trionfo, poi gelo
 
 1. **4-1.** Pim racconta la versione della nonna. Wren ascolta e non può scriverla: sa solo catalogare. È la prima volta che il giocatore vuole un verbo che non ha.
 2. **4-2.** Preparazione: le canne ingiallite, il fiato, le acque basse dove il drago è più lento. Al santuario, una costola grande come una barca.
-3. **4-3.** Il grande scontro nel lago. Tarantasio torna sulla pagina. Terzo Passo: Marsh breath. Il villaggio festeggia.
+3. **4-3.** Il grande scontro nel lago. Tarantasio torna sulla pagina. Terzo Passage: Marsh breath. Il villaggio festeggia.
 4. **4-4.** La sera stessa una chiatta della Cancelleria attracca all’approdo. Ostrand, cortese, controlla il registro del personale dell’Archivio: l’apprendista non c’è. Indizio 6. Calla, alle sue spalle, annota.
 5. **4-5.** Ostrand sfoglia il Bestiario e si ferma a lungo su una pagina che a Wren appare bianca. Dice solo che la Compilatrice aveva una bella mano.
 6. **4-6.** Poi corregge sul posto la pagina dell’hodag: quattro righe nere sulla pagina, un sigillo rosso sulla bestia. L’hodag è lo stesso di prima, ma ora gli obbedisce. La destina alla rocca di Lady Ilda, al posto del kelpie che Wren ha sciolto.

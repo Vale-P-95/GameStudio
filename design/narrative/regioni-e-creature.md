@@ -14,7 +14,7 @@ Fase 4 del piano di sviluppo: sette terre, una per ambiente del bestiario. Ognun
 | Il Floe | Terre gelate | La doppia natura | Akhlut | Inseguimento |
 | Scrivenhold | Città e notte | L’ordine che ammala | Nue, poi l’Autore | Combattimento, poi riscrittura |
 
-Ogni scheda qui sotto ha la stessa forma: il luogo, il conflitto, la pagina tagliata, il racconto intero, la soluzione e cosa cambia quando il Custode ritrova la sua pagina.
+Ogni scheda qui sotto ha la stessa forma: il luogo, il conflitto, la pagina tagliata, il racconto intero, la soluzione e cosa cambia quando il Warden ritrova la sua pagina.
 
 ## Stillmere
 

@@ -97,7 +97,7 @@ Il lago è un'ellisse di 660 × 480 m al centro. Circa metà (la parte nord) nel
 | Wild Man's Woods | (-380, 300), colline a +36 m | Boschi in salita. Più alto, asciutto, luce che filtra: contrasto con la palude | S |
 | The Ford | (20, 350) | Torrente Slow, mandriano, guado del kappa | S |
 | Shore Road e Bone Shrine | strada a sud del lago, santuario (150, 128) | Passaggio che introduce il lago e la costola | S |
-| The Hollow | ellisse (60, 10), 340 × 280 m | Arena di Tarantasio | S |
+| The Sink | ellisse (60, 10), 340 × 280 m | Arena di Tarantasio | S |
 | Wyrmcrest Crag e Keep Road | (430, -440) | Rocca di Lady Ilda. Nello slice solo sagoma lontana e causeway allagato chiuso | F |
 | North Reeds | (250, -230), (-120, -290) | Whisper Reeds (kelpie corretto, M-03), rifugio degli Unbound | F |
 | West Bog | (-515, -40) | Still Pool, rusalka (S-AQ1) | F |
@@ -136,7 +136,7 @@ Dopo il binding la scena `s4_redactor` parte con dissolvenza sul molo S04a, senz
 | Causeway dei barcaioli | Villaggio → santuario sul lato lago | Si attraversa una volta camminando; poi compare l'asse mancante |
 | **Barchino (punt)**, rotta `punt_lane` | Molo S04h → santuario S09f, 260 m (a piedi 440 m) | Traversal tipico di Stillmere (meccaniche): barca a pertica solo su canali e lago. Si prende dai barcaioli dopo la prima caccia. Mai obbligatorio: **P2, rimandabile dopo lo slice** (I-45), perché il livello non ne dipende |
 | Pontile S02 → binario delle canne | Ponte → pista del cervo | Libera dall'inizio, ma poco segnalata: premia chi esplora |
-| Posti di ormeggio (8) in The Hollow | Isole del lago | Richiedono **River grip** (Passo del kappa). Mai sul percorso critico |
+| Posti di ormeggio (8) in The Sink | Isole del lago | Richiedono **River grip** (Passage del kappa). Mai sul percorso critico |
 | Belvedere S07g | Collina a ovest | Facoltativo: primo sguardo su tutta la terra |
 
 ### 2.6 Punti di riposo (lettura a riposo = salvataggio)
@@ -154,12 +154,12 @@ Distanza massima tra due soste lungo il percorso critico: circa 520 m (da R1 a R
 
 ### 2.7 Gating morbido con i poteri
 
-Nel slice **nessun punto del percorso critico richiede un Passo**. Un Passo apre solo scorciatoie e segreti, così non esistono soft lock da potere mancante (regola della skill `level-design`: verificare l'ordine, non solo la connessione).
+Nel slice **nessun punto del percorso critico richiede un Passage**. Un Passage apre solo scorciatoie e segreti, così non esistono soft lock da potere mancante (regola della skill `level-design`: verificare l'ordine, non solo la connessione).
 
 | Potere (scheda del bestiario) | Quando arriva | Cosa apre nel livello |
 | --- | --- | --- |
 | **Bellow** (hodag): ruggito che stordisce e fa fuggire le creature piccole | Capitolo 1, dopo l'hodag | Stormi e nidi che bloccano sentieri minori nel Cut Woods e vicino al santuario: scacciarli rivela un testo di lore e una scorciatoia |
-| **River grip** (kappa): tira un nemico o se stessi sull'acqua, per tratti brevi | Capitolo 2 | I 8 pali d'ormeggio in The Hollow, un guado alternativo sullo Slow, due sassi-isola vicino al ponte |
+| **River grip** (kappa): tira un nemico o se stessi sull'acqua, per tratti brevi | Capitolo 2 | I 8 pali d'ormeggio in The Sink, un guado alternativo sullo Slow, due sassi-isola vicino al ponte |
 | **Marsh breath** (Tarantasio), non usabile nello slice | Dopo il boss | Gioco completo: attraversare banchi di nebbia da febbre che chiudono la strada della rocca |
 | **Tracciamento** (abilità, uomo selvatico) | Capitolo 2 | Tracce facoltative: tane, un nido, la via per S-AQ3 |
 
@@ -220,7 +220,7 @@ Le tre tracce sono tre luoghi in una sequenza da quasi-tutorial (circa 100 m uno
 | S08c Offering Ledge | Sasso piatto | Offerta di cetrioli | Spring cucumber |
 | S08d Cucumber Patch | Orto: 4-6 cetrioli da raccogliere | | |
 
-### 3.5 Shore Road, Bone Shrine, The Hollow
+### 3.5 Shore Road, Bone Shrine, The Sink
 
 | POI | Contenuto | Scena |
 | --- | --- | --- |
@@ -229,7 +229,7 @@ Le tre tracce sono tre luoghi in una sequenza da quasi-tutorial (circa 100 m uno
 | S09c Shrine Lantern (R3) e Pim's Perch | Pontile sicuro, sosta | `s4_pim_shout` |
 | S09d Bark Groves | Corteccia della febbre: gruppi vicino al villaggio e al santuario | Curativo |
 | S09e Keep Road Barrier | Causeway allagato con canne gialle, chiuso fino a M-03. Pilastro con "ONCE IS PROOF" e un serpent token caduto | Limite morbido |
-| S10 The Hollow | Arena | `s4_binding` |
+| S10 The Sink | Arena | `s4_binding` |
 
 ### 3.6 Missioni nel livello
 
@@ -280,7 +280,7 @@ Le piante sono in `stillmere_arenas.png`. Le misure dei mostri sono proposte coe
 | Sponda | Argine di 1,5 m sul lato sud: dà al kappa un posto dove scomparire dopo la lotta |
 | Oggetti | Sasso delle offerte (0, 332): lasciare un cetriolo accorcia la lotta (facoltativo) |
 
-### 4.3 Tarantasio: The Hollow (S10)
+### 4.3 Tarantasio: The Sink (S10)
 
 Il drago (circa 28 m di lunghezza, testa a 3 m sul pelo dell'acqua nei punti bassi). Le tre fasi sono quelle di `meccaniche-di-gioco.md`, una per riga della pagina ("Devours. Fouls the air. Kill."). Qui lo spazio che ogni fase chiede.
 
@@ -468,10 +468,10 @@ Ogni passo ha un controllo di fine e, quando cambia ciò che si vede, uno screen
 | 7 | Hodag: arena con le distanze del punto 4.1 e piste di carica. Sostituire il mostro con un cubo che carica | Si può girare attorno a un tronco e uscire da entrambi gli ingressi |
 | 8 | Boschi dell'uomo selvatico: sentiero, quercia, radura, pista del cervo con tappe | Si arriva al guado seguendo solo le tracce |
 | 9 | Guado e arena del kappa: ghiaia, pozze, sasso dell'inchino, argine | Inchino e lotta funzionano con un segnaposto |
-| 10 | The Hollow: terreno con bacino, isole, relitti, pali, canne gialle (Area3D di febbre). Tarantasio come segnaposto che si muove tra le zone | Le tre fasi hanno spazio; accessi e Perch di Pim raggiungibili |
+| 10 | The Sink: terreno con bacino, isole, relitti, pali, canne gialle (Area3D di febbre). Tarantasio come segnaposto che si muove tra le zone | Le tre fasi hanno spazio; accessi e Perch di Pim raggiungibili |
 | 11 | Preset di luce per i 12 momenti, nebbia, riposo che avanza al preset seguente, salvataggio alla sosta | Screenshot di ogni preset |
 | 12 | Passaggio prestazioni: profilo su GTX 1660 (o equivalente), rientro nei budget 5.5 | Profilo allegato |
-| 13 | Verifica del livello: raggiungibilità (nessun Passo richiesto sul percorso), uscite dalle arene, nessun punto che intrappoli, percorso giocato a freddo | Lista in `production/qa/` |
+| 13 | Verifica del livello: raggiungibilità (nessun Passage richiesto sul percorso), uscite dalle arene, nessun punto che intrappoli, percorso giocato a freddo | Lista in `production/qa/` |
 
 ### Stato del blockout (21 dicembre 2026)
 
@@ -528,7 +528,7 @@ Ancora aperti: velocità e salto veri (da misurare, passo 1 del blockout), quant
 
 ### Idee adottate da `docs/IDEAS.md`
 
-I-10 (il Warden si annuncia: sonoro che cala negli ultimi 80 m verso The Hollow), I-13 (3 props nuovi al villaggio dopo ogni creatura), I-14 (landmark verticale: la costola bianca, senza torri-mappa), I-26 (filo d'inchiostro nell'acqua lungo la pista del cervo), I-28 (lanterna d'inchiostro dorata a ogni sosta, visibile da 80 m). I-03 e I-15 (D-039) valgono già: i luoghi facoltativi si aprono con un appunto, la mappa mostra solo ciò che si è visto. I-20 (notte che aggiunge pagine) non vale nello slice (D-032).
+I-10 (il Warden si annuncia: sonoro che cala negli ultimi 80 m verso The Sink), I-13 (3 props nuovi al villaggio dopo ogni creatura), I-14 (landmark verticale: la costola bianca, senza torri-mappa), I-26 (filo d'inchiostro nell'acqua lungo la pista del cervo), I-28 (lanterna d'inchiostro dorata a ogni sosta, visibile da 80 m). I-03 e I-15 (D-039) valgono già: i luoghi facoltativi si aprono con un appunto, la mappa mostra solo ciò che si è visto. I-20 (notte che aggiunge pagine) non vale nello slice (D-032).
 
 ### Nuovo canone dalla trama (21 dicembre 2026)
 
@@ -538,7 +538,7 @@ I-10 (il Warden si annuncia: sonoro che cala negli ultimi 80 m verso The Hollow)
 ### Controllo di coerenza con registro e lore (`quest-narrative-coherence`)
 
 - **NPC liberi:** l'uomo selvatico dà M-02 e S-AQ3 in due momenti diversi nello stesso luogo, nessuna sovrapposizione. Pim regge S-AQ1 e M-09. Lady Ilda compare solo come lettera, quindi non occupa la rocca.
-- **Luoghi nuovi non ancora in `docs/world-lore.md`:** The Landing, Cut Woods, Wild Man's Woods, The Ford, Bone Shrine, The Hollow, North Reeds, West Bog, Mill Creek, Wyrmcrest Crag, torrente The Slow. Il mandriano del guado è un NPC nuovo già presente nello script. Non ho toccato `world-lore.md`: propongo di aggiungerli nella sezione Locations quando Valerio approva il livello.
+- **Luoghi nuovi non ancora in `docs/world-lore.md`:** The Landing, Cut Woods, Wild Man's Woods, The Ford, Bone Shrine, The Sink, North Reeds, West Bog, Mill Creek, Wyrmcrest Crag, torrente The Slow. Il mandriano del guado è un NPC nuovo già presente nello script. Non ho toccato `world-lore.md`: propongo di aggiungerli nella sezione Locations quando Valerio approva il livello.
 - **Ricompense:** il livello non introduce ricompense nuove. Gli oggetti raccoglibili sono già nel file di lore (cetrioli, corteccia della febbre, formaggio, serpent token).
 - **Nessuna contraddizione trovata** con motivazioni o cronologia. Gli unici punti da decidere sono i cinque conflitti qui sopra.
 
