@@ -5,7 +5,7 @@ extends Node3D
 ## Costruisce da codice un lago basso con canneti, capanne, una torre storta e un proxy del Bonnacon,
 ## e permette di accendere e spegnere i tre ingredienti dello stile per misurarne il costo.
 ##
-## Comandi: I e O contorno,
+## Comandi: I e O contorno, Q qualità alta/partenza,
 ## P grana di carta, M materiale del libro o materiale standard, B benchmark automatico,
 ## A e D ruotano la camera. Da riga di comando (dopo `--`): `--benchmark` esegue il benchmark e chiude, `--models` mostra (con `--focus=0..2` inquadra uno) hodag, kappa e Tarantasio al posto del proxy,
 ## `--screenshot=<file.png>` salva una immagine e chiude,
@@ -38,6 +38,9 @@ var _screenshot_wait: int = 0
 var _auto_orbit: bool = true
 var _bench_frames: int = BENCH_FRAMES
 var _show_models: bool = false
+var _env: Environment
+var _sun: DirectionalLight3D
+var _quality_high: bool = true
 var _cam_radius: float = 9.0
 var _cam_center: Vector3 = Vector3(0.0, 1.5, 4.0)
 
@@ -69,6 +72,8 @@ func _ready() -> void:
 			_screenshot_path = arg.get_slice("=", 1)
 			_screenshot_wait = 8
 			_auto_orbit = false
+		elif arg == "--quality=off":
+			_apply_quality(false)
 		elif arg.begins_with("--orbit="):
 			_orbit = float(arg.get_slice("=", 1))
 		elif arg.begins_with(BENCH_FRAMES_ARG):
@@ -97,10 +102,34 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match key.keycode:
 		KEY_I, KEY_O: _set_outline(not _outline_nodes[0].visible)
 		KEY_P: _post.visible = not _post.visible
+		KEY_Q: _apply_quality(not _quality_high)
 		KEY_M: _set_world_material(not (_styled_nodes[0].material_override is ShaderMaterial))
 		KEY_B: _start_benchmark()
 		KEY_A: _orbit -= 0.15
 		KEY_D: _orbit += 0.15
+
+
+## Livello di qualità grafica (D-026, aumento moderato del 21/12/2026). `high` = ombre morbide su atlas 4096,
+## MSAA 2x, anisotropico 8x, SSAO media e bagliore leggero sull'oro. `false` = valori di partenza (misurati il 20/12).
+## Misura: il benchmark confronta la configurazione 3 (partenza) con la 4 (qualità alta) sullo stesso percorso.
+func _apply_quality(high: bool) -> void:
+	_quality_high = high
+	RenderingServer.directional_shadow_atlas_set_size(4096 if high else 2048, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		RenderingServer.SHADOW_QUALITY_SOFT_HIGH if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	)
+	_sun.shadow_blur = 1.6 if high else 1.0
+	var vp: Viewport = get_viewport()
+	vp.msaa_3d = Viewport.MSAA_2X if high else Viewport.MSAA_DISABLED
+	vp.anisotropic_filtering_level = Viewport.ANISOTROPY_8X if high else Viewport.ANISOTROPY_DISABLED
+	_env.ssao_enabled = high
+	_env.ssao_radius = 1.2
+	_env.ssao_intensity = 1.4
+	_env.ssao_power = 1.6
+	_env.glow_enabled = high
+	_env.glow_intensity = 0.35
+	_env.glow_bloom = 0.0
+	_env.glow_hdr_threshold = 1.0
 
 
 func _set_outline(enabled: bool) -> void:
@@ -150,6 +179,7 @@ func _add_mesh(parent: Node3D, mesh: Mesh, color: Color, outlined: bool, pos: Ve
 
 func _build_environment() -> void:
 	var env: Environment = Environment.new()
+	_env = env
 	var sky_mat: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color("#a7b8b4")
 	sky_mat.sky_horizon_color = Color("#e7d9b8")
@@ -170,12 +200,14 @@ func _build_environment() -> void:
 	we.environment = env
 	add_child(we)
 	var sun: DirectionalLight3D = DirectionalLight3D.new()
+	_sun = sun
 	sun.rotation_degrees = Vector3(-28.0, 42.0, 0.0)
 	sun.light_color = Color("#ffe9c4")
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 90.0
 	add_child(sun)
+	_apply_quality(true)
 
 
 func _build_terrain() -> void:
@@ -378,8 +410,8 @@ func _build_post() -> void:
 	layer.add_child(_post)
 
 
-# Benchmark: quattro configurazioni, 600 fotogrammi ciascuna dopo 60 di riscaldamento (`--bench-frames=N` per cambiarli).
-# 0 materiale standard, 1 libro, 2 libro + contorno, 3 libro + contorno + grana di carta.
+# Benchmark: cinque configurazioni, 600 fotogrammi ciascuna dopo 60 di riscaldamento (`--bench-frames=N` per cambiarli).
+# 0 materiale standard, 1 libro, 2 libro + contorno, 3 libro + contorno + grana di carta, 4 = tutto più qualità alta (ombre morbide, MSAA 2x, SSAO, bagliore).
 func _start_benchmark() -> void:
 	_auto_orbit = false
 	_bench_results.clear()
@@ -393,6 +425,7 @@ func _enter_bench_config(config: int) -> void:
 	_set_world_material(config >= 1)
 	_set_outline(config >= 2)
 	_post.visible = config >= 3
+	_apply_quality(config >= 4)
 
 
 func _bench_step(delta: float) -> void:
@@ -407,9 +440,9 @@ func _bench_step(delta: float) -> void:
 	var total: float = 0.0
 	for s: float in _bench_samples:
 		total += s
-	var names: PackedStringArray = ["standard", "libro", "libro+contorno", "libro+contorno+carta"]
+	var names: PackedStringArray = ["standard", "libro", "libro+contorno", "libro+contorno+carta", "tutto + qualità alta"]
 	_bench_results.append("%-22s media %.2f ms  p95 %.2f ms" % [names[_bench_config], total / _bench_samples.size(), sorted[int(sorted.size() * 0.95)]])
-	if _bench_config < 3:
+	if _bench_config < 4:
 		_enter_bench_config(_bench_config + 1)
 		return
 	_bench_config = -1

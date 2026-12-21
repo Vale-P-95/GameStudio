@@ -330,3 +330,22 @@ Tre tavole in `assets/art/concept/environments/`: Cedar Deep (`cedar-deep.jpg`),
 ### Prop sparsi di Stillmere e Cedar Deep (21 dicembre)
 
 Cedro, canna e roccia low-poly (88, 27 e 20 triangoli) in `assets/art/3d/environments/props/`, modellati con `tools/blender/make_props.py` sul concept `assets/art/concept/environments/props-cedro-canna-roccia.jpg`. Sono forme di blockout rifinito, non gli asset finali (nessuna texture dipinta, nessun contorno). Le regole di spargimento stanno in `src/levels/*/data/*_dressing.json`.
+
+## Aumento moderato della qualità grafica (21/12/2026)
+
+Partenza misurata sulla GTX 1660 Super (1080p, libro + contorno + carta): 1,9-2,5 ms a frame, con il contorno quasi a costo zero. Il budget di frame è 16,6 ms (GPU 13), quindi c'è margine. Si spende una piccola parte di quel margine, non tutto, perché la scena reale (terreno, 40.000 canne, creature) costerà molto di più del test.
+
+**Cosa si accende** (`style_test.gd`, `_apply_quality`, tasto `Q`, `--quality=off` per la partenza):
+
+| Voce | Partenza | Qualità alta | Perché |
+| --- | --- | --- | --- |
+| Atlante ombre direzionali | 2048 | 4096 | Nello screenshot di Valerio i bordi delle ombre sono scalettati |
+| Filtro ombre | morbido basso, sfocatura 1,0 | morbido alto, sfocatura 1,6 | Ombre da acquerello, non da pixel |
+| MSAA 3D | spento | 2x | Bordi di canne e contorni a larghezza variabile |
+| Anisotropico | spento | 8x | Strade, passerelle e terreno visti di taglio |
+| SSAO | spento | media (raggio 1,2, intensità 1,4) | Dà peso a props e creature in una scena piatta, senza texture di ombra |
+| Bagliore | spento | leggero (0,35), soglia 1,0 | Solo emissivo (oro, fuochi): non sbianca la scena |
+
+Non si accende: SDFGI, SSR, nebbia volumetrica, ombre sulle luci omni (restano fuori budget, `stillmere-level-design.md` §5.5).
+
+**Misura** (protocollo `docs/tech/ottimizzazione-godot-gtx1660.md` §7): `godot --path . prototypes/art-style-test/style_test.tscn -- --benchmark` esegue ora cinque configurazioni da 600 fotogrammi; la quinta è "tutto + qualità alta" e il confronto utile è fra la quarta (partenza) e la quinta. Risultato in `user://style_benchmark.txt`. Soglie: la quinta deve restare entro +2 ms dalla quarta; se supera, taglio in ordine SSAO, bagliore, MSAA a spento, ombre 2048. **Misura su GPU reale da fare** (da questo ambiente non è possibile: render software).
