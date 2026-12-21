@@ -27,6 +27,23 @@ le ombre del concept e Blender ci aggiunge sopra la sua luce; barbe, pelo e rame
 - Controlla il risultato: quattro figure intere separate da spazio vuoto, stessa altezza, posa neutra identica, arti
   staccati, nessuna ombra portata, niente fumo, anelli o particelle. Se una vista è sbagliata, un solo ritocco con la
   tavola come riferimento; poi si segnala.
+- **Volto libero (regola di Valerio, 21/12/2026).** Il prompt contiene la clausola `FACE CLEAR` del modello in
+  §7 della guida: fronte, occhi, naso, guance e bocca liberi in ogni vista, capelli in poche ciocche spesse che partono
+  sopra l'attaccatura e cadono dietro le orecchie o ai lati, nessuna ciocca sottile, frangia o ricciolo davanti alla
+  pelle, sopracciglia come due masse morbide, barba che parte sotto gli zigomi. Dopo il ritaglio (passo 2) guarda i
+  primi piani della testa:
+
+  ```bash
+  python scripts/face_clear_check.py viste/<id>/front.png viste/<id>/left.png viste/<id>/back.png viste/<id>/right.png \
+    --out production/qa/evidence/creature-pipeline/<id>/volto_viste.jpg [--head 0.2]
+  ```
+
+  Se una ciocca attraversa il volto in una qualsiasi vista, un ritocco della tavola (tavola come riferimento, richiesta
+  esplicita di spostare quella ciocca) prima della base 3D: 2,5 crediti contro i 22 della base e le ore di Blender.
+  Lo script stampa `NON VALUTATO` ed esce con codice 2 se non trova una sagoma: allora il controllo non è fatto.
+  Perché: Hunyuan rifà le ciocche sottili davanti al viso come nastri staccati dalla pelle, la proiezione del passo 5
+  li colora come la pelle che hanno davanti e dalla camera di gioco, che guarda dall'alto e di lato, sembrano un velo
+  trasparente sul volto (basajaun e homo salvadego, PR 263).
 - Registra la tavola in `assets/ai-generated/AI_ASSET_LOG.md` con il prompt completo.
 
 ### 2. Ritaglio delle viste (locale, gratis)
@@ -53,6 +70,21 @@ il personaggio guarda a sinistra, quindi la camera sta alla sua sinistra (+X) ed
 - **Boss e creature di punta:** `hyper3d_rodin_v2_5_image_to_3d` con `tier: "Gen-2.5-High"`, `material: "PBR"`,
   `quality_mesh_option: "500K Triangle"`, `high_pack: true` (38 crediti, texture 4K senza luce cotta).
 - Regola del piano consumi: nessuna nuova base finché più di 2 aspettano Blender.
+
+### 3b. Controllo del volto sulla base (locale, gratis)
+
+Subito dopo la base e prima della proiezione:
+
+```bash
+python scripts/glb_face_preview.py base.glb --out production/qa/evidence/creature-pipeline/<id>/volto_base.jpg \
+  [--bot 0.8 --top 1.0]
+```
+
+Quattro primi piani della sola texture (fronte, 3/4, lato e dall'alto a 30°, l'angolo della camera di gioco), senza
+Blender né GPU. Cerca nastri o ciocche staccati davanti a occhi, naso, fronte e guance. Se ci sono, in Blender si tolgono
+dalla mesh (facce connesse che stanno davanti al volto, verifica dopo con la stessa anteprima) e i bordi dei capelli
+rimasti prendono il colore dei capelli, mai quello della pelle; poi si proietta. Con `NON VALUTATO` (codice 2: puntatore
+LFS, fascia vuota) il controllo non è fatto: correggi l'ingresso e rilancia.
 
 ### 4. Pipeline Blender
 
@@ -113,6 +145,8 @@ Quello che nel concept è fatto di ciocche o filamenti si rifà in geometria, no
   setup gratuito "Hair Cards from Curves" di Daniel Bystedt), texture delle ciocche dal colore proiettato;
 - pelo corto e fitto: shell fur in Godot (da verificare l'addon su Godot 4.7 prima di adottarlo);
 - rametti, foglie, corna sottili: parti separate (a mano o con `tripo_segment`) rifatte come mesh o card.
+- nessuna card o ciocca davanti al volto: barba e capelli si fermano ai bordi del viso come nel concept; una card che
+  passa sopra la pelle prende il colore dei capelli dalla radice, non quello proiettato sotto di lei.
 
 ### 7b. Occhi e parti staccabili
 
@@ -167,6 +201,8 @@ standard §4, affiancati al concept.
 | `scripts/guard_projection.py` | Python 3 con numpy e Pillow | Riporta la base Hunyuan dove la proiezione dipinge il materiale sbagliato |
 | `scripts/color_check.py` | Python 3 con numpy e Pillow | Confronta i colori di render e concept zona per zona (CIEDE2000) |
 | `scripts/prova_andata_ritorno.py` | Blender 5.3 | Verifica gli altri due su un oggetto di colore noto |
+| `scripts/face_clear_check.py` | Python 3 con numpy e Pillow | Primi piani della testa dalle viste, per il volto libero prima della base |
+| `scripts/glb_face_preview.py` | Python 3 con trimesh, numpy e Pillow | Primi piani della texture di una base GLB da quattro angoli, camera di gioco compresa |
 | `scripts/fix_roughness.py` | Python 3 con numpy e Pillow | Rialza la roughness quasi a 0 delle basi Hunyuan con un pavimento, anche per zona |
 
 Gli script emettono osservazioni, non verdetti (regola dei helper in `CLAUDE.md`).
