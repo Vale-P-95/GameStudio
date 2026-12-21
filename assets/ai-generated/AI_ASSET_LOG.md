@@ -99,3 +99,7 @@ Legenda colonne:
 
 | 2026-12-21 | The Landing, base 3D casa su palafitte (da concept B, vista 3/4) | Higgsfield hunyuan3d_v3_image_to_3d, job a082e1ba-4245-45d7-8046-b1e40e88f360, 11 crediti | base ~498k poligoni con texture, 0,62x0,8x0,84 (scala da fissare), file in `/mnt/project-files/environments/bases/` (non in git, 37 MB) | Da rifinire in Blender sul PC: retopologia, UV, texture 4K, contorno seppia sottile |
 | 2026-12-21 | The Landing, base 3D torre con lanterna | Higgsfield hunyuan3d_v3_image_to_3d, job dc603d73-3891-4d7e-bae7-a7c0e6b7dd97, 11 crediti | base ~500k poligoni con texture, file nella stessa cartella (33 MB) | Come sopra |
+
+| 2026-12-21 | The Landing, concept C (tavola: modulo molo, palo, barche di canne e della Cancelleria, falò, pietra, prop minori) | Higgsfield muse_image_2_0, job 071054f1-9ab3-4134-8156-3055e7355848, 0,25 crediti | `assets/art/concept/environments/stillmere-landing-molo-barche-sheet.jpg` | Prompt nel file `ambientazioni-the-landing-2026-12-21.md`, Concept C |
+
+| 2026-12-21 | Cedar Deep: concept Timber Yard, Watch Ridge, Great Cedars e tavola prop (4 immagini) | Higgsfield muse_image_2_0, job c4b5e33c-b3bc-4359-86b9-b11b0ef91a66, 6dc42535-cc39-404a-90a5-fca0c8d68025, df425770-41ec-42f2-a831-5b077dd5d5b6, 57e38081-e0a4-4b34-996e-0a17a95bab0d, 1 credito in tutto | `assets/art/concept/environments/cedar-deep-*-concept.jpg`, `cedar-deep-props-sheet.jpg` | Descrizione in `assets/ai-generated/prompts/ambientazioni-cedar-deep-2026-12-21.md`; nei Great Cedars i fuochi sono sei invece di sette |
