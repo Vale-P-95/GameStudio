@@ -27,6 +27,10 @@ const CLIPS := {
 	&"ledge": &"PickUp_Table",
 	&"slide": &"Crouch_Fwd",
 	&"climb": &"Push",
+	# Pole moveset stand-ins (PR C): thrusts, spins and overhead slams.
+	&"thrust": &"Punch_Jab",
+	&"spin": &"Spell_Simple_Shoot",
+	&"slam": &"Sword_Attack",
 }
 ## Clips that loop while their state lasts.
 const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push"]
@@ -159,7 +163,8 @@ func _on_landed(fall_speed: float) -> void:
 
 
 func _on_attack_started(attack: AttackData) -> void:
-	play_one_shot(&"attack", attack.total_time())
+	var id := attack.anim if CLIPS.has(attack.anim) else &"attack"
+	play_one_shot(id, attack.total_time())
 
 
 func _build_tree() -> void:

@@ -10,7 +10,15 @@ extends Resource
 @export var ranged := false
 ## Light attack chain, in combo order.
 @export var light_moves: Array[AttackData] = []
-## Heavy attack (charged by holding in the full design).
+## Heavy attack; charged by holding when its `charge_time` is above 0.
 @export var heavy_move: AttackData
+## Heavy right after a light (piano del moveset, mossa 15). Null: `heavy_move`.
+@export var heavy_followup_move: AttackData
+## Light while sprinting (mossa 16). Null: first light.
+@export var running_move: AttackData
+## Attack in the air, active until landing (mossa 17). Null: none.
+@export var air_move: AttackData
+## Light right after a dodge (mossa 18). Null: first light.
+@export var dodge_move: AttackData
 ## Base stamina per swing before the haft's weight.
 @export var base_stamina_cost: float = 10.0

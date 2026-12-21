@@ -53,7 +53,8 @@ func test_body_follows_dodge_and_attack() -> void:
 	await PhysicsTicks.run(self, 40)
 	_player.input.attack_light_pressed = true
 	await PhysicsTicks.run(self, 2)
-	assert_str(String(_animator.current)).is_equal("attack")
+	# The first pole light is a thrust (PR C moveset).
+	assert_str(String(_animator.current)).is_equal("thrust")
 
 
 func test_pole_rides_in_the_hand() -> void:
