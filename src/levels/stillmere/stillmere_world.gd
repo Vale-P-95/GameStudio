@@ -37,7 +37,8 @@ const CREATURE_SCENES := {
 	"tarantasio": "res://src/gameplay/creatures/tarantasio/tarantasio.tscn",
 }
 
-const PROP_STILT_HOUSE := "res://assets/art/3d/environments/props/prop_stilt_house.glb"
+const LANDING_DIR := "res://assets/art/3d/environments/landing/"
+const PROP_STILT_HOUSE := LANDING_DIR + "landing_stilt_house/landing_stilt_house.glb"
 const PROP_DRYING_RACK := "res://assets/art/3d/environments/props/prop_drying_rack.glb"
 const PROP_LOG_PILE := "res://assets/art/3d/environments/props/prop_log_pile.glb"
 
@@ -146,7 +147,7 @@ func _terrain_layers() -> Array:
 ## Stillmere builds the Landing and its three arenas here.
 func _build_level_content() -> void:
 	_build_village()
-	_build_landing_set()
+	LandingSet.build(self, landing_path)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -486,7 +487,8 @@ func _build_village() -> void:
 			PROP_STILT_HOUSE,
 			layout.poi_position(id),
 			yaw,
-			Vector3(minf(size.x, size.z), 5.5, maxf(size.x, size.z))
+			Vector3(minf(size.x, size.z), 5.5, maxf(size.x, size.z)),
+			true
 		)
 	_add_prop(
 		root,
@@ -506,44 +508,16 @@ func _build_village() -> void:
 	)
 
 
-## The Landing set pieces (pier, tower, boats) from `LANDING_PATH`. Entries use their glb when it
-## exists and a box placeholder otherwise, so the concept models drop in without code changes.
-func _build_landing_set() -> void:
-	if not FileAccess.file_exists(landing_path):
-		return
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(landing_path))
-	var root := Node3D.new()
-	root.name = "LandingSet"
-	add_child(root)
-	var pier: Dictionary = data["pier"]
-	var size_a: Array = pier["module_size"]
-	var module := Vector3(float(size_a[0]), float(size_a[1]), float(size_a[2]))
-	var start := layout.poi_position(String(pier["from_poi"]))
-	var yaw := deg_to_rad(float(pier["yaw_degrees"]))
-	var step := Vector3(sin(yaw), 0.0, cos(yaw)) * module.x
-	for i in int(pier["modules"]):
-		var pos := start + step * (float(i) + 0.5)
-		pos.y = float(pier["deck_y"]) - module.y * 0.5
-		var body := _add_solid(root, "PierModule%d" % i, pos, module, Color(0.55, 0.4, 0.28))
-		body.rotation.y = yaw
-	for entry: Dictionary in data["props"]:
-		var x := float(entry["x"])
-		var z := float(entry["z"])
-		var c: Array = entry["collider"]
-		_add_prop(
-			root,
-			String(entry["id"]),
-			String(entry["glb"]),
-			Vector3(x, height_at(x, z), z),
-			float(entry["yaw_degrees"]),
-			Vector3(float(c[0]), float(c[1]), float(c[2]))
-		)
-
-
 ## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;
 ## when the glb is missing a plain box of the collider size stands in.
 func _add_prop(
-	parent: Node3D, node_name: String, path: String, pos: Vector3, yaw: float, collider: Vector3
+	parent: Node3D,
+	node_name: String,
+	path: String,
+	pos: Vector3,
+	yaw: float,
+	collider: Vector3,
+	textured := false
 ) -> StaticBody3D:
 	var body := StaticBody3D.new()
 	body.name = node_name
@@ -559,11 +533,13 @@ func _add_prop(
 	if ResourceLoader.exists(path):
 		var model := (load(path) as PackedScene).instantiate()
 		body.add_child(model)
-		# The models are painted with vertex colours; the glb material does not read them.
-		var paint := StandardMaterial3D.new()
-		paint.vertex_color_use_as_albedo = true
-		for node in model.find_children("*", "MeshInstance3D", true, false):
-			(node as MeshInstance3D).material_override = paint
+		if not textured:
+			# The blockout models are painted with vertex colours; their glb material does
+			# not read them. Textured models (`textured` true) keep their own materials.
+			var paint := StandardMaterial3D.new()
+			paint.vertex_color_use_as_albedo = true
+			for node in model.find_children("*", "MeshInstance3D", true, false):
+				(node as MeshInstance3D).material_override = paint
 	else:
 		_add_box_mesh(body, collider, Color(0.55, 0.45, 0.35))
 	parent.add_child(body)
