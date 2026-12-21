@@ -18,7 +18,25 @@ signal landed(fall_speed: float)
 ## A melee attack began (every combo step), for animation and effects.
 signal attack_started(attack: AttackData)
 
-enum State { MOVE, DODGE, ATTACK, BLOCK, HURT, DEAD, FORMULA, SKID }
+## States after SKID are the traversal moves (piano del moveset, mosse 5-10):
+## VAULT and LEDGE drive the body along a path, CLIMB moves on a marked wall,
+## SLIDE runs low, ROLL and LAND_HARD follow a high fall.
+enum State {
+	MOVE,
+	DODGE,
+	ATTACK,
+	BLOCK,
+	HURT,
+	DEAD,
+	FORMULA,
+	SKID,
+	VAULT,
+	LEDGE,
+	SLIDE,
+	CLIMB,
+	ROLL,
+	LAND_HARD,
+}
 enum Queued { NONE, LIGHT, HEAVY }
 
 @export var stats: PlayerStats
@@ -29,6 +47,8 @@ var input := PlayerInput.new()
 ## Yaw the movement is relative to. Updated from the camera rig.
 var camera_yaw := 0.0
 var weapon_index := 0
+## Seconds of grip left on a long climb (I-47).
+var grip := 0.0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _coyote_left := 0.0
@@ -52,6 +72,18 @@ var _was_on_floor := true
 var _sprinting := false
 var _skid_dir := Vector3.ZERO
 var _last_yaw := 0.0
+var _air_peak_y := 0.0
+var _dodge_buffer_left := 0.0
+var _path_from := Vector3.ZERO
+var _path_to := Vector3.ZERO
+var _path_arc := 0.0
+var _path_time := 0.0
+var _path_exit_velocity := Vector3.ZERO
+var _slide_dir := Vector3.FORWARD
+var _slide_start_speed := 0.0
+var _climb_normal := Vector3.BACK
+var _climb_time := 0.0
+var _stand_height := 1.8
 
 @onready var stamina: StaminaComponent = $StaminaComponent
 @onready var health: HealthComponent = $HealthComponent
@@ -65,6 +97,7 @@ var _last_yaw := 0.0
 @onready var passage_caster: PassageCaster = get_node_or_null("PassageCaster")
 ## Animated body (mannequin); null keeps the placeholder capsule poses.
 @onready var body: Node3D = get_node_or_null("Visual/Body3D")
+@onready var body_shape: CollisionShape3D = $CollisionShape3D
 
 
 func _ready() -> void:
@@ -80,6 +113,11 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	hitbox.hit_confirmed.connect(_on_hit_confirmed)
 	_last_yaw = visual.rotation.y
+	# Own copy: the slide changes the capsule height.
+	body_shape.shape = body_shape.shape.duplicate()
+	_stand_height = (body_shape.shape as CapsuleShape3D).height
+	grip = stats.climb_grip
+	_air_peak_y = global_position.y
 	_mount_weapon()
 	equip(0)
 
@@ -91,6 +129,7 @@ func _physics_process(delta: float) -> void:
 		camera_yaw = camera_rig.yaw
 	_state_time += delta
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
+	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
 	if state != State.DEAD:
 		_handle_lock_on()
 	match state:
@@ -110,10 +149,21 @@ func _physics_process(delta: float) -> void:
 			_process_formula(delta)
 		State.SKID:
 			_process_skid(delta)
-	_apply_gravity(delta)
-	var fall_speed := -velocity.y
-	move_and_slide()
-	_check_landing(fall_speed)
+		State.VAULT, State.LEDGE:
+			_process_path(delta)
+		State.SLIDE:
+			_process_slide(delta)
+		State.CLIMB:
+			_process_climb(delta)
+		State.ROLL:
+			_process_roll(delta)
+		State.LAND_HARD:
+			_process_hard_landing(delta)
+	if state != State.VAULT and state != State.LEDGE:
+		_apply_gravity(delta)
+		var fall_speed := -velocity.y
+		move_and_slide()
+		_check_landing(fall_speed)
 	_update_lean(delta)
 	input.clear_presses()
 
@@ -243,6 +293,8 @@ func _process_move(delta: float) -> void:
 	_sprinting = sprinting
 	if camera_rig != null:
 		camera_rig.sprinting = sprinting
+	if _try_traversal(dir, on_floor):
+		return
 	if on_floor and moving and _should_skid(dir):
 		_skid_dir = dir.normalized()
 		_set_state(State.SKID)
@@ -259,7 +311,11 @@ func _process_move(delta: float) -> void:
 		_jump_buffer_left = 0.0
 		_coyote_left = 0.0
 	elif not on_floor:
+		if input.dodge_pressed:
+			_dodge_buffer_left = stats.landing_roll_buffer
 		return
+	elif input.dodge_pressed and sprinting and not lock_on.is_locked():
+		_start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
 	elif input.attack_light_pressed:
@@ -418,8 +474,13 @@ func _process_skid(delta: float) -> void:
 
 func _check_landing(fall_speed: float) -> void:
 	var on_floor := is_on_floor()
+	if state == State.CLIMB:
+		_air_peak_y = global_position.y
+	elif not on_floor:
+		_air_peak_y = global_position.y if _was_on_floor else maxf(_air_peak_y, global_position.y)
 	if on_floor and not _was_on_floor:
 		landed.emit(fall_speed)
+		_on_touchdown(_air_peak_y - global_position.y)
 		if fall_speed >= stats.heavy_landing_speed:
 			Feedback.emit(Feedback.Tier.MEDIUM, global_position, Feedback.DUST, 0.0)
 			_squash(Vector3(1.15, 0.82, 1.15))
@@ -504,7 +565,7 @@ func _fit_hitbox(reach: float) -> void:
 
 
 func _apply_gravity(delta: float) -> void:
-	if is_on_floor() and velocity.y <= 0.0:
+	if state == State.CLIMB or (is_on_floor() and velocity.y <= 0.0):
 		return
 	var scale := stats.fall_gravity_scale if velocity.y < 0.0 else 1.0
 	velocity.y -= _gravity * scale * delta
@@ -523,6 +584,12 @@ func _set_state(new_state: State) -> void:
 	if state == State.FORMULA and new_state != State.FORMULA:
 		_formula_target = null
 		formula_progress.emit(-1.0)
+	if state == State.SLIDE and new_state != State.SLIDE:
+		_set_body_height(_stand_height)
+	if state in [State.CLIMB, State.VAULT, State.LEDGE]:
+		# A fall is measured from where the traversal move ended.
+		_air_peak_y = global_position.y
+		_was_on_floor = false
 	state = new_state
 	_state_time = 0.0
 	state_changed.emit(state)
@@ -548,3 +615,244 @@ func _pay_sprint(delta: float) -> bool:
 	if stats.sprint_free_out_of_combat and not is_in_combat():
 		return true
 	return stamina.drain(stats.sprint_cost_per_second, delta)
+
+
+# --- Traversal (piano del moveset, mosse 5-10) -------------------------------
+
+
+## Vault, ledge grab or climb, if the terrain ahead allows one. Returns true
+## when a traversal move started.
+func _try_traversal(dir: Vector3, on_floor: bool) -> bool:
+	var moving := dir.length_squared() > 0.01
+	var wants_ledge := _jump_buffer_left > 0.0
+	if not moving and not wants_ledge:
+		return false
+	var ahead := dir.normalized() if moving else facing()
+	var obstacle := _scan(ahead)
+	if not obstacle.found:
+		return false
+	var into := -obstacle.normal
+	var facing_wall := ahead.dot(into) > 0.6
+	var feet := global_position
+	if wants_ledge and obstacle.has_top and facing_wall:
+		if obstacle.height > stats.vault_max_height and obstacle.height <= stats.ledge_max_height:
+			_jump_buffer_left = 0.0
+			_start_ledge(obstacle)
+			return true
+	if obstacle.climbable and facing_wall and moving:
+		var near := Vector2(obstacle.face_point.x - feet.x, obstacle.face_point.z - feet.z).length()
+		if near < 0.5 and (not obstacle.has_top or obstacle.height > stats.vault_max_height):
+			_start_climb(obstacle)
+			return true
+	var flat_speed := Vector3(velocity.x, 0.0, velocity.z).length()
+	if (
+		on_floor
+		and facing_wall
+		and obstacle.has_top
+		and obstacle.thin
+		and flat_speed >= stats.vault_min_speed
+		and obstacle.height >= stats.vault_min_height
+		and obstacle.height <= stats.vault_max_height
+	):
+		_start_vault(obstacle, flat_speed)
+		return true
+	return false
+
+
+func _scan(ahead: Vector3) -> TraversalProbe.Obstacle:
+	return TraversalProbe.scan(
+		get_world_3d().direct_space_state,
+		global_position,
+		ahead,
+		stats.traversal_reach,
+		stats.vault_max_depth,
+		collision_mask,
+		[get_rid()]
+	)
+
+
+## Mossa 6: hand on the obstacle, legs over, speed kept.
+func _start_vault(obstacle: TraversalProbe.Obstacle, speed: float) -> void:
+	var into := -obstacle.normal
+	var face := Vector3(obstacle.face_point.x, global_position.y, obstacle.face_point.z)
+	var landing := face + into * (stats.vault_max_depth + 0.45)
+	landing.y = _ground_height(landing, obstacle.top_point.y + 0.5, global_position.y)
+	visual.rotation.y = MovementMath.yaw_of(into)
+	var arc := obstacle.top_point.y + 0.25 - maxf(global_position.y, landing.y)
+	_start_path(landing, arc, stats.vault_time, into * speed)
+	_set_state(State.VAULT)
+
+
+## Mossa 7: grabs the edge and pulls up onto it.
+func _start_ledge(obstacle: TraversalProbe.Obstacle) -> void:
+	var into := -obstacle.normal
+	var top := obstacle.top_point + into * 0.35
+	visual.rotation.y = MovementMath.yaw_of(into)
+	_start_path(top, 0.0, stats.ledge_time, Vector3.ZERO)
+	Feedback.emit(Feedback.Tier.SMALL, obstacle.top_point, Feedback.DUST, 0.0)
+	_set_state(State.LEDGE)
+
+
+func _start_path(to: Vector3, arc: float, seconds: float, exit_velocity: Vector3) -> void:
+	_path_from = global_position
+	_path_to = to
+	_path_arc = maxf(arc, 0.0)
+	_path_time = seconds
+	_path_exit_velocity = exit_velocity
+	velocity = Vector3.ZERO
+
+
+## Moves the body along the vault arc or the ledge climb. Collision is off the
+## hook here: the sensors already checked the path.
+func _process_path(_delta: float) -> void:
+	var t := clampf(_state_time / _path_time, 0.0, 1.0)
+	global_position = path_point(_path_from, _path_to, _path_arc, t, state == State.LEDGE)
+	if t >= 1.0:
+		velocity = _path_exit_velocity
+		_set_state(State.MOVE)
+
+
+## Point at [param t] (0-1) of a traversal path. A vault is an arc of height
+## [param arc] over the straight line; a ledge climb rises first, then steps in.
+static func path_point(
+	from: Vector3, to: Vector3, arc: float, t: float, rise_first: bool
+) -> Vector3:
+	if rise_first:
+		var up := clampf(t / 0.6, 0.0, 1.0)
+		var across := clampf((t - 0.6) / 0.4, 0.0, 1.0)
+		var p := from.lerp(Vector3(to.x, from.y, to.z), across)
+		p.y = lerpf(from.y, to.y, up)
+		return p
+	var point := from.lerp(to, t)
+	point.y += arc * 4.0 * t * (1.0 - t)
+	return point
+
+
+func _ground_height(point: Vector3, from_y: float, fallback: float) -> float:
+	var query := PhysicsRayQueryParameters3D.create(
+		Vector3(point.x, from_y, point.z),
+		Vector3(point.x, fallback - 3.0, point.z),
+		collision_mask,
+		[get_rid()]
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.position.y if not hit.is_empty() else fallback
+
+
+## Mossa 8: from a sprint, drop low and slide.
+func _start_slide() -> void:
+	_slide_dir = facing()
+	_slide_dir.y = 0.0
+	_slide_dir = _slide_dir.normalized()
+	_slide_start_speed = maxf(Vector3(velocity.x, 0.0, velocity.z).length(), stats.walk_speed)
+	_set_body_height(stats.slide_height)
+	Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
+	_set_state(State.SLIDE)
+
+
+func _process_slide(_delta: float) -> void:
+	var t := clampf(_state_time / stats.slide_time, 0.0, 1.0)
+	var speed := lerpf(_slide_start_speed, stats.slide_end_speed, t)
+	velocity.x = _slide_dir.x * speed
+	velocity.z = _slide_dir.z * speed
+	var room := _has_headroom()
+	if input.jump_pressed and room and is_on_floor():
+		_set_state(State.MOVE)
+		velocity.y = stats.jump_velocity
+	elif t >= 1.0 and room:
+		_set_state(State.MOVE)
+
+
+func _has_headroom() -> bool:
+	return TraversalProbe.has_headroom(
+		get_world_3d().direct_space_state,
+		global_position,
+		_stand_height,
+		collision_mask,
+		[get_rid()]
+	)
+
+
+func _set_body_height(height: float) -> void:
+	var capsule := body_shape.shape as CapsuleShape3D
+	capsule.height = height
+	body_shape.position.y = height * 0.5
+
+
+## Mossa 10: climbs on surfaces marked for it (I-52).
+func _start_climb(obstacle: TraversalProbe.Obstacle) -> void:
+	_climb_normal = obstacle.normal
+	_climb_time = 0.0
+	visual.rotation.y = MovementMath.yaw_of(-_climb_normal)
+	velocity = Vector3.ZERO
+	_set_state(State.CLIMB)
+
+
+func _process_climb(delta: float) -> void:
+	_climb_time += delta
+	if is_resting_on_hold():
+		grip = minf(grip + stats.climb_grip_regen * delta, stats.climb_grip)
+	elif _climb_time > stats.climb_free_time:
+		grip = maxf(grip - delta, 0.0)
+	var right := (-_climb_normal).cross(Vector3.UP).normalized()
+	var climb_up := -input.move.y
+	velocity = (Vector3.UP * climb_up + right * input.move.x) * stats.climb_speed
+	velocity -= _climb_normal * 0.5
+	if input.jump_pressed:
+		velocity = _climb_normal * stats.climb_jump_back + Vector3.UP * stats.climb_jump_up
+		_set_state(State.MOVE)
+		return
+	if grip <= 0.0 or input.dodge_pressed:
+		velocity = _climb_normal
+		_set_state(State.MOVE)
+		return
+	var wall := _scan(-_climb_normal)
+	if wall.found and wall.has_top and wall.height <= stats.ledge_max_height and climb_up > 0.0:
+		_start_ledge(wall)
+	elif not wall.found or not wall.climbable:
+		_set_state(State.MOVE)
+	elif climb_up < 0.0 and is_on_floor():
+		_set_state(State.MOVE)
+
+
+## True while Wren overlaps a rest hold (an Area3D in group "climb_rest").
+func is_resting_on_hold() -> bool:
+	for node in get_tree().get_nodes_in_group(&"climb_rest"):
+		var area := node as Area3D
+		if area != null and area.overlaps_body(self):
+			return true
+	return false
+
+
+## Mossa 5: what a touchdown does after a fall of [param height] metres.
+func _on_touchdown(height: float) -> void:
+	if state == State.CLIMB:
+		return
+	grip = stats.climb_grip
+	if height > stats.fall_damage_height:
+		health.spend((height - stats.fall_damage_height) * stats.fall_damage_per_metre)
+	if state != State.MOVE or height < stats.roll_fall_height or health.current <= 0.0:
+		return
+	var dir := MovementMath.camera_relative(input.move, camera_yaw)
+	if dir.length_squared() > 0.01 or _dodge_buffer_left > 0.0:
+		_dodge_dir = dir.normalized() if dir.length_squared() > 0.01 else facing()
+		_dodge_buffer_left = 0.0
+		_set_state(State.ROLL)
+	else:
+		_set_state(State.LAND_HARD)
+
+
+func _process_roll(_delta: float) -> void:
+	var t := _state_time / stats.dodge_time
+	var speed := lerpf(stats.sprint_speed, stats.walk_speed, clampf(t, 0.0, 1.0))
+	velocity.x = _dodge_dir.x * speed
+	velocity.z = _dodge_dir.z * speed
+	if _state_time >= stats.dodge_time:
+		_set_state(State.MOVE)
+
+
+func _process_hard_landing(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, stats.acceleration * delta)
+	velocity.z = move_toward(velocity.z, 0.0, stats.acceleration * delta)
+	if _state_time >= stats.hard_landing_time:
+		_set_state(State.MOVE)

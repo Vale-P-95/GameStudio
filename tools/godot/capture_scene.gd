@@ -8,8 +8,18 @@
 ## move_stop, near_creature (puts Wren 6 m in front of the first Creature,
 ## facing it), close_creature (same, 2.2 m), yield_creature (Resolve to 0),
 ## interact (holds the formula button), bestiary (opens the book),
-## sprint, move_left, move_right, jump. The last frame of the sequence is the evidence screenshot.
+## sprint, move_left, move_right, jump, course_vault, course_slide, course_ledge,
+## course_climb (start spots on the traversal course).
+## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
+
+## Start spots on the traversal course, local to it.
+const COURSE_SPOTS := {
+	"course_vault": Vector3(0.0, 0.1, 14.0),
+	"course_slide": Vector3(0.0, 0.1, 1.5),
+	"course_ledge": Vector3(0.0, 0.1, -9.0),
+	"course_climb": Vector3(0.0, 0.1, -18.0),
+}
 
 var _player: Node
 var _steps: Dictionary[int, String] = {}
@@ -81,11 +91,23 @@ func _apply(action: String) -> void:
 		"move_stop":
 			input.move = Vector2.ZERO
 			input.block_held = false
+		"course_vault", "course_slide", "course_ledge", "course_climb":
+			_place_on_course(COURSE_SPOTS[action])
 
 
 func _first_creature() -> Node3D:
 	var creatures := root.find_children("*", "Creature", true, false)
 	return creatures[0] if not creatures.is_empty() else null
+
+
+## Puts Wren on the traversal course, facing along it (-Z).
+func _place_on_course(spot: Vector3) -> void:
+	var course := root.find_child("TraversalCourse", true, false) as Node3D
+	if course == null:
+		return
+	_player.global_position = course.global_position + spot
+	_player.get("visual").set("rotation", Vector3.ZERO)
+	_player.get("camera_rig").set("yaw", 0.0)
 
 
 func _place_near_creature(distance: float) -> void:
