@@ -76,10 +76,17 @@ jobs:
       - name: Cache dell'import Godot
         uses: actions/cache@v4
         with:
-          path: .godot
-          key: godot-import-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
+          # Le texture che Godot estrae dai .glb (embedded_image_handling=1) finiscono accanto al modello come
+          # <nome>_T_<materiale>.png, fuori da .godot e fuori da git. Con la sola .godot in cache il .glb risulta già
+          # importato, Godot non le riscrive e le scene non si caricano: vanno in cache insieme. v2 scarta le cache
+          # salvate senza di loro.
+          path: |
+            .godot
+            assets/**/*_T_*.png
+            assets/**/*_T_*.png.import
+          key: godot-import-v2-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
           restore-keys: |
-            godot-import-${{ runner.os }}-
+            godot-import-v2-${{ runner.os }}-
 
       - name: Import del progetto
         shell: bash
