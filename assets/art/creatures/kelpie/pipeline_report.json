@@ -1,0 +1,377 @@
+{
+ "id": "kelpie",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 8.2,
+   "result": {
+    "step": "prep",
+    "tris_raw": 199882,
+    "welded_verts": 43564,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-X",
+    "scale": 2.4257,
+    "height_total_m": 1.778,
+    "tris_high": 199882,
+    "dimensions_m": [
+     1.027,
+     0.277,
+     0.733
+    ],
+    "seconds": 5.9
+   }
+  },
+  "2_ritocco_1": {
+   "ok": true,
+   "seconds": 2.4,
+   "result": {
+    "spalla_y": -0.287,
+    "anca_y": 0.611,
+    "tronco_m": 0.898,
+    "allungamento_m": 0.18,
+    "lunghezza_nuova": 2.671
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 199882,
+    "tris_low": 93836,
+    "opposite_face_edges": 3641,
+    "protected_faces_before": 105177,
+    "ratio_protected": 0.4516,
+    "ratio_rest": 0.5016,
+    "edges": 140754,
+    "seconds": 1.9
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 10.5,
+   "result": {
+    "head_faces": 36608,
+    "scala_testa": 1.447,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 111.9,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.06557,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Kelpie_N.png",
+     "basecolor": "//..\\textures\\T_Kelpie_BC.png",
+     "roughness": "//..\\textures\\T_Kelpie_R.png",
+     "ao": "//..\\textures\\T_Kelpie_AO.png"
+    },
+    "saved": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\_work\\kelpie_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "material": "M_Kelpie",
+    "maps": {
+     "basecolor": "T_Kelpie_BC.png",
+     "roughness": "T_Kelpie_R.png",
+     "ao": "T_Kelpie_AO.png",
+     "normal": "T_Kelpie_N.png"
+    },
+    "assigned": [
+     "kelpie"
+    ],
+    "saved": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\_work\\kelpie_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Kelpie"
+    ],
+    "images": [
+     "//textures\\T_Kelpie_AO.png",
+     "//textures\\T_Kelpie_BC.png",
+     "//textures\\T_Kelpie_N.png",
+     "//textures\\T_Kelpie_R.png"
+    ],
+    "tris": 93836
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 5.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: kelpie (2 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": 0.0001,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "kelpie",
+      "tri_pairs": 2
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "kelpie": {
+      "verts": 46518,
+      "faces": 93836,
+      "tris": 93836,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.61,
+      "uv_coverage_pct": 5.0
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "kelpie": {
+      "LOD0": 93836,
+      "LOD1": 46918,
+      "LOD2": 18766
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 5.0,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie.glb",
+      "ok": true,
+      "kb": 34944.8,
+      "objects": [
+       "kelpie"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 93836,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.9,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie.glb",
+    "bytes": 35783488,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 93836,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.6711146,
+      2.6715497,
+      1.7782072
+     ],
+     "center_m": [
+      7.763504981994629e-05,
+      0.08974975347518921,
+      0.8891871395680937
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 93836,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.6711146,
+      2.6715497,
+      1.7782072
+     ],
+     "center_m": [
+      7.763504981994629e-05,
+      0.08974975347518921,
+      0.8891871395680937
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie_LOD1.glb",
+      "ok": true,
+      "kb": 32589.7,
+      "objects": [
+       "kelpie_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 46918,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie_LOD2.glb",
+      "ok": true,
+      "kb": 31320.2,
+      "objects": [
+       "kelpie_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 18766,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 6.2,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_clay_34.png",
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_color_34.png",
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_clay_laterale.png",
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 93836,
+ "dimensions_m": [
+  0.6711146,
+  2.6715497,
+  1.7782072
+ ],
+ "seconds": 174.0
+}

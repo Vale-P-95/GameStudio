@@ -1,0 +1,101 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\job.json
+13:22:33 | INFO: Data are loaded, start creating Blender stuff
+13:22:33 | INFO: Blender create Mesh node material
+13:22:34 | INFO: glTF import finished in 0.44s
+Info: Saved as "kelpie_high.blend"
+RESULT {"step": "prep", "tris_raw": 199882, "welded_verts": 43564, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-X", "scale": 2.4257, "height_total_m": 1.778, "tris_high": 199882, "dimensions_m": [1.027, 0.277, 0.733], "seconds": 5.9}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 2_ritocco_1 =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_high.blend --python-exit-code 1 --python-expr pass --python-expr print('RESULT {}') --python C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\scripts\01_schiena_lunga.py -- C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_touch1.blend --obj kelpie_high
+00:01.531  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_high.blend"
+RESULT {}
+Info: Saved as "kelpie_touch1.blend"
+RESULT {"spalla_y": -0.287, "anca_y": 0.611, "tronco_m": 0.898, "allungamento_m": 0.18, "lunghezza_nuova": 2.671}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_touch1.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\job.json
+00:01.875  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_touch1.blend"
+Info: Saved as "kelpie_low.blend"
+RESULT {"step": "decimate", "tris_before": 199882, "tris_low": 93836, "opposite_face_edges": 3641, "protected_faces_before": 105177, "ratio_protected": 0.4516, "ratio_rest": 0.5016, "edges": 140754, "seconds": 1.9}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\face_uv.py -- kelpie --head-frac 0.3 --head-axis y --density 3.5 --res 4096 --save C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_uv.blend
+00:01.640  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_low.blend"
+Info: Saved as "kelpie_uv.blend"
+RESULT {"head_faces": 36608, "scala_testa": 1.447, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_uv.blend C:\Dev\GameStudio-ka\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low kelpie --high kelpie_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\textures --name Kelpie --save C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.06557,"res":4096,"maps":{"normal":"//..\\textures\\T_Kelpie_N.png","basecolor":"//..\\textures\\T_Kelpie_BC.png","roughness":"//..\\textures\\T_Kelpie_R.png","ao":"//..\\textures\\T_Kelpie_AO.png"},"saved":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\_work\\kelpie_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_baked.blend C:\Dev\GameStudio-ka\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Kelpie --textures C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\textures --objects kelpie --save C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_mat.blend
+{"ok":true,"material":"M_Kelpie","maps":{"basecolor":"T_Kelpie_BC.png","roughness":"T_Kelpie_R.png","ao":"T_Kelpie_AO.png","normal":"T_Kelpie_N.png"},"assigned":["kelpie"],"saved":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\_work\\kelpie_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\job.json
+00:01.672  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\kelpie_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "kelpie.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "kelpie.blend"
+RESULT {"step": "finalize", "materials": ["M_Kelpie"], "images": ["//textures\\T_Kelpie_AO.png", "//textures\\T_Kelpie_BC.png", "//textures\\T_Kelpie_N.png", "//textures\\T_Kelpie_R.png"], "tris": 93836}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend C:\Dev\GameStudio-ka\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects kelpie --profile game --max-tris 99750
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: kelpie (2 pairs) - delete to save tris"],"skipped":[],"ground_z":0.0001,"zfighting":[],"floating":[],"back_to_back":[{"where":"kelpie","tri_pairs":2}],"enclosed":[],"objects":{"kelpie":{"verts":46518,"faces":93836,"tris":93836,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.61,"uv_coverage_pct":5.0}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend C:\Dev\GameStudio-ka\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects kelpie --mode collapse --ratios 0.5 0.2 --save C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend
+{"ok":true,"mode":"collapse","lods":{"kelpie":{"LOD0":93836,"LOD1":46918,"LOD2":18766}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects kelpie --out C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie.glb","ok":true,"kb":34944.8,"objects":["kelpie"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":93836,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.glb --source-objects kelpie --max-tris 99750 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie.glb","bytes":35783488,"frame":1,"source":{"meshes":1,"tris":93836,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.6711146,2.6715497,1.7782072],"center_m":[7.763504981994629e-05,0.08974975347518921,0.8891871395680937],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":93836,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.6711146,2.6715497,1.7782072],"center_m":[7.763504981994629e-05,0.08974975347518921,0.8891871395680937],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects kelpie_LOD1 --out C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie_LOD1.glb","ok":true,"kb":32589.7,"objects":["kelpie_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":46918,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects kelpie_LOD2 --out C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\kelpie_LOD2.glb","ok":true,"kb":31320.2,"objects":["kelpie_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":18766,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\_work\job.json
+00:01.719  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\kelpie.blend"
+00:03.219  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\review\kelpie_clay_34.png'
+00:04.282  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\review\kelpie_color_34.png'
+00:04.782  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\review\kelpie_clay_laterale.png'
+00:05.579  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\kelpie\review\kelpie_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_clay_34.png", "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_color_34.png", "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_clay_laterale.png", "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\kelpie\\review\\kelpie_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

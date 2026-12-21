@@ -90,7 +90,8 @@ def three_tone(nb, t, gran_scale):
     L = nb.light()
     sh, cool = ((0.58, 0.58, 0.6), (0.86, 0.9, 1.0)) if a.resa == "spenta" else ((0.66, 0.62, 0.64), (0.92, 0.94, 1.0))
     shade = nb.mix(1.0, nb.mix(1.0, t, sh, 'MULTIPLY'), cool, 'MULTIPLY')
-    shade = nb.mix(nb.math('MULTIPLY', nb.math('GREATER_THAN', nb.noise(gran_scale), 0.55), 0.45), shade,
+    # D-050: niente grana di pigmento nella resa viva (filtro carta abbandonato)
+    shade = nb.mix(nb.math('MULTIPLY', nb.math('GREATER_THAN', nb.noise(gran_scale), 0.55), 0.45 if a.resa == "spenta" else 0.0), shade,
                    nb.mix(1.0, shade, (0.8, 0.78, 0.8), 'MULTIPLY'))          # pigmento che si accumula nelle ombre
     lightc = nb.mix(1.0, t, (1.06, 1.02, 0.96), 'MULTIPLY')
     tw = nb.bw(nb.ramp(L, [(0.18, (0, 0, 0)), (0.30, (0.5, 0.5, 0.5)), (0.55, (0.5, 0.5, 0.5)), (0.7, (1, 1, 1))]))

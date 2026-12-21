@@ -1,0 +1,367 @@
+{
+ "id": "anguana",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 7.6,
+   "result": {
+    "step": "prep",
+    "tris_raw": 198818,
+    "welded_verts": 41661,
+    "parts_found": 2,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 1.4268,
+    "height_total_m": 1.65,
+    "tris_high": 193838,
+    "dimensions_m": [
+     0.534,
+     0.377,
+     1.156
+    ],
+    "seconds": 5.3
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "step": "decimate",
+    "tris_before": 193838,
+    "tris_low": 94704,
+    "opposite_face_edges": 2370,
+    "protected_faces_before": 50587,
+    "ratio_protected": 0.8822,
+    "ratio_rest": 0.3516,
+    "edges": 142056,
+    "seconds": 2.3
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 10.4,
+   "result": {
+    "head_faces": 24285,
+    "scala_testa": 0.661,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 116.5,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.0379,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Anguana_N.png",
+     "basecolor": "//..\\textures\\T_Anguana_BC.png",
+     "roughness": "//..\\textures\\T_Anguana_R.png",
+     "ao": "//..\\textures\\T_Anguana_AO.png"
+    },
+    "saved": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\_work\\anguana_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.3,
+   "result": {
+    "ok": true,
+    "material": "M_Anguana",
+    "maps": {
+     "basecolor": "T_Anguana_BC.png",
+     "roughness": "T_Anguana_R.png",
+     "ao": "T_Anguana_AO.png",
+     "normal": "T_Anguana_N.png"
+    },
+    "assigned": [
+     "anguana"
+    ],
+    "saved": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\_work\\anguana_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.9,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Anguana"
+    ],
+    "images": [
+     "//textures\\T_Anguana_AO.png",
+     "//textures\\T_Anguana_BC.png",
+     "//textures\\T_Anguana_N.png",
+     "//textures\\T_Anguana_R.png"
+    ],
+    "tris": 94704
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 5.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: anguana (2 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "anguana",
+      "tri_pairs": 2
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "anguana": {
+      "verts": 46956,
+      "faces": 94704,
+      "tris": 94704,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.5,
+      "uv_coverage_pct": 6.2
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "anguana": {
+      "LOD0": 94704,
+      "LOD1": 47352,
+      "LOD2": 18940
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana.glb",
+      "ok": true,
+      "kb": 31287.5,
+      "objects": [
+       "anguana"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 94704,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.9,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana.glb",
+    "bytes": 32038360,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 94704,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.7612323,
+      0.537695,
+      1.6500379
+     ],
+     "center_m": [
+      0.0,
+      0.00011914968490600586,
+      0.8250375171701307
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 94704,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.7612323,
+      0.537695,
+      1.6500379
+     ],
+     "center_m": [
+      0.0,
+      0.00011914968490600586,
+      0.8250375171701307
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana_LOD1.glb",
+      "ok": true,
+      "kb": 29009.3,
+      "objects": [
+       "anguana_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 47352,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana_LOD2.glb",
+      "ok": true,
+      "kb": 27815.6,
+      "objects": [
+       "anguana_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 18940,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.6,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_clay_34.png",
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_color_34.png",
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_clay_laterale.png",
+     "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 94704,
+ "dimensions_m": [
+  0.7612323,
+  0.537695,
+  1.6500379
+ ],
+ "seconds": 174.6
+}

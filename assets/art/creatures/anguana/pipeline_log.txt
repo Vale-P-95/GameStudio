@@ -1,0 +1,91 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\job.json
+13:22:33 | INFO: Data are loaded, start creating Blender stuff
+13:22:33 | INFO: Blender create Mesh node material
+13:22:34 | INFO: glTF import finished in 0.43s
+Info: Saved as "anguana_high.blend"
+RESULT {"step": "prep", "tris_raw": 198818, "welded_verts": 41661, "parts_found": 2, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 1.4268, "height_total_m": 1.65, "tris_high": 193838, "dimensions_m": [0.534, 0.377, 1.156], "seconds": 5.3}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\job.json
+00:01.641  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_high.blend"
+Info: Saved as "anguana_low.blend"
+RESULT {"step": "decimate", "tris_before": 193838, "tris_low": 94704, "opposite_face_edges": 2370, "protected_faces_before": 50587, "ratio_protected": 0.8822, "ratio_rest": 0.3516, "edges": 142056, "seconds": 2.3}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\face_uv.py -- anguana --head-frac 0.18 --head-axis z --density 3.5 --res 4096 --save C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_uv.blend
+00:01.609  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_low.blend"
+Info: Saved as "anguana_uv.blend"
+RESULT {"head_faces": 24285, "scala_testa": 0.661, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --user-prefs --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_uv.blend C:\Dev\GameStudio-ka\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low anguana --high anguana_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device GPU --out C:\Dev\GameStudio-ka\assets\art\creatures\anguana\textures --name Anguana --save C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.0379,"res":4096,"maps":{"normal":"//..\\textures\\T_Anguana_N.png","basecolor":"//..\\textures\\T_Anguana_BC.png","roughness":"//..\\textures\\T_Anguana_R.png","ao":"//..\\textures\\T_Anguana_AO.png"},"saved":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\_work\\anguana_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_baked.blend C:\Dev\GameStudio-ka\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Anguana --textures C:\Dev\GameStudio-ka\assets\art\creatures\anguana\textures --objects anguana --save C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_mat.blend
+{"ok":true,"material":"M_Anguana","maps":{"basecolor":"T_Anguana_BC.png","roughness":"T_Anguana_R.png","ao":"T_Anguana_AO.png","normal":"T_Anguana_N.png"},"assigned":["anguana"],"saved":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\_work\\anguana_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\job.json
+00:01.563  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\anguana_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "anguana.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "anguana.blend"
+RESULT {"step": "finalize", "materials": ["M_Anguana"], "images": ["//textures\\T_Anguana_AO.png", "//textures\\T_Anguana_BC.png", "//textures\\T_Anguana_N.png", "//textures\\T_Anguana_R.png"], "tris": 94704}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend C:\Dev\GameStudio-ka\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects anguana --profile game --max-tris 99750
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: anguana (2 pairs) - delete to save tris"],"skipped":[],"ground_z":0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"anguana","tri_pairs":2}],"enclosed":[],"objects":{"anguana":{"verts":46956,"faces":94704,"tris":94704,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.5,"uv_coverage_pct":6.2}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend C:\Dev\GameStudio-ka\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects anguana --mode collapse --ratios 0.5 0.2 --save C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend
+{"ok":true,"mode":"collapse","lods":{"anguana":{"LOD0":94704,"LOD1":47352,"LOD2":18940}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects anguana --out C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana.glb","ok":true,"kb":31287.5,"objects":["anguana"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":94704,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.glb --source-objects anguana --max-tris 99750 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana.glb","bytes":32038360,"frame":1,"source":{"meshes":1,"tris":94704,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.7612323,0.537695,1.6500379],"center_m":[0.0,0.00011914968490600586,0.8250375171701307],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":94704,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.7612323,0.537695,1.6500379],"center_m":[0.0,0.00011914968490600586,0.8250375171701307],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects anguana_LOD1 --out C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana_LOD1.glb","ok":true,"kb":29009.3,"objects":["anguana_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":47352,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ka\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend C:\Dev\GameStudio-ka\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects anguana_LOD2 --out C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\anguana_LOD2.glb","ok":true,"kb":27815.6,"objects":["anguana_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":18940,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend --python-exit-code 1 --python C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-ka\assets\art\creatures\anguana\_work\job.json
+00:01.672  blend            | Read blend: "C:\Dev\GameStudio-ka\assets\art\creatures\anguana\anguana.blend"
+00:03.234  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\anguana\review\anguana_clay_34.png'
+00:04.078  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\anguana\review\anguana_color_34.png'
+00:04.578  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\anguana\review\anguana_clay_laterale.png'
+00:05.063  render           | Saved: 'C:\Dev\GameStudio-ka\assets\art\creatures\anguana\review\anguana_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_clay_34.png", "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_color_34.png", "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_clay_laterale.png", "C:\\Dev\\GameStudio-ka\\assets\\art\\creatures\\anguana\\review\\anguana_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-ka\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
