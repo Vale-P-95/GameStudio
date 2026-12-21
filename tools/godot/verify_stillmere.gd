@@ -123,4 +123,9 @@ func _check_scene_triggers(world: StillmereWorld, problems: PackedStringArray) -
 			problems.append("scene %s uses unknown light preset %s" % [scene_id, preset])
 	if get_nodes_in_group("creature_spawn").size() != 3:
 		problems.append("expected three creature placeholders")
+	var flats := get_nodes_in_group("thin_flats")
+	if flats.size() != 1:
+		problems.append("expected one thin flats area")
+	elif (flats[0] as Area3D).collision_mask != 4:
+		problems.append("thin flats must watch creature layer 3")
 	print("scene triggers: %d, placeholders: 3" % expected.size())
