@@ -23,7 +23,8 @@ Basi GLB (prefisso https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5k
 - Basilisco: hf_20261221_170334_e1614821-2abd-4ad9-8183-f780804178d3.glb (500.000 facce)
 - Haetae: hf_20261221_170337_05dcfbb3-20b0-426f-9c42-bf95f28f2fef.glb (500.000 facce)
 - Squonk: hf_20261221_165933_a22c7917-b37b-4075-81a4-8612d24dcc59.glb (498.324 facce)
-- Sasabonsam e Tepegöz: in generazione al momento del commit, URL nel registro della PR.
+- Sasabonsam: hf_20261221_170845_68aad48d-c50e-4a51-ae9f-bfc4d58cee86.glb (500.000 facce)
+- Tepegöz: hf_20261221_170847_3e8940ca-319c-4f2e-b72c-3283e49565bf.glb (499.856 facce)
 
 Tentativi scartati (2,5 crediti ciascuno, non salvati nel repo, usati solo come riferimento del secondo tentativo):
 - Basilisco `a2c08113-7a9e-44ec-b524-25d4404eb5d7`: corona bianca in rilievo sulla testa (il canone vuole un segno, non un oggetto) e corpo arrotolato ad anelli.
