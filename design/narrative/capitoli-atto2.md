@@ -4,7 +4,7 @@
 
 Le voci segnate **(nuovo)** non sono nella scaletta precedente.
 
-> **Nota del 21 dicembre 2026 (D-046, P-07).** Ogni creatura ha una forma sola. Dove qui si legge “creatura corretta” (sasabonsam in CD-5, manticora in HP-6, tatzelwurm in EV-2) si intende la stessa creatura del bestiario, con lo stesso aspetto, tenuta al servizio di un signore: non esiste un corpo “corretto” diverso. Il modo in cui un signore la tiene (il sigillo rosso della Cancelleria) non è approvato da Valerio ed è in ripensamento con le tre macrotrame della proposta P-07: queste scene verranno riscritte dopo la sua scelta. Il tengu è uno solo: il grande tengu dal volto rosso, senza santuari.
+> **Nota del 21 dicembre 2026 (D-046, P-07).** Ogni creatura ha una forma sola. Le creature al servizio di un signore (sasabonsam in CD-5, manticora in HP-6, tatzelwurm in EV-2) sono la stessa creatura del bestiario, con lo stesso aspetto, tenuta al servizio di un signore: non esiste un corpo “corretto” diverso. Il modo in cui un signore la tiene (il sigillo rosso della Cancelleria) non è approvato da Valerio ed è in ripensamento con le tre macrotrame della proposta P-07: queste scene verranno riscritte dopo la sua scelta. Il tengu è uno solo: il grande tengu dal volto rosso, senza santuari.
 
 ## Come funziona l’atto II
 
