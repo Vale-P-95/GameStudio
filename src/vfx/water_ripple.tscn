@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/vfx/water_ripple.gd" id="1_script"]
+[ext_resource type="Shader" path="res://assets/art/shaders/vfx_water_ripple.gdshader" id="2_ring"]
+
+[sub_resource type="ShaderMaterial" id="Mat_ring"]
+render_priority = 1
+shader = ExtResource("2_ring")
+
+[sub_resource type="PlaneMesh" id="Plane_ring"]
+material = SubResource("Mat_ring")
+size = Vector2(2, 2)
+
+[node name="WaterRipple" type="Node3D" node_paths=PackedStringArray("ring_mesh")]
+script = ExtResource("1_script")
+ring_mesh = NodePath("Ring")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("Plane_ring")

@@ -9,7 +9,7 @@ extends Node
 
 @export_group("Music")
 ## Level of the theme: it stays under the creatures and the marsh is heard.
-@export var music_volume_db := -6.0
+@export var music_volume_db := -10.0
 ## Seconds before the theme is heard the first time.
 @export var first_wait := 6.0
 ## Seconds of silence between two plays, picked at random in this range.
@@ -20,6 +20,8 @@ extends Node
 
 @export_group("Ambience")
 @export var ambience_fade_in := 2.0
+## Level of the land bed: with the theme it keeps the calm play near -24 LUFS.
+@export var ambience_volume_db := -4.0
 
 var _wait := 0.0
 var _hush: Tween
@@ -46,7 +48,9 @@ func _ready() -> void:
 	if ambience != null:
 		_ambience_player.volume_db = -40.0
 		_ambience_player.play()
-		create_tween().tween_property(_ambience_player, "volume_db", 0.0, ambience_fade_in)
+		create_tween().tween_property(
+			_ambience_player, "volume_db", ambience_volume_db, ambience_fade_in
+		)
 
 
 func _process(delta: float) -> void:
