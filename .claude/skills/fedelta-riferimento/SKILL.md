@@ -40,12 +40,12 @@ Lo script trova le figure, le centra in quadrati sul colore del fondo e scrive `
 differenza di altezza tra le figure supera il 3%, la tavola non è ortografica e la proiezione andrà fuori registro.
 Se la sagoma ha buchi (colori della creatura vicini al fondo), alza `--close` o abbassa `--thr`.
 
-### 3. Base 3D (Higgsfield, 17 crediti)
+### 3. Base 3D (Higgsfield, 22 crediti con 4 viste)
 
 - `generate_3d` con `model: "hunyuan3d_v3_1_image_to_3d"`, `face_count: 500000`, `enable_pbr: true`,
   `generate_type: "Normal"`, e in `medias` le viste caricate con `media_upload` nell'ordine front, left, back, right,
   ruolo `image_references`. I campi di un altro provider vengono scartati senza errore: usa esattamente questi.
-- Preventivo prima (`get_cost: true`), registro dopo, GLB grezzo fuori dal repo come da pipeline.
+- Costo: 22 crediti con 4 viste a 500k facce e PBR (job 2c3c431b del basajaun), 17 con una o due viste; le viste in più costano. Preventivo prima (`get_cost: true`), registro dopo, GLB grezzo fuori dal repo come da pipeline.
 - **Boss e creature di punta:** `hyper3d_rodin_v2_5_image_to_3d` con `tier: "Gen-2.5-High"`, `material: "PBR"`,
   `quality_mesh_option: "500K Triangle"`, `high_pack: true` (38 crediti, texture 4K senza luce cotta).
 - Regola del piano consumi: nessuna nuova base finché più di 2 aspettano Blender.
