@@ -6,7 +6,7 @@ Questo documento trasforma gli incontri di Cedar Deep (leshy, squonk, curupira, 
 
 Fonti: la sceneggiatura del capitolo 5 in `design/narrative/act2-cedar-deep-script.md` (scene 5.1-5.10 e pagine del Bestiario), il ritmo in `design/levels/cedar-deep/cedar-deep-pacing.md` (proposta di Ispirazioni, non canone), le schede di `design/bestiary/bestiario.md`, la terra in `design/narrative/regioni-e-creature.md`, le decisioni D-020, D-037, D-038 e D-046 in `docs/DECISIONS.md`, e la scala di Resolve per terra del catalogo armi (`design/mechanics/data/armi-oggetti.json`, Cedar Deep è la seconda terra).
 
-Skill usate: `game-bosses` (una riga per mossa con segnale, impegno, difese, recupero e mosse successive; cambio di fase solo a fine azione), `pacing-and-the-player-journey` (sette fuochi come sette decisioni, micro-riposi, nessuna fase oltre 3 minuti, labirinto che si rompe da solo), `godot-resources` (pagine come Resource generate dai dati).
+Skill usate: `game-bosses` (una riga per mossa con segnale, impegno, difese, recupero e mosse successive; cambio di fase solo a fine azione) e `godot-resources` (pagine come Resource generate dai dati). Le regole di ritmo (sette fuochi come sette decisioni, micro-riposi, nessuna fase oltre 3 minuti, labirinto che si rompe da solo) vengono dal documento del ritmo di Cedar Deep.
 
 **In sospeso, perché dipende dalla Cancelleria** (D-046, trama in revisione): il sasabonsam redatto della scena 5.5 e l'inchiostro vivo che si guadagna togliendo la redazione, le battute di Lord Fell su Chancery e Redactor (5.1, 5.7), la paga della Chancery al cacciatore dello squonk (5.3), e il costo in inchiostro di Annotate. Qui le note a margine dello script diventano **righe udite** della pagina: nell'atto II si possono scrivere.
 
