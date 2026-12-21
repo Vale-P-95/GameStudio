@@ -1,0 +1,32 @@
+# Wren, modello 3D giocabile (v01)
+
+Aspetto approvato da Valerio il 21/12/2026: variante **H** (volto A, abiti E, sciarpa di G), vedi `assets/art/concept/characters/wren/`.
+
+| | |
+| --- | --- |
+| File per Godot | `char_wren_v01.glb` (8,4 MB): mesh `Wren` sotto l'armatura `Rig`, 46 clip |
+| Altezza | 1,70 m, piedi a z = 0, guarda verso +Z in glTF (come il manichino) |
+| Triangoli | 28 000 (budget art direction 25-30k), 1 materiale `M_Wren`, texture colore 2K |
+| Scheletro | quello del manichino UAL (CC0, `../mannequin/`): stessi 53 nomi d'osso (`DEF-*`), adattato alle proporzioni di Wren (5,5 teste) e alla sua posa ad A |
+| Pesi | calore delle ossa di Blender, al massimo 4 ossa per vertice, normalizzati |
+| Animazioni | le 46 clip del manichino trasferite su Wren con gli stessi nomi, quindi `PlayerAnimator` funziona senza modifiche |
+| Normal map | nessuna: la texture viene dalla base Hunyuan, decimata conservando le UV; il bake su low poly dava macchie sulla manica sinistra |
+
+## Come si rifà
+
+Serve Blender 5.3.1. In cloud basta il modulo `bpy` (`uv pip install bpy==5.3.1` con Python 3.13) e l'adattatore `scripts/bpy_blender_shim.py`, che imita la riga di comando di Blender in headless (`-b`, `--python`, `--python-expr`, `--`): con `BLENDER_EXE` che punta lì gira anche `tools/creature_pipeline/`. Il render di controllo della pipeline (passo 10) richiede la GPU e in cloud si ferma: i render si fanno con Cycles su CPU.
+
+1. Base grezza Hunyuan 3D v3 (non nel repo, 20 MB): URL in `assets/ai-generated/AI_ASSET_LOG.md`.
+2. `tools/creature_pipeline/creature_pipeline.py` con `scripts/wren.toml` fino al passo 9, poi si usa solo `_work/wren_high.blend` (alta, scalata a 1,70 m).
+3. Decimazione a 28k conservando le UV (modificatore Decimate, Collapse) sulla mesh alta.
+4. `blender -b wren_dec_uv.blend --python scripts/wren_rig.py -- ../mannequin/char_mannequin_ual_v01.glb wren_rigged.blend`
+5. `blender -b wren_rigged.blend --python scripts/wren_retarget.py -- ../mannequin/char_mannequin_ual_v01.glb wren_anim.blend`
+6. `blender -b wren_anim.blend --python scripts/wren_export.py -- char_wren_v01.glb`
+
+I punti di riferimento dello scheletro (spalle, gomiti, polsi, anche, ginocchia, caviglie) sono in cima a `wren_rig.py`, in metri: se il modello cambia, si correggono lì.
+
+## Limiti noti
+
+- I lembi del cappotto seguono le cosce: nella corsa e nella capriola si stirano tra le gambe. Il passo successivo è aggiungere 2-4 ossa per i lembi (o una simulazione a molla in Godot).
+- La borsa segue il bacino, non oscilla.
+- Il retarget copia l'orientamento di ogni osso del manichino: le clip con le mani vicine al corpo (Interact, Crouch) possono compenetrare un po' il cappotto.
