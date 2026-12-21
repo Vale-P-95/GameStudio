@@ -91,3 +91,21 @@ func test_twin_tools_fill_both_hands() -> void:
 	assert_int(_weapons_in(_rig.slot(&"DEF-hand.L"))).is_equal(1)
 	_rig.show_weapons(load(PUNT_POLE), [], null)
 	assert_int(_weapons_in(_rig.slot(&"DEF-hand.L"))).is_equal(0)
+
+
+func test_aiming_swaps_the_hand_weapon_for_the_sling() -> void:
+	var stowed: Array[Weapon] = []
+	_rig.show_weapons(load(PUNT_POLE), stowed, load(SLING))
+	var hip := _rig.slot(&"DEF-hips")
+	_rig.show_sling_in_hand(load(SLING))
+	var held := _hand.get_children().filter(
+		func(n: Node) -> bool: return n.is_in_group(EquipmentRig.SLING_HAND_GROUP)
+	)
+	assert_int(held.size()).is_equal(1)
+	for child in _hand.get_children() + hip.get_children():
+		if child.is_in_group(WeaponVisual.GROUP):
+			assert_bool(child.visible).is_false()
+	_rig.show_sling_in_hand(null)
+	for child in _hand.get_children() + hip.get_children():
+		if child.is_in_group(WeaponVisual.GROUP):
+			assert_bool(child.visible).is_true()
