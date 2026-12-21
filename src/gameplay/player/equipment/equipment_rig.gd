@@ -121,6 +121,7 @@ func apply_outfit(look: Outfit) -> void:
 		model.transform = accessory.offset
 		model.add_to_group(ACCESSORY_GROUP)
 		parent.add_child(model)
+		ClothRig.attach(model, skeleton, accessory)
 
 
 ## BoneAttachment3D that follows `bone`, created the first time. Null if the

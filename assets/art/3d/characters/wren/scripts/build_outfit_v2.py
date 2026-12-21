@@ -8,7 +8,9 @@ is the head of the bone it follows; the Accessory .tres offset undoes the bone's
 rotation (OFFSETS printed at the end, computed from char_wren_v01.glb). Body fit from
 the mesh: neck and scarf radius ~0.12 at z 1.29-1.41, chest front y -0.16 at z 1.25,
 waist radius ~0.21 at z 0.76, forearm 0.32,0,1.07 -> 0.385,-0.058,0.875 (wrist r 0.04).
-Mantles stop above the elbows so the arms swing free; they follow the chest bone.
+Mantles stop above the elbows and follow the chest bone; the capelet, cape and shawl
+are skinned to radial CLOTH-* chains that Godot swings with SpringBoneSimulator3D
+(src/gameplay/player/equipment/cloth_rig.gd), pushed off the arms by capsules.
 Mesh helpers and painted textures come from the weapon v2 builder."""
 import os, sys, math, json, struct
 from mathutils import Vector, Matrix
@@ -39,17 +41,75 @@ BONES = {'head': ('DEF-head', Vector((0.0, -0.0181, 1.42))),
          'forearm.R': ('DEF-forearm.R', Vector((-0.32, 0.0057, 1.07)))}
 MADE = []
 
-def acc(name, bone, layers):
+CLOTH_CHAINS = 8
+
+def _ring_at(rings_, z):
+    """Interpolated (rx, ry, cy) of a mantle at height z."""
+    for (z0, rx0, ry0, cy0), (z1, rx1, ry1, cy1) in zip(rings_[:-1], rings_[1:]):
+        if z1 <= z <= z0:
+            f = (z0 - z) / (z0 - z1)
+            return rx0 + (rx1 - rx0) * f, ry0 + (ry1 - ry0) * f, cy0 + (cy1 - cy0) * f
+    z0, rx, ry, cy = rings_[-1] if z < rings_[-1][0] else rings_[0]
+    return rx, ry, cy
+
+def cloth_rig(rings_, origin):
+    """Skin every mesh to CLOTH_CHAINS radial chains of two bones (CLOTH-<k>.1 shoulder to
+    mid, CLOTH-<k>.2 mid to hem) under CLOTH-root, so Godot's SpringBoneSimulator3D can
+    swing the hem and push it off the arms. Weights blend between the two nearest chains
+    around the body and from root (collar) to hem along the height."""
+    z_top, z_bot = rings_[1][0], rings_[-1][0] - 0.01
+    z_mid = (z_top + z_bot) / 2
+    arm = bpy.data.armatures.new('Cloth')
+    ao = bpy.data.objects.new('ClothRig', arm)
+    bpy.context.scene.collection.objects.link(ao)
+    bpy.context.view_layer.objects.active = ao
+    bpy.ops.object.mode_set(mode='EDIT')
+    root = arm.edit_bones.new('CLOTH-root')
+    root.head = (0, 0, 0); root.tail = (0, 0, 0.08)
+    def rp(z, ang, out=0.0):
+        rx, ry, cy = _ring_at(rings_, z)
+        return Vector(((rx + out) * math.cos(ang), cy + (ry + out) * math.sin(ang), z)) - origin
+    for k in range(CLOTH_CHAINS):
+        ang = 2 * math.pi * k / CLOTH_CHAINS
+        b1 = arm.edit_bones.new(f'CLOTH-{k}.1'); b1.head = rp(z_top, ang); b1.tail = rp(z_mid, ang)
+        b1.parent = root
+        b2 = arm.edit_bones.new(f'CLOTH-{k}.2'); b2.head = rp(z_mid, ang); b2.tail = rp(z_bot, ang)
+        b2.parent = b1; b2.use_connect = True
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for o in [o for o in bpy.data.objects if o.type == 'MESH']:
+        groups = {n: o.vertex_groups.new(name=n) for n in ['CLOTH-root'] +
+                  [f'CLOTH-{k}.{j}' for k in range(CLOTH_CHAINS) for j in (1, 2)]}
+        for v in o.data.vertices:
+            p_ = v.co + origin
+            rx, ry, cy = _ring_at(rings_, p_.z)
+            ang = math.atan2((p_.y - cy) / ry, p_.x / rx) % (2 * math.pi)
+            f = ang / (2 * math.pi) * CLOTH_CHAINS
+            k0 = int(f) % CLOTH_CHAINS; k1 = (k0 + 1) % CLOTH_CHAINS; fr = f - int(f)
+            s = (z_top - p_.z) / (z_top - z_bot)
+            w_root = max(0.0, min(1.0, 1.0 - s * 2.5))
+            w2 = max(0.0, min(1.0, (s - 0.4) / 0.6))
+            w1 = max(0.0, 1.0 - w_root - w2)
+            groups['CLOTH-root'].add([v.index], w_root, 'REPLACE')
+            for kk, wk in ((k0, 1 - fr), (k1, fr)):
+                if w1 * wk > 0: groups[f'CLOTH-{kk}.1'].add([v.index], w1 * wk, 'ADD')
+                if w2 * wk > 0: groups[f'CLOTH-{kk}.2'].add([v.index], w2 * wk, 'ADD')
+        o.parent = ao
+        mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = ao
+
+def acc(name, bone, layers, cloth=None):
     reset()
     o_ = BONES[bone][1]
     for i, (m, fn) in enumerate(layers):
         b = bmesh.new(); fn(b)
         bmesh.ops.translate(b, vec=-o_, verts=b.verts)
         obj(f'{name}_{i}_{m}', b, m)
+    if cloth:
+        cloth_rig(cloth, o_)
     path = os.path.join(OUT, f'acc_{name}.glb')
-    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_yup=True, export_apply=True)
+    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_yup=True,
+                              export_apply=not cloth, export_skins=True)
     tris = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons)
-    print('ACC', name, BONES[bone][0], tris)
+    print('ACC', name, BONES[bone][0], tris, 'cloth' if cloth else '')
     MADE.append((name, BONES[bone][0]))
 
 def shell(bm, rings_, seg=24, thick=0.006, closed_front=True):
@@ -184,7 +244,7 @@ def capelet_scales(bm):
 def capelet_cord(bm):
     path_tube(bm, [ring_point(1.39, 0.135, 0.125, -0.01, a) for a in [math.radians(200 + 10 * i) for i in range(15)]], 0.004, 5)
     ball(bm, ring_point(1.385, 0.14, 0.13, -0.01, math.radians(270)), 0.01, 1)
-acc('scale_capelet', 'chest', [('bark_leather', capelet_base), ('bark_dark', capelet_scales), ('cord', capelet_cord)])
+acc('scale_capelet', 'chest', [('bark_leather', capelet_base), ('bark_dark', capelet_scales), ('cord', capelet_cord)], MANTLE)
 
 HEAD_C = Vector((0.0, -0.02, 1.575))
 def mask_cloth(bm):
@@ -229,7 +289,7 @@ def cape_collar(bm):
         p = ring_point(z, 0.13, 0.125, -0.01, math.radians(270)) + Vector((0, -0.005, 0))
         t = bmesh.new(); tube(t, -0.012, 0.012, 0.004, 0.004, 6)
         merge(bm, t, Matrix.Translation(p) @ Matrix.Rotation(math.radians(90), 4, 'Z'))
-acc('oilskin_cape', 'chest', [('oilskin', cape_main), ('oilskin_dark', cape_collar)])
+acc('oilskin_cape', 'chest', [('oilskin', cape_main), ('oilskin_dark', cape_collar)], CAPE)
 
 def hat_brim(bm):
     t = bmesh.new()
@@ -297,9 +357,10 @@ def cap_fur(bm):
         ball(bm, (0.14 * sx, -0.005, 1.53), 0.05, 2, (0.38, 0.95, 1.25))
 acc('fur_cap', 'head', [('felt', cap_crown), ('fur', cap_fur)])
 
+SHAWL = [(1.43, 0.135, 0.125, -0.01), (1.38, 0.165, 0.15, -0.012), (1.31, 0.215, 0.18, -0.015),
+         (1.25, 0.225, 0.19, -0.02), (1.20, 0.215, 0.185, -0.03)]
 def shawl_wool(bm):
-    shell(bm, [(1.43, 0.135, 0.125, -0.01), (1.38, 0.165, 0.15, -0.012), (1.31, 0.215, 0.18, -0.015),
-               (1.25, 0.225, 0.19, -0.02), (1.20, 0.215, 0.185, -0.03)], 28, 0.012)
+    shell(bm, SHAWL, 28, 0.012)
     for k in range(14):                                 # fringe along the hem, front and sides
         ang = math.radians(200 + 140 * k / 13)
         p = ring_point(1.20, 0.22, 0.19, -0.03, ang)
@@ -308,7 +369,7 @@ def shawl_fur(bm):
     t = bmesh.new(); torus(t, (0, 0, 0), 0.13, 0.024, 'Y', 24, 8)
     bmesh.ops.scale(t, vec=(1.0, 0.93, 1.0), verts=t.verts)
     merge(bm, t, Matrix.Translation((0, -0.012, 1.41)) @ Matrix.Rotation(math.radians(90), 4, 'X'))
-acc('wool_shawl', 'chest', [('wool', shawl_wool), ('fur', shawl_fur)])
+acc('wool_shawl', 'chest', [('wool', shawl_wool), ('fur', shawl_fur)], SHAWL)
 
 def lantern_iron(bm):
     z, rx, ry, cy = WAIST
