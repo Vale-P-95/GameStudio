@@ -280,7 +280,7 @@ Una moneta sola, poca, con il nome ancora da decidere: il nome provvisorio *chan
 | Vendita di materiali trovati (al 25% del prezzo) | 60 | Pronto |
 | Missioni secondarie | 120 | Pronto |
 | Borse trovate nel mondo | 40 | Pronto |
-| Paga per pagina catalogata (10 per pagina, circa 5 pagine per terra) | 50 | **In sospeso**: dipende dal ruolo della Cancelleria. Se la Cancelleria sparisce, la stessa cifra può arrivare da chi ha bisogno che le creature tornino (villaggi, barcaioli) |
+| Gratitudine per pagina catalogata (10 per pagina, circa 5 pagine per terra) | 50 | Pronto: la paga viene da chi vive con la creatura, non dalla Cancelleria (§14) |
 
 Entrate e prezzo degli oggetti maggiori crescono del 25% per terra; i materiali comuni costano sempre uguale.
 
@@ -322,14 +322,14 @@ tetto posture : massimo teorico +75% (innesti 50, regole 25), tetto +80%
 tetto speed   : massimo teorico +33% (innesti 23, regole 10), tetto +30%
 tetto guard   : massimo teorico +40% (innesti 40, regole 0), tetto +30%
 
-Monete per terra (5 pagine catalogate per terra, paga per pagina SOSPESA)
-  T1: entrate 270, gradi 0, viaggi 50, resta 220 = 1.1 oggetti maggiori
-  T2: entrate 338, gradi 90, viaggi 50, resta 198 = 0.8 oggetti maggiori
-  T3: entrate 405, gradi 0, viaggi 50, resta 355 = 1.2 oggetti maggiori
-  T4: entrate 472, gradi 210, viaggi 50, resta 212 = 0.6 oggetti maggiori
-  T5: entrate 540, gradi 0, viaggi 50, resta 490 = 1.2 oggetti maggiori
-  T6: entrate 608, gradi 300, viaggi 50, resta 258 = 0.6 oggetti maggiori
-  T7: entrate 675, gradi 0, viaggi 50, resta 625 = 1.2 oggetti maggiori
+Monete per terra (5 pagine catalogate, 3 complete: sconto 15% dall'artigiano)
+  T1: entrate 270, gradi 0, viaggi 50, resta 220 = 1.1 oggetti maggiori, 1.3 con lo sconto, 2.3 a terra completa
+  T2: entrate 338, gradi 90, viaggi 50, resta 198 = 0.8 oggetti maggiori, 0.9 con lo sconto, 1.9 a terra completa
+  T3: entrate 405, gradi 0, viaggi 50, resta 355 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T4: entrate 472, gradi 210, viaggi 50, resta 212 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T5: entrate 540, gradi 0, viaggi 50, resta 490 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T6: entrate 608, gradi 300, viaggi 50, resta 258 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T7: entrate 675, gradi 0, viaggi 50, resta 625 = 1.2 oggetti maggiori, 1.5 con lo sconto, 2.5 a terra completa
 
 Osservazioni fuori range:
   - blade terra 4: 15 s su un Warden (obiettivo 15-40 s)
@@ -454,3 +454,48 @@ Regole:
 
 `check_weapons.py` controlla che ogni grado e ogni fodera si possano fabbricare nella loro terra. `check_boss_budget.py` mostra il danno subito con il mantello atteso contro Tarantasio e Ḫumbaba ([boss-non-letali.md](boss-non-letali.md) §4).
 
+## 14. Ricompense delle pagine
+
+Le pagine del Bestiario sono la cosa che Wren fa meglio di chiunque, quindi la ricompensa segue le pagine. La paga per pagina della §8 era in sospeso perché la pagava la Cancelleria. Qui la paga **chi vive con la creatura**: il villaggio, i barcaioli, i pastori. Così non dipende dal ruolo della Cancelleria (P-07). Il nome della moneta resta da decidere. I numeri stanno nel blocco `page_rewards` di [data/armi-oggetti.json](data/armi-oggetti.json).
+
+### Tre gradini
+
+| Quando | Ricompensa | Da chi | Perché |
+| --- | --- | --- | --- |
+| **Pagina catalogata**: l'incontro è risolto, con qualunque via | 10 monete, ×1,25 per terra giocata | la comunità che vive con la creatura | È la stessa cifra della vecchia paga: il bilancio della §9 non cambia |
+| **Pagina completa**: tutte le righe scritte, viste e udite | un fascio di materiali comuni della terra (circa 12 monete) e il 5% di sconto sugli oggetti maggiori dell'artigiano di quella terra, fino a 4 pagine (20%) | chi ha raccontato la creatura a Wren, poi l'artigiano | Chi conosce le creature conosce anche chi lavora lì. Lo sconto rende la conoscenza utile senza dare forza in più |
+| **Terra completa**: tutte le pagine della terra complete, Warden compreso | l'artigiano principale fa un oggetto maggiore a scelta senza monete, solo con i materiali | l'artigiano principale | Un premio per chi ha ascoltato tutti, una volta per terra |
+
+Le ricompense di progressione già decise restano dove sono, nella §12: gli slot di margine a 4, 12 e 24 pagine complete, la mossa speciale di famiglia con la prima pagina completa che la chiede, e gli innesti da creatura che chiedono una riga o un esito.
+
+### Regole
+
+1. **Una volta sola.** Ogni ricompensa si prende una volta per pagina e non si ripete. Ricombattere una creatura non paga di nuovo (D-022).
+2. **Nessuna parte del corpo.** Doni e materiali sono cose della gente del posto, mai pezzi della creatura (D-020).
+3. **La via non conta.** Caccia, prova, patto o inseguimento pagano uguale. Le vie cambiano la variante del Passage, non le monete.
+4. **Quello che si è preso resta.** Se una pagina perde righe dopo essere stata completata, le ricompense già date restano.
+5. **La scala segue le terre giocate**, non il nome della terra: nell'atto II la seconda terra può essere Cedar Deep, le Hollow Plains o le Eight Vales.
+6. **Lo sconto vale solo nella terra della pagina**, sugli oggetti maggiori del suo artigiano. Non si somma tra terre.
+
+### Verifica
+
+`check_weapons.py` usa ora `page_rewards`. Il modello di prova ha 5 pagine per terra, di cui 3 complete, e controlla che a terra completa non si possano comprare più oggetti maggiori di quanti l'artigiano ne abbia (al massimo 3).
+
+```text
+Monete per terra (5 pagine catalogate, 3 complete: sconto 15% dall'artigiano)
+  T1: entrate 270, gradi 0, viaggi 50, resta 220 = 1.1 oggetti maggiori, 1.3 con lo sconto, 2.3 a terra completa
+  T2: entrate 338, gradi 90, viaggi 50, resta 198 = 0.8 oggetti maggiori, 0.9 con lo sconto, 1.9 a terra completa
+  T3: entrate 405, gradi 0, viaggi 50, resta 355 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T4: entrate 472, gradi 210, viaggi 50, resta 212 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T5: entrate 540, gradi 0, viaggi 50, resta 490 = 1.2 oggetti maggiori, 1.4 con lo sconto, 2.4 a terra completa
+  T6: entrate 608, gradi 300, viaggi 50, resta 258 = 0.6 oggetti maggiori, 0.7 con lo sconto, 1.7 a terra completa
+  T7: entrate 675, gradi 0, viaggi 50, resta 625 = 1.2 oggetti maggiori, 1.5 con lo sconto, 2.5 a terra completa
+```
+
+Con le pagine complete si compra in media un oggetto maggiore in più ogni tre terre. Con la terra completa se ne aggiunge uno, ma non si arriva mai a tutti e tre: la scelta della §8 resta.
+
+### Cosa deve fare il codice
+
+- `Bestiary.is_complete(catalog, id)`: già richiesto dalla §12.
+- Un registro delle ricompense prese, per pagina, nel salvataggio del giocatore (`page_rewards_claimed`), così nessuna si prende due volte.
+- Il prezzo degli oggetti maggiori dell'artigiano legge il numero di pagine complete della sua terra.
