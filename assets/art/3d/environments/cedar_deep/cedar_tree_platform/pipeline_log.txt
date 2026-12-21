@@ -1,0 +1,86 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\prep.py -- C:\Dev\amb_work\out\cedar_tree_platform\_work\job.json
+16:11:58 | INFO: Data are loaded, start creating Blender stuff
+16:11:58 | INFO: Blender create Mesh node material
+16:11:59 | INFO: glTF import finished in 1.09s
+Info: Saved as "cedar_tree_platform_high.blend"
+RESULT {"step": "prep", "tris_raw": 495968, "welded_verts": 92467, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 5.7805, "height_total_m": 3.324, "tris_high": 495968, "dimensions_m": [1.038, 1.029, 0.575], "seconds": 7.5}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\decimate.py -- C:\Dev\amb_work\out\cedar_tree_platform\_work\job.json
+00:01.625  blend            | Read blend: "C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_high.blend"
+Info: Saved as "cedar_tree_platform_low.blend"
+RESULT {"step": "decimate", "tris_before": 495968, "tris_low": 22000, "opposite_face_edges": 5067, "edges": 33000, "seconds": 7.9}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_low.blend C:\Dev\GameStudio-amb\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects cedar_tree_platform --method smart --res 4096 --margin-px 8 --save C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_uv.blend
+{"ok":true,"method":"smart","margin_fraction":0.00195,"objects":{"cedar_tree_platform":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\_work\\cedar_tree_platform_uv.blend"}
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_uv.blend C:\Dev\GameStudio-amb\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low cedar_tree_platform --high cedar_tree_platform_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out C:\Dev\amb_work\out\cedar_tree_platform\textures --name CedarTreePlatform --save C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.18176,"res":4096,"maps":{"normal":"//..\\textures\\T_CedarTreePlatform_N.png","basecolor":"//..\\textures\\T_CedarTreePlatform_BC.png","roughness":"//..\\textures\\T_CedarTreePlatform_R.png","ao":"//..\\textures\\T_CedarTreePlatform_AO.png"},"saved":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\_work\\cedar_tree_platform_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_baked.blend C:\Dev\GameStudio-amb\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_CedarTreePlatform --textures C:\Dev\amb_work\out\cedar_tree_platform\textures --objects cedar_tree_platform --save C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_mat.blend
+{"ok":true,"material":"M_CedarTreePlatform","maps":{"basecolor":"T_CedarTreePlatform_BC.png","roughness":"T_CedarTreePlatform_R.png","ao":"T_CedarTreePlatform_AO.png","normal":"T_CedarTreePlatform_N.png"},"assigned":["cedar_tree_platform"],"saved":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\_work\\cedar_tree_platform_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\finalize.py -- C:\Dev\amb_work\out\cedar_tree_platform\_work\job.json
+00:01.516  blend            | Read blend: "C:\Dev\amb_work\out\cedar_tree_platform\_work\cedar_tree_platform_mat.blend"
+Info: Deleted 3 data-block(s)
+Info: Saved as "cedar_tree_platform.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "cedar_tree_platform.blend"
+RESULT {"step": "finalize", "materials": ["M_CedarTreePlatform"], "images": ["//textures\\T_CedarTreePlatform_AO.png", "//textures\\T_CedarTreePlatform_BC.png", "//textures\\T_CedarTreePlatform_N.png", "//textures\\T_CedarTreePlatform_R.png"], "tris": 22000}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend C:\Dev\GameStudio-amb\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects cedar_tree_platform --profile game --max-tris 23100
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: cedar_tree_platform (1 pairs) - delete to save tris","asset lowest point z=-0.0027 (not resting on ground plane z=0)"],"skipped":[],"ground_z":-0.0027,"zfighting":[],"floating":[],"back_to_back":[{"where":"cedar_tree_platform","tri_pairs":1}],"enclosed":[],"objects":{"cedar_tree_platform":{"verts":10264,"faces":22000,"tris":22000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.2,"uv_coverage_pct":30.9}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend C:\Dev\GameStudio-amb\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects cedar_tree_platform --mode collapse --ratios 0.5 0.2 --save C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend
+{"ok":true,"mode":"collapse","lods":{"cedar_tree_platform":{"LOD0":22000,"LOD1":11000,"LOD2":4780}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\cedar_tree_platform.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cedar_tree_platform --out C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\cedar_tree_platform.glb","ok":true,"kb":39072.7,"objects":["cedar_tree_platform"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":22000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.glb --source-objects cedar_tree_platform --max-tris 23100 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\cedar_tree_platform.glb","bytes":40010452,"frame":1,"source":{"meshes":1,"tris":22000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[6.0087247,5.9511986,3.3277146],"center_m":[0.0024678707122802734,0.0005648136138916016,1.6611444388981909],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":22000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[6.0087247,5.9511986,3.3277146],"center_m":[0.0024678707122802734,0.0005648136138916016,1.6611444388981909],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cedar_tree_platform_LOD1 --out C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\cedar_tree_platform_LOD1.glb","ok":true,"kb":38466.9,"objects":["cedar_tree_platform_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":11000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cedar_tree_platform_LOD2 --out C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\amb_work\\out\\cedar_tree_platform\\cedar_tree_platform_LOD2.glb","ok":true,"kb":38061.1,"objects":["cedar_tree_platform_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":4780,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\review_render.py -- C:\Dev\amb_work\out\cedar_tree_platform\_work\job.json
+00:01.438  blend            | Read blend: "C:\Dev\amb_work\out\cedar_tree_platform\cedar_tree_platform.blend"
+00:02.750  render           | Saved: 'C:\Dev\amb_work\out\cedar_tree_platform\review\cedar_tree_platform_clay_34.png'
+00:03.938  render           | Saved: 'C:\Dev\amb_work\out\cedar_tree_platform\review\cedar_tree_platform_color_34.png'
+00:04.375  render           | Saved: 'C:\Dev\amb_work\out\cedar_tree_platform\review\cedar_tree_platform_clay_laterale.png'
+00:04.844  render           | Saved: 'C:\Dev\amb_work\out\cedar_tree_platform\review\cedar_tree_platform_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\amb_work\\out\\cedar_tree_platform\\review\\cedar_tree_platform_clay_34.png", "C:\\Dev\\amb_work\\out\\cedar_tree_platform\\review\\cedar_tree_platform_color_34.png", "C:\\Dev\\amb_work\\out\\cedar_tree_platform\\review\\cedar_tree_platform_clay_laterale.png", "C:\\Dev\\amb_work\\out\\cedar_tree_platform\\review\\cedar_tree_platform_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

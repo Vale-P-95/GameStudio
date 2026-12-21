@@ -1,0 +1,86 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\prep.py -- C:\Dev\amb_work\out\cedar_fire_basin\_work\job.json
+16:22:35 | INFO: Data are loaded, start creating Blender stuff
+16:22:35 | INFO: Blender create Mesh node node_0
+16:22:36 | INFO: glTF import finished in 0.89s
+Info: Saved as "cedar_fire_basin_high.blend"
+RESULT {"step": "prep", "tris_raw": 500000, "welded_verts": 32382, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 1.058, "height_total_m": 0.659, "tris_high": 500000, "dimensions_m": [1.119, 1.134, 0.623], "seconds": 7.5}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\decimate.py -- C:\Dev\amb_work\out\cedar_fire_basin\_work\job.json
+00:01.406  blend            | Read blend: "C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_high.blend"
+Info: Saved as "cedar_fire_basin_low.blend"
+RESULT {"step": "decimate", "tris_before": 500000, "tris_low": 9000, "opposite_face_edges": 427, "edges": 13500, "seconds": 5.4}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_low.blend C:\Dev\GameStudio-amb\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects cedar_fire_basin --method smart --res 4096 --margin-px 8 --save C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_uv.blend
+{"ok":true,"method":"smart","margin_fraction":0.00195,"objects":{"cedar_fire_basin":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\_work\\cedar_fire_basin_uv.blend"}
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --user-prefs --blend C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_uv.blend C:\Dev\GameStudio-amb\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low cedar_fire_basin --high cedar_fire_basin_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device GPU --out C:\Dev\amb_work\out\cedar_fire_basin\textures --name CedarFireBasin --save C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.03621,"res":4096,"maps":{"normal":"//..\\textures\\T_CedarFireBasin_N.png","basecolor":"//..\\textures\\T_CedarFireBasin_BC.png","roughness":"//..\\textures\\T_CedarFireBasin_R.png","ao":"//..\\textures\\T_CedarFireBasin_AO.png"},"saved":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\_work\\cedar_fire_basin_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_baked.blend C:\Dev\GameStudio-amb\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_CedarFireBasin --textures C:\Dev\amb_work\out\cedar_fire_basin\textures --objects cedar_fire_basin --save C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_mat.blend
+{"ok":true,"material":"M_CedarFireBasin","maps":{"basecolor":"T_CedarFireBasin_BC.png","roughness":"T_CedarFireBasin_R.png","ao":"T_CedarFireBasin_AO.png","normal":"T_CedarFireBasin_N.png"},"assigned":["cedar_fire_basin"],"saved":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\_work\\cedar_fire_basin_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\finalize.py -- C:\Dev\amb_work\out\cedar_fire_basin\_work\job.json
+00:01.469  blend            | Read blend: "C:\Dev\amb_work\out\cedar_fire_basin\_work\cedar_fire_basin_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "cedar_fire_basin.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "cedar_fire_basin.blend"
+RESULT {"step": "finalize", "materials": ["M_CedarFireBasin"], "images": ["//textures\\T_CedarFireBasin_AO.png", "//textures\\T_CedarFireBasin_BC.png", "//textures\\T_CedarFireBasin_N.png", "//textures\\T_CedarFireBasin_R.png"], "tris": 9000}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend C:\Dev\GameStudio-amb\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects cedar_fire_basin --profile game --max-tris 9450
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":-0.0008,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"cedar_fire_basin":{"verts":4494,"faces":9000,"tris":9000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.02,"uv_coverage_pct":32.2}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend C:\Dev\GameStudio-amb\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects cedar_fire_basin --mode collapse --ratios 0.5 0.2 --save C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend
+{"ok":true,"mode":"collapse","lods":{"cedar_fire_basin":{"LOD0":9000,"LOD1":4500,"LOD2":1800}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cedar_fire_basin --out C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin.glb","ok":true,"kb":21626.0,"objects":["cedar_fire_basin"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":9000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.glb --source-objects cedar_fire_basin --max-tris 9450 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin.glb","bytes":22145040,"frame":1,"source":{"meshes":1,"tris":9000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.1830466,1.2007006,0.6605535],"center_m":[-0.00040435791015625,-0.0003102123737335205,0.3295005374820903],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":9000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.1830466,1.2007006,0.6605535],"center_m":[-0.00040435791015625,-0.0003102123737335205,0.3295005374820903],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cedar_fire_basin_LOD1 --out C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin_LOD1.glb","ok":true,"kb":21442.3,"objects":["cedar_fire_basin_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":4500,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-amb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend C:\Dev\GameStudio-amb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cedar_fire_basin_LOD2 --out C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin_LOD2.glb","ok":true,"kb":21312.5,"objects":["cedar_fire_basin_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":1800,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend --python-exit-code 1 --python C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\review_render.py -- C:\Dev\amb_work\out\cedar_fire_basin\_work\job.json
+00:01.406  blend            | Read blend: "C:\Dev\amb_work\out\cedar_fire_basin\cedar_fire_basin.blend"
+00:02.578  render           | Saved: 'C:\Dev\amb_work\out\cedar_fire_basin\review\cedar_fire_basin_clay_34.png'
+00:03.515  render           | Saved: 'C:\Dev\amb_work\out\cedar_fire_basin\review\cedar_fire_basin_color_34.png'
+00:03.968  render           | Saved: 'C:\Dev\amb_work\out\cedar_fire_basin\review\cedar_fire_basin_clay_laterale.png'
+00:04.406  render           | Saved: 'C:\Dev\amb_work\out\cedar_fire_basin\review\cedar_fire_basin_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_clay_34.png", "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_color_34.png", "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_clay_laterale.png", "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-amb\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

@@ -1,0 +1,363 @@
+{
+ "id": "cedar_fire_basin",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 9.7,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 32382,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 1.058,
+    "height_total_m": 0.659,
+    "tris_high": 500000,
+    "dimensions_m": [
+     1.119,
+     1.134,
+     0.623
+    ],
+    "seconds": 7.5
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 9000,
+    "opposite_face_edges": 427,
+    "edges": 13500,
+    "seconds": 5.4
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "cedar_fire_basin": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\_work\\cedar_fire_basin_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 91.3,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.03621,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_CedarFireBasin_N.png",
+     "basecolor": "//..\\textures\\T_CedarFireBasin_BC.png",
+     "roughness": "//..\\textures\\T_CedarFireBasin_R.png",
+     "ao": "//..\\textures\\T_CedarFireBasin_AO.png"
+    },
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\_work\\cedar_fire_basin_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "ok": true,
+    "material": "M_CedarFireBasin",
+    "maps": {
+     "basecolor": "T_CedarFireBasin_BC.png",
+     "roughness": "T_CedarFireBasin_R.png",
+     "ao": "T_CedarFireBasin_AO.png",
+     "normal": "T_CedarFireBasin_N.png"
+    },
+    "assigned": [
+     "cedar_fire_basin"
+    ],
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\_work\\cedar_fire_basin_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.8,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_CedarFireBasin"
+    ],
+    "images": [
+     "//textures\\T_CedarFireBasin_AO.png",
+     "//textures\\T_CedarFireBasin_BC.png",
+     "//textures\\T_CedarFireBasin_N.png",
+     "//textures\\T_CedarFireBasin_R.png"
+    ],
+    "tris": 9000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": -0.0008,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cedar_fire_basin": {
+      "verts": 4494,
+      "faces": 9000,
+      "tris": 9000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.02,
+      "uv_coverage_pct": 32.2
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 1.8,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cedar_fire_basin": {
+      "LOD0": 9000,
+      "LOD1": 4500,
+      "LOD2": 1800
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.0,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin.glb",
+      "ok": true,
+      "kb": 21626.0,
+      "objects": [
+       "cedar_fire_basin"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 9000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.4,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin.glb",
+    "bytes": 22145040,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 9000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.1830466,
+      1.2007006,
+      0.6605535
+     ],
+     "center_m": [
+      -0.00040435791015625,
+      -0.0003102123737335205,
+      0.3295005374820903
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 9000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.1830466,
+      1.2007006,
+      0.6605535
+     ],
+     "center_m": [
+      -0.00040435791015625,
+      -0.0003102123737335205,
+      0.3295005374820903
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.0,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin_LOD1.glb",
+      "ok": true,
+      "kb": 21442.3,
+      "objects": [
+       "cedar_fire_basin_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 4500,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\cedar_fire_basin_LOD2.glb",
+      "ok": true,
+      "kb": 21312.5,
+      "objects": [
+       "cedar_fire_basin_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1800,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.0,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_clay_34.png",
+     "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_color_34.png",
+     "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_clay_laterale.png",
+     "C:\\Dev\\amb_work\\out\\cedar_fire_basin\\review\\cedar_fire_basin_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 9000,
+ "dimensions_m": [
+  1.1830466,
+  1.2007006,
+  0.6605535
+ ],
+ "seconds": 138.4
+}
