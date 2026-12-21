@@ -47,6 +47,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 8. **Dopo ogni export** si verifica l'orario dei file GLB, per essere sicuri che siano quelli appena esportati (E-18..E-21, PR 279).
 9. **Spazio su disco.** Prima di commit, rebase ed export si controlla lo spazio libero e ci si ferma sotto i 3 GB (E-18..E-21, PR 279).
 10. **Pulizia a fine lotto.** A fine lotto, dopo il merge e dopo aver verificato che i file finali siano su `main`, la sessione sul PC rimuove i propri worktree e svuota la propria cartella `_work` (E-21).
+11. **Non saturare mai lo spazio GitHub (regola di Valerio, 21/12/2026).** I file grezzi pesanti (basi Hunyuan da 40 MB e altri intermedi) vanno in `/mnt/project-files/` e non in Git LFS. Su `main` restano solo i file finali. A ogni PR pesante si controlla l'uso di LFS (`git lfs ls-files -s`) e ci si ferma oltre l'80% di 10 GiB, cioè 8 GiB: oltre quella soglia si avvisa il coordinatore prima di aggiungere altri file. Al 21/12/2026 i file in LFS sono circa 5,5 GB (1.144 file, quasi tutto in `assets/art`).
 
 ## 5. Sospensioni attuali
 
