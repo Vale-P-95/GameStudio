@@ -7,7 +7,7 @@ Ogni `WeaponPart` (`src/resources/weapons/parts/*.tres`) ha nel campo `visual` i
 - L'unità è il metro. In Blender l'asse dell'arma è +Y, che in Godot diventa -Z dopo l'export Y-up.
 - L'origine di un **Haft** (manico) è il punto della presa. Il manico contiene due empty: `HeadSocket` (dove inizia la testa) e `BindingSocket` (dove sta la legatura).
 - **Head** (testa) e **Binding** (legatura) partono dalla propria origine e crescono lungo +Y.
-- Stile: low poly, colori pieni dalla palette dell'art direction, niente texture. Ogni pezzo ha al massimo qualche centinaio di triangoli.
+- Stile v02 (21/12/2026, `scripts/build_weapon_parts_v2.py`): fattura medievale dalla tavola `assets/art/concept/characters/wren/fantasy/wren_armi_fantasy.jpg`, con lame smussate e sgusce, bandelle, rivetti, fasciature a spirale, guardie, pomoli e maglie di catena. Piccole texture dipinte (256 px, venatura del legno lungo l'arma, ferro martellato, acciaio, cuoio, corda) generate dallo script e incluse in ogni GLB. Da 100 a 3.500 triangoli a pezzo. Gli innesti restano quelli della v01 (`scripts/build_weapon_parts.py`).
 
 ## Pezzi e innesti (v01)
 
