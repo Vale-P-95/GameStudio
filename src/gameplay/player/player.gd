@@ -800,7 +800,15 @@ func _throw_sling(attack: AttackData, charge: float) -> bool:
 		return false
 	var origin := global_position + Vector3.UP * 1.4 + facing() * 0.5
 	var aim := _aim_direction()
-	if lock_on.is_locked():
+	if is_aiming() and camera_rig != null:
+		# Aimed shot: toward the crosshair, lifted for the stone's small drop.
+		var hit := camera_rig.aim_hit()
+		if hit.has("point"):
+			var speed := (
+				stats.sling_projectile_speed * lerpf(1.0, stats.sling_charged_speed, charge)
+			)
+			aim = SlingStone.lead_for_drop(origin, hit["point"], speed) - origin
+	elif lock_on.is_locked():
 		aim = lock_on.target_point() - origin
 	visual.rotation.y = MovementMath.yaw_of(Vector3(aim.x, 0.0, aim.z))
 	var shot := attack

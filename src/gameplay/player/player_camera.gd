@@ -18,30 +18,52 @@ extends Node
 @export var focus_fov: float = 12.0
 ## Degrees the view narrows while aiming the sling (mossa 21).
 @export var aim_fov: float = 15.0
+@export_group("Sling aim")
+## Camera distance over the shoulder while aiming (piano animazioni, PR 5).
+@export var aim_spring_length: float = 2.2
+## Shoulder offset while aiming, in the camera's frame (x = right).
+@export var aim_shoulder := Vector3(0.6, 0.15, 0.0)
+## Seconds to move into and out of the aim view.
+@export var aim_blend_time: float = 0.2
+## Mouse and stick sensitivity scale while aiming.
+@export var aim_sensitivity: float = 0.6
+## Metres the aim ray reaches.
+@export var aim_range: float = 60.0
+## World (1) and creature hurtboxes (5).
+@export_flags_3d_physics var aim_mask: int = 1 | 16
 
 ## Set by the player each frame: true while sprinting.
 var sprinting := false
 ## Set by the player while aiming the sling.
 var aiming := false
 
+## 0 = normal view, 1 = over the shoulder.
+var aim_blend := 0.0
+## Nodes the aim ray ignores.
+var aim_exclude: Array[RID] = []
 var yaw := 0.0
 var pitch := deg_to_rad(-20.0)
 var _base_fov := 75.0
 var _focus_left := 0.0
+var _base_spring := 5.0
+var _base_offset := Vector3(0, 1.5, 0)
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if pcam != null:
 		_base_fov = pcam.fov
+		_base_spring = pcam.spring_length
+		_base_offset = pcam.follow_offset
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event
 		if not _locked():
-			yaw -= motion.relative.x * mouse_sensitivity
-			pitch -= motion.relative.y * mouse_sensitivity
+			var scale := lerpf(1.0, aim_sensitivity, aim_blend)
+			yaw -= motion.screen_relative.x * mouse_sensitivity * scale
+			pitch -= motion.screen_relative.y * mouse_sensitivity * scale
 	elif event.is_action_pressed("pause"):
 		var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if captured else Input.MOUSE_MODE_CAPTURED
@@ -58,12 +80,48 @@ func _process(delta: float) -> void:
 		pitch = lerpf(pitch, deg_to_rad(lock_pitch_degrees), 1.0 - exp(-lock_follow_speed * delta))
 	else:
 		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
-		yaw -= stick.x * stick_sensitivity * delta
-		pitch -= stick.y * stick_sensitivity * delta
+		var scale := lerpf(1.0, aim_sensitivity, aim_blend)
+		yaw -= stick.x * stick_sensitivity * scale * delta
+		pitch -= stick.y * stick_sensitivity * scale * delta
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
 	_focus_left = maxf(_focus_left - delta, 0.0)
 	_update_fov(delta)
+	_update_aim_view(delta)
+
+
+## Moves the camera over the right shoulder while aiming (ease in and out).
+func _update_aim_view(delta: float) -> void:
+	var step := delta / maxf(aim_blend_time, 0.01)
+	aim_blend = move_toward(aim_blend, 1.0 if aiming else 0.0, step)
+	var t := ease(aim_blend, -2.0)
+	var spring := lerpf(_base_spring, aim_spring_length, t)
+	if absf(pcam.spring_length - spring) > 0.001:
+		pcam.spring_length = spring
+	var offset := _base_offset + shoulder_offset(aim_shoulder, yaw) * t
+	if not pcam.follow_offset.is_equal_approx(offset):
+		pcam.follow_offset = offset
+
+
+## The shoulder offset turned to face where the camera looks.
+static func shoulder_offset(shoulder: Vector3, view_yaw: float) -> Vector3:
+	return shoulder.rotated(Vector3.UP, view_yaw)
+
+
+## What the centre of the screen points at: {point, collider}. The point is
+## `aim_range` metres ahead when nothing is hit.
+func aim_hit() -> Dictionary:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if camera == null:
+		return {}
+	var from := camera.global_position
+	var to := from - camera.global_basis.z * aim_range
+	var query := PhysicsRayQueryParameters3D.create(from, to, aim_mask, aim_exclude)
+	query.collide_with_areas = true
+	var hit := camera.get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return {"point": to, "collider": null}
+	return {"point": hit["position"], "collider": hit["collider"]}
 
 
 ## Narrows the view for [param seconds] (the page strike's tight shot).
