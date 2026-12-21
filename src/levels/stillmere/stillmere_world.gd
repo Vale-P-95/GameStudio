@@ -23,6 +23,14 @@ const TRIGGER_MIN_RADIUS := 4.0
 ## Terrain3D collision mode "Dynamic / Game" (the addon exposes no named constant).
 const COLLISION_DYNAMIC_GAME := 1
 
+## Finished creature scenes by arena id. A creature whose scene is missing (or not merged yet)
+## keeps its coloured box. Each one stands with its feet on the ground at the spot of the layout.
+const CREATURE_SCENES := {
+	"hodag": "res://src/gameplay/creatures/hodag/hodag.tscn",
+	"kappa": "res://src/gameplay/creatures/kappa/kappa.tscn",
+	"tarantasio": "res://src/gameplay/creatures/tarantasio/tarantasio.tscn",
+}
+
 const KIND_COLORS := {
 	"entry": Color(0.1, 0.1, 0.1),
 	"quest": Color(0.85, 0.64, 0.1),
@@ -730,11 +738,24 @@ func _build_placeholders() -> void:
 		var at: Array = spec[1]
 		var size: Vector3 = spec[2]
 		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
-		pos.y = maxf(height_at(pos.x, pos.z), layout.water_level()) + size.y * 0.5
+		var ground := maxf(height_at(pos.x, pos.z), layout.water_level())
+		var scene_path: String = CREATURE_SCENES.get(spec[0], "")
+		if scene_path != "" and ResourceLoader.exists(scene_path):
+			var creature: Node3D = (load(scene_path) as PackedScene).instantiate()
+			creature.name = String(spec[0]).capitalize()
+			creature.position = Vector3(pos.x, ground, pos.z)
+			creature.add_to_group("creature_spawn")
+			creature.set_meta("creature_id", spec[0])
+			if spec[0] == "hodag":
+				creature.set_meta("phase_2_enabled", hodag_phase_2_enabled)
+			root.add_child(creature)
+			continue
+		pos.y = ground + size.y * 0.5
 		var node := _add_solid(
 			root, "%sPlaceholder" % spec[0], pos, size, Color(0.7, 0.2, 0.2, 1.0)
 		)
 		node.add_to_group("creature_placeholder")
+		node.add_to_group("creature_spawn")
 		node.set_meta("creature_id", spec[0])
 		if spec[0] == "hodag":
 			node.set_meta("phase_2_enabled", hodag_phase_2_enabled)
