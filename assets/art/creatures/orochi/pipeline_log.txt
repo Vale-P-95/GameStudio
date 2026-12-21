@@ -1,0 +1,74 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-ko\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\job.json
+01:42:52 | INFO: Data are loaded, start creating Blender stuff
+01:42:52 | INFO: Blender create Mesh node material
+01:42:53 | INFO: glTF import finished in 0.42s
+Info: Saved as "orochi_high.blend"
+RESULT {"step": "prep", "tris_raw": 199174, "welded_verts": 34839, "parts_found": 2, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-X", "scale": 65.2327, "height_total_m": 31.0, "tris_high": 197834, "dimensions_m": [1.12, 0.833, 0.475], "seconds": 6.0}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-ko\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-ko\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\job.json
+00:01.593  blend            | Read blend: "C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_high.blend"
+Info: Saved as "orochi_low.blend"
+RESULT {"step": "decimate", "tris_before": 197834, "tris_low": 79588, "opposite_face_edges": 1805, "protected_faces_before": 74261, "ratio_protected": 0.6066, "ratio_rest": 0.2829, "edges": 119382, "seconds": 2.1}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ko\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_low.blend C:\Dev\GameStudio-ko\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects orochi --method smart --res 2048 --margin-px 8 --save C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_uv.blend
+{"ok":true,"method":"smart","margin_fraction":0.00391,"objects":{"orochi":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\_work\\orochi_uv.blend"}
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ko\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_uv.blend C:\Dev\GameStudio-ko\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low orochi --high orochi_high --maps normal basecolor roughness --res 2048 --samples 8 --margin-px 8 --device CPU --out C:\Dev\GameStudio-ko\assets\art\creatures\orochi\textures --name Orochi --save C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_baked.blend
+{"ok":true,"device":"CPU","extrusion":1.92317,"res":2048,"maps":{"normal":"//..\\textures\\T_Orochi_N.png","basecolor":"//..\\textures\\T_Orochi_BC.png","roughness":"//..\\textures\\T_Orochi_R.png"},"saved":"C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\_work\\orochi_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ko\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_baked.blend C:\Dev\GameStudio-ko\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Orochi --textures C:\Dev\GameStudio-ko\assets\art\creatures\orochi\textures --objects orochi --save C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_mat.blend
+{"ok":true,"material":"M_Orochi","maps":{"basecolor":"T_Orochi_BC.png","roughness":"T_Orochi_R.png","normal":"T_Orochi_N.png"},"assigned":["orochi"],"saved":"C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\_work\\orochi_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-ko\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\job.json
+00:01.671  blend            | Read blend: "C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\orochi_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "orochi.blend"
+Info: Total files 3 | Changed 3 | Failed 0
+Info: Saved "orochi.blend"
+RESULT {"step": "finalize", "materials": ["M_Orochi"], "images": ["//textures\\T_Orochi_BC.png", "//textures\\T_Orochi_N.png", "//textures\\T_Orochi_R.png"], "tris": 79588}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ko\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ko\assets\art\creatures\orochi\orochi.blend C:\Dev\GameStudio-ko\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects orochi --profile game --max-tris 84000
+{"ok":true,"pass":true,"errors":[],"warnings":["asset lowest point z=-0.0077 (not resting on ground plane z=0)"],"skipped":[],"ground_z":-0.0077,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"orochi":{"verts":39704,"faces":79588,"tris":79588,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.33,"uv_coverage_pct":7.5}}}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ko\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ko\assets\art\creatures\orochi\orochi.blend C:\Dev\GameStudio-ko\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects orochi --out C:\Dev\GameStudio-ko\assets\art\creatures\orochi\orochi.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\orochi.glb","ok":true,"kb":14045.4,"objects":["orochi"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":79588,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-ko\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-ko\assets\art\creatures\orochi\orochi.blend C:\Dev\GameStudio-ko\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-ko\assets\art\creatures\orochi\orochi.glb --source-objects orochi --max-tris 84000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\orochi.glb","bytes":14382496,"frame":1,"source":{"meshes":1,"tris":79588,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[54.3070316,73.0439224,31.0126575],"center_m":[-0.0016145706176757812,0.001556396484375,15.49863226688467],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":79588,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[54.3070316,73.0439224,31.0126575],"center_m":[-0.0016145706176757812,0.001556396484375,15.49863226688467],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-ko\assets\art\creatures\orochi\orochi.blend --python-exit-code 1 --python C:\Dev\GameStudio-ko\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-ko\assets\art\creatures\orochi\_work\job.json
+00:01.641  blend            | Read blend: "C:\Dev\GameStudio-ko\assets\art\creatures\orochi\orochi.blend"
+00:03.063  render           | Saved: 'C:\Dev\GameStudio-ko\assets\art\creatures\orochi\review\orochi_clay_34.png'
+00:04.063  render           | Saved: 'C:\Dev\GameStudio-ko\assets\art\creatures\orochi\review\orochi_color_34.png'
+00:04.563  render           | Saved: 'C:\Dev\GameStudio-ko\assets\art\creatures\orochi\review\orochi_clay_laterale.png'
+00:05.281  render           | Saved: 'C:\Dev\GameStudio-ko\assets\art\creatures\orochi\review\orochi_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_clay_34.png", "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_color_34.png", "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_clay_laterale.png", "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-ko\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-ko\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

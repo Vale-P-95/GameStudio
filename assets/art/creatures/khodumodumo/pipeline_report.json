@@ -1,0 +1,280 @@
+{
+ "id": "khodumodumo",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 8.0,
+   "result": {
+    "step": "prep",
+    "tris_raw": 198030,
+    "welded_verts": 21235,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-X",
+    "scale": 115.8285,
+    "height_total_m": 60.0,
+    "tris_high": 198030,
+    "dimensions_m": [
+     1.198,
+     0.483,
+     0.518
+    ],
+    "seconds": 5.7
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 4.0,
+   "result": {
+    "step": "decimate",
+    "tris_before": 198030,
+    "tris_low": 49822,
+    "opposite_face_edges": 553,
+    "protected_faces_before": 60321,
+    "ratio_protected": 0.6312,
+    "ratio_rest": 0.0866,
+    "edges": 74733,
+    "seconds": 2.0
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00391,
+    "objects": {
+     "khodumodumo": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\_work\\khodumodumo_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 23.8,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 3.2245,
+    "res": 2048,
+    "maps": {
+     "normal": "//..\\textures\\T_Khodumodumo_N.png",
+     "basecolor": "//..\\textures\\T_Khodumodumo_BC.png",
+     "roughness": "//..\\textures\\T_Khodumodumo_R.png"
+    },
+    "saved": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\_work\\khodumodumo_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.4,
+   "result": {
+    "ok": true,
+    "material": "M_Khodumodumo",
+    "maps": {
+     "basecolor": "T_Khodumodumo_BC.png",
+     "roughness": "T_Khodumodumo_R.png",
+     "normal": "T_Khodumodumo_N.png"
+    },
+    "assigned": [
+     "khodumodumo"
+    ],
+    "saved": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\_work\\khodumodumo_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.0,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Khodumodumo"
+    ],
+    "images": [
+     "//textures\\T_Khodumodumo_BC.png",
+     "//textures\\T_Khodumodumo_N.png",
+     "//textures\\T_Khodumodumo_R.png"
+    ],
+    "tris": 49822
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 5.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=0.0092 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": 0.0092,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "khodumodumo": {
+      "verts": 24871,
+      "faces": 49822,
+      "tris": 49822,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.1,
+      "uv_coverage_pct": 35.7
+     }
+    }
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\khodumodumo.glb",
+      "ok": true,
+      "kb": 10482.9,
+      "objects": [
+       "khodumodumo"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 49822,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\khodumodumo.glb",
+    "bytes": 10734540,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 49822,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      55.9892464,
+      138.7841187,
+      59.9810781
+     ],
+     "center_m": [
+      -0.0061206817626953125,
+      0.0201416015625,
+      29.999752569012344
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 49822,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      55.9892464,
+      138.7841187,
+      59.9810781
+     ],
+     "center_m": [
+      -0.0061206817626953125,
+      0.0201416015625,
+      29.999752569012344
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.8,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\review\\khodumodumo_clay_34.png",
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\review\\khodumodumo_color_34.png",
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\review\\khodumodumo_clay_laterale.png",
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\khodumodumo\\review\\khodumodumo_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 49822,
+ "dimensions_m": [
+  55.9892464,
+  138.7841187,
+  59.9810781
+ ],
+ "seconds": 60.1
+}

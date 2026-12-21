@@ -1,0 +1,279 @@
+{
+ "id": "orochi",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 8.3,
+   "result": {
+    "step": "prep",
+    "tris_raw": 199174,
+    "welded_verts": 34839,
+    "parts_found": 2,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-X",
+    "scale": 65.2327,
+    "height_total_m": 31.0,
+    "tris_high": 197834,
+    "dimensions_m": [
+     1.12,
+     0.833,
+     0.475
+    ],
+    "seconds": 6.0
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 4.0,
+   "result": {
+    "step": "decimate",
+    "tris_before": 197834,
+    "tris_low": 79588,
+    "opposite_face_edges": 1805,
+    "protected_faces_before": 74261,
+    "ratio_protected": 0.6066,
+    "ratio_rest": 0.2829,
+    "edges": 119382,
+    "seconds": 2.1
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00391,
+    "objects": {
+     "orochi": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\_work\\orochi_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 22.1,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 1.92317,
+    "res": 2048,
+    "maps": {
+     "normal": "//..\\textures\\T_Orochi_N.png",
+     "basecolor": "//..\\textures\\T_Orochi_BC.png",
+     "roughness": "//..\\textures\\T_Orochi_R.png"
+    },
+    "saved": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\_work\\orochi_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "material": "M_Orochi",
+    "maps": {
+     "basecolor": "T_Orochi_BC.png",
+     "roughness": "T_Orochi_R.png",
+     "normal": "T_Orochi_N.png"
+    },
+    "assigned": [
+     "orochi"
+    ],
+    "saved": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\_work\\orochi_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Orochi"
+    ],
+    "images": [
+     "//textures\\T_Orochi_BC.png",
+     "//textures\\T_Orochi_N.png",
+     "//textures\\T_Orochi_R.png"
+    ],
+    "tris": 79588
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 5.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-0.0077 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -0.0077,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "orochi": {
+      "verts": 39704,
+      "faces": 79588,
+      "tris": 79588,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.33,
+      "uv_coverage_pct": 7.5
+     }
+    }
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\orochi.glb",
+      "ok": true,
+      "kb": 14045.4,
+      "objects": [
+       "orochi"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 79588,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\orochi.glb",
+    "bytes": 14382496,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 79588,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      54.3070316,
+      73.0439224,
+      31.0126575
+     ],
+     "center_m": [
+      -0.0016145706176757812,
+      0.001556396484375,
+      15.49863226688467
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 79588,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      54.3070316,
+      73.0439224,
+      31.0126575
+     ],
+     "center_m": [
+      -0.0016145706176757812,
+      0.001556396484375,
+      15.49863226688467
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.9,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_clay_34.png",
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_color_34.png",
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_clay_laterale.png",
+     "C:\\Dev\\GameStudio-ko\\assets\\art\\creatures\\orochi\\review\\orochi_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 79588,
+ "dimensions_m": [
+  54.3070316,
+  73.0439224,
+  31.0126575
+ ],
+ "seconds": 59.6
+}
