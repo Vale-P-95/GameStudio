@@ -9,7 +9,8 @@
 class_name PlayerAnimator
 extends Node
 
-## Clip used by each state. Names are the imported mannequin's clips.
+## Clip used by each state. Names are the clips of Wren's body (retargeted
+## from the UAL mannequin, same names).
 const CLIPS := {
 	&"jump": &"Jump_Start",
 	&"fall": &"Jump",

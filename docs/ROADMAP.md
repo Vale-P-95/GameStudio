@@ -11,11 +11,15 @@ Dati verificati il 20/12/2026: vedi [Fonti](#fonti). Le regole Steam cambiano: r
 
 ---
 
-## Stato al 20/12/2026
+## Stato al 21/12/2026
 
-- **Fase 0 (setup): quasi completata.** Repo strutturato, Godot 4.7.2 scelto e progetto creato, addon e skill installati, PC configurato ([SETUP_PC.md](SETUP_PC.md)). Manca un primo "hello world" buildato ed eseguito.
-- **Fase 1 (concept): direzione scelta** ([ADR 0002](decisions/0002-direzione-gioco.md)): fantasy RPG open world 3D stilizzato con creature da mitologie e folklore. Prossimi passi: bestiario, pitch definitivo e primi prototipi del combattimento.
+- **Fase 0 (setup): completata.** Repo, Godot 4.7.2, addon, skill, PC ([SETUP_PC.md](SETUP_PC.md)), regole condivise tra sessioni ([COORDINATION.md](COORDINATION.md), [DECISIONS.md](DECISIONS.md)).
+- **Fase 1 (concept): fatta.** Direzione in [ADR 0002](decisions/0002-direzione-gioco.md); bestiario di 104 creature; trama, meccaniche, art direction e livello di Stillmere scritti e in revisione continua.
+- **Fase 2 (vertical slice): in corso.** Wren in 3D (variante H, 46 animazioni), prima pipeline Higgsfield + Blender per le creature (Bonnacon, Tarantasio, Ḫumbaba), sprint libero nel prototipo Godot, dialoghi del slice in Dialogue Manager 4.
+- **Da rivedere (21/12/2026):** Valerio ha chiesto di ripensare da capo la trama, in particolare il ruolo della Cancelleria (anche eliminandola), tenendo l'idea di base: le creature sono sfuggite dal libro e vanno riportate indietro. Il lavoro è della sessione trama; fino alla decisione i documenti di design che dipendono dalla Cancelleria sono provvisori.
 - **Fasi 6–8 (Steam): in pausa.**
+
+Il registro delle attività notturne è in [ATTIVITA-NOTTE.md](ATTIVITA-NOTTE.md).
 
 ## Panoramica
 

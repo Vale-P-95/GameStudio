@@ -146,7 +146,7 @@ Da diffidente a primo alleato. È la prima creatura benevola che il giocatore de
 
 Non ha un arco suo: gli viene restituito, riga per riga. La nuova regola sull’origine delle creature lo rende più forte.
 
-**(nuovo)** Era lo scrivano di una città sul mare, costruita sopra una sorgente di inchiostro vivo. Dalla sorgente uscì qualcosa di piccolo, e lui lo portava in braccio: un gatto. Poi cominciò a sparire gente. Edmer teneva l’elenco. Fu lui il primo a raccontare la cosa, e per paura la raccontò corta: “Divora.” La creatura diventò ciò che lui aveva detto. Quando la città fu vuota scoprì che scrivere con quell’inchiostro lega, legò il nunda nella seconda pagina, e nella prima scrisse sé stesso senza paura, senza dubbio e senza nome, per non doverlo mai rifare.
+**(nuovo)** Era lo scrivano di una città sul mare, costruita sopra una sorgente di inchiostro vivo. Dalla sorgente uscì qualcosa di piccolo, e lui lo portava in braccio: un gatto. Poi cominciò a sparire gente. Edmer teneva l’elenco. Fu lui il primo a raccontare la cosa, e per paura la raccontò corta: “Divora.” Da allora la città seppe del nunda quella parola sola, e nessuno imparò mai come fermarlo. Quando la città fu vuota scoprì che scrivere con quell’inchiostro lega, legò il nunda nella seconda pagina, e nella prima scrisse sé stesso senza paura, senza dubbio e senza nome, per non doverlo mai rifare.
 
 | Momento | Cosa cade | Cosa gli torna |
 | --- | --- | --- |

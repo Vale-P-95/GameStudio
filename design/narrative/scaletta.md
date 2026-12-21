@@ -86,7 +86,7 @@ In più, due momenti che non sono indizi ma conferme: nel capitolo 4 il Corretto
 2. Preparazione: il fiato che porta la febbre, le acque basse, le canne.
 3. Grande scontro nel lago. Tarantasio torna sulla pagina.
 4. Arriva il Correttore con Calla. Controlla l’elenco: il nome del protagonista non c’è (indizio 6). Sfoglia il Bestiario e si ferma a lungo su una pagina.
-5. Corregge sul posto la pagina dell’hodag. Ne esce una bestia più povera e più feroce, che gli obbedisce.
+5. Corregge sul posto la pagina dell’hodag. La bestia è la stessa di prima, con un sigillo rosso, e ora gli obbedisce.
 6. Scelta: catalogare l’uomo selvatico, come ordina il Correttore, oppure lasciarlo nel bosco. La scelta torna nel capitolo 9.
 7. Rimasto solo, il protagonista riceve dal Simurgh tre piume: bruciandone una, lo chiama.
 

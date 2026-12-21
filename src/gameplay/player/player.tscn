@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="11_hitbox"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="12_hurtbox"]
 [ext_resource type="Script" path="res://src/gameplay/bestiary/passage_caster.gd" id="13_passage"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/characters/mannequin/char_mannequin_ual_v01.glb" id="14_body"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/char_wren_v01.glb" id="14_body"]
 [ext_resource type="Script" path="res://src/gameplay/player/player_animator.gd" id="15_anim"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_marker"]
@@ -94,9 +94,6 @@ bone_name = "DEF-hand.R"
 
 [node name="PoleSocket" type="Node3D" parent="Visual/Body3D/Rig/Skeleton3D/HandR"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.08, 0)
-
-[node name="Mannequin" parent="Visual/Body3D/Rig/Skeleton3D" index="0"]
-material_override = SubResource("Mat_body")
 
 [node name="WeaponPivot" type="Node3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.1, 0)
