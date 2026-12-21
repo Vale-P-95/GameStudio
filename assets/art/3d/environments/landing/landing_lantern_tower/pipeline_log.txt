@@ -1,0 +1,86 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\job.json
+12:51:21 | INFO: Data are loaded, start creating Blender stuff
+12:51:21 | INFO: Blender create Mesh node material
+12:51:22 | INFO: glTF import finished in 1.17s
+Info: Saved as "landing_lantern_tower_high.blend"
+RESULT {"step": "prep", "tris_raw": 499950, "welded_verts": 69636, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 12.4377, "height_total_m": 14.0, "tris_high": 499950, "dimensions_m": [0.345, 0.33, 1.126], "seconds": 7.7}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\job.json
+00:01.813  blend            | Read blend: "C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_high.blend"
+Info: Saved as "landing_lantern_tower_low.blend"
+RESULT {"step": "decimate", "tris_before": 499950, "tris_low": 14500, "opposite_face_edges": 1926, "edges": 21750, "seconds": 7.8}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_low.blend C:\Dev\GameStudio-lp\.claude\skills\blender-retopology-uv\scripts\uv_pack.py -- --objects landing_lantern_tower --method smart --res 4096 --margin-px 8 --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_uv.blend
+{"ok":true,"method":"smart","margin_fraction":0.00195,"objects":{"landing_lantern_tower":{"uv_maps":["UVMap"]}},"warnings":[],"saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\_work\\landing_lantern_tower_uv.blend"}
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --user-prefs --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_uv.blend C:\Dev\GameStudio-lp\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low landing_lantern_tower --high landing_lantern_tower_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device GPU --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\textures --name LandingLanternTower --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.30414,"res":4096,"maps":{"normal":"//..\\textures\\T_LandingLanternTower_N.png","basecolor":"//..\\textures\\T_LandingLanternTower_BC.png","roughness":"//..\\textures\\T_LandingLanternTower_R.png","ao":"//..\\textures\\T_LandingLanternTower_AO.png"},"saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\_work\\landing_lantern_tower_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_baked.blend C:\Dev\GameStudio-lp\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_LandingLanternTower --textures C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\textures --objects landing_lantern_tower --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_mat.blend
+{"ok":true,"material":"M_LandingLanternTower","maps":{"basecolor":"T_LandingLanternTower_BC.png","roughness":"T_LandingLanternTower_R.png","ao":"T_LandingLanternTower_AO.png","normal":"T_LandingLanternTower_N.png"},"assigned":["landing_lantern_tower"],"saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\_work\\landing_lantern_tower_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\job.json
+00:01.610  blend            | Read blend: "C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\landing_lantern_tower_mat.blend"
+Info: Deleted 3 data-block(s)
+Info: Saved as "landing_lantern_tower.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "landing_lantern_tower.blend"
+RESULT {"step": "finalize", "materials": ["M_LandingLanternTower"], "images": ["//textures\\T_LandingLanternTower_AO.png", "//textures\\T_LandingLanternTower_BC.png", "//textures\\T_LandingLanternTower_N.png", "//textures\\T_LandingLanternTower_R.png"], "tris": 14500}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend C:\Dev\GameStudio-lp\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects landing_lantern_tower --profile game --max-tris 15225
+{"ok":true,"pass":false,"errors":["z-fighting: landing_lantern_tower (1 overlapping coplanar tri pairs)"],"warnings":[],"skipped":[],"ground_z":0.0013,"zfighting":[{"where":"landing_lantern_tower","tri_pairs":1}],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"landing_lantern_tower":{"verts":7038,"faces":14500,"tris":14500,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.08,"uv_coverage_pct":37.0}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend C:\Dev\GameStudio-lp\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects landing_lantern_tower --mode collapse --ratios 0.5 0.2 --save C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend
+{"ok":true,"mode":"collapse","lods":{"landing_lantern_tower":{"LOD0":14500,"LOD1":7250,"LOD2":2900}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\landing_lantern_tower.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects landing_lantern_tower --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\landing_lantern_tower.glb","ok":true,"kb":33437.2,"objects":["landing_lantern_tower"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":14500,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.glb --source-objects landing_lantern_tower --max-tris 15225 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\landing_lantern_tower.glb","bytes":34239736,"frame":1,"source":{"meshes":1,"tris":14500,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[4.291729,4.1017988,14.0002442],"center_m":[-0.00278472900390625,0.0033129453659057617,7.001386616320815],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":14500,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[4.291729,4.1017988,14.0002442],"center_m":[-0.00278472900390625,0.0033129453659057617,7.001386616320815],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects landing_lantern_tower_LOD1 --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\landing_lantern_tower_LOD1.glb","ok":true,"kb":33065.4,"objects":["landing_lantern_tower_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":7250,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-lp\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend C:\Dev\GameStudio-lp\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects landing_lantern_tower_LOD2 --out C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\landing_lantern_tower_LOD2.glb","ok":true,"kb":32798.8,"objects":["landing_lantern_tower_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":2900,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend --python-exit-code 1 --python C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\_work\job.json
+00:01.812  blend            | Read blend: "C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\landing_lantern_tower.blend"
+00:03.078  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\review\landing_lantern_tower_clay_34.png'
+00:04.625  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\review\landing_lantern_tower_color_34.png'
+00:05.078  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\review\landing_lantern_tower_clay_laterale.png'
+00:05.546  render           | Saved: 'C:\Dev\GameStudio-lp\assets\art\3d\environments\landing\landing_lantern_tower\review\landing_lantern_tower_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\review\\landing_lantern_tower_clay_34.png", "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\review\\landing_lantern_tower_color_34.png", "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\review\\landing_lantern_tower_clay_laterale.png", "C:\\Dev\\GameStudio-lp\\assets\\art\\3d\\environments\\landing\\landing_lantern_tower\\review\\landing_lantern_tower_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-lp\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

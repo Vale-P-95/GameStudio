@@ -159,3 +159,10 @@ Per attivare la GPU serve aggiornare il driver NVIDIA a una versione recente (Ga
 Quando una creatura è unita su main, chi l'ha prodotta avvisa la sessione del bestiario (thread "Scrivere il bestiario delle creature") con i percorsi di riferimento, concept in scena, render in stile c e tavola, così le immagini entrano nel documento del bestiario man mano. I prompt completi vanno in `assets/ai-generated/prompts/creature-<nomi>.md`, con il rimando nelle righe di `AI_ASSET_LOG.md`.
 
 Per le creature grandi (boss) la base Higgsfield si genera da un riferimento senza effetti sospesi (fiato, anelli di luce, fumo): l'image-to-3D li trasformerebbe in geometria. Gli effetti si aggiungono in Blender come oggetti separati, che nel gioco possono diventare parti rompibili.
+
+## Props ed edifici con la stessa pipeline
+
+La pipeline funziona anche per i props (esempio: `assets/art/3d/environments/landing/`): `height_mode = "total"` con
+l'altezza reale, `facing = "-Y"`, `head_density = 1` (niente testa), `min_part_ratio` basso per tenere scale e pezzi
+staccati. Per i render `style_c_render.py` ha `--fronte` (render frontale) e `--aspect` (altezza/larghezza, 1,5 per le
+torri); `--emit-mask texture` accende la mappa `T_<Nome>_E`.
