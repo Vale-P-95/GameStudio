@@ -46,6 +46,11 @@ enum Queued { NONE, LIGHT, HEAVY }
 @export var stats: PlayerStats
 @export var read_device_input := true
 
+## Set by the level (water, mud): scales walk and sprint speed. 1.0 means no change.
+var environment_speed_scale := 1.0
+## Set by the level: false while wading, where sprinting is not allowed.
+var sprint_allowed := true
+
 var state := State.MOVE
 var input := PlayerInput.new()
 ## Yaw the movement is relative to. Updated from the camera rig.
@@ -323,7 +328,7 @@ func _process_move(delta: float) -> void:
 
 	var dir := MovementMath.camera_relative(input.move, camera_yaw)
 	var moving := dir.length_squared() > 0.01
-	var sprinting := input.sprint and moving and on_floor and _pay_sprint(delta)
+	var sprinting := input.sprint and moving and on_floor and sprint_allowed and _pay_sprint(delta)
 	if sprinting and not _sprinting:
 		Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
 	_sprinting = sprinting
@@ -335,7 +340,7 @@ func _process_move(delta: float) -> void:
 		_skid_dir = dir.normalized()
 		_set_state(State.SKID)
 		return
-	var speed := stats.sprint_speed if sprinting else stats.walk_speed
+	var speed := (stats.sprint_speed if sprinting else stats.walk_speed) * environment_speed_scale
 	var accel := stats.acceleration * (1.0 if on_floor else stats.air_control)
 	velocity = MovementMath.approach(velocity, dir * speed, accel, delta)
 	_update_facing(dir, sprinting, delta)

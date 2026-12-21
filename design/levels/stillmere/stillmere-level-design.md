@@ -492,11 +492,11 @@ Costruito in `src/levels/stillmere/` (`stillmere_world.tscn`, dati in `data/`, c
 | 0 | Fatto | Terrain3D carica; servono `git lfs pull` per le librerie native |
 | 1 | **Da fare** | Stanza delle metriche: la tabella 5.1 resta da misurare con il controller vero |
 | 2 | Fatto | R16 importato in 36 regioni da 256 m; il giocatore si ferma sul terreno (verificato) |
-| 3 | Parziale | Piano d'acqua a Y = 0; manca il rallentamento per profondità (Area3D per zona) |
+| 3 | Fatto | Piano d'acqua a Y = 0 e rallentamento per profondità (`StillmereWater`: 85% nelle pozze, 65% e niente sprint nel guado, 50% in acque profonde), con due variabili nuove nel giocatore (`environment_speed_scale`, `sprint_allowed`) |
 | 4 | Fatto | 48 POI come `Marker3D` nel gruppo `poi` (metadati quests, dialogue, lore), percorsi come `Path3D` con nastro; passerelle con collisione a 0,35 m sopra l'acqua |
 | 5, 6, 7, 9, 10 | Parziale | Villaggio a scatole, radura dell'hodag (6 tronchi, 26 ceppi, 3 pozze, leva), guado del kappa, Hollow (7 isole, 4 relitti, 8 pali, 5 canne gialle come `Area3D` nel gruppo `fever_fog`); mancano mostri segnaposto, trigger di scena, trappola e paratie |
 | 8 | Non fatto | Boschi dell'uomo selvatico: solo percorsi e POI |
-| 11 | Non fatto | Preset di luce: c'è un solo ambiente con nebbia |
+| 11 | Parziale | 11 preset di luce in `data/stillmere_light_presets.json` (bibbia visiva, D-032), applicati dai trigger di scena; manca il riposo che avanza al preset seguente e un controllo su tutti e 12 gli screenshot |
 | 12, 13 | Parziale | Verifica automatica in `tools/godot/verify_stillmere.gd`; profilo su GTX 1660 non fatto |
 
 Nodo `ArenaState` (`StillmereArenaState`): stato delle tre sorgenti (`alive`, `quiet`), con salvataggio delle sole variazioni. Prove: `tests/unit/levels/` (9 test), `verify_stillmere.gd` (48 POI, giocatore a 0,00 m dal terreno), cinque screenshot in `production/qa/evidence/stillmere/` (renderer Compatibility su llvmpipe: Terrain3D con Forward+ va in crash su questo software renderer; il terreno ha la scacchiera di default perché non ci sono ancora strati di texture).
@@ -559,3 +559,5 @@ Ogni zona è una scena separata. Il passaggio da una zona all'altra usa il caric
 ### Skill del repository usate
 
 `level-design` (metriche, ritmo, soft lock, struttura del blockout), `godot-genre-open-world` (densità dei POI, streaming a zone, MultiMesh, persistenza a variazioni), `quest-narrative-coherence` (controllo contro registro e lore), `godot-scene-management` (caricamento per zone e stato persistente).
+
+**Aggiornamento del 21 dicembre (sera).** Il guado sul percorso critico è sceso da 429 m a 89 m (circa 11 s persi): il letto dello Slow è rialzato lungo la pista del cervo e la risalita dal guado, tranne un tratto breve vicino al belvedere S07g e il guado dell'arena del kappa (decisione del coordinamento). Aggiunti: 23 trigger di scena (`Area3D` nel gruppo `scene_trigger`, uno per titolo di dialogo, con il nuovo `s1_road_page` al POI S03b), tre mostri segnaposto (scatole alla misura delle schede), interruttore `hodag_phase_2_enabled` (spento), strati di terreno segnaposto con la palette della bibbia visiva. Restano: texture vere, props, profilo su GTX 1660.
