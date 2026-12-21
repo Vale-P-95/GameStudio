@@ -13,7 +13,7 @@ Il gioco si regge su quattro pilastri: ogni meccanica proposta in questo documen
 | Pilastro | In una frase | Come si verifica in un test | Cosa esclude |
 | --- | --- | --- | --- |
 | **Know before you hunt** (conoscere prima di cacciare) | Quello che il giocatore impara su una creatura cambia lo scontro più di qualunque numero | Un giocatore che ha studiato la creatura la risolve in meno della metà del tempo di chi la affronta alla cieca | Danni che crescono solo per livello; creature che si battono solo picchiando più forte |
-| **The page is the game** (la pagina è il gioco) | Ogni sistema passa dalla pagina: ciò che è scritto diventa vero, sulla creatura e sul protagonista | Il giocatore spiega un cambiamento della creatura indicando una riga della pagina | Statistiche nascoste, poteri senza origine nel libro, magia diversa dall'inchiostro vivo |
+| **The page is the game** (la pagina è il gioco) | Ogni sistema passa dalla pagina: ciò che è scritto dice dove trovare una creatura e come affrontarla, e dà forma ai Passage del protagonista | Il giocatore spiega come ha trovato o battuto una creatura indicando una riga della pagina | Statistiche nascoste, poteri senza origine nel libro, magia diversa dall'inchiostro vivo |
 | **Every creature has its way** (ogni creatura ha la sua via) | La soluzione viene dal mito: caccia, prova, patto o inseguimento. Combattere è una via, spesso la peggiore | Almeno una creatura per atto si risolve senza combattere; nessuna creatura si comporta contro la sua scheda | Creature che combattono per il giocatore o si evocano; un contatore di bontà |
 | **Small, dense, handmade** (piccolo, denso, fatto a mano) | Poche creature fatte bene in spazi piccoli e pieni, invece di un mondo grande e vuoto | Ogni area di gioco ha qualcosa da scoprire entro 30 secondi di cammino | Sistemi che chiedono centinaia di asset unici; mappe vaste da riempire |
 
@@ -138,7 +138,7 @@ Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie veng
 | --- | --- | --- | --- | --- | --- |
 | **Pole** (asta) | Pertica da barcaiolo, roncola in asta, forcone | Distanza media, bilanciata | Tiene le creature lontane, buona parata; la versione a uncino tira giù le creature che volano o nuotano | Danno medio alle parti | Vertical slice |
 | **Blade** (lama) | Falcetto, coltellaccio da canne, la lama trovata nella coda del serpente (M-07) | Veloce e versatile | Taglio, combo lunghe | Poco efficace sulle corazze | Atto I |
-| **Twin tools** (attrezzi doppi) | Coltello e punteruolo da rilegatore, ago e tranciafilo | Molto veloce, ravvicinata | Rompe le parti e i sigilli delle creature corrette | Poca portata, parata difficile | Atto I avanzato |
+| **Twin tools** (attrezzi doppi) | Coltello e punteruolo da rilegatore, ago e tranciafilo | Molto veloce, ravvicinata | Rompe le parti rompibili più in fretta | Poca portata, parata difficile | Atto I avanzato |
 | **Maul** (maglio) | Maglio da rilegatore, mazza da carpentiere, pestello da cartiera | Lenta e pesante | Abbatte la postura, fa cadere le creature grandi | Lascia scoperti a lungo | Atto II |
 | **Flail** (correggiato) | Correggiato da trebbiatura, catena con peso | Colpi ad arco che girano attorno alle guardie | Colpisce più parti insieme, buono contro gli sciami | Difficile da controllare vicino ai muri | Atto II |
 | **Hook and line** (uncino e corda) | Arpione da pescatore, rampino | Mischia corta più aggancio a distanza | Aggancia una parte e la tira, apre le creature che fuggono | Danno basso | Atto III |
@@ -231,7 +231,7 @@ Ogni creatura ha due barre, una visibile e una suggerita:
 
 **Parti rompibili.** Ogni creatura grande ha da 2 a 4 parti rompibili. Rompere una parte fa cadere la postura, toglie o indebolisce un attacco e rivela un appunto sulla creatura. Dalle parti rotte non si staccano materiali da forgia: le creature tornano intere nella pagina. A volte nel terreno resta una traccia (una spina, una scaglia) che vale per il crafting (sezione 6).
 
-**Le pagine si vedono sul corpo.** Una creatura si vede quanto è raccontata, in tre gradi (D-045, `bibbia-narrativa.md`): *informe*, *intravista*, *intera*. Le parti che la pagina non nomina sono inchiostro vivo che cola: i colpi le attraversano con metà del danno e non si possono rompere. Ogni riga scritta forma una parte del corpo, sempre nello stesso ordine: prima la parte che fa male (le parole trovate), poi sagoma, zampe, postura, e per ultimi testa, occhi e punto debole (la riga di paura o rispetto). Una parte formata è reale: più pericolosa, ma rompibile. Il punto debole quindi si colpisce solo dopo aver scritto la riga di paura o rispetto. Le creature corrette dal Redactor non sono un quarto grado: sono creature informi con l'inchiostro **asciugato**, opaco e rigido, senza colature, e un **sigillo rosso** della Cancelleria. L'inchiostro asciugato non si attraversa: prende danno pieno ma non si rompe. Il sigillo è la parte rompibile che conta: romperlo scioglie la correzione e libera living ink. Le righe nere restano solo sulla pagina del libro, mai sul corpo.
+**Le righe servono a trovare e affrontare.** Le creature escono dal libro già nella loro forma definitiva (decisione di Valerio, 21 dicembre 2026): la pagina non cambia il corpo né il comportamento. Ogni riga scritta dà a Wren qualcosa di utile: dove e quando trovare la creatura, cosa teme o rispetta, quale parte è il punto debole, come calmarla o come batterla. Il punto debole e le parti rompibili esistono sempre; la riga giusta li rende riconoscibili, evidenziati sotto lock-on. Le creature corrette dal Redactor hanno righe nere sulla loro pagina e nel mondo obbediscono alla Cancelleria; il ruolo della Cancelleria e il segno visibile della correzione sono da chiarire con la trama (conflitto 8).
 
 ### Boss a fasi: ogni fase è una riga
 
@@ -255,7 +255,7 @@ Regole per tutti i boss, prese dalle skill `game-bosses` e `design-action-combat
 
 ## 4. Il sistema Bestiario
 
-Il Bestiario è il cuore del gioco: è insieme la collezione, il diario della storia, la fonte dei poteri e la scheda del protagonista. Non si colleziona, si scrive: ogni riga che il giocatore ricostruisce cambia la creatura nel mondo e il Passage che ne ricava. Le 104 creature del bestiario si dividono per indole in 13 benevole, 35 ambigue e 56 ostili (conteggio su `design/bestiary/bestiario.md`).
+Il Bestiario è il cuore del gioco: è insieme la collezione, il diario della storia, la fonte dei poteri e la scheda del protagonista. Non si colleziona, si scrive: ogni riga che il giocatore ricostruisce gli insegna dove trovare la creatura e come affrontarla, e cambia il Passage che ne ricava. Le 104 creature del bestiario si dividono per indole in 13 benevole, 35 ambigue e 56 ostili (conteggio su `design/bestiary/bestiario.md`).
 
 ### Com'è fatta una pagina
 
@@ -288,30 +288,28 @@ Le righe dedotte da appunti visti e le righe viste in battaglia valgono come rig
 
 **Conferma a blocchi.** Per le pagine dei Warden il libro conferma i collegamenti solo a blocchi di tre, così non si indovina a tentativi (I-32, adattata). Per le creature minori, che hanno 3-5 righe, la conferma è immediata: un blocco di tre coprirebbe quasi tutta la pagina e renderebbe meno chiaro come si riempie, che è una delle quattro domande del slice.
 
-### Gli stati di una creatura
+### Gli stati della pagina
 
-Una creatura passa per questi stati. Lo stato si vede sulla pagina e sul corpo della creatura nel mondo.
+La pagina di una creatura passa per questi stati. La creatura nel mondo resta sempre la stessa: gli stati riguardano solo ciò che il giocatore sa e ha scritto.
 
-| Stato | Cosa vede il giocatore sulla pagina | Come si vede la creatura nel mondo | Atto |
-| --- | --- | --- | --- |
-| Unknown | Pagina vuota, con un'impronta sbiadita della sola riga *As found* | Informe: massa d'inchiostro vivo, nitida solo la parte che le parole trovate nominano | Sempre |
-| Sighted | Uno schizzo della creatura sulla pagina | Informe | Sempre |
-| Studied | Appunti nel taccuino, righe ancora da scrivere | Informe: gli appunti non bastano, serve una riga scritta | Sempre |
-| Catalogued | Pagina ufficiale: la riga *As found* in living ink, le righe viste in inchiostro comune, segnaposto per le righe mancanti | Intravista: una parte formata per ogni riga scritta | Dall'atto I |
-| Annotated | Righe aggiunte dal giocatore, nella sua grafia | Intravista, con più parti formate | Dall'atto II |
-| Rewritten | Pagina completa, miniata e a colori | Intera: tutta formata, a colori, senza colature | Dall'atto III |
-| Redacted | Righe nere sopra il testo: una creatura corretta dal Redactor | Informe con l'inchiostro asciugato (opaco, rigido) e un sigillo rosso; nessuna riga nera sul corpo | Dalla fine dell'atto I |
-| Returned | Solo per i Warden: la creatura torna alla sua terra, la pagina resta come ritratto | Intera | Atto III |
-
-Il grado segue la pagina, non l'atto: una creatura incontrata libera nell'atto I con due righe viste già scritte è intravista. Vale per ogni riga scritta, vista o udita: la creatura del mito e quella nel mondo si vedono allo stesso modo.
+| Stato | Cosa vede il giocatore sulla pagina | Atto |
+| --- | --- | --- |
+| Unknown | Pagina vuota, con un'impronta sbiadita della sola riga *As found* | Sempre |
+| Sighted | Uno schizzo della creatura sulla pagina | Sempre |
+| Studied | Appunti nel taccuino, righe ancora da scrivere | Sempre |
+| Catalogued | Pagina ufficiale: la riga *As found* in living ink, le righe viste in inchiostro comune, segnaposto per le righe mancanti | Dall'atto I |
+| Annotated | Righe aggiunte dal giocatore, nella sua grafia | Dall'atto II |
+| Rewritten | Pagina completa, miniata e a colori | Dall'atto III |
+| Redacted | Righe nere sopra il testo: una creatura corretta dal Redactor | Dalla fine dell'atto I |
+| Returned | Solo per i Warden: la creatura torna alla sua terra, la pagina resta come ritratto | Atto III |
 
 ### I tre gesti
 
 I gesti sono quelli della trama, uno per atto. Ognuno vale sia per le pagine nel libro sia per una creatura che il giocatore ha davanti, perché l'inchiostro vivo non agisce a distanza: servono la pagina in mano e la creatura davanti (o la sua pagina nel libro).
 
 1. **Catalogue** (atto I). Quando la Resolve della creatura arriva a zero, il giocatore tiene premuto il tasto e pronuncia la formula per 2 secondi: "What is told takes shape. What is written stays. [Name]. Stay." Se viene colpito, la formula si interrompe. La creatura torna sulla pagina con la riga *As found* più le righe viste che Wren ha scritto con inchiostro comune. Quelle righe aiutano il giocatore ma non cambiano la creatura, e il Redactor può cancellarle, come succede all'hodag nel slice. Il Passage arriva nella forma più aggressiva. Costa niente.
-2. **Annotate** (atto II). Alla sosta, o durante un incontro quando la creatura è ferma o distratta, il giocatore scrive una riga udita come margin note in living ink. Costa 1 goccia per riga. La creatura cambia subito: una parte del corpo prende forma, torna un comportamento del mito, il Passage cambia forma. Annotare una creatura ancora libera la rende più completa e quindi più leggibile, ma anche più vera: può diventare più pericolosa.
-3. **Rewrite** (atto III). Con le righe udite tutte scritte, il giocatore riscrive la pagina con il racconto intero e, se ci sono, sceglie la versione. Costa da 3 a 5 gocce. La creatura riprende la sua natura completa e il Passage arriva alla forma piena. Per un Warden, il giocatore decide se tenerlo nel libro o restituirlo alla sua terra.
+2. **Annotate** (atto II). Alla sosta, o durante un incontro quando la creatura è ferma o distratta, il giocatore scrive una riga udita come margin note in living ink. Costa 1 goccia per riga. La riga dà subito un'informazione nuova sulla creatura e il Passage cambia forma. La creatura non cambia: è già intera.
+3. **Rewrite** (atto III). Con le righe udite tutte scritte, il giocatore riscrive la pagina con il racconto intero e, se ci sono, sceglie la versione. Costa da 3 a 5 gocce. La pagina è completa e il Passage arriva alla forma piena. Per un Warden, il giocatore decide se tenerlo nel libro o restituirlo alla sua terra.
 
 Le riscritture della storia principale (Tarantasio in M-09, l'Autore in M-13) non consumano la scorta, come già stabilito in `design/narrative/missioni.md`, così il giocatore non resta mai bloccato.
 
@@ -334,7 +332,7 @@ Le creature benevole devono poter dire la loro prima di rientrare (`trama.md`, r
 
 Il Bestiario si apre come un libro vero, con le pagine che si girano. È diviso per terra, poi per ambiente, come il bestiario di design.
 
-- **La pagina** mostra il disegno della creatura (inchiostro che cola dove la pagina è tagliata, nitido dove le righe ci sono), le righe scritte, gli appunti in attesa nel taccuino e il Passage con le sue tre forme.
+- **La pagina** mostra il disegno della creatura (un abbozzo dove la pagina è tagliata, completo dove le righe ci sono), le righe scritte, gli appunti in attesa nel taccuino e il Passage con le sue tre forme.
 - **Le voci a confronto**: dall'atto II, dove esistono, il giocatore vede la descrizione ufficiale, le sue annotazioni, le correzioni del Redactor e le brutte copie della Compilatrice. Confrontarle racconta la trama, come previsto in `trama.md`.
 - **La nota del curatore**, separata e in un'altra grafia, indica il mito reale e la fonte. Serve al rispetto culturale e ai crediti, senza rompere il mondo.
 - **La lettura ad alta voce**: ogni pagina si può ascoltare letta dal protagonista. È la lettura alla sosta e anche una funzione di accessibilità.
@@ -402,7 +400,7 @@ Il protagonista porta i Passage nella propria pagina, e la sua pagina ha poco ma
 
 - **Stessa terra.** Due Passage della stessa terra nello stesso set danno un piccolo effetto legato al luogo: a Stillmere, muoversi nell'acqua bassa non rallenta.
 - **Combinazioni di gesti.** Un Sense che rivela le parti nascoste rende più forte una Technique che rompe le parti. Il gioco lo suggerisce con una riga sulla pagina del protagonista, mai con un numero.
-- **Contro le creature corrette.** I Passage in forma Rewritten fanno danno doppio al sigillo rosso: la pagina completa scioglie meglio la correzione.
+- **Contro le creature corrette.** I Passage in forma Rewritten fanno danno doppio alle creature corrette: la pagina completa scioglie meglio la correzione.
 
 ### Passage dei Warden
 
@@ -558,7 +556,6 @@ La lettura alla sosta è il salvataggio principale, come vuole la trama. Per non
 
 Requisiti da copiare in `design/accessibility-requirements.md` quando si scriverà la specifica UX completa:
 
-- **Leggibilità dei gradi senza il colore.** Le parti informi si riconoscono anche per forma e movimento: inchiostro che cola, contorni che scorrono, nessun dettaglio. L'inchiostro asciugato delle creature corrette è opaco e immobile, e il sigillo rosso ha anche una forma propria (un disco con un taglio), non solo il colore. Va verificato con i filtri per daltonismo.
 - **Segnali d'attacco ridondanti.** Ogni segnale (parabile o da schivare) ha colore, forma e suono diversi.
 - **Testo.** Tre dimensioni di testo, un font ad alta leggibilità per chi ha la dislessia come opzione per la grafia delle pagine, sfondo opaco dietro i sottotitoli.
 - **Lettura ad alta voce.** Le pagine del Bestiario e gli appunti si possono ascoltare. È coerente con la storia: il protagonista legge ad alta voce.
@@ -613,7 +610,6 @@ Il gioco completo con sette terre, come deciso da Valerio, chiede circa 40-50 cr
 | Animare creature diverse costa troppo | Alta | Alto | Scheletri condivisi per famiglie (quadrupedi, serpenti, umanoidi), 6-10 animazioni per creatura minore, riuso tramite le creature corrette |
 | Lo studio risulta noioso o poco chiaro | Media | Alto | Ogni osservazione dura al massimo 20 secondi; un appunto nuovo ogni 1-2 minuti di studio; opzione che evidenzia le abitudini |
 | La Resolve unica rende tutte le vie uguali | Media | Medio | Ogni via ha azioni sue e tempi diversi; testare che il patto sia più veloce della lotta per il kappa |
-| L'inchiostro informe sul corpo non si legge | Media | Alto | È una delle quattro domande del slice: shader dedicato provato presto, controllo con i filtri per daltonismo |
 | Troppo testo da scrivere e tradurre | Alta | Medio | Pagine con 6 righe brevi; racconti dalle schede esistenti; gioco in inglese da subito |
 | Open world grande per un solo sviluppatore | Alta | Molto alto | Terre piccole (massimo 2 × 2 km), una alla volta, decidendo quanto spingersi dopo ogni terra |
 | Coerenza degli asset generati con AI | Media | Medio | Art bible e prompt fissi per famiglia di creature; registro in `assets/ai-generated/AI_ASSET_LOG.md` |
@@ -634,6 +630,7 @@ Il documento è stato controllato contro `design/narrative/` (trama, bibbia, sca
 | 5 | Il racconto intero di Tarantasio in italiano dice ancora "poi il lago fu prosciugato"; la sceneggiatura inglese e la decisione di Valerio dicono che il lago si ritira dopo l'impresa | `regioni-e-creature.md` riga 32, scheda in `bestiario.md` | Da allineare nella sessione della trama; per le meccaniche non cambia nulla |
 | 6 | La story bible dice che nel finale Wren "goes on as a person"; trama e world-lore dicono che Wren diventa la nuova voce del libro | `story-bible.md`, `trama.md` | Da chiarire nella sessione della trama. Per le meccaniche conta solo che il finale non chieda il libro completo |
 | 7 | La trama chiama l'atto II "Leggere", ma il gesto dell'atto II è "annotare" | `trama.md` | Nessun cambio necessario: il documento usa *Annotate* come gesto e lascia "Leggere" come titolo dell'atto |
+| 8 | Valerio ha abbandonato gli stati visivi delle creature (D-045) e non ha chiaro il ruolo della Cancelleria; trama e art direction descrivono ancora inchiostro asciugato e sigillo rosso | `bibbia-narrativa.md`, `trama.md`, `design/art/stati-pagina-proposte.md` | Le meccaniche tengono solo le righe nere sulla pagina e l'obbedienza alla Cancelleria; il segno della correzione nel mondo si decide con la trama |
 
 ### Decisioni di Valerio
 
@@ -644,7 +641,7 @@ Valerio ha risposto il 20 dicembre 2026:
 3. **Niente livelli**: approvato.
 4. **Armi**: tre famiglie erano troppo poche. Le armi diventano tante, scoperte lungo la storia, personalizzabili e costruibili da zero combinando pezzi; il sistema è nella sezione 3.
 5. **Terre piccole e dense**: approvate per ora; quanto spingersi si verifica durante lo sviluppo.
-6. **Annotare una creatura libera la rende più vera, e può renderla più pericolosa**: proposta, ancora da confermare.
+6. **Annotare una creatura libera la rende più vera, e può renderla più pericolosa**: superata. Il 21 dicembre 2026 Valerio ha deciso che le creature escono dal libro già intere e che le righe servono a trovarle e affrontarle. Abbandonati anche i tre gradi visivi (D-045).
 7. **Nomi dei primi tre Passage**: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio), proposti dalla sessione della trama e confermati qui.
 
 ### Prossimi passi
