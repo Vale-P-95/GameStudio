@@ -25,6 +25,14 @@ const TELL_OVERLAY_ALPHA := 0.45
 ## Patrol route. Empty means the creature idles where it starts.
 @export var patrol_points: Array[Node3D] = []
 
+@export_group("First encounter")
+## Extra seconds of white tell on parryable moves until Wren's first parry
+## (onboarding-15-minuti.md, section 3: +0.3 s the first time).
+@export var first_parry_extra_windup: float = 0.0
+## When it beats Wren for the first time ever, it runs back to its lair
+## and gets its Resolve back, instead of standing over her (I-92, I-33).
+@export var flee_on_first_defeat := false
+
 @export_group("Study clues")
 ## Page line written the first time Wren comes within `smell_radius`.
 @export var smell_line: StringName
@@ -43,6 +51,7 @@ var _attack_time := -1.0
 var _hit_active := false
 var _speed_scale := 1.0
 var _clue_timer := 0.0
+var _extra_windup := 0.0
 
 @onready var resolve: ResolveComponent = $ResolveComponent
 @onready var hitbox: Hitbox = $Visual/Hitbox
@@ -143,6 +152,9 @@ func start_attack(attack: AttackData) -> bool:
 		return false
 	current_attack = attack
 	_attack_time = 0.0
+	_extra_windup = 0.0
+	if attack.parryable and not GameSession.onboarding.first_parry_done:
+		_extra_windup = first_parry_extra_windup
 	_hit_active = false
 	var box := hitbox_shape.shape as BoxShape3D
 	if box != null:
@@ -213,8 +225,12 @@ func target() -> Node3D:
 func _step_attack(delta: float) -> void:
 	var a := current_attack
 	_attack_time += delta
-	var t := _attack_time
 	var foe := target()
+	if _attack_time < _extra_windup:
+		# The slower first tell: hold the pose a little longer.
+		stop()
+		return
+	var t := _attack_time - _extra_windup
 	if t < a.windup:
 		stop()
 		if foe != null and t < a.windup * a.aim_cutoff:
@@ -273,12 +289,17 @@ func _on_yielded() -> void:
 
 
 ## Losing the hunt (design section 4): when Wren fades, the creature
-## recovers half the Resolve it lost and goes back to its ground.
+## recovers half the Resolve it lost and goes back to its ground. The very
+## first defeat is gentler: the creature flees to its lair (I-92, I-33).
 func _on_actor_died(actor: Node) -> void:
 	if actor != target() or resolve.has_yielded():
 		return
 	cancel_attack()
 	bt_player.blackboard.set_var(&"target", null)
+	if flee_on_first_defeat and GameSession.onboarding.take_first_defeat():
+		resolve.apply_offense(resolve.max_resolve)
+		Events.creature_fled.emit(data.id)
+		return
 	resolve.apply_offense((resolve.max_resolve - resolve.resolve) * 0.5)
 
 

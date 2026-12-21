@@ -21,6 +21,7 @@ func _ready() -> void:
 	Events.page_line_unlocked.connect(_on_page_line)
 	Events.hit_landed.connect(_on_hit_landed)
 	Events.creature_catalogued.connect(_on_catalogued)
+	Events.creature_fled.connect(_on_creature_fled)
 	for node in get_tree().get_nodes_in_group(LockOn.GROUP):
 		var creature := node as Creature
 		if creature != null:
@@ -78,6 +79,10 @@ func _creature_hunting_player() -> bool:
 		if creature != null and creature.target() == player:
 			return true
 	return false
+
+
+func _on_creature_fled(_creature_id: StringName) -> void:
+	book.request(&"comfort")
 
 
 func _on_catalogued(_creature_id: StringName) -> void:

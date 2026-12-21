@@ -58,3 +58,33 @@ msgstr "Nothing to remember yet."
 
 msgid "UI.BESTIARY.LANGUAGE"
 msgstr "Language: {name}"
+
+msgid "HINT.COMFORT"
+msgstr "{key}: the book has comfort settings, if you want them"
+
+msgid "UI.HUD.CREATURE_FLED"
+msgstr "The {creature} runs back to its lair."
+
+msgid "UI.BESTIARY.COMFORT"
+msgstr "Comfort"
+
+msgid "UI.PRESETS.TITLE"
+msgstr "Before you go"
+
+msgid "UI.PRESETS.NOTE"
+msgstr "Turn on what helps. Everything can be changed later from the book."
+
+msgid "UI.PRESETS.SIGHT"
+msgstr "Sight: no bright flashes, shorter freezes on hits"
+
+msgid "UI.PRESETS.HEARING"
+msgstr "Hearing: important sounds written on screen"
+
+msgid "UI.PRESETS.MOTION"
+msgstr "Motion: no shaking, no camera punches, no slow motion"
+
+msgid "UI.PRESETS.START"
+msgstr "Start"
+
+msgid "UI.PRESETS.KEEP_DEFAULT"
+msgstr "Keep default"

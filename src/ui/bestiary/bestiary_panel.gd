@@ -27,6 +27,7 @@ var _book: PanelContainer
 var _notebook_button: Button
 var _help_button: Button
 var _language_button: Button
+var _comfort_button: Button
 var _close_label: Label
 var _showing_notebook := false
 var _index: ItemList
@@ -140,6 +141,11 @@ static func help_bbcode(book: HintBook, translate: Callable) -> String:
 	return out
 
 
+func _on_comfort_pressed() -> void:
+	var screen := GameSession.open_presets()
+	screen.closed.connect(func() -> void: get_tree().paused = is_open())
+
+
 func _on_language_pressed() -> void:
 	GameSession.language.cycle()
 	_update_language_button()
@@ -228,6 +234,11 @@ func _build() -> void:
 	_language_button.focus_mode = Control.FOCUS_ALL
 	_language_button.pressed.connect(_on_language_pressed)
 	left.add_child(_language_button)
+	_comfort_button = Button.new()
+	_comfort_button.text = "UI.BESTIARY.COMFORT"
+	_comfort_button.focus_mode = Control.FOCUS_ALL
+	_comfort_button.pressed.connect(_on_comfort_pressed)
+	left.add_child(_comfort_button)
 	_close_label = Label.new()
 	var hint := _close_label
 	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)
