@@ -46,6 +46,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 7. **Prima di ogni commit** si controlla con `git diff --cached` che non ci siano file `.import` né texture estratte da Godot (E-18..E-21, PR 279).
 8. **Dopo ogni export** si verifica l'orario dei file GLB, per essere sicuri che siano quelli appena esportati (E-18..E-21, PR 279).
 9. **Spazio su disco.** Prima di commit, rebase ed export si controlla lo spazio libero e ci si ferma sotto i 3 GB (E-18..E-21, PR 279).
+10. **Pulizia a fine lotto.** A fine lotto, dopo il merge e dopo aver verificato che i file finali siano su `main`, la sessione sul PC rimuove i propri worktree e svuota la propria cartella `_work` (E-21).
 
 ## 5. Sospensioni attuali
 
