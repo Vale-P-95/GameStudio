@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://src/gameplay/bestiary/passage_caster.gd" id="13_passage"]
 [ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/char_wren_v01.glb" id="14_body"]
 [ext_resource type="Script" path="res://src/gameplay/player/player_animator.gd" id="15_anim"]
+[ext_resource type="Script" path="res://src/gameplay/player/equipment/equipment_rig.gd" id="16_equip"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_marker"]
 shading_mode = 0
@@ -136,6 +137,13 @@ script = ExtResource("10_flow")
 script = ExtResource("15_anim")
 player = NodePath("..")
 animation_player = NodePath("../Visual/Body3D/AnimationPlayer")
+
+[node name="EquipmentRig" type="Node" parent="." node_paths=PackedStringArray("player", "skeleton", "hand_mount", "placeholder")]
+script = ExtResource("16_equip")
+player = NodePath("..")
+skeleton = NodePath("../Visual/Body3D/Rig/Skeleton3D")
+hand_mount = NodePath("../Visual/WeaponPivot")
+placeholder = NodePath("../Visual/WeaponPivot/PoleMesh")
 
 [node name="PassageCaster" type="Node" parent="." node_paths=PackedStringArray("flow", "health", "origin_node")]
 script = ExtResource("13_passage")

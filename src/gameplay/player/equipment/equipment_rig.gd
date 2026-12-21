@@ -1,0 +1,167 @@
+## Shows what Wren carries and wears on the animated body.
+##
+## The active melee weapon rides in the hand mount (the WeaponPivot under
+## HandR/PoleSocket), the other melee weapons hang on the back and the ranged
+## weapon on the hip. An Outfit swaps the body's colours and attaches its
+## accessories to bones. Slots are BoneAttachment3D nodes made on demand.
+class_name EquipmentRig
+extends Node
+
+## Group of accessory models, so they can be cleared on outfit change.
+const ACCESSORY_GROUP := &"equipment_accessory"
+## Prefix of the BoneAttachment3D nodes this rig creates.
+const SLOT_PREFIX := "Equip_"
+
+## Player whose weapon_changed drives the weapon models. Optional in tests.
+@export var player: Player
+@export var skeleton: Skeleton3D
+## Node that holds the active weapon (grip at origin, forward -Z).
+@export var hand_mount: Node3D
+## Placeholder mesh hidden when the active weapon has a model.
+@export var placeholder: Node3D
+@export var back_bone: StringName = &"DEF-spine.003"
+## Stowed weapons cross the back diagonally, head up over the right shoulder.
+## Solved from the bone's rest frame: see the equipment README.
+@export var back_offset := Transform3D(
+	Basis(
+		Vector3(-0.8233, -0.3132, 0.4734),
+		Vector3(-0.3168, -0.4385, -0.8410),
+		Vector3(0.4710, -0.8424, 0.2619)
+	),
+	Vector3(0.0917, -0.2688, -0.0008)
+)
+@export var hip_bone: StringName = &"DEF-hips"
+## The sling hangs coiled on the right hip.
+@export var hip_offset := Transform3D(
+	Basis(
+		Vector3(-0.2267, -0.0045, -0.9740),
+		Vector3(-0.9716, -0.0687, 0.2265),
+		Vector3(-0.0680, 0.9976, 0.0112)
+	),
+	Vector3(-0.1600, 0.1075, 0.0867)
+)
+@export var outfit: Outfit
+
+
+func _ready() -> void:
+	if player != null:
+		player.weapon_changed.connect(_on_weapon_changed)
+	if outfit != null:
+		apply_outfit(outfit)
+
+
+## Rebuilds every weapon model: `active` in the hand, `stowed` on the back,
+## `ranged` on the hip. Any of them may be null or empty.
+func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void:
+	_clear_weapons(hand_mount)
+	_clear_weapons(slot(back_bone))
+	_clear_weapons(slot(hip_bone))
+	var has_model := false
+	if active != null and hand_mount != null:
+		var model := WeaponVisual.build(active)
+		hand_mount.add_child(model)
+		has_model = model.get_child_count() > 0
+	if placeholder != null:
+		placeholder.visible = not has_model
+	var back := slot(back_bone)
+	for i in stowed.size():
+		if stowed[i] == null or back == null:
+			continue
+		var model := WeaponVisual.build(stowed[i])
+		model.transform = back_offset.translated_local(Vector3(0.06 * i, 0.0, 0.0))
+		back.add_child(model)
+	var hip := slot(hip_bone)
+	if ranged != null and hip != null:
+		var model := WeaponVisual.build(ranged)
+		model.transform = hip_offset
+		hip.add_child(model)
+
+
+## Applies `look`: body colours and accessories. Null restores the default.
+func apply_outfit(look: Outfit) -> void:
+	outfit = look
+	_apply_body_texture(look.body_texture if look != null else null)
+	for node in _accessories():
+		node.get_parent().remove_child(node)
+		node.queue_free()
+	if look == null:
+		return
+	for accessory in look.accessories:
+		var parent := slot(accessory.bone)
+		if parent == null or accessory.scene == null:
+			continue
+		var model := accessory.scene.instantiate() as Node3D
+		model.name = String(accessory.id)
+		model.transform = accessory.offset
+		model.add_to_group(ACCESSORY_GROUP)
+		parent.add_child(model)
+
+
+## BoneAttachment3D that follows `bone`, created the first time. Null if the
+## skeleton is missing or has no such bone.
+func slot(bone: StringName) -> BoneAttachment3D:
+	if skeleton == null or skeleton.find_bone(bone) < 0:
+		return null
+	var node_name := SLOT_PREFIX + String(bone).validate_node_name()
+	var existing := skeleton.get_node_or_null(node_name) as BoneAttachment3D
+	if existing != null:
+		return existing
+	var attachment := BoneAttachment3D.new()
+	attachment.name = node_name
+	attachment.bone_name = bone
+	skeleton.add_child(attachment)
+	return attachment
+
+
+## The skinned body mesh under the skeleton (first MeshInstance3D).
+func body_mesh() -> MeshInstance3D:
+	if skeleton == null:
+		return null
+	for child in skeleton.get_children():
+		if child is MeshInstance3D:
+			return child
+	return null
+
+
+func _on_weapon_changed(weapon: Weapon) -> void:
+	var stowed: Array[Weapon] = []
+	for other in player.stats.melee_weapons:
+		if other != weapon:
+			stowed.append(other)
+	show_weapons(weapon, stowed, player.stats.ranged_weapon)
+
+
+func _apply_body_texture(texture: Texture2D) -> void:
+	var mesh := body_mesh()
+	if mesh == null:
+		return
+	if texture == null:
+		mesh.set_surface_override_material(0, null)
+		return
+	var base := mesh.get_active_material(0)
+	if base is BaseMaterial3D:
+		var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
+		material.albedo_texture = texture
+		mesh.set_surface_override_material(0, material)
+
+
+func _clear_weapons(parent: Node) -> void:
+	if parent == null:
+		return
+	for child in parent.get_children():
+		if child.is_in_group(WeaponVisual.GROUP):
+			parent.remove_child(child)
+			child.queue_free()
+
+
+func _accessories() -> Array[Node]:
+	var found: Array[Node] = []
+	if skeleton == null:
+		return found
+	for child in skeleton.get_children():
+		if not String(child.name).begins_with(SLOT_PREFIX):
+			continue
+		for model in child.get_children():
+			if model.is_in_group(ACCESSORY_GROUP):
+				found.append(model)
+	return found
