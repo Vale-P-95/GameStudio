@@ -252,9 +252,6 @@ func _build_terrain() -> void:
 	terrain.assets = _make_terrain_assets()
 	terrain.material = Terrain3DMaterial.new()
 	terrain.material.auto_shader_enabled = true
-	terrain.material.set_shader_param("auto_base_texture", 0)
-	terrain.material.set_shader_param("auto_overlay_texture", 1)
-	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
 	add_child(terrain)
 	var half := layout.terrain_size() / 2.0
 	var size := int(layout.terrain_size())
@@ -266,6 +263,12 @@ func _build_terrain() -> void:
 	)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
+	# Terrain3D blends the overlay in proportion to flatness (1 on flat ground), so the flat
+	# layer is the overlay and the steep one the base. Set after the data exists, when the
+	# material has built its shader, or the values are lost.
+	terrain.material.set_shader_param("auto_base_texture", 1)
+	terrain.material.set_shader_param("auto_overlay_texture", 0)
+	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
 
 
 ## Placeholder ground layers from the colour palette of the visual bible (section 4): sage

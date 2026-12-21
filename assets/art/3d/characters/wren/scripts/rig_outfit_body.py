@@ -25,6 +25,17 @@ ap.add_argument("outfit")
 ap.add_argument("out")
 ap.add_argument("--wren", default="assets/art/3d/characters/wren/char_wren_v01.glb")
 ap.add_argument("--preview")
+ap.add_argument(
+    "--scale",
+    type=float,
+    help="scala fissa dell'outfit; senza, l'altezza totale si adatta a Wren (un cappello aggiunto la falserebbe)",
+)
+ap.add_argument(
+    "--rigid",
+    action="append",
+    default=[],
+    help="NOME=OSSO: le mesh il cui nome contiene NOME seguono solo OSSO (occhi, cappelli, borse)",
+)
 args = ap.parse_args(argv)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -43,14 +54,22 @@ bpy.ops.object.select_all(action="DESELECT")
 for o in meshes:
     o.select_set(True)
 bpy.context.view_layer.objects.active = meshes[0]
+# pezzi rigidi: un gruppo segnaposto per oggetto, sopravvive all'unione
+RIGID = [r.split("=", 1) for r in args.rigid]
+for o in meshes:
+    for key, bone in RIGID:
+        if key in o.name:
+            g = o.vertex_groups.new(name="_rigid_" + bone)
+            g.add([v.index for v in o.data.vertices], 1.0, "REPLACE")
+            print("RIGIDO", o.name, "->", bone)
 if len(meshes) > 1:
     bpy.ops.object.join()
 outfit = bpy.context.view_layer.objects.active
 outfit.name = "WrenOutfit"
 outfit.parent = None
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-for o in new:
-    if o.name in bpy.data.objects and o is not outfit:
+for o in [o for o in bpy.data.objects if o in new]:  # le mesh unite non esistono piu'
+    if o is not outfit:
         bpy.data.objects.remove(o)
 
 
@@ -63,12 +82,15 @@ def bounds(o):
 
 bmn, bmx = bounds(body)
 omn, omx = bounds(outfit)
-s = (bmx.z - bmn.z) / (omx.z - omn.z)
+s = args.scale or (bmx.z - bmn.z) / (omx.z - omn.z)
 outfit.scale = (s, s, s)
 bpy.ops.object.transform_apply(scale=True)
 omn, omx = bounds(outfit)
 ctr_b = (bmn + bmx) / 2
-ctr_o = (omn + omx) / 2
+# centro preso da gambe e stivali: un accessorio di lato (borsa, lanterna) non sposta il corpo
+low = [outfit.matrix_world @ v.co for v in outfit.data.vertices]
+low = [p for p in low if p.z < omn.z + 0.3 * (omx.z - omn.z)]
+ctr_o = Vector([(min(p[i] for p in low) + max(p[i] for p in low)) / 2 for i in range(3)])
 outfit.location = Vector((ctr_b.x - ctr_o.x, ctr_b.y - ctr_o.y, bmn.z - omn.z))
 bpy.ops.object.transform_apply(location=True)
 
@@ -110,6 +132,16 @@ outfit.select_set(True)
 bpy.context.view_layer.objects.active = outfit
 bpy.ops.object.datalayout_transfer(modifier=dt.name)
 bpy.ops.object.modifier_apply(modifier=dt.name)
+
+for g in [g for g in outfit.vertex_groups if g.name.startswith("_rigid_")]:
+    bone = g.name[len("_rigid_"):]
+    target = outfit.vertex_groups.get(bone) or outfit.vertex_groups.new(name=bone)
+    ids = [v.index for v in outfit.data.vertices if any(e.group == g.index for e in v.groups)]
+    for other in outfit.vertex_groups:
+        if other not in (g, target):
+            other.remove(ids)
+    target.add(ids, 1.0, "REPLACE")
+    outfit.vertex_groups.remove(g)
 
 # scheletro temporaneo con l'A-pose come riposo
 rig_a = rig.copy()
