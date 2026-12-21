@@ -1,0 +1,286 @@
+{
+ "occhi": {
+  "occhi": [
+   {
+    "occhio": "R",
+    "centro": [
+     -0.086,
+     -0.17,
+     1.976
+    ]
+   },
+   {
+    "occhio": "L",
+    "centro": [
+     0.007,
+     -0.185,
+     1.983
+    ]
+   }
+  ],
+  "distanza_occhi_m": 0.094,
+  "raggio_occhio_m": 0.019,
+  "texture": "C:/Dev/GameStudio-lv/assets/art/creatures/leshy/textures/T_Leshy_Occhi.png",
+  "vertici_viso_assottigliati": 7285
+ },
+ "export_0": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy.glb",
+    "ok": true,
+    "kb": 34276.1,
+    "objects": [
+     "leshy",
+     "leshy_Occhio_L",
+     "leshy_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 90406,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_0": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy.glb",
+  "bytes": 35098696,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 90406,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    1.1948014,
+    0.7405713,
+    2.2000323
+   ],
+   "center_m": [
+    -1.665949821472168e-05,
+    -7.855892181396484e-05,
+    1.0999838756579265
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_1": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy_LOD1.glb",
+    "ok": true,
+    "kb": 32196.6,
+    "objects": [
+     "leshy_LOD1",
+     "leshy_Occhio_L",
+     "leshy_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 45554,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_1": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy_LOD1.glb",
+  "bytes": 32969276,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 45554,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    1.1952434,
+    0.7404393,
+    2.1996441
+   ],
+   "center_m": [
+    -5.1409006118774414e-05,
+    -0.00020287930965423584,
+    1.100075242080493
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_2": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy_LOD2.glb",
+    "ok": true,
+    "kb": 31114.4,
+    "objects": [
+     "leshy_LOD2",
+     "leshy_Occhio_L",
+     "leshy_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 18644,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_2": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\leshy\\leshy_LOD2.glb",
+  "bytes": 31861152,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 18644,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    1.1963663,
+    0.7411614,
+    2.1994334
+   ],
+   "center_m": [
+    -0.00014385581016540527,
+    -0.00024937093257904053,
+    1.1001946424221387
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "qa": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "warnings": [
+   "1 parts fully enclosed, not touching (eyes/internals?): ['leshy']"
+  ],
+  "skipped": [],
+  "ground_z": -0.0,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [],
+  "enclosed": [
+   {
+    "object": "leshy",
+    "island_verts": 339,
+    "center": [
+     0.16,
+     -0.106,
+     0.752
+    ]
+   }
+  ],
+  "objects": {
+   "leshy": {
+    "verts": 44773,
+    "faces": 89702,
+    "tris": 89702,
+    "ngons": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "wire_edges": 0,
+    "loose_verts": 0,
+    "degenerate_faces": 0,
+    "zero_length_edges": 0,
+    "inconsistent_normals_edges": 0,
+    "duplicate_verts": 0,
+    "islands": 2,
+    "inside_out_islands": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "materials": 1,
+    "uv_maps": 1,
+    "uv_oob_pct": 0.0,
+    "uv_zero_area_faces": 0,
+    "uv_overlap_pct": 0.26,
+    "uv_coverage_pct": 14.2
+   }
+  }
+ }
+}

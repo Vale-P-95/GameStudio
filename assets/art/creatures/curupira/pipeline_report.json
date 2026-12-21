@@ -3,7 +3,7 @@
  "steps": {
   "1_prep": {
    "ok": true,
-   "seconds": 8.1,
+   "seconds": 8.2,
    "result": {
     "step": "prep",
     "tris_raw": 195820,
@@ -22,124 +22,143 @@
      0.505,
      1.114
     ],
-    "seconds": 5.7
+    "seconds": 6.0
+   }
+  },
+  "2_ritocco_1": {
+   "ok": true,
+   "seconds": 3.1,
+   "result": {
+    "lato_destro": {
+     "asse_caviglia": [
+      -0.085,
+      0.107
+     ],
+     "vertici": 11234
+    },
+    "lato_sinistro": {
+     "asse_caviglia": [
+      0.087,
+      0.107
+     ],
+     "vertici": 11006
+    },
+    "tris": 220752,
+    "boundary_edges": 0
    }
   },
   "3_decimate": {
    "ok": true,
-   "seconds": 4.1,
+   "seconds": 4.4,
    "result": {
     "step": "decimate",
-    "tris_before": 195820,
-    "tris_low": 26750,
-    "opposite_face_edges": 2934,
-    "protected_faces_before": 110191,
-    "ratio_protected": 0.1859,
-    "ratio_rest": 0.0878,
-    "edges": 40125,
-    "seconds": 2.3
+    "tris_before": 220752,
+    "tris_low": 78968,
+    "opposite_face_edges": 3744,
+    "protected_faces_before": 115043,
+    "ratio_protected": 0.5074,
+    "ratio_rest": 0.2046,
+    "edges": 118452,
+    "seconds": 2.4
    }
   },
   "4_uv": {
    "ok": true,
-   "seconds": 2.6,
+   "seconds": 8.7,
    "result": {
-    "ok": true,
-    "method": "smart",
-    "margin_fraction": 0.00391,
-    "objects": {
-     "curupira": {
-      "uv_maps": [
-       "UVMap"
-      ]
-     }
-    },
-    "warnings": [],
-    "saved": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\_work\\curupira_uv.blend"
+    "head_faces": 37631,
+    "scala_testa": 1.554,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
    }
   },
   "5_bake": {
    "ok": true,
-   "seconds": 26.0,
+   "seconds": 122.8,
    "result": {
     "ok": true,
     "device": "CPU",
-    "extrusion": 0.02294,
-    "res": 2048,
+    "extrusion": 0.0236,
+    "res": 4096,
     "maps": {
      "normal": "//..\\textures\\T_Curupira_N.png",
      "basecolor": "//..\\textures\\T_Curupira_BC.png",
-     "roughness": "//..\\textures\\T_Curupira_R.png"
+     "roughness": "//..\\textures\\T_Curupira_R.png",
+     "ao": "//..\\textures\\T_Curupira_AO.png"
     },
-    "saved": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\_work\\curupira_baked.blend"
+    "saved": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\_work\\curupira_baked.blend"
    }
   },
   "6_materiale": {
    "ok": true,
-   "seconds": 2.4,
+   "seconds": 2.3,
    "result": {
     "ok": true,
     "material": "M_Curupira",
     "maps": {
      "basecolor": "T_Curupira_BC.png",
      "roughness": "T_Curupira_R.png",
+     "ao": "T_Curupira_AO.png",
      "normal": "T_Curupira_N.png"
     },
     "assigned": [
      "curupira"
     ],
-    "saved": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\_work\\curupira_mat.blend"
+    "saved": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\_work\\curupira_mat.blend"
    }
   },
   "7_finalize": {
    "ok": true,
-   "seconds": 1.9,
+   "seconds": 2.0,
    "result": {
     "step": "finalize",
     "materials": [
      "M_Curupira"
     ],
     "images": [
+     "//textures\\T_Curupira_AO.png",
      "//textures\\T_Curupira_BC.png",
      "//textures\\T_Curupira_N.png",
      "//textures\\T_Curupira_R.png"
     ],
-    "tris": 26750
+    "tris": 78968
    }
   },
   "8_qa": {
    "ok": true,
-   "seconds": 4.5,
+   "seconds": 5.9,
    "result": {
     "ok": true,
     "pass": false,
     "errors": [
-     "z-fighting: curupira (16 overlapping coplanar tri pairs)"
+     "z-fighting: curupira (22 overlapping coplanar tri pairs)"
     ],
     "warnings": [
-     "hidden back-to-back faces: curupira (21 pairs) - delete to save tris"
+     "hidden back-to-back faces: curupira (126 pairs) - delete to save tris"
     ],
     "skipped": [],
     "ground_z": -0.0,
     "zfighting": [
      {
       "where": "curupira",
-      "tri_pairs": 16
+      "tri_pairs": 22
      }
     ],
     "floating": [],
     "back_to_back": [
      {
       "where": "curupira",
-      "tri_pairs": 21
+      "tri_pairs": 126
      }
     ],
     "enclosed": [],
     "objects": {
      "curupira": {
-      "verts": 13121,
-      "faces": 26750,
-      "tris": 26750,
+      "verts": 39230,
+      "faces": 78968,
+      "tris": 78968,
       "ngons": 0,
       "boundary_edges": 0,
       "nonmanifold_edges": 0,
@@ -160,24 +179,47 @@
       "uv_maps": 1,
       "uv_oob_pct": 0.0,
       "uv_zero_area_faces": 0,
-      "uv_overlap_pct": 0.28,
-      "uv_coverage_pct": 19.7
+      "uv_overlap_pct": 0.47,
+      "uv_coverage_pct": 9.0
      }
     }
    }
   },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.9,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "curupira": {
+      "LOD0": 78968,
+      "LOD1": 39484,
+      "LOD2": 15792
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.blend"
+   }
+  },
   "9_export": {
    "ok": true,
-   "seconds": 3.2,
+   "seconds": 4.5,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\curupira.glb",
+      "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.glb",
       "ok": true,
-      "kb": 11775.0,
+      "kb": 33622.6,
       "objects": [
        "curupira"
       ],
@@ -188,7 +230,7 @@
        "images": 3,
        "animations": 0,
        "skins": 0,
-       "tris": 26750,
+       "tris": 78968,
        "extensions": [],
        "animation_names": []
       }
@@ -199,30 +241,30 @@
   },
   "9_check_export": {
    "ok": true,
-   "seconds": 2.7,
+   "seconds": 2.6,
    "result": {
     "ok": true,
     "pass": true,
     "errors": [],
-    "file": "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\curupira.glb",
-    "bytes": 12057620,
+    "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira.glb",
+    "bytes": 34429560,
     "frame": 1,
     "source": {
      "meshes": 1,
-     "tris": 26750,
+     "tris": 78968,
      "materials": 1,
      "skinned": 0,
      "morphs": 0,
      "morph_names": [],
      "dimensions_m": [
-      0.5820087,
-      0.4081183,
-      0.9001109
+      0.5817706,
+      0.4934928,
+      0.9001137
      ],
      "center_m": [
-      -7.607042789459229e-05,
-      -0.00013624876737594604,
-      0.4500193094390852
+      -1.4901161193847656e-08,
+      0.04305316507816315,
+      0.4500179481510713
      ],
      "uv_issues": null,
      "empty_meshes": [],
@@ -231,20 +273,20 @@
     },
     "imported": {
      "meshes": 1,
-     "tris": 26750,
+     "tris": 78968,
      "materials": 1,
      "skinned": 0,
      "morphs": 0,
      "morph_names": [],
      "dimensions_m": [
-      0.5820087,
-      0.4081183,
-      0.9001109
+      0.5817706,
+      0.4934928,
+      0.9001137
      ],
      "center_m": [
-      -7.607042789459229e-05,
-      -0.00013624876737594604,
-      0.4500193094390852
+      -1.4901161193847656e-08,
+      0.04305316507816315,
+      0.4500179481510713
      ],
      "uv_issues": null,
      "empty_meshes": [],
@@ -262,16 +304,78 @@
     "positions": null
    }
   },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD1.glb",
+      "ok": true,
+      "kb": 31701.4,
+      "objects": [
+       "curupira_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 39484,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\curupira_LOD2.glb",
+      "ok": true,
+      "kb": 30699.7,
+      "objects": [
+       "curupira_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 15792,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
   "10_review": {
    "ok": true,
-   "seconds": 6.3,
+   "seconds": 5.8,
    "result": {
     "step": "review",
     "files": [
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_clay_34.png",
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_color_34.png",
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_clay_laterale.png",
-     "C:\\Dev\\GameStudio-lc\\assets\\art\\creatures\\curupira\\review\\curupira_color_laterale.png"
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_clay_34.png",
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_color_34.png",
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_clay_laterale.png",
+     "C:\\Dev\\GameStudio-lv\\assets\\art\\creatures\\curupira\\review\\curupira_color_laterale.png"
     ]
    }
   }
@@ -280,14 +384,14 @@
  "bake_device": "CPU",
  "qa_pass": false,
  "qa_errors": [
-  "z-fighting: curupira (16 overlapping coplanar tri pairs)"
+  "z-fighting: curupira (22 overlapping coplanar tri pairs)"
  ],
  "export_pass": true,
- "tris": 26750,
+ "tris": 78968,
  "dimensions_m": [
-  0.5820087,
-  0.4081183,
-  0.9001109
+  0.5817706,
+  0.4934928,
+  0.9001137
  ],
- "seconds": 61.9
+ "seconds": 182.0
 }

@@ -8,7 +8,8 @@ Materiale della creatura (lo stesso schema di assets/art/environments/stillmere_
   luce calda;
 - rim dorato leggero (pagina intera);
 - contorno a inchiostro seppia #2B1D14 con inverted hull (Solidify a normali invertite, facce posteriori), spessore
-  di default circa 1% dell'altezza;
+  di default circa 0,3% dell'altezza (un filo; era 1% fino al 21/12), colore #4A3021; se la mesh ha il gruppo "Contorno_spessore" (face_pass.py) lo spessore lo segue
+  (meta' sul viso); gli occhi separati <id>_Occhio_* tengono il loro materiale;
 - oro emissivo #D9A441 solo con --emit-mask embers (braci rosse dell'albedo, come il Bonnacon); default nessuno.
 Post-process: grana di carta come unico passaggio di schermo.
 Scrive <id>_c_34, <id>_c_laterale (sfondo neutro) e <id>_c_<palette> nella palette della terra:
@@ -36,12 +37,15 @@ ap.add_argument("--feet", type=float, default=None,
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 scn = bpy.context.scene
 ob = bpy.data.objects[a.id]
+for o_ in bpy.data.objects:                           # i LOD stanno sopra il LOD0: fuori dal render
+    if o_.name.startswith(a.id + "_LOD"): o_.hide_render = True
 
 def lin(h):
     c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
 SAGE, REED, FOG, MUD = lin("#7E8F5A"), lin("#C9A961"), lin("#A7B8B4"), lin("#5A4A38")
 PAPER, SEPIA, GOLD = lin("#F2E6CB"), lin("#2B1D14"), lin("#D9A441")
+INK = lin("#4A3021")                     # contorno: filo seppia scuro, non nero (standard del 21/12)
 
 class NB:
     def __init__(self, mat):
@@ -116,11 +120,13 @@ if a.emit_mask == "embers":
 nb.link(last, nb.out.inputs[0])
 ob.data.materials.clear(); ob.data.materials.append(mat)
 hull = bpy.data.materials.new("Inchiostro_contorno"); hb = NB(hull)
-he = hb.n("ShaderNodeEmission"); hb.link(hb.rgb(SEPIA), he.inputs["Color"]); hb.link(he.outputs[0], hb.out.inputs[0])
+he = hb.n("ShaderNodeEmission"); hb.link(hb.rgb(INK), he.inputs["Color"]); hb.link(he.outputs[0], hb.out.inputs[0])
 hull.use_backface_culling = True
 ob.data.materials.append(hull)
-sol = ob.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); sol.thickness = -(a.hull or 0.0095 * height); sol.offset = 1.0
+sol = ob.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); sol.thickness = -(a.hull or 0.0032 * height); sol.offset = 1.0
 sol.use_flip_normals = True; sol.use_rim = False; sol.material_offset = 1
+if ob.vertex_groups.get("Contorno_spessore"):            # passata volto: contorno a meta' spessore sul viso
+    sol.vertex_group = "Contorno_spessore"; sol.thickness_vertex_group = 0.0
 
 # ------------------------------------------------------------------ luce, camera, compositor
 for o in list(bpy.data.objects):
@@ -302,6 +308,8 @@ compositor(FOGC)
 place("34"); scn.render.filepath = os.path.join(a.out, f"{a.id}_c_{a.palette}.png"); bpy.ops.render.render(write_still=True); files.append(scn.render.filepath)
 
 if a.human:                                         # figura umana di 1,70 m, davanti alla creatura verso la camera
+    if hi.z <= 6.0:                                 # creatura piccola: nebbia sulla scala della figura, non della creatura
+        sz = max(size, 2.5); scn.world.mist_settings.start, scn.world.mist_settings.depth = sz * 0.8, sz * 6
     hm = bpy.data.materials.new("C_figura"); h_ = NB(hm); he_ = h_.n("ShaderNodeEmission")
     h_.link(three_tone(h_, h_.rgb(lin("#5E6B42")), 4.0), he_.inputs["Color"]); h_.link(he_.outputs[0], h_.out.inputs[0])
     bm = bmesh.new()
@@ -309,16 +317,16 @@ if a.human:                                         # figura umana di 1,70 m, da
     bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.12, matrix=Matrix.Translation((0, 0, 1.58)))
     me = bpy.data.meshes.new("Figura_170"); bm.to_mesh(me); bm.free(); me.materials.append(hm)
     fig = bpy.data.objects.new("Figura_170", me); scn.collection.objects.link(fig)
-    if hi.z > 3.0:
+    if hi.z > 6.0:
         fig.location = (hi.x + 1.5, lo.y + 0.1 * (hi.y - lo.y), 0)              # accanto alle zampe anteriori, sul lato camera
     else:                                                                       # creatura piccola o a misura d'uomo: figura di fianco
         r_ = 0.5 * (hi.x - lo.x) + 0.55; az0 = math.radians(a.human_az)        # stessa profondita' della creatura per la camera
         fig.location = (center.x + r_ * math.cos(az0), center.y + r_ * math.sin(az0), 0)
     fsol = fig.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); fig.data.materials.append(hull)
-    fsol.thickness = -0.012; fsol.offset = 1.0; fsol.use_flip_normals = True; fsol.use_rim = False; fsol.material_offset = 1
+    fsol.thickness = -0.004; fsol.offset = 1.0; fsol.use_flip_normals = True; fsol.use_rim = False; fsol.material_offset = 1
     cd.lens = 32; scn.render.resolution_y = int(a.width * 9 / 16)       # camera bassa vicino alla figura, verso la creatura
     az, el = math.radians(a.human_az), math.radians(4)
-    if hi.z > 3.0:
+    if hi.z > 6.0:
         tgt = Vector((fig.location.x - 0.25 * (hi.x - lo.x), fig.location.y + 0.12 * (hi.y - lo.y), hi.z * 0.45))
         dist = 0.72 * hi.z / math.tan(math.atan(cd.sensor_width * 9 / 16 / 2 / cd.lens))
     else:                                                                       # inquadra creatura e figura per intero
