@@ -39,6 +39,16 @@ Render dal modello di gioco in Godot (`tools/godot/render_wren_looks.tscn`), ste
 
 Le immagini sono in `assets/art/concept/characters/wren/looks/`.
 
+## Direzione fantasy medievale (21/12/2026)
+
+Valerio ha giudicato troppo basici armi, look e oggetti fatti finora (geometria primitiva in Blender). Si rifanno partendo da concept Higgsfield in stile fantasy medievale, nello stile del libro vivente, con il look H come riferimento. Le tre tavole sono la base dei modelli 3D dell'ondata 2.2 del piano consumi:
+
+- Armi, una per famiglia: `assets/art/concept/characters/wren/fantasy/wren_armi_fantasy.jpg`. Glaive col roncolo per l'asta, falcione per la lama, coppia di pugnali da legatore, maglio di quercia cerchiata, correggiato da trebbia, arpione con rampino, fionda di cuoio, balestra da caccia in tiglio.
+- Quattro outfit: `wren_outfit_fantasy.jpg`. Giacca rilegata con farsetto imbottito, cintura, bracciali e fasce alle gambe; Fever con mantellina a scaglie e maschera di panno e corteccia; Water in tela cerata con cappello a tesa larga e stivaloni; Cold in feltro con pelliccia, colbacco e lanterna.
+- Oggetti rapidi e accessori: `wren_oggetti_fantasy.jpg`. Esca in garza, vaso di fumo in terracotta, cetriolo su vassoio di foglie, bende con vasetto di unguento; astuccio per pergamene, corno da inchiostro, lanterna di corno, bussola a meridiana.
+
+Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico tocco magico. Le teste e le impugnature restano quelle dei cataloghi: cambia la fattura, non la famiglia.
+
 ## Limiti noti
 
 - L'usura arriva fino al ginocchio e alle spalle: i pannelli lunghi del cappotto restano quasi puliti. È voluto leggera; si regola in `LANDS` dello script.
@@ -46,11 +56,12 @@ Le immagini sono in `assets/art/concept/characters/wren/looks/`.
 - I sei render qui sotto sono precedenti alle clip per famiglia: le armi pendono dalla mano. Da rifare con `render_wren_looks.tscn`, che ora usa l'idle della famiglia.
 - Le clip sono pose chiave generate da script: leggibili, ma rigide (catena del correggiato e corda dell'uncino senza fisica).
 - Cappello e berretto stanno sopra i capelli, che non si schiacciano.
-- La maschera di corteccia è una fascia piatta, da rifare con un modello vero.
+- La maschera di corteccia è una fascia piatta, da rifare con un modello vero (panno e corteccia legati, senza i filtri laterali che il concept mostra).
 - Il cappotto non ha ancora fisica (SpringBone): segue le cosce con i pesi.
 
 ## Prossimi passi
 
+0. Rifare in Blender armi, outfit e oggetti dalle tre tavole fantasy (ondata 2.2), poi rifare i sei render.
 1. Collegare l'usura alla terra in cui si trova Wren (oggi si sceglie solo nella schermata) e farla crescere con i giorni di viaggio.
 2. Collegare la schermata all'equipaggiamento reale del giocatore al rifugio ("Rest and read").
 3. Segno d'inchiostro "rodato" sui pezzi usati, quando la sessione Meccaniche aggiunge lo stato.

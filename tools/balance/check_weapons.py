@@ -261,7 +261,7 @@ def progression(cat: dict, root: Path) -> list[str]:
     encs = []
     for i, f in enumerate(prog["encounter_files"]):
         for enc in json.loads((root / f).read_text(encoding="utf-8"))["encounters"]:
-            enc["_land"] = i + 1
+            enc["_land"] = enc.get("land", i + 1)
             encs.append(enc)
     by_id = {e["id"]: e for e in encs}
     print("\nIl banco legge la pagina (innesti da creatura)")

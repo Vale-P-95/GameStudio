@@ -978,6 +978,9 @@
    "stun_time": 3.5,
    "skin": "tough",
    "defense": 20,
+   "traits": [
+    "charger"
+   ],
    "page_as_found": "Charges. Tames not.",
    "notes": [
     {
@@ -1591,7 +1594,7 @@
      "id": "peaks_shrines",
      "category": "place",
      "kind": "seen",
-     "text": "It lives on high wooded peaks and shrines.",
+     "text": "It lives on high wooded peaks.",
      "routes": [
       {
        "type": "observe",

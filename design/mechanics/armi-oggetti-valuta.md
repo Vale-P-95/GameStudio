@@ -81,7 +81,7 @@ colpo      = danno × mossa.moltiplicatore × tipo[colpo][pelle] × K / (K + dif
 | Blade (lama) | Stillmere | 8 | 0.4 s | 4 | long_combo: il 4o colpo della catena fa +20% danno | Sweep: fendente circolare che colpisce due parti vicine |
 | Twin tools (attrezzi doppi) | Stillmere | 6 | 0.28 s | 5 | part_breaker: x1.5 danno alle parti rompibili | Stitch: serie di colpi sulla stessa parte, la postura non si rigenera per 2 s |
 | Maul (maglio) | Cedar Deep | 16 | 0.85 s | 2 | stagger: x1.5 danno alla postura | Drop: colpo caricato che atterra le creature grandi se la postura e' sotto il 30% |
-| Flail (correggiato) | Hollow Plains | 13 | 0.7 s | 3 | arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature | Whirl: rotazione che tiene lontani gli sciami |
+| Flail (correggiato) | Hollow Plains | 13 | 0.7 s | 3 | arc: ogni colpo puo' toccare fino a 2 parti; aggira la guardia delle creature | Whirl: rotazione che tiene lontano chi carica e chi arriva in gruppo |
 | Hook and line (uncino e corda) | Narrows | 9 | 0.5 s | 3 | hook: aggancio a 8 m, tira a se' una parte o una creatura piccola | Reel: aggancia e trascina a terra una creatura che fugge o vola |
 | Sling (fionda) | Stillmere | 4 | 0.6 s | 1 | mark: le munizioni da marcatura lasciano una traccia seguibile per 3 minuti | Charged shot: tenuto premuto, interrompe un attacco caricato |
 | Crossbow (balestra) | Eight Vales | 0 | 2.0 s | 1 | heavy_bolt: ignora 20 punti di difesa sulle parti | Pin: inchioda una parte al terreno per 3 s |
@@ -388,7 +388,7 @@ Una **pagina completa** ha tutte le righe scritte, viste e udite. La riga dello 
 | Blade | prima pagina completa di una creatura con almeno due parti rompibili |
 | Twin tools | prima pagina completa di una creatura con una parte rompibile |
 | Maul | prima pagina completa di una creatura grande con pelle coriacea |
-| Flail | prima pagina completa di uno sciame |
+| Flail | prima pagina completa di una creatura che carica |
 | Hook and line | prima pagina completa di una creatura che nuota o vola |
 | Crossbow | prima pagina completa di un Warden con difesa 20 o più |
 
@@ -408,7 +408,7 @@ Mossa speciale di famiglia: prima pagina completa che la sblocca
   blade     parts>=2                 tarantasio (terra 1)
   twin      parts>=1                 hodag (terra 1)
   maul      skin=tough,size=large    hodag (terra 1)
-  flail     trait=swarm              nessuna creatura nei dati di oggi
+  flail     trait=charger            karkadann (terra 3)
   hook      trait=swims|trait=flies  kappa (terra 1)
   sling     dall'inizio
   crossbow  boss,defense>=20         humbaba (terra 2)
@@ -416,7 +416,7 @@ Mossa speciale di famiglia: prima pagina completa che la sblocca
 Slot di margine a 4, 12, 24 pagine complete (base 3)
 ```
 
-Il Flail non ha ancora una creatura che lo sblocchi, perché gli sciami arrivano nelle Hollow Plains, la sua terra: va controllato quando quelle schede saranno pronte.
+Il Flail chiedeva uno sciame, ma le schede delle Hollow Plains non ne hanno (21/12/2026). La regola diventa **una creatura che carica** (tratto `charger`): nella sua terra è il karkadann, e la Whirl serve proprio a tenere lontano chi carica. Se il Bestiario aggiunge uno sciame, la regola può tornare com'era.
 
 ### Cosa deve fare il codice
 
