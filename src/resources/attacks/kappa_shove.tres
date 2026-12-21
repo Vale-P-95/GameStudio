@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"kappa_shove"
+display_name = "Shove"
+damage = 8.0
+poise_damage = 25.0
+knockback = 5.0
+hit_type = 2
+parryable = true
+windup = 0.45
+active = 0.15
+recovery = 0.6
+hitstop = 0.06
+shake = 0.25
+stamina_cost = 0.0
+reach = 1.6
+cooldown = 0.0
+aim_cutoff = 0.6

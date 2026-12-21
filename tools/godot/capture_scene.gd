@@ -9,7 +9,8 @@
 ## facing it), close_creature (same, 2.2 m), yield_creature (Resolve to 0),
 ## interact (holds the formula button), bestiary (opens the book),
 ## sprint, move_left, move_right, jump, course_vault, course_slide, course_ledge,
-## course_climb (start spots on the traversal course).
+## course_climb (start spots on the traversal course), near_kappa (Wren 4.5 m
+## in front of the node named Kappa, facing it), bow (the bow gesture).
 ## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
@@ -86,6 +87,10 @@ func _apply(action: String) -> void:
 			_place_near_creature(6.0)
 		"close_creature":
 			_place_near_creature(2.2)
+		"near_kappa":
+			_place_near_creature(4.5, root.find_child("Kappa", true, false) as Node3D)
+		"bow":
+			input.bow_pressed = true
 		"yield_creature":
 			var creature := _first_creature()
 			if creature != null:
@@ -127,10 +132,11 @@ func _place_on_course(spot: Vector3) -> void:
 	_player.get("camera_rig").set("yaw", 0.0)
 
 
-func _place_near_creature(distance: float) -> void:
+func _place_near_creature(distance: float, creature: Node3D = null) -> void:
 	# Untyped on purpose: typed game classes would compile before the
 	# autoloads exist when this runs as a --script.
-	var creature := _first_creature()
+	if creature == null:
+		creature = _first_creature()
 	if creature == null:
 		return
 	var forward: Vector3 = creature.call("facing")
@@ -138,3 +144,4 @@ func _place_near_creature(distance: float) -> void:
 	_player.global_position = spot + Vector3.UP * 0.1
 	var to := creature.global_position - spot
 	_player.get("camera_rig").set("yaw", atan2(-to.x, -to.z))
+	_player.get("visual").set("rotation", Vector3(0.0, atan2(-to.x, -to.z), 0.0))

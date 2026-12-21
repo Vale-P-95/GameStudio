@@ -21,6 +21,8 @@ signal attack_started(attack: AttackData)
 signal charge_level_changed(level: int)
 ## A dodge slipped a hit at the last moment (mossa 27): the I-48 window opens.
 signal perfect_dodge
+## Wren bowed (a tale action: the kappa must bow back).
+signal bowed
 ## A quick tool's gesture landed (mosse 28-31).
 signal tool_used(slot: int, tool: QuickToolData)
 ## A sling stone left Wren's hand (quick or aimed).
@@ -46,6 +48,7 @@ enum State {
 	LAND_HARD,
 	AIM,
 	TOOL,
+	BOW,
 }
 enum Queued { NONE, LIGHT, HEAVY }
 
@@ -202,6 +205,10 @@ func _physics_process(delta: float) -> void:
 			_process_aim(delta)
 		State.TOOL:
 			tools.process(delta)
+		State.BOW:
+			velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
+			if _state_time >= stats.bow_time:
+				_set_state(State.MOVE)
 	if state != State.VAULT and state != State.LEDGE:
 		_apply_gravity(delta)
 		var fall_speed := -velocity.y
@@ -396,6 +403,9 @@ func _process_move(delta: float) -> void:
 		_start_attack(_light_attacks[0], 0)
 	elif input.attack_heavy_pressed:
 		_start_attack(_heavy_attack, -1)
+	elif input.bow_pressed:
+		_set_state(State.BOW)
+		bowed.emit()
 	elif input.tool_pressed >= 0 and belt.can_use(input.tool_pressed):
 		tools.start(input.tool_pressed)
 	elif input.sling_pressed and _sling_attack != null:

@@ -10,6 +10,9 @@ extends Area3D
 
 ## Emitted after a hit got through the filter.
 signal hit_received(info: DamageInfo)
+## Emitted when a hit lands on a receiver that cannot take it now (a
+## yielded creature): the kappa takes it as an offence after its bow.
+signal hit_refused(info: DamageInfo)
 
 ## Node with `apply_damage(DamageInfo) -> float` and `can_be_hit() -> bool`.
 @export var damageable: Node
@@ -29,6 +32,8 @@ func _ready() -> void:
 ## Called by a Hitbox. Returns true if the hit was taken (even if blocked).
 func receive_hit(info: DamageInfo) -> bool:
 	if damageable != null and not damageable.can_be_hit():
+		info.target = receiver
+		hit_refused.emit(info)
 		return false
 	info.target = receiver
 	# A part still standing is "the right spot" (I-50).

@@ -23,6 +23,8 @@ var sling_pressed := false
 var sling_held := false
 ## Quick-tool slot pressed this frame (0-3), or -1.
 var tool_pressed := -1
+## The bow gesture (a tale action for the kappa).
+var bow_pressed := false
 var switch_weapon_pressed := false
 var lock_on_pressed := false
 var lock_cycle := 0
@@ -45,6 +47,7 @@ func read_device(delta: float) -> void:
 	sling_held = Input.is_action_pressed("sling")
 	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
 	lock_on_pressed = Input.is_action_just_pressed("lock_on")
+	bow_pressed = Input.is_action_just_pressed("bow")
 	tool_pressed = -1
 	for i in 4:
 		if Input.is_action_just_pressed("tool_%d" % (i + 1)):
@@ -78,4 +81,5 @@ func clear_presses() -> void:
 	switch_weapon_pressed = false
 	lock_on_pressed = false
 	tool_pressed = -1
+	bow_pressed = false
 	lock_cycle = 0

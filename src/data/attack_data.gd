@@ -64,6 +64,8 @@ extends Resource
 @export var part_bonus: float = 1.0
 ## Large feedback, a brief tight camera and long hit-stop on contact.
 @export var page_strike := false
+## A heavy blow: tips the kappa's dish while it staggers.
+@export var heavy := false
 ## A hit that breaks a creature's long (charged) windup (the quick sling).
 @export var interrupts_charge := false
 @export_group("Trail")
