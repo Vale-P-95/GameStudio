@@ -83,6 +83,10 @@ blender -b assets/art/creatures/<id>/<id>.blend -P .claude/skills/fedelta-riferi
   2. solo `front` e `back`, con `--base` = la base intermedia, `--apply --save`.
   Fronte e retro restano nitidi, i fianchi prendono il colore dei profili invece del verde della base Hunyuan.
   `--power 2` in entrambe. `--az left=65` (azimut reale) è disponibile ma sul basajaun non ha registrato meglio.
+- **Viste dall'alto** (creature basse e piatte, es. cuero: tavola a 25° sopra l'orizzonte): `--elev 25` alza tutte
+  le camere di proiezione; lo stesso `--elev` va dato a `render_views.py` per il confronto. Le viste di Seedream non
+  sono coerenti tra loro in elevazione (sul cuero la sagoma di fronte vuole ~31°, i fianchi ~25°): resta il valore
+  del prompt. Con motivi netti (macchie del mantello) `--power 8` dà bordi più puliti di `--power 3`.
 - Prova senza crediti: `blender -b -P scripts/prova_andata_ritorno.py -- cartella` (21/12/2026: errore medio 1,5 su
   255 sui texel coperti; immagine in `production/qa/evidence/fedelta-riferimento/prova-andata-ritorno.jpg`).
 
@@ -100,6 +104,20 @@ Quello che nel concept è fatto di ciocche o filamenti si rifà in geometria, no
   setup gratuito "Hair Cards from Curves" di Daniel Bystedt), texture delle ciocche dal colore proiettato;
 - pelo corto e fitto: shell fur in Godot (da verificare l'addon su Godot 4.7 prima di adottarlo);
 - rametti, foglie, corna sottili: parti separate (a mano o con `tripo_segment`) rifatte come mesh o card.
+
+### 7b. Occhi e parti staccabili
+
+- Due occhi frontali: `tools/creature_pipeline/face_pass.py` o direttamente `blender/face_eyes.py --eyes "x,z;x,z"`
+  (posizioni lette sulla vista di fronte nella stessa inquadratura di `render_views.py`). Se la sclera chiara sporge
+  dalla palpebra, `--eye-depth 1.4` e `--eye-r` più piccolo.
+- Più di due occhi, o occhi sul dorso: script per creatura (esempio `assets/art/creatures/cuero/scripts/01_occhi_dorso.py`):
+  i bulbi che Hunyuan ha già modellato si trovano dai texel del colore degli occhi nella base color cotta, e sopra
+  ognuno va una sfera pulita con UV scalata sulla calotta che sporge (iride, bordo, palpebra sul bordo visibile, non
+  sull'equatore). Non togliere le facce dei bulbi Hunyuan: si aprono buchi.
+- Armi fuse alla mano (clava dell'homo salvadego): una scatola sotto il pugno, il pezzo connesso più grande, copia dei
+  dati della mesh ridotta a quelle facce (stessi attributi, quindi nessuna variante di materiale nel glTF), figlia del
+  corpo. Esempio `assets/art/creatures/homo_salvadego/scripts/01_clava_separata.py`. `style_c_render.py` dà alle parti
+  col materiale del corpo la stessa resa e lo stesso contorno.
 
 ### 8. Luce e resa colore in Blender
 

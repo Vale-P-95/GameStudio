@@ -61,6 +61,9 @@ def parse():
                     help="visibilita' per texel (bake d'ombra da un sole nella direzione della vista, default) o per "
                          "vertice (ray cast, piu' grossolana sulle mesh rade)")
     ap.add_argument("--vis-res", type=int, default=2048, help="risoluzione delle mappe di visibilita' per texel")
+    ap.add_argument("--elev", type=float, default=0.0,
+                    help="elevazione delle camere delle viste in gradi sopra l'orizzonte (tavole riprese dall'alto, es. "
+                         "il Cuero a 25): la direzione di proiezione scende di tanto verso il basso")
     ap.add_argument("--az", action="append", default=[], metavar="VISTA=GRADI",
                     help="azimut reale della camera di una vista (0 = front, 90 = left, 180 = back, -90 = right), per le "
                          "tavole i cui fianchi sono in realta' dei 3/4: es. --az left=65 --az right=-65")
@@ -163,15 +166,18 @@ def main():
     for spec in a.az:                                    # direzione da azimut: camera a (sin az, -cos az), guarda il centro
         n_, g_ = spec.split("="); t_ = math.radians(float(g_))
         dirs[n_] = Vector((-math.sin(t_), math.cos(t_), 0.0))
+    if a.elev:                                           # camere alzate: guardano un poco in basso
+        ce, se = math.cos(math.radians(a.elev)), math.sin(math.radians(a.elev))
+        dirs = {n_: Vector((d_.x * ce, d_.y * ce, -se)).normalized() for n_, d_ in dirs.items()}
     views = []  # (nome, direzione, percorso, specchiata)
     for name, d in dirs.items():
         if name in available:
             views.append((name, d, available[name], False))
     if a.mirror_side:
         if "left" in available and "right" not in available:
-            views.append(("right", VIEW_DIRS["right"], available["left"], True))
+            views.append(("right", dirs["right"], available["left"], True))
         if "right" in available and "left" not in available:
-            views.append(("left", VIEW_DIRS["left"], available["right"], True))
+            views.append(("left", dirs["left"], available["right"], True))
     ignored = [n for n in available if n not in VIEW_DIRS]
     if not views:
         sys.exit("Nessuna vista ortografica (front, back, left, right) trovata.")

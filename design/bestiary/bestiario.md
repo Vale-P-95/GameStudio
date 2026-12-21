@@ -82,6 +82,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** I pescatori raccontano che è uno spirito maligno con il corpo di una pelle. Per ucciderlo si getta in acqua un ramo di pianta spinosa. Il Cuero lo afferra come una preda e si ferisce a morte. Si dice che una guaritrice abbia salvato così un intero villaggio.
 
+**Immagini.**
+
+![Cuero, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/cuero/cuero_tavola_multivista.jpg)
+
+![Cuero, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/cuero/cuero_stile_c_34.jpg)
+
 ### Hodag
 
 *Acque · ostile · grande*
@@ -521,6 +527,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Abita i boschi fitti delle valli d’alta montagna. Si spinge fino ai pascoli alti e alle baite isolate.
 
 **Storia.** In una valle di montagna c’è una vecchia casa con un ritratto dipinto sul muro. Mostra l’uomo selvatico con la sua clava. Accanto c’è una scritta: “Sono un uomo selvatico per natura, chi mi offende lo spavento”. Si dice che un tempo insegnò ai pastori a lavorare il latte. Chi lo rispetta impara i segreti del bosco, chi lo offende fugge spaventato.
+
+**Immagini.**
+
+![Homo salvadego, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/homo-salvadego/homo_salvadego_tavola_multivista.jpg)
+
+![Homo salvadego, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/homo-salvadego/homo_salvadego_stile_c_34.jpg)
 
 ### Ḫumbaba
 
