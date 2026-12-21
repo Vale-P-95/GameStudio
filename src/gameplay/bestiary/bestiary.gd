@@ -12,9 +12,15 @@ enum State { UNKNOWN, SIGHTED, STUDIED, CATALOGUED, REDACTED }
 
 const KEY_STATE := "state"
 const KEY_LINES := "lines"
+const KEY_HEARD := "heard"
+## Warden pages confirm deductions in blocks of this size (I-32).
+const LINK_BLOCK := 3
 
 var _entries: Dictionary[StringName, Dictionary] = {}
 var _passages: Array[StringName] = []
+var _notes: Array[StringName] = []
+## Warden links waiting for a full block, by creature: [[note_a, note_b], ...].
+var _pending_links: Dictionary[StringName, Array] = {}
 
 
 ## State of a creature's page.
@@ -103,6 +109,76 @@ func page_text(data: CreatureData) -> PackedStringArray:
 	return out
 
 
+## Notebook notes found so far, in order.
+func notes() -> Array[StringName]:
+	return _notes.duplicate()
+
+
+func has_note(note_id: StringName) -> bool:
+	return _notes.has(note_id)
+
+
+## Adds an observed note. Returns false if it was already in the notebook.
+func add_note(note_id: StringName) -> bool:
+	if _notes.has(note_id):
+		return false
+	_notes.append(note_id)
+	return true
+
+
+## Heard lines: listened to but not yet written (Act I has only Catalogue).
+func heard_of(id: StringName) -> Array[StringName]:
+	var out: Array[StringName] = []
+	out.assign(_entry(id).get(KEY_HEARD, []))
+	return out
+
+
+func hear_line(id: StringName, line_id: StringName) -> bool:
+	if heard_of(id).has(line_id) or has_line(id, line_id):
+		return false
+	var entry := _ensure(id)
+	var heard: Array = entry.get(KEY_HEARD, [])
+	heard.append(String(line_id))
+	entry[KEY_HEARD] = heard
+	return true
+
+
+## Links two notes in the notebook. Minor creatures confirm at once:
+## {"status": "confirmed" or "wrong"}. Warden pages wait for a block of
+## three: {"status": "pending", "count": n} or {"status": "block", "correct": n}.
+## {"status": "missing"} if a note is not owned.
+func try_link(
+	catalog: BestiaryCatalog, id: StringName, note_a: StringName, note_b: StringName
+) -> Dictionary:
+	if not (has_note(note_a) and has_note(note_b)) or note_a == note_b:
+		return {"status": "missing"}
+	var page := catalog.page(id)
+	if page != null and page.warden:
+		var pending: Array = _pending_links.get(id, [])
+		pending.append([String(note_a), String(note_b)])
+		if pending.size() < LINK_BLOCK:
+			_pending_links[id] = pending
+			return {"status": "pending", "count": pending.size()}
+		_pending_links.erase(id)
+		var correct := 0
+		for link: Array in pending:
+			var found := catalog.line_for_link(id, StringName(link[0]), StringName(link[1]))
+			if found != null:
+				correct += 1
+				add_line(id, found.id)
+		return {"status": "block", "correct": correct}
+	var page_line := catalog.line_for_link(id, note_a, note_b)
+	if page_line == null:
+		return {"status": "wrong"}
+	add_line(id, page_line.id)
+	return {"status": "confirmed", "line": page_line.id}
+
+
+## Links waiting for a Warden block.
+func pending_link_count(id: StringName) -> int:
+	return _pending_links.get(id, []).size()
+
+
 ## Save provider interface for GameSession.
 func save_state() -> Dictionary:
 	var entries := {}
@@ -111,12 +187,22 @@ func save_state() -> Dictionary:
 	var passage_names: Array[String] = []
 	for p in _passages:
 		passage_names.append(String(p))
-	return {"entries": entries, "passages": passage_names}
+	var note_names: Array[String] = []
+	for n in _notes:
+		note_names.append(String(n))
+	var pending := {}
+	for id in _pending_links:
+		pending[String(id)] = _pending_links[id].duplicate(true)
+	return {
+		"entries": entries, "passages": passage_names, "notes": note_names, "pending_links": pending
+	}
 
 
 func load_state(state: Dictionary) -> void:
 	_entries.clear()
 	_passages.clear()
+	_notes.clear()
+	_pending_links.clear()
 	var entries: Dictionary = state.get("entries", {})
 	for key: String in entries:
 		var entry: Dictionary = entries[key].duplicate(true)
@@ -124,6 +210,11 @@ func load_state(state: Dictionary) -> void:
 		_entries[StringName(key)] = entry
 	for p: String in state.get("passages", []):
 		_passages.append(StringName(p))
+	for n: String in state.get("notes", []):
+		_notes.append(StringName(n))
+	var pending: Dictionary = state.get("pending_links", {})
+	for key: String in pending:
+		_pending_links[StringName(key)] = pending[key].duplicate(true)
 
 
 func _entry(id: StringName) -> Dictionary:
@@ -132,7 +223,7 @@ func _entry(id: StringName) -> Dictionary:
 
 func _ensure(id: StringName) -> Dictionary:
 	if not _entries.has(id):
-		_entries[id] = {KEY_STATE: State.UNKNOWN, KEY_LINES: []}
+		_entries[id] = {KEY_STATE: State.UNKNOWN, KEY_LINES: [], KEY_HEARD: []}
 	return _entries[id]
 
 

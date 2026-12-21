@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_seen_0"]
+script = ExtResource("route")
+kind = 0
+key = &"kappa_in_shallows"
+where = "dal sasso piatto della sponda nord, senza farsi vedere, al tramonto"
+
+[sub_resource type="Resource" id="route_seen_1"]
+script = ExtResource("route")
+kind = 2
+key = &"grabbed"
+where = "la prima presa nella lotta"
+
+[sub_resource type="Resource" id="line_seen"]
+script = ExtResource("line")
+id = &"seen"
+text = "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head."
+category = 0
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_seen_0"), SubResource("route_seen_1")])
+reveals = Array[StringName]([&"highlight_part:dish"])
+
+[sub_resource type="Resource" id="route_bow_0"]
+script = ExtResource("route")
+kind = 3
+key = &"drover"
+where = "S08 guado, il mandriano (s2_ford)"
+
+[sub_resource type="Resource" id="route_bow_1"]
+script = ExtResource("route")
+kind = 0
+key = &"bow_first_post"
+where = "palo BOW FIRST sulla sponda, più vecchio del villaggio"
+
+[sub_resource type="Resource" id="line_bow"]
+script = ExtResource("line")
+id = &"bow"
+text = "Bow to it and it must bow back. The dish empties and its strength goes."
+category = 3
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_bow_0"), SubResource("route_bow_1")])
+reveals = Array[StringName]([&"prompt:tale_action:bow"])
+
+[sub_resource type="Resource" id="route_cucumbers_0"]
+script = ExtResource("route")
+kind = 3
+key = &"drover"
+where = "S08 guado, il mandriano (s2_ford)"
+
+[sub_resource type="Resource" id="route_cucumbers_1"]
+script = ExtResource("route")
+kind = 0
+key = &"offering_stone"
+where = "sasso delle offerte (0,332): bucce vecchie e un cesto rotto"
+
+[sub_resource type="Resource" id="line_cucumbers"]
+script = ExtResource("line")
+id = &"cucumbers"
+text = "Fond of cucumbers, and of wrestling."
+category = 2
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_cucumbers_0"), SubResource("route_cucumbers_1")])
+reveals = Array[StringName]([&"prompt:tale_action:leave_cucumber"])
+
+[sub_resource type="Resource" id="note_kappa_in_shallows"]
+script = ExtResource("note")
+id = &"kappa_in_shallows"
+text = "dal sasso piatto della sponda nord, senza farsi vedere, al tramonto"
+
+[sub_resource type="Resource" id="note_bow_first_post"]
+script = ExtResource("note")
+id = &"bow_first_post"
+text = "palo BOW FIRST sulla sponda, più vecchio del villaggio"
+
+[sub_resource type="Resource" id="note_offering_stone"]
+script = ExtResource("note")
+id = &"offering_stone"
+text = "sasso delle offerte (0,332): bucce vecchie e un cesto rotto"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "A spirit of rivers, ponds and fords. Once it was a killer: it drowned people and dragged horses and oxen under. Now it is more mischief than malice. A farmer saw one hauling his horse into the river. The horse hauled the kappa to the stable instead, and the farmer tore off its arm. The kappa wept and begged for it. In return it swore to do no more harm and gave him the recipe for a medicine. People still leave cucumbers in the stream."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"kappa"
+display_name = "Kappa"
+as_found = "Drowns."
+lines = Array[ExtResource("line")]([SubResource("line_seen"), SubResource("line_bow"), SubResource("line_cucumbers")])
+notes = Array[ExtResource("note")]([SubResource("note_kappa_in_shallows"), SubResource("note_bow_first_post"), SubResource("note_offering_stone")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Kappa: river spirit of Japanese folklore. The bow, the water dish, the cucumbers and the bone-setting medicine recipe come from Edo-period tales."
