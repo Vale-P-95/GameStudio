@@ -9,6 +9,8 @@ extends CharacterBody3D
 
 signal attack_started(attack: AttackData)
 signal phase_changed(phase: int)
+## The aggro bellow, once per encounter.
+signal roared
 ## The formula was spoken and the creature went back onto its page.
 signal catalogued
 
@@ -41,6 +43,9 @@ const TELL_OVERLAY_ALPHA := 0.45
 @export var roar_line: StringName
 @export var hearing_range: float = 30.0
 
+## True when a CreatureAnimator plays skeletal clips: the placeholder tilt
+## and sink for stun and yield are then skipped.
+var animated := false
 var phase := 1
 var home := Vector3.ZERO
 var current_attack: AttackData
@@ -211,6 +216,7 @@ func write_into_page() -> bool:
 
 ## Called by the roar task: Wren hears it if close enough.
 func on_roared() -> void:
+	roared.emit()
 	var foe := target()
 	if roar_line != &"" and foe != null and distance_to(foe) <= hearing_range:
 		GameSession.bestiary.add_line(data.id, roar_line)
@@ -276,15 +282,18 @@ func _update_phase() -> void:
 
 func _on_posture_broken() -> void:
 	cancel_attack()
-	visual.rotation.z = deg_to_rad(18.0)
 	Events.creature_stunned.emit(data.id)
+	if animated:
+		return
+	visual.rotation.z = deg_to_rad(18.0)
 	await get_tree().create_timer(resolve.stun_time).timeout
 	visual.rotation.z = 0.0
 
 
 func _on_yielded() -> void:
 	cancel_attack()
-	visual.position.y = -0.35
+	if not animated:
+		visual.position.y = -0.35
 	Events.creature_yielded.emit(data.id)
 
 

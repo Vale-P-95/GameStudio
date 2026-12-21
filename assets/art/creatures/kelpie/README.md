@@ -1,5 +1,8 @@
 # Kelpie (Stillmere): metodo fedele (D-051)
 
+> **21/12/2026, sera:** `kelpie_rigged.glb` è rifatto sul Kelpie ricotto dalla base senza proiezione (la fascia chiara sul muso
+> non c'è più): stesso scheletro, stessi nomi delle ossa, stesse clip; cambiano solo mesh e texture.
+
 Cavallo da tiro d'acqua, 1,6 m al garrese, criniera e coda d'alghe a nastri, briglia di cuoio con due anelli
 d'ottone, niente corno, gambe staccate. Sostituisce la versione provvisoria del ramo claude/kelpie-anguana (99f06df).
 
@@ -42,3 +45,8 @@ proiezione delle viste. Il Kelpie è ricotto dalla base Hunyuan 3.1 (job 7c39aa0
 LOD0 88.676 tris, texture 4K; LOD1 e LOD2 con texture 2K e 1K; niente .blend né PNG separati (regola "solo file
 finali"). Lo scheletro con le clip (`kelpie_rigged.glb`, PR 296) è rifatto sulla stessa mesh. La descrizione sopra è
 della versione precedente.
+## Scheletro (21/12/2026)
+
+`kelpie_rigged.glb`: stessa mesh del GLB statico con uno scheletro da 29 ossa (schiena, collo, testa, coda in 5 pezzi, quattro zampe da 4 ossa), pesi al massimo 4 per vertice, `rig_check` PASS. Punti di riferimento in `tools/creature_pipeline/examples/kelpie/kelpie_rig.toml`, pose di prova in `production/qa/evidence/creature-pipeline/scheletri-quadrupedi/`. Metodo in `docs/tools/creature-pipeline.md`, sezione Scheletro.
+
+Clip nel GLB (30 fps): Idle, Walk, Run in loop sul posto, Attack, Hit, Yield. Fotogrammi chiave in `production/qa/evidence/creature-pipeline/scheletri-quadrupedi/kelpie_clip.jpg`.

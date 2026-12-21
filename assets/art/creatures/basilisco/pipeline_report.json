@@ -1,0 +1,354 @@
+{
+ "id": "basilisco",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 23.8,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 30148,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing_auto": {
+     "axis": "Y",
+     "area_neg": 3.6335,
+     "area_pos": 0.9696
+    },
+    "facing": "-Y",
+    "scale": 0.358,
+    "height_total_m": 0.309,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.589,
+     0.698,
+     0.862
+    ],
+    "seconds": 8.8
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.6,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 60000,
+    "opposite_face_edges": 460,
+    "edges": 90000,
+    "seconds": 6.8
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "head_faces": 7159,
+    "scala_testa": 1.722,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 286.8,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.00899,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Basilisco_N.png",
+     "basecolor": "//../textures/T_Basilisco_BC.png",
+     "roughness": "//../textures/T_Basilisco_R.png",
+     "ao": "//../textures/T_Basilisco_AO.png"
+    },
+    "saved": "<work>/out/basilisco/_work/basilisco_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "material": "M_Basilisco",
+    "maps": {
+     "basecolor": "T_Basilisco_BC.png",
+     "roughness": "T_Basilisco_R.png",
+     "ao": "T_Basilisco_AO.png",
+     "normal": "T_Basilisco_N.png"
+    },
+    "assigned": [
+     "basilisco"
+    ],
+    "saved": "<work>/out/basilisco/_work/basilisco_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Basilisco"
+    ],
+    "images": [
+     "//textures/T_Basilisco_AO.png",
+     "//textures/T_Basilisco_BC.png",
+     "//textures/T_Basilisco_N.png",
+     "//textures/T_Basilisco_R.png"
+    ],
+    "tris": 60000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "basilisco": {
+      "verts": 29990,
+      "faces": 60000,
+      "tris": 60000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 24.0
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 1.2,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "basilisco": {
+      "LOD0": 60000,
+      "LOD1": 30000,
+      "LOD2": 12000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "<work>/out/basilisco/basilisco.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/basilisco/basilisco.glb",
+      "ok": true,
+      "kb": 28905.4,
+      "objects": [
+       "basilisco"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 60000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "<work>/out/basilisco/basilisco.glb",
+    "bytes": 29599180,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 60000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.210714,
+      0.2500239,
+      0.3087499
+     ],
+     "center_m": [
+      1.13658607006073e-05,
+      -9.447336196899414e-06,
+      0.15437635704216746
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 60000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.210714,
+      0.2500239,
+      0.3087499
+     ],
+     "center_m": [
+      1.13658607006073e-05,
+      -9.447336196899414e-06,
+      0.15437635704216746
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/basilisco/basilisco_LOD1.glb",
+      "ok": true,
+      "kb": 27910.0,
+      "objects": [
+       "basilisco_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 30000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/basilisco/basilisco_LOD2.glb",
+      "ok": true,
+      "kb": 27283.7,
+      "objects": [
+       "basilisco_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 12000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.4,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 60000,
+ "dimensions_m": [
+  0.210714,
+  0.2500239,
+  0.3087499
+ ],
+ "error": "10_review fallito (codice -6); vedi <work>/out/basilisco/pipeline_log.txt",
+ "seconds": 338.2
+}
