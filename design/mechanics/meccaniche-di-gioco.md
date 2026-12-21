@@ -53,9 +53,9 @@ Il mondo è aperto dentro ogni atto ma piccolo e denso: Stillmere, la regione de
 
 | Azione | Come funziona | Limite voluto | Nel vertical slice |
 | --- | --- | --- | --- |
-| Camminare, correre, sprint | Sprint consuma stamina; si recupera camminando | Nessun limite fuori combattimento oltre la stamina | Sì |
+| Camminare, correre, sprint | Fuori dal combattimento lo sprint è libero e non ha barra; in combattimento (una creatura ha visto il protagonista) lo sprint consuma stamina (I-47) | Il movimento resta fluido nell'esplorazione; la stamina conta solo dove è una scelta tattica | Sì |
 | Salto e scavalco | Salto basso, scavalco automatico di ostacoli fino a 1,2 m | Niente salti acrobatici o doppi salti | Sì |
-| Arrampicata | Solo su superfici segnate dal mondo: rampicanti, scale di corda, rocce con appigli, travi | Non su ogni parete: evita il costo di animazione e level design di un'arrampicata libera | Sì, poche superfici |
+| Arrampicata | Solo su superfici segnate dal mondo: rampicanti, scale di corda, rocce con appigli, travi. Le scalate brevi sono libere; solo le scalate lunghe hanno una presa che si consuma e si recupera sugli appigli di sosta (I-47) | Non su ogni parete: evita il costo di animazione e level design di un'arrampicata libera | Sì, poche superfici |
 | Nuoto | In acqua bassa si cammina lenti; in acqua alta si nuota consumando stamina | Il protagonista è fatto d'inchiostro: l'acqua profonda lo stanca il doppio (vedi Inkweight) | Sì |
 | Barchino (*punt*) | A Stillmere ci si sposta tra i canneti con una barca a pertica dei barcaioli | Solo nei canali e nel lago | No: rimandato a dopo lo slice (I-45). Nel slice Stillmere si gira a piedi e a nuoto |
 | Passage di movimento | Alcune creature lasciano un modo di muoversi: il *River grip* del kappa tira il protagonista oltre un breve tratto d'acqua, altri fanno nuotare sott'acqua o correre sui tetti | Uno solo attivo per volta | Kappa |
@@ -216,7 +216,7 @@ Non tutto si para: gli attacchi delle creature enormi (la coda di Tarantasio, un
 ### Risorse in combattimento
 
 - **Health** (*Ink*): la vita del protagonista. Le ferite sanguinano nero, come dice la trama. Si recupera alla sosta e con le bende o i rimedi.
-- **Stamina**: schivata, sprint, guardia, attacchi pesanti. Si ricarica in fretta quando non si spende.
+- **Stamina**: schivata, sprint, guardia, attacchi pesanti. Esiste solo in combattimento: fuori dagli scontri lo sprint non la consuma (I-47). Si ricarica in fretta quando non si spende.
 - **Flow**: l'inchiostro del protagonista che si muove quando combatte bene. Cresce con parate, schivate all'ultimo istante e colpi alle parti giuste; serve per i Passage tecnici. Se il Flow è vuoto, un Passage si può usare lo stesso pagando con la vita: il protagonista sanguina inchiostro.
 - **Inkweight**: quanto il protagonista è fatto d'inchiostro, in base ai Passage che porta (sezione 5). Con la pioggia forte o in acqua profonda la stamina si ricarica più lentamente.
 
