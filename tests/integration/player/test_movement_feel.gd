@@ -58,3 +58,23 @@ func test_body_follows_dodge_and_attack() -> void:
 
 func test_pole_rides_in_the_hand() -> void:
 	assert_str(String(_player.weapon_pivot.get_parent().name)).is_equal("PoleSocket")
+
+
+func test_sprint_is_free_out_of_combat() -> void:
+	var before := _player.stamina.current
+	_player.input.sprint = true
+	_player.input.move = Vector2(1, 0)
+	await PhysicsTicks.run(self, 30)
+	assert_bool(_player.is_in_combat()).is_false()
+	assert_float(_player.stamina.current).is_equal(before)
+
+
+func test_sprint_costs_stamina_once_a_creature_spots_wren() -> void:
+	var creature: Creature = _runner.find_child("Hodag")
+	creature.bt_player.blackboard.set_var(&"target", _player)
+	var before := _player.stamina.current
+	_player.input.sprint = true
+	_player.input.move = Vector2(1, 0)
+	await PhysicsTicks.run(self, 30)
+	assert_bool(_player.is_in_combat()).is_true()
+	assert_float(_player.stamina.current).is_less(before)

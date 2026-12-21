@@ -10,7 +10,7 @@ Deve rispondere a quattro domande, e a nient’altro:
 
 1. Studiare, affrontare e riportare una creatura nel libro è divertente?
 2. La pagina che si riempie si capisce senza spiegazioni?
-3. Una creatura con parti bianche come carta si legge a colpo d’occhio?
+3. Una creatura in parte d’inchiostro, nitida solo dove la pagina la nomina, si legge a colpo d’occhio?
 4. La scena della correzione lascia il giocatore con la voglia di sapere cosa manca alle pagine?
 
 ## Cosa entra e cosa no
@@ -19,7 +19,7 @@ Deve rispondere a quattro domande, e a nient’altro:
 | --- | --- | --- |
 | Luoghi | Una stanza dell’Archivio, il villaggio dei barcaioli, un tratto di palude, il bosco dell’uomo selvatico, il lago | La rocca, Pulpwater Mill, tutte le altre terre |
 | Creature giocabili | Hodag (caccia), kappa (si vince con un inchino), Tarantasio (grande scontro) | Kelpie, rusalka, anguana, cuero e tutte le altre |
-| Creatura corretta | L’hodag stesso, corretto dal Correttore nell’ultima scena: stesso modello con righe nere | Il kelpie corretto e la missione M-03 |
+| Creatura corretta | L’hodag stesso, corretto dal Correttore nell’ultima scena: stesso modello con l’inchiostro asciugato e il sigillo rosso | Il kelpie corretto e la missione M-03 |
 | Personaggi | Pim, l’uomo selvatico, il Correttore in una scena | Lady Ilda diventa una lettera. Calla, Tessel e Master Bren non compaiono, salvo Tessel di sfuggita nel prologo |
 | Missioni | M-00 ridotta, M-01, M-02, M-04 | M-03, tutte le secondarie e di fazione |
 | Gesti | Catalogare | Annotare e riscrivere. Il finale del slice li lascia intravedere |

@@ -53,9 +53,9 @@ Il mondo è aperto dentro ogni atto ma piccolo e denso: Stillmere, la regione de
 
 | Azione | Come funziona | Limite voluto | Nel vertical slice |
 | --- | --- | --- | --- |
-| Camminare, correre, sprint | Sprint consuma stamina; si recupera camminando | Nessun limite fuori combattimento oltre la stamina | Sì |
+| Camminare, correre, sprint | Fuori dal combattimento lo sprint è libero e non ha barra; in combattimento (una creatura ha visto il protagonista) lo sprint consuma stamina (I-47) | Il movimento resta fluido nell'esplorazione; la stamina conta solo dove è una scelta tattica | Sì |
 | Salto e scavalco | Salto basso, scavalco automatico di ostacoli fino a 1,2 m | Niente salti acrobatici o doppi salti | Sì |
-| Arrampicata | Solo su superfici segnate dal mondo: rampicanti, scale di corda, rocce con appigli, travi | Non su ogni parete: evita il costo di animazione e level design di un'arrampicata libera | Sì, poche superfici |
+| Arrampicata | Solo su superfici segnate dal mondo: rampicanti, scale di corda, rocce con appigli, travi. Le scalate brevi sono libere; solo le scalate lunghe hanno una presa che si consuma e si recupera sugli appigli di sosta (I-47) | Non su ogni parete: evita il costo di animazione e level design di un'arrampicata libera | Sì, poche superfici |
 | Nuoto | In acqua bassa si cammina lenti; in acqua alta si nuota consumando stamina | Il protagonista è fatto d'inchiostro: l'acqua profonda lo stanca il doppio (vedi Inkweight) | Sì |
 | Barchino (*punt*) | A Stillmere ci si sposta tra i canneti con una barca a pertica dei barcaioli | Solo nei canali e nel lago | No: rimandato a dopo lo slice (I-45). Nel slice Stillmere si gira a piedi e a nuoto |
 | Passage di movimento | Alcune creature lasciano un modo di muoversi: il *River grip* del kappa tira il protagonista oltre un breve tratto d'acqua, altri fanno nuotare sott'acqua o correre sui tetti | Uno solo attivo per volta | Kappa |
@@ -187,6 +187,8 @@ Regole che tengono il sistema sano, prese dalle skill `rpg` e `survival-crafting
 - **Niente usura delle armi.** Riparare sarebbe una corvée; la crescita è nel combinare, non nel mantenere.
 - **Ogni pezzo è raggiungibile** dai materiali di inizio gioco o da una fonte della storia: un test controllerà che nessuna arma chieda un pezzo che non si può ottenere.
 
+**Pezzi rodati.** Un pezzo usato a lungo si fa la sua storia: dopo alcuni scontri Wren annota a inchiostro comune una riga sul pezzo ("ha parato il fiato di Tarantasio") e il pezzo guadagna un tratto fisico, come una presa più salda o una tacca che regge un innesto in più (I-58, adattata). Non è magia: gli oggetti non si incantano. Il tratto resta al pezzo anche se l'arma si smonta, così chi tiene la stessa arma è premiato.
+
 #### Cosa porta il giocatore
 
 Due armi da mischia e una a distanza, cambiate in combattimento con un tasto. Tutte le altre armi e i pezzi stanno nella rastrelliera dei rifugi, sempre accessibile alla sosta.
@@ -214,7 +216,7 @@ Non tutto si para: gli attacchi delle creature enormi (la coda di Tarantasio, un
 ### Risorse in combattimento
 
 - **Health** (*Ink*): la vita del protagonista. Le ferite sanguinano nero, come dice la trama. Si recupera alla sosta e con le bende o i rimedi.
-- **Stamina**: schivata, sprint, guardia, attacchi pesanti. Si ricarica in fretta quando non si spende.
+- **Stamina**: schivata, sprint, guardia, attacchi pesanti. Esiste solo in combattimento: fuori dagli scontri lo sprint non la consuma (I-47). Si ricarica in fretta quando non si spende.
 - **Flow**: l'inchiostro del protagonista che si muove quando combatte bene. Cresce con parate, schivate all'ultimo istante e colpi alle parti giuste; serve per i Passage tecnici. Se il Flow è vuoto, un Passage si può usare lo stesso pagando con la vita: il protagonista sanguina inchiostro.
 - **Inkweight**: quanto il protagonista è fatto d'inchiostro, in base ai Passage che porta (sezione 5). Con la pioggia forte o in acqua profonda la stamina si ricarica più lentamente.
 
@@ -240,6 +242,8 @@ I Warden e le creature più grandi sono boss a fasi, e ogni fase corrisponde a u
 | 1 | *Devours* | Assalti dalle canne, morsi e affondi rapidi | Leggere le increspature dell'acqua, schivare, colpire la testa dopo l'affondo |
 | 2 | *Fouls the air* | Fiato che porta la febbre: nebbia che toglie stamina; la creatura si sposta nella nebbia | Uscire dalla nebbia, usare il fumo o il vento, colpire le sacche del fiato con la fionda |
 | 3 | *Kill* | Si getta sulla riva, cariche e colpi di coda non parabili | Attirarla nelle acque basse, dove si incaglia e la postura cede |
+
+Le tre fasi sono tre domande: la prima chiede di leggere i segnali, la seconda di usare il terreno, la terza combina le due (I-55). Le creature minori della terra insegnano i verbi che il Warden chiede: l'hodag insegna la parata, il kappa insegna a usare il racconto al momento giusto, e Tarantasio chiede entrambe le cose (I-56).
 
 Regole per tutti i boss, prese dalle skill `game-bosses` e `design-action-combat`:
 
@@ -320,6 +324,8 @@ Tutte le vie portano allo stesso punto, la Resolve a zero, ma ci arrivano in mod
 | **Pact** (patto) | Ambigue | Un servizio, un'offerta, un enigma, un gesto rispettoso. La lotta è possibile ma lenta, e alcune la amano | Kappa: l'inchino, oppure la lotta corpo a corpo |
 | **Chase** (inseguimento) | Creature che fuggono | Raggiungerle, chiudere le vie di fuga, prevedere dove andranno | Nessuna nel slice; l'akhlut della Floe |
 
+**Patto, esiti e inseguimenti.** Il patto non è un menu: è offrire la cosa giusta al momento giusto, e la creatura reagisce in modo visibile, come il kappa che si inchina quando apre il piatto d'acqua (I-53). Ogni creatura ambigua ha almeno due esiti veri, per esempio patto o lotta, e l'esito finisce nel registro di fatti (I-54). L'inseguimento è un puzzle di percorso, non di velocità: la creatura che fugge segue un percorso legato alle sue abitudini, e chi l'ha studiata la intercetta (I-57).
+
 Le creature benevole devono poter dire la loro prima di rientrare (`trama.md`, revisione critica). In pratica, prima della formula una creatura benevola o ambigua parla, o si esprime con un gesto, e il giocatore può scegliere di non catalogarla. È così che funziona la scelta sull'uomo selvatico.
 
 ### Consultare il Bestiario
@@ -375,6 +381,8 @@ Il protagonista porta i Passage nella propria pagina, e la sua pagina ha poco ma
 
 - **Slot.** All'inizio: 1 Technique, 1 Stride, 1 Sense. Un quarto slot libero (*margin*) si apre a 8 pagine riportate, un quinto a 20, un sesto a 35.
 - **Inkweight.** Ogni Passage pesa da 1 a 3, secondo la taglia della creatura (piccola 1, grande 2, enorme o colossale 3). La somma decide quanto il protagonista è fatto d'inchiostro:
+
+**Kit di caccia.** Alla sosta il giocatore può salvare un assetto per creatura (armi, Passage, strumenti). La pagina suggerisce un assetto solo in base alle righe già scritte (I-60).
 
 | Inkweight | Effetto con tempo sereno | Effetto con pioggia forte o in acqua profonda |
 | --- | --- | --- |
@@ -459,6 +467,8 @@ La proposta è un'economia piccola, con una moneta sola e poche uscite. Le ricom
 
 La paga per pagina della Chancery è un pezzo di storia: nell'atto I il protagonista guadagna catalogando, cioè facendo il lavoro della Cancelleria. Nell'atto III, quando restituisce i Warden, la paga si ferma e il giocatore sente il prezzo della sua scelta. Le monete restano poche per tutto il gioco: servono a sbloccare comodità e gradi di equipaggiamento, mai Passage o righe.
 
+Gli acquisti sono pochi e importanti: ogni terra ha un artigiano principale con due o tre oggetti costosi, e ogni acquisto è una scelta che finisce nel registro di fatti (I-59, adattata: nel vertical slice c'è solo il barcaiolo).
+
 **Bilancio del living ink.** In tutto il gioco ci saranno circa 25 creature corrette, per circa 75 gocce. Annotare tutte le creature principali di sei terre ne costerebbe circa 110. Il giocatore può quindi completare circa due terzi di ciò che vorrebbe: deve scegliere quali pagine scrivere, che è una scelta con un significato. I numeri vanno verificati con `/balance-check` quando le creature delle terre successive saranno definite.
 
 ## 7. NPC, quest, fazioni e conseguenze
@@ -533,6 +543,8 @@ Nessuna minimappa, nessun numero di danno di default (attivabili nelle opzioni),
 3. **Mappa.** Il foglio della Chancery con i disegni del protagonista e le zone dei racconti.
 4. **La pagina del protagonista.** Scheda del personaggio, slot dei Passage, equipaggiamento; quasi bianca fino al capitolo 8.
 5. **La lettura alla sosta.** Schermata del rifugio: leggere le pagine (salvataggio e riposo), cambiare i Passage, annotare, craftare le cose piccole, far passare il tempo fino all'alba o alla notte.
+
+La pagina del protagonista resta quasi bianca fino al capitolo 8, ma le sue note a margine cambiano con lo stile di gioco: chi studia, chi combatte, chi fa patti trova righe diverse ("Bows before it strikes"). È un'identità che cresce senza livelli e non tocca il twist, perché Wren continua a non poter leggere la propria pagina (I-61, adattata).
 
 La sosta è breve e sempre uguale: leggere, salvare e cambiare i Passage richiede meno di due minuti, e il rifugio non è mai una base da gestire (I-21).
 

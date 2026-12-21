@@ -139,6 +139,14 @@ func current_weapon() -> Weapon:
 	return stats.melee_weapons[weapon_index]
 
 
+## True while any creature has Wren as its target (it has spotted her).
+func is_in_combat() -> bool:
+	for node in get_tree().get_nodes_in_group(LockOn.GROUP):
+		if node.has_method(&"target") and node.call(&"target") == self:
+			return true
+	return false
+
+
 ## True during the dodge's invulnerability window.
 func is_invulnerable() -> bool:
 	return state == State.DODGE and _state_time < stats.dodge_iframes
@@ -229,9 +237,7 @@ func _process_move(delta: float) -> void:
 
 	var dir := MovementMath.camera_relative(input.move, camera_yaw)
 	var moving := dir.length_squared() > 0.01
-	var sprinting := (
-		input.sprint and moving and on_floor and stamina.drain(stats.sprint_cost_per_second, delta)
-	)
+	var sprinting := input.sprint and moving and on_floor and _pay_sprint(delta)
 	if sprinting and not _sprinting:
 		Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
 	_sprinting = sprinting
@@ -536,3 +542,9 @@ func _on_died() -> void:
 
 func _on_hit_confirmed(_info: DamageInfo) -> void:
 	flow.add(stats.flow_on_hit)
+
+
+func _pay_sprint(delta: float) -> bool:
+	if stats.sprint_free_out_of_combat and not is_in_combat():
+		return true
+	return stamina.drain(stats.sprint_cost_per_second, delta)
