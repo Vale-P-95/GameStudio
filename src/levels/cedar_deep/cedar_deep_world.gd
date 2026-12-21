@@ -19,6 +19,14 @@ const FIRE_LIGHT_RANGE := 22.0
 const CLUE_COLOR := Color(0.24, 0.43, 0.69)
 const BARK := Color(0.33, 0.22, 0.14)
 const LOG_WOOD := Color(0.5, 0.36, 0.2)
+const CEDAR_DIR := "res://assets/art/3d/environments/cedar_deep/"
+const MODEL_HALL := CEDAR_DIR + "cedar_timber_hall/cedar_timber_hall.glb"
+const MODEL_PLATFORM := CEDAR_DIR + "cedar_tree_platform/cedar_tree_platform.glb"
+const MODEL_FIRE_BASIN := CEDAR_DIR + "cedar_fire_basin/cedar_fire_basin.glb"
+## Height of the refined platform model: its deck sits this far above the model origin.
+const PLATFORM_MODEL_HEIGHT := 3.3
+const HALL_OFFSET := Vector3(-14.0, 0.0, -10.0)
+const HALL_COLLIDER := Vector3(12.0, 5.3, 10.4)
 
 
 func _init() -> void:
@@ -113,6 +121,9 @@ func _build_timber_yard() -> void:
 		var at := origin + Vector3(cos(angle), 0.0, sin(angle)) * float(yard["r"]) * 0.5
 		var pos := Vector3(at.x, height_at(at.x, at.z), at.z)
 		_add_prop(root, "LogPile%d" % i, PROP_LOG_PILE, pos, 90.0 * i, Vector3(3.0, 2.0, 8.0))
+	var hall_at := origin + HALL_OFFSET
+	hall_at.y = height_at(hall_at.x, hall_at.z)
+	_add_prop(root, "TimberHall", MODEL_HALL, hall_at, 0.0, HALL_COLLIDER, true)
 	_add_prop(
 		root,
 		"DryingRack",
@@ -182,6 +193,7 @@ func _build_watch_ridge() -> void:
 			PLATFORM_THICKNESS,
 			LOG_WOOD
 		)
+		_dress_platform(root, String(cedar["id"]), ground, float(cedar["platform_y"]))
 	for bridge: Dictionary in data["rope_bridges"]:
 		var a: Vector3 = platform_tops[bridge["a"]]
 		var b: Vector3 = platform_tops[bridge["b"]]
@@ -209,6 +221,20 @@ func _build_watch_ridge() -> void:
 			Color(0.3, 0.25, 0.2)
 		)
 		box.rotation_degrees.y = float(cover["yaw"])
+
+
+## Puts the refined platform model around the trunk and hides the blockout disc, which stays
+## as the walkable collider.
+func _dress_platform(root: Node3D, cedar_id: String, ground: Vector3, platform_y: float) -> void:
+	if not ResourceLoader.exists(MODEL_PLATFORM):
+		return
+	var disc := root.get_node("Platform_%s" % cedar_id) as Node3D
+	for mesh_node in disc.find_children("*", "MeshInstance3D"):
+		(mesh_node as Node3D).hide()
+	var model := (load(MODEL_PLATFORM) as PackedScene).instantiate() as Node3D
+	model.name = "PlatformModel_%s" % cedar_id
+	model.position = ground + Vector3(0.0, platform_y - PLATFORM_MODEL_HEIGHT, 0.0)
+	root.add_child(model)
 
 
 ## The plateau of the Great Cedars: the great cedar, the seven fires and the axe line.
@@ -253,9 +279,11 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	holder.add_to_group("humbaba_fire")
 	parent.add_child(holder)
 	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.7
-	mesh.bottom_radius = 0.9
-	mesh.height = FIRE_HEIGHT
+	var has_basin := ResourceLoader.exists(MODEL_FIRE_BASIN)
+	var flame_scale := 0.5 if has_basin else 1.0
+	mesh.top_radius = 0.7 * flame_scale
+	mesh.bottom_radius = 0.9 * flame_scale
+	mesh.height = FIRE_HEIGHT * flame_scale
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.9, 0.45, 0.1)
 	material.emission_enabled = true
@@ -263,8 +291,10 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = material
-	instance.position.y = FIRE_HEIGHT * 0.5
+	instance.position.y = FIRE_HEIGHT * 0.5 * flame_scale + (0.4 if has_basin else 0.0)
 	holder.add_child(instance)
+	if has_basin:
+		holder.add_child((load(MODEL_FIRE_BASIN) as PackedScene).instantiate())
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.65, 0.3)
 	light.omni_range = FIRE_LIGHT_RANGE

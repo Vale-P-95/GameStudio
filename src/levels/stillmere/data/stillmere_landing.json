@@ -6,7 +6,7 @@
     "modules": 13,
     "module_size": [4.0, 0.3, 2.0],
     "deck_y": 0.9,
-    "glb": "res://assets/art/3d/environments/landing/landing_pier_module.glb"
+    "glb": "res://assets/art/3d/environments/landing/landing_dock_module/landing_dock_module.glb"
   },
   "props": [
     {
@@ -17,13 +17,13 @@
     },
     {
       "id": "reed_boat_a",
-      "glb": "res://assets/art/3d/environments/landing/landing_reed_boat.glb",
+      "glb": "res://assets/art/3d/environments/landing/landing_reed_boat/landing_reed_boat.glb",
       "x": -190.0, "z": 64.0, "yaw_degrees": 20.0,
       "collider": [1.6, 0.8, 5.0]
     },
     {
       "id": "reed_boat_b",
-      "glb": "res://assets/art/3d/environments/landing/landing_reed_boat.glb",
+      "glb": "res://assets/art/3d/environments/landing/landing_reed_boat/landing_reed_boat.glb",
       "x": -186.0, "z": 67.0, "yaw_degrees": 35.0,
       "collider": [1.6, 0.8, 5.0]
     }
