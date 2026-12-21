@@ -129,6 +129,35 @@ Rischi di somiglianza per la trama: Inkheart (creature che escono dalla lettura 
 
 Opzioni per la Cancelleria, per la sessione Trama: (a) sparisce; (b) diventa un'abitudine di classificare (I-68); (c) resta come popolo che vuole richiudere il libro con buone ragioni (I-66).
 
+### Sesta tornata: meccaniche, UI, audio (21/12/2026)
+
+Prima di adottare le righe sulle armi e sui consumabili controlla la specifica di armi modulari, consumabili e valuta già in main (PR 117), per non duplicare.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-73 | Ogni pezzo d'arma viene da un luogo o da un'azione precisi, mai da un lancio di dadi | Monster Hunter (drop casuali da evitare), Zelda | Il giocatore sa dove cercare e cosa fare: un pezzo per ogni risoluzione di creatura o scoperta. Niente rigiocare per fortuna, coerente con "piccolo e denso" | Meccaniche | Alta | proposta |
+| I-74 | Poche cure, che si ricaricano solo al rifugio, usate con un gesto impegnato | Sekiro (zucca), Dark Souls (Estus), Hollow Knight (cura impegnata) | Un numero basso di bende per sosta. Ogni uso è una scelta di rischio e non un riflesso. Va provato nel prototipo grigio con I-51 | Meccaniche, Prototipo | Alta | proposta |
+| I-75 | Dopo una caccia fallita il taccuino mostra l'unico indizio che era sfuggito | Outer Wilds (ship log), Return of the Obra Dinn | Un solo appunto mancato, detto con una riga e senza rimprovero. Complementa I-33 e rende il fallimento utile | UI/UX, Meccaniche | Media | proposta |
+| I-76 | Un solo quaderno del rifugio con quattro schede: Pagine, Banco, Kit, Mappa | Hollow Knight (inventario unico) | Meno schermate da progettare. Tutto si legge a colpo d'occhio e si collega a I-60 (kit) e I-15 (mappa) | UI/UX | Media | proposta |
+| I-77 | Il grande avversario si sente prima di vederlo: un basso nel mix cresce con la vicinanza | Lo squalo (leitmotiv a due note), Monster Hunter (ruggiti) | Un suono grave unico, riconoscibile, che copre tutto il resto quando è vicino. Costo minimo, tensione alta | Audio | Alta | proposta |
+| I-78 | Dopo la formula di Catalogue arriva un secondo di silenzio con la sola pagina che si chiude | Shadow of the Colossus | Il mix cala e si sente solo la carta. Dà peso a ogni creatura riportata senza una cutscene | Audio, UI/UX | Media | proposta |
+
+### Settima tornata: trama sulle tre alternative A, B e C (21/12/2026)
+
+Spunti per `design/narrative/macrotrame-alternative.md` (PR 116 e 120). Nessun nome o scena si riprende dalle fonti. La scelta è di Valerio e della sessione Trama. Coerenti con D-046 (ogni creatura ha una forma sola, le pagine non la cambiano).
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-79 | (A) Il Divoratore porta addosso i tratti delle creature mangiate; ogni creatura riportata glieli toglie | Dark Souls (Soul of Cinder usa le mosse dei boss passati), Shadow of the Colossus | Il combattimento finale è la somma di ciò che il giocatore ha imparato: ogni tratto tolto semplifica una fase. Premia lo studio e rende leggibile il progresso | Trama, Combattimento | Alta | proposta |
+| I-80 | (A) Il Divoratore ha fame di una pagina non finita, non di cattiveria | Frankenstein (Shelley), Principessa Mononoke (Nago) | Una ragione triste e semplice dà un volto all'avversario e non lo rende un mostro finale già visto. La sua pagina si legge sempre più completa man mano che il giocatore avanza | Trama, Bestiario | Media | proposta |
+| I-81 | (A) Un predatore apicale cambia l'ecologia di ogni terra | Monster Hunter World (Nergigante e le altre creature), Princess Mononoke | Le creature fuggono dalla direzione del Divoratore e cambiano abitudini nelle sue vicinanze. Le tracce raccontano dove è passato. Si lega a I-08 | Trama, IA | Alta | proposta |
+| I-82 | (B) Un rivale ricorrente che cambia a seconda dello stile del giocatore | Hollow Knight (Hornet), Pokémon (rivale) | Tessel si incontra tre volte: con chi studia diventa alleata, con chi caccia è rivale, con chi fa patti è curiosa. Si lega a I-61 | Trama | Media | proposta |
+| I-83 | (B) La gara a chi scrive prima: a volte il rivale arriva prima e il giocatore ritrova la creatura più avanti | Pyre | Perdere la gara non è un game over: la creatura è già nel Muster e si recupera con una missione. Coerente con I-33 e senza timer in tempo reale | Trama, Meccaniche | Alta | proposta |
+| I-84 | (B) La guerra vista dal basso: i villaggi pagano il costo di una causa che non capiscono | Principessa Mononoke, The Witcher 3 (Velen) | Le missioni minori mostrano gli effetti della guerra del re: requisizioni, profughi. Dà peso morale senza cattivi assoluti | Trama, Narrativa | Media | proposta |
+| I-85 | (C) La colpa è del giocatore, e il gioco non la nasconde né la punisce | Shadow of the Colossus, Undertale | Wren allenta la cucitura per pietà: il registro di fatti ricorda che l'ha fatto lui. Nessun punteggio, solo conseguenze che i personaggi nominano | Trama | Media | proposta |
+| I-86 | (C) Sopra ogni sorgente c'è una comunità: come riportare la creatura senza distruggere la casa di nessuno | La città incantata (il fiume interrato), Principessa Mononoke | Un dilemma concreto per terra, senza cattivo: il mulino sopra la sorgente, la miniera, la città. Il giocatore cerca la via che costa meno | Trama, Level design | Alta | proposta |
+| I-87 | (C) Il libro è una barca: si traghettano le creature a casa, ognuna con il suo porto | Spiritfarer, Caronte e l'Arca (folklore) | Le ultime pagine sono un viaggio: ogni creatura scende al suo porto con un addio breve (I-12). Dà al finale una forma fisica e commovente | Trama, Narrativa | Media | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
