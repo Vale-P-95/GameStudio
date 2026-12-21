@@ -27,9 +27,10 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 2. **Creature a gruppi di 2** (D-048): finito un gruppo si passa al successivo, al ritmo di Blender.
 3. **Bestiario illustrato.** Ogni creatura completata con Higgsfield e Blender ha le sue immagini (concept e render 3D) nella propria scheda, sia nel documento del bestiario (`design/bestiary/bestiario.md`) sia nelle schede in `design/bestiary/`. Il testo segue la scheda, che vince sull'aspetto e sul comportamento ([COORDINATION.md](COORDINATION.md) §3).
 4. **Ambienti, luoghi e prop (regola di Valerio, 21/12/2026).** Devono essere fedeli ai concept Higgsfield e dettagliati al massimo, come li crea Higgsfield. Stessa regola di qualità delle creature: base image-to-3D, rifinitura in Blender con texture 4K, contorno seppia sottile, **confronto con il concept prima di unire** la PR. Il concept è il riferimento visivo (`assets/art/concept/`), ma non batte il bestiario né le decisioni di Valerio. Standard: [standard-qualita-creature-3d.md](../design/art/standard-qualita-creature-3d.md).
-5. **Filtro carta rimosso (D-050).** Valerio ha abbandonato il filtro carta in post-produzione: il look del gioco non passa più da `paper_post`. Non lo si reintroduce senza una sua nuova decisione.
-6. **Wren.** Aspetto di default come D-047 (variante H); personalizzazione con armi, vestiti e oggetti in stile fantasy medievale con creature mitologiche.
-7. **Tre filoni in parallelo** (proposta di Valerio, 21/12/2026): design del protagonista con armi e oggetti, creature, ambienti. Si accendono nei limiti del piano consumi (§2.5).
+5. **Fedeltà al riferimento (D-051, 21/12/2026, "ok procedi").** Ogni base 3D parte da una tavola multivista Seedream (fronte, fianchi, retro), si genera con Hunyuan 3.1 Pro dalle viste (Rodin HighPack solo per i boss), riceve in Blender il concept proiettato sulla texture, ha barbe, capelli e pelo in geometria e si consegna con il confronto numerico dei colori. Procedura: skill `fedelta-riferimento`; standard §2b.
+6. **Filtro carta rimosso (D-050).** Valerio ha abbandonato il filtro carta in post-produzione: il look del gioco non passa più da `paper_post`. Non lo si reintroduce senza una sua nuova decisione.
+7. **Wren.** Aspetto di default come D-047 (variante H); personalizzazione con armi, vestiti e oggetti in stile fantasy medievale con creature mitologiche.
+8. **Tre filoni in parallelo** (proposta di Valerio, 21/12/2026): design del protagonista con armi e oggetti, creature, ambienti. Si accendono nei limiti del piano consumi (§2.5).
 
 ## 4. Sospensioni attuali
 
