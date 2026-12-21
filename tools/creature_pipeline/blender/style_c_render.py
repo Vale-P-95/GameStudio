@@ -12,7 +12,9 @@ Materiale della creatura (lo stesso schema di assets/art/environments/stillmere_
 - oro emissivo #D9A441 solo con --emit-mask embers (braci rosse dell'albedo, come il Bonnacon); default nessuno.
 Post-process: grana di carta come unico passaggio di schermo.
 Scrive <id>_c_34, <id>_c_laterale (sfondo neutro) e <id>_c_<palette> nella palette della terra:
-stillmere (salvia, ocra canna, nebbia, fango) o cedardeep (verde nero, rosso cedro, raggi d'oro).
+stillmere (salvia, ocra canna, nebbia, fango), cedardeep (verde nero, rosso cedro, raggi d'oro), hollowplains
+(paglia, siena secca, cielo polveroso) o eightvales (giada, ardesia, vermiglio).
+Con --emit-mask texture l'emissione oro viene dalla mappa T_<Name>_E del materiale (es. le crepe del Khodumodumo).
 Con --human aggiunge una figura umana di 1,70 m accanto alla creatura e un render <id>_c_scala.
 La vista 3/4 usa la camera calibrata sul riferimento (--calib, json di calib.py) se c'e', altrimenti 56,7 gradi.
 """
@@ -23,7 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("id"); ap.add_argument("out")
 ap.add_argument("--calib"); ap.add_argument("--width", type=int, default=1600)
 ap.add_argument("--emit-mask", default="none"); ap.add_argument("--hull", type=float, default=None)
-ap.add_argument("--palette", default="stillmere", choices=["stillmere", "cedardeep"])
+ap.add_argument("--palette", default="stillmere", choices=["stillmere", "cedardeep", "hollowplains", "eightvales"])
 ap.add_argument("--human", action="store_true", help="aggiunge una figura umana di 1,70 m e un render <id>_c_scala")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 scn = bpy.context.scene
@@ -92,6 +94,12 @@ col = three_tone(nb, t, 6.0 / max(height, 0.5))
 lw = nb.n("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.25
 col = nb.mix(nb.math('MULTIPLY', lw.outputs["Facing"], 0.3), col, GOLD)          # rim dorato: pagina intera
 em = nb.n("ShaderNodeEmission"); nb.link(col, em.inputs["Color"]); last = em.outputs[0]
+if a.emit_mask == "texture":                      # mappa emissiva gia' preparata (T_<Name>_E), oro solo dove e' accesa
+    etex = next((nd.image for nd in src_mat.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image and "_E" in nd.image.name), None)
+    if etex:
+        et = nb.n("ShaderNodeTexImage"); et.image = etex; ge = nb.n("ShaderNodeEmission")
+        nb.link(et.outputs["Color"], ge.inputs["Color"]); ge.inputs["Strength"].default_value = 3.0
+        add = nb.n("ShaderNodeAddShader"); nb.link(last, add.inputs[0]); nb.link(ge.outputs[0], add.inputs[1]); last = add.outputs[0]
 if a.emit_mask == "embers":
     sep = nb.n("ShaderNodeSeparateColor"); nb.link(t, sep.inputs[0])
     gr = nb.math('DIVIDE', sep.outputs[1], nb.math('ADD', sep.outputs[0], 0.0001))
@@ -174,6 +182,14 @@ GREENBLACK, CEDAR, RAYS = lin("#1F3A2E"), lin("#7A3E2A"), lin("#E8C468")
 if a.palette == "stillmere":
     G1, G2, VERT, FOGC = SAGE, MUD, REED, tuple(0.55 * x + 0.45 * y for x, y in zip(FOG, PAPER))
     SKY_TOP, SKY_HOR = tuple(0.5 * x + 0.5 * y for x, y in zip(FOG, PAPER)), tuple(x * 1.05 for x in FOG)
+elif a.palette == "hollowplains":
+    STRAW, SIENNA, DUST = lin("#D8B35A"), lin("#B5683A"), lin("#E7D9B8")
+    G1, G2, VERT = STRAW, SIENNA, tuple(0.8 * x for x in STRAW)
+    FOGC = tuple(0.7 * x + 0.3 * y for x, y in zip(DUST, PAPER)); SKY_TOP, SKY_HOR = DUST, tuple(0.85 * x + 0.15 * y for x, y in zip(DUST, SIENNA))
+elif a.palette == "eightvales":
+    JADE, SLATE, VERM = lin("#4E9A7A"), lin("#6C7FA3"), lin("#C8452F")
+    G1, G2, VERT = JADE, tuple(0.6 * x + 0.4 * y for x, y in zip(JADE, SLATE)), SLATE
+    FOGC = tuple(0.5 * x + 0.5 * y for x, y in zip(SLATE, PAPER)); SKY_TOP, SKY_HOR = tuple(0.6 * x + 0.4 * y for x, y in zip(PAPER, SLATE)), FOGC
 else:
     G1, G2, VERT = GREENBLACK, tuple(0.6 * x + 0.4 * y for x, y in zip(CEDAR, GREENBLACK)), CEDAR
     FOGC = tuple(0.55 * x + 0.25 * y + 0.2 * z for x, y, z in zip(FOG, GREENBLACK, RAYS))
@@ -192,6 +208,16 @@ if a.palette == "stillmere":                        # canne a carte (1,4-2,6 m, 
         ang = random.uniform(-0.9, 0.9) + cam_dir; r = random.uniform(size * 0.7, size * 2.5)
         x, y = center.x + r * math.cos(ang) * 0.9, center.y + r * math.sin(ang); h = random.uniform(1.4, 2.6)
         w = 0.02 * h; bm.faces.new([bm.verts.new(p) for p in ((x - w, y, 0), (x + w, y, 0), (x + w * 0.3, y, h), (x - w * 0.3, y, h))])
+elif a.palette == "hollowplains":                   # ciuffi d'erba secca (0,5-1,2 m) e qualche palo di staccionata
+    for k in range(int(500 * max(1.0, size / 8))):
+        ang = random.uniform(-1.1, 1.1) + cam_dir; r = random.uniform(size * 0.6, size * 3.0)
+        x, y = center.x + r * math.cos(ang), center.y + r * math.sin(ang); h = random.uniform(0.5, 1.2) * max(1.0, size / 40)
+        w = 0.05 * h; bm.faces.new([bm.verts.new(p) for p in ((x - w, y, 0), (x + w, y, 0), (x + w * 0.2, y, h), (x - w * 0.2, y, h))])
+elif a.palette == "eightvales":                     # speroni di ardesia sullo sfondo
+    for k in range(18):
+        ang = random.uniform(-1.0, 1.0) + cam_dir; r = random.uniform(size * 1.2, size * 3.5)
+        x, y = center.x + r * math.cos(ang), center.y + r * math.sin(ang); d = random.uniform(0.08, 0.2) * size; h = random.uniform(0.4, 1.2) * size
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=d, radius2=d * 0.25, depth=h, matrix=Matrix.Translation((x, y, h / 2)))
 else:                                               # tronchi di cedro (1-2,4 m di diametro) che escono dall'inquadratura
     for k in range(26):
         ang = random.uniform(-1.0, 1.0) + cam_dir; r = random.uniform(size * 1.6, size * 4.5)
@@ -201,6 +227,15 @@ else:                                               # tronchi di cedro (1-2,4 m 
 me = bpy.data.meshes.new("Verticali"); bm.to_mesh(me); bm.free(); rd = bpy.data.objects.new("Verticali", me); scn.collection.objects.link(rd)
 rm = bpy.data.materials.new("C_verticali"); r_ = NB(rm); re = r_.n("ShaderNodeEmission"); r_.link(three_tone(r_, r_.rgb(VERT), 2.0), re.inputs["Color"])
 r_.link(re.outputs[0], r_.out.inputs[0]); me.materials.append(rm)
+if a.palette == "eightvales":                       # torii vermiglio come accento (due pali e un architrave, 8 m)
+    bm = bmesh.new(); tx, ty = center.x + 0.9 * size, center.y + 1.6 * size
+    for dx in (-3.0, 3.0):
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.35, radius2=0.3, depth=8, matrix=Matrix.Translation((tx + dx, ty, 4)))
+    bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((tx, ty, 8.2)) @ Matrix.Diagonal((9.5, 0.7, 0.6, 1)))
+    bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((tx, ty, 6.8)) @ Matrix.Diagonal((7.5, 0.4, 0.35, 1)))
+    me = bpy.data.meshes.new("Torii"); bm.to_mesh(me); bm.free(); to = bpy.data.objects.new("Torii", me); scn.collection.objects.link(to)
+    tm = bpy.data.materials.new("C_torii"); t_ = NB(tm); te = t_.n("ShaderNodeEmission"); t_.link(three_tone(t_, t_.rgb(VERM), 2.0), te.inputs["Color"])
+    t_.link(te.outputs[0], t_.out.inputs[0]); me.materials.append(tm)
 if a.palette == "cedardeep":                        # raggi d'oro: lame inclinate, emissive e trasparenti
     bm = bmesh.new()
     for k in range(5):

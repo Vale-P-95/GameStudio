@@ -145,6 +145,8 @@ Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie veng
 | **Sling** (fionda) | Fionda di cuoio, fionda a bastone | Distanza, sempre con sé | Colpisce parti lontane, interrompe attacchi caricati, marca le creature | Danno basso | Vertical slice |
 | **Crossbow** (balestra) | Balestra da caccia, balestra della Cancelleria | Distanza, colpo pesante | Rompe le parti lontane | Ricarica lenta | Atto II |
 
+**Specifica implementabile.** Pezzi, statistiche, regole di tag, ricette, consumabili e valuta sono dettagliati come classi Godot e dati in [armi-oggetti-valuta.md](armi-oggetti-valuta.md), con il catalogo in `data/armi-oggetti.json` e lo script di verifica `tools/balance/check_weapons.py`.
+
 #### Com'è fatta un'arma
 
 Ogni arma si compone di tre pezzi più gli innesti. I pezzi si possono smontare e rimontare dagli artigiani o al banco del rifugio.

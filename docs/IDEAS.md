@@ -107,6 +107,81 @@ Prima di adottare una riga di UI controlla la sezione HUD di `design/mechanics/m
 | I-60 | Kit di caccia salvabili per creatura | Monster Hunter (assetti) | La pagina suggerisce un assetto (arma e Passage) in base agli appunti, e il giocatore lo salva. Riduce la fatica di cambiare equipaggiamento | UI/UX, Meccaniche | Alta | accettata |
 | I-61 | La pagina di Wren si scrive con lo stile di gioco | Disco Elysium (pensieri che si formano), Pyre | Studiare, combattere, fare patti lasciano righe diverse sulla pagina del protagonista: un'identità che cresce senza livelli. Si lega a I-35 | Meccaniche, Narrativa | Alta | accettata con modifica |
 
+### Quinta tornata: trama, motivi della fuga e antagonisti (21/12/2026)
+
+Richiesta di Valerio (21/12/2026): rivedere da zero il ruolo della Cancelleria o toglierla; resta l'idea di base che le creature siano sfuggite dal libro per un motivo e vadano riportate. Le fonti sono romanzi, film e folklore oltre ai giochi. Sono spunti di struttura e di tema: nessun personaggio, nome o scena si riprende. La decisione sulla trama spetta alla sessione Trama e a Valerio.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-62 | Le creature fuggono perché nessuno le legge più: l'oblio le scioglie | La storia infinita (il Nulla), Il Piccolo Principe | Nessuna Cancelleria: il libro perde i lettori e le pagine si schiariscono. Si lega a "bianco = mancante": il nemico è la dimenticanza, e la pagina bianca la sua traccia. Differenza dal Nulla: non è un vuoto che inghiotte, è un'assenza che si ripara leggendo | Trama | Alta | proposta |
+| I-63 | Il Bestiario è un'opera con errori: le creature fuggono dalla propria descrizione sbagliata | Borges, Il libro degli esseri immaginari | Una Compilatrice umana e fallibile ha scritto male, copiato male, tradotto male. Wren non cattura: corregge. Nessun antagonista unico, solo il tempo e le copie | Trama | Alta | proposta |
+| I-64 | Il nome vero dà potere sulla creatura, e *l'ultima parola* è un nome | Ursula K. Le Guin, Il mago di Earthsea (nomi veri) | Catalogue pronuncia il nome scritto. *L'ultima parola del Bestiario* può essere il nome vero di una creatura o di Wren. Dà un senso al titolo senza Cancelleria | Trama, Meccaniche | Alta | proposta |
+| I-65 | Ogni terra racconta la fuga in modo diverso e contraddittorio; la verità si ricostruisce | Rashomon (Kurosawa), Outer Wilds | Sette popoli, sette versioni del perché le creature sono uscite. Il giocatore le confronta (si lega a "voci a confronto" e ai "Versions" della pagina). Il vero motivo emerge alla fine | Trama, Meccaniche | Alta | proposta |
+| I-66 | Un antagonista con ragioni condivisibili: chi vuole il libro chiuso perché i villaggi sopravvivono solo così | Principessa Mononoke (Lady Eboshi) | Un popolo o una persona che ha pagato caro il ritorno delle creature e vuole richiuderle. Nessun cattivo assoluto; lo scontro è tra due cure diverse | Trama | Alta | proposta |
+| I-67 | La causa è interna: la prima pagina vuole riscrivere il mondo | Hollow Knight (il male nasce da dentro), Paradiso perduto | La "Pagina Uno" del Bestiario, la più antica, ha aperto le altre per uscire. Un antagonista fatto di inchiostro, non di istituzioni | Trama | Media | proposta |
+| I-68 | Classificare uccide il mito: ogni cattura rischia di imprigionare più del dovuto | Borges (l'enciclopedia cinese), Linneo | La Cancelleria diventa un'abitudine, non un'istituzione: il gesto di catalogare. Il giocatore ne è complice e può scegliere quando fermarsi. Coerente con D-037 sulle vie diverse | Trama, Meccaniche | Media | proposta |
+| I-69 | Il libro si legge ad alta voce a qualcuno che ascolta: il racconto cornice | La storia fantastica (cornice di lettura), Le mille e una notte | Alla sosta Wren legge a un ascoltatore (un bambino del villaggio); le sue reazioni cambiano il tono delle pagine. Si lega a I-41 e I-12 | Trama, Audio | Media | proposta |
+| I-70 | La fuga ricorre a intervalli e ha un rito di ritorno | Folklore europeo (la Caccia Selvaggia, Samhain), Mari Lwyd | Una "marea" di stagione: ogni tot anni le creature escono per rinnovare il mondo, e qualcuno l'ha anticipata. È compatibile con la direzione C del concept | Trama | Media | proposta |
+| I-71 | Il protagonista non è il padrone del libro, è un lettore | Neil Gaiman, Sandman (recupero di ciò che è fuggito), Inkheart | Wren non è l'erede né l'autore: è la persona giusta nel posto giusto. Evita la somiglianza con chi recupera le proprie cose | Trama | Alta | proposta |
+| I-72 | Costo emotivo del ritorno: ogni creatura riportata chiede una storia di Wren | Spiritfarer, Earthsea | Il libro prende un ricordo scelto da Wren per ogni Warden. Dà peso al finale ("il libro aperto") senza un sistema di punteggio | Trama, Narrativa | Media | proposta |
+
+Rischi di somiglianza per la trama: Inkheart (creature che escono dalla lettura ad alta voce) e Sandman (recupero di ciò che è sfuggito) sono i più vicini all'idea di base. La nostra lettura ad alta voce serve a riposare, non a far uscire le creature; la causa della fuga non è mai "qualcuno ha letto". Il Nulla de La storia infinita è il rischio di I-62.
+
+Opzioni per la Cancelleria, per la sessione Trama: (a) sparisce; (b) diventa un'abitudine di classificare (I-68); (c) resta come popolo che vuole richiudere il libro con buone ragioni (I-66).
+
+### Sesta tornata: meccaniche, UI, audio (21/12/2026)
+
+Prima di adottare le righe sulle armi e sui consumabili controlla la specifica di armi modulari, consumabili e valuta già in main (PR 117), per non duplicare.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-73 | Ogni pezzo d'arma viene da un luogo o da un'azione precisi, mai da un lancio di dadi | Monster Hunter (drop casuali da evitare), Zelda | Il giocatore sa dove cercare e cosa fare: un pezzo per ogni risoluzione di creatura o scoperta. Niente rigiocare per fortuna, coerente con "piccolo e denso" | Meccaniche | Alta | proposta |
+| I-74 | Poche cure, che si ricaricano solo al rifugio, usate con un gesto impegnato | Sekiro (zucca), Dark Souls (Estus), Hollow Knight (cura impegnata) | Un numero basso di bende per sosta. Ogni uso è una scelta di rischio e non un riflesso. Va provato nel prototipo grigio con I-51 | Meccaniche, Prototipo | Alta | proposta |
+| I-75 | Dopo una caccia fallita il taccuino mostra l'unico indizio che era sfuggito | Outer Wilds (ship log), Return of the Obra Dinn | Un solo appunto mancato, detto con una riga e senza rimprovero. Complementa I-33 e rende il fallimento utile | UI/UX, Meccaniche | Media | proposta |
+| I-76 | Un solo quaderno del rifugio con quattro schede: Pagine, Banco, Kit, Mappa | Hollow Knight (inventario unico) | Meno schermate da progettare. Tutto si legge a colpo d'occhio e si collega a I-60 (kit) e I-15 (mappa) | UI/UX | Media | proposta |
+| I-77 | Il grande avversario si sente prima di vederlo: un basso nel mix cresce con la vicinanza | Lo squalo (leitmotiv a due note), Monster Hunter (ruggiti) | Un suono grave unico, riconoscibile, che copre tutto il resto quando è vicino. Costo minimo, tensione alta | Audio | Alta | proposta |
+| I-78 | Dopo la formula di Catalogue arriva un secondo di silenzio con la sola pagina che si chiude | Shadow of the Colossus | Il mix cala e si sente solo la carta. Dà peso a ogni creatura riportata senza una cutscene | Audio, UI/UX | Media | proposta |
+
+### Settima tornata: trama sulle tre alternative A, B e C (21/12/2026)
+
+Spunti per `design/narrative/macrotrame-alternative.md` (PR 116 e 120). Nessun nome o scena si riprende dalle fonti. La scelta è di Valerio e della sessione Trama. Coerenti con D-046 (ogni creatura ha una forma sola, le pagine non la cambiano).
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-79 | (A) Il Divoratore porta addosso i tratti delle creature mangiate; ogni creatura riportata glieli toglie | Dark Souls (Soul of Cinder usa le mosse dei boss passati), Shadow of the Colossus | Il combattimento finale è la somma di ciò che il giocatore ha imparato: ogni tratto tolto semplifica una fase. Premia lo studio e rende leggibile il progresso | Trama, Combattimento | Alta | proposta |
+| I-80 | (A) Il Divoratore ha fame di una pagina non finita, non di cattiveria | Frankenstein (Shelley), Principessa Mononoke (Nago) | Una ragione triste e semplice dà un volto all'avversario e non lo rende un mostro finale già visto. La sua pagina si legge sempre più completa man mano che il giocatore avanza | Trama, Bestiario | Media | proposta |
+| I-81 | (A) Un predatore apicale cambia l'ecologia di ogni terra | Monster Hunter World (Nergigante e le altre creature), Princess Mononoke | Le creature fuggono dalla direzione del Divoratore e cambiano abitudini nelle sue vicinanze. Le tracce raccontano dove è passato. Si lega a I-08 | Trama, IA | Alta | proposta |
+| I-82 | (B) Un rivale ricorrente che cambia a seconda dello stile del giocatore | Hollow Knight (Hornet), Pokémon (rivale) | Tessel si incontra tre volte: con chi studia diventa alleata, con chi caccia è rivale, con chi fa patti è curiosa. Si lega a I-61 | Trama | Media | proposta |
+| I-83 | (B) La gara a chi scrive prima: a volte il rivale arriva prima e il giocatore ritrova la creatura più avanti | Pyre | Perdere la gara non è un game over: la creatura è già nel Muster e si recupera con una missione. Coerente con I-33 e senza timer in tempo reale | Trama, Meccaniche | Alta | proposta |
+| I-84 | (B) La guerra vista dal basso: i villaggi pagano il costo di una causa che non capiscono | Principessa Mononoke, The Witcher 3 (Velen) | Le missioni minori mostrano gli effetti della guerra del re: requisizioni, profughi. Dà peso morale senza cattivi assoluti | Trama, Narrativa | Media | proposta |
+| I-85 | (C) La colpa è del giocatore, e il gioco non la nasconde né la punisce | Shadow of the Colossus, Undertale | Wren allenta la cucitura per pietà: il registro di fatti ricorda che l'ha fatto lui. Nessun punteggio, solo conseguenze che i personaggi nominano | Trama | Media | proposta |
+| I-86 | (C) Sopra ogni sorgente c'è una comunità: come riportare la creatura senza distruggere la casa di nessuno | La città incantata (il fiume interrato), Principessa Mononoke | Un dilemma concreto per terra, senza cattivo: il mulino sopra la sorgente, la miniera, la città. Il giocatore cerca la via che costa meno | Trama, Level design | Alta | proposta |
+| I-87 | (C) Il libro è una barca: si traghettano le creature a casa, ognuna con il suo porto | Spiritfarer, Caronte e l'Arca (folklore) | Le ultime pagine sono un viaggio: ogni creatura scende al suo porto con un addio breve (I-12). Dà al finale una forma fisica e commovente | Trama, Narrativa | Media | proposta |
+
+### Ottava tornata: onboarding e tutorial dei primi 15 minuti dello slice (21/12/2026)
+
+Basata su [market-notes.md](market-notes.md): quattro giochi su otto sono criticati per l'inizio (lento, poco guidato o con meccaniche spiegate male). Sequenza proposta per i 15 minuti, da verificare con Level design (il livello ha già il tutorial di tracciamento dell'uomo selvatico). La scena della correzione e il resto della trama dello slice possono cambiare con la nuova macrotrama; qui si lavora solo sul ritmo dei verbi.
+
+| Minuti | Verbo | Idee collegate |
+| --- | --- | --- |
+| 0-2 | Muoversi e leggere una riga | I-88 |
+| 2-5 | Studiare una creatura piccola e innocua | I-91 |
+| 5-8 | Seguire una traccia | I-94 |
+| 8-12 | Parare, schivare, primo scontro | I-89, I-92 |
+| 12-15 | Catalogare e restare con una domanda | I-95 |
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-88 | Nessun menu iniziale: il primo gesto è muoversi, poi leggere una riga. I comandi compaiono solo quando servono | Tunic (comandi poco chiari, critica), Hollow Knight (inizio senza direzione, critica) | Suggerimenti contestuali di una riga, che spariscono dopo la prima volta e si rileggono nella pagina d'aiuto. Niente schermata di controlli a inizio gioco | UI/UX, Prototipo | Alta | proposta |
+| I-89 | Un solo verbo nuovo ogni 2-3 minuti, con ripasso prima del successivo | Monster Hunter: World (inizio travolgente), schema insegna-prova-complica | Ordine: muoversi, leggere, studiare, parare, schivare, catalogare. Ogni verbo si usa due volte prima del nuovo | Meccaniche, Level design | Alta | proposta |
+| I-90 | La pagina d'aiuto è il Bestiario: ogni meccanica si può rileggere in un libro, anche dopo ore | Tunic (il manuale, lodato), Cult of the Lamb (meccaniche spiegate male, critica) | Una pagina per verbo, scritta nella voce di Wren, sempre consultabile dal quaderno. Evita il "punisce chi non capisce" | UI/UX, Narrativa | Alta | proposta |
+| I-91 | La prima ricompensa è una riga sulla pagina, entro 5 minuti, osservando una creatura innocua | Outer Wilds, Pokémon Legends Arceus | Una creatura piccola da guardare senza rischio: la pagina si scrive subito e il giocatore capisce il gioco prima di combattere | Level design, Bestiario | Alta | proposta |
+| I-92 | Il primo scontro, intorno al minuto 8-12, ha segnali forti e nessuna morte punitiva | Kena (difficoltà e cure, critica), Tunic (morti giuste, lode) | L'hodag parte con attacchi lenti e leggibili. La prima sconfitta applica I-33: la creatura fugge e lascia una riga | Combattimento, Prototipo | Alta | proposta |
+| I-93 | Gli aiuti si offrono dopo la prima sconfitta, non all'inizio | Tunic (opzioni di aiuto), Kena (difficoltà) | Una proposta di una riga ("pagine a matita", I-23) quando serve davvero, e non una scelta di difficoltà prima di aver giocato | UI/UX | Media | proposta |
+| I-94 | Un landmark e la bussola compaiono solo dopo il primo segno trovato | Hollow Knight (senza mappa, critica), Zelda BotW | Il giocatore vede una cosa da seguire entro un minuto; la bussola a segni si attiva quando trova la prima traccia | Level design, UI/UX | Media | proposta |
+| I-95 | I 15 minuti finiscono con una domanda aperta, non con una ricompensa | Outer Wilds | La pagina bianca dell'uomo selvatico o una riga mancante: voglia di sapere cosa manca. Risponde alla quarta domanda del slice | Narrativa, Level design | Alta | proposta |
+| I-96 | Playtest cronometrato dei 15 minuti con tre persone, senza spiegazioni | Pratica di playtest | Quattro misure: quando capiscono la pagina, la parata, il catalogare e dove andare. Si annotano con `playtest-report` | Produzione, Prototipo | Alta | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
