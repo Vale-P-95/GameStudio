@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_haft_oak_handle.glb" id="2_visual"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"haft_oak_handle"
+display_name = "Short oak handle"
+description = "A hand's width of oak, dark with use."
+slot = 1
+reach = 0.6
+speed = 1.25
+weight = 0.7
+families = Array[StringName]([&"blade"])
+visual = ExtResource("2_visual")

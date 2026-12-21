@@ -17,6 +17,11 @@ enum Slot { HEAD, HAFT, BINDING }
 ## Quality grade 1-4 (design section 6).
 @export_range(1, 4) var grade: int = 1
 
+## Model of the part (a GLB). A Haft's origin is the grip and it carries the
+## HeadSocket and BindingSocket markers; Heads and Bindings grow along -Z
+## from their origin. Null shows nothing for this part (see WeaponVisual).
+@export var visual: PackedScene
+
 @export_group("Head")
 @export var damage: float = 10.0
 @export var hit_type := CombatTypes.HitType.BLUNT
