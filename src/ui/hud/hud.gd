@@ -174,6 +174,17 @@ func _build() -> void:
 	_crosshair.visible = false
 	root.add_child(_crosshair)
 
+	# Bottom right: quick-tool wheel, shown when a tool is pressed or used.
+	var wheel := ToolWheel.new()
+	wheel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	wheel.offset_left = -260
+	wheel.offset_top = -260
+	wheel.offset_right = -20
+	wheel.offset_bottom = -20
+	root.add_child(wheel)
+	if player != null:
+		wheel.bind(player)
+
 	# Bottom left: Flow drop, Ink line, graphite stamina line.
 	var vitals := VBoxContainer.new()
 	vitals.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
