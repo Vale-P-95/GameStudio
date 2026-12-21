@@ -31,6 +31,8 @@ var marked_bonus: float = 1.0
 var interrupts_charge := false
 ## The hit came from a heavy blow.
 var heavy := false
+## The hit came from a thrown stone.
+var ranged := false
 
 
 ## Convenience constructor from an AttackData resource.
@@ -48,4 +50,5 @@ static func from_attack(attack: AttackData, from: Node, to: Node) -> DamageInfo:
 	info.marked_bonus = attack.marked_bonus
 	info.interrupts_charge = attack.interrupts_charge
 	info.heavy = attack.heavy
+	info.ranged = attack.ranged
 	return info

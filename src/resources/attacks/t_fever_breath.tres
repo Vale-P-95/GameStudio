@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"t_fever_breath"
+display_name = "Fever breath"
+damage = 6.0
+poise_damage = 0.0
+knockback = 8.0
+hit_type = 2
+parryable = false
+windup = 1.2
+active = 2.0
+recovery = 1.4
+hitstop = 0.08
+shake = 0.45
+stamina_cost = 0.0
+reach = 18.0
+cooldown = 12.0
+min_phase = 2
+max_phase = 2
+aim_cutoff = 0.5
+travel_speed = 0.0
+hit_width = 8.0
+hit_centered = false

@@ -21,6 +21,8 @@ signal broken
 @export var hide_on_break: Array[Node3D] = []
 ## The page points at this part: the perfect-dodge window (I-48) hits it harder.
 @export var marked := false
+## Only thrown stones damage the part (the Tarantasio's breath sacs).
+@export var ranged_only := false
 
 var hp := -1.0
 
@@ -40,7 +42,7 @@ func can_be_hit() -> bool:
 
 ## Damages the part with the raw hit, then forwards it to Resolve.
 func apply_damage(info: DamageInfo) -> float:
-	if not is_broken():
+	if not is_broken() and (info.ranged or not ranged_only):
 		hp = maxf(hp - part_damage(info), 0.0)
 		if is_broken():
 			_break()
