@@ -24,7 +24,6 @@ Skill usate: `verifica-fonti` (controlli Steam e conteggi nei documenti), `world
 | Lo Stretto | The Narrows | |
 | La Banchisa | The Floe | Facoltativa |
 | Calamo | **Scrivenhold** | Capitale; dipende dal ruolo della Cancelleria |
-| La Cattedrale delle voci / ... | (non presente) | Nessun altro luogo con nome fisso nei documenti letti |
 | The Hollow | The Hollow | Arena di Tarantasio a Stillmere (non confondere con The Hollow Plains) |
 
 ## 3. Personaggi
