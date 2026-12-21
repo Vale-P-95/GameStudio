@@ -47,6 +47,14 @@
    "path": "force",
    "exposed_fraction": 0.85,
    "exposed_note": "sempre nel cerchio; i 20 s di respiro tra i fuochi non contano nel tempo di combattimento"
+  },
+  {
+   "id": "nunda",
+   "file": "design/mechanics/data/incontri-nunda.json",
+   "land": 7,
+   "idle_between_attacks_s": 0.9,
+   "exposed_fraction": 0.8,
+   "exposed_note": "sempre nella sala o nella piazza; durante nu_hunger_turn si colpisce sul fianco, ma il passaggio dalla sala alla piazza toglie qualche secondo"
   }
  ],
  "targets": {

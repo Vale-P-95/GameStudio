@@ -363,7 +363,7 @@ Il santuario sul crinale: un ponte di corda, un cedro alto e la lanterna di piet
 | Riga | Categoria | Tipo | Testo | Vie per scriverla | Cosa rivela |
 | --- | --- | --- | --- | --- | --- |
 | `shape` | appearance | seen | Half bird, half man. Red face, long nose, feather fan. | **observe**: dal bosco, mentre scende sul ramo; **fight**: il ventaglio viene colpito e cade | `highlight_part:fan` |
-| `peaks_shrines` | place | seen | It lives on high wooded peaks and shrines. | **observe**: le piume nere sui rami dei cedri; **deduce**: "scherzi sul sentiero" + "piume sui rami alti" | `map_hint:tengu_shrine` |
+| `peaks_shrines` | place | seen | It lives on high wooded peaks. | **observe**: le piume nere sui rami dei cedri; **deduce**: "scherzi sul sentiero" + "piume sui rami alti" | `map_hint:tengu_shrine` |
 | `tests_proud` | habit | heard | It tests the proud with tricks. | **listen**: i viaggiatori che raccontano di essere stati beffati; **deduce**: "cartelli spostati" + "chi se ne vantava" | `prompt:tale_action:no_boasting` |
 | `teaches_sword` | tale | heard | It teaches the sword to the worthy. | **listen**: lo spadaccino che ricorda il monte sacro; **fight**: parare un colpo preciso al momento giusto | `prompt:tale_action:sword_lesson` |
 
