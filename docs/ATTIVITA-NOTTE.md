@@ -11,3 +11,4 @@ A ogni giro: (1) ID duplicati in DECISIONS.md, (2) file di `docs/` e `design/` t
 | Quando (21/12/2026) | Controllo o intervento | Esito |
 | --- | --- | --- |
 | 00:50 | Primo giro: ID duplicati, file troncati, PR aperte | Nessun ID duplicato, nessun file troncato. PR aperta: 111 (idee di trama). Registrato il mandato (D-048), ROADMAP aggiornata |
+| 04:05 | Giro 2: ID duplicati, file troncati o calati, PR aperte, sezione Stato della ROADMAP | Nessun ID duplicato, nessun file troncato. PR aperte: 119 (bestiario, schede di Narrows, Floe e Scrivenhold) e 121 (arte, Khodumodumo e Orochi), file diversi. Dal primo giro sono arrivate 3 macrotrame senza Cancelleria (PR 116, 120, proposte) e i modelli veri di hodag, kappa e Tarantasio. Branch `claude/*` ancora 21: la cancellazione non è stata fatta (P-05) |
