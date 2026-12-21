@@ -333,7 +333,7 @@ La trama sblocca un gesto nuovo per atto, e ogni gesto è un modo diverso di tra
 
 Sei elementi rendono visibile questo legame, e sono parte della trama:
 
-- **Le pagine tagliate si vedono sul corpo.** Una creatura mutilata ha parti bianche come carta e contorni incerti; completando la pagina prende colore. Le creature corrette portano righe nere come cancellature.
+- **Una creatura si vede quanto è raccontata.** Con poche parole è una massa d’inchiostro vivo, nitida solo dove la pagina la nomina (informe); prende forma una parte per riga (intravista); con il racconto intero è formata e a colori (intera). Le creature corrette hanno l’inchiostro asciugato e un sigillo rosso. Dettaglio in [bibbia-narrativa.md](bibbia-narrativa.md).
 - **La lettura alla sosta.** A ogni rifugio il protagonista legge ad alta voce le pagine per tenerle legate. È il riposo, il salvataggio e il momento in cui il giocatore incontra la storia.
 - **Le versioni che non coincidono.** Per alcuni Custodi il giocatore sceglie quale versione del racconto scrivere, tra varianti vere dello stesso mito.
 - **La scheda del protagonista è la sua pagina.** Nel menu appare quasi bianca fino alla rivelazione di metà gioco.
@@ -408,7 +408,7 @@ La regola del progetto nomina cinque giochi, ma le somiglianze più vicine alla 
 
 Valerio li ha accettati tutti e sei il 20 dicembre 2026: fanno parte della trama. Ognuno nasce da una regola del mondo, quindi non aggiunge lore. Lo sviluppo di ciascuno è nelle altre schede di questo documento.
 
-1. **Le creature mutilate si vedono.** Una creatura con la pagina tagliata ha parti mancanti, bianche come carta, e contorni incerti. Completando la pagina prende colore e dettaglio. Le creature corrette portano righe nere come cancellature. È un’identità visiva che nessun altro gioco ha, e spiega la trama senza parole.
+1. **Le creature si vedono quanto sono raccontate.** Una creatura con la pagina tagliata è in parte inchiostro senza forma, nitida solo dove la pagina la nomina. Completando la pagina prende forma, poi colore. Le creature corrette hanno l’inchiostro asciugato, rigido, con un sigillo rosso. È un’identità visiva che nessun altro gioco ha, e spiega la trama senza parole.
 2. **La lettura alla sosta.** A ogni rifugio il protagonista legge ad alta voce le pagine per tenerle legate. È il momento di riposo e di salvataggio, ed è lì che il giocatore incontra la storia. Chi non legge da troppo tempo rischia che una pagina si allenti.
 3. **Le versioni che non coincidono.** I racconti della gente differiscono. Per alcuni Custodi il giocatore sceglie quale versione scrivere, tra varianti vere dello stesso mito, e la creatura cambia di conseguenza. Il Bestiario di ogni giocatore è un po’ diverso.
 4. **La pagina del protagonista è la sua scheda.** Nel menu la scheda del personaggio è una pagina che appare quasi bianca, con solo le note a margine. Dopo la rivelazione il giocatore la vede scritta per intero. Il twist passa anche dall’interfaccia.
