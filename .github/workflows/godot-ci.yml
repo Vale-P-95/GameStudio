@@ -96,8 +96,8 @@ jobs:
           # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
           # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
           find . -name '*.blend' -not -path './.godot/*' -print -delete
-          # 900 s: con le creature a 4K (LOD0-2 per ognuna) l'import da zero supera i 300 s.
-          timeout 900 godot --headless --path . --import 2>&1 | tee import.log
+          # 1500 s: con creature, outfit e oggetti a 4K l'import da zero (senza cache) supera i 900 s (PR 259: 15 min).
+          timeout 1500 godot --headless --path . --import 2>&1 | tee import.log
           if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
             echo "::error::Errori durante l'import del progetto."
             exit 1

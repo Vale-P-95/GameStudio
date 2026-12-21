@@ -92,6 +92,7 @@ Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle
 | `wpn_hero_flail.glb` | 0,8 m | 0,15 | — |
 | `wpn_hero_grapnel.glb` | 1,5 m | 0,20 | — |
 | `wpn_hero_crossbow.glb` | 0,75 m | 0,35 | — |
+| `wpn_hero_punt_pole.glb` | 2,1 m | 0,32 | — (`punt_pole.tres` resta modulare: è l'arma dei test e del banco) |
 
 ## Da fare
 
