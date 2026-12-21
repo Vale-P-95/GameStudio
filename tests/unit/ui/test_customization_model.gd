@@ -93,3 +93,14 @@ func test_a_gift_waits_for_its_outcome() -> void:
 func test_free_grafts_are_never_locked() -> void:
 	var wax: Graft = load(WAX)
 	assert_bool(_model.is_locked(wax)).is_false()
+
+
+func test_every_land_has_a_wear_and_the_coat_starts_clean() -> void:
+	assert_object(_model.wear).is_null()
+	var lands: Array[String] = []
+	for look in _model.wears:
+		lands.append(look.land)
+	for land: String in [
+		"Stillmere", "Cedar Deep", "Hollow Plains", "Eight Vales", "Narrows", "Floe", "Scrivenhold"
+	]:
+		assert_bool(lands.has(land)).override_failure_message(land).is_true()

@@ -8,3 +8,4 @@ Render di presentazione dei sei look: `assets/art/concept/characters/wren/looks/
 Test: `tests/unit/ui/test_customization_model.gd`, `tests/integration/ui/test_customization_screen.gd`.
 | `02-innesti-bloccati.png` | Menu di un innesto: quelli che aspettano una riga del Bestiario o un esito sono grigi, con la categoria della riga o l'esito mancante | script temporaneo che apre il menu `Graft1` della schermata e salva il viewport |
 | `03-impugnatura-asta.png` | Wren nella schermata con l'idle d'impugnatura dell'asta (impugnatura a pugno, due mani) | come `01` |
+| `04-schermata-con-usura.png` | Schermata con la nuova voce "Land wear" | come `01` |
