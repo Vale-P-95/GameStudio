@@ -89,6 +89,30 @@ msgstr "Tana"
 msgid "UI.MAP.KIND_BRIDGE"
 msgstr "Ponte"
 
+msgid "UI.BESTIARY.AUDIO"
+msgstr "Audio"
+
+msgid "UI.AUDIO.TITLE"
+msgstr "Audio"
+
+msgid "UI.AUDIO.MUSIC"
+msgstr "Musica"
+
+msgid "UI.AUDIO.EFFECTS"
+msgstr "Effetti"
+
+msgid "UI.AUDIO.AMBIENCE"
+msgstr "Ambiente"
+
+msgid "UI.AUDIO.VOICE"
+msgstr "Voce"
+
+msgid "UI.AUDIO.MONO"
+msgstr "Mono: lo stesso suono in entrambe le orecchie"
+
+msgid "UI.AUDIO.DONE"
+msgstr "Fatto"
+
 msgid "UI.PRESETS.TITLE"
 msgstr "Prima di partire"
 

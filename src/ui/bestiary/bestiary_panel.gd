@@ -31,6 +31,7 @@ var _map_button: Button
 var _map_page: MapPage
 var _language_button: Button
 var _comfort_button: Button
+var _audio_button: Button
 var _close_label: Label
 var _showing_notebook := false
 var _index: ItemList
@@ -181,6 +182,12 @@ func _on_comfort_pressed() -> void:
 	screen.closed.connect(func() -> void: get_tree().paused = is_open())
 
 
+func _on_audio_pressed() -> void:
+	var screen := AudioScreen.new()
+	get_tree().root.add_child(screen)
+	screen.closed.connect(_audio_button.grab_focus)
+
+
 func _on_language_pressed() -> void:
 	GameSession.language.cycle()
 	_update_language_button()
@@ -279,6 +286,11 @@ func _build() -> void:
 	_comfort_button.focus_mode = Control.FOCUS_ALL
 	_comfort_button.pressed.connect(_on_comfort_pressed)
 	left.add_child(_comfort_button)
+	_audio_button = Button.new()
+	_audio_button.text = "UI.BESTIARY.AUDIO"
+	_audio_button.focus_mode = Control.FOCUS_ALL
+	_audio_button.pressed.connect(_on_audio_pressed)
+	left.add_child(_audio_button)
 	_close_label = Label.new()
 	var hint := _close_label
 	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)

@@ -7,6 +7,10 @@
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
 [ext_resource type="Script" path="res://src/gameplay/bestiary/breakable_part.gd" id="6_part"]
 [ext_resource type="PackedScene" path="res://assets/art/creatures/hodag/hodag.glb" id="7_model"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_voice.gd" id="8_voice"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hodag_breath_01.wav" id="9_breath"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hodag_charge_tell_01.wav" id="10_warning"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hodag_bellow_01.wav" id="11_bellow"]
 
 [sub_resource type="CylinderShape3D" id="Shape_body"]
 height = 1.3
@@ -121,3 +125,14 @@ hide_on_break = [NodePath("../Visual/Spines")]
 marked = true
 
 [node name="BTPlayer" type="BTPlayer" parent="."]
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+volume_db = -4.0
+unit_size = 8.0
+max_distance = 60.0
+bus = &"SFX"
+script = ExtResource("8_voice")
+breath = ExtResource("9_breath")
+warning = ExtResource("10_warning")
+bellow = ExtResource("11_bellow")
