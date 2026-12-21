@@ -107,6 +107,8 @@ Approvato da Valerio il 21 dicembre 2026 (D-045). Sostituisce le parti “bianch
 
 Una creatura si vede quanto è raccontata. I gradi sono tre e seguono la pagina del Bestiario.
 
+**Perché escono informi.** Non perché il giocatore non le conosce: perché il libro le ha ridotte così. Secoli fa erano libere e intere, come la gente le raccontava. La Cancelleria le ha scritte nel libro e ha accorciato le pagine fino a poche parole, e ciò che è scritto con l’inchiostro vivo resta fermo: una creatura è solo ciò che la sua pagina dice. Quando nel prologo il filo viene tagliato e nessuno legge più, escono come la pagina le ha lasciate: nitido solo ciò che quelle parole nominano, il resto inchiostro senza forma. Il racconto a voce della gente non basta a ridare loro forma, perché la pagina scritta vince sulla voce. Può farlo solo chi scrive nel libro. Le creature mai finite nel libro (l’uomo selvatico, il Simurgh) sono intere.
+
 | Grado | Cosa c’è sulla pagina | Come si vede | Come si comporta |
 | --- | --- | --- | --- |
 | **Informe** | Solo le poche parole trovate | Una massa di inchiostro vivo che cola. È nitida solo la parte che quelle parole nominano | Fa una cosa sola: quella che la pagina dice |
