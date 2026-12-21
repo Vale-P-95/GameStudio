@@ -7,16 +7,25 @@ Material Maker sul PC, e si esporta da riga di comando anche in cloud.
 | File | Cosa fa |
 | --- | --- |
 | `ptex.py` | Costruttore di grafi (nodi della libreria base, porte numerate come nel modello del nodo) |
-| `terrain_materials.py` | I sei terreni: `marsh`, `hill`, `mud` (Stillmere), `humus`, `needles`, `cedar` (Cedar Deep) |
-| `pack_terrain.py` | Impacchetta l'export per Terrain3D: albedo RGB + altezza in A, normali RGB + rugosità in A |
+| `painted_terrain.py` | **Texture in uso.** I sei terreni dai dipinti di Muse (Higgsfield): `make_tileable`, ripetizione 2×2, altezza dalla luminanza, normali |
+| `terrain_materials.py` | Versione procedurale dei sei terreni (`marsh`, `hill`, `mud`, `humus`, `needles`, `cedar`), di riserva |
+| `pack_terrain.py` | Impacchetta l'export per Terrain3D: albedo RGB + altezza in A, normali RGB + rugosità in A; `--flatten` attenua le macchie grandi che si ripetono |
 | `ground_shots.gd/.tscn` | Screenshot dei terreni nei livelli veri, dall'altezza della telecamera, con i preset di luce |
 
 I grafi generati stanno in `assets/art/environments/materials/`, le texture in `assets/art/environments/terrain/`
-(2048 px = 20 m di terreno, perché `uv_scale` è 0,05). Import: VRAM compresso con mipmap.
+(4096 px = 20 m di terreno, perché `uv_scale` è 0,05: ogni dipinto copre 10 m, circa 200 px per metro).
+Import: VRAM compresso con mipmap. I dipinti sorgente stanno in `assets/art/environments/materials/painted/`,
+i prompt in `assets/ai-generated/prompts/terrain-muse-2026-12-21.md`.
 
 ## Rigenerare
 
 ```bash
+# texture in uso (dai dipinti di Muse); il .ptex punta ai dipinti con un percorso assoluto, quindi si rigenera sul posto
+python tools/art/material_maker/painted_terrain.py /tmp/mm/painted
+godot --path <material-maker> --export-material -t "Godot/Godot 4 Standard" -o /tmp/mm/painted/out --size 4096 /tmp/mm/painted/terrain_*_painted.ptex
+python tools/art/material_maker/pack_terrain.py /tmp/mm/painted/out assets/art/environments/terrain 1.0 --flatten 0.75
+
+# versione procedurale di riserva
 python tools/art/material_maker/terrain_materials.py assets/art/environments/materials
 # export (Godot 4.7 + sorgenti di Material Maker; in cloud con xvfb e lavapipe, sul PC con l'eseguibile):
 godot --path <material-maker> --export-material -t "Godot/Godot 4 Standard" -o /tmp/mm --size 2048 assets/art/environments/materials/terrain_*.ptex
