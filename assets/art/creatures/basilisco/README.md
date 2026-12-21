@@ -5,8 +5,11 @@ Basilisco: il piccolo re dei serpenti, circa 25 cm di lunghezza (scala da `heigh
 | File | Cosa |
 | --- | --- |
 | `basilisco.glb` | LOD0, 60000 tris, texture 4K (BC, N, R, AO) |
-| `basilisco_LOD1.glb`, `basilisco_LOD2.glb` | 50% e 20% dei triangoli |
-| `basilisco.blend` | i tre LOD e il materiale |
+| `basilisco_LOD1.glb`, `basilisco_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+
+Il `.blend` e i PNG separati delle texture restano sul disco di lavoro (regola "Cosa va su GitHub" in
+`.claude/skills/fedelta-riferimento/SKILL.md`): le texture sono già incorporate nei GLB, il `.blend` si rigenera con la
+pipeline dal toml in `tools/creature_pipeline/examples/basilisco/`. La prima versione con quei file è nel commit `6f11d2e`.
 
 ## Come è fatto
 

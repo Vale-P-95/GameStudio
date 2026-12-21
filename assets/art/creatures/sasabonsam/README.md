@@ -5,8 +5,11 @@ Sasabonsam: mostro akan delle cime dei cedri, 5,5 m in piedi.
 | File | Cosa |
 | --- | --- |
 | `sasabonsam.glb` | LOD0, 100000 tris, texture 4K (BC, N, R, AO) |
-| `sasabonsam_LOD1.glb`, `sasabonsam_LOD2.glb` | 50% e 20% dei triangoli |
-| `sasabonsam.blend` | i tre LOD e il materiale |
+| `sasabonsam_LOD1.glb`, `sasabonsam_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+
+Il `.blend` e i PNG separati delle texture restano sul disco di lavoro (regola "Cosa va su GitHub" in
+`.claude/skills/fedelta-riferimento/SKILL.md`): le texture sono già incorporate nei GLB, il `.blend` si rigenera con la
+pipeline dal toml in `tools/creature_pipeline/examples/sasabonsam/`. La prima versione con quei file è nel commit `6f11d2e`.
 
 ## Come è fatto
 

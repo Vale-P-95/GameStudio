@@ -5,8 +5,11 @@ Squonk: piccolo quadrupede piangente di Cedar Deep, circa 0,5 m.
 | File | Cosa |
 | --- | --- |
 | `squonk.glb` | LOD0, 80000 tris, texture 4K (BC, N, R, AO) |
-| `squonk_LOD1.glb`, `squonk_LOD2.glb` | 50% e 20% dei triangoli |
-| `squonk.blend` | i tre LOD e il materiale |
+| `squonk_LOD1.glb`, `squonk_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+
+Il `.blend` e i PNG separati delle texture restano sul disco di lavoro (regola "Cosa va su GitHub" in
+`.claude/skills/fedelta-riferimento/SKILL.md`): le texture sono già incorporate nei GLB, il `.blend` si rigenera con la
+pipeline dal toml in `tools/creature_pipeline/examples/squonk/`. La prima versione con quei file è nel commit `6f11d2e`.
 
 ## Come è fatto
 
