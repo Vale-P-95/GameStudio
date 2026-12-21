@@ -2,6 +2,10 @@
 ## delle creature, ondata 2). Child of a Creature; finds the AnimationPlayer
 ## inside `Visual/Model` and adds `library` to it.
 ##
+## Without a `library`, the clips are taken from the model's own
+## AnimationPlayer (Blender rigs export them with the same six names); the
+## locomotion clips are then set to loop here, because glTF carries no flag.
+##
 ## The library holds six clips with fixed names: Idle, Walk, Run (looping)
 ## and Attack, Hit, Yield (one-shot). The Attack clip is time-scaled so its
 ## contact frame lands when the hitbox turns on (end of the windup).
@@ -31,13 +35,14 @@ const YIELD := &"Yield"
 var _player: AnimationPlayer
 var _creature: Creature
 var _one_shot := &""
+var _prefix := ""
 
 
 func _ready() -> void:
 	_creature = get_parent() as Creature
 	_player = _find_player()
-	if _creature == null or _player == null or library == null:
-		push_warning("CreatureAnimator: missing creature, model AnimationPlayer or library")
+	if _creature == null or _player == null:
+		push_warning("CreatureAnimator: missing creature or model AnimationPlayer")
 		set_physics_process(false)
 		return
 	if not _creature.is_node_ready():
@@ -45,8 +50,14 @@ func _ready() -> void:
 		set_physics_process(false)
 		await _creature.ready
 		set_physics_process(true)
-	if not _player.has_animation_library(LIBRARY):
-		_player.add_animation_library(LIBRARY, library)
+	if library != null:
+		_prefix = "%s/" % LIBRARY
+		if not _player.has_animation_library(LIBRARY):
+			_player.add_animation_library(LIBRARY, library)
+	else:
+		for clip in [IDLE, WALK, RUN]:
+			if _player.has_animation(clip):
+				_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_creature.animated = true
 	_creature.attack_started.connect(_on_attack_started)
 	_creature.resolve.damaged.connect(_on_damaged)
@@ -102,7 +113,7 @@ static func attack_scale(clip_length: float, contact: float, windup: float) -> f
 
 
 func _on_attack_started(attack: AttackData) -> void:
-	var length := library.get_animation(ATTACK).length
+	var length := _player.get_animation(_full(ATTACK)).length
 	_play_one_shot(ATTACK, attack_scale(length, attack_contact, attack.windup))
 
 
@@ -138,8 +149,8 @@ func _play(clip: StringName, speed: float) -> void:
 	_player.speed_scale = speed
 
 
-static func _full(clip: StringName) -> StringName:
-	return StringName("%s/%s" % [LIBRARY, clip])
+func _full(clip: StringName) -> StringName:
+	return StringName(_prefix + clip)
 
 
 func _find_player() -> AnimationPlayer:
