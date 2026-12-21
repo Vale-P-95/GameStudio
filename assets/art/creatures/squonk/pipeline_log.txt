@@ -1,0 +1,91 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\prep.py -- C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\job.json
+12:00:03 | INFO: Data are loaded, start creating Blender stuff
+12:00:03 | INFO: Blender create Mesh node material
+12:00:03 | INFO: glTF import finished in 0.43s
+Info: Saved as "squonk_high.blend"
+RESULT {"step": "prep", "tris_raw": 198356, "welded_verts": 22265, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 0.4214, "height_total_m": 0.23, "tris_high": 198356, "dimensions_m": [0.355, 1.186, 0.546], "seconds": 5.8}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\decimate.py -- C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\job.json
+00:01.484  blend            | Read blend: "C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_high.blend"
+Info: Saved as "squonk_low.blend"
+RESULT {"step": "decimate", "tris_before": 198356, "tris_low": 79784, "opposite_face_edges": 431, "protected_faces_before": 92404, "ratio_protected": 0.726, "ratio_rest": 0.1219, "edges": 119676, "seconds": 1.9}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\face_uv.py -- squonk --head-frac 0.33 --head-axis y --density 3.5 --res 4096 --save C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_uv.blend
+00:01.625  blend            | Read blend: "C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_low.blend"
+Info: Saved as "squonk_uv.blend"
+RESULT {"head_faces": 67260, "scala_testa": 1.377, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --user-prefs --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_uv.blend C:\Dev\GameStudio-sb\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low squonk --high squonk_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device GPU --out C:\Dev\GameStudio-sb\assets\art\creatures\squonk\textures --name Squonk --save C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.0114,"res":4096,"maps":{"normal":"//..\\textures\\T_Squonk_N.png","basecolor":"//..\\textures\\T_Squonk_BC.png","roughness":"//..\\textures\\T_Squonk_R.png","ao":"//..\\textures\\T_Squonk_AO.png"},"saved":"C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\_work\\squonk_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_baked.blend C:\Dev\GameStudio-sb\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Squonk --textures C:\Dev\GameStudio-sb\assets\art\creatures\squonk\textures --objects squonk --save C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_mat.blend
+{"ok":true,"material":"M_Squonk","maps":{"basecolor":"T_Squonk_BC.png","roughness":"T_Squonk_R.png","ao":"T_Squonk_AO.png","normal":"T_Squonk_N.png"},"assigned":["squonk"],"saved":"C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\_work\\squonk_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\finalize.py -- C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\job.json
+00:01.484  blend            | Read blend: "C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\squonk_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "squonk.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "squonk.blend"
+RESULT {"step": "finalize", "materials": ["M_Squonk"], "images": ["//textures\\T_Squonk_AO.png", "//textures\\T_Squonk_BC.png", "//textures\\T_Squonk_N.png", "//textures\\T_Squonk_R.png"], "tris": 79784}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend C:\Dev\GameStudio-sb\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects squonk --profile game --max-tris 84000
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: squonk (51 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"squonk","tri_pairs":51}],"enclosed":[],"objects":{"squonk":{"verts":39882,"faces":79784,"tris":79784,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.2,"uv_coverage_pct":33.1}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend C:\Dev\GameStudio-sb\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects squonk --mode collapse --ratios 0.5 0.2 --save C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend
+{"ok":true,"mode":"collapse","lods":{"squonk":{"LOD0":79784,"LOD1":39892,"LOD2":15956}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend C:\Dev\GameStudio-sb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects squonk --out C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk.glb","ok":true,"kb":40254.6,"objects":["squonk"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":79784,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend C:\Dev\GameStudio-sb\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.glb --source-objects squonk --max-tris 84000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk.glb","bytes":41220684,"frame":1,"source":{"meshes":1,"tris":79784,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.1494352,0.4997336,0.2299569],"center_m":[7.450580596923828e-09,-4.6022236347198486e-05,0.11497734027199158],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":79784,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.1494352,0.4997336,0.2299569],"center_m":[7.450580596923828e-09,-4.6022236347198486e-05,0.11497734027199158],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend C:\Dev\GameStudio-sb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects squonk_LOD1 --out C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk_LOD1.glb","ok":true,"kb":39012.7,"objects":["squonk_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":39892,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-sb\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend C:\Dev\GameStudio-sb\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects squonk_LOD2 --out C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk_LOD2.glb","ok":true,"kb":38178.9,"objects":["squonk_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":15956,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend --python-exit-code 1 --python C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\review_render.py -- C:\Dev\GameStudio-sb\assets\art\creatures\squonk\_work\job.json
+00:01.406  blend            | Read blend: "C:\Dev\GameStudio-sb\assets\art\creatures\squonk\squonk.blend"
+00:02.609  render           | Saved: 'C:\Dev\GameStudio-sb\assets\art\creatures\squonk\review\squonk_clay_34.png'
+00:03.281  render           | Saved: 'C:\Dev\GameStudio-sb\assets\art\creatures\squonk\review\squonk_color_34.png'
+00:03.703  render           | Saved: 'C:\Dev\GameStudio-sb\assets\art\creatures\squonk\review\squonk_clay_laterale.png'
+00:04.156  render           | Saved: 'C:\Dev\GameStudio-sb\assets\art\creatures\squonk\review\squonk_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\review\\squonk_clay_34.png", "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\review\\squonk_color_34.png", "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\review\\squonk_clay_laterale.png", "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\review\\squonk_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-sb\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

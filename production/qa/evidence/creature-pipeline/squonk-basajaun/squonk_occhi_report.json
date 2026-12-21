@@ -1,0 +1,281 @@
+{
+ "occhi": {
+  "occhi": [
+   {
+    "occhio": "R",
+    "centro": [
+     -0.036,
+     -0.213,
+     0.128
+    ]
+   },
+   {
+    "occhio": "L",
+    "centro": [
+     0.039,
+     -0.212,
+     0.128
+    ]
+   }
+  ],
+  "distanza_occhi_m": 0.075,
+  "raggio_occhio_m": 0.016,
+  "texture": "C:/Dev/GameStudio-sb/assets/art/creatures/squonk/textures/T_Squonk_Occhi.png",
+  "vertici_viso_assottigliati": 34642
+ },
+ "export_0": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk.glb",
+    "ok": true,
+    "kb": 40308.2,
+    "objects": [
+     "squonk",
+     "squonk_Occhio_L",
+     "squonk_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 80488,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_0": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk.glb",
+  "bytes": 41275636,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 80488,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    0.1494352,
+    0.4997336,
+    0.2299569
+   ],
+   "center_m": [
+    7.450580596923828e-09,
+    -4.6022236347198486e-05,
+    0.11497734027199158
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_1": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk_LOD1.glb",
+    "ok": true,
+    "kb": 39062.6,
+    "objects": [
+     "squonk_LOD1",
+     "squonk_Occhio_L",
+     "squonk_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 40596,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_1": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk_LOD1.glb",
+  "bytes": 40000100,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 40596,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    0.1494296,
+    0.4997401,
+    0.2299648
+   ],
+   "center_m": [
+    -5.0924718379974365e-06,
+    -4.9270689487457275e-05,
+    0.11497336747197551
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "export_2": {
+  "ok": true,
+  "preset": "godot",
+  "format": "gltf",
+  "files": [
+   {
+    "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk_LOD2.glb",
+    "ok": true,
+    "kb": 38231.3,
+    "objects": [
+     "squonk_LOD2",
+     "squonk_Occhio_L",
+     "squonk_Occhio_R"
+    ],
+    "summary": {
+     "nodes": 3,
+     "meshes": 3,
+     "materials": 2,
+     "images": 4,
+     "animations": 0,
+     "skins": 0,
+     "tris": 16660,
+     "extensions": [],
+     "animation_names": []
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "check_2": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\squonk\\squonk_LOD2.glb",
+  "bytes": 39148876,
+  "frame": 1,
+  "source": null,
+  "imported": {
+   "meshes": 3,
+   "tris": 16660,
+   "materials": 2,
+   "skinned": 0,
+   "morphs": 0,
+   "morph_names": [],
+   "dimensions_m": [
+    0.149482,
+    0.4997458,
+    0.2298174
+   ],
+   "center_m": [
+    -4.14140522480011e-05,
+    -5.395710468292236e-05,
+    0.11491889399667343
+   ],
+   "uv_issues": null,
+   "empty_meshes": [],
+   "missing_uv": [],
+   "missing_material": [],
+   "images": 4,
+   "missing_images": [],
+   "armatures": 0,
+   "bones": 0,
+   "actions": 0,
+   "clips": [],
+   "clip_ranges": {},
+   "fps": 24.0
+  },
+  "positions": null
+ },
+ "qa": {
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "warnings": [
+   "hidden back-to-back faces: squonk (39 pairs) - delete to save tris"
+  ],
+  "skipped": [],
+  "ground_z": -0.0,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [
+   {
+    "where": "squonk",
+    "tri_pairs": 39
+   }
+  ],
+  "enclosed": [],
+  "objects": {
+   "squonk": {
+    "verts": 39882,
+    "faces": 79784,
+    "tris": 79784,
+    "ngons": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "wire_edges": 0,
+    "loose_verts": 0,
+    "degenerate_faces": 0,
+    "zero_length_edges": 0,
+    "inconsistent_normals_edges": 0,
+    "duplicate_verts": 0,
+    "islands": 1,
+    "inside_out_islands": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "materials": 1,
+    "uv_maps": 1,
+    "uv_oob_pct": 0.0,
+    "uv_zero_area_faces": 0,
+    "uv_overlap_pct": 0.2,
+    "uv_coverage_pct": 33.1
+   }
+  }
+ }
+}

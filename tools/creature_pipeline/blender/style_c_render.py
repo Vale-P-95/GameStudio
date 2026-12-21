@@ -25,6 +25,9 @@ from mathutils import Matrix, Vector
 ap = argparse.ArgumentParser()
 ap.add_argument("id"); ap.add_argument("out")
 ap.add_argument("--calib"); ap.add_argument("--width", type=int, default=1600)
+ap.add_argument("--resa", default="viva", choices=["viva", "spenta"],
+                help="viva (default dal 21/12): Standard con look Medium High Contrast, sole piu' caldo e forte, ombre meno grigie; spenta: la resa di prima "
+                     "(Standard, ombra moltiplicata 0,58), che Valerio trovava opaca e scura")
 ap.add_argument("--emit-mask", default="none"); ap.add_argument("--hull", type=float, default=None)
 ap.add_argument("--palette", default="stillmere", choices=["stillmere", "cedardeep", "hollowplains", "eightvales"])
 ap.add_argument("--human", action="store_true", help="aggiunge una figura umana di 1,70 m e un render <id>_c_scala")
@@ -85,7 +88,8 @@ class NB:
 
 def three_tone(nb, t, gran_scale):
     L = nb.light()
-    shade = nb.mix(1.0, nb.mix(1.0, t, (0.58, 0.58, 0.6), 'MULTIPLY'), (0.86, 0.9, 1.0), 'MULTIPLY')
+    sh, cool = ((0.58, 0.58, 0.6), (0.86, 0.9, 1.0)) if a.resa == "spenta" else ((0.66, 0.62, 0.64), (0.92, 0.94, 1.0))
+    shade = nb.mix(1.0, nb.mix(1.0, t, sh, 'MULTIPLY'), cool, 'MULTIPLY')
     shade = nb.mix(nb.math('MULTIPLY', nb.math('GREATER_THAN', nb.noise(gran_scale), 0.55), 0.45), shade,
                    nb.mix(1.0, shade, (0.8, 0.78, 0.8), 'MULTIPLY'))          # pigmento che si accumula nelle ombre
     lightc = nb.mix(1.0, t, (1.06, 1.02, 0.96), 'MULTIPLY')
@@ -99,10 +103,22 @@ alb = next(n.image for n in src_mat.node_tree.nodes if n.type == 'TEX_IMAGE' and
            ("_BC" in n.image.name or "basecolor" in n.image.name.lower()))
 mat = bpy.data.materials.new("C_" + a.id); nb = NB(mat)
 tx = nb.n("ShaderNodeTexImage"); tx.image = alb; t = tx.outputs["Color"]
+if a.resa == "viva":                                    # AO cotta nelle pieghe, colore pieno: piu' vicino alle tavole Higgsfield
+    aoim = next((n.image for n in src_mat.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and "_AO" in n.image.name), None)
+    if aoim is None:
+        import os
+        pth = bpy.path.abspath(alb.filepath).replace("_BC.", "_AO.")
+        if os.path.exists(pth): aoim = bpy.data.images.load(pth)
+    if aoim:
+        aoim.colorspace_settings.name = 'Non-Color'; ta = nb.n("ShaderNodeTexImage"); ta.image = aoim
+        t = nb.mix(0.6, t, nb.mix(1.0, ta.outputs["Color"], t, 'MULTIPLY'))
+    hs = nb.n("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.0; nb.link(t, hs.inputs["Color"])
+    bc = nb.n("ShaderNodeBrightContrast"); bc.inputs["Contrast"].default_value = 0.06; nb.link(hs.outputs[0], bc.inputs["Color"])
+    t = bc.outputs[0]
 height = ob.dimensions.z
 col = three_tone(nb, t, 6.0 / max(height, 0.5))
 lw = nb.n("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.25
-col = nb.mix(nb.math('MULTIPLY', lw.outputs["Facing"], 0.3), col, GOLD)          # rim dorato: pagina intera
+col = nb.mix(nb.math('MULTIPLY', lw.outputs["Facing"], 0.3 if a.resa == "spenta" else 0.12), col, GOLD)   # rim dorato: pagina intera (piu' leggero nella resa viva)
 em = nb.n("ShaderNodeEmission"); nb.link(col, em.inputs["Color"]); last = em.outputs[0]
 if a.emit_mask == "texture":                      # mappa emissiva gia' preparata (T_<Name>_E), oro solo dove e' accesa
     etex = next((nd.image for nd in src_mat.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image and "_E" in nd.image.name), None)
@@ -132,9 +148,13 @@ if ob.vertex_groups.get("Contorno_spessore"):            # passata volto: contor
 for o in list(bpy.data.objects):
     if o.type in ('LIGHT', 'CAMERA'): bpy.data.objects.remove(o)
 sd = bpy.data.lights.new("Sole", 'SUN'); sd.energy = 2.8; sd.color = (1.0, 0.9, 0.76); sd.angle = math.radians(6)
+if a.resa == "viva": sd.energy, sd.color = 2.9, (1.0, 0.96, 0.9)                 # luce chiave piena e quasi neutra (le tavole Higgsfield non hanno il velo caldo)
 sun = bpy.data.objects.new("Sole", sd); scn.collection.objects.link(sun); sun.rotation_euler = (math.radians(50), 0, math.radians(130))
 scn.render.engine = 'BLENDER_EEVEE'; scn.eevee.taa_render_samples = 64
 scn.view_settings.view_transform = 'Standard'; scn.view_settings.look = 'None'
+if a.resa == "viva":                                                               # Standard a contrasto medio-alto: colori pieni,
+    looks = [i.identifier for i in scn.view_settings.bl_rna.properties['look'].enum_items]   # carta che resta chiara
+    scn.view_settings.look = next((l for l in looks if "Medium High Contrast" in l), 'None'); print("LOOK", scn.view_settings.look)
 scn.render.resolution_x, scn.render.resolution_y = a.width, int(a.width * 0.75)
 bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
 lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])

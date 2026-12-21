@@ -440,6 +440,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Un tempo solo i basajaun sapevano coltivare il grano e conoscevano i mestieri. Gli uomini vivevano poveri e affamati. Un uomo astuto andò nella loro grotta e li sfidò con un inganno. Fuggì portando con sé i semi e i segreti dei mestieri. Da quel giorno gli esseri umani sanno coltivare la terra.
 
+**Immagini.**
+
+![Basajaun, riferimento Higgsfield](../../assets/art/concept/creatures/basajaun/basajaun_riferimento_higgsfield.jpg)
+
+![Basajaun, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/basajaun/basajaun_stile_c_34.jpg)
+
 ### Boitatá
 
 *Foreste · ambigua · grande*
@@ -639,6 +645,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Vive nelle foreste fredde di conifere, tra le ombre del sottobosco.
 
 **Storia.** I taglialegna raccontano di un cacciatore che seguì la sua scia di lacrime. Riuscì a chiuderlo in un sacco e si avviò verso casa. Durante il cammino il sacco divenne leggero. Quando lo aprì, dentro c’erano solo lacrime e bolle. Da allora si dice che lo squonk non si può catturare.
+
+**Immagini.**
+
+![Squonk, riferimento Higgsfield](../../assets/art/concept/creatures/squonk/squonk_riferimento_higgsfield.jpg)
+
+![Squonk, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/squonk/squonk_stile_c_34.jpg)
 
 ### Tikbalang
 

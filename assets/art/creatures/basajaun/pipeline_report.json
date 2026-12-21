@@ -1,0 +1,390 @@
+{
+ "id": "basajaun",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 8.1,
+   "result": {
+    "step": "prep",
+    "tris_raw": 196870,
+    "welded_verts": 44391,
+    "parts_found": 2,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 3.3441,
+    "height_total_m": 3.5,
+    "tris_high": 194994,
+    "dimensions_m": [
+     0.866,
+     0.626,
+     1.047
+    ],
+    "seconds": 5.6
+   }
+  },
+  "2_ritocco_1": {
+   "ok": true,
+   "seconds": 6.2,
+   "result": {
+    "ginocchio_m": 0.98,
+    "facce_tolte": 40234,
+    "pezzi_staccati_tolti": 14,
+    "bordi_chiusi": 37,
+    "boundary_edges": 0,
+    "tris": 155136
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 3.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 155136,
+    "tris_low": 95000,
+    "opposite_face_edges": 3742,
+    "protected_faces_before": 51906,
+    "ratio_protected": 1.0,
+    "ratio_rest": 0.4175,
+    "edges": 142624,
+    "seconds": 1.3
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 10.9,
+   "result": {
+    "head_faces": 28480,
+    "scala_testa": 0.705,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 106.5,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.09556,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Basajaun_N.png",
+     "basecolor": "//..\\textures\\T_Basajaun_BC.png",
+     "roughness": "//..\\textures\\T_Basajaun_R.png",
+     "ao": "//..\\textures\\T_Basajaun_AO.png"
+    },
+    "saved": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\_work\\basajaun_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 4.2,
+   "result": {
+    "ok": true,
+    "material": "M_Basajaun",
+    "maps": {
+     "basecolor": "T_Basajaun_BC.png",
+     "roughness": "T_Basajaun_R.png",
+     "ao": "T_Basajaun_AO.png",
+     "normal": "T_Basajaun_N.png"
+    },
+    "assigned": [
+     "basajaun"
+    ],
+    "saved": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\_work\\basajaun_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 3.6,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Basajaun"
+    ],
+    "images": [
+     "//textures\\T_Basajaun_AO.png",
+     "//textures\\T_Basajaun_BC.png",
+     "//textures\\T_Basajaun_N.png",
+     "//textures\\T_Basajaun_R.png"
+    ],
+    "tris": 95000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 12.6,
+   "result": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+     "z-fighting: basajaun (3 overlapping coplanar tri pairs)"
+    ],
+    "warnings": [
+     "basajaun: non-manifold edges=0 wire=124",
+     "hidden back-to-back faces: basajaun (2 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": -0.0001,
+    "zfighting": [
+     {
+      "where": "basajaun",
+      "tri_pairs": 3
+     }
+    ],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "basajaun",
+      "tri_pairs": 2
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "basajaun": {
+      "verts": 47364,
+      "faces": 95000,
+      "tris": 95000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 124,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 1.3,
+      "uv_coverage_pct": 6.1
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 6.1,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "basajaun": {
+      "LOD0": 95000,
+      "LOD1": 47500,
+      "LOD2": 19000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 6.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun.glb",
+      "ok": true,
+      "kb": 33426.6,
+      "objects": [
+       "basajaun"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 94999,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+     "tris: source 95000, imported 94999"
+    ],
+    "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun.glb",
+    "bytes": 34228800,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 95000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.8970096,
+      1.4788221,
+      3.5001311
+     ],
+     "center_m": [
+      0.0,
+      -0.30805259943008423,
+      1.7499344617681345
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 94999,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      2.8970096,
+      1.4788221,
+      3.5001311
+     ],
+     "center_m": [
+      0.0,
+      -0.30805259943008423,
+      1.7499344617681345
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun_LOD1.glb",
+      "ok": true,
+      "kb": 31172.3,
+      "objects": [
+       "basajaun_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 47499,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\basajaun_LOD2.glb",
+      "ok": true,
+      "kb": 29978.3,
+      "objects": [
+       "basajaun_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 18999,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 6.1,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\review\\basajaun_clay_34.png",
+     "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\review\\basajaun_color_34.png",
+     "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\review\\basajaun_clay_laterale.png",
+     "C:\\Dev\\GameStudio-sb\\assets\\art\\creatures\\basajaun\\review\\basajaun_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": false,
+ "qa_errors": [
+  "z-fighting: basajaun (3 overlapping coplanar tri pairs)"
+ ],
+ "export_pass": false,
+ "tris": 94999,
+ "dimensions_m": [
+  2.8970096,
+  1.4788221,
+  3.5001311
+ ],
+ "seconds": 185.3
+}
