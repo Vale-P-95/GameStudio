@@ -108,6 +108,10 @@ extends Resource
 ## A light pressed this long after a dodge ends becomes the sweep (mossa 18).
 @export var dodge_attack_window: float = 0.25
 
+@export_group("Quick tools")
+## The four belt slots (piano del moveset, mosse 28-31; I-51).
+@export var quick_tools: Array[QuickToolData] = []
+
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0
 @export var lock_on_break_range: float = 24.0

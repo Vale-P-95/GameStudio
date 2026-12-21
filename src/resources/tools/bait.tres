@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="QuickToolData" format=3]
+
+[ext_resource type="Script" path="res://src/data/quick_tool_data.gd" id="1_tool"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"bait"
+display_name = "Bait"
+kind = 0
+charges_per_rest = 3
+gesture_time = 1.0
+throw_range = 12.0
+duration = 15.0
+lure_time = 6.0

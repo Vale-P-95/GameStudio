@@ -21,6 +21,8 @@ var interact_held := false
 var passage_pressed := false
 var sling_pressed := false
 var sling_held := false
+## Quick-tool slot pressed this frame (0-3), or -1.
+var tool_pressed := -1
 var switch_weapon_pressed := false
 var lock_on_pressed := false
 var lock_cycle := 0
@@ -43,6 +45,10 @@ func read_device(delta: float) -> void:
 	sling_held = Input.is_action_pressed("sling")
 	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
 	lock_on_pressed = Input.is_action_just_pressed("lock_on")
+	tool_pressed = -1
+	for i in 4:
+		if Input.is_action_just_pressed("tool_%d" % (i + 1)):
+			tool_pressed = i
 	lock_cycle = 0
 	if Input.is_action_just_pressed("lock_target_next"):
 		lock_cycle = 1
@@ -71,4 +77,5 @@ func clear_presses() -> void:
 	sling_pressed = false
 	switch_weapon_pressed = false
 	lock_on_pressed = false
+	tool_pressed = -1
 	lock_cycle = 0

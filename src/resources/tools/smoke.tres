@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="QuickToolData" format=3]
+
+[ext_resource type="Script" path="res://src/data/quick_tool_data.gd" id="1_tool"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"smoke"
+display_name = "Smoke"
+kind = 1
+charges_per_rest = 2
+gesture_time = 1.0
+throw_range = 10.0
+duration = 8.0
+radius = 5.0

@@ -51,6 +51,7 @@ script = ExtResource("1_creature")
 data = ExtResource("2_data")
 smell_line = &"smell"
 roar_line = &"bellow"
+bait_smell_range = 15.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)

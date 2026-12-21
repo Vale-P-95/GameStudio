@@ -34,6 +34,8 @@ const CLIPS := {
 	# Sling stand-ins (PR E): aim pose and the throw.
 	&"aim": &"Pistol_Aim_Neutral",
 	&"throw": &"Pistol_Shoot",
+	# Quick-tool gesture stand-in (PR F).
+	&"use": &"Interact",
 }
 ## Clips that loop while their state lasts.
 const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Pistol_Aim_Neutral"]
@@ -58,6 +60,7 @@ const STATE_CLIPS := {
 	Player.State.ROLL: &"roll",
 	Player.State.LAND_HARD: &"land",
 	Player.State.AIM: &"aim",
+	Player.State.TOOL: &"use",
 }
 
 @export var player: Player
@@ -157,6 +160,9 @@ func _on_state_changed(state: Player.State) -> void:
 			play_one_shot(&"land", player.stats.hard_landing_time)
 		Player.State.AIM:
 			_go(&"aim")
+		Player.State.TOOL:
+			var used := player.belt.tool_at(player.tools.slot)
+			play_one_shot(&"use", used.gesture_time if used != null else 1.0)
 		Player.State.MOVE:
 			if player.is_on_floor():
 				_go(&"move")
