@@ -1,0 +1,11 @@
+# Mirino della fionda: proposte (21/12/2026)
+
+Richiesta di Valerio dopo lo screenshot della mira: un mirino stilizzato coerente con lo stile del gioco (interfaccia in stile incisione 05, palette di `design/art/art-direction.md` §3).
+
+- Modello: `muse_image_2_0`, 2k, 16:9, 0,25 crediti. Job `20310457-131b-4148-bab9-ae6739f06788`.
+- Risultato: `assets/art/concept/ui/mirino-proposte-2026-12-21.png`.
+- Note sul risultato: sei disegni, ma non tutti in tre stati (neutro, creatura, punto debole); in basso al centro compare un anello d'oro che ripete il disegno 1.
+
+## Prompt completo
+
+UI concept sheet for the aiming crosshair (reticle) of a stylized 3D fantasy action RPG about a living storybook, one single 16:9 plate on a plain warm parchment background #F2E6CB, to choose the in-game sling reticle. Six original reticle designs in a neat 3 by 2 grid, each centred in its own cell with generous empty space, each about the same size, drawn flat and front-on as a 2D game HUD icon. Every reticle is shown three times side by side inside its cell, small: neutral state in sepia ink #2B1D14, on-creature state in correction red #B23A2E, weak-spot state in glowing ink gold #D9A441 with a soft warm glow. Designs: 1) a thin hand-engraved ring with four short quill-stroke ticks and a tiny ink dot centre; 2) an open ring made of a curling ink line like a pen flourish, broken at the top; 3) a small compass rose of four tapered nib points around a dot, medieval manuscript feel; 4) a circle of fine stitched thread with a needle-eye centre, like the binding of a book; 5) four corner brackets drawn as torn page corners around a dot; 6) a ring of tiny engraved runes-free hatch marks with a crescent sling-stone shape at the centre. Line work: variable-width engraving strokes with crisp clean edges, hand-coloured engraving style like a medieval bestiary margin, readable at 32 pixels, high contrast against both bright and dark game scenes thanks to a thin cream outline around each stroke. Style: stylized storybook illustration, clean ink outlines, flat colour, no gradients except the gold glow. No text, no labels, no numbers, no logos, no watermark, no existing franchise designs, no characters, no scenery, original design, no film grain, no vignette.

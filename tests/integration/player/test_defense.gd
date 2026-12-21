@@ -121,3 +121,14 @@ func test_light_next_to_a_stunned_creature_is_the_page_strike() -> void:
 	assert_object(_player._attack).is_same(_player._page_strike)
 	await PhysicsTicks.run(self, ceili(_player._page_strike.windup * 60.0) + 2)
 	assert_bool(_player.camera_rig.is_focused()).is_true()
+
+
+func test_step_reports_its_side_from_wren() -> void:
+	_player.camera_rig.yaw = 0.0
+	_player.visual.rotation.y = 0.0
+	_player.lock_on.set_target(_runner.find_child("DummyA"))
+	_player.input.move = Vector2(1, 0)
+	_player.input.dodge_pressed = true
+	await PhysicsTicks.run(self, 2)
+	assert_bool(_player.dodge_is_step()).is_true()
+	assert_float(absf(_player.dodge_local_direction().x)).is_greater(0.7)
