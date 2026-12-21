@@ -28,10 +28,19 @@ piani, volto in stile c, occhi vista/render, `homo_salvadego_colori.md`).
    `homo_salvadego_Clava` con gli stessi attributi della mesh. Il taglio sta dentro la mano.
 6. Occhi: `face_eyes.py --eyes "-0.0595,1.937;0.0307,1.9385" --eye-r 0.0125 --eye-depth 1.4`.
 7. Export Godot e QA PASS sui tre LOD.
+8. Volto (21/12, dopo la revisione della PR): `scripts/02_volto_ciocche_e_clava.py`. Base color rifatta in due
+   passate (fianchi con `--power 6`, poi fronte e retro con `--power 3` sopra), poi:
+   - riquadro del viso (|x| < 0,10, z 1,78-2,02, davanti) dalla sola vista di fronte (`--power 1`, copre anche i lati
+     del naso): nel profilo il naso prendeva occhio e guancia dalla vista di lato e sembrava gonfio e sbavato;
+   - ciocche: un texel della testa rivolto in avanti (o di lato nella metà anteriore) che ha altra mesh dietro di sé
+     entro 10 cm è una ciocca davanti alla fronte o alla guancia: riprende il colore della base Hunyuan (capelli);
+   - la clava tiene la base color della prima consegna; croma −12% come prima.
 
 ## Scostamenti onesti
 
-- **Ciocche sul viso:** la mesh ha ciocche che pendono davanti alla fronte; la proiezione ci stende la pelle e
-  sembrano fili chiari. La guardia ne toglie una parte.
-- **ΔE00** tutte le zone ≤ 4,8 (pelle 4,7, pelo del torso 4,8 al limite: il render è un poco più chiaro).
+- **Ciocche sul viso:** ora color capelli. Restano visibili come forma: la base Hunyuan ha ciocche sottili davanti
+  agli occhi e sulle guance, e nel profilo la guancia è attraversata da ciocche (geometria, non colore).
+- **Naso:** colore e disegno dal fronte; la forma resta quella della base, più tonda di profilo che nel disegno.
+- **ΔE00** (21/12): pelle 1,1, barba 1,0, pelo del torso 2,1, cintura 1,9, mano 3,7, clava 2,8, pelo delle gambe 3,4,
+  piedi 4,0.
 - LOD0: 3 coppie di facce dorso a dorso nascoste (avviso QA, non errore).
