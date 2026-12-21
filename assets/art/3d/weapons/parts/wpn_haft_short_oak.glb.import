@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ckb8qmwhf6e1e"
-path="res://.godot/imported/wpn_haft_oak_handle.glb-ff86bfb5b50522814ce595bba7059313.scn"
+uid="uid://plgcsxyi4fwd"
+path="res://.godot/imported/wpn_haft_short_oak.glb-d1facf52d7765847c3d3876a4e2cc29e.scn"
 
 [deps]
 
-source_file="res://assets/art/3d/weapons/parts/wpn_haft_oak_handle.glb"
-dest_files=["res://.godot/imported/wpn_haft_oak_handle.glb-ff86bfb5b50522814ce595bba7059313.scn"]
+source_file="res://assets/art/3d/weapons/parts/wpn_haft_short_oak.glb"
+dest_files=["res://.godot/imported/wpn_haft_short_oak.glb-d1facf52d7765847c3d3876a4e2cc29e.scn"]
 
 [params]
 

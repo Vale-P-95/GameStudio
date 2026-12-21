@@ -8,7 +8,7 @@ func _sickle() -> Weapon:
 	var weapon := Weapon.new()
 	weapon.display_name = "Reed sickle"
 	weapon.head = load(PARTS + "head_sickle.tres")
-	weapon.haft = load(PARTS + "haft_oak_handle.tres")
+	weapon.haft = load(PARTS + "haft_short_oak.tres")
 	weapon.binding = load(PARTS + "binding_leather_wrap.tres")
 	return weapon
 

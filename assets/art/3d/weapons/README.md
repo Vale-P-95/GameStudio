@@ -19,7 +19,7 @@ Ogni `WeaponPart` (`src/resources/weapons/parts/*.tres`) ha nel campo `visual` i
 | `wpn_binding_waxed_cord.glb` | tutte | 140 |
 | `wpn_haft_leather_strap.glb` | Sling | 72 |
 | `wpn_head_river_stone.glb` | Sling | 20 |
-| `wpn_haft_oak_handle.glb` | Blade | 56 |
+| `wpn_haft_short_oak.glb` | Blade | 56 |
 | `wpn_head_sickle.glb` | Blade | 88 |
 | `wpn_binding_leather_wrap.glb` | Blade | 168 |
 

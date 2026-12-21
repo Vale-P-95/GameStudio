@@ -122,8 +122,8 @@ obj_from_bm('head_river_stone', bm, 'stone'); export('head_river_stone')
 # ---------------- Blade family ----------------
 reset()  # short oak handle, gripped near the pommel
 bm = bmesh.new(); tube(bm, -0.10, 0.24, 0.018, 0.016, 8); tube(bm, -0.12, -0.10, 0.022, 0.022, 8)
-obj_from_bm('haft_oak_handle', bm, 'oak'); empty('HeadSocket', 0.24); empty('BindingSocket', 0.0)
-export('haft_oak_handle')
+obj_from_bm('haft_short_oak', bm, 'oak'); empty('HeadSocket', 0.24); empty('BindingSocket', 0.0)
+export('haft_short_oak')
 
 reset()  # sickle: a crescent blade on a short tang
 bm = bmesh.new()
