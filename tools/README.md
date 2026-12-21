@@ -7,7 +7,7 @@ Strumenti di supporto alla produzione (non fanno parte della build del gioco).
 | `scripts/` | Script singoli: rinomina asset, export batch, build automatiche |
 | `pipelines/` | Pipeline multi-step (es. export Blender → engine, build + upload SteamPipe) |
 | `ai/` | Prompt, template e workflow per tool AI (immagini, audio, codice, testi) |
-| `balance/` | Controlli dei numeri di design: `check_weapons.py` verifica armi, consumabili e valuta da `design/mechanics/data/armi-oggetti.json` |
+| `balance/` | Controlli dei numeri di design: `check_weapons.py` verifica armi, consumabili e valuta da `design/mechanics/data/armi-oggetti.json`; `check_encounters.py` verifica gli incontri da `design/mechanics/data/incontri-slice.json` |
 
 **Convenzioni**
 - Nomi file in `snake_case` con verbo: `export_sprites.py`, `build_release.sh`.

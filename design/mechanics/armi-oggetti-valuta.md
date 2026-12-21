@@ -252,7 +252,7 @@ Le regole sono quelle della skill `survival-crafting`, già nel documento delle 
 
 ## 7. Consumabili e kit del rilegatore
 
-Il kit ha un limite per oggetto. Bende e fumo si ricaricano gratis alla sosta fino al limite, come le fiaschette dei giochi d'azione: il giocatore non deve fare la spesa per curarsi. Tutto il resto si fabbrica al banco o si compra. Il limite sale con le borse cucite dall'artigiano (+1 per borsa, fino al massimo).
+Il kit ha un limite per oggetto. Le cure sono poche e impegnate (I-74): bendarsi è un gesto di 1 s che si interrompe se Wren viene colpito. Bende e fumo si ricaricano gratis alla sosta fino al limite, come le fiaschette dei giochi d'azione: il giocatore non deve fare la spesa per curarsi. Tutto il resto si fabbrica al banco o si compra. Il limite sale con le borse cucite dall'artigiano (+1 per borsa, fino al massimo).
 
 | Consumabile | Limite nel kit (base, massimo) | Come si ricarica | Effetto | Ricetta | Da |
 | --- | --- | --- | --- | --- | --- |

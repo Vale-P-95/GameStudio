@@ -145,7 +145,7 @@ Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie veng
 | **Sling** (fionda) | Fionda di cuoio, fionda a bastone | Distanza, sempre con sé | Colpisce parti lontane, interrompe attacchi caricati, marca le creature | Danno basso | Vertical slice |
 | **Crossbow** (balestra) | Balestra da caccia, balestra della Cancelleria | Distanza, colpo pesante | Rompe le parti lontane | Ricarica lenta | Atto II |
 
-**Specifica implementabile.** Pezzi, statistiche, regole di tag, ricette, consumabili e valuta sono dettagliati come classi Godot e dati in [armi-oggetti-valuta.md](armi-oggetti-valuta.md), con il catalogo in `data/armi-oggetti.json` e lo script di verifica `tools/balance/check_weapons.py`.
+**Specifica implementabile.** Nessun pezzo arriva da un lancio di dadi: ognuno ha una fonte fissa, un luogo o un'azione (I-73). Pezzi, statistiche, regole di tag, ricette, consumabili e valuta sono dettagliati come classi Godot e dati in [armi-oggetti-valuta.md](armi-oggetti-valuta.md), con il catalogo in `data/armi-oggetti.json` e lo script di verifica `tools/balance/check_weapons.py`.
 
 #### Com'è fatta un'arma
 
@@ -331,6 +331,8 @@ Tutte le vie portano allo stesso punto, la Resolve a zero, ma ci arrivano in mod
 Le creature benevole devono poter dire la loro prima di rientrare (`trama.md`, revisione critica). In pratica, prima della formula una creatura benevola o ambigua parla, o si esprime con un gesto, e il giocatore può scegliere di non catalogarla. È così che funziona la scelta sull'uomo selvatico.
 
 ### Consultare il Bestiario
+
+Gli incontri del slice (fasi, segnali, azioni del racconto, esiti) e il Bestiario come classi Godot sono specificati in [incontri-e-bestiario.md](incontri-e-bestiario.md), con i dati in `data/incontri-slice.json` e lo script `tools/balance/check_encounters.py`.
 
 Il Bestiario si apre come un libro vero, con le pagine che si girano. È diviso per terra, poi per ambiente, come il bestiario di design.
 
