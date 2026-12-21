@@ -1,0 +1,367 @@
+{
+ "id": "kelpie",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 11.8,
+   "result": {
+    "step": "prep",
+    "tris_raw": 498930,
+    "welded_verts": 80930,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 2.3098,
+    "height_total_m": 1.819,
+    "tris_high": 498930,
+    "dimensions_m": [
+     0.314,
+     1.07,
+     0.787
+    ],
+    "seconds": 9.3
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 8.5,
+   "result": {
+    "step": "decimate",
+    "tris_before": 498930,
+    "tris_low": 88676,
+    "opposite_face_edges": 3107,
+    "protected_faces_before": 232889,
+    "ratio_protected": 0.3247,
+    "ratio_rest": 0.0541,
+    "edges": 133014,
+    "seconds": 6.0
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 10.4,
+   "result": {
+    "head_faces": 54705,
+    "scala_testa": 1.165,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 122.1,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.06305,
+    "res": 4096,
+    "maps": {
+     "normal": "//..\\textures\\T_Kelpie_N.png",
+     "basecolor": "//..\\textures\\T_Kelpie_BC.png",
+     "roughness": "//..\\textures\\T_Kelpie_R.png",
+     "ao": "//..\\textures\\T_Kelpie_AO.png"
+    },
+    "saved": "C:\\Dev\\kf_work\\out\\kelpie\\_work\\kelpie_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 5.0,
+   "result": {
+    "ok": true,
+    "material": "M_Kelpie",
+    "maps": {
+     "basecolor": "T_Kelpie_BC.png",
+     "roughness": "T_Kelpie_R.png",
+     "ao": "T_Kelpie_AO.png",
+     "normal": "T_Kelpie_N.png"
+    },
+    "assigned": [
+     "kelpie"
+    ],
+    "saved": "C:\\Dev\\kf_work\\out\\kelpie\\_work\\kelpie_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 4.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Kelpie"
+    ],
+    "images": [
+     "//textures\\T_Kelpie_AO.png",
+     "//textures\\T_Kelpie_BC.png",
+     "//textures\\T_Kelpie_N.png",
+     "//textures\\T_Kelpie_R.png"
+    ],
+    "tris": 88676
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 7.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: kelpie (7 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "kelpie",
+      "tri_pairs": 7
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "kelpie": {
+      "verts": 43992,
+      "faces": 88676,
+      "tris": 88676,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 4.59,
+      "uv_coverage_pct": 8.1
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "kelpie": {
+      "LOD0": 88676,
+      "LOD1": 44338,
+      "LOD2": 17734
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "C:\\Dev\\kf_work\\out\\kelpie\\kelpie.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\kf_work\\out\\kelpie\\kelpie.glb",
+      "ok": true,
+      "kb": 32816.6,
+      "objects": [
+       "kelpie"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 88676,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "C:\\Dev\\kf_work\\out\\kelpie\\kelpie.glb",
+    "bytes": 33604240,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 88676,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.7250754,
+      2.4704869,
+      1.8188538
+     ],
+     "center_m": [
+      5.492568016052246e-05,
+      -1.2516975402832031e-05,
+      0.9094681789210881
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 88676,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.7250754,
+      2.4704869,
+      1.8188538
+     ],
+     "center_m": [
+      5.492568016052246e-05,
+      -1.2516975402832031e-05,
+      0.9094681789210881
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\kf_work\\out\\kelpie\\kelpie_LOD1.glb",
+      "ok": true,
+      "kb": 30585.8,
+      "objects": [
+       "kelpie_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 44338,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "C:\\Dev\\kf_work\\out\\kelpie\\kelpie_LOD2.glb",
+      "ok": true,
+      "kb": 29394.9,
+      "objects": [
+       "kelpie_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 17734,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 5.9,
+   "result": {
+    "step": "review",
+    "files": [
+     "C:\\Dev\\kf_work\\out\\kelpie\\review\\kelpie_clay_34.png",
+     "C:\\Dev\\kf_work\\out\\kelpie\\review\\kelpie_color_34.png",
+     "C:\\Dev\\kf_work\\out\\kelpie\\review\\kelpie_clay_laterale.png",
+     "C:\\Dev\\kf_work\\out\\kelpie\\review\\kelpie_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 88676,
+ "dimensions_m": [
+  0.7250754,
+  2.4704869,
+  1.8188538
+ ],
+ "seconds": 196.7
+}

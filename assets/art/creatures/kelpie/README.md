@@ -1,0 +1,35 @@
+# Kelpie (Stillmere): metodo fedele (D-051)
+
+Cavallo da tiro d'acqua, 1,6 m al garrese, criniera e coda d'alghe a nastri, briglia di cuoio con due anelli
+d'ottone, niente corno, gambe staccate. Sostituisce la versione provvisoria del ramo claude/kelpie-anguana (99f06df).
+
+| File | Cosa |
+| --- | --- |
+| `kelpie.glb` | LOD0, 88.676 tris, 1 materiale, texture 4K |
+| `kelpie_LOD1.glb`, `kelpie_LOD2.glb` | 44.338 e 17.734 tris |
+| `kelpie.blend` | i tre LOD con il materiale |
+| `textures/T_Kelpie_BC.png` | base color proiettata dalle quattro viste |
+| `scripts/01_separa_facce_coplanari.py` | toglie 2 coppie di facce in z-fighting dal LOD2 (QA) |
+
+Evidenze: `production/qa/evidence/creature-pipeline/kelpie-anguana-fedele/` (kelpie_confronto_viste.jpg, kelpie_primi_piani.jpg, colori.md, mappa di copertura, stile_c.jpg).
+
+## Come è fatto
+
+1. Tavola multivista Seedream 4K con profili veri a 90°, ritagliata con `split_views.py` (alfa stretta di 5 px).
+2. Base Hunyuan 3.1 Pro da quattro viste (job 7c39aa04, 22 crediti): già dritta verso -Y, nessuna rotazione.
+3. Pipeline `tools/creature_pipeline/examples/kelpie/kelpie.toml` (90.000 tris di obiettivo, `facing = "-Y"`).
+4. `project_reference.py` con le quattro viste a ±90° (`--power 3`), poi `guard_projection.py --schiarite 10
+   --blur 1.5`: dove la base Hunyuan è scura (alghe) e la proiezione è più chiara e meno satura (muso o riflessi
+   finiti su un nastro), torna la base. 3,7% dei texel.
+5. Roughness: la mappa di Hunyuan era quasi a 0 (tutto lucido come plastica, striature chiare sulle alghe); rimappata
+   a 0,5 + 0,5·R. Le alghe restano un poco bagnate, il mantello è opaco.
+6. Riesportati i tre LOD; QA ed export Godot PASS su tutti.
+
+## Scostamenti onesti
+
+- **Nastri davanti al muso:** sulla mesh alcuni nastri della criniera pendono davanti alla fronte e al naso, dove la
+  vista dipinge il muso; la proiezione ci stende il grigio del muso e sembrano nastri trasparenti. La guardia ne toglie
+  una parte, non tutti. Rimedio vero: spostare quei nastri sulla mesh (a mano) o separarli e colorarli di verde.
+- **Muso** un poco più chiaro della vista (ΔE00 5,2); le altre zone 1,6–4,1.
+- La geometria della base ha il collo un filo più corto e il corpo un filo più basso della vista.
+- Le frange della criniera non hanno buchi da chiudere: i nastri sono pieni.

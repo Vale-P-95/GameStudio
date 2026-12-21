@@ -88,3 +88,12 @@ msgstr "Inizia"
 
 msgid "UI.PRESETS.KEEP_DEFAULT"
 msgstr "Lascia com'è"
+
+msgid "KEY.MOUSE_1"
+msgstr "Clic sinistro"
+
+msgid "KEY.MOUSE_2"
+msgstr "Clic destro"
+
+msgid "KEY.MOUSE_3"
+msgstr "Clic centrale"

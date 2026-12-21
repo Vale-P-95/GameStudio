@@ -88,3 +88,12 @@ msgstr "Start"
 
 msgid "UI.PRESETS.KEEP_DEFAULT"
 msgstr "Keep default"
+
+msgid "KEY.MOUSE_1"
+msgstr "Left click"
+
+msgid "KEY.MOUSE_2"
+msgstr "Right click"
+
+msgid "KEY.MOUSE_3"
+msgstr "Middle click"
