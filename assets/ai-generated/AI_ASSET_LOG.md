@@ -96,3 +96,6 @@ Legenda colonne:
 
 | 2026-12-21 | The Landing, concept A (villaggio dal molo, alba nebbiosa) | Higgsfield seedream_5_5, job a0a3c63b-ac9b-4088-a002-063824e5f65b, ~1.5 crediti | `assets/art/concept/environments/stillmere-the-landing-concept.jpg` | Prompt completo in `assets/ai-generated/prompts/ambientazioni-the-landing-2026-12-21.md` |
 | 2026-12-21 | The Landing, concept B (tavola prop: casa su palafitte, torre storta, rastrelliera, barca di canne) | Higgsfield seedream_5_5, job c49330db-3daf-4f87-87cf-bed7f7232dc3, ~1.5 crediti | `assets/art/concept/environments/stillmere-landing-props-sheet.jpg` | Prompt completo nello stesso file |
+
+| 2026-12-21 | The Landing, base 3D casa su palafitte (da concept B, vista 3/4) | Higgsfield hunyuan3d_v3_image_to_3d, job a082e1ba-4245-45d7-8046-b1e40e88f360, 11 crediti | base ~498k poligoni con texture, 0,62x0,8x0,84 (scala da fissare), file in `/mnt/project-files/environments/bases/` (non in git, 37 MB) | Da rifinire in Blender sul PC: retopologia, UV, texture 4K, contorno seppia sottile |
+| 2026-12-21 | The Landing, base 3D torre con lanterna | Higgsfield hunyuan3d_v3_image_to_3d, job dc603d73-3891-4d7e-bae7-a7c0e6b7dd97, 11 crediti | base ~500k poligoni con texture, file nella stessa cartella (33 MB) | Come sopra |
