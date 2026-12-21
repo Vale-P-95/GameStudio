@@ -1,6 +1,6 @@
 # Pipeline creature: da Higgsfield a Godot con un comando
 
-> **Dal 21/12/2026** la base si genera con il metodo di fedeltà al riferimento (skill `fedelta-riferimento`): tavola multivista, Hunyuan 3.1 Pro da più viste (`hunyuan3d_v3_1_image_to_3d`, `face_count` 500000, `enable_pbr`, 17 crediti), proiezione del concept sulla texture dopo il passo 11. I punti 1-3 qui sotto descrivono il metodo di prima e restano validi per il resto.
+> **Dal 21/12/2026** la base si genera con il metodo di fedeltà al riferimento (skill `fedelta-riferimento`): tavola multivista, Hunyuan 3.1 Pro da più viste (`hunyuan3d_v3_1_image_to_3d`, `face_count` 500000, `enable_pbr`, 22 crediti con 4 viste), proiezione del concept sulla texture dopo il passo 11. I punti 1-3 qui sotto descrivono il metodo di prima e restano validi per il resto.
 
 Workflow approvato da Valerio il 20/12/2026, dopo il confronto sul Bonnacon descritto in `production/qa/evidence/bonnacon-style-tests/README.md`.
 

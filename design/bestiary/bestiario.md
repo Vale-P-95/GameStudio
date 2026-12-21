@@ -456,7 +456,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 ![Basajaun, riferimento Higgsfield](../../assets/art/concept/creatures/basajaun/basajaun_riferimento_higgsfield.jpg)
 
-![Basajaun, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/basajaun/basajaun_stile_c_34.jpg)
+![Basajaun, viste di riferimento e modello 3D (metodo multivista)](../../production/qa/evidence/creature-pipeline/basajaun-fedele/confronto_viste.jpg)
 
 ### Boitatá
 
