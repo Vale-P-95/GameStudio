@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 36 · concept 2D: 7 · modelli 3D: 7 · immagini nel bestiario: 7.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 7 · modelli 3D: 7 · immagini nel bestiario: 7.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -81,7 +81,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Karkadann | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Khodumodumo | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
 | Manticora | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
-| Nunda | Pianure, deserti e steppe | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
+| Nunda | Pianure, deserti e steppe | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Púca | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Qilin | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Taotie | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
@@ -94,21 +94,21 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Simurgh | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Adze | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Ammit | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
-| Baku | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
-| Banshee | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
-| Cadejo | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
+| Baku | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
+| Banshee | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
+| Cadejo | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Kikimora | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Krasue | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
-| Lamassu | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
+| Lamassu | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Manananggal | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
-| Munaciello | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
+| Munaciello | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Mušḫuššu | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
-| Nue | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) |  |  |  |  |
+| Nue | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Penanggalan | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Pontianak | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Rokurokubi | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Soucouyant | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Akhlut | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) |  |  |  |  |
-| Mahaha | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) |  |  |  |  |
+| Mahaha | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) | sì |  |  |  |
 | Qalupalik | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) | sì |  |  |  |
 | Stallo | Terre gelate | Floe | [floe](schede-dettaglio/floe.md) | sì |  |  |  |
