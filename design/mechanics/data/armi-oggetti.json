@@ -1781,7 +1781,8 @@
   "encounter_files": [
    "design/mechanics/data/incontri-slice.json",
    "design/mechanics/data/incontri-cedar-deep.json",
-   "design/mechanics/data/incontri-comuni.json"
+   "design/mechanics/data/incontri-comuni.json",
+   "design/mechanics/data/incontri-terre-successive.json"
   ]
  },
  "coat": {
