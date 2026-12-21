@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://src/ui/bestiary/bestiary_panel.gd" id="6_book"]
 [ext_resource type="PackedScene" path="res://src/levels/test_range/traversal_course.tscn" id="7_course"]
 [ext_resource type="PackedScene" path="res://src/gameplay/creatures/kappa/kappa.tscn" id="8_kappa"]
+[ext_resource type="Script" path="res://src/gameplay/onboarding/hint_director.gd" id="9_hints"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.42, 0.55, 0.7, 1)
@@ -112,3 +113,7 @@ player = NodePath("../Player")
 
 [node name="BestiaryPanel" type="CanvasLayer" parent="."]
 script = ExtResource("6_book")
+
+[node name="HintDirector" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("9_hints")
+player = NodePath("../Player")

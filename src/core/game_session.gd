@@ -16,12 +16,18 @@ var save_service := SaveService.new()
 var bestiary := Bestiary.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
+## Onboarding hints, shown once each. Saved under "hints".
+var hints := HintBook.new(_load_hints())
+## Game language, kept in user settings.
+var language := LanguageSettings.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
 
 func _ready() -> void:
 	register_saveable("bestiary", bestiary)
+	register_saveable("hints", hints)
+	language.load_saved()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -77,3 +83,8 @@ func load_game(slot: int = DEFAULT_SLOT) -> bool:
 	apply_state(state)
 	Events.game_loaded.emit(slot)
 	return true
+
+
+static func _load_hints() -> Array[HintData]:
+	var catalog := load("res://src/resources/hints/onboarding_hints.tres") as HintCatalog
+	return catalog.hints if catalog != null else ([] as Array[HintData])

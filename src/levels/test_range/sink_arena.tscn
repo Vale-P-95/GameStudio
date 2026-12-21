@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/ui/hud/hud.gd" id="4_hud"]
 [ext_resource type="Script" path="res://src/ui/bestiary/bestiary_panel.gd" id="5_book"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/tarantasio/thin_flats.gd" id="6_flats"]
+[ext_resource type="Script" path="res://src/gameplay/onboarding/hint_director.gd" id="7_hints"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.5, 0.56, 0.6, 1)
@@ -115,3 +116,7 @@ player = NodePath("../Player")
 
 [node name="BestiaryPanel" type="CanvasLayer" parent="."]
 script = ExtResource("5_book")
+
+[node name="HintDirector" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("7_hints")
+player = NodePath("../Player")
