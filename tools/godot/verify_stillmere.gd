@@ -121,6 +121,6 @@ func _check_scene_triggers(world: StillmereWorld, problems: PackedStringArray) -
 		var preset: String = world.lighting.scene_presets[scene_id]
 		if not world.lighting.presets.has(preset):
 			problems.append("scene %s uses unknown light preset %s" % [scene_id, preset])
-	if get_nodes_in_group("creature_placeholder").size() != 3:
+	if get_nodes_in_group("creature_spawn").size() != 3:
 		problems.append("expected three creature placeholders")
 	print("scene triggers: %d, placeholders: 3" % expected.size())
