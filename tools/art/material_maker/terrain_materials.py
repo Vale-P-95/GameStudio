@@ -36,10 +36,19 @@ def strokes(g, seed, times, length, width, layers, angle, randomness, waviness=0
     `sparse` is a brush node: when given, a noise mask thins the strokes so the repetition
     of the small tile does not show."""
     s = g.repeat(g.node("scratches", seed=seed, length=length, width=width, layers=layers,
-                        waviness=waviness, angle=angle, randomness=randomness), times)
+                        waviness=waviness, angle=angle, randomness=randomness), times * 2)
     if sparse is not None:
         s = g.math(s, patches(g, seed + 100, 5, sparse, 0.45, 0.15))
     return s
+
+
+def painted_light(g, ground, height, amount=0.5, size=11):
+    """Paints the form of the relief into the albedo, as an illustrator would: warm light from
+    the upper left, cool bluish shade on the other side (bible: "ombre bluastre, luci calde")."""
+    light = g.node("emboss", param0=size, param1=135, param2=5, param3=1)
+    g.link(height, light)
+    tone = g.colorize(light, [(0.0, "#3C4766"), (0.42, "#808080"), (0.58, "#808080"), (1.0, "#F2D9A6")])
+    return g.blend(tone, ground, mode=6, amount=amount)
 
 
 def paint(g, color, ground, mask, amount):
@@ -66,7 +75,8 @@ def marsh():
     ground = paint(g, "#45552F", ground, dark, 0.65)
     clump_h = g.remap(clumps, [(0.0, 0.0), (0.5, 0.75), (1.0, 1.0)], interpolation=2)
     height = g.blend(g.math(light, dark, op=14), clump_h, mode=12, amount=0.3)
-    g.material(ground, height, normal_strength=0.7, depth_scale=0.3)
+    ground = painted_light(g, ground, height, 0.27)
+    g.material(ground, height, normal_strength=0.21, depth_scale=0.3)
     return g
 
 
@@ -83,20 +93,21 @@ def hill():
     grass = g.colorize(macro, [(0.0, "#5F7142"), (0.6, "#76884F"), (1.0, "#8C9C60")], interpolation=0)
     ground = g.blend(grass, ground, patches(g, 23, 5, brush, 0.64), amount=0.85)
     # Pebbles and small stones: rounded cells, light top and dark rim.
-    stones = g.node("voronoi", seed=24, scale_x=11, scale_y=11, stretch_x=1, stretch_y=1, intensity=1, randomness=1)
+    stones = g.warp(g.node("voronoi", seed=24, scale_x=9, scale_y=9, stretch_x=1, stretch_y=1, intensity=1, randomness=1), brush, 0.035)
     # Voronoi "Nodes" is 0 at the cell centre: a stone is the centre, its dark rim the ring around it.
-    sparse = patches(g, 25, 6, brush, 0.66, 0.1)
-    stone_mask = g.math(g.remap(stones, [(0.0, 1.0), (0.3, 1.0), (0.34, 0.0), (1.0, 0.0)]), sparse)
-    rim = g.math(g.remap(stones, [(0.0, 0.0), (0.3, 0.0), (0.34, 1.0), (0.4, 0.0), (1.0, 0.0)]), sparse)
+    sparse = patches(g, 25, 6, brush, 0.6, 0.1)
+    stone_mask = g.math(g.remap(stones, [(0.0, 1.0), (0.36, 1.0), (0.4, 0.0), (1.0, 0.0)]), sparse)
+    rim = g.math(g.remap(stones, [(0.0, 0.0), (0.36, 0.0), (0.4, 1.0), (0.46, 0.0), (1.0, 0.0)]), sparse)
     ground = paint(g, "#4E4538", ground, rim, 0.6)
-    ground = paint(g, "#9A978C", ground, stone_mask, 0.9)
+    ground = paint(g, "#8F8B7F", ground, stone_mask, 0.9)
     ground = g.blend(g.colorize(macro, [(0.0, "#8A8272"), (1.0, "#B8B09C")]), ground, g.math(stone_mask, strata), mode=0, amount=0.4)
     cracks = strokes(g, 26, 4, 0.4, 0.4, 3, 0, 0.3, waviness=0.6, sparse=brush)
     ground = paint(g, "#5A4C3C", ground, cracks, 0.3)
-    stone_h = g.remap(stones, [(0.0, 1.0), (0.34, 0.5), (0.38, 0.0), (1.0, 0.0)], interpolation=2)
+    stone_h = g.remap(stones, [(0.0, 1.0), (0.3, 0.8), (0.4, 0.0), (1.0, 0.0)], interpolation=2)
     height = g.blend(g.math(stone_h, sparse), g.blend(strata, macro, amount=0.5), mode=12, amount=0.6)
     height = g.blend(cracks, height, mode=1, amount=0.25)
-    g.material(ground, height, normal_strength=0.8, depth_scale=0.35)
+    ground = painted_light(g, ground, g.blend(g.math(stone_h, sparse), macro, mode=12, amount=0.3), 0.48)
+    g.material(ground, height, normal_strength=0.24, depth_scale=0.35)
     return g
 
 
@@ -123,7 +134,8 @@ def mud():
     wet = g.remap(puddle, [(0.0, 1.0), (1.0, 0.35)])  # roughness: water only shines a little
     height = g.blend(g.remap(puddle, [(0.0, 1.0), (1.0, 0.0)]), g.blend(crust, macro, amount=0.5), mode=2, amount=1.0)
     height = g.blend(scraps, height, mode=12, amount=0.2)
-    g.material(ground, height, roughness=wet, normal_strength=0.6, depth_scale=0.25)
+    ground = painted_light(g, ground, height, 0.36)
+    g.material(ground, height, roughness=wet, normal_strength=0.18, depth_scale=0.25)
     return g
 
 
@@ -139,7 +151,7 @@ def humus():
     ground = g.blend(moss, ground, moss_mask, amount=0.9)
     # Needles: two layers of short rust strokes at different angles, thinner on the moss.
     on_soil = g.remap(moss_mask, [(0.0, 1.0), (1.0, 0.25)])
-    n1 = g.math(strokes(g, 43, 8, 0.35, 0.4, 5, 30, 1.0, waviness=0.1), on_soil)
+    n1 = g.math(strokes(g, 43, 8, 0.35, 0.4, 5, 30, 1.0, waviness=0.1, sparse=brush), on_soil)
     n2 = g.math(strokes(g, 44, 6, 0.35, 0.4, 4, 120, 1.0, waviness=0.1, sparse=brush), on_soil)
     ground = paint(g, "#9A5530", ground, n1, 0.75)
     ground = paint(g, "#7A3F24", ground, n2, 0.7)
@@ -147,9 +159,10 @@ def humus():
     twigs = strokes(g, 45, 4, 0.3, 0.35, 2, 60, 1.0, waviness=0.5, sparse=brush)
     ground = paint(g, "#2E1E14", ground, twigs, 0.6)
     moss_h = g.blend(moss_mask, macro, mode=12, amount=0.5)
-    height = g.blend(g.math(n1, n2, op=14), moss_h, mode=12, amount=0.3)
+    height = g.blend(g.math(n1, n2, op=14), moss_h, mode=12, amount=0.12)
     height = g.blend(twigs, height, mode=12, amount=0.3)
-    g.material(ground, height, normal_strength=0.8, depth_scale=0.3)
+    ground = painted_light(g, ground, height, 0.33)
+    g.material(ground, height, normal_strength=0.24, depth_scale=0.3)
     return g
 
 
@@ -172,7 +185,8 @@ def needles():
     hollows = patches(g, 57, 7, brush, 0.7, 0.08)
     ground = paint(g, "#2E1A10", ground, hollows, 0.5)
     height = g.blend(needle_h, g.remap(hollows, [(0.0, 0.6), (1.0, 0.2)]), mode=12, amount=0.4)
-    g.material(ground, height, normal_strength=0.9, depth_scale=0.3)
+    ground = painted_light(g, ground, height, 0.27)
+    g.material(ground, height, normal_strength=0.27, depth_scale=0.3)
     return g
 
 
@@ -199,7 +213,8 @@ def cedar():
     wet = g.remap(puddle, [(0.0, 1.0), (1.0, 0.3)])
     height = g.blend(g.blend(saw, ruts, mode=12, amount=0.5), g.remap(puddle, [(0.0, 1.0), (1.0, 0.0)]), mode=2, amount=1.0)
     height = g.blend(chips, height, mode=12, amount=0.25)
-    g.material(ground, height, roughness=wet, normal_strength=0.7, depth_scale=0.3)
+    ground = painted_light(g, ground, height, 0.33)
+    g.material(ground, height, roughness=wet, normal_strength=0.21, depth_scale=0.3)
     return g
 
 

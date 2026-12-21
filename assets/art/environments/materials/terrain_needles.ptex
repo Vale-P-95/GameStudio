@@ -177,8 +177,8 @@
     "translate_x": 0.0,
     "translate_y": 0.0,
     "rotate": 0.0,
-    "scale_x": 0.1,
-    "scale_y": 0.1,
+    "scale_x": 0.05,
+    "scale_y": 0.05,
     "mode": 1
    },
    "node_position": {
@@ -240,8 +240,8 @@
     "translate_x": 0.0,
     "translate_y": 0.0,
     "rotate": 0.0,
-    "scale_x": 0.125,
-    "scale_y": 0.125,
+    "scale_x": 0.0625,
+    "scale_y": 0.0625,
     "mode": 1
    },
    "node_position": {
@@ -317,8 +317,8 @@
     "translate_x": 0.0,
     "translate_y": 0.0,
     "rotate": 0.0,
-    "scale_x": 0.1111111111111111,
-    "scale_y": 0.1111111111111111,
+    "scale_x": 0.05555555555555555,
+    "scale_y": 0.05555555555555555,
     "mode": 1
    },
    "node_position": {
@@ -394,8 +394,8 @@
     "translate_x": 0.0,
     "translate_y": 0.0,
     "rotate": 0.0,
-    "scale_x": 0.14285714285714285,
-    "scale_y": 0.14285714285714285,
+    "scale_x": 0.07142857142857142,
+    "scale_y": 0.07142857142857142,
     "mode": 1
    },
    "node_position": {
@@ -712,6 +712,76 @@
    }
   },
   {
+   "name": "emboss_0",
+   "type": "emboss",
+   "parameters": {
+    "param0": 11,
+    "param1": 135,
+    "param2": 5,
+    "param3": 1
+   },
+   "node_position": {
+    "x": 1200,
+    "y": 640
+   }
+  },
+  {
+   "name": "colorize_6",
+   "type": "colorize",
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "r": 0.23529,
+       "g": 0.27843,
+       "b": 0.4,
+       "a": 1
+      },
+      {
+       "pos": 0.42,
+       "r": 0.50196,
+       "g": 0.50196,
+       "b": 0.50196,
+       "a": 1
+      },
+      {
+       "pos": 0.58,
+       "r": 0.50196,
+       "g": 0.50196,
+       "b": 0.50196,
+       "a": 1
+      },
+      {
+       "pos": 1.0,
+       "r": 0.94902,
+       "g": 0.85098,
+       "b": 0.65098,
+       "a": 1
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "node_position": {
+    "x": 1440,
+    "y": 640
+   }
+  },
+  {
+   "name": "blend_8",
+   "type": "blend",
+   "parameters": {
+    "blend_type": 6,
+    "amount": 0.27
+   },
+   "node_position": {
+    "x": 1680,
+    "y": 640
+   }
+  },
+  {
    "name": "Material",
    "type": "material",
    "parameters": {
@@ -733,8 +803,8 @@
     "size": 11
    },
    "node_position": {
-    "x": 1200,
-    "y": 640
+    "x": 0,
+    "y": 800
    }
   },
   {
@@ -744,11 +814,11 @@
     "buffer": 1,
     "param2": 0,
     "size": 11,
-    "strength": 0.9
+    "strength": 0.27
    },
    "node_position": {
-    "x": 1440,
-    "y": 640
+    "x": 240,
+    "y": 800
    }
   }
  ],
@@ -1020,11 +1090,35 @@
   {
    "from": "blend_7",
    "from_port": 0,
-   "to": "normal_map2_0",
+   "to": "emboss_0",
+   "to_port": 0
+  },
+  {
+   "from": "emboss_0",
+   "from_port": 0,
+   "to": "colorize_6",
+   "to_port": 0
+  },
+  {
+   "from": "colorize_6",
+   "from_port": 0,
+   "to": "blend_8",
    "to_port": 0
   },
   {
    "from": "blend_6",
+   "from_port": 0,
+   "to": "blend_8",
+   "to_port": 1
+  },
+  {
+   "from": "blend_7",
+   "from_port": 0,
+   "to": "normal_map2_0",
+   "to_port": 0
+  },
+  {
+   "from": "blend_8",
    "from_port": 0,
    "to": "Material",
    "to_port": 0
