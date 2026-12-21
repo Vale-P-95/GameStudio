@@ -96,6 +96,7 @@ elsewhere in the repo, so they are restated here rather than lost:
   Prima di scriverlo, raccogli e usa le informazioni già prodotte dalle altre sessioni di sviluppo: scheda della creatura in `design/bestiary/bestiario.md`,
   trama e lore in `design/narrative/`, stile grafico in `design/art/` (modello di prompt in `design/art/esplorazione-stile.md`), concept già approvati
   in `assets/art/concept/`. Registra ogni asset generato con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md`, e stima i crediti prima di generare.
+  **Modello e struttura (regola di Valerio, 21/12/2026):** `muse_image_2_0` (0,25 crediti) per esplorazioni, ambienti, prop e armi; `seedream_5_5` (1,5) solo per la tavola finale di una creatura; niente immagini superflue, più viste e dettagli in una sola tavola. Struttura del brief, modelli per tipo e controlli: `design/art/guida-prompt-higgsfield.md`.
 
 ## Regole condivise per tutte le sessioni (regola di Valerio)
 

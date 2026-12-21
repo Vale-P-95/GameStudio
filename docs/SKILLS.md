@@ -24,7 +24,7 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Meccaniche e sistemi | `design-system` (GDD per sistema) | `map-systems`, `quick-design`, `rpg`, `godot-genre-action-rpg`, `survival-crafting`, `balance-check`, `design-review`, `game-docs` | `design/mechanics/meccaniche-di-gioco.md` |
 | Combattimento e boss | `design-action-combat`, `game-bosses` | `team-combat`, `godot-combat-system`, `ability-system`, `game-feel`, `state-machine` | `design/mechanics/`, scheda della creatura nel bestiario |
 | Level design e open world | `level-design`, `godot-genre-open-world` | `team-level`, `pacing-and-the-player-journey`, `procedural-gen`, `blender-environment-kits` | `design/levels/`, `design/narrative/regioni-e-creature.md` |
-| Arte, stile e Higgsfield | `art-bible` (se lo stile cambia), `asset-spec`, `create-game-assets` | `game-visuals`, `asset-audit`, `asset-gen` (solo con budget esplicito) | `design/art/art-direction.md`, `design/art/esplorazione-stile.md`, regola Higgsfield in `CLAUDE.md` |
+| Arte, stile e Higgsfield | `art-bible` (se lo stile cambia), `asset-spec`, `create-game-assets` | `game-visuals`, `asset-audit`, `asset-gen` (solo con budget esplicito) | `design/art/art-direction.md`, `design/art/esplorazione-stile.md`, `design/art/guida-prompt-higgsfield.md`, regola Higgsfield in `CLAUDE.md` |
 | Blender e 3D | `blender-core`, `blender-export-pipelines` (verso Godot, glTF) | vedi sezione Blender sotto | `docs/tools/blender-mcp.md`, `design/art/art-direction.md` |
 | Programmazione Godot | `godot-gdscript`, `godot-nodes-scenes`, `godot-resources` | vedi sezione Godot sotto | `docs/decisions/`, `docs/architecture/` |
 | IA delle creature | `game-ai`, `ai-behavior-trees-utility-ai` | `ai-navigation`, `state-machine` (LimboAI è installato) | scheda della creatura |
@@ -84,7 +84,7 @@ Non usare `godot-csharp`, `godot-multiplayer`, `godot-2d-movement` e `godot-tile
 
 1. Leggi `design/art/art-direction.md` e la scheda nel bestiario.
 2. Usa `asset-spec` per la specifica dell'asset e `create-game-assets` per il procedimento, il controllo qualità e il registro delle licenze.
-3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md`.
+3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md` e la guida con i modelli per creature, ambienti, prop e armi in `design/art/guida-prompt-higgsfield.md` (modello: Muse 0,25 per esplorazioni, ambienti e prop; Seedream 1,5 solo per la tavola finale di una creatura).
 4. Registra il risultato in `assets/ai-generated/AI_ASSET_LOG.md`.
 
 ## Agenti di Claude Code Game Studios
