@@ -68,6 +68,16 @@ Totale sul percorso critico circa 78 minuti, di cui circa 12 di cammino. Gli ogg
 
 **Sorveglianza del tempo.** Nessuna pioggia nello slice. La pioggia forte indebolisce chi è fatto d'inchiostro ed è l'indizio 7, riservato ai capitoli 5-7. Nello slice solo nebbia e cielo coperto.
 
+### 1.4b I primi 15 minuti (proposta `onboarding-15-minuti.md`, valutata il 21 dicembre 2026)
+
+Il livello regge la sequenza proposta dalla sessione Ispirazioni. Verifiche sul layout:
+- **Camminata.** Road Gate → The Landing sono 517 m (circa 115 s) e Landing → radura dell'hodag 346 m (circa 77 s): la tabella dei 15 minuti ci sta senza spostare nessun POI. Le tre tracce (S06b, S06c, S06d) distano già circa 45-50 m una dall'altra lungo la passerella, non 100 m: con i 2,5 minuti dello studio il ritmo regge comunque.
+- **Scena 1.1 a 90 secondi.** Accettata: la camminata dal cancello al molo occupa i primi 3 minuti (con la lettura della pagina sulla strada), la scena al molo dura 90 secondi. Serve un solo trigger nuovo, **`s1_road_page`**, sulla strada tra S03 e S04a, circa (-180, 280): è la sosta in cui Wren apre il quaderno. La aggiungo al layout quando il Prototipo conferma il formato dei trigger.
+- **Fase 2 dell'hodag non giocata la prima volta.** Compatibile con l'arena: Resolve a zero in fase 1 non richiede spazio nuovo, e la fase 2 (carica e verso, rosso da schivare) resta per la ripetizione o per chi non catalogherà subito. Il passo 7 del blockout (arena dell'hodag) deve prevedere un interruttore `phase_2_enabled`.
+- **Sangue nero alla prima ferita.** Resta opzionale come proposto: non cambia lo spazio.
+- **Nessuna morte nei primi 8 minuti.** La passerella (S05) non ha vuoti letali: caduta in acqua bassa con ritorno sulla tavola.
+
+
 ---
 
 ## 2. Mappa
