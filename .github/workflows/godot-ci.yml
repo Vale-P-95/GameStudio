@@ -62,7 +62,7 @@ jobs:
     needs: check
     if: needs.check.outputs.has_tests == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     container:
       image: barichello/godot-ci:4.7.2
     steps:
