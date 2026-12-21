@@ -1,9 +1,10 @@
 ## One frame of player intent. Filled from the device by `Player`, or by a
 ## test or replay that sets the fields directly.
 ##
-## Dodge and sprint share a button (B / Space, design section 3): a tap
-## shorter than `TAP_TIME` dodges on release, holding longer sprints.
-## The extra `sprint` action (Shift) sprints at once.
+## On the keyboard dodge (Alt) fires on press and sprint (Shift) is its own
+## key. On the gamepad dodge and sprint share B (`dodge_sprint`, design
+## section 3): a tap shorter than `TAP_TIME` dodges on release, holding
+## longer sprints.
 class_name PlayerInput
 extends RefCounted
 
@@ -11,6 +12,8 @@ const TAP_TIME := 0.2
 
 var move := Vector2.ZERO
 var sprint := false
+## Slow walk, toggled by the walk key; sprinting overrides it.
+var walking := false
 var jump_pressed := false
 var dodge_pressed := false
 var attack_light_pressed := false
@@ -34,7 +37,11 @@ var _dodge_held_time := -1.0
 ## Reads the InputMap actions defined in project.godot.
 func read_device(delta: float) -> void:
 	move = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	update_dodge_button(Input.is_action_pressed("dodge"), delta)
+	update_dodge_button(Input.is_action_pressed("dodge_sprint"), delta)
+	if Input.is_action_just_pressed("dodge"):
+		dodge_pressed = true
+	if Input.is_action_just_pressed("walk_toggle"):
+		walking = not walking
 	sprint = sprint or Input.is_action_pressed("sprint")
 	jump_pressed = Input.is_action_just_pressed("jump")
 	attack_light_pressed = Input.is_action_just_pressed("attack_light")
