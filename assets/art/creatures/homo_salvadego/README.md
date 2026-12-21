@@ -35,12 +35,19 @@ piani, volto in stile c, occhi vista/render, `homo_salvadego_colori.md`).
    - ciocche: un texel della testa rivolto in avanti (o di lato nella metà anteriore) che ha altra mesh dietro di sé
      entro 10 cm è una ciocca davanti alla fronte o alla guancia: riprende il colore della base Hunyuan (capelli);
    - la clava tiene la base color della prima consegna; croma −12% come prima.
+9. Volto in geometria (21/12, seconda revisione): `scripts/03_volto_geometria.py --punta=-0.015,-0.205,1.866
+   --stringi 0.75 --punta-r 0.04 --dorso-f 0.8` prima della riproiezione del punto 8:
+   - cancellate le ciocche sottili ai lati del volto (0,07 < |x| < 0,13, z 1,86-2,03, con altra mesh dietro entro
+     10 cm; sopracciglia, naso e baffi esclusi): 93 facce sul LOD0, 34 sul LOD1; i buchi chiusi con un riempimento,
+     UV su un texel di pelle del bordo (`04_uv_facce_degeneri.py` le apre di mezzo texel), smooth leggero attorno;
+   - naso: punta stretta del 25% in larghezza e altezza e meno sporgente, dorso tirato verso la retta radice-punta.
 
 ## Scostamenti onesti
 
-- **Ciocche sul viso:** ora color capelli. Restano visibili come forma: la base Hunyuan ha ciocche sottili davanti
-  agli occhi e sulle guance, e nel profilo la guancia è attraversata da ciocche (geometria, non colore).
-- **Naso:** colore e disegno dal fronte; la forma resta quella della base, più tonda di profilo che nel disegno.
+- **Profili:** le ciocche staccate davanti al volto sono tolte, ma la massa dei capelli della base copre le tempie e
+  la guancia è più vicina alle ciocche che nel disegno: di profilo restano strisce color capelli sulla guancia, e
+  qualche toppa di pelle uniforme dove i buchi sono chiusi. Rifarle bene vuol dire rimodellare i capelli ai lati.
+- **Naso:** colore e disegno dal fronte; forma più asciutta, ma ancora più carnosa del disegno.
 - **ΔE00** (21/12): pelle 1,1, barba 1,0, pelo del torso 2,1, cintura 1,9, mano 3,7, clava 2,8, pelo delle gambe 3,4,
   piedi 4,0.
 - LOD0: 3 coppie di facce dorso a dorso nascoste (avviso QA, non errore).
