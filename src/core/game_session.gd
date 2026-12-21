@@ -20,6 +20,8 @@ var accessibility := AccessibilitySettings.new()
 var hints := HintBook.new(_load_hints())
 ## Game language, kept in user settings.
 var language := LanguageSettings.new()
+## Volume sliders and mono output, kept in user settings.
+var audio := AudioVolumes.new()
 ## Lessons of the first quarter hour already given. Saved under "onboarding".
 var onboarding := OnboardingState.new()
 ## The first-launch comfort switches, kept in user settings.
@@ -37,6 +39,7 @@ func _ready() -> void:
 	register_saveable("map", map)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
+	audio.load_saved()
 	if presets.load_saved():
 		presets.apply(accessibility)
 	elif DisplayServer.get_name() != "headless" and Engine.get_write_movie_path() == "":
