@@ -74,6 +74,8 @@ func _apply(action: String) -> void:
 		"sling_aim":
 			input.sling_pressed = true
 			input.sling_held = true
+		"tool_1", "tool_2", "tool_3", "tool_4":
+			input.tool_pressed = int(action.right(1)) - 1
 		"heavy_release":
 			input.attack_heavy_held = false
 		"block":

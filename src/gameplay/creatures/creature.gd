@@ -18,6 +18,8 @@ const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 @export var data: CreatureData
 ## Windups at least this long count as charged: a sling stone breaks them.
 @export var interruptible_windup: float = 0.6
+## Metres from which the creature smells bait; 0 ignores bait (mossa 28).
+@export var bait_smell_range: float = 0.0
 ## Patrol route. Empty means the creature idles where it starts.
 @export var patrol_points: Array[Node3D] = []
 
@@ -303,3 +305,17 @@ func _on_damaged_interrupt(info: DamageInfo) -> void:
 		return
 	if current_attack.windup >= interruptible_windup and _attack_time < current_attack.windup:
 		cancel_attack()
+
+
+## A bait landed: a hungry creature within smell range follows it for
+## `seconds`, then forgets it (mossa 28).
+func smell_bait(bait: Node3D, seconds: float) -> void:
+	if bait_smell_range <= 0.0 or resolve.is_stunned() or resolve.has_yielded():
+		return
+	if global_position.distance_to(bait.global_position) > bait_smell_range:
+		return
+	cancel_attack()
+	bt_player.blackboard.set_var(&"target", bait)
+	await get_tree().create_timer(seconds).timeout
+	if is_instance_valid(bait) and target() == bait:
+		bt_player.blackboard.set_var(&"target", null)

@@ -5,8 +5,14 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/pole_billhook.tres" id="3_3awdp"]
 [ext_resource type="Resource" path="res://src/resources/weapons/leather_sling.tres" id="4_quxd4"]
 [ext_resource type="Script" path="res://src/data/player_stats.gd" id="5_4vm8b"]
+[ext_resource type="Script" path="res://src/data/quick_tool_data.gd" id="6_tool"]
+[ext_resource type="Resource" path="res://src/resources/tools/bait.tres" id="7_bait"]
+[ext_resource type="Resource" path="res://src/resources/tools/smoke.tres" id="8_smoke"]
+[ext_resource type="Resource" path="res://src/resources/tools/cucumber.tres" id="9_cucumber"]
+[ext_resource type="Resource" path="res://src/resources/tools/bandage.tres" id="10_bandage"]
 
 [resource]
 script = ExtResource("5_4vm8b")
 melee_weapons = Array[ExtResource("1_0pkst")]([ExtResource("2_3g6c1"), ExtResource("3_3awdp")])
 ranged_weapon = ExtResource("4_quxd4")
+quick_tools = Array[ExtResource("6_tool")]([ExtResource("7_bait"), ExtResource("8_smoke"), ExtResource("9_cucumber"), ExtResource("10_bandage")])

@@ -82,7 +82,7 @@ func start_vault(obstacle: TraversalProbe.Obstacle, speed: float) -> void:
 	var into := -obstacle.normal
 	var face := Vector3(obstacle.face_point.x, p.global_position.y, obstacle.face_point.z)
 	var landing := face + into * (p.stats.vault_max_depth + 0.45)
-	landing.y = _ground_height(landing, obstacle.top_point.y + 0.5, p.global_position.y)
+	landing.y = ground_height(landing, obstacle.top_point.y + 0.5, p.global_position.y)
 	p.visual.rotation.y = MovementMath.yaw_of(into)
 	var arc := obstacle.top_point.y + 0.25 - maxf(p.global_position.y, landing.y)
 	_start_path(landing, arc, p.stats.vault_time, into * speed)
@@ -136,7 +136,7 @@ static func path_point(
 	return point
 
 
-func _ground_height(point: Vector3, from_y: float, fallback: float) -> float:
+func ground_height(point: Vector3, from_y: float, fallback: float) -> float:
 	var query := PhysicsRayQueryParameters3D.create(
 		Vector3(point.x, from_y, point.z),
 		Vector3(point.x, fallback - 3.0, point.z),

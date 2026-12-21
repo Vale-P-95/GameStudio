@@ -21,6 +21,8 @@ signal attack_started(attack: AttackData)
 signal charge_level_changed(level: int)
 ## A dodge slipped a hit at the last moment (mossa 27): the I-48 window opens.
 signal perfect_dodge
+## A quick tool's gesture landed (mosse 28-31).
+signal tool_used(slot: int, tool: QuickToolData)
 ## A sling stone left Wren's hand (quick or aimed).
 signal stone_thrown(stone: SlingStone)
 
@@ -43,6 +45,7 @@ enum State {
 	ROLL,
 	LAND_HARD,
 	AIM,
+	TOOL,
 }
 enum Queued { NONE, LIGHT, HEAVY }
 
@@ -63,6 +66,10 @@ var weapon_index := 0
 var grip := 0.0
 ## Vault, ledge, slide, climb and landings (mosse 5-10).
 var traversal := PlayerTraversal.new(self)
+## Bait, smoke, offering and bandage slots (I-51).
+var belt: QuickToolBelt
+## Uses the belt's tools (mosse 28-31).
+var tools := PlayerTools.new(self)
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _coyote_left := 0.0
@@ -144,6 +151,7 @@ func _ready() -> void:
 	body_shape.shape = body_shape.shape.duplicate()
 	_stand_height = (body_shape.shape as CapsuleShape3D).height
 	grip = stats.climb_grip
+	belt = QuickToolBelt.new(stats.quick_tools)
 	_air_peak_y = global_position.y
 	_mount_weapon()
 	equip(0)
@@ -160,6 +168,7 @@ func _physics_process(delta: float) -> void:
 	_dodge_attack_left = maxf(_dodge_attack_left - delta, 0.0)
 	_counter_left = maxf(_counter_left - delta, 0.0)
 	_perfect_left = maxf(_perfect_left - delta, 0.0)
+	tools.tick(delta)
 	if state != State.DEAD:
 		_handle_lock_on()
 	match state:
@@ -191,6 +200,8 @@ func _physics_process(delta: float) -> void:
 			traversal.process_hard_landing(delta)
 		State.AIM:
 			_process_aim(delta)
+		State.TOOL:
+			tools.process(delta)
 	if state != State.VAULT and state != State.LEDGE:
 		_apply_gravity(delta)
 		var fall_speed := -velocity.y
@@ -256,7 +267,7 @@ func can_counter() -> bool:
 
 ## Creatures drop Wren as a target while Wren has faded.
 func is_targetable_by_creatures() -> bool:
-	return state != State.DEAD
+	return state != State.DEAD and not SmokeCloud.hides(get_tree(), global_position)
 
 
 ## Flat direction the character faces (-Z of the visual).
@@ -385,6 +396,8 @@ func _process_move(delta: float) -> void:
 		_start_attack(_light_attacks[0], 0)
 	elif input.attack_heavy_pressed:
 		_start_attack(_heavy_attack, -1)
+	elif input.tool_pressed >= 0 and belt.can_use(input.tool_pressed):
+		tools.start(input.tool_pressed)
 	elif input.sling_pressed and _sling_attack != null:
 		_sling_quick = false
 		_sling_fired = false
