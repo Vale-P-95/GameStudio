@@ -1,0 +1,73 @@
+
+===== 1_prep =====
+<work>/blender -b --factory-startup --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/prep.py -- <work>/out/manticora/_work/job.json
+21:56:15 | INFO: Data are loaded, start creating Blender stuff
+21:56:15 | INFO: Blender create Mesh node node_0
+21:56:16 | INFO: glTF import finished in 0.98s
+Info: Saved as "manticora_high.blend"
+RESULT {"step": "prep", "tris_raw": 497814, "welded_verts": 57100, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 2.8593, "height_total_m": 2.9, "tris_high": 497814, "dimensions_m": [0.348, 0.922, 1.014], "seconds": 8.8}
+/home/user/GameStudio/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+<work>/blender -b <work>/out/manticora/_work/manticora_high.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/decimate.py -- <work>/out/manticora/_work/job.json
+00:00.327  blend            | Read blend: "<work>/out/manticora/_work/manticora_high.blend"
+Info: Saved as "manticora_low.blend"
+RESULT {"step": "decimate", "tris_before": 497814, "tris_low": 100000, "opposite_face_edges": 657, "edges": 150000, "seconds": 6.5}
+
+===== 4_uv =====
+<work>/blender -b <work>/out/manticora/_work/manticora_low.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/face_uv.py -- manticora --head-frac 0.22 --head-axis y --density 3.5 --res 4096 --save <work>/out/manticora/_work/manticora_uv.blend
+00:00.302  blend            | Read blend: "<work>/out/manticora/_work/manticora_low.blend"
+Info: Saved as "manticora_uv.blend"
+RESULT {"head_faces": 18374, "scala_testa": 2.023, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+
+===== 5_bake =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/_work/manticora_uv.blend /home/user/GameStudio/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low manticora --high manticora_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out <work>/out/manticora/textures --name Manticora --save <work>/out/manticora/_work/manticora_baked.blend --extrusion 0.003
+{"ok":true,"device":"CPU","extrusion":0.003,"res":4096,"maps":{"normal":"//../textures/T_Manticora_N.png","basecolor":"//../textures/T_Manticora_BC.png","roughness":"//../textures/T_Manticora_R.png","ao":"//../textures/T_Manticora_AO.png"},"saved":"<work>/out/manticora/_work/manticora_baked.blend"}
+
+===== 6_materiale =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/_work/manticora_baked.blend /home/user/GameStudio/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Manticora --textures <work>/out/manticora/textures --objects manticora --save <work>/out/manticora/_work/manticora_mat.blend
+{"ok":true,"material":"M_Manticora","maps":{"basecolor":"T_Manticora_BC.png","roughness":"T_Manticora_R.png","ao":"T_Manticora_AO.png","normal":"T_Manticora_N.png"},"assigned":["manticora"],"saved":"<work>/out/manticora/_work/manticora_mat.blend"}
+
+===== 7_finalize =====
+<work>/blender -b <work>/out/manticora/_work/manticora_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- <work>/out/manticora/_work/job.json
+00:00.293  blend            | Read blend: "<work>/out/manticora/_work/manticora_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "manticora.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "manticora.blend"
+RESULT {"step": "finalize", "materials": ["M_Manticora"], "images": ["//textures/T_Manticora_AO.png", "//textures/T_Manticora_BC.png", "//textures/T_Manticora_N.png", "//textures/T_Manticora_R.png"], "tris": 100000}
+
+===== 8_qa =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/manticora.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects manticora --profile game --max-tris 105000
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":-0.0,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"manticora":{"verts":49992,"faces":100000,"tris":100000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":9.3}}}
+
+===== 8_lod =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/manticora.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects manticora --mode collapse --ratios 0.5 0.2 --save <work>/out/manticora/manticora.blend
+{"ok":true,"mode":"collapse","lods":{"manticora":{"LOD0":100000,"LOD1":50000,"LOD2":20000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"<work>/out/manticora/manticora.blend"}
+
+===== 9_export =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/manticora.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects manticora --out <work>/out/manticora/manticora.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/manticora/manticora.glb","ok":true,"kb":31993.9,"objects":["manticora"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":100000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/manticora.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file <work>/out/manticora/manticora.glb --source-objects manticora --max-tris 105000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"<work>/out/manticora/manticora.glb","bytes":32761788,"frame":1,"source":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.9956812,2.6368299,2.8999513],"center_m":[-9.059906005859375e-06,-0.00012814998626708984,1.4499741599877325],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.9956812,2.6368299,2.8999513],"center_m":[-9.059906005859375e-06,-0.00012814998626708984,1.4499741599877325],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/manticora.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects manticora_LOD1 --out <work>/out/manticora/manticora_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/manticora/manticora_LOD1.glb","ok":true,"kb":29653.0,"objects":["manticora_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":50000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/manticora/manticora.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects manticora_LOD2 --out <work>/out/manticora/manticora_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/manticora/manticora_LOD2.glb","ok":true,"kb":28519.0,"objects":["manticora_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":20000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+<work>/blender -b <work>/out/manticora/manticora.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- <work>/out/manticora/_work/job.json
+00:00.280  blend            | Read blend: "<work>/out/manticora/manticora.blend"
+00:00.336  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory

@@ -251,3 +251,16 @@ Verifica sul web delle 34 creature segnate "da verificare", con la skill `verifi
 | Teriel: Un ragazzo si fa proteggere da lei come un figlio | variante | [Wikipedia: The Son of the Ogress](https://en.wikipedia.org/wiki/The_Son_of_the_Ogress) | Nella fiaba di Frobenius è la moglie umana del figlio della teriel che ottiene la promessa di non essere divorata. Il motivo dell'eroe che succhia il latte dell'orchessa e diventa suo figlio compare in varianti nordafricane citate dalla stessa pagina. Teniamo la variante, va bene. |
 | Teriel: Gigantesca, capelli e unghie lunghe | non verificato | stesse fonti | Aspetto non descritto nelle fonti lette; nostra scelta visiva. |
 | Teriel: Link "Wikipedia: Kabyle myth" | corretto | [Wikipedia: Kabyle myth](https://en.wikipedia.org/wiki/Kabyle_myth) | La pagina parla dell'ideologia coloniale francese sui Cabili, non dell'orchessa: va tolta dalle fonti. |
+
+## Verifica delle fonti (21/12/2026): Manticora e Camazotz
+
+| Affermazione | Esito | Fonte (titolo e indirizzo) | Nota o correzione |
+| --- | --- | --- | --- |
+| Manticora: pelle o pelo rosso cinabro, grande come un leone | confermato | [Theoi, Mantikhoras (Ctesia, Eliano)](https://theoi.com/Thaumasios/Mantikhoras.html) | Colore corretto nella scheda: da rossastro a rosso cinabro |
+| Manticora: occhi grigio-azzurri, orecchie umane più grandi e pelose | confermato | [Theoi, Mantikhoras (Ctesia, Plinio, Eliano)](https://theoi.com/Thaumasios/Mantikhoras.html) | Aggiunti gli occhi grigio-azzurri |
+| Manticora: gli aculei lanciati ricrescono | confermato | [Theoi, Mantikhoras (Ctesia, Eliano)](https://theoi.com/Thaumasios/Mantikhoras.html) | Usato nel combattimento |
+| Manticora: voce di flauto di Pan e tromba | variante | [Theoi, Mantikhoras (Plinio, Eliano)](https://theoi.com/Thaumasios/Mantikhoras.html) | Plinio dice flauto e tromba, Eliano solo tromba; usiamo Plinio |
+| Camazotz: "pipistrello della morte", stacca la testa a Hunahpu nella Casa dei Pipistrelli | confermato | [Camazotz (Wikipedia)](https://en.wikipedia.org/wiki/Camazotz) | |
+| Camazotz: le immagini classiche di pipistrelli lo raffigurano | corretto | [Camazotz (Wikipedia), su Brady e Coltman 2016](https://en.wikipedia.org/wiki/Camazotz) | Identificazione contestata: nessun aspetto è certo |
+| La Casa delle Lame segue la Casa dei Pipistrelli | confermato | [Popol Vuh, versione letterale di Christenson, p. 77](https://www.mesoweb.com/publications/Christenson/PV-Literal.pdf) | Ordine nell'elenco delle prove |
+| Naso di Camazotz simile a una lama nel testo antico | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |

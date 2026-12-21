@@ -1,0 +1,73 @@
+
+===== 1_prep =====
+<work>/blender -b --factory-startup --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/prep.py -- <work>/out/camazotz/_work/job.json
+21:45:58 | INFO: Data are loaded, start creating Blender stuff
+21:45:58 | INFO: Blender create Mesh node node_0
+21:45:59 | INFO: glTF import finished in 1.10s
+Info: Saved as "camazotz_high.blend"
+RESULT {"step": "prep", "tris_raw": 500000, "welded_verts": 61672, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 2.0911, "height_total_m": 2.25, "tris_high": 500000, "dimensions_m": [0.688, 0.518, 1.076], "seconds": 9.5}
+/home/user/GameStudio/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+<work>/blender -b <work>/out/camazotz/_work/camazotz_high.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/decimate.py -- <work>/out/camazotz/_work/job.json
+00:00.336  blend            | Read blend: "<work>/out/camazotz/_work/camazotz_high.blend"
+Info: Saved as "camazotz_low.blend"
+RESULT {"step": "decimate", "tris_before": 500000, "tris_low": 100000, "opposite_face_edges": 807, "edges": 150000, "seconds": 7.0}
+
+===== 4_uv =====
+<work>/blender -b <work>/out/camazotz/_work/camazotz_low.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/face_uv.py -- camazotz --head-frac 0.34 --head-axis z --density 3.5 --res 4096 --save <work>/out/camazotz/_work/camazotz_uv.blend
+00:00.340  blend            | Read blend: "<work>/out/camazotz/_work/camazotz_low.blend"
+Info: Saved as "camazotz_uv.blend"
+RESULT {"head_faces": 33704, "scala_testa": 2.163, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+
+===== 5_bake =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/_work/camazotz_uv.blend /home/user/GameStudio/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low camazotz --high camazotz_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out <work>/out/camazotz/textures --name Camazotz --save <work>/out/camazotz/_work/camazotz_baked.blend --extrusion 0.008
+{"ok":true,"device":"CPU","extrusion":0.008,"res":4096,"maps":{"normal":"//../textures/T_Camazotz_N.png","basecolor":"//../textures/T_Camazotz_BC.png","roughness":"//../textures/T_Camazotz_R.png","ao":"//../textures/T_Camazotz_AO.png"},"saved":"<work>/out/camazotz/_work/camazotz_baked.blend"}
+
+===== 6_materiale =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/_work/camazotz_baked.blend /home/user/GameStudio/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Camazotz --textures <work>/out/camazotz/textures --objects camazotz --save <work>/out/camazotz/_work/camazotz_mat.blend
+{"ok":true,"material":"M_Camazotz","maps":{"basecolor":"T_Camazotz_BC.png","roughness":"T_Camazotz_R.png","ao":"T_Camazotz_AO.png","normal":"T_Camazotz_N.png"},"assigned":["camazotz"],"saved":"<work>/out/camazotz/_work/camazotz_mat.blend"}
+
+===== 7_finalize =====
+<work>/blender -b <work>/out/camazotz/_work/camazotz_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- <work>/out/camazotz/_work/job.json
+00:00.311  blend            | Read blend: "<work>/out/camazotz/_work/camazotz_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "camazotz.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "camazotz.blend"
+RESULT {"step": "finalize", "materials": ["M_Camazotz"], "images": ["//textures/T_Camazotz_AO.png", "//textures/T_Camazotz_BC.png", "//textures/T_Camazotz_N.png", "//textures/T_Camazotz_R.png"], "tris": 100000}
+
+===== 8_qa =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/camazotz.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects camazotz --profile game --max-tris 105000
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":-0.0002,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"camazotz":{"verts":50002,"faces":100000,"tris":100000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.34,"uv_coverage_pct":9.1}}}
+
+===== 8_lod =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/camazotz.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects camazotz --mode collapse --ratios 0.5 0.2 --save <work>/out/camazotz/camazotz.blend
+{"ok":true,"mode":"collapse","lods":{"camazotz":{"LOD0":100000,"LOD1":50000,"LOD2":20000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"<work>/out/camazotz/camazotz.blend"}
+
+===== 9_export =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/camazotz.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects camazotz --out <work>/out/camazotz/camazotz.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/camazotz/camazotz.glb","ok":true,"kb":33430.1,"objects":["camazotz"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":100000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/camazotz.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file <work>/out/camazotz/camazotz.glb --source-objects camazotz --max-tris 105000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"<work>/out/camazotz/camazotz.glb","bytes":34232384,"frame":1,"source":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.4383417,1.0821352,2.2500849],"center_m":[-3.9249658584594727e-05,9.781122207641602e-05,1.124871936852287],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":100000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.4383417,1.0821352,2.2500849],"center_m":[-3.9249658584594727e-05,9.781122207641602e-05,1.124871936852287],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/camazotz.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects camazotz_LOD1 --out <work>/out/camazotz/camazotz_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/camazotz/camazotz_LOD1.glb","ok":true,"kb":31058.2,"objects":["camazotz_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":50000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/usr/local/bin/python3 /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend <work>/out/camazotz/camazotz.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects camazotz_LOD2 --out <work>/out/camazotz/camazotz_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"<work>/out/camazotz/camazotz_LOD2.glb","ok":true,"kb":29894.2,"objects":["camazotz_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":20000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+<work>/blender -b <work>/out/camazotz/camazotz.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- <work>/out/camazotz/_work/job.json
+00:00.368  blend            | Read blend: "<work>/out/camazotz/camazotz.blend"
+00:00.420  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory

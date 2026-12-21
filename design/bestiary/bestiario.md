@@ -754,13 +754,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Camazotz è lo spirito pipistrello al servizio dei signori del mondo di sotto. Il suo nome significa “pipistrello della morte”. Vola nell’oscurità insieme a uno stormo di pipistrelli.
 
-**Aspetto.** È un pipistrello mortale, padrone della notte sotterranea. Vive in mezzo a uno stormo che volteggia nel buio. Le immagini antiche lo mostrano in molti modi diversi. Nessuna forma è considerata davvero sicura.
+**Aspetto.** È un pipistrello alto come una persona, padrone della notte sotterranea. Ha orecchie enormi e, al posto della foglia sul naso, una lama di ossidiana nera. Altre lame più corte gli crescono lungo gli avambracci. L'interno delle ali è blu notte, punteggiato di macchie chiare come stelle viste dal fondo di una grotta. Vive in mezzo a uno stormo che volteggia nel buio. Le immagini antiche lo mostrano in molti modi diversi.
 
 **Comportamento.** Abita una casa piena di pipistrelli nel regno dei morti. Attacca chi deve passarvi la notte. Colpisce chiunque si mostri allo scoperto. Si dice che porti malattie ai nemici.
 
 **Ambientazione.** Vive nelle caverne e nelle sale buie del mondo sotterraneo.
 
 **Storia.** Un tempo due gemelli eroi scesero nel mondo di sotto per sfidarne i signori. Dovettero passare la notte nella Casa dei Pipistrelli. Per difendersi si infilarono dentro le loro cerbottane. All’alba uno dei due sporse la testa per guardare. Camazotz gliela staccò e la portò al campo del gioco della palla, dove fu appesa come palla.
+
+**Immagini.**
+
+![Camazotz, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/camazotz/camazotz_tavola_multivista.jpg)
+
+![Camazotz, modello 3D (vista 3/4)](../../assets/art/concept/creatures/camazotz/camazotz_modello_3d_34.jpg)
+
+![Camazotz, primo piano del modello 3D](../../assets/art/concept/creatures/camazotz/camazotz_modello_3d_volto.jpg)
 
 ### Chimera
 
@@ -1124,13 +1132,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** La manticora è una belva divoratrice di uomini. Il suo nome significa “mangiatore di uomini”. La sua fama arriva da terre lontane.
 
-**Aspetto.** Ha corpo di leone, di colore rossastro, e volto umano. La bocca ha tre file di denti. La coda termina con un pungiglione da scorpione, irta di aculei. La sua voce somiglia al suono di un flauto e di una tromba insieme.
+**Aspetto.** Ha corpo di leone, rosso come il cinabro, e volto umano con occhi grigio-azzurri. La bocca, larga fin quasi alle orecchie, ha tre file di denti. La coda è corazzata a segmenti e termina con un pungiglione da scorpione. È irta di aculei cavi, disposti come le canne di un flauto: quando l'aria li attraversa, la sua voce suona come un flauto e una tromba insieme.
 
-**Comportamento.** Ama la carne umana sopra ogni altra preda. Caccia i viandanti e li divora. Contro i nemici scaglia gli aculei della coda. Attacca anche da lontano.
+**Comportamento.** Ama la carne umana sopra ogni altra preda. Caccia i viandanti e li divora. Contro i nemici scaglia gli aculei della coda. Attacca anche da lontano. Gli aculei lanciati ricrescono, e finché mancano la sua voce è più fioca.
 
 **Ambientazione.** Vive in terre lontane e calde. Si muove in pianure aperte e regioni selvagge.
 
 **Storia.** Un medico che viveva alla corte di un grande re raccontò di questa belva. Diceva che la belva scagliava gli aculei della coda contro i nemici. Poi divorava le vittime con le sue tre file di denti. La sua voce sembrava un flauto e una tromba insieme. Da allora i viaggiatori temono quel suono nelle terre lontane.
+
+**Immagini.**
+
+![Manticora, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/manticora/manticora_tavola_multivista.jpg)
+
+![Manticora, modello 3D (vista 3/4)](../../assets/art/concept/creatures/manticora/manticora_modello_3d_34.jpg)
+
+![Manticora, primo piano del modello 3D](../../assets/art/concept/creatures/manticora/manticora_modello_3d_volto.jpg)
 
 ### Nunda
 
