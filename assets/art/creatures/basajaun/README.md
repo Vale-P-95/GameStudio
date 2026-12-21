@@ -52,3 +52,13 @@ luci, ombre, SSAO o cull (provato una cosa alla volta). `scripts/06_ciocche_dava
 base Hunyuan le ciocche rimaste (31.456 texel), `scripts/07_ciocche_via_dal_volto.py` toglie dalla mesh le ciocche che
 attraversano il viso (LOD0 461 facce, LOD1 162; LOD2 invariato), come nella tavola, che ha il viso libero.
 Export e QA PASS sui tre LOD. Prova: `production/qa/evidence/creature-pipeline/volti-prima-dopo-2026-12-21.jpg`.
+
+## Secondo giro del volto (21/12)
+
+La causa vera: la testa della mesh guarda -Y ruotata di circa 35° verso +X, mentre la vista di fronte del concept era
+stata proiettata lungo -Y. Naso, occhi e bocca dipinti cadevano accanto a quelli modellati (il naso dipinto sulla
+guancia, capelli dipinti su meta' viso). `scripts/08_volto_libero.py --yaw 35` toglie le ciocche e i riccioli davanti a
+fronte, occhi, naso e guance lungo la direzione vera del viso (LOD0 1262 facce, LOD1 620); `scripts/09_volto_riproiettato.py`
+riproietta la vista di fronte lungo la stessa direzione, facendo coincidere occhi, naso e bocca del concept con quelli
+modellati. Negli scatti in gioco la testa girata guarda il giocatore (`YAW_TESTA` in `tools/godot/creature_ingame_shots.gd`).
+Export e QA PASS sui tre LOD. Prova: `production/qa/evidence/creature-pipeline/volti-secondo-giro-2026-12-21.jpg`.
