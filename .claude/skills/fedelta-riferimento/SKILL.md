@@ -70,7 +70,8 @@ blender -b assets/art/creatures/<id>/<id>.blend -P .claude/skills/fedelta-riferi
   --object <Oggetto> --views viste/<id> --out assets/art/creatures/<id>/textures/T_<Nome>_BC.png --res 4096 --apply --save
 ```
 
-- Ogni vista ortografica viene proiettata solo sulle superfici che la guardano e che vede davvero (ray cast), con un
+- Ogni vista ortografica viene proiettata solo sulle superfici che la guardano e che vede davvero (dal 21/12 per texel,
+  con un bake della luce diretta di un sole nella direzione della vista; `--vis vertex` torna al ray cast per vertice), con un
   passaggio morbido tra le viste. Dove nessuna vista arriva (sommità della testa, pancia, interno delle zampe) resta la
   base color cotta da Hunyuan.
 - Controlla `<out>_coverage.png`: bianco = colore dal concept, nero = colore originale. Le zone grigie di passaggio e
@@ -91,6 +92,10 @@ blender -b assets/art/creatures/<id>/<id>.blend -P .claude/skills/fedelta-riferi
 - **Roughness:** controlla la mappa R di Hunyuan. Su kelpie e anguana era quasi a 0: tutto lucido come plastica, e i
   riflessi del cielo sulle ciocche sembravano striature grigie (prova: render con roughness 1, spariscono). Rimappa con
   un pavimento (0,5 alghe bagnate, 0,6 capelli e stoffa) prima dei render e dell'export.
+- **Viste dall'alto** (creature basse e piatte, es. cuero: tavola a 25° sopra l'orizzonte): `--elev 25` alza tutte
+  le camere di proiezione; lo stesso `--elev` va dato a `render_views.py` per il confronto. Le viste di Seedream non
+  sono coerenti tra loro in elevazione (sul cuero la sagoma di fronte vuole ~31°, i fianchi ~25°): resta il valore
+  del prompt. Con motivi netti (macchie del mantello) `--power 8` dà bordi più puliti di `--power 3`.
 - Prova senza crediti: `blender -b -P scripts/prova_andata_ritorno.py -- cartella` (21/12/2026: errore medio 1,5 su
   255 sui texel coperti; immagine in `production/qa/evidence/fedelta-riferimento/prova-andata-ritorno.jpg`).
 
@@ -108,6 +113,20 @@ Quello che nel concept è fatto di ciocche o filamenti si rifà in geometria, no
   setup gratuito "Hair Cards from Curves" di Daniel Bystedt), texture delle ciocche dal colore proiettato;
 - pelo corto e fitto: shell fur in Godot (da verificare l'addon su Godot 4.7 prima di adottarlo);
 - rametti, foglie, corna sottili: parti separate (a mano o con `tripo_segment`) rifatte come mesh o card.
+
+### 7b. Occhi e parti staccabili
+
+- Due occhi frontali: `tools/creature_pipeline/face_pass.py` o direttamente `blender/face_eyes.py --eyes "x,z;x,z"`
+  (posizioni lette sulla vista di fronte nella stessa inquadratura di `render_views.py`). Se la sclera chiara sporge
+  dalla palpebra, `--eye-depth 1.4` e `--eye-r` più piccolo.
+- Più di due occhi, o occhi sul dorso: script per creatura (esempio `assets/art/creatures/cuero/scripts/01_occhi_dorso.py`):
+  i bulbi che Hunyuan ha già modellato si trovano dai texel del colore degli occhi nella base color cotta, e sopra
+  ognuno va una sfera pulita con UV scalata sulla calotta che sporge (iride, bordo, palpebra sul bordo visibile, non
+  sull'equatore). Non togliere le facce dei bulbi Hunyuan: si aprono buchi.
+- Armi fuse alla mano (clava dell'homo salvadego): una scatola sotto il pugno, il pezzo connesso più grande, copia dei
+  dati della mesh ridotta a quelle facce (stessi attributi, quindi nessuna variante di materiale nel glTF), figlia del
+  corpo. Esempio `assets/art/creatures/homo_salvadego/scripts/01_clava_separata.py`. `style_c_render.py` dà alle parti
+  col materiale del corpo la stessa resa e lo stesso contorno.
 
 ### 8. Luce e resa colore in Blender
 
@@ -148,5 +167,6 @@ standard §4, affiancati al concept.
 | `scripts/guard_projection.py` | Python 3 con numpy e Pillow | Riporta la base Hunyuan dove la proiezione dipinge il materiale sbagliato |
 | `scripts/color_check.py` | Python 3 con numpy e Pillow | Confronta i colori di render e concept zona per zona (CIEDE2000) |
 | `scripts/prova_andata_ritorno.py` | Blender 5.3 | Verifica gli altri due su un oggetto di colore noto |
+| `scripts/fix_roughness.py` | Python 3 con numpy e Pillow | Rialza la roughness quasi a 0 delle basi Hunyuan con un pavimento, anche per zona |
 
 Gli script emettono osservazioni, non verdetti (regola dei helper in `CLAUDE.md`).
