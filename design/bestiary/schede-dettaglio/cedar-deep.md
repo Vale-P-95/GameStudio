@@ -178,10 +178,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 ---
 
-### Sasabonsam (versione corretta)
+### Sasabonsam (al servizio del signore del bosco)
 *Ostile · Hunt · grande, circa 3,5 m seduto sui rami (gambe fino a 4 m)*
 
-**Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A tall thin hairy canopy-dweller about 3.5 m tall when seated, with legs up to 4 m long, next to a human figure for scale. Narrow ribcage, long arms, small head with red eyes and teeth like rusted iron. Signature trait exaggerated by about 30%: extremely long, thin hairy legs ending in iron-like hooks, some pointing forward and some backward. The corrected version is drawn straightened, with rigid, ruled lines, Chancery-grey `#5B6B7A` skin patches, and red correction marks `#B23A2E` like proofreader signs on the shoulders and thighs. Pose: sitting on a high cedar branch with legs dangling down, hooks open, head lowered watching the path below. Setting: cedar canopy at twenty meters, trunks like columns, green-black `#1F3A2E` shade with gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter low view from below, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a giant spider.
+**Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A tall thin hairy canopy-dweller about 3.5 m tall when seated, with legs up to 4 m long, next to a human figure for scale. Narrow ribcage, long arms, small head with red eyes and teeth like rusted iron. Signature trait exaggerated by about 30%: extremely long, thin hairy legs ending in iron-like hooks, some pointing forward and some backward. Coarse dark brown hair over grey-brown skin, long bony fingers, the whole figure loose and gangly. Pose: sitting on a high cedar branch with legs dangling down, hooks open, head lowered watching the path below. Setting: cedar canopy at twenty meters, trunks like columns, green-black `#1F3A2E` shade with gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter low view from below, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a giant spider.
 
 **Comportamento nel mondo.** Resta immobile sulle chiome più alte, vicino ai sentieri di caccia poco battuti. Prende chi passa con i piedi e lo solleva tra le fronde. Preferisce i cacciatori solitari. Qui è il braccio del signore del bosco, appostato per colpire chi difende gli alberi. Con Wren colpisce dall'alto e non parla. Teme chi guarda in alto.
 
@@ -201,10 +201,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 | "He snatches hunters passing below." | heard | Ascoltare: il boscaiolo che racconta di un compagno sparito | Combattere: schivare la presa e leggere il tell |
 | "He prefers a hunter who walks alone." | heard | Ascoltare: l'avvertimento "mai da soli" alla locanda | Dedurre: unire "sentieri deserti" e "cacciatori scomparsi" |
 
-**Differenze della versione corretta.** Forme raddrizzate, pelo cancellato dal Redactor, segni rossi da correttore e grigio Cancelleria, obbedisce al signore del bosco. Nel mito è un mostro della foresta profonda, qui è usato contro chi difende gli alberi.
+**Ruolo.** Ha lo stesso aspetto del mito (D-046: una forma sola). Nel mito è un mostro della foresta profonda; qui il signore del bosco lo usa contro chi difende gli alberi. Come lo tenga al suo servizio dipende dal nuovo ruolo della Cancelleria, ancora da decidere.
 
 ---
 
 **Note.**
-- Il Sasabonsam è descritto come creatura corretta solo nella sezione Cedar Deep, ma nel bestiario non ha una scheda "corretta": le differenze sono dedotte da `design/art/art-direction.md` (stato Corretta).
+- Il Sasabonsam è al servizio del signore del bosco solo nella trama di Cedar Deep. Con D-046 non esiste più una versione "corretta" del corpo: la scheda usa l'aspetto del bestiario.
 - Il leshy e il curupira hanno taglia diversa nelle schede (umana e piccola): ho usato 2,2 m e 0,9 m come ipotesi, da verificare.

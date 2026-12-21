@@ -28,3 +28,9 @@ Il benchmark confronta quattro configurazioni (materiale standard, libro, libro 
 - A questa distanza il bordo strappato, la cucitura e il tratteggio della carta non si vedono: vanno controllati da vicino con la camera libera.
 - Il terreno e i canneti sono segnaposto di Stillmere, non l'arena di `design/levels/stillmere/`.
 - Il contorno a scafo rovesciato richiede normali smussate: con spigoli duri (le capanne) si apre ai bordi, lo si vede nelle immagini.
+
+## Modelli veri con lo stile c (21/12/2026)
+
+`modelli-veri-hodag-kappa-tarantasio.jpg`: hodag, kappa e Tarantasio (GLB della pipeline, texture colore del modello nello shader `storybook_world`, contorno `ink_outline`). Comando: `godot --path . prototypes/art-style-test/style_test.tscn -- --models --focus=<0|1|2> --orbit=0.5 --screenshot=<file.png>`. I GLB sono in Git LFS: servono `git lfs pull` e il file letto a runtime (GLTFDocument), senza importazione.
+
+Esito: gli stili funzionano sui modelli veri (texture e forme restano leggibili con rampa a tre toni, rim e contorno). **Trovato:** con lo spessore fisso il kappa (1,5 m) risultava annerito dal contorno; ora lo spessore segue la taglia del modello (`OUTLINE_PER_METER` = 0,004 per metro del lato più lungo). Render con driver software (OpenGL di ripiego), perciò esposizione e colori sono slavati: il look finale va visto sulla GPU di Valerio; costo del contorno su modelli da 26-60 mila triangoli ancora da misurare (la geometria viene disegnata due volte).

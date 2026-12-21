@@ -7,10 +7,12 @@ extends Node3D
 ##
 ## Comandi: I e O contorno,
 ## P grana di carta, M materiale del libro o materiale standard, B benchmark automatico,
-## A e D ruotano la camera. Da riga di comando (dopo `--`): `--benchmark` esegue il benchmark e chiude,
+## A e D ruotano la camera. Da riga di comando (dopo `--`): `--benchmark` esegue il benchmark e chiude, `--models` mostra (con `--focus=0..2` inquadra uno) hodag, kappa e Tarantasio al posto del proxy,
 ## `--screenshot=<file.png>` salva una immagine e chiude,
 ## `--orbit=<radianti>` l'angolo della camera (1.57 = vista laterale), `--bench-frames=<N>` i fotogrammi per configurazione.
 
+## Spessore del contorno dei modelli veri per metro di lato più lungo (kappa 1,5 m: 0,006 m).
+const OUTLINE_PER_METER: float = 0.004
 const SHADER_DIR: String = "res://assets/art/shaders/"
 const REED_COUNT: int = 6000
 const BENCH_WARMUP_FRAMES: int = 60
@@ -35,6 +37,9 @@ var _screenshot_path: String = ""
 var _screenshot_wait: int = 0
 var _auto_orbit: bool = true
 var _bench_frames: int = BENCH_FRAMES
+var _show_models: bool = false
+var _cam_radius: float = 9.0
+var _cam_center: Vector3 = Vector3(0.0, 1.5, 4.0)
 
 
 func _ready() -> void:
@@ -46,6 +51,14 @@ func _ready() -> void:
 	_build_village()
 	_build_reeds()
 	_creature = _build_creature()
+	_show_models = OS.get_cmdline_user_args().has("--models")
+	if _show_models:
+		_creature.visible = false
+		_build_creature_models()
+		_cam_radius = 34.0
+		for arg: String in OS.get_cmdline_user_args():
+			if arg.begins_with("--focus="):
+				_focus_model(int(arg.get_slice("=", 1)))
 	_build_camera()
 	_build_post()
 	var run_benchmark: bool = false
@@ -90,7 +103,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_D: _orbit += 0.15
 
 
-## Sceglie lo stato della pagina del proxy (0 intera, 1 tagliata, 2 redatta, 3 corretta, 4 inchiostro).
 func _set_outline(enabled: bool) -> void:
 	for node: MeshInstance3D in _outline_nodes:
 		node.visible = enabled
@@ -269,6 +281,78 @@ func _build_creature() -> Node3D:
 
 
 
+## Carica i modelli veri (hodag, kappa, Tarantasio) con il materiale del libro e il contorno a inchiostro.
+## Si legge il GLB a runtime (GLTFDocument) per non dipendere dall'importazione; la texture colore del modello
+## diventa `albedo_tex` dello shader `storybook_world`.
+func _build_creature_models() -> void:
+	var entries: Array = [
+		["res://assets/art/creatures/hodag/hodag.glb", Vector3(-12.0, 0.0, 4.0)],
+		["res://assets/art/creatures/kappa/kappa.glb", Vector3(0.0, 0.0, 4.0)],
+		["res://assets/art/creatures/tarantasio/tarantasio.glb", Vector3(14.0, 0.0, 4.0)],
+	]
+	for entry: Array in entries:
+		var doc: GLTFDocument = GLTFDocument.new()
+		var state: GLTFState = GLTFState.new()
+		var err: int = doc.append_from_file(ProjectSettings.globalize_path(entry[0] as String), state)
+		if err != OK:
+			push_warning("Modello non caricato: %s (errore %d)" % [entry[0], err])
+			continue
+		var root: Node = doc.generate_scene(state)
+		if root == null:
+			continue
+		var holder: Node3D = Node3D.new()
+		holder.position = entry[1] as Vector3
+		holder.add_child(root)
+		add_child(holder)
+		for mi: MeshInstance3D in _find_meshes(root):
+			_style_model_mesh(mi)
+
+
+## Inquadra un modello: 0 hodag, 1 kappa, 2 Tarantasio, altro = tutti.
+func _focus_model(index: int) -> void:
+	match index:
+		0:
+			_cam_center = Vector3(-12.0, 2.0, 4.0)
+			_cam_radius = 13.0
+		1:
+			_cam_center = Vector3(0.0, 0.7, 4.0)
+			_cam_radius = 4.5
+		2:
+			_cam_center = Vector3(14.0, 8.0, 4.0)
+			_cam_radius = 42.0
+
+
+func _find_meshes(node: Node) -> Array[MeshInstance3D]:
+	var found: Array[MeshInstance3D] = []
+	if node is MeshInstance3D:
+		found.append(node as MeshInstance3D)
+	for child: Node in node.get_children():
+		found.append_array(_find_meshes(child))
+	return found
+
+
+func _style_model_mesh(mi: MeshInstance3D) -> void:
+	var tex: Texture2D = null
+	var src: StandardMaterial3D = mi.get_active_material(0) as StandardMaterial3D
+	if src != null:
+		tex = src.albedo_texture
+	var mat: ShaderMaterial = _world_mat.duplicate() as ShaderMaterial
+	mat.set_shader_parameter("albedo_tex", tex)
+	mat.set_shader_parameter("albedo_color", Color.WHITE)
+	mi.material_override = mat
+	var line: MeshInstance3D = MeshInstance3D.new()
+	line.mesh = mi.mesh
+	# Lo spessore del contorno segue la taglia del modello: un kappa di 1,1 m con lo spessore di un Tarantasio sembra annerito
+	var outline: ShaderMaterial = _outline_mat.duplicate() as ShaderMaterial
+	var longest: float = maxf(mi.get_aabb().size.x, maxf(mi.get_aabb().size.y, mi.get_aabb().size.z))
+	outline.set_shader_parameter("width", longest * OUTLINE_PER_METER)
+	outline.set_shader_parameter("distance_gain", 0.002)
+	line.material_override = outline
+	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_child(line)
+	_outline_nodes.append(line)
+
+
 func _build_camera() -> void:
 	_camera = Camera3D.new()
 	_camera.fov = 55.0
@@ -278,8 +362,8 @@ func _build_camera() -> void:
 
 
 func _update_camera() -> void:
-	var center: Vector3 = Vector3(0.0, 1.5, 4.0)
-	_camera.position = center + Vector3(sin(_orbit) * 9.0, 2.2, cos(_orbit) * 9.0)
+	var center: Vector3 = _cam_center
+	_camera.position = center + Vector3(sin(_orbit) * _cam_radius, 2.2, cos(_orbit) * _cam_radius)
 	_camera.look_at(center)
 
 

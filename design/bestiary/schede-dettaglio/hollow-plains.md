@@ -193,10 +193,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 ---
 
-### Manticora (creatura corretta del consiglio dei capifamiglia)
+### Manticora (al servizio del consiglio dei capifamiglia)
 *Ostile · Hunt · grande, circa 1,6 m al garrese, 3 m di lunghezza*
 
-**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A corrected beast, about 1.6 m at the shoulder and 3 m long, a human of 1.7 m beside it for scale; the whole body is straightened into stiff, rigid forms by a censor's hand: rigid straight limbs and ruler-straight edges, the posture upright, obedient. Reddish lion body in washed-out Chancery grey `#5B6B7A` instead of its true colour, a human face with an expressionless calm look, mouth with three rows of teeth, a scorpion tail with a stinger and spines, straightened as if ruled. Red correction marks `#B23A2E` run across the flanks like a proofreader's notes, a seal on the shoulder. Black censor bars lie over a patch of the neck. Signature trait: the face, human and blank, the three rows of teeth kept visible. Pose: sitting stiffly like a guard on a mound, tail curled over its back, watching. Setting: a dry plain beside an empty village, dusty sky. Hard sun from the left, cool fill, red rim from the marks. Full body, three-quarter front view, camera at shoulder height, 50 mm lens, centred. Original design, no text, no logos, not a sphinx or chimera copy, not resembling any existing game or film creature.
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A man-eating beast, about 1.6 m at the shoulder and 3 m long, a human of 1.7 m beside it for scale. Muscular lion body with short reddish fur `#B5683A`, a heavy mane framing a human face with a calm, unreadable look and pale grey eyes; the mouth, slightly open, shows three rows of small sharp teeth. A thick segmented scorpion tail rises from the hips, bristling with long quills and ending in a curved stinger. Signature trait: the human face with the three rows of teeth, exaggerated by about 20%. Pose: sitting upright like a guard on a mound, tail curled over its back, watching. Setting: a dry plain beside an empty village, dusty sky `#E7D9B8`. Hard sun from the left, cool fill, warm gold rim light. Full body, three-quarter front view, camera at shoulder height, 50 mm lens, centred. Original design, no text, no logos, not a sphinx or chimera copy, not resembling any existing game or film creature.
 
 **Comportamento nel mondo.** Tiene lontani i curiosi dalle terre dei villaggi svuotati, per ordine del consiglio. Ama la carne umana e caccia i viandanti. Contro i nemici scaglia gli aculei della coda, anche da lontano. Obbedisce senza esitare. Con Wren è subito ostile, perché Wren è un curioso.
 
@@ -204,7 +204,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Aculei: scaglia una raffica dalla coda (tell: la coda si inarca sopra la schiena e brilla di rosso). Si evita con un riparo o scartando.
 - Morso: tre file di denti (tell: la bocca si spalanca e la voce suona come flauto e tromba insieme).
 - Balzo: salta da lontano (tell: si accovaccia).
-- Parti rompibili: il pungiglione e le barre di censura sul collo; se le barre cadono, torna a muoversi come nel mito.
+- Parti rompibili: il pungiglione (senza, niente raffiche da lontano) e gli aculei della coda.
 - Azione del racconto: la sua voce di flauto e tromba stordisce chi la sente; coprirla vale come colpo forte.
 
 **Pagina.**
@@ -212,10 +212,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
-| "A red lion's body, a human face, three rows of teeth." | seen | Osservare: da dietro una roccia | Combattere: rompere le barre rivela il colore |
+| "A red lion's body, a human face, three rows of teeth." | seen | Osservare: da dietro una roccia | Combattere: vederla da vicino dopo un balzo schivato |
 | "Its tail is a scorpion's, thick with spines." | seen | Osservare: la coda mentre scruta | Combattere: parare la raffica |
 | "Its voice is a flute and a trumpet at once." | heard | Ascoltare: un viandante sfuggito | Dedurre: il suono prima della comparsa + il silenzio degli uccelli |
 | "Of all prey, it loves men." | heard | Ascoltare: i capifamiglia che ne parlano a bassa voce | Dedurre: ossa di viandanti presso la sua postazione |
 
 **Note.**
-- Il bestiario dà alla manticora "terre lontane e calde"; qui è collocata nelle Hollow Plains come creatura corretta, quindi la scheda dice "pianure aperte", coerente con la sua riga nel bestiario.
+- Il bestiario dà alla manticora "terre lontane e calde"; qui è collocata nelle Hollow Plains al servizio del consiglio, quindi la scheda dice "pianure aperte". Con D-046 ha l'aspetto del mito; come il consiglio la tenga al suo servizio dipende dal nuovo ruolo della Cancelleria.

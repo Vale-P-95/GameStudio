@@ -107,6 +107,28 @@ Prima di adottare una riga di UI controlla la sezione HUD di `design/mechanics/m
 | I-60 | Kit di caccia salvabili per creatura | Monster Hunter (assetti) | La pagina suggerisce un assetto (arma e Passage) in base agli appunti, e il giocatore lo salva. Riduce la fatica di cambiare equipaggiamento | UI/UX, Meccaniche | Alta | accettata |
 | I-61 | La pagina di Wren si scrive con lo stile di gioco | Disco Elysium (pensieri che si formano), Pyre | Studiare, combattere, fare patti lasciano righe diverse sulla pagina del protagonista: un'identità che cresce senza livelli. Si lega a I-35 | Meccaniche, Narrativa | Alta | accettata con modifica |
 
+### Quinta tornata: trama, motivi della fuga e antagonisti (21/12/2026)
+
+Richiesta di Valerio (21/12/2026): rivedere da zero il ruolo della Cancelleria o toglierla; resta l'idea di base che le creature siano sfuggite dal libro per un motivo e vadano riportate. Le fonti sono romanzi, film e folklore oltre ai giochi. Sono spunti di struttura e di tema: nessun personaggio, nome o scena si riprende. La decisione sulla trama spetta alla sessione Trama e a Valerio.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-62 | Le creature fuggono perché nessuno le legge più: l'oblio le scioglie | La storia infinita (il Nulla), Il Piccolo Principe | Nessuna Cancelleria: il libro perde i lettori e le pagine si schiariscono. Si lega a "bianco = mancante": il nemico è la dimenticanza, e la pagina bianca la sua traccia. Differenza dal Nulla: non è un vuoto che inghiotte, è un'assenza che si ripara leggendo | Trama | Alta | proposta |
+| I-63 | Il Bestiario è un'opera con errori: le creature fuggono dalla propria descrizione sbagliata | Borges, Il libro degli esseri immaginari | Una Compilatrice umana e fallibile ha scritto male, copiato male, tradotto male. Wren non cattura: corregge. Nessun antagonista unico, solo il tempo e le copie | Trama | Alta | proposta |
+| I-64 | Il nome vero dà potere sulla creatura, e *l'ultima parola* è un nome | Ursula K. Le Guin, Il mago di Earthsea (nomi veri) | Catalogue pronuncia il nome scritto. *L'ultima parola del Bestiario* può essere il nome vero di una creatura o di Wren. Dà un senso al titolo senza Cancelleria | Trama, Meccaniche | Alta | proposta |
+| I-65 | Ogni terra racconta la fuga in modo diverso e contraddittorio; la verità si ricostruisce | Rashomon (Kurosawa), Outer Wilds | Sette popoli, sette versioni del perché le creature sono uscite. Il giocatore le confronta (si lega a "voci a confronto" e ai "Versions" della pagina). Il vero motivo emerge alla fine | Trama, Meccaniche | Alta | proposta |
+| I-66 | Un antagonista con ragioni condivisibili: chi vuole il libro chiuso perché i villaggi sopravvivono solo così | Principessa Mononoke (Lady Eboshi) | Un popolo o una persona che ha pagato caro il ritorno delle creature e vuole richiuderle. Nessun cattivo assoluto; lo scontro è tra due cure diverse | Trama | Alta | proposta |
+| I-67 | La causa è interna: la prima pagina vuole riscrivere il mondo | Hollow Knight (il male nasce da dentro), Paradiso perduto | La "Pagina Uno" del Bestiario, la più antica, ha aperto le altre per uscire. Un antagonista fatto di inchiostro, non di istituzioni | Trama | Media | proposta |
+| I-68 | Classificare uccide il mito: ogni cattura rischia di imprigionare più del dovuto | Borges (l'enciclopedia cinese), Linneo | La Cancelleria diventa un'abitudine, non un'istituzione: il gesto di catalogare. Il giocatore ne è complice e può scegliere quando fermarsi. Coerente con D-037 sulle vie diverse | Trama, Meccaniche | Media | proposta |
+| I-69 | Il libro si legge ad alta voce a qualcuno che ascolta: il racconto cornice | La storia fantastica (cornice di lettura), Le mille e una notte | Alla sosta Wren legge a un ascoltatore (un bambino del villaggio); le sue reazioni cambiano il tono delle pagine. Si lega a I-41 e I-12 | Trama, Audio | Media | proposta |
+| I-70 | La fuga ricorre a intervalli e ha un rito di ritorno | Folklore europeo (la Caccia Selvaggia, Samhain), Mari Lwyd | Una "marea" di stagione: ogni tot anni le creature escono per rinnovare il mondo, e qualcuno l'ha anticipata. È compatibile con la direzione C del concept | Trama | Media | proposta |
+| I-71 | Il protagonista non è il padrone del libro, è un lettore | Neil Gaiman, Sandman (recupero di ciò che è fuggito), Inkheart | Wren non è l'erede né l'autore: è la persona giusta nel posto giusto. Evita la somiglianza con chi recupera le proprie cose | Trama | Alta | proposta |
+| I-72 | Costo emotivo del ritorno: ogni creatura riportata chiede una storia di Wren | Spiritfarer, Earthsea | Il libro prende un ricordo scelto da Wren per ogni Warden. Dà peso al finale ("il libro aperto") senza un sistema di punteggio | Trama, Narrativa | Media | proposta |
+
+Rischi di somiglianza per la trama: Inkheart (creature che escono dalla lettura ad alta voce) e Sandman (recupero di ciò che è sfuggito) sono i più vicini all'idea di base. La nostra lettura ad alta voce serve a riposare, non a far uscire le creature; la causa della fuga non è mai "qualcuno ha letto". Il Nulla de La storia infinita è il rischio di I-62.
+
+Opzioni per la Cancelleria, per la sessione Trama: (a) sparisce; (b) diventa un'abitudine di classificare (I-68); (c) resta come popolo che vuole richiudere il libro con buone ragioni (I-66).
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |

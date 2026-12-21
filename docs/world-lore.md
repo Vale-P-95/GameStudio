@@ -242,6 +242,7 @@ Fonte: `design/narrative/bibbia-narrativa.md`, "Come si vede una creatura: una f
 
 - Ogni creatura ha una sola forma, quella del mito, ed esce dal libro già intera.
 - I racconti servono a Wren e alla gente: dove trovarla, cosa teme, qual è il punto debole, come viverci accanto. Non cambiano la creatura.
+- **Sotto revisione:** il ruolo della Cancelleria non è approvato da Valerio (21 dicembre 2026). Alternative in `design/narrative/macrotrame-alternative.md`. Le due righe seguenti valgono solo come riferimento.
 - La Cancelleria non ha cambiato le creature: ha tagliato le pagine fino al solo pericolo e ha lasciato che la gente dimenticasse il resto. Per questo, uscite dal libro, fanno danni.
 - Il Redactor taglia altre righe e mette ad alcune creature un sigillo rosso (proposta della trama, da confermare): stesso aspetto, ma obbediscono a chi tiene il sigillo. Rompere il sigillo scioglie la correzione e dà inchiostro vivo.
 - Le righe nere restano solo sulla pagina del libro.
