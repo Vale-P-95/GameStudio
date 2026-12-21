@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CoatWear" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/coat_wear.gd" id="1_wear"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/wear/T_Wren_Wear_cedar_deep.png" id="2_col"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/wear/T_Wren_WearMask_cedar_deep.png" id="3_mask"]
+
+[resource]
+script = ExtResource("1_wear")
+id = &"wear_cedar_deep"
+land = "Cedar Deep"
+display_name = "Forest floor"
+description = "Dark forest-floor grime, cedar resin specks, bark dust on the shoulders."
+albedo = ExtResource("2_col")
+mask = ExtResource("3_mask")

@@ -21,6 +21,7 @@ var _family: OptionButton
 var _slots: Dictionary[WeaponPart.Slot, OptionButton] = {}
 var _graft_buttons: Array[OptionButton] = []
 var _outfit: OptionButton
+var _wear: OptionButton
 var _stats: Label
 var _note: Label
 var _turntable: Node3D
@@ -90,6 +91,8 @@ func _build_ui() -> void:
 		_graft_buttons.append(button)
 	_outfit = _option(column, "Coat")
 	_outfit.item_selected.connect(_on_outfit_selected)
+	_wear = _option(column, "Land wear")
+	_wear.item_selected.connect(_on_wear_selected)
 	_stats = _label(column, "")
 	_note = _label(column, "")
 	_note.add_theme_color_override("font_color", UiPalette.GRAPHITE)
@@ -185,6 +188,12 @@ func _refresh_all() -> void:
 		_outfit.add_item(look.display_name)
 	_outfit.select(model.outfits.find(model.outfit))
 	rig.apply_outfit(model.outfit)
+	_wear.clear()
+	_wear.add_item("(clean)")
+	for look in model.wears:
+		_wear.add_item("%s: %s" % [look.land, look.display_name])
+	_wear.select(model.wears.find(model.wear) + 1)
+	rig.apply_wear(model.wear)
 	refresh_preview()
 
 
@@ -222,6 +231,11 @@ func _on_graft_selected(index: int, socket: int) -> void:
 func _on_outfit_selected(index: int) -> void:
 	model.outfit = model.outfits[index]
 	rig.apply_outfit(model.outfit)
+
+
+func _on_wear_selected(index: int) -> void:
+	model.wear = model.wears[index - 1] if index > 0 else null
+	rig.apply_wear(model.wear)
 
 
 func _title(text: String) -> Label:
