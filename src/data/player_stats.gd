@@ -76,6 +76,8 @@ extends Resource
 ## Forward push during an attack's windup, metres per second.
 @export var attack_lunge: float = 2.5
 @export var sling_projectile_speed: float = 28.0
+## A light pressed this long after a dodge ends becomes the sweep (mossa 18).
+@export var dodge_attack_window: float = 0.25
 
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0
