@@ -84,6 +84,7 @@ const BOARDWALK_LIFT := 0.35
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
 @export var hodag_phase_2_enabled: bool = false
 
+var terrain_detail := "res://assets/art/environments/terrain/detail/terrain_marsh_detail.png"
 var layout: StillmereLayout
 var terrain: Terrain3D
 var player: Node3D
@@ -285,6 +286,7 @@ func _build_terrain() -> void:
 	terrain.material.set_shader_param("auto_base_texture", 1)
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
 	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
+	TerrainQuality.apply(terrain, terrain_detail, 0)
 
 
 ## Placeholder ground layers from the colour palette of the visual bible (section 4): sage
