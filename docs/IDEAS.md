@@ -92,20 +92,20 @@ Prima di adottare una riga di UI controlla la sezione HUD di `design/mechanics/m
 
 | ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
 | --- | --- | --- | --- | --- | --- | --- |
-| I-53 | Il patto è offrire la cosa giusta al momento giusto, con la creatura che reagisce | Pokémon Legends Arceus (offrire cibo), Monster Hunter | Il kappa non vuole un menu: vuole l'inchino al momento in cui apre il piatto d'acqua. Reazioni visibili, niente barra di simpatia | Meccaniche, Bestiario | Alta | proposta |
-| I-54 | Ogni creatura ambigua ha almeno due esiti veri, con conseguenze nel registro | The Witcher 3 (il Botchling: liberare o uccidere) | L'esito si decide dalla conoscenza accumulata e finisce nel registro di fatti. Coerente con "ogni creatura ha la sua via" | Bestiario, Narrativa | Alta | proposta |
-| I-55 | Un boss fa tre domande, una per fase, e l'ultima combina le prime due | Hollow Knight, Sekiro | Per Tarantasio: fase 1 lettura dei segnali, fase 2 uso del terreno, fase 3 le due insieme. Ogni fase insegna e verifica una sola abilità | Combattimento, Bestiario | Alta | proposta |
-| I-56 | Ogni creatura minore insegna un verbo che il Warden poi richiede | Monster Hunter (creature piccole che insegnano) | L'hodag insegna la parata, il kappa il patto, e il primo Warden chiede entrambe. Meno tutorial, più coerenza | Meccaniche, Bestiario | Alta | proposta |
-| I-57 | L'inseguimento è un puzzle di percorso, non di velocità | Pokémon Legends Arceus, Monster Hunter | Una creatura che fugge segue un percorso legato alle sue abitudini; chi ha studiato la intercetta. Lo studio ripaga | Meccaniche, IA | Media | proposta |
+| I-53 | Il patto è offrire la cosa giusta al momento giusto, con la creatura che reagisce | Pokémon Legends Arceus (offrire cibo), Monster Hunter | Il kappa non vuole un menu: vuole l'inchino al momento in cui apre il piatto d'acqua. Reazioni visibili, niente barra di simpatia | Meccaniche, Bestiario | Alta | accettata |
+| I-54 | Ogni creatura ambigua ha almeno due esiti veri, con conseguenze nel registro | The Witcher 3 (il Botchling: liberare o uccidere) | L'esito si decide dalla conoscenza accumulata e finisce nel registro di fatti. Coerente con "ogni creatura ha la sua via" | Bestiario, Narrativa | Alta | accettata |
+| I-55 | Un boss fa tre domande, una per fase, e l'ultima combina le prime due | Hollow Knight, Sekiro | Per Tarantasio: fase 1 lettura dei segnali, fase 2 uso del terreno, fase 3 le due insieme. Ogni fase insegna e verifica una sola abilità | Combattimento, Bestiario | Alta | accettata |
+| I-56 | Ogni creatura minore insegna un verbo che il Warden poi richiede | Monster Hunter (creature piccole che insegnano) | L'hodag insegna la parata, il kappa il patto, e il primo Warden chiede entrambe. Meno tutorial, più coerenza | Meccaniche, Bestiario | Alta | accettata (adattata) |
+| I-57 | L'inseguimento è un puzzle di percorso, non di velocità | Pokémon Legends Arceus, Monster Hunter | Una creatura che fugge segue un percorso legato alle sue abitudini; chi ha studiato la intercetta. Lo studio ripaga | Meccaniche, IA | Media | accettata |
 
 #### Progressione e motivazione senza livelli
 
 | ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
 | --- | --- | --- | --- | --- | --- | --- |
-| I-58 | Un pezzo d'arma si "scrive" con l'uso: dopo alcuni scontri guadagna una riga di storia e un tratto | Hades (reliquie che crescono), Monster Hunter | Non sono statistiche: un tratto leggibile (un innesto in più, un segno sul pezzo). Premia chi mantiene la stessa arma | Meccaniche | Media | proposta |
-| I-59 | Moneta scarsa con pochi acquisti importanti, ognuno una scelta | Hollow Knight (Geo), Dark Souls | Solo tre artigiani vendono, a prezzi alti; ogni acquisto va nel registro di fatti. Lo scopo è decidere, non accumulare | Meccaniche, Economia | Alta | proposta |
-| I-60 | Kit di caccia salvabili per creatura | Monster Hunter (assetti) | La pagina suggerisce un assetto (arma e Passage) in base agli appunti, e il giocatore lo salva. Riduce la fatica di cambiare equipaggiamento | UI/UX, Meccaniche | Alta | proposta |
-| I-61 | La pagina di Wren si scrive con lo stile di gioco | Disco Elysium (pensieri che si formano), Pyre | Studiare, combattere, fare patti lasciano righe diverse sulla pagina del protagonista: un'identità che cresce senza livelli. Si lega a I-35 | Meccaniche, Narrativa | Alta | proposta |
+| I-58 | Un pezzo d'arma si "scrive" con l'uso: dopo alcuni scontri guadagna una riga di storia e un tratto | Hades (reliquie che crescono), Monster Hunter | Non sono statistiche: un tratto leggibile (un innesto in più, un segno sul pezzo). Premia chi mantiene la stessa arma | Meccaniche | Media | accettata con modifica |
+| I-59 | Moneta scarsa con pochi acquisti importanti, ognuno una scelta | Hollow Knight (Geo), Dark Souls | Solo tre artigiani vendono, a prezzi alti; ogni acquisto va nel registro di fatti. Lo scopo è decidere, non accumulare | Meccaniche, Economia | Alta | accettata con modifica |
+| I-60 | Kit di caccia salvabili per creatura | Monster Hunter (assetti) | La pagina suggerisce un assetto (arma e Passage) in base agli appunti, e il giocatore lo salva. Riduce la fatica di cambiare equipaggiamento | UI/UX, Meccaniche | Alta | accettata |
+| I-61 | La pagina di Wren si scrive con lo stile di gioco | Disco Elysium (pensieri che si formano), Pyre | Studiare, combattere, fare patti lasciano righe diverse sulla pagina del protagonista: un'identità che cresce senza livelli. Si lega a I-35 | Meccaniche, Narrativa | Alta | accettata con modifica |
 
 ## Schede per gioco di riferimento
 
