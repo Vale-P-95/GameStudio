@@ -1,0 +1,9 @@
+id = "wren"
+name = "Wren"
+glb = "wren.glb"
+height_m = 1.70
+height_mode = "total"
+facing = "-Y"
+target_tris = 28000
+bake_res = 2048
+bake_samples = 8

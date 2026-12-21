@@ -76,6 +76,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-027 | 20/12/2026 | Crediti Higgsfield: al massimo 12 crediti per 8 tavole chiave, dopo il verdetto del test Blender | art-direction.md D5 | Superata il 20/12/2026: Valerio fornisce i crediti necessari; resta l'obbligo di stimarli prima di generare (CLAUDE.md) |
 | D-028 | 20/12/2026 | Pipeline delle creature: si parte da un concept o modello Higgsfield e si rifinisce a mano in Blender. Prima impressione di Valerio sul Bonnacon: la versione "base Higgsfield + rifinitura" è nettamente migliore | art-direction.md §6; confronto A/B (PR 63); pipeline `tools/creature_pipeline/` (PR 65, 69) | Approvata il 20/12/2026: base Hunyuan 3D v3 da Higgsfield più pipeline Blender a comando unico; più creature in parallelo su Higgsfield e 2-3 istanze Blender |
 | D-040 | 20/12/2026 | Scartata l'animazione a pose tenute come stile delle creature | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-18 | Approvata |
+| D-045 | 21/12/2026 | Aspetto di default di Wren: variante H (volto A, abiti E con cappotto a metà coscia aperto in pannelli, sciarpa di G, niente mantellina). Sostituisce cappotto lungo e maniche arrotolate della tavola 01 | [concept](../assets/art/concept/characters/wren/), scelta di Valerio sulla scheda di decisione e messaggio "Ok H." | Approvata |
 
 ### Regole (risposte di Valerio, 20/12/2026, "Ok per tutto")
 

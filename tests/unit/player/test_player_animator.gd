@@ -18,9 +18,9 @@ func test_actions_map_to_their_clips() -> void:
 	assert_str(String(PlayerAnimator.pick(Player.State.FORMULA, true, 0.0))).is_equal("formula")
 
 
-func test_every_clip_name_is_in_the_mannequin() -> void:
+func test_every_clip_name_is_in_the_wren_body() -> void:
 	var scene: PackedScene = load(
-		"res://assets/art/3d/characters/mannequin/char_mannequin_ual_v01.glb"
+		"res://assets/art/3d/characters/wren/char_wren_v01.glb"
 	)
 	var body := scene.instantiate()
 	var player: AnimationPlayer = body.find_children("*", "AnimationPlayer", true, false)[0]
