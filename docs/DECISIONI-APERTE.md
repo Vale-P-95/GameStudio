@@ -74,6 +74,9 @@
 | Hollow Plains | Haetae e qilin insieme solo se le prove sono diverse | Sì, già distinte | idem |
 | Cedar Deep | Una terra dura 110-125 minuti? Gli inkwell minori salvano? La tempesta cade qui o nella prima terra giocata? | Sì ai 110-125; inkwell minori solo come landmark | [cedar-deep-pacing.md](../design/levels/cedar-deep/cedar-deep-pacing.md) |
 | Ciclo giorno-notte | Nel gioco completo? (conflitto con D-032, solo scene scritte) | No, restare con i preset di scena | I-20 in [IDEAS.md](IDEAS.md) |
+| Cedar Deep | Tenere curupira e basajaun come incontri facoltativi (non sono nello script)? | Sì: il curupira insegna a non fidarsi delle voci, il basajaun lega la tempesta a una creatura che avvisa | [incontri-cedar-deep.md](../design/mechanics/incontri-cedar-deep.md) §4-5 |
+| Ḫumbaba | Resolve doppia rispetto alla tabella (1120 invece di 560) per i sette fuochi? | Sì: la forza resta la via lunga, il racconto la accorcia del 60% | idem §6 |
+| Ḫumbaba | Nome del Passage: *Keeper's ward* (protegge nel patto, spaventa nella forza)? | Sì | idem §6 |
 | Terra senza trama | Dove mettere un Custode "senza terra" | Riserva per le secondarie | [audit-coerenza.md](../design/bestiary/audit-coerenza.md) |
 
 ## 11. Lingua sorgente dei testi e lingue al lancio
