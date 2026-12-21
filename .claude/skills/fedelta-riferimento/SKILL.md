@@ -86,6 +86,13 @@ dalla mesh (facce connesse che stanno davanti al volto, verifica dopo con la ste
 rimasti prendono il colore dei capelli, mai quello della pelle; poi si proietta. Con `NON VALUTATO` (codice 2: puntatore
 LFS, fascia vuota) il controllo non è fatto: correggi l'ingresso e rilancia.
 
+**Testa dritta (regola emersa sul Basajaun, 21/12/2026).** Nella stessa anteprima guarda anche la geometria: naso e
+occhi modellati devono stare al centro della vista di fronte. Se la testa della base è girata rispetto al corpo (sul
+Basajaun di circa 35°), proiettare la vista frontale del concept dritta sposta il viso dipinto di lato: naso dipinto
+sulla guancia, capelli dipinti su mezzo viso. Misura l'angolo (la direzione fronte-naso rispetto all'asse del corpo) e
+proietta la vista frontale lungo la direzione vera del viso, o rigenera la base se la testa è troppo girata. Annota
+l'angolo misurato nel README della creatura.
+
 ### 4. Pipeline Blender
 
 `creature_pipeline.py` come sempre (prep, decimate, UV con la testa più densa, bake 4K, QA, export), poi
