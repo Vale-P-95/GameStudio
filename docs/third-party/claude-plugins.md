@@ -142,6 +142,17 @@ gratuito per l'uso normale).
 [ryoppippi/ccusage](https://github.com/ryoppippi/ccusage) (MIT). Legge i log locali di Claude Code e mostra token e costi
 per giorno, sessione e finestra di 5 ore: `npx ccusage@latest` (serve Node.js). Non tocca il progetto.
 
+## `stay-within-limits` (Builder.io, aggiunta il 21/12/2026)
+
+Fonte: [BuilderIO/skills](https://github.com/BuilderIO/skills) (`skills/stay-within-limits`), commit 575d037, licenza MIT
+(`.claude/skills/stay-within-limits/LICENSE`). Copiata senza modifiche.
+
+- **Cosa fa**: tiene il lavoro lungo o parallelo dentro il limite di 5 ore e quello settimanale: ondate di massimo 3
+  sessioni, controllo dell'uso tra un'ondata e l'altra, pausa al 95% e ripresa solo a finestra libera.
+- **Nel progetto**: applicata in [PIANO-CONSUMI.md](../PIANO-CONSUMI.md). Nelle sessioni cloud il comando `ccusage` non
+  funziona (legge i log locali): si usa lo stato del limite delle sessioni.
+- **Costo**: gratis.
+
 ## Comandi già inclusi in Claude Code
 
 `/context` (cosa occupa il contesto), `/usage` (quanto pesano skill, plugin e MCP, con suggerimenti),

@@ -31,9 +31,9 @@ La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill 
 | Test e QA | `godot-gdscript-headless-testing`, `smoke-check` | `qa-plan`, `test-helpers`, `regression-suite`, `playtest-report`, `bug-report`, `team-qa`, `webapp-testing` (prototipi web) | `docs/third-party/dev-tools.md` |
 | Audio | `audio-design` | `godot-audio`, `team-audio` | `design/art/art-direction.md` (tono) |
 | UI e UX | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review`, `team-ui`, `input-systems` | `design/ui-ux/` |
-| Coordinamento tra sessioni | `next-step`, `consistency-check` | `propagate-design-change`, `project-stage-detect`, `scope-check` | `docs/COORDINATION.md`, `docs/DECISIONS.md` |
+| Coordinamento tra sessioni | `next-step`, `consistency-check`, `stay-within-limits` (ondate di massimo 3 sessioni, stop al 95% del limite) | `propagate-design-change`, `project-stage-detect`, `scope-check` | `docs/COORDINATION.md`, `docs/DECISIONS.md` |
 | Ispirazioni da altri giochi | `analisi-giochi-riferimento` (procedura, scheda, anti-copia), `verifica-fonti`, `pacing-and-the-player-journey`, `game-bosses`, `godot-genre-open-world` (metodo) | `worldbuilding-and-lore`, `design-action-combat` | `docs/IDEAS.md` (registro delle idee: consultalo prima di lavorare sulla tua area) |
-| Produzione e piano | `next-step` | `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
+| Produzione e piano | `next-step` | `stay-within-limits` (consumi e limite di 5 ore, vedi [PIANO-CONSUMI.md](PIANO-CONSUMI.md)), `project-stage-detect`, `scope-check`, `cut`, `sprint-plan`, `sprint-status`, `estimate`, `milestone-review`, `gate-check`, `create-epics`, `create-stories`, `story-readiness`, `dev-story`, `story-done` | `docs/ROADMAP.md` |
 | Architettura e decisioni | `architecture-decision` (per ogni scelta tecnica) | `create-architecture`, `architecture-review`, `create-control-manifest`, `propagate-design-change`, `tech-debt` | `docs/decisions/`, `docs/architecture/` |
 | Prototipi | `prototype-fast` | `prototype`, `vertical-slice`, `game-loop` | `design/narrative/vertical-slice.md` |
 | Prestazioni | `performance-optimization` | `perf-profile`, `multithreading`, `blender-game-optimization`, `soak-test` | — |
@@ -133,6 +133,8 @@ Sono nel framework CCGS o nei pacchetti Blender e non erano in nessuna riga dell
 - **Controllo notturno di coerenza** (ID duplicati, file troncati, vecchi termini). Oggi è un elenco di comandi nel registro [ATTIVITA-NOTTE.md](ATTIVITA-NOTTE.md); uno script in `.claude/scripts/` lo renderebbe ripetibile.
 - **`art-bible`** (sessione art direction, 21/12/2026): non è stata eseguita perché richiede un brief di gioco che non esiste; manca un modello di brief che parta da `docs/pitch.md`.
 - **Traduzione dei testi di gioco** (italiano a inglese, con le voci dei personaggi): lo chiede il piano di localizzazione; la skill `localize` copre le stringhe, non la resa dei dialoghi.
+
+- **Misura dell'uso nelle sessioni cloud** (21/12/2026): `stay-within-limits` suggerisce `ccusage`, che legge i log locali e non funziona in cloud. Oggi il coordinatore legge lo stato del limite e il costo cumulato dai metadati delle sessioni; uno script che li riassuma per ondata renderebbe il controllo ripetibile.
 
 ## Manutenzione
 
