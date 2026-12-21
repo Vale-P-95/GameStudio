@@ -1,6 +1,6 @@
 # Riepilogo della notte per Valerio
 
-Aggiornato dalla sessione di coordinamento a ogni giro notturno. Ultimo aggiornamento: **21/12/2026, 05:50 UTC** (giro 3). Il registro dei controlli è in [ATTIVITA-NOTTE.md](ATTIVITA-NOTTE.md). Dalla mezzanotte e mezza sono state unite circa 80 pull request (dalla 109 alla 193).
+Aggiornato dalla sessione di coordinamento a ogni giro notturno. Ultimo aggiornamento: **21/12/2026, 06:00 UTC** (giro 3). Il registro dei controlli è in [ATTIVITA-NOTTE.md](ATTIVITA-NOTTE.md). Dalla mezzanotte e mezza sono state unite circa 80 pull request (dalla 109 alla 197).
 
 ## Cosa è stato unito, per area
 
