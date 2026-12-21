@@ -6,11 +6,11 @@
 extends Node
 
 const VIEWS := {
-	"top": [Vector3(0, 1500, 0), Vector3(0, 0, 0), 40.0],
-	"village": [Vector3(-160, 28, 150), Vector3(-215, 3, 85), 70.0],
-	"hodag": [Vector3(-380, 30, -120), Vector3(-425, 1, -178), 70.0],
-	"ford": [Vector3(-20, 22, 392), Vector3(20, 0, 350), 70.0],
-	"hollow": [Vector3(-190, 60, 60), Vector3(60, 0, -20), 70.0],
+	"top": [Vector3(0, 1500, 0), Vector3(0, 0, 0), 40.0, "overcast"],
+	"village": [Vector3(-160, 28, 150), Vector3(-215, 3, 85), 70.0, "dawn_fog"],
+	"hodag": [Vector3(-380, 30, -120), Vector3(-425, 1, -178), 70.0, "morning_hodag"],
+	"ford": [Vector3(-20, 22, 392), Vector3(20, 0, 350), 70.0, "sunset_ford"],
+	"hollow": [Vector3(-190, 60, 60), Vector3(60, 0, -20), 70.0, "tarantasio"],
 }
 
 
@@ -35,6 +35,7 @@ func _ready() -> void:
 		var view: Array = VIEWS[view_name]
 		camera.fov = view[2]
 		var env: Environment = (world.get_node("WorldEnvironment") as WorldEnvironment).environment
+		world.lighting.apply(view[3], world.sun, env)
 		env.fog_enabled = view_name != "top"
 		camera.global_position = view[0]
 		camera.look_at(view[1], Vector3.FORWARD if view_name == "top" else Vector3.UP)

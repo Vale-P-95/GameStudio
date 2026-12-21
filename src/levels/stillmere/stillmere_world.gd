@@ -6,8 +6,17 @@
 class_name StillmereWorld
 extends Node3D
 
+## A scene trigger was entered for the first time (the id is the dialogue title).
+signal scene_triggered(scene_id: String)
+
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
+const LAYER_PLAYER_BODY := 2
+const TERRAIN_TEXTURE_SIZE := 64
+## Slope (0-1) above which the auto shader shows the hill layer.
+const TERRAIN_AUTO_SLOPE := 1.0
+## A scene trigger is never smaller than this (m).
+const TRIGGER_MIN_RADIUS := 4.0
 ## Terrain3D collision mode "Dynamic / Game" (the addon exposes no named constant).
 const COLLISION_DYNAMIC_GAME := 1
 
@@ -40,13 +49,21 @@ const BOARDWALK_LIFT := 0.35
 @export var spawn_poi: String = "S01"
 @export var with_player: bool = true
 @export var show_poi_labels: bool = true
+## Light preset applied at the start (see data/stillmere_light_presets.json).
+@export var start_preset: String = "dawn_fog"
+## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
+@export var hodag_phase_2_enabled: bool = false
 
 var layout: StillmereLayout
 var terrain: Terrain3D
 var player: Node3D
 var arena_state: StillmereArenaState
+var lighting: StillmereLighting
+var sun: DirectionalLight3D
+var environment: Environment
 
 var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
+var _fired_triggers: Dictionary[String, bool] = {}
 
 
 func _ready() -> void:
@@ -67,8 +84,23 @@ func _ready() -> void:
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
+	_build_placeholders()
+	_build_triggers()
+	lighting = StillmereLighting.load_file()
+	if lighting != null:
+		lighting.apply(start_preset, sun, environment)
 	if with_player:
 		_spawn_player()
+
+
+func _physics_process(_delta: float) -> void:
+	if player == null or terrain == null:
+		return
+	var depth := (
+		layout.water_level() - height_at(player.global_position.x, player.global_position.z)
+	)
+	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
+	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 
 
 ## Terrain height at a world position, from Terrain3D.
@@ -91,11 +123,12 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.72, 0.74, 0.7)
 	env.fog_density = 0.0016
+	environment = env
 	var world_env := WorldEnvironment.new()
 	world_env.name = "WorldEnvironment"
 	world_env.environment = env
 	add_child(world_env)
-	var sun := DirectionalLight3D.new()
+	sun = DirectionalLight3D.new()
 	sun.name = "Sun"
 	sun.rotation_degrees = Vector3(-50.0, -35.0, 0.0)
 	sun.shadow_enabled = true
@@ -110,8 +143,12 @@ func _build_terrain() -> void:
 	terrain.region_size = Terrain3D.SIZE_256
 	terrain.vertex_spacing = 1.0
 	# Blockout: no texture layers yet, but a real renderer needs an assets list and a material.
-	terrain.assets = Terrain3DAssets.new()
+	terrain.assets = _make_terrain_assets()
 	terrain.material = Terrain3DMaterial.new()
+	terrain.material.auto_shader_enabled = true
+	terrain.material.set_shader_param("auto_base_texture", 0)
+	terrain.material.set_shader_param("auto_overlay_texture", 1)
+	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
 	add_child(terrain)
 	var half := layout.terrain_size() / 2.0
 	var size := int(layout.terrain_size())
@@ -123,6 +160,36 @@ func _build_terrain() -> void:
 	)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
+
+
+## Placeholder ground layers from the colour palette of the visual bible (section 4): sage
+## grass for the flat marsh, ochre earth where the slope is steep, dark mud for the banks.
+func _make_terrain_assets() -> Terrain3DAssets:
+	var assets := Terrain3DAssets.new()
+	var layers := [
+		["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]
+	]
+	for i in layers.size():
+		var asset := Terrain3DTextureAsset.new()
+		asset.name = layers[i][0]
+		asset.albedo_texture = _flat_texture(layers[i][1], true)
+		asset.normal_texture = _flat_texture(Color(0.5, 0.5, 1.0), false)
+		asset.uv_scale = 0.05
+		assets.set_texture_asset(i, asset)
+	return assets
+
+
+func _flat_texture(color: Color, noisy: bool) -> ImageTexture:
+	var image := Image.create(TERRAIN_TEXTURE_SIZE, TERRAIN_TEXTURE_SIZE, true, Image.FORMAT_RGBA8)
+	image.fill(color)
+	if noisy:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(color.to_html())
+		for y in TERRAIN_TEXTURE_SIZE:
+			for x in TERRAIN_TEXTURE_SIZE:
+				image.set_pixel(x, y, color.lightened(rng.randf_range(-0.06, 0.06)))
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
 
 
 func _build_water() -> void:
@@ -515,6 +582,65 @@ func _add_fever_zone(parent: Node3D, reed: Dictionary) -> void:
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	area.add_child(instance)
 	parent.add_child(area)
+
+
+## One Area3D per scene (dialogue title) at its POI: fires once when the player enters.
+func _build_triggers() -> void:
+	var root := Node3D.new()
+	root.name = "SceneTriggers"
+	add_child(root)
+	for entry: Dictionary in layout.pois():
+		for scene_id: String in entry["dialogue"]:
+			var area := Area3D.new()
+			area.name = scene_id
+			area.add_to_group("scene_trigger")
+			area.collision_layer = 0
+			area.collision_mask = LAYER_PLAYER_BODY
+			area.position = Vector3(float(entry["x"]), float(entry["y"]) + 1.0, float(entry["z"]))
+			var shape := SphereShape3D.new()
+			shape.radius = maxf(float(entry["r"]) * 0.8, TRIGGER_MIN_RADIUS)
+			var collider := CollisionShape3D.new()
+			collider.shape = shape
+			area.add_child(collider)
+			area.body_entered.connect(_on_trigger_entered.bind(scene_id))
+			root.add_child(area)
+
+
+func _on_trigger_entered(body: Node3D, scene_id: String) -> void:
+	if body != player or _fired_triggers.has(scene_id):
+		return
+	_fired_triggers[scene_id] = true
+	var preset := lighting.preset_for_scene(scene_id) if lighting != null else ""
+	if preset != "":
+		lighting.apply(preset, sun, environment)
+	scene_triggered.emit(scene_id)
+
+
+## Boxes at the size of the bestiary sheets, standing where each creature will be.
+func _build_placeholders() -> void:
+	var root := Node3D.new()
+	root.name = "CreaturePlaceholders"
+	add_child(root)
+	var hodag := layout.arena("hodag")
+	var kappa := layout.arena("kappa")
+	var tara := layout.arena("tarantasio")
+	var specs := [
+		["hodag", hodag["lair"], Vector3(2.0, 2.0, 4.0)],
+		["kappa", kappa["kappa_spot"], Vector3(0.8, 1.1, 0.8)],
+		["tarantasio", tara["center"], Vector3(4.0, 3.0, 18.0)],
+	]
+	for spec: Array in specs:
+		var at: Array = spec[1]
+		var size: Vector3 = spec[2]
+		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
+		pos.y = maxf(height_at(pos.x, pos.z), layout.water_level()) + size.y * 0.5
+		var node := _add_solid(
+			root, "%sPlaceholder" % spec[0], pos, size, Color(0.7, 0.2, 0.2, 1.0)
+		)
+		node.add_to_group("creature_placeholder")
+		node.set_meta("creature_id", spec[0])
+		if spec[0] == "hodag":
+			node.set_meta("phase_2_enabled", hodag_phase_2_enabled)
 
 
 func _spawn_player() -> void:

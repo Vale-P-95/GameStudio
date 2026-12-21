@@ -500,7 +500,7 @@
    "id": "S08f",
    "creature": "kappa",
    "x": 46,
-   "y": -0.9,
+   "y": -0.12,
    "z": 304,
    "r": 7,
    "states": {
@@ -550,7 +550,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Primo ponte sul torrente Slow; da qui si vede il bagliore del villaggio",
-   "y": -0.9
+   "y": -0.12
   },
   {
    "id": "S03",
@@ -568,6 +568,25 @@
    ],
    "note": "Avviso incollato su avvisi piu vecchi",
    "y": 1.7
+  },
+  {
+   "id": "S03b",
+   "name": "Road Page Stop",
+   "zone": "Approach",
+   "phase": "S",
+   "kind": "quest",
+   "x": -180,
+   "z": 280,
+   "r": 10,
+   "quests": [
+    "M-01"
+   ],
+   "dialogue": [
+    "s1_road_page"
+   ],
+   "lore": [],
+   "note": "Sosta sulla strada: Wren apre il quaderno e legge la prima pagina (onboarding dei 15 minuti)",
+   "y": 1.69
   },
   {
    "id": "S04a",
@@ -1251,7 +1270,7 @@
     "Black spring in the Slow"
    ],
    "note": "Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio",
-   "y": -0.9
+   "y": -0.12
   },
   {
    "id": "S10i",
