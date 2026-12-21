@@ -70,7 +70,8 @@ L'arma di riferimento è l'asta con la build migliore attesa per la terra, presa
 
 Come si legge la tabella:
 
-- **Ink %**: quanta vita toglie la mossa.
+- **Ink %**: quanta vita toglie la mossa senza mantello.
+- **mant.%**: quanta ne toglie con il mantello del grado atteso nella terra (1 a Stillmere, 2 a Cedar Deep) e la fodera migliore per quella mossa ([armi-oggetti-valuta.md](armi-oggetti-valuta.md) §13). Le soglie valgono anche senza mantello, perché il mantello si può non aggiornare.
 - **colpi**: quanti colpi uguali fanno sbiadire Wren.
 - **difesa**: la stamina che costa la difesa giusta.
 - **punizione**: cosa entra nella finestra di recupero meno 0,35 s di reazione, cioè colpi leggeri o un pesante.
@@ -141,7 +142,7 @@ Nessuna osservazione: tutte le regole rispettate.
 
 ### Cosa dicono i numeri
 
-- **Nessun colpo decide lo scontro.** Il colpo più forte è la beach charge di Tarantasio, al 30% dell'Ink, sul limite. Ogni attacco chiede almeno 4 colpi per far sbiadire Wren.
+- **Nessun colpo decide lo scontro.** Il colpo più forte è la beach charge di Tarantasio, al 30% dell'Ink, sul limite. Ogni attacco chiede almeno 4 colpi per far sbiadire Wren. Il mantello conta poco nelle prime terre, ed è voluto: a Stillmere toglie solo metà del fiato di febbre (con la fodera di corteccia), a Cedar Deep il 6% di ogni colpo. Pesa dalla quarta terra in poi, quando i colpi dei Warden crescono.
 - **Difendersi non svuota mai la stamina.** Con la sola difesa la stamina non scende sotto 45 in nessuna catena. Punire ogni finestra la porta a 17-20: resta margine per una schivata, non per due. È la tensione voluta: chi attacca sempre deve scegliere quando fermarsi.
 - **Il colpo pesante è la punizione migliore quasi sempre.** Tutte le mosse dei due boss lasciano una finestra abbastanza lunga per un pesante (0,49 s), tranne il manrovescio di Ḫumbaba, che vale un colpo leggero. Così i boss insegnano a caricare il pesante nel recupero.
 - **Il ritmo reale è un terzo di quello perfetto.** Con punizioni perfette Tarantasio dura circa 1,8 minuti e i sette fuochi circa 3,6. Nello scontro vero il modello degli incontri conta 1,5 e 1,6 di Resolve al secondo, il 31-34% del teorico: un giocatore medio usa una finestra su tre. Il controllo chiede che il rapporto resti tra il 25% e il 60%.
@@ -171,4 +172,4 @@ Nessuna osservazione: tutte le regole rispettate.
 ## 7. Cosa resta da fare
 
 - **Prototipo**: misurare nel gioco il tempo reale degli scontri e correggere `effective_dps` con il dato vero; il controllo dirà subito se il rapporto col teorico esce dalla fascia.
-- **Meccaniche** (io): il mantello rilegato non è ancora nel conto. Quando avrà i suoi numeri, entra come riduzione del danno nella colonna Ink %.
+- **Prototipo**: applicare la riduzione del mantello nel `Hurtbox` di Wren con la stessa formula del catalogo.
