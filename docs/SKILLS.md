@@ -109,6 +109,31 @@ Per un lavoro grande che tocca più ruoli, usa la skill `team-*` della disciplin
 - **Generi diversi dal nostro**: `card-game`, `fps-shooter`, `platformer`, `puzzle`, `roguelike`, `tower-defense`, `visual-novel`, `game-jam`.
 - **Nomi vecchi** che rimandano ad altre skill: `help` (ora `next-step`), `settings` (ora `project-settings`), `changelog` (ora `write-changelog`).
 
+## Altre skill installate non ancora in tabella
+
+Sono nel framework CCGS o nei pacchetti Blender e non erano in nessuna riga della mappa. Usale quando il compito le richiama.
+
+| Skill | Quando |
+|---|---|
+| `start`, `onboard`, `adopt` | Prima sessione, nuovo contributore, controllo di un lavoro già avviato |
+| `brainstorm` | Cercare o cambiare un'idea di gioco |
+| `setup-engine` | Cambiare o aggiornare la versione di Godot (D-001: restare sulla 4.7.x) |
+| `review-all-gdds`, `content-audit` | Controllo incrociato tra GDD, o tra contenuti pianificati e fatti |
+| `bug-triage`, `test-setup`, `test-evidence-review`, `test-flakiness` | Gestione di bug e test |
+| `security-audit` | Prima di una build pubblica (salvataggi, input) |
+| `retrospective` | Fine di uno sprint o di una tornata di lavoro |
+| `reverse-document` | Scrivere un documento a partire dal codice |
+| `skill-test`, `skill-improve` | Controllare o migliorare una skill |
+| `engine-guide` | Confronti tra motori (il motore è deciso: Godot) |
+| `blender-addon-development`, `blender-simulation` | Add-on per Blender, tessuti e simulazioni (non servono allo slice) |
+
+## Skill mancanti segnalate
+
+- **Coordinamento tra sessioni.** Nessuna skill dice come tenere coerenti i documenti di più sessioni. Per ora la funzione la svolge [COORDINATION.md](COORDINATION.md); se serve ripeterla spesso conviene trasformarla in una skill.
+- **Controllo notturno di coerenza** (ID duplicati, file troncati, vecchi termini). Oggi è un elenco di comandi nel registro [ATTIVITA-NOTTE.md](ATTIVITA-NOTTE.md); uno script in `.claude/scripts/` lo renderebbe ripetibile.
+- **`art-bible`** (sessione art direction, 21/12/2026): non è stata eseguita perché richiede un brief di gioco che non esiste; manca un modello di brief che parta da `docs/pitch.md`.
+- **Traduzione dei testi di gioco** (italiano a inglese, con le voci dei personaggi): lo chiede il piano di localizzazione; la skill `localize` copre le stringhe, non la resa dei dialoghi.
+
 ## Manutenzione
 
 Quando si aggiunge o si rimuove una skill, aggiorna questa mappa nella stessa pull request.
