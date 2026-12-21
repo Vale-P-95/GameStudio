@@ -7,6 +7,8 @@ const DEFAULT_PATH := "res://src/levels/stillmere/data/stillmere_light_presets.j
 
 var presets: Dictionary = {}
 var scene_presets: Dictionary = {}
+## Sky, water, mist and light shafts of the land (StorybookAtmosphere); empty when absent.
+var atmosphere: Dictionary = {}
 
 
 ## Loads the preset file. Returns null when it is missing or not valid JSON.
@@ -19,6 +21,7 @@ static func load_file(path: String = DEFAULT_PATH) -> StillmereLighting:
 	var lighting := StillmereLighting.new()
 	lighting.presets = parsed["presets"]
 	lighting.scene_presets = parsed["scene_presets"]
+	lighting.atmosphere = parsed.get("atmosphere", {})
 	return lighting
 
 

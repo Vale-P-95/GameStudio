@@ -130,6 +130,14 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - The Sink: acqua torbida `#4A5040`, strisce giallastre in superficie.
 - Nebbia = luce: la profondità del livello si legge soprattutto dalla nebbia; tenerne sempre una fascia bassa sul lago.
 
+**Realizzazione (D-053, 21/12/2026).** Tutto in `src/levels/atmosphere/storybook_atmosphere.gd` e negli shader `assets/art/shaders/storybook_{sky,water,mist,light_shaft}.gdshader`; i valori per terra stanno nel blocco `atmosphere` del file dei preset di luce.
+
+- **Cielo:** gradiente zenit-orizzonte, alone del sole e due strati di nuvole a tre toni proiettati su una cupola piatta. Ogni preset può fissare `sky_top`, `sky_horizon`, `cloud_coverage` e `cloud_light`; se non li ha, i colori si ricavano da nebbia e ambiente. La nebbia vela il cielo solo al 30% (`fog_sky_affect`). Radiance a 64 px aggiornata in modo incrementale; nel passaggio della radiance le nuvole stanno ferme.
+- **Acqua:** tipi `lake`, `ford`, `sink` e `river` con i colori di questa sezione. Riflesso: radiance del cielo più una ReflectionProbe `UPDATE_ONCE` sul villaggio (−190, 6, 70; 180×44×180 m).
+- **Nebbia bassa:** 40 carte verticali (34×7 m) sparse sull'ellisse del lago; svaniscono dove toccano il terreno e vicino alla camera, e oltre 260 m spariscono.
+- **Cedar Deep:** raggi di luce dorati `#E8C468` (coni additivi inclinati lungo il sole, 2 per POI) e nebbia a terra (2 carte per POI). Nessun cielo da curare: si vede poco.
+- **Costo stimato sulla GTX 1660 Super:** 1-1,5 ms a 1080p in tutto, **da misurare sul PC**. Prova: `production/qa/evidence/atmosphere/` (render software in Compatibility, non rappresentativo del Forward+).
+
 ## 8. Inchiostro e segnali (VFX)
 
 - **Inchiostro vivo:** nero `#14110F` con bordo caldo e piccole gocce, colata lenta; sorgenti d'inchiostro (D-042): pozze lucide ferme con un anello d'oro sottile.
