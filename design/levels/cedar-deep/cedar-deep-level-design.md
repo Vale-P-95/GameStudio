@@ -1,0 +1,227 @@
+# Cedar Deep: design del livello
+
+*Capitolo 5, "Il guardiano dei cedri". Proposta di level design, 21 dicembre 2026. Scritta dalla sessione Level design con la stessa struttura di Stillmere. Fonti: `design/narrative/act2-cedar-deep-script.md`, `regioni-e-creature.md` (Cedar Deep, Ḫumbaba), `design/levels/cedar-deep/cedar-deep-pacing.md` (proposta della sessione Ispirazioni, ripresa qui), `design/mechanics/meccaniche-di-gioco.md`, `docs/quest-registry.md` (M-05, S-BO1..S-BO3), D-042 (sorgenti), D-046 (una sola forma per creatura).*
+
+**Skill usate:** `level-design` (metriche, pacing come dati, soft-lock), `godot-genre-open-world` (densità di POI: nessun punto del percorso critico a più di 30 s da un POI), `quest-narrative-coherence` (controllo con registro e lore), `pacing-and-the-player-journey` (curva tensione-riposo del capitolo), `godot-scene-management` (struttura delle scene e delle zone).
+
+**File:** `gen_layout.py` (fonte unica), `cedar_deep_layout.json`, `cedar_deep_map.svg/.png`, `cedar_deep_arenas.svg/.png`, `cedar_deep_height_preview.png`. L'R16 (`cedar_deep_height.r16`, 1024 × 1024, 2 MB) si rigenera con lo script e non è nel repository.
+
+---
+
+## 1. Concept
+
+### 1.1 Idea in una frase
+Una foresta di cedri che sale da un cantiere a un bosco sacro: più si sale, più gli alberi sono grandi e più il suono si ritira, fino a un guardiano che non è un mostro ma uno che non sa smettere.
+
+### 1.2 Tema, emozione, leggibilità
+- **Tema:** il dovere scambiato per ferocia. Il livello lo mostra con lo spazio: il cantiere è aperto, rumoroso e pieno di conti; il bosco sacro è chiuso, silenzioso e pieno di alberi più larghi di una casa.
+- **Emozione.** Capitolo 5: competenza nuova (Annotate), poi dubbio (la pagina dice "terribile" ma i morti stanno tutti ai grandi cedri), poi rispetto. Non è una caccia: è una prova.
+- **Regola di leggibilità.** Luce che scende con la salita: il basso è verde e pieno di luce, il bosco sacro è quasi buio con i sette fuochi come unici punti caldi. Le sorgenti d'inchiostro sono pozze nere con bordo dorato, sempre visibili (I-14, I-28).
+- **Nessun nemico a caso.** Combattimento solo nell'arena della vedetta (5.5) e nella via FORZA (sette fuochi). Il labirinto del leshy, la squonk e il guardiano nella via PATTO non si combattono.
+
+### 1.3 Struttura
+Una **valle che sale** da sud a nord, 1024 × 1024 m (4 × 4 regioni da 256 m), con il fiume Cedar Run al centro e pareti che chiudono i lati. Un asse principale (il cantiere, il labirinto, il campo, la cresta, i cedri) e tre rami facoltativi (volpe a ovest, basajaun a est, mapinguari a sud-est).
+
+Tratti del percorso critico, via PATTO (lunghezze in `cedar_deep_layout.json`):
+
+| Tratto | Scene | Lunghezza | Salita | Pendenza max |
+| --- | --- | --- | --- | --- |
+| 1 | A1 rifugio, 5.1 cantiere | 186 m | 5 m | 7° |
+| 2 | A2 tempesta, 5.2 labirinto | 180 m | 14 m | 13° |
+| 3 | 5.3 Squonk Glen | 238 m | 33 m | 15° |
+| 4 | 5.4 campo dei boscaioli | 254 m | 16 m | 31° |
+| 5 | 5.5 Watch Ridge | 262 m | 29 m | 18° |
+| 6 | 5.6 Hunter's Hollow e avvicinamento | 236 m | 5 m | 6° |
+| 7 | 5.7 ritorno al cantiere, 5.8 patto | 730 m (ritorno incluso, poi di nuovo all'andata) | 8 m | 23° |
+
+Totale **2086 m** (2816 m con il secondo viaggio ai cedri della via PATTO). A 4,5 m/s sono 8-10 minuti di sola camminata su 110-125 minuti di terra: il resto è scena, studio e combattimento, come nel pacing. Il giocatore passa per tutte le terre con lo stesso passo: una terra dell'atto II dura più di una della vertical slice perché ha meno strada e più scene.
+
+### 1.4 Ritmo (ripreso da `cedar-deep-pacing.md`)
+
+| Momento | Scena | POI | Tensione | Min. | Spazio |
+| --- | --- | --- | --- | --- | --- |
+| 1 | A1 il rifugio | C02a | 1 | 6 | Rifugio, riposo R1 |
+| 2 | 5.1 il signore del bosco | C03a, C03b | 2 | 8 | Cantiere, hub |
+| 3 | A2 la tempesta | C04a | 3 | 5 | Strada, solo ambiente |
+| 4 | 5.2 camminare in tondo | C04b-C04j | 2 | 15 | Anello del leshy |
+| 5 | 5.3 le lacrime nel sacco | C05a, C05b | 2 | 8 | Radura, riposo emotivo |
+| 6 | 5.4 i vecchi boscaioli | C06a | 1-2 | 10 | Campo, R2, Annotate |
+| 7 | 5.5 la vedetta | C07e | **4** | 12 | Watch Ridge (arena) |
+| 8 | riposo dopo il picco | C08a | 1 | 4 | Hunter's Hollow, R3 |
+| 9 | 5.6 davanti al guardiano | C09a | **4-5** | 10 | Avvicinamento in silenzio, linea d'ascia |
+| 10 | PATTO 5.7, 5.8 | C03b, C09b | 3, **5** | 10, 8 | Cantiere, poi sorgente maggiore |
+| 10 | FORZA 5.9 | C09a, fuochi F1-F7 | **5** | 20 | Sette fuochi con micro-riposi |
+| 11 | 5.10 sera al rifugio | C02a | 1 | 6 | Rifugio, riposo R1 |
+
+Regole controllate sul diagramma: si apre con riposo e dialogo (insegnamento); nessun intervallo oltre 12 minuti senza un beat a tensione ≤ 2; un riposo entro 5 minuti da ogni picco (R3 dopo 5.5, lettura al cantiere dopo 5.6); prima del climax c'è sempre una sosta (R3 o il cantiere); la tempesta sta nel tratto 2, lontana dai picchi (proposta 5 del pacing).
+
+---
+
+## 2. Mappa
+
+### 2.1 Zone
+
+| Zona | Centro | Funzione |
+| --- | --- | --- |
+| Approach / Refuge | (-100, 470) / (-150, 440) | Ingresso, A1 e 5.10, riposo R1 |
+| Timber Yard | (-40, 380), raggio 40 | Hub: Lord Fell, conti, riposo R4, lettura ad alta voce (5.7) |
+| Lower Forest (leshy) | (-190, 250), anello r 120 | Labirinto, storm road |
+| Squonk Glen | (-290, 210) | Radura delle lacrime |
+| Old Cutters' Camp | (-60, 120) | Annotate, R2, scivolo dei tronchi |
+| Watchman's Path / Watch Ridge | da (-20, 75) a (85, -95) | Salita, ponti di corda, arena del sasabonsam |
+| Hunter's Hollow / Dark Approach | (30, -205) → (-20, -300) | R3 e avvicinamento di circa 220 m |
+| Great Cedars | (-20, -300), raggio 150 | Plateau del guardiano, sette fuochi, sorgente maggiore |
+| Cedar Run | fiume da (-30, -330) a (140, 500) | Spina della valle, ritorno PATTO |
+| Rami facoltativi | ovest (-385, -125), est (330, 100), sud-est (290, 300) | Volpe a nove code (S-BO3), basajaun, curupira, mapinguari (riservato) |
+
+### 2.2 Landmark (senza minimappa)
+- **I grandi cedri** si vedono dal cantiere sopra le cime (i tronchi come case, la chioma sopra la nebbia): la direzione è sempre "nord e in su".
+- **Il fiume Cedar Run**: l'acqua scorre sempre verso il cantiere, quindi controcorrente si arriva ai cedri.
+- **Il cedro caduto (C10e)** sul ritorno e **le tre sorgenti minori** (C10b, C10c, C10d) come pozze nere con bordo dorato, una a ogni terzo della salita.
+- **I sette fuochi** dalla cima del Hunter's Hollow (C08b): punti caldi nel buio.
+
+### 2.3 Soft gating con i poteri
+Nessun potere è richiesto sul percorso critico. I poteri aprono solo ciò che è facoltativo:
+- **Scivolo dei tronchi** (C06d → cantiere): discesa a senso unico, si apre dall'alto, riduce il ritorno al cantiere.
+- **Tracciamento** (uomo selvatico): evidenzia le piste facoltative (basajaun, volpe, curupira).
+- **Bellow** (hodag): scaccia gli stormi lungo la salita (sciami di calabroni sul sentiero della cresta).
+- **Passo del leshy** (si guadagna qui, S-BO2): non serve in questa terra.
+- Il **guado a pietre** sul Cedar Run (C10a) è la scorciatoia del ritorno, praticabile anche a piedi.
+
+### 2.4 Punti di riposo (lettura = salvataggio)
+
+| Id | Dove | Quando |
+| --- | --- | --- |
+| R1 | Refuge (C02a) | Apre e chiude la terra (A1, 5.10) |
+| R4 | Fuoco del cantiere (C03c) | Dopo 5.1, e per la lettura di 5.7 |
+| R2 | Campo dei boscaioli (C06b) | Dopo 5.4, prima della salita |
+| R3 | Hunter's Hollow (C08a) | Dopo il picco di 5.5, prima del guardiano |
+
+Viaggio rapido solo tra riposi già letti.
+
+---
+
+## 3. Punti di interesse, scene e quest
+
+48 POI nel JSON (`phase L` nel capitolo, `F` riservati). Elenco ragionato (id e dialoghi sono quelli dello script):
+
+### 3.1 Refuge e Timber Yard
+- **C02a Refuge**: `a1_refuge`, `c5_rest`. **C02b** appunti sul muro, facoltativo.
+- **C03a Timber Yard**: hub con Lord Fell (`c5_lord_fell`); **C03b** tavolo del signore, dove si legge ad alta voce (`c5_yard_reading`, PATTO 5.7); **C03d** file di cedri abbattuti (scala di ciò che è in gioco); **C03e** conti dei morti; **C03c** fuoco R4.
+
+### 3.2 Lower Forest: il labirinto del leshy (5.2)
+Anello di 735 m con **sei indizi** (C04d-C04i) a distanza regolare (circa 120 m, cioè uno ogni 25-30 s di giro) e un nuovo indizio ogni 90 s di permanenza (proposta 2 del pacing): un segno d'ascia, un cappotto rovesciato, muschio al contrario, un ceppo senza ombra, voci dei boscaioli, sale. Si esce dopo l'offerta al ceppo di pane e sale (C04c) o rovesciando il cappotto (S-BO2). **C04b** moglie del boscaiolo (`c5_leshy_wife`); **C04a** tratto della tempesta A2 (`a2_storm`). Il labirinto non ha nemici e non è un muro: l'uscita C04j si apre in modo leggibile.
+
+### 3.3 Squonk Glen (5.3) e campo dei boscaioli (5.4)
+**C05a** `c5_squonk`, **C05b** il sacco (S-BO1). **C06a** `c5_old_cutters` (Annotate), **C06b** R2, **C06c** sorgente del campo, **C06d** scivolo.
+
+### 3.4 Watchman's Path e Watch Ridge (5.5)
+Salita con due ponti di corda (C07a, C07d) e una superficie segnata da arrampicare (C07b): è il solo punto dove il mondo marca l'arrampicata. **C07c** giovane boscaiolo (`c5_sasabonsam_warning`), **C07e** arena (`c5_sasabonsam_after`), **C07f** ramo basso.
+
+### 3.5 Hunter's Hollow, avvicinamento e Great Cedars (5.6-5.9)
+**C08a** R3. **C08b** vista dei sette fuochi, **C08c** linea d'ascia (la prova si fa qui). **C09a** Ḫumbaba (`c5_humbaba`), **C09b** sorgente maggiore sotto le radici (5.6, 5.8), **C09c** pietra dei sette splendori. **C10f Undici cumuli** (risposta alla domanda di 5.1: tutti i morti sono ai grandi cedri, non al margine) e **C10e** cedro caduto, sul ritorno.
+
+### 3.6 Facoltativi
+**C11a** altare della volpe (S-BO3), **C11b** rifugio del basajaun (avvisa della tempesta), **C11c** tana del curupira; **F01-F03** riservati (mapinguari, corte della volpe, passo verso le altre terre).
+
+### 3.7 Missioni nel livello
+
+| Missione | Dove | Note di livello |
+| --- | --- | --- |
+| M-05 Il guardiano dei cedri | tutto l'asse | Prerequisito M-04: vedi conflitti |
+| S-BO1 Lacrime nel sacco | C05a, C05b | Riposo emotivo, nessun combattimento |
+| S-BO2 L'offerta al leshy | C04b, C04c | Passo del leshy (da non usare qui) |
+| S-BO3 La perla della volpe | C11a | Sulla pista della volpe, a ovest |
+
+---
+
+## 4. Arene (vedi `cedar_deep_arenas.png`)
+
+### 4.1 Il labirinto del leshy (C04c)
+Anello di 120 m di raggio, 735 m di circonferenza. Bosco fitto con una sola regola: **ogni 90 secondi compare un indizio nuovo**. L'uscita è visibile solo da vicino. Il giocatore non combatte, ma il labirinto deve essere leggibile come spazio: cinque o sei sentieri che tornano indietro, nessun vicolo cieco senza un segno.
+
+### 4.2 Watch Ridge: il sasabonsam (C07e)
+| Voce | Valore |
+| --- | --- |
+| Centro | (85, -95), ellisse 110 × 90 m |
+| Cedri giganti | 5 (T1-T5), tronco 3,5 m di raggio, piattaforme a 12 m, collegate da 4 ponti di corda |
+| Coperture a terra | 3 tronchi caduti (7-9 m) |
+| Ganci | 3 punti dove il sasabonsam pende a fine scontro (C07f) |
+| Ingressi | S (sentiero), E (ponte di corda 2, uscita alta), N (verso il Hollow) |
+
+Il sasabonsam sta in alto: l'arena obbliga a guardare in su e a usare le piattaforme per raggiungere i punti deboli. **Una sola forma** (D-046): niente barre nere sul corpo; la redazione cade nel racconto (vedi conflitti).
+
+### 4.3 Great Cedars: Ḫumbaba (C09a)
+| Voce | Valore |
+| --- | --- |
+| Centro | (-20, -300), raggio 150 m, piano a 84 m |
+| Grande cedro | (-30, -322), tronco 7 m, con la sorgente maggiore alle radici |
+| Linea d'ascia | (-12, -278), 30 m: dove si fa la prova (via PATTO) |
+| Sette fuochi | F1-F7 su un cerchio di 70 m, ciascuno con una mini-arena di 16 m |
+| Avvicinamento | 220 m dal Hunter's Hollow, sonoro che cala negli ultimi 80 m (I-10) |
+
+**Via PATTO:** la prova è una conversazione alla linea d'ascia: nessun combattimento. **Via FORZA:** si gira sui sette fuochi in ordine; ogni fuoco insegna o verifica una sola abilità, l'ultimo le combina (I-55), con 20 s di micro-riposo tra uno e l'altro (proposta 3 del pacing). Nessun fuoco oltre 3 minuti. Il guardiano si sposta nel cerchio senza lasciare l'arena. I punti di cura sono i fuochi spenti.
+
+### 4.4 Altre creature
+Non nell'asse: curupira (ambiguo), basajaun (benevolo), volpe a nove code (ambigua), mapinguari (ostile, riservato). Solo tane e piste.
+
+### 4.5 Le sorgenti (D-042)
+Una maggiore (C09b) e tre minori (C10b-C10d). Stato `alive`/`quiet` come a Stillmere. Non ricaricano mai l'inchiostro: sono luoghi, non fonti (regola di mondo; l'inchiostro vivo si guadagna annullando una redazione, e questo dipende dal nuovo ruolo della Cancelleria). Le sorgenti minori sono landmark e, come proposta, punti di lettura facoltativi ma non di salvataggio (da decidere con le Meccaniche).
+
+---
+
+## 5. Specifiche tecniche
+
+### 5.1 Scala e metriche
+Le stesse di Stillmere (`design/levels/stillmere/stillmere-level-design.md` 5.1, **da misurare con il controller vero**): scavalco 1,2 m, pendenza camminabile fino a 40°, camera a 4 m, niente minimappa. **Verifica sul layout:** pendenza massima sul percorso critico 31° (campo dei boscaioli), nessun tratto sopra il limite. Distanza massima da un POI al percorso critico: **101 m** (circa 22 s), dentro la regola di un POI ogni 30 s.
+
+### 5.2 Terreno (Terrain3D 1.1.0)
+Heightmap R16 1024 × 1024, intervallo -4..180 m, 4 × 4 regioni da 256 m, importazione a (-512, 0, -512). `gen_layout.py` produce il file; per ora non è in `src/`: il blockout lo copia in `src/levels/cedar_deep/data/` come per Stillmere. Il terreno ha: valle che sale da 8 a circa 80 m, plateau dei cedri piatto a 84 m, cresta della Watch Ridge a circa +16 m, fiume incassato di 3,4 m, terrazzi per rifugio, campo, Hollow e radura, sentieri levigati.
+
+### 5.3 Acqua
+Il fiume Cedar Run non è un lago: ruscello (4-9 m di larghezza) con ribbon e rallentamento nei tratti sotto 0,9 m. Nessun piano d'acqua globale (`water_level_y` è null nel JSON).
+
+### 5.4 Vegetazione e prestazioni (GTX 1660)
+- Foresta: MultiMesh con alpha scissor, tre densità (cantiere diradato, bosco basso fitto, bosco sacro a pochi alberi enormi). Nel bosco sacro pochi alberi molto alti rendono meno costoso il fogliame.
+- Luce: un solo sole direzionale con tre cascate, nebbia di altezza, niente SDFGI né SSR (come in Stillmere). Il buio del bosco sacro viene dal grading e dalla nebbia, non da luci aggiuntive.
+- Budget: 16,6 ms, 1,5 M di triangoli visibili, 1000 draw call, 4,5 GB di VRAM (proposta).
+
+### 5.5 Moduli (priorità P0 per il blockout)
+P0: cedro gigante (tronco cilindrico 3,5 e 7 m di raggio), tronco caduto, ceppo, ponte di corda, piattaforma a 12 m, scivolo dei tronchi, capanna. P1: casa del cantiere, segheria, fuochi. P2: rifiniture.
+
+---
+
+## 6. Piano di blockout (sessione prototipo)
+Stessa pipeline di Stillmere (`src/levels/stillmere/`: `StillmereLayout`, `StillmereWorld`, `StillmereArenaState`). Passi proposti:
+
+| Passo | Cosa fare | Controllo |
+| --- | --- | --- |
+| 0 | `git lfs pull`, import. Lanciare `gen_layout.py`, copiare JSON e R16 in `src/levels/cedar_deep/data/` | Terrain3D carica |
+| 1 | Generalizzare `StillmereWorld` in un costruttore di terre guidato dal JSON (acqua opzionale, arene dal JSON) o duplicarlo per Cedar Deep | Stesso verificatore headless |
+| 2 | Terreno, fiume, POI e percorsi | Il giocatore si ferma sul terreno, 48 POI |
+| 3 | Anello del leshy con sei indizi a tempo, uscita condizionata | Si esce solo dopo l'offerta o il cappotto |
+| 4 | Watch Ridge: cinque cedri, ponti di corda, piattaforme, ganci | Si sale e si scende senza soft-lock |
+| 5 | Great Cedars: sette fuochi, linea d'ascia, sorgente maggiore, stati `alive` e `quiet` | I sette fuochi si girano in ordine |
+| 6 | Preset di luce per i momenti 1-11 | Screenshot per preset |
+| 7 | Verifica: pendenza, raggiungibilità, uscite delle arene, tempi del percorso | Lista in `production/qa/` |
+
+---
+
+## 7. Conflitti, dubbi e decisioni
+
+### Conflitti con la trama (segnalati, non cambiati)
+| # | Conflitto | Dove | Come lo gestisco |
+| --- | --- | --- | --- |
+| 1 | **Ruolo della Cancelleria.** Lo script usa redazioni (barre nere sulla vedetta, "Someone at the Chancery gave him this", inchiostro guadagnato annullando una redazione). Valerio ha rifiutato il ruolo scritto nella bibbia (P-07, D-046) | 5.5, 5.6, 5.1 | Il layout non dipende dalle redazioni: l'arena e le sorgenti restano uguali. Marcati **[da allineare]** il guadagno di inchiostro (la regola "annullando" potrebbe cambiare), le barre nere sul sasabonsam, l'avviso della Cancelleria al cantiere |
+| 2 | **D-046:** una sola forma, niente stati visivi | 5.5 | Il sasabonsam non ha una versione redatta e una intera: è una forma sola. La scena 5.5 va riscritta se le redazioni cambiano |
+| 3 | M-05 richiede M-04 in registro, ma la vertical slice salta alcune tappe | `quest-registry.md` | Come in Stillmere: la verifica spetta alla sessione trama |
+| 4 | "Il guardiano della foresta sacra" e il giocatore che si libera di lui hanno due vie: **PATTO** ha 18 minuti di scena senza combattimento, **FORZA** 20 minuti di combattimento | pacing | Le due vie hanno lo stesso numero di scelte, non la stessa durata (proposta 6) |
+| 5 | La tempesta A2 cade in Cedar Deep o nella prima terra giocata? | script A2 | La metto sul tratto 2; se è in un'altra terra, il tratto resta una strada senza evento |
+
+### Dubbi
+- Le sorgenti minori sono anche punti di lettura (salvano)? Proposta: no, solo landmark.
+- Una terra dell'atto II dura 110-125 minuti: sono una stima della sessione Ispirazioni, da misurare.
+- I valori di velocità e di salto vanno misurati con il controller vero (passo 1 del blockout di Stillmere).
+
+### Controllo di coerenza (`quest-narrative-coherence`)
+Luoghi nuovi non in `docs/world-lore.md`: Timber Yard, Lower Forest, Squonk Glen, Old Cutters' Camp, Watch Ridge, Hunter's Hollow, Great Cedars, Cedar Run. NPC liberi: Lord Fell, la moglie del boscaiolo, il giovane boscaiolo, i vecchi boscaioli, un cacciatore; nessun doppio impegno. Non ho toccato `world-lore.md`.
