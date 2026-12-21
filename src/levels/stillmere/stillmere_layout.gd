@@ -30,8 +30,8 @@ func terrain_size() -> float:
 
 ## Height range [min, max] of the R16 heightmap in metres.
 func height_range() -> Vector2:
-	var range_: Array = data["terrain"]["height_range"]
-	return Vector2(float(range_[0]), float(range_[1]))
+	var limits: Array = data["terrain"]["height_range"]
+	return Vector2(float(limits[0]), float(limits[1]))
 
 
 func water_level() -> float:
@@ -97,7 +97,7 @@ func validate() -> PackedStringArray:
 	var problems := PackedStringArray()
 	var half := terrain_size() / 2.0
 	var ids := {}
-	var range_ := height_range()
+	var limits := height_range()
 	for entry: Dictionary in pois():
 		var id: String = entry["id"]
 		if ids.has(id):
@@ -105,7 +105,7 @@ func validate() -> PackedStringArray:
 		ids[id] = true
 		if absf(float(entry["x"])) > half or absf(float(entry["z"])) > half:
 			problems.append("%s: outside the terrain" % id)
-		if float(entry["y"]) < range_.x or float(entry["y"]) > range_.y:
+		if float(entry["y"]) < limits.x or float(entry["y"]) > limits.y:
 			problems.append("%s: height outside the heightmap range" % id)
 	for leg: Dictionary in critical_legs():
 		if (leg["pts"] as Array).size() < 2:

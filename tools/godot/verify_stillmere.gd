@@ -14,7 +14,9 @@ const POI_HEIGHT_TOLERANCE := 0.6
 
 
 func _initialize() -> void:
-	var world: StillmereWorld = load("res://src/levels/stillmere/stillmere_world.tscn").instantiate()
+	var world: StillmereWorld = (
+		load("res://src/levels/stillmere/stillmere_world.tscn").instantiate()
+	)
 	root.add_child(world)
 	await process_frame
 	var problems := PackedStringArray()
@@ -28,7 +30,12 @@ func _initialize() -> void:
 	print("player rests %.2f m from the terrain at the spawn" % drift)
 	if drift > 0.3:
 		problems.append("player does not stand on the terrain (%.2f m off)" % drift)
-	print("pois: %d, critical path: %.0f m" % [world.layout.pois().size(), world.layout.critical_length()])
+	print(
+		(
+			"pois: %d, critical path: %.0f m"
+			% [world.layout.pois().size(), world.layout.critical_length()]
+		)
+	)
 	for problem in problems:
 		printerr("PROBLEM: ", problem)
 	print("verify_stillmere: ", "OK" if problems.is_empty() else "%d problems" % problems.size())
@@ -67,9 +74,19 @@ func _check_critical_path(world: StillmereWorld, problems: PackedStringArray) ->
 					wading += a.distance_to(b) / steps
 		deep_total += deep
 		wading_total += wading
-		print("leg %-34s steepest %.0f deg, deep water %.0f m, wading %.0f m" % [leg["name"], rad_to_deg(atan(steepest)), deep, wading])
+		print(
+			(
+				"leg %-34s steepest %.0f deg, deep water %.0f m, wading %.0f m"
+				% [leg["name"], rad_to_deg(atan(steepest)), deep, wading]
+			)
+		)
 		if steepest > max_slope:
-			problems.append("leg %s: slope %.0f deg is over %.0f" % [leg["name"], rad_to_deg(atan(steepest)), MAX_SLOPE_DEGREES])
+			problems.append(
+				(
+					"leg %s: slope %.0f deg is over %.0f"
+					% [leg["name"], rad_to_deg(atan(steepest)), MAX_SLOPE_DEGREES]
+				)
+			)
 	if deep_total > 0.0:
 		problems.append("critical path crosses %.0f m of deep water" % deep_total)
 	print("critical path: %.0f m of wading, %.0f m of deep water" % [wading_total, deep_total])

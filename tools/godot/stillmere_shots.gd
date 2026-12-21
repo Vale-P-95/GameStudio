@@ -1,6 +1,7 @@
 ## Takes the evidence screenshots of the Stillmere blockout (needs a display or xvfb).
 ##
-## Usage: godot --path . --rendering-driver opengl3 --script res://tools/godot/stillmere_shots.tscn -- <out_dir>
+## Usage: godot --path . --rendering-driver opengl3 \
+##   res://tools/godot/stillmere_shots.tscn -- <out_dir>
 ## Writes top.png (whole level from above), village.png, hodag.png, ford.png and hollow.png.
 extends Node
 
@@ -23,7 +24,9 @@ func _ready() -> void:
 	camera.far = 4000.0
 	add_child(camera)
 	camera.current = true
-	var world: StillmereWorld = load("res://src/levels/stillmere/stillmere_world.tscn").instantiate()
+	var world: StillmereWorld = (
+		load("res://src/levels/stillmere/stillmere_world.tscn").instantiate()
+	)
 	world.with_player = false
 	world.show_poi_labels = true
 	add_child(world)

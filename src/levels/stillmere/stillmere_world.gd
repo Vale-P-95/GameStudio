@@ -12,15 +12,25 @@ const LAYER_WORLD := 1
 const COLLISION_DYNAMIC_GAME := 1
 
 const KIND_COLORS := {
-	"entry": Color(0.1, 0.1, 0.1), "quest": Color(0.85, 0.64, 0.1), "lore": Color(0.24, 0.43, 0.69),
-	"rest": Color(0.18, 0.62, 0.37), "creature": Color(0.75, 0.22, 0.17), "vista": Color(0.49, 0.36, 0.65),
-	"item": Color(0.29, 0.64, 0.64), "shortcut": Color(0.76, 0.42, 0.1), "barrier": Color(0.54, 0.54, 0.54),
-	"inkwell": Color(0.08, 0.07, 0.17), "reserved": Color(0.6, 0.6, 0.6),
+	"entry": Color(0.1, 0.1, 0.1),
+	"quest": Color(0.85, 0.64, 0.1),
+	"lore": Color(0.24, 0.43, 0.69),
+	"rest": Color(0.18, 0.62, 0.37),
+	"creature": Color(0.75, 0.22, 0.17),
+	"vista": Color(0.49, 0.36, 0.65),
+	"item": Color(0.29, 0.64, 0.64),
+	"shortcut": Color(0.76, 0.42, 0.1),
+	"barrier": Color(0.54, 0.54, 0.54),
+	"inkwell": Color(0.08, 0.07, 0.17),
+	"reserved": Color(0.6, 0.6, 0.6),
 }
 const PATH_STYLE := {
-	"road": [Color(0.45, 0.33, 0.2), 4.0], "trail": [Color(0.5, 0.4, 0.25), 1.6],
-	"tracking": [Color(0.8, 0.5, 0.15), 1.0], "shortcut": [Color(0.76, 0.42, 0.1), 1.2],
-	"boardwalk": [Color(0.35, 0.25, 0.15), 1.6], "punt": [Color(0.2, 0.4, 0.6), 1.0],
+	"road": [Color(0.45, 0.33, 0.2), 4.0],
+	"trail": [Color(0.5, 0.4, 0.25), 1.6],
+	"tracking": [Color(0.8, 0.5, 0.15), 1.0],
+	"shortcut": [Color(0.76, 0.42, 0.1), 1.2],
+	"boardwalk": [Color(0.35, 0.25, 0.15), 1.6],
+	"punt": [Color(0.2, 0.4, 0.6), 1.0],
 }
 ## Boardwalk planks float this far above the higher of terrain and water (design 5.2).
 const BOARDWALK_LIFT := 0.35
@@ -105,7 +115,12 @@ func _build_terrain() -> void:
 	add_child(terrain)
 	var half := layout.terrain_size() / 2.0
 	var size := int(layout.terrain_size())
-	var image: Image = Terrain3DUtil.load_image(heightmap_path, ResourceLoader.CACHE_MODE_IGNORE, layout.height_range(), Vector2i(size, size))
+	var image: Image = Terrain3DUtil.load_image(
+		heightmap_path,
+		ResourceLoader.CACHE_MODE_IGNORE,
+		layout.height_range(),
+		Vector2i(size, size)
+	)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
 
@@ -164,7 +179,9 @@ func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	for i in points.size():
-		var tangent := (points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]).normalized()
+		var tangent := (
+			(points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]).normalized()
+		)
 		var side := tangent.cross(Vector3.UP).normalized() * width * 0.5
 		surface.add_vertex(points[i] - side)
 		surface.add_vertex(points[i] + side)
@@ -275,16 +292,44 @@ func _build_village() -> void:
 	var root := Node3D.new()
 	root.name = "Village"
 	add_child(root)
-	var houses := {"S04b": Vector3(8.0, 4.5, 6.0), "S04c": Vector3(6.0, 5.5, 8.0), "S04e": Vector3(6.0, 5.5, 8.0)}
+	var houses := {
+		"S04b": Vector3(8.0, 4.5, 6.0),
+		"S04c": Vector3(6.0, 5.5, 8.0),
+		"S04e": Vector3(6.0, 5.5, 8.0)
+	}
 	for id: String in houses:
 		var pos := layout.poi_position(id)
 		var size: Vector3 = houses[id]
-		_add_solid(root, id + "_house", pos + Vector3(0.0, 1.2 + size.y * 0.5, 0.0), size, Color(0.55, 0.45, 0.35))
-		_add_solid(root, id + "_stilts", pos + Vector3(0.0, 0.6, 0.0), Vector3(size.x - 0.6, 1.2, size.z - 0.6), Color(0.3, 0.22, 0.15))
+		_add_solid(
+			root,
+			id + "_house",
+			pos + Vector3(0.0, 1.2 + size.y * 0.5, 0.0),
+			size,
+			Color(0.55, 0.45, 0.35)
+		)
+		_add_solid(
+			root,
+			id + "_stilts",
+			pos + Vector3(0.0, 0.6, 0.0),
+			Vector3(size.x - 0.6, 1.2, size.z - 0.6),
+			Color(0.3, 0.22, 0.15)
+		)
 	var racks := layout.poi_position("S04d")
-	_add_solid(root, "DryingRacks", racks + Vector3(0.0, 1.0, 0.0), Vector3(6.0, 2.0, 1.0), Color(0.5, 0.4, 0.3))
+	_add_solid(
+		root,
+		"DryingRacks",
+		racks + Vector3(0.0, 1.0, 0.0),
+		Vector3(6.0, 2.0, 1.0),
+		Color(0.5, 0.4, 0.3)
+	)
 	var dock := layout.poi_position("S04a")
-	_add_solid(root, "DockStone", dock + Vector3(0.0, 0.7, 0.0), Vector3(1.2, 1.4, 1.2), Color(0.5, 0.5, 0.5))
+	_add_solid(
+		root,
+		"DockStone",
+		dock + Vector3(0.0, 0.7, 0.0),
+		Vector3(1.2, 1.4, 1.2),
+		Color(0.5, 0.5, 0.5)
+	)
 
 
 func _build_hodag_arena() -> void:
@@ -293,7 +338,12 @@ func _build_hodag_arena() -> void:
 	root.name = "HodagArena"
 	add_child(root)
 	var center: Array = data["center"]
-	_add_ring(root, Vector3(float(center[0]), height_at(float(center[0]), float(center[1])), float(center[1])), float(data["rx"]), Color(0.75, 0.22, 0.17))
+	_add_ring(
+		root,
+		Vector3(float(center[0]), height_at(float(center[0]), float(center[1])), float(center[1])),
+		float(data["rx"]),
+		Color(0.75, 0.22, 0.17)
+	)
 	for i in (data["logs"] as Array).size():
 		var log_data: Dictionary = data["logs"][i]
 		var length := float(log_data["len"])
@@ -349,10 +399,20 @@ func _build_hodag_arena() -> void:
 	stump_instance.material_override = _flat(Color(0.45, 0.33, 0.2))
 	root.add_child(stump_instance)
 	for pool: Dictionary in data["pools"]:
-		var pos := Vector3(float(pool["x"]), height_at(float(pool["x"]), float(pool["z"])) + 0.05, float(pool["z"]))
+		var pos := Vector3(
+			float(pool["x"]), height_at(float(pool["x"]), float(pool["z"])) + 0.05, float(pool["z"])
+		)
 		_add_disc(root, pos, float(pool["r"]), Color(0.2, 0.15, 0.1), "Pool")
 	var lever: Array = data["trap"]["lever"]
-	_add_solid(root, "TrapLever", Vector3(float(lever[0]), height_at(float(lever[0]), float(lever[1])) + 0.5, float(lever[1])), Vector3(0.4, 1.0, 0.4), Color(0.9, 0.7, 0.2))
+	_add_solid(
+		root,
+		"TrapLever",
+		Vector3(
+			float(lever[0]), height_at(float(lever[0]), float(lever[1])) + 0.5, float(lever[1])
+		),
+		Vector3(0.4, 1.0, 0.4),
+		Color(0.9, 0.7, 0.2)
+	)
 
 
 func _build_kappa_ford() -> void:
@@ -361,15 +421,30 @@ func _build_kappa_ford() -> void:
 	root.name = "KappaFord"
 	add_child(root)
 	var center: Array = data["center"]
-	_add_ring(root, Vector3(float(center[0]), height_at(float(center[0]), float(center[1])), float(center[1])), float(data["r"]), Color(0.75, 0.22, 0.17))
+	_add_ring(
+		root,
+		Vector3(float(center[0]), height_at(float(center[0]), float(center[1])), float(center[1])),
+		float(data["r"]),
+		Color(0.75, 0.22, 0.17)
+	)
 	var bar: Dictionary = data["wrestle_bar"]
-	var bar_node := _add_solid(root, "WrestleBar", Vector3(float(bar["x"]), height_at(float(bar["x"]), float(bar["z"])) + 0.2, float(bar["z"])), Vector3(float(bar["wid"]), 0.4, float(bar["len"])), Color(0.55, 0.5, 0.42))
+	var bar_node := _add_solid(
+		root,
+		"WrestleBar",
+		Vector3(
+			float(bar["x"]), height_at(float(bar["x"]), float(bar["z"])) + 0.2, float(bar["z"])
+		),
+		Vector3(float(bar["wid"]), 0.4, float(bar["len"])),
+		Color(0.55, 0.5, 0.42)
+	)
 	bar_node.rotation_degrees.y = float(bar["yaw"])
 	for key: String in ["bow_spot", "kappa_spot", "offering_ledge", "post"]:
 		var spot: Array = data[key]
 		var marker := Marker3D.new()
 		marker.name = key
-		marker.position = Vector3(float(spot[0]), height_at(float(spot[0]), float(spot[1])), float(spot[1]))
+		marker.position = Vector3(
+			float(spot[0]), height_at(float(spot[0]), float(spot[1])), float(spot[1])
+		)
 		root.add_child(marker)
 
 
@@ -379,16 +454,36 @@ func _build_hollow() -> void:
 	root.name = "Hollow"
 	add_child(root)
 	var center: Array = data["center"]
-	_add_ring(root, Vector3(float(center[0]), 0.1, float(center[1])), float(data["rx"]), Color(0.75, 0.22, 0.17))
+	_add_ring(
+		root,
+		Vector3(float(center[0]), 0.1, float(center[1])),
+		float(data["rx"]),
+		Color(0.75, 0.22, 0.17)
+	)
 	for island: Dictionary in data["islands"]:
 		var pos := Vector3(float(island["x"]), 0.4, float(island["z"]))
-		_add_solid_cylinder(root, island["id"], pos, float(island["r"]), 0.8, Color(0.3, 0.42, 0.25))
+		_add_solid_cylinder(
+			root, island["id"], pos, float(island["r"]), 0.8, Color(0.3, 0.42, 0.25)
+		)
 	for wreck: Dictionary in data["wrecks"]:
 		var pos := Vector3(float(wreck["x"]), 0.6, float(wreck["z"]))
-		var node := _add_solid(root, wreck["id"], pos, Vector3(float(wreck["wid"]), 1.2, float(wreck["len"])), Color(0.4, 0.3, 0.2))
+		var node := _add_solid(
+			root,
+			wreck["id"],
+			pos,
+			Vector3(float(wreck["wid"]), 1.2, float(wreck["len"])),
+			Color(0.4, 0.3, 0.2)
+		)
 		node.rotation_degrees.y = float(wreck["yaw"])
 	for post: Dictionary in data["mooring_posts"]:
-		_add_solid_cylinder(root, post["id"], Vector3(float(post["x"]), 1.0, float(post["z"])), 0.2, 2.0, Color(0.35, 0.25, 0.15))
+		_add_solid_cylinder(
+			root,
+			post["id"],
+			Vector3(float(post["x"]), 1.0, float(post["z"])),
+			0.2,
+			2.0,
+			Color(0.35, 0.25, 0.15)
+		)
 	for reed: Dictionary in data["yellow_reeds"]:
 		_add_fever_zone(root, reed)
 
@@ -451,7 +546,9 @@ func _add_box_mesh(body: Node3D, size: Vector3, color: Color) -> void:
 
 
 ## A static box with collision, centred on `pos`.
-func _add_solid(parent: Node3D, node_name: String, pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
+func _add_solid(
+	parent: Node3D, node_name: String, pos: Vector3, size: Vector3, color: Color
+) -> StaticBody3D:
 	var body := StaticBody3D.new()
 	body.name = node_name
 	body.collision_layer = LAYER_WORLD
@@ -462,7 +559,9 @@ func _add_solid(parent: Node3D, node_name: String, pos: Vector3, size: Vector3, 
 	return body
 
 
-func _add_solid_cylinder(parent: Node3D, node_name: String, pos: Vector3, radius: float, height: float, color: Color) -> void:
+func _add_solid_cylinder(
+	parent: Node3D, node_name: String, pos: Vector3, radius: float, height: float, color: Color
+) -> void:
 	var body := StaticBody3D.new()
 	body.name = node_name
 	body.collision_layer = LAYER_WORLD
@@ -484,7 +583,9 @@ func _add_solid_cylinder(parent: Node3D, node_name: String, pos: Vector3, radius
 	parent.add_child(body)
 
 
-func _add_disc(parent: Node3D, pos: Vector3, radius: float, color: Color, node_name: String) -> void:
+func _add_disc(
+	parent: Node3D, pos: Vector3, radius: float, color: Color, node_name: String
+) -> void:
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = radius
 	mesh.bottom_radius = radius
