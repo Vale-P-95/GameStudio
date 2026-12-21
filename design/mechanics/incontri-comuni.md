@@ -309,8 +309,8 @@ Le quattro cacce durano tra 1,5 e 2,1 minuti senza racconto e tra 0,2 e 0,8 con 
 
 Le schede sono Provisional; la sceneggiatura dell'atto II (`design/narrative/act2-cedar-deep-script.md`) è il documento sorgente della storia, quindi per ora seguo lo script e scrivo il conflitto in `docs/DECISIONS.md` (C-13):
 
-- **As found di leshy e curupira scambiati.** Lo script dà al leshy "Misleads." (e la mia specifica di Cedar Deep dà al curupira "Leads astray."); le schede dicono il contrario.
-- **As found di Ḫumbaba.** Lo script dice "Terrible. Kills those who enter the forest.", la scheda solo "Terrible.".
+- **As found di leshy e curupira scambiati.** Risolto il 21/12/2026 (C-13): le schede ora dicono leshy "Misleads." e curupira "Leads astray.", come lo script, la specifica, i dati e il prototipo.
+- **As found di Ḫumbaba.** Risolto: la scheda usa la riga dello script, "Terrible. Kills those who enter the forest.".
 - **Via del curupira.** Nella mia specifica di Cedar Deep è una caccia (con il tabacco come gesto che la chiude); la scheda lo dà come patto. La meccanica non cambia molto, perché il tabacco azzera comunque la Resolve.
 
 ## 10. Cosa resta da fare

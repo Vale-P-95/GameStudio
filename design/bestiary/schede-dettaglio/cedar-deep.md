@@ -19,7 +19,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Azione del racconto: far cadere un cedro su di lui con l'ascia del boscaiolo. Vale come colpo forte, ma conta come tagliare un cedro.
 
 **Pagina.**
-- As found: "Terrible."
+- As found: "Terrible. Kills those who enter the forest."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Via di lotta: lenta. Seguirlo senza ombra e prendergli la barba di muschio.
 
 **Pagina.**
-- As found: "Leads astray."
+- As found: "Misleads."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Via di lotta: lenta. Colpire la bocca quando fischia, per spezzarne l'imitazione. L'azione del racconto è invertire il senso delle sue orme.
 
 **Pagina.**
-- As found: "Misleads."
+- As found: "Leads astray."
 
 | Riga (EN) | Tipo | Via 1 | Via 2 |
 | --- | --- | --- | --- |
