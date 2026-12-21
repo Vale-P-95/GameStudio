@@ -13,6 +13,9 @@ enum Kind { BAIT, SMOKE, OFFERING, BANDAGE }
 @export var display_name: String
 @export var kind := Kind.BAIT
 @export var icon: Texture2D
+## Model Wren holds in the off hand during the gesture, centred on the fist.
+## Null shows nothing.
+@export var hand_model: PackedScene
 ## Charges restored at each rest.
 @export var charges_per_rest: int = 2
 ## Seconds of the committed gesture before the effect.

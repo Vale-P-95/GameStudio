@@ -73,3 +73,31 @@ func test_wear_alone_keeps_the_default_colours() -> void:
 	var material := rig.body_mesh().get_surface_override_material(0) as BaseMaterial3D
 	assert_object(material.albedo_texture).is_same(base.albedo_texture)
 	assert_bool(material.detail_enabled).is_true()
+
+
+func test_a_quick_tool_shows_in_the_off_hand_only_during_the_gesture() -> void:
+	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
+	var hand := rig.slot(rig.off_hand_bone)
+	var held := func() -> Array:
+		return hand.get_children().filter(
+			func(n: Node) -> bool: return n.is_in_group(EquipmentRig.QUICK_TOOL_GROUP)
+		)
+	await PhysicsTicks.run(self, 15)  # land first: tools start from the ground
+	_player.input.tool_pressed = 3
+	await PhysicsTicks.run(self, 2)
+	_player.input.tool_pressed = -1
+	assert_int(_player.state).is_equal(Player.State.TOOL)
+	var models: Array = held.call()
+	assert_int(models.size()).is_equal(1)
+	if models.size() == 1:
+		assert_str(String(models[0].name)).is_equal("Tool_bandage")
+	await PhysicsTicks.run(self, ceili(_player.belt.tool_at(3).gesture_time * 60.0) + 5)
+	assert_int(_player.state).is_not_equal(Player.State.TOOL)
+	await PhysicsTicks.run(self, 1)
+	assert_int(held.call().size()).is_equal(0)
+
+
+func test_every_quick_tool_has_a_hand_model() -> void:
+	for id: String in ["bait", "smoke", "cucumber", "bandage"]:
+		var tool: QuickToolData = load("res://src/resources/tools/%s.tres" % id)
+		assert_object(tool.hand_model).override_failure_message(id).is_not_null()
