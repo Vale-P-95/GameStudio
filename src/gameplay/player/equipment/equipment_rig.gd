@@ -11,6 +11,8 @@ extends Node
 const ACCESSORY_GROUP := &"equipment_accessory"
 ## Group of the quick-tool model held during the gesture.
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
+## The sling while it is held in the hand to aim.
+const SLING_HAND_GROUP := &"sling_hand_visual"
 ## Prefix of the BoneAttachment3D nodes this rig creates.
 const SLOT_PREFIX := "Equip_"
 ## Name of the dressed-body mesh an outfit with a body_scene adds to the skeleton.
@@ -281,7 +283,33 @@ func show_quick_tool(tool: QuickToolData) -> void:
 	hand.add_child(model)
 
 
+## While Wren aims the sling (`ranged` non-null) the hand weapon goes out of
+## sight and the sling leaves the hip for the hand; null puts them back.
+func show_sling_in_hand(ranged: Weapon) -> void:
+	if hand_mount == null:
+		return
+	for child in hand_mount.get_children():
+		if child.is_in_group(SLING_HAND_GROUP):
+			hand_mount.remove_child(child)
+			child.queue_free()
+		elif child.is_in_group(WeaponVisual.GROUP):
+			child.visible = ranged == null
+	var hip := slot(hip_bone)
+	if hip != null:
+		for child in hip.get_children():
+			if child.is_in_group(WeaponVisual.GROUP):
+				child.visible = ranged == null
+	if ranged == null:
+		return
+	var model := WeaponVisual.build(ranged)
+	model.remove_from_group(WeaponVisual.GROUP)
+	model.add_to_group(SLING_HAND_GROUP)
+	hand_mount.add_child(model)
+
+
 func _on_state_changed(state: Player.State) -> void:
+	var aiming := state == Player.State.AIM and player != null
+	show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
 	if state == Player.State.TOOL:
 		show_quick_tool(player.belt.tool_at(player.tools.slot) if player.belt != null else null)
 	else:
