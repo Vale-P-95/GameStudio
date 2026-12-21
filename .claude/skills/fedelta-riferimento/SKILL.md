@@ -104,6 +104,17 @@ l'angolo misurato nel README della creatura.
 
 ### 5. Proiezione del concept sulla texture
 
+> **Volto dalla base (regola di Valerio, 21/12/2026, vince su tutto il passo 5 e sul 7b).** Sulla testa di creature e
+> personaggi non si proietta il concept e non si ridipinge nulla: il volto resta la texture della base Higgsfield così
+> com'è. La proiezione e le ridipinture sul volto lasciano bordi, aloni e occhi doppi dove il disegno non coincide con la
+> forma (Makara, Rusalka, Basajaun, Homo salvadego, Wren: E-22 in `docs/ERRORI.md`). Si proietta, se serve, solo sul
+> corpo: dopo la proiezione i texel della testa tornano alla base color originale (maschera della testa nella UV), e se il
+> passaggio lascia un bordo visibile sul collo non si proietta affatto. Se il primo piano della base mostra un alone, ciocche
+> sul viso o occhi sbagliati, **si rigenera** (tavola corretta e nuova base, o il solo pezzo), non si ritocca. Blender
+> serve solo per ritocchi che non lasciano bordi: contorno seppia, LOD, pulizia della geometria, resa colore uniforme su
+> tutto il modello. Controllo con primi piani in tre passaggi: base (`glb_face_preview.py`), Blender (`render_views.py`),
+> Godot (scatti in gioco), tutti prima del merge.
+
 ```bash
 blender -b assets/art/creatures/<id>/<id>.blend -P .claude/skills/fedelta-riferimento/scripts/project_reference.py -- \
   --object <Oggetto> --views viste/<id> --out assets/art/creatures/<id>/textures/T_<Nome>_BC.png --res 4096 --apply --save
@@ -156,6 +167,10 @@ Quello che nel concept è fatto di ciocche o filamenti si rifà in geometria, no
   passa sopra la pelle prende il colore dei capelli dalla radice, non quello proiettato sotto di lei.
 
 ### 7b. Occhi e parti staccabili
+
+- Occhi modellati a parte solo se coincidono esattamente con quelli dipinti della base (posizione, misura, direzione);
+  altrimenti restano quelli della base. Mai un occhio modellato sopra un occhio dipinto diverso, mai una ridipintura
+  dell'orbita.
 
 - Due occhi frontali: `tools/creature_pipeline/face_pass.py` o direttamente `blender/face_eyes.py --eyes "x,z;x,z"`
   (posizioni lette sulla vista di fronte nella stessa inquadratura di `render_views.py`). Se la sclera chiara sporge
