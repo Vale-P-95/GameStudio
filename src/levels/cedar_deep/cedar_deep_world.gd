@@ -28,6 +28,7 @@ func _init() -> void:
 	spawn_poi = "C01"
 	start_preset = "cedar_morning"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
+	landing_path = ""
 
 
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
