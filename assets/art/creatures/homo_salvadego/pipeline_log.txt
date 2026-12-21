@@ -1,0 +1,91 @@
+
+===== 1_prep =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\prep.py -- C:\Dev\hc_work\out\homo_salvadego\_work\job.json
+15:19:00 | INFO: Data are loaded, start creating Blender stuff
+15:19:00 | INFO: Blender create Mesh node node_0
+15:19:01 | INFO: glTF import finished in 1.12s
+Info: Saved as "homo_salvadego_high.blend"
+RESULT {"step": "prep", "tris_raw": 491666, "welded_verts": 76677, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 1.8312, "height_total_m": 2.1, "tris_high": 491666, "dimensions_m": [0.703, 0.537, 1.147], "seconds": 9.5}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\decimate.py -- C:\Dev\hc_work\out\homo_salvadego\_work\job.json
+00:01.593  blend            | Read blend: "C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_high.blend"
+Info: Saved as "homo_salvadego_low.blend"
+RESULT {"step": "decimate", "tris_before": 491666, "tris_low": 88402, "opposite_face_edges": 2967, "protected_faces_before": 163067, "ratio_protected": 0.3295, "ratio_rest": 0.1104, "edges": 132603, "seconds": 6.2}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 4_uv =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\face_uv.py -- homo_salvadego --head-frac 0.18 --head-axis z --density 3.5 --res 4096 --save C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_uv.blend
+00:01.657  blend            | Read blend: "C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_low.blend"
+Info: Saved as "homo_salvadego_uv.blend"
+RESULT {"head_faces": 21342, "scala_testa": 0.613, "densita_testa_su_corpo": 3.5, "uv_tolti": ["UVMap"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 5_bake =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --user-prefs --blend C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_uv.blend C:\Dev\GameStudio-hc\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low homo_salvadego --high homo_salvadego_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device GPU --out C:\Dev\hc_work\out\homo_salvadego\textures --name Homo_Salvadego --save C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_baked.blend
+{"ok":true,"device":"CPU","extrusion":0.05305,"res":4096,"maps":{"normal":"//..\\textures\\T_Homo_Salvadego_N.png","basecolor":"//..\\textures\\T_Homo_Salvadego_BC.png","roughness":"//..\\textures\\T_Homo_Salvadego_R.png","ao":"//..\\textures\\T_Homo_Salvadego_AO.png"},"saved":"C:\\Dev\\hc_work\\out\\homo_salvadego\\_work\\homo_salvadego_baked.blend"}
+
+===== 6_materiale =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_baked.blend C:\Dev\GameStudio-hc\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Homo_Salvadego --textures C:\Dev\hc_work\out\homo_salvadego\textures --objects homo_salvadego --save C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_mat.blend
+{"ok":true,"material":"M_Homo_Salvadego","maps":{"basecolor":"T_Homo_Salvadego_BC.png","roughness":"T_Homo_Salvadego_R.png","ao":"T_Homo_Salvadego_AO.png","normal":"T_Homo_Salvadego_N.png"},"assigned":["homo_salvadego"],"saved":"C:\\Dev\\hc_work\\out\\homo_salvadego\\_work\\homo_salvadego_mat.blend"}
+
+===== 7_finalize =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\finalize.py -- C:\Dev\hc_work\out\homo_salvadego\_work\job.json
+00:03.235  blend            | Read blend: "C:\Dev\hc_work\out\homo_salvadego\_work\homo_salvadego_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "homo_salvadego.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "homo_salvadego.blend"
+RESULT {"step": "finalize", "materials": ["M_Homo_Salvadego"], "images": ["//textures\\T_Homo_Salvadego_AO.png", "//textures\\T_Homo_Salvadego_BC.png", "//textures\\T_Homo_Salvadego_N.png", "//textures\\T_Homo_Salvadego_R.png"], "tris": 88402}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+===== 8_qa =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend C:\Dev\GameStudio-hc\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects homo_salvadego --profile game --max-tris 94500
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: homo_salvadego (3 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"homo_salvadego","tri_pairs":3}],"enclosed":[],"objects":{"homo_salvadego":{"verts":44139,"faces":88402,"tris":88402,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.3,"uv_coverage_pct":8.1}}}
+
+===== 8_lod =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend C:\Dev\GameStudio-hc\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects homo_salvadego --mode collapse --ratios 0.5 0.2 --save C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend
+{"ok":true,"mode":"collapse","lods":{"homo_salvadego":{"LOD0":88402,"LOD1":44200,"LOD2":17680}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego.blend"}
+
+===== 9_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects homo_salvadego --out C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego.glb","ok":true,"kb":32552.0,"objects":["homo_salvadego"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":88402,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.glb --source-objects homo_salvadego --max-tris 94500 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego.glb","bytes":33333232,"frame":1,"source":{"meshes":1,"tris":88402,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.287708,0.9830561,2.1000304],"center_m":[3.0040740966796875e-05,-3.992021083831787e-05,1.0500095018412594],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":88402,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.287708,0.9830561,2.1000304],"center_m":[3.0040740966796875e-05,-3.992021083831787e-05,1.0500095018412594],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects homo_salvadego_LOD1 --out C:\Dev\hc_work\out\homo_salvadego\homo_salvadego_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego_LOD1.glb","ok":true,"kb":30333.1,"objects":["homo_salvadego_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":44200,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects homo_salvadego_LOD2 --out C:\Dev\hc_work\out\homo_salvadego\homo_salvadego_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\hc_work\\out\\homo_salvadego\\homo_salvadego_LOD2.glb","ok":true,"kb":29209.3,"objects":["homo_salvadego_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":17680,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\review_render.py -- C:\Dev\hc_work\out\homo_salvadego\_work\job.json
+00:01.578  blend            | Read blend: "C:\Dev\hc_work\out\homo_salvadego\homo_salvadego.blend"
+00:03.125  render           | Saved: 'C:\Dev\hc_work\out\homo_salvadego\review\homo_salvadego_clay_34.png'
+00:04.390  render           | Saved: 'C:\Dev\hc_work\out\homo_salvadego\review\homo_salvadego_color_34.png'
+00:04.843  render           | Saved: 'C:\Dev\hc_work\out\homo_salvadego\review\homo_salvadego_clay_laterale.png'
+00:05.359  render           | Saved: 'C:\Dev\hc_work\out\homo_salvadego\review\homo_salvadego_color_laterale.png'
+RESULT {"step": "review", "files": ["C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_clay_34.png", "C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_color_34.png", "C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_clay_laterale.png", "C:\\Dev\\hc_work\\out\\homo_salvadego\\review\\homo_salvadego_color_laterale.png"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

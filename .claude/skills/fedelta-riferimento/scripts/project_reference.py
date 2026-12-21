@@ -10,7 +10,8 @@ left è il fianco sinistro della creatura (+X), visto da una camera a +X.
 
 Per ogni vista ortografica lo script:
   1. calcola un UV di proiezione dalla bounding box della mesh nella vista, con lo stesso margine usato da split_views;
-  2. segna i vertici visibili da quella direzione (ray cast sulla mesh, così sotto braccia e code non prende colore);
+  2. segna cosa vede quella vista: per texel con un bake d'ombra da un sole nella sua direzione (default), o per
+     vertice con un ray cast (`--vis vertex`), così sotto braccia, ciocche e code non prende colore;
   3. pesa la vista con visibilità x alfa della sagoma x (normale . direzione)^power.
 Le viste si mescolano normalizzando i pesi; dove nessuna vista copre la superficie resta la base color esistente.
 Il risultato viene cotto (Cycles, bake EMIT) sulla UV della creatura, con una mappa di copertura accanto
@@ -56,6 +57,13 @@ def parse():
     ap.add_argument("--apply", action="store_true", help="mette la nuova texture nel materiale della creatura")
     ap.add_argument("--save", action="store_true", help="salva il .blend dopo --apply")
     ap.add_argument("--keep", action="store_true", help="tiene UV e attributi di proiezione per il debug")
+    ap.add_argument("--vis", choices=["texel", "vertex"], default="texel",
+                    help="visibilita' per texel (bake d'ombra da un sole nella direzione della vista, default) o per "
+                         "vertice (ray cast, piu' grossolana sulle mesh rade)")
+    ap.add_argument("--vis-res", type=int, default=2048, help="risoluzione delle mappe di visibilita' per texel")
+    ap.add_argument("--elev", type=float, default=0.0,
+                    help="elevazione delle camere delle viste in gradi sopra l'orizzonte (tavole riprese dall'alto, es. "
+                         "il Cuero a 25): la direzione di proiezione scende di tanto verso il basso")
     ap.add_argument("--az", action="append", default=[], metavar="VISTA=GRADI",
                     help="azimut reale della camera di una vista (0 = front, 90 = left, 180 = back, -90 = right), per le "
                          "tavole i cui fianchi sono in realta' dei 3/4: es. --az left=65 --az right=-65")
@@ -81,6 +89,70 @@ def basis(d):
     return r, u
 
 
+def bake_texel_visibility(a, scn, obj, me, views):
+    """Per ogni vista cuoce sulla UV di destinazione la luce diretta di un sole che guarda nella direzione della vista
+    (bake DIFFUSE, solo diretta, senza colore): e' zero dove la superficie e' girata o coperta da altro, cioe' dove la
+    camera della tavola non la vede. Il bake SHADOW non serve: in Blender 5.3 non segna le parti coperte. Piu' fine del ray cast per
+    vertice, che su mesh rade sfuma la visibilita' su interi triangoli."""
+    hidden = [o for o in scn.objects if o.type == 'LIGHT' and not o.hide_render]
+    for o in hidden:
+        o.hide_render = True
+    world_strength = None
+    if scn.world and scn.world.use_nodes and "Background" in scn.world.node_tree.nodes:
+        bg = scn.world.node_tree.nodes["Background"].inputs["Strength"]
+        world_strength, bg.default_value = bg.default_value, 0.0
+    tmp = bpy.data.materials.new("_visibilita_viste")
+    tmp.use_nodes = True
+    node = tmp.node_tree.nodes.new("ShaderNodeTexImage")
+    tmp.node_tree.nodes.active = node
+    saved = [s.material for s in obj.material_slots]
+    if not obj.material_slots:
+        me.materials.append(tmp)
+    for s in obj.material_slots:
+        s.link = 'DATA'
+        s.material = tmp
+    scn.render.engine = 'CYCLES'
+    scn.cycles.device = 'CPU'
+    scn.cycles.samples = max(a.samples, 4)
+    scn.render.bake.margin = a.margin_px
+    scn.render.bake.use_clear = True
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    obj.hide_set(False); obj.hide_render = False
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    sun_data = bpy.data.lights.new("_sole_vista", 'SUN')
+    sun_data.angle = 0.0
+    sun_data.energy = 1.0
+    sun = bpy.data.objects.new("_sole_vista", sun_data)
+    scn.collection.objects.link(sun)
+    imgs = {}
+    for name, d, _path, _mirrored in views:
+        sun.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+        img = bpy.data.images.new(f"_vis_{name}", a.vis_res, a.vis_res, alpha=False, float_buffer=False)
+        img.colorspace_settings.name = 'Non-Color'
+        node.image = img
+        bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT'})
+        px = list(img.pixels)[0::4]
+        lit = sum(1 for v in px if v > 0.002) / len(px)
+        print(f"{name:6s} texel illuminati dal sole della vista {lit * 100:.1f}% (fondo UV compreso)")
+        if lit == 0:
+            print(f"ATTENZIONE {name}: nessun texel visibile, la vista NON contribuisce")
+        imgs[name] = img
+    bpy.data.objects.remove(sun)
+    bpy.data.lights.remove(sun_data)
+    for s, m in zip(obj.material_slots, saved):
+        s.material = m
+    if not saved:
+        me.materials.clear()
+    bpy.data.materials.remove(tmp)
+    for o in hidden:
+        o.hide_render = False
+    if world_strength is not None:
+        scn.world.node_tree.nodes["Background"].inputs["Strength"].default_value = world_strength
+    return imgs
+
+
 def main():
     a = parse()
     scn = bpy.context.scene
@@ -94,15 +166,18 @@ def main():
     for spec in a.az:                                    # direzione da azimut: camera a (sin az, -cos az), guarda il centro
         n_, g_ = spec.split("="); t_ = math.radians(float(g_))
         dirs[n_] = Vector((-math.sin(t_), math.cos(t_), 0.0))
+    if a.elev:                                           # camere alzate: guardano un poco in basso
+        ce, se = math.cos(math.radians(a.elev)), math.sin(math.radians(a.elev))
+        dirs = {n_: Vector((d_.x * ce, d_.y * ce, -se)).normalized() for n_, d_ in dirs.items()}
     views = []  # (nome, direzione, percorso, specchiata)
     for name, d in dirs.items():
         if name in available:
             views.append((name, d, available[name], False))
     if a.mirror_side:
         if "left" in available and "right" not in available:
-            views.append(("right", VIEW_DIRS["right"], available["left"], True))
+            views.append(("right", dirs["right"], available["left"], True))
         if "right" in available and "left" not in available:
-            views.append(("left", VIEW_DIRS["left"], available["right"], True))
+            views.append(("left", dirs["left"], available["right"], True))
     ignored = [n for n in available if n not in VIEW_DIRS]
     if not views:
         sys.exit("Nessuna vista ortografica (front, back, left, right) trovata.")
@@ -149,6 +224,8 @@ def main():
                   "(orientamento della creatura diverso da -Y?)")
     me.uv_layers.active = target_uv
 
+    vis_imgs = bake_texel_visibility(a, scn, obj, me, views) if a.vis == "texel" else {}
+
     base_img = bpy.data.images.load(a.base) if a.base else find_base_image(obj)[0]
     out_img = bpy.data.images.new(os.path.splitext(os.path.basename(a.out))[0], a.res, a.res, alpha=False)
     cov_img = bpy.data.images.new(out_img.name + "_coverage", a.res, a.res, alpha=False, float_buffer=False)
@@ -181,8 +258,15 @@ def main():
         L(dot.outputs["Value"], clamp.inputs[0])
         pw = N("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = a.power
         L(clamp.outputs[0], pw.inputs[0])
-        att = N("ShaderNodeAttribute"); att.attribute_type = 'GEOMETRY'; att.attribute_name = f"vis_{name}"
-        m1 = N("ShaderNodeMath"); m1.operation = 'MULTIPLY'; L(pw.outputs[0], m1.inputs[0]); L(att.outputs["Fac"], m1.inputs[1])
+        if name in vis_imgs:
+            vt = N("ShaderNodeTexImage"); vt.image = vis_imgs[name]; L(tuv.outputs["UV"], vt.inputs["Vector"])
+            gt = N("ShaderNodeMath"); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.002
+            L(vt.outputs["Color"], gt.inputs[0])
+            vis_out = gt.outputs[0]
+        else:
+            att = N("ShaderNodeAttribute"); att.attribute_type = 'GEOMETRY'; att.attribute_name = f"vis_{name}"
+            vis_out = att.outputs["Fac"]
+        m1 = N("ShaderNodeMath"); m1.operation = 'MULTIPLY'; L(pw.outputs[0], m1.inputs[0]); L(vis_out, m1.inputs[1])
         w = N("ShaderNodeMath"); w.operation = 'MULTIPLY'; L(m1.outputs[0], w.inputs[0]); L(tex.outputs["Alpha"], w.inputs[1])
         wc = N("ShaderNodeVectorMath"); wc.operation = 'SCALE'; L(tex.outputs["Color"], wc.inputs[0]); L(w.outputs[0], wc.inputs["Scale"])
         if sum_c is None:
