@@ -86,13 +86,6 @@
 - **Sblocca:** chiavi di traduzione nel prototipo, budget di traduzione.
 - **Leggi:** [localizzazione.md](tech/localizzazione.md).
 
-## 12. Terrain3D: restare sulla 1.1.0 o passare alla 1.2.0
-
-- **Opzioni:** restare sulla 1.1.0 del repo (la documentazione letta descrive la 1.2.0, i nomi delle proprietà possono differire) · aggiornare l'addon con una prova a parte nel prototipo.
-- **Consiglio:** restare sulla 1.1.0 fino alla fine del vertical slice, salvo un problema bloccante; aggiornare solo con una prova e le misure di prestazioni.
-- **Sblocca:** impostazioni di vegetazione e collisione del terreno.
-- **Leggi:** [ottimizzazione-godot-gtx1660.md](tech/ottimizzazione-godot-gtx1660.md) §0 e §9.
-
 ## Già chiuse (non servono più)
 
-P-01 (annotare rende più vera una creatura): superata da D-046. Nome arena di Tarantasio: ora **The Sink**. Passage e Warden nei testi italiani: applicati (PR 153).
+P-01 (annotare rende più vera una creatura): superata da D-046. Nome arena di Tarantasio: ora **The Sink**. Passage e Warden nei testi italiani: applicati (PR 153). Terrain3D 1.1.0 o 1.2.0: la 1.1.0 installata è l'ultima stabile pubblicata, la 1.2.0 stabile non esiste ancora ([ADR 0004](decisions/0004-fisica-jolt-effetti.md)).
