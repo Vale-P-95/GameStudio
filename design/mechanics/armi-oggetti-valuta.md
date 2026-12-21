@@ -422,3 +422,35 @@ Il Flail non ha ancora una creatura che lo sblocchi, perché gli sciami arrivano
 
 - `Graft.needs_line` e `Graft.needs_outcome` (sessione di Wren, che li legge già dalle risorse degli innesti): `WeaponBench` rifiuta il montaggio se manca la riga, con il motivo `needs_line:<categoria>`.
 - `Bestiary.is_complete(catalog, id)` e il conteggio delle pagine complete per gli slot di margine: da aggiungere quando arriva la schermata dei Passage.
+
+## 13. Il mantello rilegato
+
+Il mantello è l'unica armatura (meccaniche-di-gioco.md §6): cuoio, carta oleata e cuciture. Ha **4 gradi** che riducono il danno e **una fodera alla volta**, che si cambia alla sosta. L'aspetto di ogni fodera è già un vestito di Wren (`src/resources/equipment/outfits/`: default, fever, water, cold); qui ci sono i numeri. Dati in `armi-oggetti.json`, blocco `coat`.
+
+```text
+danno_subito = round(danno × (1 - riduzione_grado/100) × (1 - resistenza_fodera/100))
+```
+
+| Grado | Riduzione | Da | Materiali |
+| --- | --- | --- | --- |
+| 1 | 0% | Stillmere | il mantello dell'Archivio |
+| 2 | 6% | Cedar Deep | 2 cuoio, 2 carta |
+| 3 | 12% | quarta terra | 3 cuoio, 2 filo cerato |
+| 4 | 18% | sesta terra | 3 cuoio, 2 tendine, 1 colla |
+
+| Fodera | Vestito | Da | Materiali | Effetto |
+| --- | --- | --- | --- | --- |
+| Semplice | `default` | Stillmere | — | La stamina si ricarica il 10% più in fretta |
+| Corteccia della febbre | `fever` | Stillmere | 2 erbe, 1 lino | Metà danno dal fiato di febbre; la nebbia toglie 4 di stamina al secondo invece di 8 |
+| Cera d'api | `water` | Cedar Deep | 2 cera, 1 carta | Pioggia forte e acqua profonda pesano la metà sull'Inkweight (la pioggia forte arriva con l'indizio 7) |
+| Pesante | `cold` | sesta terra | 2 cuoio, 2 canapa | Il freddo del Floe consuma la metà |
+
+Regole:
+
+- **La fodera è una scelta, non un accumulo.** Scegliere una fodera speciale significa rinunciare al +10% di ricarica della fodera semplice.
+- **Il grado è un oggetto maggiore.** Ogni grado si compra dalla conciatrice della terra ed è uno dei suoi 2-3 oggetti maggiori (prezzo nella fascia di §8). Non aggiunge spese fuori dalla scelta, quindi il bilancio delle monete resta quello di §9.
+- **Riduzione massima 18%.** Il mantello non rende mai Wren insensibile. I limiti del bilancio (un colpo non toglie più del 30% dell'Ink, ne servono almeno 4 per sbiadire) valgono anche senza mantello.
+- **Niente statistiche dai vestiti.** Gli altri vestiti e accessori restano estetici (§12).
+
+`check_weapons.py` controlla che ogni grado e ogni fodera si possano fabbricare nella loro terra. `check_boss_budget.py` mostra il danno subito con il mantello atteso contro Tarantasio e Ḫumbaba ([boss-non-letali.md](boss-non-letali.md) §4).
+

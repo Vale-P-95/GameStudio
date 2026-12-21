@@ -40,6 +40,18 @@ def build(cat: dict, land: int, family: str) -> dict:
     return dict(dmg=st["dmg"], speed=st["speed"], stamina=stamina, cycle=fam["light_cycle_s"] / st["speed"])
 
 
+def coat_taken(cat: dict, land: int, att: dict) -> int:
+    """Damage taken with the coat grade expected in this land and the best lining for this attack."""
+    coat = cat.get("coat")
+    if not coat or not att["damage"]:
+        return att["damage"]
+    grade = coat["expected_grade_by_land"][land - 1]
+    red = next(g["damage_reduction_pct"] for g in coat["grades"] if g["grade"] == grade)
+    resist = max([v["effect"].get("resist_pct", 0) for v in coat["variants"]
+                  if v["land"] <= land and att["id"] in v["effect"].get("applies_to", [])] or [0])
+    return round(att["damage"] * (1 - red / 100) * (1 - resist / 100))
+
+
 def punish(att: dict, p: dict, ref: dict, w: dict, per_hit: float) -> tuple[float, int, bool, float]:
     """Best Resolve in one punish window: light hits, or one heavy if it fits better."""
     window = att["recovery"] - p["reaction_s"]
@@ -122,7 +134,9 @@ def main() -> int:
         per_hit = w["dmg"] * K / (K + enc["defense"])
         print(f"\n== {enc['id']} (terra {boss['land']}, Resolve {enc['resolve']}, difesa {enc['defense']}): "
               f"{ref['family']} {w['dmg']:.1f} danno, {per_hit:.1f} Resolve a colpo leggero, {w['stamina']:.1f} stamina")
-        print(f"{'mossa':16}{'tipo':8}{'Ink %':>7}{'colpi':>7}{'difesa':>9}{'punizione':>16}{'Resolve':>9}{'stam.':>7}")
+        grade = cat["coat"]["expected_grade_by_land"][boss["land"] - 1] if cat.get("coat") else 1
+        print(f"(mantello: grado {grade} atteso nella terra, con la fodera migliore per ogni mossa)")
+        print(f"{'mossa':16}{'tipo':8}{'Ink %':>7}{'colpi':>7}{'mant.%':>8}{'colpi':>7}{'difesa':>9}{'punizione':>16}{'Resolve':>9}{'stam.':>7}")
         cost = {}
         for a in enc["attacks"]:
             pct = 100 * a["damage"] / p["max_health"]
@@ -132,7 +146,9 @@ def main() -> int:
             defence = p["parry_cost"] if a["parryable"] else p["dodge_cost"]
             kind = "parata" if a["parryable"] else "schiva"
             pun = f"{n} {'pesante' if heavy else 'leggeri'}" if n else "nessuna"
-            print(f"{a['id']:16}{kind:8}{pct:7.0f}{to_fade:7}{defence:9}{pun:>16}{val:9.1f}{st:7.1f}")
+            taken = coat_taken(cat, boss["land"], a)
+            fade_coat = -(-p["max_health"] // taken) if taken else 0
+            print(f"{a['id']:16}{kind:8}{pct:7.0f}{to_fade:7}{taken:8}{fade_coat:7}{defence:9}{pun:>16}{val:9.1f}{st:7.1f}")
             if pct > t["max_hit_pct_of_health"]:
                 issues.append(f"{enc['id']}.{a['id']}: toglie il {pct:.0f}% dell'Ink (massimo {t['max_hit_pct_of_health']}%)")
             if a["damage"] and to_fade < t["min_hits_to_fade"]:

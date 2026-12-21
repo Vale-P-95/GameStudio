@@ -1754,5 +1754,115 @@
    "design/mechanics/data/incontri-slice.json",
    "design/mechanics/data/incontri-cedar-deep.json"
   ]
+ },
+ "coat": {
+  "source": "design/mechanics/armi-oggetti-valuta.md §13; aspetto in src/resources/equipment/outfits/ (sessione di Wren)",
+  "formula": "danno_subito = round(danno × (1 - riduzione_grado/100) × (1 - resistenza_variante/100))",
+  "grades": [
+   {
+    "grade": 1,
+    "damage_reduction_pct": 0,
+    "min_land": 1,
+    "materials": {},
+    "note": "cuoio e carta oleata, il mantello dell'Archivio"
+   },
+   {
+    "grade": 2,
+    "damage_reduction_pct": 6,
+    "min_land": 2,
+    "materials": {
+     "leather": 2,
+     "paper": 2
+    },
+    "note": "seconda fodera di carta oleata"
+   },
+   {
+    "grade": 3,
+    "damage_reduction_pct": 12,
+    "min_land": 4,
+    "materials": {
+     "leather": 3,
+     "waxed_thread": 2
+    },
+    "note": "cuciture doppie"
+   },
+   {
+    "grade": 4,
+    "damage_reduction_pct": 18,
+    "min_land": 6,
+    "materials": {
+     "leather": 3,
+     "sinew": 2,
+     "hide_glue": 1
+    },
+    "note": "cuoio indurito a colla"
+   }
+  ],
+  "grade_price": "ogni grado è uno degli oggetti maggiori della conciatrice della terra (prezzo nella fascia artisan_major_items): non aggiunge spese fuori dalla scelta",
+  "expected_grade_by_land": [
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4
+  ],
+  "variants": [
+   {
+    "id": "default",
+    "outfit": "default",
+    "land": 1,
+    "materials": {},
+    "effect": {
+     "stamina_regen_pct": 10
+    },
+    "text": "fodera semplice: la stamina si ricarica il 10% più in fretta"
+   },
+   {
+    "id": "fever",
+    "outfit": "fever",
+    "land": 1,
+    "materials": {
+     "herbs": 2,
+     "linen": 1
+    },
+    "effect": {
+     "resist_pct": 50,
+     "applies_to": [
+      "t_fever_breath"
+     ],
+     "fever_fog_stamina_per_s": 4
+    },
+    "text": "corteccia della febbre: metà danno dal fiato di febbre, la nebbia toglie 4 di stamina al secondo invece di 8"
+   },
+   {
+    "id": "water",
+    "outfit": "water",
+    "land": 2,
+    "materials": {
+     "beeswax": 2,
+     "paper": 1
+    },
+    "effect": {
+     "inkweight_rain_malus_pct": 50
+    },
+    "text": "cera d'api: la pioggia forte e l'acqua profonda pesano la metà sull'Inkweight (la pioggia forte arriva con l'indizio 7, atto II)"
+   },
+   {
+    "id": "cold",
+    "outfit": "cold",
+    "land": 6,
+    "materials": {
+     "leather": 2,
+     "hemp": 2
+    },
+    "effect": {
+     "cold_drain_pct": 50
+    },
+    "text": "fodera pesante: il freddo del Floe consuma la metà"
+   }
+  ],
+  "rule": "una variante alla volta, si cambia solo alla sosta; ogni variante diversa da default rinuncia al +10% di ricarica"
  }
 }

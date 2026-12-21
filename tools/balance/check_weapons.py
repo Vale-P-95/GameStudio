@@ -179,6 +179,33 @@ def economy(cat: dict) -> list[str]:
     return issues
 
 
+def coat_check(cat: dict) -> list[str]:
+    """Bound coat: every grade and variant is craftable in its land, reductions grow, none passes the cap."""
+    out = []
+    coat = cat.get("coat")
+    if not coat:
+        return out
+    mats = {m["id"]: m["land"] for m in cat["materials"]}
+    print("\nMantello rilegato")
+    prev = -1
+    for g in coat["grades"]:
+        print(f"  grado {g['grade']}: -{g['damage_reduction_pct']}% danno, dalla terra {g['min_land']}")
+        if g["damage_reduction_pct"] <= prev:
+            out.append(f"mantello grado {g['grade']}: la riduzione non cresce")
+        prev = g["damage_reduction_pct"]
+        for m in g["materials"]:
+            if m not in mats or mats[m] > g["min_land"]:
+                out.append(f"mantello grado {g['grade']}: materiale {m} non disponibile entro la terra {g['min_land']}")
+    if prev > 25:
+        out.append(f"mantello: riduzione massima {prev}% oltre il 25%")
+    for v in coat["variants"]:
+        print(f"  variante {v['id']:8} dalla terra {v['land']}: {v['text']}")
+        for m in v["materials"]:
+            if m not in mats or mats[m] > v["land"]:
+                out.append(f"mantello {v['id']}: materiale {m} non disponibile entro la terra {v['land']}")
+    return out
+
+
 def _breakable_parts(enc: dict) -> int:
     parts = {pt["id"] for pt in enc.get("parts", []) if pt.get("breakable")}
     parts |= {r["part"] for ln in enc.get("lines", []) for r in ln["routes"] if r.get("part")}
@@ -265,6 +292,7 @@ def main() -> int:
     issues += caps_check(cat)
     issues += economy(cat)
     issues += progression(cat, Path(__file__).resolve().parents[2])
+    issues += coat_check(cat)
     print("\nOsservazioni fuori range:" if issues else "\nNessuna osservazione fuori range.")
     for i in issues:
         print("  - " + i)
