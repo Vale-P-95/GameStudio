@@ -32,6 +32,8 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 7. **Wren.** Aspetto di default come D-047 (variante H); personalizzazione con armi, vestiti e oggetti in stile fantasy medievale con creature mitologiche.
 8. **Tre filoni in parallelo** (proposta di Valerio, 21/12/2026): design del protagonista con armi e oggetti, creature, ambienti. Si accendono nei limiti del piano consumi (§2.5).
 
+9. **Volto libero (regola di Valerio, 21/12/2026).** Nelle tavole multivista fronte, occhi, naso e guance restano liberi in ogni vista, capelli e sopracciglia sono in masse compatte, e prima di generare la base 3D si controllano i primi piani della testa (skill `fedelta-riferimento`, passi 1 e 3b; guida prompt, clausola FACE CLEAR, PR 266). Scopo: evitare ciocche davanti alla pelle non colorate come la pelle, che creano problemi in Blender; si risolve a monte, nella generazione del 3D.
+
 ## 4. Sospensioni attuali
 
 - **Trama sospesa** (21/12/2026): il focus è su world building, creature, ambientazioni e meccaniche. Dove un punto dipende dal ruolo della Cancelleria (P-07) si annota e si va avanti.

@@ -24,6 +24,8 @@ var language := LanguageSettings.new()
 var onboarding := OnboardingState.new()
 ## The first-launch comfort switches, kept in user settings.
 var presets := ComfortPresets.new()
+## Places noted on the map and map sheets owned (I-15). Saved under "map".
+var map := MapKnowledge.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
@@ -32,6 +34,7 @@ func _ready() -> void:
 	register_saveable("bestiary", bestiary)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
+	register_saveable("map", map)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
 	if presets.load_saved():

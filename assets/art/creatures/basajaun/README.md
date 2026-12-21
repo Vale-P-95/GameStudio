@@ -43,3 +43,12 @@ colori.md, mappa di copertura, prova hair card scartata, prova di proiezione con
 - **Mani e piedi:** la geometria della base è più tozza delle viste (mano più stretta e più in fuori, dita dei piedi
   meno separate); il colore è giusto (mano ΔE00 2,7).
 - Il render è un poco più saturo nei bruni (ΔC* circa +5), sotto soglia.
+
+## Correzione volto in gioco (21/12)
+
+In Godot, con la camera alta e di lato, le ciocche sottili che pendevano davanti a occhi e guance si staccavano dal viso
+e, dipinte con la pelle dalla vista di fronte, sembravano un velo trasparente con la faccia sopra. Non dipendeva da
+luci, ombre, SSAO o cull (provato una cosa alla volta). `scripts/06_ciocche_davanti_al_volto.py` riporta al colore della
+base Hunyuan le ciocche rimaste (31.456 texel), `scripts/07_ciocche_via_dal_volto.py` toglie dalla mesh le ciocche che
+attraversano il viso (LOD0 461 facce, LOD1 162; LOD2 invariato), come nella tavola, che ha il viso libero.
+Export e QA PASS sui tre LOD. Prova: `production/qa/evidence/creature-pipeline/volti-prima-dopo-2026-12-21.jpg`.

@@ -75,3 +75,27 @@ func test_side_step_without_its_clip_is_a_low_dip_not_a_roll() -> void:
 	var id := PlayerAnimator.step_state(Vector2(1, 0), none)
 	assert_str(String(id)).is_equal(String(PlayerAnimator.STEP_FALLBACK))
 	assert_str(String(id)).is_not_equal("roll")
+
+
+func test_gait_scale_matches_feet_to_ground_speed() -> void:
+	# At rest the idle plays at its own pace.
+	assert_float(PlayerAnimator.gait_time_scale(0.0)).is_equal(1.0)
+	# On each gait point the clip runs at speed / natural speed.
+	for clip: StringName in PlayerAnimator.NATURAL_SPEEDS:
+		var speed: float = PlayerAnimator.MOVE_POINTS[clip]
+		var expected := clampf(
+			speed / PlayerAnimator.NATURAL_SPEEDS[clip],
+			PlayerAnimator.GAIT_SCALE_MIN,
+			PlayerAnimator.GAIT_SCALE_MAX
+		)
+		assert_float(PlayerAnimator.gait_time_scale(speed)).is_equal_approx(expected, 0.001)
+	# Never outside the clamp, even far past the sprint.
+	assert_float(PlayerAnimator.gait_time_scale(50.0)).is_equal(PlayerAnimator.GAIT_SCALE_MAX)
+
+
+func test_skid_uses_the_sprint_brake_when_wren_has_it() -> void:
+	var with_clip := func(clip: StringName) -> bool: return clip == &"Sprint_Stop"
+	var without := func(_clip: StringName) -> bool: return false
+	assert_str(PlayerAnimator.clip_for(&"skid", with_clip)).is_equal("Sprint_Stop")
+	assert_str(PlayerAnimator.clip_for(&"skid", without)).is_equal("Jump_Land")
+	assert_str(PlayerAnimator.clip_for(&"roll", with_clip)).is_equal("Roll")
