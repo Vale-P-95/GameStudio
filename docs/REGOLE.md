@@ -19,16 +19,17 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 2. **Stima prima di generare** e registro di ogni asset con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md` ([COORDINATION.md](COORDINATION.md) §9).
 3. **Niente immagini superflue.** Più viste e più dettagli in una sola tavola. `muse_image_2_0` (0,25 crediti) per esplorazioni, ambienti e prop; `seedream_5_5` (1,5 crediti) solo per la tavola finale di una creatura. Confronto e verdetto in `assets/ai-generated/prompts/confronto-muse-seedream-2026-12-21.md`.
 4. **Niente doppioni:** prima di generare si controlla in `assets/art/concept/` e nel registro.
-5. **Crediti e token** ([PIANO-CONSUMI.md](PIANO-CONSUMI.md)): ondate di massimo 3 sessioni in ordine di priorità, Sonnet come modello normale e Opus solo dove serve, contesto sotto i 150 mila token, nessun giro a vuoto, avvisi solo alle sessioni interessate, nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender, avviso a Valerio quando i crediti scendono sotto 60 (lui ricarica). Il piano è una proposta finché Valerio non lo approva.
+5. **Crediti e token** ([PIANO-CONSUMI.md](PIANO-CONSUMI.md)): ondate di massimo 3 sessioni in ordine di priorità, Sonnet come modello normale e Opus solo dove serve, contesto sotto i 150 mila token, nessun giro a vuoto, avvisi solo alle sessioni interessate, nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender, avviso a Valerio quando i crediti scendono sotto 60 (lui ricarica). Il piano è **approvato da Valerio** (21/12/2026, messaggio "si").
 
 ## 3. Creature, 3D e aspetto
 
 1. **Qualità delle creature 3D (D-049).** Dettaglio massimo, chiaro e pulito su tutta la creatura (volto, occhi, capelli o pelo, corpo, mani, vestiti), prompt specifici per ogni creatura dalla scheda del bestiario, contorno seppia sottile come su leshy e curupira. Il volto e gli occhi vanno curati con particolare attenzione. Standard completo: [standard-qualita-creature-3d.md](../design/art/standard-qualita-creature-3d.md).
 2. **Creature a gruppi di 2** (D-048): finito un gruppo si passa al successivo, al ritmo di Blender.
-3. **Bestiario illustrato.** Le creature che non hanno un modello 3D compaiono nel Bestiario come pagine illustrate; il testo di ogni pagina segue la scheda del bestiario, che vince sull'aspetto e sul comportamento ([COORDINATION.md](COORDINATION.md) §3).
-4. **Ambienti fedeli ai concept.** Gli ambienti 3D devono somigliare ai concept approvati in `assets/art/concept/`: il concept è il riferimento visivo, ma non batte il bestiario né le decisioni di Valerio.
+3. **Bestiario illustrato.** Ogni creatura completata con Higgsfield e Blender ha le sue immagini (concept e render 3D) nella propria scheda, sia nel documento del bestiario (`design/bestiary/bestiario.md`) sia nelle schede in `design/bestiary/`. Il testo segue la scheda, che vince sull'aspetto e sul comportamento ([COORDINATION.md](COORDINATION.md) §3).
+4. **Ambienti, luoghi e prop (regola di Valerio, 21/12/2026).** Devono essere fedeli ai concept Higgsfield e dettagliati al massimo, come li crea Higgsfield. Stessa regola di qualità delle creature: base image-to-3D, rifinitura in Blender con texture 4K, contorno seppia sottile, **confronto con il concept prima di unire** la PR. Il concept è il riferimento visivo (`assets/art/concept/`), ma non batte il bestiario né le decisioni di Valerio. Standard: [standard-qualita-creature-3d.md](../design/art/standard-qualita-creature-3d.md).
 5. **Filtro carta rimosso (D-050).** Valerio ha abbandonato il filtro carta in post-produzione: il look del gioco non passa più da `paper_post`. Non lo si reintroduce senza una sua nuova decisione.
 6. **Wren.** Aspetto di default come D-047 (variante H); personalizzazione con armi, vestiti e oggetti in stile fantasy medievale con creature mitologiche.
+7. **Tre filoni in parallelo** (proposta di Valerio, 21/12/2026): design del protagonista con armi e oggetti, creature, ambienti. Si accendono nei limiti del piano consumi (§2.5).
 
 ## 4. Sospensioni attuali
 
