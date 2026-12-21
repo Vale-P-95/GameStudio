@@ -11,8 +11,8 @@
   "props": [
     {
       "id": "lantern_tower",
-      "glb": "res://assets/art/3d/environments/landing/landing_lantern_tower.glb",
-      "x": -240.0, "z": 35.0, "yaw_degrees": 0.0,
+      "glb": "res://assets/art/3d/environments/landing/landing_lantern_tower/landing_lantern_tower.glb",
+      "x": -240.0, "z": 35.0, "yaw_degrees": 0.0, "tilt_degrees": 7.0,
       "collider": [3.0, 14.0, 3.0]
     },
     {

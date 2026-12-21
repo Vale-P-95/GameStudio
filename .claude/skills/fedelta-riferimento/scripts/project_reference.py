@@ -56,6 +56,9 @@ def parse():
     ap.add_argument("--apply", action="store_true", help="mette la nuova texture nel materiale della creatura")
     ap.add_argument("--save", action="store_true", help="salva il .blend dopo --apply")
     ap.add_argument("--keep", action="store_true", help="tiene UV e attributi di proiezione per il debug")
+    ap.add_argument("--az", action="append", default=[], metavar="VISTA=GRADI",
+                    help="azimut reale della camera di una vista (0 = front, 90 = left, 180 = back, -90 = right), per le "
+                         "tavole i cui fianchi sono in realta' dei 3/4: es. --az left=65 --az right=-65")
     return ap.parse_args(argv)
 
 
@@ -87,8 +90,12 @@ def main():
     margin = float(info.get("margin", 0.04))
     available = {v["name"]: os.path.join(a.views, f"{v['name']}_rgba.png") for v in info["views"]}
 
+    dirs = dict(VIEW_DIRS)
+    for spec in a.az:                                    # direzione da azimut: camera a (sin az, -cos az), guarda il centro
+        n_, g_ = spec.split("="); t_ = math.radians(float(g_))
+        dirs[n_] = Vector((-math.sin(t_), math.cos(t_), 0.0))
     views = []  # (nome, direzione, percorso, specchiata)
-    for name, d in VIEW_DIRS.items():
+    for name, d in dirs.items():
         if name in available:
             views.append((name, d, available[name], False))
     if a.mirror_side:

@@ -62,8 +62,6 @@ jobs:
     needs: check
     if: needs.check.outputs.has_tests == 'true'
     runs-on: ubuntu-24.04
-    # 40 min: l'import da zero (texture 4K di creature, outfit e accessori di Wren) supera
-    # ormai i 14 minuti, e la suite completa ne chiede altri 8-10.
     timeout-minutes: 40
     container:
       image: barichello/godot-ci:4.7.2
@@ -72,6 +70,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           lfs: true
+
+      # Cache dell'import: con le creature a 4K l'import da zero dura oltre 10 minuti.
+      # Su una chiave nuova si riparte dalla cache più vicina e Godot reimporta solo i file cambiati.
+      - name: Cache dell'import Godot
+        uses: actions/cache@v4
+        with:
+          path: .godot
+          key: godot-import-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
+          restore-keys: |
+            godot-import-${{ runner.os }}-
 
       - name: Import del progetto
         shell: bash
@@ -82,9 +90,8 @@ jobs:
           # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
           # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
           find . -name '*.blend' -not -path './.godot/*' -print -delete
-          # 1500 s: con le creature a 4K (LOD0-2 per ognuna) e gli outfit di Wren con
-          # accessori a 4K l'import da zero arriva a circa 14 minuti.
-          timeout 1500 godot --headless --path . --import 2>&1 | tee import.log
+          # 900 s: con le creature a 4K (LOD0-2 per ognuna) l'import da zero supera i 300 s.
+          timeout 900 godot --headless --path . --import 2>&1 | tee import.log
           if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
             echo "::error::Errori durante l'import del progetto."
             exit 1

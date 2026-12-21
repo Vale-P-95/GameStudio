@@ -53,14 +53,14 @@ Builder 3D (scene e inquadrature, non asset).
    tavola") con la creatura in posa neutra vista di fronte, di lato, da dietro e in 3/4, stessa luce piatta e morbida,
    fondo grigio neutro, niente ombre portate. Si ritaglia in viste separate (gratis, in locale). Così il retro non è
    più inventato e barba, corna e coda hanno una forma da più lati.
-2. **Base con Hunyuan 3.1 Pro a 500k facce e PBR** sulle viste ritagliate: 17 crediti, appena 2 più di oggi.
+2. **Base con Hunyuan 3.1 Pro a 500k facce e PBR** sulle viste ritagliate: 22 crediti con 4 viste (preventivo del basajaun, job 2c3c431b), 17 con una o due viste. Con la tavola fanno circa 23,5 crediti a creatura, contro i 17-20 di prima.
 3. **Rodin Gen-2.5 con HighPack (38 crediti) solo per le creature di punta** o dove Hunyuan sbaglia le texture: è
    l'unico che dà texture 4K senza luce cotta all'origine.
 4. **Creature già fatte:** prima di rigenerarle, provare `meshy_v7_retexture` a 4K (9,5 crediti) con il concept come
    riferimento e le UV originali.
 
 Prova consigliata prima di cambiare la pipeline: una creatura con barba o pelo (per esempio il basajaun) con la stessa
-tavola multivista passata a Hunyuan 3.1 (17), Rodin HighPack (38) e Tripo P2 delight (40): circa **97 crediti** con la
+tavola multivista passata a Hunyuan 3.1 (22), Rodin HighPack (38) e Tripo P2 delight (40): circa **102 crediti** con la
 tavola. Confronto fianco a fianco con il concept e verdetto, come già fatto per Muse e Seedream.
 Va rispettata la regola del piano consumi: nessuna nuova base finché più di 2 aspettano Blender.
 
