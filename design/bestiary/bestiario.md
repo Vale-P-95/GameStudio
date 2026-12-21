@@ -860,7 +860,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** I tengu sono esseri delle montagne e dei boschi, a metà tra uccello e uomo. In origine erano spiriti dispettosi e superbi. Col tempo divennero saggi guardiani, e alcuni sono venerati come divinità della montagna.
 
-**Aspetto.** I tengu più antichi somigliano a nibbi capaci di prendere forma umana. I grandi tengu hanno volto rosso e naso lunghissimo. I piccoli tengu corvo hanno becco e ali nere. Vestono come asceti di montagna e portano un ventaglio di piume che solleva il vento.
+**Aspetto.** Nel mito ha più aspetti, dal nibbio al tengu corvo col becco; nel gioco ha una sola forma, quella del grande tengu: volto rosso, naso lunghissimo e ali scure. Vestono come asceti di montagna e portano un ventaglio di piume che solleva il vento.
 
 **Comportamento.** Mettono alla prova i superbi con scherzi e inganni. Proteggono foreste e montagne da chi le offende. Sono grandi maestri di spada e di arti marziali. Con chi è degno condividono la loro sapienza.
 

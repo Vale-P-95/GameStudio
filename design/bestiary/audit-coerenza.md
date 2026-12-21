@@ -56,6 +56,10 @@ Tre su sei (kelpie, manticora, adaro) hanno già nel mito un modo per essere com
 
 I prompt delle coppie 1-4 sono pronti in [prompt-produzione/coppie-01-04.md](prompt-produzione/coppie-01-04.md).
 
+I prompt delle coppie 5-8 sono pronti in [prompt-produzione/coppie-05-08.md](prompt-produzione/coppie-05-08.md).
+
+I prompt delle coppie 9-12 sono pronti in [prompt-produzione/coppie-09-12.md](prompt-produzione/coppie-09-12.md).
+
 Già fatte: Bonnacon, Hodag, Kappa, Tarantasio, Ḫumbaba, Khodumodumo, Yamata no Orochi.
 
 Criteri: prima le terre giocabili prima (Stillmere è il vertical slice), poi una creatura chiave o grande con una minore, e in ogni coppia corpi diversi, così la pipeline prova un rig nuovo alla volta. Le creature dei doppioni e quelle legate alla Cancelleria vengono dopo, perché il loro ruolo può cambiare.
