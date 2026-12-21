@@ -82,6 +82,15 @@ blender -b assets/art/creatures/<id>/<id>.blend -P .claude/skills/fedelta-riferi
   2. solo `front` e `back`, con `--base` = la base intermedia, `--apply --save`.
   Fronte e retro restano nitidi, i fianchi prendono il colore dei profili invece del verde della base Hunyuan.
   `--power 2` in entrambe. `--az left=65` (azimut reale) è disponibile ma sul basajaun non ha registrato meglio.
+  Con profili veri a 90° (kelpie e anguana, tavole 4K) basta una passata con le quattro viste, `--power 3`.
+- **Guardia** (`scripts/guard_projection.py`, fuori da Blender): ciocche, nastri e frange della mesh che pendono dove
+  la vista dipinge altro prendono il colore sbagliato. `--schiarite 10 --blur 1.5 --base <bake di Hunyuan>` riporta la
+  base solo dove questa è scura (capelli, alghe) e la proiezione più chiara e meno satura. Il modo generale
+  (`--soglia`, ΔE00) sul kelpie e sull'anguana peggiorava il volto: la base Hunyuan ha un viso meno nitido. `--fondo`
+  riempie i texel color fondo dai vicini, ma **non** su creature grigie come il fondo (sul kelpie ha rovinato il muso).
+- **Roughness:** controlla la mappa R di Hunyuan. Su kelpie e anguana era quasi a 0: tutto lucido come plastica, e i
+  riflessi del cielo sulle ciocche sembravano striature grigie (prova: render con roughness 1, spariscono). Rimappa con
+  un pavimento (0,5 alghe bagnate, 0,6 capelli e stoffa) prima dei render e dell'export.
 - Prova senza crediti: `blender -b -P scripts/prova_andata_ritorno.py -- cartella` (21/12/2026: errore medio 1,5 su
   255 sui texel coperti; immagine in `production/qa/evidence/fedelta-riferimento/prova-andata-ritorno.jpg`).
 
@@ -117,7 +126,8 @@ python scripts/color_check.py --ref viste/<id>/front.png --render review/<id>_fr
 
 Render ortografici con la stessa inquadratura delle viste (stessa bounding box e margine 4%) e vista colore
 neutra: `blender -b <id>.blend -P scripts/render_views.py -- --object <Oggetto> --out cartella [--res 2048]`
-(scrive front, left, back, right su grigio; `--extra` per card e parti separate). Se una zona cade sul fondo nel
+(scrive front, left, back, right su grigio; `--extra` per card e parti separate). Le viste Seedream hanno luce
+piatta: `--key 0.9 --world 0.95` porta il render alla loro luminosità (con 1,2 e 1,0 era 4-6 L* più chiaro). Se una zona cade sul fondo nel
 render (la geometria della base non coincide), dalla con `--render-zone` alle coordinate del render. Lo script stampa ΔE00, ΔL* e ΔC* per zona: la soglia sta nello standard (§2). Poi i primi piani dello
 standard §4, affiancati al concept.
 
@@ -135,6 +145,7 @@ standard §4, affiancati al concept.
 | `scripts/split_views.py` | Python 3 con numpy e Pillow | Ritaglia la tavola in viste quadrate con sagoma in alfa |
 | `scripts/project_reference.py` | Blender 5.3 (headless o MCP) | Proietta le viste sulla UV della creatura e cuoce la base color e la copertura |
 | `scripts/render_views.py` | Blender 5.3 | Render ortografici in luce neutra con l'inquadratura delle viste, per il confronto |
+| `scripts/guard_projection.py` | Python 3 con numpy e Pillow | Riporta la base Hunyuan dove la proiezione dipinge il materiale sbagliato |
 | `scripts/color_check.py` | Python 3 con numpy e Pillow | Confronta i colori di render e concept zona per zona (CIEDE2000) |
 | `scripts/prova_andata_ritorno.py` | Blender 5.3 | Verifica gli altri due su un oggetto di colore noto |
 
