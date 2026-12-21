@@ -1,0 +1,10 @@
+id = "cedar_rope_bridge"
+name = "CedarRopeBridge"
+glb = "base Hunyuan, vedi AI_ASSET_LOG"
+height_m = 6.0
+height_mode = "length"
+facing = "-Y"
+target_tris = 14000
+min_part_ratio = 0.0003
+head_density = 1
+lod_ratios = [0.5, 0.2]

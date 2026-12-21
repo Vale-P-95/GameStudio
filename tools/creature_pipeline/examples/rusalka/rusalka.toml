@@ -1,0 +1,19 @@
+# Rusalka (Stillmere/acque dolci): spirito d'acqua di ragazza, 1,6 m, capelli verde acqua fino alle caviglie, veste di lino.
+# Base fedele (D-051): Hunyuan 3.1 Pro da 4 viste, 500k, PBR; GLB grezzo fuori dal repo (URL nel registro).
+id = "rusalka"
+name = "Rusalka"
+glb = "rusalka.glb"
+height_m = 1.6
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.005
+target_tris = 90000
+protect_top_frac = 0.16
+protect_density = 1.8
+protect_boxes = [ [0.0, 0.0, 0.3, 0.22, 1.0, 0.6], [0.78, 0.0, 0.3, 1.0, 1.0, 0.6], [0.0, 0.0, 0.0, 1.0, 1.0, 0.08] ]
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.16
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+touchups = []

@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_ash_pole.tres" id="4_riepg"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/head_iron_cap.tres" id="5_qnfim"]
 [ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="6_xe1s2"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_hero_punt_pole.glb" id="7_hero"]
 
 [resource]
 script = ExtResource("6_xe1s2")
@@ -14,3 +15,7 @@ family = ExtResource("2_wekfi")
 head = ExtResource("5_qnfim")
 haft = ExtResource("4_riepg")
 binding = ExtResource("1_4m06j")
+hero_scene = ExtResource("7_hero")
+hero_head = ExtResource("5_qnfim")
+hero_haft = ExtResource("4_riepg")
+hero_binding = ExtResource("1_4m06j")
