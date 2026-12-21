@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 13 · modelli 3D: 13 · immagini nel bestiario: 13.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 15 · modelli 3D: 15 · immagini nel bestiario: 15.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -12,7 +12,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Amaru | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Anguana | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Camahueto | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
-| Cuero | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
+| Cuero | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Hodag | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Idra | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Inkanyamba | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
@@ -41,7 +41,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Curupira | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Diavolo delle pinete | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Eloko | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
-| Homo salvadego | Foreste e giungle | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
+| Homo salvadego | Foreste e giungle | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Ḫumbaba | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Kalanoro | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Laumė | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
