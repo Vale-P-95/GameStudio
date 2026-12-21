@@ -191,6 +191,15 @@ Procedura ripetibile dopo la pipeline, con gli script di `.claude/skills/fedelta
    sotto: `assets/art/creatures/basajaun/scripts/05_hair_card.py`) dà ciocche che sembrano paglia sopra il pelo già
    dipinto; vanno disegnate a mano o non messe.
 
+### Aggiunte del 21/12 (homo salvadego e cuero)
+
+- `project_reference.py --elev G` e `render_views.py --elev G`: camere di proiezione e di confronto alzate di G gradi,
+  per tavole riprese dall'alto (cuero: 25°).
+- `style_c_render.py --el34 G`: elevazione della camera 3/4 (default 6,25°; cuero 30°). Le parti staccabili col
+  materiale del corpo (clava) prendono resa e contorno del corpo.
+- Occhi multipli sui bulbi di Hunyuan e armi staccate dalla mano: vedi SKILL.md della skill `fedelta-riferimento`,
+  paragrafo 7b, ed esempi in `assets/art/creatures/cuero/` e `assets/art/creatures/homo_salvadego/`.
+
 ## Props ed edifici con la stessa pipeline
 
 La pipeline funziona anche per i props (esempio: `assets/art/3d/environments/landing/`): `height_mode = "total"` con

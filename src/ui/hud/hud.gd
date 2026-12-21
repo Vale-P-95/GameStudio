@@ -26,6 +26,7 @@ var _note: PanelContainer
 var _note_label: Label
 var _note_tween: Tween
 var _hint: Label
+var _crosshair: Crosshair
 
 
 func _ready() -> void:
@@ -52,6 +53,7 @@ func _process(_delta: float) -> void:
 		return
 	_update_target()
 	_update_prompt()
+	_update_crosshair()
 	var caster := player.passage_caster
 	if caster != null and caster.technique != null:
 		var key := HintData.key_label(&"passage")
@@ -164,6 +166,10 @@ func _build() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
+	_crosshair = Crosshair.new()
+	_crosshair.visible = false
+	root.add_child(_crosshair)
+
 	# Bottom left: Flow drop, Ink line, graphite stamina line.
 	var vitals := VBoxContainer.new()
 	vitals.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
@@ -242,3 +248,19 @@ func _label(size: int, color: Color) -> Label:
 	label.add_theme_color_override("font_outline_color", Color(UiPalette.PAPER, 0.8))
 	label.add_theme_constant_override("outline_size", 4)
 	return label
+
+
+## Shows the sling crosshair while Wren aims, coloured by what it points at.
+func _update_crosshair() -> void:
+	var aiming := player.is_aiming() and player.camera_rig != null
+	_crosshair.visible = aiming
+	if not aiming:
+		return
+	var hit := player.camera_rig.aim_hit()
+	_crosshair.kind = Crosshair.kind_for(hit.get("collider"))
+	_crosshair.charge = player.sling_charge()
+
+
+## True while the crosshair is on screen. For tests.
+func crosshair_visible() -> bool:
+	return _crosshair != null and _crosshair.visible
