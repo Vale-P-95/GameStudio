@@ -219,10 +219,14 @@ Lo spazio Git LFS è limitato: su GitHub va solo ciò che serve al gioco e a rif
 
 | Su GitHub | Solo sul PC (`_work/` o archivio locale) |
 | --- | --- |
-| GLB finale e LOD1/LOD2, con le texture incorporate | File `.blend` (si rigenerano dagli script e dal toml) |
+| GLB finale (texture 4K incorporate) e LOD1/LOD2 con texture a 2K e 1K | File `.blend` (si rigenerano dagli script e dal toml) |
 | README della creatura, `pipeline_report`, toml di esempio | PNG delle texture separate (sono già dentro il GLB) |
 | Script di ritocco (`scripts/*.py`) | Basi Hunyuan grezze, render intermedi, cartelle `work/` |
 | Tavola multivista e viste JPEG, evidenze JPEG (primi piani, confronti) sotto 2 MB | Render PNG a piena risoluzione, doppioni di prova |
+
+Ogni GLB porta dentro le sue texture: un LOD con le 4K pesa quanto il LOD0. `scripts/` della pipeline non le riduce ancora,
+quindi riesporta LOD1 e LOD2 con le immagini ridotte (import glTF, `image.scale`, `image.pack`, export GLB) e controlla che
+triangoli, nomi e materiale restino uguali.
 
 Prima del commit: `git diff --cached --stat` e `du -ch` sui file LFS. Se il push supera circa 150 MB per creatura, qualcosa
 di intermedio è entrato: toglilo dal commit e lascialo sul PC. Non cancellare i file locali finché il GLB non è su `main`.
