@@ -17,11 +17,14 @@ permissions:
 
 concurrency:
   group: godot-ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Su main non si annulla: un giro annullato non salva le cache e il successivo riparte da zero.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Deve coincidere con la versione dell'editor usata dal team e con il tag dell'immagine.
   GODOT_VERSION: "4.7.2"
+  # Cartelle con .gdignore (Godot non le importa) e sorgenti .blend (tolti prima dell'import).
+  LFS_EXCLUDE: "production/**,design/**,docs/**,marketing/**,tools/**,steam/**,*.blend,assets/art/environments/materials/painted/**,assets/art/environments/materials/surfaces/**"
 
 jobs:
   check:
@@ -62,14 +65,53 @@ jobs:
     needs: check
     if: needs.check.outputs.has_tests == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    # 75: senza cache dell'import, import fino a 45 minuti più 11 di test e il salvataggio delle cache.
+    timeout-minutes: 75
     container:
       image: barichello/godot-ci:4.7.2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          lfs: true
+          # LFS scaricato a parte, con cache: lfs: true riscaricava ~5,5 GB a ogni giro
+          # e consumava la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
+          lfs: false
+
+      - name: Elenco dei file LFS che servono
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git lfs install --local
+          # Solo i file che Godot importa: le cartelle con .gdignore e i .blend restano puntatori.
+          git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
+          echo "File LFS da scaricare: $(wc -l < .lfs-oids.txt)"
+
+      # Solo ripristino: la cache LFS (circa 5 GB) si salva solo su main (passo in fondo),
+      # altrimenti ogni PR con asset nuovi aggiunge 5 GB e GitHub, oltre i 10 GB per repository,
+      # toglie la cache dell'import (import da zero di oltre 20 minuti).
+      - name: Cache degli oggetti LFS
+        id: lfs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .git/lfs
+          key: lfs-v1-${{ hashFiles('.lfs-oids.txt') }}
+          restore-keys: |
+            lfs-v1-
+
+      - name: Scarica i file LFS mancanti
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Con la cache ripristinata scarica solo gli oggetti nuovi o cambiati.
+          git lfs pull -X "$LFS_EXCLUDE"
+
+      - name: Salva la cache LFS (solo main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .git/lfs
+          key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
 
       # Cache dell'import: con le creature a 4K l'import da zero dura oltre 10 minuti.
       # Su una chiave nuova si riparte dalla cache più vicina e Godot reimporta solo i file cambiati.
@@ -96,8 +138,8 @@ jobs:
           # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
           # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
           find . -name '*.blend' -not -path './.godot/*' -print -delete
-          # 1500 s: con creature, outfit e oggetti a 4K l'import da zero (senza cache) supera i 900 s (PR 259: 15 min).
-          timeout 1500 godot --headless --path . --import 2>&1 | tee import.log
+          # 2700 s: con creature, outfit e oggetti a 4K l'import da zero (senza cache) supera ormai i 25 minuti.
+          timeout 2700 godot --headless --path . --import 2>&1 | tee import.log
           if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
             echo "::error::Errori durante l'import del progetto."
             exit 1
@@ -157,7 +199,45 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          lfs: true
+          # LFS scaricato a parte, con cache: lfs: true riscaricava ~5,5 GB a ogni giro
+          # e consumava la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
+          lfs: false
+
+      - name: Elenco dei file LFS che servono
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git lfs install --local
+          # Solo i file che Godot importa: le cartelle con .gdignore e i .blend restano puntatori.
+          git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
+          echo "File LFS da scaricare: $(wc -l < .lfs-oids.txt)"
+
+      # Solo ripristino: la cache LFS (circa 5 GB) si salva solo su main (passo in fondo),
+      # altrimenti ogni PR con asset nuovi aggiunge 5 GB e GitHub, oltre i 10 GB per repository,
+      # toglie la cache dell'import (import da zero di oltre 20 minuti).
+      - name: Cache degli oggetti LFS
+        id: lfs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .git/lfs
+          key: lfs-v1-${{ hashFiles('.lfs-oids.txt') }}
+          restore-keys: |
+            lfs-v1-
+
+      - name: Scarica i file LFS mancanti
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Con la cache ripristinata scarica solo gli oggetti nuovi o cambiati.
+          git lfs pull -X "$LFS_EXCLUDE"
+
+      - name: Salva la cache LFS (solo main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .git/lfs
+          key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
 
       - name: Verifica preset
         id: preset
