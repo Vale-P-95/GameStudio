@@ -1,5 +1,12 @@
 # Rusalka (Stillmere, acque dolci): metodo fedele (D-051)
 
+> **Rifatta il 21/12/2026 con la regola "Volto dalla base"** (skill `fedelta-riferimento` passo 5, E-22 in `docs/ERRORI.md`).
+> La texture è cotta dalla base Hunyuan senza proiezione del concept e senza ridipinture: gli aloni attorno agli occhi
+> nascevano da lì. Niente occhi modellati a parte: restano quelli dipinti della base, che coincidono con la forma.
+> LOD0 88.026 tris, LOD1 e LOD2 al 50% e al 20%, texture 4K (BC, N, R, AO). Pipeline cloud `creature_pipeline.py --no-gpu`
+> con la stessa configurazione e nessun ritocco. Primi piani del volto: `production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/rusalka-volto-base-pulita.jpg`.
+> I render di controllo e gli scatti in gioco li rifà il PC. La sezione qui sotto descrive la versione precedente.
+
 Spirito d'acqua di una ragazza morta giovane, 1,6 m, capelli verde acqua fino alle caviglie, veste di lino bianca,
 piedi nudi, foglie di betulla nei capelli (una sola con il riflesso d'oro).
 
