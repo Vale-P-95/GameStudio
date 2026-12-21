@@ -13,9 +13,7 @@ const NOTE_TIME := 4.0
 
 @export var player: Player
 
-var _ink_bar: ProgressBar
-var _stamina_bar: ProgressBar
-var _flow_bar: ProgressBar
+var _ink_lines: InkLines
 var _passage_label: Label
 var _target_box: VBoxContainer
 var _target_name: Label
@@ -41,11 +39,17 @@ func _ready() -> void:
 		_on_hint_shown(GameSession.hints.current)
 	if player == null:
 		return
-	player.health.health_changed.connect(_on_ratio.bind(_ink_bar))
-	player.stamina.changed.connect(_on_ratio.bind(_stamina_bar))
-	player.flow.changed.connect(_on_ratio.bind(_flow_bar))
+	player.health.health_changed.connect(_ink_lines.set_ink)
+	player.stamina.changed.connect(_on_ratio.bind(_ink_lines.set_stamina))
+	player.flow.changed.connect(_on_ratio.bind(_ink_lines.set_flow))
 	player.formula_progress.connect(_on_formula_progress)
-	_flow_bar.value = player.flow.ratio()
+	var health := player.health
+	_ink_lines.set_ink(
+		health.current if health.current >= 0.0 else health.max_health, health.max_health
+	)
+	_ink_lines.set_stamina(player.stamina.ratio())
+	_ink_lines.set_flow(player.flow.ratio())
+	_ink_lines.snap()
 
 
 func _process(_delta: float) -> void:
@@ -92,8 +96,8 @@ func _update_prompt() -> void:
 		_prompt.text = tr("UI.HUD.FORMULA_PROMPT").format({"key": HintData.key_label(&"interact")})
 
 
-func _on_ratio(current: float, maximum: float, bar: ProgressBar) -> void:
-	bar.value = current / maximum if maximum > 0.0 else 0.0
+func _on_ratio(current: float, maximum: float, setter: Callable) -> void:
+	setter.call(InkLines.ratio_of(current, maximum))
 
 
 func _on_formula_progress(ratio: float) -> void:
@@ -179,13 +183,8 @@ func _build() -> void:
 	root.add_child(vitals)
 	_passage_label = _label(16, UiPalette.SEPIA)
 	vitals.add_child(_passage_label)
-	_flow_bar = UiPalette.line_bar(UiPalette.GOLD, Vector2(140, 8))
-	_flow_bar.value = 0.0
-	vitals.add_child(_flow_bar)
-	_ink_bar = UiPalette.line_bar(UiPalette.LIVING_INK, Vector2(280, 12))
-	vitals.add_child(_ink_bar)
-	_stamina_bar = UiPalette.line_bar(UiPalette.GRAPHITE, Vector2(220, 6))
-	vitals.add_child(_stamina_bar)
+	_ink_lines = InkLines.new()
+	vitals.add_child(_ink_lines)
 
 	# Top centre: locked creature.
 	_target_box = VBoxContainer.new()

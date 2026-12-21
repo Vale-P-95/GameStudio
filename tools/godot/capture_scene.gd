@@ -13,7 +13,8 @@
 ## in front of the node named Kappa, facing it), bow (the bow gesture),
 ## hint_<id> (shows that onboarding hint), help (opens the book on its help
 ## page), language_<code> (switches the game language), presets (opens the
-## comfort preset screen), wren_falls (Wren's Ink to zero).
+## comfort preset screen), wren_falls (Wren's Ink to zero), wren_hurt (Wren
+## loses a quarter of her max Ink).
 ## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
@@ -128,6 +129,9 @@ func _apply(action: String) -> void:
 		"wren_falls":
 			var health: Object = _player.get("health")
 			health.call("spend", health.get("current"))
+		"wren_hurt":
+			var hurt: Object = _player.get("health")
+			hurt.call("spend", float(hurt.get("max_health")) * 0.25)
 		_:
 			var session := root.get_node("GameSession")
 			if action.begins_with("hint_"):
