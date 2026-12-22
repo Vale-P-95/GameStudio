@@ -1,28 +1,55 @@
-## Dense grass around the viewer only: a square of cells that follows the camera, each a
-## MultiMesh refilled when it enters the square. A wide plain gets thick grass underfoot at a
-## fixed cost, whatever its size. Every cell is seeded by its own coordinates, so the grass is
-## the same each time the player comes back.
+## Thick grass around the viewer only: squares of cells that follow the camera, each cell a few
+## MultiMesh refilled when it enters the square. A wide plain gets a dense meadow at a fixed
+## cost, whatever its size. Every cell is seeded by its own coordinates, so the grass is the
+## same each time the player comes back.
+##
+## A land uses a few rings, one inside the other: fine patches underfoot, coarser ones further
+## out. The blades of a ring sink into the ground where those of the next rise, so nothing pops.
 class_name GrassRing
 extends Node3D
 
-const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
+## Steepest slope a patch follows (rise per metre).
+const MAX_SLOPE := 0.8
+const SHADER := preload("res://assets/art/shaders/storybook_grass.gdshader")
+const LITTER_SHADER := preload("res://assets/art/shaders/storybook_litter.gdshader")
+## Cells refilled in one frame while the viewer walks.
+const CELLS_PER_FRAME := 2
+const COLOUR_KEYS := {
+	"root": "root_color",
+	"body": "body_color",
+	"tip": "tip_color",
+	"fresh": "fresh_color",
+	"ear": "ear_color",
+}
 
 var _spec: Dictionary = {}
 var _height_source: Callable
 var _allowed: Callable
-var _cell := 12.0
+var _cell := 8.0
 var _reach := 4
-var _cells: Dictionary[Vector2i, MultiMeshInstance3D] = {}
+var _kinds: PackedStringArray = []
+var _meshes: Dictionary[String, Mesh] = {}
+var _cells: Dictionary[Vector2i, Node3D] = {}
+var _spare: Array[Node3D] = []
+var _waiting: Array[Vector2i] = []
 var _center := Vector2i(1 << 20, 0)
-var _mesh: Mesh
 var _zones: LandZones
+var _patches := FastNoiseLite.new()
 
 
-## `spec`: cell (m), reach (cells on each side), per_cell, scale, wind (colours, strength,
-## height). `height_at` is a Callable(x, z) -> float; `allowed` a Callable(x, z) -> bool that
-## keeps the grass off roads and fields. `zones`, when given, colours it like the ground.
+## `spec`: cell (m), reach (cells on each side), per_cell (patches), kinds (names of
+## GrassMeshes, from the shortest grass to the tallest), scale [min, max], colours (root, body,
+## tip, fresh, ear), freshness, sway, fade_in, fade_out. With `litter` the kinds are those of
+## LitterMeshes, mixed at random (a repeated name comes up more often), and the colours are
+## stone, wood, straw and leaf. `patches` is the block of GroundPatches.
+## `height_at` is a Callable(x, z) -> float; `allowed` a Callable(x, z) -> float: 0 no grass
+## (roads, fields), 1 full grass. `zones`, when given, colours it like the ground.
 func setup(
-	spec: Dictionary, height_at: Callable, allowed: Callable, zones: LandZones = null
+	spec: Dictionary,
+	patches: Dictionary,
+	height_at: Callable,
+	allowed: Callable,
+	zones: LandZones = null
 ) -> void:
 	_zones = zones
 	_spec = spec
@@ -30,36 +57,87 @@ func setup(
 	_allowed = allowed
 	_cell = float(spec["cell"])
 	_reach = int(spec["reach"])
-	_mesh = LandDressing.tuft_mesh(12, 0.62, 0.016, 0.26)
-	_mesh.surface_set_material(0, LandDressing.wind_material(spec["wind"]))
+	_kinds = PackedStringArray(spec["kinds"])
+	_patches.seed = int(spec.get("seed", 1))
+	_patches.frequency = 1.0 / float(spec.get("clump_metres", 14.0))
+	var litter: bool = spec.get("litter", false)
+	var paint := litter_material(spec, patches) if litter else make_material(spec, patches)
+	for kind in _kinds:
+		if _meshes.has(kind):
+			continue
+		var mesh := LitterMeshes.patch(kind) if litter else GrassMeshes.patch(kind)
+		mesh.surface_set_material(0, paint)
+		_meshes[kind] = mesh
+
+
+## Material of the blades with the colours and the distances of `spec`.
+static func make_material(spec: Dictionary, patches: Dictionary) -> ShaderMaterial:
+	var paint := ShaderMaterial.new()
+	paint.shader = SHADER
+	var colours: Dictionary = spec.get("colours", {})
+	for key: String in colours:
+		paint.set_shader_parameter(COLOUR_KEYS[key], Color(colours[key]))
+	paint.set_shader_parameter("freshness", float(spec.get("freshness", 0.25)))
+	paint.set_shader_parameter("thins_out", float(spec.get("thins_out", 1.0)))
+	paint.set_shader_parameter("sway", float(spec.get("sway", 0.16)))
+	for key: String in ["fade_in", "fade_out"]:
+		if spec.has(key):
+			paint.set_shader_parameter(key, Vector2(float(spec[key][0]), float(spec[key][1])))
+	GroundPatches.apply(paint, patches)
+	return paint
+
+
+## Material of the small things on the ground, with the colours and distances of `spec`.
+static func litter_material(spec: Dictionary, patches: Dictionary) -> ShaderMaterial:
+	var paint := ShaderMaterial.new()
+	paint.shader = LITTER_SHADER
+	for key: String in spec.get("colours", {}):
+		paint.set_shader_parameter("%s_color" % key, Color(spec["colours"][key]))
+	if spec.has("fade_out"):
+		var fade: Array = spec["fade_out"]
+		paint.set_shader_parameter("fade_out", Vector2(float(fade[0]), float(fade[1])))
+	GroundPatches.apply(paint, patches)
+	return paint
 
 
 func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
-	if camera != null and not _spec.is_empty():
-		follow(camera.global_position)
+	if camera == null or _spec.is_empty():
+		return
+	follow(camera.global_position)
+	for i in CELLS_PER_FRAME:
+		if not _fill_next():
+			return
 
 
-## Moves the square of cells so that it is centred on `viewer`.
+## Moves the square of cells so that it is centred on `viewer`; new cells wait their turn.
 func follow(viewer: Vector3) -> void:
 	var center := Vector2i(floori(viewer.x / _cell), floori(viewer.z / _cell))
 	if center == _center:
 		return
 	_center = center
-	var spare: Array[MultiMeshInstance3D] = []
 	for cell: Vector2i in _cells.keys():
-		var away := (cell - center).abs()
-		if maxi(away.x, away.y) > _reach:
-			spare.append(_cells[cell])
+		if not _in_reach(cell):
+			_cells[cell].hide()
+			_spare.append(_cells[cell])
 			_cells.erase(cell)
+	_waiting.clear()
 	for dx in range(-_reach, _reach + 1):
 		for dz in range(-_reach, _reach + 1):
 			var cell := center + Vector2i(dx, dz)
-			if _cells.has(cell):
-				continue
-			var holder: MultiMeshInstance3D = spare.pop_back() if spare else _new_holder()
-			_fill(holder, cell)
-			_cells[cell] = holder
+			if _in_reach(cell) and not _cells.has(cell):
+				_waiting.append(cell)
+	# The nearest cells come last in the list and are taken first.
+	_waiting.sort_custom(
+		func(a: Vector2i, b: Vector2i) -> bool:
+			return (a - center).length_squared() > (b - center).length_squared()
+	)
+
+
+## Fills at once every cell that waits (first frame of a level, screenshots, tests).
+func finish() -> void:
+	while _fill_next():
+		pass
 
 
 ## Number of cells alive now.
@@ -67,38 +145,99 @@ func cell_count() -> int:
 	return _cells.size()
 
 
-func _new_holder() -> MultiMeshInstance3D:
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.use_colors = _zones != null
-	multi.mesh = _mesh
-	multi.instance_count = int(_spec["per_cell"])
-	var holder := MultiMeshInstance3D.new()
-	holder.multimesh = multi
-	holder.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+## Patches drawn now, over all the cells.
+func patch_count() -> int:
+	var total := 0
+	for holder: Node3D in _cells.values():
+		for child: MultiMeshInstance3D in holder.get_children():
+			total += child.multimesh.visible_instance_count
+	return total
+
+
+## The square loses its corners: they lie past the distance where the blades vanish.
+func _in_reach(cell: Vector2i) -> bool:
+	return (cell - _center).length() <= _reach + 0.7
+
+
+func _fill_next() -> bool:
+	if _waiting.is_empty():
+		return false
+	var cell: Vector2i = _waiting.pop_back()
+	var holder: Node3D = _spare.pop_back() if _spare else _new_holder()
+	_fill(holder, cell)
+	holder.show()
+	_cells[cell] = holder
+	return true
+
+
+func _new_holder() -> Node3D:
+	var holder := Node3D.new()
+	for key: String in _meshes:
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.use_custom_data = true
+		multi.mesh = _meshes[key]
+		multi.instance_count = int(_spec["per_cell"])
+		var part := MultiMeshInstance3D.new()
+		part.name = key
+		part.multimesh = multi
+		# The patches never move: interpolating their transforms would be wasted work.
+		part.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(part)
 	add_child(holder)
 	return holder
 
 
-func _fill(holder: MultiMeshInstance3D, cell: Vector2i) -> void:
+func _fill(holder: Node3D, cell: Vector2i) -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(cell)
+	rng.seed = hash(cell) + int(_spec.get("seed", 1))
 	var corner := Vector2(cell) * _cell
 	var origin := Vector3(corner.x, _height_source.call(corner.x, corner.y), corner.y)
 	holder.position = origin
 	var limits: Array = _spec["scale"]
-	var count := 0
+	var counts: Dictionary[String, int] = {}
+	var side := int(ceil(sqrt(float(_spec["per_cell"]))))
+	var step := _cell / side
 	for i in int(_spec["per_cell"]):
-		var x := corner.x + rng.randf() * _cell
-		var z := corner.y + rng.randf() * _cell
+		# A jittered grid covers the ground evenly, without holes or heaps.
+		var x := corner.x + (i % side + rng.randf()) * step
+		var z := corner.y + (floorf(float(i) / side) + rng.randf()) * step
 		var size := rng.randf_range(float(limits[0]), float(limits[1]))
 		var turn := rng.randf() * TAU
-		if not _allowed.call(x, z):
+		var spread := rng.randf()
+		var share := float(_allowed.call(x, z))
+		if share <= 0.02 or spread > share * 1.4:
 			continue
-		var at := Vector3(x, _height_source.call(x, z), z) - origin
-		var basis := Basis(Vector3.UP, turn).scaled(Vector3(size, size, size))
-		holder.multimesh.set_instance_transform(count, Transform3D(basis, at))
-		if _zones != null:
-			holder.multimesh.set_instance_color(count, _zones.tint_at(x, z))
-		count += 1
-	holder.multimesh.visible_instance_count = count
+		var clump := _patches.get_noise_2d(x, z) * 0.5 + 0.5
+		var pick := clampi(
+			int((clump + (spread - 0.5) * 0.25) * _kinds.size()), 0, _kinds.size() - 1
+		)
+		if _spec.get("litter", false):
+			pick = rng.randi() % _kinds.size()
+		else:
+			size *= (0.75 + 0.5 * clump) * (0.45 + 0.55 * share)
+		var key := _kinds[pick]
+		var multi := (holder.get_node(key) as MultiMeshInstance3D).multimesh
+		var count: int = counts.get(key, 0)
+		multi.set_instance_transform(count, _lay(x, z, turn, size, origin))
+		var tint := _zones.tint_at(x, z) if _zones != null else Color.WHITE
+		multi.set_instance_custom_data(count, tint.srgb_to_linear())
+		counts[key] = count + 1
+	for part: MultiMeshInstance3D in holder.get_children():
+		var used: int = counts.get(String(part.name), 0)
+		part.multimesh.visible_instance_count = used
+		part.visible = used > 0
+
+
+## A patch lies on the slope of the ground: a metre of flat mesh would float on a hill. Next to
+## a wall or a step the slope is capped, or the shear would stretch the blades like spears.
+func _lay(x: float, z: float, turn: float, size: float, origin: Vector3) -> Transform3D:
+	var height: float = _height_source.call(x, z)
+	var rise_x: float = float(_height_source.call(x + 0.6, z)) - height
+	var rise_z: float = float(_height_source.call(x, z + 0.6)) - height
+	var across := Vector3(1.0, clampf(rise_x / 0.6, -MAX_SLOPE, MAX_SLOPE), 0.0)
+	var along := Vector3(0.0, clampf(rise_z / 0.6, -MAX_SLOPE, MAX_SLOPE), 1.0)
+	var tilt := Basis(across, Vector3.UP, along)
+	var basis := tilt * Basis(Vector3.UP, turn).scaled(Vector3.ONE * size)
+	return Transform3D(basis, Vector3(x, height, z) - origin)

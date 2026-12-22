@@ -125,6 +125,7 @@ func _ready() -> void:
 	if lighting != null:
 		apply_preset(start_preset)
 	_build_atmosphere()
+	add_child(StillmereDetails.create(layout, height_at))
 	if with_player:
 		_spawn_player()
 
@@ -146,8 +147,7 @@ func _terrain_layers() -> Array:
 	return [["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]]
 
 
-## Hook for the subclasses: the village, the arenas and the creature placeholders of a land.
-## Stillmere builds the Landing and its three arenas here.
+## Hook for subclasses: a land's village, arenas and creature placeholders (here the Landing).
 func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
@@ -282,9 +282,8 @@ func _build_terrain() -> void:
 	)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
-	# Terrain3D blends the overlay in proportion to flatness (1 on flat ground), so the flat
-	# layer is the overlay and the steep one the base. Set after the data exists, when the
-	# material has built its shader, or the values are lost.
+	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.
+	# Set once the data exists and the material has its shader, or the values are lost.
 	terrain.material.set_shader_param("auto_base_texture", 1)
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
 	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
@@ -340,6 +339,7 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	LandSpot.add_lake_shore(self, layout.data.get("lake", {}), layout.water_level())
 
 
 func _build_paths() -> void:

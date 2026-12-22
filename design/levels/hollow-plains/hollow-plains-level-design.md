@@ -115,6 +115,7 @@ Valori da `incontri-terre-successive.md` (Resolve 150, difesa 20 per le cacce).
 - Props: pozzo, carro, albero di spine (pronti); case vuote, granaio, telaio, recinti, mulino (da generare, concept in `hollow-plains-emptied-village-concept.jpg`); scatter: erba alta, cespugli di spine, sassi, ceppi.
 - Budget (GTX 1660): scatter di erba con LOD, visibilità 150 m; nessun albero fitto. Più leggero di Cedar Deep.
 - Cielo e luce: preset "Hollow Plains" (sole duro, ombre lunghe), shader del cielo D-053.
+- Luce nelle ore (22/12/2026, scelta del coordinatore, reversibile): alba e tramonto dorati e velati (concept `hollow-plains.jpg`); di giorno cielo azzurro e ombre viola (concept del Villaggio Vuoto). I valori sono nel `day_cycle` di `hollow_plains_light_presets.json`.
 
 ## 6. Blockout (fatto il 22 dicembre 2026)
 Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/hollow-plains-blockout-2026-12-22.jpg`.

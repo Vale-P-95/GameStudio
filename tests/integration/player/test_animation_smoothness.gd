@@ -1,0 +1,111 @@
+extends GdUnitTestSuite
+## Guard against snapping animations: no bone of Wren may jump between two
+## physics ticks more than it does today (design/art/guida-animazioni.md).
+
+## Degrees per tick. A fast blade strike reaches about 75; a cut between two
+## clips without crossfade reached 174.
+const MAX_STEP := 100.0
+const RANGE := "res://src/levels/test_range/blade_range.tscn"
+
+var _runner: GdUnitSceneRunner
+var _player: Player
+var _rig: Skeleton3D
+var _bones: Array[int] = []
+
+
+func before_test() -> void:
+	_runner = scene_runner(RANGE)
+	_player = _runner.find_child("Player")
+	_player.read_device_input = false
+	_runner.find_child("CombatFeedback").enable_hitstop = false
+	_player.camera_rig.yaw = 0.0
+	_rig = _player.find_children("*", "Skeleton3D", true, false)[0]
+	_bones.clear()
+	for i in _rig.get_bone_count():
+		var bone := _rig.get_bone_name(i)
+		var finger := bone.contains("thumb") or bone.contains("f_")
+		if bone.begins_with("DEF-") and not finger:
+			_bones.append(i)
+	await PhysicsTicks.run(self, 30)
+
+
+func _poses() -> Array[Quaternion]:
+	var result: Array[Quaternion] = []
+	for bone in _bones:
+		result.append(_rig.get_bone_global_pose(bone).basis.get_rotation_quaternion())
+	return result
+
+
+## The largest turn of any bone between two ticks while `ticks` go by, with
+## `events` (tick -> Callable) pressing the inputs, and where it happened.
+func _worst_step(ticks: int, events: Dictionary) -> Array:
+	var worst := [0.0, ""]
+	var last := _poses()
+	for tick in ticks:
+		if events.has(tick):
+			events[tick].call()
+		await PhysicsTicks.run(self, 0)
+		var now := _poses()
+		for i in _bones.size():
+			var angle := rad_to_deg(last[i].angle_to(now[i]))
+			if angle > worst[0]:
+				worst = [angle, "%s at tick %d" % [_rig.get_bone_name(_bones[i]), tick]]
+		last = now
+	return worst
+
+
+func _assert_smooth(ticks: int, events: Dictionary) -> void:
+	var worst: Array = await _worst_step(ticks, events)
+	(
+		assert_float(worst[0])
+		. override_failure_message("%s turns %.0f degrees in one tick" % [worst[1], worst[0]])
+		. is_less(MAX_STEP)
+	)
+
+
+func test_light_chain_does_not_snap() -> void:
+	var hit := func() -> void: _player.input.attack_light_pressed = true
+	await _assert_smooth(130, {0: hit, 14: hit, 36: hit, 58: hit})
+
+
+func test_heavy_sweep_does_not_snap() -> void:
+	await _assert_smooth(80, {0: func() -> void: _player.input.attack_heavy_pressed = true})
+
+
+func test_guard_up_and_down_does_not_snap() -> void:
+	await _assert_smooth(
+		60,
+		{
+			0: func() -> void: _player.input.block_held = true,
+			30: func() -> void: _player.input.block_held = false,
+		}
+	)
+
+
+func test_dodge_does_not_snap() -> void:
+	await _assert_smooth(80, {0: func() -> void: _player.input.dodge_pressed = true})
+
+
+func test_run_sprint_and_stop_do_not_snap() -> void:
+	await _assert_smooth(
+		160,
+		{
+			0: func() -> void: _player.input.move = Vector2(0, -1),
+			40: func() -> void: _player.input.sprint = true,
+			90:
+			func() -> void:
+				_player.input.sprint = false
+				_player.input.move = Vector2.ZERO,
+		}
+	)
+
+
+func test_guard_raises_wren_out_of_the_idle_pose() -> void:
+	var idle := _poses()
+	_player.input.block_held = true
+	await PhysicsTicks.run(self, 30)
+	var guard := _poses()
+	var most := 0.0
+	for i in _bones.size():
+		most = maxf(most, rad_to_deg(idle[i].angle_to(guard[i])))
+	assert_float(most).is_greater(30.0)

@@ -6,12 +6,12 @@ Sei edifici costruiti in Blender secondo la decisione D-055, dal concept
 
 | Edificio | Larghezza x profondità x altezza (m) | LOD0 | LOD1 | LOD2 |
 |---|---|---|---|---|
-| `house_a/` casa con tettoia, intonaco e panca | 7,8 x 6,1 x 5,0 | 61.674 | 20.275 | 10.482 |
-| `house_b/` casa in pietra con tettoia | 7,7 x 6,2 x 4,7 | 59.272 | 18.854 | 10.056 |
-| `house_long/` casa lunga, due finestre | 9,7 x 6,2 x 5,0 | 70.818 | 21.998 | 11.718 |
-| `house_thatch/` casa col tetto ripido di paglia | 7,5 x 6,1 x 5,8 | 55.395 | 19.843 | 10.374 |
-| `barn/` fienile di assi | 9,7 x 5,6 x 4,1 | 47.039 | 15.139 | 8.393 |
-| `house_ruin/` rudere | 8,3 x 6,0 x 2,9 | 30.350 | 12.804 | 8.294 |
+| `house_a/` casa con tettoia, intonaco e panca | 7,8 x 6,1 x 5,0 | 59.264 | 23.094 | 10.658 |
+| `house_b/` casa in pietra con tettoia | 7,7 x 6,2 x 4,7 | 55.197 | 21.230 | 10.110 |
+| `house_long/` casa lunga, due finestre | 9,7 x 6,2 x 5,0 | 68.404 | 25.599 | 12.059 |
+| `house_thatch/` casa col tetto ripido di paglia | 7,5 x 6,1 x 5,8 | 49.263 | 22.345 | 10.449 |
+| `barn/` fienile di assi | 9,6 x 5,7 x 4,1 | 42.635 | 16.102 | 8.384 |
+| `house_ruin/` rudere | 8,3 x 6,0 x 2,9 | 27.614 | 15.380 | 8.294 |
 
 I sei edifici nel repo li costruisce ora `tools/blender/village_kit/base.py` (muri tutti diversi, usura, oggetti; atlante di `hp_village_kit`). `hollow_plains_house_kit.py` resta la fonte dei moduli e dei pezzi per esterni: la sua versione delle case è quella pulita, non va copiata qui.
 

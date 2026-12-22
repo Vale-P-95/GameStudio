@@ -59,6 +59,7 @@ func test_in_and_out_brings_back_to_the_same_door() -> void:
 	assert_str(String(visits.offered())).is_equal("bakery")
 	await visits.use_door()
 	assert_str(String(visits.current_room)).is_equal("bakery")
+	assert_bool((visits.get("_door_close") as AudioStreamPlayer).playing).is_true()
 	assert_float(player.position.y).is_less(-300.0)
 	assert_bool(building.visible).is_false()
 	var way := visits.find_child("Exit_outside", true, false) as Area3D

@@ -1,0 +1,28 @@
+{
+ "name": "tree_bush_a",
+ "recipe": "bush",
+ "seed": 5,
+ "lods": [
+  {
+   "bark_tris": 904,
+   "leaf_tris": 2272,
+   "bytes": 154576
+  },
+  {
+   "bark_tris": 124,
+   "leaf_tris": 254,
+   "bytes": 28764
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 90,
+   "bytes": 9132
+  }
+ ],
+ "size_m": [
+  1.61,
+  1.83,
+  1.39
+ ],
+ "trunk_radius_m": 0.035
+}

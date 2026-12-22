@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="12_anim"]
 [ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/humbaba_clips.res" id="13_clips"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/humbaba/humbaba_neck.gd" id="14_neck"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="90_foley"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
 radius = 1.7
@@ -183,3 +184,6 @@ library = ExtResource("13_clips")
 walk_speed = 4.5
 run_speed = 10.3
 attack_contact = 0.45
+
+[node name="Foley" type="Node3D" parent="."]
+script = ExtResource("90_foley")

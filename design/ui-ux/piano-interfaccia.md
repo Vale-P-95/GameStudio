@@ -7,7 +7,7 @@ Sessione interfaccia, 22 dicembre 2026. **Proposta (P-10)**: stile e scelte del 
 - **91 elementi** in 9 gruppi (§4). Di questi ne esistono 16 (e 13 in parte), quasi sempre in forma provvisoria.
 - **Stile unico: "il quaderno e i fogli sciolti".** I menu sono il quaderno di Wren, le scritte in gioco sono foglietti e inchiostro, il mondo resta senza filtro.
 - **Ordine:** prima il kit comune, poi dialoghi e scritte che servono al vertical slice, poi titolo, pausa, opzioni e salvataggi, infine il quaderno completo.
-- **Due problemi trovati:** il progetto non fissa la risoluzione (oggi parte a 1152 × 648), e il carattere "da incisione" IM Fell non ha la **Ḫ** di Ḫumbaba.
+- **Due problemi trovati:** il progetto non ingrandiva l'interfaccia con la finestra (risolto con il kit), e il carattere "da incisione" IM Fell non ha la **Ḫ** di Ḫumbaba.
 
 ## 2. Stile
 
@@ -48,7 +48,7 @@ Bozzetti con i caratteri e i testi veri, a 1920 × 1080:
 
 | Cosa | Valore |
 | --- | --- |
-| Impostazioni del progetto | `viewport` 1920 × 1080, `stretch/mode = canvas_items`, `aspect = expand` |
+| Impostazioni del progetto | base 1152 × 648 (come le schermate esistenti), `stretch/mode = canvas_items`, `aspect = expand`; nel codice `UiKit.px()` converte le misure a 1080p |
 | Margine di sicurezza | 5% per lato |
 | Testo minimo | 28 px; dialoghi e sottotitoli 32-34 px; titoli 56-72 px |
 | Tre dimensioni del testo | 100%, 125%, 150%: i riquadri crescono in altezza, non tagliano mai |
@@ -259,3 +259,17 @@ Ogni fase: codice in `src/ui/`, test in `tests/`, screenshot conservati.
 ## 10. Skill usate
 
 `game-ui-ux` (scala, margine di sicurezza, focus, pila delle schermate, misure minime del testo) e `godot-ui-control` (impostazioni di stretch, tema, focus, prova a più risoluzioni). `ux-design` servirà schermata per schermata nelle fasi 1-3.
+
+## 11. Kit comune (fase 0, fatto il 22/12)
+
+`src/ui/kit/` (UiKit, PaperPanel, ScreenStack, InputGlyphs), `assets/ui/` (caratteri OFL, pezzi dipinti, tema). Prova: `tools/godot/capture_ui_kit.tscn`; screenshot in `production/qa/evidence/ui-kit/`. Restano del gruppo I: puntatore a pennino, icone, animazioni e suoni.
+
+![Kit](../../production/qa/evidence/ui-kit/kit-1920x1080.jpg)
+
+## 12. Riquadro di dialogo (fase 1, fatto il 22/12)
+
+`src/ui/dialogue/dialogue_balloon.gd` (`DialogueBalloon.open(parent, risorsa, cue, stati, scala_testo)`): foglio in basso, targhetta, anello del ritratto, risposte su biglietti, testo da 100% a 150%. Il ritratto mostra l'iniziale finché non esiste `assets/ui/portraits/<nome>.png`. Prova: `tools/godot/capture_dialogue.tscn`.
+
+Manca ancora: collegarlo agli NPC nel livello (serve lo stato della storia `Slice`, che il codice non ha), i ritratti incisi e le traduzioni italiane dei dialoghi (`locale/it.po` non le contiene).
+
+![Dialogo](../../production/qa/evidence/dialogue/dialogo-risposte.jpg)
