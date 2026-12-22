@@ -246,11 +246,11 @@ Dal [piano del combattimento](../design/mechanics/piano-sistema-combattimento.md
 
 | ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
 | --- | --- | --- | --- | --- | --- | --- |
-| I-134 | La parte colpita si sottolinea in oro e un colpo pesante la sfrutta | Monster Hunter Wilds (ferite) | Si apre prima se la riga è scritta, scrive la riga se manca; nessuna ferita né mira speciale | Combattimento, Prototipo | Alta | proposta |
-| I-135 | La postura incrinata si vede sul corpo, senza barra | Sekiro (postura) | Respiro, testa e suono al posto dell'indicatore | Prototipo, Creature, Audio | Media | proposta |
-| I-136 | Il colpo basso ha un segnale suo e si salta | Sekiro, Elden Ring | Rosso con linea a terra; la punizione è l'attacco in aria che c'è già | Combattimento | Media | proposta |
-| I-137 | Un permesso limita quante creature attaccano insieme | Pratica dei giochi d'azione (gettoni) | 1 nelle terre 1-3, 2 dopo; preavviso in più fuori schermo | Prototipo | Alta | proposta |
-| I-138 | Nessun posto sicuro sui dislivelli | Pratica dei giochi d'azione | Risposta verticale o ritirata con recupero di Resolve; attacco dall'alto premiato | Level design, Prototipo | Alta | proposta |
+| I-134 | La parte colpita si sottolinea in oro e un colpo pesante la sfrutta | Monster Hunter Wilds (ferite) | Si apre prima se la riga è scritta, scrive la riga se manca; nessuna ferita né mira speciale | Combattimento, Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-135 | La postura incrinata si vede sul corpo, senza barra | Sekiro (postura) | Respiro, testa e suono al posto dell'indicatore | Prototipo, Creature, Audio | Media | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-136 | Il colpo basso ha un segnale suo e si salta | Sekiro, Elden Ring | Rosso con linea a terra; la punizione è l'attacco in aria che c'è già | Combattimento | Media | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-137 | Un permesso limita quante creature attaccano insieme | Pratica dei giochi d'azione (gettoni) | 1 nelle terre 1-3, 2 dopo; preavviso in più fuori schermo | Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-138 | Nessun posto sicuro sui dislivelli | Pratica dei giochi d'azione | Risposta verticale o ritirata con recupero di Resolve; attacco dall'alto premiato | Level design, Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
 
 **Rischi di somiglianza.** I-125 medio (vento guida famoso: cambiare forma e attivazione). I-126 medio (ripristino del colore: tenerlo locale, breve, d'inchiostro). Tutte le altre basso. **Regola del mondo:** il bestiario non nomina popoli o paesi reali, quindi il leprecauno va presentato senza riferimenti geografici (I-114..I-117).
 
