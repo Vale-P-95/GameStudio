@@ -1,17 +1,17 @@
 ## The leprechaun's bench under the plank bridge (I-114, I-115). It gives
 ## itself away by the tick of a little hammer; once found it stays, and the
-## map notes it. The cobbler himself and the hammer sound are placeholders
-## until the model and the recorded sound exist.
+## map notes it. The hammer is the recorded tap.
 class_name CobblerBench
 extends Node3D
 
 const TICK_SECONDS := 0.55
 const HEARD_WITHIN := 40.0
-
-## The recorded hammer tap; a synthetic click stands in while empty.
-@export var tick_sound: AudioStream
+const MODEL := "res://assets/art/creatures/leprecauno/leprecauno.glb"
+const TICK := "res://audio/sfx/sfx_cobbler_tick_01.wav"
+const FURNITURE := "res://assets/art/3d/environments/hollow_plains/interiors/furniture/%s.glb"
 
 var _speaker := AudioStreamPlayer3D.new()
+var _cobbler: Node3D
 
 
 func _ready() -> void:
@@ -19,14 +19,14 @@ func _ready() -> void:
 	_build_bench()
 	_speaker.name = "Hammer"
 	_speaker.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
-	_speaker.stream = tick_sound if tick_sound != null else placeholder_tick()
+	_speaker.stream = load(TICK)
 	_speaker.max_distance = HEARD_WITHIN
 	_speaker.unit_size = 5.0
 	add_child(_speaker)
 	var timer := Timer.new()
 	timer.wait_time = TICK_SECONDS
 	timer.autostart = true
-	timer.timeout.connect(_speaker.play)
+	timer.timeout.connect(_tap)
 	add_child(timer)
 	var station := Station.create("The little hammer  [E]", 2.4)
 	station.name = "Station"
@@ -41,22 +41,6 @@ func _ready() -> void:
 	GameSession.map.place_noted.connect(_on_place_noted)
 	Events.game_loaded.connect(_on_game_loaded)
 	_fit.call_deferred()
-
-
-## A dry tap of wood on leather, built in memory.
-static func placeholder_tick() -> AudioStreamWAV:
-	var rate := 22050
-	var bytes := PackedByteArray()
-	bytes.resize(int(rate * 0.06) * 2)
-	for i in bytes.size() / 2:
-		var t := float(i) / rate
-		var sample := sin(TAU * 1900.0 * t) * exp(-t * 90.0)
-		bytes.encode_s16(i * 2, int(sample * 20000.0))
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = rate
-	stream.data = bytes
-	return stream
 
 
 ## Opens the bench: collect what is ready, or order the next piece.
@@ -105,24 +89,22 @@ func _on_game_loaded(_slot: int) -> void:
 	_fit()
 
 
+## The shoemaker's bench and stool, and the leprechaun behind them.
 func _build_bench() -> void:
-	var leather := StandardMaterial3D.new()
-	leather.albedo_color = Color(0.45, 0.28, 0.14)
-	var green := StandardMaterial3D.new()
-	green.albedo_color = Color(0.18, 0.35, 0.2)
-	# Placeholder: a low bench, a last, and a small green figure behind it.
-	for piece: Array in [
-		[Vector3(0.9, 0.08, 0.4), Vector3(0.0, 0.42, 0.0), leather],
-		[Vector3(0.08, 0.4, 0.34), Vector3(0.36, 0.2, 0.0), leather],
-		[Vector3(0.08, 0.4, 0.34), Vector3(-0.36, 0.2, 0.0), leather],
-		[Vector3(0.22, 0.12, 0.1), Vector3(0.15, 0.52, 0.0), leather],
-		[Vector3(0.26, 0.5, 0.2), Vector3(-0.1, 0.45, -0.38), green],
-		[Vector3(0.2, 0.2, 0.2), Vector3(-0.1, 0.82, -0.38), green],
-	]:
-		var box := BoxMesh.new()
-		box.size = piece[0]
-		var mesh := MeshInstance3D.new()
-		mesh.mesh = box
-		mesh.material_override = piece[2]
-		mesh.position = piece[1]
-		add_child(mesh)
+	for piece: Array in [["boot_bench", Vector3.ZERO], ["stool", Vector3(0.85, 0.0, -0.25)]]:
+		var model := (load(FURNITURE % piece[0]) as PackedScene).instantiate() as Node3D
+		model.position = piece[1]
+		InteriorRoom.dress(model)
+		add_child(model)
+	_cobbler = (load(MODEL) as PackedScene).instantiate() as Node3D
+	_cobbler.name = "Leprechaun"
+	_cobbler.position = Vector3(0.0, 0.0, -0.55)
+	add_child(_cobbler)
+
+
+## He leans into each tap of the hammer and straightens again.
+func _tap() -> void:
+	_speaker.play()
+	var tween := create_tween()
+	tween.tween_property(_cobbler, "rotation:x", deg_to_rad(9.0), TICK_SECONDS * 0.25)
+	tween.tween_property(_cobbler, "rotation:x", 0.0, TICK_SECONDS * 0.6)
