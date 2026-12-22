@@ -62,6 +62,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 ![Anguana, primo piano del volto](../../assets/art/concept/creatures/anguana/anguana_primo_piano_volto_34_stile_c.jpg)
 
+![Anguana, primo piano del modello 3D](../../assets/art/concept/creatures/anguana/anguana_primo_piano_volto_34_stile_c.jpg)
+
 ### Camahueto
 
 *Acque · ostile · enorme*
@@ -146,13 +148,15 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Immagini.**
 
-![Hodag, riferimento Higgsfield](../../assets/art/concept/creatures/hodag/hodag_riferimento_higgsfield.jpg)
+![Hodag, tavola multivista Higgsfield](../../assets/art/concept/creatures/hodag/hodag_tavola_multivista.jpg)
 
 ![Hodag, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/hodag/hodag_tavola_multivista.jpg)
 
 ![Hodag, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/hodag/hodag_stile_c_34.jpg)
 
 ![Hodag, primo piano del muso](../../assets/art/concept/creatures/hodag/hodag_primo_piano_volto_34_stile_c.jpg)
+
+![Hodag, primo piano del modello 3D](../../assets/art/concept/creatures/hodag/hodag_primo_piano_volto_34_stile_c.jpg)
 
 ### Idra
 
