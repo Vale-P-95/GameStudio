@@ -36,9 +36,10 @@ const CLIPS := {
 	&"aim": &"Sling_Aim",
 	&"throw": &"Sling_Throw",
 	# Base attack of each family without its own moveset yet ("<family>_attack").
-	&"blade_attack": &"Blade_Attack",
-	# Serpent blade and reed sickle: backhand and full-turn cuts.
-	&"blade_backhand": &"Blade_Backhand",
+	&"blade_attack": &"combat/Blade_Cut1",
+	# Serpent blade and reed sickle: backhand, two-step cleave and full turn.
+	&"blade_backhand": &"combat/Blade_Cut2",
+	&"blade_cleave": &"combat/Blade_Cut3",
 	&"blade_spin": &"Blade_Spin",
 	&"twin_attack": &"Twin_Attack",
 	&"maul_attack": &"Maul_Attack",
@@ -72,14 +73,17 @@ const UPGRADES := {
 	&"hit": &"Hit_Front",
 	&"death": &"Knock_Down",
 }
+## Combat clips authored for Wren apart from the body's file
+## (assets/art/3d/characters/wren/scripts/wren_blade_combat.py): the armature
+## and its animations only, added to the AnimationPlayer as "combat/<clip>".
+const COMBAT_PACK := preload("res://assets/art/3d/characters/wren/char_wren_blade_combat.glb")
+const COMBAT_LIBRARY := &"combat"
+## Back step of a family with its own, instead of the body's Dodge_Back.
+const FAMILY_BACK_STEPS := {&"blade": &"combat/Dodge_Back"}
 ## Clips cut to the part that reads in a short hit: clip -> start and end in
 ## seconds. Blade_Spin waits 0.3 s before the turn starts.
 const TRIMS := {&"Blade_Spin": Vector2(0.3, 1.65)}
 const TRIM_LIBRARY := &"trimmed"
-## Bones whose keys are averaged with their neighbours: the retargeted wrist
-## of Blade_Attack turns 120 degrees between two keys.
-const SOFTEN := {&"Blade_Attack": ["DEF-hand.R", "DEF-forearm.R"]}
-const SOFTEN_PASSES := 2
 ## Aiming while walking: the arms of Sling_Aim on the legs of the walk.
 const AIM_WALK_CLIP := &"Sling_Aim_Walk"
 ## Shown for a side step without its own clip.
@@ -89,7 +93,7 @@ const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Sling_Aim"]
 ## Grip idle of each weapon family: shown standing still and on guard.
 const FAMILY_IDLES := {
 	&"pole": &"Pole_Idle",
-	&"blade": &"Blade_Idle",
+	&"blade": &"combat/Blade_Guard",
 	&"twin": &"Twin_Idle",
 	&"maul": &"Maul_Idle",
 	&"flail": &"Flail_Idle",
@@ -178,6 +182,7 @@ var _gait_speed := 0.0
 func _ready() -> void:
 	if player == null or animation_player == null:
 		return
+	add_combat_clips(animation_player)
 	_build_tree()
 	player.state_changed.connect(_on_state_changed)
 	player.landed.connect(_on_landed)
@@ -192,7 +197,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var flat := Vector3(player.velocity.x, 0.0, player.velocity.z)
 	var follow := 1.0 - exp(-GAIT_FOLLOW_RATE * delta)
-	_gait_speed = lerpf(_gait_speed, flat.length(), follow)
+	# A dodge or a lunge is not a run: its speed must not reach the gait blend,
+	# or Wren swings into a sprint pose as she comes out of it.
+	var stepping := player.state in [Player.State.DODGE, Player.State.ATTACK]
+	_gait_speed = lerpf(_gait_speed, 0.0 if stepping else flat.length(), follow)
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
 	tree.set(&"parameters/move/scale/scale", gait_time_scale(_gait_speed))
 	if _aim_walk:
@@ -353,24 +361,14 @@ func _on_attack_started(attack: AttackData) -> void:
 	play_one_shot(attack_state(attack.anim, family), attack.total_time())
 
 
-## A copy of `source` where each rotation key of `bones` is pulled halfway to
-## the midpoint of its neighbours, `passes` times. Pure, so tests can check it.
-static func softened(source: Animation, bones: Array, passes: int) -> Animation:
-	var result := source.duplicate(true) as Animation
-	for track in result.get_track_count():
-		if result.track_get_type(track) != Animation.TYPE_ROTATION_3D:
-			continue
-		var path := result.track_get_path(track)
-		if path.get_subname_count() == 0 or not String(path.get_subname(0)) in bones:
-			continue
-		for _pass in passes:
-			var keys: Array[Quaternion] = []
-			for key in result.track_get_key_count(track):
-				keys.append(result.track_get_key_value(track, key))
-			for key in range(1, keys.size() - 1):
-				var around := keys[key - 1].slerp(keys[key + 1], 0.5)
-				result.track_set_key_value(track, key, keys[key].slerp(around, 0.5))
-	return result
+## Adds the clips of COMBAT_PACK to `target` as the COMBAT_LIBRARY library.
+static func add_combat_clips(target: AnimationPlayer) -> void:
+	if target.has_animation_library(COMBAT_LIBRARY):
+		return
+	var pack := COMBAT_PACK.instantiate()
+	var source := pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	target.add_animation_library(COMBAT_LIBRARY, source.get_animation_library(&""))
+	pack.free()
 
 
 ## The part of `source` between `from` and `to` seconds, resampled at 30
@@ -428,22 +426,16 @@ static func amplified(source: Animation, bones: Array[String], factor: float) ->
 
 ## Points state `id` at an emphasised copy of its clip. Only Wren's own clips
 ## (the upgrades) are pushed; stand-ins play as they are.
-## The name of `clip` cut as TRIMS says or eased as SOFTEN says, or `clip`.
+## The name of `clip` cut as TRIMS says, or `clip`.
 func _trim(clip: StringName) -> StringName:
-	var changed := TRIMS.has(clip) or SOFTEN.has(clip)
-	if not changed or not animation_player.has_animation(clip):
+	if not TRIMS.has(clip) or not animation_player.has_animation(clip):
 		return clip
 	if not animation_player.has_animation_library(TRIM_LIBRARY):
 		animation_player.add_animation_library(TRIM_LIBRARY, AnimationLibrary.new())
 	var library := animation_player.get_animation_library(TRIM_LIBRARY)
 	if not library.has_animation(clip):
-		var anim := animation_player.get_animation(clip)
-		if SOFTEN.has(clip):
-			anim = softened(anim, SOFTEN[clip], SOFTEN_PASSES)
-		if TRIMS.has(clip):
-			var cut: Vector2 = TRIMS[clip]
-			anim = trimmed(anim, cut.x, cut.y)
-		library.add_animation(clip, anim)
+		var cut: Vector2 = TRIMS[clip]
+		library.add_animation(clip, trimmed(animation_player.get_animation(clip), cut.x, cut.y))
 	return StringName("%s/%s" % [TRIM_LIBRARY, clip])
 
 
@@ -499,6 +491,9 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
 	_idle_node.animation = idle
+	if _machine.has_node(&"step_back"):
+		var back := _machine.get_node(&"step_back") as AnimationNodeAnimation
+		back.animation = FAMILY_BACK_STEPS.get(family, STEP_CLIPS[&"step_back"])
 
 
 ## A synced 1D blend (clip -> position) behind a time scale, as a blend tree

@@ -31,7 +31,7 @@ const OUTFIT_BODY := "OutfitBody"
 ## (bone +Z), its up runs along the fingers. Mirror of the right hand's PoleSocket.
 @export var off_hand_offset := Transform3D(
 	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, -1.0)),
-	Vector3(0.02, 0.07, 0.0)
+	Vector3(0.028, 0.042, 0.0)
 )
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
