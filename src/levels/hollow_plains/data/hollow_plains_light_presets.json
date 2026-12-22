@@ -49,11 +49,22 @@
     },
     {
       "hour": 10.0,
-      "preset": "plains_morning"
+      "preset": "plains_morning",
+      "energy": 1.0
     },
     {
       "hour": 12.5,
-      "preset": "plains_noon"
+      "preset": "plains_noon",
+      "energy": 1.1
+    },
+    {
+      "hour": 14.8,
+      "preset": "plains_morning",
+      "light_color": "#FFD38E",
+      "energy": 1.3,
+      "sky_top": "#3F86CC",
+      "ambient_color": "#8E90C0",
+      "fog_density": 0.0004
     },
     {
       "hour": 15.5,
