@@ -41,6 +41,14 @@ enum Size { SMALL, MEDIUM, LARGE, HUGE }
 @export var run_speed: float = 5.5
 @export var turn_speed: float = 6.0
 
+@export_group("Lock-on camera")
+## Camera distance while this creature is locked on; 0 keeps the normal view.
+@export var lock_camera_length: float = 0.0
+## Metres the camera pivot rises with it.
+@export var lock_camera_rise: float = 0.0
+## Camera pitch while locked on it; only read with a lock_camera_length.
+@export var lock_camera_pitch_degrees: float = -18.0
+
 @export_group("Senses")
 @export var sight_range: float = 14.0
 ## Field of view in degrees, centred on the creature's forward axis.

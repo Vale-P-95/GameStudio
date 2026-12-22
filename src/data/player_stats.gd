@@ -18,7 +18,9 @@ extends Resource
 ## Reversing the stick past this angle while sprinting plants a foot and turns.
 @export var skid_angle_degrees: float = 135.0
 @export var skid_min_speed: float = 5.5
-@export var skid_time: float = 0.2
+@export var skid_time: float = 0.28
+## How far the brake pose is pushed past the clip (1 = as animated).
+@export var skid_emphasis: float = 1.35
 ## Body lean into turns, visual only.
 @export var lean_max_degrees: float = 12.0
 ## Downward speed (m/s) from which a landing counts as heavy (squash, dust).
@@ -119,7 +121,9 @@ extends Resource
 ## The four belt slots (piano del moveset, mosse 28-31; I-51).
 @export var quick_tools: Array[QuickToolData] = []
 ## Seconds Wren holds the bow gesture.
-@export var bow_time: float = 1.2
+@export var bow_time: float = 2.0
+## How far the bow is pushed past the clip (1 = as animated), upper body only.
+@export var bow_emphasis: float = 1.35
 
 @export_group("Lock-on")
 @export var lock_on_range: float = 18.0
