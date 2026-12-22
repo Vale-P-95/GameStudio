@@ -50,6 +50,10 @@ const VIEWS := {
 	"controluce": ["tree_green", 12, Vector3(-9, 1.7, 7), Vector3(4, 3.2, -4), 65.0, "plains_edge"],
 	"mese":
 	["", Vector3(60, 0, 300), Vector3(0, 40, 0), Vector3(20, 34, -300), 34.0, "plains_noon"],
+	"borgo":
+	["", Vector3(-390, 0, -339), Vector3(0, 9, 0), Vector3(-32, 4, -29), 65.0, "plains_morning"],
+	"borgo_arnie":
+	["", Vector3(-407, 0, -374), Vector3(0, 1.7, 0), Vector3(-6, 1.2, 8), 65.0, "plains_morning"],
 	"panorama":
 	["", Vector3(140, 0, 420), Vector3(0, 70, 0), Vector3(-300, 0, -300), 60.0, "plains_morning"],
 }
