@@ -1,6 +1,6 @@
 # Kit del villaggio (Blender, zero crediti)
 
-32 edifici diversi e 43 pezzi di raccordo per comporre luoghi interi, secondo la decisione D-055. Concept: `assets/art/concept/environments/villaggio-{1-botteghe,2-case,3-strutture,4-altre-terre}-concept.jpg`.
+41 edifici diversi e 43 pezzi di raccordo per comporre luoghi interi, secondo la decisione D-055. Concept: `assets/art/concept/environments/villaggio-{1-botteghe,2-case,3-strutture,4-altre-terre,5-seconda-serie}-concept.jpg`.
 Tutti usano l'atlante di questa cartella (legni, pietre e intonaco quasi bianchi, colore nei vertici) e la mappa delle normali di
 [`hp_house_kit`](../hp_house_kit/README.md): forme e colori cambiano, i materiali restano gli stessi, così il villaggio resta coordinato.
 Regole d'uso (superfici, contorno, ombra dal solo LOD2, cambio LOD) uguali a quelle di `hp_house_kit`.
@@ -54,6 +54,17 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `mountain_water_mill_wheel` |  | 3,3 x 0,9 x 1,6 | 5.003 / 1.105 / 817 | - |
 | `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 24.677 / 7.373 / 3.621 | 1 |
 | `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 21.720 / 7.096 / 3.248 | 1 |
+| `stables` | 33 stalle e maniscalco | 12,0 x 6,0 x 4,9 | 27.465 / 8.081 / 4.462 | - |
+| `cooperage` | 34 birraio e bottaio | 10,7 x 9,3 x 6,5 | 44.135 / 15.761 / 10.169 | 2 |
+| `bell_tower` | 35 torre campanaria | 5,8 x 6,1 x 12,9 | 35.027 / 12.371 / 6.789 | 2 |
+| `joinery` | 36 falegname | 10,8 x 6,6 x 4,6 | 29.001 / 9.685 / 4.535 | - |
+| `tithe_barn` | 37 granaio grande con cantina | 17,0 x 10,4 x 7,9 | 55.613 / 18.391 / 10.046 | 3 |
+| `remembrance_house` | 38 casa del ricordo | 8,1 x 7,5 x 7,0 | 33.702 / 11.620 / 5.987 | - |
+| `poultry_yard` | 39 pollaio e recinto | 7,8 x 5,3 x 3,5 | 26.628 / 5.447 / 2.558 | 1 |
+| `gatehouse` | 40 porta del villaggio | 15,5 x 5,5 x 10,9 | 73.290 / 25.538 / 15.392 | 2 |
+| `castle_keep` | mastio in rovina | 16,9 x 17,2 x 27,3 | 158.456 / 55.042 / 15.361 | 2 |
+
+`castle_keep` usa conci squadrati; è molto grande: LOD0 sotto i 20 m, LOD2 oltre i 60 m. Base visitabile, fronte verso +Z di Godot, spigolo crollato a destra.
 
 ## Raccordi
 

@@ -1,5 +1,5 @@
 # ---------- pezzi in piu' per case dalle forme diverse e strutture
-def rows_wall(mb, R, spans, z0, z1, d=.11, row=(.26, .42), wd=(.38, .95), back_=(.36, .30, .25), both=False, th=.5, cap=True):
+def rows_wall(mb, R, spans, z0, z1, d=.11, row=(.26, .42), wd=(.38, .95), back_=(.36, .30, .25), both=False, th=.5, cap=True, sides=False):
     """Muro di pietre a filari: spans(za, zb) -> [(x0, x1)] dice dove c'e' muro in quel filare (archi, rovine, timpani). Con due facce i gradoni scoperti hanno le loro pietre sopra."""
     z = z0
     while z < z1-.08:
@@ -12,7 +12,8 @@ def rows_wall(mb, R, spans, z0, z1, d=.11, row=(.26, .42), wd=(.38, .95), back_=
             if both:
                 quad(mb, [(b, th, z), (a, th, z), (a, th, z+h), (b, th, z+h)], PLASTER, back_)
                 with put(mb, b, th, 0, 180):
-                    m = max(1, n//2); [stone(mb, R, (b-a)*i/m, z, (b-a)/m, h, d*.7) for i in range(m)]
+                    m = max(1, round(n*.75) if sides else n//2); [stone(mb, R, (b-a)*i/m, z, (b-a)/m, h, d*.7) for i in range(m)]
+                if sides: quad(mb, [(b, 0, z), (b, th, z), (b, th, z+h), (b, 0, z+h)], PLASTER, back_); quad(mb, [(a, th, z), (a, 0, z), (a, 0, z+h), (a, th, z+h)], PLASTER, back_)
                 for x in (a, b):
                     with put(mb, x, 0 if x == b else th, 0, 90 if x == b else -90): stone(mb, R, 0, z, th, h, d*.6)
                 if cap:                                                                           # tratti che il filare di sopra non copre
