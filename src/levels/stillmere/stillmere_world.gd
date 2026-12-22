@@ -70,7 +70,8 @@ const BOARDWALK_LIFT := 0.35
 @export var heightmap_path: String = StillmereLayout.HEIGHTMAP_PATH
 @export var spawn_poi: String = "S01"
 @export var with_player: bool = true
-@export var show_poi_labels: bool = true
+## Development only: poles and names of the POIs, rings of the arenas.
+@export var show_poi_labels: bool = false
 ## Light preset applied at the start (see data/stillmere_light_presets.json).
 @export var start_preset: String = "dawn_fog"
 ## Prop scatter rules of this land (empty: no vegetation).
@@ -438,8 +439,8 @@ func _build_pois() -> void:
 		var color: Color = KIND_COLORS.get(entry["kind"], Color.GRAY)
 		if entry["phase"] == "F":
 			color = Color(0.7, 0.7, 0.7, 0.5)
-		_add_pillar(marker, color, entry["phase"] == "F")
 		if show_poi_labels:
+			_add_pillar(marker, color, entry["phase"] == "F")
 			var label := Label3D.new()
 			label.text = entry["id"]
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -457,13 +458,11 @@ func _add_pillar(parent: Node3D, color: Color, ghost: bool) -> void:
 	mesh.top_radius = 0.25
 	mesh.bottom_radius = 0.25
 	mesh.height = 6.0
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
+	var material := _flat(color)
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	if ghost:
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var instance := MeshInstance3D.new()
-	instance.name = "Pillar"
 	instance.mesh = mesh
 	instance.material_override = material
 	instance.position.y = 3.0
@@ -976,6 +975,8 @@ func _add_disc(
 
 ## Thin unshaded ring that shows the footprint of an arena; no collision.
 func _add_ring(parent: Node3D, pos: Vector3, radius: float, color: Color) -> void:
+	if not show_poi_labels:
+		return
 	var mesh := TorusMesh.new()
 	mesh.inner_radius = radius - 0.4
 	mesh.outer_radius = radius

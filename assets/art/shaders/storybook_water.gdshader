@@ -29,10 +29,10 @@ uniform float wave_scale = 0.045;
 uniform vec2 wave_dir_a = vec2(0.012, 0.006);
 uniform vec2 wave_dir_b = vec2(-0.007, 0.01);
 uniform float wave_strength : hint_range(0.0, 1.0) = 0.4;
-uniform float roughness : hint_range(0.0, 1.0) = 0.12;
+uniform float roughness : hint_range(0.0, 1.0) = 0.06;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
 uniform float fresnel_power = 4.0;
-uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.3;
+uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.45;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;

@@ -23,6 +23,8 @@ var direction := Vector3.ZERO
 ## Set by the receiver: the hit was blocked or parried.
 var blocked := false
 var parried := false
+## True when the hit landed on a part still standing (I-50).
+var weak_point := false
 ## Damage multiplier against any breakable part.
 var part_bonus: float = 1.0
 ## Extra multiplier against the part the page marks (I-48 window).

@@ -28,7 +28,6 @@ static func build(shape: String, size: Vector3) -> ArrayMesh:
 	var mesh := BlockoutMesh.new()
 	var builders: Dictionary = {
 		"_pen": _pen,
-		"_furrows": _furrows,
 		"_bale": _bale,
 		"_plough": _plough,
 		"_table": _table,
@@ -76,14 +75,6 @@ static func _rails(
 
 
 ## Ploughed ridges along X, one every 1.2 m.
-static func _furrows(m: BlockoutMesh, s: Vector3) -> void:
-	var rows := int(s.z / 1.2)
-	for i in rows:
-		var z := (float(i) + 0.5) * s.z / rows - s.z * 0.5
-		var color := EARTH if i % 2 == 0 else EARTH.lightened(0.05)
-		m.gable(Vector3(0.0, -0.08, z), Vector3(s.x, s.y + 0.08, 0.95), color)
-
-
 static func _bale(m: BlockoutMesh, s: Vector3) -> void:
 	m.box(Vector3(0.0, s.y * 0.5 - 0.03, 0.0), s, THATCH, Vector3(0.0, 0.0, 2.0))
 	for x: float in [-0.25, 0.25]:

@@ -430,12 +430,13 @@ def place_objects():
     places.empty_village(pl, near_road)
     places.lived_village(pl, near_road)
     places.hill_hamlet(pl, near_road)
+    kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../src/levels/hollow_plains/data/hollow_plains_objects.json")))["kinds"]
+    for zone, density in (("lived_village", 1.0), ("empty_village", 0.6), ("nw_hill", 0.7)):
+        places.dress_fronts(pl, zone, near_road, lambda i: places.doorsteps(i, kinds[i["k"]]), density)
 
     # --- Campi: solchi, recinti con varchi, covoni, spaventapasseri, cippi
     for f in FIELDS:
         zone = f["id"]
-        pl.put("furrows", *f["c"], f["yaw"], 0.0, zone)
-        pl.items[-1]["size"] = [f["size"][0], 0.35, f["size"][1]]
         corners = rect_corners(f["c"], (f["size"][0] + 6, f["size"][1] + 6), f["yaw"])
         for i in range(4):
             fence_line(pl, corners[i], corners[(i + 1) % 4], zone, gap=0.45)

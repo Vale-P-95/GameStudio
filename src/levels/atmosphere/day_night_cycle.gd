@@ -19,9 +19,14 @@ signal hour_changed(hour: int)
 ## land stays readable (at a fixed 0.75 the lake and the forest floor were lost).
 @export var exposure_high_sun := 0.9
 @export var exposure_low_sun := 1.3
+## Night has its own value, or the dark reads like day.
+@export var exposure_night := 1.3
 ## Extra ambient fill when the sun is low (the forest floor went black).
 @export var low_sun_fill := 1.25
 @export var tonemap_white := 4.0
+## Real shafts of light in the air (volumetric fog, Forward+ only): for strong PCs. Also
+## switched on by the `--god-rays` user argument.
+@export var god_rays := false
 ## Height of the noon sun (degrees).
 @export var noon_elevation := 62.0
 
@@ -35,6 +40,9 @@ var _wait := 0.0
 var _last_hour := -1
 var _probes: Array[Node] = []
 var _shafts: ShaderMaterial
+var _clouds: CloudShadows
+var _rain: RainWeather
+var _rain_presets: Dictionary = {}
 var _mist: ShaderMaterial
 
 
@@ -48,7 +56,11 @@ func _process(delta: float) -> void:
 	var preset: String = _world.get("current_preset")
 	if preset != _seen_preset:
 		_seen_preset = preset
+		_rain.set_amount(float(_rain_presets.get(preset, 0.0)))
 		jump_to(preset)
+		# No sunbeams through a storm (weather presets hold the clock: apply() does not run).
+		if _shafts != null and _rain_presets.has(preset):
+			_shafts.set_shader_parameter("intensity", 0.0)
 		_wait = 0.0
 	elif not holding and day_minutes > 0.0:
 		time_of_day = fposmod(time_of_day + delta * 24.0 / (day_minutes * 60.0), 24.0)
@@ -83,7 +95,8 @@ func apply() -> void:
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
 	sun.basis = Basis.looking_at(-(light["to_light"] as Vector3), Vector3.UP)
-	env.tonemap_exposure = lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
+	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
+	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = values["ambient_color"]
 	env.ambient_light_energy = (
@@ -93,6 +106,9 @@ func apply() -> void:
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
 	_apply_effects(values)
+	_apply_weather_light(
+		env, shaft_strength(time_of_day), float(values.get("cloud_coverage", 0.45))
+	)
 	if int(time_of_day) != _last_hour:
 		_last_hour = int(time_of_day)
 		_refresh_probes()
@@ -174,6 +190,18 @@ func _load() -> bool:
 	var cycle: Dictionary = parsed["day_cycle"]
 	_keys = build_keys(parsed["presets"], cycle)
 	_hours = cycle.get("preset_hours", {})
+	# A pale land (Hollow Plains) asks for less opening up than a forest.
+	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
+	exposure_low_sun = float(exposure[0])
+	exposure_high_sun = float(exposure[1])
+	exposure_night = float(exposure[2]) if exposure.size() > 2 else exposure_low_sun
+	_clouds = CloudShadows.new()
+	_world.add_child.call_deferred(_clouds)
+	_rain = RainWeather.new()
+	_world.add_child.call_deferred(_rain)
+	_rain_presets = cycle.get("rain", {})
+	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
+		_god_rays(_world.get("environment"), _world.get("sun"))
 	_shadows(_world.get("sun"))
 	var env: Environment = _world.get("environment")
 	env.tonemap_white = tonemap_white
@@ -188,6 +216,10 @@ func _load() -> bool:
 func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_blend_splits = true
+	# A short first cascade: crisp shadows of leaves and feet around Wren.
+	sun.directional_shadow_split_1 = 0.06
+	sun.directional_shadow_split_2 = 0.18
+	sun.directional_shadow_split_3 = 0.45
 	sun.directional_shadow_max_distance = 190.0
 	sun.directional_shadow_fade_start = 0.85
 	sun.directional_shadow_split_1 = 0.07
@@ -217,6 +249,25 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 			preset[key] = (values[key] as Color).to_html(false)
 	StorybookAtmosphere.apply_sky(env.sky, preset)
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
+
+
+## Thin volumetric haze that the sun lights: trees and walls cut shafts out of it.
+func _god_rays(env: Environment, sun: DirectionalLight3D) -> void:
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.01
+	env.volumetric_fog_anisotropy = 0.75
+	env.volumetric_fog_length = 90.0
+	env.volumetric_fog_ambient_inject = 0.0
+	sun.light_volumetric_fog_energy = 2.5
+
+
+## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
+func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
+	if _clouds != null:
+		_clouds.set_sky(sun_height, coverage)
+	if env.glow_enabled:
+		env.glow_intensity = lerpf(0.55, 0.35, sun_height)
+		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_height)
 
 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.

@@ -85,7 +85,11 @@ func _update_target() -> void:
 	if resolve == null:
 		return
 	var data: CreatureData = target.get("data")
-	_target_name.text = data.display_name if data != null else String(target.name)
+	var title := data.display_name if data != null else String(target.name)
+	var part := player.lock_on.locked_part()
+	if part != null:
+		title += " · " + tr(part.part_name)
+	_target_name.text = title
 	_target_bar.value = resolve.ratio()
 
 
@@ -197,6 +201,10 @@ func _build() -> void:
 	root.add_child(wheel)
 	if player != null:
 		wheel.bind(player)
+
+	var markers := CombatMarkers.new()
+	markers.player = player
+	root.add_child(markers)
 
 	var minimap := Minimap.new()
 	minimap.player = player

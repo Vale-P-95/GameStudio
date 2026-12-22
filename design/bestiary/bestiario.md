@@ -90,9 +90,11 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Immagini.**
 
-![Cuero, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/cuero/cuero_tavola_multivista.jpg)
+![Cuero, tavola multivista Higgsfield (dall'alto, fronte, retro, fianchi)](../../assets/art/concept/creatures/cuero/cuero_tavola_multivista.jpg)
 
 ![Cuero, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/cuero/cuero_stile_c_34.jpg)
+
+![Cuero, primo piano dei quattro occhi](../../assets/art/concept/creatures/cuero/cuero_primo_piano_volto_34_stile_c.jpg)
 
 ### Fate
 
@@ -492,9 +494,11 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Immagini.**
 
-![Basajaun, riferimento Higgsfield](../../assets/art/concept/creatures/basajaun/basajaun_riferimento_higgsfield.jpg)
+![Basajaun, tavola multivista Higgsfield](../../assets/art/concept/creatures/basajaun/basajaun_tavola_multivista.jpg)
 
-![Basajaun, viste di riferimento e modello 3D (metodo multivista)](../../production/qa/evidence/creature-pipeline/basajaun-fedele/confronto_viste.jpg)
+![Basajaun, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/basajaun/basajaun_stile_c_34.jpg)
+
+![Basajaun, primo piano del volto](../../assets/art/concept/creatures/basajaun/basajaun_primo_piano_volto_34_stile_c.jpg)
 
 ### Boitatá
 
