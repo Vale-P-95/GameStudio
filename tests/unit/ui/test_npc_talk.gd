@@ -18,3 +18,11 @@ func test_talk_pauses_the_game_and_gives_it_back() -> void:
 	assert_bool(done[0]).is_true()
 	assert_bool(get_tree().paused).is_false()
 	talk.queue_free()
+
+
+func test_the_game_can_load_its_script_and_it_matches_the_written_one() -> void:
+	assert_object(load(NpcTalk.SCRIPT_PATH)).is_not_null()
+	var written := "res://design/narrative/dialogue/vertical_slice.dialogue"
+	assert_str(FileAccess.get_file_as_string(NpcTalk.SCRIPT_PATH)).is_equal(
+		FileAccess.get_file_as_string(written)
+	)

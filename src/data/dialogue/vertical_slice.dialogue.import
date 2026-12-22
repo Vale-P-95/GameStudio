@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cp5t40y8d3cv0"
+path="res://.godot/imported/vertical_slice.dialogue-1c23493f592425abeb7f23956df3a535.tres"
+
+[deps]
+
+source_file="res://src/data/dialogue/vertical_slice.dialogue"
+dest_files=["res://.godot/imported/vertical_slice.dialogue-1c23493f592425abeb7f23956df3a535.tres"]
+
+[params]
+
+defaults=true
