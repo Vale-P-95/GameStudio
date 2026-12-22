@@ -1,6 +1,6 @@
-# Creature di contorno: proposta
+# Creature di contorno
 
-22 dicembre 2026 · Stato: **Proposta** (P-09 in [DECISIONS.md](../../docs/DECISIONS.md)). Nessuna immagine o modello si genera prima della scelta di Valerio.
+22 dicembre 2026 · Stato: **Approvato** (D-055 in [DECISIONS.md](../../docs/DECISIONS.md)). Immagini e modelli si generano solo dopo un sì di Valerio sulla spesa.
 
 Richiesta di Valerio: oltre alle creature in sviluppo, altre che compaiono negli ambienti, da combattere o con cui interagire spesso, per crescere e fare missioni.
 
@@ -15,7 +15,7 @@ Skill usate: `pacing-and-the-player-journey` (ritmo degli incontri ripetuti). Fo
 | Tornano | Sì, dopo la sosta | Sì, finché la pagina non è completa; dopo sono più rare e si sa come evitarle |
 | Pagina | Nota breve nel taccuino, senza Passage | Pagina breve di 3 righe, senza Passage |
 
-Le nidiate sono una **estensione del canone**: oggi "ogni sorgente dà una creatura sola". La proposta aggiunge che alcune sorgenti, per le creature che il mito vuole in gruppo, ne danno una nidiata. Va approvata da Valerio e riportata dalla sessione trama.
+Le nidiate sono una **estensione del canone**: oggi "ogni sorgente dà una creatura sola". Con D-055, alcune sorgenti, per le creature che il mito vuole in gruppo, alcune sorgenti ne danno una nidiata: la sessione trama lo riporta nella bibbia narrativa.
 
 ## 2. Terra per terra
 
@@ -116,7 +116,7 @@ Stima per modello: tavola finale 1,5 crediti più base 3D da 22. Il saldo il 22 
 
 Lavoro: scheletri condivisi per quadrupedi e uccelli, 4-6 animazioni per creatura, 3-6 mila triangoli ciascuna per reggere i gruppi.
 
-## 8. Da allineare se approvata
+## 8. Da allineare
 
 - Trama: eccezione delle nidiate nella bibbia narrativa.
 - Bestiario: righe brevi delle nidiate e degli animali; schede di leprecauno e fata.
