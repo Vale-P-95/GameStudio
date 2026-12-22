@@ -13,6 +13,10 @@ signal hour_changed(hour: int)
 @export var day_minutes := 24.0
 ## Seconds between two updates of the sky and light values.
 @export var update_interval := 0.2
+## Filmic exposure and white point of the land. The default white of 1.0 burnt Wren's skin
+## in the morning light; these keep it (measured with the character thread).
+@export var tonemap_exposure := 0.75
+@export var tonemap_white := 4.0
 ## Height of the noon sun (degrees).
 @export var noon_elevation := 62.0
 
@@ -163,6 +167,9 @@ func _load() -> bool:
 	_keys = build_keys(parsed["presets"], cycle)
 	_hours = cycle.get("preset_hours", {})
 	_shadows(_world.get("sun"))
+	var env: Environment = _world.get("environment")
+	env.tonemap_exposure = tonemap_exposure
+	env.tonemap_white = tonemap_white
 	_probes = _world.find_children("*", "ReflectionProbe", true, false)
 	_shafts = _material_under("LightShafts")
 	_mist = _material_under("Mist")
