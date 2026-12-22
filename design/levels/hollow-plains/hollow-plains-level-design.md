@@ -160,7 +160,7 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Granaio grande della fattoria | cantina | porta bassa sul fianco |
 | Mastio in rovina | sotterraneo | botola nella base visitabile, ante modellate |
 
-Attorno alle botole resta libero almeno 1,8 m. Prove: 40 porte su 40 raggiunte a piedi, nessun intoppo.
+Attorno alle botole resta libero almeno 1,8 m. Prove: 41 porte su 41 raggiunte a piedi, nessun intoppo.
 
 **Compattezza e merci** (dopo il confronto con i concept: spazi troppo larghi e vuoti).
 | Cosa | Prima | Ora |
@@ -181,7 +181,7 @@ Ancora da collegare: cantine con uscita propria, casa-torre, Sala dei Capifamigl
 | Quote, scale, stradina, ruscello, muri e case | `gen_borgo.py`, in coordinate locali (u verso destra salendo, v verso valle). In cima a ogni scala il terreno ha un pianerottolo |
 | Ruscello | `src/levels/dressing/brook.gd` e `storybook_brook.gdshader`: segue il terreno, non risale mai, diventa cascata dove la pendenza è forte |
 | Orti | `garden_shapes.gd`: cavoli, fagioli sui pali, zucche, erbe |
-| Lastricato di piazza e cortile | strato `terrain_hp_paving`, fatto da `surface_hp_paving` con `tools/art/terrain_layer_from_surface.py`. Sostituisce l'ardesia, che all'ombra era viola |
+| Lastricato di piazza e cortile | strato `terrain_hp_paving`, fatto da `tools/art/make_paving_texture.py`. Sostituisce l'ardesia, che all'ombra era viola |
 
 In piazza, attorno al pozzo: banco, carretto, vasi, ceste e panni stesi. Nel cortile il drappo non copre più la visuale.
 **Seconda versione, al livello del concept** (richiesta di Valerio del 22 dicembre: più dettaglio, meno spoglio).
@@ -193,8 +193,18 @@ In piazza, attorno al pozzo: banco, carretto, vasi, ceste e panni stesi. Nel cor
 | Niente rocce automatiche sulle scarpate costruite | `no_cliffs` nel layout: cerchi (x, z, raggio) |
 | Chiazze di erba bassa e terra calpestata | `worn()` in `gen_borgo.py`: (x, z, raggio, forza 0-1), dipinte dal mondo sul terreno |
 | Erba più verde lungo acqua, muri e orti | `greens()` in `gen_borgo.py`, moltiplica la tinta del suolo e dell'erba |
-| Selciato di piazza e cortile | `terrain_hp_paving_albedo.png` (pietra chiara, muschio nelle fughe), `STONE_UV_SCALE`, ciuffi con le regole `paving_tufts_*` |
+| Selciato di piazza e cortile | `tools/art/make_paving_texture.py` (lastre di misure e tinte diverse, muschio, terra e paglia nelle fughe), `STONE_UV_SCALE`, ciuffi con le regole `paving_tufts_*` |
 | Ora delle viste di controllo | `tools/godot/hollow_plains_shots.gd`: il nome di un preset oppure un'ora del ciclo ("14.8"), senza nuvole di passaggio |
+
+**Piazza e cortile, terza versione** (22 dicembre: le viste di controllo guardano da sotto il portico e da sotto la casa-ponte, come le tavole).
+
+| Cosa | Dove si regola |
+| --- | --- |
+| Piazza: mercato al centro, quercia dietro, scalinata con Sala dei Capifamiglia e torre campanaria sullo sfondo, pozzo con tettoia, banco e carretto davanti al portico | `lived_village()` in `gen_places.py` |
+| Cortile: fucina rivolta all'ingresso, tettoia del carradore in fondo col mulino dietro, torre e vasaio sul gradone di 1 m, muri di cinta intonacati, vasca di pietra | `lived_village()`, `TERRACES`, `WEST_LANE` |
+| Fuoco della fucina e luci calde (portico, mercato, casa-ponte) | `FIRES` e `LAMPS` in `gen_places.py`, chiavi `fires` e `lamps` del layout |
+| Solchi dei carri sul selciato | `ruts()` in `gen_places.py`, aggiunti alle chiazze `worn` |
+| Scala curva e arnie del borgo | `STAIRS` e `beehive_skep` in `gen_borgo.py` |
 
 Confronto dei tre luoghi con i concept: `production/qa/evidence/environments/hollow-plains-tre-luoghi-concept-2026-12-22.jpg`.
 Borgo, primo confronto: `production/qa/evidence/environments/hollow-plains-borgo-concept-2026-12-22.jpg`
