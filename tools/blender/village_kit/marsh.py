@@ -422,4 +422,13 @@ def reed_bed(n, L, W):
                         for i in range(7): t = 2*math.pi*(i+.5*k)/7; u_ = Vector((math.cos(t), math.sin(t), 0)); w_ = Vector((-u_.y, u_.x, 0)); b_ = Vector((x, y, .04)); mb.add([b_, b_+u_*r_*.6+w_*.028+Vector((0, 0, z_*.5)), b_+u_*r_+Vector((0, 0, z_)), b_+u_*r_*.6-w_*.028+Vector((0, 0, z_*.5))], [(0, 1, 2, 3), (3, 2, 1, 0)], [uv(PLASTER, .5, .5)]*4, [.8, 1, 1.2, 1])
         return mb, []
     return go
-MARSH = {"marsh_house_small": marsh_house_small, "marsh_house_gable": marsh_house_gable, "marsh_house_two": marsh_house_two, "marsh_smokehouse": marsh_smokehouse, "marsh_watchtower": marsh_watchtower, "marsh_boat_house": marsh_boat_house, "marsh_pier_4": pier('a'), "marsh_pier_4_b": pier('b'), "marsh_pier_end": pier('end'), "marsh_catwalk_6": marsh_catwalk, "marsh_reed_boat": marsh_reed_boat, "marsh_net_rack": marsh_net_rack, "marsh_fish_rack": marsh_fish_rack, "marsh_laundry": marsh_laundry, "marsh_fish_traps": marsh_traps, "marsh_reed_bed": reed_bed(26, 1.9, 1.1), "marsh_reed_bed_b": reed_bed(14, 1.0, .9)}
+def beehive_skep(R):
+    """Arnia di paglia sfusa sul suo banchetto, per file e muretti."""
+    mb = MB()
+    with put(mb, 0, 0, .16): plank(mb, R, (0, 0, .03), (.78, .70, .06)); 
+    for x in (-.26, .26):
+        for y in (-.22, .22): log(mb, R, (x*1.1, y*1.1, -.12), (x, y, .17), .045, wob=.1, seg=1)
+    with put(mb, 0, .02, .22): skep(mb, R, .33, .72)
+    [blade(mb, R, (R.gauss(0, .30), R.gauss(0, .26), -.02), R.uniform(.08, .22), L3(.02, .04, .1), .6, R.uniform(0, 6.28), R.choice((0, 1)), .8) for _ in range(L3(26, 8, 2))]
+    return mb, [((-.36, -.33, -.1), (.36, .33, .92))]
+MARSH = {"marsh_house_small": marsh_house_small, "marsh_house_gable": marsh_house_gable, "marsh_house_two": marsh_house_two, "marsh_smokehouse": marsh_smokehouse, "marsh_watchtower": marsh_watchtower, "marsh_boat_house": marsh_boat_house, "marsh_pier_4": pier('a'), "marsh_pier_4_b": pier('b'), "marsh_pier_end": pier('end'), "marsh_catwalk_6": marsh_catwalk, "marsh_reed_boat": marsh_reed_boat, "marsh_net_rack": marsh_net_rack, "marsh_fish_rack": marsh_fish_rack, "marsh_laundry": marsh_laundry, "marsh_fish_traps": marsh_traps, "marsh_reed_bed": reed_bed(26, 1.9, 1.1), "marsh_reed_bed_b": reed_bed(14, 1.0, .9), "stairs_worn_curve": stairs_curve(1), "stairs_worn_curve_m": stairs_curve(-1), "beehive_skep": beehive_skep}

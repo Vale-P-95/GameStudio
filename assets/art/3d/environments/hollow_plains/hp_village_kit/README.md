@@ -43,7 +43,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `washhouse` | 21 lavatoio | 7,5 x 5,8 x 4,0 | 23.548 / 8.030 / 2.755 | - |
 | `windmill_wood` | 22 mulino di legno | 4,3 x 8,1 x 7,8 | 19.714 / 4.276 / 2.026 | 2 |
 | `windmill_wood_sails` |  | 6,6 x 1,9 x 3,3 | 3.923 / 1.127 / 467 | - |
-| `apiary` | 23 apiario | 9,8 x 6,2 x 3,0 | 40.487 / 15.939 / 5.912 | 1 |
+| `apiary` | 23 apiario | 9,9 x 6,4 x 3,0 | 44.092 / 15.118 / 4.679 | 1 |
 | `ruined_tower` | 24 torre in rovina | 6,7 x 6,6 x 9,9 | 74.477 / 22.582 / 8.897 | - |
 | `marsh_stilt_hut` | 25 capanna su palafitte | 7,8 x 9,6 x 10,0 | 27.192 / 6.629 / 2.644 | 1 |
 | `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,7 | 34.165 / 9.286 / 3.293 | 1 |
@@ -62,7 +62,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `remembrance_house` | 38 casa del ricordo | 8,1 x 7,5 x 7,0 | 31.361 / 12.992 / 5.987 | - |
 | `poultry_yard` | 39 pollaio e recinto | 7,8 x 5,3 x 3,5 | 29.064 / 5.589 / 2.580 | 1 |
 | `gatehouse` | 40 porta del villaggio | 15,5 x 5,5 x 10,9 | 72.505 / 31.872 / 16.008 | 2 |
-| `castle_keep` | mastio in rovina | 17,9 x 17,8 x 27,3 | 273.150 / 74.600 / 20.542 | 2 |
+| `castle_keep` | mastio in rovina | 17,8 x 17,7 x 25,0 | 289.726 / 74.162 / 19.968 | 2 |
 
 `castle_keep` ha muri propri (`old_wall`, `block`, `chunk`, `weather` in `keep.py`): conci irregolari, nucleo a vista nel crollo, muschio e colature nei colori dei vertici. L'edera (`ivy_leaf`, `vines` in `parts.py`) è fatta di foglie a cinque lobi, usata anche dalle chiome. Il mastio è molto grande: LOD0 sotto i 20 m, LOD2 oltre i 60 m. Base visitabile, fronte verso +Z di Godot, spigolo crollato a destra.
 
@@ -208,6 +208,9 @@ Script `ruins.py`, concept `hollow-plains-insieme-borgo-sotto-rovina.jpg`. I mur
 | `wall_retain_120_bulge` | spanciatura e breccia con le pietre a terra, 3 m | 3,8 x 2,3 x 1,6 | 7.193 / 1.350 / 525 |
 | `wall_retain_120_half` | modulo da 1,5 m per le curve strette | 2,4 x 1,7 x 1,7 | 2.900 / 578 / 204 |
 | `stairs_worn` | gradoni consumati: passaggio 3,4 m, sale 3,25 m su 7,8 m, origine al centro come `stairs_ramp` | 5,7 x 8,1 x 3,6 | 11.766 / 2.947 / 1.511 |
+| `stairs_worn_curve` | gradoni consumati ad arco di 35 gradi, passaggio 4,5 m, sale 3,25 m; origine al centro della corda di 7,8 m, esce verso +X | 7,0 x 9,9 x 3,5 | 12.129 / 2.963 / 1.510 |
+| `stairs_worn_curve_m` | la stessa, specchiata | 6,9 x 9,9 x 3,5 | 12.270 / 2.965 / 1.508 |
+| `beehive_skep` | arnia di paglia sfusa sul banchetto | 1,5 x 1,3 x 1,0 | 1.676 / 520 / 145 |
 | `castle_crest_a` | mura di cresta, 6 m, alte circa 4 m | 6,8 x 4,7 x 4,5 | 27.010 / 4.359 / 1.114 |
 | `castle_crest_b` | mura di cresta, 6 m, alte circa 6 m | 7,0 x 4,2 x 6,9 | 29.058 / 5.782 / 1.368 |
 | `castle_crest_c` | mura di cresta, 6 m, alte circa 8 m, due finestre | 6,7 x 3,8 x 8,4 | 34.106 / 7.340 / 1.967 |
