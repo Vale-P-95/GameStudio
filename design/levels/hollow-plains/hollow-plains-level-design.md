@@ -54,14 +54,14 @@ Rispetta la regola del ritmo: un riposo prima del climax (6.6 è tensione ma sen
 | Terreno totale | 1.536 × 1.536 m (6 × 6 regioni da 256 m) | Come Stillmere e Cedar Deep: stessi strumenti, stesso budget di memoria |
 | Nucleo giocabile | circa 1,2 × 1,2 km | Un altopiano deve sembrare grande; il vuoto è il tema, ma a 4,5 m/s servono POI ogni 30 secondi |
 | Rilievo | piatto (±12 m), con un'unica gobba bassa a est (il "margine del cielo") e due letti di torrente secco | Orizzontale totale (art direction); il piano permette di vedere i POI da 300 m |
-| Percorso critico | circa 2.600 m, 7 tratti | Ritmo da 60-75 minuti con i dialoghi |
-| Distanza massima da un POI | 120 m | Un POI ogni 25-30 secondi |
+| Percorso critico | 3.102 m, 7 tratti (misurato da `gen_layout.py`) | Ritmo da 60-75 minuti con i dialoghi |
+| Distanza massima da un POI | 120 m (misurata: 91 m) | Un POI ogni 25-30 secondi |
 
 ### 2.2 Zone *[PROPOSTA di disposizione, coordinate indicative, X est, Z sud, acqua assente]*
 | Zona | Dove (m) | Carattere |
 | --- | --- | --- |
 | Strada d'ingresso | da (0, 560) a (0, 430) | Strada sterrata su steppa, una direzione |
-| Il Villaggio Vuoto (6.1) | (-60, 300), raggio 70 | Dodici case a porte aperte, pozzo, carro, telaio; haetae sulla strada |
+| Il Villaggio Vuoto (6.1) | (-60, 300), raggio 70 | Quattordici case a porte aperte, pozzo, carro, telaio; haetae sulla strada |
 | Il Villaggio Abitato (6.2) | (-300, 80), raggio 60 | L'unico ancora vissuto, consiglio dei capifamiglia, campi seminati intorno |
 | Il Pascolo (6.3) | (120, 160) | Prateria con il bonnacon; albero di spine isolato |
 | La Cantina (6.4) | (-180, -60) | Granaio in rovina con cantina, la vecchia |
@@ -116,8 +116,21 @@ Valori da `incontri-terre-successive.md` (Resolve 150, difesa 20 per le cacce).
 - Budget (GTX 1660): scatter di erba con LOD, visibilità 150 m; nessun albero fitto. Più leggero di Cedar Deep.
 - Cielo e luce: preset "Hollow Plains" (sole duro, ombre lunghe), shader del cielo D-053.
 
-## 6. Piano di blockout
-Solo dopo l'approvazione: layout JSON e `gen_layout.py` (come Stillmere), terreno, case vuote a blocchi, POI numerati HP-xx, poi screenshot ed evidenze in `production/qa/evidence/`.
+## 6. Blockout (fatto il 22 dicembre 2026)
+Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/hollow-plains-blockout-2026-12-22.jpg`.
+
+| Cosa | Dove |
+| --- | --- |
+| Fonte unica di terreno, percorsi, POI, arene e oggetti | `gen_layout.py --install` scrive JSON e R16 in `src/levels/hollow_plains/data/` |
+| Scena del livello | `src/levels/hollow_plains/hollow_plains_world.tscn` |
+| Catalogo degli oggetti (misure, collisione, modello) | `data/hollow_plains_objects.json` |
+| Volumi provvisori | `hollow_plains_shapes.gd`. Quando arriva un modello rifinito si aggiunge `model` nel catalogo e il volume sparisce |
+| Erba fitta attorno alla telecamera, scatter e tinte | `data/hollow_plains_dressing.json` |
+| Schermate e prova di camminata | `tools/godot/hollow_plains_shots.tscn`, `tools/godot/hollow_plains_walk.tscn` (entra in tutti gli edifici) |
+
+Oggetti posati: 922, contro i circa 670 della sezione 9.5 (in più staccionate, vasi e massi). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
+**Ancora da fare:** edifici e prop rifiniti al posto dei volumi, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
+luci definitive e ciclo del giorno, misura dei fotogrammi sulla GTX 1660 Super, scena separata della Pancia.
 
 ## 7. Domande per Valerio, con proposta
 1. **Dimensioni:** 1,5 km di terreno e circa 1,2 km di nucleo? *Proposta sì: stessi strumenti, il vuoto si ottiene con la distanza tra i POI.*
@@ -144,7 +157,7 @@ Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finch
 ### 9.1 Edifici e strutture
 | Elemento | Misure | Quantità | Dove | Pri. | Stato |
 | --- | --- | --- | --- | --- | --- |
-| Casa contadina a porte aperte (tetto di paglia, 2 varianti) | 7 × 5 × 4,5 m | 14 vuote + 8 abitate | Villaggio Vuoto, Villaggio Abitato | P0 | ◐ |
+| Casa contadina a porte aperte (tetto di zolle come nel concept, 2 varianti) | 7 × 5 × 4,5 m | 14 vuote + 8 abitate | Villaggio Vuoto, Villaggio Abitato | P0 | ◐ |
 | Granaio con cantina | 10 × 7 × 6 m | 3 | Cantina (6.4), campi | P0 | ◐ |
 | Fienile aperto | 12 × 8 × 6 m | 4 | campi, Pascolo | P1 | ○ |
 | Mulino a vento | base 6 m, altezza 14 m | 2 | Villaggio Abitato, cresta | P1 | ○ |
@@ -152,7 +165,7 @@ Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finch
 | Rifugio sulla strada (capanna) | 5 × 4 × 3,5 m | 3 | rifugio 6.8, Strada Est | P0 | ◐ |
 | Torre di guardia di legno | 3 × 3 × 10 m | 5 | Strada Est, margini | P1 | ○ |
 | Recinti e stalle | 10 × 10 m | 12 | villaggi, Pascolo | P1 | ○ |
-| **Castello: la Casa-torre dei Fell?** vedi 9.4 | torre 12 × 12 × 22 m + cortile 40 × 30 m | 1 | collina nord-ovest | P2 | ○ |
+| Casa-torre in rovina (vedi 9.4) | torre 12 × 12 × 22 m + cortile 40 × 30 m | 1 | collina nord-ovest | P2 | ◐ |
 
 ### 9.2 Prop (arredo, tracce di vita, segni del vuoto)
 | Elemento | Misure | Quantità | Dove | Pri. | Stato |
@@ -182,13 +195,11 @@ Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finch
 | Letto del torrente secco: ghiaia e massi tondi | 1 strip da 800 m | P1 | ○ |
 | Gobba del Margine del Cielo con pietre erette | 12 | P1 | ○ |
 
-### 9.4 Il castello: dove e perché *[PROPOSTA]*
-Nei documenti di trama di Hollow Plains non c'è un castello: la terra ha un **consiglio di capifamiglia**, non un signore (a Cedar Deep c'è Lord Halvard Fell, a Stillmere Lady Ilda). Per
-non inventare un potere che la trama non ha, propongo due elementi invece di un castello vero:
-1. **La Sala dei Capifamiglia** (P0): edificio di pietra a due piani, 16 × 10 × 9 m, nel Villaggio Abitato. È il "castello" del livello: dove si svolge 6.2.
-2. **Rovina di un forte sulla collina nord-ovest** (P2): una casa-torre abbandonata di chi possedeva queste terre prima delle ondate di Khodumodumo, 12 × 12 × 22 m con cortile in macerie. Funziona da
-   landmark visibile da 400 m (l'unico "oggetto verticale" grande, in linea con la regola di leggibilità) e da luogo di esplorazione opzionale (nota di bestiario sul basilisco, riparo per il rifugio).
-Un castello abitato richiede una decisione di trama: *domanda per Valerio*, se vuole un signore delle Hollow Plains al posto del consiglio.
+### 9.4 Il castello: deciso da Valerio (22 dicembre 2026)
+Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha approvato la proposta: **nessun castello abitato**, due elementi al suo posto.
+1. **La Sala dei Capifamiglia** (P0): edificio di pietra a due piani, 16 × 10 × 9 m, nel Villaggio Abitato. Ospita la scena 6.2.
+2. **Casa-torre in rovina sulla collina nord-ovest**: 12 × 12 × 22 m, con cortile in macerie, visibile da lontano. Era di chi possedeva queste terre prima delle ondate di Khodumodumo.
+   Luogo facoltativo da esplorare. Stendardi e porta borchiata non servono.
 
 ### 9.5 Per zona
 | Zona | Elementi principali | Conteggio di riferimento |
