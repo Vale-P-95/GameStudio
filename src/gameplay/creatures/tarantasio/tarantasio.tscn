@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_roar_01.wav" id="12_roar"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_roar_02.wav" id="13_roar"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="90_foley"]
+[ext_resource type="Shader" path="res://src/shaders/breath_sac.gdshader" id="14_sac"]
 
 [sub_resource type="AudioStreamRandomizer" id="Stream_roar"]
 random_pitch_semitones = 0.5
@@ -37,14 +38,13 @@ size = Vector3(1.2, 1.2, 1.2)
 size = Vector3(2.4, 1.6, 5)
 
 [sub_resource type="SphereMesh" id="Mesh_sac"]
-radius = 0.45
-height = 0.9
+radius = 0.42
+height = 0.96
+radial_segments = 48
+rings = 32
 
-[sub_resource type="StandardMaterial3D" id="Mat_sac"]
-albedo_color = Color(0.72, 0.66, 0.2, 1)
-emission_enabled = true
-emission = Color(0.9, 0.8, 0.2, 1)
-emission_energy_multiplier = 0.6
+[sub_resource type="ShaderMaterial" id="Mat_sac"]
+shader = ExtResource("14_sac")
 
 [node name="Tarantasio" type="CharacterBody3D"]
 collision_layer = 4
@@ -65,12 +65,12 @@ shape = SubResource("Shape_body")
 transform = Transform3D(-0.65, 0, 0, 0, 0.65, 0, 0, 0, -0.65, 0, 0, 0)
 
 [node name="SacLeft" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 3.4, -7.2)
+transform = Transform3D(0.8, 0, 0, 0, 1.05, -0.45, 0, 0.45, 1.05, -0.48, 3.25, -6.85)
 mesh = SubResource("Mesh_sac")
 surface_material_override/0 = SubResource("Mat_sac")
 
 [node name="SacRight" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 3.4, -7.2)
+transform = Transform3D(0.8, 0, 0, 0, 1.05, -0.45, 0, 0.45, 1.05, 0.48, 3.25, -6.85)
 mesh = SubResource("Mesh_sac")
 surface_material_override/0 = SubResource("Mat_sac")
 

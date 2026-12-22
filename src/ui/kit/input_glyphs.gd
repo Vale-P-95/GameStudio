@@ -49,6 +49,13 @@ static func device_of(event: InputEvent, current: Device) -> Device:
 	return current
 
 
+## Name of a gamepad button, Xbox wording unless `for_device` is PlayStation.
+static func pad_name(button_index: int, for_device: Device = Device.XBOX) -> String:
+	if not _PAD_NAMES.has(button_index):
+		return "Pad %d" % button_index
+	return _PAD_NAMES[button_index][1 if for_device == Device.PLAYSTATION else 0]
+
+
 ## Name of the button bound to `action` on `for_device`, or "".
 static func label(action: StringName, for_device: Device) -> String:
 	if for_device == Device.KEYBOARD:

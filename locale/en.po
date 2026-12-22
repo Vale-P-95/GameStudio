@@ -206,6 +206,9 @@ msgstr "Damage taken"
 msgid "UI.ASSIST.SPEED"
 msgstr "Game speed"
 
+msgid "UI.ASSIST.SHAKE"
+msgstr "Camera shake"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Mark attacks from out of view"
 
@@ -493,3 +496,111 @@ msgstr "For centuries the dragon held the lake and the land around it. A holy ma
 
 msgid "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
 msgstr "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
+
+msgid "UI.CONTROLS.TITLE"
+msgstr "Controls"
+
+msgid "UI.CONTROLS.NOTE"
+msgstr "Choose a box, then press the new key or button. Esc keeps the old one. Inputs already in use swap places."
+
+msgid "UI.CONTROLS.PRESS"
+msgstr "Press…"
+
+msgid "UI.CONTROLS.KEYBOARD"
+msgstr "Keyboard"
+
+msgid "UI.CONTROLS.PAD"
+msgstr "Gamepad"
+
+msgid "UI.CONTROLS.RESET"
+msgstr "Restore defaults"
+
+msgid "UI.CONTROLS.CLOSE"
+msgstr "Close"
+
+msgid "UI.CONTROLS.MOVE_FORWARD"
+msgstr "Move forward"
+
+msgid "UI.CONTROLS.MOVE_BACK"
+msgstr "Move back"
+
+msgid "UI.CONTROLS.MOVE_LEFT"
+msgstr "Move left"
+
+msgid "UI.CONTROLS.MOVE_RIGHT"
+msgstr "Move right"
+
+msgid "UI.CONTROLS.JUMP"
+msgstr "Jump"
+
+msgid "UI.CONTROLS.DODGE_SPRINT"
+msgstr "Dodge / sprint (pad)"
+
+msgid "UI.CONTROLS.WALK_TOGGLE"
+msgstr "Walk on/off"
+
+msgid "UI.CONTROLS.ATTACK_LIGHT"
+msgstr "Light attack"
+
+msgid "UI.CONTROLS.ATTACK_HEAVY"
+msgstr "Heavy attack"
+
+msgid "UI.CONTROLS.BLOCK"
+msgstr "Guard"
+
+msgid "UI.CONTROLS.LOCK_ON"
+msgstr "Lock on"
+
+msgid "UI.CONTROLS.LOCK_TARGET_PREV"
+msgstr "Previous target"
+
+msgid "UI.CONTROLS.LOCK_TARGET_NEXT"
+msgstr "Next target"
+
+msgid "UI.CONTROLS.BOW"
+msgstr "Bow"
+
+msgid "UI.CONTROLS.SLING"
+msgstr "Sling"
+
+msgid "UI.CONTROLS.SWITCH_WEAPON"
+msgstr "Change weapon"
+
+msgid "UI.CONTROLS.TOOL_1"
+msgstr "Tool 1"
+
+msgid "UI.CONTROLS.TOOL_2"
+msgstr "Tool 2"
+
+msgid "UI.CONTROLS.TOOL_3"
+msgstr "Tool 3"
+
+msgid "UI.CONTROLS.TOOL_4"
+msgstr "Tool 4"
+
+msgid "UI.CONTROLS.INTERACT"
+msgstr "Interact"
+
+msgid "UI.CONTROLS.PASSAGE"
+msgstr "Passage"
+
+msgid "UI.CONTROLS.BESTIARY"
+msgstr "Book"
+
+msgid "UI.BESTIARY.CONTROLS"
+msgstr "Controls"
+
+msgid "UI.CONTROLS.DODGE"
+msgstr "Dodge"
+
+msgid "UI.CONTROLS.SPRINT"
+msgstr "Sprint"
+
+msgid "KEY.MOUSE_4"
+msgstr "Wheel up"
+
+msgid "KEY.MOUSE_5"
+msgstr "Wheel down"
+
+msgid "UI.CONTROLS.SLING_AMMO"
+msgstr "Change ammunition"

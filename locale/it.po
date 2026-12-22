@@ -206,6 +206,9 @@ msgstr "Danno subito"
 msgid "UI.ASSIST.SPEED"
 msgstr "Velocità del gioco"
 
+msgid "UI.ASSIST.SHAKE"
+msgstr "Scossa della visuale"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Segna gli attacchi fuori dallo schermo"
 
@@ -493,3 +496,111 @@ msgstr "Per secoli il drago tenne il lago e la terra intorno. Un sant’uomo sce
 
 msgid "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
 msgstr "Tarantasio: drago del lago Gerundo nella leggenda lombarda, il cui fiato portava la febbre; legato al biscione dei Visconti e a san Cristoforo. Il lago fu prosciugato nel corso del Medioevo."
+
+msgid "UI.CONTROLS.TITLE"
+msgstr "Comandi"
+
+msgid "UI.CONTROLS.NOTE"
+msgstr "Scegli una casella, poi premi il nuovo tasto. Esc lascia com'era. Se è già in uso, i due si scambiano."
+
+msgid "UI.CONTROLS.PRESS"
+msgstr "Premi…"
+
+msgid "UI.CONTROLS.KEYBOARD"
+msgstr "Tastiera"
+
+msgid "UI.CONTROLS.PAD"
+msgstr "Controller"
+
+msgid "UI.CONTROLS.RESET"
+msgstr "Ripristina"
+
+msgid "UI.CONTROLS.CLOSE"
+msgstr "Chiudi"
+
+msgid "UI.CONTROLS.MOVE_FORWARD"
+msgstr "Avanti"
+
+msgid "UI.CONTROLS.MOVE_BACK"
+msgstr "Indietro"
+
+msgid "UI.CONTROLS.MOVE_LEFT"
+msgstr "Sinistra"
+
+msgid "UI.CONTROLS.MOVE_RIGHT"
+msgstr "Destra"
+
+msgid "UI.CONTROLS.JUMP"
+msgstr "Salta"
+
+msgid "UI.CONTROLS.DODGE_SPRINT"
+msgstr "Schiva / corri (pad)"
+
+msgid "UI.CONTROLS.WALK_TOGGLE"
+msgstr "Cammina"
+
+msgid "UI.CONTROLS.ATTACK_LIGHT"
+msgstr "Colpo leggero"
+
+msgid "UI.CONTROLS.ATTACK_HEAVY"
+msgstr "Colpo pesante"
+
+msgid "UI.CONTROLS.BLOCK"
+msgstr "Guardia"
+
+msgid "UI.CONTROLS.LOCK_ON"
+msgstr "Aggancia"
+
+msgid "UI.CONTROLS.LOCK_TARGET_PREV"
+msgstr "Bersaglio precedente"
+
+msgid "UI.CONTROLS.LOCK_TARGET_NEXT"
+msgstr "Bersaglio successivo"
+
+msgid "UI.CONTROLS.BOW"
+msgstr "Arco"
+
+msgid "UI.CONTROLS.SLING"
+msgstr "Fionda"
+
+msgid "UI.CONTROLS.SWITCH_WEAPON"
+msgstr "Cambia arma"
+
+msgid "UI.CONTROLS.TOOL_1"
+msgstr "Attrezzo 1"
+
+msgid "UI.CONTROLS.TOOL_2"
+msgstr "Attrezzo 2"
+
+msgid "UI.CONTROLS.TOOL_3"
+msgstr "Attrezzo 3"
+
+msgid "UI.CONTROLS.TOOL_4"
+msgstr "Attrezzo 4"
+
+msgid "UI.CONTROLS.INTERACT"
+msgstr "Interagisci"
+
+msgid "UI.CONTROLS.PASSAGE"
+msgstr "Passaggio"
+
+msgid "UI.CONTROLS.BESTIARY"
+msgstr "Libro"
+
+msgid "UI.BESTIARY.CONTROLS"
+msgstr "Comandi"
+
+msgid "UI.CONTROLS.DODGE"
+msgstr "Schiva"
+
+msgid "UI.CONTROLS.SPRINT"
+msgstr "Corri"
+
+msgid "KEY.MOUSE_4"
+msgstr "Rotella su"
+
+msgid "KEY.MOUSE_5"
+msgstr "Rotella giù"
+
+msgid "UI.CONTROLS.SLING_AMMO"
+msgstr "Cambia munizione"

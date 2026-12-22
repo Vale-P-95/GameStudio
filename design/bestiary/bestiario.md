@@ -252,6 +252,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Si racconta che la dea del fiume scese dal cielo in groppa a un Makara. Da allora la creatura è il segno delle acque che danno vita. I costruttori dei templi la scolpirono su ogni soglia. Negli archi sacri, l’arco esce dalle fauci di un Makara e rientra in quelle di un altro. Così il passaggio resta sempre protetto.
 
+**Immagini.**
+
+![Makara, tavola multivista Higgsfield](../../assets/art/concept/creatures/makara/makara_tavola_multivista.jpg)
+
+![Makara, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/makara-volto-base-pulita.jpg)
+
 ### Mokele-mbembe
 
 *Acque · ostile · enorme*
@@ -307,6 +313,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive in fiumi e laghi circondati da prati e boschi di betulle. In estate si spinge nei campi.
 
 **Storia.** Ogni anno, all’inizio dell’estate, arriva la settimana delle rusalki. Le ragazze annegate escono dall’acqua e danzano nei prati. Un giovane si fermò a guardarle e fu invitato a ballare. Lo trovarono all’alba sulla riva del fiume, senza vita. Da allora le donne lasciano stoffe e ghirlande sui rami delle betulle.
+
+**Immagini.**
+
+![Rusalka, tavola multivista Higgsfield](../../assets/art/concept/creatures/rusalka/rusalka_tavola_multivista.jpg)
+
+![Rusalka, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/rusalka-volto-base-pulita.jpg)
 
 ### Tarantasio
 
@@ -706,6 +718,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** I cacciatori raccontano del mostro che aspetta immobile sui rami. Quando un uomo passa sotto, due gambe pelose scendono e lo afferrano con gli uncini. Il sasabonsam lo solleva tra le fronde e nessuno lo rivede. Per questo chi entra nella foresta profonda guarda sempre in alto. Nessuno percorre da solo i sentieri più fitti.
 
+**Immagini.**
+
+![Sasabonsam, tavola multivista Higgsfield](../../assets/art/concept/creatures/sasabonsam/sasabonsam_tavola_multivista.jpg)
+
+![Sasabonsam, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/sasabonsam-volto.jpg)
+
 ### Squonk
 
 *Foreste · benevola · piccola*
@@ -1066,6 +1084,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Gli abitanti delle terre aride temevano il basilisco più di ogni altra bestia. Scoprirono però che la donnola era la sua unica nemica. Gettavano donnole nelle sue tane, e le due bestie morivano insieme. Più tardi un viandante coraggioso lo affrontò con uno specchio. Il basilisco vide il proprio sguardo e cadde morto.
 
+**Immagini.**
+
+![Basilisco, tavola multivista Higgsfield](../../assets/art/concept/creatures/basilisco/basilisco_tavola_multivista.jpg)
+
+![Basilisco, modello 3D in quattro viste](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/basilisco-volto.jpg)
+
 ### Bonnacon
 
 *Pianure · ambigua · grande*
@@ -1155,6 +1179,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive nelle pianure abitate, vicino alle città e ai luoghi dove si giudica. Le sue statue sorvegliano palazzi e tribunali.
 
 **Storia.** Un antico sapiente scrisse che la “bestia giusta” veniva portata davanti ai giudici. Quando due uomini litigavano, l’haetae puntava il corno verso chi mentiva. Per questo i giudici del regno ricamavano la sua figura sulle vesti. Più tardi un re fece porre statue di haetae nel suo palazzo. Da quel giorno, si dice, il palazzo fu protetto dagli incendi.
+
+**Immagini.**
+
+![Haetae, tavola multivista Higgsfield](../../assets/art/concept/creatures/haetae/haetae_tavola_multivista.jpg)
+
+![Haetae, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/haetae-volto.jpg)
 
 ### Karkadann
 
@@ -1289,6 +1319,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Domina le grandi distese di pascoli abitate da tribù di pastori nomadi. Si rifugia nelle grotte vicino ai campi.
 
 **Storia.** Un pastore trovò un neonato, figlio di una ninfa, e la tribù lo allevò. Cresciuto, il bambino divenne un mostro che divorava uomini. Metà degli eroi della tribù morì cercando di ucciderlo. Un vecchio saggio trattò un tributo: due uomini e cinquecento pecore ogni giorno. Alla fine il suo fratellastro lo accecò colpendolo all’occhio. Poi gli tagliò la testa con una spada magica.
+
+**Immagini.**
+
+![Tepegöz, tavola multivista Higgsfield](../../assets/art/concept/creatures/tepegoz/tepegoz_tavola_multivista.jpg)
+
+![Tepegöz, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/tepegoz-volto.jpg)
 
 ## Cieli
 

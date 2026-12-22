@@ -15,7 +15,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Assalto dalle canne: esce di colpo con un morso o un affondo (tell: increspatura che corre verso Wren, le canne si piegano in fila). Si schiva di lato, mai all'indietro nell'acqua alta.
 - Fiato di febbre: una nube gialla bassa che toglie stamina (tell: la gola si gonfia, i barbigli si alzano, le canne vicine ingialliscono). Si esce dal cono o si disperde la nube con il fumo dei bracieri.
 - Carica sulla riva e colpo di coda (tell: si ritira nell'acqua profonda e la pinna della coda emerge dritta). Non parabili: si usa una copertura piena, come i relitti.
-- Parti rompibili: le placche cornee del dorso (rotte, l'assalto dalle canne si legge prima) e i barbigli del muso (rotti, il fiato dura meno). Ipotesi da confermare con le meccaniche.
+- Parti rompibili: le due sacche del fiato (rompendone una la nebbia di febbre sparisce e per 20 secondi non ritorna, e la Resolve cala) e la coda (rotta, niente più spazzata di coda).
 - Azione del racconto: portarlo nelle acque sottili, o abbassare il lago con le paratie (D-029). Teme chi prosciuga: lì si incaglia e la Resolve crolla.
 - Le due versioni: chi lo affrontò non è certo. I barcaioli dicono un cavaliere in cerca di gloria, da cui viene la casata con il serpente sullo stemma; la nonna di Pim dice un sant'uomo che aiutava i barcaioli ad attraversare. In entrambe il lago si ritira dopo. Il giocatore sceglie quale scrivere: nella prima il drago è più aggressivo, nella seconda più legato all'acqua.
 - Il drago non muore: a Resolve zero torna nel fango e viene riportato al libro.

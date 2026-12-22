@@ -7,6 +7,7 @@ Tratto unico: le nervature delle quattro ali sono righe di una scrittura che nes
 | --- | --- |
 | `fate.glb` | LOD0, texture 4K (BC, N, R, AO) incorporate |
 | `fate_LOD1.glb`, `fate_LOD2.glb` | 50% e 10% dei triangoli (circa 7.000 con occhi e ali, per i gruppi), texture a 2K e 1K |
+| `fate_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point, Dance), texture 4K in JPEG |
 | `T_Fate_BC_gialla.jpg`, `T_Fate_BC_viola.jpg` | varianti di colore 4K: sostituiscono la base color di `M_Fate`, stessa UV |
 | `scripts/` | ritocchi riproducibili, in ordine |
 | `pipeline_report.json`, `pipeline_log.txt` | passi della pipeline: QA ed export PASS; il passo 10 (render di controllo) fallisce in cloud perché manca EGL |
@@ -32,5 +33,5 @@ Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline
 ## Da fare
 
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL); controllare l'ordine delle trasparenze delle ali.
-- Battito d'ali: rotazione dei quattro oggetti, oppure shader. Scheletro del corpo.
+
 - Altre versioni, fatte il 22/12: `fata_uomo`, `fata_tonda`, `fata_uomo_autunno`, `fata_tonda_ninfea`.

@@ -135,23 +135,37 @@ def loggers_house(R):
                 log(mb, R, (x, ye+.05*s_*-1, z0+.02), (x, ye+s_*.38, z0+.10), .14, .10, wob=.1, seg=2); log(mb, R, (x, ye+s_*.36, z0+.09), (x, ye+s_*.52, z0+.36), .10, .05, wob=.1, seg=2)
             log(mb, R, (sg*(X+.4), 0, zR+.10), (sg*(X+1.0), 0, zR+.24), .15, .12, wob=.1, seg=2); log(mb, R, (sg*(X+.98), 0, zR+.22), (sg*(X+1.2), 0, zR+.62), .12, .05, wob=.1, seg=2)
         log(mb, R, (-X-.7, 0, zR+.08), (X+.7, 0, zR+.08), .13, wob=.1)
-    for sg, ye, z0 in ((-1, yp-.35, zE-.52), (1, Y+.75, zE-.35)):                                  # tetto di assi per il lungo della falda
-        f = lambda u, v: Vector((lerp(-X-.65, X+.65, u), ye*(1-v), lerp(z0, zR, v))); sheet(mb, f, 6, 2, W_NAT[1], .45, lambda u, v: (tri_wave(u*4), v), flip=sg > 0); sheet(mb, lambda u, v: f(u, v)-Vector((0, 0, .08)), 6, 2, W_NAT[1], .45, lambda u, v: (tri_wave(u*4), v), flip=sg < 0)
-        for v0, v1 in ((0, .55), (.5, 1.)):
-            n = L3(26, 15, 7)
-            with tint(mb, '#9A7A58'):
-                for i in range(n):
-                    a, b = f((i+.5)/n, max(0, v0+R.uniform(-.04, .01))), f((i+.5)/n, v1); d = b-a; M = Matrix.Rotation(math.atan2(d.z, d.y), 4, 'X'); plank(mb, R, (a+b)/2+Vector((0, 0, .05+.05*(v0 < .4)*0+.05*(v0 == 0))), ((2*X+1.3)/n-.015, d.length, .05), M, long=1, bev=.012)
-        turf(mb, R, lambda u, v: f(lerp(.12, .8, u), .86+.13*v)+Vector((0, 0, .13)), 8, 1, 70, (.08, .2)); turf(mb, R, lambda u, v: f(lerp(.3, .62, u), .50+.10*v)+Vector((0, 0, .13)), 4, 1, 60, (.06, .16))
+    for sg, ye, z0 in ((-1, yp-.35, zE-.52), (1, Y+.75, zE-.35)):                                  # falde di scandole scure sfalsate, coperte di muschio
+        f = lambda u, v: Vector((lerp(-X-.65, X+.65, u), ye*(1-v), lerp(z0, zR, v)-.07*math.sin(math.pi*u)*v)); plank_roof(mb, R, f, 2*X+1.3, 4, .36, 1.45, hang=.17)
     with put(mb, -2.1, .55, H+.4):
         with tint(mb, '#9AA0A0'): round_chimney(mb, R, .50, 2.15, .40)
     for x0, x1 in ((-3.6, -1.6), (1.6, 3.6)): plank(mb, R, ((x0+x1)/2, yp+.12, .48), (x1-x0, .38, .10)); [log(mb, R, (x, yp+.12, -.05), (x, yp+.12, .44), .11, wob=.1, seg=1) for x in (x0+.25, x1-.25)]
     merge(mb, woodpile(R, 1.6, 6), -X-1.2, -.1, 0, 90)
-    for x, y, h in ((-1.0, yp-.75, .42), (-2.2, yp-.9, .5), (1.2, yp-1.2, .38), (3.6, yp-.6, .45)): log(mb, R, (x, y, -.05), (x, y, h), .24, .22, wob=.12)
-    log(mb, R, (1.2, yp-1.2, .36), (1.55, yp-1.35, .95), .025, seg=1); plank(mb, R, (1.22, yp-1.2, .45), (.06, .05, .22), long=2); [log(mb, R, (R.uniform(.4, 2.4), yp-1.5+R.uniform(-.3, .4), .07), (R.uniform(.4, 2.4), yp-1.2+R.uniform(-.3, .4), .07), .07, seg=1) for _ in range(L3(6, 3, 1))]
+    with tint(mb, '#4A2A20'):                                                                     # stoppa scura fra i tronchi: niente luce che passa
+        for sg in (-1, 1):
+            with put(mb, sg*X, 0, 0, 90*sg): mb.add([(-Y, .03, .02), (Y, .03, .02), (Y, .03, H+.1), (0, .03, H+1.55), (-Y, .03, H+.1)], [(0, 1, 2, 3, 4)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(5)], [.62]*5, smooth=False)
+        for x0, x1 in ((-X, dx0), (dx1, X)): mb.add([(x0, -Y-.03, .02), (x1, -Y-.03, .02), (x1, -Y-.03, H), (x0, -Y-.03, H)], [(0, 1, 2, 3)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(4)], [.62]*4, smooth=False)
+        mb.add([(X, Y+.03, .02), (-X, Y+.03, .02), (-X, Y+.03, H), (X, Y+.03, H)], [(0, 1, 2, 3)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(4)], [.62]*4, smooth=False)
+    for k in range(L3(3, 3, 2)):                                                                  # catasta di ceppi contro la parete di destra
+        for i in range(9-k): y = lerp(-1.35, 1.35, (i+.5+k*.5)/9); bark_log(mb, R, (X+.30+R.uniform(-.03, .03), y, .17+k*.27), (X+1.02+R.uniform(-.06, .06), y, .17+k*.27), .148*R.uniform(.88, 1.04), seg=1)
+    with tint(mb, rd): [log(mb, R, (X+.62, y, -.3), (X+.62, y, 1.05), .07, wob=.14) for y in (-1.62, 1.62)]
+    if C.lod < 2:                                                                                 # attrezzi appesi sotto il portico
+        zt = 1.62
+        for x, k in ((-3.28, 0), (-1.30, 1), (.86, 0), (3.28, 1)):
+            with put(mb, x, -Y-r-.055, zt): plank(mb, R, (0, 0, .10), (.34, .05, .09), bev=.012); log(mb, R, (-.08, 0, .09), (-.08, -.15, .13), .017, seg=1); log(mb, R, (.08, 0, .09), (.08, -.15, .13), .017, seg=1)
+            if k: [cord(mb, [Vector((x+math.sin(a)*w_, -Y-r-.12-.02*q, zt-.17-math.cos(a)*h_)) for a in [6.2832*i/12 for i in range(13)]], .020) for q, (w_, h_) in enumerate(((.13, .27), (.15, .30), (.11, .25)))]
+            else:
+                with put(mb, x-.02, -Y-r-.13, zt+.02): mb.M = mb.M @ Matrix.Rotation(math.radians(90), 4, 'Y'); axe(mb, R, (0, 0, -.18), 0, 0, .95)
+        for x in (-2.95, -2.6, -.95, .72, 1.08, 2.62, 2.95): herbs(mb, R, x+R.uniform(-.05, .05), H-.56, yp+.16)
+        lantern(mb, R, -1.0, yp+.12, H-.55)
+        for x, L_ in ((-3.52, 1.7), (-3.38, 1.45), (3.50, 1.6)): lay(mb, R, Vector((x, -Y-.62, .02)), Vector((x+.05, -Y-.22, L_)), .14, .035, Vector((1, 0, 0)))
+        with put(mb, 1.22, -Y-.55, 0): barrel(mb, R, .27, .74)
+        rope_coil(mb, R, -.95, yp-.35, .03, .24, 4); chips(mb, R, 1.3, yp-1.2, 1.0, 34)
+    for x, y, h in ((-1.0, yp-.75, .42), (-2.2, yp-.9, .5), (1.2, yp-1.2, .38), (3.6, yp-.6, .45)): bark_log(mb, R, (x, y, -.05), (x, y, h), .25, .22, seg=2)
+    axe(mb, R, (1.2, yp-1.2, .40), 25, -14, .85); [log(mb, R, (R.uniform(.4, 2.4), yp-1.5+R.uniform(-.3, .4), .07), (R.uniform(.4, 2.4), yp-1.2+R.uniform(-.3, .4), .07), .07, seg=1) for _ in range(L3(6, 3, 1))]
     for x in (-3.0, -2.75, 2.8, 3.0): herbs(mb, R, x, 1.95, -Y-r-.15)
     lantern(mb, R, 1.35, yp+.0, 1.75)
-    return mb, [((-X-.2, -Y-.2, -.4), (X+.2, Y+.2, H+.4)), ((-X, -1.2, H+.4), (X, 1.2, H+1.5)), ((-3.6, yp-.1, 0), (-1.6, yp+.32, .52)), ((1.6, yp-.1, 0), (3.6, yp+.32, .52))]+[((x-.2, yp-.05, -.4), (x+.2, yp+.35, H)) for x in (-X-.35, -1.35, 1.35, X+.35)]
+    return mb, [((-X-.2, -Y-.2, -.4), (X+.2, Y+.2, H+.4)), ((-X, -1.2, H+.4), (X, 1.2, H+1.5)), ((X+.2, -1.6, 0), (X+1.05, 1.6, .85)), ((-3.6, yp-.1, 0), (-1.6, yp+.32, .52)), ((1.6, yp-.1, 0), (3.6, yp+.32, .52))]+[((x-.2, yp-.05, -.4), (x+.2, yp+.35, H)) for x in (-X-.35, -1.35, 1.35, X+.35)]
 def tree_house(R):
     mb = MB(); F = 3.5; bark = '#8E6E54'
     tr = lambda z: 1.05+1.1*math.exp(-max(0, z)/.75)-.035*z

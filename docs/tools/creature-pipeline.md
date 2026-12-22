@@ -311,3 +311,44 @@ blender -b -P tools/creature_pipeline/blender/rig_clips_tired.py -- --rigged ass
   --config tools/creature_pipeline/examples/hodag/hodag_rig.toml --out assets/art/creatures/hodag/hodag_tired.glb
 ```
 
+## Scheletro e clip del piccolo popolo (22/12/2026)
+
+I dieci leprecauni e fate hanno `<id>_rigged.glb` accanto al GLB statico: scheletro, pezzi molli e clip `Idle`, `Walk`, `Run`,
+`Attack`, `Hit`, `Yield` (i nomi del `CreatureAnimator`) più `Talk`, `Bow`, `Point` e, solo per le fate, `Dance`. Nessun credito:
+il movimento viene dalle clip di Wren, riadattato a ogni corpo, con gesti propri per carattere.
+
+1. `blender/clip_sorgente.py`: estrae le clip di Wren in un `.npz` neutro (60 fotogrammi al secondo).
+2. `blender/rig_piccolo_popolo.py`: scheletro e pesi dai punti in `examples/<id>/<id>_rig.json`. Le versioni ricavate (fiera, cenciaio,
+   autunno, ninfea) usano il JSON della loro base con `--base <base>.glb`. Accessori con ossa proprie: tenda, monete, sacco, stracci,
+   boccioli. `"braccia": "taglio"` separa le mani saldate al vestito (fata tonda e ninfea).
+3. `clip_piccolo_popolo.py` con `movimento.py`: calcola le clip senza Blender. `CARATTERI` tiene postura, passo, ritmo, battito d'ali.
+   Barbe, gonne, tende e monete sono molle con urti sul corpo. Stampa scivolamento dei piedi, chiusura dei cicli e scatto massimo.
+4. `blender/clip_scrivi.py`: scrive le azioni ed esporta. `alleggerisci_glb.py`: normali e superfici in JPEG 4:4:4 (da 34 a 21 MB circa);
+   il GLB statico resta quello senza perdite.
+
+```bash
+blender -b -P tools/creature_pipeline/blender/clip_sorgente.py -- assets/art/3d/characters/wren/char_wren_v01.glb wren.npz Idle_Loop Walk_Loop ...
+blender -b -P tools/creature_pipeline/blender/rig_piccolo_popolo.py -- fata_tonda.glb tools/creature_pipeline/examples/fata_tonda/fata_tonda_rig.json fata_tonda.blend
+python tools/creature_pipeline/clip_piccolo_popolo.py fata_tonda_pesi.npz wren.npz fata_tonda fata_tonda_clip.npz
+blender -b -P tools/creature_pipeline/blender/clip_scrivi.py -- fata_tonda.blend fata_tonda_clip.npz fata_tonda_anim.blend fata_tonda_r.glb 1
+python tools/creature_pipeline/alleggerisci_glb.py fata_tonda_r.glb fata_tonda_rigged.glb 95 85
+```
+
+Valori per `CreatureAnimator` (metri al secondo; `attack_contact` è 0,43 per i leprecauni e 0,45 per le fate):
+
+| Creatura | `walk_speed` | `run_speed` |
+| --- | --- | --- |
+| `leprecauno` | 0,49 | 1,66 |
+| `leprecauno_panciuto` | 0,31 | 1,08 |
+| `leprecauno_anziano` | 0,19 | 1,02 |
+| `leprecauno_fiera` | 0,39 | 1,84 |
+| `leprecauno_cenciaio` | 0,39 | 1,38 |
+| `fate` | 0,90 | 3,00 |
+| `fata_uomo` | 1,08 | 3,60 |
+| `fata_tonda` | 0,82 | 2,74 |
+| `fata_uomo_autunno` | 1,02 | 3,41 |
+| `fata_tonda_ninfea` | 0,87 | 2,91 |
+
+Le fate volano a circa 0,4 volte la loro altezza da terra: la quota è già nelle clip, il nodo resta al suolo.
+Prova: `tests/integration/creatures/test_small_folk_clips.gd` (clip presenti, nessuno scatto fra le mosse, resa riconoscibile).
+Limite: la bocca non ha ossa, quindi nel parlato si muovono testa, busto, mani, sguardo, baffi e barba.

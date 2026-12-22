@@ -207,6 +207,7 @@ func _build_level_content() -> void:
 		fire.position = at + Vector3.UP * (height_at(at.x, at.z) + float(spec[2]))
 		fire.scale = Vector3.ONE * float(spec[3])
 		objects.add_child(fire)
+		LandSpot.add_fire(objects, fire.position, 0)
 	for lamp: Array in layout.data.get("lamps", []):
 		objects.add_child(_lamp(lamp))
 	if show_poi_labels:
