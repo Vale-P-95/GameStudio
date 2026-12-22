@@ -11,6 +11,7 @@ const TAKES := {
 	&"wren_step_wood": 2,
 	&"wren_step_stone": 2,
 	&"wren_step_mud": 2,
+	&"wren_step_water": 3,
 	&"wren_swim_stroke": 3,
 	&"wren_dodge": 1,
 	&"wren_swing_light": 1,
@@ -37,6 +38,41 @@ const TAKES := {
 }
 ## Water this deep over Wren's feet sounds like a swimming stroke.
 const SWIM_DEPTH := 0.9
+## Words in the name of a floor (or in its "floor" meta) that say what it is made
+## of. Wood is read first, so "stairs_wood" is wood and "stairs_stone" is stone.
+const WOOD_WORDS: Array[String] = [
+	"plank",
+	"log",
+	"wood",
+	"bridge",
+	"pier",
+	"walkway",
+	"catwalk",
+	"deck",
+	"boardwalk",
+	"platform",
+	"stump",
+	"house",
+	"balcony",
+	"barn",
+	"gallery",
+]
+const STONE_WORDS: Array[String] = [
+	"pillar",
+	"rock",
+	"stone",
+	"stair",
+	"retain",
+	"wall",
+	"portico",
+	"arch",
+	"paving",
+	"boulder",
+	"keep",
+	"gate",
+	"well",
+	"threshing",
+]
 ## Metres walked between two footsteps.
 const STRIDE := 1.6
 const SPRINT_STRIDE := 2.2
@@ -83,16 +119,19 @@ func _listen() -> void:
 	player.tool_used.connect(_on_tool_used)
 
 
-## Which step sound a floor gives, from the name of the body under Wren.
+## Which step sound a floor gives, from what is said of the body under Wren.
 static func step_for(floor_name: String, wading: bool) -> StringName:
 	if wading:
-		return &"wren_step_mud"
-	for word: String in ["Plank", "Log", "Wood", "Bridge", "Pier"]:
-		if floor_name.contains(word):
+		return &"wren_step_water"
+	var said := floor_name.to_lower()
+	for word in WOOD_WORDS:
+		if said.contains(word):
 			return &"wren_step_wood"
-	for word: String in ["Pillar", "Rock", "Stone"]:
-		if floor_name.contains(word):
+	for word in STONE_WORDS:
+		if said.contains(word):
 			return &"wren_step_stone"
+	if said.contains("mud"):
+		return &"wren_step_mud"
 	return &"wren_step_grass"
 
 
@@ -168,7 +207,7 @@ func _watch_feet(delta: float) -> void:
 		if wading and player.water_surface_y - player.global_position.y > SWIM_DEPTH:
 			_play(_feet, &"wren_swim_stroke")
 		else:
-			_play(_feet, step_for(_floor_name(), wading))
+			_play(_feet, _step(wading))
 
 
 func _on_damaged(info: DamageInfo) -> void:
@@ -189,12 +228,35 @@ func _on_tool_used(_slot: int, tool_data: QuickToolData) -> void:
 		_play(_body, &"wren_eat_cucumber")
 
 
+## The step under Wren: the body she stands on, or else the ground of the land.
+func _step(wading: bool) -> StringName:
+	var step := step_for(_floor_name(), wading)
+	var land := player.get_parent()
+	if step == &"wren_step_grass" and land != null and land.has_method(&"ground_floor"):
+		step = step_for(land.call(&"ground_floor", player.global_position), false)
+	return step
+
+
+## What the body under Wren says it is: its "floor" meta, or that of a parent,
+## or else its own name.
 func _floor_name() -> String:
 	for i in player.get_slide_collision_count():
 		var hit := player.get_slide_collision(i)
-		if hit.get_normal().y > 0.6 and hit.get_collider() is Node:
-			return String((hit.get_collider() as Node).name)
+		var body := hit.get_collider() as Node
+		if hit.get_normal().y > 0.6 and body != null:
+			return floor_of(body)
 	return ""
+
+
+static func floor_of(body: Node) -> String:
+	var node := body
+	for level in 3:
+		if node == null:
+			break
+		if node.has_meta(&"floor"):
+			return String(node.get_meta(&"floor"))
+		node = node.get_parent()
+	return String(body.name)
 
 
 func _play(out: AudioStreamPlayer, sound: StringName) -> void:

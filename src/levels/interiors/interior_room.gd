@@ -167,6 +167,7 @@ func build(id: StringName, data: Dictionary) -> bool:
 	if collision != null:
 		var body := collision.instantiate()
 		body.name = "Collision"
+		body.set_meta(&"floor", floor_of_room(id))
 		add_child(body)
 	var look: Dictionary = data.get("look", {})
 	for fire: Dictionary in room.get("fires", []):
@@ -183,6 +184,14 @@ func build(id: StringName, data: Dictionary) -> bool:
 		_glowing.append(mesh as MeshInstance3D)
 	set_daylight(daylight_color, daylight)
 	return true
+
+
+## Cellars and workshops with a fire are paved; the other rooms have boards.
+static func floor_of_room(id: StringName) -> String:
+	for word: String in ["cellar", "undercroft", "smithy", "bell_base", "gate_room"]:
+		if String(id).contains(word):
+			return "stone"
+	return "wood"
 
 
 ## Where a body appears when it comes in from `from` (a room id or &"outside"), looking into the

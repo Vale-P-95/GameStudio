@@ -241,9 +241,9 @@ func rest(poi_id: String = "") -> String:
 func _physics_process(_delta: float) -> void:
 	if player == null or terrain == null:
 		return
-	var depth := (
-		layout.water_level() - height_at(player.global_position.x, player.global_position.z)
-	)
+	# Measured from Wren's feet: on a pier over the lake she is dry.
+	var at := player.global_position
+	var depth := layout.water_level() - maxf(at.y, height_at(at.x, at.z))
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 	player.set("water_surface_y", layout.water_level() if depth > 0.0 else NAN)
