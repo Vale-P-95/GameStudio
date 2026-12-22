@@ -3,7 +3,7 @@
 [ext_resource type="Shader" path="res://assets/art/shaders/vfx_flame.gdshader" id="1_flame"]
 [ext_resource type="Shader" path="res://assets/art/shaders/vfx_glow_mote.gdshader" id="2_glow"]
 [ext_resource type="Script" path="res://src/vfx/flicker_light.gd" id="3_flicker"]
-[ext_resource type="Shader" path="res://assets/art/shaders/storybook_world.gdshader" id="4_world"]
+[ext_resource type="Script" path="res://src/levels/kit/kit_piece.gd" id="4_piece"]
 
 [sub_resource type="Curve" id="Curve_flame"]
 _data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.35), 0.0, 0.0, 0, 0]
@@ -65,44 +65,12 @@ shader_parameter/fade_over_life = true
 material = SubResource("Mat_ember")
 size = Vector2(0.06, 0.06)
 
-[sub_resource type="ShaderMaterial" id="Mat_wood"]
-render_priority = 0
-shader = ExtResource("4_world")
-shader_parameter/albedo_color = Color(0.36, 0.24, 0.16, 1)
-
-[sub_resource type="CylinderMesh" id="Mesh_log"]
-material = SubResource("Mat_wood")
-top_radius = 0.07
-bottom_radius = 0.08
-height = 0.8
-radial_segments = 8
-rings = 1
-
-[sub_resource type="ShaderMaterial" id="Mat_stone"]
-render_priority = 0
-shader = ExtResource("4_world")
-shader_parameter/albedo_color = Color(0.5, 0.48, 0.46, 1)
-
-[sub_resource type="TorusMesh" id="Mesh_stones"]
-material = SubResource("Mat_stone")
-inner_radius = 0.3
-outer_radius = 0.48
-rings = 9
-ring_segments = 5
-
 [node name="Fire" type="Node3D"]
 
-[node name="Stones" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0.04, 0)
-mesh = SubResource("Mesh_stones")
-
-[node name="LogA" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, -1, 0, 0.94, 0, 0.34, -0.34, 0, 0.94, 0, 0.09, 0)
-mesh = SubResource("Mesh_log")
-
-[node name="LogB" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, -1, 0, 0.5, 0, -0.866, 0.866, 0, 0.5, 0, 0.16, 0)
-mesh = SubResource("Mesh_log")
+[node name="Base" type="Node3D" parent="."]
+script = ExtResource("4_piece")
+piece = "camp_fire_base"
+line = 0.0025
 
 [node name="Flames" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)

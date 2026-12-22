@@ -25,7 +25,7 @@ static func patch(kind: String) -> ArrayMesh:
 				_add_stone(surface, rng, _spot(rng, 0.6), 0.010 + 0.030 * pow(rng.randf(), 2.5))
 		"stones":
 			for i in 4:
-				_add_stone(surface, rng, _spot(rng, 0.45), rng.randf_range(0.03, 0.085))
+				_add_stone(surface, rng, _spot(rng, 0.45), rng.randf_range(0.03, 0.085), 2)
 		"twigs":
 			for i in 3:
 				_add_branch(surface, rng, _spot(rng, 0.3), rng.randf_range(0.35, 0.75))
@@ -47,9 +47,9 @@ static func _spot(rng: RandomNumberGenerator, reach: float) -> Vector3:
 	return Vector3(way.x, 0.0, way.y)
 
 
-## A rounded stone of eight faces cut in four, half sunk in the ground.
+## A rounded stone of eight faces, each cut in four `cuts` times, half sunk in the ground.
 static func _add_stone(
-	surface: SurfaceTool, rng: RandomNumberGenerator, at: Vector3, size: float
+	surface: SurfaceTool, rng: RandomNumberGenerator, at: Vector3, size: float, cuts := 1
 ) -> void:
 	var shape := Vector3(1.0, rng.randf_range(0.45, 0.75), rng.randf_range(0.6, 0.9)) * size
 	var turn := Basis(Vector3.UP, rng.randf() * TAU)
@@ -57,16 +57,10 @@ static func _add_stone(
 	var bumps := {}
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:
-			var corners := [Vector3(x, 0, 0), Vector3.UP, Vector3(0, 0, z)]
-			var mids := []
-			for i in 3:
-				mids.append((corners[i] + corners[(i + 1) % 3]).normalized())
-			for face: Array in [
-				[corners[0], mids[0], mids[2]],
-				[mids[0], corners[1], mids[1]],
-				[mids[2], mids[1], corners[2]],
-				[mids[0], mids[1], mids[2]],
-			]:
+			var faces := [[Vector3(x, 0, 0), Vector3.UP, Vector3(0, 0, z)]]
+			for cut in cuts:
+				faces = _cut_in_four(faces)
+			for face: Array in faces:
 				var tip := []
 				for way: Vector3 in face:
 					var key := Vector3i((way * 50.0).round())
@@ -81,6 +75,20 @@ static func _add_stone(
 					var round_way := (normal + corner.normalized()).normalized()
 					var high := clampf(corner.y / size + 0.35, 0.0, 1.0)
 					_vertex(surface, at + corner, round_way, STONE, tone, high)
+
+
+## The triangles of a ball, each cut in four.
+static func _cut_in_four(faces: Array) -> Array:
+	var finer := []
+	for face: Array in faces:
+		var mids := []
+		for i in 3:
+			mids.append((face[i] + face[(i + 1) % 3]).normalized())
+		finer.append([face[0], mids[0], mids[2]])
+		finer.append([mids[0], face[1], mids[1]])
+		finer.append([mids[2], mids[1], face[2]])
+		finer.append([mids[0], mids[1], mids[2]])
+	return finer
 
 
 ## A crooked branch with two or three forks, lying on the ground.

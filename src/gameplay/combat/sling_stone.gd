@@ -4,6 +4,11 @@ extends Hitbox
 
 const DEFAULT_GRAVITY_SCALE := 0.3
 
+## Ball thrown when the kind is unknown, the radius of the ball models and their outline (m).
+const PLAIN_BALL := "river_stone"
+const MODEL_RADIUS := 0.08
+const OUTLINE := 0.0012
+
 @export var speed: float = 28.0
 @export var lifetime: float = 2.0
 @export var gravity_scale: float = DEFAULT_GRAVITY_SCALE
@@ -35,17 +40,9 @@ static func create(
 	sphere.radius = 0.12
 	shape.shape = sphere
 	stone.add_child(shape)
-	var mesh := MeshInstance3D.new()
-	var sphere_mesh := SphereMesh.new()
-	sphere_mesh.radius = kind.ball_radius if kind != null else 0.08
-	sphere_mesh.height = sphere_mesh.radius * 2.0
-	if kind != null:
-		var skin := StandardMaterial3D.new()
-		skin.albedo_color = kind.colour
-		skin.roughness = 0.8
-		sphere_mesh.material = skin
-	mesh.mesh = sphere_mesh
-	stone.add_child(mesh)
+	var ball := String(kind.id) if kind != null else PLAIN_BALL
+	var ball_size := kind.ball_radius if kind != null else MODEL_RADIUS
+	stone.add_child(KitPiece.create("sling_%s" % ball, OUTLINE, ball_size / MODEL_RADIUS))
 	stone.attack = attack_data
 	return stone
 

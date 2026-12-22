@@ -393,3 +393,29 @@ Valori per `CreatureAnimator` (metri al secondo; `attack_contact` è 0,43 per i 
 Le fate volano a circa 0,4 volte la loro altezza da terra: la quota è già nelle clip, il nodo resta al suolo.
 Prova: `tests/integration/creatures/test_small_folk_clips.gd` (clip presenti, nessuno scatto fra le mosse, resa riconoscibile).
 Limite: la bocca non ha ossa, quindi nel parlato si muovono testa, busto, mani, sguardo, baffi e barba.
+
+## Bocche, clip d'incontro e texture per Godot (22/12/2026)
+
+Kappa e Ḫumbaba sono i primi bipedi rifiniti con bocca vera e un movimento per ogni colpo. Nessun credito.
+
+1. `blender/apri_bocca.py`: taglia la bocca chiusa lungo il solco delle labbra, senza ridipingere il volto, e aggiunge palato, lingua e denti. La linea si misura sulle sezioni (`bocca` nel JSON).
+2. `blender/rig_piccolo_popolo.py`: come sopra, più mandibola, lingua e anelli. `leviga_zone` allarga la transizione dei pesi dove una piega si apre molto (inguine del kappa: prima si strappava).
+3. `clip_incontri.py`: le clip di kappa e humbaba. Le durate vengono da `src/resources/attacks/<id>.tres`: cambiando un tempo si rigenera la clip.
+4. `texture_per_godot.py`: **ultimo passo per ogni creatura**, al posto di `alleggerisci_glb.py`. Raddrizza le normali che puntano dentro la superficie (macchie nere in Godot: 14% della pelle del kappa, 9% di Ḫumbaba) e riempie i bordi delle isole UV.
+5. `blender/conca.py` (solo kappa, dopo lo scheletro): toglie l'acqua dipinta e modella la conca vuota; i numeri in `conca.json` sono gli stessi di `kappa_dish.gd`.
+6. Import a 60 fotogrammi (`animation/fps=60` nel `.import`): a 30, il valore di partenza di Godot, i colpi veloci perdono metà delle pose.
+
+```bash
+blender -b -P tools/creature_pipeline/blender/apri_bocca.py -- kappa.glb tools/creature_pipeline/examples/kappa/kappa_rig.json kappa.blend
+blender -b -P tools/creature_pipeline/blender/rig_piccolo_popolo.py -- kappa.blend tools/creature_pipeline/examples/kappa/kappa_rig.json kappa_r.blend
+python tools/creature_pipeline/clip_incontri.py kappa_r_pesi.npz wren.npz kappa kappa_clip.npz
+blender -b -P tools/creature_pipeline/blender/clip_scrivi.py -- kappa_r.blend kappa_clip.npz kappa_anim.blend kappa_e.glb 1
+python tools/creature_pipeline/texture_per_godot.py kappa_e.glb kappa_rigged.glb
+```
+
+| Creatura | `walk_speed` | `run_speed` | `tired_stride` | `attack_contact` |
+| --- | --- | --- | --- | --- |
+| `kappa` | 0,531 | 1,812 | 0,33 | 0,33 |
+| `humbaba` (scala 1,556) | 2,76 | 6,71 | 0,51 | 0,38 |
+
+Prova: `tests/integration/creatures/test_refined_bipeds.gd` (clip presenti, durata uguale ai dati, nessuno scatto fra due fotogrammi).

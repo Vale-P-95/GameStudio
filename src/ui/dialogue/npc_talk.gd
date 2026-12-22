@@ -45,7 +45,6 @@ func _ready() -> void:
 	station.position = world.layout.poi_position(poi)
 	station.used.connect(func(_player: Node3D) -> void: talk())
 	add_child(station)
-	_dress_prompt()
 	_stand_people(world)
 
 
@@ -85,17 +84,6 @@ func _on_line(character: String) -> void:
 		var clip := &"Idle_Talking" if who == character else _rest[who]
 		if people[who].animator.current_animation != String(clip):
 			people[who].play(clip)
-
-
-## The prompt stays readable over Wren and the scenery, in the game's lettering.
-func _dress_prompt() -> void:
-	for label: Label3D in station.find_children("*", "Label3D", false, false):
-		label.position.y = 2.6
-		label.no_depth_test = true
-		label.font = UiKit.body_font()
-		label.font_size = 56
-		label.outline_size = 16
-		label.outline_modulate = UiKit.INK
 
 
 ## Opens the conversation. Does nothing while one is running.
