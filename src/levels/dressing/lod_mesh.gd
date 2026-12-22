@@ -27,7 +27,8 @@ static func join(joined: ArrayMesh, levels: Array[Mesh], ends: Array, part: Stri
 				list.append(index + verts.size())
 			verts.append_array(arrays[Mesh.ARRAY_VERTEX])
 			normals.append_array(arrays[Mesh.ARRAY_NORMAL])
-			colors.append_array(arrays[Mesh.ARRAY_COLOR])
+			if arrays[Mesh.ARRAY_COLOR] != null:
+				colors.append_array(arrays[Mesh.ARRAY_COLOR])
 			if arrays[Mesh.ARRAY_TEX_UV] != null:
 				uvs.append_array(arrays[Mesh.ARRAY_TEX_UV])
 		# A part that a far level drops becomes one triangle without area.
@@ -38,7 +39,8 @@ static func join(joined: ArrayMesh, levels: Array[Mesh], ends: Array, part: Stri
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_COLOR] = colors
+	if colors.size() == verts.size():
+		arrays[Mesh.ARRAY_COLOR] = colors
 	if uvs.size() == verts.size():
 		arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = lists[0]

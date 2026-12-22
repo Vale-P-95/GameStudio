@@ -71,8 +71,14 @@ const MARSH_PATHS := {
 }
 const LAYER_BANK := 2
 const MARSH_UV_SCALE := 0.12
-## The painted mud is redder than the banks of the concepts.
-const GROUND_TINTS := {"mud": Color(0.80, 0.90, 1.02), "marsh": Color(0.92, 0.95, 0.98)}
+## The painted mud is redder than the banks of the concepts, and the wet one so dark that a path
+## reads as a black ribbon.
+const GROUND_TINTS := {
+	"mud": Color(0.80, 0.90, 1.02),
+	"marsh": Color(0.92, 0.95, 0.98),
+	"wetmud": Color(1.75, 1.62, 1.50),
+	"bank": Color(1.25, 1.22, 1.20),
+}
 ## Boardwalk planks float this far above the higher of terrain and water (design 5.2).
 const BOARDWALK_LIFT := 0.35
 

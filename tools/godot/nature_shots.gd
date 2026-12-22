@@ -49,6 +49,19 @@ const VIEWS := {
 	["", Vector3(58, 0, 292), Vector3(0, 2.6, 0), Vector3(-26, 0, -34), 65.0, "plains_morning"],
 	"suolo":
 	["", Vector3(-26, 0, 338), Vector3(0, 1.5, 0), Vector3(-4, 0, -4), 65.0, "plains_noon"],
+	"affioramento":
+	["rule:outcrop_boulders", 3, Vector3(7, 1.9, 9), Vector3(0, 0.6, 0), 65.0, "plains_morning"],
+	"macchia":
+	["rule:thicket_oaks", 4, Vector3(12, 1.9, 13), Vector3(0, 2.0, 0), 65.0, "plains_noon"],
+	"orti":
+	["garden_plot_beans", 2, Vector3(5, 1.9, 5), Vector3(0, 0.6, 0), 65.0, "plains_morning"],
+	"fieno": ["hay_bale", 0, Vector3(4.5, 1.7, 4), Vector3(0, 0.4, 0), 62.0, "plains_morning"],
+	"ponte_legno":
+	["plank_bridge", 0, Vector3(4, 1.2, 15), Vector3(0, -0.5, 0), 65.0, "plains_noon"],
+	"muretto":
+	["drystone_a", 6, Vector3(2.6, 1.6, 2.6), Vector3(0, 0.4, 0), 60.0, "plains_morning"],
+	"muretto_notte":
+	["drystone_a", 6, Vector3(2.6, 1.6, 2.6), Vector3(0, 0.4, 0), 60.0, "plains_night"],
 	"controluce": ["tree_green", 12, Vector3(-9, 1.7, 7), Vector3(4, 3.2, -4), 65.0, "plains_edge"],
 	"mese":
 	["", Vector3(60, 0, 300), Vector3(0, 40, 0), Vector3(20, 34, -300), 34.0, "plains_noon"],
