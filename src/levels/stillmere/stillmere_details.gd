@@ -8,8 +8,9 @@ extends Node3D
 const TRACKING_PATH := "deer_trail"
 const WARDEN_ARENA := "tarantasio"
 ## Spots by point of interest and offset from it, metres.
-const TABLE_SPOT := ["S04f", Vector2(-5.0, -5.0)]
-const COBBLER_SPOT := ["S02", Vector2(-4.0, 5.0)]
+## The two widenings of the village pier, on the planks.
+const TABLE_SPOT := Vector3(-150.0, 1.07, 69.4)
+const COBBLER_SPOT := Vector3(-140.0, 1.07, 69.4)
 ## How far ahead of Wren the birds get up.
 const BIRDS_AHEAD := 22.0
 
@@ -19,7 +20,6 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 	var node := StillmereDetails.new()
 	node.name = "Details"
 	var village := VillageChanges.new()
-	village.setup(layout, ground)
 	node.add_child(village)
 	var route := PackedVector3Array()
 	for at: Array in layout.paths().get(TRACKING_PATH, {}).get("pts", []):
@@ -48,8 +48,8 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 				var ahead := player.global_position + to_lake.normalized() * BIRDS_AHEAD
 				birds.flush(ahead, Vector3(approach.centre.x, ahead.y, approach.centre.y))
 		)
-	node._place(CommonTable.new(), TABLE_SPOT, layout, ground)
-	node._place(CobblerBench.new(), COBBLER_SPOT, layout, ground)
+	node._place(CommonTable.new(), TABLE_SPOT)
+	node._place(CobblerBench.new(), COBBLER_SPOT)
 	return node
 
 
@@ -61,10 +61,6 @@ func _ready() -> void:
 		add_child(book)
 
 
-func _place(child: Node3D, spot: Array, layout: StillmereLayout, ground: Callable) -> void:
-	var at := layout.poi_position(spot[0])
-	at.x += spot[1].x
-	at.z += spot[1].y
-	at.y = maxf(at.y, ground.call(at.x, at.z))
+func _place(child: Node3D, at: Vector3) -> void:
 	child.position = at
 	add_child(child)
