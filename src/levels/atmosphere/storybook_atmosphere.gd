@@ -54,6 +54,8 @@ static func sky_values(preset: Dictionary) -> Dictionary:
 			else top.lerp(fog, 0.5).darkened(0.12)
 		),
 		"cloud_coverage": float(preset.get("cloud_coverage", 0.5)),
+		# Below 0.7 the pale horizon band gets thinner and the blue comes down to eye level.
+		"horizon_curve": float(preset.get("horizon_curve", 0.7)),
 	}
 
 

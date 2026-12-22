@@ -244,6 +244,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 		"ambient_color": (values["ambient_color"] as Color).to_html(false),
 		"fog_color": (values["fog_color"] as Color).to_html(false),
 		"cloud_coverage": values.get("cloud_coverage", 0.5),
+		"horizon_curve": values.get("horizon_curve", 0.7),
 	}
 	for key: String in ["sky_top", "sky_horizon", "cloud_light"]:
 		if values.has(key):

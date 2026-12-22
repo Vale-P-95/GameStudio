@@ -19,11 +19,13 @@
   "keys": [
     {
       "hour": 0.0,
-      "preset": "plains_night"
+      "preset": "plains_night",
+      "horizon_curve": 0.7
     },
     {
       "hour": 5.0,
-      "preset": "plains_night"
+      "preset": "plains_night",
+      "horizon_curve": 0.7
     },
     {
       "hour": 6.3,
@@ -36,7 +38,8 @@
       "fog_color": "#EFC596",
       "fog_density": 0.001,
       "ambient_energy": 0.55,
-      "energy": 1.25
+      "energy": 1.25,
+      "horizon_curve": 0.7
     },
     {
       "hour": 7.8,
@@ -47,7 +50,8 @@
       "light_color": "#FFCB7D",
       "ambient_color": "#B9A993",
       "fog_color": "#F1D7A4",
-      "fog_density": 0.0007
+      "fog_density": 0.0007,
+      "horizon_curve": 0.7
     },
     {
       "hour": 10.0,
@@ -56,7 +60,9 @@
       "cloud_coverage": 0.2,
       "sky_top": "#2F7CCB",
       "ambient_color": "#A69AB4",
-      "ambient_energy": 0.6
+      "ambient_energy": 0.6,
+      "horizon_curve": 0.3,
+      "sky_horizon": "#CFE0EA"
     },
     {
       "hour": 12.5,
@@ -65,7 +71,9 @@
       "cloud_coverage": 0.2,
       "sky_top": "#2F7CCB",
       "ambient_color": "#A69AB4",
-      "ambient_energy": 0.6
+      "ambient_energy": 0.6,
+      "horizon_curve": 0.3,
+      "sky_horizon": "#CFE0EA"
     },
     {
       "hour": 14.8,
@@ -76,11 +84,14 @@
       "ambient_color": "#A69AB4",
       "fog_density": 0.0004,
       "cloud_coverage": 0.2,
-      "ambient_energy": 0.6
+      "ambient_energy": 0.6,
+      "horizon_curve": 0.3,
+      "sky_horizon": "#CFE0EA"
     },
     {
       "hour": 15.5,
-      "preset": "plains_dust"
+      "preset": "plains_dust",
+      "horizon_curve": 0.7
     },
     {
       "hour": 17.6,
@@ -93,7 +104,8 @@
       "fog_color": "#E9B883",
       "fog_density": 0.0009,
       "ambient_energy": 0.72,
-      "energy": 1.35
+      "energy": 1.35,
+      "horizon_curve": 0.7
     },
     {
       "hour": 18.6,
@@ -106,11 +118,13 @@
       "fog_color": "#CF947E",
       "fog_density": 0.0009,
       "ambient_energy": 0.72,
-      "energy": 1.1
+      "energy": 1.1,
+      "horizon_curve": 0.7
     },
     {
       "hour": 22.0,
-      "preset": "plains_night"
+      "preset": "plains_night",
+      "horizon_curve": 0.7
     }
   ],
   "preset_hours": {
