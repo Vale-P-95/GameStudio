@@ -33,12 +33,24 @@ def load_mesh(glb):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=glb)
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
-    if len(meshes) != 1:
-        raise RuntimeError(f"attesa una mesh, trovate {len(meshes)}")
-    ob = meshes[0]
+    if not meshes:
+        raise RuntimeError("nessuna mesh nel file")
+    # il corpo è la mesh più grande; le altre sono gli occhi modellati a parte
+    meshes.sort(key=lambda o: len(o.data.vertices), reverse=True)
+    ob, eyes = meshes[0], meshes[1:]
     bpy.context.view_layer.update()
     verts = np.array([ob.matrix_world @ v.co for v in ob.data.vertices])
-    return ob, verts
+    return ob, eyes, verts
+
+
+def bind_rigid(arm, ob, bone="head"):
+    """Lega una mesh rigida (un occhio) a un solo osso, con peso pieno."""
+    mw = ob.matrix_world.copy()
+    ob.parent = arm
+    ob.matrix_world = mw
+    ob.vertex_groups.clear()
+    ob.vertex_groups.new(name=bone).add(range(len(ob.data.vertices)), 1.0, "REPLACE")
+    ob.modifiers.new("Armature", "ARMATURE").object = arm
 
 
 class Frame:
@@ -274,10 +286,13 @@ def main():
     a = p.parse_args(argv)
     with open(a.config, "rb") as fh:
         cfg = tomllib.load(fh)
-    ob, verts = load_mesh(a.glb)
+    ob, eyes, verts = load_mesh(a.glb)
     arm, report = build(cfg, ob, verts)
     if not a.no_bind:
         report["bind"] = bind(arm, ob, a.method)
+        for eye in eyes:
+            bind_rigid(arm, eye)
+        report["eyes"] = [e.name for e in eyes]
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a.out))
     if a.glb_out:
         bpy.ops.export_scene.gltf(filepath=a.glb_out, export_format="GLB", export_skins=True,

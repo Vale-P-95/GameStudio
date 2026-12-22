@@ -140,7 +140,7 @@ def main():
     a = p.parse_args(argv)
     with open(a.chains) as fh:
         spec = json.load(fh)
-    ob, _ = rq.load_mesh(a.glb)
+    ob, eyes, _ = rq.load_mesh(a.glb)
     arm = build(spec, ob)
     if a.method == "segments":
         bound = bind_segments(arm, ob, a.spread, a.smooth)

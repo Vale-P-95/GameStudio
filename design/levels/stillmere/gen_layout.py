@@ -192,6 +192,21 @@ def crest_profile(s):
     low = CREST - FLIGHT_RISE * len(FLIGHTS)
     return y - (low - VILLAGE_Y) * np.clip((s - FOOT[0]) / (FOOT[1] - FOOT[0]), 0.0, 1.0)
 
+# Dossi (x, z, raggio, altezza): rompono il piano attorno a The Landing, lontano dai percorsi.
+KNOLLS = [(-227, 147, 10, 1.6), (-245, 143, 11, 2.0), (-186, 122, 9, 1.3), (-188, 42, 10, 1.4),
+          (-236, 40, 9, 1.2), (-286, 58, 14, 2.6), (-292, 142, 16, 2.8), (-188, 100, 7, 0.9),
+          (-214, 30, 8, 1.1), (-170, 122, 10, 1.5)]
+
+
+def knoll_lift(x, z):
+    """Rialzo dei dossi in (x, z): numeri o griglie."""
+    lift = 0.0
+    for kx, kz, r, h in KNOLLS:
+        t = np.clip(1.0 - np.hypot(x - kx, z - kz) / r, 0.0, 1.0)
+        lift = lift + h * t * t * (3.0 - 2.0 * t)
+    return lift
+
+
 def add_levels(X, Z, h):
     crest = [(-140, 600), (-140, 520), BRIDGE_A, BRIDGE_B, (-165, 340), STAIR_TOP]
     bank = np.where(dist_to_polyline(X, Z, crest) < 1e9, CREST - np.maximum(dist_to_polyline(X, Z, crest) - 5.0, 0) * 0.65, 0)
@@ -216,7 +231,8 @@ def add_levels(X, Z, h):
     x0, x1, z0, z1 = TERRACE
     out = np.maximum(np.maximum(x0 - X, 0), np.maximum(z0 - Z, Z - z1).clip(0))
     top = TERRACE_Y - out * 0.6
-    return np.where((X <= x1) & (top > h), top, h)
+    h = np.where((X <= x1) & (top > h), top, h)
+    return np.where(h > 0.2, h + knoll_lift(X, Z).astype(np.float32), h)
 
 KIT_STATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets",
                          "art", "3d", "environments", "hollow_plains", "hp_village_kit",
@@ -234,9 +250,9 @@ def doors(piece):
 def level_pieces():
     """Moduli appoggiati sul terreno: nome, posizione, rotazione y in gradi, scala y."""
     out = []
-    def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0):
+    def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0, pitch=0.0):
         out.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2), yaw=round(yaw, 2),
-                        sy=sy, solid=solid, lift=lift, doors=doors(piece)))
+                        sy=sy, solid=solid, lift=lift, pitch=pitch, doors=doors(piece)))
     dx, dz = BRIDGE_B[0] - BRIDGE_A[0], BRIDGE_B[1] - BRIDGE_A[1]
     length = math.hypot(dx, dz)
     ux, uz = dx / length, dz / length
@@ -268,7 +284,62 @@ def level_pieces():
         add("marsh_walkway_high", TERRACE[1] + 2.0 + 4.0 * i, VILLAGE_Y, 96.0, 90.0)
     add("marsh_stairs_wood", TERRACE[1] + 26.5, VILLAGE_Y, 96.0, 90.0)
     stilt_village(add)
+    land_village(add)
     return out
+
+
+# ------------------------------------------------------- villaggio a terra
+def ground_y(x, z):
+    """Quota dei moduli a terra: terrazza, oppure suolo del villaggio piu i dossi."""
+    if TERRACE[0] <= x <= TERRACE[1] and TERRACE[2] <= z <= TERRACE[3]:
+        return TERRACE_Y
+    return float(VILLAGE_Y + knoll_lift(x, z))
+
+
+def land_village(add):
+    """Case su palafitte, attrezzi e alberi tra l'argine e il molo, e sulla terrazza."""
+    # rampa di tavole dal suolo (0.95) al piano della passerella del molo (1.43), che
+    # altrimenti e uno scalino che il personaggio non sale
+    add("marsh_pier_4", -234.0, 0.59, 72.0, 90.0, pitch=-6.8)
+    for piece, x, z, yaw in [
+        # terrazza, fronte a est verso la passerella
+        ("marsh_house_gable", -270, 87, 90), ("marsh_house_two", -264, 113, 90),
+        ("marsh_smokehouse", -280, 106, 90), ("marsh_house_small", -262, 80, 90),
+        # sala dei barcaioli e case verso il molo
+        ("marsh_boat_shop", -252, 55, 0), ("marsh_house_gable", -229, 55, -15),
+        ("marsh_house_small", -212, 56, 0), ("marsh_house_two", -198, 58, -20),
+        # ai lati della strada d'arrivo
+        ("marsh_house_two", -232, 126, 90), ("marsh_house_small", -196, 112, -90),
+        ("marsh_house_gable", -205, 86, -90),
+    ]:
+        add(piece, float(x), ground_y(x, z), float(z), float(yaw))
+    for piece, x, z, yaw in [
+        ("marsh_fish_rack", -218, 103, 10), ("marsh_net_rack", -218, 97, 80),
+        ("marsh_net_rack", -213, 108, -25), ("marsh_laundry", -240, 66, 0),
+        ("marsh_laundry", -219, 62, 25), ("marsh_net_rack", -194, 80, 90),
+        ("marsh_fish_rack", -276, 93, 90), ("marsh_laundry", -276, 116, 0),
+        ("marsh_net_rack", -258, 62, 90), ("marsh_laundry", -200, 120, 40),
+        ("marsh_fish_rack", -244, 118, 100),
+    ]:
+        add(piece, float(x), ground_y(x, z), float(z), float(yaw))
+    for i, (x, z) in enumerate([(-214, 100), (-193, 77), (-245, 62), (-204, 63), (-236, 116),
+                                (-257, 118), (-266, 100), (-190, 108), (-240, 50)]):
+        add("marsh_fish_traps", float(x), ground_y(x, z), float(z), float(i * 71 % 360),
+            solid=False)
+    for x, z, yaw in [(-190, 92, 25), (-188, 64, 100), (-203, 99, -60)]:
+        add("marsh_reed_boat", float(x), ground_y(x, z), float(z), float(yaw))
+    for i, (x, z) in enumerate([(-227, 147), (-247, 141), (-242, 148), (-186, 122), (-188, 42),
+                                (-236, 40), (-286, 56), (-280, 64), (-292, 140), (-286, 148),
+                                (-214, 30), (-170, 122), (-188, 99), (-285, 80), (-287, 118)]):
+        add("stillmere_alder_a", float(x), ground_y(x, z) - 0.15, float(z), float(i * 97 % 360),
+            solid=False)
+    for i, (x, z) in enumerate([(-184, 92), (-176, 100), (-186, 58), (-181, 48), (-183, 112)]):
+        add("stillmere_driftwood", float(x), ground_y(x, z), float(z), float(i * 63 % 360),
+            solid=False)
+    for i, (x, z) in enumerate([(-176, 82), (-174, 90), (-175, 55), (-172, 46), (-170, 100),
+                                (-178, 64), (-172, 108)]):
+        add("marsh_reed_bed" if i % 2 else "marsh_reed_bed_b", float(x), 0.0, float(z),
+            float(i * 47 % 180), solid=False)
 
 
 # ------------------------------------------------- villaggio sull'acqua (concept 05)

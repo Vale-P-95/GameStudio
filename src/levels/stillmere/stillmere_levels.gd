@@ -34,7 +34,7 @@ static func _build_piece(entry: Dictionary) -> StaticBody3D:
 	body.name = piece
 	body.collision_layer = StillmereWorld.LAYER_WORLD
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
-	body.rotation_degrees.y = float(entry["yaw"])
+	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
 	var scale := Vector3(1.0, float(entry["sy"]), 1.0)
 	for level in LOD_RANGES.size():
 		var suffix := "" if level == 0 else "_LOD%d" % level
