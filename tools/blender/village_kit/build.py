@@ -49,7 +49,7 @@ def fix_uri(path):
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
     for im in j["images"]: im["uri"] = "../../hollow_plains/" + im["uri"][3:]
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
-ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD}
+ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD, 'marsh_lamp_post': marsh_lamp_post}
 LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'joinery', 'tithe_barn', *(k for k in LINKS if k.startswith('row_'))) if k not in ('market_hall', 'house_bridge')}   # edifici con oggetti ai muri
 for i, (v, fn) in enumerate(ALL.items()):
     if ONLY and v not in ONLY: continue

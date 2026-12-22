@@ -6,18 +6,10 @@ class_name VillageChanges
 extends Node3D
 
 const DATA_PATH := "res://src/levels/stillmere/data/stillmere_village_changes.json"
-## Blockout models painted with vertex colours, which their glb material ignores.
-const BLOCKOUT_DIR := "res://assets/art/3d/environments/props/"
+## The village furniture takes its textures from the interior kit.
+const FURNITURE_DIR := "res://assets/art/3d/environments/hollow_plains/interiors/"
 
-var _layout: StillmereLayout
-var _ground: Callable
 var _rules: Dictionary = {}
-
-
-## `ground` is a Callable(x, z) giving the terrain height.
-func setup(layout: StillmereLayout, ground: Callable) -> void:
-	_layout = layout
-	_ground = ground
 
 
 func _ready() -> void:
@@ -54,29 +46,23 @@ func _add_set(id: String) -> void:
 	add_child(group)
 	for entry: Dictionary in _rules[id]:
 		var model := (load(entry["model"]) as PackedScene).instantiate() as Node3D
-		var at := _layout.poi_position(entry["poi"])
-		at.x += float(entry["offset"][0])
-		at.z += float(entry["offset"][1])
-		at.y = maxf(at.y, _ground.call(at.x, at.z)) + float(entry.get("lift", 0.0))
-		model.position = at
+		var at: Array = entry["at"]
+		model.position = Vector3(at[0], at[1], at[2])
 		model.rotation_degrees.y = float(entry.get("yaw", 0.0))
 		model.scale = Vector3.ONE * float(entry.get("scale", 1.0))
 		group.add_child(model)
-		if String(entry["model"]).begins_with(BLOCKOUT_DIR):
-			_paint(model)
+		if String(entry["model"]).begins_with(FURNITURE_DIR):
+			InteriorRoom.dress(model)
+		if entry.get("lantern", false):
+			var lamp := LanternPost.new()
+			lamp.position = Vector3(1.6, 0.0, 0.0)
+			model.add_child(lamp)
 		if entry.get("light", false):
 			var light := OmniLight3D.new()
 			light.position = Vector3(0.0, 4.0, 0.0)
 			light.light_color = Color(1.0, 0.72, 0.4)
 			light.omni_range = 14.0
 			model.add_child(light)
-
-
-static func _paint(model: Node3D) -> void:
-	var paint := StandardMaterial3D.new()
-	paint.vertex_color_use_as_albedo = true
-	for node in model.find_children("*", "MeshInstance3D", true, false):
-		(node as MeshInstance3D).material_override = paint
 
 
 func _on_catalogued(_creature_id: StringName) -> void:

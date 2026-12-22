@@ -5,6 +5,7 @@ class_name CommonTable
 extends Node3D
 
 const DATA_PATH := "res://src/levels/stillmere/data/stillmere_table.json"
+const CANDLE := "res://assets/art/3d/environments/hollow_plains/interiors/props/candle_15.glb"
 const FURNITURE := "res://assets/art/3d/environments/hollow_plains/interiors/furniture/%s.glb"
 
 var _data: Dictionary = {}
@@ -47,6 +48,23 @@ func _build_table() -> void:
 		model.position = piece[1]
 		InteriorRoom.dress(model)
 		add_child(model)
+	for side: float in [-1.0, 1.0]:
+		var lamp := LanternPost.new()
+		lamp.position = Vector3(side * 1.85, 0.0, 0.0)
+		lamp.rotation.y = -side * PI / 2.0
+		add_child(lamp)
+	var candle_scene := load(CANDLE) as PackedScene
+	for x: float in [-0.55, 0.6]:
+		var candle := candle_scene.instantiate() as Node3D
+		candle.position = Vector3(x, 0.8, 0.05)
+		InteriorRoom.dress(candle)
+		add_child(candle)
+		var flame := OmniLight3D.new()
+		flame.position = Vector3(x, 1.1, 0.05)
+		flame.light_color = Color(1.0, 0.72, 0.4)
+		flame.light_energy = 0.7
+		flame.omni_range = 2.5
+		add_child(flame)
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
