@@ -96,3 +96,43 @@ func test_horizon_starts_under_the_border_and_carries_mesas() -> void:
 	assert_float(box.size.x).is_greater(LAND_SIZE * 2.0)
 	var first: Vector3 = ring.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX][0]
 	assert_float(first.y).is_less(20.0)
+
+
+func test_the_things_of_one_outcrop_share_their_places() -> void:
+	var clusters := {"count": 1, "radius": 5.0, "shared": "outcrop"}
+	var stones := {
+		"id": "stones", "shape": "rock", "count": 12, "clusters": clusters, "colors": ["#ffffff"]
+	}
+	var tufts := stones.duplicate()
+	tufts["id"] = "tufts"
+	stones["solid"] = true
+	stones["mesh"] = "res://assets/art/3d/environments/rocks/boulder_a_LOD0.glb"
+	stones["far_meshes"] = ["res://assets/art/3d/environments/rocks/boulder_a_LOD2.glb"]
+	stones["far_from"] = [20]
+	var layout := StillmereLayout.load_file(LAYOUT)
+	# The seed of the shared places must not send the only group onto a road.
+	layout.data["paths"] = {}
+	layout.data["pois"] = []
+	layout.data["trodden"] = []
+	var dressing: LandDressing = auto_free(LandDressing.new())
+	dressing.build({"seed": 5, "rules": [stones, tufts]}, layout, LAND_SIZE, _flat)
+	assert_int(dressing.placed("stones")).is_equal(12)
+	assert_int(dressing.placed("tufts")).is_equal(12)
+	var groups: Array[MultiMeshInstance3D] = []
+	var hulls := 0
+	for node in dressing.get_children():
+		if node is MultiMeshInstance3D:
+			groups.append(node)
+		elif node is StaticBody3D:
+			hulls += node.get_child_count()
+	assert_int(hulls).override_failure_message("a boulder without collider").is_equal(12)
+	for group in groups:
+		assert_float(group.position.distance_to(groups[0].position)).is_less(10.1)
+
+
+func test_no_blockout_shape_is_left_on_the_plains() -> void:
+	var kinds := ObjectPlacer.load_kinds(DATA + "hollow_plains_objects.json")
+	var layout := StillmereLayout.load_file(LAYOUT)
+	for item: Dictionary in layout.data["objects"]:
+		var info: Dictionary = kinds[item["k"]]
+		assert_str(String(info.get("shape", ""))).override_failure_message(item["k"]).is_empty()
