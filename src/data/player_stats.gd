@@ -63,6 +63,8 @@ extends Resource
 ## Seconds of hit reaction after an unblocked hit or a guard break.
 @export var hurt_time: float = 0.4
 @export var respawn_delay: float = 3.0
+## After this long on the ground, jump skips the rest of the wait.
+@export var respawn_skip_after: float = 0.8
 @export var defense: float = 5.0
 
 @export_group("Flow")

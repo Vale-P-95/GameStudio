@@ -209,6 +209,9 @@ msgstr "Velocità del gioco"
 msgid "UI.ASSIST.SHAKE"
 msgstr "Scossa della visuale"
 
+msgid "UI.ASSIST.VIBRATION"
+msgstr "Vibrazione del controller"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Segna gli attacchi fuori dallo schermo"
 

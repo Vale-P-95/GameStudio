@@ -50,7 +50,7 @@ enum State {
 	TOOL,
 	BOW,
 }
-enum Queued { NONE, LIGHT, HEAVY }
+enum Queued { NONE, LIGHT, HEAVY, GUARD }
 
 @export var stats: PlayerStats
 @export var read_device_input := true
@@ -122,11 +122,9 @@ var _skid_dir := Vector3.ZERO
 var _last_yaw := 0.0
 var _air_peak_y := 0.0
 var _dodge_buffer_left := 0.0
-## Input buffer (piano animazioni e controlli, PR 2): an attack or dodge
-## pressed while Wren is busy waits this long for the first frame she can act.
-var _attack_buffer_left := 0.0
-var _buffered_attack := Queued.NONE
-var _dodge_press_left := 0.0
+var _presses := PressBuffer.new()
+var _restart := FightRestart.new()
+var _veil := InkVeil.new()
 var _stand_height := 1.8
 
 @onready var stamina: StaminaComponent = $StaminaComponent
@@ -138,6 +136,7 @@ var _stand_height := 1.8
 @onready var hitbox_shape: CollisionShape3D = $Visual/Hitbox/CollisionShape3D
 @onready var camera_rig: PlayerCamera = get_node_or_null("PlayerCamera")
 @onready var weapon_pivot: Node3D = $Visual/WeaponPivot
+@onready var skills: ActiveSkills = $ActiveSkills
 @onready var passage_caster: PassageCaster = get_node_or_null("PassageCaster")
 ## Animated body (mannequin); null keeps the placeholder capsule poses.
 @onready var body: Node3D = get_node_or_null("Visual/Body3D")
@@ -147,6 +146,7 @@ var _stand_height := 1.8
 
 func _ready() -> void:
 	_spawn = global_transform
+	add_child(_veil)
 	stamina.configure(stats)
 	health.max_health = stats.max_health
 	health.hurt_iframes = stats.hurt_iframes
@@ -172,18 +172,21 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if read_device_input:
+		input.skills_armed = skills.armed()
 		input.read_device(delta)
 	if camera_rig != null:
 		camera_yaw = camera_rig.yaw
 	_state_time += delta
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
-	_attack_buffer_left = maxf(_attack_buffer_left - delta, 0.0)
-	_dodge_press_left = maxf(_dodge_press_left - delta, 0.0)
+	_presses.tick(delta)
+	if state != State.DEAD:
+		var safe := is_on_floor() and state == State.MOVE
+		_restart.track(global_transform, safe, is_in_combat(), delta)
 	if state == State.MOVE:
-		_replay_buffered_presses()
+		_presses.replay(input)
 	else:
-		_buffer_presses()
+		_presses.store(input, stats.input_buffer)
 	_dodge_attack_left = maxf(_dodge_attack_left - delta, 0.0)
 	_counter_left = maxf(_counter_left - delta, 0.0)
 	_perfect_left = maxf(_perfect_left - delta, 0.0)
@@ -354,9 +357,10 @@ func formula_candidate() -> Node3D:
 	return best
 
 
-## Puts Wren back at the spawn point with full Ink and stamina.
+## Puts Wren back with full Ink and stamina: near the fight she lost (I-158),
+## at the spawn point otherwise.
 func respawn() -> void:
-	global_transform = _spawn
+	global_transform = _restart.point_or(_spawn)
 	velocity = Vector3.ZERO
 	health.reset()
 	stamina.configure(stats)
@@ -371,36 +375,9 @@ func _handle_lock_on() -> void:
 		lock_on.cycle(input.lock_cycle)
 
 
-## Keeps presses made while Wren is busy, so they are not lost (I-49 keeps
-## heavies committed: the buffer only waits, it never cuts an attack short).
-func _buffer_presses() -> void:
-	if input.attack_light_pressed:
-		_buffered_attack = Queued.LIGHT
-		_attack_buffer_left = stats.input_buffer
-	elif input.attack_heavy_pressed:
-		_buffered_attack = Queued.HEAVY
-		_attack_buffer_left = stats.input_buffer
-	if input.dodge_pressed:
-		_dodge_press_left = stats.input_buffer
-
-
-## Turns a press still in the buffer into this frame's press.
-func _replay_buffered_presses() -> void:
-	if _dodge_press_left > 0.0:
-		input.dodge_pressed = true
-		_dodge_press_left = 0.0
-	if _attack_buffer_left > 0.0:
-		if _buffered_attack == Queued.LIGHT:
-			input.attack_light_pressed = true
-		elif _buffered_attack == Queued.HEAVY:
-			input.attack_heavy_pressed = true
-		_attack_buffer_left = 0.0
-		_buffered_attack = Queued.NONE
-
-
 ## True while a buffered press can still fire.
 func has_buffered_press() -> bool:
-	return _attack_buffer_left > 0.0 or _dodge_press_left > 0.0
+	return _presses.has_press()
 
 
 func _process_move(delta: float) -> void:
@@ -446,7 +423,9 @@ func _process_move(delta: float) -> void:
 		traversal.start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
-	elif input.attack_light_pressed and _page_strike_target() != null:
+	elif input.skill_slot >= 0:
+		_use_skill(input.skill_slot)
+	elif input.attack_light_pressed and _page_strike != null and _stunned_near() != null:
 		_start_attack(_page_strike, -1)
 	elif input.attack_light_pressed and can_counter():
 		_start_attack(_counter_attack, -1)
@@ -492,7 +471,8 @@ func _update_facing(move_dir: Vector3, sprinting: bool, delta: float, speed_scal
 func _try_dodge(move_dir: Vector3) -> void:
 	# Side step near a locked creature, long roll in the open (mosse 25-26).
 	var step := lock_on.is_locked()
-	if not stamina.spend(stats.dodge_cost if step else stats.roll_cost):
+	var cost := stats.dodge_cost if step else stats.roll_cost
+	if skills.dance_left <= 0.0 and not stamina.spend(cost):
 		return
 	_dodge_time = stats.dodge_time if step else stats.roll_time
 	_dodge_iframes = stats.dodge_iframes if step else stats.roll_iframes
@@ -504,7 +484,7 @@ func _try_dodge(move_dir: Vector3) -> void:
 	Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.INK, 0.0)
 	# No input: step back, as in most action games.
 	_dodge_dir = move_dir.normalized() if move_dir.length_squared() > 0.01 else -facing()
-	_dodge_press_left = 0.0
+	_presses.clear_dodge()
 	_set_state(State.DODGE)
 
 
@@ -530,8 +510,7 @@ func _start_attack(attack: AttackData, combo_index: int) -> void:
 	_attack = attack
 	_combo_index = combo_index
 	_queued = Queued.NONE
-	_attack_buffer_left = 0.0
-	_buffered_attack = Queued.NONE
+	_presses.clear_attack()
 	_hit_active = false
 	_sweep_queued = false
 	_dodge_attack_left = 0.0
@@ -559,6 +538,8 @@ func _process_attack(delta: float) -> void:
 		_queued = Queued.LIGHT
 	elif input.attack_heavy_pressed:
 		_queued = Queued.HEAVY
+	elif input.block_pressed:
+		_queued = Queued.GUARD
 	if _charge_open and _state_time >= _attack.windup and _hold_charge(delta):
 		return
 	var a := _attack
@@ -592,10 +573,15 @@ func _process_attack(delta: float) -> void:
 			trail.stop()
 
 	# Lights can be cut by a dodge once the hit is over; heavies commit (I-49).
-	var dodge_wanted := input.dodge_pressed or _dodge_press_left > 0.0
+	var dodge_wanted := input.dodge_pressed or _presses.dodge_waiting()
 	if a.cancel_into_dodge and _state_time >= active_end and dodge_wanted:
 		_try_dodge(MovementMath.camera_relative(input.move, camera_yaw))
 		if state == State.DODGE:
+			return
+	# The guard cuts a light the same way (I-159).
+	if a.cancel_into_dodge and _state_time >= active_end and _queued == Queued.GUARD:
+		if input.block_held:
+			_set_state(State.BLOCK)
 			return
 	# Chain from the start of recovery, inside the combo window.
 	if _state_time >= active_end and _state_time <= active_end + stats.combo_window:
@@ -754,8 +740,9 @@ func _squash(amount: Vector3) -> void:
 
 func _process_dead(delta: float) -> void:
 	velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
-	if _state_time >= stats.respawn_delay:
-		respawn()
+	var skip := input.jump_pressed and _state_time >= stats.respawn_skip_after
+	if (_state_time >= stats.respawn_delay or skip) and not _veil.is_busy():
+		_veil.sweep(respawn)
 
 
 ## Sling (piano del moveset, mosse 20-21). A tap throws a quick stone that
@@ -956,20 +943,14 @@ func _with_window_bonus(attack: AttackData) -> AttackData:
 	return copy
 
 
-## The stunned creature a light would turn into a page strike, or null.
-func _page_strike_target() -> Node3D:
-	if _page_strike == null:
-		return null
-	for node in get_tree().get_nodes_in_group(LockOn.GROUP):
-		var creature := node as Node3D
-		if creature == null or not ("resolve" in creature):
-			continue
-		var resolve: Variant = creature.get("resolve")
-		if resolve == null or not resolve.is_stunned():
-			continue
-		if creature.global_position.distance_to(global_position) <= stats.page_strike_range:
-			return creature
-	return null
+func _use_skill(slot: int) -> void:
+	var blow := skills.take(slot, current_weapon(), _weapon_stats, flow)
+	if blow != null:
+		_start_attack(blow, -1)
+
+
+func _stunned_near() -> Node3D:
+	return ActiveSkills.stunned_near(self, stats.page_strike_range)
 
 
 func _pay_sprint(delta: float) -> bool:
