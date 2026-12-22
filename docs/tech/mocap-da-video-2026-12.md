@@ -32,6 +32,10 @@ File (cartella di progetto `qa/mocap/`): `wren-tre-colpi-pose.json`, `wren-tre-c
 
 SAM 3D Body darebbe rotazioni vere, mani e scheletro completo. I pesi stanno su huggingface.co, che in questo ambiente è bloccato: serve consentire il sito, oppure provarlo sul PC (6 GB, con Linux o Windows senza finestra).
 
+## Pesi di SAM 3D Body: da dove prenderli
+
+La copia convertita [AmmarkoV/SAM3DBody-cpp-onnx-models](https://huggingface.co/AmmarkoV/SAM3DBody-cpp-onnx-models) è pubblica ma **non la usiamo**: si dichiara MIT e non allega la SAM License, che la ridistribuzione richiede. Si usa la fonte ufficiale [facebook/sam-3d-body-dinov3](https://huggingface.co/facebook/sam-3d-body-dinov3): account, accettazione della licenza, approvazione manuale e token di lettura (come segreto dell'ambiente, mai in chat). `model.ckpt` 2,1 GB più `mhr_model.pt` 0,7 GB (misurati il 22/12/2026).
+
 ## Verifica delle fonti (22/12/2026)
 
 | Affermazione | Esito | Fonte (titolo e indirizzo) | Nota o correzione |
