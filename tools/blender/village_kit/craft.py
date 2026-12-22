@@ -169,11 +169,11 @@ def sash(mb, R, poly, w, h, lit, frame, z0=0., y=.075):
             for j in range(nz):
                 q = [(lerp(X0, X1, (i+a)/nx), lerp(Z0, Z1, (j+b)/nz)) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
                 if not keep(*[sum(p[k] for p in q)/4 for k in (0, 1)]) and not any(keep(*p) for p in q): continue
-                t = [W.gauss(0, .006) for _ in range(3)]; e = W.uniform(.84, 1.10); cs = []
+                t = [W.gauss(0, .006) for _ in range(3)]; e = W.uniform(.84, 1.10); cs, us = [], []
                 for k, (x, z) in enumerate(q):
-                    u, v = (x-X0)/(X1-X0), (z-Z0)/(Z1-Z0); g = math.exp(-((u-glow[0])**2*3.2+(v-glow[1])**2*2.4)); c = tuple(min(1.25, e*lerp(p, q, g)) for p, q in zip((.60, .19, .03), (1.12, .62, .17))) if lit else tuple(a*e*lerp(.42, 1.15, max(0, min(1, v*.8+.35*n3((u*2, v*2, W.random()*0+w), 1.6))))for a in warm); cs.append(c)
+                    u, v = (x-X0)/(X1-X0), (z-Z0)/(Z1-Z0); g = math.exp(-((u-glow[0])**2*3.2+(v-glow[1])**2*2.4)); c = tuple(min(1.25, e*lerp(p, q, g)) for p, q in zip((.60, .19, .03), (1.12, .62, .17))) if lit else tuple(a*e*lerp(.42, 1.15, max(0, min(1, v*.8+.35*n3((u*2, v*2, W.random()*0+w), 1.6))))for a in warm); cs.append(c); us.append(min(1, max(0, g*1.05+(e-.97)*1.2)))
                 if (i, j) == dead: mb.t = hx('#B7A47E'); mb.add([(x, y-.012, z) for x, z in q], [(0, 1, 2, 3)], [uv(PLASTER, .2+.1*k, .5) for k in range(4)], [.8]*4, smooth=False); mb.t = None; continue
-                mb.add([(x, y+t[0]*(k in (1, 2))+t[1]*(k > 1), z) for k, (x, z) in enumerate(q)], [(0, 1, 2, 3)], [uv(PLASTER, .42+.02*i+.02*(k in (1, 2)), .42+.02*j+.02*(k > 1)) for k in range(4)] if lit else [uv(PLASTER, .4+.02*(k in (1, 2)), .4+.02*(k > 1)) for k in range(4)], cs, smooth=False)
+                mb.add([(x, y+t[0]*(k in (1, 2))+t[1]*(k > 1), z) for k, (x, z) in enumerate(q)], [(0, 1, 2, 3)], [uv(LITC, q_, .5) for q_ in us] if lit else [uv(PLASTER, .4+.02*(k in (1, 2)), .4+.02*(k > 1)) for k in range(4)], cs, smooth=False)
         if cur:                                                                                   # tende raccolte
             for sd in cur:
                 m = 6; e = X0 if sd == 'l' else X1; s_ = 1 if sd == 'l' else -1; f = lambda u, v: (e+s_*(u*(X1-X0)*(.40-.24*math.sin(math.pi*min(1, (1-v)*1.25))*.9)), y-.018-.008*math.cos(u*m*math.pi), lerp(Z0+(Z1-Z0)*.05, Z1, v)); mb.t = hx(rc)
@@ -214,15 +214,22 @@ def niche(mb, R, w, h, D=.45, col='#8C6A48', arch=True, fire=False):
         mb.add(vs, [(j*k+i, j*k+(i+1) % k, (j+1)*k+(i+1) % k, (j+1)*k+i) for j in range(2) for i in range(k)], [uv(PLASTER, tri_wave(per[i]/2), .2+y*.4) for y in ys for i in range(k)], [hot(z, y) for y in ys for x, z in poly], smooth=False)
         mb.add([(x, D, z) for x, z in poly], [tuple(range(k))], [uv(PLASTER, .5+x*.3, .3+z*.3) for x, z in poly], [hot(z, D) for x, z in poly], smooth=False)
     hole(mb, poly, D, f0, ())
+@contextmanager
+def fired(on):
+    """Le pietre posate qui dentro prendono la cella accesa: tizzoni che fanno luce."""
+    global STONES
+    o = STONES; STONES = [LITC]*len(o) if on else o
+    try: yield
+    finally: STONES = o
 def embers(mb, R, x, y, z, w, d, n=16, flame=.30):
     """Letto di braci: carboni scuri, tizzoni accesi e lingue di fuoco a lama."""
     for i in range(L3(n, n//2, n//4)):
         a, r = R.uniform(0, 6.3), math.sqrt(R.random()); hot = R.random() < .55
-        with tint(mb, '#FF5A12' if hot else '#2B2422'): s_ = R.uniform(.045, .085); chunk(mb, R, (x+math.cos(a)*r*w/2, y+math.sin(a)*r*d/2, z+s_*.4+(.03 if hot else 0)), (s_*1.3, s_, s_), False, False)
+        with tint(mb, '#FF5A12' if hot else '#2B2422'), fired(hot): s_ = R.uniform(.045, .085); chunk(mb, R, (x+math.cos(a)*r*w/2, y+math.sin(a)*r*d/2, z+s_*.4+(.03 if hot else 0)), (s_*1.3, s_, s_), False, False)
     if not flame or C.lod: return
     for i in range(7):
         px, py, h, b, k = x+R.uniform(-.3, .3)*w, y+R.uniform(-.2, .3)*d, flame*R.uniform(.55, 1.1), R.uniform(.05, .09), R.uniform(-.06, .06); L_ = [(-b, 0), (-b*.95, .3), (-b*.35+k*.5, .7), (k, 1.), (b*.5+k*.5, .62), (b, .28), (b*.8, 0)]
-        for sg in (0, 1): mb.t = None; mb.add([(px+a, py-.004*sg, z+c*h) for a, c in L_], [tuple(range(7))[::-1] if sg else tuple(range(7))], [uv(PLASTER, .4+a*.2, .4) for a, c in L_], [tuple(lerp(p, q, c**.7) for p, q in zip((1., .82, .30), (1., .26, .05))) for a, c in L_], smooth=False)
+        for sg in (0, 1): mb.t = None; mb.add([(px+a, py-.004*sg, z+c*h) for a, c in L_], [tuple(range(7))[::-1] if sg else tuple(range(7))], [uv(LITC, 1-.75*c, .5) for a, c in L_], [tuple(lerp(p, q, c**.7) for p, q in zip((1., .82, .30), (1., .26, .05))) for a, c in L_], smooth=False)
 def depth_room(mb, R, X, H, D, kind, y0=.02):
     """Interno in penombra dietro un portone: pareti di assi con montanti, travi, paglia a terra e il contenuto del mestiere. X e' la mezza larghezza."""
     n0 = len(mb.v); f = lambda y: lerp(.60, .20, max(0, min(1, (y-y0)/(D-y0)))); W = random.Random(repr((X, H, D, kind)))

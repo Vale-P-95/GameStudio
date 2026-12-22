@@ -61,7 +61,7 @@ def clay_box(mb, R, x0, x1, y0, y1, z0, z1, col, cap=True, p=7, lean=.018, para=
                     with put(mb, x0+.25+(i+.5)*(x1-x0-.5)/m, y0+.25+(j+.5)*(y1-y0-.5)/mm, z1-para-.03, 0, -90): W, H_ = (x1-x0-.5)/m, (y1-y0-.5)/mm; stone(mb, R, -W/2, -H_/2, W, H_, .05)
 def arch_win(mb, R, w=.55, h=1.2, lit=True, frame='#8A6A4C', surround=True, pointed=False, st='#D9CBB0'):
     r = w/2; n = L3(8, 6, 4); top = [(r*math.cos(math.pi*i/n), h-r+r*math.sin(math.pi*i/n)*(1.7 if pointed else 1)) for i in range(n+1)]; P_ = [(-r, 0), (r, 0)]+top
-    with tint(mb, '#F0B24E' if lit else '#6F8794'): mb.add([(x, -.03, z) for x, z in P_], [tuple(range(len(P_)))], [uv(PLASTER, .4+x*.2, .3+z*.1) for x, z in P_], [.62 if z < .1 else .95 for x, z in P_], smooth=False)
+    with tint(mb, '#F0B24E' if lit else '#6F8794'): mb.add([(x, -.03, z) for x, z in P_], [tuple(range(len(P_)))], [uv(LITC, .75-.5*z/h, .5) for x, z in P_], [.62 if z < .1 else .95 for x, z in P_], smooth=False)
     with tint(mb, frame):
         plank(mb, R, (0, -.05, h*.52), (.045, .05, h*1.02), long=2, bev=.006); [plank(mb, R, (0, -.05, h*q), (w, .05, .04), bev=.006) for q in ((.35, .68) if C.lod < 2 else (.5,))]
     if surround:

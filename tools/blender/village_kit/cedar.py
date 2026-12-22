@@ -39,13 +39,20 @@ def fern(mb, R, x, y, z, s=.6, k=7):
             for j in range(m):
                 q = l*.22*math.sin(math.pi*min(1, (j+.8)/m))+.01; b, c = P_[j], P_[j+1]
                 for sg in (-1, 1): frond(mb, [b, c, b.lerp(c, .8)+w*sg*q-Vector((0, 0, q*.35)), b.lerp(c, .2)+w*sg*q*.8-Vector((0, 0, q*.2))][::sg], g, tuple(q_*z for z in ((.6, .7, 1.1, .95) if sg > 0 else (.95, 1.1, .7, .6))))
+def cushion(mb, R, p, s, col):
+    """Cuscino di muschio: cupola bassa dal bordo irregolare, liscia e vellutata."""
+    n, m = L3(9, 6, 4), L3(3, 2, 1); sd = R.uniform(0, 90); a0 = R.uniform(0, 6.3); rs = S_PAINT[R.choice((0, 3, 4, 7))]; h = s*R.uniform(.34, .50); vs, us, cs = [p+Vector((0, 0, h))], [uv(rs, .5, .5)], [1.12]
+    for j in range(1, m+1):
+        for i in range(n):
+            a = a0+2*math.pi*i/n; t = j/m; k = s*t*(1+.55*n3((math.cos(a), math.sin(a), sd), 1.1)); vs.append(p+Vector((math.cos(a)*k*1.25, math.sin(a)*k*.9, h*(1-t**2.2)*(1+.25*n3((math.cos(a)*2, math.sin(a)*2, sd+t*3), 1.))-.03*s*(t == 1)))); us.append(uv(rs, .5+.4*t*math.cos(a), .5+.4*t*math.sin(a))); cs.append(lerp(1.08, .55, t**1.5))
+    with tint(mb, col): mb.add(vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+(j-1)*n+i, 1+j*n+i, 1+j*n+(i+1) % n, 1+(j-1)*n+(i+1) % n) for j in range(1, m) for i in range(n)], us, cs)
 def moss_run(mb, R, f, k, w=(.10, .30)):
     """Cuscini di muschio a grappoli e ciuffi d'erba lungo una linea f(t)."""
     for _ in range(L3(k, k//2, k//5)):
-        t = R.random(); s_ = R.uniform(*w); g = R.choice(('#8FA84E', '#A2B45A', '#738F42', '#B4B860'))
+        t = R.random(); s_ = R.uniform(*w); g = R.choice(('#5F7A34', '#6E8A3C', '#4F6A2E', '#8A9A48'))
         for i in range(L3(3, 1, 1)):
             p = f(min(1, max(0, t+R.gauss(0, .006)*i))); q = s_*R.uniform(.55, 1.)*L3(1, 1.4, 1.9)
-            with tint(mb, g): chunk(mb, R, (p.x+R.gauss(0, s_*.5), p.y+R.gauss(0, s_*.22), p.z-s_*.12*i), (q*1.3, q, q*.62), True, False)
+            cushion(mb, R, Vector((p.x+R.gauss(0, s_*.5), p.y+R.gauss(0, s_*.22), p.z-s_*.10)), q*.72, g)
         for _ in range(L3(9, 2, 1)): blade(mb, R, (p.x+R.gauss(0, s_*.7), p.y+R.gauss(0, s_*.35), p.z), R.uniform(.09, .26), .022, R.uniform(.4, 1.3), R.uniform(0, 6.28), 1, .85)
 def rope_line(mb, R, P_, s=.12, r=.026, zs=(1.0, .52), posts=True, rad=.075, drop=.25):
     """Pali piantati nei punti P_ e due corde che fanno pancia da uno all'altro, con i giri di legatura."""
@@ -64,11 +71,9 @@ def forest_log_bridge(R):
         moss_run(mb, R, lambda t, sg=sg: Vector((lerp(-E, E, t), sg*(1.20+.16*math.sin(t*40)), -.05-.12*abs(math.sin(t*23)))), 70)
         moss_run(mb, R, lambda t, sg=sg: Vector((sg*lerp(E-1.6, E, (t*7.3) % 1), math.copysign(lerp(.85, 1.25, abs(2*t-1)), t-.5), -.02)), 14)
         for x in (-7.9, -1.6, 4.6, 8.6): fern(mb, R, x*sg, sg*1.36, -.28, .62)
-    if C.lod == 0:
-        for sg in (-1, 1):                                                                        # licheni pendenti
-            for _ in range(26):
-                x = R.uniform(-E, E)*.96; l = R.uniform(.25, .8); p = Vector((x, sg*(1.56+.02), -.34)); w = R.uniform(.03, .07)
-                p.y = sg*1.57; w *= 1.4; frond(mb, [p+Vector((-w, -sg*.06, .12)), p+Vector((w, -sg*.06, .12)), p+Vector((w*.5, 0, -l*.6)), p+Vector((0, -sg*.03, -l)), p+Vector((-w*.6, 0, -l*.5))], R.choice((0, 1, 2)), (.9, .9, .75, .6, .75))
+    for sg in (-1, 1):                                                                            # edera e licheni a tralci che pendono dai fianchi del tronco
+        for q, x in enumerate((-9.1, -7.0, -5.2, -2.6, -.4, 2.1, 4.3, 6.4, 8.7)):
+            with put(mb, 0, 0, 0, 0 if sg < 0 else 180): falls(mb, R, x*sg+R.uniform(-.3, .3), -.30, R.uniform(.7, 1.7), R.uniform(.7, 2.0), R.choice((4, 5, 7)), -1.62, .13, 50+q+20*sg)
     return mb, [((-E, -1.2, -1.6), (E, 1.2, 0)), ((-E, -1.5, -2.), (E, 1.5, -.75))]
 def forest_rope_bridge(S, W, D):
     """Ponte di corda: S luce, W larghezza del piano, D freccia al centro."""
@@ -214,10 +219,27 @@ def forest_spiral_stair(R):
     p = polar(4.76, P_[5][0]); lantern(mb, R, p.x, p.y, P_[5][1]+1.45); moss_run(mb, R, lambda t: polar(R.choice((3.6, 4.8)), lerp(a0, a1, t), H*t+.05), 16, (.05, .13))
     m = 15; return mb, [((3.45, -.31, -.3), (4.85, .31, 0), 'rot', a0+(a1-a0)*(i+.5)/m, H*i/m, H*(i+1)/m) for i in range(m)]+[((4.72, -.31, -.1), (4.82, .31, 0), 'rot', a0+(a1-a0)*(i+.5)/m, H*i/m+1., H*(i+1)/m+1.) for i in range(m)]
 # ---- cortile dei boscaioli
-ROOF_ = ('#6A5E46', '#5A5440', '#766848', '#52503C', '#67603E')
+ROOF_ = ('#5A5638', '#4A4C32', '#665E3E', '#444630', '#565A34')
 def lay(mb, R, a, b, w, t, side, bev=.012):
     """Asse dal punto a al punto b, larga w lungo side, spessa t."""
     d = b-a; L = d.length; d = d/L; s_ = (side-d*side.dot(d)).normalized(); n = s_.cross(d); plank(mb, R, (a+b)/2, (w, L, t), Matrix((s_, d, n)).transposed().to_4x4(), long=1, bev=bev)
+def moss_mat(mb, R, f, k=1., hang=.38, joints=.34, lift=.075, W_=None):
+    """Manto di muschio posato su una falda f(u, v): segue le assi, si ispessisce al colmo e pende dalla gronda. k = quanto ne copre."""
+    W_, L_ = W_ or (f(1, .3)-f(0, .3)).length, (f(.5, 1)-f(.5, 0)).length; q = L3(.105, .24, .62); nu, nv, nh = max(4, round(W_/q)), max(4, round(L_/q)), L3(4, 2, 1); sd = R.uniform(0, 60); s01 = lambda x: (lambda t: t*t*(3-2*t))(min(1, max(0, x))); vs, cs, hs = [], [], []
+    e = .01; flip = (f(.5+e, .3)-f(.5-e, .3)).cross(f(.5, .3+e)-f(.5, .3-e)).z < 0; dk, md, lt = hx('#242E18'), hx('#3F5224'), hx('#76853A')
+    for i in range(nu+1):
+        u = i/nu; x = u*W_; drop = hang*max(.12, .55+.9*n3((x*1.9, sd, 0), 1.)+.35*n3((x*5.5, sd, 3), 1.))
+        for j in range(-nh, nv+1):
+            v = max(0, j/nv); y = v*L_; vv = min(1-e, max(e, v)); uu = min(1-e, max(e, u)); nn = (f(uu+e, vv)-f(uu-e, vv)).cross(f(uu, vv+e)-f(uu, vv-e)).normalized(); nn = nn if nn.z > 0 else -nn
+            m = .95*n3((x/1.15, y/2.1, sd), 1.)+.38*n3((x*2.3, y*1.5, sd+9), 1.)+.95*s01((v-.80)/.17)+.85*s01((.16-v)/.13)+.42*(math.cos(2*math.pi*(x+.05*n3((y*2, x, sd), 1.))/joints)-.35)*(.55+n3((x/.8, y/1.3, sd+4), 1.))+.30*(k-1)-.20
+            h = s01(m/.32); lump = .5+.5*n3((x*4.2, y*4.2, sd+2), 1.); T = h*(.055+.075*lump)*(1+.5*s01((v-.85)/.12)); d = 0 if j >= 0 else -j/nh; t = lerp(-.05, lift, h)+T; o = f(u, v)
+            out = (f(uu, e)-f(uu, 3*e)).normalized(); p = o+nn*t*(1-.35*d)+(out*(.16 if j >= 0 else .16+.07*math.sin(math.pi*min(1, d*.8)))+Vector((0, 0, -drop*d)) if j <= 0 else Vector())
+            vs.append(p); hs.append(h); g = min(1, max(0, .28+.55*lump*h-.30*d+.30*n3((x, y, sd+6), 1.3))); c = tuple(lerp(a_, b_, g*2) for a_, b_ in zip(dk, md)) if g < .5 else tuple(lerp(a_, b_, g*2-1) for a_, b_ in zip(md, lt)); cs.append(tuple(q_*lerp(.62, 1, h) for q_ in c))
+    w = nv+nh+1; F = [(a_, a_+w, a_+w+1, a_+1) for i in range(nu) for j in range(w-1) for a_ in (i*w+j,) if hs[a_]+hs[a_+w]+hs[a_+w+1]+hs[a_+1] > .55]; use = sorted({a_ for g in F for a_ in g}); ix = {a_: b_ for b_, a_ in enumerate(use)}; o_ = getattr(mb, 't', None); mb.t = None; rs = S_PAINT[R.choice((0, 3, 4, 7))]
+    if F: mb.add([vs[a_] for a_ in use], [tuple(ix[a_] for a_ in (g[::-1] if flip else g)) for g in F], [uv(rs, tri_wave(a_//w/nu*W_/.7), tri_wave(a_ % w/nv*L_/.7)) for a_ in use], [cs[a_] for a_ in use])
+    mb.t = o_; top = [a_ for a_ in use if hs[a_] > .8]
+    for _ in range(round(W_*L_*k*L3(48, 10, 1.6)) if top else 0):                                    # erbetta e muschio alto: rompe il profilo del manto
+        a_ = R.choice(top); p = vs[a_]; blade(mb, R, (p.x+R.gauss(0, .05), p.y+R.gauss(0, .05), p.z-.015), R.uniform(.03, .12), L3(.018, .04, .09), R.uniform(.3, 1.4), R.uniform(0, 6.28), 2, R.uniform(.30, .62))
 def plank_roof(mb, R, f, W, courses=3, wide_=.34, moss_=1., over=.10, under=True, fascia=True):
     """Falda di assi scure e muschiate posate dalla gronda (v = 0) al colmo (v = 1) sulla superficie f(u, v), larga W."""
     n = max(3, round(W/L3(wide_, wide_*1.8, wide_*3.5))); K = courses if C.lod < 2 else max(1, courses//2); up = Vector((0, 0, 1))
@@ -231,8 +253,7 @@ def plank_roof(mb, R, f, W, courses=3, wide_=.34, moss_=1., over=.10, under=True
             if k == 0: a = a-(b-a).normalized()*R.uniform(.02, .16)
             a += nn*(.075+R.uniform(0, .02)); b += nn*.030
             with tint(mb, R.choice(ROOF_)): lay(mb, R, a, b, w*R.uniform(.93, 1.02), .055, sd)
-    for _ in range(round(W*moss_*L3(3.2, 1.8, .7))):                                              # chiazze di muschio che scendono dal colmo e si fermano sui giunti
-        u, v = R.random(), R.choice((R.uniform(.72, .98), R.random()*.95)); P_ = lambda t, u=u, v=v: f(min(1, max(0, u+(t-.5)*.10)), min(1, max(0, v+R.gauss(0, .035))))+Vector((0, 0, .09)); moss_run(mb, R, P_, L3(3, 3, 4), (.10, .24))
+    if moss_: moss_mat(mb, R, f, moss_)
 def horn(mb, R, p, d, r=.15, k=1.):
     """Testa di colmo scolpita: il tronco prosegue lungo d e si arriccia verso l'alto."""
     d = Vector(d).normalized(); up = Vector((0, 0, 1)); root(mb, R, [p-d*.1, p+d*.35*k+up*.04*k, p+d*.68*k+up*.26*k, p+d*.80*k+up*.60*k, p+d*.66*k+up*.86*k], r, r*.42, CEDAR, .15)
@@ -481,8 +502,8 @@ def forest_gallery_house(R):
     return mb, b+[((-X-.75, y0, zE-.5), (X+.75, 0, zE), z0, zR+.1), ((-X-.75, 0, zE-.5), (X+.75, Y+.65, zE), zR+.1, zE)]
 def forest_bell_house(R):
     """Casa alta col tetto a campana: base di pietra, piano di assi sporgente, due balconi, colmo e gronde a corna."""
-    mb = MB(); X, Y, S = 2.2, 2.5, 2.55; X2, H2 = 2.5, 2.5; Z2 = S+.18; zT = Z2+H2; XE, zE, zR = 3.75, Z2+1.55, Z2+6.3; YF, YB = -Y-.95, Y+.7
-    prof = lambda v: (XE*(1-v)**1.0, zE+(zR-zE)*(.22*v+.78*v**2.05))                               # falda concava: quasi piatta in gronda, ripida al colmo
+    mb = MB(); X, Y, S = 1.95, 2.5, 2.85; X2, H2 = 2.2, 2.6; Z2 = S+.18; zT = Z2+H2; XE, zE, zR = 3.35, Z2+1.45, Z2+7.9; YF, YB = -Y-.95, Y+.7
+    prof = lambda v: (XE*(1-v)**1.0, zE+(zR-zE)*(.20*v+.80*v**1.9))                               # falda concava: quasi piatta in gronda, ripida al colmo
     def ztop(x):
         v = 1-min(1, abs(x)/XE); return prof(v)[1]-.14
     with rough():
@@ -496,13 +517,13 @@ def forest_bell_house(R):
         for y in [lerp(-Y-.1, Y+.1, i/6) for i in range(7)][::L3(1, 1, 3)]: log(mb, R, (-X2-.35, y, S+.05), (X2+.35, y, S+.05), .115, wob=.13)
         for sx in (-1, 1): log(mb, R, (sx*X2, -Y-1.3, S+.22), (sx*X2, Y+.25, S+.22), .13, wob=.12); [log(mb, R, (sx*(X+.1), y, S-.85), (sx*(X2+.25), y, S-.02), .075, wob=.14, seg=2) for y in (-Y+.35, 0, Y-.35)]
         for x in (-1.7, 0, 1.7): log(mb, R, (x, -Y-.12, S-.95) if x else (x, -Y-.1, S+.2), (x, -Y-1.15, S+.08), .085, wob=.14)
-    y2 = -Y-.05; w2 = [(-.55, .55, Z2, Z2+2.0), (-1.95, -1.05, Z2+.85, Z2+1.75), (1.05, 1.95, Z2+.85, Z2+1.75), (-.5, .5, zT+.40, zT+1.42)]
+    y2 = -Y-.05; w2 = [(-.55, .55, Z2, Z2+2.0), (-1.74, -1.02, Z2+.88, Z2+1.70), (1.02, 1.74, Z2+.88, Z2+1.70), (-.5, .5, zT+.40, zT+1.42)]
     wall_boards(mb, R, -X2, X2, y2, Z2-.1, ztop, gaps=w2); wall_boards(mb, R, -X2, X2, Y+.1, Z2-.1, ztop)
     for sg in (-1, 1):
         with put(mb, sg*X2, 0, 0, 90*sg): wall_boards(mb, R, -Y-.05, Y+.1, 0, Z2-.1, ztop(X2)+.05, gaps=[(-1.5, -.6, Z2+.55, Z2+1.35)]); glow(mb, R, -1.05, -.05, Z2+.60, .78, .68)
     quad(mb, [(-X2, y2+.35, Z2), (X2, y2+.35, Z2), (X2, y2+.35, zT), (.9, y2+.35, zT+1.9), (-.9, y2+.35, zT+1.9), (-X2, y2+.35, zT)], PLASTER, (.16, .10, .07), [(.3+.05*i, .4) for i in range(6)])
     with put(mb, 0, y2-.05, Z2+.02): door(mb, R, .92, 1.9, arch=False, col='#9A6440', stones=False, step=False)
-    for x in (-1.5, 1.5): glow(mb, R, x, y2-.05, Z2+.9, .76, .78)
+    for x in (-1.38, 1.38): glow(mb, R, x, y2-.05, Z2+.9, .76, .78)
     glow(mb, R, 0, y2-.05, zT+.45, .84, .9, False)
     with tint(mb, '#7E4C36'):                                                                     # ossatura a vista
         for x in (-X2, -.68, .68, X2): log(mb, R, (x, y2-.06, Z2-.1), (x, y2-.06, ztop(x)-.02), .095, wob=.14)
@@ -531,8 +552,11 @@ def forest_bell_house(R):
     with put(mb, 1.55, -Y-.5, 0): barrel(mb, R, .31, .8)
     moss_run(mb, R, lambda t: Vector((lerp(-X, X, t), -Y-.2, .06)), 12, (.08, .18))
     for x, y in ((-X-.45, -Y-.2), (X+.45, -Y), (X+.45, 1.6), (-X-.45, .8), (-X-.4, Y+.2), (X+.3, Y+.3)): fern(mb, R, x, y, 0, .6)
+    for x, y, s_ in ((-X-.75, -1.7, 1.5), (-X-1.0, .1, 2.0), (-X-.8, 1.9, 1.8), (-1.2, Y+.75, 1.9), (.9, Y+.8, 1.7), (X+.8, 2.0, 1.9), (X+1.0, .2, 1.7), (X+.75, -1.6, 1.3)):  # sperone di roccia a cui la casa e' appoggiata
+        with tint(mb, R.choice(('#8E8A92', '#7F7C88', '#9A948F'))): [chunk(mb, R, (x+R.gauss(0, .15), y+R.gauss(0, .15), s_*q), (s_*(1.05-.35*q), s_*(1.15-.3*q), s_*.9), True, C.lod == 0) for q in (.12, .55)]
+        moss_run(mb, R, lambda t, x=x, y=y, s_=s_: polar(.42*s_, 360*t, s_*.80)+Vector((x, y, 0)), 5, (.14, .30)); fern(mb, R, x+R.gauss(0, .2), y+R.gauss(0, .2), s_*.95, .45)
     P2 = lambda v: prof(v)[1]
-    return mb, [((-X-.15, -Y-.15, 0), (X+.15, Y+.15, S)), ((-X2-.1, -Y-.1, S), (X2+.1, Y+.15, zE+.4)), ((-X2-.1, -Y-1.2, S), (X2+.1, -Y, Z2)), ((-X2, yr-.06, Z2), (X2, yr+.06, Z2+.95)), ((-.95, -Y-.8, zb-.2), (.95, -Y, zb))]+[((sg*XE*(1-b) if sg > 0 else -XE*(1-a), YF, min(P2(a), P2(b))-.5), (sg*XE*(1-a) if sg > 0 else -XE*(1-b), YB, 0), P2(b) if sg > 0 else P2(a), P2(a) if sg > 0 else P2(b), 'x') for sg in (-1, 1) for a, b in ((0, .35), (.35, .65), (.65, 1.))]
+    return mb, [((-X-1.5, -2.2, 0), (-X, Y+1.2, 1.7)), ((X, -2.1, 0), (X+1.5, Y+1.2, 1.6)), ((-X, Y, 0), (X, Y+1.4, 1.7)), ((-X-.15, -Y-.15, 0), (X+.15, Y+.15, S)), ((-X2-.1, -Y-.1, S), (X2+.1, Y+.15, zE+.4)), ((-X2-.1, -Y-1.2, S), (X2+.1, -Y, Z2)), ((-X2, yr-.06, Z2), (X2, yr+.06, Z2+.95)), ((-.95, -Y-.8, zb-.2), (.95, -Y, zb))]+[((sg*XE*(1-b) if sg > 0 else -XE*(1-a), YF, min(P2(a), P2(b))-.5), (sg*XE*(1-a) if sg > 0 else -XE*(1-b), YB, 0), P2(b) if sg > 0 else P2(a), P2(a) if sg > 0 else P2(b), 'x') for sg in (-1, 1) for a, b in ((0, .35), (.35, .65), (.65, 1.))]
 def forest_ring_house(R):
     """Casa tonda appesa al fianco di un tronco: casa al centro del modulo, asse del tronco (raggio 3,5 m) in +Y a 5,7 m, quota 0 = piano della balconata."""
     mb = MB(); r, rd, H, T = 2.15, 3.35, 2.1, 5.7; inT = lambda p, m=0.: math.hypot(p.x, p.y-T) < 3.45+m
@@ -579,7 +603,7 @@ def forest_ring_house(R):
         for i in range(m):
             a = 360*(i+.5*(k % 2))/m+R.uniform(-1, 1); p, q = polar(pr(v0)[0]+.06, a, pr(v0)[1]+.05+R.uniform(0, .03)), polar(pr(v1)[0]+.01, a, pr(v1)[1]+.02); w0, w1 = 2*math.pi*pr(v0)[0]/m, max(.035, 2*math.pi*pr(v1)[0]/m); t = Vector((-math.sin(math.radians(a)), math.cos(math.radians(a)), 0)); nn = t.cross(q-p).normalized(); nn = nn if nn.z > 0 else -nn; p = p-(q-p).normalized()*R.uniform(0, .10); T4 = [p-t*w0*.485, p+t*w0*.485, q+t*w1*.485, q-t*w1*.485]; B4 = [c-nn*.06 for c in T4]; rg = R.choice(W_PAINT); u0, vv = R.uniform(0, .5), R.uniform(0, .5); sh = R.uniform(.74, 1.08)
             with tint(mb, R.choice(('#746A48', '#665C42', '#80754E', '#5C5A40'))): mb.add(T4+B4, [(0, 1, 2, 3), (7, 6, 5, 4)]+[(4+j, 4+(j+1) % 4, (j+1) % 4, j) for j in range(4)], [uv(rg, u0+(j in (2, 3, 6, 7))*.4, vv+(j in (1, 2, 5, 6))*.4) for j in range(8)], [sh*.86, sh*.86, sh, sh]+[sh*.5]*4, smooth=False)
-    for _ in range(L3(24, 12, 5)): a0, v0 = R.uniform(0, 360), R.random()**.8*.9; moss_run(mb, R, lambda t, a0=a0, v0=v0: (lambda v: polar(pr(v)[0]+.06, a0+(t-.5)*14/(1.1-v), pr(v)[1]+.08))(min(.96, max(0.02, v0+(t-.5)*.08))), 3, (.10, .24))
+    moss_mat(mb, R, lambda u, v: polar(pr(v)[0], 90+360*u, pr(v)[1]), 1.15, .30, .40, .10, 2*math.pi*pr(.3)[0])   # la cucitura cade verso il tronco
     with tint(mb, '#8A5238'): log(mb, R, (0, 0, zT-.35), (.02, 0, zT+.55), .11, .05, wob=.14)
     wrap(mb, 0, 0, zT+.05, .10, 3)
     A = [a for a in range(-168, 170, 14)]; seg = [None if inT(polar(rd, a), .05) else a for a in A]; seg = [None if a is not None and (abs(a) < 13 or abs(a) > 167) else a for a in seg]   # varchi a +X e -X
