@@ -76,5 +76,14 @@
  "wall_retain_120_end": {"tri": [7010, 1982, 736], "misure": [3.9, 1.8, 1.5]},
  "wall_retain_250_straight": {"tri": [3496, 964, 411], "misure": [3.8, 1.4, 2.8]},
  "wall_retain_250_corner": {"tri": [4866, 1494, 664], "misure": [2.4, 2.3, 2.8]},
- "wall_retain_250_end": {"tri": [9136, 2534, 1048], "misure": [4.1, 2.1, 2.8]}
+ "wall_retain_250_end": {"tri": [9136, 2534, 1048], "misure": [4.1, 2.1, 2.8]},
+ "stables": {"tri": [27465, 8081, 4462], "misure": [12.0, 6.0, 4.9]},
+ "cooperage": {"tri": [44135, 15761, 10169], "misure": [10.7, 9.3, 6.5], "porte": [{"file": "cooperage_door.glb", "pos": [-1.12, -3.53, 0.0], "rot_z": 0.0, "largh": 1.12, "alt": 2.4, "apri": -70, "tri": 423}, {"file": "cooperage_door2.glb", "pos": [1.12, -3.53, 0.0], "rot_z": 0.0, "largh": 1.12, "alt": 2.4, "apri": 70, "tri": 423}]},
+ "bell_tower": {"tri": [35027, 12371, 6789], "misure": [5.8, 6.1, 12.9], "porte": [{"file": "bell_tower_door.glb", "pos": [-0.5, -1.875, 0.0], "rot_z": -0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}, {"file": "bell_tower_door2.glb", "pos": [-0.56, 1.785, 4.5], "rot_z": 180.0, "largh": 0.78, "alt": 1.62, "apri": -70, "tri": 343}]},
+ "joinery": {"tri": [29001, 9685, 4535], "misure": [10.8, 6.6, 4.6]},
+ "tithe_barn": {"tri": [55613, 18391, 10046], "misure": [17.0, 10.4, 7.9], "porte": [{"file": "tithe_barn_door.glb", "pos": [-1.41, -5.35, 0.0], "rot_z": 0.0, "largh": 1.41, "alt": 2.6, "apri": -70, "tri": 543}, {"file": "tithe_barn_door2.glb", "pos": [1.41, -5.35, 0.0], "rot_z": 180.0, "largh": 1.41, "alt": 2.6, "apri": 70, "tri": 543}, {"file": "tithe_barn_door3.glb", "pos": [8.735, -0.875, 0.0], "rot_z": 90.0, "largh": 1.05, "alt": 1.6, "apri": -70, "tri": 343}]},
+ "remembrance_house": {"tri": [33702, 11620, 5987], "misure": [8.1, 7.5, 7.0]},
+ "poultry_yard": {"tri": [26628, 5447, 2558], "misure": [7.8, 5.3, 3.5], "porte": [{"file": "poultry_yard_door.glb", "pos": [-2.26, -1.535, 0.8], "rot_z": 0.0, "largh": 0.62, "alt": 1.05, "apri": -70, "tri": 343}]},
+ "gatehouse": {"tri": [73290, 25538, 15392], "misure": [15.5, 5.5, 10.9], "porte": [{"file": "gatehouse_door.glb", "pos": [-1.45, -0.43, 0.0], "rot_z": 0.0, "largh": 1.45, "alt": 2.5, "apri": -70, "tri": 543}, {"file": "gatehouse_door2.glb", "pos": [1.45, -0.43, 0.0], "rot_z": 180.0, "largh": 1.45, "alt": 2.5, "apri": 70, "tri": 543}]},
+ "castle_keep": {"tri": [158456, 55042, 15361], "misure": [16.9, 17.2, 27.3], "porte": [{"file": "castle_keep_door.glb", "pos": [-2.803, -2.086, 0.38], "rot_z": 90.0, "largh": 0.89, "alt": 1.97, "apri": -105, "incl": 21.2, "tri": 255}, {"file": "castle_keep_door2.glb", "pos": [-2.803, -0.315, 0.38], "rot_z": 90.0, "largh": 0.89, "alt": 1.97, "apri": 105, "incl": 21.2, "tri": 255}]}
 }

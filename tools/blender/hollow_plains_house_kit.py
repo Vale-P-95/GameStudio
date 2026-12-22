@@ -17,7 +17,7 @@ TERRA = rect(3072, 3072, 512, 512); WICK = rect(3584, 3072, 512, 512); IRON = re
 DARK = rect(2560, 3584, 512, 512); BLADES = [rect(3072+k*128, 3584, 128, 512) for k in range(4)]; GLASS = rect(3584, 3584, 512, 512)
 INK = (.30, .20, .15)
 class LodCfg:
-    def __init__(s, lod): s.lod = lod; s.stone_n = (10, 6, 4)[lod]; s.log_n = (8, 5, 3)[lod]; s.blade = (.8, .2, .06)[lod]; s.seg = (6, 2, 1)[lod]
+    def __init__(s, lod): s.lod = lod; s.wide = 1.; s.stone_n = (10, 6, 4)[lod]; s.log_n = (8, 5, 3)[lod]; s.blade = (.8, .2, .06)[lod]; s.seg = (6, 2, 1)[lod]
 C = LodCfg(0)
 def lerp(a, b, t): return a + (b-a)*t
 def uv(r, u, v): return (r[0]+r[2]*min(max(u, 0), 1), r[1]+r[3]*min(max(v, 0), 1))
@@ -309,7 +309,7 @@ def roof(R, L=2., x_end=(0, 0), cover='turf'):
             for q in range(4):
                 x = a0+(a1-a0)*(q+.5)/4
                 for sg in (-1, 1): log(mb, R, (x-.12*sg, sg*.38, z-.16), (x+.12*sg, sg*.02, z+.15), .018, seg=2, ends=(0, 0))
-        wm = (1.8, 3.4, 6)[C.lod]
+        wm = (1.8, 3.4, 6)[C.lod]*C.wide
         for sg in (-1, 1):
             for lay, (s_, m_) in enumerate(((1., 90), (.72, 46), (.44, 46))):
                 for _ in range(int((a1-a0)*m_*C.blade)):
@@ -317,7 +317,7 @@ def roof(R, L=2., x_end=(0, 0), cover='turf'):
                     mb.add([(x-w/2, y-sg*.05, zz+.03), (x+w/2, y-sg*.05, zz+.03), (x+w/2+dx/2, y+dy*.5, zz+dz*.45+.01), (x-w/2+dx/2, y+dy*.5, zz+dz*.45+.01), (x+dx, y+dy, zz+dz)], [(0, 1, 2, 3), (3, 2, 4)], [uv(r, 0, .3), uv(r, 1, .3), uv(r, 1, .6), uv(r, 0, .6), uv(r, .5, 1)], [.8, .8, .95, .95, 1.], mat=1)
         return mb
     # erba a ciuffi, piu' alta sul colmo e in gronda pendente
-    A = (a1-a0)*2*hw*1.15; nt = int(A*(34 if not FAST else 12)*C.blade); per = (4, 3, 2)[C.lod]; wm = (1.55, 3.4, 6.5)[C.lod]
+    A = (a1-a0)*2*hw*1.15; nt = int(A*(34 if not FAST else 12)*C.blade); per = (4, 3, 2)[C.lod]; wm = (1.55, 3.4, 6.5)[C.lod]*C.wide
     for _ in range(nt):
         x = R.uniform(a0+.02, a1-.02); s = R.uniform(-1, 1); y = s*hw; z = roof_z(s)-.03; patch = n3((x+R0, y, 0), .9, 11); tall = 1+.7*max(0, patch*2)
         if x < 0: z -= (x/x_end[0])**2*.09
@@ -697,7 +697,7 @@ def collision(L, door, places, name, col):
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); o = bpy.data.objects.new(name, me); col.objects.link(o); return o
 stats = {"moduli": {}, "case": {}}; tri = lambda me: sum(len(p.vertices)-2 for p in me.polygons)
 for lod in (0, 1, 2):
-    C = LodCfg(lod); col = bpy.data.collections.new(f"KIT_LOD{lod}"); sc.collection.children.link(col); me = {}
+    C = LodCfg(lod); C.stone_n, C.blade, C.wide = (8, .54, 1.22) if lod == 0 else (C.stone_n, C.blade, 1.); col = bpy.data.collections.new(f"KIT_LOD{lod}"); sc.collection.children.link(col); me = {}
     for i, (k, fn) in enumerate(KIT.items()):
         o = fn(random.Random(101+i*17)).obj(f"hp_{k}_LOD{lod}", col); me[k] = o.data; stats["moduli"].setdefault(k, []).append(tri(o.data)); o.location = ((i % 7)*4.5, 14+(i//7)*7, 0)
     for v, (L, door, places) in HOUSES.items():
