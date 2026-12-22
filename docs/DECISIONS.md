@@ -94,6 +94,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | --- | --- | --- | --- | --- |
 | D-033 | 20/12/2026 | Il merge autonomo non vale per le PR che fissano scelte di canone senza una decisione di Valerio. Nota all'ADR 0002 sul crafting. Prima di lavorare ogni sessione controlla le PR aperte | Domande 5-8, COORDINATION.md §4 e §8 | Approvata |
 | D-034 | 20/12/2026 | `.github/CODEOWNERS` assegna a `@Vale-P-95`; resta solo il modello di PR italiano; si cancellano i branch `claude/*` già uniti | Domande 6-8 | Approvata, applicata |
+| D-055 | 22/12/2026 | Case, castelli, mobili e oggetti semplici si costruiscono in Blender, anche via script, senza crediti; Hunyuan solo per creature, personaggi, volti e forme organiche uniche. Restano concept Higgsfield, texture 4K, contorno seppia sottile e confronto con il concept prima di unire | scelta di Valerio sulla scheda "Sì, Hunyuan solo per creature"; [3d-blender-senza-crediti.md](tools/3d-blender-senza-crediti.md) §4 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

@@ -80,6 +80,8 @@ Non usare `godot-csharp`, `godot-multiplayer`, `godot-2d-movement` e `godot-tile
 | Render per presentazioni e concept | `blender-lighting-lookdev`, `blender-camera-framing`, `blender-rendering`, `blender-compositing`, `blender-weather-fx` |
 | Lavori in serie | `blender-pipeline-automation` |
 
+Manuali ufficiali: [manuale di Blender](https://docs.blender.org/manual/en/latest/) e [API Python (`bpy`)](https://docs.blender.org/api/current/). Consultali quando una skill non copre uno strumento o quando un'API dà errore.
+
 ### Arte e Higgsfield
 
 1. Leggi `design/art/art-direction.md` e la scheda nel bestiario.
