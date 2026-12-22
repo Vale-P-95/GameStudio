@@ -20,7 +20,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | File | Tavola | L x P x H (m) | LOD0 / 1 / 2 | Porte |
 |---|---|---|---|---|
 | `shop_bakery` | 1 forno | 7,7 x 7,5 x 6,1 | 34.709 / 12.834 / 6.236 | 1 |
-| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 38.927 / 15.008 / 7.607 | - |
+| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 41.206 / 16.190 / 7.715 | - |
 | `shop_dyer` | 3 tintoria | 7,6 x 6,2 x 8,1 | 43.737 / 10.500 / 4.981 | 1 |
 | `shop_potter` | 4 vasaio | 8,5 x 7,5 x 5,1 | 47.352 / 15.888 / 5.952 | 3 |
 | `shop_herbalist` | 5 erborista | 7,2 x 6,5 x 6,0 | 70.182 / 14.145 / 6.158 | 1 |
@@ -32,7 +32,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `house_tower` | 11 casa torre | 6,5 x 5,5 x 10,5 | 57.910 / 20.036 / 10.261 | 2 |
 | `house_aframe` | 12 casa a capanna | 6,8 x 6,8 x 8,2 | 24.666 / 7.240 / 3.211 | 1 |
 | `house_courtyard` | 13 casa a corte | 8,7 x 8,6 x 5,0 | 54.682 / 11.550 / 4.469 | 1 |
-| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 48.392 / 18.491 / 9.064 | 1 |
+| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 51.694 / 20.885 / 10.162 | 1 |
 | `house_stepped` | 15 casa a gradoni | 7,8 x 6,8 x 7,5 | 32.652 / 9.102 / 3.875 | 3 |
 | `house_wavy` | 16 casa dal tetto a onda | 10,1 x 7,4 x 4,7 | 48.286 / 12.187 / 5.945 | 1 |
 | `windmill_stone` | 17 mulino di pietra | 6,2 x 6,2 x 8,7 | 26.664 / 9.569 / 4.851 | 2 |
@@ -43,14 +43,14 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `washhouse` | 21 lavatoio | 7,5 x 5,8 x 4,0 | 23.548 / 8.030 / 2.755 | - |
 | `windmill_wood` | 22 mulino di legno | 4,3 x 8,1 x 7,8 | 19.714 / 4.276 / 2.026 | 2 |
 | `windmill_wood_sails` |  | 6,6 x 1,9 x 3,3 | 3.923 / 1.127 / 467 | - |
-| `apiary` | 23 apiario | 9,8 x 6,2 x 3,0 | 40.487 / 15.939 / 5.912 | 1 |
+| `apiary` | 23 apiario | 9,9 x 6,4 x 3,0 | 44.092 / 15.118 / 4.679 | 1 |
 | `ruined_tower` | 24 torre in rovina | 6,7 x 6,6 x 9,9 | 74.477 / 22.582 / 8.897 | - |
-| `marsh_stilt_hut` | 25 capanna su palafitte | 7,3 x 9,5 x 10,0 | 26.896 / 6.569 / 2.664 | 1 |
-| `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,4 | 32.616 / 7.774 / 3.043 | 1 |
+| `marsh_stilt_hut` | 25 capanna su palafitte | 7,8 x 9,6 x 10,0 | 27.192 / 6.629 / 2.644 | 1 |
+| `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,7 | 34.165 / 9.286 / 3.293 | 1 |
 | `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 27.657 / 7.493 / 3.391 | 1 |
 | `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 68.513 / 11.936 / 4.546 | 1 |
-| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 76.770 / 19.102 / 9.544 | 2 |
-| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,6 x 7,5 | 37.195 / 11.505 / 5.910 | 2 |
+| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 89.601 / 22.850 / 10.362 | 2 |
+| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,7 x 8,3 | 43.861 / 13.489 / 6.364 | 2 |
 | `mountain_water_mill_wheel` |  | 3,3 x 0,9 x 1,6 | 5.003 / 1.105 / 817 | - |
 | `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 32.184 / 9.241 / 4.461 | 1 |
 | `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 23.592 / 8.038 / 3.448 | 1 |
@@ -62,7 +62,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `remembrance_house` | 38 casa del ricordo | 8,1 x 7,5 x 7,0 | 31.361 / 12.992 / 5.987 | - |
 | `poultry_yard` | 39 pollaio e recinto | 7,8 x 5,3 x 3,5 | 29.064 / 5.589 / 2.580 | 1 |
 | `gatehouse` | 40 porta del villaggio | 15,5 x 5,5 x 10,9 | 72.505 / 31.872 / 16.008 | 2 |
-| `castle_keep` | mastio in rovina | 17,9 x 17,8 x 27,3 | 273.150 / 74.600 / 20.542 | 2 |
+| `castle_keep` | mastio in rovina | 17,8 x 17,7 x 25,0 | 289.726 / 74.162 / 19.968 | 2 |
 
 `castle_keep` ha muri propri (`old_wall`, `block`, `chunk`, `weather` in `keep.py`): conci irregolari, nucleo a vista nel crollo, muschio e colature nei colori dei vertici. L'edera (`ivy_leaf`, `vines` in `parts.py`) è fatta di foglie a cinque lobi, usata anche dalle chiome. Il mastio è molto grande: LOD0 sotto i 20 m, LOD2 oltre i 60 m. Base visitabile, fronte verso +Z di Godot, spigolo crollato a destra.
 
@@ -208,7 +208,82 @@ Script `ruins.py`, concept `hollow-plains-insieme-borgo-sotto-rovina.jpg`. I mur
 | `wall_retain_120_bulge` | spanciatura e breccia con le pietre a terra, 3 m | 3,8 x 2,3 x 1,6 | 7.193 / 1.350 / 525 |
 | `wall_retain_120_half` | modulo da 1,5 m per le curve strette | 2,4 x 1,7 x 1,7 | 2.900 / 578 / 204 |
 | `stairs_worn` | gradoni consumati: passaggio 3,4 m, sale 3,25 m su 7,8 m, origine al centro come `stairs_ramp` | 5,7 x 8,1 x 3,6 | 11.766 / 2.947 / 1.511 |
+| `stairs_worn_curve` | gradoni consumati ad arco di 35 gradi, passaggio 4,5 m, sale 3,25 m; origine al centro della corda di 7,8 m, esce verso +X | 7,0 x 9,9 x 3,5 | 12.129 / 2.963 / 1.510 |
+| `stairs_worn_curve_m` | la stessa, specchiata | 6,9 x 9,9 x 3,5 | 12.270 / 2.965 / 1.508 |
+| `beehive_skep` | arnia di paglia sfusa sul banchetto | 1,5 x 1,3 x 1,0 | 1.676 / 520 / 145 |
 | `castle_crest_a` | mura di cresta, 6 m, alte circa 4 m | 6,8 x 4,7 x 4,5 | 27.010 / 4.359 / 1.114 |
 | `castle_crest_b` | mura di cresta, 6 m, alte circa 6 m | 7,0 x 4,2 x 6,9 | 29.058 / 5.782 / 1.368 |
 | `castle_crest_c` | mura di cresta, 6 m, alte circa 8 m, due finestre | 6,7 x 3,8 x 8,4 | 34.106 / 7.340 / 1.967 |
 | `castle_arch_great` | grande arco a sesto acuto: luce 6 m, alto 8,5 m | 11,6 x 3,8 x 9,1 | 41.172 / 7.995 / 2.323 |
+
+## Villaggio su palafitte (Stillmere)
+
+In `../../stillmere/`, script `marsh.py`, concept `05-stillmere-palafitte.jpg`. La quota 0 è il pelo dell'acqua e i pali scendono a -2 m: ogni palafitta si può alzare fino a 1,4 m se il fondo è vicino. Attrezzi, panni e stenditoi hanno la quota 0 sul piano dove poggiano (0,6 m sul pontile). `tar_hull` fa lo scafo a fasciame sovrapposto e serve anche a `marsh_boat_shop`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `marsh_house_small` | palafitta piccola, piano a 3 m, timpano sul fronte, scala a pioli | 5,7 x 6,4 x 7,8 | 43.030 / 10.736 / 3.311 | 1 |
+| `marsh_house_gable` | palafitta media, piano a 3 m, ballatoio su tre lati | 8,7 x 7,3 x 8,4 | 56.418 / 14.377 / 4.498 | 1 |
+| `marsh_house_two` | palafitta a due livelli: bottega a 1,2 m, casa e ballatoio a 3,6 m | 7,8 x 6,5 x 9,0 | 73.734 / 18.131 / 5.615 | 2 |
+| `marsh_smokehouse` | affumicatoio: magazzino a 1,2 m, casa dal capo tondo e balcone a 4,1 m, lanterna di fumo sul tetto | 11,8 x 9,1 x 11,1 | 95.613 / 24.531 / 8.794 | 2 |
+| `marsh_boat_house` | barca-bottega: scafo nero di pece su piano a 1,2 m, laboratorio aperto a 1,9 m | 11,0 x 6,1 x 8,0 | 41.336 / 12.122 / 3.866 | 1 |
+| `marsh_watchtower` | torre di vedetta storta: quattro rampe esterne percorribili da 0,9 a 9,3 m, casotto con lanterna | 8,1 x 7,0 x 14,7 | 51.892 / 13.391 / 5.364 | 1 |
+| `marsh_pier_4` | pontile: modulo di 4 m, largo 2,6, piano a 0,6 m | 4,7 x 4,0 x 1,6 | 6.037 / 1.417 / 291 | 0 |
+| `marsh_pier_4_b` | pontile, variante con un'asse mancante | 4,9 x 4,2 x 1,6 | 9.241 / 2.071 / 462 | 0 |
+| `marsh_pier_end` | testa di pontile con lanterna, scaletta e nasse (il lato aperto guarda -Z) | 4,7 x 4,5 x 2,9 | 12.485 / 3.295 / 879 | 0 |
+| `marsh_catwalk_6` | passerella di corda: campata di 6 m, larga 1,3; capi a 1,2 m, centro a 0,95 m | 3,7 x 6,3 x 2,4 | 4.721 / 1.245 / 390 | 0 |
+| `marsh_reed_boat` | barca di canne, galleggia a quota 0 | 5,4 x 1,7 x 1,2 | 7.046 / 2.210 / 537 | 0 |
+| `marsh_net_rack` | stenditoio di reti, 4 m | 4,7 x 1,4 x 2,3 | 15.416 / 3.949 / 671 | 0 |
+| `marsh_fish_rack` | essiccatoio di pesce, 3 m | 4,2 x 2,2 x 2,4 | 6.705 / 2.762 / 1.057 | 0 |
+| `marsh_laundry` | panni stesi, 4 m | 4,7 x 1,2 x 2,4 | 2.665 / 496 / 124 | 0 |
+| `marsh_fish_traps` | gruppo di nasse e barile | 3,1 x 2,5 x 0,9 | 7.023 / 2.289 / 669 | 0 |
+| `marsh_reed_bed` | canneto con tife e ninfee, senza collisione | 4,7 x 3,3 x 2,8 | 3.118 / 624 / 70 | 0 |
+| `marsh_reed_bed_b` | canneto piccolo | 3,3 x 2,9 x 2,4 | 2.030 / 336 / 46 | 0 |
+
+Confronto: `production/qa/evidence/environments/stillmere-palafitte-concept-2026-12-22.jpg`.
+
+## Borgo di montagna (Eight Vales)
+
+In `../../eight_vales/`, script `vales.py`, concept `06-eight-vales-borgo.jpg`. Tetti d'ardesia ricurvi con travi di colmo rialzate, chiazze di neve e muschio, lanterne rosse. Terrazze di 3 m: il ciglio del muro sta sulla linea del modulo e il terreno dietro parte circa 0,5 m più indietro, perché il muro è inclinato. Scale e muri nascono da `ruins.py` con la pietra più chiara (`in_stone`). Bottega del tè e mulino hanno gli stessi tetti; nomi e origini non cambiano.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `mountain_house_green` | casa col timpano a travi verdi, porta verde, tetto ricurvo | 6,1 x 6,3 x 5,4 | 35.307 / 8.828 / 3.638 | 1 |
+| `mountain_house_red` | casa bassa con porta rossa e tettoia laterale | 7,2 x 5,1 x 5,0 | 31.042 / 7.416 / 3.495 | 1 |
+| `mountain_bakery` | forno in intonaco rosso: due bocche accese, tenda a righe, banco del pane | 7,4 x 6,0 x 5,0 | 32.717 / 6.764 / 2.817 | 1 |
+| `mountain_corner_shop` | bottega d'angolo con due banchi, barili e tendine | 7,1 x 6,5 x 5,4 | 48.569 / 11.716 / 4.960 | 2 |
+| `mountain_teahouse` | casa da tè a due piani, legno verde e rosso, ballatoio, lanterne | 8,7 x 7,7 x 8,3 | 86.483 / 20.650 / 8.195 | 1 |
+| `mountain_pavilion` | padiglione ottagonale col tetto verde | 6,2 x 6,5 x 5,7 | 26.627 / 6.182 / 2.936 | 1 |
+| `mountain_gatehouse` | torretta di arrivo del ponte, porta a 0,9 m, scala di pietra | 4,8 x 5,4 x 4,5 | 23.310 / 6.874 / 2.900 | 1 |
+| `mountain_house_balcony` | casa alta col ballatoio | 7,5 x 5,5 x 7,1 | 49.892 / 12.126 / 5.696 | 2 |
+| `mountain_covered_bridge` | ponte coperto: modulo di 6 m lungo X, quota 0 al piano | 7,0 x 3,4 x 3,6 | 12.348 / 3.208 / 1.620 | - |
+| `mountain_bridge_pillar` | pila di pietra per il ponte: testa a -0,3 m, scende 5 m | 3,6 x 3,4 x 0,2 | 11.611 / 4.744 / 2.588 | - |
+| `mountain_bridge_arc` | ponticello ad arco, 5 m lungo X, sale 0,55 m | 6,4 x 2,4 x 1,4 | 4.222 / 1.100 / 684 | - |
+| `mountain_banners` | stendardi su corda tra due pali | 5,5 x 1,1 x 3,9 | 4.076 / 706 / 279 | - |
+| `mountain_retain_300_straight` | muro di sostegno chiaro 3 x 3 m | 3,7 x 1,6 x 3,4 | 10.213 / 1.600 / 461 | - |
+| `mountain_retain_300_b` | lo stesso, variante b | 3,5 x 1,7 x 3,5 | 5.113 / 1.418 / 381 | - |
+| `mountain_retain_300_c` | lo stesso, variante c | 4,0 x 1,5 x 3,4 | 11.557 / 1.550 / 481 | - |
+| `mountain_retain_300_half` | mezzo modulo, 1,5 m | 2,5 x 1,6 x 3,5 | 5.470 / 1.002 / 295 | - |
+| `mountain_retain_300_corner` | angolo | 2,4 x 2,6 x 3,4 | 9.716 / 1.988 / 746 | - |
+| `mountain_retain_300_end` | testata | 4,0 x 2,2 x 3,4 | 12.742 / 2.105 / 655 | - |
+| `mountain_retain_120_straight` | muretto 3 x 1,2 m | 4,0 x 1,7 x 1,6 | 6.327 / 1.048 / 351 | - |
+| `mountain_retain_120_b` | lo stesso, variante b | 3,6 x 1,8 x 1,6 | 3.627 / 928 / 279 | - |
+| `mountain_stairs` | scala consumata larga 2,6 m, sale 3,25 m | 4,8 x 8,2 x 3,5 | 11.280 / 2.904 / 1.499 | - |
+| `mountain_stairs_curve` | la stessa in curva di 35 gradi | 7,0 x 10,0 x 3,6 | 12.063 / 2.964 / 1.508 | - |
+| `mountain_stairs_curve_m` | la curva specchiata | 7,0 x 9,8 x 3,5 | 12.231 / 2.957 / 1.513 | - |
+| `mountain_paving_a` | lastricato 4 x 4 m, sporge 6 cm, bordo sfrangiato; si ruota di 90 gradi per variare; senza collisione, vale quella del terreno | 4,3 x 4,5 x 0,3 | 3.423 / 1.300 / 200 | - |
+| `mountain_paving_b` | lo stesso, variante b | 4,4 x 4,4 x 0,3 | 3.333 / 1.670 / 240 | - |
+| `mountain_irises` | ciuffo di iris viola, senza collisione | 0,8 x 0,9 x 0,9 | 3.234 / 302 / 80 | - |
+
+## Piazza e cortile dei mestieri
+
+Script `square.py`, concept `hollow-plains-insieme-piazza-mercato` e `hollow-plains-insieme-cortile-mestieri`. Nella stessa revisione: `shop_smithy` ha un focolare con arco di conci, mucchio di carboni accesi, cappa e pareti annerite; le fiamme non ci sono più, fuoco e luce si mettono nel punto locale (-1,35, 1,15, -0,85) di Godot. `house_bridge` ha la volta in conci e un lampione al centro del passaggio: fiamma nel punto (0, 2,2, 0), sotto restano 2 m liberi.
+
+| Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 |
+|---|---|---|---|
+| `well_roofed` | pozzo tondo con tettoia di scandole, verricello, secchio appeso e due a terra | 3,1 x 3,0 x 3,2 | 11.609 / 4.684 / 1.887 |
+| `trough_stone` | vasca di pietra con acqua, cannella su palo, due secchi; pelo dell'acqua a 0,6 m | 2,8 x 2,2 x 1,1 | 3.089 / 1.214 / 594 |
+| `garden_wall_250` | muro di cinta intonacato con zoccolo e copertina, 3 m lungo X, alto 2,5 m, spesso 0,4 | 3,7 x 1,6 x 2,5 | 5.177 / 1.650 / 810 |
+| `garden_wall_250_b` | lo stesso, variante b con edera sul davanti | 3,5 x 1,5 x 2,5 | 9.388 / 1.966 / 921 |
+| `garden_wall_250_c` | lo stesso, variante c | 3,5 x 1,4 x 2,5 | 5.424 / 2.040 / 1.029 |
+| `garden_wall_pillar` | pilastro 0,7 x 0,7 m, alto 2,9, per angoli, testate e cancelli | 1,7 x 1,7 x 3,0 | 4.300 / 2.468 / 1.340 |

@@ -60,7 +60,7 @@ def around(c, deg, r):
 FLOOR_GAP = 36                                          # l'aia ha un cordolo con due varchi opposti: 36 e 216 gradi
 SUNKEN_LANE = [(-34, 385), (-44, 350), (-50, 328), (-54, 315), around(EMPTY, FLOOR_GAP, 11), around(EMPTY, FLOOR_GAP, 5), EMPTY]
 FARM_WEST = [EMPTY, around(EMPTY, FLOOR_GAP + 180, 5), around(EMPTY, FLOOR_GAP + 180, 10.6), (-73, 291.4), (-95, 281), (-118, 268)]
-KEEP = dict(c=borgo.world((0, -11)), flat=9.5, foot=21, rise=4.5)     # il rialzo del mastio, dietro il cortile
+KEEP = dict(borgo.KEEP, c=borgo.world(borgo.KEEP["at"]))     # il rialzo del mastio, dietro il cortile
 HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE]
 
 
@@ -258,18 +258,20 @@ def lived_village(pl, near_road):
     for i in range(6):
         s.put("portico_bay_goods" if i in (1, 4) else "portico_bay", -288.6 - 3 * i, 83.7, 180)
     s.put("portico_end", -305.1, 83.7, 180)
-    s.put("village_oak", -309, 72.6, 20, 2.4, 1.5)
-    s.put("ring_bench", -309, 72.6)
-    s.put("well", -303.2, 74.4, 30, 1.6)
+    s.put("village_oak", -307.6, 71.2, 20, 2.4, 0.72)      # la quercia sta dietro il pozzo, alta come i tetti due volte
+    s.put("ring_bench", -307.6, 71.2)
+    s.put("well", -303.4, 75.4, 30, 1.6)
     for k, x, z, yaw in [("stall_cloth", -290.1, 76.2, -90), ("stall_vegetables", -290.1, 72.0, -90), ("stall_pottery", -288.9, 68.9, -40), ("stall_vegetables", -314.6, 72.2, 100),
-                         ("stall_cloth", -311.2, 82.6, 180)]:
+                         ("stall_cloth", -311.2, 82.6, 180), ("stall_pottery", -301.8, 70.2, 14)]:
         s.put(k, x, z, yaw, 1.4)
     s.put("cart", -315, 82.4, 110, 1.6)
     # il cuore della piazza: banco, carretto e merci attorno al pozzo (concept)
-    s.put("stall_vegetables", -304.6, 70.4, -20, 1.4)
-    for k, x, z, yaw in [("handcart", -300.4, 75.6, 60), ("big_jar", -304.9, 74.2, 0), ("big_jar", -304.6, 75.2, 40), ("bucket", -302.2, 73.5, 0), ("basket_logs", -302.0, 74.6, 20),
+    for k, x, z, yaw in [("handcart", -296.6, 82.0, 90), ("big_jar", -291.6, 82.2, 0), ("bucket", -302.2, 76.4, 0), ("bucket", -304.6, 76.6, 30), ("basket_logs", -301.6, 74.6, 20),
+                         ("barrel", -290.8, 82.0, 0), ("cask", -289.6, 77.6, 60), ("crate_apples", -294.7, 82.2, -14), ("basket_straw", -298.4, 82.2, 0), ("sack_pile", -300.2, 76.6, 20),
+                         ("barrel_water", -309.9, 81.4, 0), ("crate_apples", -312.6, 81.2, 24), ("basket_wool", -309.6, 81.6, 0), ("bench", -304.0, 81.6, 180), ("big_jar", -306.6, 81.9, 0),
+                         ("pot", -307.4, 81.7, 0), ("pot", -305.8, 82.0, 0), ("spinning_wheel", -314.4, 77.2, 80), ("cask_table", -290.6, 74.2, 0), ("stool", -291.6, 74.0, 0), ("stool", -290.4, 75.0, 0),
                          ("crate_apples", -302.9, 71.6, 12), ("crate_apples", -302.3, 71.0, -25), ("basket_wool", -306.3, 72.0, 0), ("sack_pile", -302.2, 69.6, 50), ("pot", -303.6, 76.1, 0),
-                         ("crate_empty", -300.9, 77.0, 30), ("basket_straw", -299.7, 74.2, 0), ("stool", -305.6, 71.9, 0), ("trestle", -307.2, 76.3, 15), ("skein_rack", -312.4, 75.4, 30)]:
+                         ("crate_empty", -299.9, 75.4, 30), ("basket_straw", -300.4, 73.6, 0), ("stool", -305.6, 71.9, 0), ("trestle", -307.2, 76.3, 15), ("skein_rack", -312.4, 75.4, 30)]:
         s.put(k, x, z, yaw, 0.4)
     s.put("clothesline_10", -303.6, 71.0, 12, up=4.4)
     for x, z, yaw, k in [(-287.3, 80, 90, "clothesline_6"), (-315.9, 67.4, 37, "clothesline_6"), (-285.6, 67.2, -64, "clothesline_6"), (-317.4, 82, 100, "clothesline_6")]:
@@ -278,10 +280,10 @@ def lived_village(pl, near_road):
 
     # Cortile dei mestieri, 24 x 15 m: si entra sotto la casa-ponte, si esce a ovest dall'arco
     s.house("shop_smithy", -334, 83.7, yaw=180)
-    s.house("house_tower", -341.5, 83.9, yaw=180, cellar=True)
+    s.house("row_house_4x2_f", -341.3, 84.2, yaw=180)
     s.house("shop_cartwright", -347.8, 80.6, yaw=90)
     s.house("shop_potter", -345.4, 59.6)
-    s.house("row_house_4x2_f", -339.3, 60.4)
+    s.house("house_tower", -339.0, 60.6, cellar=True)     # la torre dal tetto blu, sopra il muro del cortile
     s.house("joinery", -330.4, 60.2)
     s.house("row_house_4x1_a", -327.4, 85.6, yaw=180)
     # la strada dell'ovest: scuderia e bottaio fanno da ingresso al cortile
@@ -293,10 +295,16 @@ def lived_village(pl, near_road):
         s.put("wall_retain_120_straight", x, 66.95)
     s.put("wall_retain_120_end", -325.6, 66.95)
     s.put("lean_to", -324.4, 81.6, -90)
-    s.put("tree_green", -329.6, 71.2, 0, 1.8, 0.75)
+    s.put("tree_green", -329.6, 71.2, 0, 1.8, 0.3)          # alberello nel suo anello di pietra
     s.put("ring_bench", -329.6, 71.2)
-    s.put("trough", -338.4, 80.4, 10, 1.0)
-    s.put("cart", -341.2, 78.6, 60, 1.8)
+    s.put("trough", -328.6, 80.6, 75, 1.0)
+    s.put("cart", -335.2, 72.2, 58, 1.8)
+    s.house("windmill_wood", -369.5, 92, look=(-340, 76))   # le pale spuntano sopra il carradore
+    for k, x, z, yaw in [("anvil", -331.2, 79.6, 20), ("grindstone", -337.6, 80.2, -10), ("coal_bin", -338.8, 81.0, 0), ("smith_bench", -326.6, 81.8, 90), ("barrel_water", -325.4, 80.4, 0),
+                         ("wheel_stand", -343.6, 74.6, 90), ("lumber_rack", -341.2, 69.0, 0), ("spoke_barrel", -339.0, 69.2, 0), ("shaving_horse", -332.6, 69.0, 25), ("crate_empty", -327.4, 73.4, 15),
+                         ("basket_straw", -326.8, 72.6, 0), ("bench", -329.8, 74.4, 5), ("wheelbarrow_clay", -341.6, 66.0, 30), ("clay_rack", -347.0, 67.8, 60), ("basket_logs", -333.4, 81.0, 0),
+                         ("bucket", -329.8, 79.6, 0), ("pot_iron", -332.9, 79.9, 0), ("trestle", -340.0, 74.0, 70), ("big_jar", -343.6, 67.6, 0)]:
+        s.put(k, x, z, yaw, 0.4)
     s.put("cart_unfinished", -344.2, 78.2, 100, 1.4)
     for x, z, yaw in [(-342.5, 68, 5), (-338.8, 68, 0), (-346, 75.2, 95)]:
         s.put("woodpile", x, z, yaw, 1.0)
@@ -335,7 +343,7 @@ def lived_village(pl, near_road):
         s.put("garden_plot", x, z, yaw, 1.6)
     for x, z, size in [(-314.5, 99, 0.8), (-287, 101, 0.85), (-353, 91, 0.9), (-327, 92, 0.8), (-318.6, 57, 0.95), (-303, 48.5, 0.8), (-284, 50, 0.9),
                        (-258, 82, 0.8), (-250, 108.5, 0.9), (-281, 100, 0.7), (-266, 128, 0.9)]:
-        s.put("tree_green" if size > 0.8 else "tree_gold", x, z, x * 13, 2.2, size)
+        s.put("tree_green" if size > 0.8 else "tree_gold", x, z, x * 13, 2.2, round(size * 0.62, 2))
     s.put("pen", -372, 88, 12, 6.0)
     s.put("pen", -290, 124, -6, 6.0)
     s.put("trough", -372, 80.5, 12, 1.0)
@@ -398,4 +406,4 @@ def empty_village(pl, near_road):
 
 
 def hill_hamlet(pl, near_road):
-    borgo.place(Site(pl, "nw_hill", near_road, open=True), random.Random(7))
+    borgo.place(Site(pl, "nw_hill", near_road), random.Random(7))

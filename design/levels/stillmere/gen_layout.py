@@ -40,7 +40,7 @@ FORD_ROUTE = [(20, 352), (40, 310), (70, 262), (100, 215), (110, 207)]
 
 # ------------------------------------------------------------------ percorsi
 PATHS = {
-    "archive_road": dict(kind="road", slice=True, pts=[(-140, 600), (-140, 520), (-145, 442), (-165, 340), (-190, 230), (-215, 130), (-235, 85)]),
+    "archive_road": dict(kind="road", slice=True, pts=[(-140, 600), (-140, 520), (-143, 457), (-147, 427), (-165, 340), (-190, 230), (-215, 130), (-235, 85)]),
     "shore_road": dict(kind="road", slice=True, pts=[(-215, 118), (-150, 175), (-60, 215), (40, 230), (110, 207), (150, 190), (230, 172), (320, 118), (395, 58)]),
     "ford_road": dict(kind="road", slice=True, pts=[(40, 228), (38, 290), (25, 340)]),
     "drove_road": dict(kind="road", slice=False, pts=[(25, 345), (80, 420), (150, 520), (230, 600)]),
@@ -172,6 +172,90 @@ HOLLOW_ARENA = dict(
     sluice=dict(note="Opzione B, da approvare: due vecchie paratie di drenaggio abbassano l'acqua di 0,4 m", gates=[(60, 195), (-30, 185)]),
 )
 
+# ------------------------------------------------------------ piu livelli (piano P-09)
+# Argine d'arrivo alto 8 m con ponte sullo Slow, tre rampe di scala, terrazza del villaggio a +3 m.
+CREST = 8.0
+BRIDGE_A, BRIDGE_B = (-143, 457), (-147, 427)        # spalle del ponte (S02)
+STAIR_TOP, STAIR_END = (-190, 230), (-215, 130)       # tratto in discesa dell'archive road
+FLIGHT_RUN, FLIGHT_RISE = 3.6, 2.0                    # modulo marsh_stairs_stone
+FLIGHTS = (15.0, 40.0, 65.0)                          # distanza da STAIR_TOP dell'inizio di ogni rampa
+FOOT = (80.0, 90.0)                                   # ultimo scivolo verso il villaggio
+VILLAGE_Y, TERRACE_Y = 0.95, 3.95
+STAIRS_Z = (84.0, 112.0)                              # scale di legno alla terrazza
+TERRACE = (-290.0, -249.0, 74.0, 122.0)               # x0, x1 (muro a est), z0, z1
+
+def crest_profile(s):
+    """Quota della strada a s metri da STAIR_TOP verso il villaggio."""
+    y = np.full(np.shape(s), CREST, dtype=np.float32)
+    for f in FLIGHTS:
+        y -= FLIGHT_RISE * np.clip((s - f) / FLIGHT_RUN, 0.0, 1.0)
+    low = CREST - FLIGHT_RISE * len(FLIGHTS)
+    return y - (low - VILLAGE_Y) * np.clip((s - FOOT[0]) / (FOOT[1] - FOOT[0]), 0.0, 1.0)
+
+def add_levels(X, Z, h):
+    crest = [(-140, 600), (-140, 520), BRIDGE_A, BRIDGE_B, (-165, 340), STAIR_TOP]
+    bank = np.where(dist_to_polyline(X, Z, crest) < 1e9, CREST - np.maximum(dist_to_polyline(X, Z, crest) - 5.0, 0) * 0.65, 0)
+    # tratto delle scale: la quota segue la distanza percorsa
+    ux, uz = STAIR_END[0] - STAIR_TOP[0], STAIR_END[1] - STAIR_TOP[1]
+    length = math.hypot(ux, uz)
+    ux, uz = ux / length, uz / length
+    s = np.clip((X - STAIR_TOP[0]) * ux + (Z - STAIR_TOP[1]) * uz, 0, FOOT[1])
+    d = np.hypot(X - (STAIR_TOP[0] + ux * s), Z - (STAIR_TOP[1] + uz * s))
+    # le rampe stanno 12 cm sotto i gradini, che cosi restano in vista
+    on_flight = np.zeros_like(h)
+    for f in FLIGHTS:
+        on_flight = np.maximum(on_flight, ((s > f + 1.0) & (s < f + FLIGHT_RUN - 1.0) & (d < 3.5)).astype(np.float32))
+    stairs = crest_profile(s) - np.maximum(d - 5.0, 0) * 0.65 - 0.3 * on_flight
+    before = ((X - STAIR_TOP[0]) * ux + (Z - STAIR_TOP[1]) * uz) <= 0
+    bank = np.where(before, bank, stairs)
+    # il varco del ponte resta com'era: le spalle sono muri
+    gap = (Z > BRIDGE_B[1]) & (Z < BRIDGE_A[1]) & (np.abs(X + 145) < 30)
+    near = (np.abs(X + 165) < 80) & (Z > 130)
+    h = np.where(near & ~gap, np.maximum(h, bank), h)
+    # terrazza alta del villaggio: muro dritto a est, rampe morbide sugli altri lati
+    x0, x1, z0, z1 = TERRACE
+    out = np.maximum(np.maximum(x0 - X, 0), np.maximum(z0 - Z, Z - z1).clip(0))
+    top = TERRACE_Y - out * 0.6
+    return np.where((X <= x1) & (top > h), top, h)
+
+def level_pieces():
+    """Moduli appoggiati sul terreno: nome, posizione, rotazione y in gradi, scala y."""
+    out = []
+    def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0):
+        out.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2), yaw=round(yaw, 2),
+                        sy=sy, solid=solid, lift=lift))
+    dx, dz = BRIDGE_B[0] - BRIDGE_A[0], BRIDGE_B[1] - BRIDGE_A[1]
+    length = math.hypot(dx, dz)
+    ux, uz = dx / length, dz / length
+    n = int(round(length / 5.0))
+    for i in range(n):
+        t = (i + 0.5) * length / n
+        add("marsh_bridge_pier" if i in (1, 4) else "marsh_bridge_span",
+            BRIDGE_A[0] + ux * t, CREST - 8.0, BRIDGE_A[1] + uz * t, math.degrees(math.atan2(ux, uz)))
+    for (ex, ez), face in ((BRIDGE_A, 1), (BRIDGE_B, -1)):
+        yaw = math.degrees(math.atan2(ux * face, uz * face))
+        for k in (-1, 0, 1):
+            x, z = ex - uz * 4 * k + ux * face * 0.6, ez + ux * 4 * k + uz * face * 0.6
+            add("marsh_retain_600", x, -0.5, z, yaw)
+            add("marsh_retain_250", x, 5.5, z, yaw)
+    sx, sz = STAIR_END[0] - STAIR_TOP[0], STAIR_END[1] - STAIR_TOP[1]
+    length = math.hypot(sx, sz)
+    sx, sz = sx / length, sz / length
+    for i, f in enumerate(FLIGHTS):
+        s = f + FLIGHT_RUN / 2
+        add("marsh_stairs_stone", STAIR_TOP[0] + sx * s, CREST - FLIGHT_RISE * (i + 1),
+            STAIR_TOP[1] + sz * s, math.degrees(math.atan2(sx, sz)), lift=0.1)
+    for z in range(76, 122, 4):
+        # dietro le scale il muro non ha collisione: la rampa arriva al piano senza scalino
+        add("marsh_retain_250", TERRACE[1] + 0.4, VILLAGE_Y, float(z), 90.0, 1.14,
+            all(abs(z - at) > 2.5 for at in STAIRS_Z + (96.0,)))
+    for z in STAIRS_Z:
+        add("marsh_stairs_wood", TERRACE[1] + 2.9, VILLAGE_Y, z, 90.0)
+    for i in range(6):
+        add("marsh_walkway_high", TERRACE[1] + 2.0 + 4.0 * i, VILLAGE_Y, 96.0, 90.0)
+    add("marsh_stairs_wood", TERRACE[1] + 26.5, VILLAGE_Y, 96.0, 90.0)
+    return out
+
 # ------------------------------------------------------------ geometria base
 def smoothstep(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
@@ -301,6 +385,7 @@ def build_height():
     for pts in (PATHS["deer_trail"]["pts"], FORD_ROUTE):
         wd = smoothstep(5.0, 1.8, dist_to_polyline(X, Z, pts)) * (1 - keep)
         h = h * (1 - wd) + np.maximum(h, -0.12) * wd
+    h = add_levels(X, Z, h)
     # cresta di bordo che chiude il mondo
     edge = np.maximum(np.abs(X), np.abs(Z))
     rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)
@@ -631,7 +716,7 @@ def main():
     pois = []
     for p in POIS:
         q = dict(p)
-        q["y"] = round(sample_height(h, p["x"], p["z"]), 2)
+        q["y"] = CREST if p["id"] == "S02" else round(sample_height(h, p["x"], p["z"]), 2)
         pois.append(q)
     data = dict(
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
@@ -649,6 +734,8 @@ def main():
     )
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
+    with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=level_pieces()), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)

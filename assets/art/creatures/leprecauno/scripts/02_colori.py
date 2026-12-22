@@ -14,9 +14,7 @@ import cv2
 import numpy as np
 from scipy.ndimage import map_coordinates
 
-qui = Path(__file__).resolve()
-for p in (qui.parents[5] / "tools/creature_pipeline" if len(qui.parents) > 5 else qui.parent, Path("/home/user/GameStudio/tools/creature_pipeline")):
-    sys.path.append(str(p))
+sys.path.append(str(Path(__file__).resolve().parents[5] / "tools/creature_pipeline"))
 from texel import Texel, in_registro, liscio  # noqa: E402
 
 glb, fin, fnin, rend, vista, fout, fnout, fmask = sys.argv[1:9]

@@ -220,3 +220,66 @@ msgstr "Sacca del soffio"
 
 msgid "Splendour"
 msgstr "Splendore"
+
+msgctxt "dialogue"
+msgid "Boatman"
+msgstr "Barcaiolo"
+
+msgctxt "dialogue"
+msgid "Pim"
+msgstr "Pim"
+
+msgctxt "dialogue"
+msgid "Wren"
+msgstr "Wren"
+
+msgctxt "dialogue"
+msgid "You’re the one from the Archive? We wrote for soldiers."
+msgstr "Sei tu quello dell’Archivio? Avevamo chiesto dei soldati."
+
+msgctxt "dialogue"
+msgid "You wrote about a noise. I was sent for the noise."
+msgstr "Avete scritto di un rumore. Mi hanno mandato per il rumore."
+
+msgctxt "dialogue"
+msgid "Three nights of it. Like a bull being skinned. Nobody takes the boats out."
+msgstr "Sono tre notti. Come un toro scuoiato vivo. Nessuno esce più con le barche."
+
+msgctxt "dialogue"
+msgid "It stinks, too. I smelled it from the drying racks. Like eggs and wet dog."
+msgstr "E puzza pure. L’ho sentito dagli essiccatoi. Uova e cane bagnato."
+
+msgctxt "dialogue"
+msgid "Pim. Inside."
+msgstr "Pim. Dentro."
+
+msgctxt "dialogue"
+msgid "I know where the tracks are. He doesn’t."
+msgstr "Io so dove sono le tracce. Lui no."
+
+msgctxt "dialogue"
+msgid "Show me the tracks"
+msgstr "Mostrami le tracce"
+
+msgctxt "dialogue"
+msgid "Stay inside, as you were told"
+msgstr "Resta dentro, come ti hanno detto"
+
+msgctxt "dialogue"
+msgid "This way. Mind the planks, the third one’s rotten."
+msgstr "Di qua. Occhio alle assi, la terza è marcia."
+
+msgctxt "dialogue"
+msgid "I’ll just follow you, then. That’s not the same as showing."
+msgstr "Allora ti seguo e basta. Seguire non è mostrare."
+
+msgctxt "dialogue"
+msgid "If the dragon’s woken, a book won’t help you."
+msgstr "Se il drago si è svegliato, un libro non ti salverà."
+
+msgctxt "dialogue"
+msgid "The page for this one does not mention a dragon."
+msgstr "La pagina di questa cosa non parla di draghi."
+
+msgid "UI.NPC.TALK"
+msgstr "[{key}] Parla"

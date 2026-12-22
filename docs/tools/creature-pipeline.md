@@ -89,6 +89,18 @@ anche nei TOML:
 - **Triangoli piegati dopo la riduzione** (`pieghe.py`, dal 22/12): segni scuri piccoli sulla pelle liscia sono spesso triangoli
   rovesciati, non difetti della texture. `python pieghe.py modello.glb uscita.glb` li distende senza toccare UV e texture; si passa su
   tutti i LOD, poi si ripete la QA. Per rifare liscia una zona intera, esempio in `fate/scripts/01b_chignon.py`.
+- **Dettaglio della tavola sui vestiti** (`tavola.py`, dal 22/12): porta stoffe, legno, vimini e foglie dalla tavola alla texture cotta,
+  tenendo la luce della base, e ne ricava il rilievo nella normale. Il volto resta escluso. `giunta()` toglie i gradini di colore orizzontali.
+- **Righe sottili della base** (`righe.py`, dal 22/12): le basi lasciano righe orizzontali di puntini, più visibili dopo una deformazione. Lo script le
+  trova da solo e le cancella da colore e normali, senza toccare il resto. Da lanciare prima di costruire i LOD.
+- **Ali con nervature scritte** (`blender/ali_scritte.py`, dal 22/12): forma, colore e attacco in un `ali.json`; ogni ala è un oggetto a parte.
+- **Versioni senza crediti** (`varianti_piccolo_popolo.py`, dal 22/12): da una base pagata si ricava un altro individuo spostando i vertici in modo
+  morbido e ricolorando materiale per materiale. UV e triangoli non cambiano, quindi si riusano anche scheletro e pesi.
+  Cambiare solo i colori non basta (Valerio, 22/12): due versioni si devono riconoscere dalla sola sagoma. Quindi si cambiano anche volto,
+  postura, taglio di barba e vestiti, e si aggiungono accessori propri con `blender/accessori_piccolo_popolo.py` (un oggetto a parte, un atlante).
+  Controllo: ogni coppia affiancata a colori e in nero pieno, davanti e di lato.
+- **Giunte di colore tra le ciocche** (`tavola.py`, `giunta_vicina()` e `leviga()`, dal 22/12): la prima toglie il gradino ciocca per ciocca, la seconda
+  liscia un segno in una zona del volto senza toccare il resto.
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.
@@ -286,3 +298,16 @@ Colori fedeli al concept senza proiezione (tavole di props con una sola vista pe
 (render neutro da azimut ed elevazione dati) e `tools/environment/colore_dal_concept.py` (sposta L*, croma e tinta della
 base color finche' la sagoma del render ha il colore medio del soggetto nella tavola). Esempi in
 `assets/art/3d/environments/cedar_deep/README.md`.
+
+## Clip di stanchezza (22/12/2026)
+
+`blender/rig_clips_tired.py` crea TiredIdle e TiredWalk per uno scheletro a quattro zampe (postura incrinata del
+combattimento) e le esporta in un GLB senza mesh né texture, che il `CreatureAnimator` carica da `tired_clips`.
+Va eseguito su ogni creatura: le rotazioni dipendono dalla posa di riposo del suo scheletro. Funziona anche con il
+modulo `bpy` di PyPI.
+
+```bash
+blender -b -P tools/creature_pipeline/blender/rig_clips_tired.py -- --rigged assets/art/creatures/hodag/hodag_rigged.glb \
+  --config tools/creature_pipeline/examples/hodag/hodag_rig.toml --out assets/art/creatures/hodag/hodag_tired.glb
+```
+

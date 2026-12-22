@@ -122,7 +122,7 @@ static func light_at(hour: float, noon_degrees: float) -> Dictionary:
 	var day := hour >= 6.0 and hour < 18.0
 	var d := fposmod(hour - (6.0 if day else 18.0), 24.0) / 12.0
 	var height := sin(PI * d)
-	var elevation := maxf(deg_to_rad(noon_degrees) * height, deg_to_rad(6.0))
+	var elevation := maxf(deg_to_rad(noon_degrees) * height, deg_to_rad(11.0))
 	var azimuth := PI * d
 	var flat := Vector3(cos(azimuth), 0.0, 0.35 + sin(azimuth) * 0.65).normalized()
 	var to_light := flat * cos(elevation) + Vector3.UP * sin(elevation)

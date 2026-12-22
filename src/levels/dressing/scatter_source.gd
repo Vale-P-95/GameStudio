@@ -1,6 +1,8 @@
 ## Candidate positions for one dressing rule. By default they are uniform over the land; a rule
-## can ask for a band along the paths or the stream (`near`: line, from, to) and for groups
-## (`clusters`: count, radius), so flowers grow in patches and stones line the roads.
+## can ask for a band along the paths, the stream or a named set of lines of the layout
+## (`near`: line, from, to, side) and for groups (`clusters`: count, radius), so flowers grow in
+## patches and stones line the roads. `side` 1 or -1 keeps one side only: 1 is the right hand of
+## who walks the line, seen from above.
 class_name ScatterSource
 extends RefCounted
 
@@ -48,15 +50,19 @@ func _base() -> Vector2:
 	var pick := _reach.bsearch(_rng.randf() * _reach[_reach.size() - 1])
 	var segment := _segments[mini(pick, _segments.size() - 1)]
 	var along := segment[1] - segment[0]
-	var side := along.orthogonal().normalized() * (1.0 if _rng.randf() < 0.5 else -1.0)
+	var hand := float(_near.get("side", 1.0 if _rng.randf() < 0.5 else -1.0))
+	var side := -along.orthogonal().normalized() * hand
 	var away := _rng.randf_range(float(_near["from"]), float(_near["to"]))
 	return segment[0] + along * _rng.randf() + side * away
 
 
 func _collect(layout: StillmereLayout) -> void:
 	var lines: Array = []
+	var named: Dictionary = layout.data.get("lines", {})
 	if _near["line"] == "stream":
 		lines.append(layout.data["stream"]["pts"])
+	elif named.has(_near["line"]):
+		lines = named[_near["line"]]
 	else:
 		var paths := layout.paths()
 		for key: String in paths:
