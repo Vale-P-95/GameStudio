@@ -71,8 +71,14 @@ const MARSH_PATHS := {
 }
 const LAYER_BANK := 2
 const MARSH_UV_SCALE := 0.12
-## The painted mud is redder than the banks of the concepts.
-const GROUND_TINTS := {"mud": Color(0.80, 0.90, 1.02), "marsh": Color(0.92, 0.95, 0.98)}
+## The painted mud is redder than the banks of the concepts, and the wet one so dark that a path
+## reads as a black ribbon.
+const GROUND_TINTS := {
+	"mud": Color(0.80, 0.90, 1.02),
+	"marsh": Color(0.92, 0.95, 0.98),
+	"wetmud": Color(1.75, 1.62, 1.50),
+	"bank": Color(1.25, 1.22, 1.20),
+}
 ## Boardwalk planks float this far above the higher of terrain and water (design 5.2).
 const BOARDWALK_LIFT := 0.35
 
@@ -175,7 +181,7 @@ func _paint_ground() -> void:
 ## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
 ## Layer 0 is the flat ground, 1 the steep ground, 2 the banks. Subclasses override this.
 func _terrain_layers() -> Array:
-	return [["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]]
+	return [["marsh", Color("#7E8F5A")], ["bank", Color("#6A5238")], ["wetmud", Color("#4A3A2A")]]
 
 
 ## Hook for subclasses: a land's village, arenas and creature placeholders (here the Landing).
@@ -324,7 +330,7 @@ func _build_terrain() -> void:
 	# Set once the data exists and the material has its shader, or the values are lost.
 	terrain.material.set_shader_param("auto_base_texture", 1)
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
-	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
+	terrain.material.set_shader_param("auto_slope", rules.get("auto_slope", TERRAIN_AUTO_SLOPE))
 	TerrainQuality.apply(terrain, terrain_detail, 0)
 	ground.setup(terrain, layout, rules, height_at)
 
