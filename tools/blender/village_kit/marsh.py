@@ -159,6 +159,11 @@ def marsh_smokehouse(R):
                 for x_ in ((w*.27, w*.74) if w > 2.6 else (w/2,)):
                     with put(mb, x_, -.07, F2+.86): win(mb, R, min(.72, w*.62), .82, frame=AQUA, box=i in (0, 2), lit=True)
     with put(mb, xl, r, 0, -90): timber_wall(mb, R, 2*r, H, F2, LIME, 3, brace=(0,), wood=GREY_)
+    k = L3(15, 9, 4)                                                                              # solaio di assi sotto l'abitazione, con tre travi: da sotto il balcone si vede
+    for q in range(k):
+        y_ = lerp(-r, r, (q+.5)/k); e_ = xc+math.sqrt(max(0, r*r-min(abs(y_)+r/k, r)**2))+.10
+        with tint(mb, R.choice((BOAT, '#A08A6E', '#86755F', '#9C9484'))): plank(mb, R, ((xl+e_)/2, y_, F2-.05), (e_-xl, 2*r/k-.015, .07), long=0)
+    with tint(mb, BOAT2): [log(mb, R, (x_, -r, F2-.17), (x_, r, F2-.17), .09, wob=.1) for x_ in (-2.6, -.2, 2.2)]
     for a, b, c, d in zip(O, O[1:], B_, B_[1:]):                                                   # balcone di assi radiali
         w = math.hypot(d[0]-c[0], d[1]-c[1]); k = max(1, round(w/L3(.27, .4, .8)))
         for q in range(k):

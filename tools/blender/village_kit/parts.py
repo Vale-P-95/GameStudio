@@ -309,8 +309,25 @@ def flowers(mb, R, pts, col='#C9607A'):
     with tint(mb, col):
         for x, y in pts:
             for _ in range(L3(5, 3, 1)): p = Vector((x+R.gauss(0, .12), y+R.gauss(0, .1), R.uniform(.16, .34))); mb.add([p+Vector((-.045, 0, 0)), p+Vector((0, -.045, .01)), p+Vector((.045, 0, 0)), p+Vector((0, .045, .01))], [(0, 1, 2, 3), (3, 2, 1, 0)], [uv(PLASTER, .5, .5)]*4, [1.]*4, smooth=False)
+HANG = []                                                                                         # capi alti dei fili delle lanterne, da portare fino a un appoggio
+def hang_up(mb, R):
+    """Nessuna lanterna sospesa nel vuoto: se il filo non tocca nulla lo allunga fino a cio' che ha sopra, altrimenti mette una staffa di legno alla parete vicina."""
+    if not HANG: return
+    from mathutils.bvhtree import BVHTree
+    T = BVHTree.FromPolygons([tuple(p) for p in mb.v], [tuple(f) for f in mb.f]); up = Vector((0, 0, 1))
+    for p in HANG:
+        if any(T.ray_cast(p+up*.012-d*.05, d, .13)[0] for d in (Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((-1, 0, 0)), Vector((0, -1, 0)))) and T.ray_cast(p+up*.012, up, .10)[0]: continue
+        h = T.ray_cast(p+up*.012, up, 2.6)
+        if h[0]:
+            if h[3] > .02: cord(mb, [p-up*.03, p.lerp(h[0], .5), h[0]+up*.02], .012)
+            continue
+        W = [(q[3], q[0], d) for d in (Vector((math.cos(a), math.sin(a), 0)) for a in (k*math.pi/4 for k in range(8))) for q in (T.ray_cast(p-up*.05, d, 1.4),) if q[0]]
+        if not W: print('LANTERNA senza appoggio', tuple(round(c, 2) for c in p)); continue
+        _, w, d = min(W, key=lambda t: t[0])
+        with tint(mb, '#6E5038'): log(mb, R, w+d*.05, p-d*.10+up*.01, .032, .026, wob=.05, seg=1); log(mb, R, w+d*.05-up*.32, p.lerp(w, .45), .022, wob=.05, seg=1)
+    HANG.clear()
 def lantern(mb, R, x, y, z):
-    log_iron(mb, R, (x, y, z), (x, y, z+.16))
+    log_iron(mb, R, (x, y, z), (x, y, z+.16)); HANG.append(mb.M @ Vector((x, y, z+.16)))
     with put(mb, x, y, z-.26): 
         with tint(mb, '#F2A23E'): lathe(mb, [(.065, .02, 1), (.075, .2, 1)], FIRE, n=6)
         lathe(mb, [(0, 0, .8), (.09, .0, .8), (.09, .03, .9)], IRON, n=6); lathe(mb, [(.10, .2, .8), (.02, .28, 1), (0, .28, 1)], IRON, n=6)
