@@ -12,7 +12,7 @@ group_uniforms surface;
 uniform sampler2D leaves_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 // Multiplies the painted leaves: one model gives green, olive and golden trees.
 instance uniform vec3 leaf_tint : source_color = vec3(1.0);
-uniform vec3 deep_tint : source_color = vec3(0.60, 0.60, 0.70);
+uniform vec3 deep_tint : source_color = vec3(0.78, 0.76, 0.80);
 uniform vec3 sunny_tint : source_color = vec3(1.0, 0.97, 0.80);
 uniform float tone_variation : hint_range(0.0, 0.6) = 0.24;
 uniform float alpha_cut : hint_range(0.05, 0.95) = 0.45;
@@ -23,7 +23,7 @@ uniform float sway_amplitude = 0.22;
 uniform float flutter = 0.02;
 
 group_uniforms ramp;
-uniform vec3 shadow_tint : source_color = vec3(0.47, 0.46, 0.68);
+uniform vec3 shadow_tint : source_color = vec3(0.62, 0.58, 0.72);
 uniform vec3 mid_tint : source_color = vec3(0.98, 0.94, 0.86);
 uniform vec3 light_tint = vec3(1.66, 1.52, 1.16);
 uniform float band_low : hint_range(0.0, 1.0) = 0.22;
@@ -72,7 +72,7 @@ void fragment() {
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
-	AO = mix(0.45, 1.0, open_part);
+	AO = mix(0.70, 1.0, open_part);
 }
 
 void light() {

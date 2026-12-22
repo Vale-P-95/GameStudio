@@ -71,27 +71,26 @@ func test_the_trees_of_the_catalogue_have_every_level_of_detail() -> void:
 	for kind: String in ["tree_green", "tree_gold"]:
 		var spec: Dictionary = kinds[kind]["tree"]
 		for model: String in spec["model"]:
-			var last := INF
-			for level in TreeLibrary.level_count():
-				var mesh := TreeLibrary.mesh(model, level, spec["atlas"])
-				assert_object(mesh).is_not_null()
-				var weight := float(mesh.get_faces().size())
-				assert_float(weight).is_less(last)
-				last = weight
+			assert_int(TreeLibrary.triangles(model, 1)).is_less(TreeLibrary.triangles(model, 0) / 2)
+			assert_int(TreeLibrary.triangles(model, 2)).is_less(TreeLibrary.triangles(model, 1))
+			assert_int(TreeLibrary.mesh(model, spec["atlas"]).get_surface_count()).is_equal(2)
 
 
-func test_the_levels_of_a_tree_follow_one_another() -> void:
+func test_a_tree_is_one_node_at_the_scale_of_its_kind() -> void:
 	var spec := {"model": ["tree_oak_a"], "atlas": "oak", "scale": 2.0, "visible_to": 900.0}
-	var tree: Node3D = auto_free(TreeLibrary.build(spec, Transform3D.IDENTITY))
-	assert_int(tree.get_child_count()).is_equal(TreeLibrary.level_count())
-	var from := 0.0
-	for part: MeshInstance3D in tree.get_children():
-		assert_float(part.visibility_range_begin).is_equal(from)
-		from = part.visibility_range_end
-	assert_float(from).is_equal(900.0)
-	# A bigger tree keeps the fine model for longer.
-	var near: MeshInstance3D = tree.get_child(0)
-	assert_float(near.visibility_range_end).is_equal(TreeLibrary.LOD_ENDS[0] * 2.0)
+	var tree: MeshInstance3D = auto_free(TreeLibrary.build(spec, Transform3D.IDENTITY))
+	assert_float(tree.scale.x).is_equal_approx(2.0, 0.001)
+	assert_float(tree.visibility_range_end).is_equal(900.0)
+	assert_float(tree.mesh.get_aabb().size.y).is_between(6.0, 10.0)
+
+
+func test_the_road_map_measures_the_distance_from_the_road() -> void:
+	var road := [[[-20.0, 0.0], [20.0, 0.0]], 2.2]
+	var image := RoadMap.build([road], 64.0)
+	assert_float(image.get_pixel(32, 32).r * RoadMap.REACH).is_equal_approx(0.5, 0.05)
+	assert_float(image.get_pixel(32, 36).r * RoadMap.REACH).is_equal_approx(4.5, 0.05)
+	assert_float(image.get_pixel(32, 32).g * RoadMap.REACH).is_equal_approx(2.2, 0.05)
+	assert_float(image.get_pixel(32, 60).r).is_equal(1.0)
 
 
 func test_a_land_without_patches_keeps_its_colours() -> void:

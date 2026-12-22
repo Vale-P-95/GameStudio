@@ -1,5 +1,5 @@
 ## Look-dev stage of the trees: one tree on a plain ground under the light of a land.
-## Usage: godot --path . res://tools/godot/tree_stage.tscn -- <out.png> <model> <atlas> <level>
+## Usage: godot --path . res://tools/godot/tree_stage.tscn -- <out.png> <model> <atlas>
 ##   [preset] [distance] [tint] [yaw]
 extends Node3D
 
@@ -8,9 +8,8 @@ const PRESETS := "res://src/levels/hollow_plains/data/hollow_plains_light_preset
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	var level := int(args[3])
-	var preset := args[4] if args.size() > 4 else "plains_noon"
-	var distance := float(args[5]) if args.size() > 5 else 13.0
+	var preset := args[3] if args.size() > 3 else "plains_noon"
+	var distance := float(args[4]) if args.size() > 4 else 13.0
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = StorybookAtmosphere.make_sky()
@@ -37,10 +36,10 @@ func _ready() -> void:
 	ground.material_override = paint
 	add_child(ground)
 	var tree := MeshInstance3D.new()
-	tree.mesh = TreeLibrary.mesh(args[1], level, args[2])
-	tree.rotation_degrees.y = float(args[7]) if args.size() > 7 else 0.0
-	if args.size() > 6:
-		tree.set_instance_shader_parameter("leaf_tint", Color(args[6]))
+	tree.mesh = TreeLibrary.mesh(args[1], args[2])
+	tree.rotation_degrees.y = float(args[6]) if args.size() > 6 else 0.0
+	if args.size() > 5:
+		tree.set_instance_shader_parameter("leaf_tint", Color(args[5]))
 	add_child(tree)
 	var tall := tree.mesh.get_aabb().end.y
 	var camera := Camera3D.new()

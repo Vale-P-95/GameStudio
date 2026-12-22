@@ -17,6 +17,13 @@ const STORYBOOK_HEAD := """#include "res://assets/art/shaders/ground_patches.gds
 uniform vec3 meadow_color : source_color = vec3(0.8, 0.65, 0.35);
 uniform vec2 meadow_band = vec2(40.0, 110.0);
 uniform float meadow_strength = 0.0;
+uniform sampler2D road_map : filter_linear, repeat_disable;
+uniform float land_size = 1.0;
+uniform float relief = 0.0;
+uniform vec3 wall_light : source_color = vec3(0.7, 0.5, 0.35);
+uniform vec3 wall_mid : source_color = vec3(0.55, 0.38, 0.28);
+uniform vec3 wall_dark : source_color = vec3(0.4, 0.28, 0.24);
+uniform float wall_strength = 0.0;
 uniform vec3 ground_shadow : source_color = vec3(0.62, 0.57, 0.76);
 uniform vec3 ground_mid : source_color = vec3(0.98, 0.95, 0.90);
 uniform vec3 ground_light = vec3(1.30, 1.24, 1.12);
@@ -31,9 +38,57 @@ const STORYBOOK_PAINT := """
 	float meadow_far = smoothstep(meadow_band.x, meadow_band.y, eye) * 0.75 + 0.25;
 	meadow_far *= straw * meadow_strength;
 	float tufts = 0.82 + 0.72 * patch_noise(v_vertex.xz * 1.1) * patch_noise(v_vertex.xz * 0.31);
-	vec3 meadow = meadow_color * color_map.rgb * mix(tufts, 1.0, smoothstep(90.0, 260.0, eye));
-	ALBEDO = mix(ALBEDO, meadow, meadow_far);
+	vec3 meadow = meadow_color * mix(tufts, 1.0, smoothstep(90.0, 260.0, eye));
+	vec3 zone = zone_tint(color_map.rgb);
+	vec3 painted = ALBEDO * zone / max(color_map.rgb, vec3(0.001));
+	float bare = bare_ground(v_vertex.xz) * straw;
+	float grain = 0.55 + 0.9 * dot(mat.albedo_height.rgb, vec3(0.33));
+	ALBEDO = mix(painted, meadow * zone, meadow_far);
+	ALBEDO = mix(ALBEDO, bare_color * grain, bare * 0.85);
 	ALBEDO *= mix(vec3(1.0), ground_patch(v_vertex.xz), 0.35 + 0.65 * straw);
+	// Roads: two ruts and a dusty crown between them, both a little unsteady.
+	vec2 road = texture(road_map, v_vertex.xz / land_size + 0.5).rg * 8.0;
+	float unsteady = patch_noise(v_vertex.xz * 0.21) * 0.7 - 0.5;
+	unsteady += patch_noise(v_vertex.xz * 0.9) * 0.3;
+	float near = 1.0 - smoothstep(45.0, 110.0, eye);
+	float cart = smoothstep(1.5, 2.0, road.y);
+	float rut = exp(-pow((road.x - 0.80 + unsteady * 0.62) / 0.22, 2.0)) * cart;
+	rut *= 0.45 + 0.9 * patch_noise(v_vertex.xz * 0.8 + 3.0);
+	float crown_dust = (1.0 - smoothstep(0.25, 0.60, road.x + unsteady * 0.2)) * cart;
+	ALBEDO *= 1.0 - rut * 0.30;
+	ALBEDO *= 1.0 + crown_dust * 0.14;
+	// Hollows and clods, in metres, turned into a normal from the screen derivatives.
+	float swell = patch_noise(v_vertex.xz * 0.55) * 0.14 + patch_noise(v_vertex.xz * 2.3) * 0.045;
+	swell += patch_noise(v_vertex.xz * 7.0) * 0.012 * smoothstep(30.0, 8.0, eye);
+	ALBEDO *= mix(1.0, 0.80 + 2.1 * swell, near * relief);
+	float bump = (swell * relief - rut * 0.09) * near;
+	// Steep banks show layered rock: beds that wave a little, broken by upright cracks.
+	float wall = (1.0 - smoothstep(0.66, 0.82, w_normal.y + unsteady * 0.08)) * wall_strength;
+	if (wall > 0.0) {
+		float sideways = abs(w_normal.x) > abs(w_normal.z) ? v_vertex.z : v_vertex.x;
+		float bed = v_vertex.y * 1.15 + patch_noise(v_vertex.xz * 0.11) * 1.8;
+		bed += patch_noise(vec2(sideways * 0.9, v_vertex.y * 0.8)) * 0.30;
+		float layer = floor(bed);
+		float inside = fract(bed);
+		float block = sideways * (0.14 + 0.22 * patch_hash(vec2(layer, 3.0))) + layer * 0.37;
+		float joint = abs(fract(block + patch_noise(vec2(bed, sideways)) * 0.12) - 0.5) * 2.0;
+		vec3 rock = mix(wall_mid, wall_light, patch_hash(vec2(layer, 1.0)));
+		rock = mix(rock, wall_dark, 0.5 * patch_hash(vec2(floor(block), layer)));
+		rock *= 0.80 + 0.40 * patch_noise(vec2(sideways * 2.2, bed * 7.0));
+		float seam = 1.0 - smoothstep(0.02, 0.16, inside);
+		float crack = smoothstep(0.965, 0.995, joint);
+		rock = mix(rock, wall_dark * 0.55, max(seam * 0.75, crack * 0.4) * (0.35 + 0.65 * near));
+		ALBEDO = mix(ALBEDO, rock, wall);
+		float ledge = smoothstep(0.0, 0.2, inside) * 0.16 - crack * 0.07;
+		bump = mix(bump, ledge * near, wall);
+	}
+	vec3 along_x = dFdx(VERTEX);
+	vec3 along_y = dFdy(VERTEX);
+	vec3 cross_x = cross(along_y, NORMAL);
+	vec3 cross_y = cross(NORMAL, along_x);
+	float area = dot(along_x, cross_x);
+	vec3 slope = sign(area) * (dFdx(bump) * cross_x + dFdy(bump) * cross_y);
+	NORMAL = normalize(abs(area) * NORMAL - slope);
 	ALBEDO = ground_pigment(ALBEDO);
 """
 const STORYBOOK_LIGHT := """
@@ -132,9 +187,11 @@ static func _inside_the_maps(code: String) -> String:
 
 ## The storybook ground of a land: broad patches of colour, the colour of the grass where the
 ## meadow is too far to have blades, and the same three-tone light of trees and grass. `spec`
-## is the `ground` block of the dressing file, `patches` the one of GroundPatches. Call after
-## `apply`.
-static func paint_storybook(terrain: Terrain3D, spec: Dictionary, patches: Dictionary) -> void:
+## is the `ground` block of the dressing file, `patches` the one of GroundPatches, `roads` the
+## image of RoadMap. Call after `apply`.
+static func paint_storybook(
+	terrain: Terrain3D, spec: Dictionary, patches: Dictionary, roads: Image
+) -> void:
 	var mat := terrain.material
 	if mat.shader_override == null:
 		return
@@ -149,6 +206,14 @@ static func paint_storybook(terrain: Terrain3D, spec: Dictionary, patches: Dicti
 	var band: Array = spec["meadow_from_to"]
 	mat.set_shader_param("meadow_band", Vector2(float(band[0]), float(band[1])))
 	mat.set_shader_param("meadow_strength", float(spec.get("meadow_strength", 0.7)))
+	mat.set_shader_param("relief", float(spec.get("relief", 0.0)))
+	if spec.has("wall"):
+		var wall: Array = spec["wall"]
+		for i in 3:
+			mat.set_shader_param(["wall_light", "wall_mid", "wall_dark"][i], Color(wall[i]))
+		mat.set_shader_param("wall_strength", 1.0)
+	mat.set_shader_param("road_map", ImageTexture.create_from_image(roads))
+	mat.set_shader_param("land_size", float(roads.get_width()))
 	var values := GroundPatches.values(patches)
 	for key: String in values:
 		mat.set_shader_param(key, values[key])

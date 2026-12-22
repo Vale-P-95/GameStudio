@@ -4,6 +4,8 @@
 ## Usage: godot --path . res://tools/godot/nature_shots.tscn -- <out_dir> [view,view...]
 ## Environment for software renderers: NATURE_LOW=1 turns off MSAA, soft shadows and
 ## anisotropy; NATURE_HIDE=<node,node> hides children of the world by name.
+## On a real graphics card NATURE_BENCH=1 also prints the frame time of each view (GPU and CPU
+## milliseconds, average and worst of 180 frames). Run it with --disable-vsync, 1920x1080.
 extends Node
 
 ## [kind of object or "", index of it or position, eye offset (m), look offset (m), fov, preset].
@@ -22,10 +24,20 @@ const VIEWS := {
 	"cespugli":
 	["", Vector3(-22, 0, 372), Vector3(-3, 1.6, 4), Vector3(3, 0.5, -4), 60.0, "plains_noon"],
 	"strada":
-	["", Vector3(4, 0, 440), Vector3(0, 1.7, 0), Vector3(-7, 0.3, -30), 65.0, "plains_morning"],
+	[
+		"",
+		Vector3(-34, 0, 346),
+		Vector3(-15, 1.7, 1),
+		Vector3(-26, 0.2, -16),
+		65.0,
+		"plains_morning"
+	],
+	"parete": ["tree_green", 2, Vector3(8, 2.2, 14), Vector3(-26, 5, -6), 65.0, "plains_noon"],
 	"panorama":
 	["", Vector3(140, 0, 420), Vector3(0, 70, 0), Vector3(-300, 0, -300), 60.0, "plains_morning"],
 }
+
+const BENCH_FRAMES := 180
 
 var _world: HollowPlainsWorld
 
@@ -94,6 +106,39 @@ func _shoot(camera: Camera3D, view_name: String, out_dir: String) -> void:
 	)
 	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
 	print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
+	if OS.get_environment("NATURE_BENCH") == "1":
+		await _bench(view_name)
+
+
+func _bench(view_name: String) -> void:
+	var screen := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(screen, true)
+	for i in 30:
+		await get_tree().process_frame
+	var total := Vector2.ZERO
+	var worst := Vector2.ZERO
+	for i in BENCH_FRAMES:
+		await get_tree().process_frame
+		var spent := Vector2(
+			RenderingServer.viewport_get_measured_render_time_gpu(screen),
+			RenderingServer.viewport_get_measured_render_time_cpu(screen)
+		)
+		total += spent
+		worst = worst.max(spent)
+	var mean := total / BENCH_FRAMES
+	print(
+		(
+			"bench %s: gpu %.2f ms (worst %.2f), cpu %.2f ms (worst %.2f), %s"
+			% [
+				view_name,
+				mean.x,
+				worst.x,
+				mean.y,
+				worst.y,
+				RenderingServer.get_video_adapter_name()
+			]
+		)
+	)
 
 
 func _object_spot(kind: String, index: int) -> Vector3:

@@ -28,15 +28,21 @@ UP = np.array([0.0, 0.0, 1.0])
 RECIPES = {
     # Broad oak of the plains: stout trunk, heavy limbs, crown wider than tall.
     "oak": {
-        "atlas": "oak", "trunk": 2.2, "radius": 0.46, "crown": (3.7, 2.35, 4.9), "offset": 0.25,
-        "limbs": 6, "masses": 19, "core": 5, "floor": -0.42, "gnarl": 0.20,
-        "clump": (1.12, 1.55), "flat": 0.72, "cards": 30, "card": 1.0,
+        "atlas": "oak", "trunk": 2.2, "radius": 0.46, "crown": (4.1, 2.6, 5.1), "offset": 0.25,
+        "limbs": 7, "masses": 25, "core": 3, "floor": -0.46, "gnarl": 0.20,
+        "clump": (0.78, 1.25), "flat": 0.66, "cards": 24, "card": 0.92,
+    },
+    # Old monumental oak, wide as a square.
+    "great": {
+        "atlas": "oak", "trunk": 2.5, "radius": 0.80, "crown": (6.0, 3.5, 6.3), "offset": 0.4,
+        "limbs": 9, "masses": 40, "core": 3, "floor": -0.44, "gnarl": 0.24,
+        "clump": (0.90, 1.50), "flat": 0.62, "cards": 23, "card": 1.0,
     },
     # Tall oak with a narrower crown, for the woods.
     "tall": {
         "atlas": "oak", "trunk": 2.9, "radius": 0.36, "crown": (2.5, 2.9, 5.7), "offset": 0.2,
-        "limbs": 6, "masses": 17, "core": 4, "floor": -0.6, "gnarl": 0.18,
-        "clump": (0.95, 1.35), "flat": 0.8, "cards": 30, "card": 0.95,
+        "limbs": 7, "masses": 23, "core": 2, "floor": -0.6, "gnarl": 0.18,
+        "clump": (0.68, 1.10), "flat": 0.72, "cards": 24, "card": 0.86,
     },
     # Wind-bent tree with an open crown (concept of the farmstead).
     "bent": {
@@ -55,6 +61,13 @@ RECIPES = {
         "atlas": "shrub", "trunk": 0.16, "radius": 0.035, "crown": (0.80, 0.50, 0.46), "offset": 0.06,
         "limbs": 5, "masses": 10, "core": 1, "floor": -0.55, "gnarl": 0.26,
         "clump": (0.28, 0.42), "flat": 0.85, "cards": 26, "card": 0.32, "sides": 4, "skip": 2,
+    },
+    # Leafless thorny ball of twigs of the dry plain (concept, foreground).
+    "dry": {
+        "atlas": "oak", "trunk": 0.08, "radius": 0.022, "crown": (0.52, 0.40, 0.34), "offset": 0.03,
+        "limbs": 11, "masses": 34, "core": 0, "floor": -0.35, "gnarl": 0.42,
+        "clump": (0.16, 0.26), "flat": 0.9, "cards": 0, "card": 0.1, "sides": 3, "skip": 2,
+        "min_radius": (0.0, 0.004, 0.007),
     },
 }
 
@@ -337,7 +350,7 @@ def main():
     for level, lod in enumerate(LODS):
         bark, foliage = Mesh(), Mesh()
         for branch in branches:
-            if branch["r"][0] < lod["min_radius"]:
+            if branch["r"][0] < spec.get("min_radius", [l["min_radius"] for l in LODS])[level]:
                 continue
             thick = branch["r"][0]
             sides = lod["sides"] if branch.get("trunk") else max(3, round(lod["sides"] * min(1, 0.35 + thick * 2.2)))

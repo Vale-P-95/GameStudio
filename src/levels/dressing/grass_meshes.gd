@@ -161,7 +161,7 @@ static func _add_flowers(surface: SurfaceTool, rng: RandomNumberGenerator, spec:
 			var turn := GOLDEN * leaf + angle
 			var away := Vector3(cos(turn), 0.0, sin(turn))
 			var at := foot.lerp(head, 0.08 + 0.17 * leaf)
-			_add_leaf(surface, at, away, tall * (0.34 - 0.05 * leaf), rng.randf())
+			_add_leaf(surface, at, away, tall * (0.24 - 0.04 * leaf), rng.randf())
 		_add_petals(surface, rng, head, (Vector3.UP + out * 0.8).normalized(), spec)
 
 

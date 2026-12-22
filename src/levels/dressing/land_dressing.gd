@@ -22,6 +22,7 @@ const CELL_SHARE := 0.5
 const MIN_CELL := 48.0
 const DEFAULT_RANGE := 300.0
 const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
+const STONE_SHADER := preload("res://assets/art/shaders/storybook_stone.gdshader")
 const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
 
 var _rules: Array = []
@@ -199,13 +200,16 @@ func _split(transforms: Array[Transform3D], side: float) -> Dictionary[Vector2i,
 
 
 ## Null keeps the material of the mesh (`textured`); `grass` paints blades and flowers like the
-## meadow (spec of GrassRing.make_material); `wind` sways it with the house shader.
+## meadow (spec of GrassRing.make_material); `stone` paints rocks;
+## `wind` sways it with the house shader.
 func _material_for(rule: Dictionary) -> Material:
 	if rule.has("grass"):
 		var spec: Dictionary = rule["grass"].duplicate()
 		var reach := float(rule.get("visible_to", DEFAULT_RANGE))
 		spec["fade_out"] = [reach * 0.72, reach * 0.95]
 		return GrassRing.make_material(spec, _patches)
+	if rule.has("stone"):
+		return stone_material(rule["stone"])
 	if rule.has("wind"):
 		return wind_material(rule["wind"])
 	if rule.get("textured", false):
@@ -213,6 +217,15 @@ func _material_for(rule: Dictionary) -> Material:
 	var paint := StandardMaterial3D.new()
 	paint.vertex_color_use_as_albedo = true
 	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return paint
+
+
+## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional).
+static func stone_material(stone: Dictionary) -> ShaderMaterial:
+	var paint := ShaderMaterial.new()
+	paint.shader = STONE_SHADER
+	for key: String in stone:
+		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
 	return paint
 
 
@@ -284,8 +297,8 @@ func _add_cell(
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
 
 
-## A cell of bushes: `bush` is a spec of TreeLibrary, drawn by one MultiMesh per level of
-## detail. The whole cell changes level together and takes one of the colours of the rule.
+## A cell of bushes: `bush` is a spec of TreeLibrary (model, atlas, lod_ends; the last end is
+## where they vanish). The whole cell takes one of the colours of the rule.
 func _add_bushes(
 	rule: Dictionary,
 	cell: Vector2i,
@@ -294,33 +307,28 @@ func _add_bushes(
 	colors: Array[Color]
 ) -> void:
 	var spec: Dictionary = rule["bush"]
+	var ends: Array = spec["lod_ends"]
 	var middle := Vector3.ZERO
 	for i in members:
 		middle += transforms[i].origin / members.size()
-	var ends: Array = spec["lod_ends"]
-	var from := 0.0
-	for level in ends.size():
-		var multi := MultiMesh.new()
-		multi.transform_format = MultiMesh.TRANSFORM_3D
-		multi.mesh = TreeLibrary.mesh(String(spec["model"]), level, String(spec["atlas"]))
-		multi.instance_count = members.size()
-		for i in members.size():
-			var at := transforms[members[i]]
-			at.origin -= middle
-			multi.set_instance_transform(i, at)
-		var part := MultiMeshInstance3D.new()
-		part.name = "%s_%d_%d_LOD%d" % [rule["id"], cell.x, cell.y, level]
-		if level == 0:
-			part.set_meta("rule_id", String(rule["id"]))
-		part.position = middle
-		part.multimesh = multi
-		part.visibility_range_begin = from
-		part.visibility_range_end = float(ends[level])
-		part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
-		if level == ends.size() - 1:
-			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(part)
-		from = float(ends[level])
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = TreeLibrary.mesh(
+		String(spec["model"]), String(spec["atlas"]), ends.slice(0, TreeLibrary.level_count() - 1)
+	)
+	multi.instance_count = members.size()
+	for i in members.size():
+		var at := transforms[members[i]]
+		at.origin -= middle
+		multi.set_instance_transform(i, at)
+	var part := MultiMeshInstance3D.new()
+	part.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
+	part.set_meta("rule_id", String(rule["id"]))
+	part.position = middle
+	part.multimesh = multi
+	part.visibility_range_end = float(ends[-1])
+	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
+	add_child(part)
 
 
 ## Sepia ink outline (design/art/art-direction.md, variante c): a second MultiMesh with the

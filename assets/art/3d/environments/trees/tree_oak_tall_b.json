@@ -4,25 +4,25 @@
  "seed": 9,
  "lods": [
   {
-   "bark_tris": 4898,
-   "leaf_tris": 5024,
-   "bytes": 419668
+   "bark_tris": 6180,
+   "leaf_tris": 4792,
+   "bytes": 451812
   },
   {
-   "bark_tris": 1012,
-   "leaf_tris": 564,
-   "bytes": 89332
+   "bark_tris": 1224,
+   "leaf_tris": 538,
+   "bytes": 95012
   },
   {
-   "bark_tris": 506,
-   "leaf_tris": 200,
-   "bytes": 39340
+   "bark_tris": 494,
+   "leaf_tris": 190,
+   "bytes": 37764
   }
  ],
  "size_m": [
-  5.81,
-  5.75,
-  8.56
+  5.56,
+  5.57,
+  8.52
  ],
  "trunk_radius_m": 0.36
 }

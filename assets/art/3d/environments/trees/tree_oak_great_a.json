@@ -1,0 +1,28 @@
+{
+ "name": "tree_oak_great_a",
+ "recipe": "great",
+ "seed": 11,
+ "lods": [
+  {
+   "bark_tris": 11524,
+   "leaf_tris": 7904,
+   "bytes": 785228
+  },
+  {
+   "bark_tris": 3218,
+   "leaf_tris": 888,
+   "bytes": 203804
+  },
+  {
+   "bark_tris": 1354,
+   "leaf_tris": 316,
+   "bytes": 84412
+  }
+ ],
+ "size_m": [
+  12.37,
+  12.78,
+  10.34
+ ],
+ "trunk_radius_m": 0.8
+}

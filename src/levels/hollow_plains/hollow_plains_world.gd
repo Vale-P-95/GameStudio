@@ -21,16 +21,19 @@ const PAINTED_PATHS := {"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5,
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
-const DIRT_TINT := Color(1.42, 1.44, 1.28)
+const DIRT_TINT := Color(1.36, 1.46, 1.44)
 ## Painted ground above this blend (0-1) carries no grass.
 const GRASS_PAINT_LIMIT := 0.6
 
 var objects: ObjectPlacer
 var grass: Array[GrassRing] = []
 var zones: LandZones
+var _wear := FastNoiseLite.new()
 
 
 func _init() -> void:
+	_wear.seed = 606
+	_wear.frequency = 0.16
 	layout_path = DATA_DIR + "hollow_plains_layout.json"
 	heightmap_path = DATA_DIR + "hollow_plains_height.r16"
 	lighting_path = DATA_DIR + "hollow_plains_light_presets.json"
@@ -66,7 +69,9 @@ func _build_terrain() -> void:
 	super._build_terrain()
 	var rules := LandDressing.load_rules(dressing_path)
 	if rules.has("ground"):
-		TerrainQuality.paint_storybook(terrain, rules["ground"], rules.get("patches", {}))
+		TerrainQuality.paint_storybook(
+			terrain, rules["ground"], rules.get("patches", {}), _road_map()
+		)
 	zones = LandZones.load_from(TINT_PATH, ZONES_PATH, layout.terrain_size())
 	if zones == null:
 		return
@@ -78,6 +83,16 @@ func _build_terrain() -> void:
 		var region := terrain.data.get_region(at)
 		region.color_map = tint.get_region(Rect2i(from, Vector2i.ONE * side))
 	terrain.data.update_maps(Terrain3DRegion.TYPE_COLOR)
+
+
+func _road_map() -> Image:
+	var lines := []
+	var paths := layout.paths()
+	for key: String in paths:
+		var band: Array = PAINTED_PATHS.get(paths[key]["kind"], [])
+		if not band.is_empty():
+			lines.append([paths[key]["pts"], band[0]])
+	return RoadMap.build(lines, layout.terrain_size())
 
 
 ## The scattered dressing, the thick grass that follows the camera and the far horizon.
@@ -164,6 +179,8 @@ func _paint_line(points: Array, core: float, soft: float, layer: int) -> void:
 			for z in range(int(low.y), int(high.y) + 1):
 				var at := Vector2(x, z)
 				var away := at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b))
+				# Worn edges, never parallel to the road.
+				away += _wear.get_noise_2d(x, z) * minf(core * 0.55, 1.6)
 				if away < reach:
 					_paint_point(at, layer, 1.0 - smoothstep(core, reach, away))
 

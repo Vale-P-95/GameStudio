@@ -17,6 +17,9 @@ uniform vec3 ear_color : source_color = vec3(0.95, 0.80, 0.55);
 // Share of blades that are still green.
 uniform float freshness : hint_range(0.0, 1.0) = 0.28;
 
+// 0 for the flowers, which grow on bare earth too.
+uniform float thins_out : hint_range(0.0, 1.0) = 1.0;
+
 group_uniforms wind;
 uniform float sway = 0.16;
 
@@ -41,7 +44,7 @@ void vertex() {
 	v_height = COLOR.r;
 	v_tone = COLOR.g;
 	v_ear = COLOR.b;
-	v_zone = INSTANCE_CUSTOM.rgb;
+	v_zone = zone_tint(INSTANCE_CUSTOM.rgb);
 	vec3 root = (MODEL_MATRIX * vec4(VERTEX.x, 0.0, VERTEX.z, 1.0)).xyz;
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_patch = ground_patch(root.xz);
@@ -50,6 +53,8 @@ void vertex() {
 	if (fade_in.y > 0.0) {
 		shown *= smoothstep(fade_in.x, fade_in.y, away + (v_tone - 0.5) * (fade_in.y - fade_in.x));
 	}
+	// On bare earth only the hardiest blades stand.
+	shown *= 1.0 - bare_ground(root.xz) * step(0.12, fract(v_tone * 7.0)) * thins_out;
 	world.y = mix(root.y - 0.05, world.y, shown);
 	world += wind_offset(floor(root * 1.5) / 1.5, world, v_height * v_height, sway, TIME) * shown;
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;

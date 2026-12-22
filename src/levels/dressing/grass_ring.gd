@@ -70,6 +70,7 @@ static func make_material(spec: Dictionary, patches: Dictionary) -> ShaderMateri
 	for key: String in colours:
 		paint.set_shader_parameter(COLOUR_KEYS[key], Color(colours[key]))
 	paint.set_shader_parameter("freshness", float(spec.get("freshness", 0.25)))
+	paint.set_shader_parameter("thins_out", float(spec.get("thins_out", 1.0)))
 	paint.set_shader_parameter("sway", float(spec.get("sway", 0.16)))
 	for key: String in ["fade_in", "fade_out"]:
 		if spec.has(key):

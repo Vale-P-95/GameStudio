@@ -15,6 +15,9 @@ static func values(spec: Dictionary) -> Dictionary:
 		"patch_metres": float(spec.get("metres", 70.0)),
 		"patch_strength": float(spec.get("strength", 1.0)),
 		"patch_saturation": float(spec.get("saturation", 1.0)),
+		"zone_strength": float(spec.get("zone_strength", 1.0)),
+		"bare_color": Color(spec.get("bare_color", "#9A6A48")),
+		"bare_strength": float(spec.get("bare", 0.0)),
 	}
 
 

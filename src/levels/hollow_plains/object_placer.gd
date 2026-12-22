@@ -173,6 +173,9 @@ func _mesh_of(kind: String) -> Mesh:
 		var box := BoxMesh.new()
 		box.size = _vector(info["size"])
 		mesh = box
+	if info.has("stone"):
+		mesh = mesh.duplicate() as Mesh
+		mesh.surface_set_material(0, LandDressing.stone_material(info["stone"]))
 	if info.has("tint"):
 		var tint := Color(info["tint"]) * float(info.get("brighten", 1.0))
 		mesh = LandDressing.tinted(mesh, tint)

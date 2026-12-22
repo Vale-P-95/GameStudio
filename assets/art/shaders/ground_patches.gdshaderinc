@@ -9,6 +9,11 @@ uniform float patch_metres = 70.0;
 uniform float patch_strength : hint_range(0.0, 1.0) = 0.0;
 // Below 1 the colours lean to grey, like pigment on paper.
 uniform float patch_saturation : hint_range(0.0, 1.5) = 1.0;
+// How much of the tint of the zones (meadow, heath, wheat) is kept.
+uniform float zone_strength : hint_range(0.0, 1.0) = 1.0;
+// Bare earth inside the sienna patches: the grass thins out and the ground takes this colour.
+uniform vec3 bare_color : source_color = vec3(0.6, 0.4, 0.28);
+uniform float bare_strength : hint_range(0.0, 1.0) = 0.0;
 
 float patch_hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -25,13 +30,19 @@ float patch_noise(vec2 p) {
 		mix(patch_hash(i + vec2(0.0, 1.0)), patch_hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-// Multiplier of the colour at a point of the ground (x, z in metres).
-vec3 ground_patch(vec2 at) {
+// Place of a point between olive (low), gold and sienna (high); x, z in metres.
+float patch_mark(vec2 at) {
 	vec2 p = at / patch_metres;
 	vec2 bend = vec2(patch_noise(p * 1.7 + 11.0), patch_noise(p * 1.7 + 47.0)) - 0.5;
 	float broad = patch_noise(p + bend * 1.3) * 0.68 + patch_noise(p * 3.1 + bend * 2.0) * 0.32;
 	float fine = patch_noise(at * 0.16 + 5.0) * 0.6 + patch_noise(at * 0.47) * 0.4;
-	float mark = broad + (fine - 0.5) * 0.30;
+	return broad + (fine - 0.5) * 0.30;
+}
+
+// Multiplier of the colour at a point of the ground.
+vec3 ground_patch(vec2 at) {
+	float mark = patch_mark(at);
+	float fine = patch_noise(at * 0.16 + 5.0) * 0.6 + patch_noise(at * 0.47) * 0.4;
 	vec3 tone = mix(patch_olive, patch_gold, smoothstep(0.34, 0.56, mark));
 	tone = mix(tone, patch_sienna, smoothstep(0.62, 0.76, mark));
 	tone *= 0.90 + 0.20 * fine;
@@ -40,4 +51,13 @@ vec3 ground_patch(vec2 at) {
 
 vec3 ground_pigment(vec3 paint) {
 	return mix(vec3(dot(paint, vec3(0.30, 0.55, 0.15))), paint, patch_saturation);
+}
+
+// Share (0-1) of bare earth at a point.
+float bare_ground(vec2 at) {
+	return smoothstep(0.60, 0.72, patch_mark(at)) * bare_strength;
+}
+
+vec3 zone_tint(vec3 tint) {
+	return mix(vec3(dot(tint, vec3(0.30, 0.55, 0.15))), tint, zone_strength);
 }
