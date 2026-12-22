@@ -6,7 +6,7 @@ render_mode unshaded, blend_mix, depth_draw_never, depth_test_disabled, cull_dis
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
 uniform sampler2D puddle_noise : filter_linear_mipmap, repeat_enable;
-uniform vec4 sheen_color : source_color = vec4(0.55, 0.62, 0.72, 1.0);
+uniform vec4 sheen_color : source_color = vec4(0.36, 0.43, 0.54, 1.0);
 uniform vec4 soak_color : source_color = vec4(0.04, 0.05, 0.08, 1.0);
 uniform float wetness : hint_range(0.0, 1.0) = 1.0;
 uniform float fade_end = 90.0;
@@ -42,11 +42,11 @@ void fragment() {
 	vec3 world = (INV_VIEW_MATRIX * vec4(view.xyz, 1.0)).xyz;
 	vec3 normal = normalize(cross(dFdx(world), dFdy(world)));
 	float flat_ground = smoothstep(0.85, 0.98, abs(normal.y));
-	float puddle = smoothstep(0.5, 0.65, texture(puddle_noise, world.xz * 0.03).r) * flat_ground;
+	float puddle = smoothstep(0.4, 0.75, texture(puddle_noise, world.xz * 0.03).r) * flat_ground;
 	vec3 to_eye = normalize(CAMERA_POSITION_WORLD - world);
 	float grazing = pow(1.0 - clamp(to_eye.y, 0.0, 1.0), 4.0);
 	float near = 1.0 - smoothstep(fade_end * 0.5, fade_end, length(view.xyz));
-	float sheen = flat_ground * (grazing * 0.35 + puddle * (0.2 + grazing * 0.5));
+	float sheen = flat_ground * (grazing * 0.2 + puddle * (0.06 + grazing * 0.3));
 	sheen += ring(world.xz * 3.0, TIME) * puddle * near * 0.5;
 	float soak = 0.28;
 	float total = soak + sheen;

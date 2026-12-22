@@ -56,6 +56,9 @@ func _process(delta: float) -> void:
 		_seen_preset = preset
 		_rain.set_amount(float(_rain_presets.get(preset, 0.0)))
 		jump_to(preset)
+		# No sunbeams through a storm (weather presets hold the clock: apply() does not run).
+		if _shafts != null and _rain_presets.has(preset):
+			_shafts.set_shader_parameter("intensity", 0.0)
 		_wait = 0.0
 	elif not holding and day_minutes > 0.0:
 		time_of_day = fposmod(time_of_day + delta * 24.0 / (day_minutes * 60.0), 24.0)
