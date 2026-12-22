@@ -151,6 +151,7 @@ func show_help() -> void:
 
 ## Shows the map of the noted places on the right side.
 func show_map() -> void:
+	_play_paper("ui_map_unfold")
 	_showing_notebook = false
 	_page.visible = false
 	_map_page.visible = true

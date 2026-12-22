@@ -1,0 +1,98 @@
+## A creature's body sounds: being hit, footsteps and a few gestures of its own.
+##
+## Child of a Creature. Takes are found by name, `sfx_<creature>_<what>_NN.wav`,
+## so a new take only has to be dropped in the folder. It listens to the
+## creature and never drives it.
+class_name CreatureFoley
+extends Node3D
+
+const DIR := "res://audio/sfx/sfx_%s_%s_%02d.wav"
+const SOUNDS: Array[StringName] = [&"hurt", &"step", &"spine_break", &"dish_spill", &"emerge"]
+## Metres between two footsteps; bigger bodies take longer strides.
+const STRIDES: Dictionary[StringName, float] = {
+	&"hodag": 2.2, &"kappa": 0.9, &"humbaba": 3.6, &"tarantasio": 0.0
+}
+
+var players: Dictionary[StringName, AudioStreamPlayer3D] = {}
+
+var _walked := 0.0
+var _last_position := Vector3.ZERO
+
+@onready var _creature := get_parent() as Creature
+
+
+func _ready() -> void:
+	if _creature == null:
+		push_error("CreatureFoley needs a Creature parent")
+		set_physics_process(false)
+		return
+	_creature.ready.connect(_listen, CONNECT_ONE_SHOT)
+
+
+func _physics_process(delta: float) -> void:
+	var moved := _creature.global_position - _last_position
+	_last_position = _creature.global_position
+	var stride: float = STRIDES.get(_creature.data.id, 0.0)
+	var speed := Vector2(moved.x, moved.z).length() / maxf(delta, 0.001)
+	# A teleport or a fall is not a walk.
+	if stride <= 0.0 or speed < 0.3 or speed > 20.0 or not _creature.is_on_floor():
+		return
+	_walked += speed * delta
+	if _walked >= stride:
+		_walked -= stride
+		play(&"step")
+
+
+func play(sound: StringName) -> void:
+	if players.has(sound):
+		players[sound].play()
+
+
+func _listen() -> void:
+	for sound in SOUNDS:
+		var takes := _takes(_creature.data.id, sound)
+		if takes != null:
+			players[sound] = _make_player(takes)
+	_last_position = _creature.global_position
+	Events.hit_landed.connect(_on_hit_landed)
+	for part in _creature.find_children("*", "BreakablePart", true, false):
+		(part as BreakablePart).broken.connect(play.bind(&"spine_break"))
+	if _creature.has_signal(&"dish_tipped"):
+		_creature.connect(&"dish_tipped", play.bind(&"dish_spill"))
+	if _creature.has_signal(&"bowed_back"):
+		_creature.connect(&"bowed_back", play.bind(&"dish_spill"))
+	if _creature.has_signal(&"dive_changed"):
+		_creature.connect(&"dive_changed", _on_dive_changed)
+
+
+func _on_hit_landed(info: DamageInfo) -> void:
+	if info.target == _creature:
+		play(&"hurt")
+
+
+func _on_dive_changed(diving: bool) -> void:
+	if not diving:
+		play(&"emerge")
+
+
+static func _takes(id: StringName, sound: StringName) -> AudioStreamRandomizer:
+	var takes: AudioStreamRandomizer = null
+	var n := 1
+	while ResourceLoader.exists(DIR % [id, sound, n]):
+		if takes == null:
+			takes = AudioStreamRandomizer.new()
+			takes.random_pitch = 1.04
+		takes.add_stream(-1, load(DIR % [id, sound, n]))
+		n += 1
+	return takes
+
+
+func _make_player(takes: AudioStream) -> AudioStreamPlayer3D:
+	var out := AudioStreamPlayer3D.new()
+	out.stream = takes
+	out.bus = &"SFX"
+	out.unit_size = 8.0
+	out.max_distance = 60.0
+	out.position = Vector3.UP
+	add_child(out)
+	return out
