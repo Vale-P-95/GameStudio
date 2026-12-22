@@ -4,6 +4,8 @@
 Da questo file escono, sempre coerenti tra loro:
   - hollow_plains_layout.json        POI, percorsi, arene, campi e oggetti posati (metri, schema Godot)
   - hollow_plains_height.r16         heightmap grezza (uint16 little-endian, 1536 x 1536)
+  - hollow_plains_tint.png           colore del suolo e dell'erba, zona per zona (768 x 768, 2 m per pixel)
+  - hollow_plains_zones.png          pesi delle zone per lo scatter: R prato, G brughiera, B grano
   - hollow_plains_map.png            mappa del livello con POI, percorsi e oggetti
 
 Uso:  python3 gen_layout.py [--out DIR] [--install]
@@ -22,6 +24,8 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import gen_places as places
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME_DATA = os.path.join(HERE, "..", "..", "..", "src", "levels", "hollow_plains", "data")
 
@@ -38,9 +42,28 @@ EMPTY_VILLAGE = dict(c=(-60, 300), r=70)
 LIVED_VILLAGE = dict(c=(-300, 80), r=66)
 SKY_EDGE = dict(c=(480, -250), r=110, h=13.0)
 OPEN_ARENA = dict(c=(520, -300), r=150)
-NW_HILL = dict(c=(-430, -380), r=130, h=24.0)
+NW_HILL = dict(c=(-430, -380), r=100, h=20.0)
 SCOOP = dict(c=(230, -560), r=125, depth=26.0)   # la conca scavata all'orizzonte del concept
 STREAM = [(196, -452), (185, -410), (215, -330), (190, -190), (215, -60), (195, 80), (225, 230), (205, 400), (230, 700)]
+
+# tavolati di roccia al bordo (concept: mesas all'orizzonte): centro, semiassi, altezza
+MESAS = [
+    dict(c=(-650, -610), size=(120, 80), h=30.0), dict(c=(-80, -690), size=(150, 60), h=26.0),
+    dict(c=(690, -90), size=(55, 120), h=28.0), dict(c=(640, 560), size=(100, 90), h=30.0),
+    dict(c=(-690, 330), size=(60, 130), h=27.0), dict(c=(-330, 680), size=(130, 60), h=22.0),
+]
+# boschetti: centro, raggio, alberi. Lontani dalle arene e dalle strade: chiudono le viste lunghe
+GROVES = [
+    ((-545, 290), 46, 16), ((-590, 70), 34, 10), ((330, 330), 44, 15), ((430, 110), 36, 12), ((50, -290), 40, 13),
+    ((-130, -330), 48, 17), ((-260, -500), 40, 12), ((610, 90), 40, 12), ((350, 540), 48, 16), ((-400, 440), 44, 15),
+    ((540, 380), 36, 11), ((-130, 520), 34, 11), ((130, 400), 30, 9), ((-70, 200), 20, 5), ((340, -300), 34, 10),
+    ((-390, -140), 32, 9), ((60, -520), 36, 10),
+]
+# filari: da, a, passo (m). Bordano campi e strade
+ROWS = [
+    ((-446, 170), (-352, 220), 11), ((-440, -20), (-360, -36), 11), ((-222, 2), (-196, -34), 11), ((78, 232), (84, 300), 11),
+    ((-205, 372), (-130, 384), 11), ((-150, 262), (-222, 205), 14), ((22, 640), (18, 520), 15), ((-210, 132), (-120, 134), 15),
+]
 
 # campi: centro, lati (m), rotazione (gradi). I solchi corrono lungo il lato x.
 FIELDS = [
@@ -54,9 +77,9 @@ FIELDS = [
 
 # kind: road | trail | tracking | return
 PATHS = {
-    "entry_road": dict(kind="road", pts=[(0, 660), (0, 560), (-6, 470), (-34, 385), (-60, 300)]),
-    "empty_to_lived": dict(kind="road", pts=[(-60, 300), (-118, 268), (-195, 205), (-245, 130), (-300, 80)]),
-    "lived_to_pasture": dict(kind="road", pts=[(-300, 80), (-225, 118), (-100, 120), (10, 145), (120, 160)]),
+    "entry_road": dict(kind="road", pts=[(0, 660), (0, 560), (-6, 470)] + places.SUNKEN_LANE),
+    "empty_to_lived": dict(kind="road", pts=places.FARM_WEST + [(-195, 205), (-248, 118)] + places.EAST_LANE[::-1]),
+    "lived_to_pasture": dict(kind="road", pts=places.EAST_LANE + [(-240, 108), (-225, 114), (-100, 120), (10, 145), (120, 160)]),
     "pasture_to_cellar": dict(kind="trail", pts=[(120, 160), (50, 78), (-60, 10), (-180, -60)]),
     "cellar_to_east": dict(kind="trail", pts=[(-180, -60), (-60, -58), (60, -25), (150, 0)]),
     "east_road": dict(kind="road", pts=[(150, 0), (250, -32), (350, -92), (450, -150)]),
@@ -64,8 +87,8 @@ PATHS = {
     "to_open_arena": dict(kind="trail", pts=[(480, -250), (520, -300)]),
     "evening_return": dict(kind="return", pts=[(520, -300), (380, -190), (200, -70), (50, 78), (-100, 120)]),
     "stream_trail": dict(kind="tracking", pts=[(215, -60), (195, 80), (225, 230), (205, 400)]),
-    "west_trail": dict(kind="tracking", pts=[(-300, 80), (-440, 70), (-530, -20), (-540, -140)]),
-    "ruin_trail": dict(kind="tracking", pts=[(-180, -60), (-270, -160), (-350, -280), (-430, -372)]),
+    "west_trail": dict(kind="tracking", pts=places.WEST_LANE + [(-440, 70), (-530, -20), (-540, -140)]),
+    "ruin_trail": dict(kind="tracking", pts=[(-180, -60), (-270, -160)] + places.HILL_LANE),
     "scoop_trail": dict(kind="tracking", pts=[(150, 0), (120, -160), (130, -310), (165, -425)]),
 }
 
@@ -109,7 +132,7 @@ POIS = [
     poi("HP02", "The Empty Village", "Empty Village", "L", "quest", -60, 300, 12, dialogue=["c6_empty_village"], note="Porte aperte, pane duro, nessuno. L'haetae siede sulla strada"),
     poi("HP02b", "Loom House", "Empty Village", "L", "lore", -92, 322, 6, note="Il telaio con la navetta a meta"),
     poi("HP03", "Council Hall", "Lived-in Village", "L", "quest", -300, 80, 12, dialogue=["c6_council"], note="La Sala dei Capifamiglia"),
-    poi("HP03b", "Village Forge", "Lived-in Village", "L", "creature", -345, 60, 7, note="Bulgasari, seconda fase"),
+    poi("HP03b", "Village Forge", "Lived-in Village", "L", "creature", -338, 70, 7, note="Bulgasari, seconda fase"),
     poi("HP04", "Bonnacon Pasture", "Pasture", "L", "creature", 120, 160, 12, dialogue=["c6_bonnacon"], note="Prateria aperta: lasciare spazio alla scia"),
     poi("HP04b", "The Lone Thorn", "Pasture", "L", "vista", 70, 190, 6, note="Albero di spine isolato, landmark"),
     poi("HP05", "The Cellar", "Cellar", "L", "quest", -180, -60, 10, dialogue=["c6_old_woman"], note="Granaio in rovina: la donna nascosta"),
@@ -138,7 +161,7 @@ ARENAS = dict(
     manticore=dict(id="manticore", center=[300, -62], r=45, creature_size=[1.8, 2.2, 3.6], note="40 m di erba su ogni lato"),
     basilisk=dict(id="basilisk", center=[225, 230], r=16, creature_size=[1.0, 1.0, 4.0], note="Letto del torrente"),
     karkadann=dict(id="karkadann", center=[-540, -140], r=40, creature_size=[2.2, 2.8, 4.2], note="Seconda fase"),
-    bulgasari=dict(id="bulgasari", center=[-345, 66], r=8, creature_size=[1.4, 1.6, 2.2], note="Seconda fase"),
+    bulgasari=dict(id="bulgasari", center=[-339, 76], r=8, creature_size=[1.4, 1.6, 2.2], note="Seconda fase"),
     khodumodumo=dict(id="khodumodumo", center=list(OPEN_ARENA["c"]), r=OPEN_ARENA["r"], creature_size=[60, 25, 40],
                      note="Campo aperto; la pancia e una scena separata"),
 )
@@ -190,26 +213,64 @@ def flatten(h, X, Z, cx, cz, r, margin):
     return h * (1 - w) + level * w
 
 
+def seat_walls(items, h):
+    """Muri di contenimento e scale: la cima resta a filo del terreno che reggono, qualunque sia il piede."""
+    spec = dict(wall_retain_250=(2.5, 1.2, 0.12), wall_retain_120=(1.2, 1.2, 0.12), stairs_ramp=(2.5, 4.4, 0.0), stairs_wide=(1.0, 2.2, 0.0))
+    for i in items:
+        for k, (tall, back, lip) in spec.items():
+            if i["k"].startswith(k):
+                a = math.radians(i["yaw"])
+                above = sample_height(h, i["x"] - back * math.sin(a), i["z"] - back * math.cos(a))
+                i["y"] = round(above + lip - tall, 2)
+
+
+def polygon_mask(poly):
+    im = Image.new("L", (N, N))
+    ImageDraw.Draw(im).polygon([(x + HALF, z + HALF) for x, z in poly], fill=255)
+    return np.asarray(im, np.float32) / 255
+
+
+def hill_steps(h, X, Z):
+    """Tre gradoni sul fianco sud-est della collina del castello (places.HILL_STEPS), in posto."""
+    spec, (cx, cz) = places.HILL_STEPS, NW_HILL["c"]
+    d, deg = np.hypot(X - cx, Z - cz), np.degrees(np.arctan2(X - cx, Z - cz))
+    top, radii = float(h[d < 18].mean()), spec["radii"]
+    steps = top - spec["rise"] * sum(smoothstep(r - 0.2, r + 0.6, d) for r in radii)
+    foot = 1 - np.clip(1 - (d - radii[-1] - 9) / (spec["foot"] - radii[-1] - 9), 0, 1) ** 1.15   # ripido sotto il muro, poi dolce
+    base = float(h[(d > spec["foot"] - 4) & (d < spec["foot"] + 4) & (deg > spec["sector"][0]) & (deg < spec["sector"][1])].mean())
+    steps = steps * (1 - foot) + base * foot
+    lo, hi = spec["sector"]
+    w = smoothstep(lo - 22, lo, deg) * smoothstep(hi + 22, hi, deg) * (d > 20) * smoothstep(spec["foot"] + 25, spec["foot"] - 5, d)
+    h[:] = h * (1 - w) + steps * w
+
+
 def build_height():
     ax = np.arange(N, dtype=np.float32) - HALF
     X, Z = np.meshgrid(ax, ax)
-    h = PLAIN + 9.0 * fbm(SEED, 384, 2) + 2.2 * fbm(SEED + 5, 96, 3) + 0.25 * fbm(SEED + 11, 12, 2)
+    h = PLAIN + 13.0 * fbm(SEED, 384, 2) + 2.2 * fbm(SEED + 5, 96, 3) + 0.25 * fbm(SEED + 11, 12, 2)
     # colline basse al bordo: l'orizzonte resta lontano e il limite della mappa non si vede
     edge = (np.abs(X) ** 4 + np.abs(Z) ** 4) ** 0.25 + 130 * fbm(SEED + 21, 256, 2)
     h += 26 * smoothstep(600, 860, edge)
     for hill in (SKY_EDGE, NW_HILL):
         d = np.hypot(X - hill["c"][0], Z - hill["c"][1])
         h += hill["h"] * smoothstep(hill["r"] * 1.6, hill["r"] * 0.15, d)
+    ragged = 0.22 * fbm(SEED + 31, 64, 3)
+    for m in MESAS:                        # due gradoni, bordo frastagliato
+        d = np.hypot((X - m["c"][0]) / m["size"][0], (Z - m["c"][1]) / m["size"][1]) + ragged
+        h += m["h"] * (0.6 * smoothstep(1.0, 0.86, d) + 0.4 * smoothstep(0.66, 0.54, d))
     d = np.hypot(X - SCOOP["c"][0], Z - SCOOP["c"][1])
     h -= SCOOP["depth"] * smoothstep(SCOOP["r"], SCOOP["r"] * 0.55, d)
     h = flatten(h, X, Z, *EMPTY_VILLAGE["c"], EMPTY_VILLAGE["r"], 45)
     h = flatten(h, X, Z, *LIVED_VILLAGE["c"], LIVED_VILLAGE["r"], 45)
-    h = flatten(h, X, Z, *NW_HILL["c"], 30, 30)
+    h = flatten(h, X, Z, *NW_HILL["c"], 24, 20)
     h = flatten(h, X, Z, *OPEN_ARENA["c"], 28, 60)
     for f in FIELDS:
         h = flatten(h, X, Z, *f["c"], max(f["size"]) * 0.6, 18)
     for cx, cz, r in [(-180, -60, 18), (-100, 120, 14), (400, -104, 10), (125, 165, 40)]:
         h = flatten(h, X, Z, cx, cz, r, 14)
+    hill_steps(h, X, Z)
+    keep = places.KEEP
+    h += keep["rise"] * smoothstep(keep["foot"], keep["flat"], np.hypot(X - keep["c"][0], Z - keep["c"][1]))
     ds = dist_to_polyline(X, Z, STREAM)
     h -= 3.2 * smoothstep(11.0, 4.0, ds)
     soft = box_blur(box_blur(h, 15), 15)
@@ -217,7 +278,60 @@ def build_height():
         if p["kind"] in ("road", "trail"):
             w = smoothstep(8.0, 2.5, dist_to_polyline(X, Z, p["pts"])) * 0.9
             h = h * (1 - w) + soft * w
+    d = dist_to_polyline(X, Z, rounded(places.SUNKEN["pts"]))       # via incassata, sfuma ai due capi
+    ends = np.minimum(np.hypot(X - places.SUNKEN["pts"][0][0], Z - places.SUNKEN["pts"][0][1]),
+                      np.hypot(X - places.SUNKEN["pts"][-1][0], Z - places.SUNKEN["pts"][-1][1]))
+    h -= places.SUNKEN["drop"] * smoothstep(places.SUNKEN["half"] + places.SUNKEN["bank"], places.SUNKEN["half"], d) * smoothstep(0, 14, ends)
+    for t in places.TERRACES:                                       # bordo netto: lo tiene il muro
+        h += t["rise"] * polygon_mask(t["poly"])
     return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
+
+
+def build_zones(items):
+    """Pesi 0-1 delle zone (prato, brughiera, grano, terra bruciata, gesso) e colore del suolo."""
+    ax = np.arange(N, dtype=np.float32) - HALF
+    X, Z = np.meshgrid(ax, ax)
+    broad, fine = fbm(SEED + 41, 192, 3), fbm(SEED + 43, 48, 3)
+
+    def near(c, r0, r1, wobble=70):
+        return smoothstep(r1, r0, np.hypot(X - c[0], Z - c[1]) + wobble * (broad + 0.5 * fine))
+
+    meadow = smoothstep(75, 18, dist_to_polyline(X, Z, STREAM) + 40 * broad + 20 * fine)
+    for v in (EMPTY_VILLAGE, LIVED_VILLAGE):
+        meadow = np.maximum(meadow, 0.8 * near(v["c"], 60, 150))
+    for c, r, _ in GROVES:
+        meadow = np.maximum(meadow, 0.9 * near(c, r * 0.8, r + 34, 30))
+    meadow = np.maximum(meadow, 0.75 * smoothstep(0.12, 0.42, broad + 0.35 * fine))   # chiazze nella pianura
+    heath = np.maximum(near(NW_HILL["c"], 150, 330), near((-60, -470), 120, 300))
+    wheat = np.maximum(near((-330, 400), 130, 300), near((300, 420), 110, 260))
+    scorched = near((520, -290), 130, 300)
+    chalk = near(SCOOP["c"], SCOOP["r"] * 0.9, SCOOP["r"] * 1.15, 12)
+    tint = np.ones((N, N, 3), np.float32) * np.array([0.87, 0.95, 1.0])
+    for weight, col in [(smoothstep(-0.1, -0.5, broad), (0.78, 0.78, 0.88)), (wheat, (0.96, 1.0, 0.92)), (heath, (0.70, 0.80, 1.0)),
+                        (meadow, (0.66, 0.92, 0.72)), (scorched, (0.80, 0.66, 0.66)), (chalk, (0.96, 1.0, 1.0))]:
+        w = np.clip(weight, 0, 1)[..., None]
+        tint = tint * (1 - w) + np.array(col) * w
+    tint = np.clip(tint * (1 + 0.10 * fine[..., None]), 0, 1)
+    # la terra battuta (strade, piazze, sotto gli edifici) tiene il suo colore, appena raffreddato
+    earth = np.zeros((N, N), np.float32)
+    for p in PATHS.values():
+        if p["kind"] in ("road", "trail"):
+            earth = np.maximum(earth, smoothstep(6.0, 2.5, dist_to_polyline(X, Z, p["pts"])))
+    for area in places.PAVED:                                        # e il selciato resta chiaro
+        earth = np.maximum(earth, polygon_mask(area["poly"]))
+    spots = [(*EMPTY_VILLAGE["c"], 20), (*LIVED_VILLAGE["c"], 19)] + [(i["x"], i["z"], TRODDEN[i["k"]] * i.get("s", 1.0)) for i in items if i["k"] in TRODDEN]
+    for x, z, r in spots:
+        i, j, k = int(z) + HALF, int(x) + HALF, int(r) + 8
+        cut = (slice(max(i - k, 0), i + k), slice(max(j - k, 0), j + k))
+        earth[cut] = np.maximum(earth[cut], smoothstep(r + 5, r - 1, np.hypot(X[cut] - x, Z[cut] - z)))
+    tint = tint * (1 - earth[..., None]) + np.array([0.90, 0.93, 1.0]) * earth[..., None]
+    clear = 1 - np.clip(scorched + chalk, 0, 1)
+    return tint, np.stack([meadow * clear, heath * clear, wheat * (1 - meadow) * clear], -1)
+
+
+def save_map(a, step, path):
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+    im.resize((N // step, N // step), Image.BOX).save(path)
 
 
 def sample_height(h, x, z):
@@ -236,11 +350,9 @@ class Placer:
         self.discs = []
 
     def free(self, x, z, r, road=True):
-        if road:
-            for p in PATHS.values():
-                if p["kind"] != "return" and float(dist_to_polyline(x, z, p["pts"])) < r + ROAD_CLEAR:
-                    return False
-        return all(math.hypot(x - a, z - b) > r + c for a, b, c in self.discs)
+        if not all(math.hypot(x - a, z - b) > r + c for a, b, c in self.discs):
+            return False
+        return not road or near_road(x, z) >= r + ROAD_CLEAR
 
     def put(self, k, x, z, yaw=0.0, r=0.0, zone="", s=1.0):
         item = dict(k=k, x=round(x, 2), z=round(z, 2), yaw=round(yaw % 360, 1), zone=zone)
@@ -280,10 +392,9 @@ def fence_line(pl, a, b, zone, gap=0.0, module=3.0):
     for i in range(n):
         t = (i + 0.5) / n
         x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
-        near = min(float(dist_to_polyline(x, z, p["pts"])) for p in PATHS.values() if p["kind"] != "return")
-        if near < 4.0 or pl.rng.random() < gap:
+        if near_road(x, z) < 4.0 or pl.rng.random() < gap:
             continue
-        pl.put("fence", x, z, yaw, 0.0, zone)
+        pl.put(pl.rng.choice(("fence_a", "fence_b", "fence_a", "fence_broken")), x, z, yaw, 0.0, zone)
 
 
 def rect_corners(c, size, yaw):
@@ -295,18 +406,17 @@ def rect_corners(c, size, yaw):
     return out
 
 
-def dress_houses(pl, zone):
-    """Legna, vasi e cesti contro i muri di ogni casa della zona, come nel concept."""
-    spots = dict(house_a=[("pot", -2.5, 2.8), ("pot", 3.1, 3.2), ("basket", 3.7, 2.4), ("woodpile", 4.1, 0.2)],
-                 house_b=[("pot", 2.5, 2.9), ("pot", -0.6, 3.1), ("basket", -1.7, 2.9), ("woodpile", -4.6, 0.3)])
-    for house in [i for i in pl.items if i["zone"] == zone and i["k"] in spots]:
-        a = math.radians(house["yaw"])
-        for k, lx, lz in spots[house["k"]]:
-            if k != "woodpile" and pl.rng.random() < 0.25:
-                continue
-            lx, lz = lx + pl.rng.uniform(-0.15, 0.15), lz + pl.rng.uniform(-0.1, 0.2)
-            pl.put(k, house["x"] + lx * math.cos(a) + lz * math.sin(a), house["z"] - lx * math.sin(a) + lz * math.cos(a),
-                   house["yaw"] + (90 if k == "woodpile" else pl.rng.uniform(0, 360)), 0.0, zone)
+def near_road(x, z):
+    """Distanza dall'asse della strada piu' vicina, piste comprese (non la via del ritorno)."""
+    best = 1e9
+    for p in PATHS.values():
+        if p["kind"] == "return":
+            continue
+        for (x0, z0), (x1, z1) in zip(p["pts"][:-1], p["pts"][1:]):
+            dx, dz = x1 - x0, z1 - z0
+            t = min(max(((x - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz), 0.0), 1.0)
+            best = min(best, math.hypot(x - x0 - t * dx, z - z0 - t * dz))
+    return best
 
 
 def place_objects():
@@ -315,40 +425,11 @@ def place_objects():
     for f in FIELDS:                       # i campi prenotano il posto prima di tutto il resto
         pl.discs.append((*f["c"], min(f["size"]) * 0.62))
 
-    # --- Villaggio Vuoto (6.1): 14 case attorno al pozzo, porte verso la piazza
-    ev, zone = EMPTY_VILLAGE["c"], "empty_village"
-    pl.put("well", ev[0] + 9, ev[1] - 4, 20, 2.0, zone)
-    pl.put("table_set", ev[0] + 13, ev[1] + 6, 70, 2.6, zone)
-    pl.put("cart", ev[0] + 19, ev[1] + 1, 130, 2.6, zone)
-    pl.put("house_a", -96, 326, facing(-96, 326, *ev), 5.0, zone)          # la casa del telaio
-    pl.put("loom", -89.5, 320.0, 70, 1.6, zone)
-    pl.scatter("house_a", 6, ev, 17, 50, 5.6, zone, face=ev)
-    pl.scatter("house_b", 7, ev, 17, 50, 5.6, zone, face=ev)
-    pl.scatter("washing_line", 4, ev, 14, 50, 3.0, zone)
-    dress_houses(pl, zone)
-    pl.scatter("table_set", 4, ev, 12, 46, 2.6, zone)
-    pl.scatter("pot", 14, ev, 8, 30, 0.4, zone)
-    pl.scatter("basket", 7, ev, 8, 30, 0.4, zone)
-    pl.scatter("cart", 1, ev, 25, 66, 2.6, zone)
-    pl.scatter("pen", 2, ev, 44, 72, 8.0, zone)
-
-    # --- Villaggio Abitato (6.2)
-    lv, zone = LIVED_VILLAGE["c"], "lived_village"
-    pl.put("council_hall", -318, 98, facing(-318, 98, *lv), 11.0, zone)
-    pl.put("forge", -349, 54, facing(-349, 54, *lv), 6.0, zone)
-    pl.put("windmill", -262, 34, facing(-262, 34, *lv), 6.0, zone)
-    pl.put("well", lv[0] + 7, lv[1] - 9, 0, 2.0, zone)
-    pl.scatter("house_a", 4, lv, 18, 50, 5.6, zone, face=lv)
-    pl.scatter("house_b", 4, lv, 18, 50, 5.6, zone, face=lv)
-    pl.scatter("granary", 1, lv, 30, 64, 7.5, zone, face=lv)
-    pl.scatter("pen", 3, lv, 40, 72, 8.0, zone)
-    pl.scatter("washing_line", 4, lv, 14, 50, 3.0, zone)
-    dress_houses(pl, zone)
-    pl.scatter("table_set", 3, lv, 14, 50, 2.6, zone)
-    pl.scatter("trough", 4, lv, 25, 70, 1.6, zone)
-    pl.scatter("cart", 2, lv, 20, 66, 2.6, zone)
-    pl.scatter("pot", 10, lv, 8, 30, 0.4, zone)
-    pl.scatter("basket", 5, lv, 8, 30, 0.4, zone)
+    # --- Luoghi d'insieme: i due villaggi e il borgo sotto la rovina (gen_places.py)
+    ev, lv = EMPTY_VILLAGE["c"], LIVED_VILLAGE["c"]
+    places.empty_village(pl, near_road)
+    places.lived_village(pl, near_road)
+    places.hill_hamlet(pl, near_road)
 
     # --- Campi: solchi, recinti con varchi, covoni, spaventapasseri, cippi
     for f in FIELDS:
@@ -369,7 +450,7 @@ def place_objects():
         pl.scatter("hay_bale", 6, f["c"], far, far + 26, 0.8, zone)
         pl.scatter("plough", 1, f["c"], far, far + 12, 1.5, zone)
     for spot in [(-440, 80), (90, 305), (-215, 330)]:
-        pl.scatter("hay_shed", 1, spot, 0, 25, 8.0, "fields")
+        pl.scatter("barn", 1, spot, 0, 25, 8.0, "fields")
 
     # --- Strada d'ingresso
     zone = "entry_road"
@@ -386,7 +467,7 @@ def place_objects():
     pl.put("thorn_tree", 70, 190, 40, 3.0, zone, 2.0)
     pl.scatter("trough", 2, (125, 165), 48, 60, 1.6, zone)
     pl.scatter("pen", 1, (125, 165), 56, 80, 8.0, zone)
-    pl.scatter("hay_shed", 1, (125, 165), 60, 85, 8.0, zone)
+    pl.scatter("barn", 1, (125, 165), 60, 85, 8.0, zone)
     pl.scatter("haystack", 8, (125, 165), 50, 90, 1.3, zone)
     pl.scatter("thorn_tree", 3, (125, 165), 55, 95, 2.5, zone, s=(0.8, 1.5))
 
@@ -445,26 +526,56 @@ def place_objects():
         if pl.free(x, z, 1.2, road=False) and math.hypot(x - 207, z + 18) > 9:
             pl.put("boulder", x, z, rng.uniform(0, 360), 1.0, zone, rng.uniform(0.35, 1.0))
 
-    # --- Collina nord-ovest: la casa-torre in rovina
-    zone = "nw_hill"
-    pl.put("tower_ruin", -436, -388, facing(-436, -388, -430, -360), 9.0, zone)
-    for cx, cz, yaw in [(-452, -366, 90), (-452, -378, 90), (-440, -356, 0), (-424, -357, 4), (-410, -372, 90), (-411, -386, 86)]:
-        pl.put("ruin_wall", cx, cz, yaw, 2.0, zone)
-    pl.scatter("rubble", 14, (-432, -376), 11, 34, 1.2, zone, s=(0.7, 1.6))
-    pl.scatter("thorn_tree", 3, (-432, -376), 30, 70, 2.5, zone, s=(0.9, 1.6))
+    pl.scatter("rubble", 10, NW_HILL["c"], 11, 27, 1.2, "nw_hill", s=(0.7, 1.4))
+    pl.scatter("thorn_tree", 3, NW_HILL["c"], 70, 100, 2.5, "nw_hill", s=(0.9, 1.6))
+
+    # --- Boschetti, filari, alberi lungo il torrente e attorno alle case
+    keep_open = [(a["center"], a["r"] + 6) for a in ARENAS.values()] + [(SKY_EDGE["c"], 60)]
+    def tree(x, z, zone, r, road=True):
+        if not pl.free(x, z, r, road) or any(math.hypot(x - c[0], z - c[1]) < k for c, k in keep_open):
+            return False
+        pl.put("tree_gold" if rng.random() < 0.3 else "tree_green", x, z, rng.uniform(0, 360), r, zone, rng.uniform(0.6, 1.15))
+        return True
+    for c, radius, count in GROVES:
+        for _ in range(count * 12):
+            if count == 0:
+                break
+            a, d = rng.uniform(0, 2 * math.pi), radius * math.sqrt(rng.random())
+            count -= tree(c[0] + d * math.cos(a), c[1] + d * math.sin(a), "grove", 2.6)
+    for a, b, step in ROWS:
+        n = int(math.hypot(b[0] - a[0], b[1] - a[1]) / step)
+        for i in range(n + 1):
+            tree(a[0] + (b[0] - a[0]) * i / n + rng.uniform(-0.8, 0.8), a[1] + (b[1] - a[1]) * i / n + rng.uniform(-0.8, 0.8), "row", 1.5)
+    for (x0, z0), (x1, z1) in zip(STREAM[:-1], STREAM[1:]):
+        for _ in range(max(1, int(math.hypot(x1 - x0, z1 - z0) / 14))):
+            t, side = rng.random(), rng.choice((-1, 1)) * rng.uniform(10, 24)
+            if -400 < z0 < 600 and rng.random() < 0.7:
+                tree(x0 + (x1 - x0) * t + side, z0 + (z1 - z0) * t, "dry_stream", 2.6)
+    for c, r0, r1, count in [(ev, 52, 84, 8), (lv, 54, 88, 9), ((-100, 128), 10, 30, 3), ((-195, 205), 8, 26, 2), ((-20, -46), 6, 16, 1)]:
+        for _ in range(count * 30):
+            if count == 0:
+                break
+            a, d = rng.uniform(0, 2 * math.pi), rng.uniform(r0, r1)
+            count -= tree(c[0] + d * math.cos(a), c[1] + d * math.sin(a), "village_trees", 2.6)
 
     # --- La pianura: alberi di spine, mulino sulla cresta, sassi
     pl.discs += [(*EMPTY_VILLAGE["c"], 60), (*LIVED_VILLAGE["c"], 60)]    # niente massi nelle piazze
-    pl.put("windmill", 20, 420, 200, 6.0, "plain")
+    pl.put("windmill_wood", 20, 420, 200, 6.0, "plain")
     pl.scatter("thorn_tree", 14, (0, 0), 120, 620, 2.5, "plain", s=(0.8, 1.7))
     pl.scatter("boulder", 60, (0, 0), 80, 640, 1.8, "plain", s=(0.4, 1.4))
+    for m in MESAS:                        # frane ai piedi dei tavolati
+        for _ in range(16):
+            a, k = rng.uniform(0, 2 * math.pi), rng.uniform(1.0, 1.3)
+            x, z = m["c"][0] + m["size"][0] * k * math.cos(a), m["c"][1] + m["size"][1] * k * math.sin(a)
+            if max(abs(x), abs(z)) < HALF - 20 and pl.free(x, z, 2.0):
+                pl.put("boulder", x, z, rng.uniform(0, 360), 2.0, "mesa", rng.uniform(1.0, 3.0))
     pl.scatter("rubble", 10, SCOOP["c"], 112, 140, 1.2, "scoop", s=(0.8, 1.8))
     return pl.items
 
 
 # raggio di terra battuta sotto gli edifici: niente erba dentro le case (m)
-TRODDEN = dict(house_a=4.6, house_b=4.8, council_hall=10.0, granary=6.4, granary_ruin=6.0, hay_shed=7.4, windmill=4.6,
-               forge=5.2, hut=3.8, watchtower=3.0, tower_ruin=9.0, pen=6.5, table_set=2.0, well=2.6)
+TRODDEN = dict({k: round(max(abs(v) for v in f) + 0.9, 1) for k, f in places.FOOT.items()},
+               watchtower=3.0, hut=4.6, granary_ruin=4.4, pen=6.5, table_set=2.0, well=2.6)
 
 
 # --------------------------------------------------------------- verifiche
@@ -523,7 +634,7 @@ def draw_map(h, items, path):
         (x, z), r = P(a["center"]), a["r"]
         dr.ellipse((x - r, z - r, x + r, z + r), outline="#c0392b", width=2)
     for it in items:
-        r = dict(council_hall=8, tower_ruin=7, windmill=5, house_a=4, house_b=4, granary=5, granary_ruin=5, hay_shed=5).get(it["k"], 1.5)
+        r = 4 if it["k"] in places.FOOT else 1.5
         x, z = P((it["x"], it["z"]))
         dr.rectangle((x - r, z - r, x + r, z + r), fill="#3b2a1c")
     for p in POIS:
@@ -538,9 +649,13 @@ def main():
     ap.add_argument("--out", default=HERE)
     ap.add_argument("--install", action="store_true")
     a = ap.parse_args()
+    items = place_objects()
+    problems = places.check(items, near_road)
+    if problems:
+        raise SystemExit("pianta da correggere:\n  " + "\n  ".join(problems))
     h = build_height()
     crit = critical_path()
-    items = place_objects()
+    seat_walls(items, h)
     worst, where = poi_coverage(crit)
     pois = [dict(p, y=round(sample_height(h, p["x"], p["z"]), 2)) for p in POIS]
     data = dict(
@@ -549,8 +664,9 @@ def main():
                      r16_file="hollow_plains_height.r16", import_position=[-HALF, 0, -HALF], water_level_y=None),
         stream=dict(name="Dry Stream", width_m=11, pts=[list(p) for p in STREAM]),
         fields=[dict(id=f["id"], c=list(f["c"]), size=list(f["size"]), yaw=f["yaw"]) for f in FIELDS],
-        villages=[dict(id="empty_village", c=list(EMPTY_VILLAGE["c"]), r=26), dict(id="lived_village", c=list(LIVED_VILLAGE["c"]), r=24)],
-        trodden=[[i["x"], i["z"], TRODDEN[i["k"]]] for i in items if i["k"] in TRODDEN],
+        villages=[dict(id="empty_village", c=list(EMPTY_VILLAGE["c"]), r=26), dict(id="lived_village", c=list(LIVED_VILLAGE["c"]), r=10)],
+        trodden=[[i["x"], i["z"], round(TRODDEN[i["k"]] * i.get("s", 1.0), 1)] for i in items if i["k"] in TRODDEN],
+        paved=[dict(layer=p["layer"], poly=[[round(c, 1) for c in q] for q in p["poly"]]) for p in places.PAVED],
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=[], arenas=ARENAS,
         critical_path=crit, critical_path_total_m=sum(c["length_m"] for c in crit),
@@ -560,6 +676,9 @@ def main():
     for out in outs:
         os.makedirs(out, exist_ok=True)
     draw_map(h, items, os.path.join(a.out, "hollow_plains_map.png"))
+    tint, zones = build_zones(items)
+    save_map(tint, 2, os.path.join(outs[-1], "hollow_plains_tint.png"))
+    save_map(zones, 4, os.path.join(outs[-1], "hollow_plains_zones.png"))
     r16 = np.clip(np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535), 0, 65535).astype("<u2")
     r16.tofile(os.path.join(outs[-1], "hollow_plains_height.r16"))
     # una riga per oggetto: i diff restano leggibili

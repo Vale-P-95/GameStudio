@@ -5,15 +5,21 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
+#include "res://assets/art/shaders/wind.gdshaderinc"
+// Seconds of the water clock, shared with WaterWaves on the CPU so boats ride these waves.
+global uniform float water_time;
+// 0 keeps the surface flat (rivers), 1 is the lake swell.
+uniform float wave_height = 0.0;
+
 uniform vec3 deep_color : source_color = vec3(0.31, 0.42, 0.4);
 uniform vec3 shallow_color : source_color = vec3(0.56, 0.68, 0.64);
 uniform vec3 foam_color : source_color = vec3(0.87, 0.91, 0.89);
 // Metres of water over which the colour goes from shallow to deep.
 uniform float depth_fade = 1.5;
-uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.55;
+uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.72;
 uniform float alpha_deep : hint_range(0.0, 1.0) = 0.94;
 // Width of the foam strip on the shore (m) and how many painted bands it has.
-uniform float foam_distance = 0.45;
+uniform float foam_distance = 0.25;
 uniform float foam_bands = 2.0;
 uniform float foam_speed = 0.12;
 
@@ -22,19 +28,38 @@ uniform sampler2D normal_b : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform float wave_scale = 0.045;
 uniform vec2 wave_dir_a = vec2(0.012, 0.006);
 uniform vec2 wave_dir_b = vec2(-0.007, 0.01);
-uniform float wave_strength : hint_range(0.0, 1.0) = 0.25;
-uniform float roughness : hint_range(0.0, 1.0) = 0.25;
+uniform float wave_strength : hint_range(0.0, 1.0) = 0.4;
+uniform float roughness : hint_range(0.0, 1.0) = 0.12;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
 uniform float fresnel_power = 4.0;
-uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.2;
+uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.3;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 
 varying vec2 world_xz;
 
+// The same three waves as WaterWaves (src/levels/atmosphere/water_waves.gd).
+void add_wave(vec2 p, float angle, float length_m, float amp, inout float h, inout vec2 grad) {
+	vec2 base = normalize(wind_field.xy + vec2(0.0001));
+	vec2 d = vec2(base.x * cos(angle) - base.y * sin(angle), base.x * sin(angle) + base.y * cos(angle));
+	float k = 6.2831853 / length_m;
+	float phase = k * dot(d, p) - sqrt(9.81 * k) * water_time;
+	float a = amp * wind_field.z;
+	h += a * sin(phase);
+	grad += d * (a * k * cos(phase));
+}
+
 void vertex() {
-	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_xz = world.xz;
+	float h = 0.0;
+	vec2 grad = vec2(0.0);
+	add_wave(world.xz, 0.0, 22.0, 0.05, h, grad);
+	add_wave(world.xz, 0.9, 14.0, 0.035, h, grad);
+	add_wave(world.xz, -1.2, 8.0, 0.015, h, grad);
+	VERTEX.y += h * wave_height;
+	NORMAL = normalize(vec3(-grad.x * wave_height, 1.0, -grad.y * wave_height));
 }
 
 void fragment() {
@@ -61,10 +86,10 @@ void fragment() {
 	col = mix(col, foam_color, foam);
 
 	vec2 uv = world_xz * wave_scale;
-	vec3 na = texture(normal_a, uv + wave_dir_a * TIME).rgb;
-	vec3 nb = texture(normal_b, uv * 1.7 + wave_dir_b * TIME).rgb;
+	vec3 na = texture(normal_a, uv + wind_field.xy * length(wave_dir_a) * TIME).rgb;
+	vec3 nb = texture(normal_b, uv * 1.7 + vec2(-wind_field.y, wind_field.x) * length(wave_dir_b) * TIME).rgb;
 	NORMAL_MAP = normalize(mix(na, nb, 0.5));
-	NORMAL_MAP_DEPTH = wave_strength;
+	NORMAL_MAP_DEPTH = wave_strength * clamp(wind_field.z, 0.5, 1.8);
 
 	ALBEDO = col;
 	ROUGHNESS = mix(roughness, 1.0, foam);

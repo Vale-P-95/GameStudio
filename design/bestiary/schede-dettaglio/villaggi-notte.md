@@ -1,6 +1,6 @@
 # Schede di dettaglio: villaggi, strade e notte (creature senza terra assegnata)
 
-Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md` (sezione "Villaggi, strade e notte"). Queste dieci creature **non hanno ancora una terra nella trama**: nessuna è collocata in una delle sette terre di `design/art/art-direction.md` né in `design/narrative/regioni-e-creature.md`. Per questo le schede non danno ruoli di trama. Ogni creatura usa l'ambiente che le dà il bestiario, con una palette propria coerente con lo stile (saturazione media per l'ambiente, più piena solo sulla creatura). Quasi tutte vivono di notte: il blu notte è condiviso e cambia solo la luce calda o fredda che le accompagna. Quando la trama le assegnerà una terra, la palette andrà riallineata a quella della terra (Scrivenhold, con la sua notte di lampioni, è la più vicina).
+Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md` (sezione "Villaggi, strade e notte"). Queste undici creature **non hanno ancora una terra nella trama**: nessuna è collocata in una delle sette terre di `design/art/art-direction.md` né in `design/narrative/regioni-e-creature.md`. Per questo le schede non danno ruoli di trama. Ogni creatura usa l'ambiente che le dà il bestiario, con una palette propria coerente con lo stile (saturazione media per l'ambiente, più piena solo sulla creatura). Quasi tutte vivono di notte: il blu notte è condiviso e cambia solo la luce calda o fredda che le accompagna. Quando la trama le assegnerà una terra, la palette andrà riallineata a quella della terra (Scrivenhold, con la sua notte di lampioni, è la più vicina).
 
 Regola di leggibilità per le creature che separano testa o busto dal corpo (Krasue, Manananggal, Penanggalan): niente gore. Gli organi sono forme stilizzate, opache e scure (prugna, bordeaux spento, bruno), con contorni morbidi e un leggero bagliore sul bordo. Si leggono come sagome, mai bagnati, mai sangue, mai carne aperta.
 
@@ -8,6 +8,7 @@ Palette per ambiente (ipotesi mie, vedi Note):
 - **Villaggi notturni tra foreste e palmeti** (Adze): blu notte `#1C2B3A`, verde palma `#2F4A3A`, terra rossa `#8A4E34`, luce di lucciola `#E4EC8A`.
 - **Sala del giudizio nel mondo dei morti** (Ammit): ombra calda `#2A2420`, arenaria `#B79A72`, oro pallido `#C9A654`, blu profondo `#2E4A7A`, piuma bianca `#F0EBDD`.
 - **Interno di una casa di villaggio, di notte** (Kikimora): legno scuro `#4A3828`, brace della stufa `#D9783A`, intonaco `#CFC2A8`, blu notte `#1E2A44`.
+- **Strade tra le siepi al crepuscolo** (Leprecauno): blu notte `#1E2A44`, siepe `#3E5A3A`, pietra `#8E8A82`, lanterna `#F0A93C`.
 - **Villaggi, campi e recinti di notte** (Krasue): blu notte `#1A2438`, verde di campo scuro `#3A5A3A`, fuoco fatuo `#B8E0C8`, siepe di spine `#4A3A2A`.
 - **Tetti del villaggio sotto la luna** (Manananggal): blu notte `#1C2236`, paglia dei tetti `#8A7458`, luna `#D9DDE6`, ombra viola `#4A3A5A`.
 - **Porte e viali processionali di una città** (Mušḫuššu): azzurro smalto `#2F6FA8`, mattone giallo `#D9B25A`, cielo caldo `#E8DCC0`, oro `#E2B43C`.
@@ -118,6 +119,34 @@ Palette per ambiente (ipotesi mie, vedi Note):
 | "It glows faintly, like a marsh light." | seen | Osservare: un fuoco fatuo dove non c'è palude | Ascoltare: i contadini che non escono dopo il tramonto |
 | "Its body waits, headless, in a house. It must return before dawn." | heard | Ascoltare: un racconto del villaggio sulla vicina che dorme troppo | Dedurre: una porta sbarrata di notte + la luce che vola verso quella casa all'alba |
 | "Thorn hedges and guard dogs keep it away." | heard | Ascoltare: un allevatore che pianta spine intorno al recinto | Combattere: impigliarla nelle spine scrive la riga come colpo del racconto |
+
+---
+
+### Leprecauno
+*Ambigua · Pact (commercio) · piccola, circa 90 cm, poco sopra la vita di Wren (1,70 m)*
+
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, clean thin sepia ink outline `#4A3021`, muted-to-medium saturation. A solitary fairy shoemaker turned travelling merchant, 90 cm tall, about three and a half heads tall, a human of 1.7 m standing beside him for scale; a withered, wiry, slightly hunched little old man with a big head, big ears and big clever hands; sly, proud, sharp, not cute and not a clown. Silhouette in one phrase: a cocked hat, a red coat and a chest of drawers with legs. Face: weathered nut-brown skin `#B98260` with deep smile wrinkles, long bent nose, high cheekbones, one crooked corner of the mouth; large round eyes, bright gold-green iris `#C9A93A`, as bright as a frog's eyes; short iron-grey hair `#8E8A82` swept back, thick eyebrows, one short pointed grey tuft under the chin. Clothes: brick-red wool coat `#A33A2C` to the knees with old-gold braid; signature trait: rows of flat gold coins `#D9A441` instead of buttons; dark-brown leather cobbler's apron `#5B3B26` with a small hammer in the pocket; ochre stockings `#B8975A`; one polished black shoe with a square brass buckle on the left foot, only a darned stocking on the right; small dark-brown three-cornered hat `#3E2C22`. On his back a wooden chest of little drawers `#8A5A34` with brass knobs, a rolled cloth on top, a shoe hanging at the side. Pose: seated on a low stone wall with a drawer open, one eyebrow raised, a coin between two fingers. Setting: a hedge-lined country road at dusk, soft gold light from a small lantern `#F0A93C`, night blue `#1E2A44` behind. Full body, three-quarter front view, camera at his eye height, 50 mm lens, centred. Original design, no green clothing, no shamrock, no pot of gold, no pipe, no red beard, no text, no logos, not resembling any existing mascot, film or game character.
+
+**Comportamento nel mondo.** Gira da solo per tutte le terre e si ferma ai bordi delle strade, dove si sente il suo martello. Quando Wren lo vede, cerca subito di sviare il suo sguardo. Se non ci riesce, sospira, posa la cassettiera e apre bottega. Non inganna mai sul prezzo: inganna su tutto quello che non gli si chiede.
+
+**Combattimento o prova.** Pact, in forma di prova di sguardo e poi di commercio.
+- Via principale: seguire il battito del martello e tenerlo al centro della vista mentre ci si avvicina. A pochi passi si arrende e il banco si apre.
+- Distrazioni: indica alle spalle di Wren, fa cadere un cassetto, grida un nome (tell: alza il sopracciglio un attimo prima). Se Wren si volta, sparisce e lo si ritrova altrove il giorno dopo.
+- Commercio: materiali delle terre già visitate, borse del kit, qualche ricetta di innesto. Si paga nelle stesse monete di sempre, ai prezzi di `design/mechanics/armi-oggetti-valuta.md` §8; compra i materiali al 25%. Scorte fisse e limitate.
+- Se Wren lo colpisce: sparisce e i prezzi non cambiano, ma per qualche giorno si sente solo il martello.
+- Nessuna parte rompibile: non è un nemico.
+
+**Pagina.**
+- As found: "Thief. Has gold."
+
+| Riga (EN) | Tipo | Via 1 | Via 2 |
+| --- | --- | --- | --- |
+| "A small old man in a red coat, with coins for buttons and one shoe." | seen | Osservare: da vicino, mentre lavora | Dedurre: impronte di una scarpa sola e di una calza |
+| "You hear his hammer before you see him." | heard | Ascoltare: il battito dietro la siepe | Osservare: chiodini e ritagli di cuoio lungo il muretto |
+| "He cannot vanish while you look at him." | seen | Osservare: tenere lo sguardo fino al banco | Ascoltare: il contadino che si voltò un attimo |
+| "He never lies. He lets you misunderstand." | heard | Ascoltare: la storia del nastro rosso | Dedurre: un campo intero con un nastro su ogni pianta |
+
+**Note.** Non ha una terra assegnata: è itinerante. La cassettiera e i bottoni fatti di monete sono nostra invenzione; la scarpa sola viene da un'etimologia popolare del nome. L'oro è il suo carattere, non una seconda valuta (D-021). Niente costume verde e niente parodia (D-014). Ruolo in `design/mechanics/creature-di-contorno.md`.
 
 ---
 
