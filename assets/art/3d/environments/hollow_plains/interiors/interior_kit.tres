@@ -1,23 +1,26 @@
-[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+[gd_resource type="ShaderMaterial" load_steps=10 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_village_kit/hp_village_kit_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_house_kit_normal.png" id="2_normal"]
-[ext_resource type="Shader" path="res://assets/art/shaders/ink_outline.gdshader" id="3_ink"]
+[ext_resource type="Shader" path="res://assets/art/shaders/interior_kit.gdshader" id="1_kit"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_village_kit/hp_village_kit_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_house_kit_relief.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/interiors/interior_wear_noise.png" id="4_noise"]
+[ext_resource type="Shader" path="res://assets/art/shaders/interior_ink.gdshader" id="5_ink"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_house_kit_orm.png" id="6_orm"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_albedo.png" id="7_ga"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_normal.png" id="8_gn"]
 
 [sub_resource type="ShaderMaterial" id="ink"]
-shader = ExtResource("3_ink")
-shader_parameter/width = 0.0035
-shader_parameter/distance_gain = 0.001
-shader_parameter/max_width = 0.012
+shader = ExtResource("5_ink")
+shader_parameter/screen_width = 0.0011
+shader_parameter/max_width = 0.01
 
 [resource]
 resource_name = "M_HP_InteriorKit"
 next_pass = SubResource("ink")
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("1_albedo")
-metallic_specular = 0.3
-roughness = 0.88
-normal_enabled = true
-normal_scale = 0.8
-normal_texture = ExtResource("2_normal")
-texture_filter = 5
+shader = ExtResource("1_kit")
+shader_parameter/albedo_atlas = ExtResource("2_albedo")
+shader_parameter/normal_atlas = ExtResource("3_normal")
+shader_parameter/wear_noise = ExtResource("4_noise")
+shader_parameter/orm_atlas = ExtResource("6_orm")
+shader_parameter/grain_albedo = ExtResource("7_ga")
+shader_parameter/grain_normal = ExtResource("8_gn")
