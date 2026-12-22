@@ -270,7 +270,7 @@ func _draw_slot(slot: int, at: Vector2) -> void:
 		draw_texture_rect(tool.icon, rect, false, Color(1, 1, 1, ink.a))
 	else:
 		_draw_glyph(glyph_for(tool), icon_centre, icon_size * 0.95, ink)
-	_draw_tally(at + Vector2(0.0, r * 0.62), charges, tool.charges_per_rest, ink)
+	_draw_tally(at + Vector2(0.0, r * 0.62), charges, belt.max_charges(slot), ink)
 
 
 ## Tally marks: one stroke per charge left, spent ones faint, every fifth

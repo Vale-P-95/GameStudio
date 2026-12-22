@@ -8,6 +8,7 @@ script = ExtResource("1_tool")
 id = &"smoke"
 display_name = "Smoke"
 hand_model = ExtResource("2_model")
+consumable_id = &"smoke_pouch"
 kind = 1
 charges_per_rest = 2
 gesture_time = 1.0

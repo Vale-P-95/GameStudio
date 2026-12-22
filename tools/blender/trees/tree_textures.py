@@ -1,0 +1,228 @@
+"""Painted textures of the trees: a 2x2 atlas of leaf sprays and a tileable bark.
+
+Usage: python tree_textures.py <species> <out_dir>
+The look follows the Hollow Plains concepts (assets/art/concept/environments/): each leaf has a
+light side, a shaded side, a midrib and a thin sepia edge, so the ink line of the art direction
+is drawn on the leaf instead of around a solid crown. Everything is seeded.
+"""
+
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+INK = (74, 48, 33)
+ATLAS = 2048
+CELL = ATLAS // 2
+SUPER = 2
+
+SPECIES = {
+    "oak": {
+        "leaf": "lobed", "leaf_len": 0.128, "leaf_wide": 0.6, "twigs": 8, "per_twig": 16,
+        "shade": (74, 78, 58), "mid": (122, 122, 70), "light": (176, 160, 88), "glow": (214, 190, 116),
+        "bark": [(70, 52, 48), (112, 84, 66), (150, 116, 86), (188, 152, 112)], "bark_ridges": 9,
+    },
+    # Bushes: many small leaves, pale enough to be tinted green, gold or heather by the level.
+    "shrub": {
+        "leaf": "round", "leaf_len": 0.074, "leaf_wide": 0.46, "twigs": 9, "per_twig": 30,
+        "shade": (70, 78, 62), "mid": (116, 124, 78), "light": (172, 168, 100), "glow": (212, 200, 134),
+        "bark": [(70, 52, 48), (112, 84, 66), (150, 116, 86), (188, 152, 112)], "bark_ridges": 9,
+    },
+    "alder": {
+        "leaf": "round", "leaf_len": 0.115, "leaf_wide": 0.8, "twigs": 8, "per_twig": 15,
+        "shade": (48, 74, 56), "mid": (88, 118, 72), "light": (142, 160, 92), "glow": (186, 194, 118),
+        "bark": [(58, 54, 52), (92, 84, 74), (128, 116, 98), (164, 150, 126)], "bark_ridges": 7,
+    },
+    "cedar": {
+        "leaf": "needle", "leaf_len": 0.075, "leaf_wide": 0.2, "twigs": 13, "per_twig": 46,
+        "shade": (26, 50, 44), "mid": (46, 80, 56), "light": (88, 118, 68), "glow": (132, 150, 84),
+        "bark": [(66, 32, 28), (112, 54, 40), (150, 78, 54), (184, 110, 78)], "bark_ridges": 12,
+    },
+}
+
+
+def lerp(a, b, t):
+    return tuple(int(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def leaf_outline(kind, length, wide, steps=22):
+    """Half widths along a leaf that lies on +x from 0 to `length`."""
+    half = []
+    for i in range(steps + 1):
+        t = i / steps
+        if kind == "lobed":
+            body = math.sin(math.pi * min(1.0, t * 0.94 + 0.05)) ** 0.8 * (0.62 + 0.5 * t)
+            width = body * (0.80 + 0.26 * math.cos(t * math.tau * 3.4 + 2.6))
+        elif kind == "round":
+            width = math.sin(math.pi * t ** 0.85) ** 0.62
+        else:
+            width = math.sin(math.pi * min(1.0, t + 0.08)) ** 0.5
+        half.append((t * length, max(0.0, width) * length * wide * 0.5))
+    return half
+
+
+def draw_leaf(draw, spec, at, angle, length, tone, rng):
+    kind = spec["leaf"]
+    outline = leaf_outline(kind, length, spec["leaf_wide"])
+    cos, sin = math.cos(angle), math.sin(angle)
+    curl = rng.uniform(-0.25, 0.25) / max(length, 1)
+
+    def place(x, y):
+        y += curl * x * x
+        return (at[0] + x * cos - y * sin, at[1] + x * sin + y * cos)
+
+    upper = [place(x, w) for x, w in outline]
+    lower = [place(x, -w) for x, w in outline]
+    ramp = [spec["shade"], spec["mid"], spec["light"], spec["glow"]]
+    pos = min(max(tone, 0.0), 0.999) * 3
+    base = lerp(ramp[int(pos)], ramp[int(pos) + 1], pos % 1)
+    dark = lerp(base, spec["shade"], 0.38)
+    # The half that looks at the sky (smaller y in the picture) is the light one.
+    sunny, shady = (lower, upper) if cos >= 0 else (upper, lower)
+    rib = [place(x, 0) for x, _ in outline]
+    draw.polygon(sunny + rib[::-1], fill=base + (255,))
+    draw.polygon(shady + rib[::-1], fill=dark + (255,))
+    edge = lerp(INK, spec["shade"], 0.35) + (255,)
+    if kind == "needle":
+        return
+    draw.line(upper + lower[::-1] + upper[:1], fill=edge, width=max(2, int(length * 0.022)))
+    draw.line(rib[: int(len(rib) * 0.86)], fill=lerp(dark, INK, 0.3) + (255,), width=max(1, int(length * 0.016)))
+
+
+def draw_spray(spec, rng, size):
+    """One spray: twigs leave the bottom centre and carry leaves, back ones first and darker."""
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    root = (size * 0.5, size * 0.97)
+    leaves = []
+    twigs = spec["twigs"]
+    for i in range(twigs):
+        side = (i + 0.5) / twigs * 2 - 1
+        angle = -math.pi / 2 + side * 0.98 + rng.normal(0, 0.06)
+        reach = size * (0.82 - 0.36 * abs(side) ** 1.5) * rng.uniform(0.86, 1.0)
+        bend = side * 0.3 + rng.normal(0, 0.14)
+        points = []
+        x, y = root
+        steps = 18
+        for s in range(steps + 1):
+            points.append((x, y))
+            a = angle + bend * (s / steps) ** 1.5
+            x += math.cos(a) * reach / steps
+            y += math.sin(a) * reach / steps
+        for a, b, s in zip(points, points[1:], range(steps)):
+            draw.line([a, b], fill=lerp(INK, spec["bark"][1], 0.45) + (255,),
+                      width=max(2, int(size * 0.011 * (1 - s / steps * 0.75))))
+        count = spec["per_twig"]
+        for k in range(count):
+            t = 0.22 + 0.78 * (k + rng.uniform(0, 0.6)) / count
+            idx = min(steps - 1, int(t * steps))
+            p, q = points[idx], points[idx + 1]
+            along = math.atan2(q[1] - p[1], q[0] - p[0])
+            flip = 1 if k % 2 else -1
+            spread = rng.uniform(0.45, 1.1) if spec["leaf"] != "needle" else rng.uniform(0.35, 0.75)
+            tip = k >= count - 1
+            leaf_angle = along + (0 if tip else flip * spread)
+            length = size * spec["leaf_len"] * rng.uniform(0.72, 1.15)
+            height = 1 - p[1] / size
+            tone = 0.12 + 0.72 * height + rng.normal(0, 0.13) - 0.12 * abs(side)
+            depth = rng.random() + 0.5 * height
+            leaves.append((depth, p, leaf_angle, length, tone * (0.55 + 0.45 * min(1, depth))))
+    leaves.sort(key=lambda item: item[0])
+    for _, p, angle, length, tone in leaves:
+        draw_leaf(draw, spec, p, angle, length, tone, rng)
+    return image
+
+
+def dilate(rgba, passes=24):
+    """Pushes the leaf colour under the transparent pixels, so mipmaps get no dark halo."""
+    rgb = rgba[..., :3].astype(np.float32)
+    known = (rgba[..., 3] > 8).astype(np.float32)
+    small = Image.fromarray(rgba)
+    base = np.zeros_like(rgb)
+    weight = np.zeros(known.shape, np.float32)
+    for radius in (3, 9, 27, 81):
+        w = np.asarray(Image.fromarray((known * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(radius)), np.float32) / 255
+        layers = [np.asarray(Image.fromarray((rgb[..., c] * known).astype(np.uint8)).filter(ImageFilter.BoxBlur(radius)), np.float32) for c in range(3)]
+        fill = np.stack(layers, -1) / np.maximum(w, 1e-3)[..., None]
+        take = (weight == 0) & (w > 0.02)
+        base[take] = fill[take]
+        weight[take] = 1
+    base[weight == 0] = rgb[known > 0].mean(0)
+    out = np.where(known[..., None] > 0, rgb, np.clip(base, 0, 255))
+    return np.dstack([out.astype(np.uint8), rgba[..., 3]])
+
+
+def leaf_atlas(name, spec):
+    atlas = Image.new("RGBA", (ATLAS, ATLAS), (0, 0, 0, 0))
+    for i in range(4):
+        rng = np.random.default_rng(100 + i)
+        spray = draw_spray(spec, rng, CELL * SUPER).resize((CELL, CELL), Image.LANCZOS)
+        atlas.paste(spray, ((i % 2) * CELL, (i // 2) * CELL))
+    return Image.fromarray(dilate(np.asarray(atlas)))
+
+
+def tile_noise(shape, cells, rng):
+    """Smooth value noise that repeats on both sides. `cells` = (rows, columns)."""
+    grid = rng.random(cells).astype(np.float32)
+    ys = np.linspace(0, cells[0], shape[0], endpoint=False)
+    xs = np.linspace(0, cells[1], shape[1], endpoint=False)
+    y0, x0 = ys.astype(int), xs.astype(int)
+    fy, fx = ys - y0, xs - x0
+    fy, fx = (fy * fy * (3 - 2 * fy))[:, None], (fx * fx * (3 - 2 * fx))[None]
+    y1, x1 = (y0 + 1) % cells[0], (x0 + 1) % cells[1]
+    top = grid[np.ix_(y0, x0)] * (1 - fx) + grid[np.ix_(y0, x1)] * fx
+    low = grid[np.ix_(y1, x0)] * (1 - fx) + grid[np.ix_(y1, x1)] * fx
+    return top * (1 - fy) + low * fy
+
+
+def bark(spec):
+    """Long ridges that split and join, in four painted tones, with ink in the cracks."""
+    rng = np.random.default_rng(7)
+    h, w = 2048, 1024
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    warp = (tile_noise((h, w), (3, 3), rng) - 0.5) * 0.13 + (tile_noise((h, w), (11, 7), rng) - 0.5) * 0.055
+    u = xs / w + warp
+    ridges = spec["bark_ridges"]
+    saw = np.abs(((u * ridges) % 1.0) - 0.5) * 2
+    split = np.abs((((u + 0.16 * (tile_noise((h, w), (7, 4), rng) - 0.5)) * ridges * 1.0 + 0.5) % 1.0) - 0.5) * 2
+    height = 1 - np.maximum(saw ** 5, 0.85 * split ** 9)
+    # Cross cracks cut the ridges into plates.
+    plates = np.abs(((ys / h * 6 + 1.6 * (tile_noise((h, w), (6, ridges), rng))) % 1.0) - 0.5) * 2
+    height *= 1 - 0.4 * np.clip((plates - 0.93) / 0.07, 0, 1)
+    fibre = tile_noise((h, w), (24, 110), rng) * 0.6 + tile_noise((h, w), (60, 220), rng) * 0.4
+    height = np.clip(height * (0.80 + 0.28 * fibre), 0, 1)
+    wash = tile_noise((h, w), (4, 3), rng)
+    light = np.clip(height * 0.78 + (fibre - 0.5) * 0.34 + (wash - 0.5) * 0.36, 0, 1)
+    # Soft steps between the tones: brush marks, not a gradient.
+    steps = light * 3
+    whole = np.clip(np.floor(steps), 0, 2).astype(int)
+    part = np.clip((steps - whole - 0.5) * 2.2 + 0.5, 0, 1)[..., None]
+    tones = np.array(spec["bark"], np.float32)
+    colour = tones[whole] * (1 - part) + tones[whole + 1] * part
+    ink = np.clip((0.22 - height) / 0.20, 0, 1)[..., None] * 0.62
+    colour = colour * (1 - ink) + np.array(INK, np.float32) * ink
+    violet = np.clip(wash - 0.55, 0, 1)[..., None]
+    colour = colour * (1 - violet * 0.5) + colour * np.array([0.90, 0.88, 1.12], np.float32) * violet * 0.5
+    soft = np.asarray(Image.fromarray((height * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), np.float32) / 255
+    dx = np.roll(soft, -1, 1) - np.roll(soft, 1, 1)
+    dy = np.roll(soft, -1, 0) - np.roll(soft, 1, 0)
+    normal = np.dstack([-dx * 7, dy * 7, np.ones_like(dx)])
+    normal /= np.linalg.norm(normal, axis=2, keepdims=True)
+    return (Image.fromarray(np.clip(colour, 0, 255).astype(np.uint8)),
+            Image.fromarray(((normal * 0.5 + 0.5) * 255).astype(np.uint8)))
+
+
+def main():
+    name, out = sys.argv[1], Path(sys.argv[2])
+    out.mkdir(parents=True, exist_ok=True)
+    spec = SPECIES[name]
+    leaf_atlas(name, spec).save(out / f"tree_{name}_leaves.png")
+    colour, normal = bark(spec)
+    colour.save(out / f"tree_{name}_bark.png")
+    normal.save(out / f"tree_{name}_bark_normal.png")
+
+
+if __name__ == "__main__":
+    main()

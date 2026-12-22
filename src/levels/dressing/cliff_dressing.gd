@@ -1,0 +1,255 @@
+## Dresses the steep banks of a land with modelled rock: faces with beds, joints and ledges on
+## the walls, broken blocks at their foot. It reads only the height of the ground, so the rock
+## follows by itself any hill, terrace or gorge the level gains later.
+class_name CliffDressing
+extends Node3D
+
+const DIR := "res://assets/art/3d/environments/rocks/"
+const SHADER := preload("res://assets/art/shaders/storybook_cliff.gdshader")
+const LAYER_WORLD := 1
+## Distance (m) at which each level of detail gives way to the next.
+const LOD_ENDS: Array[float] = [34.0, 95.0]
+## Step of the search for steep ground, and base of the slope measure (m).
+const SEARCH_STEP := 3.0
+const SLOPE_BASE := 3.0
+## Height of a face above its origin and depth of its top (m, at scale 1).
+const FACE_HEIGHT := 5.2
+const FACE_DEPTH := 3.0
+## Sizes used, so that the collision shapes are few and shared.
+const SIZES: Array[float] = [0.8, 1.05, 1.4]
+## A face comes this far out of the hill, so that it hides the ground behind it (m).
+const COME_OUT := 0.7
+## Side of the groups drawn together (m).
+const CELL := 64.0
+
+static var _meshes: Dictionary[String, Mesh] = {}
+
+var _spec: Dictionary = {}
+var _half := 0.0
+var _height_source: Callable
+var _material: ShaderMaterial
+var _shapes: Dictionary[String, Shape3D] = {}
+var _taken: Dictionary[Vector2i, Array] = {}
+var _clear: Dictionary[Vector2i, bool] = {}
+var _placed: Dictionary[String, int] = {}
+
+
+## `spec`: seed, faces and scree (names of models), min_slope (rise over run), spacing (m),
+## scree_spacing (m), clear (m kept free around paths and objects), visible_to (m), colours
+## (light, mid, dark, top). `height_at` is a Callable(x, z) -> float.
+func build(
+	spec: Dictionary,
+	patches: Dictionary,
+	layout: StillmereLayout,
+	terrain_size: float,
+	height_at: Callable
+) -> void:
+	_spec = spec
+	_half = terrain_size * 0.5 - SLOPE_BASE * 3.0
+	_height_source = height_at
+	_material = ShaderMaterial.new()
+	_material.shader = SHADER
+	for key: String in spec.get("colours", {}):
+		_material.set_shader_parameter("%s_color" % key, Color(spec["colours"][key]))
+	GroundPatches.apply(_material, patches)
+	_keep_clear(layout)
+	var groups: Dictionary[String, Array] = {}
+	_find_places(groups)
+	for key: String in groups:
+		_add_group(key, groups[key])
+	_taken.clear()
+	_clear.clear()
+
+
+## Pieces placed of a model ("cliff_a"), or of all of them with an empty name.
+func placed(model: String = "") -> int:
+	if model != "":
+		return _placed.get(model, 0)
+	var total := 0
+	for key in _placed:
+		total += _placed[key]
+	return total
+
+
+func _find_places(groups: Dictionary[String, Array]) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(_spec.get("seed", 1))
+	var steep := float(_spec["min_slope"])
+	var walls: Array[Vector3] = []
+	var feet: Array[Vector3] = []
+	var count := int(_half * 2.0 / SEARCH_STEP)
+	for i in count:
+		for j in count:
+			var x := -_half + (i + rng.randf()) * SEARCH_STEP
+			var z := -_half + (j + rng.randf()) * SEARCH_STEP
+			var rise := _rise(x, z)
+			var slope := rise.length()
+			if slope > steep:
+				walls.append(Vector3(x, slope, z))
+			elif slope > 0.04:
+				# The foot of a wall: gentle here, steep a few metres uphill.
+				var up := Vector2(x, z) + rise / slope * 5.0
+				if _rise(up.x, up.y).length() > steep:
+					feet.append(Vector3(x, slope, z))
+	_shuffle(walls, rng)
+	_shuffle(feet, rng)
+	var faces: Array = _spec["faces"]
+	for at in walls:
+		var size := SIZES[rng.randi() % SIZES.size()]
+		if _is_clear(at) and _take(at, float(_spec["spacing"]) * size):
+			var sink := maxf(0.4, FACE_HEIGHT - FACE_DEPTH * at.y) * size
+			_put(groups, String(faces[rng.randi() % faces.size()]), at, size, sink, rng)
+	_taken.clear()
+	var scree: Array = _spec["scree"]
+	for at in feet:
+		var size := SIZES[rng.randi() % SIZES.size()]
+		if _is_clear(at) and _take(at, float(_spec["scree_spacing"]) * size):
+			_put(groups, String(scree[rng.randi() % scree.size()]), at, size, 0.05, rng)
+
+
+## Uphill direction with the slope (rise over run) as its length.
+func _rise(x: float, z: float) -> Vector2:
+	var b := SLOPE_BASE
+	var east: float = _height_source.call(x + b, z)
+	var west: float = _height_source.call(x - b, z)
+	var south: float = _height_source.call(x, z + b)
+	var north: float = _height_source.call(x, z - b)
+	return Vector2(east - west, south - north) / (b * 2.0)
+
+
+## Adds a piece that turns its back to the hill, `sink` metres into the ground.
+func _put(
+	groups: Dictionary[String, Array],
+	model: String,
+	at: Vector3,
+	size: float,
+	sink: float,
+	rng: RandomNumberGenerator
+) -> void:
+	var rise := _rise(at.x, at.z)
+	var turn := atan2(-rise.x, -rise.y) + rng.randf_range(-0.16, 0.16)
+	var height: float = _height_source.call(at.x, at.z)
+	var basis := Basis(Vector3.UP, turn).scaled(Vector3.ONE * size)
+	var out := -rise.normalized() * (COME_OUT if at.y > float(_spec["min_slope"]) else 0.0)
+	var spot := Transform3D(basis, Vector3(at.x + out.x, height - sink, at.z + out.y))
+	var key := "%s_%d_%d" % [model, floori(at.x / CELL), floori(at.z / CELL)]
+	if not groups.has(key):
+		groups[key] = []
+	groups[key].append([model, size, spot])
+
+
+func _add_group(key: String, pieces: Array) -> void:
+	var model := String(pieces[0][0])
+	var mesh := mesh_of(model)
+	if mesh == null:
+		push_warning("CliffDressing: %s is not complete" % model)
+		return
+	var origin: Vector3 = (pieces[0][2] as Transform3D).origin
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = mesh
+	multi.instance_count = pieces.size()
+	var body := StaticBody3D.new()
+	body.name = "%s_body" % key
+	body.collision_layer = LAYER_WORLD
+	body.position = origin
+	for i in pieces.size():
+		var at: Transform3D = pieces[i][2]
+		at.origin -= origin
+		multi.set_instance_transform(i, at)
+		var part := CollisionShape3D.new()
+		part.shape = _shape_of(model, float(pieces[i][1]))
+		part.transform = at.orthonormalized()
+		body.add_child(part)
+	var instance := MultiMeshInstance3D.new()
+	instance.name = key
+	instance.position = origin
+	instance.multimesh = multi
+	instance.material_override = _material
+	instance.visibility_range_end = float(_spec.get("visible_to", 600.0))
+	add_child(instance)
+	add_child(body)
+	_placed[model] = placed(model) + pieces.size()
+
+
+## Mesh of a model with its levels of detail. Null when a file is missing.
+static func mesh_of(model: String) -> Mesh:
+	if _meshes.has(model):
+		return _meshes[model]
+	var levels: Array[Mesh] = []
+	for level in LOD_ENDS.size() + 1:
+		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
+		if source == null:
+			return null
+		levels.append(source)
+	var joined := ArrayMesh.new()
+	LodMesh.join(joined, levels, LOD_ENDS)
+	_meshes[model] = joined
+	return joined
+
+
+## Collision of a model at one of the SIZES, from its coarsest level.
+func _shape_of(model: String, size: float) -> Shape3D:
+	var key := "%s_%.2f" % [model, size]
+	if not _shapes.has(key):
+		var last := LOD_ENDS.size()
+		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, last])
+		var faces := source.get_faces()
+		for i in faces.size():
+			faces[i] *= size
+		var shape := ConcavePolygonShape3D.new()
+		shape.set_faces(faces)
+		_shapes[key] = shape
+	return _shapes[key]
+
+
+func _keep_clear(layout: StillmereLayout) -> void:
+	var margin := float(_spec.get("clear", 6.0))
+	var paths := layout.paths()
+	for key: String in paths:
+		var points: Array = paths[key]["pts"]
+		for i in points.size() - 1:
+			var a := Vector2(float(points[i][0]), float(points[i][1]))
+			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			var steps := maxi(1, int(a.distance_to(b) / 2.0))
+			for step in steps + 1:
+				_clear_disc(a.lerp(b, float(step) / steps), margin)
+	for item: Dictionary in layout.data.get("objects", []):
+		_clear_disc(Vector2(float(item["x"]), float(item["z"])), margin)
+
+
+func _clear_disc(center: Vector2, radius: float) -> void:
+	var reach := ceili(radius / 2.0)
+	var base := Vector2i((center / 2.0).floor())
+	for dx in range(-reach, reach + 1):
+		for dz in range(-reach, reach + 1):
+			if Vector2(dx, dz).length() * 2.0 <= radius:
+				_clear[base + Vector2i(dx, dz)] = true
+
+
+func _is_clear(at: Vector3) -> bool:
+	return not _clear.has(Vector2i(floori(at.x / 2.0), floori(at.z / 2.0)))
+
+
+## Takes the place when no other piece is nearer than `spacing`. The distance counts the
+## height too: on a tall wall the faces stack in rows.
+func _take(at: Vector3, spacing: float) -> bool:
+	var spot := Vector3(at.x, float(_height_source.call(at.x, at.z)), at.z)
+	var cell := Vector2i(floori(at.x / 8.0), floori(at.z / 8.0))
+	for dx in range(-1, 2):
+		for dz in range(-1, 2):
+			for other: Vector3 in _taken.get(cell + Vector2i(dx, dz), []):
+				if other.distance_to(spot) < spacing:
+					return false
+	if not _taken.has(cell):
+		_taken[cell] = []
+	_taken[cell].append(spot)
+	return true
+
+
+func _shuffle(list: Array[Vector3], rng: RandomNumberGenerator) -> void:
+	for i in range(list.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var kept := list[i]
+		list[i] = list[j]
+		list[j] = kept
