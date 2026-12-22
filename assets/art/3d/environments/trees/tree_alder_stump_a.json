@@ -1,0 +1,27 @@
+{
+ "name": "tree_alder_stump_a",
+ "recipe": "stump_alder",
+ "seed": 2,
+ "lods": [
+  {
+   "bark_tris": 680,
+   "cut_tris": 20,
+   "bytes": 50184
+  },
+  {
+   "bark_tris": 180,
+   "cut_tris": 9,
+   "bytes": 15864
+  },
+  {
+   "bark_tris": 96,
+   "cut_tris": 6,
+   "bytes": 10536
+  }
+ ],
+ "size_m": [
+  1.93,
+  1.79,
+  2.33
+ ]
+}

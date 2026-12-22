@@ -221,7 +221,7 @@ func _load() -> bool:
 ## Four cascades with blended seams: sharp near Wren, long across the valley.
 func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_blend_splits = true
+	sun.directional_shadow_blend_splits = false
 	# A short first cascade: crisp shadows of leaves and feet around Wren.
 	sun.directional_shadow_split_1 = 0.06
 	sun.directional_shadow_split_2 = 0.18

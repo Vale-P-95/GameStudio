@@ -44,5 +44,7 @@ static func join(joined: ArrayMesh, levels: Array[Mesh], ends: Array, part: Stri
 	arrays[Mesh.ARRAY_INDEX] = lists[0]
 	var lods := {}
 	for i in ends.size():
-		lods[float(ends[i]) * PIXEL_AT_ONE_METRE] = lists[i + 1]
+		# The engine refuses a level that is not lighter than the finest one.
+		if lists[i + 1].size() < lists[0].size():
+			lods[float(ends[i]) * PIXEL_AT_ONE_METRE] = lists[i + 1]
 	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods)

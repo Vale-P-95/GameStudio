@@ -28,6 +28,9 @@ uniform vec3 wall_light : source_color = vec3(0.7, 0.5, 0.35);
 uniform vec3 wall_mid : source_color = vec3(0.55, 0.38, 0.28);
 uniform vec3 wall_dark : source_color = vec3(0.4, 0.28, 0.24);
 uniform float wall_strength = 0.0;
+uniform vec3 shore_color : source_color = vec3(0.35, 0.28, 0.22);
+uniform float shore_reach = 0.0;
+uniform float shore_level = 0.0;
 uniform vec3 ground_shadow : source_color = vec3(0.62, 0.57, 0.76);
 uniform vec3 ground_mid : source_color = vec3(0.98, 0.95, 0.90);
 uniform vec3 ground_light = vec3(1.30, 1.24, 1.12);
@@ -68,6 +71,18 @@ const STORYBOOK_PAINT := """
 		swell += patch_noise(v_vertex.xz * 7.0) * 0.012 * smoothstep(30.0, 8.0, eye);
 		ALBEDO *= mix(1.0, 0.80 + 2.1 * swell, near * relief);
 		bump = (swell * relief - rut * 0.09) * near;
+	}
+	// The mud of the shore: a worn band over the water, dark and glossy at the edge.
+	if (shore_reach > 0.0) {
+		float ragged = (patch_noise(v_vertex.xz * 0.45) - 0.5) * 0.5;
+		ragged += (patch_noise(v_vertex.xz * 2.1) - 0.5) * 0.2;
+		float over = (v_vertex.y - shore_level) / shore_reach + ragged;
+		float mud = 1.0 - smoothstep(0.55, 1.0, over);
+		vec3 wet_mud = shore_color * (0.55 + 0.9 * grain);
+		ALBEDO = mix(ALBEDO, wet_mud, mud * 0.9);
+		float wet = 1.0 - smoothstep(0.0, 0.5, over);
+		ALBEDO *= 1.0 - 0.38 * wet;
+		roughness = mix(roughness, 0.42, wet);
 	}
 	// Steep banks show layered rock: beds that wave a little. The modelled faces of
 	// CliffDressing stand in front of it.
@@ -215,6 +230,11 @@ static func paint_storybook(
 		for i in 3:
 			mat.set_shader_param(["wall_light", "wall_mid", "wall_dark"][i], Color(wall[i]))
 		mat.set_shader_param("wall_strength", 1.0)
+	if spec.has("shore"):
+		var shore: Dictionary = spec["shore"]
+		mat.set_shader_param("shore_color", Color(shore["color"]))
+		mat.set_shader_param("shore_reach", float(shore["reach"]))
+		mat.set_shader_param("shore_level", float(shore.get("level", 0.0)))
 	mat.set_shader_param("road_map", ImageTexture.create_from_image(roads))
 	mat.set_shader_param("land_size", float(roads.get_width()))
 	var values := GroundPatches.values(patches)

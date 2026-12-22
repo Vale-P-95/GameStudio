@@ -1,0 +1,27 @@
+{
+ "name": "tree_cedar_stump_a",
+ "recipe": "stump",
+ "seed": 1,
+ "lods": [
+  {
+   "bark_tris": 440,
+   "cut_tris": 20,
+   "bytes": 16180
+  },
+  {
+   "bark_tris": 90,
+   "cut_tris": 9,
+   "bytes": 5876
+  },
+  {
+   "bark_tris": 36,
+   "cut_tris": 6,
+   "bytes": 4124
+  }
+ ],
+ "size_m": [
+  3.02,
+  2.96,
+  1.64
+ ]
+}
