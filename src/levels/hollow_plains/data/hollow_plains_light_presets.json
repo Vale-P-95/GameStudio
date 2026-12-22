@@ -1,15 +1,15 @@
 {
-"source": "art direction e concept di Hollow Plains: sole basso e dorato, foschia calda che schiarisce i piani lontani, nuvole color crema, ombre lunghe (richiesta di Valerio del 22/12/2026: spingere la resa). moment = ordine di giornata",
-"presets": {
- "plains_morning": {"sky_top": "#93B0C0", "sky_horizon": "#F8E2AE", "cloud_light": "#FFF3D6", "cloud_coverage": 0.46, "moment": 1, "light_color": "#FFCB7D", "energy": 0.66, "rot_x": -16, "rot_y": 55, "ambient_color": "#B9A993", "ambient_energy": 0.55, "fog_color": "#F1D7A4", "fog_density": 0.0018, "cloud_shade": "#D9B98C", "fog_aerial": 0.45, "fog_sun_scatter": 0.3},
- "plains_noon": {"sky_top": "#639AC8", "sky_horizon": "#E6DCC0", "cloud_light": "#FFF6E2", "cloud_coverage": 0.3, "moment": 2, "light_color": "#FFE9BC", "energy": 0.6, "rot_x": -52, "rot_y": 20, "ambient_color": "#BCB2A2", "ambient_energy": 0.6, "fog_color": "#EBDCB6", "fog_density": 0.0011, "cloud_shade": "#B9B4AC", "fog_aerial": 0.4, "fog_sun_scatter": 0.12},
- "plains_dust": {"sky_top": "#8E9CA0", "sky_horizon": "#DDBB8A", "cloud_light": "#F2DDB4", "cloud_coverage": 0.5, "moment": 3, "light_color": "#FFC57C", "energy": 0.6, "rot_x": -26, "rot_y": -60, "ambient_color": "#B8A894", "ambient_energy": 0.56, "fog_color": "#DDBB8A", "fog_density": 0.0022, "cloud_shade": "#BC9A70", "fog_aerial": 0.45, "fog_sun_scatter": 0.2},
- "plains_edge": {"sky_top": "#6A7A9C", "sky_horizon": "#E0A878", "cloud_light": "#F6CFA0", "cloud_coverage": 0.5, "moment": 4, "light_color": "#FFAA62", "energy": 0.66, "rot_x": -11, "rot_y": -75, "ambient_color": "#98889C", "ambient_energy": 0.55, "fog_color": "#D3A276", "fog_density": 0.0016, "cloud_shade": "#A87F78", "fog_aerial": 0.4, "fog_sun_scatter": 0.3},
- "plains_evening": {"sky_top": "#4E5C86", "sky_horizon": "#D99070", "cloud_light": "#EFB692", "cloud_coverage": 0.45, "moment": 5, "light_color": "#FF9458", "energy": 0.62, "rot_x": -5, "rot_y": -85, "ambient_color": "#7C7590", "ambient_energy": 0.58, "fog_color": "#A8848A", "fog_density": 0.0016, "cloud_shade": "#85708A", "fog_aerial": 0.35, "fog_sun_scatter": 0.3},
- "plains_night": {"sky_top": "#18213F", "sky_horizon": "#3A4670", "cloud_light": "#6A7299", "cloud_shade": "#232B48", "cloud_coverage": 0.3, "moment": 6, "light_color": "#A9BCE8", "energy": 0.28, "rot_x": -35, "rot_y": 0, "ambient_color": "#5A6590", "ambient_energy": 0.75, "fog_color": "#2E3858", "fog_density": 0.0014}
-},
-"scene_presets": {"c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust", "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"},
-"day_cycle": {
+ "source": "provvisorio: sole duro, ombre lunghe, cielo azzurro sopra e polveroso all'orizzonte, ombre viola fredde (concept del Villaggio Vuoto). Luci in ordine di giornata (moment), da rivedere con il thread di cielo e luce",
+ "presets": {
+  "plains_morning": {"sky_top": "#3F86CC", "sky_horizon": "#E6D2B4", "cloud_light": "#FFF0D2", "cloud_coverage": 0.34, "moment": 1, "light_color": "#FFD38E", "energy": 0.72, "rot_x": -20, "rot_y": 55, "ambient_color": "#8E90C0", "ambient_energy": 0.5, "fog_color": "#A6A4BE", "fog_density": 0.0003},
+  "plains_noon": {"sky_top": "#3A84D0", "sky_horizon": "#CFE0EA", "cloud_light": "#FFF8E8", "cloud_coverage": 0.32, "moment": 2, "light_color": "#FFF0D0", "energy": 0.7, "rot_x": -50, "rot_y": 20, "ambient_color": "#93A0C4", "ambient_energy": 0.5, "fog_color": "#A3B4CC", "fog_density": 0.00028},
+  "plains_dust": {"sky_top": "#6F8FAE", "sky_horizon": "#E4BC88", "cloud_light": "#F2DDB4", "cloud_coverage": 0.46, "moment": 3, "light_color": "#FFC47C", "energy": 0.7, "rot_x": -24, "rot_y": -60, "ambient_color": "#9A8FA8", "ambient_energy": 0.5, "fog_color": "#D2B49A", "fog_density": 0.001},
+  "plains_edge": {"sky_top": "#4F6AA4", "sky_horizon": "#EDA878", "cloud_light": "#F6CFA0", "cloud_coverage": 0.46, "moment": 4, "light_color": "#FFA35E", "energy": 0.72, "rot_x": -11, "rot_y": -75, "ambient_color": "#8078A4", "ambient_energy": 0.52, "fog_color": "#B596A0", "fog_density": 0.0007},
+  "plains_evening": {"sky_top": "#3A4C86", "sky_horizon": "#E28A68", "cloud_light": "#EFB692", "cloud_coverage": 0.42, "moment": 5, "light_color": "#FF8648", "energy": 0.7, "rot_x": -6, "rot_y": -85, "ambient_color": "#6C6A9C", "ambient_energy": 0.55, "fog_color": "#8A7A9A", "fog_density": 0.0007},
+  "plains_night": {"sky_top": "#18213F", "sky_horizon": "#3A4670", "cloud_light": "#6A7299", "cloud_shade": "#232B48", "cloud_coverage": 0.3, "moment": 6, "light_color": "#A9BCE8", "energy": 0.28, "rot_x": -35, "rot_y": 0, "ambient_color": "#5A6590", "ambient_energy": 0.75, "fog_color": "#2E3858", "fog_density": 0.0014}
+ },
+ "scene_presets": {"c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust", "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"},
+ "day_cycle": {
   "source": "le Hollow Plains seguono lo stesso orologio di Stillmere (D-056); esposizione più bassa perché la terra è chiara",
   "exposure": [
     1.2,

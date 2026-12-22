@@ -189,6 +189,34 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 ---
 
+### Fate
+*Ambigua · Pact · minuscola, circa 35 cm, sotto il ginocchio di Wren (1,70 m)*
+
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, clean thin sepia ink outline `#4A3021`, muted-to-medium saturation. A marsh fairy of the reed beds, an adult woman 35 cm tall, about five and a half heads tall, slim, long-limbed and light, with a large head, long neck, long hands and long narrow bare feet; a reed of 1.8 m beside her for scale; ageless, calm, curious and a little proud, kind to the polite and dangerous to the rude, not a child and not a doll. Silhouette in one phrase: a bulrush that turned into a lady. Face: wide high cheekbones, small straight nose, narrow chin, a faint knowing smile; skin pale moss-ivory `#DDE0C4` with a green blush `#9DB38A` on cheeks and fingertips; very large almond eyes, clear green iris `#5E9A6A` with a dark vertical oval pupil; long leaf-shaped ears. Hair: one compact mass like a ripe bulrush head, warm brown `#7A5232`, bound by a green reed band, pale cream seed fluff `#E6D9B8` at the tip. Clothes: sleeveless bodice of overlapping sage-green reed leaves `#7E8F5A`, bell-shaped skirt of two layers of water-lily petals from cream `#F2EBDA` to soft pink `#D9A79A`, belt of twisted ochre reed `#C9A961` with a small snail shell. Signature trait: four long narrow translucent wings, attached to two ochre bumps between the shoulder blades, whose dark sepia veins look like lines of handwriting that nobody can read. Pose: standing on a water-lily leaf, one hand raised, wings half open. Setting: still marsh water among reeds, low mist `#A7B8B4`, a ring of bent rushes behind her. Overcast diffused light with low sun through the wings. Full body, three-quarter front view, camera at her eye height, 85 mm lens, centred. Original design, fully dressed, no wand, no crown, no text, no logos, not resembling any existing film, toy or game fairy.
+
+**Comportamento nel mondo.** Stanno in gruppi di tre o quattro vicino ai rifugi e tra le canne. Di giorno si confondono con le tife; al tramonto si alzano e girano in cerchio sopra i giunchi piegati. Guardano Wren da lontano e si avvicinano solo se trovano da mangiare. Chi calpesta il cerchio le offende per quella notte.
+
+**Combattimento o prova.** Pact breve e ripetibile, senza combattimento.
+- Via principale: lasciare un pasto accanto al cerchio e fare qualche passo indietro. Le fate mangiano, poi una indica la traccia di un animale o un incarico vicino.
+- Il cerchio: se Wren ci entra, balla e perde stamina (tell: i giunchi si raddrizzano e la musica accelera). Ne esce solo uscendo dal bordo che resta fermo, oppure se un compagno la tira fuori.
+- Offesa: rubare il cibo offerto o colpire una canna le fa sparire fino alla notte dopo (tell: le ali si chiudono tutte insieme).
+- Il ferro: con un'arma in mano, o se Wren corre, restano sopra le canne e non scendono.
+- Nessuna parte rompibile: non sono nemiche.
+
+**Pagina.**
+- As found: "Pretty. Grants wishes."
+
+| Riga (EN) | Tipo | Via 1 | Via 2 |
+| --- | --- | --- | --- |
+| "Small as a reed's shadow, with writing in their wings." | seen | Osservare: le ali in controluce al tramonto | Dedurre: una tifa che si muove senza vento + un'ala caduta sull'acqua |
+| "They want bread and cream, never coins." | heard | Ascoltare: la vedova che lascia una ciotola sulla soglia | Dedurre: ciotole vuote fuori dalle case + monete lasciate a terra |
+| "Step into their ring and you dance until you drop." | heard | Ascoltare: il vicino che ha ancora male ai piedi | Osservare: entrare nel cerchio e perdere fiato |
+| "They grant no wishes. They return a kindness." | seen | Osservare: la traccia indicata dopo il pasto | Dedurre: un tetto di canne nuove su una casa povera |
+
+**Note.** Le ali con le nervature a scrittura sono nostra invenzione. Il disegno resta distinto da janas (tessitrici nella roccia) e da laumė (filatrice del bosco). Varianti del modello attuale nel colore di petali, capelli e foglie; altre versioni (uomo, anziana, tonda, notturna) sono in concept (`assets/art/concept/creatures/fate/fate_versioni_concept.jpg`) e si modellano dopo la scelta di Valerio. Quantità del cibo e della stamina: da decidere nelle meccaniche. Ruolo in `design/mechanics/creature-di-contorno.md`.
+
+---
+
 ### Homo salvadego (l'uomo selvatico dei boschi)
 *Ambigua · Pact · grande, circa 2,1 m, una testa e mezza più di Wren*
 
@@ -255,43 +283,3 @@ Palette dell'ambiente (grande fiume e soglia di un santuario sull'acqua): verde 
 - **Kelpie.** Forma principale: il cavallo grigio. La forma umana (uomo irsuto) non è usata, perché il kelpie non è un mutaforma nel gioco. La briglia visibile è una mia scelta per rendere leggibile l'azione del racconto. Taglia, hex e As found inventati.
 - **Homo salvadego.** Il bestiario dice "ambigua" (Pact); il vertical slice lo chiama "creatura benevola con cui parlare". Ho seguito il bestiario. Il bestiario lo mette nelle valli d'alta montagna; trama e livello lo mettono nei boschi in salita sopra la palude (conflitto già segnato nel level design §6, punto 2). La scritta del ritratto è in inglese perché è un testo del mondo; nel bestiario è in italiano. Lo spavento che non ferisce e allontana per un giorno è una mia ipotesi. Taglia (2,1 m), hex e As found inventati.
 - I ruoli di trama (secondarie S-AQ1, S-AQ2, M-03) vengono da `stillmere-level-design.md` e restano fuori dallo slice, salvo hodag, kappa, Tarantasio e uomo selvatico.
-
----
-
-### Leprecauno (commerciante)
-*Ambiguo · Patto · piccolo, circa 0,65 m (Wren 1,70 m)*
-
-**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A leprechaun from old rural folklore, a solitary elderly cobbler about 0.65 m tall, a 1.7 m human figure beside him for scale. Anatomy and proportions: large head about one third of his height, short sturdy legs, long nimble fingers with thick cobbler's nails, big weathered hands. Face: deeply lined ruddy skin, bushy grey-brown eyebrows, small sharp hazel eyes with iris, pupil, catchlight and eyelids clearly modelled, long nose, short untidy grizzled beard without moustache, one corner of the mouth raised. Clothing and materials: a russet-brown felted coat `#8A4B32` with horn buttons, a mustard waistcoat `#B8923E`, a scarred dark leather cobbler's apron with tool pockets, patched ochre breeches, grey wool stockings, oversized hand-stitched leather shoes with brass buckles, a battered soft brown hat with a narrow brim and a reed stem in the band. Signature traits: a small hammer, an unfinished shoe, a bulging coin pouch tied with three knots, a pedlar's wooden pack frame on his back hung with rolled leather, thread spools, little bags and tools (his shop). Pose: sitting on a mossy root, hammer raised over the shoe, looking sideways straight at the viewer, wary and amused. Setting: under a hawthorn hedge at the edge of the Stillmere marsh, sage green `#7E8F5A`, reed ochre `#C9A961`, fog `#A7B8B4`, mud `#5A4A38`. Light: overcast soft light from the upper left, warm gold rim. Camera: full body, eye level with him, 50 mm, clear silhouette. No green suit, no green top hat, no shamrocks, no rainbow, no red hair. Original design, no text, no logos, not resembling any existing game, film, cartoon or advertising mascot.
-
-**Comportamento nel mondo.** Commerciante itinerante: lo si sente martellare prima di vederlo. Sta dove non passa nessuno e cambia posto dopo la sosta.
-
-**Incontro e commercio.** Patto, senza combattimento. Il banco si apre se Wren lo tiene d'occhio mentre lui prova a farla voltare. Vende materiali delle terre visitate, borse del kit e qualche ricetta di innesto, ai prezzi di `armi-oggetti-valuta.md` §8, con scorte fisse; compra i materiali al 25%.
-
-**Pagina.**
-- As found: "Tricks."
-
-| Riga (EN) | Tipo | Via 1 | Via 2 |
-| --- | --- | --- | --- |
-| "A very small old cobbler in a leather apron." | seen | Osservare: vederlo lavorare di nascosto | Ascoltare: le lavandaie che hanno sentito il martello |
-| "While you look at him, he cannot leave." | heard | Ascoltare: la storia del nastro al villaggio | Combattere: non voltarsi quando prova a distrarre |
-| "He deals fairly for coin, and never gives his gold away." | seen | Osservare: conta le monete due volte | Dedurre: le scarpe nuove al villaggio + le monete che mancano |
-
----
-
-### Fata (la buona gente)
-*Ambigua · Patto · minuscola, circa 35 cm; un solo modello con varianti di colore*
-
-**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A marsh fairy from old rural folklore, a tiny wingless adult person about 35 cm tall, shown next to a reed stem and a mushroom for scale. Anatomy and proportions: slender, long limbs, slightly large head, long fine fingers, bare feet, small pointed ears. Face: ageless adult features, pale warm skin, large grey-green eyes with iris, pupil, catchlight and eyelids clearly modelled, calm unreadable expression. Hair: long, loose, the colour and texture of dry reed seed fluff `#C9A961`, a few small white flowers caught in it. Clothing and materials: a knee-length tunic of overlapping sage leaves `#7E8F5A`, a short cape of reed down, a belt of twisted grass, spider-silk threads with dew beads, an acorn-cap pouch. Signature trait: a soft warm glow around hands and hair at dusk. No wings, no wand, no sparkle trail. Pose: standing on the cap of a mushroom in a fairy ring, one hand offering a seed, head tilted. Setting: ring of pale mushrooms and dark grass on a Stillmere bank, reeds, low fog `#A7B8B4`, mud `#5A4A38`. Light: blue-grey dusk, warm glow from the fairy as key, soft gold rim. Camera: full body at her eye level, macro feel with 85 mm, background soft but readable. Original design, no text, no logos, not resembling any existing game, film, cartoon or advertising mascot.
-
-**Comportamento nel mondo.** Si vedono in piccoli gruppi vicino ai rifugi e tra le canne. Spariscono se Wren corre o porta ferro in mano.
-
-**Incontro.** Patto, senza combattimento: si lascia un pasto al cerchio e non lo si calpesta. In cambio indicano la traccia di un animale o un incarico. Chi le offende viene fatto girare a vuoto fino alla sosta.
-
-**Pagina.**
-- As found: "Spiteful."
-
-| Riga (EN) | Tipo | Via 1 | Via 2 |
-| --- | --- | --- | --- |
-| "Tiny people, without wings, who dance in rings." | seen | Osservare: il chiarore tra le canne al tramonto | Dedurre: l'anello di funghi + l'erba schiacciata |
-| "Leave them bread, and they return the kindness." | heard | Ascoltare: la donna che lascia il latte sulla soglia | Combattere: offrire un pasto al cerchio |
-| "They cannot bear iron, nor a broken ring." | heard | Ascoltare: il fabbro del villaggio | Osservare: girano al largo dagli attrezzi di ferro |

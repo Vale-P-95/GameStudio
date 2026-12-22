@@ -108,3 +108,36 @@ Varianti (`grade.py variants`), solo albedo, con la normale del materiale base: 
 | `hp_timber` | affumicato, argento |
 | `hp_planks` | argento, scuro, muschio |
 | `hp_turfroof` | secco, verde, terra |
+
+### Interni, mobili, castello (ondata 4)
+
+| Nome | Lato (m) | Pixel | Varianti |
+| --- | --- | --- | --- |
+| `hp_castle` | 4 | 2048 | caldo, muschio |
+| `hp_slate` | 4 | 4096 | bruno, muschio |
+| `hp_wood_light`, `hp_wood_dark` | 2 | 4096 | |
+| `hp_iron` | 1 | 4096 | |
+| `hp_rug` | 2 | 4096 | |
+| `hp_painted` | 2 | 4096 | rosso, ocra, crema |
+| `hp_floor` | 6 | 4096 | |
+| `hp_linen` | 2 | 4096 | rosso, ocra, azzurro |
+
+Palette comune del villaggio: rosso robbia #9C4A34, ocra #C9973E, verde acqua #5E8288, crema #E2D4B2. Ogni edificio prende due o tre colori, mai due edifici vicini uguali.
+
+### Terreni di Hollow Plains
+
+`terrain_{straw,drygrass,dirt,furrows,gravel,paving,cobble}`: albedo con altezza in alpha, normale con rugosità in alpha, 20 m per tile. Dopo `pack_terrain.py` i colori medi si portano a: paglia 178/158/104, erba oliva 140/136/90, strada 118/95/77, campo 124/88/66, ghiaia 138/127/108, lastricato 163/146/124, acciottolato 140/127/108.
+
+
+## Shared building atlas: ORM, clean relief and grain
+
+`atlas_orm.py <hp_house_kit_albedo.png> <out_dir>` writes, for every model that already uses the
+atlas (no UV or mesh change):
+
+| File | Use in `StandardMaterial3D` |
+|---|---|
+| `hp_house_kit_orm.png` | R ambient occlusion (`ao_light_affect` 0.6), G roughness (`roughness` 1), B metallic (`metallic` 1, iron only) |
+| `hp_house_kit_relief.png` | normal map, `normal_scale` 1; replaces `hp_house_kit_normal.png`, whose height followed brush strokes |
+| `hp_grain_albedo.png`, `hp_grain_normal.png` | detail layer: blend `Mul`, UV2 triplanar, `uv2_scale` 1.6 (the albedo alpha 0.3 keeps the relief below) |
+
+`metallic_specular` 0.5. Cost: four compressed textures, about 12 MB of video memory in total.

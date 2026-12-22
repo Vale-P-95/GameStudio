@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 48 · concept 2D: 27 · modelli 3D: 27 · immagini nel bestiario: 21.
+Creature: 106 · schede di dettaglio: 106 · prompt pronti: 50 · concept 2D: 29 · modelli 3D: 29 · immagini nel bestiario: 23.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -13,6 +13,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Anguana | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Camahueto | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Cuero | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
+| Fate | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Hodag | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Idra | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Inkanyamba | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
@@ -100,6 +101,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Kikimora | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Krasue | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Lamassu | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
+| Leprecauno | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) | sì | sì | sì | sì |
 | Manananggal | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Munaciello | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Mušḫuššu | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
