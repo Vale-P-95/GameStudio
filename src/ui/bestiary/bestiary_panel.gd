@@ -39,6 +39,7 @@ var _language_button: Button
 var _comfort_button: Button
 var _audio_button: Button
 var _assist_button: Button
+var _controls_button: Button
 var _close_label: Label
 var _showing_notebook := false
 ## Lines written since their page was last read, as "creature.line" (I-127).
@@ -255,6 +256,12 @@ func _on_assist_pressed() -> void:
 	screen.closed.connect(_assist_button.grab_focus)
 
 
+func _on_controls_pressed() -> void:
+	var screen := ControlsScreen.new()
+	get_tree().root.add_child(screen)
+	screen.closed.connect(_controls_button.grab_focus)
+
+
 func _on_language_pressed() -> void:
 	GameSession.language.cycle()
 	_update_language_button()
@@ -375,12 +382,19 @@ func _build() -> void:
 	_audio_button.text = "UI.BESTIARY.AUDIO"
 	_audio_button.focus_mode = Control.FOCUS_ALL
 	_audio_button.pressed.connect(_on_audio_pressed)
+	_audio_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_audio_button)
 	_assist_button = Button.new()
 	_assist_button.text = "UI.BESTIARY.ASSIST"
 	_assist_button.focus_mode = Control.FOCUS_ALL
 	_assist_button.pressed.connect(_on_assist_pressed)
+	_assist_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_assist_button)
+	_controls_button = Button.new()
+	_controls_button.text = "UI.BESTIARY.CONTROLS"
+	_controls_button.focus_mode = Control.FOCUS_ALL
+	_controls_button.pressed.connect(_on_controls_pressed)
+	left.add_child(_controls_button)
 	_close_label = Label.new()
 	var hint := _close_label
 	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)

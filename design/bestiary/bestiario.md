@@ -60,6 +60,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 ![Anguana, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/anguana/anguana_stile_c_34.jpg)
 
+![Anguana, primo piano del volto](../../assets/art/concept/creatures/anguana/anguana_primo_piano_volto_34_stile_c.jpg)
+
 ### Camahueto
 
 *Acque · ostile · enorme*
@@ -146,7 +148,11 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Hodag, riferimento Higgsfield](../../assets/art/concept/creatures/hodag/hodag_riferimento_higgsfield.jpg)
 
+![Hodag, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/hodag/hodag_tavola_multivista.jpg)
+
 ![Hodag, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/hodag/hodag_stile_c_34.jpg)
+
+![Hodag, primo piano del muso](../../assets/art/concept/creatures/hodag/hodag_primo_piano_volto_34_stile_c.jpg)
 
 ### Idra
 
@@ -217,6 +223,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ![Kappa, riferimento Higgsfield](../../assets/art/concept/creatures/kappa/kappa_riferimento_higgsfield.jpg)
 
 ![Kappa, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/kappa/kappa_stile_c_34.jpg)
+
+![Kappa, primo piano del volto](../../assets/art/concept/creatures/kappa/kappa_primo_piano_volto_34_stile_c.jpg)
 
 ### Kelpie
 
@@ -621,6 +629,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ![Ḫumbaba, riferimento Higgsfield](../../assets/art/concept/creatures/humbaba/humbaba_riferimento_higgsfield.jpg)
 
 ![Ḫumbaba, modello 3D in stile C con i sette splendori (vista 3/4)](../../assets/art/concept/creatures/humbaba/humbaba_stile_c_34.jpg)
+
+![Ḫumbaba, primo piano del volto](../../assets/art/concept/creatures/humbaba/humbaba_primo_piano_volto_34_stile_c.jpg)
 
 ### Kalanoro
 
@@ -1044,7 +1054,11 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Yamata no Orochi, riferimento Higgsfield](../../assets/art/concept/creatures/orochi/orochi_riferimento_higgsfield.jpg)
 
+![Yamata no Orochi, tavola della testa (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/orochi/orochi_testa_tavola_multivista.jpg)
+
 ![Yamata no Orochi, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/orochi/orochi_stile_c_34.jpg)
+
+![Yamata no Orochi, primo piano di una testa](../../assets/art/concept/creatures/orochi/orochi_primo_piano_volto_34_stile_c.jpg)
 
 ## Pianure, deserti e steppe
 
