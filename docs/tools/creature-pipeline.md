@@ -376,6 +376,13 @@ blender -b -P tools/creature_pipeline/blender/clip_scrivi.py -- fata_tonda.blend
 python tools/creature_pipeline/alleggerisci_glb.py fata_tonda_r.glb fata_tonda_rigged.glb 95 85
 ```
 
+**Al banco da calzolaio** (solo `leprecauno`, voce `calzolaio` in `CARATTERI`): `Hammer` (ciclo di 4,5 s: sei colpi ogni 0,57 s, poi guarda la suola e
+chi ha davanti), `HammerDown` (1,2 s, molla il martello a 0,62 s), `HammerUp` (1,3 s, lo riprende a 0,52 s) e `HammerBow` (saluto breve: l'inchino pieno finirebbe sulla scarpa). Le mani seguono punti fissi in metri
+(`BATTE`, `POSATO`, `TESTA`, `PRESA`), gli stessi di `tools/blender/cobbler_kit.py`, che costruisce martello, scarpa sulla forma, pedana e attrezzi
+(`assets/art/3d/props/cobbler_kit/cobbler_kit.glb`), e di `src/levels/stillmere/cobbler_at_work.gd`. Chi sposta uno di questi punti li cambia tutti e tre:
+`tests/integration/levels/test_cobbler_at_work.gd` controlla che la bocca del martello cada sulla suola.
+I colpi cadono su quadri pari: Godot importa le clip a 30 quadri al secondo e un contatto su un quadro dispari resterebbe a mezz'aria.
+
 Valori per `CreatureAnimator` (metri al secondo; `attack_contact` è 0,43 per i leprecauni e 0,45 per le fate):
 
 | Creatura | `walk_speed` | `run_speed` |
