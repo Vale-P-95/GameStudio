@@ -1060,6 +1060,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Yamata no Orochi, primo piano di una testa](../../assets/art/concept/creatures/orochi/orochi_primo_piano_volto_34_stile_c.jpg)
 
+![Yamata no Orochi, le animazioni: attesa, corsa, morsi, code, nebbia, ruggito e bevuta](../../production/qa/evidence/creature-pipeline/orochi-animato-2026-12-22/orochi_clip.jpg)
+
 ## Pianure, deserti e steppe
 
 ### Aigamuxa
