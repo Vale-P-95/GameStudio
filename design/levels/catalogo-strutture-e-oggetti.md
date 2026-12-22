@@ -65,6 +65,8 @@ Una sagoma cambia **pianta e sezione**, non solo tetto e materiali: si deve rico
 | F10 | A ballatoio | portico sotto e galleria di legno tutto intorno | Cedar Deep, Eight Vales |
 | F11 | Ottagonale | otto lati, lucernario a lanterna | Eight Vales, Scrivenhold |
 | F12 | Lunga a gradini | corpo che segue il pendio, tre tetti sfalsati | Cedar Deep, Hollow Plains |
+| F13 | Casa-ponte | due corpi uniti sopra un arco dove si passa | Hollow Plains, Scrivenhold |
+| F14 | A gradoni | volumi a tetto piano impilati, terrazze e scale a pioli | Hollow Plains |
 
 ### 1.2 Colori per terra
 
@@ -122,15 +124,38 @@ Ogni bottega si riconosce da un elemento di sagoma e da un'insegna a oggetto (ma
 | B18 | Piccionaia, apiario, pollaio | piccole sagome per riempire i cortili | P2 |
 | B19 | Camposanto e cappella del ricordo | muretto, lapidi, albero solo | P2 |
 
+| B20 | Carradore | tettoia aperta, ruote appese, assi e carri | P1 |
+| B21 | Bottega del tè | più piani con gronde sporgenti e banco all'ingresso | P2 |
+
 | Terra | Botteghe e strutture |
 | --- | --- |
 | Stillmere | B01, B04, B07, B08, B12, B13, B14, B15 |
 | Cedar Deep | B02, B03, B06, B09, B11, B16 |
-| Hollow Plains | B01, B02, B05, B07, B09, B15, B16, B18, B19 |
-| Eight Vales | B01, B04, B06, B08, B11, B17 |
+| Hollow Plains | B01, B02, B05, B07, B09, B15, B16, B18, B19, B08, B20 |
+| Eight Vales | B01, B04, B06, B08, B11, B17, B21 |
 | The Narrows | B08, B10, B12, B13, B17 |
 | The Floe | B10, B12, B16 |
 | Scrivenhold | B01, B02, B05, B07, B08, B11, B14, B17 |
+
+Per The Floe e Scrivenhold, proposte per le prossime tavole:
+
+- **Floe:** casa lunga con centine d'osso e copertura di pelli; riparo di pietra semiinterrato con paravento; rimessa sotto uno scafo rovesciato; bottega delle slitte; rastrelliere alte per pelli e pesce; ghiacciaia; segnale di pietre con braciere; avamposto della Cancelleria, squadrato e grigio.
+- **Scrivenhold:** cartaio con fogli appesi; legatoria; bottega della ceralacca e dei sigilli; lampionaio; casa del medico con la lampada alla finestra (scena 12.3); scriptorium a finestre in fila; torre dell'orologio; sala degli avvisi; ponte con chiusa; casa di schiera alta e stretta.
+
+## 2.2 Tavole di concept (numeri per la scelta di Valerio)
+
+Le tavole Muse sono nei file di progetto, `concept/edifici-varieta/`. Aspettano la scelta di Valerio.
+
+| N. | Nome sulla tavola | Id |
+| --- | --- | --- |
+| 1-5 | Forno, Fucina, Tintoria, Vasaio, Erborista | B01, B02, B04, B05, B06 |
+| 6-8 | Carradore, Locanda, Mercato coperto | B20, B07, B08 |
+| 9-13 | Casa nella collina, due torri tonde, casa-torre, casa a capanna, casa a corte | F5, F1, F2, F7, F3 |
+| 14-16 | Casa-ponte, casa a gradoni, tetto ondulato | F13, F14, F5 |
+| 17-20 | Mulino di pietra, sala dei capifamiglia, granaio rialzato, colombaia | H03, H04, B16, B18 |
+| 21-24 | Lavatoio, mulino di legno, apiario, torre in rovina | B15, H03, B18, H05 |
+| 25-28 | Palafitta, bottega-barca, casa dei boscaioli, casa sull'albero | S01, F8, F01, F04 |
+| 29-32 | Bottega del tè, mulino ad acqua, pescivendolo, torre delle maree | B21, V04, B12, N05 |
 
 ## 3. Montagne, rocce e acqua
 
