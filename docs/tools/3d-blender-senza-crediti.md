@@ -23,7 +23,9 @@ in Blender 5.3.1. Crediti Higgsfield spesi: 0. File di prova fuori dal repositor
 - **Godot 4.7.2:** aperta in un progetto isolato, Forward+ con rendering software. Il frame time su GTX 1660 Super **non è misurato**.
 - **Differenze dal concept:** manca la tettoia a punta sopra la porta; pietre più regolari e tonde; tetto più uniforme;
   niente scarpe né tenda interna. Il LOD0 è pesante soprattutto per i fili d'erba del tetto (34 mila triangoli tra fili ed erbe).
-- **Da fare prima dell'uso in gioco:** collisioni, vento sull'erba, varianti di pianta, controllo in scena sul PC.
+- **Seguito (stesso giorno):** la casa ha la tettoia, le collisioni e cinque edifici compagni; misure e uso nel
+  [README del kit](../../assets/art/3d/environments/hollow_plains/hp_house_kit/README.md).
+- **Ancora da fare:** vento sull'erba dei tetti, controllo in scena e frame time sul PC.
 
 ## 2. Generatori image-to-3D in locale (GTX 1660 Super, 6 GB)
 
