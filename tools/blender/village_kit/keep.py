@@ -15,7 +15,7 @@ def weather(p):
     s_ = p.x*1.0+p.y*1.37; big = n3((p.x, p.y, p.z), .22, 3); f_ = 1+.16*big; r, g, b = f_*(1+.05*big), f_, f_*(1-.07*big)
     d_ = min([q-p.z for q in KFL if q > p.z-.05] or [9]); run = max(0, n3((s_*1.9, p.z*.10, 0), 1., 5)*1.7-.12)*math.exp(-max(0, d_)/2.6); k = min(.62, run*1.5); r, g, b = lerp(r, r*.50, k), lerp(g, g*.50, k), lerp(b, b*.52, k)
     m = max(0, 1-p.z/4.2)*.9+max(0, n3((p.x, p.y, p.z*.6), .55, 9)-.18)*1.3; m = min(.72, max(0, m*(.55+1.3*n3((s_*.9, p.z*1.4, 1), 1.1, 11)))); return lerp(r, r*.66, m), lerp(g, g*.86, m), lerp(b, b*.42, m)
-def block(mb, R, q4, d, y=0, far=0):
+def block(mb, R, q4, d, y=0, far=0, chip=1.):
     """Concio sbozzato a mano: quattro angoli qualsiasi (x, z) in senso antiorario, spigoli scheggiati, faccia non piana."""
     cx, cz = sum(p[0] for p in q4)/4, sum(p[1] for p in q4)/4; w = min(abs(q4[1][0]-q4[0][0]), abs(q4[2][0]-q4[3][0])); h = min(abs(q4[3][1]-q4[0][1]), abs(q4[2][1]-q4[1][1]))
     if w < .07 or h < .07: return
@@ -24,13 +24,13 @@ def block(mb, R, q4, d, y=0, far=0):
     if lv == 0:
         O = []; big = R.randrange(4) if R.random() < .45 else -1
         for i in range(4):
-            (x, z), (xp, zp), (xn, zn) = P_[i], P_[i-1], P_[(i+1) % 4]; lp, ln = math.hypot(xp-x, zp-z), math.hypot(xn-x, zn-z); k1, k2 = [m*(R.uniform(.28, .48) if i == big else R.uniform(.07, .26)) for _ in (0, 1)]
+            (x, z), (xp, zp), (xn, zn) = P_[i], P_[i-1], P_[(i+1) % 4]; lp, ln = math.hypot(xp-x, zp-z), math.hypot(xn-x, zn-z); k1, k2 = [m*(R.uniform(.28, .48) if i == big else R.uniform(.07, .26))*chip for _ in (0, 1)]
             O += [(x+(xp-x)*min(.45, k1/lp), z+(zp-z)*min(.45, k1/lp)), (x+(xn-x)*min(.45, k2/ln), z+(zn-z)*min(.45, k2/ln))]
     n = len(O); e_ = min(d, .15); dd = d+e_*R.choice((-.45, -.2, -.05, 0, .1, .45)); tx, tz = R.uniform(-.22, .22), R.uniform(-.22, .14); fu = R.random() < .5; vs, cs, us = [], [], []
     def put_(x, z, q, sh): 
         v = Vector((x, y-(dd+e_*(q-1+tx*(x-cx)/w+tz*(z-cz)/h) if q else 0), z)); vs.append(v); W_ = weather(mb.M @ v); cs.append(tuple(e*sh*c*k for c, k in zip((1+wr, 1, 1-wr), W_))); us.append(uv(r, .5+(.46 if fu else -.46)*(x-cx)/max(w, h*.8), .5+.46*(z-cz)/max(h, w*.6)))
     if lv == 2: [put_(x, z, .8, .92) for x, z in O]; mb.add(vs, [tuple(range(n))], us, cs, smooth=False); return
-    [put_(x, z, 0, .20) for x, z in O]; bv = min(.06, m*.22); [put_(x+(cx-x)*min(.5, bv/max(.01, math.hypot(cx-x, cz-z))*R.uniform(.9, 1.5)), z+(cz-z)*min(.5, bv/max(.01, math.hypot(cx-x, cz-z))*R.uniform(.9, 1.7)), R.uniform(.78, 1.), .93) for x, z in O]
+    [put_(x, z, 0, .20) for x, z in O]; bv = min(.06, m*.22)*(.35+.65*chip); [put_(x+(cx-x)*min(.5, bv/max(.01, math.hypot(cx-x, cz-z))*R.uniform(.9, 1.5)), z+(cz-z)*min(.5, bv/max(.01, math.hypot(cx-x, cz-z))*R.uniform(.9, 1.7)), R.uniform(.78, 1.), .93) for x, z in O]
     F = [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)]
     if lv == 0: put_(cx+R.uniform(-.15, .15)*w, cz+R.uniform(-.15, .15)*h, R.uniform(1.02, 1.22), 1.06); F += [(n+i, n+(i+1) % n, 2*n) for i in range(n)]
     else: F.append(tuple(range(n, 2*n)))
@@ -186,8 +186,10 @@ def castle_keep_(R):
     n = 14; sx0, rise, run = 3.9, .225, .36
     with tint(mb, lt):
         for i in range(n):
-            with put(mb, sx0-run*(i+.5), hi-.72, rise*(i+1)-.03, 0, -90): stone(mb, R, -run/2-.03, -.72, run+.06, 1.44, .05)
-        with put(mb, 0, hi-1.42, 0): rows_wall(mb, R, lambda a, b: [(sx0-run*n, sx0-run*round(a/rise))], 0, rise*n, .07, row=(rise, rise), wd=(.4, .8))
+            c_ = R.uniform(-.25, .25)
+            with put(mb, sx0-run*(i+.5), hi-.72, rise*(i+1)-.05+R.uniform(-.012, .010), R.gauss(0, 1.2), -90+R.gauss(0, .7)):
+                for p, q in ((-.75, c_), (c_, .72)): block(mb, R, ((-run/2-.02, p), (run/2+.05+R.uniform(0, .03), p), (run/2+.05+R.uniform(0, .03), q), (-run/2-.02, q)), .075, chip=.5)
+        with put(mb, 0, hi-1.42, 0), tint(mb, g): old_wall(mb, R, lambda a, b: [(sx0-run*n, sx0-run*(b-.10)/rise)], -.2, rise*n-.12, .5, 0., row=(.22, .50), d=.11, inner=False)
         for i in range(n):                                                                        # alzate
             with put(mb, sx0-run*i, hi-1.42, 0, 90): quad(mb, [(0, .02, rise*i), (1.42, .02, rise*i), (1.42, .02, rise*(i+1)), (0, .02, rise*(i+1))], PLASTER, (.42, .37, .32)); [stone(mb, R, .71*j, rise*i, .71, rise-.02, .05) for j in (0, 1)]
         with put(mb, sx0-run*n, hi, 0, -90): rows_wall(mb, R, lambda a, b: [(0, 1.42)], -.3, rise*n-.05, .09, row=(.24, .34), wd=(.4, .8))

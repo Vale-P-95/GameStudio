@@ -178,6 +178,8 @@ I pascoli alti, sopra il bosco. Incontro facoltativo, benevolo, senza combattime
 
 Il cuore della foresta, sotto il grande cedro, dove c'è l'inkwell maggiore. Cerchio dei grandi cedri di raggio 45 m (proposta), 9 tronchi come coperture piene, radici in superficie che partono dal centro. Oltre il cerchio Ḫumbaba non insegue. Resolve 1120 in **sette fuochi da 160**, postura 260, pelle coriacea, difesa 20.
 
+**Taglia.** Ḫumbaba è alto circa 7 m (deciso da Valerio il 22/12/2026; prima 4,5 m). Nella scena di prova la portata è di 7 m per il colpo di pugno, 5,8 m per il rovescio e 5,2 m per il pestone, e la telecamera si allontana quando Wren lo aggancia. Il raggio di 45 m del cerchio resta invariato.
+
 **La Resolve è il doppio del Warden di tabella** (560 per la seconda terra), per scelta: la via della forza è la via lunga, ed è giusto che lo sia, perché il racconto la accorcia del 60% e il patto non ha bisogno di colpi. Se Valerio preferisce il valore di tabella, ogni fuoco dura metà.
 
 ### Righe della pagina

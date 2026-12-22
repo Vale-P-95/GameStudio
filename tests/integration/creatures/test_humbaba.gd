@@ -198,3 +198,57 @@ func test_humbaba_wears_the_rigged_model_with_his_clips() -> void:
 	var anim := players[0] as AnimationPlayer
 	for clip in ["Idle", "Walk", "Run", "Attack", "Hit", "Yield"]:
 		assert_bool(anim.has_animation("creature/" + clip)).is_true()
+
+
+## Swings Wren's own hit box at Ḫumbaba from just outside his body, coming
+## from the direction of `toward` (his front when zero).
+func _swing_from(toward := Vector3.ZERO) -> void:
+	var radius: float = (_hum.get_node("CollisionShape3D").shape as CapsuleShape3D).radius
+	var side := _hum.facing() if toward == Vector3.ZERO else toward
+	side.y = 0.0
+	var front := _hum.global_position + side.normalized() * (maxf(side.length(), radius) + 0.8)
+	_player.global_position = front
+	var back := _hum.global_position - front
+	_player.visual.rotation.y = atan2(-back.x, -back.z)
+	var swing := AttackData.new()
+	swing.damage = 10.0
+	swing.reach = 2.5
+	swing.hit_width = 1.5
+	swing.heavy = true
+	_player._fit_hitbox(swing)
+	_player.hitbox.activate(swing)
+	await PhysicsTicks.run(self, 4)
+	_player.hitbox.deactivate()
+
+
+func test_a_melee_blow_reaches_the_neck_while_he_kneels() -> void:
+	var stomp := _hum.data.get_attack(Humbaba.STOMP)
+	_hum.start_attack(stomp)
+	await PhysicsTicks.run(self, _ticks(stomp.total_time()))
+	var before := _hum.resolve.resolve
+	await _swing_from()
+	var drop := _hum.data.max_resolve * _hum.neck_share
+	assert_float(before - _hum.resolve.resolve).is_greater_equal(drop)
+
+
+func test_a_melee_blow_reaches_the_splendour_while_he_recovers() -> void:
+	var backhand := _hum.data.get_attack(Humbaba.BACKHAND)
+	_hum.start_attack(backhand)
+	await PhysicsTicks.run(self, _ticks(backhand.windup + backhand.active))
+	var box := _hum.get_node("Visual/SplendourHurtbox") as Area3D
+	var hp := _hum.splendour.hp
+	await _swing_from(box.global_position - _hum.global_position)
+	assert_float(_hum.splendour.hp).is_less(hp)
+
+
+func test_the_camera_pulls_back_while_he_is_locked_on() -> void:
+	var rig := _player.get_node("PlayerCamera") as PlayerCamera
+	var normal := rig.pcam.spring_length
+	# Within lock-on range, or LockOn drops the target on the next tick.
+	_player.global_position = _hum.global_position + _hum.facing() * 8.0
+	_player.lock_on.target = _hum
+	await PhysicsTicks.run(self, _ticks(rig.giant_blend_time * 2.0))
+	assert_float(rig.pcam.spring_length).is_equal_approx(_hum.data.lock_camera_length, 0.1)
+	_player.lock_on.target = null
+	await PhysicsTicks.run(self, _ticks(rig.giant_blend_time * 2.0))
+	assert_float(rig.pcam.spring_length).is_equal_approx(normal, 0.1)

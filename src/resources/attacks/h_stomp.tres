@@ -16,6 +16,6 @@ recovery = 1.4
 hitstop = 0.15
 shake = 0.6
 stamina_cost = 0.0
-reach = 4.0
+reach = 5.2
 cooldown = 4.0
 aim_cutoff = 0.5
