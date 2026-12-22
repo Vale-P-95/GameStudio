@@ -375,11 +375,13 @@ func _build() -> void:
 	_audio_button.text = "UI.BESTIARY.AUDIO"
 	_audio_button.focus_mode = Control.FOCUS_ALL
 	_audio_button.pressed.connect(_on_audio_pressed)
+	_audio_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_audio_button)
 	_assist_button = Button.new()
 	_assist_button.text = "UI.BESTIARY.ASSIST"
 	_assist_button.focus_mode = Control.FOCUS_ALL
 	_assist_button.pressed.connect(_on_assist_pressed)
+	_assist_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_assist_button)
 	_close_label = Label.new()
 	var hint := _close_label
