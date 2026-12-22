@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/audio/land_audio.gd" id="1_land"]
+[ext_resource type="AudioStream" path="res://audio/ambience/amb_cedar_floor_01.ogg" id="2_floor"]
+
+[node name="LandAudio" type="Node"]
+script = ExtResource("1_land")
+ambience = ExtResource("2_floor")
