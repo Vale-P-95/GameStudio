@@ -11,7 +11,12 @@ Sei edifici costruiti in Blender secondo la decisione D-055, dal concept
 | `house_long/` casa lunga, due finestre | 9,7 x 6,2 x 5,0 | 71.804 | 19.597 | 10.755 |
 | `house_thatch/` casa col tetto ripido di paglia | 7,5 x 6,1 x 5,7 | 51.030 | 17.369 | 9.553 |
 | `barn/` fienile di assi | 9,7 x 5,6 x 4,1 | 37.046 | 12.512 | 7.304 |
-| `house_ruin/` rudere | 7,7 x 5,7 x 2,9 | 37.392 | 13.198 | 8.720 |
+| `house_ruin/` rudere | 7,7 x 5,7 x 2,9 | 35.192 | 12.406 | 8.192 |
+
+## Pezzi per esterni
+
+Stesso atlante e stesse regole, triangoli e misure in `stats.json` (`esterni`): `fence_a`, `fence_b`, `fence_broken`, `fence_post`, `fence_gate`, `drystone_a`, `drystone_b`, `drystone_broken`, `drystone_end`, `boundary_stone`, `standing_stone`, `field_rocks`, `sheaf`, `haystack`, `scarecrow`, `trough`, `signpost`, `log_steps`, `boardwalk`, `watchtower`. Staccionate e muretti hanno modulo di 3 m.
+Anteprima: `production/qa/evidence/environments/hollow-plains-esterni-blender-2026-12-22.jpg`.
 
 ## Come usarli
 

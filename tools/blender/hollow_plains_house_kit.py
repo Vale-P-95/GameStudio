@@ -374,7 +374,7 @@ def wall_ruin(R, prof, w=2.):
     """Muro crollato: prof = altezze da x=0 a x=w. Pietre dentro e fuori, cresta irregolare."""
     mb = MB(); H = lambda x: (lambda t: lerp(prof[min(int(t), len(prof)-1)], prof[min(int(t)+1, len(prof)-1)], t-int(t)))(max(0, min(1, x/w))*(len(prof)-1)); n = 8
     for i in range(n):
-        a, b = w*i/n, w*(i+1)/n; ha, hb = H(a)-.12, H(b)-.12
+        a, b = w*i/n, w*(i+1)/n; ha, hb = H(a)-.03, H(b)-.03
         for y, fl in ((-.02, 0), (TH+.02, 1)): p = [(a, y, 0), (b, y, 0), (b, y, hb), (a, y, ha)]; quad(mb, p[::-1] if fl else p, PLASTER, (.42, .33, .27))
         quad(mb, [(a, -.02, ha), (b, -.02, hb), (b, TH+.02, hb), (a, TH+.02, ha)], PLASTER, (.42, .33, .27))
     for M in (Matrix(), Matrix.Translation((w, TH, 0)) @ Matrix.Rotation(math.pi, 4, 'Z')):
@@ -383,13 +383,13 @@ def wall_ruin(R, prof, w=2.):
             h = R.uniform(.18, .32); x = 0
             while x < w-.02:
                 ww = R.uniform(.25, .7); ww = w-x if w-x-ww < .2 else ww; xm = (w-x-ww/2) if inn else x+ww/2
-                if z+h*.55 < H(xm): stone(mb, R, x, z, ww, h, .13)
+                if z+h*.85 < min(H(xm), H(xm-ww*.4), H(xm+ww*.4))+.03: dz = R.uniform(-.018, .018); stone(mb, R, x, z+dz, ww, h*R.uniform(.94, 1.12), .13*R.uniform(.85, 1.25))
                 x += ww
             z += h
     for M, h_ in ((Matrix.Translation((0, TH, 0)) @ Matrix.Rotation(-math.pi/2, 4, 'Z'), H(0)), (Matrix.Translation((w, 0, 0)) @ Matrix.Rotation(math.pi/2, 4, 'Z'), H(w))):
         mb.M = M; quad(mb, [(-.02, .0, 0), (TH+.02, .0, 0), (TH+.02, .0, h_-.12), (-.02, .0, h_-.12)], PLASTER, (.42, .33, .27)); stone_field(mb, R, -.06, TH+.06, 0, h_-.05, .08, row=(.2, .32), wd=(.3, .5))
     x = .0
-    while x < w-.1: ww = min(R.uniform(.22, .42), w-x); mb.M = Matrix.Translation((x+ww/2, TH/2, H(x+ww/2)-.12)) @ Matrix.Rotation(-math.pi/2, 4, 'X') @ Matrix.Rotation(R.uniform(-.2, .2), 4, 'Y'); stone(mb, R, -ww/2, -TH/2-.04, ww, TH+.08, R.uniform(.12, .22)); x += ww
+    while x < w-.1: ww = min(R.uniform(.22, .42), w-x); mb.M = Matrix.Translation((x+ww/2, TH/2, H(x+ww/2)-.32)) @ Matrix.Rotation(-math.pi/2, 4, 'X') @ Matrix.Rotation(R.uniform(-.2, .2), 4, 'Y'); stone(mb, R, -ww/2-.02, -TH/2-.07, ww+.04, TH+.14, R.uniform(.32, .42)); x += ww
     mb.M = Matrix(); return mb
 def foundation(R, w=2.):
     mb = MB(); back_ = [(0, -.02, -.8), (w, -.02, -.8), (w, -.02, .02), (0, -.02, .02)]; quad(mb, back_, PLASTER, (.42, .33, .27)); stone_field(mb, R, 0, w, -.8, 0, .15, row=(.34, .46), wd=(.45, .95)); return mb
@@ -479,6 +479,142 @@ def floor(R):
     for i in range(n): plank(mb, R, (1, (i+.5)*4./n, .19), (1.99, 4./n-.012, .08), bev=.006)
     quad(mb, [(0, 0, EAVE), (2, 0, EAVE), (2, 4, EAVE), (0, 4, EAVE)][::-1], DARK, 1.); return mb
 # ---------- materiali
+# ---------- pezzi da esterno: ogni voce di OUTDOOR diventa una cartella con LOD e collisione. Origine al centro a terra.
+CLOTH = (PLASTER[0]+.02, PLASTER[1]+.05, PLASTER[2]*.4, PLASTER[3]*.6)
+def shift(mb, x=0, y=0, z=0): mb.v = [v+Vector((x, y, z)) for v in mb.v]; return mb
+def boulder(mb, R, c, size, rough=.16, flat_base=True):
+    """Masso o pietra eretta: sfera squadrata e scolpita dal rumore, base scura."""
+    n, m = ((14, 9), (9, 6), (6, 4))[C.lod]; sd = R.uniform(0, 90); r = R.choice(STONES); sq = R.uniform(2.6, 3.6); t0 = R.uniform(.86, 1.); vs, us, cs, fs = [], [], [], []
+    for j in range(m+1):
+        ph = math.pi*j/m
+        for i in range(n+1):
+            th = 2*math.pi*(i % n)/n; d = Vector((math.sin(ph)*math.cos(th), math.sin(ph)*math.sin(th), math.cos(ph))); k = sum(abs(q)**sq for q in d)**(-1/sq); p = d*k*(1+rough*1.6*n3(d, 1.5, sd)+rough*.8*n3(d, 3.3, sd))
+            z = c[2]+p.z*size[2]/2+size[2]/2*.86; vs.append((c[0]+p.x*size[0]/2, c[1]+p.y*size[1]/2, z)); us.append(uv(r, .5+.44*(p.x*.8+p.y*.6)/1.35, .5+.44*(p.z*.85+p.y*.25)/1.35)); q = t0*lerp(.55, 1, min(1, max(0, (z-c[2])/(size[2]*.35)))); cs.append((q, q*.985, q*.96))
+    w = n+1; mb.add(vs, [(j*w+i, (j+1)*w+i, (j+1)*w+i+1, j*w+i+1) for j in range(m) for i in range(n)], us, cs)
+def tufts(mb, R, pts, s=1.):
+    for x, y in pts:
+        for _ in range((16, 6, 3)[C.lod]): blade(mb, R, (x+R.gauss(0, .07), y+R.gauss(0, .06), -.03), R.uniform(.16, .42)*s, .03*(1, 1.8, 2.8)[C.lod], R.uniform(.2, .7), R.uniform(0, 6.28), R.choice((0, 1, 1, 3)), .55)
+def fence(R, kind='a'):
+    """Staccionata di pali spaccati, modulo da 3 m. Il palo e' solo a sinistra: la fila si chiude con fence_post."""
+    mb = MB(); L = 1.5; lean = {'a': .02, 'b': .07, 'broken': .20}[kind]
+    log(mb, R, (-L, 0, -.45), (-L+R.uniform(-lean, lean), R.uniform(-lean, lean), 1.22), .085, .07, wob=.18); log(mb, R, (0, .03, -.45), (R.uniform(-lean, lean), .03+lean, 1.10), .07, .06, wob=.18)
+    for z in (.42, .88):
+        if kind == 'broken' and z > .5: log(mb, R, (-L-.12, -.07, z), (-.15, -.10, z-.12), .05, .042, wob=.22); log(mb, R, (.25, -.40, .05), (L+.05, -.06, .62), .05, .042, wob=.22); continue
+        log(mb, R, (-L-.14, -.08, z+R.uniform(-.03, .03)), (L+.14, -.08, z+R.uniform(-.05, .05)), .052, .044, wob=.22)
+    if kind == 'b': log(mb, R, (-L+.1, -.15, .30), (-.05, -.13, 1.02), .040, .034, wob=.22)
+    tufts(mb, R, [(-L, -.08), (.05, .1)]+([(.9, -.3)] if kind == 'broken' else [])); return mb
+def fence_post(R): mb = MB(); log(mb, R, (0, 0, -.45), (.02, .01, 1.22), .085, .07, wob=.18); tufts(mb, R, [(0, -.08)]); return mb
+def fence_gate(R):
+    """Cancello aperto, 3 m: due pali grossi e un battente di assi girato verso l'interno."""
+    mb = MB()
+    for x in (-1.5, 1.5): log(mb, R, (x, 0, -.5), (x+.02, 0, 1.5), .11, .095, wob=.16)
+    M = Matrix.Translation((-1.38, .06, 0)) @ Matrix.Rotation(math.radians(68), 4, 'Z'); Q = M.to_3x3().to_4x4()
+    for z in (.30, .66, 1.02): plank(mb, R, M @ Vector((1.28, 0, z)), (2.5, .04, .12), Q)
+    for x in (.10, 1.28, 2.46): plank(mb, R, M @ Vector((x, -.045, .67)), (.10, .045, 1.05), Q, long=2)
+    plank(mb, R, M @ Vector((1.28, .04, .66)), (2.45, .035, .10), Q @ Matrix.Rotation(-.29, 4, 'Y')); tufts(mb, R, [(-1.5, -.1), (1.5, -.1)]); return mb
+def drywall(prof, w=3.):
+    def go(R): mb = shift(wall_ruin(R, prof, w), -w/2, -TH/2); tufts(mb, R, [(R.uniform(-w/2, w/2), s_*.36) for s_ in (-1, 1, -1)]); return mb
+    return go
+def boundary_stone(R):
+    mb = MB(); boulder(mb, R, (0, 0, -.25), (.50, .34, 1.45), .13); boulder(mb, R, (.36, -.10, -.08), (.38, .32, .30)); boulder(mb, R, (-.33, .12, -.07), (.30, .28, .24)); tufts(mb, R, [(.1, -.28), (-.3, -.12)]); return mb
+def standing_stone(R):
+    mb = MB(); boulder(mb, R, (0, 0, -.5), (1.15, .62, 3.5), .20); boulder(mb, R, (.75, -.25, -.12), (.62, .5, .45)); tufts(mb, R, [(.2, -.45), (-.55, -.2), (.5, .4)]); return mb
+def rocks(R):
+    mb = MB()
+    for p, s_ in (((0, 0, -.2), (1.25, .95, .95)), ((.85, -.3, -.12), (.7, .6, .5)), ((-.75, .25, -.1), (.55, .5, .38)), ((.2, -.75, -.06), (.34, .30, .22))): boulder(mb, R, p, s_, .20)
+    tufts(mb, R, [(.5, -.55), (-.5, -.35), (-.9, .5)]); return mb
+def sheaf_blades(mb, R, z, rad, k, h, lean, tot):
+    for _ in range(max(6, int(tot*(1, .4, .18)[C.lod]))): a = R.uniform(0, 6.28); q = rad*math.sqrt(R.random()); blade(mb, R, (q*math.cos(a), q*math.sin(a), z), h*R.uniform(.7, 1.15), .032*(1, 1.7, 2.8)[C.lod], lean*q/rad, a+R.uniform(-.3, .3), R.choice(k), .75)
+def sheaf(R):
+    """Covone in piedi, legato a meta'."""
+    mb = MB(); lathe(mb, [(.34, -.03, .55), (.27, .28, .85), (.17, .58, .8), (.24, .88, 1.), (.0, .93, .9)], THATCH, n=(16, 9, 6)[C.lod], wob=.12, seed=R.randint(0, 99), rep=2); lathe(mb, [(.176, .54, .6), (.205, .58, 1), (.176, .62, .6)], WICK, n=(16, 9, 6)[C.lod], rep=2); sheaf_blades(mb, R, .80, .23, (1, 1, 3), .42, .55, 90)
+    for _ in range((34, 12, 5)[C.lod]): a = R.uniform(0, 6.28); blade(mb, R, (.30*math.cos(a), .30*math.sin(a), .16), -.17, .03, -.5, a, 1, .8)
+    return mb
+def haystack(R):
+    """Pagliaio a cupola con il palo al centro."""
+    mb = MB(); sd = R.randint(0, 99); lathe(mb, [(1.18, -.05, .5), (1.36, .35, .8), (1.40, .85, .95), (1.18, 1.45, 1.), (.74, 2.0, 1.), (.30, 2.38, 1.), (.0, 2.50, 1.)], THATCH, n=(28, 14, 8)[C.lod], wob=.14, seed=sd, rep=6); log(mb, R, (0, 0, 2.2), (.05, .02, 2.95), .055, .045, wob=.2)
+    for _ in range((520, 130, 40)[C.lod]):
+        t = R.random(); z = lerp(.1, 2.35, t); pf = [(1.18, -.05), (1.36, .35), (1.40, .85), (1.18, 1.45), (.74, 2.0), (.30, 2.38), (.0, 2.50)]; q = next(lerp(a_[0], b_[0], (z-a_[1])/(b_[1]-a_[1])) for a_, b_ in zip(pf, pf[1:]) if z <= b_[1])+.02; a = R.uniform(0, 6.28); c_ = Vector((q*math.cos(a), q*math.sin(a), z)); d = Vector((math.cos(a)*(.25 if z < 1 else .75), math.sin(a)*(.25 if z < 1 else .75), -1)).normalized(); h = R.uniform(.16, .34); s_ = Vector((-math.sin(a), math.cos(a), 0))*.016*(1, 1.9, 3.2)[C.lod]; r = BLADES[R.choice((1, 1, 3))]
+        mb.add([c_-s_, c_+s_, c_+d*h+Vector((math.cos(a), math.sin(a), 0))*.05], [(0, 1, 2)], [uv(r, 0, .3), uv(r, 1, .3), uv(r, .5, 1)], [.75, .75, 1.], mat=1)
+    return mb
+def scarecrow(R):
+    mb = MB(); log(mb, R, (0, 0, -.4), (.03, .02, 1.95), .055, .045, wob=.2); log(mb, R, (-.82, -.02, 1.42), (.82, .02, 1.50), .04, .034, wob=.2)
+    n = (16, 10, 6)[C.lod]; sd = R.randint(0, 99); b0 = len(mb.c); lathe(mb, [(.40, .62, .7), (.33, .95, .9), (.25, 1.22, 1.), (.22, 1.46, 1.), (.09, 1.60, .8)], CLOTH, n=n, wob=.22, seed=sd); mb.c[b0:] = [(c[0]*.62, c[1]*.36, c[2]*.27) for c in mb.c[b0:]]
+    for sg in (-1, 1):                                                                           # maniche
+        K = MB(); lathe(K, [(.15, 0, .7), (.12, .25, .95), (.10, .52, .9)], CLOTH, n=(10, 7, 5)[C.lod], wob=.2, seed=sd+sg); M = Matrix.Translation((sg*.70, 0, 1.455)) @ Matrix.Rotation(-sg*math.pi/2, 4, 'Y'); b0 = len(mb.v); mb.v += [M @ Vector(v) for v in K.v]; mb.f += [[b0+i for i in f] for f in K.f]; mb.uv += K.uv; mb.c += [(c[0]*.60, c[1]*.35, c[2]*.27) for c in K.c]; mb.m += K.m; mb.sm += K.sm
+        for _ in range((14, 7, 3)[C.lod]): blade(mb, R, (sg*.70, 0, 1.46), .0, .03, 0, 0, 1) if False else None
+        for _ in range((16, 7, 3)[C.lod]): a = R.uniform(-.5, .5); p = Vector((sg*.68, 0, 1.46)); q = p+Vector((sg*.26, a*.25, R.uniform(-.14, .06))); s_ = Vector((0, .014, .014)); r = BLADES[1]; mb.add([p-s_, p+s_, q], [(0, 1, 2)], [uv(r, 0, .2), uv(r, 1, .2), uv(r, .5, 1)], [.7, .7, 1.], mat=1)
+    b0 = len(mb.c); lathe(mb, [(.05, 1.56, .5), (.13, 1.63, .9), (.155, 1.75, 1), (.12, 1.88, 1), (.0, 1.94, .9)], CLOTH, n=n, wob=.10, seed=sd+3); mb.c[b0:] = [(c[0]*.86, c[1]*.70, c[2]*.50) for c in mb.c[b0:]]
+    lathe(mb, [(.0, 1.86, .4), (.36, 1.82, .6), (.37, 1.84, 1.05), (.16, 1.92, .9), (.13, 2.06, 1.), (.0, 2.10, 1.)], WICK, n=n, wob=.12, seed=sd+5, rep=2); sheaf_blades(mb, R, .66, .34, (1, 3), -.30, -.35, 60); tufts(mb, R, [(0, -.1)]); return mb
+def trough(R):
+    mb = MB(); W, D, H = 1.9, .56, .34
+    for s_ in (-1, 1):
+        for q in range(2): plank(mb, R, (0, s_*(D/2+q*.0), .30+q*.17), (W, .05, .165), Matrix.Rotation(s_*.10, 4, 'X'))
+        plank(mb, R, (s_*(W/2-.08), 0, .40), (.05, D, .36), long=1)
+        for y in (-.22, .22): log(mb, R, (s_*.68, y*1.25, -.05), (s_*.68, y, .30), .06, wob=.16)
+    plank(mb, R, (0, 0, .235), (W-.1, D-.04, .05)); quad(mb, [(-W/2+.1, -D/2+.03, .47), (W/2-.1, -D/2+.03, .47), (W/2-.1, D/2-.03, .47), (-W/2+.1, D/2-.03, .47)], GLASS, (.62, .66, .60)); tufts(mb, R, [(-.8, -.35), (.5, .35)]); return mb
+def signpost(R):
+    """Cartello senza scritte: le insegne del mondo usano i glifi, da aggiungere come decal."""
+    mb = MB(); log(mb, R, (0, 0, -.45), (.05, .02, 2.25), .085, .065, wob=.18)
+    for z, a, s_ in ((1.92, 8, 1), (1.56, -24, -1)):
+        M = Matrix.Translation((.03, -.09, z)) @ Matrix.Rotation(math.radians(a), 4, 'Z') @ Matrix.Rotation(R.uniform(-.05, .05), 4, 'Y'); plank(mb, R, M @ Vector((s_*.36, 0, 0)), (1.0, .045, .24), M.to_3x3().to_4x4(), bev=.02)
+    boulder(mb, R, (.16, -.10, -.08), (.34, .30, .26)); boulder(mb, R, (-.17, .06, -.07), (.28, .26, .22)); tufts(mb, R, [(.05, -.28)]); return mb
+def log_steps(R):
+    """Scala di tronchi nella terra: 6 gradini, larga 1,6 m, sale di 1,2 m verso +Y di Blender (retro)."""
+    mb = MB()
+    for i in range(6):
+        y = -1.25+.5*i; z = .2*i; log(mb, R, (-.88, y, z+.10), (.88, y+R.uniform(-.03, .03), z+.10), .105, .095, wob=.14)
+        for x in (-.72, .72): log(mb, R, (x, y-.13, z-.35), (x, y-.13, z+.24), .035, wob=.2, seg=2)
+        p = [(-.85, y, z+.17), (.85, y, z+.17), (.85, y+.52, z+.185), (-.85, y+.52, z+.185)]; quad(mb, p, TURF, (.60, .47, .36), [(.1, .4), (.5, .4), (.5, .55), (.1, .55)])
+        for s_ in (-1, 1): q = [(s_*.85, y, z-.5), (s_*.85, y+.52, z-.5), (s_*.85, y+.52, z+.185), (s_*.85, y, z+.17)]; quad(mb, q if s_ > 0 else q[::-1], TURF, (.42, .33, .26), [(0, .4), (.15, .4), (.15, .6), (0, .6)])
+    tufts(mb, R, [(s_*.95, y) for s_ in (-1, 1) for y in (-1.1, -.1, .9)]); return mb
+def boardwalk(R):
+    """Passerella di assi, modulo da 2 m lungo X, larga 1,3 m."""
+    mb = MB()
+    for y in (-.42, .42): log(mb, R, (-1.0, y, .06), (1.0, y, .06), .075, .075, wob=.12, ends=(1, 1))
+    for i in range(9): plank(mb, R, (-1+(i+.5)*2/9, R.uniform(-.03, .03), .165), (2/9-.018, 1.3+R.uniform(-.08, .08), .05), Matrix.Rotation(R.uniform(-.02, .02), 4, 'Z'), long=1)
+    tufts(mb, R, [(-.6, -.72), (.45, .72)]); return mb
+def watchtower(R):
+    """Torre di guardia di legno, base 3 m, piano a 6,6 m, colmo a circa 10 m."""
+    mb = MB(); F = 6.6; hb, ht = 1.42, 1.05; at = lambda z: lerp(hb, ht, min(z, F)/F)
+    for sx in (-1, 1):
+        for sy in (-1, 1): log(mb, R, (sx*hb, sy*hb, -.8), (sx*ht, sy*ht, F+2.15), .15, .11, wob=.14)
+    for z0, z1 in ((.5, 3.2), (3.5, 6.2)):
+        for q in range(4):
+            mb.M = Matrix.Rotation(q*math.pi/2, 4, 'Z'); a, b = at(z0), at(z1); log(mb, R, (-a, -a-.12, z0), (b, -b-.12, z1), .065, .055, wob=.18); log(mb, R, (a, -a-.02, z0), (-b, -b-.02, z1), .065, .055, wob=.18); log(mb, R, (-b-.2, -b-.05, z1+.14), (b+.2, -b-.05, z1+.14), .085, .08, wob=.14)
+    mb.M = Matrix(); P_ = 1.55
+    for y in (-1.1, 0, 1.1): log(mb, R, (-P_-.12, y, F-.14), (P_+.12, y, F-.14), .10, wob=.12)
+    n = 11
+    for i in range(n):
+        y = -P_+(i+.5)*2*P_/n
+        if y > .75: plank(mb, R, (.40, y, F), (2*P_-.80, 2*P_/n-.015, .06))
+        else: plank(mb, R, (0, y, F), (2*P_+R.uniform(-.06, .06), 2*P_/n-.015, .06))
+    for q in range(4):                                                                          # parapetto
+        mb.M = Matrix.Rotation(q*math.pi/2, 4, 'Z')
+        for i in range(8): x = -P_+.1+(i+.5)*(2*P_-.2)/8; plank(mb, R, (x, -P_+.05, F+.52), (.30, .04, .92+R.uniform(-.06, .08)), Matrix.Rotation(R.uniform(-.02, .02), 4, 'Y'), long=2)
+        log(mb, R, (-P_-.06, -P_, F+.98), (P_+.06, -P_, F+.98), .055, .05, wob=.16)
+        E, zt, ap = 1.95, F+2.10, F+3.45; k = 7                                                 # tetto a padiglione di assi
+        for i in range(k):
+            x0, x1 = -E+2*E*i/k, -E+2*E*(i+1)/k; t0, t1 = 1-abs(x0)/E, 1-abs(x1)/E; pt = lambda x, t, dz=0: Vector((x, -E*(1-t), lerp(zt, ap, t)+dz)); o_ = .035*(i % 2)
+            if i == k//2: pts = [pt(x0, 0, o_), pt(x1, 0, o_), pt(x1, t1, o_), pt(0, 1, o_), pt(x0, t0, o_)]; us = [(0, .05), (0, .95), (.8, .95), (1, .5), (.8, .05)]
+            else: pts = [pt(x0, 0, o_), pt(x1, 0, o_), pt(x1, t1, o_), pt(x0, t0, o_)]; us = [(0, .05), (0, .95), (.8, .95), (.8, .05)]
+            r = R.choice(WOODS); c_ = R.uniform(.78, 1.); quad(mb, pts, r, c_, us); quad(mb, [p+Vector((0, 0, -.05)) for p in pts][::-1], r, .55, us[::-1])
+            quad(mb, [pts[0]+Vector((0, 0, -.05)), pts[1]+Vector((0, 0, -.05)), pts[1], pts[0]], r, .7)
+        log(mb, R, (-E-.05, -E-.05, zt+.02), (0, 0, ap+.05), .06, .055, wob=.14)
+        log(mb, R, (-1.25, -1.10, F+2.02), (1.25, -1.10, F+2.02), .08, wob=.12)
+    mb.M = Matrix()
+    for x in (-1.32, -.78): log(mb, R, (x, 2.05, -.1), (x, 1.12, F+.9), .055, .048, wob=.12)      # scala a pioli sul retro
+    for i in range(19): z = .3+i*.345; y = lerp(2.05, 1.12, (z+.1)/(F+1)); log(mb, R, (-1.40, y-.0, z), (-.70, y, z), .026, wob=.14, seg=1)
+    tufts(mb, R, [(sx*1.5, sy*1.5) for sx in (-1, 1) for sy in (-1, 1)]); return mb
+OUTDOOR = {   # nome: (funzione, scatole di collisione (min, max))
+ "fence_a": (lambda R: fence(R, 'a'), [((-1.55, -.14, 0), (1.55, .10, 1.2))]), "fence_b": (lambda R: fence(R, 'b'), [((-1.55, -.16, 0), (1.55, .10, 1.2))]), "fence_broken": (lambda R: fence(R, 'broken'), [((-1.6, -.14, 0), (.1, .12, 1.1))]),
+ "fence_post": (fence_post, [((-.09, -.09, 0), (.09, .09, 1.2))]), "fence_gate": (fence_gate, [((-1.62, -.12, 0), (-1.38, .12, 1.5)), ((1.38, -.12, 0), (1.62, .12, 1.5)), ((-1.42, .05, 0), (-.40, 2.45, 1.2))]),
+ "drystone_a": (drywall((1.02, .96, 1.05, 1.0, 1.02)), [((-1.5, -.24, 0), (1.5, .24, 1.05))]), "drystone_b": (drywall((1.0, 1.08, .92, 1.04, 1.0)), [((-1.5, -.24, 0), (1.5, .24, 1.05))]), "drystone_broken": (drywall((1.0, .85, .35, .22, .42, .9, 1.0)), [((-1.5, -.24, 0), (-.7, .24, .95)), ((-.7, -.24, 0), (.8, .24, .32)), ((.8, -.24, 0), (1.5, .24, .95))]),
+ "drystone_end": (drywall((1.0, .95, .80, .50, .28)), [((-1.5, -.24, 0), (.2, .24, .95)), ((.2, -.24, 0), (1.5, .24, .5))]),
+ "boundary_stone": (boundary_stone, [((-.25, -.17, 0), (.25, .17, 1.1))]), "standing_stone": (standing_stone, [((-.55, -.3, 0), (.55, .3, 2.8))]), "field_rocks": (rocks, [((-.6, -.45, 0), (.6, .45, .7)), ((.5, -.6, 0), (1.2, 0, .35))]),
+ "sheaf": (sheaf, [((-.24, -.24, 0), (.24, .24, 1.1))]), "haystack": (haystack, [((-1.1, -1.1, 0), (1.1, 1.1, 1.5)), ((-.6, -.6, 1.5), (.6, .6, 2.3))]), "scarecrow": (scarecrow, [((-.2, -.2, 0), (.2, .2, 2.0))]), "trough": (trough, [((-.98, -.32, 0), (.98, .32, .56))]),
+ "signpost": (signpost, [((-.1, -.1, 0), (.12, .1, 2.2))]), "log_steps": (log_steps, None), "boardwalk": (boardwalk, [((-1, -.65, 0), (1, .65, .19))]),
+ "watchtower": (watchtower, [((sx*1.42-.16, sy*1.42-.16, 0), (sx*1.42+.16, sy*1.42+.16, 2.5)) for sx in (-1, 1) for sy in (-1, 1)]+[((-1.55, -1.55, 6.5), (1.55, 1.55, 6.65))])}
 def materials():
     alb = bpy.data.images.load(f"{TEX}/hp_house_kit_albedo.png"); nrm = bpy.data.images.load(f"{TEX}/hp_house_kit_normal.png"); nrm.colorspace_settings.name = 'Non-Color'; out = []
     for name, two in (("M_HP_HouseKit", False), ("M_HP_HouseGrass", True)):
@@ -574,11 +710,18 @@ for lod in (0, 1, 2):
 print("STATS", json.dumps(stats)); json.dump(stats, open(f"{OUT}/stats.json", "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=f"{OUT}/hp_house_kit.blend")
 import struct
-def patch(path):
+def patch(path, kit="hp_house_kit"):
     """Toglie le immagini incorporate e punta all'atlante condiviso: Godot carica una sola texture per tutti gli edifici."""
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; g = json.loads(b[20:20+n]); binb = b[20+n+8:]
     for m in g["meshes"]: m["primitives"].reverse()   # Godot 4.7.2 non legge i colori dei vertici sulla prima superficie: davanti va l'erba, che ne fa a meno
-    for im in g.get("images", []): im.pop("bufferView"); im["uri"] = "../hp_house_kit/"+("hp_house_kit_normal.png" if "normal" in im["name"] else "hp_house_kit_albedo.png"); im["mimeType"] = "image/png"
+    for im in g.get("images", []): im.pop("bufferView"); im["uri"] = "../hp_house_kit/hp_house_kit_normal.png" if "normal" in im["name"] else f"../{kit}/{kit}_albedo.png"; im["mimeType"] = "image/png"
+    import numpy as np; buf = bytearray(binb)                                                 # via i triangoli di area nulla (poli di massi e coni)
+    def acc(i, t, k): a = g["accessors"][i]; v = g["bufferViews"][a["bufferView"]]; o = v.get("byteOffset", 0)+a.get("byteOffset", 0); return np.frombuffer(bytes(buf), t, a["count"]*k, o).reshape(-1, k), o
+    for m in g["meshes"]:
+        for p in m["primitives"]:
+            a = g["accessors"][p["indices"]]; t = {5123: "<u2", 5125: "<u4"}[a["componentType"]]; f, o = acc(p["indices"], t, 1); f = f.reshape(-1, 3); v, _ = acc(p["attributes"]["POSITION"], "<f4", 3)
+            f = f[np.linalg.norm(np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]), axis=1) > 1e-7]; d = f.astype(t).tobytes(); buf[o:o+len(d)] = d; a["count"] = f.size; [a.pop(q, None) for q in ("min", "max")]
+    binb = bytes(buf)
     j = json.dumps(g, separators=(",", ":")).encode(); j += b" "*(-len(j) % 4); open(path, "wb").write(struct.pack("<4sII", b"glTF", 2, 12+8+len(j)+8+len(binb))+struct.pack("<I4s", len(j), b"JSON")+j+struct.pack("<I4s", len(binb), b"BIN\0")+binb)
 from PIL import Image as PI
 SMALL = tempfile.mkdtemp()
@@ -601,4 +744,17 @@ for v, (L, door, places) in HOUSES.items():
         if lod == 0: stats.setdefault("misure_xyz_m", {})[v] = [round(d.x, 2), round(d.y, 2), round(max((o.matrix_world @ Vector(c)).z for c in o.bound_box), 2)]
         bpy.data.objects.remove(o)
     c = bpy.data.collections[f"COL_{v}"].objects[0]; c.data.transform(ctr); export(c, f"{OUT}/glb/{v}/{v}_collision.glb", False)
+oc = bpy.data.collections.new("OUTDOOR"); sc.collection.children.link(oc)
+for i, (v, (fn, boxes)) in enumerate(OUTDOOR.items()):
+    os.makedirs(f"{OUT}/glb/{v}", exist_ok=True)
+    for lod in (0, 1, 2):
+        C = LodCfg(lod); o = fn(random.Random(701+i*13)).obj(v+("" if not lod else f"_LOD{lod}"), oc); bpy.context.view_layer.update()
+        assert any(p.material_index == 1 for p in o.data.polygons), v   # serve un filo d'erba: vedi patch()
+        export(o, f"{OUT}/glb/{v}/{v}{'' if not lod else f'_LOD{lod}'}.glb"); stats.setdefault("esterni", {}).setdefault(v, []).append(tri(o.data))
+        if lod == 0: d = o.dimensions; stats["misure_xyz_m"][v] = [round(d.x, 2), round(d.y, 2), round(max((Vector(c)).z for c in o.bound_box), 2)]
+        o.location = ((i % 7)*4.5, -14-(i//7)*7-lod*30, 0)
+    if boxes is None: boxes = [((-.88, -1.35+.5*k, -.5), (.88, 1.77, .2*(k+1))) for k in range(6)]     # log_steps
+    vs, fs = [], []
+    for a, b in boxes: k = len(vs); vs += [(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
+    me = bpy.data.meshes.new(v+"_col-colonly"); me.from_pydata(vs, [], fs); c = bpy.data.objects.new(v+"_col-colonly", me); oc.objects.link(c); export(c, f"{OUT}/glb/{v}/{v}_collision.glb", False)
 json.dump(stats, open(f"{OUT}/stats.json", "w"), indent=1); print("MISURE", stats["misure_xyz_m"]); print("OK", round(time.time()-T0, 1))
