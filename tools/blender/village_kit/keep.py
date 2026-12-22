@@ -186,8 +186,10 @@ def castle_keep_(R):
     n = 14; sx0, rise, run = 3.9, .225, .36
     with tint(mb, lt):
         for i in range(n):
-            with put(mb, sx0-run*(i+.5), hi-.72, rise*(i+1)-.03, 0, -90): stone(mb, R, -run/2-.03, -.72, run+.06, 1.44, .05)
-        with put(mb, 0, hi-1.42, 0): rows_wall(mb, R, lambda a, b: [(sx0-run*n, sx0-run*round(a/rise))], 0, rise*n, .07, row=(rise, rise), wd=(.4, .8))
+            c_ = R.uniform(-.25, .25)
+            with put(mb, sx0-run*(i+.5), hi-.72, rise*(i+1)-.05+R.uniform(-.012, .010), R.gauss(0, 1.2), -90+R.gauss(0, .7)):
+                for p, q in ((-.75, c_), (c_, .72)): block(mb, R, ((-run/2-.02, p), (run/2+.05+R.uniform(0, .03), p), (run/2+.05+R.uniform(0, .03), q), (-run/2-.02, q)), .075, chip=.5)
+        with put(mb, 0, hi-1.42, 0), tint(mb, g): old_wall(mb, R, lambda a, b: [(sx0-run*n, sx0-run*(b-.10)/rise)], -.2, rise*n-.12, .5, 0., row=(.22, .50), d=.11, inner=False)
         for i in range(n):                                                                        # alzate
             with put(mb, sx0-run*i, hi-1.42, 0, 90): quad(mb, [(0, .02, rise*i), (1.42, .02, rise*i), (1.42, .02, rise*(i+1)), (0, .02, rise*(i+1))], PLASTER, (.42, .37, .32)); [stone(mb, R, .71*j, rise*i, .71, rise-.02, .05) for j in (0, 1)]
         with put(mb, sx0-run*n, hi, 0, -90): rows_wall(mb, R, lambda a, b: [(0, 1.42)], -.3, rise*n-.05, .09, row=(.24, .34), wd=(.4, .8))
