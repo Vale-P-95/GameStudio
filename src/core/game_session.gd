@@ -30,6 +30,8 @@ var language := LanguageSettings.new()
 var audio := AudioVolumes.new()
 ## The player's own keys and buttons, kept in user settings.
 var controls := ControlBindings.new()
+## Picture options, kept in user settings.
+var graphics := GraphicsSettings.new()
 ## Lessons of the first quarter hour already given. Saved under "onboarding".
 var onboarding := OnboardingState.new()
 ## The first-launch comfort switches, kept in user settings.
@@ -60,6 +62,8 @@ func _ready() -> void:
 	language.load_saved()
 	audio.load_saved()
 	controls.load_saved()
+	graphics.load_saved()
+	graphics.apply_window(get_window())
 	accessibility.load_assist()
 	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():
