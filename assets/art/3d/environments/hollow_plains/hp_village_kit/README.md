@@ -536,3 +536,15 @@ L'inchiostro vivo è un disco con `living_ink.gdshader`: `alive` a 1 si muove co
 `forest_offering_stump`, cartella `environments/cedar_deep/`: ceppo di cedro largo 1,6 m e alto 1 m con radici, muschio, funghi, ciotola,
 pane, mele, spighe, candele e nastri. 15.700 / 4.100 / 1.100 triangoli, collisione a cilindro di dodici lati. Sostituisce `OfferingStump`
 di `cedar_deep_world.gd`, da collegare quando la PR 436 è in main.
+
+## Cose da campo e da mano
+
+Modelli in `tools/blender/village_kit/hand.py`, messi in scena da `KitPiece` (`src/levels/kit/kit_piece.gd`: tre livelli di dettaglio,
+nessuna collisione, contorno più sottile per le cose piccole).
+
+| Pezzo | Dove si vede | Triangoli LOD0 / 1 / 2 |
+|---|---|---|
+| `camp_fire_base` | base di `src/vfx/fire.tscn`, diametro 1 m | 9.700 / 3.600 / 1.000 |
+| `bait_laid` | esca posata (`Bait`) | 2.300 / 740 / 220 |
+| `snare_loop` | laccio teso (`Snare`), raggio 0,8 m | 2.700 / 920 / 280 |
+| `sling_river_stone`, `sling_clay_shot`, `sling_colour_ball` | proiettili della fionda (`SlingStone`), raggio 8 cm, centro nell'origine | 900 / 300 / 40-130 |
