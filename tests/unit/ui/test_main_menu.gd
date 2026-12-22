@@ -2,19 +2,33 @@ extends GdUnitTestSuite
 
 
 func test_every_land_of_the_menu_exists() -> void:
-	for land: Array in MainMenu.LANDS:
+	assert_bool(ResourceLoader.exists(MainMenu.START_LAND)).is_true()
+	for land: Array in MainMenu.TEST_LANDS:
 		assert_bool(ResourceLoader.exists(land[1])).is_true()
 		assert_str(tr(land[0])).is_not_equal(land[0])
 
 
-func test_the_menu_starts_with_the_first_land_focused() -> void:
+func test_the_menu_starts_on_continue_or_new_game() -> void:
 	var menu: MainMenu = auto_free(load("res://src/ui/menu/main_menu.tscn").instantiate())
 	add_child(menu)
 	await await_idle_frame()
 	await await_idle_frame()
 	var focused := get_viewport().gui_get_focus_owner() as Button
 	assert_object(focused).is_not_null()
-	assert_str(focused.text).is_equal(MainMenu.LANDS[0][0])
+	var expected := "UI.MENU.NEW_GAME"
+	if GameSession.save_service.has_slot(GameSession.DEFAULT_SLOT):
+		expected = "UI.MENU.CONTINUE"
+	assert_str(focused.text).is_equal(expected)
+
+
+func test_a_new_game_forgets_what_was_done() -> void:
+	var before := GameSession.collect_state()
+	GameSession.story.pim_guides = true
+	GameSession.bestiary.add_line(&"hodag", &"smell")
+	GameSession.new_game()
+	assert_bool(GameSession.story.pim_guides).is_false()
+	assert_bool(GameSession.bestiary.has_line(&"hodag", &"smell")).is_false()
+	GameSession.apply_state(before)
 
 
 func test_picture_options_are_kept() -> void:

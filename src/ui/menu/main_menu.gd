@@ -2,9 +2,10 @@
 class_name MainMenu
 extends Control
 
-## Lands offered, as translation key and scene.
-const LANDS: Array[Array] = [
-	["UI.MENU.STILLMERE", "res://src/levels/stillmere/stillmere_world.tscn"],
+## The land a new game starts in (I-153).
+const START_LAND := "res://src/levels/stillmere/stillmere_world.tscn"
+## Lands offered only to debug builds, as translation key and scene.
+const TEST_LANDS: Array[Array] = [
 	["UI.MENU.CEDAR", "res://src/levels/cedar_deep/cedar_deep_world.tscn"],
 	["UI.MENU.PLAINS", "res://src/levels/hollow_plains/hollow_plains_world.tscn"],
 	["UI.MENU.RANGE", "res://src/levels/test_range/test_range.tscn"],
@@ -21,13 +22,17 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var shade := UiPalette.SEPIA.darkened(0.55)
 	_column = MenuSheet.build(self, shade, "The Last Word of the Bestiary", 620)
-	var subtitle := UiKit.label("UI.MENU.SUBTITLE", 28, null, UiKit.INK_SOFT)
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_column.add_child(subtitle)
-	for land in LANDS:
-		var button := MenuSheet.button(_column, land[0], enter.bind(land[1]))
-		if _first == null:
-			_first = button
+	if GameSession.save_service.has_slot(GameSession.DEFAULT_SLOT):
+		_first = MenuSheet.button(_column, "UI.MENU.CONTINUE", continue_game)
+	var fresh := MenuSheet.button(_column, "UI.MENU.NEW_GAME", new_game)
+	if _first == null:
+		_first = fresh
+	if OS.is_debug_build():
+		var header := UiKit.label("UI.MENU.TEST_LANDS", 24, null, UiKit.INK_SOFT)
+		header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_column.add_child(header)
+		for land in TEST_LANDS:
+			MenuSheet.button(_column, land[0], enter.bind(land[1]))
 	_column.add_child(HSeparator.new())
 	MenuSheet.button(_column, "UI.MENU.GRAPHICS", _open.bind(GraphicsScreen))
 	MenuSheet.button(_column, "UI.MENU.AUDIO", _open.bind(AudioScreen))
@@ -43,8 +48,26 @@ func _process(_delta: float) -> void:
 		_first.grab_focus()
 
 
-## Loads the land at `path`, ready to play, in place of the menu.
-func enter(path: String) -> void:
+## Starts from the beginning, at the Road Gate of Stillmere.
+func new_game() -> void:
+	GameSession.new_game()
+	enter(START_LAND)
+
+
+## Goes back to where the last save left Wren.
+func continue_game() -> void:
+	if not GameSession.load_game():
+		return
+	var land := GameSession.journey.land
+	if land == "" or not ResourceLoader.exists(land):
+		enter(START_LAND)
+	else:
+		enter(land, GameSession.journey.spot)
+
+
+## Loads the land at `path`, ready to play, in place of the menu. Wren starts at
+## `spot` when given, else where the land puts her.
+func enter(path: String, spot: Variant = null) -> void:
 	if _loading:
 		return
 	_loading = true
@@ -59,6 +82,8 @@ func enter(path: String) -> void:
 	tree.root.add_child(level)
 	tree.current_scene = level
 	PlayKit.attach(level)
+	if spot != null and level.get("player") is Node3D:
+		(level.get("player") as Node3D).global_position = spot + Vector3.UP * 0.3
 	queue_free()
 
 
