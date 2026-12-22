@@ -5,7 +5,7 @@ Tutti usano l'atlante di questa cartella (legni, pietre e intonaco quasi bianchi
 [`hp_house_kit`](../hp_house_kit/README.md): forme e colori cambiano, i materiali restano gli stessi, così il villaggio resta coordinato.
 Regole d'uso (superfici, contorno, ombra dal solo LOD2, cambio LOD) uguali a quelle di `hp_house_kit`.
 
-Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `stillmere`, `forest_*` in `cedar_deep`, `mountain_*` in `eight_vales`, `coast_*` in `narrows`. Puntano agli atlanti di `hollow_plains`: non spostarli da soli.
+Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `stillmere`, `forest_*` in `cedar_deep`, `mountain_*` in `eight_vales`, `coast_*` in `narrows`, `hold_*` in `scrivenhold`. Puntano agli atlanti di `hollow_plains`: non spostarli da soli.
 
 ## Porte, botole e parti mobili
 
@@ -312,3 +312,36 @@ In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco
 | `coast_catch` | pescato: casse di pesce, nasse, galleggianti e rete | 3,4 x 1,8 x 1,2 | 14.365 / 5.045 / 1.338 |  |
 
 Per montarlo: sabbia a quota 0, banchina a 2 m, primo gradone a 5,25 m, secondo a 8,5 m (una `coast_stairs` tra un livello e l'altro). `coast_net_house` va sul primo gradone, col retro contro il secondo. Le barche appoggiano a quota 0 con la prua verso -X; in acqua si abbassano di circa 0,25 m. I conci e i pali della banchina scendono 0,5 m sotto la sabbia.
+
+## Mercato di Scrivenhold
+
+In `../../scrivenhold/`, script `hold.py`, concept `08-scrivenhold-mercato.jpg`. Conci color crema, intonaco chiaro, ardesia azzurra, travi scure. Prefisso `hold_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `hold_wing_400_a` | ala su portico aperto, passo 4 m | 5,1 x 6,1 x 8,4 | 20.129 / 5.053 / 2.294 | 1 |
+| `hold_wing_400_dormer` | come sopra, con abbaino | 5,1 x 6,1 x 8,6 | 22.215 / 5.619 / 2.686 | 1 |
+| `hold_wing_400_gate` | ala con portone chiuso | 5,1 x 6,0 x 8,4 | 16.503 / 4.484 / 2.099 |  |
+| `hold_wing_400_shop` | ala con porta, vetrina e insegna | 5,1 x 6,5 x 8,4 | 18.140 / 4.712 / 2.127 |  |
+| `hold_wing_end` | testata con timpano a travi e camino, si accosta al capo destro di una fila (origine sul giunto) | 1,4 x 5,9 x 9,6 | 13.972 / 4.837 / 2.169 |  |
+| `hold_corner_house` | casa d'angolo con androne, abbaino e camino | 7,8 x 7,7 x 11,9 | 58.213 / 17.911 / 7.408 |  |
+| `hold_timber_house` | casa a graticcio sporgente su base di pietra | 6,3 x 6,7 x 10,5 | 44.295 / 11.948 / 5.248 |  |
+| `hold_clock_tower` | torre dell'orologio, quadranti sui quattro lati | 5,8 x 5,8 x 19,6 | 47.947 / 19.160 / 8.122 |  |
+| `hold_terrace_400` | terrazza con balaustra sopra il portico, passo 4 m, piano a 3,6 m | 4,9 x 5,9 x 4,7 | 14.762 / 5.221 / 1.980 | 1 |
+| `hold_stairs_360` | scala esterna al piano alto: sale 3,6 m in 5,4 m, più 1,5 m di pianerottolo (origine al piede) | 3,5 x 8,0 x 4,2 | 21.031 / 10.434 / 4.143 |  |
+| `hold_plaza_stairs` | scala tra le due piazze: sale 1,6 m in 3 m (origine al piede) | 4,3 x 4,1 x 2,2 | 6.308 / 3.428 / 1.397 |  |
+| `hold_plaza_wall_300` | muro tra le due piazze, 3 m, con parapetto | 3,8 x 1,5 x 2,3 | 2.130 / 800 / 359 |  |
+| `hold_plaza_wall_300_b` | come sopra, con targa e lanterna | 3,8 x 1,6 x 2,3 | 2.307 / 898 / 387 |  |
+| `hold_plaza_pillar` | pilastro d'angolo con vaso | 1,6 x 1,6 x 3,4 | 3.952 / 885 / 454 |  |
+| `hold_fountain` | fontana con coppa e zampilli | 5,8 x 5,9 x 3,0 | 24.678 / 4.106 / 1.443 |  |
+| `hold_stall_bread` | banco del pane | 3,6 x 2,2 x 2,6 | 14.445 / 1.530 / 859 |  |
+| `hold_stall_greens` | banco degli ortaggi | 3,7 x 2,1 x 2,6 | 11.065 / 2.272 / 1.334 |  |
+| `hold_stall_books` | banco di libri e carte | 3,6 x 2,1 x 2,6 | 4.381 / 1.380 / 902 |  |
+| `hold_stall_cloth` | banco delle stoffe | 3,6 x 2,2 x 2,6 | 3.847 / 1.520 / 902 |  |
+| `hold_topiary_a` | alberello potato a palla | 1,7 x 1,5 x 2,4 | 15.606 / 695 / 242 |  |
+| `hold_topiary_b` | alberello a due palle | 1,6 x 1,8 x 2,5 | 15.141 / 815 / 290 |  |
+| `hold_handcart` | carretto a mano | 2,8 x 1,8 x 1,0 | 6.889 / 1.144 / 688 |  |
+| `hold_paving_a` | lastricato 4 x 4 m (senza collisione) | 4,4 x 4,4 x 0,3 | 3.553 / 1.510 / 220 |  |
+| `hold_paving_b` | variante | 4,4 x 4,5 x 0,3 | 3.173 / 1.320 / 240 |  |
+
+Per montarlo: piazza bassa a quota 0, corte alta a 1,6 m. Le ali si accostano a passo di 4 m con la fronte 2,4 m davanti all'origine; `hold_terrace_400` entra nella stessa fila. Un capo di fila visibile vuole `hold_wing_end`, altrimenti si vede il portico in sezione.
