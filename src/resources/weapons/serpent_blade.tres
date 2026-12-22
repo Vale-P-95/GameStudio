@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="1_weapon"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/blade.tres" id="2_family"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_serpent_blade.tres" id="3_head"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_bone_grip.tres" id="4_haft"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_leather_wrap.tres" id="5_binding"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_hero_serpent_blade.glb" id="6_hero"]
+
+[resource]
+script = ExtResource("1_weapon")
+display_name = "Serpent blade"
+family = ExtResource("2_family")
+head = ExtResource("3_head")
+haft = ExtResource("4_haft")
+binding = ExtResource("5_binding")
+hero_scene = ExtResource("6_hero")
+hero_head = ExtResource("3_head")
+hero_haft = ExtResource("4_haft")
+hero_binding = ExtResource("5_binding")
+hero_roll_degrees = 180.0

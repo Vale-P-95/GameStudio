@@ -14,8 +14,8 @@ const MAX_GRAFTS := 3
 @export var binding: WeaponPart
 @export var grafts: Array[Graft] = []
 ## Whole-weapon model made from the Higgsfield concept (grip at the origin, head
-## on +Y). When set it is shown instead of the parts; stats still come from the
-## parts.
+## on +Y; WeaponVisual turns it to point along -Z). When set it is shown instead
+## of the parts; stats still come from the parts.
 @export var hero_scene: PackedScene
 ## Stock parts of the hero model. The hero model shows only while the weapon
 ## still has exactly these parts and no grafts; once a part changes at the
@@ -24,6 +24,19 @@ const MAX_GRAFTS := 3
 @export var hero_head: WeaponPart
 @export var hero_haft: WeaponPart
 @export var hero_binding: WeaponPart
+## Turns the hero model around its own length, so that the cutting edge leads
+## the swing.
+@export_range(-180.0, 180.0, 1.0) var hero_roll_degrees: float = 0.0
+## Where the swing trail starts and ends along the weapon, in metres from the
+## grip. Zero uses the family's span.
+@export var trail_span := Vector2.ZERO
+
+
+## Start and end of the swing trail along the weapon, in metres from the grip.
+func get_trail_span() -> Vector2:
+	if trail_span != Vector2.ZERO or family == null:
+		return trail_span
+	return family.trail_span
 
 
 ## True when the whole-weapon model stands in for the parts.

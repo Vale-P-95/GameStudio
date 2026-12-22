@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_light_1.tres" id="3_light_1"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_light_2.tres" id="4_light_2"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_light_3.tres" id="5_light_3"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_light_4.tres" id="6_light_4"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_heavy.tres" id="7_heavy"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_heavy_followup.tres" id="8_heavy_followup"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_running.tres" id="9_running"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_air.tres" id="10_air"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_dodge_sweep.tres" id="11_dodge_sweep"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_counter.tres" id="12_counter"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/blade_page_strike.tres" id="13_page_strike"]
+
+[resource]
+script = ExtResource("1_family")
+id = &"blade"
+display_name = "Blade"
+light_moves = Array[ExtResource("2_attack")]([ExtResource("3_light_1"), ExtResource("4_light_2"), ExtResource("5_light_3"), ExtResource("6_light_4")])
+heavy_move = ExtResource("7_heavy")
+heavy_followup_move = ExtResource("8_heavy_followup")
+running_move = ExtResource("9_running")
+air_move = ExtResource("10_air")
+dodge_move = ExtResource("11_dodge_sweep")
+counter_move = ExtResource("12_counter")
+page_strike_move = ExtResource("13_page_strike")
+base_stamina_cost = 8.0
+trail_span = Vector2(0.25, 0.85)
+stow_lift = 0.08

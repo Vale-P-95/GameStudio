@@ -54,7 +54,7 @@ const OUTFIT_BODY := "OutfitBody"
 		Vector3(-0.9716, -0.0687, 0.2265),
 		Vector3(-0.0680, 0.9976, 0.0112)
 	),
-	Vector3(-0.1600, 0.1075, 0.0867)
+	Vector3(-0.1700, 0.3075, 0.0867)
 )
 @export var outfit: Outfit
 ## Land wear over the coat; null is a clean coat.
@@ -93,7 +93,8 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		if stowed[i] == null or back == null:
 			continue
 		var model := WeaponVisual.build(stowed[i])
-		model.transform = back_offset.translated_local(Vector3(0.06 * i, 0.0, 0.0))
+		var lift := stowed[i].family.stow_lift if stowed[i].family != null else 0.0
+		model.transform = back_offset.translated_local(Vector3(0.06 * i, lift, 0.0))
 		back.add_child(model)
 	var hip := slot(hip_bone)
 	if ranged != null and hip != null:

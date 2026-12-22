@@ -34,6 +34,12 @@ func _ready() -> void:
 	material_override = material
 
 
+## Runs the ribbon between two distances from the grip, along the weapon (-Z).
+func fit(span: Vector2) -> void:
+	base_offset = Vector3(0.0, 0.0, -span.x)
+	tip_offset = Vector3(0.0, 0.0, -span.y)
+
+
 ## Starts a trail with the attack's colour and point lifetime.
 func start(trail_color: Color, seconds: float) -> void:
 	color = trail_color

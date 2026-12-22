@@ -79,7 +79,7 @@ blender -b --factory-startup --python scripts/build_weapon_parts.py -- parts
 
 ## Armi intere dai concept (`hero/`, 21/12/2026)
 
-Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle creature (riferimento pulito, Hunyuan 3D v3, `tools/creature_pipeline` con texture 4K). `scripts/prepare_hero_weapon.py -- <in.glb> <out.glb> --length L --grip G` mette l'impugnatura all'origine e la testa su +Y. Se un'arma ha `hero_scene`, `WeaponVisual` usa il modello intero al posto dei tre pezzi.
+Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle creature (riferimento pulito, Hunyuan 3D v3, `tools/creature_pipeline` con texture 4K). `scripts/prepare_hero_weapon.py -- <in.glb> <out.glb> --length L --grip G` mette l'impugnatura all'origine e la testa su +Y. Se un'arma ha `hero_scene`, `WeaponVisual` usa il modello intero al posto dei tre pezzi e lo gira di 90°, così la testa guarda -Z come i pezzi (E-26). `hero_roll_degrees` lo ruota sul proprio asse se il filo sta dal lato sbagliato rispetto al colpo; `trail_span` dice dove inizia e finisce la scia.
 
 | File | Lunghezza | Impugnatura (frazione dal fondo) | In uso |
 | --- | --- | --- | --- |
@@ -93,11 +93,11 @@ Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle
 | `wpn_hero_grapnel.glb` | 1,5 m | 0,20 | — |
 | `wpn_hero_crossbow.glb` | 0,75 m | 0,35 | — |
 | `wpn_hero_punt_pole.glb` | 2,1 m | 0,32 | — (`punt_pole.tres` resta modulare: è l'arma dei test e del banco) |
-| `wpn_hero_serpent_blade.glb` | 0,95 m | 0,12 | — (testa `head_serpent_blade`, famiglia `blade` non ancora giocabile) |
+| `wpn_hero_serpent_blade.glb` | 0,95 m | 0,12 | `serpent_blade.tres` (testa `head_serpent_blade`, impugnatura d'osso, fascia di cuoio) |
 | `wpn_hero_marsh_fork.glb` | 1,9 m | 0,32 | `marsh_fork.tres` (testa `head_pitchfork`, asta di frassino, filo cerato) |
 | `wpn_hero_mill_pestle.glb` | 1,15 m | 0,16 | — (testa `head_paper_pestle`, famiglia `maul` non ancora giocabile) |
 | `wpn_hero_needle_cutter.glb` | 0,38 m | 0,18 | — (testa `head_needle_cutter`, famiglia `twin` non ancora giocabile) |
-| `wpn_hero_sickle.glb` | 0,58 m | 0,16 | — (testa `head_sickle`, famiglia `blade` non ancora giocabile) |
+| `wpn_hero_sickle.glb` | 0,58 m | 0,16 | `reed_sickle.tres` (testa `head_sickle`, manico corto di quercia, filo cerato) |
 | `wpn_hero_harpoon.glb` | 1,6 m | 0,22 | — (testa `head_harpoon`, famiglia `hook` non ancora giocabile) |
 
 Le ultime sei (21/12/2026) vengono da tavole multivista Muse e basi Hunyuan 3.1. Per lame e aghi si passa `--head-end max`: la scelta automatica prende l'estremo più largo, che qui può essere il manico.
