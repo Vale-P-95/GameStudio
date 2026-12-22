@@ -311,6 +311,19 @@ Confronto tra ciò che fanno i giochi riusciti e il codice di oggi (`main` del 2
 
 **Fonti e limiti.** I fatti sul gioco vengono da ricerche nel codice; le fonti esterne sono poche e solo di principio. I-156 e i 2 s di I-157 sono valori di partenza, non verificati.
 
+### Quindicesima tornata: il combattimento a confronto (22/12/2026)
+
+Confronto su peso dei colpi, lettura degli attacchi, telecamera, schivata e risposta ai comandi. **Fatto leggendo il codice, non giocando.** Lettura degli attacchi e telecamera sono già coperte (`design/mechanics/piano-sistema-combattimento.md`, I-134..I-138, I-157): qui non aggiungiamo nulla. In ordine di impatto.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+|---|---|---|---|---|---|---|
+| I-158 | Dopo una sconfitta si riparte vicino allo scontro, in fretta | Elden Ring (Stakes of Marika) | Oggi Wren resta a terra 3 s e torna al punto d'ingresso della terra (`player.gd`, `respawn`). Si salva un punto al limite dell'arena, dissolvenza d'inchiostro, un tasto per saltare l'attesa | Combattimento, Livelli | Alta | Proposta |
+| I-159 | La parata interrompe i colpi leggeri | God of War, serie originale (parata e schivata annullano i colpi base) | Oggi solo la schivata annulla un leggero, a colpo finito: premendo la parata non succede nulla fino a fine animazione. Stessa regola della schivata (I-49), i pesanti restano impegnati | Combattimento | Alta | Proposta |
+| I-160 | Senza aggancio, il colpo si gira da solo verso la creatura vicina | Ghost of Tsushima (niente aggancio, per passare svelti tra i nemici); la correzione di mira è idea nostra | Oggi senza aggancio il colpo va dove punta lo stick o dove Wren guarda. Correzione solo entro circa 3 m e 45°, disattivabile, mai se lo stick indica altrove | Combattimento, Accessibilità | Media | Proposta |
+| I-161 | Il gamepad vibra quando colpisci, pari, schivi bene o vieni colpito | Pratica comune; Game Accessibility Guidelines per il cursore | Nessuna vibrazione nel codice. Si aggancia agli stessi tre livelli di scossa e fermo immagine (`FeedbackTiers`), con cursore di intensità e spegnimento | Combattimento, Interfaccia | Media | Proposta |
+
+Fonti: [gamesradar su Elden Ring](https://www.gamesradar.com/elden-ring-bosses-wont-require-a-trek-to-get-back-to) , [Game Developer, "Combat Canceled: God of War"](https://www.gamedeveloper.com/pc/combat-canceled-i-god-of-war-i-action-game-design), [GameSpot su Ghost of Tsushima senza aggancio](https://www.gamespot.com/articles/why-ghost-of-tsushima-doesnt-have-a-lockon-mechani/1100-6479890), [Game Accessibility Guidelines sulle vibrazioni](https://gameaccessibilityguidelines.com/include-toggle-slider-for-any-haptics/).
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
