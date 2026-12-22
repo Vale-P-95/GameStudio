@@ -35,3 +35,18 @@ stile C).
 - **Bacile:** le quattro viste non hanno i ciocchi nella stessa posizione; sui ciocchi restano venature un po' mosse.
 - **Sala:** la lanterna del concept e' una piccola sporgenza della parete, non un oggetto (niente emissivo per ora).
 - **Piattaforma:** il tronco della base finisce poco sopra il piano (un moncone); il resto dell'albero va in scena.
+
+## Elementi ripetibili dello scatter (21/12/2026, sera)
+
+Dalla tavola `assets/art/concept/environments/cedar-deep-elementi-ripetibili-sheet.jpg`, basi Hunyuan 3.0 già pagate.
+Ogni cartella ha il suo README. LOD1 al 30% e LOD2 al 10%, texture 4K / 2K / 1K dentro i GLB, niente .blend.
+Il cedro maturo è in `cedar_mature/`.
+
+| Elemento | Misure | LOD0 (tris) | ΔE00 sulla tavola |
+|---|---|---|---|
+| `cedar_deep_giant_trunk/` base di cedro gigante | alta 12 m | 12.000 | 1,4 |
+| `cedar_deep_dead_snag/` tronco morto in piedi | alto 9 m | 8.000 | 1,0 |
+| `cedar_deep_fallen_log/` tronco caduto con funghi | 1,4 x 5,7 m | 7.936 | 2,3 |
+| `cedar_deep_boulders/` massi muschiosi | alti 1,6 m | 6.000 | 1,4 |
+
+Confronto: `production/qa/evidence/environments/cedar-deep-elementi-2026-12-21.jpg`.

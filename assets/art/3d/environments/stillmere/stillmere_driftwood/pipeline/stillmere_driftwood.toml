@@ -1,0 +1,18 @@
+# Tronco di deriva di Stillmere (base Hunyuan gia pagata, arrivata come zip OBJ, convertita in GLB)
+id = "stillmere_driftwood"
+name = "Stillmere_Driftwood"
+glb = "stillmere_driftwood.glb"
+height_m = 0.6
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 6000
+protect_top_frac = 0.0
+protect_density = 1.0
+protect_boxes = []
+bake_res = 4096
+head_density = 1.0
+head_frac = 0.1
+lod_ratios = [0.3, 0.1]
+bake_samples = 8
+touchups = []

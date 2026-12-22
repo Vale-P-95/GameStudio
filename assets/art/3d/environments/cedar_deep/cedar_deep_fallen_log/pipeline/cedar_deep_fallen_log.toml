@@ -1,0 +1,18 @@
+# Tronco caduto con funghi di Cedar Deep (base Hunyuan gia' pagata, GLB grezzo fuori dal repo)
+id = "cedar_deep_fallen_log"
+name = "Cedar_Deep_Fallen_Log"
+glb = "cedar_deep_fallen_log.glb"
+height_m = 1.4
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 10000
+protect_top_frac = 0.0
+protect_density = 1.0
+protect_boxes = []
+bake_res = 4096
+head_density = 1.0
+head_frac = 0.1
+lod_ratios = [0.3, 0.1]
+bake_samples = 8
+touchups = []
