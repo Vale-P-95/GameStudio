@@ -18,7 +18,8 @@
     0.8
   ],
   "showers": {"chance": 0.3, "hours": 2.0, "peak": 0.8},
-  "keys": [
+  "depth_fog": {"begin": 60, "end": 650, "strength": 400},
+    "keys": [
     {
       "hour": 0.0,
       "preset": "plains_night",
@@ -58,34 +59,34 @@
     {
       "hour": 10.0,
       "preset": "plains_morning",
-      "energy": 1.7,
+      "energy": 1.9,
       "cloud_coverage": 0.2,
       "sky_top": "#2F7CCB",
-      "ambient_color": "#B9AA9C",
+      "ambient_color": "#99A6C4",
       "ambient_energy": 0.66,
       "horizon_curve": 0.3,
       "sky_horizon": "#CFE0EA",
-      "light_color": "#FFDDAA"
+      "light_color": "#FFD491"
     },
     {
       "hour": 12.5,
       "preset": "plains_noon",
-      "energy": 2.0,
+      "energy": 2.2,
       "cloud_coverage": 0.2,
       "sky_top": "#2F7CCB",
-      "ambient_color": "#B9AA9C",
+      "ambient_color": "#99A6C4",
       "ambient_energy": 0.66,
       "horizon_curve": 0.3,
       "sky_horizon": "#CFE0EA",
-      "light_color": "#FFE6BC"
+      "light_color": "#FFDDA4"
     },
     {
       "hour": 14.8,
       "preset": "plains_morning",
-      "light_color": "#FFD9A0",
-      "energy": 2.3,
+      "light_color": "#FFCE88",
+      "energy": 2.45,
       "sky_top": "#2F7CCB",
-      "ambient_color": "#B9AA9C",
+      "ambient_color": "#99A6C4",
       "fog_density": 0.0004,
       "cloud_coverage": 0.2,
       "ambient_energy": 0.66,
