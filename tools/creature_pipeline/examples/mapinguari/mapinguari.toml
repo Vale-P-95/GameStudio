@@ -1,0 +1,21 @@
+# Mapinguari (Cedar Deep, ramo sud-est): bestia pelosa di circa 4 m, un solo occhio, bocca verticale, zoccoli rovesciati
+# (design/bestiary/schede-dettaglio/cedar-deep.md). Base Hunyuan 3.1 Pro da 4 viste, 500k facce, PBR (job 1af10f48, 22/12);
+# GLB grezzo fuori dal repo, URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "mapinguari"
+name = "Mapinguari"
+glb = "mapinguari.glb"
+height_m = 4.0
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 90000
+protect_top_frac = 0.25            # volto, occhio e inizio della bocca
+protect_density = 1.8
+bake_res = 4096
+head_density = 3.0
+head_frac = 0.25
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+bake_extrusion = 0.006
+uv_tool = "xatlas"
+touchups = []

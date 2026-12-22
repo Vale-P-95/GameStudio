@@ -672,6 +672,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** I cacciatori raccontano che esce soprattutto nei giorni di festa. Chi va nella foresta in quei giorni rischia di non tornare. I proiettili rimbalzano sul suo pelo. L’unico punto debole è l’ombelico. Alcuni saggi pensano che discenda da una bestia antichissima, oggi scomparsa.
 
+**Immagini.**
+
+![Mapinguari, tavola di riferimento Higgsfield](../../assets/art/concept/creatures/mapinguari/mapinguari_tavola_multivista.jpg)
+
+![Mapinguari, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/mapinguari/mapinguari_stile_c_34.jpg)
+
 ### Rakshasa
 
 *Foreste · ostile · umana*
@@ -747,6 +753,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive nelle foreste e sulle colline lontane, in una terra verde dove abitano le volpi. A volte si nasconde nelle corti dei re.
 
 **Storia.** Gli antichi scrissero che in una terra lontana viveva una volpe con nove code. Si racconta che una volpe prese forma di donna ed entrò nella corte di un re. Il re, stregato dalla sua bellezza, trascurò il regno, che cadde in rovina. Altre storie parlano di volpi tragiche, che desiderano diventare umane. Spesso il loro sogno svanisce per un solo errore.
+
+**Immagini.**
+
+![Volpe a nove code, tavola di riferimento Higgsfield](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_tavola_multivista.jpg)
+
+![Volpe a nove code, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_stile_c_34.jpg)
 
 ### Vukub-Cakix
 
