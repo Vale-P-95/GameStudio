@@ -53,6 +53,9 @@ RECIPES = {
 }
 # painted once, not repeated: a single door and the trim sheet (export these at 2048)
 SINGLE = {"hp_door", "hp_trim"}
+# one painting of the whole tile, already made seamless with grade.py seam: no repeat, so no
+# pattern every 2 m (export at 2048, 512 px per metre)
+WHOLE = {"hp_fieldstone"}
 # metres covered by one 4096 tile (2x2 paintings)
 SIZES = {"wood_wet": 4, "wood_cut": 2, "bark_alder": 2, "bark_cedar": 2, "thatch": 2,
          "stone_wall": 4, "stone_cedar": 4, "canvas": 2, "iron": 2, "wood_cedar": 4,
@@ -66,7 +69,7 @@ def build(name):
     width, ramp, strength, roughness = RECIPES[name]
     g = Graph("surface_%s" % name)
     src = g.node("image", image=os.path.join(PAINTED, "surface_%s_muse.png" % name))
-    if name in SINGLE:
+    if name in SINGLE or name in WHOLE:
         albedo = src
     else:
         albedo = g.repeat(g.link(src, g.node("make_tileable", w=width)), 2)

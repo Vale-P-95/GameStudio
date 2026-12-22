@@ -74,7 +74,7 @@ File `surface_hp_<nome>_{albedo,normal}.png` in `assets/art/environments/materia
 
 | Nome | Lato (m) | Pixel | Uso |
 | --- | --- | --- | --- |
-| `hp_fieldstone` | 4 | 4096 | muri, basi, camini |
+| `hp_fieldstone` | 4 | 2048 | muri, basi, camini |
 | `hp_plaster` | 4 | 4096 | intonaco a calce |
 | `hp_planks` | 4 | 4096 | imposte, steccati, carri (assi verticali) |
 | `hp_timber` | 2 | 4096 | travi e pali (vena orizzontale: ruotare le UV sui pali) |
@@ -94,3 +94,17 @@ File `surface_hp_<nome>_{albedo,normal}.png` in `assets/art/environments/materia
 Il campo arato è uno strato di Terrain3D: `assets/art/environments/terrain/terrain_furrows_{albedo,normal}.png` (solchi lungo V, 5 m per dipinto).
 
 Il trim sheet ha sei fasce alte uguali, dall'alto: bordo di zolle, trave, conci d'angolo, architrave, colmo di paglia, davanzale. Ogni fascia si ripete in orizzontale (V della fascia `i`, da 0: da `1-(i+1)/6` a `1-i/6`).
+
+### Varianti e correzioni dopo la prova in Blender
+
+Travi meno rosse e tetto più dorato (`grade.py base`, da lanciare una volta dopo l'export). La pietra di campo è un dipinto unico da 4 m reso ripetibile tagliando lungo le fughe (`grade.py seam`): niente ripetizione ogni 2 m.
+
+Varianti (`grade.py variants`), solo albedo, con la normale del materiale base: `surface_<nome>_<variante>_albedo.png`.
+
+| Materiale | Varianti |
+| --- | --- |
+| `hp_fieldstone` | grigio, muschio, sporco |
+| `hp_plaster` | bianco, ocra, fumo |
+| `hp_timber` | affumicato, argento |
+| `hp_planks` | argento, scuro, muschio |
+| `hp_turfroof` | secco, verde, terra |
