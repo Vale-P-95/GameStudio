@@ -1,4 +1,4 @@
-## The leprechaun's bench under the plank bridge (I-114, I-115). It gives
+## The leprechaun's bench on the village pier (I-114, I-115). It gives
 ## itself away by the tick of a little hammer; once found it stays, and the
 ## map notes it. The hammer is the recorded tap.
 class_name CobblerBench
@@ -40,6 +40,10 @@ func _ready() -> void:
 	add_child(landmark)
 	GameSession.map.place_noted.connect(_on_place_noted)
 	Events.game_loaded.connect(_on_game_loaded)
+	var lamp := LanternPost.new()
+	lamp.position = Vector3(-1.5, 0.0, -0.3)
+	lamp.rotation.y = PI / 4.0
+	add_child(lamp)
 	_fit.call_deferred()
 
 
