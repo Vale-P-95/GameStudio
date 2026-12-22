@@ -134,6 +134,7 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 	if info["collide"] != "none":
 		body = StaticBody3D.new()
 		body.name = "%s_body" % key
+		body.set_meta(&"floor", kind)
 		body.collision_layer = LAYER_WORLD
 		body.position = origin
 		add_child(body)
