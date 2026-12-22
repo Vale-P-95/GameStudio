@@ -92,7 +92,13 @@ static func _add_clouds(holder: Node3D) -> void:
 	smoke_tool.radius = 0.5
 	_take_looks(holder, SmokeCloud.create(smoke_tool), "Smoke")
 	_take_looks(holder, FeverCloud.create(0.5, 1.0, 0.0), "Fever")
-	_take_looks(holder, Snare.create(smoke_tool), "Snare")
+	# The snare's look is a kit piece: it builds its meshes when it enters the tree.
+	var snare := Snare.create(smoke_tool)
+	var loop := snare.get_child(0)
+	snare.remove_child(loop)
+	loop.name = "Snare1"
+	holder.add_child(loop)
+	snare.free()
 	var ripple := (load(WaterRipple.SCENE_PATH) as PackedScene).instantiate()
 	ripple.set_script(null)
 	ripple.name = "Ripple"
@@ -201,11 +207,12 @@ static func _add_mesh(
 	return instance
 
 
-## Moves the meshes of an effect that was never added to the tree into `holder`, then frees it,
-## so none of its gameplay runs.
+## Moves the meshes and particles of an effect that was never in the tree into `holder`, then frees
+## it, so none of its gameplay runs.
 static func _take_looks(holder: Node3D, effect: Node, label: String) -> void:
 	var count := 0
-	for node in effect.find_children("*", "MeshInstance3D", true, false):
+	var looks := effect.find_children("*", "GeometryInstance3D", true, false)
+	for node in looks:
 		node.get_parent().remove_child(node)
 		node.owner = null
 		count += 1
