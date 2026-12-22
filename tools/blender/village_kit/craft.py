@@ -357,5 +357,7 @@ def line_backs(mb, v):
             for g in E[frozenset((key(a), key(b)))]:
                 if g not in bad and N_[g].dot(N_[k]) > .85 and bare(g, sum((P_[i] for i in F_[g]), Vector())/len(F_[g])): bad.add(g); todo.append(g)
     for k in sorted(bad):
+        c = sum((P_[i] for i in F_[k]), Vector())/len(F_[k])-N_[k]*.012
+        if any(N_[j].dot(N_[k]) < -.95 for _, _, j, _ in T.find_nearest_range(c, .010)): continue      # li' c'e' gia' la faccia vera: la copia sfarfallerebbe
         f, u = F_[k], mb.uv[K[k]]; b = len(mb.v); mb.v += [P_[i]-N_[k]*.012 for i in f][::-1]; mb.c += [tuple(.58*c for c in mb.c[i]) for i in f][::-1]; mb.f.append([b+i for i in range(len(f))]); mb.uv.append(list(u)[::-1]); mb.m.append(0); mb.sm.append(False)
     return len(bad)
