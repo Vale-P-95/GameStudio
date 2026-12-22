@@ -27,6 +27,7 @@ group_uniforms distance;
 // The blades sink into the ground between these distances from the eye (m).
 uniform vec2 fade_out = vec2(60.0, 80.0);
 uniform vec2 fade_in = vec2(0.0, 0.0);
+uniform vec2 near_clear = vec2(0.8, 1.7);
 
 group_uniforms ramp;
 uniform vec3 shadow_tint : source_color = vec3(0.60, 0.55, 0.76);
@@ -56,6 +57,10 @@ void vertex() {
 	}
 	// On bare earth only the hardiest blades stand.
 	shown *= 1.0 - patch.a * step(0.12, fract(v_tone * 7.0)) * thins_out;
+	// Nothing stands right in front of the eye: the whole patch lies down when it comes close.
+	vec3 near_point = MODEL_MATRIX[3].xyz;
+	near_point.y += clamp(CAMERA_POSITION_WORLD.y - near_point.y, 0.0, 1.6);
+	shown *= smoothstep(near_clear.x, near_clear.y, distance(near_point, CAMERA_POSITION_WORLD));
 	world.y = mix(root.y - 0.05, world.y, shown);
 	world += wind_offset(floor(root * 1.5) / 1.5, world, v_height * v_height, sway, TIME) * shown;
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;

@@ -19,6 +19,7 @@ WIDTH = 8.0
 FOOT = -1.5
 STEP = 0.07
 FACE_LODS = (0.30, 0.09, 0.022)
+SCREE_LODS = (0.10, 0.03, 0.007)
 SCREE_STONES = 18
 
 
@@ -113,6 +114,30 @@ def face(seed):
     return points.reshape(-1, 3), quads.reshape(-1, 4), colour.reshape(-1, 3)
 
 
+def weather(rng, points, size):
+    """Cuts the beds of the wall into a block: ledges, joints between them, chips and a crack."""
+    low, high = points[:, 2].min(), points[:, 2].max()
+    joints = [low - 0.01]
+    while joints[-1] < high:
+        joints.append(joints[-1] + rng.uniform(0.10, 0.34) * max(size, 0.35))
+    joints = np.array(joints)
+    chips, wander = waves(rng, 5.0 / size), waves(rng, 1.6 / size)
+    level = points[:, 2] + 0.05 * size * wander(points[:, 0], points[:, 1])
+    bed = np.clip(np.searchsorted(joints, level) - 1, 0, len(joints) - 2)
+    away = np.minimum(np.abs(level - joints[bed]), np.abs(joints[bed + 1] - level)) / size
+    groove = 1 - smooth(0.0, 0.055, away)
+    way = rng.uniform(0, 6.28)
+    across = np.abs(points[:, 0] * np.cos(way) + points[:, 1] * np.sin(way)
+                    + 0.12 * size * wander(points[:, 2] * 2, points[:, 0]) - rng.uniform(-0.3, 0.3) * size)
+    crack = 1 - smooth(0.0, 0.05, across / size)
+    stand = rng.uniform(-0.11, 0.07, len(joints))[bed]
+    grow = 1 + stand - 0.10 * groove - 0.07 * crack
+    grow = grow + 0.030 * chips(points[:, 0] + points[:, 2], points[:, 1] - points[:, 2])
+    worn = points * np.stack([grow, grow, 1 - 0.06 * crack], axis=-1)
+    tones = np.full(len(points), rng.random()) * 0.6 + rng.random(len(joints))[bed] * 0.4
+    return worn, np.stack([tones, np.maximum(groove * 0.85, crack), rng.random(len(joints))[bed]], -1)
+
+
 def stone(rng, size, detail):
     """One broken block: a ball cut by planes, mostly across its three axes."""
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=detail, radius=1.0)
@@ -126,12 +151,13 @@ def stone(rng, size, detail):
         over = points @ way - rng.uniform(0.50, 0.80)
         points = points - np.maximum(over, 0)[:, None] * way
     points = points * [1.0, rng.uniform(0.6, 0.95), rng.uniform(0.4, 0.75)] * size
+    points, colours = weather(rng, points, size)
     spin, tip = rng.uniform(0, 6.28), rng.uniform(-0.45, 0.45)
     points = points @ np.array([[1, 0, 0], [0, np.cos(tip), -np.sin(tip)],
                                 [0, np.sin(tip), np.cos(tip)]])
     points = points @ np.array([[np.cos(spin), -np.sin(spin), 0], [np.sin(spin), np.cos(spin), 0],
                                 [0, 0, 1]])
-    return points, faces
+    return points, faces, colours
 
 
 def scree(seed, level):
@@ -140,15 +166,15 @@ def scree(seed, level):
     points, faces, colours, count = [], [], [], 0
     for i in range(SCREE_STONES):
         size = 1.35 * (1 - i / SCREE_STONES) ** 1.5 + 0.13
-        detail = (3 if size > 0.6 else 2 if size > 0.25 else 1) - level
-        p, f = stone(rng, size, max(detail, 1))
+        detail = 5 if size > 0.6 else 4 if size > 0.25 else 3
+        p, f, c = stone(rng, size, detail)
         far = rng.uniform(0, 1) * (1.6 + 1.6 * i / SCREE_STONES)
         p += [rng.uniform(-2.5, 2.5), 0.9 - far, size * 0.22]
         if level == 2 and size < 0.3:
             continue
         points.append(p)
         faces.append(f + count)
-        colours.append(np.tile([rng.random(), 0.0, rng.random()], (len(p), 1)))
+        colours.append(c)
         count += len(p)
     return np.concatenate(points), np.concatenate(faces), np.concatenate(colours)
 
@@ -181,11 +207,12 @@ def main():
         name = f"{args.name}_LOD{level}"
         if args.kind == "face":
             item = add_mesh(name, *face(args.seed))
-            thin = item.modifiers.new("thin", "DECIMATE")
-            thin.ratio = share
-            bpy.ops.object.modifier_apply(modifier=thin.name)
         else:
             item = add_mesh(name, *scree(args.seed, level))
+            share = SCREE_LODS[level]
+        thin = item.modifiers.new("thin", "DECIMATE")
+        thin.ratio = share
+        bpy.ops.object.modifier_apply(modifier=thin.name)
         bpy.ops.object.shade_smooth_by_angle(angle=0.50)
         bpy.ops.export_scene.gltf(filepath=str(out / f"{name}.glb"), export_format="GLB",
                                   export_yup=True, export_tangents=False, export_apply=True,

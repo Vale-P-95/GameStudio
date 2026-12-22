@@ -8,6 +8,8 @@
 class_name GrassRing
 extends Node3D
 
+## Steepest slope a patch follows (rise per metre).
+const MAX_SLOPE := 0.8
 const SHADER := preload("res://assets/art/shaders/storybook_grass.gdshader")
 const LITTER_SHADER := preload("res://assets/art/shaders/storybook_litter.gdshader")
 ## Cells refilled in one frame while the viewer walks.
@@ -228,13 +230,14 @@ func _fill(holder: Node3D, cell: Vector2i) -> void:
 		part.visible = used > 0
 
 
-## A patch lies on the slope of the ground: a metre of flat mesh would float on a hill.
+## A patch lies on the slope of the ground: a metre of flat mesh would float on a hill. Next to
+## a wall or a step the slope is capped, or the shear would stretch the blades like spears.
 func _lay(x: float, z: float, turn: float, size: float, origin: Vector3) -> Transform3D:
 	var height: float = _height_source.call(x, z)
 	var rise_x: float = float(_height_source.call(x + 0.6, z)) - height
 	var rise_z: float = float(_height_source.call(x, z + 0.6)) - height
-	var across := Vector3(0.6, rise_x, 0.0) / 0.6
-	var along := Vector3(0.0, rise_z, 0.6) / 0.6
+	var across := Vector3(1.0, clampf(rise_x / 0.6, -MAX_SLOPE, MAX_SLOPE), 0.0)
+	var along := Vector3(0.0, clampf(rise_z / 0.6, -MAX_SLOPE, MAX_SLOPE), 1.0)
 	var tilt := Basis(across, Vector3.UP, along)
 	var basis := tilt * Basis(Vector3.UP, turn).scaled(Vector3.ONE * size)
 	return Transform3D(basis, Vector3(x, height, z) - origin)

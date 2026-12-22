@@ -15,8 +15,10 @@ const NEAR_GRID := Vector2(0.4, ROW / 7.0)
 const FAR_GRID := Vector2(3.0, ROW / 2.0)
 ## The field stands this far above the ground, so that the terrain never shows through (m).
 const LIFT := 0.05
-const BORDER := 1.6
-const SUNK := 0.14
+## Along the border the ridges flatten into a headland, then the soil slips under the grass (m).
+const BORDER := 4.2
+const SHORE := 1.3
+const SUNK := 0.10
 
 var _size := Vector2.ZERO
 var _at := Transform3D.IDENTITY
@@ -56,13 +58,15 @@ func build(
 
 ## Height of the soil above the ground at a point of the field, and its share of the ridge.
 func ridge_at(x: float, z: float) -> Vector2:
-	var border := smoothstep(0.0, BORDER, _edge(x, z))
+	var edge := _edge(x, z)
+	var border := smoothstep(SHORE * 0.5, BORDER, edge)
 	var wander := _clods.get_noise_2d(x * 0.06, z * 0.02) * 0.22
 	var wave := absf(sin((z + wander) / ROW * PI))
 	var share := pow(wave, 0.8)
 	var clod := _clods.get_noise_2d(x * 1.6, z * 1.6) * 0.075
-	# At the border the soil dives under the meadow: no straight line shows.
-	return Vector2(lerpf(-SUNK, LIFT + RIDGE * share + clod * (0.4 + share), border), share)
+	var ridge := (RIDGE * share + clod * (0.4 + share)) * border
+	var soil := lerpf(-SUNK, LIFT, smoothstep(0.0, SHORE, edge)) + ridge
+	return Vector2(soil, lerpf(0.62, share, border))
 
 
 ## Distance from the ragged border of the field (m), 0 at the border.
@@ -86,7 +90,7 @@ func _add_strip(box: Rect2, grid: Vector2, paint: ShaderMaterial, near: float, f
 			var height := _ground(x, z) + soil.x - center
 			verts.append(Vector3(x - middle.x, height, z - middle.y))
 			var clod := _clods.get_noise_2d(x, z) * 0.5 + 0.5
-			colors.append(Color(soil.y, clod, clampf(_edge(x, z) / BORDER, 0.0, 1.0)))
+			colors.append(Color(soil.y, clod, clampf(_edge(x, z) / SHORE, 0.0, 1.0)))
 	for j in count.y:
 		for i in count.x:
 			var a := j * (count.x + 1) + i

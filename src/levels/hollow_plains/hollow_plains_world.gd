@@ -27,6 +27,9 @@ const DIRT_TINT := Color(1.38, 1.32, 1.26)
 const STONE_TINT := Color(0.94, 0.92, 0.9)
 const STONE_UV_SCALE := 0.16
 ## Painted ground above this blend (0-1) carries no grass.
+## Width of the grass that grows over the border of a field, and of its trodden margin (m).
+const FIELD_GRASS := 1.2
+const FIELD_MARGIN := 4.0
 const GRASS_PAINT_LIMIT := 0.6
 
 var objects: ObjectPlacer
@@ -137,10 +140,11 @@ func _grows_grass(x: float, z: float) -> float:
 		return 0.0
 	var spot := Vector3(x, 0.0, z)
 	var data := terrain.data
+	# On a steep bank, painted or not, the bare earth shows.
+	var flat := smoothstep(0.80, 0.93, data.get_normal(spot).y)
 	if data.get_control_auto(spot):
-		# On a steep bank the bare earth shows.
-		return smoothstep(0.80, 0.93, data.get_normal(spot).y)
-	return 1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot))
+		return flat
+	return flat * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
 
 
 ## Pebbles, twigs and straw (0-1) lie everywhere but on slabs and ploughed soil; the roads
@@ -242,8 +246,12 @@ func _paint_field(field: Dictionary) -> void:
 		for dz in range(-reach, reach + 1):
 			var local := Vector2(dx, dz).rotated(turn).abs() - half
 			var away := maxf(local.x, local.y)
-			if away < -0.5:
-				_paint_point(center + Vector2(dx, dz), LAYER_PLOUGHED, clampf(-away, 0.0, 1.0))
+			away += _wear.get_noise_2d(center.x + dx, center.y + dz) * 0.8
+			if away >= -FIELD_GRASS:
+				continue
+			# Trodden earth along the border: the grass grows into it and hides the edge.
+			var layer := LAYER_DIRT if away > -FIELD_MARGIN else LAYER_PLOUGHED
+			_paint_point(center + Vector2(dx, dz), layer, clampf(-away - FIELD_GRASS, 0.0, 1.0))
 
 
 ## Blends `layer` over the straw at one ground vertex; the strongest paint wins.
