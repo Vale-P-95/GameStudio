@@ -4,6 +4,8 @@ class_name Bait
 extends Node3D
 
 const GROUP := &"bait"
+## Width of the outline of the food on the ground, metres.
+const OUTLINE := 0.0015
 
 var tool: QuickToolData
 var _age := 0.0
@@ -13,12 +15,7 @@ var _age := 0.0
 static func create(quick_tool: QuickToolData) -> Bait:
 	var bait := Bait.new()
 	bait.tool = quick_tool
-	var mesh := MeshInstance3D.new()
-	var shape := SphereMesh.new()
-	shape.radius = 0.15
-	shape.height = 0.2
-	mesh.mesh = shape
-	bait.add_child(mesh)
+	bait.add_child(KitPiece.create("bait_laid", OUTLINE))
 	return bait
 
 
