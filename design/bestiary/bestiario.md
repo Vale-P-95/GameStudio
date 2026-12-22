@@ -980,13 +980,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** L’aigamuxa è un essere che divora gli esseri umani. Vive tra le dune del deserto. Ha gli occhi sotto i piedi, e per questo è quasi cieco quando cammina.
 
-**Aspetto.** Ha un corpo più o meno umano e denti lunghi da predatore. Il suo tratto più strano sono gli occhi, posti sul collo del piede o sulla pianta. Cammina a tentoni, inciampando tra le dune.
+**Aspetto.** Ha un corpo più o meno umano, magro e curvo, color sabbia, e denti lunghissimi da predatore. Sul volto non ha occhi: dalle narici in su c'è solo una fronte liscia, che si allunga all'indietro come la cresta di una duna scolpita dal vento. Gli occhi li ha sui piedi, uno su ogni collo del piede, grandi come arance. Le braccia sono più lunghe e forti delle gambe, con le mani callose. Cammina a tentoni, inciampando tra le dune.
 
-**Comportamento.** Insegue gli esseri umani per mangiarli. Per vedere la preda deve fermarsi, mettersi a quattro zampe o sollevare un piede. Questo difetto lo rende lento e goffo. Le vittime astute riescono spesso a scappare.
+**Comportamento.** Insegue gli esseri umani per mangiarli. Per vedere la preda deve fermarsi, sollevare un piede o mettersi sulle mani, con i piedi in aria come due vedette. Questo difetto lo rende lento e goffo. Le vittime astute riescono spesso a scappare.
 
 **Ambientazione.** Abita i deserti di sabbia e le distese di dune. Si aggira dove passano viandanti e pastori.
 
 **Storia.** I viandanti del deserto raccontano storie dell’aigamuxa a metà tra il terrore e la beffa. Ogni volta che il mostro vuole vedere la preda, deve fermarsi e alzare un piede. In quei momenti le vittime più furbe si allontanano in silenzio. Molte storie finiscono con l’aigamuxa che resta solo, a tentoni tra le dune. Così i racconti insegnano che l’astuzia vince la forza.
+
+**Immagini.**
+
+![Aigamuxa, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/aigamuxa/aigamuxa_tavola_multivista.jpg)
+
+![Aigamuxa, modello 3D (vista 3/4)](../../assets/art/concept/creatures/aigamuxa/aigamuxa_modello_3d_34.jpg)
+
+![Aigamuxa, modello 3D (primo piano)](../../assets/art/concept/creatures/aigamuxa/aigamuxa_modello_3d_volto.jpg)
 
 ### Basilisco
 
@@ -1466,13 +1474,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il nue è una chimera notturna che porta malattia e sventura. È famoso per il suo verso lugubre. Arriva avvolto in una nuvola nera.
 
-**Aspetto.** Ha testa di scimmia, corpo di cane procione, zampe di tigre e un serpente al posto della coda. Altri racconti gli danno testa di gatto, dorso di tigre, busto di gallo e coda di volpe. Il suo grido somiglia al canto triste di un tordo. Si muove dentro una nube scura.
+**Aspetto.** Ha testa di scimmia, con il volto nudo e rugoso, corpo di cane procione, zampe di tigre e un serpente al posto della coda. Il serpente guarda sempre all'indietro e gli copre le spalle. La nube nera nasce dalle sue stesse strisce: salgono dalle zampe, si staccano dal pelo e gli si arricciano sul dorso in volute scure, come una criniera. Altri racconti gli danno testa di gatto, dorso di tigre, busto di gallo e coda di volpe. Il suo grido somiglia al canto triste di un tordo.
 
 **Comportamento.** Si posa di notte sui tetti delle grandi dimore. Con il suo verso fa ammalare chi lo ascolta. Preghiere e medicine non servono contro di lui. Si può fermare solo uccidendolo.
 
 **Ambientazione.** Appare sopra i palazzi e le città, nelle notti senza luna. Dopo la morte, il suo corpo viaggia sui fiumi.
 
 **Storia.** Un antico imperatore si ammalò per le grida che sentiva ogni notte sopra il palazzo. Nessuna preghiera lo guarì. Un guerriero esperto d’arco salì di guardia e vide la nuvola nera. Scoccò una freccia e la creatura cadde, poi il suo servitore la finì con la spada. L’imperatore guarì. Il corpo fu affidato al fiume e fu sepolto dove approdò, sotto un tumulo.
+
+**Immagini.**
+
+![Nue, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/nue/nue_tavola_multivista.jpg)
+
+![Nue, modello 3D (vista 3/4)](../../assets/art/concept/creatures/nue/nue_modello_3d_34.jpg)
+
+![Nue, modello 3D (primo piano)](../../assets/art/concept/creatures/nue/nue_modello_3d_volto.jpg)
 
 ### Penanggalan
 

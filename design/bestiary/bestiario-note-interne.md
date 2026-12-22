@@ -264,3 +264,16 @@ Verifica sul web delle 34 creature segnate "da verificare", con la skill `verifi
 | Camazotz: le immagini classiche di pipistrelli lo raffigurano | corretto | [Camazotz (Wikipedia), su Brady e Coltman 2016](https://en.wikipedia.org/wiki/Camazotz) | Identificazione contestata: nessun aspetto è certo |
 | La Casa delle Lame segue la Casa dei Pipistrelli | confermato | [Popol Vuh, versione letterale di Christenson, p. 77](https://www.mesoweb.com/publications/Christenson/PV-Literal.pdf) | Ordine nell'elenco delle prove |
 | Naso di Camazotz simile a una lama nel testo antico | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+
+## Verifica delle fonti (22/12/2026): Nue e Aigamuxa
+
+| Affermazione | Esito | Fonte (titolo e indirizzo) | Nota o correzione |
+| --- | --- | --- | --- |
+| Nue: testa di scimmia, corpo di cane procione, zampe di tigre, serpente per coda | confermato | [Nue (Wikipedia), dallo Heike monogatari](https://en.wikipedia.org/wiki/Nue) | |
+| Nue: testa di gatto, dorso di tigre, busto di gallo, coda di volpe | variante | [Nue (Wikipedia), dal Genpei jōsuiki](https://en.wikipedia.org/wiki/Nue) | Resta come racconto alternativo; usiamo la prima |
+| Nue: si muove in una nuvola nera o si trasforma in essa | confermato | [Nue (Wikipedia)](https://en.wikipedia.org/wiki/Nue) | La nuvola che nasce dalle strisce è nostra invenzione |
+| Nue: verso simile a quello di un tordo | confermato | [Nue (Wikipedia)](https://en.wikipedia.org/wiki/Nue) | È il tordo squamato, verso acuto e lamentoso |
+| Aigamuxa: occhi sui piedi | confermato | [Aigamuxa (Wikipedia)](https://en.wikipedia.org/wiki/Aigamuxa) | |
+| Aigamuxa: per vedere sta sulle mani o sulla testa, o si sdraia nella sabbia | corretto | [Aigamuxa (Wikipedia), da McLeish 1996](https://en.wikipedia.org/wiki/Aigamuxa) | La scheda diceva "a quattro zampe": ora si mette sulle mani |
+| Aigamuxa: denti lunghissimi | confermato | [Aigamuxa (Wikipedia), da Lowie 1908](https://en.wikipedia.org/wiki/Aigamuxa) | |
+| Aigamuxa: volto senza occhi e cranio allungato | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
