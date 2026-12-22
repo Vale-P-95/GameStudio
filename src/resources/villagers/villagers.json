@@ -19,9 +19,10 @@
 	},
 	"figures": {
 		"pim": {
+			"head_scale": 0.78,
 			"base": "boy",
 			"own_head_normal": false,
-			"height": 1.34,
+			"height": 1.25,
 			"motion_scale": 0.537,
 			"walk_speed": 0.58,
 			"seat_height": 0.187,
@@ -30,6 +31,7 @@
 			"tool_clips": []
 		},
 		"boatman": {
+			"hand_scale": 0.85,
 			"base": "man",
 			"own_head_normal": false,
 			"height": 1.72,
@@ -44,6 +46,7 @@
 			]
 		},
 		"woodcutter": {
+			"hand_scale": 0.85,
 			"base": "man",
 			"own_head_normal": false,
 			"height": 1.852,
@@ -59,6 +62,7 @@
 			]
 		},
 		"herder": {
+			"hand_scale": 0.85,
 			"base": "man",
 			"own_head_normal": false,
 			"height": 1.779,
@@ -73,6 +77,7 @@
 			]
 		},
 		"reed_cutter": {
+			"hand_scale": 0.85,
 			"base": "man",
 			"own_head_normal": true,
 			"height": 1.808,

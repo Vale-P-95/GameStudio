@@ -96,6 +96,8 @@ Linguaggio comune: **colore piatto con una pennellata di variazione**, ombre blu
 
 Contorno: sepia `#2B1D14` sottile e a larghezza variabile (nessun pennello). **Edifici e props di arredo: contorno più sottile** (0,6 del valore delle creature), terreno e canne **senza contorno** (rumore visivo e costo).
 
+**Aggiornamento 22/12/2026:** i valori per categoria di edifici, arredi, rocce, muretti, tronchi e chiome sono in [revisione-grafica-2026-12-22.md](revisione-grafica-2026-12-22.md) ("Regola dei contorni del mondo").
+
 ## 5. Vegetazione
 
 | Elemento | Forma | Colore | Note per la costruzione |
@@ -149,6 +151,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Raggi veri (PC potenti):** nebbia volumetrica con `god_rays` o l'argomento `--god-rays`, spenta di base.
 - **Ombre delle nuvole:** macchie morbide che scorrono col vento (`storybook_cloud_shadows.gdshader`), solo col sole alzato e secondo la copertura del cielo. Alba e tramonto hanno un bagliore più forte.
 - **Nuvole a pennellata:** il bordo delle nuvole è tirato lungo il vento (`brush_strength` in `storybook_sky.gdshader`) e cielo, ombre delle nuvole, foglie, acqua e stoffe seguono la stessa direzione (`wind_field`).
+- **Bordo dell'acqua:** schiuma rada e spezzata (`foam_strength` 0,55), mai un contorno continuo; l'acqua si assottiglia negli ultimi 0,6 m e lascia vedere il fondo (`shore_fade`, `edge_alpha`).
 - **Tonemap nel livello:** Filmic, bianco 4,0 (con il bianco a 1,0 la pelle di Wren si bruciava al mattino); esposizione 0,9 col sole alto e fino a 1,3 ad alba, tramonto e notte, con il 25% di luce ambiente in più a sole basso.
 
 ## 8. Inchiostro e segnali (VFX)

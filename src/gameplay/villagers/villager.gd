@@ -15,6 +15,8 @@ const MODELS := "res://assets/art/3d/characters/villagers/"
 const OUTLINE_SHADER := preload("res://assets/art/shaders/ink_outline.gdshader")
 ## Order of the surfaces' materials in the models.
 const PARTS: Array[StringName] = [&"head", &"body", &"extra"]
+const HEAD_BONE := "DEF-head"
+const HAND_BONES: Array[String] = ["DEF-hand.L", "DEF-hand.R"]
 
 static var _file: Dictionary = {}
 static var _clips: AnimationLibrary
@@ -60,6 +62,7 @@ func _ready() -> void:
 	skeleton = model.find_children("*", "Skeleton3D", true, false)[0]
 	skeleton.motion_scale = _data["motion_scale"]
 	_dress()
+	_proportion()
 	animator = AnimationPlayer.new()
 	animator.name = "AnimationPlayer"
 	model.add_child(animator)
@@ -99,6 +102,38 @@ func sit(top: Vector3, facing: Vector3, clip: StringName = &"Sitting_Idle") -> v
 ## Height of a seat, in metres, that keeps both feet on the ground.
 func seat_height() -> float:
 	return _data["seat_height"]
+
+
+## Head and hands at the size that matches the other figures and Wren
+## (design/art/proporzioni.md). The clips only rotate the bones, so the scale stays.
+func _proportion() -> void:
+	_scale_bone(HEAD_BONE, _data.get("head_scale", 1.0))
+	var hand: float = _data.get("hand_scale", 1.0)
+	for bone in HAND_BONES:
+		_scale_bone(bone, hand)
+	_keep_tool_size(hand)
+
+
+func _scale_bone(bone: String, factor: float) -> void:
+	var index := skeleton.find_bone(bone)
+	assert(index >= 0, "Missing bone: %s" % bone)
+	skeleton.set_bone_pose_scale(index, Vector3.ONE * factor)
+
+
+## The tool is skinned to a hand: undoes the hand's scale on it, so that staffs
+## and oars still reach the ground.
+func _keep_tool_size(hand: float) -> void:
+	var tool := model.find_child("Tool", true, false) as MeshInstance3D
+	if tool == null or tool.skin == null or is_equal_approx(hand, 1.0):
+		return
+	var skin := tool.skin.duplicate() as Skin
+	for bind in skin.get_bind_count():
+		var bone := skin.get_bind_name(bind)
+		if bone == &"":
+			bone = skeleton.get_bone_name(skin.get_bind_bone(bind))
+		if String(bone) in HAND_BONES:
+			skin.set_bind_pose(bind, skin.get_bind_pose(bind).scaled(Vector3.ONE / hand))
+	tool.skin = skin
 
 
 ## Materials, distance versions and outline on the meshes of the model.

@@ -9,6 +9,8 @@ extends Resource
 @export var text_key: String
 ## Input action whose key or button replaces `{key}` in the text.
 @export var action: StringName
+## Seconds the line stays if the player never does it; 0 keeps it until done.
+@export var seconds: float = 0.0
 
 
 ## The translated line, with the bound key in place of `{key}`.
