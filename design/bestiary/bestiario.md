@@ -268,6 +268,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Makara, tavola multivista Higgsfield](../../assets/art/concept/creatures/makara/makara_tavola_multivista.jpg)
 
+![Makara, modello 3D (vista 3/4)](../../assets/art/concept/creatures/makara/makara_modello_3d_34.jpg)
+
 ![Makara, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/makara-volto-base-pulita.jpg)
 
 ### Mokele-mbembe
@@ -329,6 +331,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Immagini.**
 
 ![Rusalka, tavola multivista Higgsfield](../../assets/art/concept/creatures/rusalka/rusalka_tavola_multivista.jpg)
+
+![Rusalka, modello 3D (vista 3/4)](../../assets/art/concept/creatures/rusalka/rusalka_modello_3d_34.jpg)
 
 ![Rusalka, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/rusalka-volto-base-pulita.jpg)
 
@@ -735,6 +739,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Immagini.**
 
 ![Sasabonsam, tavola multivista Higgsfield](../../assets/art/concept/creatures/sasabonsam/sasabonsam_tavola_multivista.jpg)
+
+![Sasabonsam, modello 3D (vista 3/4)](../../assets/art/concept/creatures/sasabonsam/sasabonsam_modello_3d_34.jpg)
 
 ![Sasabonsam, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/sasabonsam-volto.jpg)
 
@@ -1204,6 +1210,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Haetae, tavola multivista Higgsfield](../../assets/art/concept/creatures/haetae/haetae_tavola_multivista.jpg)
 
+![Haetae, modello 3D (vista 3/4)](../../assets/art/concept/creatures/haetae/haetae_modello_3d_34.jpg)
+
 ![Haetae, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/haetae-volto.jpg)
 
 ### Karkadann
@@ -1343,6 +1351,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Immagini.**
 
 ![Tepegöz, tavola multivista Higgsfield](../../assets/art/concept/creatures/tepegoz/tepegoz_tavola_multivista.jpg)
+
+![Tepegöz, modello 3D (vista 3/4)](../../assets/art/concept/creatures/tepegoz/tepegoz_modello_3d_34.jpg)
 
 ![Tepegöz, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/tepegoz-volto.jpg)
 
