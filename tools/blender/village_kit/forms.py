@@ -111,7 +111,7 @@ def plank_wall(mb, R, w, h, z0, col, top=None, step=.24):
             x = w*(i+.5)/n; hh = min(top(x-w/n*.4), top(x+w/n*.4)) if top else h
             if hh > .06: plank(mb, R, (x, -.03, z0+hh/2), (w/n-.012, .06, hh), long=2, bev=.01)
 def gable_tri(mb, half, zt, col, r=PLASTER):
-    with tint(mb, col): mb.add([(-half, 0, 0), (half, 0, 0), (0, 0, zt)], [(0, 1, 2)], [uv(r, 0, 0), uv(r, 1, 0), uv(r, .5, 1)], [1.]*3, smooth=False)
+    with tint(mb, col): mb.add([(-half, 0, 0), (half, 0, 0), (0, 0, zt)], [(0, 1, 2)], [uv(r, 0, 0), uv(r, 1, 0), uv(r, .5, 1)], [1.]*3, smooth=False); mb.add([(-half, .03, 0), (half, .03, 0), (0, .03, zt)], [(2, 1, 0)], [uv(r, 0, 0), uv(r, 1, 0), uv(r, .5, 1)], [.7]*3, smooth=False)
 def base_ring(mb, R, x0, x1, y0, y1, h=.35, col='#B5A78F', d=.12):
     with tint(mb, col):
         for x, y, rz, w in face_sides(x0, x1, y0, y1):

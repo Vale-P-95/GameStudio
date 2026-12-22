@@ -6,17 +6,20 @@ def bakery(R):
     drum_stones(mb, R, r, -.5, .42, .10, skip=[(262, 298, -1, 2.3)]); drum_stones(mb, R, r, .42, H, .06, keep=.58, row=(.24, .3), wd=(.35, .6), skip=[(258, 302, -1, 9), (218, 258, .6, 9), (-30, 35, -1, 9)], inset=.01)
     with on_drum(mb, r+.05, 280): door(mb, R, 1.1, 2.0)
     with on_drum(mb, r-.12, hatch, .95):
-        quad(mb, [(-.75, -.10, 0), (.75, -.10, 0), (.75, -.10, 1.0), (-.75, -.10, 1.0)], DARK, 1.); plank(mb, R, (0, -.52, -.04), (1.9, .62, .09))
+        with put(mb, 0, -.10, 0): niche(mb, R, 1.5, 1.0, .42, '#A8774A', arch=False)
+        if C.lod == 0:                                                                            # pani in fila sul ripiano dentro
+            plank(mb, R, (0, .20, .52), (1.44, .22, .03)); [_disc(mb, R, -.56+.28*i, .19, z, .10, .11, c) for z in (.03, .54) for i, c in enumerate(('#C98A48', '#B87438', '#D9A560', '#C08040', '#B87438'))]
+        plank(mb, R, (0, -.52, -.04), (1.9, .62, .09))
         for sg in (-1, 1): log(mb, R, (sg*.80, -.14, -.1), (sg*.80, -.14, 1.15), .07, wob=.1); log(mb, R, (sg*.7, -.15, -.62), (sg*.7, -.70, -.08), .045, wob=.1)
         log(mb, R, (-1.0, -.16, 1.08), (1.0, -.16, 1.08), .08, wob=.1); heap(mb, R, -.45, -.52, .03, .6, .3, '#C98A45', 7, .15); heap(mb, R, .35, -.52, .03, .5, .3, '#B8722F', 6, .13)
         roof_face(mb, R, lambda u, v: Vector((lerp(-1.1, 1.1, u), lerp(-1.05, -.05, v), 1.12+.42*v)), 'shingle', '#A9834F', su=.3, sv=.36, T=.05)
     with on_drum(mb, r+.45, 335):                                                                # forno a cupola
-        with tint(mb, '#C9825A'): lathe(mb, [(1.18, -.3, .6), (1.20, .55, .85), (1.12, 1.05, 1.), (.88, 1.52, 1.), (.50, 1.85, 1.), (0, 1.98, 1.)], PLASTER, n=L3(22, 13, 8), wob=.05, seed=4)
+        with tint(mb, '#C9825A'): lathe(mb, rounded([(1.18, -.3, .6), (1.20, .55, .85), (1.12, 1.05, 1.), (.88, 1.52, 1.), (.50, 1.85, 1.), (0, 1.98, 1.)]), PLASTER, n=L3(40, 13, 8), wob=.05, seed=4)
         stone_field_ring = L3(16, 11, 8)
         for i in range(stone_field_ring):
             with put(mb, 0, 0, -.25, 360*i/stone_field_ring), put(mb, 0, -1.14, 0): stone(mb, R, -.24, 0, .48, R.uniform(.62, .74), .13)
         with put(mb, .0, -1.04, .78):
-            n = L3(7, 5, 4); quad(mb, [(-.36, -.12, 0), (.36, -.12, 0), (.30, -.05, .52), (-.30, -.05, .52)], DARK, 1.); heap(mb, R, 0, -.16, 0, .4, .06, '#F08A32', 6, .08)
+            n = L3(7, 5, 4); niche(mb, R, .70, .56, .6, '#C9825A', fire=True); embers(mb, R, 0, .24, .02, .5, .4, 16, .26)
             for i in range(n):
                 a = 180*(i+.5)/n
                 with put(mb,   .40*math.cos(math.radians(a)), -.02, .08+.46*math.sin(math.radians(a)), 0, 0, 90-a), tint(mb, '#B5683A'): stone(mb, R, -.14, 0, .28, .20, .18)
@@ -34,7 +37,7 @@ def bakery(R):
     merge(mb, pot(R, 1.2, True), -2.75, -1.35); merge(mb, pot(R, .95), -2.35, -1.85); tufts(mb, R, [(2.2*math.cos(a)*1.3, 2.2*math.sin(a)*1.3) for a in (.8, 1.9, 3.0, 3.6)])
     return mb, [((-1.9, -1.9, -.5), (1.9, 1.9, 4.2)), ((-2.55, -.95, -.5), (2.55, .95, 2.6)), ((-.95, -2.55, -.5), (.95, 2.55, 2.6)), ((1.75, -2.4, -.5), (3.75, -.3, 1.8)), ((-2.6, -2.95, .8), (-.9, -2.0, 1.05))]
 def smithy(R):
-    mb = MB(); x0, x1, y0, y1, H = -2.6, 3.0, -2.0, 2.0, 2.6; dk = '#6A625E'
+    mb = MB(); x0, x1, y0, y1, H = -2.6, 3.0, -2.0, 2.0, 2.6; dk = '#8E827A'
     with tint(mb, dk):
         with put(mb, x1, y1, 0, 180): stone_wall(mb, R, x1-x0, H)
         with put(mb, x0, y1, 0, -90): stone_wall(mb, R, y1-y0, H)
@@ -54,13 +57,13 @@ def smithy(R):
     log(mb, R, (x1-.05, 0, -.4), (x1-.05, 0, H), .14, wob=.12); log(mb, R, (x0-.2, y0, H+.08), (x1+.3, y0, H+.08), .15, wob=.1); log(mb, R, (x1-.05, y0-.2, H+.08), (x1-.05, y1+.2, H+.08), .13, wob=.1)
     gable_roof(mb, R, x0-.3, x1+.55, y1+.65, H, H+1.65, 'slate', '#565C68', sag=.10, su=.42, sv=.34)
     for x, fl in ((x0, 1), (x1, 0)):
-        p = [(x, y0-.1, H), (x, y1+.1, H), (x, 0, H+1.45)]; quad(mb, p[::-1] if fl else p, W_NAT[1], .6, [(0, 0), (1, 0), (.5, 1)])
+        p = [(x, y0-.1, H), (x, y1+.1, H), (x, 0, H+1.45)]; quad(mb, p[::-1] if fl else p, W_NAT[1], .6, [(0, 0), (1, 0), (.5, 1)]); quad(mb, [Vector(q)+Vector((.03 if fl else -.03, 0, 0)) for q in (p if fl else p[::-1])], W_NAT[1], .42, [(0, 0), (1, 0), (.5, 1)])
     with put(mb, -1.35, .75, 0):                                                                # fucina accesa
         with tint(mb, dk): stone_field(mb, R, -.75, .75, 0, .85, .14, y=-.65, row=(.26, .34), wd=(.35, .6)); 
         with put(mb, .75, -.65, 0, 90), tint(mb, dk): stone_field(mb, R, 0, 1.3, 0, .85, .12, row=(.26, .34), wd=(.35, .6))
         
         with tint(mb, '#3A2A22'): quad(mb, [(-.8, -.72, .84), (.8, -.72, .84), (.8, .8, .84), (-.8, .8, .84)], PLASTER, 1.); quad(mb, [(-.76, -.6, 0), (.76, -.6, 0), (.76, -.6, .84), (-.76, -.6, .84)], PLASTER, 1.)
-        heap(mb, R, 0, 0, .84, .9, .7, '#FF7A1E', 18, .15); heap(mb, R, 0, -.1, .94, .7, .5, '#FFD060', 12, .13)
+        embers(mb, R, 0, 0, .85, 1.1, .9, 60, .44)
         with tint(mb, dk): lathe(mb, [(.95, 1.55, .6), (.90, 1.75, .9), (.45, 2.6, .8)], S_PAINT[1], n=L3(12, 8, 6))
     with put(mb, 1.35, -.75, 0):                                                                 # incudine su ceppo
         log(mb, R, (0, 0, -.05), (0, 0, .52), .30, .27, wob=.08); 
@@ -118,7 +121,7 @@ def dyer(R):
         log(mb, R, (x-dx*.3, y-dy*.3, z), (x+dx*L, y+dy*L, z+.10), .05, .038, wob=.12)
         for i, c in enumerate(cs):
             t = L*(i+.62)/len(cs)
-            with put(mb, x+dx*t, y+dy*t, z+.04, 0 if dx else 90): cloth(mb, R, .72, R.uniform(1.0, 1.35), c)
+            with put(mb, x+dx*t, y+dy*t, z+.04, 0 if dx else 62): cloth(mb, R, .72, R.uniform(1.0, 1.35), c)
     for (x, y, r_, c, w_) in ((.55, -2.75, .46, '#3E63A8', '#8A6A4C'), (1.55, -2.55, .48, '#B03A58', '#8A5A4C'), (2.35, -1.95, .44, '#6E8E3E', '#8A6A4C')):
         with put(mb, x, y, 0): barrel(mb, R, r_, .82, c); log(mb, R, (.05, 0, .5), (.34, .12, 1.5), .03, wob=.1, seg=1)
     for x in (-2.95, -1.75): log(mb, R, (x, -2.1, -.3), (x, -2.1, 1.35), .055, wob=.15)
@@ -160,7 +163,7 @@ def potter(R):
         log(mb, R, (.1, -.9, -.05), (.1, -.9, .42), .10, .07, wob=.05)
     with put(mb, 2.75, .1, 0):                                                                   # fornace a bottiglia, di mattoni
         prof = lambda z: 1.38-.10*z if z < 1.2 else max(.50, 1.26-.32*(z-1.2)) if z < 3.6 else .50
-        with tint(mb, '#A8664A'): lathe(mb, [(1.43, -.4, .7), (1.41, 0, .9), (1.30, 1.2, 1), (.91, 2.4, 1), (.55, 3.6, 1), (.53, 4.0, 1)], PLASTER, n=L3(22, 13, 8), wob=.02, rep=4)
+        with tint(mb, '#A8664A'): lathe(mb, [(1.43, -.4, .7), (1.41, 0, .9), (1.30, 1.2, 1), (.91, 2.4, 1), (.55, 3.6, 1), (.53, 4.0, 1)], PLASTER, n=L3(34, 13, 8), wob=.02, rep=4)
         with tint(mb, '#C5673F'):
             z = -.1; k = 0
             while z < 4.0:
@@ -172,11 +175,13 @@ def potter(R):
                     m = 2*math.pi*rr/n
                     with put(mb, rr*math.cos(math.radians(a)), rr*math.sin(math.radians(a)), z, a+90, -lean): plank(mb, R, (0, -.02, h/2), (m-.02, .07, h-.02), bev=.012) if C.lod == 0 else stone(mb, R, -m/2, 0, m, h, .05)
                 z += h
-        with tint(mb, '#C5673F'): lathe(mb, [(.66, 3.98, .7), (.68, 4.16, 1), (.62, 4.42, 1), (.38, 4.72, 1), (0, 4.84, 1)], PLASTER, n=L3(16, 10, 7)); 
+        with tint(mb, '#C5673F'): lathe(mb, rounded([(.66, 3.98, .7), (.68, 4.16, 1), (.62, 4.42, 1), (.38, 4.72, 1), (0, 4.84, 1)]), PLASTER, n=L3(28, 10, 7)); 
         for q in range(4):
-            with on_drum(mb, .60, q*90+45, 4.24): quad(mb, [(-.10, -.08, 0), (.10, -.08, 0), (.10, -.04, .24), (-.10, -.04, .24)], DARK, 1.)
+            with on_drum(mb, .60, q*90+45, 4.24): quad(mb, [(-.10, -.10, 0), (.10, -.10, 0), (.10, -.07, .24), (-.10, -.07, .24)], DARK, 1.)
         with put(mb, 0, -1.28, 0):
-            quad(mb, [(-.42, -.10, 0), (.42, -.10, 0), (.42, -.02, 1.1), (-.42, -.02, 1.1)], DARK, 1.); heap(mb, R, 0, -.14, .06, .55, .08, '#F08A32', 10, .12)
+            
+            with put(mb, 0, -.02, 0): niche(mb, R, .84, 1.14, .75, '#B5683A', fire=True)
+            embers(mb, R, 0, .34, .04, .66, .5, 22, .42)
             with tint(mb, '#D08A5C'):
                 for i in range(L3(9, 7, 5)):
                     n = L3(9, 7, 5); a = 180*(i+.5)/n
@@ -277,15 +282,13 @@ def cartwright(R):
     P_ = [((x-.17, y-.17, 0), (x+.17, y+.17, 2.5)) for x in (x0, -1.15, 1.15, x1) for y in (y0, y1)]
     return mb, P_+[((x0, y1-.02, -.2), (x1, y1+.12, 1.8)), ((-3.2, .2, 0), (-.6, 1.3, .95)), ((-.7, .6, 0), (1.8, 1.7, .7)), ((1.1, -1.0, 0), (3.2, .35, 1.2)), ((-.95, -1.2, 0), (.75, -.6, .85))]
 def inn(R):
-    mb = MB(); X, Y = 3.3, 2.55; H1, H2 = 2.75, 2.45; ov = .30; rose, wd = '#A9688A', '#5E4636'
+    mb = MB(); X, Y = 3.3, 2.55; H1, H2 = 2.75, 2.45; ov = .30; rose, wd = '#AA7A8C', '#5E4636'
     for q, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y, Y)):
         with put(mb, x, y, 0, rz):
-            with tint(mb, '#C9B592'): plaster_wall(mb, R, w, H1+.4, -.4, foot=.7)
+            with tint(mb, '#C9A982'): plaster_wall(mb, R, w, H1+.4, -.4, foot=.7)
             stone_field(mb, R, -.05, w+.05, -.45, 1.0, .11, row=(.30, .44), wd=(.45, .95), top_jag=.2, hole=(X-1.35, X+.05, -1, 2.4) if q == 0 else None)
-            for x_ in (.0, w-.36): 
-                z = 1.0
-                while z < H1-.1: h = min(R.uniform(.26, .36), H1-z); stone(mb, R, x_-.04, z, .44, h, .11); z += h
-            if C.lod < 2: patch_stones(mb, R, w, H1, 9, base=False)
+            quoins(mb, R, w, -.3, H1)
+            if C.lod < 2: patch_stones(mb, R, w, H1, 22, base=False)
     with put(mb, -.65, -Y-.03, 0): door(mb, R, 1.2, 2.15, col='#8A5A34')
     for x in (-2.25, 1.0): 
         with put(mb, x, -Y-.05, 1.0): win(mb, R, .95, .95, frame=wd, box=True, lit=True)
@@ -293,6 +296,7 @@ def inn(R):
     with put(mb, X+.05, 1.2, 1.0, 90): win(mb, R, .8, .9, frame=wd, shutters='#4F8A8B', lit=True)
     with put(mb, .9, Y+.05, 1.0, 180): win(mb, R, .8, .9, frame=wd, shutters='#4F8A8B', lit=True)
     x2, y2 = X+ov, Y+ov
+    with tint(mb, wd): quad(mb, [(-x2, y2, H1+.06), (x2, y2, H1+.06), (x2, -y2, H1+.06), (-x2, -y2, H1+.06)], W_PAINT[1], .5)
     for i in range(7): x = lerp(-X, X, i/6); log(mb, R, (x, -Y-1.15, H1-.02), (x, Y+.42, H1-.02), .095, wob=.1)
     deck(mb, R, -x2-.02, x2+.02, -Y-1.2, -y2+.02, H1+.12); zu = H1+.10
     for q, (x, y, rz, w) in enumerate(face_sides(-x2, x2, -y2, y2)):
@@ -301,18 +305,18 @@ def inn(R):
             for x_ in ((w*.3, w*.7) if q % 2 == 0 else (w*.375, w*.625)):
                 with put(mb, x_, -.06, zu+.85): win(mb, R, .72, .95, frame=wd, box=q == 0, lit=True)
     with put(mb, .0, -y2-.02, zu): door(mb, R, .85, 1.95, arch=False, col='#7A5238', step=False)
-    zE = zu+H2; zR = zE+2.0; red = '#A05A42'
-    gable_roof(mb, R, -x2-.45, x2+.45, y2+.50, zE-.22, zR, 'shingle', red, sag=.22, flare=.12, su=.34, sv=.32)
+    zE = zu+H2; zR = zE+2.0; red = '#8C5A48'
+    gable_roof(mb, R, -x2-.45, x2+.45, y2+.50, zE-.22, zR, 'shingle', red, sag=.22, flare=.12, su=.42, sv=.36)
     def gab(half, zt, col):
         with tint(mb, col): mb.add([(-half, 0, 0), (half, 0, 0), (0, 0, zt)], [(0, 1, 2)], [uv(PLASTER, 0, 0), uv(PLASTER, 1, 0), uv(PLASTER, .5, 1)], [1.]*3, smooth=False)
-        with tint(mb, wd): beam(mb, R, (-half, .02), (0, zt), .17, .18); beam(mb, R, (half, .02), (0, zt), .17, .18); beam(mb, R, (0, 0), (0, zt-.1), .15, .15); beam(mb, R, (-half*.55, zt*.42), (half*.55, zt*.42), .13, .14)
+        with tint(mb, wd): beam(mb, R, (-half, .02), (0, zt), .17, .18); beam(mb, R, (half, .02), (0, zt), .17, .18); beam(mb, R, (0, zt*.62), (0, zt-.1), .15, .15); beam(mb, R, (-half*.42, zt*.58), (half*.42, zt*.58), .14, .15); [(beam(mb, R, (s_*half*.40, .05), (s_*half*.40, zt*.56), .12, .13), beam(mb, R, (s_*half*.78, .06), (s_*half*.46, zt*.46), .10, .11), beam(mb, R, (s_*.03, zt*.62), (s_*half*.24, zt*.74), .09, .10)) for s_ in (-1, 1)]
     for sg in (-1, 1):
         with put(mb, sg*x2, 0, zE, 90*sg): gab(y2, zR-zE-.2, rose)
     gx, gw = 1.75, 1.55                                                                          # abbaino grande sul fronte
     with put(mb, gx, -y2-.12, zE-.05):
         gab(gw, 1.75, rose)
         with put(mb, 0, -.05, .28): win(mb, R, .62, .72, frame=wd)
-    with put(mb, gx, 0, 0, 90): gable_roof(mb, R, -y2-.55, 0, gw+.35, zE-.25, zE+1.82, 'shingle', red, flare=.12, su=.34, sv=.32)
+    with put(mb, gx, 0, 0, 90): gable_roof(mb, R, -y2-.55, 0, gw+.35, zE-.25, zE+1.82, 'shingle', red, flare=.12, su=.42, sv=.36)
     # balcone, scala, camini, insegna
     yb = -Y-1.12; rail(mb, R, (-x2, yb, zu+.05), (x2-1.05, yb, zu+.05), .95, 5); rail(mb, R, (-x2, yb, zu+.05), (-x2, -y2, zu+.05), .95, 1)
     for x in (-X+.05, -1.0, 1.0): log(mb, R, (x, -Y-.1, H1-.85), (x, yb+.1, H1-.1), .075, wob=.1, seg=2)
