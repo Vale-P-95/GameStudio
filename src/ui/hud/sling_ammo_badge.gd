@@ -35,11 +35,13 @@ var _keys: Label
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modulate.a = 0.0
-	_name = _line(Control.PRESET_BOTTOM_WIDE)
+	_name = _line(Control.PRESET_BOTTOM_WIDE, 16)
 	_name.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_keys = _line(Control.PRESET_CENTER_TOP)
+	_keys = _line(Control.PRESET_CENTER_TOP, 20)
 	_keys.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_keys.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_keys.offset_top = -14.0
+	_keys.offset_bottom = -14.0
 
 
 ## Starts following `player` and its pouch.
@@ -85,12 +87,12 @@ func _process(delta: float) -> void:
 		_name.text = "[%s] %s" % [key, tr(pouch.current().name_key)]
 
 
-func _line(preset: Control.LayoutPreset) -> Label:
+func _line(preset: Control.LayoutPreset, font_size: int) -> Label:
 	var label := Label.new()
 	label.add_theme_color_override("font_color", UiPalette.SEPIA)
 	label.add_theme_color_override("font_outline_color", UiPalette.PAPER)
 	label.add_theme_constant_override("outline_size", 6)
-	label.add_theme_font_size_override("font_size", 16)
+	label.add_theme_font_size_override("font_size", font_size)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.set_anchors_and_offsets_preset(preset)
 	add_child(label)
