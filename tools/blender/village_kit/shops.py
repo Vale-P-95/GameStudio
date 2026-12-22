@@ -53,10 +53,24 @@ def coal_bed(mb, R, x, y, z, a, b, h):
         for i in range(n):
             t = j/m; q = 2*math.pi*i/n; P_.append((x+a*t*math.cos(q), y+b*t*math.sin(q), z+h*(1-t*t)*(1+.25*n3((math.cos(q)*t*3, math.sin(q)*t*3, 5), 1.4)))); U.append(uv(LITC, .25+.6*t, .5)); K.append((1.25, lerp(.72, .10, t**.8), lerp(.22, .02, t)))
     F = [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(m) for i in range(n)]
-    with fired(True): mb.add(P_, F, U, K)
-    for _ in range(L3(170, 60, 14)):
-        t, q = math.sqrt(R.random())*1.06, R.uniform(0, 6.283); hot = R.random() < 1.05-t*.95; s_ = R.uniform(.030, .060)*L3(1, 1.3, 2)
-        with tint(mb, R.choice(('#FF7A1C', '#FF4E10', '#E03A0C')) if hot else R.choice(('#2B2422', '#3B302C'))), fired(hot): chunk(mb, R, (x+a*t*math.cos(q), y+b*t*math.sin(q), z+h*max(0, 1-t*t)+s_*.35), (s_*1.3, s_, s_), False, False)
+    with fired(True): mb.add([(px, py, z+(pz-z)*.82) for px, py, pz in P_], F, U, K)
+    N = L3(125, 46, 13)
+    for i in range(N):                                                                            # pezzi grossi e irregolari, disposti a spirale perche' coprano tutto
+        t = math.sqrt((i+.5)/N)*1.08; q = i*2.39996+R.uniform(-.3, .3); hot = R.random() < 1.10-t*.95; s_ = R.uniform(.055, .115)*(1.1-.35*t)*L3(1, 1.25, 1.9)*min(1, a/.4+.25)
+        col = R.choice(('#FFA030', '#FF6A18', '#F0480E')) if hot and t < .75 else R.choice(('#D8380C', '#9E2A10')) if hot else R.choice(('#2B2422', '#40332E', '#1E1A1A'))
+        with tint(mb, col), fired(hot): chunk(mb, R, (x+a*t*math.cos(q), y+b*t*math.sin(q), z+h*max(0, 1-t*t)+s_*.25), (s_*R.uniform(1.0, 1.7), s_*R.uniform(.9, 1.3), s_*R.uniform(.8, 1.15)), False, C.lod == 0)
+def ember_glow(mb, n0, c, r, k=(1.9, .75, .15)):
+    """Alone caldo: schiarisce d'arancio i vertici da n0 in poi vicino alla brace c."""
+    for i in range(n0, len(mb.v)):
+        d = (Vector(mb.v[i])-c).length
+        if d < r: g = (1-d/r)**1.6; q = mb.c[i]; mb.c[i] = tuple(a+g*b for a, b in zip(q, k))
+def ripple(mb, R, P_, z, deep='#2C6676', lit='#8FCFD6', cx=0, cy=0):
+    """Specchio d'acqua a increspature: P_(u, v) -> (x, y) dentro la vasca; chiaro sulle creste e lungo il bordo."""
+    a, b = hx(deep), hx(lit); nu, nv = L3(26, 13, 5), L3(16, 8, 3); vs, cs, us = [], [], []
+    for i in range(nu+1):
+        for j in range(nv+1):
+            u, v = i/nu, j/nv; x, y = P_(u, v); w = math.sin(math.hypot(x-cx, y-cy)*15+n3((x*2, y*2, 0), 1.3, 3)*3); q = n3((x*3.2, y*5.5, 1), 1.2, 5); e = max(0, 1-min(u, 1-u, v, 1-v)*9) if C.lod < 2 else .3; k = min(1, max(0, .22+.55*q+.22*w*math.exp(-math.hypot(x-cx, y-cy)*1.6)+.45*e)); vs.append((x, y, z+.007*w+.006*q)); cs.append(tuple(lerp(c, d, k) for c, d in zip(a, b))); us.append(uv(PLASTER, .5, .5))
+    ot, mb.t = getattr(mb, 't', None), None; mb.add(vs, [(i*(nv+1)+j, (i+1)*(nv+1)+j, (i+1)*(nv+1)+j+1, i*(nv+1)+j+1) for i in range(nu) for j in range(nv)], us, cs, smooth=False); mb.t = ot
 def smithy(R):
     mb = MB(); x0, x1, y0, y1, H = -2.6, 3.0, -2.0, 2.0, 2.6; dk = '#8E827A'
     with tint(mb, dk):
@@ -96,7 +110,7 @@ def smithy(R):
             for sg in (-1, 1): stone(mb, R, sg*.74-.13, .84, .26, .22, .22, y=.42)
         sooty(mb, n0, Vector((-1.35, .95, 1.25)), .55, 1.5, .30)
         with tint(mb, '#1E1715'): mb.add([(0, .60, .98)]+[(math.cos(math.pi*k/12)*.70, .60, .98+math.sin(math.pi*k/12)*.70) for k in range(13)], [(0, k+1, k+2) for k in range(12)], [uv(PLASTER, .5, .5)]*14, [(1.6, .75, .4)]+[.8]*13, smooth=False)
-        coal_bed(mb, R, 0, .10, .85, .58, .46, .26)
+        coal_bed(mb, R, 0, .10, .85, .58, .46, .26); ember_glow(mb, n0, Vector((-1.35, .85, 1.05)), .95)
         n0 = len(mb.v)
         with tint(mb, dk): lathe(mb, [(.95, 1.78, .5), (.99, 1.86, .7), (.90, 1.98, .9), (.45, 2.75, .8)], S_PAINT[1], n=L3(16, 10, 6))
         with tint(mb, '#3A3230'): lathe(mb, [(.40, 2.70, .3), (.86, 1.96, .3), (.93, 1.80, .4)], PLASTER, n=L3(16, 10, 6))

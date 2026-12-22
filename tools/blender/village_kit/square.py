@@ -40,7 +40,7 @@ def well_roofed(R):
     with tint(mb, '#D6C8AC'): drum_stones(mb, R, ro-.07, -.4, H-.02, .13, row=(.22, .32), wd=(.34, .58))
     ring_w = lambda z, c: [(math.cos(2*math.pi*k/n)*ri, math.sin(2*math.pi*k/n)*ri, z) for k in range(n)]
     with tint(mb, '#8F877C'): mb.add(ring_w(H, 1)+ring_w(-.35, 1), [(k, n+k, n+(k+1) % n, (k+1) % n)[::-1] for k in range(n)], [uv(S_PAINT[2], tri_wave(k/4), z) for z in (0, 1) for k in range(n)], [.62]*n+[.16]*n)
-    with tint(mb, '#2F5560'): mb.add([(0, 0, .22)]+ring_w(.22, 1), [(0, 1+k, 1+(k+1) % n) for k in range(n)], [uv(PLASTER, .5, .5)]*(n+1), [.75]+[.45]*n, smooth=False)
+    ripple(mb, R, lambda u, v: (lambda r_, a: (math.cos(a)*r_, math.sin(a)*r_))(ri*(.02+.98*v), -2*math.pi*u), .30, '#1F4C5C', '#6FB4C0', cx=.06, cy=-.11)
     m = L3(13, 11, 7)                                                                            # vera: conci grandi e lisci
     with tint(mb, '#E2D6BC'):
         for k in range(m):
@@ -78,8 +78,8 @@ def trough_piece(R):
         for i in range(n):
             t = 2*math.pi*(i+.5)/n; g = (abs(math.cos(t))**7+abs(math.sin(t))**7)**(-1/7); x, y = math.cos(t)*g, math.sin(t)*g; w = 1+.022*n3((x*5, y*5, z*7), 1.6, 4)+(R.uniform(-.008, .008) if e in (3, 4) else 0); p = Vector((x*(L/2+dx)*w, y*(D/2+dy)*w, z+(.018*n3((x*4, y*4, 2), 1.5) if 2 < e < 6 else 0))); vs.append(p); us.append(uv(PLASTER, tri_wave((p.x+p.y)/1.3), tri_wave(z/1.1+.1*e))); cs.append(c*R.uniform(.92, 1.05))
     with tint(mb, '#A79F93'): mb.add(vs, [(e*n+i, e*n+(i+1) % n, (e+1)*n+(i+1) % n, (e+1)*n+i) for e in range(len(sec)-1) for i in range(n)], us, cs, smooth=False)
-    with tint(mb, '#5E97A6'): quad(mb, [(-L/2+.16, -D/2+.16, h), (L/2-.16, -D/2+.16, h), (L/2-.16, D/2-.16, h), (-L/2+.16, D/2-.16, h)], PLASTER, (.9, .95, 1.))
-    with tint(mb, '#6FA0AC'): [mb.add([(x+math.cos(2*math.pi*k/10)*r_, y+math.sin(2*math.pi*k/10)*r_*.8, h+.004) for r_ in (a, a+.018) for k in range(10)], [(k, 10+k, 10+(k+1) % 10, (k+1) % 10) for k in range(10)], [uv(PLASTER, .5, .5)]*20, [1.5]*20, smooth=False) for x, y, a in ((.30, .05, .07), (.30, .05, .15), (.30, .05, .24))] if C.lod < 2 else None
+    ripple(mb, R, lambda u, v: (lerp(-L/2+.13, L/2-.13, u), lerp(-D/2+.13, D/2-.13, v)), h, cx=.30, cy=.08)
+    [cord(mb, [Vector((.30+math.cos(2*math.pi*k/14)*r_, .08+math.sin(2*math.pi*k/14)*r_*.8, h+.008)) for k in range(15)], .006, '#D8F0F2') for r_ in (.06, .13)] if C.lod < 2 else None
     log(mb, R, (.30, D/2+.14, -.3), (.32, D/2+.13, 1.12), .085, .075, wob=.12)
     rod(mb, R, (.31, D/2+.16, .94), (.30, D/2-.16, .92)); rod(mb, R, (.30, D/2-.16, .93), (.30, D/2-.20, .80)); rod(mb, R, (.22, D/2-.02, 1.0), (.40, D/2-.02, 1.0))
     cord(mb, [Vector((.30, .23, .80)), Vector((.30, .15, .74)), Vector((.30, .08, .59))], .016, '#A9D6E0')
@@ -87,3 +87,4 @@ def trough_piece(R):
     cushions_(mb, R, [(x, -D/2-.02, .05, R.uniform(.06, .11)) for x in (-.7, -.1, .75)]); tufts_at(mb, R, -.95, .95, -D/2-.20, -D/2-.05, 0, L3(22, 10, 4)); tufts_at(mb, R, -.95, .95, D/2+.05, D/2+.22, 0, L3(22, 10, 4))
     return mb, [((-L/2, -D/2, -.3), (L/2, D/2, h+.10)), ((.22, D/2+.04, -.3), (.40, D/2+.22, 1.1))]
 SQUARE = {"well_roofed": well_roofed, "trough_stone": trough_piece, "garden_wall_250": garden_wall(1), "garden_wall_250_b": garden_wall(2), "garden_wall_250_c": garden_wall(3), "garden_wall_pillar": garden_wall_pillar}
+SQUARE = {n_: weathered(f_, .9, .8) for n_, f_ in SQUARE.items()}
