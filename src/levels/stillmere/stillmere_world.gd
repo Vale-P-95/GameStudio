@@ -60,9 +60,20 @@ const PATH_STYLE := {
 	"trail": [Color(0.5, 0.4, 0.25), 1.6],
 	"tracking": [Color(0.8, 0.5, 0.15), 1.0],
 	"shortcut": [Color(0.76, 0.42, 0.1), 1.2],
-	"boardwalk": [Color(0.35, 0.25, 0.15), 1.6],
+	"boardwalk": [Color(0.35, 0.25, 0.15), 1.9],
 	"punt": [Color(0.2, 0.4, 0.6), 1.0],
 }
+## Half width of the painted band and of its soft border, by path kind (m).
+const MARSH_PATHS := {
+	"road": [1.6, 2.0],
+	"trail": [0.7, 1.5],
+	"tracking": [0.35, 1.0],
+	"shortcut": [0.45, 1.2],
+}
+const LAYER_BANK := 2
+const MARSH_UV_SCALE := 0.12
+## The painted mud is redder than the banks of the concepts.
+const GROUND_TINTS := {"mud": Color(0.80, 0.90, 1.02), "marsh": Color(0.92, 0.95, 0.98)}
 ## Boardwalk planks float this far above the higher of terrain and water (design 5.2).
 const BOARDWALK_LIFT := 0.35
 
@@ -108,6 +119,11 @@ var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
 var _fired_triggers: Dictionary[String, bool] = {}
 
 
+func _init() -> void:
+	ground.painted_paths = MARSH_PATHS
+	ground.path_layer = LAYER_BANK
+
+
 func _ready() -> void:
 	layout = StillmereLayout.load_file(layout_path)
 	if layout == null:
@@ -140,6 +156,19 @@ func _ready() -> void:
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.
 func _paint_ground() -> void:
+	# Trodden mud around the houses, the fires and the landing.
+	for spot: Array in LandDressing.load_rules(dressing_path).get("worn", []):
+		var at := [spot[0], spot[1]]
+		var reach := float(spot[2])
+		ground.paint_line([at, at], reach * 0.3, reach * 0.8, LAYER_BANK, float(spot[3]))
+	# Under the planks lies bare mud: no blade comes up between them.
+	var paths := layout.paths()
+	for key: String in paths:
+		if paths[key]["kind"] == "boardwalk":
+			var walk := []
+			for point in Boardwalk.line(StillmereLevels.path_points(paths[key])):
+				walk.append([point.x, point.y])
+			ground.paint_line(walk, 1.15, 0.9, LAYER_BANK)
 	ground.paint_paths()
 
 
@@ -154,6 +183,8 @@ func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
+	# Before the dressing: no alder takes root in a stair or in a house.
+	layout.data["trodden"] = StillmereLevels.footprints(levels_path)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -285,6 +316,8 @@ func _build_terrain() -> void:
 		layout.height_range(),
 		Vector2i(size, size)
 	)
+	var rules := LandDressing.load_rules(dressing_path)
+	MarshPools.carve(image, layout, rules.get("pools", {}))
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
 	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.
@@ -293,7 +326,7 @@ func _build_terrain() -> void:
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
 	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
 	TerrainQuality.apply(terrain, terrain_detail, 0)
-	ground.setup(terrain, layout, LandDressing.load_rules(dressing_path), height_at)
+	ground.setup(terrain, layout, rules, height_at)
 
 
 ## Placeholder ground layers from the colour palette of the visual bible (section 4): sage
@@ -306,7 +339,8 @@ func _make_terrain_assets() -> Terrain3DAssets:
 		asset.name = layers[i][0]
 		asset.albedo_texture = _layer_texture(layers[i][0], "albedo", layers[i][1], true)
 		asset.normal_texture = _layer_texture(layers[i][0], "normal", Color(0.5, 0.5, 1.0), false)
-		asset.uv_scale = 0.05
+		asset.uv_scale = MARSH_UV_SCALE
+		asset.albedo_color = GROUND_TINTS.get(layers[i][0], Color.WHITE)
 		assets.set_texture_asset(i, asset)
 	return assets
 
@@ -356,13 +390,15 @@ func _build_paths() -> void:
 	for key: String in paths:
 		var info: Dictionary = paths[key]
 		var style: Array = PATH_STYLE.get(info["kind"], [Color.WHITE, 1.0])
+		var flat := StillmereLevels.path_points(info)
 		var points := PackedVector3Array()
-		var lift := 0.0 if info["kind"] == "boardwalk" else 0.08
-		for pt: Vector2 in StillmereLevels.path_points(info):
-			var y := height_at(pt.x, pt.y)
-			if info["kind"] == "boardwalk":
-				y = maxf(y, layout.water_level()) + BOARDWALK_LIFT
-			points.append(Vector3(pt.x, y + lift, pt.y))
+		if info["kind"] == "boardwalk":
+			points = Boardwalk.deck(
+				Boardwalk.line(flat), height_at, layout.water_level(), BOARDWALK_LIFT
+			)
+		else:
+			for pt in flat:
+				points.append(Vector3(pt.x, height_at(pt.x, pt.y) + 0.08, pt.y))
 		var curve := Curve3D.new()
 		for p in points:
 			curve.add_point(p)
@@ -373,7 +409,7 @@ func _build_paths() -> void:
 		path.set_meta("in_slice", info.get("slice", false))
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
-			_add_boardwalk(path, points, float(style[1]), style[0])
+			Boardwalk.build(path, points, float(style[1]))
 		elif info["kind"] != "punt" and not ground.paints(info["kind"]):
 			_add_ribbon(path, points, float(style[1]), style[0])
 	if ground.is_painted():
@@ -382,45 +418,7 @@ func _build_paths() -> void:
 
 
 func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-	for i in points.size():
-		var tangent := (
-			(points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]).normalized()
-		)
-		var side := tangent.cross(Vector3.UP).normalized() * width * 0.5
-		surface.set_normal(Vector3.UP)
-		surface.set_uv(Vector2(0.0, float(i)))
-		surface.add_vertex(points[i] - side)
-		surface.set_normal(Vector3.UP)
-		surface.set_uv(Vector2(1.0, float(i)))
-		surface.add_vertex(points[i] + side)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var instance := MeshInstance3D.new()
-	instance.name = "Ribbon"
-	instance.mesh = surface.commit()
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	parent.add_child(instance)
-
-
-func _add_boardwalk(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
-	for i in points.size() - 1:
-		var a := points[i]
-		var b := points[i + 1]
-		var length := a.distance_to(b)
-		var body := StaticBody3D.new()
-		body.name = "Plank%d" % i
-		body.collision_layer = LAYER_WORLD
-		var mid := (a + b) * 0.5
-		body.position = mid
-		body.look_at_from_position(mid, b, Vector3.UP)
-		var size := Vector3(width, 0.25, length)
-		_add_box_shape(body, size)
-		_add_box_mesh(body, size, color)
-		parent.add_child(body)
+	parent.add_child(PathRibbon.build(points, width, color))
 
 
 func _build_pois() -> void:
@@ -527,13 +525,7 @@ func _build_village() -> void:
 		Vector3(6.0, 2.0, 1.0)
 	)
 	var dock := layout.poi_position("S04a")
-	_add_solid(
-		root,
-		"DockStone",
-		dock + Vector3(0.0, 0.7, 0.0),
-		Vector3(1.2, 1.4, 1.2),
-		Color(0.5, 0.5, 0.5)
-	)
+	root.add_child(LandingStone.create(dock))
 
 
 ## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;

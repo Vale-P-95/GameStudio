@@ -20,6 +20,13 @@ const KINDS := {
 	"wheat": [[4, 8, 0.62, 0.16, 0.010, 2]],
 	"reed": [[3, 8, 1.25, 0.34, 0.017, 3]],
 	"lavender": [[5, 12, 0.34, 0.20, 0.009, 2]],
+	"reeds": [[4, 9, 1.55, 0.42, 0.014, 4], [3, 7, 0.95, 0.46, 0.013, 3]],
+	"mid_reeds": [[5, 7, 1.50, 0.44, 0.026, 2]],
+	"cattail": [[4, 10, 1.45, 0.24, 0.013, 3]],
+	"mid_cattail": [[4, 7, 1.45, 0.24, 0.026, 2]],
+	"far_reeds": [[8, 5, 1.55, 0.44, 0.055, 1]],
+	"tussock": [[3, 46, 0.62, 0.62, 0.009, 4]],
+	"mid_tussock": [[3, 18, 0.62, 0.62, 0.022, 2]],
 	"fern": [[3, 11, 0.42, 0.46, 0.030, 3], [3, 8, 0.22, 0.26, 0.022, 2]],
 }
 ## Seed heads per patch by kind: [count, height (m), spikes, width against the finest].
@@ -35,9 +42,19 @@ const EARS := {
 	"wheat": [11, 0.95, 7, 1.7],
 	"reed": [5, 1.75, 8, 2.2],
 	"lavender": [46, 0.62, 8, 1.35],
+	"reeds": [7, 2.05, 15, 1.9],
+	"mid_reeds": [5, 2.05, 8, 2.8],
+	"far_reeds": [4, 2.0, 3, 5.0],
+	"tussock": [3, 0.95, 7, 1.0],
 }
 ## Kinds that grow as one tight bush: radius (m) that holds the tufts and the ears.
-const BUSHES := {"lavender": 0.30, "fern": 0.16}
+const BUSHES := {
+	"lavender": 0.30, "fern": 0.16, "tussock": 0.13, "mid_tussock": 0.13, "cattail": 0.34
+}
+## Cattails by kind: [stems, height (m), sides of the brown head].
+const CATTAILS := {"cattail": [5, 1.75, 7], "mid_cattail": [4, 1.75, 3]}
+## Water lilies by kind: [pads, width of a pad (m), flowers].
+const LILIES := {"lilies": [13, 0.19, 1], "lilies_bloom": [10, 0.21, 3]}
 ## Flowers by kind: [stems, height (m), petals, petal length (m), how far they open (0-1)].
 const FLOWERS := {
 	"daisy": [7, 0.36, 9, 0.034, 0.95],
@@ -78,6 +95,11 @@ static func patch(kind: String) -> ArrayMesh:
 	if MUSHROOMS.has(kind):
 		_add_mushrooms(surface, rng, MUSHROOMS[kind])
 		return surface.commit()
+	if LILIES.has(kind):
+		_add_lilies(surface, rng, LILIES[kind])
+		return surface.commit()
+	if CATTAILS.has(kind):
+		_add_cattails(surface, rng, CATTAILS[kind])
 	var placed := 0
 	for group: Array in KINDS[kind]:
 		for i in int(group[0]):
@@ -174,6 +196,94 @@ static func _add_ear(
 		_vertex(surface, at - across, normal, 0.85, tone, 1.0)
 		_vertex(surface, at + across, normal, 0.85, tone, 1.0)
 		_vertex(surface, end, normal, 1.0, tone, 1.0)
+
+
+## Straight stems that carry a thick brown head (ear colour) and a thin spike over it.
+static func _add_cattails(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
+	var sides := int(spec[2])
+	for i in int(spec[0]):
+		var out := Vector2.from_angle(GOLDEN * i) * rng.randf_range(0.05, 0.34)
+		var foot := Vector3(out.x, 0.0, out.y)
+		var tall := float(spec[1]) * rng.randf_range(0.72, 1.12)
+		var lean := Vector3(out.x, 0.0, out.y) * rng.randf_range(0.1, 0.55)
+		var tone := rng.randf() * 0.6
+		var spot := func(t: float) -> Vector3: return foot + lean * t * t + Vector3.UP * tall * t
+		var thin := 0.006 if sides > 4 else 0.010
+		var wide := 0.021 if sides > 4 else 0.028
+		# Radius, share of the height and brown share of each ring, from the ground up.
+		var rings := [
+			[thin, 0.0, 0.0],
+			[thin, 0.76, 0.0],
+			[wide * 0.75, 0.772, 1.0],
+			[wide, 0.80, 1.0],
+			[wide, 0.905, 1.0],
+			[wide * 0.7, 0.925, 1.0],
+			[thin * 0.6, 0.93, 0.3],
+			[thin * 0.2, 1.0, 0.3],
+		]
+		for r in rings.size() - 1:
+			var low: Vector3 = spot.call(rings[r][1])
+			var high: Vector3 = spot.call(rings[r + 1][1])
+			for k in sides:
+				var a := Vector3(cos(TAU * k / sides), 0.0, sin(TAU * k / sides))
+				var b := Vector3(cos(TAU * (k + 1) / sides), 0.0, sin(TAU * (k + 1) / sides))
+				var brown := minf(rings[r][2], rings[r + 1][2])
+				for corner: Array in [
+					[low, a, r],
+					[low, b, r],
+					[high, b, r + 1],
+					[low, a, r],
+					[high, b, r + 1],
+					[high, a, r + 1]
+				]:
+					var ring: Array = rings[corner[2]]
+					var way: Vector3 = corner[1]
+					var normal := (way + Vector3.UP * 0.3).normalized()
+					var at: Vector3 = corner[0] + way * float(ring[0])
+					_vertex(surface, at, normal, 0.45 * float(ring[1]), tone, brown)
+
+
+## Round pads with a notch that lie on the water, their rim a little raised, and open flowers
+## between them (ear colour, heart in the tip colour).
+static func _add_lilies(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
+	const RIM := 14
+	for i in int(spec[0]):
+		var away := 0.27 * sqrt(float(i)) * rng.randf_range(0.85, 1.15)
+		var way := Vector2.from_angle(GOLDEN * i + rng.randf_range(-0.2, 0.2)) * away
+		# Each pad has its own height, so those that overlap do not fight.
+		var middle := Vector3(way.x, 0.004 + 0.004 * (i % 4), way.y)
+		var size := float(spec[1]) * rng.randf_range(0.55, 1.2)
+		var turn := rng.randf() * TAU
+		var tone := rng.randf()
+		var rim: Array[Vector3] = []
+		for k in RIM + 1:
+			var a := turn + 0.16 + (TAU - 0.32) * k / RIM
+			var reach := size * (1.0 + 0.04 * sin(a * 5.0 + tone * 9.0))
+			rim.append(
+				middle + Vector3(cos(a) * reach, 0.007 + 0.006 * sin(a * 3.0), sin(a) * reach)
+			)
+		for k in RIM:
+			var inner := [middle.lerp(rim[k], 0.86), middle.lerp(rim[k + 1], 0.86)]
+			# Each sector is lit a little apart: the veins of the leaf.
+			var shade := 0.60 if k % 2 == 0 else 0.68
+			var tilt := (Vector3.UP * 5.0 + (rim[k] - middle) / size).normalized()
+			for corner: Array in [
+				[middle, 0.42],
+				[inner[0], shade],
+				[inner[1], shade],
+				[inner[0], shade],
+				[rim[k], 0.95],
+				[rim[k + 1], 0.95],
+				[inner[0], shade],
+				[rim[k + 1], 0.95],
+				[inner[1], shade],
+			]:
+				_vertex(surface, corner[0], tilt, corner[1], tone, 0.0)
+	for i in int(spec[2]):
+		var at := Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.25, 0.8)
+		var head := Vector3(at.x, 0.035, at.y)
+		_add_petals(surface, rng, head, Vector3.UP, [0, 0, 11, 0.10, 0.92])
+		_add_petals(surface, rng, head + Vector3.UP * 0.012, Vector3.UP, [0, 0, 8, 0.085, 0.62])
 
 
 ## Ferns: fronds that rise from one root and arch over, each a rib with leaflets that shorten

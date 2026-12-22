@@ -7,6 +7,8 @@
 ## anisotropy; NATURE_HIDE=<node,node> hides children of the world by name.
 ## On a real graphics card NATURE_BENCH=1 also prints the frame time of each view (GPU and CPU
 ## milliseconds, average and worst of 180 frames). Run it with --disable-vsync, 1920x1080.
+## NATURE_PROFILE=1 measures each view again with one thing switched off at a time, to see what
+## the frame is spent on.
 extends Node
 
 ## [kind of object, "rule:<dressing rule>" or "", index of it or position, eye offset (m),
@@ -83,6 +85,41 @@ const CEDAR_VIEWS := {
 	"cedar_alto":
 	["", Vector3(-40, 0, 440), Vector3(0, 60, 0), Vector3(0, 40, -120), 62.0, "cedar_noon"],
 }
+const STILLMERE_VIEWS := {
+	"stillmere_ontani":
+	["", Vector3(-292, 0, 8), Vector3(0, 2.6, 0), Vector3(-24, 2.2, -22), 70.0, "morning_woods"],
+	"stillmere_passerella":
+	["", Vector3(-345, 0, -47), Vector3(0, 2.3, 0), Vector3(-14, 2.6, -20), 72.0, "dawn_fog"],
+	"stillmere_approdo":
+	["", Vector3(-195, 0, 72), Vector3(5.5, 3.6, 2.5), Vector3(-6, 0.3, -0.6), 62.0, "dawn_fog"],
+	"stillmere_villaggio":
+	[
+		"",
+		Vector3(-150, 0, 175),
+		Vector3(-14, 2.2, -8),
+		Vector3(-46, 2.5, -80),
+		65.0,
+		"morning_lift"
+	],
+	"stillmere_strada":
+	["", Vector3(-142, 0, 545), Vector3(3, 1.7, 12), Vector3(-2, 1.4, -20), 68.0, "morning_lift"],
+	"stillmere_riva":
+	["rule:lilies", 40, Vector3(4, 1.8, 7), Vector3(0, 0.3, 0), 65.0, "morning_hodag"],
+	"stillmere_canneto":
+	["", Vector3(-60, 0, 215), Vector3(0, 1.7, 0), Vector3(20, 1.0, 14), 65.0, "morning_hodag"],
+	"stillmere_bosco":
+	["", Vector3(-300, 0, 192), Vector3(8, 1.8, -8), Vector3(-10, 3.4, 13), 68.0, "morning_woods"],
+	"stillmere_suolo":
+	["", Vector3(-250, 0, 134), Vector3(0, 1.6, 0), Vector3(-4, 0, 4), 65.0, "morning_hodag"],
+	"stillmere_guado":
+	["", Vector3(48, 0, 385), Vector3(0, 2.4, 0), Vector3(-26, 0.4, -34), 68.0, "sunset_ford"],
+	"stillmere_ontano":
+	["rule:marsh_alders", 9, Vector3(7, 2.0, 9), Vector3(0, 3.6, 0), 66.0, "morning_woods"],
+	"stillmere_ceppo":
+	["rule:marsh_stumps", 7, Vector3(3, 1.9, 4), Vector3(0, 0.6, 0), 60.0, "morning_hodag"],
+	"stillmere_alto":
+	["", Vector3(-140, 0, 300), Vector3(0, 60, 0), Vector3(-90, 0, -190), 62.0, "morning_lift"],
+}
 const WORLDS := {
 	"cedar": "res://src/levels/cedar_deep/cedar_deep_world.tscn",
 	"stillmere": "res://src/levels/stillmere/stillmere_world.tscn",
@@ -142,7 +179,9 @@ func _hide_helpers() -> void:
 
 
 func _shoot(camera: Camera3D, view_name: String, out_dir: String) -> void:
-	var view: Array = VIEWS.get(view_name, CEDAR_VIEWS.get(view_name, []))
+	var view: Array = VIEWS.get(
+		view_name, CEDAR_VIEWS.get(view_name, STILLMERE_VIEWS.get(view_name, []))
+	)
 	var at: Vector3 = view[1] if view[0] == "" else _object_spot(view[0], view[1])
 	camera.fov = view[4]
 	_world.apply_preset(view[5])
@@ -169,6 +208,55 @@ func _shoot(camera: Camera3D, view_name: String, out_dir: String) -> void:
 	print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
 	if OS.get_environment("NATURE_BENCH") == "1":
 		await _bench(view_name)
+	if OS.get_environment("NATURE_PROFILE") == "1":
+		await _profile(view_name)
+
+
+## The same view with one cost switched off at a time.
+func _profile(view_name: String) -> void:
+	var sun := _world.sun
+	var screen := get_viewport()
+	var soft := RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+	var tries := {
+		"no_shadows": [sun, "shadow_enabled", false],
+		"two_splits": [sun, "directional_shadow_mode", DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS],
+		"no_blend": [sun, "directional_shadow_blend_splits", false],
+		"shadows_110m": [sun, "directional_shadow_max_distance", 110.0],
+		"no_msaa": [screen, "msaa_3d", Viewport.MSAA_DISABLED],
+		"scale_77": [screen, "scaling_3d_scale", 0.77],
+		"scale_50": [screen, "scaling_3d_scale", 0.5],
+		"no_glow": [_world.environment, "glow_enabled", false],
+		"no_dressing": [_world.dressing, "visible", false],
+		"no_terrain": [_world.terrain, "visible", false],
+	}
+	for what: String in tries:
+		var target: Object = tries[what][0]
+		var before: Variant = target.get(tries[what][1])
+		target.set(tries[what][1], tries[what][2])
+		await _bench("%s without %s" % [view_name, what])
+		target.set(tries[what][1], before)
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	)
+	await _bench(view_name + " without soft_shadows")
+	RenderingServer.directional_soft_shadow_filter_set_quality(soft)
+	for ring in _world.ground.grass:
+		ring.hide()
+	await _bench(view_name + " without grass")
+	for ring in _world.ground.grass:
+		ring.show()
+	var casters := _world.dressing.get_children().filter(
+		func(node: Node) -> bool: return _casts(node as GeometryInstance3D)
+	)
+	for plant: GeometryInstance3D in casters:
+		plant.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	await _bench(view_name + " without shadows of the plants")
+	for plant: GeometryInstance3D in casters:
+		plant.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+
+func _casts(node: GeometryInstance3D) -> bool:
+	return node != null and node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 func _bench(view_name: String) -> void:
@@ -222,4 +310,7 @@ func _object_spot(kind: String, index: int) -> Vector3:
 
 
 func _above(at: Vector3) -> Vector3:
-	return Vector3(at.x, _world.height_at(at.x, at.z) + at.y, at.z)
+	var floor_y := _world.height_at(at.x, at.z)
+	if _world.layout.has_water():
+		floor_y = maxf(floor_y, _world.layout.water_level())
+	return Vector3(at.x, floor_y + at.y, at.z)

@@ -14,6 +14,8 @@ const ROOM_CELL := 16.0
 const TRUNK_HEIGHT := 12.0
 const TRUNK_STEP := 0.1
 const LAYER_WORLD := 1
+## Height of the floating leaves over still water (m).
+const AFLOAT := 0.03
 ## Distance from a path centre line that stays free of props (m).
 const PATH_CLEARANCE := 3.0
 ## Sample distance for the slope check (m).
@@ -86,6 +88,16 @@ func placed(rule_id: String) -> int:
 		if node.get_meta("rule_id", "") == rule_id:
 			total += (node as MultiMeshInstance3D).multimesh.instance_count
 	return total
+
+
+## Level (m) where the plants of a rule with `afloat` lie: just over the water of the land.
+func float_level() -> float:
+	return _layout.water_level() + AFLOAT
+
+
+## True on the paths and in the open part of the points of interest.
+func is_kept_clear(x: float, z: float) -> bool:
+	return _is_blocked(x, z)
 
 
 func _mark_blocked(layout: StillmereLayout) -> void:
@@ -194,6 +206,8 @@ func _scatter(rule: Dictionary) -> void:
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
 		if room > 0.0 and not _take_room(x, z, room * scale, clear * scale):
 			continue
+		if rule.get("afloat", false):
+			h = float_level()
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])

@@ -19,9 +19,13 @@ Costruiti da script, senza crediti. Ogni modello ha tre livelli di dettaglio (`_
 | `tree_cedar_log_a`, `_b` | 1, 4 | tronchi caduti con funghi a mensola |
 | `tree_cedar_root_a`, `_b` | 1, 6 | radici che attraversano il suolo |
 | `tree_cedar_axe` | 1 | ascia piantata, per la fila di Humbaba |
+| `tree_alder_high_a`, `_b` | 3, 9 | ontani alti di Stillmere: tronco nudo e contorto, chioma rada, radici ad arco sull'acqua |
+| `tree_alder_a`, `_b`, `tree_alder_lean_a`, `tree_alder_tall_a`, `_b`, `tree_alder_bush_a` | nel `.json` | ontani della palude, piegati, da riva e in cespuglio |
+| `tree_alder_stump_a`, `_log_a`, `_root_a` | nel `.json` | ceppi con i ricacci, tronchi caduti, radici |
+| `tree_alder_post_a`, `tree_boards_a`..`_d` | nel `.json` | pali e assi della passerella (`Boardwalk`) |
 
 - **Modelli:** `python tools/blender/trees/make_tree.py <recipe> <cartella> --seed N --name NOME` (Blender o modulo `bpy`).
-- **Conifere:** `make_conifer.py`; **ceppi, tronchi, radici e ascia:** `make_forest_floor.py`, con gli stessi argomenti. La superficie `cut` usa `tree_cedar_cut.png` (anelli a sinistra, funghi e acciaio a destra).
+- **Conifere:** `make_conifer.py`; **ceppi, tronchi, radici e ascia:** `make_forest_floor.py`, con gli stessi argomenti. La superficie `cut` usa `tree_cedar_cut.png` (anelli a sinistra, funghi e acciaio a destra); gli ontani usano `tree_alder_cut.png`, le assi `tree_boards_cut.png` (`tree_textures.py boards`).
 - **Texture:** `python tools/blender/trees/tree_textures.py <oak|shrub|alder|cedar> <cartella>`. I cespugli usano la corteccia della quercia (`TreeLibrary.BARK_OF`): i file `tree_shrub_bark*` non servono.
 - **Nel gioco:** `TreeLibrary` (`src/levels/dressing/tree_library.gd`) mette i materiali e sceglie il livello di dettaglio. Nel catalogo degli oggetti un albero è la voce `tree` (modelli, atlante, `leaf_tint`, `scale`); nello scatter un cespuglio è la voce `bush`.
 - **Colore dei vertici delle foglie:** R vento, G apertura verso l'esterno della chioma, B variazione. Non va cambiato senza cambiare `storybook_leaves.gdshader`.

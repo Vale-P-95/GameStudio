@@ -34,6 +34,7 @@ SPECIES = {
         "leaf": "round", "leaf_len": 0.115, "leaf_wide": 0.8, "twigs": 8, "per_twig": 15,
         "shade": (48, 74, 56), "mid": (88, 118, 72), "light": (142, 160, 92), "glow": (186, 194, 118),
         "bark": [(58, 54, 52), (92, 84, 74), (128, 116, 98), (164, 150, 126)], "bark_ridges": 7,
+        "wood": [(202, 168, 120), (128, 88, 60), (186, 128, 84)],
     },
     "cedar": {
         "leaf": "needle", "leaf_len": 0.062, "leaf_wide": 0.22, "twigs": 13, "per_twig": 26,
@@ -312,9 +313,56 @@ def cut_face(spec):
     return Image.fromarray(np.clip(both, 0, 255).astype(np.uint8))
 
 
+def boards():
+    """Four weathered boards, one over the other: grain, knots, cracks, nail rust at the ends and
+    moss that creeps in from the edges."""
+    rng = np.random.default_rng(23)
+    size, row = 1024, 256
+    out = np.zeros((size, size, 3), np.float32)
+    moss_at = tile_noise((size, size), (9, 5), rng) * 0.65 + tile_noise((size, size), (40, 26), rng) * 0.35
+    for board in range(4):
+        ys, xs = np.mgrid[0:row, 0:size].astype(np.float32)
+        ys /= row
+        xs /= size
+        bend = (tile_noise((row, size), (2, 5), rng) - 0.5) * 0.30
+        lines = ys + bend
+        for _ in range(2):
+            kx, ky = rng.uniform(0.12, 0.88), rng.uniform(0.25, 0.75)
+            near = np.exp(-(((xs - kx) * 9) ** 2 + ((ys - ky) * 3.2) ** 2) * 2.2)
+            lines = lines + near * np.sign(ys - ky) * 0.16
+        fibre = tile_noise((row, size), (64, 6), rng) * 0.6 + tile_noise((row, size), (110, 14), rng) * 0.4
+        rings = np.abs(((lines * 8.5) % 1.0) - 0.5) * 2
+        dark = np.clip((rings - 0.70) / 0.30, 0, 1) * 0.5
+        base = np.array([(150, 124, 98), (132, 112, 92), (160, 132, 100), (124, 108, 94)][board], np.float32)
+        face = base * (0.74 + 0.52 * fibre)[..., None]
+        face = face * (1 - dark[..., None]) + np.array((84, 62, 48), np.float32) * dark[..., None]
+        for _ in range(4):
+            at, start, long = rng.uniform(0.1, 0.9), rng.choice([0.0, rng.uniform(0, 0.7)]), rng.uniform(0.15, 0.45)
+            inside = np.clip((xs - start) / 0.01, 0, 1) * np.clip((start + long - xs) / (long * 0.7), 0, 1)
+            crack = np.clip(1 - np.abs(lines - at) / 0.012, 0, 1) * inside
+            face = face * (1 - 0.75 * crack[..., None]) + np.array(INK, np.float32) * 0.75 * crack[..., None]
+        for x in (0.09, 0.91):
+            for y in (0.28, 0.72):
+                nail = np.hypot((xs - x) * 7.0, ys - y)
+                stain = np.clip(1 - nail / 0.10, 0, 1)[..., None] * 0.5
+                head = np.clip((0.028 - nail) / 0.006, 0, 1)[..., None]
+                face = face * (1 - stain) + np.array((112, 62, 38), np.float32) * stain
+                face = face * (1 - head) + np.array((58, 44, 40), np.float32) * head
+        rim = np.minimum(np.minimum(ys, 1 - ys) * 2.4, np.minimum(xs, 1 - xs) * 7.0)
+        face *= (0.62 + 0.38 * np.clip(rim / 0.12, 0, 1))[..., None]
+        moss = np.clip((moss_at[board * row:(board + 1) * row] - 0.50 - 0.34 * np.clip(rim, 0, 1)
+                        + (0.10 if board % 2 else -0.04)) * 7, 0, 1)[..., None]
+        green = np.array((104, 116, 58), np.float32) * (0.62 + 0.76 * fibre)[..., None]
+        out[board * row:(board + 1) * row] = face * (1 - 0.88 * moss) + green * 0.88 * moss
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 def main():
     name, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
+    if name == "boards":
+        boards().save(out / "tree_boards_cut.png")
+        return
     spec = SPECIES[name]
     leaf_atlas(name, spec).save(out / f"tree_{name}_leaves.png")
     colour, normal = bark(spec)

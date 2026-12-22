@@ -7,6 +7,7 @@ render_mode cull_disabled;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/ground_patches.gdshaderinc"
+#include "res://assets/art/shaders/water_waves.gdshaderinc"
 
 group_uniforms surface;
 uniform vec3 root_color : source_color = vec3(0.50, 0.37, 0.20);
@@ -22,6 +23,8 @@ uniform float thins_out : hint_range(0.0, 1.0) = 1.0;
 
 group_uniforms wind;
 uniform float sway = 0.16;
+// 1 for the leaves that lie on the lake and rise with its waves.
+uniform float floats : hint_range(0.0, 1.0) = 0.0;
 
 group_uniforms distance;
 // The blades sink into the ground between these distances from the eye (m).
@@ -64,6 +67,9 @@ void vertex() {
 	// Wide leaves lying at the surface would still show on a slope: what is gone sinks deeper.
 	world.y = mix(root.y - 0.05, world.y, shown) - 0.35 * (1.0 - smoothstep(0.0, 0.2, shown));
 	world += wind_offset(floor(root * 1.5) / 1.5, world, v_height * v_height, sway, TIME) * shown;
+	if (floats > 0.0) {
+		world.y += lake_height(world.xz) * floats;
+	}
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;
 }
 

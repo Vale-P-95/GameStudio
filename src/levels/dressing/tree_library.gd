@@ -28,13 +28,25 @@ const BARK_LOOK := {
 		"moss_color": Color("#74803F"),
 		"moss_amount": 0.75,
 		"lichen_color": Color("#C4C4AC"),
-		"lichen_amount": 0.6,
+		"lichen_amount": 0.45,
+		"shadow_tint": Color(0.42, 0.41, 0.56),
+		"mid_tint": Color(0.80, 0.75, 0.70),
+		"light_tint": Vector3(1.12, 1.02, 0.84),
 	},
 }
 
 ## Light on the leaves by species, over the values of the shader: a cedar wood is dark, its
 ## shadows are blue and little light comes through the needles.
 const LEAF_LOOK := {
+	"alder":
+	{
+		"deep_tint": Color(0.56, 0.62, 0.62),
+		"sunny_tint": Color(0.96, 0.95, 0.80),
+		"shadow_tint": Color(0.48, 0.54, 0.66),
+		"mid_tint": Color(0.82, 0.86, 0.84),
+		"light_tint": Vector3(1.30, 1.24, 1.02),
+		"through_strength": 0.45,
+	},
 	"cedar":
 	{
 		"deep_tint": Color(0.50, 0.58, 0.66),

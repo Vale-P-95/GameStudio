@@ -12,6 +12,9 @@ const LITTER := 0.35
 ## Grass keeps this far above the water (m).
 const SHORE := 0.12
 
+## Reeds stand between these heights over the water (m), densest between the inner two.
+const REED_BAND: Array[float] = [-0.75, -0.35, 0.18, 0.42]
+
 ## Half width of the painted band and of its soft border by path kind (m), and their layer.
 var painted_paths: Dictionary = {}
 var path_layer := 1
@@ -24,6 +27,8 @@ var cliffs: CliffDressing
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
 
+var _reed_beds := FastNoiseLite.new()
+var _dressing: LandDressing
 var _terrain: Terrain3D
 var _layout: StillmereLayout
 var _rules: Dictionary = {}
@@ -33,6 +38,8 @@ var _height_at: Callable
 func _init() -> void:
 	wear.seed = 606
 	wear.frequency = 0.16
+	_reed_beds.seed = 909
+	_reed_beds.frequency = 0.03
 
 
 ## `rules` is the dressing file of the land; `height_at` a Callable(x, z) -> float.
@@ -71,6 +78,7 @@ func build(host: Node3D) -> LandDressing:
 	dressing.name = "Dressing"
 	host.add_child(dressing)
 	dressing.build(_rules, _layout, size, _height_at, zones)
+	_dressing = dressing
 	if _rules.has("horizon"):
 		var horizon := HorizonRing.new()
 		horizon.name = "Horizon"
@@ -85,6 +93,8 @@ func build(host: Node3D) -> LandDressing:
 		var ring := GrassRing.new()
 		ring.name = "GrassRing%d" % grass.size()
 		var allowed := holds_litter if spec.get("litter", false) else grows_grass
+		if spec.get("reeds", false):
+			allowed = grows_reeds
 		ring.setup(spec, patches(), _height_at, allowed, zones)
 		host.add_child(ring)
 		grass.append(ring)
@@ -103,6 +113,22 @@ func grows_grass(x: float, z: float) -> float:
 	if data.get_control_auto(spot):
 		return flat
 	return flat * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
+
+
+## Reeds (0-1) stand in wide beds along the shore, their feet in shallow water or wet mud, away
+## from paths and points of interest.
+func grows_reeds(x: float, z: float) -> float:
+	var half := _layout.terrain_size() * 0.5 - 1.0
+	if absf(x) > half or absf(z) > half or not is_finite(water_level):
+		return 0.0
+	var over := float(_height_at.call(x, z)) - water_level
+	if over < REED_BAND[0] or over > REED_BAND[3]:
+		return 0.0
+	var bed := smoothstep(-0.05, 0.22, _reed_beds.get_noise_2d(x, z))
+	if bed <= 0.0 or _dressing.is_kept_clear(x, z):
+		return 0.0
+	var wet := smoothstep(REED_BAND[0], REED_BAND[1], over)
+	return bed * wet * (1.0 - smoothstep(REED_BAND[2], REED_BAND[3], over))
 
 
 ## Pebbles, twigs and straw (0-1) lie everywhere but on the bare layers; the middle of a path

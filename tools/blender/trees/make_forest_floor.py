@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_conifer import trunk  # noqa: E402
-from make_tree import UP, Mesh, to_object, unit  # noqa: E402
+from make_tree import UP, Mesh, card, reach_for, side_axes, to_object, tube, unit  # noqa: E402
 
 RECIPES = {
     "stump": {"kind": "stump", "radius": 0.62, "cut": 0.95, "height": 60.0, "roots": (6, 1.5, 0.9), "moss": 1.0},
@@ -27,6 +27,14 @@ RECIPES = {
     "log": {"kind": "log", "length": 13.0, "radius": 0.85, "bark_metres": 1.7, "fungi": 5, "stubs": 5},
     "root": {"kind": "root", "length": 9.0, "radius": 0.36, "bark_metres": 1.0, "forks": 2},
     "axe": {"kind": "axe", "length": 1.45},
+    # The cut alders of Stillmere: mossy stumps that sprout again, thinner logs and roots.
+    "stump_alder": {"kind": "stump", "radius": 0.46, "cut": 0.80, "height": 60.0, "roots": (6, 1.6, 1.0),
+                    "moss": 1.2, "shoots": 5},
+    "log_alder": {"kind": "log", "length": 8.0, "radius": 0.40, "bark_metres": 0.9, "fungi": 3, "stubs": 7},
+    # Boardwalk of the marsh: worn boards (texture tree_boards_cut.png) and the posts that hold them.
+    "board": {"kind": "board", "length": 2.05, "width": 0.265, "thick": 0.07},
+    "post": {"kind": "post", "radius": 0.095, "low": -1.9, "high": 0.42},
+    "root_alder": {"kind": "root", "length": 5.0, "radius": 0.17, "bark_metres": 0.6, "forks": 3},
 }
 LODS = [
     {"sides": 2.6, "rings": 1.0, "ring": 18, "step": 1, "fungi": True},
@@ -110,6 +118,29 @@ def stump(bark, cut, spec, rng, lod):
     tilt = np.array([0.10, 0.05])
     ring = top.copy()
     disc(cut, ring, middle + UP * (0.03 + 0.02 * tilt[0]), UP)
+
+
+def shoots(bark, leaves, spec, lod):
+    """New twigs that rise around the cut, each with a few sprays of leaves."""
+    rng = np.random.default_rng(spec["shoots"] * 17)
+    crown, extent = UP * (spec["cut"] + 0.6), np.array([0.9, 0.9, 0.9])
+    look = {"flat": 1.0}
+    for i in range(spec["shoots"]):
+        angle = i * 2.39996 + rng.uniform(-0.4, 0.4)
+        way = np.array([math.cos(angle), math.sin(angle), 0.0])
+        start = way * spec["radius"] * 0.95 + UP * spec["cut"] * rng.uniform(0.55, 0.9)
+        end = start + way * rng.uniform(0.12, 0.35) + UP * rng.uniform(0.55, 1.15)
+        points, radii = reach_for(rng, start, way + UP * 0.5, end, 0.022, 0.006, 0.12, 6)
+        tube(bark, {"p": points, "r": radii}, 4 if lod["step"] == 1 else 3, min(lod["step"], 3), 3.0, crown)
+        for k in range(12):
+            at = points[2 + k * 5 // 12]
+            d = unit(way * rng.uniform(0.2, 0.9) + UP * 0.6 + rng.normal(0, 0.45, 3))
+            a, b = side_axes(d)
+            spin = rng.uniform(0, math.tau)
+            spray = {"at": at, "d": d, "s": a * math.cos(spin) + b * math.sin(spin), "size": rng.uniform(0.16, 0.27),
+                     "c": points[4], "r": 0.5, "tone": rng.random(), "cell": int(rng.integers(0, 4))}
+            if k % lod["step"] == 0:
+                card(leaves, spray, crown, extent, 3.0, look, 1.0 + 0.25 * (lod["step"] - 1), lod["step"] == 1)
 
 
 def log(bark, cut, spec, rng, lod):
@@ -223,6 +254,62 @@ def axe(bark, cut, spec, _rng, lod):
     cut.add(back, [np.array([-1.0, 0, 0])] * 4, [(0.58, 0.25)] * 4, [(0, 1, 1, 1)] * 4, [(0, 1, 2, 3)])
 
 
+def board(_bark, cut, spec, rng, lod):
+    """A board across the path (+X), its top at the origin: ends sawn askew, edges worn, a little
+    cupped and twisted."""
+    count = {1: 9, 2: 5, 5: 2}[lod["step"]]
+    length, wide, thick = spec["length"] * rng.uniform(0.93, 1.06), spec["width"], spec["thick"]
+    row = int(rng.integers(0, 4))
+    low, high = 1 - (row + 0.985) / 4, 1 - (row + 0.015) / 4
+    skew, twist = rng.uniform(-0.05, 0.05, 2), rng.uniform(-0.035, 0.035)
+    fray = np.random.default_rng(int(rng.integers(1, 99))).uniform(0.86, 1.0, (9, 2))
+    sag = rng.uniform(-0.012, 0.022)
+    rows = []
+    for i in range(count):
+        t = i / (count - 1)
+        k = round(t * 8)
+        x = (t - 0.5) * length
+        worn = 1.0 if 0 < i < count - 1 else 0.93
+        ring = []
+        # Section: over the top from edge to edge with a rounded shoulder, then under.
+        for y, z, v in ((-0.5, -0.35, 0.0), (-0.46, -0.05, 0.06), (0.0, 0.0, 0.5), (0.46, -0.05, 0.94), (0.5, -0.35, 1.0),
+                        (0.47, -1.0, 0.9), (-0.47, -1.0, 0.1)):
+            edge = fray[k][0 if y < 0 else 1]
+            end = x + (skew[0] if t < 0.5 else skew[1]) * y * 2 * (abs(t - 0.5) * 2) ** 6
+            ring.append((np.array([end, y * wide * edge * worn, z * thick + sag * (1 - (2 * t - 1) ** 2) + twist * y * (t - 0.5) * 2]), v))
+        rows.append((t, ring))
+    n = len(rows[0][1])
+    for s in range(n):
+        verts, norms, uvs, cols, faces = [], [], [], [], []
+        for t, ring in rows:
+            for p, v in (ring[s], ring[(s + 1) % n]):
+                a, b = ring[s][0], ring[(s + 1) % n][0]
+                flat = unit(np.array([0.0, -(b - a)[2], (b - a)[1]]))
+                verts.append(p)
+                norms.append(flat)
+                uvs.append((t, low + (high - low) * v))
+                cols.append((0, 1.0 if s in (1, 2) else 0.6 if s < 5 else 0.3, 1, 1))
+        for i in range(len(rows) - 1):
+            q = i * 2
+            faces.append((q, q + 2, q + 3, q + 1))
+        cut.add(verts, norms, uvs, cols, faces)
+    for t, ring, way in ((0.0, rows[0][1], -1.0), (1.0, rows[-1][1], 1.0)):
+        verts = [p for p, _ in ring]
+        order = tuple(range(n)) if way < 0 else tuple(range(n))[::-1]
+        cut.add(verts, [np.array([way, 0, 0])] * n, [(abs(t - 0.02), low + (high - low) * v) for _, v in ring],
+                [(0, 0.8, 1, 1)] * n, [order])
+
+
+def post(bark, cut, spec, rng, lod):
+    """A driven stake with a sawn head, its foot deep in the mud."""
+    z = np.linspace(spec["low"], spec["high"], 7)[:: min(lod["step"], 3)]
+    points = np.stack([0.03 * np.sin(z * 1.9), 0.03 * np.cos(z * 1.5), z], 1)
+    radii = spec["radius"] * (1.12 - 0.12 * (z - spec["low"]))
+    rings = pipe(bark, points, radii, max(5, lod["ring"] // 2), 0.6, lambda q, out: (0.9, min(1.0, max(0.0, q[2] + 0.6))))
+    ring = np.array(rings[-1])
+    disc(cut, ring, ring[:-1].mean(0) + UP * 0.012, UP)
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     parser = argparse.ArgumentParser()
@@ -235,11 +322,13 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    materials = [bpy.data.materials.new(part) for part in ("bark", "cut")]
+    materials = [bpy.data.materials.new(part) for part in ("bark", "cut") + (("leaves",) if "shoots" in spec else ())]
     report = {"name": name, "recipe": args.recipe, "seed": args.seed, "lods": []}
     for level, lod in enumerate(LODS):
-        parts = [Mesh(), Mesh()]
-        {"stump": stump, "log": log, "root": root, "axe": axe}[spec["kind"]](*parts, spec, np.random.default_rng(args.seed), lod)
+        parts = [Mesh() for _ in materials]
+        {"stump": stump, "log": log, "root": root, "axe": axe, "board": board, "post": post}[spec["kind"]](*parts[:2], spec, np.random.default_rng(args.seed), lod)
+        if "shoots" in spec:
+            shoots(parts[0], parts[2], spec, lod)
         obj = to_object(f"{name}_LOD{level}", parts, materials)
         bpy.ops.object.select_all(action="DESELECT")
         obj.select_set(True)
@@ -250,7 +339,8 @@ def main():
                                   export_materials="EXPORT", export_apply=False)
         report["lods"].append({"bark_tris": sum(len(f) - 2 for f in parts[0].f),
                                "cut_tris": sum(len(f) - 2 for f in parts[1].f), "bytes": path.stat().st_size})
-        low, high = np.min(parts[0].v, 0), np.max(parts[0].v, 0)
+        every = parts[0].v or parts[1].v
+        low, high = np.min(every, 0), np.max(every, 0)
         report.setdefault("size_m", [round(float(v), 2) for v in high - low])
     (out / f"{name}.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report))
