@@ -35,6 +35,10 @@ TILT = math.radians(28.0)
 BLADE_OPEN = (30.0, 92.0)
 # The smallest finger closes tightest, following the slant of the handle.
 FINGER_CLOSE = {"index": 0.86, "middle": 0.95, "ring": 1.04, "pinky": 1.12}
+# The free hand: loose curl per finger and where its thumb rests.
+RELAXED_CLOSE = {"index": 0.6, "middle": 0.95, "ring": 1.25, "pinky": 1.5}
+RELAXED_THUMB_MID = Vector((-0.040, 0.055, 0.050))
+RELAXED_THUMB_TIP = Vector((-0.050, 0.085, 0.048))
 # Blade tip speed (m/s) from which the edge starts to lead the swing, and fully does.
 SWING_SPEED = (2.0, 6.0)
 BLADE_LENGTH = 0.7
@@ -171,12 +175,18 @@ def fist(side, close=1.0):
         axis = bone.col[1].cross(palm_axis)
         if axis.length < 1e-4:
             continue
+        finger = name.split("f_")[1].split(".")[0]
         bend = (70.0, 80.0, 55.0)[joint] * close
-        if close >= 1.0:
-            bend *= FINGER_CLOSE[name.split("f_")[1].split(".")[0]]
+        # In a fist the slant of the handle sets each finger; an open hand curls
+        # more toward the little finger.
+        bend *= FINGER_CLOSE[finger] if close >= 1.0 else RELAXED_CLOSE[finger]
         turn = Matrix.Rotation(math.radians(bend), 3, axis.normalized())
         place(name, turn @ bone)
     if close < 1.0:
+        wrist = PB[hand].matrix
+        for name, point in (("DEF-thumb.02", RELAXED_THUMB_MID), ("DEF-thumb.03", RELAXED_THUMB_TIP)):
+            aim_bone(f"{name}.{side}", wrist @ Vector((point.x * sign, point.y, point.z))
+                     - PB[f"{name}.{side}"].head)
         return
     # The thumb wraps over the handle onto the first two fingers: aim its two
     # outer joints at points given in the hand's space.
@@ -189,10 +199,10 @@ def fist(side, close=1.0):
 # --- Poses ---------------------------------------------------------------------------
 # A low, wide fencing guard: sword side back, free arm out for balance.
 GUARD = dict(
-    hip=(0.00, -0.185, -0.01),
+    hip=(0.00, -0.215, -0.01),
     yaw=-24.0,
     twist=-10.0,
-    lean=12.0,
+    lean=18.0,
     rh=(-0.20, -0.06, 0.32),
     blade=(0.20, 0.46, 0.86),
     lh=(0.42, 0.02, -0.04),
@@ -215,7 +225,7 @@ def pose(base=GUARD, **changes):
 
 # Cut 1: from high on the right, down across to the left, stepping in.
 C1_WIND = pose(
-    hip=(-0.08, -0.13, -0.14), yaw=-34.0, twist=-34.0, lean=-6.0,
+    hip=(-0.09, -0.19, -0.14), yaw=-34.0, twist=-42.0, lean=-6.0,
     rh=(-0.40, 0.34, -0.14), blade=(-0.25, 0.60, -0.76), lh=(0.22, 0.10, 0.44),
     rf=(-0.17, 0.09, 0.22), lf=(0.24, 0.09, -0.24),
     ext=0.0, aim=(0.0, 0.0, 1.0),
@@ -226,13 +236,13 @@ C1_TOP = pose(
     ext=0.35, aim=(-0.45, 0.45, 0.77),
 )
 C1_HIT = pose(
-    hip=(0.02, -0.27, 0.24), yaw=18.0, twist=20.0, lean=26.0,
+    hip=(0.02, -0.32, 0.24), yaw=18.0, twist=30.0, lean=36.0,
     rh=(0.00, 0.00, 0.52), blade=(0.05, -0.14, 0.99), lh=(0.46, 0.06, -0.22),
     rf=(-0.18, 0.09, 0.64), lf=(0.24, 0.09, -0.24), lfy=40.0, rfy=-10.0,
     ext=1.0, aim=(0.02, -0.08, 1.0),
 )
 C1_THROUGH = pose(
-    C1_HIT, hip=(0.06, -0.29, 0.27), yaw=42.0, twist=32.0, lean=30.0,
+    C1_HIT, hip=(0.06, -0.33, 0.27), yaw=42.0, twist=40.0, lean=38.0,
     rh=(0.30, -0.26, 0.28), blade=(0.88, -0.46, 0.10), lh=(0.30, 0.02, -0.40),
     ext=0.85, aim=(0.42, -0.45, 0.78),
 )
@@ -256,13 +266,13 @@ C2_SWING = pose(
     ext=0.5, aim=(0.45, -0.2, 0.87),
 )
 C2_HIT = pose(
-    hip=(-0.03, -0.23, 0.22), yaw=-12.0, twist=-12.0, lean=16.0,
+    hip=(-0.03, -0.30, 0.22), yaw=-12.0, twist=-20.0, lean=27.0,
     rh=(-0.10, 0.08, 0.54), blade=(-0.1, 0.02, 0.99), lh=(0.46, -0.02, -0.26),
     rf=(-0.20, 0.09, 0.12), lf=(0.18, 0.09, 0.52), rfy=-30.0, lfy=10.0,
     ext=1.0, aim=(-0.12, -0.02, 0.99),
 )
 C2_THROUGH = pose(
-    C2_HIT, hip=(-0.07, -0.22, 0.20), yaw=-44.0, twist=-36.0, lean=6.0,
+    C2_HIT, hip=(-0.07, -0.28, 0.20), yaw=-44.0, twist=-36.0, lean=18.0,
     rh=(-0.52, 0.20, 0.12), blade=(-0.94, 0.30, -0.18), lh=(0.34, 0.06, 0.34),
     ext=0.85, aim=(-0.75, 0.15, 0.64),
 )
@@ -285,13 +295,13 @@ C3_TOP = pose(
     ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 C3_HIT = pose(
-    hip=(0.00, -0.36, 0.36), yaw=14.0, twist=6.0, lean=34.0,
+    hip=(0.00, -0.38, 0.33), yaw=14.0, twist=14.0, lean=42.0,
     rh=(-0.08, -0.02, 0.55), blade=(0.0, -0.16, 0.99), lh=(0.46, 0.16, -0.34),
-    rf=(-0.19, 0.09, 0.84), lf=(0.26, 0.09, -0.24), rfy=-4.0, lfy=60.0,
+    rf=(-0.19, 0.09, 0.78), lf=(0.26, 0.09, -0.24), rfy=-4.0, lfy=60.0,
     ext=1.0, aim=(-0.02, -0.1, 0.99),
 )
 C3_DEEP = pose(
-    C3_HIT, hip=(0.00, -0.39, 0.38), lean=42.0,
+    C3_HIT, hip=(0.00, -0.40, 0.35), lean=48.0,
     rh=(-0.08, -0.20, 0.50), blade=(0.04, -0.62, 0.78),
     ext=0.95, aim=(-0.02, -0.42, 0.91),
 )
@@ -319,7 +329,7 @@ B_LAND = pose(
 
 def breathe(a):
     return pose(
-        hip=(0.0, -0.185 - 0.016 * a, -0.01), lean=12.0 + 2.0 * a,
+        hip=(0.0, -0.215 - 0.016 * a, -0.01), lean=18.0 + 2.0 * a,
         rh=(-0.20, -0.06 - 0.014 * a, 0.32), blade=(0.20, 0.46 - 0.04 * a, 0.86),
         lh=(0.42, 0.02 - 0.03 * a, -0.04),
     )
@@ -416,7 +426,7 @@ def apply(p, plan=None):
     # Free left hand, for balance.
     solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", chest + vec(*p["lh"]),
                vec(0.35, -1.0, -0.35), vec(0.0, 0.0, -1.0))
-    fist("L", 0.3)
+    fist("L", 0.55)
     return forearm, tip, grip + tip * BLADE_LENGTH - chest
 
 

@@ -47,6 +47,9 @@ const OUTFIT_BODY := "OutfitBody"
 	),
 	Vector3(0.0917, -0.2688, -0.0008)
 )
+## Hero models are rolled for the hand (Weapon.hero_roll_degrees). On the back
+## they roll to this instead, so a curved blade lies flat against the coat.
+@export var stow_roll_degrees := 225.0
 @export var hip_bone: StringName = &"DEF-hips"
 ## The sling hangs coiled on the right hip.
 @export var hip_offset := Transform3D(
@@ -75,6 +78,13 @@ func _ready() -> void:
 		apply_outfit(outfit)
 
 
+## Turns a stowed hero model about its haft from the hand's roll to the back's.
+func _lay_flat(model: Node3D, weapon: Weapon) -> void:
+	if weapon.shows_hero():
+		var turn := deg_to_rad(stow_roll_degrees - weapon.hero_roll_degrees)
+		model.transform.basis = model.transform.basis * Basis(Vector3.FORWARD, turn)
+
+
 ## Rebuilds every weapon model: `active` in the hand, `stowed` on the back,
 ## `ranged` on the hip. Any of them may be null or empty.
 func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void:
@@ -101,6 +111,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		var model := WeaponVisual.build(stowed[i])
 		var lift := stowed[i].family.stow_lift if stowed[i].family != null else 0.0
 		model.transform = back_offset.translated_local(Vector3(0.06 * i, lift, 0.0))
+		_lay_flat(model, stowed[i])
 		back.add_child(model)
 	var hip := slot(hip_bone)
 	if ranged != null and hip != null:
