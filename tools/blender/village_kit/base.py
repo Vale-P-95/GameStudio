@@ -3,7 +3,7 @@
 def _namespace():
     """I moduli usano variabili globali (altezza del tetto, livello di dettaglio): vivono in uno spazio loro, senza toccare quello del villaggio."""
     g = {"__name__": "base", "__file__": __file__, "sys": sys, "os": os, "tempfile": tempfile}; exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), g); g["FAST"] = False
-    for q in ("parts.py", "forms.py", "wear.py", "keep.py", "levels.py"): exec(compile(open(f"{HERE}/{q}").read(), q, "exec"), g)
+    for q in ("parts.py", "forms.py", "wear.py", "craft.py", "keep.py", "levels.py", "tales.py"): exec(compile(open(f"{HERE}/{q}").read(), q, "exec"), g)
     g["WOODS"], g["STONES"] = g["W_NAT"]*2, g["S_NAT"]*2; g["MATS"] = MATS; g["_plaster"] = g["plaster"]
     exec(compile(_BASE_SRC, "base", "exec"), g); exec(compile(_src[_src.index("\nKIT = {"):_src.index("\nstats = {")], "hollow_plains_house_kit.py", "exec"), g); return g
 _BASE_SRC = '''
@@ -44,7 +44,7 @@ def compose(v, i, lod):
         with put(mb, x, y, 0, rz): vines(mb, random.Random(8100+i*7+q), roots, top, d=.20, lim=(.15, l-.15))
     extra = []; box = ((-L/2, -DEP/2, -.8), (L/2, DEP/2, EAVE))
     if v != 'house_ruin': DOORS.append((None, (-L/2+door_+1, -DEP/2, 0))); extra = clutter(mb, v, 300+i, box, sides=(1, 2, 3)); DOORS.clear()
-    skirt(mb, random.Random(77+i), [((-L/2-.13, -DEP/2-.13, 0), (L/2+.13, DEP/2+.13, 2))]); return mb, extra
+    skirt(mb, random.Random(77+i), [((-L/2-.13, -DEP/2-.13, 0), (L/2+.13, DEP/2+.13, 2))]); tidy(mb); return mb, extra
 def solid(v, extra):
     """Collisione di sempre, centrata, piu' le scatole degli oggetti pesanti."""
     global RISE

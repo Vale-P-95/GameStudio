@@ -11,7 +11,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 
 `stats.json` elenca per ogni pezzo misure, triangoli e `porte`. Le coordinate sono di Blender: in Godot `(x, y, z)` diventa `(x, z, -y)`.
 
-- Porte: origine sul cardine, `rotation_degrees.y = rot_z` chiusa, `rot_z + apri` aperta. Dietro c'è un fondo scuro: l'interno è una scena a parte.
+- Porte: origine sul cardine, `rotation_degrees.y = rot_z` chiusa, `rot_z + apri` aperta. Dietro c'è un ingresso vero, profondo circa un metro (3 m nei portoni di `tithe_barn` e `cooperage`), chiuso da una parete in penombra: l'interno abitabile resta una scena a parte e la porta va usata come soglia.
 - Botole (`incl` presente): `Basis(UP, rot_z) * Basis(RIGHT, incl) * Basis(FORWARD, apri)`, angoli in radianti.
 - `windmill_*_sails` e `mountain_water_mill_wheel` vanno nel punto `mozzo` e girano attorno all'asse Z di Godot.
 
@@ -19,50 +19,50 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 
 | File | Tavola | L x P x H (m) | LOD0 / 1 / 2 | Porte |
 |---|---|---|---|---|
-| `shop_bakery` | 1 forno | 7,7 x 7,5 x 6,1 | 35.061 / 10.474 / 5.784 | 1 |
-| `shop_smithy` | 2 fucina | 8,1 x 6,0 x 7,5 | 47.382 / 12.244 / 7.085 | - |
-| `shop_dyer` | 3 tintoria | 7,6 x 6,2 x 8,1 | 35.496 / 9.052 / 4.619 | 1 |
-| `shop_potter` | 4 vasaio | 8,4 x 7,5 x 5,1 | 45.371 / 14.235 / 5.713 | 3 |
-| `shop_herbalist` | 5 erborista | 7,2 x 6,5 x 6,0 | 67.705 / 11.416 / 5.567 | 1 |
-| `shop_cartwright` | 6 carradore | 8,2 x 6,1 x 4,8 | 22.700 / 6.440 / 3.299 | - |
-| `inn` | 7 locanda | 9,9 x 8,1 x 9,8 | 85.496 / 26.115 / 14.105 | 4 |
-| `market_hall` | 8 mercato coperto | 8,2 x 8,2 x 7,7 | 54.994 / 9.126 / 4.239 | - |
-| `house_hill` | 9 casa nella collina | 9,8 x 7,1 x 4,4 | 38.449 / 8.089 / 3.569 | 1 |
-| `house_twin` | 10 due torri | 9,1 x 6,5 x 8,1 | 27.656 / 9.489 / 4.762 | 1 |
-| `house_tower` | 11 casa torre | 6,4 x 5,6 x 10,5 | 57.188 / 17.598 / 10.056 | 2 |
-| `house_aframe` | 12 casa a capanna | 6,8 x 7,1 x 8,2 | 24.394 / 7.702 / 3.449 | 1 |
-| `house_courtyard` | 13 casa a corte | 9,0 x 8,7 x 5,0 | 53.061 / 10.705 / 4.142 | 1 |
-| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 49.171 / 15.795 / 8.771 | 1 |
-| `house_stepped` | 15 casa a gradoni | 8,5 x 6,8 x 7,5 | 23.588 / 7.704 / 3.485 | 3 |
-| `house_wavy` | 16 casa dal tetto a onda | 10,7 x 7,4 x 4,7 | 47.956 / 11.293 / 5.634 | 1 |
-| `windmill_stone` | 17 mulino di pietra | 6,2 x 6,2 x 8,7 | 26.201 / 8.190 / 4.711 | 2 |
+| `shop_bakery` | 1 forno | 7,7 x 7,5 x 6,1 | 34.709 / 12.834 / 6.236 | 1 |
+| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 38.927 / 15.008 / 7.607 | - |
+| `shop_dyer` | 3 tintoria | 7,6 x 6,2 x 8,1 | 43.737 / 10.500 / 4.981 | 1 |
+| `shop_potter` | 4 vasaio | 8,5 x 7,5 x 5,1 | 47.352 / 15.888 / 5.952 | 3 |
+| `shop_herbalist` | 5 erborista | 7,2 x 6,5 x 6,0 | 70.182 / 14.145 / 6.158 | 1 |
+| `shop_cartwright` | 6 carradore | 8,2 x 6,1 x 4,8 | 24.366 / 6.816 / 3.609 | - |
+| `inn` | 7 locanda | 9,9 x 8,1 x 9,8 | 96.668 / 34.064 / 15.573 | 4 |
+| `market_hall` | 8 mercato coperto | 8,2 x 8,2 x 7,7 | 53.735 / 9.498 / 4.239 | - |
+| `house_hill` | 9 casa nella collina | 9,8 x 7,1 x 4,4 | 33.274 / 8.688 / 3.551 | 1 |
+| `house_twin` | 10 due torri | 9,1 x 6,5 x 8,1 | 33.181 / 13.044 / 6.098 | 1 |
+| `house_tower` | 11 casa torre | 6,5 x 5,5 x 10,5 | 57.910 / 20.036 / 10.261 | 2 |
+| `house_aframe` | 12 casa a capanna | 6,8 x 6,8 x 8,2 | 24.666 / 7.240 / 3.211 | 1 |
+| `house_courtyard` | 13 casa a corte | 8,7 x 8,6 x 5,0 | 54.682 / 11.550 / 4.469 | 1 |
+| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 48.392 / 18.491 / 9.064 | 1 |
+| `house_stepped` | 15 casa a gradoni | 7,8 x 6,8 x 7,5 | 32.652 / 9.102 / 3.875 | 3 |
+| `house_wavy` | 16 casa dal tetto a onda | 10,1 x 7,4 x 4,7 | 48.286 / 12.187 / 5.945 | 1 |
+| `windmill_stone` | 17 mulino di pietra | 6,2 x 6,2 x 8,7 | 26.664 / 9.569 / 4.851 | 2 |
 | `windmill_stone_sails` |  | 6,3 x 1,9 x 3,2 | 3.859 / 1.127 / 467 | - |
-| `elders_hall` | 18 sala degli anziani | 10,8 x 9,0 x 10,2 | 65.823 / 20.383 / 10.232 | 1 |
-| `granary` | 19 granaio | 6,8 x 6,3 x 6,1 | 18.216 / 5.386 / 2.731 | 2 |
-| `dovecote` | 20 colombaia | 5,9 x 4,9 x 10,2 | 26.791 / 7.380 / 3.393 | 1 |
-| `washhouse` | 21 lavatoio | 7,5 x 5,8 x 4,0 | 23.932 / 7.442 / 2.691 | - |
-| `windmill_wood` | 22 mulino di legno | 4,3 x 8,1 x 7,8 | 16.340 / 4.296 / 2.026 | 2 |
+| `elders_hall` | 18 sala degli anziani | 11,0 x 8,6 x 10,2 | 67.605 / 24.163 / 10.619 | 1 |
+| `granary` | 19 granaio | 6,8 x 6,3 x 6,1 | 21.751 / 5.526 / 2.815 | 2 |
+| `dovecote` | 20 colombaia | 5,9 x 5,0 x 10,2 | 24.677 / 8.967 / 3.520 | 1 |
+| `washhouse` | 21 lavatoio | 7,5 x 5,8 x 4,0 | 23.548 / 8.030 / 2.755 | - |
+| `windmill_wood` | 22 mulino di legno | 4,3 x 8,1 x 7,8 | 19.714 / 4.276 / 2.026 | 2 |
 | `windmill_wood_sails` |  | 6,6 x 1,9 x 3,3 | 3.923 / 1.127 / 467 | - |
-| `apiary` | 23 apiario | 9,8 x 6,2 x 3,0 | 45.552 / 14.087 / 5.912 | 1 |
-| `ruined_tower` | 24 torre in rovina | 6,7 x 6,6 x 9,9 | 84.690 / 19.598 / 8.897 | - |
-| `marsh_stilt_hut` | 25 capanna su palafitte | 7,3 x 9,5 x 10,0 | 23.618 / 6.139 / 2.404 | 1 |
-| `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,4 | 30.768 / 7.566 / 3.043 | 1 |
-| `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 26.897 / 7.145 / 3.391 | 1 |
-| `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 65.776 / 11.836 / 4.546 | 1 |
-| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 66.104 / 17.626 / 9.542 | 2 |
-| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,6 x 7,5 | 32.617 / 10.200 / 5.739 | 2 |
+| `apiary` | 23 apiario | 9,8 x 6,2 x 3,0 | 40.487 / 15.939 / 5.912 | 1 |
+| `ruined_tower` | 24 torre in rovina | 6,7 x 6,6 x 9,9 | 74.477 / 22.582 / 8.897 | - |
+| `marsh_stilt_hut` | 25 capanna su palafitte | 7,3 x 9,5 x 10,0 | 26.896 / 6.569 / 2.664 | 1 |
+| `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,4 | 32.616 / 7.774 / 3.043 | 1 |
+| `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 27.657 / 7.493 / 3.391 | 1 |
+| `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 68.513 / 11.936 / 4.546 | 1 |
+| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 76.770 / 19.102 / 9.544 | 2 |
+| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,6 x 7,5 | 37.195 / 11.505 / 5.910 | 2 |
 | `mountain_water_mill_wheel` |  | 3,3 x 0,9 x 1,6 | 5.003 / 1.105 / 817 | - |
-| `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 28.071 / 8.046 / 3.849 | 1 |
-| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 23.306 / 7.179 / 3.334 | 1 |
-| `stables` | 33 stalle e maniscalco | 12,2 x 6,2 x 4,9 | 39.781 / 10.594 / 5.243 | - |
-| `cooperage` | 34 birraio e bottaio | 10,7 x 9,3 x 6,5 | 58.697 / 19.016 / 11.185 | 2 |
-| `bell_tower` | 35 torre campanaria | 5,9 x 6,1 x 12,9 | 37.021 / 12.760 / 6.908 | 2 |
-| `joinery` | 36 falegname | 10,8 x 6,9 x 4,6 | 41.517 / 11.840 / 5.330 | - |
-| `tithe_barn` | 37 granaio grande con cantina | 17,0 x 10,7 x 7,9 | 71.929 / 21.786 / 11.300 | 3 |
-| `remembrance_house` | 38 casa del ricordo | 8,1 x 7,5 x 7,0 | 35.562 / 11.920 / 5.987 | - |
-| `poultry_yard` | 39 pollaio e recinto | 7,8 x 5,3 x 3,5 | 27.192 / 5.519 / 2.558 | 1 |
-| `gatehouse` | 40 porta del villaggio | 15,5 x 5,5 x 10,9 | 85.756 / 26.805 / 15.662 | 2 |
-| `castle_keep` | mastio in rovina | 17,6 x 17,8 x 27,3 | 287.616 / 74.667 / 20.285 | 2 |
+| `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 32.184 / 9.241 / 4.461 | 1 |
+| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 23.592 / 8.038 / 3.448 | 1 |
+| `stables` | 33 stalle e maniscalco | 12,0 x 6,2 x 4,9 | 45.606 / 11.495 / 5.514 | - |
+| `cooperage` | 34 birraio e bottaio | 10,7 x 9,3 x 6,5 | 51.924 / 21.083 / 11.295 | 2 |
+| `bell_tower` | 35 torre campanaria | 5,9 x 6,1 x 12,9 | 37.894 / 14.091 / 7.143 | 2 |
+| `joinery` | 36 falegname | 10,8 x 6,6 x 4,6 | 36.127 / 12.298 / 5.530 | - |
+| `tithe_barn` | 37 granaio grande con cantina | 17,0 x 10,4 x 7,9 | 68.864 / 24.546 / 11.741 | 3 |
+| `remembrance_house` | 38 casa del ricordo | 8,1 x 7,5 x 7,0 | 31.361 / 12.992 / 5.987 | - |
+| `poultry_yard` | 39 pollaio e recinto | 7,8 x 5,3 x 3,5 | 29.064 / 5.589 / 2.580 | 1 |
+| `gatehouse` | 40 porta del villaggio | 15,5 x 5,5 x 10,9 | 72.505 / 31.872 / 16.008 | 2 |
+| `castle_keep` | mastio in rovina | 17,6 x 17,8 x 27,3 | 288.046 / 74.780 / 20.336 | 2 |
 
 `castle_keep` ha muri propri (`old_wall`, `block`, `chunk`, `weather` in `keep.py`): conci irregolari, nucleo a vista nel crollo, muschio e colature nei colori dei vertici. L'edera (`ivy_leaf`, `vines` in `parts.py`) è fatta di foglie a cinque lobi, usata anche dalle chiome. Il mastio è molto grande: LOD0 sotto i 20 m, LOD2 oltre i 60 m. Base visitabile, fronte verso +Z di Godot, spigolo crollato a destra.
 
@@ -74,49 +74,49 @@ Le `row_house_*` hanno fianchi piatti e larghezza esatta (4 o 6 m) per stare att
 
 | File | | L x P x H (m) | LOD0 / 1 / 2 | Ante |
 |---|---|---|---|---|
-| `cellar_hatch` |  | 3,2 x 2,4 x 1,0 | 2.718 / 1.182 / 658 | 2 |
-| `portico_bay` |  | 3,7 x 2,9 x 3,3 | 2.767 / 988 / 413 | - |
-| `portico_bay_goods` |  | 3,4 x 2,9 x 3,3 | 9.843 / 1.974 / 850 | - |
-| `portico_corner_in` |  | 3,0 x 3,0 x 3,3 | 2.403 / 861 / 372 | - |
-| `portico_corner_out` |  | 2,9 x 3,0 x 3,4 | 2.947 / 1.015 / 413 | - |
-| `portico_end` |  | 1,4 x 3,2 x 3,3 | 5.054 / 1.542 / 751 | - |
-| `stairs_wide` |  | 6,0 x 2,7 x 1,1 | 8.348 / 2.670 / 1.455 | - |
-| `stairs_ramp` |  | 3,9 x 6,2 x 2,7 | 9.710 / 3.054 / 1.178 | - |
-| `arch_gate` |  | 5,6 x 2,4 x 5,3 | 17.724 / 4.724 / 2.390 | - |
-| `gate_wood` |  | 4,5 x 1,7 x 3,4 | 5.164 / 1.756 / 764 | 2 |
-| `row_house_4x1_a` |  | 5,1 x 6,9 x 6,0 | 14.908 / 4.776 / 1.994 | 1 |
-| `row_house_4x1_b` |  | 5,0 x 6,5 x 6,0 | 26.116 / 6.816 / 3.656 | 1 |
-| `row_house_4x1_c` |  | 5,0 x 6,6 x 4,9 | 19.950 / 5.256 / 2.736 | 1 |
-| `row_house_4x2_d` |  | 5,0 x 6,6 x 8,3 | 24.691 / 7.688 / 4.104 | 1 |
-| `row_house_4x2_e` |  | 5,1 x 6,4 x 7,3 | 25.594 / 5.977 / 2.967 | 1 |
-| `row_house_4x2_f` |  | 5,1 x 7,0 x 8,3 | 22.988 / 6.750 / 3.123 | 1 |
-| `row_house_6x1_d` |  | 7,0 x 7,0 x 6,0 | 31.728 / 9.790 / 5.406 | 1 |
-| `row_house_6x1_e` |  | 6,9 x 6,6 x 6,0 | 25.761 / 5.660 / 2.480 | 1 |
-| `row_house_6x1_f` |  | 7,1 x 6,7 x 6,0 | 26.586 / 8.012 / 3.761 | 1 |
-| `row_house_6x2_a` |  | 7,0 x 6,7 x 8,3 | 29.359 / 8.569 / 3.593 | 1 |
-| `row_house_6x2_b` |  | 7,0 x 6,7 x 8,3 | 42.748 / 11.045 / 6.099 | 1 |
-| `row_house_6x2_c` |  | 7,0 x 7,2 x 8,3 | 29.974 / 8.398 / 4.390 | 1 |
+| `cellar_hatch` |  | 3,2 x 2,4 x 1,0 | 2.568 / 1.222 / 658 | 2 |
+| `portico_bay` |  | 3,7 x 2,9 x 3,3 | 2.589 / 1.048 / 413 | - |
+| `portico_bay_goods` |  | 3,3 x 2,9 x 3,3 | 9.412 / 2.090 / 790 | - |
+| `portico_corner_in` |  | 3,0 x 3,0 x 3,3 | 2.224 / 881 / 360 | - |
+| `portico_corner_out` |  | 3,0 x 2,9 x 3,4 | 2.922 / 1.035 / 413 | - |
+| `portico_end` |  | 1,4 x 3,2 x 3,3 | 4.351 / 1.710 / 751 | - |
+| `stairs_wide` |  | 6,0 x 2,7 x 1,2 | 6.660 / 3.134 / 1.455 | - |
+| `stairs_ramp` |  | 3,9 x 6,2 x 2,7 | 9.093 / 3.214 / 1.178 | - |
+| `arch_gate` |  | 5,6 x 2,3 x 5,3 | 15.549 / 5.436 / 2.390 | - |
+| `gate_wood` |  | 4,5 x 1,6 x 3,4 | 4.984 / 1.796 / 764 | 2 |
+| `row_house_4x1_a` |  | 5,1 x 6,4 x 6,0 | 18.612 / 5.222 / 2.229 | 1 |
+| `row_house_4x1_b` |  | 5,0 x 6,3 x 6,0 | 23.491 / 7.614 / 3.796 | 1 |
+| `row_house_4x1_c` |  | 5,0 x 6,6 x 4,9 | 25.962 / 6.838 / 3.105 | 1 |
+| `row_house_4x2_d` |  | 5,0 x 6,4 x 8,3 | 24.793 / 8.573 / 4.208 | 1 |
+| `row_house_4x2_e` |  | 5,1 x 6,2 x 7,3 | 28.703 / 5.892 / 3.025 | 1 |
+| `row_house_4x2_f` |  | 5,1 x 6,7 x 8,3 | 27.554 / 7.359 / 3.342 | 1 |
+| `row_house_6x1_d` |  | 7,0 x 6,5 x 6,0 | 31.566 / 10.764 / 5.335 | 1 |
+| `row_house_6x1_e` |  | 6,9 x 6,5 x 6,0 | 30.880 / 6.885 / 2.850 | 1 |
+| `row_house_6x1_f` |  | 7,1 x 6,7 x 6,0 | 34.002 / 9.591 / 4.226 | 1 |
+| `row_house_6x2_a` |  | 7,1 x 6,6 x 8,3 | 41.387 / 9.997 / 4.039 | 1 |
+| `row_house_6x2_b` |  | 7,0 x 6,8 x 8,3 | 42.145 / 12.402 / 6.179 | 1 |
+| `row_house_6x2_c` |  | 7,0 x 7,2 x 8,3 | 38.643 / 9.960 / 4.844 | 1 |
 | `lean_to` |  | 3,9 x 2,7 x 2,8 | 5.802 / 1.769 / 738 | - |
-| `gallery_stair` |  | 6,4 x 1,4 x 3,7 | 6.364 / 2.232 / 933 | - |
-| `castle_arch` |  | 9,2 x 2,7 x 7,2 | 26.300 / 6.251 / 3.242 | - |
-| `castle_wall_arcade` |  | 6,6 x 3,0 x 5,5 | 26.006 / 5.987 / 2.978 | - |
-| `castle_wall_broken` |  | 6,9 x 3,4 x 5,5 | 20.932 / 4.421 / 1.948 | - |
-| `stall_vegetables` |  | 3,1 x 2,3 x 2,6 | 10.552 / 2.472 / 1.182 | - |
-| `stall_cloth` |  | 3,3 x 2,2 x 2,6 | 4.974 / 1.654 / 836 | - |
-| `stall_pottery` |  | 3,4 x 2,2 x 2,6 | 4.670 / 2.028 / 823 | - |
-| `ring_bench` |  | 5,0 x 4,6 x 0,6 | 7.058 / 2.042 / 811 | - |
-| `clothesline_6` |  | 6,1 x 0,1 x 0,1 | 1.795 / 475 / 141 | - |
-| `clothesline_10` |  | 10,1 x 0,1 x 0,1 | 2.547 / 771 / 205 | - |
-| `threshing_floor` |  | 16,7 x 15,9 x 0,6 | 21.734 / 6.594 / 2.289 | - |
-| `wall_low_straight` |  | 3,9 x 1,6 x 1,1 | 5.047 / 1.252 / 674 | - |
-| `wall_low_corner` |  | 2,4 x 1,9 x 1,1 | 5.939 / 1.630 / 989 | - |
-| `wall_low_end` |  | 4,1 x 1,5 x 1,1 | 7.369 / 2.236 / 899 | - |
-| `wall_retain_120_straight` |  | 3,6 x 1,3 x 1,5 | 5.142 / 812 / 314 | - |
-| `wall_retain_120_corner` |  | 2,3 x 2,4 x 1,5 | 5.748 / 1.040 / 429 | - |
-| `wall_retain_120_end` |  | 3,9 x 1,8 x 1,5 | 7.010 / 1.982 / 736 | - |
-| `wall_retain_250_straight` |  | 3,8 x 1,4 x 2,8 | 5.896 / 1.004 / 419 | - |
-| `wall_retain_250_corner` |  | 2,4 x 2,3 x 2,8 | 7.266 / 1.534 / 672 | - |
-| `wall_retain_250_end` |  | 4,1 x 2,1 x 2,8 | 9.136 / 2.534 / 1.048 | - |
+| `gallery_stair` |  | 6,4 x 1,4 x 3,7 | 6.812 / 2.260 / 933 | - |
+| `castle_arch` |  | 9,2 x 2,7 x 7,2 | 23.235 / 7.199 / 3.242 | - |
+| `castle_wall_arcade` |  | 6,7 x 3,0 x 5,5 | 22.281 / 7.063 / 2.978 | - |
+| `castle_wall_broken` |  | 6,9 x 3,4 x 5,5 | 18.424 / 5.061 / 1.948 | - |
+| `stall_vegetables` |  | 3,1 x 2,3 x 2,6 | 10.704 / 2.480 / 1.182 | - |
+| `stall_cloth` |  | 3,3 x 2,2 x 2,6 | 5.734 / 1.694 / 836 | - |
+| `stall_pottery` |  | 3,4 x 2,2 x 2,6 | 4.822 / 2.036 / 823 | - |
+| `ring_bench` |  | 5,0 x 4,6 x 0,6 | 5.925 / 2.418 / 811 | - |
+| `clothesline_6` |  | 6,1 x 0,1 x 0,1 | 2.403 / 507 / 141 | - |
+| `clothesline_10` |  | 10,1 x 0,1 x 0,1 | 3.611 / 835 / 205 | - |
+| `threshing_floor` |  | 16,7 x 15,9 x 0,6 | 17.587 / 7.910 / 2.289 | - |
+| `wall_low_straight` |  | 3,9 x 1,6 x 1,1 | 3.826 / 1.512 / 674 | - |
+| `wall_low_corner` |  | 2,4 x 1,9 x 1,1 | 4.510 / 1.970 / 989 | - |
+| `wall_low_end` |  | 4,1 x 1,5 x 1,1 | 6.382 / 2.500 / 899 | - |
+| `wall_retain_120_straight` |  | 3,6 x 1,3 x 1,5 | 4.527 / 956 / 314 | - |
+| `wall_retain_120_corner` |  | 2,3 x 2,4 x 1,5 | 5.087 / 1.228 / 429 | - |
+| `wall_retain_120_end` |  | 3,9 x 1,8 x 1,5 | 6.472 / 2.146 / 736 | - |
+| `wall_retain_250_straight` |  | 3,8 x 1,4 x 2,8 | 5.121 / 1.188 / 419 | - |
+| `wall_retain_250_corner` |  | 2,4 x 2,3 x 2,8 | 6.113 / 1.822 / 672 | - |
+| `wall_retain_250_end` |  | 4,1 x 2,1 x 2,8 | 8.067 / 2.814 / 1.048 | - |
 
 ## Come rifarli
 
@@ -144,6 +144,14 @@ Differenze volute dai concept: 9 e 16 hanno porte ad arco e non tonde; 29 ha tet
 `base.py` rifà `house_a`, `house_b`, `house_long`, `house_thatch`, `barn` e `house_ruin` con i moduli di `hp_house_kit`, un seme per ogni modulo e la stessa usura. Si costruiscono solo se richieste per nome: `build.py <atlante> <uscita> house_a house_b ...`.
 
 Confronto prima e dopo: `production/qa/evidence/environments/villaggio-usura-prima-dopo-2026-12-22.jpg`.
+
+### Mestiere e segni di chi ci abita
+
+- `craft.py` si carica dopo `wear.py`: pietre spaccate una per una con facce e angoli rotti propri, cantonali ammorsati (`quoins`), intonaco con crepe, rappezzi, colature e strappi su mattoni, pietrame o cannicciato, vetri piccoli inclinati uno per uno, tende. `door`, `win`, `arch_win`, `round_win`, `niche` e `depth_room` annotano un vano con `hole`; `finish` alla fine lo taglia in tutto quello che lo copre.
+- `tales.py`: gli oggetti che raccontano chi ci abita. `WHO` e `ROWS` dicono quali vanno a ogni edificio, `TALES` li mette a mano dove serve. Chi aggiunge una casa abitata le assegna due o tre segni qui.
+- `relief.py` ridisegna pietra e intonaco nell'atlante e nel rilievo: `python3 relief.py <albedo da atlas.py> <hp_house_kit_relief.png> <cartella>`. Va lanciato sull'uscita di `atlas.py`, mai su un atlante già passato.
+
+Confronti: `production/qa/evidence/environments/villaggio-mestiere-{concept,prima-dopo,dettagli}-2026-12-22.jpg`.
 
 ## Moduli su più livelli (Stillmere)
 

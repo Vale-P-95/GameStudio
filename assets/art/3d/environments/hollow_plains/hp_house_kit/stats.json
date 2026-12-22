@@ -480,6 +480,12 @@
    10036,
    3346,
    1742
-  ]
+  ],
+  "house_a": {},
+  "house_b": {},
+  "house_long": {},
+  "house_thatch": {},
+  "barn": {},
+  "house_ruin": {}
  }
 }
