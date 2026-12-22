@@ -26,3 +26,21 @@ I prompt di partenza (entrambe le versioni) sono in `design/audio/prompt-ambient
 `floor_img2`: Sound effect only, wordless ambience, no speech, no narration, no music. The cedar forest in the image, 8 seconds: slow wind very high in the crowns like a distant sea, dry needles ticking down, deep moss silence, one very low trunk groan. Even level, natural field recording, wide stereo.
 
 `creak_img2`: Sound effect only, wordless foley, no speech, no narration, no music. A giant cedar in the image leans in the wind, 3 seconds: one deep fibrous wood creak falling in pitch, bark flakes dropping, then silence. Close, dry, mono.
+
+## Scelte di Valerio (22/12/2026) e secondo giro
+
+Tenuti e messi nel progetto: `floor_img2` (`audio/ambience/amb_cedar_floor_01.ogg`, suona in Cedar Deep), `yard_mir` (`audio/ambience/amb_timber_yard_01.ogg`, non ancora collegato), `creak_img2` (`audio/sfx/sfx_amb_cedar_creak_01.wav`, non ancora collegato). I letti sono chiusi in loop con una dissolvenza incrociata di 1 s.
+
+Da rifare: fuochi e sega. Spesi altri 4,3 crediti (totale 27,3, oltre il tetto di 25).
+
+| File grezzo | Job | Esito |
+| --- | --- | --- |
+| `fires_img2.wav` | cbb3a802-d461-43ab-a4ca-b1c905aacd16 | 8 s, buono, in attesa del giudizio di Valerio |
+| `saw_img2.wav` | 06ba539a-9973-4e6b-aa1a-9b191669f141 | parlato, scartato |
+
+La sega lontana aspetta il connettore di ElevenLabs.
+
+`fires_img2`: Sound effect only, wordless ambience, no speech, no narration, no music. The clearing with seven small fires in the image, 8 seconds: many dry wood crackles and resin pops close and far, small flames fluttering, continuous and lively. No low drone, no hum, no wind roar. Even level, natural field recording, wide stereo.
+
+`saw_img2`: Sound effect only, wordless foley, no speech, no narration, no music. A long two-man saw in the timber yard in the image, heard far away through the forest, 4 seconds: exactly two slow strokes, teeth rasping wood, push then pull, short pause between. Dull, muffled, dry, mono. No whoosh, no wind, no hiss.
+
