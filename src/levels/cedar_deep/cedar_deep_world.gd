@@ -28,6 +28,11 @@ const VFX_FIRE := "res://src/vfx/fire.tscn"
 const PLATFORM_MODEL_HEIGHT := 3.3
 const HALL_OFFSET := Vector3(-14.0, 0.0, -10.0)
 const HALL_COLLIDER := Vector3(12.0, 5.3, 10.4)
+const AUDIO_DIR := "res://audio/"
+const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
+const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
+const YARD_BED := "ambience/amb_timber_yard_01.ogg"
+const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
 
 
 func _init() -> void:
@@ -123,6 +128,14 @@ func _build_timber_yard() -> void:
 		var at := origin + Vector3(cos(angle), 0.0, sin(angle)) * float(yard["r"]) * 0.5
 		var pos := Vector3(at.x, height_at(at.x, at.z), at.z)
 		_add_prop(root, "LogPile%d" % i, PROP_LOG_PILE, pos, 90.0 * i, Vector3(3.0, 2.0, 8.0))
+	_add_spot(root, "YardBed", load(AUDIO_DIR + YARD_BED), origin + Vector3.UP * 2.0, 60.0)
+	var saws := AudioStreamRandomizer.new()
+	for take: String in SAW_TAKES:
+		saws.add_stream(-1, load(AUDIO_DIR + take))
+	# Past the edge of the yard: the saw is heard, never seen.
+	var saw_at := origin + Vector3(-1.5, 0.0, -1.0) * float(yard["r"])
+	saw_at.y = height_at(saw_at.x, saw_at.z) + 2.0
+	_add_spot(root, "FarSaw", saws, saw_at, 140.0, Vector2(20.0, 45.0))
 	var hall_at := origin + HALL_OFFSET
 	hall_at.y = height_at(hall_at.x, hall_at.z)
 	_add_prop(root, "TimberHall", MODEL_HALL, hall_at, 0.0, HALL_COLLIDER, true)
@@ -262,6 +275,9 @@ func _build_great_cedars() -> void:
 	for fire: Dictionary in data["fires"]:
 		var at := _ground(float(fire["x"]), float(fire["z"]))
 		_add_fire(root, String(fire["id"]), at)
+	var creak_at := cedar_at + Vector3.UP * 12.0
+	var creak: AudioStream = load(AUDIO_DIR + CEDAR_CREAK)
+	_add_spot(root, "CedarCreak", creak, creak_at, 70.0, Vector2(15.0, 40.0))
 	var axe: Dictionary = data["axe_line"]
 	var axe_at := _ground(float(axe["x"]), float(axe["z"]))
 	var line := _add_solid(
@@ -280,6 +296,8 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	holder.position = at
 	holder.add_to_group("humbaba_fire")
 	parent.add_child(holder)
+	var bed: AudioStream = load(AUDIO_DIR + FIRE_BEDS[parent.get_child_count() % FIRE_BEDS.size()])
+	_add_spot(holder, "Crackle", bed, Vector3.UP, 30.0).volume_db = -8.0
 	var has_basin := ResourceLoader.exists(MODEL_FIRE_BASIN)
 	if has_basin:
 		holder.add_child((load(MODEL_FIRE_BASIN) as PackedScene).instantiate())
@@ -332,6 +350,27 @@ func _build_cedar_placeholders() -> void:
 		)
 		node.add_to_group("creature_placeholder")
 		node.set_meta("creature_id", spec[0])
+
+
+## A looping LandSpot, or a detail heard every `pause.x` to `pause.y` seconds.
+func _add_spot(
+	parent: Node3D,
+	node_name: String,
+	stream: AudioStream,
+	pos: Vector3,
+	reach: float,
+	pause := Vector2.ZERO
+) -> LandSpot:
+	var spot := LandSpot.new()
+	spot.name = node_name
+	spot.stream = stream
+	spot.position = pos
+	spot.max_distance = reach
+	spot.unit_size = reach / 8.0
+	spot.pause_min = pause.x
+	spot.pause_max = pause.y
+	parent.add_child(spot)
+	return spot
 
 
 func _add_marker(parent: Node3D, node_name: String, pos: Vector3) -> Marker3D:

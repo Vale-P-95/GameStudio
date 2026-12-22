@@ -38,9 +38,17 @@ Da rifare: fuochi e sega. Spesi altri 4,3 crediti (totale 27,3, oltre il tetto d
 | `fires_img2.wav` | cbb3a802-d461-43ab-a4ca-b1c905aacd16 | 8 s, buono, in attesa del giudizio di Valerio |
 | `saw_img2.wav` | 06ba539a-9973-4e6b-aa1a-9b191669f141 | parlato, scartato |
 
-La sega lontana aspetta il connettore di ElevenLabs.
 
 `fires_img2`: Sound effect only, wordless ambience, no speech, no narration, no music. The clearing with seven small fires in the image, 8 seconds: many dry wood crackles and resin pops close and far, small flames fluttering, continuous and lively. No low drone, no hum, no wind roar. Even level, natural field recording, wide stereo.
 
 `saw_img2`: Sound effect only, wordless foley, no speech, no narration, no music. A long two-man saw in the timber yard in the image, heard far away through the forest, 4 seconds: exactly two slow strokes, teeth rasping wood, push then pull, short pause between. Dull, muffled, dry, mono. No whoosh, no wind, no hiss.
 
+
+## Rifacimento con ElevenLabs
+
+Modello `eleven_text_to_sound_v3`, influence 0.6, 60 crediti ElevenLabs. Valerio ha tenuto i fuochi 1 e 2 e le seghe 2 e 3; il fuoco di Higgsfield con immagine non è stato scelto.
+
+- Fuochi (8 s, in ciclo): Seven small wood fires around a forest clearing: many dry crackles and resin pops close and far, small flames fluttering, continuous and even, seamless loop. No low drone, no hum, no wind roar, no voices, no music.
+- Sega (4 s): A long two-man crosscut saw heard far away through a dense forest: exactly two slow strokes, teeth rasping through wood, push then pull, short pause between, dull and muffled by distance. No voices, no speech, no music, no wind, no whoosh, no hiss.
+
+Nel gioco: `audio/ambience/amb_seven_fires_01.ogg` e `_02.ogg` (-26 LUFS) sui sette fuochi; `audio/sfx/sfx_amb_saw_far_01.wav` e `_02.wav` (due colpi tagliati dalle prove 2 e 3, -22 LUFS) al cantiere, ogni 20-45 s. Il cantiere e il cedro che scricchiola ora suonano nel livello.
