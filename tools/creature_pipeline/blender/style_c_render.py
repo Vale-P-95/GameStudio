@@ -156,8 +156,8 @@ for o_ in bpy.data.objects:                           # parti staccabili (clava.
         s_ = o_.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); s_.thickness = sol.thickness; s_.offset = 1.0
         s_.use_flip_normals = sol.use_flip_normals; s_.material_offset = sol.material_offset
 sol.use_flip_normals = True; sol.use_rim = False; sol.material_offset = 1
-for o_ in bpy.data.objects:                           # occhi separati: stessi toni del corpo (col Principled il cielo li schiariva e ingrigiva)
-    if o_.type != 'MESH' or "_Occhio" not in o_.name: continue
+for o_ in bpy.data.objects:                           # occhi e rametti separati: stessi toni del corpo (col Principled il cielo li schiariva e ingrigiva)
+    if o_.type != 'MESH' or not ("_Occhio" in o_.name or "_Rametti" in o_.name) or o_.name.startswith(a.id + "_LOD"): continue
     for sl in o_.material_slots:
         im_ = next((n.image for n in sl.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if sl.material and sl.material.node_tree else None
         if im_ is None or sl.material.name.startswith("C_"): continue
