@@ -180,8 +180,9 @@ func _spawn_player() -> void:
 	visits = InteriorVisits.new()
 	visits.name = "InteriorVisits"
 	var outdoors: Array[Node3D] = [sun, objects, dressing]
-	if grass != null:
-		outdoors.append(grass)
+	outdoors.append_array(grass)
+	if cliffs != null:
+		outdoors.append(cliffs)
 	visits.setup(player, get_node("WorldEnvironment") as WorldEnvironment, outdoors)
 	add_child(visits)
 	for building in objects.buildings():
