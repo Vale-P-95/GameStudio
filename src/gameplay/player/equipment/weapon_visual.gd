@@ -87,3 +87,16 @@ static func _relative_to(root: Node3D, node: Node3D) -> Transform3D:
 			xf = (current as Node3D).transform * xf
 		current = current.get_parent()
 	return xf
+
+
+## Lays gold over every mesh under `root`, stronger with `strength` (0 to 1);
+## 0 takes it off (the charge levels of a heavy, mossa 14).
+static func tint(root: Node, strength: float) -> void:
+	var overlay: StandardMaterial3D = null
+	if strength > 0.0:
+		overlay = StandardMaterial3D.new()
+		overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		overlay.albedo_color = Color(0.95, 0.72, 0.25, 0.25 + 0.5 * strength)
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).material_overlay = overlay

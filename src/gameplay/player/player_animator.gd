@@ -295,8 +295,15 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 		node.start_offset = offset
 		node.timeline_length = anim.length - offset
 		node.stretch_time_scale = false
+		get_tree().create_timer(node.timeline_length).timeout.connect(_end_throw)
 	_enter(&"throw")
 	current = &"throw"
+
+
+## Back to whirling the sling when Wren threw and is still aiming.
+func _end_throw() -> void:
+	if player.is_aiming():
+		_end_one_shot(&"throw")
 
 
 ## Plays state `id` from its start. travel() crossfades; start() cuts, so it

@@ -247,10 +247,11 @@ func _build() -> void:
 	_target_bar = UiPalette.line_bar(UiPalette.LIVING_INK, Vector2(360, 8))
 	_target_box.add_child(_target_bar)
 
-	# Lower centre: formula prompt and progress.
+	# Lower centre: formula prompt and progress, above the doors' own prompt
+	# (InteriorVisits).
 	var centre := VBoxContainer.new()
 	centre.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	centre.position.y = -150
+	centre.position.y = -195
 	centre.alignment = BoxContainer.ALIGNMENT_CENTER
 	root.add_child(centre)
 	_prompt = _label(20, UiPalette.SEPIA)

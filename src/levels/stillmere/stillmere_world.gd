@@ -807,6 +807,10 @@ func _spawn_player() -> void:
 	field.name = "FieldInteraction"
 	field.setup(self, player, GameSession.stores)
 	add_child(field)
+	var hud := Hud.new()
+	hud.name = "Hud"
+	hud.player = player
+	add_child(hud)
 
 
 func _add_box_shape(body: Node3D, size: Vector3) -> void:
