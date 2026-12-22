@@ -69,6 +69,12 @@ anche nei TOML:
   schegge e usa poca texture (copertura misurata dalla QA: circa 8% su Jorōgumo e Nue). `blender/uv_xatlas.py` fa isole grandi e
   porta la copertura al 16-18%, cioè il doppio dei texel sul volto. Serve `pip install xatlas scipy` nel Python di Blender; il
   default resta `"smart"`.
+- **Occhi dal bianco della base** (`blender/occhi_da_maschera.py`, dal 22/12): se le viste caricate hanno le iridi coperte da
+  una tinta piatta, la base conserva la forma esatta dell'occhio tra le palpebre. Una maschera sulla UV basta per costruire i due
+  occhi a parte (iride, pupilla, bordo, ombra della palpebra, riflessi), con i colori in un `occhi.json`. Il volto non si ridipinge.
+- **Ritocchi alla texture in coordinate del modello** (`texel.py`, dal 22/12): dà posizione e normale di ogni texel, riempie lo
+  spazio tra le isole (niente puntini neri nei LOD) e porta in registro una vista della tavola con il flusso ottico, per vestiti e
+  accessori. Esempi: `assets/art/creatures/leprecauno/scripts/02_colori.py` e `fate/scripts/02_colori.py`.
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.

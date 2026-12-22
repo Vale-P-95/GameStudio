@@ -1,0 +1,358 @@
+{
+ "id": "fate",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 11.0,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499986,
+    "welded_verts": 59102,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 0.3077,
+    "height_total_m": 0.35,
+    "tris_high": 499986,
+    "dimensions_m": [
+     0.533,
+     0.432,
+     1.137
+    ],
+    "seconds": 10.2
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 9.8,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499986,
+    "tris_low": 60000,
+    "opposite_face_edges": 1847,
+    "edges": 90000,
+    "seconds": 9.1
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 10.8,
+   "result": {
+    "isole": 1727,
+    "copertura": 0.389,
+    "atlanti": 1,
+    "facce_senza_area": 2992,
+    "tela": [
+     2582,
+     2580
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 327.5,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.0008,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Fate_N.png",
+     "basecolor": "//../textures/T_Fate_BC.png",
+     "roughness": "//../textures/T_Fate_R.png",
+     "ao": "//../textures/T_Fate_AO.png"
+    },
+    "saved": "/tmp/w/out2/fate/_work/fate_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 1.7,
+   "result": {
+    "ok": true,
+    "material": "M_Fate",
+    "maps": {
+     "basecolor": "T_Fate_BC.png",
+     "roughness": "T_Fate_R.png",
+     "ao": "T_Fate_AO.png",
+     "normal": "T_Fate_N.png"
+    },
+    "assigned": [
+     "fate"
+    ],
+    "saved": "/tmp/w/out2/fate/_work/fate_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Fate"
+    ],
+    "images": [
+     "//textures/T_Fate_AO.png",
+     "//textures/T_Fate_BC.png",
+     "//textures/T_Fate_N.png",
+     "//textures/T_Fate_R.png"
+    ],
+    "tris": 60000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: fate (127 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "fate",
+      "tri_pairs": 127
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "fate": {
+      "verts": 29980,
+      "faces": 60000,
+      "tris": 60000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 20.0
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 1.6,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "fate": {
+      "LOD0": 60000,
+      "LOD1": 30000,
+      "LOD2": 6000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/w/out2/fate/fate.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/fate/fate.glb",
+      "ok": true,
+      "kb": 34392.0,
+      "objects": [
+       "fate"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 60000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.1,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/w/out2/fate/fate.glb",
+    "bytes": 35217412,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 60000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.1641944,
+      0.1330051,
+      0.349943
+     ],
+     "center_m": [
+      -1.2606382369995117e-05,
+      -1.111254096031189e-05,
+      0.17498833777062828
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 60000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.1641944,
+      0.1330051,
+      0.349943
+     ],
+     "center_m": [
+      -1.2606382369995117e-05,
+      -1.111254096031189e-05,
+      0.17498833777062828
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/fate/fate_LOD1.glb",
+      "ok": true,
+      "kb": 33221.6,
+      "objects": [
+       "fate_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 30000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 3.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/fate/fate_LOD2.glb",
+      "ok": true,
+      "kb": 32247.9,
+      "objects": [
+       "fate_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 6000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.6,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 60000,
+ "dimensions_m": [
+  0.1641944,
+  0.1330051,
+  0.349943
+ ],
+ "error": "10_review fallito (codice -6); vedi /tmp/w/out2/fate/pipeline_log.txt",
+ "seconds": 19.1
+}

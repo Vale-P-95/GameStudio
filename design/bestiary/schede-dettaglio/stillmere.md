@@ -189,6 +189,34 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 ---
 
+### Fate
+*Ambigua · Pact · minuscola, circa 35 cm, sotto il ginocchio di Wren (1,70 m)*
+
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, clean thin sepia ink outline `#4A3021`, muted-to-medium saturation. A marsh fairy of the reed beds, an adult woman 35 cm tall, about five and a half heads tall, slim, long-limbed and light, with a large head, long neck, long hands and long narrow bare feet; a reed of 1.8 m beside her for scale; ageless, calm, curious and a little proud, kind to the polite and dangerous to the rude, not a child and not a doll. Silhouette in one phrase: a bulrush that turned into a lady. Face: wide high cheekbones, small straight nose, narrow chin, a faint knowing smile; skin pale moss-ivory `#DDE0C4` with a green blush `#9DB38A` on cheeks and fingertips; very large almond eyes, clear green iris `#5E9A6A` with a dark vertical oval pupil; long leaf-shaped ears. Hair: one compact mass like a ripe bulrush head, warm brown `#7A5232`, bound by a green reed band, pale cream seed fluff `#E6D9B8` at the tip. Clothes: sleeveless bodice of overlapping sage-green reed leaves `#7E8F5A`, bell-shaped skirt of two layers of water-lily petals from cream `#F2EBDA` to soft pink `#D9A79A`, belt of twisted ochre reed `#C9A961` with a small snail shell. Signature trait: four long narrow translucent wings, attached to two ochre bumps between the shoulder blades, whose dark sepia veins look like lines of handwriting that nobody can read. Pose: standing on a water-lily leaf, one hand raised, wings half open. Setting: still marsh water among reeds, low mist `#A7B8B4`, a ring of bent rushes behind her. Overcast diffused light with low sun through the wings. Full body, three-quarter front view, camera at her eye height, 85 mm lens, centred. Original design, fully dressed, no wand, no crown, no text, no logos, not resembling any existing film, toy or game fairy.
+
+**Comportamento nel mondo.** Stanno in gruppi di tre o quattro vicino ai rifugi e tra le canne. Di giorno si confondono con le tife; al tramonto si alzano e girano in cerchio sopra i giunchi piegati. Guardano Wren da lontano e si avvicinano solo se trovano da mangiare. Chi calpesta il cerchio le offende per quella notte.
+
+**Combattimento o prova.** Pact breve e ripetibile, senza combattimento.
+- Via principale: lasciare un pasto accanto al cerchio e fare qualche passo indietro. Le fate mangiano, poi una indica la traccia di un animale o un incarico vicino.
+- Il cerchio: se Wren ci entra, balla e perde stamina (tell: i giunchi si raddrizzano e la musica accelera). Ne esce solo uscendo dal bordo che resta fermo, oppure se un compagno la tira fuori.
+- Offesa: rubare il cibo offerto o colpire una canna le fa sparire fino alla notte dopo (tell: le ali si chiudono tutte insieme).
+- Il ferro: con un'arma in mano restano sopra le canne e non scendono.
+- Nessuna parte rompibile: non sono nemiche.
+
+**Pagina.**
+- As found: "Pretty. Grants wishes."
+
+| Riga (EN) | Tipo | Via 1 | Via 2 |
+| --- | --- | --- | --- |
+| "Small as a reed's shadow, with writing in their wings." | seen | Osservare: le ali in controluce al tramonto | Dedurre: una tifa che si muove senza vento + un'ala caduta sull'acqua |
+| "They want bread and cream, never coins." | heard | Ascoltare: la vedova che lascia una ciotola sulla soglia | Dedurre: ciotole vuote fuori dalle case + monete lasciate a terra |
+| "Step into their ring and you dance until you drop." | heard | Ascoltare: il vicino che ha ancora male ai piedi | Osservare: entrare nel cerchio e perdere fiato |
+| "They grant no wishes. They return a kindness." | seen | Osservare: la traccia indicata dopo il pasto | Dedurre: un tetto di canne nuove su una casa povera |
+
+**Note.** Le ali con le nervature a scrittura sono nostra invenzione. Il disegno resta distinto da janas (tessitrici nella roccia) e da laumė (filatrice del bosco). Varianti di gruppo solo nel colore di petali, capelli e pelle. Quantità del cibo e della stamina: da decidere nelle meccaniche. Ruolo in `design/mechanics/creature-di-contorno.md`.
+
+---
+
 ### Homo salvadego (l'uomo selvatico dei boschi)
 *Ambigua · Pact · grande, circa 2,1 m, una testa e mezza più di Wren*
 
