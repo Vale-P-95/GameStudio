@@ -180,6 +180,7 @@ def plaster(mb, R, x0, x1, z0, z1, hole=None, y=-.075):
             fs.append((j*W+i, j*W+i+1, (j+1)*W+i+1, (j+1)*W+i))
     mb.add(vs, fs, us, cs)
 XW = 0
+INNER = (.30, .25, .22)                                                       # tinta della faccia interna; le case in cui si entra la schiariscono
 def tri_wave(t): t = t % 2; return t if t <= 1 else 2-t
 def back(mb, w, h=EAVE, hole=None):
     """Malta scura dietro le pietre e faccia interna intonacata."""
@@ -189,7 +190,7 @@ def back(mb, w, h=EAVE, hole=None):
             if b-a < .01 or e-d < .01: continue
             q = [(a, y, d), (b, y, d), (b, y, e), (a, y, e)]; us = [(a/w, d/h), (b/w, d/h), (b/w, e/h), (a/w, e/h)]
             quad(mb, q[::-1] if fl else q, r, c, us[::-1] if fl else us)
-    face(-.02, PLASTER, (.42, .33, .27), False); face(TH, PLASTER, (.30, .25, .22), True)
+    face(-.02, PLASTER, (.42, .33, .27), False); v0 = len(mb.v); face(TH, PLASTER, INNER, True); mb.inner = getattr(mb, 'inner', [])+[(v0, len(mb.v))]
     if hole:
         a, b, d, e = hole; c = (.62, .5, .42)
         for q in ([(a, -.07, d), (a, TH, d), (a, TH, e), (a, -.07, e)], [(b, TH, d), (b, -.07, d), (b, -.07, e), (b, TH, e)], [(a, -.07, e), (a, TH, e), (b, TH, e), (b, -.07, e)], [(a, TH, d), (a, -.07, d), (b, -.07, d), (b, TH, d)]): quad(mb, q, PLASTER, c, [(0, 0), (.15, 0), (.15, .8), (0, .8)])
