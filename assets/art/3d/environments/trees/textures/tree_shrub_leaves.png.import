@@ -2,7 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path.s3tc="res://.godot/imported/terrain_paving_normal.png-1cf50832be0c54ec00613af0d6a2fa99.s3tc.ctex"
+uid="uid://cvj4ers5q2fm3"
+path.bptc="res://.godot/imported/tree_shrub_leaves.png-3b73d36a56716174bd45c83b314d9276.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -10,13 +11,13 @@ metadata={
 
 [deps]
 
-source_file="res://assets/art/environments/terrain/terrain_paving_normal.png"
-dest_files=["res://.godot/imported/terrain_paving_normal.png-1cf50832be0c54ec00613af0d6a2fa99.s3tc.ctex"]
+source_file="res://assets/art/3d/environments/trees/textures/tree_shrub_leaves.png"
+dest_files=["res://.godot/imported/tree_shrub_leaves.png-3b73d36a56716174bd45c83b314d9276.bptc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

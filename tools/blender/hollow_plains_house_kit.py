@@ -44,8 +44,9 @@ class MB:
         o = bpy.data.objects.new(name, me); col.objects.link(o); return o
 def n3(p, sc, seed=0): return noise.noise(Vector(p)*sc + Vector((seed*7.3, seed*3.1, seed*1.7)))
 # ---------- primitive
-def stone(mb, R, x0, z0, w, h, d=.12, y=0, gap=.003, warp=None):
-    """Pietra a cuscino sul piano XZ che sporge verso -Y; anello esterno color inchiostro = linea del concept."""
+def stone(mb, R, x0, z0, w, h, d=.12, y=0, gap=.003, warp=None, wrap=False):
+    """Pietra a cuscino sul piano XZ che sporge verso -Y; anello esterno color inchiostro = linea del concept.
+    wrap: la texture gira anche sui fianchi, per le pietre spesse che altrimenti la stirano."""
     n = C.stone_n; cx, cz = x0+w/2, z0+h/2; a, b = w/2-gap, h/2-gap; sq = R.uniform(3.6, 9); ph = R.uniform(0, 1)
     jit = [R.uniform(.93, 1.03) for _ in range(12)]; tw = R.uniform(-.05, .05); r = R.choice(STONES); fu, fv = R.random() < .5, R.random() < .5
     tint = R.uniform(.80, 1.0); warm = R.uniform(-.05, .05); base = (tint*(1+warm), tint, tint*(1-warm))
@@ -57,13 +58,14 @@ def stone(mb, R, x0, z0, w, h, d=.12, y=0, gap=.003, warp=None):
     prof = {0: [(1.02, 0, .15), (.99, .62, .62), (.84, .97, 1)], 1: [(1.02, 0, .25), (.90, .88, 1)], 2: [(1.04, 0, .35), (.86, 1, 1)]}[C.lod]
     vs, cs, us = [], [], []
     for s_, q, sh in prof:
+        f = 1-(dd*q+(prof[0][0]-s_)*min(a, b))/(dd*1.03+min(a, b)) if wrap else 1
         for (px, pz) in out:
             X, Z = px*s_, pz*s_; X, Z = X-Z*tw*.4, Z+X*tw*.4
             if warp: u_, w_ = X/(w/2), (Z/(h/2)+1)/2; X += lerp(warp[2], warp[3], (u_+1)/2)*(w_-.5)*2; Z += lerp(warp[0](cx+X), warp[1](cx+X), w_)
             yy = -dd*q*(1+tx*px/a+tz*pz/b)
             if 0 < q: yy += .018*n3((cx+X, Z+cz, 0), 9)
             vs.append((cx+X, y+yy, cz+Z)); cs.append(tuple(lerp(INK[j], base[j]*(1 if pz > -b*.3 else .88), sh) for j in range(3)))
-            us.append(uv(r, .5+(-1 if fu else 1)*.5*X/max(a, b), .5+(-1 if fv else 1)*.5*Z/max(a, b)))
+            us.append(uv(r, .5+(-1 if fu else 1)*.5*f*X/max(a, b), .5+(-1 if fv else 1)*.5*f*Z/max(a, b)))
     vs.append((cx, y-dd*1.03, cz+((warp[0](cx)+warp[1](cx))/2 if warp else 0))); cs.append(base); us.append(uv(r, .5, .5)); N = len(prof); fs = []
     for q in range(N-1):
         for i in range(n): j = (i+1) % n; fs.append((q*n+i, q*n+j, (q+1)*n+j, (q+1)*n+i))
@@ -370,11 +372,12 @@ def wall_plank(R, kind="solid", w=2.):
     else:
         for z in (.75, 1.75): plank(mb, R, (w/2, -.105, z), (w, .035, .13))
     return mb
-def wall_ruin(R, prof, w=2.):
-    """Muro crollato: prof = altezze da x=0 a x=w. Pietre dentro e fuori, cresta irregolare."""
+def wall_ruin(R, prof, w=2., fill=.03, wrap=False):
+    """Muro crollato: prof = altezze da x=0 a x=w. Pietre dentro e fuori, cresta irregolare.
+    fill: quanto il riempimento resta sotto la cresta; wrap: texture anche sui fianchi delle pietre in cima."""
     mb = MB(); H = lambda x: (lambda t: lerp(prof[min(int(t), len(prof)-1)], prof[min(int(t)+1, len(prof)-1)], t-int(t)))(max(0, min(1, x/w))*(len(prof)-1)); n = 8
     for i in range(n):
-        a, b = w*i/n, w*(i+1)/n; ha, hb = H(a)-.03, H(b)-.03
+        a, b = w*i/n, w*(i+1)/n; ha, hb = H(a)-fill, H(b)-fill
         for y, fl in ((-.02, 0), (TH+.02, 1)): p = [(a, y, 0), (b, y, 0), (b, y, hb), (a, y, ha)]; quad(mb, p[::-1] if fl else p, PLASTER, (.42, .33, .27))
         quad(mb, [(a, -.02, ha), (b, -.02, hb), (b, TH+.02, hb), (a, TH+.02, ha)], PLASTER, (.42, .33, .27))
     for M in (Matrix(), Matrix.Translation((w, TH, 0)) @ Matrix.Rotation(math.pi, 4, 'Z')):
@@ -387,9 +390,9 @@ def wall_ruin(R, prof, w=2.):
                 x += ww
             z += h
     for M, h_ in ((Matrix.Translation((0, TH, 0)) @ Matrix.Rotation(-math.pi/2, 4, 'Z'), H(0)), (Matrix.Translation((w, 0, 0)) @ Matrix.Rotation(math.pi/2, 4, 'Z'), H(w))):
-        mb.M = M; quad(mb, [(-.02, .0, 0), (TH+.02, .0, 0), (TH+.02, .0, h_-.12), (-.02, .0, h_-.12)], PLASTER, (.42, .33, .27)); stone_field(mb, R, -.06, TH+.06, 0, h_-.05, .08, row=(.2, .32), wd=(.3, .5))
+        mb.M = M; quad(mb, [(-.02, .0, 0), (TH+.02, .0, 0), (TH+.02, .0, h_-max(.12, fill)), (-.02, .0, h_-max(.12, fill))], PLASTER, (.42, .33, .27)); stone_field(mb, R, -.06, TH+.06, 0, h_-.05, .08, row=(.2, .32), wd=(.3, .5))
     x = .0
-    while x < w-.1: ww = min(R.uniform(.22, .42), w-x); mb.M = Matrix.Translation((x+ww/2, TH/2, H(x+ww/2)-.32)) @ Matrix.Rotation(-math.pi/2, 4, 'X') @ Matrix.Rotation(R.uniform(-.2, .2), 4, 'Y'); stone(mb, R, -ww/2-.02, -TH/2-.07, ww+.04, TH+.14, R.uniform(.32, .42)); x += ww
+    while x < w-.1: ww = min(R.uniform(.22, .42), w-x); mb.M = Matrix.Translation((x+ww/2, TH/2, H(x+ww/2)-.32)) @ Matrix.Rotation(-math.pi/2, 4, 'X') @ Matrix.Rotation(R.uniform(-.2, .2), 4, 'Y'); stone(mb, R, -ww/2-.02, -TH/2-.07, ww+.04, TH+.14, R.uniform(.32, .42), wrap=wrap); x += ww
     mb.M = Matrix(); return mb
 def foundation(R, w=2.):
     mb = MB(); back_ = [(0, -.02, -.8), (w, -.02, -.8), (w, -.02, .02), (0, -.02, .02)]; quad(mb, back_, PLASTER, (.42, .33, .27)); stone_field(mb, R, 0, w, -.8, 0, .15, row=(.34, .46), wd=(.45, .95)); return mb
@@ -513,7 +516,7 @@ def fence_gate(R):
     for x in (.10, 1.28, 2.46): plank(mb, R, M @ Vector((x, -.045, .67)), (.10, .045, 1.05), Q, long=2)
     plank(mb, R, M @ Vector((1.28, .04, .66)), (2.45, .035, .10), Q @ Matrix.Rotation(-.29, 4, 'Y')); tufts(mb, R, [(-1.5, -.1), (1.5, -.1)]); return mb
 def drywall(prof, w=3.):
-    def go(R): mb = shift(wall_ruin(R, prof, w), -w/2, -TH/2); tufts(mb, R, [(R.uniform(-w/2, w/2), s_*.36) for s_ in (-1, 1, -1)]); return mb
+    def go(R): mb = shift(wall_ruin(R, prof, w, .24, True), -w/2, -TH/2); tufts(mb, R, [(R.uniform(-w/2, w/2), s_*.36) for s_ in (-1, 1, -1)]); return mb
     return go
 def boundary_stone(R):
     mb = MB(); boulder(mb, R, (0, 0, -.25), (.50, .34, 1.45), .13); boulder(mb, R, (.36, -.10, -.08), (.38, .32, .30)); boulder(mb, R, (-.33, .12, -.07), (.30, .28, .24)); tufts(mb, R, [(.1, -.28), (-.3, -.12)]); return mb

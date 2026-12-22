@@ -1,0 +1,69 @@
+// Bark of the trees built by tools/blender/trees/make_tree.py: painted plates, moss and earth
+// near the ground, and a thin sepia line where the trunk turns away from the eye, in place of
+// a second mesh for the outline.
+// Vertex colour: R = sway, G = openness, B = height on the trunk (0 ground, 1 at 1.2 m).
+shader_type spatial;
+
+#include "res://assets/art/shaders/wind.gdshaderinc"
+
+group_uniforms surface;
+uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D bark_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float normal_depth : hint_range(0.0, 2.0) = 1.0;
+instance uniform vec3 bark_tint : source_color = vec3(1.0);
+uniform vec3 moss_color : source_color = vec3(0.46, 0.47, 0.22);
+uniform float moss_amount : hint_range(0.0, 1.0) = 0.45;
+
+group_uniforms ink;
+uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
+uniform float ink_width : hint_range(0.0, 0.6) = 0.2;
+
+group_uniforms wind;
+uniform float sway_amplitude = 0.22;
+
+group_uniforms ramp;
+uniform vec3 shadow_tint : source_color = vec3(0.56, 0.53, 0.76);
+uniform vec3 mid_tint : source_color = vec3(1.0, 0.96, 0.90);
+uniform vec3 light_tint = vec3(1.42, 1.28, 1.02);
+uniform float band_low : hint_range(0.0, 1.0) = 0.16;
+uniform float band_high : hint_range(0.0, 1.0) = 0.58;
+uniform float band_softness : hint_range(0.001, 0.3) = 0.12;
+
+varying vec3 v_world;
+varying vec3 v_up;
+
+void vertex() {
+	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_up = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	vec3 offset = wind_offset(MODEL_MATRIX[3].xyz, v_world, COLOR.r, sway_amplitude, TIME);
+	VERTEX += inverse(mat3(MODEL_MATRIX)) * offset;
+}
+
+void fragment() {
+	vec3 paint = texture(bark_tex, UV).rgb * bark_tint;
+	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
+	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
+	float patch_noise = wind_hash(floor(v_world.xz * 2.0 + v_world.y)) * 0.25;
+	float moss = smoothstep(0.35, 0.95, v_up.y + patch_noise) * 0.7 + (1.0 - smoothstep(0.0, 0.55, COLOR.b)) * 0.8;
+	paint = mix(paint, moss_color * (0.55 + luma * 1.5), clamp(moss, 0.0, 1.0) * moss_amount);
+	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
+	float rim = clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
+	// The line keeps about the same width on screen near and far.
+	float line_width = ink_width + clamp(fwidth(rim) * 1.2, 0.0, 0.35);
+	paint = mix(ink_color, paint, smoothstep(line_width * 0.55, line_width, rim));
+	ALBEDO = clamp(paint, 0.0, 1.0);
+	NORMAL_MAP = texture(bark_normal, UV).rgb;
+	NORMAL_MAP_DEPTH = normal_depth;
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+}
+
+void light() {
+	float lit = clamp(dot(NORMAL, LIGHT) * 0.85 + 0.15, 0.0, 1.0) * ATTENUATION;
+	float t1 = smoothstep(band_low - band_softness, band_low + band_softness, lit);
+	float t2 = smoothstep(band_high - band_softness, band_high + band_softness, lit);
+	vec3 tone = mix(shadow_tint, mid_tint, t1);
+	tone = mix(tone, light_tint, t2);
+	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
+	DIFFUSE_LIGHT += LIGHT_COLOR * tone * reach * (1.0 / PI);
+}
