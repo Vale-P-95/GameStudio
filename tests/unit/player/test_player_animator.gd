@@ -134,3 +134,18 @@ func test_amplified_pushes_only_the_named_bones_further_from_the_first_key() -> 
 	assert_float(rad_to_deg(thigh.get_angle())).is_equal_approx(40.0, 0.1)
 	var source_spine: Quaternion = clip.track_get_key_value(0, 1)
 	assert_float(rad_to_deg(source_spine.get_angle())).is_equal_approx(40.0, 0.1)
+
+
+func test_trimmed_keeps_only_the_middle_of_a_clip() -> void:
+	var source := Animation.new()
+	source.length = 2.0
+	var track := source.add_track(Animation.TYPE_POSITION_3D)
+	source.track_set_path(track, NodePath("rig:bone"))
+	source.position_track_insert_key(track, 0.0, Vector3.ZERO)
+	source.position_track_insert_key(track, 2.0, Vector3(2.0, 0.0, 0.0))
+
+	var cut := PlayerAnimator.trimmed(source, 0.5, 1.5)
+
+	assert_float(cut.length).is_equal_approx(1.0, 0.001)
+	assert_float(cut.position_track_interpolate(0, 0.0).x).is_equal_approx(0.5, 0.001)
+	assert_float(cut.position_track_interpolate(0, 1.0).x).is_equal_approx(1.5, 0.001)
