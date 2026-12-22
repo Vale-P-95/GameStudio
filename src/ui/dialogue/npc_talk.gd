@@ -13,7 +13,7 @@ const SCRIPT_PATH := "res://src/data/dialogue/vertical_slice.dialogue"
 ## Who waits at the landing: the name in the script, the figure, and where they
 ## stand from the point, in metres.
 const PEOPLE := [
-	["Boatman", &"boatman", Vector2(-0.8, -1.9)],
+	["Boatman", &"boatman", Vector2(-0.8, -1.1)],
 	["Pim", &"pim", Vector2(1.0, 1.3)],
 ]
 ## The side of the point they turn to, where Wren comes from.
