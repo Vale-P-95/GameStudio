@@ -68,6 +68,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 ![Anguana, primo piano del volto](../../assets/art/concept/creatures/anguana/anguana_primo_piano_volto_34_stile_c.jpg)
 
+![Anguana, primo piano del modello 3D](../../assets/art/concept/creatures/anguana/anguana_primo_piano_volto_34_stile_c.jpg)
+
 ### Camahueto
 
 *Acque · ostile · enorme*
@@ -160,13 +162,15 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Immagini.**
 
-![Hodag, riferimento Higgsfield](../../assets/art/concept/creatures/hodag/hodag_riferimento_higgsfield.jpg)
+![Hodag, tavola multivista Higgsfield](../../assets/art/concept/creatures/hodag/hodag_tavola_multivista.jpg)
 
 ![Hodag, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/hodag/hodag_tavola_multivista.jpg)
 
 ![Hodag, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/hodag/hodag_stile_c_34.jpg)
 
 ![Hodag, primo piano del muso](../../assets/art/concept/creatures/hodag/hodag_primo_piano_volto_34_stile_c.jpg)
+
+![Hodag, primo piano del modello 3D](../../assets/art/concept/creatures/hodag/hodag_primo_piano_volto_34_stile_c.jpg)
 
 ### Idra
 
@@ -294,6 +298,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Makara, tavola multivista Higgsfield](../../assets/art/concept/creatures/makara/makara_tavola_multivista.jpg)
 
+![Makara, modello 3D (vista 3/4)](../../assets/art/concept/creatures/makara/makara_modello_3d_34.jpg)
+
 ![Makara, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/makara-volto-base-pulita.jpg)
 
 ### Mokele-mbembe
@@ -363,6 +369,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Immagini.**
 
 ![Rusalka, tavola multivista Higgsfield](../../assets/art/concept/creatures/rusalka/rusalka_tavola_multivista.jpg)
+
+![Rusalka, modello 3D (vista 3/4)](../../assets/art/concept/creatures/rusalka/rusalka_modello_3d_34.jpg)
 
 ![Rusalka, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/rusalka-volto-base-pulita.jpg)
 
@@ -822,6 +830,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Sasabonsam, tavola multivista Higgsfield](../../assets/art/concept/creatures/sasabonsam/sasabonsam_tavola_multivista.jpg)
 
+![Sasabonsam, modello 3D (vista 3/4)](../../assets/art/concept/creatures/sasabonsam/sasabonsam_modello_3d_34.jpg)
+
 ![Sasabonsam, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/sasabonsam-volto.jpg)
 
 ### Squonk
@@ -1010,7 +1020,7 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ostile · colossale*
 
-**Misure.** Altezza e ingombro: 40 m al garrese, e cresce ancora. Peso: oltre 800 t.
+**Misure.** Altezza e ingombro: 40 m al garrese, e cresce ancora. Peso: oltre 6.000 t.
 
 **Descrizione.** Fenrir è un lupo gigantesco, figlio di un dio ingannatore e di una gigantessa. È fratello del Serpente del Mondo e della signora dei morti. Il suo destino è divorare il re degli dèi.
 
@@ -1348,6 +1358,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Haetae, tavola multivista Higgsfield](../../assets/art/concept/creatures/haetae/haetae_tavola_multivista.jpg)
 
+![Haetae, modello 3D (vista 3/4)](../../assets/art/concept/creatures/haetae/haetae_modello_3d_34.jpg)
+
 ![Haetae, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/haetae-volto.jpg)
 
 ### Karkadann
@@ -1503,6 +1515,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Immagini.**
 
 ![Tepegöz, tavola multivista Higgsfield](../../assets/art/concept/creatures/tepegoz/tepegoz_tavola_multivista.jpg)
+
+![Tepegöz, modello 3D (vista 3/4)](../../assets/art/concept/creatures/tepegoz/tepegoz_modello_3d_34.jpg)
 
 ![Tepegöz, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/tepegoz-volto.jpg)
 
