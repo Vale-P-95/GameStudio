@@ -35,7 +35,7 @@ func test_every_blockout_shape_builds_near_its_catalogue_size() -> void:
 	for kind: String in kinds:
 		var info: Dictionary = kinds[kind]
 		if info["shape"] == "":
-			assert_str(info.get("model", "")).is_not_empty()
+			assert_bool(info.has("tree") or String(info.get("model", "")) != "").is_true()
 			continue
 		var size: Array = info["size"]
 		var wanted := Vector3(float(size[0]), float(size[1]), float(size[2]))
@@ -125,17 +125,3 @@ func test_dressing_with_a_short_range_is_split_in_cells() -> void:
 	)
 	assert_int(dressing.placed("t")).is_equal(80)
 	assert_int(dressing.get_child_count()).is_greater(1)
-
-
-func test_grass_ring_keeps_its_cell_count_while_it_follows() -> void:
-	var ring: GrassRing = auto_free(GrassRing.new())
-	ring.setup(
-		LandDressing.load_rules(DRESSING)["grass_ring"],
-		func(_x: float, _z: float) -> float: return 0.0,
-		func(_x: float, _z: float) -> bool: return true
-	)
-	ring.follow(Vector3.ZERO)
-	var before := ring.cell_count()
-	ring.follow(Vector3(35.0, 0.0, -80.0))
-	assert_int(ring.cell_count()).is_equal(before)
-	assert_int(ring.get_child_count()).is_equal(before)

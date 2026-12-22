@@ -1,0 +1,110 @@
+## Evidence screenshots of the trees, the grass and the ground of a land (needs a display or
+## xvfb). Views stand next to a tree of the layout, so they follow it when the layout changes.
+##
+## Usage: godot --path . res://tools/godot/nature_shots.tscn -- <out_dir> [view,view...]
+## Environment for software renderers: NATURE_LOW=1 turns off MSAA, soft shadows and
+## anisotropy; NATURE_HIDE=<node,node> hides children of the world by name.
+extends Node
+
+## [kind of object or "", index of it or position, eye offset (m), look offset (m), fov, preset].
+const VIEWS := {
+	"quercia_vicino":
+	["tree_green", 12, Vector3(7, 1.8, 9), Vector3(0, 3.6, 0), 62.0, "plains_morning"],
+	"chioma": ["tree_green", 12, Vector3(3.5, 1.9, 4.5), Vector3(0, 5.0, 0), 60.0, "plains_noon"],
+	"albero_oro": ["tree_gold", 6, Vector3(-8, 1.8, 9), Vector3(0, 3.4, 0), 62.0, "plains_noon"],
+	"boschetto": ["tree_green", 2, Vector3(26, 3.0, 30), Vector3(0, 2.5, 0), 60.0, "plains_noon"],
+	"prato":
+	["", Vector3(-34, 0, 346), Vector3(0, 1.7, 0), Vector3(-20, 0.2, -20), 65.0, "plains_morning"],
+	"terreno":
+	["", Vector3(8, 0, 420), Vector3(0, 1.7, 0), Vector3(-6, 0.0, -9), 65.0, "plains_noon"],
+	"lontano":
+	["", Vector3(-20, 0, 400), Vector3(0, 34, 0), Vector3(-45, 0, -110), 60.0, "plains_morning"],
+	"cespugli":
+	["", Vector3(-22, 0, 372), Vector3(-3, 1.6, 4), Vector3(3, 0.5, -4), 60.0, "plains_noon"],
+	"strada":
+	["", Vector3(4, 0, 440), Vector3(0, 1.7, 0), Vector3(-7, 0.3, -30), 65.0, "plains_morning"],
+	"panorama":
+	["", Vector3(140, 0, 420), Vector3(0, 70, 0), Vector3(-300, 0, -300), 60.0, "plains_morning"],
+}
+
+var _world: HollowPlainsWorld
+
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	var out_dir := args[0] if args.size() > 0 else "user://shots"
+	var wanted := args[1].split(",") if args.size() > 1 else PackedStringArray(VIEWS.keys())
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var camera := Camera3D.new()
+	camera.far = 5000.0
+	add_child(camera)
+	camera.current = true
+	_world = load("res://src/levels/hollow_plains/hollow_plains_world.tscn").instantiate()
+	_world.with_player = false
+	_world.show_poi_labels = false
+	add_child(_world)
+	_hide_helpers()
+	if OS.get_environment("NATURE_LOW") == "1":
+		_world.apply_quality(false)
+	_soften_ground_filter()
+	for hidden: String in OS.get_environment("NATURE_HIDE").split(",", false):
+		(_world.get_node(hidden) as Node3D).hide()
+	await get_tree().process_frame
+	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		node.queue_free()
+	get_tree().paused = false
+	for view_name in wanted:
+		await _shoot(camera, view_name, out_dir)
+	get_tree().quit()
+
+
+## Software Vulkan (lavapipe) is slow and unstable with anisotropy on the ground arrays.
+func _soften_ground_filter() -> void:
+	var ground := _world.terrain.material.shader_override
+	ground.code = ground.code.replace("_mipmap_anisotropic", "_mipmap")
+
+
+func _hide_helpers() -> void:
+	for marker in get_tree().get_nodes_in_group("poi"):
+		(marker.get_node("Pillar") as Node3D).hide()
+	for box in get_tree().get_nodes_in_group("creature_placeholder"):
+		(box as Node3D).hide()
+	for ring in _world.find_children("ArenaRing*", "MeshInstance3D", true, false):
+		(ring as Node3D).hide()
+
+
+func _shoot(camera: Camera3D, view_name: String, out_dir: String) -> void:
+	var view: Array = VIEWS[view_name]
+	var at: Vector3 = view[1] if view[0] == "" else _object_spot(view[0], view[1])
+	camera.fov = view[4]
+	_world.apply_preset(view[5])
+	camera.global_position = _above(at + view[2])
+	camera.look_at(_above(at + view[3]))
+	for i in 4:
+		await get_tree().process_frame
+	for ring in _world.grass:
+		ring.finish()
+	for i in 3:
+		await get_tree().process_frame
+	var draws := RenderingServer.get_rendering_info(
+		RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
+	)
+	var tris := RenderingServer.get_rendering_info(
+		RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
+	)
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
+	print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
+
+
+func _object_spot(kind: String, index: int) -> Vector3:
+	var seen := 0
+	for item: Dictionary in _world.layout.data["objects"]:
+		if item["k"] == kind:
+			if seen == index:
+				return Vector3(float(item["x"]), 0.0, float(item["z"]))
+			seen += 1
+	return Vector3.ZERO
+
+
+func _above(at: Vector3) -> Vector3:
+	return Vector3(at.x, _world.height_at(at.x, at.z) + at.y, at.z)

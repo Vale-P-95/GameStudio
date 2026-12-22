@@ -16,17 +16,17 @@ const LAYER_PLOUGHED := 3
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5, 1.4]}
 
-## Ground texture: metres per repeat are 1 / scale; a softer relief than the default, because
-## the low sun of this land turns every straw of the texture into a black line.
-const GROUND_UV_SCALE := 0.09
-const GROUND_NORMAL_DEPTH := 0.35
-## The painted straw is more orange than the palette (#D8B35A): this tint cools it.
-const STRAW_TINT := Color(0.93, 0.97, 1.0)
+## Ground texture: metres per repeat are 1 / scale. The three-tone light of paint_storybook
+## keeps the low sun from drawing every straw as a black line, so the relief stays strong.
+const GROUND_UV_SCALE := 0.14
+const GROUND_NORMAL_DEPTH := 0.9
+## The painted earth is darker than the dusty roads of the concept (#A97A50).
+const DIRT_TINT := Color(1.42, 1.44, 1.28)
 ## Painted ground above this blend (0-1) carries no grass.
-const GRASS_PAINT_LIMIT := 0.35
+const GRASS_PAINT_LIMIT := 0.6
 
 var objects: ObjectPlacer
-var grass: GrassRing
+var grass: Array[GrassRing] = []
 var zones: LandZones
 
 
@@ -47,7 +47,7 @@ func _terrain_layers() -> Array:
 		["straw", Color("#D8B35A")],
 		["dirt", Color("#B5683A")],
 		["gravel", Color("#8C8478")],
-		["mud", Color("#7A4A30")],
+		["furrows", Color("#7A4A30")],
 	]
 
 
@@ -57,13 +57,16 @@ func _make_terrain_assets() -> Terrain3DAssets:
 		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
 		asset.uv_scale = GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
-	assets.get_texture_asset(0).albedo_color = STRAW_TINT
+	assets.get_texture_asset(LAYER_DIRT).albedo_color = DIRT_TINT
 	return assets
 
 
 ## The terrain with the colour of each zone multiplied over the painted ground.
 func _build_terrain() -> void:
 	super._build_terrain()
+	var rules := LandDressing.load_rules(dressing_path)
+	if rules.has("ground"):
+		TerrainQuality.paint_storybook(terrain, rules["ground"], rules.get("patches", {}))
 	zones = LandZones.load_from(TINT_PATH, ZONES_PATH, layout.terrain_size())
 	if zones == null:
 		return
@@ -89,23 +92,26 @@ func _build_dressing() -> void:
 		horizon.name = "Horizon"
 		horizon.setup(rules["horizon"], layout.terrain_size() * 0.5, height_at)
 		add_child(horizon)
-	var spec: Dictionary = rules.get("grass_ring", {})
-	if spec.is_empty():
-		return
-	grass = GrassRing.new()
-	grass.name = "GrassRing"
-	grass.setup(spec, height_at, _grows_grass, zones)
-	add_child(grass)
+	var patches: Dictionary = rules.get("patches", {})
+	for spec: Dictionary in rules.get("grass_rings", []):
+		var ring := GrassRing.new()
+		ring.name = "GrassRing%d" % grass.size()
+		ring.setup(spec, patches, height_at, _grows_grass, zones)
+		add_child(ring)
+		grass.append(ring)
 
 
-## Grass stays inside the land and off roads, squares, fields and the stream bed.
-func _grows_grass(x: float, z: float) -> bool:
+## Grass (0-1) stays inside the land and thins out towards roads, squares, fields and stream.
+func _grows_grass(x: float, z: float) -> float:
 	var half := layout.terrain_size() * 0.5 - 1.0
 	if absf(x) > half or absf(z) > half:
-		return false
+		return 0.0
 	var spot := Vector3(x, 0.0, z)
 	var data := terrain.data
-	return data.get_control_auto(spot) or data.get_control_blend(spot) < GRASS_PAINT_LIMIT
+	if data.get_control_auto(spot):
+		# On a steep bank the bare earth shows.
+		return smoothstep(0.80, 0.93, data.get_normal(spot).y)
+	return 1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot))
 
 
 ## The roads are painted on the ground; the ribbons of the generic blockout stay hidden and
