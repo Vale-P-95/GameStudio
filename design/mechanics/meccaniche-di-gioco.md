@@ -125,7 +125,7 @@ Il combattimento è action in terza persona, deliberato e leggibile: ogni attacc
 | L3 / V | Munizione della fionda: ogni tocco passa alla successiva che ha ancora colpi, anche mentre si mira (D-060) |
 | R3 / clic centrale | Lock-on e cambio bersaglio (parti del corpo comprese) |
 | Y / E | Interagire, esaminare, pronunciare la formula |
-| X / F | Passage tecnico attivo |
+| X / F | Passage tecnico attivo; con un'abilità attiva equipaggiata si attiva al rilascio, e tenuto più R1 o R2 usa l'attiva 1 o 2 (costa Flusso) |
 | Croce direzionale / 1-4 | Strumenti rapidi: esche, fumo, cetrioli, bende |
 | Touchpad o Select / Tab (anche M) | Taccuino e Bestiario |
 

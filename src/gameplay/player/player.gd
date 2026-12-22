@@ -138,6 +138,7 @@ var _stand_height := 1.8
 @onready var hitbox_shape: CollisionShape3D = $Visual/Hitbox/CollisionShape3D
 @onready var camera_rig: PlayerCamera = get_node_or_null("PlayerCamera")
 @onready var weapon_pivot: Node3D = $Visual/WeaponPivot
+@onready var skills: ActiveSkills = $ActiveSkills
 @onready var passage_caster: PassageCaster = get_node_or_null("PassageCaster")
 ## Animated body (mannequin); null keeps the placeholder capsule poses.
 @onready var body: Node3D = get_node_or_null("Visual/Body3D")
@@ -172,6 +173,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if read_device_input:
+		input.skills_armed = skills.armed()
 		input.read_device(delta)
 	if camera_rig != null:
 		camera_yaw = camera_rig.yaw
@@ -446,7 +448,9 @@ func _process_move(delta: float) -> void:
 		traversal.start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
-	elif input.attack_light_pressed and _page_strike_target() != null:
+	elif input.skill_slot >= 0:
+		_use_skill(input.skill_slot)
+	elif input.attack_light_pressed and _page_strike != null and _stunned_near() != null:
 		_start_attack(_page_strike, -1)
 	elif input.attack_light_pressed and can_counter():
 		_start_attack(_counter_attack, -1)
@@ -492,7 +496,8 @@ func _update_facing(move_dir: Vector3, sprinting: bool, delta: float, speed_scal
 func _try_dodge(move_dir: Vector3) -> void:
 	# Side step near a locked creature, long roll in the open (mosse 25-26).
 	var step := lock_on.is_locked()
-	if not stamina.spend(stats.dodge_cost if step else stats.roll_cost):
+	var cost := stats.dodge_cost if step else stats.roll_cost
+	if skills.dance_left <= 0.0 and not stamina.spend(cost):
 		return
 	_dodge_time = stats.dodge_time if step else stats.roll_time
 	_dodge_iframes = stats.dodge_iframes if step else stats.roll_iframes
@@ -956,20 +961,14 @@ func _with_window_bonus(attack: AttackData) -> AttackData:
 	return copy
 
 
-## The stunned creature a light would turn into a page strike, or null.
-func _page_strike_target() -> Node3D:
-	if _page_strike == null:
-		return null
-	for node in get_tree().get_nodes_in_group(LockOn.GROUP):
-		var creature := node as Node3D
-		if creature == null or not ("resolve" in creature):
-			continue
-		var resolve: Variant = creature.get("resolve")
-		if resolve == null or not resolve.is_stunned():
-			continue
-		if creature.global_position.distance_to(global_position) <= stats.page_strike_range:
-			return creature
-	return null
+func _use_skill(slot: int) -> void:
+	var blow := skills.take(slot, current_weapon(), _weapon_stats, flow)
+	if blow != null:
+		_start_attack(blow, -1)
+
+
+func _stunned_near() -> Node3D:
+	return ActiveSkills.stunned_near(self, stats.page_strike_range)
 
 
 func _pay_sprint(delta: float) -> bool:
