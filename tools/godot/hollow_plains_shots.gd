@@ -1,0 +1,76 @@
+## Takes the evidence screenshots of the Hollow Plains blockout (needs a display or xvfb).
+##
+## Usage: godot --path . --rendering-driver opengl3 \
+##   res://tools/godot/hollow_plains_shots.tscn -- <out_dir> [view,view...]
+## Every view is [eye (x, height above ground, z), target (same), fov, light preset].
+extends Node
+
+const VIEWS := {
+	"arrivo": [Vector3(2, 2.2, 440), Vector3(-45, 2, 320), 65.0, "plains_morning"],
+	"villaggio_vuoto": [Vector3(-34, 5, 346), Vector3(-72, 1, 282), 70.0, "plains_morning"],
+	"villaggio_vuoto_alto": [Vector3(-20, 34, 400), Vector3(-65, 0, 290), 60.0, "plains_morning"],
+	"villaggio_abitato": [Vector3(-262, 24, 150), Vector3(-312, 2, 70), 62.0, "plains_noon"],
+	"sala_capifamiglia": [Vector3(-290, 2.2, 78), Vector3(-318, 4, 98), 65.0, "plains_noon"],
+	"cantina": [Vector3(-166, 3, -42), Vector3(-187, 1, -73), 65.0, "plains_dust"],
+	"strada_est": [Vector3(226, 5, -20), Vector3(320, 2, -76), 65.0, "plains_dust"],
+	"margine_del_cielo": [Vector3(462, 5, -205), Vector3(488, 2, -262), 65.0, "plains_edge"],
+	"casa_torre": [Vector3(-392, 5, -330), Vector3(-436, 8, -388), 62.0, "plains_noon"],
+	"torrente_secco": [Vector3(212, 4, 10), Vector3(204, 0, -40), 68.0, "plains_noon"],
+	"panorama": [Vector3(140, 70, 420), Vector3(-160, 0, 120), 60.0, "plains_morning"],
+}
+
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	var out_dir := args[0] if args.size() > 0 else "user://shots"
+	var wanted := args[1].split(",") if args.size() > 1 else PackedStringArray(VIEWS.keys())
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var camera := Camera3D.new()
+	camera.far = 4000.0
+	add_child(camera)
+	camera.current = true
+	var started := Time.get_ticks_msec()
+	var world: HollowPlainsWorld = (
+		load("res://src/levels/hollow_plains/hollow_plains_world.tscn").instantiate()
+	)
+	world.with_player = false
+	world.show_poi_labels = false
+	add_child(world)
+	print("built in %d ms" % (Time.get_ticks_msec() - started))
+	for marker in get_tree().get_nodes_in_group("poi"):
+		(marker.get_node("Pillar") as Node3D).hide()
+	for box in get_tree().get_nodes_in_group("creature_placeholder"):
+		(box as Node3D).hide()
+	for ring in world.find_children("ArenaRing*", "MeshInstance3D", true, false):
+		(ring as Node3D).hide()
+	await get_tree().process_frame
+	# The comfort preset screen opens on a first launch: it pauses the game and covers the view.
+	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		node.queue_free()
+	get_tree().paused = false
+	for view_name in wanted:
+		var view: Array = VIEWS[view_name]
+		camera.fov = view[2]
+		world.apply_preset(view[3])
+		camera.global_position = _above(world, view[0])
+		camera.look_at(_above(world, view[1]))
+		for i in 8:
+			await get_tree().process_frame
+		var draws := RenderingServer.get_rendering_info(
+			RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
+		)
+		var tris := RenderingServer.get_rendering_info(
+			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
+		)
+		if world.grass != null:
+			var near := 0
+			for holder: MultiMeshInstance3D in world.grass.get_children():
+				near += holder.multimesh.visible_instance_count
+			print("grass cells %d, tufts %d" % [world.grass.cell_count(), near])
+		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
+		print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
+	get_tree().quit()
+
+
+func _above(world: HollowPlainsWorld, at: Vector3) -> Vector3:
+	return Vector3(at.x, world.height_at(at.x, at.z) + at.y, at.z)

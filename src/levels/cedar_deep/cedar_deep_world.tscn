@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://src/levels/cedar_deep/cedar_deep_world.gd" id="1"]
+[ext_resource type="PackedScene" path="res://src/levels/audio/cedar_deep_audio.tscn" id="2_audio"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/wind_field.gd" id="atmo_wind"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="atmo_day"]
 
@@ -12,3 +13,5 @@ script = ExtResource("atmo_wind")
 
 [node name="DayNightCycle" type="Node" parent="."]
 script = ExtResource("atmo_day")
+
+[node name="LandAudio" parent="." instance=ExtResource("2_audio")]
