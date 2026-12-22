@@ -24,6 +24,8 @@ var hints := HintBook.new(_load_hints())
 var language := LanguageSettings.new()
 ## Volume sliders and mono output, kept in user settings.
 var audio := AudioVolumes.new()
+## The player's own keys and buttons, kept in user settings.
+var controls := ControlBindings.new()
 ## Lessons of the first quarter hour already given. Saved under "onboarding".
 var onboarding := OnboardingState.new()
 ## The first-launch comfort switches, kept in user settings.
@@ -50,6 +52,7 @@ func _ready() -> void:
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
 	audio.load_saved()
+	controls.load_saved()
 	accessibility.load_assist()
 	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():

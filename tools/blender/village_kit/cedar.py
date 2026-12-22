@@ -137,7 +137,7 @@ def forest_root_stairs(R):
     return mb, [((-W, 0, -.4), (W, L, 0), 0., H), ((-W-.35, .4, -.4), (-W, L, 0), .1, H+.1), ((W, .4, -.4), (W+.35, L, 0), .1, H+.1)]
 def forest_log_slide(R):
     """Scivolo in un mezzo tronco scavato: dislivello 6 m, lungo 12 m, canale largo 1,3 m."""
-    mb = MB(); H, L, ri, ro = 6., 12., .66, .84; k = lambda y: (lambda t: .22+(H-.22)*(t**1.55*.62+t*.38))(max(0, y/L)); m = L3(34, 16, 8); q = L3(18, 10, 6); a0, a1 = math.radians(188), math.radians(352); bk, ct = hx('#9A5A3A'), hx('#F2B062'); mb.t = None
+    mb = MB(); H, L, ri, ro = 6., 12., .66, .84; k = lambda y: (lambda t: .22+(H-.22)*(t**1.55*.62+t*.38))(max(0, y/L)); m = L3(34, 16, 8); q = L3(18, 10, 6); a0, a1 = math.radians(188), math.radians(352); bk, ct = hx('#7E4A32'), hx('#A8744A'); mb.t = None
     def ring(r, A, wob):
         out = []
         for j in range(m+1):
@@ -146,10 +146,10 @@ def forest_log_slide(R):
     A = [lerp(a0, a1, i/q) for i in range(q+1)]; I, O = ring(ri, A, .012), ring(ro, A, .07); w = q+1
     for G, cl, fl, r_ in ((I, ct, 0, CLEAN), (O, bk, 1, CLEAN)):
         vs = [p for g in G for p in g]; F = [(j*w+i, j*w+i+1, (j+1)*w+i+1, (j+1)*w+i) for j in range(m) for i in range(q)]; F = [f[::-1] for f in F] if fl else F
-        cs = [tuple(z*((.70+.42*abs(math.sin(i*2.1))) if fl else (1.02-.34*abs(2*i/q-1)**2-.16*(i % 3 == 1))) for z in cl) for j in range(m+1) for i in range(w)]; mb.add(vs, F, [uv(r_, tri_wave(j*L/m/2.2), tri_wave(i/q*1.6)) for j in range(m+1) for i in range(w)], cs, smooth=not fl)
+        cs = [tuple(z*((.70+.42*abs(math.sin(i*2.1))) if fl else (1.06-.46*abs(2*i/q-1)**2-.20*(i % 3 == 1))*(.86+.34*n3((i*1.1, j*.16, 4), 1.)+(.30 if abs(2*i/q-1) < .22 and not fl else 0)*(.6+.8*n3((i, j*.3, 8), 1.)))) for z in cl) for j in range(m+1) for i in range(w)]; mb.add(vs, F, [uv(r_, tri_wave(j*L/m/2.2), tri_wave(i/q*1.6)) for j in range(m+1) for i in range(w)], cs, smooth=not fl)
     for i, fl in ((0, 0), (q, 1)):                                                                # orli e teste
-        vs = [g[i] for g in I]+[g[i] for g in O]; F = [(j, j+1, m+2+j, m+1+j) for j in range(m)]; mb.add(vs, F if fl else [f[::-1] for f in F], [uv(CLEAN, tri_wave(j*L/m/2.2), .3+.3*s_) for s_ in (0, 1) for j in range(m+1)], [tuple(z*1.15 for z in ct)]*len(vs), smooth=False)
-    for j, fl in ((0, 0), (m, 1)): F = [(i, i+1, w+i+1, w+i) for i in range(q)]; mb.add(I[j]+O[j], [f[::-1] for f in F] if fl else F, [uv(ENDS[0], .5+.33*s_*math.cos(a), .5+.33*s_*math.sin(a)) for s_ in (1, 1.4) for a in A], [1.]*2*w, smooth=False)
+        vs = [g[i] for g in I]+[g[i] for g in O]; F = [(j, j+1, m+2+j, m+1+j) for j in range(m)]; mb.add(vs, [f[::-1] for f in F] if fl else F, [uv(CLEAN, tri_wave(j*L/m/2.2), .3+.3*s_) for s_ in (0, 1) for j in range(m+1)], [tuple(z*(1.05+.35*n3((j*.5, s_*3, i), 1.)) for z in ct) for s_ in (0, 1) for j in range(m+1)], smooth=False)
+    for j, fl in ((0, 0), (m, 1)): F = [(i, i+1, w+i+1, w+i) for i in range(q)]; mb.add(I[j]+O[j], F if fl else [f[::-1] for f in F], [uv(ENDS[0], .5+.33*s_*math.cos(a), .5+.33*s_*math.sin(a)) for s_ in (1, 1.4) for a in A], [1.]*2*w, smooth=False)
     for y in (1.3, 3.9, 6.5, 9.1, 11.5):                                                          # cavalletti
         z = k(y)-.12
         if z < .45:
@@ -163,6 +163,18 @@ def forest_log_slide(R):
         for sg in (-1, 1): fern(mb, R, sg*(sp+.2), y-.15, -.05, .45)
     for sg in (-1, 1):
         moss_run(mb, R, lambda t, sg=sg: (lambda g: g[0 if sg < 0 else q]+Vector((sg*.05, 0, -.03)))(O[int(t*m*.999)]), 26, (.06, .16)); log(mb, R, (sg*1.0, L-.1, H-1.2), (sg*1.0, L-.1, H+1.25), .13, .11, wob=.15); wrap(mb, sg*1.0, L-.1, H+.92, .14, 4)
+    for y in (.35, 2.6, 5.2, 7.8, 10.4):                                                          # staffe di ferro battuto che stringono il canale, coi chiodi
+        j = round((y+.35)/(L+.35)*m); o_ = O[min(m-1, j)]; o2 = O[min(m, j+1)]; t_ = (o2[q//2]-o_[q//2]).normalized(); c = (I[j][0]+I[j][q])/2; n_ = [((p-c).normalized()) for p in o_]
+        for w_, lift, cc in ((.075, .022, '#5A5450'),):
+            V_ = [p+n*lift+t_*s_ for s_ in (-w_, w_) for p, n in zip(o_, n_)]
+            with tint(mb, cc): mb.add(V_, [(i+1, i, w+i, w+i+1) for i in range(q)], [uv(PLASTER, .3+.02*i, .4+.1*k) for k in range(2) for i in range(w)], [.8+.35*(i % 3 == 0) for _ in range(2) for i in range(w)], smooth=False)
+            for e_ in (0, q):
+                p = o_[e_]; u_ = Vector((0, -t_.z, t_.y)); s_ = -1 if e_ == 0 else 1; V_ = [p+Vector((s_*.03, 0, 0))-t_*w_+u_*.03, p+Vector((s_*.03, 0, 0))+t_*w_+u_*.03, p-Vector((s_*.24, 0, 0))+t_*w_+u_*.03, p-Vector((s_*.24, 0, 0))-t_*w_+u_*.03]
+                with tint(mb, cc): mb.add(V_, [(0, 1, 2, 3) if s_ < 0 else (3, 2, 1, 0)], [uv(PLASTER, .3, .4)]*4, [1.05]*4, smooth=False)
+    for sg in (-1, 1):                                                                            # fune di ritegno lungo il bordo e matassa al piede
+        e_ = 0 if sg < 0 else q; J = [round((y+.35)/(L+.35)*m) for y in (2.6, 5.2, 7.8, 10.4, 11.9)]
+        if sg > 0: [hang_rope(mb, O[a][e_]+Vector((sg*.06, 0, .10)), O[b][e_]+Vector((sg*.06, 0, .10)), .026) for a, b in zip(J, J[1:])]; [wrap(mb, O[a][e_].x+sg*.02, O[a][e_].y, O[a][e_].z+.06, .075, 3) for a in J[:-1]] if C.lod == 0 else None
+    if C.lod < 2: rope_coil(mb, R, 1.35, .55, .03, .30, 4); [chips(mb, R, x, -.6, .7, 12) for x in (-.6, .7)]
     S = 10; bx = []
     for i in range(S): a, b = L*i/S, L*(i+1)/S; bx += [((-.42, a, k(a)-.5), (.42, b, 0), k(a), k(b))]+[((min(sg*.42, sg*.84), a, k(a)-.4), (max(sg*.42, sg*.84), b, 0), k(a)+.42, k(b)+.42) for sg in (-1, 1)]
     return mb, bx
@@ -256,7 +268,7 @@ def moss_mat(mb, R, f, k=1., hang=.38, joints=.34, lift=.075, W_=None):
     mb.t = o_; top = [a_ for a_ in use if hs[a_] > .8]
     for _ in range(round(W_*L_*k*L3(48, 10, 1.6)) if top else 0):                                    # erbetta e muschio alto: rompe il profilo del manto
         a_ = R.choice(top); p = vs[a_]; blade(mb, R, (p.x+R.gauss(0, .05), p.y+R.gauss(0, .05), p.z-.015), R.uniform(.03, .12), L3(.018, .04, .09), R.uniform(.3, 1.4), R.uniform(0, 6.28), 2, R.uniform(.30, .62))
-def plank_roof(mb, R, f, W, courses=3, wide_=.34, moss_=1., over=.10, under=True, fascia=True):
+def plank_roof(mb, R, f, W, courses=3, wide_=.34, moss_=1., over=.10, under=True, fascia=True, hang=.38):
     """Falda di assi scure e muschiate posate dalla gronda (v = 0) al colmo (v = 1) sulla superficie f(u, v), larga W."""
     n = max(3, round(W/L3(wide_, wide_*1.8, wide_*3.5))); K = courses if C.lod < 2 else max(1, courses//2); up = Vector((0, 0, 1))
     if under:
@@ -269,7 +281,7 @@ def plank_roof(mb, R, f, W, courses=3, wide_=.34, moss_=1., over=.10, under=True
             if k == 0: a = a-(b-a).normalized()*R.uniform(.02, .16)
             a += nn*(.075+R.uniform(0, .02)); b += nn*.030
             with tint(mb, R.choice(ROOF_)): lay(mb, R, a, b, w*R.uniform(.93, 1.02), .055, sd)
-    if moss_: moss_mat(mb, R, f, moss_)
+    if moss_: moss_mat(mb, R, f, moss_, hang)
 def horn(mb, R, p, d, r=.15, k=1.):
     """Testa di colmo scolpita: il tronco prosegue lungo d e si arriccia verso l'alto."""
     d = Vector(d).normalized(); up = Vector((0, 0, 1)); root(mb, R, [p-d*.1, p+d*.35*k+up*.04*k, p+d*.68*k+up*.26*k, p+d*.80*k+up*.60*k, p+d*.66*k+up*.86*k], r, r*.42, CEDAR, .15)
