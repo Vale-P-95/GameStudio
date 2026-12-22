@@ -8,6 +8,7 @@
 class_name CedarDeepWorld
 extends StillmereWorld
 
+const PEOPLE_PATH := "res://src/levels/cedar_deep/data/cedar_deep_people.json"
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
@@ -56,6 +57,7 @@ func _terrain_layers() -> Array:
 func _build_level_content() -> void:
 	_build_river()
 	_build_timber_yard()
+	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	_build_watch_ridge()
 	_build_great_cedars()

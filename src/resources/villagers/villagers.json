@@ -126,6 +126,220 @@
 				"Idle_Staff",
 				"Walk_Staff"
 			]
+		},
+		"smith": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.667,
+			"motion_scale": 0.8278,
+			"walk_speed": 0.89,
+			"seat_height": 0.292,
+			"seat_back": 0.274,
+			"idle": "Idle",
+			"tool_clips": [
+				"Hammer"
+			],
+			"carry_clips": [
+				"Idle",
+				"Walk"
+			]
+		},
+		"headman": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.762,
+			"motion_scale": 0.9058,
+			"walk_speed": 0.982,
+			"seat_height": 0.356,
+			"seat_back": 0.3,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff"
+			]
+		},
+		"market_woman": {
+			"base": "woman",
+			"own_head_normal": true,
+			"height": 1.588,
+			"motion_scale": 0.8981,
+			"walk_speed": 0.967,
+			"seat_height": 0.341,
+			"seat_back": 0.298,
+			"idle": "Idle_Carry",
+			"tool_clips": [
+				"Idle_Carry",
+				"Walk_Carry"
+			]
+		},
+		"dyer": {
+			"base": "woman",
+			"own_head_normal": true,
+			"height": 1.67,
+			"motion_scale": 0.9554,
+			"walk_speed": 1.037,
+			"seat_height": 0.39,
+			"seat_back": 0.317,
+			"idle": "Idle",
+			"tool_clips": [
+				"Stir"
+			],
+			"carry_clips": [
+				"Idle",
+				"Walk"
+			]
+		},
+		"farm_girl": {
+			"head_scale": 0.8,
+			"base": "boy",
+			"own_head_normal": false,
+			"height": 1.188,
+			"motion_scale": 0.5155,
+			"walk_speed": 0.557,
+			"seat_height": 0.179,
+			"seat_back": 0.171,
+			"idle": "Idle",
+			"tool_clips": []
+		},
+		"sawyer": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.77,
+			"motion_scale": 0.9006,
+			"walk_speed": 0.974,
+			"seat_height": 0.318,
+			"seat_back": 0.299,
+			"idle": "Idle",
+			"tool_clips": [
+				"Saw"
+			],
+			"carry_clips": [
+				"Idle",
+				"Walk"
+			]
+		},
+		"young_cutter": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": true,
+			"height": 1.751,
+			"motion_scale": 0.9244,
+			"walk_speed": 1.005,
+			"seat_height": 0.377,
+			"seat_back": 0.306,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff",
+				"TreeChopping"
+			]
+		},
+		"old_cutter": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.581,
+			"motion_scale": 0.7968,
+			"walk_speed": 0.858,
+			"seat_height": 0.291,
+			"seat_back": 0.264,
+			"idle": "Idle",
+			"tool_clips": [
+				"Sitting_Whittle"
+			]
+		},
+		"camp_cook": {
+			"base": "woman",
+			"own_head_normal": true,
+			"height": 1.687,
+			"motion_scale": 0.9619,
+			"walk_speed": 1.041,
+			"seat_height": 0.382,
+			"seat_back": 0.319,
+			"idle": "Idle",
+			"tool_clips": [
+				"Stir"
+			],
+			"carry_clips": [
+				"Idle",
+				"Walk"
+			]
+		},
+		"cartwright": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.852,
+			"motion_scale": 0.9681,
+			"walk_speed": 1.05,
+			"seat_height": 0.358,
+			"seat_back": 0.321,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff",
+				"TreeChopping"
+			],
+			"model": "woodcutter"
+		},
+		"spinner": {
+			"base": "woman",
+			"own_head_normal": true,
+			"height": 1.591,
+			"motion_scale": 0.9014,
+			"walk_speed": 0.973,
+			"seat_height": 0.355,
+			"seat_back": 0.299,
+			"idle": "Idle",
+			"tool_clips": [],
+			"model": "net_mender"
+		},
+		"farm_boy": {
+			"head_scale": 0.78,
+			"base": "boy",
+			"own_head_normal": false,
+			"height": 1.25,
+			"motion_scale": 0.537,
+			"walk_speed": 0.58,
+			"seat_height": 0.187,
+			"seat_back": 0.178,
+			"idle": "Idle",
+			"tool_clips": [],
+			"model": "pim"
+		},
+		"hauler": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.72,
+			"motion_scale": 0.8586,
+			"walk_speed": 0.928,
+			"seat_height": 0.308,
+			"seat_back": 0.285,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff"
+			],
+			"model": "boatman"
+		},
+		"herb_gatherer": {
+			"base": "woman",
+			"own_head_normal": false,
+			"height": 1.476,
+			"motion_scale": 0.8453,
+			"walk_speed": 0.911,
+			"seat_height": 0.354,
+			"seat_back": 0.28,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff"
+			],
+			"model": "basket_elder"
 		}
 	}
 }

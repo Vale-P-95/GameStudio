@@ -1,5 +1,5 @@
 """esporta.py nome... | anim : GLB del gioco (LOD0-2 + attrezzo, 53 ossa) e libreria di animazioni comune."""
-from scheletro import *; import pickle,os; from mathutils import Vector
+import gesti; from scheletro import *; clip=gesti._clip; import pickle,os; from mathutils import Vector
 OUT=os.environ.get('OUT',W+'esporta/')
 class Glb:
     def __init__(s): s.b=bytearray(); s.j=dict(asset=dict(version='2.0',generator='GameStudio paesani'),scene=0,scenes=[dict(nodes=[])],nodes=[],accessors=[],bufferViews=[],buffers=[{}])
@@ -89,23 +89,24 @@ def orienta_facce(P,F,UV,nome=''):
     F[gira]=F[gira][:,::-1]; UV[gira]=UV[gira][:,::-1]
     if gira.any(): print(nome or 'corpo','facce girate',int(gira.sum()),'su',len(F))
     return F,UV
+TELI=('Grembiule','Pettorina','Gonnella','Gonna'); LISCI=('net_mender','reed_cutter','market_woman','dyer','young_cutter','camp_cook')
 def rientra(f):
     """il corpo sotto mantelli e scialli rientra di qualche millimetro, cosi' non buca la stoffa nelle pose"""
     from mathutils.bvhtree import BVHTree
-    L=[q for q in f['pezzi'] if q['nome'] in('Mantello','Mantella','Scialle','Grembiule')]
+    L=[q for q in f['pezzi'] if q['nome'] in('Mantello','Mantella','Scialle','Grembiule','Pettorina','Gonnella','Gonna')]
     if not L: return
     from scipy.spatial import cKDTree
     for q in L:                                      # pesi piu' morbidi e uguali fra dritto e rovescio: niente pieghe che si attraversano
         X=np.r_[[a for a in q['P']]]; _,k=cKDTree(X).query(X,k=40)
-        for _ in range(6*(q['nome']!='Grembiule')): q['W']=q['W'][k].mean(1)
-    P,F=f['P'],f['F']; N=normali(P,F); bv=[BVHTree.FromPolygons(q['P'].tolist(),q['F'].tolist()) for q in L]; d=np.zeros(len(P)); a=P[:,2]>(.18 if any(q['nome']=='Grembiule' for q in L) else .6)*P[:,2].max()-.25*(L[0]['nome']!='Grembiule')
+        for _ in range(6*(q['nome'] not in TELI)): q['W']=q['W'][k].mean(1)
+    P,F=f['P'],f['F']; N=normali(P,F); bv=[BVHTree.FromPolygons(q['P'].tolist(),q['F'].tolist()) for q in L]; d=np.zeros(len(P)); a=P[:,2]>(.18 if any(q['nome'] in TELI for q in L) else .6)*P[:,2].max()-.25*(not any(q['nome'] in TELI for q in L))
     for i in np.nonzero(a)[0]:
         for b in bv:
             r=b.ray_cast(Vector(P[i]+N[i]*1e-4),Vector(N[i]),.07)
             if r[0] is not None: d[i]=1
     d=d*(f['W'][:,[k for k,o in enumerate(OSSA) if 'hand' in o or 'f_' in o or 'head' in o]].sum(1)<.05); q=np.nonzero(a)[0]; _,k=cKDTree(P[q]).query(P[q],k=24); d[q]=d[q][k].min(1)
     for _ in range(3): d[q]=d[q][k].mean(1)
-    f['P']=P-N*(d*dict(basket_elder=.032,rack_woman=.022,woodcutter=.024).get(f['nome'],.013))[:,None]; print('rientro sotto la stoffa: vertici',int((d>.5).sum()))
+    f['P']=P-N*(d*dict(basket_elder=.032,rack_woman=.022,woodcutter=.024,smith=.022,market_woman=.022,dyer=.022,camp_cook=.022,farm_girl=.016,headman=.018).get(f['nome'],.013))[:,None]; print('rientro sotto la stoffa: vertici',int((d>.5).sum()))
 def gambe_sotto_gonna(f):
     """sotto la gonna la gamba si assottiglia: a passo largo il polpaccio non esce dall'orlo"""
     from scipy.spatial import cKDTree
@@ -129,7 +130,7 @@ def figura(n):
     from scipy.spatial import cKDTree
     f=pickle.load(open(f'{W}fig/{n}.pkl','rb')); bpy.ops.wm.read_factory_settings(use_empty=True); BR,BT,_=lega(f['R']); T=riposo(BR,BT); sc=rapporto(BT); f['F'],f['UV']=orienta_facce(f['P'],f['F'],f['UV'])
     for q in f['pezzi']: q['F'],q['UV']=orienta_facce(q['P'],q['F'],q['UV'],q['nome'])
-    rientra(f); f['nome'] in('rack_woman','net_mender','basket_elder') and gambe_sotto_gonna(f); g=Glb(); jj=g.ossa(T)
+    rientra(f); f['base']=='donna' and gambe_sotto_gonna(f); g=Glb(); jj=g.ossa(T)
     IBM=np.zeros((len(OSSA),4,4),'f4')
     for i in range(len(OSSA)): m=np.eye(4); m[:3,:3]=BR[i].T; m[:3,3]=-BR[i].T@BT[i]; IBM[i]=m.T
     g.j['skins']=[dict(name='Rig',joints=jj,skeleton=1,inverseBindMatrices=g.acc(IBM.reshape(-1,16),'MAT4',5126))]; g.j['materials']=[dict(name=k,pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.85)) for k in('head','body','extra')]; g.j['meshes']=[]
@@ -144,13 +145,13 @@ def figura(n):
     if at: p,ff,u,v=raccogli(at); nodo('Tool',p,ff,u,v,np.full(len(ff),2))
     d=OUT+n+'/'; os.makedirs(d,exist_ok=True); g.scrivi(d+n+'.glb')
     for a,b in(('testa','head'),('corpo','body'),('extra','extra')): (salva_tex(f'{W}fig/{n}_{a}.png',f'{d}{n}_{b}.jpg',f['UV'],np.where(f['T'],0,1),('testa','corpo').index(a),quality=93,subsampling=0) if a!='extra' else Image.open(f'{W}fig/{n}_{a}.png').save(f'{d}{n}_{b}.jpg',quality=93,subsampling=0))
-    liscio=n in('net_mender','reed_cutter')
+    liscio=n in LISCI
     if liscio: salva_tex(f'{W}fig/{n}_testa_N.png',f'{d}{n}_head_normal.png',f['UV'],np.where(f['T'],0,1),0)
     from piedi import misura; r=misura(BR,BT,'Walk_Loop'); st=clip('Sitting_Idle_Loop'); GRs,GTs=fk(q2m(st[1][0]),np.where(np.arange(len(OSSA))[:,None]==1,st[2][0]*sc,T)); q=f['W'][:,1]+f['W'][:,OSSA.index('DEF-thigh.L')]+f['W'][:,OSSA.index('DEF-thigh.R')]>.7; Y=posa(st[1][0],st[2][0],BR,BT,T,sc,f['W'][q],f['P'][q])[0]; hy=GTs[1]@np.array([[1,0,0],[0,0,1],[0,-1,0.]]).T; z=Y[(abs(Y[:,1]-(-GTs[1][2]))<.06*sc)&(abs(Y[:,0])<.16)]
     dati=dict(base=dict(pim='boy',uomo='man',donna='woman')[f['base']],own_head_normal=liscio,height=round(float(f['P'][:,2].max()),3),motion_scale=round(float(sc),4),walk_speed=round(float(r[1]),3),seat_height=round(float(z[:,2].min()),3) if len(z) else None,seat_back=round(float(-GTs[1][2]),3),tool=bool(at),triangles=info); json.dump(dati,open(f'{W}fig/{n}.json','w')); print(n,dati,'scarto piedi mm',round(r[2]*1e3,1),os.path.getsize(d+n+'.glb')//1024,'KB')
-CLIP=['Idle_Loop','Idle_Talking_Loop','Walk_Loop','Walk_Formal_Loop','Jog_Fwd_Loop','Sitting_Enter','Sitting_Idle_Loop','Sitting_Talking_Loop','Sitting_Exit','Interact','PickUp_Table','Fixing_Kneeling','Push_Loop','Dance_Loop','Chest_Open','Consume','Farm_Harvest','Farm_PlantSeed','Farm_Watering','Idle_FoldArms_Loop','Idle_Lantern_Loop','Idle_No_Loop','Idle_Rail_Loop','Idle_Rail_Call','TreeChopping_Loop','Walk_Carry_Loop','Yes','Idle_Staff_Loop','Walk_Staff_Loop','Idle_Carry_Loop']
+CLIP=['Idle_Loop','Idle_Talking_Loop','Walk_Loop','Walk_Formal_Loop','Jog_Fwd_Loop','Sitting_Enter','Sitting_Idle_Loop','Sitting_Talking_Loop','Sitting_Exit','Interact','PickUp_Table','Fixing_Kneeling','Push_Loop','Dance_Loop','Chest_Open','Consume','Farm_Harvest','Farm_PlantSeed','Farm_Watering','Idle_FoldArms_Loop','Idle_Lantern_Loop','Idle_No_Loop','Idle_Rail_Loop','Idle_Rail_Call','TreeChopping_Loop','Walk_Carry_Loop','Yes','Idle_Staff_Loop','Walk_Staff_Loop','Idle_Carry_Loop']+list(gesti.GESTI)
 def anim():
-    rientra(f); f['nome'] in('rack_woman','net_mender','basket_elder') and gambe_sotto_gonna(f); g=Glb(); jj=g.ossa(RT); g.j['animations']=[]
+    g=Glb(); jj=g.ossa(RT); g.j['animations']=[]
     # una mesh minuscola legata alle ossa: senza skin Godot non crea lo Skeleton3D
     I=np.repeat(np.eye(4,dtype='f4')[None],len(OSSA),0)
     for i in range(len(OSSA)): m=np.eye(4); m[:3,:3]=MR[i].T; m[:3,3]=-MR[i].T@MT[i]; I[i]=m.T
@@ -168,13 +169,28 @@ def anim():
     for b in('pim','uomo','donna'):
         f=pickle.load(open(f'{W}fig/{dict(pim="pim",uomo="boatman",donna="rack_woman")[b]}.pkl','rb'))
         for k,(a,e) in enumerate((('testa','head'),('corpo','body'))): salva_tex(f'{W}base/{b}_{a}_N2.png',f'{OUT}shared/{dict(pim="boy",uomo="man",donna="woman")[b]}_{e}_normal.png',f['UV'],np.where(f['T'],0,1),k)
+def tinte(n):
+    """cambio di volto e vestito: solo le texture, il modello e' quello della figura di partenza"""
+    f=pickle.load(open(f'{W}fig/{n}.pkl','rb')); d=OUT+n+'/'; os.makedirs(d,exist_ok=True); F,UV=orienta_facce(f['P'],f['F'],f['UV'])
+    for a,b in(('testa','head'),('corpo','body')): salva_tex(f'{W}fig/{n}_{a}.png',f'{d}{n}_{b}.jpg',UV,np.where(f['T'],0,1),('testa','corpo').index(a),quality=93,subsampling=0)
+    Image.open(f'{W}fig/{n}_extra.png').save(f'{d}{n}_extra.jpg',quality=93,subsampling=0); print(n,'tinte')
 # correzioni di testa e mani applicate in gioco (design/art/proporzioni.md)
-PROPORZIONI=dict(pim=dict(head_scale=.78),**{n:dict(hand_scale=.85) for n in('boatman','woodcutter','herder','reed_cutter')})
+MANI=('boatman','woodcutter','herder','reed_cutter','smith','headman','sawyer','young_cutter','old_cutter'); TESTA=dict(pim=.78,farm_girl=.80)
+ATTESA=dict(boatman='Idle_Staff',woodcutter='Idle_Staff',herder='Idle_Staff',basket_elder='Idle_Staff',rack_woman='Idle_Carry',reed_cutter='Idle_FoldArms',headman='Idle_Staff',market_woman='Idle_Carry',young_cutter='Idle_Staff')
+ASTA=['Idle_Staff','Walk_Staff']; CESTA=['Idle_Carry','Walk_Carry']
+IN_MANO=dict(boatman=ASTA,woodcutter=ASTA+['TreeChopping'],herder=ASTA,basket_elder=ASTA,rack_woman=CESTA,smith=['Hammer'],headman=ASTA,market_woman=CESTA,dyer=['Stir'],sawyer=['Saw'],young_cutter=ASTA+['TreeChopping'],old_cutter=['Sitting_Whittle'],camp_cook=['Stir'])
+def dati(p='/home/user/GameStudio/src/resources/villagers/villagers.json'):
+    from paesani import TUTTI; from paesani2 import NUOVI,CAMBI; F={}
+    for n in TUTTI+NUOVI:
+        d=json.load(open(f'{W}fig/{n}.json')); d.pop('tool'); d.pop('triangles'); d['idle']=ATTESA.get(n,'Idle'); d['tool_clips']=IN_MANO.get(n,[])
+        if n in ('smith','dyer','sawyer','camp_cook'): d['carry_clips']=['Idle','Walk']
+        if n in MANI: d=dict(hand_scale=.85,**d)
+        if n in TESTA: d=dict(head_scale=TESTA[n],**d)
+        F[n]=d
+    F['pim']['height']=1.25; F['farm_girl']['height']=round(F['farm_girl']['height']-.09,3)      # testa ridotta
+    for n,(da,*_) in CAMBI.items(): F[n]=dict(F[da],model=da)
+    json.dump(dict(settings=dict(blend_time=.25,roughness=.85,specular=.3,lod_distances=[0,14,32,0],outline=dict(color='#4a3021',width=.0022,distance_gain=.0003,max_width=.006,head_factor=.32)),figures=F),open(p,'w'),indent='\t'); print('dati scritti',len(F))
 if __name__=='__main__':
-    for n in sys.argv[1:]: anim() if n=='anim' else figura(n)
-    if len(sys.argv)==1:                             # dati di gioco da fig/*.json
-        idle=dict(boatman='Idle_Staff',woodcutter='Idle_Staff',herder='Idle_Staff',basket_elder='Idle_Staff',rack_woman='Idle_Carry',reed_cutter='Idle_FoldArms'); F={}
-        for n in('pim','boatman','woodcutter','herder','reed_cutter','rack_woman','net_mender','basket_elder'):
-            d=json.load(open(f'{W}fig/{n}.json')); t=d.pop('tool'); d.pop('triangles'); d['idle']=idle.get(n,'Idle'); d['tool_clips']=[] if not t else ['Idle_Carry','Walk_Carry'] if n=='rack_woman' else ['Idle_Staff','Walk_Staff']+(['TreeChopping'] if n=='woodcutter' else []); F[n]=d; d.update(PROPORZIONI.get(n,{}))
-        F['pim']['height']=1.25                      # testa ridotta
-        json.dump(dict(settings=dict(blend_time=.25,roughness=.85,specular=.3,lod_distances=[0,14,32,0],outline=dict(color='#4a3021',width=.0022,distance_gain=.0003,max_width=.006,head_factor=.32)),figures=F),open('/home/user/GameStudio/src/resources/villagers/villagers.json','w'),indent='\t'); print('dati scritti')
+    from paesani2 import CAMBI
+    for n in sys.argv[1:]: anim() if n=='anim' else tinte(n) if n in CAMBI else figura(n)
+    if len(sys.argv)==1: dati()

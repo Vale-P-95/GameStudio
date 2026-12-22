@@ -1,10 +1,11 @@
-## A villager of the lands: one of the eight figures, dressed, animated and
+## A villager of the lands: one of the figures of villagers.json, dressed, animated and
 ## ready to be placed in a level.
 ##
 ## Pick the figure in the inspector (or use `create`), then drive it with
 ## `play`. All figures share one animation library, made for the mannequin
 ## skeleton: only the hips move in space, scaled to each figure's legs, so the
 ## feet do not slide. Move the node at `walk_speed` while a walk plays.
+## A figure with a "model" wears its own colours on the shape of another one.
 ## Numbers come from villagers.json, written by the export of the models
 ## (assets/art/3d/characters/villagers/README.md).
 class_name Villager
@@ -17,6 +18,11 @@ const OUTLINE_SHADER := preload("res://assets/art/shaders/ink_outline.gdshader")
 const PARTS: Array[StringName] = [&"head", &"body", &"extra"]
 const HEAD_BONE := "DEF-head"
 const HAND_BONES: Array[String] = ["DEF-hand.L", "DEF-hand.R"]
+## How far the head turns to follow somebody (degrees, each side and up or down) and how long
+## it takes to turn (s).
+const GLANCE_SIDE := 65.0
+const GLANCE_UP := 25.0
+const GLANCE_TIME := 0.45
 
 static var _file: Dictionary = {}
 static var _clips: AnimationLibrary
@@ -34,6 +40,9 @@ var animator: AnimationPlayer
 
 var _data: Dictionary = {}
 var _settings: Dictionary = {}
+var _glance: LookAtModifier3D
+var _legs: SeatedLegs
+var _glance_fade: Tween
 
 
 ## A villager by name, to add to a level from code.
@@ -55,7 +64,7 @@ func _ready() -> void:
 	_settings = file["settings"]
 	assert(file["figures"].has(String(figure)), "Unknown villager: %s" % figure)
 	_data = file["figures"][String(figure)]
-	var path := "%s%s/%s.glb" % [MODELS, figure, figure]
+	var path := "%s%s/%s.glb" % [MODELS, _shape(), _shape()]
 	model = (load(path) as PackedScene).instantiate() as Node3D
 	model.name = "Model"
 	add_child(model)
@@ -79,8 +88,48 @@ func play(clip: StringName, speed: float = 1.0) -> bool:
 	animator.play(clip, -1.0, speed)
 	var tool := model.find_child("Tool", true, false) as Node3D
 	if tool != null:
-		tool.visible = String(clip) in _data["tool_clips"]
+		# A hammer or a ladle stays in hand between one job and the next.
+		tool.visible = (
+			String(clip) in _data["tool_clips"] or String(clip) in _data.get("carry_clips", [])
+		)
 	return true
+
+
+## The clip to walk with: whoever holds a staff or a basket keeps it in hand.
+func walk_clip() -> StringName:
+	for clip: String in _data["tool_clips"]:
+		if clip.begins_with("Walk"):
+			return StringName(clip)
+	return &"Walk"
+
+
+## The clip of the figure at rest.
+func idle_clip() -> StringName:
+	return StringName(_data["idle"])
+
+
+## Turns the head to follow `target`, within what a neck can do; null looks ahead again.
+func glance(target: Node3D) -> void:
+	if _glance == null:
+		if target == null:
+			return
+		_glance = LookAtModifier3D.new()
+		_glance.name = "Glance"
+		_glance.bone_name = HEAD_BONE
+		_glance.forward_axis = SkeletonModifier3D.BONE_AXIS_PLUS_Z
+		_glance.primary_rotation_axis = Vector3.AXIS_Y
+		_glance.use_angle_limitation = true
+		_glance.symmetry_limitation = true
+		_glance.primary_limit_angle = deg_to_rad(GLANCE_SIDE * 2.0)
+		_glance.secondary_limit_angle = deg_to_rad(GLANCE_UP * 2.0)
+		_glance.influence = 0.0
+		skeleton.add_child(_glance)
+	if target != null:
+		_glance.target_node = _glance.get_path_to(target)
+	if _glance_fade != null:
+		_glance_fade.kill()
+	_glance_fade = create_tween().set_trans(Tween.TRANS_SINE)
+	_glance_fade.tween_property(_glance, "influence", 0.8 if target != null else 0.0, GLANCE_TIME)
 
 
 ## Ground speed, in m/s, at which the walk clips do not slide.
@@ -89,14 +138,32 @@ func walk_speed() -> float:
 
 
 ## Sits on a seat: `top` is the middle of the seat's surface, `facing` the way
-## the villager looks. The feet reach the ground when the seat is as high as
-## `seat_height`.
-func sit(top: Vector3, facing: Vector3, clip: StringName = &"Sitting_Idle") -> void:
+## the villager looks. On a seat higher than `seat_height` the thighs slope down until the
+## feet are `ground` high (world Y); without `ground` they stay up in the air.
+func sit(top: Vector3, facing: Vector3, clip: StringName = &"Sitting_Idle", ground := NAN) -> void:
 	var forward := Vector3(facing.x, 0.0, facing.z).normalized()
 	global_basis = Basis.looking_at(-forward)
-	global_position = top + forward * float(_data["seat_back"])
-	global_position.y = top.y - seat_height()
+	global_position = seat_spot(top, forward)
+	reach_down(0.0 if is_nan(ground) else maxf(global_position.y - ground, 0.0))
 	play(clip)
+
+
+## Where the villager stands to sit on the seat whose surface has its middle in `top`.
+func seat_spot(top: Vector3, forward: Vector3) -> Vector3:
+	var spot := top + forward * float(_data["seat_back"])
+	spot.y = top.y - seat_height()
+	return spot
+
+
+## Lowers the feet of somebody seated by `drop` metres, sloping the thighs; 0 for no change.
+func reach_down(drop: float) -> void:
+	if _legs == null:
+		if drop <= 0.0:
+			return
+		_legs = SeatedLegs.new()
+		_legs.name = "SeatedLegs"
+		skeleton.add_child(_legs)
+	_legs.drop = drop
 
 
 ## Height of a seat, in metres, that keeps both feet on the ground.
@@ -136,6 +203,11 @@ func _keep_tool_size(hand: float) -> void:
 	tool.skin = skin
 
 
+## The figure whose model this one wears.
+func _shape() -> String:
+	return _data.get("model", String(figure))
+
+
 ## Materials, distance versions and outline on the meshes of the model.
 func _dress() -> void:
 	var ranges: Array = _settings["lod_distances"]
@@ -166,7 +238,7 @@ func _material(part: StringName) -> StandardMaterial3D:
 		material.normal_enabled = true
 		var relief := "%sshared/%s_%s_normal.png" % [MODELS, _data["base"], part]
 		if part == &"head" and _data["own_head_normal"]:
-			relief = "%s%s/%s_normal.png" % [MODELS, figure, key]
+			relief = "%s%s/%s_%s_normal.png" % [MODELS, _shape(), _shape(), part]
 		material.normal_texture = load(relief)
 	var ink := ShaderMaterial.new()
 	ink.shader = OUTLINE_SHADER

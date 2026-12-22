@@ -1,0 +1,184 @@
+## The people of the villages: their files are right, they keep off the paths and the places the
+## player needs, and their day goes round without jumps.
+extends GdUnitTestSuite
+
+const LANDS: Array[String] = ["hollow_plains", "cedar_deep"]
+const PEOPLE := "res://src/levels/%s/data/%s_people.json"
+const LAYOUT := "res://src/levels/%s/data/%s_layout.json"
+## Nobody stops closer than this to the middle of a path (m).
+const PATH_CLEAR := 1.5
+## Circles wider than this are whole squares, not places to keep free.
+const WIDE_POI := 20.0
+const STEP := 1.0 / 30.0
+
+
+func _flat_ground(_x: float, _z: float) -> float:
+	return 2.0
+
+
+func _add(person: Dictionary) -> VillagerRoutine:
+	var routine := VillagerRoutine.create(person, _flat_ground)
+	add_child(routine)
+	auto_free(routine)
+	return routine
+
+
+func _person(steps: Array, more := {}) -> Dictionary:
+	var person := {"id": "somebody", "figure": "smith", "steps": steps}
+	person.merge(more)
+	return person
+
+
+func test_files_name_figures_and_clips_that_exist() -> void:
+	var library := auto_free(Villager.create(&"pim")) as Villager
+	add_child(library)
+	for land in LANDS:
+		var data := VillageLife.read(PEOPLE % [land, land])
+		assert_dict(data).is_not_empty()
+		var ids := {}
+		for person: Dictionary in data["people"]:
+			assert_bool(ids.has(person["id"])).is_false()
+			ids[person["id"]] = true
+			assert_array(Array(Villager.figures())).contains([person["figure"]])
+			for step: Dictionary in person["steps"]:
+				var clip: String = step.get("clip", "")
+				var known := clip == "" or library.animator.has_animation(clip)
+				assert_bool(known).override_failure_message(clip).is_true()
+
+
+func test_every_villager_of_a_village_has_a_face_of_their_own() -> void:
+	for land in LANDS:
+		var figures := {}
+		for person: Dictionary in VillageLife.read(PEOPLE % [land, land])["people"]:
+			assert_bool(figures.has(person["figure"])).is_false()
+			figures[person["figure"]] = true
+
+
+func test_nobody_stops_on_a_path_or_where_one_rests() -> void:
+	for land in LANDS:
+		var layout := VillageLife.read(LAYOUT % [land, land])
+		for person: Dictionary in VillageLife.read(PEOPLE % [land, land])["people"]:
+			for step: Dictionary in person["steps"]:
+				if not step.has("at"):
+					continue
+				var at := Vector2(step["at"][0], step["at"][1])
+				var who := "%s %s at %s" % [land, person["id"], at]
+				var gap := _distance_to_paths(at, layout["paths"])
+				assert_float(gap).override_failure_message(who).is_greater(PATH_CLEAR)
+				for poi: Dictionary in layout["pois"]:
+					var reach := float(poi["r"])
+					if not poi["kind"] in ["rest", "arena"] or reach > WIDE_POI:
+						continue
+					var away := at.distance_to(Vector2(poi["x"], poi["z"]))
+					assert_float(away).override_failure_message(who).is_greater(reach)
+
+
+func _distance_to_paths(at: Vector2, paths: Dictionary) -> float:
+	var nearest := INF
+	for key: String in paths:
+		var points: Array = paths[key]["pts"]
+		for i in range(1, points.size()):
+			var from := Vector2(points[i - 1][0], points[i - 1][1])
+			var to := Vector2(points[i][0], points[i][1])
+			nearest = minf(
+				nearest, at.distance_to(Geometry2D.get_closest_point_to_segment(at, from, to))
+			)
+	return nearest
+
+
+func test_walks_to_the_next_place_at_the_pace_of_the_feet() -> void:
+	var steps := [
+		{"clip": "Hammer", "at": [0, 0], "face": [0, 1], "seconds": 1},
+		{"clip": "", "at": [3, 0], "face": [3, 1], "seconds": 1},
+	]
+	var routine := _add(_person(steps))
+	var speed := routine.villager.walk_speed()
+	var before := routine.villager.position
+	var arrived := false
+	for i in 400:
+		routine.advance(STEP, null)
+		var moved := routine.villager.position.distance_to(before)
+		assert_float(moved).is_less_equal(speed * STEP * 1.01)
+		before = routine.villager.position
+		arrived = arrived or (routine.step == 1 and routine.phase == VillagerRoutine.Phase.STAY)
+	assert_bool(arrived).is_true()
+	assert_float(before.y).is_equal_approx(2.0, 0.001)
+
+
+func test_sits_down_and_stands_up_without_jumps() -> void:
+	var steps := [
+		{"clip": "", "at": [0, 2], "face": [0, 3], "seconds": 0.5},
+		{"clip": "Sitting_Idle", "at": [0, 0], "face": [0, 1], "seconds": 1, "sit": 0.45},
+	]
+	var routine := _add(_person(steps))
+	var before := routine.villager.position
+	var highest := 0.0
+	for i in 900:
+		routine.advance(STEP, null)
+		var here := routine.villager.position
+		assert_float(here.distance_to(before)).is_less(0.05)
+		highest = maxf(highest, here.y)
+		before = here
+	assert_float(highest).is_equal_approx(2.45 - routine.villager.seat_height(), 0.001)
+
+
+func test_thighs_slope_until_the_feet_reach_the_floor() -> void:
+	var thigh := Vector3(0.0, -0.02, 0.4)
+	var turned := SeatedLegs.slope(thigh, 0.12) * thigh
+	assert_float(turned.y).is_equal_approx(-0.14, 0.001)
+	assert_float(turned.length()).is_equal_approx(thigh.length(), 0.001)
+	assert_float(turned.z).is_greater(0.0)
+
+
+func test_waits_when_wren_stands_in_front() -> void:
+	var steps := [
+		{"clip": "", "at": [0, 0], "face": [0, 1], "seconds": 0.1},
+		{"clip": "", "at": [0, 8], "face": [0, 9], "seconds": 1},
+	]
+	var routine := _add(_person(steps))
+	var wren := auto_free(Node3D.new()) as Node3D
+	add_child(wren)
+	wren.position = Vector3(0.0, 2.0, 3.0)
+	for i in 400:
+		routine.advance(STEP, wren)
+	assert_float(routine.villager.position.z).is_less(2.6)
+	wren.position.x = 6.0
+	for i in 120:
+		routine.advance(STEP, wren)
+	assert_float(routine.villager.position.z).is_greater(3.5)
+
+
+func test_goes_home_at_night_and_comes_back() -> void:
+	var steps := [{"clip": "", "at": [0, 0], "face": [0, 1], "seconds": 5}]
+	var routine := _add(_person(steps, {"home": [2, 0]}))
+	routine.go_home(true)
+	for i in 200:
+		routine.advance(STEP, null)
+	assert_bool(routine.at_home).is_true()
+	assert_bool(routine.visible).is_false()
+	routine.come_out()
+	for i in 300:
+		routine.advance(STEP, null)
+	assert_bool(routine.visible).is_true()
+	assert_float(routine.villager.position.length()).is_equal_approx(2.0, 0.3)
+
+
+func test_night_is_outside_the_hours() -> void:
+	assert_bool(VillageLife.is_night(5.9, [6, 21])).is_true()
+	assert_bool(VillageLife.is_night(6.0, [6, 21])).is_false()
+	assert_bool(VillageLife.is_night(21.0, [6, 21])).is_true()
+
+
+func test_a_worker_keeps_the_tool_in_hand_between_two_jobs() -> void:
+	var smith := auto_free(Villager.create(&"smith")) as Villager
+	add_child(smith)
+	var hammer := smith.model.find_child("Tool", true, false) as Node3D
+	for clip: StringName in [&"Hammer", &"Idle", &"Walk"]:
+		smith.play(clip)
+		assert_bool(hammer.visible).is_true()
+
+
+func test_a_figure_in_other_clothes_wears_the_shape_of_its_model() -> void:
+	var cartwright := auto_free(Villager.create(&"cartwright")) as Villager
+	add_child(cartwright)
+	assert_str(cartwright.model.scene_file_path).ends_with("woodcutter.glb")
