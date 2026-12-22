@@ -25,6 +25,8 @@ Cause lette nel codice su `90e9a7d0`, **non provate in gioco**:
 
 **Scatti (non pop-in):** Godot 4.4+ precompila le pipeline al caricamento. Restano scatti possibili per override di materiale e per oggetti o effetti creati a metà partita: tenere nella scena un'istanza nascosta di ogni effetto e controllare i monitor "pipeline compilations".
 
+**Fatto il 22/12/2026:** `src/vfx/pipeline_warmup.gd` (autoload) disegna una volta, dietro un breve schermo nero, ogni effetto creato a gioco avviato e accende la SSAO per quei fotogrammi. Misura nella scena `test_range` con Vulkan simulato (llvmpipe, 640×360), contatori `Surface` al primo comparire di ciascun effetto: senza precaricamento 13 compilazioni per gli effetti più 8 per la SSAO, con il precaricamento 0. Non coperti: le maglie vere degli interni e delle creature non presenti al primo caricamento. Non misurato sulla GTX 1660 Super.
+
 ## 2. Antialiasing (riduce lo sfarfallio di foglie e erba)
 
 | Opzione | Costo (doc) | Effetto su foglie alpha scissor | Difetto |
