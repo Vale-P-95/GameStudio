@@ -22,9 +22,9 @@ const PAINTED_PATHS := {"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5,
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
-const DIRT_TINT := Color(1.02, 1.22, 1.55)
-## The slate of the other lands stands in for the pale flagstones until their own texture.
-const STONE_TINT := Color(1.5, 1.2, 0.86)
+const DIRT_TINT := Color(1.38, 1.32, 1.26)
+## The paving is a touch too light for the dusty squares of the concept.
+const STONE_TINT := Color(0.94, 0.92, 0.9)
 const STONE_UV_SCALE := 0.16
 ## Painted ground above this blend (0-1) carries no grass.
 const GRASS_PAINT_LIMIT := 0.6
@@ -56,7 +56,7 @@ func _terrain_layers() -> Array:
 		["dirt", Color("#B5683A")],
 		["gravel", Color("#8C8478")],
 		["furrows", Color("#7A4A30")],
-		["slate", Color("#A89B86")],
+		["paving", Color("#A89B86")],
 	]
 
 

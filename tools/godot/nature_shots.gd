@@ -37,6 +37,8 @@ const VIEWS := {
 	["", Vector3(-150, 0, 610), Vector3(0, 1.8, 0), Vector3(-60, 7, 44), 65.0, "plains_noon"],
 	"piede_roccia":
 	["", Vector3(-206, 0, 640), Vector3(0, 1.7, 0), Vector3(-12, 3, 8), 65.0, "plains_morning"],
+	"piazza":
+	["", Vector3(-300, 0, 92), Vector3(0, 2.2, 0), Vector3(-6, 0.5, -14), 65.0, "plains_noon"],
 	"detriti":
 	["", Vector3(-214, 0, 643), Vector3(9, 1.7, -8), Vector3(-3, 1.5, 2), 65.0, "plains_noon"],
 	"campo":
