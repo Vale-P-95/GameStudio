@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"h_fire_word"
+display_name = "Word of fire"
+damage = 18.0
+poise_damage = 20.0
+knockback = 2.0
+parryable = false
+windup = 0.9
+active = 2.0
+recovery = 1.1
+hitstop = 0.05
+shake = 0.3
+stamina_cost = 0.0
+reach = 22.0
+cooldown = 8.0
+aim_cutoff = 0.8

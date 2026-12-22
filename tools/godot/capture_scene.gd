@@ -6,7 +6,7 @@
 ## <steps> is a comma list of frame:action, e.g. "20:lock_on,40:move_forward".
 ## Actions: lock_on, dodge, attack_light, attack_heavy, block, move_forward,
 ## move_stop, near_creature (puts Wren 6 m in front of the first Creature,
-## facing it), close_creature (same, 2.2 m), yield_creature (Resolve to 0),
+## facing it), close_creature (same, 2.2 m), far_creature (same, 12 m, for giants), yield_creature (Resolve to 0),
 ## interact (holds the formula button), bestiary (opens the book),
 ## sprint, move_left, move_right, jump, course_vault, course_slide, course_ledge,
 ## course_climb (start spots on the traversal course), near_kappa (Wren 4.5 m
@@ -15,7 +15,10 @@
 ## page), map (opens the book on its map page), language_<code> (switches
 ## the game language), presets (opens the comfort preset screen), wren_falls
 ## (Wren's Ink to zero), wren_hurt (Wren loses a quarter of her max Ink),
-## wading (pretends Wren stands in 0.4 m of water, for the wake rings).
+## wading (pretends Wren stands in 0.4 m of water, for the wake rings),
+## next_phase (the first creature drops to its next phase threshold, with
+## a breather cut to 0.1 s so the shot reaches the new moves; breather is the
+## same drop with the breather kept).
 ## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
@@ -92,6 +95,8 @@ func _apply(action: String) -> void:
 			_place_near_creature(6.0)
 		"close_creature":
 			_place_near_creature(2.2)
+		"far_creature":
+			_place_near_creature(12.0)
 		"near_kappa":
 			_place_near_creature(4.5, root.find_child("Kappa", true, false) as Node3D)
 		"bow":
@@ -101,6 +106,20 @@ func _apply(action: String) -> void:
 			if creature != null:
 				var resolve: Object = creature.get("resolve")
 				resolve.call("apply_tale_action", resolve.get("max_resolve"))
+		"next_phase", "breather":
+			var boss := _first_creature()
+			if boss != null:
+				if action == "next_phase" and "breather_time" in boss:
+					boss.set("breather_time", 0.1)
+				var res: Object = boss.get("resolve")
+				var data: Object = boss.get("data")
+				var thresholds: Array = data.get("phase_thresholds")
+				var ratio: float = res.call("ratio")
+				for threshold: float in thresholds:
+					if ratio > threshold:
+						var target_ratio := threshold - 0.005
+						res.call("apply_tale_action", (ratio - target_ratio) * res.get("max_resolve"))
+						break
 		"interact":
 			input.interact_held = true
 		"sprint":
