@@ -17,4 +17,5 @@ head_density = 3.5
 head_frac = 0.18
 lod_ratios = [0.5, 0.2]
 bake_samples = 8
+bake_extrusion = 0.003              # estrusione corta: con quella automatica la pelle finiva sulle ciocche (volto dalla base, 21/12)
 touchups = []
