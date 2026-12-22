@@ -67,6 +67,8 @@ func talk(resource: DialogueResource = null) -> void:
 		return
 	_was_paused = get_tree().paused
 	get_tree().paused = true
+	if station != null:
+		station.hide()
 	balloon = DialogueBalloon.open(self, resource, cue, [{"Slice": state}])
 	balloon.process_mode = Node.PROCESS_MODE_ALWAYS
 	balloon.finished.connect(_on_finished)
@@ -74,4 +76,6 @@ func talk(resource: DialogueResource = null) -> void:
 
 func _on_finished() -> void:
 	get_tree().paused = _was_paused
+	if station != null:
+		station.show()
 	talk_finished.emit(cue)
