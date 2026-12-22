@@ -1,0 +1,21 @@
+"""Anguana: capelli tutti del loro colore dove la base aveva steso pelle sulle ciocche. Le ciocche si riconoscono dalla geometria (pieghe concave).
+Uso: anguana_capelli.py glb in.png out.png"""
+import sys, numpy as np, cv2, trimesh; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; from scipy.spatial import cKDTree
+sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), *[".."] * 5, "tools", "creature_pipeline")); from texel import Texel
+im = cv2.imread(sys.argv[2]).astype(np.float32); t = Texel(sys.argv[1], im.shape[0]); m = t.mesh; P, N = t.P, t.N; c = im[t.yy, t.xx]; o = c.copy(); st = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
+u, inv = np.unique(np.asarray(m.vertices).round(5), axis=0, return_inverse=True); g = trimesh.Trimesh(u, inv.ravel()[m.faces], process=False); a, b = g.face_adjacency.T; ok = g.face_adjacency_convex | (np.degrees(g.face_adjacency_angles) <= 8); nc, l = connected_components(coo_matrix((np.ones(ok.sum()), (a[ok], b[ok])), (len(g.faces),) * 2), directed=False); L = l[t.F]; lum = c.mean(1)
+I = np.nonzero((P[:, 1] > 1.40) & (np.abs(P[:, 0]) < .16))[0]; p, q, li = P[I], c[I], L[I]; ll = lum[I]; sat = q[:, 2] - q[:, 0]; pelle = st(62, 88, ll) * (q[:, 1] < q[:, 2] * .97)
+cn = np.bincount(li, minlength=nc); cp = np.bincount(li, pelle, minlength=nc) / np.maximum(cn, 1); n = np.bincount(l, minlength=nc); viso = max((i for i in np.argsort(-cn)[:25]), key=lambda i: cp[i] * cn[i]); print("volto", viso, cn[viso], cp[viso].round(2), "ciocche", ((cp < .5) & (cn > 1500)).sum())
+fr = (np.abs(p[:, 0]) < .062) & (p[:, 1] > 1.44) & (p[:, 1] < 1.575) & (p[:, 2] > np.quantile(p[:, 2], .97) - .075)
+ciocca = (cp[li] < .5) & (cn[li] > 1500) & (li != viso)                                  # isola quasi tutta scura = capelli
+B = np.random.default_rng(0).permutation(len(I))[:150000]; tr = cKDTree(p[B]); J = np.nonzero(pelle > .02)[0]; _, k = tr.query(p[J], 90, distance_upper_bound=.009, workers=2); val = k < len(B); sc = (((1 - pelle[B])[np.minimum(k, len(B) - 1)] * val).sum(1) / np.maximum(val.sum(1), 1)); voto = np.zeros(len(I)); voto[J] = sc
+occhi = np.min([np.hypot((p[:, 0] - x) / .036, (p[:, 1] - y) / .030) for x, y in ((-.034, 1.528), (.032, 1.528))], 0); lab = np.hypot(p[:, 0] / .03, (p[:, 1] - 1.452) / .014)
+w = np.maximum(ciocca * 1., st(.42, .60, voto)) * pelle * (occhi > 1) * (lab > 1); scuri = np.nonzero((ll < 55) & (ll > 18) & (occhi > 1))[0][::20]; vic = np.median(q[scuri][cKDTree(p[scuri]).query(p, 20, workers=2)[1]], 1); o[I] = q * (1 - w[:, None]) + vic * (.85 + .3 * (ll / 160))[:, None] * w[:, None]; print("ripuliti", (w > .5).sum()); so = st(75, 45, ll) * (np.abs(p[:, 1] - 1.543) < .016) * (occhi < 1.05) * (p[:, 1] > 1.532) * st(.058, .050, np.abs(p[:, 0])); q2 = o[I]; o[I] = q2 * (1 - so[:, None] * .8) + np.array([30, 40, 56], np.float32) * so[:, None] * .8      # sopracciglia castane come nella tavola
+# gradino di tono orizzontale della base a 1,506 m: si misura il salto colonna per colonna, al netto della pendenza, e lo si distribuisce su due centimetri
+x, y = np.abs(p[:, 0]), p[:, 1]; q2 = o[I]; h0 = 1.5061; dav = p[:, 2] > np.quantile(p[:, 2], .97) - .10; fac = (pelle > .8) & dav; gx = np.linspace(-.075, .075, 31); D = []
+for g0 in gx:
+    f = lambda a_, b_: np.median(q2[e], 0) if (e := fac & (np.abs(p[:, 0] - g0) < .004) & (y > h0 + a_) & (y < h0 + b_)).sum() > 15 else np.full(3, np.nan)
+    A4, A2, B2, B4 = f(.0032, .0048), f(.0008, .0020), f(-.0020, -.0008), f(-.0048, -.0032); D.append((A2 - B2) - .5 * ((A4 - A2) / 2.6 + (B2 - B4) / 2.6) * 2.8)
+D = np.array(D); bu = (np.abs(D).max(1) < 26) & (np.abs(gx) < .062); dl = np.stack([np.interp(gx, gx[bu], D[bu, j]) for j in range(3)], 1); dl = (np.roll(dl, 1, 0) + 2 * dl + np.roll(dl, -1, 0)) / 4; print("salti", dl[:, 1].round(0).tolist()); dl = np.stack([np.interp(p[:, 0], gx, dl[:, j]) for j in range(3)], 1)
+k = np.where(y > h0, -.5, .5) * (1 - np.clip(np.abs(y - h0) / .012, 0, 1)) ** 1.5 * pelle * dav; o[I] = q2 + dl * k[:, None]
+im[t.yy, t.xx] = o; cv2.imwrite(sys.argv[3], t.riempi(im).clip(0, 255).astype(np.uint8))
