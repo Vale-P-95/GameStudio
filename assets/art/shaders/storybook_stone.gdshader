@@ -3,6 +3,8 @@
 // Vertex colour (the instance colour of a scatter) tints the stone.
 shader_type spatial;
 
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
 uniform vec3 stone_color : source_color = vec3(0.62, 0.56, 0.50);
 uniform vec3 deep_color : source_color = vec3(0.42, 0.35, 0.34);
 uniform vec3 lichen_color : source_color = vec3(0.72, 0.66, 0.42);
@@ -34,11 +36,15 @@ float noise3(vec3 p) {
 }
 
 void vertex() {
+	v_shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_local = VERTEX + MODEL_MATRIX[3].xyz * 0.37;
 	v_up = vec3(VERTEX.y, NORMAL.y, 0.0);
 }
 
 void fragment() {
+	if (far_cut(FRAGCOORD.xy)) {
+		discard;
+	}
 	float wash = noise3(v_local * 2.1) * 0.6 + noise3(v_local * 6.3) * 0.4;
 	float grain = noise3(v_local * 19.0);
 	vec3 paint = mix(deep_color, stone_color, smoothstep(0.22, 0.62, wash + v_up.y * 0.18));

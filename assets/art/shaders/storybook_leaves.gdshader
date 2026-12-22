@@ -7,6 +7,7 @@ shader_type spatial;
 render_mode cull_disabled, alpha_to_coverage;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
 
 group_uniforms surface;
 uniform sampler2D leaves_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -37,6 +38,7 @@ varying float v_open;
 varying float v_tone;
 
 void vertex() {
+	v_shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_open = COLOR.g;
 	v_tone = COLOR.b;
 	vec3 origin = MODEL_MATRIX[3].xyz;
@@ -48,6 +50,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (far_cut(FRAGCOORD.xy)) {
+		discard;
+	}
 	vec4 tex = texture(leaves_tex, UV);
 	// Sprays seen edge-on give thin lines: they dissolve instead.
 	vec3 face = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));

@@ -62,12 +62,22 @@ func setup(
 	_patches.frequency = 1.0 / float(spec.get("clump_metres", 14.0))
 	var litter: bool = spec.get("litter", false)
 	var paint := litter_material(spec, patches) if litter else make_material(spec, patches)
+	_fade_inside_the_square(paint)
 	for kind in _kinds:
 		if _meshes.has(kind):
 			continue
 		var mesh := LitterMeshes.patch(kind) if litter else GrassMeshes.patch(kind)
 		mesh.surface_set_material(0, paint)
 		_meshes[kind] = mesh
+
+
+## The blades must be gone where the cells end, or the last ones would come and go by squares.
+func _fade_inside_the_square(paint: ShaderMaterial) -> void:
+	if not _spec.has("fade_out"):
+		return
+	var from := float(_spec["fade_out"][0])
+	var to := minf(float(_spec["fade_out"][1]), _reach * _cell)
+	paint.set_shader_parameter("fade_out", Vector2(minf(from, to * 0.8), to))
 
 
 ## Material of the blades with the colours and the distances of `spec`.

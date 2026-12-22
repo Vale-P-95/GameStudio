@@ -1,0 +1,119 @@
+## Keeps far things from jumping into view, for every land and whatever is added later.
+##
+## The engine hides an instance, or a whole MultiMesh cell, at once, measuring from the centre
+## of its box. So a 64 m cell of grass or rocks used to appear as one block, up to 45 m closer
+## than its distance. Here the node lives longer by the radius of its box, and each thing
+## dissolves on its own before its distance: in the shader (`vanish`, far_fade.gdshaderinc) or
+## with the pixel dither of a BaseMaterial3D. Levels of detail keep their switch distances.
+class_name DrawDistance
+extends Node
+
+## Ranges under this end are left alone: they belong to interiors and hand-held things (m).
+const SMALLEST_END := 30.0
+## Every vanishing distance is pushed this much further than the data asks.
+const FARTHER := 1.15
+## A thing starts to dissolve at this share of its vanishing distance.
+const FADE_FROM := 0.82
+const DONE := &"draw_distance_done"
+
+## Dithered copies of the plain materials, by material and distance.
+var _faded: Dictionary[String, BaseMaterial3D] = {}
+
+
+func _ready() -> void:
+	var land := get_parent()
+	for node in land.find_children("*", "GeometryInstance3D", true, false):
+		soften(node as GeometryInstance3D)
+	get_tree().node_added.connect(_on_node_added)
+
+
+func _on_node_added(node: Node) -> void:
+	# Deferred: whoever adds a node may still set its ranges.
+	if node is GeometryInstance3D and get_parent().is_ancestor_of(node):
+		soften.call_deferred(node)
+
+
+## Softens the far end of one instance. Safe to call twice.
+func soften(node: GeometryInstance3D) -> void:
+	if not is_instance_valid(node) or node.has_meta(DONE):
+		return
+	var end := node.visibility_range_end
+	# Cards with their own alpha fade (mist, shafts) and level switches are not touched.
+	if (
+		end < SMALLEST_END
+		or node.visibility_range_fade_mode != GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+		or _is_level_switch(node, end)
+	):
+		return
+	node.set_meta(DONE, true)
+	var vanish := end * FARTHER
+	var radius := 0.0
+	if node is MultiMeshInstance3D:
+		var box := node.custom_aabb if node.custom_aabb.has_volume() else node.get_aabb()
+		var size := box.size
+		radius = Vector2(size.x, size.z).length() * 0.5
+	node.visibility_range_end = vanish + radius
+	node.set_instance_shader_parameter(&"vanish", Vector2(vanish * FADE_FROM, vanish))
+	_dither(node, vanish)
+
+
+## True when a sibling takes over where this one ends: a swap of levels, not a disappearance.
+func _is_level_switch(node: GeometryInstance3D, end: float) -> bool:
+	for other in node.get_parent().get_children():
+		var next := other as GeometryInstance3D
+		if next != null and next != node and is_equal_approx(next.visibility_range_begin, end):
+			return true
+	return false
+
+
+## Plain materials cannot read `vanish`: the node gets copies that dither with distance.
+func _dither(node: GeometryInstance3D, vanish: float) -> void:
+	if node is MeshInstance3D:
+		var single := node as MeshInstance3D
+		if single.mesh == null:
+			return
+		if single.material_override == null:
+			for i in single.mesh.get_surface_count():
+				var faded := _faded_copy(single.get_active_material(i), vanish)
+				if faded != null:
+					single.set_surface_override_material(i, faded)
+			return
+	var whole := _faded_copy(node.material_override, vanish)
+	if whole != null:
+		node.material_override = whole
+	elif node is MultiMeshInstance3D and node.material_override == null:
+		_dither_multimesh(node as MultiMeshInstance3D, vanish)
+
+
+## A MultiMesh has no override per surface: its mesh is copied once per distance.
+func _dither_multimesh(node: MultiMeshInstance3D, vanish: float) -> void:
+	var mesh := node.multimesh.mesh
+	if mesh == null:
+		return
+	var copy: Mesh = null
+	for i in mesh.get_surface_count():
+		var faded := _faded_copy(mesh.surface_get_material(i), vanish)
+		if faded == null:
+			continue
+		if copy == null:
+			copy = mesh.duplicate() as Mesh
+		copy.surface_set_material(i, faded)
+	if copy != null:
+		node.multimesh.mesh = copy
+
+
+## Null when the material cannot or need not dither.
+func _faded_copy(material: Material, vanish: float) -> BaseMaterial3D:
+	var paint := material as BaseMaterial3D
+	if paint == null or paint.distance_fade_mode != BaseMaterial3D.DISTANCE_FADE_DISABLED:
+		return null
+	var step := snappedf(vanish, 10.0)
+	var key := "%d|%d" % [paint.get_instance_id(), int(step)]
+	if not _faded.has(key):
+		var copy := paint.duplicate() as BaseMaterial3D
+		copy.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
+		# A minimum beyond the maximum turns the fade around: near is whole, far is gone.
+		copy.distance_fade_min_distance = step
+		copy.distance_fade_max_distance = step * FADE_FROM
+		_faded[key] = copy
+	return _faded[key]

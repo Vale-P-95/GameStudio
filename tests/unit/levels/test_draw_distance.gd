@@ -1,0 +1,78 @@
+## DrawDistance: far things live longer by the radius of their box and dissolve on their own.
+extends GdUnitTestSuite
+
+var _land: Node3D
+var _softener: DrawDistance
+
+
+func before_test() -> void:
+	_land = auto_free(Node3D.new())
+	add_child(_land)
+	_softener = DrawDistance.new()
+	_land.add_child(_softener)
+
+
+func test_single_thing_is_pushed_further_and_dithers() -> void:
+	var rock := _box(100.0)
+	var paint := StandardMaterial3D.new()
+	rock.material_override = paint
+	_land.add_child(rock)
+	_softener.soften(rock)
+	var vanish := 100.0 * DrawDistance.FARTHER
+	assert_float(rock.visibility_range_end).is_equal_approx(vanish, 0.01)
+	var faded := rock.material_override as BaseMaterial3D
+	assert_int(faded.distance_fade_mode).is_equal(BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER)
+	assert_float(faded.distance_fade_min_distance).is_greater(faded.distance_fade_max_distance)
+	assert_int(paint.distance_fade_mode).is_equal(BaseMaterial3D.DISTANCE_FADE_DISABLED)
+
+
+func test_softening_twice_changes_nothing() -> void:
+	var rock := _box(100.0)
+	_land.add_child(rock)
+	_softener.soften(rock)
+	var once := rock.visibility_range_end
+	_softener.soften(rock)
+	assert_float(rock.visibility_range_end).is_equal(once)
+
+
+func test_cell_lives_longer_by_the_radius_of_its_box() -> void:
+	var cell := MultiMeshInstance3D.new()
+	cell.multimesh = MultiMesh.new()
+	cell.custom_aabb = AABB(Vector3(-30.0, 0.0, -40.0), Vector3(60.0, 1.0, 80.0))
+	cell.visibility_range_end = 100.0
+	_land.add_child(cell)
+	_softener.soften(cell)
+	assert_float(cell.visibility_range_end).is_equal_approx(
+		100.0 * DrawDistance.FARTHER + 50.0, 0.01
+	)
+
+
+func test_level_switches_keep_their_distance() -> void:
+	var near := _box(45.0)
+	var far := _box(900.0)
+	far.visibility_range_begin = 45.0
+	_land.add_child(near)
+	_land.add_child(far)
+	_softener.soften(near)
+	_softener.soften(far)
+	assert_float(near.visibility_range_end).is_equal(45.0)
+	assert_float(far.visibility_range_end).is_greater(900.0)
+
+
+func test_short_ranges_and_alpha_fades_are_left_alone() -> void:
+	var door := _box(20.0)
+	var card := _box(260.0)
+	card.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	_land.add_child(door)
+	_land.add_child(card)
+	_softener.soften(door)
+	_softener.soften(card)
+	assert_float(door.visibility_range_end).is_equal(20.0)
+	assert_float(card.visibility_range_end).is_equal(260.0)
+
+
+func _box(end: float) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	node.mesh = BoxMesh.new()
+	node.visibility_range_end = end
+	return node

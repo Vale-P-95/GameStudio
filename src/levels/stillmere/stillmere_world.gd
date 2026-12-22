@@ -149,6 +149,7 @@ func _ready() -> void:
 		apply_preset(start_preset)
 	_build_atmosphere()
 	add_child(StillmereDetails.create(layout, height_at))
+	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
 

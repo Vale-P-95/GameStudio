@@ -218,19 +218,17 @@ func _load() -> bool:
 	return true
 
 
-## Four cascades with blended seams: sharp near Wren, long across the valley.
+## Four cascades with blended seams: sharp near Wren, long across the valley. Without the
+## blend the border between two cascades sweeps over the ground as a band while Wren walks.
 func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_blend_splits = false
+	sun.directional_shadow_blend_splits = true
 	# A short first cascade: crisp shadows of leaves and feet around Wren.
-	sun.directional_shadow_split_1 = 0.06
-	sun.directional_shadow_split_2 = 0.18
-	sun.directional_shadow_split_3 = 0.45
-	sun.directional_shadow_max_distance = 190.0
-	sun.directional_shadow_fade_start = 0.85
 	sun.directional_shadow_split_1 = 0.07
 	sun.directional_shadow_split_2 = 0.18
 	sun.directional_shadow_split_3 = 0.45
+	sun.directional_shadow_max_distance = 190.0
+	sun.directional_shadow_fade_start = 0.8
 	sun.shadow_normal_bias = 1.6
 
 

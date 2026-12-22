@@ -5,6 +5,7 @@
 shader_type spatial;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
 
 group_uniforms surface;
 uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -39,6 +40,7 @@ varying vec3 v_world;
 varying vec3 v_up;
 
 void vertex() {
+	v_shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_up = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	vec3 offset = wind_offset(MODEL_MATRIX[3].xyz, v_world, COLOR.r, sway_amplitude, TIME);
@@ -55,6 +57,9 @@ float tuft_noise(vec2 p) {
 }
 
 void fragment() {
+	if (far_cut(FRAGCOORD.xy)) {
+		discard;
+	}
 	vec3 paint = texture(bark_tex, UV).rgb * bark_tint;
 	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
 	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
