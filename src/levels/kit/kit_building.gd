@@ -62,6 +62,7 @@ func _add_levels(holder: Node3D, piece: String, folder: String, reach: float, st
 func _add_body(piece: String, layer: int) -> void:
 	var body := StaticBody3D.new()
 	body.name = "Body"
+	body.set_meta(&"floor", piece)
 	body.collision_layer = layer
 	add_child(body)
 	for pair: Array in KitLibrary.shapes(piece):
