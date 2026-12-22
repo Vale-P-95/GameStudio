@@ -33,7 +33,7 @@ Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anc
 | Parata | passa 1 e 4 (posa di guardia da `Punch_Enter`) |
 | Schivata e rotolata | passa 1; l'avambraccio gira fino a circa 90° nel primo istante, vicino al limite |
 | Corsa, scatto e arresto | passa 1 e 5 |
-| Asta e fionda | guardate da vicino, nessuno scatto visibile; la scia dell'asta è molto ampia |
+| Asta e fionda | guardate da vicino, nessuno scatto visibile; la scia dell'asta è accorciata e segue l'arco (controllata con i test, da rivedere in filmato) |
 
 Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e capelli; le aggiunge il thread del modello, poi vanno collegate alle molle (`cloth_rig.gd`). Creature: con le sessioni che le animano.
 
