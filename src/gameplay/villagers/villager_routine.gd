@@ -12,8 +12,9 @@
 ##   "sit"      height of the seat over the ground (m): `at` is the middle of the seat
 ##   "glance"   false when the gesture keeps the eyes on the work
 ## A person can have "y" (height of a floor that is not the terrain), "home" (door, [x, z]),
-## "home_via" (points on the way there), "start" (index of the first step), "walk" and "idle"
-## (clips in place of the ones of the figure, for those who leave their tool at home).
+## "home_via" (points on the way there; a step can have its own), "start" (index of the first
+## step), "walk" and "idle" (clips in place of the ones of the figure, for those who leave their
+## tool at home).
 class_name VillagerRoutine
 extends Node3D
 
@@ -44,6 +45,7 @@ var _left := 0.0
 var _pause := 0.0
 var _pace := 0.0
 var _looking := false
+var _called := false
 var _going_home := false
 var _seated := false
 var _change := 0.0
@@ -85,6 +87,10 @@ func advance(delta: float, wren: Node3D) -> void:
 	if at_home:
 		return
 	_look(wren)
+	if _called and phase in [Phase.TURN, Phase.STAY]:
+		_called = false
+		_going_home = true
+		_leave(_way_home(step), _point(person["home"]))
 	match phase:
 		Phase.WALK:
 			_walk(delta, wren)
@@ -102,15 +108,16 @@ func advance(delta: float, wren: Node3D) -> void:
 func go_home(seen: bool) -> void:
 	if at_home or _going_home or not person.has("home"):
 		return
-	_going_home = true
-	if seen:
-		_leave(person.get("home_via", []), _point(person["home"]))
-	else:
+	# Whoever is walking gets to their place first: the way home is known only from there.
+	_called = seen
+	if not seen:
 		_enter()
 
 
-## Morning: the villager comes out of the door and takes up the first step.
+## Morning: the villager comes out of the door and takes up the first step, by the same way
+## they go home from there.
 func come_out() -> void:
+	_called = false
 	if not at_home and not _going_home:
 		return
 	at_home = false
@@ -118,7 +125,13 @@ func come_out() -> void:
 	show()
 	_body_on(true)
 	step = 0
-	_go_to_step()
+	var way := _way_home(0).duplicate()
+	way.reverse()
+	_go_to_step(way)
+
+
+func _way_home(from: int) -> Array:
+	return steps()[from].get("home_via", person.get("home_via", []))
 
 
 func _enter() -> void:
@@ -144,7 +157,8 @@ func _stay(delta: float) -> void:
 		_go_to_step()
 
 
-func _go_to_step() -> void:
+## `via` in place of the points of the step, for those who come from home.
+func _go_to_step(via: Array = current().get("via", [])) -> void:
 	var next := current()
 	if not next.has("at"):
 		phase = Phase.STAY if _seated else Phase.TURN
@@ -157,7 +171,7 @@ func _go_to_step() -> void:
 	if goal.distance_to(_flat(villager.position)) < REACHED * 2.0:
 		phase = Phase.TURN
 		return
-	_leave(next.get("via", []), goal)
+	_leave(via, goal)
 
 
 ## Sets out, after standing up if they were seated.

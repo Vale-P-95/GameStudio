@@ -163,6 +163,24 @@ func test_goes_home_at_night_and_comes_back() -> void:
 	assert_float(routine.villager.position.length()).is_equal_approx(2.0, 0.3)
 
 
+func test_night_finds_them_on_the_way_and_they_still_go_by_their_own_road() -> void:
+	var steps := [
+		{"clip": "", "at": [0, 0], "face": [0, 1], "seconds": 1},
+		{"clip": "", "at": [3, 0], "face": [0, 1], "seconds": 5, "home_via": [[3, 2]]},
+	]
+	var routine := _add(_person(steps, {"home": [0, 2]}))
+	while routine.phase != VillagerRoutine.Phase.WALK:
+		routine.advance(STEP, null)
+	routine.go_home(true)
+	var farthest := 0.0
+	for i in 400:
+		routine.advance(STEP, null)
+		farthest = maxf(farthest, minf(routine.villager.position.x, routine.villager.position.z))
+	assert_bool(routine.at_home).is_true()
+	# Straight home they would cut the corner and never be far along both axes.
+	assert_float(farthest).is_greater(1.6)
+
+
 func test_night_is_outside_the_hours() -> void:
 	assert_bool(VillageLife.is_night(5.9, [6, 21])).is_true()
 	assert_bool(VillageLife.is_night(6.0, [6, 21])).is_false()

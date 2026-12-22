@@ -35,7 +35,7 @@ Cinque cambi di volto e vestito (`model` in villagers.json): solo texture nuove,
 
 `VillageLife` (`src/gameplay/villagers/village_life.gd`) legge `src/levels/<terra>/data/<terra>_people.json` e muove i paesani; ogni persona è un `VillagerRoutine`, che spiega in testa al file tutte le voci del JSON. Per aggiungere qualcuno basta una voce nuova: chi è, dove sta, che gesto fa e per quanto. Chi è lontano più di `active_distance` si ferma, oltre `visible_to` sparisce; dopo le 21 rientra in casa chi ha `home`.
 
-Per guardarli e controllarli nel livello vero: `tools/godot/village_life_shots.tscn` (modo `check`: urti e piedi staccati da terra; `people`, `strip`, `views`, `night`: immagini).
+Per guardarli e controllarli nel livello vero: `tools/godot/village_life_shots.tscn` (modo `check`: urti e piedi staccati da terra, di giorno e nel tragitto tra casa e lavoro; `people`, `strip`, `views`, `night`: immagini).
 
 Il banco da sega di Cedar Deep (`../../environments/cedar_deep/sawbuck/`) è fatto da `scripts/cavalletto.py`.
 

@@ -4,7 +4,8 @@
 ## Usage: godot --path . --rendering-driver opengl3 \
 ##   res://tools/godot/village_life_shots.tscn -- <land> <out_dir> [mode] [ids]
 ## <land> is hollow_plains or cedar_deep. Modes:
-##   "check" (default) four minutes pass: what a person bumps into, feet off the floor;
+##   "check" (default) four minutes pass, then they go home from each step: what a person
+##   bumps into, feet off the floor, steps they never get home from ("lost");
 ##   "people" each person at each step of their day;
 ##   "strip" six frames of some people (ids with commas), a quarter of a second apart;
 ##   "views" the squares; "night" the same views while the people go home.
@@ -30,6 +31,8 @@ const VIEWS := {
 const SIDES: Array[float] = [0.9, -0.9, 1.4, -1.4, 0.4, -0.4]
 const STEP := 0.1
 const WATCHED := 240.0
+## Longest walk to the door (s).
+const WAY_HOME := 120.0
 ## Knees to head: the ground and low stones do not count.
 const PROBE := Vector2(0.2, 1.0)
 const PROBE_HEIGHT := 1.0
@@ -116,18 +119,47 @@ func _check() -> void:
 		var gap := 0.0
 		for i in roundi(WATCHED / STEP):
 			_move(routine, STEP)
-			var at := routine.villager.global_position
-			query.transform.origin = at + Vector3.UP * PROBE_HEIGHT
-			for hit: Dictionary in space.intersect_shape(query, 4):
-				var key := "%s step %d" % [(hit["collider"] as Node).name, routine.step]
-				if not found.has(key):
-					found[key] = Vector2(at.x, at.z).snappedf(0.1)
-			var ray := PhysicsRayQueryParameters3D.create(at + Vector3.UP, at + Vector3.DOWN)
-			ray.exclude = bodies
-			var floor_hit := space.intersect_ray(ray)
-			if not floor_hit.is_empty() and not routine.current().has("sit"):
-				gap = maxf(gap, absf(at.y - (floor_hit["position"] as Vector3).y))
-		print("CHECK %s: floor gap %.3f, touches %s" % [routine.name, gap, found])
+			gap = maxf(gap, _probe(routine, space, query, "step %d" % routine.step, found))
+		var lost := []
+		if routine.person.has("home"):
+			for i in routine.steps().size():
+				while routine.step != i or routine.phase != VillagerRoutine.Phase.STAY:
+					_move(routine, STEP)
+					gap = maxf(gap, _probe(routine, space, query, "from home", found))
+				routine.go_home(true)
+				var left := WAY_HOME
+				while not routine.at_home and left > 0.0:
+					_move(routine, STEP)
+					left -= STEP
+					if not routine.at_home:
+						var way := "home from %d" % i
+						gap = maxf(gap, _probe(routine, space, query, way, found))
+				if not routine.at_home:
+					lost.append(i)
+				routine.come_out()
+		print("CHECK %s: floor gap %.3f, touches %s, lost %s" % [routine.name, gap, found, lost])
+
+
+## Adds to `found` what the person bumps into here; returns how far the feet are off the floor.
+func _probe(
+	routine: VillagerRoutine,
+	space: PhysicsDirectSpaceState3D,
+	query: PhysicsShapeQueryParameters3D,
+	moment: String,
+	found: Dictionary
+) -> float:
+	var at := routine.villager.global_position
+	query.transform.origin = at + Vector3.UP * PROBE_HEIGHT
+	for hit: Dictionary in space.intersect_shape(query, 4):
+		var key := "%s %s" % [(hit["collider"] as Node).name, moment]
+		if not found.has(key):
+			found[key] = Vector2(at.x, at.z).snappedf(0.1)
+	var ray := PhysicsRayQueryParameters3D.create(at + Vector3.UP, at + Vector3.DOWN)
+	ray.exclude = query.exclude
+	var floor_hit := space.intersect_ray(ray)
+	if floor_hit.is_empty() or routine.current().has("sit"):
+		return 0.0
+	return absf(at.y - (floor_hit["position"] as Vector3).y)
 
 
 func _people(out_dir: String, only: String) -> void:
