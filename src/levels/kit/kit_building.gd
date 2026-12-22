@@ -69,6 +69,7 @@ func _add_body(piece: String, layer: int) -> void:
 		collider.shape = pair[0]
 		collider.transform = pair[1]
 		body.add_child(collider)
+	KitExtras.add(body, piece)
 
 
 func _add_door(piece: String, door: Dictionary, open: bool) -> void:

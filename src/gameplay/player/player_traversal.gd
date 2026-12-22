@@ -18,6 +18,12 @@ var _slide_dir := Vector3.FORWARD
 var _slide_start_speed := 0.0
 var _climb_normal := Vector3.BACK
 var _climb_time := 0.0
+var _ladder: KitLadder
+var _ladder_height := 0.0
+var _ladder_floor := 0.0
+## True from a step down onto a ladder until the stick is let go: the push that walked
+## Wren to the edge must not send her straight back up.
+var _ladder_stick_held := false
 
 
 func _init(player: Player) -> void:
@@ -26,6 +32,12 @@ func _init(player: Player) -> void:
 
 ## Starts a vault, ledge grab or climb if the way ahead allows one.
 func try_start(dir: Vector3, on_floor: bool) -> bool:
+	var moving := dir.length_squared() > 0.01
+	var ladder := moving and on_floor and _try_ladder(dir)
+	return ladder or _try_obstacle(dir, on_floor)
+
+
+func _try_obstacle(dir: Vector3, on_floor: bool) -> bool:
 	var moving := dir.length_squared() > 0.01
 	var wants_ledge := p._jump_buffer_left > 0.0
 	if not moving and not wants_ledge:
@@ -187,6 +199,68 @@ func set_body_height(height: float) -> void:
 	p.body_shape.position.y = height * 0.5
 
 
+## False while a move drives the body itself: vault, ledge and ladders.
+func moves_by_physics() -> bool:
+	if p.state != Player.State.CLIMB:
+		_ladder = null
+	return p.state != Player.State.VAULT and p.state != Player.State.LEDGE and _ladder == null
+
+
+func on_ladder() -> bool:
+	return _ladder != null
+
+
+func _try_ladder(dir: Vector3) -> bool:
+	for node in p.get_tree().get_nodes_in_group(KitLadder.GROUP):
+		var ladder := node as KitLadder
+		var below := ladder.grabbed_from_below(p.global_position, dir)
+		if below or ladder.grabbed_from_above(p.global_position, dir):
+			_start_ladder(ladder, not below)
+			return true
+	return false
+
+
+func _start_ladder(ladder: KitLadder, from_above: bool) -> void:
+	_ladder = ladder
+	_ladder_stick_held = from_above
+	_ladder_floor = ground_height(ladder.hold_at(ladder.foot.y), ladder.foot.y + 1.2, ladder.foot.y)
+	_ladder_height = ladder.top.y - 0.35 if from_above else p.global_position.y + 0.1
+	p.visual.rotation.y = MovementMath.yaw_of(-ladder.normal)
+	p.velocity = Vector3.ZERO
+	p._set_state(Player.State.CLIMB)
+
+
+func _process_ladder(delta: float) -> void:
+	var climb := -p.input.move.y
+	if _ladder_stick_held:
+		if p.input.move.length() < 0.2:
+			_ladder_stick_held = false
+		else:
+			climb = -absf(climb)
+	if p.input.jump_pressed or p.input.dodge_pressed:
+		p.velocity = _ladder.normal * p.stats.climb_jump_back
+		p._set_state(Player.State.MOVE)
+		return
+	_ladder_height = clampf(
+		_ladder_height + climb * p.stats.ladder_speed * delta, _ladder_floor, _ladder.top.y
+	)
+	var before := p.global_position
+	p.global_position = before.move_toward(
+		_ladder.hold_at(_ladder_height), p.stats.ladder_speed * 3.0 * delta
+	)
+	# Read by the climbing animation.
+	p.velocity = Vector3.UP * climb * p.stats.ladder_speed
+	p._air_peak_y = p.global_position.y
+	if climb > 0.0 and _ladder_height >= _ladder.top.y - 0.01:
+		var off := _ladder.exit
+		_ladder = null
+		_start_path(off + Vector3.UP * 0.02, 0.0, p.stats.ledge_time, Vector3.ZERO)
+		p._set_state(Player.State.LEDGE)
+	elif climb < 0.0 and _ladder_height <= _ladder_floor + 0.01:
+		p.velocity = Vector3.ZERO
+		p._set_state(Player.State.MOVE)
+
+
 ## Mossa 10: climbs on surfaces marked for it (I-52).
 func start_climb(obstacle: TraversalProbe.Obstacle) -> void:
 	_climb_normal = obstacle.normal
@@ -197,6 +271,9 @@ func start_climb(obstacle: TraversalProbe.Obstacle) -> void:
 
 
 func process_climb(delta: float) -> void:
+	if _ladder != null:
+		_process_ladder(delta)
+		return
 	_climb_time += delta
 	if is_resting_on_hold():
 		p.grip = minf(p.grip + p.stats.climb_grip_regen * delta, p.stats.climb_grip)

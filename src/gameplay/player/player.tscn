@@ -79,6 +79,7 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_player")
 stats = ExtResource("2_stats")
+floor_snap_length = 0.35
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
