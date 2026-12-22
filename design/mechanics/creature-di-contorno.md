@@ -106,7 +106,7 @@ Regole di partenza, da provare nel prototipo:
 
 **Ordine dei lotti** (scelta di Valerio, 22 dicembre):
 
-1. **Leprecauno e fate**, circa 47 crediti. Schede complete in [schede-dettaglio/stillmere.md](../bestiary/schede-dettaglio/stillmere.md).
+1. **Leprecauno e fate**, circa 47 crediti. Fatte. Schede complete: [Leprecauno](../bestiary/schede-dettaglio/villaggi-notte.md), [Fate](../bestiary/schede-dettaglio/stillmere.md).
 2. Il resto si decide dopo aver visto il primo lotto, ciascuno con un sì sulla spesa.
 
 | Voce | Modelli | Crediti Higgsfield (stima) |
@@ -124,6 +124,6 @@ Lavoro: scheletri condivisi per quadrupedi e uccelli, 4-6 animazioni per creatur
 ## 8. Da allineare
 
 - Trama: eccezione delle nidiate nella bibbia narrativa.
-- Bestiario: righe brevi delle nidiate e degli animali; immagini di leprecauno e fata quando pronte.
+- Bestiario: righe brevi delle nidiate e degli animali.
 - Livelli: zone di comparsa (Stillmere, Hollow Plains).
 - Meccaniche e armi: nuovi materiali e dati degli incontri.
