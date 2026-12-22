@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_nmtcm"]
+
+[resource]
+script = ExtResource("1_nmtcm")
+id = &"shortbow_quick"
+display_name = "Quick arrow"
+damage = 0.8
+poise_damage = 0.6
+knockback = 0.5
+windup = 0.3
+active = 0.05
+recovery = 0.35
+hitstop = 0.02
+shake = 0.05
+stamina_cost = 1.0
+reach = 40.0
+ranged = true

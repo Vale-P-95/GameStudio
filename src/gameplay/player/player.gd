@@ -77,6 +77,8 @@ var belt: QuickToolBelt
 var pouch: SlingPouch
 ## Uses the belt's tools (mosse 28-31).
 var tools := PlayerTools.new(self)
+## Aims and shoots the sling or the bow (mosse 20-21).
+var shooter := PlayerShooter.new(self)
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _coyote_left := 0.0
@@ -103,11 +105,6 @@ var _charge_held := 0.0
 var _charge_level := 0
 var _dodge_attack_left := 0.0
 var _sweep_queued := false
-var _sling_attack: AttackData
-var _sling_aimed: AttackData
-var _sling_quick := false
-var _sling_fired := false
-var _sling_reload_left := 0.0
 var _attack: AttackData
 var _combo_index := 0
 var _queued := Queued.NONE
@@ -194,7 +191,7 @@ func _physics_process(delta: float) -> void:
 	if state != State.DEAD:
 		_handle_lock_on()
 		if input.sling_ammo_pressed:
-			pouch.cycle()
+			shooter.pouch().cycle()
 	match state:
 		State.MOVE:
 			_process_move(delta)
@@ -223,7 +220,7 @@ func _physics_process(delta: float) -> void:
 		State.LAND_HARD:
 			traversal.process_hard_landing(delta)
 		State.AIM:
-			_process_aim(delta)
+			shooter.process(delta)
 		State.TOOL:
 			tools.process(delta)
 		State.BOW:
@@ -260,10 +257,7 @@ func equip(index: int) -> void:
 	_dodge_attack = _build_optional(weapon, family.dodge_move, _light_attacks[0])
 	_counter_attack = _build_optional(weapon, family.counter_move, null)
 	_page_strike = _build_optional(weapon, family.page_strike_move, null)
-	if stats.ranged_weapon != null:
-		var ranged := stats.ranged_weapon
-		_sling_attack = ranged.build_attack(ranged.family.light_moves[0])
-		_sling_aimed = ranged.build_attack(ranged.family.heavy_move)
+	shooter.equip(weapon)
 	if trail != null:
 		trail.fit(weapon.get_trail_span())
 	weapon_changed.emit(weapon)
@@ -424,6 +418,8 @@ func _process_move(delta: float) -> void:
 		traversal.start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
+	elif shooter.wants_to_start():
+		shooter.start()
 	elif input.skill_slot >= 0:
 		_use_skill(input.skill_slot)
 	elif input.attack_light_pressed and _page_strike != null and _stunned_near() != null:
@@ -443,11 +439,6 @@ func _process_move(delta: float) -> void:
 		bowed.emit()
 	elif input.tool_pressed >= 0 and belt.can_use(input.tool_pressed):
 		tools.start(input.tool_pressed)
-	elif input.sling_pressed and _sling_attack != null:
-		_sling_quick = false
-		_sling_fired = false
-		_sling_reload_left = 0.0
-		_set_state(State.AIM)
 	elif input.passage_pressed and passage_caster != null:
 		passage_caster.try_cast()
 	elif input.interact_held and formula_candidate() != null:
@@ -746,76 +737,14 @@ func _process_dead(delta: float) -> void:
 		_veil.sweep(respawn)
 
 
-## Sling (piano del moveset, mosse 20-21). A tap throws a quick stone that
-## breaks long creature windups; holding aims over the shoulder, and each
-## light press throws a shot charged by how long Wren has aimed.
-func _process_aim(delta: float) -> void:
-	_sling_reload_left = maxf(_sling_reload_left - delta, 0.0)
-	if not _sling_quick and not input.sling_held and _state_time < stats.sling_tap_time:
-		_sling_quick = true
-	if _sling_quick:
-		velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
-		if not _sling_fired and _state_time >= _sling_attack.windup:
-			_sling_fired = _throw_sling(_sling_attack, 0.0)
-		if _state_time >= _sling_attack.windup + _sling_attack.recovery:
-			_set_state(State.MOVE)
-		return
-	if not input.sling_held:
-		_set_state(State.MOVE)
-		return
-	var dir := MovementMath.camera_relative(input.move, camera_yaw)
-	var speed := stats.walk_speed * stats.sling_aim_walk
-	velocity = MovementMath.approach(velocity, dir * speed, stats.acceleration, delta)
-	visual.rotation.y = MovementMath.yaw_of(_aim_direction())
-	if input.dodge_pressed and _dodge_cooldown_left <= 0.0:
-		_try_dodge(dir)
-	elif input.attack_light_pressed and _sling_reload_left <= 0.0:
-		_throw_sling(_sling_aimed, sling_charge())
-		_sling_reload_left = stats.sling_reload_time
-
-
-## Aim charge 0-1: time spent aiming past the tap, over `sling_charge_time`.
+## Aim charge 0-1 of the sling or the bow.
 func sling_charge() -> float:
-	if state != State.AIM or _sling_quick:
-		return 0.0
-	var held := _state_time - stats.sling_tap_time
-	return clampf(held / maxf(stats.sling_charge_time, 0.01), 0.0, 1.0)
+	return shooter.charge()
 
 
-## True while Wren aims the sling over the shoulder.
+## True while Wren aims over the shoulder.
 func is_aiming() -> bool:
-	return state == State.AIM and not _sling_quick and _state_time >= stats.sling_tap_time
-
-
-func _aim_direction() -> Vector3:
-	var aim := camera_rig.forward() if camera_rig != null else facing()
-	if lock_on.is_locked():
-		aim = lock_on.target_point() - global_position
-	aim.y = 0.0
-	return aim.normalized() if aim.length_squared() > 0.0001 else facing()
-
-
-func _throw_sling(attack: AttackData, charge: float) -> bool:
-	if attack == null or not stamina.spend(attack.stamina_cost):
-		return false
-	var origin := global_position + Vector3.UP * 1.4 + facing() * 0.5
-	var aim := _aim_direction()
-	var speed := stats.sling_projectile_speed * lerpf(1.0, stats.sling_charged_speed, charge)
-	if is_aiming() and camera_rig != null:
-		# Aimed shot: toward the crosshair, lifted for the stone's small drop.
-		var hit := camera_rig.aim_hit()
-		if hit.has("point"):
-			aim = SlingStone.lead_for_drop(origin, hit["point"], speed) - origin
-	elif lock_on.is_locked():
-		aim = lock_on.target_point() - origin
-	visual.rotation.y = MovementMath.yaw_of(Vector3(aim.x, 0.0, aim.z))
-	var ammo := pouch.take()
-	var shot := SlingAmmoData.load_shot(attack, stats, ammo, charge)
-	var stone := SlingStone.create(self, shot, aim, speed, ammo)
-	get_parent().add_child(stone)
-	stone.global_position = origin
-	stone_thrown.emit(stone)
-	return true
+	return shooter.is_aiming()
 
 
 ## Placeholder animation: pull the pole back in windup, thrust in active.
@@ -960,9 +889,6 @@ func _pay_sprint(delta: float) -> bool:
 	return stamina.drain(stats.sprint_cost_per_second, delta)
 
 
-# --- Traversal (piano del moveset, mosse 5-10) -------------------------------
-
-
 ## True while Wren overlaps a rest hold on a climb (I-47).
 func is_resting_on_hold() -> bool:
 	return traversal.is_resting_on_hold()
@@ -970,12 +896,4 @@ func is_resting_on_hold() -> bool:
 
 ## The pole takes on gold with each charge level (mossa 14).
 func _tint_weapon(level: int) -> void:
-	var overlay: StandardMaterial3D = null
-	if level > 0:
-		overlay = StandardMaterial3D.new()
-		overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		var strength := float(level) / maxf(float(_heavy_attack.charge_levels), 1.0)
-		overlay.albedo_color = Color(0.95, 0.72, 0.25, 0.25 + 0.5 * strength)
-	for node in weapon_pivot.find_children("*", "MeshInstance3D", true, false):
-		(node as MeshInstance3D).material_overlay = overlay
+	WeaponVisual.tint(weapon_pivot, float(level) / maxf(float(_heavy_attack.charge_levels), 1.0))

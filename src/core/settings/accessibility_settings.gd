@@ -13,6 +13,7 @@ const ASSIST: Array[StringName] = [
 	&"posture_scale",
 	&"damage_taken_scale",
 	&"game_speed",
+	&"aim_assist",
 ]
 const SECTION := "assist"
 
@@ -43,6 +44,8 @@ const SECTION := "assist"
 @export_range(0.25, 1.0) var damage_taken_scale: float = 1.0
 ## Speed of the whole game.
 @export_range(0.7, 1.0) var game_speed: float = 1.0
+## Light pull of the sling toward a target near the crosshair, gamepad only.
+@export_range(0.0, 1.0) var aim_assist: float = 0.5
 
 
 ## Saves the assist values into the settings file at `path`.

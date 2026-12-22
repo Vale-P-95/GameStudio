@@ -15,6 +15,7 @@ const ROWS: Array[Array] = [
 	[&"damage_taken_scale", "UI.ASSIST.DAMAGE", 0.25, 1.0, 0.05],
 	[&"game_speed", "UI.ASSIST.SPEED", 0.7, 1.0, 0.05],
 	[&"shake_strength", "UI.ASSIST.SHAKE", 0.0, 1.0, 0.1],
+	[&"aim_assist", "UI.ASSIST.AIM", 0.0, 1.0, 0.1],
 	[&"vibration_strength", "UI.ASSIST.VIBRATION", 0.0, 1.0, 0.1],
 ]
 

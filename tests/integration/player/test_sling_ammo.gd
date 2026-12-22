@@ -57,7 +57,7 @@ func test_the_key_loads_clay_and_a_shot_spends_one() -> void:
 	assert_int(_player.pouch.count(clay)).is_equal(clay.shots_per_rest - 1)
 	# Clay hits for 4 where the river stone hits for 6.
 	assert_float(stone.attack.damage).is_equal_approx(
-		_player._sling_attack.damage * 4.0 / 6.0, 0.01
+		_player.shooter.quick_attack.damage * 4.0 / 6.0, 0.01
 	)
 
 
@@ -73,7 +73,9 @@ func test_the_kind_can_change_while_aiming() -> void:
 func test_a_ball_that_hits_marks_the_creature() -> void:
 	var colour := _ammo("colour_ball")
 	var from := _hodag.get_lock_on_point() + Vector3(0.0, 0.0, 5.0)
-	var ball := SlingStone.create(_player, _player._sling_attack, Vector3.FORWARD, 28.0, colour)
+	var ball := SlingStone.create(
+		_player, _player.shooter.quick_attack, Vector3.FORWARD, 28.0, colour
+	)
 	_hodag.get_parent().add_child(ball)
 	ball.global_position = from
 	await PhysicsTicks.run(self, 30)

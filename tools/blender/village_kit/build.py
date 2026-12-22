@@ -52,7 +52,7 @@ def fix_uri(path):
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
     for im in j["images"]: im["uri"] = "../../hollow_plains/" + im["uri"][3:]
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
-ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD, **AVENUE, **GORGE, **FLOE, **BAMBOO, **SHRINE, **FARM, **SINK, **HAND, **FLOE_COAST, 'marsh_lamp_post': marsh_lamp_post}; ALL.update(LINEN)                       # i panni stesi prendono il posto di quelli vecchi, stesso nome e stesso seme
+ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD, **AVENUE, **GORGE, **FLOE, **BAMBOO, **SHRINE, **FARM, **SINK, **HAND, **FLOE_COAST, 'marsh_lamp_post': marsh_lamp_post, 'marsh_gouged_stump': marsh_gouged_stump, 'marsh_reek_vent': marsh_reek_vent}; ALL.update(LINEN)                       # i panni stesi prendono il posto di quelli vecchi, stesso nome e stesso seme
 LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'joinery', 'tithe_barn', *(k for k in LINKS if k.startswith('row_'))) if k not in ('market_hall', 'house_bridge')}   # edifici con oggetti ai muri
 SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                                     # nato in parallelo agli oggetti della conca: tiene il seme con cui e' stato approvato
 for i, (v, fn) in enumerate(ALL.items()):

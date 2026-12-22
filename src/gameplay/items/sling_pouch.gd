@@ -83,6 +83,17 @@ func take() -> SlingAmmoData:
 	return ammo
 
 
+## Takes back one spent shot. False when it never runs out or there is no room.
+func give_back(ammo: SlingAmmoData) -> bool:
+	if ammo == null or _stores != null or not ammo.is_limited():
+		return false
+	if count(ammo) >= max_count(ammo):
+		return false
+	_shots[ammo.id] = count(ammo) + 1
+	changed.emit()
+	return true
+
+
 ## A rest: the shots Wren carries on her own are full again. The Stores
 ## restock theirs through the quick-tool belt.
 func refill() -> void:

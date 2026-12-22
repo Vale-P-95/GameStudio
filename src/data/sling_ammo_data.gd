@@ -1,7 +1,8 @@
-## One kind of sling ammunition (armi-oggetti-valuta.md, sections 4 and 7).
+## One kind of ammunition for the sling or the bow (armi-oggetti-valuta.md,
+## sections 4 and 7).
 ##
-## The damage of a sling is the damage of its head, and the head is the
-## ammunition: `head` replaces the one of the equipped sling.
+## The damage of a ranged weapon is the damage of its head, and the head is the
+## ammunition: `head` replaces the one of the weapon.
 class_name SlingAmmoData
 extends Resource
 
@@ -17,6 +18,10 @@ extends Resource
 @export var consumable_id: StringName
 ## Shots per rest while the pouch is not bound to the Stores (test ranges).
 @export var shots_per_rest: int = 0
+## It stays where it strikes the world and can be taken back.
+@export var recoverable := false
+## Multiplier on the damage to the creature's posture.
+@export var poise_scale: float = 1.0
 
 @export_group("Mark")
 ## Seconds a hit creature stays marked; 0 leaves no mark.
@@ -30,6 +35,10 @@ extends Resource
 @export var colour := Color(0.55, 0.53, 0.5)
 ## Radius of the ball in flight, metres.
 @export var ball_radius: float = 0.08
+## Model that flies nose first (-Z) instead of the ball, its origin at the back.
+@export var scene: PackedScene
+## Length of `scene` from its origin to its point, metres.
+@export var scene_length: float = 0.74
 
 
 ## True when shots are counted.
@@ -43,14 +52,15 @@ func marks() -> bool:
 
 
 ## A copy of `attack` with the damage and hit type of `ammo` instead of the
-## stones in the head of Wren's sling, stronger with the aim `charge` (0-1).
+## head mounted on `weapon`, stronger with the aim `charge` (0-1).
 ## Null ammo throws a plain stone.
 static func load_shot(
-	attack: AttackData, stats: PlayerStats, ammo: SlingAmmoData, charge := 0.0
+	attack: AttackData, weapon: Weapon, profile: ShotProfile, ammo: SlingAmmoData, charge := 0.0
 ) -> AttackData:
 	var shot := attack.duplicate() as AttackData
-	shot.damage *= lerpf(1.0, stats.sling_charged_damage, charge)
+	shot.damage *= lerpf(1.0, profile.charged_damage, charge)
 	if ammo != null and ammo.head != null:
-		shot.damage *= ammo.head.damage / maxf(stats.ranged_weapon.head.damage, 0.01)
+		shot.damage *= ammo.head.damage / maxf(weapon.head.damage, 0.01)
+		shot.poise_damage *= ammo.poise_scale
 		shot.hit_type = ammo.head.hit_type
 	return shot

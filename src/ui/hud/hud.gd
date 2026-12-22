@@ -215,6 +215,9 @@ func _build() -> void:
 	if player != null:
 		badge.bind(player)
 
+	var landing := SlingLanding.new()
+	landing.player = player
+	add_child(landing)
 	root.add_child(CreatureMarkSigns.new())
 	var markers := CombatMarkers.new()
 	markers.player = player
