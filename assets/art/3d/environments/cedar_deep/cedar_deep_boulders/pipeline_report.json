@@ -1,0 +1,376 @@
+{
+ "id": "cedar_deep_boulders",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 5.8,
+   "result": {
+    "step": "prep",
+    "tris_raw": 497204,
+    "welded_verts": 28024,
+    "parts_found": 2,
+    "parts_kept": 2,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 3.8766,
+    "height_total_m": 1.6,
+    "tris_high": 497204,
+    "dimensions_m": [
+     0.965,
+     0.858,
+     0.413
+    ],
+    "seconds": 5.2
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.0,
+   "result": {
+    "step": "decimate",
+    "tris_before": 497204,
+    "tris_low": 6000,
+    "opposite_face_edges": 123,
+    "edges": 9000,
+    "seconds": 6.4
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "cedar_deep_boulders": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/envq/out/cedar_deep_boulders/_work/cedar_deep_boulders_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 71.8,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.10512,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Cedar_Deep_Boulders_N.png",
+     "basecolor": "//../textures/T_Cedar_Deep_Boulders_BC.png",
+     "roughness": "//../textures/T_Cedar_Deep_Boulders_R.png",
+     "ao": "//../textures/T_Cedar_Deep_Boulders_AO.png"
+    },
+    "saved": "/tmp/envq/out/cedar_deep_boulders/_work/cedar_deep_boulders_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "material": "M_Cedar_Deep_Boulders",
+    "maps": {
+     "basecolor": "T_Cedar_Deep_Boulders_BC.png",
+     "roughness": "T_Cedar_Deep_Boulders_R.png",
+     "ao": "T_Cedar_Deep_Boulders_AO.png",
+     "normal": "T_Cedar_Deep_Boulders_N.png"
+    },
+    "assigned": [
+     "cedar_deep_boulders"
+    ],
+    "saved": "/tmp/envq/out/cedar_deep_boulders/_work/cedar_deep_boulders_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Cedar_Deep_Boulders"
+    ],
+    "images": [
+     "//textures/T_Cedar_Deep_Boulders_AO.png",
+     "//textures/T_Cedar_Deep_Boulders_BC.png",
+     "//textures/T_Cedar_Deep_Boulders_N.png",
+     "//textures/T_Cedar_Deep_Boulders_R.png"
+    ],
+    "tris": 6000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+     "floating/detached part in cedar_deep_boulders (384 verts at [1.316, -1.146, 0.379])"
+    ],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0009,
+    "zfighting": [],
+    "floating": [
+     {
+      "object": "cedar_deep_boulders",
+      "island_verts": 384,
+      "center": [
+       1.316,
+       -1.146,
+       0.379
+      ]
+     }
+    ],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cedar_deep_boulders": {
+      "verts": 3004,
+      "faces": 6000,
+      "tris": 6000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.08,
+      "uv_coverage_pct": 55.2
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cedar_deep_boulders": {
+      "LOD0": 6000,
+      "LOD1": 1800,
+      "LOD2": 600
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/envq/out/cedar_deep_boulders/cedar_deep_boulders.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_boulders/cedar_deep_boulders.glb",
+      "ok": true,
+      "kb": 20435.9,
+      "objects": [
+       "cedar_deep_boulders"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 6000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/envq/out/cedar_deep_boulders/cedar_deep_boulders.glb",
+    "bytes": 20926352,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 6000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.7410294,
+      3.3279917,
+      1.5991524
+     ],
+     "center_m": [
+      -0.0008208155632019043,
+      -0.00011622905731201172,
+      0.8004393117735162
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 6000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.7410294,
+      3.3279917,
+      1.5991524
+     ],
+     "center_m": [
+      -0.0008208155632019043,
+      -0.00011622905731201172,
+      0.8004393117735162
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_boulders/cedar_deep_boulders_LOD1.glb",
+      "ok": true,
+      "kb": 20280.0,
+      "objects": [
+       "cedar_deep_boulders_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1800,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_boulders/cedar_deep_boulders_LOD2.glb",
+      "ok": true,
+      "kb": 20227.8,
+      "objects": [
+       "cedar_deep_boulders_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 600,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 71.7,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/envq/out/cedar_deep_boulders/review/cedar_deep_boulders_clay_34.png",
+     "/tmp/envq/out/cedar_deep_boulders/review/cedar_deep_boulders_color_34.png",
+     "/tmp/envq/out/cedar_deep_boulders/review/cedar_deep_boulders_clay_laterale.png",
+     "/tmp/envq/out/cedar_deep_boulders/review/cedar_deep_boulders_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": false,
+ "qa_errors": [
+  "floating/detached part in cedar_deep_boulders (384 verts at [1.316, -1.146, 0.379])"
+ ],
+ "export_pass": true,
+ "tris": 6000,
+ "dimensions_m": [
+  3.7410294,
+  3.3279917,
+  1.5991524
+ ],
+ "seconds": 167.1
+}
