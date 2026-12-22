@@ -154,7 +154,6 @@ func _ready() -> void:
 	if lighting != null:
 		apply_preset(start_preset)
 	_build_atmosphere()
-	add_child(StillmereDetails.create(layout, height_at))
 	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
@@ -196,6 +195,8 @@ func _build_level_content() -> void:
 	_build_hollow()
 	_build_placeholders()
 	_build_thin_flats()
+	# Only here: the other lands override this hook, and have no landing and no hodag.
+	add_child(StillmereDetails.create(layout, height_at))
 
 
 ## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
