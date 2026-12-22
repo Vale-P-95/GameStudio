@@ -47,14 +47,15 @@ const OUTFIT_BODY := "OutfitBody"
 	Vector3(0.0917, -0.2688, -0.0008)
 )
 @export var hip_bone: StringName = &"DEF-hips"
-## The sling hangs coiled on the right hip.
+## The coiled sling hangs from the belt behind the right hand, clear of the
+## arm's swing and of the coats (wpn_hero_sling.glb at 86% of its size).
 @export var hip_offset := Transform3D(
 	Basis(
-		Vector3(-0.2267, -0.0045, -0.9740),
-		Vector3(-0.9716, -0.0687, 0.2265),
-		Vector3(-0.0680, 0.9976, 0.0112)
+		Vector3(-0.4037, 0.3781, 0.6585),
+		Vector3(-0.7446, -0.0509, -0.4273),
+		Vector3(-0.1489, -0.7707, 0.3513)
 	),
-	Vector3(-0.1700, 0.3075, 0.0867)
+	Vector3(-0.1466, 0.1609, -0.1516)
 )
 @export var outfit: Outfit
 ## Land wear over the coat; null is a clean coat.
