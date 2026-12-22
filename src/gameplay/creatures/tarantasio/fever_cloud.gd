@@ -5,6 +5,10 @@ class_name FeverCloud
 extends Node3D
 
 const GROUP := &"fever_cloud"
+## Sick yellow of the reeds it leaves behind.
+const LIGHT := Color(0.80, 0.74, 0.44)
+const SHADE := Color(0.36, 0.33, 0.15)
+const OPACITY := 0.5
 
 ## Radius in metres.
 @export var radius: float = 10.0
@@ -22,18 +26,8 @@ static func create(cloud_radius: float, seconds: float, drain: float) -> FeverCl
 	cloud.radius = cloud_radius
 	cloud.lifetime = seconds
 	cloud.stamina_drain = drain
-	var mesh := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = cloud_radius
-	sphere.height = cloud_radius * 0.8
-	mesh.mesh = sphere
-	var material := StandardMaterial3D.new()
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = Color(0.78, 0.74, 0.32, 0.35)
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mesh.material_override = material
-	cloud.add_child(mesh)
+	var look := GasCloud.create(cloud_radius, cloud_radius * 0.4, seconds, LIGHT, SHADE, OPACITY)
+	cloud.add_child(look)
 	return cloud
 
 

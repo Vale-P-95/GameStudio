@@ -7,8 +7,8 @@ render_mode cull_front, shadows_disabled;
 uniform vec3 ink : source_color = vec3(0.486, 0.353, 0.259);
 // Metres: near the camera, growth per metre, ceiling.
 uniform float width : hint_range(0.0, 0.05) = 0.002;
-uniform float distance_gain : hint_range(0.0, 0.02) = 0.0005;
-uniform float max_width : hint_range(0.0, 0.05) = 0.009;
+uniform float distance_gain : hint_range(0.0, 0.02) = 0.0004;
+uniform float max_width : hint_range(0.0, 0.05) = 0.007;
 uniform vec2 fade_out = vec2(12.0, 30.0);
 // How far (m) the line is pushed back along the view ray.
 uniform float setback = 0.015;
