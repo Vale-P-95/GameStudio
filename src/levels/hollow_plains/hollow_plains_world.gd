@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
+const PEOPLE_PATH := DATA_DIR + "hollow_plains_people.json"
 const TINT_PATH := DATA_DIR + "hollow_plains_tint.png"
 const ZONES_PATH := DATA_DIR + "hollow_plains_zones.png"
 ## Index of the ground layers in `_terrain_layers`.
@@ -95,6 +96,15 @@ func _build_terrain() -> void:
 	terrain.data.update_maps(Terrain3DRegion.TYPE_COLOR)
 
 
+## The paved squares are terrain too: the footsteps ask what is painted there.
+func ground_floor(at: Vector3) -> String:
+	var data := terrain.data
+	var painted := data.get_control_overlay_id(at)
+	if data.get_control_blend(at) < 0.5:
+		painted = data.get_control_base_id(at)
+	return "paving" if painted == LAYER_STONE and not data.get_control_auto(at) else ""
+
+
 ## With the player come the doors of the houses that have furnished rooms.
 func _spawn_player() -> void:
 	super._spawn_player()
@@ -131,6 +141,7 @@ func _build_level_content() -> void:
 		LandSpot.add_fire(objects, fire.position, 0)
 	for lamp: Array in layout.data.get("lamps", []):
 		objects.add_child(_lamp(lamp))
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	if show_poi_labels:
 		_build_creature_boxes()
 

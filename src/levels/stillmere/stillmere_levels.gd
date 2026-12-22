@@ -58,6 +58,7 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 		return _build_alder(entry)
 	var body := StaticBody3D.new()
 	body.name = piece
+	body.set_meta(&"floor", piece)
 	body.collision_layer = StillmereWorld.LAYER_WORLD
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
 	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
