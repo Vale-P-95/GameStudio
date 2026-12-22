@@ -5,6 +5,7 @@ class_name CommonTable
 extends Node3D
 
 const DATA_PATH := "res://src/levels/stillmere/data/stillmere_table.json"
+const FURNITURE := "res://assets/art/3d/environments/hollow_plains/interiors/furniture/%s.glb"
 
 var _data: Dictionary = {}
 
@@ -43,21 +44,22 @@ func sit() -> ChoicePanel:
 	return panel
 
 
+## The long table and its two benches of the village furniture, solid to walk into.
 func _build_table() -> void:
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.36, 0.25, 0.16)
-	# Placeholder of boxes until the table is modelled: top, two benches, legs.
 	for piece: Array in [
-		[Vector3(2.6, 0.1, 1.0), Vector3(0.0, 0.8, 0.0)],
-		[Vector3(2.4, 0.08, 0.32), Vector3(0.0, 0.45, 0.85)],
-		[Vector3(2.4, 0.08, 0.32), Vector3(0.0, 0.45, -0.85)],
-		[Vector3(0.12, 0.78, 0.8), Vector3(1.1, 0.39, 0.0)],
-		[Vector3(0.12, 0.78, 0.8), Vector3(-1.1, 0.39, 0.0)],
+		["long_table", Vector3.ZERO],
+		["bench", Vector3(0.0, 0.0, 1.1)],
+		["bench", Vector3(0.0, 0.0, -1.1)],
 	]:
-		var box := BoxMesh.new()
-		box.size = piece[0]
-		var mesh := MeshInstance3D.new()
-		mesh.mesh = box
-		mesh.material_override = wood
-		mesh.position = piece[1]
-		add_child(mesh)
+		var model := (load(FURNITURE % piece[0]) as PackedScene).instantiate() as Node3D
+		model.position = piece[1]
+		InteriorRoom.dress(model)
+		add_child(model)
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(2.4, 0.8, 1.0)
+	shape.shape = box
+	shape.position.y = 0.4
+	body.add_child(shape)
+	add_child(body)

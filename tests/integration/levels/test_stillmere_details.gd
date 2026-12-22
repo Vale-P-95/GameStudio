@@ -121,3 +121,9 @@ func test_a_freshly_written_line_is_drawn_letter_by_letter() -> void:
 	assert_int(PenEffect.letters_shown(0.0, 40)).is_equal(0)
 	assert_int(PenEffect.letters_shown(PenEffect.LINE_SECONDS / 2.0, 40)).is_equal(20)
 	assert_int(PenEffect.letters_shown(10.0, 40)).is_equal(40)
+
+
+func test_the_table_and_the_bench_are_modelled_pieces() -> void:
+	var table := _world.get_node("Details/CommonTable")
+	assert_int(table.find_children("*", "MeshInstance3D", true, false).size()).is_greater(2)
+	assert_object(_world.get_node_or_null("Details/CobblerBench/Leprechaun")).is_not_null()
