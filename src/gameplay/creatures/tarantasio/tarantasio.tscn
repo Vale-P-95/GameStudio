@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="4_hitbox"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
 [ext_resource type="Script" path="res://src/gameplay/bestiary/breakable_part.gd" id="6_part"]
-[ext_resource type="PackedScene" path="res://assets/art/creatures/tarantasio/tarantasio.glb" id="7_model"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/tarantasio/tarantasio_rigged.glb" id="7_model"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_voice.gd" id="8_voice"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_breath_01.wav" id="9_breath"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_attack_tell_01.wav" id="10_warning"]
@@ -15,6 +15,8 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_roar_02.wav" id="13_roar"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="90_foley"]
 [ext_resource type="Shader" path="res://src/shaders/breath_sac.gdshader" id="14_sac"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="15_anim"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/tarantasio/tarantasio_tired.glb" id="16_tired"]
 
 [sub_resource type="AudioStreamRandomizer" id="Stream_roar"]
 random_pitch_semitones = 0.5
@@ -52,8 +54,8 @@ collision_mask = 3
 script = ExtResource("1_tara")
 data = ExtResource("2_data")
 interruptible_windup = 1.0
-head_distance = 7.5
-head_height = 4.5
+head_distance = 7.3
+head_height = 3.4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -62,15 +64,15 @@ shape = SubResource("Shape_body")
 [node name="Visual" type="Node3D" parent="."]
 
 [node name="Model" parent="Visual" instance=ExtResource("7_model")]
-transform = Transform3D(-0.65, 0, 0, 0, 0.65, 0, 0, 0, -0.65, 0, 0, 0)
+transform = Transform3D(-0.93, 0, 0, 0, 0.93, 0, 0, 0, -0.93, 0, 0, 0)
 
 [node name="SacLeft" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.8, 0, 0, 0, 1.05, -0.45, 0, 0.45, 1.05, -0.48, 3.25, -6.85)
+transform = Transform3D(0.95, 0, 0, 0, 0.88, 0.3, 0, -0.36, 1.2, -0.46, 1.62, -5.6)
 mesh = SubResource("Mesh_sac")
 surface_material_override/0 = SubResource("Mat_sac")
 
 [node name="SacRight" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(0.8, 0, 0, 0, 1.05, -0.45, 0, 0.45, 1.05, 0.48, 3.25, -6.85)
+transform = Transform3D(0.95, 0, 0, 0, 0.88, 0.3, 0, -0.36, 1.2, 0.46, 1.62, -5.6)
 mesh = SubResource("Mesh_sac")
 surface_material_override/0 = SubResource("Mat_sac")
 
@@ -108,7 +110,7 @@ receiver = NodePath("../..")
 hit_priority = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/SacLeftHurtbox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 3.4, -7.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.55, -5.6)
 shape = SubResource("Shape_sac")
 
 [node name="SacRightHurtbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("damageable", "receiver")]
@@ -121,7 +123,7 @@ receiver = NodePath("../..")
 hit_priority = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/SacRightHurtbox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 3.4, -7.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.55, -5.6)
 shape = SubResource("Shape_sac")
 
 [node name="TailHurtbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("damageable", "receiver")]
@@ -134,7 +136,7 @@ receiver = NodePath("../..")
 hit_priority = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/TailHurtbox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 6.8)
 shape = SubResource("Shape_tail")
 
 [node name="ResolveComponent" type="Node" parent="."]
@@ -185,6 +187,14 @@ attack_warnings = Dictionary[StringName, AudioStream]({
 &"t_fever_breath": ExtResource("11_fever")
 })
 bellow = SubResource("Stream_roar")
+
+[node name="CreatureAnimator" type="Node" parent="."]
+script = ExtResource("15_anim")
+walk_speed = 2.79
+run_speed = 6.51
+attack_contact = 0.355
+tired_clips = ExtResource("16_tired")
+tired_stride = 0.29
 
 [node name="Foley" type="Node3D" parent="."]
 script = ExtResource("90_foley")
