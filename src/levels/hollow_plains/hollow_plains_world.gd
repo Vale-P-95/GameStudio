@@ -21,11 +21,12 @@ const PAINTED_PATHS := {"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5,
 ## the low sun of this land turns every straw of the texture into a black line.
 const GROUND_UV_SCALE := 0.09
 const GROUND_NORMAL_DEPTH := 0.35
-## The painted straw is more orange than the palette (#D8B35A): this tint cools it.
-const STRAW_TINT := Color(0.93, 0.97, 1.0)
-## The slate of the other lands stands in for the pale flagstones until their own texture.
-const STONE_TINT := Color(1.5, 1.2, 0.86)
-const STONE_UV_SCALE := 0.16
+## The painted straw and dirt are greyer than the palette (#D8B35A, #B5683A): these tints bring
+## them back to it.
+const STRAW_TINT := Color(1.32, 1.12, 0.8)
+const DIRT_TINT := Color(1.6, 1.14, 0.72)
+## The pale flagstones of the squares, about a metre each.
+const STONE_UV_SCALE := 0.15
 ## Painted ground above this blend (0-1) carries no grass.
 const GRASS_PAINT_LIMIT := 0.35
 
@@ -53,7 +54,7 @@ func _terrain_layers() -> Array:
 		["dirt", Color("#B5683A")],
 		["gravel", Color("#8C8478")],
 		["mud", Color("#7A4A30")],
-		["slate", Color("#A89B86")],
+		["hp_paving", Color("#C9A077")],
 	]
 
 
@@ -64,7 +65,7 @@ func _make_terrain_assets() -> Terrain3DAssets:
 		asset.uv_scale = GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
 	assets.get_texture_asset(0).albedo_color = STRAW_TINT
-	assets.get_texture_asset(LAYER_STONE).albedo_color = STONE_TINT
+	assets.get_texture_asset(LAYER_DIRT).albedo_color = DIRT_TINT
 	assets.get_texture_asset(LAYER_STONE).uv_scale = STONE_UV_SCALE
 	return assets
 
@@ -146,6 +147,11 @@ func _build_level_content() -> void:
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], ObjectPlacer.load_kinds(OBJECTS_PATH), height_at)
+	for course: Dictionary in layout.data.get("brooks", []):
+		var brook := Brook.new()
+		brook.name = String(course["id"]).to_pascal_case()
+		brook.setup(course["pts"], float(course["width_m"]), height_at)
+		objects.add_child(brook)
 	if show_poi_labels:
 		_build_creature_boxes()
 
@@ -167,6 +173,10 @@ func _paint_ground() -> void:
 		var band: Array = PAINTED_PATHS.get(paths[key]["kind"], [])
 		if not band.is_empty():
 			_paint_line(paths[key]["pts"], float(band[0]), float(band[1]), LAYER_DIRT)
+	for lane: Dictionary in layout.data.get("lanes", []):
+		_paint_line(lane["pts"], float(lane["width_m"]) * 0.5, 0.9, LAYER_DIRT)
+	for course: Dictionary in layout.data.get("brooks", []):
+		_paint_line(course["pts"], float(course["width_m"]) * 0.6, 1.0, LAYER_GRAVEL)
 	for area: Dictionary in layout.data.get("paved", []):
 		_paint_area(area["poly"], LAYER_STONE)
 	terrain.data.update_maps(Terrain3DRegion.TYPE_CONTROL)
