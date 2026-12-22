@@ -14,12 +14,14 @@ Spirito volpe, 0,55 m al garrese, nove code a ventaglio, perla al collo. Modello
 
 1. **Tavola** Seedream 5.5 4K a quattro viste e **base** Hunyuan 3.1 Pro da quattro viste. Prompt e job in `assets/ai-generated/prompts/creature-mapinguari-volpe-hodag-orochi-2026-12-22.md`.
 2. **Pipeline** `tools/creature_pipeline/examples/volpe_nove_code/volpe_nove_code.toml`, UV `xatlas`, bake 4K.
-3. **Colore:** `scripts/volpe_orecchie.py` rende continuo il bordo scuro delle orecchie, `scripts/volpe_code.py` toglie le righe ruggine sui bordi delle code.
-4. **Occhi** separati con `occhi_calotta.py`; `tools/creature_pipeline/orlo_occhio.py` trasforma i resti dell'occhio dipinto sulla base nella rima della palpebra.
-5. **Controlli:** export PASS sui tre LOD, primi piani confrontati con la tavola in
+3. **Colore:** `scripts/volpe_orecchie.py` rende continuo il bordo scuro delle orecchie, `scripts/volpe_code.py` toglie le righe ruggine sui bordi delle code,
+   `scripts/volpe_colori.py` porta il mantello al rosso mattone della tavola, pulisce i bianchi e rinforza le ciocche; `tools/creature_pipeline/tasselli.py` toglie i tasselli di tono diverso.
+4. **Occhi** separati con `occhi_calotta.py`, taglio obliquo e socchiuso, pupilla verticale; pelle attorno e rima della palpebra rifatte con `palpebre.py`.
+5. **Controlli:** export PASS sui tre LOD, fronte, profilo e primi piani confrontati con la tavola a parità di vista in
    `production/qa/evidence/creature-pipeline/creature-rifinite-2026-12-22/volpe_nove_code_confronto.jpg`.
 
 ## Scostamenti dal concept
 
-- La rima scura attorno agli occhi è più larga di quella della tavola.
+- Di profilo il ventaglio delle code è più stretto e la perla è più piccola che nella tavola.
+- Nei render il contorno è 1,6 mm (`--hull 0.0016`): la misura automatica conta anche le code e lo farebbe troppo spesso.
 - Scheletro e clip da fare: le nove code sono separate dalla punta fino al ciuffo alla base, quindi possono muoversi una per una.

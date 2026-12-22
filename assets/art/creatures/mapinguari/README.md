@@ -15,7 +15,8 @@ Gigante peloso amazzonico, 4 m, un occhio solo, bocca verticale dal naso alla pa
 1. **Tavola** Seedream 5.5 4K a quattro viste e **base** Hunyuan 3.1 Pro da quattro viste. Prompt e job in `assets/ai-generated/prompts/creature-mapinguari-volpe-hodag-orochi-2026-12-22.md`.
 2. **Pipeline** `tools/creature_pipeline/examples/mapinguari/mapinguari.toml`, UV `xatlas`, bake 4K.
 3. **Occhio** separato con `occhi_calotta.py`: iride ambra, pupilla, riflessi e palpebra; pelle attorno ripulita con `palpebre.py`.
-4. **Controlli:** export PASS sui tre LOD, primi piani di fronte e di tre quarti confrontati con la tavola in
+4. **Denti:** `scripts/mapinguari_denti.py` riconosce i 18 denti dalla forma e dà a ognuno un avorio continuo, scuro alla radice.
+5. **Controlli:** export PASS sui tre LOD, fronte, profilo e primi piani confrontati a parità di vista con la tavola in
    `production/qa/evidence/creature-pipeline/creature-rifinite-2026-12-22/mapinguari_confronto.jpg`.
 
 ## Scostamenti dal concept

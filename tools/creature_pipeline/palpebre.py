@@ -1,7 +1,7 @@
 """Pelle pulita attorno agli occhi: dentro un'ellisse attorno a ogni occhio il colore della texture diventa quello, sfumato, della pelle sull'anello
 esterno, con la piega e la rima della palpebra appena piu' scure. Toglie sbavature e gradini del bake; non aggiunge disegni.
 Uso: python palpebre.py modello.glb T_BC.png occhi.json uscita.png  (stesso occhi.json di occhi_calotta.py; per occhio, facoltativi
-"pelle": [rx, su, giu] in metri = ellisse da pulire, "piega": 0-1, "luce" e "toll" = chiarezza della pelle buona e tolleranza (0-255), "linea": [colore, spessore sopra, spessore sotto])"""
+"pelle": [rx, su, giu, rx verso il naso (facoltativo)] in metri = ellisse da pulire, "piega": 0-1, "luce" e "toll" = chiarezza della pelle buona e tolleranza (0-255), "linea": [colore, spessore sopra, spessore sotto])"""
 import sys, json, os, numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from texel import Texel
 glb, tex, cfg, out = sys.argv[1:5]; im = cv2.imread(tex).astype(np.float32); t = Texel(glb, im.shape[0]); P, N = t.P, t.N; c = im[t.yy, t.xx]; nuovo = c.copy()
@@ -9,10 +9,10 @@ st = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 
 for e in json.load(open(cfg))["occhi"]:
     az = np.radians(e.get("az", 0)); R = np.array([np.cos(az), 0, -np.sin(az)]); D = np.array([np.sin(az), 0, np.cos(az)]); cc = np.array([e["c"][0], e["c"][-1], -e["c"][1] if len(e["c"]) == 3 else 0])
     x, z, d = (P - cc) @ R, P[:, 1] - cc[1], P @ D; g = np.radians(e.get("gira", 0)); x, z = x * np.cos(g) + z * np.sin(g), z * np.cos(g) - x * np.sin(g)
-    rx, su, giu = e.get("pelle", [e["a"] * 1.45, e["su"] * 2.3, e["giu"] * 1.8]); rz = np.where(z > 0, su, giu); q = np.hypot(x / rx, z / rz)
+    pe = e.get("pelle", [e["a"] * 1.45, e["su"] * 2.3, e["giu"] * 1.8]); su, giu = pe[1:3]; rx = np.where(x * np.sign(cc[0]) > 0, pe[0], pe[3] if len(pe) > 3 else pe[0]); rz = np.where(z > 0, su, giu); q = np.hypot(x / rx, z / rz)
     I = np.nonzero((q < 1.5) & (N @ D > -.2))[0]; di = d[I[q[I] < .6]]; ref = np.median(di[di > np.quantile(di, .98) - 2.5 * e["a"]]);      # solo il volto, non cio' che sta dietro
     I = I[np.abs(d[I] - ref) < e.get("spess", e["a"] * 1.6)]
-    qi, xi, zi, ci = q[I], x[I], z[I], c[I]; an = np.arctan2(zi / rz[I], xi / rx); lum = ci.mean(1)
+    qi, xi, zi, ci = q[I], x[I], z[I], c[I]; an = np.arctan2(zi / rz[I], xi / rx[I]); lum = ci.mean(1)
     an_r = (qi > 1.0) & (qi < 1.35); med = e.get("luce", np.median(lum[an_r])); buono = an_r & (np.abs(lum - med) < e.get("toll", 30)); K = 24; b = ((an + np.pi) / (2 * np.pi) * K).astype(int) % K
     tab = np.array([np.median(ci[buono & (b == k)], 0) if (buono & (b == k)).sum() > 60 else [np.nan] * 3 for k in range(K)]); ok = ~np.isnan(tab[:, 0]); kk = np.arange(K)
     tab = np.stack([np.interp(kk, kk[ok], tab[ok, j], period=K) for j in range(3)], 1); m0 = tab.mean(0)

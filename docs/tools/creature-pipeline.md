@@ -78,8 +78,13 @@ anche nei TOML:
 - **Ritocchi alla texture in coordinate del modello** (`texel.py`, dal 22/12): dà posizione e normale di ogni texel, riempie lo
   spazio tra le isole (niente puntini neri nei LOD) e porta in registro una vista della tavola con il flusso ottico, per vestiti e
   accessori. Esempi: `assets/art/creatures/leprecauno/scripts/02_colori.py` e `fate/scripts/02_colori.py`.
+- **Tasselli di tono diverso** (`tasselli.py`, dal 22/12): piccole isole UV più chiare o più scure dei vicini, visibili come poligoni sulla pelliccia.
+  Lo script le riporta al tono medio dei texel vicini nello spazio 3D e tiene la grana: `python tasselli.py modello.glb BC.png uscita.png 6`.
+- **Denti, spine e ciocche** (dal 22/12): si riconoscono dalla forma, non dal colore. Le pieghe concave oltre 14 gradi separano ogni dente dal labbro;
+  esempi in `assets/art/creatures/mapinguari/scripts/mapinguari_denti.py`.
+- **Confronto con la tavola:** render con `--fronte` e soggetto ritagliato alla stessa altezza della vista della tavola, poi i due primi piani.
 - **Resti dell'occhio dipinto** (`orlo_occhio.py`, dal 22/12): attorno alla calotta di `occhi_calotta.py` le schegge dell'occhio della base
-  diventano la rima scura della palpebra. Adatto ai musi scuri (volpe); sulla pelle chiara si usa `palpebre.py`. Controllare sempre
+  diventano la rima scura della palpebra. Solo per musi scuri; negli altri casi, volpe compresa, si usa `palpebre.py`. Controllare sempre
   l'angolo interno dell'occhio di tre quarti, dove i resti si vedono di più.
 - **Triangoli piegati dopo la riduzione** (`pieghe.py`, dal 22/12): segni scuri piccoli sulla pelle liscia sono spesso triangoli
   rovesciati, non difetti della texture. `python pieghe.py modello.glb uscita.glb` li distende senza toccare UV e texture; si passa su
