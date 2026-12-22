@@ -33,4 +33,4 @@ Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline
 
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL); controllare l'ordine delle trasparenze delle ali.
 - Battito d'ali: rotazione dei quattro oggetti, oppure shader. Scheletro del corpo.
-- Altre versioni (uomo, anziana, tonda, notturna): concept in `assets/art/concept/creatures/fate/fate_versioni_concept.jpg`, scelta di Valerio in attesa.
+- Altre versioni, fatte il 22/12: `fata_uomo`, `fata_tonda`, `fata_uomo_autunno`, `fata_tonda_ninfea`.

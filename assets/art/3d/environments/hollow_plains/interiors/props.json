@@ -1,0 +1,2032 @@
+{
+ "apple_0": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.039,
+   -0.001
+  ],
+  "kind": "apple",
+  "shape": "cylinder",
+  "size": [
+   0.071,
+   0.079,
+   0.073
+  ],
+  "solid": false,
+  "triangles": 184
+ },
+ "apple_1": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.039,
+   -0.001
+  ],
+  "kind": "apple",
+  "shape": "cylinder",
+  "size": [
+   0.071,
+   0.079,
+   0.073
+  ],
+  "solid": false,
+  "triangles": 184
+ },
+ "apple_2": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.039,
+   -0.001
+  ],
+  "kind": "apple",
+  "shape": "cylinder",
+  "size": [
+   0.071,
+   0.079,
+   0.073
+  ],
+  "solid": false,
+  "triangles": 184
+ },
+ "basket_040": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.471,
+   -0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.716,
+   0.948,
+   0.78
+  ],
+  "solid": true,
+  "triangles": 984
+ },
+ "basket_0e2": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.154,
+   0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.425,
+   0.314,
+   0.433
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_11a": {
+  "action": "move",
+  "center": [
+   -0.057,
+   0.561,
+   0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.87,
+   1.129,
+   1.012
+  ],
+  "solid": true,
+  "triangles": 1048
+ },
+ "basket_1ca": {
+  "action": "move",
+  "center": [
+   0.004,
+   0.263,
+   0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.693,
+   0.532,
+   0.698
+  ],
+  "solid": true,
+  "triangles": 3648
+ },
+ "basket_23d": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.163,
+   -0.0
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.512,
+   0.333,
+   0.521
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_52a": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.169,
+   -0.003
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.511,
+   0.345,
+   0.517
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_5d1": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.186,
+   -0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.513,
+   0.379,
+   0.52
+  ],
+  "solid": true,
+  "triangles": 768
+ },
+ "basket_61d": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.176,
+   -0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.555,
+   0.359,
+   0.564
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_676": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.214,
+   -0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.643,
+   0.434,
+   0.646
+  ],
+  "solid": true,
+  "triangles": 768
+ },
+ "basket_898": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.181,
+   -0.003
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.583,
+   0.369,
+   0.582
+  ],
+  "solid": true,
+  "triangles": 3648
+ },
+ "basket_9ed": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.161,
+   -0.0
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.512,
+   0.329,
+   0.521
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_a3b": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.192,
+   0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.491,
+   0.39,
+   0.485
+  ],
+  "solid": true,
+  "triangles": 3648
+ },
+ "basket_a50": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.219,
+   -0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.6,
+   0.445,
+   0.603
+  ],
+  "solid": true,
+  "triangles": 1554
+ },
+ "basket_a71": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.227,
+   -0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.578,
+   0.461,
+   0.582
+  ],
+  "solid": true,
+  "triangles": 1554
+ },
+ "basket_a89": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.149,
+   0.003
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.51,
+   0.304,
+   0.515
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_db3": {
+  "action": "move",
+  "center": [
+   0.004,
+   0.251,
+   -0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.779,
+   0.509,
+   0.755
+  ],
+  "solid": true,
+  "triangles": 1554
+ },
+ "basket_df5": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.177,
+   -0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.513,
+   0.36,
+   0.52
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_e98": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.171,
+   -0.003
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.511,
+   0.348,
+   0.517
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
+ "basket_small": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.091,
+   0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.188,
+   0.343
+  ],
+  "solid": true,
+  "triangles": 384
+ },
+ "book_0": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.022,
+   0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.215,
+   0.049,
+   0.155
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "book_1": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.019,
+   0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.204,
+   0.043,
+   0.156
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "book_2": {
+  "action": "examine",
+  "center": [
+   -0.002,
+   0.016,
+   -0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.174,
+   0.037,
+   0.154
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "book_3": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.025,
+   -0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.233,
+   0.055,
+   0.155
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "boots_0": {
+  "action": "move",
+  "center": [
+   0.005,
+   0.149,
+   -0.044
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.298,
+   0.301,
+   0.303
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_1": {
+  "action": "move",
+  "center": [
+   0.046,
+   0.15,
+   0.025
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.45,
+   0.301,
+   0.24
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "bottle_0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.089,
+   -0.0
+  ],
+  "kind": "bottle",
+  "shape": "cylinder",
+  "size": [
+   0.169,
+   0.177,
+   0.106
+  ],
+  "solid": false,
+  "triangles": 256
+ },
+ "bottle_1": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.096,
+   -0.0
+  ],
+  "kind": "bottle",
+  "shape": "cylinder",
+  "size": [
+   0.169,
+   0.191,
+   0.106
+  ],
+  "solid": false,
+  "triangles": 256
+ },
+ "bottle_2": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.12,
+   -0.0
+  ],
+  "kind": "bottle",
+  "shape": "cylinder",
+  "size": [
+   0.169,
+   0.24,
+   0.106
+  ],
+  "solid": false,
+  "triangles": 256
+ },
+ "bowl_0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.031,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.2,
+   0.062,
+   0.195
+  ],
+  "solid": false,
+  "triangles": 152
+ },
+ "bowl_1": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.031,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.2,
+   0.062,
+   0.195
+  ],
+  "solid": false,
+  "triangles": 152
+ },
+ "bowl_2": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.031,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.2,
+   0.062,
+   0.195
+  ],
+  "solid": false,
+  "triangles": 152
+ },
+ "bucket_0fb": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.203,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.333,
+   0.407,
+   0.319
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_174": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.213,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.333,
+   0.427,
+   0.319
+  ],
+  "solid": true,
+  "triangles": 264
+ },
+ "bucket_36f": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.258,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.413,
+   0.517,
+   0.394
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_587": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.258,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.413,
+   0.517,
+   0.394
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_6af": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.193,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.333,
+   0.387,
+   0.319
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_701": {
+  "action": "move",
+  "center": [
+   0.111,
+   0.233,
+   -0.008
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.595,
+   0.466,
+   0.687
+  ],
+  "solid": true,
+  "triangles": 486
+ },
+ "bucket_745": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.2,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.313,
+   0.399,
+   0.3
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_a75": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.207,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.353,
+   0.414,
+   0.338
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_b3a": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.307,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.513,
+   0.614,
+   0.488
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_d3e": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.231,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.373,
+   0.462,
+   0.357
+  ],
+  "solid": true,
+  "triangles": 264
+ },
+ "bucket_e5e": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.203,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.333,
+   0.407,
+   0.319
+  ],
+  "solid": true,
+  "triangles": 264
+ },
+ "bucket_small0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.181,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.293,
+   0.362,
+   0.282
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_small1": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.181,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.293,
+   0.362,
+   0.282
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "candle_10": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.014,
+   0.1,
+   -0.0
+  ],
+  "item_id": "beeswax",
+  "kind": "candle",
+  "shape": "cylinder",
+  "size": [
+   0.159,
+   0.207,
+   0.13
+  ],
+  "solid": false,
+  "triangles": 996
+ },
+ "candle_15": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.014,
+   0.1,
+   -0.0
+  ],
+  "item_id": "beeswax",
+  "kind": "candle",
+  "shape": "cylinder",
+  "size": [
+   0.159,
+   0.207,
+   0.13
+  ],
+  "solid": false,
+  "triangles": 996
+ },
+ "chisel_0": {
+  "action": "move",
+  "center": [
+   -0.006,
+   0.014,
+   -0.008
+  ],
+  "kind": "chisel",
+  "shape": "box",
+  "size": [
+   0.173,
+   0.026,
+   0.2
+  ],
+  "solid": false,
+  "triangles": 116
+ },
+ "coil_0": {
+  "action": "move",
+  "center": [
+   0.046,
+   0.031,
+   -0.059
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.345,
+   0.062,
+   0.372
+  ],
+  "solid": false,
+  "triangles": 772
+ },
+ "coil_1": {
+  "action": "move",
+  "center": [
+   0.046,
+   0.031,
+   -0.059
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.345,
+   0.062,
+   0.372
+  ],
+  "solid": false,
+  "triangles": 772
+ },
+ "coins_0": {
+  "action": "take",
+  "amount": 5,
+  "center": [
+   -0.012,
+   0.007,
+   0.005
+  ],
+  "item_id": "coin",
+  "kind": "coins",
+  "shape": "cylinder",
+  "size": [
+   0.072,
+   0.013,
+   0.072
+  ],
+  "solid": false,
+  "triangles": 240
+ },
+ "coins_1": {
+  "action": "take",
+  "amount": 5,
+  "center": [
+   0.015,
+   0.007,
+   -0.004
+  ],
+  "item_id": "coin",
+  "kind": "coins",
+  "shape": "cylinder",
+  "size": [
+   0.059,
+   0.013,
+   0.039
+  ],
+  "solid": false,
+  "triangles": 240
+ },
+ "folded_0": {
+  "action": "move",
+  "center": [
+   0.002,
+   0.042,
+   0.005
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.294,
+   0.084,
+   0.246
+  ],
+  "solid": false,
+  "triangles": 1440
+ },
+ "folded_1": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.039,
+   0.001
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.297,
+   0.078,
+   0.24
+  ],
+  "solid": false,
+  "triangles": 1440
+ },
+ "folded_2": {
+  "action": "move",
+  "center": [
+   0.002,
+   0.043,
+   -0.005
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.299,
+   0.087,
+   0.236
+  ],
+  "solid": false,
+  "triangles": 1440
+ },
+ "grapes_2": {
+  "action": "move",
+  "center": [
+   0.007,
+   0.027,
+   -0.005
+  ],
+  "kind": "grapes",
+  "shape": "box",
+  "size": [
+   0.167,
+   0.054,
+   0.114
+  ],
+  "solid": false,
+  "triangles": 1456
+ },
+ "herbs_0": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.008,
+   0.012,
+   -0.005
+  ],
+  "item_id": "herbs",
+  "kind": "herbs",
+  "shape": "box",
+  "size": [
+   0.215,
+   0.033,
+   0.147
+  ],
+  "solid": false,
+  "triangles": 490
+ },
+ "herbs_1": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.01,
+   0.011,
+   -0.004
+  ],
+  "item_id": "herbs",
+  "kind": "herbs",
+  "shape": "box",
+  "size": [
+   0.2,
+   0.032,
+   0.145
+  ],
+  "solid": false,
+  "triangles": 490
+ },
+ "herbs_2": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.01,
+   0.012,
+   -0.007
+  ],
+  "item_id": "herbs",
+  "kind": "herbs",
+  "shape": "box",
+  "size": [
+   0.217,
+   0.033,
+   0.112
+  ],
+  "solid": false,
+  "triangles": 490
+ },
+ "jar_0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.066,
+   0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.131,
+   0.139,
+   0.128
+  ],
+  "solid": false,
+  "triangles": 504
+ },
+ "jar_1": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.098,
+   0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.13,
+   0.207,
+   0.128
+  ],
+  "solid": false,
+  "triangles": 504
+ },
+ "jar_2": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.093,
+   0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.13,
+   0.196,
+   0.128
+  ],
+  "solid": false,
+  "triangles": 504
+ },
+ "jar_3": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.084,
+   0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.13,
+   0.177,
+   0.128
+  ],
+  "solid": false,
+  "triangles": 504
+ },
+ "jug_194": {
+  "action": "move",
+  "center": [
+   0.025,
+   0.101,
+   0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.193,
+   0.211,
+   0.142
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "jug_1b5": {
+  "action": "move",
+  "center": [
+   0.025,
+   0.101,
+   0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.193,
+   0.211,
+   0.142
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "jug_242": {
+  "action": "move",
+  "center": [
+   0.028,
+   0.121,
+   0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.231,
+   0.253,
+   0.17
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "jug_66f": {
+  "action": "move",
+  "center": [
+   0.025,
+   0.101,
+   0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.193,
+   0.211,
+   0.142
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "jug_7a1": {
+  "action": "move",
+  "center": [
+   0.028,
+   0.121,
+   0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.231,
+   0.253,
+   0.17
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "jug_7cf": {
+  "action": "move",
+  "center": [
+   0.028,
+   0.121,
+   0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.231,
+   0.253,
+   0.17
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "jug_cd3": {
+  "action": "move",
+  "center": [
+   0.025,
+   0.101,
+   0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.193,
+   0.211,
+   0.142
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "key_0": {
+  "action": "examine",
+  "center": [
+   -0.018,
+   0.004,
+   0.024
+  ],
+  "kind": "key",
+  "shape": "box",
+  "size": [
+   0.073,
+   0.008,
+   0.084
+  ],
+  "solid": false,
+  "triangles": 400
+ },
+ "knife_table": {
+  "action": "move",
+  "center": [
+   0.026,
+   0.008,
+   0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.192,
+   0.019,
+   0.024
+  ],
+  "solid": false,
+  "triangles": 100
+ },
+ "loaf_board0": {
+  "action": "move",
+  "center": [
+   0.005,
+   0.06,
+   0.013
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.356,
+   0.122,
+   0.231
+  ],
+  "solid": false,
+  "triangles": 1112
+ },
+ "logs_0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.082,
+   0.001
+  ],
+  "kind": "logs",
+  "shape": "box",
+  "size": [
+   0.409,
+   0.151,
+   0.208
+  ],
+  "solid": false,
+  "triangles": 360
+ },
+ "mortar_0": {
+  "action": "move",
+  "center": [
+   0.007,
+   0.079,
+   -0.0
+  ],
+  "kind": "mortar",
+  "shape": "cylinder",
+  "size": [
+   0.155,
+   0.159,
+   0.141
+  ],
+  "solid": false,
+  "triangles": 716
+ },
+ "plate_bones_0bb": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.014,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.027,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 416
+ },
+ "plate_bones_620": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.014,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.027,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 416
+ },
+ "plate_bones_c3f": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.014,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.027,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 416
+ },
+ "plate_cheese_0bb": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.031,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.061,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 399
+ },
+ "plate_cheese_c3f": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.032,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.064,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 399
+ },
+ "plate_empty_620": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.01,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.02,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "plate_stew_0bb": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.015,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.031,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 694
+ },
+ "plate_stew_c3f": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.015,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.031,
+   0.218
+  ],
+  "solid": false,
+  "triangles": 694
+ },
+ "quill_0": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.01,
+   0.11,
+   -0.0
+  ],
+  "item_id": "common_ink",
+  "kind": "quill",
+  "shape": "cylinder",
+  "size": [
+   0.089,
+   0.22,
+   0.066
+  ],
+  "solid": false,
+  "triangles": 264
+ },
+ "quill_1": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.009,
+   0.11,
+   -0.0
+  ],
+  "item_id": "common_ink",
+  "kind": "quill",
+  "shape": "cylinder",
+  "size": [
+   0.086,
+   0.22,
+   0.066
+  ],
+  "solid": false,
+  "triangles": 264
+ },
+ "rag_0": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.015,
+   0.004
+  ],
+  "kind": "rag",
+  "shape": "box",
+  "size": [
+   0.227,
+   0.031,
+   0.184
+  ],
+  "solid": false,
+  "triangles": 480
+ },
+ "rag_1": {
+  "action": "move",
+  "center": [
+   -0.01,
+   0.013,
+   -0.009
+  ],
+  "kind": "rag",
+  "shape": "box",
+  "size": [
+   0.225,
+   0.027,
+   0.178
+  ],
+  "solid": false,
+  "triangles": 480
+ },
+ "sheets_0": {
+  "action": "examine",
+  "center": [
+   -0.015,
+   0.013,
+   0.013
+  ],
+  "kind": "sheets",
+  "shape": "box",
+  "size": [
+   0.223,
+   0.021,
+   0.258
+  ],
+  "solid": false,
+  "triangles": 524
+ },
+ "sheets_1": {
+  "action": "examine",
+  "center": [
+   0.007,
+   0.013,
+   0.015
+  ],
+  "kind": "sheets",
+  "shape": "box",
+  "size": [
+   0.215,
+   0.021,
+   0.259
+  ],
+  "solid": false,
+  "triangles": 524
+ },
+ "sheets_2": {
+  "action": "examine",
+  "center": [
+   -0.018,
+   0.013,
+   0.008
+  ],
+  "kind": "sheets",
+  "shape": "box",
+  "size": [
+   0.234,
+   0.021,
+   0.279
+  ],
+  "solid": false,
+  "triangles": 524
+ },
+ "spoon_wood": {
+  "action": "move",
+  "center": [
+   -0.005,
+   0.01,
+   -0.0
+  ],
+  "kind": "spoon",
+  "shape": "box",
+  "size": [
+   0.17,
+   0.017,
+   0.034
+  ],
+  "solid": false,
+  "triangles": 124
+ },
+ "stool_016": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.2,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.408,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_0b9": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.21,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.428,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_112": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.21,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.428,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_33b": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.18,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.369,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_585": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.256,
+   0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.431,
+   0.521,
+   0.428
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_675": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.21,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.428,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_78b": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.23,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.468,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_951": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.23,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.468,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_aba": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.21,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.428,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_c18": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.18,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.369,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_de5": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.139,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.3,
+   0.29,
+   0.3
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_e63": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.21,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.428,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_eae": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.255,
+   0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.474,
+   0.521,
+   0.47
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_f06": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.387,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.382,
+   0.779,
+   0.387
+  ],
+  "solid": true,
+  "triangles": 612
+ },
+ "stool_ffb": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.257,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.4,
+   0.522,
+   0.4
+  ],
+  "solid": true,
+  "triangles": 512
+ },
+ "stub_10": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.092,
+   -0.0
+  ],
+  "item_id": "beeswax",
+  "kind": "stub",
+  "shape": "cylinder",
+  "size": [
+   0.082,
+   0.197,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 540
+ },
+ "stub_4": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.062,
+   -0.0
+  ],
+  "item_id": "beeswax",
+  "kind": "stub",
+  "shape": "cylinder",
+  "size": [
+   0.082,
+   0.137,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 540
+ },
+ "stub_7": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.077,
+   -0.0
+  ],
+  "item_id": "beeswax",
+  "kind": "stub",
+  "shape": "cylinder",
+  "size": [
+   0.082,
+   0.167,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 540
+ },
+ "tankard_pewter": {
+  "action": "move",
+  "center": [
+   0.021,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.153,
+   0.118,
+   0.112
+  ],
+  "solid": false,
+  "triangles": 690
+ },
+ "tankard_pewter_ale": {
+  "action": "move",
+  "center": [
+   0.021,
+   0.066,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.153,
+   0.131,
+   0.112
+  ],
+  "solid": false,
+  "triangles": 1026
+ },
+ "tankard_staves": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.058,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.155,
+   0.115,
+   0.108
+  ],
+  "solid": false,
+  "triangles": 476
+ },
+ "tankard_staves_ale": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.066,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.155,
+   0.131,
+   0.108
+  ],
+  "solid": false,
+  "triangles": 812
+ },
+ "veg_0": {
+  "action": "move",
+  "center": [
+   0.018,
+   0.04,
+   0.001
+  ],
+  "kind": "veg",
+  "shape": "box",
+  "size": [
+   0.193,
+   0.085,
+   0.146
+  ],
+  "solid": false,
+  "triangles": 804
+ },
+ "veg_1": {
+  "action": "move",
+  "center": [
+   -0.061,
+   0.041,
+   -0.05
+  ],
+  "kind": "veg",
+  "shape": "box",
+  "size": [
+   0.298,
+   0.083,
+   0.181
+  ],
+  "solid": false,
+  "triangles": 664
+ },
+ "veg_2": {
+  "action": "move",
+  "center": [
+   -0.017,
+   0.041,
+   -0.014
+  ],
+  "kind": "veg",
+  "shape": "box",
+  "size": [
+   0.168,
+   0.083,
+   0.17
+  ],
+  "solid": false,
+  "triangles": 768
+ }
+}

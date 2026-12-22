@@ -196,8 +196,15 @@ def post_mill(R):
         with put(mb, x, y, 0): barrel(mb, R, .28, .68)
     with put(mb, .3, -2.4, 0, 12): [plank(mb, R, (R.uniform(-.2, .2), .22*i, .05+.03*(i % 2)), (2.4, .20, .06), Matrix.Rotation(R.uniform(-.12, .12), 4, 'Z')) for i in range(4)]
     return mb, [((-X-.05, -Y-.05, F), (X+.05, Y+.05, zE+.9)), ((-X, Y, F), (X, Y+1.0, F+.15)), ((-.35, -.35, -.4), (.35, .35, F))]+[((sx*1.3-.3, sy*1.3-.3, -.4), (sx*1.3+.3, sy*1.3+.3, .9)) for sx in (-1, 1) for sy in (-1, 1)]+[((-.5, Y+.95+2.4*k/11, -.1), (.5, Y+.95+2.4*(k+1)/11, F*(1-k/11))) for k in range(11)]
+def coils(mb, pr, z0, h, k, n, rep, d):
+    """Cordoni di paglia sovrapposti su un profilo pr(t), t = 0 in basso e 1 in cima."""
+    with tint(mb, '#D9BE98', False): lathe(mb, [p for i in range(k) for p in ((pr(i/k), z0+h*i/k, .50), (pr((i+.25)/k)+d, z0+h*(i+.25)/k, .95), (pr((i+.6)/k)+d*1.1, z0+h*(i+.6)/k, 1.12), (pr((i+.98)/k), z0+h*(i+.98)/k, .62))]+[(0, z0+h+d*.4, .9)], THATCH, n=n, rep=rep)
+def skep(mb, R, r=.30, h=.62):
+    """Arnia di paglia intrecciata a cordoni, bocca verso -Y."""
+    coils(mb, lambda t: r*(1.02-.14*(1-t)**2)*max(0, 1-t**2.6)**.55, 0, h, L3(9, 5, 3), L3(16, 10, 6), 3, .026)
+    with put(mb, 0, -r*.98-.024, .035): quad(mb, [(-.055, 0, 0), (.055, 0, 0), (.045, .004, .085), (-.045, .004, .085)], DARK, 1.)
 def apiary(R):
-    mb = MB(); r, t, H = 3.5, .85, 2.25; a0, a1 = -12, 192; A = [(a, a+17) for a in (4, 26, 48, 115, 137, 159)]; sk = [(a, b, z0, z1) for a, b in A for z0, z1 in ((.35, 1.0), (1.2, 1.85))]
+    mb = MB(); r, t, H = 3.5, .85, 1.30; a0, a1 = -12, 192; A = [(a, a+17) for a in (4, 26, 48, 115, 137, 159)]; sk = [(a, b, z0, z1) for a, b in A for z0, z1 in ((.25, .92),)]
     M = lambda rad, a, z: Vector((math.cos(math.radians(a))*rad, math.sin(math.radians(a))*rad, z)); n = L3(26, 16, 10)
     for rad, inw in ((r, True), (r+t, False)): sheet(mb, lambda u, v: M(rad, lerp(a0, a1, u), lerp(-.4, H, v)), n, 1, PLASTER, (.40, .33, .28), lambda u, v: (tri_wave(u*5), v), flip=not inw) if not inw else None
     with tint(mb, '#C2B49C'):
@@ -205,36 +212,38 @@ def apiary(R):
         for a, s_ in ((a0, -1), (a1, 1)):
             p = M(r+t/2, a, 0)
             with put(mb, p.x, p.y, 0, a if s_ < 0 else a+180): stone_field(mb, R, -t/2, t/2, -.4, H, .11, row=(.26, .36), wd=(.35, .5))
-    sheet(mb, lambda u, v: M(r+.02+(.42 if any(p < lerp(a0, a1, u) < q for p, q in A) else 0), lerp(a0, a1, u), lerp(-.4, H, v)), n*3, 1, PLASTER, (.34, .27, .22), lambda u, v: (tri_wave(u*5), v), flip=False)
+    sheet(mb, lambda u, v: M(r+.02+(.42 if any(p < lerp(a0, a1, u) < q for p, q in A) else 0), lerp(a0, a1, u), lerp(-.4, H, v)), n*3, 1, PLASTER, (.34, .27, .22), lambda u, v: (tri_wave(u*5), v), flip=True)
     for a, b, z0, z1 in sk:                                                                       # arnie di paglia nelle nicchie
         p = M(r+.12, (a+b)/2, z0); 
         with put(mb, p.x, p.y, p.z): 
             with put(mb, 0, 0, 0, (a+b)/2+270): plank(mb, R, (0, .1, -.02), (.98, .6, .07)); plank(mb, R, (0, -.05, z1-z0+.05), (1.05, .2, .10))
-            with tint(mb, '#FFE09A', False): lathe(mb, [(.24, .02, .7), (.29, .12, 1), (.27, .16, .7), (.29, .24, 1), (.26, .29, .7), (.26, .37, 1), (.21, .42, .7), (.18, .49, 1), (0, .56, .9)], WICK, n=L3(14, 9, 6), rep=2)
+            coils(mb, lambda t: .27*(1.02-.14*(1-t)**2)*max(0, 1-t**2.6)**.55, .02, .54, L3(7, 4, 3), L3(14, 9, 6), 3, .022)
             q_ = M(-.285, (a+b)/2, .10); quad(mb, [q_+Vector(( math.sin(math.radians((a+b)/2))*s_*.05, -math.cos(math.radians((a+b)/2))*s_*.05, z_)) for s_, z_ in ((-1, 0), (1, 0), (1, .08), (-1, .08))], DARK, 1.); quad(mb, [q_+Vector(( math.sin(math.radians((a+b)/2))*s_*.05, -math.cos(math.radians((a+b)/2))*s_*.05, z_)) for s_, z_ in ((-1, .08), (1, .08), (1, 0), (-1, 0))], DARK, 1.)
     turf(mb, R, lambda u, v: M(lerp(r-.22, r+t+.22, v), lerp(a0-2, a1+2, u), H+.02+.26*math.sin(math.pi*v)**.6), n, L3(5, 4, 2), 95, (.18, .42))
-    sheet(mb, lambda u, v: M(r-.22, lerp(a0-2, a1+2, u), H+.03-.14*v), n, 1, THATCH, .7, lambda u, v: (tri_wave(u*8), .4), flip=True)
+    sheet(mb, lambda u, v: M(r-.22, lerp(a0-2, a1+2, u), H+.03-.14*v), n, 1, THATCH, .7, lambda u, v: (tri_wave(u*8), .4), flip=False)
     fp = [M(r+t*R.uniform(.2, .8), R.uniform(a0+4, a1-4), 0) for _ in range(9)]
     with put(mb, 0, 0, H+.2): flowers(mb, R, [(p.x, p.y) for p in fp], '#F0C23C')
     flowers(mb, R, [(-4.5, -.9), (-4.7, -.2), (4.5, -.9), (4.7, .1), (-4.2, -1.2), (4.2, -1.3), (-2.6, .2), (2.6, .3)], '#F0C23C')
     with put(mb, 0, .85, 0):                                                                      # casetta del mielaio
-        rh = .92; W = 2*rh*math.sin(math.pi/8)
-        with tint(mb, '#E6C27A'): drum(mb, R, rh, -.3, 1.45, n=8)
-        for i in range(8):
-            with on_drum(mb, rh*math.cos(math.pi/8), 22.5+45*i), tint(mb, '#A87844'): beam(mb, R, (-W/2, 0), (-W/2, 1.45), .12, .12); beam(mb, R, (-W/2, 1.38), (W/2, 1.38), .12, .12)
-        with on_drum(mb, rh*math.cos(math.pi/8)+.02, 247.5): door(mb, R, .5, 1.05, col='#8E5E3C', stones=False, arch=False)
-        with on_drum(mb, rh*math.cos(math.pi/8)+.06, 292.5, .55): arch_win(mb, R, .34, .5, surround=False)
-        roof_face(mb, R, cone_f(rh+.50, .06, 1.36, 1.45, lambda v: .7*(1-v)+.3*math.sqrt(max(0, 1-v*v))), 'shingle', '#E0A840', su=.26, sv=.24, curved=3, T=.08); lathe(mb, [(.12, 2.72, .8), (.14, 2.84, 1), (0, 2.98, 1)], TERRA, n=8)
-        with put(mb, -.55, .35, 1.5): log(mb, R, (0, 0, 0), (0, 0, 1.15), .07, wob=.05); lathe(mb, [(.12, 1.1, .8), (.12, 1.2, 1), (0, 1.3, 1)], TERRA, n=7)
-    with put(mb, 1.65, -.35, 0, -8):
+        rh = 1.30; n = L3(26, 16, 9); T_ = L3(13, 8, 5); pr = lambda t: rh*(1.06-.10*(1-t)**3)*max(0, 1-t**2.5)**.55            # grande cupola di paglia a cordoni, come un'arnia
+        coils(mb, pr, -.05, 2.75, L3(16, 9, 5), n, 6, .055); coils(mb, lambda t: .20*(1-t**3)**.5, 2.60, .42, L3(4, 2, 1), L3(12, 8, 6), 2, .03)
+        with put(mb, 0, -rh-.02, 0):
+            with tint(mb, '#8A6440'): log(mb, R, (-.52, -.03, -.1), (-.50, .02, 1.42), .085, wob=.1); log(mb, R, (.52, -.03, -.1), (.50, .02, 1.42), .085, wob=.1); log(mb, R, (-.70, -.06, 1.45), (.70, -.06, 1.47), .10, wob=.1)
+            door(mb, R, .80, 1.38, col='#B0703C', stones=False, arch=False)
+        for a in (215, 325):
+            with on_drum(mb, rh*1.0+.05, a, .75): win(mb, R, .34, .40, lit=True, shutters=None)
+    for a in (118, 131, 144, 157, 170):                                                           # cinque arnie in fila sul muretto, a sinistra
+        p = M(r+t*.45, a, H+.17)
+        with put(mb, p.x, p.y, p.z, a+90): plank(mb, R, (0, 0, .02), (.74, .66, .07)); skep(mb, R, .29, .62)
+    with put(mb, 2.15, -.75, 0, -8):
         for y in (-.18, .10): plank(mb, R, (0, y, .66), (1.25, .27, .07))
         for sx in (-1, 1):
             for sy in (-1, 1): log(mb, R, (sx*.5, sy*.2-.04, -.05), (sx*.47, sy*.17-.04, .64), .045, wob=.1, seg=1)
         merge(mb, pot(R, 1.15), .35, 0, .69); merge(mb, basket(R, .22, .2), -.25, 0, .69); heap(mb, R, -.25, 0, .80, .2, .2, '#F0B23C', 5, .10)
-    merge(mb, basket(R, .26, .24), -1.45, -.3); merge(mb, pot(R, 1.0), 2.6, -.75)
+    merge(mb, basket(R, .26, .24), -1.45, -.3); merge(mb, pot(R, 1.0), -2.3, -.95)
     B = []
     for i in range(12): p, q = M(r-.05, a0+(a1-a0)*i/12, 0), M(r+t+.05, a0+(a1-a0)*(i+1)/12, 0); p2, q2 = M(r+t+.05, a0+(a1-a0)*i/12, 0), M(r-.05, a0+(a1-a0)*(i+1)/12, 0); xs, ys = [k.x for k in (p, q, p2, q2)], [k.y for k in (p, q, p2, q2)]; m = .12; B.append(((min(xs)+m, min(ys)+m, -.4), (max(xs)-m, max(ys)-m, H+.2)))
-    return mb, B+[((-.85, .0, -.3), (.85, 1.7, 2.4)), ((1.0, -.75, 0), (2.3, .05, .7))]
+    return mb, B+[((-1.25, -.35, -.3), (1.25, 2.1, 2.2)), ((1.5, -1.15, 0), (2.8, -.35, .7))]
 def ruined_tower(R):
     mb = MB(); A, H, t = 2.35, 7.2, .62; g = '#B0A08E'
     jag = lambda x, z, s_: .28*n3((x, z*1.3, s_), 1.7)

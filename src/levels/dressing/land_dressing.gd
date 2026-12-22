@@ -350,6 +350,10 @@ func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: flo
 	instance.multimesh = hull
 	var material := ShaderMaterial.new()
 	material.shader = shader
+	# The thin sepia line of the kit pieces: the default of the shader reads as black on rocks.
+	material.set_shader_parameter("width", 0.004)
+	material.set_shader_parameter("distance_gain", 0.0009)
+	material.set_shader_parameter("max_width", 0.022)
 	instance.material_override = material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	instance.visibility_range_end = visible_to

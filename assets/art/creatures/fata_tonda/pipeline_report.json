@@ -1,0 +1,358 @@
+{
+ "id": "fata_tonda",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 20.4,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499612,
+    "welded_verts": 71763,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 0.2773,
+    "height_total_m": 0.32,
+    "tris_high": 499612,
+    "dimensions_m": [
+     0.74,
+     0.581,
+     1.154
+    ],
+    "seconds": 18.7
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 20.2,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499612,
+    "tris_low": 60000,
+    "opposite_face_edges": 3589,
+    "edges": 90000,
+    "seconds": 18.6
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 20.1,
+   "result": {
+    "isole": 1513,
+    "copertura": 0.525,
+    "atlanti": 1,
+    "facce_senza_area": 614,
+    "tela": [
+     3271,
+     3223
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 509.3,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.0008,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_FataTonda_N.png",
+     "basecolor": "//../textures/T_FataTonda_BC.png",
+     "roughness": "//../textures/T_FataTonda_R.png",
+     "ao": "//../textures/T_FataTonda_AO.png"
+    },
+    "saved": "/tmp/w/out2/fata_tonda/_work/fata_tonda_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "ok": true,
+    "material": "M_FataTonda",
+    "maps": {
+     "basecolor": "T_FataTonda_BC.png",
+     "roughness": "T_FataTonda_R.png",
+     "ao": "T_FataTonda_AO.png",
+     "normal": "T_FataTonda_N.png"
+    },
+    "assigned": [
+     "fata_tonda"
+    ],
+    "saved": "/tmp/w/out2/fata_tonda/_work/fata_tonda_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.5,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_FataTonda"
+    ],
+    "images": [
+     "//textures/T_FataTonda_AO.png",
+     "//textures/T_FataTonda_BC.png",
+     "//textures/T_FataTonda_N.png",
+     "//textures/T_FataTonda_R.png"
+    ],
+    "tris": 60000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: fata_tonda (17 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": -0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "fata_tonda",
+      "tri_pairs": 17
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "fata_tonda": {
+      "verts": 29984,
+      "faces": 60000,
+      "tris": 60000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 27.0
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 1.7,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "fata_tonda": {
+      "LOD0": 60000,
+      "LOD1": 30000,
+      "LOD2": 12000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/w/out2/fata_tonda/fata_tonda.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.0,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/fata_tonda/fata_tonda.glb",
+      "ok": true,
+      "kb": 40076.2,
+      "objects": [
+       "fata_tonda"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 60000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.2,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/w/out2/fata_tonda/fata_tonda.glb",
+    "bytes": 41038012,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 60000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.2052938,
+      0.1613022,
+      0.3201076
+     ],
+     "center_m": [
+      -3.688037395477295e-06,
+      -1.3548880815505981e-05,
+      0.160011361926081
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 60000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.2052938,
+      0.1613022,
+      0.3201076
+     ],
+     "center_m": [
+      -3.688037395477295e-06,
+      -1.3548880815505981e-05,
+      0.160011361926081
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 3.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/fata_tonda/fata_tonda_LOD1.glb",
+      "ok": true,
+      "kb": 39049.8,
+      "objects": [
+       "fata_tonda_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 30000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 3.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/fata_tonda/fata_tonda_LOD2.glb",
+      "ok": true,
+      "kb": 38398.9,
+      "objects": [
+       "fata_tonda_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 12000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.6,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 60000,
+ "dimensions_m": [
+  0.2052938,
+  0.1613022,
+  0.3201076
+ ],
+ "error": "10_review fallito (codice -6); vedi /tmp/w/out2/fata_tonda/pipeline_log.txt",
+ "seconds": 592.5
+}

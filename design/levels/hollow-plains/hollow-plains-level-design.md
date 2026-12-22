@@ -191,9 +191,13 @@ In piazza, attorno al pozzo: banco, carretto, vasi, ceste e panni stesi. Nel cor
 | Mura di cresta continue dal mastio alla valle | `CRESTS` e `CREST_SIZE` in `gen_borgo.py`; ogni pezzo poggia sul punto più basso della sua campata |
 | Verde lungo muri, sentiero e ruscello (erba, lavanda, felci, cespugli, margherite, ciottoli) | regole `borgo_*` in `hollow_plains_dressing.json`, sulle linee `lines` del layout (`green_lines` in `gen_borgo.py`) |
 | Niente rocce automatiche sulle scarpate costruite | `no_cliffs` nel layout: cerchi (x, z, raggio) |
+| Chiazze di erba bassa e terra calpestata | `worn()` in `gen_borgo.py`: (x, z, raggio, forza 0-1), dipinte dal mondo sul terreno |
+| Erba più verde lungo acqua, muri e orti | `greens()` in `gen_borgo.py`, moltiplica la tinta del suolo e dell'erba |
+| Selciato di piazza e cortile | `terrain_hp_paving_albedo.png` (pietra chiara, muschio nelle fughe), `STONE_UV_SCALE`, ciuffi con le regole `paving_tufts_*` |
 | Ora delle viste di controllo | `tools/godot/hollow_plains_shots.gd`: il nome di un preset oppure un'ora del ciclo ("14.8"), senza nuvole di passaggio |
 
-Confronto con i concept: `production/qa/evidence/environments/hollow-plains-borgo-concept-2026-12-22.jpg`
+Confronto dei tre luoghi con i concept: `production/qa/evidence/environments/hollow-plains-tre-luoghi-concept-2026-12-22.jpg`.
+Borgo, primo confronto: `production/qa/evidence/environments/hollow-plains-borgo-concept-2026-12-22.jpg`
 (prima versione: `hollow-plains-borgo-ripiani-2026-12-22.jpg`).
 Differenze rimaste: alberi e vegetazione ai piedi dei muri (attendono gli alberi nuovi), lastricato ancora scuro in ombra, dislivelli nel resto del livello.
 Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
