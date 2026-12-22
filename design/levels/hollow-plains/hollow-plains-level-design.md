@@ -128,7 +128,7 @@ Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/
 | Erba fitta attorno alla telecamera, scatter e tinte | `data/hollow_plains_dressing.json` |
 | Schermate e prova di camminata | `tools/godot/hollow_plains_shots.tscn`, `tools/godot/hollow_plains_walk.tscn` (entra in tutti gli edifici) |
 
-Oggetti posati: 922, contro i circa 670 della sezione 9.5 (in più staccionate, vasi e massi). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
+Oggetti posati: 1.336, contro i circa 670 della sezione 9.5 (in più alberi, staccionate, vasi e massi). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
 **Ancora da fare:** edifici e prop rifiniti al posto dei volumi, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
 luci definitive e ciclo del giorno, misura dei fotogrammi sulla GTX 1660 Super, scena separata della Pancia.
 
@@ -184,16 +184,22 @@ Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finch
 | Altarini di strada con la campana (riferimento all'haetae) | 1,2 m | 6 | incroci | P2 | ○ |
 | Ossa di animali (scheletro di capra, di bue) | 1-2 m | 15 | strada est, torrente | P2 | ○ |
 
-### 9.3 Natura e scatter
-| Elemento | Quantità | Pri. | Stato |
-| --- | --- | --- | --- |
-| Erba alta (3 densità, vento) | 100.000 istanze, visibilità 150 m | P0 | ○ (shader vento dal thread effetti) |
-| Cespugli di spine e arbusti secchi | 3.000 | P1 | ○ |
-| Rocce e massi di campo (riuso di quelli esistenti in tinta siena) | 400 | P1 | ◐ |
-| Ceppi e tronchi caduti (riuso Cedar Deep, tinta secca) | 60 | P2 | ◐ |
-| Fiori selvatici, ciuffi di paglia | 5.000 | P2 | ○ |
-| Letto del torrente secco: ghiaia e massi tondi | 1 strip da 800 m | P1 | ○ |
-| Gobba del Margine del Cielo con pietre erette | 12 | P1 | ○ |
+### 9.3 Natura e scatter (fatto, da rifinire)
+Fonti: `gen_layout.py` (alberi, massi, tavolati, zone di colore) e `data/hollow_plains_dressing.json` (tutto il resto).
+
+| Elemento | Quantità | Stato |
+| --- | --- | --- |
+| Erba: secca, di prato, grano, pennacchi, canne del torrente | circa 100.000 ciuffi, più l'erba fitta attorno alla telecamera | ● |
+| Fiori a chiazze: cardi lungo le strade, papaveri nel grano, margherite e fiordalisi nei prati | circa 28.000 ciuffi | ● forma provvisoria |
+| Arbusti: brughiera, ginestre a gruppi, siepi di strada | circa 8.300 | ● forma provvisoria |
+| Alberi: 17 boschetti, 8 filari, sponde del torrente, attorno alle case | circa 330 (ontano in due tinte) | ◐ serve una specie propria |
+| Pietre piatte, ciottoli di strada, sassi di campo | circa 3.200 | ● |
+| Massi: torrente, pianura, frane ai piedi dei tavolati | circa 240 | ● |
+| Sei tavolati ai bordi della mappa e undici all'orizzonte (oltre il confine, non raggiungibili) | 17 | ● |
+
+**Zone di colore** (`hollow_plains_tint.png` per suolo ed erba, `hollow_plains_zones.png` per i pesi): prato verde lungo il torrente, attorno ai villaggi
+e nei boschetti; brughiera viola-salvia a nord-ovest; grano chiaro a sud; terra bruciata attorno all'Arena Aperta, dove passa Khodumodumo;
+gesso nella conca. Le strade e le piazze tengono il colore della terra.
 
 ### 9.4 Il castello: deciso da Valerio (22 dicembre 2026)
 Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha approvato la proposta: **nessun castello abitato**, due elementi al suo posto.
