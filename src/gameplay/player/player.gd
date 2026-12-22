@@ -306,8 +306,8 @@ func guard_time() -> float:
 func filter_hit(info: DamageInfo) -> bool:
 	if state == State.DEAD:
 		return false
-	if is_invulnerable():
-		if _state_time <= stats.close_dodge_window:
+	if is_invulnerable() or (info.jumpable and not is_on_floor()):
+		if _state_time <= stats.close_dodge_window and is_invulnerable():
 			_on_perfect_dodge()
 		return false
 	var assist := GameSession.accessibility

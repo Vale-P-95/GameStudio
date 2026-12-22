@@ -13,9 +13,7 @@ import cv2
 import numpy as np
 from scipy.sparse import coo_matrix
 
-qui = Path(__file__).resolve()
-for p in (qui.parents[5] / "tools/creature_pipeline" if len(qui.parents) > 5 else qui.parent, Path("/home/user/GameStudio/tools/creature_pipeline")):
-    sys.path.append(str(p))
+sys.path.append(str(Path(__file__).resolve().parents[5] / "tools/creature_pipeline"))
 from pieghe import Glb  # noqa: E402
 from texel import liscio  # noqa: E402
 

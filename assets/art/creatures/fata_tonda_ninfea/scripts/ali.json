@@ -1,0 +1,41 @@
+{
+ "nome": "fata_tonda_ninfea",
+ "radice": [
+  0.0425,
+  0.6259
+ ],
+ "velo": [
+  0.86,
+  0.9,
+  0.93
+ ],
+ "base": [
+  0.8,
+  0.52,
+  0.6
+ ],
+ "ali": {
+  "Alta": {
+   "lungo": 0.52,
+   "largo": 0.115,
+   "su": 44,
+   "dietro": 38,
+   "dz": 0.012,
+   "picco": 0.66,
+   "punta": 0.7,
+   "righe": 4,
+   "seme": 47
+  },
+  "Bassa": {
+   "lungo": 0.4,
+   "largo": 0.1,
+   "su": 4,
+   "dietro": 34,
+   "dz": -0.014,
+   "picco": 0.6,
+   "punta": 0.66,
+   "righe": 4,
+   "seme": 53
+  }
+ }
+}

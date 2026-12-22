@@ -153,7 +153,8 @@ func _scatter(rule: Dictionary) -> void:
 		var h: float = _height_source.call(x, z)
 		if h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0)):
 			continue
-		if _slope_at(x, z) > float(rule.get("max_slope", 1.0)):
+		var slope := _slope_at(x, z)
+		if slope > float(rule.get("max_slope", 1.0)) or slope < float(rule.get("min_slope", 0.0)):
 			continue
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
@@ -349,6 +350,10 @@ func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: flo
 	instance.multimesh = hull
 	var material := ShaderMaterial.new()
 	material.shader = shader
+	# The thin sepia line of the kit pieces: the default of the shader reads as black on rocks.
+	material.set_shader_parameter("width", 0.004)
+	material.set_shader_parameter("distance_gain", 0.0009)
+	material.set_shader_parameter("max_width", 0.022)
 	instance.material_override = material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	instance.visibility_range_end = visible_to

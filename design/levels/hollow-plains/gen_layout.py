@@ -43,7 +43,7 @@ EMPTY_VILLAGE = dict(c=(-60, 300), r=70)
 LIVED_VILLAGE = dict(c=(-300, 80), r=66)
 SKY_EDGE = dict(c=(480, -250), r=110, h=13.0)
 OPEN_ARENA = dict(c=(520, -300), r=150)
-NW_HILL = dict(c=(-430, -380), r=100, h=20.0)
+NW_HILL = dict(c=(-430, -380), r=64, h=26.0)
 SCOOP = dict(c=(230, -560), r=125, depth=26.0)   # la conca scavata all'orizzonte del concept
 STREAM = [(196, -452), (185, -410), (215, -330), (190, -190), (215, -60), (195, 80), (225, 230), (205, 400), (230, 700)]
 
@@ -215,15 +215,19 @@ def flatten(h, X, Z, cx, cz, r, margin):
 
 
 def seat_walls(items, h):
-    """Muri di contenimento e scale: la cima resta a filo del terreno che reggono, qualunque sia il piede."""
-    spec = dict(wall_retain_250=(2.5, 1.2, 0.12), wall_retain_120=(1.2, 1.2, 0.12), stairs_ramp=(2.5, 4.4, 0.0), stairs_wide=(1.0, 2.2, 0.0))
-    court = sample_height(h, *borgo.world((0, 16)))
+    """Muri di contenimento e scale: la cima resta a filo del terreno che reggono, qualunque sia il piede.
+    Le mura di cresta poggiano invece sul punto piu' basso della loro campata."""
+    spec = dict(wall_retain_250=(2.5, 1.2, 0.12), wall_retain_120=(1.2, 1.2, 0.12), stairs_ramp=(2.5, 4.4, 0.0), stairs_worn=(3.25, 4.4, -0.14), stairs_wide=(1.0, 2.2, 0.0))
+    court = sample_height(h, *borgo.world((0, 3)))
     for i in items:
+        a = math.radians(i["yaw"])
+        if "span" in i:
+            half = i.pop("span")
+            i["y"] = round(min(sample_height(h, i["x"] + t * half * math.cos(a), i["z"] - t * half * math.sin(a)) for t in (-1, -0.5, 0, 0.5, 1)) + 0.25, 2)
         for k, (tall, back, lip) in spec.items():
             if i["k"].startswith(k) and "shelf" in i:              # borgo: la quota del ripiano e' nota
-                i["y"] = round(court + i.pop("shelf") + lip - tall, 2)
+                i["y"] = round(court + i.pop("shelf") + lip - tall * i.get("s", 1.0), 2)
             elif i["k"].startswith(k) and "y" not in i:
-                a = math.radians(i["yaw"])
                 above = sample_height(h, i["x"] - back * math.sin(a), i["z"] - back * math.cos(a))
                 i["y"] = round(above + lip - tall, 2)
 
@@ -256,16 +260,31 @@ def hill_shelves(h, X, Z):
         pull = 1 / (away + 0.3) ** 3                               # fuori dai ripiani comanda il piu' vicino
         total, mixed, closest = total + pull, mixed + pull * level, np.minimum(closest, away)
         masks.append((within, level))
-    w = smoothstep(16.0, 0.0, closest)
+    w = smoothstep(32.0, 0.0, closest)
     h[:] = h * (1 - w) + mixed / total * w
     for mask, level in masks:
         h[mask] = level
-    for edge, deg, level in borgo.STAIRS:                          # pianerottolo in cima, vuoto sotto la rampa
+    for ramp in borgo.RAMPS:                                       # sentieri e letto del ruscello in pendenza
+        gap, level = np.full_like(h, 1e9), np.zeros_like(h)
+        for (u0, v0, y0), (u1, v1, y1) in zip(ramp["pts"], ramp["pts"][1:]):
+            (x0, z0), (x1, z1) = borgo.world((u0, v0)), borgo.world((u1, v1))
+            t = np.clip(((X - x0) * (x1 - x0) + (Z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1)
+            d = np.hypot(X - x0 - t * (x1 - x0), Z - z0 - t * (z1 - z0))
+            level, gap = np.where(d < gap, top + y0 + (y1 - y0) * t, level), np.minimum(gap, d)
+        w = smoothstep(ramp["half"] + 1.4, ramp["half"], gap)
+        h[:] = h * (1 - w) + level * w
+    for edge, deg, level in borgo.STAIRS:                          # pianerottolo in cima, il terreno segue la rampa da sotto
         (x0, z0), a = borgo.world(edge), math.radians(borgo.turn(deg))
         down, side = (X - x0) * math.sin(a) + (Z - z0) * math.cos(a), (X - x0) * math.cos(a) - (Z - z0) * math.sin(a)
-        strip = np.abs(side) < 2.0
-        h[strip & (down > -3.0) & (down <= -0.6)] = top + level
-        h[strip & (down > -0.6) & (down < 4.6)] = top + level - 2.5
+        strip = np.abs(side) < 2.3
+        h[strip & (down > -2.4) & (down <= -1.0)] = top + level
+        under = strip & (down > -1.0) & (down < borgo.STAIR_RUN - 1.4)
+        slope = top + level - 0.45 - borgo.STAIR_RISE * np.clip((down + 1.2) / borgo.STAIR_RUN, 0, 1)
+        h[under] = slope[under]
+        # verso il ruscello la sponda scende dolce, cosi' ci cresce l'erba
+        bank = side * np.sign((borgo.world((edge[0] - 1, edge[1]))[0] - x0) * math.cos(a) - (borgo.world((edge[0] - 1, edge[1]))[1] - z0) * math.sin(a))
+        w = np.where((bank > 2.2) & (down > -2.4) & (down < borgo.STAIR_RUN), smoothstep(6.0, 2.2, bank), 0.0)
+        h[:] = h * (1 - w) + np.minimum(slope, top + level - 0.2) * w
     d = dist_to_polyline(X, Z, [borgo.world(p) for p in borgo.BROOK])
     h -= 0.45 * smoothstep(1.7, 0.5, d)
 
@@ -338,6 +357,9 @@ def build_zones(items):
         w = np.clip(weight, 0, 1)[..., None]
         tint = tint * (1 - w) + np.array(col) * w
     tint = np.clip(tint * (1 + 0.10 * fine[..., None]), 0, 1)
+    for line, r, col, force in borgo.greens():                       # ruscello, piede dei muri, orti: erba fresca
+        w = (force * smoothstep(r, r * 0.35, dist_to_polyline(X, Z, line) + 1.2 * fine))[..., None]
+        tint = tint * (1 - w) + np.array(col) * w
     # la terra battuta (strade, piazze, sotto gli edifici) tiene il suo colore, appena raffreddato
     earth = np.zeros((N, N), np.float32)
     for p in PATHS.values():
@@ -351,6 +373,9 @@ def build_zones(items):
         cut = (slice(max(i - k, 0), i + k), slice(max(j - k, 0), j + k))
         earth[cut] = np.maximum(earth[cut], smoothstep(r + 5, r - 1, np.hypot(X[cut] - x, Z[cut] - z)))
     tint = tint * (1 - earth[..., None]) + np.array([0.90, 0.93, 1.0]) * earth[..., None]
+    for area in places.PAVED:                                        # selciato di pietra chiara, non arancione
+        m = polygon_mask(area["poly"])[..., None] * (1 if area["layer"] == "stone" else 0)
+        tint = tint * (1 - m) + np.array([0.90, 0.94, 0.98]) * (1 + 0.10 * fine[..., None]) * m
     clear = 1 - np.clip(scorched + chalk, 0, 1)
     return tint, np.stack([meadow * clear, heath * clear, wheat * (1 - meadow) * clear], -1)
 
@@ -693,7 +718,10 @@ def main():
                      r16_file="hollow_plains_height.r16", import_position=[-HALF, 0, -HALF], water_level_y=None),
         stream=dict(name="Dry Stream", width_m=11, pts=[list(p) for p in STREAM]),
         lanes=[dict(id="hill_lane", width_m=1.7, pts=[list(borgo.world(p)) for p in borgo.LANE])],
-        brooks=[dict(id="hill_brook", width_m=1.1, pts=[list(borgo.world(p)) for p in borgo.BROOK])],
+        no_cliffs=[[*borgo.world((0, 24)), 46]],
+        lines=borgo.green_lines(lambda x, z: any(places.gap(i, x, z) < 0.5 for i in items if i["k"] in places.FOOT and i["zone"] == "nw_hill")),
+        worn=borgo.worn(random.Random(SEED + 77)),
+        brooks=[dict(id="hill_brook", width_m=0.95, pts=[list(borgo.world(p)) for p in borgo.BROOK])],
         fields=[dict(id=f["id"], c=list(f["c"]), size=list(f["size"]), yaw=f["yaw"]) for f in FIELDS],
         villages=[dict(id="empty_village", c=list(EMPTY_VILLAGE["c"]), r=26), dict(id="lived_village", c=list(LIVED_VILLAGE["c"]), r=10)],
         trodden=[[i["x"], i["z"], round(TRODDEN[i["k"]] * i.get("s", 1.0), 1)] for i in items if i["k"] in TRODDEN],
