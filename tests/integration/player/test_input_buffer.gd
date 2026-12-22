@@ -77,3 +77,26 @@ func test_stick_does_not_cut_a_heavy() -> void:
 	_player.input.move = Vector2(0, -1)
 	await PhysicsTicks.run(self, _ticks(heavy.windup + heavy.active + heavy.recovery * 0.8))
 	assert_int(_player.state).is_equal(Player.State.ATTACK)
+
+
+func test_the_guard_raised_during_a_light_fires_once_the_hit_is_over() -> void:
+	_player.input.attack_light_pressed = true
+	var light := _player._light_attacks[0]
+	await PhysicsTicks.run(self, _ticks(light.windup) + 1)
+	_player.input.block_pressed = true
+	_player.input.block_held = true
+	await PhysicsTicks.run(self, 1)
+	_player.input.block_pressed = false
+	assert_int(_player.state).is_equal(Player.State.ATTACK)
+	await PhysicsTicks.run(self, _ticks(light.active) + 2)
+	assert_int(_player.state).is_equal(Player.State.BLOCK)
+
+
+func test_the_guard_does_not_cut_a_heavy() -> void:
+	_player.input.attack_heavy_pressed = true
+	var heavy := _player._heavy_attack
+	await PhysicsTicks.run(self, 2)
+	_player.input.block_pressed = true
+	_player.input.block_held = true
+	await PhysicsTicks.run(self, _ticks(heavy.windup + heavy.active + heavy.recovery * 0.5))
+	assert_int(_player.state).is_equal(Player.State.ATTACK)

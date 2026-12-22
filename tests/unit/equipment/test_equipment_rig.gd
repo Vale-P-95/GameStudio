@@ -93,6 +93,27 @@ func test_twin_tools_fill_both_hands() -> void:
 	assert_int(_weapons_in(_rig.slot(&"DEF-hand.L"))).is_equal(0)
 
 
+func test_the_sling_in_the_hand_uses_its_own_model_and_loses_the_stone() -> void:
+	var stone := Node3D.new()
+	stone.name = EquipmentRig.SLING_STONE
+	var root := Node3D.new()
+	root.name = "HandSling"
+	root.add_child(stone)
+	stone.owner = root
+	var scene := PackedScene.new()
+	scene.pack(root)
+	root.free()
+	var sling: Weapon = (load(SLING) as Weapon).duplicate()
+	sling.hand_scene = scene
+	_rig.show_sling_in_hand(sling)
+	var held := _hand.find_child(EquipmentRig.SLING_STONE, true, false) as Node3D
+	assert_object(held).is_not_null()
+	_rig.show_stone_in_sling(false)
+	assert_bool(held.visible).is_false()
+	_rig.show_stone_in_sling(true)
+	assert_bool(held.visible).is_true()
+
+
 func test_aiming_swaps_the_hand_weapon_for_the_sling() -> void:
 	var stowed: Array[Weapon] = []
 	_rig.show_weapons(load(PUNT_POLE), stowed, load(SLING))

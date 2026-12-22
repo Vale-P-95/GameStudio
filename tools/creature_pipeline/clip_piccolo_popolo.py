@@ -1,7 +1,7 @@
 """Le clip di leprecauni e fate: per ogni carattere, il movimento catturato di Wren riadattato e i gesti propri.
 
 `clip(corpo, sorgente, carattere)` restituisce {nome: (Moto, ciclo)}. Le scrive nel modello `blender/clip_scrivi.py`.
-Leprecauni: Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point. Fate (in volo): Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point, Dance.
+Leprecauni: Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point (e al banco Hammer, HammerDown, HammerUp, HammerBow). Fate (in volo): Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point, Dance.
 """
 import sys
 
@@ -33,7 +33,7 @@ DEST, SIN = "R", "L"
 
 # Carattere: come sta e come si muove ogni corpo. Gradi e fattori rispetto a Wren.
 CARATTERI = {
-    "leprecauno": dict(tipo="lep", curva=4, dondola=1.5, apre=9, passo=0.92, ritmo=1.18, alza=1.25, rimbalzo=1.3, largo=0.008, ginocchia=14),
+    "leprecauno": dict(calzolaio=True, tipo="lep", curva=4, dondola=1.5, apre=9, passo=0.92, ritmo=1.18, alza=1.25, rimbalzo=1.3, largo=0.008, ginocchia=14),
     "leprecauno_panciuto": dict(tipo="lep", curva=-4, dondola=3.4, apre=17, passo=0.86, ritmo=1.16, alza=1.05, rimbalzo=0.9, largo=0.012, ginocchia=20, pancia=True),
     "leprecauno_fiera": dict(mancino=True, tipo="lep", curva=-3, dondola=2.2, apre=15, passo=1.15, ritmo=1.22, alza=1.45, rimbalzo=1.5, largo=0.006, ginocchia=16, pancia=True, spavaldo=True),
     "leprecauno_anziano": dict(tipo="lep", curva=10, dondola=1.7, apre=6, passo=0.70, ritmo=0.86, alza=0.62, rimbalzo=0.6, largo=0.006, ginocchia=16, trema=1.0, bastone=True),
@@ -87,7 +87,7 @@ def respiro(m, n, forza=1.0):
     m.bacino[:, 2] += 0.004 * forza * m.c.testa["head"][2] * onda(m.T, n, -0.03)
 
 
-def dita(m, gradi, lati="LR", ciclo=True):
+def dita(m, gradi, lati="LR"):
     for lato in lati:
         s = 1 if lato == "L" else -1
         m.aggiungi_locale(f"fingers.{lato}", asse_dita(m.c, lato), np.asarray(gradi, float) * s)
@@ -226,6 +226,152 @@ def rifinisci(m, car, ciclo, vento=0.0):
     return m
 
 
+# --- al banco da calzolaio ---
+# Misure in metri nello spazio del modello (fronte = -Y): le stesse di `tools/blender/cobbler_kit.py` e `cobbler_bench.gd`.
+BATTE = np.array([-0.012, -0.285, 0.412])                            # dove cade la bocca del martello: la suola della scarpa sulla forma
+POSATO = np.array([-0.165, -0.285, 0.325])                           # dove la bocca tocca il piano quando lo posa
+TESTA = np.array([0.0, -0.115, -0.030])                              # centro della bocca rispetto all'impugnatura
+PRESA = 28.0                                                         # inclinazione del manico nel pugno, gradi
+BATTUTA = 34                                                         # quadri tra due colpi: pari, perché Godot importa a 30 al secondo
+
+
+def impugnatura(c):
+    """Punto della mano destra al riposo in cui passa il manico."""
+    a, b = c.testa["hand.R"], c.testa["fingers.R"]
+    return a + 0.90 * (b - a) + np.array([0.020, 0.0, 0.0])
+
+
+def tieni_martello(m, bocca, alza, gira, w=None):
+    """La mano destra porta il martello: `bocca` (T, 3) è il punto che batte, `alza` e `gira` i gradi del manico. Il braccio segue."""
+    c, T = m.c, m.T
+    w = np.ones(T) if w is None else np.asarray(w, float)
+    R = rot(Z, np.broadcast_to(gira, T)) @ rot(X, -np.broadcast_to(alza, T))
+    mano = R @ rot(X, -PRESA)
+    pugno = bocca - R @ TESTA
+    polso = pugno - mano @ (impugnatura(c) - c.testa["hand.R"])
+    chiusa = np.swapaxes(m.D["hand.R"], 1, 2) @ m.D["fingers.R"]
+    mira_braccio(m, DEST, polso, w, gomito=[-0.75, 0.55, -0.25])
+    m.D["hand.R"] = frazione(mano @ np.swapaxes(m.D["hand.R"], 1, 2), w[:, None]) @ m.D["hand.R"]
+    m.D["fingers.R"] = m.D["hand.R"] @ chiusa
+
+
+def tieni_scarpa(m, punto, w=None, cede=0.0):
+    """La mano sinistra tiene ferma la scarpa di piatto: `punto` (T, 3) è il centro del palmo."""
+    c, T = m.c, m.T
+    w = np.ones(T) if w is None else np.asarray(w, float)
+    mano = rot(Z, np.full(T, -30.0)) @ rot(X, -58.0 + cede * np.ones(T)) @ rot(Z, np.full(T, 38.0))
+    a, b = c.testa["hand.L"], c.testa["fingers.L"]
+    polso = punto - mano @ (b - a)
+    chiusa = np.swapaxes(m.D["hand.L"], 1, 2) @ m.D["fingers.L"]
+    mira_braccio(m, SIN, polso, w, gomito=[0.8, 0.5, -0.3])
+    m.D["hand.L"] = frazione(mano @ np.swapaxes(m.D["hand.L"], 1, 2), w[:, None]) @ m.D["hand.L"]
+    m.D["fingers.L"] = m.D["hand.L"] @ chiusa
+
+
+def chino(m, w):
+    """Busto sul lavoro: si piega dalle anche, la testa guarda la suola."""
+    m.aggiungi("hips", X, 5 * w)
+    m.aggiungi("spine", X, 5 * w)
+    m.aggiungi("chest", X, 8 * w)
+    m.aggiungi("neck", X, 5 * w)
+    m.aggiungi("head", X, 9 * w)
+    m.bacino[:, 1] += 0.012 * m.c.alt * w
+
+
+def banco(c, S, car):
+    """Hammer (ciclo di otto battute: sei colpi, poi controlla la suola), HammerDown (posa il martello), HammerUp (lo riprende) e HammerBow (saluto breve)."""
+    r, H = {"HammerBow": inchino(c, S, car, 11, 0.55)}, c.alt          # davanti alla scarpa l'inchino pieno ci finirebbe dentro
+    SCARPA = BATTE + np.array([0.058, 0.030, -0.012])
+    # --- sei colpi mai uguali, due battute per guardare il lavoro
+    T = BATTUTA * 8
+    m = fermo(c, S, car, T)
+    respiro(m, 2, 0.8)
+    d = T / FPS
+    b = BATTUTA / FPS
+    forza = [0.78, 1.0, 0.70, 0.95, 0.74, 1.12]                      # quanto carica prima di ogni colpo; l'ultimo prima della pausa è il più forte
+    alza, su, urto = np.zeros(T), np.zeros(T), np.zeros(T)
+    for i in range(T):
+        k, u = divmod(i, BATTUTA)
+        u /= BATTUTA
+        if k >= 5:
+            continue
+        f = forza[k + 1]
+        # rimbalzo, salita che rallenta in cima, caduta che accelera fino al contatto
+        sale = np.sin(np.pi / 2 * min(u / 0.60, 1)) ** 1.15 if u < 0.68 else 1 - ((u - 0.68) / 0.32) ** 2.1
+        polso = np.sin(np.pi / 2 * min(u / 0.70, 1)) ** 1.5 if u < 0.76 else 1 - ((u - 0.76) / 0.24) ** 1.7       # il polso è in ritardo sul gomito: frusta
+        su[i], alza[i] = f * sale, f * polso
+    p0, p1 = 5 * BATTUTA, T
+    n = p1 - p0
+    x = np.arange(n) / FPS
+    from scipy.interpolate import PchipInterpolator as Pc
+
+    fine = n / FPS
+    c1 = Pc([0, 0.18, 0.48, 1.05, fine - 0.30, fine - 0.19, fine - 0.09, fine], [0, 0.42, 0.62, 0.62, 0.86, 0.84, 0.50, 0.0])
+    su[p0:], alza[p0:] = c1(x) * forza[0] / 0.86, Pc([0, 0.22, 0.5, 1.05, fine - 0.26, fine - 0.15, fine - 0.07, fine], [0, 0.3, 0.75, 0.7, 0.85, 0.86, 0.5, 0.0])(x) * forza[0] / 0.86
+    for k in range(6):                                               # il contraccolpo sale dal banco: busto e testa molleggiano dopo il contatto
+        t = np.arange(T) / FPS - k * b
+        t = np.where(t < 0, t + d, t)
+        urto += (0.75 + 0.35 * forza[k]) * np.exp(-t / 0.085) * np.sin(2 * np.pi * 5.0 * t) * (t < 0.5)
+    pausa = chiavi(T, (0, 0), (5 * b + 0.10, 0), (5 * b + 0.55, 1), (5 * b + 1.02, 1), (d - 0.12, 0), (d, 0))
+    alto = chiavi(T, (0, 0), (5 * b + 0.92, 0), (5 * b + 1.12, 1), (d - 0.26, 0.85), (d - 0.02, 0), (d, 0))                     # occhiata a chi gli sta davanti
+    chino(m, 0.95 + 0.12 * pausa - 0.35 * alto)
+    m.aggiungi("chest", Z, 7 - 5 * su * (1 - pausa) + 4 * pausa, dietro=("neck",))                                             # la spalla destra carica e scende con il colpo
+    m.aggiungi("chest", X, -3.6 * su * (1 - pausa) + 2.2 * urto)
+    m.aggiungi("shoulder.R", Y, 7 * su)
+    m.aggiungi("head", X, 2.6 * urto + 3 * pausa - 14 * alto)
+    m.aggiungi("neck", X, -4 * alto)
+    m.aggiungi("head", Y, 7 * pausa - 5 * alto + 1.5 * onda(T, 2, 0.15))
+    m.aggiungi("head", Z, 5 + 8 * pausa * (1 - alto) - 6 * alto)
+    m.bacino[:, 2] -= 0.0035 * H * urto.clip(0)
+    sposta_peso(m, chiavi(T, (0, -0.45), (5 * b, -0.35), (5 * b + 0.6, 0.55), (d - 0.45, 0.4), (d, -0.45)))
+    gambe(m, car["ginocchia"] * 0.6)
+    dita(m, 84, DEST)
+    dita(m, 16 + 10 * pausa * np.sin(2 * np.pi * 2.0 * m.t), SIN)
+    m.liscia(0.9)
+    tieni_martello(m, BATTE + np.stack([-0.070 * su - 0.020 * pausa, -0.016 * su, 0.150 * su - 0.035 * pausa], 1), 60 * alza, 32 - 14 * su)
+    carezza = np.stack([-0.030 * pausa, 0.028 * pausa * np.cos(2 * np.pi * (m.t - 5 * b) / 0.62), 0.016 * pausa], 1)          # nella pausa il palmo passa sulla suola
+    tieni_scarpa(m, SCARPA + carezza + np.stack([0 * su, 0 * su, -0.0025 * urto.clip(0)], 1), cede=10 * pausa)
+    sguardo(m, [(0, -2, -7), (5 * b + 0.35, 2, -9), (5 * b + 0.92, 0, 7), (d - 0.34, -2, -7)])
+    r["Hammer"] = (rifinisci(m, car, True), True)
+
+    # --- posa e riprende: stessa strada, tempi diversi
+    for nome, T in (("HammerDown", 72), ("HammerUp", 78)):
+        giu = nome == "HammerDown"
+        m = fermo(c, S, car, T)
+        d = T / FPS
+        if giu:                                                      # 0,60 s: la bocca tocca il piano e la mano si apre
+            k = chiavi(T, (0, 0), (0.10, 0.02), (0.52, 1), (d, 1))
+            arco = chiavi(T, (0, 0.55), (0.12, 0.72), (0.34, 0.50), (0.56, 0.0), (d, 0))
+            tiene = chiavi(T, (0, 1), (0.66, 1), (1.12, 0), (d, 0))
+            piega = chiavi(T, (0, 1), (0.30, 1.0), (0.56, 1.12), (1.10, 0), (d, 0))
+            chiude = chiavi(T, (0, 84), (0.60, 84), (0.74, 26), (d, 10))
+            volto = chiavi(T, (0, 0), (0.18, 0), (0.50, 1), (d, 1))
+        else:                                                        # 0,50 s: la mano è sul manico e si chiude
+            k = chiavi(T, (0, 1), (0.62, 1), (1.12, 0), (d, 0))
+            arco = chiavi(T, (0, 0), (0.60, 0), (0.80, 0.5), (1.08, 0.74), (d, 0.55))
+            tiene = chiavi(T, (0, 0), (0.06, 0), (0.46, 1), (d, 1))
+            piega = chiavi(T, (0, 0), (0.10, 0.05), (0.52, 1.12), (0.85, 1), (d, 1))
+            chiude = chiavi(T, (0, 10), (0.22, 4), (0.42, 22), (0.58, 84), (d, 84))
+            volto = chiavi(T, (0, 1), (0.10, 1), (0.36, 0), (d, 0))
+        chino(m, piega)
+        m.aggiungi("chest", Z, 7 * piega + 8 * k * tiene, dietro=("neck",))
+        m.aggiungi("shoulder.R", Y, 5 * arco)
+        m.aggiungi("head", X, -14 * volto * tiene)
+        m.aggiungi("head", Z, 5 * (1 - volto) - 12 * k * tiene * (1 - volto))
+        m.aggiungi("head", Y, 5 * volto * (1 - tiene))
+        sposta_peso(m, -0.45 - 0.4 * k * tiene + 0.9 * (1 - tiene))
+        gambe(m, car["ginocchia"] * (1 - 0.4 * piega.clip(0, 1)), ciclo=False)
+        dita(m, chiude, DEST)
+        dita(m, 14, SIN)
+        m.liscia(0.9, ciclo=False)
+        bocca = BATTE + (POSATO - BATTE) * k[:, None] + np.stack([-0.02 * arco, 0.01 * arco, 0.075 * arco], 1)
+        tieni_martello(m, bocca, 38 * arco + 1.0 * k, 32 - 22 * k, tiene)
+        tieni_scarpa(m, np.repeat(SCARPA[None], T, 0), tiene)
+        sguardo(m, [(0, -2, -7), (0.22, -10, -8), (0.50, 0, 6)] if giu else [(0, 0, 4), (0.12, -10, -8), (0.80, -2, -7)], False)
+        r[nome] = (rifinisci(m, car, False), False)
+    return r
+
+
 # --- leprecauni ---
 def stile(m, car, curva=1.0, dondola=1.0, passi=0):
     """Postura di base del corpo, uguale in tutte le clip."""
@@ -318,6 +464,34 @@ def sposta_peso(m, k, dir_=1.0):
     m.aggiungi("neck", Y, k * 0.9)
 
 
+def inchino(c, S, car, fondo, largo=0.95):
+    """Una mano al petto e l'altra al largo; `fondo` sono i gradi del busto."""
+    H = c.alt
+    T = 150
+    m = fermo(c, S, car, T)
+    q = chiavi(T, (0, 0), (0.18, -0.12), (0.85, 1), (1.25, 1.03), (1.4, 1), (2.15, -0.05), (2.5, 0))
+    m.aggiungi("hips", X, 0.42 * fondo * q)
+    m.aggiungi("spine", X, 0.35 * fondo * q)
+    m.aggiungi("chest", X, 0.45 * fondo * q)
+    m.aggiungi("neck", X, 0.15 * fondo * q)
+    m.aggiungi("head", X, (0.1 if "canopy" in m.D else 0.35) * fondo * chiavi(T, (0, 0), (0.3, -0.1), (1.0, 1), (1.5, 1), (2.2, -0.15), (2.5, 0)))
+    m.bacino[:, 1] += 0.0016 * fondo * H * q
+    m.bacino[:, 2] -= 0.0004 * fondo * H * q.clip(0)
+    k = chiavi(T, (0, 0), (0.12, 0), (0.75, 1), (1.5, 1), (2.2, 0), (2.5, 0))
+    pet = np.array([0.01, 0, 0]) * H + c.testa["chest"]
+    mano = m.pos("chest", [pet[0], -c.fronte(pet[2]) - 0.035 * H, pet[2]])
+    mira_braccio(m, DEST, mano, k)
+    sp = m.pos("upper_arm.L")
+    mira_braccio(m, SIN, sp + np.array([0.20, 0.09, -0.02]) * H, k * largo, gomito=[0.2, 0.5, -0.8])
+    gambe(m, car["ginocchia"])
+    dita(m, 10 + 6 * k)
+    m.liscia(1.5, ciclo=False)
+    sguardo(m, [(0, 0, 0), (0.7, 0, -8), (1.6, 0, 0)], False)
+    if "canopy" in m.D:                                              # la tenda resta sopra il cappello, non ci si infila
+        m.aggiungi("pole", X, 8 * q.clip(0))
+    return rifinisci(m, car, False), False
+
+
 def lep(c, S, car):
     r = {}
     H = c.alt
@@ -370,32 +544,7 @@ def lep(c, S, car):
     sguardo(m, [(0, 0, 0), (d * 0.2, 5, 1), (d * 0.45, -6, -2), (d * 0.6, 0, 0), (d * 0.85, 4, 3)])
     r["Talk"] = (rifinisci(m, car, True), True)
 
-    # inchino con una mano al petto e l'altra al largo
-    T = 150
-    m = fermo(c, S, car, T)
-    q = chiavi(T, (0, 0), (0.18, -0.12), (0.85, 1), (1.25, 1.03), (1.4, 1), (2.15, -0.05), (2.5, 0))
-    fondo = 34 if not car.get("carico") else 24
-    m.aggiungi("hips", X, 0.42 * fondo * q)
-    m.aggiungi("spine", X, 0.35 * fondo * q)
-    m.aggiungi("chest", X, 0.45 * fondo * q)
-    m.aggiungi("neck", X, 0.15 * fondo * q)
-    m.aggiungi("head", X, (0.1 if "canopy" in m.D else 0.35) * fondo * chiavi(T, (0, 0), (0.3, -0.1), (1.0, 1), (1.5, 1), (2.2, -0.15), (2.5, 0)))
-    m.bacino[:, 1] += 0.055 * H * q
-    m.bacino[:, 2] -= 0.014 * H * q.clip(0)
-    k = chiavi(T, (0, 0), (0.12, 0), (0.75, 1), (1.5, 1), (2.2, 0), (2.5, 0))
-    pet = np.array([0.01, 0, 0]) * H + c.testa["chest"]
-    mano = m.pos("chest", [pet[0], -c.fronte(pet[2]) - 0.035 * H, pet[2]])
-    mira_braccio(m, DEST, mano, k)
-    sp = m.pos("upper_arm.L")
-    mira_braccio(m, SIN, sp + np.array([0.20, 0.09, -0.02]) * H, k * 0.95, gomito=[0.2, 0.5, -0.8])
-    gambe(m, car["ginocchia"])
-    dita(m, 10 + 6 * k)
-    m.liscia(1.5, ciclo=False)
-    sguardo(m, [(0, 0, 0), (0.7, 0, -8), (1.6, 0, 0)], False)
-    if "canopy" in m.D:                                              # la tenda resta sopra il cappello, non ci si infila
-        m.aggiungi("pole", X, 8 * q.clip(0))
-    r["Bow"] = (rifinisci(m, car, False), False)
-
+    r["Bow"] = inchino(c, S, car, 34 if not car.get("carico") else 24)
     # indicare lontano per far voltare la testa a chi lo guarda
     T = 156
     m = fermo(c, S, car, T)
@@ -491,6 +640,8 @@ def lep(c, S, car):
     if "canopy" in m.D:
         m.aggiungi("pole", X, 7 * q.clip(0))
     r["Yield"] = (rifinisci(m, car, False), False)
+    if car.get("calzolaio"):
+        r.update(banco(c, S, car))
     return r
 
 

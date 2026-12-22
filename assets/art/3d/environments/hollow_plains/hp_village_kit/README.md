@@ -419,6 +419,40 @@ In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, p
 
 Per montarla: neve in rilievo a griglia di 4 m sotto tutto il campo, cumuli sopra le giunte, bordo della banchisa verso il mare. Le rupi vanno in fila a passo 6 m sul piano e a 5,5 m in curva; `floe_cliff_stairs` si infila fra due rupi col fondo 0,5 m dentro la fila. Il piano alto è a 7,4 m, con `floe_snow_hill` dietro per spezzare la linea. Montagne a 150-250 m e iceberg a 40-100 m chiudono l'orizzonte. Dentro la grotta serve una luce turchese.
 
+### La riva dei cacciatori
+
+Script `floe_coast.py`, concept 10 e capitolo 11. Zero crediti.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `floe_jetty_300` | modulo del pontile, passo 3 m lungo Z, largo 2,2: piano a quota 0 come la banchisa, mare a -1,2; costola con lanterna | 3,3 x 3,1 x 1,8 | 14.168 / 2.918 / 461 | - |
+| `floe_jetty_end` | testata del pontile: arco di costole, quattro gradini (collisione a rampa, 33 gradi) e pianale basso a -0,8 per le barche | 3,3 x 5,5 x 2,5 | 20.194 / 4.069 / 808 | - |
+| `floe_jetty_ramp` | rampa di 3 m che scende di 0,5 dal piano verso +Z, senza gradini | 2,7 x 3,1 x 0,8 | 8.033 / 1.284 / 286 | - |
+| `floe_umiak` | barca di pelli da carico, 7 m; in acqua va a quota mare -0,28 | 8,3 x 2,1 x 1,4 | 36.054 / 5.777 / 1.222 | - |
+| `floe_kayak` | kayak di pelle con arpione, pagaia e galleggiante; in acqua a quota mare -0,16 | 5,1 x 0,8 x 0,6 | 10.900 / 2.215 / 564 | - |
+| `floe_hull_shed` | rimessa sotto uno scafo rovesciato, si entra; dentro un kayak in riparazione | 6,7 x 9,1 x 3,4 | 74.705 / 20.898 / 4.922 | - |
+| `floe_sled_shop` | bottega delle slitte: tettoia di pelli, slitta in costruzione, banco | 6,2 x 5,4 x 3,0 | 29.927 / 7.757 / 2.419 | - |
+| `floe_ice_house` | ghiacciaia di blocchi di neve | 6,1 x 5,5 x 2,1 | 11.880 / 4.652 / 1.563 | - |
+| `floe_outpost` | avamposto della Cancelleria, cubo di pietra grigia col sigillo di ceralacca | 8,0 x 7,4 x 4,9 | 45.489 / 20.462 / 5.431 | 1 |
+| `floe_snowbank_den` | riparo scavato nella neve (scena con Calla), stanza 3 x 2,6 alta 1,9 | 8,6 x 8,0 x 2,7 | 13.793 / 3.714 / 1.182 | - |
+| `floe_hide_rack` | telaio con due pelli tese | 3,8 x 1,6 x 2,6 | 9.898 / 2.458 / 765 | - |
+| `floe_harpoon_stand` | rastrelliera di arpioni e galleggianti di foca | 2,3 x 1,2 x 2,4 | 13.269 / 3.073 / 925 | - |
+| `floe_log_pile` | catasta di legni di mare con telo | 3,3 x 2,0 x 0,8 | 10.572 / 3.218 / 1.229 | - |
+| `floe_drum` | tamburo del campo con orca e lupo dipinti | 2,0 x 1,2 x 2,0 | 5.497 / 1.976 / 528 | - |
+| `floe_breathing_hole` | buco nel ghiaccio dell'akhlut; si posa sul ghiaccio senza forarlo | 5,0 x 4,8 x 0,4 | 4.409 / 1.521 / 256 | - |
+| `floe_wolf_tracks` | otto orme verso il mare, si ripetono ogni 4 m; sulla neve in rilievo vanno alzate di 3 o 4 cm | 0,7 x 3,9 x 0,0 | 2.667 / 1.737 / 1.121 | - |
+
+Aperture, in coordinate Godot del pezzo (fronte +Z), per collegare gli interni:
+
+| Pezzo | Centro della soglia | Larghezza x altezza | Interno |
+|---|---|---|---|
+| `floe_hull_shed` | 0; 0; 3,1 | 3,0 x 2,4 | già modellato, si entra senza cambio di scena |
+| `floe_snowbank_den` | 0; 0; 2,4 | 1,2 x 1,5 | già modellato; il cunicolo finisce a z 0,9 |
+| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | da fare; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
+| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | da fare; portello chiuso, soglia a filo di terra |
+
+Il pontile parte dal bordo della banchisa: prima `floe_jetty_300` col centro 1,2 m oltre il bordo, poi un modulo ogni 3 m e la testata in fondo. La collisione del piano è una lastra continua da un modulo all'altro. Per appoggiarlo più in alto, `floe_jetty_ramp` va girata di 180 gradi all'attacco e il pontile alzato di 0,5 m.
+
 ## Gola di bambù (Eight Vales)
 
 In `../../eight_vales/`, script `bamboo.py`, concept `04-eight-vales-bambu.jpg`. Canneto, aceri rossi, rupi muschiate e ponte vermiglio. Prefisso `mountain_`.
@@ -513,3 +547,38 @@ brache, vesti, calze, grembiuli e teli. La stoffa nasce da un cartamodello ed è
   da `wind_field`. Chi carica i GLB senza `KitLibrary` deve chiamarla da sé, altrimenti i panni restano fermi e in tinta unita.
 - UV della stoffa: `u = (disegno + metri in larghezza / 2,4 + 0,5) / 4`, `v = metri sotto la corda / 2`.
 - Quota 0 delle due `clothesline` è l'attacco della corda; il capo più lungo arriva 1,45 m più in basso.
+
+## Conca del Tarantasio e arene di Stillmere
+
+Modelli in `tools/blender/village_kit/sink.py`, cartella `environments/stillmere/`, messi in scena da `src/levels/stillmere/sink_props.gd`
+con le posizioni di `stillmere_layout.json`. Quota 0 = pelo dell'acqua (per leva e barra di ghiaia, il terreno).
+
+| Pezzo | Cosa è | Triangoli LOD0 / 1 / 2 |
+|---|---|---|
+| `marsh_islet_a`, `marsh_islet_b` | isolotto di canne, raggio 9 m: rive in pendenza, si sale da ogni lato | 56.900 / 7.200 / 830 |
+| `marsh_wreck_a`, `marsh_wreck_b` | relitto 9 x 3 m, copertura piena | 23.300 / 4.300 / 940 |
+| `marsh_mooring_post` | palo d'ormeggio con cima e anello | 2.900 / 480 / 74 |
+| `marsh_trap_lever` | leva della trappola dei tronchi, cima verso +Z di Godot | 6.200 / 1.700 / 530 |
+| `marsh_gravel_bar` | barra di ghiaia 6 x 14 m, piana al centro | 30.300 / 10.600 / 2.000 |
+| `marsh_ink_rim` | orlo di fango e radici di una sorgente, raggio 3,5 m, senza collisione | 11.200 / 2.800 / 590 |
+| `marsh_fever_reeds_a`, `marsh_fever_reeds_b` | ciuffo di canne della febbre, 3 m, senza collisione | 5.100 / 730 / 32 |
+
+L'inchiostro vivo è un disco con `living_ink.gdshader`: `alive` a 1 si muove con fili d'oro, a 0 è fermo e opaco.
+
+## Ceppo delle offerte (Cedar Deep)
+
+`forest_offering_stump`, cartella `environments/cedar_deep/`: ceppo di cedro largo 1,6 m e alto 1 m con radici, muschio, funghi, ciotola,
+pane, mele, spighe, candele e nastri. 15.700 / 4.100 / 1.100 triangoli, collisione a cilindro di dodici lati. Sostituisce `OfferingStump`
+di `cedar_deep_world.gd`, da collegare quando la PR 436 è in main.
+
+## Cose da campo e da mano
+
+Modelli in `tools/blender/village_kit/hand.py`, messi in scena da `KitPiece` (`src/levels/kit/kit_piece.gd`: tre livelli di dettaglio,
+nessuna collisione, contorno più sottile per le cose piccole).
+
+| Pezzo | Dove si vede | Triangoli LOD0 / 1 / 2 |
+|---|---|---|
+| `camp_fire_base` | base di `src/vfx/fire.tscn`, diametro 1 m | 9.700 / 3.600 / 1.000 |
+| `bait_laid` | esca posata (`Bait`) | 2.300 / 740 / 220 |
+| `snare_loop` | laccio teso (`Snare`), raggio 0,8 m | 2.700 / 920 / 280 |
+| `sling_river_stone`, `sling_clay_shot`, `sling_colour_ball` | proiettili della fionda (`SlingStone`), raggio 8 cm, centro nell'origine | 900 / 300 / 40-130 |

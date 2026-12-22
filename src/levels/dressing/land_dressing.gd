@@ -1,8 +1,8 @@
 ## Scatters the vegetation and rocks of a land with MultiMesh, from a JSON rule list
 ## (data/<land>_dressing.json). Everything is deterministic: the same seed gives the same land.
-## Props are low-poly shapes painted flat in the colours of the visual bible; they have no
-## collision. A candidate position is rejected when it is outside its height or slope range,
-## on a path, or inside a point of interest.
+## Props have no collision, except the trunks (`trunk`) and the boulders (`solid`).
+## A candidate position is rejected when it is outside its height or slope range, on a path, or
+## inside a point of interest.
 class_name LandDressing
 extends Node3D
 
@@ -28,10 +28,14 @@ const ATTEMPTS_IN_ZONE := 30
 ## smallest side used (m).
 const CELL_SHARE := 0.5
 const MIN_CELL := 48.0
+## The shadows of the sun end at 190 m (DayNightCycle); a cell reaches a little further.
+const SHADOW_RANGE := 220.0
 const DEFAULT_RANGE := 300.0
 const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
 const STONE_SHADER := preload("res://assets/art/shaders/storybook_stone.gdshader")
-const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
+const OUTLINE_SHADER := "res://assets/art/shaders/land_line.gdshader"
+
+static var _ink: ShaderMaterial
 
 var _rules: Array = []
 var _seed := 1
@@ -45,6 +49,9 @@ var _patches: Dictionary = {}
 ## Free radius (m) of the points of interest that do not keep the usual share of theirs.
 var _clearings: Dictionary = {}
 var _trunks: Dictionary[Vector2, CylinderShape3D] = {}
+## Cells close to the objects of the layout, by distance (`off_objects`).
+var _by_objects: Dictionary[float, Dictionary] = {}
+var _hulls: Dictionary[Mesh, ConvexPolygonShape3D] = {}
 ## Trunks and rocks that keep their own room: x, z and radius, by squares of ROOM_CELL.
 var _rooms: Dictionary[Vector2i, PackedVector3Array] = {}
 
@@ -142,6 +149,18 @@ func _in_field(x: float, z: float) -> bool:
 	return false
 
 
+## True within `reach` metres of an object of the layout (houses, walls, trees): by cells.
+func _near_object(x: float, z: float, reach: float) -> bool:
+	if not _by_objects.has(reach):
+		var paths_and_pois := _blocked
+		_blocked = {}
+		for item: Dictionary in _layout.data.get("objects", []):
+			_block_disc(Vector2(float(item["x"]), float(item["z"])), reach)
+		_by_objects[reach] = _blocked
+		_blocked = paths_and_pois
+	return _by_objects[reach].has(Vector2i(floori(x / CLEAR_CELL), floori(z / CLEAR_CELL)))
+
+
 ## Takes a disc of `room` metres that no other trunk enters. `clear` more metres around the
 ## centre must be free of paths and points of interest: a giant has roots.
 func _take_room(x: float, z: float, room: float, clear: float) -> bool:
@@ -179,6 +198,7 @@ func _scatter(rule: Dictionary) -> void:
 	var flat := float(rule.get("flat", 1.0))
 	var room := float(rule.get("room", 0.0))
 	var clear := float(rule.get("clear", 0.0))
+	var off_objects := float(rule.get("off_objects", 0.0))
 	var transforms: Array[Transform3D] = []
 	var colors: Array[Color] = []
 	var palette: Array = rule["colors"]
@@ -195,6 +215,8 @@ func _scatter(rule: Dictionary) -> void:
 			continue
 		if rule.get("avoid_paths", true) and _is_blocked(x, z):
 			continue
+		if off_objects > 0.0 and _near_object(x, z, off_objects):
+			continue
 		if rule.get("avoid_fields", false) and _in_field(x, z):
 			continue
 		var h: float = _height_source.call(x, z)
@@ -208,7 +230,11 @@ func _scatter(rule: Dictionary) -> void:
 			continue
 		if rule.get("afloat", false):
 			h = float_level()
+		h -= float(rule.get("sink", 0.0)) * scale
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
+		if rule.has("tilt"):
+			var lean := deg_to_rad(rng.randf_range(0.0, float(rule["tilt"])))
+			basis = basis.rotated(Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU), lean)
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
@@ -220,6 +246,13 @@ func _scatter(rule: Dictionary) -> void:
 			_add_bushes(rule, cell, cells[cell], transforms, colors)
 		return
 	var mesh := mesh_from_scene(String(rule.get("mesh", "")))
+	if mesh != null and rule.has("far_meshes"):
+		var levels: Array[Mesh] = [mesh]
+		for path: String in rule["far_meshes"]:
+			levels.append(mesh_from_scene(path))
+		var joined := ArrayMesh.new()
+		LodMesh.join(joined, levels, rule["far_from"])
+		mesh = joined
 	if rule.has("grass"):
 		mesh = GrassMeshes.patch(String(rule["shape"]))
 	elif mesh == null:
@@ -278,6 +311,7 @@ static func stone_material(stone: Dictionary) -> ShaderMaterial:
 	paint.shader = STONE_SHADER
 	for key: String in stone:
 		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+	paint.set_shader_parameter("moss", 1.0 if stone.has("moss") else 0.0)
 	return paint
 
 
@@ -345,8 +379,28 @@ func _add_cell(
 		else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	)
 	add_child(instance)
+	if rule.get("solid", false):
+		_add_hulls(instance, mesh, members, transforms)
 	if rule.get("outline", false):
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
+
+
+## Convex colliders of the instances of a cell (`solid`): nobody walks through a boulder.
+func _add_hulls(
+	part: MultiMeshInstance3D, mesh: Mesh, members: PackedInt32Array, transforms: Array[Transform3D]
+) -> void:
+	if not _hulls.has(mesh):
+		_hulls[mesh] = mesh.create_convex_shape(true, true)
+	var body := StaticBody3D.new()
+	body.name = "%s_hulls" % part.name
+	body.collision_layer = LAYER_WORLD
+	body.position = part.position
+	for i in members:
+		var shape := CollisionShape3D.new()
+		shape.shape = _hulls[mesh]
+		shape.transform = transforms[i].translated(-part.position)
+		body.add_child(shape)
+	add_child(body)
 
 
 ## A cell of trees or bushes: `bush` is a spec of TreeLibrary (model, or a list the cells take
@@ -368,11 +422,9 @@ func _add_bushes(
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
-	multi.mesh = TreeLibrary.mesh(
-		String(models[absi(cell.x * 7 + cell.y * 3) % models.size()]),
-		String(spec["atlas"]),
-		ends.slice(0, TreeLibrary.level_count() - 1)
-	)
+	var model := String(models[absi(cell.x * 7 + cell.y * 3) % models.size()])
+	var steps := ends.slice(0, TreeLibrary.level_count() - 1)
+	multi.mesh = TreeLibrary.mesh(model, String(spec["atlas"]), steps)
 	multi.instance_count = members.size()
 	# The places are kept here: reading them back from the renderer is slow, and a headless one
 	# has none.
@@ -393,10 +445,32 @@ func _add_bushes(
 	part.visibility_range_end = float(ends[-1])
 	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
 	add_child(part)
+	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), steps.slice(0, 1), 1))
 	if spec.has("trunk"):
 		_add_trunks(part, spots, spec)
 	if spec.has("roots"):
 		_add_roots(part, spots, spec["roots"])
+
+
+## The shadow of a cell comes from a lighter mesh: the sun draws each tree up to four times, and
+## nobody counts the leaves of a shadow.
+func _add_shadow(part: MultiMeshInstance3D, mesh: Mesh) -> void:
+	if mesh == null:
+		return
+	var light := MultiMesh.new()
+	light.transform_format = MultiMesh.TRANSFORM_3D
+	light.mesh = mesh
+	light.instance_count = part.multimesh.instance_count
+	var spots: Array[Transform3D] = part.get_meta("spots")
+	for i in spots.size():
+		light.set_instance_transform(i, spots[i])
+	var caster := MultiMeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.multimesh = light
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = minf(part.visibility_range_end, SHADOW_RANGE)
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.add_child(caster)
 
 
 ## The transform of something `half` metres long on each side (along +X, at scale 1) that lies on
@@ -494,12 +568,18 @@ func _trunk_shape(radius: float, tall: float) -> CylinderShape3D:
 	return _trunks[key]
 
 
+## The thin line of stones, walls and houses: a warm sepia that stays brown in full sun and
+## thins out to nothing a few steps away. One material for every land.
+static func ink_material() -> ShaderMaterial:
+	if _ink == null:
+		_ink = ShaderMaterial.new()
+		_ink.shader = load(OUTLINE_SHADER)
+	return _ink
+
+
 ## Sepia ink outline (design/art/art-direction.md, variante c): a second MultiMesh with the
 ## same transforms and a smoothed copy of the mesh, drawn by the inverted-hull shader.
 func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: float) -> void:
-	var shader := load(OUTLINE_SHADER) as Shader
-	if shader == null:
-		return
 	var hull := MultiMesh.new()
 	hull.transform_format = MultiMesh.TRANSFORM_3D
 	hull.mesh = smoothed(multi.mesh)
@@ -510,13 +590,7 @@ func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: flo
 	instance.name = "%s_outline" % source.name
 	instance.position = source.position
 	instance.multimesh = hull
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	# The thin sepia line of the kit pieces: the default of the shader reads as black on rocks.
-	material.set_shader_parameter("width", 0.004)
-	material.set_shader_parameter("distance_gain", 0.0009)
-	material.set_shader_parameter("max_width", 0.022)
-	instance.material_override = material
+	instance.material_override = ink_material()
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	instance.visibility_range_end = visible_to
 	add_child(instance)

@@ -9,13 +9,15 @@
   "plains_night": {"sky_top": "#0F1734", "sky_horizon": "#2E3F6C", "cloud_light": "#6A7299", "cloud_shade": "#232B48", "cloud_coverage": 0.3, "moment": 6, "light_color": "#9DB8F5", "energy": 0.42, "rot_x": -35, "rot_y": 0, "ambient_color": "#333F6E", "ambient_energy": 0.45, "fog_color": "#2E3858", "fog_density": 0.0014}
  },
  "scene_presets": {"c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust", "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"},
- "day_cycle": {
+ "atmosphere": {"leaves": {"amount": 28, "colors": ["#D2AA55", "#B58A3E", "#C9B878"]}},
+  "day_cycle": {
   "source": "le Hollow Plains seguono lo stesso orologio di Stillmere (D-056); esposizione più bassa perché la terra è chiara; alba e tramonto dorati e velati (concept hollow-plains), giorno azzurro con ombre viola (concept del Villaggio Vuoto)",
   "exposure": [
     1.35,
     0.9,
     0.8
   ],
+  "showers": {"chance": 0.3, "hours": 2.0, "peak": 0.8},
   "keys": [
     {
       "hour": 0.0,
@@ -59,8 +61,8 @@
       "energy": 1.7,
       "cloud_coverage": 0.2,
       "sky_top": "#2F7CCB",
-      "ambient_color": "#A69AB4",
-      "ambient_energy": 0.55,
+      "ambient_color": "#B9AA9C",
+      "ambient_energy": 0.66,
       "horizon_curve": 0.3,
       "sky_horizon": "#CFE0EA",
       "light_color": "#FFDDAA"
@@ -71,8 +73,8 @@
       "energy": 2.0,
       "cloud_coverage": 0.2,
       "sky_top": "#2F7CCB",
-      "ambient_color": "#A69AB4",
-      "ambient_energy": 0.52,
+      "ambient_color": "#B9AA9C",
+      "ambient_energy": 0.66,
       "horizon_curve": 0.3,
       "sky_horizon": "#CFE0EA",
       "light_color": "#FFE6BC"
@@ -83,10 +85,10 @@
       "light_color": "#FFD9A0",
       "energy": 2.3,
       "sky_top": "#2F7CCB",
-      "ambient_color": "#A69AB4",
+      "ambient_color": "#B9AA9C",
       "fog_density": 0.0004,
       "cloud_coverage": 0.2,
-      "ambient_energy": 0.5,
+      "ambient_energy": 0.66,
       "horizon_curve": 0.3,
       "sky_horizon": "#CFE0EA"
     },
@@ -102,7 +104,7 @@
       "sky_horizon": "#FF9748",
       "cloud_light": "#FFDDAE",
       "light_color": "#FF9440",
-      "ambient_color": "#A0809A",
+      "ambient_color": "#B08C8A",
       "fog_color": "#E9B883",
       "fog_density": 0.0009,
       "ambient_energy": 0.72,
@@ -116,7 +118,7 @@
       "sky_horizon": "#FF8450",
       "cloud_light": "#F8C29A",
       "light_color": "#FF7E3A",
-      "ambient_color": "#A0809A",
+      "ambient_color": "#B08C8A",
       "fog_color": "#CF947E",
       "fog_density": 0.0009,
       "ambient_energy": 0.72,

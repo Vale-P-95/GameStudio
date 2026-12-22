@@ -2,7 +2,7 @@
 ## pen nibs around an ink dot, in the engraving style of the UI (Valerio chose
 ## proposal 3 of assets/art/concept/ui/mirino-proposte-2026-12-21.png).
 ## The nib outline turns correction red on a creature and ink gold on a
-## breakable part; the nibs close in on the dot as the aim charges.
+## breakable part or a harmless target; the nibs close in on the dot as the aim charges.
 class_name Crosshair
 extends Control
 
@@ -42,6 +42,8 @@ var charge := 0.0:
 
 ## The crosshair kind for whatever the aim ray hit. Pure, so tests can check it.
 static func kind_for(collider: Object) -> Kind:
+	if collider is SlingTarget:
+		return Kind.WEAK_PART
 	var hurtbox := collider as Hurtbox
 	if hurtbox == null:
 		return Kind.NONE

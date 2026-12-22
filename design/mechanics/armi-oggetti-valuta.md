@@ -85,8 +85,23 @@ colpo      = danno × mossa.moltiplicatore × tipo[colpo][pelle] × K / (K + dif
 | Hook and line (uncino e corda) | Narrows | 9 | 0.5 s | 3 | hook: aggancio a 8 m, tira a se' una parte o una creatura piccola | Reel: aggancia e trascina a terra una creatura che fugge o vola |
 | Sling (fionda) | Stillmere | 4 | 0.6 s | 1 | mark: le munizioni da marcatura lasciano una traccia seguibile per 3 minuti | Charged shot: tenuto premuto, interrompe un attacco caricato |
 | Crossbow (balestra) | Eight Vales | 0 | 2.0 s | 1 | heavy_bolt: ignora 20 punti di difesa sulle parti | Pin: inchioda una parte al terreno per 3 s |
+| Shortbow (arco) | Cedar Deep | 7 | 1.7 s | 1 | recover: le frecce piantate nel terreno, nei muri e negli alberi si riprendono | nessuna per ora |
 
 Le armi a distanza leggono gli slot in modo diverso: la testa è la munizione, il manico è il telaio (la portata diventa la gittata), la legatura è la tensione (postura e, per la balestra, ricarica più rapida con legature leggere). La fionda ha sempre i sassi di fiume, infiniti; argilla e colori sono consumabili. La balestra ha i dardi da caccia infiniti e quelli uncinati come consumabili.
+
+### Arco e fionda a confronto (22/12/2026)
+
+L'arco è stato chiesto e il suo aspetto approvato da Valerio il 22/12/2026; ruolo e numeri sono una proposta, da provare con le animazioni. Valori in `src/resources/weapons/families/shortbow.tres` e `src/resources/ammo/`.
+
+| | Fionda | Arco, freccia da caccia | Arco, freccia smussata |
+| --- | --- | --- | --- |
+| Danno, senza carica e a piena carica | 6 → 9,6 | 9 → 18 | 5 → 10, postura ×2,5 |
+| Velocità, m/s | 28 → 42 | 36 → 58 | 36 → 58 |
+| Tensione | 1,0 s | 1,2 s | 1,2 s |
+| Colpi | sassi infiniti | 8 | 4 |
+| Posto | sempre con sé | uno dei due posti delle armi principali | come l'altra |
+
+Le frecce che colpiscono una creatura si perdono, le altre restano dove si piantano per 90 secondi e si riprendono passandoci accanto. L'arco si trova a Cedar Deep, nel rifugio dei cacciatori (Hunter's Hollow): il punto esatto resta da mettere nel livello. L'identificativo è `shortbow`, perché `bow` nel codice è l'inchino. La famiglia non è ancora in `data/armi-oggetti.json`.
 
 ## 5. Catalogo dei pezzi
 

@@ -63,6 +63,8 @@ extends Resource
 ## Seconds of hit reaction after an unblocked hit or a guard break.
 @export var hurt_time: float = 0.4
 @export var respawn_delay: float = 3.0
+## After this long on the ground, jump skips the rest of the wait.
+@export var respawn_skip_after: float = 0.8
 @export var defense: float = 5.0
 
 @export_group("Flow")
@@ -144,6 +146,14 @@ extends Resource
 @export var vault_time: float = 0.4
 ## How far ahead the sensors look for obstacles, metres.
 @export var traversal_reach: float = 0.7
+## Highest step (stair, sill, deck) Wren walks up without jumping, metres.
+@export var step_height: float = 0.35
+## A step counts only when its top goes on at least this far (posts and rails do not).
+@export var step_depth: float = 0.4
+## Speed at which the body catches up after a step, metres per second.
+@export var step_smoothing: float = 2.5
+## Speed up and down a ladder, metres per second.
+@export var ladder_speed: float = 1.8
 ## Highest ledge Wren grabs with the jump button (mossa 7).
 @export var ledge_max_height: float = 2.2
 @export var ledge_time: float = 0.6

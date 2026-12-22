@@ -42,6 +42,8 @@ var map := MapKnowledge.new()
 var cobbler := CobblerOrders.new()
 ## What was said and done that later scenes ask about. Saved under "story".
 var story := StoryState.new()
+## Where Wren was at the last save. Saved under "journey".
+var journey := Journey.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
@@ -56,8 +58,10 @@ func _ready() -> void:
 	register_saveable("map", map)
 	register_saveable("cobbler", cobbler)
 	register_saveable("story", story)
+	register_saveable("journey", journey)
 	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
+	Events.creature_catalogued.connect(skills.on_creature_catalogued)
 	language.load_saved()
 	audio.load_saved()
 	controls.load_saved()
@@ -117,6 +121,13 @@ func apply_state(state: Dictionary) -> void:
 	# A save older than the story starts it anew, not from the choices just made.
 	if not state.has("story"):
 		story.load_state({})
+
+
+## Puts every registered system back to the state of a new game. The save on
+## disk stays until the next save.
+func new_game() -> void:
+	for key in _saveables:
+		_saveables[key].load_state({})
 
 
 ## Saves every registered system to `slot`.

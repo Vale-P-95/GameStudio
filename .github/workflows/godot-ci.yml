@@ -164,6 +164,17 @@ jobs:
           restore-keys: |
             godot-import-v3-${{ runner.os }}-
 
+      # La cache non contiene tutte le texture estratte (nomi ed estensioni variano): un .glb
+      # non cambiato non verrebbe reimportato e la scena in cache le cercherebbe invano. Si
+      # toglie dalla cache l'import dei modelli incompleti, cosi' il passo dopo lo rifa'.
+      - name: Reimporta i modelli con texture mancanti
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d .godot/imported ]; then
+            timeout 600 godot --headless --path . -s tools/ci/check_extracted.gd -- --heal
+          fi
+
       # Solo nella copia di lavoro della CI: limite di lato per le texture, sia nei .import
       # versionati sia per i file nuovi (importer_defaults).
       - name: Riduci le texture per i test
@@ -198,6 +209,7 @@ jobs:
           godot --headless --path . -s tools/ci/shrink_textures.gd -- "$CI_TEXTURE_LIMIT"
           timeout 900 godot --headless --path . --import
           du -sh .godot
+          timeout 600 godot --headless --path . -s tools/ci/check_extracted.gd
 
       - name: Salva la cache dell'import (solo main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.import-cache.outputs.cache-hit != 'true'

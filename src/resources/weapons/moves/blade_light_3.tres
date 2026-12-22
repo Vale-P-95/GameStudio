@@ -12,6 +12,7 @@ knockback = 1.2
 windup = 0.13
 active = 0.1
 recovery = 0.23
+anim = &"blade_cleave"
 hitstop = 0.04
 shake = 0.12
 stamina_cost = 1.0

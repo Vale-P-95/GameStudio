@@ -33,8 +33,12 @@ func _process(delta: float) -> void:
 			var step := half_size / cells * 2.0
 			_water.position.x = snappedf(camera.global_position.x, step)
 			_water.position.z = snappedf(camera.global_position.z, step)
-	for node in _floaters:
-		_ride(node)
+	for i in range(_floaters.size() - 1, -1, -1):
+		# A hull can be taken away again (the village follows the loaded save).
+		if is_instance_valid(_floaters[i]):
+			_ride(_floaters[i])
+		else:
+			_floaters.remove_at(i)
 
 
 ## Wave offset (m) at a world (x, z) point now.

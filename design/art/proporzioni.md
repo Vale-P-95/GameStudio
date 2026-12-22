@@ -36,7 +36,7 @@ Scelta di Valerio (22/12/2026): restano come nel gioco, perché collisioni, atta
 | Creatura | Misure | Scala del nodo |
 | --- | --- | --- |
 | Hodag | 1,36 m con le spine, 3,5 m di lunghezza | 0,555 |
-| Tarantasio | 5,3 m con la testa alzata, 18 m di lunghezza | 0,65 |
+| Tarantasio | 5,3 m con la testa alzata (4,2 m a riposo), 18 m di lunghezza | 0,93 (base nuova del 22/12) |
 
 I prompt di concept in `stillmere.md` citano ancora le misure più grandi: descrivono le immagini già generate.
 

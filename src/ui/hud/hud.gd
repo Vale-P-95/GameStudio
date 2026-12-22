@@ -18,12 +18,12 @@ var _passage_label: Label
 var _target_box: VBoxContainer
 var _target_name: Label
 var _target_bar: ProgressBar
-var _prompt: Label
+var _prompt: PromptSlip
 var _formula_bar: ProgressBar
-var _note: PanelContainer
+var _note: PromptSlip
 var _note_label: Label
 var _note_tween: Tween
-var _hint: Label
+var _hint: PromptSlip
 var _crosshair: Crosshair
 var _action_text: String = ""
 
@@ -75,7 +75,7 @@ func note_text() -> String:
 
 ## Text of the hint line currently shown ("" if none). For tests.
 func hint_text() -> String:
-	return _hint.text if _hint.visible else ""
+	return _hint.label.text if _hint.visible else ""
 
 
 func _update_target() -> void:
@@ -98,15 +98,17 @@ func _update_prompt() -> void:
 		return
 	var candidate := player.formula_candidate()
 	_prompt.visible = candidate != null or _action_text != ""
-	_prompt.text = _action_text
+	_prompt.label.text = _action_text
 	_formula_bar.visible = false
 	if candidate != null:
-		_prompt.text = tr("UI.HUD.FORMULA_PROMPT").format({"key": HintData.key_label(&"interact")})
+		_prompt.label.text = tr("UI.HUD.FORMULA_PROMPT").format(
+			{"key": HintData.key_label(&"interact")}
+		)
 
 
 ## Text of the prompt line ("" if hidden). For tests.
 func prompt_text() -> String:
-	return _prompt.text if _prompt.visible else ""
+	return _prompt.label.text if _prompt.visible else ""
 
 
 func _on_action_prompt(text: String) -> void:
@@ -121,7 +123,7 @@ func _on_formula_progress(ratio: float) -> void:
 	_formula_bar.visible = ratio >= 0.0
 	_prompt.visible = ratio >= 0.0
 	if ratio >= 0.0:
-		_prompt.text = tr("UI.HUD.FORMULA_SPEAKING")
+		_prompt.label.text = tr("UI.HUD.FORMULA_SPEAKING")
 		_formula_bar.value = ratio
 
 
@@ -161,8 +163,7 @@ func _notification(what: int) -> void:
 func _on_hint_shown(hint_data: HintData) -> void:
 	if hint_data == null:
 		return
-	_hint.text = hint_data.text(tr)
-	_hint.show()
+	_hint.write(hint_data.text(tr))
 
 
 func _on_hint_cleared(_hint_data: HintData) -> void:
@@ -172,6 +173,7 @@ func _on_hint_cleared(_hint_data: HintData) -> void:
 func _show_note(text: String) -> void:
 	_note_label.text = text
 	_note.visible = true
+	_note.reset_size.call_deferred()
 	if _note_tween != null:
 		_note_tween.kill()
 	_note.modulate.a = 1.0
@@ -213,6 +215,9 @@ func _build() -> void:
 	if player != null:
 		badge.bind(player)
 
+	var landing := SlingLanding.new()
+	landing.player = player
+	add_child(landing)
 	root.add_child(CreatureMarkSigns.new())
 	var markers := CombatMarkers.new()
 	markers.player = player
@@ -222,13 +227,17 @@ func _build() -> void:
 	minimap.player = player
 	root.add_child(minimap)
 
-	# Bottom left: Flow drop, Ink line, graphite stamina line.
+	# Bottom left, on a slip of parchment: Flow drop, Ink line, graphite stamina line.
+	var sheet := PaperPanel.new(&"slip", Vector2(32, 26))
+	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheet.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	sheet.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	sheet.offset_left = 18
+	sheet.offset_bottom = -18
+	root.add_child(sheet)
 	var vitals := VBoxContainer.new()
-	vitals.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	vitals.position = Vector2(32, -110)
-	vitals.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	vitals.add_theme_constant_override("separation", 6)
-	root.add_child(vitals)
+	sheet.add_child(vitals)
 	_passage_label = _label(16, UiPalette.SEPIA)
 	vitals.add_child(_passage_label)
 	_ink_lines = InkLines.new()
@@ -247,45 +256,42 @@ func _build() -> void:
 	_target_bar = UiPalette.line_bar(UiPalette.LIVING_INK, Vector2(360, 8))
 	_target_box.add_child(_target_bar)
 
-	# Lower centre: formula prompt and progress.
+	# Lower centre, growing upwards: the prompt, the formula being spoken and
+	# the one-line hint. One column, so they never lie on top of each other.
 	var centre := VBoxContainer.new()
 	centre.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	centre.position.y = -150
-	centre.alignment = BoxContainer.ALIGNMENT_CENTER
+	centre.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	centre.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	centre.offset_bottom = -18
+	centre.alignment = BoxContainer.ALIGNMENT_END
+	centre.add_theme_constant_override("separation", 8)
 	root.add_child(centre)
-	_prompt = _label(20, UiPalette.SEPIA)
-	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt = PromptSlip.new(32)
 	_prompt.visible = false
 	centre.add_child(_prompt)
 	_formula_bar = UiPalette.line_bar(UiPalette.GOLD, Vector2(260, 8))
+	_formula_bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_formula_bar.value = 0.0
 	_formula_bar.visible = false
 	centre.add_child(_formula_bar)
-
-	# Bottom centre: the one-line hint, under the scene.
-	_hint = _label(18, UiPalette.SEPIA)
-	_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_hint.position.y -= 56
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_hint = PromptSlip.new(30)
 	_hint.visible = false
-	root.add_child(_hint)
+	# Narrow enough to clear the vitals slip and the sling medallion.
+	_hint.label.custom_minimum_size.x = 400
+	_hint.label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	centre.add_child(_hint)
 
 	# Right margin: the note that appears and withdraws.
-	_note = PanelContainer.new()
+	_note = PromptSlip.new(28)
 	_note.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	_note.position = Vector2(-380, -60)
-	_note.custom_minimum_size = Vector2(340, 0)
-	var style := UiPalette.box(Color(UiPalette.PAPER, 0.92), UiPalette.SEPIA, 1)
-	style.set_content_margin_all(12.0)
-	_note.add_theme_stylebox_override("panel", style)
+	_note.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_note.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_note.offset_right = -24
 	_note.visible = false
 	root.add_child(_note)
-	_note_label = _label(17, UiPalette.SEPIA)
+	_note_label = _note.label
+	_note_label.custom_minimum_size.x = 300
 	_note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_note.add_child(_note_label)
 
 
 func _label(size: int, color: Color) -> Label:

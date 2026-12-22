@@ -17,6 +17,10 @@ const MAX_GRAFTS := 3
 ## on +Y; WeaponVisual turns it to point along -Z). When set it is shown instead
 ## of the parts; stats still come from the parts.
 @export var hero_scene: PackedScene
+## Model shown while the weapon is in use in the hand, already placed for the
+## grip, when it differs from the one carried (a sling hangs loose from the
+## fist but is coiled on the hip). Null shows the carried model.
+@export var hand_scene: PackedScene
 ## Stock parts of the hero model. The hero model shows only while the weapon
 ## still has exactly these parts and no grafts; once a part changes at the
 ## bench it is built from its parts again. Leave all three empty to always

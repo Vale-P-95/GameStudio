@@ -129,3 +129,41 @@ func test_nothing_grows_in_the_stairs_and_in_the_houses() -> void:
 	dressing.build({"rules": []}, layout, 1536.0, func(_x: float, _z: float) -> float: return 1.0)
 	for disc: Array in discs:
 		assert_bool(dressing.is_kept_clear(float(disc[0]), float(disc[1]))).is_true()
+
+
+func test_the_shadow_of_a_wood_comes_from_a_lighter_mesh() -> void:
+	var rule := {
+		"id": "wood",
+		"count": 30,
+		"colors": ["#FFFFFF"],
+		"cell": 60,
+		"bush": {"model": "tree_alder_a", "atlas": "alder", "lod_ends": [30, 80, 400]},
+	}
+	var dressing: LandDressing = auto_free(LandDressing.new())
+	var flat := func(_x: float, _z: float) -> float: return 1.0
+	dressing.build({"seed": 3, "rules": [rule]}, _layout(), 200.0, flat)
+	assert_int(dressing.get_child_count()).is_greater(2)
+	for cell: MultiMeshInstance3D in dressing.get_children():
+		var caster := cell.get_node("Shadow") as MultiMeshInstance3D
+		assert_int(cell.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+		assert_int(caster.cast_shadow).is_equal(
+			GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		)
+		assert_int(caster.multimesh.instance_count).is_equal(cell.multimesh.instance_count)
+		var seen := cell.multimesh.mesh.get_faces().size()
+		assert_int(caster.multimesh.mesh.get_faces().size() * 3).is_less(seen)
+
+
+func test_the_boulders_are_sculpted_mossy_and_solid() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DRESSING))
+	var groups := 0
+	for rule: Dictionary in data["rules"]:
+		if rule.get("shape", "") != "rock":
+			continue
+		assert_str(String(rule["mesh"])).contains("boulder_")
+		assert_bool((rule["stone"] as Dictionary).has("moss")).is_true()
+		if String(rule["id"]).begins_with("mossy_rocks"):
+			groups += 1
+			assert_bool(rule.get("solid", false)).is_true()
+			assert_str(String(rule["clusters"]["shared"])).is_equal("mossy")
+	assert_int(groups).is_equal(3)

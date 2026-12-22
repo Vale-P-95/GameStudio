@@ -336,6 +336,42 @@ def marsh_traps(R):
     with put(mb, -.75, .45, .02, 20, 82): barrel(mb, R, .28, .72)
     cord(mb, [Vector((.2+.35*math.cos(a)*(1+.1*a), -.35+.25*math.sin(a), .03)) for a in (i*.6 for i in range(14))], .025); reeds(mb, R, [(-.9, -.2), (1.3, -.3), (.4, .7)], .9)
     return mb, [((-.45, -.45, 0), (.45, .45, .75)), ((.6, -.1, 0), (1.3, .6, .6)), ((-1.1, .1, 0), (-.4, .8, .5))]
+def marsh_lamp_post(R):
+    """Palo da lanterna del pontile: tronco da ormeggio, braccio con saetta e lampione appeso. Il lampione sporge verso -Y; quota 0 = piano su cui poggia."""
+    mb = MB(); H = 2.55; pile(mb, R, 0, 0, -.5, H+.12, .085, .015, rope=.95)
+    with tint(mb, BOAT2): log(mb, R, (0, .10, H-.03), (0, -.62, H+.04), .052, .045, wob=.10); log(mb, R, (0, -.02, H-.55), (0, -.38, H), .036, wob=.08)
+    wrap(mb, 0, 0, H-.02, .105, 4); wrap(mb, 0, 0, H-.55, .10, 3)
+    hang_lamp(mb, R, 0, -.55, H, drop=.14, s=1.)
+    [blade(mb, R, (R.gauss(0, .12), R.gauss(0, .12), 0), R.uniform(.08, .22), .025, .4, R.uniform(0, 6.28), 1, .7) for _ in range(L3(9, 4, 1))]
+    return mb, [((-.11, -.11, -.4), (.11, .11, H+.1))]
+def marsh_gouged_stump(R):
+    """Ceppo tagliato con due solchi di corna alla stessa altezza (traccia dell'hodag, scena 1.2): legno chiaro a vista, schegge e trucioli a terra. I solchi guardano -Y."""
+    mb = MB(); bark_log(mb, R, (0, 0, -.4), (.02, 0, .88), .40, .34, caps=(0, 1), col='#5E5246', seg=L3(6, 3, 1))
+    for i in range(6): a = 1.05*i+R.uniform(-.2, .2); d = Vector((math.cos(a), math.sin(a), 0)); limb(mb, R, [d*.28+Vector((0, 0, .14)), d*.48+Vector((0, 0, -.02)), d*.72+Vector((0, 0, -.30))], lambda t: lerp(.11, .04, t), '#5E5246', 7, .14, .14, .5, i)
+    on = lambda a, z, out=0.: Vector((math.sin(a)*(lerp(.40, .34, (z+.4)/1.28)+out), -math.cos(a)*(lerp(.40, .34, (z+.4)/1.28)+out), z))
+    for k, a0 in enumerate((-.82, .08)):                                                          # due solchi diagonali, stessa quota
+        path = [(a0+t*.74, .36+t*.34) for t in (0, .2, .4, .6, .8, 1.)]; fat = lambda r: (lambda t: .002+r*math.sin(math.pi*min(.97, max(.03, t))))
+        for dz, out, r, col in ((.056, -.010, .040, '#E0BE86'), (0., -.004, .030, '#5A3A24'), (-.056, -.010, .040, '#D2AA70')):   # labbro chiaro, fondo scuro, labbro chiaro
+            limb(mb, R, [on(a, z+dz*math.sin(math.pi*min(.95, max(.05, (a-a0)/.74))), out) for a, z in path], fat(r), col, 8, .08, .12, .5, k)
+        for q in range(L3(9, 5, 2)):                                                              # schegge corte ai bordi
+            t = R.uniform(.1, .9); a, z = a0+t*.74, .36+t*.34; side = R.choice((-1, 1)); b = on(a, z+side*.045, -.004)
+            limb(mb, R, [b, on(a+R.uniform(-.05, .05), z+side*R.uniform(.07, .10), .022)], lambda u: lerp(.009, .001, u), R.choice(('#C9A671', '#8A6C4C')), 5, .2, .1, .3, q)
+    for i in range(L3(11, 7, 3)):                                                                 # cima: qualche fibra strappata, bassa
+        a, q = R.uniform(0, 6.28), R.uniform(.05, .30); b = Vector((math.cos(a)*q, math.sin(a)*q, .86)); limb(mb, R, [b, b+Vector((R.gauss(0, .025), R.gauss(0, .025), R.uniform(.025, .07)))], lambda u: lerp(.022, .001, u), '#C39C66', 5, .2, .2, .4, i)
+    chips(mb, R, 0, -.45, .85, L3(60, 30, 10))
+    for _ in range(L3(9, 5, 2)): a = R.uniform(0, 6.28); moss(mb, R, (math.cos(a)*.38, math.sin(a)*.38, R.uniform(.0, .12)), R.uniform(.07, .15), flat=.3, hang=.04)
+    for _ in range(L3(30, 12, 3)): a = R.uniform(0, 6.28); blade(mb, R, (math.cos(a)*.52, math.sin(a)*.52, 0), R.uniform(.12, .34), L3(.02, .036, .08), R.uniform(.4, 1.), a, R.choice((0, 1, 2)), .7)
+    return mb, [((-.38, -.38, -.4), (.38, .38, .86))]
+def marsh_reek_vent(R):
+    """Sfiato del puzzo (traccia dell'hodag, scena 1.2): cumulo basso di fango crepato con croste di zolfo, sassi bagnati ed erba secca. La nube gialla si aggiunge nel gioco."""
+    mb = MB()
+    for i in range(L3(34, 22, 9)):
+        a = 6.283*i/L3(34, 22, 9)+R.uniform(-.12, .12); q = R.uniform(.34, .78); moss(mb, R, (math.cos(a)*q, math.sin(a)*q, .02+.16*(.8-q)), R.uniform(.17, .30), col=R.choice(('#4E4232', '#5C4C38', '#443A2E')), flat=.45, fuzz=.25)
+    for i in range(L3(46, 26, 9)):
+        a, q = R.uniform(0, 6.28), R.uniform(.22, .52); moss(mb, R, (math.cos(a)*q, math.sin(a)*q, .17+.20*(.52-q)), R.uniform(.04, .095), col=R.choice(('#C7A634', '#A88A2C', '#D9C25A', '#8C7A2A')), flat=.5, fuzz=.5)
+    moss(mb, R, (0, 0, .13), .22, col='#1E1A14', flat=.2, fuzz=.0)
+    for _ in range(L3(46, 20, 5)): a = R.uniform(0, 6.28); q = R.uniform(.7, 1.1); blade(mb, R, (math.cos(a)*q, math.sin(a)*q, 0), R.uniform(.14, .42), L3(.018, .032, .07), R.uniform(.5, 1.2), a, R.choice((0, 1, 2)), .7)
+    return mb, [((-.6, -.6, -.3), (.6, .6, .12))]
 TAR = '#4A4243'
 def tar_hull(mb, R, L, B, k, g, n=8, hole=None, col=TAR, posts=True, cols=None, rim=1.):
     """Scafo nero di pece a fasciame sovrapposto: ogni corso copre quello sotto con un labbro. hole(x, y, z) toglie i corsi dove c'e' un'apertura. Restituisce f(u, v) come hull."""

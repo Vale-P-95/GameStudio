@@ -16,8 +16,13 @@ extends Node
 @export var breathing_period := 17.0
 @export var vegetation := true
 
+## 0 is a calm day, 1 a full storm: the DayNightCycle raises it with the rain.
+var storm := 0.0
+
 var _time := 0.0
 var _dressed := false
+var _leaves: LeafDrift
+var _leaves_checked := false
 
 
 func _ready() -> void:
@@ -32,6 +37,22 @@ func _process(delta: float) -> void:
 		if world != null and world.get("dressing") != null:
 			_dressed = true
 			WindVegetation.apply(world.get("dressing"))
+	if not _leaves_checked:
+		_add_leaves()
+
+
+## Leaves in the air, on the lands whose light presets ask for them.
+func _add_leaves() -> void:
+	var world := get_parent()
+	if world == null or world.get("lighting") == null:
+		return
+	_leaves_checked = true
+	var spec: Dictionary = world.get("lighting").atmosphere.get("leaves", {})
+	if spec.is_empty():
+		return
+	_leaves = LeafDrift.create(spec)
+	_leaves.blow(direction(), strength)
+	world.add_child(_leaves)
 
 
 ## Unit direction of the wind on the ground plane (x, z).
@@ -48,6 +69,6 @@ static func strength_at(time: float, mean: float, swing: float, period: float) -
 
 func _publish(time: float) -> void:
 	var d := direction()
-	var current := strength_at(time, strength, breathing, breathing_period)
+	var current := strength_at(time, strength, breathing, breathing_period) * (1.0 + 0.8 * storm)
 	var gust := clampf(current - strength * 0.7, 0.0, 1.0)
 	RenderingServer.global_shader_parameter_set(&"wind_field", Vector4(d.x, d.y, current, gust))
