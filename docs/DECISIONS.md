@@ -58,6 +58,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-025 | 20/12/2026 | Nomi dei primi tre Passage: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio) | meccaniche §10 | Approvata |
 | D-037 | 20/12/2026 | Il Bestiario si arricchisce in più modi, non solo deducendo: osservazione, deduzione dagli appunti e anche la battaglia. Accettata l'idea di una riga che si scrive collegando appunti, come una via tra più | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-01, I-34, I-35 | Approvata |
 | D-038 | 20/12/2026 | Le creature mostrano un'ecologia osservabile (predatori, prede, territori), a costo solo di regole d'IA | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-08 | Approvata |
+| D-057 | 22/12/2026 | Inventario senza peso; albero delle abilità a quattro rami senza livelli né esperienza (si aggiunge agli assi di crescita di D-022); collezionabili in sette famiglie, fino a 57 per terra, numeri da confermare dopo il playtest di Stillmere | [piano](../design/mechanics/piano-inventario-abilita-collezionabili.md), scelta di Valerio sulla scheda di decisione | Approvata |
 
 ### Livelli
 

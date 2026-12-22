@@ -376,6 +376,10 @@ Rimedio d'erbe, Laccio e Sweep sono in gioco. Dove il testo non basta il codice 
 
 Finché crafting e inventario non ci sono, rimedio e laccio si ricaricano alla sosta fino al limite base del kit.
 
+### Scorte nel codice (22/12/2026)
+
+La fase 1 del [piano dell'inventario](piano-inventario-abilita-collezionabili.md) è in `src/data/inventory/` (`Stores`, `PartInstance`, `WeaponInstance`, `MaterialData`, `ConsumableData`), salvata da `GameSession` sotto `stores`. I `.tres` di materiali e consumabili si rigenerano con `tools/balance/gen_inventory_resources.py`. Dei test del §10 sono coperti 1, 2, 3, 7, 8 e 10; restano tetti e regole di tag (4, 5), che cambiano il calcolo delle armi, e l'esca (9). Il grado di un pezzo si salva ma non cambia ancora le statistiche.
+
 ## 12. Progressione di Wren: il banco legge la pagina
 
 Valuta e integra la proposta di Ispirazioni [proposte-progressione-wren.md](proposte-progressione-wren.md). L'idea regge ed è coerente con *Know before you hunt*: Wren non diventa più forte con le ore, diventa più informato, e l'informazione apre cose da fare. Non aggiunge livelli, punti, costi d'inchiostro o parti staccate (D-020, D-022, D-046).
