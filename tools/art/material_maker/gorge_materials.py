@@ -82,6 +82,10 @@ def save(out, name, albedo, height, normal, rough):
     def img(rgb, a):
         return Image.fromarray((np.dstack([rgb, a]).clip(0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
+    if name.startswith("terrain_"):
+        img(albedo, height).save(f"{out}/{name}_albedo.png")
+        img(normal * 0.5 + 0.5, rough).save(f"{out}/{name}_normal.png")
+        return
     img(albedo, height).save(f"{out}/{name}_albedo_height.webp", quality=92, alpha_quality=100, method=6, exact=True)
     img(normal * 0.5 + 0.5, rough).save(f"{out}/{name}_normal_rough.webp", quality=95, alpha_quality=100, method=6, exact=True)
 
@@ -183,16 +187,15 @@ def cedar_moss(out):
     save(out, "cedar_moss", albedo, height, normal, rough)
 
 
-def wet_mud(out):
-    """2 m tile: churned dark mud with glossy puddles in the hollows and a few pebbles."""
-    wx, wy = noise(70, 70, 301) * 0.05, noise(70, 70, 302) * 0.05
-    clod, cid, off = cells(9, 9, 303, wx, wy, jitter=1.0)
-    stones, sid, soff = cells(17, 17, 304, wx, wy, jitter=1.0)
+def wet_mud(out, name="wet_mud", k=1.0, level=0.33):
+    """2 m tile (k times wider with k): churned dark mud with glossy puddles in the hollows and a few pebbles."""
+    wx, wy = noise(70, 70, 301) * 0.05 / k, noise(70, 70, 302) * 0.05 / k
+    clod, cid, off = cells(round(9 * k), round(9 * k), 303, wx, wy, jitter=1.0)
+    stones, sid, soff = cells(round(17 * k), round(17 * k), 304, wx, wy, jitter=1.0)
     keep = per_cell(sid, 305, 0, 1) > 0.84
     pebble = np.where(keep, np.sqrt(np.clip(1 - (np.hypot(soff[..., 0], soff[..., 1] * 1.15) / 0.27) ** 2, 0, 1)), 0)
     ground = unit(noise(170, 170, 306) * 0.55 + noise(55, 55, 307) * 0.3 + np.clip(clod / 0.5, 0, 1) * 0.16
                   + noise(14, 14, 308) * 0.07 + noise(4, 4, 309) * 0.03)
-    level = 0.33
     water = np.clip((level - ground) / 0.035, 0, 1)
     height = np.maximum(ground, level) + pebble * 0.16 * (1 - water * 0.5)
     height = unit(height)
@@ -212,7 +215,7 @@ def wet_mud(out):
     rough = 0.82 - 0.45 * damp + 0.05 * noise(20, 20, 314)
     rough = np.where(water > 0.5, 0.06, rough)
     rough = rough * (1 - mask[..., 0]) + 0.45 * mask[..., 0]
-    save(out, "wet_mud", albedo, height, normal, rough)
+    save(out, name, albedo, height, normal, rough)
 
 
 def wet_stone(out):
@@ -268,19 +271,19 @@ def cedar_bark(out):
     save(out, "cedar_bark", albedo, height, normal, rough)
 
 
-def bank_earth(out):
-    """2 m tile for embankments and mounds: packed earth with stones and roots running down the
+def bank_earth(out, name="bank_earth", k=1.0):
+    """2 m tile (k times wider with k) for embankments and mounds: packed earth with stones and roots running down the
     slope (V up the slope), a few tufts of dry grass."""
-    wx, wy = noise(60, 60, 601) * 0.04, noise(60, 60, 602) * 0.04
+    wx, wy = noise(60, 60, 601) * 0.04 / k, noise(60, 60, 602) * 0.04 / k
     ground = noise(130, 130, 603) * 0.5 + noise(40, 40, 604) * 0.3 + noise(12, 12, 605) * 0.14 + noise(3, 3, 606) * 0.06
-    stones, sid, off = cells(11, 11, 607, wx, wy, jitter=1.0)
+    stones, sid, off = cells(round(11 * k), round(11 * k), 607, wx, wy, jitter=1.0)
     size = per_cell(sid, 608, 0.2, 0.55)
-    keep = per_cell(sid, 609, 0, 1) > 0.6
+    keep = per_cell(sid, 609, 0, 1) > (0.6 if k == 1 else 0.68)
     dome = np.where(keep, np.sqrt(np.clip(1 - (np.hypot(off[..., 0], off[..., 1] * 1.25) / size) ** 2, 0, 1)), 0)
     y, x = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32)
     rng = np.random.default_rng(610)
     root = np.zeros_like(ground)
-    for _ in range(34):
+    for _ in range(round(34 * k * k)):
         cx, cy = rng.uniform(0, SIZE), rng.uniform(0, SIZE)
         heading, width, length = rng.normal(np.pi / 2, 0.45), rng.uniform(3, 9), rng.integers(90, 200)
         for k in range(length):
@@ -311,8 +314,12 @@ def bank_earth(out):
     tuft = np.clip((noise(70, 70, 615) - 0.35) * 2.2, 0, 1) * np.clip(noise(2, 9, 616) * 2, 0, 1)
     grass = ramp(unit(noise(5, 5, 617)), [(0, "#3f4420"), (1, "#a5a155")])
     albedo = albedo * (1 - tuft[..., None]) + grass * tuft[..., None]
+    if k > 1:
+        # metre-wide patches of drier and damper earth, so a wide tile does not read as uniform
+        patch = np.clip(noise(700, 700, 619) * 1.3, -1, 1)[..., None]
+        albedo = albedo * (1 + patch * np.array([0.12, 0.09, 0.05], np.float32))
     rough = 0.9 - 0.1 * mask[..., 0] + 0.04 * noise(20, 20, 618)
-    save(out, "bank_earth", albedo, height, normal, rough)
+    save(out, name, albedo, height, normal, rough)
 
 
 def detail(out, name, painting, repeat, strength, rough_mean, rough_spread, turn=0):
@@ -355,7 +362,19 @@ def details(out):
     detail(out, "reed", "surface_thatch_muse", 1, 9, 0.85, 0.08)
 
 
+def terrain(out):
+    """4096 px versions for Terrain3D (same size as the other layers of a land), about 7 m
+    wide, saved as PNG with the names of the terrain layers."""
+    global SIZE
+    SIZE = 4096
+    bank_earth(out, "terrain_bank", 3.5)
+    wet_mud(out, "terrain_wetmud", 3.5, level=0.205)
+
+
 if __name__ == "__main__":
+    if sys.argv[2:] == ["terrain"]:
+        terrain(sys.argv[1])
+        sys.exit()
     gorge_rock(sys.argv[1])
     cedar_moss(sys.argv[1])
     wet_mud(sys.argv[1])

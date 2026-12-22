@@ -166,3 +166,7 @@ Close-up grain to lay over the shared building atlas (triplanar, on top of its r
 | `reed` | 1.0 | reed roofs |
 
 Thick moss roofs can use `cedar_moss` as their detail or surface.
+
+`gorge_materials.py <out_dir> terrain` writes `terrain_bank` and `terrain_wetmud` at 4096 px
+(about 7 m, PNG, height and roughness in alpha) for Terrain3D, where all layers of a land need
+the same size.
