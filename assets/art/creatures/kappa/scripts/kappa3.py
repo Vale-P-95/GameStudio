@@ -1,0 +1,6 @@
+"""Kappa: ciuffo sulla fronte pieno, senza macchie verdi tra le ciocche. Uso: kappa3.py glb in.png out.png"""
+import sys, numpy as np, cv2; sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), *[".."] * 5, "tools", "creature_pipeline")); from texel import Texel
+im = cv2.imread(sys.argv[2]).astype(np.float32); t = Texel(sys.argv[1], im.shape[0]); P, N = t.P, t.N; c = im[t.yy, t.xx]; st = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
+x, y, z = P.T; zf = np.quantile(z[(abs(x + .08) < .03) & (abs(y - .8) < .03)], .9); lum = c.mean(1); zona = (x > -.24) & (x < -.045) & (y > .80) & (y < .91) & (z > zf - .16); cap = np.median(c[zona & (lum < 60)], 0); b, g, r = c.T
+q = np.hypot((x + .0815) / .050, (y - .7965) / .045); m = zona * st(-.050, -.085, x) * st(.822, .838, y) * st(.9, 1.15, q) * st(0, 8, g - np.maximum(b, r)) * st(48, 62, lum); print(cap, (m > .5).sum(), zf)
+fili = 1 + .10 * np.sin(x * 260 + 4 * np.sin(y * 60)); o = c * (1 - m[:, None]) + (cap * fili[:, None] * (.8 + .4 * lum[:, None] / 100)) * m[:, None]; im[t.yy, t.xx] = o; cv2.imwrite(sys.argv[3], t.riempi(im).clip(0, 255).astype(np.uint8))
