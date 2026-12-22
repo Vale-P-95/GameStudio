@@ -19,6 +19,9 @@ signal broken
 @export var posture_damage_on_break: float = 60.0
 ## Meshes hidden once broken.
 @export var hide_on_break: Array[Node3D] = []
+## Attacks the creature loses for good once the part breaks (hodag horns: the
+## charge). The part must be a child of the creature.
+@export var retires_attacks: Array[StringName] = []
 ## The page points at this part: the perfect-dodge window (I-48) hits it harder.
 @export var marked := false
 ## Only thrown stones damage the part (the Tarantasio's breath sacs).
@@ -72,4 +75,8 @@ func _break() -> void:
 		resolve.damage_posture(posture_damage_on_break)
 	if line_id != &"" and creature_id != &"":
 		GameSession.bestiary.add_line(creature_id, line_id)
+	var creature := get_parent() as Creature
+	if creature != null:
+		for id in retires_attacks:
+			creature.cooldowns[id] = INF
 	broken.emit()
