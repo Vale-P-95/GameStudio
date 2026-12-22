@@ -132,6 +132,7 @@ func _go(id: String) -> void:
 
 func _show_line() -> void:
 	_stage.show()
+	UiSounds.play(self, "wren_page_turn")
 	var spoken := not _line.character.is_empty()
 	_ribbon.visible = spoken
 	_portrait.visible = spoken
@@ -168,6 +169,7 @@ func _show_answers() -> void:
 		button.add_theme_font_size_override("font_size", roundi(UiKit.px(32 * text_scale)))
 		button.pressed.connect(_choose.bind(response.next_id))
 		button.mouse_entered.connect(button.grab_focus)
+		UiSounds.click(button)
 		slip.add_child(button)
 		_answers.add_child(slip)
 	_answers.hide()
