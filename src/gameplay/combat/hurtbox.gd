@@ -49,6 +49,7 @@ func receive_hit(info: DamageInfo) -> bool:
 	info.target = receiver
 	# A part still standing is "the right spot" (I-50).
 	var weak_point: bool = damageable is BreakablePart and not damageable.is_broken()
+	info.weak_point = weak_point
 	if receiver != null and receiver.has_method("filter_hit"):
 		if not receiver.filter_hit(info):
 			return false

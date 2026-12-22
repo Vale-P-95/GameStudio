@@ -44,6 +44,9 @@ func apply(preset_name: String, sun: DirectionalLight3D, env: Environment) -> bo
 	env.fog_enabled = true
 	env.fog_light_color = Color(p["fog_color"])
 	env.fog_density = float(p["fog_density"])
+	# Optional: distant planes take the colour of the sky, and the haze glows toward the sun.
+	env.fog_aerial_perspective = float(p.get("fog_aerial", 0.0))
+	env.fog_sun_scatter = float(p.get("fog_sun_scatter", 0.0))
 	return true
 
 

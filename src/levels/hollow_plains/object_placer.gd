@@ -88,6 +88,15 @@ func _add_sized(item: Dictionary, height_at: Callable) -> void:
 	_placed[item["k"]] = placed(item["k"]) + 1
 
 
+## Every building placed; each keeps the door entries of its catalogue kind in meta "doors".
+func buildings() -> Array[KitBuilding]:
+	var found: Array[KitBuilding] = []
+	for child in get_children():
+		if child is KitBuilding:
+			found.append(child)
+	return found
+
+
 ## A building of the kit: a node of its own, with its levels of detail, doors and sails.
 func _add_building(item: Dictionary, height_at: Callable) -> void:
 	var kind := String(item["k"])
@@ -95,6 +104,7 @@ func _add_building(item: Dictionary, height_at: Callable) -> void:
 	building.name = "%s_%d" % [kind, placed(kind)]
 	building.transform = _transform_of(item, height_at)
 	building.setup(_kinds[kind], item, LAYER_WORLD)
+	building.set_meta(&"doors", _kinds[kind].get("doors", []))
 	add_child(building)
 	_placed[kind] = placed(kind) + 1
 
@@ -205,6 +215,8 @@ func _mesh_of(kind: String) -> Mesh:
 		_meshes[kind] = KitLibrary.mesh(String(info["kit"]), 0)
 		return _meshes[kind]
 	var mesh := LandDressing.mesh_from_scene(String(info.get("model", "")))
+	if mesh != null and info.get("dressed", false):
+		mesh = KitLibrary.dressed(mesh)
 	if mesh == null and String(info["shape"]) != "":
 		mesh = HollowPlainsShapes.build(String(info["shape"]), _vector(info["size"]))
 	if mesh == null:

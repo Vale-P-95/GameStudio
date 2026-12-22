@@ -1,0 +1,2 @@
+ElevenLabs, prova wren_bandage_03, scelta da Valerio il 22/12/2026. Mono, picco -10 dBFS.
+Prompt: assets/ai-generated/prompts/audio-wren-2026-12-22.md

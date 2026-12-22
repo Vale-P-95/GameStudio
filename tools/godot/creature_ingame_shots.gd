@@ -11,11 +11,8 @@ const WORLDS := {
 }
 
 
-## Creature la cui testa e' girata rispetto al corpo nella mesh (gradi attorno all'alto, verso +X del modello).
-const YAW_TESTA := {"basajaun": 35.0}
-
 ## Creature con qualcosa sopra la testa (coda, ali): quota degli occhi in frazione dell'altezza, al posto dell'88%.
-const QUOTA_VOLTO := {"manticora": 0.6}
+const QUOTA_VOLTO := {"manticora": 0.6, "bonnacon": 0.62}
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -112,15 +109,13 @@ func _ready() -> void:
 		game_cam.global_position.y = maxf(game_cam.global_position.y, world.call("height_at", game_cam.global_position.x, game_cam.global_position.z) + 1.5)
 		game_cam.look_at(mid, Vector3.UP)
 		creature.look_at(Vector3(player.global_position.x, pos.y, player.global_position.z), Vector3.UP, true)
-		var yaw_testa: float = deg_to_rad(YAW_TESTA.get(id, 0.0))
-		creature.rotate_y(-yaw_testa)  # la testa girata rispetto al corpo guarda il giocatore
 		game_cam.current = true
 		for i in 20:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s/%s_gioco%s.png" % [out_dir, id, suffix])
 		# primo piano: testa = parte alta della sagoma, davanti al muso (+Z locale della creatura)
 		box = _aabb(creature)
-		var face_dir := creature.global_basis.z.rotated(Vector3.UP, yaw_testa).normalized()
+		var face_dir := creature.global_basis.z.normalized()
 		# mira agli occhi: gli oggetti occhio se ci sono, se no il 90% dell'altezza
 		var eye := Vector3.ZERO
 		var n_eyes := 0
