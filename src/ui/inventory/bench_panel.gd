@@ -99,17 +99,17 @@ func _build() -> void:
 		# The slice is Stillmere: later lands add their recipes when they open.
 		if item.recipe.is_empty() or item.land > 1:
 			continue
-		var button := Button.new()
+		var button := _button()
 		button.pressed.connect(make.bind(item.id))
 		list.add_child(button)
 		_recipe_buttons[item.id] = button
 	list.add_child(_label(tr("UI.BENCH.BELT"), 20))
 	for slot in QuickToolBelt.SLOTS:
-		var button := Button.new()
+		var button := _button()
 		button.pressed.connect(cycle_slot.bind(slot))
 		list.add_child(button)
 		_slot_buttons.append(button)
-	_close = Button.new()
+	_close = _button()
 	_close.text = tr("UI.BENCH.CLOSE")
 	_close.pressed.connect(close)
 	list.add_child(_close)
@@ -155,6 +155,25 @@ func _refresh() -> void:
 		_slot_buttons[slot].text = tr("UI.BENCH.SLOT").format(
 			{"n": slot + 1, "name": t.display_name if t != null else "-"}
 		)
+
+
+## A button readable on the paper of the page, with a visible focus for the pad.
+func _button() -> Button:
+	var button := Button.new()
+	for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		button.add_theme_color_override(state, UiPalette.SEPIA)
+	button.add_theme_color_override("font_disabled_color", Color(UiPalette.SEPIA, 0.55))
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		var fill := (
+			Color(UiPalette.GOLD, 0.18) if state == "hover" else Color(UiPalette.SEPIA, 0.06)
+		)
+		var style := UiPalette.box(fill, Color(UiPalette.SEPIA, 0.45), 1)
+		style.set_content_margin_all(8.0)
+		button.add_theme_stylebox_override(state, style)
+	button.add_theme_stylebox_override(
+		"focus", UiPalette.box(Color(UiPalette.GOLD, 0.0), UiPalette.GOLD, 3)
+	)
+	return button
 
 
 func _label(text: String, size: int) -> Label:
