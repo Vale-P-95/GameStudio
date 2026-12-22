@@ -62,7 +62,7 @@ func test_light_chain_mixes_cuts_and_a_full_turn() -> void:
 	var states: Array[String] = []
 	for move in _player._light_attacks:
 		states.append(String(PlayerAnimator.attack_state(move.anim, &"blade")))
-	assert_array(states).is_equal(["blade_attack", "blade_backhand", "blade_attack", "blade_spin"])
+	assert_array(states).is_equal(["blade_attack", "blade_backhand", "blade_cleave", "blade_spin"])
 
 
 func test_closing_turn_lasts_long_enough_to_read() -> void:

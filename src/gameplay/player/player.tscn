@@ -104,7 +104,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 bone_name = "DEF-hand.R"
 
 [node name="PoleSocket" type="Node3D" parent="Visual/Body3D/Rig/Skeleton3D/HandR"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.02, 0.07, 0)
+transform = Transform3D(-1, 0, 0, 0, 0.8829, -0.4695, 0, -0.4695, -0.8829, -0.028, 0.042, 0)
 
 [node name="WeaponPivot" type="Node3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.1, 0)

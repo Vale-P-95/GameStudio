@@ -5,7 +5,7 @@
 ##     --quit-after 300 -s res://tools/godot/capture_closeup.gd -- <scene> <steps> \
 ##     [weapons] [creature] [distance] [hour] [poi]
 ## <steps> is a comma list of frame:action (attack_light, attack_heavy, block,
-## release, dodge, forward, back, stop, sprint, sling, sling_release,
+## release, dodge, forward, back, stop, close (walk up to the enemy), sprint, sling, sling_release,
 ## equip_0, equip_1). <weapons> is "blades" or "-" (the scene's own).
 ## <creature> is a creature scene placed <distance> m in front of Wren, or "-".
 ## A creature of that scene already in the level is moved there instead.
@@ -20,6 +20,8 @@ const BLADES := [
 ]
 ## Filmic exposure of captured lands.
 const CAPTURE_EXPOSURE := 2.2
+## How near "close" brings Wren to the enemy's centre, in metres.
+const REACH := 2.3
 ## Camera place from Wren, in metres, with Wren facing -Z.
 const CAMERA_OFFSET := Vector3(4.3, 1.8, -0.9)
 
@@ -31,6 +33,7 @@ var _frame := 0
 var _scene: Node
 var _enemy: Node3D
 var _focus := Vector3.ZERO
+var _closing := false
 
 
 func _initialize() -> void:
@@ -68,9 +71,24 @@ func _physics_process(_delta: float) -> bool:
 	if _frame == 20 and is_instance_valid(_enemy):
 		# Blows turn toward the enemy, as in play.
 		_player.get("lock_on").call("set_target", _enemy)
+	if _closing:
+		_walk_up()
 	if _steps.has(_frame):
 		_apply(_steps[_frame])
 	return false
+
+
+## Walks toward the enemy and stops where the blades reach.
+func _walk_up() -> void:
+	var input: Object = _player.get("input")
+	var to := _enemy.global_position - _player.global_position
+	to.y = 0.0
+	if to.length() <= REACH:
+		input.move = Vector2.ZERO
+		_closing = false
+		return
+	var local := to.normalized().rotated(Vector3.UP, -float(_player.get("camera_yaw")))
+	input.move = Vector2(local.x, local.z)
 
 
 func _setup() -> void:
@@ -164,6 +182,8 @@ func _apply(action: String) -> void:
 			input.move = Vector2(0, 1)
 		"stop":
 			input.move = Vector2.ZERO
+		"close":
+			_closing = is_instance_valid(_enemy)
 		"sprint":
 			input.sprint = true
 		"sling":
