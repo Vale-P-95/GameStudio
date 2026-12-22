@@ -419,6 +419,40 @@ In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, p
 
 Per montarla: neve in rilievo a griglia di 4 m sotto tutto il campo, cumuli sopra le giunte, bordo della banchisa verso il mare. Le rupi vanno in fila a passo 6 m sul piano e a 5,5 m in curva; `floe_cliff_stairs` si infila fra due rupi col fondo 0,5 m dentro la fila. Il piano alto è a 7,4 m, con `floe_snow_hill` dietro per spezzare la linea. Montagne a 150-250 m e iceberg a 40-100 m chiudono l'orizzonte. Dentro la grotta serve una luce turchese.
 
+### La riva dei cacciatori
+
+Script `floe_coast.py`, concept 10 e capitolo 11. Zero crediti.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `floe_jetty_300` | modulo del pontile, passo 3 m lungo Z, largo 2,2: piano a quota 0 come la banchisa, mare a -1,2; costola con lanterna | 3,3 x 3,1 x 1,8 | 14.168 / 2.918 / 461 | - |
+| `floe_jetty_end` | testata del pontile: arco di costole, quattro gradini (collisione a rampa, 33 gradi) e pianale basso a -0,8 per le barche | 3,3 x 5,5 x 2,5 | 20.198 / 4.069 / 808 | - |
+| `floe_jetty_ramp` | rampa di 3 m che scende di 0,5 dal piano verso +Z, senza gradini | 2,7 x 3,1 x 0,8 | 8.033 / 1.284 / 286 | - |
+| `floe_umiak` | barca di pelli da carico, 7 m; in acqua va a quota mare -0,28 | 8,3 x 2,1 x 1,4 | 36.118 / 5.799 / 1.222 | - |
+| `floe_kayak` | kayak di pelle con arpione, pagaia e galleggiante; in acqua a quota mare -0,16 | 5,1 x 0,8 x 0,6 | 10.954 / 2.217 / 564 | - |
+| `floe_hull_shed` | rimessa sotto uno scafo rovesciato, si entra; dentro un kayak in riparazione | 6,7 x 9,1 x 3,4 | 74.735 / 20.871 / 4.922 | - |
+| `floe_sled_shop` | bottega delle slitte: tettoia di pelli, slitta in costruzione, banco | 6,2 x 5,4 x 3,0 | 29.778 / 7.861 / 2.419 | - |
+| `floe_ice_house` | ghiacciaia di blocchi di neve | 6,1 x 5,5 x 2,1 | 11.880 / 4.652 / 1.563 | - |
+| `floe_outpost` | avamposto della Cancelleria, cubo di pietra grigia col sigillo di ceralacca | 8,0 x 7,4 x 4,9 | 45.489 / 20.472 / 5.431 | 1 |
+| `floe_snowbank_den` | riparo scavato nella neve (scena con Calla), stanza 3 x 2,6 alta 1,9 | 8,6 x 8,0 x 2,7 | 13.793 / 3.714 / 1.182 | - |
+| `floe_hide_rack` | telaio con due pelli tese | 3,8 x 1,6 x 2,6 | 9.910 / 2.468 / 765 | - |
+| `floe_harpoon_stand` | rastrelliera di arpioni e galleggianti di foca | 2,3 x 1,2 x 2,4 | 13.293 / 3.109 / 925 | - |
+| `floe_log_pile` | catasta di legni di mare con telo | 3,3 x 2,0 x 0,8 | 10.598 / 3.236 / 1.229 | - |
+| `floe_drum` | tamburo del campo con orca e lupo dipinti | 2,0 x 1,2 x 2,0 | 5.499 / 1.976 / 528 | - |
+| `floe_breathing_hole` | buco nel ghiaccio dell'akhlut; si posa sul ghiaccio senza forarlo | 5,0 x 4,8 x 0,4 | 4.409 / 1.521 / 256 | - |
+| `floe_wolf_tracks` | otto orme verso il mare, si ripetono ogni 4 m; sulla neve in rilievo vanno alzate di 3 o 4 cm | 0,7 x 3,9 x 0,0 | 2.667 / 1.737 / 1.121 | - |
+
+Aperture, in coordinate Godot del pezzo (fronte +Z), per collegare gli interni:
+
+| Pezzo | Centro della soglia | Larghezza x altezza | Interno |
+|---|---|---|---|
+| `floe_hull_shed` | 0; 0; 3,1 | 3,0 x 2,4 | già modellato, si entra senza cambio di scena |
+| `floe_snowbank_den` | 0; 0; 2,4 | 1,2 x 1,5 | già modellato; il cunicolo finisce a z 0,9 |
+| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | da fare; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
+| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | da fare; portello chiuso, soglia a filo di terra |
+
+Il pontile parte dal bordo della banchisa: prima `floe_jetty_300` col centro 1,2 m oltre il bordo, poi un modulo ogni 3 m e la testata in fondo. La collisione del piano è una lastra continua da un modulo all'altro. Per appoggiarlo più in alto, `floe_jetty_ramp` va girata di 180 gradi all'attacco e il pontile alzato di 0,5 m.
+
 ## Gola di bambù (Eight Vales)
 
 In `../../eight_vales/`, script `bamboo.py`, concept `04-eight-vales-bambu.jpg`. Canneto, aceri rossi, rupi muschiate e ponte vermiglio. Prefisso `mountain_`.
