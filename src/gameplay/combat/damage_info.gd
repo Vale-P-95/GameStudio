@@ -35,6 +35,8 @@ var interrupts_charge := false
 var heavy := false
 ## The hit came from a thrown stone.
 var ranged := false
+## A low sweep that passes under a jump.
+var jumpable := false
 
 
 ## Convenience constructor from an AttackData resource.
@@ -53,4 +55,5 @@ static func from_attack(attack: AttackData, from: Node, to: Node) -> DamageInfo:
 	info.interrupts_charge = attack.interrupts_charge
 	info.heavy = attack.heavy
 	info.ranged = attack.ranged
+	info.jumpable = attack.jumpable
 	return info

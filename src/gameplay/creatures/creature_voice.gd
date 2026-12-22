@@ -22,6 +22,8 @@ const HUSH_GROUP := &"land_audio"
 @export var breath_pitch_spread := 0.06
 ## Breath level compared with the other calls, in dB.
 @export var breath_volume_db := -4.0
+## Pitch of the warning before a low sweep (piano B1).
+@export var low_sweep_pitch := 0.7
 ## Extra level of the breath while the posture is cracked, in dB.
 @export var cracked_breath_db := 4.0
 
@@ -82,7 +84,10 @@ func _on_attack_started(attack: AttackData) -> void:
 	var call: AudioStream = attack_warnings.get(attack.id, warning)
 	if call == null:
 		return
-	if attack.parryable:
+	if attack.jumpable:
+		# Low sweep: the same warning, deeper.
+		_say(call, low_sweep_pitch, 0.0)
+	elif attack.parryable:
 		_say(call, parryable_pitch, parryable_volume_db)
 	else:
 		_say(call, 1.0, 0.0)
