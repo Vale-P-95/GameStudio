@@ -256,6 +256,22 @@ Dal [piano del combattimento](../design/mechanics/piano-sistema-combattimento.md
 
 **Fonti e limiti.** Verificati sul web: leprecauno ciabattino, oro nascosto e sguardo (Ashliman, `sites.pitt.edu/~dash/leprechaun.html`), Strange Horticulture (Wikipedia, 2022, Bad Viking), vento guida di Ghost of Tsushima (pagina GDC). Il resto viene da conoscenza generale del modello e va trattato come principio, non come dato.
 
+### Dodicesima tornata: difetti del genere e valore che possiamo aggiungere (22/12/2026)
+
+Richiesta di Valerio. Lista breve, la migliore in testa. Parte dai punti forti che abbiamo (Bestiario illustrato, folclore, niente livelli) e non ripete il piano di combattimento (I-134..I-138, dislivelli compresi). Tutte **proposte**.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-139 | "Dove eravamo": al caricamento il Bestiario riassume le ultime tre cose successe e la prossima riga aperta | Difetto: dopo una pausa si dimentica la storia e si abbandona (A. Driml, Game Developer, "Improving narrative accessibility") | Una pagina letta dal libro, saltabile, più lunga se è passato più tempo. Usa righe e appunti che già salviamo | Narrativa, UI | Alta | proposta |
+| I-140 | Il controllo non si toglie: scene brevi, in pausa, saltabili e da rivedere nel Bestiario | Difetto: lamentele sulle scene lunghe di Monster Hunter Wilds (OpenCritic) e pausa mancante (Driml) | Le presentazioni delle creature si fanno camminando; ogni scena si rivede dalla pagina della creatura | Meccaniche, Narrativa | Alta | proposta |
+| I-141 | La stessa creatura comune si presenta in situazioni diverse, legate alle sue righe | Difetto: varietà di nemici povera e piazzamento a caso (Dragon's Dogma 2, GamesRadar) | Ogni specie di contorno ha 3 scene (beve, litiga, difende il nido): cambiano comportamento e indizio, non il modello. Costo basso | IA, Bestiario, Level design | Alta | proposta |
+| I-142 | "Seconda lettura" dopo il finale: cacce con righe nuove, non creature con più vita | Difetto: finale povero e difficoltà annacquata (Monster Hunter Wilds, Windows Central) | Senza livelli: una Warden torna con condizioni nate dal mito (meteo, luogo, regola) e una pagina alternativa illustrata | Meccaniche, Narrativa | Media | proposta, solo gioco completo |
+| I-143 | Prova delle prestazioni dentro il gioco, con preset che dichiarano i fotogrammi | Difetto: recensioni negative per prestazioni (Monster Hunter Wilds, Windows Central, PC Gamer) | Un percorso fisso di 60 s nelle Opzioni consiglia il preset; la GTX 1660 Super a 1080p60 è il nostro obiettivo (D-009) | Tecnica, UI | Media | proposta |
+| I-144 | Il tuo Bestiario si esporta come libro illustrato | Valore nostro: nessun difetto da correggere; il libro è già la collezione, il diario e la scheda del personaggio | Esporta immagini delle pagine con i tuoi schizzi, le righe scritte e l'esito di ogni creatura (patto o caccia). Ognuno ha un libro diverso | UI, Arte | Media | proposta |
+| I-145 | La "scheda di campo" del folclore: ogni creatura dice da quale racconto nasce, dopo che l'hai riportata | Valore nostro: folclore vero, verificato dalla sessione Bestiario | Una mezza pagina facoltativa, senza nominare popoli o paesi (regola del mondo): il motivo del racconto e l'animale o il fenomeno che lo ispirava | Bestiario, Narrativa | Bassa | proposta |
+
+**Fonti e limiti.** Verificate (lette oggi): windowscentral.com (recensioni di Monster Hunter Wilds: finale breve, difficoltà ridotta, storia debole, prestazioni), gamesradar.com (Dragon's Dogma 2: varietà dei nemici), opencritic.com (scene di Wilds), gamedeveloper.com (riassunto, pausa, diario). Sono articoli di stampa che riportano le lamentele, non un conteggio delle recensioni. Rischio di somiglianza basso per tutte.
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
