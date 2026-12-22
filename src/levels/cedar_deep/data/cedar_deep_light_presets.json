@@ -8,12 +8,13 @@
  "day_cycle": {
     "rain": { "cedar_storm": 1.0 },
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056). cedar_storm è tempo atmosferico: ferma l'orologio",
+  "depth_fog": {"begin": 35, "end": 240, "strength": 210},
   "keys": [
    {"hour": 0.0,  "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048", "cloud_coverage": 0.35},
    {"hour": 4.8,  "preset": "cedar_night", "sky_top": "#1C2638", "sky_horizon": "#46505C"},
    {"hour": 6.3,  "preset": "cedar_morning", "light_color": "#FFC48E", "sky_top": "#718AA6", "sky_horizon": "#EDC39E", "fog_density": 0.005, "fog_color": "#8E8478"},
-   {"hour": 8.5,  "preset": "cedar_morning", "light_color": "#FFCF88", "energy": 1.5, "sky_top": "#8FB0C4", "sky_horizon": "#F0DDAE", "fog_color": "#7C97AC", "fog_density": 0.0035, "ambient_energy": 0.52},
-   {"hour": 12.5, "preset": "cedar_noon", "sky_top": "#86B0CC", "sky_horizon": "#EADFB8", "fog_color": "#6F8FAE", "fog_density": 0.0028, "ambient_color": "#8C947F", "ambient_energy": 0.62, "light_color": "#FFD38A", "energy": 1.65},
+   {"hour": 8.5,  "preset": "cedar_morning", "light_color": "#FFCF88", "energy": 1.5, "sky_top": "#8FB0C4", "sky_horizon": "#F0DDAE", "fog_color": "#6C78AA", "fog_density": 0.0035, "ambient_energy": 0.52, "ambient_color": "#7F8CAE"},
+   {"hour": 12.5, "preset": "cedar_noon", "sky_top": "#86B0CC", "sky_horizon": "#EADFB8", "fog_color": "#66709F", "fog_density": 0.0028, "ambient_color": "#7C89AC", "ambient_energy": 0.62, "light_color": "#FFD48A", "energy": 1.7},
    {"hour": 17.8, "preset": "cedar_dusk", "sky_top": "#66729E", "sky_horizon": "#F2A578", "fog_density": 0.005, "fog_color": "#7E5F66", "ambient_color": "#6E6288", "ambient_energy": 0.85},
    {"hour": 19.5, "preset": "cedar_fires", "sky_top": "#2F3A5A", "sky_horizon": "#84677A"},
    {"hour": 22.0, "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048"}
