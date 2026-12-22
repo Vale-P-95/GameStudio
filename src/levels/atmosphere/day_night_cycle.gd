@@ -106,6 +106,7 @@ func apply() -> void:
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
 	_apply_effects(values)
+	_light_rooms(sun)
 	_apply_weather_light(
 		env, shaft_strength(time_of_day), float(values.get("cloud_coverage", 0.45))
 	)
@@ -259,6 +260,19 @@ func _god_rays(env: Environment, sun: DirectionalLight3D) -> void:
 	env.volumetric_fog_length = 90.0
 	env.volumetric_fog_ambient_inject = 0.0
 	sun.light_volumetric_fog_energy = 2.5
+
+
+## The windows of the interiors follow the hour: the sun by day, a faint blue by night.
+func _light_rooms(sun: DirectionalLight3D) -> void:
+	var visits: Variant = _world.get("visits")
+	if not visits is InteriorVisits:
+		return
+	var night := night_amount(time_of_day)
+	var color := sun.light_color.lerp(Color(0.45, 0.55, 0.85), night)
+	var strength := lerpf(0.35 + 0.65 * shaft_strength(time_of_day), 0.08, night)
+	for room: Node in (visits as Node).get_children():
+		if room is InteriorRoom:
+			(room as InteriorRoom).set_daylight(color, strength)
 
 
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
