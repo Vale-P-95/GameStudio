@@ -1014,7 +1014,7 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ostile · colossale*
 
-**Misure.** Altezza e ingombro: 40 m al garrese, e cresce ancora. Peso: oltre 800 t.
+**Misure.** Altezza e ingombro: 40 m al garrese, e cresce ancora. Peso: oltre 6.000 t.
 
 **Descrizione.** Fenrir è un lupo gigantesco, figlio di un dio ingannatore e di una gigantessa. È fratello del Serpente del Mondo e della signora dei morti. Il suo destino è divorare il re degli dèi.
 
