@@ -163,7 +163,7 @@ func _watch_actions() -> void:
 		if state == Player.State.MOVE and Input.is_action_just_pressed(action):
 			if not player.belt.can_use(i):
 				_play(_body, &"ui_error")
-	var fired: bool = player.get(&"_sling_fired")
+	var fired := player.shooter.fired
 	if fired and not _sling_fired:
 		_play(_body, &"wren_sling_shot")
 	_sling_fired = fired

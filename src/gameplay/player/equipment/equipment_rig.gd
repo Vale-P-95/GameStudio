@@ -15,6 +15,8 @@ const QUICK_TOOL_GROUP := &"quick_tool_visual"
 const SLING_HAND_GROUP := &"sling_hand_visual"
 ## Mesh of the shot lying in the pouch, in a weapon's `hand_scene`.
 const SLING_STONE := "Stone"
+## The quiver on the hip while Wren carries a bow.
+const QUIVER_GROUP := &"quiver_visual"
 ## Prefix of the BoneAttachment3D nodes this rig creates.
 const SLOT_PREFIX := "Equip_"
 ## Name of the dressed-body mesh an outfit with a body_scene adds to the skeleton.
@@ -63,6 +65,16 @@ const OUTFIT_BODY := "OutfitBody"
 	),
 	Vector3(-0.1466, 0.1609, -0.1516)
 )
+## The quiver hangs slanted behind the waist, its mouth up on the right, clear
+## of the hand and of the coiled sling.
+@export var quiver_offset := Transform3D(
+	Basis(
+		Vector3(-0.7427, -0.5673, 0.3557),
+		Vector3(-0.0349, -0.4977, -0.8667),
+		Vector3(0.6687, -0.6561, 0.3498)
+	),
+	Vector3(0.1945, -0.0539, -0.1481)
+)
 @export var outfit: Outfit
 ## How the coat tails of a dressed body swing (springs of its CLOTH-* chains).
 ## Firm: they trail on a blow and settle at once instead of flying open.
@@ -71,6 +83,8 @@ const OUTFIT_BODY := "OutfitBody"
 @export_range(0.0, 4.0) var coat_gravity := 0.2
 ## Land wear over the coat; null is a clean coat.
 @export var wear: CoatWear
+
+var _bow: BowVisual
 
 
 func _ready() -> void:
@@ -97,14 +111,15 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 	_clear_weapons(slot(back_bone))
 	_clear_weapons(slot(hip_bone))
 	var has_model := false
-	if active != null and hand_mount != null:
+	var is_bow := active != null and active.family != null and active.family.shot != null
+	if active != null and hand_mount != null and not is_bow:
 		var model := WeaponVisual.build(active)
 		hand_mount.add_child(model)
 		has_model = model.get_child_count() > 0
 	if placeholder != null:
-		placeholder.visible = not has_model
+		placeholder.visible = not has_model and not is_bow
 	var off_hand := slot(off_hand_bone)
-	if active != null and off_hand != null and is_two_handed(active):
+	if active != null and off_hand != null and (is_bow or is_two_handed(active)):
 		var copy := WeaponVisual.build(active)
 		copy.transform = off_hand_offset
 		off_hand.add_child(copy)
@@ -122,6 +137,9 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		var model := WeaponVisual.build(ranged)
 		model.transform = hip_offset
 		hip.add_child(model)
+	var carried := stowed.duplicate()
+	carried.append(active)
+	_show_quiver(carried)
 
 
 ## True when `weapon` is held in both hands (one copy each).
@@ -240,6 +258,61 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 		if other != weapon:
 			stowed.append(other)
 	show_weapons(weapon, stowed, player.stats.ranged_weapon)
+	_bow = _held_bow()
+	var quiver := player.shooter.quiver
+	if quiver != null and not quiver.changed.is_connected(_count_arrows):
+		quiver.changed.connect(_count_arrows)
+	_count_arrows()
+
+
+func _process(delta: float) -> void:
+	if _bow != null and is_instance_valid(_bow) and player != null:
+		_bow.follow(player.shooter.draw_amount(), player.shooter.fired, delta)
+
+
+## The model of the bow in the left hand, or null.
+func _held_bow() -> BowVisual:
+	var hand := slot(off_hand_bone)
+	if hand == null:
+		return null
+	for node in hand.find_children("*", "Node3D", true, false):
+		if node is BowVisual:
+			return node
+	return null
+
+
+## Hangs the quiver of the bow among `carried` on the hip, or takes it off.
+func _show_quiver(carried: Array[Weapon]) -> void:
+	var hip := slot(hip_bone)
+	if hip == null:
+		return
+	for child in hip.get_children():
+		if child.is_in_group(QUIVER_GROUP):
+			hip.remove_child(child)
+			child.queue_free()
+	for weapon in carried:
+		if weapon == null or weapon.family == null or weapon.family.quiver_scene == null:
+			continue
+		var model := weapon.family.quiver_scene.instantiate() as Node3D
+		model.transform = quiver_offset
+		model.add_to_group(QUIVER_GROUP)
+		hip.add_child(model)
+		return
+
+
+## As many arrows in the quiver as Wren has left of the chosen kind.
+func _count_arrows() -> void:
+	var hip := slot(hip_bone)
+	var quiver := player.shooter.quiver if player != null else null
+	if hip == null or quiver == null:
+		return
+	var left := quiver.count(quiver.current())
+	for child in hip.get_children():
+		if child.is_in_group(QUIVER_GROUP):
+			for node in child.find_children("QuiverArrow*", "Node3D", true, false):
+				(node as Node3D).visible = (
+					String(node.name).trim_prefix("QuiverArrow").to_int() <= left
+				)
 
 
 ## Lays a land's wear over the coat (null cleans it). Cosmetic only.
@@ -380,7 +453,7 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 
 
 func _on_state_changed(state: Player.State) -> void:
-	var aiming := state == Player.State.AIM and player != null
+	var aiming := state == Player.State.AIM and player != null and not player.shooter.has_bow()
 	show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
 	if state == Player.State.TOOL:
 		show_quick_tool(player.belt.tool_at(player.tools.slot) if player.belt != null else null)

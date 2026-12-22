@@ -210,7 +210,7 @@ func _physics_process(delta: float) -> void:
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
 	tree.set(&"parameters/move/scale/scale", gait_time_scale(_gait_speed))
 	if _aim_walk:
-		var aim_speed := player.stats.walk_speed * player.stats.sling_aim_walk
+		var aim_speed := player.stats.walk_speed * player.shooter.profile.aim_walk
 		tree.set(&"parameters/aim/gait/blend_position", clampf(flat.length() / aim_speed, 0.0, 1.0))
 		tree.set(&"parameters/aim/scale/scale", gait_time_scale(minf(flat.length(), aim_speed)))
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)

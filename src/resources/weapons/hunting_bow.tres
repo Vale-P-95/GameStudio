@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="1_weapon"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/shortbow.tres" id="2_family"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_hunting_arrow.tres" id="3_head"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_cedar_limbs.tres" id="4_haft"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_waxed_cord.tres" id="5_binding"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_hero_shortbow.tscn" id="6_hero"]
+
+[resource]
+script = ExtResource("1_weapon")
+display_name = "Woodcutters' bow"
+family = ExtResource("2_family")
+head = ExtResource("3_head")
+haft = ExtResource("4_haft")
+binding = ExtResource("5_binding")
+hero_scene = ExtResource("6_hero")

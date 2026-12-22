@@ -8,6 +8,14 @@ extends Resource
 @export var id: StringName
 @export var display_name: String
 @export var ranged := false
+## How it shoots when carried in the hands (a bow); null for melee families and
+## for the sling, which is always with Wren.
+@export var shot: ShotProfile
+## Kinds of shots for `shot`, in the order the ammunition key steps through them.
+@export var ammo: Array[SlingAmmoData] = []
+## Worn on the hip while a weapon of this family is carried; its nodes
+## QuiverArrow1..8 show the shots left.
+@export var quiver_scene: PackedScene
 ## Light attack chain, in combo order.
 @export var light_moves: Array[AttackData] = []
 ## Heavy attack; charged by holding when its `charge_time` is above 0.

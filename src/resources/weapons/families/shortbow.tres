@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/shortbow_quick.tres" id="3_quick"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/shortbow_aimed.tres" id="4_aimed"]
+[ext_resource type="Script" path="res://src/data/weapons/shot_profile.gd" id="5_profile"]
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="6_ammo"]
+[ext_resource type="Resource" path="res://src/resources/ammo/hunting_arrow.tres" id="7_hunting"]
+[ext_resource type="Resource" path="res://src/resources/ammo/blunt_arrow.tres" id="8_blunt"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_quiver.glb" id="9_quiver"]
+
+[sub_resource type="Resource" id="shot"]
+script = ExtResource("5_profile")
+tap_time = 0.2
+charge_time = 1.2
+reload_time = 0.5
+aim_walk = 0.4
+speed = 36.0
+charged_speed = 1.6
+charged_damage = 2.0
+gravity_scale = 0.3
+lifetime = 2.0
+
+[resource]
+script = ExtResource("1_family")
+id = &"shortbow"
+display_name = "Shortbow"
+ranged = true
+shot = SubResource("shot")
+ammo = Array[ExtResource("6_ammo")]([ExtResource("7_hunting"), ExtResource("8_blunt")])
+quiver_scene = ExtResource("9_quiver")
+light_moves = Array[ExtResource("2_attack")]([ExtResource("3_quick")])
+heavy_move = ExtResource("4_aimed")
+base_stamina_cost = 7.0

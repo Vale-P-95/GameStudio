@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SlingAmmoData" format=3]
+
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="1_ammo"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_blunt_arrow.tres" id="2_head"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_arrow_blunt.glb" id="3_model"]
+
+[resource]
+script = ExtResource("1_ammo")
+id = &"blunt_arrow"
+name_key = "ITEM.AMMO.BLUNT_ARROW"
+head = ExtResource("2_head")
+consumable_id = &"blunt_arrow"
+shots_per_rest = 4
+recoverable = true
+poise_scale = 2.5
+colour = Color(0.5, 0.33, 0.2, 1)
+scene = ExtResource("3_model")
+scene_length = 0.706

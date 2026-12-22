@@ -209,6 +209,9 @@ msgstr "Game speed"
 msgid "UI.ASSIST.SHAKE"
 msgstr "Camera shake"
 
+msgid "UI.ASSIST.AIM"
+msgstr "Gamepad aim help"
+
 msgid "UI.ASSIST.VIBRATION"
 msgstr "Controller vibration"
 
@@ -628,6 +631,12 @@ msgstr "Clay shot"
 
 msgid "ITEM.AMMO.COLOUR_BALL"
 msgstr "Colour balls"
+
+msgid "ITEM.AMMO.HUNTING_ARROW"
+msgstr "Hunting arrows"
+
+msgid "ITEM.AMMO.BLUNT_ARROW"
+msgstr "Blunt arrows"
 
 msgid "UI.CONTROLS.TITLE"
 msgstr "Controls"
