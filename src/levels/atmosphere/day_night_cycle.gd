@@ -35,6 +35,7 @@ var _wait := 0.0
 var _last_hour := -1
 var _probes: Array[Node] = []
 var _shafts: ShaderMaterial
+var _clouds: CloudShadows
 var _mist: ShaderMaterial
 
 
@@ -93,6 +94,9 @@ func apply() -> void:
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
 	_apply_effects(values)
+	_apply_weather_light(
+		env, shaft_strength(time_of_day), float(values.get("cloud_coverage", 0.45))
+	)
 	if int(time_of_day) != _last_hour:
 		_last_hour = int(time_of_day)
 		_refresh_probes()
@@ -178,6 +182,8 @@ func _load() -> bool:
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
 	exposure_low_sun = float(exposure[0])
 	exposure_high_sun = float(exposure[1])
+	_clouds = CloudShadows.new()
+	_world.add_child.call_deferred(_clouds)
 	_shadows(_world.get("sun"))
 	var env: Environment = _world.get("environment")
 	env.tonemap_white = tonemap_white
@@ -192,6 +198,10 @@ func _load() -> bool:
 func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_blend_splits = true
+	# A short first cascade: crisp shadows of leaves and feet around Wren.
+	sun.directional_shadow_split_1 = 0.06
+	sun.directional_shadow_split_2 = 0.18
+	sun.directional_shadow_split_3 = 0.45
 	sun.directional_shadow_max_distance = 190.0
 	sun.directional_shadow_fade_start = 0.85
 	sun.directional_shadow_split_1 = 0.07
@@ -221,6 +231,15 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 			preset[key] = (values[key] as Color).to_html(false)
 	StorybookAtmosphere.apply_sky(env.sky, preset)
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
+
+
+## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
+func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
+	if _clouds != null:
+		_clouds.set_sky(sun_height, coverage)
+	if env.glow_enabled:
+		env.glow_intensity = lerpf(0.55, 0.35, sun_height)
+		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_height)
 
 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
