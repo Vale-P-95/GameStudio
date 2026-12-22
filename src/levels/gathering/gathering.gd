@@ -57,15 +57,15 @@ static func item_name(point: GatherPoint, catalog: ItemCatalog) -> String:
 	return consumable.display_name if consumable != null else String(point.item_id)
 
 
-## Puts the point's yield in the stores. False if it was already taken.
-func collect(point: GatherPoint, stores: Stores, catalog: ItemCatalog) -> bool:
+## Puts the point's yield, `times` over, in the stores. False if already taken.
+func collect(point: GatherPoint, stores: Stores, catalog: ItemCatalog, times: int = 1) -> bool:
 	if point.taken:
 		return false
 	var consumable := catalog.get_consumable(point.item_id)
 	if consumable != null:
-		stores.add_consumable(consumable, point.count)
+		stores.add_consumable(consumable, point.count * times)
 	else:
-		stores.add_material(point.item_id, point.count)
+		stores.add_material(point.item_id, point.count * times)
 	point.set_taken(true)
 	_play_pick(point.item_id)
 	return true

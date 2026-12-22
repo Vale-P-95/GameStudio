@@ -7,7 +7,11 @@ signal used(player: Node3D)
 
 const LAYER_PLAYER_BODY := 2
 
-var _prompt := Label3D.new()
+## Height above the spot where the prompt hangs, in metres.
+const HEIGHT := 2.6
+
+var _slip := PromptSlip.new()
+var _inside := false
 
 
 static func create(prompt: String, radius: float) -> Station:
@@ -19,12 +23,15 @@ static func create(prompt: String, radius: float) -> Station:
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
 	station.add_child(collider)
-	station._prompt.text = prompt
-	station._prompt.position.y = 1.8
-	station._prompt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	station._prompt.pixel_size = 0.006
-	station._prompt.visible = false
-	station.add_child(station._prompt)
+	# On the screen, not in the world: always legible and never inside a wall.
+	var layer := CanvasLayer.new()
+	layer.name = "Screen"
+	layer.layer = 5
+	station.add_child(layer)
+	station._slip.write(prompt)
+	station._slip.visible = false
+	layer.add_child(station._slip)
+	station.visibility_changed.connect(station._place)
 	station.body_entered.connect(station._on_body.bind(true))
 	station.body_exited.connect(station._on_body.bind(false))
 	return station
@@ -40,6 +47,32 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 
+func _process(_delta: float) -> void:
+	if _inside:
+		_place()
+
+
+## The line on the prompt slip.
+func prompt_text() -> String:
+	return _slip.label.text
+
+
+## True while the prompt is on screen.
+func prompt_shown() -> bool:
+	return _slip.visible
+
+
 func _on_body(body: Node3D, inside: bool) -> void:
 	if body.is_in_group(&"player"):
-		_prompt.visible = inside
+		_inside = inside
+		_place()
+
+
+## Hangs the slip over the spot as the camera sees it.
+func _place() -> void:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var spot := global_position + Vector3.UP * HEIGHT if is_inside_tree() else Vector3.ZERO
+	var seen := camera == null or not camera.is_position_behind(spot)
+	_slip.visible = _inside and is_visible_in_tree() and seen
+	if _slip.visible and camera != null:
+		_slip.position = camera.unproject_position(spot) - _slip.size * 0.5

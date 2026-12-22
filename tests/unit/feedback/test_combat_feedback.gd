@@ -79,3 +79,13 @@ func test_no_more_than_three_flashes_per_second() -> void:
 func test_reduced_flashing_blocks_every_flash() -> void:
 	GameSession.accessibility.reduce_flashing = true
 	assert_bool(_fx.allow_flash()).is_false()
+
+
+func test_rumble_grows_with_the_tier_and_follows_the_option() -> void:
+	var small := _fx.rumble_of(Feedback.Tier.SMALL, Feedback.INK)
+	var large := _fx.rumble_of(Feedback.Tier.LARGE, Feedback.GOLD)
+	assert_float(large.y).is_greater(small.y)
+	assert_float(large.z).is_greater(small.z)
+	assert_vector(_fx.rumble_of(Feedback.Tier.LARGE, Feedback.DUST)).is_equal(Vector3.ZERO)
+	GameSession.accessibility.vibration_strength = 0.0
+	assert_vector(_fx.rumble_of(Feedback.Tier.LARGE, Feedback.INK)).is_equal(Vector3.ZERO)
