@@ -106,7 +106,7 @@ Le ultime sei (21/12/2026) vengono da tavole multivista Muse e basi Hunyuan 3.1.
 ### Regole della presa (22/12/2026)
 
 - **Spessore.** Il pugno di Wren si chiude attorno a circa 4,5 cm. Le aste image-to-3D uscivano da 6 a 13 cm e la mano finiva dentro il legno: `scripts/slim_shaft.py` stringe il manico senza toccare lunghezza, UV e texture. Il test `test_sling_swing.gd` controlla le aste in uso e la fionda.
-- **Verso del filo.** Il filo guarda verso le nocche: +Y dell'osso `DEF-hand`, che è anche +Y dell'arma. Nei modelli interi si regola con `hero_roll_degrees`: -90 se il filo è su +X del GLB (lama del serpente), 90 se è su -X (falcetto).
+- **Verso del filo.** Il filo guarda verso le nocche: +Y dell'osso `DEF-hand`, che è anche +Y dell'arma. Nei modelli interi si regola con `hero_roll_degrees`: 90 se il filo è su -X del GLB (lama del serpente e falcetto), -90 se è su +X. Il lato che taglia è quello con i dentelli, anche quando l'altro è una curva liscia (Valerio, 22/12/2026): va verso il nemico.
 - **Fionda.** Il modello del 21/12 riproduceva l'intera tavola del concept (corda arrotolata, sacchetto, sassi sciolti): in mano copriva il pugno e sul fianco restava sospesa. `scripts/build_sling_hand.py` ne fa due versioni in Blender con gli stessi materiali: tesa e carica per la mano, con la mesh `Stone` separata e le ossa `SLING-1..4` mosse da `SlingSwing`; arrotolata e legata per il fianco (`--hip`).
 - **Controllo.** `tools/godot/capture_grip.tscn` fotografa la mano da vicino da tre lati, per ogni arma e ogni vestito. Prove: `production/qa/evidence/wren-prese/`.
 

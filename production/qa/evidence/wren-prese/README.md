@@ -7,3 +7,4 @@
 
 Scatti in Godot 4.7.2, Forward+. I primi piani si rifanno con `tools/godot/capture_grip.tscn`.
 Limite visibile: il pollice resta teso nelle clip di main; lo corregge il lavoro sulle animazioni.
+- `05-verso-dei-dentelli.jpg`: lama del serpente e falcetto con i dentelli verso le nocche (rotazione 90, prova: i due `.tres` li aggiorna il lavoro sulle animazioni).
