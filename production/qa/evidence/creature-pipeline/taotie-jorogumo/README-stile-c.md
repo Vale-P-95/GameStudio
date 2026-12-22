@@ -13,5 +13,5 @@ Gli scatti in Godot si aggiungono quando il PC è acceso (`tools/godot/creature_
 
 ## Cosa si vede
 
-- Taotie: occhi modellati puliti, senza aloni; motivi a spirale e zanne leggibili. Al centro della faccia corre una riga verticale scura, dalla fronte al muso: è una fessura della mesh della base, non un difetto di texture.
+- Taotie: occhi modellati puliti, senza aloni; motivi a spirale e zanne leggibili. Al centro della faccia corre la fessura verticale, dalla fronte al muso: è voluta, il volto è diviso in due metà che possono aprirsi (scheda e tavola).
 - Jorōgumo: volto della donna pulito, occhi chiusi come nella base; gli otto occhi del ragno sul davanti dell'addome sono neri e lucidi. Le zampe gialle e nere hanno una sola tinta per segmento.
