@@ -5,7 +5,8 @@ _w = W_PAINT[3]; CLEAN = (_w[0]+_w[2]*.2, _w[1], _w[2]*.8, _w[3])               
 def bark_log(mb, R, p0, p1, r0, r1=None, top=None, caps=(1, 1), stubs=0, col=BARK, seg=None):
     """Tronco grande con la corteccia a solchi profondi. top = quota (in raggi) dello spianato superiore, lasciato a legno vivo con i segni dell'ascia."""
     p0, p1 = Vector(p0), Vector(p1); r1 = r1 or r0*.92; ax = p1-p0; L = ax.length; ax.normalize(); up = Vector((0, 0, 1)) if abs(ax.z) < .9 else Vector((0, 1, 0)); sx = ax.cross(up).normalized(); sy = sx.cross(ax)
-    n = L3(max(28, round(r0*76)), 26, 12); m = seg or max(2, round(L/L3(.36, 1.2, 3.))); sd = R.uniform(0, 90); nr = max(7, round(r0*14)); bk, ct = hx(col), hx(CUT); o = getattr(mb, 't', None); mb.t = None; vs, cs, us, fs = [], [], [], []
+    K_ = 2*max(1, round(math.pi*r0/.9)); n = L3(max(28, round(r0*76)), 26, 12); n = max(1, round(n/K_))*K_ if C.lod < 2 else n; m = seg or max(2, round(L/L3(.36, 1.2, 3.))); H_ = max(1, round(m*2.4/L))   # i giri di trama cadono sui vertici: niente toppe stirate
+    sd = R.uniform(0, 90); nr = max(7, round(r0*14)); bk, ct = hx(col), hx(CUT); o = getattr(mb, 't', None); mb.t = None; vs, cs, us, fs = [], [], [], []
     ph = [R.uniform(0, 6.28) for _ in range(3)]
     for j in range(m+1):
         t = j/m; r = lerp(r0, r1, t); c = p0+ax*(L*t)
@@ -13,10 +14,10 @@ def bark_log(mb, R, p0, p1, r0, r1=None, top=None, caps=(1, 1), stubs=0, col=BAR
             a = 2*math.pi*(i % n)/n; w = a+.16*n3((L*t*.55, math.cos(a), math.sin(a)), 1., sd); g = abs(math.sin(w*nr*.5+ph[0]+.5*math.sin(L*t*1.1+ph[1])+1.9*n3((L*t*.7, math.cos(a)*2.6, math.sin(a)*2.6+sd), 1.5))); g = min(1, g*1.35); k = .062*(g-1)*(1 if C.lod < 2 else 0)+.05*n3((math.cos(a)*2, math.sin(a)*2, L*t*.6+sd), 1.4)
             q = r*(1+k); x, y = math.cos(a)*q, math.sin(a)*q; flat = top is not None and y > top*r; d = .30+.72*g+.14*n3((L*t*1.7, math.cos(a)*3, math.sin(a)*3+sd), 1.6)
             if flat: y = top*r+.012*n3((x*2.5, L*t*3.2, sd), 1.8); d = .92+.16*n3((x*3, L*t*4, sd), 1.7)-.20*(abs(x) > r*math.sqrt(max(0, 1-top*top))*.88)
-            vs.append(c+sx*x+sy*y); cs.append(tuple(max(.05, d)*z for z in (ct if flat else bk))); us.append(uv(CLEAN, tri_wave(L*t/2.4), tri_wave(x/.9) if flat else tri_wave(2*max(1, round(math.pi*r0/.9))*i/n)))
+            vs.append(c+sx*x+sy*y); cs.append(tuple(max(.05, d)*z for z in (ct if flat else bk))); us.append(uv(CLEAN, tri_wave(j/H_), tri_wave(x/.9) if flat else tri_wave(K_*i/n)))
     for j in range(m):
         for i in range(n): b = j*(n+1)+i; fs.append((b, b+n+1, b+n+2, b+1))
-    mb.add(vs, fs, us, cs, smooth=C.lod > 0 or r0 < .3)
+    mb.add(vs, fs, us, cs)
     for e, on in ((0, caps[0]), (1, caps[1])):                                                    # testa segata: anelli, crepe a raggiera
         if not on: continue
         rg = [vs[e*m*(n+1)+i] for i in range(n)]; ctr = (p1 if e else p0)+ax*(.03 if e else -.03)*r0; rr = [ctr+(p-ctr)*.90+ax*(.02 if e else -.02) for p in rg]; er = ENDS[0]; U = lambda k: [uv(er, .5+k*math.cos(2*math.pi*i/n), .5+k*math.sin(2*math.pi*i/n)) for i in range(n)]

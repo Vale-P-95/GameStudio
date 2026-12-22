@@ -23,6 +23,14 @@ static func build(world: StillmereWorld, path: String) -> void:
 		root.add_child(_build_piece(entry))
 
 
+## One solid module with its levels of detail, standing at the local origin.
+static func single(piece: String) -> StaticBody3D:
+	var entry := {
+		"piece": piece, "x": 0, "y": 0, "z": 0, "yaw": 0, "sy": 1, "lift": 0, "solid": true
+	}
+	return _build_piece(entry)
+
+
 ## Discs [x, z, radius] that the dressing keeps free around the pieces of `path`.
 static func footprints(path: String) -> Array:
 	var discs := []

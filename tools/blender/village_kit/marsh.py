@@ -159,6 +159,11 @@ def marsh_smokehouse(R):
                 for x_ in ((w*.27, w*.74) if w > 2.6 else (w/2,)):
                     with put(mb, x_, -.07, F2+.86): win(mb, R, min(.72, w*.62), .82, frame=AQUA, box=i in (0, 2), lit=True)
     with put(mb, xl, r, 0, -90): timber_wall(mb, R, 2*r, H, F2, LIME, 3, brace=(0,), wood=GREY_)
+    k = L3(15, 9, 4)                                                                              # solaio di assi sotto l'abitazione, con tre travi: da sotto il balcone si vede
+    for q in range(k):
+        y_ = lerp(-r, r, (q+.5)/k); e_ = xc+math.sqrt(max(0, r*r-min(abs(y_)+r/k, r)**2))+.10
+        with tint(mb, R.choice((BOAT, '#A08A6E', '#86755F', '#9C9484'))): plank(mb, R, ((xl+e_)/2, y_, F2-.05), (e_-xl, 2*r/k-.015, .07), long=0)
+    with tint(mb, BOAT2): [log(mb, R, (x_, -r, F2-.17), (x_, r, F2-.17), .09, wob=.1) for x_ in (-2.6, -.2, 2.2)]
     for a, b, c, d in zip(O, O[1:], B_, B_[1:]):                                                   # balcone di assi radiali
         w = math.hypot(d[0]-c[0], d[1]-c[1]); k = max(1, round(w/L3(.27, .4, .8)))
         for q in range(k):
@@ -331,6 +336,14 @@ def marsh_traps(R):
     with put(mb, -.75, .45, .02, 20, 82): barrel(mb, R, .28, .72)
     cord(mb, [Vector((.2+.35*math.cos(a)*(1+.1*a), -.35+.25*math.sin(a), .03)) for a in (i*.6 for i in range(14))], .025); reeds(mb, R, [(-.9, -.2), (1.3, -.3), (.4, .7)], .9)
     return mb, [((-.45, -.45, 0), (.45, .45, .75)), ((.6, -.1, 0), (1.3, .6, .6)), ((-1.1, .1, 0), (-.4, .8, .5))]
+def marsh_lamp_post(R):
+    """Palo da lanterna del pontile: tronco da ormeggio, braccio con saetta e lampione appeso. Il lampione sporge verso -Y; quota 0 = piano su cui poggia."""
+    mb = MB(); H = 2.55; pile(mb, R, 0, 0, -.5, H+.12, .085, .015, rope=.95)
+    with tint(mb, BOAT2): log(mb, R, (0, .10, H-.03), (0, -.62, H+.04), .052, .045, wob=.10); log(mb, R, (0, -.02, H-.55), (0, -.38, H), .036, wob=.08)
+    wrap(mb, 0, 0, H-.02, .105, 4); wrap(mb, 0, 0, H-.55, .10, 3)
+    hang_lamp(mb, R, 0, -.55, H, drop=.14, s=1.)
+    [blade(mb, R, (R.gauss(0, .12), R.gauss(0, .12), 0), R.uniform(.08, .22), .025, .4, R.uniform(0, 6.28), 1, .7) for _ in range(L3(9, 4, 1))]
+    return mb, [((-.11, -.11, -.4), (.11, .11, H+.1))]
 TAR = '#4A4243'
 def tar_hull(mb, R, L, B, k, g, n=8, hole=None, col=TAR, posts=True, cols=None, rim=1.):
     """Scafo nero di pece a fasciame sovrapposto: ogni corso copre quello sotto con un labbro. hole(x, y, z) toglie i corsi dove c'e' un'apertura. Restituisce f(u, v) come hull."""

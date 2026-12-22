@@ -9,7 +9,8 @@
   "plains_night": {"sky_top": "#0F1734", "sky_horizon": "#2E3F6C", "cloud_light": "#6A7299", "cloud_shade": "#232B48", "cloud_coverage": 0.3, "moment": 6, "light_color": "#9DB8F5", "energy": 0.42, "rot_x": -35, "rot_y": 0, "ambient_color": "#333F6E", "ambient_energy": 0.45, "fog_color": "#2E3858", "fog_density": 0.0014}
  },
  "scene_presets": {"c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust", "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"},
- "day_cycle": {
+ "atmosphere": {"leaves": {"amount": 28, "colors": ["#D2AA55", "#B58A3E", "#C9B878"]}},
+  "day_cycle": {
   "source": "le Hollow Plains seguono lo stesso orologio di Stillmere (D-056); esposizione più bassa perché la terra è chiara; alba e tramonto dorati e velati (concept hollow-plains), giorno azzurro con ombre viola (concept del Villaggio Vuoto)",
   "exposure": [
     1.35,

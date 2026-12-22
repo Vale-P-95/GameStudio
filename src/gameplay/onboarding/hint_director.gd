@@ -8,10 +8,14 @@ extends Node
 ## Seconds standing still on the first path before "move" shows.
 @export var idle_time: float = 10.0
 @export var player: Player
+## Seconds of walking before the sling is explained.
+@export var sling_after: float = 20.0
 ## Injected in tests; GameSession.hints when left empty.
 var book: HintBook
 
 var _idle := 0.0
+var _walked := 0.0
+var _shown_for := 0.0
 var _panel: BestiaryPanel
 
 
@@ -37,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	_watch_moving(delta)
+	_watch_extra_moves(delta)
 	_watch_page()
 	if player.velocity.y > 0.1 and not player.is_on_floor():
 		book.complete(&"jump")
@@ -61,6 +66,37 @@ func _watch_moving(delta: float) -> void:
 	_idle += delta
 	if _idle >= idle_time:
 		book.request(&"move")
+
+
+## The moves nothing on screen explains: sling, its ammunition and the Passage.
+func _watch_extra_moves(delta: float) -> void:
+	if player.velocity.length() > 0.5:
+		_walked += delta
+	if _walked >= sling_after:
+		book.request(&"sling")
+	if player.is_aiming():
+		book.complete(&"sling")
+		book.request(&"sling_ammo")
+		if Input.is_action_just_pressed("sling_ammo"):
+			book.complete(&"sling_ammo")
+	var caster := player.passage_caster
+	if caster != null and caster.technique != null:
+		book.request(&"passage")
+		if Input.is_action_just_pressed("passage"):
+			book.complete(&"passage")
+	_expire(delta)
+
+
+## A line with a time limit leaves, so it does not hold back the others.
+func _expire(delta: float) -> void:
+	var current := book.current
+	if current == null or current.seconds <= 0.0:
+		_shown_for = 0.0
+		return
+	_shown_for += delta
+	if _shown_for >= current.seconds:
+		_shown_for = 0.0
+		book.complete(current.id)
 
 
 func _watch_page() -> void:

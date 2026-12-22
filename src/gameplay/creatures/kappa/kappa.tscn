@@ -5,15 +5,14 @@
 [ext_resource type="Script" path="res://src/gameplay/components/resolve_component.gd" id="3_resolve"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="4_hitbox"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
-[ext_resource type="PackedScene" path="res://assets/ai-generated/rigs/kappa_rigged.glb" id="6_model"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/kappa/kappa_rigged.glb" id="6_model"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="7_anim"]
-[ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/kappa_tired.res" id="20_tired"]
-[ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/kappa_clips.res" id="8_clips"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_voice.gd" id="7_voice"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_kappa_breath_01.wav" id="8_breath"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_kappa_grab_tell_01.wav" id="9_warning"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_kappa_cry_01.wav" id="10_cry"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="90_foley"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/kappa/kappa_dish.gd" id="91_dish"]
 
 [sub_resource type="CylinderShape3D" id="Shape_body"]
 height = 1.1
@@ -38,7 +37,7 @@ shape = SubResource("Shape_body")
 [node name="Visual" type="Node3D" parent="."]
 
 [node name="Model" parent="Visual" instance=ExtResource("6_model")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+transform = Transform3D(-0.647, 0, 0, 0, 0.647, 0, 0, 0, -0.647, 0, 0, 0)
 
 [node name="Hitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("attacker")]
 collision_layer = 0
@@ -71,12 +70,11 @@ script = ExtResource("3_resolve")
 
 [node name="CreatureAnimator" type="Node" parent="."]
 script = ExtResource("7_anim")
-library = ExtResource("8_clips")
-tired_library = ExtResource("20_tired")
-tired_stride = 0.7
-walk_speed = 1.4
-run_speed = 3.5
-attack_contact = 0.45
+walk_speed = 0.531
+run_speed = 1.812
+attack_contact = 0.33
+tired_clips = ExtResource("6_model")
+tired_stride = 0.33
 
 [node name="Voice" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -91,3 +89,6 @@ bellow = ExtResource("10_cry")
 
 [node name="Foley" type="Node3D" parent="."]
 script = ExtResource("90_foley")
+
+[node name="Dish" type="Node3D" parent="."]
+script = ExtResource("91_dish")

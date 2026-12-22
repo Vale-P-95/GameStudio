@@ -51,6 +51,27 @@ id = &"comfort"
 text_key = "HINT.COMFORT"
 action = &"bestiary"
 
+[sub_resource type="Resource" id="Hint_sling"]
+script = ExtResource("1_hint")
+id = &"sling"
+text_key = "HINT.SLING"
+action = &"sling"
+seconds = 14.0
+
+[sub_resource type="Resource" id="Hint_sling_ammo"]
+script = ExtResource("1_hint")
+id = &"sling_ammo"
+text_key = "HINT.SLING_AMMO"
+action = &"sling_ammo"
+seconds = 14.0
+
+[sub_resource type="Resource" id="Hint_passage"]
+script = ExtResource("1_hint")
+id = &"passage"
+text_key = "HINT.PASSAGE"
+action = &"passage"
+seconds = 14.0
+
 [resource]
 script = ExtResource("2_catalog")
-hints = Array[ExtResource("1_hint")]([SubResource("Hint_move"), SubResource("Hint_open_page"), SubResource("Hint_jump"), SubResource("Hint_lock_on"), SubResource("Hint_guard"), SubResource("Hint_dodge"), SubResource("Hint_formula"), SubResource("Hint_comfort")])
+hints = Array[ExtResource("1_hint")]([SubResource("Hint_move"), SubResource("Hint_open_page"), SubResource("Hint_jump"), SubResource("Hint_lock_on"), SubResource("Hint_guard"), SubResource("Hint_dodge"), SubResource("Hint_formula"), SubResource("Hint_comfort"), SubResource("Hint_sling"), SubResource("Hint_sling_ammo"), SubResource("Hint_passage")])

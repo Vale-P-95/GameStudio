@@ -684,7 +684,7 @@ msgid "UI.CONTROLS.LOCK_TARGET_NEXT"
 msgstr "Next target"
 
 msgid "UI.CONTROLS.BOW"
-msgstr "Bow"
+msgstr "Bow (greeting)"
 
 msgid "UI.CONTROLS.SLING"
 msgstr "Sling"
@@ -730,3 +730,102 @@ msgstr "Wheel down"
 
 msgid "UI.CONTROLS.SLING_AMMO"
 msgstr "Change ammunition"
+
+msgid "HINT.SLING"
+msgstr "{key}: hold to aim the sling, release to throw; a tap is a quick shot"
+
+msgid "HINT.SLING_AMMO"
+msgstr "{key}: change the sling ammunition"
+
+msgid "HINT.PASSAGE"
+msgstr "{key}: use the Passage you learned"
+
+msgid "UI.MENU.SUBTITLE"
+msgstr "Choose a land"
+
+msgid "UI.MENU.STILLMERE"
+msgstr "Stillmere, the marsh"
+
+msgid "UI.MENU.CEDAR"
+msgstr "Cedar Deep, the cedar forest"
+
+msgid "UI.MENU.PLAINS"
+msgstr "Hollow Plains"
+
+msgid "UI.MENU.RANGE"
+msgstr "Practice ground"
+
+msgid "UI.MENU.LOADING"
+msgstr "Loading…"
+
+msgid "UI.MENU.GRAPHICS"
+msgstr "Graphics"
+
+msgid "UI.MENU.AUDIO"
+msgstr "Audio"
+
+msgid "UI.MENU.CONTROLS"
+msgstr "Controls"
+
+msgid "UI.MENU.LANGUAGE"
+msgstr "Language: {name}"
+
+msgid "UI.MENU.QUIT"
+msgstr "Quit game"
+
+msgid "UI.PAUSE.TITLE"
+msgstr "Paused"
+
+msgid "UI.PAUSE.RESUME"
+msgstr "Resume"
+
+msgid "UI.PAUSE.MENU"
+msgstr "Main menu"
+
+msgid "UI.GRAPHICS.TITLE"
+msgstr "Graphics"
+
+msgid "UI.GRAPHICS.FULLSCREEN"
+msgstr "Full screen"
+
+msgid "UI.GRAPHICS.WINDOW"
+msgstr "Window size"
+
+msgid "UI.GRAPHICS.QUALITY"
+msgstr "Quality (shadows, glow)"
+
+msgid "UI.GRAPHICS.SCALE"
+msgstr "3D resolution"
+
+msgid "UI.GRAPHICS.AA"
+msgstr "Anti-aliasing"
+
+msgid "UI.GRAPHICS.VSYNC"
+msgstr "V-sync"
+
+msgid "UI.GRAPHICS.FPS"
+msgstr "Frame limit"
+
+msgid "UI.GRAPHICS.ON"
+msgstr "On"
+
+msgid "UI.GRAPHICS.OFF"
+msgstr "Off"
+
+msgid "UI.GRAPHICS.DEFAULT"
+msgstr "Default"
+
+msgid "UI.GRAPHICS.NONE"
+msgstr "None"
+
+msgid "UI.GRAPHICS.LOW"
+msgstr "Low"
+
+msgid "UI.GRAPHICS.MEDIUM"
+msgstr "Medium"
+
+msgid "UI.GRAPHICS.HIGH"
+msgstr "High"
+
+msgid "UI.GRAPHICS.DONE"
+msgstr "Done"

@@ -1,4 +1,5 @@
 {
+ "diners": {"hodag": ["woodcutter", "boatman", "pim"], "kappa": ["herder", "pim", "boatman"], "tarantasio": ["boatman", "rack_woman", "pim"], "": ["boatman"]},
  "source": "docs/IDEAS.md I-118: un pasto alla tavola comune prima della caccia. meals = appunti del taccuino per creatura; le battute stanno in dialogue/stillmere_hearth.dialogue",
  "order": [
   "hodag",
