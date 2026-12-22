@@ -71,6 +71,11 @@ func available() -> int:
 	return points - spent()
 
 
+## A creature newly written in the book is worth a point, once.
+func on_creature_catalogued(creature_id: StringName) -> void:
+	earn(StringName("page_%s" % creature_id))
+
+
 ## Adds `amount` points for `source` (a page, a warden, a task). False if that
 ## source has already paid.
 func earn(source: StringName, amount: int = 1) -> bool:
@@ -82,12 +87,15 @@ func earn(source: StringName, amount: int = 1) -> bool:
 	return true
 
 
+## Points that must already be spent in the branch before `id` opens.
+func branch_points_needed(id: StringName) -> int:
+	return int(_tiers[int(_nodes[id]["tier"]) - 1]["branch_points"])
+
+
 func can_unlock(id: StringName) -> bool:
 	if not _nodes.has(id) or is_unlocked(id) or available() < cost(id):
 		return false
-	var node := _nodes[id]
-	var needed := int(_tiers[int(node["tier"]) - 1]["branch_points"])
-	return spent(node["branch"]) >= needed
+	return spent(_nodes[id]["branch"]) >= branch_points_needed(id)
 
 
 func unlock(id: StringName) -> bool:

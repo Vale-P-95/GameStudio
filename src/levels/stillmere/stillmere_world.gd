@@ -120,7 +120,7 @@ var ground := LandGround.new()
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
 
-var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
+var _inkwell_materials: Dictionary[String, ShaderMaterial] = {}
 var _fired_triggers: Dictionary[String, bool] = {}
 
 
@@ -473,30 +473,20 @@ func _add_pillar(parent: Node3D, color: Color, ghost: bool) -> void:
 	parent.add_child(instance)
 
 
-## Black pool of living ink (D-042): a dark disc whose glow switches off when quiet.
+## Spring of living ink (D-042): it stirs while its creature is free and lies still when quiet.
+## The one at the bottom of the lake shows as a dark stain on the water, so it has no rim.
 func _add_inkwell(parent: Node3D, entry: Dictionary) -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = float(entry["r"]) * 0.5
-	mesh.bottom_radius = mesh.top_radius
-	mesh.height = 0.1
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.02, 0.02, 0.06)
-	material.emission_enabled = true
-	material.emission = Color(0.55, 0.45, 0.1)
-	material.emission_energy_multiplier = 0.6
-	var instance := MeshInstance3D.new()
-	instance.name = "InkPool"
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.position.y = maxf(0.05, layout.water_level() - float(entry["y"]) + 0.05)
-	parent.add_child(instance)
-	_inkwell_materials[entry["id"]] = material
+	var height := maxf(0.05, layout.water_level() - float(entry["y"]) + 0.05)
+	var on_ground := height < 0.5
+	_inkwell_materials[entry["id"]] = SinkProps.add_ink_spring(
+		parent, float(entry["r"]) * 0.5, height, on_ground
+	)
 
 
 func _on_inkwell_changed(inkwell_id: String, state: StringName) -> void:
-	var material: StandardMaterial3D = _inkwell_materials.get(inkwell_id)
+	var material: ShaderMaterial = _inkwell_materials.get(inkwell_id)
 	if material != null:
-		material.emission_enabled = state == StillmereArenaState.ALIVE
+		material.set_shader_parameter("alive", float(state == StillmereArenaState.ALIVE))
 
 
 ## The Landing stone. Houses and racks are kit pieces placed by StillmereLevels.
@@ -561,15 +551,12 @@ func _build_hodag_arena() -> void:
 	ArenaWood.add_logs(root, data["logs"], height_at)
 	ArenaWood.add_stumps(root, data["stumps"], height_at)
 	var lever: Array = data["trap"]["lever"]
-	_add_solid(
-		root,
-		"TrapLever",
-		Vector3(
-			float(lever[0]), height_at(float(lever[0]), float(lever[1])) + 0.5, float(lever[1])
-		),
-		Vector3(0.4, 1.0, 0.4),
-		Color(0.9, 0.7, 0.2)
-	)
+	var foot := Vector3(float(lever[0]), 0.0, float(lever[1]))
+	foot.y = height_at(foot.x, foot.z)
+	var drop: Array = data["trap"]["drop"]
+	# The rope of the lever runs toward the ramp of logs.
+	var yaw := rad_to_deg(atan2(float(drop[0]) - foot.x, float(drop[1]) - foot.z))
+	SinkProps.add_piece(root, "TrapLever", "marsh_trap_lever", foot, yaw)
 
 
 func _build_kappa_ford() -> void:
@@ -585,16 +572,9 @@ func _build_kappa_ford() -> void:
 		Color(0.75, 0.22, 0.17)
 	)
 	var bar: Dictionary = data["wrestle_bar"]
-	var bar_node := _add_solid(
-		root,
-		"WrestleBar",
-		Vector3(
-			float(bar["x"]), height_at(float(bar["x"]), float(bar["z"])) + 0.2, float(bar["z"])
-		),
-		Vector3(float(bar["wid"]), 0.4, float(bar["len"])),
-		Color(0.55, 0.5, 0.42)
-	)
-	bar_node.rotation_degrees.y = float(bar["yaw"])
+	var bar_at := Vector3(float(bar["x"]), 0.0, float(bar["z"]))
+	bar_at.y = height_at(bar_at.x, bar_at.z)
+	SinkProps.add_piece(root, "WrestleBar", "marsh_gravel_bar", bar_at, float(bar["yaw"]))
 	for key: String in ["bow_spot", "kappa_spot", "offering_ledge", "post"]:
 		var spot: Array = data[key]
 		var marker := Marker3D.new()
@@ -617,30 +597,10 @@ func _build_hollow() -> void:
 		float(data["rx"]),
 		Color(0.75, 0.22, 0.17)
 	)
-	for island: Dictionary in data["islands"]:
-		var pos := Vector3(float(island["x"]), 0.4, float(island["z"]))
-		_add_solid_cylinder(
-			root, island["id"], pos, float(island["r"]), 0.8, Color(0.3, 0.42, 0.25)
-		)
-	for wreck: Dictionary in data["wrecks"]:
-		var pos := Vector3(float(wreck["x"]), 0.6, float(wreck["z"]))
-		var node := _add_solid(
-			root,
-			wreck["id"],
-			pos,
-			Vector3(float(wreck["wid"]), 1.2, float(wreck["len"])),
-			Color(0.4, 0.3, 0.2)
-		)
-		node.rotation_degrees.y = float(wreck["yaw"])
-	for post: Dictionary in data["mooring_posts"]:
-		_add_solid_cylinder(
-			root,
-			post["id"],
-			Vector3(float(post["x"]), 1.0, float(post["z"])),
-			0.2,
-			2.0,
-			Color(0.35, 0.25, 0.15)
-		)
+	var water := layout.water_level()
+	SinkProps.add_islets(root, data["islands"], water)
+	SinkProps.add_wrecks(root, data["wrecks"], water)
+	SinkProps.add_mooring_posts(root, data["mooring_posts"], water)
 	for reed: Dictionary in data["yellow_reeds"]:
 		_add_fever_zone(root, reed)
 
@@ -659,18 +619,8 @@ func _add_fever_zone(parent: Node3D, reed: Dictionary) -> void:
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
 	area.add_child(collider)
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = shape.radius
-	mesh.bottom_radius = shape.radius
-	mesh.height = 2.0
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.9, 0.82, 0.2, 0.35)
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	var instance := MeshInstance3D.new()
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	area.add_child(instance)
+	var water_y := layout.water_level() - area.position.y
+	SinkProps.add_fever_reeds(area, shape.radius, water_y, String(reed["id"]).hash())
 	parent.add_child(area)
 
 
