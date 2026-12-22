@@ -21,7 +21,7 @@ def inside(mb, R, L, door_, places, barn):
     with tint(mb, '#8C6844'):
         k = max(2, round(2*iw/1.05))
         for i in range(1, k): x = -iw+i*2*iw/k; log(mb, R, (x, -idp-.04, H-.13), (x, idp+.04, H-.13), .085, wob=.08, ends=(0, 0))
-        log(mb, R, (-iw-.04, 0, H-.29), (iw+.04, 0, H-.29), .11, wob=.06, ends=(0, 0))
+        log(mb, R, (-iw-.04, 0, H-.16), (iw+.04, 0, H-.16), .11, wob=.06, ends=(0, 0))
         for x in (-iw+.07, iw-.07):
             for y in (-idp+.07, 0, idp-.07): log(mb, R, (x, y, F0-.04), (x, y, H-.1), .085, wob=.07, ends=(0, 0))
         m = max(2, round(2*iw/1.9))
