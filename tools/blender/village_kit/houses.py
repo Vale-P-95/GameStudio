@@ -68,12 +68,12 @@ def tower_house(R):
     with put(mb, a+1.7, 1.0, 0): barrel(mb, R, .28, .7)
     return mb, [((-a-.08, -a-.08, -.4), (a+.08, a+.08, H1)), ((-b, -b, H1), (b, b, H1+H2+.8)), ((a, y0-.5, 2.38), (a+1.35, y0+.75, 2.5))]+[((a+.25, -2.75+2.8*k/11, -.1), (a+1.25, -2.75+2.8*(k+1)/11, 2.48*(k+1)/11)) for k in range(11)]
 def aframe_house(R):
-    mb = MB(); W, H, Y0, Y1 = 3.05, 7.2, -2.6, 2.7; blue = '#6F9CC2'; fl = .42
+    mb = MB(); W, H, Y0, Y1 = 3.05, 7.2, -2.6, 2.7; blue = '#C09A6C'; fl = .42
     prof = lambda x: H*max(0, 1-abs(x)/W)**(1+fl)
     with put(mb, 0, 0, 0, 90):                                                                    # colmo lungo Y, piu' alto davanti
         for sg in (-1, 1):
             g = lambda u, v, sg=sg: Vector((lerp(Y0-.75, Y1+.35, u), sg*W*1.02*(1-v)*(1+.05*(1-v)), lerp(.10, H+.05, v**(1+fl))+(.75*(1-u)**2.2+.12*u)*v))
-            roof_face(mb, R, g, 'shingle', '#7A675C', su=.30, sv=.34, T=.16)
+            roof_face(mb, R, g, 'shingle', '#A67C54', su=.30, sv=.34, T=.16)
             pr = [g(0, v)+Vector((-.05, 0, .02)) for v in [i/L3(7, 5, 3) for i in range(L3(7, 5, 3)+1)]]; [log(mb, R, p, q, .13, wob=.07, seg=2, ends=(i == 0, 0)) for i, (p, q) in enumerate(zip(pr, pr[1:]))]
         r_ = [Vector((lerp(Y0-.95, Y1+.4, u), 0, H+.05+.75*(1-u)**2.2+.12*u+.08)) for u in [i/5 for i in range(6)]]; [log(mb, R, p, q, .13, wob=.08, seg=2, ends=(i == 0, i == 4)) for i, (p, q) in enumerate(zip(r_, r_[1:]))]
     for y, rz in ((Y0, 0), (Y1, 180)):
@@ -84,9 +84,9 @@ def aframe_house(R):
                 for x in (-.75, .75): beam(mb, R, (x, 0), (x, min(2.45, prof(x))), .17, .18)
     stone_ = lambda: base_ring(mb, R, -W+.45, W-.45, Y0, Y1, .22)
     stone_()
-    with put(mb, 0, Y0-.02, 0): door(mb, R, 1.1, 2.1, col='#8E5E3C', stones=False, arch=False)
+    with put(mb, 0, Y0-.02, 0): door(mb, R, 1.1, 2.1, col='#5E93B8', stones=False, arch=False)
     for x in (-1.55, 1.50):
-        with put(mb, x, Y0-.05, .95): win(mb, R, .55, .60, lit=True, shutters='#8E5E3C' if x < 0 else None)
+        with put(mb, x, Y0-.05, .95): win(mb, R, .55, .60, lit=True, shutters='#5E93B8' if x < 0 else None)
     with put(mb, 0, Y0-.04, 2.95): arch_win(mb, R, .62, 1.25, pointed=True, surround=False); plank(mb, R, (0, -.16, -.06), (.95, .28, .08))
     with put(mb, 0, Y0-.04, 5.0): arch_win(mb, R, .42, .85, pointed=True, surround=False)
     deck(mb, R, -.95, .95, Y0-.62, Y0+.02, 4.72); rail(mb, R, (-.92, Y0-.58, 4.75), (.92, Y0-.58, 4.75), .62, 4); [log(mb, R, (sg*.7, Y0, 4.1), (sg*.7, Y0-.52, 4.66), .06, wob=.1, seg=2) for sg in (-1, 1)]
