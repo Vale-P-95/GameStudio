@@ -1,20 +1,20 @@
 [rig]
 type = "quadruped"
-belly_z = 0.25
-spine = [[0.52, 0.52], [0.43, 0.54], [0.34, 0.55], [0.25, 0.55]]
-neck = [[0.17, 0.56], [0.11, 0.57]]
-head_tip = [0.0, 0.45]
-tail = [[0.62, 0.45], [0.72, 0.36], [0.82, 0.30], [0.91, 0.27], [0.99, 0.26]]
+belly_z = 0.18
+spine = [[0.57, 0.57], [0.48, 0.60], [0.39, 0.60], [0.30, 0.57]]
+neck = [[0.21, 0.52], [0.13, 0.50]]
+head_tip = [0.0, 0.42]
+tail = [[0.65, 0.52], [0.74, 0.41], [0.83, 0.33], [0.91, 0.29], [0.99, 0.30]]
 
 [rig.front]
-y = 0.24
-joints = [0.50, 0.30, 0.13, 0.04]
+y = 0.25
+joints = [0.50, 0.31, 0.14, 0.04]
 radius = 0.05
 top_x = 0.7
 
 [rig.hind]
-y = 0.49
-joints = [0.50, 0.30, 0.14, 0.04]
+y = 0.585
+joints = [0.48, 0.30, 0.15, 0.04]
 radius = 0.05
 top_x = 0.7
 
@@ -23,3 +23,34 @@ attack = "head"
 tail_sway = 14.0
 leg_swing = 18.0
 run_swing = 28.0
+run_body = { z = 0.050, z_ph = -1.099, z0 = -0.030, pitch = 8.000, pitch_ph = -1.711, pitch0 = -0.230, spine = 11.912, spine_ph = -0.583, spine0 = 2.128 }
+
+[clips.attacchi.cornata]
+nome = "hodag_gore"
+tempi = [0.70, 0.20, 0.80]
+
+[clips.attacchi.spazzata]
+nome = "hodag_spine_sweep"
+tempi = [0.50, 0.25, 0.60]
+
+[clips.attacchi.carica]
+nome = "hodag_charge"
+tempi = [0.90, 0.75, 1.10]
+
+# parti staccabili in gioco: animazione/parti_rompibili.py
+[[parti]]
+nome = "Horns"
+punto = [0.274, -2.595, 1.395]
+verso = [0.81, -0.58, 0.0]
+scatola = [[0.10, -3.05, 1.265], [0.50, -2.35, 1.52]]
+seme = [0.24, -2.96, 1.31]
+specchio = true
+tinta = "corno"
+
+[[parti]]
+nome = "TailTip"
+punto = [0.0, 2.41, 0.74]
+verso = [0.0, 1.0, 0.0]
+scatola = [[-0.4, 2.2, 0.4], [0.4, 3.2, 1.2]]
+seme = [0.0, 3.11, 0.78]
+tinta = "coda"
