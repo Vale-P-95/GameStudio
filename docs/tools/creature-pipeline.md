@@ -78,6 +78,13 @@ anche nei TOML:
 - **Triangoli piegati dopo la riduzione** (`pieghe.py`, dal 22/12): segni scuri piccoli sulla pelle liscia sono spesso triangoli
   rovesciati, non difetti della texture. `python pieghe.py modello.glb uscita.glb` li distende senza toccare UV e texture; si passa su
   tutti i LOD, poi si ripete la QA. Per rifare liscia una zona intera, esempio in `fate/scripts/01b_chignon.py`.
+- **Dettaglio della tavola sui vestiti** (`tavola.py`, dal 22/12): porta stoffe, legno, vimini e foglie dalla tavola alla texture cotta,
+  tenendo la luce della base, e ne ricava il rilievo nella normale. Il volto resta escluso. `giunta()` toglie i gradini di colore orizzontali.
+- **Righe sottili della base** (`righe.py`, dal 22/12): le basi lasciano righe orizzontali di puntini, più visibili dopo una deformazione. Lo script le
+  trova da solo e le cancella da colore e normali, senza toccare il resto. Da lanciare prima di costruire i LOD.
+- **Ali con nervature scritte** (`blender/ali_scritte.py`, dal 22/12): forma, colore e attacco in un `ali.json`; ogni ala è un oggetto a parte.
+- **Versioni senza crediti** (`varianti_piccolo_popolo.py`, dal 22/12): da una base pagata si ricava un altro individuo spostando i vertici in modo
+  morbido e ricolorando materiale per materiale. UV e triangoli non cambiano, quindi si riusano anche scheletro e pesi.
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.

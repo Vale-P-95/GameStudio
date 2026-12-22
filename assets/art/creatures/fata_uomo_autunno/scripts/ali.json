@@ -1,0 +1,41 @@
+{
+ "nome": "fata_uomo_autunno",
+ "radice": [
+  0.0389,
+  0.6946
+ ],
+ "velo": [
+  0.93,
+  0.8,
+  0.56
+ ],
+ "base": [
+  0.72,
+  0.36,
+  0.16
+ ],
+ "ali": {
+  "Alta": {
+   "lungo": 0.5,
+   "largo": 0.15,
+   "su": 26,
+   "dietro": 22,
+   "dz": 0.01,
+   "picco": 0.72,
+   "punta": 0.66,
+   "righe": 5,
+   "seme": 41
+  },
+  "Bassa": {
+   "lungo": 0.38,
+   "largo": 0.13,
+   "su": -14,
+   "dietro": 20,
+   "dz": -0.01,
+   "picco": 0.6,
+   "punta": 0.6,
+   "righe": 4,
+   "seme": 43
+  }
+ }
+}
