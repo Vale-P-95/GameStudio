@@ -34,7 +34,8 @@
       "light_color": "#FFB469",
       "ambient_color": "#B09A92",
       "fog_color": "#EFC596",
-      "fog_density": 0.001
+      "fog_density": 0.001,
+      "ambient_energy": 0.72
     },
     {
       "hour": 7.8,
@@ -79,7 +80,8 @@
       "light_color": "#FFAA62",
       "ambient_color": "#AC908C",
       "fog_color": "#E9B883",
-      "fog_density": 0.0009
+      "fog_density": 0.0009,
+      "ambient_energy": 0.72
     },
     {
       "hour": 18.6,
@@ -90,7 +92,8 @@
       "light_color": "#FF9458",
       "ambient_color": "#8C7890",
       "fog_color": "#CF947E",
-      "fog_density": 0.0009
+      "fog_density": 0.0009,
+      "ambient_energy": 0.72
     },
     {
       "hour": 22.0,

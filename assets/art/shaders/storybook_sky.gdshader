@@ -13,7 +13,7 @@ uniform float horizon_curve : hint_range(0.1, 4.0) = 0.7;
 uniform vec3 sun_glow_color : source_color = vec3(1.0, 0.85, 0.66);
 uniform float sun_glow_size : hint_range(0.0, 1.0) = 0.35;
 uniform float sun_glow_strength : hint_range(0.0, 2.0) = 0.6;
-uniform float sun_disc_size : hint_range(0.0, 0.1) = 0.025;
+uniform float sun_disc_size : hint_range(0.0, 0.1) = 0.005;
 
 uniform sampler2D cloud_noise : filter_linear_mipmap, repeat_enable;
 uniform vec3 cloud_light_color : source_color = vec3(0.98, 0.94, 0.86);
@@ -69,10 +69,6 @@ void sky() {
 	float halo = pow(sun_dot, mix(64.0, 2.0, sun_glow_size)) * sun_glow_strength;
 	if (LIGHT0_ENABLED) {
 		col += sun_glow_color * halo;
-		float disc = smoothstep(1.0 - sun_disc_size, 1.0 - sun_disc_size * 0.6, sun_dot);
-		// By night the same light is the moon: a paler, sharper disc.
-		vec3 disc_color = mix(sun_glow_color * 1.4, vec3(0.93, 0.95, 1.0), night_amount);
-		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.8));
 	}
 
 	if (dir.y > 0.0) {
@@ -91,6 +87,12 @@ void sky() {
 		cloud += sun_glow_color * halo * 0.35;
 		float fade = smoothstep(0.0, 0.12, dir.y);
 		col = mix(col, cloud, d * cloud_opacity * fade);
+	}
+	if (LIGHT0_ENABLED && dir.y > -0.02) {
+		float disc = smoothstep(1.0 - sun_disc_size, 1.0 - sun_disc_size * 0.6, sun_dot);
+		// By night the same light is the moon: a paler, sharper disc.
+		vec3 disc_color = mix(sun_glow_color * 2.2, vec3(0.93, 0.95, 1.0), night_amount);
+		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35));
 	}
 	COLOR = col;
 }
