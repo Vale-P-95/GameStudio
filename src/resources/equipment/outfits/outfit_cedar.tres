@@ -3,11 +3,12 @@
 [ext_resource type="Script" path="res://src/data/equipment/outfit.gd" id="1_outfit"]
 [ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="2_acc"]
 [ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/outfits/wren_outfit_cedar.glb" id="3_body"]
+[ext_resource type="Resource" path="res://src/resources/equipment/accessories/acc_cedar_cowl.tres" id="4_acc"]
 
 [resource]
 script = ExtResource("1_outfit")
 id = &"cedar"
 display_name = "Cedar forager's jacket"
 description = "Cedar-red waxed canvas under a moss-green capelet, with resin jars on the belt for Cedar Deep."
-accessories = Array[ExtResource("2_acc")]([])
+accessories = Array[ExtResource("2_acc")]([ExtResource("4_acc")])
 body_scene = ExtResource("3_body")
