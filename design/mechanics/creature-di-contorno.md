@@ -6,7 +6,7 @@ Richiesta di Valerio: oltre alle creature in sviluppo, altre che compaiono negli
 
 Skill usate: `pacing-and-the-player-journey` (ritmo degli incontri ripetuti). Fonti: [bestiario](../bestiary/bestiario.md), [regioni-e-creature](../narrative/regioni-e-creature.md), [meccaniche](meccaniche-di-gioco.md) §6, [armi, oggetti e valuta](armi-oggetti-valuta.md), [bibbia narrativa](../narrative/bibbia-narrativa.md).
 
-## 1. Due gruppi
+## 1. Due gruppi da incontrare spesso
 
 | | Animali veri | Nidiate d'inchiostro |
 | --- | --- | --- |
@@ -42,7 +42,30 @@ Le terre senza nidiata hanno già creature comuni ostili (tatzelwurm, scilla, qa
 
 I modi di fermarle sono proposte di gioco da verificare con la sessione bestiario.
 
-## 3. Come si cresce (senza livelli)
+## 3. Il piccolo popolo: non si combatte, si tratta
+
+Idea di Valerio (22 dicembre): fate, leprecauni e simili, con il leprecauno come commerciante. Sono popoli, come menehune e janas, quindi non sono nidiate.
+
+| Chi | Dove | Cosa offre | Come ci si comporta | Nel bestiario |
+| --- | --- | --- | --- | --- |
+| **Leprecauno** | commerciante itinerante, tutte le terre | materiali delle terre già visitate, borse del kit, qualche ricetta di innesto | il banco si apre se Wren lo nota senza staccargli gli occhi di dosso | da aggiungere |
+| **Fate** | Stillmere, vicino ai rifugi e tra le canne | indicano la traccia di un animale o un incarico | si lascia un po' di cibo (un pasto) e non si calpesta il loro cerchio | da aggiungere |
+| **Laumė** | Cedar Deep | filano e cuciono: lavori sul mantello rilegato | generose con chi rispetta il telaio, dispettose con gli altri | c'è già |
+| **Janas** | Eight Vales | filo e tessuti | come nel loro incontro | c'è già |
+| **Munaciello** | villaggi di notte | lascia qualche moneta a chi gli è simpatico | come nel suo incontro | c'è già |
+
+Il leprecauno viene dal folklore irlandese: calzolaio solitario con un tesoro, che sparisce se si distoglie lo sguardo ([Ashliman, Università di Pittsburgh](https://sites.pitt.edu/~dash/leprechaun.html), [World History Encyclopedia](https://www.worldhistory.org/Leprechaun/)). Lo disegniamo da zero, senza il costume verde da pubblicità, e senza tono da parodia (D-014).
+
+### Legame con monete e commercio
+
+- **Nessuna seconda valuta** (D-021). Il leprecauno ama l'oro, quindi vuole essere pagato in monete; l'oro resta il suo carattere, non una risorsa nuova.
+- **Stessi prezzi** della §8 di armi e oggetti, e **scorte limitate** per terra, così il bilancio già verificato regge.
+- Compra i materiali al 25%, come oggi.
+- Niente oggetti magici: vende cose da artigiano. Nessuna estrazione a sorte, l'assortimento è fisso.
+- Non sostituisce l'artigiano principale: gli oggetti maggiori e lo sconto delle pagine restano suoi.
+- Il nome della moneta è ancora da decidere.
+
+## 4. Come si cresce (senza livelli)
 
 D-022 resta: niente livelli né punti esperienza. Combattere spesso dà:
 
@@ -55,7 +78,7 @@ D-022 resta: niente livelli né punti esperienza. Combattere spesso dà:
 
 Le pagine di contorno **non contano** per gli slot dei Passage, altrimenti gli slot si aprirebbero troppo presto. Le pelli degli animali sono una lettura di D-020 ("niente parti staccate dalle creature"): vale per le creature del libro, non per la selvaggina.
 
-## 4. Incarichi
+## 5. Incarichi
 
 Li chiede una persona del posto, a voce (niente bacheca). Sono ripetibili ma brevi.
 
@@ -69,7 +92,7 @@ Li chiede una persona del posto, a voce (niente bacheca). Sono ripetibili ma bre
 
 L'esemplare con nome è un animale vero. Le creature del libro restano con una sola forma (D-046).
 
-## 5. Ritmo
+## 6. Ritmo
 
 Regole di partenza, da provare nel prototipo:
 
@@ -79,22 +102,23 @@ Regole di partenza, da provare nel prototipo:
 - Gli animali fuggono o attaccano secondo distanza e vento; non tutti gli incontri sono lotte.
 - Si ripopolano solo alla sosta, mai alle spalle del giocatore.
 
-## 6. Costo
+## 7. Costo
 
 | Voce | Modelli | Crediti Higgsfield (stima) |
 | --- | --- | --- |
 | Primo lotto, Stillmere e Hollow Plains: lupo, cervo, cinghiale, airone, lepre, donnola, ahuizotl, chupacabra | 8 | circa 190 |
 | Resto: corvo, foca, eloko | 3 | circa 70 |
 | Varianti (sciacallo, cane, lupo bianco, antilope, stambecco, renna) | 0 nuovi, ritocchi in Blender | 0 |
+| Piccolo popolo: leprecauno, fata, laumė (janas e munaciello sono già tra le creature previste) | 3 | circa 70 |
 | Adze | solo luce e particelle | 0 |
 
 Stima per modello: tavola finale 1,5 crediti più base 3D da 22. Il saldo il 22 dicembre è di 510 crediti. Restano fuori i rifacimenti (mettere in conto un 20% in più) e il suono.
 
 Lavoro: scheletri condivisi per quadrupedi e uccelli, 4-6 animazioni per creatura, 3-6 mila triangoli ciascuna per reggere i gruppi.
 
-## 7. Da allineare se approvata
+## 8. Da allineare se approvata
 
 - Trama: eccezione delle nidiate nella bibbia narrativa.
-- Bestiario: righe brevi delle nidiate e degli animali.
+- Bestiario: righe brevi delle nidiate e degli animali; schede di leprecauno e fata.
 - Livelli: zone di comparsa (Stillmere, Hollow Plains).
 - Meccaniche e armi: nuovi materiali e dati degli incontri.
