@@ -9,12 +9,20 @@ extends RefCounted
 var p: Player
 ## Slot of the gesture in progress, -1 when none.
 var slot := -1
+## Passive skills that tune the tools; null leaves them as they are.
+var skills: SkillTree
 ## Ink still coming back, by tool id: x = seconds left, y = per second.
 var _heals: Dictionary[StringName, Vector2] = {}
 
 
 func _init(player: Player) -> void:
 	p = player
+
+
+## The tool of the gesture in progress, as Wren uses it (null when none).
+func current() -> QuickToolData:
+	var tool := p.belt.tool_at(slot)
+	return SkillEffects.tune_tool(tool, skills) if tool != null and skills != null else tool
 
 
 ## Starts the gesture for `index` if it has a charge. Returns true if so.
@@ -46,7 +54,7 @@ func is_healing() -> bool:
 ## The committed tool gesture (I-51): slow walk, a dodge cancels it and
 ## refunds the charge, a hit interrupts it and the charge is lost.
 func process(delta: float) -> void:
-	var t := p.belt.tool_at(slot)
+	var t := current()
 	var dir := MovementMath.camera_relative(p.input.move, p.camera_yaw)
 	p.velocity = MovementMath.approach(
 		p.velocity, dir * p.stats.walk_speed * t.gesture_walk, p.stats.acceleration, delta
