@@ -120,7 +120,8 @@ def colori(versione, glb, bc_in, bc_out):
         panno = panno | orlo
         C = tinge(C, morbida(panno, chiudi=13), [92, 50, 68], resto=0.12)
         C = tinge(C, morbida((y > 0.80) & (luce < 118) & (np.abs(R - G) < 60) & ((y > 0.86) | (z < 0.0) | (np.abs(x) > 0.16)) & (R < 135)), [70, 52, 62], resto=0.5)
-        C = tinge(C, morbida((y < 0.19) & (tinta_b < 0.45) & (R > 70) & (tinta_g > 0.5)), [92, 104, 112])
+        calze = (y < 0.178) & (tinta_b < np.where(y > 0.145, 0.29, 0.40)) & (media[:, 0] > 60) & (tinta_g > 0.5) & ~((x < 0) & (y < 0.105) & (z > 0.05))     # non la fibbia
+        C = tinge(C, morbida(calze, chiudi=9), [92, 104, 112])
         baffi = (z > 0.10) & (np.abs(x) < 0.21) & (y > 0.648) & (y < 0.775) & (tinta_b > 0.71)
         ciglia = (z > 0.05) & (np.abs(x) > 0.025) & (np.abs(x) < 0.14) & (y > 0.832) & (y < 0.882) & (tinta_b > 0.655)
         C = tinge(C, morbida(baffi, chiudi=9), [112, 66, 38], contrasto=1.15, resto=0.3)
