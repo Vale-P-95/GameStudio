@@ -17,3 +17,11 @@ func test_choices_survive_a_save_and_old_saves_load_as_new_games() -> void:
 
 func test_the_session_saves_the_story() -> void:
 	assert_bool(GameSession.collect_state().has("story")).is_true()
+
+
+func test_loading_an_older_save_forgets_the_choices_made_since() -> void:
+	var before := GameSession.story.save_state()
+	GameSession.story.pim_guides = true
+	GameSession.apply_state({})
+	assert_bool(GameSession.story.pim_guides).is_false()
+	GameSession.story.load_state(before)

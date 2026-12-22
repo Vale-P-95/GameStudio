@@ -101,6 +101,9 @@ func apply_state(state: Dictionary) -> void:
 	for key in _saveables:
 		if state.has(key):
 			_saveables[key].load_state(state[key])
+	# A save older than the story starts it anew, not from the choices just made.
+	if not state.has("story"):
+		story.load_state({})
 
 
 ## Saves every registered system to `slot`.
