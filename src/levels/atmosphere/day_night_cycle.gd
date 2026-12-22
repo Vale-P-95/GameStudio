@@ -1,0 +1,215 @@
+## Day and night of a land: a clock that moves the sun and the moon, and blends the light
+## presets of the visual bible at their hours (sunrise, noon, sunset, night, stars). A story
+## scene that applies a preset moves the clock to its hour; a weather preset (overcast,
+## storm, the Sink) holds still until the next hour preset. Data: the `day_cycle` block of
+## the land's preset file. Replaces the fixed light of D-032 (Valerio, 22/12/2026).
+## Add it as a child of a land scene.
+class_name DayNightCycle
+extends Node
+
+signal hour_changed(hour: int)
+
+## Real minutes of a full game day. 0 stops the clock.
+@export var day_minutes := 24.0
+## Seconds between two updates of the sky and light values.
+@export var update_interval := 0.2
+## Height of the noon sun (degrees).
+@export var noon_elevation := 62.0
+
+var time_of_day := 8.0
+var holding := false
+var _keys: Array = []
+var _hours: Dictionary = {}
+var _world: Node
+var _seen_preset := ""
+var _wait := 0.0
+var _last_hour := -1
+var _probes: Array[Node] = []
+var _shafts: ShaderMaterial
+var _mist: ShaderMaterial
+
+
+func _ready() -> void:
+	_world = get_parent()
+
+
+func _process(delta: float) -> void:
+	if _keys.is_empty() and not _load():
+		return
+	var preset: String = _world.get("current_preset")
+	if preset != _seen_preset:
+		_seen_preset = preset
+		jump_to(preset)
+		_wait = 0.0
+	elif not holding and day_minutes > 0.0:
+		time_of_day = fposmod(time_of_day + delta * 24.0 / (day_minutes * 60.0), 24.0)
+	if holding:
+		return
+	_wait -= delta
+	if _wait <= 0.0:
+		_wait = update_interval
+		apply()
+
+
+## Moves the clock to the hour of a preset. A preset without an hour is weather: the clock
+## holds and the light stays as the world applied it.
+func jump_to(preset_name: String) -> void:
+	if _hours.has(preset_name):
+		time_of_day = float(_hours[preset_name])
+		holding = false
+		apply()
+	else:
+		holding = true
+
+
+## Writes sun, environment, sky and effects for the current time.
+func apply() -> void:
+	var sun: DirectionalLight3D = _world.get("sun")
+	var env: Environment = _world.get("environment")
+	if sun == null or env == null or _keys.is_empty():
+		return
+	var values := sample(_keys, time_of_day)
+	var light := light_at(time_of_day, noon_elevation)
+	var night := night_amount(time_of_day)
+	sun.light_color = values["light_color"]
+	sun.light_energy = float(values["energy"]) * float(light["fade"])
+	sun.basis = Basis.looking_at(-(light["to_light"] as Vector3), Vector3.UP)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = values["ambient_color"]
+	env.ambient_light_energy = float(values["ambient_energy"])
+	env.fog_light_color = values["fog_color"]
+	env.fog_density = float(values["fog_density"])
+	_apply_sky(env, values, night)
+	_apply_effects(values, night)
+	if int(time_of_day) != _last_hour:
+		_last_hour = int(time_of_day)
+		_refresh_probes()
+		hour_changed.emit(_last_hour)
+
+
+## Sun by day (east to west over the south), moon by night. `fade` goes to 0 at the horizon
+## so the change between the two never pops; the light never goes under 6 degrees, which
+## keeps the shadows stable.
+static func light_at(hour: float, noon_degrees: float) -> Dictionary:
+	var day := hour >= 6.0 and hour < 18.0
+	var d := fposmod(hour - (6.0 if day else 18.0), 24.0) / 12.0
+	var height := sin(PI * d)
+	var elevation := maxf(deg_to_rad(noon_degrees) * height, deg_to_rad(6.0))
+	var azimuth := PI * d
+	var flat := Vector3(cos(azimuth), 0.0, 0.35 + sin(azimuth) * 0.65).normalized()
+	var to_light := flat * cos(elevation) + Vector3.UP * sin(elevation)
+	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, 0.2, height)}
+
+
+## 0 by day, 1 at night, with dusk and dawn in between.
+static func night_amount(hour: float) -> float:
+	var h := fposmod(hour, 24.0)
+	return 1.0 - smoothstep(5.0, 6.8, h) + smoothstep(18.6, 20.4, h)
+
+
+## Values at an hour, blended between the two keys around it (the list wraps at midnight).
+## Keys are sorted by "hour"; strings starting with # are colours.
+static func sample(keys: Array, hour: float) -> Dictionary:
+	var h := fposmod(hour, 24.0)
+	var next := 0
+	while next < keys.size() and float(keys[next]["hour"]) <= h:
+		next += 1
+	var a: Dictionary = keys[posmod(next - 1, keys.size())]
+	var b: Dictionary = keys[next % keys.size()]
+	var span := fposmod(float(b["hour"]) - float(a["hour"]), 24.0)
+	var t := 0.0 if span <= 0.0 else fposmod(h - float(a["hour"]), 24.0) / span
+	var out := {}
+	for key: String in a:
+		if key == "hour" or not b.has(key):
+			continue
+		if a[key] is String:
+			out[key] = Color(a[key]).lerp(Color(b[key]), t)
+		else:
+			out[key] = lerpf(float(a[key]), float(b[key]), t)
+	return out
+
+
+## Keys of a preset file's `day_cycle`: each names a preset and may override its values.
+static func build_keys(presets: Dictionary, cycle: Dictionary) -> Array:
+	var keys: Array = []
+	for entry: Dictionary in cycle.get("keys", []):
+		var merged: Dictionary = (
+			(presets.get(entry.get("preset", ""), {}) as Dictionary).duplicate()
+		)
+		merged.merge(entry, true)
+		for unused in ["preset", "moment", "rot_x", "rot_y"]:
+			merged.erase(unused)
+		keys.append(merged)
+	keys.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["hour"] < b["hour"])
+	return keys
+
+
+func _load() -> bool:
+	if _world == null or _world.get("lighting") == null:
+		return false
+	var parsed: Variant = JSON.parse_string(
+		FileAccess.get_file_as_string(_world.get("lighting_path"))
+	)
+	if not parsed is Dictionary or not parsed.has("day_cycle"):
+		set_process(false)
+		return false
+	var cycle: Dictionary = parsed["day_cycle"]
+	_keys = build_keys(parsed["presets"], cycle)
+	_hours = cycle.get("preset_hours", {})
+	_shadows(_world.get("sun"))
+	_probes = _world.find_children("*", "ReflectionProbe", true, false)
+	_shafts = _material_under("LightShafts")
+	_mist = _material_under("Mist")
+	_seen_preset = ""
+	return true
+
+
+## Four cascades with blended seams: sharp near Wren, long across the valley.
+func _shadows(sun: DirectionalLight3D) -> void:
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_blend_splits = true
+	sun.directional_shadow_max_distance = 190.0
+	sun.directional_shadow_fade_start = 0.85
+	sun.directional_shadow_split_1 = 0.07
+	sun.directional_shadow_split_2 = 0.18
+	sun.directional_shadow_split_3 = 0.45
+	sun.shadow_normal_bias = 1.6
+
+
+func _material_under(node_name: String) -> ShaderMaterial:
+	var root := _world.get_node_or_null(node_name)
+	if root == null or root.get_child_count() == 0:
+		return null
+	return (root.get_child(0) as MeshInstance3D).material_override as ShaderMaterial
+
+
+func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
+	if env.sky == null or not env.sky.sky_material is ShaderMaterial:
+		return
+	var preset := {
+		"light_color": (values["light_color"] as Color).to_html(false),
+		"ambient_color": (values["ambient_color"] as Color).to_html(false),
+		"fog_color": (values["fog_color"] as Color).to_html(false),
+		"cloud_coverage": values.get("cloud_coverage", 0.5),
+	}
+	for key: String in ["sky_top", "sky_horizon", "cloud_light"]:
+		if values.has(key):
+			preset[key] = (values[key] as Color).to_html(false)
+	StorybookAtmosphere.apply_sky(env.sky, preset)
+	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
+
+
+## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
+func _apply_effects(values: Dictionary, night: float) -> void:
+	if _shafts != null:
+		_shafts.set_shader_parameter("intensity", 0.16 * (1.0 - night))
+	if _mist != null:
+		var fog: Color = values["fog_color"]
+		_mist.set_shader_parameter("mist_color", fog.lightened(0.12))
+
+
+## A probe rendered once keeps old reflections; a tiny move makes it render again.
+func _refresh_probes() -> void:
+	for probe: Node3D in _probes:
+		var nudge := 0.001 if _last_hour % 2 == 0 else -0.001
+		probe.position.y += nudge
