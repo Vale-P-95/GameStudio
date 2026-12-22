@@ -27,10 +27,11 @@ const OUTFIT_BODY := "OutfitBody"
 @export var placeholder: Node3D
 ## Twin tools put a second copy of the weapon in the left hand.
 @export var off_hand_bone: StringName = &"DEF-hand.L"
-## Fist grip: the weapon's forward (-Z) leaves the thumb side of the fist
-## (bone +Z), its up runs along the fingers. Mirror of the right hand's PoleSocket.
+## Fist grip: the weapon's forward (-Z) leaves the thumb side of the fist (bone
+## +Z) leaning 28 degrees toward the knuckles, where its edge (+Y) faces. Mirror
+## of the right hand's PoleSocket.
 @export var off_hand_offset := Transform3D(
-	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, -1.0)),
+	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 0.8829, -0.4695), Vector3(0.0, -0.4695, -0.8829)),
 	Vector3(0.028, 0.042, 0.0)
 )
 ## Families held in both hands.

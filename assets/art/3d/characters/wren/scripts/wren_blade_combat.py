@@ -27,6 +27,22 @@ GRIP_PALM = 0.028  # and toward the palm (player.tscn PoleSocket)
 # Where the closed thumb goes, right hand's space (-x is the palm side).
 THUMB_MID = Vector((-0.052, 0.058, 0.036))
 THUMB_TIP = Vector((-0.056, 0.078, 0.018))
+# The handle crosses the palm on a slant, as a real hammer grip does: the blade
+# leans from the thumb axis toward the knuckles, the edge faces the knuckles
+# (player.tscn PoleSocket and Weapon.hero_roll_degrees).
+TILT = math.radians(28.0)
+# Blade to forearm, degrees. Inside this range the wrist bends 30 degrees at most.
+BLADE_OPEN = (30.0, 92.0)
+# The smallest finger closes tightest, following the slant of the handle.
+FINGER_CLOSE = {"index": 0.86, "middle": 0.95, "ring": 1.04, "pinky": 1.12}
+# Blade tip speed (m/s) from which the edge starts to lead the swing, and fully does.
+SWING_SPEED = (2.0, 6.0)
+BLADE_LENGTH = 0.7
+# Roll of the hand about the forearm, degrees: the guard's, how far either way a
+# wrist goes from it, and the most it turns in one frame.
+ROLL_CENTRE = 40.0
+ROLL_RANGE = 110.0
+ROLL_RATE = 24.0
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.render.fps = FPS
@@ -47,6 +63,9 @@ PB = rig.pose.bones
 ORDER = [b.name for b in B]
 for pb in PB:
     pb.rotation_mode = "QUATERNION"
+ARM_LENGTH = (B["DEF-upper_arm.R"].tail_local - B["DEF-upper_arm.R"].head_local).length + (
+    B["DEF-hand.R"].head_local - B["DEF-forearm.R"].head_local
+).length
 CHEST_REST = B["DEF-spine.003"].head_local.copy()
 HIPS_REST = B["DEF-hips"].head_local.copy()
 
@@ -120,13 +139,20 @@ def solve_limb(upper, lower, end, target, hint, rest_bend):
     aim_in_plane(lower, (start + way * dist) - PB[lower].head, normal, rest_bend)
 
 
+def across(v, axis):
+    """The part of `v` at right angles to the unit vector `axis`."""
+    return v - axis * v.dot(axis)
+
+
 def hand_frame(tip, fingers):
-    """Hand basis: Z (thumb side) along the blade, Y toward the fingers."""
-    z = tip.normalized()
-    y = fingers - z * fingers.dot(z)
-    if y.length < 1e-3:
-        y = vec(0, 0, 1) - z * vec(0, 0, 1).dot(z)
-    y.normalize()
+    """Hand basis holding a blade that points at `tip`, edge toward `fingers`."""
+    tip = tip.normalized()
+    edge = across(fingers, tip)
+    if edge.length < 1e-3:
+        edge = across(vec(0, 0, 1), tip)
+    edge.normalize()
+    z = tip * math.cos(TILT) - edge * math.sin(TILT)
+    y = tip * math.sin(TILT) + edge * math.cos(TILT)
     x = y.cross(z).normalized()
     return Matrix((x, y, z)).transposed()
 
@@ -145,7 +171,10 @@ def fist(side, close=1.0):
         axis = bone.col[1].cross(palm_axis)
         if axis.length < 1e-4:
             continue
-        turn = Matrix.Rotation(math.radians((70.0, 80.0, 55.0)[joint] * close), 3, axis.normalized())
+        bend = (70.0, 80.0, 55.0)[joint] * close
+        if close >= 1.0:
+            bend *= FINGER_CLOSE[name.split("f_")[1].split(".")[0]]
+        turn = Matrix.Rotation(math.radians(bend), 3, axis.normalized())
         place(name, turn @ bone)
     if close < 1.0:
         return
@@ -171,6 +200,10 @@ GUARD = dict(
     lf=(0.25, 0.09, -0.24),
     rfy=-6.0,
     lfy=52.0,
+    # Sword arm stretched at the target: 0 = the hand sits at `rh`, 1 = the arm
+    # is straight along `aim` from the shoulder.
+    ext=0.0,
+    aim=(0.0, 0.0, 1.0),
 )
 
 
@@ -185,23 +218,28 @@ C1_WIND = pose(
     hip=(-0.08, -0.13, -0.14), yaw=-34.0, twist=-34.0, lean=-6.0,
     rh=(-0.40, 0.34, -0.14), blade=(-0.25, 0.60, -0.76), lh=(0.22, 0.10, 0.44),
     rf=(-0.17, 0.09, 0.22), lf=(0.24, 0.09, -0.24),
+    ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 C1_TOP = pose(
     C1_WIND, hip=(-0.04, -0.12, -0.02), yaw=-18.0, twist=-24.0, lean=4.0,
     rh=(-0.30, 0.42, 0.14), blade=(-0.30, 0.90, 0.30), rf=(-0.17, 0.20, 0.40),
+    ext=0.35, aim=(-0.45, 0.45, 0.77),
 )
 C1_HIT = pose(
     hip=(0.02, -0.27, 0.24), yaw=18.0, twist=20.0, lean=26.0,
-    rh=(0.00, 0.00, 0.52), blade=(0.25, -0.08, 0.96), lh=(0.46, 0.06, -0.22),
+    rh=(0.00, 0.00, 0.52), blade=(0.05, -0.14, 0.99), lh=(0.46, 0.06, -0.22),
     rf=(-0.18, 0.09, 0.64), lf=(0.24, 0.09, -0.24), lfy=40.0, rfy=-10.0,
+    ext=1.0, aim=(0.02, -0.08, 1.0),
 )
 C1_THROUGH = pose(
     C1_HIT, hip=(0.06, -0.29, 0.27), yaw=42.0, twist=32.0, lean=30.0,
     rh=(0.30, -0.26, 0.28), blade=(0.88, -0.46, 0.10), lh=(0.30, 0.02, -0.40),
+    ext=0.85, aim=(0.42, -0.45, 0.78),
 )
 C1_REST = pose(
     C1_THROUGH, hip=(0.04, -0.25, 0.22), yaw=36.0, twist=24.0, lean=20.0,
     rh=(0.24, -0.20, 0.28), blade=(0.80, -0.35, 0.25),
+    ext=0.4, aim=(0.4, -0.45, 0.8),
 )
 
 # Cut 2: the backhand returns from low left to high right, left foot stepping through.
@@ -209,24 +247,29 @@ C2_COIL = pose(
     C1_THROUGH, hip=(0.07, -0.29, 0.14), yaw=50.0, twist=36.0, lean=26.0,
     rh=(0.32, -0.18, 0.14), blade=(0.70, -0.15, -0.68), lh=(0.34, -0.14, -0.12),
     lf=(0.22, 0.18, 0.04), rf=(-0.17, 0.09, 0.40), lfy=20.0,
+    ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 C2_SWING = pose(
     C2_COIL, hip=(0.02, -0.24, 0.20), yaw=22.0, twist=14.0, lean=18.0,
     rh=(0.24, -0.02, 0.44), blade=(0.92, 0.00, 0.40), lh=(0.40, -0.08, -0.14),
     lf=(0.22, 0.14, 0.22), rf=(-0.18, 0.09, 0.36),
+    ext=0.5, aim=(0.45, -0.2, 0.87),
 )
 C2_HIT = pose(
     hip=(-0.03, -0.23, 0.22), yaw=-12.0, twist=-12.0, lean=16.0,
-    rh=(-0.10, 0.08, 0.54), blade=(-0.10, 0.14, 0.99), lh=(0.46, -0.02, -0.26),
+    rh=(-0.10, 0.08, 0.54), blade=(-0.1, 0.02, 0.99), lh=(0.46, -0.02, -0.26),
     rf=(-0.20, 0.09, 0.12), lf=(0.18, 0.09, 0.52), rfy=-30.0, lfy=10.0,
+    ext=1.0, aim=(-0.12, -0.02, 0.99),
 )
 C2_THROUGH = pose(
     C2_HIT, hip=(-0.07, -0.22, 0.20), yaw=-44.0, twist=-36.0, lean=6.0,
     rh=(-0.52, 0.20, 0.12), blade=(-0.94, 0.30, -0.18), lh=(0.34, 0.06, 0.34),
+    ext=0.85, aim=(-0.75, 0.15, 0.64),
 )
 C2_REST = pose(
     C2_THROUGH, hip=(-0.05, -0.19, 0.12), yaw=-36.0, twist=-28.0, lean=6.0,
     rh=(-0.46, 0.20, 0.06), blade=(-0.80, 0.45, -0.40),
+    ext=0.35, aim=(-0.75, 0.15, 0.64),
 )
 
 # Cut 3: a rising coil on the toes, then everything drops into a long lunge.
@@ -234,19 +277,23 @@ C3_LIFT = pose(
     hip=(-0.02, -0.07, -0.06), yaw=-16.0, twist=-18.0, lean=-18.0,
     rh=(-0.16, 0.54, -0.12), blade=(0.00, 0.40, -0.92), lh=(0.26, 0.24, 0.40),
     rf=(-0.16, 0.24, 0.24), lf=(0.22, 0.09, -0.18), rfy=-6.0, lfy=40.0,
+    ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 C3_TOP = pose(
     C3_LIFT, hip=(-0.01, -0.05, 0.12), lean=-4.0,
     rh=(-0.12, 0.55, 0.14), blade=(0.02, 0.98, 0.18), rf=(-0.17, 0.30, 0.54),
+    ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 C3_HIT = pose(
     hip=(0.00, -0.36, 0.36), yaw=14.0, twist=6.0, lean=34.0,
-    rh=(-0.08, -0.02, 0.55), blade=(0.04, -0.24, 0.97), lh=(0.46, 0.16, -0.34),
+    rh=(-0.08, -0.02, 0.55), blade=(0.0, -0.16, 0.99), lh=(0.46, 0.16, -0.34),
     rf=(-0.19, 0.09, 0.84), lf=(0.26, 0.09, -0.24), rfy=-4.0, lfy=60.0,
+    ext=1.0, aim=(-0.02, -0.1, 0.99),
 )
 C3_DEEP = pose(
     C3_HIT, hip=(0.00, -0.39, 0.38), lean=42.0,
     rh=(-0.08, -0.20, 0.50), blade=(0.04, -0.62, 0.78),
+    ext=0.95, aim=(-0.02, -0.42, 0.91),
 )
 
 # Back step: a real evasion. Crouch, throw the body back off both feet, land
@@ -254,16 +301,19 @@ C3_DEEP = pose(
 B_PUSH = pose(
     hip=(0.00, -0.31, 0.10), yaw=-8.0, lean=30.0, rh=(-0.16, -0.10, 0.40),
     blade=(0.20, 0.34, 0.92), lh=(0.40, -0.10, 0.22), rf=(-0.17, 0.09, 0.28),
+    ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 B_AIR = pose(
     hip=(0.00, 0.02, -0.16), yaw=-30.0, twist=-8.0, lean=-20.0,
     rh=(-0.24, 0.10, 0.40), blade=(0.08, 0.60, 0.80), lh=(0.50, 0.28, -0.20),
     rf=(-0.16, 0.34, 0.34), lf=(0.22, 0.24, -0.12),
+    ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 B_LAND = pose(
     hip=(0.00, -0.38, -0.10), yaw=-20.0, lean=36.0, rh=(-0.14, -0.18, 0.40),
     blade=(0.22, 0.44, 0.87), lh=(0.48, -0.26, -0.14), rf=(-0.17, 0.09, 0.44),
     lf=(0.26, 0.09, -0.38),
+    ext=0.0, aim=(0.0, 0.0, 1.0),
 )
 
 
@@ -315,8 +365,10 @@ def spline(keys, name, t):
             + values[i + 1] * (-2 * s3 + 3 * s2) + m1 * (s3 - s2))
 
 
-def apply(p, memory):
-    """Pose the rig; `memory` carries the wrist's last heading through a clip."""
+def apply(p, plan=None):
+    """Pose the rig. Without a `plan` the blade points as written in the pose and
+    the result is (forearm, blade, tip position) for `plan_wrist`; with a plan
+    (roll, open) the blade is set from the forearm, so the wrist stays in line."""
     for pb in PB:
         pb.matrix_basis = Matrix.Identity(4)
     update()
@@ -341,20 +393,105 @@ def apply(p, memory):
     tip = vec(*p["blade"]).normalized()
     grip = chest + vec(*p["rh"])
     shoulder = PB["DEF-upper_arm.R"].head.copy()
+    stretched = shoulder + vec(*p["aim"]).normalized() * (ARM_LENGTH * 0.99 + GRIP_ALONG)
+    grip = grip.lerp(stretched, min(max(p["ext"], 0.0), 1.0))
     reach = (grip - shoulder).normalized()
-    last = memory.get("fingers", reach + vec(0.0, -0.25, 0.0))
-    frame = hand_frame(tip, reach + last * 0.6)
-    wrist = grip - frame.col[1] * GRIP_ALONG + frame.col[0] * GRIP_PALM
-    solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", wrist, vec(-0.8, -0.7, -0.4), vec(0.0, 0.0, -1.0))
-    forearm = PB["DEF-forearm.R"].matrix.to_3x3().col[1]
-    frame = hand_frame(tip, forearm + memory.get("fingers", forearm) * 0.6)
-    memory["fingers"] = frame.col[1].copy()
+    forearm = reach
+    for _ in range(3):
+        if plan is None:
+            blade = tip
+        else:
+            roll, opening = plan
+            side = Matrix.Rotation(math.radians(roll), 3, forearm) @ neutral_side(forearm)
+            blade = forearm * math.cos(opening) + side * math.sin(opening)
+        frame = hand_frame(blade, forearm)
+        wrist = grip - frame.col[1] * GRIP_ALONG + frame.col[0] * GRIP_PALM
+        solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", wrist, vec(-0.8, -0.7, -0.4),
+                   vec(0.0, 0.0, -1.0))
+        forearm = PB["DEF-forearm.R"].matrix.to_3x3().col[1].normalized()
+    frame = hand_frame(blade, forearm)
+    roll_forearm(frame)
     place("DEF-hand.R", frame, PB["DEF-forearm.R"].tail.copy())
     fist("R")
     # Free left hand, for balance.
     solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", chest + vec(*p["lh"]),
                vec(0.35, -1.0, -0.35), vec(0.0, 0.0, -1.0))
     fist("L", 0.3)
+    return forearm, tip, grip + tip * BLADE_LENGTH - chest
+
+
+def roll_forearm(hand):
+    """Give the forearm half of the hand's roll, so the wrist does not wring."""
+    fore = PB["DEF-forearm.R"].matrix.to_3x3()
+    rest = B["DEF-forearm.R"].matrix_local.to_3x3().inverted() @ B["DEF-hand.R"].matrix_local.to_3x3()
+    q = (hand @ (fore @ rest).inverted()).to_quaternion()
+    axis = fore.col[1].normalized()
+    angle = 2.0 * math.atan2(Vector((q.x, q.y, q.z)).dot(axis), q.w)
+    centre = math.radians(ROLL_CENTRE)
+    angle = (angle - centre + math.pi) % (2.0 * math.pi) - math.pi + centre
+    place("DEF-forearm.R", Matrix.Rotation(angle * 0.5, 3, axis) @ fore)
+
+
+def neutral_side(forearm):
+    """The side the blade leans to with the wrist at rest on this forearm."""
+    fore = PB["DEF-forearm.R"].matrix.to_3x3()
+    rest = B["DEF-forearm.R"].matrix_local.to_3x3().inverted() @ B["DEF-hand.R"].matrix_local.to_3x3()
+    blade = fore @ rest @ Vector((0.0, math.sin(TILT), math.cos(TILT)))
+    return across(blade, forearm).normalized()
+
+
+def roll_to(direction, forearm, neutral):
+    """Signed angle from `neutral` to `direction` about the forearm, in degrees,
+    on the branch centred on the guard's roll (a wrist cannot go all the way round)."""
+    angle = math.degrees(math.atan2(forearm.dot(neutral.cross(direction)), neutral.dot(direction)))
+    return (angle - ROLL_CENTRE + 180.0) % 360.0 - 180.0 + ROLL_CENTRE
+
+
+def plan_wrist(poses):
+    """For each frame (roll of the forearm, blade to forearm angle). While the
+    blade is fast it trails the hand, so the edge leads the cut. The roll stays
+    inside what a wrist can do and never turns faster than ROLL_RATE."""
+    seen = []
+    for pose_now in poses:
+        forearm, blade, tip = apply(pose_now)
+        seen.append((forearm, blade, tip, neutral_side(forearm)))
+    last = len(seen) - 1
+    low, high = (math.radians(a) for a in BLADE_OPEN)
+    rolls, weights, openings = [], [], []
+    for i, (forearm, blade, _, neutral) in enumerate(seen):
+        a, b = max(i - 1, 0), min(i + 1, last)
+        speed = (seen[b][2] - seen[a][2]) * (FPS / max(b - a, 1))
+        side = across(blade, forearm)
+        weight = side.length
+        roll = roll_to(side, forearm, neutral) if weight > 1e-3 else ROLL_CENTRE
+        swing = across(across(speed, blade), forearm)
+        lead = min(max((speed.length - SWING_SPEED[0]) / (SWING_SPEED[1] - SWING_SPEED[0]), 0.0), 1.0)
+        # The clip starts and ends on the pose as written, to join its neighbours.
+        lead *= min(i / 5.0, (last - i) / 8.0, 1.0)
+        if swing.length > 1e-3:
+            roll += (roll_to(-swing, forearm, neutral) - roll) * lead
+            weight = max(weight, lead)
+        rolls.append(min(max(roll, ROLL_CENTRE - ROLL_RANGE), ROLL_CENTRE + ROLL_RANGE))
+        weights.append(max(weight, 0.05))
+        openings.append(min(max(forearm.angle(blade), low), high))
+    smooth_rolls, smooth_openings = list(rolls), list(openings)
+    for i in range(1, last):
+        spread = min(i, last - i, 6)
+        total = opening = norm = weighted = 0.0
+        for k in range(-spread, spread + 1):
+            g = math.exp(-(k * k) / 10.0)
+            total += rolls[i + k] * g * weights[i + k]
+            weighted += g * weights[i + k]
+            opening += openings[i + k] * g
+            norm += g
+        smooth_rolls[i] = total / weighted
+        smooth_openings[i] = opening / norm
+    for order in (range(1, last), range(last - 1, 0, -1)):
+        for i in order:
+            back = i - 1 if order.step > 0 else i + 1
+            step = smooth_rolls[i] - smooth_rolls[back]
+            smooth_rolls[i] = smooth_rolls[back] + min(max(step, -ROLL_RATE), ROLL_RATE)
+    return list(zip(smooth_rolls, smooth_openings))
 
 
 def bake(name, keys):
@@ -362,10 +499,10 @@ def bake(name, keys):
     channels = list(keys[0][1])
     data = {n: [] for n in ORDER}
     previous = {}
-    memory = {}
+    poses = [{c: spline(keys, c, keys[-1][0] * f / frames) for c in channels} for f in range(frames + 1)]
+    plan = plan_wrist(poses)
     for f in range(frames + 1):
-        t = keys[-1][0] * f / frames
-        apply({c: spline(keys, c, t) for c in channels}, memory)
+        apply(poses[f], plan[f])
         for n in ORDER:
             pb = PB[n]
             q = pb.matrix_basis.to_quaternion()
