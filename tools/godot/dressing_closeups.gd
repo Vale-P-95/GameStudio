@@ -39,12 +39,11 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	for rule_id: String in RULES[land]:
-		var found := get_tree().root.find_children(rule_id, "MultiMeshInstance3D", true, false)
+		var found := world.find_children(rule_id + "_*", "MultiMeshInstance3D", true, false)
 		if found.is_empty():
 			print("no rule ", rule_id)
 			continue
-		var multi := (found[0] as MultiMeshInstance3D).multimesh
-		var at := _flattest_instance(multi, world)
+		var at := _flattest_instance(found, world)
 		var dist := DISTANCE * (0.5 if rule_id in NEAR_RULES else 1.0)
 		var eye := at + Vector3(dist, 0.0, dist)
 		eye.y = world.call("height_at", eye.x, eye.z) + EYE_HEIGHT
@@ -57,13 +56,14 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-## Origin of the instance (out of the first 300) that stands on the flattest ground, so a
+## Origin of the piece that stands on the flattest ground, one candidate per cell, so a
 ## close-up is not blocked by the slope in front of the camera.
-func _flattest_instance(multi: MultiMesh, world: Node3D) -> Vector3:
-	var best := multi.get_instance_transform(0).origin
+func _flattest_instance(cells: Array[Node], world: Node3D) -> Vector3:
+	var best := (cells[0] as Node3D).position
 	var best_slope := INF
-	for i in mini(multi.instance_count, 600):
-		var origin := multi.get_instance_transform(i).origin
+	for cell: Node3D in cells:
+		# The first instance of a cell sits on the origin of its node.
+		var origin := cell.position
 		if absf(origin.x) > PLAY_AREA or absf(origin.z) > PLAY_AREA:
 			continue
 		var h: float = world.call("height_at", origin.x, origin.z)
