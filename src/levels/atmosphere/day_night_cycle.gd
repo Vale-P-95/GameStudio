@@ -174,6 +174,10 @@ func _load() -> bool:
 	var cycle: Dictionary = parsed["day_cycle"]
 	_keys = build_keys(parsed["presets"], cycle)
 	_hours = cycle.get("preset_hours", {})
+	# A pale land (Hollow Plains) asks for less opening up than a forest.
+	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
+	exposure_low_sun = float(exposure[0])
+	exposure_high_sun = float(exposure[1])
 	_shadows(_world.get("sun"))
 	var env: Environment = _world.get("environment")
 	env.tonemap_white = tonemap_white
