@@ -1,19 +1,24 @@
-# Tarantasio (boss di Stillmere): drago del lago, circa 28 m dal muso alla punta della coda, testa circa 3 m
-# (design/levels/stillmere/stillmere-level-design.md, par. 4.3). Boss grande visto da vicino: fino a 60k triangoli,
-# LOD1 al 50% fatto dopo la pipeline.
-# Il GLB grezzo (Hunyuan 3D v3, 42 MB) ha la coda arrotolata e un tronco tozzo: il ritocco 01_distendi.py distende la
-# coda, allunga il tronco tra le zampe e porta la lunghezza a 28 m.
-# Il GLB grezzo non e' nel repo: URL in assets/ai-generated/AI_ASSET_LOG.md.
+# Tarantasio rifatto (boss di Stillmere): drago basso e lungo, 19,4 m dal muso alla coda, 4,5 m alla cresta della testa.
+# Nel level design (stillmere-level-design.md, par. 4.3) la lunghezza e' 28 m: la scena del gioco lo usava gia' ridotto a 18,2 m.
+# Base Hunyuan 3.1 Pro da 4 viste, 500k facce, PBR (job 6860d5e8, 22/12); GLB grezzo fuori dal repo, URL in AI_ASSET_LOG.md.
+# Colore e squame si fanno dopo, con assets/art/creatures/tarantasio/scripts/squame.py.
 id = "tarantasio"
 name = "Tarantasio"
 glb = "tarantasio.glb"
-height_m = 4.0                    # provvisorio: la scala vera (28 m di lunghezza) la fissa il ritocco
+height_m = 4.5
 height_mode = "total"
-facing = "+X"                     # nel GLB il muso e' verso +X
-target_tris = 60000
-protect_boxes = [ [0.0, 0.0, 0.0, 1.0, 0.12, 1.0] ]   # testa e occhi (il muso e' a -Y dopo la preparazione)
-bake_res = 2048
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 120000
+protect_top_frac = 0.0
+protect_boxes = [ [0.0, 0.0, 0.0, 1.0, 0.22, 1.0] ]   # testa, denti, lingua, barbigli
+protect_density = 2.2
+bake_res = 4096
+head_axis = "y"
+head_density = 1.8
+head_frac = 0.20
+lod_ratios = [0.5, 0.2]
 bake_samples = 8
-touchups = [
-  { script = "../../../../assets/art/creatures/tarantasio/scripts/01_distendi.py", args = ["1.3", "28"] },
-]
+bake_extrusion = 0.02
+uv_tool = "xatlas"
+touchups = []

@@ -36,6 +36,8 @@ const SUNSET := 19.0
 
 var time_of_day := 8.0
 var holding := false
+## Game days gone by: each one has its own weather.
+var day := 0
 var _keys: Array = []
 var _hours: Dictionary = {}
 var _world: Node
@@ -47,6 +49,9 @@ var _shafts: ShaderMaterial
 var _clouds: CloudShadows
 var _rain: RainWeather
 var _rain_presets: Dictionary = {}
+var _showers: Dictionary = {}
+## How much the distance takes the colour of the sky; under 0 the preset's own value stays.
+var _fog_aerial := -1.0
 var _mist: ShaderMaterial
 
 
@@ -67,7 +72,10 @@ func _process(delta: float) -> void:
 			_shafts.set_shader_parameter("intensity", 0.0)
 		_wait = 0.0
 	elif not holding and day_minutes > 0.0:
-		time_of_day = fposmod(time_of_day + delta * 24.0 / (day_minutes * 60.0), 24.0)
+		var next := time_of_day + delta * 24.0 / (day_minutes * 60.0)
+		if next >= 24.0:
+			day += 1
+		time_of_day = fposmod(next, 24.0)
 	if holding:
 		return
 	_wait -= delta
@@ -93,7 +101,8 @@ func apply() -> void:
 	var env: Environment = _world.get("environment")
 	if sun == null or env == null or _keys.is_empty():
 		return
-	var values := sample(_keys, time_of_day)
+	var wet := Showers.amount(day, time_of_day, _showers)
+	var values := Showers.overcast(sample(_keys, time_of_day), wet)
 	var light := light_at(time_of_day, noon_elevation)
 	var night := night_amount(time_of_day)
 	sun.light_color = values["light_color"]
@@ -108,9 +117,12 @@ func apply() -> void:
 	)
 	env.fog_light_color = values["fog_color"]
 	env.fog_density = float(values["fog_density"])
+	if _fog_aerial >= 0.0:
+		env.fog_aerial_perspective = _fog_aerial
 	_apply_sky(env, values, night)
 	_apply_effects(values)
 	_light_rooms(sun)
+	_apply_shower(wet)
 	_apply_weather_light(
 		env, shaft_strength(time_of_day), float(values.get("cloud_coverage", 0.45))
 	)
@@ -206,6 +218,8 @@ func _load() -> bool:
 	_rain = RainWeather.new()
 	_world.add_child.call_deferred(_rain)
 	_rain_presets = cycle.get("rain", {})
+	_showers = cycle.get("showers", {})
+	_fog_aerial = float(cycle.get("fog_aerial", -1.0))
 	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
 		_god_rays(_world.get("environment"), _world.get("sun"))
 	_shadows(_world.get("sun"))
@@ -288,6 +302,19 @@ func _apply_weather_light(env: Environment, sun_height: float, coverage: float) 
 	if env.glow_enabled:
 		env.glow_intensity = lerpf(0.55, 0.35, sun_height)
 		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_height)
+
+
+## Rain, stronger wind and no sunbeams while a shower passes.
+func _apply_shower(wet: float) -> void:
+	if _showers.is_empty():
+		return
+	if _rain != null:
+		_rain.set_amount(maxf(wet, float(_rain_presets.get(_seen_preset, 0.0))))
+	if _shafts != null:
+		_shafts.set_shader_parameter("intensity", 0.34 * shaft_strength(time_of_day) * (1.0 - wet))
+	var wind := _world.get_node_or_null("WindField") as WindField
+	if wind != null:
+		wind.storm = wet
 
 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.

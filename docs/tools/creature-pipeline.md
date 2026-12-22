@@ -322,6 +322,7 @@ numpy, si controlla in pochi secondi e solo alla fine si scrive in Blender. Segu
 | --- | --- |
 | `motore.py` | curve morbide, scheletro, zampe piantate con IK a due ossa e tallone che si alza da solo, `Settle` (testa, coda e pancia seguono in ritardo e non entrano nel terreno) |
 | `clip_quadrupede.py` | `Idle`, `Walk`, `Run`, `Hit`, `Yield`, `Roar`, `TiredIdle`, `TiredWalk` e gli attacchi `cornata`, `spazzata`, `carica` |
+| `clip_tarantasio.py` | Drago basso da 18 m: camminata con l'onda della colonna, mandibola, morsi, coda, fiato, schianto e carica |
 | `cerca_galoppo.py` | cerca oscillazione e beccheggio del galoppo in cui le zampe arrivano a terra senza allungarsi; il risultato va in `run_body` |
 | `controlla_clip.py` | limiti: 50° in 1/60 s per osso, 0,15 m/s di scivolamento, 0,06 m di errore delle zampe, 0,05 m di corpo nel terreno |
 | `parti_rompibili.py` | stacca corna o coda come mesh a parte, con il moncone spezzato sotto (`[[parti]]` nel toml) |
@@ -374,6 +375,13 @@ python tools/creature_pipeline/clip_piccolo_popolo.py fata_tonda_pesi.npz wren.n
 blender -b -P tools/creature_pipeline/blender/clip_scrivi.py -- fata_tonda.blend fata_tonda_clip.npz fata_tonda_anim.blend fata_tonda_r.glb 1
 python tools/creature_pipeline/alleggerisci_glb.py fata_tonda_r.glb fata_tonda_rigged.glb 95 85
 ```
+
+**Al banco da calzolaio** (solo `leprecauno`, voce `calzolaio` in `CARATTERI`): `Hammer` (ciclo di 4,5 s: sei colpi ogni 0,57 s, poi guarda la suola e
+chi ha davanti), `HammerDown` (1,2 s, molla il martello a 0,62 s), `HammerUp` (1,3 s, lo riprende a 0,52 s) e `HammerBow` (saluto breve: l'inchino pieno finirebbe sulla scarpa). Le mani seguono punti fissi in metri
+(`BATTE`, `POSATO`, `TESTA`, `PRESA`), gli stessi di `tools/blender/cobbler_kit.py`, che costruisce martello, scarpa sulla forma, pedana e attrezzi
+(`assets/art/3d/props/cobbler_kit/cobbler_kit.glb`), e di `src/levels/stillmere/cobbler_at_work.gd`. Chi sposta uno di questi punti li cambia tutti e tre:
+`tests/integration/levels/test_cobbler_at_work.gd` controlla che la bocca del martello cada sulla suola.
+I colpi cadono su quadri pari: Godot importa le clip a 30 quadri al secondo e un contatto su un quadro dispari resterebbe a mezz'aria.
 
 Valori per `CreatureAnimator` (metri al secondo; `attack_contact` è 0,43 per i leprecauni e 0,45 per le fate):
 

@@ -69,6 +69,7 @@ func _add_body(piece: String, layer: int) -> void:
 		collider.shape = pair[0]
 		collider.transform = pair[1]
 		body.add_child(collider)
+	KitExtras.add(body, piece)
 
 
 ## A leaf on its hinge; `piece` in the entry borrows the leaf of another building.

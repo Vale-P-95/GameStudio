@@ -120,3 +120,39 @@ func test_tarantasio_wears_its_3d_model_and_the_lock_on_aims_at_the_head() -> vo
 	assert_float(point.y - _tara.global_position.y).is_equal_approx(_tara.head_height, 0.01)
 	var ahead := (point - _tara.global_position).dot(_tara.facing())
 	assert_float(ahead).is_equal_approx(_tara.head_distance, 0.01)
+
+
+func test_every_attack_has_its_own_clip_on_the_attack_timeline() -> void:
+	var anim: AnimationPlayer = _tara.find_children("*", "AnimationPlayer", true, false)[0]
+	for attack: AttackData in _tara.data.attacks:
+		assert_bool(anim.has_animation(attack.id)).is_true()
+		var length := anim.get_animation(attack.id).length
+		assert_float(length).is_equal_approx(attack.total_time(), 0.05)
+	assert_bool(_tara.has_tired_clips).is_true()
+
+
+func test_the_breath_sacs_follow_the_raised_throat() -> void:
+	_tara.bt_player.set_active(false)
+	var sac := _tara.get_node("Visual/SacLeft") as Node3D
+	var hurtbox := _tara.get_node("Visual/SacLeftHurtbox") as Node3D
+	var rest := sac.position.y
+	var breath := _tara.data.get_attack(&"t_fever_breath")
+	_tara.start_attack(breath)
+	await PhysicsTicks.run(self, _ticks(breath.windup * 0.9))
+	assert_float(sac.position.y).is_greater(rest + 0.3)
+	var gap := hurtbox.to_global(Vector3(-0.55, 1.55, -5.6)).distance_to(sac.global_position)
+	assert_float(gap).is_less(0.4)
+
+
+func test_the_dive_sinks_and_rises_without_a_jump() -> void:
+	_tara.bt_player.set_active(false)
+	_tara.resolve.apply_tale_action(_tara.data.max_resolve * 0.4)
+	var last := _tara.visual.position.y
+	var biggest := 0.0
+	for i in _ticks(_tara.dive_time + 1.0) + 1:
+		# One tick at a time: PhysicsTicks.run(1) spans two.
+		await get_tree().physics_frame
+		biggest = maxf(biggest, absf(_tara.visual.position.y - last))
+		last = _tara.visual.position.y
+	assert_float(biggest).is_between(0.01, 0.3)
+	assert_float(last).is_equal_approx(0.0, 0.01)
