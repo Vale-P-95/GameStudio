@@ -49,8 +49,8 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,7 | 34.165 / 9.286 / 3.293 | 1 |
 | `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 27.657 / 7.493 / 3.391 | 1 |
 | `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 68.513 / 11.936 / 4.546 | 1 |
-| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 76.770 / 19.102 / 9.544 | 2 |
-| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,6 x 7,5 | 37.195 / 11.505 / 5.910 | 2 |
+| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 89.601 / 22.850 / 10.362 | 2 |
+| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,7 x 8,3 | 43.861 / 13.489 / 6.364 | 2 |
 | `mountain_water_mill_wheel` |  | 3,3 x 0,9 x 1,6 | 5.003 / 1.105 / 817 | - |
 | `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 32.184 / 9.241 / 4.461 | 1 |
 | `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 23.592 / 8.038 / 3.448 | 1 |
@@ -241,3 +241,36 @@ In `../../stillmere/`, script `marsh.py`, concept `05-stillmere-palafitte.jpg`. 
 | `marsh_reed_bed_b` | canneto piccolo | 3,3 x 2,9 x 2,4 | 2.030 / 336 / 46 | 0 |
 
 Confronto: `production/qa/evidence/environments/stillmere-palafitte-concept-2026-12-22.jpg`.
+
+## Borgo di montagna (Eight Vales)
+
+In `../../eight_vales/`, script `vales.py`, concept `06-eight-vales-borgo.jpg`. Tetti d'ardesia ricurvi con travi di colmo rialzate, chiazze di neve e muschio, lanterne rosse. Terrazze di 3 m: il ciglio del muro sta sulla linea del modulo e il terreno dietro parte circa 0,5 m più indietro, perché il muro è inclinato. Scale e muri nascono da `ruins.py` con la pietra più chiara (`in_stone`). Bottega del tè e mulino hanno gli stessi tetti; nomi e origini non cambiano.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `mountain_house_green` | casa col timpano a travi verdi, porta verde, tetto ricurvo | 6,1 x 6,3 x 5,4 | 35.307 / 8.828 / 3.638 | 1 |
+| `mountain_house_red` | casa bassa con porta rossa e tettoia laterale | 7,2 x 5,1 x 5,0 | 31.042 / 7.416 / 3.495 | 1 |
+| `mountain_bakery` | forno in intonaco rosso: due bocche accese, tenda a righe, banco del pane | 7,4 x 6,0 x 5,0 | 32.717 / 6.764 / 2.817 | 1 |
+| `mountain_corner_shop` | bottega d'angolo con due banchi, barili e tendine | 7,1 x 6,5 x 5,4 | 48.569 / 11.716 / 4.960 | 2 |
+| `mountain_teahouse` | casa da tè a due piani, legno verde e rosso, ballatoio, lanterne | 8,7 x 7,7 x 8,3 | 86.483 / 20.650 / 8.195 | 1 |
+| `mountain_pavilion` | padiglione ottagonale col tetto verde | 6,2 x 6,5 x 5,7 | 26.627 / 6.182 / 2.936 | 1 |
+| `mountain_gatehouse` | torretta di arrivo del ponte, porta a 0,9 m, scala di pietra | 4,8 x 5,4 x 4,5 | 23.310 / 6.874 / 2.900 | 1 |
+| `mountain_house_balcony` | casa alta col ballatoio | 7,5 x 5,5 x 7,1 | 49.892 / 12.126 / 5.696 | 2 |
+| `mountain_covered_bridge` | ponte coperto: modulo di 6 m lungo X, quota 0 al piano | 7,0 x 3,4 x 3,6 | 12.348 / 3.208 / 1.620 | - |
+| `mountain_bridge_pillar` | pila di pietra per il ponte: testa a -0,3 m, scende 5 m | 3,6 x 3,4 x 0,2 | 11.611 / 4.744 / 2.588 | - |
+| `mountain_bridge_arc` | ponticello ad arco, 5 m lungo X, sale 0,55 m | 6,4 x 2,4 x 1,4 | 4.222 / 1.100 / 684 | - |
+| `mountain_banners` | stendardi su corda tra due pali | 5,5 x 1,1 x 3,9 | 4.076 / 706 / 279 | - |
+| `mountain_retain_300_straight` | muro di sostegno chiaro 3 x 3 m | 3,7 x 1,6 x 3,4 | 10.213 / 1.600 / 461 | - |
+| `mountain_retain_300_b` | lo stesso, variante b | 3,5 x 1,7 x 3,5 | 5.113 / 1.418 / 381 | - |
+| `mountain_retain_300_c` | lo stesso, variante c | 4,0 x 1,5 x 3,4 | 11.557 / 1.550 / 481 | - |
+| `mountain_retain_300_half` | mezzo modulo, 1,5 m | 2,5 x 1,6 x 3,5 | 5.470 / 1.002 / 295 | - |
+| `mountain_retain_300_corner` | angolo | 2,4 x 2,6 x 3,4 | 9.716 / 1.988 / 746 | - |
+| `mountain_retain_300_end` | testata | 4,0 x 2,2 x 3,4 | 12.742 / 2.105 / 655 | - |
+| `mountain_retain_120_straight` | muretto 3 x 1,2 m | 4,0 x 1,7 x 1,6 | 6.327 / 1.048 / 351 | - |
+| `mountain_retain_120_b` | lo stesso, variante b | 3,6 x 1,8 x 1,6 | 3.627 / 928 / 279 | - |
+| `mountain_stairs` | scala consumata larga 2,6 m, sale 3,25 m | 4,8 x 8,2 x 3,5 | 11.280 / 2.904 / 1.499 | - |
+| `mountain_stairs_curve` | la stessa in curva di 35 gradi | 7,0 x 10,0 x 3,6 | 12.063 / 2.964 / 1.508 | - |
+| `mountain_stairs_curve_m` | la curva specchiata | 7,0 x 9,8 x 3,5 | 12.231 / 2.957 / 1.513 | - |
+| `mountain_paving_a` | lastricato 4 x 4 m, sporge 6 cm, bordo sfrangiato; si ruota di 90 gradi per variare; senza collisione, vale quella del terreno | 4,3 x 4,5 x 0,3 | 3.423 / 1.300 / 200 | - |
+| `mountain_paving_b` | lo stesso, variante b | 4,4 x 4,4 x 0,3 | 3.333 / 1.670 / 240 | - |
+| `mountain_irises` | ciuffo di iris viola, senza collisione | 0,8 x 0,9 x 0,9 | 3.234 / 302 / 80 | - |
