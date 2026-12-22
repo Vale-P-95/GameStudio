@@ -1,0 +1,28 @@
+{
+ "name": "tree_cedar_young_a",
+ "recipe": "young",
+ "seed": 3,
+ "lods": [
+  {
+   "bark_tris": 3008,
+   "leaf_tris": 4176,
+   "bytes": 291968
+  },
+  {
+   "bark_tris": 180,
+   "leaf_tris": 864,
+   "bytes": 52020
+  },
+  {
+   "bark_tris": 72,
+   "leaf_tris": 296,
+   "bytes": 24388
+  }
+ ],
+ "size_m": [
+  3.85,
+  3.85,
+  6.2
+ ],
+ "trunk_radius_m": 0.11
+}

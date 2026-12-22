@@ -1,0 +1,27 @@
+{
+ "name": "tree_alder_log_a",
+ "recipe": "log_alder",
+ "seed": 4,
+ "lods": [
+  {
+   "bark_tris": 756,
+   "cut_tris": 756,
+   "bytes": 53984
+  },
+  {
+   "bark_tris": 196,
+   "cut_tris": 380,
+   "bytes": 25200
+  },
+  {
+   "bark_tris": 92,
+   "cut_tris": 12,
+   "bytes": 7628
+  }
+ ],
+ "size_m": [
+  8.72,
+  2.18,
+  2.0
+ ]
+}

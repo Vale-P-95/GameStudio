@@ -13,6 +13,12 @@ uniform float normal_depth : hint_range(0.0, 2.0) = 1.0;
 instance uniform vec3 bark_tint : source_color = vec3(1.0);
 uniform vec3 moss_color : source_color = vec3(0.46, 0.47, 0.22);
 uniform float moss_amount : hint_range(0.0, 1.0) = 0.45;
+// How far the moss climbs on the foot, as a share of the mossy height, and the size of a tuft (m).
+uniform float moss_reach : hint_range(0.0, 1.5) = 0.55;
+uniform float moss_metres = 0.6;
+// Pale crusts scattered on the trunk.
+uniform vec3 lichen_color : source_color = vec3(0.66, 0.68, 0.55);
+uniform float lichen_amount : hint_range(0.0, 1.0) = 0.0;
 
 group_uniforms ink;
 uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
@@ -39,13 +45,26 @@ void vertex() {
 	VERTEX += inverse(mat3(MODEL_MATRIX)) * offset;
 }
 
+float tuft_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(
+		mix(wind_hash(i), wind_hash(i + vec2(1.0, 0.0)), f.x),
+		mix(wind_hash(i + vec2(0.0, 1.0)), wind_hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 void fragment() {
 	vec3 paint = texture(bark_tex, UV).rgb * bark_tint;
 	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
 	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
-	float patch_noise = wind_hash(floor(v_world.xz * 2.0 + v_world.y)) * 0.25;
-	float moss = smoothstep(0.35, 0.95, v_up.y + patch_noise) * 0.7 + (1.0 - smoothstep(0.0, 0.55, COLOR.b)) * 0.8;
-	paint = mix(paint, moss_color * (0.55 + luma * 1.5), clamp(moss, 0.0, 1.0) * moss_amount);
+	vec2 skin = vec2(v_world.x + v_world.z * 0.7, v_world.y * 0.8 + v_world.z * 0.35) / moss_metres;
+	float tufts = tuft_noise(skin) * 0.6 + tuft_noise(skin * 2.9 + 7.0) * 0.4;
+	float climb = 1.0 - smoothstep(-0.35, 0.40, COLOR.b - moss_reach * (0.35 + 1.3 * tufts));
+	float moss = max(smoothstep(0.35, 0.8, v_up.y + (tufts - 0.5) * 0.9) * 0.8, climb);
+	float lichen = smoothstep(0.62, 0.74, tuft_noise(skin * 0.8 + 31.0) * 0.5 + tuft_noise(skin * 4.0) * 0.5);
+	paint = mix(paint, lichen_color * (0.7 + luma), lichen * lichen_amount);
+	paint = mix(paint, moss_color * (0.5 + luma * 1.2 + tufts * 0.4), moss * moss_amount);
 	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
 	float rim = clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
 	// The line keeps about the same width on screen near and far.

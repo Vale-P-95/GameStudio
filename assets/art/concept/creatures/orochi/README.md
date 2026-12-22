@@ -20,14 +20,12 @@ Custode delle Eight Vales. Tavola comune: `../khodumodumo_orochi_tavola_stile_c.
   Le scintille dorate del riferimento non sono nella base 3D.
 
 > Dal 22/12/2026 il GLB statico non porta più l'attributo `_BREAKABLE`: le teste sono mesh separate (`*_Testa_N`), quindi ogni testa si riconosce dal nome.
-> La sezione qui sotto vale per `orochi_rigged.glb`, che usa ancora la mesh vecchia.
 
-**Parti rompibili** (attributo `_breakable`, nel GLB `_BREAKABLE`, valore k = zanne della testa k, numerate dall'alto in basso):
-`Breakable_Fangs_1` ... `Breakable_Fangs_8`, il muso sotto gli occhi di ogni testa (zanne e punta delle mascelle).
+**Parti rompibili:** in `orochi_rigged.glb` le zanne grandi di ogni testa sono mesh separate, `Fangs_1` … `Fangs_8`.
 
 **Emissivo:** nessuno.
 
-Fatto con `tools/creature_pipeline/examples/orochi/orochi.toml` e `tools/creature_pipeline/blender/breakable_parts.py`.
+Fatto con `tools/creature_pipeline/examples/orochi/orochi.toml`; bocche e scheletro con gli script in `assets/art/creatures/orochi/scripts/`.
 
 Render: `orochi_stile_c_34.jpg`, `_laterale.jpg`, `_eightvales.jpg` (giada #4E9A7A, ardesia #6C7FA3; il vermiglio
 #C8452F colora un torii che con questa inquadratura resta fuori campo), `_scala_umana.jpg` (figura di 1,70 m), `orochi_parti_rompibili.jpg` (un colore per testa).

@@ -1,5 +1,5 @@
-## The trees built by tools/blender/trees/make_tree.py: bark and leaves painted by the house
-## shaders, the levels of detail joined in one mesh. Trees share meshes and materials, so the
+## The trees built by tools/blender/trees (make_tree, make_conifer, make_forest_floor): bark and
+## leaves painted by the house
 ## renderer batches a wood into a few draw calls and every tree picks its own level.
 class_name TreeLibrary
 extends RefCounted
@@ -13,6 +13,50 @@ const LEVELS := 3
 const LOD_ENDS: Array[float] = [28.0, 75.0]
 ## Leaf atlases that wear the bark of another species.
 const BARK_OF := {"shrub": "oak"}
+## Moss and lichen of the bark by species, over the values of the shader.
+const BARK_LOOK := {
+	"cedar":
+	{
+		"moss_color": Color("#4F6430"),
+		"moss_amount": 0.8,
+		"moss_reach": 0.5,
+		"lichen_color": Color("#7E8468"),
+		"lichen_amount": 0.24,
+	},
+	"alder":
+	{
+		"moss_color": Color("#74803F"),
+		"moss_amount": 0.75,
+		"lichen_color": Color("#C4C4AC"),
+		"lichen_amount": 0.45,
+		"shadow_tint": Color(0.42, 0.41, 0.56),
+		"mid_tint": Color(0.80, 0.75, 0.70),
+		"light_tint": Vector3(1.12, 1.02, 0.84),
+	},
+}
+
+## Light on the leaves by species, over the values of the shader: a cedar wood is dark, its
+## shadows are blue and little light comes through the needles.
+const LEAF_LOOK := {
+	"alder":
+	{
+		"deep_tint": Color(0.56, 0.62, 0.62),
+		"sunny_tint": Color(0.96, 0.95, 0.80),
+		"shadow_tint": Color(0.48, 0.54, 0.66),
+		"mid_tint": Color(0.82, 0.86, 0.84),
+		"light_tint": Vector3(1.30, 1.24, 1.02),
+		"through_strength": 0.45,
+	},
+	"cedar":
+	{
+		"deep_tint": Color(0.50, 0.58, 0.66),
+		"sunny_tint": Color(0.94, 0.94, 0.72),
+		"shadow_tint": Color(0.42, 0.50, 0.66),
+		"mid_tint": Color(0.80, 0.86, 0.80),
+		"light_tint": Vector3(1.46, 1.36, 0.98),
+		"through_strength": 0.3,
+	},
+}
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
@@ -36,7 +80,7 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS) -> Mesh:
 			return null
 		levels.append(source)
 	var joined := ArrayMesh.new()
-	for part: String in ["bark", "leaves"]:
+	for part: String in ["bark", "leaves", "cut"]:
 		LodMesh.join(joined, levels, ends, part)
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
@@ -52,7 +96,8 @@ static func triangles(model: String, level: int) -> int:
 	return source.get_faces().size() / 3 if source != null else 0
 
 
-## Shared material of a part ("leaves" or "bark") of the trees that use `atlas`.
+## Shared material of a part of the trees that use `atlas`: "leaves", "bark", or "cut" (sawn faces
+## and shelf fungi).
 static func material(part: String, atlas: String) -> ShaderMaterial:
 	if part == "bark":
 		atlas = BARK_OF.get(atlas, atlas)
@@ -62,22 +107,34 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	var texture := "%stextures/tree_%s_%s.png" % [DIR, atlas, part]
 	paint.shader = LEAVES_SHADER if part == "leaves" else BARK_SHADER
-	paint.set_shader_parameter("%s_tex" % part, load(texture))
+	paint.set_shader_parameter("%s_tex" % ("leaves" if part == "leaves" else "bark"), load(texture))
+	if part == "cut":
+		paint.set_shader_parameter("moss_amount", 0.0)
+		paint.set_shader_parameter("normal_depth", 0.0)
+	if part == "leaves":
+		_set_look(paint, LEAF_LOOK.get(atlas, {}))
 	if part == "bark":
 		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, atlas]
 		paint.set_shader_parameter("bark_normal", load(normal))
+		_set_look(paint, BARK_LOOK.get(atlas, {}))
 	_materials[key] = paint
 	return paint
 
 
+static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
+	for value: String in look:
+		paint.set_shader_parameter(value, look[value])
+
+
 ## A tree ready to be added to the scene. `spec`: model (name, or a list of variants picked by
-## `variant`), atlas, leaf_tint (colour, optional), scale (optional), visible_to (m).
+## `variant`), atlas, leaf_tint (colour, optional), scale (optional), visible_to (m), lod_ends
+## (optional, m: a giant keeps its finest level for longer).
 static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
 	tree.transform = at.scaled_local(Vector3.ONE * float(spec.get("scale", 1.0)))
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
 	var model := String(models[variant % models.size()])
-	tree.mesh = mesh(model, String(spec["atlas"]))
+	tree.mesh = mesh(model, String(spec["atlas"]), spec.get("lod_ends", LOD_ENDS))
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))

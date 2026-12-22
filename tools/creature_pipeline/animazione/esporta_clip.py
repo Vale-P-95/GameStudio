@@ -7,6 +7,7 @@ Uso:
 Le clip il cui nome comincia per "Tired" vanno nel secondo GLB (solo scheletro), come vuole `CreatureAnimator`.
 `--pose` esporta qualche fotogramma come modello fermo, per guardare la pelle nelle pose estreme.
 """
+
 import argparse
 import importlib
 import os
@@ -19,6 +20,7 @@ from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from motore import Skeleton  # noqa: E402
+from motore_colli import ChainSkeleton  # noqa: E402
 
 FPS = 60
 
@@ -39,39 +41,62 @@ def dump(arm, path):
                 if group[g.group] >= 0:
                     w[v.index, group[g.group]] = g.weight
         W.append(w)
-    np.savez(path, names=[b.name for b in bones], R=np.array([np.array(b.matrix_local.to_3x3()) for b in bones]),
-             H=np.array([b.head_local[:] for b in bones]), T=np.array([b.tail_local[:] for b in bones]),
-             P=np.array([idx[b.parent.name] if b.parent else -1 for b in bones]),
-             V=np.concatenate(V), W=np.concatenate(W))
+    np.savez(
+        path,
+        names=[b.name for b in bones],
+        R=np.array([np.array(b.matrix_local.to_3x3()) for b in bones]),
+        H=np.array([b.head_local[:] for b in bones]),
+        T=np.array([b.tail_local[:] for b in bones]),
+        P=np.array([idx[b.parent.name] if b.parent else -1 for b in bones]),
+        V=np.concatenate(V),
+        W=np.concatenate(W),
+    )
 
 
 def write_action(arm, sk, clip):
+    """Una chiave per fotogramma, scritta a blocchi: con 180 ossa `keyframe_insert` sarebbe lentissimo."""
+    count = clip.frames(FPS) + 1
+    quats, locs = np.empty((len(sk.names), 4, count)), np.empty((len(sk.names), 3, count))
+    prev = [None] * len(sk.names)
+    for f in range(count):
+        D, X = (sk.solve_at(clip, f / FPS) if hasattr(sk, "solve_at") else sk.solve(clip.pose(f / FPS)))[:2]
+        rots, loc = sk.basis(D, X)
+        locs[:, :, f] = loc
+        for k in range(len(sk.names)):
+            q = Matrix(rots[k].tolist()).to_quaternion()
+            if prev[k] is not None and prev[k].dot(q) < 0:
+                q.negate()
+            prev[k] = q
+            quats[k, :, f] = q
     act = bpy.data.actions.new(clip.name)
     act.use_fake_user = True
-    arm.animation_data_create().action = act
-    prev = {}
-    for f in range(clip.frames(FPS) + 1):
-        D, X, _ = sk.solve(clip.pose(f / FPS))
-        rots, locs = sk.basis(D, X)
-        for k, name in enumerate(sk.names):
-            pb = arm.pose.bones[name]
-            q = Matrix(rots[k].tolist()).to_quaternion()
-            if name in prev and prev[name].dot(q) < 0:
-                q.negate()
-            prev[name] = q
-            pb.rotation_quaternion = q
-            pb.keyframe_insert("rotation_quaternion", frame=f)
-            if name == "hips" or "_upper" in name:
-                pb.location = locs[k].tolist()
-                pb.keyframe_insert("location", frame=f)
+    slot = act.slots.new("OBJECT", arm.name)
+    bag = act.layers.new("Layer").strips.new(type="KEYFRAME").channelbag(slot, ensure=True)
+    ad = arm.animation_data_create()
+    ad.action, ad.action_slot = act, slot
+    moves = getattr(sk, "moves", lambda name: name == "hips" or "_upper" in name)
+    for k, name in enumerate(sk.names):
+        for path, data in (("rotation_quaternion", quats[k]), ("location", locs[k] if moves(name) else [])):
+            for c, values in enumerate(data):
+                fc = bag.fcurves.new(f'pose.bones["{name}"].{path}', index=c)
+                fc.keyframe_points.add(count)
+                fc.keyframe_points.foreach_set("co", np.column_stack([np.arange(count), values]).ravel())
+                fc.update()
     return act
 
 
 def export(path, materials):
-    bpy.ops.export_scene.gltf(filepath=os.path.abspath(path), export_format="GLB", export_skins=True,
-                              export_animations=True, export_animation_mode="ACTIONS", export_force_sampling=True,
-                              export_frame_step=1, export_optimize_animation_size=True,
-                              **({} if materials else {"export_materials": "NONE"}))
+    bpy.ops.export_scene.gltf(
+        filepath=os.path.abspath(path),
+        export_format="GLB",
+        export_skins=True,
+        export_animations=True,
+        export_animation_mode="ACTIONS",
+        export_force_sampling=True,
+        export_frame_step=1,
+        export_optimize_animation_size=True,
+        **({} if materials else {"export_materials": "NONE"}),
+    )
 
 
 def tracks(arm, actions):
@@ -126,12 +151,13 @@ def main():
     p.add_argument("--glb-out")
     p.add_argument("--tired-out")
     p.add_argument("--pose", help="clip:secondi,clip:secondi -> file .glb fermi accanto al npz")
-    a = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    a = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     dump(arm, a.npz)
     if not a.modulo:
         return
-    sk = Skeleton.load(a.npz)
+    colli = any(b.name.startswith("neck_1_") for b in arm.data.bones)  # molti colli, niente zampe
+    sk = (ChainSkeleton if colli else Skeleton).load(a.npz)
     with open(a.config, "rb") as fh:
         cfg = tomllib.load(fh).get("clips", {})
     bpy.context.scene.render.fps = FPS

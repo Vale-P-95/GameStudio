@@ -104,6 +104,12 @@ void vertex() {
 void fragment() {
 	// Water depth along the view ray: scene depth behind the surface minus the surface depth.
 	float raw = texture(depth_texture, SCREEN_UV).r;
+	// Reeds and stakes are thinner than this cross: the foam looks past them, or every blade
+	// would wear a white ring. The depth is reversed, so the smallest is the farthest.
+	float past = raw;
+	vec2 cross_step = vec2(VIEWPORT_SIZE.y / VIEWPORT_SIZE.x, 1.0) * 0.009;
+	past = min(past, texture(depth_texture, SCREEN_UV + vec2(cross_step.x, 0.0)).r);
+	past = min(past, texture(depth_texture, SCREEN_UV - vec2(cross_step.x, 0.0)).r);
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 	vec4 ndc = vec4(vec3(SCREEN_UV, raw) * 2.0 - 1.0, 1.0);
 #else
@@ -112,6 +118,13 @@ void fragment() {
 	vec4 view = INV_PROJECTION_MATRIX * ndc;
 	view.xyz /= view.w;
 	float depth = max(VERTEX.z - view.z, 0.0);
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	vec4 far_view = view;
+#else
+	vec4 far_view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, past, 1.0);
+	far_view.xyz /= far_view.w;
+#endif
+	float foam_depth = max(VERTEX.z - far_view.z, 0.0);
 
 	float deep = clamp(depth / depth_fade, 0.0, 1.0);
 	vec3 col = mix(shallow_color, deep_color, deep);
@@ -119,7 +132,7 @@ void fragment() {
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), fresnel_power);
 	col = mix(col, fresnel_color, rim * fresnel_strength);
 
-	float shore = 1.0 - clamp(depth / foam_distance, 0.0, 1.0);
+	float shore = 1.0 - clamp(foam_depth / foam_distance, 0.0, 1.0);
 	float bands = step(0.55, fract(shore * foam_bands + TIME * foam_speed));
 	float foam = clamp(step(0.85, shore) + bands * smoothstep(0.0, 0.25, shore), 0.0, 1.0);
 	col = mix(col, foam_color, foam);
