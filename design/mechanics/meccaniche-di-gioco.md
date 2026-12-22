@@ -432,6 +432,8 @@ Il gioco non ha livelli né punti esperienza. Il protagonista cresce in quattro 
 
 ### I quattro assi di crescita
 
+Dal 22/12/2026 c'è un quinto asse, l'albero delle abilità senza livelli (D-057): vedi [piano-inventario-abilita-collezionabili.md](piano-inventario-abilita-collezionabili.md) §3.
+
 | Asse | Cosa cresce | Da dove viene | Quanto pesa |
 | --- | --- | --- | --- |
 | Ampiezza | Numero di Passage e di slot | Creature riportate | Molte opzioni, nessun numero più alto |

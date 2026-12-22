@@ -1,6 +1,6 @@
 # Piano: inventario, abilità e collezionabili
 
-22 dicembre 2026 · **Proposta**, decide Valerio (P-09 in `docs/DECISIONS.md`). Nessun codice è stato scritto.
+22 dicembre 2026 · **Approvato** da Valerio con l'albero senza livelli (D-057).
 
 Skill usate: `rpg`, `godot-inventory-system`, `map-systems` (metodo di scomposizione e dipendenze).
 
@@ -83,7 +83,7 @@ Chi fa quasi tutto riempie l'albero; chi tira dritto ne apre circa due terzi e d
 
 **Alternativa: esperienza e livelli.** Ogni scontro dà esperienza e ogni livello un punto. È la più familiare, ma riapre D-022, chiede di bilanciare le creature sui livelli e spinge a ripetere i combattimenti.
 
-**Cosa cambia rispetto alle decisioni:** D-022 (niente livelli) resta, ma l'albero è un quinto modo di crescere oltre a quelli elencati, quindi serve il sì di Valerio.
+**Rispetto a D-022:** niente livelli resta valido; l'albero è un quinto modo di crescere (D-057).
 
 ## 4. Collezionabili
 
@@ -147,7 +147,3 @@ Livelli, esperienza, peso, usura delle armi, estrazioni casuali di bottino, part
 | Troppi contenuti per uno sviluppatore | Prima solo l'assaggio della fase 4; il numero per terra si taglia da lì |
 | Collezionabili che distraggono dalla caccia | I premi sono soprattutto storia, aspetto e varietà; pochi punti abilità |
 | Somiglianza con altri giochi | La mensola e i margini sostituiscono il catalogo a percentuale |
-
-## 9. Cosa decidi tu
-
-Approvare il piano, con l'albero senza livelli (consigliato) oppure con esperienza e livelli, o indicare cosa cambiare.

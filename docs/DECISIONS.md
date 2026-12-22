@@ -58,6 +58,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-025 | 20/12/2026 | Nomi dei primi tre Passage: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio) | meccaniche §10 | Approvata |
 | D-037 | 20/12/2026 | Il Bestiario si arricchisce in più modi, non solo deducendo: osservazione, deduzione dagli appunti e anche la battaglia. Accettata l'idea di una riga che si scrive collegando appunti, come una via tra più | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-01, I-34, I-35 | Approvata |
 | D-038 | 20/12/2026 | Le creature mostrano un'ecologia osservabile (predatori, prede, territori), a costo solo di regole d'IA | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-08 | Approvata |
+| D-057 | 22/12/2026 | Inventario senza peso; albero delle abilità a quattro rami senza livelli né esperienza (si aggiunge agli assi di crescita di D-022); collezionabili in sette famiglie, fino a 57 per terra, numeri da confermare dopo il playtest di Stillmere | [piano](../design/mechanics/piano-inventario-abilita-collezionabili.md), scelta di Valerio sulla scheda di decisione | Approvata |
 
 ### Livelli
 
@@ -106,7 +107,6 @@ Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte
 | P-06 | Dopo ogni PR di una sessione che tocca il canone, aggiungere in `design/registry/entities.yaml` i fatti che compaiono in più documenti (nomi, numeri, luoghi) | Sessione coordinamento | COORDINATION.md §6 |
 | P-07 | Macrotrama: tre alternative senza Cancelleria (A Il Divoratore, B Due libri, C La cucitura). Valerio ha rifiutato il ruolo della Cancelleria il 21/12/2026 e ha chiesto di ripensarlo da zero o toglierlo. Consiglio della sessione trama: A con il finale di C | Sessione trama | [macrotrame-alternative.md](../design/narrative/macrotrame-alternative.md) |
 | P-08 | Oggetti rapidi e Sweep: sette domande sulle regole che il documento lascia aperte (laccio sulle creature grandi, febbre, scelta delle munizioni, freddo, numeri di bende e fumo). Il codice usa intanto la lettura più prudente | Sessione armi e oggetti | armi-oggetti-valuta.md §11, "Domande aperte dal codice" |
-| P-09 | Inventario senza peso, albero delle abilità a quattro rami senza livelli (quinto asse di crescita, tocca D-022) e collezionabili in sette famiglie, fino a 57 per terra | Sessione meccaniche | [piano-inventario-abilita-collezionabili.md](../design/mechanics/piano-inventario-abilita-collezionabili.md) §9 |
 
 ## Conflitti noti
 
