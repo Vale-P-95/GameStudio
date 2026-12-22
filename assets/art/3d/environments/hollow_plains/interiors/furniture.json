@@ -1,0 +1,1050 @@
+{
+ "anvil": {
+  "size": [
+   1.09,
+   0.91,
+   0.78
+  ],
+  "triangles": 480
+ },
+ "apothecary": {
+  "size": [
+   1.98,
+   2.49,
+   0.54
+  ],
+  "triangles": 4728
+ },
+ "armchair": {
+  "size": [
+   0.85,
+   1.13,
+   0.83
+  ],
+  "triangles": 2616
+ },
+ "bar": {
+  "size": [
+   2.25,
+   1.36,
+   2.05
+  ],
+  "triangles": 4402
+ },
+ "barrel_ramp": {
+  "size": [
+   1.58,
+   0.75,
+   0.7
+  ],
+  "triangles": 616
+ },
+ "barrel_water": {
+  "size": [
+   0.73,
+   0.8,
+   0.73
+  ],
+  "triangles": 156
+ },
+ "basket_logs": {
+  "size": [
+   0.64,
+   0.43,
+   0.65
+  ],
+  "triangles": 640
+ },
+ "basket_straw": {
+  "size": [
+   0.65,
+   0.48,
+   0.65
+  ],
+  "triangles": 2560
+ },
+ "basket_wool": {
+  "size": [
+   0.68,
+   0.48,
+   0.68
+  ],
+  "triangles": 1554
+ },
+ "bellows": {
+  "size": [
+   0.62,
+   1.77,
+   1.43
+  ],
+  "triangles": 1192
+ },
+ "bench": {
+  "size": [
+   1.6,
+   0.45,
+   0.32
+  ],
+  "triangles": 264
+ },
+ "big_jar": {
+  "size": [
+   0.73,
+   0.99,
+   0.72
+  ],
+  "triangles": 1952
+ },
+ "boot_bench": {
+  "size": [
+   1.21,
+   0.46,
+   0.42
+  ],
+  "triangles": 1640
+ },
+ "bottle_lattice": {
+  "size": [
+   1.89,
+   1.97,
+   0.41
+  ],
+  "triangles": 4654
+ },
+ "bread_oven": {
+  "size": [
+   2.29,
+   2.28,
+   2.56
+  ],
+  "triangles": 5036
+ },
+ "bread_rack": {
+  "size": [
+   1.02,
+   1.79,
+   0.49
+  ],
+  "triangles": 7616
+ },
+ "brick_hearth": {
+  "size": [
+   1.63,
+   2.9,
+   1.0
+  ],
+  "triangles": 7560
+ },
+ "bucket": {
+  "size": [
+   0.35,
+   0.43,
+   0.34
+  ],
+  "triangles": 264
+ },
+ "buried_jar": {
+  "size": [
+   1.07,
+   1.11,
+   1.09
+  ],
+  "triangles": 5028
+ },
+ "butcher_table": {
+  "size": [
+   1.38,
+   1.46,
+   0.78
+  ],
+  "triangles": 1570
+ },
+ "canopy_bed": {
+  "size": [
+   1.83,
+   2.44,
+   2.2
+  ],
+  "triangles": 9672
+ },
+ "cart_unfinished": {
+  "size": [
+   3.15,
+   1.34,
+   1.61
+  ],
+  "triangles": 3000
+ },
+ "cask": {
+  "size": [
+   0.73,
+   0.86,
+   0.91
+  ],
+  "triangles": 860
+ },
+ "cask_table": {
+  "size": [
+   1.41,
+   1.21,
+   1.41
+  ],
+  "triangles": 3524
+ },
+ "cauldron_stove": {
+  "size": [
+   1.05,
+   1.44,
+   1.15
+  ],
+  "triangles": 8988
+ },
+ "chair": {
+  "size": [
+   0.45,
+   1.21,
+   0.51
+  ],
+  "triangles": 968
+ },
+ "chandelier": {
+  "size": [
+   1.24,
+   0.97,
+   1.21
+  ],
+  "triangles": 2008
+ },
+ "chest_red": {
+  "size": [
+   0.96,
+   0.54,
+   0.59
+  ],
+  "triangles": 1520
+ },
+ "chest_teal": {
+  "size": [
+   1.06,
+   0.6,
+   0.64
+  ],
+  "triangles": 1520
+ },
+ "clay_rack": {
+  "size": [
+   1.55,
+   1.24,
+   0.7
+  ],
+  "triangles": 4312
+ },
+ "clay_table": {
+  "size": [
+   1.38,
+   1.02,
+   0.88
+  ],
+  "triangles": 1516
+ },
+ "cloth_pole": {
+  "size": [
+   1.8,
+   0.89,
+   0.16
+  ],
+  "triangles": 1948
+ },
+ "coal_bin": {
+  "size": [
+   0.89,
+   0.69,
+   0.8
+  ],
+  "triangles": 6528
+ },
+ "console_table": {
+  "size": [
+   1.15,
+   1.61,
+   0.41
+  ],
+  "triangles": 3575
+ },
+ "corner_bench": {
+  "size": [
+   1.92,
+   1.03,
+   1.71
+  ],
+  "triangles": 2920
+ },
+ "crate_apples": {
+  "size": [
+   0.65,
+   0.38,
+   0.5
+  ],
+  "triangles": 3756
+ },
+ "crate_empty": {
+  "size": [
+   0.63,
+   0.33,
+   0.45
+  ],
+  "triangles": 748
+ },
+ "desk": {
+  "size": [
+   1.25,
+   1.08,
+   0.6
+  ],
+  "triangles": 1484
+ },
+ "dough_trough": {
+  "size": [
+   1.31,
+   0.83,
+   0.55
+  ],
+  "triangles": 616
+ },
+ "drip_tray": {
+  "size": [
+   0.85,
+   0.14,
+   0.67
+  ],
+  "triangles": 1070
+ },
+ "drying_pole": {
+  "size": [
+   2.14,
+   2.78,
+   0.19
+  ],
+  "triangles": 3284
+ },
+ "dye_tub_indigo": {
+  "size": [
+   1.11,
+   1.08,
+   1.11
+  ],
+  "triangles": 1026
+ },
+ "dye_tub_madder": {
+  "size": [
+   1.11,
+   1.08,
+   1.11
+  ],
+  "triangles": 1026
+ },
+ "fabric_rack": {
+  "size": [
+   1.24,
+   1.91,
+   0.55
+  ],
+  "triangles": 3636
+ },
+ "fiddle": {
+  "size": [
+   0.2,
+   0.82,
+   0.15
+  ],
+  "triangles": 556
+ },
+ "fireplace_inn": {
+  "size": [
+   2.54,
+   3.0,
+   1.72
+  ],
+  "triangles": 9124
+ },
+ "fireplace_small": {
+  "size": [
+   1.45,
+   1.13,
+   0.98
+  ],
+  "triangles": 3948
+ },
+ "flour_chest": {
+  "size": [
+   1.01,
+   0.6,
+   0.77
+  ],
+  "triangles": 944
+ },
+ "folding_table": {
+  "size": [
+   1.75,
+   1.19,
+   0.7
+  ],
+  "triangles": 4588
+ },
+ "forge": {
+  "size": [
+   1.95,
+   4.1,
+   1.53
+  ],
+  "triangles": 15340
+ },
+ "grain_bin": {
+  "size": [
+   0.69,
+   1.12,
+   0.95
+  ],
+  "triangles": 612
+ },
+ "great_casks": {
+  "size": [
+   4.82,
+   1.27,
+   1.42
+  ],
+  "triangles": 6392
+ },
+ "grindstone": {
+  "size": [
+   0.76,
+   0.95,
+   1.04
+  ],
+  "triangles": 736
+ },
+ "hammock": {
+  "size": [
+   2.56,
+   1.48,
+   0.9
+  ],
+  "triangles": 3124
+ },
+ "handcart": {
+  "size": [
+   1.7,
+   0.61,
+   0.83
+  ],
+  "triangles": 2644
+ },
+ "herbal_counter": {
+  "size": [
+   2.08,
+   1.32,
+   0.9
+  ],
+  "triangles": 3581
+ },
+ "hoist": {
+  "size": [
+   2.4,
+   2.9,
+   2.21
+  ],
+  "triangles": 1804
+ },
+ "iron_stove": {
+  "size": [
+   0.66,
+   2.41,
+   0.71
+  ],
+  "triangles": 622
+ },
+ "joiner_bench": {
+  "size": [
+   2.22,
+   1.03,
+   0.95
+  ],
+  "triangles": 2724
+ },
+ "key_board": {
+  "size": [
+   0.9,
+   0.48,
+   0.08
+  ],
+  "triangles": 2668
+ },
+ "kick_wheel": {
+  "size": [
+   1.1,
+   0.91,
+   1.1
+  ],
+  "triangles": 1016
+ },
+ "kiln": {
+  "size": [
+   1.98,
+   2.18,
+   2.39
+  ],
+  "triangles": 5856
+ },
+ "kneading_table": {
+  "size": [
+   1.92,
+   0.98,
+   0.98
+  ],
+  "triangles": 3134
+ },
+ "ladder": {
+  "size": [
+   0.57,
+   2.61,
+   0.62
+  ],
+  "triangles": 412
+ },
+ "laundry_cart": {
+  "size": [
+   1.06,
+   1.05,
+   0.74
+  ],
+  "triangles": 4612
+ },
+ "linen_case": {
+  "size": [
+   1.13,
+   2.0,
+   0.56
+  ],
+  "triangles": 3948
+ },
+ "long_table": {
+  "size": [
+   2.41,
+   1.0,
+   1.68
+  ],
+  "triangles": 2634
+ },
+ "loom": {
+  "size": [
+   1.74,
+   1.76,
+   2.13
+  ],
+  "triangles": 2500
+ },
+ "lumber_rack": {
+  "size": [
+   1.71,
+   2.55,
+   0.51
+  ],
+  "triangles": 704
+ },
+ "mangle": {
+  "size": [
+   1.69,
+   1.21,
+   0.85
+  ],
+  "triangles": 3308
+ },
+ "meat_rail": {
+  "size": [
+   1.83,
+   0.74,
+   0.33
+  ],
+  "triangles": 5840
+ },
+ "mill": {
+  "size": [
+   1.46,
+   1.7,
+   1.78
+  ],
+  "triangles": 2864
+ },
+ "mushroom_logs": {
+  "size": [
+   1.4,
+   1.27,
+   0.79
+  ],
+  "triangles": 11040
+ },
+ "nightstand": {
+  "size": [
+   0.48,
+   0.95,
+   0.47
+  ],
+  "triangles": 354
+ },
+ "packs": {
+  "size": [
+   1.11,
+   0.83,
+   0.56
+  ],
+  "triangles": 3025
+ },
+ "paint_bucket": {
+  "size": [
+   0.72,
+   0.47,
+   0.67
+  ],
+  "triangles": 474
+ },
+ "peel": {
+  "size": [
+   0.34,
+   1.91,
+   0.34
+  ],
+  "triangles": 116
+ },
+ "pegs_cloaks": {
+  "size": [
+   0.8,
+   1.03,
+   0.19
+  ],
+  "triangles": 732
+ },
+ "pit_saw": {
+  "size": [
+   0.7,
+   1.69,
+   0.19
+  ],
+  "triangles": 100
+ },
+ "pot_iron": {
+  "size": [
+   0.38,
+   0.52,
+   0.38
+  ],
+  "triangles": 402
+ },
+ "proof_shelf": {
+  "size": [
+   1.45,
+   0.38,
+   0.44
+  ],
+  "triangles": 2388
+ },
+ "provisions_rack": {
+  "size": [
+   1.5,
+   0.77,
+   0.24
+  ],
+  "triangles": 4086
+ },
+ "rocking_chair": {
+  "size": [
+   0.62,
+   1.21,
+   1.15
+  ],
+  "triangles": 2572
+ },
+ "round_table": {
+  "size": [
+   1.2,
+   0.78,
+   1.2
+  ],
+  "triangles": 1440
+ },
+ "rug_oval": {
+  "size": [
+   2.41,
+   0.02,
+   1.55
+  ],
+  "triangles": 3280
+ },
+ "rug_plum": {
+  "size": [
+   3.16,
+   0.04,
+   2.0
+  ],
+  "triangles": 3554
+ },
+ "rug_round_green": {
+  "size": [
+   2.62,
+   0.02,
+   2.59
+  ],
+  "triangles": 3672
+ },
+ "rug_round_teal": {
+  "size": [
+   1.8,
+   0.02,
+   1.8
+  ],
+  "triangles": 2592
+ },
+ "sack_pile": {
+  "size": [
+   1.72,
+   1.27,
+   1.02
+  ],
+  "triangles": 5080
+ },
+ "scale_bench": {
+  "size": [
+   1.15,
+   0.96,
+   0.38
+  ],
+  "triangles": 1126
+ },
+ "scoop": {
+  "size": [
+   0.18,
+   0.13,
+   0.53
+  ],
+  "triangles": 464
+ },
+ "screen": {
+  "size": [
+   1.94,
+   1.63,
+   0.25
+  ],
+  "triangles": 4672
+ },
+ "seed_shelf": {
+  "size": [
+   1.72,
+   2.06,
+   0.55
+  ],
+  "triangles": 11490
+ },
+ "shaving_horse": {
+  "size": [
+   1.43,
+   0.96,
+   0.76
+  ],
+  "triangles": 828
+ },
+ "shelf_bottles": {
+  "size": [
+   1.41,
+   1.22,
+   0.25
+  ],
+  "triangles": 2964
+ },
+ "shelf_linen": {
+  "size": [
+   1.4,
+   0.46,
+   0.3
+  ],
+  "triangles": 2964
+ },
+ "shelf_pots": {
+  "size": [
+   1.75,
+   1.41,
+   0.35
+  ],
+  "triangles": 6876
+ },
+ "shelf_tavern": {
+  "size": [
+   1.71,
+   0.96,
+   0.27
+  ],
+  "triangles": 5912
+ },
+ "single_bed": {
+  "size": [
+   1.06,
+   1.0,
+   2.07
+  ],
+  "triangles": 1776
+ },
+ "skein_rack": {
+  "size": [
+   1.0,
+   1.58,
+   0.66
+  ],
+  "triangles": 11588
+ },
+ "slip_basin": {
+  "size": [
+   1.73,
+   1.38,
+   1.44
+  ],
+  "triangles": 2280
+ },
+ "smith_bench": {
+  "size": [
+   1.86,
+   1.08,
+   0.83
+  ],
+  "triangles": 1632
+ },
+ "spades": {
+  "size": [
+   0.88,
+   1.42,
+   0.4
+  ],
+  "triangles": 400
+ },
+ "spinning_wheel": {
+  "size": [
+   1.04,
+   1.28,
+   0.49
+  ],
+  "triangles": 1096
+ },
+ "spoke_barrel": {
+  "size": [
+   0.55,
+   1.04,
+   0.55
+  ],
+  "triangles": 492
+ },
+ "spring_basin": {
+  "size": [
+   1.72,
+   2.25,
+   1.83
+  ],
+  "triangles": 5854
+ },
+ "stairs": {
+  "size": [
+   2.74,
+   3.58,
+   1.0
+  ],
+  "triangles": 2932
+ },
+ "stick_stand": {
+  "size": [
+   0.4,
+   1.09,
+   0.35
+  ],
+  "triangles": 2732
+ },
+ "still": {
+  "size": [
+   1.74,
+   2.09,
+   0.95
+  ],
+  "triangles": 9766
+ },
+ "stone_flue": {
+  "size": [
+   0.96,
+   3.21,
+   0.76
+  ],
+  "triangles": 3624
+ },
+ "stone_table": {
+  "size": [
+   1.39,
+   1.04,
+   1.38
+  ],
+  "triangles": 2346
+ },
+ "stool": {
+  "size": [
+   0.38,
+   0.47,
+   0.38
+  ],
+  "triangles": 264
+ },
+ "stool_cushion": {
+  "size": [
+   0.44,
+   0.56,
+   0.42
+  ],
+  "triangles": 460
+ },
+ "straw_broom": {
+  "size": [
+   0.26,
+   0.46,
+   0.11
+  ],
+  "triangles": 1320
+ },
+ "straw_disc": {
+  "size": [
+   0.47,
+   0.47,
+   0.03
+  ],
+  "triangles": 792
+ },
+ "straw_ring": {
+  "size": [
+   0.42,
+   0.42,
+   0.11
+  ],
+  "triangles": 672
+ },
+ "table": {
+  "size": [
+   1.82,
+   0.81,
+   0.85
+  ],
+  "triangles": 528
+ },
+ "tapestry": {
+  "size": [
+   1.11,
+   0.93,
+   0.04
+  ],
+  "triangles": 1080
+ },
+ "tile_rack": {
+  "size": [
+   0.93,
+   0.96,
+   0.41
+  ],
+  "triangles": 1100
+ },
+ "tools_joiner": {
+  "size": [
+   1.57,
+   0.74,
+   0.13
+  ],
+  "triangles": 616
+ },
+ "tools_smith": {
+  "size": [
+   1.8,
+   0.61,
+   0.13
+  ],
+  "triangles": 994
+ },
+ "trapdoor": {
+  "size": [
+   1.18,
+   0.15,
+   1.17
+  ],
+  "triangles": 776
+ },
+ "trapdoor_open": {
+  "size": [
+   1.17,
+   1.45,
+   1.22
+  ],
+  "triangles": 890
+ },
+ "trestle": {
+  "size": [
+   0.7,
+   0.56,
+   0.5
+  ],
+  "triangles": 156
+ },
+ "trunk_brown": {
+  "size": [
+   1.23,
+   0.72,
+   0.69
+  ],
+  "triangles": 2934
+ },
+ "trunk_red": {
+  "size": [
+   1.13,
+   0.64,
+   0.62
+  ],
+  "triangles": 1986
+ },
+ "wall_lantern": {
+  "size": [
+   0.26,
+   0.58,
+   0.4
+  ],
+  "triangles": 286
+ },
+ "walled_arch": {
+  "size": [
+   1.77,
+   2.28,
+   0.65
+  ],
+  "triangles": 5218
+ },
+ "washstand": {
+  "size": [
+   0.86,
+   1.08,
+   0.56
+  ],
+  "triangles": 1184
+ },
+ "wheel_stand": {
+  "size": [
+   1.02,
+   1.57,
+   0.64
+  ],
+  "triangles": 1836
+ },
+ "wheelbarrow_clay": {
+  "size": [
+   2.14,
+   0.87,
+   0.74
+  ],
+  "triangles": 4004
+ }
+}
