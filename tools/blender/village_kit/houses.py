@@ -125,6 +125,24 @@ def courtyard_house(R):
     for x, y in ((-.45, YF-.35), (1.85, YF-.35), (-.6, -2.6), (3.1, .3)): merge(mb, pot(R, R.uniform(1., 1.4), R.random() < .6), x, y)
     log(mb, R, (2.4, YF-.7, -.05), (2.4, YF-.7, .42), .24, wob=.1); lantern(mb, R, 1.3, YF-.12, 1.5)
     return mb, [((-X, YB-t, -.4), (X, YB, 3.0)), ((-X, YF, -.4), (-X+t, YB-t, 3.0)), ((-X+t, YF, -.4), (.2, YF+.4, 1.7)), ((1.1, YF, -.4), (X, YF+.4, 1.7)), ((.2, YF+.1, -.4), (1.1, YF+.3, 1.5)), ((X-.35, YF, -.4), (X, YB-t, 1.45)), ((1.1, -2.0, -.2), (2.4, -.7, .6))]
+def barrel_vault(mb, R, r, z, y0, y1, nA, nY):
+    """Volta a botte di conci visti da sotto: filari lungo Y a giunti sfalsati, faccia smussata verso il centro."""
+    for i in range(nA):
+        a0, a1 = math.pi*i/nA, math.pi*(i+1)/nA; cut = [y0]+[y0+(y1-y0)*(k+(.5 if i % 2 else 0)+R.uniform(-.13, .13))/nY for k in range(0 if i % 2 else 1, nY)]+[y1]
+        for ya_, yb_ in zip(cut, cut[1:]):
+            if yb_-ya_ < .05: continue
+            dp = R.uniform(-.018, .025); q = R.uniform(.86, 1.10); rs = S_PAINT[R.choice((0, 3, 4, 7))]; vs, cs = [], []
+            for rr, ia, iy, c in ((r+.10, .0, .0, .30), (r+.0-dp, .04, .010, .66*q), (r-.045-dp, .13, .045, 1.0*q)):
+                b0, b1 = lerp(a0, a1, ia), lerp(a1, a0, ia)
+                for a, y in ((b0, ya_+iy), (b1, ya_+iy), (b1, yb_-iy), (b0, yb_-iy)): vs.append((rr*math.cos(a)*(1+R.uniform(-.004, .004)), y, z+rr*math.sin(a))); cs.append(c)
+            mb.add(vs, [(e*4+t, e*4+(t+1) % 4, e*4+4+(t+1) % 4, e*4+4+t) for e in (0, 1) for t in range(4)]+[(8, 9, 10, 11)], [uv(rs, .5+(.46 if t in (1, 2) else -.46)*g, .5+(.46 if t > 1 else -.46)*g) for g in (1, .96, .86) for t in range(4)], cs, smooth=False)
+def hang_lamp(mb, R, x, y, z, drop=.10, s=1.):
+    """Lampione di ferro a sei lati appeso a una catenella; z e' il punto d'attacco, ingombro circa 0,5 m sotto."""
+    log_iron(mb, R, (x, y, z), (x, y, z-drop-.06*s))
+    with put(mb, x, y, z-drop-.44*s):
+        with tint(mb, '#FFB04A'): lathe(mb, [(.095*s, .03*s, 1), (.135*s, .28*s, 1)], FIRE, n=6)
+        lathe(mb, [(0, -.03*s, .7), (.05*s, -.03*s, .8), (.12*s, .0, .9), (.12*s, .035*s, 1)], IRON, n=6); lathe(mb, [(.17*s, .27*s, .8), (.17*s, .295*s, 1), (.05*s, .37*s, 1), (.03*s, .41*s, 1), (0, .41*s, 1)], IRON, n=6)
+        if C.lod < 2: [log_iron(mb, R, (math.cos(a)*.105*s, math.sin(a)*.105*s, .03*s), (math.cos(a)*.145*s, math.sin(a)*.145*s, .29*s)) for a in (math.pi*k/3 for k in range(6))]
 def bridge_house(R):
     mb = MB(); a, b, Y = 1.55, 4.35, 1.6; H = 2.75; ya = 1.35; r, sp = 1.45, 1.05
     for sg in (-1, 1):
@@ -144,8 +162,10 @@ def bridge_house(R):
             for i in range(n):
                 an = 180*(i+.5)/n; ww = math.pi*(r+.12)/n
                 with put(mb, r*math.cos(math.radians(an)), 0, sp+r*math.sin(math.radians(an)), 0, 0, 90-an): stone(mb, R, -ww/2, 0, ww, .30, .20)
-    sheet(mb, lambda u, v: Vector((r*math.cos(math.pi*u), lerp(-ya, ya, v), sp+r*math.sin(math.pi*u))), L3(14, 9, 6), 2, PLASTER, (.62, .54, .46), lambda u, v: (tri_wave(u*3), .2+v*.6)); 
-    for sg in (-1, 1): p = [(sg*r, -ya, -.4), (sg*r, ya, -.4), (sg*r, ya, sp), (sg*r, -ya, sp)]; quad(mb, p if sg < 0 else p[::-1], PLASTER, (.6, .52, .44), [(0, 0), (1, 0), (1, .5), (0, .5)]); [log(mb, R, (sg*r, y, -.3), (sg*r, y, sp+.05), .12, wob=.08) for y in (-ya, ya)]
+    with tint(mb, '#F0DDB6'): barrel_vault(mb, R, r, sp, -ya-.10, ya+.10, L3(11, 9, 7), L3(5, 4, 2))
+    for sg in (-1, 1):
+        with put(mb, sg*(r+.06), ya if sg > 0 else -ya, 0, 90 if sg < 0 else -90): stone_wall(mb, R, 2*ya, sp+.08, row=(.22, .34), wd=(.34, .62))
+    hang_lamp(mb, R, 0, 0, sp+r-.04)
     wd = '#7A583C'
     for x, y, rz, w in ((-a, -ya, 0, 2*a), (a, ya, 180, 2*a)):
         with put(mb, x, y, 0, rz): timber_wall(mb, R, w, 1.55, top, '#EDAE6C', 4, (0, 3), wood=wd)
