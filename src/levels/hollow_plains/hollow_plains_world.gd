@@ -7,10 +7,13 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
+const TINT_PATH := DATA_DIR + "hollow_plains_tint.png"
+const ZONES_PATH := DATA_DIR + "hollow_plains_zones.png"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_DIRT := 1
 const LAYER_GRAVEL := 2
 const LAYER_PLOUGHED := 3
+const LAYER_STONE := 4
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5, 1.4]}
 
@@ -20,11 +23,15 @@ const GROUND_UV_SCALE := 0.09
 const GROUND_NORMAL_DEPTH := 0.35
 ## The painted straw is more orange than the palette (#D8B35A): this tint cools it.
 const STRAW_TINT := Color(0.93, 0.97, 1.0)
+## The slate of the other lands stands in for the pale flagstones until their own texture.
+const STONE_TINT := Color(1.5, 1.2, 0.86)
+const STONE_UV_SCALE := 0.16
 ## Painted ground above this blend (0-1) carries no grass.
 const GRASS_PAINT_LIMIT := 0.35
 
 var objects: ObjectPlacer
 var grass: GrassRing
+var zones: LandZones
 
 
 func _init() -> void:
@@ -45,6 +52,7 @@ func _terrain_layers() -> Array:
 		["dirt", Color("#B5683A")],
 		["gravel", Color("#8C8478")],
 		["mud", Color("#7A4A30")],
+		["slate", Color("#A89B86")],
 	]
 
 
@@ -55,18 +63,45 @@ func _make_terrain_assets() -> Terrain3DAssets:
 		asset.uv_scale = GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
 	assets.get_texture_asset(0).albedo_color = STRAW_TINT
+	assets.get_texture_asset(LAYER_STONE).albedo_color = STONE_TINT
+	assets.get_texture_asset(LAYER_STONE).uv_scale = STONE_UV_SCALE
 	return assets
 
 
-## The scattered dressing plus the thick grass that follows the camera.
+## The terrain with the colour of each zone multiplied over the painted ground.
+func _build_terrain() -> void:
+	super._build_terrain()
+	zones = LandZones.load_from(TINT_PATH, ZONES_PATH, layout.terrain_size())
+	if zones == null:
+		return
+	var tint := zones.ground_image()
+	var side := int(terrain.region_size)
+	var corner := int(layout.terrain_size()) / 2
+	for at: Vector2i in terrain.data.get_region_locations():
+		var from := at * side + Vector2i.ONE * corner
+		var region := terrain.data.get_region(at)
+		region.color_map = tint.get_region(Rect2i(from, Vector2i.ONE * side))
+	terrain.data.update_maps(Terrain3DRegion.TYPE_COLOR)
+
+
+## The scattered dressing, the thick grass that follows the camera and the far horizon.
 func _build_dressing() -> void:
-	super._build_dressing()
-	var spec: Dictionary = LandDressing.load_rules(dressing_path).get("grass_ring", {})
+	var rules := LandDressing.load_rules(dressing_path)
+	dressing = LandDressing.new()
+	dressing.name = "Dressing"
+	add_child(dressing)
+	dressing.build(rules, layout, layout.terrain_size(), height_at, zones)
+	if rules.has("horizon"):
+		var horizon := HorizonRing.new()
+		horizon.name = "Horizon"
+		horizon.setup(rules["horizon"], layout.terrain_size() * 0.5, height_at)
+		add_child(horizon)
+	var spec: Dictionary = rules.get("grass_ring", {})
 	if spec.is_empty():
 		return
 	grass = GrassRing.new()
 	grass.name = "GrassRing"
-	grass.setup(spec, height_at, _grows_grass)
+	grass.setup(spec, height_at, _grows_grass, zones)
 	add_child(grass)
 
 
@@ -116,6 +151,8 @@ func _paint_ground() -> void:
 		var band: Array = PAINTED_PATHS.get(paths[key]["kind"], [])
 		if not band.is_empty():
 			_paint_line(paths[key]["pts"], float(band[0]), float(band[1]), LAYER_DIRT)
+	for area: Dictionary in layout.data.get("paved", []):
+		_paint_area(area["poly"], LAYER_STONE)
 	terrain.data.update_maps(Terrain3DRegion.TYPE_CONTROL)
 
 
@@ -132,6 +169,22 @@ func _paint_line(points: Array, core: float, soft: float, layer: int) -> void:
 				var away := at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b))
 				if away < reach:
 					_paint_point(at, layer, 1.0 - smoothstep(core, reach, away))
+
+
+## Covers a polygon with one layer, over whatever was painted before.
+func _paint_area(points: Array, layer: int) -> void:
+	var shape := PackedVector2Array()
+	for point: Array in points:
+		shape.append(Vector2(float(point[0]), float(point[1])))
+	var box := Rect2(shape[0], Vector2.ZERO)
+	for point in shape:
+		box = box.expand(point)
+	var data := terrain.data
+	for x in range(ceili(box.position.x), floori(box.end.x) + 1):
+		for z in range(ceili(box.position.y), floori(box.end.y) + 1):
+			if Geometry2D.is_point_in_polygon(Vector2(x, z), shape):
+				data.set_control_blend(Vector3(x, 0.0, z), 0.0)
+				_paint_point(Vector2(x, z), layer, 1.0)
 
 
 func _paint_field(field: Dictionary) -> void:

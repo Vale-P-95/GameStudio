@@ -15,12 +15,16 @@ var _reach := 4
 var _cells: Dictionary[Vector2i, MultiMeshInstance3D] = {}
 var _center := Vector2i(1 << 20, 0)
 var _mesh: Mesh
+var _zones: LandZones
 
 
 ## `spec`: cell (m), reach (cells on each side), per_cell, scale, wind (colours, strength,
 ## height). `height_at` is a Callable(x, z) -> float; `allowed` a Callable(x, z) -> bool that
-## keeps the grass off roads and fields.
-func setup(spec: Dictionary, height_at: Callable, allowed: Callable) -> void:
+## keeps the grass off roads and fields. `zones`, when given, colours it like the ground.
+func setup(
+	spec: Dictionary, height_at: Callable, allowed: Callable, zones: LandZones = null
+) -> void:
+	_zones = zones
 	_spec = spec
 	_height_source = height_at
 	_allowed = allowed
@@ -66,6 +70,7 @@ func cell_count() -> int:
 func _new_holder() -> MultiMeshInstance3D:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_colors = _zones != null
 	multi.mesh = _mesh
 	multi.instance_count = int(_spec["per_cell"])
 	var holder := MultiMeshInstance3D.new()
@@ -93,5 +98,7 @@ func _fill(holder: MultiMeshInstance3D, cell: Vector2i) -> void:
 		var at := Vector3(x, _height_source.call(x, z), z) - origin
 		var basis := Basis(Vector3.UP, turn).scaled(Vector3(size, size, size))
 		holder.multimesh.set_instance_transform(count, Transform3D(basis, at))
+		if _zones != null:
+			holder.multimesh.set_instance_color(count, _zones.tint_at(x, z))
 		count += 1
 	holder.multimesh.visible_instance_count = count

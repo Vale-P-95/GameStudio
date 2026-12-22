@@ -54,7 +54,7 @@ Rispetta la regola del ritmo: un riposo prima del climax (6.6 è tensione ma sen
 | Terreno totale | 1.536 × 1.536 m (6 × 6 regioni da 256 m) | Come Stillmere e Cedar Deep: stessi strumenti, stesso budget di memoria |
 | Nucleo giocabile | circa 1,2 × 1,2 km | Un altopiano deve sembrare grande; il vuoto è il tema, ma a 4,5 m/s servono POI ogni 30 secondi |
 | Rilievo | piatto (±12 m), con un'unica gobba bassa a est (il "margine del cielo") e due letti di torrente secco | Orizzontale totale (art direction); il piano permette di vedere i POI da 300 m |
-| Percorso critico | 3.102 m, 7 tratti (misurato da `gen_layout.py`) | Ritmo da 60-75 minuti con i dialoghi |
+| Percorso critico | 3.112 m, 7 tratti (misurato da `gen_layout.py`) | Ritmo da 60-75 minuti con i dialoghi |
 | Distanza massima da un POI | 120 m (misurata: 91 m) | Un POI ogni 25-30 secondi |
 
 ### 2.2 Zone *[PROPOSTA di disposizione, coordinate indicative, X est, Z sud, acqua assente]*
@@ -124,13 +124,41 @@ Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/
 | Fonte unica di terreno, percorsi, POI, arene e oggetti | `gen_layout.py --install` scrive JSON e R16 in `src/levels/hollow_plains/data/` |
 | Scena del livello | `src/levels/hollow_plains/hollow_plains_world.tscn` |
 | Catalogo degli oggetti (misure, collisione, modello) | `data/hollow_plains_objects.json` |
+| Edifici in Blender | `src/levels/kit/kit_building.gd` (tre livelli di dettaglio, ombra leggera, collisione, ante sui cardini, pale) e `kit_library.gd` (modelli e contorno seppia sottile) |
+| Disposizione dei luoghi d'insieme | `design/levels/hollow-plains/gen_places.py`: si ferma con "pianta da correggere" se due edifici si toccano o uno finisce sulla strada |
 | Volumi provvisori | `hollow_plains_shapes.gd`. Quando arriva un modello rifinito si aggiunge `model` nel catalogo e il volume sparisce |
 | Erba fitta attorno alla telecamera, scatter e tinte | `data/hollow_plains_dressing.json` |
-| Schermate e prova di camminata | `tools/godot/hollow_plains_shots.tscn`, `tools/godot/hollow_plains_walk.tscn` (entra in tutti gli edifici) |
+| Schermate e prova di camminata | `tools/godot/hollow_plains_shots.tscn`, `tools/godot/hollow_plains_walk.tscn` (percorre strade, scale e archi e raggiunge ogni porta da tre lati) |
 
-Oggetti posati: 922, contro i circa 670 della sezione 9.5 (in più staccionate, vasi e massi). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
-**Ancora da fare:** edifici e prop rifiniti al posto dei volumi, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
+Oggetti posati: 1.663 (il blockout del mattino ne aveva 1.336). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
+**Ancora da fare:** alberi propri al posto degli ontani, lastricato e solchi di carro come strati del terreno, interni e cantine, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
 luci definitive e ciclo del giorno, misura dei fotogrammi sulla GTX 1660 Super, scena separata della Pancia.
+
+### 6.1 Luoghi d'insieme (22 dicembre 2026)
+Richiesta di Valerio: strutture coordinate, non edifici sparsi, "altrimenti il senso di vuoto non scompare del tutto". Regola usata: **gli edifici
+chiudono uno spazio**. Facciate, portici, muri e archi coprono almeno 200° attorno a ogni piazza (test automatico), le strade entrano da un varco
+e ogni spazio ha un centro (mercato, forno, aia, mastio). Concept: `assets/art/concept/environments/hollow-plains-insieme-*.jpg`.
+Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luoghi-insieme-2026-12-22.jpg`.
+
+| Luogo | Dove (X, Z) | Composizione | Funzione |
+| --- | --- | --- | --- |
+| Piazza del mercato | (-300, 78), Villaggio Abitato | Sala dei Capifamiglia su terrazza (+1 m) con scala, torre campanaria, mercato coperto, quercia, locanda, case a schiera, portici, arco | Scena 6.2, persone e commercio |
+| Cortile dei mestieri | (-338, 74), a ovest della piazza | Fucina, vasaio, falegname, carraio, tintoria, casa-torre, muro rialzato, arco d'ingresso; fuori dall'arco scuderia e bottaio | Bulgasari (patto), botteghe |
+| Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, granaio grande, pollaio, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
+| Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
+| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Tre gradoni da 2,5 m con muri e rampe, case nella collina, cortile di archi rotti, mastio di 12 × 12 × 22 m su un rialzo di 4,5 m | Luogo facoltativo, landmark visibile da lontano |
+
+**Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
+| Edificio | Sotto | Accesso |
+| --- | --- | --- |
+| Sala dei Capifamiglia | cantina | botola esterna sulla terrazza, a nord |
+| Locanda | cantina | botola sul fianco, ante modellate |
+| Casa-torre del cortile | cantina | dall'interno |
+| Granaio grande della fattoria | cantina | porta bassa sul fianco |
+| Mastio in rovina | sotterraneo | botola nella base visitabile, ante modellate |
+
+Attorno alle botole resta libero almeno 1,8 m. Prove: 42 porte su 42 raggiunte a piedi, nessun intoppo; 53 test dei livelli verdi.
+Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
 
 ## 7. Domande per Valerio, con proposta
 1. **Dimensioni:** 1,5 km di terreno e circa 1,2 km di nucleo? *Proposta sì: stessi strumenti, il vuoto si ottiene con la distanza tra i POI.*
@@ -152,20 +180,20 @@ luci definitive e ciclo del giorno, misura dei fotogrammi sulla GTX 1660 Super, 
 Richiesta di Valerio (22 dicembre): il livello non deve essere spoglio, con case, villaggi, castelli. Il tema resta il vuoto, ma "vuoto" significa
 **tracce di chi è andato via**, non terreno senza oggetti: ogni 30 secondi di cammino c'è un oggetto che racconta qualcosa. Le quantità sono proposte
 (*[PROPOSTA]*); le misure sono reali (1 unità = 1 m). Priorità: **P0** serve al blockout giocabile, **P1** slice completo, **P2** rifinitura.
-Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finché i moduli Blender sono pronti), ○ da fare.
+Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste, ○ da fare.
 
 ### 9.1 Edifici e strutture
 | Elemento | Misure | Quantità | Dove | Pri. | Stato |
 | --- | --- | --- | --- | --- | --- |
-| Casa contadina a porte aperte (tetto di zolle come nel concept, 2 varianti) | 7 × 5 × 4,5 m | 14 vuote + 8 abitate | Villaggio Vuoto, Villaggio Abitato | P0 | ◐ |
-| Granaio con cantina | 10 × 7 × 6 m | 3 | Cantina (6.4), campi | P0 | ◐ |
-| Fienile aperto | 12 × 8 × 6 m | 4 | campi, Pascolo | P1 | ○ |
-| Mulino a vento | base 6 m, altezza 14 m | 2 | Villaggio Abitato, cresta | P1 | ○ |
-| Casa dei capifamiglia (sala del consiglio, in pietra, a due piani) | 16 × 10 × 9 m | 1 | Villaggio Abitato | P0 | ○ |
+| Casa contadina a porte aperte (tetto di zolle come nel concept, 2 varianti) | 7 × 5 × 4,5 m | 14 vuote + 8 abitate | Villaggio Vuoto, Villaggio Abitato | P0 | ✓ |
+| Granaio con cantina | 10 × 7 × 6 m | 3 | Cantina (6.4), campi | P0 | ✓ |
+| Fienile aperto | 12 × 8 × 6 m | 4 | campi, Pascolo | P1 | ✓ |
+| Mulino a vento | base 6 m, altezza 14 m | 2 | Villaggio Abitato, cresta | P1 | ✓ |
+| Casa dei capifamiglia (sala del consiglio, in pietra, a due piani) | 16 × 10 × 9 m | 1 | Villaggio Abitato | P0 | ✓ |
 | Rifugio sulla strada (capanna) | 5 × 4 × 3,5 m | 3 | rifugio 6.8, Strada Est | P0 | ◐ |
 | Torre di guardia di legno | 3 × 3 × 10 m | 5 | Strada Est, margini | P1 | ○ |
 | Recinti e stalle | 10 × 10 m | 12 | villaggi, Pascolo | P1 | ○ |
-| Casa-torre in rovina (vedi 9.4) | torre 12 × 12 × 22 m + cortile 40 × 30 m | 1 | collina nord-ovest | P2 | ◐ |
+| Casa-torre in rovina (vedi 9.4) | torre 12 × 12 × 22 m + cortile 40 × 30 m | 1 | collina nord-ovest | P2 | ✓ |
 
 ### 9.2 Prop (arredo, tracce di vita, segni del vuoto)
 | Elemento | Misure | Quantità | Dove | Pri. | Stato |
@@ -175,7 +203,7 @@ Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finch
 | Albero di spine isolato | circa 7 m | 25 | pianura, bordi strada | P0 | ✓ (`hollow_plains_thorn_tree`) |
 | Telaio con navetta a metà | 2 × 1,5 × 1,8 m | 6 | case vuote | P1 | ○ |
 | Tavola con pane duro, pentole su focolari freddi | prop piccoli | 30 set | case vuote | P1 | ○ |
-| Staccionate e cancelli aperti | 3 m a modulo | 80 moduli | campi, case | P0 | ◐ |
+| Staccionate e cancelli aperti | 3 m a modulo | 80 moduli | campi, case | P0 | ✓ |
 | Spaventapasseri | 2,2 m | 12 | campi seminati | P1 | ○ |
 | Covoni e balle di paglia | 1,2 m | 120 | campi | P1 | ○ |
 | Aratro abbandonato, attrezzi | 2 m | 20 | campi | P2 | ○ |
@@ -184,16 +212,22 @@ Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finch
 | Altarini di strada con la campana (riferimento all'haetae) | 1,2 m | 6 | incroci | P2 | ○ |
 | Ossa di animali (scheletro di capra, di bue) | 1-2 m | 15 | strada est, torrente | P2 | ○ |
 
-### 9.3 Natura e scatter
-| Elemento | Quantità | Pri. | Stato |
-| --- | --- | --- | --- |
-| Erba alta (3 densità, vento) | 100.000 istanze, visibilità 150 m | P0 | ○ (shader vento dal thread effetti) |
-| Cespugli di spine e arbusti secchi | 3.000 | P1 | ○ |
-| Rocce e massi di campo (riuso di quelli esistenti in tinta siena) | 400 | P1 | ◐ |
-| Ceppi e tronchi caduti (riuso Cedar Deep, tinta secca) | 60 | P2 | ◐ |
-| Fiori selvatici, ciuffi di paglia | 5.000 | P2 | ○ |
-| Letto del torrente secco: ghiaia e massi tondi | 1 strip da 800 m | P1 | ○ |
-| Gobba del Margine del Cielo con pietre erette | 12 | P1 | ○ |
+### 9.3 Natura e scatter (fatto, da rifinire)
+Fonti: `gen_layout.py` (alberi, massi, tavolati, zone di colore) e `data/hollow_plains_dressing.json` (tutto il resto).
+
+| Elemento | Quantità | Stato |
+| --- | --- | --- |
+| Erba: secca, di prato, grano, pennacchi, canne del torrente | circa 100.000 ciuffi, più l'erba fitta attorno alla telecamera | ● |
+| Fiori a chiazze: cardi lungo le strade, papaveri nel grano, margherite e fiordalisi nei prati | circa 28.000 ciuffi | ● forma provvisoria |
+| Arbusti: brughiera, ginestre a gruppi, siepi di strada | circa 8.300 | ● forma provvisoria |
+| Alberi: 17 boschetti, 8 filari, sponde del torrente, attorno alle case | circa 330 (ontano in due tinte) | ◐ serve una specie propria |
+| Pietre piatte, ciottoli di strada, sassi di campo | circa 3.200 | ● |
+| Massi: torrente, pianura, frane ai piedi dei tavolati | circa 240 | ● |
+| Sei tavolati ai bordi della mappa e undici all'orizzonte (oltre il confine, non raggiungibili) | 17 | ● |
+
+**Zone di colore** (`hollow_plains_tint.png` per suolo ed erba, `hollow_plains_zones.png` per i pesi): prato verde lungo il torrente, attorno ai villaggi
+e nei boschetti; brughiera viola-salvia a nord-ovest; grano chiaro a sud; terra bruciata attorno all'Arena Aperta, dove passa Khodumodumo;
+gesso nella conca. Le strade e le piazze tengono il colore della terra.
 
 ### 9.4 Il castello: deciso da Valerio (22 dicembre 2026)
 Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha approvato la proposta: **nessun castello abitato**, due elementi al suo posto.
@@ -214,7 +248,7 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 | Margine del Cielo | pietre erette, gobba, nessun edificio (solo orizzonte) | 25 |
 | Torrente secco | ghiaia, massi, ossa, ponticello | 40 |
 | Collina NO | rovina del forte | 30 |
-| **Totale posati a mano** | | circa 670 oggetti, più lo scatter |
+| **Totale posati a mano** | | 670 previsti, 1.663 posati, più lo scatter |
 
 ### 9.6 Ordine di lavoro
 1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.
