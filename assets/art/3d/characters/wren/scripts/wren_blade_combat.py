@@ -13,12 +13,14 @@ with a spline: the motion keeps its speed through a key instead of stopping on
 every pose. Timings follow the attack data (windup, active, recovery).
 Poses were matched by eye to a Higgsfield reference video (AI_ASSET_LOG.md)."""
 
+import json
 import math
+import os
 import sys
 
 import bpy
 from bpy_extras import anim_utils
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 SRC, OUT = sys.argv[-2], sys.argv[-1]
 FPS = 60
@@ -32,7 +34,7 @@ THUMB_TIP = Vector((-0.056, 0.078, 0.018))
 # (player.tscn PoleSocket and Weapon.hero_roll_degrees).
 TILT = math.radians(28.0)
 # Blade to forearm, degrees. Inside this range the wrist bends 30 degrees at most.
-BLADE_OPEN = (30.0, 92.0)
+BLADE_OPEN = (22.0, 94.0)
 # The smallest finger closes tightest, following the slant of the handle.
 FINGER_CLOSE = {"index": 0.86, "middle": 0.95, "ring": 1.04, "pinky": 1.12}
 # The free hand: loose curl per finger and where its thumb rests.
@@ -132,11 +134,19 @@ def solve_limb(upper, lower, end, target, hint, rest_bend):
     l1 = (B[upper].tail_local - B[upper].head_local).length
     l2 = (B[end].head_local - B[lower].head_local).length
     reach = target - start
-    dist = max(min(reach.length, (l1 + l2) * 0.998), abs(l1 - l2) + 0.01)
+    # A hand right next to its shoulder would whip the whole arm around.
+    nearest = 0.55 * (l1 + l2) if "arm" in upper else abs(l1 - l2) + 0.01
+    dist = max(min(reach.length, (l1 + l2) * 0.998), nearest)
     way = reach.normalized()
     along = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
     out = math.sqrt(max(l1 * l1 - along * along, 0.0))
-    side = (hint - way * hint.dot(way)).normalized()
+    side = across(hint, way)
+    if "arm" in upper and side.length < 0.8 * hint.length:
+        # The arm points almost along the hint: lean the elbow outward and down
+        # instead, or it would flip from one frame to the next.
+        spare = vec(1.0 if upper.endswith(".L") else -1.0, -0.6, -0.5)
+        side += across(spare, way) * (0.8 * hint.length - side.length)
+    side.normalize()
     joint = start + way * along + side * out
     normal = way.cross(side)
     aim_in_plane(upper, joint - start, normal, rest_bend)
@@ -197,24 +207,118 @@ def fist(side, close=1.0):
 
 
 # --- Poses ---------------------------------------------------------------------------
-# A low, wide fencing guard: sword side back, free arm out for balance.
-GUARD = dict(
-    hip=(0.00, -0.215, -0.01),
-    yaw=-24.0,
-    twist=-10.0,
-    lean=18.0,
-    rh=(-0.20, -0.06, 0.32),
-    blade=(0.20, 0.46, 0.86),
-    lh=(0.42, 0.02, -0.04),
-    rf=(-0.17, 0.09, 0.30),
-    lf=(0.25, 0.09, -0.24),
-    rfy=-6.0,
-    lfy=52.0,
-    # Sword arm stretched at the target: 0 = the hand sits at `rh`, 1 = the arm
-    # is straight along `aim` from the shoulder.
-    ext=0.0,
-    aim=(0.0, 0.0, 1.0),
-)
+# The guard and the three cuts are traced from a reference video: the rig was fitted
+# to the joints of every frame (wren_blade_reference.json) and the sword direction was
+# read off the image. Here the reference frames are retimed to the game's windows.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_blade_reference.json")) as handle:
+    REFERENCE = json.load(handle)
+BLADE_MARKS = {int(k): Vector(v).normalized() for k, v in REFERENCE["blade"].items()}
+# Horizontal hip of the guard; the controller moves the body, not the clip.
+GUARD_HIP = (0.0, -0.02)
+
+
+def sword(frame):
+    """Blade direction at a reference frame, turning evenly between the marks."""
+    marks = sorted(BLADE_MARKS)
+    low = max([m for m in marks if m <= frame], default=marks[0])
+    high = min([m for m in marks if m >= frame], default=marks[-1])
+    if low == high:
+        return tuple(BLADE_MARKS[low])
+    return tuple(BLADE_MARKS[low].slerp(BLADE_MARKS[high], (frame - low) / (high - low)))
+
+
+def traced(frame):
+    """The pose of the reference at a (fractional) frame."""
+    low = int(math.floor(frame))
+    high = min(low + 1, len(REFERENCE["channels"]["yaw"]) - 1)
+    s = frame - low
+    out = {"ext": 0.0, "aim": (0.0, 0.0, 1.0), "blade": sword(frame)}
+    for name, values in REFERENCE["channels"].items():
+        a, b = values[low], values[high]
+        if isinstance(a, list):
+            out[name] = tuple(x + (y - x) * s for x, y in zip(a, b))
+        else:
+            out[name] = a + (b - a) * s
+    # The elbows are barely seen in the video: half way to the usual bend.
+    for name, usual in (("rhint", (-0.8, -0.7, -0.4)), ("lhint", (0.35, -1.0, -0.35))):
+        out[name] = tuple(u + (v - u) * 0.3 for u, v in zip(usual, out[name]))
+    return out
+
+
+def shifted(p, dx, dz):
+    """The same pose moved over the ground."""
+    out = dict(p)
+    for name in ("hip", "rf", "lf"):
+        out[name] = (p[name][0] + dx, p[name][1], p[name][2] + dz)
+    return out
+
+
+def centred(p):
+    return shifted(p, GUARD_HIP[0] - p["hip"][0], GUARD_HIP[1] - p["hip"][2])
+
+
+def mix(a, b, s):
+    out = {}
+    for name in a:
+        if isinstance(a[name], tuple):
+            out[name] = tuple(x + (y - x) * s for x, y in zip(a[name], b[name]))
+        else:
+            out[name] = a[name] + (b[name] - a[name]) * s
+    out["blade"] = tuple(Vector(a["blade"]).normalized().slerp(Vector(b["blade"]).normalized(), s))
+    return out
+
+
+def pchip(points, t):
+    """Monotone cubic through (time, value): the retiming never stops or runs back."""
+    x = [p[0] for p in points]
+    y = [p[1] for p in points]
+    slope = [(y[i + 1] - y[i]) / (x[i + 1] - x[i]) for i in range(len(x) - 1)]
+    tangent = [slope[0]] + [0.0 if a * b <= 0 else 2.0 * a * b / (a + b)
+                            for a, b in zip(slope, slope[1:])] + [slope[-1]]
+    i = 0
+    while i < len(x) - 2 and t > x[i + 1]:
+        i += 1
+    h = x[i + 1] - x[i]
+    s = min(max((t - x[i]) / h, 0.0), 1.0)
+    return (y[i] * (2 * s ** 3 - 3 * s * s + 1) + tangent[i] * h * (s ** 3 - 2 * s * s + s)
+            + y[i + 1] * (-2 * s ** 3 + 3 * s * s) + tangent[i + 1] * h * (s ** 3 - s * s))
+
+
+def smoothstep(s):
+    return s * s * (3.0 - 2.0 * s)
+
+
+GUARD = centred(traced(0.0))
+
+
+def cut(timing, back_to_guard, end, at_hit=None):
+    """Dense keys for one cut. `timing` maps game seconds to reference frames;
+    from `back_to_guard` on the pose eases to the guard until `end`. `at_hit` is
+    (seconds, direction): the sword at contact, where the video hides it."""
+    start = centred(traced(timing[0][1]))
+    finish = traced(pchip(timing, back_to_guard))
+    first = traced(timing[0][1])
+    keys = []
+    frames = round(end * FPS)
+    for f in range(frames + 1):
+        t = end * f / frames
+        ref = pchip(timing, min(t, back_to_guard))
+        now = traced(ref)
+        # Take out the travel of the reference but keep its weight shifts.
+        s = smoothstep(min(t / back_to_guard, 1.0))
+        travel_x = first["hip"][0] + (finish["hip"][0] - first["hip"][0]) * s
+        travel_z = first["hip"][2] + (finish["hip"][2] - first["hip"][2]) * s
+        now = shifted(now, GUARD_HIP[0] - travel_x, GUARD_HIP[1] - travel_z)
+        if at_hit:
+            weight = max(0.0, 1.0 - abs(t - at_hit[0]) / 0.05)
+            now["blade"] = tuple(Vector(now["blade"]).normalized().slerp(
+                Vector(at_hit[1]).normalized(), smoothstep(weight)))
+        if t > back_to_guard:
+            now = mix(now, GUARD, smoothstep((t - back_to_guard) / (end - back_to_guard)))
+        keys.append((t, now))
+    keys[0] = (0.0, start if timing[0][1] else GUARD)
+    keys[-1] = (end, GUARD)
+    return keys
 
 
 def pose(base=GUARD, **changes):
@@ -223,91 +327,14 @@ def pose(base=GUARD, **changes):
     return out
 
 
-# Cut 1: from high on the right, down across to the left, stepping in.
-C1_WIND = pose(
-    hip=(-0.09, -0.19, -0.14), yaw=-34.0, twist=-42.0, lean=-6.0,
-    rh=(-0.40, 0.34, -0.14), blade=(-0.25, 0.60, -0.76), lh=(0.22, 0.10, 0.44),
-    rf=(-0.17, 0.09, 0.22), lf=(0.24, 0.09, -0.24),
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C1_TOP = pose(
-    C1_WIND, hip=(-0.04, -0.12, -0.02), yaw=-18.0, twist=-24.0, lean=4.0,
-    rh=(-0.30, 0.42, 0.14), blade=(-0.30, 0.90, 0.30), rf=(-0.17, 0.20, 0.40),
-    ext=0.35, aim=(-0.45, 0.45, 0.77),
-)
-C1_HIT = pose(
-    hip=(0.02, -0.32, 0.24), yaw=18.0, twist=30.0, lean=36.0,
-    rh=(0.00, 0.00, 0.52), blade=(0.05, -0.14, 0.99), lh=(0.46, 0.06, -0.22),
-    rf=(-0.18, 0.09, 0.64), lf=(0.24, 0.09, -0.24), lfy=40.0, rfy=-10.0,
-    ext=1.0, aim=(0.02, -0.08, 1.0),
-)
-C1_THROUGH = pose(
-    C1_HIT, hip=(0.06, -0.33, 0.27), yaw=42.0, twist=40.0, lean=38.0,
-    rh=(0.30, -0.26, 0.28), blade=(0.88, -0.46, 0.10), lh=(0.30, 0.02, -0.40),
-    ext=0.85, aim=(0.42, -0.45, 0.78),
-)
-C1_REST = pose(
-    C1_THROUGH, hip=(0.04, -0.25, 0.22), yaw=36.0, twist=24.0, lean=20.0,
-    rh=(0.24, -0.20, 0.28), blade=(0.80, -0.35, 0.25),
-    ext=0.4, aim=(0.4, -0.45, 0.8),
-)
+def breathe(a):
+    hip, rh, lh = GUARD["hip"], GUARD["rh"], GUARD["lh"]
+    return pose(
+        hip=(hip[0], hip[1] - 0.016 * a, hip[2]), lean=GUARD["lean"] + 2.0 * a,
+        rh=(rh[0], rh[1] - 0.014 * a, rh[2]), lh=(lh[0], lh[1] - 0.03 * a, lh[2]),
+    )
 
-# Cut 2: the backhand returns from low left to high right, left foot stepping through.
-C2_COIL = pose(
-    C1_THROUGH, hip=(0.07, -0.29, 0.14), yaw=50.0, twist=36.0, lean=26.0,
-    rh=(0.32, -0.18, 0.14), blade=(0.70, -0.15, -0.68), lh=(0.34, -0.14, -0.12),
-    lf=(0.22, 0.18, 0.04), rf=(-0.17, 0.09, 0.40), lfy=20.0,
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C2_SWING = pose(
-    C2_COIL, hip=(0.02, -0.24, 0.20), yaw=22.0, twist=14.0, lean=18.0,
-    rh=(0.24, -0.02, 0.44), blade=(0.92, 0.00, 0.40), lh=(0.40, -0.08, -0.14),
-    lf=(0.22, 0.14, 0.22), rf=(-0.18, 0.09, 0.36),
-    ext=0.5, aim=(0.45, -0.2, 0.87),
-)
-C2_HIT = pose(
-    hip=(-0.03, -0.30, 0.22), yaw=-12.0, twist=-20.0, lean=27.0,
-    rh=(-0.10, 0.08, 0.54), blade=(-0.1, 0.02, 0.99), lh=(0.46, -0.02, -0.26),
-    rf=(-0.20, 0.09, 0.12), lf=(0.18, 0.09, 0.52), rfy=-30.0, lfy=10.0,
-    ext=1.0, aim=(-0.12, -0.02, 0.99),
-)
-C2_THROUGH = pose(
-    C2_HIT, hip=(-0.07, -0.28, 0.20), yaw=-44.0, twist=-36.0, lean=18.0,
-    rh=(-0.52, 0.20, 0.12), blade=(-0.94, 0.30, -0.18), lh=(0.34, 0.06, 0.34),
-    ext=0.85, aim=(-0.75, 0.15, 0.64),
-)
-C2_REST = pose(
-    C2_THROUGH, hip=(-0.05, -0.19, 0.12), yaw=-36.0, twist=-28.0, lean=6.0,
-    rh=(-0.46, 0.20, 0.06), blade=(-0.80, 0.45, -0.40),
-    ext=0.35, aim=(-0.75, 0.15, 0.64),
-)
 
-# Cut 3: a rising coil on the toes, then everything drops into a long lunge.
-C3_LIFT = pose(
-    hip=(-0.02, -0.07, -0.06), yaw=-16.0, twist=-18.0, lean=-18.0,
-    rh=(-0.16, 0.54, -0.12), blade=(0.00, 0.40, -0.92), lh=(0.26, 0.24, 0.40),
-    rf=(-0.16, 0.24, 0.24), lf=(0.22, 0.09, -0.18), rfy=-6.0, lfy=40.0,
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C3_TOP = pose(
-    C3_LIFT, hip=(-0.01, -0.05, 0.12), lean=-4.0,
-    rh=(-0.12, 0.55, 0.14), blade=(0.02, 0.98, 0.18), rf=(-0.17, 0.30, 0.54),
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C3_HIT = pose(
-    hip=(0.00, -0.38, 0.33), yaw=14.0, twist=14.0, lean=42.0,
-    rh=(-0.08, -0.02, 0.55), blade=(0.0, -0.16, 0.99), lh=(0.46, 0.16, -0.34),
-    rf=(-0.19, 0.09, 0.78), lf=(0.26, 0.09, -0.24), rfy=-4.0, lfy=60.0,
-    ext=1.0, aim=(-0.02, -0.1, 0.99),
-)
-C3_DEEP = pose(
-    C3_HIT, hip=(0.00, -0.40, 0.35), lean=48.0,
-    rh=(-0.08, -0.20, 0.50), blade=(0.04, -0.62, 0.78),
-    ext=0.95, aim=(-0.02, -0.42, 0.91),
-)
-
-# Back step: a real evasion. Crouch, throw the body back off both feet, land
-# low and skid, the blade always between Wren and the enemy.
 B_PUSH = pose(
     hip=(0.00, -0.31, 0.10), yaw=-8.0, lean=30.0, rh=(-0.16, -0.10, 0.40),
     blade=(0.20, 0.34, 0.92), lh=(0.40, -0.10, 0.22), rf=(-0.17, 0.09, 0.28),
@@ -327,24 +354,19 @@ B_LAND = pose(
 )
 
 
-def breathe(a):
-    return pose(
-        hip=(0.0, -0.215 - 0.016 * a, -0.01), lean=18.0 + 2.0 * a,
-        rh=(-0.20, -0.06 - 0.014 * a, 0.32), blade=(0.20, 0.46 - 0.04 * a, 0.86),
-        lh=(0.42, 0.02 - 0.03 * a, -0.04),
-    )
-
-
 # name: [(seconds, pose)], times matched to windup / active / recovery.
 CLIPS = {
     "Blade_Guard_Loop": [(0.0, GUARD), (0.5, breathe(0.5)), (1.0, breathe(1.0)),
                          (1.5, breathe(0.5)), (2.0, GUARD)],
-    "Blade_Cut1": [(0.0, GUARD), (0.085, C1_WIND), (0.13, C1_TOP), (0.18, C1_HIT),
-                   (0.245, C1_THROUGH), (0.32, C1_REST), (0.44, GUARD)],
-    "Blade_Cut2": [(0.0, C1_REST), (0.065, C2_COIL), (0.115, C2_SWING), (0.155, C2_HIT), (0.225, C2_THROUGH),
-                   (0.31, C2_REST), (0.44, GUARD)],
-    "Blade_Cut3": [(0.0, C2_REST), (0.08, C3_LIFT), (0.13, C3_TOP), (0.185, C3_HIT),
-                   (0.25, C3_DEEP), (0.33, C3_DEEP), (0.46, GUARD)],
+    # Overhead wind-up and diagonal cut (reference frames 0-39).
+    "Blade_Cut1": cut([(0.0, 10), (0.09, 17), (0.14, 23), (0.18, 28), (0.23, 31),
+                       (0.32, 36), (0.44, 39)], 0.34, 0.44, (0.18, (0.45, -0.15, 0.88))),
+    # Backhand to the sword side (frames 36-48).
+    "Blade_Cut2": cut([(0.0, 36), (0.065, 37.5), (0.115, 38.5), (0.155, 40), (0.225, 43),
+                       (0.31, 48)], 0.31, 0.44),
+    # Rise overhead and slam low into a wide squat (frames 48-66).
+    "Blade_Cut3": cut([(0.0, 48), (0.08, 54), (0.13, 57), (0.185, 60.5), (0.25, 63),
+                       (0.34, 66)], 0.34, 0.46),
     "Dodge_Back": [(0.0, GUARD), (0.055, B_PUSH), (0.14, B_AIR), (0.23, B_LAND), (0.34, GUARD)],
 }
 
@@ -373,6 +395,14 @@ def spline(keys, name, t):
     s2, s3 = s * s, s * s * s
     return (values[i] * (2 * s3 - 3 * s2 + 1) + m0 * (s3 - 2 * s2 + s)
             + values[i + 1] * (-2 * s3 + 3 * s2) + m1 * (s3 - s2))
+
+
+def around(hand, shoulder, out):
+    """Keep a hand that passes by its shoulder going round it, on the outer side."""
+    short = 0.36 - (hand - shoulder).length
+    if short > 0.0:
+        hand = hand + vec(out, 0.25, 0.35).normalized() * (short * short / 0.36 + short * 0.6)
+    return hand
 
 
 def apply(p, plan=None):
@@ -405,6 +435,7 @@ def apply(p, plan=None):
     shoulder = PB["DEF-upper_arm.R"].head.copy()
     stretched = shoulder + vec(*p["aim"]).normalized() * (ARM_LENGTH * 0.99 + GRIP_ALONG)
     grip = grip.lerp(stretched, min(max(p["ext"], 0.0), 1.0))
+    grip = around(grip, shoulder, -1.0)
     reach = (grip - shoulder).normalized()
     forearm = reach
     for _ in range(3):
@@ -416,18 +447,22 @@ def apply(p, plan=None):
             blade = forearm * math.cos(opening) + side * math.sin(opening)
         frame = hand_frame(blade, forearm)
         wrist = grip - frame.col[1] * GRIP_ALONG + frame.col[0] * GRIP_PALM
-        solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", wrist, vec(-0.8, -0.7, -0.4),
+        solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", wrist, vec(*p.get("rhint", (-0.8, -0.7, -0.4))),
                    vec(0.0, 0.0, -1.0))
         forearm = PB["DEF-forearm.R"].matrix.to_3x3().col[1].normalized()
+    # The wrist's resting side, read before the forearm takes its share of roll:
+    # the same forearm the roll of a plan is measured from.
+    neutral = neutral_side(forearm)
     frame = hand_frame(blade, forearm)
     roll_forearm(frame)
     place("DEF-hand.R", frame, PB["DEF-forearm.R"].tail.copy())
     fist("R")
     # Free left hand, for balance.
-    solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", chest + vec(*p["lh"]),
-               vec(0.35, -1.0, -0.35), vec(0.0, 0.0, -1.0))
+    free = around(chest + vec(*p["lh"]), PB["DEF-upper_arm.L"].head.copy(), 1.0)
+    solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", free,
+               vec(*p.get("lhint", (0.35, -1.0, -0.35))), vec(0.0, 0.0, -1.0))
     fist("L", 0.55)
-    return forearm, tip, grip + tip * BLADE_LENGTH - chest
+    return forearm, tip, grip + tip * BLADE_LENGTH - chest, neutral
 
 
 def roll_forearm(hand):
@@ -463,8 +498,7 @@ def plan_wrist(poses):
     inside what a wrist can do and never turns faster than ROLL_RATE."""
     seen = []
     for pose_now in poses:
-        forearm, blade, tip = apply(pose_now)
-        seen.append((forearm, blade, tip, neutral_side(forearm)))
+        seen.append(apply(pose_now))
     last = len(seen) - 1
     low, high = (math.radians(a) for a in BLADE_OPEN)
     rolls, weights, openings = [], [], []
@@ -520,6 +554,17 @@ def bake(name, keys):
                 q.negate()
             previous[n] = q
             data[n].append((f, q, pb.matrix_basis.to_translation()))
+    # The free arm carries no weapon: round off what the video made jumpy.
+    for n in ("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L"):
+        raw = [key[1].copy() for key in data[n]]
+        for f in range(1, frames):
+            spread = min(f, frames - f, 6)
+            total = [0.0] * 4
+            for k in range(-spread, spread + 1):
+                g = math.exp(-(k * k) / 12.0)
+                for c in range(4):
+                    total[c] += raw[f + k][c] * g
+            data[n][f] = (f, Quaternion(total).normalized(), data[n][f][2])
     action = bpy.data.actions.new(name)
     slot = action.slots.new(id_type="OBJECT", name="Rig")
     bag = anim_utils.action_ensure_channelbag_for_slot(action, slot)

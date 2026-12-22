@@ -54,3 +54,12 @@ Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e 
 | Barbe, gonne, tenda, monete, sacco, boccioli | passa 6 nel filmato in Godot (`production/qa/evidence/creature-pipeline/leprecauno-fate/*_clip_godot.jpg`, video in `creature-test/animazioni/` nella cartella condivisa) |
 
 Da fare: ripresa da vicino in un ambiente del gioco (il filmato attuale è su un terreno di prova); criterio 8, quando avranno un attacco vero nel gioco.
+
+### Guardia e tre colpi ricalcati da video (22/12/2026)
+
+Le pose di `Blade_Guard_Loop` e `Blade_Cut1/2/3` vengono da un video di riferimento: lo scheletro di Wren è stato adattato
+ai punti articolari di ogni fotogramma (`wren_blade_reference.json`, errore medio circa 6 px su 720p), la direzione della
+lama è stata segnata a mano sull'immagine, e `wren_blade_combat.py` ridistribuisce i fotogrammi sui tempi di gioco.
+Filo e limite del polso restano quelli approvati (il polso arriva a circa 40°). Non riprodotti: la lama dietro la schiena
+alla fine del primo colpo e l'affondo finale del video. Per la prossima arma lo script di adattamento va ripulito e
+messo nel repository.
