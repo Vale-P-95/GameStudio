@@ -44,3 +44,22 @@ func test_only_unlocked_actives_are_carried_and_survive_a_save() -> void:
 	assert_str(String(again.equipped[1])).is_equal("sweep")
 	assert_bool(again.is_unlocked(&"sweep")).is_true()
 	assert_float(again.flow_cost(&"sweep")).is_equal(25.0)
+
+
+func test_the_panel_learns_and_carries_a_skill() -> void:
+	var tree := SkillTree.new()
+	tree.on_creature_catalogued(&"kappa")
+	tree.on_creature_catalogued(&"kappa")
+	assert_int(tree.points).is_equal(1)
+	tree.earn(&"test", 9)
+	var panel: SkillPanel = auto_free(SkillPanel.new())
+	panel.setup(tree)
+	add_child(panel)
+	for id: StringName in [&"wide_parry", &"cheap_dodge", &"long_combo", &"steady_arm", &"sweep"]:
+		assert_bool(panel.learn(id)).is_true()
+	panel.cycle_slot(0)
+	assert_str(String(tree.equipped[0])).is_equal("sweep")
+	panel.cycle_slot(0)
+	assert_str(String(tree.equipped[0])).is_empty()
+	panel.refund()
+	assert_int(tree.available()).is_equal(10)
