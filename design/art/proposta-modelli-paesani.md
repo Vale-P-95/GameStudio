@@ -1,6 +1,6 @@
 # Proposta: modelli dei paesani
 
-Stato: **proposta** (22/12/2026), da approvare. Nessun credito speso. Il file è di competenza di Art direction: questa è la proposta, non una decisione.
+Stato: **approvata da Valerio il 22/12/2026** con 3 basi (circa 67 crediti). Tavole e basi le genera la sessione "Creare i modelli dei paesani"; rifinitura, varianti e scheletro in Blender li fa un thread dedicato.
 
 ## Cosa manca
 
@@ -49,10 +49,17 @@ Saldo letto il 22/12/2026: **217,62**. Gli ultimi 100 sono riservati ai concept,
 
 Le consiglio solo come **segnaposto** finché le basi non sono pronte: come modelli finali andrebbero contro la regola sui volti.
 
-## Prima di usare le animazioni
+## Scheletro: cosa serve per usare la libreria
 
-Nella prova di UAL2 i piedi scivolano nel passaggio da un'azione alla camminata ([ricerca-strumenti-github-2026-12.md](../../docs/tech/ricerca-strumenti-github-2026-12.md)). La correzione è in prova a parte.
+Riferimento: `assets/art/3d/characters/mannequin/char_mannequin_ual_v01.glb` (nodo armatura `Rig`). Il modo più sicuro è partire dalla sua armatura e adattarla alla base, non crearne una nuova.
 
-## Decisione richiesta
+1. **53 ossa, stessi nomi e stessa gerarchia:** `root` > `DEF-hips` > `DEF-spine.001`-`003` > `DEF-neck` > `DEF-head`; per lato (`.L`, `.R`) `DEF-shoulder`, `DEF-upper_arm`, `DEF-forearm`, `DEF-hand` e cinque dita da tre ossa (`DEF-f_index|f_middle|f_ring|f_pinky.01`-`03`, `DEF-thumb.01`-`03`); `DEF-thigh`, `DEF-shin`, `DEF-foot`, `DEF-toe`.
+2. **Posa di riposo a T con gli stessi orientamenti (roll compreso).** Le clip salvano rotazioni locali: un orientamento diverso torce gli arti. Le basi sono in posa ad A: si porta l'armatura sulla mesh, si fa il bind, poi si riporta tutto a T e la si applica come riposo senza cambiare i roll.
+3. **Unità e assi:** metri, piedi a quota 0, faccia verso +Z in glTF (`.L` sul lato +X), trasformazioni applicate. Nel manichino il bacino è a 0,92 m e l'osso della testa a 1,57 m.
+4. **Proporzioni diverse (soprattutto Pim, 1,34 m):** le tracce di posizione vanno tolte, tranne quella di `DEF-hips`, che va scalata sul rapporto di lunghezza delle gambe (o si usa il retargeting di Godot con `SkeletonProfileHumanoid`). La velocità di camminata si scala allo stesso modo, altrimenti i piedi scivolano.
+5. **UAL2:** ha nomi diversi (`pelvis`, `spine_01`, `thigh_l`, `ball_l`...). La mappa è in `prototypes/paesani-aggancio-piedi/prova.gd`; le 12 ossa finali `*_leaf` si scartano. Sulle 53 comuni, gerarchia e riposo coincidono (meno di 0,04°).
+6. **Gonna della donna:** pesi sulle cosce con verifica in camminata e in `Farm_PlantSeed`, per evitare compenetrazioni.
 
-Approvare le 3 basi (circa 67 crediti) e l'elenco delle 8 figure, oppure ridurre a Pim più una base adulta (circa 45 crediti, villaggio più ripetitivo).
+## Scivolamento dei piedi
+
+Nella prova di UAL2 i piedi scivolavano nel passaggio da un'azione alla camminata. Una partenza dedicata con piede agganciato (IK a due ossa) porta la strisciata da 77 a 4 cm nella scena di prova: codice e misure in `prototypes/paesani-aggancio-piedi/`. Va ancora portata nel gioco quando ci saranno i modelli.

@@ -3,15 +3,52 @@ JADE, VERM, CREAM, SLATE_, NATW, SNOW, STONE_ = '#3F7F5C', '#C4482E', '#E6D3AC',
 def up_n(f, u, v):
     a, b, c = f(u, v), f(min(1, u+.01), v)-f(max(0, u-.01), v), f(u, min(1, v+.01))-f(u, max(0, v-.01)); n = b.cross(c).normalized(); return a, (n if n.z > 0 else -n)
 def snow(mb, R, f, spots):
-    """Chiazze di neve che si scioglie su una falda f(u, v): bordo a lobi, spessore che muore verso l'orlo. spots: (u, v, larghezza u, larghezza v)."""
-    n, m = L3(34, 16, 7), L3(3, 2, 1)
-    for u0, v0, du, dv in [q for u0, v0, du, dv in spots for q in ((u0, v0, du*1.15, dv*.72), (u0+du*.9, v0-dv*.75, du*.42, dv*.34), (u0-du*.75, v0+dv*.80, du*.34, dv*.26))]:
-        sd = R.uniform(0, 90); vs, us, cs = [], [], []
-        for j in range(m+1):
-            for i in range(n):
-                a = 2*math.pi*i/n; t = j/m; k = t*(1+.45*n3((math.cos(a)*1.3, math.sin(a)*1.3, sd), 1.6)+.16*n3((math.cos(a)*3, math.sin(a)*3, sd+7), 2.2)); u, v = min(.995, max(.005, u0+du*k*math.cos(a))), min(.99, max(.0, v0+dv*k*math.sin(a)-(.10*dv*k if math.sin(a) < 0 else 0))); p, q = up_n(f, u, v); vs.append(p+q*(.075+.075*(1-t**2.5)-.055*(t == 1))); us.append(uv(PLASTER, tri_wave(p.x/2.3), tri_wave(p.y/2.3))); cs.append(.80 if t == 1 else 1.06)
-        F = [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(m) for i in range(n)]; a, b, c = (vs[n*m], vs[n*m+n//3], vs[n*m+2*n//3]); fl = (b-a).cross(c-a).z < 0
-        with tint(mb, SNOW): mb.add(vs, [g[::-1] for g in F] if not fl else F, us, cs)
+    """Neve sottile che resta sotto il colmo e sulle gronde: due fasce col bordo a lingue che segue le tegole, piu' avanzi sparsi nei giunti. spots serve solo a dire quanta (0 = niente)."""
+    if not spots: return
+    sd = R.uniform(0, 90); N = L3(64, 26, 9); m = L3(4, 2, 1); Lu = wide(f, .5); base = .085+.030*len(spots)
+    def band(dep, at, sg):                                                                       # dep(u) = larghezza in v, at = quota v di partenza, sg = verso
+        for i in range(N):
+            u0, u1 = i/N, (i+1)/N; d0, d1 = dep(u0), dep(u1)
+            if max(d0, d1) <= .012: continue
+            vs, us, cs = [], [], []
+            for u, d in ((u0, max(d0, .004)), (u1, max(d1, .004))):
+                for k in range(m+2):
+                    t = min(1, k/m); v = min(.995, max(.0, at+sg*d*t)); p, q = up_n(f, min(.995, max(.005, u)), v); h = (.050+.028*(1-t)) if k <= m else -.02; h = min(h, .02+d*1.2) if k <= m else h
+                    vs.append(p+q*(.052+h)); us.append(uv(PLASTER, tri_wave(p.x/2.3+p.y/3), tri_wave(p.z/1.7))); cs.append((1.10, 1.12, 1.16) if k < m else (.94, 1.0, 1.10) if k == m else (.62, .72, .86))
+            w = m+2; F = [(k, w+k, w+k+1, k+1) for k in range(m+1)]; a, b, c = vs[0], vs[w], vs[1]; ok = (b-a).cross(c-a).dot(up_n(f, (u0+u1)/2, max(.01, min(.99, at+sg*.01)))[1]) > 0
+            with tint(mb, SNOW): mb.add(vs, F if ok else [g[::-1] for g in F], us, cs, smooth=False)
+    n_ = lambda u, k, q: n3((u*Lu*k, q, sd), 1.)
+    band(lambda u: max(0, base*(.95+1.3*n_(u, .55, 0)+.55*n_(u, 2.6, 3))-.035), .99, -1)
+    band(lambda u: max(0, base*(.30+1.25*n_(u, .5, 7)+.45*n_(u, 2.4, 9))-.03), .012, 1)
+    for _ in range(L3(int(Lu*4), int(Lu*1.5), 0)):                                                # avanzi: strisce basse lungo i giunti
+        u, v = R.random()*.94+.03, R.choice((1-base*R.uniform(.9, 2.1), base*R.uniform(.5, 1.7))); du = R.uniform(.05, .20)/Lu; P_ = []
+        if n_(u, .55, 0) < -.15: continue
+        for du_, dv in ((-1, 0), (-.4, -.012), (.5, -.010), (1, .002), (.45, .016), (-.5, .014)): p, q = up_n(f, min(.99, max(.01, u+du*du_)), min(.99, max(.01, v+dv))); P_.append(p+q*.066)
+        fl = (P_[1]-P_[0]).cross(P_[3]-P_[0]).dot(up_n(f, u, v)[1]) < 0
+        with tint(mb, SNOW): mb.add(P_, [tuple(range(6))[::-1] if fl else tuple(range(6))], [uv(PLASTER, .5, .5)]*6, [(1.0, 1.05, 1.12)]*6, smooth=False)
+def weathered(fn, moss=1., walls=1.):
+    """Dopo la costruzione: muschio sulle facce di pietra rivolte in alto e nelle rientranze basse, colature, polvere e verde al piede sugli intonaci."""
+    def go(R):
+        out = fn(R); mb = out[0]; P0 = (PLASTER[0], PLASTER[1], PLASTER[0]+PLASTER[2], PLASTER[1]+PLASTER[3]); stone_ = [(q[0], q[1], q[0]+q[2], q[1]+q[3]) for q in S_PAINT]; inn = lambda u, q: q[0] <= u[0] <= q[2] and q[1] <= u[1] <= q[3]; seen = set(); green = {}
+        for f, us in zip(mb.f, mb.uv):
+            u = (sum(a[0] for a in us)/len(us), sum(a[1] for a in us)/len(us)); a, b, c = (Vector(mb.v[i]) for i in (f[0], f[1], f[2])); n = (b-a).cross(c-a)
+            if n.length < 1e-9: continue
+            n.normalize()
+            if moss and any(inn(u, q) for q in stone_):
+                m = sum((Vector(mb.v[i]) for i in f), Vector())/len(f)
+                if n.z < .15 or (m.z > 1.4 and moss < 1.1): continue
+                g = min(1, max(0, (n.z-.10)*1.2))*min(1, max(0, .22+1.5*n3(m, .9, 41)+.5*n3(m, 3.1, 43)))*moss
+                for i in f: green[i] = max(green.get(i, 0), min(.95, g))
+            elif walls and inn(u, P0) and abs(n.z) < .35:
+                for i in f:
+                    if i in seen: continue
+                    seen.add(i); p = Vector(mb.v[i]); s_ = p.x+p.y*1.31; c_ = mb.c[i]
+                    if min(c_) > 1.02 and max(c_)-min(c_) < .25: continue                                 # neve e luci restano pulite
+                    st = min(1, max(0, n3((s_*3.1, p.z*.22, 0), 1., 45)*1.9+.10)); bl = min(1, max(0, n3(p, .75, 47)*1.5+.15)); ft = max(0, 1-p.z/(.75+.5*n3((s_*1.3, 0, 0), 1., 49))) if p.z < 1.4 else 0
+                    k = walls; mb.c[i] = (c_[0]*(1-k*(.20*st+.10*bl+.30*ft)), c_[1]*(1-k*(.25*st+.13*bl+.20*ft)), c_[2]*(1-k*(.32*st+.20*bl+.44*ft)))
+        for i, g in green.items(): c_ = mb.c[i]; mb.c[i] = (lerp(c_[0], c_[0]*.60, g), lerp(c_[1], c_[1]*.80, g), lerp(c_[2], c_[2]*.26, g))
+        return out
+    return go
 def ridge_beam(mb, R, P_, r=.12, tip=.30, col='#7D6A55'):
     """Trave di colmo ricurva con le punte che si alzano."""
     with tint(mb, col):
@@ -116,7 +153,7 @@ def oven_mouth(mb, R, x, z, r=.42, st=STONE_):
     """Bocca di forno accesa: arco di conci chiari, brace e pani in cottura. Piano y = 0 del muro."""
     n = L3(10, 7, 5); P_ = [(-r, 0), (r, 0)]+[(r*math.cos(math.pi*i/n), .22+r*math.sin(math.pi*i/n)) for i in range(n+1)]
     with put(mb, x, 0, z):
-        with tint(mb, '#F0A048'): mb.add([(a, -.045, b) for a, b in P_], [tuple(range(len(P_)))], [uv(FIRE, .15+.6*b/(r+.22), .5) for a, b in P_], [1.]*len(P_), smooth=False)
+        with tint(mb, '#F0A048'): mb.add([(a, -.045, b) for a, b in P_]+[(0, -.045, .12)], [(q, (q+1) % len(P_), len(P_)) for q in range(len(P_))], [uv(FIRE, .15+.6*b/(r+.22), .5) for a, b in P_]+[uv(FIRE, .3, .5)], [(.95, .55, .30)]*len(P_)+[(1.5, 1.3, .9)], smooth=False); coal_bed(mb, R, 0, -.07, .0, r*.9, .07, .13)
         with tint(mb, st):
             k = L3(9, 7, 5)
             for i in range(k): a = math.pi*(i+.5)/k; chunk(mb, R, (math.cos(a)*(r+.13), -.10, .22+math.sin(a)*(r+.13)), (.27, .24, .27), False, C.lod == 0)
@@ -125,7 +162,7 @@ def oven_mouth(mb, R, x, z, r=.42, st=STONE_):
         heap(mb, R, 0, -.14, .0, r*1.2, .12, '#C98442', 4, .10)
 def mountain_bakery(R):
     """Il forno: volume d'argilla rossa, bocche accese sul fianco e sul fronte, tenda a strisce, bancone di pani."""
-    mb = MB(); X, Y, H = 2.35, 1.75, 2.35; clay = '#C9583A'; clay_box(mb, R, -X, X, -Y, Y, -.4, H, clay, cap=False, p=16); rise = 1.45; top = H
+    mb = MB(); X, Y, H = 2.35, 1.75, 2.35; clay = '#D0603A'; clay_box(mb, R, -X, X, -Y, Y, -.4, H, clay, cap=False, p=16); rise = 1.45; top = H
     swept_gable(mb, R, -X-.60, X+.55, Y+.62, top-.40, top+rise+.10, spots=((.22, .60, .15, .24), (.42, .22, .14, .16), (.80, .72, .10, .14)), sag=.24)
     for x, rz in ((-X+.03, -90), (X-.03, 90)):
         with put(mb, x, 0, top, rz):
@@ -355,3 +392,4 @@ def in_stone(fn, a=('#D6CCB6', '#C2BAA6', '#E2D9C2')):
     return go
 VALES = {"mountain_house_green": mountain_house_green, "mountain_house_red": mountain_house_red, "mountain_bakery": mountain_bakery, "mountain_corner_shop": mountain_corner_shop, "mountain_teahouse": mountain_teahouse, "mountain_pavilion": mountain_pavilion, "mountain_gatehouse": mountain_gatehouse, "mountain_house_balcony": mountain_house_balcony, "mountain_covered_bridge": mountain_covered_bridge, "mountain_bridge_pillar": mountain_pillar, "mountain_bridge_arc": mountain_bridge_arc, "mountain_banners": mountain_banners, "mountain_paving_a": paving(3), "mountain_paving_b": paving(8), "mountain_irises": mountain_irises,
          **{f"mountain_retain_300_{n_}": in_stone(wall_dry(3.0, k_, q_)) for n_, k_, q_ in (('straight', 'straight', 0), ('b', 'straight', 1), ('c', 'straight', 2), ('half', 'half', 0), ('corner', 'corner', 0), ('end', 'end', 0))}, "mountain_retain_120_straight": in_stone(wall_dry(1.2, 'straight', 0)), "mountain_retain_120_b": in_stone(wall_dry(1.2, 'straight', 1)), "mountain_stairs": in_stone(lambda R: _stairs_worn(R, 2.6)), "mountain_stairs_curve": in_stone(stairs_curve(1)), "mountain_stairs_curve_m": in_stone(stairs_curve(-1))}
+VALES = {n_: weathered(f_, moss=1.6 if "retain" in n_ or "pillar" in n_ else 1.25 if "stairs" in n_ else 1.0, walls=0 if "paving" in n_ else 1.) if n_ not in ("mountain_irises", "mountain_banners") else f_ for n_, f_ in VALES.items()}
