@@ -1,7 +1,9 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/interior_glow.gdshader" id="1_glow"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/interiors/interior_wear_noise.png" id="2_noise"]
 
 [resource]
 resource_name = "M_HP_InteriorGlow"
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(1.15, 1.15, 1.15, 1)
+shader = ExtResource("1_glow")
+shader_parameter/flow_noise = ExtResource("2_noise")

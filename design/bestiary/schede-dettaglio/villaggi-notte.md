@@ -146,7 +146,7 @@ Palette per ambiente (ipotesi mie, vedi Note):
 | "He cannot vanish while you look at him." | seen | Osservare: tenere lo sguardo fino al banco | Ascoltare: il contadino che si voltò un attimo |
 | "He never lies. He lets you misunderstand." | heard | Ascoltare: la storia del nastro rosso | Dedurre: un campo intero con un nastro su ogni pianta |
 
-**Note.** Non ha una terra assegnata: è itinerante. La cassettiera e i bottoni fatti di monete sono nostra invenzione; la scarpa sola viene da un'etimologia popolare del nome. L'oro è il suo carattere, non una seconda valuta (D-021). Niente costume verde e niente parodia (D-014). Ruolo in `design/mechanics/creature-di-contorno.md`.
+**Note.** Non ha una terra assegnata: è itinerante. La cassettiera e i bottoni fatti di monete sono nostra invenzione; la scarpa sola viene da un'etimologia popolare del nome. L'oro è il suo carattere, non una seconda valuta (D-021). Niente costume verde e niente parodia (D-014). Cinque versioni modellate, da alternare per non ripetersi: `leprecauno`, `leprecauno_panciuto`, `leprecauno_anziano`, `leprecauno_fiera`, `leprecauno_cenciaio` in `assets/art/creatures/`. Ruolo in `design/mechanics/creature-di-contorno.md`.
 
 ---
 

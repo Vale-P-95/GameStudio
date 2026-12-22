@@ -76,8 +76,10 @@ static func paper_box(kind: StringName) -> StyleBoxTexture:
 	box.texture_margin_top = margins.y
 	box.texture_margin_right = margins.z
 	box.texture_margin_bottom = margins.w
-	box.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
-	box.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	# Tiles meet in a visible join on the wide dialogue sheet: stretch it instead.
+	if kind != &"sheet":
+		box.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+		box.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
 	return box
 
 

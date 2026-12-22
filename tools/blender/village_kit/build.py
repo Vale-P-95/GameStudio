@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(f"{HERE}/../hollow_plains_house_kit.py").read()
 exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), globals())
 exec(compile(_src[_src.index("import struct\ndef patch"):_src.index("from PIL import Image as PI")], "patch", "exec"), globals())
-for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "tales.py", "base.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "tales.py", "base.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 ONLY = [a for a in sys.argv[3:] if not a.startswith("--")]
 os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); sc = bpy.context.scene
 from PIL import Image as PI
@@ -23,11 +23,14 @@ for im in list(bpy.data.images):
 def check(me):
     bad = sum(p.area < 1e-9 for p in me.polygons); uvs = me.uv_layers[0].data; out = sum(not (-.001 <= q.uv.x <= 1.001 and -.001 <= q.uv.y <= 1.001) for q in uvs); used = set(i for p in me.polygons for i in p.vertices); nan = sum(any(c != c for c in v.co) for v in me.vertices); return [bad, out, len(me.vertices)-len(used), nan]
 stats = {}; tri = lambda me: sum(len(p.vertices)-2 for p in me.polygons)
+def is_lit(me):
+    """Vero se qualche faccia usa la cella accesa dell'atlante: solo quei pezzi leggono la mappa di emissione."""
+    u = [q.uv for q in me.uv_layers[0].data]; return any(LITC[0] <= q.x <= LITC[0]+LITC[2] and LITC[1] <= q.y <= LITC[1]+LITC[3] for q in u)
 def export(o, path, imgs=True):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_vertex_color='ACTIVE', export_yup=True, export_animations=False)
-    if imgs: patch(path, "hp_village_kit"); surface_maps(path); fix_uri(path)
-def surface_maps(path):
+    if imgs: patch(path, "hp_village_kit"); surface_maps(path, is_lit(o.data)); fix_uri(path)
+def surface_maps(path, lit=False):
     """Collega al materiale dell'atlante il rilievo pulito e la mappa ORM di Material Maker (occlusione, rugosita', metallo)."""
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
     for im in j["images"]: im["uri"] = im["uri"].replace("hp_house_kit/hp_house_kit_normal.png", "hp_village_kit/hp_village_kit_relief.png"); im["name"] = im["uri"].split("/")[-1][:-4]
@@ -36,6 +39,7 @@ def surface_maps(path):
         k = next((i for i, im in enumerate(j["images"]) if "orm" in im["uri"]), None)
         if k is None: j["images"].append({"mimeType": "image/png", "name": "hp_house_kit_orm", "uri": "../hp_house_kit/hp_house_kit_orm.png"}); j["textures"].append({"sampler": 0, "source": len(j["images"])-1}); k = len(j["textures"])-1
         m["normalTexture"]["scale"] = 1.; m["occlusionTexture"] = {"index": k, "strength": .6}; m["pbrMetallicRoughness"].update(metallicRoughnessTexture={"index": k}, metallicFactor=1., roughnessFactor=1.)
+        if lit: j["images"].append({"mimeType": "image/png", "name": "hp_village_kit_glow", "uri": "../hp_village_kit/hp_village_kit_glow.png"}); j["textures"].append({"sampler": 0, "source": len(j["images"])-1}); m.update(emissiveTexture={"index": len(j["textures"])-1}, emissiveFactor=[1, 1, 1], extensions={**m.get("extensions", {}), "KHR_materials_emissive_strength": {"emissiveStrength": 1.5}}); j["extensionsUsed"] = sorted({*j.get("extensionsUsed", []), "KHR_materials_emissive_strength"})
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
 LAND = {"marsh": "stillmere", "forest": "cedar_deep", "mountain": "eight_vales", "coast": "narrows"}
 def land(v): return LAND.get(v.split("_")[0], "hollow_plains")
@@ -45,7 +49,7 @@ def fix_uri(path):
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
     for im in j["images"]: im["uri"] = "../../hollow_plains/" + im["uri"][3:]
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
-ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS}
+ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH}
 LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'joinery', 'tithe_barn', *(k for k in LINKS if k.startswith('row_'))) if k not in ('market_hall', 'house_bridge')}   # edifici con oggetti ai muri
 for i, (v, fn) in enumerate(ALL.items()):
     if ONLY and v not in ONLY: continue

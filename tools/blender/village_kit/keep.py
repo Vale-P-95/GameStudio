@@ -99,6 +99,19 @@ def blob(mb, R, x, z, w, h, col='#D8C6A0', y=-.15):
         vs = [(x, y-.02, z)]+[(a, y-.015*n3((a, b, 0), 2.), b) for a, b in O]+[(x+(a-x)*1.03, y+.09, z+(b-z)*1.03) for a, b in O]; mb.add(vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+i, 1+n+i, 1+n+(i+1) % n, 1+(i+1) % n) for i in range(n)], [uv(PLASTER, tri_wave(p[0]/2.4), tri_wave(p[2]/2.4)) for p in vs], [1.]+[tuple(.95*q for q in weather(mb.M @ Vector(p))) for p in vs[1:n+1]]+[.42]*n)
 def moss_lump(mb, R, x, y, z, w=.34):
     with tint(mb, R.choice(('#7E9A4A', '#90A552', '#6B8A40'))): [chunk(mb, R, (x+R.gauss(0, w*.8), y+R.uniform(-.04, .08), z), (w*R.uniform(.4, .9), w*R.uniform(.4, .8), w*R.uniform(.22, .4)), rot=False, fine=False) for _ in range(L3(3, 1, 1))]
+def crag_tree(mb, R, x, y, z):
+    """Alberello storto cresciuto nel muro: tronco piegato dal vento, radici che scendono sulle pietre, chioma piatta a palchi."""
+    P_ = [Vector((x, y, z-.3)), Vector((x-.25, y-.05, z+.8)), Vector((x+.20, y, z+1.7)), Vector((x+.95, y+.05, z+2.4)), Vector((x+1.25, y, z+3.3))]; W_ = (.26, .20, .17, .13, .07); bark = '#7A5F48'
+    with tint(mb, bark):
+        for a, b, p, q in zip(P_, P_[1:], W_, W_[1:]): log(mb, R, a, b, p, q, wob=.10, seg=2, ends=(0, 0))
+        for dx, dy, dz in ((-.9, -.55, -1.0), (.5, -.75, -1.3), (1.1, .1, -.5), (-.4, .7, -.4)): log(mb, R, P_[0]+Vector((0, 0, .45)), P_[0]+Vector((dx, dy, .3+dz*.6)), .11, .04, wob=.16, seg=3, ends=(0, 0))
+        T_ = []
+        for i, (dx, dy, dz, k) in enumerate(((-1.5, .2, .5, 1), (-1.9, -.3, 1.2, 2), (1.5, .3, .1, 2), (2.1, -.2, .5, 3), (.7, .4, .8, 4), (-.7, -.2, .8, 4), (.9, -.8, .3, 3), (-.6, .9, .7, 3))): q = P_[k]+Vector((dx, dy, dz)); log(mb, R, P_[k], q, .075, .025, wob=.18, seg=3, ends=(0, 0)); T_.append(q)
+    for q in T_:
+        w = R.uniform(.75, 1.05)
+        for _ in range(L3(120, 60, 16)):
+            a, d = R.uniform(0, 6.283), R.random()**.55; p = q+Vector((math.cos(a)*d*w, math.sin(a)*d*w*.85, .22*(1-d*d)*R.uniform(-.6, 1.6)))
+            ivy_leaf(mb, R, p, (math.cos(a)*.6+R.gauss(0, .3), math.sin(a)*.6+R.gauss(0, .3), .8), R.uniform(.17, .30), R.choice(('#7E8F3E', '#97A24A', '#6A7E38', '#B3AC54')))
 def castle_keep(R):
     """Cornici, cantonali e portale usano gli stessi conci sbozzati dei muri."""
     global stone
@@ -106,7 +119,7 @@ def castle_keep(R):
     try: return castle_keep_(R)
     finally: stone = old
 def castle_keep_(R):
-    """Mastio 12 x 12 m, alto 22 al coronamento e 27 in cima alla torretta: spigolo anteriore destro crollato, tre solai sfondati, botola per il sotterraneo."""
+    """Mastio 12 x 12 m, alto 22 al coronamento: alberello storto in cima, spigolo anteriore destro crollato, tre solai sfondati, botola per il sotterraneo."""
     mb = MB(); A, H, t = 6., 22., 1.5; g, lt = '#DCC497', '#EFDDB4'; FL = (5.6, 10.8, 16.0)
     PR = {1: ((-1, .3), (1.0, .9), (2.0, 2.6), (3.6, 4.7), (5.0, 5.9), (6.6, 7.1), (8.8, 7.7), (11.5, 8.0), (12.9, 8.5), (16.4, 8.7), (17.6, 9.5), (20., 9.6), (22.3, 10.1)), 2: ((-1, .3), (1.6, .9), (3.4, 1.4), (4.6, 3.1), (7.2, 3.6), (8.4, 5.1), (10.6, 5.4), (12.2, 6.9), (15.2, 7.1), (16.8, 8.3), (19.4, 8.5), (22.3, 9.3))}
     def cut(b, s_):                                                                               # quanto manca dallo spigolo: grandi morsi, poi denti irregolari
@@ -156,17 +169,18 @@ def castle_keep_(R):
         for y in (-.35, .35, 1.05): 
             with put(mb, 0, y, .06, 0, -90): stone(mb, R, -1.15, -.34, 2.3, .68, .05)
     # torretta della scala sull'angolo dietro a sinistra
-    tx, ty, r, HT = -A+.35, A-.35, 1.75, 24.3
+    tx, ty, r, HT = -A+.35, A-.35, 1.75, 21.2
     with put(mb, tx, ty, 0):
         with tint(mb, '#8C8070'): drum(mb, R, r, -.6, HT, r*.96)
         with tint(mb, g): drum_stones(mb, R, r*1.0, -.6, HT, .13, row=(.28, .58), wd=(.45, 1.15), r1=r*.965)
         with tint(mb, lt): 
-            for z in (*FL, H-.4, HT-.05): drum_stones(mb, R, r*1.05, z-.14, z+.16, .20, row=(.29, .30), wd=(.7, 1.0))
-        for a, z in ((135, 4.2), (160, 9.3), (110, 14.2), (150, 19.3), (270, 22.7), (330, 22.7)):
+            for z in (*FL,): drum_stones(mb, R, r*1.05, z-.14, z+.16, .20, row=(.29, .30), wd=(.7, 1.0))
+        for a, z in ((135, 4.2), (160, 9.3), (110, 14.2), (150, 19.0)):
             with on_drum(mb, r+.09, a, z): grate(mb, R, .22, .9)
-        roof_face(mb, R, lambda u, v: (lambda a: Vector((lerp(r+.42, .5, v)*math.cos(a), lerp(r+.42, .5, v)*math.sin(a), HT-.05+2.5*v+.10*math.sin(a*3))))(math.radians(lerp(75, 330, u))), 'slate', '#7E7A92', su=.46, sv=.40, curved=2, T=.12)
-        with tint(mb, OAK):
-            for a in range(75, 435, 40): a_ = math.radians(a); log(mb, R, (r*math.cos(a_), r*math.sin(a_), HT), (.12*math.cos(a_), .12*math.sin(a_), HT+(2.95 if a < 330 else 2.7)), .085, .06, wob=.12, seg=2)
+        with tint(mb, g):                                                                          # testa crollata: conci scalati, senza tetto
+            for i in range(L3(22, 14, 8)): a = 2*math.pi*i/L3(22, 14, 8); h = .25+.95*max(0, .5+.9*n3((math.cos(a)*1.4, math.sin(a)*1.4, 3), 1.)); chunk(mb, R, (math.cos(a)*(r-.16), math.sin(a)*(r-.16), HT+h*.35), (.62, .55, h), False, C.lod == 0)
+        with tint(mb, '#8F9450'): lathe(mb, [(r*.96, HT-.02, .7), (r*.5, HT+.16, 1), (0, HT+.22, 1)], PLASTER, n=L3(16, 10, 7))
+        for _ in range(L3(120, 40, 10)): a, q = R.uniform(0, 6.28), r*R.random()**.5; blade(mb, R, (math.cos(a)*q, math.sin(a)*q, HT+.1), R.uniform(.3, .75), L3(.03, .06, .14), R.uniform(.1, .7), R.uniform(0, 6.28), R.choice((0, 1, 3)), .9)
     # tre solai sfondati verso il crollo
     lo, hi = -A+t-.15, A-t+.15
     with tint(mb, '#7E6146'):
@@ -224,19 +238,12 @@ def castle_keep_(R):
     # verde e stendardi scoloriti
     for (x0, x1, y0, y1) in ((-A+.1, -3.9, -A+.1, -A+t-.1), (-A+.1, -A+t-.1, -A+.2, A-2.3), (-A+2.4, A-.2, A-t+.1, A-.1)): tufts_at(mb, R, x0, x1, y0, y1, H-1.32, L3(46, 16, 5))
     for z, k in zip(FL, (26, 22, 18)): tufts_at(mb, R, -3.8, 3.6, 2.4, 4.2, z+.24, L3(k, k//3, 2))
-    tree(mb, R, 2.6, 3.2, FL[1]+.2, 2.6, 1.0, 420); tree(mb, R, -4.9, -5.2, H-1.4, 2.0, .9, 360)
+    tree(mb, R, 2.6, 3.2, FL[1]+.2, 2.6, 1.0, 420); crag_tree(mb, R, -4.6, -5.1, H-1.5)
     for (x, y, rz, roots, zm) in ((-A, -A, 0, (.15, .5, .9, 1.4, 1.9, 2.5), 12.5), (-A, A, -90, (3.2, 4.2, 5.4, 6.6, 8.4, 9.6, 10.6, 11.6), 11.), (A, A, 180, (.4, 1.2, 2.2, 3.6, 5.2, 6.8), 9.5), (A, -A, 90, (6.8, 8.2, 9.4, 10.6, 11.6), 10.)):
         with put(mb, x, y, 0, rz): vines(mb, R, roots, zm, d=.18, lim=(.0, 2*A))
     with put(mb, -A+t, 0, 0, 90): vines(mb, R, (1.6, 2.3), 5.0, d=.16, lim=(.3, 3.))
-    for x, y, rz, L_, W_, c in ((-A+1.25, -A-.36, 0, 6.6, 1.25, '#A8503E'), (-A-.36, -1.6, -90, 6.0, 1.25, '#3F7F7A')):
-        with put(mb, x, y, 18.6, rz):
-            with tint(mb, OAK): log(mb, R, (-W_*.62, 0, .05), (W_*.62, 0, .05), .06, wob=.05); [log(mb, R, (sg*W_*.5, .34, .05), (sg*W_*.5, 0, .05), .04, wob=.03, seg=1) for sg in (-1, 1)]
-            f = lambda u, v, W_=W_, L_=L_: Vector(((u-.5)*W_*(1-.10*v), -.02-.10*math.sin(u*9+v*2.5)*v, -L_*v*(1-(.12*abs(math.sin(u*11+1)) if v > .95 else 0)-.10*(1-abs(2*u-1))*(v > .95))))
-            for fl in (False, True):
-                with tint(mb, c): sheet(mb, (lambda u, v, f=f, fl=fl: f(u, v)+Vector((0, .012 if fl else 0, 0))), L3(10, 6, 3), L3(12, 7, 3), PLASTER, lambda u, v: .95-.35*v+.10*math.sin(u*9), flip=not fl)
-                with tint(mb, '#E2B65F'): sheet(mb, (lambda u, v, f=f, fl=fl: f(u, .06+.05*v)+Vector((0, .02 if fl else -.012, 0))), L3(10, 6, 3), 1, PLASTER, .9, flip=not fl)
     tufts(mb, R, [(R.uniform(-6.5, 1), R.uniform(-7.2, -6.5)) for _ in range(16)]+[(R.uniform(2, 9), R.uniform(-9, -6)) for _ in range(20)])
-    W = [((-A-.35, -A-.35, -.6), (-A+4.4-1.25, -A+t, H-1.3)), ((-A+4.4+1.25, -A-.35, -.6), (3.3, -A+t, 1.9)), ((-A+4.4+1.25, -A, 1.9), (1.6, -A+t, 3.5)), ((-A+4.4+1.25, -A, 3.5), (.1, -A+t, 5.4)), ((-A+4.4-1.25, -A, 4.0), (-A+4.4+1.25, -A+t, 7.0)), ((-A+4.4-1.25, -A, 7.0), (-A+4.4-.45, -A+t, H-3)), ((-A-.35, -A+t, -.6), (-A+t, A+.35, H-1.3)), ((-A+t, A-t, -.6), (A+.35, A+.35, H-1.3)), ((A-t, -1.6, -.6), (A+.35, A-t, 6.5)), ((A-t, 1.2, 6.5), (A+.35, A-t, 13.)), ((A-t, 3.4, 13.), (A+.35, A-t, H-1.3)), ((tx-r, ty-r, -.6), (tx+r, ty+r, HT+1.5))]
+    W = [((-A-.35, -A-.35, -.6), (-A+4.4-1.25, -A+t, H-1.3)), ((-A+4.4+1.25, -A-.35, -.6), (3.3, -A+t, 1.9)), ((-A+4.4+1.25, -A, 1.9), (1.6, -A+t, 3.5)), ((-A+4.4+1.25, -A, 3.5), (.1, -A+t, 5.4)), ((-A+4.4-1.25, -A, 4.0), (-A+4.4+1.25, -A+t, 7.0)), ((-A+4.4-1.25, -A, 7.0), (-A+4.4-.45, -A+t, H-3)), ((-A-.35, -A+t, -.6), (-A+t, A+.35, H-1.3)), ((-A+t, A-t, -.6), (A+.35, A+.35, H-1.3)), ((A-t, -1.6, -.6), (A+.35, A-t, 6.5)), ((A-t, 1.2, 6.5), (A+.35, A-t, 13.)), ((A-t, 3.4, 13.), (A+.35, A-t, H-1.3)), ((tx-r, ty-r, -.6), (tx+r, ty+r, HT+.6))]
     W += [((lo, b_, z-.1), (hi, hi, z+.26)) for z, b_ in zip(FL, (-.6, .9, 2.3))]
     W += [((sx0-run*n, hi-1.44, -.2), (sx0, hi, 0), rise*n, 0., 'x'), ((lo, -1.2-1.3, -.3), (lo+1.85, .1, 1.)), ((1.9, -7.4, -.4), (6.6, -2.2, 1.3)), ((5.2, -8.2, -.4), (7.6, -6.4, 1.3)), ((6.6, -5.8, -.4), (8.4, -3.4, 1.2))]
     return mb, W

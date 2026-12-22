@@ -1,0 +1,18 @@
+# FataTonda: base Hunyuan 3.1 Pro da più viste (500k, PBR). Testa con UV più dense.
+id = "fata_tonda"
+name = "FataTonda"
+glb = "fata_tonda.glb"
+height_m = 0.32
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.005
+target_tris = 60000
+bake_res = 4096
+uv_tool = "xatlas"
+head_density = 2.8
+head_frac = 0.36
+head_axis = "z"
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+bake_extrusion = 0.0008  # metri
+touchups = []

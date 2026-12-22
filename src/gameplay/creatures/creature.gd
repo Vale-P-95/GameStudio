@@ -22,6 +22,10 @@ const TELL_OVERLAY_ALPHA := 0.45
 const CRACKED_PITCH := 10.0
 const CRACKED_SWAY := 2.0
 const CRACKED_BREATH_HZ := 1.6
+## A tired creature walks slower.
+const CRACKED_PACE := 0.65
+## Seconds to sink into the cracked posture and to rise out of it.
+const CRACKED_EASE := 0.6
 
 @export var data: CreatureData
 ## Windups at least this long count as charged: a sling stone breaks them.
@@ -54,6 +58,8 @@ var phase := 1
 var home := Vector3.ZERO
 var current_attack: AttackData
 var cooldowns: Dictionary[StringName, float] = {}
+## Set by the CreatureAnimator when the rig has its own exhausted loops.
+var has_tired_clips := false
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _attack_time := -1.0
@@ -62,6 +68,7 @@ var _speed_scale := 1.0
 var _clue_timer := 0.0
 var _extra_windup := 0.0
 var _cracked_time := 0.0
+var _cracked_blend := 0.0
 
 @onready var resolve: ResolveComponent = $ResolveComponent
 @onready var hitbox: Hitbox = $Visual/Hitbox
@@ -121,8 +128,9 @@ func move_toward_point(point: Vector3, speed: float, delta: float) -> void:
 		stop()
 		return
 	var dir := to.normalized()
-	velocity.x = dir.x * speed * _speed_scale
-	velocity.z = dir.z * speed * _speed_scale
+	var pace := _speed_scale * (CRACKED_PACE if resolve.is_cracked() else 1.0)
+	velocity.x = dir.x * speed * pace
+	velocity.z = dir.z * speed * pace
 	face(point, delta)
 
 
@@ -173,12 +181,24 @@ func start_attack(attack: AttackData) -> bool:
 		box.size.z = maxf(attack.reach, 1.0) if attack.travel_speed <= 0.0 else 2.0
 		hitbox_shape.position.z = -box.size.z * 0.5
 	_set_tell(attack.parryable, true)
+	if attack.jumpable and not has_node(^"LowSweepMark"):
+		add_child(LowSweepMark.new())
 	attack_started.emit(attack)
 	return true
 
 
 func is_attacking() -> bool:
 	return _attack_time >= 0.0
+
+
+## True while a low sweep is coming and has not struck yet.
+func is_low_sweep_telegraphed() -> bool:
+	return (
+		is_attacking()
+		and current_attack.jumpable
+		and not _hit_active
+		and (_attack_time < _extra_windup + current_attack.windup)
+	)
 
 
 ## Ends the current attack at once (stun, parry, yield).
@@ -269,14 +289,19 @@ func _step_attack(delta: float) -> void:
 ## Cracked posture reads on the body (piano A2): head low, heavy breathing.
 ## A pitch on the whole visual, so it works with and without animation clips.
 func _show_posture(delta: float) -> void:
-	if not resolve.is_cracked():
+	if has_tired_clips:
+		return
+	var cracked := resolve.is_cracked()
+	_cracked_blend = move_toward(_cracked_blend, float(cracked), delta / CRACKED_EASE)
+	if is_zero_approx(_cracked_blend):
 		if _cracked_time > 0.0:
 			_cracked_time = 0.0
 			visual.rotation.x = 0.0
 		return
 	_cracked_time += delta
 	var breath := sin(_cracked_time * TAU * CRACKED_BREATH_HZ)
-	visual.rotation.x = -deg_to_rad(CRACKED_PITCH + CRACKED_SWAY * breath)
+	var weight := smoothstep(0.0, 1.0, _cracked_blend)
+	visual.rotation.x = -deg_to_rad(CRACKED_PITCH + CRACKED_SWAY * breath) * weight
 
 
 func _check_clues(delta: float) -> void:

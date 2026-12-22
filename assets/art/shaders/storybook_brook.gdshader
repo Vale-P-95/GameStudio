@@ -9,6 +9,10 @@ uniform vec3 light_color : source_color = vec3(0.46, 0.65, 0.7);
 uniform vec3 foam_color : source_color = vec3(0.93, 0.95, 0.9);
 // Metres per second of the streaks on the flat; the falls run three times as fast.
 uniform float flow_speed = 0.55;
+// How much sky the still water mirrors: low under the trees of a forest.
+uniform float mirror : hint_range(0.0, 1.0) = 1.0;
+// How much of the bed shows through the calm water: low where the water is deep and dark.
+uniform float clearness : hint_range(0.0, 1.0) = 0.6;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5);
@@ -29,12 +33,22 @@ void fragment() {
 	float down = UV.y - TIME * flow_speed;
 	float bend = noise(vec2(UV.x * 2.0, down * 0.8)) * 0.35;
 	float streak = noise(vec2((UV.x + bend) * 7.0, down * mix(1.3, 0.5, fall)));
+	// Far away the streaks are thinner than a pixel: their mean, or they shimmer.
+	float far = clamp(fwidth(UV.y) * 1.6 - 0.15, 0.0, 1.0);
+	streak = mix(streak, 0.5, far);
 	float bank = abs(UV.x - 0.5) * 2.0;
-	float foam = smoothstep(0.84, 1.0, bank + (streak - 0.5) * 0.4) * 0.7;
-	foam = max(foam, fall * smoothstep(0.35, 0.6, streak));
-	vec3 col = mix(water_color, light_color, smoothstep(0.45, 0.62, streak));
+	// Broken rims of foam on the banks and behind the stones, whole sheets on the falls.
+	float lace = noise(vec2(UV.x * 9.0, down * 2.6)) * 0.6 + noise(vec2(UV.x * 21.0, down * 6.0)) * 0.4;
+	lace = mix(lace, 0.45, far);
+	float foam = smoothstep(0.62, 0.95, bank * 0.72 + lace * 0.5) * 0.75;
+	foam = max(foam, smoothstep(0.70, 0.80, lace) * 0.35);
+	foam = max(foam, smoothstep(0.3, 0.9, fall) * smoothstep(0.30, 0.62, streak * 0.6 + lace * 0.5));
+	vec3 col = mix(water_color, light_color, smoothstep(0.55, 0.78, streak) * 0.45);
 	ALBEDO = mix(col, foam_color, foam);
-	ROUGHNESS = mix(0.18, 0.8, foam);
-	SPECULAR = 0.5;
-	ALPHA = mix(0.86, 0.96, foam) * smoothstep(1.0, 0.9, bank);
+	ROUGHNESS = mix(mix(0.6, 0.18, mirror), 0.8, foam);
+	SPECULAR = 0.5 * mirror;
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4((lace - 0.5) * 0.5, 0.0, (streak - 0.5) * 0.4, 0.0)).xyz);
+	// Thin at the banks, where the pebbles show, and fuller in the middle.
+	float body = mix(0.9, 0.9 - 0.5 * clearness * (0.4 + 0.6 * bank), 1.0 - fall);
+	ALPHA = mix(body, 0.96, foam) * smoothstep(1.0, 0.86, bank);
 }

@@ -76,6 +76,7 @@ const BOARDWALK_LIFT := 0.35
 @export var start_preset: String = "dawn_fog"
 ## Prop scatter rules of this land (empty: no vegetation).
 @export_file("*.json") var landing_path := "res://src/levels/stillmere/data/stillmere_landing.json"
+@export_file("*.json") var levels_path := "res://src/levels/stillmere/data/stillmere_levels.json"
 @export var dressing_path: String = "res://src/levels/stillmere/data/stillmere_dressing.json"
 ## JSON of the gathering points (empty: the land has none).
 @export_file("*.json") var gathering_path: String = ""
@@ -156,6 +157,7 @@ func _terrain_layers() -> Array:
 func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
+	StillmereLevels.build(self, levels_path)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -358,15 +360,12 @@ func _build_paths() -> void:
 		var info: Dictionary = paths[key]
 		var style: Array = PATH_STYLE.get(info["kind"], [Color.WHITE, 1.0])
 		var points := PackedVector3Array()
-		for pt: Array in info["pts"]:
-			var x := float(pt[0])
-			var z := float(pt[1])
-			var lift := 0.08
-			var y := height_at(x, z)
+		var lift := 0.0 if info["kind"] == "boardwalk" else 0.08
+		for pt: Vector2 in StillmereLevels.path_points(info):
+			var y := height_at(pt.x, pt.y)
 			if info["kind"] == "boardwalk":
 				y = maxf(y, layout.water_level()) + BOARDWALK_LIFT
-				lift = 0.0
-			points.append(Vector3(x, y + lift, z))
+			points.append(Vector3(pt.x, y + lift, pt.y))
 		var curve := Curve3D.new()
 		for p in points:
 			curve.add_point(p)

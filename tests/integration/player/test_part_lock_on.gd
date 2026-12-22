@@ -72,10 +72,27 @@ func test_dodge_window_never_outlasts_the_dodge() -> void:
 	assert_float(_player._dodge_iframes).is_equal_approx(_player.stats.dodge_time, 0.001)
 
 
-func test_cracked_posture_lowers_the_head_and_lifts_it_again() -> void:
+func test_cracked_posture_plays_the_exhausted_clips_and_slows_the_walk() -> void:
+	_hodag.bt_player.active = false
+	_hodag.stop()
+	var clips: AnimationPlayer = _hodag.find_children("*", "AnimationPlayer", true, false)[0]
+	assert_bool(_hodag.has_tired_clips).is_true()
+	# Every track of the exhausted loop finds its bone on the model.
+	var tired := clips.get_animation(&"tired/TiredIdle")
+	var root := clips.get_node(clips.root_node)
+	for track in tired.get_track_count():
+		var path := tired.track_get_path(track)
+		var skeleton := root.get_node_or_null(NodePath(path.get_concatenated_names())) as Skeleton3D
+		assert_object(skeleton).is_not_null()
+		assert_int(skeleton.find_bone(path.get_concatenated_subnames())).is_greater_equal(0)
+	_hodag.resolve.poise_regen = 0.0
 	_hodag.resolve.damage_posture(_hodag.resolve.max_poise * 0.6)
-	await PhysicsTicks.run(self, 3)
-	assert_float(_hodag.visual.rotation.x).is_less(-0.05)
+	await PhysicsTicks.run(self, 5)
+	assert_str(String(clips.current_animation)).is_equal("tired/TiredIdle")
+	_hodag.move_toward_point(_hodag.global_position + Vector3(10, 0, 0), 2.0, 0.016)
+	assert_float(Vector2(_hodag.velocity.x, _hodag.velocity.z).length()).is_equal_approx(1.3, 0.01)
+	await PhysicsTicks.run(self, 1)
+	_hodag.stop()
 	_hodag.resolve.reset()
-	await PhysicsTicks.run(self, 3)
-	assert_float(_hodag.visual.rotation.x).is_equal(0.0)
+	await PhysicsTicks.run(self, 5)
+	assert_str(String(clips.current_animation)).is_equal("Idle")

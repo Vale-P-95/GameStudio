@@ -29,13 +29,16 @@ uniform float wave_scale = 0.045;
 uniform vec2 wave_dir_a = vec2(0.012, 0.006);
 uniform vec2 wave_dir_b = vec2(-0.007, 0.01);
 uniform float wave_strength : hint_range(0.0, 1.0) = 0.4;
-uniform float roughness : hint_range(0.0, 1.0) = 0.06;
+uniform float roughness : hint_range(0.0, 1.0) = 0.05;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
 uniform float fresnel_power = 4.0;
-uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.45;
+uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.2;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+// How much of the banks, houses and trees shows in the water (screen space, 0 turns it off).
+uniform float reflection_strength : hint_range(0.0, 1.0) = 0.75;
 
 varying vec2 world_xz;
 
@@ -48,6 +51,42 @@ void add_wave(vec2 p, float angle, float length_m, float amp, inout float h, ino
 	float a = amp * wind_field.z;
 	h += a * sin(phase);
 	grad += d * (a * k * cos(phase));
+}
+
+// View-space depth of what is drawn at a screen position.
+float scene_z(vec2 uv, mat4 inv_projection) {
+	float raw = textureLod(depth_texture, uv, 0.0).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	vec4 ndc = vec4(vec3(uv, raw) * 2.0 - 1.0, 1.0);
+#else
+	vec4 ndc = vec4(uv * 2.0 - 1.0, raw, 1.0);
+#endif
+	vec4 view = inv_projection * ndc;
+	return view.z / view.w;
+}
+
+// March the mirrored view ray over the screen. rgb = what it hits, a = how sure we are.
+vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
+	vec3 p = origin;
+	float stride = 0.5;
+	for (int i = 0; i < 28; i++) {
+		p += ray * stride;
+		vec4 clip = projection * vec4(p, 1.0);
+		if (clip.w <= 0.0) {
+			break;
+		}
+		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
+		if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+			break;
+		}
+		float behind = scene_z(uv, inv_projection) - p.z;
+		if (behind > 0.0 && behind < stride * 2.0 + 0.5) {
+			vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
+			return vec4(textureLod(screen_texture, uv, 0.5).rgb, edge.x * edge.y);
+		}
+		stride *= 1.17;
+	}
+	return vec4(0.0);
 }
 
 void vertex() {
@@ -91,7 +130,21 @@ void fragment() {
 	NORMAL_MAP = normalize(mix(na, nb, 0.5));
 	NORMAL_MAP_DEPTH = wave_strength * clamp(wind_field.z, 0.5, 1.8);
 
-	ALBEDO = col;
+	// Ripples from the two normal maps break the mirror into painted strokes.
+	vec2 ripple = (na.xy + nb.xy - 1.0) * 0.06 * clamp(wind_field.z, 0.5, 1.8);
+	vec3 up = normalize(NORMAL + TANGENT * ripple.x + BINORMAL * ripple.y);
+	vec3 ray = reflect(-VIEW, up);
+	float mirror = 0.0;
+	vec3 seen = vec3(0.0);
+	if (reflection_strength > 0.0 && FRONT_FACING) {
+		vec4 hit = reflection(VERTEX, ray, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
+		float facing = clamp(dot(up, VIEW), 0.0, 1.0);
+		mirror = hit.a * reflection_strength * mix(1.0, 0.35, facing) * (1.0 - foam);
+		seen = hit.rgb;
+	}
+
+	ALBEDO = col * (1.0 - mirror);
+	EMISSION = seen * mirror;
 	ROUGHNESS = mix(roughness, 1.0, foam);
 	SPECULAR = 0.5;
 	ALPHA = clamp(mix(alpha_shallow, alpha_deep, deep) + foam, 0.0, 1.0);

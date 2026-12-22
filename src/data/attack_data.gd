@@ -71,6 +71,8 @@ extends Resource
 @export var page_strike := false
 ## A heavy blow: tips the kappa's dish while it staggers.
 @export var heavy := false
+## A low sweep (piano B1): jumping over it avoids it; it shows a ground line.
+@export var jumpable := false
 ## A hit that breaks a creature's long (charged) windup (the quick sling).
 @export var interrupts_charge := false
 ## A thrown stone, not a swing: reaches parts only a shot can (breath sacs).

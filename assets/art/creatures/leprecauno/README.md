@@ -31,4 +31,4 @@ Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL).
 - Cassetti apribili: la cassettiera è un pezzo unico con il corpo; per il banco aperto serve separarla.
 - Scheletro e animazioni (camminata, martello, gesto per distrarre).
-- Altre versioni (panciuto, giovane, anziano, robusto): concept in `assets/art/concept/creatures/leprecauno/leprecauno_versioni_concept.jpg`, scelta di Valerio in attesa.
+- Altre versioni, fatte il 22/12: `leprecauno_panciuto`, `leprecauno_anziano`, `leprecauno_fiera`, `leprecauno_cenciaio`.

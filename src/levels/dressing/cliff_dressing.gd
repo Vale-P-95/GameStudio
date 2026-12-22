@@ -204,6 +204,8 @@ func _shape_of(model: String, size: float) -> Shape3D:
 
 
 func _keep_clear(layout: StillmereLayout) -> void:
+	for spot: Array in layout.data.get("no_cliffs", []):  # built slopes: walls, not rock
+		_clear_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]))
 	var margin := float(_spec.get("clear", 6.0))
 	var paths := layout.paths()
 	for key: String in paths:

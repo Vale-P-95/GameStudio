@@ -1,0 +1,20 @@
+extends GdUnitTestSuite
+## Talking to somebody in the level: the game waits until they are done.
+
+
+func test_talk_pauses_the_game_and_gives_it_back() -> void:
+	var talk := NpcTalk.new()
+	talk.cue = "start"
+	add_child(talk)
+	var resource := DialogueManager.create_resource_from_text("~ start\nPim: Hello.\n=> END\n")
+	var done := [false]
+	talk.talk_finished.connect(func(_cue: String) -> void: done[0] = true)
+	talk.talk(resource)
+	assert_bool(get_tree().paused).is_true()
+	for _frame in 60:
+		await get_tree().process_frame
+		if not done[0] and is_instance_valid(talk.balloon):
+			talk.balloon.advance()
+	assert_bool(done[0]).is_true()
+	assert_bool(get_tree().paused).is_false()
+	talk.queue_free()
