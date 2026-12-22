@@ -67,8 +67,11 @@ anche nei TOML:
   della testa, `head_axis` z per i bipedi, y per i quadrupedi a muso basso).
 - **UV per le basi image-to-3D** (`uv_tool = "xatlas"`, dal 22/12): sulle mesh ridotte lo smart project crea migliaia di
   schegge e usa poca texture (copertura misurata dalla QA: circa 8% su Jorōgumo e Nue). `blender/uv_xatlas.py` fa isole grandi e
-  porta la copertura al 16-18%, cioè il doppio dei texel sul volto. Serve `pip install xatlas scipy` nel Python di Blender; il
-  default resta `"smart"`.
+  porta la copertura al 16-18%, cioè il doppio dei texel sul volto. Serve `pip install xatlas scipy` nel Python di Blender.
+  È il default: lo smart project **sovrappone anche facce diverse** nella stessa zona di texture (`uv_overlap_pct` della QA
+  sopra 0), e il bake di una finisce sull'altra. Sul Basajaun erano macchie scure su una mano, sul naso e sulla veste: sovrapposizione
+  1,06% → 0, copertura 7,5% → 24,5% con lo stesso modello. Con mani e pieghe serve anche `bake_extrusion` abbastanza larga
+  (0,006 su basi alte circa 1 m).
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.

@@ -9,7 +9,7 @@ Materiale della creatura (lo stesso schema di assets/art/environments/stillmere_
 - rim dorato leggero (pagina intera);
 - contorno a inchiostro seppia #2B1D14 con inverted hull (con --viso-senza-contorno niente contorno sul viso) (Solidify a normali invertite, facce posteriori), spessore
   di default circa 0,3% dell'altezza (un filo; era 1% fino al 21/12), colore #4A3021; se la mesh ha il gruppo "Contorno_spessore" (face_pass.py) lo spessore lo segue
-  (meta' sul viso); gli occhi separati <id>_Occhio_* tengono il loro materiale;
+  (meta' sul viso); gli occhi separati <id>_Occhio_* tengono la loro texture, con i toni del corpo;
 - oro emissivo #D9A441 solo con --emit-mask embers (braci rosse dell'albedo, come il Bonnacon); default nessuno.
 Post-process: grana di carta come unico passaggio di schermo.
 Scrive <id>_c_34, <id>_c_laterale (sfondo neutro) e <id>_c_<palette> nella palette della terra:
@@ -156,6 +156,16 @@ for o_ in bpy.data.objects:                           # parti staccabili (clava.
         s_ = o_.modifiers.new("Contorno_inchiostro", 'SOLIDIFY'); s_.thickness = sol.thickness; s_.offset = 1.0
         s_.use_flip_normals = sol.use_flip_normals; s_.material_offset = sol.material_offset
 sol.use_flip_normals = True; sol.use_rim = False; sol.material_offset = 1
+for o_ in bpy.data.objects:                           # occhi separati: stessi toni del corpo (col Principled il cielo li schiariva e ingrigiva)
+    if o_.type != 'MESH' or "_Occhio" not in o_.name: continue
+    for sl in o_.material_slots:
+        im_ = next((n.image for n in sl.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if sl.material and sl.material.node_tree else None
+        if im_ is None or sl.material.name.startswith("C_"): continue
+        n_ = "C_" + sl.material.name; mo = bpy.data.materials.get(n_)
+        if mo is None:
+            mo = bpy.data.materials.new(n_); eb = NB(mo); et_ = eb.n("ShaderNodeTexImage"); et_.image = im_; ee = eb.n("ShaderNodeEmission")
+            eb.link(three_tone(eb, et_.outputs["Color"], 6.0 / max(height, 0.5)), ee.inputs["Color"]); eb.link(ee.outputs[0], eb.out.inputs[0])
+        sl.material = mo
 def zona_viso(co, frac):
     """Maschera dei vertici del viso: la parte anteriore (-Y) della testa. co: coordinate mondo (N, 3)."""
     import numpy as np

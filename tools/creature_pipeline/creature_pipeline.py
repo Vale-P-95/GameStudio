@@ -50,7 +50,7 @@ TOOL = {
 DEFAULTS = {"height_mode": "withers", "facing": "auto", "target_tris": 90000, "bake_res": 4096,
             "bake_samples": 8, "bake_extrusion": None, "min_part_ratio": 0.002, "touchups": [], "review_width": 1200,
             "head_density": 3.5, "head_frac": 0.2, "head_axis": "z", "lod_ratios": [0.5, 0.2],
-            "uv_tool": "smart"}                               # "xatlas": poche isole grandi (blender/uv_xatlas.py)
+            "uv_tool": "xatlas"}                              # "smart" sovrappone facce sulle mesh ridotte (docs/ERRORI.md, E-28)
 GPU = threading.Lock()
 PRINT = threading.Lock()
 
