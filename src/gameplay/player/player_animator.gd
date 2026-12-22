@@ -361,7 +361,7 @@ func _on_state_changed(state: Player.State) -> void:
 		Player.State.BOW:
 			play_one_shot(&"bow", player.stats.bow_time)
 		Player.State.TOOL:
-			var used := player.belt.tool_at(player.tools.slot)
+			var used := player.tools.current()
 			play_one_shot(&"use", used.gesture_time if used != null else 1.0)
 		Player.State.MOVE:
 			if player.is_on_floor():

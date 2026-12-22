@@ -17,7 +17,7 @@ const FAIRIES: Array[String] = [
 const CLIPS: Array[String] = [
 	"Idle", "Walk", "Run", "Attack", "Hit", "Yield", "Talk", "Bow", "Point"
 ]
-const LOOPS: Array[String] = ["Idle", "Walk", "Run", "Talk", "Dance"]
+const LOOPS: Array[String] = ["Idle", "Walk", "Run", "Talk", "Dance", "Hammer"]
 ## Degrees per tick, same limit as Wren's test. Wings beat faster on purpose.
 const MAX_STEP := 100.0
 const MAX_WING_STEP := 120.0
