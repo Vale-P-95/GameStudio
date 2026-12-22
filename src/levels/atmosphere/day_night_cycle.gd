@@ -80,7 +80,7 @@ func apply() -> void:
 	env.fog_light_color = values["fog_color"]
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
-	_apply_effects(values, night)
+	_apply_effects(values)
 	if int(time_of_day) != _last_hour:
 		_last_hour = int(time_of_day)
 		_refresh_probes()
@@ -206,7 +206,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 
 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
-func _apply_effects(values: Dictionary, night: float) -> void:
+func _apply_effects(values: Dictionary) -> void:
 	if _shafts != null:
 		_shafts.set_shader_parameter("intensity", 0.16 * shaft_strength(time_of_day))
 	if _mist != null:
