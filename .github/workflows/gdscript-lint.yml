@@ -3,10 +3,27 @@
 # il job termina con successo. Vedi docs/third-party/dev-tools.md.
 name: GDScript lint
 
+# Parte solo se cambia qualcosa che il controllo legge.
 on:
   push:
     branches: [main]
+    paths:
+      - "**/*.gd"
+      - "**/gdlintrc"
+      - "**/.gdlintrc"
+      - "**/gdformatrc"
+      - "**/.gdformatrc"
+      - "tools/requirements-dev.txt"
+      - ".github/workflows/gdscript-lint.yml"
   pull_request:
+    paths:
+      - "**/*.gd"
+      - "**/gdlintrc"
+      - "**/.gdlintrc"
+      - "**/gdformatrc"
+      - "**/.gdformatrc"
+      - "tools/requirements-dev.txt"
+      - ".github/workflows/gdscript-lint.yml"
   workflow_dispatch:
 
 permissions:

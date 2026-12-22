@@ -14,6 +14,8 @@ on:
 
 permissions:
   contents: read
+  # Per leggere i segni "tested-main-*" lasciati dai test riusciti su main.
+  actions: read
 
 concurrency:
   group: godot-ci-${{ github.ref }}
@@ -38,6 +40,7 @@ jobs:
       has_project: ${{ steps.check.outputs.has_project }}
       has_tests: ${{ steps.check.outputs.has_tests }}
       has_presets: ${{ steps.check.outputs.has_presets }}
+      code_hash: ${{ steps.check.outputs.code_hash }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,6 +51,8 @@ jobs:
       - name: Verifica file
         id: check
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           has_project=false; has_tests=false; has_presets=false
@@ -57,15 +62,28 @@ jobs:
             has_tests=true
           fi
           if [ "$has_project" = true ] && [ -f export_presets.cfg ]; then has_presets=true; fi
-          # PR di soli documenti: niente import né test. I dati .json sotto design/ li leggono
-          # i test, quindi contano solo i .md e le cartelle senza file letti dal gioco.
+          # File che il gioco e i test non leggono. I dati .json e .dialogue sotto design/
+          # li leggono, quindi di design/ si saltano solo i .md e le immagini.
+          skip='\.md$|^(production|marketing|steam|docs|\.claude)/|^design/.*\.(png|jpg|jpeg)$'
+          code_hash=$(git -c core.quotePath=false ls-tree -r HEAD \
+            | awk -F'\t' -v skip="$skip" '$2 !~ skip' | sha256sum | cut -c1-40)
           if [ "${{ github.event_name }}" = pull_request ]; then
             changed=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
-            if [ -n "$changed" ] && ! grep -qvE '\.md$|^(production|marketing|steam)/' <<< "$changed"; then
+            if [ -n "$changed" ] && ! grep -qvE "$skip" <<< "$changed"; then
               has_tests=false
-              echo "::notice::PR di soli documenti: import e test saltati."
+              echo "::notice::PR senza codice né asset: import e test saltati."
+            fi
+          elif [ "${{ github.event_name }}" = push ]; then
+            # Si confronta con l'ultimo stato provato con successo, non con il commit precedente:
+            # così un giro annullato dalla coda non lascia codice senza test.
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tested-main-$code_hash" \
+              --jq '[.artifacts[] | select(.expired | not)] | length') || found=0
+            if [[ "$found" =~ ^[1-9][0-9]*$ ]]; then
+              has_tests=false
+              echo "::notice::Codice e asset già provati su main: import e test saltati."
             fi
           fi
+          echo "code_hash=$code_hash" >> "$GITHUB_OUTPUT"
           {
             echo "has_project=$has_project"
             echo "has_tests=$has_tests"
@@ -202,6 +220,19 @@ jobs:
             0|101) echo "GdUnit4 terminato con codice $code" ;;
             *) echo "::error::GdUnit4 terminato con codice $code"; exit "$code" ;;
           esac
+
+      # Il segno si lascia solo su main e solo se i test sono riusciti (vedi il job check).
+      - name: Segna il codice provato
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "${{ github.sha }}" > tested.txt
+
+      - name: Carica il segno
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-main-${{ needs.check.outputs.code_hash }}
+          path: tested.txt
+          retention-days: 30
 
       - name: Carica report dei test
         if: always()
