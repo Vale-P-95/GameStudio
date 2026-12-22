@@ -26,7 +26,6 @@ func _ready() -> void:
 	var world: CedarDeepWorld = (
 		load("res://src/levels/cedar_deep/cedar_deep_world.tscn").instantiate()
 	)
-	world.show_poi_labels = true  # with the boxes of the two fights
 	add_child(world)
 	await get_tree().process_frame
 	get_tree().paused = false
@@ -82,8 +81,8 @@ func _check_scenes_and_rest(world: CedarDeepWorld, problems: PackedStringArray) 
 				problems.append("no trigger for scene %s" % scene_id)
 			if world.lighting.preset_for_scene(scene_id) == "":
 				problems.append("scene %s has no light preset" % scene_id)
-	if get_tree().get_nodes_in_group("creature_placeholder").size() != 2:
-		problems.append("expected two creature placeholders")
+	if get_tree().get_nodes_in_group("creature_spawn").size() != 2:
+		problems.append("expected two creatures")
 	if get_tree().get_nodes_in_group("rest_point").size() != 4:
 		problems.append("expected four rest points")
 	if get_tree().get_nodes_in_group("humbaba_fire").size() != 7:
@@ -113,8 +112,8 @@ func _walk_height(world: CedarDeepWorld, at: Vector2, from: float) -> float:
 
 ## Walks the stretches of the paths that cross the gorge and the village, both ways.
 func _walk_paths(world: CedarDeepWorld, problems: PackedStringArray) -> void:
-	for box in get_tree().get_nodes_in_group("creature_placeholder"):
-		box.queue_free()
+	for creature in get_tree().get_nodes_in_group("creature_spawn"):
+		creature.queue_free()
 	_walker = CharacterBody3D.new()
 	_walker.collision_mask = ObjectPlacer.LAYER_WORLD
 	var capsule := CapsuleShape3D.new()

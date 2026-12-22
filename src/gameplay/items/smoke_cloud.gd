@@ -4,6 +4,10 @@ class_name SmokeCloud
 extends Node3D
 
 const GROUP := &"smoke_cloud"
+## Pale smoke of burnt paper; thick, because it has to hide.
+const LIGHT := Color(0.86, 0.82, 0.74)
+const SHADE := Color(0.44, 0.40, 0.37)
+const OPACITY := 0.75
 
 var tool: QuickToolData
 var _age := 0.0
@@ -13,17 +17,10 @@ var _age := 0.0
 static func create(quick_tool: QuickToolData) -> SmokeCloud:
 	var cloud := SmokeCloud.new()
 	cloud.tool = quick_tool
-	var mesh := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = quick_tool.radius
-	sphere.height = quick_tool.radius * 1.2
-	mesh.mesh = sphere
-	var material := StandardMaterial3D.new()
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.albedo_color = Color(0.82, 0.78, 0.7, 0.45)
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mesh.material_override = material
-	cloud.add_child(mesh)
+	var height := quick_tool.radius * 0.7
+	cloud.add_child(
+		GasCloud.create(quick_tool.radius, height, quick_tool.duration, LIGHT, SHADE, OPACITY)
+	)
 	return cloud
 
 

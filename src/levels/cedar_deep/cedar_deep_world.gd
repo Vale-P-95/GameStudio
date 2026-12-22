@@ -3,7 +3,7 @@
 ## It reuses the generic parts of StillmereWorld (terrain, paths, POIs, scene triggers, rest
 ## points, light presets) and adds the land's own pieces as untextured primitives: the
 ## Timber Yard, the leshy ring, the Watch Ridge cedars with platforms and rope bridges, the
-## Great Cedars plateau with its seven fires, the river and the creature placeholders.
+## Great Cedars plateau with its seven fires, the river and the two creatures.
 ## All positions come from the JSON; the sizes below are blockout values, not gameplay values.
 class_name CedarDeepWorld
 extends StillmereWorld
@@ -75,6 +75,12 @@ const MODEL_FIRE_BASIN := CEDAR_DIR + "cedar_fire_basin/cedar_fire_basin.glb"
 ## Height of the refined platform model: its deck sits this far above the model origin.
 const VFX_FIRE := "res://src/vfx/fire.tscn"
 const PLATFORM_MODEL_HEIGHT := 3.3
+const HUMBABA_SCENE := "res://src/gameplay/creatures/humbaba/humbaba.tscn"
+const MODEL_SASABONSAM := "res://assets/art/creatures/sasabonsam/sasabonsam_LOD1.glb"
+## Room the sasabonsam takes on the platform, metres.
+const SASABONSAM_SIZE := Vector3(3.0, 5.5, 2.2)
+## Distance from the bark to his ankles: the hooked toes curl over the edge of the platform.
+const SASABONSAM_PERCH := 0.75
 const AUDIO_DIR := "res://audio/"
 const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
@@ -163,8 +169,7 @@ func _build_level_content() -> void:
 	_build_leshy_ring()
 	_build_watch_ridge()
 	_build_great_cedars()
-	if show_poi_labels:
-		_build_cedar_placeholders()
+	_build_cedar_creatures()
 	var camp := layout.poi_position("C06a") + Vector3.UP * 3.0
 	_add_spot(self, "CuttersVillage", load(AUDIO_DIR + CUTTERS_BED), camp, 55.0)
 
@@ -506,29 +511,48 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	holder.add_child(light)
 
 
-## Boxes standing where the two fights happen, only in the working view with the POI labels:
-## sasabonsam up on a platform, Humbaba at the keeper's spot. Sizes are provisional.
-func _build_cedar_placeholders() -> void:
+## The two adversaries of the land. Ḫumbaba is his playable scene at the keeper's spot; the
+## sasabonsam has no fight yet, so his finished model stands watching from the edge of a platform.
+func _build_cedar_creatures() -> void:
 	var root := Node3D.new()
-	root.name = "CreaturePlaceholders"
+	root.name = "Creatures"
 	add_child(root)
-	var sasa := layout.arena("sasabonsam")
-	var top_cedar: Dictionary = sasa["cedars"][2]
-	var sasa_pos := _ground(float(top_cedar["x"]), float(top_cedar["z"]))
-	sasa_pos.y += float(top_cedar["platform_y"]) + 1.5
-	var size_sasa := Vector3(1.6, 3.0, 1.6)
 	var hum := layout.arena("humbaba")
 	var keeper: Array = hum["keeper_spot"]
-	var hum_pos := _ground(float(keeper[0]), float(keeper[1]))
-	hum_pos.y += 3.0
-	var size_hum := Vector3(3.0, 6.0, 3.0)
-	var specs := [["sasabonsam", sasa_pos, size_sasa], ["humbaba", hum_pos, size_hum]]
-	for spec: Array in specs:
-		var node := _add_solid(
-			root, "%sPlaceholder" % spec[0], spec[1], spec[2], Color(0.7, 0.2, 0.2, 1.0)
-		)
-		node.add_to_group("creature_placeholder")
-		node.set_meta("creature_id", spec[0])
+	var humbaba := (load(HUMBABA_SCENE) as PackedScene).instantiate() as Node3D
+	humbaba.name = "Humbaba"
+	humbaba.position = _ground(float(keeper[0]), float(keeper[1]))
+	_register_creature(root, humbaba, "humbaba")
+
+	var arena := layout.arena("sasabonsam")
+	var cedar: Dictionary = arena["cedars"][2]
+	var trunk := _ground(float(cedar["x"]), float(cedar["z"]))
+	var center: Array = arena["center"]
+	var inward := Vector3(float(center[0]) - trunk.x, 0.0, float(center[1]) - trunk.z).normalized()
+	var watcher := StaticBody3D.new()
+	watcher.name = "Sasabonsam"
+	watcher.collision_layer = LAYER_WORLD
+	watcher.position = (
+		trunk
+		+ Vector3.UP * float(cedar["platform_y"])
+		+ inward * (float(cedar["trunk_r"]) + SASABONSAM_PERCH)
+	)
+	# The model looks along +Z.
+	watcher.rotation.y = atan2(inward.x, inward.z)
+	watcher.add_child((load(MODEL_SASABONSAM) as PackedScene).instantiate())
+	var shape := BoxShape3D.new()
+	shape.size = SASABONSAM_SIZE
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position.y = SASABONSAM_SIZE.y * 0.5
+	watcher.add_child(collider)
+	_register_creature(root, watcher, "sasabonsam")
+
+
+func _register_creature(root: Node3D, creature: Node3D, creature_id: String) -> void:
+	creature.add_to_group("creature_spawn")
+	creature.set_meta("creature_id", creature_id)
+	root.add_child(creature)
 
 
 ## A looping LandSpot, or a detail heard every `pause.x` to `pause.y` seconds.
