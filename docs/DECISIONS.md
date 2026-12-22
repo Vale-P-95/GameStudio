@@ -108,6 +108,7 @@ Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte
 | P-06 | Dopo ogni PR di una sessione che tocca il canone, aggiungere in `design/registry/entities.yaml` i fatti che compaiono in più documenti (nomi, numeri, luoghi) | Sessione coordinamento | COORDINATION.md §6 |
 | P-07 | Macrotrama: tre alternative senza Cancelleria (A Il Divoratore, B Due libri, C La cucitura). Valerio ha rifiutato il ruolo della Cancelleria il 21/12/2026 e ha chiesto di ripensarlo da zero o toglierlo. Consiglio della sessione trama: A con il finale di C | Sessione trama | [macrotrame-alternative.md](../design/narrative/macrotrame-alternative.md) |
 | P-08 | Oggetti rapidi e Sweep: sette domande sulle regole che il documento lascia aperte (laccio sulle creature grandi, febbre, scelta delle munizioni, freddo, numeri di bende e fumo). Il codice usa intanto la lettura più prudente | Sessione armi e oggetti | armi-oggetti-valuta.md §11, "Domande aperte dal codice" |
+| P-10 | Piano del combattimento: sottolineatura delle parti (I-134), colpo basso da saltare (I-136), gruppi equi, regole della quota, attive dell'albero su X/F più R1/R2 | Sessione combattimento | [piano-sistema-combattimento.md](../design/mechanics/piano-sistema-combattimento.md) §11 |
 
 ## Conflitti noti
 
