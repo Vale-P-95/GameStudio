@@ -14,6 +14,12 @@ const PATH_CLEARANCE := 3.0
 const SLOPE_STEP := 2.0
 ## Attempts per requested instance before the rule gives up.
 const ATTEMPTS_PER_INSTANCE := 6
+## Cell side of a rule that does not name one, as a share of its visibility range, and the
+## smallest side used (m).
+const CELL_SHARE := 0.5
+const MIN_CELL := 48.0
+const DEFAULT_RANGE := 300.0
+const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
 const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
 
 var _rules: Array = []
@@ -21,6 +27,7 @@ var _seed := 1
 var _blocked: Dictionary[Vector2i, bool] = {}
 var _height_source: Callable
 var _half := 0.0
+var _fields: Array = []
 
 
 ## Reads the rule file. Returns null when it is missing or not valid JSON.
@@ -40,6 +47,7 @@ func build(
 	_seed = int(rules.get("seed", 1))
 	_height_source = height_at
 	_half = terrain_size / 2.0
+	_fields = layout.data.get("fields", [])
 	_mark_blocked(layout)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
@@ -47,8 +55,11 @@ func build(
 
 ## Number of instances placed by the rule with this id (0 when unknown).
 func placed(rule_id: String) -> int:
-	var node := get_node_or_null(rule_id) as MultiMeshInstance3D
-	return node.multimesh.instance_count if node != null else 0
+	var total := 0
+	for node in get_children():
+		if node.get_meta("rule_id", "") == rule_id:
+			total += (node as MultiMeshInstance3D).multimesh.instance_count
+	return total
 
 
 func _mark_blocked(layout: StillmereLayout) -> void:
@@ -61,6 +72,8 @@ func _mark_blocked(layout: StillmereLayout) -> void:
 			var steps := maxi(1, int(a.distance_to(b) / (CLEAR_CELL * 0.5)))
 			for s in steps + 1:
 				_block_disc(a.lerp(b, float(s) / steps), PATH_CLEARANCE)
+	for spot: Array in layout.data.get("trodden", []):
+		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]))
 	for entry: Dictionary in layout.pois():
 		_block_disc(Vector2(float(entry["x"]), float(entry["z"])), float(entry["r"]) * 0.6)
 
@@ -78,6 +91,16 @@ func _block_disc(center: Vector2, radius: float) -> void:
 
 func _is_blocked(x: float, z: float) -> bool:
 	return _blocked.has(Vector2i(floori(x / CLEAR_CELL), floori(z / CLEAR_CELL)))
+
+
+## True inside a ploughed field of the layout (`fields`: centre, size, yaw).
+func _in_field(x: float, z: float) -> bool:
+	for field: Dictionary in _fields:
+		var offset := Vector2(x - float(field["c"][0]), z - float(field["c"][1]))
+		var local := offset.rotated(deg_to_rad(float(field["yaw"]))).abs()
+		if local.x < float(field["size"][0]) * 0.5 and local.y < float(field["size"][1]) * 0.5:
+			return true
+	return false
 
 
 func _slope_at(x: float, z: float) -> float:
@@ -103,6 +126,8 @@ func _scatter(rule: Dictionary) -> void:
 		var z := rng.randf_range(float(area[1]), float(area[3]))
 		if rule.get("avoid_paths", true) and _is_blocked(x, z):
 			continue
+		if rule.get("avoid_fields", false) and _in_field(x, z):
+			continue
 		var h: float = _height_source.call(x, z)
 		if h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0)):
 			continue
@@ -114,25 +139,99 @@ func _scatter(rule: Dictionary) -> void:
 		colors.append(Color(palette[rng.randi() % palette.size()]))
 	if transforms.is_empty():
 		return
-	var instance := MultiMeshInstance3D.new()
-	instance.name = String(rule["id"])
+	var mesh := mesh_from_scene(String(rule.get("mesh", "")))
+	if mesh == null:
+		mesh = _mesh_for(String(rule["shape"]))
+	if rule.has("tint"):
+		mesh = tinted(mesh, Color(rule["tint"]))
+	var material := _material_for(rule)
+	var cells := _split(transforms, _cell_side(rule))
+	for cell: Vector2i in cells:
+		_add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
+
+
+## Side of the cells of a rule: its `cell`, or a share of its visibility range.
+func _cell_side(rule: Dictionary) -> float:
+	var reach := float(rule.get("visible_to", DEFAULT_RANGE))
+	return float(rule.get("cell", maxf(reach * CELL_SHARE, MIN_CELL)))
+
+
+## Groups the instances by square cells of `side` metres. The visibility range of a MultiMesh
+## is measured from the centre of its box: without cells, a rule with a short range over a wide
+## land shows only near the middle of the map.
+func _split(transforms: Array[Transform3D], side: float) -> Dictionary[Vector2i, PackedInt32Array]:
+	var cells: Dictionary[Vector2i, PackedInt32Array] = {}
+	for i in transforms.size():
+		var at := transforms[i].origin
+		var cell := Vector2i(floori(at.x / side), floori(at.z / side))
+		if not cells.has(cell):
+			cells[cell] = PackedInt32Array()
+		cells[cell].append(i)
+	return cells
+
+
+## Null keeps the material of the mesh (`textured`); `wind` sways it with the house shader.
+func _material_for(rule: Dictionary) -> Material:
+	if rule.has("wind"):
+		return wind_material(rule["wind"])
+	if rule.get("textured", false):
+		return null
+	var paint := StandardMaterial3D.new()
+	paint.vertex_color_use_as_albedo = true
+	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return paint
+
+
+## A copy of `mesh` whose own materials are multiplied by `tint`: the same rock reads mossy in
+## a forest and dusty on a plain without a second texture.
+static func tinted(mesh: Mesh, tint: Color) -> Mesh:
+	var copy := mesh.duplicate() as Mesh
+	for i in copy.get_surface_count():
+		var paint := copy.surface_get_material(i) as BaseMaterial3D
+		if paint != null:
+			paint = paint.duplicate() as BaseMaterial3D
+			paint.albedo_color *= tint
+			copy.surface_set_material(i, paint)
+	return copy
+
+
+## The wind shader of the house with the colours, strength and height (m) of `wind`.
+static func wind_material(wind: Dictionary) -> ShaderMaterial:
+	var sway := (load(WIND_MATERIAL) as ShaderMaterial).duplicate() as ShaderMaterial
+	sway.set_shader_parameter("base_color", Color(wind["base"]))
+	sway.set_shader_parameter("tip_color", Color(wind["tip"]))
+	sway.set_shader_parameter("wind_strength", float(wind["strength"]))
+	sway.set_shader_parameter("height_max", float(wind["height"]))
+	return sway
+
+
+func _add_cell(
+	rule: Dictionary,
+	cell: Vector2i,
+	members: PackedInt32Array,
+	transforms: Array[Transform3D],
+	colors: Array[Color],
+	mesh: Mesh,
+	material: Material
+) -> void:
+	var origin := transforms[members[0]].origin
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
-	multi.mesh = _mesh_from_scene(String(rule.get("mesh", "")))
-	if multi.mesh == null:
-		multi.mesh = _mesh_for(String(rule["shape"]))
-	multi.instance_count = transforms.size()
-	for i in transforms.size():
-		multi.set_instance_transform(i, transforms[i])
-		multi.set_instance_color(i, colors[i])
+	multi.mesh = mesh
+	multi.instance_count = members.size()
+	for i in members.size():
+		var at := transforms[members[i]]
+		at.origin -= origin
+		multi.set_instance_transform(i, at)
+		multi.set_instance_color(i, colors[members[i]])
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
+	instance.set_meta("rule_id", String(rule["id"]))
+	instance.position = origin
 	instance.multimesh = multi
-	if not rule.get("textured", false):
-		var material := StandardMaterial3D.new()
-		material.vertex_color_use_as_albedo = true
-		material.cull_mode = BaseMaterial3D.CULL_DISABLED
-		instance.material_override = material
-	instance.visibility_range_end = float(rule.get("visible_to", 300.0))
+	instance.material_override = material
+	instance.visibility_range_end = float(rule.get("visible_to", DEFAULT_RANGE))
 	instance.cast_shadow = (
 		GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		if rule.get("shadow", false)
@@ -157,6 +256,7 @@ func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: flo
 		hull.set_instance_transform(i, multi.get_instance_transform(i))
 	var instance := MultiMeshInstance3D.new()
 	instance.name = "%s_outline" % source.name
+	instance.position = source.position
 	instance.multimesh = hull
 	var material := ShaderMaterial.new()
 	material.shader = shader
@@ -190,7 +290,7 @@ func _smoothed(mesh: Mesh) -> Mesh:
 ## null when `path` is empty or cannot be loaded. Its vertex colours are kept: the instance
 ## colour of the rule multiplies them, so rules with a mesh use near-white tints. A rule with
 ## `"textured": true` keeps the glb's own material (baked texture) instead.
-func _mesh_from_scene(path: String) -> Mesh:
+static func mesh_from_scene(path: String) -> Mesh:
 	if path == "" or not ResourceLoader.exists(path):
 		return null
 	var scene: PackedScene = load(path)
@@ -207,9 +307,9 @@ func _mesh_from_scene(path: String) -> Mesh:
 
 ## Low-poly shapes, all one colour (the instance colour tints them). Unit size.
 func _mesh_for(shape: String) -> Mesh:
+	if shape in ["reed", "tuft", "plume"]:
+		return _grass_mesh(shape)
 	match shape:
-		"reed":
-			return _reed_mesh()
 		"tree":
 			return _tree_mesh(3, 0.45, 9.0, 3.2)
 		"cedar":
@@ -228,9 +328,8 @@ func _mesh_for(shape: String) -> Mesh:
 			rock.radial_segments = 8
 			rock.rings = 4
 			return _lifted(rock, 0.3)
-		_:
-			push_error("LandDressing: unknown shape %s" % shape)
-			return BoxMesh.new()
+	push_error("LandDressing: unknown shape %s" % shape)
+	return BoxMesh.new()
 
 
 ## Two crossed bent blades of reed, 1.6 m tall.
@@ -243,6 +342,42 @@ func _reed_mesh() -> Mesh:
 		surface.add_vertex(-side)
 		surface.add_vertex(side)
 		surface.add_vertex(lean + Vector3(0.0, 1.6, 0.0))
+	return surface.commit()
+
+
+func _grass_mesh(shape: String) -> Mesh:
+	if shape == "reed":
+		return _reed_mesh()
+	if shape == "plume":
+		return tuft_mesh(7, 1.6, 0.022, 0.42)
+	return tuft_mesh(14, 0.8, 0.02, 0.42)
+
+
+## A clump of `blades` leaning outwards from one root, `height` tall and `lean` wide.
+static func tuft_mesh(blades: int, height: float, width: float, lean: float) -> Mesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in blades:
+		var angle := TAU * i / blades + 0.7 * (i % 3)
+		var out := Vector3(cos(angle), 0.0, sin(angle))
+		var side := Vector3(-out.z, 0.0, out.x) * width
+		var tall := height * (0.65 + 0.35 * float((i * 5) % blades) / blades)
+		var root := out * lean * 0.25
+		var bend := root + out * lean * 0.35 + Vector3(0.0, tall * 0.6, 0.0)
+		var tip := root + out * lean + Vector3(0.0, tall, 0.0)
+		surface.set_normal((Vector3.UP + out * 0.5).normalized())
+		for point: Vector3 in [
+			root - side,
+			root + side,
+			bend + side * 0.8,
+			root - side,
+			bend + side * 0.8,
+			bend - side * 0.8,
+			bend - side * 0.8,
+			bend + side * 0.8,
+			tip
+		]:
+			surface.add_vertex(point)
 	return surface.commit()
 
 
