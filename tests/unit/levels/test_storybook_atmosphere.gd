@@ -35,7 +35,7 @@ func test_cloud_coverage_defaults_to_half_sky() -> void:
 
 func test_unknown_water_kind_falls_back_to_the_lake() -> void:
 	var material := StorybookAtmosphere.make_water_material("nope")
-	assert_object(material.get_shader_parameter("deep_color")).is_equal(Color("#284447"))
+	assert_object(material.get_shader_parameter("deep_color")).is_equal(Color("#1C3236"))
 
 
 func test_every_water_kind_has_its_bible_colours() -> void:

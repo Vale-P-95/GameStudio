@@ -33,3 +33,13 @@ func test_rain_weakens_the_sun_and_closes_the_sky() -> void:
 	assert_float(wet["cloud_coverage"]).is_greater(0.9)
 	assert_float((wet["sky_top"] as Color).s).is_less((clear["sky_top"] as Color).s)
 	assert_float(clear["energy"]).is_equal(2.0)
+
+
+func test_distance_fog_leaves_the_near_ground_clear() -> void:
+	var env := Environment.new()
+
+	DayNightCycle.apply_depth_fog(env, {"begin": 40, "end": 300, "strength": 200}, 0.01)
+
+	assert_int(env.fog_mode).is_equal(Environment.FOG_MODE_DEPTH)
+	assert_float(env.fog_depth_begin).is_equal(40.0)
+	assert_float(env.fog_density).is_equal_approx(0.92, 0.001)
