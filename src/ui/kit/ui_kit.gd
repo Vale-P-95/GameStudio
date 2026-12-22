@@ -19,12 +19,13 @@ const RIBBON_INK := UiPalette.PAPER
 const _FONTS := "res://assets/ui/fonts/"
 const _ART := "res://assets/ui/kit/"
 
-## Painted sheets: texture and its nine-patch margins in texture pixels
-## (left, top, right, bottom), wide enough to keep the ivy corners whole.
+## Painted sheets: texture, its nine-patch margins (left, top, right, bottom)
+## wide enough to keep the ivy corners whole, drawing scale and the width the
+## margins were measured on.
 const PAPERS := {
-	&"sheet": ["sheet_dialogue.png", Vector4(200, 150, 140, 165), 0.8],
-	&"page": ["page_menu.png", Vector4(150, 190, 140, 180), 0.8],
-	&"slip": ["slip.png", Vector4(60, 45, 60, 45), 0.7],
+	&"sheet": ["sheet_dialogue.png", Vector4(200, 150, 140, 165), 0.8, 1291],
+	&"page": ["page_menu.png", Vector4(150, 190, 140, 180), 0.8, 768],
+	&"slip": ["slip.png", Vector4(60, 45, 60, 45), 0.7, 557],
 }
 
 
@@ -58,10 +59,17 @@ static func art(piece: String) -> Texture2D:
 	return load(_ART + piece + ".png")
 
 
+## How much the sheet was shrunk on import (the CI caps texture sizes), so
+## margins and drawing scale can follow it.
+static func paper_shrink(kind: StringName) -> float:
+	var spec: Array = PAPERS[kind]
+	return art(String(spec[0]).get_basename()).get_width() / float(spec[3])
+
+
 ## StyleBox of a painted sheet, in texture pixels (PaperPanel scales it).
 static func paper_box(kind: StringName) -> StyleBoxTexture:
 	var spec: Array = PAPERS[kind]
-	var margins: Vector4 = spec[1]
+	var margins: Vector4 = spec[1] * paper_shrink(kind)
 	var box := StyleBoxTexture.new()
 	box.texture = art(String(spec[0]).get_basename())
 	box.texture_margin_left = margins.x

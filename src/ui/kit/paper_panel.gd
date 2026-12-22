@@ -19,7 +19,7 @@ func _init(sheet: StringName = &"sheet", inner := Vector2(64, 48)) -> void:
 
 func _ready() -> void:
 	_box = UiKit.paper_box(kind)
-	_scale = UiKit.px(UiKit.PAPERS[kind][2])
+	_scale = UiKit.px(UiKit.PAPERS[kind][2]) / UiKit.paper_shrink(kind)
 	for side: String in ["left", "right"]:
 		add_theme_constant_override("margin_" + side, roundi(UiKit.px(padding.x)))
 	for side: String in ["top", "bottom"]:
