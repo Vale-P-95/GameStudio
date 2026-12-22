@@ -57,7 +57,7 @@
    ],
    "shadow": true,
    "visible_to": 400,
-   "mesh": "res://assets/art/3d/environments/stillmere/stillmere_alder_a/stillmere_alder_a_LOD2.glb",
+   "mesh": "res://assets/art/3d/environments/stillmere/stillmere_alder_a/stillmere_alder_a_LOD1.glb",
    "textured": true
   },
   {
@@ -107,8 +107,8 @@
    "id": "driftwood",
    "shape": "stump",
    "count": 60,
-   "min_h": -0.3,
-   "max_h": 1.5,
+   "min_h": 0.15,
+   "max_h": 1.2,
    "max_slope": 0.4,
    "colors": [
     "#FFFFFF",
@@ -120,7 +120,7 @@
     1.4
    ],
    "visible_to": 200,
-   "mesh": "res://assets/art/3d/environments/stillmere/stillmere_driftwood/stillmere_driftwood_LOD2.glb",
+   "mesh": "res://assets/art/3d/environments/stillmere/stillmere_driftwood/stillmere_driftwood_LOD1.glb",
    "textured": true
   }
  ]

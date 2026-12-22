@@ -14,6 +14,8 @@ const RULES := {
 	"stillmere": ["woods_trees", "driftwood", "rocks"],
 }
 const EYE_HEIGHT := 1.7
+## Instances farther than this from the centre are on the border ridge and are skipped.
+const PLAY_AREA := 420.0
 const DISTANCE := 7.0
 ## How far above its base each rule's piece is looked at, in metres (default 2).
 const LOOK_HEIGHT := {"driftwood": 0.3, "fallen_logs": 0.7, "rocks": 0.7, "dead_snags": 4.0}
@@ -42,14 +44,36 @@ func _ready() -> void:
 			print("no rule ", rule_id)
 			continue
 		var multi := (found[0] as MultiMeshInstance3D).multimesh
-		var at := multi.get_instance_transform(multi.instance_count / 2).origin
+		var at := _flattest_instance(multi, world)
 		var dist := DISTANCE * (0.5 if rule_id in NEAR_RULES else 1.0)
 		var eye := at + Vector3(dist, 0.0, dist)
 		eye.y = world.call("height_at", eye.x, eye.z) + EYE_HEIGHT
 		camera.global_position = eye
 		camera.look_at(at + Vector3.UP * float(LOOK_HEIGHT.get(rule_id, 2.0)), Vector3.UP)
-		for i in 12:
+		for i in 30:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, rule_id])
 		print("saved ", rule_id)
 	get_tree().quit()
+
+
+## Origin of the instance (out of the first 300) that stands on the flattest ground, so a
+## close-up is not blocked by the slope in front of the camera.
+func _flattest_instance(multi: MultiMesh, world: Node3D) -> Vector3:
+	var best := multi.get_instance_transform(0).origin
+	var best_slope := INF
+	for i in mini(multi.instance_count, 600):
+		var origin := multi.get_instance_transform(i).origin
+		if absf(origin.x) > PLAY_AREA or absf(origin.z) > PLAY_AREA:
+			continue
+		var h: float = world.call("height_at", origin.x, origin.z)
+		var slope := (
+			absf(float(world.call("height_at", origin.x + DISTANCE, origin.z)) - h)
+			+ absf(float(world.call("height_at", origin.x, origin.z + DISTANCE)) - h)
+			+ absf(float(world.call("height_at", origin.x + 3.0, origin.z + 3.0)) - h)
+		)
+		if slope < best_slope:
+			best_slope = slope
+			best = origin
+	print("instance at ", best, " slope ", best_slope)
+	return best
