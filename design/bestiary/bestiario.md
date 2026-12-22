@@ -386,7 +386,11 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Tarantasio, riferimento Higgsfield](../../assets/art/concept/creatures/tarantasio/tarantasio_riferimento_higgsfield.jpg)
 
-![Tarantasio, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/tarantasio/tarantasio_stile_c_34.jpg)
+![Tarantasio, tavola multivista Higgsfield](../../assets/art/concept/creatures/tarantasio/tarantasio_tavola_multivista.jpg)
+
+![Tarantasio, modello 3D nel motore di gioco](../../assets/art/concept/creatures/tarantasio/tarantasio_modello_godot.jpg)
+
+![Tarantasio, attacchi e movimenti nel motore di gioco](../../assets/art/concept/creatures/tarantasio/tarantasio_animazioni.jpg)
 
 ## Mari e coste
 
