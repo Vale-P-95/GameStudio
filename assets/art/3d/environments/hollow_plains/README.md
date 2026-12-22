@@ -11,3 +11,8 @@ Dalla tavola `assets/art/concept/environments/hollow-plains-elementi-ripetibili-
 | `hollow_plains_thorn_tree/` albero di spine | 3,5 m | 12.978 | 1,6 |
 
 Confronto: `production/qa/evidence/environments/hollow-plains-eight-vales-elementi-2026-12-22.jpg`.
+
+## Edifici in Blender
+
+`house_a`, `house_b`, `house_long`, `house_thatch`, `barn` e `house_ruin` sono fatti in Blender senza crediti (D-055).
+Misure, triangoli e uso: [`hp_house_kit/README.md`](hp_house_kit/README.md).
