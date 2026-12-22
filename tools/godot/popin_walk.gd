@@ -3,7 +3,7 @@
 ##
 ## Usage (windowed, Forward+):
 ##   godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync \
-##     res://tools/godot/popin_walk.tscn -- <land> <x0> <z0> <x1> <z1> <out_dir> [film|bench] [noblend]
+##     res://tools/godot/popin_walk.tscn -- <land> <x0> <z0> <x1> <z1> <out> [film|bench] [noblend]
 ## `film` saves one frame every STEP and writes the change between frames: a pop or a flash is
 ## a frame that changes much more than its neighbours. `bench` only measures times and draws,
 ## and lists every slow frame with where its time went. `noblend` turns off the blend between
@@ -27,7 +27,7 @@ const SPIKE_MS := 20.0
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() < 6 or not LANDS.has(args[0]):
-		printerr("usage: -- <land> <x0> <z0> <x1> <z1> <out_dir> [film|bench]")
+		printerr("usage: -- <land> <x0> <z0> <x1> <z1> <out> [film|bench]")
 		get_tree().quit(1)
 		return
 	var from := Vector2(float(args[1]), float(args[2]))
