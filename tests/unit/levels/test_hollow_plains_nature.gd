@@ -89,7 +89,10 @@ func test_horizon_starts_under_the_border_and_carries_mesas() -> void:
 	var spec: Dictionary = LandDressing.load_rules(DRESSING)["horizon"]
 	ring.setup(spec, LAND_SIZE * 0.5, _flat)
 	var box := ring.mesh.get_aabb()
-	assert_float(box.end.y).is_greater(120.0)
+	var mesas := ring.get_node("Mesas").get_children()
+	assert_int(mesas.size()).is_equal(spec["mesas"].size())
+	for mesa: MeshInstance3D in mesas:
+		assert_float(mesa.position.y + mesa.get_aabb().end.y).is_greater(80.0)
 	assert_float(box.size.x).is_greater(LAND_SIZE * 2.0)
 	var first: Vector3 = ring.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX][0]
 	assert_float(first.y).is_less(20.0)

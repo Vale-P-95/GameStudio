@@ -135,6 +135,10 @@ Monete, artigiani e leprecauno restano fuori dal vertical slice, come dice il §
 - **Creature di contorno** (PR 325): propone materiali nuovi (pelli, penne, carne) che vanno aggiunti al catalogo con almeno una ricetta ciascuno.
 - **Level design:** interni, cantine e punti di raccolta. **Trama:** testi di racconti, ricordi e maestri.
 
+### Oggetti interattivi negli interni (richiesta di Valerio, 22/12/2026)
+
+Un solo sistema per tutto ciò che si tocca: l'oggetto puntato si evidenzia con il suo nome e si può **raccogliere** (finisce nelle scorte), **prendere in mano, spostare e posare** con la fisica, o **esaminare da vicino**. Le posizioni cambiate e le cose raccolte si salvano. Si prova prima nella locanda; il thread "Arredare gli interni degli edifici" prepara gli oggetti (nodo `Props` sotto ogni `InteriorRoom`), questo thread scrive il componente.
+
 ## 7. Cosa non propongo
 
 Livelli, esperienza, peso, usura delle armi, estrazioni casuali di bottino, parti staccate dalle creature del libro, seconda valuta, segnalini dei collezionabili.

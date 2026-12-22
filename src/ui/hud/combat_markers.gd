@@ -5,7 +5,9 @@ class_name CombatMarkers
 extends Control
 
 const EDGE_MARGIN := 56.0
-const ARC_RADIUS := 34.0
+## Extra room at the bottom, above the key hints.
+const HINT_CLEARANCE := 110.0
+const ARC_RADIUS := 44.0
 const ARC_SPAN := deg_to_rad(80.0)
 
 var player: Player
@@ -57,7 +59,7 @@ func _draw() -> void:
 	_draw_part_mark()
 	for attack in hidden_attacks():
 		var direction: Vector2 = attack["direction"]
-		var at := edge_point(direction, size, EDGE_MARGIN)
+		var at := edge_point(direction, size - Vector2(0, HINT_CLEARANCE), EDGE_MARGIN)
 		_draw_tell(at, direction.angle(), attack["parryable"])
 
 
@@ -81,8 +83,8 @@ func _draw_tell(at: Vector2, angle: float, parryable: bool) -> void:
 	var to := angle + ARC_SPAN * 0.5
 	var color := Creature.TELEGRAPH_PARRYABLE if parryable else Creature.TELEGRAPH_DODGE
 	var outline := UiPalette.SEPIA if parryable else UiPalette.PAPER
-	draw_arc(centre, ARC_RADIUS, from, to, 24, outline, 12.0, true)
-	draw_arc(centre, ARC_RADIUS, from, to, 24, color, 7.0, true)
+	draw_arc(centre, ARC_RADIUS, from, to, 24, outline, 17.0, true)
+	draw_arc(centre, ARC_RADIUS, from, to, 24, color, 10.0, true)
 	if parryable:
 		draw_arc(centre, ARC_RADIUS - 13.0, from, to, 24, outline, 5.0, true)
 		draw_arc(centre, ARC_RADIUS - 13.0, from, to, 24, color, 2.5, true)

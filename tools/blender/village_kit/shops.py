@@ -300,7 +300,7 @@ def inn(R):
     for i in range(7): x = lerp(-X, X, i/6); log(mb, R, (x, -Y-1.15, H1-.02), (x, Y+.42, H1-.02), .095, wob=.1)
     deck(mb, R, -x2-.02, x2+.02, -Y-1.2, -y2+.02, H1+.12); zu = H1+.10
     for q, (x, y, rz, w) in enumerate(face_sides(-x2, x2, -y2, y2)):
-        with put(mb, x, y, 0, rz): 
+        with put(mb, x, y, 0, rz), thick(1.34):
             timber_wall(mb, R, w, H2, zu, rose, 5 if q % 2 == 0 else 4, brace=(0, 3) if q % 2 else (1, -4), wood=wd)
             for x_ in ((w*.3, w*.7) if q % 2 == 0 else (w*.375, w*.625)):
                 with put(mb, x_, -.06, zu+.85): win(mb, R, .72, .95, frame=wd, box=q == 0, lit=True)
@@ -311,26 +311,31 @@ def inn(R):
         with tint(mb, col): mb.add([(-half, 0, 0), (half, 0, 0), (0, 0, zt)], [(0, 1, 2)], [uv(PLASTER, 0, 0), uv(PLASTER, 1, 0), uv(PLASTER, .5, 1)], [1.]*3, smooth=False)
         with tint(mb, wd): beam(mb, R, (-half, .02), (0, zt), .17, .18); beam(mb, R, (half, .02), (0, zt), .17, .18); beam(mb, R, (0, zt*.62), (0, zt-.1), .15, .15); beam(mb, R, (-half*.42, zt*.58), (half*.42, zt*.58), .14, .15); [(beam(mb, R, (s_*half*.40, .05), (s_*half*.40, zt*.56), .12, .13), beam(mb, R, (s_*half*.78, .06), (s_*half*.46, zt*.46), .10, .11), beam(mb, R, (s_*.03, zt*.62), (s_*half*.24, zt*.74), .09, .10)) for s_ in (-1, 1)]
     for sg in (-1, 1):
-        with put(mb, sg*x2, 0, zE, 90*sg): gab(y2, zR-zE-.2, rose)
+        with put(mb, sg*x2, 0, zE, 90*sg), thick(1.35): gab(y2, zR-zE-.2, rose)
     gx, gw = 1.75, 1.55                                                                          # abbaino grande sul fronte
     with put(mb, gx, -y2-.12, zE-.05):
         gab(gw, 1.75, rose)
-        with put(mb, 0, -.05, .28): win(mb, R, .62, .72, frame=wd)
+        with put(mb, 0, -.05, .28): win(mb, R, .62, .72, frame=wd, lit=True)
     with put(mb, gx, 0, 0, 90): gable_roof(mb, R, -y2-.55, 0, gw+.35, zE-.25, zE+1.82, 'shingle', red, flare=.12, su=.42, sv=.36)
     # balcone, scala, camini, insegna
-    yb = -Y-1.12; rail(mb, R, (-x2, yb, zu+.05), (x2-1.05, yb, zu+.05), .95, 5); rail(mb, R, (-x2, yb, zu+.05), (-x2, -y2, zu+.05), .95, 1)
+    yb = -Y-1.12; xl, yl = -x2-.92, -.62; deck(mb, R, xl-.06, -x2+.02, yb-.08, yl, H1+.12)         # il balcone gira sul fianco sinistro, fino al camino
+    with thick(1.3): rail(mb, R, (xl, yb, zu+.05), (x2-1.05, yb, zu+.05), .95, 6); rail(mb, R, (xl, yl, zu+.05), (xl, yb, zu+.05), .95, 2); rail(mb, R, (-x2, yl, zu+.05), (xl, yl, zu+.05), .95, 1)
+    for y in (yb+.12, -Y+.1, -1.65, yl-.12): log(mb, R, (xl-.12, y, H1-.02), (-X+.2, y, H1-.02), .10, wob=.1); (log(mb, R, (-X-.05, y, H1-.95), (xl+.12, y, H1-.10), .08, wob=.12, seg=2) if y > -Y else None)
+    for x, y, s_ in ((xl+.25, -2.9, 1.), (xl+.22, -1.5, .8), (xl+.26, -.95, .9)):
+        with put(mb, x, y, H1+.16): merge(mb, pot(R, s_, True))
     for x in (-X+.05, -1.0, 1.0): log(mb, R, (x, -Y-.1, H1-.85), (x, yb+.1, H1-.1), .075, wob=.1, seg=2)
     stair(mb, R, (x2+1.65, yb+.45, 0), (x2-.95, yb+.45, zu+.1), .85, rails=(-1, 1)); log(mb, R, (x2-.6, yb, -.3), (x2-.6, yb, H1), .11, wob=.1); log(mb, R, (x2-.6, yb+.9, -.3), (x2-.6, yb+.9, H1), .11, wob=.1)
     with put(mb, -x2-.10, .2, -.3): round_chimney(mb, R, .62, 9.6, .40)
     with put(mb, .3, 1.1, zR-1.0): round_chimney(mb, R, .40, 2.2, .32)
-    with put(mb, -x2+.25, yb+.05, 2.35+H1-.6, -58): sign(mb, R, L=1.25)
+    with put(mb, -x2-.02, -y2+.14, zu+2.12, -90): sign_iron(mb, R, 1.75)
+    with put(mb, x2+.12, yb+.42, 0): merge(mb, woodpile(R, .95, 5), 0, 0, 0)
     lantern(mb, R, -1.5, -Y-.32, 2.05); lantern(mb, R, .2, -Y-.32, 2.05)
     with put(mb, -2.2, -Y-.62, 0): plank(mb, R, (0, 0, .44), (1.4, .36, .08)); [log(mb, R, (s_*.5, 0, -.05), (s_*.5, 0, .4), .08, wob=.1, seg=2) for s_ in (-1, 1)]
     with put(mb, X+.12+.8, 1.15, 0, 90): hatch(mb, R)
     with put(mb, 1.0, -Y-.75, 0): barrel(mb, R, .32, .8)
     with put(mb, 1.62, -Y-.62, 0): barrel(mb, R, .28, .68)
     merge(mb, pot(R, 1.3), .35, -Y-.55); flowers(mb, R, [(-X-.2, -Y-.3), (-X-.25, .4), (X+.25, 1.8)], '#C9607A'); tufts(mb, R, [(X+.3, -.2), (-1.5, Y+.3), (1.5, Y+.3), (-X-.1, 1.8)])
-    return mb, [((-X-.08, -Y-.08, -.4), (X+.08, Y+.08, H1)), ((X, .02, -.3), (X+1.72, 2.28, .5)), ((-x2, -y2, H1), (x2, y2, zE+.6)), ((-x2, yb-.05, H1), (x2, -y2, H1+.18)), ((-x2, yb-.06, H1+.18), (x2-1.05, yb+.06, H1+1.1))]+[((x2+1.65-2.6*(k+1)/12, yb+.02, -.1), (x2+1.65-2.6*k/12, yb+.9, 2.95*(k+1)/12)) for k in range(12)]
+    return mb, [((-X-.08, -Y-.08, -.4), (X+.08, Y+.08, H1)), ((X, .02, -.3), (X+1.72, 2.28, .5)), ((-x2, -y2, H1), (x2, y2, zE+.6)), ((-x2, yb-.05, H1), (x2, -y2, H1+.18)), ((xl-.05, yb-.05, H1), (-x2, yl, H1+.18)), ((xl-.06, yb-.06, H1+.18), (xl+.06, yl, H1+1.1)), ((xl, yl-.06, H1+.18), (-x2, yl+.06, H1+1.1)), ((x2-.4, yb+.1, 0), (x2+.62, yb+.8, .8)), ((xl, yb-.06, H1+.18), (x2-1.05, yb+.06, H1+1.1))]+[((x2+1.65-2.6*(k+1)/12, yb+.02, -.1), (x2+1.65-2.6*k/12, yb+.9, 2.95*(k+1)/12)) for k in range(12)]
 def market_hall(R):
     mb = MB(); A = 3.0; H = 2.75
     for q, (x, y, rz, w) in enumerate(face_sides(-A-.55, A+.55, -A-.55, A+.55)):

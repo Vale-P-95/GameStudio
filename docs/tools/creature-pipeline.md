@@ -278,3 +278,16 @@ Colori fedeli al concept senza proiezione (tavole di props con una sola vista pe
 (render neutro da azimut ed elevazione dati) e `tools/environment/colore_dal_concept.py` (sposta L*, croma e tinta della
 base color finche' la sagoma del render ha il colore medio del soggetto nella tavola). Esempi in
 `assets/art/3d/environments/cedar_deep/README.md`.
+
+## Clip di stanchezza (22/12/2026)
+
+`blender/rig_clips_tired.py` crea TiredIdle e TiredWalk per uno scheletro a quattro zampe (postura incrinata del
+combattimento) e le esporta in un GLB senza mesh né texture, che il `CreatureAnimator` carica da `tired_clips`.
+Va eseguito su ogni creatura: le rotazioni dipendono dalla posa di riposo del suo scheletro. Funziona anche con il
+modulo `bpy` di PyPI.
+
+```bash
+blender -b -P tools/creature_pipeline/blender/rig_clips_tired.py -- --rigged assets/art/creatures/hodag/hodag_rigged.glb \
+  --config tools/creature_pipeline/examples/hodag/hodag_rig.toml --out assets/art/creatures/hodag/hodag_tired.glb
+```
+

@@ -1,4 +1,5 @@
-## A creature's body sounds: being hit, footsteps and a few gestures of its own.
+## A creature's body sounds: being hit, footsteps and a few gestures of its own,
+## and the shared cue of an attack (white can be parried, red must be dodged).
 ##
 ## Child of a Creature. Takes are found by name, `sfx_<creature>_<what>_NN.wav`,
 ## so a new take only has to be dropped in the folder. It listens to the
@@ -13,6 +14,8 @@ const STRIDES: Dictionary[StringName, float] = {
 	&"hodag": 2.2, &"kappa": 0.9, &"humbaba": 3.6, &"tarantasio": 0.0
 }
 
+const TELL_DIR := "res://audio/sfx/sfx_tell_%s_%s_01.wav"
+var tell: AudioStreamPlayer3D
 var players: Dictionary[StringName, AudioStreamPlayer3D] = {}
 
 var _walked := 0.0
@@ -55,6 +58,8 @@ func _listen() -> void:
 			players[sound] = _make_player(takes)
 	_last_position = _creature.global_position
 	Events.hit_landed.connect(_on_hit_landed)
+	tell = _make_player(null)
+	_creature.attack_started.connect(_on_attack_started)
 	for part in _creature.find_children("*", "BreakablePart", true, false):
 		(part as BreakablePart).broken.connect(play.bind(&"spine_break"))
 	if _creature.has_signal(&"dish_tipped"):
@@ -63,6 +68,24 @@ func _listen() -> void:
 		_creature.connect(&"bowed_back", play.bind(&"dish_spill"))
 	if _creature.has_signal(&"dive_changed"):
 		_creature.connect(&"dive_changed", _on_dive_changed)
+
+
+## Which cue an attack gets: `cord` when it travels or starts unseen, else `breath`.
+static func tell_path(parryable: bool, far: bool) -> String:
+	return TELL_DIR % ["cord" if far else "breath", "parry" if parryable else "dodge"]
+
+
+func _on_attack_started(attack: AttackData) -> void:
+	# A warning made for this very attack wins over the shared cue.
+	var voice := _creature.get_node_or_null("Voice") as CreatureVoice
+	if voice != null and voice.attack_warnings.has(attack.id):
+		return
+	var far := attack.travel_speed > 0.0
+	var camera := get_viewport().get_camera_3d()
+	if camera != null:
+		far = far or not camera.is_position_in_frustum(_creature.global_position + Vector3.UP)
+	tell.stream = load(tell_path(attack.parryable, far))
+	tell.play()
 
 
 func _on_hit_landed(info: DamageInfo) -> void:

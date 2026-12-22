@@ -51,6 +51,8 @@ func apply_damage(info: DamageInfo) -> float:
 func damage_part(info: DamageInfo) -> bool:
 	if is_broken() or (ranged_only and not info.ranged):
 		return false
+	if resolve != null:
+		PartUnderline.of(resolve).struck(self, info)
 	hp = maxf(hp - part_damage(info), 0.0)
 	if is_broken():
 		_break()

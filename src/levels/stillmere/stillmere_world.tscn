@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" path="res://src/levels/stillmere/stillmere_world.gd" id="1_world"]
 [ext_resource type="PackedScene" path="res://src/levels/audio/stillmere_audio.tscn" id="2_audio"]
+[ext_resource type="Script" path="res://src/ui/dialogue/npc_talk.gd" id="3_talk"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/wind_field.gd" id="atmo_wind"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/water_motion.gd" id="atmo_water"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="atmo_day"]
 
 [node name="StillmereWorld" type="Node3D"]
 script = ExtResource("1_world")
+gathering_path = "res://src/levels/stillmere/data/stillmere_gathering.json"
 
 [node name="LandAudio" parent="." instance=ExtResource("2_audio")]
 
@@ -19,3 +21,6 @@ script = ExtResource("atmo_water")
 
 [node name="DayNightCycle" type="Node" parent="."]
 script = ExtResource("atmo_day")
+
+[node name="NpcTalk" type="Node" parent="."]
+script = ExtResource("3_talk")

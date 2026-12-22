@@ -1,0 +1,120 @@
+## What the interact key does in a land (D-057): pick up the gathering point
+## underfoot, or rest and open the binder's bench. Also puts the belt on the
+## Stores and tells the HUD what can be done here.
+class_name FieldInteraction
+extends Node
+
+const TOOLS_DIR := "res://src/resources/tools"
+
+## Gathering points of this land, or null where there are none yet.
+var gathering: Gathering
+var catalog := ItemCatalog.new()
+var _world: StillmereWorld
+var _player: Player
+var _stores: Stores
+var _prompt: String = ""
+
+
+func setup(world: StillmereWorld, player: Player, stores: Stores) -> void:
+	_world = world
+	_player = player
+	_stores = stores
+
+
+func _ready() -> void:
+	_bind_kit()
+	if _world.gathering_path == "":
+		return
+	gathering = Gathering.new()
+	gathering.name = "Gathering"
+	_world.add_child(gathering)
+	var water := _world.layout.water_level() if _world.layout.has_water() else -INF
+	gathering.build(
+		_world.gathering_path, _world.height_at, water, StillmereWorld.LAYER_PLAYER_BODY
+	)
+
+
+func _process(_delta: float) -> void:
+	var text := ""
+	var point := gathering.in_reach(_player) if gathering != null else null
+	var values := {"key": HintData.key_label(&"interact")}
+	if point != null:
+		values["name"] = Gathering.item_name(point, catalog)
+		text = tr("UI.HUD.GATHER_PROMPT").format(values)
+	elif _rest_point_in_reach() != "":
+		text = tr("UI.HUD.REST_PROMPT").format(values)
+	if text != _prompt:
+		_prompt = text
+		Events.action_prompt_changed.emit(text)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	if gather():
+		get_viewport().set_input_as_handled()
+		return
+	var poi := _rest_point_in_reach()
+	if poi != "":
+		_world.rest(poi)
+		open_bench()
+		get_viewport().set_input_as_handled()
+
+
+## Picks up the gathering point Wren stands on. False if there is none.
+func gather() -> bool:
+	var point := gathering.in_reach(_player) if gathering != null else null
+	if point == null:
+		return false
+	var text := tr("UI.HUD.GATHERED").format(
+		{"count": point.count, "name": Gathering.item_name(point, catalog)}
+	)
+	gathering.collect(point, _stores, catalog)
+	Events.margin_note_requested.emit(text)
+	return true
+
+
+## A rest: the kit is restocked and the plants grow back.
+func restock() -> void:
+	_player.belt.refill()
+	if gathering != null:
+		gathering.regrow()
+
+
+## Opens the binder's bench over the game.
+func open_bench() -> BenchPanel:
+	var bench := BenchPanel.new()
+	bench.setup(_stores, catalog, _player.belt, _all_tools())
+	add_child(bench)
+	return bench
+
+
+func _rest_point_in_reach() -> String:
+	for node in get_tree().get_nodes_in_group("rest_point"):
+		var area := node as Area3D
+		if area != null and area.overlaps_body(_player):
+			return String(area.get_meta("poi_id"))
+	return ""
+
+
+## The belt draws on the Stores, with the slots chosen at the bench.
+func _bind_kit() -> void:
+	_stores.stock_starter(catalog)
+	_player.belt.bind_stores(_stores, catalog)
+	if _stores.belt_tools.is_empty():
+		return
+	var by_id := {}
+	for t in _all_tools():
+		by_id[t.id] = t
+	var chosen: Array[QuickToolData] = []
+	for id in _stores.belt_tools:
+		chosen.append(by_id.get(id))
+	_player.belt.equip(chosen)
+
+
+static func _all_tools() -> Array[QuickToolData]:
+	var out: Array[QuickToolData] = []
+	for res in DataRegistry.load_dir(TOOLS_DIR):
+		if res is QuickToolData:
+			out.append(res)
+	return out

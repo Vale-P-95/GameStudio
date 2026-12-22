@@ -22,6 +22,10 @@ var grafts: Dictionary[StringName, int] = {}
 var parts: Array[PartInstance] = []
 ## Built weapons.
 var weapons: Array[WeaponInstance] = []
+## Quick-tool ids in the belt, in slot order. Empty: the default belt.
+var belt_tools: Array[StringName] = []
+## True once a new game has received its starting kit.
+var stocked: bool = false
 
 var _next_uid: int = 1
 
@@ -143,6 +147,17 @@ func refill_at_rest(items: Array[ConsumableData]) -> void:
 		_add(kit, item.id, missing)
 
 
+## The kit of a new game, once: the free items full and two baits.
+func stock_starter(catalog: ItemCatalog) -> void:
+	if stocked:
+		return
+	stocked = true
+	refill_at_rest(catalog.consumables())
+	var lure := catalog.get_consumable(&"lure")
+	if lure != null:
+		add_consumable(lure, maxi(2 - kit.get(lure.id, 0), 0))
+
+
 func save_state() -> Dictionary:
 	return {
 		"coins": coins,
@@ -154,6 +169,8 @@ func save_state() -> Dictionary:
 		"parts": parts.map(func(p: PartInstance) -> Dictionary: return p.to_dict()),
 		"weapons": weapons.map(func(w: WeaponInstance) -> Dictionary: return w.to_dict()),
 		"next_uid": _next_uid,
+		"belt_tools": belt_tools.map(func(id: StringName) -> String: return String(id)),
+		"stocked": stocked,
 	}
 
 
@@ -171,6 +188,10 @@ func load_state(state: Dictionary) -> void:
 	for entry: Dictionary in state.get("weapons", []):
 		weapons.append(WeaponInstance.from_dict(entry))
 	_next_uid = int(state.get("next_uid", 1))
+	belt_tools.assign(
+		state.get("belt_tools", []).map(func(id: String) -> StringName: return StringName(id))
+	)
+	stocked = bool(state.get("stocked", false))
 	changed.emit()
 
 

@@ -7,6 +7,7 @@
 script = ExtResource("1_tool")
 id = &"snare_kit"
 display_name = "Snare"
+consumable_id = &"snare_kit"
 kind = 5
 hand_model = ExtResource("2_model")
 charges_per_rest = 1

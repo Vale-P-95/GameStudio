@@ -22,6 +22,7 @@ const CELL_SHARE := 0.5
 const MIN_CELL := 48.0
 const DEFAULT_RANGE := 300.0
 const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
+const STONE_SHADER := preload("res://assets/art/shaders/storybook_stone.gdshader")
 const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
 
 var _rules: Array = []
@@ -32,6 +33,7 @@ var _half := 0.0
 var _fields: Array = []
 var _layout: StillmereLayout
 var _zones: LandZones
+var _patches: Dictionary = {}
 
 
 ## Reads the rule file. Returns null when it is missing or not valid JSON.
@@ -54,6 +56,7 @@ func build(
 ) -> void:
 	_layout = layout
 	_zones = zones
+	_patches = rules.get("patches", {})
 	_rules = rules.get("rules", [])
 	_seed = int(rules.get("seed", 1))
 	_height_source = height_at
@@ -150,7 +153,8 @@ func _scatter(rule: Dictionary) -> void:
 		var h: float = _height_source.call(x, z)
 		if h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0)):
 			continue
-		if _slope_at(x, z) > float(rule.get("max_slope", 1.0)):
+		var slope := _slope_at(x, z)
+		if slope > float(rule.get("max_slope", 1.0)) or slope < float(rule.get("min_slope", 0.0)):
 			continue
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
@@ -159,13 +163,19 @@ func _scatter(rule: Dictionary) -> void:
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
 	if transforms.is_empty():
 		return
+	var cells := _split(transforms, _cell_side(rule))
+	if rule.has("bush"):
+		for cell: Vector2i in cells:
+			_add_bushes(rule, cell, cells[cell], transforms, colors)
+		return
 	var mesh := mesh_from_scene(String(rule.get("mesh", "")))
-	if mesh == null:
+	if rule.has("grass"):
+		mesh = GrassMeshes.patch(String(rule["shape"]))
+	elif mesh == null:
 		mesh = _mesh_for(String(rule["shape"]))
 	if rule.has("tint"):
 		mesh = tinted(mesh, Color(rule["tint"]) * float(rule.get("brighten", 1.0)))
 	var material := _material_for(rule)
-	var cells := _split(transforms, _cell_side(rule))
 	for cell: Vector2i in cells:
 		_add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
 
@@ -190,8 +200,17 @@ func _split(transforms: Array[Transform3D], side: float) -> Dictionary[Vector2i,
 	return cells
 
 
-## Null keeps the material of the mesh (`textured`); `wind` sways it with the house shader.
+## Null keeps the material of the mesh (`textured`); `grass` paints blades and flowers like the
+## meadow (spec of GrassRing.make_material); `stone` paints rocks;
+## `wind` sways it with the house shader.
 func _material_for(rule: Dictionary) -> Material:
+	if rule.has("grass"):
+		var spec: Dictionary = rule["grass"].duplicate()
+		var reach := float(rule.get("visible_to", DEFAULT_RANGE))
+		spec["fade_out"] = [reach * 0.72, reach * 0.95]
+		return GrassRing.make_material(spec, _patches)
+	if rule.has("stone"):
+		return stone_material(rule["stone"])
 	if rule.has("wind"):
 		return wind_material(rule["wind"])
 	if rule.get("textured", false):
@@ -199,6 +218,15 @@ func _material_for(rule: Dictionary) -> Material:
 	var paint := StandardMaterial3D.new()
 	paint.vertex_color_use_as_albedo = true
 	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return paint
+
+
+## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional).
+static func stone_material(stone: Dictionary) -> ShaderMaterial:
+	var paint := ShaderMaterial.new()
+	paint.shader = STONE_SHADER
+	for key: String in stone:
+		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
 	return paint
 
 
@@ -239,14 +267,20 @@ func _add_cell(
 	var origin := transforms[members[0]].origin
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.use_colors = true
+	# The grass shader keeps its masks in the vertex colour: its tint travels as custom data.
+	var grassy := rule.has("grass")
+	multi.use_colors = not grassy
+	multi.use_custom_data = grassy
 	multi.mesh = mesh
 	multi.instance_count = members.size()
 	for i in members.size():
 		var at := transforms[members[i]]
 		at.origin -= origin
 		multi.set_instance_transform(i, at)
-		multi.set_instance_color(i, colors[members[i]])
+		if grassy:
+			multi.set_instance_custom_data(i, colors[members[i]].srgb_to_linear())
+		else:
+			multi.set_instance_color(i, colors[members[i]])
 	var instance := MultiMeshInstance3D.new()
 	instance.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
 	instance.set_meta("rule_id", String(rule["id"]))
@@ -262,6 +296,40 @@ func _add_cell(
 	add_child(instance)
 	if rule.get("outline", false):
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
+
+
+## A cell of bushes: `bush` is a spec of TreeLibrary (model, atlas, lod_ends; the last end is
+## where they vanish). The whole cell takes one of the colours of the rule.
+func _add_bushes(
+	rule: Dictionary,
+	cell: Vector2i,
+	members: PackedInt32Array,
+	transforms: Array[Transform3D],
+	colors: Array[Color]
+) -> void:
+	var spec: Dictionary = rule["bush"]
+	var ends: Array = spec["lod_ends"]
+	var middle := Vector3.ZERO
+	for i in members:
+		middle += transforms[i].origin / members.size()
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = TreeLibrary.mesh(
+		String(spec["model"]), String(spec["atlas"]), ends.slice(0, TreeLibrary.level_count() - 1)
+	)
+	multi.instance_count = members.size()
+	for i in members.size():
+		var at := transforms[members[i]]
+		at.origin -= middle
+		multi.set_instance_transform(i, at)
+	var part := MultiMeshInstance3D.new()
+	part.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
+	part.set_meta("rule_id", String(rule["id"]))
+	part.position = middle
+	part.multimesh = multi
+	part.visibility_range_end = float(ends[-1])
+	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
+	add_child(part)
 
 
 ## Sepia ink outline (design/art/art-direction.md, variante c): a second MultiMesh with the

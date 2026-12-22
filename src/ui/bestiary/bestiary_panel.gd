@@ -13,6 +13,7 @@
 class_name BestiaryPanel
 extends CanvasLayer
 
+const QUILL_SOUND := "res://audio/wren/wren_quill_line_01.wav"
 const STATE_NAMES := {
 	Bestiary.State.UNKNOWN: "Unknown",
 	Bestiary.State.SIGHTED: "Sighted",
@@ -25,6 +26,7 @@ const STATE_NAMES := {
 @export var catalog: BestiaryCatalog
 
 var _paper: AudioStreamPlayer
+var _quill := AudioStreamPlayer.new()
 var _book: PanelContainer
 var _notebook_button: Button
 var _help_button: Button
@@ -36,6 +38,8 @@ var _audio_button: Button
 var _assist_button: Button
 var _close_label: Label
 var _showing_notebook := false
+## Lines written since their page was last read, as "creature.line" (I-127).
+var _fresh: Array[String] = []
 var _index: ItemList
 var _page: RichTextLabel
 var _ids: Array[StringName] = []
@@ -48,9 +52,13 @@ func _ready() -> void:
 		catalog = load("res://src/resources/bestiary/slice_catalog.tres")
 	_build()
 	_book.visible = false
+	Events.page_line_unlocked.connect(_on_line_written)
 	_paper = AudioStreamPlayer.new()
 	_paper.bus = &"UI"
 	add_child(_paper)
+	_quill.stream = load(QUILL_SOUND)
+	_quill.bus = &"UI"
+	add_child(_quill)
 
 
 ## The book key is read before the GUI: Tab would otherwise only move the
@@ -112,7 +120,7 @@ func show_page(id: StringName) -> void:
 	_notebook_button.text = tr("Notebook")
 	var page: BestiaryPage = catalog.page(id) if catalog != null else null
 	if page != null:
-		_page.text = BestiaryPageText.page_bbcode(page, GameSession.bestiary)
+		_page.text = _pen_new_lines(page, BestiaryPageText.page_bbcode(page, GameSession.bestiary))
 		var state := GameSession.bestiary.state_of(id)
 		var data := GameSession.data.get_creature(id)
 		if state >= Bestiary.State.CATALOGUED and data != null and data.passage != null:
@@ -126,6 +134,21 @@ func show_page(id: StringName) -> void:
 			)
 		return
 	_page.text = page_bbcode(GameSession.data.get_creature(id), GameSession.bestiary)
+
+
+## Wraps lines not yet read in [pen], once, so they write themselves.
+func _pen_new_lines(page: BestiaryPage, text: String) -> String:
+	for line in page.lines:
+		var key := "%s.%s" % [page.creature_id, line.id]
+		if _fresh.has(key) and is_open():
+			_fresh.erase(key)
+			text = text.replace(line.text, "[pen n=%d]%s[/pen]" % [line.text.length(), line.text])
+			_quill.play()
+	return text
+
+
+func _on_line_written(creature_id: StringName, line_id: StringName) -> void:
+	_fresh.append("%s.%s" % [creature_id, line_id])
 
 
 ## Switches the right side between the selected page and the notebook.
@@ -334,6 +357,7 @@ func _build() -> void:
 
 	_page = RichTextLabel.new()
 	_page.bbcode_enabled = true
+	_page.install_effect(PenEffect.new())
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_page.add_theme_color_override("default_color", UiPalette.SEPIA)
 	_page.add_theme_font_size_override("normal_font_size", 20)

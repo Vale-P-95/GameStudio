@@ -11,10 +11,10 @@
   "keys": [
    {"hour": 0.0,  "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048", "cloud_coverage": 0.35},
    {"hour": 4.8,  "preset": "cedar_night", "sky_top": "#1C2638", "sky_horizon": "#46505C"},
-   {"hour": 6.3,  "preset": "cedar_morning", "light_color": "#FFC48E", "sky_top": "#718AA6", "sky_horizon": "#EDC39E"},
+   {"hour": 6.3,  "preset": "cedar_morning", "light_color": "#FFC48E", "sky_top": "#718AA6", "sky_horizon": "#EDC39E", "fog_density": 0.005},
    {"hour": 8.5,  "preset": "cedar_morning", "sky_top": "#8FB0BE", "sky_horizon": "#DCE3C4"},
    {"hour": 12.5, "preset": "cedar_noon", "energy": 1.25, "sky_top": "#86B0CC", "sky_horizon": "#D5E4D6"},
-   {"hour": 17.8, "preset": "cedar_dusk", "sky_top": "#66729E", "sky_horizon": "#F2A578"},
+   {"hour": 17.8, "preset": "cedar_dusk", "sky_top": "#66729E", "sky_horizon": "#F2A578", "fog_density": 0.005},
    {"hour": 19.5, "preset": "cedar_fires", "sky_top": "#2F3A5A", "sky_horizon": "#84677A"},
    {"hour": 22.0, "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048"}
   ],

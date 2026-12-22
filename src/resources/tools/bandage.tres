@@ -8,6 +8,7 @@ script = ExtResource("1_tool")
 id = &"bandage"
 display_name = "Bandage"
 hand_model = ExtResource("2_model")
+consumable_id = &"bandage"
 kind = 3
 charges_per_rest = 3
 gesture_time = 1.2
