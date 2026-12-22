@@ -1,0 +1,74 @@
+// Outdoor building kit: the atlas material of the GLB (albedo tinted by vertex colour, clean
+// relief, ORM) plus a close-up grain chosen by the atlas zone the pixel reads, so wood gets
+// fibres along its length, thatch gets straws and stone and plaster get a mineral grain. The
+// atlas UVs already follow the fibre, so no model or second UV is needed. The grain fades out
+// with distance.
+shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap_anisotropic;
+uniform sampler2D orm_atlas : hint_default_white, filter_linear_mipmap_anisotropic;
+uniform sampler2D glow_atlas : source_color, hint_default_black;
+uniform vec3 glow_colour : source_color = vec3(1.0);
+uniform float glow_energy = 0.0;
+// multiplied on the albedo: the same rock reads mossy in a forest and dusty on a plain
+uniform vec3 tint : source_color = vec3(1.0);
+uniform sampler2D wood_grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D wood_relief : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D straw_grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D straw_relief : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D mineral_grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D mineral_relief : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float grain_colour : hint_range(0.0, 2.0) = 1.0;
+uniform float wood_boost : hint_range(0.0, 2.0) = 1.4;
+uniform float grain_depth : hint_range(0.0, 2.0) = 0.8;
+uniform float fade_from = 8.0;
+uniform float fade_to = 14.0;
+
+void fragment() {
+	vec3 orm = texture(orm_atlas, UV).rgb;
+	vec3 base = texture(albedo_atlas, UV).rgb * COLOR.rgb * tint;
+	vec2 relief = texture(normal_atlas, UV).rg;
+	float rough = orm.g;
+
+	float near = 1.0 - smoothstep(fade_from, fade_to, length(VERTEX));
+	if (near > 0.0) {
+		// pixel of the 4096 atlas: wood strips above 1024, stone to 2048, plaster and turf to
+		// 3072, then thatch on the left and the small cells on the right
+		vec2 px = UV * 4096.0;
+		vec2 dx = dFdx(px);
+		vec2 dy = dFdy(px);
+		bool wood = px.y < 1024.0 || (px.y >= 3072.0 && px.y < 3584.0 && px.x >= 2048.0 && px.x < 3072.0);
+		bool straw = (px.y >= 3072.0 && px.x < 2048.0) || (px.y >= 2048.0 && px.y < 3072.0 && px.x >= 2048.0);
+		bool plain = px.y >= 3584.0 && px.x >= 2560.0;  // shadow, blades and glass stay smooth
+		vec4 colour;
+		vec4 bumps;
+		if (wood) {
+			colour = textureGrad(wood_grain, px / 620.0, dx / 620.0, dy / 620.0);
+			bumps = textureGrad(wood_relief, px / 620.0, dx / 620.0, dy / 620.0);
+		} else if (straw) {
+			colour = textureGrad(straw_grain, px / 900.0, dx / 900.0, dy / 900.0);
+			bumps = textureGrad(straw_relief, px / 900.0, dx / 900.0, dy / 900.0);
+		} else {
+			colour = textureGrad(mineral_grain, px / 300.0, dx / 300.0, dy / 300.0);
+			bumps = textureGrad(mineral_relief, px / 300.0, dx / 300.0, dy / 300.0);
+		}
+		// glazed and woven things keep less of the mineral speckle than plaster and stone
+		bool small = px.y >= 3072.0 && px.y < 3584.0 && px.x >= 3072.0;
+		float amount = plain ? 0.0 : near * (small ? 0.35 : (wood ? wood_boost : (straw ? 1.0 : 0.75)));
+		// the grain maps are grey around 0.86 (linear 0.71): divide it out so the colour of the
+		// atlas is kept
+		float level = mix(1.0, colour.r / (wood || straw ? 0.71 : 0.85), amount * grain_colour);
+		base *= level;
+		relief += (bumps.rg - 0.5) * grain_depth * amount;
+		rough = clamp(rough + (1.0 - level) * 0.35, 0.05, 1.0);
+	}
+
+	ALBEDO = base;
+	ROUGHNESS = rough;
+	METALLIC = orm.b;
+	AO = mix(1.0, orm.r, 0.6);
+	NORMAL_MAP = vec3(clamp(relief, 0.0, 1.0), 1.0);
+	EMISSION = texture(glow_atlas, UV).rgb * glow_colour * glow_energy;
+}

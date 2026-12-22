@@ -7,6 +7,7 @@ extends Resource
 const ASSIST: Array[StringName] = [
 	&"offscreen_indicator",
 	&"shake_strength",
+	&"vibration_strength",
 	&"parry_window_scale",
 	&"dodge_window_scale",
 	&"posture_scale",
@@ -17,6 +18,8 @@ const SECTION := "assist"
 
 ## Camera shake strength, 0 = none, 1 = full.
 @export_range(0.0, 1.0) var shake_strength: float = 1.0
+## Controller rumble strength, 0 = off, 1 = full (I-161).
+@export_range(0.0, 1.0) var vibration_strength: float = 1.0
 ## Hit-stop length, 0 = never freeze, 1 = full (I-103).
 @export_range(0.0, 1.0) var hitstop_strength: float = 1.0
 ## Replaces bright flashes with a soft tint.

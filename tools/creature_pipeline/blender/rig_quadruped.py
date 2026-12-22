@@ -262,11 +262,48 @@ def limit_influences(ob, limit):
     return changed
 
 
+def welded_copy(ob):
+    """Copia del corpo con i vertici doppi delle cuciture UV uniti: il calore delle ossa vede una superficie sola."""
+    import bmesh
+    tmp = ob.copy()
+    tmp.data = ob.data.copy()
+    tmp.name = ob.name + "_saldato"
+    bpy.context.collection.objects.link(tmp)
+    bm = bmesh.new()
+    bm.from_mesh(tmp.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bm.to_mesh(tmp.data)
+    bm.free()
+    return tmp
+
+
+def copy_weights(src, dst, arm):
+    """Pesi da `src` a `dst` per posizione: le due facce di una cucitura ricevono gli stessi, quindi la pelle non si strappa."""
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(src.data.vertices))
+    for v in src.data.vertices:
+        kd.insert(v.co, v.index)
+    kd.balance()
+    dst.vertex_groups.clear()
+    groups = [dst.vertex_groups.new(name=g.name) for g in src.vertex_groups]
+    for v in dst.data.vertices:
+        for g in src.data.vertices[kd.find(v.co)[1]].groups:
+            groups[g.group].add([v.index], g.weight, "REPLACE")
+    if not any(m.type == "ARMATURE" for m in dst.modifiers):
+        dst.modifiers.new("Armature", "ARMATURE").object = arm
+    mw = dst.matrix_world.copy()
+    dst.parent = arm
+    dst.matrix_world = mw
+
+
 def bind(arm, ob, method):
     import bind_mesh
     import rig_check
-    res = bind_mesh.run(armature=arm.name, meshes=[ob.name], method=method, limit=4)
-    res["filled_from_neighbour"] = fill_unweighted(ob, arm)
+    tmp = welded_copy(ob)
+    res = bind_mesh.run(armature=arm.name, meshes=[tmp.name], method=method, limit=4)
+    res["filled_from_neighbour"] = fill_unweighted(tmp, arm)
+    copy_weights(tmp, ob, arm)
+    bpy.data.objects.remove(tmp)
     rig_check.run(armature=arm.name, meshes=[ob.name], profile="game", fix=True, limit=4)
     res["limited"] = limit_influences(ob, 4)
     res["check"] = rig_check.run(armature=arm.name, meshes=[ob.name], profile="game")
