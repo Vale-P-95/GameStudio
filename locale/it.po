@@ -730,3 +730,333 @@ msgstr "Rotella giù"
 
 msgid "UI.CONTROLS.SLING_AMMO"
 msgstr "Cambia munizione"
+
+msgid "UI.SKILLS.TITLE"
+msgstr "Abilità"
+
+msgid "UI.SKILLS.OPEN"
+msgstr "Abilità"
+
+msgid "UI.SKILLS.POINTS"
+msgstr "Punti da spendere: {points} di {total}"
+
+msgid "UI.SKILLS.BRANCH_HUNT"
+msgstr "Caccia"
+
+msgid "UI.SKILLS.BRANCH_COMBAT"
+msgstr "Combattimento"
+
+msgid "UI.SKILLS.BRANCH_CRAFT"
+msgstr "Alchimia e mestiere"
+
+msgid "UI.SKILLS.BRANCH_EXPLORE"
+msgstr "Esplorazione"
+
+msgid "UI.SKILLS.OWNED"
+msgstr "Imparata"
+
+msgid "UI.SKILLS.COST"
+msgstr "Costa {cost}"
+
+msgid "UI.SKILLS.NEEDS"
+msgstr "Servono {points} punti in questo ramo"
+
+msgid "UI.SKILLS.ACTIVE"
+msgstr "Attiva, {flow} di Flusso"
+
+msgid "UI.SKILLS.SLOT"
+msgstr "Abilità portata {n}: {name}"
+
+msgid "UI.SKILLS.REFUND"
+msgstr "Riprendi tutti i punti"
+
+msgid "UI.SKILLS.CLOSE"
+msgstr "Indietro"
+
+msgid "UI.SKILL.REED_STEP"
+msgstr "Passo di canneto"
+
+msgid "UI.SKILL.REED_STEP_DESC"
+msgstr "Tra canne ed erba alta le creature ti sentono meno."
+
+msgid "UI.SKILL.READ_TRACKS"
+msgstr "Leggere le tracce"
+
+msgid "UI.SKILL.READ_TRACKS_DESC"
+msgstr "Le tracce dicono da che parte è andata la creatura."
+
+msgid "UI.SKILL.MEMORY_SKETCH"
+msgstr "Schizzo a memoria"
+
+msgid "UI.SKILL.MEMORY_SKETCH_DESC"
+msgstr "Finisci uno schizzo anche dopo che la creatura se n'è andata."
+
+msgid "UI.SKILL.WEAK_POINTS"
+msgstr "Occhio ai punti deboli"
+
+msgid "UI.SKILL.WEAK_POINTS_DESC"
+msgstr "Il punto scritto si segna prima."
+
+msgid "UI.SKILL.DOWNWIND"
+msgstr "Sottovento"
+
+msgid "UI.SKILL.DOWNWIND_DESC"
+msgstr "Il tuo odore arriva meno lontano."
+
+msgid "UI.SKILL.IMITATE_CALL"
+msgstr "Imitare il verso"
+
+msgid "UI.SKILL.IMITATE_CALL_DESC"
+msgstr "Rifai il verso di una creatura catalogata per attirarla o calmarla."
+
+msgid "UI.SKILL.MARK_PREY"
+msgstr "Segno sulla preda"
+
+msgid "UI.SKILL.MARK_PREY_DESC"
+msgstr "Tieni segnata una creatura anche oltre muri e cespugli."
+
+msgid "UI.SKILL.SURPRISE_BLOW"
+msgstr "Colpo di sorpresa"
+
+msgid "UI.SKILL.SURPRISE_BLOW_DESC"
+msgstr "Il primo colpo su una creatura ignara fa più male."
+
+msgid "UI.SKILL.SECOND_READING"
+msgstr "Seconda lettura"
+
+msgid "UI.SKILL.SECOND_READING_DESC"
+msgstr "Un appunto in più per ogni osservazione."
+
+msgid "UI.SKILL.TERRITORY_SENSE"
+msgstr "Senso del territorio"
+
+msgid "UI.SKILL.TERRITORY_SENSE_DESC"
+msgstr "Senti una tana da lontano."
+
+msgid "UI.SKILL.PAGE_STRIKE"
+msgstr "Colpo della pagina"
+
+msgid "UI.SKILL.PAGE_STRIKE_DESC"
+msgstr "Un colpo sul punto scritto."
+
+msgid "UI.SKILL.STILLNESS"
+msgstr "Quiete"
+
+msgid "UI.SKILL.STILLNESS_DESC"
+msgstr "Le creature si allarmano più tardi."
+
+msgid "UI.SKILL.WIDE_PARRY"
+msgstr "Parata ampia"
+
+msgid "UI.SKILL.WIDE_PARRY_DESC"
+msgstr "Più margine per parare."
+
+msgid "UI.SKILL.CHEAP_DODGE"
+msgstr "Schivata economica"
+
+msgid "UI.SKILL.CHEAP_DODGE_DESC"
+msgstr "Schivare costa meno fiato."
+
+msgid "UI.SKILL.LONG_COMBO"
+msgstr "Combo lunga"
+
+msgid "UI.SKILL.LONG_COMBO_DESC"
+msgstr "Un colpo in più nella catena."
+
+msgid "UI.SKILL.STEADY_ARM"
+msgstr "Braccio saldo"
+
+msgid "UI.SKILL.STEADY_ARM_DESC"
+msgstr "La tua postura cede più difficilmente."
+
+msgid "UI.SKILL.STEADY_AIM"
+msgstr "Mira ferma"
+
+msgid "UI.SKILL.STEADY_AIM_DESC"
+msgstr "La fionda oscilla meno mentre miri."
+
+msgid "UI.SKILL.CHARGED_LUNGE"
+msgstr "Affondo caricato"
+
+msgid "UI.SKILL.CHARGED_LUNGE_DESC"
+msgstr "Ti raccogli e affondi la punta."
+
+msgid "UI.SKILL.COUNTERATTACK"
+msgstr "Contrattacco"
+
+msgid "UI.SKILL.COUNTERATTACK_DESC"
+msgstr "Una risposta pesante subito dopo la parata."
+
+msgid "UI.SKILL.SWEEP"
+msgstr "Spazzata"
+
+msgid "UI.SKILL.SWEEP_DESC"
+msgstr "Un taglio basso e largo intorno a te."
+
+msgid "UI.SKILL.LONG_BREATH"
+msgstr "Fiato lungo"
+
+msgid "UI.SKILL.LONG_BREATH_DESC"
+msgstr "Più fiato."
+
+msgid "UI.SKILL.KNOCKDOWN_BLOW"
+msgstr "Colpo che atterra"
+
+msgid "UI.SKILL.KNOCKDOWN_BLOW_DESC"
+msgstr "Atterra la creatura."
+
+msgid "UI.SKILL.INK_DANCE"
+msgstr "Danza d'inchiostro"
+
+msgid "UI.SKILL.INK_DANCE_DESC"
+msgstr "Schivate a catena senza fermarti."
+
+msgid "UI.SKILL.LAST_BREATH"
+msgstr "Ultimo respiro"
+
+msgid "UI.SKILL.LAST_BREATH_DESC"
+msgstr "Una volta per sosta resti in piedi."
+
+msgid "UI.SKILL.QUICK_HANDS"
+msgstr "Mani svelte"
+
+msgid "UI.SKILL.QUICK_HANDS_DESC"
+msgstr "Ti bendi più in fretta."
+
+msgid "UI.SKILL.SEWN_POUCHES"
+msgstr "Cucire le borse"
+
+msgid "UI.SKILL.SEWN_POUCHES_DESC"
+msgstr "Cuci una tasca in più nel kit."
+
+msgid "UI.SKILL.HERBALIST_EYE"
+msgstr "Occhio da erbolaio"
+
+msgid "UI.SKILL.HERBALIST_EYE_DESC"
+msgstr "Le piante utili saltano all'occhio."
+
+msgid "UI.SKILL.STRONG_BAIT"
+msgstr "Esche forti"
+
+msgid "UI.SKILL.STRONG_BAIT_DESC"
+msgstr "Le esche attirano da più lontano."
+
+msgid "UI.SKILL.THICK_SMOKE"
+msgstr "Fumo denso"
+
+msgid "UI.SKILL.THICK_SMOKE_DESC"
+msgstr "Il fumo dura di più."
+
+msgid "UI.SKILL.BETTER_REMEDIES"
+msgstr "Rimedi migliori"
+
+msgid "UI.SKILL.BETTER_REMEDIES_DESC"
+msgstr "I rimedi curano di più."
+
+msgid "UI.SKILL.SPECIAL_AMMUNITION"
+msgstr "Munizioni speciali"
+
+msgid "UI.SKILL.SPECIAL_AMMUNITION_DESC"
+msgstr "Nuove cose da lanciare."
+
+msgid "UI.SKILL.THIRD_GRAFT"
+msgstr "Terzo innesto"
+
+msgid "UI.SKILL.THIRD_GRAFT_DESC"
+msgstr "Le armi accettano un terzo innesto."
+
+msgid "UI.SKILL.STURDY_SNARE"
+msgstr "Laccio robusto"
+
+msgid "UI.SKILL.STURDY_SNARE_DESC"
+msgstr "Il laccio tiene più a lungo."
+
+msgid "UI.SKILL.BLADE_OIL"
+msgstr "Olio per la lama"
+
+msgid "UI.SKILL.BLADE_OIL_DESC"
+msgstr "Ungi la lama per un po'."
+
+msgid "UI.SKILL.GREAT_BAIT"
+msgstr "Grande esca"
+
+msgid "UI.SKILL.GREAT_BAIT_DESC"
+msgstr "Un'esca che neppure una creatura grande ignora."
+
+msgid "UI.SKILL.BENCH_MASTER"
+msgstr "Maestro di banco"
+
+msgid "UI.SKILL.BENCH_MASTER_DESC"
+msgstr "I pezzi arrivano al grado quattro."
+
+msgid "UI.SKILL.CARPENTER_GRIP"
+msgstr "Presa da carpentiere"
+
+msgid "UI.SKILL.CARPENTER_GRIP_DESC"
+msgstr "Arrampichi più a lungo senza stancarti."
+
+msgid "UI.SKILL.STRONG_SWIMMER"
+msgstr "Nuoto saldo"
+
+msgid "UI.SKILL.STRONG_SWIMMER_DESC"
+msgstr "Nuoti con meno fatica."
+
+msgid "UI.SKILL.LIGHT_STEP"
+msgstr "Passo leggero"
+
+msgid "UI.SKILL.LIGHT_STEP_DESC"
+msgstr "Il fango ti rallenta meno."
+
+msgid "UI.SKILL.KEEN_BAG"
+msgstr "Borsa dell'occhio"
+
+msgid "UI.SKILL.KEEN_BAG_DESC"
+msgstr "Raccogliendo a volte prendi il doppio."
+
+msgid "UI.SKILL.GOOD_EAR"
+msgstr "Buon orecchio"
+
+msgid "UI.SKILL.GOOD_EAR_DESC"
+msgstr "Senti un collezionabile vicino."
+
+msgid "UI.SKILL.LONG_SLIDE"
+msgstr "Scivolata lunga"
+
+msgid "UI.SKILL.LONG_SLIDE_DESC"
+msgstr "Scivoli più lontano."
+
+msgid "UI.SKILL.WARM_VOICE"
+msgstr "Voce affabile"
+
+msgid "UI.SKILL.WARM_VOICE_DESC"
+msgstr "Prezzi migliori e nuove cose da dire."
+
+msgid "UI.SKILL.SOFT_FALL"
+msgstr "Caduta morbida"
+
+msgid "UI.SKILL.SOFT_FALL_DESC"
+msgstr "Le cadute fanno meno male."
+
+msgid "UI.SKILL.MAPMAKER_NOSE"
+msgstr "Fiuto del cartografo"
+
+msgid "UI.SKILL.MAPMAKER_NOSE_DESC"
+msgstr "I luoghi si segnano sulla mappa da più lontano."
+
+msgid "UI.SKILL.RAIN_WALKER"
+msgstr "Camminare sotto la pioggia"
+
+msgid "UI.SKILL.RAIN_WALKER_DESC"
+msgstr "Sotto la pioggia il peso dell'inchiostro ti frena meno."
+
+msgid "UI.SKILL.GRAPPLE"
+msgstr "Rampino"
+
+msgid "UI.SKILL.GRAPPLE_DESC"
+msgstr "Agganci un appiglio e ti tiri su."
+
+msgid "UI.SKILL.HIDDEN_WAYS"
+msgstr "Vie nascoste"
+
+msgid "UI.SKILL.HIDDEN_WAYS_DESC"
+msgstr "Noti passaggi che agli altri sfuggono."

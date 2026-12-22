@@ -730,3 +730,333 @@ msgstr "Wheel down"
 
 msgid "UI.CONTROLS.SLING_AMMO"
 msgstr "Change ammunition"
+
+msgid "UI.SKILLS.TITLE"
+msgstr "Skills"
+
+msgid "UI.SKILLS.OPEN"
+msgstr "Skills"
+
+msgid "UI.SKILLS.POINTS"
+msgstr "Points to spend: {points} of {total}"
+
+msgid "UI.SKILLS.BRANCH_HUNT"
+msgstr "Hunting"
+
+msgid "UI.SKILLS.BRANCH_COMBAT"
+msgstr "Fighting"
+
+msgid "UI.SKILLS.BRANCH_CRAFT"
+msgstr "Alchemy and craft"
+
+msgid "UI.SKILLS.BRANCH_EXPLORE"
+msgstr "Exploring"
+
+msgid "UI.SKILLS.OWNED"
+msgstr "Learned"
+
+msgid "UI.SKILLS.COST"
+msgstr "Costs {cost}"
+
+msgid "UI.SKILLS.NEEDS"
+msgstr "Needs {points} points in this branch"
+
+msgid "UI.SKILLS.ACTIVE"
+msgstr "Active, {flow} Flow"
+
+msgid "UI.SKILLS.SLOT"
+msgstr "Carried skill {n}: {name}"
+
+msgid "UI.SKILLS.REFUND"
+msgstr "Take back every point"
+
+msgid "UI.SKILLS.CLOSE"
+msgstr "Back"
+
+msgid "UI.SKILL.REED_STEP"
+msgstr "Reed step"
+
+msgid "UI.SKILL.REED_STEP_DESC"
+msgstr "Creatures hear you less in reeds and tall grass."
+
+msgid "UI.SKILL.READ_TRACKS"
+msgstr "Read the tracks"
+
+msgid "UI.SKILL.READ_TRACKS_DESC"
+msgstr "Tracks show which way the creature went."
+
+msgid "UI.SKILL.MEMORY_SKETCH"
+msgstr "Sketch from memory"
+
+msgid "UI.SKILL.MEMORY_SKETCH_DESC"
+msgstr "Finish a sketch after the creature has left."
+
+msgid "UI.SKILL.WEAK_POINTS"
+msgstr "Eye for weak points"
+
+msgid "UI.SKILL.WEAK_POINTS_DESC"
+msgstr "The written weak point is marked sooner."
+
+msgid "UI.SKILL.DOWNWIND"
+msgstr "Downwind"
+
+msgid "UI.SKILL.DOWNWIND_DESC"
+msgstr "Your scent carries less."
+
+msgid "UI.SKILL.IMITATE_CALL"
+msgstr "Imitate the call"
+
+msgid "UI.SKILL.IMITATE_CALL_DESC"
+msgstr "Copy a catalogued creature's call to draw or calm it."
+
+msgid "UI.SKILL.MARK_PREY"
+msgstr "Mark the prey"
+
+msgid "UI.SKILL.MARK_PREY_DESC"
+msgstr "Keep one creature marked through walls and brush."
+
+msgid "UI.SKILL.SURPRISE_BLOW"
+msgstr "Surprise blow"
+
+msgid "UI.SKILL.SURPRISE_BLOW_DESC"
+msgstr "The first blow on an unaware creature hits harder."
+
+msgid "UI.SKILL.SECOND_READING"
+msgstr "Second reading"
+
+msgid "UI.SKILL.SECOND_READING_DESC"
+msgstr "One more note for each observation."
+
+msgid "UI.SKILL.TERRITORY_SENSE"
+msgstr "Sense of territory"
+
+msgid "UI.SKILL.TERRITORY_SENSE_DESC"
+msgstr "Feel a lair from far away."
+
+msgid "UI.SKILL.PAGE_STRIKE"
+msgstr "The page's blow"
+
+msgid "UI.SKILL.PAGE_STRIKE_DESC"
+msgstr "A strike on the written point."
+
+msgid "UI.SKILL.STILLNESS"
+msgstr "Stillness"
+
+msgid "UI.SKILL.STILLNESS_DESC"
+msgstr "Creatures take longer to raise the alarm."
+
+msgid "UI.SKILL.WIDE_PARRY"
+msgstr "Wide parry"
+
+msgid "UI.SKILL.WIDE_PARRY_DESC"
+msgstr "A wider window to parry."
+
+msgid "UI.SKILL.CHEAP_DODGE"
+msgstr "Light dodge"
+
+msgid "UI.SKILL.CHEAP_DODGE_DESC"
+msgstr "Dodging costs less stamina."
+
+msgid "UI.SKILL.LONG_COMBO"
+msgstr "Long combo"
+
+msgid "UI.SKILL.LONG_COMBO_DESC"
+msgstr "One more blow in the chain."
+
+msgid "UI.SKILL.STEADY_ARM"
+msgstr "Steady arm"
+
+msgid "UI.SKILL.STEADY_ARM_DESC"
+msgstr "Your posture breaks less easily."
+
+msgid "UI.SKILL.STEADY_AIM"
+msgstr "Steady aim"
+
+msgid "UI.SKILL.STEADY_AIM_DESC"
+msgstr "The sling sways less while aiming."
+
+msgid "UI.SKILL.CHARGED_LUNGE"
+msgstr "Charged lunge"
+
+msgid "UI.SKILL.CHARGED_LUNGE_DESC"
+msgstr "Gather yourself, then drive the point home."
+
+msgid "UI.SKILL.COUNTERATTACK"
+msgstr "Counterattack"
+
+msgid "UI.SKILL.COUNTERATTACK_DESC"
+msgstr "A heavy answer right after a parry."
+
+msgid "UI.SKILL.SWEEP"
+msgstr "Sweep"
+
+msgid "UI.SKILL.SWEEP_DESC"
+msgstr "A wide low cut around you."
+
+msgid "UI.SKILL.LONG_BREATH"
+msgstr "Long breath"
+
+msgid "UI.SKILL.LONG_BREATH_DESC"
+msgstr "More stamina."
+
+msgid "UI.SKILL.KNOCKDOWN_BLOW"
+msgstr "Felling blow"
+
+msgid "UI.SKILL.KNOCKDOWN_BLOW_DESC"
+msgstr "Knocks a creature off its feet."
+
+msgid "UI.SKILL.INK_DANCE"
+msgstr "Ink dance"
+
+msgid "UI.SKILL.INK_DANCE_DESC"
+msgstr "Chain dodges without stopping."
+
+msgid "UI.SKILL.LAST_BREATH"
+msgstr "Last breath"
+
+msgid "UI.SKILL.LAST_BREATH_DESC"
+msgstr "Once per rest, stay standing."
+
+msgid "UI.SKILL.QUICK_HANDS"
+msgstr "Quick hands"
+
+msgid "UI.SKILL.QUICK_HANDS_DESC"
+msgstr "Bandage faster."
+
+msgid "UI.SKILL.SEWN_POUCHES"
+msgstr "Sewn pouches"
+
+msgid "UI.SKILL.SEWN_POUCHES_DESC"
+msgstr "Sew one more pouch into the kit."
+
+msgid "UI.SKILL.HERBALIST_EYE"
+msgstr "Herbalist's eye"
+
+msgid "UI.SKILL.HERBALIST_EYE_DESC"
+msgstr "Useful plants stand out."
+
+msgid "UI.SKILL.STRONG_BAIT"
+msgstr "Strong bait"
+
+msgid "UI.SKILL.STRONG_BAIT_DESC"
+msgstr "Bait draws from farther away."
+
+msgid "UI.SKILL.THICK_SMOKE"
+msgstr "Thick smoke"
+
+msgid "UI.SKILL.THICK_SMOKE_DESC"
+msgstr "Smoke lasts longer."
+
+msgid "UI.SKILL.BETTER_REMEDIES"
+msgstr "Better remedies"
+
+msgid "UI.SKILL.BETTER_REMEDIES_DESC"
+msgstr "Remedies heal more."
+
+msgid "UI.SKILL.SPECIAL_AMMUNITION"
+msgstr "Special ammunition"
+
+msgid "UI.SKILL.SPECIAL_AMMUNITION_DESC"
+msgstr "New things to sling."
+
+msgid "UI.SKILL.THIRD_GRAFT"
+msgstr "Third graft"
+
+msgid "UI.SKILL.THIRD_GRAFT_DESC"
+msgstr "Weapons take a third graft."
+
+msgid "UI.SKILL.STURDY_SNARE"
+msgstr "Sturdy snare"
+
+msgid "UI.SKILL.STURDY_SNARE_DESC"
+msgstr "The snare holds longer."
+
+msgid "UI.SKILL.BLADE_OIL"
+msgstr "Blade oil"
+
+msgid "UI.SKILL.BLADE_OIL_DESC"
+msgstr "Oil the edge for a while."
+
+msgid "UI.SKILL.GREAT_BAIT"
+msgstr "Great bait"
+
+msgid "UI.SKILL.GREAT_BAIT_DESC"
+msgstr "A bait even a large creature cannot ignore."
+
+msgid "UI.SKILL.BENCH_MASTER"
+msgstr "Master of the bench"
+
+msgid "UI.SKILL.BENCH_MASTER_DESC"
+msgstr "Parts can reach grade four."
+
+msgid "UI.SKILL.CARPENTER_GRIP"
+msgstr "Carpenter's grip"
+
+msgid "UI.SKILL.CARPENTER_GRIP_DESC"
+msgstr "Climb longer before tiring."
+
+msgid "UI.SKILL.STRONG_SWIMMER"
+msgstr "Strong swimmer"
+
+msgid "UI.SKILL.STRONG_SWIMMER_DESC"
+msgstr "Swim with less effort."
+
+msgid "UI.SKILL.LIGHT_STEP"
+msgstr "Light step"
+
+msgid "UI.SKILL.LIGHT_STEP_DESC"
+msgstr "Mud slows you less."
+
+msgid "UI.SKILL.KEEN_BAG"
+msgstr "Keen bag"
+
+msgid "UI.SKILL.KEEN_BAG_DESC"
+msgstr "Gathering sometimes yields double."
+
+msgid "UI.SKILL.GOOD_EAR"
+msgstr "Good ear"
+
+msgid "UI.SKILL.GOOD_EAR_DESC"
+msgstr "Hear a collectible nearby."
+
+msgid "UI.SKILL.LONG_SLIDE"
+msgstr "Long slide"
+
+msgid "UI.SKILL.LONG_SLIDE_DESC"
+msgstr "Slide farther."
+
+msgid "UI.SKILL.WARM_VOICE"
+msgstr "Warm voice"
+
+msgid "UI.SKILL.WARM_VOICE_DESC"
+msgstr "Better prices and new things to say."
+
+msgid "UI.SKILL.SOFT_FALL"
+msgstr "Soft fall"
+
+msgid "UI.SKILL.SOFT_FALL_DESC"
+msgstr "Falls hurt less."
+
+msgid "UI.SKILL.MAPMAKER_NOSE"
+msgstr "Mapmaker's nose"
+
+msgid "UI.SKILL.MAPMAKER_NOSE_DESC"
+msgstr "Places are noted on the map from farther."
+
+msgid "UI.SKILL.RAIN_WALKER"
+msgstr "Walk in the rain"
+
+msgid "UI.SKILL.RAIN_WALKER_DESC"
+msgstr "Inkweight slows you less in the rain."
+
+msgid "UI.SKILL.GRAPPLE"
+msgstr "Grapple"
+
+msgid "UI.SKILL.GRAPPLE_DESC"
+msgstr "Hook a ledge and pull yourself up."
+
+msgid "UI.SKILL.HIDDEN_WAYS"
+msgstr "Hidden ways"
+
+msgid "UI.SKILL.HIDDEN_WAYS_DESC"
+msgstr "Notice passages others miss."
