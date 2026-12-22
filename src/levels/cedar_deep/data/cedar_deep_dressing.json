@@ -57,11 +57,12 @@
     "#FFF0E8"
    ],
    "scale": [
-    0.7,
-    2.2
+    0.8,
+    2.0
    ],
    "visible_to": 250,
-   "mesh": "res://assets/art/3d/environments/props/prop_rock.glb"
+   "mesh": "res://assets/art/3d/environments/cedar_deep/cedar_deep_boulders/cedar_deep_boulders_LOD2.glb",
+   "textured": true
   },
   {
    "id": "felled_stumps",
@@ -86,6 +87,48 @@
    ],
    "visible_to": 250,
    "mesh": "res://assets/art/3d/environments/props/prop_stump.glb"
+  },
+  {
+   "id": "dead_snags",
+   "shape": "cedar",
+   "count": 70,
+   "min_h": 2.0,
+   "max_h": 170.0,
+   "max_slope": 0.7,
+   "colors": [
+    "#FFFFFF",
+    "#F0F4EC",
+    "#FFF0E8"
+   ],
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "shadow": true,
+   "visible_to": 350,
+   "mesh": "res://assets/art/3d/environments/cedar_deep/cedar_deep_dead_snag/cedar_deep_dead_snag_LOD2.glb",
+   "textured": true
+  },
+  {
+   "id": "fallen_logs",
+   "shape": "stump",
+   "count": 45,
+   "min_h": 2.0,
+   "max_h": 170.0,
+   "max_slope": 0.5,
+   "colors": [
+    "#FFFFFF",
+    "#F0F4EC",
+    "#FFF0E8"
+   ],
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "shadow": true,
+   "visible_to": 300,
+   "mesh": "res://assets/art/3d/environments/cedar_deep/cedar_deep_fallen_log/cedar_deep_fallen_log_LOD2.glb",
+   "textured": true
   }
  ]
 }
