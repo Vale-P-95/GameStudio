@@ -18,6 +18,9 @@ const BED_DB := -3.0
 ## Above this amount the storm also thunders, after a pause in this range (s).
 const THUNDER_FROM := 0.5
 const THUNDER_PAUSE := Vector2(14.0, 40.0)
+## Seconds between the lightning and its thunder, and the energy of the flash.
+const BOLT_DELAY := Vector2(0.6, 2.5)
+const BOLT_ENERGY := 2.2
 
 var _drops: GPUParticles3D
 var _wet: MeshInstance3D
@@ -25,6 +28,7 @@ var _bed := AudioStreamPlayer.new()
 var _thunder := AudioStreamPlayer.new()
 var _amount := 0.0
 var _until_thunder := THUNDER_PAUSE.x
+var _bolt := DirectionalLight3D.new()
 
 
 func _init() -> void:
@@ -34,6 +38,12 @@ func _init() -> void:
 	_wet = _make_wet_pass()
 	add_child(_wet)
 	_add_sounds()
+	_bolt.name = "Lightning"
+	_bolt.light_color = Color(0.82, 0.86, 1.0)
+	_bolt.light_energy = 0.0
+	_bolt.rotation_degrees = Vector3(-55.0, 30.0, 0.0)
+	_bolt.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	add_child(_bolt)
 	set_amount(0.0)
 
 
@@ -89,7 +99,20 @@ func _storm(delta: float) -> void:
 	_until_thunder -= delta
 	if _until_thunder <= 0.0:
 		_until_thunder = randf_range(THUNDER_PAUSE.x, THUNDER_PAUSE.y)
-		_thunder.play()
+		_strike()
+
+
+## A double flash, then the thunder. No flash for players who asked for none.
+func _strike() -> void:
+	if not is_inside_tree():
+		return
+	if not GameSession.accessibility.reduce_flashing:
+		var flash := create_tween()
+		for peak: float in [1.0, 0.6]:
+			flash.tween_property(_bolt, "light_energy", BOLT_ENERGY * peak, 0.04)
+			flash.tween_property(_bolt, "light_energy", 0.0, 0.14)
+	await get_tree().create_timer(randf_range(BOLT_DELAY.x, BOLT_DELAY.y)).timeout
+	_thunder.play()
 
 
 static func _make_drops() -> GPUParticles3D:

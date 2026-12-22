@@ -95,6 +95,7 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			)
 			body.add_child(shape)
 		solid.free()
+	KitExtras.add(body, piece)
 	return body
 
 

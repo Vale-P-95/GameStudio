@@ -77,6 +77,12 @@ def frame_of(along, pole):
     return np.stack([e1, np.cross(e3, e1), e3], axis=1)
 
 
+def bone_frame(along, normal):
+    """Terna di un segmento che sta nel piano di normale `normal`: non si ribalta quando l'avambraccio si ripiega oltre i 90 gradi."""
+    e1 = unit(along)
+    return np.stack([e1, np.cross(normal, e1), normal], axis=1)
+
+
 class Skeleton:
     def __init__(self, names, rest_rot, heads, tails, parents, probes=None):
         self.names = [str(n) for n in names]
@@ -151,6 +157,7 @@ class Skeleton:
             if tuck > 0:  # zampa staccata da terra: segue il torace invece del terreno
                 held = X[par] + D[par] @ (self.H[toe] + np.asarray(off) - self.H[par])
                 ball = (1 - tuck) * ball + tuck * held
+                ball[2] = max(ball[2], self.ball[leg][2])  # mentre si stacca, con il petto basso, non scava nel terreno
             a = np.linalg.norm(self.H[lo] - self.H[u])
             b = np.linalg.norm(self.H[ft] - self.H[lo])
             reach = 0.985 * (a + b)
@@ -190,8 +197,8 @@ class Skeleton:
             F0, F1 = frame_of(line0, pole0), frame_of(line, pole1)
             ca = np.clip((a * a + d * d - b * b) / (2 * a * d), -1, 1)
             knee = hip + a * (F1[:, 0] * ca + F1[:, 1] * math.sqrt(1 - ca * ca))
-            D[u] = frame_of(knee - hip, F1[:, 1]) @ frame_of(self.H[lo] - self.H[u], F0[:, 1]).T
-            D[lo] = frame_of(ankle - knee, F1[:, 1]) @ frame_of(self.H[ft] - self.H[lo], F0[:, 1]).T
+            D[u] = bone_frame(knee - hip, F1[:, 2]) @ frame_of(self.H[lo] - self.H[u], F0[:, 1]).T
+            D[lo] = bone_frame(ankle - knee, F1[:, 2]) @ frame_of(self.H[ft] - self.H[lo], F0[:, 1]).T
             D[ft] = Df
             D[toe] = yaw @ rot(f.get("toe", 0.0))
             X[u], X[lo], X[ft] = hip, knee, ankle

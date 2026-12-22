@@ -129,6 +129,14 @@ Palette per ambiente (ipotesi mie, vedi Note):
 
 **Comportamento nel mondo.** Gira da solo per tutte le terre e si ferma ai bordi delle strade, dove si sente il suo martello. Quando Wren lo vede, cerca subito di sviare il suo sguardo. Se non ci riesce, sospira, posa la cassettiera e apre bottega. Non inganna mai sul prezzo: inganna su tutto quello che non gli si chiede.
 
+**Movimento (per chi anima).**
+- Peso: 20 kg più la cassettiera, che gli sposta il baricentro indietro: cammina curvo e, da fermo, si bilancia con il naso in avanti.
+- Andatura: passetti rapidi e diseguali, perché ha una scarpa sola: batte con quella, striscia con la calza. I cassetti e le monete tintinnano con mezzo passo di ritardo.
+- Non attacca. Lavoro: colpi di martello regolari sul tacco, testa china.
+- Distrazione (tell: alza un sopracciglio un attimo prima): indica alle spalle di Wren col braccio teso e la bocca spalancata, poi sbircia di lato.
+- Resa: sospira con le spalle, posa la cassettiera, apre il banco.
+- Se colpito: se Wren lo colpisce, si stringe il cappello, fa un saltello e sparisce; nessuna barcollata da combattimento.
+
 **Combattimento o prova.** Pact, in forma di prova di sguardo e poi di commercio.
 - Via principale: seguire il battito del martello e tenerlo al centro della vista mentre ci si avvicina. A pochi passi si arrende e il banco si apre.
 - Distrazioni: indica alle spalle di Wren, fa cadere un cassetto, grida un nome (tell: alza il sopracciglio un attimo prima). Se Wren si volta, sparisce e lo si ritrova altrove il giorno dopo.

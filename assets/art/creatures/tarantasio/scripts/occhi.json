@@ -1,0 +1,3 @@
+{"nome":"Tarantasio","colori":{"bianco":"8C6A1C","iride":"F2C230","bordo":"5E3A08","pupilla":"0C0905","palpebra":"1E1A12"},"occhi":[
+{"c":[0.64,-7.756,3.895],"az":70,"a":0.158,"su":0.118,"giu":0.112,"gira":12,"angolo":1.05,"iride":[-0.004,0,0.100],"pupilla":[0.021,0.074],"alza":0.04,"rima":0.6},
+{"c":[-0.64,-7.756,3.895],"az":-70,"a":0.158,"su":0.118,"giu":0.112,"gira":-12,"angolo":1.05,"specchia":true,"iride":[0.004,0,0.100],"pupilla":[0.021,0.074],"alza":0.04,"rima":0.6}]}

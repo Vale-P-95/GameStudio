@@ -46,7 +46,7 @@ var _building: Node3D
 var _exits: Array[StringName] = []
 var _busy := false
 var _shade: ColorRect
-var _prompt: Label
+var _prompt: PromptSlip
 var _door_open: AudioStreamPlayer
 var _door_close: AudioStreamPlayer
 
@@ -111,7 +111,7 @@ func _process(_delta: float) -> void:
 		var id := "UI.DOOR.ENTER" if current_room == InteriorRoom.OUTSIDE else "UI.DOOR.PASS"
 		if target == InteriorRoom.OUTSIDE:
 			id = "UI.DOOR.LEAVE"
-		_prompt.text = tr(id).format({"key": HintData.key_label(&"interact")})
+		_prompt.label.text = tr(id).format({"key": HintData.key_label(&"interact")})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -358,16 +358,13 @@ func _build_screen() -> void:
 	layer.name = "Screen"
 	layer.layer = 50
 	add_child(layer)
-	_prompt = Label.new()
+	_prompt = PromptSlip.new()
 	_prompt.name = "Prompt"
 	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_prompt.offset_top = -150.0
-	_prompt.offset_bottom = -110.0
+	# Above the HUD's own prompt and hint.
+	_prompt.offset_top = -196.0
+	_prompt.offset_bottom = -150.0
 	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt.add_theme_font_size_override("font_size", 26)
-	_prompt.add_theme_color_override("font_outline_color", Color("#3B2A1E"))
-	_prompt.add_theme_constant_override("outline_size", 8)
 	_prompt.hide()
 	layer.add_child(_prompt)
 	_shade = ColorRect.new()
