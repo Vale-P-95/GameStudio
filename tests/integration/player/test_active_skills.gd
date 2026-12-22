@@ -94,3 +94,36 @@ func test_the_passage_button_chords_only_with_a_skill_carried() -> void:
 	await get_tree().physics_frame
 	input.read_device(0.016)
 	assert_bool(input.passage_pressed).is_false()
+
+
+## The whole way round: points from new pages, the bench's skill screen, a
+## chord on the pad or keyboard, a blow in the fight.
+func test_a_skill_learnt_at_the_bench_is_used_in_the_fight() -> void:
+	var tree := GameSession.skills
+	tree.load_state({})
+	for page in 6:
+		tree.on_creature_catalogued(StringName("test_page_%d" % page))
+	var bench: BenchPanel = auto_free(BenchPanel.new())
+	var tools: Array[QuickToolData] = []
+	bench.setup(Stores.new(), ItemCatalog.new(), QuickToolBelt.new(tools), tools, tree)
+	add_child(bench)
+	var panel := bench.open_skills()
+	for id: StringName in [&"wide_parry", &"cheap_dodge", &"long_combo", &"steady_arm", &"sweep"]:
+		assert_bool(panel.learn(id)).is_true()
+	panel.cycle_slot(1)
+	panel.close()
+	bench.close()
+	assert_str(String(tree.equipped[1])).is_equal("sweep")
+
+	var struck: Array[StringName] = []
+	_player.attack_started.connect(func(a: AttackData) -> void: struck.append(a.id))
+	_player.flow.add(_player.flow.max_flow)
+	_player.read_device_input = true
+	await get_tree().physics_frame
+	Input.action_press("passage")
+	Input.action_press("attack_heavy")
+	await PhysicsTicks.run(self, 4)
+	Input.action_release("attack_heavy")
+	Input.action_release("passage")
+	await PhysicsTicks.run(self, 4)
+	assert_array(struck).contains_exactly([&"skill_sweep"])
