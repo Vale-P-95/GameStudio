@@ -1,0 +1,41 @@
+{
+ "nome": "fata_tonda",
+ "radice": [
+  0.045,
+  0.6
+ ],
+ "velo": [
+  0.92,
+  0.87,
+  0.7
+ ],
+ "base": [
+  0.82,
+  0.58,
+  0.22
+ ],
+ "ali": {
+  "Alta": {
+   "lungo": 0.42,
+   "largo": 0.2,
+   "su": 34,
+   "dietro": 38,
+   "dz": 0.012,
+   "picco": 0.7,
+   "punta": 0.56,
+   "righe": 6,
+   "seme": 31
+  },
+  "Bassa": {
+   "lungo": 0.29,
+   "largo": 0.15,
+   "su": -6,
+   "dietro": 34,
+   "dz": -0.014,
+   "picco": 0.62,
+   "punta": 0.5,
+   "righe": 5,
+   "seme": 37
+  }
+ }
+}

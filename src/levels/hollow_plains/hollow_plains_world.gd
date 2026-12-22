@@ -24,7 +24,7 @@ const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
 const DIRT_TINT := Color(1.38, 1.32, 1.26)
 ## The pale flagstones of the squares, about a metre each.
-const STONE_UV_SCALE := 0.15
+const STONE_UV_SCALE := 0.32
 ## Painted ground above this blend (0-1) carries no grass.
 const GRASS_PAINT_LIMIT := 0.6
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
@@ -211,6 +211,9 @@ func _paint_ground() -> void:
 	for spot: Array in layout.data["trodden"]:
 		var at := [spot[0], spot[1]]
 		_paint_line([at, at], float(spot[2]) * 0.8, float(spot[2]) * 0.35, LAYER_DIRT)
+	for spot: Array in layout.data.get("worn", []):  # low grass: a thin coat of earth
+		var at := [spot[0], spot[1]]
+		_paint_line([at, at], float(spot[2]) * 0.3, float(spot[2]) * 0.8, LAYER_DIRT, spot[3])
 	for field: Dictionary in layout.data["fields"]:
 		_paint_field(field)
 	var paths := layout.paths()
@@ -227,7 +230,8 @@ func _paint_ground() -> void:
 	terrain.data.update_maps(Terrain3DRegion.TYPE_CONTROL)
 
 
-func _paint_line(points: Array, core: float, soft: float, layer: int) -> void:
+## `strength` (0-1) is the paint at the heart of the line.
+func _paint_line(points: Array, core: float, soft: float, layer: int, strength := 1.0) -> void:
 	var reach := core + soft
 	for i in points.size() - 1:
 		var a := Vector2(float(points[i][0]), float(points[i][1]))
@@ -241,7 +245,7 @@ func _paint_line(points: Array, core: float, soft: float, layer: int) -> void:
 				# Worn edges, never parallel to the road.
 				away += _wear.get_noise_2d(x, z) * minf(core * 0.55, 1.6)
 				if away < reach:
-					_paint_point(at, layer, 1.0 - smoothstep(core, reach, away))
+					_paint_point(at, layer, strength * (1.0 - smoothstep(core, reach, away)))
 
 
 ## Covers a polygon with one layer, over whatever was painted before.

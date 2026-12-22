@@ -1,6 +1,6 @@
 # ---------- Borgo sotto la rovina (concept hollow-plains-insieme-borgo-sotto-rovina): muri a secco, gradoni consumati, mura di cresta, grande arco.
 # Gli stessi conci sbozzati del mastio (block, chunk, old_wall), l'erba che copre i cigli e l'edera che cade a tralci.
-GOLD_, GOLD2, GOLD3 = '#F0CB8C', '#DDBB84', '#FBDDA0'
+GOLD_, GOLD2, GOLD3 = '#F0CB8C', '#DDBB84', '#FBDDA0'; GOLDW = '#EAC588'; STEP_ = ('#DCC69C', '#D2BC94', '#E2CEA6', '#CDB48A')
 def sod(mb, R, x0, x1, top, y0, y1, lip=.16, hang=.14, dens=26, hgt=(.10, .30), gold=.5):
     """Zolla erbosa che copre un ciglio e ne scavalca il bordo: top(x) = quota, y0 = filo del muro davanti, y1 = dietro."""
     nu, nv = max(2, round((x1-x0)/L3(.16, .38, .9))), L3(6, 4, 2); sd = R.uniform(0, 90)
@@ -15,7 +15,7 @@ def sod(mb, R, x0, x1, top, y0, y1, lip=.16, hang=.14, dens=26, hgt=(.10, .30), 
     for _ in range(round((x1-x0)*dens*L3(1, .42, .16))):
         u, v = R.random(), R.random()**1.5; p = f(u, v); front = v < .4; g = R.choice((0, 1, 3, 3) if R.random() < gold else (0, 0, 2, 1))
         blade(mb, R, p-Vector((0, 0, .02)), R.uniform(*hgt)*L3(1, 1.15, 1.5), L3(.024, .05, .11), R.uniform(.7, 1.6) if front else R.uniform(.15, .8), R.gauss(-1.57, .7) if front else R.uniform(0, 6.28), g, .72)
-def falls(mb, R, x, z, w, L, k=6, y=-.17, s=.15, seed=1, dens=1., cols=('#5F8A3A', '#74A044', '#4C7430', '#86AC4C', '#A3A24A')):
+def falls(mb, R, x, z, w, L, k=6, y=-.17, s=.15, seed=1, dens=1., cols=('#86AC50', '#9DC25E', '#729C44', '#AECB6C', '#C6BC62')):
     """Edera che cade da un ciglio: k tralci di lunghezza diversa con rametti, foglie ai due lati, ciuffo fitto in alto. Gli stessi tralci in tutti i LOD, cosi' la sagoma resta irregolare anche da lontano."""
     V = random.Random(seed*97+int(x*50)); S = []
     for i in range(k):
@@ -43,12 +43,12 @@ def crop_foot(mb, R, x0, x1, y, k=10, stones=True):
 def dry_wall(mb, R, H, x0, x1, crest, bulge=None, th=.5, row=(.21, .47), z0=-.55, seed=0):
     """Paramento a secco inclinato: conci dorati a corsi ondulati di altezza diversa; crest(x) = scarto del ciglio; bulge(x, z) = pancia verso il davanti."""
     f0 = len(mb.v); bat = .055
-    with put(mb, 0, 0, 0, 0, -math.degrees(bat)), tint(mb, GOLD_ if H < 2 else '#EAC588'): old_wall(mb, R, lambda a, b: [(x0, x1)], z0, H-.13, .30, x1, row=row, d=.15, inner=False)
+    with put(mb, 0, 0, 0, 0, -math.degrees(bat)), tint(mb, GOLD_ if H < 2 else GOLDW): old_wall(mb, R, lambda a, b: [(x0, x1)], z0, H-.13, .30, x1, row=row, d=.15, inner=False)
     n = max(2, round((x1-x0)/L3(.46, .62, 1.1))); cut = [lerp(x0, x1, i/n)+(R.uniform(-.09, .09) if 0 < i < n else 0) for i in range(n+1)]
     with tint(mb, GOLD3):                                                                      # corso di ciglio: pietre piatte e sporgenti, a quote diverse
         for a, b in zip(cut, cut[1:]): h = R.uniform(.15, .27); chunk(mb, R, ((a+b)/2, H*bat+.10+R.uniform(-.05, .03), H-.08+crest((a+b)/2)), ((b-a)*1.12, .52, h), False, C.lod == 0)
     if x1 > .5:                                                                                   # pietre a cavallo del giunto: rompono la riga verticale tra un modulo e l'altro
-        with tint(mb, GOLD_ if H < 2 else '#EAC588'):
+        with tint(mb, GOLD_ if H < 2 else GOLDW):
             for i in range(L3(3, 2, 1) if H > 2 else 1): z = H*(i+.55+R.uniform(-.2, .2))/(3 if H > 2 else 1.3); chunk(mb, R, (x1+R.uniform(-.04, .06), -.03+z*bat, z), (R.uniform(.42, .62), .34, R.uniform(.22, .34)), False, C.lod == 0)
     if bulge:
         for i in range(f0, len(mb.v)): v = mb.v[i]; mb.v[i] = Vector((v.x, v.y-bulge(v.x, v.z), v.z))
@@ -63,7 +63,7 @@ def wall_dry(H, kind, seed=0):
             if kind != 'bulge': dry_wall(mb, R, H, x0, x1, crest)
             else:                                                                                 # spanciatura e breccia in cima, con le pietre a terra
                 f0 = len(mb.v)
-                with put(mb, 0, 0, 0, 0, -math.degrees(.055)), tint(mb, GOLD_ if not hi else '#EAC588'): old_wall(mb, R, lambda a, b: [(x0, x1)] if b < H*.70 else [(x0, .55-.40+.12*n3((b*3, 1, 0), 1.)), (1.02+.1*n3((b*3, 5, 0), 1.), x1)], -.55, H-.13, .30, x1, broken=lambda x, z: .0 < x < 1.3, row=(.21, .47), d=.15, inner=False)
+                with put(mb, 0, 0, 0, 0, -math.degrees(.055)), tint(mb, GOLD_ if not hi else GOLDW): old_wall(mb, R, lambda a, b: [(x0, x1)] if b < H*.70 else [(x0, .55-.40+.12*n3((b*3, 1, 0), 1.)), (1.02+.1*n3((b*3, 5, 0), 1.), x1)], -.55, H-.13, .30, x1, broken=lambda x, z: .0 < x < 1.3, row=(.21, .47), d=.15, inner=False)
                 with tint(mb, GOLD3): [chunk(mb, R, (x, y_+.10, H-.08), (.55, .5, .2), False, C.lod == 0) for x in (-1.22, -.72, -.25, 1.30)]
                 for i in range(f0, len(mb.v)): v = mb.v[i]; mb.v[i] = Vector((v.x, v.y-bul(v.x, v.z), v.z))
                 with tint(mb, '#7A5C3E'): sheet(mb, lambda u, v: Vector((lerp(.0, 1.2, u), lerp(y_+.12, .55, v)+.06*n3((u*4, v*4, 1), 1.), lerp(H*.62, H-.02, v**.8))), L3(6, 4, 2), L3(4, 3, 1), PLASTER, .8)     # terra che scivola dalla breccia
@@ -102,14 +102,14 @@ def worn_slab(mb, R, x0, x1, y0, y1, z, h, wear=.03):
     for x, y in P_: pt(x, y, z-.055, .86)
     for x, y in P_: k = min(.45, .055/max(.05, math.hypot(cx-x, cy-y))); pt(lerp(x, cx, k), lerp(y, cy, k*1.2), z-.006+dish(x, y), 1.12)
     pt(cx, cy, z+dish(cx, cy)*.8, 1.18); F = [(q*m+i, q*m+(i+1) % m, (q+1)*m+(i+1) % m, (q+1)*m+i) for q in range(2) for i in range(m)]+[(2*m+i, 2*m+(i+1) % m, 3*m) for i in range(m)]; mb.add(vs, F, us, cs, smooth=False)
-def stairs_worn(R):
-    """Gradoni larghi e consumati: passaggio 3,4 m, dislivello 3,25 m su 7,8 m, profondita' diverse, erba nelle fughe e sassi ai lati."""
-    mb = MB(); W, H, L, n = 3.4, 3.25, 7.8, 13; V = random.Random(21); d = [V.uniform(.62, 1.45) for _ in range(n)]; s_ = sum(d); Y = [-L/2]
+def _stairs_worn(R, W=3.4):
+    """Gradoni larghi e consumati: passaggio W, dislivello 3,25 m su 7,8 m, profondita' diverse, erba nelle fughe e sassi ai lati."""
+    mb = MB(); H, L, n = 3.25, 7.8, 13; V = random.Random(21); d = [V.uniform(.62, 1.45) for _ in range(n)]; s_ = sum(d); Y = [-L/2]
     for q in d: Y.append(Y[-1]+q*L/s_)
     Z = lambda y: (y+L/2)*H/L
     for i in range(n):
         y0, y1 = Y[i], Y[i+1]; z, zl = Z(y1), Z(y0); m = V.choice((2, 3, 3)) if C.lod < 2 else 2; ov = V.uniform(-.14, .16); cut = [-W/2-ov+V.uniform(-.1, .1)]+[lerp(-W/2, W/2, (k+1)/m)+V.uniform(-.28, .28) for k in range(m-1)]+[W/2+V.uniform(-.12, .2)]
-        with tint(mb, V.choice(('#DCC69C', '#D2BC94', '#E2CEA6', '#CDB48A'))):
+        with tint(mb, V.choice(STEP_)):
             for a, b in zip(cut, cut[1:]): worn_slab(mb, R, a+.015, b-.015, y0-R.uniform(.0, .07), y1+.06, z+R.uniform(-.012, .010), z-zl+.16)
         quad(mb, [(-W/2-.2, y0+.05, z-.05), (W/2+.2, y0+.05, z-.05), (W/2+.2, y1+.05, z-.05), (-W/2-.2, y1+.05, z-.05)], PLASTER, (.40, .32, .22)); quad(mb, [(-W/2-.2, y0+.06, zl-.3), (W/2+.2, y0+.06, zl-.3), (W/2+.2, y0+.06, z-.05), (-W/2-.2, y0+.06, z-.05)], PLASTER, (.34, .27, .19))
         for _ in range(L3(64, 20, 5)):                                                            # erba nella fuga in fondo alla pedata e tra le lastre; rada dove si cammina
@@ -118,15 +118,29 @@ def stairs_worn(R):
             blade(mb, R, (x, y1-R.uniform(-.02, .05), z-.02), R.uniform(.07, .24), L3(.022, .045, .1), R.uniform(.3, 1.), R.uniform(0, 6.28), R.choice((0, 1, 3)), .75)
         for c in cut[1:-1]: [blade(mb, R, (c+R.gauss(0, .015), R.uniform(y0, y1), z-.03), R.uniform(.05, .15), L3(.02, .04, .08), .8, R.uniform(0, 6.28), R.choice((0, 1)), .75) for _ in range(L3(6, 2, 0))]
     for sg in (-1, 1):                                                                            # terra erbosa e sassi di sponda, senza spalletta
-        with put(mb, 0, 0, 0, 90): _bank(mb, R, lambda x, sg=sg: Z(x)+.03+.06*n3((x*.8, sg*4, 0), 1.2), sg)
+        with put(mb, 0, 0, 0, 90): _bank(mb, R, lambda x, sg=sg: Z(x)+.03+.06*n3((x*.8, sg*4, 0), 1.2), sg, (W-3.4)/2)
         k = L3(19, 13, 7)
         for i in range(k):
             y = lerp(-L/2+.1, L/2-.1, (i+R.random())/k); s_ = R.choice((.16, .20, .26, .34, .52, .66))*R.uniform(.85, 1.15)
             with tint(mb, R.choice((GOLD_, GOLD2, GOLD3))): chunk(mb, R, (sg*(W/2+.10+R.uniform(.0, .30)+s_*.3), y, Z(y)+s_*.10), (s_*1.2, s_*1.35, s_*.95), True, C.lod == 0 and s_ > .3)
     return mb, [((-1.9, -L/2, -.3), (1.9, L/2, 0), 0., H)]
-def _bank(mb, R, top, sg):
+def stairs_worn(R): return _stairs_worn(R)
+def stairs_curve(sg):
+    """Gli stessi gradoni piegati ad arco di 35 gradi, passaggio 4,5 m: corda 7,8 m lungo Y, origine al centro della corda; sg = 1 l'arco esce verso +X, -1 specchiato."""
+    def go(R):
+        W, L, H, th = 4.5, 7.8, 3.25, math.radians(35); mb, _ = _stairs_worn(R, W); r = L/(2*math.sin(th/2)); c = r*math.cos(th/2)
+        w = lambda x, y: (lambda a, q: (sg*(q*math.cos(a)-c), q*math.sin(a)))(y/L*th, r+sg*x)
+        for v in mb.v: v.x, v.y = w(v.x, v.y)
+        k = 6; B = []
+        for i in range(k):
+            a = (i+.5)/k*th-th/2; px, py = sg*(r*math.cos(a)-c), r*math.sin(a); rot = sg*a; qx, qy = px*math.cos(rot)+py*math.sin(rot), -px*math.sin(rot)+py*math.cos(rot); h = r*th/k/2+.22
+            z = lambda t: H*(i+t)/k; e = .22/(r*th/k)
+            B.append(((qx-W/2-.2, qy-h, -.3), (qx+W/2+.2, qy+h, 0), 'rot', math.degrees(rot), z(-e), z(1+e)))
+        return mb, B
+    return go
+def _bank(mb, R, top, sg, dw=0):
     """Sponda di terra lungo la scala (asse X locale = salita)."""
-    L = 7.8; n = L3(26, 14, 7); f = lambda u, v: (lambda x: Vector((x, -sg*(1.62+.95*v+.10*n3((x*1.1, v*2, sg), 1.)), top(x)-.10-.34*v**1.6+.06*n3((x*1.6, v*3, sg*3), 1.))))(lerp(-L/2, L/2, u)); a, b = hx('#9FA44E'), hx('#CDB560'); o = getattr(mb, 't', None); mb.t = None; m = 3; vs = [f(i/n, j/m) for i in range(n+1) for j in range(m+1)]; F = [(i*(m+1)+j, (i+1)*(m+1)+j, (i+1)*(m+1)+j+1, i*(m+1)+j+1) for i in range(n) for j in range(m)]
+    L = 7.8; n = L3(26, 14, 7); f = lambda u, v: (lambda x: Vector((x, -sg*(1.62+dw+.95*v+.10*n3((x*1.1, v*2, sg), 1.)), top(x)-.10-.34*v**1.6+.06*n3((x*1.6, v*3, sg*3), 1.))))(lerp(-L/2, L/2, u)); a, b = hx('#9FA44E'), hx('#CDB560'); o = getattr(mb, 't', None); mb.t = None; m = 3; vs = [f(i/n, j/m) for i in range(n+1) for j in range(m+1)]; F = [(i*(m+1)+j, (i+1)*(m+1)+j, (i+1)*(m+1)+j+1, i*(m+1)+j+1) for i in range(n) for j in range(m)]
     mb.add(vs, F if sg < 0 else [q[::-1] for q in F], [uv(PLASTER, tri_wave(p.x/3.1), tri_wave(p.y/1.7)) for p in vs], [tuple(lerp(p, q, .5+.5*n3((v.x*.7, v.y, 2), 1.)) for p, q in zip(a, b)) for v in vs]); mb.t = o
     for _ in range(L3(1000, 300, 70)): p = f(R.random(), R.random()); blade(mb, R, p-Vector((0, 0, .02)), R.uniform(.12, .42), L3(.026, .055, .13), R.uniform(.2, .8), R.uniform(0, 6.28), R.choice((0, 1, 3, 3)), .7)
 class Top:

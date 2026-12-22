@@ -28,7 +28,7 @@ uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
-uniform float star_density : hint_range(0.0, 0.1) = 0.018;
+uniform float star_density : hint_range(0.0, 0.1) = 0.032;
 
 float cloud_density(vec2 uv, float t) {
 	float a = texture(cloud_noise, uv + cloud_wind * t).r;
@@ -61,7 +61,7 @@ void sky() {
 
 	if (dir.y > 0.0 && night_amount > 0.0) {
 		float star_time = AT_CUBEMAP_PASS ? 0.0 : TIME;
-		col += stars(dir, star_time) * night_amount * smoothstep(0.02, 0.2, dir.y);
+		col += stars(dir, star_time) * 1.5 * night_amount * smoothstep(0.02, 0.2, dir.y);
 	}
 
 	vec3 sun_dir = LIGHT0_DIRECTION;
@@ -93,6 +93,13 @@ void sky() {
 		// By night the same light is the moon: a paler, sharper disc.
 		vec3 disc_color = mix(sun_glow_color * 2.2, vec3(0.93, 0.95, 1.0), night_amount);
 		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35));
+		// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
+		float day = 1.0 - night_amount;
+		vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
+		vec3 lift = cross(side, sun_dir);
+		float angle = atan(dot(dir, lift), dot(dir, side));
+		float rays = 0.5 + 0.5 * sin(angle * 11.0 + sin(angle * 5.0) * 2.0);
+		col += sun_glow_color * (pow(sun_dot, 300.0) * 0.9 + pow(sun_dot, 28.0) * rays * 0.14) * day;
 	}
 	COLOR = col;
 }
