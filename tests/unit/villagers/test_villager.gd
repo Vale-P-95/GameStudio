@@ -19,8 +19,8 @@ func _placed(figure: StringName, clip: StringName = &"") -> Villager:
 	return villager
 
 
-func test_there_are_eight_figures() -> void:
-	assert_int(Villager.figures().size()).is_equal(8)
+func test_there_are_twenty_two_figures() -> void:
+	assert_int(Villager.figures().size()).is_equal(22)
 
 
 func test_every_figure_has_skeleton_clips_and_materials() -> void:
@@ -38,7 +38,9 @@ func test_every_figure_has_skeleton_clips_and_materials() -> void:
 			for surface in mesh.mesh.get_surface_count():
 				var material := mesh.get_active_material(surface) as StandardMaterial3D
 				assert_object(material.albedo_texture).is_not_null()
-				assert_object(material.next_pass).is_not_null()
+				# The farthest version has no line: it would be thinner than a pixel.
+				var lined := not mesh.name.ends_with("LOD2")
+				assert_bool(material.next_pass != null).is_equal(lined)
 
 
 func test_the_figures_share_one_clip_library() -> void:

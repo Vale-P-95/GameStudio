@@ -8,7 +8,7 @@ func test_the_floor_picks_the_step() -> void:
 	assert_str(PlayerSounds.step_for("Terrain", false)).is_equal("wren_step_grass")
 	assert_str(PlayerSounds.step_for("Plank3", false)).is_equal("wren_step_wood")
 	assert_str(PlayerSounds.step_for("Pillar", false)).is_equal("wren_step_stone")
-	assert_str(PlayerSounds.step_for("Terrain", true)).is_equal("wren_step_mud")
+	assert_str(PlayerSounds.step_for("Terrain", true)).is_equal("wren_step_water")
 
 
 func test_every_take_is_in_the_project() -> void:
@@ -100,3 +100,21 @@ func test_each_attack_colour_and_range_has_its_cue() -> void:
 	kappa.attack_started.emit(attack)
 	assert_str(foley.tell.stream.resource_path).is_equal(CreatureFoley.tell_path(false, true))
 	assert_float(foley.tell.pitch_scale).is_less(1.0)
+
+
+func test_the_pieces_of_the_villages_sound_as_what_they_are() -> void:
+	for wooden: String in [
+		"marsh_pier_4", "marsh_walkway_high", "marsh_stairs_wood", "PierModule2"
+	]:
+		assert_str(PlayerSounds.step_for(wooden, false)).is_equal("wren_step_wood")
+	for stony: String in ["marsh_stairs_stone", "stairs_worn", "paving", "marsh_retain_250"]:
+		assert_str(PlayerSounds.step_for(stony, false)).is_equal("wren_step_stone")
+
+
+func test_a_floor_says_what_it_is_even_from_its_parent() -> void:
+	var room: Node3D = auto_free(Node3D.new())
+	var body := StaticBody3D.new()
+	room.add_child(body)
+	room.set_meta(&"floor", InteriorRoom.floor_of_room(&"inn_common"))
+	assert_str(PlayerSounds.floor_of(body)).is_equal("wood")
+	assert_str(InteriorRoom.floor_of_room(&"potter_cellar")).is_equal("stone")

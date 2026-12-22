@@ -84,7 +84,8 @@ Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle
 | File | Lunghezza | Impugnatura (frazione dal fondo) | In uso |
 | --- | --- | --- | --- |
 | `wpn_hero_halberd.glb` | 2,0 m | 0,32 | `pole_billhook.tres` |
-| `wpn_hero_sling.glb` | 0,85 m | 0,06 | `leather_sling.tres` |
+| `wpn_hero_sling.glb` | 0,37 m | passante della cintura | `leather_sling.tres`, sul fianco |
+| `wpn_hero_sling_hand.glb` | 0,70 m | al centro dell'impugnatura | `src/gameplay/player/equipment/sling_hand.tscn`, in mano mentre si mira |
 | `wpn_hero_sword.glb` | 0,95 m | 0,12 | — |
 | `wpn_hero_knife.glb` | 0,28 m | 0,18 | — |
 | `wpn_hero_awl.glb` | 0,22 m | 0,30 | — |
@@ -101,6 +102,26 @@ Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle
 | `wpn_hero_harpoon.glb` | 1,6 m | 0,22 | — (testa `head_harpoon`, famiglia `hook` non ancora giocabile) |
 
 Le ultime sei (21/12/2026) vengono da tavole multivista Muse e basi Hunyuan 3.1. Per lame e aghi si passa `--head-end max`: la scelta automatica prende l'estremo più largo, che qui può essere il manico.
+
+### Regole della presa (22/12/2026)
+
+- **Spessore.** Il pugno di Wren si chiude attorno a circa 4,5 cm. Le aste image-to-3D uscivano da 6 a 13 cm e la mano finiva dentro il legno: `scripts/slim_shaft.py` stringe il manico senza toccare lunghezza, UV e texture. Il test `test_sling_swing.gd` controlla le aste in uso e la fionda.
+- **Nomi delle texture.** Le immagini dentro il GLB si chiamano `T_<Nome>_BC`, `_N`, `_R`, in PNG o WebP, mai JPG: la cache dei controlli automatici conserva solo `*_T_*.png` e `*_T_*.webp`, e un nome diverso fa fallire i test di tutti dopo l'unione.
+- **Verso del filo.** Il filo guarda verso le nocche: +Y dell'osso `DEF-hand`, che è anche +Y dell'arma. Nei modelli interi si regola con `hero_roll_degrees`: 90 se il filo è su -X del GLB (lama del serpente e falcetto), -90 se è su +X. Il lato che taglia è quello con i dentelli, anche quando l'altro è una curva liscia (Valerio, 22/12/2026): va verso il nemico.
+- **Fionda.** Il modello del 21/12 riproduceva l'intera tavola del concept (corda arrotolata, sacchetto, sassi sciolti): in mano copriva il pugno e sul fianco restava sospesa. `scripts/build_sling_hand.py` ne fa due versioni in Blender con gli stessi materiali: tesa e carica per la mano, con la mesh `Stone` separata e le ossa `SLING-1..4` mosse da `SlingSwing`; arrotolata e legata per il fianco (`--hip`).
+- **Controllo.** `tools/godot/capture_grip.tscn` fotografa la mano da vicino da tre lati, per ogni arma e ogni vestito. Prove: `production/qa/evidence/wren-prese/`.
+
+Comandi usati:
+
+```
+blender -b --python scripts/slim_shaft.py -- hero/wpn_hero_punt_pole.glb out.glb --shaft 0.046 --until 0.95 --fade 0.12 --head 0.72
+blender -b --python scripts/slim_shaft.py -- hero/wpn_hero_marsh_fork.glb out.glb --shaft 0.044 --until 0.62 --fade 0.12 --head 0.85
+blender -b --python scripts/slim_shaft.py -- hero/wpn_hero_halberd.glb out.glb --shaft 0.044 --until 0.5 --fade 0.15 --head 0.92
+blender -b --python scripts/build_sling_hand.py -- hero/wpn_hero_sling_hand.glb
+blender -b --python scripts/build_sling_hand.py -- hero/wpn_hero_sling.glb --hip
+```
+
+`slim_shaft.py` parte dal modello originale: non va eseguito due volte sullo stesso file.
 
 ## Da fare
 

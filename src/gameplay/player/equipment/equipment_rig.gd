@@ -13,6 +13,8 @@ const ACCESSORY_GROUP := &"equipment_accessory"
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
 ## The sling while it is held in the hand to aim.
 const SLING_HAND_GROUP := &"sling_hand_visual"
+## Mesh of the shot lying in the pouch, in a weapon's `hand_scene`.
+const SLING_STONE := "Stone"
 ## Prefix of the BoneAttachment3D nodes this rig creates.
 const SLOT_PREFIX := "Equip_"
 ## Name of the dressed-body mesh an outfit with a body_scene adds to the skeleton.
@@ -27,11 +29,12 @@ const OUTFIT_BODY := "OutfitBody"
 @export var placeholder: Node3D
 ## Twin tools put a second copy of the weapon in the left hand.
 @export var off_hand_bone: StringName = &"DEF-hand.L"
-## Fist grip: the weapon's forward (-Z) leaves the thumb side of the fist
-## (bone +Z), its up runs along the fingers. Mirror of the right hand's PoleSocket.
+## Fist grip: the weapon's forward (-Z) leaves the thumb side of the fist (bone
+## +Z) leaning 28 degrees toward the knuckles, where its edge (+Y) faces. Mirror
+## of the right hand's PoleSocket.
 @export var off_hand_offset := Transform3D(
-	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, -1.0)),
-	Vector3(0.02, 0.07, 0.0)
+	Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, 0.8829, -0.4695), Vector3(0.0, -0.4695, -0.8829)),
+	Vector3(0.028, 0.042, 0.0)
 )
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
@@ -46,17 +49,26 @@ const OUTFIT_BODY := "OutfitBody"
 	),
 	Vector3(0.0917, -0.2688, -0.0008)
 )
+## Hero models are rolled for the hand (Weapon.hero_roll_degrees). On the back
+## they roll to this instead, so a curved blade lies flat against the coat.
+@export var stow_roll_degrees := 225.0
 @export var hip_bone: StringName = &"DEF-hips"
-## The sling hangs coiled on the right hip.
+## The coiled sling hangs from the belt behind the right hand, clear of the
+## arm's swing and of the coats (wpn_hero_sling.glb at 86% of its size).
 @export var hip_offset := Transform3D(
 	Basis(
-		Vector3(-0.2267, -0.0045, -0.9740),
-		Vector3(-0.9716, -0.0687, 0.2265),
-		Vector3(-0.0680, 0.9976, 0.0112)
+		Vector3(-0.4037, 0.3781, 0.6585),
+		Vector3(-0.7446, -0.0509, -0.4273),
+		Vector3(-0.1489, -0.7707, 0.3513)
 	),
-	Vector3(-0.1700, 0.3075, 0.0867)
+	Vector3(-0.1466, 0.1609, -0.1516)
 )
 @export var outfit: Outfit
+## How the coat tails of a dressed body swing (springs of its CLOTH-* chains).
+## Firm: they trail on a blow and settle at once instead of flying open.
+@export_range(0.0, 4.0) var coat_stiffness := 6.0
+@export_range(0.0, 1.0) var coat_drag := 0.6
+@export_range(0.0, 4.0) var coat_gravity := 0.2
 ## Land wear over the coat; null is a clean coat.
 @export var wear: CoatWear
 
@@ -65,8 +77,16 @@ func _ready() -> void:
 	if player != null:
 		player.weapon_changed.connect(_on_weapon_changed)
 		player.state_changed.connect(_on_state_changed)
+		player.stone_thrown.connect(_on_stone_thrown)
 	if outfit != null or wear != null:
 		apply_outfit(outfit)
+
+
+## Turns a stowed hero model about its haft from the hand's roll to the back's.
+func _lay_flat(model: Node3D, weapon: Weapon) -> void:
+	if weapon.shows_hero():
+		var turn := deg_to_rad(stow_roll_degrees - weapon.hero_roll_degrees)
+		model.transform.basis = model.transform.basis * Basis(Vector3.FORWARD, turn)
 
 
 ## Rebuilds every weapon model: `active` in the hand, `stowed` on the back,
@@ -95,6 +115,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		var model := WeaponVisual.build(stowed[i])
 		var lift := stowed[i].family.stow_lift if stowed[i].family != null else 0.0
 		model.transform = back_offset.translated_local(Vector3(0.06 * i, lift, 0.0))
+		_lay_flat(model, stowed[i])
 		back.add_child(model)
 	var hip := slot(hip_bone)
 	if ranged != null and hip != null:
@@ -164,9 +185,17 @@ func outfit_body() -> MeshInstance3D:
 	return skeleton.get_node_or_null(OUTFIT_BODY) as MeshInstance3D
 
 
+## The springs of the dressed body's coat tails, or null.
+func body_cloth() -> ClothRig:
+	return get_node_or_null("BodyCloth") as ClothRig
+
+
 ## Swaps the body for `scene`'s skinned mesh (null restores Wren's own body).
 ## The mesh keeps the Skin from its glTF, whose binds name Wren's bones.
 func _apply_body_scene(scene: PackedScene) -> void:
+	var cloth := body_cloth()
+	if cloth != null:
+		cloth.remove()
 	var old := outfit_body()
 	if old != null:
 		skeleton.remove_child(old)
@@ -193,6 +222,13 @@ func _apply_body_scene(scene: PackedScene) -> void:
 	dressed.skin = source.skin
 	for i in source.get_surface_override_material_count():
 		dressed.set_surface_override_material(i, source.get_surface_override_material(i))
+	var source_bones := source.get_parent() as Skeleton3D
+	if source_bones != null:
+		var swing := Accessory.new()
+		swing.cloth_stiffness = coat_stiffness
+		swing.cloth_drag = coat_drag
+		swing.cloth_gravity = coat_gravity
+		ClothRig.attach_body(self, source_bones, skeleton, swing)
 	root.free()
 	skeleton.add_child(dressed)
 	dressed.skeleton = dressed.get_path_to(skeleton)
@@ -315,10 +351,32 @@ func show_sling_in_hand(ranged: Weapon) -> void:
 				child.visible = ranged == null
 	if ranged == null:
 		return
-	var model := WeaponVisual.build(ranged)
-	model.remove_from_group(WeaponVisual.GROUP)
+	var model: Node3D
+	if ranged.hand_scene != null:
+		model = ranged.hand_scene.instantiate()
+	else:
+		model = WeaponVisual.build(ranged)
+		model.remove_from_group(WeaponVisual.GROUP)
 	model.add_to_group(SLING_HAND_GROUP)
 	hand_mount.add_child(model)
+
+
+## Empties or fills the pouch of the sling in the hand: its mesh SLING_STONE
+## leaves with the shot and is back once the next one is loaded.
+func show_stone_in_sling(shown: bool) -> void:
+	if hand_mount == null:
+		return
+	for child in hand_mount.get_children():
+		if child.is_in_group(SLING_HAND_GROUP):
+			var stone := child.find_child(SLING_STONE, true, false) as Node3D
+			if stone != null:
+				stone.visible = shown
+
+
+func _on_stone_thrown(_stone: SlingStone) -> void:
+	show_stone_in_sling(false)
+	var reload := get_tree().create_timer(player.stats.sling_reload_time)
+	reload.timeout.connect(show_stone_in_sling.bind(true))
 
 
 func _on_state_changed(state: Player.State) -> void:

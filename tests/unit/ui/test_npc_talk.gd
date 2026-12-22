@@ -49,3 +49,9 @@ func test_the_choice_made_is_kept_by_the_session() -> void:
 func test_the_people_at_the_landing_are_figures_of_the_game() -> void:
 	for person: Array in NpcTalk.PEOPLE:
 		assert_bool(Villager.figures().has(String(person[1]))).is_true()
+
+
+func test_the_opening_scenes_are_translated() -> void:
+	var italian := TranslationServer.get_translation_object("it")
+	for line: String in ["Then your page is short.", "It is written.", "Hodag. Stay."]:
+		assert_str(String(italian.get_message(line, &"dialogue"))).is_not_empty()

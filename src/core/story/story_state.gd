@@ -14,6 +14,8 @@ const DEFAULTS := {
 	&"heard_gran": false,
 	&"clue_not_in_register": false,
 	&"wild_man_choice": "",
+	&"binding_seen": false,
+	&"landing_seen": false,
 }
 
 var clue_blank_page := false
@@ -24,6 +26,18 @@ var kappa_bowed := false
 var heard_gran := false
 var clue_not_in_register := false
 var wild_man_choice := ""
+var binding_seen := false
+var landing_seen := false
+
+
+## The script lines `$> Slice.catalogue(...)` and `grant_passage(...)` only tell
+## the story: in play the formula has already written the page and given the passage.
+func catalogue(_creature_id: String) -> void:
+	pass
+
+
+func grant_passage(_creature_id: String) -> void:
+	pass
 
 
 func save_state() -> Dictionary:

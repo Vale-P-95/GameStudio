@@ -100,10 +100,22 @@ func _draw() -> void:
 	var c := size * 0.5
 	var r := diameter * 0.5
 	draw_circle(c + Vector2(1.5, 2.0), r + 2.0, Color(UiPalette.SEPIA, 0.18), true, -1.0, true)
-	draw_circle(c, r, Color(UiPalette.PAPER, paper_alpha), true, -1.0, true)
+	_draw_paper(c, r)
 	if player != null:
 		_draw_world(c, r)
 	_draw_ring(c, r)
+
+
+## The disc is cut from the same painted parchment as the book's sheets.
+func _draw_paper(c: Vector2, r: float) -> void:
+	var paper := UiKit.art("slip")
+	var points := MapProjection.circle(c, r)
+	var uvs := PackedVector2Array()
+	for point in points:
+		# The middle of the slip: paper only, no torn border.
+		uvs.append(Vector2(0.5, 0.5) + (point - c) / r * Vector2(0.17, 0.32))
+	draw_colored_polygon(points, Color(1, 1, 1, paper_alpha), uvs, paper)
+	draw_circle(c, r - 1.0, Color(UiPalette.SEPIA, 0.3), false, 2.0, true)
 
 
 func _draw_world(c: Vector2, r: float) -> void:

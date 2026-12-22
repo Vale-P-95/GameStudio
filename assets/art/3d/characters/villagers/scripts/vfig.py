@@ -1,6 +1,6 @@
 """vfig.py out.jpg nome,... [posa:fr] [az,az] [dettaglio]"""
 import os
-from scheletro import *; from rend import setup,sheet,shot; import pickle
+import gesti; from scheletro import *; from rend import setup,sheet,shot; import pickle; clip=gesti._clip
 def monta(n,ps=None,attrezzo=False,lod=''):
     f=pickle.load(open(f'{W}fig/{n}{lod}.pkl','rb')); P=f['P']; ex=[q for q in f['pezzi'] if attrezzo or q['gruppo']=='corpo']
     if ps:

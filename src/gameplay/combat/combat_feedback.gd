@@ -78,6 +78,16 @@ func hitstop(seconds: float) -> void:
 		slow_time(hitstop_scale, seconds * GameSession.accessibility.hitstop_strength)
 
 
+## Motors and seconds a feedback event sends to the controller (I-161):
+## zero for dust (steps, landings) and with vibration turned off.
+func rumble_of(tier: int, kind: StringName) -> Vector3:
+	var strength := GameSession.accessibility.vibration_strength
+	if kind == Feedback.DUST or strength <= 0.0:
+		return Vector3.ZERO
+	var motors := tiers.rumble_for(tier)
+	return Vector3(motors.x * strength, motors.y * strength, motors.z)
+
+
 ## True if a bright burst may play now: never with reduced flashing, and
 ## at most `MAX_FLASHES_PER_SECOND` in any second. Counts the flash when
 ## it returns true.
@@ -122,6 +132,13 @@ func burst(kind: StringName, position: Vector3, count: int) -> void:
 	emitter.restart()
 
 
+func _vibrate(motors: Vector3) -> void:
+	if motors == Vector3.ZERO:
+		return
+	for pad in Input.get_connected_joypads():
+		Input.start_joy_vibration(pad, motors.x, motors.y, motors.z)
+
+
 func _restore_speed() -> void:
 	if _slow_until > 0:
 		Engine.time_scale = _speed_before
@@ -136,6 +153,7 @@ func _on_feedback_requested(value: float, seconds: float) -> void:
 func _on_feedback_event(tier: int, position: Vector3, kind: StringName, stop: float) -> void:
 	add_trauma(tiers.trauma_for(tier))
 	hitstop(stop if stop >= 0.0 else tiers.hitstop_for(tier))
+	_vibrate(rumble_of(tier, kind))
 	# Large ink bursts and gold splashes are the bright ones: past the
 	# flash limit they play as a plain medium ink burst.
 	var bright := kind == Feedback.GOLD or (kind == Feedback.INK and tier == Feedback.Tier.LARGE)
