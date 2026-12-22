@@ -66,7 +66,10 @@ func test_buildings_leave_the_roads_free() -> void:
 	var kinds := ObjectPlacer.load_kinds(OBJECTS)
 	for item: Dictionary in layout.data["objects"]:
 		# The bridge house stands over the road: its arch is the entrance of the square.
-		if not kinds[item["k"]].get("building", false) or item["k"] == "house_bridge":
+		if (
+			not kinds[item["k"]].get("building", false)
+			or item["k"] in ["house_bridge", "gatehouse"]
+		):
 			continue
 		var at := Vector2(float(item["x"]), float(item["z"]))
 		for key: String in layout.paths():

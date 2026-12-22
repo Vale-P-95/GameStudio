@@ -117,7 +117,11 @@ func _reaches(item: Dictionary, door: Dictionary) -> bool:
 	var leaf := Basis(Vector3.UP, deg_to_rad(float(door["yaw"])))
 	var hinge := Vector3(float(door["at"][0]), float(door["at"][1]), float(door["at"][2]))
 	var middle := base + turn * (hinge + leaf * Vector3(float(door["width"]) * 0.5, 0.0, 0.0))
-	var out := (turn * leaf * Vector3(0.0, 0.0, 1.0)).normalized()
+	# the right leaf of a double door is mirrored: outside is always away from the building
+	var outward := leaf * Vector3(0.0, 0.0, 1.0)
+	if outward.dot(hinge) < 0.0:
+		outward = -outward
+	var out := (turn * outward).normalized()
 	var goal := Vector2(middle.x, middle.z)
 	for side: float in [0.0, 50.0, -50.0]:
 		var start := middle + out.rotated(Vector3.UP, deg_to_rad(side)) * DOOR_RUN

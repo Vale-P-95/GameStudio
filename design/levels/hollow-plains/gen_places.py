@@ -19,10 +19,13 @@ FOOT = dict(
     shop_cartwright=(-3.57, -2.27, 3.57, 2.27), shop_dyer=(-2.05, -2.05, 2.8, 3.2), shop_herbalist=(-2.2, -2.2, 3.4, 2.2),
     shop_potter=(-3.35, -1.95, 3.9, 3.3), shop_smithy=(-3.85, -2.15, 3.1, 2.15), washhouse=(-3.3, -2.2, 3.3, 2.2),
     windmill_stone=(-3.0, -3.0, 3.0, 3.0), windmill_wood=(-1.6, -4.66, 1.6, 1.8), house_ruin=(-3.12, -2.12, 3.12, 2.12),
+    stables=(-5.3, -2.0, 5.5, 2.9), cooperage=(-4.5, -3.6, 5.3, 4.65), bell_tower=(-1.95, -3.05, 3.15, 2.9), joinery=(-4.75, -2.45, 4.75, 3.5),
+    tithe_barn=(-6.4, -3.4, 8.8, 5.45), remembrance_house=(-2.9, -2.9, 2.9, 3.1), poultry_yard=(-3.15, -1.66, 3.76, 3.05), gatehouse=(-7.0, -2.15, 7.55, 2.15),
 )
 for _k in "abcdef":                         # case a schiera: larghezza esatta, fianchi piatti
     FOOT.update({"row_house_%dx%d_%s" % (w, f, _k): (-w / 2, -2.5, w / 2, 2.5) for w in (4, 6) for f in (1, 2)})
 LIVED = (-300, 80)
+GATE = (-221.0, 162.3)
 EMPTY = (-60, 300)
 HILL = (-430, -380)
 
@@ -34,7 +37,7 @@ HILL_STAIRS = [(50, 51), (34, 39), (44, 27)]            # rampe a gradoni del bo
 
 # gradoni sopra il suolo spianato: poligono e dislivello (m). Il bordo lo tengono i muri di contenimento
 TERRACES = [
-    dict(id="hall_terrace", poly=[(-304, 52), (-291, 52), (-291, 66), (-304, 66)], rise=1.0),
+    dict(id="hall_terrace", poly=[(-304, 52), (-287.9, 52), (-287.9, 66), (-304, 66)], rise=1.0),
     dict(id="yard_ledge", poly=[(-350, 55), (-325, 55), (-325, 66), (-350, 66)], rise=1.0),
 ]
 # collina: raggi dei tre gradoni, settore (gradi, 0 = sud, 90 = est), alzata
@@ -158,7 +161,7 @@ def check(items, near_road):
         for b in houses[n + 1:]:
             if math.hypot(a["x"] - b["x"], a["z"] - b["z"]) < 25 and overlap(a, b) > 0.15:
                 out.append("%s (%.0f, %.0f) entra in %s di %.1f m" % (a["k"], a["x"], a["z"], b["k"], overlap(a, b)))
-        if a["k"] == "house_bridge":
+        if a["k"] in ("house_bridge", "gatehouse"):         # la strada ci passa sotto
             continue
         ring = [(p[0] + (q[0] - p[0]) * t / 6, p[1] + (q[1] - p[1]) * t / 6)
                 for p, q in zip(corners(a), corners(a)[1:] + corners(a)[:1]) for t in range(6)]
@@ -177,7 +180,8 @@ def lived_village(pl, near_road):
     s.house("row_house_6x2_c", -312, 63.4)
     s.house("row_house_4x2_d", -307, 63.4)
     s.house("elders_hall", -299, 58.9, cellar=True)
-    s.house("shop_herbalist", -286.8, 63)
+    s.house("bell_tower", -292.1, 60.8)
+    s.house("shop_herbalist", -285.3, 62.6)
     s.house("inn", -279.5, 74, yaw=-90, cellar=True)
     s.house("row_house_4x2_e", -279.8, 90.9, yaw=-90)
     s.house("row_house_6x2_b", -288.9, 96.4, yaw=180)
@@ -188,7 +192,7 @@ def lived_village(pl, near_road):
     s.house("row_house_4x1_b", -317.4, 96.4, yaw=180)
     s.house("market_hall", -294, 78)
     s.put("stairs_wide", -299, 66.95)
-    for x in (-303.0, -295.0, -292.4):
+    for x in (-303.0, -295.0, -292.4, -289.4):
         s.put("wall_retain_120_straight", x, 66.95)
     for i in range(7):
         s.put("portico_bay_goods" if i in (2, 5) else "portico_bay", -285.4 - 3 * i, 92.6, 180)
@@ -207,9 +211,13 @@ def lived_village(pl, near_road):
     s.house("shop_smithy", -334, 88.4, yaw=180)
     s.house("house_tower", -343, 88.6, yaw=180, cellar=True)
     s.house("shop_cartwright", -351, 80.6, yaw=90)
-    s.house("shop_potter", -342, 59.6)
-    s.house("row_house_4x1_a", -331.4, 60.4)
-    s.house("row_house_4x2_f", -327.2, 60.4)
+    s.house("shop_potter", -345.4, 59.6)
+    s.house("row_house_4x2_f", -339.3, 60.4)
+    s.house("joinery", -330.4, 60.2)
+    s.house("row_house_4x1_a", -327.4, 90.6, yaw=180)
+    # la strada dell'ovest: scuderia e bottaio fanno da ingresso al cortile
+    s.house("stables", -362, 62)
+    s.house("cooperage", -364, 77.4, yaw=180)
     s.put("arch_gate", -351.6, 70.2, 90)
     s.put("stairs_wide", -335.4, 66.95)
     for x in (-348.4, -345.4, -342.4, -339.4, -331.4, -328.4):
@@ -243,6 +251,12 @@ def lived_village(pl, near_road):
     s.house("granary", -225, 138, look=(-236, 137))
     s.house("windmill_stone", -271, 44, look=(-290, 66))
 
+    # La porta del villaggio sulla strada che arriva dal Villaggio Vuoto, la casa del ricordo su quella del Pascolo
+    s.house("gatehouse", *GATE, yaw=31.4, open=True)
+    s.wall([(-228.4, 166.8), (-238, 157), (-247, 138)], broken=0.1)
+    s.wall([(-213.6, 157.8), (-211, 144), (-214, 128), (-222, 116)], broken=0.1)
+    s.house("remembrance_house", -206, 106.5)
+
     # Orti e muri dietro le facciate: dal fuori il villaggio e' una cosa sola
     s.wall([(-327, 54), (-320, 47), (-306, 44), (-290, 44), (-279, 50), (-274, 62), (-262, 74), (-248, 84)], broken=0.12)
     s.wall([(-318, 100), (-315, 110), (-300, 114), (-286, 113), (-279, 106)], broken=0.12)
@@ -257,7 +271,7 @@ def lived_village(pl, near_road):
     s.put("pen", -372, 88, 12, 6.0)
     s.put("pen", -290, 124, -6, 6.0)
     s.put("trough", -372, 80.5, 12, 1.0)
-    for x, z in [(-376, 60), (-363, 60), (-300, 124), (-281, 120)]:
+    for x, z in [(-376, 60), (-300, 124), (-281, 120)]:
         s.put("haystack", x, z, x * 5, 1.4)
 
 
@@ -265,9 +279,11 @@ def empty_village(pl, near_road):
     """Quattordici case (il cartello con le tacche le conta), tutte con le porte aperte."""
     s = Site(pl, "empty_village", near_road, open=True, still=True)
     c = EMPTY
-    for k, deg, r in [("house_hill", 58, 15.2), ("barn", 98, 15.4), ("granary", 133, 15), ("house_twin", 169, 15.4),
+    for k, deg, r in [("house_hill", 58, 15.2), ("tithe_barn", 107, 19.4), ("house_twin", 169, 15.4),
                       ("house_courtyard", 200, 16.6), ("house_wavy", 276, 14.6), ("house_long", 317, 15.4)]:
-        s.house(k, *around(c, deg, r), look=c)
+        s.house(k, *around(c, deg, r), look=c, **({"cellar": True} if k == "tithe_barn" else {}))
+    s.house("granary", *around(c, 124, 34), look=c)
+    s.house("poultry_yard", -84, 311.5, yaw=90)
     # la via incassata: tre case per lato, la quarta coppia e' lo sbocco sull'aia
     for k, d, side in [("house_b", 17, -1), ("house_thatch", 18, 1), ("house_a", 28, -1), ("house_aframe", 28, 1), ("house_stepped", 39, -1)]:
         x, z, ux, uz = along(LANE_UP, 100, d)[0]

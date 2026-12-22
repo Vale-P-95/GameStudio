@@ -130,7 +130,7 @@ Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/
 | Erba fitta attorno alla telecamera, scatter e tinte | `data/hollow_plains_dressing.json` |
 | Schermate e prova di camminata | `tools/godot/hollow_plains_shots.tscn`, `tools/godot/hollow_plains_walk.tscn` (percorre strade, scale e archi e raggiunge ogni porta da tre lati) |
 
-Oggetti posati: 1.631 (il blockout del mattino ne aveva 1.336). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
+Oggetti posati: 1.663 (il blockout del mattino ne aveva 1.336). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
 **Ancora da fare:** alberi propri al posto degli ontani, lastricato e solchi di carro come strati del terreno, interni e cantine, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
 luci definitive e ciclo del giorno, misura dei fotogrammi sulla GTX 1660 Super, scena separata della Pancia.
 
@@ -142,9 +142,10 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 
 | Luogo | Dove (X, Z) | Composizione | Funzione |
 | --- | --- | --- | --- |
-| Piazza del mercato | (-300, 78), Villaggio Abitato | Sala dei Capifamiglia su terrazza (+1 m) con scala, mercato coperto, quercia, locanda, case a schiera, portici, arco | Scena 6.2, persone e commercio |
-| Cortile dei mestieri | (-338, 74), a ovest della piazza | Fucina, vasaio, carraio, tintoria, casa-torre, tettoie, muro rialzato, arco d'ingresso | Bulgasari (patto), botteghe |
-| Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, fienile, granaio, colombaia, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
+| Piazza del mercato | (-300, 78), Villaggio Abitato | Sala dei Capifamiglia su terrazza (+1 m) con scala, torre campanaria, mercato coperto, quercia, locanda, case a schiera, portici, arco | Scena 6.2, persone e commercio |
+| Cortile dei mestieri | (-338, 74), a ovest della piazza | Fucina, vasaio, falegname, carraio, tintoria, casa-torre, muro rialzato, arco d'ingresso; fuori dall'arco scuderia e bottaio | Bulgasari (patto), botteghe |
+| Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, granaio grande, pollaio, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
+| Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
 | Borgo sotto la rovina | collina nord-ovest (-430, -380) | Tre gradoni da 2,5 m con muri e rampe, case nella collina, cortile di archi rotti, mastio di 12 × 12 × 22 m su un rialzo di 4,5 m | Luogo facoltativo, landmark visibile da lontano |
 
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
@@ -153,10 +154,11 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Sala dei Capifamiglia | cantina | botola esterna sulla terrazza, a nord |
 | Locanda | cantina | botola sul fianco, ante modellate |
 | Casa-torre del cortile | cantina | dall'interno |
+| Granaio grande della fattoria | cantina | porta bassa sul fianco |
 | Mastio in rovina | sotterraneo | botola nella base visitabile, ante modellate |
 
-Attorno alle botole resta libero almeno 1,8 m. Prove: 33 porte su 33 raggiunte a piedi, nessun intoppo; 53 test dei livelli verdi.
-Costo misurato in software: 385-1.120 chiamate di disegno, 1,1-1,9 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
+Attorno alle botole resta libero almeno 1,8 m. Prove: 42 porte su 42 raggiunte a piedi, nessun intoppo; 53 test dei livelli verdi.
+Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
 
 ## 7. Domande per Valerio, con proposta
 1. **Dimensioni:** 1,5 km di terreno e circa 1,2 km di nucleo? *Proposta sì: stessi strumenti, il vuoto si ottiene con la distanza tra i POI.*
@@ -246,7 +248,7 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 | Margine del Cielo | pietre erette, gobba, nessun edificio (solo orizzonte) | 25 |
 | Torrente secco | ghiaia, massi, ossa, ponticello | 40 |
 | Collina NO | rovina del forte | 30 |
-| **Totale posati a mano** | | 670 previsti, 1.631 posati, più lo scatter |
+| **Totale posati a mano** | | 670 previsti, 1.663 posati, più lo scatter |
 
 ### 9.6 Ordine di lavoro
 1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.
