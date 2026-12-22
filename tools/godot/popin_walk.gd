@@ -3,9 +3,11 @@
 ##
 ## Usage (windowed, Forward+):
 ##   godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync \
-##     res://tools/godot/popin_walk.tscn -- <land> <x0> <z0> <x1> <z1> <out_dir> [film|bench]
+##     res://tools/godot/popin_walk.tscn -- <land> <x0> <z0> <x1> <z1> <out_dir> [film|bench] [noblend]
 ## `film` saves one frame every STEP and writes the change between frames: a pop or a flash is
-## a frame that changes much more than its neighbours. `bench` only measures times and draws.
+## a frame that changes much more than its neighbours. `bench` only measures times and draws,
+## and lists every slow frame with where its time went. `noblend` turns off the blend between
+## shadow cascades, to compare.
 extends Node
 
 const LANDS := {
@@ -18,6 +20,8 @@ const SPEED := 4.5
 const EYE := 3.0
 const STEP := 6
 const WARMUP := 90
+## A frame longer than this is written down (ms).
+const SPIKE_MS := 20.0
 
 
 func _ready() -> void:
@@ -48,6 +52,8 @@ func _ready() -> void:
 	_stand(camera, world, from, way)
 	for i in WARMUP:
 		await get_tree().process_frame
+	if args.has("noblend"):
+		world.sun.directional_shadow_blend_splits = false
 	var rid := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(rid, true)
 	var frames := int(from.distance_to(to) / SPEED * 60.0)
@@ -55,6 +61,9 @@ func _ready() -> void:
 	var changes: Array = []
 	var before: Image
 	var draws := 0
+	var spikes: Array = []
+	var last := Time.get_ticks_usec()
+	var compiled := _pipelines()
 	for frame in frames:
 		_stand(camera, world, from + way * SPEED * frame / 60.0, way)
 		await RenderingServer.frame_post_draw
@@ -65,6 +74,28 @@ func _ready() -> void:
 				RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
 			)
 		)
+		var now := Time.get_ticks_usec()
+		var wall := (now - last) / 1000.0
+		last = now
+		var built := _pipelines()
+		if not film and wall > SPIKE_MS:
+			(
+				spikes
+				. append(
+					{
+						"frame": frame,
+						"at": [snappedf(camera.position.x, 0.1), snappedf(camera.position.z, 0.1)],
+						"wall_ms": snappedf(wall, 0.01),
+						"gpu_ms": snappedf(times[-1], 0.01),
+						"cpu_render_ms":
+						snappedf(RenderingServer.viewport_get_measured_render_time_cpu(rid), 0.01),
+						"process_ms":
+						snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, 0.01),
+						"pipelines_built": built - compiled,
+					}
+				)
+			)
+		compiled = built
 		if film and frame % STEP == 0:
 			var shot := get_viewport().get_texture().get_image()
 			shot.save_jpg("%s/f%05d.jpg" % [out, frame], 0.85)
@@ -82,6 +113,7 @@ func _ready() -> void:
 		"gpu_ms_p99": snappedf(times[int(times.size() * 0.99)], 0.01),
 		"draw_calls_max": draws,
 		"changes": changes,
+		"spikes": spikes,
 	}
 	var file := FileAccess.open("%s/report.json" % out, FileAccess.WRITE)
 	file.store_string(JSON.stringify(report))
@@ -101,6 +133,20 @@ func _stand(camera: Camera3D, world: StillmereWorld, at: Vector2, way: Vector2) 
 		height = maxf(height, world.layout.water_level())
 	camera.global_position = Vector3(at.x, height + EYE, at.y)
 	camera.look_at(camera.global_position + Vector3(way.x, -0.08, way.y), Vector3.UP)
+
+
+## Render pipelines built so far: a jump means a shader met for the first time.
+func _pipelines() -> int:
+	var total := 0
+	for monitor in [
+		Performance.PIPELINE_COMPILATIONS_CANVAS,
+		Performance.PIPELINE_COMPILATIONS_MESH,
+		Performance.PIPELINE_COMPILATIONS_SURFACE,
+		Performance.PIPELINE_COMPILATIONS_DRAW,
+		Performance.PIPELINE_COMPILATIONS_SPECIALIZATION,
+	]:
+		total += int(Performance.get_monitor(monitor))
+	return total
 
 
 ## Mean absolute difference of two small pictures, 0 to 1.
