@@ -84,3 +84,12 @@ func test_a_seated_villager_faces_the_table() -> void:
 	var gaze := villager.global_basis.z
 	assert_vector(gaze).is_equal_approx(Vector3.FORWARD, Vector3.ONE * 0.001)
 	assert_float(villager.global_position.y).is_equal_approx(top.y - villager.seat_height(), 0.001)
+
+
+func test_heads_and_hands_are_in_proportion() -> void:
+	var pim := _placed(&"pim")
+	var head := pim.skeleton.find_bone(Villager.HEAD_BONE)
+	assert_float(pim.skeleton.get_bone_pose_scale(head).x).is_equal_approx(0.78, 0.001)
+	var boatman := _placed(&"boatman")
+	var hand := boatman.skeleton.find_bone(Villager.HAND_BONES[0])
+	assert_float(boatman.skeleton.get_bone_pose_scale(hand).x).is_equal_approx(0.85, 0.001)

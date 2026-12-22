@@ -197,7 +197,8 @@ func test_humbaba_wears_the_rigged_model_with_his_clips() -> void:
 	assert_bool(players.is_empty()).is_false()
 	var anim := players[0] as AnimationPlayer
 	for clip in ["Idle", "Walk", "Run", "Attack", "Hit", "Yield"]:
-		assert_bool(anim.has_animation("creature/" + clip)).is_true()
+		# The clips live in the model itself, not in a separate library.
+		assert_bool(anim.has_animation(clip)).is_true()
 
 
 ## Swings Wren's own hit box at Ḫumbaba from just outside his body, coming
