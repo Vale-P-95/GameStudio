@@ -283,3 +283,213 @@ msgstr "The page for this one does not mention a dragon."
 
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Talk"
+
+msgctxt "dialogue"
+msgid "Woodcutter"
+msgstr "Woodcutter"
+
+msgctxt "dialogue"
+msgid "Herder"
+msgstr "Herder"
+
+msgctxt "dialogue"
+msgid "Woman at the racks"
+msgstr "Woman at the racks"
+
+msgctxt "dialogue"
+msgid "Cobbler"
+msgstr "Cobbler"
+
+msgctxt "dialogue"
+msgid "Three stumps in the cut woods, gouged twice, both at the same height."
+msgstr "Three stumps in the cut woods, gouged twice, both at the same height."
+
+msgctxt "dialogue"
+msgid "Keep downwind of its lair. You will smell it before you see it."
+msgstr "Keep downwind of its lair. You will smell it before you see it."
+
+msgctxt "dialogue"
+msgid "It bellows from the clearing. It never comes out to where we can see."
+msgstr "It bellows from the clearing. It never comes out to where we can see."
+
+msgctxt "dialogue"
+msgid "There is a stone by the ford with old peelings and a broken basket."
+msgstr "There is a stone by the ford with old peelings and a broken basket."
+
+msgctxt "dialogue"
+msgid "The post on the bank says BOW FIRST. It was there before the village."
+msgstr "The post on the bank says BOW FIRST. It was there before the village."
+
+msgctxt "dialogue"
+msgid "Watch from the flat stone on the north bank at dusk, and stay low."
+msgstr "Watch from the flat stone on the north bank at dusk, and stay low."
+
+msgctxt "dialogue"
+msgid "You can see it from the shrine spit, lying long among the reeds."
+msgstr "You can see it from the shrine spit, lying long among the reeds."
+
+msgctxt "dialogue"
+msgid "Where the reeds have turned yellow, do not breathe deep."
+msgstr "Where the reeds have turned yellow, do not breathe deep."
+
+msgctxt "dialogue"
+msgid "When it moves, every bird on the lake gets up at once."
+msgstr "When it moves, every bird on the lake gets up at once."
+
+msgctxt "dialogue"
+msgid "Nothing left to hunt. Tonight we talk of fish and weather."
+msgstr "Nothing left to hunt. Tonight we talk of fish and weather."
+
+msgctxt "dialogue"
+msgid "Done. {{Cobbler.ready_name()}}, and not a stitch loose."
+msgstr "Done. {{Cobbler.ready_name()}}, and not a stitch loose."
+
+msgctxt "dialogue"
+msgid "Not yet. Bring a creature home first."
+msgstr "Not yet. Bring a creature home first."
+
+msgctxt "dialogue"
+msgid "One piece at a time. Come back after your next hunt."
+msgstr "One piece at a time. Come back after your next hunt."
+
+msgctxt "dialogue"
+msgid "Leather wrap"
+msgstr "Leather wrap"
+
+msgctxt "dialogue"
+msgid "Glue and rope"
+msgstr "Glue and rope"
+
+msgctxt "dialogue"
+msgid "Bundle of reeds"
+msgstr "Bundle of reeds"
+
+msgctxt "dialogue"
+msgid "Not today"
+msgstr "Not today"
+
+msgctxt "dialogue"
+msgid "Leather wrap it is."
+msgstr "Leather wrap it is."
+
+msgctxt "dialogue"
+msgid "Glue and rope it is."
+msgstr "Glue and rope it is."
+
+msgctxt "dialogue"
+msgid "Reeds it is."
+msgstr "Reeds it is."
+
+msgid "Sit at the table"
+msgstr "Sit at the table"
+
+msgid "The little hammer"
+msgstr "The little hammer"
+
+msgid "Notebook"
+msgstr "Notebook"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "As found:"
+msgstr "As found:"
+
+msgid "Only the name."
+msgstr "Only the name."
+
+msgid "Heard, not yet written:"
+msgstr "Heard, not yet written:"
+
+msgid "Links waiting: %d of %d"
+msgstr "Links waiting: %d of %d"
+
+msgid "No notes yet. Watch, listen, follow the signs."
+msgstr "No notes yet. Watch, listen, follow the signs."
+
+msgid "What it looks like"
+msgstr "What it looks like"
+
+msgid "Where it lives"
+msgstr "Where it lives"
+
+msgid "What it does"
+msgstr "What it does"
+
+msgid "What it fears or respects"
+msgstr "What it fears or respects"
+
+msgid "Its tale"
+msgstr "Its tale"
+
+msgid "Hodag"
+msgstr "Hodag"
+
+msgid "Kappa"
+msgstr "Kappa"
+
+msgid "Tarantasio"
+msgstr "Tarantasio"
+
+msgid "Savage."
+msgstr "Savage."
+
+msgid "Drowns."
+msgstr "Drowns."
+
+msgid "Devours. Fouls the air. Kill."
+msgstr "Devours. Fouls the air. Kill."
+
+msgid "Horned, with a row of spines down its back."
+msgstr "Horned, with a row of spines down its back."
+
+msgid "A sickening smell goes before it."
+msgstr "A sickening smell goes before it."
+
+msgid "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+msgstr "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+
+msgid "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true."
+msgstr "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true."
+
+msgid "Hodag: lumberjack folklore of northern Wisconsin, made famous by Eugene Shepard's staged capture near Rhinelander (1893-1896), later admitted to be a hoax."
+msgstr "Hodag: lumberjack folklore of northern Wisconsin, made famous by Eugene Shepard's staged capture near Rhinelander (1893-1896), later admitted to be a hoax."
+
+msgid "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head."
+msgstr "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head."
+
+msgid "Bow to it and it must bow back. The dish empties and its strength goes."
+msgstr "Bow to it and it must bow back. The dish empties and its strength goes."
+
+msgid "Fond of cucumbers, and of wrestling."
+msgstr "Fond of cucumbers, and of wrestling."
+
+msgid "A spirit of rivers, ponds and fords. Once it was a killer: it drowned people and dragged horses and oxen under. Now it is more mischief than malice. A farmer saw one hauling his horse into the river. The horse hauled the kappa to the stable instead, and the farmer tore off its arm. The kappa wept and begged for it. In return it swore to do no more harm and gave him the recipe for a medicine. People still leave cucumbers in the stream."
+msgstr "A spirit of rivers, ponds and fords. Once it was a killer: it drowned people and dragged horses and oxen under. Now it is more mischief than malice. A farmer saw one hauling his horse into the river. The horse hauled the kappa to the stable instead, and the farmer tore off its arm. The kappa wept and begged for it. In return it swore to do no more harm and gave him the recipe for a medicine. People still leave cucumbers in the stream."
+
+msgid "Kappa: river spirit of Japanese folklore. The bow, the water dish, the cucumbers and the bone-setting medicine recipe come from Edo-period tales."
+msgstr "Kappa: river spirit of Japanese folklore. The bow, the water dish, the cucumbers and the bone-setting medicine recipe come from Edo-period tales."
+
+msgid "A great water serpent. It lies in the shallows, among the reeds."
+msgstr "A great water serpent. It lies in the shallows, among the reeds."
+
+msgid "Its breath brings fever. The reeds yellow where it has breathed."
+msgstr "Its breath brings fever. The reeds yellow where it has breathed."
+
+msgid "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground."
+msgstr "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground."
+
+msgid "The boatmen"
+msgstr "The boatmen"
+
+msgid "Gran"
+msgstr "Gran"
+
+msgid "For centuries the dragon held the lake and the land around it. A knight came for glory and killed it, and his house has carried a serpent on its crest ever since. After, the lake sank away, and great bones are still shown in a shrine."
+msgstr "For centuries the dragon held the lake and the land around it. A knight came for glory and killed it, and his house has carried a serpent on its crest ever since. After, the lake sank away, and great bones are still shown in a shrine."
+
+msgid "For centuries the dragon held the lake and the land around it. A holy man came down to help the boatmen and stopped it. After, the lake sank away, and great bones are still shown in a shrine."
+msgstr "For centuries the dragon held the lake and the land around it. A holy man came down to help the boatmen and stopped it. After, the lake sank away, and great bones are still shown in a shrine."
+
+msgid "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
+msgstr "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."

@@ -1,0 +1,44 @@
+# Common table (I-118) and the cobbler's bench (I-115). Lines are provisional:
+# Trama decides the final wording.
+
+~ table_hodag
+Woodcutter: Three stumps in the cut woods, gouged twice, both at the same height.
+Boatman: Keep downwind of its lair. You will smell it before you see it.
+Pim: It bellows from the clearing. It never comes out to where we can see.
+=> END
+
+~ table_kappa
+Herder: There is a stone by the ford with old peelings and a broken basket.
+Pim: The post on the bank says BOW FIRST. It was there before the village.
+Boatman: Watch from the flat stone on the north bank at dusk, and stay low.
+=> END
+
+~ table_tarantasio
+Boatman: You can see it from the shrine spit, lying long among the reeds.
+Woman at the racks: Where the reeds have turned yellow, do not breathe deep.
+Pim: When it moves, every bird on the lake gets up at once.
+=> END
+
+~ table_done
+Boatman: Nothing left to hunt. Tonight we talk of fish and weather.
+=> END
+
+~ cobbler
+if Cobbler.has_ready()
+	Cobbler: Done. {{Cobbler.ready_name()}}, and not a stitch loose.
+	$> Cobbler.take()
+elif Cobbler.is_working()
+	Cobbler: Not yet. Bring a creature home first.
+else
+	Cobbler: One piece at a time. Come back after your next hunt.
+	- Leather wrap [if Cobbler.offers(0) /]
+		$> Cobbler.place(0)
+		Cobbler: Leather wrap it is.
+	- Glue and rope [if Cobbler.offers(1) /]
+		$> Cobbler.place(1)
+		Cobbler: Glue and rope it is.
+	- Bundle of reeds [if Cobbler.offers(2) /]
+		$> Cobbler.place(2)
+		Cobbler: Reeds it is.
+	- Not today
+=> END
