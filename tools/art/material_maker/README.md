@@ -141,3 +141,24 @@ atlas (no UV or mesh change):
 | `hp_grain_albedo.png`, `hp_grain_normal.png` | detail layer: blend `Mul`, UV2 triplanar, `uv2_scale` 1.6 (the albedo alpha 0.3 keeps the relief below) |
 
 `metallic_specular` 0.5. Cost: four compressed textures, about 12 MB of video memory in total.
+
+## Cedar Deep: gorge rock and thick moss
+
+`gorge_materials.py <out_dir>` (numpy recipes, no paid generation). Files in
+`assets/art/environments/materials/gorge/`, packed like the terrain layers (WebP):
+
+| Name | Tile | `_albedo_height` | `_normal_rough` |
+|---|---|---|---|
+| `gorge_rock` | 3 m, projected on three world axes, V vertical | RGB colour, A height | RGB normal (OpenGL), A roughness |
+| `cedar_moss` | 1.5 m | RGB colour, A height | RGB normal (OpenGL), A roughness |
+
+Close-up grain to lay over the shared building atlas (triplanar, on top of its relief, per land):
+`*_detail_albedo.webp` (grey multiply, alpha = weight) and `*_detail_normal_rough.webp`.
+
+| Name | Suggested scale (repeats per metre) | For |
+|---|---|---|
+| `bark_grain` | 0.7 | lying logs (grain along the horizontal axis) |
+| `wet_wood` | 0.8 | stilts and soaked posts (vertical grain, glossy streaks) |
+| `reed` | 1.0 | reed roofs |
+
+Thick moss roofs can use `cedar_moss` as their detail or surface.
