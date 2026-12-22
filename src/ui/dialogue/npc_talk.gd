@@ -15,15 +15,6 @@ const SCRIPT_PATH := "res://src/data/dialogue/vertical_slice.dialogue"
 @export var cue := "s1_landing"
 @export var radius := 6.0
 
-
-## The story values the script writes. Stands in until the story state exists;
-## nothing here is saved yet.
-class SliceState:
-	extends RefCounted
-	var pim_guides := false
-
-
-var state := SliceState.new()
 var station: Station
 var balloon: DialogueBalloon
 var _was_paused := false
@@ -69,7 +60,7 @@ func talk(resource: DialogueResource = null) -> void:
 	get_tree().paused = true
 	if station != null:
 		station.hide()
-	balloon = DialogueBalloon.open(self, resource, cue, [{"Slice": state}])
+	balloon = DialogueBalloon.open(self, resource, cue, [{"Slice": GameSession.story}])
 	balloon.process_mode = Node.PROCESS_MODE_ALWAYS
 	balloon.finished.connect(_on_finished)
 
