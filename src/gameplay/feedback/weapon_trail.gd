@@ -96,6 +96,27 @@ static func rounded(samples: PackedVector3Array, steps: int) -> PackedVector3Arr
 	return result
 
 
+## The tip's path, `steps` points per segment, kept at the blade's distance from
+## the hands: a fast strike leaves samples far apart, and the straight line
+## between them cuts the swing short and reads as an elbow. Pure, for tests.
+static func swept(
+	bases: PackedVector3Array, tips: PackedVector3Array, steps: int
+) -> PackedVector3Array:
+	var blades := PackedVector3Array()
+	for i in tips.size():
+		blades.append(tips[i] - bases[i])
+	var around := rounded(bases, steps)
+	var along := rounded(blades, steps)
+	var result := PackedVector3Array()
+	for i in along.size():
+		var at := float(i) / steps
+		var from := mini(int(at), blades.size() - 1)
+		var to := mini(from + 1, blades.size() - 1)
+		var length := lerpf(blades[from].length(), blades[to].length(), at - from)
+		result.append(around[i] + along[i].normalized() * length)
+	return result
+
+
 func _rebuild() -> void:
 	_mesh.clear_surfaces()
 	if _points.size() < 2:
@@ -105,8 +126,8 @@ func _rebuild() -> void:
 	for point in _points:
 		bases.append(point.base)
 		tips.append(point.tip)
+	tips = swept(bases, tips, SMOOTH_STEPS)
 	bases = rounded(bases, SMOOTH_STEPS)
-	tips = rounded(tips, SMOOTH_STEPS)
 	var glow := color.lerp(GLOW, GLOW_MIX)
 	glow.a = minf(color.a * ALPHA_BOOST, 1.0)
 	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)

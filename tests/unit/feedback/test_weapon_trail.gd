@@ -20,3 +20,13 @@ func test_stroke_is_a_crescent_narrow_at_the_tail() -> void:
 	assert_float(WeaponTrail.crescent_width(0.0)).is_equal(0.0)
 	assert_float(WeaponTrail.crescent_width(1.0)).is_less(0.5)
 	assert_float(WeaponTrail.crescent_width(0.25)).is_less(WeaponTrail.crescent_width(1.0))
+
+
+func test_a_fast_swing_stays_an_arc_between_two_far_samples() -> void:
+	var bases := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])
+	var tips := PackedVector3Array([Vector3(2, 0, 0), Vector3(0, 0, 2)])
+
+	var path := WeaponTrail.swept(bases, tips, 4)
+
+	for point in path:
+		assert_float(point.length()).is_equal_approx(2.0, 0.001)
