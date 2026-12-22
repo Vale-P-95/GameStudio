@@ -31,4 +31,4 @@ Sostituisce la riga sui contorni di props ed edifici nella bibbia visiva. Creatu
 | Chiome, erba, canne, terreno, strade | nessun contorno | | |
 | Tronchi | 0,003 | 0,0005 | 0,010 |
 
-Colore: seppia `#4A3021` (quello di base di `ink_outline.gdshader`). Se a distanza la riga sembra ancora nera, prima si riduce `max_width`, non si schiarisce l'inchiostro. Valori da confermare sulla GTX.
+Colore: su rocce, muretti, case e arredi seppia chiaro `#7C5A42` che prende la luce del luogo (Valerio ha visto nero il bordo scuro). Creature, Wren e paesani restano come sono. Valori da confermare sulla GTX.
