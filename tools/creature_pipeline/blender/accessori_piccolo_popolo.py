@@ -209,6 +209,47 @@ def tela(base, macchia="5A4634", trama=150):
     return fn
 
 
+def baffi(R):
+    """Baffi a manubrio: ciocche affusolate che partono sotto il naso, si aprono sulle guance e si arricciano in su."""
+
+    def pelo(u, v, n):
+        f, g, k = n(90, 1.6), n(60, 6), n(24, 24)
+        c = hexa("8A5128") * (1 + 0.20 * f + 0.10 * g + 0.05 * k)[..., None]
+        c = c * (1 - 0.38 * passo(-f, 0.7, 1.6))[..., None] * (0.72 + 0.28 * passo(v, 0.0, 0.22))[..., None]
+        q_ = passo(v, 0.62, 1.0)[..., None]
+        return c * (1 - q_) + c * [1.22, 1.16, 1.05] * q_, 0.62, 0.0, 0.9 * f + 0.4 * g
+
+    dipingi(R, pelo)
+    naso, baffo, guancia = (np.array(rif["segni"][k]) for k in ("naso", "baffo", "guancia"))
+
+    def pelle(x, y):
+        """Superficie del viso davanti al punto (x, y)."""
+        colpo = albero.ray_cast(Vector(mondo([x, y, 1.0])), Vector((0, 1, 0)))[0]
+        return -1.0 if colpo is None else (-colpo.y - ORI[2]) / H
+
+    asse = np.array([[0.003, naso[1] - 0.012], [0.052, baffo[1] + 0.012], [0.108, baffo[1] - 0.004], [0.160, guancia[1] - 0.004], [0.200, guancia[1] + 0.022], [0.212, guancia[1] + 0.060], [0.190, guancia[1] + 0.082], [0.168, guancia[1] + 0.070]])
+    s0 = np.array([0, 0.16, 0.36, 0.55, 0.70, 0.82, 0.92, 1.0])
+    curva = CubicSpline(s0, asse)
+    # (scarto in alto a metà ciocca, rialzo dal viso, grossezza, dove finisce)
+    ciocche = [(-0.024, 0.000, 0.0165, 0.80), (0.018, 0.001, 0.0165, 0.90), (-0.003, 0.007, 0.0185, 1.0), (-0.014, 0.010, 0.0120, 0.93), (0.011, 0.011, 0.0115, 0.97), (-0.030, 0.004, 0.0100, 0.66), (0.026, 0.004, 0.0100, 0.74), (0.002, 0.016, 0.0085, 0.95), (0.040, 0.002, 0.0125, 0.60), (0.050, 0.000, 0.0085, 0.50)]
+    for lato in (-1, 1):
+        for i, (su, fuori, grosso, fine) in enumerate(ciocche):
+            t = np.linspace(0, fine, 15)
+            p = curva(t)
+            tan = curva(t, 1)
+            nor = np.stack([-tan[:, 1], tan[:, 0]], 1) / np.linalg.norm(tan, axis=1, keepdims=True)
+            apre = np.sin(np.pi * np.clip(t / 0.62, 0, 1)) ** 0.8 * (t < 0.62)
+            p = p + nor * (su * (0.35 + 0.65 * apre) * (1 - passo(t, 0.55, 0.85)))[:, None]
+            zz = np.array([pelle(lato * min(a, 0.150), b) if t_ < 0.62 else np.nan for (a, b), t_ in zip(p, t)])
+            zz = np.where(zz < 0.05, np.nan, zz)
+            k = np.where(~np.isnan(zz))[0]
+            fondo = np.interp(t, [0.5, 0.75, 1.0], [guancia[2] + 0.012, guancia[2] - 0.004, guancia[2] + 0.010])
+            zz = np.where(t <= t[k[-1]], np.interp(t, t[k], zz[k]), fondo)
+            zz = np.convolve(np.r_[zz[0], zz[0], zz, zz[-1], zz[-1]], [0.1, 0.2, 0.4, 0.2, 0.1], "valid")
+            r = grosso * (0.55 + 0.45 * passo(t, 0, 0.20)) * (1 - 0.94 * passo(t / fine, 0.40, 1.0) ** 0.9)
+            tubo(np.stack([lato * p[:, 0], p[:, 1], zz + fuori + 0.35 * grosso], 1), r, R, 44, 12)
+
+
 def fiera():
     T, V, P, M, C = (0, 0.5, 1, 1), (0, 0.30, 1, 0.5), (0, 0, 0.2, 0.3), (0.2, 0, 0.5, 0.3), (0.5, 0, 0.6, 0.3)
     spicchi = 10
@@ -236,6 +277,7 @@ def fiera():
     dipingi(P, legno("6B4326"))
     dipingi(M, metallo("C9953A", 0.36))
     dipingi(C, tela("8A6B42", trama=40))
+    baffi((0.6, 0, 1, 0.3))
     zb = dietro(0, 0.62)
     zp = zb + 0.055                                                  # dentro la botte, vicino al fondo
     centro = np.array([0, cade(0, 0.02) + 0.045, zp + 0.10])
@@ -321,10 +363,9 @@ def cenciaio():
     dipingi(ST, strisce)
     dipingi(CO, tela("8A6B42", trama=30))
     # cappello: posa sulla cupola bassa del cappuccio
-    zc = 0.115
-    cima = max(cade(0, zc + d) or 0 for d in (-0.05, -0.02, 0, 0.03, 0.06))
-    rr = np.array([0, 0.045, 0.085, 0.100, 0.108, 0.118, 0.150, 0.205, 0.262])
-    yy = np.array([0.062, 0.060, 0.047, 0.020, -0.012, -0.026, -0.038, -0.062, -0.098])
+    zc, pende = 0.112, 7.0                                            # la falda segue la linea del cappuccio, appena calata sulla fronte
+    rr = np.array([0, 0.055, 0.098, 0.116, 0.121, 0.128, 0.160, 0.214, 0.272])
+    yy = np.array([0.064, 0.062, 0.052, 0.030, 0.012, 0.001, -0.003, -0.008, -0.010])
     s = np.linspace(0, 1, len(rr))
     v = np.linspace(0, 1, q(30, 9))
     prof = np.stack([CubicSpline(s, rr)(v), CubicSpline(s, yy)(v)], 1)
@@ -333,11 +374,21 @@ def cenciaio():
         onda = 0.55 * np.sin(2 * th + 0.6) + 0.35 * np.sin(3 * th + 2.0) + 0.25 * np.sin(5 * th)
         fr = np.sin(th * 23) * np.sin(th * 14 + 1) + 0.6 * np.sin(th * 37 + 2)
         dietro_ = 0.24 * (0.5 - 0.5 * np.cos(th)) ** 2 * passo(v_, 0.50, 1.0)                   # dietro è più corta: c'è il sacco
-        return 1 + 0.045 * onda * v_**3 + 0.030 * fr * passo(v_, 0.90, 1.0) - dietro_, 0.022 * onda * passo(v_, 0.45, 1.0)
+        ovale = 0.16 * np.cos(th) ** 2 * (1 - passo(v_, 0.55, 1.0))                           # la cupola è ovale come la testa
+        return 1 + ovale + 0.045 * onda * v_**3 + 0.030 * fr * passo(v_, 0.90, 1.0) - dietro_, 0.018 * onda * passo(v_, 0.45, 1.0) - 0.040 * np.sin(th) ** 2 * passo(v_, 0.55, 1.0) ** 1.5
 
-    centro = [0, cima + 0.012, zc - 0.012]
-    giro(prof, centro, PA, 96, falda, -7)
-    giro(prof[::-1] - [0, 0.006], centro, PA, 96, lambda th, v_: falda(th, 1 - v_), -7, interno=True)
+    # quota: la falda scende finché tocca il cappuccio, la cupola ne avvolge la cima
+    th, w = np.meshgrid(np.linspace(-1.9, 1.9, 60), np.linspace(0, 1, 40), indexing="ij")
+    k, su = falda(th, w)
+    r_, alto_ = np.interp(w, v, prof[:, 0]) * k, np.interp(w, v, prof[:, 1]) + su - 0.006
+    a = np.radians(pende)
+    X, Y, Z = r_ * np.sin(th), alto_ * np.cos(a) - r_ * np.cos(th) * np.sin(a), alto_ * np.sin(a) + r_ * np.cos(th) * np.cos(a) + zc
+    sotto = np.array([(cade(i, j) or -1) - h for i, j, h in zip(X.ravel(), Z.ravel(), Y.ravel())])
+    centro = [0, float(sotto.max()) + 0.002, zc]
+    peggio = int(sotto.argmax())
+    print("RESULT cappello: quota", round(centro[1], 3), "tocca in", X.ravel()[peggio].round(3), Z.ravel()[peggio].round(3))
+    giro(prof, centro, PA, 96, falda, pende)
+    giro(prof[::-1] - [0, 0.006], centro, PA, 96, lambda th, v_: falda(th, 1 - v_), pende, interno=True)
     # sacco sopra la gerla
     zb = dietro(0, 0.70)
     zs = zb + 0.105
@@ -357,6 +408,8 @@ def cenciaio():
     vertici.pop()
     piega_ = 0.10 * passo(P[..., 1], 0.35, 0.9)                      # il ciuffo pende da un lato
     P = P * [0.225, 0.46, 0.135] + [0, ys - 0.045, zs] + np.stack([piega_, 0 * piega_, -0.35 * piega_], -1)
+    P = np.roll(P[:, :-1], P.shape[1] // 2, 1)
+    P = np.concatenate([P, P[:, :1]], 1)                              # la giunta della texture va dietro
     vertici.append(mondo(P.reshape(-1, 3)))
     alti = int(0.80 * (len(v) - 1))
     dentro = P[alti:][::-1] + (P[alti:][::-1].mean(1, keepdims=True) - P[alti:][::-1]) * 0.06

@@ -74,8 +74,8 @@ def volto_autunno(P):
 
 def volto_ninfea(P):
     """Naso piccolo e all'insù, viso più stretto, mento a punta."""
-    P = scala(P, [0, 0.780, 0.122], intorno(P, [0, 0.780, 0.15], [0.042, 0.032, 0.05]), [0.66, 0.78, 0.74])
-    P = spinge(P, [0, 0.780, 0.15], [0.022, 0.020, 0.03], [0, 0.007, 0.004])
+    P = scala(P, [0, 0.780, 0.126], intorno(P, [0, 0.780, 0.15], [0.060, 0.050, 0.07]), [0.92, 0.92, 0.92])
+    P = spinge(P, [0, 0.780, 0.15], [0.034, 0.030, 0.05], [0, 0.005, 0.004])
     y, z = P[:, 1], P[:, 2]
     P = scala(P, [0, 0.73, 0.06], finestra(y, 0.680, 0.705, 0.755, 0.795) * liscio(z, -0.02, 0.04), [0.84, 1.0, 1.0])
     return spinge(P, [0, 0.700, 0.13], [0.035, 0.020, 0.03], [0, -0.006, 0.012])
@@ -97,12 +97,12 @@ def morbido(m, media, giri=4):
 
 
 def sagoma_fiera(P, K, media):
-    """Baffi a manubrio con le punte in su e busto portato indietro, da imbonitore."""
+    """I baffi della base si ritirano verso il viso: quelli a manubrio sono ciocche modellate sopra (`accessori_piccolo_popolo.py`)."""
     x, y, z = P.T.copy()
     baffi = (z > 0.09) & (np.abs(x) < 0.215) & (y > 0.650) & (y < 0.778) & (K[:, 2] / (K[:, 0] + 1) > 0.70)
     w = morbido(baffi, media)
     fuori = ((np.abs(x) - 0.075) / 0.11).clip(0, 1.2)
-    P = np.stack([x - np.sign(x) * 0.012 * fuori * w, y + 0.075 * fuori**2.0 * w, z + 0.012 * fuori * w], 1)
+    P = np.stack([x - np.sign(x) * 0.055 * fuori * w, y, z - 0.010 * w], 1)
     return P
 
 
@@ -132,6 +132,26 @@ def sagoma_autunno(P, K, media):
     return np.stack([x * svasa, y - 0.95 * giu * w, z * svasa], 1)
 
 
+def naso_tondo(P, media):
+    """Naso a bottone: la superficie del viso intorno fa da base, sopra una punta tonda e due ali morbide, senza buchi né spigoli."""
+    x, y, z = P.T
+    d = np.hypot(x / 0.032, (y - 0.779) / 0.026)
+    davanti = z > 0.085
+    base = lambda a, b: np.stack([np.ones_like(a), a**2, b, b**2, b**3], 1)                              # simmetrica in x
+    anello = davanti & (d > 1.05) & (d < 1.5) & (y > 0.755)
+    piano = base(x, y - 0.78) @ np.linalg.lstsq(base(x[anello], y[anello] - 0.78), z[anello], rcond=None)[0]
+    goccia = lambda cx, cy, rx, ry, h: h * np.exp(-((((np.abs(x) - cx) / rx) ** 2 + ((y - cy) / ry) ** 2) ** 1.25))
+    punta, ali = goccia(0, 0.7790, 0.0175, 0.0155, 0.0300), goccia(0.0165, 0.7745, 0.0085, 0.0080, 0.0120)
+    ponte = 0.010 * np.exp(-((x / 0.011) ** 2)) * finestra(y, 0.776, 0.786, 0.796, 0.812)
+    nuovo = piano + (punta**3 + ali**3 + ponte**3) ** (1 / 3)
+    w = (1 - liscio(d, 0.85, 1.25)) * davanti
+    P = np.stack([x, y, z + (nuovo - z) * w], 1)
+    w = morbido(davanti & (d < 1.2), media, 3)[:, None]
+    for _ in range(4):
+        P = P + 0.5 * w * (media @ P - P)
+    return P
+
+
 def sagoma_ninfea(P, K, media):
     """Vestito lungo a campana stretta e riccioli che scendono sulle spalle."""
     x, y, z = P.T.copy()
@@ -139,7 +159,13 @@ def sagoma_ninfea(P, K, media):
     foglia = (K[:, 1] > K[:, 0]) & (K[:, 2] < 0.70 * K[:, 0]) & (y > 0.12) & (y < 0.40) & (K.mean(1) < 110)
     w = morbido(petalo | foglia, media, 6)
     giu = (0.44 - y).clip(0)
-    return np.stack([x * (1 - 0.10 * w), y - 0.42 * giu * w, z * (1 - 0.06 * w)], 1)
+    P = np.stack([x * (1 - 0.10 * w), y - 0.42 * giu * w, z * (1 - 0.06 * w)], 1)
+    # cappello: tutta la foglia (riconosciuta dal colore, non dalla quota) ricade in una curva sola, senza pieghe
+    cappello = ((K[:, 1] > K[:, 2] + 38) & (y > 0.80)) | (y > 0.90)
+    c = morbido(cappello, media, 14)
+    r = np.hypot(x, z)
+    P[:, 1] -= c * 1.05 * (r - 0.04).clip(0) ** 2
+    return naso_tondo(P, media)
 
 
 # --- forme: P = (x, altezza, z davanti) in altezze della creatura, origine tra i piedi ---
@@ -172,7 +198,7 @@ def forma_cenciaio(P):
     y2 = y * (1 - gerla) + bassa * gerla
     x2 = x * (1 + 0.16 * gerla * liscio(y, 0.44, 0.52))
     punta = (1 - gerla) * liscio(y, 0.865, 0.93) * (1 - liscio(np.abs(x), 0.13, 0.17))
-    y2 = y2 - 0.60 * (y - 0.880).clip(0) * punta
+    y2 = y2 - 0.78 * (y - 0.880).clip(0) * punta
     spalle = finestra(y, 0.42, 0.56, 0.60, 0.70) * (1 - gerla)
     x2 = x2 * (1 + 0.10 * spalle)
     y2 = y2 + 0.22 * np.minimum(y, 0.24)
@@ -195,9 +221,7 @@ def forma_autunno(P):
 def forma_ninfea(P):
     """Foglia che ricade ai bordi, gonna più lunga e meno gonfia."""
     x, y, z = P.T.copy()
-    foglia = liscio(y, 0.862, 0.880)
-    r = np.hypot(x, z)
-    y2 = y - foglia * 1.15 * (r - 0.13).clip(0) ** 1.6 * 2.2
+    y2 = y
     gonna = finestra(y, 0.10, 0.24, 0.40, 0.52)
     x2 = x - np.sign(x) * 0.15 * np.minimum(np.abs(x), 0.22) * gonna
     z2 = z * (1 - 0.13 * gonna)
@@ -247,10 +271,12 @@ def colori(versione, glb, bc_in, bc_out, n_in, n_out):
         C = tinge(C, morbida((y > 0.80) & (luce < 118) & (np.abs(R - G) < 60) & ((y > 0.86) | (z < 0.0) | (np.abs(x) > 0.16)) & (R < 135)), [70, 52, 62], resto=0.5)
         calze = (y < 0.178) & (tinta_b < np.where(y > 0.145, 0.29, 0.40)) & (media[:, 0] > 60) & (tinta_g > 0.5) & ~((x < 0) & (y < 0.105) & (z > 0.05))     # non la fibbia
         C = tinge(C, morbida(calze, chiudi=9), [92, 104, 112])
-        baffi = (z > 0.10) & (np.abs(x) < 0.21) & (y > 0.648) & (y < 0.775) & ((tinta_b > 0.71) | ((tinta_b > 0.56) & (media[:, 0] - media[:, 2] < 34)))
-        ciglia = (z > 0.05) & (np.abs(x) > 0.025) & (np.abs(x) < 0.14) & (y > 0.832) & (y < 0.882) & (tinta_b > 0.655)
+        baffi = (z > 0.10) & (np.abs(x) < 0.21) & (y > 0.648) & (y < 0.775) & ((tinta_b > 0.71) | ((tinta_b > 0.62) & (y > 0.672) & (media[:, 0] - media[:, 2] < 30)))
+        arco = np.interp(np.abs(x), [0.026, 0.035, 0.050, 0.068, 0.082, 0.098], [0.8385, 0.8405, 0.8450, 0.8475, 0.8425, 0.8300])
+        meta = np.interp(np.abs(x), [0.026, 0.040, 0.070, 0.098], [0.0050, 0.0085, 0.0080, 0.0030])
+        ciglia = (z > 0.05) & (np.abs(x) > 0.026) & (np.abs(x) < 0.098) & (np.abs(y - arco) < meta)
         C = tinge(C, morbida(baffi, chiudi=15), [112, 66, 38], contrasto=1.15, resto=0.1)
-        C = tinge(C, morbida(ciglia, chiudi=9), [84, 52, 34], resto=0.3)
+        C = tinge(C, morbida(ciglia, chiudi=15), [100, 55, 28], contrasto=1.1, resto=0.1)
     elif versione == "leprecauno_cenciaio":
         gonna = (np.abs(x) < 0.115) & (y > 0.20) & (y < 0.47) & (z < 0.13)
         manto = media[:, 2] > media[:, 0] - np.where(gonna, 1, 9)
@@ -281,6 +307,10 @@ def colori(versione, glb, bc_in, bc_out, n_in, n_out):
         m = np.median(luce[w > 0.5])
         C = C * (1 - w[:, None]) + (base * (1 - caldo) + fondo * caldo) * (luce[:, None] / m).clip(0, 1.12) ** 0.8 * w[:, None]
         C = tinge(C, morbida((y > 0.855) & (G > B + 20), chiudi=9), [118, 82, 66], resto=0.55)
+        naso = intorno(np.stack([x, y, z], 1), [0, 0.779, 0.15], [0.048, 0.030, 0.09])      # narici chiuse e punta rosata, senza macchie scure
+        pelle = np.median(C[(naso > 0.5) & (luce > np.median(luce[naso > 0.5]))], 0)
+        scuro = (naso * 2.5).clip(0, 1) * (1 - liscio(luce, 0.62 * pelle.mean(), 0.92 * pelle.mean()))
+        C = C * (1 - scuro[:, None]) + pelle * 0.86 * scuro[:, None]
     else:
         raise SystemExit(f"versione sconosciuta: {versione}")
     im[t.yy, t.xx] = C.clip(0, 255)
@@ -289,7 +319,10 @@ def colori(versione, glb, bc_in, bc_out, n_in, n_out):
     forza, basso, alto, dietro = RUGHE[versione]
     n = cv2.imread(n_in).astype(np.float32)
     k = 1 + (forza - 1) * finestra(y, basso, basso + 0.015, alto - 0.015, alto) * liscio(z, dietro, dietro + 0.03)
+    if versione == "fata_tonda_ninfea":                                # il rilievo delle vecchie narici sparisce
+        k = k * (1 - intorno(np.stack([x, y, z], 1), [0, 0.777, 0.15], [0.042, 0.028, 0.09]))
     v = n[t.yy, t.xx] / 127.5 - 1
+    v[:, 0] = v[:, 0].clip(0.15)                                       # texel senza direzione: sul modello diventano puntini neri
     v[:, 1:] *= k[:, None]
     n[t.yy, t.xx] = (v / np.linalg.norm(v, axis=1, keepdims=True).clip(1e-6) + 1) * 127.5
     cv2.imwrite(n_out, n.clip(0, 255).astype(np.uint8))
@@ -305,6 +338,7 @@ RUGHE = {                                                              # forza, 
 VOLTI = {"leprecauno_fiera": volto_fiera, "leprecauno_cenciaio": volto_cenciaio, "fata_uomo_autunno": volto_autunno, "fata_tonda_ninfea": volto_ninfea}
 SAGOME = {"leprecauno_fiera": sagoma_fiera, "leprecauno_cenciaio": sagoma_cenciaio, "fata_uomo_autunno": sagoma_autunno, "fata_tonda_ninfea": sagoma_ninfea}
 POSTURE = {"leprecauno_fiera": (0.36, -7), "leprecauno_cenciaio": (0.40, 11), "fata_uomo_autunno": (0.50, -4), "fata_tonda_ninfea": (0.40, 0)}
+SEGNI = {"leprecauno_fiera": {"naso": (0, 0.728, 0.215), "baffo": (0.10, 0.700, 0.17), "guancia": (0.165, 0.705, 0.11)}}
 FORME = {"leprecauno_fiera": forma_fiera, "leprecauno_cenciaio": forma_cenciaio, "fata_uomo_autunno": forma_autunno, "fata_tonda_ninfea": forma_ninfea}
 
 
@@ -329,10 +363,17 @@ if __name__ == "__main__":
     H = np.ptp(g.v[:, 1])
     o = np.array([(g.v[:, 0].max() + g.v[:, 0].min()) / 2, g.v[:, 1].min(), (g.v[:, 2].max() + g.v[:, 2].min()) / 2])
     P = SAGOME[versione]((g.v - o) / H, colore_vertici(g), g.media)
+    prima = (g.v - o) / H
     P = piega(FORME[versione](VOLTI[versione](P)), *POSTURE[versione])
+    segni = {}
+    for nome, c in SEGNI.get(versione, {}).items():                  # punti del volto riportati sulla forma nuova
+        d = np.linalg.norm(prima - c, axis=1)
+        w = np.exp(-((d / (d.min() + 0.01)) ** 2))
+        segni[nome] = (np.array(c) + (w[:, None] * (P - prima)).sum(0) / w.sum()).tolist()
     g.v = P * H + o
     scarto = g.v[:, 1].min() - o[1]
     g.v[:, 1] -= scarto
-    json.dump({"origine": [o[0], o[1] - scarto, o[2]], "H": H}, open(esce + ".json", "w"))      # riferimento per gli accessori
+    with open(esce + ".json", "w", encoding="utf-8") as f:
+        json.dump({"origine": [o[0], o[1] - scarto, o[2]], "H": H, "segni": segni}, f)              # riferimento per gli accessori
     prima, dopo = g.distendi()
     print("RESULT rapporto", round(H / np.ptp(g.v[:, 1]), 4), "facce piegate", prima, "->", dopo, "spostati", g.salva(esce))

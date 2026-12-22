@@ -15,7 +15,7 @@ Ricavato da `leprecauno_panciuto` senza crediti, come scelto da Valerio il 22/12
 1. `python tools/creature_pipeline/varianti_piccolo_popolo.py leprecauno_fiera ...` sposta in modo morbido i vertici (volto, postura, corporatura, barba e vestiti)
    in tutti i LOD e ricolora i materiali uno per uno, tenendo il disegno della texture.
 2. Occhi rifatti sulla nuova forma con `scripts/occhi.json`.
-3. Accessori propri costruiti in Blender con `tools/creature_pipeline/blender/accessori_piccolo_popolo.py`: la tenda da fiera con il palo e dieci monete. Sono un oggetto a parte, `leprecauno_fiera_Accessori`,
+3. Accessori propri costruiti in Blender con `tools/creature_pipeline/blender/accessori_piccolo_popolo.py`: la tenda da fiera con il palo e dieci monete, più i baffi a manubrio, modellati ciocca per ciocca (venti ciocche affusolate). Sono un oggetto a parte, `leprecauno_fiera_Accessori`,
    agganciato al corpo e con il suo atlante a 2K. Il riferimento delle misure è `scripts/forma_riferimento.json`.
 
 UV e triangoli sono gli stessi di `leprecauno_panciuto`: uno scheletro fatto per l'uno si trasferisce all'altro copiando i pesi vertice per vertice.
