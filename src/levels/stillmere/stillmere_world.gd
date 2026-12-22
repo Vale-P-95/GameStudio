@@ -282,9 +282,8 @@ func _build_terrain() -> void:
 	)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
-	# Terrain3D blends the overlay in proportion to flatness (1 on flat ground), so the flat
-	# layer is the overlay and the steep one the base. Set after the data exists, when the
-	# material has built its shader, or the values are lost.
+	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.
+	# Set once the data exists and the material has its shader, or the values are lost.
 	terrain.material.set_shader_param("auto_base_texture", 1)
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
 	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)

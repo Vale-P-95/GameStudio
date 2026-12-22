@@ -18,6 +18,7 @@ const HEADROOM := 1.9
 const ON_STAIRS := 0.5
 ## Thickness of the unseen walls around a room (m).
 const WALL := 0.5
+const DOOR_SOUND := "res://audio/sfx/sfx_door_%s_%02d.wav"
 ## Camera pivot over the feet, and the free length behind it that makes a good view (m).
 const CAMERA_PIVOT := 1.5
 const CLEAR_VIEW := 1.5
@@ -46,6 +47,8 @@ var _exits: Array[StringName] = []
 var _busy := false
 var _shade: ColorRect
 var _prompt: Label
+var _door_open: AudioStreamPlayer
+var _door_close: AudioStreamPlayer
 
 
 ## `outdoors` are the nodes hidden while the player is in a room (sun, objects, grass).
@@ -55,6 +58,8 @@ func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
 	_hidden = outdoors
 	_rooms = InteriorRoom.load_data()
 	_build_screen()
+	_door_open = _door_player("open", 2)
+	_door_close = _door_player("close", 1)
 
 
 ## Adds the way in of every door leaf of `building` that leads to a room.
@@ -122,6 +127,7 @@ func use_door() -> void:
 	if target == &"":
 		return
 	_busy = true
+	_door_open.play()
 	if current_room == InteriorRoom.OUTSIDE:
 		_building = _way_in().get_parent() as Node3D
 	var mode := player.process_mode
@@ -132,6 +138,7 @@ func use_door() -> void:
 	else:
 		await _enter(target)
 	player.process_mode = mode
+	_door_close.play()
 	await get_tree().physics_frame
 	await _fade(0.0)
 	_busy = false
@@ -332,6 +339,18 @@ func _fade(to: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(_shade, "color:a", to, fade_time)
 	await tween.finished
+
+
+## The leaf is heard as it opens before the fade, and as it shuts behind Wren.
+func _door_player(what: String, takes: int) -> AudioStreamPlayer:
+	var stream := AudioStreamRandomizer.new()
+	for i in takes:
+		stream.add_stream(-1, load(DOOR_SOUND % [what, i + 1]))
+	var out := AudioStreamPlayer.new()
+	out.stream = stream
+	out.bus = &"SFX"
+	add_child(out)
+	return out
 
 
 func _build_screen() -> void:
