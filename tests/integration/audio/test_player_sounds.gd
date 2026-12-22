@@ -64,3 +64,20 @@ func test_low_health_brings_breath_then_heart_and_healing_quiets_it() -> void:
 	player.health.current = player.health.max_health
 	low._physics_process(3.0)
 	assert_float(low.heart.volume_db).is_equal(LowHealthSounds.SILENT_DB)
+
+
+func test_creatures_have_their_takes() -> void:
+	for wanted: Array in [["hodag", "hurt"], ["kappa", "step"], ["humbaba", "hurt"]]:
+		assert_bool(ResourceLoader.exists(CreatureFoley.DIR % [wanted[0], wanted[1], 1])).is_true()
+
+
+func test_a_hit_on_a_creature_is_heard() -> void:
+	var kappa: Creature = auto_free(
+		(load("res://src/gameplay/creatures/kappa/kappa.tscn") as PackedScene).instantiate()
+	)
+	add_child(kappa)
+	var foley := kappa.get_node("Foley") as CreatureFoley
+	var info := DamageInfo.new()
+	info.target = kappa
+	Events.hit_landed.emit(info)
+	assert_bool(foley.players[&"hurt"].playing).is_true()

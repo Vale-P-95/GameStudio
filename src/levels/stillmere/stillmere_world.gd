@@ -340,6 +340,7 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	LandSpot.add_lake_shore(self, layout.data.get("lake", {}), layout.water_level())
 
 
 func _build_paths() -> void:
