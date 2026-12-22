@@ -140,7 +140,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 
 **Giorno, notte, vento e acqua (D-056, 22/12/2026).** Nodi `WindField`, `WaterMotion` e `DayNightCycle` in `src/levels/atmosphere/`, figli della scena di ogni terra.
 
-- **Ciclo:** il blocco `day_cycle` del file dei preset fissa le ore chiave (alba 6:12, mezzogiorno 12:30, tramonto 18:00, notte 22:30) e sfuma fra i preset della sezione 3. Il sole va da est a ovest passando a sud, di notte la stessa luce è la luna; cielo con stelle.
+- **Ciclo:** il blocco `day_cycle` del file dei preset fissa le ore chiave (alba 6:12, mezzogiorno 12:30, tramonto 18:00, notte 22:30) e sfuma fra i preset della sezione 3. Il sole va da est a ovest passando a sud, di notte la stessa luce è la luna; cielo con stelle. Il sole sorge alle 6:00 e tocca l'orizzonte alle 19:00, così alle 17:30-18:30 la luce è ancora radente e dorata (con il tramonto alle 18:00 il sole era spento proprio nelle viste del tramonto).
 - **Vento:** uno solo per terra (`wind_field`), con direzione fissa e forza che respira: piega canne, erba, chiome e i loro contorni, scorre sull'acqua.
 - **Acqua:** tre onde (22, 14 e 8 m, al massimo 10 cm) su una griglia che segue la camera; le barche le cavalcano; `Buoyancy` per i corpi liberi (spinta di Archimede).
 - **Ombre:** quattro cascate fuse fra loro, fino a 190 m. La prima cascata è corta, per ombre nitide vicino a Wren.
