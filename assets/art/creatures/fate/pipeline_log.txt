@@ -1,0 +1,43 @@
+
+===== 7_finalize =====
+/tmp/w/blender -b /tmp/w/out2/fate/_work/fate_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- /tmp/w/out2/fate/_work/job.json
+00:00.756  blend            | Read blend: "/tmp/w/out2/fate/_work/fate_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "fate.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "fate.blend"
+RESULT {"step": "finalize", "materials": ["M_Fate"], "images": ["//textures/T_Fate_AO.png", "//textures/T_Fate_BC.png", "//textures/T_Fate_N.png", "//textures/T_Fate_R.png"], "tris": 60000}
+
+===== 8_qa =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fate/fate.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects fate --profile game --max-tris 63000
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: fate (127 pairs) - delete to save tris"],"skipped":[],"ground_z":0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"fate","tri_pairs":127}],"enclosed":[],"objects":{"fate":{"verts":29980,"faces":60000,"tris":60000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":20.0}}}
+
+===== 8_lod =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fate/fate.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects fate --mode collapse --ratios 0.5 0.1 --save /tmp/w/out2/fate/fate.blend
+{"ok":true,"mode":"collapse","lods":{"fate":{"LOD0":60000,"LOD1":30000,"LOD2":6000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"/tmp/w/out2/fate/fate.blend"}
+
+===== 9_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fate/fate.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects fate --out /tmp/w/out2/fate/fate.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/fate/fate.glb","ok":true,"kb":34392.0,"objects":["fate"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":60000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fate/fate.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file /tmp/w/out2/fate/fate.glb --source-objects fate --max-tris 63000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/w/out2/fate/fate.glb","bytes":35217412,"frame":1,"source":{"meshes":1,"tris":60000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.1641944,0.1330051,0.349943],"center_m":[-1.2606382369995117e-05,-1.111254096031189e-05,0.17498833777062828],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":60000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.1641944,0.1330051,0.349943],"center_m":[-1.2606382369995117e-05,-1.111254096031189e-05,0.17498833777062828],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fate/fate.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects fate_LOD1 --out /tmp/w/out2/fate/fate_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/fate/fate_LOD1.glb","ok":true,"kb":33221.6,"objects":["fate_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":30000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fate/fate.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects fate_LOD2 --out /tmp/w/out2/fate/fate_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/fate/fate_LOD2.glb","ok":true,"kb":32247.9,"objects":["fate_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":6000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/w/blender -b /tmp/w/out2/fate/fate.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- /tmp/w/out2/fate/_work/job.json
+00:00.325  blend            | Read blend: "/tmp/w/out2/fate/fate.blend"
+00:00.366  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory

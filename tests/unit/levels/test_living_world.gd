@@ -111,3 +111,9 @@ func test_cell_nodes_use_the_rule_id_and_wind_materials_are_left_alone() -> void
 	dressing.add_child(windy)
 	assert_int(WindVegetation.apply(dressing)).is_equal(1)
 	assert_bool(windy.material_override == own).is_true()
+
+
+func test_light_shafts_are_strong_only_with_a_high_sun() -> void:
+	assert_float(DayNightCycle.shaft_strength(12.0)).is_equal_approx(1.0, 0.001)
+	assert_float(DayNightCycle.shaft_strength(18.0)).is_equal_approx(0.0, 0.001)
+	assert_float(DayNightCycle.shaft_strength(0.0)).is_equal_approx(0.0, 0.001)

@@ -2,7 +2,7 @@
 
 20 dicembre 2026 · Copia del documento Claude: https://claude.ai/artifact/MtvHhv77xcdMtjR2TqEmaJ
 
-Questo bestiario descrive 104 creature del mondo di gioco, raggruppate per l’ambiente in cui vivono. Il mondo è inventato: le creature sono ispirate ai miti e al folklore della Terra e restano fedeli ad aspetto, comportamento, ambientazione e storia, ma le schede non nominano popoli, paesi o religioni reali.
+Questo bestiario descrive 106 creature del mondo di gioco, raggruppate per l’ambiente in cui vivono. Il mondo è inventato: le creature sono ispirate ai miti e al folklore della Terra e restano fedeli ad aspetto, comportamento, ambientazione e storia, ma le schede non nominano popoli, paesi o religioni reali.
 
 Nel mondo di gioco ogni creatura nasce da una sorgente di inchiostro vivo, già con la sua forma definitiva, e ha un solo aspetto, quello descritto qui. Le testimonianze di chi la incontra non la cambiano: dicono dove trovarla, cosa teme, come affrontarla o conviverci. La scrittura con l'inchiostro vivo la ferma nella pagina. Sono fatte d'inchiostro: per questo sanguinano nero e non muoiono mai. La regola completa è in [bibbia-narrativa.md](../narrative/bibbia-narrativa.md), "Come nasce una creatura".
 
@@ -93,6 +93,30 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 ![Cuero, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/cuero/cuero_tavola_multivista.jpg)
 
 ![Cuero, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/cuero/cuero_stile_c_34.jpg)
+
+### Fate
+
+*Acque · ambigua · minuscola*
+
+**Descrizione.** Le fate dei canneti sono un piccolo popolo che vive ai margini delle paludi. La gente li chiama “la buona gente”, per prudenza. Sono cortesi con chi è cortese e pericolose con chi non lo è. Non amano essere ringraziate a voce: preferiscono un pasto lasciato fuori dalla porta.
+
+**Aspetto.** Sono donne e uomini adulti, alti poco più di una spanna e mezza. Hanno pelle pallida color muschio, orecchie a foglia e grandi occhi verdi con la pupilla ovale. I capelli sono raccolti in alto e sembrano una mazza di tifa matura, con un ciuffo di lanugine chiara. Vestono foglie di canna e petali di ninfea. Hanno quattro ali strette e trasparenti, e le nervature sembrano righe scritte a mano in una lingua che nessuno sa leggere.
+
+**Comportamento.** Ballano di notte in cerchio, tra i giunchi. Prendono in cambio di un favore pane, burro e panna, mai monete. Si offendono facilmente: chi calpesta il loro cerchio balla con loro finché non cade sfinito. Il ferro le tiene lontane. Conoscono ogni animale della palude e ne indicano la traccia a chi ha lasciato loro da mangiare.
+
+**Ambientazione.** Vivono tra canne e ninfee, nei punti in cui l’acqua è ferma. I loro cerchi di giunchi piegati si trovano spesso vicino alle case.
+
+**Storia.** Una vedova aveva il tetto rotto e niente per pagarne uno nuovo. Lasciò sulla soglia pane e panna, senza dire a nessuno perché. Al mattino la ciotola era vuota e il tetto era intrecciato di canne fresche. Il vicino, invidioso, andò a cercare le fate ed entrò nel loro cerchio. Ballò tutta la notte e non riusciva a smettere. Lo salvò la vedova, che lo tirò fuori per la manica tenendo i piedi all’esterno del cerchio.
+
+**Immagini.**
+
+![Fate, tavola multivista Higgsfield](../../assets/art/concept/creatures/fate/fate_tavola_multivista.jpg)
+
+![Fate, modello 3D (vista 3/4)](../../assets/art/concept/creatures/fate/fate_modello_3d_34.jpg)
+
+![Fate, modello 3D (primo piano)](../../assets/art/concept/creatures/fate/fate_modello_3d_volto.jpg)
+
+![Fate, le tre varianti di colore](../../assets/art/concept/creatures/fate/fate_varianti.jpg)
 
 ### Hodag
 
@@ -1441,6 +1465,28 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Custodisce le porte delle grandi città e dei palazzi reali. Si trova sempre in coppia, ai due lati di un ingresso.
 
 **Storia.** Gli antichi re vollero porte invincibili per i loro palazzi. Chiesero agli scultori di scolpire spiriti di pietra ai lati degli ingressi. Le statue divennero guardiani silenziosi dei palazzi. Le iscrizioni dei palazzi ricordano molte bestie simili poste alle porte. La gente credeva che proteggessero il re e sorreggessero le porte.
+
+### Leprecauno
+
+*Villaggi · ambigua · piccola*
+
+**Descrizione.** Il leprecauno è un calzolaio solitario che gira di terra in terra con la bottega sulla schiena. Ama l’oro più di ogni compagnia. Vende e compra, e non regala nulla.
+
+**Aspetto.** È un ometto vecchio e asciutto, alto quanto un bambino piccolo. Ha il naso lungo, orecchie grandi, un ciuffo grigio sotto il mento e occhi verde oro, lucidi come quelli di una rana. Porta una giacca rosso mattone con file di monete al posto dei bottoni, un grembiule di cuoio con il martello e un cappello a tre punte. Ha una scarpa sola, bellissima: l’altro piede è in calza rammendata. Sulla schiena tiene una cassettiera di legno, che è insieme banco da lavoro e negozio.
+
+**Comportamento.** Lo si trova seguendo il battito del suo martello. Non può sparire finché qualcuno lo guarda, perciò fa di tutto per far voltare la testa: indica, grida, racconta. Se gli riesce, un attimo dopo non c’è più. Mantiene sempre la parola data, ma solo alla lettera. Con chi lo guarda negli occhi e paga in monete tratta volentieri.
+
+**Ambientazione.** Lavora sotto le siepi, sui muretti e ai bordi delle strade, lontano dalle feste. Nasconde il suo oro sottoterra, nei campi.
+
+**Storia.** Un contadino lo afferrò e non gli tolse gli occhi di dosso finché quello non gli mostrò la pianta sotto cui era sepolto l’oro. Il contadino legò al fusto un nastro rosso e gli fece giurare di non toccarlo. Poi corse a casa a prendere la vanga. Quando tornò, il nastro era ancora lì. Ma ce n’era uno uguale su ogni pianta del campo.
+
+**Immagini.**
+
+![Leprecauno, tavola multivista Higgsfield](../../assets/art/concept/creatures/leprecauno/leprecauno_tavola_multivista.jpg)
+
+![Leprecauno, modello 3D (vista 3/4)](../../assets/art/concept/creatures/leprecauno/leprecauno_modello_3d_34.jpg)
+
+![Leprecauno, modello 3D (primo piano)](../../assets/art/concept/creatures/leprecauno/leprecauno_modello_3d_volto.jpg)
 
 ### Manananggal
 

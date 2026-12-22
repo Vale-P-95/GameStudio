@@ -16,10 +16,10 @@ uniform vec3 shallow_color : source_color = vec3(0.56, 0.68, 0.64);
 uniform vec3 foam_color : source_color = vec3(0.87, 0.91, 0.89);
 // Metres of water over which the colour goes from shallow to deep.
 uniform float depth_fade = 1.5;
-uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.55;
+uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.72;
 uniform float alpha_deep : hint_range(0.0, 1.0) = 0.94;
 // Width of the foam strip on the shore (m) and how many painted bands it has.
-uniform float foam_distance = 0.45;
+uniform float foam_distance = 0.25;
 uniform float foam_bands = 2.0;
 uniform float foam_speed = 0.12;
 
@@ -28,11 +28,11 @@ uniform sampler2D normal_b : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform float wave_scale = 0.045;
 uniform vec2 wave_dir_a = vec2(0.012, 0.006);
 uniform vec2 wave_dir_b = vec2(-0.007, 0.01);
-uniform float wave_strength : hint_range(0.0, 1.0) = 0.25;
-uniform float roughness : hint_range(0.0, 1.0) = 0.25;
+uniform float wave_strength : hint_range(0.0, 1.0) = 0.4;
+uniform float roughness : hint_range(0.0, 1.0) = 0.12;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
 uniform float fresnel_power = 4.0;
-uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.2;
+uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.3;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;

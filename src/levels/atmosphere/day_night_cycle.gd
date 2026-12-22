@@ -13,6 +13,15 @@ signal hour_changed(hour: int)
 @export var day_minutes := 24.0
 ## Seconds between two updates of the sky and light values.
 @export var update_interval := 0.2
+## Filmic exposure and white point of the land. The default white of 1.0 burnt Wren's skin
+## in the morning light; these keep it (measured with the character thread).
+## Exposure follows the sun: lower at noon, opened up at dawn, dusk and night so that the
+## land stays readable (at a fixed 0.75 the lake and the forest floor were lost).
+@export var exposure_high_sun := 0.9
+@export var exposure_low_sun := 1.3
+## Extra ambient fill when the sun is low (the forest floor went black).
+@export var low_sun_fill := 1.25
+@export var tonemap_white := 4.0
 ## Height of the noon sun (degrees).
 @export var noon_elevation := 62.0
 
@@ -74,13 +83,16 @@ func apply() -> void:
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
 	sun.basis = Basis.looking_at(-(light["to_light"] as Vector3), Vector3.UP)
+	env.tonemap_exposure = lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = values["ambient_color"]
-	env.ambient_light_energy = float(values["ambient_energy"])
+	env.ambient_light_energy = (
+		float(values["ambient_energy"]) * lerpf(low_sun_fill, 1.0, shaft_strength(time_of_day))
+	)
 	env.fog_light_color = values["fog_color"]
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
-	_apply_effects(values, night)
+	_apply_effects(values)
 	if int(time_of_day) != _last_hour:
 		_last_hour = int(time_of_day)
 		_refresh_probes()
@@ -105,6 +117,12 @@ static func light_at(hour: float, noon_degrees: float) -> Dictionary:
 static func night_amount(hour: float) -> float:
 	var h := fposmod(hour, 24.0)
 	return 1.0 - smoothstep(5.0, 6.8, h) + smoothstep(18.6, 20.4, h)
+
+
+## Shafts of light need a high sun: none at night, faint around sunrise and sunset.
+static func shaft_strength(hour: float) -> float:
+	var height := sin(PI * (fposmod(hour, 24.0) - 6.0) / 12.0)
+	return smoothstep(0.1, 0.8, height)
 
 
 ## Values at an hour, blended between the two keys around it (the list wraps at midnight).
@@ -157,6 +175,8 @@ func _load() -> bool:
 	_keys = build_keys(parsed["presets"], cycle)
 	_hours = cycle.get("preset_hours", {})
 	_shadows(_world.get("sun"))
+	var env: Environment = _world.get("environment")
+	env.tonemap_white = tonemap_white
 	_probes = _world.find_children("*", "ReflectionProbe", true, false)
 	_shafts = _material_under("LightShafts")
 	_mist = _material_under("Mist")
@@ -200,9 +220,9 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 
 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
-func _apply_effects(values: Dictionary, night: float) -> void:
+func _apply_effects(values: Dictionary) -> void:
 	if _shafts != null:
-		_shafts.set_shader_parameter("intensity", 0.16 * (1.0 - night))
+		_shafts.set_shader_parameter("intensity", 0.16 * shaft_strength(time_of_day))
 	if _mist != null:
 		var fog: Color = values["fog_color"]
 		_mist.set_shader_parameter("mist_color", fog.lightened(0.12))
