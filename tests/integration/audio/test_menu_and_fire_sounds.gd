@@ -9,6 +9,7 @@ func before_test() -> void:
 	for player in get_tree().get_nodes_in_group(&"ui_sound"):
 		player.free()
 
+
 func test_a_menu_button_plays_the_confirm_on_the_ui_bus() -> void:
 	var button: Button = auto_free(Button.new())
 	add_child(button)
