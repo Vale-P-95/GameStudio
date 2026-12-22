@@ -67,8 +67,8 @@ func _check_scenes_and_rest(world: CedarDeepWorld, problems: PackedStringArray) 
 				problems.append("no trigger for scene %s" % scene_id)
 			if world.lighting.preset_for_scene(scene_id) == "":
 				problems.append("scene %s has no light preset" % scene_id)
-	if get_nodes_in_group("creature_placeholder").size() != 2:
-		problems.append("expected two creature placeholders")
+	if get_nodes_in_group("creature_spawn").size() != 2:
+		problems.append("expected two creatures")
 	if get_nodes_in_group("rest_point").size() != 4:
 		problems.append("expected four rest points")
 	if get_nodes_in_group("humbaba_fire").size() != 7:

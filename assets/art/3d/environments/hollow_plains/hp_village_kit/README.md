@@ -513,3 +513,38 @@ brache, vesti, calze, grembiuli e teli. La stoffa nasce da un cartamodello ed è
   da `wind_field`. Chi carica i GLB senza `KitLibrary` deve chiamarla da sé, altrimenti i panni restano fermi e in tinta unita.
 - UV della stoffa: `u = (disegno + metri in larghezza / 2,4 + 0,5) / 4`, `v = metri sotto la corda / 2`.
 - Quota 0 delle due `clothesline` è l'attacco della corda; il capo più lungo arriva 1,45 m più in basso.
+
+## Conca del Tarantasio e arene di Stillmere
+
+Modelli in `tools/blender/village_kit/sink.py`, cartella `environments/stillmere/`, messi in scena da `src/levels/stillmere/sink_props.gd`
+con le posizioni di `stillmere_layout.json`. Quota 0 = pelo dell'acqua (per leva e barra di ghiaia, il terreno).
+
+| Pezzo | Cosa è | Triangoli LOD0 / 1 / 2 |
+|---|---|---|
+| `marsh_islet_a`, `marsh_islet_b` | isolotto di canne, raggio 9 m: rive in pendenza, si sale da ogni lato | 56.900 / 7.200 / 830 |
+| `marsh_wreck_a`, `marsh_wreck_b` | relitto 9 x 3 m, copertura piena | 23.300 / 4.300 / 940 |
+| `marsh_mooring_post` | palo d'ormeggio con cima e anello | 2.900 / 480 / 74 |
+| `marsh_trap_lever` | leva della trappola dei tronchi, cima verso +Z di Godot | 6.200 / 1.700 / 530 |
+| `marsh_gravel_bar` | barra di ghiaia 6 x 14 m, piana al centro | 30.300 / 10.600 / 2.000 |
+| `marsh_ink_rim` | orlo di fango e radici di una sorgente, raggio 3,5 m, senza collisione | 11.200 / 2.800 / 590 |
+| `marsh_fever_reeds_a`, `marsh_fever_reeds_b` | ciuffo di canne della febbre, 3 m, senza collisione | 5.100 / 730 / 32 |
+
+L'inchiostro vivo è un disco con `living_ink.gdshader`: `alive` a 1 si muove con fili d'oro, a 0 è fermo e opaco.
+
+## Ceppo delle offerte (Cedar Deep)
+
+`forest_offering_stump`, cartella `environments/cedar_deep/`: ceppo di cedro largo 1,6 m e alto 1 m con radici, muschio, funghi, ciotola,
+pane, mele, spighe, candele e nastri. 15.700 / 4.100 / 1.100 triangoli, collisione a cilindro di dodici lati. Sostituisce `OfferingStump`
+di `cedar_deep_world.gd`, da collegare quando la PR 436 è in main.
+
+## Cose da campo e da mano
+
+Modelli in `tools/blender/village_kit/hand.py`, messi in scena da `KitPiece` (`src/levels/kit/kit_piece.gd`: tre livelli di dettaglio,
+nessuna collisione, contorno più sottile per le cose piccole).
+
+| Pezzo | Dove si vede | Triangoli LOD0 / 1 / 2 |
+|---|---|---|
+| `camp_fire_base` | base di `src/vfx/fire.tscn`, diametro 1 m | 9.700 / 3.600 / 1.000 |
+| `bait_laid` | esca posata (`Bait`) | 2.300 / 740 / 220 |
+| `snare_loop` | laccio teso (`Snare`), raggio 0,8 m | 2.700 / 920 / 280 |
+| `sling_river_stone`, `sling_clay_shot`, `sling_colour_ball` | proiettili della fionda (`SlingStone`), raggio 8 cm, centro nell'origine | 900 / 300 / 40-130 |
