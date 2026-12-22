@@ -149,3 +149,19 @@ func test_trimmed_keeps_only_the_middle_of_a_clip() -> void:
 	assert_float(cut.length).is_equal_approx(1.0, 0.001)
 	assert_float(cut.position_track_interpolate(0, 0.0).x).is_equal_approx(0.5, 0.001)
 	assert_float(cut.position_track_interpolate(0, 1.0).x).is_equal_approx(1.5, 0.001)
+
+
+func test_softened_spreads_a_one_key_snap_of_the_listed_bone() -> void:
+	var source := Animation.new()
+	source.length = 1.0
+	var track := source.add_track(Animation.TYPE_ROTATION_3D)
+	source.track_set_path(track, NodePath("rig:wrist"))
+	var turned := Quaternion(Vector3.UP, deg_to_rad(120.0))
+	for i in 5:
+		source.rotation_track_insert_key(track, i * 0.25, turned if i >= 2 else Quaternion.IDENTITY)
+
+	var result := PlayerAnimator.softened(source, ["wrist"], 2)
+
+	var before: Quaternion = result.track_get_key_value(0, 1)
+	var after: Quaternion = result.track_get_key_value(0, 2)
+	assert_float(rad_to_deg(before.angle_to(after))).is_less(90.0)

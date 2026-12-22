@@ -18,7 +18,8 @@ const CLIPS := {
 	&"roll": &"Roll",
 	&"attack": &"Sword_Attack",
 	&"hit": &"Hit_Chest",
-	&"guard": &"Sword_Idle",
+	# The raise into guard, then held: fists and blade up in front.
+	&"guard": &"Punch_Enter",
 	&"formula": &"Interact",
 	&"death": &"Death01",
 	&"skid": &"Jump_Land",
@@ -75,6 +76,10 @@ const UPGRADES := {
 ## seconds. Blade_Spin waits 0.3 s before the turn starts.
 const TRIMS := {&"Blade_Spin": Vector2(0.3, 1.65)}
 const TRIM_LIBRARY := &"trimmed"
+## Bones whose keys are averaged with their neighbours: the retargeted wrist
+## of Blade_Attack turns 120 degrees between two keys.
+const SOFTEN := {&"Blade_Attack": ["DEF-hand.R", "DEF-forearm.R"]}
+const SOFTEN_PASSES := 2
 ## Aiming while walking: the arms of Sling_Aim on the legs of the walk.
 const AIM_WALK_CLIP := &"Sling_Aim_Walk"
 ## Shown for a side step without its own clip.
@@ -110,7 +115,24 @@ const GAIT_SCALE_MAX := 2.0
 const THROW_RELEASE := 0.17
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
 const DEFAULT_TIMES := {&"jump": 0.25, &"land": 0.3, &"skid": 0.2, &"hit": 0.33}
-const XFADE := 0.1
+const XFADE := 0.12
+## How fast the gait blend follows the ground speed, per second. A sudden
+## change of speed would otherwise jump between gait poses.
+const GAIT_FOLLOW_RATE := 10.0
+## Crossfade into a state, in seconds, when XFADE is not right: blows and
+## reactions snap in faster, the return to standing eases out.
+const XFADE_INTO := {
+	&"move": 0.18,
+	&"guard": 0.1,
+	&"hit": 0.06,
+	&"roll": 0.14,
+	&"blade_attack": 0.09,
+	&"blade_backhand": 0.09,
+	&"blade_spin": 0.1,
+	&"thrust": 0.09,
+	&"spin": 0.1,
+	&"slam": 0.1,
+}
 ## Upper body bones an emphasised clip pushes further; hips and legs stay as
 ## animated, so the feet stay planted.
 const EMPHASIS_BONES: Array[String] = [
@@ -149,8 +171,8 @@ var _playback: AnimationNodeStateMachinePlayback
 var _machine: AnimationNodeStateMachine
 var _was_on_floor := true
 var _idle_node: AnimationNodeAnimation
-var _guard_node: AnimationNodeAnimation
 var _aim_walk := false
+var _gait_speed := 0.0
 
 
 func _ready() -> void:
@@ -165,12 +187,14 @@ func _ready() -> void:
 	_on_weapon_changed(player.current_weapon())
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if tree == null:
 		return
 	var flat := Vector3(player.velocity.x, 0.0, player.velocity.z)
-	tree.set(&"parameters/move/gait/blend_position", flat.length())
-	tree.set(&"parameters/move/scale/scale", gait_time_scale(flat.length()))
+	var follow := 1.0 - exp(-GAIT_FOLLOW_RATE * delta)
+	_gait_speed = lerpf(_gait_speed, flat.length(), follow)
+	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
+	tree.set(&"parameters/move/scale/scale", gait_time_scale(_gait_speed))
 	if _aim_walk:
 		var aim_speed := player.stats.walk_speed * player.stats.sling_aim_walk
 		tree.set(&"parameters/aim/gait/blend_position", clampf(flat.length() / aim_speed, 0.0, 1.0))
@@ -231,7 +255,7 @@ func play_one_shot(id: StringName, seconds: float = -1.0) -> void:
 		node.use_custom_timeline = true
 		node.timeline_length = length
 		node.stretch_time_scale = true
-	_playback.start(id, true)
+	_enter(id)
 	current = id
 	if id in [&"land", &"skid"]:
 		get_tree().create_timer(length).timeout.connect(_end_one_shot.bind(id))
@@ -250,8 +274,17 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 		node.start_offset = offset
 		node.timeline_length = anim.length - offset
 		node.stretch_time_scale = false
-	_playback.start(&"throw", true)
+	_enter(&"throw")
 	current = &"throw"
+
+
+## Plays state `id` from its start. travel() crossfades; start() cuts, so it
+## is left for restarting the state already playing.
+func _enter(id: StringName) -> void:
+	if _playback.get_current_node() == id:
+		_playback.start(id, true)
+	else:
+		_playback.travel(id)
 
 
 func _go(id: StringName) -> void:
@@ -320,6 +353,26 @@ func _on_attack_started(attack: AttackData) -> void:
 	play_one_shot(attack_state(attack.anim, family), attack.total_time())
 
 
+## A copy of `source` where each rotation key of `bones` is pulled halfway to
+## the midpoint of its neighbours, `passes` times. Pure, so tests can check it.
+static func softened(source: Animation, bones: Array, passes: int) -> Animation:
+	var result := source.duplicate(true) as Animation
+	for track in result.get_track_count():
+		if result.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var path := result.track_get_path(track)
+		if path.get_subname_count() == 0 or not String(path.get_subname(0)) in bones:
+			continue
+		for _pass in passes:
+			var keys: Array[Quaternion] = []
+			for key in result.track_get_key_count(track):
+				keys.append(result.track_get_key_value(track, key))
+			for key in range(1, keys.size() - 1):
+				var around := keys[key - 1].slerp(keys[key + 1], 0.5)
+				result.track_set_key_value(track, key, keys[key].slerp(around, 0.5))
+	return result
+
+
 ## The part of `source` between `from` and `to` seconds, resampled at 30
 ## keys per second. Pure, so tests can check it.
 static func trimmed(source: Animation, from: float, to: float) -> Animation:
@@ -375,16 +428,22 @@ static func amplified(source: Animation, bones: Array[String], factor: float) ->
 
 ## Points state `id` at an emphasised copy of its clip. Only Wren's own clips
 ## (the upgrades) are pushed; stand-ins play as they are.
-## The name of `clip` cut as TRIMS says, or `clip` itself.
+## The name of `clip` cut as TRIMS says or eased as SOFTEN says, or `clip`.
 func _trim(clip: StringName) -> StringName:
-	if not TRIMS.has(clip) or not animation_player.has_animation(clip):
+	var changed := TRIMS.has(clip) or SOFTEN.has(clip)
+	if not changed or not animation_player.has_animation(clip):
 		return clip
 	if not animation_player.has_animation_library(TRIM_LIBRARY):
 		animation_player.add_animation_library(TRIM_LIBRARY, AnimationLibrary.new())
 	var library := animation_player.get_animation_library(TRIM_LIBRARY)
 	if not library.has_animation(clip):
-		var cut: Vector2 = TRIMS[clip]
-		library.add_animation(clip, trimmed(animation_player.get_animation(clip), cut.x, cut.y))
+		var anim := animation_player.get_animation(clip)
+		if SOFTEN.has(clip):
+			anim = softened(anim, SOFTEN[clip], SOFTEN_PASSES)
+		if TRIMS.has(clip):
+			var cut: Vector2 = TRIMS[clip]
+			anim = trimmed(anim, cut.x, cut.y)
+		library.add_animation(clip, anim)
 	return StringName("%s/%s" % [TRIM_LIBRARY, clip])
 
 
@@ -431,7 +490,7 @@ static func idle_clip(family: StringName, fallback: StringName) -> StringName:
 	return FAMILY_IDLES.get(family, fallback)
 
 
-## Swaps the standing and guard clips to the new weapon's grip.
+## Swaps the standing clip to the new weapon's grip.
 func _on_weapon_changed(weapon: Weapon) -> void:
 	if tree == null:
 		return
@@ -440,7 +499,6 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
 	_idle_node.animation = idle
-	_guard_node.animation = idle if idle != &"Idle" else CLIPS[&"guard"]
 
 
 ## A synced 1D blend (clip -> position) behind a time scale, as a blend tree
@@ -495,8 +553,6 @@ func _build_tree() -> void:
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = _trim(clip_for(id, animation_player.has_animation))
 		_machine.add_node(id, anim)
-		if id == &"guard":
-			_guard_node = anim
 	_emphasise(&"bow", player.stats.bow_emphasis, EMPHASIS_BONES)
 	_emphasise(&"skid", player.stats.skid_emphasis, SKID_EMPHASIS_BONES)
 	var ids: Array[StringName] = [&"move"]
@@ -511,7 +567,7 @@ func _build_tree() -> void:
 		for to in ids:
 			if from != to:
 				var t := AnimationNodeStateMachineTransition.new()
-				t.xfade_time = XFADE
+				t.xfade_time = XFADE_INTO.get(to, XFADE)
 				_machine.add_transition(from, to, t)
 	tree = AnimationTree.new()
 	tree.name = "AnimationTree"
