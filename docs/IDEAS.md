@@ -246,9 +246,9 @@ Dal [piano del combattimento](../design/mechanics/piano-sistema-combattimento.md
 
 | ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
 | --- | --- | --- | --- | --- | --- | --- |
-| I-134 | La parte colpita si sottolinea in oro e un colpo pesante la sfrutta | Monster Hunter Wilds (ferite) | Si apre prima se la riga è scritta, scrive la riga se manca; nessuna ferita né mira speciale | Combattimento, Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
-| I-135 | La postura incrinata si vede sul corpo, senza barra | Sekiro (postura) | Respiro, testa e suono al posto dell'indicatore | Prototipo, Creature, Audio | Media | nel codice (fase 1 del combattimento, 22/12/2026): la creatura abbassa la testa e ansima sotto metà postura |
-| I-136 | Il colpo basso ha un segnale suo e si salta | Sekiro, Elden Ring | Rosso con linea a terra; la punizione è l'attacco in aria che c'è già | Combattimento | Media | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-134 | La parte colpita si sottolinea in oro e un colpo pesante la sfrutta | Monster Hunter Wilds (ferite) | Si apre prima se la riga è scritta, scrive la riga se manca; nessuna ferita né mira speciale | Combattimento, Prototipo | Alta | nel codice (fase 2 del combattimento, 22/12/2026); manca il suono di pennino |
+| I-135 | La postura incrinata si vede sul corpo, senza barra | Sekiro (postura) | Respiro, testa e suono al posto dell'indicatore | Prototipo, Creature, Audio | Media | nel codice (22/12/2026): l'hodag ha le sue clip di stanchezza fatte in Blender; le altre creature ansimano e si chinano finché non avranno le loro |
+| I-136 | Il colpo basso ha un segnale suo e si salta | Sekiro, Elden Ring | Rosso con linea a terra; la punizione è l'attacco in aria che c'è già | Combattimento | Media | nel codice (22/12/2026) sulla spazzata di coda di Tarantasio |
 | I-137 | Un permesso limita quante creature attaccano insieme | Pratica dei giochi d'azione (gettoni) | 1 nelle terre 1-3, 2 dopo; preavviso in più fuori schermo | Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
 | I-138 | Nessun posto sicuro sui dislivelli | Pratica dei giochi d'azione | Risposta verticale o ritirata con recupero di Resolve; attacco dall'alto premiato | Level design, Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
 
