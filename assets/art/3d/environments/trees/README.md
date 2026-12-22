@@ -11,8 +11,17 @@ Costruiti da script, senza crediti. Ogni modello ha tre livelli di dettaglio (`_
 | `tree_oak_great_a` | 11 | quercia monumentale (piazza, aie) |
 | `tree_dry_a` | 4 | cespuglio secco e rami nudi, per il primo piano |
 | `tree_bush_a`, `tree_bush_b` | 5, 12 | cespugli, siepi, brughiera |
+| `tree_cedar_giant_a`, `_b` | 1, 2 | cedri giganti di Cedar Deep e della cresta (tronco di 3,4 m di raggio) |
+| `tree_cedar_great` | 5 | il Grande Cedro |
+| `tree_cedar_column_a`, `_b` | 3, 5 | i pilastri del bosco: tronco nudo e chioma da metà in su |
+| `tree_cedar_a`, `_b`, `tree_cedar_wide_a`, `_b`, `tree_cedar_young_a` | 3, 8, 4, 9, 3 | cedri minori e giovani |
+| `tree_cedar_stump_a`, `tree_cedar_stump_great` | 1, 2 | ceppi tagliati, con gli anelli |
+| `tree_cedar_log_a`, `_b` | 1, 4 | tronchi caduti con funghi a mensola |
+| `tree_cedar_root_a`, `_b` | 1, 6 | radici che attraversano il suolo |
+| `tree_cedar_axe` | 1 | ascia piantata, per la fila di Humbaba |
 
 - **Modelli:** `python tools/blender/trees/make_tree.py <recipe> <cartella> --seed N --name NOME` (Blender o modulo `bpy`).
+- **Conifere:** `make_conifer.py`; **ceppi, tronchi, radici e ascia:** `make_forest_floor.py`, con gli stessi argomenti. La superficie `cut` usa `tree_cedar_cut.png` (anelli a sinistra, funghi e acciaio a destra).
 - **Texture:** `python tools/blender/trees/tree_textures.py <oak|shrub|alder|cedar> <cartella>`. I cespugli usano la corteccia della quercia (`TreeLibrary.BARK_OF`): i file `tree_shrub_bark*` non servono.
 - **Nel gioco:** `TreeLibrary` (`src/levels/dressing/tree_library.gd`) mette i materiali e sceglie il livello di dettaglio. Nel catalogo degli oggetti un albero è la voce `tree` (modelli, atlante, `leaf_tint`, `scale`); nello scatter un cespuglio è la voce `bush`.
 - **Colore dei vertici delle foglie:** R vento, G apertura verso l'esterno della chioma, B variazione. Non va cambiato senza cambiare `storybook_leaves.gdshader`.
