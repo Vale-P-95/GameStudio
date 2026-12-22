@@ -16,3 +16,5 @@ Confronto: `production/qa/evidence/environments/hollow-plains-eight-vales-elemen
 
 `house_a`, `house_b`, `house_long`, `house_thatch`, `barn` e `house_ruin` sono fatti in Blender senza crediti (D-055).
 Misure, triangoli e uso: [`hp_house_kit/README.md`](hp_house_kit/README.md).
+
+Gli altri edifici, le porte, i portici, i muri e le case a schiera sono nel kit del villaggio: [`hp_village_kit/README.md`](hp_village_kit/README.md).
