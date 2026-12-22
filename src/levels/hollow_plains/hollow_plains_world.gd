@@ -201,6 +201,8 @@ func _build_level_content() -> void:
 		brook.name = String(course["id"]).to_pascal_case()
 		brook.setup(course["pts"], float(course["width_m"]), height_at)
 		objects.add_child(brook)
+		_add_brook_sound(course["pts"])
+	_add_land_bed()
 	for spec: Array in layout.data.get("fires", []):
 		var fire := (load(VFX_FIRE) as PackedScene).instantiate() as Node3D
 		var at := Vector3(float(spec[0]), 0.0, float(spec[1]))
@@ -212,6 +214,28 @@ func _build_level_content() -> void:
 		objects.add_child(_lamp(lamp))
 	if show_poi_labels:
 		_build_creature_boxes()
+
+
+## The wind over the dry grass, with crows far away: the plains have no theme yet.
+func _add_land_bed() -> void:
+	var bed := LandAudio.new()
+	bed.name = "LandAudio"
+	bed.ambience = load("res://audio/ambience/amb_plains_day_01.ogg")
+	add_child(bed)
+
+
+## The hill brook trickles at three points along its course.
+func _add_brook_sound(points: Array) -> void:
+	var stream: AudioStream = load("res://audio/ambience/amb_plains_stream_01.ogg")
+	for i in [2, points.size() / 2, points.size() - 3]:
+		var at := Vector2(float(points[i][0]), float(points[i][1]))
+		var spot := LandSpot.new()
+		spot.name = "Brook%d" % i
+		spot.stream = stream
+		spot.position = Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y)
+		spot.unit_size = 3.0
+		spot.max_distance = 25.0
+		objects.add_child(spot)
 
 
 ## A warm light of the villages from [x, z, height, colour, energy, range]; it fades out far

@@ -495,7 +495,7 @@ func _on_inkwell_changed(inkwell_id: String, state: StringName) -> void:
 		material.emission_enabled = state == StillmereArenaState.ALIVE
 
 
-## The Landing: houses on stilts and drying racks, sized as in design 5.2 (6 x 8 m, ridge 5.5 m).
+## The Landing: houses on stilts and drying racks (design 5.2: 6 x 8 m, ridge 5.5 m).
 func _build_village() -> void:
 	var root := Node3D.new()
 	root.name = "Village"
@@ -526,6 +526,7 @@ func _build_village() -> void:
 		0.0,
 		Vector3(6.0, 2.0, 1.0)
 	)
+	LandSpot.add_stilt_village(root, layout.poi_position("S04c") + Vector3.UP * 2.0)
 	var dock := layout.poi_position("S04a")
 	_add_solid(
 		root,
