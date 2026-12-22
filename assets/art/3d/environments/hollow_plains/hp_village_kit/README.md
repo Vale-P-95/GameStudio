@@ -134,3 +134,17 @@ Semi fissi, circa 30 secondi in un processo. Un pezzo nuovo è una funzione in `
 - Da fare nel livello: tempo di fotogramma sulla GTX 1660 Super, collisioni camminate, aspetto dei LOD durante il cambio.
 
 Differenze volute dai concept: 9 e 16 hanno porte ad arco e non tonde; 29 ha tetti dritti e una teiera come insegna; la roccia di 30 appartiene al terreno.
+
+## Moduli su più livelli (Stillmere)
+
+In `../../stillmere/`, script `levels.py`. Si percorrono lungo Z di Godot, origine al centro a terra. Le scale salgono verso -Z; la faccia dei muri guarda +Z e i muri si affiancano lungo X. Passerella e ponte si ripetono ogni 4 e 5 m: travi e corde combaciano. Le pedate sporgono fino a 2 cm dalla rampa di collisione.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 |
+|---|---|---|---|
+| `marsh_stairs_stone` | rampa di pietra: larga 4 m, sale 2 m su 3,6 m | 6,7 x 4,4 x 2,5 | 13.620 / 3.806 / 926 |
+| `marsh_stairs_wood` | scala di legno: larga 1,6 m, sale 3 m su 5 m | 3,3 x 5,9 x 4,2 | 10.184 / 2.614 / 830 |
+| `marsh_retain_250` | muro di sostegno a secco 4 x 2,5 m | 4,9 x 2,9 x 2,8 | 9.883 / 2.092 / 506 |
+| `marsh_retain_600` | muro di sostegno a secco 4 x 6 m, con travi | 4,9 x 3,0 x 6,3 | 14.731 / 3.390 / 845 |
+| `marsh_walkway_high` | passerella alta: modulo di 4 m, largo 2, piano a 3 m | 3,7 x 4,1 x 4,2 | 9.590 / 2.354 / 636 |
+| `marsh_bridge_pier` | ponte con pila: 5 m di campata, carreggiata 4 m, piano a 8 m | 6,6 x 5,0 x 9,3 | 32.162 / 8.976 / 2.381 |
+| `marsh_bridge_span` | ponte, sola campata di 5 m, con un'asse rotta | 4,9 x 5,1 x 9,3 | 8.254 / 1.832 / 556 |
