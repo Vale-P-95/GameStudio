@@ -51,6 +51,8 @@ const ROOT_GRASP := &"h_root_grasp"
 ## Seconds the posture stays broken after the neck blow.
 @export var neck_stun: float = 2.0
 @export var stomp_radius: float = 4.0
+## Height of the lock-on point, chest of the giant.
+@export var lock_point_height: float = 3.5
 
 @export_group("Splendours")
 ## Share of max Resolve lost when the splendour of the fire breaks.
@@ -122,6 +124,10 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if was_attacking and not is_attacking() and ended != null and ended.id == STOMP:
 		_kneel(kneel_time, false)
+
+
+func get_lock_on_point() -> Vector3:
+	return global_position + Vector3.UP * lock_point_height
 
 
 ## Not seen past the ring of great cedars.
