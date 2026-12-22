@@ -14,6 +14,9 @@ const SHADER := preload("res://assets/art/shaders/storybook_grass.gdshader")
 const LITTER_SHADER := preload("res://assets/art/shaders/storybook_litter.gdshader")
 ## Cells refilled in one frame while the viewer walks.
 const CELLS_PER_FRAME := 2
+## Time all the rings of a land share in one frame to fill cells while the viewer walks
+## (microseconds). A longer queue means a start or a jump, and is filled at full pace.
+const FRAME_BUDGET_USEC := 3000
 const COLOUR_KEYS := {
 	"root": "root_color",
 	"body": "body_color",
@@ -21,6 +24,10 @@ const COLOUR_KEYS := {
 	"fresh": "fresh_color",
 	"ear": "ear_color",
 }
+
+## Shared by every ring: the frame being filled and the time spent in it.
+static var _budget_frame := -1
+static var _budget_spent := 0
 
 var _spec: Dictionary = {}
 var _height_source: Callable
@@ -62,12 +69,22 @@ func setup(
 	_patches.frequency = 1.0 / float(spec.get("clump_metres", 14.0))
 	var litter: bool = spec.get("litter", false)
 	var paint := litter_material(spec, patches) if litter else make_material(spec, patches)
+	_fade_inside_the_square(paint)
 	for kind in _kinds:
 		if _meshes.has(kind):
 			continue
 		var mesh := LitterMeshes.patch(kind) if litter else GrassMeshes.patch(kind)
 		mesh.surface_set_material(0, paint)
 		_meshes[kind] = mesh
+
+
+## The blades must be gone where the cells end, or the last ones would come and go by squares.
+func _fade_inside_the_square(paint: ShaderMaterial) -> void:
+	if not _spec.has("fade_out"):
+		return
+	var from := float(_spec["fade_out"][0])
+	var to := minf(float(_spec["fade_out"][1]), _reach * _cell)
+	paint.set_shader_parameter("fade_out", Vector2(minf(from, to * 0.8), to))
 
 
 ## Material of the blades with the colours and the distances of `spec`.
@@ -106,9 +123,18 @@ func _process(_delta: float) -> void:
 	if camera == null or _spec.is_empty():
 		return
 	follow(camera.global_position)
+	var walking := _waiting.size() <= 2 * (2 * _reach + 1)
+	var frame := Engine.get_process_frames()
+	if frame != _budget_frame:
+		_budget_frame = frame
+		_budget_spent = 0
 	for i in CELLS_PER_FRAME:
+		if walking and _budget_spent >= FRAME_BUDGET_USEC:
+			return
+		var start := Time.get_ticks_usec()
 		if not _fill_next():
 			return
+		_budget_spent += Time.get_ticks_usec() - start
 
 
 ## Moves the square of cells so that it is centred on `viewer`; new cells wait their turn.
