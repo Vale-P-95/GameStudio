@@ -1,0 +1,349 @@
+{
+ "id": "camazotz",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 10.2,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 61672,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 2.0911,
+    "height_total_m": 2.25,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.688,
+     0.518,
+     1.076
+    ],
+    "seconds": 9.5
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.7,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 100000,
+    "opposite_face_edges": 807,
+    "edges": 150000,
+    "seconds": 7.0
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 8.0,
+   "result": {
+    "head_faces": 33704,
+    "scala_testa": 2.163,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 227.1,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.008,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Camazotz_N.png",
+     "basecolor": "//../textures/T_Camazotz_BC.png",
+     "roughness": "//../textures/T_Camazotz_R.png",
+     "ao": "//../textures/T_Camazotz_AO.png"
+    },
+    "saved": "<work>/out/camazotz/_work/camazotz_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "material": "M_Camazotz",
+    "maps": {
+     "basecolor": "T_Camazotz_BC.png",
+     "roughness": "T_Camazotz_R.png",
+     "ao": "T_Camazotz_AO.png",
+     "normal": "T_Camazotz_N.png"
+    },
+    "assigned": [
+     "camazotz"
+    ],
+    "saved": "<work>/out/camazotz/_work/camazotz_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Camazotz"
+    ],
+    "images": [
+     "//textures/T_Camazotz_AO.png",
+     "//textures/T_Camazotz_BC.png",
+     "//textures/T_Camazotz_N.png",
+     "//textures/T_Camazotz_R.png"
+    ],
+    "tris": 100000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 3.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": -0.0002,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "camazotz": {
+      "verts": 50002,
+      "faces": 100000,
+      "tris": 100000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.34,
+      "uv_coverage_pct": 9.1
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "camazotz": {
+      "LOD0": 100000,
+      "LOD1": 50000,
+      "LOD2": 20000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "<work>/out/camazotz/camazotz.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/camazotz/camazotz.glb",
+      "ok": true,
+      "kb": 33430.1,
+      "objects": [
+       "camazotz"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 100000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.1,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "<work>/out/camazotz/camazotz.glb",
+    "bytes": 34232384,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.4383417,
+      1.0821352,
+      2.2500849
+     ],
+     "center_m": [
+      -3.9249658584594727e-05,
+      9.781122207641602e-05,
+      1.124871936852287
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.4383417,
+      1.0821352,
+      2.2500849
+     ],
+     "center_m": [
+      -3.9249658584594727e-05,
+      9.781122207641602e-05,
+      1.124871936852287
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 3.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/camazotz/camazotz_LOD1.glb",
+      "ok": true,
+      "kb": 31058.2,
+      "objects": [
+       "camazotz_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 50000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "<work>/out/camazotz/camazotz_LOD2.glb",
+      "ok": true,
+      "kb": 29894.2,
+      "objects": [
+       "camazotz_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 20000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.7,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 100000,
+ "dimensions_m": [
+  1.4383417,
+  1.0821352,
+  2.2500849
+ ],
+ "error": "10_review fallito (codice -6); vedi <work>/out/camazotz/pipeline_log.txt",
+ "seconds": 271.8
+}

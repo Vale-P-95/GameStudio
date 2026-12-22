@@ -14,6 +14,9 @@ const WORLDS := {
 ## Creature la cui testa e' girata rispetto al corpo nella mesh (gradi attorno all'alto, verso +X del modello).
 const YAW_TESTA := {"basajaun": 35.0}
 
+## Creature con qualcosa sopra la testa (coda, ali): quota degli occhi in frazione dell'altezza, al posto dell'88%.
+const QUOTA_VOLTO := {"manticora": 0.6}
+
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out_dir: String = args[0]
@@ -131,8 +134,9 @@ func _ready() -> void:
 			eye /= n_eyes
 			fr = eye
 		else:
-			fr = _front_point(creature, face_dir, box.position.y + box.size.y * 0.9)
-			fr.y = box.position.y + box.size.y * 0.88
+			var q: float = QUOTA_VOLTO.get(id, 0.88)
+			fr = _front_point(creature, face_dir, box.position.y + box.size.y * (q + 0.02))
+			fr.y = box.position.y + box.size.y * q
 		var cam := Camera3D.new()
 		cam.fov = 30.0
 		world.add_child(cam)

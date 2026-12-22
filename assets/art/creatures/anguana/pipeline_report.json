@@ -3,7 +3,7 @@
  "steps": {
   "1_prep": {
    "ok": true,
-   "seconds": 11.3,
+   "seconds": 7.1,
    "result": {
     "step": "prep",
     "tris_raw": 499854,
@@ -22,12 +22,12 @@
      0.344,
      1.152
     ],
-    "seconds": 8.9
+    "seconds": 6.6
    }
   },
   "3_decimate": {
    "ok": true,
-   "seconds": 9.5,
+   "seconds": 5.3,
    "result": {
     "step": "decimate",
     "tris_before": 499854,
@@ -37,12 +37,12 @@
     "ratio_protected": 0.3241,
     "ratio_rest": 0.1322,
     "edges": 132927,
-    "seconds": 6.9
+    "seconds": 4.6
    }
   },
   "4_uv": {
    "ok": true,
-   "seconds": 10.9,
+   "seconds": 5.7,
    "result": {
     "head_faces": 24913,
     "scala_testa": 0.713,
@@ -54,24 +54,24 @@
   },
   "5_bake": {
    "ok": true,
-   "seconds": 133.7,
+   "seconds": 96.4,
    "result": {
     "ok": true,
     "device": "CPU",
-    "extrusion": 0.0396,
+    "extrusion": 0.003,
     "res": 4096,
     "maps": {
-     "normal": "//..\\textures\\T_Anguana_N.png",
-     "basecolor": "//..\\textures\\T_Anguana_BC.png",
-     "roughness": "//..\\textures\\T_Anguana_R.png",
-     "ao": "//..\\textures\\T_Anguana_AO.png"
+     "normal": "//../textures/T_Anguana_N.png",
+     "basecolor": "//../textures/T_Anguana_BC.png",
+     "roughness": "//../textures/T_Anguana_R.png",
+     "ao": "//../textures/T_Anguana_AO.png"
     },
-    "saved": "C:\\Dev\\kf_work\\out\\anguana\\_work\\anguana_baked.blend"
+    "saved": "/tmp/volti/out2/anguana/_work/anguana_baked.blend"
    }
   },
   "6_materiale": {
    "ok": true,
-   "seconds": 2.5,
+   "seconds": 0.9,
    "result": {
     "ok": true,
     "material": "M_Anguana",
@@ -84,29 +84,29 @@
     "assigned": [
      "anguana"
     ],
-    "saved": "C:\\Dev\\kf_work\\out\\anguana\\_work\\anguana_mat.blend"
+    "saved": "/tmp/volti/out2/anguana/_work/anguana_mat.blend"
    }
   },
   "7_finalize": {
    "ok": true,
-   "seconds": 2.0,
+   "seconds": 0.6,
    "result": {
     "step": "finalize",
     "materials": [
      "M_Anguana"
     ],
     "images": [
-     "//textures\\T_Anguana_AO.png",
-     "//textures\\T_Anguana_BC.png",
-     "//textures\\T_Anguana_N.png",
-     "//textures\\T_Anguana_R.png"
+     "//textures/T_Anguana_AO.png",
+     "//textures/T_Anguana_BC.png",
+     "//textures/T_Anguana_N.png",
+     "//textures/T_Anguana_R.png"
     ],
     "tris": 88618
    }
   },
   "8_qa": {
    "ok": true,
-   "seconds": 7.1,
+   "seconds": 3.5,
    "result": {
     "ok": true,
     "pass": true,
@@ -150,15 +150,15 @@
       "uv_maps": 1,
       "uv_oob_pct": 0.0,
       "uv_zero_area_faces": 0,
-      "uv_overlap_pct": 0.6,
-      "uv_coverage_pct": 13.2
+      "uv_overlap_pct": 0.69,
+      "uv_coverage_pct": 13.3
      }
     }
    }
   },
   "8_lod": {
    "ok": true,
-   "seconds": 3.5,
+   "seconds": 1.5,
    "result": {
     "ok": true,
     "mode": "collapse",
@@ -176,21 +176,21 @@
      "LOD3": 0.125
     },
     "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
-    "saved": "C:\\Dev\\kf_work\\out\\anguana\\anguana.blend"
+    "saved": "/tmp/volti/out2/anguana/anguana.blend"
    }
   },
   "9_export": {
    "ok": true,
-   "seconds": 4.8,
+   "seconds": 2.4,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\kf_work\\out\\anguana\\anguana.glb",
+      "file": "/tmp/volti/out2/anguana/anguana.glb",
       "ok": true,
-      "kb": 33224.5,
+      "kb": 31585.3,
       "objects": [
        "anguana"
       ],
@@ -212,13 +212,13 @@
   },
   "9_check_export": {
    "ok": true,
-   "seconds": 2.9,
+   "seconds": 0.8,
    "result": {
     "ok": true,
     "pass": true,
     "errors": [],
-    "file": "C:\\Dev\\kf_work\\out\\anguana\\anguana.glb",
-    "bytes": 34021904,
+    "file": "/tmp/volti/out2/anguana/anguana.glb",
+    "bytes": 32343344,
     "frame": 1,
     "source": {
      "meshes": 1,
@@ -277,16 +277,16 @@
   },
   "9_export_lod1": {
    "ok": true,
-   "seconds": 4.8,
+   "seconds": 2.5,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\kf_work\\out\\anguana\\anguana_LOD1.glb",
+      "file": "/tmp/volti/out2/anguana/anguana_LOD1.glb",
       "ok": true,
-      "kb": 31034.3,
+      "kb": 29395.0,
       "objects": [
        "anguana_LOD1"
       ],
@@ -308,16 +308,16 @@
   },
   "9_export_lod2": {
    "ok": true,
-   "seconds": 4.7,
+   "seconds": 2.5,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\kf_work\\out\\anguana\\anguana_LOD2.glb",
+      "file": "/tmp/volti/out2/anguana/anguana_LOD2.glb",
       "ok": true,
-      "kb": 29959.4,
+      "kb": 28320.2,
       "objects": [
        "anguana_LOD2"
       ],
@@ -339,14 +339,14 @@
   },
   "10_review": {
    "ok": true,
-   "seconds": 4.8,
+   "seconds": 82.3,
    "result": {
     "step": "review",
     "files": [
-     "C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_clay_34.png",
-     "C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_color_34.png",
-     "C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_clay_laterale.png",
-     "C:\\Dev\\kf_work\\out\\anguana\\review\\anguana_color_laterale.png"
+     "/tmp/volti/out2/anguana/review/anguana_clay_34.png",
+     "/tmp/volti/out2/anguana/review/anguana_color_34.png",
+     "/tmp/volti/out2/anguana/review/anguana_clay_laterale.png",
+     "/tmp/volti/out2/anguana/review/anguana_color_laterale.png"
     ]
    }
   }
@@ -362,5 +362,5 @@
   0.4932432,
   1.6502261
  ],
- "seconds": 202.5
+ "seconds": 211.5
 }

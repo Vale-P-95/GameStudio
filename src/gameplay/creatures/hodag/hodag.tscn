@@ -6,7 +6,8 @@
 [ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="4_hitbox"]
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
 [ext_resource type="Script" path="res://src/gameplay/bestiary/breakable_part.gd" id="6_part"]
-[ext_resource type="PackedScene" path="res://assets/art/creatures/hodag/hodag.glb" id="7_model"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/hodag/hodag_rigged.glb" id="7_model"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="12_anim"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_voice.gd" id="8_voice"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_hodag_breath_01.wav" id="9_breath"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_hodag_charge_tell_01.wav" id="10_warning"]
@@ -136,3 +137,9 @@ script = ExtResource("8_voice")
 breath = ExtResource("9_breath")
 warning = ExtResource("10_warning")
 bellow = ExtResource("11_bellow")
+
+[node name="CreatureAnimator" type="Node" parent="."]
+script = ExtResource("12_anim")
+walk_speed = 2.0
+run_speed = 5.0
+attack_contact = 0.5

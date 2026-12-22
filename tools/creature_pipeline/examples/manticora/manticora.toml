@@ -1,0 +1,17 @@
+# Manticora: base Hunyuan 3.1 Pro da 4 viste (500k, PBR), regola "Volto dalla base": nessun ritocco sul volto.
+id = "manticora"
+name = "Manticora"
+glb = "manticora.glb"
+height_m = 2.9         # totale con la coda alzata: circa 1,6 m al garrese
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.005
+target_tris = 100000
+bake_res = 4096
+head_density = 3.5
+head_frac = 0.22
+head_axis = "y"
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+bake_extrusion = 0.003  # metri: il 2% automatico (circa 8 cm) lascia schegge tra palpebre, naso e denti
+touchups = []
