@@ -101,6 +101,10 @@ const CEDAR_VIEWS := {
 	["", Vector3(-40, 0, 440), Vector3(0, 60, 0), Vector3(0, 40, -120), 62.0, "cedar_noon"],
 }
 const STILLMERE_VIEWS := {
+	"stillmere_sassi":
+	["rule:mossy_rocks_crags", 12, Vector3(6, 1.9, 8), Vector3(0, 0.3, 0), 60.0, "morning_woods"],
+	"stillmere_masso":
+	["rule:mossy_rocks", 34, Vector3(-5, 1.8, 6), Vector3(0, 0.3, 0), 58.0, "morning_hodag"],
 	"stillmere_ontani":
 	["", Vector3(-292, 0, 8), Vector3(0, 2.6, 0), Vector3(-24, 2.2, -22), 70.0, "morning_woods"],
 	"stillmere_passerella":
