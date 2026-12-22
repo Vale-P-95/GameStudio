@@ -30,6 +30,7 @@ func _floor() -> Node3D:
 
 
 @warning_ignore("unused_parameter")
+# gdlint: disable=unused-argument
 func test_the_blow_lands_from_where_it_starts(
 	id: String, attack_name: String, closest: float, test_parameters := CASES
 ) -> void:
@@ -54,6 +55,8 @@ func test_the_blow_lands_from_where_it_starts(
 	var before := player.health.current
 	assert_bool(creature.start_attack(attack)).is_true()
 	await PhysicsTicks.run(self, ceili(attack.total_time() * 60.0) + 30)
-	assert_float(player.health.current).override_failure_message(
-		"%s: no hit from %.1f m" % [attack_name, distance]
-	).is_less(before)
+	(
+		assert_float(player.health.current)
+		. override_failure_message("%s: no hit from %.1f m" % [attack_name, distance])
+		. is_less(before)
+	)
