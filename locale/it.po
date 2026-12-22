@@ -142,3 +142,42 @@ msgstr "Clic destro"
 
 msgid "KEY.MOUSE_3"
 msgstr "Clic centrale"
+
+msgid "UI.BESTIARY.ASSIST"
+msgstr "Pagine a matita"
+
+msgid "UI.ASSIST.TITLE"
+msgstr "Pagine a matita"
+
+msgid "UI.ASSIST.NOTE"
+msgstr "Aiuti al combattimento. Creature e ricompense restano le stesse."
+
+msgid "UI.ASSIST.PARRY"
+msgstr "Finestra della parata"
+
+msgid "UI.ASSIST.DODGE"
+msgstr "Finestra della schivata"
+
+msgid "UI.ASSIST.POSTURE"
+msgstr "Postura che si rompe prima"
+
+msgid "UI.ASSIST.DAMAGE"
+msgstr "Danno subito"
+
+msgid "UI.ASSIST.SPEED"
+msgstr "Velocità del gioco"
+
+msgid "UI.ASSIST.OFFSCREEN"
+msgstr "Segna gli attacchi fuori dallo schermo"
+
+msgid "Spines"
+msgstr "Aculei"
+
+msgid "Tail"
+msgstr "Coda"
+
+msgid "Breath sac"
+msgstr "Sacca del soffio"
+
+msgid "Splendour"
+msgstr "Splendore"

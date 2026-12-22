@@ -32,6 +32,7 @@ var _map_page: MapPage
 var _language_button: Button
 var _comfort_button: Button
 var _audio_button: Button
+var _assist_button: Button
 var _close_label: Label
 var _showing_notebook := false
 var _index: ItemList
@@ -188,6 +189,12 @@ func _on_audio_pressed() -> void:
 	screen.closed.connect(_audio_button.grab_focus)
 
 
+func _on_assist_pressed() -> void:
+	var screen := AssistScreen.new()
+	get_tree().root.add_child(screen)
+	screen.closed.connect(_assist_button.grab_focus)
+
+
 func _on_language_pressed() -> void:
 	GameSession.language.cycle()
 	_update_language_button()
@@ -291,6 +298,11 @@ func _build() -> void:
 	_audio_button.focus_mode = Control.FOCUS_ALL
 	_audio_button.pressed.connect(_on_audio_pressed)
 	left.add_child(_audio_button)
+	_assist_button = Button.new()
+	_assist_button.text = "UI.BESTIARY.ASSIST"
+	_assist_button.focus_mode = Control.FOCUS_ALL
+	_assist_button.pressed.connect(_on_assist_pressed)
+	left.add_child(_assist_button)
 	_close_label = Label.new()
 	var hint := _close_label
 	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)
