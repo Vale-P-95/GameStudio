@@ -18,6 +18,8 @@ extends Node
 
 var _time := 0.0
 var _dressed := false
+var _leaves: LeafDrift
+var _leaves_checked := false
 
 
 func _ready() -> void:
@@ -32,6 +34,22 @@ func _process(delta: float) -> void:
 		if world != null and world.get("dressing") != null:
 			_dressed = true
 			WindVegetation.apply(world.get("dressing"))
+	if not _leaves_checked:
+		_add_leaves()
+
+
+## Leaves in the air, on the lands whose light presets ask for them.
+func _add_leaves() -> void:
+	var world := get_parent()
+	if world == null or world.get("lighting") == null:
+		return
+	_leaves_checked = true
+	var spec: Dictionary = world.get("lighting").atmosphere.get("leaves", {})
+	if spec.is_empty():
+		return
+	_leaves = LeafDrift.create(spec)
+	_leaves.blow(direction(), strength)
+	world.add_child(_leaves)
 
 
 ## Unit direction of the wind on the ground plane (x, z).

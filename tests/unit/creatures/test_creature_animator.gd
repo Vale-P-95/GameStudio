@@ -1,9 +1,7 @@
 extends GdUnitTestSuite
 
-const KAPPA_CLIPS := "res://src/resources/creatures/animations/kappa_clips.res"
 const WILD_MAN_CLIPS := "res://src/resources/creatures/animations/homo_salvadego_clips.res"
 const MORE_CLIPS: Array[String] = [
-	"res://src/resources/creatures/animations/humbaba_clips.res",
 	"res://src/resources/creatures/animations/basajaun_clips.res",
 	"res://src/resources/creatures/animations/leshy_clips.res",
 ]
@@ -41,7 +39,7 @@ func test_attack_scale_without_windup_is_normal() -> void:
 
 
 func test_libraries_hold_the_six_clips() -> void:
-	for path in [KAPPA_CLIPS, WILD_MAN_CLIPS] + MORE_CLIPS:
+	for path in [WILD_MAN_CLIPS] + MORE_CLIPS:
 		var lib := load(path) as AnimationLibrary
 		assert_object(lib).is_not_null()
 		for clip in CLIPS:
@@ -53,13 +51,13 @@ func test_libraries_hold_the_six_clips() -> void:
 
 
 func test_locomotion_loops_and_one_shots_do_not() -> void:
-	var lib := load(KAPPA_CLIPS) as AnimationLibrary
+	var lib := load(WILD_MAN_CLIPS) as AnimationLibrary
 	assert_int(lib.get_animation(&"Walk").loop_mode).is_equal(Animation.LOOP_LINEAR)
 	assert_int(lib.get_animation(&"Yield").loop_mode).is_equal(Animation.LOOP_NONE)
 
 
 func test_clips_stay_in_place() -> void:
-	var walk := (load(KAPPA_CLIPS) as AnimationLibrary).get_animation(&"Walk")
+	var walk := (load(WILD_MAN_CLIPS) as AnimationLibrary).get_animation(&"Walk")
 	for t in walk.get_track_count():
 		if walk.track_get_type(t) != Animation.TYPE_POSITION_3D:
 			continue

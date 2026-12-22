@@ -33,12 +33,12 @@ func _worst_step(clip: Animation) -> float:
 func test_the_loops_are_no_rougher_than_the_healthy_ones(
 	id: String, test_parameters := CREATURES
 ) -> void:
-	var path := "res://src/resources/creatures/animations/%s_%s.res"
-	var healthy: AnimationLibrary = load(path % [id, "clips"])
-	var tired: AnimationLibrary = load(path % [id, "tired"])
+	var path := "res://assets/art/creatures/%s/%s_rigged.glb" % [id, id]
+	var model: Node = auto_free((load(path) as PackedScene).instantiate())
+	var player: AnimationPlayer = model.find_children("*", "AnimationPlayer", true, false)[0]
 	for pair in [["Idle", "TiredIdle"], ["Walk", "TiredWalk"]]:
-		var before := _worst_step(healthy.get_animation(pair[0]))
-		var after := _worst_step(tired.get_animation(pair[1]))
+		var before := _worst_step(player.get_animation(pair[0]))
+		var after := _worst_step(player.get_animation(pair[1]))
 		(
 			assert_float(after)
 			. override_failure_message(
