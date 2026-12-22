@@ -51,6 +51,7 @@ func _init() -> void:
 	lighting_path = DATA_DIR + "hollow_plains_light_presets.json"
 	dressing_path = DATA_DIR + "hollow_plains_dressing.json"
 	landing_path = ""
+	gathering_path = DATA_DIR + "hollow_plains_gathering.json"
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
