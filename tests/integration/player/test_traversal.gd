@@ -155,3 +155,70 @@ func test_a_very_high_fall_costs_health() -> void:
 	_player.global_position = START + Vector3.UP * 9.0
 	await PhysicsTicks.run(self, 120)
 	assert_float(_player.health.current).is_less(_player.stats.max_health)
+
+
+func test_walking_at_a_step_goes_up_it() -> void:
+	_box(Vector3(3.0, 0.4, 3.0), START + Vector3(0, -0.1, -2.6))
+	_player.input.move = Vector2(0, -1)
+	await PhysicsTicks.run(self, 40)
+	assert_float(_player.global_position.y).is_greater(0.25)
+	assert_float(_player.global_position.z).is_less(START.z - 1.5)
+	assert_bool(_states.has(Player.State.VAULT)).is_false()
+
+
+func test_a_low_post_is_no_step() -> void:
+	_box(Vector3(0.3, 0.4, 0.3), START + Vector3(0, -0.1, -1.5))
+	_player.input.move = Vector2(0, -1)
+	await PhysicsTicks.run(self, 40)
+	assert_float(_player.global_position.y).is_less(0.15)
+
+
+## A deck 3 m up with a ladder on its near face.
+func _ladder_deck() -> KitLadder:
+	_box(Vector3(4.0, 3.0, 3.0), START + Vector3(0, -0.1, -4.5))
+	var face := START + Vector3(0, -0.1, -3.0)
+	var ladder := KitLadder.new()
+	ladder.add_to_group(KitLadder.GROUP)
+	_runner.scene().add_child(ladder)
+	ladder.foot = face + Vector3(0, 0, 0.8)
+	ladder.top = face + Vector3(0, 3.0, 0.1)
+	ladder.normal = Vector3.BACK
+	ladder.exit = face + Vector3(0, 3.0, -0.6)
+	return ladder
+
+
+func test_walking_into_a_ladder_climbs_to_the_deck() -> void:
+	var ladder := _ladder_deck()
+	_player.input.move = Vector2(0, -1)
+	for i in 300:
+		await PhysicsTicks.run(self, 1)
+		if _states.has(Player.State.LEDGE):
+			break
+	_player.input.move = Vector2.ZERO
+	await PhysicsTicks.run(self, 60)
+	assert_bool(_states.has(Player.State.CLIMB)).is_true()
+	assert_float(_player.global_position.y).is_equal_approx(ladder.top.y, 0.1)
+	assert_float(_player.global_position.z).is_less(ladder.top.z - 0.4)
+
+
+func test_walking_off_the_deck_takes_the_ladder_down() -> void:
+	var ladder := _ladder_deck()
+	_player.global_position = ladder.exit
+	_player.input.move = Vector2(0, 1)
+	await PhysicsTicks.run(self, 40)
+	assert_int(_player.state).is_equal(Player.State.CLIMB)
+	await PhysicsTicks.run(self, 180)
+	assert_int(_player.state).is_equal(Player.State.MOVE)
+	assert_float(_player.global_position.y).is_less(0.3)
+
+
+func test_the_camera_knows_a_closed_room_from_the_open() -> void:
+	var feet := START + Vector3(0, -0.1, -8.0)
+	for side: Vector3 in [Vector3(-2, 0, 0), Vector3(2, 0, 0), Vector3(0, 0, -2)]:
+		var size := Vector3(0.2, 3.0, 4.0) if side.x != 0.0 else Vector3(4.0, 3.0, 0.2)
+		_box(size, feet + side)
+	_box(Vector3(4.2, 0.2, 4.2), feet + Vector3.UP * 3.0)
+	await PhysicsTicks.run(self, 2)
+	var space := _player.get_world_3d().direct_space_state
+	assert_float(CameraShelter.ceiling_over(space, feet, 1)).is_equal_approx(feet.y + 3.0, 0.01)
+	assert_bool(is_finite(CameraShelter.ceiling_over(space, START, 1))).is_false()

@@ -227,9 +227,10 @@ func _physics_process(delta: float) -> void:
 			velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
 			if _state_time >= stats.bow_time:
 				_set_state(State.MOVE)
-	if state != State.VAULT and state != State.LEDGE:
+	if traversal.moves_by_physics():
 		_apply_gravity(delta)
 		var fall_speed := -velocity.y
+		traversal.step_up(delta)
 		move_and_slide()
 		_check_landing(fall_speed)
 	_update_lean(delta)
@@ -981,7 +982,6 @@ func _pay_sprint(delta: float) -> bool:
 # --- Traversal (piano del moveset, mosse 5-10) -------------------------------
 
 
-## Vault, ledge grab or climb if the terrain allows; true when a move started.
 ## True while Wren overlaps a rest hold on a climb (I-47).
 func is_resting_on_hold() -> bool:
 	return traversal.is_resting_on_hold()
