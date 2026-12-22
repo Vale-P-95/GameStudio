@@ -15,7 +15,7 @@ Skill usate: `pacing-and-the-player-journey` (ritmo degli incontri ripetuti). Fo
 | Tornano | Sì, dopo la sosta | Sì, finché la pagina non è completa; dopo sono più rare e si sa come evitarle |
 | Pagina | Nota breve nel taccuino, senza Passage | Pagina breve di 3 righe, senza Passage |
 
-Le nidiate sono una **estensione del canone**: oggi "ogni sorgente dà una creatura sola". Con D-055, alcune sorgenti, per le creature che il mito vuole in gruppo, alcune sorgenti ne danno una nidiata: la sessione trama lo riporta nella bibbia narrativa.
+Le nidiate sono una **estensione del canone**: oggi "ogni sorgente dà una creatura sola". Con D-055 alcune sorgenti, per le creature che il mito vuole in gruppo, danno una nidiata: la sessione trama lo riporta nella bibbia narrativa.
 
 ## 2. Terra per terra
 
