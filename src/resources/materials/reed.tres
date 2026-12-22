@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://src/data/inventory/material_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"reed"
+display_name = "Reeds"
+max_stack = 9999
+land = 1
+how = 0

@@ -14,6 +14,8 @@ var data := DataRegistry.new()
 var save_service := SaveService.new()
 ## The player's book. Saved under "bestiary".
 var bestiary := Bestiary.new()
+## Coins, materials, kit and weapon rack. Saved under "stores".
+var stores := Stores.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
 ## Onboarding hints, shown once each. Saved under "hints".
@@ -34,6 +36,7 @@ var _saveables: Dictionary[String, Object] = {}
 
 func _ready() -> void:
 	register_saveable("bestiary", bestiary)
+	register_saveable("stores", stores)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
