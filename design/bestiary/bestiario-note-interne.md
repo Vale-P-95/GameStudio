@@ -277,3 +277,19 @@ Verifica sul web delle 34 creature segnate "da verificare", con la skill `verifi
 | Aigamuxa: per vedere sta sulle mani o sulla testa, o si sdraia nella sabbia | corretto | [Aigamuxa (Wikipedia), da McLeish 1996](https://en.wikipedia.org/wiki/Aigamuxa) | La scheda diceva "a quattro zampe": ora si mette sulle mani |
 | Aigamuxa: denti lunghissimi | confermato | [Aigamuxa (Wikipedia), da Lowie 1908](https://en.wikipedia.org/wiki/Aigamuxa) | |
 | Aigamuxa: volto senza occhi e cranio allungato | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+
+## Verifica delle fonti (22/12/2026): Taotie e Jorōgumo
+
+| Affermazione | Esito | Fonte (titolo e indirizzo) | Nota o correzione |
+| --- | --- | --- | --- |
+| Taotie: testa senza corpo | confermato | [Taotie (Wikipedia), dal Lüshi Chunqiu](https://en.wikipedia.org/wiki/Taotie) | |
+| Taotie: maschera frontale e simmetrica, occhi rilevati, di solito senza mascella inferiore | confermato | [Taotie (Wikipedia)](https://en.wikipedia.org/wiki/Taotie) | |
+| Taotie: la maschera si può leggere come due draghi affrontati lungo una linea centrale | confermato | [Ashmolean Museum, Jameel Centre](https://jameelcentre.ashmolean.org/collection/921/object/11898) | Il volto che si apre lungo la linea è nostra invenzione |
+| Taotie: uno dei quattro flagelli, figlio ingordo di una famiglia antica | confermato | [Taotie (Wikipedia), dallo Zuo zhuan](https://en.wikipedia.org/wiki/Taotie) | |
+| Taotie: porta sulla nuca gli oggetti divorati | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+| Jorōgumo: "donna-ragno", comanda piccoli ragni che sputano fuoco | confermato | [Jorōgumo (Wikipedia)](https://en.wikipedia.org/wiki/Jor%C5%8Dgumo) | |
+| Jorōgumo: fili alla gamba presso la cascata Jōren, legati a un ceppo | confermato | [Jorōgumo (Wikipedia)](https://en.wikipedia.org/wiki/Jor%C5%8Dgumo) | |
+| Jorōgumo: venerata contro i disastri d'acqua a Kashikobuchi | confermato | [Jorōgumo (Wikipedia)](https://en.wikipedia.org/wiki/Jor%C5%8Dgumo) | |
+| Jorōgumo: fili tanto forti da trattenere un uomo | confermato | [Yokai.com, Jorōgumo](https://yokai.com/jorougumo/) | |
+| Jorōgumo: ragno grande quanto una persona | variante | [Jorōgumo (Wikipedia)](https://en.wikipedia.org/wiki/Jor%C5%8Dgumo) | Nel racconto della soffitta il ragno morto misura uno o due shaku (30-60 cm); la nostra è gigante per il combattimento |
+| Jorōgumo: volto di donna sull'addome | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
