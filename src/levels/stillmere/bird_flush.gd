@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 	for i in _birds.size():
 		_birds[i].position += _speeds[i] * delta
 		# Wing beat.
-		_birds[i].scale.y = sin((LIFETIME - time_left) * 14.0 + i)
+		_birds[i].scale.y = 0.2 + 0.8 * absf(sin((LIFETIME - time_left) * 14.0 + i))
 	if time_left <= 0.0:
 		_clear()
 
