@@ -108,3 +108,14 @@ Undici clip dalla libreria Higgsfield (`3d_rigging` sulla mesh statica di Wren, 
 | `Knock_Down` | 187 | `--pin` | 2,5 s | a terra; la clip partiva a 1,17 m dall'origine |
 
 Fogli di controllo: `production/qa/evidence/wren-clip/`. Il collegamento all'AnimationTree è del thread del prototipo.
+
+## Quarta ondata (22/12/2026): due colpi di lama
+
+Due clip dalla libreria Higgsfield (`3d_rigging`, 8 crediti ciascuna), ritargettate con `scripts/wren_meshy_retarget.py`. La lama sta nella mano destra e il palmo sinistro resta libero. Job in `assets/ai-generated/AI_ASSET_LOG.md`.
+
+| Nome in Godot | Libreria | Opzioni del ritarget | Durata | Note |
+| --- | --- | --- | --- | --- |
+| `Blade_Backhand` | 97 Left_Slash | `--pin --inplace --range 0.83 1.92` | 1,083 s | fendente di rovescio, da sinistra a destra davanti al corpo. La clip intera è dritto più rovescio: il taglio parte con la mano già caricata a sinistra, quindi si incatena dopo `Blade_Attack` |
+| `Blade_Spin` | 238 Axe_Spin_Attack | `--pin --inplace --range 0 1.9`, poi `scripts/wren_free_hand.py --window 7 22 --ease 5 --ref 0` | 1,875 s | colpo circolare finale con un giro completo. L'originale impugna l'ascia a due mani: il braccio sinistro torna alla posa del fotogramma 0 durante la carica (mani a 0,56 m invece di 0,20 m) |
+
+Fogli di controllo: `production/qa/evidence/wren-clip/05-blade-backhand.jpg` e `06-blade-spin.jpg`. Il collegamento all'AnimationTree e la catena delle combo sono del thread del prototipo.

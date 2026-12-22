@@ -14,6 +14,8 @@ const PATH_CLEARANCE := 3.0
 const SLOPE_STEP := 2.0
 ## Attempts per requested instance before the rule gives up.
 const ATTEMPTS_PER_INSTANCE := 6
+## The same for a rule that grows only in one zone, where most candidates fall outside.
+const ATTEMPTS_IN_ZONE := 30
 ## Cell side of a rule that does not name one, as a share of its visibility range, and the
 ## smallest side used (m).
 const CELL_SHARE := 0.5
@@ -28,6 +30,8 @@ var _blocked: Dictionary[Vector2i, bool] = {}
 var _height_source: Callable
 var _half := 0.0
 var _fields: Array = []
+var _layout: StillmereLayout
+var _zones: LandZones
 
 
 ## Reads the rule file. Returns null when it is missing or not valid JSON.
@@ -40,9 +44,16 @@ static func load_rules(path: String) -> Dictionary:
 
 ## Builds all the rules of `rules` over a land of `terrain_size` metres.
 ## `height_at` is a Callable(x, z) -> float. `layout` supplies paths and POIs to keep clear.
+## `zones` is needed only by rules with `zone` (grow where that zone is) or `zone_tint`.
 func build(
-	rules: Dictionary, layout: StillmereLayout, terrain_size: float, height_at: Callable
+	rules: Dictionary,
+	layout: StillmereLayout,
+	terrain_size: float,
+	height_at: Callable,
+	zones: LandZones = null
 ) -> void:
+	_layout = layout
+	_zones = zones
 	_rules = rules.get("rules", [])
 	_seed = int(rules.get("seed", 1))
 	_height_source = height_at
@@ -114,16 +125,24 @@ func _scatter(rule: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _seed + hash(String(rule["id"]))
 	var wanted := int(rule["count"])
-	var area: Array = rule.get("area", [-_half, -_half, _half, _half])
+	var source := ScatterSource.new(rule, _layout, _half, rng)
+	var zone := String(rule.get("zone", "")) if _zones != null else ""
+	var zone_tint: bool = rule.get("zone_tint", false) and _zones != null
+	var flat := float(rule.get("flat", 1.0))
 	var transforms: Array[Transform3D] = []
 	var colors: Array[Color] = []
 	var palette: Array = rule["colors"]
 	var scale_range: Array = rule.get("scale", [1.0, 1.0])
-	var attempts := wanted * ATTEMPTS_PER_INSTANCE
+	var attempts := wanted * (ATTEMPTS_PER_INSTANCE if zone == "" else ATTEMPTS_IN_ZONE)
 	while transforms.size() < wanted and attempts > 0:
 		attempts -= 1
-		var x := rng.randf_range(float(area[0]), float(area[2]))
-		var z := rng.randf_range(float(area[1]), float(area[3]))
+		var spot := source.next()
+		var x := spot.x
+		var z := spot.y
+		if absf(x) > _half or absf(z) > _half:
+			continue
+		if zone != "" and rng.randf() > _zones.weight_at(zone, x, z):
+			continue
 		if rule.get("avoid_paths", true) and _is_blocked(x, z):
 			continue
 		if rule.get("avoid_fields", false) and _in_field(x, z):
@@ -134,16 +153,17 @@ func _scatter(rule: Dictionary) -> void:
 		if _slope_at(x, z) > float(rule.get("max_slope", 1.0)):
 			continue
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
-		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * scale)
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
-		colors.append(Color(palette[rng.randi() % palette.size()]))
+		var color := Color(palette[rng.randi() % palette.size()])
+		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
 	if transforms.is_empty():
 		return
 	var mesh := mesh_from_scene(String(rule.get("mesh", "")))
 	if mesh == null:
 		mesh = _mesh_for(String(rule["shape"]))
 	if rule.has("tint"):
-		mesh = tinted(mesh, Color(rule["tint"]))
+		mesh = tinted(mesh, Color(rule["tint"]) * float(rule.get("brighten", 1.0)))
 	var material := _material_for(rule)
 	var cells := _split(transforms, _cell_side(rule))
 	for cell: Vector2i in cells:
@@ -202,6 +222,8 @@ static func wind_material(wind: Dictionary) -> ShaderMaterial:
 	sway.set_shader_parameter("tip_color", Color(wind["tip"]))
 	sway.set_shader_parameter("wind_strength", float(wind["strength"]))
 	sway.set_shader_parameter("height_max", float(wind["height"]))
+	sway.set_shader_parameter("stiffness", float(wind.get("stiffness", 1.6)))
+	sway.set_shader_parameter("instance_tint", 1.0)
 	return sway
 
 
@@ -307,7 +329,7 @@ static func mesh_from_scene(path: String) -> Mesh:
 
 ## Low-poly shapes, all one colour (the instance colour tints them). Unit size.
 func _mesh_for(shape: String) -> Mesh:
-	if shape in ["reed", "tuft", "plume"]:
+	if shape in ["reed", "tuft", "plume", "shrub", "flowers"]:
 		return _grass_mesh(shape)
 	match shape:
 		"tree":
@@ -348,6 +370,10 @@ func _reed_mesh() -> Mesh:
 func _grass_mesh(shape: String) -> Mesh:
 	if shape == "reed":
 		return _reed_mesh()
+	if shape == "shrub":
+		return PlantMeshes.shrub()
+	if shape == "flowers":
+		return PlantMeshes.flowers()
 	if shape == "plume":
 		return tuft_mesh(7, 1.6, 0.022, 0.42)
 	return tuft_mesh(14, 0.8, 0.02, 0.42)

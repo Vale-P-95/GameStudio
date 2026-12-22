@@ -5,6 +5,20 @@
   "light_shafts": {"per_poi": 2, "height": 38, "color": "#E8C468", "spread": 14, "seed": 5},
   "ground_mist": {"per_poi": 2, "size": [26, 5], "color": "#B9C8B4", "opacity": 0.4, "spread": 22, "seed": 9}
  },
+ "day_cycle": {
+  "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056). cedar_storm è tempo atmosferico: ferma l'orologio",
+  "keys": [
+   {"hour": 0.0,  "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048", "cloud_coverage": 0.35},
+   {"hour": 4.8,  "preset": "cedar_night", "sky_top": "#1C2638", "sky_horizon": "#46505C"},
+   {"hour": 6.3,  "preset": "cedar_morning", "light_color": "#FFC48E", "sky_top": "#718AA6", "sky_horizon": "#EDC39E"},
+   {"hour": 8.5,  "preset": "cedar_morning", "sky_top": "#8FB0BE", "sky_horizon": "#DCE3C4"},
+   {"hour": 12.5, "preset": "cedar_noon", "energy": 1.25, "sky_top": "#86B0CC", "sky_horizon": "#D5E4D6"},
+   {"hour": 17.8, "preset": "cedar_dusk", "sky_top": "#66729E", "sky_horizon": "#F2A578"},
+   {"hour": 19.5, "preset": "cedar_fires", "sky_top": "#2F3A5A", "sky_horizon": "#84677A"},
+   {"hour": 22.0, "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048"}
+  ],
+  "preset_hours": {"cedar_morning": 8.5, "cedar_noon": 12.5, "cedar_dusk": 17.8, "cedar_fires": 19.8, "cedar_night": 0.0}
+ },
  "presets": {
   "cedar_morning": {"moment": 1, "light_color": "#FFE3B0", "energy": 1.1, "rot_x": -25, "rot_y": 50,  "ambient_color": "#9FB59B", "ambient_energy": 0.8, "fog_color": "#A7B8A4", "fog_density": 0.010},
   "cedar_noon":    {"moment": 2, "light_color": "#FFF2D0", "energy": 1.4, "rot_x": -62, "rot_y": 90,  "ambient_color": "#8FA88F", "ambient_energy": 0.8, "fog_color": "#9DB19D", "fog_density": 0.006},

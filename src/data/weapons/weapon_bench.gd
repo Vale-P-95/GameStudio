@@ -6,20 +6,31 @@
 class_name WeaponBench
 extends RefCounted
 
-## Owned parts and grafts by id, with counts.
-var inventory: Dictionary[StringName, int] = {}
+## What Wren owns. Built weapons are recorded here, so they survive a save.
+var stores: Stores
 ## Why the last build failed, for the UI.
 var last_error := ""
 
+var _built: Dictionary[Weapon, WeaponInstance] = {}
 
-## Adds `count` of a part or graft to the inventory.
+
+func _init(owned: Stores = null) -> void:
+	stores = owned if owned != null else Stores.new()
+
+
+## Adds `count` of a part or graft to the stores.
 func add(component: Resource, count: int = 1) -> void:
-	var id: StringName = component.get("id")
-	inventory[id] = inventory.get(id, 0) + count
+	if component is Graft:
+		stores.add_graft((component as Graft).id, count)
+		return
+	var part := component as WeaponPart
+	for i in count:
+		stores.add_part(part.id, part.grade)
 
 
+## Loose parts or grafts of `id`.
 func count_of(id: StringName) -> int:
-	return inventory.get(id, 0)
+	return stores.part_count(id) + stores.grafts.get(id, 0)
 
 
 ## Builds a weapon, or returns null and sets `last_error`.
@@ -50,14 +61,56 @@ func build(
 		if count_of(id) < needed[id]:
 			last_error = "not enough %s" % id
 			return null
-	for id in needed:
-		inventory[id] -= needed[id]
+	var instance := WeaponInstance.new()
+	instance.uid = stores.next_uid()
+	instance.custom_name = weapon_name
+	instance.family_id = family.id
+	instance.head = stores.take_part(head.id)
+	instance.haft = stores.take_part(haft.id)
+	instance.binding = stores.take_part(binding.id)
+	for graft in weapon.grafts:
+		instance.graft_ids.append(graft.id)
+		stores.add_graft(graft.id, -1)
+	stores.weapons.append(instance)
+	_built[weapon] = instance
 	last_error = ""
 	return weapon
 
 
-## Returns every part and graft of `weapon` to the inventory.
+## Returns every part and graft of `weapon` to the stores. A weapon built
+## here gives back the same part instances; a found one gives new ones.
 func disassemble(weapon: Weapon) -> void:
-	for component in weapon.components():
-		if component != null:
-			add(component)
+	var instance: WeaponInstance = _built.get(weapon)
+	if instance == null:
+		for component in weapon.components():
+			if component != null:
+				add(component)
+		return
+	_built.erase(weapon)
+	stores.weapons.erase(instance)
+	for part: PartInstance in [instance.head, instance.haft, instance.binding]:
+		stores.put_part(part)
+	for id in instance.graft_ids:
+		stores.add_graft(id)
+
+
+## The Weapon of a saved instance, from resources looked up by id.
+## Returns null if one of them is missing.
+func restore(instance: WeaponInstance, families: Dictionary, components: Dictionary) -> Weapon:
+	var weapon := Weapon.new()
+	weapon.display_name = instance.custom_name
+	weapon.family = families.get(instance.family_id)
+	weapon.head = components.get(instance.head.part_id)
+	weapon.haft = components.get(instance.haft.part_id)
+	weapon.binding = components.get(instance.binding.part_id)
+	var grafts: Array[Graft] = []
+	for id in instance.graft_ids:
+		var graft: Graft = components.get(id)
+		if graft == null:
+			return null
+		grafts.append(graft)
+	weapon.grafts = grafts
+	if not weapon.validate().is_empty():
+		return null
+	_built[weapon] = instance
+	return weapon

@@ -96,6 +96,30 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 ![Cuero, primo piano dei quattro occhi](../../assets/art/concept/creatures/cuero/cuero_primo_piano_volto_34_stile_c.jpg)
 
+### Fate
+
+*Acque · ambigua · minuscola*
+
+**Descrizione.** Le fate dei canneti sono un piccolo popolo che vive ai margini delle paludi. La gente li chiama “la buona gente”, per prudenza. Sono cortesi con chi è cortese e pericolose con chi non lo è. Non amano essere ringraziate a voce: preferiscono un pasto lasciato fuori dalla porta.
+
+**Aspetto.** Sono donne e uomini adulti, alti poco più di una spanna e mezza. Hanno pelle pallida color muschio, orecchie a foglia e grandi occhi verdi con la pupilla ovale. I capelli sono raccolti in alto e sembrano una mazza di tifa matura, con un ciuffo di lanugine chiara. Vestono foglie di canna e petali di ninfea. Hanno quattro ali strette e trasparenti, e le nervature sembrano righe scritte a mano in una lingua che nessuno sa leggere.
+
+**Comportamento.** Ballano di notte in cerchio, tra i giunchi. Prendono in cambio di un favore pane, burro e panna, mai monete. Si offendono facilmente: chi calpesta il loro cerchio balla con loro finché non cade sfinito. Il ferro le tiene lontane. Conoscono ogni animale della palude e ne indicano la traccia a chi ha lasciato loro da mangiare.
+
+**Ambientazione.** Vivono tra canne e ninfee, nei punti in cui l’acqua è ferma. I loro cerchi di giunchi piegati si trovano spesso vicino alle case.
+
+**Storia.** Una vedova aveva il tetto rotto e niente per pagarne uno nuovo. Lasciò sulla soglia pane e panna, senza dire a nessuno perché. Al mattino la ciotola era vuota e il tetto era intrecciato di canne fresche. Il vicino, invidioso, andò a cercare le fate ed entrò nel loro cerchio. Ballò tutta la notte e non riusciva a smettere. Lo salvò la vedova, che lo tirò fuori per la manica tenendo i piedi all’esterno del cerchio.
+
+**Immagini.**
+
+![Fate, tavola multivista Higgsfield](../../assets/art/concept/creatures/fate/fate_tavola_multivista.jpg)
+
+![Fate, modello 3D (vista 3/4)](../../assets/art/concept/creatures/fate/fate_modello_3d_34.jpg)
+
+![Fate, modello 3D (primo piano)](../../assets/art/concept/creatures/fate/fate_modello_3d_volto.jpg)
+
+![Fate, le tre varianti di colore](../../assets/art/concept/creatures/fate/fate_varianti.jpg)
+
 ### Hodag
 
 *Acque · ostile · grande*
@@ -1404,20 +1428,6 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Si racconta che i due cani siano nati dall’eterna lotta tra bene e male. Il nero è visto come una forma del maligno. Il bianco veglia sui viandanti fino a casa. Gli anziani li collegano agli spiriti che prendono forma animale. Ricordano anche i cani che guidano i morti nell’aldilà.
 
-### Fata
-
-*Campagne e acque · ambigua · minuscola*
-
-**Descrizione.** Le fate sono un piccolo popolo che vive accanto alla gente senza mostrarsi. Ricambiano le cortesie e non dimenticano le offese. Si preferisce chiamarle “la buona gente”.
-
-**Aspetto.** Sono persone minute, alte due spanne, senza ali. Vestono di foglie, lanugine di canna e fili di ragnatela. Alla sera le circonda un lieve chiarore.
-
-**Comportamento.** Ballano in cerchio e lasciano anelli di funghi o d’erba scura. Chi lascia loro latte o pane trova il favore ricambiato. Chi calpesta il cerchio o sbarra il loro sentiero si perde e ha piccoli guai. Non sopportano il ferro.
-
-**Ambientazione.** Vivono nei cerchi di funghi, sotto i biancospini e sulle rive tra le canne.
-
-**Storia.** Un uomo costruì la casa di traverso a un loro sentiero. Ogni notte le porte si aprivano da sole e il latte andava a male. Quando lasciò aperte due porte, una di fronte all’altra, per lasciarle passare, i guai finirono.
-
 ### Kikimora
 
 *Notte · ambigua · piccola*
@@ -1460,6 +1470,28 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Gli antichi re vollero porte invincibili per i loro palazzi. Chiesero agli scultori di scolpire spiriti di pietra ai lati degli ingressi. Le statue divennero guardiani silenziosi dei palazzi. Le iscrizioni dei palazzi ricordano molte bestie simili poste alle porte. La gente credeva che proteggessero il re e sorreggessero le porte.
 
+### Leprecauno
+
+*Villaggi · ambigua · piccola*
+
+**Descrizione.** Il leprecauno è un calzolaio solitario che gira di terra in terra con la bottega sulla schiena. Ama l’oro più di ogni compagnia. Vende e compra, e non regala nulla.
+
+**Aspetto.** È un ometto vecchio e asciutto, alto quanto un bambino piccolo. Ha il naso lungo, orecchie grandi, un ciuffo grigio sotto il mento e occhi verde oro, lucidi come quelli di una rana. Porta una giacca rosso mattone con file di monete al posto dei bottoni, un grembiule di cuoio con il martello e un cappello a tre punte. Ha una scarpa sola, bellissima: l’altro piede è in calza rammendata. Sulla schiena tiene una cassettiera di legno, che è insieme banco da lavoro e negozio.
+
+**Comportamento.** Lo si trova seguendo il battito del suo martello. Non può sparire finché qualcuno lo guarda, perciò fa di tutto per far voltare la testa: indica, grida, racconta. Se gli riesce, un attimo dopo non c’è più. Mantiene sempre la parola data, ma solo alla lettera. Con chi lo guarda negli occhi e paga in monete tratta volentieri.
+
+**Ambientazione.** Lavora sotto le siepi, sui muretti e ai bordi delle strade, lontano dalle feste. Nasconde il suo oro sottoterra, nei campi.
+
+**Storia.** Un contadino lo afferrò e non gli tolse gli occhi di dosso finché quello non gli mostrò la pianta sotto cui era sepolto l’oro. Il contadino legò al fusto un nastro rosso e gli fece giurare di non toccarlo. Poi corse a casa a prendere la vanga. Quando tornò, il nastro era ancora lì. Ma ce n’era uno uguale su ogni pianta del campo.
+
+**Immagini.**
+
+![Leprecauno, tavola multivista Higgsfield](../../assets/art/concept/creatures/leprecauno/leprecauno_tavola_multivista.jpg)
+
+![Leprecauno, modello 3D (vista 3/4)](../../assets/art/concept/creatures/leprecauno/leprecauno_modello_3d_34.jpg)
+
+![Leprecauno, modello 3D (primo piano)](../../assets/art/concept/creatures/leprecauno/leprecauno_modello_3d_volto.jpg)
+
 ### Manananggal
 
 *Notte · ostile · umana*
@@ -1473,20 +1505,6 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Vive nei villaggi, nascosta sotto aspetto umano. La metà inferiore resta in un luogo isolato mentre il busto vola.
 
 **Storia.** Gli anziani dei villaggi raccontano di una creatura che di giorno sembra una vicina come le altre. Di notte lascia le gambe nascoste e vola in cerca di prede. Un uomo coraggioso trovò la metà abbandonata. La coprì di sale e cenere. All’alba la manananggal non riuscì a ricongiungersi e morì alla luce del sole.
-
-### Leprecauno
-
-*Villaggi e campagne · ambigua · piccola*
-
-**Descrizione.** Il leprecauno è un folletto solitario, ciabattino di mestiere. Accumula monete d’oro e le tiene ben nascoste. È furbo, scontroso e di parola quando non ha scelta.
-
-**Aspetto.** È un vecchietto alto quanto un bambino piccolo. Porta un grembiule di cuoio, un cappello e scarpe con la fibbia. Ha con sé un martelletto e una scarpa sempre da finire.
-
-**Comportamento.** Si fa trovare dal ticchettio del suo martello. Finché qualcuno lo guarda non riesce a scappare: basta distogliere gli occhi e sparisce. Cerca sempre di far voltare chi lo ha scoperto. Commercia volentieri se viene pagato in monete.
-
-**Ambientazione.** Vive sotto le siepi, tra le radici e nei ruderi, lontano dalla folla.
-
-**Storia.** Un contadino lo sorprese al lavoro e si fece indicare il cespuglio sotto cui stava l’oro. Ci legò un nastro e andò a prendere una vanga, dopo avergli fatto promettere di non toglierlo. Al ritorno ogni cespuglio del campo aveva un nastro uguale.
 
 ### Munaciello
 

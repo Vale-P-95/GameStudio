@@ -105,6 +105,8 @@ Osservare una creatura senza farsi vedere è il cuore dello studio. Il giocatore
 
 ## 3. Combattimento action
 
+Il piano di sviluppo (cosa manca, idee dai giochi del genere, fasi) è in [piano-sistema-combattimento.md](piano-sistema-combattimento.md).
+
 Il combattimento è action in terza persona, deliberato e leggibile: ogni attacco della creatura ha un segnale chiaro, ogni azione del giocatore ha un impegno. Il ritmo sta a metà tra la caccia pesante e l'action veloce, con colpi che pesano ma senza animazioni lunghissime. Le creature non muoiono mai: si combatte per far cadere la loro *Resolve*, la volontà di opporsi, finché la formula le riporta sulla pagina.
 
 ### Controlli (gamepad, con equivalenti su tastiera e mouse)
@@ -211,7 +213,7 @@ La **fionda** è sempre con sé, in aggiunta alle due armi da mischia: colpisce 
 
 | Difesa | Costo | Uso | Ricompensa |
 | --- | --- | --- | --- |
-| Schivata | 20 stamina; finestra di invulnerabilità di 0,25 s | Uscire dalla traiettoria, riposizionarsi | Una schivata all'ultimo istante (*close dodge*) dà Flow |
+| Schivata | Passo (con lock-on) 15 stamina e 0,2 s di invulnerabilità; capriola 20 e 0,25 s | Uscire dalla traiettoria, riposizionarsi | Una schivata all'ultimo istante (*close dodge*) dà Flow |
 | Guardia | Stamina a ogni colpo parato; i colpi pesanti la spezzano | Assorbire attacchi rapidi quando non si può scappare | Nessuna |
 | Parata | Finestra di 0,2 s all'inizio della guardia, allargabile nelle opzioni | Rispondere a un attacco letto bene | Grande danno alla postura della creatura, più Flow |
 
@@ -431,6 +433,8 @@ Le idee per i Warden diversi da Tarantasio sono da verificare con le schede del 
 Il gioco non ha livelli né punti esperienza. Il protagonista cresce in quattro modi, tutti visibili nel mondo o nel libro: più Passage, forme migliori dei Passage, equipaggiamento migliore, più vita e stamina dai Warden. Così il pilastro *Know before you hunt* regge: nessuna creatura diventa facile solo perché il giocatore ha passato ore a combattere altrove.
 
 ### I quattro assi di crescita
+
+Dal 22/12/2026 c'è un quinto asse, l'albero delle abilità senza livelli (D-057): vedi [piano-inventario-abilita-collezionabili.md](piano-inventario-abilita-collezionabili.md) §3.
 
 | Asse | Cosa cresce | Da dove viene | Quanto pesa |
 | --- | --- | --- | --- |
