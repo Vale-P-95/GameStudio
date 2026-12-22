@@ -311,6 +311,7 @@ static func stone_material(stone: Dictionary) -> ShaderMaterial:
 	paint.shader = STONE_SHADER
 	for key: String in stone:
 		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+	paint.set_shader_parameter("moss", 1.0 if stone.has("moss") else 0.0)
 	return paint
 
 
