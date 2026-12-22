@@ -146,7 +146,7 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · ostile · grande*
 
-**Misure.** Altezza e ingombro: 2 m al garrese, 5,75 m di lunghezza con la coda. Peso: 1,8 t.
+**Misure.** Altezza e ingombro: 1,36 m con le spine, 3,5 m di lunghezza con la coda. Peso: 450 kg.
 
 **Descrizione.** L’hodag è una bestia feroce delle paludi boscose. Fa parte delle creature terribili dei racconti dei taglialegna. Oggi è il simbolo di una città di legnaioli.
 
@@ -366,7 +366,7 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · ostile · enorme*
 
-**Misure.** Altezza e ingombro: 7,5 m al garrese, 28 m dal muso alla coda. Peso: 40 t.
+**Misure.** Altezza e ingombro: 5,3 m con la testa alzata, 18 m dal muso alla coda. Peso: 11 t.
 
 **Descrizione.** Il Tarantasio è il drago di un grande lago paludoso. Questo lago copriva un’ampia pianura. Il drago dominava le sue acque.
 

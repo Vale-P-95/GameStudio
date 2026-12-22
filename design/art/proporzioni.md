@@ -29,14 +29,16 @@ Richiesta di Valerio (22/12/2026): le fisicità di creature e personaggi devono 
 | Kelpie | 1,2 | 1,6 m al garrese |
 | Altri modelli di `assets/art/creatures/` | 1 | già coerenti con la scheda |
 
-## Differenze lasciate aperte
+## Hodag e Tarantasio: vale la taglia del gioco
 
-Hodag e Tarantasio nel gioco sono più piccoli della scheda, perché collisioni, attacchi e arene sono tarati su queste misure:
+Scelta di Valerio (22/12/2026): restano come nel gioco, perché collisioni, attacchi e arene sono tarati su queste misure. Bestiario e scheda di dettaglio sono allineati.
 
-| Creatura | Nel gioco | Scheda e bestiario |
+| Creatura | Misure | Scala del nodo |
 | --- | --- | --- |
-| Hodag | 1,36 m con le spine, 3,5 m di lunghezza (scala 0,555) | 2 m al garrese, 5,75 m con la coda (scala 1) |
-| Tarantasio | 18 m di lunghezza (scala 0,65) | 28 m (scala 1) |
+| Hodag | 1,36 m con le spine, 3,5 m di lunghezza | 0,555 |
+| Tarantasio | 5,3 m con la testa alzata, 18 m di lunghezza | 0,65 |
+
+I prompt di concept in `stillmere.md` citano ancora le misure più grandi: descrivono le immagini già generate.
 
 ## Tavole
 
