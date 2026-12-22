@@ -16,6 +16,12 @@ const VIEWS := {
 	"margine_del_cielo": [Vector3(462, 5, -205), Vector3(488, 2, -262), 65.0, "plains_edge"],
 	"casa_torre": [Vector3(-392, 5, -330), Vector3(-436, 8, -388), 62.0, "plains_noon"],
 	"torrente_secco": [Vector3(212, 4, 10), Vector3(204, 0, -40), 68.0, "plains_noon"],
+	"albero_vicino": [Vector3(-44, 1.7, 254), Vector3(-35.5, 3, 247), 65.0, "plains_morning"],
+	"boschetto": [Vector3(-38, 2, 392), Vector3(-62, 4, 371), 65.0, "plains_noon"],
+	"terreno_vicino": [Vector3(-6, 1.5, 470), Vector3(-10, 0, 464), 65.0, "plains_morning"],
+	"edificio_vicino": [Vector3(-50, 1.7, 286), Vector3(-59, 1.8, 273.4), 65.0, "plains_morning"],
+	"pozzo_e_carro": [Vector3(-46, 1.7, 304), Vector3(-51, 0.8, 296), 60.0, "plains_morning"],
+	"brughiera": [Vector3(-372, 1.8, -300), Vector3(-430, 9, -380), 65.0, "plains_noon"],
 	"panorama": [Vector3(140, 70, 420), Vector3(-160, 0, 120), 60.0, "plains_morning"],
 }
 

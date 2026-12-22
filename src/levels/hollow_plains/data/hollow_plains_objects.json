@@ -41,6 +41,6 @@
   "thorn_tree": {"shape": "", "size": [0.7, 3.5, 0.7], "collide": "box", "visible_to": 900, "shadow": true, "model": "res://assets/art/3d/environments/hollow_plains/hollow_plains_thorn_tree/hollow_plains_thorn_tree_LOD1.glb"},
   "tree_green": {"shape": "", "size": [0.8, 5.0, 0.8], "collide": "box", "visible_to": 1100, "shadow": true, "model": "res://assets/art/3d/environments/stillmere/stillmere_alder_a/stillmere_alder_a_LOD1.glb", "tint": "#F2E6A8"},
   "tree_gold": {"shape": "", "size": [0.8, 5.0, 0.8], "collide": "box", "visible_to": 1100, "shadow": true, "model": "res://assets/art/3d/environments/stillmere/stillmere_alder_a/stillmere_alder_a_LOD1.glb", "tint": "#FFC070"},
-  "boulder": {"shape": "", "size": [1.4, 0.9, 1.4], "collide": "box", "visible_to": 400, "shadow": true, "model": "res://assets/art/3d/environments/cedar_deep/cedar_deep_boulders/cedar_deep_boulders_LOD2.glb", "tint": "#E8D2BC", "brighten": 2.2}
+  "boulder": {"shape": "", "size": [1.4, 0.9, 1.4], "collide": "box", "visible_to": 400, "shadow": true, "model": "res://assets/art/3d/environments/cedar_deep/cedar_deep_boulders/cedar_deep_boulders_LOD2.glb", "tint": "#F6CCBC", "brighten": 1.6}
  }
 }
