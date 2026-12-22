@@ -9,6 +9,10 @@ extends Node
 
 signal hour_changed(hour: int)
 
+## Hours when the sun crosses the horizon: late, so the sunset keys still have raking light.
+const SUNRISE := 6.0
+const SUNSET := 19.0
+
 ## Real minutes of a full game day. 0 stops the clock.
 @export var day_minutes := 24.0
 ## Seconds between two updates of the sky and light values.
@@ -106,6 +110,7 @@ func apply() -> void:
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
 	_apply_effects(values)
+	_light_rooms(sun)
 	_apply_weather_light(
 		env, shaft_strength(time_of_day), float(values.get("cloud_coverage", 0.45))
 	)
@@ -119,25 +124,26 @@ func apply() -> void:
 ## so the change between the two never pops; the light never goes under 6 degrees, which
 ## keeps the shadows stable.
 static func light_at(hour: float, noon_degrees: float) -> Dictionary:
-	var day := hour >= 6.0 and hour < 18.0
-	var d := fposmod(hour - (6.0 if day else 18.0), 24.0) / 12.0
+	var day := hour >= SUNRISE and hour < SUNSET
+	var length := SUNSET - SUNRISE if day else 24.0 - (SUNSET - SUNRISE)
+	var d := fposmod(hour - (SUNRISE if day else SUNSET), 24.0) / length
 	var height := sin(PI * d)
 	var elevation := maxf(deg_to_rad(noon_degrees) * height, deg_to_rad(11.0))
 	var azimuth := PI * d
 	var flat := Vector3(cos(azimuth), 0.0, 0.35 + sin(azimuth) * 0.65).normalized()
 	var to_light := flat * cos(elevation) + Vector3.UP * sin(elevation)
-	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, 0.2, height)}
+	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, 0.06, height)}
 
 
 ## 0 by day, 1 at night, with dusk and dawn in between.
 static func night_amount(hour: float) -> float:
 	var h := fposmod(hour, 24.0)
-	return 1.0 - smoothstep(5.0, 6.8, h) + smoothstep(18.6, 20.4, h)
+	return 1.0 - smoothstep(5.0, 6.8, h) + smoothstep(19.2, 20.8, h)
 
 
 ## Shafts of light need a high sun: none at night, faint around sunrise and sunset.
 static func shaft_strength(hour: float) -> float:
-	var height := sin(PI * (fposmod(hour, 24.0) - 6.0) / 12.0)
+	var height := sin(PI * (fposmod(hour, 24.0) - SUNRISE) / (SUNSET - SUNRISE))
 	return smoothstep(0.1, 0.8, height)
 
 
@@ -243,6 +249,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 		"ambient_color": (values["ambient_color"] as Color).to_html(false),
 		"fog_color": (values["fog_color"] as Color).to_html(false),
 		"cloud_coverage": values.get("cloud_coverage", 0.5),
+		"horizon_curve": values.get("horizon_curve", 0.7),
 	}
 	for key: String in ["sky_top", "sky_horizon", "cloud_light"]:
 		if values.has(key):
@@ -261,6 +268,19 @@ func _god_rays(env: Environment, sun: DirectionalLight3D) -> void:
 	sun.light_volumetric_fog_energy = 2.5
 
 
+## The windows of the interiors follow the hour: the sun by day, a faint blue by night.
+func _light_rooms(sun: DirectionalLight3D) -> void:
+	var visits: Variant = _world.get("visits")
+	if not visits is InteriorVisits:
+		return
+	var night := night_amount(time_of_day)
+	var color := sun.light_color.lerp(Color(0.45, 0.55, 0.85), night)
+	var strength := lerpf(0.35 + 0.65 * shaft_strength(time_of_day), 0.08, night)
+	for room: Node in (visits as Node).get_children():
+		if room is InteriorRoom:
+			(room as InteriorRoom).set_daylight(color, strength)
+
+
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
 func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
 	if _clouds != null:
@@ -273,7 +293,7 @@ func _apply_weather_light(env: Environment, sun_height: float, coverage: float) 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
 func _apply_effects(values: Dictionary) -> void:
 	if _shafts != null:
-		_shafts.set_shader_parameter("intensity", 0.16 * shaft_strength(time_of_day))
+		_shafts.set_shader_parameter("intensity", 0.34 * shaft_strength(time_of_day))
 	if _mist != null:
 		var fog: Color = values["fog_color"]
 		_mist.set_shader_parameter("mist_color", fog.lightened(0.12))

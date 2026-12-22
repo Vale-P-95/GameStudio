@@ -206,6 +206,9 @@ msgstr "Danno subito"
 msgid "UI.ASSIST.SPEED"
 msgstr "Velocità del gioco"
 
+msgid "UI.ASSIST.SHAKE"
+msgstr "Scossa della visuale"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Segna gli attacchi fuori dallo schermo"
 
@@ -400,3 +403,321 @@ msgstr "Mortaio"
 
 msgid "UI.PROP.QUILL"
 msgstr "Penna d'oca"
+
+msgctxt "dialogue"
+msgid "Woodcutter"
+msgstr "Boscaiolo"
+
+msgctxt "dialogue"
+msgid "Herder"
+msgstr "Pastore"
+
+msgctxt "dialogue"
+msgid "Woman at the racks"
+msgstr "Donna ai graticci"
+
+msgctxt "dialogue"
+msgid "Cobbler"
+msgstr "Ciabattino"
+
+msgctxt "dialogue"
+msgid "Three stumps in the cut woods, gouged twice, both at the same height."
+msgstr "Tre ceppi nel bosco tagliato, incisi due volte, tutti alla stessa altezza."
+
+msgctxt "dialogue"
+msgid "Keep downwind of its lair. You will smell it before you see it."
+msgstr "Stai sottovento alla tana. Lo sentirai col naso prima di vederlo."
+
+msgctxt "dialogue"
+msgid "It bellows from the clearing. It never comes out to where we can see."
+msgstr "Muggisce dalla radura. Non esce mai dove possiamo vederlo."
+
+msgctxt "dialogue"
+msgid "There is a stone by the ford with old peelings and a broken basket."
+msgstr "Al guado c’è un sasso con bucce vecchie e un cesto rotto."
+
+msgctxt "dialogue"
+msgid "The post on the bank says BOW FIRST. It was there before the village."
+msgstr "Sul palo alla riva c’è scritto PRIMA L’INCHINO. Era lì prima del villaggio."
+
+msgctxt "dialogue"
+msgid "Watch from the flat stone on the north bank at dusk, and stay low."
+msgstr "Guarda dal sasso piatto sulla sponda nord, al tramonto, e resta basso."
+
+msgctxt "dialogue"
+msgid "You can see it from the shrine spit, lying long among the reeds."
+msgstr "Dalla lingua del sacello si vede, disteso lungo tra le canne."
+
+msgctxt "dialogue"
+msgid "Where the reeds have turned yellow, do not breathe deep."
+msgstr "Dove le canne sono ingiallite, non respirare a fondo."
+
+msgctxt "dialogue"
+msgid "When it moves, every bird on the lake gets up at once."
+msgstr "Quando si muove, tutti gli uccelli del lago si alzano insieme."
+
+msgctxt "dialogue"
+msgid "Nothing left to hunt. Tonight we talk of fish and weather."
+msgstr "Non c’è più niente da cacciare. Stasera si parla di pesci e di tempo."
+
+msgctxt "dialogue"
+msgid "Done. {{Cobbler.ready_name()}}, and not a stitch loose."
+msgstr "Fatto. {{Cobbler.ready_name()}}, e nemmeno un punto lento."
+
+msgctxt "dialogue"
+msgid "Not yet. Bring a creature home first."
+msgstr "Non ancora. Prima riporta a casa una creatura."
+
+msgctxt "dialogue"
+msgid "One piece at a time. Come back after your next hunt."
+msgstr "Un pezzo alla volta. Torna dopo la prossima caccia."
+
+msgctxt "dialogue"
+msgid "Leather wrap"
+msgstr "Fasciatura di cuoio"
+
+msgctxt "dialogue"
+msgid "Glue and rope"
+msgstr "Colla e corda"
+
+msgctxt "dialogue"
+msgid "Bundle of reeds"
+msgstr "Fascio di canne"
+
+msgctxt "dialogue"
+msgid "Not today"
+msgstr "Oggi no"
+
+msgctxt "dialogue"
+msgid "Leather wrap it is."
+msgstr "Vada per il cuoio."
+
+msgctxt "dialogue"
+msgid "Glue and rope it is."
+msgstr "Vada per colla e corda."
+
+msgctxt "dialogue"
+msgid "Reeds it is."
+msgstr "Vada per le canne."
+
+msgid "Sit at the table"
+msgstr "Siediti a tavola"
+
+msgid "The little hammer"
+msgstr "Il martelletto"
+
+msgid "Notebook"
+msgstr "Taccuino"
+
+msgid "Pages"
+msgstr "Pagine"
+
+msgid "As found:"
+msgstr "Come trovata:"
+
+msgid "Only the name."
+msgstr "Solo il nome."
+
+msgid "Heard, not yet written:"
+msgstr "Sentito dire, non ancora scritto:"
+
+msgid "Links waiting: %d of %d"
+msgstr "Legami in attesa: %d di %d"
+
+msgid "No notes yet. Watch, listen, follow the signs."
+msgstr "Ancora nessun appunto. Guarda, ascolta, segui i segni."
+
+msgid "What it looks like"
+msgstr "Che aspetto ha"
+
+msgid "Where it lives"
+msgstr "Dove vive"
+
+msgid "What it does"
+msgstr "Che cosa fa"
+
+msgid "What it fears or respects"
+msgstr "Che cosa teme o rispetta"
+
+msgid "Its tale"
+msgstr "Il suo racconto"
+
+msgid "Hodag"
+msgstr "Hodag"
+
+msgid "Kappa"
+msgstr "Kappa"
+
+msgid "Tarantasio"
+msgstr "Tarantasio"
+
+msgid "Savage."
+msgstr "Feroce."
+
+msgid "Drowns."
+msgstr "Annega."
+
+msgid "Devours. Fouls the air. Kill."
+msgstr "Divora. Ammorba l’aria. Uccidere."
+
+msgid "Horned, with a row of spines down its back."
+msgstr "Cornuto, con una fila di spine lungo la schiena."
+
+msgid "A sickening smell goes before it."
+msgstr "Un puzzo da voltastomaco lo precede."
+
+msgid "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+msgstr "Si nasconde tra palude e boschi tagliati. Muggisce, ma sta alla larga da chi abbatte gli alberi."
+
+msgid "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true."
+msgstr "Una bestia della palude boscosa, con corna e spine, puzzolente e rumorosa. Si nasconde vicino ai boschi tagliati e spaventa i boscaioli senza mai avvicinarsi. Un mercante di legname giurò di averne preso uno e lo mostrò alla fiera, dietro una tenda, dove si muoveva e muggiva, e molti pagarono per guardare. Poi ammise che era un trucco. Ormai non importava a nessuno: lo hodag era stato raccontato troppe volte per smettere di essere vero."
+
+msgid "Hodag: lumberjack folklore of northern Wisconsin, made famous by Eugene Shepard's staged capture near Rhinelander (1893-1896), later admitted to be a hoax."
+msgstr "Hodag: folclore dei boscaioli del Wisconsin settentrionale, reso celebre dalla finta cattura di Eugene Shepard presso Rhinelander (1893-1896), poi ammessa come burla."
+
+msgid "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head."
+msgstr "Grande come un bambino. Verde, col becco, le mani palmate, un guscio sulla schiena e un piatto d’acqua sul capo."
+
+msgid "Bow to it and it must bow back. The dish empties and its strength goes."
+msgstr "Inchinati e dovrà ricambiare. Il piatto si vuota e la forza lo lascia."
+
+msgid "Fond of cucumbers, and of wrestling."
+msgstr "Ghiotto di cetrioli, e amante della lotta."
+
+msgid "A spirit of rivers, ponds and fords. Once it was a killer: it drowned people and dragged horses and oxen under. Now it is more mischief than malice. A farmer saw one hauling his horse into the river. The horse hauled the kappa to the stable instead, and the farmer tore off its arm. The kappa wept and begged for it. In return it swore to do no more harm and gave him the recipe for a medicine. People still leave cucumbers in the stream."
+msgstr "Uno spirito di fiumi, stagni e guadi. Un tempo uccideva: annegava le persone e trascinava sotto cavalli e buoi. Ora è più dispettoso che cattivo. Un contadino ne vide uno tirargli il cavallo nel fiume. Fu il cavallo a trascinare il kappa fino alla stalla, e il contadino gli strappò un braccio. Il kappa pianse e lo implorò. In cambio giurò di non fare più del male e gli diede la ricetta di una medicina. La gente lascia ancora cetrioli nella corrente."
+
+msgid "Kappa: river spirit of Japanese folklore. The bow, the water dish, the cucumbers and the bone-setting medicine recipe come from Edo-period tales."
+msgstr "Kappa: spirito fluviale del folclore giapponese. L’inchino, il piatto d’acqua, i cetrioli e la medicina per le ossa vengono da racconti del periodo Edo."
+
+msgid "A great water serpent. It lies in the shallows, among the reeds."
+msgstr "Un grande serpente d’acqua. Sta nei bassi fondali, tra le canne."
+
+msgid "Its breath brings fever. The reeds yellow where it has breathed."
+msgstr "Il suo fiato porta la febbre. Le canne ingialliscono dove ha soffiato."
+
+msgid "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground."
+msgstr "Teme chi prosciuga la palude. Qualcuno lo fermò una volta, e dopo il lago sprofondò nella terra."
+
+msgid "The boatmen"
+msgstr "I barcaioli"
+
+msgid "Gran"
+msgstr "La nonna"
+
+msgid "For centuries the dragon held the lake and the land around it. A knight came for glory and killed it, and his house has carried a serpent on its crest ever since. After, the lake sank away, and great bones are still shown in a shrine."
+msgstr "Per secoli il drago tenne il lago e la terra intorno. Un cavaliere venne per la gloria e lo uccise, e da allora la sua casa porta un serpente nello stemma. Poi il lago si ritirò, e in un santuario si mostrano ancora grandi ossa."
+
+msgid "For centuries the dragon held the lake and the land around it. A holy man came down to help the boatmen and stopped it. After, the lake sank away, and great bones are still shown in a shrine."
+msgstr "Per secoli il drago tenne il lago e la terra intorno. Un sant’uomo scese ad aiutare i barcaioli e lo fermò. Poi il lago si ritirò, e in un santuario si mostrano ancora grandi ossa."
+
+msgid "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
+msgstr "Tarantasio: drago del lago Gerundo nella leggenda lombarda, il cui fiato portava la febbre; legato al biscione dei Visconti e a san Cristoforo. Il lago fu prosciugato nel corso del Medioevo."
+
+msgid "UI.CONTROLS.TITLE"
+msgstr "Comandi"
+
+msgid "UI.CONTROLS.NOTE"
+msgstr "Scegli una casella, poi premi il nuovo tasto. Esc lascia com'era. Se è già in uso, i due si scambiano."
+
+msgid "UI.CONTROLS.PRESS"
+msgstr "Premi…"
+
+msgid "UI.CONTROLS.KEYBOARD"
+msgstr "Tastiera"
+
+msgid "UI.CONTROLS.PAD"
+msgstr "Controller"
+
+msgid "UI.CONTROLS.RESET"
+msgstr "Ripristina"
+
+msgid "UI.CONTROLS.CLOSE"
+msgstr "Chiudi"
+
+msgid "UI.CONTROLS.MOVE_FORWARD"
+msgstr "Avanti"
+
+msgid "UI.CONTROLS.MOVE_BACK"
+msgstr "Indietro"
+
+msgid "UI.CONTROLS.MOVE_LEFT"
+msgstr "Sinistra"
+
+msgid "UI.CONTROLS.MOVE_RIGHT"
+msgstr "Destra"
+
+msgid "UI.CONTROLS.JUMP"
+msgstr "Salta"
+
+msgid "UI.CONTROLS.DODGE_SPRINT"
+msgstr "Schiva / corri (pad)"
+
+msgid "UI.CONTROLS.WALK_TOGGLE"
+msgstr "Cammina"
+
+msgid "UI.CONTROLS.ATTACK_LIGHT"
+msgstr "Colpo leggero"
+
+msgid "UI.CONTROLS.ATTACK_HEAVY"
+msgstr "Colpo pesante"
+
+msgid "UI.CONTROLS.BLOCK"
+msgstr "Guardia"
+
+msgid "UI.CONTROLS.LOCK_ON"
+msgstr "Aggancia"
+
+msgid "UI.CONTROLS.LOCK_TARGET_PREV"
+msgstr "Bersaglio precedente"
+
+msgid "UI.CONTROLS.LOCK_TARGET_NEXT"
+msgstr "Bersaglio successivo"
+
+msgid "UI.CONTROLS.BOW"
+msgstr "Arco"
+
+msgid "UI.CONTROLS.SLING"
+msgstr "Fionda"
+
+msgid "UI.CONTROLS.SWITCH_WEAPON"
+msgstr "Cambia arma"
+
+msgid "UI.CONTROLS.TOOL_1"
+msgstr "Attrezzo 1"
+
+msgid "UI.CONTROLS.TOOL_2"
+msgstr "Attrezzo 2"
+
+msgid "UI.CONTROLS.TOOL_3"
+msgstr "Attrezzo 3"
+
+msgid "UI.CONTROLS.TOOL_4"
+msgstr "Attrezzo 4"
+
+msgid "UI.CONTROLS.INTERACT"
+msgstr "Interagisci"
+
+msgid "UI.CONTROLS.PASSAGE"
+msgstr "Passaggio"
+
+msgid "UI.CONTROLS.BESTIARY"
+msgstr "Libro"
+
+msgid "UI.BESTIARY.CONTROLS"
+msgstr "Comandi"
+
+msgid "UI.CONTROLS.DODGE"
+msgstr "Schiva"
+
+msgid "UI.CONTROLS.SPRINT"
+msgstr "Corri"
+
+msgid "KEY.MOUSE_4"
+msgstr "Rotella su"
+
+msgid "KEY.MOUSE_5"
+msgstr "Rotella giù"
+
+msgid "UI.CONTROLS.SLING_AMMO"
+msgstr "Cambia munizione"

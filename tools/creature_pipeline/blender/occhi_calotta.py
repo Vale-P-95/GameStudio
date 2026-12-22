@@ -3,7 +3,7 @@
 Il contorno segue il taglio delle palpebre della base (mandorla con angoli stretti), la calotta e' un paraboloide adattato alla superficie
 sotto e il bordo rientra nella pelle, quindi l'occhio e' pulito anche dove la texture della base e' sgranata. Stessi oggetti per i tre LOD.
 Uso: blender -b <id>.blend --python occhi_calotta.py -- <id> occhi.json textures/T_<Id>_Occhi.png [salva.blend]
-occhi.json: {"nome", "lato" (metri della tavoletta), "colori": {bianco, iride, bordo, pupilla, palpebra}, "occhi": [{"c": [x, z], "a", "su", "giu",
+occhi.json: {"nome", "maglia" (spicchi e anelli della calotta, predefinito [64, 14]), "colori": {bianco, iride, bordo, pupilla, palpebra}, "occhi": [{"c": [x, z], "a", "su", "giu",
 "gira" (gradi), "iride": [dx, dz, raggio], "pupilla": [rx, rz], "az" (gradi, direzione di vista; 0 = davanti), "alza" (sporgenza, frazioni di a), "campo" (parte del contorno usata per adattare la curva), "soglia" (metri: dove la pelle sta piu' indietro di cosi' la calotta rientra), "rima": 0-1,
 "specchia": true = calotta speculare a quella dell'occhio prima}]}
 """
@@ -33,7 +33,7 @@ for i, e in enumerate(E):
     print("OCCHIO", i, "coeff", f.round(4), "scarto", float(r[w].max()).__round__(5))
     f[3], f[5] = min(f[3], -.12 * a), min(f[5], -.12 * a)      # sempre convesso
     if e.get("specchia"): f = prima * np.array([1, -1, 1, 1, -1, 1]); print("  specchiato")
-    prima = f.copy(); AN, GI = 64, 14; vs, fs = [], []; alz = e.get("alza", .035) * a
+    prima = f.copy(); AN, GI = cfg.get("maglia", [64, 14]); vs, fs = [], []; alz = e.get("alza", .035) * a
     for j in range(GI + 1):
         k = math.sin(j / GI * math.pi / 2) if j else 0
         for u in np.linspace(0, 2 * math.pi, AN, endpoint=False) if j else [0]:

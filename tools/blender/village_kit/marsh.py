@@ -332,7 +332,7 @@ def marsh_traps(R):
     cord(mb, [Vector((.2+.35*math.cos(a)*(1+.1*a), -.35+.25*math.sin(a), .03)) for a in (i*.6 for i in range(14))], .025); reeds(mb, R, [(-.9, -.2), (1.3, -.3), (.4, .7)], .9)
     return mb, [((-.45, -.45, 0), (.45, .45, .75)), ((.6, -.1, 0), (1.3, .6, .6)), ((-1.1, .1, 0), (-.4, .8, .5))]
 TAR = '#4A4243'
-def tar_hull(mb, R, L, B, k, g, n=8, hole=None, col=TAR):
+def tar_hull(mb, R, L, B, k, g, n=8, hole=None, col=TAR, posts=True, cols=None, rim=1.):
     """Scafo nero di pece a fasciame sovrapposto: ogni corso copre quello sotto con un labbro. hole(x, y, z) toglie i corsi dove c'e' un'apertura. Restituisce f(u, v) come hull."""
     def f(u, v): t = 2*u-1; a = math.pi*(1+v); c, s_ = math.cos(a), math.sin(a); return Vector((L*t, B(t)*(1 if c > 0 else -1)*abs(c)**.75, g(t)-(g(t)-k(t))*abs(s_)**.85))
     out = lambda u, v, d: (lambda p, q: p+(p-q).normalized()*d)(f(u, v), Vector((L*(2*u-1), 0, g(2*u-1)+.3)))
@@ -345,11 +345,11 @@ def tar_hull(mb, R, L, B, k, g, n=8, hole=None, col=TAR):
                 if hole and hole(m.x, m.y, m.z): continue
                 j0, j1 = (.012*math.sin(e*31+q*2.3) for e in (u0, u1)); P4 = [out(u0, va, .125+j0), out(u1, va, .125+j1), out(u1, vb, .012+j1), out(u0, vb, .012+j0)]; lo = [out(u0, va, -.02), out(u1, va, -.02)]
                 U = [uv(W_PAINT[1], tri_wave(w0+e*3.2), h) for e, h in ((u0, .1), (u1, .1), (u1, .9), (u0, .9))]; F_ = [(0, 1, 2, 3), (4, 5, 1, 0)]; F_ = F_ if not sg else [z[::-1] for z in F_]
-                with tint(mb, col): mb.add(P4+lo, [z[::-1] for z in F_] if False else F_, U+U[:2], [1.0*sh, 1.0*sh, .78*sh, .78*sh, .22, .22], smooth=False)
+                with tint(mb, cols[q % len(cols)] if cols else col): mb.add(P4+lo, [z[::-1] for z in F_] if False else F_, U+U[:2], [1.0*sh, 1.0*sh, .78*sh, .78*sh, .22, .22], smooth=False)
     with tint(mb, col):
-        for v in (.0, 1.): P_ = [f(.01+.98*i/L3(16, 10, 6), v)+Vector((0, 0, .02)) for i in range(L3(17, 11, 7))]; [log(mb, R, p, q, .12, .12, wob=.05, seg=1, ends=(0, 0)) for p, q in zip(P_, P_[1:])]
-        P_ = [f(.005+.99*i/L3(18, 11, 7), .5)-Vector((0, 0, .05)) for i in range(L3(19, 12, 8))]; [log(mb, R, p, q, .13, wob=.05, seg=1, ends=(0, 0)) for p, q in zip(P_, P_[1:])]
-        for sg in (0, 1):                                                                          # dritti di prua e di poppa: seguono la chiglia e salgono oltre il bordo
+        for v in (.0, 1.): P_ = [f(.01+.98*i/L3(16, 10, 6), v)+Vector((0, 0, .02)) for i in range(L3(17, 11, 7))]; [log(mb, R, p, q+(q-p)*(.12 if rim < 1 else 0), .12*rim, .12*rim, wob=.05*rim, seg=1, ends=(0, 0)) for p, q in zip(P_, P_[1:])]
+        P_ = [f(.005+.99*i/L3(18, 11, 7), .5)-Vector((0, 0, .05)) for i in range(L3(19, 12, 8))]; [log(mb, R, p, q, .13*rim, wob=.05*rim, seg=1, ends=(0, 0)) for p, q in zip(P_, P_[1:])]
+        for sg in ((0, 1) if posts else ()):                                                       # dritti di prua e di poppa: seguono la chiglia e salgono oltre il bordo
             e = lambda q: abs(sg-q); P_ = [f(e(q), .5)-Vector((0, 0, .04)) for q in (.12, .06, .02, .002)]; d = (1 if sg else -1); t_ = f(e(.001), 0); P_ += [Vector((d*(L+.10), 0, t_.z-.05)), Vector((d*(L+(.20 if sg else .34)), 0, t_.z+(.65 if sg else .95)))]; W_ = (.13, .16, .18, .19, .18, .13); [log(mb, R, p, q, a, b, wob=.04, seg=1, ends=(0, 1)) for p, q, a, b in zip(P_, P_[1:], W_, W_[1:])]
             wrap(mb, d*(L+.12), 0, t_.z+.02, .21, 4)
     return f

@@ -5,7 +5,7 @@ Tutti usano l'atlante di questa cartella (legni, pietre e intonaco quasi bianchi
 [`hp_house_kit`](../hp_house_kit/README.md): forme e colori cambiano, i materiali restano gli stessi, così il villaggio resta coordinato.
 Regole d'uso (superfici, contorno, ombra dal solo LOD2, cambio LOD) uguali a quelle di `hp_house_kit`.
 
-Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `stillmere`, `forest_*` in `cedar_deep`, `mountain_*` in `eight_vales`, `coast_*` in `narrows`. Puntano agli atlanti di `hollow_plains`: non spostarli da soli.
+Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `stillmere`, `forest_*` in `cedar_deep`, `mountain_*` in `eight_vales`, `coast_*` in `narrows`, `hold_*` in `scrivenhold`. Puntano agli atlanti di `hollow_plains`: non spostarli da soli.
 
 ## Porte, botole e parti mobili
 
@@ -20,7 +20,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | File | Tavola | L x P x H (m) | LOD0 / 1 / 2 | Porte |
 |---|---|---|---|---|
 | `shop_bakery` | 1 forno | 7,7 x 7,5 x 6,1 | 34.709 / 12.834 / 6.236 | 1 |
-| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 38.927 / 15.008 / 7.607 | - |
+| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 47.806 / 15.910 / 7.695 | - |
 | `shop_dyer` | 3 tintoria | 7,6 x 6,2 x 8,1 | 43.737 / 10.500 / 4.981 | 1 |
 | `shop_potter` | 4 vasaio | 8,5 x 7,5 x 5,1 | 47.352 / 15.888 / 5.952 | 3 |
 | `shop_herbalist` | 5 erborista | 7,2 x 6,5 x 6,0 | 70.182 / 14.145 / 6.158 | 1 |
@@ -32,7 +32,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `house_tower` | 11 casa torre | 6,5 x 5,5 x 10,5 | 57.910 / 20.036 / 10.261 | 2 |
 | `house_aframe` | 12 casa a capanna | 6,8 x 6,8 x 8,2 | 24.666 / 7.240 / 3.211 | 1 |
 | `house_courtyard` | 13 casa a corte | 8,7 x 8,6 x 5,0 | 54.682 / 11.550 / 4.469 | 1 |
-| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 48.392 / 18.491 / 9.064 | 1 |
+| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 51.694 / 20.885 / 10.162 | 1 |
 | `house_stepped` | 15 casa a gradoni | 7,8 x 6,8 x 7,5 | 32.652 / 9.102 / 3.875 | 3 |
 | `house_wavy` | 16 casa dal tetto a onda | 10,1 x 7,4 x 4,7 | 48.286 / 12.187 / 5.945 | 1 |
 | `windmill_stone` | 17 mulino di pietra | 6,2 x 6,2 x 8,7 | 26.664 / 9.569 / 4.851 | 2 |
@@ -47,13 +47,13 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `ruined_tower` | 24 torre in rovina | 6,7 x 6,6 x 9,9 | 74.477 / 22.582 / 8.897 | - |
 | `marsh_stilt_hut` | 25 capanna su palafitte | 7,8 x 9,6 x 10,0 | 27.192 / 6.629 / 2.644 | 1 |
 | `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,7 | 34.165 / 9.286 / 3.293 | 1 |
-| `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 27.657 / 7.493 / 3.391 | 1 |
+| `forest_loggers_house` | 27 casa dei taglialegna | 10,2 x 9,0 x 5,3 | 69.854 / 19.011 / 5.770 | 1 |
 | `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 68.513 / 11.936 / 4.546 | 1 |
-| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 76.770 / 19.102 / 9.544 | 2 |
-| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,6 x 7,5 | 37.195 / 11.505 / 5.910 | 2 |
+| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 89.752 / 22.470 / 10.374 | 2 |
+| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,7 x 8,3 | 42.280 / 12.855 / 6.232 | 2 |
 | `mountain_water_mill_wheel` |  | 3,3 x 0,9 x 1,6 | 5.003 / 1.105 / 817 | - |
-| `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 32.184 / 9.241 / 4.461 | 1 |
-| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 23.592 / 8.038 / 3.448 | 1 |
+| `coast_fishmonger` | 31 pescivendolo | 7,9 x 7,3 x 5,5 | 60.049 / 20.947 / 6.481 | 1 |
+| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,4 x 11,1 | 19.147 / 6.608 / 3.284 | 1 |
 | `stables` | 33 stalle e maniscalco | 12,0 x 6,2 x 4,9 | 45.606 / 11.495 / 5.514 | - |
 | `cooperage` | 34 birraio e bottaio | 10,7 x 9,3 x 6,5 | 51.924 / 21.083 / 11.295 | 2 |
 | `bell_tower` | 35 torre campanaria | 5,9 x 6,1 x 12,9 | 37.894 / 14.091 / 7.143 | 2 |
@@ -178,9 +178,14 @@ I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo.
 | `forest_log_bridge` | ponte: cedro abbattuto e spianato, luce 18 m, piano largo 2,4 m, corrimano di corda | 21,3 x 4,2 x 1,6 | 98.420 / 6.810 / 1.900 | - |
 | `forest_rope_bridge_18` | ponte di corda: luce 18 m, largo 1,4 m, freccia 1 m | 21,1 x 3,4 x 1,7 | 18.232 / 3.164 / 1.174 | - |
 | `forest_root_stairs` | scala di pietra e radici: larga 2 m, sale 2,5 m in 4 m; le rampe si mettono in fila | 3,8 x 4,9 x 3,6 | 22.258 / 3.548 / 1.222 | - |
-| `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 12,6 x 7,3 | 20.496 / 2.884 / 712 | - |
+| `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 13,3 x 7,3 | 24.056 / 3.332 / 864 | - |
 | `forest_trunk_ring` | passerella ad anello per tronchi di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi a +X e -X | 11,4 x 11,5 x 1,6 | 19.970 / 5.602 / 1.752 | - |
 | `forest_spiral_stair` | chiocciola attorno allo stesso tronco: sale 6 m in 120 gradi e arriva a +X | 7,4 x 5,0 x 7,1 | 7.888 / 2.172 / 1.131 | - |
+| `forest_trunk_ring_hatch` | come `forest_trunk_ring`, con botola fra 4 e 52 gradi da +X verso +Z per chi arriva dalla chiocciola | 11,6 x 11,6 x 1,6 | 21.324 / 5.574 / 1.787 | - |
+| `forest_rope_rail` | corrimano di corda, modulo di 3 m lungo X, paletto a X = 0 | 3,0 x 0,5 x 1,1 | 2.288 / 349 / 91 | - |
+| `forest_rope_rail_end` | paletto di testa: la corda arriva solo da -X; per l'altro capo si gira di 180 gradi | 1,9 x 0,6 x 1,2 | 2.426 / 309 / 67 | - |
+| `forest_lantern_post` | palo con lanterna di corno, luce a circa 1,9 m | 1,2 x 1,0 x 2,6 | 6.326 / 1.228 / 654 | - |
+| `forest_ledge_roots` | radici e muschio che pendono da un ciglio: origine sul bordo, roccia dietro, scende 2,4 m | 4,2 x 1,6 x 0,5 | 30.214 / 4.164 / 467 | - |
 | `forest_tool_shed` | tettoia degli attrezzi con segoni, accette e banco | 7,8 x 5,3 x 4,4 | 33.816 / 7.443 / 2.472 | - |
 | `forest_crane` | gru a mano con puleggia, rete e argano | 4,9 x 3,2 x 4,7 | 10.754 / 2.502 / 894 | - |
 | `forest_saw_trestle` | cavalletto con tronco e segone a due mani | 5,4 x 3,7 x 1,7 | 8.770 / 1.982 / 727 | - |
@@ -241,3 +246,207 @@ In `../../stillmere/`, script `marsh.py`, concept `05-stillmere-palafitte.jpg`. 
 | `marsh_reed_bed_b` | canneto piccolo | 3,3 x 2,9 x 2,4 | 2.030 / 336 / 46 | 0 |
 
 Confronto: `production/qa/evidence/environments/stillmere-palafitte-concept-2026-12-22.jpg`.
+
+## Borgo di montagna (Eight Vales)
+
+In `../../eight_vales/`, script `vales.py`, concept `06-eight-vales-borgo.jpg`. Tetti d'ardesia ricurvi con travi di colmo rialzate, chiazze di neve e muschio, lanterne rosse. Terrazze di 3 m: il ciglio del muro sta sulla linea del modulo e il terreno dietro parte circa 0,5 m più indietro, perché il muro è inclinato. Scale e muri nascono da `ruins.py` con la pietra più chiara (`in_stone`). Bottega del tè e mulino hanno gli stessi tetti; nomi e origini non cambiano.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `mountain_house_green` | casa col timpano a travi verdi, porta verde, tetto ricurvo | 6,2 x 6,3 x 5,4 | 33.955 / 8.252 / 3.486 | 1 |
+| `mountain_house_red` | casa bassa con porta rossa e tettoia laterale | 7,2 x 5,1 x 5,0 | 31.440 / 7.434 / 3.535 | 1 |
+| `mountain_bakery` | forno in intonaco rosso: due bocche accese, tenda a righe, banco del pane | 7,4 x 6,0 x 5,0 | 51.650 / 8.172 / 3.305 | 1 |
+| `mountain_corner_shop` | bottega d'angolo con due banchi, barili e tendine | 7,0 x 6,5 x 5,4 | 49.915 / 11.902 / 5.004 | 2 |
+| `mountain_teahouse` | casa da tè a due piani, legno verde e rosso, ballatoio, lanterne | 8,7 x 7,7 x 8,3 | 86.484 / 20.482 / 8.135 | 1 |
+| `mountain_pavilion` | padiglione ottagonale col tetto verde | 6,2 x 6,5 x 5,7 | 26.627 / 6.182 / 2.936 | 1 |
+| `mountain_gatehouse` | torretta di arrivo del ponte, porta a 0,9 m, scala di pietra | 4,8 x 5,4 x 4,5 | 24.400 / 6.930 / 2.940 | 1 |
+| `mountain_house_balcony` | casa alta col ballatoio | 7,5 x 5,5 x 7,1 | 48.404 / 11.606 / 5.560 | 2 |
+| `mountain_covered_bridge` | ponte coperto: modulo di 6 m lungo X, quota 0 al piano | 7,0 x 3,4 x 3,6 | 12.588 / 3.070 / 1.610 | - |
+| `mountain_bridge_pillar` | pila di pietra per il ponte: testa a -0,3 m, scende 5 m | 3,6 x 3,4 x 0,2 | 11.611 / 4.744 / 2.588 | - |
+| `mountain_bridge_arc` | ponticello ad arco, 5 m lungo X, sale 0,55 m | 6,4 x 2,4 x 1,4 | 4.222 / 1.100 / 684 | - |
+| `mountain_banners` | stendardi su corda tra due pali | 5,5 x 1,1 x 3,9 | 4.076 / 706 / 279 | - |
+| `mountain_retain_300_straight` | muro di sostegno chiaro 3 x 3 m | 3,7 x 1,7 x 3,5 | 10.235 / 1.600 / 462 | - |
+| `mountain_retain_300_b` | lo stesso, variante b | 3,7 x 1,8 x 3,4 | 5.251 / 1.322 / 353 | - |
+| `mountain_retain_300_c` | lo stesso, variante c | 3,6 x 1,8 x 3,5 | 12.089 / 1.768 / 502 | - |
+| `mountain_retain_300_half` | mezzo modulo, 1,5 m | 2,3 x 1,7 x 3,4 | 5.672 / 1.088 / 334 | - |
+| `mountain_retain_300_corner` | angolo | 2,4 x 2,4 x 3,4 | 9.490 / 2.042 / 742 | - |
+| `mountain_retain_300_end` | testata | 3,7 x 2,3 x 3,4 | 11.996 / 2.043 / 638 | - |
+| `mountain_retain_120_straight` | muretto 3 x 1,2 m | 3,9 x 1,6 x 1,6 | 6.381 / 1.152 / 349 | - |
+| `mountain_retain_120_b` | lo stesso, variante b | 3,6 x 1,6 x 1,6 | 3.579 / 922 / 270 | - |
+| `mountain_stairs` | scala consumata larga 2,6 m, sale 3,25 m | 4,9 x 8,4 x 3,7 | 11.943 / 2.929 / 1.493 | - |
+| `mountain_stairs_curve` | la stessa in curva di 35 gradi | 7,0 x 9,8 x 3,4 | 12.210 / 2.973 / 1.519 | - |
+| `mountain_stairs_curve_m` | la curva specchiata | 7,2 x 9,8 x 3,5 | 11.799 / 2.974 / 1.517 | - |
+| `mountain_paving_a` | lastricato 4 x 4 m, sporge 6 cm, bordo sfrangiato; si ruota di 90 gradi per variare; senza collisione, vale quella del terreno | 4,3 x 4,5 x 0,3 | 3.423 / 1.300 / 200 | - |
+| `mountain_paving_b` | lo stesso, variante b | 4,4 x 4,4 x 0,3 | 3.333 / 1.670 / 240 | - |
+| `mountain_irises` | ciuffo di iris viola, senza collisione | 0,8 x 0,9 x 0,9 | 3.234 / 302 / 80 | - |
+
+## Piazza e cortile dei mestieri
+
+Script `square.py`, concept `hollow-plains-insieme-piazza-mercato` e `hollow-plains-insieme-cortile-mestieri`. Nella stessa revisione: `shop_smithy` ha un focolare con arco di conci, mucchio di carboni accesi, cappa e pareti annerite; le fiamme non ci sono più, fuoco e luce si mettono nel punto locale (-1,35, 1,15, -0,85) di Godot. `house_bridge` ha la volta in conci e un lampione al centro del passaggio: fiamma nel punto (0, 2,2, 0), sotto restano 2 m liberi.
+
+| Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 |
+|---|---|---|---|
+| `well_roofed` | pozzo tondo con tettoia di scandole, verricello, secchio appeso e due a terra | 3,1 x 3,0 x 3,2 | 12.413 / 4.876 / 1.908 |
+| `trough_stone` | vasca di pietra con acqua, cannella su palo, due secchi; pelo dell'acqua a 0,6 m | 2,8 x 2,2 x 1,1 | 4.195 / 1.584 / 622 |
+| `garden_wall_250` | muro di cinta intonacato con zoccolo e copertina, 3 m lungo X, alto 2,5 m, spesso 0,4 | 3,7 x 1,6 x 2,5 | 5.177 / 1.650 / 810 |
+| `garden_wall_250_b` | lo stesso, variante b con edera sul davanti | 3,5 x 1,5 x 2,5 | 9.388 / 1.966 / 921 |
+| `garden_wall_250_c` | lo stesso, variante c | 3,5 x 1,4 x 2,5 | 5.424 / 2.040 / 1.029 |
+| `garden_wall_pillar` | pilastro 0,7 x 0,7 m, alto 2,9, per angoli, testate e cancelli | 1,7 x 1,7 x 3,0 | 4.300 / 2.468 / 1.340 |
+
+## Porto di Narrows
+
+In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco rosa, legno verde mare, legno di deriva sui colmi. `coast_fishmonger` ha ora il tetto di valve a ventaglio e l'insegna intagliata a pesce, `coast_tide_tower` il cappuccio della porta tondo e gli scogli sfaccettati: nomi, porte e origini non cambiano.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `coast_house_pink` | casa rosa di testa: timpano sul fronte, zoccolo di pietra, scala e ballatoio a destra (piano interno a 0,95 m) | 6,5 x 6,7 x 6,1 | 45.665 / 14.046 / 6.230 | 1 |
+| `coast_house_pink_long` | casa rosa lunga con loggia di legno (piano a 0,45 m) | 9,6 x 5,4 x 5,4 | 45.308 / 12.482 / 5.792 | 1 |
+| `coast_boat_cabin_a` | capanna rosa sotto uno scafo rovesciato legato con funi, camino di ferro | 7,1 x 5,4 x 5,4 | 20.695 / 6.976 / 2.865 | 1 |
+| `coast_boat_cabin_b` | la stessa idea, più piccola e senza camino | 6,5 x 5,2 x 4,9 | 19.470 / 6.462 / 2.604 | 1 |
+| `coast_net_house` | casa delle reti: torre di pietra di 3 m e casotto di legno con ballatoio. Il retro si accosta a un gradone di 3 m, da cui si entra | 5,4 x 4,8 x 6,7 | 63.206 / 18.806 / 6.769 | 2 |
+| `coast_quay_house` | casa bassa di assi rosse con tettoia e pesci appesi | 9,4 x 5,3 x 4,7 | 32.895 / 9.721 / 4.500 | 1 |
+| `coast_quay_300_a` | banchina, modulo di 3 m: muro, pali, cordolo, lastricato profondo 2 m. Calpestio a 2 m sopra la sabbia | 3,9 x 3,6 x 2,5 | 5.004 / 1.665 / 443 |  |
+| `coast_quay_300_b` | come sopra, con scaletta e attrezzi | 3,9 x 3,6 x 2,6 | 8.085 / 2.663 / 726 |  |
+| `coast_quay_300_corner` | come sopra, con lo spigolo a destra | 4,0 x 3,5 x 2,9 | 5.666 / 2.243 / 630 |  |
+| `coast_quay_300_deck` | come sopra, con pontile di legno che sporge 2,75 m | 4,0 x 5,5 x 2,9 | 12.346 / 3.629 / 957 |  |
+| `coast_quay_300_steps` | come sopra, con la scala di legno fino alla sabbia | 4,0 x 6,0 x 2,9 | 7.613 / 2.021 / 629 |  |
+| `coast_stairs` | scala di pietra stretta tra i gradoni: sale 3,25 m su 7,8 m, paletti e corda | 3,9 x 8,1 x 4,2 | 12.090 / 3.225 / 1.657 |  |
+| `coast_smack` | barca da pesca con albero, sartie e vela raccolta, in secca sui puntelli | 6,9 x 4,4 x 5,4 | 16.387 / 5.904 / 1.755 |  |
+| `coast_rowboat` | barca a remi | 4,1 x 2,3 x 1,2 | 8.956 / 3.258 / 1.008 |  |
+| `coast_rowboat_teal` | barca a remi con corso verde mare | 3,8 x 2,2 x 1,2 | 8.764 / 3.234 / 996 |  |
+| `coast_catch` | pescato: casse di pesce, nasse, galleggianti e rete | 3,4 x 1,8 x 1,2 | 14.365 / 5.045 / 1.338 |  |
+
+Per montarlo: sabbia a quota 0, banchina a 2 m, primo gradone a 5,25 m, secondo a 8,5 m (una `coast_stairs` tra un livello e l'altro). `coast_net_house` va sul primo gradone, col retro contro il secondo. Le barche appoggiano a quota 0 con la prua verso -X; in acqua si abbassano di circa 0,25 m. I conci e i pali della banchina scendono 0,5 m sotto la sabbia.
+
+## Mercato di Scrivenhold
+
+In `../../scrivenhold/`, script `hold.py`, concept `08-scrivenhold-mercato.jpg`. Conci color crema, intonaco chiaro, ardesia azzurra, travi scure. Prefisso `hold_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `hold_wing_400_a` | ala su portico aperto, passo 4 m | 5,1 x 6,1 x 8,4 | 20.129 / 5.053 / 2.294 | 1 |
+| `hold_wing_400_dormer` | come sopra, con abbaino | 5,1 x 6,1 x 8,6 | 22.215 / 5.619 / 2.686 | 1 |
+| `hold_wing_400_gate` | ala con portone chiuso | 5,1 x 6,0 x 8,4 | 16.503 / 4.484 / 2.099 |  |
+| `hold_wing_400_shop` | ala con porta, vetrina e insegna | 5,1 x 6,5 x 8,4 | 18.140 / 4.712 / 2.127 |  |
+| `hold_wing_end` | testata con timpano a travi e camino, si accosta al capo destro di una fila (origine sul giunto) | 1,4 x 5,9 x 9,6 | 13.972 / 4.837 / 2.169 |  |
+| `hold_corner_house` | casa d'angolo con androne, abbaino e camino | 7,8 x 7,7 x 11,9 | 58.213 / 17.911 / 7.408 |  |
+| `hold_timber_house` | casa a graticcio sporgente su base di pietra | 6,3 x 6,7 x 10,5 | 44.295 / 11.948 / 5.248 |  |
+| `hold_clock_tower` | torre dell'orologio, quadranti sui quattro lati | 5,8 x 5,8 x 19,6 | 47.947 / 19.160 / 8.122 |  |
+| `hold_terrace_400` | terrazza con balaustra sopra il portico, passo 4 m, piano a 3,6 m | 4,9 x 5,9 x 4,7 | 14.762 / 5.221 / 1.980 | 1 |
+| `hold_stairs_360` | scala esterna al piano alto: sale 3,6 m in 5,4 m, più 1,5 m di pianerottolo (origine al piede) | 3,5 x 8,0 x 4,2 | 21.031 / 10.434 / 4.143 |  |
+| `hold_plaza_stairs` | scala tra le due piazze: sale 1,6 m in 3 m (origine al piede) | 4,3 x 4,1 x 2,2 | 6.308 / 3.428 / 1.397 |  |
+| `hold_plaza_wall_300` | muro tra le due piazze, 3 m, con parapetto | 3,8 x 1,5 x 2,3 | 2.130 / 800 / 359 |  |
+| `hold_plaza_wall_300_b` | come sopra, con targa e lanterna | 3,8 x 1,6 x 2,3 | 2.307 / 898 / 387 |  |
+| `hold_plaza_pillar` | pilastro d'angolo con vaso | 1,6 x 1,6 x 3,4 | 3.952 / 885 / 454 |  |
+| `hold_fountain` | fontana con coppa e zampilli | 5,8 x 5,9 x 3,0 | 24.678 / 4.106 / 1.443 |  |
+| `hold_stall_bread` | banco del pane | 3,6 x 2,2 x 2,6 | 14.445 / 1.530 / 859 |  |
+| `hold_stall_greens` | banco degli ortaggi | 3,7 x 2,1 x 2,6 | 11.065 / 2.272 / 1.334 |  |
+| `hold_stall_books` | banco di libri e carte | 3,6 x 2,1 x 2,6 | 4.381 / 1.380 / 902 |  |
+| `hold_stall_cloth` | banco delle stoffe | 3,6 x 2,2 x 2,6 | 3.847 / 1.520 / 902 |  |
+| `hold_topiary_a` | alberello potato a palla | 1,7 x 1,5 x 2,4 | 15.606 / 695 / 242 |  |
+| `hold_topiary_b` | alberello a due palle | 1,6 x 1,8 x 2,5 | 15.141 / 815 / 290 |  |
+| `hold_handcart` | carretto a mano | 2,8 x 1,8 x 1,0 | 6.889 / 1.144 / 688 |  |
+| `hold_paving_a` | lastricato 4 x 4 m (senza collisione) | 4,4 x 4,4 x 0,3 | 3.553 / 1.510 / 220 |  |
+| `hold_paving_b` | variante | 4,4 x 4,5 x 0,3 | 3.173 / 1.320 / 240 |  |
+
+Per montarlo: piazza bassa a quota 0, corte alta a 1,6 m. Le ali si accostano a passo di 4 m con la fronte 2,4 m davanti all'origine; `hold_terrace_400` entra nella stessa fila. Un capo di fila visibile vuole `hold_wing_end`, altrimenti si vede il portico in sezione.
+
+## Viale della Cancelleria (Scrivenhold)
+
+In `../../scrivenhold/`, script `avenue.py`, concept `07-scrivenhold-viale.jpg`. Conci squadrati grigi, ardesia blu inchiostro, imposte blu, stendardi color ceralacca. Prefisso `hold_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `hold_palazzo_800_a` | palazzo a schiera, passo 8 m, quattro piani: imposte blu, due balconi, stendardo | 8,9 x 6,7 x 17,9 | 58.293 / 13.897 / 7.173 | - |
+| `hold_palazzo_800_b` | come sopra, con balcone continuo al primo piano e tre abbaini | 9,0 x 6,7 x 17,9 | 61.720 / 14.491 / 7.525 | - |
+| `hold_palazzo_800_c` | come sopra, con portone carraio e finestre a coppie | 9,0 x 6,8 x 17,9 | 54.436 / 13.511 / 7.082 | - |
+| `hold_sky_gallery` | galleria sospesa su mezzo arco: esce dal muro 8,6 m, corridoio e loggia, piano a 6,9 m | 4,6 x 9,5 x 11,2 | 32.278 / 6.101 / 2.476 | 1 |
+| `hold_chancellery` | palazzo della Cancelleria: 14 m, sei colonne giganti, timpano, torretta con orologio | 15,1 x 10,7 x 27,2 | 89.178 / 28.690 / 14.109 | - |
+| `hold_grand_stairs` | scalea larga 8 m: sale 1,6 m in 3,6 m (origine al piede) | 9,3 x 4,8 x 2,6 | 2.173 / 1.462 / 855 | - |
+| `hold_canal_400` | canale incassato, passo 4 m, luce 3,6 m, acqua a -1,3 m, ringhiere | 4,5 x 4,1 x 1,0 | 6.447 / 1.168 / 327 | - |
+| `hold_canal_400_bridge` | come sopra, con ponticello ad arco largo 3 m | 5,0 x 4,1 x 1,4 | 13.497 / 2.942 / 1.295 | - |
+| `hold_street_lamp` | lampione di ghisa, luce a circa 3,1 m | 1,3 x 1,6 x 4,0 | 1.930 / 731 / 331 | - |
+| `hold_notice_board` | bacheca con sei fogli senza testo leggibile | 2,9 x 1,1 x 2,9 | 3.816 / 1.178 / 385 | - |
+| `hold_bollards` | tre paletti con catena, 3 m | 3,7 x 1,3 x 1,0 | 1.215 / 484 / 171 | - |
+| `hold_paving_grey` | selciato grigio 4 x 4 m | 4,5 x 4,4 x 0,3 | 3.503 / 1.280 / 200 | - |
+
+Per montarlo: terrazze ogni 16 m, ciascuna 1,6 m più alta, con `hold_grand_stairs` al centro e `hold_plaza_wall_300` ai lati. I palazzi si accostano a passo di 8 m con la fronte 2,6 m davanti all'origine; i fianchi sono lisci, quindi un capo di fila visibile va coperto. La Cancelleria sporge di 0,9 m rispetto ai palazzi che le stanno accanto. `hold_sky_gallery` si appoggia al muro di un palazzo con la sua origine sulla linea della facciata. Il canale vuole un buco di 3,6 m nel terreno, profondo 2,2 m. Le luci dei lampioni le mette il livello.
+
+## Costa di Floe
+
+In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, pelli cucite, roccia grigio bruna, ghiaccio turchese. Prefisso `floe_`. Il falò del concept è `forest_fire_ring` (Cedar Deep).
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `floe_bone_hall` | sala lunga di costole di balena e pelli cucite, porta blu, spina dorsale sul colmo | 8,5 x 10,5 x 3,9 | 57.090 / 13.050 / 3.195 | - |
+| `floe_tent_a` | tenda di pelli a dieci lati, corna in cima, tiranti e frange | 6,1 x 5,7 x 3,5 | 19.548 / 3.881 / 1.037 | - |
+| `floe_tent_b` | come sopra, più bassa | 6,1 x 5,6 x 3,3 | 18.234 / 3.885 / 973 | - |
+| `floe_sod_house` | casa di pietra col tetto di zolle | 8,0 x 6,2 x 2,5 | 49.646 / 10.983 / 2.457 | - |
+| `floe_fish_rack` | rastrelliera col pesce ad asciugare | 4,1 x 1,0 x 2,2 | 4.283 / 1.239 / 403 | - |
+| `floe_sled` | slitta carica | 3,6 x 1,3 x 1,0 | 6.763 / 2.357 / 791 | - |
+| `floe_windbreak_300` | paravento di pelli, passo 3 m | 3,7 x 1,1 x 1,5 | 5.283 / 1.237 / 295 | - |
+| `floe_windbreak_corner` | paravento ad angolo | 2,7 x 2,8 x 1,7 | 9.085 / 2.049 / 517 | - |
+| `floe_cairn` | ometto di pietre con corna | 2,9 x 2,3 x 2,3 | 8.436 / 2.651 / 1.007 | - |
+| `floe_brazier` | braciere su treppiede | 1,8 x 1,7 x 1,7 | 3.599 / 1.189 / 367 | - |
+| `floe_banner_post` | palo con stendardo | 2,0 x 1,5 x 3,6 | 4.291 / 1.299 / 431 | - |
+| `floe_supplies` | rotoli di pelle, legna, barile, cesta | 2,9 x 1,9 x 0,6 | 3.699 / 1.469 / 531 | - |
+| `floe_ice_cave` | grotta di ghiaccio, bocca larga circa 6 m, profonda circa 10; roccia a blocchi e dorso innevato | 15,4 x 14,6 x 9,4 | 13.521 / 4.148 / 1.245 | - |
+| `floe_cliff_600_a` | rupe alta 7,4 m, passo 6 m | 7,5 x 6,7 x 7,7 | 8.565 / 1.991 / 453 | - |
+| `floe_cliff_600_b` | come sopra, variante | 7,5 x 6,7 x 7,7 | 8.565 / 1.961 / 453 | - |
+| `floe_cliff_corner` | angolo sporgente di 90 gradi: unisce due rupe (origine sul capo di partenza) | 6,1 x 6,4 x 7,6 | 8.603 / 1.952 / 494 | - |
+| `floe_cliff_stairs` | costone di roccia con la scala: 12 m, da quota 0 a 7,4 (origine al piede) | 12,1 x 13,3 x 7,8 | 34.367 / 7.271 / 2.271 | - |
+| `floe_snow_stairs` | rampa sola: sale 2,4 m in 4 m | 3,6 x 4,5 x 2,9 | 7.967 / 1.569 / 565 | - |
+| `floe_snow_hill` | dosso con rocce, sul piano alto; i fianchi non si salgono | 14,0 x 11,0 x 3,1 | 7.091 / 1.613 / 393 | - |
+| `floe_snow_rock_a` | scoglio spaccato innevato | 4,9 x 3,9 x 2,4 | 5.951 / 1.342 / 373 | - |
+| `floe_snow_rock_b` | come sopra, basso | 4,2 x 3,0 x 1,0 | 6.077 / 1.402 / 373 | - |
+| `floe_snow_ground_400_a` | neve in rilievo 4 x 4 m | 4,0 x 4,0 x 0,1 | 1.859 / 399 / 33 | - |
+| `floe_snow_ground_400_b` | come sopra, con impronte di zampa | 4,0 x 4,0 x 0,0 | 3.290 / 1.599 / 33 | - |
+| `floe_snow_ground_400_c` | come sopra, con solchi di slitta e passi | 4,0 x 4,0 x 0,1 | 2.427 / 927 / 33 | - |
+| `floe_snow_drift` | cumulo portato dal vento | 4,6 x 2,3 x 0,7 | 989 / 240 / 63 | - |
+| `floe_shelf_edge_400_a` | bordo della banchisa, passo 4 m, mare a -1,2 | 4,0 x 3,2 x 0,1 | 1.700 / 448 / 102 | - |
+| `floe_shelf_edge_400_b` | come sopra, variante | 4,0 x 3,3 x 0,1 | 2.106 / 620 / 102 | - |
+| `floe_ice_plate_a` | lastre galleggianti (quota 0 = pelo dell'acqua) | 5,3 x 3,6 x 0,6 | 848 / 379 / 110 | - |
+| `floe_ice_plate_b` | come sopra, variante | 4,1 x 3,1 x 0,2 | 1.224 / 518 / 110 | - |
+| `floe_ice_crystals_a` | cristalli di ghiaccio | 3,3 x 2,3 x 2,3 | 1.434 / 311 / 78 | - |
+| `floe_ice_crystals_b` | come sopra, bassi e larghi | 3,4 x 2,4 x 0,7 | 1.938 / 467 / 69 | - |
+| `floe_iceberg_a` | iceberg con guglia (quota 0 = pelo dell'acqua) | 16,6 x 13,0 x 7,5 | 6.438 / 1.583 / 289 | - |
+| `floe_iceberg_b` | iceberg a tavola | 12,9 x 10,0 x 3,0 | 6.438 / 1.583 / 289 | - |
+| `floe_mountain_a` | montagna da sfondo | 90,0 x 60,0 x 38,1 | 16.931 / 4.233 / 1.059 | - |
+| `floe_mountain_b` | come sopra, due cime | 70,0 x 48,0 x 29,8 | 16.931 / 4.233 / 1.059 | - |
+
+Per montarla: neve in rilievo a griglia di 4 m sotto tutto il campo, cumuli sopra le giunte, bordo della banchisa verso il mare. Le rupi vanno in fila a passo 6 m sul piano e a 5,5 m in curva; `floe_cliff_stairs` si infila fra due rupi col fondo 0,5 m dentro la fila. Il piano alto è a 7,4 m, con `floe_snow_hill` dietro per spezzare la linea. Montagne a 150-250 m e iceberg a 40-100 m chiudono l'orizzonte. Dentro la grotta serve una luce turchese.
+
+## Gola di bambù (Eight Vales)
+
+In `../../eight_vales/`, script `bamboo.py`, concept `04-eight-vales-bambu.jpg`. Canneto, aceri rossi, rupi muschiate e ponte vermiglio. Prefisso `mountain_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `mountain_bamboo_a` | macchia di bambù alta | 5,8 x 5,9 x 10,9 | 28.415 / 4.569 / 325 | - |
+| `mountain_bamboo_b` | macchia giovane, metà altezza | 4,4 x 3,9 x 5,9 | 11.867 / 1.959 / 195 | - |
+| `mountain_bamboo_c` | fila fitta, per fare parete | 8,4 x 4,9 x 10,8 | 47.869 / 7.389 / 569 | - |
+| `mountain_maple_a` | acero rosso a palchi | 6,1 x 4,9 x 5,1 | 45.261 / 7.469 / 2.651 | - |
+| `mountain_maple_b` | acero basso, da roccia o riva | 3,9 x 2,7 x 2,0 | 35.413 / 5.815 / 2.053 | - |
+| `mountain_cliff_pine` | pino a nuvola che sporge dal ciglio (verso -X) | 5,9 x 3,1 x 3,8 | 45.323 / 10.109 / 2.358 | - |
+| `mountain_red_bridge` | ponte vermiglio ad arco: luce 14 m, freccia 1,5, capi a quota 0 | 14,9 x 3,0 x 3,1 | 14.897 / 3.665 / 1.649 | - |
+| `mountain_bridge_pier` | pilone di pietra alto 6 m (quota 0 = testa): se ne impilano | 3,9 x 4,0 x 0,2 | 6.563 / 2.401 / 1.145 | - |
+| `mountain_gorge_cliff_600_a` | rupe muschiata alta 8 m, passo 6 m, fianchi chiusi | 7,6 x 6,7 x 8,6 | 10.389 / 2.061 / 323 | - |
+| `mountain_gorge_cliff_600_b` | come sopra, variante | 7,6 x 6,8 x 8,6 | 11.893 / 2.089 / 317 | - |
+| `mountain_gorge_cliff_corner` | angolo sporgente di 90 gradi (origine sul capo di partenza) | 6,1 x 6,4 x 8,5 | 12.235 / 2.030 / 298 | - |
+| `mountain_gorge_rock_a` | masso muschiato con felci | 3,6 x 3,2 x 2,3 | 4.115 / 967 / 279 | - |
+| `mountain_gorge_rock_b` | come sopra, basso | 2,5 x 2,0 x 1,0 | 3.679 / 963 / 273 | - |
+| `mountain_ford_stone` | pietra da guado | 2,0 x 1,6 x 0,4 | 2.495 / 599 / 132 | - |
+| `mountain_path_steps` | gradoni di lastre: salgono 1,2 m in 3,6 m, corda a destra; in fila | 4,0 x 4,1 x 2,1 | 8.608 / 2.663 / 1.077 | - |
+| `mountain_path_landing` | pianerottolo di lastre, piano a quota 0,10 | 4,9 x 2,6 x 0,4 | 4.548 / 1.767 / 764 | - |
+| `mountain_rest_shelter` | riparo del viandante col tetto d'ardesia, panca e tavolino | 5,1 x 3,9 x 3,9 | 7.967 / 2.377 / 847 | - |
+| `mountain_moss_lantern` | lanterna di pietra muschiata | 1,5 x 1,1 x 1,6 | 1.734 / 645 / 353 | - |
+| `mountain_fall_frame` | cornice della cascata, salto di 6 m | 8,8 x 7,0 x 7,2 | 9.119 / 2.311 / 548 | - |
+| `mountain_fall_water` | acqua ferma della cascata: si toglie dove il livello usa il proprio shader | 8,3 x 5,3 x 5,7 | 13.519 / 3.119 / 497 | - |
+| `mountain_wild_bank` | riva con iris, felci e fiorellini | 4,3 x 2,2 x 1,2 | 12.681 / 1.819 / 457 | - |
+| `mountain_pool_shore` | riva di ciottoli, passo 4 m, acqua verso -Y: nasconde il bordo fra acqua e terreno | 5,2 x 2,6 x 0,6 | 15.745 / 4.019 / 889 | - |
+| `mountain_undergrowth_a` | sottobosco: felci, muschio, foglie d'acero cadute | 3,9 x 4,0 x 0,4 | 7.068 / 991 / 127 | - |
+| `mountain_undergrowth_b` | come sopra, con arbusti e germogli di bambù | 4,0 x 3,4 x 1,5 | 7.544 / 1.389 / 211 | - |
+
+**Terza superficie.** I pezzi con foglie o petali hanno, dopo erba e kit, una superficie `M_HP_HouseLeaf`: doppia faccia, colori ai vertici, niente contorno seppia (il `next_pass` va solo sulla superficie 1, altrimenti le foglie diventano marroni). Ora ce l'ha anche `mountain_irises`, che aveva i petali scuri.
+
+**Per montarla.** Rupi in fila a passo 6 m, col terreno del livello che finisce 1 m dietro il ciglio. Lungo l'acqua `mountain_pool_shore`, dietro `mountain_wild_bank` e massi, sul suolo nudo `mountain_undergrowth_*`: senza questi tre la gola sembra vuota. Le chiome sono pesanti: LOD1 da circa 20 m e LOD2 da 45. Lo sfondo della prova usa `floe_mountain_*`. Sottobosco, rive e acqua non hanno collisione.

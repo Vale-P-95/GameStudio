@@ -27,7 +27,10 @@ const STATE_NAMES := {
 
 var _paper: AudioStreamPlayer
 var _quill := AudioStreamPlayer.new()
-var _book: PanelContainer
+var _book: Control
+var _sketch := InkSketch.new()
+## Creatures whose drawing has already been made in front of the player.
+var _drawn: Array[StringName] = []
 var _notebook_button: Button
 var _help_button: Button
 var _map_button: Button
@@ -36,6 +39,7 @@ var _language_button: Button
 var _comfort_button: Button
 var _audio_button: Button
 var _assist_button: Button
+var _controls_button: Button
 var _close_label: Label
 var _showing_notebook := false
 ## Lines written since their page was last read, as "creature.line" (I-127).
@@ -97,7 +101,7 @@ func refresh() -> void:
 			continue
 		var data := GameSession.data.get_creature(id)
 		_ids.append(id)
-		_index.add_item(data.display_name)
+		_index.add_item(tr(data.display_name))
 	if catalog != null:
 		for page in catalog.pages:
 			var id := page.creature_id
@@ -105,7 +109,7 @@ func refresh() -> void:
 			known = known or not GameSession.bestiary.heard_of(id).is_empty()
 			if known and not _ids.has(id):
 				_ids.append(id)
-				_index.add_item(page.display_name)
+				_index.add_item(tr(page.display_name))
 	if _ids.is_empty():
 		_page.text = "[i]%s[/i]" % tr("UI.BESTIARY.EMPTY")
 		return
@@ -119,6 +123,7 @@ func show_page(id: StringName) -> void:
 	_showing_notebook = false
 	_notebook_button.text = tr("Notebook")
 	var page: BestiaryPage = catalog.page(id) if catalog != null else null
+	_show_sketch(id)
 	if page != null:
 		_page.text = _pen_new_lines(page, BestiaryPageText.page_bbcode(page, GameSession.bestiary))
 		var state := GameSession.bestiary.state_of(id)
@@ -136,13 +141,28 @@ func show_page(id: StringName) -> void:
 	_page.text = page_bbcode(GameSession.data.get_creature(id), GameSession.bestiary)
 
 
+## The drawing is there once the creature has been seen; it draws itself the
+## first time and whenever a new line is being written.
+func _show_sketch(id: StringName) -> void:
+	_sketch.visible = (
+		InkSketch.has_art(id) and GameSession.bestiary.state_of(id) != Bestiary.State.UNKNOWN
+	)
+	if not _sketch.visible:
+		return
+	var written := _fresh.any(func(key: String) -> bool: return key.begins_with(String(id) + "."))
+	_sketch.show_creature(id, written or not _drawn.has(id))
+	if not _drawn.has(id):
+		_drawn.append(id)
+
+
 ## Wraps lines not yet read in [pen], once, so they write themselves.
 func _pen_new_lines(page: BestiaryPage, text: String) -> String:
 	for line in page.lines:
 		var key := "%s.%s" % [page.creature_id, line.id]
 		if _fresh.has(key) and is_open():
 			_fresh.erase(key)
-			text = text.replace(line.text, "[pen n=%d]%s[/pen]" % [line.text.length(), line.text])
+			var words := tr(line.text)
+			text = text.replace(words, "[pen n=%d]%s[/pen]" % [words.length(), words])
 			_quill.play()
 	return text
 
@@ -177,6 +197,7 @@ func show_map() -> void:
 	_play_paper("ui_map_unfold")
 	_showing_notebook = false
 	_page.visible = false
+	_sketch.visible = false
 	_map_page.visible = true
 	var creatures: Array[CreatureData] = []
 	for id in GameSession.data.creature_ids():
@@ -202,6 +223,7 @@ func _play_paper(sound: String) -> void:
 
 
 func _show_text() -> void:
+	_sketch.visible = false
 	_page.visible = true
 	_map_page.visible = false
 
@@ -232,6 +254,12 @@ func _on_assist_pressed() -> void:
 	var screen := AssistScreen.new()
 	get_tree().root.add_child(screen)
 	screen.closed.connect(_assist_button.grab_focus)
+
+
+func _on_controls_pressed() -> void:
+	var screen := ControlsScreen.new()
+	get_tree().root.add_child(screen)
+	screen.closed.connect(_controls_button.grab_focus)
 
 
 func _on_language_pressed() -> void:
@@ -277,28 +305,42 @@ static func page_bbcode(data: CreatureData, book: Bestiary) -> String:
 
 
 func _build() -> void:
-	_book = PanelContainer.new()
+	_book = Control.new()
 	_book.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_book.offset_left = 120
-	_book.offset_right = -120
-	_book.offset_top = 70
-	_book.offset_bottom = -70
-	var style := UiPalette.box(UiPalette.PAPER, UiPalette.SEPIA, 3)
-	style.set_content_margin_all(28.0)
-	_book.add_theme_stylebox_override("panel", style)
+	_book.theme = UiKit.build_theme()
 	add_child(_book)
+	var shade := ColorRect.new()
+	shade.color = Color(0.05, 0.035, 0.02, 0.6)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_book.add_child(shade)
 
 	var spread := HBoxContainer.new()
-	spread.add_theme_constant_override("separation", 32)
+	spread.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	spread.offset_left = 40
+	spread.offset_right = -40
+	spread.offset_top = 24
+	spread.offset_bottom = -24
+	spread.add_theme_constant_override("separation", 6)
 	_book.add_child(spread)
 
+	var cover := PaperPanel.new(&"page", Vector2(80, 70))
+	cover.custom_minimum_size.x = 290
+	spread.add_child(cover)
+	var leaf := PaperPanel.new(&"sheet", Vector2(96, 76))
+	leaf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spread.add_child(leaf)
+	var content := HBoxContainer.new()
+	content.add_theme_constant_override("separation", 16)
+	leaf.add_child(content)
+
 	var left := VBoxContainer.new()
-	left.custom_minimum_size.x = 260
-	spread.add_child(left)
+	left.add_theme_constant_override("separation", 0)
+	cover.add_child(left)
 	var title := Label.new()
 	title.text = "UI.BESTIARY.TITLE"
-	title.add_theme_font_size_override("font_size", 34)
-	title.add_theme_color_override("font_color", UiPalette.SEPIA)
+	title.add_theme_font_override("font", UiKit.title_font())
+	title.add_theme_font_size_override("font_size", 30)
+	title.add_theme_color_override("font_color", UiKit.INK)
 	left.add_child(title)
 	_index = ItemList.new()
 	_index.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -340,32 +382,39 @@ func _build() -> void:
 	_audio_button.text = "UI.BESTIARY.AUDIO"
 	_audio_button.focus_mode = Control.FOCUS_ALL
 	_audio_button.pressed.connect(_on_audio_pressed)
+	_audio_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_audio_button)
 	_assist_button = Button.new()
 	_assist_button.text = "UI.BESTIARY.ASSIST"
 	_assist_button.focus_mode = Control.FOCUS_ALL
 	_assist_button.pressed.connect(_on_assist_pressed)
+	_assist_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_assist_button)
+	_controls_button = Button.new()
+	_controls_button.text = "UI.BESTIARY.CONTROLS"
+	_controls_button.focus_mode = Control.FOCUS_ALL
+	_controls_button.pressed.connect(_on_controls_pressed)
+	left.add_child(_controls_button)
 	_close_label = Label.new()
 	var hint := _close_label
 	hint.add_theme_color_override("font_color", UiPalette.GRAPHITE)
 	left.add_child(hint)
 	_update_language_button()
 
-	var fold := VSeparator.new()
-	spread.add_child(fold)
-
 	_page = RichTextLabel.new()
 	_page.bbcode_enabled = true
 	_page.install_effect(PenEffect.new())
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_page.add_theme_color_override("default_color", UiPalette.SEPIA)
-	_page.add_theme_font_size_override("normal_font_size", 20)
-	_page.add_theme_font_size_override("italics_font_size", 20)
-	_page.add_theme_font_size_override("bold_font_size", 20)
-	spread.add_child(_page)
+	_page.add_theme_color_override("default_color", UiKit.INK)
+	for style: String in ["normal", "italics", "bold"]:
+		_page.add_theme_font_override(style + "_font", UiKit.body_font())
+		_page.add_theme_font_size_override(style + "_font_size", 19)
+	content.add_child(_page)
+	_sketch.custom_minimum_size.x = 310
+	_sketch.visible = false
+	content.add_child(_sketch)
 
 	_map_page = MapPage.new()
 	_map_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_map_page.visible = false
-	spread.add_child(_map_page)
+	content.add_child(_map_page)

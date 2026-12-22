@@ -1,0 +1,22 @@
+# Volpe a nove code (Cedar Deep, ramo ovest): corpo di circa 0,7 m, 0,55 m alla spalla, nove code a ventaglio
+# (design/bestiary/schede-dettaglio/cedar-deep.md). Altezza totale con le code 1,45 m. Base Hunyuan 3.1 Pro da 4 viste, 500k
+# facce, PBR (job d99da897, 22/12); GLB grezzo fuori dal repo, URL in assets/ai-generated/AI_ASSET_LOG.md.
+id = "volpe_nove_code"
+name = "VolpeNoveCode"
+glb = "volpe_nove_code.glb"
+height_m = 1.45
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 90000
+protect_top_frac = 0.0
+protect_boxes = [ [0.35, 0.0, 0.4, 0.65, 0.45, 0.72] ]   # testa, occhi, orecchie
+protect_density = 2.0
+bake_res = 4096
+head_density = 1.0
+head_frac = 0.0
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+bake_extrusion = 0.006
+uv_tool = "xatlas"
+touchups = []

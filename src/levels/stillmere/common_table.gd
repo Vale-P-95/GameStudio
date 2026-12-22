@@ -14,7 +14,7 @@ func _ready() -> void:
 	name = "CommonTable"
 	_data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
 	_build_table()
-	var station := Station.create("Sit at the table  [E]", 2.6)
+	var station := Station.create(tr("Sit at the table") + "  [E]", 2.6)
 	station.name = "Station"
 	station.used.connect(func(_player: Node3D) -> void: sit())
 	add_child(station)
@@ -28,20 +28,12 @@ func next_hunt() -> String:
 	return ""
 
 
-## Eats: writes the three clues in the notebook and shows who said what.
-func sit() -> ChoicePanel:
+## Eats: writes the three clues in the notebook and lets the three talk.
+func sit() -> DialogueBalloon:
 	var id := next_hunt()
-	var said := PackedStringArray()
-	for guest: Dictionary in _data["meals"].get(id, []):
-		GameSession.bestiary.add_note(StringName(guest["note"]))
-		said.append("[b]%s:[/b] %s" % [guest["who"], guest["says"]])
-	var text := "\n\n".join(said)
-	if said.is_empty():
-		text = "Nothing left to hunt. The table talks of fish and weather."
-	var panel := ChoicePanel.create("The common table", text)
-	panel.add_choice("Get up")
-	get_tree().root.add_child(panel)
-	return panel
+	for note: String in _data["meals"].get(id, []):
+		GameSession.bestiary.add_note(StringName(note))
+	return HearthTalk.open(self, "table_" + (id if id != "" else "done"))
 
 
 ## The long table and its two benches of the village furniture, solid to walk into.

@@ -23,11 +23,11 @@ const PLACEHOLDER_DOTS := ". . . . . . . . . . . ."
 ## Warden's pending links and, once catalogued, the tales and the curator.
 static func page_bbcode(page: BestiaryPage, book: Bestiary) -> String:
 	var id := page.creature_id
-	var out := "[font_size=30]%s[/font_size]\n" % page.display_name
+	var out := "[font_size=30]%s[/font_size]\n" % _t(page.display_name)
 	if page.as_found != "":
 		out += (
 			"[color=#%s][b]%s[/b] %s[/color]\n\n"
-			% [UiPalette.LIVING_INK.to_html(false), _t("As found:"), page.as_found]
+			% [UiPalette.LIVING_INK.to_html(false), _t("As found:"), _t(page.as_found)]
 		)
 	else:
 		out += (
@@ -48,12 +48,12 @@ static func page_bbcode(page: BestiaryPage, book: Bestiary) -> String:
 		)
 	if book.state_of(id) >= Bestiary.State.CATALOGUED:
 		for tale in page.tale_versions:
-			var teller := "" if tale.teller == "" else "[b]%s:[/b] " % tale.teller
-			out += "%s%s\n\n" % [teller, tale.text]
+			var teller := "" if tale.teller == "" else "[b]%s:[/b] " % _t(tale.teller)
+			out += "%s%s\n\n" % [teller, _t(tale.text)]
 		if page.curator_note != "":
 			out += (
 				"[color=#%s][i]%s[/i][/color]\n"
-				% [UiPalette.GRAPHITE.to_html(false), page.curator_note]
+				% [UiPalette.GRAPHITE.to_html(false), _t(page.curator_note)]
 			)
 	return out
 
@@ -62,12 +62,12 @@ static func page_bbcode(page: BestiaryPage, book: Bestiary) -> String:
 static func line_bbcode(page_line: PageLineData, is_written: bool, is_heard: bool) -> String:
 	if is_written:
 		if page_line.kind == PageLineData.Kind.HEARD:
-			return "[i]%s[/i]" % page_line.text
-		return page_line.text
+			return "[i]%s[/i]" % _t(page_line.text)
+		return _t(page_line.text)
 	if is_heard:
 		return (
 			"[color=#%s][i]%s %s[/i][/color]"
-			% [UiPalette.GRAPHITE.to_html(false), _t("Heard, not yet written:"), page_line.text]
+			% [UiPalette.GRAPHITE.to_html(false), _t("Heard, not yet written:"), _t(page_line.text)]
 		)
 	return (
 		"[color=#%s]%s  (%s)[/color]"

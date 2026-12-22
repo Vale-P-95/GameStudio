@@ -60,6 +60,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 ![Anguana, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/anguana/anguana_stile_c_34.jpg)
 
+![Anguana, primo piano del volto](../../assets/art/concept/creatures/anguana/anguana_primo_piano_volto_34_stile_c.jpg)
+
 ### Camahueto
 
 *Acque · ostile · enorme*
@@ -146,7 +148,11 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Hodag, riferimento Higgsfield](../../assets/art/concept/creatures/hodag/hodag_riferimento_higgsfield.jpg)
 
+![Hodag, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/hodag/hodag_tavola_multivista.jpg)
+
 ![Hodag, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/hodag/hodag_stile_c_34.jpg)
+
+![Hodag, primo piano del muso](../../assets/art/concept/creatures/hodag/hodag_primo_piano_volto_34_stile_c.jpg)
 
 ### Idra
 
@@ -218,6 +224,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Kappa, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/kappa/kappa_stile_c_34.jpg)
 
+![Kappa, primo piano del volto](../../assets/art/concept/creatures/kappa/kappa_primo_piano_volto_34_stile_c.jpg)
+
 ### Kelpie
 
 *Acque · ostile · grande*
@@ -251,6 +259,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive nei grandi fiumi e nelle acque profonde. La sua immagine sorveglia porte, archi e scalinate dei templi.
 
 **Storia.** Si racconta che la dea del fiume scese dal cielo in groppa a un Makara. Da allora la creatura è il segno delle acque che danno vita. I costruttori dei templi la scolpirono su ogni soglia. Negli archi sacri, l’arco esce dalle fauci di un Makara e rientra in quelle di un altro. Così il passaggio resta sempre protetto.
+
+**Immagini.**
+
+![Makara, tavola multivista Higgsfield](../../assets/art/concept/creatures/makara/makara_tavola_multivista.jpg)
+
+![Makara, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/makara-volto-base-pulita.jpg)
 
 ### Mokele-mbembe
 
@@ -307,6 +321,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive in fiumi e laghi circondati da prati e boschi di betulle. In estate si spinge nei campi.
 
 **Storia.** Ogni anno, all’inizio dell’estate, arriva la settimana delle rusalki. Le ragazze annegate escono dall’acqua e danzano nei prati. Un giovane si fermò a guardarle e fu invitato a ballare. Lo trovarono all’alba sulla riva del fiume, senza vita. Da allora le donne lasciano stoffe e ghirlande sui rami delle betulle.
+
+**Immagini.**
+
+![Rusalka, tavola multivista Higgsfield](../../assets/art/concept/creatures/rusalka/rusalka_tavola_multivista.jpg)
+
+![Rusalka, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/rusalka-volto-base-pulita.jpg)
 
 ### Tarantasio
 
@@ -610,6 +630,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Ḫumbaba, modello 3D in stile C con i sette splendori (vista 3/4)](../../assets/art/concept/creatures/humbaba/humbaba_stile_c_34.jpg)
 
+![Ḫumbaba, primo piano del volto](../../assets/art/concept/creatures/humbaba/humbaba_primo_piano_volto_34_stile_c.jpg)
+
 ### Kalanoro
 
 *Foreste · ambigua · piccola*
@@ -672,6 +694,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** I cacciatori raccontano che esce soprattutto nei giorni di festa. Chi va nella foresta in quei giorni rischia di non tornare. I proiettili rimbalzano sul suo pelo. L’unico punto debole è l’ombelico. Alcuni saggi pensano che discenda da una bestia antichissima, oggi scomparsa.
 
+**Immagini.**
+
+![Mapinguari, tavola di riferimento Higgsfield](../../assets/art/concept/creatures/mapinguari/mapinguari_tavola_multivista.jpg)
+
+![Mapinguari, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/mapinguari/mapinguari_stile_c_34.jpg)
+
 ### Rakshasa
 
 *Foreste · ostile · umana*
@@ -699,6 +727,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive sulle chiome degli alberi più alti della foresta fitta. Sceglie i sentieri di caccia poco battuti.
 
 **Storia.** I cacciatori raccontano del mostro che aspetta immobile sui rami. Quando un uomo passa sotto, due gambe pelose scendono e lo afferrano con gli uncini. Il sasabonsam lo solleva tra le fronde e nessuno lo rivede. Per questo chi entra nella foresta profonda guarda sempre in alto. Nessuno percorre da solo i sentieri più fitti.
+
+**Immagini.**
+
+![Sasabonsam, tavola multivista Higgsfield](../../assets/art/concept/creatures/sasabonsam/sasabonsam_tavola_multivista.jpg)
+
+![Sasabonsam, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/sasabonsam-volto.jpg)
 
 ### Squonk
 
@@ -747,6 +781,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive nelle foreste e sulle colline lontane, in una terra verde dove abitano le volpi. A volte si nasconde nelle corti dei re.
 
 **Storia.** Gli antichi scrissero che in una terra lontana viveva una volpe con nove code. Si racconta che una volpe prese forma di donna ed entrò nella corte di un re. Il re, stregato dalla sua bellezza, trascurò il regno, che cadde in rovina. Altre storie parlano di volpi tragiche, che desiderano diventare umane. Spesso il loro sogno svanisce per un solo errore.
+
+**Immagini.**
+
+![Volpe a nove code, tavola di riferimento Higgsfield](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_tavola_multivista.jpg)
+
+![Volpe a nove code, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_stile_c_34.jpg)
 
 ### Vukub-Cakix
 
@@ -1014,7 +1054,11 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Yamata no Orochi, riferimento Higgsfield](../../assets/art/concept/creatures/orochi/orochi_riferimento_higgsfield.jpg)
 
+![Yamata no Orochi, tavola della testa (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/orochi/orochi_testa_tavola_multivista.jpg)
+
 ![Yamata no Orochi, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/orochi/orochi_stile_c_34.jpg)
+
+![Yamata no Orochi, primo piano di una testa](../../assets/art/concept/creatures/orochi/orochi_primo_piano_volto_34_stile_c.jpg)
 
 ## Pianure, deserti e steppe
 
@@ -1053,6 +1097,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive in terre aride e sassose ai margini del deserto. Attorno alla sua tana l’erba è secca e le rocce sono spaccate.
 
 **Storia.** Gli abitanti delle terre aride temevano il basilisco più di ogni altra bestia. Scoprirono però che la donnola era la sua unica nemica. Gettavano donnole nelle sue tane, e le due bestie morivano insieme. Più tardi un viandante coraggioso lo affrontò con uno specchio. Il basilisco vide il proprio sguardo e cadde morto.
+
+**Immagini.**
+
+![Basilisco, tavola multivista Higgsfield](../../assets/art/concept/creatures/basilisco/basilisco_tavola_multivista.jpg)
+
+![Basilisco, modello 3D in quattro viste](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/basilisco-volto.jpg)
 
 ### Bonnacon
 
@@ -1143,6 +1193,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive nelle pianure abitate, vicino alle città e ai luoghi dove si giudica. Le sue statue sorvegliano palazzi e tribunali.
 
 **Storia.** Un antico sapiente scrisse che la “bestia giusta” veniva portata davanti ai giudici. Quando due uomini litigavano, l’haetae puntava il corno verso chi mentiva. Per questo i giudici del regno ricamavano la sua figura sulle vesti. Più tardi un re fece porre statue di haetae nel suo palazzo. Da quel giorno, si dice, il palazzo fu protetto dagli incendi.
+
+**Immagini.**
+
+![Haetae, tavola multivista Higgsfield](../../assets/art/concept/creatures/haetae/haetae_tavola_multivista.jpg)
+
+![Haetae, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/haetae-volto.jpg)
 
 ### Karkadann
 
@@ -1277,6 +1333,12 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Domina le grandi distese di pascoli abitate da tribù di pastori nomadi. Si rifugia nelle grotte vicino ai campi.
 
 **Storia.** Un pastore trovò un neonato, figlio di una ninfa, e la tribù lo allevò. Cresciuto, il bambino divenne un mostro che divorava uomini. Metà degli eroi della tribù morì cercando di ucciderlo. Un vecchio saggio trattò un tributo: due uomini e cinquecento pecore ogni giorno. Alla fine il suo fratellastro lo accecò colpendolo all’occhio. Poi gli tagliò la testa con una spada magica.
+
+**Immagini.**
+
+![Tepegöz, tavola multivista Higgsfield](../../assets/art/concept/creatures/tepegoz/tepegoz_tavola_multivista.jpg)
+
+![Tepegöz, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/tepegoz-volto.jpg)
 
 ## Cieli
 

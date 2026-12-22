@@ -276,14 +276,14 @@ def hill_shelves(h, X, Z):
     for edge, deg, level in borgo.STAIRS:                          # pianerottolo in cima, il terreno segue la rampa da sotto
         (x0, z0), a = borgo.world(edge), math.radians(borgo.turn(deg))
         down, side = (X - x0) * math.sin(a) + (Z - z0) * math.cos(a), (X - x0) * math.cos(a) - (Z - z0) * math.sin(a)
-        strip = np.abs(side) < 2.3
+        strip = np.abs(side) < 2.9
         h[strip & (down > -2.4) & (down <= -1.0)] = top + level
         under = strip & (down > -1.0) & (down < borgo.STAIR_RUN - 1.4)
         slope = top + level - 0.45 - borgo.STAIR_RISE * np.clip((down + 1.2) / borgo.STAIR_RUN, 0, 1)
         h[under] = slope[under]
         # verso il ruscello la sponda scende dolce, cosi' ci cresce l'erba
         bank = side * np.sign((borgo.world((edge[0] - 1, edge[1]))[0] - x0) * math.cos(a) - (borgo.world((edge[0] - 1, edge[1]))[1] - z0) * math.sin(a))
-        w = np.where((bank > 2.2) & (down > -2.4) & (down < borgo.STAIR_RUN), smoothstep(6.0, 2.2, bank), 0.0)
+        w = np.where((bank > 2.8) & (down > -2.4) & (down < borgo.STAIR_RUN), smoothstep(6.6, 2.8, bank), 0.0)
         h[:] = h * (1 - w) + np.minimum(slope, top + level - 0.2) * w
     d = dist_to_polyline(X, Z, [borgo.world(p) for p in borgo.BROOK])
     h -= 0.45 * smoothstep(1.7, 0.5, d)
@@ -375,7 +375,7 @@ def build_zones(items):
     tint = tint * (1 - earth[..., None]) + np.array([0.90, 0.93, 1.0]) * earth[..., None]
     for area in places.PAVED:                                        # selciato di pietra chiara, non arancione
         m = polygon_mask(area["poly"])[..., None] * (1 if area["layer"] == "stone" else 0)
-        tint = tint * (1 - m) + np.array([0.90, 0.94, 0.98]) * (1 + 0.10 * fine[..., None]) * m
+        tint = tint * (1 - m) + np.array([0.84, 0.92, 1.0]) * (1 + 0.10 * fine[..., None]) * m
     clear = 1 - np.clip(scorched + chalk, 0, 1)
     return tint, np.stack([meadow * clear, heath * clear, wheat * (1 - meadow) * clear], -1)
 
@@ -720,7 +720,9 @@ def main():
         lanes=[dict(id="hill_lane", width_m=1.7, pts=[list(borgo.world(p)) for p in borgo.LANE])],
         no_cliffs=[[*borgo.world((0, 24)), 46]],
         lines=borgo.green_lines(lambda x, z: any(places.gap(i, x, z) < 0.5 for i in items if i["k"] in places.FOOT and i["zone"] == "nw_hill")),
-        worn=borgo.worn(random.Random(SEED + 77)),
+        fires=[list(fire) for fire in places.FIRES],
+        lamps=[list(lamp) for lamp in places.LAMPS],
+        worn=borgo.worn(random.Random(SEED + 77)) + places.ruts(places.WEST_LANE[2:7]),
         brooks=[dict(id="hill_brook", width_m=0.95, pts=[list(borgo.world(p)) for p in borgo.BROOK])],
         fields=[dict(id=f["id"], c=list(f["c"]), size=list(f["size"]), yaw=f["yaw"]) for f in FIELDS],
         villages=[dict(id="empty_village", c=list(EMPTY_VILLAGE["c"]), r=26), dict(id="lived_village", c=list(LIVED_VILLAGE["c"]), r=10)],

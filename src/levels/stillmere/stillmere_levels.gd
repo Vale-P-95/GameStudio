@@ -26,7 +26,7 @@ static func _build_piece(entry: Dictionary) -> StaticBody3D:
 	body.name = piece
 	body.collision_layer = StillmereWorld.LAYER_WORLD
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
-	body.rotation_degrees.y = float(entry["yaw"])
+	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
 	var scale := Vector3(1.0, float(entry["sy"]), 1.0)
 	for level in LOD_RANGES.size():
 		var suffix := "" if level == 0 else "_LOD%d" % level
@@ -42,6 +42,14 @@ static func _build_piece(entry: Dictionary) -> StaticBody3D:
 			if level + 1 < LOD_RANGES.size():
 				mesh.visibility_range_end = LOD_RANGES[level + 1]
 		body.add_child(model)
+	for door: Dictionary in entry.get("doors", []):
+		var leaf := _instance(
+			piece, "_" + String(door["file"]).get_basename().get_slice(piece + "_", 1)
+		)
+		if leaf != null:
+			leaf.position = Vector3(float(door["x"]), float(door["y"]), float(door["z"]))
+			leaf.rotation_degrees.y = float(door["yaw"])
+			body.add_child(leaf)
 	var solid := _instance(piece, "_collision") if bool(entry["solid"]) else null
 	if solid != null:
 		# The "-colonly" suffix makes the importer turn the mesh into a ready collision shape.

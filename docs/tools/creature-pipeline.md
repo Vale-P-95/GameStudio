@@ -78,6 +78,21 @@ anche nei TOML:
 - **Ritocchi alla texture in coordinate del modello** (`texel.py`, dal 22/12): dà posizione e normale di ogni texel, riempie lo
   spazio tra le isole (niente puntini neri nei LOD) e porta in registro una vista della tavola con il flusso ottico, per vestiti e
   accessori. Esempi: `assets/art/creatures/leprecauno/scripts/02_colori.py` e `fate/scripts/02_colori.py`.
+- **Tasselli di tono diverso** (`tasselli.py`, dal 22/12): piccole isole UV più chiare o più scure dei vicini, visibili come poligoni sulla pelliccia.
+  Lo script le riporta al tono medio dei texel vicini nello spazio 3D e tiene la grana: `python tasselli.py modello.glb BC.png uscita.png 6`.
+- **Denti, spine e ciocche** (dal 22/12): si riconoscono dalla forma, non dal colore. Le pieghe concave oltre 14 gradi separano ogni dente dal labbro;
+  esempi in `assets/art/creatures/mapinguari/scripts/mapinguari_denti.py`.
+- **Attaccatura dei capelli** (`attaccatura.py`, dal 22/12): separa pelle e ciocche seguendo le pieghe della forma e ridà a ognuna il suo
+  colore. Serve quando il primo piano mostra bordi frastagliati o pezzi di pelle sulle ciocche. Esempio: anguana.
+- **Incarnato continuo** (`incarnato.py`, dal 22/12): per i volti umani, dopo `attaccatura.py`. Toglie ombre dipinte, aloni attorno alle
+  sopracciglia, chiazze alle tempie e occhiaie, e lascia intatti sopracciglia, ciglia e labbra. Si vede solo nel primo piano: guardarlo
+  a 1200 px prima di unire. Esempio: `assets/art/creatures/anguana/scripts/volto.json`.
+- **Teste montate su un corpo** (dal 22/12): se una parte è specchiata, le facce si girano verso l'esterno e le normali personalizzate si
+  tolgono, altrimenti la luce cade al contrario. Esempio in `assets/art/creatures/orochi/scripts/orochi_normali.py`.
+- **Confronto con la tavola:** render con `--fronte` e soggetto ritagliato alla stessa altezza della vista della tavola, poi i due primi piani.
+- **Resti dell'occhio dipinto** (`orlo_occhio.py`, dal 22/12): attorno alla calotta di `occhi_calotta.py` le schegge dell'occhio della base
+  diventano la rima scura della palpebra. Solo per musi scuri; negli altri casi, volpe compresa, si usa `palpebre.py`. Controllare sempre
+  l'angolo interno dell'occhio di tre quarti, dove i resti si vedono di più.
 - **Triangoli piegati dopo la riduzione** (`pieghe.py`, dal 22/12): segni scuri piccoli sulla pelle liscia sono spesso triangoli
   rovesciati, non difetti della texture. `python pieghe.py modello.glb uscita.glb` li distende senza toccare UV e texture; si passa su
   tutti i LOD, poi si ripete la QA. Per rifare liscia una zona intera, esempio in `fate/scripts/01b_chignon.py`.
@@ -291,6 +306,33 @@ Colori fedeli al concept senza proiezione (tavole di props con una sola vista pe
 base color finche' la sagoma del render ha il colore medio del soggetto nella tavola). Esempi in
 `assets/art/3d/environments/cedar_deep/README.md`.
 
+## Animazioni a 60 fps per i quattro zampe (22/12/2026)
+
+`animazione/` sostituisce `rig_clips_quadruped.py` e `rig_clips_tired.py` per le creature nuove o rifatte. Il movimento si calcola prima in
+numpy, si controlla in pochi secondi e solo alla fine si scrive in Blender. Segue `design/art/guida-animazioni.md`. Primo uso: Hodag.
+
+| File | Cosa fa |
+| --- | --- |
+| `motore.py` | curve morbide, scheletro, zampe piantate con IK a due ossa e tallone che si alza da solo, `Settle` (testa, coda e pancia seguono in ritardo e non entrano nel terreno) |
+| `clip_quadrupede.py` | `Idle`, `Walk`, `Run`, `Hit`, `Yield`, `Roar`, `TiredIdle`, `TiredWalk` e gli attacchi `cornata`, `spazzata`, `carica` |
+| `cerca_galoppo.py` | cerca oscillazione e beccheggio del galoppo in cui le zampe arrivano a terra senza allungarsi; il risultato va in `run_body` |
+| `controlla_clip.py` | limiti: 50° in 1/60 s per osso, 0,15 m/s di scivolamento, 0,06 m di errore delle zampe, 0,05 m di corpo nel terreno |
+| `parti_rompibili.py` | stacca corna o coda come mesh a parte, con il moncone spezzato sotto (`[[parti]]` nel toml) |
+| `esporta_clip.py` | scrive le chiavi ed esporta `<id>_rigged.glb` e `<id>_tired.glb`; `--pose clip:secondi` salva una posa ferma per guardare la pelle |
+
+```bash
+cd tools/creature_pipeline/animazione
+blender -b hodag_rig.blend -P parti_rompibili.py -- --config ../examples/hodag/hodag_rig.toml --out hodag_parti.blend   # facoltativo
+blender -b hodag_parti.blend -P esporta_clip.py -- --npz hodag.npz
+python controlla_clip.py hodag.npz clip_quadrupede ../examples/hodag/hodag_rig.toml
+blender -b hodag_parti.blend -P esporta_clip.py -- --npz hodag.npz --modulo clip_quadrupede \
+  --config ../examples/hodag/hodag_rig.toml --out hodag_clip.blend --glb-out hodag_rigged.glb --tired-out hodag_tired.glb
+```
+
+**Una clip per attacco.** In `[clips.attacchi.<movimento>]` si scrivono il nome, uguale ad `AttackData.id`, e i tempi di anticipazione, colpo e
+recupero, uguali a quelli dell'attacco. `CreatureAnimator` usa quella clip se c'è, altrimenti `Attack`. `Roar` parte con il muggito.
+Le velocità naturali del passo e della corsa, stampate dai controlli, moltiplicate per la scala del modello vanno in `walk_speed` e `run_speed`.
+
 ## Clip di stanchezza (22/12/2026)
 
 `blender/rig_clips_tired.py` crea TiredIdle e TiredWalk per uno scheletro a quattro zampe (postura incrinata del
@@ -299,7 +341,48 @@ Va eseguito su ogni creatura: le rotazioni dipendono dalla posa di riposo del su
 modulo `bpy` di PyPI.
 
 ```bash
-blender -b -P tools/creature_pipeline/blender/rig_clips_tired.py -- --rigged assets/art/creatures/hodag/hodag_rigged.glb \
-  --config tools/creature_pipeline/examples/hodag/hodag_rig.toml --out assets/art/creatures/hodag/hodag_tired.glb
+blender -b -P tools/creature_pipeline/blender/rig_clips_tired.py -- --rigged assets/art/creatures/kelpie/kelpie_rigged.glb \
+  --config tools/creature_pipeline/examples/kelpie/kelpie_rig.toml --out assets/art/creatures/kelpie/kelpie_tired.glb
 ```
 
+## Scheletro e clip del piccolo popolo (22/12/2026)
+
+I dieci leprecauni e fate hanno `<id>_rigged.glb` accanto al GLB statico: scheletro, pezzi molli e clip `Idle`, `Walk`, `Run`,
+`Attack`, `Hit`, `Yield` (i nomi del `CreatureAnimator`) più `Talk`, `Bow`, `Point` e, solo per le fate, `Dance`. Nessun credito:
+il movimento viene dalle clip di Wren, riadattato a ogni corpo, con gesti propri per carattere.
+
+1. `blender/clip_sorgente.py`: estrae le clip di Wren in un `.npz` neutro (60 fotogrammi al secondo).
+2. `blender/rig_piccolo_popolo.py`: scheletro e pesi dai punti in `examples/<id>/<id>_rig.json`. Le versioni ricavate (fiera, cenciaio,
+   autunno, ninfea) usano il JSON della loro base con `--base <base>.glb`. Accessori con ossa proprie: tenda, monete, sacco, stracci,
+   boccioli. `"braccia": "taglio"` separa le mani saldate al vestito (fata tonda e ninfea).
+3. `clip_piccolo_popolo.py` con `movimento.py`: calcola le clip senza Blender. `CARATTERI` tiene postura, passo, ritmo, battito d'ali.
+   Barbe, gonne, tende e monete sono molle con urti sul corpo. Stampa scivolamento dei piedi, chiusura dei cicli e scatto massimo.
+4. `blender/clip_scrivi.py`: scrive le azioni ed esporta. `alleggerisci_glb.py`: normali e superfici in JPEG 4:4:4 (da 34 a 21 MB circa);
+   il GLB statico resta quello senza perdite.
+
+```bash
+blender -b -P tools/creature_pipeline/blender/clip_sorgente.py -- assets/art/3d/characters/wren/char_wren_v01.glb wren.npz Idle_Loop Walk_Loop ...
+blender -b -P tools/creature_pipeline/blender/rig_piccolo_popolo.py -- fata_tonda.glb tools/creature_pipeline/examples/fata_tonda/fata_tonda_rig.json fata_tonda.blend
+python tools/creature_pipeline/clip_piccolo_popolo.py fata_tonda_pesi.npz wren.npz fata_tonda fata_tonda_clip.npz
+blender -b -P tools/creature_pipeline/blender/clip_scrivi.py -- fata_tonda.blend fata_tonda_clip.npz fata_tonda_anim.blend fata_tonda_r.glb 1
+python tools/creature_pipeline/alleggerisci_glb.py fata_tonda_r.glb fata_tonda_rigged.glb 95 85
+```
+
+Valori per `CreatureAnimator` (metri al secondo; `attack_contact` è 0,43 per i leprecauni e 0,45 per le fate):
+
+| Creatura | `walk_speed` | `run_speed` |
+| --- | --- | --- |
+| `leprecauno` | 0,49 | 1,66 |
+| `leprecauno_panciuto` | 0,31 | 1,08 |
+| `leprecauno_anziano` | 0,19 | 1,02 |
+| `leprecauno_fiera` | 0,39 | 1,84 |
+| `leprecauno_cenciaio` | 0,39 | 1,38 |
+| `fate` | 0,90 | 3,00 |
+| `fata_uomo` | 1,08 | 3,60 |
+| `fata_tonda` | 0,82 | 2,74 |
+| `fata_uomo_autunno` | 1,02 | 3,41 |
+| `fata_tonda_ninfea` | 0,87 | 2,91 |
+
+Le fate volano a circa 0,4 volte la loro altezza da terra: la quota è già nelle clip, il nodo resta al suolo.
+Prova: `tests/integration/creatures/test_small_folk_clips.gd` (clip presenti, nessuno scatto fra le mosse, resa riconoscibile).
+Limite: la bocca non ha ossa, quindi nel parlato si muovono testa, busto, mani, sguardo, baffi e barba.

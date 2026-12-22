@@ -14,6 +14,7 @@ const ROWS: Array[Array] = [
 	[&"posture_scale", "UI.ASSIST.POSTURE", 1.0, 2.0, 0.1],
 	[&"damage_taken_scale", "UI.ASSIST.DAMAGE", 0.25, 1.0, 0.05],
 	[&"game_speed", "UI.ASSIST.SPEED", 0.7, 1.0, 0.05],
+	[&"shake_strength", "UI.ASSIST.SHAKE", 0.0, 1.0, 0.1],
 ]
 
 ## Injected in tests; GameSession's when left empty.
@@ -82,6 +83,7 @@ func _build() -> HSlider:
 	done.custom_minimum_size = Vector2(120, 40)
 	done.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	done.pressed.connect(close)
+	UiSounds.click(done)
 	column.add_child(done)
 	return first
 

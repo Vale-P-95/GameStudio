@@ -6,9 +6,7 @@ Prima creatura chiave di Cedar Deep (capitolo 5). Tavola comune: `../tarantasio_
 |---|---|
 | Base | Hunyuan 3D v3 da `humbaba_riferimento_higgsfield.jpg` (senza splendori), 198.308 tris |
 | Misure | 4,5 m di altezza |
-| LOD0 | corpo 44.278 tris (testa, volto e mani protetti nel decimate) + 7 splendori da 864 tris = 50.326 |
-| LOD1 | corpo 22.138 tris (`humbaba_LOD1.glb`; gli splendori sono gia' leggeri e restano quelli del LOD0) |
-| Pipeline | 58,6 s (bake CPU 20 s), in parallelo con il Tarantasio |
+| LOD0 / LOD1 / LOD2 | 101.172 / 56.346 / 29.450 tris con occhi e splendori (22/12/2026, dettagli in `assets/art/creatures/humbaba/README.md`) |
 | QA / export Godot | corpo PASS; con gli splendori l'unico avviso e' "parti staccate", voluto: gli anelli non toccano il corpo. Export PASS |
 | IoU sul riferimento | 0,91 (uguale alla base grezza: il decimate non perde fedelta') |
 

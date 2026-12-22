@@ -1,6 +1,6 @@
 # ---------- Borgo sotto la rovina (concept hollow-plains-insieme-borgo-sotto-rovina): muri a secco, gradoni consumati, mura di cresta, grande arco.
 # Gli stessi conci sbozzati del mastio (block, chunk, old_wall), l'erba che copre i cigli e l'edera che cade a tralci.
-GOLD_, GOLD2, GOLD3 = '#F0CB8C', '#DDBB84', '#FBDDA0'
+GOLD_, GOLD2, GOLD3 = '#F0CB8C', '#DDBB84', '#FBDDA0'; GOLDW = '#EAC588'; STEP_ = ('#DCC69C', '#D2BC94', '#E2CEA6', '#CDB48A')
 def sod(mb, R, x0, x1, top, y0, y1, lip=.16, hang=.14, dens=26, hgt=(.10, .30), gold=.5):
     """Zolla erbosa che copre un ciglio e ne scavalca il bordo: top(x) = quota, y0 = filo del muro davanti, y1 = dietro."""
     nu, nv = max(2, round((x1-x0)/L3(.16, .38, .9))), L3(6, 4, 2); sd = R.uniform(0, 90)
@@ -43,12 +43,12 @@ def crop_foot(mb, R, x0, x1, y, k=10, stones=True):
 def dry_wall(mb, R, H, x0, x1, crest, bulge=None, th=.5, row=(.21, .47), z0=-.55, seed=0):
     """Paramento a secco inclinato: conci dorati a corsi ondulati di altezza diversa; crest(x) = scarto del ciglio; bulge(x, z) = pancia verso il davanti."""
     f0 = len(mb.v); bat = .055
-    with put(mb, 0, 0, 0, 0, -math.degrees(bat)), tint(mb, GOLD_ if H < 2 else '#EAC588'): old_wall(mb, R, lambda a, b: [(x0, x1)], z0, H-.13, .30, x1, row=row, d=.15, inner=False)
+    with put(mb, 0, 0, 0, 0, -math.degrees(bat)), tint(mb, GOLD_ if H < 2 else GOLDW): old_wall(mb, R, lambda a, b: [(x0, x1)], z0, H-.13, .30, x1, row=row, d=.15, inner=False)
     n = max(2, round((x1-x0)/L3(.46, .62, 1.1))); cut = [lerp(x0, x1, i/n)+(R.uniform(-.09, .09) if 0 < i < n else 0) for i in range(n+1)]
     with tint(mb, GOLD3):                                                                      # corso di ciglio: pietre piatte e sporgenti, a quote diverse
         for a, b in zip(cut, cut[1:]): h = R.uniform(.15, .27); chunk(mb, R, ((a+b)/2, H*bat+.10+R.uniform(-.05, .03), H-.08+crest((a+b)/2)), ((b-a)*1.12, .52, h), False, C.lod == 0)
     if x1 > .5:                                                                                   # pietre a cavallo del giunto: rompono la riga verticale tra un modulo e l'altro
-        with tint(mb, GOLD_ if H < 2 else '#EAC588'):
+        with tint(mb, GOLD_ if H < 2 else GOLDW):
             for i in range(L3(3, 2, 1) if H > 2 else 1): z = H*(i+.55+R.uniform(-.2, .2))/(3 if H > 2 else 1.3); chunk(mb, R, (x1+R.uniform(-.04, .06), -.03+z*bat, z), (R.uniform(.42, .62), .34, R.uniform(.22, .34)), False, C.lod == 0)
     if bulge:
         for i in range(f0, len(mb.v)): v = mb.v[i]; mb.v[i] = Vector((v.x, v.y-bulge(v.x, v.z), v.z))
@@ -63,7 +63,7 @@ def wall_dry(H, kind, seed=0):
             if kind != 'bulge': dry_wall(mb, R, H, x0, x1, crest)
             else:                                                                                 # spanciatura e breccia in cima, con le pietre a terra
                 f0 = len(mb.v)
-                with put(mb, 0, 0, 0, 0, -math.degrees(.055)), tint(mb, GOLD_ if not hi else '#EAC588'): old_wall(mb, R, lambda a, b: [(x0, x1)] if b < H*.70 else [(x0, .55-.40+.12*n3((b*3, 1, 0), 1.)), (1.02+.1*n3((b*3, 5, 0), 1.), x1)], -.55, H-.13, .30, x1, broken=lambda x, z: .0 < x < 1.3, row=(.21, .47), d=.15, inner=False)
+                with put(mb, 0, 0, 0, 0, -math.degrees(.055)), tint(mb, GOLD_ if not hi else GOLDW): old_wall(mb, R, lambda a, b: [(x0, x1)] if b < H*.70 else [(x0, .55-.40+.12*n3((b*3, 1, 0), 1.)), (1.02+.1*n3((b*3, 5, 0), 1.), x1)], -.55, H-.13, .30, x1, broken=lambda x, z: .0 < x < 1.3, row=(.21, .47), d=.15, inner=False)
                 with tint(mb, GOLD3): [chunk(mb, R, (x, y_+.10, H-.08), (.55, .5, .2), False, C.lod == 0) for x in (-1.22, -.72, -.25, 1.30)]
                 for i in range(f0, len(mb.v)): v = mb.v[i]; mb.v[i] = Vector((v.x, v.y-bul(v.x, v.z), v.z))
                 with tint(mb, '#7A5C3E'): sheet(mb, lambda u, v: Vector((lerp(.0, 1.2, u), lerp(y_+.12, .55, v)+.06*n3((u*4, v*4, 1), 1.), lerp(H*.62, H-.02, v**.8))), L3(6, 4, 2), L3(4, 3, 1), PLASTER, .8)     # terra che scivola dalla breccia
@@ -109,7 +109,7 @@ def _stairs_worn(R, W=3.4):
     Z = lambda y: (y+L/2)*H/L
     for i in range(n):
         y0, y1 = Y[i], Y[i+1]; z, zl = Z(y1), Z(y0); m = V.choice((2, 3, 3)) if C.lod < 2 else 2; ov = V.uniform(-.14, .16); cut = [-W/2-ov+V.uniform(-.1, .1)]+[lerp(-W/2, W/2, (k+1)/m)+V.uniform(-.28, .28) for k in range(m-1)]+[W/2+V.uniform(-.12, .2)]
-        with tint(mb, V.choice(('#DCC69C', '#D2BC94', '#E2CEA6', '#CDB48A'))):
+        with tint(mb, V.choice(STEP_)):
             for a, b in zip(cut, cut[1:]): worn_slab(mb, R, a+.015, b-.015, y0-R.uniform(.0, .07), y1+.06, z+R.uniform(-.012, .010), z-zl+.16)
         quad(mb, [(-W/2-.2, y0+.05, z-.05), (W/2+.2, y0+.05, z-.05), (W/2+.2, y1+.05, z-.05), (-W/2-.2, y1+.05, z-.05)], PLASTER, (.40, .32, .22)); quad(mb, [(-W/2-.2, y0+.06, zl-.3), (W/2+.2, y0+.06, zl-.3), (W/2+.2, y0+.06, z-.05), (-W/2-.2, y0+.06, z-.05)], PLASTER, (.34, .27, .19))
         for _ in range(L3(64, 20, 5)):                                                            # erba nella fuga in fondo alla pedata e tra le lastre; rada dove si cammina
@@ -131,11 +131,11 @@ def stairs_curve(sg):
         W, L, H, th = 4.5, 7.8, 3.25, math.radians(35); mb, _ = _stairs_worn(R, W); r = L/(2*math.sin(th/2)); c = r*math.cos(th/2)
         w = lambda x, y: (lambda a, q: (sg*(q*math.cos(a)-c), q*math.sin(a)))(y/L*th, r+sg*x)
         for v in mb.v: v.x, v.y = w(v.x, v.y)
-        k = 6; B = []
-        for i in range(k):
-            a = (i+.5)/k*th-th/2; px, py = sg*(r*math.cos(a)-c), r*math.sin(a); rot = sg*a; qx, qy = px*math.cos(rot)+py*math.sin(rot), -px*math.sin(rot)+py*math.cos(rot); h = r*th/k/2+.22
-            z = lambda t: H*(i+t)/k; e = .22/(r*th/k)
-            B.append(((qx-W/2-.2, qy-h, -.3), (qx+W/2+.2, qy+h, 0), 'rot', math.degrees(rot), z(-e), z(1+e)))
+        n = 24; hw = W/2+.2; V_ = []; F = []                                                       # una sola striscia continua: niente spigoli tra una scatola e l'altra
+        for i in range(n+1):
+            a = i/n*th-th/2; V_ += [(sg*(q*math.cos(a)-c), q*math.sin(a), z) for q in (r-hw, r+hw) for z in (-.3, max(.0, H*i/n))]
+        for i in range(n): a, b = 4*i, 4*i+4; F += [(a+1, a+3, b+3, b+1), (a, b, b+2, a+2), (a, a+1, b+1, b), (a+2, b+2, b+3, a+3)]
+        F += [(0, 2, 3, 1), (4*n, 4*n+1, 4*n+3, 4*n+2)]; B = [('mesh', V_, F if sg > 0 else [f[::-1] for f in F])]
         return mb, B
     return go
 def _bank(mb, R, top, sg, dw=0):

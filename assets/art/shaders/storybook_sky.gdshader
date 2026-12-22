@@ -22,7 +22,11 @@ uniform vec3 cloud_shade_color : source_color = vec3(0.62, 0.66, 0.68);
 uniform float cloud_coverage : hint_range(0.0, 1.0) = 0.5;
 uniform float cloud_softness : hint_range(0.01, 0.5) = 0.18;
 uniform float cloud_scale = 0.12;
-uniform vec2 cloud_wind = vec2(0.006, 0.002);
+// Drift speed on the dome; the direction is the land's one wind (`wind_field`).
+uniform float cloud_speed = 0.0063;
+global uniform vec4 wind_field;
+// How much the cloud edges are dragged into brush strokes (0 = smooth noise).
+uniform float brush_strength : hint_range(0.0, 1.0) = 0.6;
 // How many painted tones the clouds use (3 = light, middle, shadow).
 uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
@@ -30,10 +34,15 @@ uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float star_density : hint_range(0.0, 0.1) = 0.032;
 
-float cloud_density(vec2 uv, float t) {
-	float a = texture(cloud_noise, uv + cloud_wind * t).r;
-	float b = texture(cloud_noise, uv * 2.3 - cloud_wind * 1.7 * t + vec2(0.37, 0.11)).r;
-	float n = a * 0.68 + b * 0.32;
+// `wind` is the direction on the ground. Minus: the pattern then travels downwind.
+float cloud_density(vec2 uv, vec2 wind, float t) {
+	vec2 drift = wind * cloud_speed * t;
+	float a = texture(cloud_noise, uv - drift).r;
+	float b = texture(cloud_noise, uv * 2.3 - drift * 1.7 + vec2(0.37, 0.11)).r;
+	// A stroke: noise stretched along the wind, so edges drag like a loaded brush.
+	vec2 local = vec2(dot(uv - drift, wind), dot(uv - drift, vec2(-wind.y, wind.x)));
+	float stroke = texture(cloud_noise, local * vec2(1.6, 7.0) + vec2(b, a) * 0.35).r;
+	float n = a * 0.68 + b * 0.32 + (stroke - 0.5) * 0.3 * brush_strength;
 	float edge = 1.0 - cloud_coverage;
 	return smoothstep(edge - cloud_softness, edge + cloud_softness, n);
 }
@@ -76,9 +85,10 @@ void sky() {
 		vec2 uv = dir.xz / (dir.y + 0.25) * cloud_scale;
 		// The radiance pass skips the wind, so reflections do not need a new cubemap every frame.
 		float t = AT_CUBEMAP_PASS ? 0.0 : TIME;
-		float d = cloud_density(uv, t);
+		vec2 wind = dot(wind_field.xy, wind_field.xy) > 0.0 ? normalize(wind_field.xy) : vec2(0.95, 0.32);
+		float d = cloud_density(uv, wind, t);
 		// Light comes from the sun side of each cloud: sample a little toward the sun.
-		float d_sun = cloud_density(uv + sun_dir.xz * 0.04, t);
+		float d_sun = cloud_density(uv + sun_dir.xz * 0.04, wind, t);
 		float lit = clamp(0.6 + (d - d_sun) * 2.5 + halo * 0.5, 0.0, 1.0);
 		// Painted tones with a soft step between them: a hard floor() drew stair edges.
 		float band = lit * cloud_tones;

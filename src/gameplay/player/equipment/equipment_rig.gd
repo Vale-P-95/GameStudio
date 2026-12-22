@@ -40,9 +40,9 @@ const OUTFIT_BODY := "OutfitBody"
 ## Solved from the bone's rest frame: see the equipment README.
 @export var back_offset := Transform3D(
 	Basis(
-		Vector3(-0.8233, -0.3132, 0.4734),
-		Vector3(-0.3168, -0.4385, -0.8410),
-		Vector3(0.4710, -0.8424, 0.2619)
+		Vector3(-0.8421, -0.2861, 0.4572),
+		Vector3(-0.1023, -0.7476, -0.6561),
+		Vector3(0.5296, -0.5993, 0.6004)
 	),
 	Vector3(0.0917, -0.2688, -0.0008)
 )
