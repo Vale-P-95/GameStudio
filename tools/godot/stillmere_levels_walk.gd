@@ -114,4 +114,8 @@ func _go_to(goal: Vector2) -> bool:
 			return true
 		_step(here.direction_to(goal) * RUN)
 		await get_tree().physics_frame
+	for c in _walker.get_slide_collision_count():
+		var hit := _walker.get_slide_collision(c)
+		var who := hit.get_collider() as Node
+		print("hit ", who.get_path(), " ", hit.get_position(), " ", hit.get_normal())
 	return false

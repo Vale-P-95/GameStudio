@@ -2183,5 +2183,12 @@
    "length_m": 482
   }
  ],
- "critical_path_total_m": 3174
+ "critical_path_total_m": 3174,
+ "no_cliffs": [
+  [
+   166.0,
+   124.0,
+   22
+  ]
+ ]
 }

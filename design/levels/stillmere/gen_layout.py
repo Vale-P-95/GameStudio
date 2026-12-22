@@ -246,7 +246,7 @@ def shrine_pieces(add):
         for z, base, sy in [(132.6, 0.15, 1.03), (128.6, 2.85, 0.8)]:
             add("marsh_retain_250", SHRINE[0] + side * 4.6, base, z, 0.0, sy, solid=False)
     # tavole tra la passerella e le scale: senza, il terreno scende e resta uno scalino
-    add("marsh_pier_4", SHRINE[0], 0.41, 141.0, 0.0)
+    add("marsh_pier_4", SHRINE[0], 0.35, 141.0, 0.0)
     for f, y in SHRINE_FLIGHTS:
         add("marsh_stairs_stone", SHRINE[0], y, SHRINE_FOOT - f - FLIGHT_RUN / 2, 0.0, lift=0.1)
     for i, (x, z, y) in enumerate([(154, 116, 0.3), (178, 115, 0.0), (171, 107, 0.0),
@@ -928,6 +928,7 @@ def main():
                   for q, c in [(q, {"S06i": "hodag", "S08f": "kappa", "S10i": "tarantasio"}[q["id"]]) for q in pois if q["kind"] == "inkwell"]],
         pois=pois, arenas=dict(hodag=HODAG, kappa=FORD, tarantasio=HOLLOW_ARENA), critical_path=crit,
         critical_path_total_m=sum(c["length_m"] for c in crit),
+        no_cliffs=[[SHRINE[0], SHRINE[1] + 2, 22]],  # ripiani costruiti: muri, non roccia
     )
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
