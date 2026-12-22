@@ -14,6 +14,19 @@ signal dive_changed(diving: bool)
 
 ## Depth of the hit box that leads a charge, metres.
 const CHARGE_DEPTH := 4.0
+## How deep it sinks during a dive, metres.
+const DIVE_DEPTH := 4.6
+## Seconds to sink out of sight, and to rise again.
+const DIVE_BLEND := 0.7
+## Nodes under `Visual` that ride on a bone of the model: the sacs hang from the
+## throat and the tail can be hit where it really is, not where it rests.
+const RIDERS: Dictionary[NodePath, StringName] = {
+	^"SacLeft": &"neck_02",
+	^"SacRight": &"neck_02",
+	^"SacLeftHurtbox": &"neck_02",
+	^"SacRightHurtbox": &"neck_02",
+	^"TailHurtbox": &"tail_05",
+}
 
 ## Seconds of the dive between phases.
 @export var dive_time: float = 3.0
@@ -41,6 +54,10 @@ var _dive_left := 0.0
 var _strand_left := 0.0
 var _no_fog_left := 0.0
 var _breath_pending := -1.0
+var _skeleton: Skeleton3D
+## Rider node -> [bone index, transform of the node in the bone's rest space].
+var _riders: Dictionary[Node3D, Array] = {}
+var _dive_tween: Tween
 
 
 func _ready() -> void:
@@ -54,6 +71,7 @@ func _ready() -> void:
 	var tail := get_node_or_null("TailPart") as BreakablePart
 	if tail != null:
 		tail.broken.connect(_on_tail_broken)
+	_bind_riders()
 
 
 func _physics_process(delta: float) -> void:
@@ -68,6 +86,7 @@ func _physics_process(delta: float) -> void:
 		if _dive_left <= 0.0:
 			_surface()
 	super._physics_process(delta)
+	_move_riders()
 
 
 ## The lock-on aims at the raised head.
@@ -121,18 +140,54 @@ func _on_phase_changed(_new_phase: int) -> void:
 	resolve.immune = true
 	bt_player.set_active(false)
 	stop()
-	visual.position.y = -2.5
+	_sink_to(-DIVE_DEPTH)
 	dive_changed.emit(true)
 
 
 func _surface() -> void:
 	diving = false
 	resolve.immune = false
-	visual.position.y = 0.0
+	_sink_to(0.0)
 	bt_player.set_active(true)
 	dive_changed.emit(false)
 	# It comes back up roaring: the new phase is heard as well as seen.
 	roared.emit()
+
+
+## Sinks or rises in a short glide: a body of 18 metres never blinks out of the water.
+func _sink_to(depth: float) -> void:
+	if _dive_tween != null:
+		_dive_tween.kill()
+	_dive_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_dive_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_dive_tween.tween_property(visual, "position:y", depth, DIVE_BLEND)
+
+
+func _bind_riders() -> void:
+	var found := visual.find_children("*", "Skeleton3D", true, false)
+	if found.is_empty():
+		return
+	_skeleton = found[0] as Skeleton3D
+	for path: NodePath in RIDERS:
+		var rider := visual.get_node_or_null(path) as Node3D
+		var bone := _skeleton.find_bone(RIDERS[path])
+		if rider == null or bone < 0:
+			continue
+		var rest := _skeleton_in_visual() * _skeleton.get_bone_global_rest(bone)
+		_riders[rider] = [bone, rest.affine_inverse() * rider.transform]
+
+
+func _move_riders() -> void:
+	if _riders.is_empty():
+		return
+	var base := _skeleton_in_visual()
+	for rider: Node3D in _riders:
+		var pose := base * _skeleton.get_bone_global_pose(_riders[rider][0])
+		rider.transform = pose * (_riders[rider][1] as Transform3D)
+
+
+func _skeleton_in_visual() -> Transform3D:
+	return visual.global_transform.affine_inverse() * _skeleton.global_transform
 
 
 func _on_attack_started(attack: AttackData) -> void:

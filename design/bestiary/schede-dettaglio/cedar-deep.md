@@ -11,6 +11,18 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 
 **Comportamento nel mondo.** Sorveglia senza riposo il confine interno del bosco e non dorme mai. Di giorno cammina lungo la linea dei cedri più vecchi, di notte resta fermo e i sette splendori illuminano il sottobosco. Vive con i suoi sette figli, più piccoli e simili a lui. Il leshy e il curupira lo lasciano fare, il basajaun lo saluta da lontano. Davanti a Wren non attacca: ascolta, e chiede cosa porta nel bosco. Teme il suono dell'ascia, che per lui è già una dichiarazione di guerra.
 
+**Movimento (per chi anima).**
+- Peso: 7 t su 7 m. Guardiano piantato come un tronco: piedi larghi, braccia fino alle ginocchia, gira prima la testa, poi il torso, poi i piedi.
+- Andatura: passo lento e lungo (3 m/s), con tutta la pianta; il suolo risponde a ogni appoggio e la barba di radici oscilla dopo di lui. La corsa (5,5 m/s) è una camminata pesante a torso inclinato, non un salto.
+- Spazzata col pugno (0,8 / 0,3 / 1,0 s): torsione del busto, braccio dietro; arco largo all'altezza delle ginocchia; il peso lo porta oltre e lo frena un piede.
+- Rovescio (0,6 / 0,25 / 0,8 s): partendo dalla fine della spazzata o da fermo, gomito alto e schiaffo di ritorno.
+- Pestone (1,0 / 0,3 / 1,4 s): ginocchio al petto, equilibrio su un piede; cade tutto il peso; resta piegato con il piede nel terreno.
+- Voce della piena (1,2 / 1,5 / 1,2 s): inspira gonfiando il petto, braccia indietro; grido a bocca enorme, barba e foglie spinte in avanti; si richiude lento.
+- Parola di fuoco (0,9 / 2,0 / 1,1 s): alza una mano aperta, gli splendori si accendono; la abbassa indicando il terreno.
+- Fiato di morte (1,3 / 3,0 / 1,5 s): si china in avanti appoggiandosi alle nocche, soffia spostando la testa piano da un lato all'altro.
+- Presa di radici (0,9 / 0,5 / 1,2 s): affonda le dita nel suolo, stringe il pugno, estrae la mano.
+- Se colpito: colpo leggero: non si muove, lo sguardo scende su chi l'ha colpito. Splendore spento: si copre il punto con la mano e arretra di mezzo passo. Equilibrio rotto: cade su un ginocchio, mano a terra, collo esposto. Sfinito: respiro a tutto il torso, testa bassa. È restio a combattere: tra un attacco e l'altro torna alla guardia, non insegue con foga.
+
 **Combattimento o prova.**
 - Prova: Wren deve dimostrare di non essere venuta per il legno. Deve restare sul sentiero, non toccare i cedri e rispondere alle sue domande con gli appunti giusti.
 - Patto: per toglierli la collera, Wren porta la prova che i boscaioli muoiono per mano del signore del bosco e non sua. Poi affronta il signore.
@@ -37,6 +49,13 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 **Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A forest spirit with a human shape, about 2.2 m tall, lean and tall next to a human figure for scale. Pale greenish skin like damp birch bark, a long beard and hair made of living grass and moss with small ferns, long thin fingers, calm unblinking pale eyes. Signature trait exaggerated by about 30%: its coat is buttoned on the wrong side and its shoes are on the wrong feet, with visible seams and stitching on the outside, and it casts no shadow, so the ground under its feet is clean and bright. Rough robes of undyed sacking in muted green. Pose: standing still on a barely visible side path, head tilted, one hand open palm-up in a gesture that could be a welcome or a warning. Setting: dense cedar forest, trunks like columns, green-black `#1F3A2E` shade, gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter front view, camera at shoulder height, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a treant, not a dryad.
 
 **Comportamento nel mondo.** Gira per i sentieri meno battuti e fa girare in tondo chi entra senza rispetto. Protegge gli animali del bosco e dà la sua protezione a cacciatori e pastori che gli lasciano offerte. In autunno sparisce sotto terra fino alla primavera. Con Wren è curioso e dispettoso, e diventa cordiale se trova un'offerta sul ceppo. Teme chi taglia senza chiedere.
+
+**Movimento (per chi anima).**
+- Peso: figura alta e asciutta, leggera per la sua altezza: non lascia ombra e sembra non premere il terreno.
+- Andatura: passo silenzioso a ginocchia alte, come tra le felci, senza rimbalzo; il busto resta quasi fermo, barba ed erba si muovono anche senza vento. Da fermo inclina la testa di lato, molto a lungo.
+- Non ha attacchi nel gioco. Saluto o avvertimento: mano aperta con il palmo in su, lenta.
+- Inganno: si volta di tre quarti e rientra tra i tronchi nella direzione sbagliata.
+- Se colpito: se colpito (via di lotta), si scompone come fronde spostate, si ritrae dietro un tronco e riappare altrove; nessun dolore mostrato.
 
 **Combattimento o prova.**
 - Patto: lasciare un'offerta su un ceppo (pane, sale, un dono semplice) e chiedere il permesso ad alta voce. La Resolve scende.
@@ -108,6 +127,13 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 **Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A giant wild forest lord about 3.5 m tall, twice a human, next to a human figure for scale. Immensely strong, broad shoulders, thick neck, gentle round face with a broad nose and calm dark eyes. Signature trait exaggerated by about 30%: very long shaggy hair and body fur that falls almost to the feet like a cloak, in deep brown with moss-green streaks and a few cedar twigs tangled in it. Large calloused hands, bare broad feet, a plain rope belt. Round forms, thin outline to show a benevolent nature. Pose: standing at the edge of the cedars, one hand cupped to the mouth ready to shout, head turned toward a distant stormy sky. Setting: cedar forest edge above a high pasture, green-black `#1F3A2E` shade with a gold shaft `#E8C468` on the fur. Light: shaft from above left, warm key, cool green fill, gold rim on the hair. Full body, three-quarter front view, camera at shoulder height, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a yeti or Bigfoot.
 
 **Comportamento nel mondo.** Sta nelle foreste fitte di montagna e nelle grotte sui pendii, vicino ai pascoli alti. Protegge le greggi dei pastori e grida quando arriva la tempesta o il lupo. Le pecore scuotono i campanacci quando lo sentono vicino. Si muove nel bosco senza farsi vedere. Custodisce con gelosia i segreti dei campi e dei mestieri. Con Wren è cortese ma sorveglia, e teme chi gli ruba i segreti con l'inganno.
+
+**Movimento (per chi anima).**
+- Peso: 420 kg, largo e stabile; la pelliccia lunga fino ai piedi nasconde le gambe e ondeggia in ritardo.
+- Andatura: passo ampio, calmo e sorprendentemente silenzioso, spalle che ruotano poco; scavalca i tronchi senza saltare.
+- Non ha attacchi. Grido di allarme: prende fiato col petto, porta una mano a lato della bocca, grida verso il cielo, poi ascolta immobile.
+- Sorveglianza: ruota lentamente la testa e socchiude gli occhi; con Wren annuisce appena.
+- Se colpito: non si combatte: se disturbato, raddrizza le spalle, fa un passo avanti e guarda fisso, senza colpire.
 
 **Combattimento o prova.**
 - Prova: seguirlo senza farsi vedere fino ai pascoli e avvisare i pastori prima del suo grido.
@@ -183,6 +209,13 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 **Aspetto per i prompt.** Stylized 3D game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation, chunky readable silhouette. A tall thin hairy canopy-dweller about 3.5 m tall when seated, with legs up to 4 m long, next to a human figure for scale. Narrow ribcage, long arms, small head with red eyes and teeth like rusted iron. Signature trait exaggerated by about 30%: extremely long, thin hairy legs ending in iron-like hooks, some pointing forward and some backward. Coarse dark brown hair over grey-brown skin, long bony fingers, the whole figure loose and gangly. Pose: sitting on a high cedar branch with legs dangling down, hooks open, head lowered watching the path below. Setting: cedar canopy at twenty meters, trunks like columns, green-black `#1F3A2E` shade with gold shafts `#E8C468`. Light: shaft from above, warm key, cool green fill, gold rim. Full body, three-quarter low view from below, subject centered, clear silhouette. Original design, no text, no logos, not resembling any existing game or film creature, not a giant spider.
 
 **Comportamento nel mondo.** Resta immobile sulle chiome più alte, vicino ai sentieri di caccia poco battuti. Prende chi passa con i piedi e lo solleva tra le fronde. Preferisce i cacciatori solitari. Qui è il braccio del signore del bosco, appostato per colpire chi difende gli alberi. Con Wren colpisce dall'alto e non parla. Teme chi guarda in alto.
+
+**Movimento (per chi anima).**
+- Peso: 600 kg appesi: il peso è sulle braccia e sul ramo, che si piega e risponde. Gambe lunghissime che pendono e oscillano in ritardo, come funi.
+- Andatura: quasi sempre immobile, muove solo le dita dei piedi e la testa. Si sposta di ramo in ramo a mano a mano, a pendolo. A terra è impacciato, ginocchia alte e lunghe falcate, mani vicine al suolo.
+- Presa (preparazione circa 1 s): smette di dondolare, apre gli uncini; le gambe scendono dritte; si richiudono e risalgono con uno strappo che incurva il ramo.
+- Picchiata (preparazione circa 0,6 s): si raccoglie contro il ramo; si lascia cadere a piedi avanti; atterra piegato e risale aggrappandosi al tronco.
+- Se colpito: colpo ai piedi: ritira le gambe di scatto e scuote il ramo. Uncini rotti: le gambe restano penzolanti, non affonda più la presa. Ramo spezzato: cade sgraziato su schiena e gomiti e impiega un momento a ritrovare le gambe. È il movimento di un cacciatore in agguato: la quiete prima del colpo deve essere totale.
 
 **Combattimento o prova.**
 - Presa: le gambe scendono come funi, arco d'oro verticale (1 s).
