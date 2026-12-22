@@ -9,8 +9,8 @@
 ## equip_0, equip_1). <weapons> is "blades" or "-" (the scene's own).
 ## <creature> is a creature scene placed <distance> m in front of Wren, or "-".
 ## A creature of that scene already in the level is moved there instead.
-## <hour> (0-24) holds the day clock there; <poi> moves Wren's spawn point, for
-## lands that have one. The HUD is hidden.
+## <hour> (0-24) holds the day clock there and brightens the land; <poi> moves
+## Wren's spawn point, for lands that have one. The HUD is hidden.
 ## Encode at 30 fps for half speed.
 extends SceneTree
 
@@ -18,8 +18,10 @@ const BLADES := [
 	"res://src/resources/weapons/serpent_blade.tres",
 	"res://src/resources/weapons/reed_sickle.tres",
 ]
+## Filmic exposure of captured lands.
+const CAPTURE_EXPOSURE := 2.2
 ## Camera place from Wren, in metres, with Wren facing -Z.
-const CAMERA_OFFSET := Vector3(2.9, 1.5, -1.4)
+const CAMERA_OFFSET := Vector3(4.3, 1.8, -0.9)
 
 var _steps: Dictionary[int, String] = {}
 var _args: PackedStringArray
@@ -27,6 +29,8 @@ var _player: Node3D
 var _camera: Camera3D
 var _frame := 0
 var _scene: Node
+var _enemy: Node3D
+var _focus := Vector3.ZERO
 
 
 func _initialize() -> void:
@@ -50,12 +54,20 @@ func _physics_process(_delta: float) -> bool:
 		_player.set("read_device_input", false)
 		_setup()
 	var centre := _player.global_position
-	_camera.look_at_from_position(_clear_view(centre), centre + Vector3(0, 1.0, -0.3))
+	var aim := centre + Vector3(0, 1.0, -0.3)
+	if is_instance_valid(_enemy):
+		# Both fighters in the picture.
+		aim = aim.lerp(_enemy.global_position + Vector3(0, 0.9, 0), 0.4)
+	_focus = aim if _frame == 1 else _focus.lerp(aim, 0.08)
+	_camera.look_at_from_position(_clear_view(centre), _focus)
 	_camera.make_current()
 	_hide_hud()
 	# Again for a while: the land applies its own start light on its first frames.
 	if _frame < 30 and _args.size() > 5:
 		_hold_hour(float(_args[5]))
+	if _frame == 20 and is_instance_valid(_enemy):
+		# Blows turn toward the enemy, as in play.
+		_player.get("lock_on").call("set_target", _enemy)
 	if _steps.has(_frame):
 		_apply(_steps[_frame])
 	return false
@@ -68,7 +80,7 @@ func _setup() -> void:
 	# A soft fill from the camera side: the motion must be readable even where
 	# the level is in shade.
 	var fill := DirectionalLight3D.new()
-	fill.light_energy = 0.5
+	fill.light_energy = 0.9
 	fill.rotation = Vector3(deg_to_rad(-25.0), deg_to_rad(115.0), 0.0)
 	root.add_child(fill)
 	if _args.size() > 2 and _args[2] == "blades":
@@ -80,15 +92,20 @@ func _setup() -> void:
 		_player.set("stats", stats)
 		_player.call("equip", 0)
 	if _args.size() > 3 and _args[3] != "-":
-		var creature := _find_creature(_args[3])
-		if creature == null:
-			creature = (load(_args[3]) as PackedScene).instantiate()
-			_player.get_parent().add_child(creature)
 		var distance := float(_args[4]) if _args.size() > 4 else 2.2
-		var place := _player.global_position + Vector3(0, 0, -distance)
-		if _scene.has_method("height_at"):
-			place.y = _scene.call("height_at", place.x, place.z) + 0.3
-		creature.global_position = place
+		var creature := _find_creature(_args[3])
+		if creature != null:
+			_enemy = creature
+			# It stays at home, or its leash would walk it away: Wren goes to it.
+			var spot := creature.global_position + Vector3(0, 0, distance)
+			if _scene.has_method("height_at"):
+				spot.y = _scene.call("height_at", spot.x, spot.z) + 0.3
+			_player.global_position = spot
+			return
+		creature = (load(_args[3]) as PackedScene).instantiate()
+		_player.get_parent().add_child(creature)
+		creature.global_position = _player.global_position + Vector3(0, 0, -distance)
+		_enemy = creature
 
 
 func _find_creature(path: String) -> Node3D:
@@ -120,6 +137,9 @@ func _hide_hud() -> void:
 func _hold_hour(hour: float) -> void:
 	for node in root.find_children("*", "DayNightCycle", true, false):
 		node.set("day_minutes", 0.0)
+		# The software renderer used for captures shows lands far darker.
+		node.set("exposure_high_sun", CAPTURE_EXPOSURE)
+		node.set("exposure_low_sun", CAPTURE_EXPOSURE)
 		node.set("holding", false)
 		node.set("time_of_day", hour)
 		node.call("apply")
