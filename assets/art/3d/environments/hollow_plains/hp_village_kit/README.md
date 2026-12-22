@@ -52,8 +52,8 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 89.752 / 22.470 / 10.374 | 2 |
 | `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,7 x 8,3 | 42.280 / 12.855 / 6.232 | 2 |
 | `mountain_water_mill_wheel` |  | 3,3 x 0,9 x 1,6 | 5.003 / 1.105 / 817 | - |
-| `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 32.184 / 9.241 / 4.461 | 1 |
-| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 23.592 / 8.038 / 3.448 | 1 |
+| `coast_fishmonger` | 31 pescivendolo | 7,9 x 7,3 x 5,5 | 60.049 / 20.947 / 6.481 | 1 |
+| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,4 x 11,1 | 19.147 / 6.608 / 3.284 | 1 |
 | `stables` | 33 stalle e maniscalco | 12,0 x 6,2 x 4,9 | 45.606 / 11.495 / 5.514 | - |
 | `cooperage` | 34 birraio e bottaio | 10,7 x 9,3 x 6,5 | 51.924 / 21.083 / 11.295 | 2 |
 | `bell_tower` | 35 torre campanaria | 5,9 x 6,1 x 12,9 | 37.894 / 14.091 / 7.143 | 2 |
@@ -287,3 +287,28 @@ Script `square.py`, concept `hollow-plains-insieme-piazza-mercato` e `hollow-pla
 | `garden_wall_250_b` | lo stesso, variante b con edera sul davanti | 3,5 x 1,5 x 2,5 | 9.388 / 1.966 / 921 |
 | `garden_wall_250_c` | lo stesso, variante c | 3,5 x 1,4 x 2,5 | 5.424 / 2.040 / 1.029 |
 | `garden_wall_pillar` | pilastro 0,7 x 0,7 m, alto 2,9, per angoli, testate e cancelli | 1,7 x 1,7 x 3,0 | 4.300 / 2.468 / 1.340 |
+
+## Porto di Narrows
+
+In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco rosa, legno verde mare, legno di deriva sui colmi. `coast_fishmonger` ha ora il tetto di valve a ventaglio e l'insegna intagliata a pesce, `coast_tide_tower` il cappuccio della porta tondo e gli scogli sfaccettati: nomi, porte e origini non cambiano.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `coast_house_pink` | casa rosa di testa: timpano sul fronte, zoccolo di pietra, scala e ballatoio a destra (piano interno a 0,95 m) | 6,5 x 6,7 x 6,1 | 45.665 / 14.046 / 6.230 | 1 |
+| `coast_house_pink_long` | casa rosa lunga con loggia di legno (piano a 0,45 m) | 9,6 x 5,4 x 5,4 | 45.308 / 12.482 / 5.792 | 1 |
+| `coast_boat_cabin_a` | capanna rosa sotto uno scafo rovesciato legato con funi, camino di ferro | 7,1 x 5,4 x 5,4 | 20.695 / 6.976 / 2.865 | 1 |
+| `coast_boat_cabin_b` | la stessa idea, più piccola e senza camino | 6,5 x 5,2 x 4,9 | 19.470 / 6.462 / 2.604 | 1 |
+| `coast_net_house` | casa delle reti: torre di pietra di 3 m e casotto di legno con ballatoio. Il retro si accosta a un gradone di 3 m, da cui si entra | 5,4 x 4,8 x 6,7 | 63.206 / 18.806 / 6.769 | 2 |
+| `coast_quay_house` | casa bassa di assi rosse con tettoia e pesci appesi | 9,4 x 5,3 x 4,7 | 32.895 / 9.721 / 4.500 | 1 |
+| `coast_quay_300_a` | banchina, modulo di 3 m: muro, pali, cordolo, lastricato profondo 2 m. Calpestio a 2 m sopra la sabbia | 3,9 x 3,6 x 2,5 | 5.004 / 1.665 / 443 |  |
+| `coast_quay_300_b` | come sopra, con scaletta e attrezzi | 3,9 x 3,6 x 2,6 | 8.085 / 2.663 / 726 |  |
+| `coast_quay_300_corner` | come sopra, con lo spigolo a destra | 4,0 x 3,5 x 2,9 | 5.666 / 2.243 / 630 |  |
+| `coast_quay_300_deck` | come sopra, con pontile di legno che sporge 2,75 m | 4,0 x 5,5 x 2,9 | 12.346 / 3.629 / 957 |  |
+| `coast_quay_300_steps` | come sopra, con la scala di legno fino alla sabbia | 4,0 x 6,0 x 2,9 | 7.613 / 2.021 / 629 |  |
+| `coast_stairs` | scala di pietra stretta tra i gradoni: sale 3,25 m su 7,8 m, paletti e corda | 3,9 x 8,1 x 4,2 | 12.090 / 3.225 / 1.657 |  |
+| `coast_smack` | barca da pesca con albero, sartie e vela raccolta, in secca sui puntelli | 6,9 x 4,4 x 5,4 | 16.387 / 5.904 / 1.755 |  |
+| `coast_rowboat` | barca a remi | 4,1 x 2,3 x 1,2 | 8.956 / 3.258 / 1.008 |  |
+| `coast_rowboat_teal` | barca a remi con corso verde mare | 3,8 x 2,2 x 1,2 | 8.764 / 3.234 / 996 |  |
+| `coast_catch` | pescato: casse di pesce, nasse, galleggianti e rete | 3,4 x 1,8 x 1,2 | 14.365 / 5.045 / 1.338 |  |
+
+Per montarlo: sabbia a quota 0, banchina a 2 m, primo gradone a 5,25 m, secondo a 8,5 m (una `coast_stairs` tra un livello e l'altro). `coast_net_house` va sul primo gradone, col retro contro il secondo. Le barche appoggiano a quota 0 con la prua verso -X; in acqua si abbassano di circa 0,25 m. I conci e i pali della banchina scendono 0,5 m sotto la sabbia.
