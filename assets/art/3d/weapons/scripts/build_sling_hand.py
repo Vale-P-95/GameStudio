@@ -441,9 +441,11 @@ def bake(kind, name, data):
     return image
 
 
-color = bake("EMIT", ("sling_hip_" if args.hip else "sling_hand_") + "color", False)
-normal = bake("NORMAL", ("sling_hip_" if args.hip else "sling_hand_") + "normal", True)
-rough = bake("ROUGHNESS", ("sling_hip_" if args.hip else "sling_hand_") + "rough", True)
+# T_: la cache dei test riconosce le texture estratte dai .glb da *_T_*
+TEXTURE = "T_SlingHip_" if args.hip else "T_SlingHand_"
+color = bake("EMIT", TEXTURE + "BC", False)
+normal = bake("NORMAL", TEXTURE + "N", True)
+rough = bake("ROUGHNESS", TEXTURE + "R", True)
 final = bpy.data.materials.new("SlingHand")
 final.use_nodes = True
 nodes, links = final.node_tree.nodes, final.node_tree.links
@@ -468,7 +470,7 @@ for o in made:
 def deliver():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.export_scene.gltf(filepath=args.out, export_format="GLB", use_selection=True, export_skins=not args.hip,
-                              export_animations=False, export_image_format="JPEG", export_image_quality=92)
+                              export_animations=False, export_image_format="WEBP", export_image_quality=96)
     print("SLING scritto", args.out)
 
 
