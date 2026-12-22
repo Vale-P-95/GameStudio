@@ -10,7 +10,7 @@ const REACH := 8.0
 ## `lines`: a list of [points, half width (m)], points being [x, z] pairs around the origin.
 static func build(lines: Array, land_size: float) -> Image:
 	var side := int(land_size)
-	var image := Image.create_empty(side, side, false, Image.FORMAT_RG8)
+	var image := Image.create_empty(side, side, false, Image.FORMAT_RGH)
 	image.fill(Color(1.0, 0.0, 0.0))
 	for line: Array in lines:
 		var points: Array = line[0]
