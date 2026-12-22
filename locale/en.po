@@ -391,3 +391,12 @@ msgstr "The page for this one does not mention a dragon."
 
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Talk"
+
+msgid "UI.PROP.FOLDED"
+msgstr "Folded cloth"
+
+msgid "UI.PROP.MORTAR"
+msgstr "Mortar"
+
+msgid "UI.PROP.QUILL"
+msgstr "Quill"

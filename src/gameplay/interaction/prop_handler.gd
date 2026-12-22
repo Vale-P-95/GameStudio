@@ -48,6 +48,8 @@ func _ready() -> void:
 	_ink.set_shader_parameter("width", 0.006)
 	_ink.set_shader_parameter("distance_gain", 0.0008)
 	get_tree().node_added.connect(_on_node_added)
+	for node in get_tree().root.find_children("*", "RigidBody3D", true, false):
+		_on_node_added(node)
 
 
 func _physics_process(delta: float) -> void:

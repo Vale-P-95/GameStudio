@@ -5,8 +5,9 @@ class_name FieldInteraction
 extends Node
 
 const TOOLS_DIR := "res://src/resources/tools"
-## Seconds of the reach for something on the ground or on a table.
-const GESTURE_TIME := 1.1
+## Seconds of kneeling for something on the ground, and of reaching to a table.
+const KNEEL_TIME := 2.2
+const REACH_TIME := 1.4
 
 ## Gathering points of this land, or null where there are none yet.
 var gathering: Gathering
@@ -17,6 +18,8 @@ var _world: StillmereWorld
 var _player: Player
 var _stores: Stores
 var _animator: PlayerAnimator
+var _rig: EquipmentRig
+var _hands_free := false
 var _prompt: String = ""
 var _busy := false
 
@@ -31,6 +34,8 @@ func _ready() -> void:
 	_bind_kit()
 	for node in _player.find_children("*", "PlayerAnimator", true, false):
 		_animator = node
+	for node in _player.find_children("*", "EquipmentRig", true, false):
+		_rig = node
 	props = PropHandler.new()
 	props.name = "Props"
 	props.setup(_player, _stores, GameSession.props, catalog)
@@ -47,6 +52,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_free_hands(_busy or props.mode == PropHandler.Mode.HOLDING)
 	var text := ""
 	var point := gathering.in_reach(_player) if gathering != null else null
 	var values := {"key": HintData.key_label(&"interact")}
@@ -60,6 +66,15 @@ func _process(_delta: float) -> void:
 	if text != _prompt:
 		_prompt = text
 		Events.action_prompt_changed.emit(text)
+
+
+## Weapons leave Wren's hands while she picks something up or carries it.
+func _free_hands(free: bool) -> void:
+	if _rig != null and free != _hands_free:
+		_hands_free = free
+		_rig.set_hands_free(free)
+		if _animator != null:
+			_animator.set_hands_free(free)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -107,11 +122,13 @@ func _gesture(at: Vector3, act: Callable) -> void:
 	_player.input.move = Vector2.ZERO
 	_player.velocity = Vector3.ZERO
 	_player.read_device_input = false
+	var high := to.y > 0.5
+	var seconds := REACH_TIME if high else KNEEL_TIME
 	if _animator != null:
-		_animator.gesture(&"reach" if to.y > 0.5 else &"pickup", GESTURE_TIME)
-	await get_tree().create_timer(GESTURE_TIME * 0.55).timeout
+		_animator.gesture(&"reach" if high else &"pickup", seconds)
+	await get_tree().create_timer(seconds * 0.55).timeout
 	act.call()
-	await get_tree().create_timer(GESTURE_TIME * 0.45).timeout
+	await get_tree().create_timer(seconds * 0.45).timeout
 	_player.read_device_input = true
 	_busy = false
 

@@ -284,6 +284,19 @@ func show_quick_tool(tool: QuickToolData) -> void:
 	hand.add_child(model)
 
 
+## Takes the weapon out of Wren's hands while she handles something else, and
+## gives it back.
+func set_hands_free(free: bool) -> void:
+	for hand: Node in [hand_mount, slot(off_hand_bone)]:
+		if hand == null:
+			continue
+		for child in hand.get_children():
+			if child.is_in_group(WeaponVisual.GROUP):
+				(child as Node3D).visible = not free
+	if placeholder != null and free:
+		placeholder.visible = false
+
+
 ## While Wren aims the sling (`ranged` non-null) the hand weapon goes out of
 ## sight and the sling leaves the hip for the hand; null puts them back.
 func show_sling_in_hand(ranged: Weapon) -> void:

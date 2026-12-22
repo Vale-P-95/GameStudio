@@ -391,3 +391,12 @@ msgstr "La pagina di questa cosa non parla di draghi."
 
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Parla"
+
+msgid "UI.PROP.FOLDED"
+msgstr "Panno piegato"
+
+msgid "UI.PROP.MORTAR"
+msgstr "Mortaio"
+
+msgid "UI.PROP.QUILL"
+msgstr "Penna d'oca"
