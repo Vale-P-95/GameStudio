@@ -9,6 +9,7 @@ class_name GrassRing
 extends Node3D
 
 const SHADER := preload("res://assets/art/shaders/storybook_grass.gdshader")
+const LITTER_SHADER := preload("res://assets/art/shaders/storybook_litter.gdshader")
 ## Cells refilled in one frame while the viewer walks.
 const CELLS_PER_FRAME := 2
 const COLOUR_KEYS := {
@@ -36,7 +37,9 @@ var _patches := FastNoiseLite.new()
 
 ## `spec`: cell (m), reach (cells on each side), per_cell (patches), kinds (names of
 ## GrassMeshes, from the shortest grass to the tallest), scale [min, max], colours (root, body,
-## tip, fresh, ear), freshness, sway, fade_in, fade_out. `patches` is the block of GroundPatches.
+## tip, fresh, ear), freshness, sway, fade_in, fade_out. With `litter` the kinds are those of
+## LitterMeshes, mixed at random (a repeated name comes up more often), and the colours are
+## stone, wood, straw and leaf. `patches` is the block of GroundPatches.
 ## `height_at` is a Callable(x, z) -> float; `allowed` a Callable(x, z) -> float: 0 no grass
 ## (roads, fields), 1 full grass. `zones`, when given, colours it like the ground.
 func setup(
@@ -55,9 +58,12 @@ func setup(
 	_kinds = PackedStringArray(spec["kinds"])
 	_patches.seed = int(spec.get("seed", 1))
 	_patches.frequency = 1.0 / float(spec.get("clump_metres", 14.0))
-	var paint := make_material(spec, patches)
+	var litter: bool = spec.get("litter", false)
+	var paint := litter_material(spec, patches) if litter else make_material(spec, patches)
 	for kind in _kinds:
-		var mesh := GrassMeshes.patch(kind)
+		if _meshes.has(kind):
+			continue
+		var mesh := LitterMeshes.patch(kind) if litter else GrassMeshes.patch(kind)
 		mesh.surface_set_material(0, paint)
 		_meshes[kind] = mesh
 
@@ -75,6 +81,19 @@ static func make_material(spec: Dictionary, patches: Dictionary) -> ShaderMateri
 	for key: String in ["fade_in", "fade_out"]:
 		if spec.has(key):
 			paint.set_shader_parameter(key, Vector2(float(spec[key][0]), float(spec[key][1])))
+	GroundPatches.apply(paint, patches)
+	return paint
+
+
+## Material of the small things on the ground, with the colours and distances of `spec`.
+static func litter_material(spec: Dictionary, patches: Dictionary) -> ShaderMaterial:
+	var paint := ShaderMaterial.new()
+	paint.shader = LITTER_SHADER
+	for key: String in spec.get("colours", {}):
+		paint.set_shader_parameter("%s_color" % key, Color(spec["colours"][key]))
+	if spec.has("fade_out"):
+		var fade: Array = spec["fade_out"]
+		paint.set_shader_parameter("fade_out", Vector2(float(fade[0]), float(fade[1])))
 	GroundPatches.apply(paint, patches)
 	return paint
 
@@ -192,7 +211,10 @@ func _fill(holder: Node3D, cell: Vector2i) -> void:
 		var pick := clampi(
 			int((clump + (spread - 0.5) * 0.25) * _kinds.size()), 0, _kinds.size() - 1
 		)
-		size *= (0.75 + 0.5 * clump) * (0.45 + 0.55 * share)
+		if _spec.get("litter", false):
+			pick = rng.randi() % _kinds.size()
+		else:
+			size *= (0.75 + 0.5 * clump) * (0.45 + 0.55 * share)
 		var key := _kinds[pick]
 		var multi := (holder.get_node(key) as MultiMeshInstance3D).multimesh
 		var count: int = counts.get(key, 0)

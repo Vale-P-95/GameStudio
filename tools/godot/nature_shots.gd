@@ -33,6 +33,19 @@ const VIEWS := {
 		"plains_morning"
 	],
 	"parete": ["tree_green", 2, Vector3(8, 2.2, 14), Vector3(-26, 5, -6), 65.0, "plains_noon"],
+	"roccia":
+	["", Vector3(-150, 0, 610), Vector3(0, 1.8, 0), Vector3(-60, 7, 44), 65.0, "plains_noon"],
+	"piede_roccia":
+	["", Vector3(-206, 0, 640), Vector3(0, 1.7, 0), Vector3(-12, 3, 8), 65.0, "plains_morning"],
+	"detriti":
+	["", Vector3(-214, 0, 643), Vector3(9, 1.7, -8), Vector3(-3, 1.5, 2), 65.0, "plains_noon"],
+	"campo":
+	["", Vector3(58, 0, 292), Vector3(0, 2.6, 0), Vector3(-26, 0, -34), 65.0, "plains_morning"],
+	"suolo":
+	["", Vector3(-26, 0, 338), Vector3(0, 1.5, 0), Vector3(-4, 0, -4), 65.0, "plains_noon"],
+	"controluce": ["tree_green", 12, Vector3(-9, 1.7, 7), Vector3(4, 3.2, -4), 65.0, "plains_edge"],
+	"mese":
+	["", Vector3(60, 0, 300), Vector3(0, 40, 0), Vector3(20, 34, -300), 34.0, "plains_noon"],
 	"panorama":
 	["", Vector3(140, 0, 420), Vector3(0, 70, 0), Vector3(-300, 0, -300), 60.0, "plains_morning"],
 }

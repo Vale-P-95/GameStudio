@@ -11,8 +11,6 @@ const LEVELS := 3
 ## Distance (m) at which each level gives way to the next, for a tree at scale 1 seen by a
 ## 65 degree camera on a 1080 line screen. The engine scales it for other screens and sizes.
 const LOD_ENDS: Array[float] = [28.0, 75.0]
-## World size of a pixel one metre away, for that camera.
-const PIXEL_AT_ONE_METRE := 0.00118
 ## Leaf atlases that wear the bark of another species.
 const BARK_OF := {"shrub": "oak"}
 
@@ -39,7 +37,7 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS) -> Mesh:
 		levels.append(source)
 	var joined := ArrayMesh.new()
 	for part: String in ["bark", "leaves"]:
-		_join(joined, levels, part, ends)
+		LodMesh.join(joined, levels, ends, part)
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
 			if joined.surface_get_material(last) == null:
@@ -52,44 +50,6 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS) -> Mesh:
 static func triangles(model: String, level: int) -> int:
 	var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
 	return source.get_faces().size() / 3 if source != null else 0
-
-
-## Adds to `joined` the surface of one part: the vertices of every level in one array, and one
-## index list per level.
-static func _join(joined: ArrayMesh, levels: Array[Mesh], part: String, ends: Array) -> void:
-	var verts := PackedVector3Array()
-	var normals := PackedVector3Array()
-	var colors := PackedColorArray()
-	var uvs := PackedVector2Array()
-	var lists: Array[PackedInt32Array] = []
-	for source in levels:
-		var list := PackedInt32Array()
-		for i in source.get_surface_count():
-			var paint := source.surface_get_material(i)
-			if paint == null or paint.resource_name != part:
-				continue
-			var arrays := source.surface_get_arrays(i)
-			for index: int in arrays[Mesh.ARRAY_INDEX]:
-				list.append(index + verts.size())
-			verts.append_array(arrays[Mesh.ARRAY_VERTEX])
-			normals.append_array(arrays[Mesh.ARRAY_NORMAL])
-			colors.append_array(arrays[Mesh.ARRAY_COLOR])
-			uvs.append_array(arrays[Mesh.ARRAY_TEX_UV])
-		# A part that a far level drops becomes one triangle without area.
-		lists.append(list if not list.is_empty() else PackedInt32Array([0, 0, 0]))
-	if verts.is_empty():
-		return
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = verts
-	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_COLOR] = colors
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	arrays[Mesh.ARRAY_INDEX] = lists[0]
-	var lods := {}
-	for i in ends.size():
-		lods[float(ends[i]) * PIXEL_AT_ONE_METRE] = lists[i + 1]
-	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods)
 
 
 ## Shared material of a part ("leaves" or "bark") of the trees that use `atlas`.

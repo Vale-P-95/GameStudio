@@ -3,12 +3,17 @@
 class_name GroundPatches
 extends RefCounted
 
+const NOISE_SIDE := 256
+
+static var _noise: ImageTexture
+
 
 ## Shader values of a `patches` block. An empty block turns the patches off.
 static func values(spec: Dictionary) -> Dictionary:
 	if spec.is_empty():
-		return {"patch_strength": 0.0}
+		return {"patch_strength": 0.0, "patch_noise_tex": noise_texture()}
 	return {
+		"patch_noise_tex": noise_texture(),
 		"patch_gold": _colour(spec["gold"]),
 		"patch_olive": _colour(spec["olive"]),
 		"patch_sienna": _colour(spec["sienna"]),
@@ -19,6 +24,20 @@ static func values(spec: Dictionary) -> Dictionary:
 		"bare_color": Color(spec.get("bare_color", "#9A6A48")),
 		"bare_strength": float(spec.get("bare", 0.0)),
 	}
+
+
+## Random values the shaders blend into washes: one texel per step of the noise.
+static func noise_texture() -> ImageTexture:
+	if _noise == null:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 41
+		var bytes := PackedByteArray()
+		bytes.resize(NOISE_SIDE * NOISE_SIDE)
+		for i in bytes.size():
+			bytes[i] = rng.randi_range(0, 255)
+		var image := Image.create_from_data(NOISE_SIDE, NOISE_SIDE, false, Image.FORMAT_R8, bytes)
+		_noise = ImageTexture.create_from_image(image)
+	return _noise
 
 
 static func apply(material: ShaderMaterial, spec: Dictionary) -> void:

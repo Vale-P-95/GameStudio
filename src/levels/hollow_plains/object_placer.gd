@@ -13,6 +13,8 @@ const CELL := 200.0
 const KIT_CELL := 30.0
 const KIT_STEPS: Array[float] = [38.0, 80.0]
 
+## `patches` block of the land, for the ploughed soil (GroundPatches).
+var patches: Dictionary = {}
 var _kinds: Dictionary = {}
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, Shape3D] = {}
@@ -79,6 +81,17 @@ func _transform_of(item: Dictionary, height_at: Callable) -> Transform3D:
 ## An object with its own size (a ploughed field): one mesh built for it alone.
 func _add_sized(item: Dictionary, height_at: Callable) -> void:
 	var info: Dictionary = _kinds[item["k"]]
+	if info.has("soil"):
+		var rows := FieldRows.new()
+		rows.name = "%s_%s" % [item["k"], item["zone"]]
+		var wide := _vector(item["size"])
+		var at := _transform_of(item, height_at)
+		rows.build(
+			Vector2(wide.x, wide.z), at, height_at, info["soil"], patches, float(info["visible_to"])
+		)
+		add_child(rows)
+		_placed[item["k"]] = placed(item["k"]) + 1
+		return
 	var instance := MeshInstance3D.new()
 	instance.name = "%s_%s" % [item["k"], item["zone"]]
 	instance.mesh = HollowPlainsShapes.build(String(info["shape"]), _vector(item["size"]))

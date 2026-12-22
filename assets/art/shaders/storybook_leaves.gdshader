@@ -83,6 +83,10 @@ void light() {
 	vec3 tone = mix(shadow_tint, mid_tint, t1);
 	tone = mix(tone, light_tint, t2);
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
-	float through = pow(clamp(dot(-VIEW, LIGHT), 0.0, 1.0), 3.0) * through_strength * ATTENUATION;
+	// The lower the sun, the more of it passes through.
+	float sun_height = dot(LIGHT, normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+	float glow = through_strength * mix(2.4, 0.8, smoothstep(0.15, 0.75, sun_height));
+	float thin = 0.45 + 0.55 * clamp(-dot(NORMAL, LIGHT), 0.0, 1.0);
+	float through = pow(clamp(dot(-VIEW, LIGHT), 0.0, 1.0), 2.5) * glow * thin * 1.5 * ATTENUATION;
 	DIFFUSE_LIGHT += LIGHT_COLOR * (tone * reach + through_color * through) * (1.0 / PI);
 }

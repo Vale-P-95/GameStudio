@@ -107,7 +107,7 @@
   "granary_ruin": {"kit": "house_ruin", "building": true, "shape": "", "size": [7.7, 3, 5.7], "collide": "kit", "visible_to": 900, "shadow": true},
   "hut": {"kit": "house_b", "building": true, "shape": "", "size": [7.6, 4.7, 6.2], "collide": "kit", "visible_to": 900, "shadow": true},
   "pen": {"shape": "pen", "size": [10, 1.3, 10], "collide": "mesh", "visible_to": 350, "shadow": true},
-  "furrows": {"shape": "furrows", "size": [1, 0.35, 1], "collide": "none", "visible_to": 900, "shadow": false},
+  "furrows": {"shape": "furrows", "size": [1, 0.35, 1], "collide": "none", "visible_to": 900, "shadow": false, "soil": {"crest": "#96694A", "furrow": "#4E3730", "straw": "#CFA868"}},
   "hay_bale": {"shape": "bale", "size": [1.2, 0.7, 0.8], "collide": "mesh", "visible_to": 250, "shadow": true},
   "plough": {"shape": "plough", "size": [2, 1, 0.8], "collide": "none", "visible_to": 200, "shadow": true},
   "table_set": {"shape": "table", "size": [2.6, 0.8, 2], "collide": "mesh", "visible_to": 200, "shadow": true},

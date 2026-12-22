@@ -20,7 +20,7 @@ func _nowhere(_x: float, _z: float) -> float:
 func _ring(allowed: Callable) -> GrassRing:
 	var rules := LandDressing.load_rules(DRESSING)
 	var ring: GrassRing = auto_free(GrassRing.new())
-	ring.setup(rules["grass_rings"][0], rules["patches"], _flat, allowed)
+	ring.setup(rules["grass_rings"][1], rules["patches"], _flat, allowed)
 	ring.follow(Vector3.ZERO)
 	return ring
 
@@ -58,7 +58,9 @@ func test_every_kind_of_grass_and_flower_has_a_mesh() -> void:
 
 
 func test_the_rings_overlap_so_the_meadow_has_no_gap() -> void:
-	var rings: Array = LandDressing.load_rules(DRESSING)["grass_rings"]
+	var rings: Array = LandDressing.load_rules(DRESSING)["grass_rings"].filter(
+		func(spec: Dictionary) -> bool: return not spec.get("litter", false)
+	)
 	for i in rings.size() - 1:
 		assert_float(rings[i + 1]["fade_in"][0]).is_less(rings[i]["fade_out"][0])
 	for spec: Dictionary in rings:
@@ -95,3 +97,64 @@ func test_the_road_map_measures_the_distance_from_the_road() -> void:
 
 func test_a_land_without_patches_keeps_its_colours() -> void:
 	assert_float(GroundPatches.values({})["patch_strength"]).is_equal(0.0)
+
+
+## A bank 12 m tall that climbs eastwards between x = 0 and x = 8.
+func _bank(x: float, _z: float) -> float:
+	return clampf(x, 0.0, 8.0) * 1.5
+
+
+func _cliffs(objects: Array) -> CliffDressing:
+	var layout := StillmereLayout.new()
+	layout.data = {"paths": {}, "objects": objects}
+	var spec: Dictionary = LandDressing.load_rules(DRESSING)["cliffs"]
+	var cliffs: CliffDressing = auto_free(CliffDressing.new())
+	cliffs.build(spec, {}, layout, 80.0, _bank)
+	return cliffs
+
+
+func test_rock_grows_on_the_bank_and_debris_at_its_foot() -> void:
+	var cliffs := _cliffs([])
+	assert_int(cliffs.placed("cliff_a") + cliffs.placed("cliff_b")).is_greater(3)
+	assert_int(cliffs.placed("scree_a") + cliffs.placed("scree_b")).is_greater(3)
+	for node in cliffs.get_children():
+		if not node is MultiMeshInstance3D:
+			continue
+		var group := node as MultiMeshInstance3D
+		for i in group.multimesh.instance_count:
+			var x := (group.position + group.multimesh.get_instance_transform(i).origin).x
+			var foot := String(group.name).begins_with("scree")
+			assert_float(x).is_between(-8.0 if foot else -3.0, 4.0 if foot else 11.0)
+
+
+func test_rock_leaves_the_objects_free() -> void:
+	var before := _cliffs([]).placed()
+	var shrine := {"k": "shrine", "x": 4.0, "z": 0.0}
+	assert_int(_cliffs([shrine]).placed()).is_less(before)
+
+
+func test_rock_models_have_every_level() -> void:
+	var spec: Dictionary = LandDressing.load_rules(DRESSING)["cliffs"]
+	for model: String in spec["faces"] + spec["scree"]:
+		assert_object(CliffDressing.mesh_of(model)).is_not_null()
+
+
+func test_a_field_has_ridges_and_dives_at_the_border() -> void:
+	var field: FieldRows = auto_free(FieldRows.new())
+	field.build(Vector2(20, 20), Transform3D.IDENTITY, _flat)
+	var low := INF
+	var high := -INF
+	for i in 40:
+		var height := field.ridge_at(0.0, i * 0.05).x
+		low = minf(low, height)
+		high = maxf(high, height)
+	assert_float(low).is_greater(0.0)
+	assert_float(high - low).is_greater(0.12)
+	assert_float(field.ridge_at(10.0, 0.0).x).is_less(0.0)
+
+
+func test_litter_meshes_stay_small() -> void:
+	for kind in LitterMeshes.KINDS:
+		var box := LitterMeshes.patch(kind).get_aabb()
+		assert_float(box.size.y).is_less(0.6)
+		assert_float(box.size.x).is_between(0.2, 2.2)

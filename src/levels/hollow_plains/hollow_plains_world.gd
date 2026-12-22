@@ -22,7 +22,7 @@ const PAINTED_PATHS := {"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5,
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
-const DIRT_TINT := Color(1.36, 1.46, 1.44)
+const DIRT_TINT := Color(1.02, 1.22, 1.55)
 ## The slate of the other lands stands in for the pale flagstones until their own texture.
 const STONE_TINT := Color(1.5, 1.2, 0.86)
 const STONE_UV_SCALE := 0.16
@@ -32,6 +32,7 @@ const GRASS_PAINT_LIMIT := 0.6
 var objects: ObjectPlacer
 var grass: Array[GrassRing] = []
 var zones: LandZones
+var cliffs: CliffDressing
 var _wear := FastNoiseLite.new()
 
 
@@ -105,6 +106,7 @@ func _road_map() -> Image:
 ## The scattered dressing, the thick grass that follows the camera and the far horizon.
 func _build_dressing() -> void:
 	var rules := LandDressing.load_rules(dressing_path)
+	var patches: Dictionary = rules.get("patches", {})
 	dressing = LandDressing.new()
 	dressing.name = "Dressing"
 	add_child(dressing)
@@ -112,13 +114,18 @@ func _build_dressing() -> void:
 	if rules.has("horizon"):
 		var horizon := HorizonRing.new()
 		horizon.name = "Horizon"
-		horizon.setup(rules["horizon"], layout.terrain_size() * 0.5, height_at)
+		horizon.setup(rules["horizon"], layout.terrain_size() * 0.5, height_at, patches)
 		add_child(horizon)
-	var patches: Dictionary = rules.get("patches", {})
+	if rules.has("cliffs"):
+		cliffs = CliffDressing.new()
+		cliffs.name = "Cliffs"
+		add_child(cliffs)
+		cliffs.build(rules["cliffs"], patches, layout, layout.terrain_size(), height_at)
 	for spec: Dictionary in rules.get("grass_rings", []):
 		var ring := GrassRing.new()
 		ring.name = "GrassRing%d" % grass.size()
-		ring.setup(spec, patches, height_at, _grows_grass, zones)
+		var allowed := _holds_litter if spec.get("litter", false) else _grows_grass
+		ring.setup(spec, patches, height_at, allowed, zones)
 		add_child(ring)
 		grass.append(ring)
 
@@ -136,6 +143,21 @@ func _grows_grass(x: float, z: float) -> float:
 	return 1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot))
 
 
+## Pebbles, twigs and straw (0-1) lie everywhere but on slabs and ploughed soil; the roads
+## hold fewer of them.
+func _holds_litter(x: float, z: float) -> float:
+	var half := layout.terrain_size() * 0.5 - 1.0
+	if absf(x) > half or absf(z) > half:
+		return 0.0
+	var spot := Vector3(x, 0.0, z)
+	var data := terrain.data
+	if data.get_control_auto(spot):
+		return 0.35
+	if data.get_control_overlay_id(spot) in [LAYER_PLOUGHED, LAYER_STONE]:
+		return 0.0
+	return 0.35 + 0.35 * sin(PI * data.get_control_blend(spot))
+
+
 ## The roads are painted on the ground; the ribbons of the generic blockout stay hidden and
 ## keep only their curves (Path3D), which other systems read.
 func _build_paths() -> void:
@@ -151,6 +173,7 @@ func _build_level_content() -> void:
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
+	objects.patches = LandDressing.load_rules(dressing_path).get("patches", {})
 	objects.build(layout.data["objects"], ObjectPlacer.load_kinds(OBJECTS_PATH), height_at)
 	_build_creature_boxes()
 
@@ -219,8 +242,8 @@ func _paint_field(field: Dictionary) -> void:
 		for dz in range(-reach, reach + 1):
 			var local := Vector2(dx, dz).rotated(turn).abs() - half
 			var away := maxf(local.x, local.y)
-			if away < 1.5:
-				_paint_point(center + Vector2(dx, dz), LAYER_PLOUGHED, clampf(1.0 - away, 0.0, 1.0))
+			if away < -0.5:
+				_paint_point(center + Vector2(dx, dz), LAYER_PLOUGHED, clampf(-away, 0.0, 1.0))
 
 
 ## Blends `layer` over the straw at one ground vertex; the strongest paint wins.

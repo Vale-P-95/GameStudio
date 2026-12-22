@@ -47,14 +47,15 @@ void vertex() {
 	v_zone = zone_tint(INSTANCE_CUSTOM.rgb);
 	vec3 root = (MODEL_MATRIX * vec4(VERTEX.x, 0.0, VERTEX.z, 1.0)).xyz;
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	v_patch = ground_patch(root.xz);
+	vec4 patch = ground_patch(root.xz);
+	v_patch = patch.rgb;
 	float away = distance(root, CAMERA_POSITION_WORLD);
 	float shown = 1.0 - smoothstep(fade_out.x, fade_out.y, away + (v_tone - 0.5) * (fade_out.y - fade_out.x));
 	if (fade_in.y > 0.0) {
 		shown *= smoothstep(fade_in.x, fade_in.y, away + (v_tone - 0.5) * (fade_in.y - fade_in.x));
 	}
 	// On bare earth only the hardiest blades stand.
-	shown *= 1.0 - bare_ground(root.xz) * step(0.12, fract(v_tone * 7.0)) * thins_out;
+	shown *= 1.0 - patch.a * step(0.12, fract(v_tone * 7.0)) * thins_out;
 	world.y = mix(root.y - 0.05, world.y, shown);
 	world += wind_offset(floor(root * 1.5) / 1.5, world, v_height * v_height, sway, TIME) * shown;
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;
@@ -79,6 +80,9 @@ void light() {
 	float t2 = smoothstep(0.48, 0.80, lit);
 	vec3 tone = mix(mix(shadow_tint, mid_tint, t1), light_tint, t2);
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
-	float through = pow(clamp(dot(-VIEW, LIGHT), 0.0, 1.0), 4.0) * through_strength * ATTENUATION * v_height;
+	// The lower the sun, the more of it passes through.
+	float sun_height = dot(LIGHT, normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+	float glow = through_strength * mix(2.4, 0.8, smoothstep(0.15, 0.75, sun_height));
+	float through = pow(clamp(dot(-VIEW, LIGHT), 0.0, 1.0), 3.0) * glow * ATTENUATION * v_height;
 	DIFFUSE_LIGHT += LIGHT_COLOR * (tone * reach + tip_color * through) * (1.0 / PI);
 }

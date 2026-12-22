@@ -8,6 +8,8 @@ Costruiti da script, senza crediti. Ogni modello ha tre livelli di dettaglio (`_
 | `tree_oak_tall_a`, `tree_oak_tall_b` | 4, 9 | querce alte, per i boschetti |
 | `tree_oak_bent_a` | 3 | albero piegato dal vento (concept della fattoria) |
 | `tree_oak_small_a` | 2 | alberello da cortile |
+| `tree_oak_great_a` | 11 | quercia monumentale (piazza, aie) |
+| `tree_dry_a` | 4 | cespuglio secco e rami nudi, per il primo piano |
 | `tree_bush_a`, `tree_bush_b` | 5, 12 | cespugli, siepi, brughiera |
 
 - **Modelli:** `python tools/blender/trees/make_tree.py <recipe> <cartella> --seed N --name NOME` (Blender o modulo `bpy`).

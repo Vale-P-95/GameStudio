@@ -1,6 +1,6 @@
-## Land beyond the edge of the terrain: one coarse mesh that starts under the border, rolls
-## away and carries distant flat-topped hills, so the horizon is never an empty line. It has no
-## collision and casts no shadow; the player never reaches it.
+## Land beyond the edge of the terrain: one coarse mesh that starts under the border and rolls
+## away, with the flat-topped hills of MesaRange on it, so the horizon is never an empty line.
+## It has no collision and casts no shadow; the player never reaches it.
 class_name HorizonRing
 extends MeshInstance3D
 
@@ -20,8 +20,9 @@ var _steep := Color.WHITE
 
 ## `spec`: reach (m from the centre), hills (height of the rolling land, m), base (m), ground
 ## and cliff colours, and `mesas`: angle (degrees, 0 = north, clockwise), distance, width,
-## depth and height in metres. `height_at` is a Callable(x, z) -> float valid inside `half`.
-func setup(spec: Dictionary, half: float, height_at: Callable) -> void:
+## depth and height in metres (`mesa_colours` paints them). `patches` is the block of
+## GroundPatches. `height_at` is a Callable(x, z) -> float valid inside `half`.
+func setup(spec: Dictionary, half: float, height_at: Callable, patches: Dictionary = {}) -> void:
 	_spec = spec
 	_low = Color(spec["ground"])
 	_steep = Color(spec["cliff"])
@@ -46,27 +47,25 @@ func setup(spec: Dictionary, half: float, height_at: Callable) -> void:
 		points.append(line)
 	mesh = _mesh_from(points)
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mesas := MesaRange.new()
+	mesas.name = "Mesas"
+	mesas.build(
+		spec["mesas"],
+		func(at: Vector2) -> float: return _height(at, half, inner, height_at),
+		spec.get("mesa_colours", {}),
+		patches,
+		_rolling.seed
+	)
+	add_child(mesas)
 
 
-## Height of the far land: the border of the terrain, then the rolling hills and the mesas.
+## Height of the far land: the border of the terrain, then the rolling hills.
 func _height(at: Vector2, half: float, inner: float, height_at: Callable) -> float:
 	var out := maxf(absf(at.x), absf(at.y))
 	var edge := at * minf(1.0, (half - 2.0) / out)
 	var border: float = float(height_at.call(edge.x, edge.y)) - SINK
 	var far := float(_spec["base"]) + _rolling.get_noise_2dv(at) * float(_spec["hills"])
-	for mesa: Dictionary in _spec["mesas"]:
-		far += _mesa_height(mesa, at)
 	return lerpf(border, far, smoothstep(inner + TUCK, inner + 420.0, out))
-
-
-func _mesa_height(mesa: Dictionary, at: Vector2) -> float:
-	var angle := deg_to_rad(float(mesa["angle"]))
-	var center := Vector2(sin(angle), -cos(angle)) * float(mesa["distance"])
-	var local := (at - center).rotated(-angle)
-	var away := Vector2(local.x / float(mesa["width"]), local.y / float(mesa["depth"])).length()
-	away += _ragged.get_noise_2dv(at) * 0.3
-	var skirt := 0.35 * (1.0 - smoothstep(0.9, 1.7, away))
-	return float(mesa["height"]) * (skirt + 0.65 * (1.0 - smoothstep(0.82, 0.95, away)))
 
 
 func _mesh_from(points: Array[PackedVector3Array]) -> Mesh:

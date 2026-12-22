@@ -37,50 +37,50 @@ const STORYBOOK_PAINT := """
 	// A quarter of the meadow colour lies under the blades too: no bare ground shows through.
 	float meadow_far = smoothstep(meadow_band.x, meadow_band.y, eye) * 0.75 + 0.25;
 	meadow_far *= straw * meadow_strength;
-	float tufts = 0.82 + 0.72 * patch_noise(v_vertex.xz * 1.1) * patch_noise(v_vertex.xz * 0.31);
+	float tufts = 0.82 + 0.72 * patch_wash(v_vertex.xz * 1.1) * patch_wash(v_vertex.xz * 0.31);
 	vec3 meadow = meadow_color * mix(tufts, 1.0, smoothstep(90.0, 260.0, eye));
 	vec3 zone = zone_tint(color_map.rgb);
 	vec3 painted = ALBEDO * zone / max(color_map.rgb, vec3(0.001));
-	float bare = bare_ground(v_vertex.xz) * straw;
+	vec4 patch = ground_patch(v_vertex.xz);
 	float grain = 0.55 + 0.9 * dot(mat.albedo_height.rgb, vec3(0.33));
 	ALBEDO = mix(painted, meadow * zone, meadow_far);
-	ALBEDO = mix(ALBEDO, bare_color * grain, bare * 0.85);
-	ALBEDO *= mix(vec3(1.0), ground_patch(v_vertex.xz), 0.35 + 0.65 * straw);
-	// Roads: two ruts and a dusty crown between them, both a little unsteady.
-	vec2 road = texture(road_map, v_vertex.xz / land_size + 0.5).rg * 8.0;
-	float unsteady = patch_noise(v_vertex.xz * 0.21) * 0.7 - 0.5;
-	unsteady += patch_noise(v_vertex.xz * 0.9) * 0.3;
+	ALBEDO = mix(ALBEDO, bare_color * grain, patch.a * straw * 0.85);
+	ALBEDO *= mix(vec3(1.0), patch.rgb, 0.35 + 0.65 * straw);
 	float near = 1.0 - smoothstep(45.0, 110.0, eye);
-	float cart = smoothstep(1.5, 2.0, road.y);
-	float rut = exp(-pow((road.x - 0.80 + unsteady * 0.62) / 0.22, 2.0)) * cart;
-	rut *= 0.45 + 0.9 * patch_noise(v_vertex.xz * 0.8 + 3.0);
-	float crown_dust = (1.0 - smoothstep(0.25, 0.60, road.x + unsteady * 0.2)) * cart;
-	ALBEDO *= 1.0 - rut * 0.30;
-	ALBEDO *= 1.0 + crown_dust * 0.14;
-	// Hollows and clods, in metres, turned into a normal from the screen derivatives.
-	float swell = patch_noise(v_vertex.xz * 0.55) * 0.14 + patch_noise(v_vertex.xz * 2.3) * 0.045;
-	swell += patch_noise(v_vertex.xz * 7.0) * 0.012 * smoothstep(30.0, 8.0, eye);
-	ALBEDO *= mix(1.0, 0.80 + 2.1 * swell, near * relief);
-	float bump = (swell * relief - rut * 0.09) * near;
-	// Steep banks show layered rock: beds that wave a little, broken by upright cracks.
-	float wall = (1.0 - smoothstep(0.66, 0.82, w_normal.y + unsteady * 0.08)) * wall_strength;
+	float bump = 0.0;
+	if (near > 0.0) {
+		// Roads: two ruts and a dusty crown between them, both a little unsteady.
+		vec2 road = texture(road_map, v_vertex.xz / land_size + 0.5).rg * 8.0;
+		float unsteady = patch_noise(v_vertex.xz * 0.21) * 0.7 - 0.5;
+		unsteady += patch_noise(v_vertex.xz * 0.9) * 0.3;
+		float cart = smoothstep(1.5, 2.0, road.y) * near;
+		float rut = exp(-pow((road.x - 0.80 + unsteady * 0.62) / 0.22, 2.0)) * cart;
+		rut *= 0.45 + 0.9 * patch_noise(v_vertex.xz * 0.8 + 3.0);
+		float crown_dust = (1.0 - smoothstep(0.25, 0.60, road.x + unsteady * 0.2)) * cart;
+		ALBEDO *= 1.0 - rut * 0.30;
+		ALBEDO *= 1.0 + crown_dust * 0.14;
+		// Hollows and clods, in metres, turned into a normal from the screen derivatives.
+		float swell = patch_noise(v_vertex.xz * 0.55) * 0.14 + patch_noise(v_vertex.xz * 2.3) * 0.045;
+		swell += patch_noise(v_vertex.xz * 7.0) * 0.012 * smoothstep(30.0, 8.0, eye);
+		ALBEDO *= mix(1.0, 0.80 + 2.1 * swell, near * relief);
+		bump = (swell * relief - rut * 0.09) * near;
+	}
+	// Steep banks show layered rock: beds that wave a little. The modelled faces of
+	// CliffDressing stand in front of it.
+	float wall = (1.0 - smoothstep(0.66, 0.82, w_normal.y)) * wall_strength;
 	if (wall > 0.0) {
 		float sideways = abs(w_normal.x) > abs(w_normal.z) ? v_vertex.z : v_vertex.x;
-		float bed = v_vertex.y * 1.15 + patch_noise(v_vertex.xz * 0.11) * 1.8;
-		bed += patch_noise(vec2(sideways * 0.9, v_vertex.y * 0.8)) * 0.30;
+		float bed = v_vertex.y / 1.6 + patch_wash(v_vertex.xz * 0.05) * 1.6;
 		float layer = floor(bed);
 		float inside = fract(bed);
-		float block = sideways * (0.14 + 0.22 * patch_hash(vec2(layer, 3.0))) + layer * 0.37;
-		float joint = abs(fract(block + patch_noise(vec2(bed, sideways)) * 0.12) - 0.5) * 2.0;
-		vec3 rock = mix(wall_mid, wall_light, patch_hash(vec2(layer, 1.0)));
-		rock = mix(rock, wall_dark, 0.5 * patch_hash(vec2(floor(block), layer)));
-		rock *= 0.80 + 0.40 * patch_noise(vec2(sideways * 2.2, bed * 7.0));
-		float seam = 1.0 - smoothstep(0.02, 0.16, inside);
-		float crack = smoothstep(0.965, 0.995, joint);
-		rock = mix(rock, wall_dark * 0.55, max(seam * 0.75, crack * 0.4) * (0.35 + 0.65 * near));
-		ALBEDO = mix(ALBEDO, rock, wall);
-		float ledge = smoothstep(0.0, 0.2, inside) * 0.16 - crack * 0.07;
-		bump = mix(bump, ledge * near, wall);
+		vec3 rock = mix(wall_mid, wall_light, patch_hash(vec2(layer, 7.0)));
+		rock *= 0.66 + 0.40 * patch_wash(vec2(sideways * 2.2, bed * 7.0));
+		rock = mix(rock, wall_dark, 0.55 * patch_wash(vec2(sideways * 0.7, v_vertex.y * 0.3)));
+		rock *= 0.45 + 1.1 * grain;
+		float seam = 1.0 - smoothstep(0.02, 0.20, inside);
+		ALBEDO = mix(ALBEDO, mix(rock, wall_dark * 0.6, seam * 0.5), wall);
+		float rough = patch_noise(vec2(sideways * 0.8, v_vertex.y * 1.1)) * 0.5;
+		bump = mix(bump, rough * near, wall);
 	}
 	vec3 along_x = dFdx(VERTEX);
 	vec3 along_y = dFdy(VERTEX);
