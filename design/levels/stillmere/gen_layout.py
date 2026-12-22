@@ -178,6 +178,7 @@ CREST = 8.0
 BRIDGE_A, BRIDGE_B = (-143, 457), (-147, 427)        # spalle del ponte (S02)
 STAIR_TOP, STAIR_END = (-190, 230), (-215, 130)       # tratto in discesa dell'archive road
 FLIGHT_RUN, FLIGHT_RISE = 3.6, 2.0                    # modulo marsh_stairs_stone
+MOSS_RUN = 3.8  # santuario: marsh_moss_steps sale di 2 m in 3,8 m verso nord
 FLIGHTS = (15.0, 40.0, 65.0)                          # distanza da STAIR_TOP dell'inizio di ogni rampa
 FOOT = (80.0, 90.0)                                   # ultimo scivolo verso il villaggio
 VILLAGE_Y, TERRACE_Y = 0.95, 3.95
@@ -223,8 +224,8 @@ def shrine_levels(X, Z, h):
     ramp = np.full(h.shape, SHRINE_FLIGHTS[0][1], dtype=np.float32)
     under = np.zeros(h.shape, dtype=np.float32)
     for f, y in SHRINE_FLIGHTS:
-        ramp = np.where(s >= f, y + FLIGHT_RISE * np.clip((s - f) / FLIGHT_RUN, 0, 1), ramp)
-        under = np.maximum(under, ((s > f + 1.0) & (s < f + FLIGHT_RUN - 1.0)).astype(np.float32))
+        ramp = np.where(s >= f, y + FLIGHT_RISE * np.clip((s - f) / MOSS_RUN, 0, 1), ramp)
+        under = np.maximum(under, ((s > f + 1.0) & (s < f + MOSS_RUN - 1.0)).astype(np.float32))
     corridor = (np.abs(X - SHRINE[0]) <= 2.0) & (s >= 0) & (Z >= SHRINE[1])
     # spiazzo ai piedi delle scale, alla quota delle tavole della passerella (1.0)
     apron = (np.abs(X - SHRINE[0]) <= 2.5) & (s < 0) & (Z <= SHRINE_FOOT + 5.0)
@@ -248,13 +249,23 @@ def shrine_pieces(add):
     # tavole tra la passerella e le scale: senza, il terreno scende e resta uno scalino
     add("marsh_pier_4", SHRINE[0], 0.35, 141.0, 0.0)
     for f, y in SHRINE_FLIGHTS:
-        add("marsh_stairs_stone", SHRINE[0], y, SHRINE_FOOT - f - FLIGHT_RUN / 2, 0.0, lift=0.1)
-    for i, (x, z, y) in enumerate([(154, 116, 0.3), (178, 115, 0.0), (171, 107, 0.0),
-                                   (158, 108, 0.0), (180, 131, 0.0), (174, 141, 0.2),
-                                   (157, 146, 0.0), (141, 170, 0.0), (160, 178, 0.0),
-                                   (139, 188, 0.3), (175.5, 120, 2.8), (157, 127, 2.8),
-                                   (171, 116, 4.85)]):
-        add("stillmere_alder_a", float(x), y, float(z), float(i * 97 % 360), solid=False)
+        add("marsh_moss_steps", SHRINE[0], y, SHRINE_FOOT - f, 0.0, lift=0.05)
+    # concept 03: la costola di gigante sopra l'arrivo, edicola e altare in cima
+    add("marsh_rib_arch", SHRINE[0], 0.7, 144.2, 0.0)
+    add("marsh_shrine_aedicule", SHRINE[0], SHRINE_TIERS[-1][1], SHRINE[1] - 4.2, 0.0)
+    add("marsh_shrine_altar", SHRINE[0], SHRINE_TIERS[-1][1], SHRINE[1] - 1.2, 0.0)
+    # ontani contorti con i piedi nell'acqua, ontani giovani sui ripiani
+    for i, (x, z) in enumerate([(154, 115), (179, 114), (171, 105), (157, 106), (182, 132),
+                                (177, 143), (154, 148), (141, 170), (161, 178), (139, 188)]):
+        piece = "marsh_alder_b" if i % 2 else "marsh_alder_a"
+        add(piece, float(x), 0.0, float(z), float(i * 97 % 360))
+    for i, (x, z, y) in enumerate([(175.5, 120, 2.8), (157, 127, 2.8), (171.5, 118, 4.85)]):
+        add("stillmere_alder_a", float(x), y, float(z), float(i * 137 % 360), solid=False)
+    for i, (x, z) in enumerate([(148, 136), (144, 142), (184, 121), (181, 140), (150, 172),
+                                (170, 165), (148, 112), (167, 101)]):
+        add("marsh_lily_pads", float(x), 0.02, float(z), float(i * 71 % 360), solid=False)
+    for x, z in [(150.5, 140.0), (149.2, 141.4), (147.6, 141.9), (146.3, 143.2)]:
+        add("marsh_stump_step", x, -0.1, z, float(int(x * 37) % 360))
     reeds = [(143, 182), (153, 182), (141, 168), (152, 172), (150, 160), (162, 162), (160, 150),
              (173, 150), (178, 138), (183, 124), (176, 108), (163, 105), (152, 112), (146, 192),
              (170, 158), (157, 139)]
