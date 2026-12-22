@@ -57,5 +57,7 @@ Il mantello rilegato ha tre varianti per le resistenze (meccaniche §6). Ognuna 
 - `scripts/build_accessories.py` modella gli accessori sulle misure del corpo e li esporta con l'origine sulla testa dell'osso che seguono (`DEF-head`, `DEF-hips`). L'offset dell'`Accessory` annulla la rotazione di riposo dell'osso.
 - Sono tutti low poly (200-340 triangoli) e usano solo materiali a colore pieno.
 
+Accessori dei nuovi look (22/12/2026): `accessories/acc_cedar_cowl.glb` (`DEF-spine.003`), `acc_narrows_hat.glb` (`DEF-head`), `acc_scriven_case.glb` (`DEF-hips`). Base Hunyuan dalla tavola multivista, preparata con `scripts/prepare_accessory_v3.py` (opzioni `--cut-below` e `--drop-cord` per il cappello) e texture 4K dalla pipeline (`accessories/pipeline/*.toml`).
+
 Limiti: la tela delle maniche e dei pantaloni ha una tinta più rosata, quindi resta per lo più chiara e cambia colore soprattutto il cappotto. Cappello e berretto coprono i capelli, che però non si schiacciano sotto.
 

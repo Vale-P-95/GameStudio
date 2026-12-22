@@ -1,8 +1,11 @@
 ## Contact sheet of every Wren outfit in motion, to spot clipping and stretching.
 ##
 ## Usage (needs a display; in a container wrap with xvfb-run):
-##   godot --path . res://tools/godot/capture_outfit_motion.tscn -- <out.png> [yaw]
+##   godot --path . res://tools/godot/capture_outfit_motion.tscn -- <out.png> [yaw] \
+##     [Clip:frac,...] [scale] [outfit,...]
 ## One row per outfit in OUTFITS; one column per shot in SHOTS (clip, fraction of its length).
+## The optional third argument replaces SHOTS, e.g. "Blade_Spin:0.3,Blade_Spin:0.6".
+## scale multiplies the cell size for close checks; the last argument limits the outfits.
 extends Node
 
 const BODY := "res://assets/art/3d/characters/wren/char_wren_v01.glb"
@@ -19,6 +22,7 @@ const SHOTS := [
 ]
 const CELL := Vector2i(300, 400)
 
+var _cell := CELL
 var _viewport: SubViewport
 var _turntable: Node3D
 var _anim: AnimationPlayer
@@ -29,25 +33,36 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out := args[0] if args.size() > 0 else "user://outfit_motion.png"
 	var yaw := float(args[1]) if args.size() > 1 else 35.0
+	var shots: Array = SHOTS
+	if args.size() > 2:
+		shots = []
+		for item in args[2].split(","):
+			var parts := item.split(":")
+			shots.append([parts[0], float(parts[1])])
+	if args.size() > 3:
+		_cell = CELL * int(args[3])
+	var outfits: Array = OUTFITS
+	if args.size() > 4:
+		outfits = Array(args[4].split(","))
 	_build_stage(yaw)
 	var sheet := Image.create(
-		CELL.x * SHOTS.size(), CELL.y * OUTFITS.size(), false, Image.FORMAT_RGBA8
+		_cell.x * shots.size(), _cell.y * outfits.size(), false, Image.FORMAT_RGBA8
 	)
-	for r in OUTFITS.size():
-		_rig.apply_outfit(load(OUTFIT_PATH % OUTFITS[r]))
-		for c in SHOTS.size():
-			var clip := StringName(SHOTS[c][0])
+	for r in outfits.size():
+		_rig.apply_outfit(load(OUTFIT_PATH % outfits[r]))
+		for c in shots.size():
+			var clip := StringName(shots[c][0])
 			if not _anim.has_animation(clip):
 				push_warning("missing clip %s" % clip)
 				continue
 			_anim.play(clip)
-			_anim.seek(float(SHOTS[c][1]) * _anim.get_animation(clip).length, true)
+			_anim.seek(float(shots[c][1]) * _anim.get_animation(clip).length, true)
 			_anim.pause()
 			for _frame in 4:
 				await RenderingServer.frame_post_draw
 			var img := _viewport.get_texture().get_image()
 			img.convert(Image.FORMAT_RGBA8)
-			sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(c * CELL.x, r * CELL.y))
+			sheet.blit_rect(img, Rect2i(Vector2i.ZERO, _cell), Vector2i(c * _cell.x, r * _cell.y))
 	sheet.save_png(out)
 	print("wrote ", out)
 	get_tree().quit()
@@ -55,7 +70,7 @@ func _ready() -> void:
 
 func _build_stage(yaw: float) -> void:
 	_viewport = SubViewport.new()
-	_viewport.size = CELL
+	_viewport.size = _cell
 	_viewport.own_world_3d = true
 	_viewport.msaa_3d = Viewport.MSAA_4X
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
