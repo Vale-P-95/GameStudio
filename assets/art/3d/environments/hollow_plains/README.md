@@ -1,0 +1,13 @@
+# Hollow Plains: elementi ripetibili rifiniti (22/12/2026)
+
+Dalla tavola `assets/art/concept/environments/hollow-plains-elementi-ripetibili-sheet.jpg`. Basi Higgsfield Hunyuan 3.1
+(500k facce, PBR) da una vista, pipeline creature con texture 4K, colore corretto sulla tavola, LOD 30% e 10% con texture
+2K e 1K, contorno seppia sottile nei render in stile C. Scala reale, origine a terra.
+
+| Elemento | Misure | LOD0 (tris) | ΔE00 dopo |
+|---|---|---|---|
+| `hollow_plains_well/` pozzo di pietra con argano | 1,7 m, Ø 1,6 m | 12.000 | 0,9 |
+| `hollow_plains_cart/` carro di legno | 1,2 m x ~3 m | 12.000 | 2,4 |
+| `hollow_plains_thorn_tree/` albero di spine | 3,5 m | 12.978 | 1,6 |
+
+Confronto: `production/qa/evidence/environments/hollow-plains-eight-vales-elementi-2026-12-22.jpg`.
