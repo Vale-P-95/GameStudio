@@ -13,6 +13,32 @@ Otto figure ricavate in Blender, senza altri crediti, dalle tre basi approvate d
 | `net_mender` | donna | 1,59 m | 0,97 m/s | giovane, fazzoletto giallo, scialle rosso |
 | `basket_elder` | donna | 1,48 m | 0,91 m/s | curva, capelli bianchi, gerla, bastone |
 
+### Le Pianure e Cedar Deep
+
+Nove figure nuove, dalle stesse basi e senza crediti:
+
+| Figura | Base | Altezza | Passo che non scivola | Segni distintivi |
+| --- | --- | --- | --- | --- |
+| `smith` | uomo | 1,67 m | 0,89 m/s | bandana, baffi folti, grembiule di cuoio bruciacchiato, martello |
+| `headman` | uomo | 1,76 m | 0,98 m/s | barba grigia, mantellina, fascia rossa, bastone |
+| `market_woman` | donna | 1,59 m | 0,97 m/s | cuffia bianca, corpetto rosso, cesto di mele |
+| `dyer` | donna | 1,67 m | 1,04 m/s | fazzoletto blu, grembiule macchiato di indaco, paletta |
+| `farm_girl` | Pim | 1,19 m | 0,56 m/s | codino, fazzoletto a pois, grembiulino, scalza |
+| `sawyer` | uomo | 1,77 m | 0,97 m/s | barba scura, camicia a quadri, sega a telaio |
+| `young_cutter` | uomo | 1,75 m | 1,00 m/s | berretto di maglia, corda, ascia |
+| `old_cutter` | uomo | 1,58 m | 0,86 m/s | barba bianca, mantella di vello, coltello e legnetto |
+| `camp_cook` | donna | 1,69 m | 1,04 m/s | foulard verde, scialle, mestolo lungo |
+
+Cinque cambi di volto e vestito (`model` in villagers.json): solo texture nuove, il `.glb` è quello di un'altra figura. `cartwright` usa `woodcutter`, `spinner` usa `net_mender`, `farm_boy` usa `pim`, `hauler` usa `boatman`, `herb_gatherer` usa `basket_elder`. Non metterli nello stesso villaggio della figura da cui vengono.
+
+## La vita del villaggio
+
+`VillageLife` (`src/gameplay/villagers/village_life.gd`) legge `src/levels/<terra>/data/<terra>_people.json` e muove i paesani; ogni persona è un `VillagerRoutine`, che spiega in testa al file tutte le voci del JSON. Per aggiungere qualcuno basta una voce nuova: chi è, dove sta, che gesto fa e per quanto. Chi è lontano più di `active_distance` si ferma, oltre `visible_to` sparisce; dopo le 21 rientra in casa chi ha `home`.
+
+Per guardarli e controllarli nel livello vero: `tools/godot/village_life_shots.tscn` (modo `check`: urti e piedi staccati da terra, di giorno e nel tragitto tra casa e lavoro; `people`, `strip`, `views`, `night`: immagini).
+
+Il banco da sega di Cedar Deep (`../../environments/cedar_deep/sawbuck/`) è fatto da `scripts/cavalletto.py`.
+
 ## Come si usano
 
 ```gdscript
@@ -27,9 +53,9 @@ Va usata la classe `Villager` (`src/gameplay/villagers/villager.gd`), non il `.g
 
 ## Cosa c'è nei file
 
-- `<figura>/<figura>.glb`: `Body_LOD0` (36-82 mila triangoli), `Body_LOD1` (15 mila), `Body_LOD2` (4,5 mila) e, se c'è, `Tool` (remo, ascia, bastone, cesta), visibile solo nelle clip che lo tengono in mano. Cambio a 14 e 32 m.
+- `<figura>/<figura>.glb`: `Body_LOD0` (36-82 mila triangoli), `Body_LOD1` (15 mila), `Body_LOD2` (4,5 mila) e, se c'è, `Tool` (remo, ascia, bastone, cesta), visibile solo nelle clip che lo tengono in mano. Cambio a 10 e 24 m; `Body_LOD2` è senza contorno.
 - Colore: testa 4K, corpo 2K, accessori 2K. Rilievo in comune in `shared/`, uno per base; `net_mender` e `reed_cutter` hanno il proprio per il volto più giovane.
-- `villager_anims.glb`: 30 clip per lo scheletro a 53 ossa del manichino UAL (CC0, `../mannequin/`), usate da tutte le figure. Solo il bacino si sposta, scalato con `motion_scale` sulla lunghezza delle gambe.
+- `villager_anims.glb`: 34 clip per lo scheletro a 53 ossa del manichino UAL (CC0, `../mannequin/`), usate da tutte le figure. Quattro sono scritte a mano (`scripts/gesti.py`): `Hammer` (piano di lavoro a 90 cm), `Saw` (tronco a 65 cm), `Stir`, `Sitting_Whittle`. Solo il bacino si sposta, scalato con `motion_scale` sulla lunghezza delle gambe.
 - Contorno: `ink_outline.gdshader`, seppia `#4a3021`, sul volto un terzo dello spessore del corpo.
 
 ## Come si rifanno
@@ -38,10 +64,13 @@ Le basi grezze, le tavole e le viste stanno fuori dal repo, in `/mnt/project-fil
 
 `source_tex` → `base1` → `fill` → `base2` → `corpo` → `zone` → `scheletro` → `materia` → `figure.py <figura>` → `esporta.py <figura>` ed `esporta.py anim`, poi `esporta.py` senza argomenti per il JSON.
 
+Le figure delle Pianure e di Cedar Deep, e i cambi, si fanno con `paesani2.py <figura>`; `provagesti.py` controlla scatti e piedi dei gesti di lavoro.
+
 `piedi.py` misura lo scivolamento dei piedi, `tavola.py` fa il confronto con le tavole. Le riprese in Godot: `tools/godot/capture_villagers.gd` (modi `row`, `bodies`, `faces`, `walk`, `table`, `portraits`, `far`).
 
 ## Limiti noti
 
 - `blender-asset-qa` segnala ancora facce sovrapposte tra ciocche, vello e stoffa a strati, poche facce UV ad area nulla e, su Pim, bordi con verso discorde nelle cuciture nascoste. Nelle riprese in Godot non si vedono difetti.
 - `Fixing_Kneeling` fa entrare le mani nella gonna: da non usare per le tre donne. Il pastore seduto sfiora le cosce con le mani.
+- `old_cutter` è senza due dita alla mano sinistra: un vecchio incidente di lavoro, non un difetto.
 - I vestiti seguono le ossa: niente simulazione della stoffa.
