@@ -16,6 +16,7 @@ const PAINTED_PATHS := {
 	"return": [0.5, 1.4],
 	"slide": [1.6, 1.8],
 	"tracking": [0.35, 1.0],
+	"rope": [0.3, 1.0],
 }
 ## Ground layers: moss and grass, needle litter on the steep ground, trodden red earth.
 const LAYER_EARTH := 2

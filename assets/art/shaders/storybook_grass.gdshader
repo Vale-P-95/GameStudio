@@ -61,7 +61,8 @@ void vertex() {
 	vec3 near_point = MODEL_MATRIX[3].xyz;
 	near_point.y += clamp(CAMERA_POSITION_WORLD.y - near_point.y, 0.0, 1.6);
 	shown *= smoothstep(near_clear.x, near_clear.y, distance(near_point, CAMERA_POSITION_WORLD));
-	world.y = mix(root.y - 0.05, world.y, shown);
+	// Wide leaves lying at the surface would still show on a slope: what is gone sinks deeper.
+	world.y = mix(root.y - 0.05, world.y, shown) - 0.35 * (1.0 - smoothstep(0.0, 0.2, shown));
 	world += wind_offset(floor(root * 1.5) / 1.5, world, v_height * v_height, sway, TIME) * shown;
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;
 }
