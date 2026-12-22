@@ -14,7 +14,7 @@
   "tarantasio": [
    {"poi": "S04a", "offset": [9.0, 6.0], "yaw": 0, "scale": 1.0, "light": true, "model": "res://assets/art/3d/environments/landing/landing_lantern_tower/landing_lantern_tower.glb", "note": "lanterna riaccesa per le barche"},
    {"poi": "S04h", "offset": [4.0, 6.0], "yaw": 75, "scale": 1.0, "model": "res://assets/art/3d/environments/landing/landing_reed_boat/landing_reed_boat.glb", "note": "le barche tornano sul lago"},
-   {"poi": "S04h", "offset": [6.0, -5.0], "yaw": 105, "scale": 1.0, "model": "res://assets/art/3d/environments/landing/landing_reed_boat/landing_reed_boat.glb", "note": "seconda barca"}
+   {"poi": "S04h", "offset": [6.0, -10.0], "yaw": 105, "scale": 1.0, "model": "res://assets/art/3d/environments/landing/landing_reed_boat/landing_reed_boat.glb", "note": "seconda barca"}
   ]
  }
 }
