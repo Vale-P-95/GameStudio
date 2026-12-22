@@ -106,6 +106,7 @@ func apply() -> void:
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
 	_apply_effects(values)
+	_light_rooms(sun)
 	_apply_weather_light(
 		env, shaft_strength(time_of_day), float(values.get("cloud_coverage", 0.45))
 	)
@@ -243,6 +244,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 		"ambient_color": (values["ambient_color"] as Color).to_html(false),
 		"fog_color": (values["fog_color"] as Color).to_html(false),
 		"cloud_coverage": values.get("cloud_coverage", 0.5),
+		"horizon_curve": values.get("horizon_curve", 0.7),
 	}
 	for key: String in ["sky_top", "sky_horizon", "cloud_light"]:
 		if values.has(key):
@@ -261,6 +263,19 @@ func _god_rays(env: Environment, sun: DirectionalLight3D) -> void:
 	sun.light_volumetric_fog_energy = 2.5
 
 
+## The windows of the interiors follow the hour: the sun by day, a faint blue by night.
+func _light_rooms(sun: DirectionalLight3D) -> void:
+	var visits: Variant = _world.get("visits")
+	if not visits is InteriorVisits:
+		return
+	var night := night_amount(time_of_day)
+	var color := sun.light_color.lerp(Color(0.45, 0.55, 0.85), night)
+	var strength := lerpf(0.35 + 0.65 * shaft_strength(time_of_day), 0.08, night)
+	for room: Node in (visits as Node).get_children():
+		if room is InteriorRoom:
+			(room as InteriorRoom).set_daylight(color, strength)
+
+
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
 func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
 	if _clouds != null:
@@ -273,7 +288,7 @@ func _apply_weather_light(env: Environment, sun_height: float, coverage: float) 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
 func _apply_effects(values: Dictionary) -> void:
 	if _shafts != null:
-		_shafts.set_shader_parameter("intensity", 0.16 * shaft_strength(time_of_day))
+		_shafts.set_shader_parameter("intensity", 0.26 * shaft_strength(time_of_day))
 	if _mist != null:
 		var fog: Color = values["fog_color"]
 		_mist.set_shader_parameter("mist_color", fog.lightened(0.12))
