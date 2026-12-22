@@ -53,13 +53,12 @@
    ],
    "scale": [
     0.8,
-    1.3
+    1.4
    ],
    "shadow": true,
    "visible_to": 400,
-   "mesh": "res://assets/art/3d/environments/props/prop_tree.glb",
-   "outline": true,
-   "outline_to": 200
+   "mesh": "res://assets/art/3d/environments/stillmere/stillmere_alder_a/stillmere_alder_a_LOD2.glb",
+   "textured": true
   },
   {
    "id": "rocks",
@@ -103,6 +102,26 @@
    ],
    "visible_to": 250,
    "mesh": "res://assets/art/3d/environments/props/prop_stump.glb"
+  },
+  {
+   "id": "driftwood",
+   "shape": "stump",
+   "count": 60,
+   "min_h": -0.3,
+   "max_h": 1.5,
+   "max_slope": 0.4,
+   "colors": [
+    "#FFFFFF",
+    "#F0F4EC",
+    "#FFF0E8"
+   ],
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "visible_to": 200,
+   "mesh": "res://assets/art/3d/environments/stillmere/stillmere_driftwood/stillmere_driftwood_LOD2.glb",
+   "textured": true
   }
  ]
 }
