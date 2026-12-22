@@ -32,6 +32,7 @@ const GRASS_PAINT_LIMIT := 0.35
 var objects: ObjectPlacer
 var grass: GrassRing
 var zones: LandZones
+var visits: InteriorVisits
 
 
 func _init() -> void:
@@ -126,12 +127,27 @@ func _build_paths() -> void:
 	_paint_ground()
 
 
+## With the player come the doors of the houses that have furnished rooms.
+func _spawn_player() -> void:
+	super._spawn_player()
+	visits = InteriorVisits.new()
+	visits.name = "InteriorVisits"
+	var outdoors: Array[Node3D] = [sun, objects, dressing]
+	if grass != null:
+		outdoors.append(grass)
+	visits.setup(player, get_node("WorldEnvironment") as WorldEnvironment, outdoors)
+	add_child(visits)
+	for building in objects.buildings():
+		visits.add_building(building, building.get_meta(&"doors"))
+
+
 func _build_level_content() -> void:
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], ObjectPlacer.load_kinds(OBJECTS_PATH), height_at)
-	_build_creature_boxes()
+	if show_poi_labels:
+		_build_creature_boxes()
 
 
 ## Paints the control map of the terrain: stream first, then village squares and fields, and
@@ -188,16 +204,17 @@ func _paint_area(points: Array, layer: int) -> void:
 
 
 func _paint_field(field: Dictionary) -> void:
-	var center := Vector2(float(field["c"][0]), float(field["c"][1]))
-	var half := Vector2(float(field["size"][0]), float(field["size"][1])) * 0.5
-	var turn := deg_to_rad(float(field["yaw"]))
-	var reach := int(half.length()) + 2
-	for dx in range(-reach, reach + 1):
-		for dz in range(-reach, reach + 1):
-			var local := Vector2(dx, dz).rotated(turn).abs() - half
-			var away := maxf(local.x, local.y)
+	var ploughed := PloughedField.new()
+	ploughed.setup(field, height_at)
+	add_child(ploughed)
+	var x := int(field["c"][0])
+	var z := int(field["c"][1])
+	var reach := int(Vector2(float(field["size"][0]), float(field["size"][1])).length() * 0.5) + 2
+	for dx in range(x - reach, x + reach + 1):
+		for dz in range(z - reach, z + reach + 1):
+			var away := ploughed.edge_distance(dx, dz)
 			if away < 1.5:
-				_paint_point(center + Vector2(dx, dz), LAYER_PLOUGHED, clampf(1.0 - away, 0.0, 1.0))
+				_paint_point(Vector2(dx, dz), LAYER_PLOUGHED, clampf(1.0 - away, 0.0, 1.0))
 
 
 ## Blends `layer` over the straw at one ground vertex; the strongest paint wins.

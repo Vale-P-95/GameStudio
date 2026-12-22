@@ -26,6 +26,15 @@ msgstr "{key}: dodge"
 msgid "HINT.FORMULA"
 msgstr "Hold {key}: speak the words"
 
+msgid "UI.DOOR.ENTER"
+msgstr "[{key}] Go in"
+
+msgid "UI.DOOR.PASS"
+msgstr "[{key}] Go through"
+
+msgid "UI.DOOR.LEAVE"
+msgstr "[{key}] Go out"
+
 msgid "UI.HUD.FORMULA_PROMPT"
 msgstr "Hold [{key}] to speak the formula"
 
@@ -142,3 +151,42 @@ msgstr "Right click"
 
 msgid "KEY.MOUSE_3"
 msgstr "Middle click"
+
+msgid "UI.BESTIARY.ASSIST"
+msgstr "Pencil pages"
+
+msgid "UI.ASSIST.TITLE"
+msgstr "Pencil pages"
+
+msgid "UI.ASSIST.NOTE"
+msgstr "Fight aids. Creatures and rewards stay the same."
+
+msgid "UI.ASSIST.PARRY"
+msgstr "Parry window"
+
+msgid "UI.ASSIST.DODGE"
+msgstr "Dodge window"
+
+msgid "UI.ASSIST.POSTURE"
+msgstr "Posture breaks faster"
+
+msgid "UI.ASSIST.DAMAGE"
+msgstr "Damage taken"
+
+msgid "UI.ASSIST.SPEED"
+msgstr "Game speed"
+
+msgid "UI.ASSIST.OFFSCREEN"
+msgstr "Mark attacks from out of view"
+
+msgid "Spines"
+msgstr "Spines"
+
+msgid "Tail"
+msgstr "Tail"
+
+msgid "Breath sac"
+msgstr "Breath sac"
+
+msgid "Splendour"
+msgstr "Splendour"

@@ -30,7 +30,7 @@ Ogni cartella ha **una** sessione proprietaria. Le altre leggono, e se serve pro
 | `design/mechanics/**`, `design/gdd/**` | **Meccaniche** | leggere; proporre |
 | `design/art/**`, `assets/art/concept/**` | **Art direction** | leggere; proporre |
 | `design/levels/**` | **Level design** | leggere; proporre |
-| `design/ui-ux/**` | **Meccaniche** finché non c'è una sessione UI | leggere; proporre |
+| `design/ui-ux/**` | **Interfaccia** (menu, scritte a schermo, dialoghi) | leggere; proporre |
 | `src/**`, `tests/**`, `project.godot`, `addons/**`, `docs/architecture/**`, ADR tecnici in `docs/decisions/` (dal 0003) | **Prototipo Godot** | leggere; segnalare bug come proposta |
 | `assets/art/3d/**`, `assets/art/creatures/**`, `production/qa/evidence/`, `docs/tools/blender-mcp.md`, `tools/pipelines/**` | **Pipeline 3D** (sul PC, `C:\Dev\GameStudio`) | leggere; proporre |
 | `docs/IDEAS.md` | **Ispirazioni** (sessione di studio dei giochi simili) | leggere; cambiare *stato* e *priorità* della riga che le riguarda con una PR, e aggiungere righe nuove |

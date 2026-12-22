@@ -22,6 +22,8 @@ const HUSH_GROUP := &"land_audio"
 @export var breath_pitch_spread := 0.06
 ## Breath level compared with the other calls, in dB.
 @export var breath_volume_db := -4.0
+## Extra level of the breath while the posture is cracked, in dB.
+@export var cracked_breath_db := 4.0
 
 @export_group("Warning")
 ## Pitch and level of the warning on attacks the player can parry: lighter
@@ -65,7 +67,12 @@ func _process(delta: float) -> void:
 	if _breath_wait <= 0.0:
 		_breath_wait = randf_range(breath_pause_min, breath_pause_max)
 		var pitch := randf_range(1.0 - breath_pitch_spread, 1.0 + breath_pitch_spread)
-		_say(breath, pitch, breath_volume_db)
+		var loud := 0.0
+		if _creature.resolve != null and _creature.resolve.is_cracked():
+			# Cracked posture: panting, one breath after the other.
+			_breath_wait = 0.0
+			loud = cracked_breath_db
+		_say(breath, pitch, breath_volume_db + loud)
 
 
 func _on_attack_started(attack: AttackData) -> void:
