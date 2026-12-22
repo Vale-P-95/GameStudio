@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://src/gameplay/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://src/levels/test_range/target_dummy.tscn" id="2_dummy"]
-[ext_resource type="Script" path="res://src/gameplay/combat/combat_feedback.gd" id="3_feedback"]
 [ext_resource type="PackedScene" path="res://src/gameplay/creatures/hodag/hodag.tscn" id="4_hodag"]
 [ext_resource type="Script" path="res://src/ui/hud/hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://src/ui/bestiary/bestiary_panel.gd" id="6_book"]
@@ -86,10 +85,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -7)
 
 [node name="DummyC" parent="Dummies" instance=ExtResource("2_dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
-
-[node name="CombatFeedback" type="Node" parent="." node_paths=PackedStringArray("camera")]
-script = ExtResource("3_feedback")
-camera = NodePath("../Player/CameraRig/MainCamera")
 
 [node name="Creatures" type="Node3D" parent="."]
 

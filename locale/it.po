@@ -206,6 +206,9 @@ msgstr "Danno subito"
 msgid "UI.ASSIST.SPEED"
 msgstr "Velocità del gioco"
 
+msgid "UI.ASSIST.SHAKE"
+msgstr "Scossa della visuale"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Segna gli attacchi fuori dallo schermo"
 
