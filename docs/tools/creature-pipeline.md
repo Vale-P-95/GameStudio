@@ -402,7 +402,8 @@ Kappa e Ḫumbaba sono i primi bipedi rifiniti con bocca vera e un movimento per
 2. `blender/rig_piccolo_popolo.py`: come sopra, più mandibola, lingua e anelli. `leviga_zone` allarga la transizione dei pesi dove una piega si apre molto (inguine del kappa: prima si strappava).
 3. `clip_incontri.py`: le clip di kappa e humbaba. Le durate vengono da `src/resources/attacks/<id>.tres`: cambiando un tempo si rigenera la clip.
 4. `texture_per_godot.py`: **ultimo passo per ogni creatura**, al posto di `alleggerisci_glb.py`. Raddrizza le normali che puntano dentro la superficie (macchie nere in Godot: 14% della pelle del kappa, 9% di Ḫumbaba) e riempie i bordi delle isole UV.
-5. Import a 60 fotogrammi (`animation/fps=60` nel `.import`): a 30, il valore di partenza di Godot, i colpi veloci perdono metà delle pose.
+5. `blender/conca.py` (solo kappa, dopo lo scheletro): toglie l'acqua dipinta e modella la conca vuota; i numeri in `conca.json` sono gli stessi di `kappa_dish.gd`.
+6. Import a 60 fotogrammi (`animation/fps=60` nel `.import`): a 30, il valore di partenza di Godot, i colpi veloci perdono metà delle pose.
 
 ```bash
 blender -b -P tools/creature_pipeline/blender/apri_bocca.py -- kappa.glb tools/creature_pipeline/examples/kappa/kappa_rig.json kappa.blend

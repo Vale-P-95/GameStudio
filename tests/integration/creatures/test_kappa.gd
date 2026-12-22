@@ -117,6 +117,40 @@ func test_a_heavy_blow_while_it_staggers_tips_the_dish_once() -> void:
 	assert_float(second_drop).is_less(dish)
 
 
+func test_the_dish_starts_full_and_a_tipping_blow_leaves_it_half_empty() -> void:
+	var dish: KappaDish = _kappa.get_node("Dish")
+	assert_float(dish.level).is_equal(1.0)
+	_kappa.start_wrestle(_player)
+	_kappa.bt_player.set_active(false)
+	_kappa.resolve.damage_posture(_kappa.data.max_poise + 1.0)
+	_strike(true)
+	await PhysicsTicks.run(self, 60)
+	assert_float(dish.level).is_equal_approx(dish.tipped_level, 0.001)
+
+
+func test_the_bow_pours_the_whole_dish_out() -> void:
+	var dish: KappaDish = _kappa.get_node("Dish")
+	var state := {"emptied": 0}
+	dish.emptied.connect(func() -> void: state.emptied += 1)
+	_stand_before_kappa(4.5)
+	await PhysicsTicks.run(self, 15)
+	await _bow()
+	assert_float(dish.level).is_equal(1.0)
+	await PhysicsTicks.run(self, ceili((dish.longest_wait + dish.pour_time) * 60.0) + 30)
+	assert_float(dish.level).is_equal(0.0)
+	assert_int(state.emptied).is_equal(1)
+	dish.refill()
+	assert_float(dish.level).is_equal(1.0)
+
+
+func test_the_water_narrows_and_sinks_as_the_dish_empties() -> void:
+	var full := KappaDish.surface_at(1.0, 0.055)
+	var half := KappaDish.surface_at(0.45, 0.055)
+	assert_float(half.x).is_less(full.x)
+	assert_float(half.y).is_less(full.y)
+	assert_float(KappaDish.surface_at(0.0, 0.055).x).is_equal_approx(0.0, 0.001)
+
+
 func test_a_cucumber_counts_only_before_the_wrestle() -> void:
 	_stand_before_kappa(2.9)
 	await PhysicsTicks.run(self, 15)

@@ -228,6 +228,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Kappa in movimento: passo, corsa, presa, spinta, giro sul guscio, grido e inchino (motore del gioco)](../../assets/art/concept/creatures/kappa/kappa_animazioni.jpg)
 
+![Il piatto del kappa: pieno, a metà dopo il colpo pesante, vuoto dopo l'inchino (motore del gioco)](../../assets/art/concept/creatures/kappa/kappa_piatto_acqua.jpg)
+
 ### Kelpie
 
 *Acque · ostile · grande*

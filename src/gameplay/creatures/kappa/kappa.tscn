@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_kappa_grab_tell_01.wav" id="9_warning"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_kappa_cry_01.wav" id="10_cry"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="90_foley"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/kappa/kappa_dish.gd" id="91_dish"]
 
 [sub_resource type="CylinderShape3D" id="Shape_body"]
 height = 1.1
@@ -88,3 +89,6 @@ bellow = ExtResource("10_cry")
 
 [node name="Foley" type="Node3D" parent="."]
 script = ExtResource("90_foley")
+
+[node name="Dish" type="Node3D" parent="."]
+script = ExtResource("91_dish")

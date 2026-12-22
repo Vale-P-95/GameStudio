@@ -18,4 +18,6 @@ Pipeline `tools/creature_pipeline/examples/kappa/kappa.toml`. Export PASS sui tr
 `Idle`, `Walk`, `Run`, `TiredIdle`, `TiredWalk`, `kappa_grab`, `kappa_shove`, `kappa_shell_spin`, `Hit`, `Yield` (l'inchino), `Roar` (il pestone da lottatore), `Attack` (= presa).
 Ogni colpo dura quanto il suo `AttackData`. Metodo in `docs/tools/creature-pipeline.md`, prove in `production/qa/evidence/creature-pipeline/kappa-humbaba-animati-2026-12-22/`.
 
-**Limiti:** l'acqua del piatto è dipinta, quindi resta visibile anche quando l'inchino la versa. Il file animato ha un solo LOD.
+**Piatto:** nel file animato è una conca vuota (`conca.py`). L'acqua la mette il gioco (`kappa_dish.gd`): ondeggia con la testa, scende a metà con il colpo pesante mentre barcolla e si versa tutta con l'inchino o la resa. Nei tre GLB statici resta dipinta.
+
+**Limite:** il file animato ha un solo LOD.
