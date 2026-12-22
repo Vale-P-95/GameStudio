@@ -5,9 +5,22 @@
 class_name KitLibrary
 extends RefCounted
 
-const ROOT := "res://assets/art/3d/environments/hollow_plains/"
+const ROOT := "res://assets/art/3d/environments/"
+## Land folder of a piece, by the first word of its name; the others are of Hollow Plains.
+const LANDS := {
+	"forest": "cedar_deep/", "marsh": "stillmere/", "mountain": "eight_vales/", "coast": "narrows/"
+}
 const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
 const SOLID_MATERIAL := "M_HP_HouseKit"
+const LEAF_MATERIAL := "M_HP_HouseLeaf"
+const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
+## Pieces of this land have living leaves (wind, light through them), by the word after the
+## land in their name; "" is the look of the others.
+const LEAF_LAND := "mountain"
+const LEAF_LOOKS := {
+	"": {"tall": 1.6, "sway_amplitude": 0.05},
+	"bamboo": {"tall": 9.0, "sway_amplitude": 0.10, "tint": Vector3(0.62, 0.80, 0.62)},
+}
 const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 ## Thin line: metres near the camera, growth per metre and ceiling.
 const OUTLINE_WIDTH := 0.004
@@ -25,14 +38,20 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	var key := "%s%s" % [piece, LOD_SUFFIXES[level]]
 	if _meshes.has(key):
 		return _meshes[key]
-	var path := "%s%s/%s.glb" % [ROOT, folder if folder != "" else piece, key]
+	var path := "%s%s.glb" % [_folder(folder if folder != "" else piece), key]
 	var found := LandDressing.mesh_from_scene(path)
 	if found == null and level > 0:
 		found = mesh(piece, level - 1, folder)
 	if found != null and level == 0:
 		_add_outline(found)
+	if found != null and piece.begins_with(LEAF_LAND):
+		_enliven_leaves(found, piece.get_slice("_", 1))
 	_meshes[key] = found
 	return found
+
+
+static func _folder(piece: String) -> String:
+	return "%s%s%s/" % [ROOT, LANDS.get(piece.get_slice("_", 0), "hollow_plains/"), piece]
 
 
 ## Collision of a piece as [Shape3D, Transform3D] pairs; empty when it has none.
@@ -40,7 +59,7 @@ static func shapes(piece: String) -> Array:
 	if _shapes.has(piece):
 		return _shapes[piece]
 	var found := []
-	var path := "%s%s/%s_collision.glb" % [ROOT, piece, piece]
+	var path := "%s%s_collision.glb" % [_folder(piece), piece]
 	if ResourceLoader.exists(path):
 		var scene := (load(path) as PackedScene).instantiate()
 		for node in scene.find_children("*", "CollisionShape3D", true, false):
@@ -85,3 +104,18 @@ static func _add_outline(target: Mesh) -> void:
 			var inked := material.duplicate() as Material
 			inked.next_pass = _outline
 			target.surface_set_material(i, inked)
+
+
+static func _enliven_leaves(target: Mesh, plant: String) -> void:
+	for i in target.get_surface_count():
+		var flat := target.surface_get_material(i) as BaseMaterial3D
+		if flat == null or flat.resource_name != LEAF_MATERIAL:
+			continue
+		var living := ShaderMaterial.new()
+		living.resource_name = LEAF_MATERIAL
+		living.shader = load(LEAF_SHADER)
+		living.set_shader_parameter("paint_tex", flat.albedo_texture)
+		var look: Dictionary = LEAF_LOOKS.get(plant, LEAF_LOOKS[""])
+		for key: String in look:
+			living.set_shader_parameter(key, look[key])
+		target.surface_set_material(i, living)

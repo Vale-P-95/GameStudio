@@ -1,0 +1,115 @@
+## The sculpted rock walls of a land: one mesh every 24 m, already in level coordinates
+## (design/levels/rock_sculpt.py and the gen_*rock.py of each land), with the rock and moss shader
+## and its collision. The boulders of the streams and of the rims share the same rock.
+class_name GorgeWalls
+extends Node3D
+
+const DIR := "res://assets/art/3d/environments/cedar_deep/cedar_rock_walls/"
+const SHADER := preload("res://assets/art/shaders/gorge_rock.gdshader")
+const MATERIALS := "res://assets/art/environments/materials/gorge/"
+const BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_boulders.json"
+## A stone smaller than this does not stop the player (radius, m).
+const STEP_OVER := 0.5
+const BOULDER_VISIBLE_TO := 160.0
+const LAYER_WORLD := 1
+## Pieces of each place of Cedar Deep.
+const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2}
+const VISIBLE_TO := 420.0
+
+var _dir := DIR
+var _boulders := BOULDERS
+var _tiles: Dictionary = TILES
+
+
+## Walls of another land: folder of the pieces, how many each place has, file of the boulders.
+func use(dir: String, tiles: Dictionary, boulders: String) -> void:
+	_dir = dir
+	_tiles = tiles
+	_boulders = boulders
+
+
+## Adds the walls. `patches` are the colours of the land (see GroundPatches), `look` replaces
+## uniforms of the rock shader.
+func build(patches: Dictionary, look := {}) -> void:
+	var rock := ShaderMaterial.new()
+	rock.shader = SHADER
+	rock.set_shader_parameter("rock_albedo", load(MATERIALS + "gorge_rock_albedo_height.webp"))
+	rock.set_shader_parameter("rock_normal", load(MATERIALS + "gorge_rock_normal_rough.webp"))
+	rock.set_shader_parameter("moss_albedo", load(MATERIALS + "cedar_moss_albedo_height.webp"))
+	for key: String in look:
+		rock.set_shader_parameter(key, look[key])
+	GroundPatches.apply(rock, patches)
+	for place: String in _tiles:
+		for tile in int(_tiles[place]):
+			var path := _dir + "walls_%s_%d.glb" % [place, tile]
+			if ResourceLoader.exists(path):
+				_add_tile(path, rock)
+	_add_boulders(rock)
+
+
+func _add_tile(path: String, rock: ShaderMaterial) -> void:
+	var part := MeshInstance3D.new()
+	part.name = path.get_file().get_basename()
+	part.mesh = _mesh_in(path)
+	part.material_override = rock
+	part.visibility_range_end = VISIBLE_TO
+	add_child(part)
+	var body := StaticBody3D.new()
+	body.name = part.name + "_body"
+	body.collision_layer = LAYER_WORLD
+	var shape := CollisionShape3D.new()
+	shape.shape = part.mesh.create_trimesh_shape()
+	body.add_child(shape)
+	add_child(body)
+
+
+func _add_boulders(rock: ShaderMaterial) -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(_boulders))
+	var body := StaticBody3D.new()
+	body.name = "Boulders_body"
+	body.collision_layer = LAYER_WORLD
+	add_child(body)
+	var groups: Dictionary[int, Array] = {}
+	for spot: Array in data["boulders"]:
+		var model := int(spot[0])
+		if not groups.has(model):
+			groups[model] = []
+		var turn := Basis(Vector3.UP, deg_to_rad(float(spot[4])))
+		var at := Vector3(spot[1], spot[2], spot[3])
+		groups[model].append(Transform3D(turn.scaled(Vector3.ONE * float(spot[5])), at))
+	for model in groups:
+		var mesh := _mesh_in(_dir + "boulder_%d.glb" % model)
+		var many := MultiMesh.new()
+		many.transform_format = MultiMesh.TRANSFORM_3D
+		many.mesh = mesh
+		many.instance_count = groups[model].size()
+		var hull := mesh.create_convex_shape().points
+		for i in many.instance_count:
+			var at: Transform3D = groups[model][i]
+			many.set_instance_transform(i, at)
+			if at.basis.y.length() > STEP_OVER:
+				_add_hull(body, hull, at)
+		var part := MultiMeshInstance3D.new()
+		part.name = "Boulders_%d" % model
+		part.multimesh = many
+		part.material_override = rock
+		part.visibility_range_end = BOULDER_VISIBLE_TO
+		add_child(part)
+
+
+## A physics shape takes no scale: the points of the hull are scaled instead.
+func _add_hull(body: StaticBody3D, hull: PackedVector3Array, at: Transform3D) -> void:
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = Transform3D(at.basis, Vector3.ZERO) * hull
+	var part := CollisionShape3D.new()
+	part.shape = shape
+	part.position = at.origin
+	body.add_child(part)
+
+
+func _mesh_in(path: String) -> Mesh:
+	var scene: Node = (load(path) as PackedScene).instantiate()
+	var found: MeshInstance3D = scene.find_children("*", "MeshInstance3D", true, false)[0]
+	var mesh := found.mesh
+	scene.free()
+	return mesh

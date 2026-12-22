@@ -407,8 +407,9 @@ func _laid(at: Vector3, basis: Basis, half: float) -> Transform3D:
 	var ends: Array[Vector3] = []
 	for side: float in [-1.0, 1.0]:
 		var spot := at + way * half * size * side
-		# Past the border of the land there is no height.
 		var level := float(_height_source.call(spot.x, spot.z))
+		# Past the edge of the land there is no height (NAN): one such collider breaks the
+		# search of the physics engine, and the player falls through bridges far away.
 		ends.append(Vector3(spot.x, level if is_finite(level) else at.y, spot.z))
 	var along := (ends[1] - ends[0]).normalized()
 	var across := along.cross(Vector3.UP).normalized()

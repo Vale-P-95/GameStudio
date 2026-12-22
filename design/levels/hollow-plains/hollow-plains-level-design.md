@@ -204,12 +204,14 @@ In piazza, attorno al pozzo: banco, carretto, vasi, ceste e panni stesi. Nel cor
 | Cortile: fucina rivolta all'ingresso, tettoia del carradore in fondo col mulino dietro, torre e vasaio sul gradone di 1 m, muri di cinta intonacati, vasca di pietra | `lived_village()`, `TERRACES`, `WEST_LANE` |
 | Fuoco della fucina e luci calde (portico, mercato, casa-ponte) | `FIRES` e `LAMPS` in `gen_places.py`, chiavi `fires` e `lamps` del layout |
 | Solchi dei carri sul selciato | `ruts()` in `gen_places.py`, aggiunti alle chiazze `worn` |
+| Fumo dai comignoli, lampade che si accendono la sera | `smokes` e `lamps` in `gen_places.py`, costruiti da `src/levels/dressing/village_lights.gd` |
+| Verde fitto ai piedi di mura e case | regole `*_foot` in `src/levels/hollow_plains/data/hollow_plains_dressing.json`; prova: `hollow-plains-verde-comignoli-2026-12-22.jpg` |
 | Scala curva e arnie del borgo | `STAIRS` e `beehive_skep` in `gen_borgo.py` |
 
 Confronto dei tre luoghi con i concept: `production/qa/evidence/environments/hollow-plains-tre-luoghi-concept-2026-12-22.jpg`.
 Borgo, primo confronto: `production/qa/evidence/environments/hollow-plains-borgo-concept-2026-12-22.jpg`
 (prima versione: `hollow-plains-borgo-ripiani-2026-12-22.jpg`).
-Differenze rimaste: alberi e vegetazione ai piedi dei muri (attendono gli alberi nuovi), lastricato ancora scuro in ombra, dislivelli nel resto del livello.
+Differenze rimaste: lastricato ancora scuro in ombra, dislivelli nel resto del livello.
 Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
 
 ## 7. Domande per Valerio, con proposta

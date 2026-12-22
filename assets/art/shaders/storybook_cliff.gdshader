@@ -12,6 +12,8 @@ uniform vec3 dark_color : source_color = vec3(0.49, 0.35, 0.31);
 uniform vec3 top_color : source_color = vec3(0.72, 0.62, 0.36);
 uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
 uniform float bed_metres = 1.6;
+// 0 = beds of a dry plateau, 1 = the upright folds and hanging moss of a damp forest gorge.
+uniform float folds : hint_range(0.0, 1.0) = 0.0;
 uniform float ink_strength : hint_range(0.0, 1.0) = 0.5;
 
 varying vec3 v_world;
@@ -38,10 +40,18 @@ void fragment() {
 	paint *= 0.80 + 0.40 * wash;
 	float near = 1.0 - smoothstep(18.0, 60.0, eye);
 	float stroke = patch_wash(vec2(side * 1.6, v_world.y * 13.0));
-	paint *= 1.0 - 0.22 * smoothstep(0.62, 0.78, stroke) * near;
+	paint *= 1.0 - 0.22 * smoothstep(0.62, 0.78, stroke) * near * (1.0 - folds);
 	float stain = patch_wash(vec2(side * 2.4, v_world.y * 0.25 + 9.0));
 	float upright = 1.0 - smoothstep(0.15, 0.55, v_up.y);
 	paint = mix(paint, dark_color, smoothstep(0.62, 0.86, stain) * upright * 0.45);
+	if (folds > 0.0) {
+		float fold = patch_wash(vec2(side * 1.9, v_world.y * 0.16)) * 0.65;
+		fold += patch_wash(vec2(side * 5.3, v_world.y * 0.4 + 4.0)) * 0.35;
+		paint = mix(paint, dark_color, smoothstep(0.48, 0.70, fold) * upright * folds * 0.75);
+		paint = mix(paint, light_color * 1.12, smoothstep(0.42, 0.26, fold) * upright * folds * 0.45);
+		float moss = patch_wash(vec2(side * 2.7, v_world.y * 0.55 + 21.0));
+		paint = mix(paint, top_color * (0.7 + 0.4 * wash), smoothstep(0.62, 0.74, moss) * folds * 0.6);
+	}
 	// Dust and dry grass rest on the ledges.
 	float ledge = smoothstep(0.55, 0.85, v_up.y + (wash - 0.5) * 0.35);
 	paint = mix(paint, top_color * (0.85 + 0.3 * wash), ledge * 0.75);

@@ -9,7 +9,8 @@ const LAYER_WORLD := 1
 ## Zones wider than this are split in cells of this side, for distance culling (m).
 const CELL := 200.0
 ## Small pieces of the building kit (walls, fences) are grouped in cells of this side (m), so
-## each cell can pass to the next level of detail on its own, at these distances.
+## each cell can pass to the next level of detail on its own, at these distances. A kind that is
+## heavy or stands in thick groups (bamboo, maples) has its own `cell` and `lod` in the catalogue.
 const KIT_CELL := 30.0
 const KIT_STEPS: Array[float] = [38.0, 80.0]
 
@@ -51,7 +52,7 @@ func build(objects: Array, kinds: Dictionary, height_at: Callable) -> void:
 		if info.get("building", false):
 			_add_building(item, height_at)
 			continue
-		var side := KIT_CELL if info.has("kit") else CELL
+		var side := float(info.get("cell", KIT_CELL if info.has("kit") else CELL))
 		var cell := Vector2i(floori(float(item["x"]) / side), floori(float(item["z"]) / side))
 		var key := "%s_%d_%d" % [item["k"], cell.x, cell.y]
 		if not groups.has(key):
@@ -66,11 +67,14 @@ func placed(kind: String) -> int:
 	return _placed.get(kind, 0)
 
 
-## An object stands on the ground, or at its own `y` (retaining walls), `up` metres higher.
+## An object stands on the ground, or at its own `y` (retaining walls), `up` metres higher. A
+## `pitch` (degrees) raises its +X end: a handrail follows the slope of its path.
 func _transform_of(item: Dictionary, height_at: Callable) -> Transform3D:
 	var x := float(item["x"])
 	var z := float(item["z"])
 	var turn := Basis(Vector3.UP, deg_to_rad(float(item["yaw"])))
+	if item.has("pitch"):
+		turn *= Basis(Vector3.BACK, deg_to_rad(float(item["pitch"])))
 	var ground := float(item["y"]) if item.has("y") else float(height_at.call(x, z))
 	var at := Vector3(x, ground + float(item.get("up", 0.0)), z)
 	return Transform3D(turn.scaled(Vector3.ONE * float(item.get("s", 1.0))), at)
@@ -154,7 +158,8 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 func _add_kit_levels(
 	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary
 ) -> void:
-	near.visibility_range_end = KIT_STEPS[0]
+	var steps: Array = info.get("lod", KIT_STEPS)
+	near.visibility_range_end = float(steps[0])
 	for level: int in [1, 2]:
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
@@ -167,8 +172,8 @@ func _add_kit_levels(
 		far.position = near.position
 		far.multimesh = multi
 		_set_visibility(far, info)
-		far.visibility_range_begin = KIT_STEPS[level - 1]
-		far.visibility_range_end = KIT_STEPS[1] if level == 1 else float(info["visible_to"])
+		far.visibility_range_begin = float(steps[level - 1])
+		far.visibility_range_end = float(steps[1]) if level == 1 else float(info["visible_to"])
 		add_child(far)
 
 
@@ -177,6 +182,7 @@ func _add_kit_levels(
 func _add_trees(key: String, items: Array, height_at: Callable) -> void:
 	var kind := String(items[0]["k"])
 	var info: Dictionary = _kinds[kind]
+	var solid := String(info["collide"]) != "none"
 	var body := StaticBody3D.new()
 	body.name = "%s_body" % key
 	body.collision_layer = LAYER_WORLD
@@ -185,7 +191,8 @@ func _add_trees(key: String, items: Array, height_at: Callable) -> void:
 		var at := _transform_of(item, height_at)
 		var spot := Vector2i(roundi(float(item["x"]) * 10.0), roundi(float(item["z"]) * 10.0))
 		add_child(TreeLibrary.build(info["tree"], at, absi(hash(spot))))
-		_add_collider(body, kind, at)
+		if solid:
+			_add_collider(body, kind, at)
 	_placed[kind] = placed(kind) + items.size()
 
 
@@ -217,6 +224,12 @@ func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 			_shapes[kind] = _meshes[kind].create_trimesh_shape()
 		collider.shape = _shapes[kind]
 		collider.transform = at
+	elif info["collide"] == "trunk":
+		var trunk := CylinderShape3D.new()
+		trunk.radius = size.x * 0.5
+		trunk.height = size.y
+		collider.shape = trunk
+		collider.position = at.origin + Vector3(0.0, size.y * 0.5 - 1.0, 0.0)
 	else:
 		var box := BoxShape3D.new()
 		box.size = size
