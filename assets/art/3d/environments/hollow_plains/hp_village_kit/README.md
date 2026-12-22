@@ -477,3 +477,27 @@ In `../../stillmere/`, script `shrine.py`, concept `03-stillmere-ontani.jpg`.
 - Il muschio (`moss`) e i nastri stanno nella terza superficie (`M_HP_HouseLeaf`): niente contorno, colori dei vertici.
 - `marsh_moss_steps` è pesante da vicino: LOD1 da circa 15 m. I tempi non sono stati misurati sulla GTX 1660 Super.
 - Collisioni: ponticello, gradini e passerelle si percorrono; altare, edicola, zanne, tronchi, ceppi e parapetti fermano il giocatore. Fra le radici più esterne degli ontani si passa.
+
+## Campi e orti (Hollow Plains)
+
+Script `farm.py`, concept `hollow-plains-elementi-ripetibili-sheet` e `hollow-plains-insieme-fattoria-aia`. Sostituiscono le forme a scatole di `hollow_plains_shapes.gd`, con le stesse misure e la stessa origine.
+
+| Pezzo | Cos'è | Ingombro (m) | Triangoli LOD0 / 1 / 2 | Note |
+|---|---|---|---|---|
+| `hay_bale_a` | balla di fieno legata, impilabile | 1,8 x 1,3 x 0,8 | 1.463 / 495 / 21 | 1,2 x 0,7 x 0,8 |
+| `hay_bale_b` | balla più chiara con un mucchietto di paglia davanti | 1,9 x 1,5 x 0,7 | 1.899 / 669 / 41 | come sopra |
+| `firewood_stack_a` | tondelli fra paletti | 2,2 x 0,9 x 1,1 | 3.857 / 1.053 / 601 | - |
+| `firewood_stack_b` | legna spaccata, ceppo con l'accetta | 2,3 x 1,1 x 1,0 | 1.641 / 983 / 579 | - |
+| `farm_plough` | aratro con avantreno | 2,5 x 0,9 x 0,9 | 2.858 / 1.091 / 547 | avanza verso +X |
+| `sheep_pen` | recinto 10 x 10 m con cancello aperto | 10,9 x 10,6 x 1,4 | 11.421 / 3.768 / 1.079 | varco di 2 m sul lato +Z |
+| `garden_cabbage` | cavoli verdi e viola | 4,1 x 2,5 x 0,4 | 18.087 / 4.111 / 1.059 | 4 x 2,4, senza collisione |
+| `garden_beans` | fagioli su capanne di pertiche | 4,1 x 2,5 x 1,8 | 28.509 / 5.087 / 1.651 | come sopra, alto 1,7 |
+| `garden_squash` | zucche fra le foglie | 4,1 x 2,5 x 0,6 | 15.927 / 3.321 / 751 | come sopra |
+| `garden_herbs` | lavanda, salvia, rosmarino, timo, calendule | 4,1 x 2,5 x 0,6 | 18.879 / 3.973 / 1.283 | come sopra |
+| `wayside_shrine` | edicola del viandante col tetto erboso e la coppa di bronzo | 1,5 x 1,3 x 1,5 | 8.328 / 1.512 / 658 | fronte +Z |
+| `bones_a` | cassa toracica mezza sepolta | 1,9 x 1,4 x 0,6 | 8.001 / 3.285 / 1.172 | senza collisione |
+| `bones_b` | cranio di bue e ossa sparse | 1,7 x 1,6 x 0,5 | 5.741 / 1.625 / 600 | senza collisione |
+| `plank_bridge_18` | ponte di assi, 18 m lungo X, largo 3,2, parapetto di corda | 20,2 x 6,1 x 1,2 | 45.279 / 9.497 / 2.557 | piano a 0,06, cavalletti a -3,3 |
+
+- Gli orti sono fitti da vicino (15-26 mila triangoli): LOD1 da circa 12 m, LOD2 da circa 35 m. Oltre i 40 m si possono spegnere le loro ombre: nel gioco le ombre del sole sono la voce più pesante.
+- Il ponte si percorre e le corde fermano il giocatore; nel recinto si entra solo dal varco.
