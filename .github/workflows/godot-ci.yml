@@ -164,6 +164,20 @@ jobs:
           restore-keys: |
             godot-import-v3-${{ runner.os }}-
 
+      # La cache non contiene le texture estratte con nomi diversi da *_T_* (texture_pbr_*
+      # degli outfit di Wren): se il .glb non cambia Godot non lo reimporta e la scena in cache
+      # le cerca invano. Si toglie il suo import dalla cache, così viene rifatto.
+      - name: Reimporta i .glb con texture mancanti
+        shell: bash
+        run: |
+          set -euo pipefail
+          { grep -rla --include='*.glb' 'texture_pbr_' assets || true; } | while IFS= read -r glb; do
+            if ! compgen -G "${glb%.glb}_texture_pbr_*" > /dev/null; then
+              echo "Reimport: $glb"
+              rm -f .godot/imported/"$(basename "$glb")"-*
+            fi
+          done
+
       # Solo nella copia di lavoro della CI: limite di lato per le texture, sia nei .import
       # versionati sia per i file nuovi (importer_defaults).
       - name: Riduci le texture per i test
