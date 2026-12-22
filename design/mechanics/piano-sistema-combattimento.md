@@ -1,6 +1,6 @@
 # Piano: il sistema di combattimento
 
-22 dicembre 2026 · **Proposta** (P-10): le aggiunte del §4 e le scelte del §11 aspettano Valerio.
+22 dicembre 2026 · **Approvato** da Valerio per intero (D-058). I crediti si approvano lotto per lotto.
 
 Questo piano non riscrive il combattimento. Le regole di base restano in [meccaniche-di-gioco.md](meccaniche-di-gioco.md) §3, i numeri dei boss in [boss-non-letali.md](boss-non-letali.md), le mosse delle creature nei file `incontri-*`. Qui c'è cosa manca, cosa si prende da altri giochi, e in che ordine si costruisce.
 
@@ -181,8 +181,6 @@ Il codice è della sessione prototipo, le clip di Wren della sessione animazioni
 - **Inventario e abilità:** le due attive si usano con X/F più R1/R2.
 - **Creature:** parti agganciabili e stato "incrinata" sui modelli.
 
-## 11. Scelte per Valerio
+## 11. Scelte di Valerio
 
-1. **Approvi la sottolineatura (A1)?** Consiglio: sì, è la cosa che più lega combattimento e Bestiario.
-2. **Il colpo basso da saltare (B1)?** Consiglio: sì, dalla seconda terra.
-3. **Il resto (A2, B2-B6)** completa regole già approvate o già disegnate: procede con l'approvazione del piano.
+Il 22 dicembre 2026 ha approvato tutto il piano, compresi la sottolineatura (A1) e il colpo basso da saltare (B1).
