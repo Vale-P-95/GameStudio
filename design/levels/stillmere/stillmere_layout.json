@@ -325,19 +325,27 @@
   "spit_boardwalk": {
    "kind": "boardwalk",
    "slice": true,
-   "length_m": 62,
+   "length_m": 55,
    "pts": [
     [
      150,
      190
     ],
     [
-     150,
-     160
+     146,
+     176
     ],
     [
-     150,
-     128
+     155,
+     164
+    ],
+    [
+     166,
+     153
+    ],
+    [
+     166,
+     143
     ]
    ]
   },
@@ -1156,7 +1164,7 @@
     "Shrine inscription"
    ],
    "note": "Santuario con la costola alta piu di una porta. Banco di approdo finale di Tarantasio",
-   "y": 0.55
+   "y": 0.45
   },
   {
    "id": "S09c",
@@ -1175,7 +1183,7 @@
    ],
    "lore": [],
    "note": "Sosta prima del boss; Pim grida da qui",
-   "y": 0.49
+   "y": 0.55
   },
   {
    "id": "S09f",

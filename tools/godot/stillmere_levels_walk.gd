@@ -26,6 +26,8 @@ const ROUTES := {
 	"south_stairs_down": [[Vector2(-256, 84), Vector2(-241, 84)], 0.95],
 	"north_stairs_up": [[Vector2(-241, 112), Vector2(-251.5, 112)], 3.95],
 	"to_the_dock": [[Vector2(-243, 72), Vector2(-188, 72)], 1.43],
+	"shrine_up": [[Vector2(166, 145), Vector2(166, 124), Vector2(162, 120)], 5.0],
+	"shrine_down": [[Vector2(166, 124), Vector2(166, 141), Vector2(166, 147)], 1.0],
 	"village_pier": [[Vector2(-190, 72), Vector2(-134, 72)], 0.95],
 	"village_back": [[Vector2(-134, 72), Vector2(-190, 72)], 0.95],
 	"tower_pier": [[Vector2(-150, 72), Vector2(-131, 73), Vector2(-128.1, 75.9)], 0.95],

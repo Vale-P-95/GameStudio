@@ -48,7 +48,7 @@ PATHS = {
     "woods_path": dict(kind="trail", slice=True, pts=[(-235, 105), (-265, 150), (-310, 205), (-355, 258), (-410, 308)]),
     "deer_trail": dict(kind="tracking", slice=True, pts=[(-410, 312), (-385, 360), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 352)]),
     "cutwoods_boardwalk": dict(kind="boardwalk", slice=True, pts=[(-250, 32), (-295, 5), (-335, -35), (-370, -80), (-395, -125), (-410, -150)]),
-    "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (150, 160), (150, 128)]),
+    "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (146, 176), (155, 164), (166, 153), (166, 143)]),
     "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 72)]),
     "mill_creek_path": dict(kind="trail", slice=False, pts=[(-410, -150), (-470, -230), (-520, -300), (-545, -335)]),
     "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-160, 90), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
@@ -207,6 +207,64 @@ def knoll_lift(x, z):
     return lift
 
 
+# Santuario (concept 03): isolotto a due ripiani sopra lo spit, con due rampe da sud.
+# Il banco di Tarantasio (150, 128) resta basso, a ovest dell'isolotto.
+SHRINE = (166.0, 122.0)
+SHRINE_TIERS = [(11.5, 3.0), (7.5, 5.0)]  # raggio, quota
+SHRINE_FOOT = 137.0                      # z del primo gradino
+SHRINE_FLIGHTS = [(0.0, 1.0), (5.5, 3.0)]  # distanza dal piede, quota di partenza
+
+
+def shrine_levels(X, Z, h):
+    r = np.hypot(X - SHRINE[0], Z - SHRINE[1])
+    for radius, top in SHRINE_TIERS:
+        h = np.where(r <= radius, top, h)
+    s = SHRINE_FOOT - Z
+    ramp = np.full(h.shape, SHRINE_FLIGHTS[0][1], dtype=np.float32)
+    under = np.zeros(h.shape, dtype=np.float32)
+    for f, y in SHRINE_FLIGHTS:
+        ramp = np.where(s >= f, y + FLIGHT_RISE * np.clip((s - f) / FLIGHT_RUN, 0, 1), ramp)
+        under = np.maximum(under, ((s > f + 1.0) & (s < f + FLIGHT_RUN - 1.0)).astype(np.float32))
+    corridor = (np.abs(X - SHRINE[0]) <= 2.0) & (s >= 0) & (Z >= SHRINE[1])
+    # spiazzo ai piedi delle scale, alla quota delle tavole della passerella (1.0)
+    apron = (np.abs(X - SHRINE[0]) <= 2.5) & (s < 0) & (Z <= SHRINE_FOOT + 5.0)
+    h = np.where(apron, SHRINE_FLIGHTS[0][1], h)
+    return np.where(corridor, ramp - 0.3 * under, h).astype(np.float32)
+
+
+def shrine_pieces(add):
+    """Muri dei due ripiani, scale, ontani e canne del santuario."""
+    for radius, base, sy, count in [(11.5, 0.15, 1.03, 16), (7.5, 2.85, 0.8, 11)]:
+        for i in range(count):
+            a = 2.0 * math.pi * i / count
+            dx, dz = math.sin(a), math.cos(a)  # a = 0 guarda a sud, verso le scale
+            x, z = SHRINE[0] + dx * (radius + 0.3), SHRINE[1] + dz * (radius + 0.3)
+            if abs(x - SHRINE[0]) < 4.5 and dz > 0:
+                continue
+            add("marsh_retain_250", x, base, z, math.degrees(a), sy)
+    for side in (-1.0, 1.0):
+        for z, base, sy in [(132.6, 0.15, 1.03), (128.6, 2.85, 0.8)]:
+            add("marsh_retain_250", SHRINE[0] + side * 4.6, base, z, 0.0, sy, solid=False)
+    # tavole tra la passerella e le scale: senza, il terreno scende e resta uno scalino
+    add("marsh_pier_4", SHRINE[0], 0.41, 141.0, 0.0)
+    for f, y in SHRINE_FLIGHTS:
+        add("marsh_stairs_stone", SHRINE[0], y, SHRINE_FOOT - f - FLIGHT_RUN / 2, 0.0, lift=0.1)
+    for i, (x, z, y) in enumerate([(154, 116, 0.3), (178, 115, 0.0), (171, 107, 0.0),
+                                   (158, 108, 0.0), (180, 131, 0.0), (174, 141, 0.2),
+                                   (157, 146, 0.0), (141, 170, 0.0), (160, 178, 0.0),
+                                   (139, 188, 0.3), (175.5, 120, 2.8), (157, 127, 2.8),
+                                   (171, 116, 4.85)]):
+        add("stillmere_alder_a", float(x), y, float(z), float(i * 97 % 360), solid=False)
+    reeds = [(143, 182), (153, 182), (141, 168), (152, 172), (150, 160), (162, 162), (160, 150),
+             (173, 150), (178, 138), (183, 124), (176, 108), (163, 105), (152, 112), (146, 192),
+             (170, 158), (157, 139)]
+    for i, (x, z) in enumerate(reeds):
+        piece = "marsh_reed_bed_b" if i % 3 == 2 else "marsh_reed_bed"
+        add(piece, float(x), 0.0, float(z), float(i * 47 % 180), solid=False)
+    for i, (x, z) in enumerate([(148, 155), (176, 146), (185, 112), (153, 135)]):
+        add("stillmere_driftwood", float(x), 0.05, float(z), float(i * 63 % 360), solid=False)
+
+
 def add_levels(X, Z, h):
     crest = [(-140, 600), (-140, 520), BRIDGE_A, BRIDGE_B, (-165, 340), STAIR_TOP]
     bank = np.where(dist_to_polyline(X, Z, crest) < 1e9, CREST - np.maximum(dist_to_polyline(X, Z, crest) - 5.0, 0) * 0.65, 0)
@@ -285,6 +343,7 @@ def level_pieces():
     add("marsh_stairs_wood", TERRACE[1] + 26.5, VILLAGE_Y, 96.0, 90.0)
     stilt_village(add)
     land_village(add)
+    shrine_pieces(add)
     return out
 
 
@@ -523,6 +582,7 @@ def build_height():
         wd = smoothstep(5.0, 1.8, dist_to_polyline(X, Z, pts)) * (1 - keep)
         h = h * (1 - wd) + np.maximum(h, -0.12) * wd
     h = add_levels(X, Z, h)
+    h = shrine_levels(X, Z, h)
     # cresta di bordo che chiude il mondo
     edge = np.maximum(np.abs(X), np.abs(Z))
     rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)

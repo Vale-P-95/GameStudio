@@ -476,7 +476,8 @@ Nodi POI: `Marker3D` con nome = ID (`S04a`), gruppo `poi`, metadati `quests`, `d
 - Le quote si cambiano in `gen_layout.py` (`add_levels`, `level_pieces`, `stilt_village`); i pezzi e le collisioni sono in `stillmere_levels.json`, montati da `src/levels/stillmere/stillmere_levels.gd`.
 - Le scale si salgono sulla rampa di collisione continua: il personaggio non ha uno scalino automatico.
 - Prova di camminata: `tools/godot/stillmere_levels_walk.tscn`. Schermate: `tools/godot/stillmere_levels_shots.tscn`.
-- Non ancora fatto: santuario su più piani, navigazione delle creature sui dislivelli (fase 2 del piano).
+- Santuario (concept `03-stillmere-ontani`): isolotto a due ripiani (3 m e 5 m) con centro (166, 122), muri, due rampe di gradini da sud e passerella curva sullo spit. Il banco di Tarantasio (150, 128) resta basso, a ovest. Costola, altare, edicola e ponte di pietra arrivano con i moduli Blender.
+- Non ancora fatto: navigazione delle creature sui dislivelli (fase 2 del piano).
 
 ## 6. Piano di blockout per la sessione prototipo
 
