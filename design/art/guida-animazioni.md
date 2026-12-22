@@ -36,3 +36,14 @@ Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anc
 | Asta e fionda | guardate da vicino, nessuno scatto visibile; la scia dell'asta è molto ampia |
 
 Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e capelli; le aggiunge il thread del modello, poi vanno collegate alle molle (`cloth_rig.gd`). Creature: con le sessioni che le animano.
+
+## Stato di leprecauni e fate al 22/12/2026
+
+| Clip | Esito |
+| --- | --- |
+| Tutte, dieci corpi | passa 1 e 2 (`tests/integration/creatures/test_small_folk_clips.gd`, dissolvenza 0,2 s); passa 4 per la resa |
+| Walk e Run | passa 5: il piede in appoggio scivola al massimo 3 mm |
+| Attack | passa 3: carica fino a 0,46 s, colpo a 0,60 s, recupero fino a 1,3 s |
+| Barbe, gonne, tenda, monete, sacco, boccioli | passa 6 nel filmato in Godot (`production/qa/evidence/creature-pipeline/leprecauno-fate/*_clip_godot.jpg`, video in `creature-test/animazioni/` nella cartella condivisa) |
+
+Da fare: ripresa da vicino in un ambiente del gioco (il filmato attuale è su un terreno di prova); criterio 8, quando avranno un attacco vero nel gioco.

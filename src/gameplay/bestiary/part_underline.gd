@@ -15,6 +15,11 @@ const HITS_KNOWN := 2
 const DURATION := 8.0
 ## Posture multiplier of the blow that uses the underline.
 const POSTURE_BONUS := 2.5
+const SHADER := preload("res://src/shaders/ink_underline.gdshader")
+## Width and height of the painted stroke, metres (the art is 460 x 150).
+const STROKE_SIZE := Vector2(1.4, 0.456)
+## Seconds the pen takes to draw it.
+const DRAW_TIME := 0.35
 
 var underlined: BreakablePart = null
 var time_left := 0.0
@@ -86,7 +91,7 @@ func _set_underlined(part: BreakablePart) -> void:
 	changed.emit(part)
 
 
-## A gold pen stroke under the part, seen through the body.
+## The kit's gold pen stroke under the part, seen through the body.
 func _draw_line(part: BreakablePart) -> void:
 	if _line != null:
 		_line.queue_free()
@@ -96,25 +101,26 @@ func _draw_line(part: BreakablePart) -> void:
 	var shape := _shape_of(part)
 	if shape == null:
 		return
-	_line = _stroke(Vector2(1.05, 0.13), UiPalette.SEPIA, 0)
-	_line.add_child(_stroke(Vector2(0.98, 0.07), UiPalette.GOLD, 1))
+	_line = _stroke()
 	shape.add_child(_line)
+	var material := (_line.mesh as QuadMesh).material as ShaderMaterial
+	var reveal := func(value: float) -> void: material.set_shader_parameter(&"reveal", value)
+	_line.create_tween().tween_method(reveal, 0.0, 1.0, DRAW_TIME).set_ease(Tween.EASE_OUT)
 
 
-## One flat stroke below the part, drawn over everything.
-func _stroke(size: Vector2, color: Color, priority: int) -> MeshInstance3D:
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = color
-	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	material.no_depth_test = true
-	material.render_priority = priority
+## The painted stroke below the part, drawn over everything.
+func _stroke() -> MeshInstance3D:
+	var material := ShaderMaterial.new()
+	material.shader = SHADER
+	material.set_shader_parameter(&"stroke", UiKit.art("underline_mark"))
+	material.set_shader_parameter(&"reveal", 0.0)
 	var quad := QuadMesh.new()
-	quad.size = size
-	quad.center_offset = Vector3(0.0, -0.45, 0.0)
+	quad.size = STROKE_SIZE
+	quad.center_offset = Vector3(0.0, -0.2, 0.0)
 	quad.material = material
 	var stroke := MeshInstance3D.new()
 	stroke.mesh = quad
+	stroke.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return stroke
 
 

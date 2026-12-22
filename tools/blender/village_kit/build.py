@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(f"{HERE}/../hollow_plains_house_kit.py").read()
 exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), globals())
 exec(compile(_src[_src.index("import struct\ndef patch"):_src.index("from PIL import Image as PI")], "patch", "exec"), globals())
-for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "tales.py", "base.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "hold.py", "avenue.py", "gorge.py", "tales.py", "base.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 ONLY = [a for a in sys.argv[3:] if not a.startswith("--")]
 os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); sc = bpy.context.scene
 from PIL import Image as PI
@@ -41,7 +41,7 @@ def surface_maps(path, lit=False):
         m["normalTexture"]["scale"] = 1.; m["occlusionTexture"] = {"index": k, "strength": .6}; m["pbrMetallicRoughness"].update(metallicRoughnessTexture={"index": k}, metallicFactor=1., roughnessFactor=1.)
         if lit: j["images"].append({"mimeType": "image/png", "name": "hp_village_kit_glow", "uri": "../hp_village_kit/hp_village_kit_glow.png"}); j["textures"].append({"sampler": 0, "source": len(j["images"])-1}); m.update(emissiveTexture={"index": len(j["textures"])-1}, emissiveFactor=[1, 1, 1], extensions={**m.get("extensions", {}), "KHR_materials_emissive_strength": {"emissiveStrength": 1.5}}); j["extensionsUsed"] = sorted({*j.get("extensionsUsed", []), "KHR_materials_emissive_strength"})
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
-LAND = {"marsh": "stillmere", "forest": "cedar_deep", "mountain": "eight_vales", "coast": "narrows"}
+LAND = {"marsh": "stillmere", "forest": "cedar_deep", "mountain": "eight_vales", "coast": "narrows", "hold": "scrivenhold"}
 def land(v): return LAND.get(v.split("_")[0], "hollow_plains")
 def fix_uri(path):
     """Gli edifici delle altre terre puntano agli atlanti condivisi nella cartella di Hollow Plains."""
@@ -49,7 +49,7 @@ def fix_uri(path):
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
     for im in j["images"]: im["uri"] = "../../hollow_plains/" + im["uri"][3:]
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
-ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST}
+ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD, **AVENUE, **GORGE}
 LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'joinery', 'tithe_barn', *(k for k in LINKS if k.startswith('row_'))) if k not in ('market_hall', 'house_bridge')}   # edifici con oggetti ai muri
 for i, (v, fn) in enumerate(ALL.items()):
     if ONLY and v not in ONLY: continue
@@ -64,7 +64,9 @@ for i, (v, fn) in enumerate(ALL.items()):
             for k, (lf, pos, rot, w, h, *ap) in enumerate(DOORS): dn = f"{v}_door{k+1 if k else ''}"; d_ = lf.obj(dn, sc.collection); bpy.context.view_layer.update(); export(d_, f"{OUT}/{land(v)}/{v}/{dn}.glb"); d_.hide_set(True); e["porte"].append({"file": dn+".glb", "pos": pos, "rot_z": rot, "largh": w, "alt": h, "apri": ap[0] if ap else -70, **({"incl": ap[1]} if len(ap) > 1 else {}), "tri": tri(d_.data)})
     if not boxes: print('EDIFICIO', v, stats[v]); continue
     vs, fs = [], []
-    for a, b, *rp in boxes:                                                                       # rp = quota all'inizio e alla fine della rampa, lungo y o lungo x
+    for a, b, *rp in boxes:
+        if a == 'mesh': k = len(vs); vs += b; fs += [tuple(k+q for q in f) for f in rp[0]]; continue   # superficie data per intero: 'mesh', vertici, facce
+        # rp = quota all'inizio e alla fine della rampa, lungo y o lungo x
         k = len(vs); rot = 0.
         if rp and rp[0] == 'rot': rot = math.radians(rp[1]); rp = rp[2:]                              # scatola girata attorno all'origine: 'rot', gradi, eventuale rampa lungo y
         top = (lambda x, y: b[2]) if not rp else (lambda x, y: rp[x == b[0]]) if len(rp) == 3 else (lambda x, y: rp[y == b[1]])

@@ -181,26 +181,39 @@ def ring_rail(mb, R, r, A, z=0., h=.98):
         if i+1 < len(A) and A[i+1] is not None:
             b = A[i+1]; m = polar(r*1.004, (a+b)/2, z)
             for k, rr in ((h, .055), (.50*h, .042)): log(mb, R, p+Vector((0, 0, k)), polar(r, b, z+k), rr, wob=.14, seg=2, ends=(0, 0))
-def forest_trunk_ring(R):
-    """Passerella ad anello attorno a un tronco di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi larghi circa 2 m a +X e -X."""
-    mb = MB(); r0, r1 = 3.7, 5.6; ring_deck(mb, R, r0, r1); N = 18
+def forest_trunk_ring(R, hatch=False):
+    """Passerella ad anello attorno a un tronco di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi larghi circa 2 m a +X e -X.
+    hatch = botola fra -52 e -4 gradi (in Godot da 4 a 52 gradi da +X verso +Z) per chi arriva dalla chiocciola."""
+    mb = MB(); r0, r1 = 3.7, 5.6; N = 18; h0, h1 = -52, -4; hole = lambda a, q=0: hatch and h0-q < (a+180) % 360-180 < h1+q; ring_deck(mb, R, r0, r1, *((h1, h0+360) if hatch else (0, 360)))
     with tint(mb, CEDAR):
         for i in range(N):
-            a = 360*(i+.5)/N; log(mb, R, polar(3.35, a, -.20), polar(5.72, a, -.17), .125, .105, wob=.14)
-            if i % 2 == 0 or C.lod < 2: log(mb, R, polar(3.38, a, -2.15+R.uniform(-.15, .15)), polar(5.15, a+R.uniform(-1.5, 1.5), -.26), .125, .10, wob=.16)
+            a = 360*(i+.5)/N
+            if hole(a, 2): continue
+            log(mb, R, polar(3.35, a, -.20), polar(5.72, a, -.17), .125, .105, wob=.14)
+            if i % 2 == 0 or C.lod < 2: log(mb, R, polar(3.38, a, (-1.55 if hole(a, 25) else -2.15)+R.uniform(-.15, .15)), polar(5.15, a+R.uniform(-1.5, 1.5), -.26), .125, .10, wob=.16)
         for r in (4.0, 5.35):
-            for i in range(N): log(mb, R, polar(r, 360*i/N, -.12), polar(r, 360*(i+1)/N, -.12), .06, wob=.12, seg=1, ends=(0, 0)) if C.lod < 2 or r > 5 else None
+            for i in range(N): log(mb, R, polar(r, 360*i/N, -.12), polar(r, 360*(i+1)/N, -.12), .06, wob=.12, seg=1, ends=(0, 0)) if (C.lod < 2 or r > 5) and not (r < 5 and (hole(360*i/N) or hole(360*(i+1)/N))) else None
     ring_rail(mb, R, 5.48, [a for s_ in (0, 180) for a in [s_+11+(158*i/8) for i in range(9)]+[None]])
     for a in (0, 180):
         for d in (-11, 11): p = polar(5.5, a+d); log(mb, R, p-Vector((0, 0, .4)), p+Vector((0, 0, 1.55)), .12, .10, wob=.15); wrap(mb, p.x, p.y, 1.0, .13, 3)
+    if hatch:                                                                                     # testa della botola: trave, tre pali e due traversi radiali; bordo esterno rinforzato
+        P_ = [polar(r, h0-1) for r in (3.86, 4.68, 5.48)]
+        with tint(mb, CEDAR): log(mb, R, polar(3.35, h0-1, -.18), polar(5.72, h0-1, -.17), .125, .105, wob=.14); [log(mb, R, polar(5.50, h0+12*i, -.06), polar(5.50, h0+12*(i+1), -.06), .085, wob=.12, seg=1, ends=(0, 0)) for i in range(4)]
+        for q in P_[:2]: log(mb, R, q-Vector((0, 0, .30)), q+Vector((0, 0, 1.10)), .08, .068, wob=.14, seg=2); wrap(mb, q.x, q.y, .90, .085, 2)
+        for q, w in zip(P_, P_[1:]): [log(mb, R, q+Vector((0, 0, h)), w+Vector((0, 0, h)), rr, wob=.14, seg=2) for h, rr in ((.98, .055), (.49, .042))]
+        moss_run(mb, R, lambda t: polar(lerp(3.75, 5.5, t), h0-1.5, .01), 7, (.06, .14))
     if C.lod < 2:                                                                                 # corda che stringe l'anello al tronco e cose lasciate sul piano
-        k = L3(60, 30, 0); [cord(mb, [polar(3.56, 360*i/k, z+.03*math.sin(i)) for i in range(k+1)], .045) for z in (-1.98, -1.88)]
+        k = L3(60, 30, 0); [cord(mb, [polar(3.56, (4+280*i/k) if hatch else 360*i/k, z+.03*math.sin(i)) for i in range(k+1)], .045) for z in (-1.98, -1.88)]
         p = polar(5.0, 62); merge(mb, basket(R, .26, .24), p.x, p.y, 0); p = polar(4.3, 118)
         with put(mb, p.x, p.y, 0): barrel(mb, R, .27, .66)
         p = polar(5.3, 250); lantern(mb, R, p.x, p.y, 1.25); p = polar(4.2, 236)
         with put(mb, p.x, p.y, 0, 30): crate(mb, R, .55, .42)
-    moss_run(mb, R, lambda t: polar(R.choice((3.78, 5.55)), 360*t, .01), 34, (.07, .18))
-    m = 20; return mb, [((3.5, -.92, -.35), (5.62, .92, 0), 'rot', 360*i/m) for i in range(m)]+[((5.42, -.87, 0), (5.56, .87, 1.), 'rot', 360*i/m) for i in range(m) if i % 10]
+    moss_run(mb, R, lambda t: polar(R.choice((3.78, 5.55)), (lerp(h1, h0+360, t) if hatch else 360*t), .01), 34, (.07, .18))
+    m = 20; rails = [((5.42, -.87, 0), (5.56, .87, 1.), 'rot', 360*i/m) for i in range(m) if i % 10]
+    if hatch:                                                                                     # piano come superficie unica, con lo stesso buco
+        k = 52; V_ = [tuple(polar(r, lerp(-.5, h0+360, i/k), z)) for i in range(k+1) for r in (3.5, 5.62) for z in (-.35, 0 if i else -.15)]; F_ = [f for i in range(k) for q in (4*i,) for f in ((q+1, q+3, q+7, q+5), (q, q+4, q+6, q+2), (q+2, q+6, q+7, q+3), (q, q+1, q+5, q+4))]+[(0, 2, 3, 1), (4*k, 4*k+1, 4*k+3, 4*k+2)]
+        return mb, [('mesh', V_, F_), ((3.6, -.07, 0), (5.5, .07, 1.), 'rot', h0-1)]+rails
+    return mb, [((3.5, -.92, -.35), (5.62, .92, 0), 'rot', 360*i/m) for i in range(m)]+rails
 def forest_spiral_stair(R):
     """Scala a chiocciola attorno a un tronco di raggio 3,5 m: sale 6 m in 120 gradi, dal punto a -120 gradi fino a +X."""
     mb = MB(); H, a0, a1, n = 6., -120., 0., 30; r0, r1 = 3.45, 4.85; da = (a1-a0)/n
@@ -217,7 +230,10 @@ def forest_spiral_stair(R):
         p = polar(4.76, a, z); log(mb, R, p-Vector((0, 0, .2)), p+Vector((0, 0, 1.12)), .068, .058, wob=.15, seg=2)
         if b is not None: [log(mb, R, p+Vector((0, 0, h)), polar(4.76, b, y+h), rr, wob=.14, seg=2, ends=(0, 0)) for h, rr in ((1.0, .052), (.5, .038))]
     p = polar(4.76, P_[5][0]); lantern(mb, R, p.x, p.y, P_[5][1]+1.45); moss_run(mb, R, lambda t: polar(R.choice((3.6, 4.8)), lerp(a0, a1, t), H*t+.05), 16, (.05, .13))
-    m = 15; return mb, [((3.45, -.31, -.3), (4.85, .31, 0), 'rot', a0+(a1-a0)*(i+.5)/m, H*i/m, H*(i+1)/m) for i in range(m)]+[((4.72, -.31, -.1), (4.82, .31, 0), 'rot', a0+(a1-a0)*(i+.5)/m, H*i/m+1., H*(i+1)/m+1.) for i in range(m)]
+    m = 48; at = lambda i, r, z: tuple(polar(r, lerp(a0, a1, i/m), H*i/m+z))                       # collisione: rampa a elica continua e parapetto, senza gradini tra un pezzo e l'altro
+    V_ = [at(i, r, z) for i in range(m+1) for r, z in ((3.45, -.3), (3.45, 0), (4.72, 0), (4.72, 1.), (4.85, 1.), (4.85, -.3))]
+    F_ = [(6*i+k, 6*i+(k+1) % 6, 6*i+6+(k+1) % 6, 6*i+6+k) for i in range(m) for k in range(6)]+[(5, 2, 1, 0), (5, 4, 3, 2), (6*m, 6*m+1, 6*m+2, 6*m+5), (6*m+2, 6*m+3, 6*m+4, 6*m+5)]
+    return mb, [('mesh', V_, F_), ((3.45, 0, H-.3), (4.72, .5, H), 'rot', 0)]
 # ---- cortile dei boscaioli
 ROOF_ = ('#5A5638', '#4A4C32', '#665E3E', '#444630', '#565A34')
 def lay(mb, R, a, b, w, t, side, bev=.012):

@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://src/gameplay/player/water_wake.gd" id="21_wake"]
 
 [ext_resource type="Script" path="res://src/gameplay/player/player_sounds.gd" id="22_sounds"]
+[ext_resource type="Script" path="res://src/gameplay/combat/combat_feedback.gd" id="24_feedback"]
 [ext_resource type="Script" path="res://src/gameplay/player/low_health_sounds.gd" id="23_low"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_marker"]
@@ -210,3 +211,8 @@ script = ExtResource("22_sounds")
 
 [node name="LowHealthSounds" type="Node" parent="."]
 script = ExtResource("23_low")
+
+[node name="CombatFeedback" type="Node" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("24_feedback")
+camera = NodePath("../CameraRig/MainCamera")
+max_offset = 0.14
