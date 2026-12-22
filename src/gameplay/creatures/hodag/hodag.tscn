@@ -62,18 +62,22 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 1.0, 0)
 
 [node name="Spine1" type="MeshInstance3D" parent="Visual/Spines"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)
+visible = false
 mesh = SubResource("Mesh_spine")
 
 [node name="Spine2" type="MeshInstance3D" parent="Visual/Spines"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.3)
+visible = false
 mesh = SubResource("Mesh_spine")
 
 [node name="Spine3" type="MeshInstance3D" parent="Visual/Spines"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.2)
+visible = false
 mesh = SubResource("Mesh_spine")
 
 [node name="Spine4" type="MeshInstance3D" parent="Visual/Spines"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
+visible = false
 mesh = SubResource("Mesh_spine")
 
 [node name="Hitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("attacker")]

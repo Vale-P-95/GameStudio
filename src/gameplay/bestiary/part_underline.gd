@@ -96,18 +96,26 @@ func _draw_line(part: BreakablePart) -> void:
 	var shape := _shape_of(part)
 	if shape == null:
 		return
+	_line = _stroke(Vector2(1.05, 0.13), UiPalette.SEPIA, 0)
+	_line.add_child(_stroke(Vector2(0.98, 0.07), UiPalette.GOLD, 1))
+	shape.add_child(_line)
+
+
+## One flat stroke below the part, drawn over everything.
+func _stroke(size: Vector2, color: Color, priority: int) -> MeshInstance3D:
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = UiPalette.GOLD
+	material.albedo_color = color
 	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	material.no_depth_test = true
-	var stroke := QuadMesh.new()
-	stroke.size = Vector2(0.7, 0.07)
-	stroke.center_offset = Vector3(0.0, -0.3, 0.0)
-	stroke.material = material
-	_line = MeshInstance3D.new()
-	_line.mesh = stroke
-	shape.add_child(_line)
+	material.render_priority = priority
+	var quad := QuadMesh.new()
+	quad.size = size
+	quad.center_offset = Vector3(0.0, -0.45, 0.0)
+	quad.material = material
+	var stroke := MeshInstance3D.new()
+	stroke.mesh = quad
+	return stroke
 
 
 ## The collision shape of the hurtbox that stands for `part`.
