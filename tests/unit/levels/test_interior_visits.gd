@@ -9,7 +9,7 @@ func test_every_door_with_a_room_leads_to_one_that_opens_outside() -> void:
 	var kinds := ObjectPlacer.load_kinds(OBJECTS)
 	var found := 0
 	for kind: String in kinds:
-		for door: Dictionary in kinds[kind].get("doors", []):
+		for door: Dictionary in kinds[kind].get("doors", []) + kinds[kind].get("ways", []):
 			if not door.has("room"):
 				continue
 			found += 1
@@ -18,7 +18,7 @@ func test_every_door_with_a_room_leads_to_one_that_opens_outside() -> void:
 				func(exit: Dictionary) -> String: return exit["to"]
 			)
 			assert_array(ways).contains([String(InteriorRoom.OUTSIDE)])
-	assert_int(found).is_greater_equal(6)
+	assert_int(found).is_greater_equal(14)
 
 
 func test_the_doorstep_is_in_front_of_the_middle_of_the_leaf() -> void:

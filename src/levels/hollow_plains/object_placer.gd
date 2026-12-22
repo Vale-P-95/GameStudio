@@ -101,14 +101,16 @@ func buildings() -> Array[KitBuilding]:
 	return found
 
 
-## A building of the kit: a node of its own, with its levels of detail, doors and sails.
+## A building of the kit: a node of its own, with its levels of detail, doors and sails. `ways`
+## in the catalogue are ways in without a leaf of their own: gates and hatches with two leaves.
 func _add_building(item: Dictionary, height_at: Callable) -> void:
 	var kind := String(item["k"])
 	var building := KitBuilding.new()
 	building.name = "%s_%d" % [kind, placed(kind)]
 	building.transform = _transform_of(item, height_at)
 	building.setup(_kinds[kind], item, LAYER_WORLD)
-	building.set_meta(&"doors", _kinds[kind].get("doors", []))
+	var doors: Array = _kinds[kind].get("doors", [])
+	building.set_meta(&"doors", doors + (_kinds[kind].get("ways", []) as Array))
 	add_child(building)
 	_placed[kind] = placed(kind) + 1
 

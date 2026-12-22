@@ -26,6 +26,7 @@ func _ready() -> void:
 	var world: CedarDeepWorld = (
 		load("res://src/levels/cedar_deep/cedar_deep_world.tscn").instantiate()
 	)
+	world.show_poi_labels = true  # with the boxes of the two fights
 	add_child(world)
 	await get_tree().process_frame
 	get_tree().paused = false

@@ -161,7 +161,8 @@ func _build_level_content() -> void:
 	_build_leshy_ring()
 	_build_watch_ridge()
 	_build_great_cedars()
-	_build_cedar_placeholders()
+	if show_poi_labels:
+		_build_cedar_placeholders()
 
 
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
@@ -252,7 +253,8 @@ func _build_leshy_ring() -> void:
 		marker.position = at
 		marker.add_to_group("leshy_clue")
 		root.add_child(marker)
-		_add_pillar(marker, CLUE_COLOR, false)
+		if show_poi_labels:
+			_add_pillar(marker, CLUE_COLOR, false)
 	var stump: Array = data["offering_stump"]
 	var stump_at := _ground(float(stump[0]), float(stump[1]))
 	_add_solid_cylinder(
@@ -264,7 +266,8 @@ func _build_leshy_ring() -> void:
 	exit_marker.position = _ground(float(exit_at[0]), float(exit_at[1]))
 	exit_marker.add_to_group("leshy_exit")
 	root.add_child(exit_marker)
-	_add_pillar(exit_marker, Color(0.85, 0.64, 0.1), false)
+	if show_poi_labels:
+		_add_pillar(exit_marker, Color(0.85, 0.64, 0.1), false)
 
 
 ## The five giant cedars of the Watch Ridge, their platforms and the rope bridges between.
@@ -494,8 +497,8 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	holder.add_child(light)
 
 
-## Boxes standing where the two fights happen: sasabonsam up on a platform, Humbaba at the
-## keeper's spot. Sizes are provisional until the bestiary sheets give final dimensions.
+## Boxes standing where the two fights happen, only in the working view with the POI labels:
+## sasabonsam up on a platform, Humbaba at the keeper's spot. Sizes are provisional.
 func _build_cedar_placeholders() -> void:
 	var root := Node3D.new()
 	root.name = "CreaturePlaceholders"
