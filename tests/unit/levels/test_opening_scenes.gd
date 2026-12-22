@@ -26,7 +26,9 @@ func test_every_trace_is_a_line_of_the_hodag_page() -> void:
 func test_the_binding_script_runs_on_the_story_without_writing_twice() -> void:
 	var story := StoryState.new()
 	var resource: DialogueResource = load(NpcTalk.SCRIPT_PATH)
-	var line := await DialogueManager.get_next_dialogue_line(resource, "s1_binding", [{"Slice": story}])
+	var line := await DialogueManager.get_next_dialogue_line(
+		resource, "s1_binding", [{"Slice": story}]
+	)
 	for _step in 30:
 		if line == null:
 			break
