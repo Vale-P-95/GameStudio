@@ -641,6 +641,9 @@ msgstr "Tastiera"
 msgid "UI.CONTROLS.PAD"
 msgstr "Controller"
 
+msgid "UI.CONTROLS.CAMERA_RECENTER"
+msgstr "La telecamera torna dietro Wren mentre cammini"
+
 msgid "UI.CONTROLS.RESET"
 msgstr "Ripristina"
 

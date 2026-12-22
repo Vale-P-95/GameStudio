@@ -17,6 +17,8 @@ const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 ## Metres around a module, and around a house or a tower, where no plant grows.
 const CLEAR_MODULE := 3.0
 const CLEAR_HOUSE := 6.0
+## The ink strokes that tell a wall Wren can climb (I-52, I-155).
+const CLIMB_MARK := "res://assets/art/2d/ink/climb_mark.png"
 
 
 ## Builds the pieces under `world`; does nothing when the file is missing.
@@ -52,6 +54,17 @@ static func footprints(path: String) -> Array:
 	return discs
 
 
+## Projected on the face of the wall (local +z), from the foot up to the edge.
+static func _climb_mark() -> Decal:
+	var mark := Decal.new()
+	mark.name = "ClimbMark"
+	mark.texture_albedo = load(CLIMB_MARK)
+	mark.size = Vector3(1.5, 2.0, 4.4)
+	mark.position = Vector3(0.0, 3.8, 0.6)
+	mark.rotation_degrees.x = 90.0
+	return mark
+
+
 static func _build_piece(entry: Dictionary) -> Node3D:
 	var piece := String(entry["piece"])
 	if piece == ALDER_PIECE:
@@ -59,6 +72,9 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 	var body := StaticBody3D.new()
 	body.name = piece
 	body.collision_layer = StillmereWorld.LAYER_WORLD
+	if entry.get("climbable", false):
+		body.add_to_group(TraversalProbe.CLIMBABLE_GROUP)
+		body.add_child(_climb_mark())
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
 	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
 	var scale := Vector3(1.0, float(entry["sy"]), 1.0)

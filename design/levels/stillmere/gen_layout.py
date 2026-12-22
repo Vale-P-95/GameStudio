@@ -176,6 +176,7 @@ HOLLOW_ARENA = dict(
 # Argine d'arrivo alto 8 m con ponte sullo Slow, tre rampe di scala, terrazza del villaggio a +3 m.
 CREST = 8.0
 BRIDGE_A, BRIDGE_B = (-143, 457), (-147, 427)        # spalle del ponte (S02)
+CLIMB_WALL = (-151.0, 456.2, 1.07)                   # x, z, scala y: cima a quota 6
 STAIR_TOP, STAIR_END = (-190, 230), (-215, 130)       # tratto in discesa dell'archive road
 FLIGHT_RUN, FLIGHT_RISE = 3.6, 2.0                    # modulo marsh_stairs_stone
 FLIGHTS = (15.0, 40.0, 65.0)                          # distanza da STAIR_TOP dell'inizio di ogni rampa
@@ -250,9 +251,11 @@ def doors(piece):
 def level_pieces():
     """Moduli appoggiati sul terreno: nome, posizione, rotazione y in gradi, scala y."""
     out = []
-    def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0, pitch=0.0):
+    def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0, pitch=0.0, climbable=False):
         out.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2), yaw=round(yaw, 2),
                         sy=sy, solid=solid, lift=lift, pitch=pitch, doors=doors(piece)))
+        if climbable:
+            out[-1]["climbable"] = True
     dx, dz = BRIDGE_B[0] - BRIDGE_A[0], BRIDGE_B[1] - BRIDGE_A[1]
     length = math.hypot(dx, dz)
     ux, uz = dx / length, dz / length
@@ -267,6 +270,9 @@ def level_pieces():
             x, z = ex - uz * 4 * k + ux * face * 0.6, ez + ux * 4 * k + uz * face * 0.6
             add("marsh_retain_600", x, -0.5, z, yaw)
             add("marsh_retain_250", x, 5.5, z, yaw)
+    # I-155: il primo muro da scalare, sulla spalla del ponte dal lato dell'arrivo
+    add("marsh_retain_600", CLIMB_WALL[0], -0.5, CLIMB_WALL[1], math.degrees(math.atan2(ux, uz)),
+        sy=CLIMB_WALL[2], climbable=True)
     sx, sz = STAIR_END[0] - STAIR_TOP[0], STAIR_END[1] - STAIR_TOP[1]
     length = math.hypot(sx, sz)
     sx, sz = sx / length, sz / length

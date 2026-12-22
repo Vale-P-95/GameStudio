@@ -59,7 +59,8 @@ func _try_obstacle(dir: Vector3, on_floor: bool) -> bool:
 			return true
 	if obstacle.climbable and facing_wall and moving:
 		var near := Vector2(obstacle.face_point.x - feet.x, obstacle.face_point.z - feet.z).length()
-		if near < 0.5 and (not obstacle.has_top or obstacle.height > p.stats.vault_max_height):
+		var reach := p.stats.climb_reach if on_floor else p.stats.climb_air_reach
+		if near < reach and (not obstacle.has_top or obstacle.height > p.stats.vault_max_height):
 			start_climb(obstacle)
 			return true
 	var flat_speed := Vector3(p.velocity.x, 0.0, p.velocity.z).length()

@@ -39,6 +39,15 @@ const MIN_PIVOT := 0.7
 @export var aim_range: float = 60.0
 ## World (1) and creature hurtboxes (5).
 @export_flags_3d_physics var aim_mask: int = 1 | 16
+@export_group("Back behind Wren")
+## Seconds without mouse or stick before the view starts to come back.
+@export var recenter_delay := 2.0
+## How fast it comes back (higher is faster).
+@export var recenter_speed := 1.2
+## Slowest walk that moves the view (m/s).
+@export var recenter_min_speed := 0.8
+## Walking towards the camera, past this angle from its forward, leaves it where it is.
+@export var recenter_max_angle_degrees := 135.0
 @export_group("Closed places")
 ## Longest camera distance under a roof with walls around (m).
 @export var shelter_spring := 2.4
@@ -69,6 +78,8 @@ var pitch := deg_to_rad(-20.0)
 var shelter_blend := 0.0
 
 var _shelter_ceiling := INF
+## Seconds since the player last turned the view.
+var _untouched := 0.0
 var _giant: CreatureData
 var _base_fov := 75.0
 var _focus_left := 0.0
@@ -89,6 +100,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event
 		if not _locked():
+			_untouched = 0.0
 			var scale := lerpf(1.0, aim_sensitivity, aim_blend)
 			yaw -= motion.screen_relative.x * mouse_sensitivity * scale
 			pitch -= motion.screen_relative.y * mouse_sensitivity * scale
@@ -116,6 +128,7 @@ func _process(delta: float) -> void:
 		var scale := lerpf(1.0, aim_sensitivity, aim_blend)
 		yaw -= stick.x * stick_sensitivity * scale * delta
 		pitch -= stick.y * stick_sensitivity * scale * delta
+		_recentre(delta, stick != Vector2.ZERO)
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
 	_focus_left = maxf(_focus_left - delta, 0.0)
@@ -142,6 +155,32 @@ func _physics_process(delta: float) -> void:
 	shelter_blend = move_toward(shelter_blend, 1.0 if sheltered else 0.0, step)
 	if shelter_blend == 0.0:
 		_shelter_ceiling = INF
+
+
+## Swings the view back behind Wren while she walks and nobody touches it. Never while
+## aiming or locked on; off with its option or with reduced camera motion.
+func _recentre(delta: float, turning: bool) -> void:
+	_untouched = 0.0 if turning or aiming else _untouched + delta
+	var comfort := GameSession.accessibility
+	if not comfort.camera_recenter or comfort.reduce_camera_motion or _untouched < recenter_delay:
+		return
+	var walker := pcam.follow_target as CharacterBody3D
+	if walker == null:
+		return
+	var walk := Vector3(walker.velocity.x, 0.0, walker.velocity.z)
+	if walk.length() < recenter_min_speed:
+		return
+	yaw = recentred_yaw(yaw, walk, delta, recenter_speed, deg_to_rad(recenter_max_angle_degrees))
+
+
+## `view_yaw` eased towards the direction of `walk`, unless that is more than `widest` away.
+static func recentred_yaw(
+	view_yaw: float, walk: Vector3, delta: float, speed: float, widest: float
+) -> float:
+	var away := angle_difference(view_yaw, MovementMath.yaw_of(walk))
+	if absf(away) > widest:
+		return view_yaw
+	return view_yaw + away * (1.0 - exp(-speed * delta))
 
 
 ## The creature data with its own camera framing, or null for the normal view.
@@ -189,6 +228,7 @@ func _update_aim_view(delta: float) -> void:
 func snap() -> void:
 	if pcam == null:
 		return
+	_untouched = 0.0
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
 	_update_aim_view(0.0)
 	pcam.follow_damping = false

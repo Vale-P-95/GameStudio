@@ -69,11 +69,16 @@ static func scan(
 
 	var into := -result.normal if result.normal.length_squared() > 0.5 else dir
 	var sample := Vector3(result.face_point.x, feet.y, result.face_point.z) + into * TOP_INSET
+	var from_height := TOP_SEARCH_HEIGHT
+	if result.climbable:
+		from_height = _rim(space, feet, into, reach + TOP_INSET, result.collider, mask, exclude)
+		if is_inf(from_height):
+			return result  # the marked wall goes on above
 	var top := _ray(
-		space, sample + Vector3.UP * TOP_SEARCH_HEIGHT, sample + Vector3.UP * 0.05, mask, exclude
+		space, sample + Vector3.UP * from_height, sample + Vector3.UP * 0.05, mask, exclude
 	)
 	# A ray starting inside the wall reports nothing useful: no top in reach.
-	if top.is_empty() or top.position.y >= feet.y + TOP_SEARCH_HEIGHT - 0.01:
+	if top.is_empty() or top.position.y >= feet.y + from_height - 0.01:
 		return result
 	result.has_top = true
 	result.top_point = top.position
@@ -87,8 +92,33 @@ static func scan(
 		mask,
 		exclude
 	)
-	result.thin = far.is_empty() or far.position.y < result.top_point.y - 0.3
+	# A marked wall is climbed, never vaulted: its footing and courses are no thin rail.
+	result.thin = (
+		not result.climbable and (far.is_empty() or far.position.y < result.top_point.y - 0.3)
+	)
 	return result
+
+
+## Height over the feet where the marked wall [param collider] ends, or INF when it goes on
+## past the search height. Probed from outside: inside a shell or a hillside behind the wall
+## a ray from above would report a top that is not there.
+static func _rim(
+	space: PhysicsDirectSpaceState3D,
+	feet: Vector3,
+	into: Vector3,
+	length: float,
+	collider: Object,
+	mask: int,
+	exclude: Array[RID]
+) -> float:
+	var height := 0.6
+	while height <= TOP_SEARCH_HEIGHT:
+		var from := feet + Vector3.UP * height
+		var hit := _ray(space, from, from + into * length, mask, exclude)
+		if hit.is_empty() or hit.collider != collider:
+			return height
+		height += 0.2
+	return INF
 
 
 ## True when a body of [param height] fits standing at [param feet]

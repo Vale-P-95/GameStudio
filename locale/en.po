@@ -641,6 +641,9 @@ msgstr "Keyboard"
 msgid "UI.CONTROLS.PAD"
 msgstr "Gamepad"
 
+msgid "UI.CONTROLS.CAMERA_RECENTER"
+msgstr "Camera swings back behind Wren while walking"
+
 msgid "UI.CONTROLS.RESET"
 msgstr "Restore defaults"
 

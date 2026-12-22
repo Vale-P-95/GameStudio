@@ -228,6 +228,19 @@
    "doors": []
   },
   {
+   "piece": "marsh_retain_600",
+   "x": -151.0,
+   "y": -0.5,
+   "z": 456.2,
+   "yaw": -172.41,
+   "sy": 1.07,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": [],
+   "climbable": true
+  },
+  {
    "piece": "marsh_stairs_stone",
    "x": -194.07,
    "y": 6.0,

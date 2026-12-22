@@ -13,6 +13,7 @@ const ASSIST: Array[StringName] = [
 	&"posture_scale",
 	&"damage_taken_scale",
 	&"game_speed",
+	&"camera_recenter",
 ]
 const SECTION := "assist"
 
@@ -32,6 +33,8 @@ const SECTION := "assist"
 @export var sound_captions := false
 ## Edge marker for attacks that start out of view (I-98).
 @export var offscreen_indicator := true
+## The camera swings back behind Wren while she walks and it is left alone (I-157).
+@export var camera_recenter := true
 @export_group("Pencil pages")
 ## Widens the parry window (I-102).
 @export_range(1.0, 2.0) var parry_window_scale: float = 1.0

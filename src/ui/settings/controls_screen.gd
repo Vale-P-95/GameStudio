@@ -8,6 +8,7 @@ signal closed
 
 ## Injected in tests; GameSession's when left empty.
 var bindings: ControlBindings
+var accessibility: AccessibilitySettings
 
 var _was_paused := false
 var _waiting: Button
@@ -20,6 +21,8 @@ func _ready() -> void:
 	layer = 20
 	if bindings == null:
 		bindings = GameSession.controls
+	if accessibility == null:
+		accessibility = GameSession.accessibility
 	_build()
 	_refresh()
 	_was_paused = get_tree().paused
@@ -125,6 +128,7 @@ func _build() -> void:
 	column.add_child(_label("UI.CONTROLS.TITLE", 52, UiKit.title_font()))
 	_note = _label("UI.CONTROLS.NOTE", 26, UiKit.body_font())
 	column.add_child(_note)
+	column.add_child(_recenter_switch())
 	var header := _row(column, "")
 	for key: String in ["UI.CONTROLS.KEYBOARD", "UI.CONTROLS.PAD"]:
 		var title := _label(key, 28, UiKit.title_font())
@@ -159,6 +163,22 @@ func _build() -> void:
 		button.add_theme_font_size_override("font_size", roundi(UiKit.px(32)))
 		button.pressed.connect(entry[1])
 		footer.add_child(button)
+
+
+func _recenter_switch() -> CheckButton:
+	var check := CheckButton.new()
+	check.name = "camera_recenter"
+	check.text = "UI.CONTROLS.CAMERA_RECENTER"
+	check.button_pressed = accessibility.camera_recenter
+	check.add_theme_font_size_override("font_size", roundi(UiKit.px(28)))
+	for state: String in ["font_color", "font_focus_color", "font_hover_color"]:
+		check.add_theme_color_override(state, UiKit.INK)
+	check.toggled.connect(
+		func(on: bool) -> void:
+			accessibility.camera_recenter = on
+			accessibility.save_assist(bindings.path)
+	)
+	return check
 
 
 func _on_reset() -> void:

@@ -174,6 +174,9 @@ extends Resource
 @export var landing_roll_buffer: float = 0.3
 ## Climbing on marked surfaces (mossa 10, I-47 and I-52).
 @export var climb_speed: float = 1.5
+## Distance from a marked wall at which Wren takes hold of it, on foot and in mid-air.
+@export var climb_reach: float = 0.5
+@export var climb_air_reach: float = 0.8
 ## Seconds of climbing that cost nothing: short climbs are free.
 @export var climb_free_time: float = 2.5
 ## Grip, in seconds, spent on long climbs after the free time; refills on rest holds.

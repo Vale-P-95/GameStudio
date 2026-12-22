@@ -230,3 +230,20 @@ func test_walk_in_houses_have_a_ceiling_the_camera_cannot_pass() -> void:
 		KitExtras.add(body, piece)
 		var ceiling := body.get_child(0) as CollisionShape3D
 		assert_float(ceiling.position.y).is_between(2.4, 2.5)
+
+
+func test_the_marked_wall_of_stillmere_can_be_climbed() -> void:
+	var piece := {
+		"piece": "marsh_retain_600",
+		"x": 0,
+		"y": 0,
+		"z": 0,
+		"yaw": 0,
+		"sy": 1,
+		"lift": 0,
+		"climbable": true,
+		"solid": true
+	}
+	var wall := auto_free(StillmereLevels._build_piece(piece)) as Node3D
+	assert_bool(wall.is_in_group(TraversalProbe.CLIMBABLE_GROUP)).is_true()
+	assert_object(wall.get_node("ClimbMark")).is_instanceof(Decal)
