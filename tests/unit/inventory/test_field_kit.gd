@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 
 const GATHERING := "res://src/levels/stillmere/data/stillmere_gathering.json"
+const PLAINS := "res://src/levels/hollow_plains/data/hollow_plains_gathering.json"
 const TOOLS := "res://src/resources/tools/"
 
 var _catalog: ItemCatalog
@@ -48,6 +49,18 @@ func test_changing_the_belt_does_not_restock() -> void:
 	_belt.spend(1)
 	_belt.equip(_belt.tools)
 	assert_int(_belt.charges(1)).is_equal(2)
+
+
+func test_the_plains_points_give_known_items() -> void:
+	var gathering: Gathering = auto_free(Gathering.new())
+	add_child(gathering)
+	gathering.build(PLAINS, func(_x: float, _z: float) -> float: return 0.0, -INF, 2)
+	assert_int(gathering.points.size()).is_greater(10)
+	for point in gathering.points:
+		var known: Resource = _catalog.get_material(point.item_id)
+		if known == null:
+			known = _catalog.get_consumable(point.item_id)
+		assert_object(known).is_not_null()
 
 
 func test_gathering_points_give_known_items_and_grow_back() -> void:
