@@ -1,10 +1,43 @@
 # Audio, lotto 2 delle creature: Leshy (sentiero), Kelpie, Bonnacon, Orochi, Basajaun
 
-Stato: generati il 21/12/2026 con `seed_audio` (wav, 48 kHz, immagine del concept allegata). Valerio ha approvato un tetto di 50 crediti; spesi 46,7 per 18 generazioni (17 suoni e un rifacimento). In attesa delle sue scelte. Fonti: `design/bestiary/bestiario.md`, `design/mechanics/incontri-cedar-deep.md` §5, `design/mechanics/incontri-terre-successive.md` §3, `design/audio/sfx-e-firme-sonore.md`.
+Stato: generati il 21/12/2026 con `seed_audio` (wav, 48 kHz, immagine del concept allegata). Valerio ha approvato un tetto di 50 crediti; spesi 46,7 per 18 generazioni (17 suoni e un rifacimento). Scelte del 22/12/2026: vedi la tabella qui sotto. Fonti: `design/bestiary/bestiario.md`, `design/mechanics/incontri-cedar-deep.md` §5, `design/mechanics/incontri-terre-successive.md` §3, `design/audio/sfx-e-firme-sonore.md`.
 
 Immagini (job Higgsfield dei concept): leshy e552aeb3-77f1-4dea-bfaf-efb3f7a60423; kelpie 619282ad-ff10-46c3-8715-534365e829c7 (tavola multivista); bonnacon e605c088-cb34-406f-9ba9-d3b40e585997; orochi 9f5c65f3-02b2-4334-96e6-a548e5f970d2; basajaun 54a632fb-767c-4f8d-b246-3456b0c18d2c.
 
 Note di design: il basajaun non attacca mai, quindi ha il grido della tempesta invece dei ruggiti. Il bonnacon non attacca per primo: ha l'allarme di fuga e la scia ardente. Per Orochi non c'è ancora una scheda di scontro: i suoni si basano sul bestiario.
+
+## Scelte di Valerio (22/12/2026)
+
+| Originale | File in `audio/sfx/` |
+| --- | --- |
+| `sfx_kelpie_breath` | `sfx_kelpie_breath_01.wav` |
+| `sfx_kelpie_neigh_a` | `sfx_kelpie_neigh_01.wav` |
+| `sfx_bonnacon_breath` | `sfx_bonnacon_breath_01.wav` |
+| `sfx_bonnacon_burning_trail` | `sfx_bonnacon_burning_trail_01.wav` |
+| `sfx_bonnacon_bellow` | `sfx_bonnacon_bellow_01.wav` |
+| `sfx_orochi_breath` | `sfx_orochi_breath_01.wav` |
+| `sfx_orochi_roar_a` | `sfx_orochi_roar_01.wav` |
+| `sfx_basajaun_storm_cry_a` | `sfx_basajaun_storm_cry_01.wav` |
+| `sfx_basajaun_grunt` (rifacimento) | `sfx_basajaun_grunt_01.wav` |
+| `sfx_leshy_path_turn` | `sfx_leshy_path_turn_01.wav` |
+
+Non scelti: avviso e nitrito B del kelpie, avviso di fuga del bonnacon, avviso e ruggito B di Orochi, respiro e grido B del basajaun. Kelpie, bonnacon e Orochi restano senza avviso d'attacco: serve prima di metterli in gioco (I-43). Nessuna delle cinque creature ha ancora una scena; i suoni si collegano con un nodo `CreatureVoice` quando arriva.
+
+## Da rifare (rimandati, non generati)
+
+Quattro suoni, circa 11 crediti con `seed_audio` e l'immagine del concept. Si generano quando la creatura entra nel gioco, con il sì di Valerio e un tetto di crediti. I prompt chiedono un suono forte e presente dal primo istante, perché al primo giro tre su quattro erano quasi muti o di durata sbagliata.
+
+**`sfx_kelpie_attack_tell`** (il primo durava 20 s)
+Isolated game sound effect, no speech, no music. The grey water horse in the image drops its disguise, one single short sound of 1.5 seconds: a loud wet nostril snort, then a throat gurgle rising fast in pitch like water filling a pipe, cut off sharply at the peak. Clear danger signal, strong from the first instant. Close microphone, loud, dry, mono. No hooves, no splash, no neigh, no human voice, no background.
+
+**`sfx_bonnacon_flee_tell`** (preparazione 0,9 s; il primo era basso)
+Isolated game sound effect, no speech, no music. The massive maned bull in the image takes fright, 1.5 seconds: two loud quick snorts, one heavy hoof scrape on dry earth, a tight bovine grunt rising for 0.9 seconds and stopping. Worried, not aggressive, full bodied and present. Close microphone, loud, dry, mono. No gallop, no cartoon moo, no human voice, no background.
+
+**`sfx_orochi_attack_tell`** (non scelto)
+Isolated game sound effect, no speech, no music. One head of the colossal serpent in the image pulls back to strike, 1.5 seconds: a deep chest growl tightening upward, heavy scales grinding on stone under it, a hard hiss swelling over the top, sudden stop with a jaw crack. Enormous weight, clear danger signal. Close microphone, loud, dry, mono. No bite, no rattle, no human voice, no background.
+
+**`sfx_basajaun_breath`** (il primo era quasi muto)
+Isolated game sound effect, wordless, no music. The giant hairy lord of the woods in the image breathes beside the listener, 4 seconds: one loud broad inhale through a wide nose, then a long warm exhale with a low kind chest hum near 80 Hz. Full, resonant, protective, strong from the first instant. Close microphone, loud, dry, mono. No growl, no gorilla, no words, no background.
 
 ## Leshy
 
