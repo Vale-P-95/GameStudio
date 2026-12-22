@@ -23,15 +23,11 @@ const VIEWS := {
 	"pozzo_e_carro": [Vector3(-46, 1.7, 304), Vector3(-51, 0.8, 296), 60.0, "plains_morning"],
 	"brughiera": [Vector3(-372, 1.8, -300), Vector3(-430, 9, -380), 65.0, "plains_noon"],
 	# The four ensemble places, from the eye of the player and from above, as in their concepts.
-	"borgo": [Vector3(-358.75, 7, -329.25), Vector3(-418.98, 4, -362.83), 62.0, "plains_morning"],
-	"borgo_scala":
-	[Vector3(-372.36, 1.9, -339.74), Vector3(-407.15, 6.5, -352.02), 80.0, "plains_morning"],
-	"borgo_alto":
-	[Vector3(-356.02, 30, -323.55), Vector3(-414.82, 2, -358.52), 58.0, "plains_morning"],
-	"borgo_corte":
-	[Vector3(-392.7, 1.8, -345.12), Vector3(-411.84, 6, -366.95), 80.0, "plains_morning"],
-	"borgo_arnie":
-	[Vector3(-401.79, 1.8, -355.11), Vector3(-382.17, 0, -365.02), 75.0, "plains_morning"],
+	"borgo": [Vector3(-390.04, 9.0, -339.34), Vector3(-422.07, 3.2, -368.19), 52.0, "14.8"],
+	"borgo_scala": [Vector3(-390.60, 1.9, -347.84), Vector3(-411.12, 3.4, -367.65), 70.0, "14.8"],
+	"borgo_alto": [Vector3(-381.99, 24.0, -334.61), Vector3(-419.51, -4.0, -373.45), 58.0, "14.8"],
+	"borgo_corte": [Vector3(-408.38, 1.8, -366.82), Vector3(-428.76, 4.0, -370.08), 80.0, "14.8"],
+	"borgo_arnie": [Vector3(-393.16, 2.2, -375.82), Vector3(-408.84, 1.6, -376.8), 75.0, "14.8"],
 	"piazza": [Vector3(-303.5, 1.8, 82.2), Vector3(-298, 3.4, 68), 85.0, "plains_morning"],
 	"piazza_alto": [Vector3(-286, 30, 108), Vector3(-302, 0, 75), 55.0, "plains_morning"],
 	"cortile": [Vector3(-323.6, 1.7, 78.4), Vector3(-344, 3.2, 72.5), 78.0, "plains_noon"],
@@ -61,6 +57,11 @@ func _ready() -> void:
 	world.with_player = false
 	world.show_poi_labels = false
 	add_child(world)
+	if OS.get_environment("SHOTS_LOW") == "1":
+		world.apply_quality(false)
+	# Software Vulkan (lavapipe) is unstable with anisotropy on the ground arrays.
+	var ground := world.terrain.material.shader_override
+	ground.code = ground.code.replace("_mipmap_anisotropic", "_mipmap")
 	print("built in %d ms" % (Time.get_ticks_msec() - started))
 	await get_tree().process_frame
 	# The comfort preset screen opens on a first launch: it pauses the game and covers the view.
@@ -70,7 +71,7 @@ func _ready() -> void:
 	for view_name in wanted:
 		var view: Array = VIEWS[view_name]
 		camera.fov = view[2]
-		world.apply_preset(view[3])
+		await _set_light(world, view[3])
 		camera.global_position = _above(world, view[0])
 		camera.look_at(_above(world, view[1]))
 		for i in 4:
@@ -93,3 +94,19 @@ func _ready() -> void:
 
 func _above(world: HollowPlainsWorld, at: Vector3) -> Vector3:
 	return Vector3(at.x, world.height_at(at.x, at.z) + at.y, at.z)
+
+
+## `light` is the name of a preset, or an hour of the day cycle ("15.5").
+func _set_light(world: HollowPlainsWorld, light: String) -> void:
+	var cycle := world.get_node("DayNightCycle") as DayNightCycle
+	if not light.is_valid_float():
+		world.apply_preset(light)
+		return
+	world.apply_preset("plains_noon")
+	cycle.day_minutes = 0.0
+	for i in 2:  # the cycle sees the preset and jumps to its hour: set ours after that
+		await get_tree().process_frame
+	cycle.time_of_day = light.to_float()
+	cycle.apply()
+	cycle.holding = true
+	(world.find_child("CloudShadows", true, false) as Node3D).hide()  # no passing cloud in the frame

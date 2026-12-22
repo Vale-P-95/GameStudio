@@ -17,10 +17,18 @@ func _built() -> Brook:
 
 
 func test_the_water_never_climbs() -> void:
-	var points: PackedVector3Array = _built().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var arrays := _built().mesh.surface_get_arrays(0)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	assert_int(points.size()).is_greater(100)
-	for i in range(2, points.size()):
-		assert_float(points[i].y).is_less_equal(points[i - 2].y + 0.001)
+	# UV.y is the distance from the spring: one level for each cross section, never higher.
+	var levels: Dictionary[float, float] = {}
+	for i in points.size():
+		levels[uvs[i].y] = points[i].y
+	var course := levels.keys()
+	course.sort()
+	for i in range(1, course.size()):
+		assert_float(levels[course[i]]).is_less_equal(levels[course[i - 1]] + 0.001)
 
 
 func test_only_the_drop_is_a_waterfall() -> void:
