@@ -31,6 +31,7 @@ var _picture: TextureRect
 var _initial: Label
 var _quill: TextureRect
 var _answers: VBoxContainer
+var _pointer: TextureRect
 var _stage: Control
 
 
@@ -102,6 +103,7 @@ func _process(_delta: float) -> void:
 		if _answers.visible == _text.is_typing:
 			_answers.visible = not _text.is_typing
 			_focus_first_answer()
+	_mark_choice()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -165,9 +167,26 @@ func _show_answers() -> void:
 		button.custom_minimum_size.x = UiKit.px(460)
 		button.add_theme_font_size_override("font_size", roundi(UiKit.px(32 * text_scale)))
 		button.pressed.connect(_choose.bind(response.next_id))
+		button.mouse_entered.connect(button.grab_focus)
 		slip.add_child(button)
 		_answers.add_child(slip)
 	_answers.hide()
+
+
+## The chosen answer is told by shape and light, not by colour alone: the
+## quill points at it and the other slips dim.
+func _mark_choice() -> void:
+	_pointer.visible = false
+	for button: Button in answers():
+		var slip := button.get_parent() as Control
+		var chosen := button.has_focus()
+		slip.modulate = Color.WHITE if chosen else Color(0.72, 0.7, 0.68)
+		if chosen and _answers.visible:
+			var rect := slip.get_global_rect()
+			_pointer.visible = true
+			_pointer.global_position = Vector2(
+				rect.position.x - _pointer.size.x, rect.get_center().y - _pointer.size.y / 2.0
+			)
 
 
 ## A hidden button cannot take focus, so this runs once the slips show.
@@ -261,6 +280,9 @@ func _build() -> void:
 	_answers.alignment = BoxContainer.ALIGNMENT_END
 	_answers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_answers)
+	_pointer = _art("quill", Vector2(74, 95))
+	_pointer.hide()
+	_stage.add_child(_pointer)
 
 
 static func _art(piece: String, measure: Vector2) -> TextureRect:

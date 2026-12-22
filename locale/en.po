@@ -190,3 +190,66 @@ msgstr "Breath sac"
 
 msgid "Splendour"
 msgstr "Splendour"
+
+msgctxt "dialogue"
+msgid "Boatman"
+msgstr "Boatman"
+
+msgctxt "dialogue"
+msgid "Pim"
+msgstr "Pim"
+
+msgctxt "dialogue"
+msgid "Wren"
+msgstr "Wren"
+
+msgctxt "dialogue"
+msgid "You’re the one from the Archive? We wrote for soldiers."
+msgstr "You’re the one from the Archive? We wrote for soldiers."
+
+msgctxt "dialogue"
+msgid "You wrote about a noise. I was sent for the noise."
+msgstr "You wrote about a noise. I was sent for the noise."
+
+msgctxt "dialogue"
+msgid "Three nights of it. Like a bull being skinned. Nobody takes the boats out."
+msgstr "Three nights of it. Like a bull being skinned. Nobody takes the boats out."
+
+msgctxt "dialogue"
+msgid "It stinks, too. I smelled it from the drying racks. Like eggs and wet dog."
+msgstr "It stinks, too. I smelled it from the drying racks. Like eggs and wet dog."
+
+msgctxt "dialogue"
+msgid "Pim. Inside."
+msgstr "Pim. Inside."
+
+msgctxt "dialogue"
+msgid "I know where the tracks are. He doesn’t."
+msgstr "I know where the tracks are. He doesn’t."
+
+msgctxt "dialogue"
+msgid "Show me the tracks"
+msgstr "Show me the tracks"
+
+msgctxt "dialogue"
+msgid "Stay inside, as you were told"
+msgstr "Stay inside, as you were told"
+
+msgctxt "dialogue"
+msgid "This way. Mind the planks, the third one’s rotten."
+msgstr "This way. Mind the planks, the third one’s rotten."
+
+msgctxt "dialogue"
+msgid "I’ll just follow you, then. That’s not the same as showing."
+msgstr "I’ll just follow you, then. That’s not the same as showing."
+
+msgctxt "dialogue"
+msgid "If the dragon’s woken, a book won’t help you."
+msgstr "If the dragon’s woken, a book won’t help you."
+
+msgctxt "dialogue"
+msgid "The page for this one does not mention a dragon."
+msgstr "The page for this one does not mention a dragon."
+
+msgid "UI.NPC.TALK"
+msgstr "[{key}] Talk"
