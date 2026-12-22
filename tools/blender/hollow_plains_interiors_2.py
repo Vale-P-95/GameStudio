@@ -250,7 +250,7 @@ def potter_cellar(R):
     for x, y, f_, r_ in ((2.75, -1.35, '#C9A08A', .24), (.55, 1.75, '#C07A5A', .24)): rm.put(p_basket(R, r_, .22, f_), x, y)
     rm.put(p_bucket(R, .25, .42, '#B4583A'), 2.1, -2.05); rm.put(p_bucket(R, .16, .28, '#B9684A'), -2.05, .35)
     for k in range(6):                                                                                   # gradini tagliati nella vena d'argilla
-        x = 1.05+.36*k; strata(b, lambda u, z: Vector((x+.36*u, y1-.62+.03*n3((x+u, z, 3), 2.), z)), .36, .30*(k+1)+.02, 4, 4+3*k); strata(b, lambda u, z: Vector((x, y1-.62*u, z)), .62, .30*(k+1)+.02, 5, 4+3*k, flip=True)
+        x = 1.05+.36*k; strata(b, lambda u, z: Vector((x+.36*u, y1-.62+.03*n3((x+u, z, 3), 2.), z)), .36, .30*(k+1)+.02, 4, 4+3*k); strata(b, lambda u, z: Vector((x, y1-.62*u, z)), .62, .30*(k+1)+.02, 5, 4+3*k)
         with tint(b, '#C0684A'): sheet(b, lambda u, v: Vector((x-.02+.38*u, y1-.64+.66*v, .30*(k+1)+.02+.02*n3((x+u, v, 0), 3.))), 4, 5, PLASTER, lambda u, v: .95+.2*n3((u, v, k), 3.))
         rm.box((x, y1-.62, 0), (x+.36, y1, .30*(k+1)))
     with tint(b, '#B4583A'): [boulder(b, R, (R.uniform(.6, 3.1), y1-.62-abs(R.gauss(0, .25)), 0), (q*1.1, q, q*.8), .25) for q in (R.uniform(.06, .22) for _ in range(24))]; [boulder(b, R, (R.uniform(x0+.1, x1-.1), R.uniform(y0+.1, y1-.8), 0), (.05, .05, .035), .25) for _ in range(46)]
@@ -261,8 +261,10 @@ def potter_cellar(R):
         x, y, rz, w = F[g]
         with put(rm.g[g], x, y, 0, rz): [box(rm.g[g], R, (w*q, -.18, h/2), (.17, .17, h), wood, 2, bev=.025) for q in (.03, .97)]; box(rm.g[g], R, (w/2, -.18, h-.05), (w, .19, .19), wood, bev=.025)
     beams_ceiling(rm, R, x0, x1, y0, y1, h+.10, 6, wood, ('#94683E',), False)
+    with tint(rm.g['Ceiling'], '#5A3E28'): [quad(rm.g['Ceiling'], [(ax, by, h+.20), (bx, by, h+.20), (bx, ay, h+.20), (ax, ay, h+.20)], PLASTER, .5) for ax, bx, ay, by in ((x0-.3, x1+.3, y1-.12, y1+.3), (x0-.3, x1+.3, y0-.3, y0+.35), (x0-.3, x0+.35, y0, y1), (x1-.35, x1+.3, y0, y1))]   # chiude le fessure tra assi e terra
     rm.light('omni', (xh, yh-.1, 2.2), '#CFE4F4', 5.0, 5.2); rm.light('omni', (-3.0, -.2, 1.55), '#FFB45E', 2.0, 3.8); rm.light('omni', (.35, .15, 1.6), '#FFB45E', 1.8, 3.8); rm.light('omni', (2.2, 1.6, 2.1), '#FFB45E', 1.8, 3.8); rm.light('omni', (1.0, -1.9, 2.2), '#FFD9B0', 1.8, 5.)
-    rm.exits += [dict(to='potter', at=[-2.9, .0, -.55])]; dim(rm, .78); rm.info = dict(size=[6.6, 5., 2.9], spawn=[-1.2, .05, -.35], cam='corner'); return rm
+    rm.put(p_ladder(R, h+.05, .40, .34), xh+.84, yh, -90)                                                    # scaletta sotto la botola sul retro
+    rm.exits += [dict(to='potter', at=[-2.9, .0, -.55]), dict(to='outside', at=[xh+.30, 0, -yh])]; dim(rm, .78); rm.info = dict(size=[6.6, 5., 2.9], spawn=[-1.2, .05, -.35], cam='corner'); return rm
 # ---------- locanda
 def inn_cellar(R):
     rm = Room('inn_cellar'); X, Y, zs, rise = 4.2, 3.0, 1.55, 1.95; b = rm.g['Base']; B = rect_poly(-X, X, -Y, Y); st = ('#5E6C84', '#697892', '#56647E', '#728098', '#626F8A'); blue = '#5C7598'; wood = '#7A5236'; room_box(rm, -X, X, -Y, Y, 3.4)
@@ -312,7 +314,8 @@ def inn_cellar(R):
     tube(g, [(c1[0]-.1, 1.8, c1[1]-.1), (c1[0]-.16, 1.86, 1.9), (c1[0]-.12, 1.86, 1.35)], .012, col='#C9A46A', reg=PLASTER, n=6)
     on_wall(rm, F, 'WallLeft', p_wall_lantern(R), 5.25, 1.75, out=.04, solid=False); on_wall(rm, F, 'WallRight', p_wall_lantern(R), 2.05, 1.72, out=.04, solid=False); on_wall(rm, F, 'WallBack', p_wall_lantern(R), 4.55, 1.95, out=.04, solid=False); on_wall(rm, F, 'WallLeft', p_wall_lantern(R), .35, 1.75, out=.04, solid=False); on_wall(rm, F, 'WallBack', p_straw(R, 'ring'), 5.0, 2.55, out=.03, solid=False)
     rm.light('omni', (-3.7, 2.2, 1.65), '#FFB45E', 3.0, 4.6); rm.light('omni', (3.65, .95, 1.7), '#FFB45E', 2.6, 4.2); rm.light('omni', (-.7, 2.45, .65), '#7FC4E6', 1.8, 2.2); rm.light('omni', (3.0, 1.2, 2.5), '#D6E8F4', 3.0, 5.0); rm.light('omni', (.45, 2.6, 1.9), '#FFB45E', 2.0, 3.8); rm.light('omni', (-3.7, -2.5, 1.65), '#FFB45E', 2.2, 4.); rm.light('omni', (0, -1.2, 2.8), '#C2CDE6', 2.4, 7.)
-    rm.exits += [dict(to='inn_common', at=[dx, zt, -Y+.3])]; dim(rm, .72); rm.info = dict(size=[8.4, 6., 3.5], spawn=[dx, zt+.05, -Y+.65], cam='corner', secret=[-.65, .6, -Y+.1]); return rm
+    on_wall(rm, F, 'WallRight', p_ladder(R, 1.75, .50, .55), 1.75, out=.55)                                 # sotto la botola inclinata che si vede da fuori
+    rm.exits += [dict(to='inn_common', at=[dx, zt, -Y+.3]), dict(to='outside', at=[X-1.0, 0, -(Y-1.75)])]; dim(rm, .72); rm.info = dict(size=[8.4, 6., 3.5], spawn=[dx, zt+.05, -Y+.65], cam='corner', secret=[-.65, .6, -Y+.1]); return rm
 def stair_hole(rm, R, hx0, hx1, hy0, hy1, wood, up='x'):
     """Vano di scala nel pavimento: bordo, gradini che scendono nel buio."""
     b = rm.g['Base']; n = 7
@@ -407,6 +410,7 @@ def dyer_attic(R):
     rm.put(p_stool(R, .17, .42, '#94683E'), .15, -1.10); rm.put(p_stool(R, .17, .42, '#A27448'), -.95, .45); rm.put(p_drip_tray(R), .20, -.10, 6); rm.put(p_drip_tray(R, '#C0507A'), 1.35, -.75, -4); on_wall(rm, F, 'WallBack', p_basket(R, .28, .30, 'wool'), 2.35, out=.42); on_wall(rm, F, 'WallBack', p_basket(R, .26, .26, '#6A54B4'), 5.05, out=.40)
     on_wall(rm, F, 'WallLeft', p_straw(R, 'disc'), .55, 1.35, out=.03, solid=False); rm.put(p_hanging_lantern(R, .55), 2.1, 1.6, 0, 2.75, 'Base', False); rm.put(p_ladder(R, .75, .46, .18), (H[0]+H[1])/2, H[3]-.05, 0, -.05, 'Base', False)
     rm.box((H[0], H[2], -.02), (H[1], H[3], 0))
+    on_wall(rm, F, 'WallLeft', p_wall_lantern(R), 1.0, 1.78, out=.12, solid=False); lx, ly = F['WallLeft'][:2]; ld = math.radians(F['WallLeft'][2]); rm.light('omni', (lx+1.0*math.cos(ld)+.45*math.sin(ld), ly+1.0*math.sin(ld)-.45*math.cos(ld), 1.62), '#FFB45E', 2.4, 4.4)
     rm.light('omni', (-2.2, -.8, 1.5), '#EAF2FA', 3.4, 5.0); rm.light('omni', (2.2, .6, 1.5), '#EAF2FA', 3.0, 5.0); rm.light('omni', (1.2, 2.2, 1.5), '#EAF2FA', 2.2, 4.0); rm.light('omni', (2.1, 1.6, 2.0), '#FFB45E', 1.6, 3.4); rm.light('omni', (0, -1.0, 3.0), '#FFE6C4', 2.2, 6.)
     rm.exits += [dict(to='dyer', at=[1.9, 0, 2.1])]; dim(rm, .72); rm.info = dict(size=[5.6, 5.6, 4.1], spawn=[1.05, .05, 1.5], cam='corner'); return rm
 ROOMS.update(bakery_cellar=bakery_cellar, bakery_loft=bakery_loft, herbalist_cellar=herbalist_cellar, potter_cellar=potter_cellar, inn_cellar=inn_cellar, inn_landing=inn_landing, inn_attic=inn_attic, dyer_attic=dyer_attic)

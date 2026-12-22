@@ -8,13 +8,14 @@ Con la variabile d'ambiente MAPPA=1 stampa la pianta dei passaggi liberi di ogni
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); ONLY = sys.argv[3:]; sys.argv = sys.argv[:3]
 _src = open(f"{HERE}/hollow_plains_house_kit.py").read(); exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), globals())
+TILES = {}                                                                                                  # contatore usato dalle coperture del kit del villaggio
 for path in ("village_kit/parts.py", "hollow_plains_furniture.py", "hollow_plains_furniture_2.py", "hollow_plains_furniture_3.py", "hollow_plains_interior_light.py", "hollow_plains_furniture_4.py", "hollow_plains_interior_life.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
-GROUPS = ("Base", "WallBack", "WallLeft", "WallRight", "WallFront", "Ceiling", "Props")
+GROUPS = ("Base", "WallBack", "WallLeft", "WallRight", "WallFront", "Ceiling", "Lamps", "Props")
 class Room:
     def __init__(s, name): s.name = name; s.g = {k: MB() for k in GROUPS}; s.col = []; s.lights = []; s.exits = []; s.info = {}
     def put(s, piece, x, y, rz=0, z=0., g='Base', solid=True, sc=1.):
         """Posa un arredo; se e' solido e sta all'altezza del corpo ne registra la scatola di collisione."""
-        merge(s.g[g], piece, x, y, z, rz, sc)
+        merge(s.g['Lamps' if getattr(piece, 'hung', False) else g], piece, x, y, z, rz, sc)                # i lumi appesi stanno a parte: la loro luce nasce dalle fiamme e non li abbaglia
         if not solid or not piece.v: return
         lo = [min(v[i] for v in piece.v)*sc for i in range(3)]; hi = [max(v[i] for v in piece.v)*sc for i in range(3)]
         if lo[2]+z < 1.5 and hi[2]+z > .28: s.col.append((Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, 'Z'), lo, hi))
@@ -379,7 +380,7 @@ def potter(R):
     box(rm.g['WallBack'], R, (0, y1-.42, h-.28), (x1-x0-.5, .20, .22), OAK, bev=.03)
     with tint(rm.g['WallBack'], OAK): [log(rm.g['WallBack'], R, (lerp(x0+.7, x1-.7, i/10), y1-.75, h-.10), (lerp(x0+.7, x1-.7, i/10), y1+.12, h-.10), .07, wob=.12) for i in range(11)]
     for x_ in (-1.6, .1, 2.55): rm.put(p_hanging_lantern(R, .22), x_, y1-.52, 0, h-.38, 'WallBack', False)
-    rm.light('omni', (1.0, .75, 1.2), '#FF8A3A', 3.6, 4.6, True); rm.light('omni', (-1.6, 1.75, 1.75), '#FFC27A', 1.5, 3.4); rm.light('omni', (.1, 1.75, 1.75), '#FFC27A', 1.0, 3.); rm.light('omni', (-1.6, -1.9, 1.9), '#DCE8F6', 2.0, 4.5)
+    rm.light('omni', (1.0, .75, 1.2), '#FF8A3A', 3.6, 4.6, True); rm.light('omni', (-1.6, 1.75, 1.75), '#FFC27A', 1.5, 3.4); rm.light('omni', (.1, 1.75, 1.75), '#FFC27A', 1.0, 3.); rm.light('omni', (2.55, 1.75, 1.75), '#FFC27A', 1.5, 3.6); rm.light('omni', (-1.6, -1.9, 1.9), '#DCE8F6', 2.0, 4.5)
     rm.put(p_trapdoor(R, .90, '#7A5638'), 2.45, -1.60, 0, solid=False); rm.exits += [dict(to='outside', at=[1.0, 0, 2.35]), dict(to='potter_cellar', at=[2.45, 0, 1.60])]
     rm.info = dict(size=[6.6, 4.8, 2.7], spawn=[1.0, .05, 1.75], cam='corner'); return rm
 def herbalist(R):
@@ -512,7 +513,7 @@ def inn_common(R):
     beams_ceiling(rm, R, x0, x1, y0, y1, h, 7, wood, ('#9A7048',)); rm.put(p_chandelier(R, .62, .80), -1.2, .35, 0, h-.15, 'Base', False); [box(b, R, (-1.2, .35, h-.09), (.20, .20, .10), wood)]
     [box(wb, R, (x_, y1-.55, h-.09), (.18, 1.1, .20), wood, 1, bev=.03) for x_ in (-1.2-1.35*0, 3.0)]; box(wl, R, (x0+1.6, .35, h-.10), (3.3, .19, .21), wood, bev=.03)
     on_wall(rm, F, 'WallLeft', p_straw(R, 'broom'), 3.15, 2.35, out=.50, solid=False)
-    rm.light('omni', (-3.12, 0, .72), '#FF8A3A', 2.1, 6.5, True); rm.light('omni', (-1.2, .35, 1.86), '#FFC27A', 5.6, 6.5); rm.light('omni', (-3.3, 2.3, 1.9), '#E6EEF8', 1.5, 3.4); rm.light('omni', (1.9, 2.7, 2.0), '#FFC27A', 1.5, 3.4); rm.light('omni', (1.55, -1.75, 1.85), '#FFC27A', 1.7, 3.4); rm.light('omni', (3.5, .3, 1.9), '#FFC27A', 1.3, 3.2)
+    rm.light('omni', (-3.12, 0, .72), '#FF8A3A', 2.1, 6.5, True); rm.light('omni', (-1.2, .35, 2.22), '#FFC27A', 5.6, 6.5); rm.light('omni', (-3.3, 2.3, 1.9), '#E6EEF8', 1.5, 3.4); rm.light('omni', (1.9, 2.7, 2.0), '#FFC27A', 1.5, 3.4); rm.light('omni', (1.55, -1.75, 1.85), '#FFC27A', 1.7, 3.4); rm.light('omni', (3.5, .3, 1.9), '#FFC27A', 1.3, 3.2)
     with put(wb, x0, y1-.94): door_in(wb, R, 2.98, .78, 1.72, '#8E5C38', False, '#5E3C28')                                       # porta della cantina nel sottoscala
     rm.exits += [dict(to='outside', at=[0, 0, 3.1]), dict(to='inn_cellar', at=[x0+2.98, 0, -y1+1.05]), dict(to='inn_landing', at=[x0+2.4, h, -y1+.48])]
     lived_in_inn(rm, R, F, wb, x0, x1, y0, y1, h)
@@ -561,7 +562,7 @@ FURNITURE = {
  'rug_round_teal': p_rug_round, 'rug_round_green': lambda R: p_rug_round(R, 1.3, ('#5E8A4A', '#7E9A4E', '#4E7A5A', '#93A860')), 'rug_plum': p_rug, 'pegs_cloaks': p_pegs, 'wall_lantern': p_wall_lantern, 'straw_ring': p_straw, 'straw_disc': lambda R: p_straw(R, 'disc'), 'straw_broom': lambda R: p_straw(R, 'broom'),
  'shelf_pots': lambda R: p_shelf(R, 1.75, 3, .34, .46, HONEY, fill_pots(('#B5653E', '#CDA27C', CREAM, TEAL))), 'shelf_bottles': lambda R: p_shelf(R, 1.4, 3, .24, .37, HONEY, fill_bottles), 'shelf_tavern': lambda R: p_shelf(R, 1.7, 2, .26, .42, HONEY, fill_tavern), 'shelf_linen': lambda R: p_shelf(R, 1.4, 1, .30, .4, HONEY, fill_linen),
  'tools_smith': lambda R: p_tool_rail(R, ('hammer', 'tongs', 'tongs', 'blade', 'hammer', 'mallet', 'tongs'), 1.8, .46), 'tools_joiner': lambda R: p_tool_rail(R, ('saw', 'saw', 'blade', 'hammer', 'mallet', 'saw'), 1.4, .46, True)}
-for path in ("hollow_plains_interiors_2.py", "hollow_plains_interiors_3.py", "hollow_plains_interior_props.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
+for path in ("hollow_plains_interiors_2.py", "hollow_plains_interiors_3.py", "hollow_plains_interiors_4.py", "hollow_plains_interior_props.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
 LOOK = dict(background='#f3e6cf', ambient='#b79cae', ambient_energy=.34, light_gain=.95, range_gain=1.15, sun=dict(color='#ffe2c0', energy=.12, rotation=[-55, 40, 0]))
 GAIN = dict(inn_common=1.)                                                                             # la sala della locanda ha gia' il suo lampadario
 def grade(rm):
@@ -605,6 +606,7 @@ def patch(path):
         for p in g["meshes"][nd["mesh"]]["primitives"]:
             P = view(p["attributes"]["POSITION"], "<f4", 3).reshape(-1, 3).astype("f8"); a = g["accessors"][p["indices"]]; I = view(p["indices"], {5121: "u1", 5123: "<u2", 5125: "<u4"}[a["componentType"]], 1).reshape(-1, 3)
             A = P[I]; ok = np.linalg.norm(np.cross(A[:, 1]-A[:, 0], A[:, 2]-A[:, 0]), axis=1) > 1e-9; K = I[ok].tobytes(); o = g["bufferViews"][a["bufferView"]].get("byteOffset", 0); binb[o:o+len(K)] = K; a["count"] = int(ok.sum())*3; g["bufferViews"][a["bufferView"]]["byteLength"] = len(K); tris[nd["name"]] += int(ok.sum())
+    sys.path.insert(0, HERE); import interior_lantern_glass; interior_lantern_glass.mark(g, binb)
     binb = bytes(binb)
     for im in g.get("images", []): im.pop("bufferView", 0); im["uri"] = up+("hp_house_kit/hp_house_kit_normal.png" if "normal" in im["name"] else "hp_village_kit/hp_village_kit_albedo.png"); im["mimeType"] = "image/png"
     end = max(v.get("byteOffset", 0)+v["byteLength"] for a in g["accessors"] for v in [g["bufferViews"][a["bufferView"]]]); used = {a["bufferView"] for a in g["accessors"]}
@@ -625,7 +627,7 @@ def main():
     rd = lambda f, d: json.load(open(f"{OUT}/{f}")) if os.path.exists(f"{OUT}/{f}") else d; data = rd("interiors.json", dict(rooms={})); data['look'] = LOOK; furn = rd("furniture.json", {}); zlib = __import__('zlib')
     for name, fn in ROOMS.items():
         if ONLY and name not in ONLY: continue
-        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); settle(rm, random.Random(name+"vita")); occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
+        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); settle(rm, random.Random(name+"vita")); rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
         walk(rm, name); cb = MB(); vs, fs = [], []
         for M, a, b_ in (c_ for i_, c_ in enumerate(rm.col) if i_ not in getattr(rm, 'loose', ())): k = len(vs); vs += [M @ Vector((x, y, z)) for x in (a[0], b_[0]) for y in (a[1], b_[1]) for z in (a[2], b_[2])]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
         for key in ('ramp', 'stair'):

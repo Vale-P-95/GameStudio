@@ -141,7 +141,9 @@ def tithe_barn(R):
     rm.put(p_wall_lantern(R), lx-.02, .42, 0, 1.75, 'Base', False); rm.put(p_wall_lantern(R), -X+.12, -2.2, 90, 1.7, 'WallLeft', False)
     for x in (-4.78, -2.68, 2.68, 4.78): rm.light('omni', (x, 2.3, 1.75), '#C8C6EE', 1.5, 2.8)
     rm.light('omni', (-1.5, 2.2, 1.9), '#FFB45E', 2.4, 4.4); rm.light('omni', (3.8, 2.2, 1.95), '#FFB45E', 2.4, 4.4); rm.light('omni', (-4.4, .2, 1.7), '#FFA64E', 3.0, 4.); rm.light('omni', (0, -.4, 4.2), '#FFD79A', 3.2, 9.); rm.light('omni', (-4.6, -.3, 4.6), '#FFD08A', 2.2, 5.); rm.light('omni', (4.4, -.8, 3.6), '#FFD79A', 1.8, 6.); rm.light('omni', (.2, -2.2, 1.7), '#FFE8C0', 1.6, 4.5)
-    rm.exits += [dict(to='outside', at=[0, 0, 2.85])]; rm.info.update(size=[12., 6., 7.], spawn=[0, .08, 2.1], cam='corner'); return rm
+    m = MB(); lantern_on(m, R, 0, 0, 0, 1.25); rm.put(m, -3.85, 2.25, 0, lz+.01, 'Base', False); rm.light('omni', (-3.85, 2.25, lz+.34), '#FFB45E', 2.2, 4.6)          # un lume sul soppalco e uno appeso al colmo
+    rm.put(p_hanging_lantern(R, 2.7), 1.15, 0, 0, 6.45, 'WallBack', False); rm.light('omni', (1.15, 0, 3.28), '#FFB45E', 2.9, 5.4)
+    rm.exits += [dict(to='outside', at=[0, 0, 2.85])]; rm.info.update(size=[12., 6., 7.], spawn=[0, .08, 2.1], cam='corner', sky=2.6); return rm
 def barn_cellar(R):
     rm = Room('barn_cellar'); X, Y, zs, rise, w = 3.5, 2.25, 2.12, 1.25, '#7A5236'; b = rm.g['Base']; B = rect_poly(-X, X, -Y, Y); lime = ('#EFE4CC', '#E6D9BE', '#F4EBD6', '#DDCFB2', '#EADFC6'); room_box(rm, -X, X, -Y, Y, 3.4)
     fl_slabs(b, R, B, .62, ('#D2A876', '#C79B68', '#DAB384', '#BE935F'), .12, .012); under(b, B, '#7A6248'); rim(rm, R, B, w, '#E0D2B4', .24)
@@ -173,10 +175,10 @@ def barn_cellar(R):
     on_wall(rm, F, 'WallLeft', p_straw(R, 'ring'), 2.25, 2.60, out=.04, solid=False, ) ; on_wall(rm, F, 'WallBack', p_wall_lantern(R), 3.42, 2.30, out=.16, solid=False); on_wall(rm, F, 'WallBack', p_wall_lantern(R), .14, 1.62, out=.17, solid=False); on_wall(rm, F, 'WallRight', p_wall_lantern(R), 3.2, 1.75, out=.04, solid=False)
     m = MB(); jar(m, 0, 0, 0, '#C98A5A', .56, .22, .55); jar(m, .46, .10, 0, '#DDC79C', .42, .17, .55); rm.put(m, -2.95, -1.75); straw_litter(b, R, -3.3, 3.3, -2.1, 2.1, 170, .010)
     rm.light('omni', (0, 1.6, 2.25), '#FFB45E', 2.4, 4.4); rm.light('omni', (-2.9, 1.7, 1.6), '#FFB45E', 1.6, 3.4); rm.light('omni', (2.9, -.6, 1.7), '#FFB45E', 1.5, 3.4); rm.light('omni', (2.5, 1.3, 1.6), '#DDE6F8', 1.6, 3.); rm.light('omni', (0, -.8, 2.5), '#FFE2B4', 1.5, 6.); rm.light('omni', (-1.6, -.6, .5), '#A8A0E0', .9, 2.2)
-    rm.exits += [dict(to='outside', at=[dx-X, zt, -Y+.15])]; dim(rm, .8); rm.info = dict(size=[7., 4.5, 3.4], spawn=[dx-X, .05, -.55], cam='corner'); return rm
+    rm.exits += [dict(to='outside', at=[dx-X, zt, -Y+.15])]; dim(rm, .8); rm.info = dict(size=[7., 4.5, 3.4], spawn=[dx-X, .05, .4], cam='corner'); return rm
 # ---------- bottaio
 def cooperage(R):
-    rm = Room('cooperage'); X, Y, zs, rise, w = 3.5, 3.0, 2.45, 1.85, '#7E5434'; b = rm.g['Base']; B = rect_poly(-X, X, -Y, Y); plum = '#7E3E50'; room_box(rm, -X, X, -Y, Y, 3.4); st = ('#A8683A', '#B87644', '#99602F', '#C28250', '#A46C3C')
+    rm = Room('cooperage'); X, Y, zs, rise, w = 4.0, 3.3, 2.45, 1.85, '#7E5434'; b = rm.g['Base']; B = rect_poly(-X, X, -Y, Y); plum = '#7E3E50'; room_box(rm, -X, X, -Y, Y, 3.4); st = ('#A8683A', '#B87644', '#99602F', '#C28250', '#A46C3C')
     fl_endgrain(b, R, B, .44, ('#B87C48', '#C48A54', '#A86E3E', '#CB9560')); rim(rm, R, B, w, '#B8A488', .24)
     def paint(mb, W, g):
         hl = (W/2, 1.22) if g == 'WallFront' else None
@@ -205,13 +207,13 @@ def cooperage(R):
     m = p_shelf(R, 1.55, 1, .30, .4, HONEY); [merge(m, p_barrel(R, .10+.015*(i % 2), .24+.03*(i % 3)), -.55+.27*i, -.16, .03) for i in range(5)]; on_wall(rm, F, 'WallLeft', m, 3.55, 1.52, out=.03, solid=False)
     on_wall(rm, F, 'WallBack', p_stave_fan(R, 2.0, 2.2), 1.75, out=.08); on_wall(rm, F, 'WallBack', p_hoop_rail(R, 2.0), 3.95, 0, out=.07, solid=False); rm.put(p_anvil(R), .25, 1.95, 15); rm.put(p_cooper_fire(R), 2.45, 1.35)
     turn(rm.g['WallBack'], [(.15, 2.55, .8), (.15, 4.3, .9)], '#A8603A', c=(2.45, 1.35, 0), reg=PLASTER, n=16)
-    m = p_joiner_bench(R); rm.put(m, -.35, .15, 12); rm.put(p_jointer(R), -.95, -1.50, -14); rm.put(p_chop_block(R), 1.05, -.75, 10); rm.put(p_bucket(R, .16, .30), .28, -.95); rm.put(p_stool(R, .17, .36, OAK), -2.15, -.85+.1)
+    m = p_joiner_bench(R); rm.put(m, -.35, .15, 12); rm.put(p_jointer(R), -1.55, -1.35, -14); rm.put(p_chop_block(R), 1.05, -.75, 10); rm.put(p_bucket(R, .16, .30), .28, -.95); rm.put(p_stool(R, .17, .36, OAK), -2.15, -.85+.1)
     on_wall(rm, F, 'WallBack', p_logs(R, .8, 3), 5.05, out=.05); rm.put(p_logs(R, .75, 2), 3.05, .15, -90, solid=False); rm.put(p_barrel(R, .30, .72), 2.95, -2.45); rm.put(p_barrel(R, .30, .72), 2.30, -2.55); rm.put(p_barrel(R, .24, .56), 2.75, -1.95)
     for x, y, r_ in ((-1.35, 1.55, .20), (-1.2, 1.62, .15), (.75, -1.75, .22)): [ring_rod(b, (x+.02*q, y, .018+.02*q), r_-.012*q, .012, IRONC, 18) for q in range(3)]
     for x, y, W, D, k in ((-.6, -.6, 2.8, 2.6, 260), (1.0, -.7, 1.7, 1.5, 130), (-1.6, .6, 1.6, 2., 90)): shavings(b, R, x, y, .004, W, D, k, '#E2BC86')
     on_wall(rm, F, 'WallLeft', p_wall_lantern(R), 2.15, 1.75, out=.10, solid=False); on_wall(rm, F, 'WallLeft', p_wall_lantern(R), 5.20, 1.95, out=.10, solid=False); on_wall(rm, F, 'WallLeft', p_straw(R, 'ring'), .72, 1.95, out=.05, solid=False); on_wall(rm, F, 'WallRight', p_tool_rail(R, ('saw', 'mallet', 'hammer', 'blade', 'blade'), 1.4, .42), 2.4, 1.7, out=.05, solid=False)
     rm.light('omni', (2.45, .75, .95), '#FF8A3A', 4.5, 5.2, True); rm.light('omni', (-3.0, -.9, 1.9), '#FFB45E', 2.2, 4.2); rm.light('omni', (-3.0, 2.1, 2.05), '#FFB45E', 2.0, 3.8); rm.light('omni', (.1, 1.9, 2.6), '#FFC890', 1.8, 5.); rm.light('omni', (0, -1.6, 3.0), '#FFD6A4', 2.4, 7.); rm.light('omni', (1.8, -2.2, 1.7), '#DCE6F8', 1.6, 4.)
-    rm.exits += [dict(to='outside', at=[0, 0, 2.9])]; rm.info = dict(size=[7., 6., 4.4], spawn=[0, .05, 2.4], cam='corner'); return rm
+    rm.exits += [dict(to='outside', at=[0, 0, 3.2])]; rm.info = dict(size=[8., 6.6, 4.4], spawn=[0, .05, 2.6], cam='corner'); return rm
 # ---------- portale
 def stair_mouth(rm, R, g, F, t, w, h, up=False, cols=('#D9BE8C', '#CDB080', '#E4CB9C')):
     """Vano ad arco nella torre con gradini che scendono (o salgono) oltre la parete."""
@@ -258,4 +260,3 @@ def diag(c, w, h):
         a, b = sorted(((0-z0)/dz, (h-z0)/dz)); t0, t1 = max(t0, a), min(t1, b)
         if t1-t0 > .05: out.append((x0+(x1-x0)*t0, z0+dz*t0, x0+(x1-x0)*t1, z0+dz*t1))
     return out
-ROOMS.update(tithe_barn=tithe_barn, barn_cellar=barn_cellar, cooperage=cooperage, gate_room=gate_room)

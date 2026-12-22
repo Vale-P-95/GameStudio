@@ -60,7 +60,9 @@ def drape(mb, w, h, col, over=.0, d=.0, folds=3, amp=.03, seed=0):
     f = lambda u, v: Vector((w*(u-.5)*(1-.10*math.sin(math.pi*v)), -d-amp*(1-v)*(1+math.sin(u*folds*6.283+seed)), -h*(1-v)*(1+.05*math.sin(u*5+seed))))
     sh = lambda u, v: .80+.20*math.sin(u*folds*6.283+seed+1.2)
     with tint(mb, col):
-        for fl in (False, True): sheet(mb, f, 6*folds, 4, PLASTER, sh, lambda u, v: (.1+.5*u, .1+.5*v), flip=fl)
+        for fl in (False, True):                                                                   # rovescio un dito dietro: a facce coincidenti il contorno bucava la stoffa
+            g_ = (lambda u, v: f(u, v)+Vector((0, .010, 0))) if fl else f
+            sheet(mb, g_, 10*folds, 7, PLASTER, sh, lambda u, v: (.1+.5*u, .1+.5*v), flip=fl)
         if over: sheet(mb, lambda u, v: Vector((w*(u-.5), lerp(-d-amp*.6, over, v), .012+.004*math.sin(u*9))), 6, 2, PLASTER, 1., lambda u, v: (.1+.5*u, .1+.3*v))
 def flame(mb, R, h=.3, w=.16, k=3):
     for i in range(k):

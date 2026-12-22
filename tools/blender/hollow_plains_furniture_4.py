@@ -205,3 +205,7 @@ def p_timber_stack(R, l=1.9):
         for i in range(3): box(mb, R, (R.uniform(-.06, .06), -.21+.21*i, z), (l*R.uniform(.92, 1.04), .195, .050), R.choice(('#C99A58', '#B98A52', '#D8B078', '#A87B4A')), 2, bev=.008)
         z += .045
     return mb
+def _hung(fn):
+    def f(R, *a, **k): mb = fn(R, *a, **k); mb.hung = True; return mb
+    return f
+p_chandelier, p_hanging_lantern = _hung(p_chandelier), _hung(p_hanging_lantern)

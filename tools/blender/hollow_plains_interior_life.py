@@ -39,13 +39,17 @@ def veg(mb, R, x, y, z, k=5):
         if q == 0: soft(mb, (px, py, z), (.068, .068, .060), '#C98A4A', 2, .04, 12, 8); rod(mb, (px, py, z+.055), (px+.008, py, z+.082), .004, '#D9B87A', .001, 5, THATCH)
         elif q == 1: soft(mb, (px, py, z), (.085, .062, .054), '#A9835A', 2.2, .10, 10, 7)
         else: a = R.uniform(0, 6.28); rod(mb, (px, py, z+.016), (px+.13*math.cos(a), py+.13*math.sin(a), z+.008), .017, '#D9752E', .003, 9, PLASTER); [rod(mb, (px, py, z+.016), (px-.05*math.cos(a+t), py-.05*math.sin(a+t), z+.02), .003, '#7E9A4A', .001, 4, PLASTER) for t in (-.4, 0, .4)]
+def leaf_to(mb, R, p, q, cols):
+    """Fogliolina dal punto p al punto q."""
+    d = q-p; t = d.cross(Vector((0, 0, 1))); t = t.normalized() if t.length > 1e-6 else Vector((1, 0, 0)); w = d.length*.28
+    with tint(mb, R.choice(cols)): mb.add([p, p+d*.5+t*w, q, p+d*.5-t*w], [(0, 1, 2, 3)], [uv(PLASTER, *g) for g in ((.4, .3), (.5, .4), (.4, .5), (.3, .4))], [.65, .95, 1., .95], mat=1, smooth=False)
 def herb_pile(mb, R, x, y, z, k=9, col=None):
     for i in range(k):
-        a = .5+R.gauss(0, .16); c = col or R.choice(('#7E9A4A', '#94AC58', '#8A7AAE')); p, q = Vector((x-.10*math.cos(a), y-.10*math.sin(a), z+.004)), Vector((x+.10*math.cos(a), y+.10*math.sin(a), z+.012+.01*R.random())); rod(mb, p, q, .0022, '#8A8450', .0012, 4, PLASTER); [leaf(mb, R, p.lerp(q, t), p.lerp(q, t)+Vector((R.uniform(-.03, .03), R.uniform(-.03, .03), .008)), (c,)) for t in (.45, .6, .72, .85, .97)]
+        a = .5+R.gauss(0, .16); c = col or R.choice(('#7E9A4A', '#94AC58', '#8A7AAE')); p, q = Vector((x-.10*math.cos(a), y-.10*math.sin(a), z+.004)), Vector((x+.10*math.cos(a), y+.10*math.sin(a), z+.012+.01*R.random())); rod(mb, p, q, .0022, '#8A8450', .0012, 4, PLASTER); [leaf_to(mb, R, p.lerp(q, t), p.lerp(q, t)+Vector((R.uniform(-.03, .03), R.uniform(-.03, .03), .008)), (c,)) for t in (.45, .6, .72, .85, .97)]
     tube(mb, [(x-.06*math.cos(.5)+.014*math.cos(t), y-.06*math.sin(.5)+.014*math.cos(t), z+.010+.012*math.sin(t)) for t in (0, 1.2, 2.4, 3.6, 4.8, 6.0)], .0025, col='#C9A46A', n=5, reg=PLASTER)
 def mortar(mb, R, x, y, z):
     turn(mb, [(0, 0, .6), (.045, 0, .7), (.050, .012, .9), (.040, .022, .8), (.066, .080, 1), (.070, .092, 1.05), (.058, .092, .8), (.040, .040, .4), (0, .034, .35)], '#A8A49C', (x, y, z), PLASTER, 20, sm=1); rod(mb, (x-.02, y, z+.045), (x+.075, y+.02, z+.150), .010, '#B5B0A6', .013, 9, PLASTER); soft(mb, (x, y, z+.034), (.075, .075, .016), '#8A9A4E', 2, .1, 10, 5)
-def leaves_dry(mb, R, x, y, z, k=7): [leaf(mb, R, Vector((px, py, z+.003)), Vector((px+.05*math.cos(a), py+.05*math.sin(a), z+.010)), ('#B98A3E', '#A8663A', '#8A7A3E')) for px, py, a in ((x+R.gauss(0, .10), y+R.gauss(0, .10), R.uniform(0, 6.28)) for _ in range(k))]
+def leaves_dry(mb, R, x, y, z, k=7): [leaf_to(mb, R, Vector((px, py, z+.003)), Vector((px+.05*math.cos(a), py+.05*math.sin(a), z+.010)), ('#B98A3E', '#A8663A', '#8A7A3E')) for px, py, a in ((x+R.gauss(0, .10), y+R.gauss(0, .10), R.uniform(0, 6.28)) for _ in range(k))]
 def pebbles(mb, R, x, y, z, k=8): [boulder(mb, R, (x+R.gauss(0, .08), y+R.gauss(0, .08), z), (q, q*.8, q*.6), .2) for q in (R.uniform(.012, .034) for _ in range(k))]
 def key_(mb, R, x, y, z):
     with put(mb, x, y, z+.004, R.uniform(0, 360)): ring_rod(mb, (0, 0, 0), .016, .003, BRASS, 12, 'z'); rod(mb, (.016, 0, 0), (.075, 0, 0), .003, BRASS, n=6); [box(mb, R, (.060+.012*i, .008, 0), (.005, .014, .003), BRASS, bev=.0005) for i in range(2)]

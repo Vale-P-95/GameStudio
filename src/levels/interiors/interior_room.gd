@@ -18,12 +18,16 @@ const OUTSIDE := &"outside"
 ## Physics layers "world" and "interactable" (project settings).
 const WORLD_LAYER := 1
 const PROP_LAYER := 32
+## Hanging lamps draw on this layer: the light born at their flames skips them, so it neither burns
+## a white spot under the wheel nor throws its shadow all over the room.
+const LAMP_RENDER_LAYER := 1 << 9
 ## Same value as bounce_energy in interior_kit.gdshader.
 const BOUNCE_ENERGY := 1.55
 ## Groups of the model hidden by set_cutaway(), by camera side ("front" or "corner").
+const CUT_WALL_DEPTH := 0.4
 const CUTAWAY := {
-	"front": ["WallFront", "Ceiling"],
-	"corner": ["WallFront", "WallRight", "Ceiling"],
+	"front": ["WallFront", "Ceiling", "Lamps"],
+	"corner": ["WallFront", "WallRight", "Ceiling", "Lamps"],
 }
 
 ## Room built on _ready(). Leave empty to call build() by hand.
@@ -152,6 +156,9 @@ func build(id: StringName, data: Dictionary) -> bool:
 	_model.name = "Model"
 	add_child(_model)
 	dress(_model)
+	var lamps := _model.find_child("Lamps", true, false) as VisualInstance3D
+	if lamps != null:
+		lamps.layers = LAMP_RENDER_LAYER
 	var collision := _load_scene("%s/%s/%s_collision.glb" % [ASSET_DIR, id, id])
 	if collision != null:
 		var body := collision.instantiate()
@@ -198,6 +205,21 @@ func set_cutaway(enabled: bool) -> void:
 		var part := _model.find_child(group, true, false) as Node3D
 		if part != null:
 			part.visible = not enabled
+	_hide_props_on_cut_walls(enabled)
+
+
+## What sits on the sill or shelf of a removed wall goes away with it, or it would float in the air.
+func _hide_props_on_cut_walls(enabled: bool) -> void:
+	var props := get_node_or_null("Props")
+	if props == null:
+		return
+	var half := _vector([_data["size"][0], 0.0, _data["size"][1]]) * 0.5
+	var groups: Array = CUTAWAY[_data.get("cam", "front")]
+	for body: Node3D in props.get_children():
+		var front := groups.has("WallFront") and body.position.z > half.z - CUT_WALL_DEPTH
+		var right := groups.has("WallRight") and body.position.x > half.x - CUT_WALL_DEPTH
+		if body.position.y > 0.3 and (front or right):
+			body.visible = not enabled
 
 
 func _add_lights(lights: Array, look: Dictionary) -> void:
@@ -214,6 +236,8 @@ func _add_lights(lights: Array, look: Dictionary) -> void:
 		light.shadow_blur = 1.8
 		light.shadow_bias = 0.05
 		light.shadow_normal_bias = 3.5
+		light.light_cull_mask &= ~LAMP_RENDER_LAYER
+		light.shadow_caster_mask &= ~LAMP_RENDER_LAYER
 		light.set_meta(&"base_energy", light.light_energy)
 		add_child(light)
 		var hearth := _hearth_near(light.position)

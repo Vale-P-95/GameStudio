@@ -50,25 +50,20 @@ def flame(mb, R, h=.3, w=.16, k=3):
     """Nelle stanze il fuoco e' animato da Godot: qui si registra solo dove sta. Negli arredi sciolti restano le lingue modellate."""
     if LIVE_FIRE[0]: mb.fires = getattr(mb, 'fires', [])+[(mb.M @ Vector((0, 0, 0)), h, w)]
     else: _flame0(mb, R, h, w, k)
+def _outside_stone():
+    """La pietra spaccata delle case viste da fuori (village_kit/craft.py): dentro e fuori lo stesso muro."""
+    w = open(f"{HERE}/village_kit/wear.py").read(); c = open(f"{HERE}/village_kit/craft.py").read()
+    return w[w.index("def own("):w.index("def soil(")]+"\n_stone = stone\n"+c[c.index("CLAN = "):c.index("def quoins(")]
+exec(compile(_outside_stone(), "village_kit/craft.py", "exec"), globals()); _split = stone
 def stone(mb, R, x0, z0, w, h, d=.12, y=0, gap=.003, warp=None):
-    """Pietra sbozzata a mano: sagoma irregolare, spigolo consumato su piu' anelli, faccia con gobbe e scheggiature, grana che gira sui fianchi."""
-    n = 18; cx, cz = x0+w/2, z0+h/2; a, b = w/2-gap, h/2-gap; sq = R.uniform(3.4, 7); ph = R.uniform(0, 1); jit = [R.uniform(.93, 1.03) for _ in range(12)]; tw = R.uniform(-.05, .05); r = R.choice(STONES); fu, fv = R.random() < .5, R.random() < .5
-    t_ = R.uniform(.80, 1.0); warm = R.uniform(-.05, .05); base = (t_*(1+warm), t_, t_*(1-warm)); out = []; sd = R.uniform(0, 90); big = min(1., max(a, b)/.16)
-    for i in range(n):
-        t = 2*math.pi*(i+ph)/n; ct, st = math.cos(t), math.sin(t); k = (abs(ct)**sq+abs(st)**sq)**(-1/sq)*(1-.10*big*max(0, n3((ct*1.3, st*1.3, sd), 1.4))); out.append((a*k*ct, b*k*st))
-    tx, tz = R.uniform(-.16, .16), R.uniform(-.16, .08); dd = d*R.uniform(.75, 1.2); q_ = min(1., .9*max(w, h)/2/max(.02, d)); us, vs, cs, fs = [], [], [], []
-    prof = ((1.02, 0, .15, 1.), (1.01, .34, .50, lerp(1, .90, q_)), (.985, .64, .74, lerp(1, .80, q_)), (.92, .85, .92, lerp(1, .74, q_)), (.78, .97, 1., lerp(1, .64, q_)), (.44, 1.0, 1., lerp(1, .36, q_)))
-    for s_, q, sh, k_ in prof:
-        for px, pz in out:
-            X, Z = px*s_, pz*s_; X, Z = X-Z*tw*.4, Z+X*tw*.4; ux, uz = X*k_/max(s_, .4), Z*k_/max(s_, .4)
-            if warp: u_, w_ = X/(w/2), (Z/(h/2)+1)/2; X += lerp(warp[2], warp[3], (u_+1)/2)*(w_-.5)*2; Z += lerp(warp[0](cx+X), warp[1](cx+X), w_)
-            bump = n3((cx+X+sd, Z+cz, 0), 7)*.55+n3((cx+X, Z+cz+sd, 3), 17)*.30; chip = max(0, n3((cx+X, Z+cz+sd, 9), 11)-.25)*.9*(q > .5)*(s_ > .7)
-            vs.append((cx+X-.35*chip*px*.2, y-dd*q*(1+tx*px/a+tz*pz/b)+(.026*big*bump+.05*big*chip if q else 0), cz+Z)); m_ = sh*(1+.10*bump)*(1+.12*chip); cs.append(tuple(lerp(INK[j], base[j]*(1 if pz > -b*.3 else .88), m_) for j in range(3)))
-            us.append(uv(r, .5+(-1 if fu else 1)*.5*ux/max(a, b), .5+(-1 if fv else 1)*.5*uz/max(a, b)))
-    vs.append((cx, y-dd*1.01+.02*big*n3((cx+sd, cz, 0), 7), cz+((warp[0](cx)+warp[1](cx))/2 if warp else 0))); cs.append(base); us.append(uv(r, .5, .5)); N = len(prof)
-    for q in range(N-1):
-        for i in range(n): j = (i+1) % n; fs.append((q*n+i, q*n+j, (q+1)*n+j, (q+1)*n+i))
-    fs += [((N-1)*n+i, (N-1)*n+(i+1) % n, N*n) for i in range(n)]; mb.add(vs, fs, us, cs)
+    """Come fuori, ma con le facce staccate una dall'altra: i piani restano netti anche dopo la lisciatura delle normali."""
+    k, q = len(mb.v), len(mb.f); _split(mb, R, x0, z0, w, h, d, y, gap, warp)
+    if C.lod == 2 or w < .09 or h < .07: return
+    V, F, S, U, K, M_, A = mb.v[k:], mb.f[q:], mb.s[k:], mb.uv[q:], mb.c[k:], mb.m[q:], mb.sm[q:]
+    for a in (mb.v, mb.s, mb.c): del a[k:]
+    for a in (mb.f, mb.uv, mb.m, mb.sm): del a[q:]
+    for f, u, m, a in zip(F, U, M_, A):
+        b = len(mb.v); mb.v += [V[i-k].copy() for i in f]; mb.s += [S[i-k] for i in f]; mb.c += [K[i-k] for i in f]; mb.uv.append(u); mb.f.append(list(range(b, b+len(f)))); mb.m.append(m); mb.sm.append(a)
 _view0 = view
 def view(mb, w, h, seed=0, lit=1.):
     """Vetrata: la luce del cielo e una sagoma sfocata di colline, disegnate dallo shader dei vetri; registra la finestra per i raggi."""

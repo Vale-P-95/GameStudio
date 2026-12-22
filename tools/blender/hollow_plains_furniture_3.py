@@ -429,17 +429,19 @@ def rubble(mb, R, x, y, w, d, k=16, cols=('#8E867A', '#7E786E', '#9A9184'), s=.3
         px, py = x+R.gauss(0, .28)*w, y+R.gauss(0, .28)*d; q = s*R.uniform(.45, 1.15)*(1 if i < k*.4 else .55); z = max(0, .28*s/.3*(1-math.hypot((px-x)/w, (py-y)/d)*2.2))*R.random()
         with put(mb, px, py, z-.02, R.uniform(0, 360), R.uniform(-22, 22), R.uniform(-18, 18)): c = R.choice(cols); a, b = q*R.uniform(.8, 1.3)/2, q*R.uniform(.6, 1.)/2; j = lambda: R.uniform(.75, 1.1); tile(mb, R, [(-a*j(), -b*j()), (a*j(), -b*j()), (a*j(), b*.2), (a*.6, b*j()), (-a*j(), b*j())], c, S_PAINT, q*.75, h=q*.75, bev=.03, gap=.0)
 def puddle(mb, R, x, y, w, d):
-    """Pozza ferma: bordo scuro e specchio chiaro."""
+    """Pozza ferma: bordo scuro e acqua bassa lucida, che riflette i lumi."""
     n = 22; sh = [R.uniform(.80, 1.12) for _ in range(n)]; sh = [(sh[i-1]+sh[i]+sh[(i+1) % n])/3 for i in range(n)]
-    for q, z, c, k in ((1.10, .010, '#4A5464', .7), (1., .013, '#8FA9BE', 1.), (.62, .016, '#B4CCDC', 1.)):
+    o = getattr(mb, 'cls', None); mb.cls = (0., .05)
+    for q, z, c, k in ((1.10, .010, '#3A3F48', .7), (1., .013, '#465468', 1.), (.62, .016, '#54667C', 1.)):
         P = [(x+w/2*q*sh[i]*math.cos(2*math.pi*i/n), y+d/2*q*sh[i]*math.sin(2*math.pi*i/n), z) for i in range(n)]
         with tint(mb, c): mb.add([(x, y, z)]+P, [(0, i+1, (i+1) % n+1) for i in range(n)], [uv(PLASTER, .4, .4)]*(n+1), [k]+[k*.88]*n, smooth=False)
+    mb.cls = o
 def grass(mb, R, x, y, k=12, h=.22, col=('#7E9A4A', '#94AC58', '#5F7E3C')):
     for _ in range(k):
         a, q = R.uniform(0, 6.28), R.uniform(0, .09); px, py = x+q*math.cos(a), y+q*math.sin(a); L = h*R.uniform(.5, 1.1); e = Vector((px+L*.45*math.cos(a), py+L*.45*math.sin(a), L)); s = Vector((-math.sin(a), math.cos(a), 0))*.012
         with tint(mb, R.choice(col)): mb.add([Vector((px, py, 0))-s, Vector((px, py, 0))+s, e], [(0, 1, 2)], [uv(PLASTER, .4, .4)]*3, [.6, .6, 1.], mat=1)
 def p_mushroom_tuft(R, k=5, s=.8):
-    mb = MB(); [mushroom(mb, R, R.gauss(0, .10), R.gauss(0, .10), 0, s*R.uniform(.55, 1.2), (R.uniform(-.1, .1), R.uniform(-.1, .1))) for _ in range(k)]; return mb
+    mb = MB(); [mushroom(mb, R, R.gauss(0, .11), R.gauss(0, .11), 0, .15*s*R.uniform(.5, 1.25), (R.uniform(-.1, .1), R.uniform(-.1, .1))) for _ in range(k)]; return mb
 # ---------- archivio
 BOOKC = ('#4A7A48', '#34507E', '#B0803A', '#8E3E34', '#5E4A7A', '#3E7A78', '#A86A3A')
 def scroll(mb, R, c, L=.30, r=.032, ax='y'):
