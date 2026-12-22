@@ -49,6 +49,6 @@ room.exit_entered.connect(func(target, body): pass)  # il livello decide dissolv
 ## Rigenerare
 
 `python tools/blender/hollow_plains_interiors.py assets/art/3d/environments/hollow_plains/hp_house_kit assets/art/3d/environments/hollow_plains/interiors [stanze… | furniture]`
-con `bpy` 5.3. Serve `tools/blender/village_kit/` (PR 336). Lo script controlla anche che ogni uscita sia raggiungibile a piedi.
+con `bpy` 5.3. Usa `tools/blender/village_kit/`. Lo script controlla anche che ogni uscita sia raggiungibile a piedi.
 
 Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.jpg`.

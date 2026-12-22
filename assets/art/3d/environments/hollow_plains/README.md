@@ -20,3 +20,4 @@ Misure, triangoli e uso: [`hp_house_kit/README.md`](hp_house_kit/README.md).
 ## Interni
 
 Sedici stanze arredate (piani terra, cantine, soffitte) e 131 arredi per le otto botteghe: [`interiors/README.md`](interiors/README.md).
+Gli altri edifici, le porte, i portici, i muri e le case a schiera sono nel kit del villaggio: [`hp_village_kit/README.md`](hp_village_kit/README.md).
