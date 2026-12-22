@@ -215,7 +215,10 @@ func _dress() -> void:
 		var mesh := node as MeshInstance3D
 		for surface in mesh.mesh.get_surface_count():
 			var part := StringName(mesh.mesh.surface_get_material(surface).resource_name)
-			mesh.set_surface_override_material(surface, _material(part))
+			# Far away the line is thinner than a pixel, and it costs as much as the body.
+			mesh.set_surface_override_material(
+				surface, _material(part, not mesh.name.ends_with("LOD2"))
+			)
 		if mesh.name.begins_with("Body_LOD"):
 			var level := int(String(mesh.name).right(1))
 			mesh.visibility_range_begin = ranges[level]
@@ -225,8 +228,10 @@ func _dress() -> void:
 
 
 ## The figure's own colours over the relief shared by the figures of its base.
-func _material(part: StringName) -> StandardMaterial3D:
+func _material(part: StringName, outlined := true) -> StandardMaterial3D:
 	var key := "%s_%s" % [figure, part]
+	if not outlined:
+		return _without_line(key, part)
 	if _materials.has(key):
 		return _materials[key]
 	var material := StandardMaterial3D.new()
@@ -251,6 +256,15 @@ func _material(part: StringName) -> StandardMaterial3D:
 	material.next_pass = ink
 	_materials[key] = material
 	return material
+
+
+func _without_line(key: String, part: StringName) -> StandardMaterial3D:
+	var plain := key + "_far"
+	if not _materials.has(plain):
+		var material := _material(part).duplicate() as StandardMaterial3D
+		material.next_pass = null
+		_materials[plain] = material
+	return _materials[plain]
 
 
 static func _library() -> AnimationLibrary:

@@ -53,7 +53,7 @@ Va usata la classe `Villager` (`src/gameplay/villagers/villager.gd`), non il `.g
 
 ## Cosa c'è nei file
 
-- `<figura>/<figura>.glb`: `Body_LOD0` (36-82 mila triangoli), `Body_LOD1` (15 mila), `Body_LOD2` (4,5 mila) e, se c'è, `Tool` (remo, ascia, bastone, cesta), visibile solo nelle clip che lo tengono in mano. Cambio a 14 e 32 m.
+- `<figura>/<figura>.glb`: `Body_LOD0` (36-82 mila triangoli), `Body_LOD1` (15 mila), `Body_LOD2` (4,5 mila) e, se c'è, `Tool` (remo, ascia, bastone, cesta), visibile solo nelle clip che lo tengono in mano. Cambio a 10 e 24 m; `Body_LOD2` è senza contorno.
 - Colore: testa 4K, corpo 2K, accessori 2K. Rilievo in comune in `shared/`, uno per base; `net_mender` e `reed_cutter` hanno il proprio per il volto più giovane.
 - `villager_anims.glb`: 34 clip per lo scheletro a 53 ossa del manichino UAL (CC0, `../mannequin/`), usate da tutte le figure. Quattro sono scritte a mano (`scripts/gesti.py`): `Hammer` (piano di lavoro a 90 cm), `Saw` (tronco a 65 cm), `Stir`, `Sitting_Whittle`. Solo il bacino si sposta, scalato con `motion_scale` sulla lunghezza delle gambe.
 - Contorno: `ink_outline.gdshader`, seppia `#4a3021`, sul volto un terzo dello spessore del corpo.

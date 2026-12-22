@@ -2,7 +2,7 @@
 	"source": "design/levels/hollow-plains/hollow-plains-level-design.md; places taken from hollow_plains_layout.json, kept off the paths, the doors and the rest and quest points",
 	"settings": {
 		"active_distance": 45,
-		"visible_to": 140,
+		"visible_to": 100,
 		"turn_speed": 3.0,
 		"glance_distance": 4.5,
 		"hours": [6, 21]
