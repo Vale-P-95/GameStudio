@@ -391,9 +391,9 @@ In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, p
 | `floe_banner_post` | palo con stendardo | 2,0 x 1,5 x 3,6 | 4.291 / 1.299 / 431 | - |
 | `floe_supplies` | rotoli di pelle, legna, barile, cesta | 2,9 x 1,9 x 0,6 | 3.699 / 1.469 / 531 | - |
 | `floe_ice_cave` | grotta di ghiaccio, bocca larga circa 6 m, profonda circa 10; roccia a blocchi e dorso innevato | 15,4 x 14,6 x 9,4 | 13.521 / 4.148 / 1.245 | - |
-| `floe_cliff_600_a` | rupe alta 7,4 m, passo 6 m | 6,6 x 5,9 x 7,7 | 6.437 / 1.751 / 421 | - |
-| `floe_cliff_600_b` | come sopra, variante | 6,6 x 5,9 x 7,7 | 6.437 / 1.721 / 421 | - |
-| `floe_cliff_corner` | angolo sporgente di 90 gradi: unisce due rupe (origine sul capo di partenza) | 5,5 x 5,8 x 7,6 | 6.475 / 1.712 / 462 | - |
+| `floe_cliff_600_a` | rupe alta 7,4 m, passo 6 m | 7,5 x 6,7 x 7,7 | 8.565 / 1.991 / 453 | - |
+| `floe_cliff_600_b` | come sopra, variante | 7,5 x 6,7 x 7,7 | 8.565 / 1.961 / 453 | - |
+| `floe_cliff_corner` | angolo sporgente di 90 gradi: unisce due rupe (origine sul capo di partenza) | 6,1 x 6,4 x 7,6 | 8.603 / 1.952 / 494 | - |
 | `floe_cliff_stairs` | costone di roccia con la scala: 12 m, da quota 0 a 7,4 (origine al piede) | 12,1 x 13,3 x 7,8 | 34.367 / 7.271 / 2.271 | - |
 | `floe_snow_stairs` | rampa sola: sale 2,4 m in 4 m | 3,6 x 4,5 x 2,9 | 7.967 / 1.569 / 565 | - |
 | `floe_snow_hill` | dosso con rocce, sul piano alto; i fianchi non si salgono | 14,0 x 11,0 x 3,1 | 7.091 / 1.613 / 393 | - |
@@ -415,3 +415,38 @@ In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, p
 | `floe_mountain_b` | come sopra, due cime | 70,0 x 48,0 x 29,8 | 16.931 / 4.233 / 1.059 | - |
 
 Per montarla: neve in rilievo a griglia di 4 m sotto tutto il campo, cumuli sopra le giunte, bordo della banchisa verso il mare. Le rupi vanno in fila a passo 6 m sul piano e a 5,5 m in curva; `floe_cliff_stairs` si infila fra due rupi col fondo 0,5 m dentro la fila. Il piano alto è a 7,4 m, con `floe_snow_hill` dietro per spezzare la linea. Montagne a 150-250 m e iceberg a 40-100 m chiudono l'orizzonte. Dentro la grotta serve una luce turchese.
+
+## Gola di bambù (Eight Vales)
+
+In `../../eight_vales/`, script `bamboo.py`, concept `04-eight-vales-bambu.jpg`. Canneto, aceri rossi, rupi muschiate e ponte vermiglio. Prefisso `mountain_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `mountain_bamboo_a` | macchia di bambù alta | 5,8 x 5,9 x 10,9 | 28.415 / 4.569 / 325 | - |
+| `mountain_bamboo_b` | macchia giovane, metà altezza | 4,4 x 3,9 x 5,9 | 11.867 / 1.959 / 195 | - |
+| `mountain_bamboo_c` | fila fitta, per fare parete | 8,4 x 4,9 x 10,8 | 47.869 / 7.389 / 569 | - |
+| `mountain_maple_a` | acero rosso a palchi | 6,1 x 4,9 x 5,1 | 45.261 / 7.469 / 2.651 | - |
+| `mountain_maple_b` | acero basso, da roccia o riva | 3,9 x 2,7 x 2,0 | 35.413 / 5.815 / 2.053 | - |
+| `mountain_cliff_pine` | pino a nuvola che sporge dal ciglio (verso -X) | 5,9 x 3,1 x 3,8 | 45.323 / 10.109 / 2.358 | - |
+| `mountain_red_bridge` | ponte vermiglio ad arco: luce 14 m, freccia 1,5, capi a quota 0 | 14,9 x 3,0 x 3,1 | 14.897 / 3.665 / 1.649 | - |
+| `mountain_bridge_pier` | pilone di pietra alto 6 m (quota 0 = testa): se ne impilano | 3,9 x 4,0 x 0,2 | 6.563 / 2.401 / 1.145 | - |
+| `mountain_gorge_cliff_600_a` | rupe muschiata alta 8 m, passo 6 m, fianchi chiusi | 7,6 x 6,7 x 8,6 | 10.389 / 2.061 / 323 | - |
+| `mountain_gorge_cliff_600_b` | come sopra, variante | 7,6 x 6,8 x 8,6 | 11.893 / 2.089 / 317 | - |
+| `mountain_gorge_cliff_corner` | angolo sporgente di 90 gradi (origine sul capo di partenza) | 6,1 x 6,4 x 8,5 | 12.235 / 2.030 / 298 | - |
+| `mountain_gorge_rock_a` | masso muschiato con felci | 3,6 x 3,2 x 2,3 | 4.115 / 967 / 279 | - |
+| `mountain_gorge_rock_b` | come sopra, basso | 2,5 x 2,0 x 1,0 | 3.679 / 963 / 273 | - |
+| `mountain_ford_stone` | pietra da guado | 2,0 x 1,6 x 0,4 | 2.495 / 599 / 132 | - |
+| `mountain_path_steps` | gradoni di lastre: salgono 1,2 m in 3,6 m, corda a destra; in fila | 4,0 x 4,1 x 2,1 | 8.608 / 2.663 / 1.077 | - |
+| `mountain_path_landing` | pianerottolo di lastre, piano a quota 0,10 | 4,9 x 2,6 x 0,4 | 4.548 / 1.767 / 764 | - |
+| `mountain_rest_shelter` | riparo del viandante col tetto d'ardesia, panca e tavolino | 5,1 x 3,9 x 3,9 | 7.967 / 2.377 / 847 | - |
+| `mountain_moss_lantern` | lanterna di pietra muschiata | 1,5 x 1,1 x 1,6 | 1.734 / 645 / 353 | - |
+| `mountain_fall_frame` | cornice della cascata, salto di 6 m | 8,8 x 7,0 x 7,2 | 9.119 / 2.311 / 548 | - |
+| `mountain_fall_water` | acqua ferma della cascata: si toglie dove il livello usa il proprio shader | 8,3 x 5,3 x 5,7 | 13.519 / 3.119 / 497 | - |
+| `mountain_wild_bank` | riva con iris, felci e fiorellini | 4,3 x 2,2 x 1,2 | 12.681 / 1.819 / 457 | - |
+| `mountain_pool_shore` | riva di ciottoli, passo 4 m, acqua verso -Y: nasconde il bordo fra acqua e terreno | 5,2 x 2,6 x 0,6 | 15.745 / 4.019 / 889 | - |
+| `mountain_undergrowth_a` | sottobosco: felci, muschio, foglie d'acero cadute | 3,9 x 4,0 x 0,4 | 7.068 / 991 / 127 | - |
+| `mountain_undergrowth_b` | come sopra, con arbusti e germogli di bambù | 4,0 x 3,4 x 1,5 | 7.544 / 1.389 / 211 | - |
+
+**Terza superficie.** I pezzi con foglie o petali hanno, dopo erba e kit, una superficie `M_HP_HouseLeaf`: doppia faccia, colori ai vertici, niente contorno seppia (il `next_pass` va solo sulla superficie 1, altrimenti le foglie diventano marroni). Ora ce l'ha anche `mountain_irises`, che aveva i petali scuri.
+
+**Per montarla.** Rupi in fila a passo 6 m, col terreno del livello che finisce 1 m dietro il ciglio. Lungo l'acqua `mountain_pool_shore`, dietro `mountain_wild_bank` e massi, sul suolo nudo `mountain_undergrowth_*`: senza questi tre la gola sembra vuota. Le chiome sono pesanti: LOD1 da circa 20 m e LOD2 da 45. Lo sfondo della prova usa `floe_mountain_*`. Sottobosco, rive e acqua non hanno collisione.
