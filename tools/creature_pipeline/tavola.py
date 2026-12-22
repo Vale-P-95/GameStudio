@@ -16,6 +16,7 @@ Render e viste: ortografici, quadrati, figura alta 1800 px su 2048, solo colore 
 """
 import cv2
 import numpy as np
+from scipy.spatial import cKDTree
 from scipy.ndimage import map_coordinates
 from texel import Texel, in_registro, liscio
 
@@ -102,6 +103,39 @@ class Tavola:
             salto = np.stack([np.interp(posto, np.arange(settori), cv2.blur(salti[:, c : c + 1], (1, 3))[:, 0]) for c in range(3)], 1)
             lato = np.tanh((y - quota) / 0.0002) * np.exp(-np.abs(y - quota) / sfuma) * q
             self.C = self.C - 0.5 * lato[:, None] * salto
+
+    def giunta_vicina(self, quota, dove, sfuma=0.02, raggio=0.006):
+        """Come `giunta`, ma il salto si misura punto per punto sulla superficie vicina: serve quando ciuffi o foglie accanto
+        hanno gradini diversi."""
+        y, N = self.P[:, 1], self.t.N
+        punti = np.column_stack([self.P[:, 0], self.P[:, 2], N * 0.006])       # stessa colonna e stessa faccia del ciuffo
+        lato = {}
+        for v in (1, -1):
+            d = (y - quota) * v
+            q = np.flatnonzero(dove & (d > 0.0006) & (d < 0.0035))
+            q = q[:: max(1, len(q) // 60000)]
+            lato[v] = cKDTree(punti[q]), self.C[q]
+        qui = np.flatnonzero(dove & (np.abs(y - quota) < 4 * sfuma))
+        medie = []
+        for v in (1, -1):
+            albero, colori = lato[v]
+            dist, i = albero.query(punti[qui], k=24, workers=-1)
+            w = np.exp(-((dist / raggio) ** 2)) + 1e-9
+            medie.append(((colori[i] * w[..., None]).sum(1) / w.sum(1, keepdims=True), dist[:, 0]))
+        fidato = np.exp(-((np.maximum(medie[0][1], medie[1][1]) / (2 * raggio)) ** 2))
+        d = y[qui] - quota
+        peso = np.tanh(d / 0.0002) * np.exp(-np.abs(d) / sfuma) * fidato
+        self.C[qui] -= 0.5 * peso[:, None] * (medie[0][0] - medie[1][0])
+
+    def leviga(self, dove, raggio, vicini=48, campioni=60000):
+        """Media dei colori sulla superficie vicina, dove `dove` (0-1) lo chiede: toglie bordi sgranati di ombre dipinte."""
+        zona = np.flatnonzero(dove > 0.01)
+        punti = np.column_stack([self.P, self.t.N * raggio * 0.8])
+        q = zona[:: max(1, len(zona) // campioni)]
+        dist, i = cKDTree(punti[q]).query(punti[zona], k=vicini, workers=-1)
+        w = np.exp(-((dist / raggio) ** 2)) + 1e-9
+        media = (self.C[q][i] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
+        self.C[zona] += (media - self.C[zona]) * dove[zona, None]
 
     def rilievo(self, n_in, n_out, forza=2.0, dove=1.0):
         """Aggiunge alla mappa delle normali (convenzione OpenGL) il rilievo del disegno portato dalla tavola: scuro = incavo."""

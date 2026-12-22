@@ -39,7 +39,7 @@ mani = (np.abs(x) > 0.165) & (y < 0.445)
 pelle = (C0.min(1) > 105) & (C0.max(1) - C0.min(1) < 75)              # sulla pelle solo un velo: i legacci hanno già il loro disegno
 tv.dipingi((1 - testa) * ~mani * np.where(pelle, 0.35, 1.0))
 tv.tinta(1.0)
-chioma = (y > 0.80) & (C0.min(1) < 95) & (C0[:, 1] > C0[:, 2] + 8) & ~((np.abs(x) < 0.075) & (y < 0.857) & (z > 0.06))
+chioma = (y > 0.80) & (C0.min(1) < 95) & (C0[:, 1] > C0[:, 2] + 8) & ~((np.abs(x) < 0.056) & (y < 0.857) & (z > 0.06))
 tv.giunta(0.9055, chioma)
 # le punte brune tornano verde carice, e dietro i ciuffi troppo scuri si aprono un poco
 q = np.zeros(tv.im.shape[:2], np.float32)
@@ -53,7 +53,8 @@ velo = np.zeros(tv.im.shape[:2], np.float32)
 velo[tv.t.yy, tv.t.xx] = chioma
 velo = cv2.GaussianBlur(velo, (0, 0), 6)[tv.t.yy, tv.t.xx] * liscio(y, 0.855, 0.885)
 tv.C *= (1 + 0.28 * velo * (1 - liscio(tv.C.mean(1), 60, 105)))[:, None]
-tv.giunta(0.9055, chioma, 0.03, 48)
+for _ in range(2):
+    tv.giunta_vicina(0.9055, chioma)
 tv.C[sotto_occhio] = [58, 48, 30]
 tv.salva(usc / "bc.png")
 tv.rilievo(nn, str(usc / "n.png"), 2.0)

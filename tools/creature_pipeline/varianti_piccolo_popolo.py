@@ -1,23 +1,145 @@
 """Versioni ricavate senza crediti: dalle quattro basi nuove, altri individui con corporatura, cappello o chioma, zaino e colori diversi.
 
-La forma cambia con spostamenti morbidi dei vertici (UV e triangoli restano gli stessi, il volto non si tocca); i colori cambiano per
+La forma cambia con spostamenti morbidi dei vertici (UV e triangoli restano gli stessi); anche il volto
+cambia: naso, mento, guance, sopracciglia e forza delle rughe; i colori cambiano per
 materiale, tenendo la luce e il disegno della texture di partenza. Occhi e ali si rifanno dopo sulla nuova forma.
 
 Uso: python varianti_piccolo_popolo.py <versione> corpo.glb uscita.glb                   (forma, per ogni LOD; stampa il rapporto tra le altezze)
-     python varianti_piccolo_popolo.py <versione> corpo.glb BC_in.png BC_out.png        (colori)
+     python varianti_piccolo_popolo.py <versione> corpo.glb BC_in.png BC_out.png N_in.png N_out.png        (colori e rughe)
 Versioni: leprecauno_fiera (dal panciuto), leprecauno_cenciaio (dall'anziano), fata_uomo_autunno, fata_tonda_ninfea
 """
+import io
+import json
 import sys
 
 import cv2
 import numpy as np
-
 from pieghe import Glb
+from PIL import Image
 from texel import Texel, liscio
 
 
 def finestra(v, a, b, c, d):
     return liscio(v, a, b) * (1 - liscio(v, c, d))
+
+
+# --- volti: quote e profondità nelle stesse unità delle forme, sulla base prima di deformarla ---
+def intorno(P, c, r):
+    """Peso morbido attorno a un punto (e al suo simmetrico), con raggi diversi per asse."""
+    d = (np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1) - c) / r
+    return np.exp(-(d**2).sum(1))
+
+
+def spinge(P, c, r, passo):
+    """Sposta la zona attorno a c: passo[0] è verso l'esterno, uguale sui due lati."""
+    w = intorno(P, c, r)
+    return P + np.stack([np.sign(P[:, 0]) * passo[0] * w * liscio(np.abs(P[:, 0]), 0, 0.01), passo[1] * w, passo[2] * w], 1)
+
+
+def scala(P, c, w, s):
+    return P + (P - c) * (np.array(s) - 1) * w[:, None]
+
+
+def volto_fiera(P):
+    """Naso lungo che scende, guance scavate, mento in fuori, sopracciglia alzate."""
+    P = scala(P, [0, 0.765, 0.20], intorno(P, [0, 0.765, 0.22], [0.055, 0.045, 0.06]), [0.70, 1.0, 1.0])
+    P = spinge(P, [0, 0.755, 0.25], [0.045, 0.035, 0.05], [0, -0.016, 0.034])
+    P = spinge(P, [0.13, 0.765, 0.12], [0.05, 0.05, 0.07], [-0.020, 0, -0.006])
+    P = spinge(P, [0, 0.665, 0.20], [0.055, 0.035, 0.05], [0, -0.008, 0.024])
+    return spinge(P, [0.085, 0.850, 0.175], [0.035, 0.013, 0.04], [0.004, 0.009, 0.012])
+
+
+def volto_cenciaio(P):
+    """Naso corto e largo, guance piene, sopracciglia alte: più giovane dell'anziano."""
+    x, y, z = P.T
+    w = finestra(y, 0.672, 0.70, 0.735, 0.822) * (1 - liscio(np.abs(x), 0.026, 0.052)) * liscio(z, 0.205, 0.222)
+    P = scala(P, [0, 0.735, 0.212], w, [1.45, 0.86, 0.52])
+    P = spinge(P, [0, 0.715, 0.25], [0.035, 0.022, 0.03], [0, 0.010, 0.0])
+    P = spinge(P, [0.062, 0.752, 0.195], [0.025, 0.024, 0.03], [0.008, 0.002, 0.010])
+    return spinge(P, [0.045, 0.832, 0.235], [0.035, 0.016, 0.03], [0.002, 0.011, -0.004])
+
+
+def volto_autunno(P):
+    """Naso corto, mascella larga, orecchie aperte, sopracciglia ad arco."""
+    x, y, z = P.T
+    w = finestra(y, 0.763, 0.775, 0.805, 0.840) * (1 - liscio(np.abs(x), 0.018, 0.034)) * liscio(z, 0.082, 0.095)
+    P = scala(P, [0, 0.785, 0.088], w, [1.12, 0.92, 0.60])
+    P = spinge(P, [0, 0.777, 0.11], [0.018, 0.012, 0.02], [0, 0.005, 0.0])
+    P = scala(P, [0, 0.76, 0.05], finestra(y, 0.728, 0.746, 0.775, 0.802) * liscio(z, -0.03, 0.02), [1.17, 1.0, 1.0])
+    x, y, z = P.T.copy()
+    fuori = (np.abs(x) - 0.070).clip(0) * finestra(y, 0.79, 0.81, 0.875, 0.90) * (y < 0.90)
+    P = np.stack([x + np.sign(x) * 0.42 * fuori, y - 0.55 * fuori, z], 1)
+    return spinge(P, [0.042, 0.849, 0.09], [0.016, 0.010, 0.03], [0.002, 0.008, 0.002])
+
+
+def volto_ninfea(P):
+    """Naso piccolo e all'insù, viso più stretto, mento a punta."""
+    P = scala(P, [0, 0.780, 0.122], intorno(P, [0, 0.780, 0.15], [0.042, 0.032, 0.05]), [0.66, 0.78, 0.74])
+    P = spinge(P, [0, 0.780, 0.15], [0.022, 0.020, 0.03], [0, 0.007, 0.004])
+    y, z = P[:, 1], P[:, 2]
+    P = scala(P, [0, 0.73, 0.06], finestra(y, 0.680, 0.705, 0.755, 0.795) * liscio(z, -0.02, 0.04), [0.84, 1.0, 1.0])
+    return spinge(P, [0, 0.700, 0.13], [0.035, 0.020, 0.03], [0, -0.006, 0.012])
+
+
+def piega(P, quota, gradi, sfuma=0.12, z0=0.0):
+    """Inclina la parte sopra `quota` in avanti (gradi positivi) o indietro, con la curva distribuita lungo la schiena."""
+    a = np.radians(gradi) * liscio(P[:, 1], quota - sfuma, quota + sfuma)
+    dy, dz = P[:, 1] - quota, P[:, 2] - z0
+    return np.stack([P[:, 0], quota + dy * np.cos(a) - dz * np.sin(a), z0 + dy * np.sin(a) + dz * np.cos(a)], 1)
+
+
+# --- sagome: parti del corpo riconosciute dal colore della texture, K = colore per vertice, media = matrice dei vicini ---
+def morbido(m, media, giri=4):
+    w = m.astype(float)
+    for _ in range(giri):
+        w = 0.5 * w + 0.5 * (media @ w)
+    return w
+
+
+def sagoma_fiera(P, K, media):
+    """Baffi a manubrio con le punte in su e busto portato indietro, da imbonitore."""
+    x, y, z = P.T.copy()
+    baffi = (z > 0.09) & (np.abs(x) < 0.215) & (y > 0.650) & (y < 0.778) & (K[:, 2] / (K[:, 0] + 1) > 0.70)
+    w = morbido(baffi, media)
+    fuori = ((np.abs(x) - 0.075) / 0.11).clip(0, 1.2)
+    P = np.stack([x - np.sign(x) * 0.012 * fuori * w, y + 0.075 * fuori**2.0 * w, z + 0.012 * fuori * w], 1)
+    return P
+
+
+def sagoma_cenciaio(P, K, media):
+    """Treccia corta, barba larga, cappuccio basso (sopra ci va il cappello di paglia)."""
+    x, y, z = P.T.copy()
+    chiaro = (K.max(1) - K.min(1) < 40) & (K.mean(1) > 70) & (K[:, 2] <= K[:, 0] + 1)
+    moneta = (K[:, 0] > 120) & (K[:, 2] < 0.6 * K[:, 0]) & (np.abs(x) < 0.045) & (z > 0.13) & (y < 0.42) & (y > 0.26)
+    treccia = ((chiaro & (z > 0.115)) | moneta) & (np.abs(x) < 0.075) & (y > 0.22) & (y < 0.60)
+    w = morbido(treccia, media, 5)
+    alto = np.array([0.0, 0.600, np.median(z[treccia & (y > 0.55)])])
+    corta = alto + (P - alto) * np.array([0.85, 0.50, 0.75])
+    P = P * (1 - w[:, None]) + corta * w[:, None]
+    barba = morbido(chiaro & (z > 0.10) & (np.abs(x) < 0.12) & (y > 0.56) & (y < 0.70), media, 6)
+    P[:, 0] *= 1 + 0.32 * barba * finestra(y, 0.55, 0.60, 0.66, 0.72)
+    P[:, 2] += 0.012 * barba
+    return P
+
+
+def sagoma_autunno(P, K, media):
+    """Tunica lunga fino al ginocchio."""
+    x, y, z = P.T.copy()
+    foglia = (K[:, 1] > 0.955 * K[:, 0]) & (K[:, 2] < 0.80 * K[:, 0]) & (y > 0.33) & (y < 0.55) & (np.abs(x) < 0.15)
+    w = morbido(foglia, media, 5)
+    giu = (0.500 - y).clip(0)
+    svasa = 1 + 1.2 * giu * w
+    return np.stack([x * svasa, y - 0.95 * giu * w, z * svasa], 1)
+
+
+def sagoma_ninfea(P, K, media):
+    """Vestito lungo a campana stretta e riccioli che scendono sulle spalle."""
+    x, y, z = P.T.copy()
+    petalo = (K[:, 2] < 0.55 * K[:, 0]) & (K[:, 1] < 0.88 * K[:, 0]) & (K[:, 0] > 90) & (y > 0.12) & (y < 0.50)
+    foglia = (K[:, 1] > K[:, 0]) & (K[:, 2] < 0.70 * K[:, 0]) & (y > 0.12) & (y < 0.40) & (K.mean(1) < 110)
+    w = morbido(petalo | foglia, media, 6)
+    giu = (0.44 - y).clip(0)
+    return np.stack([x * (1 - 0.10 * w), y - 0.42 * giu * w, z * (1 - 0.06 * w)], 1)
 
 
 # --- forme: P = (x, altezza, z davanti) in altezze della creatura, origine tra i piedi ---
@@ -35,19 +157,22 @@ def forma_fiera(P):
     busto = finestra(y, 0.20, 0.32, 0.52, 0.63)
     x2 = x2 - np.sign(x) * 0.17 * np.minimum(np.abs(x), 0.17) * busto
     z2 = z2 - 0.20 * z.clip(0) * busto
-    y2 = y2 + 0.34 * np.minimum(y, 0.20)                             # gambe: si allungano sotto il ginocchio, il resto sale
+    y2 = y2 + 0.52 * np.minimum(y, 0.20)                             # gambe: si allungano sotto il ginocchio, il resto sale
     return np.stack([x2, y2, z2], 1)
 
 
 def forma_cenciaio(P):
-    """Cappuccio più lungo e dritto, gerla bassa e larga, spalle più larghe."""
+    """Cappuccio basso, gerla bassa e larga, spalle più larghe."""
     x, y, z = P.T.copy()
     gerla = 1 - liscio(z, -0.150, -0.110)
+    roba = liscio(np.abs(x), 0.070, 0.095) * liscio(y, 0.72, 0.80) * (1 - liscio(z, -0.030, -0.005))      # le scarpe che spuntano dalla gerla
+    gerla = np.maximum(gerla, roba)
     bassa = np.where(y > 0.47, 0.47 + (y - 0.47) * 0.70, y)
+    bassa = bassa - 0.7 * (bassa - 0.78).clip(0) * roba
     y2 = y * (1 - gerla) + bassa * gerla
     x2 = x * (1 + 0.16 * gerla * liscio(y, 0.44, 0.52))
     punta = (1 - gerla) * liscio(y, 0.865, 0.93) * (1 - liscio(np.abs(x), 0.13, 0.17))
-    y2 = y2 + 0.75 * (y - 0.865).clip(0) * punta
+    y2 = y2 - 0.60 * (y - 0.880).clip(0) * punta
     spalle = finestra(y, 0.42, 0.56, 0.60, 0.70) * (1 - gerla)
     x2 = x2 * (1 + 0.10 * spalle)
     y2 = y2 + 0.22 * np.minimum(y, 0.24)
@@ -95,7 +220,7 @@ def tinge(C, peso, colore, contrasto=1.0, resto=0.25):
     return C * (1 - peso[:, None]) + (np.array(colore, float) * luce + propria) * peso[:, None]
 
 
-def colori(versione, glb, bc_in, bc_out):
+def colori(versione, glb, bc_in, bc_out, n_in, n_out):
     im = cv2.imread(bc_in)[..., ::-1].astype(np.float32)
     t = Texel(glb, im.shape[0])
     b = t.mesh.bounds
@@ -122,9 +247,9 @@ def colori(versione, glb, bc_in, bc_out):
         C = tinge(C, morbida((y > 0.80) & (luce < 118) & (np.abs(R - G) < 60) & ((y > 0.86) | (z < 0.0) | (np.abs(x) > 0.16)) & (R < 135)), [70, 52, 62], resto=0.5)
         calze = (y < 0.178) & (tinta_b < np.where(y > 0.145, 0.29, 0.40)) & (media[:, 0] > 60) & (tinta_g > 0.5) & ~((x < 0) & (y < 0.105) & (z > 0.05))     # non la fibbia
         C = tinge(C, morbida(calze, chiudi=9), [92, 104, 112])
-        baffi = (z > 0.10) & (np.abs(x) < 0.21) & (y > 0.648) & (y < 0.775) & (tinta_b > 0.71)
+        baffi = (z > 0.10) & (np.abs(x) < 0.21) & (y > 0.648) & (y < 0.775) & ((tinta_b > 0.71) | ((tinta_b > 0.56) & (media[:, 0] - media[:, 2] < 34)))
         ciglia = (z > 0.05) & (np.abs(x) > 0.025) & (np.abs(x) < 0.14) & (y > 0.832) & (y < 0.882) & (tinta_b > 0.655)
-        C = tinge(C, morbida(baffi, chiudi=9), [112, 66, 38], contrasto=1.15, resto=0.3)
+        C = tinge(C, morbida(baffi, chiudi=15), [112, 66, 38], contrasto=1.15, resto=0.1)
         C = tinge(C, morbida(ciglia, chiudi=9), [84, 52, 34], resto=0.3)
     elif versione == "leprecauno_cenciaio":
         gonna = (np.abs(x) < 0.115) & (y > 0.20) & (y < 0.47) & (z < 0.13)
@@ -137,11 +262,13 @@ def colori(versione, glb, bc_in, bc_out):
         lm = media.mean(1)
         busto = (np.abs(x) < np.where(y > 0.62, 0.215, 0.175)) & (y > 0.34) & ~((np.abs(x) < 0.04) & (y > 0.70) & (z > 0))     # senza pelle: la pelle in ombra è verdastra
         verde = (tinta_b < 0.76) & (lm < 125) & ((tinta_g > 0.97) | ((lm < 78) & (tinta_g > 0.90) & busto))
+        ardesia = busto & (y > 0.60) & (lm < 95) & (tinta_b >= 0.74) & (media[:, 2] < media[:, 1] + 8)
+        verde |= ardesia | (busto & (tinta_g > 0.975) & (tinta_b < 0.84))
         testa = (y > 0.80) | ((y > 0.735) & (z < 0) & (np.abs(x) < 0.09))
-        fronte = (z > 0.045) & (np.abs(x) < 0.075) & (y < 0.857) & (y > 0.76)
+        fronte = (z > 0.045) & (np.abs(x) < 0.056) & (y < 0.857) & (y > 0.76)
         ciglia = fronte & (y > 0.836) & (np.abs(x) > 0.008) & (lm < 82)
         chioma = testa & ~fronte & (tinta_b < 0.60) & (((tinta_g > 0.93) & (lm < 125)) | ((y > 0.88) & (lm < 125)))
-        C = tinge(C, morbida(verde & ~testa & ~fronte, chiudi=11), [150, 92, 40], resto=0.45)
+        C = tinge(C, morbida(verde & ~testa & ~fronte, chiudi=19), [150, 92, 40], resto=0.45)
         C = tinge(C, morbida(chioma, chiudi=11), [128, 58, 30], resto=0.45)
         C = tinge(C, morbida(ciglia, chiudi=9), [84, 42, 26], resto=0.3)
         C = tinge(C, morbida((B > G + 8) & (y < 0.80), chiudi=7), [214, 196, 150], contrasto=0.9)
@@ -158,19 +285,54 @@ def colori(versione, glb, bc_in, bc_out):
         raise SystemExit(f"versione sconosciuta: {versione}")
     im[t.yy, t.xx] = C.clip(0, 255)
     cv2.imwrite(bc_out, t.riempi(im)[..., ::-1].astype(np.uint8))
+    # rughe: la forza del rilievo sul volto cambia con l'età
+    forza, basso, alto, dietro = RUGHE[versione]
+    n = cv2.imread(n_in).astype(np.float32)
+    k = 1 + (forza - 1) * finestra(y, basso, basso + 0.015, alto - 0.015, alto) * liscio(z, dietro, dietro + 0.03)
+    v = n[t.yy, t.xx] / 127.5 - 1
+    v[:, 1:] *= k[:, None]
+    n[t.yy, t.xx] = (v / np.linalg.norm(v, axis=1, keepdims=True).clip(1e-6) + 1) * 127.5
+    cv2.imwrite(n_out, n.clip(0, 255).astype(np.uint8))
     print("RESULT colori", versione)
 
 
+RUGHE = {                                                              # forza, quota bassa e alta, profondità da cui comincia il volto
+    "leprecauno_fiera": (1.45, 0.69, 0.875, 0.08),
+    "leprecauno_cenciaio": (0.50, 0.69, 0.875, 0.15),
+    "fata_uomo_autunno": (0.80, 0.73, 0.865, 0.03),
+    "fata_tonda_ninfea": (0.45, 0.68, 0.865, 0.03),
+}
+VOLTI = {"leprecauno_fiera": volto_fiera, "leprecauno_cenciaio": volto_cenciaio, "fata_uomo_autunno": volto_autunno, "fata_tonda_ninfea": volto_ninfea}
+SAGOME = {"leprecauno_fiera": sagoma_fiera, "leprecauno_cenciaio": sagoma_cenciaio, "fata_uomo_autunno": sagoma_autunno, "fata_tonda_ninfea": sagoma_ninfea}
+POSTURE = {"leprecauno_fiera": (0.36, -7), "leprecauno_cenciaio": (0.40, 11), "fata_uomo_autunno": (0.50, -4), "fata_tonda_ninfea": (0.40, 0)}
 FORME = {"leprecauno_fiera": forma_fiera, "leprecauno_cenciaio": forma_cenciaio, "fata_uomo_autunno": forma_autunno, "fata_tonda_ninfea": forma_ninfea}
+
+
+def colore_vertici(g):
+    """Colore della texture di base letto alle UV, medio per vertice saldato."""
+    m = g.j["materials"][g.prim["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    v = g.j["bufferViews"][g.j["images"][g.j["textures"][m]["source"]]["bufferView"]]
+    inizio = v.get("byteOffset", 0)
+    im = np.asarray(Image.open(io.BytesIO(bytes(g.bin[inizio : inizio + v["byteLength"]]))).convert("RGB").resize((1024, 1024), Image.BOX))
+    i = (np.asarray(g.uv) * 1024).astype(int).clip(0, 1023)
+    somma = np.zeros((len(g.v), 3))
+    np.add.at(somma, g.di, im[i[:, 1], i[:, 0]].astype(float))
+    return somma / np.bincount(g.di, minlength=len(g.v))[:, None]
+
+
 if __name__ == "__main__":
-    if len(sys.argv) == 5:
+    if len(sys.argv) == 7:
         colori(*sys.argv[1:])
         raise SystemExit
     versione, entra, esce = sys.argv[1:4]
     g = Glb(entra)
     H = np.ptp(g.v[:, 1])
     o = np.array([(g.v[:, 0].max() + g.v[:, 0].min()) / 2, g.v[:, 1].min(), (g.v[:, 2].max() + g.v[:, 2].min()) / 2])
-    g.v = FORME[versione]((g.v - o) / H) * H + o
-    g.v[:, 1] -= g.v[:, 1].min() - o[1]
+    P = SAGOME[versione]((g.v - o) / H, colore_vertici(g), g.media)
+    P = piega(FORME[versione](VOLTI[versione](P)), *POSTURE[versione])
+    g.v = P * H + o
+    scarto = g.v[:, 1].min() - o[1]
+    g.v[:, 1] -= scarto
+    json.dump({"origine": [o[0], o[1] - scarto, o[2]], "H": H}, open(esce + ".json", "w"))      # riferimento per gli accessori
     prima, dopo = g.distendi()
     print("RESULT rapporto", round(H / np.ptp(g.v[:, 1]), 4), "facce piegate", prima, "->", dopo, "spostati", g.salva(esce))

@@ -51,12 +51,14 @@ q = cv2.GaussianBlur(cv2.dilate(q, np.ones((15, 15))), (0, 0), 5)[tv.t.yy, tv.t.
 mascella = q
 tv.C = D * (1 - q[:, None]) + stima * q[:, None]
 print("mascella", mr, ml, np.percentile(rosso[zona], [5, 25, 75, 95]), int(buona.sum()), round(float(q.sum())))
+sorriso = liscio(np.abs(x), 0.042, 0.056) * liscio(y, 0.690, 0.712) * (1 - liscio(y, 0.750, 0.768)) * liscio(z, 0.045, 0.065)
+tv.leviga(sorriso, 0.012)
 tv.C[sotto_occhio] = [62, 60, 42]
 tv.salva(usc / "bc.png")
 tv.rilievo(nn, str(usc / "n.png"), 2.0)
 n = cv2.imread(str(usc / "n.png")).astype(np.float32)
 filo = 1 - liscio(np.abs(y - 0.912), 0.0012, 0.0030)                 # resto della giunta sul cappello
-v, q = n[tv.t.yy, tv.t.xx], np.maximum(mascella, filo * (z > -0.2))[:, None]
+v, q = n[tv.t.yy, tv.t.xx], np.maximum.reduce([mascella, filo * (z > -0.2), 0.75 * sorriso])[:, None]
 n[tv.t.yy, tv.t.xx] = v * (1 - q) + np.array([255, 128, 128]) * q
 cv2.imwrite(str(usc / "n.png"), n.astype(np.uint8))
 print("RESULT texel", len(x), "occhi", int(occhi.sum()), "copertura", round(float(tv.k.mean()), 3))

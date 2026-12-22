@@ -88,6 +88,11 @@ anche nei TOML:
 - **Ali con nervature scritte** (`blender/ali_scritte.py`, dal 22/12): forma, colore e attacco in un `ali.json`; ogni ala è un oggetto a parte.
 - **Versioni senza crediti** (`varianti_piccolo_popolo.py`, dal 22/12): da una base pagata si ricava un altro individuo spostando i vertici in modo
   morbido e ricolorando materiale per materiale. UV e triangoli non cambiano, quindi si riusano anche scheletro e pesi.
+  Cambiare solo i colori non basta (Valerio, 22/12): due versioni si devono riconoscere dalla sola sagoma. Quindi si cambiano anche volto,
+  postura, taglio di barba e vestiti, e si aggiungono accessori propri con `blender/accessori_piccolo_popolo.py` (un oggetto a parte, un atlante).
+  Controllo: ogni coppia affiancata a colori e in nero pieno, davanti e di lato.
+- **Giunte di colore tra le ciocche** (`tavola.py`, `giunta_vicina()` e `leviga()`, dal 22/12): la prima toglie il gradino ciocca per ciocca, la seconda
+  liscia un segno in una zona del volto senza toccare il resto.
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.
