@@ -27,7 +27,7 @@ Anteprima: `production/qa/evidence/environments/hollow-plains-esterni-blender-20
 - Ogni file ha una sola `MeshInstance3D`. LOD1 e LOD2 sono file separati; nella prova passano a 22 m e a 45 m.
 - La collisione sta in `<nome>/<nome>_collision.glb`: scatole semplici, porta aperta, gradini come rampa.
 - Superficie 0 `M_HP_HouseGrass` (fili d'erba, due facce), superficie 1 `M_HP_HouseKit` (tutto il resto). Le linee scure tra
-  le pietre sono nei colori dei vertici. Il contorno `assets/art/shaders/ink_outline.gdshader` non è nel GLB: va messo
+  le pietre sono nei colori dei vertici. Il contorno `assets/art/shaders/land_line.gdshader` non è nel GLB: va messo
   come `next_pass` della sola superficie 1.
 - L'ordine delle superfici non va invertito: nelle prove l'import di Godot 4.7.2 non attivava i colori dei vertici sulla prima.
 - Tutti gli edifici leggono lo stesso atlante (`hp_house_kit_albedo.png` 4K, `hp_house_kit_normal.png` 2K). I due file `.import`

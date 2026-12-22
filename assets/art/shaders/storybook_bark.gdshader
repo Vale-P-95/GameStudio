@@ -1,7 +1,8 @@
 // Bark of the trees built by tools/blender/trees/make_tree.py: painted plates, moss and earth
 // near the ground, and a thin sepia line where the trunk turns away from the eye, in place of
 // a second mesh for the outline.
-// Vertex colour: R = sway, G = openness, B = height on the trunk (0 ground, 1 at 1.2 m).
+// Vertex colour: R = sway, G = openness, B = height on the trunk (0 ground, 1 at 1.2 m),
+// A = 1 where the bark has its own width, 0 where it is stretched four times.
 shader_type spatial;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
@@ -16,6 +17,9 @@ uniform float moss_amount : hint_range(0.0, 1.0) = 0.45;
 // How far the moss climbs on the foot, as a share of the mossy height, and the size of a tuft (m).
 uniform float moss_reach : hint_range(0.0, 1.5) = 0.55;
 uniform float moss_metres = 0.6;
+// 0 = an even coat, 1 = moss only in patches of about `patch_metres`.
+uniform float moss_patches : hint_range(0.0, 1.0) = 0.0;
+uniform float patch_metres = 1.6;
 // Pale crusts scattered on the trunk.
 uniform vec3 lichen_color : source_color = vec3(0.66, 0.68, 0.55);
 uniform float lichen_amount : hint_range(0.0, 1.0) = 0.0;
@@ -55,13 +59,29 @@ float tuft_noise(vec2 p) {
 }
 
 void fragment() {
-	vec3 paint = texture(bark_tex, UV).rgb * bark_tint;
+	// On the flare the plates repeat instead of stretching: two whole numbers of them, blended.
+	float stretch = 1.0 + 3.0 * (1.0 - COLOR.a);
+	float few = floor(stretch + 0.01);
+	float more = smoothstep(0.3, 0.7, stretch - few);
+	vec2 near_x = dFdx(UV);
+	vec2 near_y = dFdy(UV);
+	vec2 low = vec2(few, 1.0);
+	vec3 paint = textureGrad(bark_tex, UV * low, near_x * low, near_y * low).rgb;
+	vec3 bump = textureGrad(bark_normal, UV * low, near_x * low, near_y * low).rgb;
+	if (more > 0.0) {
+		vec2 high = vec2(few + 1.0, 1.0);
+		paint = mix(paint, textureGrad(bark_tex, UV * high, near_x * high, near_y * high).rgb, more);
+		bump = mix(bump, textureGrad(bark_normal, UV * high, near_x * high, near_y * high).rgb, more);
+	}
+	paint *= bark_tint;
 	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
 	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
 	vec2 skin = vec2(v_world.x + v_world.z * 0.7, v_world.y * 0.8 + v_world.z * 0.35) / moss_metres;
 	float tufts = tuft_noise(skin) * 0.6 + tuft_noise(skin * 2.9 + 7.0) * 0.4;
 	float climb = 1.0 - smoothstep(-0.35, 0.40, COLOR.b - moss_reach * (0.35 + 1.3 * tufts));
 	float moss = max(smoothstep(0.35, 0.8, v_up.y + (tufts - 0.5) * 0.9) * 0.8, climb);
+	float patch_at = tuft_noise(skin * moss_metres / patch_metres + 3.0) * 0.7 + tufts * 0.3;
+	moss *= mix(1.0, smoothstep(0.46, 0.60, patch_at), moss_patches);
 	float lichen = smoothstep(0.62, 0.74, tuft_noise(skin * 0.8 + 31.0) * 0.5 + tuft_noise(skin * 4.0) * 0.5);
 	paint = mix(paint, lichen_color * (0.7 + luma), lichen * lichen_amount);
 	paint = mix(paint, moss_color * (0.5 + luma * 1.2 + tufts * 0.4), moss * moss_amount);
@@ -71,7 +91,7 @@ void fragment() {
 	float line_width = ink_width + clamp(fwidth(rim) * 1.2, 0.0, 0.35);
 	paint = mix(ink_color, paint, smoothstep(line_width * 0.55, line_width, rim));
 	ALBEDO = clamp(paint, 0.0, 1.0);
-	NORMAL_MAP = texture(bark_normal, UV).rgb;
+	NORMAL_MAP = bump;
 	NORMAL_MAP_DEPTH = normal_depth;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
