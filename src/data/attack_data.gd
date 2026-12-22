@@ -52,6 +52,9 @@ extends Resource
 @export var hit_width: float = 1.0
 ## The box is centred on Wren (spins) instead of reaching forward.
 @export var hit_centered := false
+## How many breakable parts of the same creature one swing can hurt. Above 1
+## the extra parts lose their own strength; Resolve and posture drop once.
+@export_range(1, 4) var parts_per_target: int = 1
 ## Extra seconds the button can be held at the end of the windup (0: no charge).
 @export var charge_time: float = 0.0
 ## Charge levels reached evenly across `charge_time`.

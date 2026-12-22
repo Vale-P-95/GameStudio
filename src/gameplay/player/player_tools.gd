@@ -1,5 +1,6 @@
 ## Quick-tool use for Wren (piano del moveset, mosse 28-31; I-51): the
-## committed gesture, then bait, smoke, an offering or a bandage.
+## committed gesture, then bait, smoke, an offering, a bandage, a remedy or
+## a snare.
 ##
 ## Split out of `Player`; it drives the player through `p`.
 class_name PlayerTools
@@ -8,8 +9,8 @@ extends RefCounted
 var p: Player
 ## Slot of the gesture in progress, -1 when none.
 var slot := -1
-var _heal_left := 0.0
-var _heal_rate := 0.0
+## Ink still coming back, by tool id: x = seconds left, y = per second.
+var _heals: Dictionary[StringName, Vector2] = {}
 
 
 func _init(player: Player) -> void:
@@ -25,17 +26,21 @@ func start(index: int) -> bool:
 	return true
 
 
-## Ink coming back from a bandage, per physics tick.
+## Ink coming back from bandages and remedies, per physics tick.
 func tick(delta: float) -> void:
-	if _heal_left > 0.0:
-		var step := minf(delta, _heal_left)
-		_heal_left -= step
-		p.health.heal(_heal_rate * step)
+	for id: StringName in _heals.keys():
+		var left := _heals[id]
+		var step := minf(delta, left.x)
+		p.health.heal(left.y * step)
+		left.x -= step
+		_heals[id] = left
+		if left.x <= 0.0:
+			_heals.erase(id)
 
 
-## True while a bandage is still giving Ink back.
+## True while a cure is still giving Ink back.
 func is_healing() -> bool:
-	return _heal_left > 0.0
+	return not _heals.is_empty()
 
 
 ## The committed tool gesture (I-51): slow walk, a dodge cancels it and
@@ -68,8 +73,18 @@ func _apply_tool(t: QuickToolData) -> void:
 		QuickToolData.Kind.OFFERING:
 			_offer(t)
 		QuickToolData.Kind.BANDAGE:
-			_heal_left = t.heal_time
-			_heal_rate = t.amount / maxf(t.heal_time, 0.01)
+			_start_heal(t, t.amount)
+		QuickToolData.Kind.REMEDY:
+			_start_heal(t, t.amount * p.health.max_health)
+		QuickToolData.Kind.SNARE:
+			_place_in_world(Snare.create(t), t.throw_range)
+
+
+## Spreads `ink` over the tool's heal time. A second bandage replaces the
+## first; a remedy runs beside it.
+func _start_heal(t: QuickToolData, ink: float) -> void:
+	var seconds := maxf(t.heal_time, 0.01)
+	_heals[t.id] = Vector2(seconds, ink / seconds)
 
 
 ## Lands a thrown tool ahead of Wren, or at a closer locked target.
