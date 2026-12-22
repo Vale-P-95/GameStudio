@@ -1,0 +1,27 @@
+{
+ "name": "tree_cedar_axe",
+ "recipe": "axe",
+ "seed": 1,
+ "lods": [
+  {
+   "bark_tris": 144,
+   "cut_tris": 34,
+   "bytes": 8876
+  },
+  {
+   "bark_tris": 40,
+   "cut_tris": 34,
+   "bytes": 5848
+  },
+  {
+   "bark_tris": 20,
+   "cut_tris": 34,
+   "bytes": 5248
+  }
+ ],
+ "size_m": [
+  0.11,
+  0.07,
+  1.45
+ ]
+}

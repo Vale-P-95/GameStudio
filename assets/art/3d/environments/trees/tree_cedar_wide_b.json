@@ -1,0 +1,28 @@
+{
+ "name": "tree_cedar_wide_b",
+ "recipe": "wide",
+ "seed": 9,
+ "lods": [
+  {
+   "bark_tris": 5024,
+   "leaf_tris": 8208,
+   "bytes": 546652
+  },
+  {
+   "bark_tris": 180,
+   "leaf_tris": 1696,
+   "bytes": 94452
+  },
+  {
+   "bark_tris": 72,
+   "leaf_tris": 576,
+   "bytes": 42868
+  }
+ ],
+ "size_m": [
+  10.34,
+  10.34,
+  15.0
+ ],
+ "trunk_radius_m": 0.42
+}

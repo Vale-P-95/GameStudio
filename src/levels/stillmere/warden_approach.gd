@@ -51,7 +51,8 @@ static func closeness(
 	return clampf(1.0 - outside / fade, 0.0, 1.0)
 
 
-func _process(_delta: float) -> void:
+## In step with the body of the player, so a slow frame does not skip the border.
+func _physics_process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Node3D
 	if player == null:
 		return

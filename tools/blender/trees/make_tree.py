@@ -62,6 +62,39 @@ RECIPES = {
         "limbs": 5, "masses": 10, "core": 1, "floor": -0.55, "gnarl": 0.26,
         "clump": (0.28, 0.42), "flat": 0.85, "cards": 26, "card": 0.32, "sides": 4, "skip": 2,
     },
+    # Alder of the marsh (concept 03): a winding trunk on stilt roots, bare limbs, sparse crown.
+    "alder": {
+        "atlas": "alder", "trunk": 4.0, "radius": 0.27, "crown": (3.3, 1.9, 7.4), "offset": 1.5,
+        "limbs": 8, "masses": 24, "core": 0, "floor": -0.75, "gnarl": 0.46,
+        "clump": (0.40, 0.78), "flat": 0.55, "cards": 11, "card": 0.74, "wind": 0.42,
+        "stilts": {"count": 10, "height": 1.55, "reach": (1.1, 2.5), "radius": 0.105, "forks": 5},
+    },
+    # The tall alder of concept 03: a bare winding trunk, the thin crown high over the water.
+    "alder_high": {
+        "atlas": "alder", "trunk": 7.4, "radius": 0.29, "crown": (3.3, 2.1, 10.9), "offset": 1.3,
+        "limbs": 8, "masses": 21, "core": 0, "floor": -0.85, "gnarl": 0.44,
+        "clump": (0.38, 0.72), "flat": 0.55, "cards": 10, "card": 0.74, "wind": 0.62,
+        "stilts": {"count": 12, "height": 2.3, "reach": (1.3, 2.9), "radius": 0.12, "forks": 7},
+    },
+    # Old alder that leans far over the water or the boardwalk.
+    "alder_lean": {
+        "atlas": "alder", "trunk": 3.7, "radius": 0.33, "crown": (3.7, 1.5, 6.6), "offset": 3.4,
+        "limbs": 8, "masses": 23, "core": 0, "floor": -0.8, "gnarl": 0.52,
+        "clump": (0.40, 0.78), "flat": 0.5, "cards": 11, "card": 0.76, "wind": 0.55,
+        "stilts": {"count": 11, "height": 1.8, "reach": (1.3, 3.0), "radius": 0.125, "forks": 6},
+    },
+    # Slender alder of the woods on dry ground, several storeys of small masses.
+    "alder_tall": {
+        "atlas": "alder", "trunk": 4.6, "radius": 0.25, "crown": (2.3, 3.2, 8.6), "offset": 0.7,
+        "limbs": 7, "masses": 25, "core": 1, "floor": -0.8, "gnarl": 0.34,
+        "clump": (0.62, 1.05), "flat": 0.62, "cards": 19, "card": 0.88, "wind": 0.34,
+    },
+    # Young alder shoots, from the root or around the water.
+    "alder_bush": {
+        "atlas": "alder", "trunk": 0.35, "radius": 0.05, "crown": (0.95, 0.95, 1.35), "offset": 0.12,
+        "limbs": 7, "masses": 13, "core": 0, "floor": -0.8, "gnarl": 0.26,
+        "clump": (0.30, 0.48), "flat": 0.8, "cards": 17, "card": 0.42, "sides": 5, "skip": 2,
+    },
     # Leafless thorny ball of twigs of the dry plain (concept, foreground).
     "dry": {
         "atlas": "oak", "trunk": 0.08, "radius": 0.022, "crown": (0.52, 0.40, 0.34), "offset": 0.03,
@@ -111,12 +144,22 @@ def skeleton(spec, rng):
     away = np.array([math.cos(turn), math.sin(turn), 0.0])
     dome = away * spec["offset"] + UP * middle
     fork = away * spec["offset"] * 0.42 + UP * spec["trunk"]
-    root = np.array([0, 0, -0.25])
+    stilts = spec.get("stilts")
+    root = np.array([0, 0, stilts["height"] * 0.62 if stilts else -0.25])
     trunk, radii = reach_for(rng, root, UP + away * spec["offset"] * 0.1, fork, spec["radius"],
                              spec["radius"] * 0.78, spec["gnarl"] * 0.5, 10)
     radii[0] /= 1.3
     radii[1] /= 1.06
-    branches, clumps = [{"p": trunk, "r": radii, "trunk": True}], []
+    if "wind" in spec:
+        # The trunk winds from side to side, in two planes, and ends where it should.
+        t = np.linspace(0, 1, len(trunk))
+        across, phase = np.cross(UP, away), rng.uniform(0, 6.28)
+        swing = np.sin(t * math.pi) ** 0.7 * spec["wind"]
+        trunk = (trunk + np.outer(swing * np.sin(t * 7.0 + phase), across)
+                 + np.outer(swing * 0.8 * np.sin(t * 5.6 + phase * 2), away))
+    branches, clumps = [{"p": trunk, "r": radii, "trunk": True, "aloft": bool(stilts)}], []
+    if stilts:
+        branches += stilt_roots(stilts, trunk, radii, rng)
     targets = []
     for i in range(spec["masses"]):
         level = 1 - (1 - spec["floor"]) * (i + 0.5) / spec["masses"]
@@ -173,6 +216,37 @@ def skeleton(spec, rng):
     return branches, clumps
 
 
+def stilt_roots(spec, trunk, radii, rng):
+    """Roots that leave the foot of the trunk above the water, arch out and dive into the mud;
+    some fork half way, as the soil that held them was washed out."""
+    out, foot = [], trunk[0]
+    for i in range(spec["count"]):
+        angle = math.tau * (i + rng.uniform(-0.3, 0.3)) / spec["count"]
+        way = np.array([math.cos(angle), math.sin(angle), 0.0])
+        reach = rng.uniform(*spec["reach"])
+        leave = foot + UP * rng.uniform(0.0, 0.62) * spec["height"] + way * radii[0] * 0.35
+        t = np.linspace(0, 1, 9)
+        drop = leave[2] + 0.7
+        bow = rng.uniform(0.30, 0.55)
+        side = np.cross(UP, way) * rng.uniform(-0.35, 0.35) * reach
+        far = reach * (bow * t + (1 - bow) * np.sin(t * math.pi / 2))
+        points = (leave + np.outer(far, way) + np.outer(np.sin(t * math.pi * rng.uniform(0.8, 1.6)) * 0.5, side)
+                  - np.outer(drop * t ** rng.uniform(1.25, 1.9), UP))
+        points[1:-1] += rng.normal(0, 0.035, (7, 3))
+        thick = spec["radius"] * rng.uniform(0.7, 1.35)
+        out.append({"p": points, "r": thick * (1.45 - 1.0 * t ** 0.6), "stilt": True})
+    for branch in [out[int(k)] for k in rng.choice(len(out), spec["forks"], replace=False)]:
+        points, r = branch["p"], branch["r"]
+        at = int(rng.integers(3, 5))
+        ahead = unit(points[at + 1] - points[at])
+        turn = np.cross(UP, ahead) * rng.choice([-1.0, 1.0]) * rng.uniform(0.7, 1.1)
+        end = points[at] + (ahead * np.array([1, 1, 0]) + turn) * points[at][2] * 0.7
+        end[2] = -0.7
+        fork, fr = reach_for(rng, points[at], ahead + turn * 0.6, end, r[at] * 0.72, r[at] * 0.4, 0.12, 5)
+        out.append({"p": fork, "r": fr, "stilt": True})
+    return out
+
+
 class Mesh:
     def __init__(self):
         self.v, self.n, self.uv, self.c, self.f = [], [], [], [], []
@@ -218,7 +292,7 @@ def tube(mesh, branch, sides, skip, height, crown):
             ang = math.tau * s / sides
             r = radii[i]
             if is_trunk:
-                flare = math.exp(-max(p[2], 0) / 0.30)
+                flare = 0.0 if branch.get("aloft") else math.exp(-max(p[2], 0) / 0.30)
                 lobes = 0.5 + 0.5 * math.cos(5 * ang + phase + 0.6 * math.sin(2 * ang))
                 r *= 1 + flare * (0.35 + 0.85 * lobes ** 2)
                 r *= 1 + 0.07 * math.cos(3 * ang + phase * 2 + p[2] * 1.4)
@@ -227,7 +301,8 @@ def tube(mesh, branch, sides, skip, height, crown):
             norms.append(unit(out + (d * -0.0)))
             uvs.append((s / sides * tiles, v_at / 1.6 / max(1.0, 1.0)))
             sway = min(1.0, max(0.0, p[2] / height)) ** 1.6 * (0.25 if is_trunk else 0.6)
-            open_ = 1.0 if is_trunk else 0.55
+            sway = 0.0 if branch.get("stilt") else sway
+            open_ = 1.0 if is_trunk else 0.85 if branch.get("stilt") else 0.55
             cols.append((sway, open_, min(1.0, max(0.0, p[2] / 1.2)), 1.0))
     w = sides + 1
     for i in range(len(points) - 1):

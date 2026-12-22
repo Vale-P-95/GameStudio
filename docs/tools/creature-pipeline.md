@@ -82,6 +82,13 @@ anche nei TOML:
   Lo script le riporta al tono medio dei texel vicini nello spazio 3D e tiene la grana: `python tasselli.py modello.glb BC.png uscita.png 6`.
 - **Denti, spine e ciocche** (dal 22/12): si riconoscono dalla forma, non dal colore. Le pieghe concave oltre 14 gradi separano ogni dente dal labbro;
   esempi in `assets/art/creatures/mapinguari/scripts/mapinguari_denti.py`.
+- **Attaccatura dei capelli** (`attaccatura.py`, dal 22/12): separa pelle e ciocche seguendo le pieghe della forma e ridà a ognuna il suo
+  colore. Serve quando il primo piano mostra bordi frastagliati o pezzi di pelle sulle ciocche. Esempio: anguana.
+- **Incarnato continuo** (`incarnato.py`, dal 22/12): per i volti umani, dopo `attaccatura.py`. Toglie ombre dipinte, aloni attorno alle
+  sopracciglia, chiazze alle tempie e occhiaie, e lascia intatti sopracciglia, ciglia e labbra. Si vede solo nel primo piano: guardarlo
+  a 1200 px prima di unire. Esempio: `assets/art/creatures/anguana/scripts/volto.json`.
+- **Teste montate su un corpo** (dal 22/12): se una parte è specchiata, le facce si girano verso l'esterno e le normali personalizzate si
+  tolgono, altrimenti la luce cade al contrario. Esempio in `assets/art/creatures/orochi/scripts/orochi_normali.py`.
 - **Confronto con la tavola:** render con `--fronte` e soggetto ritagliato alla stessa altezza della vista della tavola, poi i due primi piani.
 - **Resti dell'occhio dipinto** (`orlo_occhio.py`, dal 22/12): attorno alla calotta di `occhi_calotta.py` le schegge dell'occhio della base
   diventano la rima scura della palpebra. Solo per musi scuri; negli altri casi, volpe compresa, si usa `palpebre.py`. Controllare sempre
@@ -283,8 +290,15 @@ poi tre passate di Smooth. Il bind dura 50 secondi; rig_check profilo game PASS,
 che mordono in Attack, colli che si afflosciano in Yield. Verifica in Godot 4.7.2: Attack 1,20 s, Hit 0,50 s,
 Idle 3,03 s, Run 0,97 s, Walk 1,63 s, Yield 1,50 s.
 
-Limite noto: nella base i colli sono fusi a gruppi di quattro, quindi quando un collo si muove molto (Attack, Yield)
-la pelle tra due colli vicini si stira. Per un boss in primo piano conviene una base con i colli separati.
+Limite di quel giro: nella base i colli erano fusi a gruppi di quattro e la pelle fra due colli si stirava. Dal 22/12 ogni collo è una mesh a parte.
+
+**Clip a 60 fps per colli e code (22/12/2026).** `animazione/motore_colli.py` descrive ogni collo da dove va la testa, non osso per osso: la curva
+si raddrizza quando la testa si allunga e si piega a S quando si ritrae, sempre con la stessa lunghezza. `animazione/clip_orochi.py` contiene le undici clip.
+`esporta_clip.py` e `controlla_clip.py` riconoscono da soli questo scheletro dalle ossa `neck_1_*`. I limiti (strappi, pieghe, colli che si incrociano,
+pelle sotto terra) stanno in `motore_colli.LIMITS`. Prima di esportare va guardata la pelle con i colori veri: un errore di lunghezza dei colli non si
+vedeva dai numeri, solo dall'immagine.
+
+**Bocca da una base chiusa.** `assets/art/creatures/orochi/scripts/orochi_bocca.py` taglia le labbra e costruisce l'interno. Si può riusare per altri musi chiusi.
 
 ## Props ed edifici con la stessa pipeline
 
@@ -299,6 +313,33 @@ Colori fedeli al concept senza proiezione (tavole di props con una sola vista pe
 base color finche' la sagoma del render ha il colore medio del soggetto nella tavola). Esempi in
 `assets/art/3d/environments/cedar_deep/README.md`.
 
+## Animazioni a 60 fps per i quattro zampe (22/12/2026)
+
+`animazione/` sostituisce `rig_clips_quadruped.py` e `rig_clips_tired.py` per le creature nuove o rifatte. Il movimento si calcola prima in
+numpy, si controlla in pochi secondi e solo alla fine si scrive in Blender. Segue `design/art/guida-animazioni.md`. Primo uso: Hodag.
+
+| File | Cosa fa |
+| --- | --- |
+| `motore.py` | curve morbide, scheletro, zampe piantate con IK a due ossa e tallone che si alza da solo, `Settle` (testa, coda e pancia seguono in ritardo e non entrano nel terreno) |
+| `clip_quadrupede.py` | `Idle`, `Walk`, `Run`, `Hit`, `Yield`, `Roar`, `TiredIdle`, `TiredWalk` e gli attacchi `cornata`, `spazzata`, `carica` |
+| `cerca_galoppo.py` | cerca oscillazione e beccheggio del galoppo in cui le zampe arrivano a terra senza allungarsi; il risultato va in `run_body` |
+| `controlla_clip.py` | limiti: 50° in 1/60 s per osso, 0,15 m/s di scivolamento, 0,06 m di errore delle zampe, 0,05 m di corpo nel terreno |
+| `parti_rompibili.py` | stacca corna o coda come mesh a parte, con il moncone spezzato sotto (`[[parti]]` nel toml) |
+| `esporta_clip.py` | scrive le chiavi ed esporta `<id>_rigged.glb` e `<id>_tired.glb`; `--pose clip:secondi` salva una posa ferma per guardare la pelle |
+
+```bash
+cd tools/creature_pipeline/animazione
+blender -b hodag_rig.blend -P parti_rompibili.py -- --config ../examples/hodag/hodag_rig.toml --out hodag_parti.blend   # facoltativo
+blender -b hodag_parti.blend -P esporta_clip.py -- --npz hodag.npz
+python controlla_clip.py hodag.npz clip_quadrupede ../examples/hodag/hodag_rig.toml
+blender -b hodag_parti.blend -P esporta_clip.py -- --npz hodag.npz --modulo clip_quadrupede \
+  --config ../examples/hodag/hodag_rig.toml --out hodag_clip.blend --glb-out hodag_rigged.glb --tired-out hodag_tired.glb
+```
+
+**Una clip per attacco.** In `[clips.attacchi.<movimento>]` si scrivono il nome, uguale ad `AttackData.id`, e i tempi di anticipazione, colpo e
+recupero, uguali a quelli dell'attacco. `CreatureAnimator` usa quella clip se c'è, altrimenti `Attack`. `Roar` parte con il muggito.
+Le velocità naturali del passo e della corsa, stampate dai controlli, moltiplicate per la scala del modello vanno in `walk_speed` e `run_speed`.
+
 ## Clip di stanchezza (22/12/2026)
 
 `blender/rig_clips_tired.py` crea TiredIdle e TiredWalk per uno scheletro a quattro zampe (postura incrinata del
@@ -307,8 +348,8 @@ Va eseguito su ogni creatura: le rotazioni dipendono dalla posa di riposo del su
 modulo `bpy` di PyPI.
 
 ```bash
-blender -b -P tools/creature_pipeline/blender/rig_clips_tired.py -- --rigged assets/art/creatures/hodag/hodag_rigged.glb \
-  --config tools/creature_pipeline/examples/hodag/hodag_rig.toml --out assets/art/creatures/hodag/hodag_tired.glb
+blender -b -P tools/creature_pipeline/blender/rig_clips_tired.py -- --rigged assets/art/creatures/kelpie/kelpie_rigged.glb \
+  --config tools/creature_pipeline/examples/kelpie/kelpie_rig.toml --out assets/art/creatures/kelpie/kelpie_tired.glb
 ```
 
 ## Scheletro e clip del piccolo popolo (22/12/2026)

@@ -76,7 +76,7 @@ func _ready() -> void:
 		camera.look_at(_above(world, view[1]))
 		for i in 4:
 			await get_tree().process_frame
-		for ring in world.grass:
+		for ring in world.ground.grass:
 			ring.finish()
 		await get_tree().process_frame
 		var draws := RenderingServer.get_rendering_info(
@@ -85,7 +85,7 @@ func _ready() -> void:
 		var tris := RenderingServer.get_rendering_info(
 			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
 		)
-		for ring in world.grass:
+		for ring in world.ground.grass:
 			print("%s: %d cells, %d patches" % [ring.name, ring.cell_count(), ring.patch_count()])
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
 		print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
