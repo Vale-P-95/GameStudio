@@ -45,7 +45,7 @@ Un lago basso e nebbioso dove tutti hanno paura di un drago che nessuno ha mai v
 
 ### 1.4 Flusso e ritmo (60-90 minuti)
 
-Il livello è un **hub con tre raggi e un anello**: il villaggio (The Landing) è la base, ogni caccia parte da lì e ci ritorna. Il tempo **scorre** (D-055, supera la D-032): un giorno intero dura 24 minuti reali, con alba, tramonto, luna e stelle. La storia resta in controllo: ogni scena porta l'orologio all'ora del suo preset, la sosta di lettura fa avanzare al preset seguente e il tempo atmosferico (coperto, Sink) ferma l'orologio.
+Il livello è un **hub con tre raggi e un anello**: il villaggio (The Landing) è la base, ogni caccia parte da lì e ci ritorna. Il tempo **scorre** (D-056, supera la D-032): un giorno intero dura 24 minuti reali, con alba, tramonto, luna e stelle. La storia resta in controllo: ogni scena porta l'orologio all'ora del suo preset, la sosta di lettura fa avanzare al preset seguente e il tempo atmosferico (coperto, Sink) ferma l'orologio.
 
 | # | Momento (script) | Luogo | Preset luce | Min | Ritmo | Intensità 0-1 |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -66,7 +66,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-029 | 20/12/2026 | Tarantasio si può attirare in acque basse con due paratie di drenaggio (opzione B): abbassano l'acqua dell'arena di 0,4 m e allargano le thin flats | [Stillmere](../design/levels/stillmere/stillmere-level-design.md) §4.3 | Approvata |
 | D-030 | 20/12/2026 | La secondaria S-AQ3 "Latte e segreti" entra nel vertical slice | Stillmere §3.6 | Approvata |
 | D-031 | 20/12/2026 | La trappola per l'hodag (seconda soluzione di M-01) entra nel vertical slice | Stillmere §4.1 | Approvata |
-| D-032 | 20/12/2026 | Il tempo è scritto per scena (preset di luce fissi), non un ciclo giorno-notte | Stillmere §1.4 | Superata da D-055 |
+| D-032 | 20/12/2026 | Il tempo è scritto per scena (preset di luce fissi), non un ciclo giorno-notte | Stillmere §1.4 | Superata da D-056 |
 | D-039 | 20/12/2026 | Luoghi raggiungibili solo con la conoscenza giusta (un appunto, non un livello) e mappa che mostra solo ciò di cui si ha un appunto | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-03, I-15 | Approvata |
 
 ### Arte
@@ -85,7 +85,8 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-052 | 21/12/2026 | Stile dell'interfaccia dalle tavole Higgsfield: mirino a stella di pennini (proposta 3), barra della vita minima a tre tratti con goccia di Flusso (6), strumenti rapidi su ruota a pennini (4), mappa del quaderno come libro pop-up (3), minimappa a schermo tonda come la 2 ma con lo stile a pagina strappata e schizzo a matita della 3. Corsa di Wren abbassata a 6 m/s per le nuove clip | tavole in `assets/art/concept/ui/` (21/12/2026), PR 256, scelte di Valerio nel thread delle animazioni di Wren | Approvata |
 | D-053 | 21/12/2026 | Acqua, cielo e nuvole con shader nostri: cielo dipinto con nuvole a tre toni dai preset di luce, acqua con depth fade e sonda riflessi calcolata una volta, nebbia a carte e raggi di luce additivi a Cedar Deep. Niente nuvole volumetriche, SSR, riflessi planari o addon Sky3D | [Bibbia visiva di Stillmere](../design/art/stillmere-bibbia-visiva.md) §7, `src/levels/atmosphere/` | Approvata |
 | D-054 | 21/12/2026 | Jolt Physics, Terrain3D ed Effekseer si usano solo se non vanno in conflitto con quello che c'è già. Applicata così: fisica Jolt integrata in Godot (non l'estensione), Terrain3D resta alla 1.1.0 già installata, Effekseer non installato per ora | messaggio di Valerio, [ADR 0004](decisions/0004-fisica-jolt-effetti.md) | Approvata |
-| D-055 | 22/12/2026 | Giorno e notte nelle terre, con alba, tramonto, luna e stelle (orologio di 24 minuti reali per un giorno); le scene della storia portano l'orologio alla loro ora e il tempo atmosferico (coperto, temporale, Sink) lo ferma. Vento unico per foglie, contorni, acqua e nuvole; onde sul lago, barche che galleggiano, spinta di Archimede per i corpi. **Supera la D-032** (luce fissa per scena) | [Bibbia visiva di Stillmere](../design/art/stillmere-bibbia-visiva.md) §7, `src/levels/atmosphere/` | Approvata (richiesta di Valerio) |
+| D-055 | 22/12/2026 | Creature di contorno approvate, senza livelli (D-022 resta): animali veri, quattro nidiate del mito (alcune sorgenti ne danno più d'una) e piccolo popolo con il leprecauno commerciante, pagato nelle stesse monete. La spesa in crediti si approva a parte | scelta di Valerio sulla scheda di decisione, [creature-di-contorno.md](../design/mechanics/creature-di-contorno.md) | Approvata |
+| D-056 | 22/12/2026 | Giorno e notte nelle terre, con alba, tramonto, luna e stelle (orologio di 24 minuti reali per un giorno); le scene della storia portano l'orologio alla loro ora e il tempo atmosferico (coperto, temporale, Sink) lo ferma. Vento unico per foglie, contorni, acqua e nuvole; onde sul lago, barche che galleggiano, spinta di Archimede per i corpi. **Supera la D-032** (luce fissa per scena) | [Bibbia visiva di Stillmere](../design/art/stillmere-bibbia-visiva.md) §7, `src/levels/atmosphere/` | Approvata (richiesta di Valerio) |
 
 ### Regole (risposte di Valerio, 20/12/2026, "Ok per tutto")
 
@@ -95,6 +96,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | --- | --- | --- | --- | --- |
 | D-033 | 20/12/2026 | Il merge autonomo non vale per le PR che fissano scelte di canone senza una decisione di Valerio. Nota all'ADR 0002 sul crafting. Prima di lavorare ogni sessione controlla le PR aperte | Domande 5-8, COORDINATION.md §4 e §8 | Approvata |
 | D-034 | 20/12/2026 | `.github/CODEOWNERS` assegna a `@Vale-P-95`; resta solo il modello di PR italiano; si cancellano i branch `claude/*` già uniti | Domande 6-8 | Approvata, applicata |
+| D-055 | 22/12/2026 | Case, castelli, mobili e oggetti semplici si costruiscono in Blender, anche via script, senza crediti; Hunyuan solo per creature, personaggi, volti e forme organiche uniche. Restano concept Higgsfield, texture 4K, contorno seppia sottile e confronto con il concept prima di unire | scelta di Valerio sulla scheda "Sì, Hunyuan solo per creature"; [3d-blender-senza-crediti.md](tools/3d-blender-senza-crediti.md) §4 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

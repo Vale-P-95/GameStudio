@@ -6,7 +6,7 @@
   "mist": {"count": 40, "size": [34, 7], "color": "#C9D4CF", "opacity": 0.45, "seed": 7}
  },
  "day_cycle": {
-  "source": "richiesta di Valerio del 22/12/2026: giorno e notte con alba e tramonto (D-055). Ore dei preset della bibbia visiva; il tempo atmosferico (overcast, tarantasio) ferma l'orologio",
+  "source": "richiesta di Valerio del 22/12/2026: giorno e notte con alba e tramonto (D-056). Ore dei preset della bibbia visiva; il tempo atmosferico (overcast, tarantasio) ferma l'orologio",
   "keys": [
    {"hour": 0.0,  "preset": "night", "sky_top": "#18213F", "sky_horizon": "#3A4670", "cloud_coverage": 0.3},
    {"hour": 4.8,  "preset": "night", "sky_top": "#222B4E", "sky_horizon": "#56577E", "cloud_coverage": 0.35},
