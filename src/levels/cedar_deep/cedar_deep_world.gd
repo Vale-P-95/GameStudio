@@ -79,6 +79,8 @@ const AUDIO_DIR := "res://audio/"
 const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
+const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
+const CUTTERS_BED := "ambience/amb_cutters_village_01.ogg"
 const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
 
 var objects: ObjectPlacer
@@ -163,6 +165,8 @@ func _build_level_content() -> void:
 	_build_great_cedars()
 	if show_poi_labels:
 		_build_cedar_placeholders()
+	var camp := layout.poi_position("C06a") + Vector3.UP * 3.0
+	_add_spot(self, "CuttersVillage", load(AUDIO_DIR + CUTTERS_BED), camp, 55.0)
 
 
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
@@ -217,6 +221,11 @@ func _build_river() -> void:
 	river.name = "River"
 	river.setup(layout.data["river"]["pts"], RIVER_WIDTH, height_at, RIVER_LOOK)
 	add_child(river)
+	var gorge: AudioStream = load(AUDIO_DIR + GORGE_BED)
+	var points: Array = layout.data["river"]["pts"]
+	for i in range(1, points.size() - 1):
+		var at := _ground(float(points[i][0]), float(points[i][1]))
+		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
 
 
 func _build_timber_yard() -> void:

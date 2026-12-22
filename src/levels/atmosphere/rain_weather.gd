@@ -11,9 +11,20 @@ const DROPS := 3000
 ## Half size of the box of rain around the camera (m).
 const REACH := 18.0
 const FALL_SPEED := 17.0
+const BED := "res://audio/ambience/amb_forest_rain_01.ogg"
+const THUNDER := "res://audio/sfx/sfx_thunder_far_%02d.wav"
+## Level of the rain bed at full storm (dB).
+const BED_DB := -3.0
+## Above this amount the storm also thunders, after a pause in this range (s).
+const THUNDER_FROM := 0.5
+const THUNDER_PAUSE := Vector2(14.0, 40.0)
 
 var _drops: GPUParticles3D
 var _wet: MeshInstance3D
+var _bed := AudioStreamPlayer.new()
+var _thunder := AudioStreamPlayer.new()
+var _amount := 0.0
+var _until_thunder := THUNDER_PAUSE.x
 
 
 func _init() -> void:
@@ -22,10 +33,12 @@ func _init() -> void:
 	add_child(_drops)
 	_wet = _make_wet_pass()
 	add_child(_wet)
+	_add_sounds()
 	set_amount(0.0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_storm(delta)
 	var camera := get_viewport().get_camera_3d()
 	if camera != null:
 		_drops.global_position = camera.global_position + Vector3.UP * 9.0
@@ -39,6 +52,44 @@ func set_amount(amount: float) -> void:
 	_drops.emitting = raining
 	_drops.amount_ratio = clampf(amount, 0.0, 1.0)
 	(_wet.material_override as ShaderMaterial).set_shader_parameter("wetness", amount)
+	_amount = amount
+	_bed.volume_db = BED_DB + linear_to_db(clampf(amount, 0.01, 1.0))
+	if not is_inside_tree():
+		return
+	if raining and not _bed.playing:
+		_bed.play()
+	elif not raining:
+		_bed.stop()
+
+
+func _ready() -> void:
+	if _amount > 0.01:
+		_bed.play()
+
+
+func _add_sounds() -> void:
+	var bed: AudioStreamOggVorbis = load(BED)
+	bed.loop = true
+	_bed.name = "Bed"
+	_bed.stream = bed
+	_bed.bus = &"Ambience"
+	add_child(_bed)
+	var rolls := AudioStreamRandomizer.new()
+	for take in 3:
+		rolls.add_stream(-1, load(THUNDER % (take + 1)))
+	_thunder.name = "Thunder"
+	_thunder.stream = rolls
+	_thunder.bus = &"Ambience"
+	add_child(_thunder)
+
+
+func _storm(delta: float) -> void:
+	if _amount < THUNDER_FROM or _thunder.playing:
+		return
+	_until_thunder -= delta
+	if _until_thunder <= 0.0:
+		_until_thunder = randf_range(THUNDER_PAUSE.x, THUNDER_PAUSE.y)
+		_thunder.play()
 
 
 static func _make_drops() -> GPUParticles3D:
