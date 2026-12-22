@@ -67,3 +67,20 @@ metri e porta la memoria video di un livello da circa 134 a 537 MB). Da applicar
 - **Quadratini da vicino**: vengono dalla fusione tra strati dell'auto shader, che lavora a celle di 1 m;
   `blend_sharpness` basso non basta. Strade possibili: dipingere la mappa di controllo con pennellate più morbide,
   o aumentare l'influenza dell'altezza nella fusione (canale alfa dell'albedo). Da decidere con i livelli.
+
+## Villaggio di Hollow Plains (ondata 1, 22 dicembre)
+
+File `surface_hp_<nome>_{albedo,normal}.png` in `assets/art/environments/materials/surfaces/`. La scala è il lato coperto da una texture intera: UV = metri / scala.
+
+| Nome | Lato (m) | Pixel | Uso |
+| --- | --- | --- | --- |
+| `hp_fieldstone` | 4 | 4096 | muri, basi, camini |
+| `hp_plaster` | 4 | 4096 | intonaco a calce |
+| `hp_planks` | 4 | 4096 | imposte, steccati, carri (assi verticali) |
+| `hp_timber` | 2 | 4096 | travi e pali (vena orizzontale: ruotare le UV sui pali) |
+| `hp_turfroof` | 4 | 4096 | falde del tetto |
+| `hp_thatch` | 2 | 4096 | colmo e covoni |
+| `hp_door` | 1 | 2048 | una porta intera, non si ripete |
+| `hp_trim` | 2 (in orizzontale) | 2048 | trim sheet |
+
+Il trim sheet ha sei fasce alte uguali, dall'alto: bordo di zolle, trave, conci d'angolo, architrave, colmo di paglia, davanzale. Ogni fascia si ripete in orizzontale (V della fascia `i`, da 0: da `1-(i+1)/6` a `1-i/6`).
