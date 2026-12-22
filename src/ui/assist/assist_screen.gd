@@ -83,6 +83,7 @@ func _build() -> HSlider:
 	done.custom_minimum_size = Vector2(120, 40)
 	done.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	done.pressed.connect(close)
+	UiSounds.click(done)
 	column.add_child(done)
 	return first
 

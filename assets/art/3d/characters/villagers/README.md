@@ -1,0 +1,47 @@
+# Paesani, modelli 3D per il gioco
+
+Otto figure ricavate in Blender, senza altri crediti, dalle tre basi approvate da Valerio il 22/12/2026 (Pim, un uomo, una donna: `design/art/proposta-modelli-paesani.md`).
+
+| Figura | Base | Altezza | Passo che non scivola | Segni distintivi |
+| --- | --- | --- | --- | --- |
+| `pim` | Pim | 1,34 m | 0,58 m/s | testa grande, scalzo, galleggiante alla cintura |
+| `boatman` | uomo | 1,72 m | 0,93 m/s | remo, corda a tracolla, barba corta |
+| `woodcutter` | uomo | 1,85 m | 1,05 m/s | barba rossa lunga, berretto, grembiule di cuoio, ascia |
+| `herder` | uomo | 1,78 m | 1,02 m/s | curvo, mantella di vello, cappello largo, bastone |
+| `reed_cutter` | uomo | 1,81 m | 1,05 m/s | giovane, cappello a cono, fascio di canne |
+| `rack_woman` | donna | 1,76 m | 1,09 m/s | crocchia grigia, grembiule, cesta di pesce |
+| `net_mender` | donna | 1,59 m | 0,97 m/s | giovane, fazzoletto giallo, scialle rosso |
+| `basket_elder` | donna | 1,48 m | 0,91 m/s | curva, capelli bianchi, gerla, bastone |
+
+## Come si usano
+
+```gdscript
+var pim := Villager.create(&"pim")            # riposo della figura (Idle, Idle_Staff, ...)
+add_child(pim)
+pim.play(&"Idle_Talking")
+pim.play(&"Walk")                             # il nodo va mosso a pim.walk_speed()
+pim.sit(Vector3(0.4, 0.45, 0.72), Vector3.FORWARD, &"Sitting_Idle")   # centro della seduta, direzione dello sguardo
+```
+
+Va usata la classe `Villager` (`src/gameplay/villagers/villager.gd`), non il `.glb` da solo: i modelli non contengono né texture né animazioni, che sono in comune. I dati per figura stanno in `src/resources/villagers/villagers.json`. Le figure guardano verso +Z. Godot toglie `_Loop` dai nomi delle clip: `Walk_Loop` diventa `Walk` e si ripete.
+
+## Cosa c'è nei file
+
+- `<figura>/<figura>.glb`: `Body_LOD0` (36-82 mila triangoli), `Body_LOD1` (15 mila), `Body_LOD2` (4,5 mila) e, se c'è, `Tool` (remo, ascia, bastone, cesta), visibile solo nelle clip che lo tengono in mano. Cambio a 14 e 32 m.
+- Colore: testa 4K, corpo 2K, accessori 2K. Rilievo in comune in `shared/`, uno per base; `net_mender` e `reed_cutter` hanno il proprio per il volto più giovane.
+- `villager_anims.glb`: 30 clip per lo scheletro a 53 ossa del manichino UAL (CC0, `../mannequin/`), usate da tutte le figure. Solo il bacino si sposta, scalato con `motion_scale` sulla lunghezza delle gambe.
+- Contorno: `ink_outline.gdshader`, seppia `#4a3021`, sul volto un terzo dello spessore del corpo.
+
+## Come si rifanno
+
+Le basi grezze, le tavole e le viste stanno fuori dal repo, in `/mnt/project-files/paesani/`. Gli script (`scripts/`, Python 3.13 con `bpy==5.3.1`, OpenCV e SciPy) lavorano in una cartella fissata da `W` in `paes.py`. Ordine:
+
+`source_tex` → `base1` → `fill` → `base2` → `corpo` → `zone` → `scheletro` → `materia` → `figure.py <figura>` → `esporta.py <figura>` ed `esporta.py anim`, poi `esporta.py` senza argomenti per il JSON.
+
+`piedi.py` misura lo scivolamento dei piedi, `tavola.py` fa il confronto con le tavole. Le riprese in Godot: `tools/godot/capture_villagers.gd` (modi `row`, `bodies`, `faces`, `walk`, `table`, `portraits`, `far`).
+
+## Limiti noti
+
+- `blender-asset-qa` segnala ancora facce sovrapposte tra ciocche, vello e stoffa a strati, poche facce UV ad area nulla e, su Pim, bordi con verso discorde nelle cuciture nascoste. Nelle riprese in Godot non si vedono difetti.
+- `Fixing_Kneeling` fa entrare le mani nella gonna: da non usare per le tre donne. Il pastore seduto sfiora le cosce con le mani.
+- I vestiti seguono le ossa: niente simulazione della stoffa.

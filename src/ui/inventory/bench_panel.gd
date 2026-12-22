@@ -53,6 +53,7 @@ func close() -> void:
 func make(id: StringName) -> bool:
 	var made := _stores.craft_consumable(_catalog.get_consumable(id))
 	_refresh()
+	UiSounds.play(self, "ui_confirm" if made else "ui_error")
 	return made
 
 
@@ -107,11 +108,13 @@ func _build() -> void:
 	for slot in QuickToolBelt.SLOTS:
 		var button := _button()
 		button.pressed.connect(cycle_slot.bind(slot))
+		UiSounds.click(button)
 		list.add_child(button)
 		_slot_buttons.append(button)
 	_close = _button()
 	_close.text = tr("UI.BENCH.CLOSE")
 	_close.pressed.connect(close)
+	UiSounds.click(_close)
 	list.add_child(_close)
 
 

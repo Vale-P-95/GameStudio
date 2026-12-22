@@ -51,3 +51,54 @@ Ricerca per parole chiave con l'API di GitHub (repository aggiornati dopo marzo 
 | Footsteps: MIT, 2.5.0 | confermato | [Asset Library](https://godotengine.org/asset-library/asset/4122) | |
 | Licenze e date degli altri | confermato | API di ricerca di GitHub | Metadati del repository |
 | UAL2: file, licenza, clip, misure | confermato | File scaricato e prova sul PC di Valerio | Misure della prova, non ripetute |
+
+---
+
+# Secondo giro: cielo, acqua, vento, foschia, fluidità e skill (22/12/2026)
+
+Richiesta di Valerio. **Solo lettura:** non ho installato, eseguito né misurato niente. Ho letto pagine web, documentazione, metadati di GitHub e il nostro codice.
+
+## Cielo, acqua, vento e foschia (per "Curare cielo, luce, acqua e vento")
+
+Base di partenza: cielo, acqua e vento sono già shader nostri (`assets/art/shaders/`). Le [ultime catture](../../production/qa/evidence/atmosfera-4/README.md) dicono cosa stona: nuvole assenti o lisce, riflessi deboli, nebbia a chiazze.
+
+| Proposta | Cosa risolve | Licenza e compatibilità | Cosa ho letto |
+|---|---|---|---|
+| **Nuvole a pennellata dentro `storybook_sky`**: texture di rumore dipinta con pennellate oblique e deformazione lenta lungo il vento, poi ritaratura della copertura a mezzogiorno | Nuvole che a Hollow Plains non si leggono | Nostro codice, nessuna dipendenza | Lo shader attuale |
+| [gdquest-demos/godot-4-stylized-sky](https://github.com/gdquest-demos/godot-4-stylized-sky), solo come riferimento | Come animare nuvole stilizzate | Codice MIT; **texture e modelli CC BY-NC-SA 4.0: non copiarli** (vietano l'uso commerciale). Godot 4 | README e LICENSE |
+| [Stylized Sky di Gotibo](https://godotshaders.com/shader/stylized-sky) | Nuvole con volume | MIT, Godot 4. Usa raymarching: più caro del nostro, sconsigliato | Pagina dello shader |
+| **Riflesso planare solo sul lago**, a risoluzione ridotta e con maschera di culling: [KipJM/smart_planar_reflector](https://github.com/KipJM/smart_planar_reflector) | Torre e case che non si specchiano (il riflesso a schermo vede solo ciò che è in inquadratura) | **Licenza da controllare:** GitHub e scheda dicono MIT, il fondo della [scheda](https://godotassetlibrary.com/asset/shUkrr/smart-planar-reflector) dice AGPLv3. Dichiara Godot 4.0; non provato su 4.7.2. Disegna la scena una seconda volta: costo da misurare (oggi l'acqua prende 2,8 ms) | Scheda e metadati |
+| **Vento anche per foschia, foglie che cadono e fumo** | `storybook_mist`, `vfx_leaf`, `vfx_fog_card` e `hearth_smoke` non leggono il vento comune `wind_field` | Nostro codice | Ricerca nel codice |
+| **Nebbia in quota integrata** (`fog_height`, `fog_height_density` dell'Environment) al posto di parte delle card | Chiazze staccate dal terreno a Cedar Deep | Funzione di Godot; in `src/` non è usata ([Environment](https://docs.godotengine.org/en/4.7/classes/class_environment.html)). Effetto da provare | Ricerca nel codice |
+
+## Fluidità (per "Migliorare grafica di alberi e terreni")
+
+Il valore di 16-26 ms a Cedar Deep mi è stato riferito; non l'ho misurato e non l'ho trovato nei documenti. Le catture dell'atmosfera danno 10-11 ms su due viste, quindi il resto va cercato con il Visual Profiler di Godot prima di cambiare qualcosa.
+
+Per gli scatti al primo effetto, dalla [documentazione di Godot](https://github.com/godotengine/godot-docs/blob/f2605221a4dac1b7dad3a6c363f192418552f4b6/tutorials/performance/pipeline_compilations.rst) (testo letto nella versione 4.4):
+
+1. **Effetti creati al momento** (`GPUParticles3D.new()` in `combat_feedback.gd`, `hearth_fire.gd`, `interior_room.gd`, `rain_weather.gd`) possono scattare la prima volta. Rimedio: istanziarne una copia nascosta durante il caricamento. Non ho trovato nel codice un riscaldamento di questo tipo.
+2. **Gli interni accendono la SSAO** (`interior_room.gd`), che è tra le funzioni che fanno compilare nuove pipeline se compaiono a gioco avviato. Anche `ReflectionProbe` e il cambio di MSAA lo sono: vanno presenti già nel primo caricamento.
+3. **Controllo:** nel debugger guardare i contatori `Surface` e `Draw` mentre si entra in una casa e al primo colpo.
+4. **Shader Baker** quando ci sarà un preset di esportazione.
+
+[gamespice-platform/profiler](https://github.com/gamespice-platform/profiler) (MIT, 3 stelle) registra gli scatti e può girare senza finestra. È molto poco usato: prima basta il profiler di Godot.
+
+## Skill per Claude
+
+Niente da aggiungere adesso. GodotPrompter è [già valutato](../third-party/claude-plugins.md) e le skill utili sono copiate (ora dichiara di aver controllato gli esempi su 4.7.2). Le skill Blender di EL4CTEO sono installate; [arjun988/blender-skills](https://github.com/arjun988/blender-skills) (MIT) copre gli stessi temi. [effekseer-vfx-skill](https://github.com/kanaworksai-hue/effekseer-vfx-skill) (MIT) serve solo se si adotta Effekseer, oggi non installato (D-054).
+
+## Limiti del secondo giro
+
+Ricerca per parole chiave; non ho letto il codice dei progetti citati. Le date e le stelle vengono dall'API di ricerca di GitHub del 22/12/2026.
+
+## Verifica delle fonti del secondo giro (22/12/2026)
+
+| Affermazione | Esito | Fonte (titolo e indirizzo) | Nota o correzione |
+| --- | --- | --- | --- |
+| Cielo GDQuest: codice MIT, grafica CC BY-NC-SA 4.0 | confermato | [LICENSE](https://github.com/gdquest-demos/godot-4-stylized-sky/blob/main/LICENSE) | |
+| Stylized Sky: MIT, raymarching | confermato | [godotshaders](https://godotshaders.com/shader/stylized-sky) | |
+| Riflettore planare: MIT | variante | [scheda](https://godotassetlibrary.com/asset/shUkrr/smart-planar-reflector), API di GitHub | La scheda cita anche AGPLv3: non usarlo finché non è chiarito |
+| SSAO, ReflectionProbe, MSAA ed effetti istanziati tardi possono causare scatti | confermato | [sorgente della documentazione](https://github.com/godotengine/godot-docs/blob/f2605221a4dac1b7dad3a6c363f192418552f4b6/tutorials/performance/pipeline_compilations.rst) | Testo 4.4; la pagina 4.7 non si è caricata |
+| Profiler GameSpice: MIT | confermato | API di ricerca di GitHub | Funzioni dalla sola descrizione |
+

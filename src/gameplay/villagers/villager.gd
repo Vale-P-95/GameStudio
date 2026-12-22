@@ -1,0 +1,161 @@
+## A villager of the lands: one of the eight figures, dressed, animated and
+## ready to be placed in a level.
+##
+## Pick the figure in the inspector (or use `create`), then drive it with
+## `play`. All figures share one animation library, made for the mannequin
+## skeleton: only the hips move in space, scaled to each figure's legs, so the
+## feet do not slide. Move the node at `walk_speed` while a walk plays.
+## Numbers come from villagers.json, written by the export of the models
+## (assets/art/3d/characters/villagers/README.md).
+class_name Villager
+extends Node3D
+
+const DATA_PATH := "res://src/resources/villagers/villagers.json"
+const MODELS := "res://assets/art/3d/characters/villagers/"
+const OUTLINE_SHADER := preload("res://assets/art/shaders/ink_outline.gdshader")
+## Order of the surfaces' materials in the models.
+const PARTS: Array[StringName] = [&"head", &"body", &"extra"]
+
+static var _file: Dictionary = {}
+static var _clips: AnimationLibrary
+static var _materials: Dictionary[String, StandardMaterial3D] = {}
+
+## Which villager this is: a key of villagers.json.
+@export var figure: StringName = &"pim"
+## Clip played when the villager enters the scene; empty for the figure's own.
+@export var start_clip: StringName = &""
+
+## The model, its skeleton and its player; ready after `_ready`.
+var model: Node3D
+var skeleton: Skeleton3D
+var animator: AnimationPlayer
+
+var _data: Dictionary = {}
+var _settings: Dictionary = {}
+
+
+## A villager by name, to add to a level from code.
+static func create(who: StringName, clip: StringName = &"") -> Villager:
+	var villager := Villager.new()
+	villager.name = String(who).to_pascal_case()
+	villager.figure = who
+	villager.start_clip = clip
+	return villager
+
+
+## Names of all the figures.
+static func figures() -> PackedStringArray:
+	return PackedStringArray((_read()["figures"] as Dictionary).keys())
+
+
+func _ready() -> void:
+	var file := _read()
+	_settings = file["settings"]
+	assert(file["figures"].has(String(figure)), "Unknown villager: %s" % figure)
+	_data = file["figures"][String(figure)]
+	var path := "%s%s/%s.glb" % [MODELS, figure, figure]
+	model = (load(path) as PackedScene).instantiate() as Node3D
+	model.name = "Model"
+	add_child(model)
+	skeleton = model.find_children("*", "Skeleton3D", true, false)[0]
+	skeleton.motion_scale = _data["motion_scale"]
+	_dress()
+	animator = AnimationPlayer.new()
+	animator.name = "AnimationPlayer"
+	model.add_child(animator)
+	animator.add_animation_library(&"", _library())
+	animator.playback_default_blend_time = _settings["blend_time"]
+	play(start_clip if start_clip != &"" else StringName(_data["idle"]))
+
+
+## Plays a clip of the shared library and shows the tool only when that clip
+## holds it. False when the clip does not exist.
+func play(clip: StringName, speed: float = 1.0) -> bool:
+	if not animator.has_animation(clip):
+		return false
+	animator.play(clip, -1.0, speed)
+	var tool := model.find_child("Tool", true, false) as Node3D
+	if tool != null:
+		tool.visible = String(clip) in _data["tool_clips"]
+	return true
+
+
+## Ground speed, in m/s, at which the walk clips do not slide.
+func walk_speed() -> float:
+	return _data["walk_speed"]
+
+
+## Sits on a seat: `top` is the middle of the seat's surface, `facing` the way
+## the villager looks. The feet reach the ground when the seat is as high as
+## `seat_height`.
+func sit(top: Vector3, facing: Vector3, clip: StringName = &"Sitting_Idle") -> void:
+	var forward := Vector3(facing.x, 0.0, facing.z).normalized()
+	global_basis = Basis.looking_at(-forward)
+	global_position = top + forward * float(_data["seat_back"])
+	global_position.y = top.y - seat_height()
+	play(clip)
+
+
+## Height of a seat, in metres, that keeps both feet on the ground.
+func seat_height() -> float:
+	return _data["seat_height"]
+
+
+## Materials, distance versions and outline on the meshes of the model.
+func _dress() -> void:
+	var ranges: Array = _settings["lod_distances"]
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		for surface in mesh.mesh.get_surface_count():
+			var part := StringName(mesh.mesh.surface_get_material(surface).resource_name)
+			mesh.set_surface_override_material(surface, _material(part))
+		if mesh.name.begins_with("Body_LOD"):
+			var level := int(String(mesh.name).right(1))
+			mesh.visibility_range_begin = ranges[level]
+			mesh.visibility_range_end = ranges[level + 1]
+		else:
+			mesh.visibility_range_end = ranges[1]
+
+
+## The figure's own colours over the relief shared by the figures of its base.
+func _material(part: StringName) -> StandardMaterial3D:
+	var key := "%s_%s" % [figure, part]
+	if _materials.has(key):
+		return _materials[key]
+	var material := StandardMaterial3D.new()
+	material.resource_name = key
+	material.albedo_texture = load("%s%s/%s.jpg" % [MODELS, figure, key])
+	material.roughness = _settings["roughness"]
+	material.metallic_specular = _settings["specular"]
+	if part != &"extra":
+		material.normal_enabled = true
+		var relief := "%sshared/%s_%s_normal.png" % [MODELS, _data["base"], part]
+		if part == &"head" and _data["own_head_normal"]:
+			relief = "%s%s/%s_normal.png" % [MODELS, figure, key]
+		material.normal_texture = load(relief)
+	var ink := ShaderMaterial.new()
+	ink.shader = OUTLINE_SHADER
+	var line: Dictionary = _settings["outline"]
+	var thin: float = line["head_factor"] if part == &"head" else 1.0
+	ink.set_shader_parameter(&"ink", Color(String(line["color"])))
+	ink.set_shader_parameter(&"width", float(line["width"]) * thin)
+	ink.set_shader_parameter(&"distance_gain", float(line["distance_gain"]) * thin)
+	ink.set_shader_parameter(&"max_width", float(line["max_width"]) * thin)
+	material.next_pass = ink
+	_materials[key] = material
+	return material
+
+
+static func _library() -> AnimationLibrary:
+	if _clips == null:
+		var scene := (load(MODELS + "villager_anims.glb") as PackedScene).instantiate()
+		var player := scene.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+		_clips = player.get_animation_library(&"")
+		scene.free()
+	return _clips
+
+
+static func _read() -> Dictionary:
+	if _file.is_empty():
+		_file = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+	return _file

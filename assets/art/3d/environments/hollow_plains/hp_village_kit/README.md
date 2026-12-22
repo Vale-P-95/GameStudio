@@ -47,7 +47,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `ruined_tower` | 24 torre in rovina | 6,7 x 6,6 x 9,9 | 74.477 / 22.582 / 8.897 | - |
 | `marsh_stilt_hut` | 25 capanna su palafitte | 7,8 x 9,6 x 10,0 | 27.192 / 6.629 / 2.644 | 1 |
 | `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,7 | 34.165 / 9.286 / 3.293 | 1 |
-| `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 27.657 / 7.493 / 3.391 | 1 |
+| `forest_loggers_house` | 27 casa dei taglialegna | 10,2 x 9,0 x 5,3 | 69.854 / 19.011 / 5.770 | 1 |
 | `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 68.513 / 11.936 / 4.546 | 1 |
 | `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 89.752 / 22.470 / 10.374 | 2 |
 | `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,7 x 8,3 | 42.280 / 12.855 / 6.232 | 2 |
@@ -178,9 +178,14 @@ I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo.
 | `forest_log_bridge` | ponte: cedro abbattuto e spianato, luce 18 m, piano largo 2,4 m, corrimano di corda | 21,3 x 4,2 x 1,6 | 98.420 / 6.810 / 1.900 | - |
 | `forest_rope_bridge_18` | ponte di corda: luce 18 m, largo 1,4 m, freccia 1 m | 21,1 x 3,4 x 1,7 | 18.232 / 3.164 / 1.174 | - |
 | `forest_root_stairs` | scala di pietra e radici: larga 2 m, sale 2,5 m in 4 m; le rampe si mettono in fila | 3,8 x 4,9 x 3,6 | 22.258 / 3.548 / 1.222 | - |
-| `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 12,6 x 7,3 | 20.496 / 2.884 / 712 | - |
+| `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 13,3 x 7,3 | 24.056 / 3.332 / 864 | - |
 | `forest_trunk_ring` | passerella ad anello per tronchi di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi a +X e -X | 11,4 x 11,5 x 1,6 | 19.970 / 5.602 / 1.752 | - |
 | `forest_spiral_stair` | chiocciola attorno allo stesso tronco: sale 6 m in 120 gradi e arriva a +X | 7,4 x 5,0 x 7,1 | 7.888 / 2.172 / 1.131 | - |
+| `forest_trunk_ring_hatch` | come `forest_trunk_ring`, con botola fra 4 e 52 gradi da +X verso +Z per chi arriva dalla chiocciola | 11,6 x 11,6 x 1,6 | 21.324 / 5.574 / 1.787 | - |
+| `forest_rope_rail` | corrimano di corda, modulo di 3 m lungo X, paletto a X = 0 | 3,0 x 0,5 x 1,1 | 2.288 / 349 / 91 | - |
+| `forest_rope_rail_end` | paletto di testa: la corda arriva solo da -X; per l'altro capo si gira di 180 gradi | 1,9 x 0,6 x 1,2 | 2.426 / 309 / 67 | - |
+| `forest_lantern_post` | palo con lanterna di corno, luce a circa 1,9 m | 1,2 x 1,0 x 2,6 | 6.326 / 1.228 / 654 | - |
+| `forest_ledge_roots` | radici e muschio che pendono da un ciglio: origine sul bordo, roccia dietro, scende 2,4 m | 4,2 x 1,6 x 0,5 | 30.214 / 4.164 / 467 | - |
 | `forest_tool_shed` | tettoia degli attrezzi con segoni, accette e banco | 7,8 x 5,3 x 4,4 | 33.816 / 7.443 / 2.472 | - |
 | `forest_crane` | gru a mano con puleggia, rete e argano | 4,9 x 3,2 x 4,7 | 10.754 / 2.502 / 894 | - |
 | `forest_saw_trestle` | cavalletto con tronco e segone a due mani | 5,4 x 3,7 x 1,7 | 8.770 / 1.982 / 727 | - |
@@ -345,3 +350,68 @@ In `../../scrivenhold/`, script `hold.py`, concept `08-scrivenhold-mercato.jpg`.
 | `hold_paving_b` | variante | 4,4 x 4,5 x 0,3 | 3.173 / 1.320 / 240 |  |
 
 Per montarlo: piazza bassa a quota 0, corte alta a 1,6 m. Le ali si accostano a passo di 4 m con la fronte 2,4 m davanti all'origine; `hold_terrace_400` entra nella stessa fila. Un capo di fila visibile vuole `hold_wing_end`, altrimenti si vede il portico in sezione.
+
+## Viale della Cancelleria (Scrivenhold)
+
+In `../../scrivenhold/`, script `avenue.py`, concept `07-scrivenhold-viale.jpg`. Conci squadrati grigi, ardesia blu inchiostro, imposte blu, stendardi color ceralacca. Prefisso `hold_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `hold_palazzo_800_a` | palazzo a schiera, passo 8 m, quattro piani: imposte blu, due balconi, stendardo | 8,9 x 6,7 x 17,9 | 58.293 / 13.897 / 7.173 | - |
+| `hold_palazzo_800_b` | come sopra, con balcone continuo al primo piano e tre abbaini | 9,0 x 6,7 x 17,9 | 61.720 / 14.491 / 7.525 | - |
+| `hold_palazzo_800_c` | come sopra, con portone carraio e finestre a coppie | 9,0 x 6,8 x 17,9 | 54.436 / 13.511 / 7.082 | - |
+| `hold_sky_gallery` | galleria sospesa su mezzo arco: esce dal muro 8,6 m, corridoio e loggia, piano a 6,9 m | 4,6 x 9,5 x 11,2 | 32.278 / 6.101 / 2.476 | 1 |
+| `hold_chancellery` | palazzo della Cancelleria: 14 m, sei colonne giganti, timpano, torretta con orologio | 15,1 x 10,7 x 27,2 | 89.178 / 28.690 / 14.109 | - |
+| `hold_grand_stairs` | scalea larga 8 m: sale 1,6 m in 3,6 m (origine al piede) | 9,3 x 4,8 x 2,6 | 2.173 / 1.462 / 855 | - |
+| `hold_canal_400` | canale incassato, passo 4 m, luce 3,6 m, acqua a -1,3 m, ringhiere | 4,5 x 4,1 x 1,0 | 6.447 / 1.168 / 327 | - |
+| `hold_canal_400_bridge` | come sopra, con ponticello ad arco largo 3 m | 5,0 x 4,1 x 1,4 | 13.497 / 2.942 / 1.295 | - |
+| `hold_street_lamp` | lampione di ghisa, luce a circa 3,1 m | 1,3 x 1,6 x 4,0 | 1.930 / 731 / 331 | - |
+| `hold_notice_board` | bacheca con sei fogli senza testo leggibile | 2,9 x 1,1 x 2,9 | 3.816 / 1.178 / 385 | - |
+| `hold_bollards` | tre paletti con catena, 3 m | 3,7 x 1,3 x 1,0 | 1.215 / 484 / 171 | - |
+| `hold_paving_grey` | selciato grigio 4 x 4 m | 4,5 x 4,4 x 0,3 | 3.503 / 1.280 / 200 | - |
+
+Per montarlo: terrazze ogni 16 m, ciascuna 1,6 m più alta, con `hold_grand_stairs` al centro e `hold_plaza_wall_300` ai lati. I palazzi si accostano a passo di 8 m con la fronte 2,6 m davanti all'origine; i fianchi sono lisci, quindi un capo di fila visibile va coperto. La Cancelleria sporge di 0,9 m rispetto ai palazzi che le stanno accanto. `hold_sky_gallery` si appoggia al muro di un palazzo con la sua origine sulla linea della facciata. Il canale vuole un buco di 3,6 m nel terreno, profondo 2,2 m. Le luci dei lampioni le mette il livello.
+
+## Costa di Floe
+
+In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, pelli cucite, roccia grigio bruna, ghiaccio turchese. Prefisso `floe_`. Il falò del concept è `forest_fire_ring` (Cedar Deep).
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `floe_bone_hall` | sala lunga di costole di balena e pelli cucite, porta blu, spina dorsale sul colmo | 8,5 x 10,5 x 3,9 | 57.090 / 13.050 / 3.195 | - |
+| `floe_tent_a` | tenda di pelli a dieci lati, corna in cima, tiranti e frange | 6,1 x 5,7 x 3,5 | 19.548 / 3.881 / 1.037 | - |
+| `floe_tent_b` | come sopra, più bassa | 6,1 x 5,6 x 3,3 | 18.234 / 3.885 / 973 | - |
+| `floe_sod_house` | casa di pietra col tetto di zolle | 8,0 x 6,2 x 2,5 | 49.646 / 10.983 / 2.457 | - |
+| `floe_fish_rack` | rastrelliera col pesce ad asciugare | 4,1 x 1,0 x 2,2 | 4.283 / 1.239 / 403 | - |
+| `floe_sled` | slitta carica | 3,6 x 1,3 x 1,0 | 6.763 / 2.357 / 791 | - |
+| `floe_windbreak_300` | paravento di pelli, passo 3 m | 3,7 x 1,1 x 1,5 | 5.283 / 1.237 / 295 | - |
+| `floe_windbreak_corner` | paravento ad angolo | 2,7 x 2,8 x 1,7 | 9.085 / 2.049 / 517 | - |
+| `floe_cairn` | ometto di pietre con corna | 2,9 x 2,3 x 2,3 | 8.436 / 2.651 / 1.007 | - |
+| `floe_brazier` | braciere su treppiede | 1,8 x 1,7 x 1,7 | 3.599 / 1.189 / 367 | - |
+| `floe_banner_post` | palo con stendardo | 2,0 x 1,5 x 3,6 | 4.291 / 1.299 / 431 | - |
+| `floe_supplies` | rotoli di pelle, legna, barile, cesta | 2,9 x 1,9 x 0,6 | 3.699 / 1.469 / 531 | - |
+| `floe_ice_cave` | grotta di ghiaccio, bocca larga circa 6 m, profonda circa 10; roccia a blocchi e dorso innevato | 15,4 x 14,6 x 9,4 | 13.521 / 4.148 / 1.245 | - |
+| `floe_cliff_600_a` | rupe alta 7,4 m, passo 6 m | 6,6 x 5,9 x 7,7 | 6.437 / 1.751 / 421 | - |
+| `floe_cliff_600_b` | come sopra, variante | 6,6 x 5,9 x 7,7 | 6.437 / 1.721 / 421 | - |
+| `floe_cliff_corner` | angolo sporgente di 90 gradi: unisce due rupe (origine sul capo di partenza) | 5,5 x 5,8 x 7,6 | 6.475 / 1.712 / 462 | - |
+| `floe_cliff_stairs` | costone di roccia con la scala: 12 m, da quota 0 a 7,4 (origine al piede) | 12,1 x 13,3 x 7,8 | 34.367 / 7.271 / 2.271 | - |
+| `floe_snow_stairs` | rampa sola: sale 2,4 m in 4 m | 3,6 x 4,5 x 2,9 | 7.967 / 1.569 / 565 | - |
+| `floe_snow_hill` | dosso con rocce, sul piano alto; i fianchi non si salgono | 14,0 x 11,0 x 3,1 | 7.091 / 1.613 / 393 | - |
+| `floe_snow_rock_a` | scoglio spaccato innevato | 4,9 x 3,9 x 2,4 | 5.951 / 1.342 / 373 | - |
+| `floe_snow_rock_b` | come sopra, basso | 4,2 x 3,0 x 1,0 | 6.077 / 1.402 / 373 | - |
+| `floe_snow_ground_400_a` | neve in rilievo 4 x 4 m | 4,0 x 4,0 x 0,1 | 1.859 / 399 / 33 | - |
+| `floe_snow_ground_400_b` | come sopra, con impronte di zampa | 4,0 x 4,0 x 0,0 | 3.290 / 1.599 / 33 | - |
+| `floe_snow_ground_400_c` | come sopra, con solchi di slitta e passi | 4,0 x 4,0 x 0,1 | 2.427 / 927 / 33 | - |
+| `floe_snow_drift` | cumulo portato dal vento | 4,6 x 2,3 x 0,7 | 989 / 240 / 63 | - |
+| `floe_shelf_edge_400_a` | bordo della banchisa, passo 4 m, mare a -1,2 | 4,0 x 3,2 x 0,1 | 1.700 / 448 / 102 | - |
+| `floe_shelf_edge_400_b` | come sopra, variante | 4,0 x 3,3 x 0,1 | 2.106 / 620 / 102 | - |
+| `floe_ice_plate_a` | lastre galleggianti (quota 0 = pelo dell'acqua) | 5,3 x 3,6 x 0,6 | 848 / 379 / 110 | - |
+| `floe_ice_plate_b` | come sopra, variante | 4,1 x 3,1 x 0,2 | 1.224 / 518 / 110 | - |
+| `floe_ice_crystals_a` | cristalli di ghiaccio | 3,3 x 2,3 x 2,3 | 1.434 / 311 / 78 | - |
+| `floe_ice_crystals_b` | come sopra, bassi e larghi | 3,4 x 2,4 x 0,7 | 1.938 / 467 / 69 | - |
+| `floe_iceberg_a` | iceberg con guglia (quota 0 = pelo dell'acqua) | 16,6 x 13,0 x 7,5 | 6.438 / 1.583 / 289 | - |
+| `floe_iceberg_b` | iceberg a tavola | 12,9 x 10,0 x 3,0 | 6.438 / 1.583 / 289 | - |
+| `floe_mountain_a` | montagna da sfondo | 90,0 x 60,0 x 38,1 | 16.931 / 4.233 / 1.059 | - |
+| `floe_mountain_b` | come sopra, due cime | 70,0 x 48,0 x 29,8 | 16.931 / 4.233 / 1.059 | - |
+
+Per montarla: neve in rilievo a griglia di 4 m sotto tutto il campo, cumuli sopra le giunte, bordo della banchisa verso il mare. Le rupi vanno in fila a passo 6 m sul piano e a 5,5 m in curva; `floe_cliff_stairs` si infila fra due rupi col fondo 0,5 m dentro la fila. Il piano alto è a 7,4 m, con `floe_snow_hill` dietro per spezzare la linea. Montagne a 150-250 m e iceberg a 40-100 m chiudono l'orizzonte. Dentro la grotta serve una luce turchese.
