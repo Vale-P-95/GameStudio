@@ -28,6 +28,8 @@ var onboarding := OnboardingState.new()
 var presets := ComfortPresets.new()
 ## Places noted on the map and map sheets owned (I-15). Saved under "map".
 var map := MapKnowledge.new()
+## The leprechaun's bench (I-115). Saved under "cobbler".
+var cobbler := CobblerOrders.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
@@ -37,6 +39,8 @@ func _ready() -> void:
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
+	register_saveable("cobbler", cobbler)
+	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
 	audio.load_saved()

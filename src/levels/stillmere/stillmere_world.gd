@@ -124,6 +124,7 @@ func _ready() -> void:
 	if lighting != null:
 		apply_preset(start_preset)
 	_build_atmosphere()
+	add_child(StillmereDetails.create(layout, height_at))
 	if with_player:
 		_spawn_player()
 
