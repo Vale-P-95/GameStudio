@@ -2642,172 +2642,92 @@
    ],
    [
     [
-     -429.97,
-     -398.56
+     -428.17,
+     -390.66
     ],
     [
-     -428.85,
-     -398.72
+     -427.25,
+     -389.88
     ]
    ],
    [
     [
-     -428.85,
-     -398.72
+     -427.25,
+     -389.88
     ],
     [
-     -427.73,
-     -398.88
+     -426.33,
+     -389.1
     ]
    ],
    [
     [
-     -427.73,
-     -398.88
+     -426.33,
+     -389.1
     ],
     [
-     -426.6,
-     -399.04
+     -425.41,
+     -388.32
     ]
    ],
    [
     [
-     -426.6,
-     -399.04
+     -425.41,
+     -388.32
     ],
     [
-     -425.48,
-     -399.19
+     -424.49,
+     -387.54
     ]
    ],
    [
     [
-     -425.48,
-     -399.19
+     -424.49,
+     -387.54
     ],
     [
-     -424.36,
-     -399.35
+     -423.69,
+     -386.65
     ]
    ],
    [
     [
-     -424.36,
-     -399.35
+     -423.69,
+     -386.65
     ],
     [
-     -423.18,
-     -399.09
+     -422.88,
+     -385.76
     ]
    ],
    [
     [
-     -423.18,
-     -399.09
+     -422.88,
+     -385.76
     ],
     [
-     -422.01,
-     -398.84
+     -422.08,
+     -384.87
     ]
    ],
    [
     [
-     -422.01,
-     -398.84
+     -422.08,
+     -384.87
     ],
     [
-     -420.84,
-     -398.58
+     -421.27,
+     -383.98
     ]
    ],
    [
     [
-     -420.84,
-     -398.58
+     -421.27,
+     -383.98
     ],
     [
-     -419.66,
-     -398.32
-    ]
-   ],
-   [
-    [
-     -419.66,
-     -398.32
-    ],
-    [
-     -418.49,
-     -398.07
-    ]
-   ],
-   [
-    [
-     -418.49,
-     -398.07
-    ],
-    [
-     -417.31,
-     -397.81
-    ]
-   ],
-   [
-    [
-     -417.31,
-     -397.81
-    ],
-    [
-     -416.44,
-     -396.91
-    ]
-   ],
-   [
-    [
-     -416.44,
-     -396.91
-    ],
-    [
-     -415.58,
-     -396.01
-    ]
-   ],
-   [
-    [
-     -415.58,
-     -396.01
-    ],
-    [
-     -414.71,
-     -395.11
-    ]
-   ],
-   [
-    [
-     -414.71,
-     -395.11
-    ],
-    [
-     -413.84,
-     -394.22
-    ]
-   ],
-   [
-    [
-     -413.84,
-     -394.22
-    ],
-    [
-     -412.97,
-     -393.32
-    ]
-   ],
-   [
-    [
-     -412.97,
-     -393.32
-    ],
-    [
-     -412.1,
-     -392.42
+     -420.47,
+     -383.09
     ]
    ]
   ],
@@ -4288,6 +4208,356 @@
    ]
   ]
  },
+ "worn": [
+  [
+   -407.9,
+   -349.35,
+   2.7,
+   0.75
+  ],
+  [
+   -410.38,
+   -345.0,
+   2.7,
+   0.75
+  ],
+  [
+   -413.7,
+   -341.24,
+   2.7,
+   0.75
+  ],
+  [
+   -417.85,
+   -338.63,
+   2.7,
+   0.75
+  ],
+  [
+   -422.28,
+   -336.3,
+   2.7,
+   0.75
+  ],
+  [
+   -421.04,
+   -342.22,
+   2.4,
+   0.6
+  ],
+  [
+   -412.68,
+   -351.41,
+   2.4,
+   0.6
+  ],
+  [
+   -427.37,
+   -352.23,
+   2.4,
+   0.6
+  ],
+  [
+   -419.86,
+   -361.44,
+   2.4,
+   0.6
+  ],
+  [
+   -419.33,
+   -375.29,
+   2.4,
+   0.6
+  ],
+  [
+   -415.89,
+   -345.81,
+   3.4,
+   0.35
+  ],
+  [
+   -424.06,
+   -355.71,
+   3.2,
+   0.4
+  ],
+  [
+   -393.18,
+   -351.97,
+   3.5,
+   0.36
+  ],
+  [
+   -426.61,
+   -345.0,
+   2.2,
+   0.35
+  ],
+  [
+   -396.29,
+   -353.76,
+   2.6,
+   0.23
+  ],
+  [
+   -380.16,
+   -370.3,
+   3.4,
+   0.36
+  ],
+  [
+   -427.04,
+   -362.64,
+   3.6,
+   0.31
+  ],
+  [
+   -373.34,
+   -355.6,
+   3.4,
+   0.29
+  ],
+  [
+   -434.98,
+   -369.44,
+   2.1,
+   0.37
+  ],
+  [
+   -423.56,
+   -358.4,
+   2.2,
+   0.25
+  ],
+  [
+   -403.5,
+   -376.51,
+   2.2,
+   0.2
+  ],
+  [
+   -422.99,
+   -370.25,
+   1.6,
+   0.29
+  ],
+  [
+   -429.0,
+   -389.08,
+   3.5,
+   0.29
+  ],
+  [
+   -408.19,
+   -363.29,
+   1.9,
+   0.25
+  ],
+  [
+   -401.35,
+   -322.59,
+   1.5,
+   0.33
+  ],
+  [
+   -428.08,
+   -382.53,
+   2.2,
+   0.34
+  ],
+  [
+   -432.0,
+   -384.36,
+   2.3,
+   0.17
+  ],
+  [
+   -387.47,
+   -355.04,
+   1.5,
+   0.16
+  ],
+  [
+   -410.34,
+   -350.49,
+   2.2,
+   0.42
+  ],
+  [
+   -409.78,
+   -404.52,
+   3.2,
+   0.36
+  ],
+  [
+   -420.65,
+   -324.56,
+   2.8,
+   0.27
+  ],
+  [
+   -425.57,
+   -354.75,
+   2.1,
+   0.24
+  ],
+  [
+   -387.21,
+   -375.84,
+   1.6,
+   0.26
+  ],
+  [
+   -418.59,
+   -329.55,
+   2.0,
+   0.39
+  ],
+  [
+   -403.18,
+   -355.58,
+   2.3,
+   0.17
+  ],
+  [
+   -396.62,
+   -393.54,
+   1.9,
+   0.32
+  ],
+  [
+   -394.57,
+   -385.98,
+   2.4,
+   0.19
+  ],
+  [
+   -409.67,
+   -404.8,
+   2.7,
+   0.17
+  ],
+  [
+   -378.58,
+   -362.6,
+   2.7,
+   0.39
+  ],
+  [
+   -384.77,
+   -363.62,
+   1.9,
+   0.19
+  ],
+  [
+   -434.49,
+   -352.98,
+   3.3,
+   0.36
+  ],
+  [
+   -397.19,
+   -371.17,
+   1.6,
+   0.21
+  ],
+  [
+   -419.18,
+   -395.44,
+   1.9,
+   0.26
+  ],
+  [
+   -405.93,
+   -349.49,
+   1.8,
+   0.35
+  ],
+  [
+   -388.15,
+   -367.84,
+   2.8,
+   0.16
+  ],
+  [
+   -384.28,
+   -364.45,
+   3.2,
+   0.27
+  ],
+  [
+   -422.94,
+   -327.42,
+   1.9,
+   0.35
+  ],
+  [
+   -386.62,
+   -383.82,
+   3.0,
+   0.24
+  ],
+  [
+   -422.98,
+   -343.73,
+   3.0,
+   0.23
+  ],
+  [
+   -417.95,
+   -398.86,
+   2.4,
+   0.28
+  ],
+  [
+   -420.75,
+   -396.01,
+   2.5,
+   0.23
+  ],
+  [
+   -449.34,
+   -359.26,
+   3.6,
+   0.35
+  ],
+  [
+   -447.7,
+   -355.51,
+   1.9,
+   0.42
+  ],
+  [
+   -384.25,
+   -370.75,
+   2.9,
+   0.32
+  ],
+  [
+   -404.83,
+   -340.73,
+   2.4,
+   0.34
+  ],
+  [
+   -400.22,
+   -377.71,
+   2.4,
+   0.32
+  ],
+  [
+   -398.47,
+   -343.19,
+   2.3,
+   0.32
+  ],
+  [
+   -409.79,
+   -354.75,
+   1.5,
+   0.22
+  ]
+ ],
  "brooks": [
   {
    "id": "hill_brook",
@@ -4626,8 +4896,8 @@
    4.1
   ],
   [
-   -303.2,
-   74.4,
+   -303.4,
+   75.4,
    2.6
   ],
   [
@@ -4636,9 +4906,9 @@
    4.8
   ],
   [
-   -341.5,
-   83.9,
-   3.9
+   -341.3,
+   84.2,
+   3.4
   ],
   [
    -347.8,
@@ -4651,9 +4921,9 @@
    4.8
   ],
   [
-   -339.3,
-   60.4,
-   3.4
+   -339.0,
+   60.6,
+   3.9
   ],
   [
    -330.4,
@@ -4674,6 +4944,11 @@
    -360.6,
    77.4,
    6.2
+  ],
+  [
+   -369.5,
+   92,
+   5.6
   ],
   [
    -268.6,
@@ -10478,28 +10753,44 @@
   {"k": "portico_bay_goods", "x": -300.6, "z": 83.7, "yaw": 180, "zone": "lived_village"},
   {"k": "portico_bay", "x": -303.6, "z": 83.7, "yaw": 180, "zone": "lived_village"},
   {"k": "portico_end", "x": -305.1, "z": 83.7, "yaw": 180, "zone": "lived_village"},
-  {"k": "village_oak", "x": -309, "z": 72.6, "yaw": 20, "zone": "lived_village", "s": 1.5},
-  {"k": "ring_bench", "x": -309, "z": 72.6, "yaw": 0.0, "zone": "lived_village"},
-  {"k": "well", "x": -303.2, "z": 74.4, "yaw": 30, "zone": "lived_village"},
+  {"k": "village_oak", "x": -307.6, "z": 71.2, "yaw": 20, "zone": "lived_village", "s": 0.72},
+  {"k": "ring_bench", "x": -307.6, "z": 71.2, "yaw": 0.0, "zone": "lived_village"},
+  {"k": "well", "x": -303.4, "z": 75.4, "yaw": 30, "zone": "lived_village"},
   {"k": "stall_cloth", "x": -290.1, "z": 76.2, "yaw": 270, "zone": "lived_village"},
   {"k": "stall_vegetables", "x": -290.1, "z": 72.0, "yaw": 270, "zone": "lived_village"},
   {"k": "stall_pottery", "x": -288.9, "z": 68.9, "yaw": 320, "zone": "lived_village"},
   {"k": "stall_vegetables", "x": -314.6, "z": 72.2, "yaw": 100, "zone": "lived_village"},
   {"k": "stall_cloth", "x": -311.2, "z": 82.6, "yaw": 180, "zone": "lived_village"},
+  {"k": "stall_pottery", "x": -301.8, "z": 70.2, "yaw": 14, "zone": "lived_village"},
   {"k": "cart", "x": -315, "z": 82.4, "yaw": 110, "zone": "lived_village"},
-  {"k": "stall_vegetables", "x": -304.6, "z": 70.4, "yaw": 340, "zone": "lived_village"},
-  {"k": "handcart", "x": -300.4, "z": 75.6, "yaw": 60, "zone": "lived_village"},
-  {"k": "big_jar", "x": -304.9, "z": 74.2, "yaw": 0, "zone": "lived_village"},
-  {"k": "big_jar", "x": -304.6, "z": 75.2, "yaw": 40, "zone": "lived_village"},
-  {"k": "bucket", "x": -302.2, "z": 73.5, "yaw": 0, "zone": "lived_village"},
-  {"k": "basket_logs", "x": -302.0, "z": 74.6, "yaw": 20, "zone": "lived_village"},
+  {"k": "handcart", "x": -296.6, "z": 82.0, "yaw": 90, "zone": "lived_village"},
+  {"k": "big_jar", "x": -291.6, "z": 82.2, "yaw": 0, "zone": "lived_village"},
+  {"k": "bucket", "x": -302.2, "z": 76.4, "yaw": 0, "zone": "lived_village"},
+  {"k": "bucket", "x": -304.6, "z": 76.6, "yaw": 30, "zone": "lived_village"},
+  {"k": "basket_logs", "x": -301.6, "z": 74.6, "yaw": 20, "zone": "lived_village"},
+  {"k": "barrel", "x": -290.8, "z": 82.0, "yaw": 0, "zone": "lived_village"},
+  {"k": "cask", "x": -289.6, "z": 77.6, "yaw": 60, "zone": "lived_village"},
+  {"k": "crate_apples", "x": -294.7, "z": 82.2, "yaw": 346, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -298.4, "z": 82.2, "yaw": 0, "zone": "lived_village"},
+  {"k": "sack_pile", "x": -300.2, "z": 76.6, "yaw": 20, "zone": "lived_village"},
+  {"k": "barrel_water", "x": -309.9, "z": 81.4, "yaw": 0, "zone": "lived_village"},
+  {"k": "crate_apples", "x": -312.6, "z": 81.2, "yaw": 24, "zone": "lived_village"},
+  {"k": "basket_wool", "x": -309.6, "z": 81.6, "yaw": 0, "zone": "lived_village"},
+  {"k": "bench", "x": -304.0, "z": 81.6, "yaw": 180, "zone": "lived_village"},
+  {"k": "big_jar", "x": -306.6, "z": 81.9, "yaw": 0, "zone": "lived_village"},
+  {"k": "pot", "x": -307.4, "z": 81.7, "yaw": 0, "zone": "lived_village"},
+  {"k": "pot", "x": -305.8, "z": 82.0, "yaw": 0, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -314.4, "z": 77.2, "yaw": 80, "zone": "lived_village"},
+  {"k": "cask_table", "x": -290.6, "z": 74.2, "yaw": 0, "zone": "lived_village"},
+  {"k": "stool", "x": -291.6, "z": 74.0, "yaw": 0, "zone": "lived_village"},
+  {"k": "stool", "x": -290.4, "z": 75.0, "yaw": 0, "zone": "lived_village"},
   {"k": "crate_apples", "x": -302.9, "z": 71.6, "yaw": 12, "zone": "lived_village"},
   {"k": "crate_apples", "x": -302.3, "z": 71.0, "yaw": 335, "zone": "lived_village"},
   {"k": "basket_wool", "x": -306.3, "z": 72.0, "yaw": 0, "zone": "lived_village"},
   {"k": "sack_pile", "x": -302.2, "z": 69.6, "yaw": 50, "zone": "lived_village"},
   {"k": "pot", "x": -303.6, "z": 76.1, "yaw": 0, "zone": "lived_village"},
-  {"k": "crate_empty", "x": -300.9, "z": 77.0, "yaw": 30, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -299.7, "z": 74.2, "yaw": 0, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -299.9, "z": 75.4, "yaw": 30, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -300.4, "z": 73.6, "yaw": 0, "zone": "lived_village"},
   {"k": "stool", "x": -305.6, "z": 71.9, "yaw": 0, "zone": "lived_village"},
   {"k": "trestle", "x": -307.2, "z": 76.3, "yaw": 15, "zone": "lived_village"},
   {"k": "skein_rack", "x": -312.4, "z": 75.4, "yaw": 30, "zone": "lived_village"},
@@ -10510,10 +10801,10 @@
   {"k": "clothesline_6", "x": -317.4, "z": 82, "yaw": 100, "zone": "lived_village", "up": 3.5},
   {"k": "cellar_hatch", "x": -300.5, "z": 55.0, "yaw": 180, "zone": "lived_village"},
   {"k": "shop_smithy", "x": -334, "z": 83.7, "yaw": 180, "zone": "lived_village"},
-  {"k": "house_tower", "x": -341.5, "z": 83.9, "yaw": 180, "zone": "lived_village", "cellar": true},
+  {"k": "row_house_4x2_f", "x": -341.3, "z": 84.2, "yaw": 180, "zone": "lived_village"},
   {"k": "shop_cartwright", "x": -347.8, "z": 80.6, "yaw": 90, "zone": "lived_village"},
   {"k": "shop_potter", "x": -345.4, "z": 59.6, "yaw": 0.0, "zone": "lived_village"},
-  {"k": "row_house_4x2_f", "x": -339.3, "z": 60.4, "yaw": 0.0, "zone": "lived_village"},
+  {"k": "house_tower", "x": -339.0, "z": 60.6, "yaw": 0.0, "zone": "lived_village", "cellar": true},
   {"k": "joinery", "x": -330.4, "z": 60.2, "yaw": 0.0, "zone": "lived_village"},
   {"k": "row_house_4x1_a", "x": -327.4, "z": 85.6, "yaw": 180, "zone": "lived_village"},
   {"k": "stables", "x": -358.5, "z": 62, "yaw": 0.0, "zone": "lived_village"},
@@ -10527,10 +10818,30 @@
   {"k": "wall_retain_120_straight", "x": -328.4, "z": 66.95, "yaw": 0.0, "zone": "lived_village", "y": 16.9},
   {"k": "wall_retain_120_end", "x": -325.6, "z": 66.95, "yaw": 0.0, "zone": "lived_village", "y": 16.9},
   {"k": "lean_to", "x": -324.4, "z": 81.6, "yaw": 270, "zone": "lived_village"},
-  {"k": "tree_green", "x": -329.6, "z": 71.2, "yaw": 0, "zone": "lived_village", "s": 0.75},
+  {"k": "tree_green", "x": -329.6, "z": 71.2, "yaw": 0, "zone": "lived_village", "s": 0.3},
   {"k": "ring_bench", "x": -329.6, "z": 71.2, "yaw": 0.0, "zone": "lived_village"},
-  {"k": "trough", "x": -338.4, "z": 80.4, "yaw": 10, "zone": "lived_village"},
-  {"k": "cart", "x": -341.2, "z": 78.6, "yaw": 60, "zone": "lived_village"},
+  {"k": "trough", "x": -328.6, "z": 80.6, "yaw": 75, "zone": "lived_village"},
+  {"k": "cart", "x": -335.2, "z": 72.2, "yaw": 58, "zone": "lived_village"},
+  {"k": "windmill_wood", "x": -369.5, "z": 92, "yaw": 118.5, "zone": "lived_village"},
+  {"k": "anvil", "x": -331.2, "z": 79.6, "yaw": 20, "zone": "lived_village"},
+  {"k": "grindstone", "x": -337.6, "z": 80.2, "yaw": 350, "zone": "lived_village"},
+  {"k": "coal_bin", "x": -338.8, "z": 81.0, "yaw": 0, "zone": "lived_village"},
+  {"k": "smith_bench", "x": -326.6, "z": 81.8, "yaw": 90, "zone": "lived_village"},
+  {"k": "barrel_water", "x": -325.4, "z": 80.4, "yaw": 0, "zone": "lived_village"},
+  {"k": "wheel_stand", "x": -343.6, "z": 74.6, "yaw": 90, "zone": "lived_village"},
+  {"k": "lumber_rack", "x": -341.2, "z": 69.0, "yaw": 0, "zone": "lived_village"},
+  {"k": "spoke_barrel", "x": -339.0, "z": 69.2, "yaw": 0, "zone": "lived_village"},
+  {"k": "shaving_horse", "x": -332.6, "z": 69.0, "yaw": 25, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -327.4, "z": 73.4, "yaw": 15, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -326.8, "z": 72.6, "yaw": 0, "zone": "lived_village"},
+  {"k": "bench", "x": -329.8, "z": 74.4, "yaw": 5, "zone": "lived_village"},
+  {"k": "wheelbarrow_clay", "x": -341.6, "z": 66.0, "yaw": 30, "zone": "lived_village"},
+  {"k": "clay_rack", "x": -347.0, "z": 67.8, "yaw": 60, "zone": "lived_village"},
+  {"k": "basket_logs", "x": -333.4, "z": 81.0, "yaw": 0, "zone": "lived_village"},
+  {"k": "bucket", "x": -329.8, "z": 79.6, "yaw": 0, "zone": "lived_village"},
+  {"k": "pot_iron", "x": -332.9, "z": 79.9, "yaw": 0, "zone": "lived_village"},
+  {"k": "trestle", "x": -340.0, "z": 74.0, "yaw": 70, "zone": "lived_village"},
+  {"k": "big_jar", "x": -343.6, "z": 67.6, "yaw": 0, "zone": "lived_village"},
   {"k": "cart_unfinished", "x": -344.2, "z": 78.2, "yaw": 100, "zone": "lived_village"},
   {"k": "woodpile", "x": -342.5, "z": 68, "yaw": 5, "zone": "lived_village"},
   {"k": "woodpile", "x": -338.8, "z": 68, "yaw": 0, "zone": "lived_village"},
@@ -10682,24 +10993,24 @@
   {"k": "garden_plot", "x": -309.5, "z": 50, "yaw": -4.6, "zone": "lived_village", "s": 1.11},
   {"k": "garden_plot_beans", "x": -283, "z": 56, "yaw": 339.1, "zone": "lived_village", "s": 0.96},
   {"k": "garden_plot_herbs", "x": -262, "z": 116, "yaw": 35.7, "zone": "lived_village", "s": 1.05},
-  {"k": "tree_gold", "x": -314.5, "z": 99, "yaw": 231.5, "zone": "lived_village", "s": 0.8},
-  {"k": "tree_green", "x": -287, "z": 101, "yaw": 229, "zone": "lived_village", "s": 0.85},
-  {"k": "tree_green", "x": -353, "z": 91, "yaw": 91, "zone": "lived_village", "s": 0.9},
-  {"k": "tree_gold", "x": -327, "z": 92, "yaw": 69, "zone": "lived_village", "s": 0.8},
-  {"k": "tree_green", "x": -318.6, "z": 57, "yaw": 178.2, "zone": "lived_village", "s": 0.95},
-  {"k": "tree_gold", "x": -303, "z": 48.5, "yaw": 21, "zone": "lived_village", "s": 0.8},
-  {"k": "tree_green", "x": -284, "z": 50, "yaw": 268, "zone": "lived_village", "s": 0.9},
-  {"k": "tree_gold", "x": -258, "z": 82, "yaw": 246, "zone": "lived_village", "s": 0.8},
-  {"k": "tree_green", "x": -250, "z": 108.5, "yaw": 350, "zone": "lived_village", "s": 0.9},
-  {"k": "tree_gold", "x": -281, "z": 100, "yaw": 307, "zone": "lived_village", "s": 0.7},
-  {"k": "tree_green", "x": -266, "z": 128, "yaw": 142, "zone": "lived_village", "s": 0.9},
+  {"k": "tree_gold", "x": -314.5, "z": 99, "yaw": 231.5, "zone": "lived_village", "s": 0.5},
+  {"k": "tree_green", "x": -287, "z": 101, "yaw": 229, "zone": "lived_village", "s": 0.53},
+  {"k": "tree_green", "x": -353, "z": 91, "yaw": 91, "zone": "lived_village", "s": 0.56},
+  {"k": "tree_gold", "x": -327, "z": 92, "yaw": 69, "zone": "lived_village", "s": 0.5},
+  {"k": "tree_green", "x": -318.6, "z": 57, "yaw": 178.2, "zone": "lived_village", "s": 0.59},
+  {"k": "tree_gold", "x": -303, "z": 48.5, "yaw": 21, "zone": "lived_village", "s": 0.5},
+  {"k": "tree_green", "x": -284, "z": 50, "yaw": 268, "zone": "lived_village", "s": 0.56},
+  {"k": "tree_gold", "x": -258, "z": 82, "yaw": 246, "zone": "lived_village", "s": 0.5},
+  {"k": "tree_green", "x": -250, "z": 108.5, "yaw": 350, "zone": "lived_village", "s": 0.56},
+  {"k": "tree_gold", "x": -281, "z": 100, "yaw": 307, "zone": "lived_village", "s": 0.43},
+  {"k": "tree_green", "x": -266, "z": 128, "yaw": 142, "zone": "lived_village", "s": 0.56},
   {"k": "pen", "x": -372, "z": 88, "yaw": 12, "zone": "lived_village"},
   {"k": "pen", "x": -290, "z": 124, "yaw": 354, "zone": "lived_village"},
   {"k": "trough", "x": -372, "z": 80.5, "yaw": 12, "zone": "lived_village"},
   {"k": "haystack", "x": -376, "z": 60, "yaw": 280, "zone": "lived_village"},
   {"k": "haystack", "x": -300, "z": 124, "yaw": 300, "zone": "lived_village"},
   {"k": "haystack", "x": -281, "z": 120, "yaw": 35, "zone": "lived_village"},
-  {"k": "castle_keep", "x": -437.57, "z": -392.15, "yaw": 14.0, "zone": "nw_hill", "open": true, "cellar": true},
+  {"k": "castle_keep", "x": -437.57, "z": -392.15, "yaw": 14.0, "zone": "nw_hill", "cellar": true},
   {"k": "castle_arch_great", "x": -416.01, "z": -387.11, "yaw": 58.0, "zone": "nw_hill"},
   {"k": "castle_crest_c", "x": -444.31, "z": -380.78, "yaw": 86.3, "zone": "nw_hill", "s": 1.35, "y": 43.95},
   {"k": "castle_crest_c", "x": -444.44, "z": -373.36, "yaw": 91.7, "zone": "nw_hill", "s": 1.35, "y": 43.77},
@@ -10711,15 +11022,14 @@
   {"k": "castle_crest_b", "x": -407.35, "z": -391.45, "yaw": 176.0, "zone": "nw_hill", "s": 1.35, "y": 40.86},
   {"k": "castle_crest_b", "x": -400.65, "z": -389.92, "yaw": 158.8, "zone": "nw_hill", "s": 1.35, "y": 39.05},
   {"k": "castle_crest_a", "x": -394.35, "z": -386.63, "yaw": 146.1, "zone": "nw_hill", "s": 1.35, "y": 38.84},
-  {"k": "castle_crest_b", "x": -427.73, "z": -398.88, "yaw": 188.0, "zone": "nw_hill", "s": 1.35, "y": 44.75},
-  {"k": "castle_crest_b", "x": -420.84, "z": -398.58, "yaw": 167.7, "zone": "nw_hill", "s": 1.35, "y": 43.77},
-  {"k": "castle_crest_a", "x": -414.71, "z": -395.11, "yaw": 134.0, "zone": "nw_hill", "s": 1.35, "y": 43.77},
-  {"k": "house_hill", "x": -423.82, "z": -345.1, "yaw": 46.0, "zone": "nw_hill", "open": true},
-  {"k": "house_wavy", "x": -415.25, "z": -354.07, "yaw": 40.0, "zone": "nw_hill", "open": true},
-  {"k": "house_stepped", "x": -430.29, "z": -355.25, "yaw": 36.0, "zone": "nw_hill", "open": true},
-  {"k": "house_aframe", "x": -423.05, "z": -364.74, "yaw": 52.0, "zone": "nw_hill", "open": true},
-  {"k": "dovecote", "x": -421.69, "z": -377.73, "yaw": 44.0, "zone": "nw_hill", "open": true},
-  {"k": "apiary", "x": -401.6, "z": -378.23, "yaw": 28.0, "zone": "nw_hill", "open": true},
+  {"k": "castle_crest_b", "x": -426.79, "z": -389.49, "yaw": 139.7, "zone": "nw_hill", "s": 1.35, "y": 45.42},
+  {"k": "castle_crest_b", "x": -422.48, "z": -385.31, "yaw": 132.1, "zone": "nw_hill", "s": 1.35, "y": 43.25},
+  {"k": "house_hill", "x": -423.82, "z": -345.1, "yaw": 46.0, "zone": "nw_hill"},
+  {"k": "house_wavy", "x": -415.25, "z": -354.07, "yaw": 40.0, "zone": "nw_hill"},
+  {"k": "house_stepped", "x": -430.29, "z": -355.25, "yaw": 36.0, "zone": "nw_hill"},
+  {"k": "house_aframe", "x": -423.05, "z": -364.74, "yaw": 52.0, "zone": "nw_hill"},
+  {"k": "dovecote", "x": -421.69, "z": -377.73, "yaw": 44.0, "zone": "nw_hill"},
+  {"k": "apiary", "x": -401.6, "z": -378.23, "yaw": 28.0, "zone": "nw_hill"},
   {"k": "wall_retain_250_b", "x": -438.33, "z": -357.46, "yaw": 40.6, "zone": "nw_hill", "y": 39.06},
   {"k": "wall_retain_250_c", "x": -436.18, "z": -359.19, "yaw": 39.4, "zone": "nw_hill", "y": 39.06},
   {"k": "wall_retain_250_straight", "x": -434.03, "z": -360.92, "yaw": 40.1, "zone": "nw_hill", "y": 39.06},
@@ -10804,13 +11114,14 @@
   {"k": "rubble", "x": -373.53, "z": -365.61, "yaw": 263.2, "zone": "nw_hill", "s": 0.7},
   {"k": "stairs_worn", "x": -400.78, "z": -360.82, "yaw": 46.0, "zone": "nw_hill", "y": 35.65},
   {"k": "stairs_worn", "x": -395.33, "z": -353.89, "yaw": 20.0, "zone": "nw_hill", "y": 32.4},
-  {"k": "garden_plot", "x": -421.99, "z": -336.3, "yaw": 46.1, "zone": "nw_hill", "s": 0.97},
-  {"k": "garden_plot_beans", "x": -417.72, "z": -338.2, "yaw": 42.0, "zone": "nw_hill", "s": 0.95},
-  {"k": "garden_plot_squash", "x": -414.69, "z": -341.68, "yaw": 48.0, "zone": "nw_hill"},
-  {"k": "garden_plot_herbs", "x": -410.54, "z": -344.02, "yaw": 39.0, "zone": "nw_hill", "s": 0.9},
+  {"k": "garden_plot", "x": -407.9, "z": -349.35, "yaw": 47.1, "zone": "nw_hill", "s": 0.97},
+  {"k": "garden_plot_squash", "x": -410.38, "z": -345.0, "yaw": 41.0, "zone": "nw_hill"},
+  {"k": "garden_plot_beans", "x": -413.7, "z": -341.24, "yaw": 47.0, "zone": "nw_hill"},
+  {"k": "garden_plot_herbs", "x": -417.85, "z": -338.63, "yaw": 40.0, "zone": "nw_hill", "s": 0.95},
+  {"k": "garden_plot_squash", "x": -422.28, "z": -336.3, "yaw": 46.3, "zone": "nw_hill", "s": 1.06},
   {"k": "garden_plot_herbs", "x": -400.46, "z": -370.43, "yaw": 24.0, "zone": "nw_hill", "s": 0.8},
-  {"k": "garden_plot_squash", "x": -396.32, "z": -373.05, "yaw": 53.3, "zone": "nw_hill", "s": 0.79},
-  {"k": "washing_line", "x": -408.77, "z": -348.51, "yaw": 58.0, "zone": "nw_hill"},
+  {"k": "garden_plot_beans", "x": -396.32, "z": -373.05, "yaw": 58.8, "zone": "nw_hill", "s": 0.68},
+  {"k": "washing_line", "x": -416.03, "z": -345.95, "yaw": 48.0, "zone": "nw_hill"},
   {"k": "clothesline_6", "x": -424.01, "z": -358.25, "yaw": 104.0, "zone": "nw_hill"},
   {"k": "woodpile", "x": -418.67, "z": -348.68, "yaw": 44.0, "zone": "nw_hill"},
   {"k": "woodpile", "x": -421.56, "z": -368.96, "yaw": 44.0, "zone": "nw_hill"},
@@ -10972,121 +11283,116 @@
   {"k": "spoke_barrel", "x": -335.2, "z": 81.0, "yaw": 178.3, "zone": "lived_village"},
   {"k": "pot_iron", "x": -335.62, "z": 80.05, "yaw": 176.9, "zone": "lived_village"},
   {"k": "coal_bin", "x": -336.24, "z": 81.0, "yaw": 173.6, "zone": "lived_village"},
-  {"k": "bucket", "x": -336.85, "z": 80.05, "yaw": 177.3, "zone": "lived_village"},
-  {"k": "coal_bin", "x": -337.65, "z": 82.29, "yaw": 277.0, "zone": "lived_village"},
-  {"k": "pot_iron", "x": -338.6, "z": 81.94, "yaw": 271.6, "zone": "lived_village"},
-  {"k": "coal_bin", "x": -337.65, "z": 83.76, "yaw": 278.9, "zone": "lived_village"},
-  {"k": "pot_iron", "x": -338.6, "z": 83.57, "yaw": 269.0, "zone": "lived_village"},
-  {"k": "spoke_barrel", "x": -329.6, "z": 82.44, "yaw": 85.1, "zone": "lived_village"},
-  {"k": "pot_iron", "x": -328.65, "z": 82.1, "yaw": 81.8, "zone": "lived_village"},
-  {"k": "bucket", "x": -342.82, "z": 80.16, "yaw": 187.5, "zone": "lived_village"},
-  {"k": "grain_bin", "x": -343.67, "z": 81.11, "yaw": 175.1, "zone": "lived_village"},
-  {"k": "stool", "x": -343.89, "z": 80.16, "yaw": 187.5, "zone": "lived_village"},
-  {"k": "big_jar", "x": -345.05, "z": 82.62, "yaw": 271.1, "zone": "lived_village"},
-  {"k": "lumber_rack", "x": -344.98, "z": 78.86, "yaw": 95.8, "zone": "lived_village"},
-  {"k": "wheel_stand", "x": -344.98, "z": 77.67, "yaw": 98.7, "zone": "lived_village"},
-  {"k": "lumber_rack", "x": -346.4, "z": 76.48, "yaw": 186.3, "zone": "lived_village"},
-  {"k": "spoke_barrel", "x": -347.8, "z": 76.48, "yaw": 186.9, "zone": "lived_village"},
-  {"k": "bucket", "x": -347.57, "z": 75.53, "yaw": 171.8, "zone": "lived_village"},
-  {"k": "spoke_barrel", "x": -346.27, "z": 84.72, "yaw": 351.1, "zone": "lived_village"},
-  {"k": "bucket", "x": -346.21, "z": 85.67, "yaw": 359.6, "zone": "lived_village"},
-  {"k": "spoke_barrel", "x": -347.87, "z": 84.72, "yaw": 7.9, "zone": "lived_village"},
-  {"k": "trestle", "x": -347.21, "z": 85.67, "yaw": 356.2, "zone": "lived_village"},
-  {"k": "clay_rack", "x": -347.74, "z": 63.45, "yaw": 355.2, "zone": "lived_village"},
-  {"k": "bucket", "x": -347.84, "z": 64.4, "yaw": 1.9, "zone": "lived_village"},
-  {"k": "wheelbarrow_clay", "x": -346.79, "z": 63.45, "yaw": 355.4, "zone": "lived_village"},
-  {"k": "crate_empty", "x": -346.64, "z": 64.4, "yaw": 5.3, "zone": "lived_village"},
-  {"k": "big_jar", "x": -343.2, "z": 63.45, "yaw": 355.4, "zone": "lived_village"},
-  {"k": "pot", "x": -342.83, "z": 64.4, "yaw": 4.8, "zone": "lived_village"},
-  {"k": "big_jar", "x": -342.17, "z": 63.45, "yaw": 3.2, "zone": "lived_village"},
+  {"k": "grindstone", "x": -337.65, "z": 82.57, "yaw": 276.2, "zone": "lived_village"},
+  {"k": "coal_bin", "x": -337.65, "z": 83.66, "yaw": 269.4, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -338.6, "z": 83.43, "yaw": 267.8, "zone": "lived_village"},
+  {"k": "anvil", "x": -329.6, "z": 82.52, "yaw": 87.8, "zone": "lived_village"},
+  {"k": "pot_iron", "x": -328.65, "z": 82.09, "yaw": 85.1, "zone": "lived_village"},
+  {"k": "laundry_cart", "x": -339.92, "z": 81.15, "yaw": 171.3, "zone": "lived_village"},
+  {"k": "crate_apples", "x": -340.63, "z": 80.2, "yaw": 180.5, "zone": "lived_village"},
+  {"k": "big_jar", "x": -343.85, "z": 82.72, "yaw": 267.9, "zone": "lived_village"},
+  {"k": "basket_logs", "x": -344.8, "z": 82.01, "yaw": 262.1, "zone": "lived_village"},
+  {"k": "big_jar", "x": -343.85, "z": 84.08, "yaw": 279.0, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -344.8, "z": 83.63, "yaw": 261.5, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -338.75, "z": 84.27, "yaw": 94.4, "zone": "lived_village"},
+  {"k": "lumber_rack", "x": -344.98, "z": 79.08, "yaw": 85.3, "zone": "lived_village"},
+  {"k": "trestle", "x": -344.03, "z": 77.23, "yaw": 82.8, "zone": "lived_village"},
+  {"k": "shaving_horse", "x": -346.33, "z": 76.48, "yaw": 173.8, "zone": "lived_village"},
+  {"k": "wheel_stand", "x": -347.95, "z": 76.48, "yaw": 179.8, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -347.45, "z": 75.53, "yaw": 186.9, "zone": "lived_village"},
+  {"k": "shaving_horse", "x": -346.33, "z": 84.72, "yaw": 359.8, "zone": "lived_village"},
+  {"k": "bucket", "x": -345.79, "z": 85.67, "yaw": 4.4, "zone": "lived_village"},
+  {"k": "wheel_stand", "x": -347.71, "z": 84.72, "yaw": 359.6, "zone": "lived_village"},
+  {"k": "trestle", "x": -347.63, "z": 85.67, "yaw": 359.4, "zone": "lived_village"},
+  {"k": "big_jar", "x": -348.16, "z": 63.45, "yaw": 352.4, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -347.55, "z": 64.4, "yaw": 354.7, "zone": "lived_village"},
+  {"k": "big_jar", "x": -346.89, "z": 63.45, "yaw": 353.1, "zone": "lived_village"},
+  {"k": "pot", "x": -346.34, "z": 64.4, "yaw": 358.8, "zone": "lived_village"},
+  {"k": "buried_jar", "x": -343.57, "z": 63.45, "yaw": 7.1, "zone": "lived_village"},
+  {"k": "pot", "x": -343.18, "z": 64.4, "yaw": 354.0, "zone": "lived_village"},
+  {"k": "buried_jar", "x": -342.24, "z": 63.45, "yaw": 351.5, "zone": "lived_village"},
+  {"k": "bucket", "x": -341.84, "z": 64.4, "yaw": 7.6, "zone": "lived_village"},
   {"k": "buried_jar", "x": -349.3, "z": 62.08, "yaw": 268.3, "zone": "lived_village"},
   {"k": "pot", "x": -350.25, "z": 62.35, "yaw": 264.9, "zone": "lived_village"},
   {"k": "wheelbarrow_clay", "x": -349.3, "z": 60.14, "yaw": 266.9, "zone": "lived_village"},
   {"k": "crate_empty", "x": -350.25, "z": 60.53, "yaw": 278.0, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -340.49, "z": 63.45, "yaw": 353.5, "zone": "lived_village"},
-  {"k": "stool", "x": -339.94, "z": 64.4, "yaw": 359.9, "zone": "lived_village"},
-  {"k": "rocking_chair", "x": -336.75, "z": 62.2, "yaw": 92.0, "zone": "lived_village"},
-  {"k": "basket_logs", "x": -335.8, "z": 62.55, "yaw": 88.8, "zone": "lived_village"},
-  {"k": "bench", "x": -336.75, "z": 60.54, "yaw": 82.6, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -335.8, "z": 60.86, "yaw": 95.1, "zone": "lived_village"},
-  {"k": "joiner_bench", "x": -334.12, "z": 64.25, "yaw": 5.1, "zone": "lived_village"},
-  {"k": "crate_empty", "x": -333.79, "z": 65.2, "yaw": 352.3, "zone": "lived_village"},
-  {"k": "shaving_horse", "x": -333.22, "z": 64.25, "yaw": 8.2, "zone": "lived_village"},
-  {"k": "trestle", "x": -332.65, "z": 65.2, "yaw": 2.9, "zone": "lived_village"},
-  {"k": "shaving_horse", "x": -327.55, "z": 64.25, "yaw": 352.3, "zone": "lived_village"},
-  {"k": "basket_logs", "x": -327.19, "z": 65.2, "yaw": 0.5, "zone": "lived_village"},
-  {"k": "lumber_rack", "x": -326.56, "z": 64.25, "yaw": 5.8, "zone": "lived_village"},
-  {"k": "basket_logs", "x": -326.31, "z": 65.2, "yaw": 0.1, "zone": "lived_village"},
-  {"k": "shaving_horse", "x": -325.1, "z": 62.65, "yaw": 93.0, "zone": "lived_village"},
-  {"k": "basket_logs", "x": -324.15, "z": 63.22, "yaw": 91.7, "zone": "lived_village"},
-  {"k": "joiner_bench", "x": -325.1, "z": 60.66, "yaw": 83.4, "zone": "lived_village"},
-  {"k": "trestle", "x": -324.15, "z": 60.97, "yaw": 83.3, "zone": "lived_village"},
-  {"k": "bench", "x": -324.85, "z": 84.03, "yaw": 84.0, "zone": "lived_village"},
-  {"k": "stool", "x": -323.9, "z": 83.53, "yaw": 83.6, "zone": "lived_village"},
-  {"k": "laundry_cart", "x": -324.85, "z": 85.82, "yaw": 92.9, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -323.9, "z": 85.46, "yaw": 97.1, "zone": "lived_village"},
-  {"k": "sack_pile", "x": -362.96, "z": 65.45, "yaw": 8.8, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -362.66, "z": 66.4, "yaw": 1.1, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -361.82, "z": 65.45, "yaw": 358.9, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -361.46, "z": 66.4, "yaw": 355.5, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -354.79, "z": 65.45, "yaw": 352.0, "zone": "lived_village"},
-  {"k": "spades", "x": -354.31, "z": 66.4, "yaw": 8.7, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -353.6, "z": 65.45, "yaw": 0.5, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -352.45, "z": 64.09, "yaw": 86.7, "zone": "lived_village"},
-  {"k": "spades", "x": -351.5, "z": 64.22, "yaw": 95.4, "zone": "lived_village"},
-  {"k": "handcart", "x": -352.45, "z": 62.49, "yaw": 86.6, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -351.5, "z": 62.84, "yaw": 81.5, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -364.35, "z": 64.01, "yaw": 261.1, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -365.3, "z": 64.2, "yaw": 264.2, "zone": "lived_village"},
-  {"k": "handcart", "x": -364.35, "z": 62.7, "yaw": 262.7, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -365.3, "z": 62.9, "yaw": 268.9, "zone": "lived_village"},
-  {"k": "barrel_ramp", "x": -356.88, "z": 72.2, "yaw": 184.0, "zone": "lived_village"},
-  {"k": "barrel_ramp", "x": -358.01, "z": 72.2, "yaw": 180.8, "zone": "lived_village"},
-  {"k": "cask", "x": -364.17, "z": 72.2, "yaw": 171.1, "zone": "lived_village"},
-  {"k": "bucket", "x": -364.35, "z": 71.25, "yaw": 180.1, "zone": "lived_village"},
-  {"k": "barrel_ramp", "x": -365.29, "z": 72.2, "yaw": 176.0, "zone": "lived_village"},
-  {"k": "bucket", "x": -365.21, "z": 71.25, "yaw": 178.3, "zone": "lived_village"},
-  {"k": "barrel_ramp", "x": -366.45, "z": 73.45, "yaw": 261.7, "zone": "lived_village"},
-  {"k": "crate_empty", "x": -367.4, "z": 73.03, "yaw": 264.5, "zone": "lived_village"},
-  {"k": "spoke_barrel", "x": -366.45, "z": 76.81, "yaw": 275.3, "zone": "lived_village"},
-  {"k": "bucket", "x": -367.4, "z": 76.77, "yaw": 270.0, "zone": "lived_village"},
-  {"k": "cask", "x": -355.55, "z": 73.32, "yaw": 96.6, "zone": "lived_village"},
-  {"k": "bucket", "x": -354.6, "z": 73.28, "yaw": 87.9, "zone": "lived_village"},
-  {"k": "barrel_ramp", "x": -355.55, "z": 76.92, "yaw": 96.2, "zone": "lived_village"},
-  {"k": "crate_empty", "x": -354.6, "z": 76.73, "yaw": 85.6, "zone": "lived_village"},
-  {"k": "rocking_chair", "x": -272.6, "z": 82.63, "yaw": 342.1, "zone": "lived_village"},
-  {"k": "basket_logs", "x": -272.35, "z": 83.73, "yaw": 346.1, "zone": "lived_village"},
-  {"k": "big_jar", "x": -271.3, "z": 83.1, "yaw": 333.5, "zone": "lived_village"},
-  {"k": "stool", "x": -271.37, "z": 84.09, "yaw": 334.9, "zone": "lived_village"},
-  {"k": "laundry_cart", "x": -268.15, "z": 84.24, "yaw": 344.0, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -267.88, "z": 85.35, "yaw": 340.8, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -266.77, "z": 84.74, "yaw": 346.6, "zone": "lived_village"},
-  {"k": "crate_apples", "x": -266.75, "z": 85.76, "yaw": 332.7, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -265.27, "z": 83.92, "yaw": 71.3, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -264.44, "z": 84.41, "yaw": 73.3, "zone": "lived_village"},
-  {"k": "grain_bin", "x": -264.57, "z": 81.97, "yaw": 73.0, "zone": "lived_village"},
-  {"k": "crate_apples", "x": -263.78, "z": 82.58, "yaw": 63.0, "zone": "lived_village"},
-  {"k": "bench", "x": -273.28, "z": 81.02, "yaw": 253.0, "zone": "lived_village"},
-  {"k": "crate_apples", "x": -274.25, "z": 80.91, "yaw": 249.3, "zone": "lived_village"},
-  {"k": "rocking_chair", "x": -272.58, "z": 79.09, "yaw": 253.6, "zone": "lived_village"},
-  {"k": "bucket", "x": -273.58, "z": 79.05, "yaw": 257.7, "zone": "lived_village"},
-  {"k": "rocking_chair", "x": -258.87, "z": 92.23, "yaw": 311.7, "zone": "lived_village"},
-  {"k": "crate_empty", "x": -259.28, "z": 93.18, "yaw": 308.5, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -258.03, "z": 93.12, "yaw": 313.2, "zone": "lived_village"},
-  {"k": "basket_logs", "x": -258.41, "z": 94.09, "yaw": 318.3, "zone": "lived_village"},
-  {"k": "bench", "x": -255.74, "z": 95.54, "yaw": 313.8, "zone": "lived_village"},
-  {"k": "crate_empty", "x": -256.27, "z": 96.36, "yaw": 311.6, "zone": "lived_village"},
-  {"k": "stool", "x": -255.57, "z": 97.1, "yaw": 314.4, "zone": "lived_village"},
-  {"k": "rocking_chair", "x": -253.03, "z": 96.16, "yaw": 45.3, "zone": "lived_village"},
-  {"k": "stool", "x": -252.8, "z": 97.25, "yaw": 47.5, "zone": "lived_village"},
-  {"k": "bench", "x": -251.66, "z": 94.87, "yaw": 41.8, "zone": "lived_village"},
-  {"k": "basket_straw", "x": -251.42, "z": 95.94, "yaw": 37.9, "zone": "lived_village"},
-  {"k": "barrel_water", "x": -258.83, "z": 90.36, "yaw": 222.2, "zone": "lived_village"},
-  {"k": "crate_apples", "x": -259.8, "z": 89.97, "yaw": 231.3, "zone": "lived_village"},
-  {"k": "laundry_cart", "x": -257.39, "z": 89.0, "yaw": 226.4, "zone": "lived_village"},
-  {"k": "stool", "x": -258.21, "z": 88.47, "yaw": 224.7, "zone": "lived_village"},
-  {"k": "sack_pile", "x": -269.77, "z": 99.4, "yaw": 136.7, "zone": "lived_village"},
-  {"k": "spades", "x": -269.54, "z": 98.41, "yaw": 141.6, "zone": "lived_village"},
+  {"k": "lumber_rack", "x": -334.41, "z": 64.25, "yaw": 7.7, "zone": "lived_village"},
+  {"k": "trestle", "x": -333.95, "z": 65.2, "yaw": 352.5, "zone": "lived_village"},
+  {"k": "joiner_bench", "x": -333.25, "z": 64.25, "yaw": 1.2, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -332.73, "z": 65.2, "yaw": 4.8, "zone": "lived_village"},
+  {"k": "lumber_rack", "x": -327.47, "z": 64.25, "yaw": 2.7, "zone": "lived_village"},
+  {"k": "trestle", "x": -326.97, "z": 65.2, "yaw": 0.8, "zone": "lived_village"},
+  {"k": "joiner_bench", "x": -326.58, "z": 64.25, "yaw": 0.2, "zone": "lived_village"},
+  {"k": "basket_logs", "x": -326.0, "z": 65.2, "yaw": 0.3, "zone": "lived_village"},
+  {"k": "lumber_rack", "x": -325.1, "z": 62.79, "yaw": 95.8, "zone": "lived_village"},
+  {"k": "basket_logs", "x": -324.15, "z": 63.04, "yaw": 90.1, "zone": "lived_village"},
+  {"k": "shaving_horse", "x": -325.1, "z": 60.48, "yaw": 93.0, "zone": "lived_village"},
+  {"k": "basket_logs", "x": -324.15, "z": 61.04, "yaw": 91.7, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -324.85, "z": 83.75, "yaw": 84.6, "zone": "lived_village"},
+  {"k": "bucket", "x": -323.9, "z": 83.33, "yaw": 86.9, "zone": "lived_village"},
+  {"k": "bench", "x": -324.85, "z": 85.73, "yaw": 84.0, "zone": "lived_village"},
+  {"k": "stool", "x": -323.9, "z": 85.23, "yaw": 83.6, "zone": "lived_village"},
+  {"k": "handcart", "x": -362.91, "z": 65.45, "yaw": 353.3, "zone": "lived_village"},
+  {"k": "spades", "x": -362.75, "z": 66.4, "yaw": 355.5, "zone": "lived_village"},
+  {"k": "bucket", "x": -361.44, "z": 66.4, "yaw": 356.4, "zone": "lived_village"},
+  {"k": "sack_pile", "x": -354.96, "z": 65.45, "yaw": 357.1, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -354.33, "z": 66.4, "yaw": 3.1, "zone": "lived_village"},
+  {"k": "barrel_water", "x": -353.61, "z": 65.45, "yaw": 4.3, "zone": "lived_village"},
+  {"k": "handcart", "x": -352.45, "z": 64.32, "yaw": 81.5, "zone": "lived_village"},
+  {"k": "bucket", "x": -351.5, "z": 64.67, "yaw": 92.4, "zone": "lived_village"},
+  {"k": "barrel_water", "x": -352.45, "z": 62.44, "yaw": 86.7, "zone": "lived_village"},
+  {"k": "spades", "x": -351.5, "z": 62.57, "yaw": 95.4, "zone": "lived_village"},
+  {"k": "handcart", "x": -364.35, "z": 64.14, "yaw": 266.6, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -365.3, "z": 64.49, "yaw": 261.5, "zone": "lived_village"},
+  {"k": "barrel_water", "x": -364.35, "z": 62.36, "yaw": 261.1, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -365.3, "z": 62.55, "yaw": 264.2, "zone": "lived_village"},
+  {"k": "spoke_barrel", "x": -357.1, "z": 72.2, "yaw": 183.7, "zone": "lived_village"},
+  {"k": "barrel_ramp", "x": -357.98, "z": 72.2, "yaw": 184.0, "zone": "lived_village"},
+  {"k": "barrel_ramp", "x": -364.01, "z": 72.2, "yaw": 180.8, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -364.52, "z": 71.25, "yaw": 178.9, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -365.69, "z": 71.25, "yaw": 173.7, "zone": "lived_village"},
+  {"k": "spoke_barrel", "x": -366.45, "z": 73.57, "yaw": 263.6, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -367.4, "z": 73.15, "yaw": 273.6, "zone": "lived_village"},
+  {"k": "cask", "x": -366.45, "z": 77.11, "yaw": 262.6, "zone": "lived_village"},
+  {"k": "bucket", "x": -367.4, "z": 76.68, "yaw": 265.5, "zone": "lived_village"},
+  {"k": "cask", "x": -355.55, "z": 73.63, "yaw": 97.9, "zone": "lived_village"},
+  {"k": "bucket", "x": -354.6, "z": 73.36, "yaw": 88.5, "zone": "lived_village"},
+  {"k": "spoke_barrel", "x": -355.55, "z": 77.07, "yaw": 84.7, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -354.6, "z": 76.57, "yaw": 96.2, "zone": "lived_village"},
+  {"k": "bench", "x": -272.43, "z": 82.69, "yaw": 340.7, "zone": "lived_village"},
+  {"k": "stool", "x": -272.59, "z": 83.64, "yaw": 342.1, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -271.39, "z": 83.07, "yaw": 347.7, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -271.32, "z": 84.1, "yaw": 337.5, "zone": "lived_village"},
+  {"k": "rocking_chair", "x": -268.15, "z": 84.24, "yaw": 334.8, "zone": "lived_village"},
+  {"k": "stool", "x": -268.09, "z": 85.27, "yaw": 345.0, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -266.96, "z": 84.67, "yaw": 348.0, "zone": "lived_village"},
+  {"k": "stool", "x": -266.99, "z": 85.67, "yaw": 348.7, "zone": "lived_village"},
+  {"k": "big_jar", "x": -265.18, "z": 83.66, "yaw": 72.4, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -264.5, "z": 84.58, "yaw": 66.4, "zone": "lived_village"},
+  {"k": "grain_bin", "x": -264.64, "z": 82.18, "yaw": 65.3, "zone": "lived_village"},
+  {"k": "stool", "x": -263.79, "z": 82.61, "yaw": 63.6, "zone": "lived_village"},
+  {"k": "big_jar", "x": -273.28, "z": 81.0, "yaw": 243.2, "zone": "lived_village"},
+  {"k": "bucket", "x": -274.25, "z": 80.89, "yaw": 245.4, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -272.7, "z": 79.4, "yaw": 245.9, "zone": "lived_village"},
+  {"k": "crate_empty", "x": -273.67, "z": 79.31, "yaw": 244.4, "zone": "lived_village"},
+  {"k": "big_jar", "x": -258.89, "z": 92.2, "yaw": 319.9, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -259.34, "z": 93.11, "yaw": 314.7, "zone": "lived_village"},
+  {"k": "laundry_cart", "x": -258.19, "z": 92.95, "yaw": 308.3, "zone": "lived_village"},
+  {"k": "basket_logs", "x": -258.4, "z": 94.11, "yaw": 320.7, "zone": "lived_village"},
+  {"k": "barrel_water", "x": -255.84, "z": 95.44, "yaw": 315.6, "zone": "lived_village"},
+  {"k": "bucket", "x": -256.22, "z": 96.41, "yaw": 316.8, "zone": "lived_village"},
+  {"k": "bench", "x": -255.03, "z": 96.29, "yaw": 314.6, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -255.61, "z": 97.06, "yaw": 314.8, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -253.06, "z": 96.19, "yaw": 36.8, "zone": "lived_village"},
+  {"k": "bucket", "x": -252.61, "z": 97.06, "yaw": 36.0, "zone": "lived_village"},
+  {"k": "rocking_chair", "x": -251.64, "z": 94.85, "yaw": 37.9, "zone": "lived_village"},
+  {"k": "bucket", "x": -251.45, "z": 95.97, "yaw": 39.7, "zone": "lived_village"},
+  {"k": "big_jar", "x": -258.91, "z": 90.43, "yaw": 225.5, "zone": "lived_village"},
+  {"k": "basket_straw", "x": -259.77, "z": 89.94, "yaw": 220.4, "zone": "lived_village"},
+  {"k": "spinning_wheel", "x": -257.29, "z": 88.9, "yaw": 214.5, "zone": "lived_village"},
+  {"k": "crate_apples", "x": -258.27, "z": 88.52, "yaw": 223.4, "zone": "lived_village"},
+  {"k": "sack_pile", "x": -269.64, "z": 99.49, "yaw": 151.0, "zone": "lived_village"},
+  {"k": "spades", "x": -269.48, "z": 98.44, "yaw": 151.0, "zone": "lived_village"},
   {"k": "sack_pile", "x": -270.74, "z": 98.72, "yaw": 140.8, "zone": "lived_village"},
   {"k": "sack_pile", "x": -274.79, "z": 95.89, "yaw": 147.5, "zone": "lived_village"},
   {"k": "crate_empty", "x": -274.61, "z": 94.85, "yaw": 150.2, "zone": "lived_village"},
@@ -11945,8 +12251,8 @@
   {"k": "rubble", "x": -415.48, "z": -360.83, "yaw": 26.1, "zone": "nw_hill", "s": 0.81},
   {"k": "rubble", "x": -412.97, "z": -361.65, "yaw": 110.1, "zone": "nw_hill", "s": 1.16},
   {"k": "rubble", "x": -415.81, "z": -366.18, "yaw": 295.5, "zone": "nw_hill", "s": 0.95},
-  {"k": "rubble", "x": -416.88, "z": -369.46, "yaw": 277.2, "zone": "nw_hill", "s": 1.28},
-  {"k": "rubble", "x": -408.63, "z": -395.8, "yaw": 184.7, "zone": "nw_hill", "s": 0.71},
+  {"k": "rubble", "x": -421.57, "z": -400.63, "yaw": 51.2, "zone": "nw_hill", "s": 0.89},
+  {"k": "rubble", "x": -454.79, "z": -376.87, "yaw": 126.5, "zone": "nw_hill", "s": 1.37},
   {"k": "rubble", "x": -455.99, "z": -372.97, "yaw": 118.1, "zone": "nw_hill", "s": 0.85},
   {"k": "rubble", "x": -452.13, "z": -373.88, "yaw": 60.1, "zone": "nw_hill", "s": 0.71},
   {"k": "rubble", "x": -453.81, "z": -392.42, "yaw": 70.5, "zone": "nw_hill", "s": 1.13},

@@ -357,6 +357,9 @@ def build_zones(items):
         w = np.clip(weight, 0, 1)[..., None]
         tint = tint * (1 - w) + np.array(col) * w
     tint = np.clip(tint * (1 + 0.10 * fine[..., None]), 0, 1)
+    for line, r, col, force in borgo.greens():                       # ruscello, piede dei muri, orti: erba fresca
+        w = (force * smoothstep(r, r * 0.35, dist_to_polyline(X, Z, line) + 1.2 * fine))[..., None]
+        tint = tint * (1 - w) + np.array(col) * w
     # la terra battuta (strade, piazze, sotto gli edifici) tiene il suo colore, appena raffreddato
     earth = np.zeros((N, N), np.float32)
     for p in PATHS.values():
@@ -370,6 +373,9 @@ def build_zones(items):
         cut = (slice(max(i - k, 0), i + k), slice(max(j - k, 0), j + k))
         earth[cut] = np.maximum(earth[cut], smoothstep(r + 5, r - 1, np.hypot(X[cut] - x, Z[cut] - z)))
     tint = tint * (1 - earth[..., None]) + np.array([0.90, 0.93, 1.0]) * earth[..., None]
+    for area in places.PAVED:                                        # selciato di pietra chiara, non arancione
+        m = polygon_mask(area["poly"])[..., None] * (1 if area["layer"] == "stone" else 0)
+        tint = tint * (1 - m) + np.array([0.90, 0.94, 0.98]) * (1 + 0.10 * fine[..., None]) * m
     clear = 1 - np.clip(scorched + chalk, 0, 1)
     return tint, np.stack([meadow * clear, heath * clear, wheat * (1 - meadow) * clear], -1)
 
@@ -714,6 +720,7 @@ def main():
         lanes=[dict(id="hill_lane", width_m=1.7, pts=[list(borgo.world(p)) for p in borgo.LANE])],
         no_cliffs=[[*borgo.world((0, 24)), 46]],
         lines=borgo.green_lines(lambda x, z: any(places.gap(i, x, z) < 0.5 for i in items if i["k"] in places.FOOT and i["zone"] == "nw_hill")),
+        worn=borgo.worn(random.Random(SEED + 77)),
         brooks=[dict(id="hill_brook", width_m=0.95, pts=[list(borgo.world(p)) for p in borgo.BROOK])],
         fields=[dict(id=f["id"], c=list(f["c"]), size=list(f["size"]), yaw=f["yaw"]) for f in FIELDS],
         villages=[dict(id="empty_village", c=list(EMPTY_VILLAGE["c"]), r=26), dict(id="lived_village", c=list(LIVED_VILLAGE["c"]), r=10)],
