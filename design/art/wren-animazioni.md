@@ -88,3 +88,23 @@ circa 5,5–6 m/s, dove il fattore torna sotto 1,5×.
 
 - Fogli di controllo (vista laterale e frontale): `production/qa/evidence/wren-animazioni/`.
 - Test del giocatore e dell'equipaggiamento in Godot: vedi la PR.
+
+## Terza ondata (21/12/2026): parkour, arco, oggetti, colpi subiti
+
+Undici clip dalla libreria Higgsfield (`3d_rigging` sulla mesh statica di Wren, 8 crediti ciascuna), ritargettate con `scripts/wren_meshy_retarget.py`. Job e id di libreria in `assets/ai-generated/AI_ASSET_LOG.md`. L'import di Godot toglie `_Loop` dal nome e accende il ciclo: in gioco `Climb_Loop` si chiama `Climb` e `Ledge_Hang_Loop` si chiama `Ledge_Hang`.
+
+| Nome in Godot | Libreria | Opzioni del ritarget | Durata | Note |
+| --- | --- | --- | --- | --- |
+| `Vault` | 428 | `--pin` | 0,833 s | percorre 2,63 m in avanti; bloccata sull'origine, lo spostamento lo dà il controller |
+| `Ledge_Hang` | 482 | `--range 1.3 1.9 --wholeloop --pin` | 0,583 s, ciclo | appeso al bordo con le due mani |
+| `Ledge_Climb` | 444 climbing_up_wall | | 2,0 s | dal bordo alla cima |
+| `Climb` | 438 Ladder_Climb_Loop | `--loop` | 1,542 s, ciclo | scala o parete |
+| `Slide` | 516 | `--pin` | 1,5 s | percorre 4,94 m; bloccata sull'origine |
+| `Bow` | 41 | `--range 0 5.0` | 5,0 s | tende e scocca |
+| `PickUp` | 276 | `--range 0 3.0` | 3,0 s | si china e raccoglie |
+| `Use_Tool` | 342 Stand_and_Drink | `--range 0 6.5` | 6,5 s | usare un oggetto di consumo |
+| `Hit_Front` | 178 | `--pin` | 1,625 s | colpo da davanti |
+| `Hit_Back` | 179 | | 1,167 s | colpo da dietro |
+| `Knock_Down` | 187 | `--pin` | 2,5 s | a terra; la clip partiva a 1,17 m dall'origine |
+
+Fogli di controllo: `production/qa/evidence/wren-clip/`. Il collegamento all'AnimationTree è del thread del prototipo.
