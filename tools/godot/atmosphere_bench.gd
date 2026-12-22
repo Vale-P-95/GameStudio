@@ -49,6 +49,8 @@ func _ready() -> void:
 		await get_tree().process_frame
 		for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 			node.queue_free()
+		# The preset screen pauses the tree; the nodes of the land must run while measuring.
+		get_tree().paused = false
 		var views: Dictionary = VIEWS[level]
 		for view_name: String in views:
 			var view: Array = views[view_name]
