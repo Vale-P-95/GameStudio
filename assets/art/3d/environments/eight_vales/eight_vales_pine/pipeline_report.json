@@ -1,0 +1,376 @@
+{
+ "id": "eight_vales_pine",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 8.9,
+   "result": {
+    "step": "prep",
+    "tris_raw": 498348,
+    "welded_verts": 56064,
+    "parts_found": 2,
+    "parts_kept": 2,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 8.3312,
+    "height_total_m": 9.0,
+    "tris_high": 498348,
+    "dimensions_m": [
+     0.551,
+     0.611,
+     1.08
+    ],
+    "seconds": 7.7
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.2,
+   "result": {
+    "step": "decimate",
+    "tris_before": 498348,
+    "tris_low": 24000,
+    "opposite_face_edges": 1608,
+    "edges": 36000,
+    "seconds": 6.6
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "eight_vales_pine": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/pino/out_orig/eight_vales_pine/_work/eight_vales_pine_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 119.2,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.22617,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Eight_Vales_Pine_N.png",
+     "basecolor": "//../textures/T_Eight_Vales_Pine_BC.png",
+     "roughness": "//../textures/T_Eight_Vales_Pine_R.png",
+     "ao": "//../textures/T_Eight_Vales_Pine_AO.png"
+    },
+    "saved": "/tmp/pino/out_orig/eight_vales_pine/_work/eight_vales_pine_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "material": "M_Eight_Vales_Pine",
+    "maps": {
+     "basecolor": "T_Eight_Vales_Pine_BC.png",
+     "roughness": "T_Eight_Vales_Pine_R.png",
+     "ao": "T_Eight_Vales_Pine_AO.png",
+     "normal": "T_Eight_Vales_Pine_N.png"
+    },
+    "assigned": [
+     "eight_vales_pine"
+    ],
+    "saved": "/tmp/pino/out_orig/eight_vales_pine/_work/eight_vales_pine_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Eight_Vales_Pine"
+    ],
+    "images": [
+     "//textures/T_Eight_Vales_Pine_AO.png",
+     "//textures/T_Eight_Vales_Pine_BC.png",
+     "//textures/T_Eight_Vales_Pine_N.png",
+     "//textures/T_Eight_Vales_Pine_R.png"
+    ],
+    "tris": 24000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 1.7,
+   "result": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+     "floating/detached part in eight_vales_pine (1604 verts at [-0.689, 0.962, 4.854])"
+    ],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0007,
+    "zfighting": [],
+    "floating": [
+     {
+      "object": "eight_vales_pine",
+      "island_verts": 1604,
+      "center": [
+       -0.689,
+       0.962,
+       4.854
+      ]
+     }
+    ],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "eight_vales_pine": {
+      "verts": 11870,
+      "faces": 24000,
+      "tris": 24000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.83,
+      "uv_coverage_pct": 31.0
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "eight_vales_pine": {
+      "LOD0": 24000,
+      "LOD1": 7200,
+      "LOD2": 2400
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/pino/out_orig/eight_vales_pine/eight_vales_pine.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pino/out_orig/eight_vales_pine/eight_vales_pine.glb",
+      "ok": true,
+      "kb": 38346.0,
+      "objects": [
+       "eight_vales_pine"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 24000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/pino/out_orig/eight_vales_pine/eight_vales_pine.glb",
+    "bytes": 39266300,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 24000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      4.5864801,
+      5.0862253,
+      8.9985444
+     ],
+     "center_m": [
+      -0.0011000633239746094,
+      0.0029450654983520508,
+      4.499948636541376
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 24000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      4.5864801,
+      5.0862253,
+      8.9985444
+     ],
+     "center_m": [
+      -0.0011000633239746094,
+      0.0029450654983520508,
+      4.499948636541376
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pino/out_orig/eight_vales_pine/eight_vales_pine_LOD1.glb",
+      "ok": true,
+      "kb": 37594.1,
+      "objects": [
+       "eight_vales_pine_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 7200,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pino/out_orig/eight_vales_pine/eight_vales_pine_LOD2.glb",
+      "ok": true,
+      "kb": 37327.5,
+      "objects": [
+       "eight_vales_pine_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 2400,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 75.3,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/pino/out_orig/eight_vales_pine/review/eight_vales_pine_clay_34.png",
+     "/tmp/pino/out_orig/eight_vales_pine/review/eight_vales_pine_color_34.png",
+     "/tmp/pino/out_orig/eight_vales_pine/review/eight_vales_pine_clay_laterale.png",
+     "/tmp/pino/out_orig/eight_vales_pine/review/eight_vales_pine_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": false,
+ "qa_errors": [
+  "floating/detached part in eight_vales_pine (1604 verts at [-0.689, 0.962, 4.854])"
+ ],
+ "export_pass": true,
+ "tris": 24000,
+ "dimensions_m": [
+  4.5864801,
+  5.0862253,
+  8.9985444
+ ],
+ "seconds": 224.8
+}

@@ -9,5 +9,6 @@ Dalla tavola `assets/art/concept/environments/eight-vales-elementi-ripetibili-sh
 | `eight_vales_torii/` portale torii | 4 m x ~5 m | 8.000 | 0,4 |
 | `eight_vales_stone_lantern/` lanterna di pietra | 1,5 m | 8.000 | 4,7 (vedi README: blu cotto tolto) |
 | `eight_vales_wine_vat/` tino del vino | 1,5 m | 8.000 | 1,0 |
+| `eight_vales_pine/` pino nero giapponese | 9 m | 24.000 | colore della base (vedi README) |
 
-Il pino non c'è: la base ha la chioma a dischi piatti e non somiglia alla tavola (nuvole di aghi tondeggianti). Va rigenerata.
+Il pino viene da una seconda base a 4 viste: la prima, da una vista, aveva la chioma a dischi piatti.
