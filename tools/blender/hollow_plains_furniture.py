@@ -30,7 +30,7 @@ def turn(mb, prof, col=None, c=(0, 0, 0), reg=None, n=12, sm=0, **k):
         P = [prof[0]]+list(prof)+[prof[-1]]; prof = [tuple(.5*(2*b+(c_-a)*t+(2*a-5*b+4*c_-d)*t*t+(3*b-a-3*c_+d)*t**3) for a, b, c_, d in zip(P[i], P[i+1], P[i+2], P[i+3])) for i in range(len(P)-3) for t in (j/(sm+1) for j in range(sm+1))]+[prof[-1]]; prof = [(max(0, r), z, q) for r, z, q in prof]
     if col is None: lathe(mb, prof, reg or WOODS[0], c, n=n, **k); return
     with tint(mb, col): lathe(mb, prof, reg or WOODS[1], c, n=n, **k)
-def rod(mb, a, b, r, col=IRONC, r1=None, n=7, reg=None):
+def rod(mb, a, b, r, col=IRONC, r1=None, n=10, reg=None):
     """Asta liscia tra due punti."""
     a, b = Vector(a), Vector(b); v = b-a; L = v.length; r1 = r if r1 is None else r1; o = mb.M.copy(); mb.M = o @ Matrix.Translation(a) @ v.to_track_quat('Z', 'Y').to_matrix().to_4x4()
     turn(mb, [(0, 0, .7), (r, 0, .7), (r1, L, 1), (0, L, 1)], col, reg=reg or PLASTER, n=n); mb.M = o
@@ -67,14 +67,20 @@ def flame(mb, R, h=.3, w=.16, k=3):
         x, y, q = R.uniform(-w, w)*.7, R.uniform(-w, w)*.4, R.uniform(.6, 1.)*h; sx = R.uniform(-.05, .05)
         for col, m in (('#EE5A12', 1.), ('#FF9420', .70), ('#FFD654', .42)):
             with glow(mb, col), put(mb, x, y-w*.50*(1-m), 0, 0, 0, sx*200): lathe(mb, [(.0, 0, 1), (w*.42*m, q*.14*m, 1), (w*.36*m, q*.4*m, 1), (w*.13*m, q*.75*m, 1), (0, q*m, 1)], PLASTER, n=7)
+def ash(mb, w, d):
+    """Mucchio di cenere basso, dal bordo irregolare."""
+    n = 26; vs, cs = [(0, 0, .012)], [.9]
+    for q, z in ((.35, .010), (.65, -.002), (.88, -.026), (1.02, -.085)):
+        for i in range(n): a = 6.283*i/n; k = q*(1+.16*n3((math.cos(a)*2, math.sin(a)*2, 4), 1.)); vs.append((w*.56*k*math.cos(a), d*.60*k*math.sin(a), z+.010*n3((k*9*math.cos(a), k*9*math.sin(a), 1), 1.))); cs.append(.62+.35*n3((k*6*math.cos(a), k*6*math.sin(a), 7), 1.)+.12*q)
+    mb.add(vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+j*n+i, 1+(j+1)*n+i, 1+(j+1)*n+(i+1) % n, 1+j*n+(i+1) % n) for j in range(3) for i in range(n)], [uv(PLASTER, .5+.4*x/max(w, .1), .5+.4*y/max(w, .1)) for x, y, _ in vs], cs)
 def embers(mb, R, w, d, k=20, s=.07, lit=.7):
-    """Letto di braci: carboni scuri e carboni accesi."""
-    for _ in range(k):
-        p = (R.uniform(-w, w)/2, R.uniform(-d, d)/2, R.uniform(-.02, .03)); q = s*R.uniform(.8, 1.4)
-        if R.random() < lit:
-            with glow(mb, R.choice(('#B8300A', '#E0520C', '#F87A16', '#FFA430'))): lathe(mb, [(q*.5, 0, .5), (q*.62, q*.4, .9), (0, q*.8, 1)], PLASTER, p, n=6, wob=.3, seed=R.random()*9)
-        else:
-            with tint(mb, '#3A3434'): boulder(mb, R, p, (q*1.3, q*1.2, q), .2)
+    """Letto di braci: cenere grigia e tanti carboni piccoli; crosta e calore che pulsa li disegna interior_glow.gdshader."""
+    o = getattr(mb, 'cls', None); mb.cls = None
+    with tint(mb, '#6A605A'): ash(mb, w, d)
+    mb.cls = o
+    for _ in range(int(k*2.1)):
+        a, q = R.uniform(0, 6.283), R.random()**.6; p = (w*.5*q*math.cos(a), d*.5*q*math.sin(a), R.uniform(-.015, .022)*(1.4-q)); e = s*R.uniform(.45, .95); hot = R.random() < lit*(1.25-q*.6)
+        with glow(mb, R.choice(('#C8400E', '#E8641A', '#F48A2A')) if hot else '#3A2A26'): boulder(mb, R, p, (e*1.25, e*1.05, e*.9), .22)
 def candle(mb, R, x, y, z, h=.12):
     turn(mb, [(0, 0, .7), (.055, 0, .7), (.06, .015, 1), (.02, .02, .8)], BRASS, (x, y, z), PLASTER, 10); turn(mb, [(.022, .015, .8), (.021, h, 1), (0, h+.004, 1)], '#F2E6C6', (x, y, z), PLASTER, 8)
     with glow(mb, '#FFB43A'): lathe(mb, [(0, 0, 1), (.014, .02, 1), (.008, .05, 1), (0, .075, 1)], PLASTER, (x, y, z+h+.005), n=6)
@@ -84,7 +90,12 @@ def lamp(mb, R, x, y, z, s=1.3):
         log_iron(mb, R, (0, 0, -.02), (0, 0, -.12))
         turn(mb, [(.10, -.17, .8), (.075, -.13, 1), (.02, -.10, 1), (0, -.10, 1)], IRONC, reg=PLASTER, n=6); turn(mb, [(0, -.42, .7), (.10, -.42, .7), (.10, -.385, 1), (0, -.385, 1)], IRONC, reg=PLASTER, n=6)
         for i in range(6): a = math.pi*i/3; rod(mb, (.082*math.cos(a), .082*math.sin(a), -.39), (.072*math.cos(a), .072*math.sin(a), -.16), .007, IRONC, n=4)
-        with glow(mb, '#F59A28'): lathe(mb, [(.068, -.385, .9), (.070, -.28, 1), (.060, -.165, .9)], PLASTER, n=6)
+        with glow(mb, '#FFFFFF'):                                                                   # vetro: cuore chiaro della fiamma, ambra scura verso il ferro
+            mb.t = None; Z = ((-.385, .068, '#A8440E'), (-.335, .070, '#EE8420'), (-.285, .070, '#FFE9A6'), (-.235, .067, '#FFBE4A'), (-.165, .060, '#B9520F')); n = 12; V = []; K = []
+            for zz, rr, c in Z:
+                for i in range(n): a = math.pi*i/6; q = 1. if i % 2 else .62; V.append((rr*(.87 if i % 2 else 1)*math.cos(a), rr*(.87 if i % 2 else 1)*math.sin(a), zz)); K.append(tuple(v*q for v in hx(c)))
+            mb.add(V, [(n*j+i, n*j+(i+1) % n, n*j+n+(i+1) % n, n*j+n+i) for j in range(len(Z)-1) for i in range(n)], [uv(PLASTER, .4, .4)]*len(V), K, smooth=True)
+        ring_ = [(.078*math.cos(math.pi*i/3), .078*math.sin(math.pi*i/3), -.275) for i in range(6)]; [rod(mb, ring_[i], ring_[(i+1) % 6], .005, IRONC, n=4) for i in range(6)]
 def p_wall_lantern(R):
     mb = MB(); box(mb, R, (0, -.02, 0), (.10, .04, .30), HONEY, long=2); rod(mb, (0, -.03, .08), (0, -.30, .12), .013); rod(mb, (0, -.03, -.08), (0, -.22, .10), .010); lamp(mb, R, 0, -.28, .12); return mb
 def p_hanging_lantern(R, drop=.5): mb = MB(); rod(mb, (0, 0, 0), (0, 0, -drop), .008); lamp(mb, R, 0, 0, -drop, 1.5); return mb
@@ -147,6 +158,16 @@ def drops(mb, x, y, z, w, d, col, k=6, R=random):
     for _ in range(k*3):
         r = R.uniform(.03, .11)*max(w, d)*R.uniform(.5, 1); a0, b0, c0 = (R.uniform(0, 6.28) for _ in range(3)); cx, cy = x+R.gauss(0, w*.28), y+R.gauss(0, d*.28); q = [r*(1+.22*math.sin(2*a+a0)+.13*math.sin(3*a+b0)+.07*math.sin(5*a+c0)) for a in (2*math.pi*i/n for i in range(n))]; zz = z+R.uniform(0, .003)
         with tint(mb, col): mb.add([(cx, cy, zz+.003)]+[(cx+q[i]*math.cos(2*math.pi*i/n), cy+q[i]*math.sin(2*math.pi*i/n), zz) for i in range(n)], [(0, 1+i, 1+(i+1) % n) for i in range(n)], [uv(PLASTER, .4, .4)]+[uv(PLASTER, .4+.2*math.cos(2*math.pi*i/n), .4+.2*math.sin(2*math.pi*i/n)) for i in range(n)], [1.]+[.93]*n, mat=1, smooth=False)
+def dust(mb, R, x, y, z, w, d, col='#F4E8D2', ground='#A8533A', k=700):
+    """Polvere sparsa (farina, gesso, segatura): velo sfumato al centro e granelli sempre piu' radi verso il bordo."""
+    a, b = hx(col), hx(ground); o, mb.t = getattr(mb, 't', None), None; ph = [R.uniform(0, 6.28) for _ in range(3)]
+    for i in range(k):
+        t = R.uniform(0, 6.28); q = abs(R.gauss(0, .42)); e = 1+.35*math.sin(2*t+ph[0])+.22*math.sin(3*t+ph[1])+.16*math.sin(5*t+ph[2]); px, py = x+w/2*q*e*math.cos(t), y+d/2*q*e*math.sin(t); veil = i < k*.22
+        r = R.uniform(.035, .085)*max(.15, 1-q) if veil else .004+.022*R.random()**3*max(.2, 1.2-q); m = min(1, max(.10, (.34 if veil else .85)*(1-.55*q))*R.uniform(.8, 1.15)); c = tuple(lerp(u, v, m) for u, v in zip(b, a)); n = 7 if veil else 5; zz = z+(.0005 if veil else .002)+.0014*i/k
+        if veil:                                                                                             # il velo svanisce nel colore del pavimento
+            n = 10; rim_ = tuple(lerp(u, v, m*.12) for u, v in zip(b, a)); mb.add([(px, py, zz)]+[(px+r*R.uniform(.8, 1.7)*math.cos(6.283*j/n), py+r*R.uniform(.8, 1.7)*math.sin(6.283*j/n), zz) for j in range(n)], [(0, 1+j, 1+(j+1) % n) for j in range(n)], [uv(PLASTER, .4, .4)]*(n+1), [c]+[rim_]*n, mat=1, smooth=False); continue
+        mb.add([(px+r*R.uniform(.55, 1.2)*math.cos(6.283*j/n), py+r*R.uniform(.55, 1.2)*math.sin(6.283*j/n), zz) for j in range(n)], [tuple(range(n))], [uv(PLASTER, .4, .4)]*n, [c]*n, mat=1, smooth=False)
+    mb.t = o
 def view(mb, w, h, seed=0, lit=1.):
     """Paesaggio oltre un'apertura (cielo, colline dorate, prato) sul piano XZ, bordo basso a z = 0."""
     H = lambda x, b, a, f: h*(b+a*math.sin(x/w*f+seed)); n = 12
@@ -232,6 +253,9 @@ def p_rug_round(R, r=.9, cols=(TEAL, CREAM, '#A8656B', '#8A8A5A')):
     mb = MB(); n = max(4, round(r/.075)); w = r/n
     for i in range(n): turn(mb, [(w*(i+1), .002, .55), (w*(i+.7), .021, .95), (w*(i+.35), .022, 1), (max(0, w*i-.004), .002, .6)], cols[(i*7//3) % len(cols)], reg=PLASTER, n=36, wob=.015, seed=i)
     return mb
+def mb_quad(mb, p, c, q=1.):
+    a = (p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[1][1]-p[0][1])*(p[2][0]-p[0][0])
+    with tint(mb, c): quad(mb, p if a > 0 else p[::-1], PLASTER, q)
 def p_rug(R, w=3., d=2., cols=('#5E3A58', '#B98A3E', '#7A4260', '#C9A050', '#6A3E5E')):
     """Tappeto rettangolare a cornici con rombi e frange."""
     mb = MB(); z = .008; e = 0
@@ -245,8 +269,23 @@ def p_rug(R, w=3., d=2., cols=('#5E3A58', '#B98A3E', '#7A4260', '#C9A050', '#6A3
         for s_, c in ((.23, cols[1]), (.17, cols[2]), (.08, cols[3])):
             z += .0008
             with tint(mb, c): quad(mb, [(x-s_, 0, z), (x, -s_*1.6, z), (x+s_, 0, z), (x, s_*1.6, z)], PLASTER, 1.)
-    for i in range(int(d/.05)):
-        for sx in (-1, 1): y = -d/2+.05*(i+.5); box(mb, R, (sx*(w/2+.035), y, .008), (.08, .018, .008), CREAM, bev=.002)
+    z += .0008; dm = lambda x, y, a_, b_, c, q=1.: [mb_quad(mb, [(x-a_, y, z), (x, y-b_, z), (x+a_, y, z), (x, y+b_, z)], c, q)]
+    def edge(off, step, fn):                                                                         # motivo ripetuto lungo la cornice
+        a, b = w/2-off, d/2-off
+        for n_, L, put_ in ((max(4, round(2*a/step)), a, lambda t, s_: (t, s_*b, 0)), (max(3, round(2*b/step)), b, lambda t, s_: (s_*a, t, 1))):
+            for i in range(n_):
+                for s_ in (-1, 1): fn(i, *put_(-L+2*L*(i+.5)/n_, s_))
+    edge(.26, .15, lambda i, x, y, v: (dm(x, y, .030 if v else .052, .052 if v else .030, cols[3] if i % 2 else '#4A6A78'), dm(x, y, .012, .012, cols[2])))
+    edge(.26, .15, lambda i, x, y, v: [mb_quad(mb, [(x+(.075 if not v else k), y+(k if not v else .075), z), (x+(.090 if not v else k*.35), y+(k*.35 if not v else .090), z), (x+(.075 if not v else k*.2), y+(k*.2 if not v else .075), z), (x+(.060 if not v else k*.35), y+(k*.35 if not v else .060), z)][::1 if (k > 0) == bool(v) else -1], cols[1]) for k in (-.045, .045)])
+    edge(.05, .075, lambda i, x, y, v: dm(x, y, .018, .018, cols[3] if i % 2 else '#C98A5E')); z += .0008
+    for i in range(k):                                                                               # rametti e stelline nel campo
+        x = -a+2*a*(i+.5)/k
+        for s_ in (-1, 1):
+            for q in range(4): dm(x+(.09+.045*q)*s_, .30+.012*q*q, .024-.003*q, .012, cols[1], .95); dm(x+(.09+.045*q)*s_, -.30-.012*q*q, .024-.003*q, .012, cols[1], .95)
+            if i < k-1: dm(x+a/k, s_*(b-.10), .045, .030, '#4A6A78'); dm(x+a/k, s_*(b-.10), .018, .012, cols[3])
+        dm(x, 0, .030, .046, '#4A6A78'); dm(x, 0, .012, .018, cols[3])
+    for i in range(int(d/.032)):
+        for sx in (-1, 1): y = -d/2+.032*(i+.5); L = R.uniform(.055, .095); t = R.uniform(-.018, .018); tube(mb, [(sx*w/2, y, .010), (sx*(w/2+L*.5), y+t*.4, .012), (sx*(w/2+L), y+t, .005)], .0055, .004, CREAM, 5, PLASTER, 2)
     for v in range(len(mb.v)): p = mb.v[v]; p.z += .004*math.sin(p.x*3)*math.sin(p.y*4)+.004
     return mb
 def p_pegs(R, w=.8, hang=((-.2, .32, .95, '#7A4260'), (.2, .30, .90, TEAL))):
@@ -272,7 +311,7 @@ def p_bread_oven(R):
             with put(mb, 0, -1.10 if top else -1.12, z0):
                 quad(mb, [(-hw, -.09, 0), (hw, -.09, 0), (hw, -.03, hh+.18), (-hw, -.03, hh+.18)], DARK, 1.)
                 if top:
-                    with put(mb, 0, -.12, .02): embers(mb, R, .66, .08, 34, .075, .85); flame(mb, R, .30, .20, 4)
+                    with put(mb, 0, -.12, .02): embers(mb, R, .66, .08, 34, .075, .85); flame(mb, R, .38, .52, 4)
                 k = 9 if top else 7
                 for i in range(k):
                     a = 180*(i+.5)/k
@@ -332,7 +371,7 @@ def p_forge(R):
         for i in range(7):
             with put(mb, -w/2+w*(i+.5)/7, -d/2+.02, h, 0, -90), tint(mb, '#7E7672'): stone(mb, R, -.12, -.10, .24, .24, .10)
         with put(mb, -.05, .05, h+.03): embers(mb, R, 1.35, .85, 95, .09, .62); 
-        with put(mb, -.1, .12, h+.10): embers(mb, R, .75, .5, 50, .09, .95); flame(mb, R, .42, .30, 6)
+        with put(mb, -.1, .12, h+.10): embers(mb, R, .75, .5, 50, .09, .95); flame(mb, R, .52, .66, 6)
         with put(mb, .25, -d/2-.10, 0): quad(mb, [(-.24, -.02, .06), (.24, -.02, .06), (.24, -.02, .42), (-.24, -.02, .42)], DARK, 1.); 
         with put(mb, .25, -d/2-.16, .08): embers(mb, R, .4, .08, 16, .06, .8)
         prof = [(.92, .62, 1.72), (.90, .60, 1.86), (.42, .34, 2.45), (.26, .24, 2.75), (.25, .23, 4.1)]                      # cappa di lamiera
@@ -502,7 +541,7 @@ def p_kiln(R):
                 if big: 
                     for sg in (-1, 1): box(mb, R, (sg*r*1.27, -.04, .06), (.18, .26, .13), '#B9603C')
                     box(mb, R, (0, -.14, -.05), (1.25, .40, .09), '#C98058', bev=.02)
-                    with put(mb, 0, -.12, 0): embers(mb, R, .6, .14, 30, .07, .8); flame(mb, R, .36, .20, 4)
+                    with put(mb, 0, -.12, 0): embers(mb, R, .6, .14, 30, .07, .8); flame(mb, R, .42, .48, 4)
                 else: merge(mb, woodpile(R, .40, 2), 0, .25, 0)
     return mb
 def p_kick_wheel(R):
@@ -589,12 +628,12 @@ def p_small_fireplace(R, w=1.25, stonec='#B9A689'):
     with put(mb, 0, -.26, .10):
         for a in (-20, 15, 80):
             with put(mb, 0, 0, 0, a): log(mb, R, (-.24, 0, .05), (.24, 0, .08), .05, wob=.2)
-        embers(mb, R, .5, .25, 26, .06, .85); flame(mb, R, .40, .20, 5)
+        embers(mb, R, .5, .25, 26, .06, .85); flame(mb, R, .48, .46, 5)
     return mb
 def p_pot_iron(R, s=1., soup=None):
-    mb = MB(); turn(mb, [(0, .04, .5), (.12*s, .05*s, .6), (.19*s, .15*s, .9), (.18*s, .27*s, 1), (.14*s, .33*s, .9), (.17*s, .36*s, 1.1), (.14*s, .36*s, .7), (.13*s, .31*s, .4)], '#55504E', reg=PLASTER, n=16); turn(mb, [(.135*s, .31*s, 1), (0, .312*s, 1)], soup or '#3A3230', reg=PLASTER, n=14)
+    mb = MB(); turn(mb, [(0, .04, .5), (.12*s, .05*s, .6), (.19*s, .15*s, .9), (.18*s, .27*s, 1), (.14*s, .33*s, .9), (.17*s, .36*s, 1.1), (.14*s, .36*s, .7), (.13*s, .31*s, .4)], '#34302F', reg=PLASTER, n=36, sm=2); turn(mb, [(.135*s, .31*s, 1), (0, .312*s, 1)], soup or '#3A3230', reg=PLASTER, n=14)
     [rod(mb, (.14*s*math.cos(a), .14*s*math.sin(a), 0), (.12*s*math.cos(a), .12*s*math.sin(a), .10*s), .014*s) for a in (.5, 2.6, 4.7)]
-    pr = [(-.17*s*math.cos(math.pi*i/6), 0, .34*s+.17*s*math.sin(math.pi*i/6)) for i in range(7)]; [rod(mb, a, b, .008, n=4) for a, b in zip(pr, pr[1:])]; return mb
+    pr = [(-.17*s*math.cos(math.pi*i/14), 0, .34*s+.17*s*math.sin(math.pi*i/14)) for i in range(15)]; [rod(mb, a, b, .008, n=8) for a, b in zip(pr, pr[1:])]; return mb
 def p_greenhouse(R, w=1.5, d=1.1, h=1.9):
     """Bow-window di vetro con piante; schiena aperta su y = 0 (sporge verso +Y, fuori dalla stanza)."""
     mb = MB(); g = '#6E8A45'; 
@@ -627,6 +666,22 @@ def p_lumber_rack(R, w=1.5):
     for z in (.5, 1.2, 1.9): box(mb, R, (0, -.05, z), (w+.2, .08, .09), HONEY)
     for i in range(10): h = R.uniform(1.5, 2.55); x = -w/2+.10+(w-.2)*i/9; box(mb, R, (x, -.34+R.uniform(-.03, .03), h/2), (R.uniform(.12, .19), .05, h), R.choice((PINE, '#A87A4A', '#C99A62')), 2, Matrix.Rotation(-.10, 4, 'X') @ Matrix.Rotation(R.uniform(-.03, .03), 4, 'Y'))
     return mb
+def wheel(mb, R, r=.6, t=.09):
+    """Ruota nel piano XZ: gavelli curvi con i giunti, razze affusolate, mozzo tornito cerchiato di ferro."""
+    if getattr(mb, 't', None) is None:
+        with tint(mb, '#A0703F'): return wheel(mb, R, r, t)
+    b = .052 if r > .3 else .036; k = 10 if r > .38 else 8; n = 40
+    with put(mb, 0, 0, 0, 0, 90): turn(mb, [(r-b, -t*.42, .78), (r-b*.8, -t/2, .92), (r+b*.8, -t/2, 1), (r+b, -t*.42, .95), (r+b, t*.42, .95), (r+b*.8, t/2, 1), (r-b*.8, t/2, .92), (r-b, t*.42, .78), (r-b, -t*.42, .78)], None, n=n, wob=.006)
+    for i in range(k//2+1):                                                                                # giunti dei gavelli
+        a = 6.283*(i+.5)/(k//2+1)
+        with put(mb, r*math.cos(a), 0, r*math.sin(a), 0, 0, 90-math.degrees(a)): box(mb, R, (0, 0, 0), (.007, t+.006, 2*b+.004), '#4A3222', 0, bev=0)
+    for i in range(k):
+        a = 6.283*i/k; c, s_ = math.cos(a), math.sin(a); m = r*.55
+        with put(mb, 0, 0, 0): tube(mb, [(.05*c, 0, .05*s_), (m*c, 0, m*s_), ((r-b*.6)*c, 0, (r-b*.6)*s_)], t*.30, t*.20, getattr(mb, 'hexa', None) or '#A0703F', 8, WOODS[0], 2, caps=False)
+    with put(mb, 0, t*.95, 0, 0, 90):
+        turn(mb, [(0, -t*.1, .7), (r*.11, -t*.1, .8), (r*.17, t*.35, 1), (r*.20, t*.95, 1), (r*.17, t*1.55, 1), (r*.12, t*2.0, .95), (0, t*2.02, .8)], None, n=18, sm=1)
+        for z in (t*.42, t*1.48): turn(mb, [(r*.178, z-.010, .8), (r*.192, z-.008, 1), (r*.192, z+.008, 1), (r*.178, z+.010, .8)], IRONC, reg=PLASTER, n=18)
+        turn(mb, [(0, t*2.0, .7), (r*.05, t*2.0, .8), (r*.045, t*2.35, 1), (0, t*2.4, 1)], IRONC, reg=PLASTER, n=12)
 def p_wheel(R, r=.42, col=None):
     """Ruota appesa: centro in z = 0, piano XZ."""
     mb = MB(); rod(mb, (0, 0, r*.92), (0, -.14, r*.94), .022, OAK)
@@ -677,14 +732,22 @@ def p_spoke_barrel(R):
     return mb
 def p_paint_bucket(R): mb = p_bucket(R, .18, .28, '#B8362A'); rod(mb, (.02, 0, .24), (.16, .05, .46), .012, OAK); drops(mb, 0, 0, .004, .7, .6, '#B8362A', 4, R); return mb
 # ---------- locanda
-def p_inn_fireplace(R, h=3.0):
+def p_inn_fireplace(R, h=3.0, laid=True):
     """Grande camino di pietra con mensola, pentola su braccio girevole e boccali."""
-    mb = MB(); w, d, s = 2.2, .75, '#C4B498'
+    mb = MB(); w, d, s = 2.2, .75, '#B0A084'
     for sx in (-1, 1):
         with put(mb, sx*(w/2-.21)-.21, -d, 0), tint(mb, s): stone_field(mb, R, 0, .42, 0, 1.30, .14, row=(.22, .34), wd=(.42, .43))
         with put(mb, sx*w/2, -d if sx > 0 else 0, 0, 90*sx), tint(mb, s): stone_wall(mb, R, d, 1.30, 0, d=.08, row=(.24, .36), wd=(.3, .5))
-        x = sx*(w/2-.42); p = [(x, -d, 0), (x, 0, 0), (x, 0, 1.35), (x, -d, 1.35)]; quad(mb, p if sx < 0 else p[::-1], S_NAT[2], .40)
-    quad(mb, [(-w/2+.4, -.10, 0), (w/2-.4, -.10, 0), (w/2-.4, -.10, 1.4), (-w/2+.4, -.10, 1.4)], S_NAT[3], .30); box(mb, R, (0, -d/2-.12, 1.40), (w+.34, d+.22, .20), WALNUT, bev=.03)
+        x = sx*(w/2-.42); p = [(x, -d, 0), (x, 0, 0), (x, 0, 1.35), (x, -d, 1.35)]; 
+        with tint(mb, '#5A4A42'): quad(mb, p if sx < 0 else p[::-1], S_NAT[2], .55)
+    
+    k0_ = len(mb.v)
+    with tint(mb, '#2E2624'): quad(mb, [(-w/2+.36, -.085, 0), (w/2-.36, -.085, 0), (w/2-.36, -.085, 1.42), (-w/2+.36, -.085, 1.42)], S_NAT[3], .5)
+    with put(mb, 0, -.09, 0), tint(mb, '#7E5A46'): stone_field(mb, R, -w/2+.4, w/2-.4, 0, 1.42, .06, row=(.12, .19), wd=(.18, .34))   # fondo di pietre annerite
+    for sx in (-1, 1):
+        with put(mb, sx*(w/2-.41), -.08 if sx > 0 else -d+.04, 0, -90*sx), tint(mb, '#6E5042'): stone_field(mb, R, 0 if sx < 0 else -(d-.12)+d-.12, d-.12, 0, 1.40, .045, row=(.13, .20), wd=(.18, .32))
+    for q in range(k0_, len(mb.v)): z_ = min(1, max(0, (mb.v[q].z-.15)/1.2)); mb.c[q] = tuple(c*lerp(.95, .28, z_**.7) for c in mb.c[q])         # fuliggine che sale
+    box(mb, R, (0, -d/2-.12, 1.40), (w+.34, d+.22, .20), WALNUT, bev=.03)
     with tint(mb, '#D9C8A8'):                                                                       # gola del camino intonacata che si stringe
         a0, a1, b0, b1 = w/2-.12, .52, d-.05, .42; z0, z1 = 1.5, h
         for p in ([(-a0, -b0, z0), (a0, -b0, z0), (a1, -b1, z1), (-a1, -b1, z1)], [(a0, -b0, z0), (a0, 0, z0), (a1, 0, z1), (a1, -b1, z1)], [(-a0, 0, z0), (-a0, -b0, z0), (-a1, -b1, z1), (-a1, 0, z1)]):
@@ -694,13 +757,16 @@ def p_inn_fireplace(R, h=3.0):
         with put(mb, x*(1-.5*q), -lerp(d-.05, .42, q), z, 0, -12), tint(mb, s): stone(mb, R, -.14, 0, .28, .17, .05); stone(mb, R, .10, .14, .22, .15, .05)
     with put(mb, -w/2-.05, -d-.02, 0, 0, -90), tint(mb, s): stone_field(mb, R, 0, w+.1, -.02, .40, .13, row=(.2, .22), wd=(.28, .5))
     with put(mb, -w/2+.4, -.02, 0, 0, -90), tint(mb, '#8A7A68'): stone_field(mb, R, 0, w-.8, 0, d, .05, row=(.3, .4), wd=(.4, .5))
-    with put(mb, 0, -.38, .06):
+    with put(mb, 0, -.34, .175):
         for a in (-25, 10, 60, 100):
-            with put(mb, 0, 0, .02, a): log(mb, R, (-.36, 0, .06), (.36, 0, .10), .065, wob=.2)
-        embers(mb, R, .95, .4, 60, .075, .85); flame(mb, R, .55, .30, 7)
-    rod(mb, (.62, -d-.06, .1), (.62, -d-.06, 1.22), .024); rod(mb, (.62, -d-.06, 1.16), (-.02, -.45, 1.16), .020); rod(mb, (.62, -d-.06, .85), (.30, -.62, 1.15), .014); rod(mb, (0, -.45, 1.16), (0, -.45, .92), .010); merge(mb, p_pot_iron(R, 1.15), 0, -.45, .46)
-    for i in range(5): cup(mb, -.55+.22*i, -d+.02, 1.50, '#9A9C9C', 1.35)
-    candle(mb, R, .72, -d+.02, 1.50, .16); return mb
+            with put(mb, 0, 0, .02, a), tint(mb, '#3A2A24'): log(mb, R, (-.36, 0, .06), (.36, 0, .10), .065, wob=.2)
+        embers(mb, R, .95, .4, 60, .075, .85); 
+        with put(mb, 0, -.10, .02): flame(mb, R, .60, .78, 7)
+    rod(mb, (.62, -d-.06, .1), (.62, -d-.06, 1.22), .024); rod(mb, (.62, -d-.06, 1.16), (-.02, -.40, 1.16), .020); rod(mb, (.62, -d-.06, .85), (.30, -.60, 1.15), .014); rod(mb, (0, -.40, 1.16), (0, -.40, 1.00), .010); merge(mb, p_pot_iron(R, 1.0), 0, -.40, .60)
+    if laid:
+     for i in range(5): cup(mb, -.55+.22*i, -d+.02, 1.50, '#9A9C9C', 1.35)
+     candle(mb, R, .72, -d+.02, 1.50, .16); 
+    return mb
 def p_bar(R, w=2.1, d=1.9, r=.55):
     """Bancone a L con angolo tondo: lato lungo sul fronte (-Y), lato corto a sinistra (-X). Il vano dietro e' libero."""
     mb = MB(); h = 1.05; c = '#74452C'; pts = [(-w/2, d/2)]; k = 6
@@ -729,12 +795,13 @@ def fill_tavern(mb, R, w, k):
         elif i in (1, 2): [bowl(mb, x, 0, .045*j, .085, '#C98A56') for j in range(3)]
         elif i == 7: jar(mb, x, 0, 0, '#3E57A6', .22, .08, .4)
         else: bottle(mb, x, 0, 0, ('#4E7A4A', '#3E6A5A', '#6E8A4A')[i % 3], .28, .05)
-def p_long_table(R):
+def p_long_table(R, laid=True):
     mb = MB(); w, d, h = 2.4, .85, .78; c = '#9A6238'
     for i in range(3): box(mb, R, (0, (i-1)*d/3, h-.035), (w, d/3-.006, .07), c, bev=.018)
     for sx in (-1, 1): x = sx*.85; box(mb, R, (x, 0, h/2-.02), (.10, .26, h-.10), c, 2, bev=.03); box(mb, R, (x, 0, .05), (.13, .74, .10), c, 1, bev=.03); box(mb, R, (x, 0, h-.11), (.11, .70, .08), c, 1, bev=.02)
     box(mb, R, (0, 0, .34), (1.9, .06, .13), c)
     for sy in (-1, 1): merge(mb, p_bench(R, 2.0, .30, .45, c), 0, sy*.68)
+    if not laid: return mb
     box(mb, R, (-.55, .05, h+.012), (.40, .26, .025), PINE); loaf(mb, R, -.55, .05, h+.025, .25, 20, True); [cheese(mb, x, y, h, s_) for x, y, s_ in ((-.10, -.15, .15), (-.05, .12, .13), (.10, -.02, .12))]; candle(mb, R, .22, .10, h, .14); bowl(mb, .55, .05, h, .13, '#4A6A9A', '#C98A4A'); cup(mb, .90, .15, h, '#9A9C9C', 1.3); cup(mb, -.95, -.2, h, '#9A9C9C', 1.3)
     with put(mb, -.62, -d/2-.012, h+.002): towel(mb, .34, .26, '#7A4668', over=.18)
     return mb

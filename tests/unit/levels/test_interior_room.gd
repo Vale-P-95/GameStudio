@@ -61,3 +61,39 @@ func test_cutaway_hides_and_restores_the_ceiling() -> void:
 	assert_bool(ceiling.visible).is_false()
 	room.set_cutaway(false)
 	assert_bool(ceiling.visible).is_true()
+
+
+func test_daylight_follows_the_hour_and_keeps_the_fires() -> void:
+	var room: InteriorRoom = auto_free(InteriorRoom.new())
+	room.build(&"inn_common", InteriorRoom.load_data())
+	var fire := room.get_node("Light0") as OmniLight3D
+	var before := fire.light_energy
+	room.set_daylight(Color.WHITE, 0.0)
+	assert_bool((room.get_node("Daylight0") as SpotLight3D).visible).is_false()
+	assert_bool((room.get_node("Shafts") as MeshInstance3D).visible).is_false()
+	assert_float(fire.light_energy).is_equal(before)
+	room.set_daylight(Color.WHITE, 0.5)
+	assert_float((room.get_node("Daylight0") as SpotLight3D).light_energy).is_equal_approx(
+		2.5, 0.001
+	)
+
+
+func test_loose_objects_can_be_reached_and_say_what_they_allow() -> void:
+	var room: InteriorRoom = auto_free(InteriorRoom.new())
+	room.with_environment = false
+	room.build(&"inn_common", InteriorRoom.load_data())
+	var props := room.get_node("Props")
+	assert_int(props.get_child_count()).is_greater(20)
+	for body: RigidBody3D in props.get_children():
+		assert_bool(body.freeze).is_true()
+		assert_int(body.collision_layer & InteriorRoom.PROP_LAYER).is_not_equal(0)
+		assert_array([&"take", &"move", &"examine"]).contains([body.get_meta(&"action")])
+		assert_bool(body.get_meta(&"action") == &"take").is_equal(body.has_meta(&"item_id"))
+
+
+func test_every_room_only_uses_known_objects() -> void:
+	var kinds := InteriorRoom.load_data(InteriorRoom.PROPS_PATH)
+	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
+	for id: String in rooms:
+		for entry: Dictionary in rooms[id].get("props", []):
+			assert_bool(kinds.has(entry["name"])).is_true()

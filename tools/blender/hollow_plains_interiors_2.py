@@ -91,7 +91,7 @@ def walk(rm, name, st=.1, rad=.27, up=.36):
     """Percorribilita': riempie le superfici raggiungibili dal punto d'ingresso con un corpo di raggio rad e gradini <= up, poi
     sceglie per ogni uscita il punto di arrivo libero piu' comodo. Stampa le uscite che non si raggiungono."""
     import numpy as np
-    n = 52; g = (np.arange(-n, n+1)*st); X, Y = np.meshgrid(g, g, indexing='ij'); box_ = []
+    n = max(52, round((max(rm.info['size'][:2])/2+.3)/st)); g = (np.arange(-n, n+1)*st); X, Y = np.meshgrid(g, g, indexing='ij'); box_ = []
     for M, a, b in rm.col:
         I = M.inverted(); x = I[0][0]*X+I[0][1]*Y+I[0][3]; y = I[1][0]*X+I[1][1]*Y+I[1][3]; z0 = M.translation.z; dx, dy = np.maximum(np.maximum(a[0]-x, x-b[0]), 0), np.maximum(np.maximum(a[1]-y, y-b[1]), 0); box_.append((np.hypot(dx, dy), a[2]+z0, b[2]+z0))
     H = [np.zeros_like(X)]
@@ -122,7 +122,7 @@ def walk(rm, name, st=.1, rad=.27, up=.36):
 def bakery_cellar(R):
     rm = Room('bakery_cellar'); r, h, rise = 3.0, 2.35, 1.15; b = rm.g['Base']; B = ngon(r, 40); brick = ('#D9B98A', '#CFAE7E', '#E2C598', '#C9A574', '#DDBD8C'); rib = ('#E6CFA6', '#DCC298'); at = ringer(rm, r)
     fl_herring(b, R, B, .15, ('#A8533A', '#B35C40', '#9A4A34', '#BA6646')); rim(rm, R, B, OAK, t=.24); poly_box(rm, B, 3.3)
-    for x, y, w, k in ((-1.3, -.9, 1.1, 5), (.3, .1, 1.2, 5), (1.2, -1.5, 1., 4), (-.4, -2.0, .9, 3)): drops(b, x, y, .004, w, w*.7, '#F2E8D4', k, R)
+    for x, y, w, k in ((-1.2, -.7, 1.5, 420), (.45, .15, 1.8, 620), (1.2, -1.9, 1.3, 380), (-.3, -2.2, 1.2, 320), (1.6, .3, .9, 220)): dust(b, R, x, y, .006, w, w*.75, ground='#A8533A', k=k)
     dome = lambda t, v: Vector((r*math.cos(v)*math.cos(t), r*math.cos(v)*math.sin(t), h+rise*math.sin(v)))
     dg = lambda u: math.degrees(u/r); door_a = 128
     for g, a0, a1 in (('WallBack', 0, math.pi), ('WallFront', math.pi, 2*math.pi)):

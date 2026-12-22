@@ -47,7 +47,7 @@ def n3(p, sc, seed=0): return noise.noise(Vector(p)*sc + Vector((seed*7.3, seed*
 def stone(mb, R, x0, z0, w, h, d=.12, y=0, gap=.003, warp=None):
     """Pietra a cuscino sul piano XZ che sporge verso -Y; anello esterno color inchiostro = linea del concept."""
     n = C.stone_n; cx, cz = x0+w/2, z0+h/2; a, b = w/2-gap, h/2-gap; sq = R.uniform(3.6, 9); ph = R.uniform(0, 1)
-    jit = [R.uniform(.93, 1.03) for _ in range(12)]; tw = R.uniform(-.05, .05); r = R.choice(STONES); fu, fv = R.random() < .5, R.random() < .5
+    jit = [R.uniform(.93, 1.03) for _ in range(max(12, n))]; jit = [(jit[i-1]+jit[i])/2 for i in range(n)] if n > 12 else jit; tw = R.uniform(-.05, .05); r = R.choice(STONES); fu, fv = R.random() < .5, R.random() < .5
     tint = R.uniform(.80, 1.0); warm = R.uniform(-.05, .05); base = (tint*(1+warm), tint, tint*(1-warm))
     out = []
     for i in range(n):
@@ -91,7 +91,7 @@ def log(mb, R, p0, p1, r0, r1=None, wob=.10, seg=None, ends=(1, 1), flat=1.):
     """Tronco sbozzato: sezione irregolare, asse ondulato, teste con anelli."""
     p0, p1 = Vector(p0), Vector(p1); r1 = r1 or r0*R.uniform(.86, 1); ax = (p1-p0); L = ax.length; ax.normalize()
     up = Vector((0, 0, 1)) if abs(ax.z) < .9 else Vector((0, 1, 0)); sx = ax.cross(up).normalized(); sy = sx.cross(ax)
-    n = C.log_n; seg = min(seg or max(2, int(L/.6)), C.seg*2 if C.lod else 99); sec = [R.uniform(1-wob, 1+wob*.6) for _ in range(9)]; sd = R.randint(0, 999)
+    n = C.log_n; seg = min(seg or max(2, int(L/.6)), C.seg*2 if C.lod else 99); sec = [R.uniform(1-wob, 1+wob*.6) for _ in range(max(9, n))]; sd = R.randint(0, 999)
     rw = R.choice(WOODS); u0 = R.uniform(0, max(0, 1-L/2.2)); tint = R.uniform(.82, 1.); vs, cs, us, fs = [], [], [], []
     rings = [(0, .86)] + [(max(.03, min(L-.03, L*i/seg)), 1) for i in range(seg+1)] + [(L, .86)] if C.lod == 0 else [(L*i/seg, 1) for i in range(seg+1)]
     for (d, k) in rings:

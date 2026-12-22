@@ -219,7 +219,7 @@ def p_brick_hearth(R, h=2.9, w=1.35, col=('#A9573C', '#B5633F', '#9A4E36', '#BC6
     with tint(mb, '#5E4438'): [quad(mb, pts, PLASTER, .6) for pts in ([(-w/2, -d+.01, 0), (-.36, -d+.01, 0), (-.36, -d+.01, h), (-w/2, -d+.01, h)], [(.36, -d+.01, 0), (w/2, -d+.01, 0), (w/2, -d+.01, h), (.36, -d+.01, h)], [(-.36, -d+.01, .72), (.36, -d+.01, .72), (.36, -d+.01, h), (-.36, -d+.01, h)])]
     quad(mb, [(-.40, -.10, 0), (.40, -.10, 0), (.40, -.10, .8), (-.40, -.10, .8)], DARK, 1.2); [quad(mb, p if sx < 0 else p[::-1], DARK, 1.) for sx in (-1, 1) for p in ([(sx*.36, -d, 0), (sx*.36, -.1, 0), (sx*.36, -.1, .74), (sx*.36, -d, .74)],)]
     for i in range(8): a = 180*(i+.5)/8; box(mb, R, (.38*math.cos(math.radians(a)), -d-.02, .56+.20*math.sin(math.radians(a))), (.11, .10, .15), '#C27A54', 2, Matrix.Rotation(math.radians(90-a), 4, 'Y'), .012)
-    with put(mb, 0, -.30, .10): [log(mb, R, (-.24, .06*q, .03+.05*(q % 2)), (.24, -.05*q, .06+.05*(q % 2)), .045, wob=.15, seg=1) for q in (-1, 0, 1)]; embers(mb, R, .5, .3, 26, .06, .8); flame(mb, R, .34, .20, 5)
+    with put(mb, 0, -.30, .10): [log(mb, R, (-.24, .06*q, .03+.05*(q % 2)), (.24, -.05*q, .06+.05*(q % 2)), .045, wob=.15, seg=1) for q in (-1, 0, 1)]; embers(mb, R, .5, .3, 26, .06, .8); flame(mb, R, .46, .46, 5)
     for i in range(5): wedge(mb, R, rect_poly(-w/2-.05+(w+.1)*i/5, -w/2-.05+(w+.1)*(i+1)/5, -d-.38, -d), 0, .08, ('#C9B592', '#BBA684'), course=.1)
     box(mb, R, (0, -d-.09, 1.02), (w+.28, .28, .11), HONEY, bev=.025); lantern_on(mb, R, w*.36, -d-.08, 1.08); plant(mb, R, -w*.38, -d-.08, 1.07, .55)
     with put(mb, .02, -d-.23, 1.085): towel(mb, .30, .26, CREAM, over=.18)
@@ -248,7 +248,7 @@ def p_still(R):
     for x, y, rz, L in face_sides(-s/2, s/2, -s/2, s/2):
         with put(mb, x, y, 0, rz): brick_skin(mb, R, lambda u, v: Vector((u, 0, v)), (0, L), (0, h), .19, .10, bk, .02, skip=(lambda u, v: abs(u-s/2) < .17 and v < .34) if rz == 0 else None)
     quad(mb, [(-.2, -s/2+.02, 0), (.2, -s/2+.02, 0), (.2, -s/2+.02, .36), (-.2, -s/2+.02, .36)], DARK, 1.); box(mb, R, (0, 0, h), (s+.03, s+.03, .05), '#8E5A44')
-    with put(mb, 0, -s/2-.02, .03): embers(mb, R, .28, .06, 14, .055, .9); flame(mb, R, .20, .10, 3)
+    with put(mb, 0, -s/2-.02, .03): embers(mb, R, .28, .06, 14, .055, .9); flame(mb, R, .22, .24, 3)
     turn(mb, [(.14, h+.02, .6), (.36, h+.10, .8), (.44, h+.32, 1), (.38, h+.56, 1), (.22, h+.70, .95), (.17, h+.74, .85)], cu, reg=PLASTER, n=32, sm=3)
     for z, r in ((h+.32, .447), (h+.735, .19)): turn(mb, [(r, z-.022, .8), (r+.014, z, 1.1), (r, z+.022, .8)], '#8E4A24', reg=PLASTER, n=32)
     for i in range(18): a = 2*math.pi*i/18; soft(mb, (.45*math.cos(a), .45*math.sin(a), h+.31), (.028, .028, .028), BRASS, 2, 0, 6, 4)
