@@ -11,11 +11,13 @@ func _slope(x: float, _z: float) -> float:
 func test_the_ridges_follow_the_slope() -> void:
 	var field: PloughedField = auto_free(PloughedField.new())
 	field.setup(FIELD, _slope)
-	var points: PackedVector3Array = field.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var highest := FieldRows.LIFT + FieldRows.RIDGE + 0.12
+	var strip := field.get_child(0) as MeshInstance3D
+	var points: PackedVector3Array = strip.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	assert_int(points.size()).is_greater(3000)
 	for i in range(0, points.size(), 97):
-		var at := points[i] + field.position
-		assert_float(at.y - _slope(at.x, at.z)).is_between(-0.06, PloughedField.RIDGE_HEIGHT + 0.01)
+		var at := field.transform * strip.transform * points[i]
+		assert_float(at.y - _slope(at.x, at.z)).is_between(-FieldRows.SUNK - 0.01, highest)
 
 
 func test_the_outline_is_not_a_rectangle() -> void:
@@ -33,6 +35,7 @@ func test_the_outline_is_not_a_rectangle() -> void:
 func test_the_ridges_face_the_sky() -> void:
 	var field: PloughedField = auto_free(PloughedField.new())
 	field.setup(FIELD, _slope)
-	var normals: PackedVector3Array = field.mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
-	for i in range(0, normals.size(), 97):
-		assert_float(normals[i].y).is_greater(0.3)
+	for strip: MeshInstance3D in field.get_children():
+		var normals: PackedVector3Array = strip.mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+		for i in range(0, normals.size(), 97):
+			assert_float(normals[i].y).is_greater(0.3)

@@ -1,0 +1,156 @@
+## Small things that lie on the ground, built in code: pebbles, twigs, loose straw and fallen
+## leaves. Each mesh is a patch about one metre wide. Vertex colour feeds
+## storybook_litter.gdshader: R = kind, G = random tone, B = height.
+class_name LitterMeshes
+extends RefCounted
+
+const KINDS: PackedStringArray = ["pebbles", "stones", "twigs", "straw", "leaves"]
+const STONE := 0.0
+const WOOD := 1.0 / 3.0
+const STRAW := 2.0 / 3.0
+const LEAF := 1.0
+
+
+## Mesh of a kind. The same kind always gives the same mesh.
+static func patch(kind: String) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(kind)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	match kind:
+		"pebbles":
+			for i in 15:
+				_add_stone(surface, rng, _spot(rng, 0.6), 0.010 + 0.030 * pow(rng.randf(), 2.5))
+		"stones":
+			for i in 4:
+				_add_stone(surface, rng, _spot(rng, 0.45), rng.randf_range(0.03, 0.085))
+		"twigs":
+			for i in 3:
+				_add_branch(surface, rng, _spot(rng, 0.3), rng.randf_range(0.35, 0.75))
+		"straw":
+			_add_straw(surface, rng)
+		"leaves":
+			for i in 16:
+				_add_leaf(surface, rng, _spot(rng, 0.6))
+	return surface.commit()
+
+
+static func _spot(rng: RandomNumberGenerator, reach: float) -> Vector3:
+	var way := Vector2.from_angle(rng.randf() * TAU) * reach * sqrt(rng.randf())
+	return Vector3(way.x, 0.0, way.y)
+
+
+## A rounded stone of eight faces cut in four, half sunk in the ground.
+static func _add_stone(
+	surface: SurfaceTool, rng: RandomNumberGenerator, at: Vector3, size: float
+) -> void:
+	var shape := Vector3(1.0, rng.randf_range(0.45, 0.75), rng.randf_range(0.6, 0.9)) * size
+	var turn := Basis(Vector3.UP, rng.randf() * TAU)
+	var tone := rng.randf()
+	var bumps := {}
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			var corners := [Vector3(x, 0, 0), Vector3.UP, Vector3(0, 0, z)]
+			var mids := []
+			for i in 3:
+				mids.append((corners[i] + corners[(i + 1) % 3]).normalized())
+			for face: Array in [
+				[corners[0], mids[0], mids[2]],
+				[mids[0], corners[1], mids[1]],
+				[mids[2], mids[1], corners[2]],
+				[mids[0], mids[1], mids[2]],
+			]:
+				var tip := []
+				for way: Vector3 in face:
+					var key := Vector3i((way * 50.0).round())
+					if not bumps.has(key):
+						bumps[key] = rng.randf_range(0.82, 1.18)
+					tip.append(turn * (way * shape * bumps[key]))
+				var normal: Vector3 = (tip[1] - tip[0]).cross(tip[2] - tip[0]).normalized()
+				if normal.dot(tip[0] + tip[1] + tip[2]) < 0.0:
+					normal = -normal
+				for corner: Vector3 in tip:
+					# Half way between a facet and a ball.
+					var round_way := (normal + corner.normalized()).normalized()
+					var high := clampf(corner.y / size + 0.35, 0.0, 1.0)
+					_vertex(surface, at + corner, round_way, STONE, tone, high)
+
+
+## A crooked branch with two or three forks, lying on the ground.
+static func _add_branch(
+	surface: SurfaceTool, rng: RandomNumberGenerator, at: Vector3, length: float
+) -> void:
+	var angle := rng.randf() * TAU
+	var spot := at + Vector3.UP * 0.012
+	var tone := rng.randf()
+	var thick := length * 0.018
+	for i in 5:
+		var way := Vector3(cos(angle), rng.randf_range(-0.05, 0.14), sin(angle))
+		var next := spot + way * length * 0.2
+		next.y = maxf(next.y, 0.008)
+		_add_stick(surface, spot, next, thick, thick * 0.8, tone)
+		if i in [1, 2, 3]:
+			var fork := angle + rng.randf_range(0.5, 0.9) * (1.0 if i % 2 == 0 else -1.0)
+			var reach := length * rng.randf_range(0.14, 0.3)
+			var end := next + Vector3(cos(fork), rng.randf_range(0.1, 0.4), sin(fork)) * reach
+			_add_stick(surface, next, end, thick * 0.65, thick * 0.2, tone)
+		thick *= 0.8
+		spot = next
+		angle += rng.randf_range(-0.4, 0.4)
+
+
+## A stick of three sides.
+static func _add_stick(
+	surface: SurfaceTool, from: Vector3, to: Vector3, wide: float, thin: float, tone: float
+) -> void:
+	var way := (to - from).normalized()
+	var side := way.cross(Vector3.UP).normalized()
+	var up := side.cross(way)
+	for i in 3:
+		var a := side * cos(TAU * i / 3.0) + up * sin(TAU * i / 3.0)
+		var b := side * cos(TAU * (i + 1) / 3.0) + up * sin(TAU * (i + 1) / 3.0)
+		_vertex(surface, from + a * wide, a, WOOD, tone, 0.5 + 0.5 * a.y)
+		_vertex(surface, from + b * wide, b, WOOD, tone, 0.5 + 0.5 * b.y)
+		_vertex(surface, to + a * thin, a, WOOD, tone, 0.5 + 0.5 * a.y)
+		_vertex(surface, from + b * wide, b, WOOD, tone, 0.5 + 0.5 * b.y)
+		_vertex(surface, to + b * thin, b, WOOD, tone, 0.5 + 0.5 * b.y)
+		_vertex(surface, to + a * thin, a, WOOD, tone, 0.5 + 0.5 * a.y)
+
+
+## A sheaf blown flat: long stalks that lie more or less the same way.
+static func _add_straw(surface: SurfaceTool, rng: RandomNumberGenerator) -> void:
+	for i in 34:
+		var angle := rng.randfn(0.0, 0.42)
+		var way := Vector3(cos(angle), 0.0, sin(angle))
+		var length := rng.randf_range(0.18, 0.48)
+		var middle := _spot(rng, 0.38) + Vector3.UP * rng.randf_range(0.006, 0.05)
+		var side := Vector3(-way.z, 0.0, way.x) * rng.randf_range(0.0025, 0.005)
+		var from := middle - way * length * 0.5
+		var to := middle + way * length * 0.5 + Vector3.UP * rng.randf_range(-0.01, 0.05)
+		var tone := rng.randf()
+		var high := clampf(middle.y * 20.0, 0.0, 1.0)
+		for corner: Vector3 in [from - side, from + side, to]:
+			_vertex(surface, corner, Vector3.UP, STRAW, tone, high)
+
+
+static func _add_leaf(surface: SurfaceTool, rng: RandomNumberGenerator, at: Vector3) -> void:
+	var length := rng.randf_range(0.03, 0.06)
+	var turn := Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randfn(0.0, 0.3))
+	var tone := rng.randf()
+	var foot := at + Vector3.UP * 0.012
+	var stem := foot + turn * Vector3(-length, 0.0, 0.0)
+	var tip := foot + turn * Vector3(length, 0.006, 0.0)
+	for z: float in [-1.0, 1.0]:
+		var edge := foot + turn * Vector3(0.0, length * 0.25, z * length * 0.5)
+		var normal := (turn * Vector3(0.0, 1.0, -z * 0.5)).normalized()
+		_vertex(surface, stem, normal, LEAF, tone, 0.6)
+		_vertex(surface, edge, normal, LEAF, tone, 1.0)
+		_vertex(surface, tip, normal, LEAF, tone, 0.8)
+
+
+static func _vertex(
+	surface: SurfaceTool, at: Vector3, normal: Vector3, kind: float, tone: float, high: float
+) -> void:
+	surface.set_color(Color(kind, tone, high))
+	surface.set_normal(normal)
+	surface.add_vertex(at)

@@ -1,0 +1,28 @@
+{
+ "name": "tree_oak_bent_a",
+ "recipe": "bent",
+ "seed": 3,
+ "lods": [
+  {
+   "bark_tris": 4160,
+   "leaf_tris": 3032,
+   "bytes": 294528
+  },
+  {
+   "bark_tris": 792,
+   "leaf_tris": 340,
+   "bytes": 61980
+  },
+  {
+   "bark_tris": 248,
+   "leaf_tris": 120,
+   "bytes": 21828
+  }
+ ],
+ "size_m": [
+  7.16,
+  7.61,
+  6.33
+ ],
+ "trunk_radius_m": 0.31
+}

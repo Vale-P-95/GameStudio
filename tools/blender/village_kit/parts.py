@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 W_NAT, W_PAINT, S_NAT, S_PAINT = WOODS[:4], WOODS[4:], STONES[:8], STONES[8:]
 WOODS, STONES = W_NAT, S_NAT
+LITC = rect(2012, 1500, 72, 72, 8); FIRE = (LITC[0]+LITC[2]*.6, LITC[1], LITC[2]*.4, LITC[3])          # cella accesa dell'atlante (light.py): u = 0 brace, 1 fiamma
 _add = MB.add
 def _tadd(s, vs, fs, uvs, cs, mat=0, smooth=True):
     t = getattr(s, 't', None)
@@ -94,6 +95,14 @@ def patch_stones(mb, R, w, h, k, z0=0, base=True):
     for _ in range(k if C.lod < 2 else k//2):
         x, z = R.uniform(.2, max(.3, w-.9)), z0+R.uniform(.45, max(.5, h-.5))
         for q in range(3): stone(mb, R, x+R.uniform(-.1, .35)+.3*q, z+.21*(q % 2), R.uniform(.28, .42), .2, .05, .015)
+BK = 1.                                                                                           # spessore delle travi: vedi thick()
+@contextmanager
+def thick(k):
+    """Telai di legno piu' grossi per gli edifici che nel concept hanno travi importanti."""
+    global BK
+    o = BK; BK = k
+    try: yield
+    finally: BK = o
 def beam(mb, R, a, b, t=.16, d=.14):
     """Trave squadrata sul piano del muro (y = 0) tra due punti (x, z)."""
     a, b = Vector((a[0], 0, a[1])), Vector((b[0], 0, b[1])); v = b-a; plank(mb, R, (a+b)/2+Vector((0, -d*.32, 0)), (v.length+.02, d, t*R.uniform(.88, 1.1)), Matrix.Rotation(-math.atan2(v.z, v.x), 4, 'Y'), bev=.016)
@@ -102,7 +111,7 @@ def timber_wall(mb, R, w, h, z0, col, bays=3, brace=(0,), skip=(), wood='#8A6A4C
     with tint(mb, col): plaster_wall(mb, R, w, h, z0, foot=.88)
     xs = [w*i/bays for i in range(bays+1)]; H = z0+h
     with tint(mb, wood):
-        for z in (z0+.07, H-.07): beam(mb, R, (-.08, z), (w+.08, z), .17, .17)
+        for z in (z0+.07, H-.07-.16*(BK-1)): beam(mb, R, (-.08, z), (w+.08, z), .17, .17)
         for i, x in enumerate(xs): beam(mb, R, (min(max(x, .06), w-.06), z0+.1), (min(max(x, .06), w-.06), H-.1), .15 if 0 < i < bays else .19)
         for i in brace: a, b = (xs[abs(i)]+.1, xs[abs(i)+1]-.1); beam(mb, R, (a, z0+.16) if i % 2 == 0 else (b, z0+.16), (b, H-.16) if i % 2 == 0 else (a, H-.16), .12, .11)
 def stone_wall(mb, R, w, h, z0=-.4, hole=None, d=.11, back_=True, row=(.26, .42), wd=(.38, .95)):
@@ -155,7 +164,7 @@ def door(mb, R, w=1.1, h=2.1, arch=True, col=None, stones=True, step=True, open_
 def win(mb, R, w=.7, h=.8, arch=False, shutters=None, box=False, frame='#8A6A4C', lit=False):
     """Finestra centrata in x = 0, davanzale a z = 0."""
     if lit:
-        with tint(mb, '#F0B24E'): mb.add([(-w/2, -.02, 0), (w/2, -.02, 0), (w/2, -.02, h), (-w/2, -.02, h)], [(0, 1, 2, 3)], [uv(PLASTER, *q) for q in ((.3, .3), (.5, .3), (.5, .5), (.3, .5))], [.62, .8, 1., .9], smooth=False)
+        with tint(mb, '#F0B24E'): mb.add([(-w/2, -.02, 0), (w/2, -.02, 0), (w/2, -.02, h), (-w/2, -.02, h)], [(0, 1, 2, 3)], [uv(LITC, *q) for q in ((.3, .3), (.8, .3), (.5, .5), (.2, .5))], [.62, .8, 1., .9], smooth=False)
     else: quad(mb, [(-w/2, -.02, 0), (w/2, -.02, 0), (w/2, -.02, h), (-w/2, -.02, h)], GLASS, 1.)
     with tint(mb, frame):
         for sg in (-1, 1): plank(mb, R, (sg*w/2, -.06, h/2), (.09, .13, h+.06), long=2)
@@ -239,6 +248,18 @@ def stair(mb, R, p0, p1, w=1., rails=(1,)):
         p = p0+d*(i+.7)/n
         with put(mb, p.x, p.y, p.z, rz): plank(mb, R, (0, 0, 0), (.27, w+.08, .055), long=1)
     for sg in rails: rail(mb, R, p0+s_*sg*w/2, p1+s_*sg*w/2, .9, 3)
+def sign_iron(mb, R, L=1.2):
+    """Insegna da locanda: braccio di ferro battuto col ricciolo, tavola incorniciata e brocca di terracotta in rilievo sui due lati."""
+    pt = [(0, .04, 0), (0, -L*.5, .02), (0, -L*.93, .03), (0, -L*1.02, .08), (0, -L*1.0, .15), (0, -L*.93, .14)]; [log_iron(mb, R, a, b) for a, b in zip(pt, pt[1:])]
+    q = [(0, .02, -.42), (0, -L*.16, -.34), (0, -L*.34, -.16), (0, -L*.46, .0)]; [log_iron(mb, R, a, b) for a, b in zip(q, q[1:])]; log_iron(mb, R, (0, .03, -.52), (0, .03, .16))
+    for y in (-L*.42, -L*.86): log_iron(mb, R, (0, y, .02), (0, y, -.20))
+    c = -L*.64
+    with tint(mb, '#A9744A'): plank(mb, R, (0, c, -.54), (.06, .60, .66), long=2, bev=.02)
+    with tint(mb, '#6B4630'): [plank(mb, R, (0, c+s*.31, -.54), (.11, .08, .78), long=2, bev=.02) for s in (-1, 1)]; [plank(mb, R, (0, c, -.54+s*.35), (.11, .66, .08), bev=.02) for s in (-1, 1)]
+    with tint(mb, '#C8683A'):
+        for sx in (-1, 1):
+            with put(mb, sx*.035, c, -.80, 0): lathe(mb, [(.06, 0, .7), (.145, .11, 1), (.135, .23, 1.05), (.06, .34, .9), (.055, .40, .95), (.09, .46, 1.1), (0, .46, .5)], PLASTER, n=L3(12, 8, 5))
+            h = [Vector((sx*.05, c+.07, -.42)), Vector((sx*.05, c+.19, -.44)), Vector((sx*.05, c+.21, -.54)), Vector((sx*.05, c+.13, -.63))]; [cord(mb, [a, b], .022, "#C8683A") for a, b in zip(h, h[1:])]
 def sign(mb, R, kind='brocca', L=.9):
     """Insegna appesa: braccio che esce dal muro verso -Y, tavola con una forma scolpita e niente scritte."""
     log(mb, R, (0, .05, 0), (0, -L, .06), .045, wob=.1); log(mb, R, (0, 0, -.45), (0, -L*.6, 0), .03, wob=.1, seg=2)
@@ -291,7 +312,7 @@ def flowers(mb, R, pts, col='#C9607A'):
 def lantern(mb, R, x, y, z):
     log_iron(mb, R, (x, y, z), (x, y, z+.16))
     with put(mb, x, y, z-.26): 
-        with tint(mb, '#F2C25E'): lathe(mb, [(.065, .02, 1), (.075, .2, 1)], PLASTER, n=6)
+        with tint(mb, '#F2A23E'): lathe(mb, [(.065, .02, 1), (.075, .2, 1)], FIRE, n=6)
         lathe(mb, [(0, 0, .8), (.09, .0, .8), (.09, .03, .9)], IRON, n=6); lathe(mb, [(.10, .2, .8), (.02, .28, 1), (0, .28, 1)], IRON, n=6)
 HATCH_BOXES = [((-1.13, -.8, -.3), (1.13, 0, .5)), ((-1.13, 0, -.3), (1.13, .8, .85))]
 def hatch(mb, R, s=1., col='#8E5A3C', st='#CDBB98'):

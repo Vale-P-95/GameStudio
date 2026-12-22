@@ -112,6 +112,9 @@ func _add_building(item: Dictionary, height_at: Callable) -> void:
 func _add_group(key: String, items: Array, height_at: Callable) -> void:
 	var kind := String(items[0]["k"])
 	var info: Dictionary = _kinds[kind]
+	if info.has("tree"):
+		_add_trees(key, items, height_at)
+		return
 	var mesh := _mesh_of(kind)
 	if mesh == null:
 		push_warning("ObjectPlacer: no mesh for %s" % kind)
@@ -169,6 +172,23 @@ func _add_kit_levels(
 		add_child(far)
 
 
+## Trees keep a node each, because every tree picks its own level of detail; the renderer
+## batches the ones that share a mesh. `tree` in the catalogue is a spec of TreeLibrary.
+func _add_trees(key: String, items: Array, height_at: Callable) -> void:
+	var kind := String(items[0]["k"])
+	var info: Dictionary = _kinds[kind]
+	var body := StaticBody3D.new()
+	body.name = "%s_body" % key
+	body.collision_layer = LAYER_WORLD
+	add_child(body)
+	for item: Dictionary in items:
+		var at := _transform_of(item, height_at)
+		var spot := Vector2i(roundi(float(item["x"]) * 10.0), roundi(float(item["z"]) * 10.0))
+		add_child(TreeLibrary.build(info["tree"], at, absi(hash(spot))))
+		_add_collider(body, kind, at)
+	_placed[kind] = placed(kind) + items.size()
+
+
 func _set_visibility(instance: GeometryInstance3D, info: Dictionary) -> void:
 	instance.visibility_range_end = float(info["visible_to"])
 	instance.cast_shadow = (
@@ -223,6 +243,9 @@ func _mesh_of(kind: String) -> Mesh:
 		var box := BoxMesh.new()
 		box.size = _vector(info["size"])
 		mesh = box
+	if info.has("stone"):
+		mesh = mesh.duplicate() as Mesh
+		mesh.surface_set_material(0, LandDressing.stone_material(info["stone"]))
 	if info.has("tint"):
 		var tint := Color(info["tint"]) * float(info.get("brighten", 1.0))
 		mesh = LandDressing.tinted(mesh, tint)

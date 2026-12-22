@@ -265,3 +265,11 @@ Ogni fase: codice in `src/ui/`, test in `tests/`, screenshot conservati.
 `src/ui/kit/` (UiKit, PaperPanel, ScreenStack, InputGlyphs), `assets/ui/` (caratteri OFL, pezzi dipinti, tema). Prova: `tools/godot/capture_ui_kit.tscn`; screenshot in `production/qa/evidence/ui-kit/`. Restano del gruppo I: puntatore a pennino, icone, animazioni e suoni.
 
 ![Kit](../../production/qa/evidence/ui-kit/kit-1920x1080.jpg)
+
+## 12. Riquadro di dialogo (fase 1, fatto il 22/12)
+
+`src/ui/dialogue/dialogue_balloon.gd` (`DialogueBalloon.open(parent, risorsa, cue, stati, scala_testo)`): foglio in basso, targhetta, anello del ritratto, risposte su biglietti, testo da 100% a 150%. Il ritratto mostra l'iniziale finché non esiste `assets/ui/portraits/<nome>.png`. Prova: `tools/godot/capture_dialogue.tscn`.
+
+Manca ancora: collegarlo agli NPC nel livello (serve lo stato della storia `Slice`, che il codice non ha), i ritratti incisi e le traduzioni italiane dei dialoghi (`locale/it.po` non le contiene).
+
+![Dialogo](../../production/qa/evidence/dialogue/dialogo-risposte.jpg)

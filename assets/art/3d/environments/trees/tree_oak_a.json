@@ -1,0 +1,28 @@
+{
+ "name": "tree_oak_a",
+ "recipe": "oak",
+ "seed": 1,
+ "lods": [
+  {
+   "bark_tris": 6834,
+   "leaf_tris": 5376,
+   "bytes": 502824
+  },
+  {
+   "bark_tris": 1538,
+   "leaf_tris": 604,
+   "bytes": 112364
+  },
+  {
+   "bark_tris": 854,
+   "leaf_tris": 214,
+   "bytes": 55020
+  }
+ ],
+ "size_m": [
+  8.54,
+  8.65,
+  7.86
+ ],
+ "trunk_radius_m": 0.46
+}

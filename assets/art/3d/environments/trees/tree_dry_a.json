@@ -1,0 +1,28 @@
+{
+ "name": "tree_dry_a",
+ "recipe": "dry",
+ "seed": 4,
+ "lods": [
+  {
+   "bark_tris": 2154,
+   "leaf_tris": 0,
+   "bytes": 93688
+  },
+  {
+   "bark_tris": 1446,
+   "leaf_tris": 0,
+   "bytes": 63516
+  },
+  {
+   "bark_tris": 1134,
+   "leaf_tris": 0,
+   "bytes": 51404
+  }
+ ],
+ "size_m": [
+  1.24,
+  1.26,
+  1.15
+ ],
+ "trunk_radius_m": 0.022
+}

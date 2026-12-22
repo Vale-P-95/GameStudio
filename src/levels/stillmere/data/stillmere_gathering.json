@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "points": [
+    {"id": "herbs_landing", "item": "herbs", "count": 2, "x": -228, "z": 40},
+    {"id": "herbs_oak", "item": "herbs", "count": 2, "x": -322, "z": 216},
+    {"id": "herbs_shore", "item": "herbs", "count": 2, "x": 135, "z": 150},
+    {"id": "rush_shore", "item": "rush", "count": 2, "x": -160, "z": 110},
+    {"id": "rush_brook", "item": "rush", "count": 1, "x": 120, "z": 215},
+    {"id": "reed_dock", "item": "reed", "count": 2, "x": -175, "z": 95},
+    {"id": "reed_bridge", "item": "reed", "count": 2, "x": -150, "z": 435},
+    {"id": "clay_ford", "item": "clay", "count": 2, "x": 38, "z": 338},
+    {"id": "clay_slow", "item": "clay", "count": 1, "x": -138, "z": 425},
+    {"id": "river_stone_ford", "item": "river_stone", "count": 3, "x": 4, "z": 362},
+    {"id": "ash_woods", "item": "ash_wood", "count": 2, "x": -300, "z": 180},
+    {"id": "ash_cut", "item": "ash_wood", "count": 1, "x": -352, "z": -80},
+    {"id": "oak_glade", "item": "oak_wood", "count": 1, "x": -395, "z": 300},
+    {"id": "beeswax_pasture", "item": "beeswax", "count": 1, "x": -532, "z": 378},
+    {"id": "feather_bridge", "item": "heron_feather", "count": 1, "x": 104, "z": 210},
+    {"id": "cucumber_patch", "item": "offering", "count": 1, "x": 78, "z": 392}
+  ]
+}

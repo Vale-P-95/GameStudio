@@ -14,6 +14,8 @@ enum Kind { BAIT, SMOKE, OFFERING, BANDAGE, REMEDY, SNARE }
 @export var display_name: String
 @export var kind := Kind.BAIT
 @export var icon: Texture2D
+## ConsumableData id whose kit units are this tool's charges (D-057).
+@export var consumable_id: StringName
 ## Model Wren holds in the off hand during the gesture, centred on the fist.
 ## Null shows nothing.
 @export var hand_model: PackedScene
