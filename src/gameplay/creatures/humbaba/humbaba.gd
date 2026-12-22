@@ -179,7 +179,7 @@ func is_exposed() -> bool:
 		return kneeling
 	if not is_attacking() or current_attack == null:
 		return false
-	return _attack_time - _extra_windup >= current_attack.windup + current_attack.active
+	return _attack_time - extra_windup >= current_attack.windup + current_attack.active
 
 
 ## True while a heavy blow to the neck counts (down after the stomp).
