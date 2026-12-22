@@ -23,6 +23,15 @@ const VIEWS := {
 	"pozzo_e_carro": [Vector3(-46, 1.7, 304), Vector3(-51, 0.8, 296), 60.0, "plains_morning"],
 	"brughiera": [Vector3(-372, 1.8, -300), Vector3(-430, 9, -380), 65.0, "plains_noon"],
 	# The four ensemble places, from the eye of the player and from above, as in their concepts.
+	"borgo": [Vector3(-358.75, 7, -329.25), Vector3(-418.98, 4, -362.83), 62.0, "plains_morning"],
+	"borgo_scala":
+	[Vector3(-372.36, 1.9, -339.74), Vector3(-407.15, 6.5, -352.02), 80.0, "plains_morning"],
+	"borgo_alto":
+	[Vector3(-356.02, 30, -323.55), Vector3(-414.82, 2, -358.52), 58.0, "plains_morning"],
+	"borgo_corte":
+	[Vector3(-392.7, 1.8, -345.12), Vector3(-411.84, 6, -366.95), 80.0, "plains_morning"],
+	"borgo_arnie":
+	[Vector3(-401.79, 1.8, -355.11), Vector3(-382.17, 0, -365.02), 75.0, "plains_morning"],
 	"piazza": [Vector3(-303.5, 1.8, 82.2), Vector3(-298, 3.4, 68), 85.0, "plains_morning"],
 	"piazza_alto": [Vector3(-286, 30, 108), Vector3(-302, 0, 75), 55.0, "plains_morning"],
 	"cortile": [Vector3(-323.6, 1.7, 78.4), Vector3(-344, 3.2, 72.5), 78.0, "plains_noon"],
@@ -32,9 +41,6 @@ const VIEWS := {
 	"aia_alto": [Vector3(-44, 36, 350), Vector3(-60, 0, 298), 58.0, "plains_morning"],
 	"porta": [Vector3(-206, 1.8, 188), Vector3(-221, 5, 162), 65.0, "plains_morning"],
 	"ovest": [Vector3(-374, 1.8, 69), Vector3(-352, 3.4, 69.5), 78.0, "plains_noon"],
-	"borgo": [Vector3(-355, 1.8, -290), Vector3(-414, 6, -362), 42.0, "plains_morning"],
-	"borgo_scala": [Vector3(-384.5, 1.8, -345), Vector3(-415, 5, -364), 78.0, "plains_morning"],
-	"borgo_alto": [Vector3(-362, 34, -300), Vector3(-420, 0, -368), 55.0, "plains_morning"],
 	"panorama": [Vector3(140, 70, 420), Vector3(-160, 0, 120), 60.0, "plains_morning"],
 }
 

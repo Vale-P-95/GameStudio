@@ -28,6 +28,8 @@ def prune(mb):
         for L in (mb.v, mb.c): del L[v0:v1]
         for L in (mb.f, mb.uv, mb.m, mb.sm): del L[f0:f1]
         for i in range(f0, len(mb.f)): mb.f[i] = [k-n if k >= v1 else k for k in mb.f[i]]
+        for H in globals().get('HOLES', ()): H['f0'] -= (f1-f0)*(H['f0'] >= f1); H['f1'] -= (f1-f0)*(H['f1'] >= f1)
+        if 'SKIP' in globals(): SKIP[:] = [(a-(f1-f0)*(a >= f1), b-(f1-f0)*(b >= f1)) for a, b in SKIP]
 def own(mb, *k):
     """Generatore legato alla posizione nel pezzo, uguale in tutti i LOD."""
     p = mb.M @ Vector((0, 0, 0)); a = mb.M.to_3x3() @ Vector((1, 0, 0)); return random.Random(repr([round(q*50) for q in (*p, a.x, a.y, *k)]))
@@ -141,7 +143,7 @@ def roof_face(mb, R, f, cover='shingle', col='#6B7078', su=.36, sv=.30, T=.14, c
     k = (cnt-(cnt % 8))//8; tiles = TILES.get('n', 0); s0 = end-tiles*8
     for i in range(tiles):
         s_ = s0+8*i; c = sum((mb.v[s_+q] for q in range(8)), Vector())/8; g = n3(c, .75, 31); q = W.random()
-        lich = max(0, g-.05)*1.5; mul = (1-.22*lich, 1-.02*lich, 1-.45*lich) if cover != 'slate' else (1-.10*lich, 1+.06*lich, 1-.32*lich); dk = 1-.28*max(0, n3(c, 1.1, 33))
+        lich = max(0, g-.05)*1.5; mul = (1-.22*lich, 1-.02*lich, 1-.45*lich) if cover != 'slate' else (1-.10*lich, 1+.06*lich, 1-.32*lich); dk = (1-.28*max(0, n3(c, 1.1, 33)))*W.choice((1, 1, 1, .84, .72, 1.12)); wm_ = W.gauss(0, .05); mul = (mul[0]*(1+wm_), mul[1], mul[2]*(1-wm_))
         for j in range(8): mb.c[s_+j] = tuple(min(1, a*m*dk) for a, m in zip(mb.c[s_+j], mul))
         if q < .035:                                                                              # scivolata e storta
             sl = W.uniform(.05, .13); r_ = Matrix.Rotation(W.gauss(0, .16), 3, nw)
@@ -200,7 +202,7 @@ def casks(mb, R, x):
     for q, s_ in ((x-.32, .30), (x+.30, .25)):
         with put(mb, q, -.36, 0): barrel(mb, R, s_, s_*2.5)
 PROPS = {'rick': (1.45, .52, 1.05, lambda mb, R, x: wood_rick(mb, R, x), 1), 'sacks': (.95, .55, .75, lambda mb, R, x: (sack(mb, R, x-.24, -.28), sack(mb, R, x+.24, -.27, .9, '#B8A47E'), sack(mb, R, x+.02, -.52, .72, '#D6C6A0', 0)), 0), 'broom': (.45, .42, 1.6, broom, 0), 'planks': (.9, .55, 2.0, lean_planks, 0), 'coil': (.75, .16, 1.75, wall_coil, 0),
-    'wheel': (1.05, .40, 1.05, cart_wheel, 0), 'jars': (1.05, .45, .7, jars, 0), 'casks': (1.15, .70, .8, casks, 1), 'pail': (.42, .40, .55, lambda mb, R, x: pail(mb, R, x, -.22, '#7FA0A6'), 0), 'crate': (.70, .62, .9, lambda mb, R, x: [crate(m_, R) for m_ in [mb]] if False else crate_at(mb, R, x), 0)}
+    'wheel': (1.05, .40, 1.05, cart_wheel, 0), 'jars': (1.05, .45, .7, jars, 0), 'casks': (1.15, .70, .8, casks, 1), 'pail': (.42, .40, .55, lambda mb, R, x: pail(mb, R, x, -.22, '#7FA0A6'), 0), 'crate': (.70, .62, .9, lambda mb, R, x: crate_at(mb, R, x), 0)}
 def crate_at(mb, R, x):
     with put(mb, x, -.34, 0, R.uniform(-9, 9)): crate(mb, R, .52, .40); heap(mb, R, 0, 0, .26, .34, .34, R.choice(('#B4532E', '#8E9A48', '#D9A441')), 9, .10)
 SPOTS = {}
@@ -208,17 +210,20 @@ def clutter(mb, name, i, box, front=True, sides=(0, 1, 2, 3)):
     """Riempie i tratti di muro liberi: prova una posizione alla volta e la tiene solo se non tocca nulla di gia' costruito (porte, finestre, scale)."""
     extra = []
     if C.lod == 0:
-        W = random.Random(4000+i*17); (x0, y0, z0), (x1, y1, _) = box; V = [v for v in mb.v if -.2 < v.z < 2.2]; SPOTS[name] = S = []; bag = []
+        W = random.Random(4000+i*17); (x0, y0, z0), (x1, y1, _) = box; V = [v for v in mb.v if -.2 < v.z < 2.2]; SPOTS[name] = S = []; bag = []; mine = list(who(name))
         for q, (x, y, rz, L) in enumerate(face_sides(x0, x1, y0, y1)):
             if q not in sides: continue
-            M = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(rz), 4, 'Z'); I = M.inverted(); loc = [I @ v for v in V]; loc = [p for p in loc if -1. < p.y < -.02]; dr = [(I @ Vector(d[1])).x+s_*0 for d in DOORS for s_ in (0,) if abs((I @ Vector(d[1])).y) < 1.2]; op = [(I @ o[0]).x for o in OPEN if abs((I @ o[0]).y) < .6 and (I @ o[0]).z < 2.6]; want = min(4, max(1, round(L/2.0))) if q else 2
-            for _ in range(60):
+            M = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(rz), 4, 'Z'); I = M.inverted(); loc = [I @ v for v in V]; loc = [p for p in loc if -1. < p.y < -.02]; dr = [(I @ Vector(d[1])).x+s_*0 for d in DOORS for s_ in (0,) if abs((I @ Vector(d[1])).y) < 1.2]; op = [(I @ o[0]).x for o in OPEN if abs((I @ o[0]).y) < .6 and (I @ o[0]).z < 2.6]; want = min(4, max(1, round(L/2.0))) if q else 3
+            for turn in range(150):
                 if want == 0: break
-                if not bag: bag = list(PROPS); W.shuffle(bag)
+                if not bag: bag = list(COMMON); W.shuffle(bag)
+                if mine and turn < 100: bag.insert(0, mine.pop(0)); own_ = True
+                else: own_ = False
                 k = bag[0]; w, d, h, _f, _c = PROPS[k]; a = W.uniform(w/2+.12, max(w/2+.13, L-w/2-.12))
-                if h > 1.2 and any(abs(t-a) < w/2+.62 for t in op): bag.append(bag.pop(0)); continue
-                if L < w+.3 or any(-1.0-w/2 < a-t < 2.0+w/2 for t in dr) or any(abs(p.x-a) < w/2+.04 and -d < p.y < -.19 and .10 < p.z < h for p in loc): bag.append(bag.pop(0)); continue
+                if h > 1.2 and any(abs(t-a) < w/2+.62 for t in op): (mine if own_ else bag).append(bag.pop(0)); continue
+                if L < w+.3 or any(-1.0-w/2 < a-t < 2.0+w/2 for t in dr) or any(abs(p.x-a) < w/2+.04 and -d < p.y < -.19 and .10 < p.z < h for p in loc): (mine if own_ else bag).append(bag.pop(0)); continue
                 sh = min(.17, max([0]+[-p.y for p in loc if p.y >= -.19 and abs(p.x-a) < w/2 and .05 < p.z < h])); S.append((k, q, a, W.randrange(9999), sh*.8)); bag.pop(0); want -= 1; loc += [Vector((a+w*(u/8-.5), -.25, z)) for u in range(9) for z in (.2, .5, .9)]
+        if mine: print('SENZA POSTO', name, mine)
     for k, q, a, sd, sh in SPOTS.get(name, []):
         x, y, rz, L = face_sides(box[0][0], box[1][0], box[0][1], box[1][1])[q]
         with put(mb, x, y, 0, rz), put(mb, 0, -sh, 0):

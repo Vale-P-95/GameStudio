@@ -6,6 +6,10 @@ extends RefCounted
 
 const DETILE_ROTATION := 0.25
 const DETILE_SHIFT := 0.25
+## Banks and terrace steps take the texture from the side, or it would smear. The plugin starts
+## at 45 degrees of the smoothed normal, too late for a step one metre wide.
+const PLUGIN_SIDE_VIEW := "i_normal.y <= 0.7071067811865475"
+const SIDE_VIEW := "i_normal.y <= 0.84"
 const DETAIL_METRES := 2.5
 const DETAIL_STRENGTH := 0.55
 const DETAIL_FADE := Vector2(4.0, 22.0)
@@ -118,6 +122,7 @@ static func _detile(terrain: Terrain3D, flat_layer: int) -> void:
 		asset.detiling_rotation = DETILE_ROTATION
 		asset.detiling_shift = DETILE_SHIFT
 	var mat := terrain.material
+	mat.projection_enabled = true
 	mat.macro_variation_enabled = true
 	mat.set_shader_param("macro_variation1", Color(0.93, 0.96, 0.9))
 	mat.set_shader_param("macro_variation2", Color(1.0, 0.95, 0.88))
@@ -159,13 +164,11 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 		)
 	)
 	var patched := Shader.new()
-	patched.code = _inside_the_maps(code)
+	patched.code = _inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW))
 	mat.shader_override = patched
 	for p in params:
 		mat.set_shader_param(p, params[p])
-	var image := Image.load_from_file(detail_png)
-	image.generate_mipmaps()
-	mat.set_shader_param("detail_tex", ImageTexture.create_from_image(image))
+	mat.set_shader_param("detail_tex", load(detail_png))
 	mat.set_shader_param("detail_metres", DETAIL_METRES)
 	mat.set_shader_param("detail_strength", DETAIL_STRENGTH)
 	mat.set_shader_param("detail_fade", DETAIL_FADE)

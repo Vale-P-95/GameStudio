@@ -11,6 +11,26 @@ extends AudioStreamPlayer3D
 var _wait := 0.0
 
 
+## Water lapping at four points of the edge of a lake ellipse (`c`, `a`, `b`).
+static func add_lake_shore(parent: Node, lake: Dictionary, level: float) -> void:
+	if lake.is_empty():
+		return
+	var centre: Array = lake["c"]
+	for i in 4:
+		var angle := TAU * i / 4.0
+		var spot := LandSpot.new()
+		spot.name = "LakeShore%d" % i
+		spot.stream = load("res://audio/ambience/amb_lake_shore_%02d.ogg" % (i % 2 + 1))
+		spot.unit_size = 8.0
+		spot.max_distance = 60.0
+		spot.position = Vector3(
+			float(centre[0]) + float(lake["a"]) * cos(angle),
+			level,
+			float(centre[1]) + float(lake["b"]) * sin(angle)
+		)
+		parent.add_child(spot)
+
+
 func _ready() -> void:
 	bus = &"Ambience"
 	if pause_max > 0.0:

@@ -23,9 +23,8 @@ const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
 const DIRT_TINT := Color(1.38, 1.32, 1.26)
-## The paving is a touch too light for the dusty squares of the concept.
-const STONE_TINT := Color(0.94, 0.92, 0.9)
-const STONE_UV_SCALE := 0.16
+## The pale flagstones of the squares, about a metre each.
+const STONE_UV_SCALE := 0.15
 ## Painted ground above this blend (0-1) carries no grass.
 const GRASS_PAINT_LIMIT := 0.6
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
@@ -60,7 +59,7 @@ func _terrain_layers() -> Array:
 		["dirt", Color("#B5683A")],
 		["gravel", Color("#8C8478")],
 		["furrows", Color("#7A4A30")],
-		["paving", Color("#A89B86")],
+		["hp_paving", Color("#C9A077")],
 	]
 
 
@@ -71,7 +70,6 @@ func _make_terrain_assets() -> Terrain3DAssets:
 		asset.uv_scale = GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
 	assets.get_texture_asset(LAYER_DIRT).albedo_color = DIRT_TINT
-	assets.get_texture_asset(LAYER_STONE).albedo_color = STONE_TINT
 	assets.get_texture_asset(LAYER_STONE).uv_scale = STONE_UV_SCALE
 	return assets
 
@@ -194,6 +192,11 @@ func _build_level_content() -> void:
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], ObjectPlacer.load_kinds(OBJECTS_PATH), height_at)
+	for course: Dictionary in layout.data.get("brooks", []):
+		var brook := Brook.new()
+		brook.name = String(course["id"]).to_pascal_case()
+		brook.setup(course["pts"], float(course["width_m"]), height_at)
+		objects.add_child(brook)
 	if show_poi_labels:
 		_build_creature_boxes()
 
@@ -215,6 +218,10 @@ func _paint_ground() -> void:
 		var band: Array = PAINTED_PATHS.get(paths[key]["kind"], [])
 		if not band.is_empty():
 			_paint_line(paths[key]["pts"], float(band[0]), float(band[1]), LAYER_DIRT)
+	for lane: Dictionary in layout.data.get("lanes", []):
+		_paint_line(lane["pts"], float(lane["width_m"]) * 0.5, 0.9, LAYER_DIRT)
+	for course: Dictionary in layout.data.get("brooks", []):
+		_paint_line(course["pts"], float(course["width_m"]) * 0.6, 1.0, LAYER_GRAVEL)
 	for area: Dictionary in layout.data.get("paved", []):
 		_paint_area(area["poly"], LAYER_STONE)
 	terrain.data.update_maps(Terrain3DRegion.TYPE_CONTROL)

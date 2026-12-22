@@ -26,6 +26,13 @@ const TAKES := {
 	&"wren_smoke_pot": 2,
 	&"wren_eat_cucumber": 1,
 	&"wren_bait_drop": 2,
+	&"wren_quill_line": 1,
+	&"wren_catalogue_start": 1,
+	&"wren_catalogue_break": 2,
+	&"wren_catalogue_seal": 2,
+	&"wren_page_tear": 1,
+	&"wren_sling_stretch": 2,
+	&"wren_climb_grab": 2,
 	&"ui_error": 2,
 }
 ## Water this deep over Wren's feet sounds like a swimming stroke.
@@ -39,6 +46,8 @@ const MIN_LANDING_SPEED := 4.0
 var _streams: Dictionary[StringName, AudioStreamRandomizer] = {}
 var _feet: AudioStreamPlayer
 var _body: AudioStreamPlayer
+var _page: AudioStreamPlayer
+var _formula_target: Node3D
 var _walked := 0.0
 var _last_state := Player.State.MOVE
 var _last_attack: AttackData
@@ -52,6 +61,7 @@ var _counter_left := 0.0
 func _ready() -> void:
 	_feet = _make_player()
 	_body = _make_player()
+	_page = _make_player()
 	for sound: StringName in TAKES:
 		var takes := AudioStreamRandomizer.new()
 		takes.random_pitch = 1.04
@@ -97,8 +107,11 @@ func _watch_actions() -> void:
 			attack == player.get(&"_heavy_attack") or attack == player.get(&"_heavy_followup")
 		)
 		_play(_body, &"wren_swing_heavy" if heavy else &"wren_swing_light")
-	if entered and state == Player.State.FORMULA:
-		_play(_body, &"wren_quill_write")
+	_watch_formula(state, entered)
+	if entered and state == Player.State.AIM:
+		_play(_body, &"wren_sling_stretch")
+	elif entered and (state == Player.State.CLIMB or state == Player.State.LEDGE):
+		_play(_body, &"wren_climb_grab")
 	elif entered and state == Player.State.TOOL:
 		if player.belt.tool_at(player.tools.slot).id == &"bandage":
 			_play(_body, &"wren_bandage")
@@ -117,6 +130,20 @@ func _watch_actions() -> void:
 	_sling_fired = fired
 	_last_state = state
 	_last_attack = attack
+
+
+## The quill starts with the formula; the page seals it or it breaks off.
+func _watch_formula(state: Player.State, entered: bool) -> void:
+	if state == Player.State.FORMULA:
+		_formula_target = player.get(&"_formula_target")
+		if entered:
+			_play(_body, &"wren_quill_write")
+			_play(_page, &"wren_catalogue_start")
+	elif entered and _last_state == Player.State.FORMULA:
+		var broken: bool = (
+			is_instance_valid(_formula_target) and _formula_target.call("can_be_catalogued")
+		)
+		_play(_page, &"wren_catalogue_break" if broken else &"wren_catalogue_seal")
 
 
 func _watch_feet(delta: float) -> void:

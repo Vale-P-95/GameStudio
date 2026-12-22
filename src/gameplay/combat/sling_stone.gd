@@ -50,9 +50,22 @@ static func lead_for_drop(
 
 func _ready() -> void:
 	super._ready()
-	body_entered.connect(func(_body: Node3D) -> void: queue_free())
+	body_entered.connect(_on_body_entered)
 	hit_confirmed.connect(func(_info: DamageInfo) -> void: queue_free())
 	activate(attack)
+
+
+## A stone on wood is heard where it lands; the stone itself is gone at once.
+func _on_body_entered(body: Node3D) -> void:
+	if PlayerSounds.step_for(String(body.name), false) == &"wren_step_wood":
+		var knock := AudioStreamPlayer3D.new()
+		knock.stream = load("res://audio/sfx/sfx_stone_wood_01.wav")
+		knock.bus = &"SFX"
+		knock.finished.connect(knock.queue_free)
+		get_parent().add_child(knock)
+		knock.global_position = global_position
+		knock.play()
+	queue_free()
 
 
 func _physics_process(delta: float) -> void:

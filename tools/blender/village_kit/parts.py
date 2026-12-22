@@ -40,12 +40,14 @@ def roof_face(mb, R, f, cover='shingle', col='#6B7078', su=.36, sv=.30, T=.14, c
     if under:
         low = lambda u, v: f(u, v)-Vector((0, 0, T))
         WD = W_NAT[1]; sheet(mb, low, nu, nv, WD, .55, lambda u, v: (tri_wave(u*3), tri_wave(v*2)), flip=not flip)
-        sheet(mb, lambda u, v: f(u, 0)-Vector((0, 0, T*(1-v))), nu, 1, WD, .6, lambda u, v: (tri_wave(u*3), .3+.2*v), flip=flip)
-        for q in (0, 1): sheet(mb, lambda u, v, q=q: f(q, u)-Vector((0, 0, T*(1-v))), nv, 1, WD, .6, lambda u, v: (u, .3+.2*v), flip=flip == (q == 1))
+        ER, EC = (THATCH, .80) if cover == 'thatch' else (WD, .6); n_e = L3(16, 8, 4)*curved if cover == 'thatch' else nu; L_e = wide(f, 0)
+        sheet(mb, lambda u, v: f(u, 0)-Vector((0, 0, T*(1-v))), n_e, 1, ER, (lambda u, v: lerp(.52, .9, v)) if cover == 'thatch' else EC, lambda u, v: (tri_wave(u*L_e/2.2), .55+.4*v) if cover == 'thatch' else (tri_wave(u*3), .3+.2*v), flip=flip)
+        for q in (0, 1): sheet(mb, lambda u, v, q=q: f(q, u)-Vector((0, 0, T*(1-v)))+(nrm(q, u)*.15*v if cover == 'thatch' else Vector()), nv, 1, ER, EC, lambda u, v: (u, .3+.2*v), flip=flip == (q == 1))
     if cover == 'thatch':
         mt = getattr(mb, 't', None); n_t = max(2, round(Lv/.85)); wu = wide(f, 0)
         for k in range(n_t):
             v0, v1 = max(0, k/n_t-.02), min(1, (k+1.3)/n_t); g = lambda u, v: (lambda vv: f(u, vv)+nrm(u, vv)*(.13*(1-v)+.02))(lerp(v0, v1, v)); rep = max(1, round(wu/2.2))
+            sheet(mb, lambda u, v: g(u, 0)-nrm(u, v0)*(.155*(1-v)), L3(14, 8, 5)*curved, 1, THATCH, lambda u, v: lerp(.42, .80, v), lambda u, v: (tri_wave(u*rep), .6+.3*v), flip=flip)
             sheet(mb, g, L3(14, 8, 5)*curved, L3(3, 2, 1), THATCH, lambda u, v: lerp(.90, 1., min(1, v*2)), lambda u, v: (tri_wave(u*rep), lerp(.64, 1, v)), flip=flip)
             N = int(wide(f, v0)*L3(26, 9, 3.5)); wm = L3(.045, .10, .22)
             for _ in range(N):
@@ -204,7 +206,7 @@ def cloth(mb, R, w, h, col, sway=.10):
     """Telo appeso lungo X al bordo superiore (z = 0), a due facce."""
     sd = R.uniform(0, 9); f = lambda u, v: Vector((w*(u-.5)*(1-.06*math.sin(math.pi*(1-v))), sway*math.sin(u*9+sd)*(1-v), -h*(1-v)+.04*math.sin(u*7+sd)*(1-v)))
     with tint(mb, col):
-        for fl in (False, True): sheet(mb, f, L3(8, 5, 3), L3(4, 2, 1), PLASTER, lambda u, v: .82+.18*math.sin(u*9+sd+1.2), flip=fl)
+        for fl in (False, True): sheet(mb, lambda u, v: f(u, v)+Vector((0, .010 if fl else 0, 0)), L3(14, 6, 3), L3(5, 2, 1), PLASTER, lambda u, v: .82+.18*math.sin(u*9+sd+1.2), flip=fl)
 def awning(mb, R, w, d, drop, c1, c2, k=8):
     """Tenda a strisce: attaccata al muro (y = 0, z = 0) e scende verso -Y; bordo a smerlo."""
     for i in range(k):

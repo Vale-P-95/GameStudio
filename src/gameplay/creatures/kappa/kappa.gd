@@ -9,6 +9,8 @@ extends Creature
 signal bowed_back
 ## Emitted when Wren strikes it after it bowed (the `kappa_offended` fact).
 signal offended
+## A heavy blow spilled the dish while it staggered.
+signal dish_tipped
 
 ## Closer than this the wrestle starts.
 @export var wrestle_range: float = 2.5
@@ -117,5 +119,6 @@ func _on_struck(info: DamageInfo) -> void:
 		return
 	if info.heavy and resolve.is_stunned() and not _dish_tipped_this_stun:
 		_dish_tipped_this_stun = true
+		dish_tipped.emit()
 		resolve.apply_tale_action(resolve.max_resolve * dish_share)
 	start_wrestle(info.attacker as Node3D)

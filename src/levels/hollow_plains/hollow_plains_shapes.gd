@@ -18,7 +18,6 @@ const CLAY := Color("#B5683A")
 const BONE := Color("#E4DAC2")
 const CLOTH := Color("#8FA3B5")
 const BRONZE := Color("#A97C35")
-const LEAF := Color("#6F7F4A")
 const SHADE := Color("#3A2C22")
 
 
@@ -41,7 +40,10 @@ static func build(shape: String, size: Vector3) -> ArrayMesh:
 		"_shrine": _shrine,
 		"_bones": _bones,
 		"_bridge": _bridge,
-		"_garden_plot": _garden_plot,
+		"_garden_plot": GardenShapes.cabbages,
+		"_garden_plot_beans": GardenShapes.beans,
+		"_garden_plot_squash": GardenShapes.squash,
+		"_garden_plot_herbs": GardenShapes.herbs,
 	}
 	if not builders.has(method):
 		return null
@@ -203,14 +205,4 @@ static func _bridge(m: BlockoutMesh, s: Vector3) -> void:
 	for side: float in [-1.0, 1.0]:
 		m.box(Vector3(0.0, -0.18, side * s.z * 0.4), Vector3(s.x + 0.6, 0.26, 0.26), BEAM)
 
-
 ## Three rows of cabbages and herbs.
-static func _garden_plot(m: BlockoutMesh, s: Vector3) -> void:
-	m.box(Vector3(0.0, 0.05, 0.0), Vector3(s.x, 0.2, s.z), EARTH)
-	for row in 3:
-		for i in 7:
-			var x := (float(i) - 3.0) * s.x / 7.5
-			var z := (float(row) - 1.0) * s.z * 0.3
-			var tall := s.y - 0.16 - 0.06 * ((i + row) % 3)
-			var leaf := LEAF.lightened(0.06 * ((i * row) % 3))
-			m.cylinder(Vector3(x, 0.12, z), 0.2, 0.05, tall, leaf)

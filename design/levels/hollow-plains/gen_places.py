@@ -8,6 +8,8 @@ del kit Blender; FOOT viene dalle loro scatole di collisione.
 import math
 import random
 
+import gen_borgo as borgo
+
 # ingombro dei muri di ogni edificio: x0, z0, x1, z1 (m, fronte +Z)
 FOOT = dict(
     apiary=(-4.26, -4.28, 4.26, 0.79), barn=(-4.55, -2.62, 4.55, 2.71), dovecote=(-1.9, -1.9, 1.9, 1.9),
@@ -28,21 +30,18 @@ for _k in "abcdef":                         # case a schiera: larghezza esatta, 
 LIVED = (-300, 80)
 GATE = (-221.0, 162.3)
 EMPTY = (-60, 300)
-HILL = (-430, -380)
+HILL = borgo.HILL
 
 # strade dentro i luoghi: i tracciati di gen_layout.PATHS finiscono qui
 SQUARE_JUNCTION = (-303, 79.4)
 EAST_LANE = [SQUARE_JUNCTION, (-291, 79.8), (-277.5, 79.6), (-271.5, 90), (-260, 101)]
 WEST_LANE = [SQUARE_JUNCTION, (-311, 78.6), (-319.5, 78), (-328, 77), (-337, 75.5), (-343, 71.5), (-348.6, 70.2), (-368, 69)]
-HILL_STAIRS = [(50, 51), (34, 39), (44, 27)]            # rampe a gradoni del borgo: angolo e raggio del gradone che salgono
 
 # gradoni sopra il suolo spianato: poligono e dislivello (m). Il bordo lo tengono i muri di contenimento
 TERRACES = [
     dict(id="hall_terrace", poly=[(-304, 52), (-287.9, 52), (-287.9, 66), (-304, 66)], rise=1.0),
     dict(id="yard_ledge", poly=[(-350, 55), (-325, 55), (-325, 66), (-350, 66)], rise=1.0),
 ]
-# collina: raggi dei tre gradoni, settore (gradi, 0 = sud, 90 = est), alzata
-HILL_STEPS = dict(radii=(27, 39, 51), rise=2.5, sector=(-22, 108), foot=132)
 
 # pavimentazioni: lastre (stone) dove il villaggio e' vivo o l'aia e' lastricata; le altre superfici restano terra battuta
 PAVED = [
@@ -61,10 +60,8 @@ def around(c, deg, r):
 FLOOR_GAP = 36                                          # l'aia ha un cordolo con due varchi opposti: 36 e 216 gradi
 SUNKEN_LANE = [(-34, 385), (-44, 350), (-50, 328), (-54, 315), around(EMPTY, FLOOR_GAP, 11), around(EMPTY, FLOOR_GAP, 5), EMPTY]
 FARM_WEST = [EMPTY, around(EMPTY, FLOOR_GAP + 180, 5), around(EMPTY, FLOOR_GAP + 180, 10.6), (-73, 291.4), (-95, 281), (-118, 268)]
-KEEP = dict(c=around(HILL, 224, 11), flat=9.5, foot=21, rise=4.5)     # il rialzo del mastio, dietro il cortile
-HILL_LANE = [(-350, -280), (-364, -304), around(HILL, 51, 66), around(HILL, 50, 60), around(HILL, 50, 49), around(HILL, 46, 45.6),
-             around(HILL, 37, 45.6), around(HILL, 34, 44), around(HILL, 34, 37.5), around(HILL, 38, 34.4), around(HILL, 43, 34), around(HILL, 44, 32),
-             around(HILL, 44, 20), around(HILL, 44, 3)]
+KEEP = dict(c=borgo.world((0, -11)), flat=9.5, foot=21, rise=4.5)     # il rialzo del mastio, dietro il cortile
+HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE]
 
 
 SUNKEN = dict(pts=SUNKEN_LANE[:3], drop=0.7, half=2.4, bank=2.6)
@@ -206,7 +203,7 @@ def doorsteps(item, kind):
 def dress_fronts(pl, zone, near_road, doors, density=1.0):
     """Merci e attrezzi contro la facciata e i fianchi di ogni casa: mai davanti a una porta, sulla strada o dentro un'altra cosa."""
     s, rng = Site(pl, zone, near_road), random.Random(zone)
-    solid = [i for i in pl.items if i["zone"] == zone and i["k"] not in ("garden_plot",)]
+    solid = [i for i in pl.items if i["zone"] == zone and not i["k"].startswith("garden_plot")]
     taken = [(i["x"], i["z"]) for i in solid if i["k"] not in FOOT]
     entries = [e for i in solid for e in doors(i)]
     for house in [i for i in solid if i["k"] in FOOT and i["k"] not in NO_GOODS]:
@@ -226,6 +223,15 @@ def dress_fronts(pl, zone, near_road, doors, density=1.0):
                     continue
                 s.put(k, x, z, house["yaw"] + turn + rng.uniform(-9, 9))
                 taken.append((x, z))
+
+
+def vary_gardens(pl):
+    """Ogni orto ha la sua coltura, la sua misura e la sua storta: mai due uguali di fila."""
+    rng, last = random.Random(19), ""
+    for i in pl.items:
+        if i["k"] == "garden_plot":
+            last = rng.choice([k for k in ("garden_plot", "garden_plot_beans", "garden_plot_squash", "garden_plot_herbs") if k != last])
+            i.update(k=last, s=round(i.get("s", 1.0) * rng.uniform(0.8, 1.15), 2), yaw=round(i["yaw"] + rng.uniform(-9, 9), 1))
 
 
 def lived_village(pl, near_road):
@@ -259,6 +265,13 @@ def lived_village(pl, near_road):
                          ("stall_cloth", -311.2, 82.6, 180)]:
         s.put(k, x, z, yaw, 1.4)
     s.put("cart", -315, 82.4, 110, 1.6)
+    # il cuore della piazza: banco, carretto e merci attorno al pozzo (concept)
+    s.put("stall_vegetables", -304.6, 70.4, -20, 1.4)
+    for k, x, z, yaw in [("handcart", -300.4, 75.6, 60), ("big_jar", -304.9, 74.2, 0), ("big_jar", -304.6, 75.2, 40), ("bucket", -302.2, 73.5, 0), ("basket_logs", -302.0, 74.6, 20),
+                         ("crate_apples", -302.9, 71.6, 12), ("crate_apples", -302.3, 71.0, -25), ("basket_wool", -306.3, 72.0, 0), ("sack_pile", -302.2, 69.6, 50), ("pot", -303.6, 76.1, 0),
+                         ("crate_empty", -300.9, 77.0, 30), ("basket_straw", -299.7, 74.2, 0), ("stool", -305.6, 71.9, 0), ("trestle", -307.2, 76.3, 15), ("skein_rack", -312.4, 75.4, 30)]:
+        s.put(k, x, z, yaw, 0.4)
+    s.put("clothesline_10", -303.6, 71.0, 12, up=4.4)
     for x, z, yaw, k in [(-287.3, 80, 90, "clothesline_6"), (-315.9, 67.4, 37, "clothesline_6"), (-285.6, 67.2, -64, "clothesline_6"), (-317.4, 82, 100, "clothesline_6")]:
         s.put(k, x, z, yaw, up=3.5)
     s.put("cellar_hatch", -300.5, 55.0, 180)
@@ -293,7 +306,7 @@ def lived_village(pl, near_road):
         s.put("barrel", x, z, x * 7, 0.4)
     s.wall([(-324.6, 66.6), (-323.4, 72)])
     s.wall([(-348.4, 66.6), (-348.4, 55)])
-    s.put("clothesline_6", -324.4, 77, 90, up=3.4)
+    s.put("clothesline_6", -342, 67.4, 0, up=3.4)
 
     # Vicolo est: case ai due lati, la piazza si scopre solo dopo la curva
     s.house("house_a", -268.6, 80.6, look=(-272, 90))
@@ -385,30 +398,4 @@ def empty_village(pl, near_road):
 
 
 def hill_hamlet(pl, near_road):
-    s = Site(pl, "nw_hill", near_road, open=True)
-    c = HILL
-    s.house("castle_keep", *KEEP["c"], yaw=8, cellar=True)      # lo spigolo crollato guarda la salita
-    gate = HILL_STAIRS[-1][0]
-    s.put("castle_arch", *around(c, gate, 23.4), gate)
-    for deg, k in [(-30, "broken"), (-15.5, "arcade"), (-1, "broken"), (13.5, "arcade"), (28, "arcade"), (60, "arcade"), (74.5, "broken"), (89, "arcade"), (104, "broken"), (150, "broken"), (-62, "arcade")]:
-        s.put("castle_wall_" + k, *around(c, deg, 23.4), deg, 3.0)
-    for k, deg, r in [("house_hill", 21, 44.6), ("house_wavy", 62, 44.6), ("house_thatch", 90, 45), ("house_stepped", 12, 33), ("house_aframe", 72, 33.2),
-                      ("dovecote", 92, 33), ("apiary", -13, 34)]:
-        x, z = around(c, deg, r)
-        s.house(k, x, z, yaw=deg)
-    lo, hi = HILL_STEPS["sector"]
-    for (stair, r) in HILL_STAIRS:              # una rampa per gradone, i muri partono dai suoi fianchi
-        s.put("stairs_ramp", *around(c, stair, r + 2.95), stair, 2.6)
-        for side in (-1, 1):
-            step = math.degrees(2.95 / (r + 0.75))
-            deg = stair + side * math.degrees(3.4 / (r + 0.75))
-            while lo <= deg <= hi:
-                s.put("wall_retain_250_straight", *around(c, deg, r + 0.75), deg)
-                deg += side * step
-    for deg, r in [(3, 44), (-4, 44), (3, 47.4), (-4, 47.4), (75, 47.4), (75, 44), (-11, 44), (-11, 47.4)]:
-        s.put("garden_plot", *around(c, deg, r), deg, 1.6)
-    for deg, r, k, size in [(33, 48, "tree_gold", 0.7), (104, 46, "tree_green", 0.9), (-19, 45, "tree_green", 0.8), (82, 35, "tree_gold", 0.6), (56, 60, "thorn_tree", 1.5)]:
-        s.put(k, *around(c, deg, r), deg * 7, 2.2, size)
-    s.put("washing_line", *around(c, 11.5, 44), 20)
-    s.put("woodpile", *around(c, 80, 43), 70, 1.2)
-    s.put("well", *around(c, 50, 46.5), 0, 1.6)
+    borgo.place(Site(pl, "nw_hill", near_road, open=True), random.Random(7))
