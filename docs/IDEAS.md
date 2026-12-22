@@ -240,6 +240,18 @@ Richiesta di Valerio: meccaniche, ambientazioni, effetti visivi e altro. Vincoli
 | I-132 | Un momento di comunità per terra: festa breve dopo il Warden | Feste di fine arco (principio) | 60-90 secondi in piazza, gli aiutati compaiono, una riga sul registro. Si può saltare | Narrativa, Level design | Media | proposta |
 | I-133 | Gli oggetti rodati parlano: l'arma usata a lungo riceve un segno | I-58 (accettata) più leprecauno | Il leprecauno incide una tacca o un nome sul pezzo rodato. Cresce la storia, non i numeri | Meccaniche, Arte | Bassa | proposta |
 
+### Dodicesima tornata: sistema di combattimento (22/12/2026)
+
+Dal [piano del combattimento](../design/mechanics/piano-sistema-combattimento.md), dove ci sono giochi di riferimento, fonti e rischio di somiglianza.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-134 | La parte colpita si sottolinea in oro e un colpo pesante la sfrutta | Monster Hunter Wilds (ferite) | Si apre prima se la riga è scritta, scrive la riga se manca; nessuna ferita né mira speciale | Combattimento, Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-135 | La postura incrinata si vede sul corpo, senza barra | Sekiro (postura) | Respiro, testa e suono al posto dell'indicatore | Prototipo, Creature, Audio | Media | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-136 | Il colpo basso ha un segnale suo e si salta | Sekiro, Elden Ring | Rosso con linea a terra; la punizione è l'attacco in aria che c'è già | Combattimento | Media | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-137 | Un permesso limita quante creature attaccano insieme | Pratica dei giochi d'azione (gettoni) | 1 nelle terre 1-3, 2 dopo; preavviso in più fuori schermo | Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+| I-138 | Nessun posto sicuro sui dislivelli | Pratica dei giochi d'azione | Risposta verticale o ritirata con recupero di Resolve; attacco dall'alto premiato | Level design, Prototipo | Alta | accettata: approvata da Valerio il 22/12/2026 (D-058); non ancora nel codice |
+
 **Rischi di somiglianza.** I-125 medio (vento guida famoso: cambiare forma e attivazione). I-126 medio (ripristino del colore: tenerlo locale, breve, d'inchiostro). Tutte le altre basso. **Regola del mondo:** il bestiario non nomina popoli o paesi reali, quindi il leprecauno va presentato senza riferimenti geografici (I-114..I-117).
 
 **Fonti e limiti.** Verificati sul web: leprecauno ciabattino, oro nascosto e sguardo (Ashliman, `sites.pitt.edu/~dash/leprechaun.html`), Strange Horticulture (Wikipedia, 2022, Bad Viking), vento guida di Ghost of Tsushima (pagina GDC). Il resto viene da conoscenza generale del modello e va trattato come principio, non come dato.

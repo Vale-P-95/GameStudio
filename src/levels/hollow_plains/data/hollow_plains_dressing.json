@@ -1,0 +1,11 @@
+{
+ "source": "design/art/art-direction.md (Hollow Plains: paglia #D8B35A, siena secca #B5683A). Numeri di blockout, non di gioco",
+ "seed": 606,
+ "grass_ring": {"cell": 10, "reach": 5, "per_cell": 170, "scale": [0.55, 1.25], "wind": {"base": "#8A5C30", "tip": "#D8B35A", "strength": 0.1, "height": 0.6}},
+ "rules": [
+  {"id": "tall_grass", "shape": "tuft", "count": 60000, "max_slope": 0.8, "colors": ["#FFFFFF"], "scale": [0.6, 1.25], "cell": 64, "visible_to": 130, "avoid_fields": true, "wind": {"base": "#9A6A34", "tip": "#E3C06A", "strength": 0.16, "height": 1.0}},
+  {"id": "sage_grass", "shape": "tuft", "count": 14000, "max_slope": 0.8, "colors": ["#FFFFFF"], "scale": [0.5, 1.0], "cell": 64, "visible_to": 110, "avoid_fields": true, "wind": {"base": "#6E6F48", "tip": "#B9AF6A", "strength": 0.14, "height": 1.0}},
+  {"id": "plumes", "shape": "plume", "count": 5000, "max_slope": 0.6, "colors": ["#FFFFFF"], "scale": [0.8, 1.4], "cell": 96, "visible_to": 160, "avoid_fields": true, "wind": {"base": "#A8743A", "tip": "#F0E0B8", "strength": 0.22, "height": 1.7}},
+  {"id": "field_rocks", "tint": "#FFC89A", "shape": "rock", "count": 900, "max_slope": 1.2, "colors": ["#FFFFFF", "#F4E8D8", "#FFF0DC"], "scale": [0.12, 0.4], "cell": 128, "visible_to": 170, "textured": true, "avoid_fields": true, "mesh": "res://assets/art/3d/environments/cedar_deep/cedar_deep_boulders/cedar_deep_boulders_LOD2.glb"}
+ ]
+}

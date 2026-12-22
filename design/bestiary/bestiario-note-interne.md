@@ -42,6 +42,7 @@ Il 21/12/2026 le 34 righe che erano “da verificare” sono state controllate s
 | Diavolo delle pinete | Jersey Devil, folklore coloniale, Pine Barrens del New Jersey (USA), leggenda XVIII secolo (1735), avvistamenti 1909 | [Jersey Devil (Wikipedia)](https://en.wikipedia.org/wiki/Jersey_Devil) · [Fearsome critters (Wikipedia)](https://en.wikipedia.org/wiki/Fearsome_critters) | verificate |
 | Div bianco | Epica persiana, Shahnameh di Ferdowsi e Kush Nama, Medioevo; Mazandaran, re Kay Kavus, eroe Rostam e le sette prove | [Div-e Sepid, Wikipedia](https://en.wikipedia.org/wiki/Div-e_Sepid) · [Rustam uccide il Div bianco, Metropolitan Museum](https://metmuseum.org/en/art/collection/search/452632) | verificate |
 | Eloko | Folklore mongo-nkundo, foresta pluviale della Repubblica Democratica del Congo; fonte Jan Knappert, African Mythology (1995) | [Eloko, Wikipedia](https://en.wikipedia.org/wiki/Eloko) | verificata |
+| Fate | Folklore irlandese e britannico, popolo fatato (aos sí, fair folk); offerte di latte e pane, cerchi delle fate; le ali sono un'aggiunta dell'arte vittoriana | [Fairy (Wikipedia)](https://en.wikipedia.org/wiki/Fairy) · [Fairy ring (Wikipedia)](https://en.wikipedia.org/wiki/Fairy_ring) | verificate |
 | Fenrir | Norreni, Scandinavia e Islanda; Edda poetica e Edda in prosa (Gylfaginning 34 e 51), XIII sec.; Loki, Angrboða, Týr, Odino, Víðarr, catene Leyding e Dromi, Gleipnir, isola Lyngvi, Ragnarök | [Fenrir, Wikipedia](https://en.wikipedia.org/wiki/Fenrir); [Edda in prosa, Gutenberg](https://gutenberg.org/cache/epub/18947/pg18947-images.html) | verificata |
 | Garuda | Uccello divino cavalcatura di Vishnu, induismo e buddhismo; India e Sud-est asiatico, dal Rigveda e Mahabharata | [Mahabharata, Adi Parva, sez. XXIV (sacred-texts)](https://sacred-texts.com/hin/m01/m01024.htm) · [Garuda (Wikipedia)](https://en.wikipedia.org/wiki/Garuda) | verificate |
 | Ghūl | Arabia preislamica e mondo arabo, poesia prima del VII sec. (Ta’abbata Sharran; il califfo Umar secondo al-Mas’udi; hadith sul richiamo alla preghiera) | [Ghoul, Wikipedia](https://en.wikipedia.org/wiki/Ghoul) | verificate |
@@ -65,6 +66,7 @@ Il 21/12/2026 le 34 righe che erano “da verificare” sono state controllate s
 | Krasue | Testa volante femminile (ahp khmer, kasu lao); Thailandia, Cambogia e Laos, folklore tradizionale | [Krasue (Wikipedia)](https://en.wikipedia.org/wiki/Krasue) | verificate |
 | Lamassu | Arte palaziale assira, Mesopotamia settentrionale, IX sec. a.C. (palazzo di Assurnasirpal II a Nimrud) | [Human-headed winged bull (lamassu), Metropolitan Museum](https://www.metmuseum.org/art/collection/search/322608) | verificate |
 | Laumė | Lituani e lettoni (Lauma), regione baltica; tradizione orale raccolta da folkloristi tra XIX e XX sec. (Balys, Greimas) | [Wikipedia: Lauma](https://en.wikipedia.org/wiki/Lauma); [Jonas Balys, Lituanus 1972](https://old.lituanus.org/1972/72_1_06.htm) | parziale |
+| Leprecauno | Folklore irlandese, fata solitaria e calzolaio; raccolte di Croker (1825), Keightley, McAnally (1888) e Yeats (1888) | [Leprechaun (Wikipedia)](https://en.wikipedia.org/wiki/Leprechaun) · [Ashliman, Università di Pittsburgh](https://sites.pitt.edu/~dash/leprechaun.html) | verificate |
 | Leshy | Slavi orientali, Russia; folklore raccolto dal XIX sec. | [Wikipedia: Leshy](https://en.wikipedia.org/wiki/Leshy) | verificata |
 | Mahaha | Inuit, Artico, tradizione orale non databile | [Your Guide to the Monsters in Inuit Art (Inuit Art Foundation)](https://inuitartfoundation.org/iaq-online/your-guide-to-the-monsters-in-inuit-art) | verificate |
 | Makara | Creatura acquatica cavalcatura di Ganga e Varuna; India, Sri Lanka e Sud-est asiatico, dal II sec. a.C. | [Makara (Wikipedia)](https://en.wikipedia.org/wiki/Makara) | verificate |
@@ -293,3 +295,28 @@ Verifica sul web delle 34 creature segnate "da verificare", con la skill `verifi
 | Jorōgumo: fili tanto forti da trattenere un uomo | confermato | [Yokai.com, Jorōgumo](https://yokai.com/jorougumo/) | |
 | Jorōgumo: ragno grande quanto una persona | variante | [Jorōgumo (Wikipedia)](https://en.wikipedia.org/wiki/Jor%C5%8Dgumo) | Nel racconto della soffitta il ragno morto misura uno o due shaku (30-60 cm); la nostra è gigante per il combattimento |
 | Jorōgumo: volto di donna sull'addome | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+
+## Verifica delle fonti (22/12/2026): Leprecauno e Fate
+
+| Affermazione | Esito | Fonte (titolo e indirizzo) | Nota o correzione |
+| --- | --- | --- | --- |
+| Leprecauno: giacca rossa con oro, non verde, prima del Novecento | confermato | [Leprechaun (Wikipedia), da Lover 1831](https://en.wikipedia.org/wiki/Leprechaun) | Lady Wilde (1887) lo descrive in verde: variante che non usiamo |
+| Leprecauno: vecchietto rugoso, calzolaio, grembiule di cuoio e martello | confermato | [Ashliman, da Croker](https://sites.pitt.edu/~dash/leprechaun.html) | |
+| Leprecauno: non può sparire finché lo si guarda | confermato | [Ashliman, da Croker](https://sites.pitt.edu/~dash/leprechaun.html) | Usato per la prova di sguardo |
+| Leprecauno: la giarrettiera rossa su ogni pianta del campo | confermato | [Ashliman, da Croker](https://sites.pitt.edu/~dash/leprechaun.html) | Nella scheda la giarrettiera diventa un nastro rosso |
+| Leprecauno: occhi lucidi come quelli di una rana | confermato | [Ashliman, da Keightley](https://sites.pitt.edu/~dash/leprechaun.html) | |
+| Leprecauno: circa 90 cm | variante | [Leprechaun (Wikipedia), da McAnally 1888](https://en.wikipedia.org/wiki/Leprechaun) | "Circa tre piedi"; altri racconti lo fanno molto più piccolo. Usiamo 90 cm |
+| Leprecauno: sette file di sette bottoni | variante | [Leprechaun (Wikipedia), da Yeats](https://en.wikipedia.org/wiki/Leprechaun) | Il modello ne ha meno, più grandi, per leggibilità |
+| Leprecauno: una scarpa sola | variante | [Leprechaun (Wikipedia), etimologia popolare leith bróg](https://en.wikipedia.org/wiki/Leprechaun) | È un'etimologia popolare, non quella accettata |
+| Leprecauno: cassettiera sulla schiena, commerciante itinerante, bottoni fatti di monete | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+| Fate: offese o aiutate, dal cibo lasciato fuori (panna, burro, dolci) | confermato | [Fairy (Wikipedia)](https://en.wikipedia.org/wiki/Fairy) | |
+| Fate: il ferro le tiene lontane | confermato | [Fairy (Wikipedia)](https://en.wikipedia.org/wiki/Fairy) | |
+| Fate: ali | variante | [Fairy (Wikipedia)](https://en.wikipedia.org/wiki/Fairy) | Rare nel folklore, comuni nell'arte dall'Ottocento. Le teniamo per la sagoma |
+| Fate: statura | variante | [Fairy (Wikipedia)](https://en.wikipedia.org/wiki/Fairy) | Da minuscole a umane; usiamo 35 cm |
+| Fate: chi entra nel cerchio balla fino allo sfinimento e serve aiuto da fuori | confermato | [Fairy ring (Wikipedia)](https://en.wikipedia.org/wiki/Fairy_ring) | |
+| Fate: capelli di tifa, vestito di ninfea, ali scritte | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+
+## Creature di contorno: il piccolo popolo (22 dicembre 2026)
+
+- **Leprecauno.** Folklore irlandese: folletto solitario e ciabattino con un tesoro nascosto, che sfugge appena si distoglie lo sguardo; la storia del nastro è "The Field of Boliauns". Fonti: [Ashliman, Università di Pittsburgh](https://sites.pitt.edu/~dash/leprechaun.html), [World History Encyclopedia](https://www.worldhistory.org/Leprechaun/). Il ruolo di commerciante è un'aggiunta di gioco.
+- **Fate.** Folklore irlandese e britannico: la "buona gente", i cerchi, i sentieri da non sbarrare, le offerte di cibo, l'avversione al ferro. La casa con le due porte aperte riprende il tema dei racconti sui sentieri delle fate. Fonti: [Fairy path](https://en.wikipedia.org/wiki/Fairy_path), [RTÉ Brainstorm](https://rte.ie/brainstorm/2025/0903/1531549-folklore-fairy-belief-ireland).
