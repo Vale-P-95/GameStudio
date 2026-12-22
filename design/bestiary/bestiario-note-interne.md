@@ -293,3 +293,8 @@ Verifica sul web delle 34 creature segnate "da verificare", con la skill `verifi
 | Jorōgumo: fili tanto forti da trattenere un uomo | confermato | [Yokai.com, Jorōgumo](https://yokai.com/jorougumo/) | |
 | Jorōgumo: ragno grande quanto una persona | variante | [Jorōgumo (Wikipedia)](https://en.wikipedia.org/wiki/Jor%C5%8Dgumo) | Nel racconto della soffitta il ragno morto misura uno o due shaku (30-60 cm); la nostra è gigante per il combattimento |
 | Jorōgumo: volto di donna sull'addome | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+
+## Creature di contorno: il piccolo popolo (22 dicembre 2026)
+
+- **Leprecauno.** Folklore irlandese: folletto solitario e ciabattino con un tesoro nascosto, che sfugge appena si distoglie lo sguardo; la storia del nastro è "The Field of Boliauns". Fonti: [Ashliman, Università di Pittsburgh](https://sites.pitt.edu/~dash/leprechaun.html), [World History Encyclopedia](https://www.worldhistory.org/Leprechaun/). Il ruolo di commerciante è un'aggiunta di gioco.
+- **Fata.** Folklore irlandese e britannico: la "buona gente", i cerchi, i sentieri da non sbarrare, le offerte di cibo, l'avversione al ferro. La casa con le due porte aperte riprende il tema dei racconti sui sentieri delle fate. Fonti: [Fairy path](https://en.wikipedia.org/wiki/Fairy_path), [RTÉ Brainstorm](https://rte.ie/brainstorm/2025/0903/1531549-folklore-fairy-belief-ireland).
