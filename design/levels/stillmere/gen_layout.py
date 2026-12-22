@@ -284,33 +284,43 @@ def stilt_village(add):
     for i, x in enumerate(range(-180, -134, 4)):
         add("marsh_pier_4_b" if i == 6 else "marsh_pier_4", float(x), PIER_Y, PIER_Z, 90.0)
     add("marsh_pier_end", -132.0, PIER_Y, PIER_Z, 90.0)
-    # rami verso le porte e slarghi per gli attrezzi
-    for x, z, yaw in [(-158, 68.7, 0), (-158, 64.7, 0), (-143, 68.7, 0), (-143, 75.3, 0),
-                      (-158, 75.3, 0), (-168, 69.4, 90), (-164, 69.4, 90), (-168, 74.6, 90),
-                      (-164, 74.6, 90), (-151, 74.6, 90)]:
-        add("marsh_pier_4", float(x), PIER_Y, float(z), float(yaw))
-    # pontile in diagonale fino alla torre di vedetta
-    for s in (2.0, 6.0, 10.0):
-        add("marsh_pier_4", -131.0 + s * 0.7071, PIER_Y, 73.0 + s * 0.7071, 45.0)
-    add("marsh_house_two", -158.0, PIER_Y, 59, 0.0)
-    add("marsh_boat_house", -143.0, PIER_Y, 64, 0.0)
-    add("marsh_smokehouse", -143.0, PIER_Y, 82, 180.0)
-    add("marsh_house_small", -158.0, PIER_Y, 82, 180.0)
-    add("marsh_house_gable", -123.0, PIER_Y, 62, -55.0)
-    # la piattaforma ai piedi della torre e a 0.9 m, 0.3 sopra il piano dei pontili
-    add("marsh_watchtower", -120.0, PIER_Y - 0.3, 84.0, -135.0)
-    add("marsh_catwalk_6", -151.4, PIER_Y, 60.5, 90.0)
+    # slarghi tra il pontile e le facciate
+    for x, z in [(-168, 69.4), (-162, 69.4), (-150, 69.4), (-140, 69.4), (-168, 74.6),
+                 (-158, 74.6), (-149, 74.6), (-138, 74.6)]:
+        add("marsh_pier_4", float(x), PIER_Y, z, 90.0)
+    # case fitte, ballatoi a 2-4 m l'uno dall'altro come nel concept
+    add("marsh_house_two", -162.0, PIER_Y, 65.0, 0.0)
+    add("marsh_boat_house", -151.0, PIER_Y, 64.3, 0.0)
+    add("marsh_house_gable", -139.5, PIER_Y, 64.0, -10.0)
+    add("marsh_house_small", -158.0, PIER_Y, 77.0, 180.0)
+    add("marsh_smokehouse", -149.0, PIER_Y, 78.2, 180.0)
+    add("marsh_house_small", -138.5, PIER_Y, 77.0, 165.0)
+    add("marsh_catwalk_6", -156.8, PIER_Y, 63.0, 90.0)
+    add("marsh_catwalk_6", -144.6, PIER_Y, 63.0, 90.0)
+    # torre di vedetta subito dietro, su un tratto di pontile in diagonale: la sua
+    # piattaforma e a 0.9 m, 0.3 sopra il piano dei pontili
+    add("marsh_pier_4", -131.0 + 2.0 * 0.7071, PIER_Y, 73.0 + 2.0 * 0.7071, 45.0)
+    add("marsh_watchtower", -125.8, PIER_Y - 0.3, 78.2, -135.0)
     deck = PIER_Y + 0.6
-    add("marsh_net_rack", -166.0, deck, 68.6, 0.0)
-    add("marsh_fish_traps", -170.0, deck, 74.9, 20.0, solid=False)
-    add("marsh_fish_rack", -165.0, deck, 75.1, 0.0)
-    add("marsh_laundry", -151.0, deck, 75.4, 0.0)
-    for x, z, yaw in [(-166, 63, 75), (-152.5, 78.5, 10), (-135, 77, 100), (-165, 79, 110)]:
+    add("marsh_net_rack", -168.0, deck, 68.3, 0.0)
+    add("marsh_laundry", -156.3, deck, 69.0, 0.0, solid=False)
+    add("marsh_laundry", -144.5, deck, 68.8, 8.0, solid=False)
+    add("marsh_fish_rack", -168.0, deck, 75.3, 0.0)
+    add("marsh_net_rack", -153.8, deck, 75.4, 0.0)
+    add("marsh_laundry", -143.6, deck, 75.3, -6.0, solid=False)
+    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.0, 0), (-146.0, 69.3, 60),
+                      (-163.0, 75.0, 110), (-134.5, 69.6, 35)]:
+        add("marsh_fish_traps", x, deck, z, float(yaw), solid=False)
+    for x, z, yaw in [(-172, 68.6, 95), (-173.5, 76.0, 80), (-163.5, 77.3, 40),
+                      (-133, 69.0, 82), (-133.5, 76.6, 120), (-167, 63.5, 20)]:
         add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw), solid=False)
-    for i, (x, z) in enumerate([(-168, 60), (-168, 86), (-150, 51), (-131, 52), (-111, 72),
-                                (-134, 91), (-163, 91), (-108, 92), (-165, 54), (-116, 55)]):
+    reeds = [(-168, 60), (-161, 60.5), (-154, 60), (-147, 60), (-136, 59), (-166, 80),
+             (-154, 82.5), (-143.5, 82), (-134, 82), (-121, 74), (-129, 66), (-171, 83),
+             (-175, 61), (-158, 55), (-119, 84)]
+    for i, (x, z) in enumerate(reeds):
         piece = "marsh_reed_bed_b" if i % 3 == 2 else "marsh_reed_bed"
         add(piece, float(x), 0.0, float(z), float(i * 47 % 180), solid=False)
+
 
 # ------------------------------------------------------------ geometria base
 def smoothstep(e0, e1, x):

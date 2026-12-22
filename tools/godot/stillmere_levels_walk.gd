@@ -27,7 +27,7 @@ const ROUTES := {
 	"north_stairs_up": [[Vector2(-241, 112), Vector2(-251.5, 112)], 3.95],
 	"village_pier": [[Vector2(-190, 72), Vector2(-134, 72)], 0.95],
 	"village_back": [[Vector2(-134, 72), Vector2(-190, 72)], 0.95],
-	"tower_pier": [[Vector2(-150, 72), Vector2(-131, 73), Vector2(-122.6, 81.4)], 0.95],
+	"tower_pier": [[Vector2(-150, 72), Vector2(-131, 73), Vector2(-128.1, 75.9)], 0.95],
 	"trail_under_bridge": [[Vector2(-175, 442), Vector2(-115, 442)], -0.12],
 }
 const RUN := 4.5

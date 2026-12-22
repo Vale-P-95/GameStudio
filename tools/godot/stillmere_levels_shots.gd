@@ -10,7 +10,7 @@ const VIEWS := {
 	"4_villaggio": [Vector3(-165, 30, 140), Vector3(-245, 2, 80), 65.0, "dawn_fog"],
 	"5_due_piani": [Vector3(-205, 7, 62), Vector3(-262, 4, 95), 70.0, "dawn_fog"],
 	"6_approdo": [Vector3(-177, 4.2, 73.5), Vector3(-140, 4.5, 70), 70.0, "dawn_fog"],
-	"7_dall_alto": [Vector3(-188, 32, 102), Vector3(-142, 0, 70), 50.0, "dawn_fog"],
+	"7_dall_alto": [Vector3(-182, 24, 96), Vector3(-146, 0, 70), 50.0, "dawn_fog"],
 }
 
 
