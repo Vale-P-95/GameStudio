@@ -49,9 +49,9 @@ PATHS = {
     "deer_trail": dict(kind="tracking", slice=True, pts=[(-410, 312), (-385, 360), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 352)]),
     "cutwoods_boardwalk": dict(kind="boardwalk", slice=True, pts=[(-250, 32), (-295, 5), (-335, -35), (-370, -80), (-395, -125), (-410, -150)]),
     "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (150, 160), (150, 128)]),
-    "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 70)]),
+    "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 72)]),
     "mill_creek_path": dict(kind="trail", slice=False, pts=[(-410, -150), (-470, -230), (-520, -300), (-545, -335)]),
-    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 72), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
+    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-160, 90), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
     "old_goat_path": dict(kind="shortcut", slice=True, pts=[(-410, 308), (-370, 240), (-300, 160), (-262, 125)]),
 }
 STREAM = [(-500, 330), (-430, 375), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 350), (40, 310), (70, 262), (100, 215), (108, 182)]
@@ -218,12 +218,25 @@ def add_levels(X, Z, h):
     top = TERRACE_Y - out * 0.6
     return np.where((X <= x1) & (top > h), top, h)
 
+KIT_STATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets",
+                         "art", "3d", "environments", "hollow_plains", "hp_village_kit",
+                         "stats.json")
+
+
+def doors(piece):
+    """Porte del modulo (file, posizione in Godot, rotazione) dalle misure di Blender."""
+    with open(KIT_STATS, encoding="utf-8") as f:
+        kit = json.load(f)
+    return [dict(file=d["file"], x=d["pos"][0], y=d["pos"][2], z=-d["pos"][1], yaw=d["rot_z"])
+            for d in kit.get(piece, {}).get("porte", [])]
+
+
 def level_pieces():
     """Moduli appoggiati sul terreno: nome, posizione, rotazione y in gradi, scala y."""
     out = []
     def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0):
         out.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2), yaw=round(yaw, 2),
-                        sy=sy, solid=solid, lift=lift))
+                        sy=sy, solid=solid, lift=lift, doors=doors(piece)))
     dx, dz = BRIDGE_B[0] - BRIDGE_A[0], BRIDGE_B[1] - BRIDGE_A[1]
     length = math.hypot(dx, dz)
     ux, uz = dx / length, dz / length
@@ -254,7 +267,60 @@ def level_pieces():
     for i in range(6):
         add("marsh_walkway_high", TERRACE[1] + 2.0 + 4.0 * i, VILLAGE_Y, 96.0, 90.0)
     add("marsh_stairs_wood", TERRACE[1] + 26.5, VILLAGE_Y, 96.0, 90.0)
+    stilt_village(add)
     return out
+
+
+# ------------------------------------------------- villaggio sull'acqua (concept 05)
+# Quota dei moduli: il piano dei pontili e a 0.6 m sul loro zero, quindi 0.35 lo porta
+# a 1.075, la quota delle tavole del molo (altrimenti al ritorno c'e uno scalino).
+PIER_Y = 0.475
+PIER_Z = 72.0
+
+
+def stilt_village(add):
+    """Palafitte, pontili, barche e canneti a est del molo. yaw 0 = fronte a sud."""
+    # pontile principale dal molo, con testa a est
+    for i, x in enumerate(range(-180, -134, 4)):
+        add("marsh_pier_4_b" if i == 6 else "marsh_pier_4", float(x), PIER_Y, PIER_Z, 90.0)
+    add("marsh_pier_end", -132.0, PIER_Y, PIER_Z, 90.0)
+    # slarghi tra il pontile e le facciate
+    for x, z in [(-168, 69.4), (-162, 69.4), (-150, 69.4), (-140, 69.4), (-168, 74.6),
+                 (-158, 74.6), (-149, 74.6), (-138, 74.6)]:
+        add("marsh_pier_4", float(x), PIER_Y, z, 90.0)
+    # case fitte, ballatoi a 2-4 m l'uno dall'altro come nel concept
+    add("marsh_house_two", -162.0, PIER_Y, 65.0, 0.0)
+    add("marsh_boat_house", -151.0, PIER_Y, 64.3, 0.0)
+    add("marsh_house_gable", -139.5, PIER_Y, 64.0, -10.0)
+    add("marsh_house_small", -158.0, PIER_Y, 77.0, 180.0)
+    add("marsh_smokehouse", -149.0, PIER_Y, 78.2, 180.0)
+    add("marsh_house_small", -138.5, PIER_Y, 77.0, 165.0)
+    add("marsh_catwalk_6", -156.8, PIER_Y, 63.0, 90.0)
+    add("marsh_catwalk_6", -144.6, PIER_Y, 63.0, 90.0)
+    # torre di vedetta subito dietro, su un tratto di pontile in diagonale: la sua
+    # piattaforma e a 0.9 m, 0.3 sopra il piano dei pontili
+    add("marsh_pier_4", -131.0 + 2.0 * 0.7071, PIER_Y, 73.0 + 2.0 * 0.7071, 45.0)
+    add("marsh_watchtower", -125.8, PIER_Y - 0.3, 78.2, -135.0)
+    deck = PIER_Y + 0.6
+    add("marsh_net_rack", -168.0, deck, 68.3, 0.0)
+    add("marsh_laundry", -156.3, deck, 69.0, 0.0, solid=False)
+    add("marsh_laundry", -144.5, deck, 68.8, 8.0, solid=False)
+    add("marsh_fish_rack", -168.0, deck, 75.3, 0.0)
+    add("marsh_net_rack", -153.8, deck, 75.4, 0.0)
+    add("marsh_laundry", -143.6, deck, 75.3, -6.0, solid=False)
+    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.0, 0), (-146.0, 69.3, 60),
+                      (-163.0, 75.0, 110), (-134.5, 69.6, 35)]:
+        add("marsh_fish_traps", x, deck, z, float(yaw), solid=False)
+    for x, z, yaw in [(-172, 68.6, 95), (-173.5, 76.0, 80), (-163.5, 77.3, 40),
+                      (-133, 69.0, 82), (-133.5, 76.6, 120), (-167, 63.5, 20)]:
+        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw), solid=False)
+    reeds = [(-168, 60), (-161, 60.5), (-154, 60), (-147, 60), (-136, 59), (-166, 80),
+             (-154, 82.5), (-143.5, 82), (-134, 82), (-121, 74), (-129, 66), (-171, 83),
+             (-175, 61), (-158, 55), (-119, 84)]
+    for i, (x, z) in enumerate(reeds):
+        piece = "marsh_reed_bed_b" if i % 3 == 2 else "marsh_reed_bed"
+        add(piece, float(x), 0.0, float(z), float(i * 47 % 180), solid=False)
+
 
 # ------------------------------------------------------------ geometria base
 def smoothstep(e0, e1, x):

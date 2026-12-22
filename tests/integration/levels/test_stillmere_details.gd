@@ -84,12 +84,15 @@ func test_crossing_into_the_wardens_reach_sends_the_birds_up_and_notes_it() -> v
 
 func test_the_table_gives_three_clues_about_the_next_hunt() -> void:
 	var table := _world.get_node("Details/CommonTable") as CommonTable
-	var panel := table.sit()
+	var balloon := table.sit()
+	await PhysicsTicks.run(self, 3)
 	assert_array(GameSession.bestiary.notes()).contains(
 		[&"stump_gouges", &"smell_zone", &"bellow_heard"]
 	)
-	assert_str(panel.body_text()).contains("Pim")
-	panel.close()
+	assert_str(balloon.speaker()).is_not_empty()
+	assert_str(balloon.line_text()).is_not_empty()
+	balloon.queue_free()
+	get_tree().paused = false
 	GameSession.bestiary.catalogue(&"hodag")
 	assert_str(table.next_hunt()).is_equal("kappa")
 
@@ -127,3 +130,16 @@ func test_the_table_and_the_bench_are_modelled_pieces() -> void:
 	var table := _world.get_node("Details/CommonTable")
 	assert_int(table.find_children("*", "MeshInstance3D", true, false).size()).is_greater(2)
 	assert_object(_world.get_node_or_null("Details/CobblerBench/Leprechaun")).is_not_null()
+
+
+func test_the_cobbler_offers_his_pieces_and_takes_the_order() -> void:
+	var bench := _world.get_node("Details/CobblerBench") as CobblerBench
+	var balloon := bench.visit(_world.player)
+	await PhysicsTicks.run(self, 3)
+	balloon.complete()
+	await PhysicsTicks.run(self, 3)
+	assert_int(balloon.answers().size()).is_equal(4)
+	balloon.answers()[1].pressed.emit()
+	await PhysicsTicks.run(self, 3)
+	assert_str(GameSession.cobbler.order).is_equal(CobblerOrders.OFFERS[1])
+	balloon.queue_free()

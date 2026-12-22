@@ -131,11 +131,11 @@ def stairs_curve(sg):
         W, L, H, th = 4.5, 7.8, 3.25, math.radians(35); mb, _ = _stairs_worn(R, W); r = L/(2*math.sin(th/2)); c = r*math.cos(th/2)
         w = lambda x, y: (lambda a, q: (sg*(q*math.cos(a)-c), q*math.sin(a)))(y/L*th, r+sg*x)
         for v in mb.v: v.x, v.y = w(v.x, v.y)
-        k = 6; B = []
-        for i in range(k):
-            a = (i+.5)/k*th-th/2; px, py = sg*(r*math.cos(a)-c), r*math.sin(a); rot = sg*a; qx, qy = px*math.cos(rot)+py*math.sin(rot), -px*math.sin(rot)+py*math.cos(rot); h = r*th/k/2+.22
-            z = lambda t: H*(i+t)/k; e = .22/(r*th/k)
-            B.append(((qx-W/2-.2, qy-h, -.3), (qx+W/2+.2, qy+h, 0), 'rot', math.degrees(rot), z(-e), z(1+e)))
+        n = 24; hw = W/2+.2; V_ = []; F = []                                                       # una sola striscia continua: niente spigoli tra una scatola e l'altra
+        for i in range(n+1):
+            a = i/n*th-th/2; V_ += [(sg*(q*math.cos(a)-c), q*math.sin(a), z) for q in (r-hw, r+hw) for z in (-.3, max(.0, H*i/n))]
+        for i in range(n): a, b = 4*i, 4*i+4; F += [(a+1, a+3, b+3, b+1), (a, b, b+2, a+2), (a, a+1, b+1, b), (a+2, b+2, b+3, a+3)]
+        F += [(0, 2, 3, 1), (4*n, 4*n+1, 4*n+3, 4*n+2)]; B = [('mesh', V_, F if sg > 0 else [f[::-1] for f in F])]
         return mb, B
     return go
 def _bank(mb, R, top, sg, dw=0):

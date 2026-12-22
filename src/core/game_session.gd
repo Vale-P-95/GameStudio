@@ -32,6 +32,8 @@ var presets := ComfortPresets.new()
 var map := MapKnowledge.new()
 ## The leprechaun's bench (I-115). Saved under "cobbler".
 var cobbler := CobblerOrders.new()
+## What was said and done that later scenes ask about. Saved under "story".
+var story := StoryState.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
@@ -43,6 +45,7 @@ func _ready() -> void:
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
 	register_saveable("cobbler", cobbler)
+	register_saveable("story", story)
 	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
@@ -98,6 +101,9 @@ func apply_state(state: Dictionary) -> void:
 	for key in _saveables:
 		if state.has(key):
 			_saveables[key].load_state(state[key])
+	# A save older than the story starts it anew, not from the choices just made.
+	if not state.has("story"):
+		story.load_state({})
 
 
 ## Saves every registered system to `slot`.

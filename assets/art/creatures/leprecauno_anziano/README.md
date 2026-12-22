@@ -6,6 +6,7 @@ Vecchissimo e magro, 95 cm: mantello grigio azzurro con cappuccio a punta, barba
 | --- | --- |
 | `leprecauno_anziano.glb` | LOD0, 80.000 triangoli più occhi, texture 4K incorporate |
 | `leprecauno_anziano_LOD1.glb`, `leprecauno_anziano_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+| `leprecauno_anziano_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point), texture 4K in JPEG |
 | `bastone.glb` | bastone da passeggio, oggetto separato |
 | `scripts/` | ritocchi riproducibili e impostazioni di occhi |
 | `pipeline_report.json`, `pipeline_log.txt` | passi della pipeline: export PASS; la QA segnava una coppia di triangoli sovrapposti, sparita dopo `pieghe.py` (QA ripetuta: PASS); il passo 10 (render di controllo) fallisce in cloud perché manca EGL |

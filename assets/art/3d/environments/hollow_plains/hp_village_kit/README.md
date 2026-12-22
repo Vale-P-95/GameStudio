@@ -5,7 +5,7 @@ Tutti usano l'atlante di questa cartella (legni, pietre e intonaco quasi bianchi
 [`hp_house_kit`](../hp_house_kit/README.md): forme e colori cambiano, i materiali restano gli stessi, così il villaggio resta coordinato.
 Regole d'uso (superfici, contorno, ombra dal solo LOD2, cambio LOD) uguali a quelle di `hp_house_kit`.
 
-Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `stillmere`, `forest_*` in `cedar_deep`, `mountain_*` in `eight_vales`, `coast_*` in `narrows`. Puntano agli atlanti di `hollow_plains`: non spostarli da soli.
+Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `stillmere`, `forest_*` in `cedar_deep`, `mountain_*` in `eight_vales`, `coast_*` in `narrows`, `hold_*` in `scrivenhold`. Puntano agli atlanti di `hollow_plains`: non spostarli da soli.
 
 ## Porte, botole e parti mobili
 
@@ -181,6 +181,11 @@ I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo.
 | `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 12,6 x 7,3 | 20.496 / 2.884 / 712 | - |
 | `forest_trunk_ring` | passerella ad anello per tronchi di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi a +X e -X | 11,4 x 11,5 x 1,6 | 19.970 / 5.602 / 1.752 | - |
 | `forest_spiral_stair` | chiocciola attorno allo stesso tronco: sale 6 m in 120 gradi e arriva a +X | 7,4 x 5,0 x 7,1 | 7.888 / 2.172 / 1.131 | - |
+| `forest_trunk_ring_hatch` | come `forest_trunk_ring`, con botola fra 4 e 52 gradi da +X verso +Z per chi arriva dalla chiocciola | 11,6 x 11,6 x 1,6 | 21.324 / 5.574 / 1.787 | - |
+| `forest_rope_rail` | corrimano di corda, modulo di 3 m lungo X, paletto a X = 0 | 3,0 x 0,5 x 1,1 | 2.288 / 349 / 91 | - |
+| `forest_rope_rail_end` | paletto di testa: la corda arriva solo da -X; per l'altro capo si gira di 180 gradi | 1,9 x 0,6 x 1,2 | 2.426 / 309 / 67 | - |
+| `forest_lantern_post` | palo con lanterna di corno, luce a circa 1,9 m | 1,2 x 1,0 x 2,6 | 6.326 / 1.228 / 654 | - |
+| `forest_ledge_roots` | radici e muschio che pendono da un ciglio: origine sul bordo, roccia dietro, scende 2,4 m | 4,2 x 1,6 x 0,5 | 30.214 / 4.164 / 467 | - |
 | `forest_tool_shed` | tettoia degli attrezzi con segoni, accette e banco | 7,8 x 5,3 x 4,4 | 33.816 / 7.443 / 2.472 | - |
 | `forest_crane` | gru a mano con puleggia, rete e argano | 4,9 x 3,2 x 4,7 | 10.754 / 2.502 / 894 | - |
 | `forest_saw_trestle` | cavalletto con tronco e segone a due mani | 5,4 x 3,7 x 1,7 | 8.770 / 1.982 / 727 | - |
@@ -312,3 +317,57 @@ In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco
 | `coast_catch` | pescato: casse di pesce, nasse, galleggianti e rete | 3,4 x 1,8 x 1,2 | 14.365 / 5.045 / 1.338 |  |
 
 Per montarlo: sabbia a quota 0, banchina a 2 m, primo gradone a 5,25 m, secondo a 8,5 m (una `coast_stairs` tra un livello e l'altro). `coast_net_house` va sul primo gradone, col retro contro il secondo. Le barche appoggiano a quota 0 con la prua verso -X; in acqua si abbassano di circa 0,25 m. I conci e i pali della banchina scendono 0,5 m sotto la sabbia.
+
+## Mercato di Scrivenhold
+
+In `../../scrivenhold/`, script `hold.py`, concept `08-scrivenhold-mercato.jpg`. Conci color crema, intonaco chiaro, ardesia azzurra, travi scure. Prefisso `hold_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `hold_wing_400_a` | ala su portico aperto, passo 4 m | 5,1 x 6,1 x 8,4 | 20.129 / 5.053 / 2.294 | 1 |
+| `hold_wing_400_dormer` | come sopra, con abbaino | 5,1 x 6,1 x 8,6 | 22.215 / 5.619 / 2.686 | 1 |
+| `hold_wing_400_gate` | ala con portone chiuso | 5,1 x 6,0 x 8,4 | 16.503 / 4.484 / 2.099 |  |
+| `hold_wing_400_shop` | ala con porta, vetrina e insegna | 5,1 x 6,5 x 8,4 | 18.140 / 4.712 / 2.127 |  |
+| `hold_wing_end` | testata con timpano a travi e camino, si accosta al capo destro di una fila (origine sul giunto) | 1,4 x 5,9 x 9,6 | 13.972 / 4.837 / 2.169 |  |
+| `hold_corner_house` | casa d'angolo con androne, abbaino e camino | 7,8 x 7,7 x 11,9 | 58.213 / 17.911 / 7.408 |  |
+| `hold_timber_house` | casa a graticcio sporgente su base di pietra | 6,3 x 6,7 x 10,5 | 44.295 / 11.948 / 5.248 |  |
+| `hold_clock_tower` | torre dell'orologio, quadranti sui quattro lati | 5,8 x 5,8 x 19,6 | 47.947 / 19.160 / 8.122 |  |
+| `hold_terrace_400` | terrazza con balaustra sopra il portico, passo 4 m, piano a 3,6 m | 4,9 x 5,9 x 4,7 | 14.762 / 5.221 / 1.980 | 1 |
+| `hold_stairs_360` | scala esterna al piano alto: sale 3,6 m in 5,4 m, più 1,5 m di pianerottolo (origine al piede) | 3,5 x 8,0 x 4,2 | 21.031 / 10.434 / 4.143 |  |
+| `hold_plaza_stairs` | scala tra le due piazze: sale 1,6 m in 3 m (origine al piede) | 4,3 x 4,1 x 2,2 | 6.308 / 3.428 / 1.397 |  |
+| `hold_plaza_wall_300` | muro tra le due piazze, 3 m, con parapetto | 3,8 x 1,5 x 2,3 | 2.130 / 800 / 359 |  |
+| `hold_plaza_wall_300_b` | come sopra, con targa e lanterna | 3,8 x 1,6 x 2,3 | 2.307 / 898 / 387 |  |
+| `hold_plaza_pillar` | pilastro d'angolo con vaso | 1,6 x 1,6 x 3,4 | 3.952 / 885 / 454 |  |
+| `hold_fountain` | fontana con coppa e zampilli | 5,8 x 5,9 x 3,0 | 24.678 / 4.106 / 1.443 |  |
+| `hold_stall_bread` | banco del pane | 3,6 x 2,2 x 2,6 | 14.445 / 1.530 / 859 |  |
+| `hold_stall_greens` | banco degli ortaggi | 3,7 x 2,1 x 2,6 | 11.065 / 2.272 / 1.334 |  |
+| `hold_stall_books` | banco di libri e carte | 3,6 x 2,1 x 2,6 | 4.381 / 1.380 / 902 |  |
+| `hold_stall_cloth` | banco delle stoffe | 3,6 x 2,2 x 2,6 | 3.847 / 1.520 / 902 |  |
+| `hold_topiary_a` | alberello potato a palla | 1,7 x 1,5 x 2,4 | 15.606 / 695 / 242 |  |
+| `hold_topiary_b` | alberello a due palle | 1,6 x 1,8 x 2,5 | 15.141 / 815 / 290 |  |
+| `hold_handcart` | carretto a mano | 2,8 x 1,8 x 1,0 | 6.889 / 1.144 / 688 |  |
+| `hold_paving_a` | lastricato 4 x 4 m (senza collisione) | 4,4 x 4,4 x 0,3 | 3.553 / 1.510 / 220 |  |
+| `hold_paving_b` | variante | 4,4 x 4,5 x 0,3 | 3.173 / 1.320 / 240 |  |
+
+Per montarlo: piazza bassa a quota 0, corte alta a 1,6 m. Le ali si accostano a passo di 4 m con la fronte 2,4 m davanti all'origine; `hold_terrace_400` entra nella stessa fila. Un capo di fila visibile vuole `hold_wing_end`, altrimenti si vede il portico in sezione.
+
+## Viale della Cancelleria (Scrivenhold)
+
+In `../../scrivenhold/`, script `avenue.py`, concept `07-scrivenhold-viale.jpg`. Conci squadrati grigi, ardesia blu inchiostro, imposte blu, stendardi color ceralacca. Prefisso `hold_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `hold_palazzo_800_a` | palazzo a schiera, passo 8 m, quattro piani: imposte blu, due balconi, stendardo | 8,9 x 6,7 x 17,9 | 58.293 / 13.897 / 7.173 | - |
+| `hold_palazzo_800_b` | come sopra, con balcone continuo al primo piano e tre abbaini | 9,0 x 6,7 x 17,9 | 61.720 / 14.491 / 7.525 | - |
+| `hold_palazzo_800_c` | come sopra, con portone carraio e finestre a coppie | 9,0 x 6,8 x 17,9 | 54.436 / 13.511 / 7.082 | - |
+| `hold_sky_gallery` | galleria sospesa su mezzo arco: esce dal muro 8,6 m, corridoio e loggia, piano a 6,9 m | 4,6 x 9,5 x 11,2 | 32.278 / 6.101 / 2.476 | 1 |
+| `hold_chancellery` | palazzo della Cancelleria: 14 m, sei colonne giganti, timpano, torretta con orologio | 15,1 x 10,7 x 27,2 | 89.178 / 28.690 / 14.109 | - |
+| `hold_grand_stairs` | scalea larga 8 m: sale 1,6 m in 3,6 m (origine al piede) | 9,3 x 4,8 x 2,6 | 2.173 / 1.462 / 855 | - |
+| `hold_canal_400` | canale incassato, passo 4 m, luce 3,6 m, acqua a -1,3 m, ringhiere | 4,5 x 4,1 x 1,0 | 6.447 / 1.168 / 327 | - |
+| `hold_canal_400_bridge` | come sopra, con ponticello ad arco largo 3 m | 5,0 x 4,1 x 1,4 | 13.497 / 2.942 / 1.295 | - |
+| `hold_street_lamp` | lampione di ghisa, luce a circa 3,1 m | 1,3 x 1,6 x 4,0 | 1.930 / 731 / 331 | - |
+| `hold_notice_board` | bacheca con sei fogli senza testo leggibile | 2,9 x 1,1 x 2,9 | 3.816 / 1.178 / 385 | - |
+| `hold_bollards` | tre paletti con catena, 3 m | 3,7 x 1,3 x 1,0 | 1.215 / 484 / 171 | - |
+| `hold_paving_grey` | selciato grigio 4 x 4 m | 4,5 x 4,4 x 0,3 | 3.503 / 1.280 / 200 | - |
+
+Per montarlo: terrazze ogni 16 m, ciascuna 1,6 m più alta, con `hold_grand_stairs` al centro e `hold_plaza_wall_300` ai lati. I palazzi si accostano a passo di 8 m con la fronte 2,6 m davanti all'origine; i fianchi sono lisci, quindi un capo di fila visibile va coperto. La Cancelleria sporge di 0,9 m rispetto ai palazzi che le stanno accanto. `hold_sky_gallery` si appoggia al muro di un palazzo con la sua origine sulla linea della facciata. Il canale vuole un buco di 3,6 m nel terreno, profondo 2,2 m. Le luci dei lampioni le mette il livello.
