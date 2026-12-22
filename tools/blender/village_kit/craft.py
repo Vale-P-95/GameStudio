@@ -324,3 +324,38 @@ def finish(mb):
     keep = [i for i in range(len(mb.f)) if i not in dead]
     for A_ in ('f', 'uv', 'm', 'sm'): L = getattr(mb, A_); setattr(mb, A_, [L[i] for i in keep])
     used = sorted({i for f in mb.f for i in f}); mp = {j: i for i, j in enumerate(used)}; mb.v = [mb.v[j] for j in used]; mb.c = [mb.c[j] for j in used]; mb.f = [[mp[i] for i in f] for f in mb.f]
+SEPOLTI = ('wall_retain', 'mountain_retain', 'mountain_gorge_cliff', 'mountain_fall', 'floe_cliff', 'floe_shelf', 'floe_ice', 'floe_mountain', 'floe_snow', 'coast_quay_300', 'hold_plaza_wall', 'hold_canal', 'marsh_retain', 'stairs_', 'mountain_stairs', 'mountain_path', 'hold_stairs', 'hold_grand', 'hold_plaza_stairs', 'coast_stairs', 'cellar_hatch', 'mountain_bamboo', 'mountain_maple', 'threshing', 'mountain_undergrowth', 'mountain_pool')
+def line_backs(mb, v):
+    """Fodera i rovesci che si vedono da fuori: raggi dall'altezza degli occhi e dall'alto, tutto intorno al pezzo; dove colpiscono il retro di una faccia
+    aggiunge una copia girata, scura, 12 mm piu' in la'. Senza, il retro si vede bruno pieno per via del contorno. SEPOLTI = pezzi col dorso nel terreno."""
+    if v.startswith(SEPOLTI) or C.lod == 2: return 0
+    from mathutils.bvhtree import BVHTree
+    K = [k for k, m in enumerate(mb.m) if m == 0]; P_ = [Vector(p) for p in mb.v]; F_ = [mb.f[k] for k in K]
+    if not F_: return 0
+    T = BVHTree.FromPolygons(P_, F_); N_ = []
+    for f in F_:
+        n = Vector()
+        for a, b in zip(f, f[1:]+f[:1]): n += P_[a].cross(P_[b])
+        N_.append(n.normalized() if n.length > 1e-12 else Vector((0, 0, 1)))
+    used = {i for f in F_ for i in f}; lo = [min(P_[i][k] for i in used) for k in range(3)]; hi = [max(P_[i][k] for i in used) for k in range(3)]; r = max(hi[0]-lo[0], hi[1]-lo[1])/2; cx, cy, z0 = (lo[0]+hi[0])/2, (lo[1]+hi[1])/2, max(lo[2], 0); bad = set()
+    bare = lambda k, h: not T.ray_cast(h-N_[k]*.004, -N_[k], .035)[0]
+    for a in range(16):
+        for ez, q in ((z0+1.6, .35), (z0+1.6, 1.), (hi[2]*1.05+1, 1.2)):
+            e = Vector((cx+math.sin(a*.3927)*(r*q+2.5), cy-math.cos(a*.3927)*(r*q+2.5), ez))
+            for i in range(26):
+                for j in range(20):
+                    z = lerp(lo[2], hi[2], (j+.5)/20); w = Vector((lerp(lo[0], hi[0], (i+.5)/26), cy, z)) if a % 8 in (0, 1, 7) else Vector((cx, lerp(lo[1], hi[1], (i+.5)/26), z)); d = (w-e).normalized(); h = T.ray_cast(e, d)
+                    if h[0] and N_[h[2]].dot(d) > .03 and bare(h[2], h[0]): bad.add(h[2])
+    if not bad: return 0
+    key = lambda i: tuple(round(c, 3) for c in P_[i]); E = {}
+    for k, f in enumerate(F_):
+        for a, b in zip(f, f[1:]+f[:1]): E.setdefault(frozenset((key(a), key(b))), []).append(k)
+    todo = list(bad)
+    while todo and len(bad) < 4000:
+        k = todo.pop(); f = F_[k]
+        for a, b in zip(f, f[1:]+f[:1]):
+            for g in E[frozenset((key(a), key(b)))]:
+                if g not in bad and N_[g].dot(N_[k]) > .85 and bare(g, sum((P_[i] for i in F_[g]), Vector())/len(F_[g])): bad.add(g); todo.append(g)
+    for k in sorted(bad):
+        f, u = F_[k], mb.uv[K[k]]; b = len(mb.v); mb.v += [P_[i]-N_[k]*.012 for i in f][::-1]; mb.c += [tuple(.58*c for c in mb.c[i]) for i in f][::-1]; mb.f.append([b+i for i in range(len(f))]); mb.uv.append(list(u)[::-1]); mb.m.append(0); mb.sm.append(False)
+    return len(bad)

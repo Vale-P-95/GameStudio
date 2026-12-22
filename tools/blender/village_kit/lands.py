@@ -55,7 +55,10 @@ def stilt_hut(R):
         for y in (-3.2, -5.2): log(mb, R, (x, y, -.9), (x, y, .55), .07, wob=.2)
     log(mb, R, (D-.1, -D+.3, F), (D+.5, -D-.3, F+2.6), .03, .015, wob=.1); log(mb, R, (D-.2, -D+.5, F), (D+.7, -D+.2, F+2.3), .03, .015, wob=.1)
     for x, c in ((-1.9, '#C9573E'), (2.0, '#8FB0B8')):
-        with put(mb, x, -D-.12, F-.55), tint(mb, c): lathe(mb, [(0, 0, .8), (.09, .06, 1), (.09, .26, 1), (0, .32, .9)], PLASTER, n=L3(12, 8, 5))
+        cord(mb, [Vector((x, -D-.02, F+.10)), Vector((x, -D-.13, F+.04)), Vector((x+.01, -D-.13, F-.12)), Vector((x, -D-.12, F-.24))], .014)   # galleggianti da rete appesi al bordo del piano
+        with put(mb, x, -D-.12, F-.55):
+            with tint(mb, c): lathe(mb, [(0, 0, .8), (.075, .03, .9), (.095, .10, 1), (.095, .22, 1), (.07, .29, .95), (0, .32, .9)], PLASTER, n=L3(12, 8, 5))
+            with tint(mb, '#D8C49A'): lathe(mb, [(.099, .135, .9), (.102, .15, 1), (.102, .18, 1), (.099, .195, .9)], PLASTER, n=L3(12, 8, 5))
     merge(mb, pot(R, 1.1, True), -.1, -a-.35, F+.16); merge(mb, basket(R, .24, .2), -1.2, -a-.35, F+.16)
     pts = [(math.cos(t)*rr_, math.sin(t)*rr_) for t, rr_ in ((R.uniform(-.4, 3.6), R.uniform(2.6, 3.8)) for _ in range(26))]
     for x, y in pts:                                                                              # canne e tife
