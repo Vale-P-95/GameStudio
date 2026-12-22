@@ -22,6 +22,9 @@ signal hour_changed(hour: int)
 ## Extra ambient fill when the sun is low (the forest floor went black).
 @export var low_sun_fill := 1.25
 @export var tonemap_white := 4.0
+## Real shafts of light in the air (volumetric fog, Forward+ only): for strong PCs. Also
+## switched on by the `--god-rays` user argument.
+@export var god_rays := false
 ## Height of the noon sun (degrees).
 @export var noon_elevation := 62.0
 
@@ -36,6 +39,8 @@ var _last_hour := -1
 var _probes: Array[Node] = []
 var _shafts: ShaderMaterial
 var _clouds: CloudShadows
+var _rain: RainWeather
+var _rain_presets: Dictionary = {}
 var _mist: ShaderMaterial
 
 
@@ -49,6 +54,7 @@ func _process(delta: float) -> void:
 	var preset: String = _world.get("current_preset")
 	if preset != _seen_preset:
 		_seen_preset = preset
+		_rain.set_amount(float(_rain_presets.get(preset, 0.0)))
 		jump_to(preset)
 		_wait = 0.0
 	elif not holding and day_minutes > 0.0:
@@ -184,6 +190,11 @@ func _load() -> bool:
 	exposure_high_sun = float(exposure[1])
 	_clouds = CloudShadows.new()
 	_world.add_child.call_deferred(_clouds)
+	_rain = RainWeather.new()
+	_world.add_child.call_deferred(_rain)
+	_rain_presets = cycle.get("rain", {})
+	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
+		_god_rays(_world.get("environment"), _world.get("sun"))
 	_shadows(_world.get("sun"))
 	var env: Environment = _world.get("environment")
 	env.tonemap_white = tonemap_white
@@ -231,6 +242,16 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 			preset[key] = (values[key] as Color).to_html(false)
 	StorybookAtmosphere.apply_sky(env.sky, preset)
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
+
+
+## Thin volumetric haze that the sun lights: trees and walls cut shafts out of it.
+func _god_rays(env: Environment, sun: DirectionalLight3D) -> void:
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.01
+	env.volumetric_fog_anisotropy = 0.75
+	env.volumetric_fog_length = 90.0
+	env.volumetric_fog_ambient_inject = 0.0
+	sun.light_volumetric_fog_energy = 2.5
 
 
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
