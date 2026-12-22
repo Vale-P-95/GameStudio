@@ -105,8 +105,8 @@ Le `row_house_*` hanno fianchi piatti e larghezza esatta (4 o 6 m) per stare att
 | `stall_cloth` |  | 3,3 x 2,2 x 2,6 | 5.744 / 1.784 / 836 | - |
 | `stall_pottery` |  | 3,4 x 2,2 x 2,6 | 4.822 / 2.044 / 823 | - |
 | `ring_bench` |  | 5,0 x 4,6 x 0,6 | 6.142 / 2.570 / 811 | - |
-| `clothesline_6` |  | 6,1 x 0,1 x 0,1 | 2.430 / 533 / 141 | - |
-| `clothesline_10` |  | 10,1 x 0,1 x 0,1 | 3.633 / 883 / 205 | - |
+| `clothesline_6` |  | 6,1 x 0,5 x 0,1 | 10.229 / 2.553 / 324 | - |
+| `clothesline_10` |  | 10,1 x 0,6 x 0,1 | 19.514 / 4.779 / 572 | - |
 | `threshing_floor` |  | 16,7 x 15,9 x 0,6 | 17.587 / 7.910 / 2.289 | - |
 | `wall_low_straight` |  | 3,9 x 1,6 x 1,1 | 3.892 / 1.544 / 674 | - |
 | `wall_low_corner` |  | 2,4 x 1,9 x 1,1 | 4.607 / 2.040 / 989 | - |
@@ -243,7 +243,7 @@ In `../../stillmere/`, script `marsh.py`, concept `05-stillmere-palafitte.jpg`. 
 | `marsh_reed_boat` | barca di canne, galleggia a quota 0 | 5,4 x 1,7 x 1,2 | 10.116 / 2.214 / 537 | 0 |
 | `marsh_net_rack` | stenditoio di reti, 4 m | 4,7 x 1,4 x 2,3 | 18.496 / 3.997 / 671 | 0 |
 | `marsh_fish_rack` | essiccatoio di pesce, 3 m | 4,2 x 2,2 x 2,4 | 6.748 / 2.875 / 1.057 | 0 |
-| `marsh_laundry` | panni stesi, 4 m | 4,7 x 1,2 x 2,4 | 3.225 / 590 / 124 | 0 |
+| `marsh_laundry` | panni stesi, 4 m | 4,7 x 1,2 x 2,4 | 7.007 / 1.644 / 220 | 0 |
 | `marsh_fish_traps` | gruppo di nasse e barile | 3,1 x 2,5 x 0,9 | 14.469 / 2.399 / 669 | 0 |
 | `marsh_reed_bed` | canneto con tife e ninfee, senza collisione | 4,7 x 3,3 x 2,8 | 3.118 / 624 / 70 | 0 |
 | `marsh_reed_bed_b` | canneto piccolo | 3,3 x 2,9 x 2,4 | 2.030 / 336 / 46 | 0 |
@@ -501,3 +501,15 @@ Script `farm.py`, concept `hollow-plains-elementi-ripetibili-sheet` e `hollow-pl
 
 - Gli orti sono fitti da vicino (15-26 mila triangoli): LOD1 da circa 12 m, LOD2 da circa 35 m. Oltre i 40 m si possono spegnere le loro ombre: nel gioco le ombre del sole sono la voce più pesante.
 - Il ponte si percorre e le corde fermano il giocatore; nel recinto si entra solo dal varco.
+
+## Panni stesi
+
+`clothesline_6`, `clothesline_10` e `marsh_laundry` portano capi veri: lenzuola piegate sulla corda, camicie (anche appese dall'orlo),
+brache, vesti, calze, grembiuli e teli. La stoffa nasce da un cartamodello ed è lasciata cadere da una simulazione scritta in
+`tools/blender/village_kit/linen.py` (distanze fra i punti, peso, un filo d'aria), quindi le pieghe sono geometria e non disegno.
+
+- La stoffa sta in una superficie sua, `M_HP_HouseCloth`: doppia faccia, colori dei vertici, niente contorno. `KitCloth.dress()`
+  (chiamata da `KitLibrary.mesh`) le dà `storybook_linen.gdshader`: trama, righe, quadri o fasce, luce in trasparenza e vento
+  da `wind_field`. Chi carica i GLB senza `KitLibrary` deve chiamarla da sé, altrimenti i panni restano fermi e in tinta unita.
+- UV della stoffa: `u = (disegno + metri in larghezza / 2,4 + 0,5) / 4`, `v = metri sotto la corda / 2`.
+- Quota 0 delle due `clothesline` è l'attacco della corda; il capo più lungo arriva 1,45 m più in basso.
