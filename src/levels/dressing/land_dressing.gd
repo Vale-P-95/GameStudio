@@ -28,6 +28,8 @@ const ATTEMPTS_IN_ZONE := 30
 ## smallest side used (m).
 const CELL_SHARE := 0.5
 const MIN_CELL := 48.0
+## The shadows of the sun end at 190 m (DayNightCycle); a cell reaches a little further.
+const SHADOW_RANGE := 220.0
 const DEFAULT_RANGE := 300.0
 const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
 const STONE_SHADER := preload("res://assets/art/shaders/storybook_stone.gdshader")
@@ -368,11 +370,9 @@ func _add_bushes(
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
-	multi.mesh = TreeLibrary.mesh(
-		String(models[absi(cell.x * 7 + cell.y * 3) % models.size()]),
-		String(spec["atlas"]),
-		ends.slice(0, TreeLibrary.level_count() - 1)
-	)
+	var model := String(models[absi(cell.x * 7 + cell.y * 3) % models.size()])
+	var steps := ends.slice(0, TreeLibrary.level_count() - 1)
+	multi.mesh = TreeLibrary.mesh(model, String(spec["atlas"]), steps)
 	multi.instance_count = members.size()
 	# The places are kept here: reading them back from the renderer is slow, and a headless one
 	# has none.
@@ -393,10 +393,32 @@ func _add_bushes(
 	part.visibility_range_end = float(ends[-1])
 	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
 	add_child(part)
+	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), steps.slice(0, 1), 1))
 	if spec.has("trunk"):
 		_add_trunks(part, spots, spec)
 	if spec.has("roots"):
 		_add_roots(part, spots, spec["roots"])
+
+
+## The shadow of a cell comes from a lighter mesh: the sun draws each tree up to four times, and
+## nobody counts the leaves of a shadow.
+func _add_shadow(part: MultiMeshInstance3D, mesh: Mesh) -> void:
+	if mesh == null:
+		return
+	var light := MultiMesh.new()
+	light.transform_format = MultiMesh.TRANSFORM_3D
+	light.mesh = mesh
+	light.instance_count = part.multimesh.instance_count
+	var spots: Array[Transform3D] = part.get_meta("spots")
+	for i in spots.size():
+		light.set_instance_transform(i, spots[i])
+	var caster := MultiMeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.multimesh = light
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = minf(part.visibility_range_end, SHADOW_RANGE)
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.add_child(caster)
 
 
 ## The transform of something `half` metres long on each side (along +X, at scale 1) that lies on

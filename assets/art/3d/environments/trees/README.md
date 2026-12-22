@@ -29,4 +29,7 @@ Costruiti da script, senza crediti. Ogni modello ha tre livelli di dettaglio (`_
 - **Texture:** `python tools/blender/trees/tree_textures.py <oak|shrub|alder|cedar> <cartella>`. I cespugli usano la corteccia della quercia (`TreeLibrary.BARK_OF`): i file `tree_shrub_bark*` non servono.
 - **Nel gioco:** `TreeLibrary` (`src/levels/dressing/tree_library.gd`) mette i materiali e sceglie il livello di dettaglio. Nel catalogo degli oggetti un albero è la voce `tree` (modelli, atlante, `leaf_tint`, `scale`); nello scatter un cespuglio è la voce `bush`.
 - **Colore dei vertici delle foglie:** R vento, G apertura verso l'esterno della chioma, B variazione. Non va cambiato senza cambiare `storybook_leaves.gdshader`.
+- **Ombre:** nello scatter le ombre degli alberi vengono dal secondo e terzo livello di dettaglio (`LandDressing._add_shadow`). I solchi della corteccia dei cedri grandi ci sono solo nel primo livello; gli altri stanno sul fondo dei solchi, così l'ombra non sporca le creste.
+- **Alfa dei vertici della corteccia:** 1 dove la corteccia ha la sua larghezza, 0 dove è stirata quattro volte; `storybook_bark.gdshader` lì ripete le piastre.
+- **Corteccia dei cedri:** viene dal materiale `cedar_bark` di Material Maker (`tools/art/material_maker`), non da `tree_textures.py`.
 - **Prove a video:** `tools/godot/tree_stage.tscn` per un modello solo, `tools/godot/nature_shots.tscn` per le viste nel livello.

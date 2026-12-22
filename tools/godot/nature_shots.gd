@@ -68,6 +68,8 @@ const CEDAR_VIEWS := {
 	["", Vector3(-62, 0, 112), Vector3(3, 1.7, 14), Vector3(-6, 2.0, -12), 68.0, "cedar_morning"],
 	"cedar_grande":
 	["", Vector3(-12, 0, -262), Vector3(4, 2.0, 0), Vector3(-10, 9, -40), 72.0, "cedar_noon"],
+	"cedar_piede":
+	["", Vector3(-22, 0, -286), Vector3(2, 2.4, 0), Vector3(-10, 2.6, -14), 64.0, "cedar_noon"],
 	"cedar_fuochi":
 	["", Vector3(-12, 0, -262), Vector3(4, 2.0, 0), Vector3(-10, 9, -40), 72.0, "cedar_fires"],
 	"cedar_guardia":

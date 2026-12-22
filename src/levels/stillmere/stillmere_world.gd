@@ -174,7 +174,7 @@ func _paint_ground() -> void:
 ## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
 ## Layer 0 is the flat ground, 1 the steep ground, 2 the banks. Subclasses override this.
 func _terrain_layers() -> Array:
-	return [["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]]
+	return [["marsh", Color("#7E8F5A")], ["bank", Color("#6A5238")], ["wetmud", Color("#4A3A2A")]]
 
 
 ## Hook for subclasses: a land's village, arenas and creature placeholders (here the Landing).
@@ -323,7 +323,7 @@ func _build_terrain() -> void:
 	# Set once the data exists and the material has its shader, or the values are lost.
 	terrain.material.set_shader_param("auto_base_texture", 1)
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
-	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
+	terrain.material.set_shader_param("auto_slope", rules.get("auto_slope", TERRAIN_AUTO_SLOPE))
 	TerrainQuality.apply(terrain, terrain_detail, 0)
 	ground.setup(terrain, layout, rules, height_at)
 

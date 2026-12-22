@@ -17,7 +17,9 @@ const BARK_OF := {"shrub": "oak"}
 const BARK_LOOK := {
 	"cedar":
 	{
-		"moss_color": Color("#4F6430"),
+		"normal_depth": 1.4,
+		"moss_patches": 0.85,
+		"moss_color": Color("#46582C"),
 		"moss_amount": 0.8,
 		"moss_reach": 0.5,
 		"lichen_color": Color("#7E8468"),
@@ -69,12 +71,13 @@ static func level_count() -> int:
 
 ## Mesh of a model ("tree_oak_a") wearing the paint of `atlas` ("oak"). The levels of detail
 ## live inside it, so one node or one MultiMesh is enough. Null when a file is missing.
-static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS) -> Mesh:
-	var key := "%s|%s|%s" % [model, atlas, ends]
+## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
+static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
+	var key := "%s|%s|%s|%d" % [model, atlas, ends, finest]
 	if _meshes.has(key):
 		return _meshes[key]
 	var levels: Array[Mesh] = []
-	for level in LEVELS:
+	for level in range(finest, LEVELS):
 		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
 		if source == null:
 			return null
