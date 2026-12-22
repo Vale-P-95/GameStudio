@@ -50,6 +50,8 @@ var _clouds: CloudShadows
 var _rain: RainWeather
 var _rain_presets: Dictionary = {}
 var _showers: Dictionary = {}
+## How much the distance takes the colour of the sky; under 0 the preset's own value stays.
+var _fog_aerial := -1.0
 var _mist: ShaderMaterial
 
 
@@ -115,6 +117,8 @@ func apply() -> void:
 	)
 	env.fog_light_color = values["fog_color"]
 	env.fog_density = float(values["fog_density"])
+	if _fog_aerial >= 0.0:
+		env.fog_aerial_perspective = _fog_aerial
 	_apply_sky(env, values, night)
 	_apply_effects(values)
 	_light_rooms(sun)
@@ -215,6 +219,7 @@ func _load() -> bool:
 	_world.add_child.call_deferred(_rain)
 	_rain_presets = cycle.get("rain", {})
 	_showers = cycle.get("showers", {})
+	_fog_aerial = float(cycle.get("fog_aerial", -1.0))
 	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
 		_god_rays(_world.get("environment"), _world.get("sun"))
 	_shadows(_world.get("sun"))
