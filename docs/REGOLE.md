@@ -12,6 +12,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 4. **Lingua.** Si comunica con Valerio in italiano.
 5. **Risposte di Valerio.** Un 👍 (like) di Valerio su una domanda sì/no vale come "sì". Su una domanda con più opzioni non basta: si chiede quale.
 6. **Mandato della notte (D-048).** Quando Valerio è assente e ha dato tutti i permessi, le sessioni non restano senza compiti e riprendono al ripristino dei limiti. La pausa chiesta da Valerio ha la precedenza: si ferma tutto dopo aver salvato il lavoro su GitHub.
+7. **Animazioni (regola di Valerio, 22/12/2026).** Fluide, verosimili, non scattose e di alto impatto visivo, in combattimento e fuori, senza risparmiare sul lavoro. Criteri e controlli: [guida-animazioni.md](../design/art/guida-animazioni.md).
 
 ## 2. Higgsfield e immagini
 
