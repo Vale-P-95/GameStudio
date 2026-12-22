@@ -71,6 +71,10 @@ const UPGRADES := {
 	&"hit": &"Hit_Front",
 	&"death": &"Knock_Down",
 }
+## Clips cut to the part that reads in a short hit: clip -> start and end in
+## seconds. Blade_Spin waits 0.3 s before the turn starts.
+const TRIMS := {&"Blade_Spin": Vector2(0.3, 1.65)}
+const TRIM_LIBRARY := &"trimmed"
 ## Aiming while walking: the arms of Sling_Aim on the legs of the walk.
 const AIM_WALK_CLIP := &"Sling_Aim_Walk"
 ## Shown for a side step without its own clip.
@@ -316,6 +320,36 @@ func _on_attack_started(attack: AttackData) -> void:
 	play_one_shot(attack_state(attack.anim, family), attack.total_time())
 
 
+## The part of `source` between `from` and `to` seconds, resampled at 30
+## keys per second. Pure, so tests can check it.
+static func trimmed(source: Animation, from: float, to: float) -> Animation:
+	var result := Animation.new()
+	result.length = to - from
+	var steps := maxi(1, ceili(result.length * 30.0))
+	for track in source.get_track_count():
+		var type := source.track_get_type(track)
+		var types := [
+			Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D
+		]
+		if not type in types:
+			continue
+		var added := result.add_track(type)
+		result.track_set_path(added, source.track_get_path(track))
+		for step in steps + 1:
+			var time := result.length * step / steps
+			match type:
+				Animation.TYPE_POSITION_3D:
+					var position := source.position_track_interpolate(track, from + time)
+					result.position_track_insert_key(added, time, position)
+				Animation.TYPE_ROTATION_3D:
+					var rotation := source.rotation_track_interpolate(track, from + time)
+					result.rotation_track_insert_key(added, time, rotation)
+				Animation.TYPE_SCALE_3D:
+					var scale := source.scale_track_interpolate(track, from + time)
+					result.scale_track_insert_key(added, time, scale)
+	return result
+
+
 ## A copy of `source` where the rotation of `bones` goes `factor` times as far
 ## from the first key. Pure, so tests can check it.
 static func amplified(source: Animation, bones: Array[String], factor: float) -> Animation:
@@ -341,6 +375,19 @@ static func amplified(source: Animation, bones: Array[String], factor: float) ->
 
 ## Points state `id` at an emphasised copy of its clip. Only Wren's own clips
 ## (the upgrades) are pushed; stand-ins play as they are.
+## The name of `clip` cut as TRIMS says, or `clip` itself.
+func _trim(clip: StringName) -> StringName:
+	if not TRIMS.has(clip) or not animation_player.has_animation(clip):
+		return clip
+	if not animation_player.has_animation_library(TRIM_LIBRARY):
+		animation_player.add_animation_library(TRIM_LIBRARY, AnimationLibrary.new())
+	var library := animation_player.get_animation_library(TRIM_LIBRARY)
+	if not library.has_animation(clip):
+		var cut: Vector2 = TRIMS[clip]
+		library.add_animation(clip, trimmed(animation_player.get_animation(clip), cut.x, cut.y))
+	return StringName("%s/%s" % [TRIM_LIBRARY, clip])
+
+
 func _emphasise(id: StringName, factor: float, bones: Array[String]) -> void:
 	var node := _machine.get_node(id) as AnimationNodeAnimation
 	if node == null or is_equal_approx(factor, 1.0) or node.animation != UPGRADES.get(id):
@@ -446,7 +493,7 @@ func _build_tree() -> void:
 			_machine.add_node(id, _gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
 			continue
 		var anim := AnimationNodeAnimation.new()
-		anim.animation = clip_for(id, animation_player.has_animation)
+		anim.animation = _trim(clip_for(id, animation_player.has_animation))
 		_machine.add_node(id, anim)
 		if id == &"guard":
 			_guard_node = anim
