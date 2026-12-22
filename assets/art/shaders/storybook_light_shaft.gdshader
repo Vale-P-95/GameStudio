@@ -6,7 +6,7 @@ render_mode blend_add, depth_draw_never, cull_disabled, unshaded, shadows_disabl
 
 uniform vec3 shaft_color : source_color = vec3(0.91, 0.77, 0.41);
 uniform float intensity : hint_range(0.0, 2.0) = 0.16;
-uniform float edge_softness : hint_range(0.1, 8.0) = 2.0;
+uniform float edge_softness : hint_range(0.1, 8.0) = 3.5;
 uniform float near_fade = 8.0;
 uniform float flicker_speed = 0.15;
 uniform sampler2D shaft_noise : filter_linear_mipmap, repeat_enable;

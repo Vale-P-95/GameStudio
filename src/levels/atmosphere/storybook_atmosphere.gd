@@ -198,7 +198,7 @@ static func build_light_shafts(
 		axis = Vector3(axis.x, 0.3, axis.z).normalized()
 	for i in points.size():
 		var cone := CylinderMesh.new()
-		cone.top_radius = 0.8 + float(i % 3) * 0.4
+		cone.top_radius = 0.3 + float(i % 3) * 0.25
 		cone.bottom_radius = cone.top_radius * 1.8
 		cone.height = height
 		cone.cap_top = false
