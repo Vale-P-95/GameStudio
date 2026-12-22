@@ -35,7 +35,11 @@ static func apply(dressing: Node) -> int:
 		var instance := child as MultiMeshInstance3D
 		if instance == null or instance.name.ends_with("_outline"):
 			continue
-		var amplitude := amplitude_for(instance.name)
+		# A rule with its own wind material already follows `wind_field`: leave it alone.
+		if instance.material_override is ShaderMaterial:
+			continue
+		# A rule split in cells names its nodes <id>_<x>_<z> and keeps the id as metadata.
+		var amplitude := amplitude_for(String(instance.get_meta("rule_id", instance.name)))
 		if amplitude <= 0.0:
 			continue
 		var height := maxf(instance.multimesh.mesh.get_aabb().end.y, 0.1)

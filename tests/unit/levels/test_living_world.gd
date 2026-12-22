@@ -93,3 +93,21 @@ func test_water_grid_is_dense_near_the_centre() -> void:
 	assert_int(verts.size()).is_equal(121)
 	assert_bool(absf(verts[5].x) < 1.0).is_true()
 	assert_float(verts[0].x).is_equal_approx(-100.0, 0.01)
+
+
+func test_cell_nodes_use_the_rule_id_and_wind_materials_are_left_alone() -> void:
+	var dressing: Node3D = auto_free(Node3D.new())
+	var cell := MultiMeshInstance3D.new()
+	cell.name = "a_1_2"
+	cell.set_meta("rule_id", "marsh_grass")
+	cell.multimesh = MultiMesh.new()
+	cell.multimesh.mesh = BoxMesh.new()
+	dressing.add_child(cell)
+	var windy := MultiMeshInstance3D.new()
+	windy.name = "reeds_green"
+	windy.multimesh = cell.multimesh.duplicate()
+	var own := ShaderMaterial.new()
+	windy.material_override = own
+	dressing.add_child(windy)
+	assert_int(WindVegetation.apply(dressing)).is_equal(1)
+	assert_bool(windy.material_override == own).is_true()
