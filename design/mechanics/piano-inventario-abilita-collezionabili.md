@@ -9,8 +9,8 @@ Skill usate: `rpg`, `godot-inventory-system`, `map-systems` (metodo di scomposiz
 | Area | Cosa propongo |
 | --- | --- |
 | Inventario | Una borsa senza peso né caselle. Si porta poco in caccia, il resto aspetta al rifugio |
-| Abilità di Wren | Oltre ai Passage, 12 **Mestieri** imparati dalle persone, senza esperienza né punti |
-| Collezionabili | Circa 28 per terra in quattro famiglie, ognuna con un effetto visibile |
+| Abilità di Wren | Un **albero a quattro rami** con abilità attive e passive; i punti vengono da pagine, boss, incarichi e raccolte |
+| Collezionabili | Sette famiglie, fino a 57 per terra, con premi per ogni raccolta |
 | Ordine | Prima le fondamenta dei dati, poi raccolta e quaderno, poi un assaggio a Stillmere |
 
 ## 1. Cosa c'è già
@@ -47,50 +47,63 @@ Skill usate: `rpg`, `godot-inventory-system`, `map-systems` (metodo di scomposiz
 
 Alternativa scartata: zaino a caselle o a peso. Aggiunge tensione di sopravvivenza, ma chiede una schermata complessa (anche col pad) e va contro la sosta breve (I-21).
 
-## 3. Abilità di Wren
+## 3. Abilità di Wren: l'albero
 
-Tre strati, ognuno con una domanda diversa. I primi due esistono già.
+Quattro rami, come nei giochi di ruolo più noti. The Witcher 3 ha quattro categorie, punti per livello e per luogo di potere, e abilità da equipaggiare in dodici spazi ([guida](https://www.gamepressure.com/thewitcher3/skill-points/zc788e)); Horizon Forbidden West ha sei rami ([guida](https://www.looper.com/772613/horizon-forbidden-wests-skill-tree-explained/)). Ne prendiamo il principio, non nomi né schermate.
 
-| Strato | Domanda | Da dove viene |
-| --- | --- | --- |
-| Passage | Che potere porto? | Le creature riportate |
-| Mosse di famiglia | Come combatto con quest'arma? | Le pagine complete (§12 delle armi) |
-| **Mestieri** (nuovo) | Cosa so fare da apprendista? | Le persone del mondo |
+**Regole**
 
-Un Mestiere si impara una volta, con un piccolo favore o una prova, resta per sempre e non occupa slot. Aggiunge un'azione o toglie una fatica, non alza il danno. Due per terra; la prima coppia è di Stillmere.
+- **Punti senza livelli.** Arrivano da ciò che si fa nel mondo (tabella sotto). Ricombattere non ne dà.
+- **Tre gradini per ramo.** Gradino 1: 5 nodi da 1 punto. Gradino 2: 4 nodi da 2 punti, dopo 4 punti nel ramo. Gradino 3: 3 nodi da 3 punti, dopo 10 punti nel ramo. In tutto 48 nodi e 88 punti.
+- **Passive e attive.** Le passive valgono sempre. Le attive (**A**) costano Flusso e se ne portano due, cambiabili alla sosta.
+- **Ripensarci è gratis** alla sosta.
+- **I bonus numerici restano piccoli** e dentro i tetti delle armi.
 
-| Mestiere | Chi lo insegna | Cosa cambia |
-| --- | --- | --- |
-| Passo di canneto | un barcaiolo | Ci si muove tra le canne senza farsi sentire |
-| Leggere le tracce | l'uomo selvatico | Di una traccia si vede quanto è vecchia e dove va |
-| Imitare il verso | un cacciatore | Si chiama una creatura già udita, senza esca |
-| Presa da carpentiere | Cedar Deep | Scalate più lunghe |
-| Schizzo a memoria | Cedar Deep | La pagina disegna anche se la creatura scappa presto |
-| Cucire le borse | una conciatrice | Le borse del kit si fanno al banco |
+| Ramo | Gradino 1 (1 punto) | Gradino 2 (2 punti) | Gradino 3 (3 punti) |
+| --- | --- | --- | --- |
+| **Caccia** | Passo di canneto · Leggere le tracce · Schizzo a memoria · Occhio ai punti deboli · Sottovento | Imitare il verso (**A**) · Segno sulla preda (**A**) · Colpo di sorpresa · Seconda lettura (un appunto in più per osservazione) | Senso del territorio (la tana da lontano) · Colpo della pagina (**A**, sul punto scritto) · Quiete (la creatura si allarma più tardi) |
+| **Combattimento** | Parata ampia · Schivata economica · Combo lunga · Braccio saldo (postura) · Mira ferma (fionda) | Affondo caricato (**A**) · Contrattacco · Spazzata (**A**) · Fiato lungo (stamina) | Colpo che atterra (**A**) · Danza d'inchiostro (**A**, schivate a catena) · Ultimo respiro (una volta per sosta si resta in piedi) |
+| **Alchimia e mestiere** | Mani svelte (bende) · Cucire le borse · Occhio da erbolaio · Esche forti · Fumo denso | Rimedi migliori · Munizioni speciali · Terzo innesto · Laccio robusto | Olio per la lama (**A**) · Grande esca (**A**) · Maestro di banco (grado 4 dei pezzi) |
+| **Esplorazione** | Presa da carpentiere · Nuoto saldo · Passo leggero nel fango · Borsa dell'occhio (raccolta doppia) · Buon orecchio (collezionabili vicini) | Scivolata lunga · Voce affabile (sconti e dialoghi) · Caduta morbida · Fiuto del cartografo | Camminare sotto la pioggia (Inkweight ridotto) · Rampino (**A**) · Vie nascoste |
 
-Gli altri sei nascono con le loro terre (sessioni level design e trama). Nel primo dialogo ogni maestro dice cosa insegna, così niente si perde per caso; chi non l'ha imparato può tornare quando vuole.
+I Mestieri della prima proposta sono confluiti qui: alcuni nodi chiedono anche di aver conosciuto il maestro giusto. Passage e mosse di famiglia restano fuori dall'albero.
 
-**Attenzione:** D-022 elenca come crescita Passage, forme, equipaggiamento e vita. I Mestieri sono un quinto asse, quindi serve il tuo sì.
+**Da dove vengono i punti** (stima sul gioco intero)
 
-Alternative: **solo Passage** (nessun lavoro in più, ma Wren come persona non cresce) oppure **esperienza e albero** (la più familiare in un RPG, ma riapre D-022 e premia il combattere a ripetizione).
+| Fonte | Punti |
+| --- | --- |
+| Pagina catalogata (circa 30) | 30 |
+| Pagina completa (circa 20) | +20 |
+| Warden (7, 2 punti extra) | 14 |
+| Incarichi principali (2 per terra) | 14 |
+| Raccolte di racconti e schizzi complete | 14 |
+| **Totale** | **92** |
+
+Chi fa quasi tutto riempie l'albero; chi tira dritto ne apre circa due terzi e deve scegliere. A Stillmere circa 10 punti.
+
+**Alternativa: esperienza e livelli.** Ogni scontro dà esperienza e ogni livello un punto. È la più familiare, ma riapre D-022, chiede di bilanciare le creature sui livelli e spinge a ripetere i combattimenti.
+
+**Cosa cambia rispetto alle decisioni:** D-022 (niente livelli) resta, ma l'albero è un quinto modo di crescere oltre a quelli elencati, quindi serve il sì di Valerio.
 
 ## 4. Collezionabili
 
-**Regola: ogni raccolta cambia qualcosa che si vede.** Nessun contatore "x su y", nessun segnalino sulla mappa.
+**Regola: ogni raccolta dà qualcosa che si vede o si usa.** Nessun segnalino automatico sulla mappa.
 
-| Famiglia | Per terra | Dove si trova | Cosa fa |
+| Famiglia | Per terra | Dove | Premio |
 | --- | --- | --- | --- |
-| **Racconti** (voci e versioni di una storia) | 8 | persone, lapidi, registri, interni | Danno appunti e righe a margine di una pagina |
-| **Schizzi dal vero** (animali, piccolo popolo, luoghi) | 6 | osservando senza farsi vedere | Riempiono i margini del libro |
-| **Ricordi** (oggetti con una riga di storia) | 10 | cantine, piani alti, nidi, relitti | Vanno su una mensola della locanda; a mensola piena torna una persona e c'è un premio estetico |
-| **Fogge** (vestiti, ornamenti d'arma) | 4 | bauli, incarichi, leprecauno | Cambiano l'aspetto, nessun numero |
+| **Racconti** | 10 | persone, lapidi, registri | righe del Bestiario; raccolta completa: 1 punto e una caccia leggendaria |
+| **Schizzi dal vero** | 10 | animali, piccolo popolo, panorami | tavola illustrata della terra; raccolta completa: 1 punto |
+| **Ricordi** | 14 | cantine, piani alti, nidi, relitti | mensola della locanda: a 5, 10 e 14 torna una persona, apre una merce e un vestito unico |
+| **Fogge** | 8 | bauli, incarichi, leprecauno | vestiti e ornamenti; completo della terra |
+| **Ricette** | 6 | erboriste, cuochi, quaderni | nuovi rimedi, esche, piatti e tinte |
+| **Pagine strappate** | 6 | luoghi difficili, dietro un Passage | un capitolo nascosto di storia e un'arma con nome |
+| **Mappe del tesoro** | 3 | indizi disegnati, senza segnalino | un pezzo d'arma unico |
 
-- **Interni:** ogni edificio visitabile ha almeno una cosa leggibile (I-120). Cantine e piani alti sono il posto dei ricordi.
-- **Niente perso per sempre:** se un luogo cambia con la storia, l'oggetto passa alla locanda o a un venditore.
-- **La mensola è il conteggio:** i posti vuoti dicono quanto manca. Ogni posto ha un indizio di una riga.
-- **Il leprecauno** vende fogge e, per chi vuole, l'indizio di un ricordo mancante. Stesse monete, nessuna seconda valuta (D-021).
+- **Il quaderno ha una pagina per terra** con i posti vuoti, ognuno con un indizio di una riga.
+- **Niente perso per sempre:** se un luogo cambia, l'oggetto passa alla locanda o al leprecauno.
+- **Il leprecauno** vende alcune fogge e gli indizi, con le stesse monete (D-021).
 
-I numeri sono un punto di partenza per 1,5 × 1,5 km: circa 28 cose, una ogni pochi minuti di esplorazione. Vanno provati a Stillmere prima di fissarli per le altre terre.
+Sono 57 cose per terra, circa 400 nel gioco intero: è un tetto ambizioso per uno sviluppatore. Si provano a Stillmere con circa 25 e il numero finale si fissa dopo il playtest.
 
 ## 5. Sistemi e dipendenze
 
@@ -100,7 +113,7 @@ I numeri sono un punto di partenza per 1,5 × 1,5 km: circa 28 cose, una ogni po
 | B | Raccolta nel mondo e ricarica alla sosta | A | Base |
 | C | Crafting al banco | A, banco esistente | Base |
 | D | Collezionabili (`CollectibleData`, stato raccolto) | A, Bestiario, interni | Contenuto |
-| E | Mestieri (`LessonData`) | dialoghi, A | Contenuto |
+| E | Albero delle abilità (`SkillNode`, punti spesi) | salvataggio, Bestiario | Contenuto |
 | F | Commercio e ricompense di pagina | A, monete | Contenuto |
 | G | Schede Kit e Banco del quaderno, mensola | A-F | Interfaccia |
 
@@ -111,7 +124,7 @@ I numeri sono un punto di partenza per 1,5 × 1,5 km: circa 28 cose, una ogni po
 | 1. Fondamenta | A, con i dati presi da `armi-oggetti.json` | I test del §10 delle armi passano; salva e carica non perde nulla |
 | 2. Raccolta e kit | B e C a Stillmere | Raccolgo erbe, faccio un rimedio, lo uso, la sosta rispetta i limiti |
 | 3. Quaderno | Schede Kit e Banco | Si usa tutto con solo il pad, con screenshot salvati |
-| 4. Assaggio a Stillmere | 3 racconti, 3 schizzi, 4 ricordi, 1 foggia, la mensola, 2 Mestieri | Un playtest: si trovano senza spiegazioni e si capisce a cosa servono |
+| 4. Assaggio a Stillmere | circa 25 collezionabili, la mensola, il primo gradino dell'albero | Un playtest: si trovano senza spiegazioni e si capisce a cosa servono |
 | 5. Terre successive | Monete, leprecauno, artigiani, slot dei Passage, mantello, raccolte intere | `check_weapons.py` resta pulito |
 
 Monete, artigiani e leprecauno restano fuori dal vertical slice, come dice il §9 delle meccaniche.
@@ -124,7 +137,7 @@ Monete, artigiani e leprecauno restano fuori dal vertical slice, come dice il §
 
 ## 7. Cosa non propongo
 
-Livelli, esperienza, alberi a punti, peso, usura delle armi, estrazioni casuali di bottino, parti staccate dalle creature del libro, seconda valuta, segnalini dei collezionabili.
+Livelli, esperienza, peso, usura delle armi, estrazioni casuali di bottino, parti staccate dalle creature del libro, seconda valuta, segnalini dei collezionabili.
 
 ## 8. Rischi
 
@@ -132,11 +145,9 @@ Livelli, esperienza, alberi a punti, peso, usura delle armi, estrazioni casuali 
 | --- | --- |
 | Raccogliere materiali diventa un lavoro | Ricette piccole, pochi materiali per terra, dispensa automatica |
 | Troppi contenuti per uno sviluppatore | Prima solo l'assaggio della fase 4; il numero per terra si taglia da lì |
-| Collezionabili che distraggono dalla caccia | Due famiglie su quattro scrivono sul Bestiario; nessun premio di potenza |
+| Collezionabili che distraggono dalla caccia | I premi sono soprattutto storia, aspetto e varietà; pochi punti abilità |
 | Somiglianza con altri giochi | La mensola e i margini sostituiscono il catalogo a percentuale |
 
 ## 9. Cosa decidi tu
 
-1. **Inventario:** borsa senza peso (consigliata) o zaino con limiti.
-2. **Abilità:** Mestieri (consigliati), solo Passage, o esperienza e albero.
-3. **Collezionabili:** quattro famiglie, circa 28 per terra (consigliato), pochi e rari (circa 10), o molti (50 e più).
+Approvare il piano, con l'albero senza livelli (consigliato) oppure con esperienza e livelli, o indicare cosa cambiare.
