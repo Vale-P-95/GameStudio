@@ -6,6 +6,9 @@ extends RefCounted
 const DIR := "res://assets/art/3d/environments/stillmere/"
 ## Distance in metres at which each level of detail takes over.
 const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
+## Metres around a module, and around a house or a tower, where no plant grows.
+const CLEAR_MODULE := 3.0
+const CLEAR_HOUSE := 6.0
 
 
 ## Builds the pieces under `world`; does nothing when the file is missing.
@@ -26,6 +29,19 @@ static func single(piece: String) -> StaticBody3D:
 		"piece": piece, "x": 0, "y": 0, "z": 0, "yaw": 0, "sy": 1, "lift": 0, "solid": true
 	}
 	return _build_piece(entry)
+
+
+## Discs [x, z, radius] that the dressing keeps free around the pieces of `path`.
+static func footprints(path: String) -> Array:
+	var discs := []
+	if not FileAccess.file_exists(path):
+		return discs
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for entry: Dictionary in data["pieces"]:
+		var piece := String(entry["piece"])
+		var wide := "house" in piece or "tower" in piece
+		discs.append([entry["x"], entry["z"], CLEAR_HOUSE if wide else CLEAR_MODULE])
+	return discs
 
 
 static func _build_piece(entry: Dictionary) -> StaticBody3D:

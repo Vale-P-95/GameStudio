@@ -9,16 +9,23 @@ const DEFAULT_GRAVITY_SCALE := 0.3
 @export var gravity_scale: float = DEFAULT_GRAVITY_SCALE
 
 var velocity := Vector3.ZERO
+## What was thrown; null for a plain stone.
+var ammo: SlingAmmoData
 var _age := 0.0
 
 
 ## Creates a ready-to-add stone.
 static func create(
-	from: Node, attack_data: AttackData, dir: Vector3, stone_speed: float
+	from: Node,
+	attack_data: AttackData,
+	dir: Vector3,
+	stone_speed: float,
+	kind: SlingAmmoData = null
 ) -> SlingStone:
 	var stone := SlingStone.new()
 	stone.attacker = from
 	stone.speed = stone_speed
+	stone.ammo = kind
 	stone.velocity = dir.normalized() * stone_speed
 	stone.collision_layer = 0
 	# World (1) for bodies, creature hurtboxes (5) for areas.
@@ -30,8 +37,13 @@ static func create(
 	stone.add_child(shape)
 	var mesh := MeshInstance3D.new()
 	var sphere_mesh := SphereMesh.new()
-	sphere_mesh.radius = 0.08
-	sphere_mesh.height = 0.16
+	sphere_mesh.radius = kind.ball_radius if kind != null else 0.08
+	sphere_mesh.height = sphere_mesh.radius * 2.0
+	if kind != null:
+		var skin := StandardMaterial3D.new()
+		skin.albedo_color = kind.colour
+		skin.roughness = 0.8
+		sphere_mesh.material = skin
 	mesh.mesh = sphere_mesh
 	stone.add_child(mesh)
 	stone.attack = attack_data
@@ -51,8 +63,16 @@ static func lead_for_drop(
 func _ready() -> void:
 	super._ready()
 	body_entered.connect(_on_body_entered)
-	hit_confirmed.connect(func(_info: DamageInfo) -> void: queue_free())
+	hit_confirmed.connect(_on_hit)
 	activate(attack)
+
+
+## A marking ball leaves its colour on the creature it strikes.
+func _on_hit(info: DamageInfo) -> void:
+	var struck := info.target as Node3D
+	if ammo != null and ammo.marks() and struck != null and struck.is_in_group(LockOn.GROUP):
+		CreatureMark.apply(struck, ammo, global_position, velocity)
+	queue_free()
 
 
 ## A stone on wood is heard where it lands; the stone itself is gone at once.

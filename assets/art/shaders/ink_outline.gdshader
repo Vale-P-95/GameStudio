@@ -9,7 +9,7 @@ render_mode cull_front, unshaded, fog_disabled;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 
-uniform vec4 ink : source_color = vec4(0.169, 0.114, 0.078, 1.0);
+uniform vec4 ink : source_color = vec4(0.29, 0.188, 0.129, 1.0);
 uniform float width : hint_range(0.0, 0.2) = 0.018;
 // Lo spessore cresce con la distanza fino a un massimo, per restare leggibile da lontano
 uniform float distance_gain : hint_range(0.0, 0.2) = 0.012;
@@ -27,7 +27,9 @@ void vertex() {
 	float dist = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	float w = min(width + dist * distance_gain, max_width);
 	float vary = 1.0 + line_variation * sin(dot(VERTEX, vec3(7.1, 11.3, 5.7)));
-	VERTEX += NORMAL * w * vary;
+	// The width is in metres of the world: a piece placed at twice its size keeps the same line.
+	float model_scale = max(length(MODEL_MATRIX[1].xyz), 0.001);
+	VERTEX += NORMAL * w * vary / model_scale;
 	if (sway_amplitude > 0.0) {
 		vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 offset = wind_offset(MODEL_MATRIX[3].xyz, world, sway_weight, sway_amplitude, TIME);

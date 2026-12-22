@@ -1,0 +1,27 @@
+{
+ "name": "tree_alder_root_a",
+ "recipe": "root_alder",
+ "seed": 3,
+ "lods": [
+  {
+   "bark_tris": 1728,
+   "cut_tris": 0,
+   "bytes": 51784
+  },
+  {
+   "bark_tris": 480,
+   "cut_tris": 0,
+   "bytes": 16764
+  },
+  {
+   "bark_tris": 200,
+   "cut_tris": 0,
+   "bytes": 8360
+  }
+ ],
+ "size_m": [
+  4.54,
+  2.34,
+  0.63
+ ]
+}

@@ -51,6 +51,30 @@ static func draw_creature(
 		_squat(ci, s, ink, fill)
 
 
+## A splash with a torn edge and three drops, centred on `at`.
+static func draw_blot(
+	ci: CanvasItem, at: Vector2, r: float, colour: Color, seed_value: int
+) -> void:
+	var points := PackedVector2Array()
+	var phase := float(seed_value % 7)
+	for i in 36:
+		var angle := TAU * i / 36.0
+		var wave := sin(angle * 2.0 + phase) * 0.09 + sin(angle * 3.0 + phase * 1.7) * 0.1
+		wave += sin(angle * 7.0 + phase * 0.6) * 0.08
+		points.append(at + Vector2.from_angle(angle) * r * (0.84 + wave))
+	ci.draw_colored_polygon(points, colour)
+	for i in 3:
+		var out := Vector2.from_angle(TAU * i / 3.0 + 0.6)
+		ci.draw_circle(at + out * r * 1.15, r * 0.13, colour, true, -1.0, true)
+
+
+## A creature marked by a colour ball: its blot on a paper halo, inked round.
+static func draw_mark(ci: CanvasItem, at: Vector2, r: float, colour: Color) -> void:
+	ci.draw_circle(at, r * 1.3, Color(UiPalette.PAPER, 0.85 * colour.a), true, -1.0, true)
+	draw_blot(ci, at, r, colour, 3)
+	ci.draw_circle(at, r * 1.3, Color(UiPalette.SEPIA, colour.a), false, maxf(r * 0.16, 1.0), true)
+
+
 ## The gold quill that marks Wren, centred on `pos`, its nib along `dir`.
 static func draw_quill(ci: CanvasItem, pos: Vector2, dir: Vector2, length: float) -> void:
 	var side := dir.orthogonal()

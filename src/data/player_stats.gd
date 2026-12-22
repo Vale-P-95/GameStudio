@@ -114,6 +114,8 @@ extends Resource
 @export var sling_reload_time: float = 0.4
 ## Walk speed multiplier while aiming.
 @export var sling_aim_walk: float = 0.45
+## Kinds of sling ammunition, in the order the key steps through them.
+@export var sling_ammo: Array[SlingAmmoData] = []
 ## A light pressed this long after a dodge ends becomes the sweep (mossa 18).
 @export var dodge_attack_window: float = 0.25
 

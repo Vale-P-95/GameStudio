@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SlingAmmoData" format=3]
+
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="1_ammo"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_river_stone.tres" id="2_head"]
+
+[resource]
+script = ExtResource("1_ammo")
+id = &"river_stone"
+name_key = "ITEM.AMMO.RIVER_STONE"
+head = ExtResource("2_head")
+colour = Color(0.55, 0.54, 0.51, 1)

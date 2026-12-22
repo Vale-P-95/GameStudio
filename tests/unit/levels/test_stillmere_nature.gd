@@ -1,0 +1,131 @@
+extends GdUnitTestSuite
+## The marsh of Stillmere: pools and hummocks of the flat ground, boardwalks, floating leaves.
+
+const LAYOUT := "res://src/levels/stillmere/data/stillmere_layout.json"
+const DRESSING := "res://src/levels/stillmere/data/stillmere_dressing.json"
+const LEVELS := "res://src/levels/stillmere/data/stillmere_levels.json"
+const SIDE := 200
+const FLAT := 0.35
+const SPEC := {
+	"seed": 5,
+	"depth": 0.36,
+	"rise": 0.5,
+	"metres": 20,
+	"wet": 0.5,
+	"path": 3.0,
+	"areas": [[-80, -80, 80, 80]],
+}
+
+
+func _layout() -> StillmereLayout:
+	var layout := StillmereLayout.new()
+	layout.data = {
+		"terrain": {"size_m": float(SIDE), "water_level_y": 0.0},
+		"lake": {"c": [0, 0], "a": 1, "b": 1},
+		"paths": {"road": {"kind": "road", "pts": [[-90, 0], [90, 0]]}},
+		"pois": [{"id": "P", "x": 40.0, "z": 40.0, "r": 12.0, "kind": "rest"}],
+	}
+	return layout
+
+
+func _carved() -> Image:
+	var heights := Image.create(SIDE, SIDE, false, Image.FORMAT_RF)
+	heights.fill(Color(FLAT, 0.0, 0.0))
+	MarshPools.carve(heights, _layout(), SPEC)
+	return heights
+
+
+func _height(heights: Image, x: int, z: int) -> float:
+	return heights.get_pixel(x + SIDE / 2, z + SIDE / 2).r
+
+
+func test_pools_are_shallow_and_leave_dry_land() -> void:
+	var heights := _carved()
+	var wet := 0
+	for z in range(-80, 80):
+		for x in range(-80, 80):
+			var high := _height(heights, x, z)
+			assert_bool(high >= -StillmereWater.POOL_MAX and high < 1.0).is_true()
+			wet += int(high < 0.0)
+	assert_float(wet / 25600.0).is_between(0.12, 0.6)
+
+
+func test_roads_points_and_outside_keep_their_height() -> void:
+	var heights := _carved()
+	for x in range(-85, 85, 5):
+		assert_float(_height(heights, x, 0)).is_equal_approx(FLAT, 0.001)
+		assert_float(_height(heights, x, 90)).is_equal_approx(FLAT, 0.001)
+	assert_float(_height(heights, 45, 45)).is_equal_approx(FLAT, 0.001)
+
+
+func test_the_areas_of_the_land_spare_the_arenas() -> void:
+	var layout := StillmereLayout.load_file(LAYOUT)
+	var spec: Dictionary = LandDressing.load_rules(DRESSING)["pools"]
+	assert_float(float(spec["depth"])).is_less_equal(StillmereWater.POOL_MAX)
+	var heights := Image.create(1536, 1536, false, Image.FORMAT_RF)
+	heights.fill(Color(FLAT, 0.0, 0.0))
+	MarshPools.carve(heights, layout, spec)
+	for poi in layout.pois():
+		var at := Vector2i(int(poi["x"]) + 768, int(poi["z"]) + 768)
+		assert_float(heights.get_pixelv(at).r).is_equal_approx(FLAT, 0.001)
+
+
+func test_a_boardwalk_stays_over_water_and_ground() -> void:
+	var ground := func(x: float, _z: float) -> float: return 0.6 if x > 20.0 else -0.4
+	var line := Boardwalk.line(PackedVector2Array([Vector2.ZERO, Vector2(20, 5), Vector2(40, 0)]))
+	var deck := Boardwalk.deck(line, ground, 0.0, 0.35)
+	assert_int(deck.size()).is_greater(20)
+	for i in deck.size():
+		var under := maxf(0.0, ground.call(deck[i].x, deck[i].z))
+		assert_float(deck[i].y).is_greater(under + 0.1)
+		if i > 0:
+			# Even over a one metre bank the deck is a ramp gentler than 20 degrees.
+			assert_float(absf(deck[i].y - deck[i - 1].y)).is_less(Boardwalk.LINE_STEP * 0.36)
+
+
+func test_boards_cover_the_walk_and_carry_the_player() -> void:
+	var walk: Node3D = auto_free(Node3D.new())
+	var points := PackedVector3Array([Vector3.ZERO, Vector3(0, 0, 10), Vector3(2, 0, 20)])
+	Boardwalk.build(walk, points, 1.9)
+	var boards := 0
+	for node in walk.find_children("*tree_boards*", "MultiMeshInstance3D", true, false):
+		boards += (node as MultiMeshInstance3D).multimesh.instance_count
+	assert_int(boards).is_between(65, 75)
+	assert_array(walk.find_children("Plank*", "StaticBody3D", true, false)).has_size(2)
+
+
+func test_floating_leaves_lie_on_the_water() -> void:
+	var rule := {
+		"id": "lilies",
+		"shape": "lilies",
+		"afloat": true,
+		"count": 40,
+		"max_h": -0.1,
+		"colors": ["#FFFFFF"],
+		"grass": {"floats": 1.0},
+	}
+	var dressing: LandDressing = auto_free(LandDressing.new())
+	var bed := func(_x: float, _z: float) -> float: return -0.8
+	dressing.build({"seed": 3, "rules": [rule]}, _layout(), 200.0, bed)
+	assert_int(dressing.placed("lilies")).is_greater(20)
+	for cell: MultiMeshInstance3D in dressing.get_children():
+		assert_float(cell.position.y).is_equal_approx(LandDressing.AFLOAT, 0.001)
+
+
+func test_new_plants_have_a_mesh() -> void:
+	for kind in ["reeds", "mid_reeds", "far_reeds", "cattail", "mid_cattail", "tussock", "lilies"]:
+		assert_int(GrassMeshes.patch(kind).get_faces().size()).is_greater(60)
+	assert_int(TreeLibrary.triangles("tree_alder_a", 0)).is_greater(
+		TreeLibrary.triangles("tree_alder_a", 2) * 6
+	)
+
+
+func test_nothing_grows_in_the_stairs_and_in_the_houses() -> void:
+	var discs := StillmereLevels.footprints(LEVELS)
+	assert_int(discs.size()).is_greater(20)
+	var layout := StillmereLayout.load_file(LAYOUT)
+	layout.data["trodden"] = discs
+	var dressing: LandDressing = auto_free(LandDressing.new())
+	dressing.build({"rules": []}, layout, 1536.0, func(_x: float, _z: float) -> float: return 1.0)
+	for disc: Array in discs:
+		assert_bool(dressing.is_kept_clear(float(disc[0]), float(disc[1]))).is_true()

@@ -26,6 +26,8 @@ const PARCHMENT := Color("eedcb6")
 
 var _knowledge: MapKnowledge
 var _landmarks: Array = []
+## Creatures marked by a colour ball: {at, colour}.
+var _marks: Array[Dictionary] = []
 var _player_position := Vector3.ZERO
 var _player_forward := Vector3.FORWARD
 var _has_player := false
@@ -51,6 +53,10 @@ func show_world(
 		_player_position = player.global_position
 		_player_forward = MapProjection.forward_of(player)
 	_creatures = creatures
+	_marks.clear()
+	if is_inside_tree():
+		for mark in CreatureMark.on_map(get_tree()):
+			_marks.append({"at": mark.global_position, "colour": mark.ammo.colour})
 	queue_redraw()
 
 
@@ -121,6 +127,10 @@ func _draw_land() -> void:
 				)
 	for i in places.size():
 		_draw_popup(places[i], spots[i])
+	for mark in _marks:
+		var spot := MapProjection.to_page(mark["at"], rect, land)
+		spot = spot.clamp(land.position, land.end)
+		MapSketch.draw_mark(self, spot, popup_size * 0.2, mark["colour"])
 	if _has_player:
 		var at := MapProjection.to_page(_player_position, rect, land)
 		MapSketch.draw_quill(self, at, MapProjection.heading(_player_forward), popup_size * 0.8)

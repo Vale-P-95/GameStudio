@@ -290,8 +290,15 @@ poi tre passate di Smooth. Il bind dura 50 secondi; rig_check profilo game PASS,
 che mordono in Attack, colli che si afflosciano in Yield. Verifica in Godot 4.7.2: Attack 1,20 s, Hit 0,50 s,
 Idle 3,03 s, Run 0,97 s, Walk 1,63 s, Yield 1,50 s.
 
-Limite noto: nella base i colli sono fusi a gruppi di quattro, quindi quando un collo si muove molto (Attack, Yield)
-la pelle tra due colli vicini si stira. Per un boss in primo piano conviene una base con i colli separati.
+Limite di quel giro: nella base i colli erano fusi a gruppi di quattro e la pelle fra due colli si stirava. Dal 22/12 ogni collo è una mesh a parte.
+
+**Clip a 60 fps per colli e code (22/12/2026).** `animazione/motore_colli.py` descrive ogni collo da dove va la testa, non osso per osso: la curva
+si raddrizza quando la testa si allunga e si piega a S quando si ritrae, sempre con la stessa lunghezza. `animazione/clip_orochi.py` contiene le undici clip.
+`esporta_clip.py` e `controlla_clip.py` riconoscono da soli questo scheletro dalle ossa `neck_1_*`. I limiti (strappi, pieghe, colli che si incrociano,
+pelle sotto terra) stanno in `motore_colli.LIMITS`. Prima di esportare va guardata la pelle con i colori veri: un errore di lunghezza dei colli non si
+vedeva dai numeri, solo dall'immagine.
+
+**Bocca da una base chiusa.** `assets/art/creatures/orochi/scripts/orochi_bocca.py` taglia le labbra e costruisce l'interno. Si può riusare per altri musi chiusi.
 
 ## Props ed edifici con la stessa pipeline
 

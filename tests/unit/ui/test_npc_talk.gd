@@ -44,3 +44,8 @@ func test_the_choice_made_is_kept_by_the_session() -> void:
 	get_tree().paused = false
 	talk.free()
 	GameSession.story.load_state(before)
+
+
+func test_the_people_at_the_landing_are_figures_of_the_game() -> void:
+	for person: Array in NpcTalk.PEOPLE:
+		assert_bool(Villager.figures().has(String(person[1]))).is_true()
