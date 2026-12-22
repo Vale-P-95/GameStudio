@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_fever_tell_01.wav" id="11_fever"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_roar_01.wav" id="12_roar"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tarantasio_roar_02.wav" id="13_roar"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="90_foley"]
 
 [sub_resource type="AudioStreamRandomizer" id="Stream_roar"]
 random_pitch_semitones = 0.5
@@ -184,3 +185,6 @@ attack_warnings = Dictionary[StringName, AudioStream]({
 &"t_fever_breath": ExtResource("11_fever")
 })
 bellow = SubResource("Stream_roar")
+
+[node name="Foley" type="Node3D" parent="."]
+script = ExtResource("90_foley")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://src/data/inventory/consumable_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"snare_kit"
+display_name = "Snare kit"
+kind = 1
+max_stack = 3
+kit_base = 1
+kit_max = 3
+refill = 1
+recipe = Dictionary[StringName, int]({&"rope": 1, &"iron": 1})
+land = 2

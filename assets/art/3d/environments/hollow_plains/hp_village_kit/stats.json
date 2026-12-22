@@ -1,89 +1,4626 @@
 {
- "shop_bakery": {"tri": [30201, 9073, 5204], "misure": [7.7, 7.5, 6.1], "porte": [{"file": "shop_bakery_door.glb", "pos": [-0.082, -2.7, 0.0], "rot_z": 10.0, "largh": 1.1, "alt": 2.0, "apri": -70, "tri": 343}]},
- "shop_smithy": {"tri": [40224, 10668, 6331], "misure": [8.1, 5.4, 7.5]},
- "shop_dyer": {"tri": [24556, 7332, 4073], "misure": [7.6, 6.2, 8.1], "porte": [{"file": "shop_dyer_door.glb", "pos": [-1.325, -1.695, 0.05], "rot_z": 0.0, "largh": 0.95, "alt": 2.0, "apri": -70, "tri": 343}]},
- "shop_potter": {"tri": [39407, 12803, 5191], "misure": [8.4, 7.5, 5.1], "porte": [{"file": "shop_potter_door.glb", "pos": [0.075, -1.625, 0.0], "rot_z": 0.0, "largh": 0.95, "alt": 1.95, "apri": -70, "tri": 343}, {"file": "shop_potter_door2.glb", "pos": [-0.676, 2.994, 0.224], "rot_z": 180.0, "largh": 0.52, "alt": 1.17, "apri": -105, "incl": 21.2, "tri": 255}, {"file": "shop_potter_door3.glb", "pos": [-1.724, 2.994, 0.224], "rot_z": 180.0, "largh": 0.52, "alt": 1.17, "apri": 105, "incl": 21.2, "tri": 255}]},
- "shop_herbalist": {"tri": [30275, 10177, 5266], "misure": [7.1, 6.4, 6.0], "porte": [{"file": "shop_herbalist_door.glb", "pos": [0.398, -2.266, 0.0], "rot_z": 22.5, "largh": 1.0, "alt": 1.95, "apri": -70, "tri": 343}]},
- "shop_cartwright": {"tri": [21620, 6340, 3299], "misure": [8.2, 6.0, 4.8]},
- "inn": {"tri": [63210, 21944, 12244], "misure": [9.9, 7.7, 9.8], "porte": [{"file": "inn_door.glb", "pos": [-1.25, -2.625, 0.0], "rot_z": 0.0, "largh": 1.2, "alt": 2.15, "apri": -70, "tri": 343}, {"file": "inn_door2.glb", "pos": [-0.425, -2.915, 2.85], "rot_z": 0.0, "largh": 0.85, "alt": 1.95, "apri": -70, "tri": 343}, {"file": "inn_door3.glb", "pos": [5.0, 0.38, 0.33], "rot_z": 90.0, "largh": 0.77, "alt": 1.72, "apri": -105, "incl": 21.2, "tri": 255}, {"file": "inn_door4.glb", "pos": [5.0, 1.92, 0.33], "rot_z": 90.0, "largh": 0.77, "alt": 1.72, "apri": 105, "incl": 21.2, "tri": 255}]},
- "market_hall": {"tri": [52054, 8766, 4239], "misure": [8.1, 8.2, 7.7]},
- "house_hill": {"tri": [28467, 5938, 2736], "misure": [9.8, 7.1, 4.4], "porte": [{"file": "house_hill_door.glb", "pos": [-0.625, -1.765, 0.12], "rot_z": 0.0, "largh": 1.25, "alt": 2.0, "apri": -70, "tri": 343}]},
- "house_twin": {"tri": [23094, 8002, 4058], "misure": [9.1, 6.5, 8.1], "porte": [{"file": "house_twin_door.glb", "pos": [-0.871, -2.246, 0.0], "rot_z": -8.0, "largh": 1.1, "alt": 2.05, "apri": -70, "tri": 343}]},
- "house_tower": {"tri": [47596, 16238, 9700], "misure": [6.3, 5.5, 10.5], "porte": [{"file": "house_tower_door.glb", "pos": [-0.895, -1.675, 0.05], "rot_z": 0.0, "largh": 0.95, "alt": 1.95, "apri": -70, "tri": 343}, {"file": "house_tower_door2.glb", "pos": [1.715, 0.16, 2.52], "rot_z": 90.0, "largh": 0.82, "alt": 1.75, "apri": -70, "tri": 343}]},
- "house_aframe": {"tri": [18158, 5876, 2843], "misure": [6.7, 6.8, 8.2], "porte": [{"file": "house_aframe_door.glb", "pos": [-0.55, -2.665, 0.0], "rot_z": 0.0, "largh": 1.1, "alt": 2.1, "apri": -70, "tri": 343}]},
- "house_courtyard": {"tri": [21983, 7955, 3188], "misure": [8.6, 8.5, 5.0], "porte": [{"file": "house_courtyard_door.glb", "pos": [0.6, 0.855, 0.0], "rot_z": 0.0, "largh": 1.0, "alt": 1.95, "apri": -70, "tri": 343}]},
- "house_bridge": {"tri": [41161, 14247, 8374], "misure": [10.0, 4.9, 8.0], "porte": [{"file": "house_bridge_door.glb", "pos": [-3.475, -1.625, 0.05], "rot_z": 0.0, "largh": 1.05, "alt": 2.0, "apri": -70, "tri": 343}]},
- "house_stepped": {"tri": [20632, 6862, 3057], "misure": [7.8, 6.8, 7.5], "porte": [{"file": "house_stepped_door.glb", "pos": [-2.15, -2.625, 0.0], "rot_z": 0.0, "largh": 1.0, "alt": 1.95, "apri": -70, "tri": 343}, {"file": "house_stepped_door2.glb", "pos": [-1.375, 0.675, 2.35], "rot_z": 0.0, "largh": 0.85, "alt": 1.75, "apri": -70, "tri": 343}, {"file": "house_stepped_door3.glb", "pos": [0.785, 1.7, 4.25], "rot_z": 90.0, "largh": 0.8, "alt": 1.7, "apri": -70, "tri": 343}]},
- "house_wavy": {"tri": [33190, 7810, 4256], "misure": [10.1, 7.3, 4.7], "porte": [{"file": "house_wavy_door.glb", "pos": [-0.575, -2.065, 0.1], "rot_z": 0.0, "largh": 1.15, "alt": 1.95, "apri": -70, "tri": 343}]},
- "windmill_stone": {"tri": [23555, 7897, 4711], "misure": [6.2, 6.2, 8.7], "porte": [{"file": "windmill_stone_door.glb", "pos": [1.05, -2.415, 0.0], "rot_z": 35.0, "largh": 1.05, "alt": 2.05, "apri": -70, "tri": 343}, {"file": "windmill_stone_door2.glb", "pos": [2.025, -0.967, 2.7], "rot_z": 75.0, "largh": 0.82, "alt": 1.72, "apri": -70, "tri": 343}], "mozzo": [0, -3.25, 6.0]},
- "windmill_stone_sails": {"tri": [3859, 1127, 467], "misure": [6.3, 1.9, 3.2]},
- "elders_hall": {"tri": [49797, 16933, 8942], "misure": [10.1, 8.5, 10.2], "porte": [{"file": "elders_hall_door.glb", "pos": [-0.725, -2.775, 0.87], "rot_z": 0.0, "largh": 1.45, "alt": 2.45, "apri": -70, "tri": 343}]},
- "granary": {"tri": [16672, 4870, 2731], "misure": [6.8, 6.3, 6.1], "porte": [{"file": "granary_door.glb", "pos": [-2.765, 0.425, 1.62], "rot_z": -90.0, "largh": 0.85, "alt": 1.6, "apri": -70, "tri": 343}, {"file": "granary_door2.glb", "pos": [0.25, -1.985, 1.72], "rot_z": 0.0, "largh": 0.85, "alt": 1.55, "apri": -70, "tri": 343}]},
- "dovecote": {"tri": [19327, 6951, 3268], "misure": [5.9, 4.9, 10.2], "porte": [{"file": "dovecote_door.glb", "pos": [-0.77, -1.886, 0.0], "rot_z": -8.0, "largh": 1.0, "alt": 1.95, "apri": -70, "tri": 343}]},
- "washhouse": {"tri": [23932, 7442, 2691], "misure": [7.5, 5.8, 4.0]},
- "windmill_wood": {"tri": [13834, 4044, 2026], "misure": [4.3, 8.1, 7.8], "porte": [{"file": "windmill_wood_door.glb", "pos": [-0.4, -1.825, 2.95], "rot_z": 0.0, "largh": 0.8, "alt": 1.3, "apri": -70, "tri": 343}, {"file": "windmill_wood_door2.glb", "pos": [0.425, 1.815, 2.7], "rot_z": 180.0, "largh": 0.85, "alt": 1.75, "apri": -70, "tri": 343}], "mozzo": [0, -2.65, 5.15]},
- "windmill_wood_sails": {"tri": [3923, 1127, 467], "misure": [6.6, 1.9, 3.3]},
- "apiary": {"tri": [44356, 13851, 5912], "misure": [9.8, 6.2, 3.0], "porte": [{"file": "apiary_door.glb", "pos": [-0.581, 0.1, 0.0], "rot_z": -22.5, "largh": 0.5, "alt": 1.05, "apri": -70, "tri": 343}]},
- "ruined_tower": {"tri": [64010, 19118, 8807], "misure": [6.7, 6.6, 10.0]},
- "marsh_stilt_hut": {"tri": [21826, 5971, 2404], "misure": [7.3, 9.5, 10.0], "porte": [{"file": "marsh_stilt_hut_door.glb", "pos": [0.24, -1.625, 2.46], "rot_z": 0.0, "largh": 0.82, "alt": 1.65, "apri": -70, "tri": 343}]},
- "marsh_boat_shop": {"tri": [28650, 7272, 3043], "misure": [10.9, 6.4, 5.4], "porte": [{"file": "marsh_boat_shop_door.glb", "pos": [-0.125, -2.115, 0.05], "rot_z": 0.0, "largh": 0.95, "alt": 1.95, "apri": -70, "tri": 343}]},
- "forest_loggers_house": {"tri": [26805, 7145, 3391], "misure": [9.9, 8.5, 5.3], "porte": [{"file": "forest_loggers_house_door.glb", "pos": [-0.49, -2.065, 0.02], "rot_z": 0.0, "largh": 0.88, "alt": 1.95, "apri": -70, "tri": 343}]},
- "forest_tree_house": {"tri": [31096, 10272, 4294], "misure": [10.9, 11.0, 14.1], "porte": [{"file": "forest_tree_house_door.glb", "pos": [0.13, -2.32, 3.6], "rot_z": 15.0, "largh": 0.95, "alt": 1.75, "apri": -70, "tri": 343}]},
- "mountain_tea_shop": {"tri": [52594, 16384, 9542], "misure": [10.5, 9.0, 9.8], "porte": [{"file": "mountain_tea_shop_door.glb", "pos": [-1.62, -2.095, 1.17], "rot_z": 0.0, "largh": 0.92, "alt": 2.0, "apri": -70, "tri": 343}, {"file": "mountain_tea_shop_door2.glb", "pos": [0.7, -2.095, 1.17], "rot_z": 0.0, "largh": 0.92, "alt": 2.0, "apri": -70, "tri": 343}]},
- "mountain_water_mill": {"tri": [26855, 9029, 5388], "misure": [7.3, 6.6, 7.5], "porte": [{"file": "mountain_water_mill_door.glb", "pos": [-1.775, 0.475, 0.05], "rot_z": -90.0, "largh": 0.95, "alt": 1.95, "apri": -70, "tri": 343}, {"file": "mountain_water_mill_door2.glb", "pos": [-1.85, -2.115, 3.32], "rot_z": 0.0, "largh": 0.8, "alt": 1.75, "apri": -70, "tri": 343}], "mozzo": [1.15, -2.37, 1.25]},
- "mountain_water_mill_wheel": {"tri": [5003, 1105, 817], "misure": [3.3, 0.9, 1.6]},
- "coast_fishmonger": {"tri": [24677, 7373, 3621], "misure": [7.0, 7.1, 5.2], "porte": [{"file": "coast_fishmonger_door.glb", "pos": [-2.15, -1.815, 0.06], "rot_z": 0.0, "largh": 1.0, "alt": 1.95, "apri": -70, "tri": 343}]},
- "coast_tide_tower": {"tri": [21720, 7096, 3248], "misure": [6.9, 6.3, 11.1], "porte": [{"file": "coast_tide_tower_door.glb", "pos": [0.599, -2.038, 0.62], "rot_z": 30.0, "largh": 1.0, "alt": 1.95, "apri": -70, "tri": 343}]},
- "cellar_hatch": {"tri": [2718, 1182, 658], "misure": [3.2, 2.4, 1.0], "porte": [{"file": "cellar_hatch_door.glb", "pos": [-0.77, -0.78, 0.33], "rot_z": 0.0, "largh": 0.77, "alt": 1.72, "apri": -105, "incl": 21.2, "tri": 255}, {"file": "cellar_hatch_door2.glb", "pos": [0.77, -0.78, 0.33], "rot_z": 0.0, "largh": 0.77, "alt": 1.72, "apri": 105, "incl": 21.2, "tri": 255}]},
- "portico_bay": {"tri": [2527, 948, 413], "misure": [3.7, 2.9, 3.3]},
- "portico_bay_goods": {"tri": [9603, 1934, 850], "misure": [3.4, 2.9, 3.3]},
- "portico_corner_in": {"tri": [2403, 861, 372], "misure": [3.0, 3.0, 3.3]},
- "portico_corner_out": {"tri": [2587, 955, 413], "misure": [2.9, 2.9, 3.4]},
- "portico_end": {"tri": [5054, 1542, 751], "misure": [1.4, 3.2, 3.3]},
- "stairs_wide": {"tri": [8348, 2670, 1455], "misure": [6.0, 2.7, 1.1]},
- "stairs_ramp": {"tri": [9710, 3054, 1178], "misure": [3.9, 6.2, 2.7]},
- "arch_gate": {"tri": [12416, 4546, 2376], "misure": [5.6, 2.3, 5.3]},
- "gate_wood": {"tri": [4384, 1696, 764], "misure": [4.5, 1.5, 3.4], "porte": [{"file": "gate_wood_door.glb", "pos": [-1.49, 0.0, 0.0], "rot_z": 0.0, "largh": 1.47, "alt": 2.0, "apri": -70, "tri": 607}, {"file": "gate_wood_door2.glb", "pos": [1.49, 0.0, 0.0], "rot_z": 180.0, "largh": 1.47, "alt": 2.0, "apri": 70, "tri": 607}]},
- "row_house_4x1_a": {"tri": [9706, 3480, 1567], "misure": [5.1, 6.2, 6.0], "porte": [{"file": "row_house_4x1_a_door.glb", "pos": [-1.55, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_4x1_b": {"tri": [17068, 5982, 3396], "misure": [5.0, 6.2, 6.0], "porte": [{"file": "row_house_4x1_b_door.glb", "pos": [0.55, -2.605, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_4x1_c": {"tri": [12404, 4302, 2431], "misure": [5.0, 6.3, 4.9], "porte": [{"file": "row_house_4x1_c_door.glb", "pos": [-1.55, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_4x2_d": {"tri": [18863, 6603, 3784], "misure": [5.0, 6.3, 8.3], "porte": [{"file": "row_house_4x2_d_door.glb", "pos": [0.55, -2.605, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_4x2_e": {"tri": [12684, 3882, 2307], "misure": [5.1, 6.1, 7.3], "porte": [{"file": "row_house_4x2_e_door.glb", "pos": [-1.55, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_4x2_f": {"tri": [16210, 5400, 2769], "misure": [5.1, 6.6, 8.3], "porte": [{"file": "row_house_4x2_f_door.glb", "pos": [0.55, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_6x1_d": {"tri": [24424, 8294, 4815], "misure": [7.0, 6.2, 6.0], "porte": [{"file": "row_house_6x1_d_door.glb", "pos": [-2.5, -2.605, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_6x1_e": {"tri": [11545, 3853, 1964], "misure": [6.9, 6.1, 6.0], "porte": [{"file": "row_house_6x1_e_door.glb", "pos": [-2.5, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_6x1_f": {"tri": [17928, 6386, 3211], "misure": [7.1, 6.6, 6.0], "porte": [{"file": "row_house_6x1_f_door.glb", "pos": [-2.5, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_6x2_a": {"tri": [18879, 6253, 2933], "misure": [7.1, 6.4, 8.3], "porte": [{"file": "row_house_6x2_a_door.glb", "pos": [-2.5, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_6x2_b": {"tri": [26916, 8974, 5455], "misure": [7.0, 6.5, 8.3], "porte": [{"file": "row_house_6x2_b_door.glb", "pos": [-2.5, -2.605, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "row_house_6x2_c": {"tri": [20798, 6536, 3751], "misure": [7.0, 6.4, 8.3], "porte": [{"file": "row_house_6x2_c_door.glb", "pos": [-2.5, -2.565, 0.05], "rot_z": 0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}]},
- "lean_to": {"tri": [5562, 1729, 738], "misure": [3.9, 2.7, 2.8]},
- "gallery_stair": {"tri": [6364, 2232, 933], "misure": [6.4, 1.4, 3.7]},
- "castle_arch": {"tri": [19300, 6053, 3208], "misure": [9.2, 2.7, 7.2]},
- "castle_wall_arcade": {"tri": [17398, 5839, 2950], "misure": [6.6, 3.0, 5.5]},
- "castle_wall_broken": {"tri": [15420, 4313, 1928], "misure": [6.9, 3.4, 5.5]},
- "stall_vegetables": {"tri": [10552, 2472, 1182], "misure": [3.1, 2.3, 2.6]},
- "stall_cloth": {"tri": [4974, 1654, 836], "misure": [3.3, 2.2, 2.6]},
- "stall_pottery": {"tri": [4670, 2028, 823], "misure": [3.4, 2.2, 2.6]},
- "ring_bench": {"tri": [7058, 2042, 811], "misure": [5.0, 4.6, 0.6]},
- "clothesline_6": {"tri": [1795, 475, 141], "misure": [6.1, 0.1, 0.1]},
- "clothesline_10": {"tri": [2547, 771, 205], "misure": [10.1, 0.1, 0.1]},
- "threshing_floor": {"tri": [21734, 6594, 2289], "misure": [16.7, 15.9, 0.6]},
- "wall_low_straight": {"tri": [5047, 1252, 674], "misure": [3.9, 1.6, 1.1]},
- "wall_low_corner": {"tri": [5939, 1630, 989], "misure": [2.4, 1.9, 1.1]},
- "wall_low_end": {"tri": [7369, 2236, 899], "misure": [4.1, 1.5, 1.1]},
- "wall_retain_120_straight": {"tri": [2742, 772, 306], "misure": [3.6, 1.3, 1.4]},
- "wall_retain_120_corner": {"tri": [3348, 1000, 421], "misure": [2.3, 2.4, 1.5]},
- "wall_retain_120_end": {"tri": [7010, 1982, 736], "misure": [3.9, 1.8, 1.5]},
- "wall_retain_250_straight": {"tri": [3496, 964, 411], "misure": [3.8, 1.4, 2.8]},
- "wall_retain_250_corner": {"tri": [4866, 1494, 664], "misure": [2.4, 2.3, 2.8]},
- "wall_retain_250_end": {"tri": [9136, 2534, 1048], "misure": [4.1, 2.1, 2.8]},
- "stables": {"tri": [27465, 8081, 4462], "misure": [12.0, 6.0, 4.9]},
- "cooperage": {"tri": [44135, 15761, 10169], "misure": [10.7, 9.3, 6.5], "porte": [{"file": "cooperage_door.glb", "pos": [-1.12, -3.53, 0.0], "rot_z": 0.0, "largh": 1.12, "alt": 2.4, "apri": -70, "tri": 423}, {"file": "cooperage_door2.glb", "pos": [1.12, -3.53, 0.0], "rot_z": 0.0, "largh": 1.12, "alt": 2.4, "apri": 70, "tri": 423}]},
- "bell_tower": {"tri": [35027, 12371, 6789], "misure": [5.8, 6.1, 12.9], "porte": [{"file": "bell_tower_door.glb", "pos": [-0.5, -1.875, 0.0], "rot_z": -0.0, "largh": 1.0, "alt": 2.0, "apri": -70, "tri": 343}, {"file": "bell_tower_door2.glb", "pos": [-0.56, 1.785, 4.5], "rot_z": 180.0, "largh": 0.78, "alt": 1.62, "apri": -70, "tri": 343}]},
- "joinery": {"tri": [29001, 9685, 4535], "misure": [10.8, 6.6, 4.6]},
- "tithe_barn": {"tri": [55613, 18391, 10046], "misure": [17.0, 10.4, 7.9], "porte": [{"file": "tithe_barn_door.glb", "pos": [-1.41, -5.35, 0.0], "rot_z": 0.0, "largh": 1.41, "alt": 2.6, "apri": -70, "tri": 543}, {"file": "tithe_barn_door2.glb", "pos": [1.41, -5.35, 0.0], "rot_z": 180.0, "largh": 1.41, "alt": 2.6, "apri": 70, "tri": 543}, {"file": "tithe_barn_door3.glb", "pos": [8.735, -0.875, 0.0], "rot_z": 90.0, "largh": 1.05, "alt": 1.6, "apri": -70, "tri": 343}]},
- "remembrance_house": {"tri": [33702, 11620, 5987], "misure": [8.1, 7.5, 7.0]},
- "poultry_yard": {"tri": [26628, 5447, 2558], "misure": [7.8, 5.3, 3.5], "porte": [{"file": "poultry_yard_door.glb", "pos": [-2.26, -1.535, 0.8], "rot_z": 0.0, "largh": 0.62, "alt": 1.05, "apri": -70, "tri": 343}]},
- "gatehouse": {"tri": [73290, 25538, 15392], "misure": [15.5, 5.5, 10.9], "porte": [{"file": "gatehouse_door.glb", "pos": [-1.45, -0.43, 0.0], "rot_z": 0.0, "largh": 1.45, "alt": 2.5, "apri": -70, "tri": 543}, {"file": "gatehouse_door2.glb", "pos": [1.45, -0.43, 0.0], "rot_z": 180.0, "largh": 1.45, "alt": 2.5, "apri": 70, "tri": 543}]},
- "castle_keep": {"tri": [158456, 55042, 15361], "misure": [16.9, 17.2, 27.3], "porte": [{"file": "castle_keep_door.glb", "pos": [-2.803, -2.086, 0.38], "rot_z": 90.0, "largh": 0.89, "alt": 1.97, "apri": -105, "incl": 21.2, "tri": 255}, {"file": "castle_keep_door2.glb", "pos": [-2.803, -0.315, 0.38], "rot_z": 90.0, "largh": 0.89, "alt": 1.97, "apri": 105, "incl": 21.2, "tri": 255}]}
+ "shop_bakery": {
+  "tri": [
+   34709,
+   12834,
+   6236
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.7,
+   7.5,
+   6.1
+  ],
+  "porte": [
+   {
+    "file": "shop_bakery_door.glb",
+    "pos": [
+     -0.082,
+     -2.7,
+     0.0
+    ],
+    "rot_z": 10.0,
+    "largh": 1.1,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "shop_smithy": {
+  "tri": [
+   38927,
+   15008,
+   7607
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.2,
+   5.6,
+   7.5
+  ]
+ },
+ "shop_dyer": {
+  "tri": [
+   43737,
+   10500,
+   4981
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.6,
+   6.2,
+   8.1
+  ],
+  "porte": [
+   {
+    "file": "shop_dyer_door.glb",
+    "pos": [
+     -1.325,
+     -1.695,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 0.95,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "shop_potter": {
+  "tri": [
+   47352,
+   15888,
+   5952
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.5,
+   7.5,
+   5.1
+  ],
+  "porte": [
+   {
+    "file": "shop_potter_door.glb",
+    "pos": [
+     0.075,
+     -1.625,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 0.95,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "shop_potter_door2.glb",
+    "pos": [
+     -0.676,
+     2.994,
+     0.224
+    ],
+    "rot_z": 180.0,
+    "largh": 0.52,
+    "alt": 1.17,
+    "apri": -105,
+    "incl": 21.2,
+    "tri": 255
+   },
+   {
+    "file": "shop_potter_door3.glb",
+    "pos": [
+     -1.724,
+     2.994,
+     0.224
+    ],
+    "rot_z": 180.0,
+    "largh": 0.52,
+    "alt": 1.17,
+    "apri": 105,
+    "incl": 21.2,
+    "tri": 255
+   }
+  ]
+ },
+ "shop_herbalist": {
+  "tri": [
+   70182,
+   14145,
+   6158
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.2,
+   6.5,
+   6.0
+  ],
+  "porte": [
+   {
+    "file": "shop_herbalist_door.glb",
+    "pos": [
+     0.398,
+     -2.266,
+     0.0
+    ],
+    "rot_z": 22.5,
+    "largh": 1.0,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "shop_cartwright": {
+  "tri": [
+   24366,
+   6816,
+   3609
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.2,
+   6.1,
+   4.8
+  ]
+ },
+ "inn": {
+  "tri": [
+   96668,
+   34064,
+   15573
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   9.9,
+   8.1,
+   9.8
+  ],
+  "porte": [
+   {
+    "file": "inn_door.glb",
+    "pos": [
+     -1.25,
+     -2.625,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.2,
+    "alt": 2.15,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "inn_door2.glb",
+    "pos": [
+     -0.425,
+     -2.915,
+     2.85
+    ],
+    "rot_z": 0.0,
+    "largh": 0.85,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "inn_door3.glb",
+    "pos": [
+     5.0,
+     0.38,
+     0.33
+    ],
+    "rot_z": 90.0,
+    "largh": 0.77,
+    "alt": 1.72,
+    "apri": -105,
+    "incl": 21.2,
+    "tri": 255
+   },
+   {
+    "file": "inn_door4.glb",
+    "pos": [
+     5.0,
+     1.92,
+     0.33
+    ],
+    "rot_z": 90.0,
+    "largh": 0.77,
+    "alt": 1.72,
+    "apri": 105,
+    "incl": 21.2,
+    "tri": 255
+   }
+  ]
+ },
+ "market_hall": {
+  "tri": [
+   53735,
+   9498,
+   4239
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.2,
+   8.2,
+   7.7
+  ]
+ },
+ "house_hill": {
+  "tri": [
+   33274,
+   8688,
+   3551
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   9.8,
+   7.1,
+   4.4
+  ],
+  "porte": [
+   {
+    "file": "house_hill_door.glb",
+    "pos": [
+     -0.625,
+     -1.765,
+     0.12
+    ],
+    "rot_z": 0.0,
+    "largh": 1.25,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "house_twin": {
+  "tri": [
+   33181,
+   13044,
+   6098
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   9.1,
+   6.5,
+   8.1
+  ],
+  "porte": [
+   {
+    "file": "house_twin_door.glb",
+    "pos": [
+     -0.871,
+     -2.246,
+     0.0
+    ],
+    "rot_z": -8.0,
+    "largh": 1.1,
+    "alt": 2.05,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "house_tower": {
+  "tri": [
+   57910,
+   20036,
+   10261
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.5,
+   5.5,
+   10.5
+  ],
+  "porte": [
+   {
+    "file": "house_tower_door.glb",
+    "pos": [
+     -0.895,
+     -1.675,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 0.95,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "house_tower_door2.glb",
+    "pos": [
+     1.715,
+     0.16,
+     2.52
+    ],
+    "rot_z": 90.0,
+    "largh": 0.82,
+    "alt": 1.75,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "house_aframe": {
+  "tri": [
+   24666,
+   7240,
+   3211
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.8,
+   6.8,
+   8.2
+  ],
+  "porte": [
+   {
+    "file": "house_aframe_door.glb",
+    "pos": [
+     -0.55,
+     -2.665,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.1,
+    "alt": 2.1,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "house_courtyard": {
+  "tri": [
+   54682,
+   11550,
+   4469
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.7,
+   8.6,
+   5.0
+  ],
+  "porte": [
+   {
+    "file": "house_courtyard_door.glb",
+    "pos": [
+     0.6,
+     0.855,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "house_bridge": {
+  "tri": [
+   48392,
+   18491,
+   9064
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.1,
+   4.9,
+   8.0
+  ],
+  "porte": [
+   {
+    "file": "house_bridge_door.glb",
+    "pos": [
+     -3.475,
+     -1.625,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.05,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "house_stepped": {
+  "tri": [
+   32652,
+   9102,
+   3875
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.8,
+   6.8,
+   7.5
+  ],
+  "porte": [
+   {
+    "file": "house_stepped_door.glb",
+    "pos": [
+     -2.15,
+     -2.625,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "house_stepped_door2.glb",
+    "pos": [
+     -1.375,
+     0.675,
+     2.35
+    ],
+    "rot_z": 0.0,
+    "largh": 0.85,
+    "alt": 1.75,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "house_stepped_door3.glb",
+    "pos": [
+     0.785,
+     1.7,
+     4.25
+    ],
+    "rot_z": 90.0,
+    "largh": 0.8,
+    "alt": 1.7,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "house_wavy": {
+  "tri": [
+   48286,
+   12187,
+   5945
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.1,
+   7.4,
+   4.7
+  ],
+  "porte": [
+   {
+    "file": "house_wavy_door.glb",
+    "pos": [
+     -0.575,
+     -2.065,
+     0.1
+    ],
+    "rot_z": 0.0,
+    "largh": 1.15,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "windmill_stone": {
+  "tri": [
+   26664,
+   9569,
+   4851
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.2,
+   6.2,
+   8.7
+  ],
+  "porte": [
+   {
+    "file": "windmill_stone_door.glb",
+    "pos": [
+     1.05,
+     -2.415,
+     0.0
+    ],
+    "rot_z": 35.0,
+    "largh": 1.05,
+    "alt": 2.05,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "windmill_stone_door2.glb",
+    "pos": [
+     2.025,
+     -0.967,
+     2.7
+    ],
+    "rot_z": 75.0,
+    "largh": 0.82,
+    "alt": 1.72,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "windmill_stone_sails": {
+  "tri": [
+   3859,
+   1127,
+   467
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.3,
+   1.9,
+   3.2
+  ]
+ },
+ "elders_hall": {
+  "tri": [
+   67605,
+   24163,
+   10619
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   11.0,
+   8.6,
+   10.2
+  ],
+  "porte": [
+   {
+    "file": "elders_hall_door.glb",
+    "pos": [
+     -0.725,
+     -2.775,
+     0.87
+    ],
+    "rot_z": 0.0,
+    "largh": 1.45,
+    "alt": 2.45,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "granary": {
+  "tri": [
+   21751,
+   5526,
+   2815
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.8,
+   6.3,
+   6.1
+  ],
+  "porte": [
+   {
+    "file": "granary_door.glb",
+    "pos": [
+     -2.765,
+     0.425,
+     1.62
+    ],
+    "rot_z": -90.0,
+    "largh": 0.85,
+    "alt": 1.6,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "granary_door2.glb",
+    "pos": [
+     0.25,
+     -1.985,
+     1.72
+    ],
+    "rot_z": 0.0,
+    "largh": 0.85,
+    "alt": 1.55,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "dovecote": {
+  "tri": [
+   24677,
+   8967,
+   3520
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.9,
+   5.0,
+   10.2
+  ],
+  "porte": [
+   {
+    "file": "dovecote_door.glb",
+    "pos": [
+     -0.77,
+     -1.886,
+     0.0
+    ],
+    "rot_z": -8.0,
+    "largh": 1.0,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "washhouse": {
+  "tri": [
+   23548,
+   8030,
+   2755
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.5,
+   5.8,
+   4.0
+  ]
+ },
+ "windmill_wood": {
+  "tri": [
+   19714,
+   4276,
+   2026
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.3,
+   8.1,
+   7.8
+  ],
+  "porte": [
+   {
+    "file": "windmill_wood_door.glb",
+    "pos": [
+     -0.4,
+     -1.825,
+     2.95
+    ],
+    "rot_z": 0.0,
+    "largh": 0.8,
+    "alt": 1.3,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "windmill_wood_door2.glb",
+    "pos": [
+     0.425,
+     1.815,
+     2.7
+    ],
+    "rot_z": 180.0,
+    "largh": 0.85,
+    "alt": 1.75,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "windmill_wood_sails": {
+  "tri": [
+   3923,
+   1127,
+   467
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.6,
+   1.9,
+   3.3
+  ]
+ },
+ "apiary": {
+  "tri": [
+   40487,
+   15939,
+   5912
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   9.8,
+   6.2,
+   3.0
+  ],
+  "porte": [
+   {
+    "file": "apiary_door.glb",
+    "pos": [
+     -0.581,
+     0.1,
+     0.0
+    ],
+    "rot_z": -22.5,
+    "largh": 0.5,
+    "alt": 1.05,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "ruined_tower": {
+  "tri": [
+   74477,
+   22582,
+   8897
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.7,
+   6.6,
+   9.9
+  ]
+ },
+ "marsh_stilt_hut": {
+  "tri": [
+   26896,
+   6569,
+   2664
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.3,
+   9.5,
+   10.0
+  ],
+  "porte": [
+   {
+    "file": "marsh_stilt_hut_door.glb",
+    "pos": [
+     0.24,
+     -1.625,
+     2.46
+    ],
+    "rot_z": 0.0,
+    "largh": 0.82,
+    "alt": 1.65,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "marsh_boat_shop": {
+  "tri": [
+   32616,
+   7774,
+   3043
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.9,
+   6.4,
+   5.4
+  ],
+  "porte": [
+   {
+    "file": "marsh_boat_shop_door.glb",
+    "pos": [
+     -0.125,
+     -2.115,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 0.95,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "forest_loggers_house": {
+  "tri": [
+   27657,
+   7493,
+   3391
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   9.9,
+   8.5,
+   5.3
+  ],
+  "porte": [
+   {
+    "file": "forest_loggers_house_door.glb",
+    "pos": [
+     -0.49,
+     -2.065,
+     0.02
+    ],
+    "rot_z": 0.0,
+    "largh": 0.88,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "forest_tree_house": {
+  "tri": [
+   68513,
+   11936,
+   4546
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   11.4,
+   11.1,
+   14.0
+  ],
+  "porte": [
+   {
+    "file": "forest_tree_house_door.glb",
+    "pos": [
+     0.13,
+     -2.32,
+     3.6
+    ],
+    "rot_z": 15.0,
+    "largh": 0.95,
+    "alt": 1.75,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "mountain_tea_shop": {
+  "tri": [
+   76770,
+   19102,
+   9544
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.6,
+   9.0,
+   9.8
+  ],
+  "porte": [
+   {
+    "file": "mountain_tea_shop_door.glb",
+    "pos": [
+     -1.62,
+     -2.095,
+     1.17
+    ],
+    "rot_z": 0.0,
+    "largh": 0.92,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "mountain_tea_shop_door2.glb",
+    "pos": [
+     0.7,
+     -2.095,
+     1.17
+    ],
+    "rot_z": 0.0,
+    "largh": 0.92,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "mountain_water_mill": {
+  "tri": [
+   37195,
+   11505,
+   5910
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.3,
+   6.6,
+   7.5
+  ],
+  "porte": [
+   {
+    "file": "mountain_water_mill_door.glb",
+    "pos": [
+     -1.775,
+     0.475,
+     0.05
+    ],
+    "rot_z": -90.0,
+    "largh": 0.95,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "mountain_water_mill_door2.glb",
+    "pos": [
+     -1.85,
+     -2.115,
+     3.32
+    ],
+    "rot_z": 0.0,
+    "largh": 0.8,
+    "alt": 1.75,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "mountain_water_mill_wheel": {
+  "tri": [
+   5003,
+   1105,
+   817
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.3,
+   0.9,
+   1.6
+  ]
+ },
+ "coast_fishmonger": {
+  "tri": [
+   32184,
+   9241,
+   4461
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.0,
+   7.1,
+   5.2
+  ],
+  "porte": [
+   {
+    "file": "coast_fishmonger_door.glb",
+    "pos": [
+     -2.15,
+     -1.815,
+     0.06
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "coast_tide_tower": {
+  "tri": [
+   23592,
+   8038,
+   3448
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.9,
+   6.3,
+   11.1
+  ],
+  "porte": [
+   {
+    "file": "coast_tide_tower_door.glb",
+    "pos": [
+     0.599,
+     -2.038,
+     0.62
+    ],
+    "rot_z": 30.0,
+    "largh": 1.0,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "cellar_hatch": {
+  "tri": [
+   2568,
+   1222,
+   658
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.2,
+   2.4,
+   1.0
+  ],
+  "porte": [
+   {
+    "file": "cellar_hatch_door.glb",
+    "pos": [
+     -0.77,
+     -0.78,
+     0.33
+    ],
+    "rot_z": 0.0,
+    "largh": 0.77,
+    "alt": 1.72,
+    "apri": -105,
+    "incl": 21.2,
+    "tri": 255
+   },
+   {
+    "file": "cellar_hatch_door2.glb",
+    "pos": [
+     0.77,
+     -0.78,
+     0.33
+    ],
+    "rot_z": 0.0,
+    "largh": 0.77,
+    "alt": 1.72,
+    "apri": 105,
+    "incl": 21.2,
+    "tri": 255
+   }
+  ]
+ },
+ "portico_bay": {
+  "tri": [
+   2589,
+   1048,
+   413
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.7,
+   2.9,
+   3.3
+  ]
+ },
+ "portico_bay_goods": {
+  "tri": [
+   9412,
+   2090,
+   790
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.3,
+   2.9,
+   3.3
+  ]
+ },
+ "portico_corner_in": {
+  "tri": [
+   2224,
+   881,
+   360
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.0,
+   3.0,
+   3.3
+  ]
+ },
+ "portico_corner_out": {
+  "tri": [
+   2922,
+   1035,
+   413
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.0,
+   2.9,
+   3.4
+  ]
+ },
+ "portico_end": {
+  "tri": [
+   4351,
+   1710,
+   751
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   1.4,
+   3.2,
+   3.3
+  ]
+ },
+ "stairs_wide": {
+  "tri": [
+   6660,
+   3134,
+   1455
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.0,
+   2.7,
+   1.2
+  ]
+ },
+ "stairs_ramp": {
+  "tri": [
+   9093,
+   3214,
+   1178
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.9,
+   6.2,
+   2.7
+  ]
+ },
+ "arch_gate": {
+  "tri": [
+   15549,
+   5436,
+   2390
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.6,
+   2.3,
+   5.3
+  ]
+ },
+ "gate_wood": {
+  "tri": [
+   4984,
+   1796,
+   764
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.5,
+   1.6,
+   3.4
+  ],
+  "porte": [
+   {
+    "file": "gate_wood_door.glb",
+    "pos": [
+     -1.49,
+     0.0,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.47,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 607
+   },
+   {
+    "file": "gate_wood_door2.glb",
+    "pos": [
+     1.49,
+     0.0,
+     0.0
+    ],
+    "rot_z": 180.0,
+    "largh": 1.47,
+    "alt": 2.0,
+    "apri": 70,
+    "tri": 607
+   }
+  ]
+ },
+ "row_house_4x1_a": {
+  "tri": [
+   18612,
+   5222,
+   2229
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.1,
+   6.4,
+   6.0
+  ],
+  "porte": [
+   {
+    "file": "row_house_4x1_a_door.glb",
+    "pos": [
+     -1.55,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_4x1_b": {
+  "tri": [
+   23491,
+   7614,
+   3796
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.0,
+   6.3,
+   6.0
+  ],
+  "porte": [
+   {
+    "file": "row_house_4x1_b_door.glb",
+    "pos": [
+     0.55,
+     -2.605,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_4x1_c": {
+  "tri": [
+   25962,
+   6838,
+   3105
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.0,
+   6.6,
+   4.9
+  ],
+  "porte": [
+   {
+    "file": "row_house_4x1_c_door.glb",
+    "pos": [
+     -1.55,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_4x2_d": {
+  "tri": [
+   24793,
+   8573,
+   4208
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.0,
+   6.4,
+   8.3
+  ],
+  "porte": [
+   {
+    "file": "row_house_4x2_d_door.glb",
+    "pos": [
+     0.55,
+     -2.605,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_4x2_e": {
+  "tri": [
+   28703,
+   5892,
+   3025
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.1,
+   6.2,
+   7.3
+  ],
+  "porte": [
+   {
+    "file": "row_house_4x2_e_door.glb",
+    "pos": [
+     -1.55,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_4x2_f": {
+  "tri": [
+   27554,
+   7359,
+   3342
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.1,
+   6.7,
+   8.3
+  ],
+  "porte": [
+   {
+    "file": "row_house_4x2_f_door.glb",
+    "pos": [
+     0.55,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_6x1_d": {
+  "tri": [
+   31566,
+   10764,
+   5335
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.0,
+   6.5,
+   6.0
+  ],
+  "porte": [
+   {
+    "file": "row_house_6x1_d_door.glb",
+    "pos": [
+     -2.5,
+     -2.605,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_6x1_e": {
+  "tri": [
+   30880,
+   6885,
+   2850
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.9,
+   6.5,
+   6.0
+  ],
+  "porte": [
+   {
+    "file": "row_house_6x1_e_door.glb",
+    "pos": [
+     -2.5,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_6x1_f": {
+  "tri": [
+   34002,
+   9591,
+   4226
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.1,
+   6.7,
+   6.0
+  ],
+  "porte": [
+   {
+    "file": "row_house_6x1_f_door.glb",
+    "pos": [
+     -2.5,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_6x2_a": {
+  "tri": [
+   41387,
+   9997,
+   4039
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.1,
+   6.6,
+   8.3
+  ],
+  "porte": [
+   {
+    "file": "row_house_6x2_a_door.glb",
+    "pos": [
+     -2.5,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_6x2_b": {
+  "tri": [
+   42145,
+   12402,
+   6179
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.0,
+   6.8,
+   8.3
+  ],
+  "porte": [
+   {
+    "file": "row_house_6x2_b_door.glb",
+    "pos": [
+     -2.5,
+     -2.605,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "row_house_6x2_c": {
+  "tri": [
+   38643,
+   9960,
+   4844
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.0,
+   7.2,
+   8.3
+  ],
+  "porte": [
+   {
+    "file": "row_house_6x2_c_door.glb",
+    "pos": [
+     -2.5,
+     -2.565,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "lean_to": {
+  "tri": [
+   5802,
+   1769,
+   738
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.9,
+   2.7,
+   2.8
+  ]
+ },
+ "gallery_stair": {
+  "tri": [
+   6812,
+   2260,
+   933
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.4,
+   1.4,
+   3.7
+  ]
+ },
+ "castle_arch": {
+  "tri": [
+   23235,
+   7199,
+   3242
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   9.2,
+   2.7,
+   7.2
+  ]
+ },
+ "castle_wall_arcade": {
+  "tri": [
+   22281,
+   7063,
+   2978
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.7,
+   3.0,
+   5.5
+  ]
+ },
+ "castle_wall_broken": {
+  "tri": [
+   18424,
+   5061,
+   1948
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.9,
+   3.4,
+   5.5
+  ]
+ },
+ "stall_vegetables": {
+  "tri": [
+   10704,
+   2480,
+   1182
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.1,
+   2.3,
+   2.6
+  ]
+ },
+ "stall_cloth": {
+  "tri": [
+   5734,
+   1694,
+   836
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.3,
+   2.2,
+   2.6
+  ]
+ },
+ "stall_pottery": {
+  "tri": [
+   4822,
+   2036,
+   823
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.4,
+   2.2,
+   2.6
+  ]
+ },
+ "ring_bench": {
+  "tri": [
+   5925,
+   2418,
+   811
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.0,
+   4.6,
+   0.6
+  ]
+ },
+ "clothesline_6": {
+  "tri": [
+   2403,
+   507,
+   141
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.1,
+   0.1,
+   0.1
+  ]
+ },
+ "clothesline_10": {
+  "tri": [
+   3611,
+   835,
+   205
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.1,
+   0.1,
+   0.1
+  ]
+ },
+ "threshing_floor": {
+  "tri": [
+   17587,
+   7910,
+   2289
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   16.7,
+   15.9,
+   0.6
+  ]
+ },
+ "wall_low_straight": {
+  "tri": [
+   3826,
+   1512,
+   674
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.9,
+   1.6,
+   1.1
+  ]
+ },
+ "wall_low_corner": {
+  "tri": [
+   4510,
+   1970,
+   989
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   2.4,
+   1.9,
+   1.1
+  ]
+ },
+ "wall_low_end": {
+  "tri": [
+   6382,
+   2500,
+   899
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.1,
+   1.5,
+   1.1
+  ]
+ },
+ "wall_retain_120_straight": {
+  "tri": [
+   4527,
+   956,
+   314
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.6,
+   1.3,
+   1.5
+  ]
+ },
+ "wall_retain_120_corner": {
+  "tri": [
+   5087,
+   1228,
+   429
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   2.3,
+   2.4,
+   1.5
+  ]
+ },
+ "wall_retain_120_end": {
+  "tri": [
+   6472,
+   2146,
+   736
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.9,
+   1.8,
+   1.5
+  ]
+ },
+ "wall_retain_250_straight": {
+  "tri": [
+   5121,
+   1188,
+   419
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.8,
+   1.4,
+   2.8
+  ]
+ },
+ "wall_retain_250_corner": {
+  "tri": [
+   6113,
+   1822,
+   672
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   2.4,
+   2.3,
+   2.8
+  ]
+ },
+ "wall_retain_250_end": {
+  "tri": [
+   8067,
+   2814,
+   1048
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.1,
+   2.1,
+   2.8
+  ]
+ },
+ "stables": {
+  "tri": [
+   45606,
+   11495,
+   5514
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   12.0,
+   6.2,
+   4.9
+  ]
+ },
+ "cooperage": {
+  "tri": [
+   51924,
+   21083,
+   11295
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.7,
+   9.3,
+   6.5
+  ],
+  "porte": [
+   {
+    "file": "cooperage_door.glb",
+    "pos": [
+     -1.12,
+     -3.53,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.12,
+    "alt": 2.4,
+    "apri": -70,
+    "tri": 423
+   },
+   {
+    "file": "cooperage_door2.glb",
+    "pos": [
+     1.12,
+     -3.53,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.12,
+    "alt": 2.4,
+    "apri": 70,
+    "tri": 423
+   }
+  ]
+ },
+ "bell_tower": {
+  "tri": [
+   37894,
+   14091,
+   7143
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.9,
+   6.1,
+   12.9
+  ],
+  "porte": [
+   {
+    "file": "bell_tower_door.glb",
+    "pos": [
+     -0.5,
+     -1.875,
+     0.0
+    ],
+    "rot_z": -0.0,
+    "largh": 1.0,
+    "alt": 2.0,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "bell_tower_door2.glb",
+    "pos": [
+     -0.56,
+     1.785,
+     4.5
+    ],
+    "rot_z": 180.0,
+    "largh": 0.78,
+    "alt": 1.62,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "joinery": {
+  "tri": [
+   36127,
+   12298,
+   5530
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.8,
+   6.6,
+   4.6
+  ]
+ },
+ "tithe_barn": {
+  "tri": [
+   68864,
+   24546,
+   11741
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   17.0,
+   10.4,
+   7.9
+  ],
+  "porte": [
+   {
+    "file": "tithe_barn_door.glb",
+    "pos": [
+     -1.41,
+     -5.35,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.41,
+    "alt": 2.6,
+    "apri": -70,
+    "tri": 543
+   },
+   {
+    "file": "tithe_barn_door2.glb",
+    "pos": [
+     1.41,
+     -5.35,
+     0.0
+    ],
+    "rot_z": 180.0,
+    "largh": 1.41,
+    "alt": 2.6,
+    "apri": 70,
+    "tri": 543
+   },
+   {
+    "file": "tithe_barn_door3.glb",
+    "pos": [
+     8.735,
+     -0.875,
+     0.0
+    ],
+    "rot_z": 90.0,
+    "largh": 1.05,
+    "alt": 1.6,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "remembrance_house": {
+  "tri": [
+   31361,
+   12992,
+   5987
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.1,
+   7.5,
+   7.0
+  ]
+ },
+ "poultry_yard": {
+  "tri": [
+   29064,
+   5589,
+   2580
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.8,
+   5.3,
+   3.5
+  ],
+  "porte": [
+   {
+    "file": "poultry_yard_door.glb",
+    "pos": [
+     -2.26,
+     -1.535,
+     0.8
+    ],
+    "rot_z": 0.0,
+    "largh": 0.62,
+    "alt": 1.05,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "gatehouse": {
+  "tri": [
+   72505,
+   31872,
+   16008
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   15.5,
+   5.5,
+   10.9
+  ],
+  "porte": [
+   {
+    "file": "gatehouse_door.glb",
+    "pos": [
+     -1.45,
+     -0.43,
+     0.0
+    ],
+    "rot_z": 0.0,
+    "largh": 1.45,
+    "alt": 2.5,
+    "apri": -70,
+    "tri": 543
+   },
+   {
+    "file": "gatehouse_door2.glb",
+    "pos": [
+     1.45,
+     -0.43,
+     0.0
+    ],
+    "rot_z": 180.0,
+    "largh": 1.45,
+    "alt": 2.5,
+    "apri": 70,
+    "tri": 543
+   }
+  ]
+ },
+ "castle_keep": {
+  "tri": [
+   288046,
+   74780,
+   20336
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   17.6,
+   17.8,
+   27.3
+  ],
+  "porte": [
+   {
+    "file": "castle_keep_door.glb",
+    "pos": [
+     -2.803,
+     -2.086,
+     0.38
+    ],
+    "rot_z": 90.0,
+    "largh": 0.89,
+    "alt": 1.97,
+    "apri": -105,
+    "incl": 21.2,
+    "tri": 255
+   },
+   {
+    "file": "castle_keep_door2.glb",
+    "pos": [
+     -2.803,
+     -0.315,
+     0.38
+    ],
+    "rot_z": 90.0,
+    "largh": 0.89,
+    "alt": 1.97,
+    "apri": 105,
+    "incl": 21.2,
+    "tri": 255
+   }
+  ]
+ },
+ "marsh_stairs_stone": {
+  "tri": [
+   13620,
+   3806,
+   926
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.7,
+   4.4,
+   2.5
+  ]
+ },
+ "marsh_stairs_wood": {
+  "tri": [
+   10184,
+   2614,
+   830
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.3,
+   5.9,
+   4.2
+  ]
+ },
+ "marsh_retain_250": {
+  "tri": [
+   9883,
+   2092,
+   506
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.9,
+   2.9,
+   2.8
+  ]
+ },
+ "marsh_retain_600": {
+  "tri": [
+   14731,
+   3390,
+   845
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.9,
+   3.0,
+   6.3
+  ]
+ },
+ "marsh_walkway_high": {
+  "tri": [
+   9590,
+   2354,
+   636
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.7,
+   4.1,
+   4.2
+  ]
+ },
+ "marsh_bridge_pier": {
+  "tri": [
+   33522,
+   8976,
+   2381
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.6,
+   5.0,
+   9.3
+  ]
+ },
+ "marsh_bridge_span": {
+  "tri": [
+   8254,
+   1832,
+   556
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.9,
+   5.1,
+   9.3
+  ]
+ },
+ "forest_log_bridge": {
+  "tri": [
+   44146,
+   5272,
+   1632
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   21.3,
+   4.2,
+   1.6
+  ]
+ },
+ "forest_rope_bridge_18": {
+  "tri": [
+   17182,
+   3176,
+   1206
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   21.2,
+   3.4,
+   1.7
+  ]
+ },
+ "forest_root_stairs": {
+  "tri": [
+   17338,
+   3608,
+   1414
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   3.8,
+   5.0,
+   3.6
+  ]
+ },
+ "forest_log_slide": {
+  "tri": [
+   16596,
+   2936,
+   872
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.0,
+   12.6,
+   7.3
+  ]
+ },
+ "forest_trunk_ring": {
+  "tri": [
+   17420,
+   5636,
+   1848
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   11.5,
+   11.5,
+   1.6
+  ]
+ },
+ "forest_spiral_stair": {
+  "tri": [
+   6688,
+   2188,
+   1179
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.5,
+   5.0,
+   7.1
+  ]
+ },
+ "forest_tool_shed": {
+  "tri": [
+   35654,
+   6740,
+   2244
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.8,
+   4.9,
+   4.4
+  ]
+ },
+ "forest_crane": {
+  "tri": [
+   10004,
+   2512,
+   926
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   4.9,
+   3.2,
+   4.7
+  ]
+ },
+ "forest_saw_trestle": {
+  "tri": [
+   8770,
+   1982,
+   727
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.4,
+   3.7,
+   1.7
+  ]
+ },
+ "forest_log_pile": {
+  "tri": [
+   13004,
+   5388,
+   1911
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.8,
+   6.3,
+   2.8
+  ]
+ },
+ "forest_log_giant": {
+  "tri": [
+   14104,
+   1746,
+   390
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   12.0,
+   3.9,
+   2.5
+  ]
+ },
+ "forest_stump_axe": {
+  "tri": [
+   6169,
+   1346,
+   478
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   2.7,
+   2.2,
+   1.4
+  ]
+ },
+ "forest_fire_ring": {
+  "tri": [
+   12933,
+   5512,
+   2243
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.4,
+   5.5,
+   1.8
+  ]
+ },
+ "forest_ring_house": {
+  "tri": [
+   34505,
+   8542,
+   3187
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.0,
+   8.3,
+   5.4
+  ],
+  "porte": [
+   {
+    "file": "forest_ring_house_door.glb",
+    "pos": [
+     -0.46,
+     -2.295,
+     0.02
+    ],
+    "rot_z": -0.0,
+    "largh": 0.92,
+    "alt": 1.9,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "forest_bell_house": {
+  "tri": [
+   70990,
+   12835,
+   4261
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.8,
+   7.9,
+   10.2
+  ],
+  "porte": [
+   {
+    "file": "forest_bell_house_door.glb",
+    "pos": [
+     -0.525,
+     -2.645,
+     0.02
+    ],
+    "rot_z": 0.0,
+    "largh": 1.05,
+    "alt": 2.02,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "forest_bell_house_door2.glb",
+    "pos": [
+     -0.46,
+     -2.645,
+     2.75
+    ],
+    "rot_z": 0.0,
+    "largh": 0.92,
+    "alt": 1.9,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "forest_gallery_house": {
+  "tri": [
+   70377,
+   13446,
+   4192
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   12.0,
+   8.1,
+   6.4
+  ],
+  "porte": [
+   {
+    "file": "forest_gallery_house_door.glb",
+    "pos": [
+     -2.98,
+     -2.345,
+     0.57
+    ],
+    "rot_z": 0.0,
+    "largh": 0.96,
+    "alt": 1.98,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "forest_gallery_house_door2.glb",
+    "pos": [
+     0.87,
+     -2.345,
+     0.57
+    ],
+    "rot_z": 0.0,
+    "largh": 0.96,
+    "alt": 1.98,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "forest_cliff_house": {
+  "tri": [
+   39538,
+   7163,
+   2088
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.5,
+   7.0,
+   4.3
+  ],
+  "porte": [
+   {
+    "file": "forest_cliff_house_door.glb",
+    "pos": [
+     0.24,
+     -1.665,
+     0.02
+    ],
+    "rot_z": 0.0,
+    "largh": 1.02,
+    "alt": 1.98,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ }
 }

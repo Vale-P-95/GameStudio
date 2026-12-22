@@ -434,6 +434,8 @@ Il gioco non ha livelli né punti esperienza. Il protagonista cresce in quattro 
 
 ### I quattro assi di crescita
 
+Dal 22/12/2026 c'è un quinto asse, l'albero delle abilità senza livelli (D-057): vedi [piano-inventario-abilita-collezionabili.md](piano-inventario-abilita-collezionabili.md) §3.
+
 | Asse | Cosa cresce | Da dove viene | Quanto pesa |
 | --- | --- | --- | --- |
 | Ampiezza | Numero di Passage e di slot | Creature riportate | Molte opzioni, nessun numero più alto |
@@ -571,7 +573,7 @@ Requisiti da copiare in `design/accessibility-requirements.md` quando si scriver
 - **Lettura ad alta voce.** Le pagine del Bestiario e gli appunti si possono ascoltare. È coerente con la storia: il protagonista legge ad alta voce.
 - **Comandi.** Rimappatura completa, tenere premuto o premere una volta per guardia, sprint e mira, lock-on assistito.
 - **Combattimento: "pagine a matita"** (I-102). Al posto dei livelli di difficoltà, quattro cursori: finestre di parata e schivata fino a ×2, velocità di rottura della postura, danni subiti fino al 25%, velocità della partita fino al 70%. Nessun contenuto è bloccato da queste opzioni.
-- **Segnali visibili senza audio** (I-97, I-98). I suoni importanti hanno un sottotitolo con la direzione ("[low rumble, left]", "[water parts, ahead]"), e un indicatore sul bordo dello schermo mostra da dove arriva un attacco, con il colore e la forma del segnale. Si attiva dal menu e non cambia il combattimento di base.
+- **Segnali visibili senza audio** (I-97, I-98). I suoni importanti hanno un sottotitolo con la direzione ("[low rumble, left]", "[water parts, ahead]"), e un indicatore sul bordo dello schermo mostra da dove arriva un attacco, con il colore e la forma del segnale. È acceso, si spegne nelle Pagine a matita e non cambia il combattimento di base.
 - **Preset** (I-99). Tre preset (vista, udito, movimento) proposti al primo avvio e dopo la prima caccia persa; impostano in blocco testo, contrasto, sottotitoli, indicatori, scosse e finestre, e ogni voce resta regolabile.
 - **Audio** (I-104). Quattro cursori (Musica, Effetti, Voce, Ambiente) e audio mono.
 - **Movimento e camera.** Riduzione di scossoni e sfocature di movimento, campo visivo regolabile.

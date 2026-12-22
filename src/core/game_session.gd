@@ -14,6 +14,8 @@ var data := DataRegistry.new()
 var save_service := SaveService.new()
 ## The player's book. Saved under "bestiary".
 var bestiary := Bestiary.new()
+## Coins, materials, kit and weapon rack. Saved under "stores".
+var stores := Stores.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
 ## Onboarding hints, shown once each. Saved under "hints".
@@ -28,18 +30,25 @@ var onboarding := OnboardingState.new()
 var presets := ComfortPresets.new()
 ## Places noted on the map and map sheets owned (I-15). Saved under "map".
 var map := MapKnowledge.new()
+## The leprechaun's bench (I-115). Saved under "cobbler".
+var cobbler := CobblerOrders.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
 
 func _ready() -> void:
 	register_saveable("bestiary", bestiary)
+	register_saveable("stores", stores)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
+	register_saveable("cobbler", cobbler)
+	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
 	audio.load_saved()
+	accessibility.load_assist()
+	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():
 		presets.apply(accessibility)
 	elif DisplayServer.get_name() != "headless" and Engine.get_write_movie_path() == "":

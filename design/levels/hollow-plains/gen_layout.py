@@ -24,6 +24,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import gen_borgo as borgo
 import gen_places as places
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -216,9 +217,12 @@ def flatten(h, X, Z, cx, cz, r, margin):
 def seat_walls(items, h):
     """Muri di contenimento e scale: la cima resta a filo del terreno che reggono, qualunque sia il piede."""
     spec = dict(wall_retain_250=(2.5, 1.2, 0.12), wall_retain_120=(1.2, 1.2, 0.12), stairs_ramp=(2.5, 4.4, 0.0), stairs_wide=(1.0, 2.2, 0.0))
+    court = sample_height(h, *borgo.world((0, 16)))
     for i in items:
         for k, (tall, back, lip) in spec.items():
-            if i["k"].startswith(k):
+            if i["k"].startswith(k) and "shelf" in i:              # borgo: la quota del ripiano e' nota
+                i["y"] = round(court + i.pop("shelf") + lip - tall, 2)
+            elif i["k"].startswith(k) and "y" not in i:
                 a = math.radians(i["yaw"])
                 above = sample_height(h, i["x"] - back * math.sin(a), i["z"] - back * math.cos(a))
                 i["y"] = round(above + lip - tall, 2)
@@ -230,18 +234,40 @@ def polygon_mask(poly):
     return np.asarray(im, np.float32) / 255
 
 
-def hill_steps(h, X, Z):
-    """Tre gradoni sul fianco sud-est della collina del castello (places.HILL_STEPS), in posto."""
-    spec, (cx, cz) = places.HILL_STEPS, NW_HILL["c"]
-    d, deg = np.hypot(X - cx, Z - cz), np.degrees(np.arctan2(X - cx, Z - cz))
-    top, radii = float(h[d < 18].mean()), spec["radii"]
-    steps = top - spec["rise"] * sum(smoothstep(r - 0.2, r + 0.6, d) for r in radii)
-    foot = 1 - np.clip(1 - (d - radii[-1] - 9) / (spec["foot"] - radii[-1] - 9), 0, 1) ** 1.15   # ripido sotto il muro, poi dolce
-    base = float(h[(d > spec["foot"] - 4) & (d < spec["foot"] + 4) & (deg > spec["sector"][0]) & (deg < spec["sector"][1])].mean())
-    steps = steps * (1 - foot) + base * foot
-    lo, hi = spec["sector"]
-    w = smoothstep(lo - 22, lo, deg) * smoothstep(hi + 22, hi, deg) * (d > 20) * smoothstep(spec["foot"] + 25, spec["foot"] - 5, d)
-    h[:] = h * (1 - w) + steps * w
+def inside_polygon(X, Z, poly):
+    """Punti della griglia dentro il poligono, senza il mezzo metro in piu' che aggiunge il disegno."""
+    out = np.zeros(X.shape, bool)
+    for (x0, z0), (x1, z1) in zip(poly, poly[1:] + poly[:1]):
+        if z0 != z1:
+            out ^= ((z0 > Z) != (z1 > Z)) & (X < (x1 - x0) * (Z - z0) / (z1 - z0) + x0)
+    return out
+
+
+def hill_shelves(h, X, Z):
+    """Ripiani irregolari del borgo (gen_borgo.SHELVES): bordi netti dove c'e' un muro, scarpate erbose ai lati."""
+    cx, cz = NW_HILL["c"]
+    top = float(h[np.hypot(X - cx, Z - cz) < 18].mean())
+    masks, total, mixed, closest = [], np.zeros_like(h), np.zeros_like(h), np.full_like(h, 1e9)
+    for shelf in borgo.SHELVES:
+        poly = [borgo.world(p) for p in shelf["poly"]]
+        rim = dist_to_polyline(X, Z, poly + poly[:1])
+        within = inside_polygon(X, Z, poly)
+        away, level = np.where(within, 0.0, rim), top + shelf["level"]
+        pull = 1 / (away + 0.3) ** 3                               # fuori dai ripiani comanda il piu' vicino
+        total, mixed, closest = total + pull, mixed + pull * level, np.minimum(closest, away)
+        masks.append((within, level))
+    w = smoothstep(16.0, 0.0, closest)
+    h[:] = h * (1 - w) + mixed / total * w
+    for mask, level in masks:
+        h[mask] = level
+    for edge, deg, level in borgo.STAIRS:                          # pianerottolo in cima, vuoto sotto la rampa
+        (x0, z0), a = borgo.world(edge), math.radians(borgo.turn(deg))
+        down, side = (X - x0) * math.sin(a) + (Z - z0) * math.cos(a), (X - x0) * math.cos(a) - (Z - z0) * math.sin(a)
+        strip = np.abs(side) < 2.0
+        h[strip & (down > -3.0) & (down <= -0.6)] = top + level
+        h[strip & (down > -0.6) & (down < 4.6)] = top + level - 2.5
+    d = dist_to_polyline(X, Z, [borgo.world(p) for p in borgo.BROOK])
+    h -= 0.45 * smoothstep(1.7, 0.5, d)
 
 
 def build_height():
@@ -268,7 +294,7 @@ def build_height():
         h = flatten(h, X, Z, *f["c"], max(f["size"]) * 0.6, 18)
     for cx, cz, r in [(-180, -60, 18), (-100, 120, 14), (400, -104, 10), (125, 165, 40)]:
         h = flatten(h, X, Z, cx, cz, r, 14)
-    hill_steps(h, X, Z)
+    hill_shelves(h, X, Z)
     keep = places.KEEP
     h += keep["rise"] * smoothstep(keep["foot"], keep["flat"], np.hypot(X - keep["c"][0], Z - keep["c"][1]))
     ds = dist_to_polyline(X, Z, STREAM)
@@ -430,12 +456,15 @@ def place_objects():
     places.empty_village(pl, near_road)
     places.lived_village(pl, near_road)
     places.hill_hamlet(pl, near_road)
+    kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../src/levels/hollow_plains/data/hollow_plains_objects.json")))["kinds"]
+    for zone, density in (("lived_village", 1.0), ("empty_village", 0.6), ("nw_hill", 0.7)):
+        places.dress_fronts(pl, zone, near_road, lambda i: places.doorsteps(i, kinds[i["k"]]), density)
+
+    places.vary_gardens(pl)
 
     # --- Campi: solchi, recinti con varchi, covoni, spaventapasseri, cippi
     for f in FIELDS:
         zone = f["id"]
-        pl.put("furrows", *f["c"], f["yaw"], 0.0, zone)
-        pl.items[-1]["size"] = [f["size"][0], 0.35, f["size"][1]]
         corners = rect_corners(f["c"], (f["size"][0] + 6, f["size"][1] + 6), f["yaw"])
         for i in range(4):
             fence_line(pl, corners[i], corners[(i + 1) % 4], zone, gap=0.45)
@@ -663,6 +692,8 @@ def main():
         terrain=dict(size_m=N, region_size=256, regions="6 x 6", vertex_spacing=1.0, height_range=[H_MIN, H_MAX],
                      r16_file="hollow_plains_height.r16", import_position=[-HALF, 0, -HALF], water_level_y=None),
         stream=dict(name="Dry Stream", width_m=11, pts=[list(p) for p in STREAM]),
+        lanes=[dict(id="hill_lane", width_m=1.7, pts=[list(borgo.world(p)) for p in borgo.LANE])],
+        brooks=[dict(id="hill_brook", width_m=1.1, pts=[list(borgo.world(p)) for p in borgo.BROOK])],
         fields=[dict(id=f["id"], c=list(f["c"]), size=list(f["size"]), yaw=f["yaw"]) for f in FIELDS],
         villages=[dict(id="empty_village", c=list(EMPTY_VILLAGE["c"]), r=26), dict(id="lived_village", c=list(LIVED_VILLAGE["c"]), r=10)],
         trodden=[[i["x"], i["z"], round(TRODDEN[i["k"]] * i.get("s", 1.0), 1)] for i in items if i["k"] in TRODDEN],

@@ -36,7 +36,8 @@ def stables(R):
                 with tint(mb, och), put(mb, a, 0, 0): plaster_wall(mb, R, wd, H, 0)
                 with tint(mb, HONEY): stone_field(mb, R, a, a+wd, -.4, .70, .10, row=(.24, .34), wd=(.22, .5), top_jag=.14)
                 with tint(mb, OAK): log(mb, R, (sg*.64, -.05, -.05), (sg*.64, -.05, H), .10, wob=.08, ends=(0, 0))
-            with tint(mb, '#241C18'): quad(mb, [(-.62, .30, 0), (.62, .30, 0), (.62, .30, H), (-.62, .30, H)], PLASTER, .5); [quad(mb, p if sg > 0 else p[::-1], PLASTER, .5) for sg in (-1, 1) for p in [[(sg*.62, .0, 0), (sg*.62, .0, H), (sg*.62, .3, H), (sg*.62, .3, 0)]]]
+            depth_room(mb, R, .90, H-.02, 1.75, 'stall', .10)
+            with tint(mb, och): [quad(mb, p if sg > 0 else p[::-1], PLASTER, .55) for sg in (-1, 1) for p in [[(sg*.62, .0, 0), (sg*.62, .0, H), (sg*.62, .12, H), (sg*.62, .12, 0)]]]
             with tint(mb, OAK): log(mb, R, (-.75, -.06, 2.12), (.75, -.06, 2.12), .10, wob=.08)
             with tint(mb, gr):
                 for k in range(5): plank(mb, R, (-.5+.25*k, -.05, .63), (.235, .06, 1.18), long=2)
@@ -124,7 +125,12 @@ def cooperage(R):
     # portone ad arco
     with put(mb, 0, -Y-.03, 0):
         r, zs = 1.12, 1.35; n = L3(9, 8, 5)
-        with tint(mb, '#2A201B'): mb.add([(-r, .0, 0), (r, .0, 0)]+[(r*math.cos(math.pi*i/8), .0, zs+r*math.sin(math.pi*i/8)) for i in range(9)], [tuple(range(11))], [uv(PLASTER, .5, .5)]*11, [.5]*11, smooth=False)
+        f0 = len(mb.f); arch_ = [(-r, .0), (r, .0)]+[(r*math.cos(math.pi*i/12), zs+r*math.sin(math.pi*i/12)) for i in range(13)]
+        if C.lod:
+            with tint(mb, '#2A201B'): mb.add([(x, 0, z) for x, z in arch_], [tuple(range(15))], [uv(PLASTER, .5, .5)]*15, [.5]*15, smooth=False)
+        else:
+            with tint(mb, '#A3937C'): tube(mb, arch_, (-.01, .30), (.8, .5))
+            depth_room(mb, R, 1.75, 2.62, 3.0, 'casks', .29); hole(mb, arch_, 3., f0, ())
         with tint(mb, OAK):
             ar = [(r+.10, 0)]+[((r+.10)*math.cos(math.pi*i/n), zs+(r+.10)*math.sin(math.pi*i/n)) for i in range(n+1)]+[(-r-.10, 0)]
             for a, b in zip(ar, ar[1:]): beam(mb, R, a, b, .22, .24)
@@ -320,7 +326,8 @@ def tithe_barn(R):
         with tint(mb, OAK): log(mb, R, (-px-.25, -pd, 2.80), (px+.25, -pd, 2.80), .14, wob=.06); [log(mb, R, (sg*px, -pd-.05, 2.85), (0, -pd-.05, 4.25), .10, wob=.06) for sg in (-1, 1)]; log(mb, R, (0, -pd-.05, 2.85), (0, -pd-.05, 4.2), .08, wob=.06); [corbel(mb, R, (0, -pd-.05, 3.05), (sg*.72, -pd-.05, 3.52), .05) for sg in (-1, 1)]
         with put(mb, 0, -pd+.04, 2.85): gable_tri(mb, px, 1.38, '#A9805A', W_PAINT[1])
         with put(mb, 0, -pd+.10, 0):
-            with tint(mb, '#241C18'): quad(mb, [(-px, .12, 0), (px, .12, 0), (px, .12, 2.75), (-px, .12, 2.75)], PLASTER, .5)
+            f0 = len(mb.f); depth_room(mb, R, px-.02, 2.72, 3.4, 'hay', .06)
+            if C.lod == 0: a = px-.02; globals()['hole'](mb, [(-a, .0), (a, .0), (a, 2.72), (-a, 2.72)], 3.4, f0, ()); HOLES[-1]['y'] = (.02, 3.5)   # il tetto grande non entra nell'androne
             gate_pair(mb, R, 2*px-.28, 2.6, '#8E6A46')
         for sg in (-1, 1): roof_face(mb, R, (lambda sg: lambda u, v: Vector((sg*(px+.55)*(1-v), lerp(-pd-.55, 2.0, u), lerp(2.35, 4.45, v**1.08))))(sg), 'thatch', T=.22)
         log(mb, R, (0, -pd-.6, 4.50), (0, 1.9, 4.50), .12, wob=.08)

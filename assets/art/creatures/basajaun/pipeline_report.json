@@ -3,82 +3,77 @@
  "steps": {
   "1_prep": {
    "ok": true,
-   "seconds": 12.2,
+   "seconds": 13.1,
    "result": {
     "step": "prep",
-    "tris_raw": 497048,
-    "welded_verts": 76300,
+    "tris_raw": 498517,
+    "welded_verts": 78552,
     "parts_found": 1,
     "parts_kept": 1,
-    "holes_filled": 0,
+    "holes_filled": 1,
     "boundary_edges": 0,
     "nonmanifold_edges": 0,
     "facing": "-Y",
-    "scale": 3.2007,
+    "scale": 3.1499,
     "height_total_m": 3.5,
-    "tris_high": 497048,
+    "tris_high": 498526,
     "dimensions_m": [
-     0.876,
-     0.541,
-     1.094
+     0.832,
+     0.508,
+     1.111
     ],
-    "seconds": 9.6
-   }
-  },
-  "2_ritocco_1": {
-   "ok": true,
-   "seconds": 2.1,
-   "result": {
-    "ruotato_gradi": 36.0
+    "seconds": 11.4
    }
   },
   "3_decimate": {
    "ok": true,
-   "seconds": 7.1,
+   "seconds": 7.8,
    "result": {
     "step": "decimate",
-    "tris_before": 497048,
-    "tris_low": 88028,
-    "opposite_face_edges": 3564,
-    "protected_faces_before": 119178,
-    "ratio_protected": 0.3259,
-    "ratio_rest": 0.1354,
-    "edges": 132042,
-    "seconds": 5.3
+    "tris_before": 498526,
+    "tris_low": 88370,
+    "opposite_face_edges": 3300,
+    "protected_faces_before": 128664,
+    "ratio_protected": 0.325,
+    "ratio_rest": 0.1303,
+    "edges": 132555,
+    "seconds": 6.9
    }
   },
   "4_uv": {
    "ok": true,
-   "seconds": 14.7,
+   "seconds": 21.1,
    "result": {
-    "head_faces": 22687,
-    "scala_testa": 0.671,
-    "densita_testa_su_corpo": 3.5,
-    "uv_tolti": [
-     "UVMap"
+    "isole": 2008,
+    "copertura": 0.493,
+    "atlanti": 1,
+    "facce_senza_area": 1,
+    "tela": [
+     5079,
+     5087
     ]
    }
   },
   "5_bake": {
    "ok": true,
-   "seconds": 72.7,
+   "seconds": 350.9,
    "result": {
     "ok": true,
     "device": "CPU",
-    "extrusion": 0.09751,
+    "extrusion": 0.006,
     "res": 4096,
     "maps": {
-     "normal": "//..\\textures\\T_Basajaun_N.png",
-     "basecolor": "//..\\textures\\T_Basajaun_BC.png",
-     "roughness": "//..\\textures\\T_Basajaun_R.png",
-     "ao": "//..\\textures\\T_Basajaun_AO.png"
+     "normal": "//../textures/T_Basajaun_N.png",
+     "basecolor": "//../textures/T_Basajaun_BC.png",
+     "roughness": "//../textures/T_Basajaun_R.png",
+     "ao": "//../textures/T_Basajaun_AO.png"
     },
-    "saved": "C:\\Dev\\bf_work\\out\\basajaun\\_work\\basajaun_baked.blend"
+    "saved": "/tmp/bc/out3/basajaun/_work/basajaun_baked.blend"
    }
   },
   "6_materiale": {
    "ok": true,
-   "seconds": 2.2,
+   "seconds": 1.2,
    "result": {
     "ok": true,
     "material": "M_Basajaun",
@@ -91,45 +86,45 @@
     "assigned": [
      "basajaun"
     ],
-    "saved": "C:\\Dev\\bf_work\\out\\basajaun\\_work\\basajaun_mat.blend"
+    "saved": "/tmp/bc/out3/basajaun/_work/basajaun_mat.blend"
    }
   },
   "7_finalize": {
    "ok": true,
-   "seconds": 2.0,
+   "seconds": 1.0,
    "result": {
     "step": "finalize",
     "materials": [
      "M_Basajaun"
     ],
     "images": [
-     "//textures\\T_Basajaun_AO.png",
-     "//textures\\T_Basajaun_BC.png",
-     "//textures\\T_Basajaun_N.png",
-     "//textures\\T_Basajaun_R.png"
+     "//textures/T_Basajaun_AO.png",
+     "//textures/T_Basajaun_BC.png",
+     "//textures/T_Basajaun_N.png",
+     "//textures/T_Basajaun_R.png"
     ],
-    "tris": 88028
+    "tris": 88370
    }
   },
   "8_qa": {
    "ok": true,
-   "seconds": 6.0,
+   "seconds": 5.8,
    "result": {
     "ok": true,
     "pass": true,
     "errors": [],
     "warnings": [],
     "skipped": [],
-    "ground_z": -0.0005,
+    "ground_z": -0.0001,
     "zfighting": [],
     "floating": [],
     "back_to_back": [],
     "enclosed": [],
     "objects": {
      "basajaun": {
-      "verts": 43956,
-      "faces": 88028,
-      "tris": 88028,
+      "verts": 44125,
+      "faces": 88370,
+      "tris": 88370,
       "ngons": 0,
       "boundary_edges": 0,
       "nonmanifold_edges": 0,
@@ -150,23 +145,23 @@
       "uv_maps": 1,
       "uv_oob_pct": 0.0,
       "uv_zero_area_faces": 0,
-      "uv_overlap_pct": 0.89,
-      "uv_coverage_pct": 9.6
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 24.5
      }
     }
    }
   },
   "8_lod": {
    "ok": true,
-   "seconds": 3.1,
+   "seconds": 2.7,
    "result": {
     "ok": true,
     "mode": "collapse",
     "lods": {
      "basajaun": {
-      "LOD0": 88028,
-      "LOD1": 44014,
-      "LOD2": 17604
+      "LOD0": 88370,
+      "LOD1": 44184,
+      "LOD2": 17674
      }
     },
     "warnings": [],
@@ -176,21 +171,21 @@
      "LOD3": 0.125
     },
     "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
-    "saved": "C:\\Dev\\bf_work\\out\\basajaun\\basajaun.blend"
+    "saved": "/tmp/bc/out3/basajaun/basajaun.blend"
    }
   },
   "9_export": {
    "ok": true,
-   "seconds": 4.4,
+   "seconds": 3.9,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\bf_work\\out\\basajaun\\basajaun.glb",
+      "file": "/tmp/bc/out3/basajaun/basajaun.glb",
       "ok": true,
-      "kb": 33135.5,
+      "kb": 41119.9,
       "objects": [
        "basajaun"
       ],
@@ -201,7 +196,7 @@
        "images": 3,
        "animations": 0,
        "skins": 0,
-       "tris": 88028,
+       "tris": 88370,
        "extensions": [],
        "animation_names": []
       }
@@ -212,30 +207,30 @@
   },
   "9_check_export": {
    "ok": true,
-   "seconds": 2.7,
+   "seconds": 1.1,
    "result": {
     "ok": true,
     "pass": true,
     "errors": [],
-    "file": "C:\\Dev\\bf_work\\out\\basajaun\\basajaun.glb",
-    "bytes": 33930720,
+    "file": "/tmp/bc/out3/basajaun/basajaun.glb",
+    "bytes": 42106736,
     "frame": 1,
     "source": {
      "meshes": 1,
-     "tris": 88028,
+     "tris": 88370,
      "materials": 1,
      "skinned": 0,
      "morphs": 0,
      "morph_names": [],
      "dimensions_m": [
-      2.5087712,
-      2.2857201,
-      3.500529
+      2.6215799,
+      1.6016586,
+      3.5001518
      ],
      "center_m": [
-      0.19677317142486572,
-      -0.18170547485351562,
-      1.7498079570214031
+      -1.6689300537109375e-05,
+      0.00013250112533569336,
+      1.7500094773822639
      ],
      "uv_issues": null,
      "empty_meshes": [],
@@ -244,20 +239,20 @@
     },
     "imported": {
      "meshes": 1,
-     "tris": 88028,
+     "tris": 88370,
      "materials": 1,
      "skinned": 0,
      "morphs": 0,
      "morph_names": [],
      "dimensions_m": [
-      2.5087712,
-      2.2857201,
-      3.500529
+      2.6215799,
+      1.6016586,
+      3.5001518
      ],
      "center_m": [
-      0.19677317142486572,
-      -0.18170547485351562,
-      1.7498079570214031
+      -1.6689300537109375e-05,
+      0.00013250112533569336,
+      1.7500094773822639
      ],
      "uv_issues": null,
      "empty_meshes": [],
@@ -277,16 +272,16 @@
   },
   "9_export_lod1": {
    "ok": true,
-   "seconds": 4.3,
+   "seconds": 3.9,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\bf_work\\out\\basajaun\\basajaun_LOD1.glb",
+      "file": "/tmp/bc/out3/basajaun/basajaun_LOD1.glb",
       "ok": true,
-      "kb": 30929.4,
+      "kb": 39659.6,
       "objects": [
        "basajaun_LOD1"
       ],
@@ -297,7 +292,7 @@
        "images": 3,
        "animations": 0,
        "skins": 0,
-       "tris": 44014,
+       "tris": 44184,
        "extensions": [],
        "animation_names": []
       }
@@ -308,16 +303,16 @@
   },
   "9_export_lod2": {
    "ok": true,
-   "seconds": 4.1,
+   "seconds": 3.9,
    "result": {
     "ok": true,
     "preset": "godot",
     "format": "gltf",
     "files": [
      {
-      "file": "C:\\Dev\\bf_work\\out\\basajaun\\basajaun_LOD2.glb",
+      "file": "/tmp/bc/out3/basajaun/basajaun_LOD2.glb",
       "ok": true,
-      "kb": 29840.3,
+      "kb": 38697.3,
       "objects": [
        "basajaun_LOD2"
       ],
@@ -328,7 +323,7 @@
        "images": 3,
        "animations": 0,
        "skins": 0,
-       "tris": 17604,
+       "tris": 17674,
        "extensions": [],
        "animation_names": []
       }
@@ -339,29 +334,28 @@
   },
   "10_review": {
    "ok": true,
-   "seconds": 5.5,
+   "seconds": 235.0,
    "result": {
     "step": "review",
     "files": [
-     "C:\\Dev\\bf_work\\out\\basajaun\\review\\basajaun_clay_34.png",
-     "C:\\Dev\\bf_work\\out\\basajaun\\review\\basajaun_color_34.png",
-     "C:\\Dev\\bf_work\\out\\basajaun\\review\\basajaun_clay_laterale.png",
-     "C:\\Dev\\bf_work\\out\\basajaun\\review\\basajaun_color_laterale.png"
+     "/tmp/bc/out3/basajaun/review/basajaun_clay_34.png",
+     "/tmp/bc/out3/basajaun/review/basajaun_color_34.png",
+     "/tmp/bc/out3/basajaun/review/basajaun_clay_laterale.png",
+     "/tmp/bc/out3/basajaun/review/basajaun_color_laterale.png"
     ]
    }
   }
  },
  "ok": true,
  "bake_device": "CPU",
- "bake_note": "GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto (meets_driver_requirement False); bake fatto sulla CPU. Vedi docs/tools/creature-pipeline.md, sezione 4",
  "qa_pass": true,
  "qa_errors": [],
  "export_pass": true,
- "tris": 88028,
+ "tris": 88370,
  "dimensions_m": [
-  2.5087712,
-  2.2857201,
-  3.500529
+  2.6215799,
+  1.6016586,
+  3.5001518
  ],
- "seconds": 143.1
+ "seconds": 651.4
 }

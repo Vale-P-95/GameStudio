@@ -6,12 +6,21 @@ a=sys.argv[sys.argv.index("--")+1:]
 RAW,OUTF,XF,OUT,TAG=a[0],a[1],a[2],a[3],a[4]
 ZC=float(a[5]) if len(a)>5 else 1.38
 TARGET=int(a[6]) if len(a)>6 else 30000
+# metri di testa grezza che proseguono sotto il taglio, appena sotto la superficie del corpo:
+# il bordo del corpo e' seghettato e senza questo lembo si vedono buchi
+OVER=float(a[7]) if len(a)>7 else 0.0
 xf=json.load(open(XF))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=OUTF)
 o=bpy.data.objects['WrenOutfit']; rig=bpy.data.objects['Rig']
 for x in list(bpy.data.objects):
     if x.type=='MESH' and x.name!='WrenOutfit': bpy.data.objects.remove(x)
+# una testa gia' innestata si toglie come gli occhi modellati, cosi' l'innesto si puo' rifare
+for m_ in o.data.materials:
+    if m_ and m_.name.endswith('_Head'):
+        m_.name='Occhi_testa_vecchia'
+        for n in m_.node_tree.nodes:
+            if n.type=='TEX_IMAGE' and n.image: n.image.name='vecchia_'+n.image.name
 src=o.copy(); src.data=o.data.copy(); bpy.context.scene.collection.objects.link(src); src.modifiers.clear()
 before=set(bpy.data.objects)
 bpy.ops.import_scene.gltf(filepath=RAW)
@@ -23,7 +32,7 @@ S=Matrix.Diagonal((xf['s']*xf['flip'],xf['s']*xf['flip'],xf['s'],1.0)); T=Matrix
 r.data.transform(T@S@mw); r.matrix_world=Matrix.Identity(4)
 # keep only the head of the raw base
 bm=bmesh.new(); bm.from_mesh(r.data)
-bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<ZC],context='VERTS')
+bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<ZC-OVER],context='VERTS')
 bm.to_mesh(r.data); bm.free()
 print('RAW HEAD faces',len(r.data.polygons))
 # drop floating fragments of the raw head (the base is not welded: join coincident verts first)
@@ -55,6 +64,11 @@ if len(r.data.polygons)>TARGET:
     m=r.modifiers.new('dec','DECIMATE'); m.ratio=TARGET/len(r.data.polygons); m.use_collapse_triangulate=True
     bpy.context.view_layer.objects.active=r; bpy.ops.object.modifier_apply(modifier='dec')
 print('HEAD tris',sum(len(p.vertices)-2 for p in r.data.polygons))
+if OVER>0:
+    nn=[v.normal.copy() for v in r.data.vertices]
+    for v,n_ in zip(r.data.vertices,nn):
+        t_=min(max((ZC-v.co.z)/0.006,0.0),1.0)
+        if t_>0: v.co-=n_*0.0015*t_
 # material: original Hunyuan texture, metallic off
 mat=r.data.materials[0]; mat.name=f'M_Wren{TAG}_Head'
 nt=mat.node_tree; bsdf=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')

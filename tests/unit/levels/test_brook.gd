@@ -1,0 +1,36 @@
+## The brook of the hill hamlet (Brook): it follows the ground and never climbs.
+extends GdUnitTestSuite
+
+const COURSE := [[0, 0], [4, 10], [0, 20], [2, 30]]
+
+
+## A slope with a wall of 2 m at z = 12 and a bump at z = 20.
+func _terraces(_x: float, z: float) -> float:
+	var ground := -z * 0.05 if z < 12.0 else -z * 0.05 - 2.0
+	return ground + (0.6 if absf(z - 20.0) < 1.0 else 0.0)
+
+
+func _built() -> Brook:
+	var brook: Brook = auto_free(Brook.new())
+	brook.setup(COURSE, 1.0, _terraces)
+	return brook
+
+
+func test_the_water_never_climbs() -> void:
+	var points: PackedVector3Array = _built().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	assert_int(points.size()).is_greater(100)
+	for i in range(2, points.size()):
+		assert_float(points[i].y).is_less_equal(points[i - 2].y + 0.001)
+
+
+func test_only_the_drop_is_a_waterfall() -> void:
+	var arrays := _built().mesh.surface_get_arrays(0)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	for i in points.size():
+		if absf(points[i].z - 12.0) > 1.5:
+			assert_float(colors[i].r).is_less(0.5)
+	var falls := 0
+	for color in colors:
+		falls += 1 if color.r > 0.9 else 0
+	assert_int(falls).is_greater(0)

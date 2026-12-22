@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Accessory" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="1_acc"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/accessories/acc_scriven_case.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_acc")
+id = &"scriven_case"
+display_name = "Clerk's document case"
+description = "A slim black leather case with brass corners, a red wax seal on the handle and an amber ink vial clipped to its side."
+scene = ExtResource("2_scene")
+bone = &"DEF-hips"
+offset = Transform3D(1, 0, 0, 0, 0.86719, 0.497978, 0, -0.497978, 0.86719, 0, 0, 0)

@@ -3,6 +3,12 @@
 class_name PlayerCamera
 extends Node
 
+## Frames without damping after a snap: the addon ignores a teleport while damping is on, and
+## the interpolated place of the player is still the old one in the first frame.
+const SNAP_FRAMES := 4
+## Lowest camera pivot over the feet of the player, under a low ceiling (m).
+const MIN_PIVOT := 0.7
+
 @export var pcam: PhantomCamera3D
 @export var lock_on: LockOn
 @export var mouse_sensitivity: float = 0.0025
@@ -23,6 +29,8 @@ extends Node
 @export var aim_spring_length: float = 2.2
 ## Shoulder offset while aiming, in the camera's frame (x = right).
 @export var aim_shoulder := Vector3(0.6, 0.15, 0.0)
+## Seconds to move into and out of the wider view of a large creature.
+@export var giant_blend_time: float = 0.6
 ## Seconds to move into and out of the aim view.
 @export var aim_blend_time: float = 0.2
 ## Mouse and stick sensitivity scale while aiming.
@@ -37,14 +45,23 @@ var sprinting := false
 ## Set by the player while aiming the sling.
 var aiming := false
 
+## Longest camera distance allowed now; the rooms of the houses lower it.
+var spring_limit := INF
+## Highest the camera pivot may go (world height); the ceiling of a room lowers it.
+var ceiling := INF
+
+## 0 = normal view, 1 = pulled back for the large creature in `_giant`.
+var giant_blend := 0.0
 ## 0 = normal view, 1 = over the shoulder.
 var aim_blend := 0.0
 ## Nodes the aim ray ignores.
 var aim_exclude: Array[RID] = []
 var yaw := 0.0
 var pitch := deg_to_rad(-20.0)
+var _giant: CreatureData
 var _base_fov := 75.0
 var _focus_left := 0.0
+var _snap_left := 0
 var _base_spring := 5.0
 var _base_offset := Vector3(0, 1.5, 0)
 
@@ -72,12 +89,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if _snap_left > 0:
+		_snap_left -= 1
+		pcam.follow_damping = _snap_left == 0
 	if _locked():
 		var origin := pcam.follow_target.global_position
 		var to_target := lock_on.target_point() - origin
 		var target_yaw := MovementMath.yaw_of(to_target)
 		yaw = MovementMath.turn_toward(yaw, target_yaw, lock_follow_speed, delta)
-		pitch = lerpf(pitch, deg_to_rad(lock_pitch_degrees), 1.0 - exp(-lock_follow_speed * delta))
+		var framing := framing_of(lock_on.target)
+		var wanted := lock_pitch_degrees if framing == null else framing.lock_camera_pitch_degrees
+		pitch = lerpf(pitch, deg_to_rad(wanted), 1.0 - exp(-lock_follow_speed * delta))
 	else:
 		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 		var scale := lerpf(1.0, aim_sensitivity, aim_blend)
@@ -87,7 +109,25 @@ func _process(delta: float) -> void:
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
 	_focus_left = maxf(_focus_left - delta, 0.0)
 	_update_fov(delta)
+	_update_giant_view(delta)
 	_update_aim_view(delta)
+
+
+## The creature data with its own camera framing, or null for the normal view.
+static func framing_of(target: Node) -> CreatureData:
+	if target == null or not "data" in target:
+		return null
+	var found := target.get("data") as CreatureData
+	return found if found != null and found.lock_camera_length > 0.0 else null
+
+
+## Eases the view back while a large creature is locked on.
+func _update_giant_view(delta: float) -> void:
+	var framing := framing_of(lock_on.target) if _locked() else null
+	if framing != null:
+		_giant = framing
+	var step := delta / maxf(giant_blend_time, 0.01)
+	giant_blend = move_toward(giant_blend, 1.0 if framing != null else 0.0, step)
 
 
 ## Moves the camera over the right shoulder while aiming (ease in and out).
@@ -95,12 +135,32 @@ func _update_aim_view(delta: float) -> void:
 	var step := delta / maxf(aim_blend_time, 0.01)
 	aim_blend = move_toward(aim_blend, 1.0 if aiming else 0.0, step)
 	var t := ease(aim_blend, -2.0)
-	var spring := lerpf(_base_spring, aim_spring_length, t)
+	var far := _base_spring
+	var rise := 0.0
+	if _giant != null:
+		var g := ease(giant_blend, -2.0)
+		far = lerpf(_base_spring, _giant.lock_camera_length, g)
+		rise = _giant.lock_camera_rise * g
+	var spring := minf(lerpf(far, aim_spring_length, t), spring_limit)
 	if absf(pcam.spring_length - spring) > 0.001:
 		pcam.spring_length = spring
-	var offset := _base_offset + shoulder_offset(aim_shoulder, yaw) * t
+	var offset := _base_offset + Vector3.UP * rise + shoulder_offset(aim_shoulder, yaw) * t
+	if is_finite(ceiling):
+		var room_above := ceiling - pcam.follow_target.global_position.y
+		offset.y = clampf(room_above, MIN_PIVOT, offset.y)
 	if not pcam.follow_offset.is_equal_approx(offset):
 		pcam.follow_offset = offset
+
+
+## Puts the camera behind the player at once, without gliding there (doors, respawns).
+func snap() -> void:
+	if pcam == null:
+		return
+	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
+	_update_aim_view(0.0)
+	pcam.follow_damping = false
+	pcam.teleport_position()
+	_snap_left = SNAP_FRAMES
 
 
 ## The shoulder offset turned to face where the camera looks.

@@ -23,18 +23,24 @@ const VIEWS := {
 	"pozzo_e_carro": [Vector3(-46, 1.7, 304), Vector3(-51, 0.8, 296), 60.0, "plains_morning"],
 	"brughiera": [Vector3(-372, 1.8, -300), Vector3(-430, 9, -380), 65.0, "plains_noon"],
 	# The four ensemble places, from the eye of the player and from above, as in their concepts.
-	"piazza": [Vector3(-303, 1.8, 89.5), Vector3(-298.5, 3.4, 70), 75.0, "plains_morning"],
-	"piazza_alto": [Vector3(-284, 34, 118), Vector3(-300, 0, 78), 55.0, "plains_morning"],
-	"cortile": [Vector3(-324.5, 1.7, 80.5), Vector3(-344, 3.2, 72), 78.0, "plains_noon"],
+	"borgo": [Vector3(-358.75, 7, -329.25), Vector3(-418.98, 4, -362.83), 62.0, "plains_morning"],
+	"borgo_scala":
+	[Vector3(-372.36, 1.9, -339.74), Vector3(-407.15, 6.5, -352.02), 80.0, "plains_morning"],
+	"borgo_alto":
+	[Vector3(-356.02, 30, -323.55), Vector3(-414.82, 2, -358.52), 58.0, "plains_morning"],
+	"borgo_corte":
+	[Vector3(-392.7, 1.8, -345.12), Vector3(-411.84, 6, -366.95), 80.0, "plains_morning"],
+	"borgo_arnie":
+	[Vector3(-401.79, 1.8, -355.11), Vector3(-382.17, 0, -365.02), 75.0, "plains_morning"],
+	"piazza": [Vector3(-303.5, 1.8, 82.2), Vector3(-298, 3.4, 68), 85.0, "plains_morning"],
+	"piazza_alto": [Vector3(-286, 30, 108), Vector3(-302, 0, 75), 55.0, "plains_morning"],
+	"cortile": [Vector3(-323.6, 1.7, 78.4), Vector3(-344, 3.2, 72.5), 78.0, "plains_noon"],
 	"cortile_alto": [Vector3(-316, 30, 104), Vector3(-341, 0, 73), 55.0, "plains_noon"],
 	"vicolo_est": [Vector3(-257, 1.7, 103), Vector3(-276, 3.0, 86), 65.0, "plains_morning"],
 	"aia": [Vector3(-49, 1.7, 334), Vector3(-60, 2.8, 298), 70.0, "plains_morning"],
 	"aia_alto": [Vector3(-44, 36, 350), Vector3(-60, 0, 298), 58.0, "plains_morning"],
 	"porta": [Vector3(-206, 1.8, 188), Vector3(-221, 5, 162), 65.0, "plains_morning"],
 	"ovest": [Vector3(-374, 1.8, 69), Vector3(-352, 3.4, 69.5), 78.0, "plains_noon"],
-	"borgo": [Vector3(-355, 1.8, -290), Vector3(-414, 6, -362), 42.0, "plains_morning"],
-	"borgo_scala": [Vector3(-384.5, 1.8, -345), Vector3(-415, 5, -364), 78.0, "plains_morning"],
-	"borgo_alto": [Vector3(-362, 34, -300), Vector3(-420, 0, -368), 55.0, "plains_morning"],
 	"panorama": [Vector3(140, 70, 420), Vector3(-160, 0, 120), 60.0, "plains_morning"],
 }
 
@@ -56,12 +62,6 @@ func _ready() -> void:
 	world.show_poi_labels = false
 	add_child(world)
 	print("built in %d ms" % (Time.get_ticks_msec() - started))
-	for marker in get_tree().get_nodes_in_group("poi"):
-		(marker.get_node("Pillar") as Node3D).hide()
-	for box in get_tree().get_nodes_in_group("creature_placeholder"):
-		(box as Node3D).hide()
-	for ring in world.find_children("ArenaRing*", "MeshInstance3D", true, false):
-		(ring as Node3D).hide()
 	await get_tree().process_frame
 	# The comfort preset screen opens on a first launch: it pauses the game and covers the view.
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
@@ -75,17 +75,17 @@ func _ready() -> void:
 		camera.look_at(_above(world, view[1]))
 		for i in 4:
 			await get_tree().process_frame
+		for ring in world.grass:
+			ring.finish()
+		await get_tree().process_frame
 		var draws := RenderingServer.get_rendering_info(
 			RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
 		)
 		var tris := RenderingServer.get_rendering_info(
 			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
 		)
-		if world.grass != null:
-			var near := 0
-			for holder: MultiMeshInstance3D in world.grass.get_children():
-				near += holder.multimesh.visible_instance_count
-			print("grass cells %d, tufts %d" % [world.grass.cell_count(), near])
+		for ring in world.grass:
+			print("%s: %d cells, %d patches" % [ring.name, ring.cell_count(), ring.patch_count()])
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
 		print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
 	get_tree().quit()

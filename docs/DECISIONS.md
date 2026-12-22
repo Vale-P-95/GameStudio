@@ -58,6 +58,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-025 | 20/12/2026 | Nomi dei primi tre Passage: *Bellow* (hodag), *River grip* (kappa), *Marsh breath* (Tarantasio) | meccaniche §10 | Approvata |
 | D-037 | 20/12/2026 | Il Bestiario si arricchisce in più modi, non solo deducendo: osservazione, deduzione dagli appunti e anche la battaglia. Accettata l'idea di una riga che si scrive collegando appunti, come una via tra più | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-01, I-34, I-35 | Approvata |
 | D-038 | 20/12/2026 | Le creature mostrano un'ecologia osservabile (predatori, prede, territori), a costo solo di regole d'IA | messaggio di Valerio, [IDEAS.md](IDEAS.md) I-08 | Approvata |
+| D-057 | 22/12/2026 | Inventario senza peso; albero delle abilità a quattro rami senza livelli né esperienza (si aggiunge agli assi di crescita di D-022); collezionabili in sette famiglie, fino a 57 per terra, numeri da confermare dopo il playtest di Stillmere | [piano](../design/mechanics/piano-inventario-abilita-collezionabili.md), scelta di Valerio sulla scheda di decisione | Approvata |
 
 ### Livelli
 
@@ -111,6 +112,7 @@ Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte
 | P-07 | Macrotrama: tre alternative senza Cancelleria (A Il Divoratore, B Due libri, C La cucitura). Valerio ha rifiutato il ruolo della Cancelleria il 21/12/2026 e ha chiesto di ripensarlo da zero o toglierlo. Consiglio della sessione trama: A con il finale di C | Sessione trama | [macrotrame-alternative.md](../design/narrative/macrotrame-alternative.md) |
 | P-08 | Oggetti rapidi e Sweep: sette domande sulle regole che il documento lascia aperte (laccio sulle creature grandi, febbre, scelta delle munizioni, freddo, numeri di bende e fumo). Il codice usa intanto la lettura più prudente | Sessione armi e oggetti | armi-oggetti-valuta.md §11, "Domande aperte dal codice" |
 | P-09 | Ambienti su più livelli: tre quote per terra, dislivelli, scalinate e ponti, pilota su Stillmere | Level design | [piano-verticalita.md](../design/levels/piano-verticalita.md) |
+| P-10 | Menu, scritte e dialoghi: stile "quaderno e fogli sciolti", caratteri OFL, spazi per i testi degli NPC, elenco degli elementi e fasi | Sessione interfaccia | [piano-interfaccia.md](../design/ui-ux/piano-interfaccia.md) |
 
 ## Conflitti noti
 
