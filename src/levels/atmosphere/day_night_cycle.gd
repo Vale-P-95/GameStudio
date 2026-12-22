@@ -107,6 +107,12 @@ static func night_amount(hour: float) -> float:
 	return 1.0 - smoothstep(5.0, 6.8, h) + smoothstep(18.6, 20.4, h)
 
 
+## Shafts of light need a high sun: none at night, faint around sunrise and sunset.
+static func shaft_strength(hour: float) -> float:
+	var height := sin(PI * (fposmod(hour, 24.0) - 6.0) / 12.0)
+	return smoothstep(0.1, 0.8, height)
+
+
 ## Values at an hour, blended between the two keys around it (the list wraps at midnight).
 ## Keys are sorted by "hour"; strings starting with # are colours.
 static func sample(keys: Array, hour: float) -> Dictionary:
@@ -202,7 +208,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
 func _apply_effects(values: Dictionary, night: float) -> void:
 	if _shafts != null:
-		_shafts.set_shader_parameter("intensity", 0.16 * (1.0 - night))
+		_shafts.set_shader_parameter("intensity", 0.16 * shaft_strength(time_of_day))
 	if _mist != null:
 		var fog: Color = values["fog_color"]
 		_mist.set_shader_parameter("mist_color", fog.lightened(0.12))
