@@ -293,3 +293,11 @@ Suggerimenti a schermo per fionda, palline della fionda e Passo: una riga, una v
 ![Menu](../../production/qa/evidence/menu/menu.jpg)
 
 ![Suggerimento](../../production/qa/evidence/menu/suggerimento.jpg)
+
+## 15. HUD in pergamena (22/12)
+
+Barra di vita, suggerimenti, richieste di azione, note a margine, «Parla» e scritte delle porte stanno su strisce di carta strappata (`PromptSlip`, `src/ui/kit/prompt_slip.gd`); la mappa tonda usa la stessa carta. In basso al centro richiesta di azione, formula e suggerimento stanno in un'unica colonna, così non si coprono; la scritta delle porte sta sopra. Le scritte sui luoghi (`Station`) sono a schermo, non più nel mondo.
+
+![Stillmere](../../production/qa/evidence/menu/pergamena-stillmere.jpg)
+
+![Pianure](../../production/qa/evidence/menu/pergamena-pianure.jpg)
