@@ -8,6 +8,7 @@
  },
  "day_cycle": {
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte con alba e tramonto (D-056). Ore dei preset della bibbia visiva; il tempo atmosferico (overcast, tarantasio) ferma l'orologio",
+  "showers": {"chance": 0.45, "hours": 2.5, "peak": 0.85},
   "keys": [
    {"hour": 0.0,  "preset": "night", "ambient_energy": 1.15, "sky_top": "#18213F", "sky_horizon": "#3A4670", "cloud_coverage": 0.3},
    {"hour": 4.8,  "preset": "night", "ambient_energy": 1.15, "sky_top": "#222B4E", "sky_horizon": "#56577E", "cloud_coverage": 0.35},

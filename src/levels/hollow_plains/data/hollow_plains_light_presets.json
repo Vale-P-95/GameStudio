@@ -17,6 +17,7 @@
     0.9,
     0.8
   ],
+  "showers": {"chance": 0.3, "hours": 2.0, "peak": 0.8},
   "keys": [
     {
       "hour": 0.0,
