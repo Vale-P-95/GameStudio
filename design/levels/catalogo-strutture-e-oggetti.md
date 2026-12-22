@@ -47,6 +47,39 @@ Regole di montaggio, controllate dallo script che assembla:
 | The Floe | tondi e semiinterrati, paraventi | osso, pelli, legno scarso, neve |
 | Scrivenhold | simmetrici, allineati, file di finestre come righe | pietra grigia, blu inchiostro, ceralacca |
 
+### 1.1 Sagome delle case (richiesta di Valerio: forme diverse davvero)
+
+Una sagoma cambia **pianta e sezione**, non solo tetto e materiali: si deve riconoscere come forma nera a 50 m. Le ricette del §1 si applicano dentro ogni sagoma. Un villaggio usa almeno 5 sagome.
+
+| Id | Sagoma | Come si riconosce | Terre |
+| --- | --- | --- | --- |
+| F1 | Tonda | pianta circolare, tetto a cono, comignolo al centro | Hollow Plains, Floe |
+| F2 | Torre stretta | tre piani su pochi metri, scala esterna | Stillmere, Scrivenhold |
+| F3 | A corte | tre ali attorno a un cortile con portone | Hollow Plains, Scrivenhold |
+| F4 | Sbalzata | piano alto più largo del piano terra, su mensole | Scrivenhold, Eight Vales |
+| F5 | Semiinterrata | tetto di zolle che scende fino a terra, ingresso scavato | Hollow Plains, Floe |
+| F6 | Addossata | una parete è la roccia o il pendio, tetto a una falda | Eight Vales, Cedar Deep |
+| F7 | A campana | tetto curvo e altissimo, muri bassi | Stillmere, Cedar Deep |
+| F8 | Carena rovesciata | tetto ricavato da uno scafo | The Narrows, Stillmere |
+| F9 | Gemella | due corpi uniti da un passaggio coperto in alto | Eight Vales, The Narrows |
+| F10 | A ballatoio | portico sotto e galleria di legno tutto intorno | Cedar Deep, Eight Vales |
+| F11 | Ottagonale | otto lati, lucernario a lanterna | Eight Vales, Scrivenhold |
+| F12 | Lunga a gradini | corpo che segue il pendio, tre tetti sfalsati | Cedar Deep, Hollow Plains |
+
+### 1.2 Colori per terra
+
+Partono dalle palette di [art-direction.md](../art/art-direction.md) §3; le tinte nuove sono proposte, da confermare sui concept. In un villaggio si vedono almeno 3 tinte di muro, 2 di tetto e 2 di porte e imposte. Muri e tetti a saturazione media; il colore pieno va a porte, imposte, tende e panni. Mai bianco taglio né nero censura; l'oro `#D9A441` resta riservato alle cose interagibili.
+
+| Terra | Muri | Tetti | Porte, imposte, tende |
+| --- | --- | --- | --- |
+| Stillmere | `#A7B8B4` `#C9B89A` `#8A7A62` | `#C9A961` `#6E7A4E` | `#4F6B73` `#8E4B32` `#7E8F5A` |
+| Cedar Deep | `#7A3E2A` `#A8794F` `#6B6A60` | `#1F3A2E` `#5A3A28` | `#C27B3A` `#3E6A55` `#E8C468` (solo tessuti) |
+| Hollow Plains | `#E7D9B8` `#C98F5A` `#9C8B72` | `#D8B35A` `#7D7A45` `#B5683A` | `#4E7C8A` `#9B4A2F` `#6F7F4A` |
+| Eight Vales | `#D9CDB4` `#6C7FA3` `#A65A45` | `#4A5568` `#4E9A7A` | `#C8452F` `#2F6E62` `#C79A4B` |
+| The Narrows | riva A `#A9D6CF` `#5E93A0`; riva B `#E9B79A` `#C9765A` | `#8C7B65` `#3F5E66` | `#E2724A` `#2F7F86` `#C9D6E8` |
+| The Floe | `#EFEFE6` (osso, con ombre azzurre) `#9FC3D3` | `#5C4A3D` `#BFE1EE` | `#1D3552` `#B0603F` `#6FE3B3` |
+| Scrivenhold | `#8E8C86` `#C2B8A3` `#5B6B7A` | `#1E2A44` `#4A4A52` | `#8C2F2F` `#F0A93C` (luci) |
+
 ## 2. Kit comuni a tutte le terre
 
 | Id | Kit | Varianti | Pri. | Stato |
@@ -62,6 +95,42 @@ Regole di montaggio, controllate dallo script che assembla:
 | C09 | **Vita quotidiana**: casse, barili, sacchi, ceste, vasi, panche, tavoli, sgabelli, letti, scaffali, focolare, lanterne | 3 per oggetto | P0 | ◐ vasi, ceste, panca, legnaia |
 | C10 | **Lavoro**: carri, carretti, aratri, attrezzi, incudine, telaio, ceppo con ascia, pozzo | integro, rotto | P1 | ◐ carro e pozzo ✓ |
 | C11 | **Interni**: pavimento, parete, soffitto, scala, porta, camino | per le case in cui si entra | P1 | ○ |
+
+## 2.1 Botteghe e strutture non abitative
+
+Ogni bottega si riconosce da un elemento di sagoma e da un'insegna a oggetto (mai parole leggibili). Ha almeno 2 varianti per terra in cui compare.
+
+| Id | Struttura | Si riconosce da | Pri. |
+| --- | --- | --- | --- |
+| B01 | Forno | cupola di mattoni esterna, pale, fumo | P0 |
+| B02 | Fucina | tettoia aperta, cappa alta, incudine, ruota per affilare | P0 |
+| B03 | Falegname | cavalletti, assi appoggiate, sega a telaio | P0 |
+| B04 | Tintore e tessitore | tini e panni colorati stesi in alto | P0 |
+| B05 | Vasaio | fornace a cono, file di vasi a essiccare | P1 |
+| B06 | Erborista | mazzi appesi, orto recintato, finestra a banco | P1 |
+| B07 | Locanda e taverna | due piani, insegna a botte, stalla a fianco, tavoli fuori | P0 |
+| B08 | Bancarelle e mercato coperto | tende a righe, pilastri, ceste | P0 |
+| B09 | Maniscalco e stalle | portone largo, fieno, abbeveratoio | P1 |
+| B10 | Conciatore e cordaio | telai con pelli, lunga corsia di corde | P2 |
+| B11 | Bottaio e birraio | pile di botti, camino largo | P1 |
+| B12 | Affumicatoio e pescivendolo | torretta a lamelle, rastrelliere di pesce | P1 |
+| B13 | Cantiere navale | scafo sull'invaso, argano | P1 |
+| B14 | Cartaio e copista | fogli appesi, torchio (Stillmere, Scrivenhold) | P1 |
+| B15 | Lavatoio | vasche di pietra sotto un tetto | P1 |
+| B16 | Granaio rialzato e ghiacciaia | su funghi di pietra; cupola interrata | P1 |
+| B17 | Torre campanaria o d'allarme | alta e sottile, campana visibile | P1 |
+| B18 | Piccionaia, apiario, pollaio | piccole sagome per riempire i cortili | P2 |
+| B19 | Camposanto e cappella del ricordo | muretto, lapidi, albero solo | P2 |
+
+| Terra | Botteghe e strutture |
+| --- | --- |
+| Stillmere | B01, B04, B07, B08, B12, B13, B14, B15 |
+| Cedar Deep | B02, B03, B06, B09, B11, B16 |
+| Hollow Plains | B01, B02, B05, B07, B09, B15, B16, B18, B19 |
+| Eight Vales | B01, B04, B06, B08, B11, B17 |
+| The Narrows | B08, B10, B12, B13, B17 |
+| The Floe | B10, B12, B16 |
+| Scrivenhold | B01, B02, B05, B07, B08, B11, B14, B17 |
 
 ## 3. Montagne, rocce e acqua
 
@@ -180,7 +249,7 @@ Gli alberi monumentali unici restano forme organiche: seguono la regola delle cr
 | Fase | Cosa | Si considera finita quando |
 | --- | --- | --- |
 | 1. Fondamenta | C01, C02, assemblatore a ricette, casa alleggerita | 8 case diverse in una scena Godot, misurate sul PC |
-| 2. Hollow Plains | H01-H04, C09, C10, M03 | il Villaggio Vuoto e quello Abitato non hanno due case uguali vicine |
+| 2. Hollow Plains | H01-H04 in sagome F1, F3, F5, F12, botteghe P0, C09, C10, M03 | il Villaggio Vuoto e quello Abitato non hanno due case uguali vicine |
 | 3. Stillmere | S01-S05, C04, C05, C08 | The Landing dello slice è completo |
 | 4. Montagne e rocce | M01-M05, V-A | prova su Cedar Deep ed Eight Vales |
 | 5. Cedar Deep ed Eight Vales | F e V | per terra, con confronto col concept |
