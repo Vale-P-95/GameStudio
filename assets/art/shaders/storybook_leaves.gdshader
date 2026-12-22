@@ -35,10 +35,13 @@ uniform float through_strength : hint_range(0.0, 2.0) = 0.55;
 
 varying float v_open;
 varying float v_tone;
+varying flat vec3 v_tint;
 
 void vertex() {
 	v_open = COLOR.g;
 	v_tone = COLOR.b;
+	// A far block joins trees of several tints: theirs travels with each instance.
+	v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
@@ -60,7 +63,7 @@ void fragment() {
 	ALPHA_ANTIALIASING_EDGE = 0.3;
 	ALPHA_TEXTURE_COORDINATE = texel;
 
-	vec3 paint = tex.rgb * leaf_tint;
+	vec3 paint = tex.rgb * v_tint;
 	paint *= 1.0 + (v_tone - 0.5) * tone_variation;
 	// Some sprays lean to gold, some to green.
 	paint *= mix(vec3(1.06, 1.0, 0.86), vec3(0.94, 1.02, 1.04), fract(v_tone * 7.0));
