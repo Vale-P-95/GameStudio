@@ -1,0 +1,74 @@
+## Modules that give Stillmere its height levels (bridge, stairs, retaining walls, walkway),
+## placed from the JSON written by design/levels/stillmere/gen_layout.py.
+class_name StillmereLevels
+extends RefCounted
+
+const DIR := "res://assets/art/3d/environments/stillmere/"
+## Distance in metres at which each level of detail takes over.
+const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
+
+
+## Builds the pieces under `world`; does nothing when the file is missing.
+static func build(world: StillmereWorld, path: String) -> void:
+	if not FileAccess.file_exists(path):
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var root := Node3D.new()
+	root.name = "Levels"
+	world.add_child(root)
+	for entry: Dictionary in data["pieces"]:
+		root.add_child(_build_piece(entry))
+
+
+static func _build_piece(entry: Dictionary) -> StaticBody3D:
+	var piece := String(entry["piece"])
+	var body := StaticBody3D.new()
+	body.name = piece
+	body.collision_layer = StillmereWorld.LAYER_WORLD
+	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
+	body.rotation_degrees.y = float(entry["yaw"])
+	var scale := Vector3(1.0, float(entry["sy"]), 1.0)
+	for level in LOD_RANGES.size():
+		var suffix := "" if level == 0 else "_LOD%d" % level
+		var model := _instance(piece, suffix)
+		if model == null:
+			continue
+		model.scale = scale
+		# Lifts the look without moving the collision (stone treads over their ramp).
+		model.position.y = float(entry["lift"])
+		for node in model.find_children("*", "MeshInstance3D", true, false):
+			var mesh := node as MeshInstance3D
+			mesh.visibility_range_begin = LOD_RANGES[level]
+			if level + 1 < LOD_RANGES.size():
+				mesh.visibility_range_end = LOD_RANGES[level + 1]
+		body.add_child(model)
+	var solid := _instance(piece, "_collision") if bool(entry["solid"]) else null
+	if solid != null:
+		# The "-colonly" suffix makes the importer turn the mesh into a ready collision shape.
+		for node in solid.find_children("*", "CollisionShape3D", true, false):
+			var shape := CollisionShape3D.new()
+			shape.shape = (node as CollisionShape3D).shape
+			shape.transform = (
+				Transform3D(Basis.from_scale(scale), Vector3.ZERO) * _local_to(node, solid)
+			)
+			body.add_child(shape)
+		solid.free()
+	return body
+
+
+static func _instance(piece: String, suffix: String) -> Node3D:
+	var path := "%s%s/%s%s.glb" % [DIR, piece, piece, suffix]
+	if not ResourceLoader.exists(path):
+		push_warning("StillmereLevels: missing %s" % path)
+		return null
+	return (load(path) as PackedScene).instantiate()
+
+
+## Transform of `node` relative to `root`, without needing the scene tree.
+static func _local_to(node: Node3D, root: Node3D) -> Transform3D:
+	var out := node.transform
+	var parent := node.get_parent()
+	while parent != root and parent is Node3D:
+		out = (parent as Node3D).transform * out
+		parent = parent.get_parent()
+	return out
