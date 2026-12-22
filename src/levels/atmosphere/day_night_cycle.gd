@@ -15,7 +15,12 @@ signal hour_changed(hour: int)
 @export var update_interval := 0.2
 ## Filmic exposure and white point of the land. The default white of 1.0 burnt Wren's skin
 ## in the morning light; these keep it (measured with the character thread).
-@export var tonemap_exposure := 0.75
+## Exposure follows the sun: lower at noon, opened up at dawn, dusk and night so that the
+## land stays readable (at a fixed 0.75 the lake and the forest floor were lost).
+@export var exposure_high_sun := 0.9
+@export var exposure_low_sun := 1.3
+## Extra ambient fill when the sun is low (the forest floor went black).
+@export var low_sun_fill := 1.25
 @export var tonemap_white := 4.0
 ## Height of the noon sun (degrees).
 @export var noon_elevation := 62.0
@@ -78,9 +83,12 @@ func apply() -> void:
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
 	sun.basis = Basis.looking_at(-(light["to_light"] as Vector3), Vector3.UP)
+	env.tonemap_exposure = lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = values["ambient_color"]
-	env.ambient_light_energy = float(values["ambient_energy"])
+	env.ambient_light_energy = (
+		float(values["ambient_energy"]) * lerpf(low_sun_fill, 1.0, shaft_strength(time_of_day))
+	)
 	env.fog_light_color = values["fog_color"]
 	env.fog_density = float(values["fog_density"])
 	_apply_sky(env, values, night)
@@ -168,7 +176,6 @@ func _load() -> bool:
 	_hours = cycle.get("preset_hours", {})
 	_shadows(_world.get("sun"))
 	var env: Environment = _world.get("environment")
-	env.tonemap_exposure = tonemap_exposure
 	env.tonemap_white = tonemap_white
 	_probes = _world.find_children("*", "ReflectionProbe", true, false)
 	_shafts = _material_under("LightShafts")

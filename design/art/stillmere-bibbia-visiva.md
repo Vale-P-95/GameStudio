@@ -144,7 +144,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Vento:** uno solo per terra (`wind_field`), con direzione fissa e forza che respira: piega canne, erba, chiome e i loro contorni, scorre sull'acqua.
 - **Acqua:** tre onde (22, 14 e 8 m, al massimo 10 cm) su una griglia che segue la camera; le barche le cavalcano; `Buoyancy` per i corpi liberi (spinta di Archimede).
 - **Ombre:** quattro cascate fuse fra loro, fino a 190 m.
-- **Tonemap nel livello:** Filmic, esposizione 0,75 e bianco 4,0 (con il bianco a 1,0 la pelle di Wren si bruciava al mattino).
+- **Tonemap nel livello:** Filmic, bianco 4,0 (con il bianco a 1,0 la pelle di Wren si bruciava al mattino); esposizione 0,9 col sole alto e fino a 1,3 ad alba, tramonto e notte, con il 25% di luce ambiente in più a sole basso.
 
 ## 8. Inchiostro e segnali (VFX)
 
