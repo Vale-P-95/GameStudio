@@ -8,6 +8,8 @@
 shader_type spatial;
 render_mode cull_disabled;
 
+#include "res://assets/art/shaders/wind.gdshaderinc"
+
 group_uniforms surface;
 uniform vec3 base_color : source_color = vec3(0.24, 0.36, 0.2);
 uniform vec3 tip_color : source_color = vec3(0.62, 0.72, 0.38);
@@ -16,7 +18,7 @@ uniform float pigment_scale : hint_range(0.1, 8.0) = 1.6;
 
 group_uniforms wind;
 // Horizontal direction the wind blows toward (world XZ, normalised in the shader).
-uniform vec2 wind_direction = vec2(1.0, 0.35);
+uniform vec2 wind_direction = vec2(1.0, 0.35); // unused: see wind.gdshaderinc
 // Maximum displacement at full weight (m).
 uniform float wind_strength : hint_range(0.0, 2.0) = 0.18;
 // Base sway frequency (rad/s).
@@ -84,7 +86,8 @@ void vertex() {
 
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 origin = MODEL_MATRIX[3].xyz;
-	vec2 dir = normalize(wind_direction + vec2(0.0001));
+	// The shared wind (WindField) steers and scales every swaying surface.
+	vec2 dir = normalize(wind_field.xy + vec2(0.0001));
 
 	// Gusts: noise sampled in world space, scrolling along the wind.
 	float gust = noise2((origin.xz - dir * TIME * gust_speed) / gust_scale);
@@ -93,7 +96,7 @@ void vertex() {
 	float phase = dot(origin.xz, vec2(0.37, 0.61)) + hash12(floor(origin.xz * 3.0)) * 6.283;
 	float sway = sin(TIME * wind_speed + phase) * 0.6 + sin(TIME * wind_speed * 2.3 + phase * 1.7) * 0.25;
 
-	float push = wind_strength * (0.35 + sway * 0.5 + gust * gust_strength);
+	float push = wind_strength * wind_field.z * (0.35 + sway * 0.5 + gust * gust_strength);
 	vec3 offset = vec3(dir.x, 0.0, dir.y) * push * w;
 	// Flutter: per-vertex, so leaves on one crown do not move as a block.
 	float fl = sin(TIME * flutter_speed + dot(world, vec3(4.1, 3.3, 5.7)));

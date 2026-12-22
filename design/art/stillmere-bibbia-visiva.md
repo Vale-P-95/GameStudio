@@ -138,6 +138,13 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Cedar Deep:** raggi di luce dorati `#E8C468` (coni additivi inclinati lungo il sole, 2 per POI) e nebbia a terra (2 carte per POI). Nessun cielo da curare: si vede poco.
 - **Costo misurato sulla GTX 1660 Super** (21/12/2026, Forward+, 1920×1061 in finestra, vsync spento, `tools/godot/atmosphere_bench.tscn`): differenza di tempo GPU fra atmosfera accesa e spenta. Lago verso il villaggio 1,01 ms (8,12 contro 7,11), cielo sul lago 0,33, guado al tramonto 0,09, raggi a Cedar Deep 0,70, Cedar Deep a mezzogiorno 0,17. Tutte le viste restano fra 6,9 e 8,1 ms, contro i 16,6 ms dei 60 fps. Il costo più alto viene dalla sonda riflessi e dalla nebbia sul lago. Prova: `production/qa/evidence/atmosphere/` (render software in Compatibility, non rappresentativo del Forward+).
 
+**Giorno, notte, vento e acqua (D-055, 22/12/2026).** Nodi `WindField`, `WaterMotion` e `DayNightCycle` in `src/levels/atmosphere/`, figli della scena di ogni terra.
+
+- **Ciclo:** il blocco `day_cycle` del file dei preset fissa le ore chiave (alba 6:12, mezzogiorno 12:30, tramonto 18:00, notte 22:30) e sfuma fra i preset della sezione 3. Il sole va da est a ovest passando a sud, di notte la stessa luce è la luna; cielo con stelle.
+- **Vento:** uno solo per terra (`wind_field`), con direzione fissa e forza che respira: piega canne, erba, chiome e i loro contorni, scorre sull'acqua.
+- **Acqua:** tre onde (22, 14 e 8 m, al massimo 10 cm) su una griglia che segue la camera; le barche le cavalcano; `Buoyancy` per i corpi liberi (spinta di Archimede).
+- **Ombre:** quattro cascate fuse fra loro, fino a 190 m.
+
 ## 8. Inchiostro e segnali (VFX)
 
 - **Inchiostro vivo:** nero `#14110F` con bordo caldo e piccole gocce, colata lenta; sorgenti d'inchiostro (D-042): pozze lucide ferme con un anello d'oro sottile.

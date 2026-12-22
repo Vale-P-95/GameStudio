@@ -26,6 +26,9 @@ uniform vec2 cloud_wind = vec2(0.006, 0.002);
 // How many painted tones the clouds use (3 = light, middle, shadow).
 uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
+// 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
+uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float star_density : hint_range(0.0, 0.1) = 0.018;
 
 float cloud_density(vec2 uv, float t) {
 	float a = texture(cloud_noise, uv + cloud_wind * t).r;
@@ -35,11 +38,31 @@ float cloud_density(vec2 uv, float t) {
 	return smoothstep(edge - cloud_softness, edge + cloud_softness, n);
 }
 
+// One painted star per cell of the sky dome, a few of them brighter and twinkling.
+vec3 stars(vec3 dir, float t) {
+	vec2 cell = dir.xz / (dir.y + 0.35) * 90.0;
+	vec2 id = floor(cell);
+	float pick = fract(sin(dot(id, vec2(127.1, 311.7))) * 43758.5453);
+	if (pick > star_density) {
+		return vec3(0.0);
+	}
+	vec2 centre = vec2(fract(pick * 317.0), fract(pick * 911.0)) * 0.6 + 0.2;
+	float d = length(fract(cell) - centre);
+	float twinkle = 0.75 + 0.25 * sin(t * 2.0 + pick * 900.0);
+	float glow = smoothstep(0.14, 0.0, d) * twinkle;
+	return mix(vec3(0.75, 0.82, 1.0), vec3(1.0, 0.93, 0.75), fract(pick * 53.0)) * glow;
+}
+
 void sky() {
 	vec3 dir = EYEDIR;
 	float up = clamp(dir.y, 0.0, 1.0);
 	vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
 	col = mix(col, ground_color, smoothstep(0.0, -0.08, dir.y));
+
+	if (dir.y > 0.0 && night_amount > 0.0) {
+		float star_time = AT_CUBEMAP_PASS ? 0.0 : TIME;
+		col += stars(dir, star_time) * night_amount * smoothstep(0.02, 0.2, dir.y);
+	}
 
 	vec3 sun_dir = LIGHT0_DIRECTION;
 	float sun_dot = max(dot(dir, sun_dir), 0.0);
@@ -47,7 +70,9 @@ void sky() {
 	if (LIGHT0_ENABLED) {
 		col += sun_glow_color * halo;
 		float disc = smoothstep(1.0 - sun_disc_size, 1.0 - sun_disc_size * 0.6, sun_dot);
-		col = mix(col, sun_glow_color * 1.4, disc * (1.0 - cloud_coverage * 0.8));
+		// By night the same light is the moon: a paler, sharper disc.
+		vec3 disc_color = mix(sun_glow_color * 1.4, vec3(0.93, 0.95, 1.0), night_amount);
+		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.8));
 	}
 
 	if (dir.y > 0.0) {
