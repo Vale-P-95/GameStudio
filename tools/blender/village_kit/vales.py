@@ -379,7 +379,7 @@ def mountain_irises(R):
         with tint(mb, '#6F8F48'): log(mb, R, (p.x*.8, p.y*.8, 0), p, .010, .008, wob=.02, seg=1, ends=(0, 0)) if C.lod < 2 else None
         for k in range(L3(6, 6, 3)):
             t = 2*math.pi*k/L3(6, 6, 3); u_ = Vector((math.cos(t), math.sin(t), 0)); w_ = Vector((-u_.y, u_.x, 0)); up_ = k % 2; L_ = .105; dz = .11 if up_ else -.07
-            with tint(mb, '#8C6CC4' if up_ else '#6A48A8'): mb.add([p, p+u_*L_*.55+w_*.05+Vector((0, 0, dz*.5+.03)), p+u_*L_*(.6 if up_ else 1.15)+Vector((0, 0, dz)), p+u_*L_*.55-w_*.05+Vector((0, 0, dz*.5+.03)), p+u_*L_*.45+Vector((0, 0, dz*.4-.04))], [(0, 1, 2, 3), (1, 0, 4), (2, 1, 4), (3, 2, 4), (0, 3, 4)], [uv(PLASTER, .5, .5)]*5, [.75, 1.05, 1.2, 1.05, .8], smooth=False)
+            with tint(mb, '#8C6CC4' if up_ else '#6A48A8'): mb.add([p, p+u_*L_*.55+w_*.05+Vector((0, 0, dz*.5+.03)), p+u_*L_*(.6 if up_ else 1.15)+Vector((0, 0, dz)), p+u_*L_*.55-w_*.05+Vector((0, 0, dz*.5+.03)), p+u_*L_*.45+Vector((0, 0, dz*.4-.04))], [(0, 1, 2, 3), (1, 0, 4), (2, 1, 4), (3, 2, 4), (0, 3, 4)], [uv(PLASTER, .5, .5)]*5, [.75, 1.05, 1.2, 1.05, .8], mat=2, smooth=False)
         with tint(mb, '#E8C04A'): boulder(mb, R, (p.x, p.y, p.z+.01), (.03, .03, .03), .02) if C.lod == 0 else None
     return mb, []
 def in_stone(fn, a=('#D6CCB6', '#C2BAA6', '#E2D9C2')):
