@@ -453,3 +453,27 @@ In `../../eight_vales/`, script `bamboo.py`, concept `04-eight-vales-bambu.jpg`.
 **Terza superficie.** I pezzi con foglie o petali hanno, dopo erba e kit, una superficie `M_HP_HouseLeaf`: doppia faccia, colori ai vertici, niente contorno seppia (il `next_pass` va solo sulla superficie 1, altrimenti le foglie diventano marroni). Ora ce l'ha anche `mountain_irises`, che aveva i petali scuri.
 
 **Per montarla.** Rupi in fila a passo 6 m, col terreno del livello che finisce 1 m dietro il ciglio. Lungo l'acqua `mountain_pool_shore`, dietro `mountain_wild_bank` e massi, sul suolo nudo `mountain_undergrowth_*`: senza questi tre la gola sembra vuota. Le chiome sono pesanti: LOD1 da circa 20 m e LOD2 da 45. Lo sfondo della prova usa `floe_mountain_*`. Sottobosco, rive e acqua non hanno collisione.
+
+## Santuario fra gli ontani (Stillmere)
+
+In `../../stillmere/`, script `shrine.py`, concept `03-stillmere-ontani.jpg`.
+
+| Pezzo | Cos'è | Ingombro (m) | Triangoli LOD0 / 1 / 2 | Quote |
+|---|---|---|---|---|
+| `marsh_rib_arch` | costola di gigante: due zanne d'osso scheggiate, si passa in mezzo | 9,0 x 3,2 x 7,8 | 23.323 / 4.041 / 1.114 | piedi a x = ±2,75, luce 7 m |
+| `marsh_shrine_altar` | lastra su due ceppi di pietra, nastri votivi, lanterna, ciotole | 3,7 x 2,9 x 1,7 | 6.235 / 1.963 / 728 | piano a 1,12 |
+| `marsh_shrine_aedicule` | edicola a capanna con candele e figurina | 3,2 x 2,2 x 2,6 | 13.017 / 4.942 / 1.994 | fronte +Z |
+| `marsh_stone_bridge_6` | ponticello ad arco, campata 6 m lungo X, piano largo 2,4 | 7,7 x 5,2 x 1,4 | 29.530 / 7.896 / 2.332 | capi a 0, colmo a 0,9, spalle a -1,4 |
+| `marsh_moss_steps` | gradini diseguali e muschiati, 3,8 m verso -Z in Godot, larghi 2,6 | 5,4 x 4,5 x 2,2 | 47.054 / 5.103 / 1.338 | da 0 a 2,0 |
+| `marsh_alder_a` | ontano contorto su radici a trampolo, alto 10,8 | 7,9 x 7,0 x 10,8 | 17.852 / 4.117 / 1.160 | 0 = pelo dell'acqua, radici a -0,9 |
+| `marsh_alder_b` | come sopra, doppia curva, alto 9,5 | 7,0 x 7,1 x 9,5 | 16.839 / 3.560 / 1.023 | come sopra |
+| `marsh_stump_step` | ceppo da guado | 1,5 x 1,5 x 0,4 | 4.023 / 610 / 188 | piano a 0,32 |
+| `marsh_lily_pads` | tappeto di ninfee con tre fiori | 3,3 x 2,8 x 0,1 | 1.947 / 1.051 / 685 | 0 = pelo dell'acqua, senza collisione |
+| `marsh_boardwalk_4` | passerella di assi con pali legati, 4 m lungo X, larga 1,8 | 4,8 x 3,6 x 0,9 | 6.141 / 1.299 / 329 | piano a 0,40 |
+| `marsh_boardwalk_curve_l` | parte da (-2, 0) verso +X e gira di 30 gradi verso il fondo; esce a x = 1,82, z = -1,02 in Godot | 4,9 x 4,0 x 1,0 | 6.536 / 1.199 / 339 | piano a 0,40 |
+| `marsh_boardwalk_curve_r` | specchiata, verso il fronte; esce a x = 1,82, z = +1,02 | 5,1 x 3,8 x 0,9 | 6.375 / 1.247 / 334 | piano a 0,40 |
+
+- Due rampe di `marsh_moss_steps` con `mountain_path_landing` fra l'una e l'altra portano a un ripiano a 4 m. I fianchi del colle si vestono con `mountain_gorge_rock_*` e `mountain_undergrowth_*`.
+- Il muschio (`moss`) e i nastri stanno nella terza superficie (`M_HP_HouseLeaf`): niente contorno, colori dei vertici.
+- `marsh_moss_steps` è pesante da vicino: LOD1 da circa 15 m. I tempi non sono stati misurati sulla GTX 1660 Super.
+- Collisioni: ponticello, gradini e passerelle si percorrono; altare, edicola, zanne, tronchi, ceppi e parapetti fermano il giocatore. Fra le radici più esterne degli ontani si passa.
