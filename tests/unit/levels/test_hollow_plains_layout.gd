@@ -9,6 +9,11 @@ const DRESSING := DATA + "hollow_plains_dressing.json"
 const MAX_POI_DISTANCE := 120.0
 ## The approved land is 1.5 km wide.
 const LAND_SIZE := 1536.0
+## Clear distance from the axis of a road to the centre of a building (m).
+const ROAD_FREE := 4.0
+## A square is enclosed when this many degrees out of 360 end on a facade this near (m).
+const SQUARE_REACH := 28.0
+const ENCLOSED_DEGREES := 200
 
 
 func test_layout_is_consistent() -> void:
@@ -35,7 +40,7 @@ func test_every_blockout_shape_builds_near_its_catalogue_size() -> void:
 	for kind: String in kinds:
 		var info: Dictionary = kinds[kind]
 		if info["shape"] == "":
-			assert_str(info.get("model", "")).is_not_empty()
+			assert_str(info.get("model", info.get("kit", ""))).is_not_empty()
 			continue
 		var size: Array = info["size"]
 		var wanted := Vector3(float(size[0]), float(size[1]), float(size[2]))
@@ -58,9 +63,10 @@ func test_objects_stay_inside_the_land() -> void:
 
 func test_buildings_leave_the_roads_free() -> void:
 	var layout := StillmereLayout.load_file(LAYOUT)
-	var buildings := ["house_a", "house_b", "council_hall", "granary", "windmill", "forge"]
+	var kinds := ObjectPlacer.load_kinds(OBJECTS)
 	for item: Dictionary in layout.data["objects"]:
-		if not buildings.has(item["k"]):
+		# The bridge house stands over the road: its arch is the entrance of the square.
+		if not kinds[item["k"]].get("building", false) or item["k"] == "house_bridge":
 			continue
 		var at := Vector2(float(item["x"]), float(item["z"]))
 		for key: String in layout.paths():
@@ -71,7 +77,28 @@ func test_buildings_leave_the_roads_free() -> void:
 				var a := Vector2(float(points[i][0]), float(points[i][1]))
 				var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
 				var away := at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b))
-				assert_float(away).is_greater(4.0)
+				(
+					assert_float(away)
+					. override_failure_message("%s is %.1f m from %s" % [item["k"], away, key])
+					. is_greater(ROAD_FREE)
+				)
+
+
+## The squares are closed by facades: standing in the middle, most directions meet a building.
+func test_the_squares_are_enclosed() -> void:
+	var layout := StillmereLayout.load_file(LAYOUT)
+	var kinds := ObjectPlacer.load_kinds(OBJECTS)
+	for center: Vector2 in [Vector2(-300, 80), Vector2(-60, 300)]:
+		var closed := {}
+		for item: Dictionary in layout.data["objects"]:
+			var info: Dictionary = kinds[item["k"]]
+			var way := Vector2(float(item["x"]), float(item["z"])) - center
+			if not info.get("building", false) or way.length() > SQUARE_REACH:
+				continue
+			var half := rad_to_deg(atan(float(info["size"][0]) * 0.5 / maxf(way.length(), 5.0)))
+			for degree in range(-int(half), int(half) + 1):
+				closed[posmod(roundi(rad_to_deg(way.angle())) + degree, 360)] = true
+		assert_int(closed.size()).is_greater(ENCLOSED_DEGREES)
 
 
 func test_every_scene_has_a_preset() -> void:
@@ -94,13 +121,7 @@ func test_placer_counts_every_object() -> void:
 			"shadow": false
 		},
 		"house":
-		{
-			"shape": "house",
-			"size": [7, 4.5, 5],
-			"collide": "mesh",
-			"visible_to": 900,
-			"shadow": true
-		}
+		{"shape": "pen", "size": [7, 4.5, 5], "collide": "mesh", "visible_to": 900, "shadow": true}
 	}
 	var objects := [
 		{"k": "pot", "x": 1, "z": 1, "yaw": 0, "zone": "t"},
