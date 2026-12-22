@@ -209,6 +209,9 @@ msgstr "Game speed"
 msgid "UI.ASSIST.SHAKE"
 msgstr "Camera shake"
 
+msgid "UI.ASSIST.VIBRATION"
+msgstr "Controller vibration"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Mark attacks from out of view"
 

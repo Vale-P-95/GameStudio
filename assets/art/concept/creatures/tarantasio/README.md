@@ -1,5 +1,8 @@
 # Tarantasio: dalla base Higgsfield allo stile c
 
+> **Superato il 22/12/2026.** Il modello in gioco nasce dalla base nuova (`tarantasio_tavola_multivista.jpg`): vedi `assets/art/creatures/tarantasio/README.md`.
+> Quanto segue documenta la prima versione e le immagini `*_stile_c_*`.
+
 Boss di Stillmere. Tavola comune: `../tarantasio_humbaba_tavola_stile_c.jpg`.
 
 | | |
