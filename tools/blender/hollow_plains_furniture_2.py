@@ -219,7 +219,7 @@ def p_brick_hearth(R, h=2.9, w=1.35, col=('#A9573C', '#B5633F', '#9A4E36', '#BC6
     with tint(mb, '#5E4438'): [quad(mb, pts, PLASTER, .6) for pts in ([(-w/2, -d+.01, 0), (-.36, -d+.01, 0), (-.36, -d+.01, h), (-w/2, -d+.01, h)], [(.36, -d+.01, 0), (w/2, -d+.01, 0), (w/2, -d+.01, h), (.36, -d+.01, h)], [(-.36, -d+.01, .72), (.36, -d+.01, .72), (.36, -d+.01, h), (-.36, -d+.01, h)])]
     quad(mb, [(-.40, -.10, 0), (.40, -.10, 0), (.40, -.10, .8), (-.40, -.10, .8)], DARK, 1.2); [quad(mb, p if sx < 0 else p[::-1], DARK, 1.) for sx in (-1, 1) for p in ([(sx*.36, -d, 0), (sx*.36, -.1, 0), (sx*.36, -.1, .74), (sx*.36, -d, .74)],)]
     for i in range(8): a = 180*(i+.5)/8; box(mb, R, (.38*math.cos(math.radians(a)), -d-.02, .56+.20*math.sin(math.radians(a))), (.11, .10, .15), '#C27A54', 2, Matrix.Rotation(math.radians(90-a), 4, 'Y'), .012)
-    with put(mb, 0, -.30, .10): [log(mb, R, (-.24, .06*q, .03+.05*(q % 2)), (.24, -.05*q, .06+.05*(q % 2)), .045, wob=.15, seg=1) for q in (-1, 0, 1)]; embers(mb, R, .5, .3, 26, .06, .8); flame(mb, R, .34, .20, 5)
+    with put(mb, 0, -.30, .10): [log(mb, R, (-.24, .06*q, .03+.05*(q % 2)), (.24, -.05*q, .06+.05*(q % 2)), .045, wob=.15, seg=1) for q in (-1, 0, 1)]; embers(mb, R, .5, .3, 26, .06, .8); flame(mb, R, .46, .46, 5)
     for i in range(5): wedge(mb, R, rect_poly(-w/2-.05+(w+.1)*i/5, -w/2-.05+(w+.1)*(i+1)/5, -d-.38, -d), 0, .08, ('#C9B592', '#BBA684'), course=.1)
     box(mb, R, (0, -d-.09, 1.02), (w+.28, .28, .11), HONEY, bev=.025); lantern_on(mb, R, w*.36, -d-.08, 1.08); plant(mb, R, -w*.38, -d-.08, 1.07, .55)
     with put(mb, .02, -d-.23, 1.085): towel(mb, .30, .26, CREAM, over=.18)
@@ -248,7 +248,7 @@ def p_still(R):
     for x, y, rz, L in face_sides(-s/2, s/2, -s/2, s/2):
         with put(mb, x, y, 0, rz): brick_skin(mb, R, lambda u, v: Vector((u, 0, v)), (0, L), (0, h), .19, .10, bk, .02, skip=(lambda u, v: abs(u-s/2) < .17 and v < .34) if rz == 0 else None)
     quad(mb, [(-.2, -s/2+.02, 0), (.2, -s/2+.02, 0), (.2, -s/2+.02, .36), (-.2, -s/2+.02, .36)], DARK, 1.); box(mb, R, (0, 0, h), (s+.03, s+.03, .05), '#8E5A44')
-    with put(mb, 0, -s/2-.02, .03): embers(mb, R, .28, .06, 14, .055, .9); flame(mb, R, .20, .10, 3)
+    with put(mb, 0, -s/2-.02, .03): embers(mb, R, .28, .06, 14, .055, .9); flame(mb, R, .22, .24, 3)
     turn(mb, [(.14, h+.02, .6), (.36, h+.10, .8), (.44, h+.32, 1), (.38, h+.56, 1), (.22, h+.70, .95), (.17, h+.74, .85)], cu, reg=PLASTER, n=32, sm=3)
     for z, r in ((h+.32, .447), (h+.735, .19)): turn(mb, [(r, z-.022, .8), (r+.014, z, 1.1), (r, z+.022, .8)], '#8E4A24', reg=PLASTER, n=32)
     for i in range(18): a = 2*math.pi*i/18; soft(mb, (.45*math.cos(a), .45*math.sin(a), h+.31), (.028, .028, .028), BRASS, 2, 0, 6, 4)
@@ -272,16 +272,20 @@ def p_spring(R):
     turn(mb, [(r-.10, .50, .9), (r*.5, .505, 1), (0, .51, 1.1)], '#3E8E8A', (0, cy, 0), PLASTER, 28); [turn(mb, [(q+.02, .512, 1), (q, .518, 1.2), (q-.02, .512, 1)], '#8FD0C4', (0, cy, 0), PLASTER, 22, wob=.05) for q in (.12, .24, .37)]
     root(mb, R, [(-.25, .05, 2.1), (-.10, -.10, 1.85), (0, -.26, 1.62), (.0, -.46, 1.50)], .15, .13, '#7E5E40', 6)
     with put(mb, 0, -.475, 1.495, 0, 62): turn(mb, [(.135, -.02, .8), (.145, .015, 1), (.10, .02, .5), (0, -.02, .2)], '#5E4430', reg=PLASTER, n=14)
-    f = lambda u, v: Vector((.055*math.cos(6.283*u)*(1+.5*v), -.52-.22*math.sqrt(v)+.03*math.sin(6.283*u), lerp(1.47, .51, v)))
-    with tint(mb, '#A9DCD6'): sheet(mb, f, 14, 14, PLASTER, lambda u, v: .9+.2*math.sin(u*19+v*7), flip=True)
-    [soft(mb, (.10*math.cos(a), cy+.02+.10*math.sin(a), .505), (.09, .09, .035), '#D9F0EA', 2, .2, 8, 5) for a in (.3, 1.6, 2.9, 4.1, 5.3)]
+    o = getattr(mb, 'cls', None); mb.cls = (0., .08)                                                 # filo d'acqua: esce largo dalla radice, si stringe, si divide in tre e rompe nella vasca
+    for j, (dx, w_) in enumerate(((0, .026), (.016, .013), (-.018, .011))):
+        f = lambda u, v, dx=dx, w_=w_, j=j: Vector((dx*(.4+v)+w_*(1.35-.65*v+.22*math.sin(v*17+j*2))*math.cos(6.283*u), -.53-.20*v**.55+w_*(.9-.4*v)*math.sin(6.283*u), lerp(1.47, .51, v)))
+        with tint(mb, ('#7FB9B8', '#A6D6D2', '#8CC4C2')[j]): sheet(mb, f, 9, 22, PLASTER, lambda u, v: .72+.34*abs(math.sin(u*9+v*23)), flip=True)
+    turn(mb, [(.15, .513, .9), (.10, .535, 1.15), (.055, .522, 1.), (.03, .53, 1.2)], '#A6D6D2', (0, cy, 0), PLASTER, 20, wob=.16)
+    for _ in range(12): a, q = R.uniform(0, 6.28), R.uniform(.05, .13); e = R.uniform(.010, .020); soft(mb, (q*math.cos(a), cy+q*math.sin(a), R.uniform(.52, .60)), (e, e, e*1.3), '#C4E6E0', 2, 0, 6, 4)
+    mb.cls = o
     for i in range(16): a = R.uniform(0, 6.28); soft(mb, ((r+.16)*math.cos(a), cy+(r+.16)*math.sin(a), 0), (R.uniform(.16, .34), R.uniform(.14, .26), .10), R.choice(('#7E9A40', '#93A94C', '#6A8638')), 2.4, .3, 10, 6)
     return mb
 def mushroom(mb, R, x, y, z, s, lean=(0, 0)):
     """Fungo a lume freddo: gambo chiaro e cappello che splende."""
     h = s*R.uniform(1.0, 1.4); X, Y = x+lean[0]*h, y+lean[1]*h; tube(mb, [(x, y, z), (x+lean[0]*h*.3, y+lean[1]*h*.3, z+h*.5), (X, Y, z+h)], s*.20, s*.14, '#CFE8DC', 9, PLASTER)
     turn(mb, [(s*.18, h*.86, .4), (s*.60, h*.90, .55)], '#7FC4B4', (X, Y, z), PLASTER, 18)
-    with glow(mb, '#5FC4B4'): lathe(mb, [(s*.60, h*.90, .70), (s*.64, h*.95, .80), (s*.56, h*1.12, .95), (s*.36, h*1.30, 1.08), (s*.14, h*1.38, 1.18), (0, h*1.40, 1.2)], PLASTER, (X, Y, z), n=18)
+    with glow(mb, '#4FAFAE'): lathe(mb, [(s*.60, h*.90, 1.02), (s*.64, h*.95, .86), (s*.60, h*1.05, .50), (s*.50, h*1.18, .46), (s*.36, h*1.30, .56), (s*.14, h*1.38, .74), (0, h*1.40, .80)], PLASTER, (X, Y, z), n=18)
     for _ in range(5): a, q = R.uniform(0, 6.28), R.uniform(.15, .45); soft(mb, (X+s*q*math.cos(a), Y+s*q*math.sin(a), z+h*(1.36-.55*q*q*1.9)), (s*.12, s*.12, s*.05), '#D6F2E6', 2, 0, 7, 4)
 def p_mushroom_logs(R):
     """Tre tronchi scalati con funghi luminosi."""
@@ -429,7 +433,9 @@ def p_walled_arch(R, w=1.25, h=2.0, cols=('#7E8894', '#8A929C', '#727C88')):
                 with tint(mb, R.choice(('#8E8C86', '#9A968C', '#7E807E'))): stone(mb, R, x, z, ww, hh, .06)
             x += ww
         z += hh
-    with glow(mb, '#7FC4E6'): quad(mb, [(-.02, -.008, .40), (.40, -.008, .40), (.40, -.008, .74), (-.02, -.008, .74)], PLASTER, .9)
+    n = 18; sh = [R.uniform(.82, 1.12) for _ in range(n)]                                           # lume freddo che filtra dal varco: chiaro solo nella fessura in basso, buio verso i sassi
+    with glow(mb, '#8FD0EC'): mb.add([(.19, -.006, .57)]+[(.19+k*.23*sh[i]*math.cos(6.283*i/n), -.006, .57+k*.19*sh[i]*math.sin(6.283*i/n)) for k in (.42, 1.) for i in range(n)], [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+i, n+1+i, n+1+(i+1) % n, 1+(i+1) % n) for i in range(n)], [uv(PLASTER, .4, .4)]*(2*n+1), [.42]+[.30*sh[i] for i in range(n)]+[.03]*n)
+    for a_ in range(9): t_ = 6.283*a_/9+.3; stone(mb, R, .19+.21*math.cos(t_)-.07, .57+.17*math.sin(t_)-.05, R.uniform(.10, .17), R.uniform(.08, .12), .07)
     with put(mb, .24, -.42, .0, 24, 14), tint(mb, '#9A968C'): stone(mb, R, -.17, 0, .34, .27, .20)
     with tint(mb, '#8E8C86'): [boulder(mb, R, (.2+R.gauss(0, .22), -.36+R.gauss(0, .12), 0), (.09, .08, .06), .25) for _ in range(9)]
     return mb

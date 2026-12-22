@@ -217,12 +217,7 @@ def tea_shop(R):
                         if (i+q) % 2 and not doors:
                             with tint(mb, rd): [plank(mb, R, (cx+sg*L/k*.32, -.10, z+.48+h/2), (L/k*.17, .05, h), long=2, bev=.01) for sg in (-1, 1)]
     def skirt_roof(a, b, a2, b2, z, h, ov=.75):
-        for (x, y, rz, L), hw, hd, tw, td in zip(face_sides(-a, a, -b, b), (a, b, a, b), (b, a, b, a), (a2, b2, a2, b2), (b2, a2, b2, a2)):
-            with put(mb, 0, 0, 0, rz):
-                f = lambda u, v: Vector((lerp(-(hw+ov), hw+ov, u)*1.0*lerp(1, tw/(hw+ov), v), lerp(-(hd+ov), -td, v), z+h*v**1.12)); roof_face(mb, R, f, 'slate', '#5F7286', su=.42, sv=.32, T=.10)
-                log(mb, R, f(0, 0)+Vector((0, 0, .06)), f(0, 1)+Vector((0, 0, .06)), .075, wob=.06, seg=2)
-            for i in range(L3(7, 5, 3)): 
-                with put(mb, 0, 0, 0, rz): t = L3(7, 5, 3); xx = lerp(-hw, hw, (i+.5)/t); log(mb, R, (xx, -hd+.1, z+.02), (xx, -hd-ov+.12, z-.10), .055, wob=.08, seg=1)
+        swept_hip(mb, R, a, b, ov, z-.08, h, a2, b2, spots=((0, .24, .35, .09, .22), (0, .70, .30, .12, .20), (1, .5, .4, .15, .22), (2, .4, .4, .15, .2)), up=.36)
     z1 = T2; storey(2.9, 2.0, z1, 2.25, True, 5); za = z1+2.20; skirt_roof(2.9, 2.0, 2.15, 1.45, za-.12, .85, .95)
     z2 = za+.60; storey(2.2, 1.5, z2, 1.35, False, 5); zb = z2+1.32; skirt_roof(2.2, 1.5, 1.45, 1.0, zb-.12, .75, .72)
     z3 = zb+.55; storey(1.55, 1.1, z3, 1.65, False, 3); zc = z3+1.62
@@ -230,7 +225,7 @@ def tea_shop(R):
     with tint(mb, gr):
         for x, y, rz, L in face_sides(-2.0, 2.0, -1.55, 1.55):
             with put(mb, x, y, 0, rz): rail(mb, R, (0, 0, z3+.05), (L, 0, z3+.05), .62, 4)
-    gable_roof(mb, R, -2.15, 2.15, 1.75, zc-.25, zc+1.25, 'slate', '#5F7286', flare=.08, su=.38, sv=.30)
+    swept_gable(mb, R, -2.10, 2.10, 1.75, zc-.25, zc+1.15, spots=((.25, .5, .14, .22), (.74, .3, .10, .16)))
     for sg in (-1, 1):
         with put(mb, sg*1.55, 0, zc, 90*sg):
             gable_tri(mb, 1.1, .98, '#EADFC4')
@@ -245,8 +240,8 @@ def tea_shop(R):
     with put(mb, 1.75, -2.5, T2): plank(mb, R, (0, 0, .42), (1.2, .34, .07)); [log(mb, R, (sg*.45, 0, 0), (sg*.45, 0, .4), .06, seg=1) for sg in (-1, 1)]
     return mb, [((-4.75, -3.75, -.4), (4.75, 3.75, T1)), ((-3.85, -2.9, T1), (3.85, 2.9, T2)), ((-2.95, -2.05, T2), (2.95, 2.05, za)), ((-2.2, -1.5, za), (2.2, 1.5, zb)), ((-2.05, -1.6, zb), (2.05, 1.6, z3+.06)), ((-1.55, -1.1, z3), (1.55, 1.1, zc+1.0))]+[((-1.5, -3.7-.32*3, -.2), (.3, -3.7, 0), 0., T1), ((-1.5, -2.85-.30*3, T1-.2), (.3, -2.85, T1), T1, T2)]
 def water_mill(R):
-    mb = MB(); a, H = 1.75, 3.15; gr = '#5E8C68'
-    with tint(mb, '#9AA6AC'):
+    mb = MB(); a, H = 1.75, 3.15; gr = '#5A6CA8'
+    with tint(mb, '#B9B3A2'):
         for q, (x, y, rz, w) in enumerate(face_sides(-a, a, -a, a)):
             with put(mb, x, y, 0, rz): stone_wall(mb, R, w, H, z0=-.8, hole=(w/2-.55, w/2+.55, -1, 2.1) if q == 3 else None, row=(.30, .42), wd=(.45, .95), d=.13)
         with put(mb, 1.15, -a-1.25, 0): [stone_field(mb, R, -.45, .45, -.8, 1.15, .14, row=(.28, .36), wd=(.4, .6))]; [([None for _ in ()])]
@@ -260,17 +255,17 @@ def water_mill(R):
     for sg in (-1, 1): log(mb, R, (sg*1.3, -a, H-1.0), (sg*1.3, -b-.6, H-.05), .10, wob=.1)
     for q, (x, y, rz, L) in enumerate(face_sides(-b, b, -b, b)):
         with put(mb, x, y, 0, rz):
-            timber_wall(mb, R, L, h, z+.05, '#E6DCC4', 4, (0, 3) if q % 2 else (), wood=gr)
+            timber_wall(mb, R, L, h, z+.05, CREAM, 4, (0, 3) if q % 2 else (), wood=gr)
             with tint(mb, gr): beam(mb, R, (0, z+.75), (L, z+.75), .14, .15)
             for xx in ((L*.375, L*.625) if q == 0 else (L/2,)):
                 with put(mb, xx, -.06, z+.95): win(mb, R, .62, .75, frame=gr, lit=True)
-    with put(mb, -1.45, -b-.02, z+.05): door(mb, R, .8, 1.75, arch=False, col='#7A8F6A', step=False)
+    with put(mb, -1.45, -b-.02, z+.05): door(mb, R, .8, 1.75, arch=False, col='#4F66A0', stones=False, step=False)
     zE = z+h; zR = zE+1.75
     for y, rz in ((-b, 0), (b, 180)):
         with put(mb, 0, y, 0, rz):
             with put(mb, -b, 0, 0): plank_wall(mb, R, 2*b, 1, zE, '#A8906A', top=lambda x: 1.6*(1-abs(x-b)/b))
             with tint(mb, gr): beam(mb, R, (-b, zE), (0, zE+1.66), .18, .2); beam(mb, R, (b, zE), (0, zE+1.66), .18, .2); beam(mb, R, (0, zE), (0, zE+1.5), .15, .17); beam(mb, R, (-b, zE), (b, zE), .18, .2)
-    with put(mb, 0, 0, 0, 90): gable_roof(mb, R, -b-.8, b+.45, b+.55, zE-.38, zR, 'slate', '#5F7286', sag=.06, flare=.08, su=.42, sv=.34)
+    with put(mb, 0, 0, 0, 90): swept_gable(mb, R, -b-.75, b+.45, b+.55, zE-.38, zR-.02, spots=((.28, .30, .16, .20), (.72, .60, .16, .22), (.10, .70, .07, .16)))
     with tint(mb, '#8A6A4C'):                                                                     # canaletta, dal retro fin sopra la ruota
         for (p, q) in (((-3.6, -a-.62, 3.05), (.10, -a-.62, 2.72)),):
             p, q = Vector(p), Vector(q); c_ = (p+q)/2; M = Matrix.Rotation(-math.atan2(q.z-p.z, q.x-p.x), 4, 'Y'); L = (q-p).length
@@ -281,6 +276,7 @@ def water_mill(R):
     log(mb, R, (b-.1, -b+.3, zE-.35), (b+1.65, -b+.1, zE-.15), .08, wob=.1); log(mb, R, (b, -b+.3, zE-1.1), (b+.9, -b+.2, zE-.28), .06, wob=.1, seg=2); log_iron(mb, R, (b+1.5, -b+.12, zE-.18), (b+1.5, -b+.12, zE-.75)); lantern(mb, R, b+1.5, -b+.12, zE-.9)
     with put(mb, -b-.1, -b-.45, z+.05): barrel(mb, R, .26, .6)
     for i in range(12): t = R.uniform(0, 6.28); d = R.uniform(2.3, 2.9); boulder(mb, R, (math.cos(t)*d, abs(math.sin(t))*d*.9+(-.2 if i % 2 else 0), -.35), (R.uniform(.6, 1.3), R.uniform(.5, 1.0), R.uniform(.6, 1.1)), .16)
+    cushions_(mb, R, [(R.choice((-1, 1))*R.uniform(1.7, 1.95), R.uniform(-1.6, 1.8), R.uniform(-.2, H-.3), R.uniform(.16, .30)) for _ in range(9)]+[(R.uniform(-1.6, 0), -a-.12, R.uniform(.2, H-.4), R.uniform(.16, .28)) for _ in range(5)]); red_lantern(mb, R, -b-.35, -b-.35, zE-.5)
     return mb, [((-a-.1, -a-.1, -.8), (a+.1, a+.1, H)), ((-b-.5, -b-.75, H), (b+.85, b+.1, H+.16)), ((-b, -b, H), (b, b, zE+.9)), ((.65, -a-1.7, -.8), (1.65, -a-1.0, 1.35))]
 def water_wheel(R):
     """Ruota ad acqua: piano XZ, asse lungo Y, origine al mozzo."""
