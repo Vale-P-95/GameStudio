@@ -1,4 +1,4 @@
-## Succeeds while the creature's posture is broken.
+## Succeeds while the creature cannot act: posture broken or held by a snare.
 @tool
 extends BTCondition
 
@@ -8,5 +8,4 @@ func _generate_name() -> String:
 
 
 func _tick(_delta: float) -> Status:
-	var creature := agent as Creature
-	return SUCCESS if creature.resolve.is_stunned() else FAILURE
+	return SUCCESS if (agent as Creature).resolve.is_incapacitated() else FAILURE

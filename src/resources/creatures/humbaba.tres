@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="2_line"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="3_data"]
+[ext_resource type="Resource" path="res://src/resources/attacks/h_fist_sweep.tres" id="4_fist"]
+[ext_resource type="Resource" path="res://src/resources/attacks/h_backhand.tres" id="5_back"]
+[ext_resource type="Resource" path="res://src/resources/attacks/h_stomp.tres" id="6_stomp"]
+[ext_resource type="Resource" path="res://src/resources/attacks/h_flood_voice.tres" id="7_voice"]
+[ext_resource type="Resource" path="res://src/resources/attacks/h_fire_word.tres" id="8_fire"]
+[ext_resource type="Resource" path="res://src/resources/attacks/h_death_breath.tres" id="9_breath"]
+[ext_resource type="Resource" path="res://src/resources/attacks/h_root_grasp.tres" id="10_grasp"]
+
+[sub_resource type="Resource" id="Line_guard"]
+script = ExtResource("2_line")
+id = &"set_to_guard"
+text = "Set there to keep the trees and to frighten people. He watches without rest."
+category = 3
+kind = 1
+reveals = Array[StringName]([&"map_hint:cedar_ring", &"prompt:tale_action:step_out_of_ring"])
+
+[sub_resource type="Resource" id="Line_felling"]
+script = ExtResource("2_line")
+id = &"felling_calls_him"
+text = "It is felling a great cedar that calls him. Not walking. Cutting."
+category = 2
+kind = 1
+reveals = Array[StringName]([&"map_hint:felling_sites", &"prompt:tale_action:read_aloud"])
+
+[sub_resource type="Resource" id="Line_splendours"]
+script = ExtResource("2_line")
+id = &"seven_splendours"
+text = "Seven splendours wrap him like armour. He lives with his seven sons."
+reveals = Array[StringName]([&"highlight_part:splendours", &"hud:fires_left"])
+
+[sub_resource type="Resource" id="Line_tale"]
+script = ExtResource("2_line")
+id = &"king_and_companion"
+text = "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+category = 4
+kind = 1
+reveals = Array[StringName]([&"highlight_part:neck", &"prompt:tale_action:neck_strike"])
+
+[resource]
+script = ExtResource("3_data")
+id = &"humbaba"
+display_name = "Ḫumbaba"
+page_as_found = "Terrible. Kills those who enter the forest."
+page_lines = Array[ExtResource("2_line")]([SubResource("Line_guard"), SubResource("Line_felling"), SubResource("Line_splendours"), SubResource("Line_tale")])
+max_resolve = 1120.0
+max_poise = 260.0
+poise_regen = 12.0
+defense = 20.0
+walk_speed = 2.4
+run_speed = 4.5
+turn_speed = 2.0
+sight_range = 45.0
+sight_angle = 160.0
+leash_range = 45.0
+attacks = Array[ExtResource("1_attack")]([ExtResource("4_fist"), ExtResource("5_back"), ExtResource("6_stomp"), ExtResource("7_voice"), ExtResource("8_fire"), ExtResource("9_breath"), ExtResource("10_grasp")])
+phase_two_speed_scale = 1.0
+phase_thresholds = Array[float]([0.86, 0.71, 0.57, 0.43, 0.29, 0.14])

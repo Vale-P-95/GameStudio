@@ -29,6 +29,17 @@ func _ready() -> void:
 		receiver = owner
 
 
+## Called by a Hitbox for the second part struck by one swing: only the part
+## loses strength. Returns true if the part could be hurt.
+func receive_part_hit(info: DamageInfo) -> bool:
+	var part := damageable as BreakablePart
+	if part == null or not part.can_be_hit() or not part.damage_part(info):
+		return false
+	var at := global_position + Vector3.UP * 0.9
+	Feedback.emit(Feedback.Tier.MEDIUM, at, Feedback.GOLD, 0.0)
+	return true
+
+
 ## Called by a Hitbox. Returns true if the hit was taken (even if blocked).
 func receive_hit(info: DamageInfo) -> bool:
 	if damageable != null and not damageable.can_be_hit():

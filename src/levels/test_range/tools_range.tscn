@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/test_range/test_range.tscn" id="1_range"]
+[ext_resource type="Script" path="res://src/levels/test_range/loadout_override.gd" id="2_loadout"]
+[ext_resource type="Script" path="res://src/data/quick_tool_data.gd" id="3_tool"]
+[ext_resource type="Resource" path="res://src/resources/tools/herbal_remedy.tres" id="4_remedy"]
+[ext_resource type="Resource" path="res://src/resources/tools/snare_kit.tres" id="5_snare"]
+[ext_resource type="Resource" path="res://src/resources/tools/cucumber.tres" id="6_cucumber"]
+[ext_resource type="Resource" path="res://src/resources/tools/bandage.tres" id="7_bandage"]
+
+[node name="ToolsRange" instance=ExtResource("1_range")]
+
+[node name="LoadoutOverride" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2_loadout")
+player = NodePath("../Player")
+quick_tools = Array[ExtResource("3_tool")]([ExtResource("4_remedy"), ExtResource("5_snare"), ExtResource("6_cucumber"), ExtResource("7_bandage")])

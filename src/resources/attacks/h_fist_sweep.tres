@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"h_fist_sweep"
+display_name = "Fist sweep"
+damage = 22.0
+poise_damage = 35.0
+knockback = 4.0
+parryable = true
+windup = 0.8
+active = 0.3
+recovery = 1.0
+hitstop = 0.3
+shake = 0.4
+stamina_cost = 0.0
+reach = 5.5
+cooldown = 0.0
+aim_cutoff = 0.6
