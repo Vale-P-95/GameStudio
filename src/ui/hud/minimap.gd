@@ -6,7 +6,8 @@
 ## west; no letters). Only noted places are drawn (I-15): each one is a
 ## patch of pencil-hatched land with a torn edge and a sepia sketch; the
 ## rest stays blank paper. North is always up; the gold quill at the centre
-## points where the camera looks. Reads the map knowledge, owns no state.
+## points where the camera looks. Creatures hit by a colour ball are blots of
+## that colour, held at the rim when they are farther away. Reads the map knowledge, owns no state.
 class_name Minimap
 extends Control
 
@@ -31,6 +32,7 @@ var knowledge: MapKnowledge
 var landmarks: Array = []
 
 var _last_key := Vector4.INF
+var _last_marks := 0
 
 
 func _ready() -> void:
@@ -59,9 +61,24 @@ func _process(_delta: float) -> void:
 	var key := Vector4(
 		snappedf(pos.x, 0.1), snappedf(pos.z, 0.1), snappedf(dir.angle(), 0.02), count
 	)
-	if key != _last_key:
+	var marks := _marks_key()
+	if key != _last_key or marks != _last_marks:
+		_last_marks = marks
 		_last_key = key
 		queue_redraw()
+
+
+## Where a marked creature is drawn, from the centre of the disc: held at the
+## rim, `rim` pixels away, when it is farther. Pure, for tests.
+static func mark_offset(world: Vector3, centre: Vector3, ppm: float, rim: float) -> Vector2:
+	return MapProjection.to_minimap(world, centre, ppm).limit_length(rim)
+
+
+func _marks_key() -> int:
+	var spots := []
+	for mark in CreatureMark.on_map(get_tree()):
+		spots.append(mark.global_position.snapped(Vector3.ONE * 0.2))
+	return hash(spots)
 
 
 ## Pixels per world metre at the current size.
@@ -121,6 +138,9 @@ func _draw_world(c: Vector2, r: float) -> void:
 		draw_set_transform(spots[i] + Vector2(0.0, icon_size * 0.45))
 		MapSketch.draw_icon(self, places[i].kind, icon_size, UiPalette.SEPIA, UiPalette.PAPER, 1.0)
 	draw_set_transform(Vector2.ZERO)
+	for mark in CreatureMark.on_map(get_tree()):
+		var offset := mark_offset(mark.global_position, centre, ppm, r - 7.0)
+		MapSketch.draw_mark(self, c + offset, 5.0, mark.ammo.colour)
 	var dir := MapProjection.heading(MapProjection.forward_of(player))
 	MapSketch.draw_quill(self, c, dir, r * 0.36)
 

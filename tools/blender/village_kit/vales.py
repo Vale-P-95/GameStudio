@@ -95,11 +95,16 @@ def tri_front(mb, R, hw, rise, col=CREAM, wood=JADE, over=.0):
     rise += .12; gable_tri(mb, hw, rise, col)
     with tint(mb, wood): beam(mb, R, (-hw-.05, 0), (0, rise), .16, .20); beam(mb, R, (hw+.05, 0), (0, rise), .16, .20); beam(mb, R, (0, 0), (0, rise-.1), .13, .16); [beam(mb, R, (sg*hw*.5, 0), (sg*hw*.22, rise*.62), .10, .14) for sg in (-1, 1)]
 def red_lantern(mb, R, x, y, z, s=1.):
-    """Lanterna di carta rossa accesa."""
-    log_iron(mb, R, (x, y, z), (x, y, z+.22))
+    """Lanterna di carta rossa accesa: pieghe a soffietto, ghiere di ferro, nappa. Il filo arriva da se' fino al tetto o alla trave (hang_up)."""
+    log_iron(mb, R, (x, y, z), (x, y, z+.22)); HANG.append(mb.M @ Vector((x, y, z+.22))); k = L3(9, 4, 2)
+    fold = [(lerp(.075, .172, math.sin(math.pi*t)**.62)*(1 if C.lod or j % 2 else .93), .02+.29*t, lerp(.82, 1.12, math.sin(math.pi*t))*(1 if j % 2 or C.lod else .80)) for j, t in ((j, j/(2*k)) for j in range(2*k+1))]
     with put(mb, x, y, z-.34*s, 0, 0, 0, s):
-        with tint(mb, '#E2562F'): lathe(mb, [(.07, .02, .9), (.14, .07, 1), (.17, .16, 1.1), (.14, .26, 1), (.07, .31, .9)], FIRE, n=L3(10, 7, 5))
-        lathe(mb, [(0, -.02, .8), (.08, -.02, .8), (.08, .03, .9)], IRON, n=6); lathe(mb, [(.08, .30, .8), (.08, .35, 1), (0, .37, 1)], IRON, n=6)
+        with tint(mb, '#E2562F'): lathe(mb, fold, FIRE, n=L3(14, 8, 5))
+        lathe(mb, [(0, -.02, .8), (.08, -.02, .8), (.085, .0, 1), (.08, .03, .9)], IRON, n=L3(10, 6, 4)); lathe(mb, [(.08, .30, .8), (.09, .32, 1), (.08, .35, 1), (.03, .37, 1), (0, .37, 1)], IRON, n=L3(10, 6, 4))
+        if C.lod == 0:
+            with tint(mb, '#B8322A'):
+                lathe(mb, [(0, -.10, .8), (.018, -.09, 1), (.022, -.07, 1), (.008, -.04, .9), (.008, -.01, .9)], PLASTER, n=6)
+                for q in range(9): a = 2*math.pi*q/9; b = Vector((math.cos(a)*.012, math.sin(a)*.012, -.09)); w = Vector((-math.sin(a), math.cos(a), 0))*.006; e = Vector((math.cos(a)*.026, math.sin(a)*.026, -.22-.02*(q % 3))); mb.add([b-w, b+w, e+w, e-w], [(0, 1, 2, 3), (3, 2, 1, 0)], [uv(PLASTER, .5, .5)]*4, [1., 1., .7, .7], smooth=False)
 def bushes(mb, R, spots, cols=('#5F8A3C', '#7DA24C', '#46702F'), bloom=None):
     for x, y, z, s_ in spots:
         leaves(mb, R, (x, y, z+s_*.45), (s_*.62, s_*.55, s_*.50), int(170*s_), cols, .15)
