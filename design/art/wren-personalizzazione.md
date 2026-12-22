@@ -91,6 +91,8 @@ Prompt e job: `assets/ai-generated/prompts/wren-3d-dai-concept-2026-12-21.md`; r
 
 Volto e accessori (seconda passata, 21/12/2026): ogni outfit ha ora occhi modellati a parte (bulbo, iride, pupilla, riflesso e palpebra, `tools/creature_pipeline/blender/face_eyes.py`), legati rigidi a `DEF-head`. Il modello base di Wren non ha una testa migliore di quelle degli outfit, quindi non è stata innestata: ogni outfit tiene la propria, che porta maschera e cappello senza compenetrazioni. Il Cold ha il colbacco e il Water la reticella al fianco destro, fatti con il metodo D-051 (tavola multivista Muse, Hunyuan 3.1 dalle quattro viste, pipeline 4K) e uniti al corpo vestito come parti rigide (`rig_outfit_body.py --rigid NOME=OSSO`, `--scale` per non rimpicciolire il corpo quando si aggiunge un cappello). Limiti: i lembi lunghi dei cappotti seguono le cosce con i pesi, senza SpringBone; la pelliccia del colbacco è un po' più grigia del concept; teste, manici e legature del catalogo cambiano le statistiche ma non il modello quando c'è un `hero_scene`.
 
+**Un solo volto (richiesta di Valerio, 22/12/2026).** Tutti i vestiti, anche futuri, portano la stessa testa, modellata sul concept approvato: cambiano solo cappelli, colletti e maschere. Questo sostituisce il paragrafo precedente dove dice che ogni outfit tiene la propria testa. Nella stessa revisione le mani stanno sulle ossa e le dita si chiudono a pugno. Metodo: README del modello di Wren (`assets/art/3d/characters/wren/`).
+
 ## Limiti noti
 
 - L'usura arriva fino al ginocchio e alle spalle: i pannelli lunghi del cappotto restano quasi puliti. È voluto leggera; si regola in `LANDS` dello script.
