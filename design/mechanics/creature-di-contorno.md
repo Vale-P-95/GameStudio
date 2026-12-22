@@ -48,8 +48,8 @@ Idea di Valerio (22 dicembre): fate, leprecauni e simili, con il leprecauno come
 
 | Chi | Dove | Cosa offre | Come ci si comporta | Nel bestiario |
 | --- | --- | --- | --- | --- |
-| **Leprecauno** | commerciante itinerante, tutte le terre | materiali delle terre già visitate, borse del kit, qualche ricetta di innesto | il banco si apre se Wren lo nota senza staccargli gli occhi di dosso | da aggiungere |
-| **Fate** | Stillmere, vicino ai rifugi e tra le canne | indicano la traccia di un animale o un incarico | si lascia un po' di cibo (un pasto) e non si calpesta il loro cerchio | da aggiungere |
+| **Leprecauno** | commerciante itinerante, tutte le terre | materiali delle terre già visitate, borse del kit, qualche ricetta di innesto | il banco si apre se Wren lo nota senza staccargli gli occhi di dosso | scheda aggiunta |
+| **Fate** | Stillmere, vicino ai rifugi e tra le canne | indicano la traccia di un animale o un incarico | si lascia un po' di cibo (un pasto) e non si calpesta il loro cerchio | scheda aggiunta |
 | **Laumė** | Cedar Deep | filano e cuciono: lavori sul mantello rilegato | generose con chi rispetta il telaio, dispettose con gli altri | c'è già |
 | **Janas** | Eight Vales | filo e tessuti | come nel loro incontro | c'è già |
 | **Munaciello** | villaggi di notte | lascia qualche moneta a chi gli è simpatico | come nel suo incontro | c'è già |
@@ -104,9 +104,14 @@ Regole di partenza, da provare nel prototipo:
 
 ## 7. Costo
 
+**Ordine dei lotti** (scelta di Valerio, 22 dicembre):
+
+1. **Leprecauno e fate**, circa 47 crediti. Schede complete in [schede-dettaglio/stillmere.md](../bestiary/schede-dettaglio/stillmere.md).
+2. Il resto si decide dopo aver visto il primo lotto, ciascuno con un sì sulla spesa.
+
 | Voce | Modelli | Crediti Higgsfield (stima) |
 | --- | --- | --- |
-| Primo lotto, Stillmere e Hollow Plains: lupo, cervo, cinghiale, airone, lepre, donnola, ahuizotl, chupacabra | 8 | circa 190 |
+| Animali e nidiate di Stillmere e Hollow Plains: lupo, cervo, cinghiale, airone, lepre, donnola, ahuizotl, chupacabra | 8 | circa 190 |
 | Resto: corvo, foca, eloko | 3 | circa 70 |
 | Varianti (sciacallo, cane, lupo bianco, antilope, stambecco, renna) | 0 nuovi, ritocchi in Blender | 0 |
 | Piccolo popolo: leprecauno, fata, laumė (janas e munaciello sono già tra le creature previste) | 3 | circa 70 |
@@ -119,6 +124,6 @@ Lavoro: scheletri condivisi per quadrupedi e uccelli, 4-6 animazioni per creatur
 ## 8. Da allineare
 
 - Trama: eccezione delle nidiate nella bibbia narrativa.
-- Bestiario: righe brevi delle nidiate e degli animali; schede di leprecauno e fata.
+- Bestiario: righe brevi delle nidiate e degli animali; immagini di leprecauno e fata quando pronte.
 - Livelli: zone di comparsa (Stillmere, Hollow Plains).
 - Meccaniche e armi: nuovi materiali e dati degli incontri.

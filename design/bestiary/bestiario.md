@@ -2,7 +2,7 @@
 
 20 dicembre 2026 · Copia del documento Claude: https://claude.ai/artifact/MtvHhv77xcdMtjR2TqEmaJ
 
-Questo bestiario descrive 104 creature del mondo di gioco, raggruppate per l’ambiente in cui vivono. Il mondo è inventato: le creature sono ispirate ai miti e al folklore della Terra e restano fedeli ad aspetto, comportamento, ambientazione e storia, ma le schede non nominano popoli, paesi o religioni reali.
+Questo bestiario descrive 106 creature del mondo di gioco, raggruppate per l’ambiente in cui vivono. Il mondo è inventato: le creature sono ispirate ai miti e al folklore della Terra e restano fedeli ad aspetto, comportamento, ambientazione e storia, ma le schede non nominano popoli, paesi o religioni reali.
 
 Nel mondo di gioco ogni creatura nasce da una sorgente di inchiostro vivo, già con la sua forma definitiva, e ha un solo aspetto, quello descritto qui. Le testimonianze di chi la incontra non la cambiano: dicono dove trovarla, cosa teme, come affrontarla o conviverci. La scrittura con l'inchiostro vivo la ferma nella pagina. Sono fatte d'inchiostro: per questo sanguinano nero e non muoiono mai. La regola completa è in [bibbia-narrativa.md](../narrative/bibbia-narrativa.md), "Come nasce una creatura".
 
@@ -1400,6 +1400,20 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Storia.** Si racconta che i due cani siano nati dall’eterna lotta tra bene e male. Il nero è visto come una forma del maligno. Il bianco veglia sui viandanti fino a casa. Gli anziani li collegano agli spiriti che prendono forma animale. Ricordano anche i cani che guidano i morti nell’aldilà.
 
+### Fata
+
+*Campagne e acque · ambigua · minuscola*
+
+**Descrizione.** Le fate sono un piccolo popolo che vive accanto alla gente senza mostrarsi. Ricambiano le cortesie e non dimenticano le offese. Si preferisce chiamarle “la buona gente”.
+
+**Aspetto.** Sono persone minute, alte due spanne, senza ali. Vestono di foglie, lanugine di canna e fili di ragnatela. Alla sera le circonda un lieve chiarore.
+
+**Comportamento.** Ballano in cerchio e lasciano anelli di funghi o d’erba scura. Chi lascia loro latte o pane trova il favore ricambiato. Chi calpesta il cerchio o sbarra il loro sentiero si perde e ha piccoli guai. Non sopportano il ferro.
+
+**Ambientazione.** Vivono nei cerchi di funghi, sotto i biancospini e sulle rive tra le canne.
+
+**Storia.** Un uomo costruì la casa di traverso a un loro sentiero. Ogni notte le porte si aprivano da sole e il latte andava a male. Quando lasciò aperte due porte, una di fronte all’altra, per lasciarle passare, i guai finirono.
+
 ### Kikimora
 
 *Notte · ambigua · piccola*
@@ -1455,6 +1469,20 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 **Ambientazione.** Vive nei villaggi, nascosta sotto aspetto umano. La metà inferiore resta in un luogo isolato mentre il busto vola.
 
 **Storia.** Gli anziani dei villaggi raccontano di una creatura che di giorno sembra una vicina come le altre. Di notte lascia le gambe nascoste e vola in cerca di prede. Un uomo coraggioso trovò la metà abbandonata. La coprì di sale e cenere. All’alba la manananggal non riuscì a ricongiungersi e morì alla luce del sole.
+
+### Leprecauno
+
+*Villaggi e campagne · ambigua · piccola*
+
+**Descrizione.** Il leprecauno è un folletto solitario, ciabattino di mestiere. Accumula monete d’oro e le tiene ben nascoste. È furbo, scontroso e di parola quando non ha scelta.
+
+**Aspetto.** È un vecchietto alto quanto un bambino piccolo. Porta un grembiule di cuoio, un cappello e scarpe con la fibbia. Ha con sé un martelletto e una scarpa sempre da finire.
+
+**Comportamento.** Si fa trovare dal ticchettio del suo martello. Finché qualcuno lo guarda non riesce a scappare: basta distogliere gli occhi e sparisce. Cerca sempre di far voltare chi lo ha scoperto. Commercia volentieri se viene pagato in monete.
+
+**Ambientazione.** Vive sotto le siepi, tra le radici e nei ruderi, lontano dalla folla.
+
+**Storia.** Un contadino lo sorprese al lavoro e si fece indicare il cespuglio sotto cui stava l’oro. Ci legò un nastro e andò a prendere una vanga, dopo avergli fatto promettere di non toglierlo. Al ritorno ogni cespuglio del campo aveva un nastro uguale.
 
 ### Munaciello
 
