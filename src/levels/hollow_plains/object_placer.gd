@@ -156,11 +156,13 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 	_placed[kind] = placed(kind) + items.size()
 
 
-## Farther levels of detail of a group of small kit pieces, at the same `spots`.
+## Farther levels of detail of a group of small kit pieces, at the same `spots`. The catalogue
+## can name closer distances for a heavy piece (`steps`) and drop the shadow of its far levels
+## (`far_shadow` false).
 func _add_kit_levels(
 	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary
 ) -> void:
-	var steps: Array = info.get("lod", KIT_STEPS)
+	var steps: Array = info.get("steps", info.get("lod", KIT_STEPS))
 	near.visibility_range_end = float(steps[0])
 	for level: int in [1, 2]:
 		var multi := MultiMesh.new()
@@ -175,7 +177,9 @@ func _add_kit_levels(
 		far.multimesh = multi
 		_set_visibility(far, info)
 		far.visibility_range_begin = float(steps[level - 1])
-		far.visibility_range_end = float(steps[1]) if level == 1 else float(info["visible_to"])
+		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
+		if not info.get("far_shadow", true):
+			far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(far)
 
 

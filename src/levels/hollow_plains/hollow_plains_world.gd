@@ -25,6 +25,9 @@ const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
 const DIRT_TINT := Color(1.38, 1.32, 1.26)
+## The earth of a kitchen garden: half length of its heart line and full width around it (m).
+const GARDEN_HALF := 1.0
+const GARDEN_CORE := 1.5
 ## The pale flagstones of the squares, about a metre each.
 const STONE_UV_SCALE := 0.55
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
@@ -160,6 +163,7 @@ func _paint_ground() -> void:
 		)
 	for field: Dictionary in layout.data["fields"]:
 		_paint_field(field)
+	_paint_gardens()
 	ground.paint_paths()
 	for lane: Dictionary in layout.data.get("lanes", []):
 		ground.paint_line(lane["pts"], float(lane["width_m"]) * 0.5, 0.9, LAYER_DIRT)
@@ -167,6 +171,19 @@ func _paint_ground() -> void:
 		ground.paint_line(course["pts"], float(course["width_m"]) * 0.6, 1.0, LAYER_GRAVEL)
 	for area: Dictionary in layout.data.get("paved", []):
 		ground.paint_area(area["poly"], LAYER_STONE)
+
+
+## Earth under the kitchen gardens: without it the wild grass grows through the cabbages.
+func _paint_gardens() -> void:
+	for item: Dictionary in layout.data["objects"]:
+		if not String(item["k"]).begins_with("garden_plot"):
+			continue
+		var size := float(item.get("s", 1.0))
+		var middle := Vector2(float(item["x"]), float(item["z"]))
+		var along := Vector2.from_angle(-deg_to_rad(float(item["yaw"]))) * GARDEN_HALF * size
+		var ends := [middle - along, middle + along]
+		var line := ends.map(func(at: Vector2) -> Array: return [at.x, at.y])
+		ground.paint_line(line, GARDEN_CORE * size, 0.9, LAYER_DIRT)
 
 
 func _paint_field(field: Dictionary) -> void:

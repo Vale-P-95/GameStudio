@@ -10,7 +10,6 @@ const ROOT := "res://assets/art/3d/environments/"
 const LANDS := {
 	"forest": "cedar_deep/", "marsh": "stillmere/", "mountain": "eight_vales/", "coast": "narrows/"
 }
-const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
 const SOLID_MATERIAL := "M_HP_HouseKit"
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
@@ -22,14 +21,9 @@ const LEAF_LOOKS := {
 	"bamboo": {"tall": 9.0, "sway_amplitude": 0.10, "tint": Vector3(0.62, 0.80, 0.62)},
 }
 const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
-## Thin line: metres near the camera, growth per metre and ceiling.
-const OUTLINE_WIDTH := 0.004
-const OUTLINE_GAIN := 0.0009
-const OUTLINE_MAX := 0.022
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
-static var _outline: ShaderMaterial
 
 
 ## Mesh of a piece at a level of detail (0 near, 2 far); the nearest existing one when the
@@ -93,17 +87,11 @@ static func dressed(source: Mesh) -> Mesh:
 
 
 static func _add_outline(target: Mesh) -> void:
-	if _outline == null:
-		_outline = ShaderMaterial.new()
-		_outline.shader = load(OUTLINE_SHADER)
-		_outline.set_shader_parameter("width", OUTLINE_WIDTH)
-		_outline.set_shader_parameter("distance_gain", OUTLINE_GAIN)
-		_outline.set_shader_parameter("max_width", OUTLINE_MAX)
 	for i in target.get_surface_count():
 		var material := target.surface_get_material(i)
 		if material != null and material.resource_name == SOLID_MATERIAL:
 			var inked := material.duplicate() as Material
-			inked.next_pass = _outline
+			inked.next_pass = LandDressing.ink_material()
 			target.surface_set_material(i, inked)
 
 
