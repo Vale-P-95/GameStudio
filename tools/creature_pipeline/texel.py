@@ -27,7 +27,6 @@ class Texel:
         pos = np.zeros((lato, lato, 3), np.float32)
         nor = np.zeros((lato, lato, 3), np.float32)
         ok = np.full((lato, lato), FUORI, np.float32)
-        fac = np.zeros((lato, lato), np.int32)
         q = np.stack([uv[..., 0] * lato - .5, (1 - uv[..., 1]) * lato - .5], -1)
         for f in range(len(t3)):
             p = q[f]
@@ -49,12 +48,10 @@ class Texel:
                 continue
             b = np.stack([b0, b1, b2], -1)[k]
             ok[s][k] = m[k]
-            fac[s][k] = f
             pos[s][k], nor[s][k] = b @ t3[f], b @ vn[f]
         self.coperto = ok > FUORI
         self.yy, self.xx = np.nonzero(self.coperto)
         self.P = pos[self.yy, self.xx]
-        self.F = fac[self.yy, self.xx]  # triangolo di ogni texel
         self.N = nor[self.yy, self.xx]
         self.N /= np.linalg.norm(self.N, axis=1, keepdims=True) + 1e-9
 

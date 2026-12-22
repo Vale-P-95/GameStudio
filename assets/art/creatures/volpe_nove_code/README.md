@@ -6,9 +6,9 @@ Spirito volpe, 0,55 m al garrese, nove code a ventaglio, perla al collo. Modello
 | --- | --- |
 | `volpe_nove_code.glb` | LOD0, 93.092 tris con gli occhi, texture 4K |
 | `volpe_nove_code_LOD1.glb`, `volpe_nove_code_LOD2.glb` | 48.274 e 21.382 tris, texture 2K e 1K, occhi compresi |
-| `volpe_nove_code.blend` | i tre LOD e gli occhi, con i percorsi delle texture relativi |
-| `textures/` | colore, normal, roughness, AO e `T_VolpeNoveCode_Occhi.png` |
 | `scripts/` | posizione, forma e colori degli occhi (`occhi.json`) e ritocchi della texture |
+
+Sorgenti (`.blend` e texture 4K separate) in `/mnt/project-files/sorgenti-creature/volpe_nove_code/`, non su GitHub ([REGOLE](../../../../docs/REGOLE.md) §2.6).
 
 ## Come è fatto
 

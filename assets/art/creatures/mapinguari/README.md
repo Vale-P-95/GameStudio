@@ -6,9 +6,9 @@ Gigante peloso amazzonico, 4 m, un occhio solo, bocca verticale dal naso alla pa
 | --- | --- |
 | `mapinguari.glb` | LOD0, 90.966 tris con gli occhi, texture 4K |
 | `mapinguari_LOD1.glb`, `mapinguari_LOD2.glb` | 46.346 e 19.574 tris, texture 2K e 1K, occhi compresi |
-| `mapinguari.blend` | i tre LOD e gli occhi, con i percorsi delle texture relativi |
-| `textures/` | colore, normal, roughness, AO e `T_Mapinguari_Occhi.png` |
 | `scripts/` | posizione, forma e colori degli occhi (`occhi.json`) e ritocchi della texture |
+
+Sorgenti (`.blend` e texture 4K separate) in `/mnt/project-files/sorgenti-creature/mapinguari/`, non su GitHub ([REGOLE](../../../../docs/REGOLE.md) §2.6).
 
 ## Come è fatto
 
