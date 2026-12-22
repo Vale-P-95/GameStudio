@@ -4,7 +4,7 @@ Otto figure ricavate in Blender, senza altri crediti, dalle tre basi approvate d
 
 | Figura | Base | Altezza | Passo che non scivola | Segni distintivi |
 | --- | --- | --- | --- | --- |
-| `pim` | Pim | 1,34 m | 0,58 m/s | testa grande, scalzo, galleggiante alla cintura |
+| `pim` | Pim | 1,25 m | 0,58 m/s | testa ridotta in gioco (`head_scale`), scalzo, galleggiante alla cintura |
 | `boatman` | uomo | 1,72 m | 0,93 m/s | remo, corda a tracolla, barba corta |
 | `woodcutter` | uomo | 1,85 m | 1,05 m/s | barba rossa lunga, berretto, grembiule di cuoio, ascia |
 | `herder` | uomo | 1,78 m | 1,02 m/s | curvo, mantella di vello, cappello largo, bastone |

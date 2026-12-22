@@ -145,3 +145,30 @@ func test_wren_cannot_walk_into_the_head() -> void:
 		_player.move_and_collide(toward.normalized() * 0.05)
 
 	assert_float(_hodag.distance_to(_player)).is_greater(1.8)
+
+
+func _break_part(part_name: String) -> BreakablePart:
+	var part: BreakablePart = _hodag.get_node(part_name)
+	var info := DamageInfo.new()
+	info.amount = part.max_hp
+	part.damage_part(info)
+	return part
+
+
+func test_breaking_the_horns_takes_the_charge_away_for_good() -> void:
+	var charge: AttackData = load("res://src/resources/attacks/hodag_charge.tres")
+	# Broken in the middle of a charge: its own cooldown must not give it back.
+	_hodag.start_attack(charge)
+	assert_bool(_break_part("HornsPart").is_broken()).is_true()
+	_hodag.cancel_attack()
+	assert_float(_hodag.cooldowns[charge.id]).is_equal(INF)
+	assert_bool((_hodag.get_node("Visual/Model/Rig/Skeleton3D/Horns") as Node3D).visible).is_false()
+
+
+func test_breaking_the_tail_tip_hides_it_and_keeps_every_attack() -> void:
+	_break_part("TailPart")
+	(
+		assert_bool((_hodag.get_node("Visual/Model/Rig/Skeleton3D/TailTip") as Node3D).visible)
+		. is_false()
+	)
+	assert_float(_hodag.cooldowns.get(&"hodag_charge", 0.0)).is_less(INF)

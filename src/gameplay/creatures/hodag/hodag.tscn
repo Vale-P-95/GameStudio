@@ -28,6 +28,12 @@ size = Vector3(1.5, 1.4, 2.8)
 [sub_resource type="BoxShape3D" id="Shape_spines"]
 size = Vector3(0.6, 0.5, 1.9)
 
+[sub_resource type="BoxShape3D" id="Shape_horns"]
+size = Vector3(0.65, 0.35, 0.45)
+
+[sub_resource type="BoxShape3D" id="Shape_tail"]
+size = Vector3(0.45, 0.45, 0.55)
+
 [sub_resource type="BoxShape3D" id="Shape_hit"]
 size = Vector3(1.6, 1.2, 2.6)
 
@@ -126,6 +132,32 @@ hit_priority = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 shape = SubResource("Shape_spines")
 
+[node name="HornsHurtbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("damageable", "receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+damageable = NodePath("../../HornsPart")
+receiver = NodePath("../..")
+hit_priority = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/HornsHurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -1.55)
+shape = SubResource("Shape_horns")
+
+[node name="TailHurtbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("damageable", "receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+damageable = NodePath("../../TailPart")
+receiver = NodePath("../..")
+hit_priority = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/TailHurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 1.55)
+shape = SubResource("Shape_tail")
+
 [node name="ResolveComponent" type="Node" parent="."]
 script = ExtResource("3_resolve")
 
@@ -138,6 +170,25 @@ creature_id = &"hodag"
 line_id = &"tracks"
 hide_on_break = [NodePath("../Visual/Spines")]
 marked = true
+
+[node name="HornsPart" type="Node" parent="." node_paths=PackedStringArray("resolve", "hide_on_break")]
+script = ExtResource("6_part")
+part_name = "Horns"
+max_hp = 50.0
+resolve = NodePath("../ResolveComponent")
+creature_id = &"hodag"
+line_id = &"tracks"
+retires_attacks = Array[StringName]([&"hodag_charge"])
+marked = true
+hide_on_break = [NodePath("../Visual/Model/Rig/Skeleton3D/Horns")]
+
+[node name="TailPart" type="Node" parent="." node_paths=PackedStringArray("resolve", "hide_on_break")]
+script = ExtResource("6_part")
+part_name = "Tail tip"
+max_hp = 45.0
+resolve = NodePath("../ResolveComponent")
+creature_id = &"hodag"
+hide_on_break = [NodePath("../Visual/Model/Rig/Skeleton3D/TailTip")]
 
 [node name="BTPlayer" type="BTPlayer" parent="."]
 

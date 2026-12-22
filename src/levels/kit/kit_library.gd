@@ -29,6 +29,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	var found := LandDressing.mesh_from_scene(path)
 	if found == null and level > 0:
 		found = mesh(piece, level - 1, folder)
+	KitCloth.dress(found)
 	if found != null and level == 0:
 		_add_outline(found)
 	_meshes[key] = found
