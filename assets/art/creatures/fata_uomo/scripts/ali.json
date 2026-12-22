@@ -1,0 +1,41 @@
+{
+ "nome": "fata_uomo",
+ "radice": [
+  0.037,
+  0.661
+ ],
+ "velo": [
+  0.84,
+  0.88,
+  0.84
+ ],
+ "base": [
+  0.62,
+  0.58,
+  0.3
+ ],
+ "ali": {
+  "Alta": {
+   "lungo": 0.6,
+   "largo": 0.082,
+   "su": 10,
+   "dietro": 22,
+   "dz": 0.01,
+   "picco": 0.86,
+   "punta": 0.8,
+   "righe": 4,
+   "seme": 23
+  },
+  "Bassa": {
+   "lungo": 0.53,
+   "largo": 0.092,
+   "su": -12,
+   "dietro": 20,
+   "dz": -0.01,
+   "picco": 0.6,
+   "punta": 0.76,
+   "righe": 4,
+   "seme": 29
+  }
+ }
+}

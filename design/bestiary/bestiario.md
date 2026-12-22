@@ -104,6 +104,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** Sono donne e uomini adulti, alti poco più di una spanna e mezza. Hanno pelle pallida color muschio, orecchie a foglia e grandi occhi verdi con la pupilla ovale. I capelli sono raccolti in alto e sembrano una mazza di tifa matura, con un ciuffo di lanugine chiara. Vestono foglie di canna e petali di ninfea. Hanno quattro ali strette e trasparenti, e le nervature sembrano righe scritte a mano in una lingua che nessuno sa leggere.
 
+Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono alti e magri, con i capelli dritti come carice e una tunica di foglie. D’autunno la tunica si allunga e diventa color ocra, e dalla testa crescono due rami con foglie d’acero e bacche rosse. Altre sono tonde e robuste, con una foglia di ninfea per cappello e il vestito di petali gialli. Quando la ninfea fiorisce, il fiore si apre sul cappello e il vestito diventa bianco e lungo.
+
 **Comportamento.** Ballano di notte in cerchio, tra i giunchi. Prendono in cambio di un favore pane, burro e panna, mai monete. Si offendono facilmente: chi calpesta il loro cerchio balla con loro finché non cade sfinito. Il ferro le tiene lontane. Conoscono ogni animale della palude e ne indicano la traccia a chi ha lasciato loro da mangiare.
 
 **Ambientazione.** Vivono tra canne e ninfee, nei punti in cui l’acqua è ferma. I loro cerchi di giunchi piegati si trovano spesso vicino alle case.
@@ -119,6 +121,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 ![Fate, modello 3D (primo piano)](../../assets/art/concept/creatures/fate/fate_modello_3d_volto.jpg)
 
 ![Fate, le tre varianti di colore](../../assets/art/concept/creatures/fate/fate_varianti.jpg)
+
+![Fate, le cinque versioni](../../assets/art/concept/creatures/fate/fate_versioni_3d.jpg)
+
+![Fata uomo, tavola multivista Higgsfield](../../assets/art/concept/creatures/fate/fata_uomo_tavola_multivista.jpg)
+
+![Fata tonda, tavola multivista Higgsfield](../../assets/art/concept/creatures/fate/fata_tonda_tavola_multivista.jpg)
 
 ### Hodag
 
@@ -1478,6 +1486,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Aspetto.** È un ometto vecchio e asciutto, alto quanto un bambino piccolo. Ha il naso lungo, orecchie grandi, un ciuffo grigio sotto il mento e occhi verde oro, lucidi come quelli di una rana. Porta una giacca rosso mattone con file di monete al posto dei bottoni, un grembiule di cuoio con il martello e un cappello a tre punte. Ha una scarpa sola, bellissima: l’altro piede è in calza rammendata. Sulla schiena tiene una cassettiera di legno, che è insieme banco da lavoro e negozio.
 
+Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci in una botte. C’è il vecchissimo con la barba a treccia e la gerla di vimini, che cammina col bastone. C’è il venditore da fiera, che gira sotto una tenda a spicchi rossi e crema, con le monete che tintinnano dall’orlo. C’è il cenciaio, curvo sotto un sacco di stracci, con il cappello di paglia e la pertica con l’uncino. Le monete addosso le hanno tutti.
+
 **Comportamento.** Lo si trova seguendo il battito del suo martello. Non può sparire finché qualcuno lo guarda, perciò fa di tutto per far voltare la testa: indica, grida, racconta. Se gli riesce, un attimo dopo non c’è più. Mantiene sempre la parola data, ma solo alla lettera. Con chi lo guarda negli occhi e paga in monete tratta volentieri.
 
 **Ambientazione.** Lavora sotto le siepi, sui muretti e ai bordi delle strade, lontano dalle feste. Nasconde il suo oro sottoterra, nei campi.
@@ -1491,6 +1501,12 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 ![Leprecauno, modello 3D (vista 3/4)](../../assets/art/concept/creatures/leprecauno/leprecauno_modello_3d_34.jpg)
 
 ![Leprecauno, modello 3D (primo piano)](../../assets/art/concept/creatures/leprecauno/leprecauno_modello_3d_volto.jpg)
+
+![Leprecauno, le cinque versioni](../../assets/art/concept/creatures/leprecauno/leprecauno_versioni_3d.jpg)
+
+![Leprecauno panciuto, tavola multivista Higgsfield](../../assets/art/concept/creatures/leprecauno/leprecauno_panciuto_tavola_multivista.jpg)
+
+![Leprecauno anziano, tavola multivista Higgsfield](../../assets/art/concept/creatures/leprecauno/leprecauno_anziano_tavola_multivista.jpg)
 
 ### Manananggal
 

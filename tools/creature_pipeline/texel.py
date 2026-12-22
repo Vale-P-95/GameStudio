@@ -79,8 +79,11 @@ def liscio(v, a, b):
     return t * t * (3 - 2 * t)
 
 
-def in_registro(rend, vista):
-    """Porta la vista della tavola sul render della base: scala e centro della sagoma, poi flusso ottico denso."""
+def in_registro(rend, vista, morbido=6):
+    """Porta la vista della tavola sul render della base: scala e centro della sagoma, poi flusso ottico denso.
+
+    `morbido` (pixel) è quanto si liscia il flusso: sale quando le trame (legno, vimini, lana) escono ondulate.
+    """
     a, v = cv2.imread(rend), cv2.imread(vista)
 
     def riquadro(q):
@@ -96,6 +99,6 @@ def in_registro(rend, vista):
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     dis.setFinestScale(2)
     dis.setVariationalRefinementAlpha(40)
-    f = cv2.GaussianBlur(dis.calc(grigio(a), grigio(v), None), (0, 0), 6)
+    f = cv2.GaussianBlur(dis.calc(grigio(a), grigio(v), None), (0, 0), morbido)
     yy, xx = np.mgrid[: a.shape[0], : a.shape[1]].astype(np.float32)
-    return cv2.remap(v, xx + f[..., 0], yy + f[..., 1], cv2.INTER_CUBIC)[..., ::-1].astype(np.float32)
+    return cv2.remap(v, xx + f[..., 0], yy + f[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)[..., ::-1].astype(np.float32)
