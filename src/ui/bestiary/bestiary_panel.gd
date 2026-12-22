@@ -13,6 +13,7 @@
 class_name BestiaryPanel
 extends CanvasLayer
 
+const QUILL_SOUND := "res://audio/wren/wren_quill_line_01.wav"
 const STATE_NAMES := {
 	Bestiary.State.UNKNOWN: "Unknown",
 	Bestiary.State.SIGHTED: "Sighted",
@@ -25,6 +26,7 @@ const STATE_NAMES := {
 @export var catalog: BestiaryCatalog
 
 var _paper: AudioStreamPlayer
+var _quill := AudioStreamPlayer.new()
 var _book: PanelContainer
 var _notebook_button: Button
 var _help_button: Button
@@ -54,6 +56,9 @@ func _ready() -> void:
 	_paper = AudioStreamPlayer.new()
 	_paper.bus = &"UI"
 	add_child(_paper)
+	_quill.stream = load(QUILL_SOUND)
+	_quill.bus = &"UI"
+	add_child(_quill)
 
 
 ## The book key is read before the GUI: Tab would otherwise only move the
@@ -138,6 +143,7 @@ func _pen_new_lines(page: BestiaryPage, text: String) -> String:
 		if _fresh.has(key) and is_open():
 			_fresh.erase(key)
 			text = text.replace(line.text, "[pen n=%d]%s[/pen]" % [line.text.length(), line.text])
+			_quill.play()
 	return text
 
 

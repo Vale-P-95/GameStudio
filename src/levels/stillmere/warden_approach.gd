@@ -7,6 +7,10 @@ extends Node
 ## Wren crossed into the Warden's reach (not sent again until she leaves it).
 signal entered(player: Node3D)
 
+## The frogs of the marsh: they stop well before the rest of the land does (I-122).
+const FROGS := "res://audio/ambience/amb_frog_chorus_01.ogg"
+const FROG_VOLUME_DB := -10.0
+
 @export var creature_id: StringName = &"tarantasio"
 ## Metres over which the sound draws back.
 @export var fade_distance: float = 80.0
@@ -15,6 +19,23 @@ signal entered(player: Node3D)
 var centre := Vector2.ZERO
 var radii := Vector2.ONE
 var _inside := false
+var _frogs := AudioStreamPlayer.new()
+
+
+## Loudness of the frogs (0-1) for a `hush` amount: silent by a third of the way in.
+static func frog_level(hush: float) -> float:
+	return clampf(1.0 - hush * 3.0, 0.0, 1.0)
+
+
+func _ready() -> void:
+	var chorus := load(FROGS) as AudioStreamOggVorbis
+	chorus.loop = true
+	_frogs.name = "Frogs"
+	_frogs.stream = chorus
+	_frogs.bus = &"Ambience"
+	_frogs.volume_db = FROG_VOLUME_DB
+	add_child(_frogs)
+	_frogs.play()
 
 
 ## How hushed the land is at `position`: 0 far away, 1 at the arena edge.
@@ -41,4 +62,5 @@ func _process(_delta: float) -> void:
 	if amount > 0.0 and not _inside:
 		entered.emit(player)
 	_inside = amount > 0.0
+	_frogs.volume_db = FROG_VOLUME_DB + linear_to_db(maxf(frog_level(amount), 0.0001))
 	get_tree().call_group(CreatureVoice.HUSH_GROUP, &"set_approach", amount)

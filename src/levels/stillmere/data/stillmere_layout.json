@@ -88,8 +88,12 @@
      520
     ],
     [
-     -145,
-     442
+     -143,
+     457
+    ],
+    [
+     -147,
+     427
     ],
     [
      -165,
@@ -535,7 +539,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Inizio del livello: la strada dall'Archivio entra nella nebbia",
-   "y": 2.47
+   "y": 9.87
   },
   {
    "id": "S02",
@@ -550,7 +554,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Primo ponte sul torrente Slow; da qui si vede il bagliore del villaggio",
-   "y": -0.12
+   "y": 8.0
   },
   {
    "id": "S03",
@@ -567,7 +571,7 @@
     "Chancery notice"
    ],
    "note": "Avviso incollato su avvisi piu vecchi",
-   "y": 1.7
+   "y": 8.0
   },
   {
    "id": "S03b",
@@ -586,7 +590,7 @@
    ],
    "lore": [],
    "note": "Sosta sulla strada: Wren apre il quaderno e legge la prima pagina (onboarding dei 15 minuti)",
-   "y": 1.69
+   "y": 8.0
   },
   {
    "id": "S04a",
@@ -667,7 +671,7 @@
     "Herder's cheese"
    ],
    "note": "Architrave con l'uomo selvatico dipinto",
-   "y": 0.95
+   "y": 3.95
   },
   {
    "id": "S04d",
@@ -706,7 +710,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Finestra illuminata; Gran si sente ma non si vede",
-   "y": 0.95
+   "y": 3.95
   },
   {
    "id": "S04f",
@@ -1882,8 +1886,12 @@
      520
     ],
     [
-     -145,
-     442
+     -143,
+     457
+    ],
+    [
+     -147,
+     427
     ],
     [
      -165,

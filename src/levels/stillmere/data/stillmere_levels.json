@@ -1,0 +1,435 @@
+{
+ "bridge": {
+  "a": [
+   -143,
+   457
+  ],
+  "b": [
+   -147,
+   427
+  ],
+  "deck_y": 8.0
+ },
+ "pieces": [
+  {
+   "piece": "marsh_bridge_span",
+   "x": -143.33,
+   "y": 0.0,
+   "z": 454.5,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_bridge_pier",
+   "x": -144.0,
+   "y": 0.0,
+   "z": 449.5,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_bridge_span",
+   "x": -144.67,
+   "y": 0.0,
+   "z": 444.5,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_bridge_span",
+   "x": -145.33,
+   "y": 0.0,
+   "z": 439.5,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_bridge_pier",
+   "x": -146.0,
+   "y": 0.0,
+   "z": 434.5,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_bridge_span",
+   "x": -146.67,
+   "y": 0.0,
+   "z": 429.5,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_600",
+   "x": -147.04,
+   "y": -0.5,
+   "z": 456.93,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -147.04,
+   "y": 5.5,
+   "z": 456.93,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_600",
+   "x": -143.08,
+   "y": -0.5,
+   "z": 456.41,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -143.08,
+   "y": 5.5,
+   "z": 456.41,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_600",
+   "x": -139.11,
+   "y": -0.5,
+   "z": 455.88,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -139.11,
+   "y": 5.5,
+   "z": 455.88,
+   "yaw": -172.41,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_600",
+   "x": -150.89,
+   "y": -0.5,
+   "z": 428.12,
+   "yaw": 7.59,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -150.89,
+   "y": 5.5,
+   "z": 428.12,
+   "yaw": 7.59,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_600",
+   "x": -146.92,
+   "y": -0.5,
+   "z": 427.59,
+   "yaw": 7.59,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -146.92,
+   "y": 5.5,
+   "z": 427.59,
+   "yaw": 7.59,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_600",
+   "x": -142.96,
+   "y": -0.5,
+   "z": 427.07,
+   "yaw": 7.59,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -142.96,
+   "y": 5.5,
+   "z": 427.07,
+   "yaw": 7.59,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_stairs_stone",
+   "x": -194.07,
+   "y": 6.0,
+   "z": 213.7,
+   "yaw": -165.96,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.1
+  },
+  {
+   "piece": "marsh_stairs_stone",
+   "x": -200.14,
+   "y": 4.0,
+   "z": 189.45,
+   "yaw": -165.96,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.1
+  },
+  {
+   "piece": "marsh_stairs_stone",
+   "x": -206.2,
+   "y": 2.0,
+   "z": 165.19,
+   "yaw": -165.96,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.1
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 76.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 80.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 84.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": false,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 88.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 92.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": false,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 100.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 104.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 108.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 112.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": false,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 116.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_retain_250",
+   "x": -248.6,
+   "y": 0.95,
+   "z": 120.0,
+   "yaw": 90.0,
+   "sy": 1.14,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_stairs_wood",
+   "x": -246.1,
+   "y": 0.95,
+   "z": 84.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_stairs_wood",
+   "x": -246.1,
+   "y": 0.95,
+   "z": 112.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_walkway_high",
+   "x": -247.0,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_walkway_high",
+   "x": -243.0,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_walkway_high",
+   "x": -239.0,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_walkway_high",
+   "x": -235.0,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_walkway_high",
+   "x": -231.0,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_walkway_high",
+   "x": -227.0,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  },
+  {
+   "piece": "marsh_stairs_wood",
+   "x": -222.5,
+   "y": 0.95,
+   "z": 96.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Piano: ambienti su più livelli
 
-*Proposta del 22 dicembre 2026, da approvare (P-09). Richiesta di Valerio: negli ambienti aperti niente piattezza; salite, discese, scalinate e ponti, per più immersione e realismo.*
+*Approvato il 22 dicembre 2026 (D-059), pilota su Stillmere. Proposta originale (P-09): Richiesta di Valerio: negli ambienti aperti niente piattezza; salite, discese, scalinate e ponti, per più immersione e realismo.*
 
 **Skill usate:** `level-design` (metriche del personaggio, percorso critico, scorciatoie senza vicoli ciechi).
 

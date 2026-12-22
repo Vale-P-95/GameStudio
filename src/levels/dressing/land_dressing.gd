@@ -188,7 +188,8 @@ func _scatter(rule: Dictionary) -> void:
 		var h: float = _height_source.call(x, z)
 		if h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0)):
 			continue
-		if _slope_at(x, z) > float(rule.get("max_slope", 1.0)):
+		var slope := _slope_at(x, z)
+		if slope > float(rule.get("max_slope", 1.0)) or slope < float(rule.get("min_slope", 0.0)):
 			continue
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
 		if room > 0.0 and not _take_room(x, z, room * scale, clear * scale):

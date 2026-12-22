@@ -149,7 +149,7 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Cortile dei mestieri | (-338, 74), a ovest della piazza | Fucina, vasaio, falegname, carraio, tintoria, casa-torre, muro rialzato, arco d'ingresso; fuori dall'arco scuderia e bottaio | Bulgasari (patto), botteghe |
 | Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, granaio grande, pollaio, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
 | Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
-| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Cinque ripiani irregolari tra 0 e -7,5 m, muri di sostegno da 1,2 a 2,5 m con edera, scale non allineate, ruscello con cascatella, orto rotondo delle arnie, case nella collina, cortile di archi rotti, mastio di 12 × 12 × 22 m su un rialzo di 4,5 m | Luogo facoltativo, landmark visibile da lontano |
+| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Collina di 26 m con otto quote irregolari tra 0 e -10,9 m, muri a secco con edera, scala consumata in due rampe da 3,25 m, ruscello a curve con felci e ciottoli, orto rotondo delle arnie, case nella collina, mura di cresta continue che scendono dal mastio, grande arco d'ingresso, mastio squarciato su un rialzo di 4,6 m | Luogo facoltativo, landmark visibile da lontano |
 
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
 | Edificio | Sotto | Accesso |
@@ -184,7 +184,17 @@ Ancora da collegare: cantine con uscita propria, casa-torre, Sala dei Capifamigl
 | Lastricato di piazza e cortile | strato `terrain_hp_paving`, fatto da `surface_hp_paving` con `tools/art/terrain_layer_from_surface.py`. Sostituisce l'ardesia, che all'ombra era viola |
 
 In piazza, attorno al pozzo: banco, carretto, vasi, ceste e panni stesi. Nel cortile il drappo non copre più la visuale.
-Confronto con i concept: `production/qa/evidence/environments/hollow-plains-borgo-ripiani-2026-12-22.jpg`.
+**Seconda versione, al livello del concept** (richiesta di Valerio del 22 dicembre: più dettaglio, meno spoglio).
+
+| Cosa | Dove si regola |
+| --- | --- |
+| Mura di cresta continue dal mastio alla valle | `CRESTS` e `CREST_SIZE` in `gen_borgo.py`; ogni pezzo poggia sul punto più basso della sua campata |
+| Verde lungo muri, sentiero e ruscello (erba, lavanda, felci, cespugli, margherite, ciottoli) | regole `borgo_*` in `hollow_plains_dressing.json`, sulle linee `lines` del layout (`green_lines` in `gen_borgo.py`) |
+| Niente rocce automatiche sulle scarpate costruite | `no_cliffs` nel layout: cerchi (x, z, raggio) |
+| Ora delle viste di controllo | `tools/godot/hollow_plains_shots.gd`: il nome di un preset oppure un'ora del ciclo ("14.8"), senza nuvole di passaggio |
+
+Confronto con i concept: `production/qa/evidence/environments/hollow-plains-borgo-concept-2026-12-22.jpg`
+(prima versione: `hollow-plains-borgo-ripiani-2026-12-22.jpg`).
 Differenze rimaste: alberi e vegetazione ai piedi dei muri (attendono gli alberi nuovi), lastricato ancora scuro in ombra, dislivelli nel resto del livello.
 Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
 

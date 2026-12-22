@@ -19,6 +19,10 @@ const RUN := &"Run"
 const ATTACK := &"Attack"
 const HIT := &"Hit"
 const YIELD := &"Yield"
+## Exhausted loops of a cracked posture (piano A2), kept in their own library.
+const TIRED_LIBRARY := &"tired"
+const TIRED_IDLE := &"TiredIdle"
+const TIRED_WALK := &"TiredWalk"
 
 @export var library: AnimationLibrary
 ## Ground speed (m/s) at which the Walk clip's feet do not slide.
@@ -31,6 +35,13 @@ const YIELD := &"Yield"
 @export_range(0.05, 0.95) var attack_contact: float = 0.4
 ## Crossfade between clips, seconds.
 @export var blend_time: float = 0.2
+## Skeleton-only scene with TiredIdle and TiredWalk for this creature's rig
+## (tools/creature_pipeline/blender/rig_clips_tired.py). Optional.
+@export var tired_clips: PackedScene
+## Ground speed at which the TiredWalk feet do not slide, as a share of walk_speed.
+@export var tired_stride: float = 0.5
+## Crossfade into and out of the exhausted loops, seconds.
+@export var tired_blend_time: float = 0.6
 ## Share of the Yield clip where a held pose stops (down on one knee).
 @export_range(0.05, 1.0) var pose_hold_at: float = 0.45
 
@@ -62,6 +73,7 @@ func _ready() -> void:
 			if _player.has_animation(clip):
 				_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_creature.animated = true
+	_add_tired_clips()
 	_creature.attack_started.connect(_on_attack_started)
 	_creature.resolve.damaged.connect(_on_damaged)
 	_creature.resolve.posture_broken.connect(_play_one_shot.bind(HIT, 1.0))
@@ -91,7 +103,47 @@ func _physics_process(_delta: float) -> void:
 	var v := _creature.velocity
 	var speed := Vector2(v.x, v.z).length()
 	var clip := locomotion_clip(speed, idle_threshold, walk_speed, run_speed)
-	_play(clip, locomotion_scale(clip, speed, walk_speed, run_speed))
+	if _creature.has_tired_clips and _creature.resolve.is_cracked():
+		_play_tired(clip, speed)
+		return
+	var leaving := String(_player.current_animation).begins_with("%s/" % TIRED_LIBRARY)
+	_play(clip, locomotion_scale(clip, speed, walk_speed, run_speed), _blend(leaving))
+
+
+func _play_tired(clip: StringName, speed: float) -> void:
+	var tired := TIRED_IDLE if clip == IDLE else TIRED_WALK
+	var scale := 1.0
+	if tired == TIRED_WALK:
+		scale = clampf(speed / (walk_speed * tired_stride), 0.6, 1.8)
+	var full := StringName("%s/%s" % [TIRED_LIBRARY, tired])
+	if _player.current_animation != full:
+		_player.play(full, tired_blend_time)
+	_player.speed_scale = scale
+
+
+func _blend(leaving_tired: bool) -> float:
+	return tired_blend_time if leaving_tired else blend_time
+
+
+## Copies the exhausted loops of `tired_clips` onto the model's player.
+func _add_tired_clips() -> void:
+	if tired_clips == null:
+		return
+	var scene := tired_clips.instantiate()
+	var found := scene.find_children("*", "AnimationPlayer", true, false)
+	var library_of_tired := AnimationLibrary.new()
+	if not found.is_empty():
+		for clip in [TIRED_IDLE, TIRED_WALK]:
+			var source := found[0] as AnimationPlayer
+			if not source.has_animation(clip):
+				continue
+			var copy := source.get_animation(clip).duplicate() as Animation
+			copy.loop_mode = Animation.LOOP_LINEAR
+			library_of_tired.add_animation(clip, copy)
+	scene.free()
+	if library_of_tired.get_animation_list().size() == 2:
+		_player.add_animation_library(TIRED_LIBRARY, library_of_tired)
+		_creature.has_tired_clips = true
 
 
 ## Idle, Walk or Run for a ground speed: Run past the midpoint of the two
@@ -163,12 +215,12 @@ func _on_animation_finished(anim: StringName) -> void:
 		_one_shot = &""
 
 
-func _play(clip: StringName, speed: float) -> void:
+func _play(clip: StringName, speed: float, blend := -1.0) -> void:
 	var full := _full(clip)
 	if _player.current_animation == full:
 		_player.speed_scale = speed
 		return
-	_player.play(full, blend_time)
+	_player.play(full, blend if blend >= 0.0 else blend_time)
 	_player.speed_scale = speed
 
 

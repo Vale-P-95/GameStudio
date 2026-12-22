@@ -19,6 +19,8 @@ const KINDS := {
 	"plume": [[2, 9, 0.95, 0.42, 0.010, 3]],
 	"wheat": [[4, 8, 0.62, 0.16, 0.010, 2]],
 	"reed": [[3, 8, 1.25, 0.34, 0.017, 3]],
+	"lavender": [[5, 12, 0.34, 0.20, 0.009, 2]],
+	"fern": [[3, 11, 0.42, 0.46, 0.030, 3], [3, 8, 0.22, 0.26, 0.022, 2]],
 }
 ## Seed heads per patch by kind: [count, height (m), spikes, width against the finest].
 const EARS := {
@@ -32,7 +34,10 @@ const EARS := {
 	"plume": [6, 1.65, 9, 1.9],
 	"wheat": [11, 0.95, 7, 1.7],
 	"reed": [5, 1.75, 8, 2.2],
+	"lavender": [46, 0.62, 8, 1.35],
 }
+## Kinds that grow as one tight bush: radius (m) that holds the tufts and the ears.
+const BUSHES := {"lavender": 0.30, "fern": 0.16}
 ## Flowers by kind: [stems, height (m), petals, petal length (m), how far they open (0-1)].
 const FLOWERS := {
 	"daisy": [7, 0.36, 9, 0.034, 0.95],
@@ -78,12 +83,15 @@ static func patch(kind: String) -> ArrayMesh:
 		for i in int(group[0]):
 			var ring := 0.62 * sqrt((placed + 0.5) / 12.0)
 			var angle := GOLDEN * placed + rng.randf_range(-0.4, 0.4)
-			var root := Vector3(cos(angle), 0.0, sin(angle)) * ring
+			var root := Vector3(cos(angle), 0.0, sin(angle)) * minf(ring, BUSHES.get(kind, ring))
 			_add_tuft(surface, rng, root, group)
 			placed += 1
 	if EARS.has(kind):
 		for i in int(EARS[kind][0]):
 			var spot := Vector3(rng.randf_range(-0.5, 0.5), 0.0, rng.randf_range(-0.5, 0.5))
+			if BUSHES.has(kind):
+				var out := Vector2.from_angle(GOLDEN * i) * float(BUSHES[kind])
+				spot = Vector3(out.x, 0.0, out.y) * sqrt((i + 0.5) / float(EARS[kind][0]))
 			_add_ear(surface, rng, spot, EARS[kind])
 	surface.index()
 	return surface.commit()
