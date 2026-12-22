@@ -128,7 +128,7 @@ def snow_drape(mb, R, zf, x, y, rx, ry, h, rz=0):
     """Chiazza di neve posata su un tetto: la base segue la quota zf(x, y), cosi' non buca da sotto."""
     n, m = L3(14, 9, 6), L3(4, 2, 1); sd = R.uniform(0, 90); a0 = math.radians(rz); vs, cs, us = [Vector((x, y, zf(x, y)+h))], [(1.0, 1.02, 1.05)], [uv(PLASTER, .5, .5)]
     for j in range(1, m+1):
-        for i in range(n): a = 6.283*i/n; t = j/m; k = t*(1+.55*n3((math.cos(a)*1.4, math.sin(a)*1.4, sd), 1.)); u, v = math.cos(a)*rx*k, math.sin(a)*ry*k; X_, Y_ = x+u*math.cos(a0)-v*math.sin(a0), y+u*math.sin(a0)+v*math.cos(a0); vs.append(Vector((X_, Y_, zf(X_, Y_)+h*(1-t**2.4)+.004))); cs.append((lerp(1.0, .74, t), lerp(1.02, .84, t), lerp(1.05, 1.0, t))); us.append(uv(PLASTER, .5+.4*t*math.cos(a), .5+.4*t*math.sin(a)))
+        for i in range(n): a = 6.283*i/n; t = j/m; k = t*(1+.55*n3((math.cos(a)*1.4, math.sin(a)*1.4, sd), 1.)); u, v = math.cos(a)*rx*k, math.sin(a)*ry*k; X_, Y_ = x+u*math.cos(a0)-v*math.sin(a0), y+u*math.sin(a0)+v*math.cos(a0); vs.append(Vector((X_, Y_, zf(X_, Y_)+h*(1-t**2.4)+.004+.016*(sd % 1)))); cs.append((lerp(1.0, .74, t), lerp(1.02, .84, t), lerp(1.05, 1.0, t))); us.append(uv(PLASTER, .5+.4*t*math.cos(a), .5+.4*t*math.sin(a)))
     with tint(mb, FSNOW): mb.add(vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+(j-1)*n+i, 1+j*n+i, 1+j*n+(i+1) % n, 1+(j-1)*n+(i+1) % n) for j in range(1, m) for i in range(n)], us, cs, smooth=True)
 
 
@@ -234,7 +234,7 @@ def jetty(kind):
             [wrap(mb, sg*.97, -3.6, Zp-.12, .125, 4) or wrap(mb, sg*.96, -3.6, Zp+.36, .112, 4, '#B9A27C') for sg in (-1, 1)]; [snow_heap(mb, R, sg*.96, -3.6, .11, .11, .08, 0, Zp+.50) for sg in (-1, 1)] if C.lod < 2 else None
             for q in range(3):                                                                       # tre gradini larghi fra i due piani
                 with tint(mb, R.choice(('#8A6A4C', '#9A7A58', '#7C5E44'))): plank(mb, R, (0, -1.70-.30*q, -.20-.20*q-.035), (1.55, .32, .07), long=0)
-            with tint(mb, FWOOD): [plank(mb, R, (sg*.74, -2.02, -.47), (.07, 1.36, .18), Matrix.Rotation(math.radians(35), 4, 'X'), long=1) for sg in (-1, 1)]
+            with tint(mb, FWOOD): [plank(mb, R, (sg*.755, -2.02, -.47), (.07, 1.36, .18), Matrix.Rotation(math.radians(35), 4, 'X'), long=1) for sg in (-1, 1)]
             [ice_slab(mb, R, sg*.98, -3.6, .26, .24, -1.10, .28, 30, 0, False) for sg in (-1, 1)] if C.lod < 2 else None; icicles(mb, R, -.8, .8, -3.7, Zp-.10, 7)
             cord(mb, sag((.96, -3.6, Zp+.36), (1.75, -3.95, -1.16), .10), .020); goods(mb, R, 0, (('crate', -.72, .35), ('basket', -.70, .95), ('rope', .70, .75)))
             boxes = [((-X, -Y, -.30), (X, Y, 0), 'rot', 0), ((-1.0, -3.72, Zp-.25), (1.0, -2.5, Zp), 'rot', 0), ((-.80, -2.66, Zp-.1), (.80, -1.5, 0), 'rot', 0, Zp, 0.)]+[((sg*1.22-.13, y-.13, -2.5), (sg*1.22+.13, y+.13, 1.0), 'rot', 0) for sg in (-1, 1) for y in ys]+[((sg*1.17-.10, -1.72, -.7), (sg*1.17+.10, Y, 1.0), 'rot', 0) for sg in (-1, 1)]+[((sg*.96-.11, -3.72, -2.5), (sg*.96+.11, -3.48, Zp+.5), 'rot', 0) for sg in (-1, 1)]
@@ -450,7 +450,7 @@ def floe_outpost(R):
     mb = MB(); X, Y, H, z0 = 2.8, 2.3, 2.95, .42; dw, dh = 1.05, 2.05
     for i, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y, Y)):
         with put(mb, x, y, 0, rz):
-            wins = ((-1.75, .87), (1.75, .87)) if i == 0 else ((-1.0, .87), (1.0, .87)) if i in (1, 3) else ((-1.5, .87), (0, .87), (1.5, .87)); xs = w/2
+            wins = ((-1.75, .87), (1.75, .87)) if i == 0 else ((-1.0, .87), (1.0, .87)) if i in (1, 3) else ((-1.5, .87), (0, .87), (1.5, .87)); xs = w/2; dz = .007*(i % 2)                                        # i filari di due lati vicini non stanno mai sullo stesso piano
             with put(mb, xs, 0, 0):
                 def spans(za, zb, q=i, xs=xs, wins=wins):
                     S = [(-xs+.06, xs-.06)]; H_ = [(a-.31, a+.31, z0+b, z0+b+.80) for a, b in wins]+([(-dw/2, dw/2, z0, z0+dh)] if q == 0 else [])
@@ -461,15 +461,15 @@ def floe_outpost(R):
                 dressed(mb, R, spans, z0, z0+H, ('#98A3AC', '#8A959E', '#A3ADB4', '#7F8B95'))
                 dressed(mb, R, lambda a, b: [(-xs-.10, xs+.10)] if i else [(-xs-.10, -.95), (.95, xs+.10)], -.25, z0, ('#6E7A84', '#76828B', '#65717B'), .22, .335, 1.0)
                 [grey_window(mb, R, a, z0+b, .62, .80) for a, b in wins]
-                [slab_(mb, R, (lerp(-xs-.2, xs+.2, (j+.5)/4), -.16, z), ((2*xs+.4)/4-.008, .26, h), '#AEB8BF') for z, h in ((z0+.02, .12), (z0+H+.02, .18)) for j in range(4) if i or z > 1 or abs((j+.5)/4-.5) > .2]
-                n = max(3, round(2*xs/1.0)); [slab_(mb, R, (lerp(-xs, xs, (j+.5)/n), .02, z0+H+.29), (2*xs/n-.012, .22, .40), '#8C979F') for j in range(n)]                                           # parapetto a lastre
-                [slab_(mb, R, (lerp(-xs-.13, xs+.13, (j+.5)/5), .02, z0+H+.525), ((2*xs+.26)/5-.008, .34, .09), '#B4BEC4') for j in range(5)]
+                [slab_(mb, R, (lerp(-xs-.2, xs+.2, (j+.5)/4), -.16, z+dz), ((2*xs+.4)/4-.008, .26, h), '#AEB8BF') for z, h in ((z0+.02, .12), (z0+H+.02, .18)) for j in range(4) if i or z > 1 or abs((j+.5)/4-.5) > .2]
+                n = max(3, round(2*xs/1.0)); [slab_(mb, R, (lerp(-xs, xs, (j+.5)/n), .02, z0+H+.29+dz), (2*xs/n-.012, .22, .40), '#8C979F') for j in range(n)]                                           # parapetto a lastre
+                [slab_(mb, R, (lerp(-xs-.13, xs+.13, (j+.5)/5), .02, z0+H+.525+dz), ((2*xs+.26)/5-.008, .34, .09), '#B4BEC4') for j in range(5)]
                 snow_strip(mb, R, lambda t: Vector((lerp(-xs+.1, xs-.1, t), .02, z0+H+.555)), 11, (.14, .24), .10); snow_strip(mb, R, lambda t: Vector((lerp(-xs+.2, xs-.2, t), -.24, z0+H+.09)), 7, (.10, .16), .05)
                 icicles(mb, R, -xs+.2, xs-.2, -.25, z0+H-.06, 8) if i else None
     for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):                                               # cantonali: lastre alterne perfettamente a piombo
         n = L3(7, 7, 3)
         for q in range(n):
-            slab_(mb, R, (sx*(X-(.16 if q % 2 else .05)+.09), sy*(Y-(.05 if q % 2 else .16)+.09), z0+H*(q+.5)/n), (.66 if q % 2 else .44, .44 if q % 2 else .66, H/n-.014), '#B0BAC0' if q % 2 else '#A2ADB4', .024)
+            slab_(mb, R, (sx*(X-(.16 if q % 2 else .05)+.09), sy*(Y-(.05 if q % 2 else .16)+.09), z0+H*(q+.5)/n), (.66 if q % 2 else .44, .44 if q % 2 else .66, H/n-.024), '#B0BAC0' if q % 2 else '#A2ADB4', .024)
     with tint(mb, '#6E7A84'):                                                                         # tetto di piombo a teli aggraffati
         n = 7; [plank(mb, R, (lerp(-X, X, (i+.5)/n), 0, z0+H+.16), (2*X/n-.03, 2*Y-.1, .05), long=1) for i in range(n)]; [log(mb, R, (lerp(-X, X, i/n), -Y+.1, z0+H+.20), (lerp(-X, X, i/n), Y-.1, z0+H+.20), .030, .030, wob=.02, seg=1) for i in range(1, n)]
     for _ in range(L3(10, 6, 3)): snow_heap(mb, R, R.uniform(-X+.6, X-.6), R.uniform(-Y+.5, Y-.5), R.uniform(.5, .87), R.uniform(.4, .8), .16, R.uniform(0, 90), z0+H+.17)

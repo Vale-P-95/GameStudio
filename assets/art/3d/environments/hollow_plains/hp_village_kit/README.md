@@ -426,19 +426,19 @@ Script `floe_coast.py`, concept 10 e capitolo 11. Zero crediti.
 | Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
 |---|---|---|---|---|
 | `floe_jetty_300` | modulo del pontile, passo 3 m lungo Z, largo 2,2: piano a quota 0 come la banchisa, mare a -1,2; costola con lanterna | 3,3 x 3,1 x 1,8 | 14.168 / 2.918 / 461 | - |
-| `floe_jetty_end` | testata del pontile: arco di costole, quattro gradini (collisione a rampa, 33 gradi) e pianale basso a -0,8 per le barche | 3,3 x 5,5 x 2,5 | 20.198 / 4.069 / 808 | - |
+| `floe_jetty_end` | testata del pontile: arco di costole, quattro gradini (collisione a rampa, 33 gradi) e pianale basso a -0,8 per le barche | 3,3 x 5,5 x 2,5 | 20.194 / 4.069 / 808 | - |
 | `floe_jetty_ramp` | rampa di 3 m che scende di 0,5 dal piano verso +Z, senza gradini | 2,7 x 3,1 x 0,8 | 8.033 / 1.284 / 286 | - |
-| `floe_umiak` | barca di pelli da carico, 7 m; in acqua va a quota mare -0,28 | 8,3 x 2,1 x 1,4 | 36.118 / 5.799 / 1.222 | - |
-| `floe_kayak` | kayak di pelle con arpione, pagaia e galleggiante; in acqua a quota mare -0,16 | 5,1 x 0,8 x 0,6 | 10.954 / 2.217 / 564 | - |
-| `floe_hull_shed` | rimessa sotto uno scafo rovesciato, si entra; dentro un kayak in riparazione | 6,7 x 9,1 x 3,4 | 74.735 / 20.871 / 4.922 | - |
-| `floe_sled_shop` | bottega delle slitte: tettoia di pelli, slitta in costruzione, banco | 6,2 x 5,4 x 3,0 | 29.778 / 7.861 / 2.419 | - |
+| `floe_umiak` | barca di pelli da carico, 7 m; in acqua va a quota mare -0,28 | 8,3 x 2,1 x 1,4 | 36.054 / 5.777 / 1.222 | - |
+| `floe_kayak` | kayak di pelle con arpione, pagaia e galleggiante; in acqua a quota mare -0,16 | 5,1 x 0,8 x 0,6 | 10.900 / 2.215 / 564 | - |
+| `floe_hull_shed` | rimessa sotto uno scafo rovesciato, si entra; dentro un kayak in riparazione | 6,7 x 9,1 x 3,4 | 74.705 / 20.898 / 4.922 | - |
+| `floe_sled_shop` | bottega delle slitte: tettoia di pelli, slitta in costruzione, banco | 6,2 x 5,4 x 3,0 | 29.927 / 7.757 / 2.419 | - |
 | `floe_ice_house` | ghiacciaia di blocchi di neve | 6,1 x 5,5 x 2,1 | 11.880 / 4.652 / 1.563 | - |
-| `floe_outpost` | avamposto della Cancelleria, cubo di pietra grigia col sigillo di ceralacca | 8,0 x 7,4 x 4,9 | 45.489 / 20.472 / 5.431 | 1 |
+| `floe_outpost` | avamposto della Cancelleria, cubo di pietra grigia col sigillo di ceralacca | 8,0 x 7,4 x 4,9 | 45.489 / 20.462 / 5.431 | 1 |
 | `floe_snowbank_den` | riparo scavato nella neve (scena con Calla), stanza 3 x 2,6 alta 1,9 | 8,6 x 8,0 x 2,7 | 13.793 / 3.714 / 1.182 | - |
-| `floe_hide_rack` | telaio con due pelli tese | 3,8 x 1,6 x 2,6 | 9.910 / 2.468 / 765 | - |
-| `floe_harpoon_stand` | rastrelliera di arpioni e galleggianti di foca | 2,3 x 1,2 x 2,4 | 13.293 / 3.109 / 925 | - |
-| `floe_log_pile` | catasta di legni di mare con telo | 3,3 x 2,0 x 0,8 | 10.598 / 3.236 / 1.229 | - |
-| `floe_drum` | tamburo del campo con orca e lupo dipinti | 2,0 x 1,2 x 2,0 | 5.499 / 1.976 / 528 | - |
+| `floe_hide_rack` | telaio con due pelli tese | 3,8 x 1,6 x 2,6 | 9.898 / 2.458 / 765 | - |
+| `floe_harpoon_stand` | rastrelliera di arpioni e galleggianti di foca | 2,3 x 1,2 x 2,4 | 13.269 / 3.073 / 925 | - |
+| `floe_log_pile` | catasta di legni di mare con telo | 3,3 x 2,0 x 0,8 | 10.572 / 3.218 / 1.229 | - |
+| `floe_drum` | tamburo del campo con orca e lupo dipinti | 2,0 x 1,2 x 2,0 | 5.497 / 1.976 / 528 | - |
 | `floe_breathing_hole` | buco nel ghiaccio dell'akhlut; si posa sul ghiaccio senza forarlo | 5,0 x 4,8 x 0,4 | 4.409 / 1.521 / 256 | - |
 | `floe_wolf_tracks` | otto orme verso il mare, si ripetono ogni 4 m; sulla neve in rilievo vanno alzate di 3 o 4 cm | 0,7 x 3,9 x 0,0 | 2.667 / 1.737 / 1.121 | - |
 
