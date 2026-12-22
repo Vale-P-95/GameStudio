@@ -337,7 +337,7 @@ def tide_tower(R):
         for i in range(L3(30, 22, 12)):
             a = 360*i/L3(30, 22, 12); q = 2.15+.30*(i % 2); s_ = R.uniform(.6, 1.0)
             if 283 < a < 317: continue
-            boulder(mb, R, (math.cos(math.radians(a))*q, math.sin(math.radians(a))*q, -.4+.35*((i+1) % 2)), (s_*1.1, s_*1.1, s_*1.25), .22)
+            chunk(mb, R, (math.cos(math.radians(a))*q, math.sin(math.radians(a))*q, -.05+.35*((i+1) % 2)), (s_*1.25, s_*1.15, s_*1.15), True, C.lod == 0)
     with put(mb, 0, 0, 0, 0, 0, -4.5):
         with tint(mb, '#EDE2CC'): drum(mb, R, r0, -.5, H, r1)
         drum_stones(mb, R, rr(.8), .7, H-.3, .05, keep=.22, r1=r1, skip=[(280, 320, -1, 2.9)], inset=.015)
@@ -350,7 +350,7 @@ def tide_tower(R):
         for i in range(12):
             with on_drum(mb, r1-.05, 30*i): log(mb, R, (0, .05, zg-.75), (0, -.72, zg-.06), .07, wob=.1, seg=2)
         with tint(mb, te): lathe(mb, [(1.12, zg, .7), (1.12, zg+.55, 1), (1.2, zg+.58, 1), (1.2, zg+.68, 1)], PLASTER, n=L3(16, 12, 8)); lathe(mb, [(1.2, zg+1.78, .8), (1.2, zg+1.92, 1), (1.05, zg+1.95, .9)], PLASTER, n=L3(16, 12, 8)); [log(mb, R, (math.cos(a)*1.08, math.sin(a)*1.08, zg+.6), (math.cos(a)*1.08, math.sin(a)*1.08, zg+1.85), .055, wob=.03, seg=1) for a in [2*math.pi*i/8 for i in range(8)]]
-        with tint(mb, '#F6D88A'): lathe(mb, [(1.02, zg+.66, .85), (1.02, zg+1.82, 1.)], PLASTER, n=L3(16, 12, 8))
+        with tint(mb, '#F6D88A'): lathe(mb, [(1.02, zg+.66, .85), (1.02, zg+1.82, 1.)], FIRE, n=L3(16, 12, 8))
         roof_face(mb, R, cone_f(1.62, .05, zg+1.82, 1.45, lambda v: (1-v)**1.1), 'slate', '#54687E', su=.30, sv=.26, curved=3, T=.10)
         with tint(mb, te): lathe(mb, [(.13, zg+3.2, .8), (.16, zg+3.32, 1), (0, zg+3.48, 1)], PLASTER, n=8)
         log_iron(mb, R, (0, 0, zg+3.4), (0, 0, zg+4.15)); [log_iron(mb, R, (-.32*c_, -.32*s_, zg+3.85), (.32*c_, .32*s_, zg+3.85)) for c_, s_ in ((1, 0), (0, 1))]
