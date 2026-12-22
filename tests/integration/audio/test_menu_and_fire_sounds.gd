@@ -2,6 +2,14 @@ extends GdUnitTestSuite
 ## Sounds of the menus (W-15), of the dialogue pages and of the fires.
 
 
+## Earlier suites leave their own menu sounds playing on the root of the tree.
+func before_test() -> void:
+	await await_idle_frame()
+	await await_idle_frame()
+	for player in get_tree().get_nodes_in_group(&"ui_sound"):
+		player.free()
+
+
 func test_a_menu_button_plays_the_confirm_on_the_ui_bus() -> void:
 	var button: Button = auto_free(Button.new())
 	add_child(button)
