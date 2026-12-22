@@ -32,4 +32,16 @@ Una mossa è finita quando passa tutti i controlli qui sotto. La colonna "Come s
 | Schivata e rotolata | passa 1; l'avambraccio gira fino a circa 90° nel primo istante, vicino al limite |
 | Corsa, scatto e arresto | passa 1 e 5 |
 
-Da verificare ancora: criterio 6 per tutte le mosse, criterio 8 con un bersaglio colpito, asta e fionda, creature.
+Da verificare ancora: criterio 6 per tutte le mosse, criterio 8 con un bersaglio colpito, asta e fionda, le altre creature.
+
+## Stato di leprecauni e fate al 22/12/2026
+
+| Clip | Esito |
+| --- | --- |
+| Tutte, dieci corpi | passa 1 e 2 (`tests/integration/creatures/test_small_folk_clips.gd`, dissolvenza 0,2 s); passa 4 per la resa |
+| Walk e Run | passa 5: il piede in appoggio scivola al massimo 3 mm |
+| Attack | passa 3: carica fino a 0,46 s, colpo a 0,60 s, recupero fino a 1,3 s |
+| Barbe, gonne, tenda, monete, sacco, boccioli | passa 6 nel filmato in Godot (`production/qa/evidence/creature-pipeline/leprecauno-fate/*_clip_godot.jpg`, video in `creature-test/animazioni/` nella cartella condivisa) |
+
+Da verificare: criterio 8, quando avranno un attacco vero nel gioco.
+

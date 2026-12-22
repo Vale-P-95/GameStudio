@@ -6,6 +6,7 @@ Venditore da fiera, circa 1 m al cappello e 1,26 m con la tenda: una tenda a spi
 | --- | --- |
 | `leprecauno_fiera.glb` | LOD0, 80.000 triangoli più occhi, più gli accessori, texture 4K incorporate |
 | `leprecauno_fiera_LOD1.glb`, `leprecauno_fiera_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+| `leprecauno_fiera_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point), texture 4K in JPEG |
 | `scripts/` | ritocchi riproducibili e impostazioni di occhi |
 
 ## Come è fatto

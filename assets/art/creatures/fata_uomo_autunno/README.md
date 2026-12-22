@@ -6,6 +6,7 @@ Uomo delle canne in autunno, circa 40 cm più le corna: due rami con foglie d'ac
 | --- | --- |
 | `fata_uomo_autunno.glb` | LOD0, 60.000 triangoli più occhi e quattro ali, più gli accessori, texture 4K incorporate |
 | `fata_uomo_autunno_LOD1.glb`, `fata_uomo_autunno_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+| `fata_uomo_autunno_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point, Dance), texture 4K in JPEG |
 | `scripts/` | ritocchi riproducibili e impostazioni di occhi e ali |
 
 ## Come è fatto
