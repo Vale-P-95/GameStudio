@@ -85,10 +85,12 @@ func _build() -> void:
 	var start := Button.new()
 	start.text = "UI.PRESETS.START"
 	start.pressed.connect(confirm)
+	UiSounds.click(start)
 	buttons.add_child(start)
 	var keep := Button.new()
 	keep.text = "UI.PRESETS.KEEP_DEFAULT"
 	keep.pressed.connect(keep_default)
+	UiSounds.click(keep)
 	buttons.add_child(keep)
 
 

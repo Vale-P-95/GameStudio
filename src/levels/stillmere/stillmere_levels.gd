@@ -6,6 +6,9 @@ extends RefCounted
 const DIR := "res://assets/art/3d/environments/stillmere/"
 ## Distance in metres at which each level of detail takes over.
 const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
+## Metres around a module, and around a house or a tower, where no plant grows.
+const CLEAR_MODULE := 3.0
+const CLEAR_HOUSE := 6.0
 
 
 ## Builds the pieces under `world`; does nothing when the file is missing.
@@ -20,13 +23,26 @@ static func build(world: StillmereWorld, path: String) -> void:
 		root.add_child(_build_piece(entry))
 
 
+## Discs [x, z, radius] that the dressing keeps free around the pieces of `path`.
+static func footprints(path: String) -> Array:
+	var discs := []
+	if not FileAccess.file_exists(path):
+		return discs
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for entry: Dictionary in data["pieces"]:
+		var piece := String(entry["piece"])
+		var wide := "house" in piece or "tower" in piece
+		discs.append([entry["x"], entry["z"], CLEAR_HOUSE if wide else CLEAR_MODULE])
+	return discs
+
+
 static func _build_piece(entry: Dictionary) -> StaticBody3D:
 	var piece := String(entry["piece"])
 	var body := StaticBody3D.new()
 	body.name = piece
 	body.collision_layer = StillmereWorld.LAYER_WORLD
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
-	body.rotation_degrees.y = float(entry["yaw"])
+	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
 	var scale := Vector3(1.0, float(entry["sy"]), 1.0)
 	for level in LOD_RANGES.size():
 		var suffix := "" if level == 0 else "_LOD%d" % level
@@ -42,6 +58,14 @@ static func _build_piece(entry: Dictionary) -> StaticBody3D:
 			if level + 1 < LOD_RANGES.size():
 				mesh.visibility_range_end = LOD_RANGES[level + 1]
 		body.add_child(model)
+	for door: Dictionary in entry.get("doors", []):
+		var leaf := _instance(
+			piece, "_" + String(door["file"]).get_basename().get_slice(piece + "_", 1)
+		)
+		if leaf != null:
+			leaf.position = Vector3(float(door["x"]), float(door["y"]), float(door["z"]))
+			leaf.rotation_degrees.y = float(door["yaw"])
+			body.add_child(leaf)
 	var solid := _instance(piece, "_collision") if bool(entry["solid"]) else null
 	if solid != null:
 		# The "-colonly" suffix makes the importer turn the mesh into a ready collision shape.

@@ -6,6 +6,7 @@ Commerciante grosso e basso, 86 cm: baffi bianchi, cappello a tesa larga, pancio
 | --- | --- |
 | `leprecauno_panciuto.glb` | LOD0, 80.000 triangoli più occhi, texture 4K incorporate |
 | `leprecauno_panciuto_LOD1.glb`, `leprecauno_panciuto_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+| `leprecauno_panciuto_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point), texture 4K in JPEG |
 | `scripts/` | ritocchi riproducibili e impostazioni di occhi |
 | `pipeline_report.json`, `pipeline_log.txt` | passi della pipeline: QA ed export PASS; il passo 10 (render di controllo) fallisce in cloud perché manca EGL |
 

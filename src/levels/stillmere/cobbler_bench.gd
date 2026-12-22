@@ -28,7 +28,7 @@ func _ready() -> void:
 	timer.autostart = true
 	timer.timeout.connect(_tap)
 	add_child(timer)
-	var station := Station.create("The little hammer  [E]", 2.4)
+	var station := Station.create(tr("The little hammer") + "  [E]", 2.4)
 	station.name = "Station"
 	station.used.connect(visit)
 	add_child(station)
@@ -44,36 +44,9 @@ func _ready() -> void:
 
 
 ## Opens the bench: collect what is ready, or order the next piece.
-func visit(player: Node3D) -> ChoicePanel:
-	var orders := GameSession.cobbler
-	orders.found = true
-	var panel: ChoicePanel
-	if orders.order != "" and orders.ready:
-		var done := load(orders.order) as WeaponPart
-		panel = ChoicePanel.create(
-			"The cobbler", "Done. %s, and not a stitch loose." % done.display_name
-		)
-		panel.add_choice(
-			"Take it",
-			func() -> void:
-				orders.collect()
-				orders.apply_to(player as Player)
-		)
-	elif orders.order != "":
-		panel = ChoicePanel.create("The cobbler", "Not yet. Bring a creature home first.")
-		panel.add_choice("Leave him to it")
-	else:
-		panel = ChoicePanel.create(
-			"The cobbler", "One piece at a time. Come back after your next hunt."
-		)
-		for path in CobblerOrders.OFFERS:
-			if orders.fitted.has(path):
-				continue
-			var part := load(path) as WeaponPart
-			panel.add_choice(part.display_name, func() -> void: orders.place(path))
-		panel.add_choice("Not today")
-	get_tree().root.add_child(panel)
-	return panel
+func visit(player: Node3D) -> DialogueBalloon:
+	GameSession.cobbler.found = true
+	return HearthTalk.open(self, "cobbler", [{"Cobbler": CobblerTalk.new(player as Player)}])
 
 
 func _fit() -> void:

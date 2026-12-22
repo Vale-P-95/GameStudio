@@ -16,7 +16,7 @@ const DEFAULT_SKY_TOP := Color("#8FB4CC")
 const DEFAULT_SKY_HORIZON := Color("#F2E3BF")
 ## Water of the bible (section 7): lake, ford and the Sink.
 const WATER_KINDS := {
-	"lake": {"deep": "#3F5C5C", "shallow": "#6F948C", "foam": "#DDE8E2", "fade": 1.5},
+	"lake": {"deep": "#284447", "shallow": "#3F625A", "foam": "#DDE8E2", "fade": 1.5},
 	"ford": {"deep": "#7C9A92", "shallow": "#9AB8B0", "foam": "#E4ECE6", "fade": 2.5},
 	"sink": {"deep": "#3E4A3C", "shallow": "#4A5040", "foam": "#B5A845", "fade": 0.8},
 	"river": {"deep": "#3F5A52", "shallow": "#7E9C8E", "foam": "#DCE6DE", "fade": 0.35},
@@ -54,6 +54,8 @@ static func sky_values(preset: Dictionary) -> Dictionary:
 			else top.lerp(fog, 0.5).darkened(0.12)
 		),
 		"cloud_coverage": float(preset.get("cloud_coverage", 0.5)),
+		# Below 0.7 the pale horizon band gets thinner and the blue comes down to eye level.
+		"horizon_curve": float(preset.get("horizon_curve", 0.7)),
 	}
 
 
@@ -104,6 +106,8 @@ static func make_reflection_probe(at: Vector3, extents: Vector3) -> ReflectionPr
 	probe.name = "WaterReflection"
 	probe.update_mode = ReflectionProbe.UPDATE_ONCE
 	probe.size = extents * 2.0
+	# A wide blend: at the default 1 m the box showed as a straight edge across the lake.
+	probe.blend_distance = 30.0
 	probe.position = at
 	probe.max_distance = 400.0
 	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
@@ -198,7 +202,7 @@ static func build_light_shafts(
 		axis = Vector3(axis.x, 0.3, axis.z).normalized()
 	for i in points.size():
 		var cone := CylinderMesh.new()
-		cone.top_radius = 0.3 + float(i % 3) * 0.25
+		cone.top_radius = 0.55 + float(i % 3) * 0.45
 		cone.bottom_radius = cone.top_radius * 1.8
 		cone.height = height
 		cone.cap_top = false

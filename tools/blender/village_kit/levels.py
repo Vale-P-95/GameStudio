@@ -11,6 +11,18 @@ def rough():
 def cord(mb, pts, r=.028, col=ROPE):
     """Corda ritorta lungo una serie di punti."""
     n = L3(6, 4, 3); vs, cs = [], []
+    if C.lod == 0 and r >= .017 and len(pts) > 1:                                                 # tre trefoli attorcigliati: creste chiare, solchi scuri
+        P_ = [Vector(p) for p in pts]; D = [0.]; [D.append(D[-1]+(b-a).length) for a, b in zip(P_, P_[1:])]; m = max(1, min(64, math.ceil(D[-1]/(2.6*r)))); pts, j = [], 0
+        for i in range(m+1):
+            q = D[-1]*i/m
+            while j < len(D)-2 and q > D[j+1]: j += 1
+            pts.append(P_[j].lerp(P_[j+1], (q-D[j])/max(1e-6, D[j+1]-D[j])))
+        tw = min(1.05, D[-1]/m/(8*r)*2*math.pi)
+        for i, p in enumerate(pts):
+            d = (pts[min(i+1, m)]-pts[max(i-1, 0)]).normalized(); s_ = d.cross(Vector((0, 0, 1))); s_ = s_.normalized() if s_.length > .05 else Vector((1, 0, 0)); t = s_.cross(d)
+            for k in range(6): a = math.pi*k/3+i*tw; vs.append(p+(s_*math.cos(a)+t*math.sin(a))*r*(.74 if k % 2 else 1.12)); cs.append(.46 if k % 2 else 1.06)
+        with tint(mb, col): mb.add(vs, [(i*6+k, (i+1)*6+k, (i+1)*6+(k+1) % 6, i*6+(k+1) % 6) for i in range(m) for k in range(6)], [uv(PLASTER, .5, .5)]*len(vs), cs)
+        return
     for i, p in enumerate(pts):
         d = (pts[min(i+1, len(pts)-1)]-pts[max(i-1, 0)]).normalized(); s_ = d.cross(Vector((0, 0, 1))); s_ = s_.normalized() if s_.length > .05 else Vector((1, 0, 0)); t = s_.cross(d)
         for k in range(n): a = 2*math.pi*k/n+i*.5; vs.append(p+(s_*math.cos(a)+t*math.sin(a))*r); cs.append(.62 if (k+i) % 3 == 0 else 1.)

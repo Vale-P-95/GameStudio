@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
 [ext_resource type="PackedScene" path="res://assets/ai-generated/rigs/kappa_rigged.glb" id="6_model"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="7_anim"]
+[ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/kappa_tired.res" id="20_tired"]
 [ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/kappa_clips.res" id="8_clips"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_voice.gd" id="7_voice"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_kappa_breath_01.wav" id="8_breath"]
@@ -37,7 +38,7 @@ shape = SubResource("Shape_body")
 [node name="Visual" type="Node3D" parent="."]
 
 [node name="Model" parent="Visual" instance=ExtResource("6_model")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+transform = Transform3D(-0.647, 0, 0, 0, 0.647, 0, 0, 0, -0.647, 0, 0, 0)
 
 [node name="Hitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("attacker")]
 collision_layer = 0
@@ -71,6 +72,8 @@ script = ExtResource("3_resolve")
 [node name="CreatureAnimator" type="Node" parent="."]
 script = ExtResource("7_anim")
 library = ExtResource("8_clips")
+tired_library = ExtResource("20_tired")
+tired_stride = 0.7
 walk_speed = 1.4
 run_speed = 3.5
 attack_contact = 0.45

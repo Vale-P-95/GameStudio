@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 106 · schede di dettaglio: 106 · prompt pronti: 50 · concept 2D: 29 · modelli 3D: 29 · immagini nel bestiario: 23.
+Creature: 106 · schede di dettaglio: 106 · prompt pronti: 50 · concept 2D: 30 · modelli 3D: 31 · immagini nel bestiario: 31.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -20,11 +20,11 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Jorōgumo | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) | sì | sì | sì | sì |
 | Kappa | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Kelpie | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
-| Makara | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì |  |
+| Makara | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Mokele-mbembe | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Naga | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Ninki Nanka | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
-| Rusalka | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì |  |
+| Rusalka | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Tarantasio | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Adaro | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) | sì |  |  |  |
 | Bahamut | Mari e coste | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
@@ -47,12 +47,12 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Kalanoro | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Laumė | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Leshy | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
-| Mapinguari | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
+| Mapinguari | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Rakshasa | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
-| Sasabonsam | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì |  |
+| Sasabonsam | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Squonk | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Tikbalang | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
-| Volpe a nove code | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
+| Volpe a nove code | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  | sì | sì |
 | Vukub-Cakix | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Almas | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Apep | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
@@ -72,13 +72,13 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Yali | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Yamata no Orochi | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì | sì | sì | sì |
 | Aigamuxa | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) | sì | sì | sì | sì |
-| Basilisco | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì |  |
+| Basilisco | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
 | Bonnacon | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) |  | sì | sì | sì |
 | Bulgasari | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Catoblepa | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Chupacabra | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Ghūl | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
-| Haetae | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì |  |
+| Haetae | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
 | Karkadann | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Khodumodumo | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
 | Manticora | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
@@ -86,7 +86,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Púca | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Qilin | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Taotie | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) | sì | sì | sì | sì |
-| Tepegöz | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  | sì | sì |  |
+| Tepegöz | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  | sì | sì | sì |
 | Anzû | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Garuda | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
 | Impundulu | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |

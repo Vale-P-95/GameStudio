@@ -16,6 +16,10 @@ var save_service := SaveService.new()
 var bestiary := Bestiary.new()
 ## Coins, materials, kit and weapon rack. Saved under "stores".
 var stores := Stores.new()
+## Loose objects taken or moved. Saved under "props".
+var props := PropState.new()
+## Wren's skills and points. Saved under "skills".
+var skills := SkillTree.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
 ## Onboarding hints, shown once each. Saved under "hints".
@@ -24,6 +28,10 @@ var hints := HintBook.new(_load_hints())
 var language := LanguageSettings.new()
 ## Volume sliders and mono output, kept in user settings.
 var audio := AudioVolumes.new()
+## The player's own keys and buttons, kept in user settings.
+var controls := ControlBindings.new()
+## Picture options, kept in user settings.
+var graphics := GraphicsSettings.new()
 ## Lessons of the first quarter hour already given. Saved under "onboarding".
 var onboarding := OnboardingState.new()
 ## The first-launch comfort switches, kept in user settings.
@@ -32,6 +40,8 @@ var presets := ComfortPresets.new()
 var map := MapKnowledge.new()
 ## The leprechaun's bench (I-115). Saved under "cobbler".
 var cobbler := CobblerOrders.new()
+## What was said and done that later scenes ask about. Saved under "story".
+var story := StoryState.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
@@ -39,14 +49,20 @@ var _saveables: Dictionary[String, Object] = {}
 func _ready() -> void:
 	register_saveable("bestiary", bestiary)
 	register_saveable("stores", stores)
+	register_saveable("props", props)
+	register_saveable("skills", skills)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
 	register_saveable("cobbler", cobbler)
+	register_saveable("story", story)
 	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
 	audio.load_saved()
+	controls.load_saved()
+	graphics.load_saved()
+	graphics.apply_window(get_window())
 	accessibility.load_assist()
 	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():
@@ -98,6 +114,9 @@ func apply_state(state: Dictionary) -> void:
 	for key in _saveables:
 		if state.has(key):
 			_saveables[key].load_state(state[key])
+	# A save older than the story starts it anew, not from the choices just made.
+	if not state.has("story"):
+		story.load_state({})
 
 
 ## Saves every registered system to `slot`.

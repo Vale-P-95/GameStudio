@@ -22,8 +22,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rig_clips_quadruped as quad  # noqa: E402
 
 DEFAULTS = {
-    "tired_idle_frames": 72, "tired_walk_frames": 46, "tired_breaths": 2,
+    "tired_idle_frames": 96, "tired_walk_frames": 46, "tired_breaths": 4,
     "droop": 1.0,  # quanto si accascia: 1 = hodag
+    "flank": 0.11,  # quanto si gonfiano i fianchi a ogni respiro (frazione)
+    "sway": 11.0,  # dondolio della testa, gradi
 }
 
 
@@ -33,8 +35,17 @@ def breath(t, count):
     return math.sin(phase + 0.5 * math.sin(phase))
 
 
-def droop(cfg, height, b):
-    """Scostamenti dalla posa di riposo per il fiato b. X positivo porta la punta in basso o indietro."""
+def pulse(t, start, length):
+    """0 fuori dalla finestra, una campana morbida (0-1-0) dentro."""
+    x = ((t - start) % 1.0) / length
+    return math.sin(math.pi * x) ** 2 if x < 1.0 else 0.0
+
+
+def droop(cfg, height, b, buckle=(0.0, 0.0), sway=0.0):
+    """Scostamenti dalla posa di riposo per il fiato b. X positivo porta la punta in basso o indietro.
+
+    buckle: quanto cede ora la zampa anteriore sinistra e la destra (0-1). sway: dondolio della testa (-1..1).
+    """
     k = cfg["droop"]
     pose = {
         "chest": (6 - 6 * b, 0, 0), "spine_01": (-3 - 3 * b, 0, 0),
@@ -48,8 +59,16 @@ def droop(cfg, height, b):
         pose[f"hind_upper{sfx}"] = (7, 0, 0)
         pose[f"hind_lower{sfx}"] = (-14, 0, 0)
         pose[f"hind_foot{sfx}"] = (7, 0, 0)
+    for sfx, w in zip((".L", ".R"), buckle):
+        pose = add(pose, {f"front_upper{sfx}": (-13 * w, 0, 0), f"front_lower{sfx}": (30 * w, 0, 0),
+                          f"front_foot{sfx}": (-17 * w, 0, 0)})
+    dip = buckle[0] + buckle[1]
+    lean = buckle[0] - buckle[1]  # il petto pende dalla parte che cede
+    swing = cfg["sway"] * sway
+    pose = add(pose, {"chest": (4 * dip, 7 * lean, 0), "neck_01": (6 * dip, 0, swing * 0.5),
+                      "neck_02": (3 * dip, 0, swing * 0.4), "head": (4 * dip, swing * 0.5, swing * 0.3)})
     pose = {name: tuple(a * k for a in v) for name, v in pose.items()}
-    pose["hips@loc"] = (0, 0, (-0.05 + 0.022 * b) * height * k)
+    pose["hips@loc"] = (0, 0, (-0.05 + 0.022 * b - 0.035 * dip) * height * k)
     return pose
 
 
@@ -61,25 +80,38 @@ def add(values, offsets):
 
 
 class Tired(quad.Clip):
-    """Una Clip che somma l'accasciamento a ogni chiave."""
+    """Una Clip che somma l'accasciamento a ogni chiave: respiro, fianchi, zampe che cedono, testa che dondola."""
 
     cfg = DEFAULTS
     breaths = 1
+    buckles = ((0.55, 0.3), None)  # (inizio, durata) nel ciclo, zampa sinistra e destra
 
     def key(self, frame, values):
         t = frame / (self.frames - 1)
         h = quad.height(self.arm)
-        super().key(frame, add(values, droop(self.cfg, h, breath(t, self.breaths))))
+        b = breath(t, self.breaths)
+        buckle = tuple(pulse(t, *window) if window else 0.0 for window in self.buckles)
+        super().key(frame, add(values, droop(self.cfg, h, b, buckle, math.sin(2 * math.pi * t))))
+        self.flanks(frame, max(0.0, b) * self.cfg["flank"] * self.cfg["droop"])
+
+    def flanks(self, frame, swell):
+        """Gonfia la cassa toracica (spine_02) e toglie il gonfiore dal petto, così zampe e collo non crescono."""
+        side, up = 1.0 + swell, 1.0 + swell * 0.55
+        for name, scale in (("spine_02", (side, 1.0, up)), ("chest", (1.0 / side, 1.0, 1.0 / up))):
+            bone = self.arm.pose.bones[name]
+            bone.scale = scale
+            bone.keyframe_insert("scale", frame=frame)
 
 
 def tired_idle(arm, cfg):
     n = cfg["tired_idle_frames"]
     Tired.breaths = cfg["tired_breaths"]
+    Tired.buckles = ((0.55, 0.3), None)
     c = Tired(arm, "TiredIdle", n + 1, True)
     tails = quad.chain(arm, "tail_")
     for f in range(0, n + 1, 2):
         t = f / n
-        v = {"head": (0, 0, 4 * math.sin(2 * math.pi * t))}
+        v = {}
         for i, pb in enumerate(tails[2:]):
             v[pb.name] = (0, 0, 4 * math.sin(2 * math.pi * t - i * 0.6))
         c.key(f, v)
@@ -88,7 +120,8 @@ def tired_idle(arm, cfg):
 
 def tired_walk(arm, cfg):
     walk_ph = {"hind.L": 0.0, "front.L": 0.25, "hind.R": 0.5, "front.R": 0.75}
-    Tired.breaths = 1
+    Tired.breaths = 2
+    Tired.buckles = ((0.2, 0.22), (0.7, 0.22))  # ogni anteriore cede mentre regge il peso
     original = quad.Clip
     quad.Clip = Tired
     try:

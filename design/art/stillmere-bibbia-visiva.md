@@ -96,6 +96,8 @@ Linguaggio comune: **colore piatto con una pennellata di variazione**, ombre blu
 
 Contorno: sepia `#2B1D14` sottile e a larghezza variabile (nessun pennello). **Edifici e props di arredo: contorno più sottile** (0,6 del valore delle creature), terreno e canne **senza contorno** (rumore visivo e costo).
 
+**Aggiornamento 22/12/2026:** i valori per categoria di edifici, arredi, rocce, muretti, tronchi e chiome sono in [revisione-grafica-2026-12-22.md](revisione-grafica-2026-12-22.md) ("Regola dei contorni del mondo").
+
 ## 5. Vegetazione
 
 | Elemento | Forma | Colore | Note per la costruzione |
@@ -140,7 +142,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 
 **Giorno, notte, vento e acqua (D-056, 22/12/2026).** Nodi `WindField`, `WaterMotion` e `DayNightCycle` in `src/levels/atmosphere/`, figli della scena di ogni terra.
 
-- **Ciclo:** il blocco `day_cycle` del file dei preset fissa le ore chiave (alba 6:12, mezzogiorno 12:30, tramonto 18:00, notte 22:30) e sfuma fra i preset della sezione 3. Il sole va da est a ovest passando a sud, di notte la stessa luce è la luna; cielo con stelle.
+- **Ciclo:** il blocco `day_cycle` del file dei preset fissa le ore chiave (alba 6:12, mezzogiorno 12:30, tramonto 18:00, notte 22:30) e sfuma fra i preset della sezione 3. Il sole va da est a ovest passando a sud, di notte la stessa luce è la luna; cielo con stelle. Il sole sorge alle 6:00 e tocca l'orizzonte alle 19:00, così alle 17:30-18:30 la luce è ancora radente e dorata (con il tramonto alle 18:00 il sole era spento proprio nelle viste del tramonto).
 - **Vento:** uno solo per terra (`wind_field`), con direzione fissa e forza che respira: piega canne, erba, chiome e i loro contorni, scorre sull'acqua.
 - **Acqua:** tre onde (22, 14 e 8 m, al massimo 10 cm) su una griglia che segue la camera; le barche le cavalcano; `Buoyancy` per i corpi liberi (spinta di Archimede).
 - **Ombre:** quattro cascate fuse fra loro, fino a 190 m. La prima cascata è corta, per ombre nitide vicino a Wren.
@@ -148,6 +150,8 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Panni e bandiere:** `storybook_cloth.gdshader` (nessuna simulazione).
 - **Raggi veri (PC potenti):** nebbia volumetrica con `god_rays` o l'argomento `--god-rays`, spenta di base.
 - **Ombre delle nuvole:** macchie morbide che scorrono col vento (`storybook_cloud_shadows.gdshader`), solo col sole alzato e secondo la copertura del cielo. Alba e tramonto hanno un bagliore più forte.
+- **Nuvole a pennellata:** il bordo delle nuvole è tirato lungo il vento (`brush_strength` in `storybook_sky.gdshader`) e cielo, ombre delle nuvole, foglie, acqua e stoffe seguono la stessa direzione (`wind_field`).
+- **Bordo dell'acqua:** schiuma rada e spezzata (`foam_strength` 0,55), mai un contorno continuo; l'acqua si assottiglia negli ultimi 0,6 m e lascia vedere il fondo (`shore_fade`, `edge_alpha`).
 - **Tonemap nel livello:** Filmic, bianco 4,0 (con il bianco a 1,0 la pelle di Wren si bruciava al mattino); esposizione 0,9 col sole alto e fino a 1,3 ad alba, tramonto e notte, con il 25% di luce ambiente in più a sole basso.
 
 ## 8. Inchiostro e segnali (VFX)

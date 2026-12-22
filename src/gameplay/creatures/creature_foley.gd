@@ -84,7 +84,10 @@ func _on_attack_started(attack: AttackData) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera != null:
 		far = far or not camera.is_position_in_frustum(_creature.global_position + Vector3.UP)
-	tell.stream = load(tell_path(attack.parryable, far))
+	# A low sweep is the red cue, deeper, like the creature's own warning.
+	tell.stream = load(tell_path(attack.parryable and not attack.jumpable, far))
+	var deep := voice.low_sweep_pitch if voice != null else 0.7
+	tell.pitch_scale = deep if attack.jumpable else 1.0
 	tell.play()
 
 

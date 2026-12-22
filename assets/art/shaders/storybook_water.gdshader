@@ -16,12 +16,18 @@ uniform vec3 shallow_color : source_color = vec3(0.56, 0.68, 0.64);
 uniform vec3 foam_color : source_color = vec3(0.87, 0.91, 0.89);
 // Metres of water over which the colour goes from shallow to deep.
 uniform float depth_fade = 1.5;
-uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.72;
+uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.9;
 uniform float alpha_deep : hint_range(0.0, 1.0) = 0.94;
 // Width of the foam strip on the shore (m) and how many painted bands it has.
 uniform float foam_distance = 0.25;
 uniform float foam_bands = 2.0;
 uniform float foam_speed = 0.12;
+// How white the foam gets; broken into patches so it never draws a solid outline.
+uniform float foam_strength : hint_range(0.0, 1.0) = 0.55;
+// Metres of depth over which the water thins out towards the shore and shows the bed.
+uniform float shore_fade = 0.6;
+// Opacity right at the water's edge, as a share of the opacity of open water.
+uniform float edge_alpha : hint_range(0.0, 1.0) = 0.35;
 
 uniform sampler2D normal_a : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D normal_b : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -38,7 +44,7 @@ uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 // How much of the banks, houses and trees shows in the water (screen space, 0 turns it off).
-uniform float reflection_strength : hint_range(0.0, 1.0) = 0.75;
+uniform float reflection_strength : hint_range(0.0, 1.0) = 1.0;
 
 varying vec2 world_xz;
 
@@ -104,6 +110,12 @@ void vertex() {
 void fragment() {
 	// Water depth along the view ray: scene depth behind the surface minus the surface depth.
 	float raw = texture(depth_texture, SCREEN_UV).r;
+	// Reeds and stakes are thinner than this cross: the foam looks past them, or every blade
+	// would wear a white ring. The depth is reversed, so the smallest is the farthest.
+	float past = raw;
+	vec2 cross_step = vec2(VIEWPORT_SIZE.y / VIEWPORT_SIZE.x, 1.0) * 0.009;
+	past = min(past, texture(depth_texture, SCREEN_UV + vec2(cross_step.x, 0.0)).r);
+	past = min(past, texture(depth_texture, SCREEN_UV - vec2(cross_step.x, 0.0)).r);
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 	vec4 ndc = vec4(vec3(SCREEN_UV, raw) * 2.0 - 1.0, 1.0);
 #else
@@ -112,6 +124,13 @@ void fragment() {
 	vec4 view = INV_PROJECTION_MATRIX * ndc;
 	view.xyz /= view.w;
 	float depth = max(VERTEX.z - view.z, 0.0);
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	vec4 far_view = view;
+#else
+	vec4 far_view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, past, 1.0);
+	far_view.xyz /= far_view.w;
+#endif
+	float foam_depth = max(VERTEX.z - far_view.z, 0.0);
 
 	float deep = clamp(depth / depth_fade, 0.0, 1.0);
 	vec3 col = mix(shallow_color, deep_color, deep);
@@ -119,9 +138,12 @@ void fragment() {
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), fresnel_power);
 	col = mix(col, fresnel_color, rim * fresnel_strength);
 
-	float shore = 1.0 - clamp(depth / foam_distance, 0.0, 1.0);
+	float shore = 1.0 - clamp(foam_depth / foam_distance, 0.0, 1.0);
 	float bands = step(0.55, fract(shore * foam_bands + TIME * foam_speed));
 	float foam = clamp(step(0.85, shore) + bands * smoothstep(0.0, 0.25, shore), 0.0, 1.0);
+	// The red channel of the normal map swings around 0.5: use it to tear the foam apart.
+	float tear = texture(normal_a, world_xz * 0.11 + wind_field.xy * TIME * 0.01).r;
+	foam *= smoothstep(0.46, 0.56, tear) * foam_strength;
 	col = mix(col, foam_color, foam);
 
 	vec2 uv = world_xz * wave_scale;
@@ -139,7 +161,7 @@ void fragment() {
 	if (reflection_strength > 0.0 && FRONT_FACING) {
 		vec4 hit = reflection(VERTEX, ray, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
 		float facing = clamp(dot(up, VIEW), 0.0, 1.0);
-		mirror = hit.a * reflection_strength * mix(1.0, 0.35, facing) * (1.0 - foam);
+		mirror = hit.a * reflection_strength * mix(1.0, 0.55, facing) * (1.0 - foam);
 		seen = hit.rgb;
 	}
 
@@ -147,5 +169,7 @@ void fragment() {
 	EMISSION = seen * mirror;
 	ROUGHNESS = mix(roughness, 1.0, foam);
 	SPECULAR = 0.5;
-	ALPHA = clamp(mix(alpha_shallow, alpha_deep, deep) + foam, 0.0, 1.0);
+	float body = mix(alpha_shallow, alpha_deep, deep);
+	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));
+	ALPHA = clamp(body + foam, 0.0, 1.0);
 }

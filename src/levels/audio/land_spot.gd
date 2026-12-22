@@ -11,6 +11,30 @@ extends AudioStreamPlayer3D
 var _wait := 0.0
 
 
+## The crackle of one fire (a hearth, the forge), heard from a few steps away.
+static func add_fire(parent: Node, at: Vector3, index: int) -> LandSpot:
+	var spot := LandSpot.new()
+	spot.name = "Crackle%d" % index
+	spot.stream = load("res://audio/ambience/amb_seven_fires_%02d.ogg" % (index % 2 + 1))
+	spot.unit_size = 3.0
+	spot.max_distance = 18.0
+	spot.volume_db = -10.0
+	spot.position = at
+	parent.add_child(spot)
+	return spot
+
+
+## Ropes, planks and poles of the stilt village, between its three houses.
+static func add_stilt_village(parent: Node, at: Vector3) -> void:
+	var spot := LandSpot.new()
+	spot.name = "BoatmenVillage"
+	spot.stream = load("res://audio/ambience/amb_boatmen_village_01.ogg")
+	spot.unit_size = 8.0
+	spot.max_distance = 55.0
+	spot.position = at
+	parent.add_child(spot)
+
+
 ## Water lapping at four points of the edge of a lake ellipse (`c`, `a`, `b`).
 static func add_lake_shore(parent: Node, lake: Dictionary, level: float) -> void:
 	if lake.is_empty():

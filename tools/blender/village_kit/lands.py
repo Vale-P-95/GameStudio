@@ -55,7 +55,10 @@ def stilt_hut(R):
         for y in (-3.2, -5.2): log(mb, R, (x, y, -.9), (x, y, .55), .07, wob=.2)
     log(mb, R, (D-.1, -D+.3, F), (D+.5, -D-.3, F+2.6), .03, .015, wob=.1); log(mb, R, (D-.2, -D+.5, F), (D+.7, -D+.2, F+2.3), .03, .015, wob=.1)
     for x, c in ((-1.9, '#C9573E'), (2.0, '#8FB0B8')):
-        with put(mb, x, -D-.12, F-.55), tint(mb, c): lathe(mb, [(0, 0, .8), (.09, .06, 1), (.09, .26, 1), (0, .32, .9)], PLASTER, n=L3(12, 8, 5))
+        cord(mb, [Vector((x, -D-.02, F+.10)), Vector((x, -D-.13, F+.04)), Vector((x+.01, -D-.13, F-.12)), Vector((x, -D-.12, F-.24))], .014)   # galleggianti da rete appesi al bordo del piano
+        with put(mb, x, -D-.12, F-.55):
+            with tint(mb, c): lathe(mb, [(0, 0, .8), (.075, .03, .9), (.095, .10, 1), (.095, .22, 1), (.07, .29, .95), (0, .32, .9)], PLASTER, n=L3(12, 8, 5))
+            with tint(mb, '#D8C49A'): lathe(mb, [(.099, .135, .9), (.102, .15, 1), (.102, .18, 1), (.099, .195, .9)], PLASTER, n=L3(12, 8, 5))
     merge(mb, pot(R, 1.1, True), -.1, -a-.35, F+.16); merge(mb, basket(R, .24, .2), -1.2, -a-.35, F+.16)
     pts = [(math.cos(t)*rr_, math.sin(t)*rr_) for t, rr_ in ((R.uniform(-.4, 3.6), R.uniform(2.6, 3.8)) for _ in range(26))]
     for x, y in pts:                                                                              # canne e tife
@@ -135,23 +138,37 @@ def loggers_house(R):
                 log(mb, R, (x, ye+.05*s_*-1, z0+.02), (x, ye+s_*.38, z0+.10), .14, .10, wob=.1, seg=2); log(mb, R, (x, ye+s_*.36, z0+.09), (x, ye+s_*.52, z0+.36), .10, .05, wob=.1, seg=2)
             log(mb, R, (sg*(X+.4), 0, zR+.10), (sg*(X+1.0), 0, zR+.24), .15, .12, wob=.1, seg=2); log(mb, R, (sg*(X+.98), 0, zR+.22), (sg*(X+1.2), 0, zR+.62), .12, .05, wob=.1, seg=2)
         log(mb, R, (-X-.7, 0, zR+.08), (X+.7, 0, zR+.08), .13, wob=.1)
-    for sg, ye, z0 in ((-1, yp-.35, zE-.52), (1, Y+.75, zE-.35)):                                  # tetto di assi per il lungo della falda
-        f = lambda u, v: Vector((lerp(-X-.65, X+.65, u), ye*(1-v), lerp(z0, zR, v))); sheet(mb, f, 6, 2, W_NAT[1], .45, lambda u, v: (tri_wave(u*4), v), flip=sg > 0); sheet(mb, lambda u, v: f(u, v)-Vector((0, 0, .08)), 6, 2, W_NAT[1], .45, lambda u, v: (tri_wave(u*4), v), flip=sg < 0)
-        for v0, v1 in ((0, .55), (.5, 1.)):
-            n = L3(26, 15, 7)
-            with tint(mb, '#9A7A58'):
-                for i in range(n):
-                    a, b = f((i+.5)/n, max(0, v0+R.uniform(-.04, .01))), f((i+.5)/n, v1); d = b-a; M = Matrix.Rotation(math.atan2(d.z, d.y), 4, 'X'); plank(mb, R, (a+b)/2+Vector((0, 0, .05+.05*(v0 < .4)*0+.05*(v0 == 0))), ((2*X+1.3)/n-.015, d.length, .05), M, long=1, bev=.012)
-        turf(mb, R, lambda u, v: f(lerp(.12, .8, u), .86+.13*v)+Vector((0, 0, .13)), 8, 1, 70, (.08, .2)); turf(mb, R, lambda u, v: f(lerp(.3, .62, u), .50+.10*v)+Vector((0, 0, .13)), 4, 1, 60, (.06, .16))
+    for sg, ye, z0 in ((-1, yp-.35, zE-.52), (1, Y+.75, zE-.35)):                                  # falde di scandole scure sfalsate, coperte di muschio
+        f = lambda u, v: Vector((lerp(-X-.65, X+.65, u), ye*(1-v), lerp(z0, zR, v)-.07*math.sin(math.pi*u)*v)); plank_roof(mb, R, f, 2*X+1.3, 4, .36, 1.45, hang=.17)
     with put(mb, -2.1, .55, H+.4):
         with tint(mb, '#9AA0A0'): round_chimney(mb, R, .50, 2.15, .40)
     for x0, x1 in ((-3.6, -1.6), (1.6, 3.6)): plank(mb, R, ((x0+x1)/2, yp+.12, .48), (x1-x0, .38, .10)); [log(mb, R, (x, yp+.12, -.05), (x, yp+.12, .44), .11, wob=.1, seg=1) for x in (x0+.25, x1-.25)]
     merge(mb, woodpile(R, 1.6, 6), -X-1.2, -.1, 0, 90)
-    for x, y, h in ((-1.0, yp-.75, .42), (-2.2, yp-.9, .5), (1.2, yp-1.2, .38), (3.6, yp-.6, .45)): log(mb, R, (x, y, -.05), (x, y, h), .24, .22, wob=.12)
-    log(mb, R, (1.2, yp-1.2, .36), (1.55, yp-1.35, .95), .025, seg=1); plank(mb, R, (1.22, yp-1.2, .45), (.06, .05, .22), long=2); [log(mb, R, (R.uniform(.4, 2.4), yp-1.5+R.uniform(-.3, .4), .07), (R.uniform(.4, 2.4), yp-1.2+R.uniform(-.3, .4), .07), .07, seg=1) for _ in range(L3(6, 3, 1))]
+    with tint(mb, '#4A2A20'):                                                                     # stoppa scura fra i tronchi: niente luce che passa
+        for sg in (-1, 1):
+            with put(mb, sg*X, 0, 0, 90*sg): mb.add([(-Y, .03, .02), (Y, .03, .02), (Y, .03, H+.1), (0, .03, H+1.55), (-Y, .03, H+.1)], [(0, 1, 2, 3, 4)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(5)], [.62]*5, smooth=False)
+        for x0, x1 in ((-X, dx0), (dx1, X)): mb.add([(x0, -Y-.03, .02), (x1, -Y-.03, .02), (x1, -Y-.03, H), (x0, -Y-.03, H)], [(0, 1, 2, 3)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(4)], [.62]*4, smooth=False)
+        mb.add([(X, Y+.03, .02), (-X, Y+.03, .02), (-X, Y+.03, H), (X, Y+.03, H)], [(0, 1, 2, 3)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(4)], [.62]*4, smooth=False)
+    for k in range(L3(3, 3, 2)):                                                                  # catasta di ceppi contro la parete di destra
+        for i in range(9-k): y = lerp(-1.35, 1.35, (i+.5+k*.5)/9); bark_log(mb, R, (X+.30+R.uniform(-.03, .03), y, .17+k*.27), (X+1.02+R.uniform(-.06, .06), y, .17+k*.27), .148*R.uniform(.88, 1.04), seg=1)
+    with tint(mb, rd): [log(mb, R, (X+.62, y, -.3), (X+.62, y, 1.05), .07, wob=.14) for y in (-1.62, 1.62)]
+    if C.lod < 2:                                                                                 # attrezzi appesi sotto il portico
+        zt = 1.62
+        for x, k in ((-3.28, 0), (-1.30, 1), (.86, 0), (3.28, 1)):
+            with put(mb, x, -Y-r-.055, zt): plank(mb, R, (0, 0, .10), (.34, .05, .09), bev=.012); log(mb, R, (-.08, 0, .09), (-.08, -.15, .13), .017, seg=1); log(mb, R, (.08, 0, .09), (.08, -.15, .13), .017, seg=1)
+            if k: [cord(mb, [Vector((x+math.sin(a)*w_, -Y-r-.12-.02*q, zt-.17-math.cos(a)*h_)) for a in [6.2832*i/12 for i in range(13)]], .020) for q, (w_, h_) in enumerate(((.13, .27), (.15, .30), (.11, .25)))]
+            else:
+                with put(mb, x-.02, -Y-r-.13, zt+.02): mb.M = mb.M @ Matrix.Rotation(math.radians(90), 4, 'Y'); axe(mb, R, (0, 0, -.18), 0, 0, .95)
+        for x in (-2.95, -2.6, -.95, .72, 1.08, 2.62, 2.95): herbs(mb, R, x+R.uniform(-.05, .05), H-.56, yp+.16)
+        lantern(mb, R, -1.0, yp+.12, H-.55)
+        for x, L_ in ((-3.52, 1.7), (-3.38, 1.45), (3.50, 1.6)): lay(mb, R, Vector((x, -Y-.62, .02)), Vector((x+.05, -Y-.22, L_)), .14, .035, Vector((1, 0, 0)))
+        with put(mb, 1.22, -Y-.55, 0): barrel(mb, R, .27, .74)
+        rope_coil(mb, R, -.95, yp-.35, .03, .24, 4); chips(mb, R, 1.3, yp-1.2, 1.0, 34)
+    for x, y, h in ((-1.0, yp-.75, .42), (-2.2, yp-.9, .5), (1.2, yp-1.2, .38), (3.6, yp-.6, .45)): bark_log(mb, R, (x, y, -.05), (x, y, h), .25, .22, seg=2)
+    axe(mb, R, (1.2, yp-1.2, .40), 25, -14, .85); [log(mb, R, (R.uniform(.4, 2.4), yp-1.5+R.uniform(-.3, .4), .07), (R.uniform(.4, 2.4), yp-1.2+R.uniform(-.3, .4), .07), .07, seg=1) for _ in range(L3(6, 3, 1))]
     for x in (-3.0, -2.75, 2.8, 3.0): herbs(mb, R, x, 1.95, -Y-r-.15)
     lantern(mb, R, 1.35, yp+.0, 1.75)
-    return mb, [((-X-.2, -Y-.2, -.4), (X+.2, Y+.2, H+.4)), ((-X, -1.2, H+.4), (X, 1.2, H+1.5)), ((-3.6, yp-.1, 0), (-1.6, yp+.32, .52)), ((1.6, yp-.1, 0), (3.6, yp+.32, .52))]+[((x-.2, yp-.05, -.4), (x+.2, yp+.35, H)) for x in (-X-.35, -1.35, 1.35, X+.35)]
+    return mb, [((-X-.2, -Y-.2, -.4), (X+.2, Y+.2, H+.4)), ((-X, -1.2, H+.4), (X, 1.2, H+1.5)), ((X+.2, -1.6, 0), (X+1.05, 1.6, .85)), ((-3.6, yp-.1, 0), (-1.6, yp+.32, .52)), ((1.6, yp-.1, 0), (3.6, yp+.32, .52))]+[((x-.2, yp-.05, -.4), (x+.2, yp+.35, H)) for x in (-X-.35, -1.35, 1.35, X+.35)]
 def tree_house(R):
     mb = MB(); F = 3.5; bark = '#8E6E54'
     tr = lambda z: 1.05+1.1*math.exp(-max(0, z)/.75)-.035*z
@@ -217,12 +234,7 @@ def tea_shop(R):
                         if (i+q) % 2 and not doors:
                             with tint(mb, rd): [plank(mb, R, (cx+sg*L/k*.32, -.10, z+.48+h/2), (L/k*.17, .05, h), long=2, bev=.01) for sg in (-1, 1)]
     def skirt_roof(a, b, a2, b2, z, h, ov=.75):
-        for (x, y, rz, L), hw, hd, tw, td in zip(face_sides(-a, a, -b, b), (a, b, a, b), (b, a, b, a), (a2, b2, a2, b2), (b2, a2, b2, a2)):
-            with put(mb, 0, 0, 0, rz):
-                f = lambda u, v: Vector((lerp(-(hw+ov), hw+ov, u)*1.0*lerp(1, tw/(hw+ov), v), lerp(-(hd+ov), -td, v), z+h*v**1.12)); roof_face(mb, R, f, 'slate', '#5F7286', su=.42, sv=.32, T=.10)
-                log(mb, R, f(0, 0)+Vector((0, 0, .06)), f(0, 1)+Vector((0, 0, .06)), .075, wob=.06, seg=2)
-            for i in range(L3(7, 5, 3)): 
-                with put(mb, 0, 0, 0, rz): t = L3(7, 5, 3); xx = lerp(-hw, hw, (i+.5)/t); log(mb, R, (xx, -hd+.1, z+.02), (xx, -hd-ov+.12, z-.10), .055, wob=.08, seg=1)
+        swept_hip(mb, R, a, b, ov, z-.08, h, a2, b2, spots=((0, .24, .35, .09, .22), (0, .70, .30, .12, .20), (1, .5, .4, .15, .22), (2, .4, .4, .15, .2)), up=.36)
     z1 = T2; storey(2.9, 2.0, z1, 2.25, True, 5); za = z1+2.20; skirt_roof(2.9, 2.0, 2.15, 1.45, za-.12, .85, .95)
     z2 = za+.60; storey(2.2, 1.5, z2, 1.35, False, 5); zb = z2+1.32; skirt_roof(2.2, 1.5, 1.45, 1.0, zb-.12, .75, .72)
     z3 = zb+.55; storey(1.55, 1.1, z3, 1.65, False, 3); zc = z3+1.62
@@ -230,7 +242,7 @@ def tea_shop(R):
     with tint(mb, gr):
         for x, y, rz, L in face_sides(-2.0, 2.0, -1.55, 1.55):
             with put(mb, x, y, 0, rz): rail(mb, R, (0, 0, z3+.05), (L, 0, z3+.05), .62, 4)
-    gable_roof(mb, R, -2.15, 2.15, 1.75, zc-.25, zc+1.25, 'slate', '#5F7286', flare=.08, su=.38, sv=.30)
+    swept_gable(mb, R, -2.10, 2.10, 1.75, zc-.25, zc+1.15, spots=((.25, .5, .14, .22), (.74, .3, .10, .16)))
     for sg in (-1, 1):
         with put(mb, sg*1.55, 0, zc, 90*sg):
             gable_tri(mb, 1.1, .98, '#EADFC4')
@@ -245,8 +257,8 @@ def tea_shop(R):
     with put(mb, 1.75, -2.5, T2): plank(mb, R, (0, 0, .42), (1.2, .34, .07)); [log(mb, R, (sg*.45, 0, 0), (sg*.45, 0, .4), .06, seg=1) for sg in (-1, 1)]
     return mb, [((-4.75, -3.75, -.4), (4.75, 3.75, T1)), ((-3.85, -2.9, T1), (3.85, 2.9, T2)), ((-2.95, -2.05, T2), (2.95, 2.05, za)), ((-2.2, -1.5, za), (2.2, 1.5, zb)), ((-2.05, -1.6, zb), (2.05, 1.6, z3+.06)), ((-1.55, -1.1, z3), (1.55, 1.1, zc+1.0))]+[((-1.5, -3.7-.32*3, -.2), (.3, -3.7, 0), 0., T1), ((-1.5, -2.85-.30*3, T1-.2), (.3, -2.85, T1), T1, T2)]
 def water_mill(R):
-    mb = MB(); a, H = 1.75, 3.15; gr = '#5E8C68'
-    with tint(mb, '#9AA6AC'):
+    mb = MB(); a, H = 1.75, 3.15; gr = '#5A6CA8'
+    with tint(mb, '#B9B3A2'):
         for q, (x, y, rz, w) in enumerate(face_sides(-a, a, -a, a)):
             with put(mb, x, y, 0, rz): stone_wall(mb, R, w, H, z0=-.8, hole=(w/2-.55, w/2+.55, -1, 2.1) if q == 3 else None, row=(.30, .42), wd=(.45, .95), d=.13)
         with put(mb, 1.15, -a-1.25, 0): [stone_field(mb, R, -.45, .45, -.8, 1.15, .14, row=(.28, .36), wd=(.4, .6))]; [([None for _ in ()])]
@@ -260,17 +272,17 @@ def water_mill(R):
     for sg in (-1, 1): log(mb, R, (sg*1.3, -a, H-1.0), (sg*1.3, -b-.6, H-.05), .10, wob=.1)
     for q, (x, y, rz, L) in enumerate(face_sides(-b, b, -b, b)):
         with put(mb, x, y, 0, rz):
-            timber_wall(mb, R, L, h, z+.05, '#E6DCC4', 4, (0, 3) if q % 2 else (), wood=gr)
+            timber_wall(mb, R, L, h, z+.05, CREAM, 4, (0, 3) if q % 2 else (), wood=gr)
             with tint(mb, gr): beam(mb, R, (0, z+.75), (L, z+.75), .14, .15)
             for xx in ((L*.375, L*.625) if q == 0 else (L/2,)):
                 with put(mb, xx, -.06, z+.95): win(mb, R, .62, .75, frame=gr, lit=True)
-    with put(mb, -1.45, -b-.02, z+.05): door(mb, R, .8, 1.75, arch=False, col='#7A8F6A', step=False)
+    with put(mb, -1.45, -b-.02, z+.05): door(mb, R, .8, 1.75, arch=False, col='#4F66A0', stones=False, step=False)
     zE = z+h; zR = zE+1.75
     for y, rz in ((-b, 0), (b, 180)):
         with put(mb, 0, y, 0, rz):
             with put(mb, -b, 0, 0): plank_wall(mb, R, 2*b, 1, zE, '#A8906A', top=lambda x: 1.6*(1-abs(x-b)/b))
             with tint(mb, gr): beam(mb, R, (-b, zE), (0, zE+1.66), .18, .2); beam(mb, R, (b, zE), (0, zE+1.66), .18, .2); beam(mb, R, (0, zE), (0, zE+1.5), .15, .17); beam(mb, R, (-b, zE), (b, zE), .18, .2)
-    with put(mb, 0, 0, 0, 90): gable_roof(mb, R, -b-.8, b+.45, b+.55, zE-.38, zR, 'slate', '#5F7286', sag=.06, flare=.08, su=.42, sv=.34)
+    with put(mb, 0, 0, 0, 90): swept_gable(mb, R, -b-.75, b+.45, b+.55, zE-.38, zR-.02, spots=((.28, .30, .16, .20), (.72, .60, .16, .22), (.10, .70, .07, .16)))
     with tint(mb, '#8A6A4C'):                                                                     # canaletta, dal retro fin sopra la ruota
         for (p, q) in (((-3.6, -a-.62, 3.05), (.10, -a-.62, 2.72)),):
             p, q = Vector(p), Vector(q); c_ = (p+q)/2; M = Matrix.Rotation(-math.atan2(q.z-p.z, q.x-p.x), 4, 'Y'); L = (q-p).length
@@ -281,6 +293,7 @@ def water_mill(R):
     log(mb, R, (b-.1, -b+.3, zE-.35), (b+1.65, -b+.1, zE-.15), .08, wob=.1); log(mb, R, (b, -b+.3, zE-1.1), (b+.9, -b+.2, zE-.28), .06, wob=.1, seg=2); log_iron(mb, R, (b+1.5, -b+.12, zE-.18), (b+1.5, -b+.12, zE-.75)); lantern(mb, R, b+1.5, -b+.12, zE-.9)
     with put(mb, -b-.1, -b-.45, z+.05): barrel(mb, R, .26, .6)
     for i in range(12): t = R.uniform(0, 6.28); d = R.uniform(2.3, 2.9); boulder(mb, R, (math.cos(t)*d, abs(math.sin(t))*d*.9+(-.2 if i % 2 else 0), -.35), (R.uniform(.6, 1.3), R.uniform(.5, 1.0), R.uniform(.6, 1.1)), .16)
+    cushions_(mb, R, [(R.choice((-1, 1))*R.uniform(1.7, 1.95), R.uniform(-1.6, 1.8), R.uniform(-.2, H-.3), R.uniform(.16, .30)) for _ in range(9)]+[(R.uniform(-1.6, 0), -a-.12, R.uniform(.2, H-.4), R.uniform(.16, .28)) for _ in range(5)]); red_lantern(mb, R, -b-.35, -b-.35, zE-.5)
     return mb, [((-a-.1, -a-.1, -.8), (a+.1, a+.1, H)), ((-b-.5, -b-.75, H), (b+.85, b+.1, H+.16)), ((-b, -b, H), (b, b, zE+.9)), ((.65, -a-1.7, -.8), (1.65, -a-1.0, 1.35))]
 def water_wheel(R):
     """Ruota ad acqua: piano XZ, asse lungo Y, origine al mozzo."""
@@ -341,7 +354,7 @@ def tide_tower(R):
         for i in range(L3(30, 22, 12)):
             a = 360*i/L3(30, 22, 12); q = 2.15+.30*(i % 2); s_ = R.uniform(.6, 1.0)
             if 283 < a < 317: continue
-            boulder(mb, R, (math.cos(math.radians(a))*q, math.sin(math.radians(a))*q, -.4+.35*((i+1) % 2)), (s_*1.1, s_*1.1, s_*1.25), .22)
+            chunk(mb, R, (math.cos(math.radians(a))*q, math.sin(math.radians(a))*q, -.05+.35*((i+1) % 2)), (s_*1.25, s_*1.15, s_*1.15), True, C.lod == 0)
     with put(mb, 0, 0, 0, 0, 0, -4.5):
         with tint(mb, '#EDE2CC'): drum(mb, R, r0, -.5, H, r1)
         drum_stones(mb, R, rr(.8), .7, H-.3, .05, keep=.22, r1=r1, skip=[(280, 320, -1, 2.9)], inset=.015)
@@ -354,7 +367,7 @@ def tide_tower(R):
         for i in range(12):
             with on_drum(mb, r1-.05, 30*i): log(mb, R, (0, .05, zg-.75), (0, -.72, zg-.06), .07, wob=.1, seg=2)
         with tint(mb, te): lathe(mb, [(1.12, zg, .7), (1.12, zg+.55, 1), (1.2, zg+.58, 1), (1.2, zg+.68, 1)], PLASTER, n=L3(16, 12, 8)); lathe(mb, [(1.2, zg+1.78, .8), (1.2, zg+1.92, 1), (1.05, zg+1.95, .9)], PLASTER, n=L3(16, 12, 8)); [log(mb, R, (math.cos(a)*1.08, math.sin(a)*1.08, zg+.6), (math.cos(a)*1.08, math.sin(a)*1.08, zg+1.85), .055, wob=.03, seg=1) for a in [2*math.pi*i/8 for i in range(8)]]
-        with tint(mb, '#F6D88A'): lathe(mb, [(1.02, zg+.66, .85), (1.02, zg+1.82, 1.)], PLASTER, n=L3(16, 12, 8))
+        with tint(mb, '#F6D88A'): lathe(mb, [(1.02, zg+.66, .85), (1.02, zg+1.82, 1.)], FIRE, n=L3(16, 12, 8))
         roof_face(mb, R, cone_f(1.62, .05, zg+1.82, 1.45, lambda v: (1-v)**1.1), 'slate', '#54687E', su=.30, sv=.26, curved=3, T=.10)
         with tint(mb, te): lathe(mb, [(.13, zg+3.2, .8), (.16, zg+3.32, 1), (0, zg+3.48, 1)], PLASTER, n=8)
         log_iron(mb, R, (0, 0, zg+3.4), (0, 0, zg+4.15)); [log_iron(mb, R, (-.32*c_, -.32*s_, zg+3.85), (.32*c_, .32*s_, zg+3.85)) for c_, s_ in ((1, 0), (0, 1))]

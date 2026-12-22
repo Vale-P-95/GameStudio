@@ -40,9 +40,9 @@ const OUTFIT_BODY := "OutfitBody"
 ## Solved from the bone's rest frame: see the equipment README.
 @export var back_offset := Transform3D(
 	Basis(
-		Vector3(-0.8233, -0.3132, 0.4734),
-		Vector3(-0.3168, -0.4385, -0.8410),
-		Vector3(0.4710, -0.8424, 0.2619)
+		Vector3(-0.8421, -0.2861, 0.4572),
+		Vector3(-0.1023, -0.7476, -0.6561),
+		Vector3(0.5296, -0.5993, 0.6004)
 	),
 	Vector3(0.0917, -0.2688, -0.0008)
 )
@@ -282,6 +282,19 @@ func show_quick_tool(tool: QuickToolData) -> void:
 	model.transform = off_hand_offset
 	model.add_to_group(QUICK_TOOL_GROUP)
 	hand.add_child(model)
+
+
+## Takes the weapon out of Wren's hands while she handles something else, and
+## gives it back.
+func set_hands_free(free: bool) -> void:
+	for hand: Node in [hand_mount, slot(off_hand_bone)]:
+		if hand == null:
+			continue
+		for child in hand.get_children():
+			if child.is_in_group(WeaponVisual.GROUP):
+				(child as Node3D).visible = not free
+	if placeholder != null and free:
+		placeholder.visible = false
 
 
 ## While Wren aims the sling (`ranged` non-null) the hand weapon goes out of

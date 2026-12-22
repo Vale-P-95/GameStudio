@@ -1,0 +1,224 @@
+## The painted ground of a land and what grows on it, driven by its dressing file: storybook
+## paint of the terrain (`ground`), paths, thick grass and litter around the viewer
+## (`grass_rings`), rock walls (`cliffs`), far horizon (`horizon`) and scattered props (`rules`).
+## Every block is optional: a land without them keeps the plain terrain of the blockout.
+class_name LandGround
+extends RefCounted
+
+## Painted ground above this blend (0-1) carries no grass.
+const GRASS_PAINT_LIMIT := 0.6
+## Litter (0-1) on open ground, and what the middle of a path adds.
+const LITTER := 0.35
+## Grass keeps this far above the water (m).
+const SHORE := 0.12
+
+## Reeds stand between these heights over the water (m), densest between the inner two.
+const REED_BAND: Array[float] = [-0.75, -0.35, 0.18, 0.42]
+
+## Half width of the painted band and of its soft border by path kind (m), and their layer.
+var painted_paths: Dictionary = {}
+var path_layer := 1
+## Layers that hold no litter (slabs, ploughed soil).
+var bare_layers: Array[int] = []
+var water_level := -INF
+var zones: LandZones
+var grass: Array[GrassRing] = []
+var cliffs: CliffDressing
+## Wear of the painted edges.
+var wear := FastNoiseLite.new()
+
+var _reed_beds := FastNoiseLite.new()
+var _dressing: LandDressing
+var _terrain: Terrain3D
+var _layout: StillmereLayout
+var _rules: Dictionary = {}
+var _height_at: Callable
+
+
+func _init() -> void:
+	wear.seed = 606
+	wear.frequency = 0.16
+	_reed_beds.seed = 909
+	_reed_beds.frequency = 0.03
+
+
+## `rules` is the dressing file of the land; `height_at` a Callable(x, z) -> float.
+func setup(
+	terrain: Terrain3D, layout: StillmereLayout, rules: Dictionary, height_at: Callable
+) -> void:
+	_terrain = terrain
+	_layout = layout
+	_rules = rules
+	_height_at = height_at
+	if layout.has_water():
+		water_level = layout.water_level()
+	if rules.has("ground"):
+		TerrainQuality.paint_storybook(terrain, rules["ground"], patches(), _road_map())
+
+
+## `patches` block of the land (GroundPatches), empty when it has none.
+func patches() -> Dictionary:
+	return _rules.get("patches", {})
+
+
+## True when the land has a painted ground: its paths are painted too, not laid as ribbons.
+func is_painted() -> bool:
+	return _rules.has("ground")
+
+
+## True when the paths of this kind are painted on the ground.
+func paints(kind: String) -> bool:
+	return is_painted() and painted_paths.has(kind)
+
+
+## Adds to `host` the scattered dressing, the rock walls, the grass and the horizon.
+func build(host: Node3D) -> LandDressing:
+	var size := _layout.terrain_size()
+	var dressing := LandDressing.new()
+	dressing.name = "Dressing"
+	host.add_child(dressing)
+	dressing.build(_rules, _layout, size, _height_at, zones)
+	_dressing = dressing
+	if _rules.has("horizon"):
+		var horizon := HorizonRing.new()
+		horizon.name = "Horizon"
+		horizon.setup(_rules["horizon"], size * 0.5, _height_at, patches())
+		host.add_child(horizon)
+	if _rules.has("cliffs"):
+		cliffs = CliffDressing.new()
+		cliffs.name = "Cliffs"
+		host.add_child(cliffs)
+		cliffs.build(_rules["cliffs"], patches(), _layout, size, _height_at)
+	for spec: Dictionary in _rules.get("grass_rings", []):
+		var ring := GrassRing.new()
+		ring.name = "GrassRing%d" % grass.size()
+		var allowed := holds_litter if spec.get("litter", false) else grows_grass
+		if spec.get("reeds", false):
+			allowed = grows_reeds
+		ring.setup(spec, patches(), _height_at, allowed, zones)
+		host.add_child(ring)
+		grass.append(ring)
+	return dressing
+
+
+## Grass (0-1) stays inside the land and out of the water, and thins out towards roads,
+## squares, fields and stream.
+func grows_grass(x: float, z: float) -> float:
+	if _is_off_land(x, z):
+		return 0.0
+	var spot := Vector3(x, 0.0, z)
+	var data := _terrain.data
+	# On a steep bank, painted or not, the bare earth shows.
+	var flat := smoothstep(0.80, 0.93, data.get_normal(spot).y)
+	if data.get_control_auto(spot):
+		return flat
+	return flat * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
+
+
+## Reeds (0-1) stand in wide beds along the shore, their feet in shallow water or wet mud, away
+## from paths and points of interest.
+func grows_reeds(x: float, z: float) -> float:
+	var half := _layout.terrain_size() * 0.5 - 1.0
+	if absf(x) > half or absf(z) > half or not is_finite(water_level):
+		return 0.0
+	var over := float(_height_at.call(x, z)) - water_level
+	if over < REED_BAND[0] or over > REED_BAND[3]:
+		return 0.0
+	var bed := smoothstep(-0.05, 0.22, _reed_beds.get_noise_2d(x, z))
+	if bed <= 0.0 or _dressing.is_kept_clear(x, z):
+		return 0.0
+	var wet := smoothstep(REED_BAND[0], REED_BAND[1], over)
+	return bed * wet * (1.0 - smoothstep(REED_BAND[2], REED_BAND[3], over))
+
+
+## Pebbles, twigs and straw (0-1) lie everywhere but on the bare layers; the middle of a path
+## holds fewer of them than its edges.
+func holds_litter(x: float, z: float) -> float:
+	if _is_off_land(x, z):
+		return 0.0
+	var spot := Vector3(x, 0.0, z)
+	var data := _terrain.data
+	if data.get_control_auto(spot):
+		return LITTER
+	if data.get_control_overlay_id(spot) in bare_layers:
+		return 0.0
+	return LITTER + 0.35 * sin(PI * data.get_control_blend(spot))
+
+
+func _is_off_land(x: float, z: float) -> bool:
+	var half := _layout.terrain_size() * 0.5 - 1.0
+	if absf(x) > half or absf(z) > half:
+		return true
+	return is_finite(water_level) and float(_height_at.call(x, z)) < water_level + SHORE
+
+
+## Paints every path whose kind is in `painted_paths`.
+func paint_paths() -> void:
+	for line: Array in _painted_lines():
+		paint_line(line[0], float(line[1][0]), float(line[1][1]), path_layer)
+
+
+## A band along `points`: full within `core` metres, gone after `soft` more. `strength` (0-1) is
+## the paint at the heart of the line.
+func paint_line(points: Array, core: float, soft: float, layer: int, strength := 1.0) -> void:
+	var reach := core + soft
+	for i in points.size() - 1:
+		var a := Vector2(float(points[i][0]), float(points[i][1]))
+		var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+		var low := (a.min(b) - Vector2.ONE * reach).floor()
+		var high := (a.max(b) + Vector2.ONE * reach).ceil()
+		for x in range(int(low.x), int(high.x) + 1):
+			for z in range(int(low.y), int(high.y) + 1):
+				var at := Vector2(x, z)
+				var away := at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b))
+				# Worn edges, never parallel to the road.
+				away += wear.get_noise_2d(x, z) * minf(core * 0.55, 1.6)
+				if away < reach:
+					paint_point(at, layer, strength * (1.0 - smoothstep(core, reach, away)))
+
+
+## Covers a polygon with one layer, over whatever was painted before.
+func paint_area(points: Array, layer: int) -> void:
+	var shape := PackedVector2Array()
+	for point: Array in points:
+		shape.append(Vector2(float(point[0]), float(point[1])))
+	var box := Rect2(shape[0], Vector2.ZERO)
+	for point in shape:
+		box = box.expand(point)
+	for x in range(ceili(box.position.x), floori(box.end.x) + 1):
+		for z in range(ceili(box.position.y), floori(box.end.y) + 1):
+			if Geometry2D.is_point_in_polygon(Vector2(x, z), shape):
+				_terrain.data.set_control_blend(Vector3(x, 0.0, z), 0.0)
+				paint_point(Vector2(x, z), layer, 1.0)
+
+
+## Blends `layer` over layer 0 at one ground vertex; the strongest paint wins.
+func paint_point(at: Vector2, layer: int, strength: float) -> void:
+	var data := _terrain.data
+	var spot := Vector3(at.x, 0.0, at.y)
+	if not data.get_control_auto(spot) and data.get_control_blend(spot) > strength:
+		return
+	data.set_control_auto(spot, false)
+	data.set_control_base_id(spot, 0)
+	data.set_control_overlay_id(spot, layer)
+	data.set_control_blend(spot, strength)
+
+
+## Hands the painted control map to the renderer. Call once, after all the paint.
+func finish_paint() -> void:
+	_terrain.data.update_maps(Terrain3DRegion.TYPE_CONTROL)
+
+
+func _painted_lines() -> Array:
+	var lines := []
+	var paths := _layout.paths()
+	for key: String in paths:
+		var band: Array = painted_paths.get(paths[key]["kind"], [])
+		if not band.is_empty():
+			lines.append([paths[key]["pts"], band])
+	return lines
+
+
+func _road_map() -> Image:
+	var lines := _painted_lines().map(func(line: Array) -> Array: return [line[0], line[1][0]])
+	return RoadMap.build(lines, _layout.terrain_size())

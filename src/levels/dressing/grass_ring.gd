@@ -80,6 +80,7 @@ static func make_material(spec: Dictionary, patches: Dictionary) -> ShaderMateri
 	paint.set_shader_parameter("freshness", float(spec.get("freshness", 0.25)))
 	paint.set_shader_parameter("thins_out", float(spec.get("thins_out", 1.0)))
 	paint.set_shader_parameter("sway", float(spec.get("sway", 0.16)))
+	paint.set_shader_parameter("floats", float(spec.get("floats", 0.0)))
 	for key: String in ["fade_in", "fade_out"]:
 		if spec.has(key):
 			paint.set_shader_parameter(key, Vector2(float(spec[key][0]), float(spec[key][1])))

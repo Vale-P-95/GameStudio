@@ -206,6 +206,9 @@ msgstr "Damage taken"
 msgid "UI.ASSIST.SPEED"
 msgstr "Game speed"
 
+msgid "UI.ASSIST.SHAKE"
+msgstr "Camera shake"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Mark attacks from out of view"
 
@@ -220,6 +223,114 @@ msgstr "Breath sac"
 
 msgid "Splendour"
 msgstr "Splendour"
+
+msgid "UI.HUD.PROP_TAKE"
+msgstr "Take {name} [{key}]"
+
+msgid "UI.HUD.PROP_MOVE"
+msgstr "Lift {name} [{key}]"
+
+msgid "UI.HUD.PROP_EXAMINE"
+msgstr "Look at {name} [{key}]"
+
+msgid "UI.HUD.PROP_PUT"
+msgstr "Put down [{key}]"
+
+msgid "UI.HUD.PROP_BACK"
+msgstr "Put back [{key}]"
+
+msgid "UI.PROP.APPLE"
+msgstr "Apple"
+
+msgid "UI.PROP.LOAF"
+msgstr "Loaf"
+
+msgid "UI.PROP.CHEESE"
+msgstr "Cheese"
+
+msgid "UI.PROP.COINS"
+msgstr "Coins"
+
+msgid "UI.PROP.KEY"
+msgstr "Key"
+
+msgid "UI.PROP.HERBS"
+msgstr "Herbs"
+
+msgid "UI.PROP.BOTTLE"
+msgstr "Ink bottle"
+
+msgid "UI.PROP.CANDLE"
+msgstr "Candle"
+
+msgid "UI.PROP.STUB"
+msgstr "Candle stub"
+
+msgid "UI.PROP.TANKARD"
+msgstr "Tankard"
+
+msgid "UI.PROP.PLATE"
+msgstr "Plate"
+
+msgid "UI.PROP.BOWL"
+msgstr "Bowl"
+
+msgid "UI.PROP.JUG"
+msgstr "Jug"
+
+msgid "UI.PROP.STOOL"
+msgstr "Stool"
+
+msgid "UI.PROP.BUCKET"
+msgstr "Bucket"
+
+msgid "UI.PROP.BASKET"
+msgstr "Basket"
+
+msgid "UI.PROP.BOOTS"
+msgstr "Boots"
+
+msgid "UI.PROP.CLOTH"
+msgstr "Folded cloth"
+
+msgid "UI.PROP.BOOK"
+msgstr "Book"
+
+msgid "UI.PROP.PAPERS"
+msgstr "Papers"
+
+msgid "UI.PROP.BOARD"
+msgstr "Notice board"
+
+msgid "UI.PROP.GRAPES"
+msgstr "Grapes"
+
+msgid "UI.PROP.JAR"
+msgstr "Jar"
+
+msgid "UI.PROP.KNIFE"
+msgstr "Knife"
+
+msgid "UI.PROP.CHISEL"
+msgstr "Chisel"
+
+msgid "UI.PROP.COIL"
+msgstr "Rope coil"
+
+msgid "UI.PROP.RAG"
+msgstr "Rag"
+
+msgid "UI.PROP.SHEETS"
+msgstr "Papers"
+
+msgid "UI.PROP.SPOON"
+msgstr "Spoon"
+
+msgid "UI.PROP.LOGS"
+msgstr "Logs"
+
+msgid "UI.PROP.VEG"
+msgstr "Vegetables"
 
 msgctxt "dialogue"
 msgid "Boatman"
@@ -283,3 +394,438 @@ msgstr "The page for this one does not mention a dragon."
 
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Talk"
+
+msgid "UI.PROP.FOLDED"
+msgstr "Folded cloth"
+
+msgid "UI.PROP.MORTAR"
+msgstr "Mortar"
+
+msgid "UI.PROP.QUILL"
+msgstr "Quill"
+
+msgctxt "dialogue"
+msgid "Woodcutter"
+msgstr "Woodcutter"
+
+msgctxt "dialogue"
+msgid "Herder"
+msgstr "Herder"
+
+msgctxt "dialogue"
+msgid "Woman at the racks"
+msgstr "Woman at the racks"
+
+msgctxt "dialogue"
+msgid "Cobbler"
+msgstr "Cobbler"
+
+msgctxt "dialogue"
+msgid "Three stumps in the cut woods, gouged twice, both at the same height."
+msgstr "Three stumps in the cut woods, gouged twice, both at the same height."
+
+msgctxt "dialogue"
+msgid "Keep downwind of its lair. You will smell it before you see it."
+msgstr "Keep downwind of its lair. You will smell it before you see it."
+
+msgctxt "dialogue"
+msgid "It bellows from the clearing. It never comes out to where we can see."
+msgstr "It bellows from the clearing. It never comes out to where we can see."
+
+msgctxt "dialogue"
+msgid "There is a stone by the ford with old peelings and a broken basket."
+msgstr "There is a stone by the ford with old peelings and a broken basket."
+
+msgctxt "dialogue"
+msgid "The post on the bank says BOW FIRST. It was there before the village."
+msgstr "The post on the bank says BOW FIRST. It was there before the village."
+
+msgctxt "dialogue"
+msgid "Watch from the flat stone on the north bank at dusk, and stay low."
+msgstr "Watch from the flat stone on the north bank at dusk, and stay low."
+
+msgctxt "dialogue"
+msgid "You can see it from the shrine spit, lying long among the reeds."
+msgstr "You can see it from the shrine spit, lying long among the reeds."
+
+msgctxt "dialogue"
+msgid "Where the reeds have turned yellow, do not breathe deep."
+msgstr "Where the reeds have turned yellow, do not breathe deep."
+
+msgctxt "dialogue"
+msgid "When it moves, every bird on the lake gets up at once."
+msgstr "When it moves, every bird on the lake gets up at once."
+
+msgctxt "dialogue"
+msgid "Nothing left to hunt. Tonight we talk of fish and weather."
+msgstr "Nothing left to hunt. Tonight we talk of fish and weather."
+
+msgctxt "dialogue"
+msgid "Done. {{Cobbler.ready_name()}}, and not a stitch loose."
+msgstr "Done. {{Cobbler.ready_name()}}, and not a stitch loose."
+
+msgctxt "dialogue"
+msgid "Not yet. Bring a creature home first."
+msgstr "Not yet. Bring a creature home first."
+
+msgctxt "dialogue"
+msgid "One piece at a time. Come back after your next hunt."
+msgstr "One piece at a time. Come back after your next hunt."
+
+msgctxt "dialogue"
+msgid "Leather wrap"
+msgstr "Leather wrap"
+
+msgctxt "dialogue"
+msgid "Glue and rope"
+msgstr "Glue and rope"
+
+msgctxt "dialogue"
+msgid "Bundle of reeds"
+msgstr "Bundle of reeds"
+
+msgctxt "dialogue"
+msgid "Not today"
+msgstr "Not today"
+
+msgctxt "dialogue"
+msgid "Leather wrap it is."
+msgstr "Leather wrap it is."
+
+msgctxt "dialogue"
+msgid "Glue and rope it is."
+msgstr "Glue and rope it is."
+
+msgctxt "dialogue"
+msgid "Reeds it is."
+msgstr "Reeds it is."
+
+msgid "Sit at the table"
+msgstr "Sit at the table"
+
+msgid "The little hammer"
+msgstr "The little hammer"
+
+msgid "Notebook"
+msgstr "Notebook"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "As found:"
+msgstr "As found:"
+
+msgid "Only the name."
+msgstr "Only the name."
+
+msgid "Heard, not yet written:"
+msgstr "Heard, not yet written:"
+
+msgid "Links waiting: %d of %d"
+msgstr "Links waiting: %d of %d"
+
+msgid "No notes yet. Watch, listen, follow the signs."
+msgstr "No notes yet. Watch, listen, follow the signs."
+
+msgid "What it looks like"
+msgstr "What it looks like"
+
+msgid "Where it lives"
+msgstr "Where it lives"
+
+msgid "What it does"
+msgstr "What it does"
+
+msgid "What it fears or respects"
+msgstr "What it fears or respects"
+
+msgid "Its tale"
+msgstr "Its tale"
+
+msgid "Hodag"
+msgstr "Hodag"
+
+msgid "Kappa"
+msgstr "Kappa"
+
+msgid "Tarantasio"
+msgstr "Tarantasio"
+
+msgid "Savage."
+msgstr "Savage."
+
+msgid "Drowns."
+msgstr "Drowns."
+
+msgid "Devours. Fouls the air. Kill."
+msgstr "Devours. Fouls the air. Kill."
+
+msgid "Horned, with a row of spines down its back."
+msgstr "Horned, with a row of spines down its back."
+
+msgid "A sickening smell goes before it."
+msgstr "A sickening smell goes before it."
+
+msgid "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+msgstr "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+
+msgid "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true."
+msgstr "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true."
+
+msgid "Hodag: lumberjack folklore of northern Wisconsin, made famous by Eugene Shepard's staged capture near Rhinelander (1893-1896), later admitted to be a hoax."
+msgstr "Hodag: lumberjack folklore of northern Wisconsin, made famous by Eugene Shepard's staged capture near Rhinelander (1893-1896), later admitted to be a hoax."
+
+msgid "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head."
+msgstr "The size of a child. Green, beaked, web-handed, with a shell on its back and a dish of water on its head."
+
+msgid "Bow to it and it must bow back. The dish empties and its strength goes."
+msgstr "Bow to it and it must bow back. The dish empties and its strength goes."
+
+msgid "Fond of cucumbers, and of wrestling."
+msgstr "Fond of cucumbers, and of wrestling."
+
+msgid "A spirit of rivers, ponds and fords. Once it was a killer: it drowned people and dragged horses and oxen under. Now it is more mischief than malice. A farmer saw one hauling his horse into the river. The horse hauled the kappa to the stable instead, and the farmer tore off its arm. The kappa wept and begged for it. In return it swore to do no more harm and gave him the recipe for a medicine. People still leave cucumbers in the stream."
+msgstr "A spirit of rivers, ponds and fords. Once it was a killer: it drowned people and dragged horses and oxen under. Now it is more mischief than malice. A farmer saw one hauling his horse into the river. The horse hauled the kappa to the stable instead, and the farmer tore off its arm. The kappa wept and begged for it. In return it swore to do no more harm and gave him the recipe for a medicine. People still leave cucumbers in the stream."
+
+msgid "Kappa: river spirit of Japanese folklore. The bow, the water dish, the cucumbers and the bone-setting medicine recipe come from Edo-period tales."
+msgstr "Kappa: river spirit of Japanese folklore. The bow, the water dish, the cucumbers and the bone-setting medicine recipe come from Edo-period tales."
+
+msgid "A great water serpent. It lies in the shallows, among the reeds."
+msgstr "A great water serpent. It lies in the shallows, among the reeds."
+
+msgid "Its breath brings fever. The reeds yellow where it has breathed."
+msgstr "Its breath brings fever. The reeds yellow where it has breathed."
+
+msgid "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground."
+msgstr "It fears those who drain the marsh. Someone stopped it once, and afterwards the lake sank into the ground."
+
+msgid "The boatmen"
+msgstr "The boatmen"
+
+msgid "Gran"
+msgstr "Gran"
+
+msgid "For centuries the dragon held the lake and the land around it. A knight came for glory and killed it, and his house has carried a serpent on its crest ever since. After, the lake sank away, and great bones are still shown in a shrine."
+msgstr "For centuries the dragon held the lake and the land around it. A knight came for glory and killed it, and his house has carried a serpent on its crest ever since. After, the lake sank away, and great bones are still shown in a shrine."
+
+msgid "For centuries the dragon held the lake and the land around it. A holy man came down to help the boatmen and stopped it. After, the lake sank away, and great bones are still shown in a shrine."
+msgstr "For centuries the dragon held the lake and the land around it. A holy man came down to help the boatmen and stopped it. After, the lake sank away, and great bones are still shown in a shrine."
+
+msgid "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
+msgstr "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
+
+msgid "ITEM.AMMO.RIVER_STONE"
+msgstr "River stones"
+
+msgid "ITEM.AMMO.CLAY_SHOT"
+msgstr "Clay shot"
+
+msgid "ITEM.AMMO.COLOUR_BALL"
+msgstr "Colour balls"
+
+msgid "UI.CONTROLS.TITLE"
+msgstr "Controls"
+
+msgid "UI.CONTROLS.NOTE"
+msgstr "Choose a box, then press the new key or button. Esc keeps the old one. Inputs already in use swap places."
+
+msgid "UI.CONTROLS.PRESS"
+msgstr "Press…"
+
+msgid "UI.CONTROLS.KEYBOARD"
+msgstr "Keyboard"
+
+msgid "UI.CONTROLS.PAD"
+msgstr "Gamepad"
+
+msgid "UI.CONTROLS.RESET"
+msgstr "Restore defaults"
+
+msgid "UI.CONTROLS.CLOSE"
+msgstr "Close"
+
+msgid "UI.CONTROLS.MOVE_FORWARD"
+msgstr "Move forward"
+
+msgid "UI.CONTROLS.MOVE_BACK"
+msgstr "Move back"
+
+msgid "UI.CONTROLS.MOVE_LEFT"
+msgstr "Move left"
+
+msgid "UI.CONTROLS.MOVE_RIGHT"
+msgstr "Move right"
+
+msgid "UI.CONTROLS.JUMP"
+msgstr "Jump"
+
+msgid "UI.CONTROLS.DODGE_SPRINT"
+msgstr "Dodge / sprint (pad)"
+
+msgid "UI.CONTROLS.WALK_TOGGLE"
+msgstr "Walk on/off"
+
+msgid "UI.CONTROLS.ATTACK_LIGHT"
+msgstr "Light attack"
+
+msgid "UI.CONTROLS.ATTACK_HEAVY"
+msgstr "Heavy attack"
+
+msgid "UI.CONTROLS.BLOCK"
+msgstr "Guard"
+
+msgid "UI.CONTROLS.LOCK_ON"
+msgstr "Lock on"
+
+msgid "UI.CONTROLS.LOCK_TARGET_PREV"
+msgstr "Previous target"
+
+msgid "UI.CONTROLS.LOCK_TARGET_NEXT"
+msgstr "Next target"
+
+msgid "UI.CONTROLS.BOW"
+msgstr "Bow (greeting)"
+
+msgid "UI.CONTROLS.SLING"
+msgstr "Sling"
+
+msgid "UI.CONTROLS.SWITCH_WEAPON"
+msgstr "Change weapon"
+
+msgid "UI.CONTROLS.TOOL_1"
+msgstr "Tool 1"
+
+msgid "UI.CONTROLS.TOOL_2"
+msgstr "Tool 2"
+
+msgid "UI.CONTROLS.TOOL_3"
+msgstr "Tool 3"
+
+msgid "UI.CONTROLS.TOOL_4"
+msgstr "Tool 4"
+
+msgid "UI.CONTROLS.INTERACT"
+msgstr "Interact"
+
+msgid "UI.CONTROLS.PASSAGE"
+msgstr "Passage"
+
+msgid "UI.CONTROLS.BESTIARY"
+msgstr "Book"
+
+msgid "UI.BESTIARY.CONTROLS"
+msgstr "Controls"
+
+msgid "UI.CONTROLS.DODGE"
+msgstr "Dodge"
+
+msgid "UI.CONTROLS.SPRINT"
+msgstr "Sprint"
+
+msgid "KEY.MOUSE_4"
+msgstr "Wheel up"
+
+msgid "KEY.MOUSE_5"
+msgstr "Wheel down"
+
+msgid "UI.CONTROLS.SLING_AMMO"
+msgstr "Change ammunition"
+
+msgid "HINT.SLING"
+msgstr "{key}: hold to aim the sling, release to throw; a tap is a quick shot"
+
+msgid "HINT.SLING_AMMO"
+msgstr "{key}: change the sling ammunition"
+
+msgid "HINT.PASSAGE"
+msgstr "{key}: use the Passage you learned"
+
+msgid "UI.MENU.SUBTITLE"
+msgstr "Choose a land"
+
+msgid "UI.MENU.STILLMERE"
+msgstr "Stillmere, the marsh"
+
+msgid "UI.MENU.CEDAR"
+msgstr "Cedar Deep, the cedar forest"
+
+msgid "UI.MENU.PLAINS"
+msgstr "Hollow Plains"
+
+msgid "UI.MENU.RANGE"
+msgstr "Practice ground"
+
+msgid "UI.MENU.LOADING"
+msgstr "Loading…"
+
+msgid "UI.MENU.GRAPHICS"
+msgstr "Graphics"
+
+msgid "UI.MENU.AUDIO"
+msgstr "Audio"
+
+msgid "UI.MENU.CONTROLS"
+msgstr "Controls"
+
+msgid "UI.MENU.LANGUAGE"
+msgstr "Language: {name}"
+
+msgid "UI.MENU.QUIT"
+msgstr "Quit game"
+
+msgid "UI.PAUSE.TITLE"
+msgstr "Paused"
+
+msgid "UI.PAUSE.RESUME"
+msgstr "Resume"
+
+msgid "UI.PAUSE.MENU"
+msgstr "Main menu"
+
+msgid "UI.GRAPHICS.TITLE"
+msgstr "Graphics"
+
+msgid "UI.GRAPHICS.FULLSCREEN"
+msgstr "Full screen"
+
+msgid "UI.GRAPHICS.WINDOW"
+msgstr "Window size"
+
+msgid "UI.GRAPHICS.QUALITY"
+msgstr "Quality (shadows, glow)"
+
+msgid "UI.GRAPHICS.SCALE"
+msgstr "3D resolution"
+
+msgid "UI.GRAPHICS.AA"
+msgstr "Anti-aliasing"
+
+msgid "UI.GRAPHICS.VSYNC"
+msgstr "V-sync"
+
+msgid "UI.GRAPHICS.FPS"
+msgstr "Frame limit"
+
+msgid "UI.GRAPHICS.ON"
+msgstr "On"
+
+msgid "UI.GRAPHICS.OFF"
+msgstr "Off"
+
+msgid "UI.GRAPHICS.DEFAULT"
+msgstr "Default"
+
+msgid "UI.GRAPHICS.NONE"
+msgstr "None"
+
+msgid "UI.GRAPHICS.LOW"
+msgstr "Low"
+
+msgid "UI.GRAPHICS.MEDIUM"
+msgstr "Medium"
+
+msgid "UI.GRAPHICS.HIGH"
+msgstr "High"
+
+msgid "UI.GRAPHICS.DONE"
+msgstr "Done"

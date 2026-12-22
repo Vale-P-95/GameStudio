@@ -6,7 +6,7 @@ Questo bestiario descrive 106 creature del mondo di gioco, raggruppate per l’a
 
 Nel mondo di gioco ogni creatura nasce da una sorgente di inchiostro vivo, già con la sua forma definitiva, e ha un solo aspetto, quello descritto qui. Le testimonianze di chi la incontra non la cambiano: dicono dove trovarla, cosa teme, come affrontarla o conviverci. La scrittura con l'inchiostro vivo la ferma nella pagina. Sono fatte d'inchiostro: per questo sanguinano nero e non muoiono mai. La regola completa è in [bibbia-narrativa.md](../narrative/bibbia-narrativa.md), "Come nasce una creatura".
 
-Ogni scheda indica ambiente, indole (benevola, ambigua od ostile) e taglia, poi descrive la creatura in cinque parti: descrizione, aspetto, comportamento, ambientazione e storia. Il mito reale da cui nasce ogni creatura, con le fonti, è nella scheda separata **Note interne**, che serve solo al team.
+Ogni scheda indica ambiente, indole (benevola, ambigua od ostile), taglia, altezza e peso (misure rispetto a Wren, alto 1,70 m: regole in [proporzioni.md](../art/proporzioni.md)), poi descrive la creatura in cinque parti: descrizione, aspetto, comportamento, ambientazione e storia. Il mito reale da cui nasce ogni creatura, con le fonti, è nella scheda separata **Note interne**, che serve solo al team.
 
 Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue immagini entrano nella scheda, in fondo, sotto **Immagini**: il riferimento Higgsfield e una vista del modello 3D. Vale sia per questo file sia per il documento Claude.
 
@@ -15,6 +15,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 ### Ahuizotl
 
 *Acque · ostile · piccola*
+
+**Misure.** Altezza e ingombro: 30 cm al garrese, 45 cm di corpo più la coda. Peso: 9 kg.
 
 **Descrizione.** L’ahuizotl è un animale acquatico dei laghi e dei corsi d’acqua. Afferra chi si avvicina alla riva e lo trascina sott’acqua. Si dice che serva gli dèi della pioggia.
 
@@ -30,6 +32,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 *Acque · ambigua · enorme*
 
+**Misure.** Altezza e ingombro: circa 30 m di lunghezza. Peso: 9 t.
+
 **Descrizione.** Amaru è un grande serpente alato, venerato come essere sacro. Abita sotto terra e in fondo ai laghi e ai fiumi. Custodisce le acque che irrigano i campi.
 
 **Aspetto.** È un serpente con le ali e il corpo ondulato. Ha occhi di cristallo, muso rossastro, testa di lama, corna di cervo e coda di pesce. In alcune immagini porta teste di uccello e di puma. Una sua forma ha ali d’aquila, un’altra scaglie d’argento.
@@ -43,6 +47,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 ### Anguana
 
 *Acque · ambigua · umana*
+
+**Misure.** Altezza e ingombro: 1,65 m. Peso: 55 kg.
 
 **Descrizione.** Le anguane sono donne delle acque di montagna. Abitano sorgenti, torrenti, laghetti e grotte. Per natura non sono né buone né cattive.
 
@@ -60,9 +66,13 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 ![Anguana, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/anguana/anguana_stile_c_34.jpg)
 
+![Anguana, primo piano del volto](../../assets/art/concept/creatures/anguana/anguana_primo_piano_volto_34_stile_c.jpg)
+
 ### Camahueto
 
 *Acque · ostile · enorme*
+
+**Misure.** Altezza e ingombro: 3 m al garrese, 5 m di lunghezza da adulto. Peso: 4 t.
 
 **Descrizione.** Il Camahueto è un toro leggendario con un solo corno sulla fronte. Nasce nei fiumi o sotto terra. Da adulto corre verso il mare, distruggendo tutto.
 
@@ -77,6 +87,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 ### Cuero
 
 *Acque · ostile · grande*
+
+**Misure.** Altezza e ingombro: 80 cm sull'acqua, 3 m di diametro. Peso: 180 kg.
 
 **Descrizione.** Il Cuero è un essere acquatico simile a una pelle distesa sull’acqua. Il suo nome significa “pelle”. Attacca uomini e animali che entrano in acqua.
 
@@ -99,6 +111,8 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 ### Fate
 
 *Acque · ambigua · minuscola*
+
+**Misure.** Altezza e ingombro: 35 cm. Peso: 300 g.
 
 **Descrizione.** Le fate dei canneti sono un piccolo popolo che vive ai margini delle paludi. La gente li chiama “la buona gente”, per prudenza. Sono cortesi con chi è cortese e pericolose con chi non lo è. Non amano essere ringraziate a voce: preferiscono un pasto lasciato fuori dalla porta.
 
@@ -132,6 +146,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · ostile · grande*
 
+**Misure.** Altezza e ingombro: 1,36 m con le spine, 3,5 m di lunghezza con la coda. Peso: 450 kg.
+
 **Descrizione.** L’hodag è una bestia feroce delle paludi boscose. Fa parte delle creature terribili dei racconti dei taglialegna. Oggi è il simbolo di una città di legnaioli.
 
 **Aspetto.** Ha corna sulla testa e una fila di spine lungo il corpo. La sua figura cornuta e spinosa è inconfondibile. Si dice che emani un odore nauseante. Quasi tutte le immagini note derivano dai disegni di un solo testimone.
@@ -146,11 +162,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Hodag, riferimento Higgsfield](../../assets/art/concept/creatures/hodag/hodag_riferimento_higgsfield.jpg)
 
+![Hodag, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/hodag/hodag_tavola_multivista.jpg)
+
 ![Hodag, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/hodag/hodag_stile_c_34.jpg)
+
+![Hodag, primo piano del muso](../../assets/art/concept/creatures/hodag/hodag_primo_piano_volto_34_stile_c.jpg)
 
 ### Idra
 
 *Acque · ostile · enorme*
+
+**Misure.** Altezza e ingombro: 6 m con i colli alzati, 15 m di lunghezza. Peso: 6 t.
 
 **Descrizione.** L’Idra è un serpente acquatico con molte teste. Vive in una palude malsana. È figlia di una stirpe di mostri antichissimi.
 
@@ -166,6 +188,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · ambigua · enorme*
 
+**Misure.** Altezza e ingombro: circa 25 m di lunghezza. Peso: 7 t.
+
 **Descrizione.** L’inkanyamba è un grande serpente delle acque, legato alle tempeste. È una figura rispettata e temuta. Quando si muove, il cielo cambia.
 
 **Aspetto.** È un serpente enorme che vive immerso nell’acqua. Alcuni racconti gli danno una testa simile a quella di un cavallo. Si annuncia con nubi scure e vento forte.
@@ -179,6 +203,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Jorōgumo
 
 *Acque · ambigua · umana*
+
+**Misure.** Altezza e ingombro: 1,75 m in forma di donna; ragno con zampe aperte di 3,7 m. Peso: 55 kg da donna, 200 kg da ragno.
 
 **Descrizione.** La jorōgumo è un ragno che prende l’aspetto di una donna bellissima. Il suo nome significa “donna-ragno”. Usa la bellezza per attirare le prede nella sua tela.
 
@@ -202,6 +228,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · ambigua · piccola*
 
+**Misure.** Altezza e ingombro: 1,10 m con il piatto. Peso: 35 kg.
+
 **Descrizione.** Il kappa è uno spirito delle acque dolci, di fiumi e stagni. È uno degli spiriti più conosciuti del mondo. Un tempo era un assassino, oggi è più dispettoso che malvagio.
 
 **Aspetto.** È grande come un bambino e di solito verde. Ha becco, mani e piedi palmati e un guscio di tartaruga sulla schiena. Sulla testa ha una conca piena d’acqua, detta “piatto”. In alcune forme antiche è peloso e somiglia a una scimmia.
@@ -218,9 +246,13 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Kappa, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/kappa/kappa_stile_c_34.jpg)
 
+![Kappa, primo piano del volto](../../assets/art/concept/creatures/kappa/kappa_primo_piano_volto_34_stile_c.jpg)
+
 ### Kelpie
 
 *Acque · ostile · grande*
+
+**Misure.** Altezza e ingombro: 1,60 m al garrese, 2,4 m di lunghezza. Peso: 700 kg.
 
 **Descrizione.** Il kelpie è uno spirito d’acqua di fiumi e laghi. Di solito ha la forma di un cavallo. Attira le persone per trascinarle sott’acqua.
 
@@ -242,6 +274,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · benevola · grande*
 
+**Misure.** Altezza e ingombro: 1,80 m al garrese, 5 m di lunghezza con la coda. Peso: 2,5 t.
+
 **Descrizione.** Il Makara è una creatura acquatica sacra. È la cavalcatura della dea dei fiumi e dell’antico dio delle acque. Custodisce porte e soglie dei templi.
 
 **Aspetto.** La parte anteriore è un animale di terra, come un cervo o un elefante. La parte posteriore è acquatica, come un pesce, un delfino o un serpente. Un antico trattato gli dà mascella di coccodrillo e proboscide d’elefante. Ha anche zanne di cinghiale, occhi di scimmia, squame di pesce e coda di pavone.
@@ -252,9 +286,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Si racconta che la dea del fiume scese dal cielo in groppa a un Makara. Da allora la creatura è il segno delle acque che danno vita. I costruttori dei templi la scolpirono su ogni soglia. Negli archi sacri, l’arco esce dalle fauci di un Makara e rientra in quelle di un altro. Così il passaggio resta sempre protetto.
 
+**Immagini.**
+
+![Makara, tavola multivista Higgsfield](../../assets/art/concept/creatures/makara/makara_tavola_multivista.jpg)
+
+![Makara, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/makara-volto-base-pulita.jpg)
+
 ### Mokele-mbembe
 
 *Acque · ostile · enorme*
+
+**Misure.** Altezza e ingombro: 3 m al dorso, 10 m di lunghezza. Peso: 5 t.
 
 **Descrizione.** Mokele-mbembe significa più o meno “colui che ferma i fiumi”. È un grande essere delle acque che abita paludi immense. È potente e pericoloso.
 
@@ -270,6 +312,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · benevola · grande*
 
+**Misure.** Altezza e ingombro: 8 m di lunghezza. Peso: 900 kg.
+
 **Descrizione.** I Naga sono esseri semidivini in forma di serpente. Sono legati alle acque e al regno sotterraneo. Sono venerati come custodi saggi e potenti.
 
 **Aspetto.** Appaiono come grandi cobra o come esseri umani con cappucci di serpente sopra la testa. Altri sono metà uomo e metà serpente. Le femmine si chiamano nagini. Spesso hanno un numero dispari di teste: tre, cinque, sette o nove.
@@ -283,6 +327,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Ninki Nanka
 
 *Acque · ostile · enorme*
+
+**Misure.** Altezza e ingombro: circa 12 m di lunghezza. Peso: 3 t.
 
 **Descrizione.** Il ninki nanka è una creatura simile a un drago. Vive nelle paludi e lungo un grande fiume. Chi lo guarda si ammala e muore.
 
@@ -298,6 +344,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Acque · ostile · umana*
 
+**Misure.** Altezza e ingombro: 1,60 m. Peso: 45 kg.
+
 **Descrizione.** La rusalka è uno spirito femminile delle acque e dei campi. Spesso è l’anima di una ragazza morta giovane o annegata. Attira i giovani verso la morte.
 
 **Aspetto.** È una ragazza pallida, con lunghi capelli verdi o sciolti e bagnati. Indossa una veste bianca o è nuda. Raramente ha una coda di pesce, come una sirena.
@@ -308,9 +356,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Ogni anno, all’inizio dell’estate, arriva la settimana delle rusalki. Le ragazze annegate escono dall’acqua e danzano nei prati. Un giovane si fermò a guardarle e fu invitato a ballare. Lo trovarono all’alba sulla riva del fiume, senza vita. Da allora le donne lasciano stoffe e ghirlande sui rami delle betulle.
 
+**Immagini.**
+
+![Rusalka, tavola multivista Higgsfield](../../assets/art/concept/creatures/rusalka/rusalka_tavola_multivista.jpg)
+
+![Rusalka, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/rusalka-makara-fedeli/rusalka-volto-base-pulita.jpg)
+
 ### Tarantasio
 
 *Acque · ostile · enorme*
+
+**Misure.** Altezza e ingombro: 5,3 m con la testa alzata, 18 m dal muso alla coda. Peso: 11 t.
 
 **Descrizione.** Il Tarantasio è il drago di un grande lago paludoso. Questo lago copriva un’ampia pianura. Il drago dominava le sue acque.
 
@@ -334,6 +390,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Mari · ostile · umana*
 
+**Misure.** Altezza e ingombro: 1,80 m con il rostro. Peso: 85 kg.
+
 **Descrizione.** Gli adaro sono spiriti marini legati alle anime dei morti. Si dice che alcuni defunti continuino a vivere nel mare. Sono molto rispettati e temuti dai pescatori.
 
 **Aspetto.** Hanno forma umana ma tratti di pesce. Hanno branchie dietro le orecchie e pinne al posto dei piedi. Sul capo portano una sporgenza appuntita, simile al rostro di un pesce spada. A volte sembra una pinna di squalo.
@@ -347,6 +405,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Bahamut
 
 *Mari · ambigua · colossale*
+
+**Misure.** Altezza e ingombro: incommensurabile, nessuno ne vede la forma intera. Peso: incommensurabile.
 
 **Descrizione.** Bahamut è un pesce colossale, a volte descritto come una balena. Nuota nel profondo più profondo e sostiene il mondo sul dorso. È uno degli strati su cui poggia la terra.
 
@@ -362,6 +422,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Mari · ostile · colossale*
 
+**Misure.** Altezza e ingombro: visibile per centinaia di metri. Peso: oltre 10.000 t.
+
 **Descrizione.** Il Bakunawa è un enorme serpente marino simile a un drago. È la causa delle eclissi. Per questo lo chiamano “il drago che mangia la luna”.
 
 **Aspetto.** È un serpente colossale, così lungo da potersi avvolgere intorno alla terra. Di solito ha la coda arrotolata ad anello. Sul naso porta un solo corno. La sua bocca è abbastanza grande da inghiottire la luna.
@@ -375,6 +437,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Iku-Turso
 
 *Mari · ostile · enorme*
+
+**Misure.** Altezza e ingombro: 30 m da un capo all'altro delle braccia. Peso: 60 t.
 
 **Descrizione.** Iku-Turso è un mostro degli abissi marini. Il suo nome significa più o meno “gigante eterno”. Un tempo era temuto come una divinità oscura.
 
@@ -390,6 +454,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Mari · ostile · colossale*
 
+**Misure.** Altezza e ingombro: lungo quanto il giro del mondo. Peso: incommensurabile.
+
 **Descrizione.** Jörmungandr è il Serpente del Mondo. È figlio di un dio ingannatore e di una gigantessa. Vive nell’oceano che circonda la terra degli uomini.
 
 **Aspetto.** È un serpente di dimensioni immense. È lungo quanto il giro del mondo e si morde la coda. Sputa un veleno che avvelena l’aria e il mare.
@@ -403,6 +469,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Menehune
 
 *Mari · benevola · piccola*
+
+**Misure.** Altezza e ingombro: 80 cm. Peso: 18 kg.
 
 **Descrizione.** I menehune sono un piccolo popolo laborioso. Costruiscono in una sola notte dighe, canali, peschiere e templi. Alcuni li ritengono i primi abitanti delle isole.
 
@@ -418,6 +486,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Mari · ostile · enorme*
 
+**Misure.** Altezza e ingombro: colli lunghi circa 15 m. Peso: 30 t.
+
 **Descrizione.** Scilla è un mostro marino che vive in una grotta su una rupe. Di fronte a lei c’è un gorgo vorace. Chi passa nello stretto deve scegliere tra i due pericoli.
 
 **Aspetto.** Ha dodici piedi penzolanti e sei colli lunghissimi. Ogni collo porta una testa con tre file di denti. La sua voce, strano a dirsi, è come il guaito di un cucciolo. In altre versioni è una donna con teste di cane attorno alla vita.
@@ -432,6 +502,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Mari · ambigua · umana*
 
+**Misure.** Altezza e ingombro: 1,70 m da persona, 1,8 m da foca. Peso: 65 kg da persona, 120 kg da foca.
+
 **Descrizione.** La selkie vive in mare come foca e sulla terra come essere umano. Cambia forma togliendo la sua pelle. Senza quella pelle non può tornare in mare.
 
 **Aspetto.** In mare è una foca. Senza la pelle è una persona bellissima. I suoi figli hanno a volte la pelle palmata tra le dita.
@@ -445,6 +517,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Tupilaq
 
 *Mari · ostile · piccola*
+
+**Misure.** Altezza e ingombro: 60 cm. Peso: 6 kg.
 
 **Descrizione.** Il tupilaq è una creatura artificiale costruita in segreto. Chi cerca vendetta lo crea per portare sventura o morte a un nemico. È un’arma pericolosa anche per chi la usa.
 
@@ -462,6 +536,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ambigua · umana*
 
+**Misure.** Altezza e ingombro: 1,55 m, curva. Peso: 48 kg.
+
 **Descrizione.** Baba Jaga è una vecchia strega che vive nel folto dei boschi. Può essere una nemica crudele o un’aiutante saggia.
 
 **Aspetto.** È una vecchia magra, con il naso lunghissimo e una gamba d’osso. Vola dentro un mortaio, spinge con il pestello e cancella le tracce con una scopa. La sua capanna poggia su zampe di gallina e gira su se stessa. Il recinto è fatto di ossa e teschi umani.
@@ -476,6 +552,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ambigua · piccola*
 
+**Misure.** Altezza e ingombro: 70 cm da seduto. Peso: 12 kg.
+
 **Descrizione.** Il bake-danuki è un cane procione dotato di poteri magici. Cambia forma e si diverte a ingannare le persone. Si dice che conosca otto trasformazioni, una in più della volpe.
 
 **Aspetto.** Ha l’aspetto di un cane procione tozzo, con il muso mascherato e una grande pancia rotonda. Suona la pancia come un tamburo, con un suono allegro simile a “pon poko”. In alcune storie ha anche uno scroto enorme, che usa come mantello o come strumento. Quando si trasforma può diventare un uomo, un oggetto o perfino un recipiente.
@@ -489,6 +567,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Basajaun
 
 *Foreste · benevola · grande*
+
+**Misure.** Altezza e ingombro: 3,50 m. Peso: 420 kg.
 
 **Descrizione.** Il basajaun è il signore del bosco. È un essere selvatico gigantesco che vive tra foreste e grotte di montagna. La sua compagna si chiama basandere.
 
@@ -512,6 +592,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ambigua · grande*
 
+**Misure.** Altezza e ingombro: circa 12 m di lunghezza. Peso: 1,2 t.
+
 **Descrizione.** Il Boitatá è una creatura di fuoco a forma di serpente fiammeggiante. Protegge campi e foreste da chi appicca incendi. Il suo nome significa “cosa di fuoco”.
 
 **Aspetto.** È un serpente fatto di fiamme, con occhi luminosi come due fari. Può trasformarsi in un tronco che brucia. In alcune zone appare come un toro con un solo occhio luminoso. Il nome indica anche le luci fatue delle paludi.
@@ -525,6 +607,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Curupira
 
 *Foreste · ambigua · piccola*
+
+**Misure.** Altezza e ingombro: 90 cm. Peso: 28 kg.
 
 **Descrizione.** Il Curupira è uno spirito guardiano della foresta. Punisce chi abbatte troppi alberi o caccia senza misura. È tanto temuto quanto rispettato.
 
@@ -546,6 +630,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ostile · umana*
 
+**Misure.** Altezza e ingombro: 1,80 m, 3 m di apertura alare. Peso: 70 kg.
+
 **Descrizione.** Il Diavolo delle pinete è una creatura alata delle grandi pinete sabbiose. È uno dei mostri più temuti della regione. Si muove come un predatore bipede.
 
 **Aspetto.** Le descrizioni variano. Spesso è un essere bipede simile a un canguro o a una viverna. Ha testa di cavallo o di capra, corna, ali da pipistrello e mani artigliate. Ha zoccoli fessi, coda biforcuta ed emette un urlo che gela il sangue.
@@ -560,6 +646,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ostile · piccola*
 
+**Misure.** Altezza e ingombro: 1 m. Peso: 22 kg.
+
 **Descrizione.** Gli eloko sono piccoli esseri della foresta profonda che mangiano carne umana. Sono spiriti di antenati che serbano rancore verso i vivi. Il loro richiamo è un suono dolce di campanelli.
 
 **Aspetto.** Sono nani senza peli. Al posto dei capelli cresce l’erba e si vestono di foglie. Hanno artigli lunghi e un muso che si apre tanto da inghiottire una persona intera. Si mimetizzano perfettamente tra la vegetazione.
@@ -573,6 +661,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Homo salvadego
 
 *Foreste · ambigua · grande*
+
+**Misure.** Altezza e ingombro: 2,10 m. Peso: 160 kg.
 
 **Descrizione.** L’homo salvadego è l’uomo selvatico delle montagne. Vive nei boschi, lontano dai villaggi. È forte e temuto, ma non è malvagio.
 
@@ -594,6 +684,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ambigua · grande*
 
+**Misure.** Altezza e ingombro: 7 m. Peso: 7 t.
+
 **Descrizione.** Ḫumbaba è il guardiano di una sacra foresta di cedri. Gli dèi gli hanno affidato il compito di proteggere gli alberi e di spaventare gli uomini. È chiamato “il terrore della gente”.
 
 **Aspetto.** È un “uomo della montagna” dal volto strano e terribile. Ha occhi enormi e un naso bulboso. Il suo viso sembra un groviglio di intestini. “La sua voce è il diluvio, la sua parola è fuoco, il suo respiro è morte.”
@@ -610,9 +702,13 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Ḫumbaba, modello 3D in stile C con i sette splendori (vista 3/4)](../../assets/art/concept/creatures/humbaba/humbaba_stile_c_34.jpg)
 
+![Ḫumbaba, primo piano del volto](../../assets/art/concept/creatures/humbaba/humbaba_primo_piano_volto_34_stile_c.jpg)
+
 ### Kalanoro
 
 *Foreste · ambigua · piccola*
+
+**Misure.** Altezza e ingombro: 60 cm. Peso: 9 kg.
 
 **Descrizione.** Il kalanoro è un piccolo essere selvatico delle foreste e delle grotte. Ha un carattere ambiguo, tra il dispettoso e il pericoloso. A volte aiuta, a volte rapisce.
 
@@ -628,6 +724,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ambigua · umana*
 
+**Misure.** Altezza e ingombro: 1,75 m. Peso: 62 kg.
+
 **Descrizione.** Le laumės sono fate o spiriti femminili. Filano e tessono senza sosta. Possono essere generose o crudeli.
 
 **Aspetto.** Sono donne nude dai lunghi capelli. Spesso hanno seni molto grandi. In molte storie hanno piedi di gallina o di capra. L’arcobaleno è chiamato la loro cintura.
@@ -641,6 +739,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Leshy
 
 *Foreste · ambigua · umana*
+
+**Misure.** Altezza e ingombro: 2,20 m di solito (da un filo d'erba alla cima degli alberi). Peso: 120 kg nella taglia solita.
 
 **Descrizione.** Il leshy è lo spirito signore della foresta. Protegge gli alberi e gli animali selvatici. Chi entra nel suo bosco deve rispettarlo.
 
@@ -662,6 +762,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ostile · enorme*
 
+**Misure.** Altezza e ingombro: 4 m. Peso: 1,2 t.
+
 **Descrizione.** Il Mapinguari è una creatura gigantesca e pelosa della foresta tropicale. È temuto come mangiatore di uomini. Le sue urla risuonano tra gli alberi.
 
 **Aspetto.** Ha viso da scimmia e un odore fortissimo. Il pelo è lungo, rosso, bruno o nero, quasi impenetrabile tranne vicino all’ombelico. Cammina eretto su zoccoli d’asino rivolti all’indietro. Una grande bocca si apre dal naso allo stomaco, e spesso ha un solo occhio in fronte.
@@ -672,9 +774,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** I cacciatori raccontano che esce soprattutto nei giorni di festa. Chi va nella foresta in quei giorni rischia di non tornare. I proiettili rimbalzano sul suo pelo. L’unico punto debole è l’ombelico. Alcuni saggi pensano che discenda da una bestia antichissima, oggi scomparsa.
 
+**Immagini.**
+
+![Mapinguari, tavola di riferimento Higgsfield](../../assets/art/concept/creatures/mapinguari/mapinguari_tavola_multivista.jpg)
+
+![Mapinguari, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/mapinguari/mapinguari_stile_c_34.jpg)
+
 ### Rakshasa
 
 *Foreste · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,90 m nella forma vera. Peso: 110 kg.
 
 **Descrizione.** I rakshasa sono demoni e spiriti malvagi. Sono chiamati anche mangiatori di uomini. Sono maestri d’illusione e di magia.
 
@@ -690,6 +800,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ostile · grande*
 
+**Misure.** Altezza e ingombro: 5,50 m in piedi, 3,5 m seduto sui rami. Peso: 600 kg.
+
 **Descrizione.** Il sasabonsam è un mostro della foresta che vive in cima agli alberi. Cattura i cacciatori che passano sotto di lui. Rappresenta i pericoli della foresta profonda.
 
 **Aspetto.** È alto, magro e peloso, con gambe lunghissime. I piedi terminano con uncini, a volte rivolti in due direzioni. In alcune versioni ha denti di ferro e occhi rossi.
@@ -700,9 +812,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** I cacciatori raccontano del mostro che aspetta immobile sui rami. Quando un uomo passa sotto, due gambe pelose scendono e lo afferrano con gli uncini. Il sasabonsam lo solleva tra le fronde e nessuno lo rivede. Per questo chi entra nella foresta profonda guarda sempre in alto. Nessuno percorre da solo i sentieri più fitti.
 
+**Immagini.**
+
+![Sasabonsam, tavola multivista Higgsfield](../../assets/art/concept/creatures/sasabonsam/sasabonsam_tavola_multivista.jpg)
+
+![Sasabonsam, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/sasabonsam-volto.jpg)
+
 ### Squonk
 
 *Foreste · benevola · piccola*
+
+**Misure.** Altezza e ingombro: 50 cm. Peso: 11 kg.
 
 **Descrizione.** Lo squonk è un piccolo animale timido delle foreste di conifere. È famoso per essere sempre infelice. Piange di continuo per la vergogna del proprio aspetto.
 
@@ -724,6 +844,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ambigua · grande*
 
+**Misure.** Altezza e ingombro: 2,80 m. Peso: 280 kg.
+
 **Descrizione.** Il tikbalang è una creatura ibrida delle montagne e delle foreste pluviali. Gioca brutti scherzi ai viaggiatori. Chi riesce a domarlo ottiene un servitore fedele.
 
 **Aspetto.** È un umanoide altissimo e ossuto, con testa e zoccoli di cavallo. Ha arti lunghissimi e magri. Quando si accovaccia, le ginocchia superano la testa. Nella criniera ha tre peli più grossi degli altri.
@@ -738,6 +860,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Foreste · ambigua · piccola*
 
+**Misure.** Altezza e ingombro: 70 cm, code escluse. Peso: 14 kg.
+
 **Descrizione.** La volpe a nove code è uno spirito volpe molto antico e potente. Ogni coda è segno di secoli di vita e di sapienza. È venerata e temuta allo stesso tempo.
 
 **Aspetto.** È una volpe con nove code folte. Le più antiche hanno pelo bianco, le più tarde pelo dorato. Prende spesso l’aspetto di una donna bellissima. Il suo potere è racchiuso in una piccola perla, la “perla della volpe”.
@@ -748,9 +872,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Gli antichi scrissero che in una terra lontana viveva una volpe con nove code. Si racconta che una volpe prese forma di donna ed entrò nella corte di un re. Il re, stregato dalla sua bellezza, trascurò il regno, che cadde in rovina. Altre storie parlano di volpi tragiche, che desiderano diventare umane. Spesso il loro sogno svanisce per un solo errore.
 
+**Immagini.**
+
+![Volpe a nove code, tavola di riferimento Higgsfield](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_tavola_multivista.jpg)
+
+![Volpe a nove code, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_stile_c_34.jpg)
+
 ### Vukub-Cakix
 
 *Foreste · ambigua · grande*
+
+**Misure.** Altezza e ingombro: 2,5 m appollaiato, oltre 6 m di apertura alare. Peso: 220 kg.
 
 **Descrizione.** Vukub-Cakix è un grande uccello superbo, metà uomo e metà uccello. Il suo nome significa “Sette Ara”. Si vanta di essere il sole e la luna.
 
@@ -768,6 +900,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ambigua · umana*
 
+**Misure.** Altezza e ingombro: 1,75 m. Peso: 85 kg.
+
 **Descrizione.** L’almas è un essere umanoide grande e peloso, a metà tra l’animale e l’uomo. Vive nascosto tra le catene montuose più alte e remote. Molti lo cercano, pochi dicono di averlo visto davvero.
 
 **Aspetto.** È alto quanto una persona, con un pelo rosso scuro tendente al nero. Il viso è glabro, la fronte piatta e le arcate sopracciliari sporgenti. Ha braccia lunghe e cammina con le ginocchia piegate. Nessuno lo ha mai sentito parlare.
@@ -782,6 +916,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Mondo sotterraneo · ostile · colossale*
 
+**Misure.** Altezza e ingombro: centinaia di metri di spire. Peso: oltre 5.000 t.
+
 **Descrizione.** Apep è un serpente gigantesco del caos e dell’oscurità. È il grande nemico del dio sole e dell’ordine del mondo. Ogni notte tenta di divorare la luce.
 
 **Aspetto.** È un serpente enorme, avvolto in innumerevoli spire. Il suo corpo si perde nel buio del mondo sotterraneo. Porta spesso i segni dei coltelli e delle ferite inferte dagli dèi.
@@ -795,6 +931,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Camazotz
 
 *Montagne · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,80 m in piedi, 4 m di apertura alare. Peso: 75 kg.
 
 **Descrizione.** Camazotz è lo spirito pipistrello al servizio dei signori del mondo di sotto. Il suo nome significa “pipistrello della morte”. Vola nell’oscurità insieme a uno stormo di pipistrelli.
 
@@ -818,6 +956,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ostile · grande*
 
+**Misure.** Altezza e ingombro: 1,50 m al garrese, 3,5 m con la coda. Peso: 350 kg.
+
 **Descrizione.** La Chimera è un mostro femminile che sputa fuoco. Unisce parti di leone, capra e serpente. È figlia di una stirpe di mostri antichissimi.
 
 **Aspetto.** Davanti ha la testa di un leone, dietro un serpente. Nel mezzo ha il corpo di una capra. In alcune versioni ha tre teste: di leone, di capra e di serpente. La testa di capra spunta dalla schiena e dalla bocca esce fuoco.
@@ -831,6 +971,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Cuélebre
 
 *Montagne · ostile · enorme*
+
+**Misure.** Altezza e ingombro: circa 18 m di lunghezza. Peso: 8 t.
 
 **Descrizione.** Il cuélebre è un grande serpente alato. Vive in grotte, fonti e caverne. Custodisce tesori e spesso anche ninfe incantate.
 
@@ -846,6 +988,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ostile · enorme*
 
+**Misure.** Altezza e ingombro: circa 6 m. Peso: 3 t.
+
 **Descrizione.** Il Div bianco è il signore dei div, i demoni di una terra selvaggia e montuosa. È enorme, fortissimo ed esperto di stregoneria. Nessun esercito ha mai resistito alla sua furia.
 
 **Aspetto.** Ha un corpo massiccio come quello di un cammello e una pelle bianca. Il busto è nodoso come rami d’albero e le spalle sono larghe come quelle di un elefante. Le antiche pitture lo mostrano spesso avvinghiato in lotta con un eroe.
@@ -859,6 +1003,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Fenrir
 
 *Montagne · ostile · colossale*
+
+**Misure.** Altezza e ingombro: 40 m al garrese, e cresce ancora. Peso: oltre 800 t.
 
 **Descrizione.** Fenrir è un lupo gigantesco, figlio di un dio ingannatore e di una gigantessa. È fratello del Serpente del Mondo e della signora dei morti. Il suo destino è divorare il re degli dèi.
 
@@ -874,6 +1020,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ambigua · grande*
 
+**Misure.** Altezza e ingombro: 3 m di lunghezza, oltre 6 m di apertura alare. Peso: 400 kg.
+
 **Descrizione.** Il grifone unisce il corpo del leone con la testa e le ali dell’aquila. Vive ai confini del mondo conosciuto. È il guardiano dell’oro.
 
 **Aspetto.** Ha il corpo, le zampe posteriori e la coda di un leone. La testa, il becco e le ali sono di aquila. Le zampe anteriori portano spesso artigli d’aquila. A volte ha orecchie dritte e una cresta sul collo.
@@ -887,6 +1035,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Janas
 
 *Montagne · ambigua · minuscola*
+
+**Misure.** Altezza e ingombro: 30 cm. Peso: 250 g.
 
 **Descrizione.** Le janas sono piccole fate. Abitano piccole case scavate nella roccia. In realtà sono antichissime tombe, più vecchie di ogni memoria.
 
@@ -902,6 +1052,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ostile · enorme*
 
+**Misure.** Altezza e ingombro: circa 25 m di lunghezza. Peso: 18 t.
+
 **Descrizione.** Níðhöggr è un drago che vive sotto l’albero del mondo. Il suo nome significa più o meno “colui che colpisce con rancore”. Rode le radici che sostengono tutto il creato.
 
 **Aspetto.** È un drago scuro, alato, con il corpo coperto di piume. Vive circondato da molti altri serpenti. Tra le piume porta i corpi dei morti.
@@ -915,6 +1067,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Patupaiarehe
 
 *Montagne · ambigua · umana*
+
+**Misure.** Altezza e ingombro: 1,75 m. Peso: 58 kg.
 
 **Descrizione.** I patupaiarehe sono un popolo soprannaturale delle cime nebbiose. Hanno poteri magici e conoscenze speciali. Sono rispettati e temuti.
 
@@ -930,6 +1084,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ostile · grande*
 
+**Misure.** Altezza e ingombro: 1,60 m al garrese, 2,8 m di lunghezza. Peso: 500 kg.
+
 **Descrizione.** Il qiongqi è uno dei Quattro Flagelli del mondo. È un mostro che divora gli uomini. Rovescia la giustizia, punendo i buoni e premiando i malvagi.
 
 **Aspetto.** Ha due forme conosciute. Nelle montagne d’occidente è simile a un bue coperto di peli da porcospino e ulula come un cane. Nei mari del nord è una tigre con le ali. Divora le persone partendo dalla testa o dai piedi.
@@ -943,6 +1099,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Tatzelwurm
 
 *Montagne · ostile · piccola*
+
+**Misure.** Altezza e ingombro: 0,5-2 m di lunghezza. Peso: 4-25 kg.
 
 **Descrizione.** Il tatzelwurm è una creatura simile a una lucertola o a un piccolo drago. Il suo nome significa “verme con le zampe”. Si nasconde tra le rocce delle valli d’alta montagna.
 
@@ -958,6 +1116,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · ambigua · umana*
 
+**Misure.** Altezza e ingombro: 1,75 m. Peso: 65 kg.
+
 **Descrizione.** I tengu sono esseri delle montagne e dei boschi, a metà tra uccello e uomo. In origine erano spiriti dispettosi e superbi. Col tempo divennero saggi guardiani, e alcuni sono venerati come divinità della montagna.
 
 **Aspetto.** Nel mito ha più aspetti, dal nibbio al tengu corvo col becco; nel gioco ha una sola forma, quella del grande tengu: volto rosso, naso lunghissimo e ali scure. Vestono come asceti di montagna e portano un ventaglio di piume che solleva il vento.
@@ -971,6 +1131,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Teriel
 
 *Luoghi selvaggi · ostile · grande*
+
+**Misure.** Altezza e ingombro: circa 3 m. Peso: 300 kg.
 
 **Descrizione.** La teriel è un’orchessa che vive in luoghi selvaggi. Rapisce bambini e viandanti per divorarli. È la grande antagonista di molte fiabe.
 
@@ -986,6 +1148,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Montagne · benevola · grande*
 
+**Misure.** Altezza e ingombro: 1,60 m al garrese, 2,6 m di lunghezza. Peso: 450 kg.
+
 **Descrizione.** Lo yali è una creatura sacra guardiana. Protegge i templi e le vie che vi conducono. Il suo volto scolpito accoglie chi entra.
 
 **Aspetto.** Ha corpo felino e testa di leone, con zanne e proboscide d’elefante. La coda può essere di serpente. Esistono varianti con testa di elefante, di leone, di cavallo, di uomo o di cane. Alcune hanno tratti d’uccello.
@@ -999,6 +1163,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Yamata no Orochi
 
 *Montagne · ostile · colossale*
+
+**Misure.** Altezza e ingombro: circa 30 m con le teste alzate, il corpo copre otto valli. Peso: oltre 2.000 t.
 
 **Descrizione.** Yamata no Orochi è un serpente gigantesco con otto teste e otto code. È protagonista di una delle leggende più famose del mondo. Dalla sua coda viene una spada sacra.
 
@@ -1014,13 +1180,21 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Yamata no Orochi, riferimento Higgsfield](../../assets/art/concept/creatures/orochi/orochi_riferimento_higgsfield.jpg)
 
+![Yamata no Orochi, tavola della testa (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/orochi/orochi_testa_tavola_multivista.jpg)
+
 ![Yamata no Orochi, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/orochi/orochi_stile_c_34.jpg)
+
+![Yamata no Orochi, primo piano di una testa](../../assets/art/concept/creatures/orochi/orochi_primo_piano_volto_34_stile_c.jpg)
+
+![Yamata no Orochi, le animazioni: attesa, corsa, morsi, code, nebbia, ruggito e bevuta](../../production/qa/evidence/creature-pipeline/orochi-animato-2026-12-22/orochi_clip.jpg)
 
 ## Pianure, deserti e steppe
 
 ### Aigamuxa
 
 *Deserti di dune · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,90 m. Peso: 72 kg.
 
 **Descrizione.** L’aigamuxa è un essere che divora gli esseri umani. Vive tra le dune del deserto. Ha gli occhi sotto i piedi, e per questo è quasi cieco quando cammina.
 
@@ -1044,6 +1218,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Pianure · ostile · piccola*
 
+**Misure.** Altezza e ingombro: circa 30 cm da eretto. Peso: 600 g.
+
 **Descrizione.** Il basilisco è un piccolo serpente dal potere mortale. Il suo nome significa “piccolo re”. Vive nelle terre aride e desertiche.
 
 **Aspetto.** È lungo appena una dozzina di dita. Sulla testa porta una macchia bianca brillante, simile a un diadema. Avanza con la parte anteriore del corpo eretta. In alcune immagini antiche ha testa di gallo, ali e coda di serpente.
@@ -1054,9 +1230,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Gli abitanti delle terre aride temevano il basilisco più di ogni altra bestia. Scoprirono però che la donnola era la sua unica nemica. Gettavano donnole nelle sue tane, e le due bestie morivano insieme. Più tardi un viandante coraggioso lo affrontò con uno specchio. Il basilisco vide il proprio sguardo e cadde morto.
 
+**Immagini.**
+
+![Basilisco, tavola multivista Higgsfield](../../assets/art/concept/creatures/basilisco/basilisco_tavola_multivista.jpg)
+
+![Basilisco, modello 3D in quattro viste](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/basilisco-volto.jpg)
+
 ### Bonnacon
 
 *Pianure · ambigua · grande*
+
+**Misure.** Altezza e ingombro: 1,80 m al garrese, 3 m di lunghezza. Peso: 1,1 t.
 
 **Descrizione.** Il bonnacon è un bovino leggendario che non sa difendersi con le corna. Si salva con un’arma insolita: il suo sterco infuocato. Preferisce sempre la fuga al combattimento.
 
@@ -1078,6 +1262,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Pianure · ambigua · grande*
 
+**Misure.** Altezza e ingombro: circa 2 m al garrese, cresce con il metallo. Peso: 1,5 t.
+
 **Descrizione.** Il Bulgasari è una creatura che mangia il metallo. Il suo nome si legge come “ciò che non si può uccidere”. Con un’altra lettura vuol dire “ciò che si può uccidere col fuoco”.
 
 **Aspetto.** È una creatura composita. Ha corpo d’orso, proboscide di elefante e occhi di rinoceronte. Le zampe hanno artigli di tigre e la coda è quella di un toro. Nasce minuscolo e cresce a ogni pezzo di metallo che ingoia.
@@ -1091,6 +1277,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Catoblepa
 
 *Pianure · ostile · grande*
+
+**Misure.** Altezza e ingombro: 1,50 m al garrese, 2,8 m di lunghezza. Peso: 800 kg.
 
 **Descrizione.** Il catoblepa è un animale dalla testa pesantissima. Il suo nome significa “colui che guarda in basso”. Il suo sguardo può uccidere.
 
@@ -1106,6 +1294,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Pianure · ostile · umana*
 
+**Misure.** Altezza e ingombro: 1,50 m. Peso: 40 kg.
+
 **Descrizione.** Il Chupacabra è una creatura notturna che attacca il bestiame. Il nome significa “succhia-capre”. Uccide capre, galline e altri animali delle fattorie.
 
 **Aspetto.** Nella forma più nota è bipede, alto circa un metro e mezzo, con gambe potenti. Ha artigli lunghi e una fila di spine sulla schiena. Gli occhi sono grandi, scuri o rossi. Una seconda forma somiglia a un cane senza pelo, dall’aspetto malato.
@@ -1119,6 +1309,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Ghūl
 
 *Pianure · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,70 m (mutaforma). Peso: 65 kg.
 
 **Descrizione.** Il ghūl è un essere del deserto che attira i viaggiatori per divorarli. Il suo nome significa “colui che afferra”. Esiste anche una forma femminile, la ghūla.
 
@@ -1134,6 +1326,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Pianure · benevola · grande*
 
+**Misure.** Altezza e ingombro: 1,40 m al garrese, 2,5 m di lunghezza. Peso: 600 kg.
+
 **Descrizione.** L’haetae è una bestia guardiana con un solo corno. Sa riconoscere i colpevoli e gli innocenti. È un simbolo di giustizia e di protezione.
 
 **Aspetto.** Somiglia a un leone, con corpo muscoloso coperto di squame affilate. Sulla fronte porta un unico corno. Al collo ha una campanella che suona quando si muove. In alcune forme più antiche sembra invece un bue o una capra con un solo corno.
@@ -1144,9 +1338,17 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Un antico sapiente scrisse che la “bestia giusta” veniva portata davanti ai giudici. Quando due uomini litigavano, l’haetae puntava il corno verso chi mentiva. Per questo i giudici del regno ricamavano la sua figura sulle vesti. Più tardi un re fece porre statue di haetae nel suo palazzo. Da quel giorno, si dice, il palazzo fu protetto dagli incendi.
 
+**Immagini.**
+
+![Haetae, tavola multivista Higgsfield](../../assets/art/concept/creatures/haetae/haetae_tavola_multivista.jpg)
+
+![Haetae, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/haetae-volto.jpg)
+
 ### Karkadann
 
 *Pianure · ostile · grande*
+
+**Misure.** Altezza e ingombro: 1,70 m al garrese, 3,2 m di lunghezza. Peso: 2 t.
 
 **Descrizione.** Il karkadann è una bestia con un solo corno sul naso. Somiglia a un rinoceronte, ma è circondata da leggende meravigliose. Il suo corno è il tesoro più cercato dai guaritori.
 
@@ -1161,6 +1363,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Khodumodumo
 
 *Pianure · ostile · colossale*
+
+**Misure.** Altezza e ingombro: circa 60 m, copre l'orizzonte. Peso: oltre 100.000 t.
 
 **Descrizione.** Khodumodumo è un mostro immenso che inghiottì quasi tutti gli esseri viventi. Al suo passaggio non resta nulla. È al centro di una grande leggenda di salvezza.
 
@@ -1181,6 +1385,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Manticora
 
 *Pianure · ostile · grande*
+
+**Misure.** Altezza e ingombro: 1,60 m al garrese, 3 m di lunghezza. Peso: 420 kg.
 
 **Descrizione.** La manticora è una belva divoratrice di uomini. Il suo nome significa “mangiatore di uomini”. La sua fama arriva da terre lontane.
 
@@ -1204,6 +1410,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Pianure · ostile · enorme*
 
+**Misure.** Altezza e ingombro: 4,5 m al garrese. Peso: 9 t.
+
 **Descrizione.** Il nunda è una belva felina gigantesca che divora persone. All’inizio era il gatto di casa di un re. Cresciuto, ha seminato il terrore in un’intera città.
 
 **Aspetto.** All’inizio sembra un normale gatto di casa. Poi diventa un felino enorme, più grande di qualsiasi animale conosciuto. La sua fame cresce insieme al suo corpo.
@@ -1217,6 +1425,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Púca
 
 *Pianure · ambigua · grande*
+
+**Misure.** Altezza e ingombro: 1,70 m al garrese (mutaforma). Peso: 550 kg.
 
 **Descrizione.** Il púca è uno spirito mutaforma delle campagne. Può portare fortuna o guai. Nessuno sa mai cosa aspettarsi da lui.
 
@@ -1232,6 +1442,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Pianure · benevola · grande*
 
+**Misure.** Altezza e ingombro: 1,50 m al garrese, 2,2 m di lunghezza. Peso: 350 kg.
+
 **Descrizione.** Il qilin è una creatura sacra, gentile e di buon augurio. Il suo arrivo annuncia la nascita o la morte di un saggio o di un sovrano giusto. Simboleggia fortuna, prosperità e armonia.
 
 **Aspetto.** Ha corpo di cervo, coda di bue e un solo corno. In altre forme ha testa di drago, palchi ramificati, squame, barba e zoccoli fessi. A volte appare avvolto da fiamme che non bruciano. Alcuni hanno criniera e zoccoli di cavallo.
@@ -1245,6 +1457,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Taotie
 
 *Pianure · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,60 m (la maschera). Peso: 380 kg, bronzo e bottino.
 
 **Descrizione.** Il taotie è uno dei Quattro Flagelli del mondo. Incarna l’ingordigia. Il suo volto a maschera decora gli antichi vasi rituali.
 
@@ -1268,6 +1482,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Pianure · ostile · enorme*
 
+**Misure.** Altezza e ingombro: 8 m. Peso: 9 t.
+
 **Descrizione.** Tepegöz è un orco gigante con un solo occhio, una sorta di ciclope. Divora uomini e greggi. Interi clan di guerrieri sono caduti cercando di ucciderlo.
 
 **Aspetto.** È un gigante dal corpo immenso. Ha un unico occhio al centro della fronte. La sua pelle è così dura che né spade né frecce possono ferirla.
@@ -1278,11 +1494,19 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Un pastore trovò un neonato, figlio di una ninfa, e la tribù lo allevò. Cresciuto, il bambino divenne un mostro che divorava uomini. Metà degli eroi della tribù morì cercando di ucciderlo. Un vecchio saggio trattò un tributo: due uomini e cinquecento pecore ogni giorno. Alla fine il suo fratellastro lo accecò colpendolo all’occhio. Poi gli tagliò la testa con una spada magica.
 
+**Immagini.**
+
+![Tepegöz, tavola multivista Higgsfield](../../assets/art/concept/creatures/tepegoz/tepegoz_tavola_multivista.jpg)
+
+![Tepegöz, modello 3D (volto in quattro viste)](../../production/qa/evidence/creature-pipeline/cinque-creature-volto-base/tepegoz-volto.jpg)
+
 ## Cieli
 
 ### Anzû
 
 *Cieli · ostile · enorme*
+
+**Misure.** Altezza e ingombro: oltre 18 m di apertura alare. Peso: 3 t.
 
 **Descrizione.** Anzû è un’aquila gigantesca con la testa di leone. Incarna il caos e il disordine del mondo. È uno dei nemici più temuti dagli dèi.
 
@@ -1298,6 +1522,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Cieli · benevola · enorme*
 
+**Misure.** Altezza e ingombro: 6 m, 20 m di apertura alare. Peso: 2 t.
+
 **Descrizione.** Garuda è un essere divino in forma di uccello. È la cavalcatura di un grande dio protettore del mondo. È ancora oggi venerato e onorato come figura sacra.
 
 **Aspetto.** Uscì dall’uovo splendente come un cumulo di fuoco, con occhi simili a lampi. Appare come una grande aquila o un nibbio. Altre volte ha corpo d’uomo, con ali, becco e zampe d’aquila. Spesso ha corpo color smeraldo e ali giallo oro.
@@ -1311,6 +1537,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Impundulu
 
 *Cieli · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,70 m, 3,5 m di apertura alare. Peso: 45 kg.
 
 **Descrizione.** L’impundulu è l’uccello del fulmine. Scende dal cielo durante i temporali e beve il sangue delle persone. È una presenza temuta e rispettata.
 
@@ -1326,6 +1554,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Cieli · ambigua · umana*
 
+**Misure.** Altezza e ingombro: 2 m. Peso: 90 kg.
+
 **Descrizione.** Pazuzu è un demone, chiamato “re dei demoni del vento”. È temibile, ma non è un nemico degli uomini.
 
 **Aspetto.** Sta su due zampe da rapace, con braccia umane che finiscono in artigli. Ha due paia di ali e una coda di scorpione. La testa è cornuta e barbuta, con occhi sporgenti. La bocca è canina e ringhia sempre.
@@ -1340,6 +1570,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Cieli · ambigua · colossale*
 
+**Misure.** Altezza e ingombro: circa 70 m di apertura alare. Peso: 40 t.
+
 **Descrizione.** Il rukh è un uccello gigantesco, capace di sollevare un elefante. I marinai lo temono più di qualsiasi tempesta. Le sue uova sono grandi come cupole.
 
 **Aspetto.** Somiglia a un’aquila, ma di dimensioni immense. Le sue penne sono lunghe dodici passi. Quando vola copre il sole come una nube. Le sue uova hanno una circonferenza di cinquanta passi.
@@ -1353,6 +1585,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Simurgh
 
 *Cieli · benevola · enorme*
+
+**Misure.** Altezza e ingombro: oltre 20 m di apertura alare. Peso: 4 t.
 
 **Descrizione.** Il Simurgh è un grande uccello sacro e benefico. È venerato come simbolo di saggezza, guarigione e protezione.
 
@@ -1370,6 +1604,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Villaggi notturni · ostile · minuscola*
 
+**Misure.** Altezza e ingombro: pochi centimetri da lucciola, 1,70 m in forma umana. Peso: 1 g da lucciola, 65 kg in forma umana.
+
 **Descrizione.** L’adze è uno spirito maligno che vaga di notte sotto forma di lucciola. Si nutre del sangue delle persone, soprattutto dei bambini. Nei villaggi la sua luce nel buio è un cattivo presagio.
 
 **Aspetto.** Di solito è una lucciola, un piccolo punto di luce che danza nell’oscurità. Se viene catturata riprende forma umana. Di giorno può nascondersi sotto l’aspetto di una persona qualunque.
@@ -1383,6 +1619,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Ammit
 
 *Aldilà · ambigua · grande*
+
+**Misure.** Altezza e ingombro: 1,30 m al garrese, 3 m di lunghezza. Peso: 700 kg.
 
 **Descrizione.** Ammit è “la divoratrice dei morti”. È un essere composito che attende accanto alla bilancia del giudizio nell’aldilà. Nessuno la adora: tutti la temono.
 
@@ -1398,6 +1636,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Notte · benevola · grande*
 
+**Misure.** Altezza e ingombro: 1,80 m al garrese. Peso: 800 kg.
+
 **Descrizione.** Il baku è una creatura che divora gli incubi. Protegge il sonno di chi lo invoca. È una figura buona, ma va chiamata con misura.
 
 **Aspetto.** È una chimera fatta di parti di animali diversi. Ha proboscide e zanne di elefante, orecchie di rinoceronte e coda di bue. Il corpo è massiccio come quello di un orso e le zampe sono di tigre. In alcune immagini ha anche corna e lunghi artigli.
@@ -1411,6 +1651,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Banshee
 
 *Notte · ambigua · umana*
+
+**Misure.** Altezza e ingombro: 1,70 m. Peso: quasi nulla, circa 20 kg.
 
 **Descrizione.** La banshee è uno spirito femminile che annuncia una morte con il suo pianto. Il suo nome significa “donna del tumulo fatato”. Non porta la morte, la annuncia.
 
@@ -1426,6 +1668,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Notte · ambigua · grande*
 
+**Misure.** Altezza e ingombro: 1,40 m al garrese. Peso: 300 kg ciascuno.
+
 **Descrizione.** Il Cadejo è un grande cane spettrale delle strade notturne. Spesso ne esistono due, uno bianco e uno nero. Il bianco protegge i viaggiatori, il nero cerca di ucciderli.
 
 **Aspetto.** È un cane grande e irsuto, a volte grosso come una mucca. Ha zoccoli di capra e occhi luminosi, blu quando è calmo e rossi quando è ostile. Il Cadejo nero trascina catene pesanti. Emana odore di capra e, se ucciso, lascia un fetore che dura giorni.
@@ -1439,6 +1683,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Kikimora
 
 *Notte · ambigua · piccola*
+
+**Misure.** Altezza e ingombro: 80 cm. Peso: 14 kg.
 
 **Descrizione.** La kikimora è uno spirito domestico femminile. Vive dietro la stufa o in cantina. Il suo arrivo annuncia spesso disgrazie.
 
@@ -1454,6 +1700,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Notte · ostile · piccola*
 
+**Misure.** Altezza e ingombro: 70 cm dalla testa all'ultimo organo. Peso: 7 kg.
+
 **Descrizione.** Il Krasue è uno spirito notturno femminile. È una testa di donna che vola da sola, con gli organi interni che pendono dal collo. Di giorno nessuno la riconosce.
 
 **Aspetto.** È la testa di una giovane donna, spesso bella. Sotto pendono cuore, stomaco e intestini, a volte anche polmoni e fegato. Di notte emette una luce debole, simile a un fuoco fatuo. Il corpo senza testa resta immobile in un nascondiglio.
@@ -1468,6 +1716,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 *Città e palazzi · benevola · grande*
 
+**Misure.** Altezza e ingombro: circa 3,5 m. Peso: 4 t.
+
 **Descrizione.** Il lamassu è un toro alato con la testa umana. È uno spirito protettore che custodisce le porte dei palazzi reali. La sua presenza tiene lontano il male.
 
 **Aspetto.** Ha corpo di toro, grandi ali piumate e un volto umano barbuto. Porta un copricapo con corna, segno della sua natura divina, e una cintura che indica potere. È alto più di tre metri. Ha cinque zampe: di fronte sembra fermo, di lato sembra avanzare.
@@ -1481,6 +1731,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ### Leprecauno
 
 *Villaggi · ambigua · piccola*
+
+**Misure.** Altezza e ingombro: 90 cm. Peso: 20 kg, senza la cassettiera.
 
 **Descrizione.** Il leprecauno è un calzolaio solitario che gira di terra in terra con la bottega sulla schiena. Ama l’oro più di ogni compagnia. Vende e compra, e non regala nulla.
 
@@ -1512,6 +1764,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 
 *Notte · ostile · umana*
 
+**Misure.** Altezza e ingombro: il busto 90 cm, 3 m di apertura alare. Peso: 30 kg il busto in volo.
+
 **Descrizione.** La manananggal è una creatura notturna, di solito femminile. Separa il busto dalla parte inferiore del corpo e vola nel buio. Il suo nome significa “colei che si stacca”.
 
 **Aspetto.** Di giorno ha l’aspetto di una persona qualunque. Di notte il busto si separa e mostra le viscere scoperte. Sulla schiena spuntano grandi ali da pipistrello. Ha zanne e una lingua lunghissima, sottile come una proboscide.
@@ -1525,6 +1779,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 ### Munaciello
 
 *Notte · ambigua · piccola*
+
+**Misure.** Altezza e ingombro: 90 cm. Peso: 19 kg.
 
 **Descrizione.** Il munaciello, “piccolo monaco”, è uno spirito domestico. Entra nelle case senza farsi vedere. Può portare fortuna o fare dispetti.
 
@@ -1540,6 +1796,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 
 *Città e palazzi · benevola · grande*
 
+**Misure.** Altezza e ingombro: 1,60 m al garrese, 4 m dalla testa alla coda. Peso: 650 kg.
+
 **Descrizione.** Il mušḫuššu, “serpente furioso”, è un drago protettore. È il simbolo del grande dio patrono di una città antica. La sua immagine allontana il male.
 
 **Aspetto.** Ha la testa e le squame di una vipera cornuta. Le zampe anteriori sono di leone, quelle posteriori sono artigli di rapace. La coda termina con il pungiglione di uno scorpione. Le sue figure sono modellate su mattoni smaltati di azzurro.
@@ -1553,6 +1811,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 ### Nue
 
 *Notte · ostile · grande*
+
+**Misure.** Altezza e ingombro: 1,10 m al garrese, 2,5 m di lunghezza con la coda. Peso: 180 kg.
 
 **Descrizione.** Il nue è una chimera notturna che porta malattia e sventura. È famoso per il suo verso lugubre. Arriva avvolto in una nuvola nera.
 
@@ -1576,6 +1836,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 
 *Notte · ostile · piccola*
 
+**Misure.** Altezza e ingombro: 70 cm dalla testa all'ultimo organo. Peso: 7 kg.
+
 **Descrizione.** La penanggalan è un’entità vampirica notturna. È una testa di donna che vola staccata dal corpo, con gli organi che pendono dal collo. Di giorno sembra una donna qualunque.
 
 **Aspetto.** Da lontano brilla come una palla di fuoco o un fuoco fatuo. Da vicino è una testa femminile con viscere penzolanti. Alcune storie le danno una lingua lunghissima. Odora sempre d’aceto.
@@ -1589,6 +1851,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 ### Pontianak
 
 *Notte · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,65 m. Peso: 48 kg.
 
 **Descrizione.** La pontianak è uno spirito femminile vendicativo. È l’anima di una donna morta di parto o con il figlio ancora in grembo. È uno degli spettri più temuti.
 
@@ -1604,6 +1868,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 
 *Notte · ambigua · umana*
 
+**Misure.** Altezza e ingombro: 1,60 m, collo fino a 6 m. Peso: 52 kg.
+
 **Descrizione.** La rokurokubi sembra una persona normale. Di notte, però, il suo collo può allungarsi a dismisura. Esiste anche una variante, la nukekubi, la cui testa si stacca e vola via.
 
 **Aspetto.** Di giorno ha l’aspetto di una persona qualunque, spesso una donna. Nel sonno il collo si allunga e la testa si muove lontano dal corpo. La nukekubi ha invece una linea sottile intorno al collo. Da lì la testa si stacca e vola da sola nel buio.
@@ -1617,6 +1883,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 ### Soucouyant
 
 *Notte · ostile · umana*
+
+**Misure.** Altezza e ingombro: 1,55 m di giorno; di notte una sfera di fuoco di 1 m. Peso: 50 kg di giorno, nessun peso da fuoco.
 
 **Descrizione.** La soucouyant è uno spirito che si nutre di sangue. Di giorno si nasconde sotto aspetto umano. Di notte si toglie la pelle e vola in cerca di vittime.
 
@@ -1634,6 +1902,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 
 *Ghiacci · ostile · grande*
 
+**Misure.** Altezza e ingombro: 7 m da orca; 1,20 m al garrese da lupo. Peso: 4 t da orca, 90 kg da lupo.
+
 **Descrizione.** L’akhlut è un essere che unisce orca e lupo. In mare ha la forma di un’orca, sulla terra diventa un lupo. È molto feroce e capace di uccidere gli uomini.
 
 **Aspetto.** Nel mare è un’orca grande e scura. Sulla terra prende l’aspetto di un lupo. Può passare da una forma all’altra a volontà. Non ha un corpo misto, ma cambia forma del tutto.
@@ -1647,6 +1917,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 ### Mahaha
 
 *Ghiacci · ostile · piccola*
+
+**Misure.** Altezza e ingombro: 1,10 m. Peso: 20 kg.
 
 **Descrizione.** Il mahaha è una creatura che vaga nell’inverno gelato. Uccide le vittime facendole ridere fino alla morte con il solletico. È il terrore di chi viaggia da solo.
 
@@ -1662,6 +1934,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 
 *Ghiacci · ostile · umana*
 
+**Misure.** Altezza e ingombro: 1,60 m. Peso: 50 kg.
+
 **Descrizione.** Il qalupalik è una creatura che vive sotto il ghiaccio marino. Rapisce i bambini che giocano troppo vicino al bordo della banchisa. Si vede di rado ma si sente spesso.
 
 **Aspetto.** Ha forma umana ed è malvagio. Indossa un parka con un grande cappuccio per portare i bambini. Il parka è fatto di piumino o pelle d’anatra. Ha lunghi filamenti sinuosi e artigli sinistri.
@@ -1675,6 +1949,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 ### Stallo
 
 *Ghiacci · ostile · grande*
+
+**Misure.** Altezza e ingombro: circa 3 m. Peso: 350 kg.
 
 **Descrizione.** Lo stallo è un gigante malvagio, mezzo uomo e mezzo troll. Odia gli esseri umani e spesso se ne nutre. È grosso, collerico e poco intelligente.
 

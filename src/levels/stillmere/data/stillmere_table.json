@@ -1,21 +1,25 @@
 {
- "source": "docs/IDEAS.md I-118: un pasto alla tavola comune prima della caccia, ogni commensale dà un indizio. note = appunto del taccuino (pagina della creatura). Battute provvisorie, le decide la sessione Trama",
- "order": ["hodag", "kappa", "tarantasio"],
+ "source": "docs/IDEAS.md I-118: un pasto alla tavola comune prima della caccia. meals = appunti del taccuino per creatura; le battute stanno in dialogue/stillmere_hearth.dialogue",
+ "order": [
+  "hodag",
+  "kappa",
+  "tarantasio"
+ ],
  "meals": {
   "hodag": [
-   {"who": "A woodcutter", "says": "Three stumps in the cut woods, gouged twice, both at the same height.", "note": "stump_gouges"},
-   {"who": "The boatman", "says": "Keep downwind of its lair. You will smell it before you see it.", "note": "smell_zone"},
-   {"who": "Pim", "says": "It bellows from the clearing. It never comes out to where we can see.", "note": "bellow_heard"}
+   "stump_gouges",
+   "smell_zone",
+   "bellow_heard"
   ],
   "kappa": [
-   {"who": "The herder", "says": "There is a stone by the ford with old peelings and a broken basket.", "note": "offering_stone"},
-   {"who": "Pim", "says": "The post on the bank says BOW FIRST. It was there before the village.", "note": "bow_first_post"},
-   {"who": "The boatman", "says": "Watch from the flat stone on the north bank at dusk, and stay low.", "note": "kappa_in_shallows"}
+   "offering_stone",
+   "bow_first_post",
+   "kappa_in_shallows"
   ],
   "tarantasio": [
-   {"who": "The boatman", "says": "You can see it from the shrine spit, lying long among the reeds.", "note": "serpent_in_reeds"},
-   {"who": "A woman at the racks", "says": "Where the reeds have turned yellow, do not breathe deep.", "note": "yellow_reeds"},
-   {"who": "Pim", "says": "When it moves, every bird on the lake gets up at once.", "note": "birds_rise"}
+   "serpent_in_reeds",
+   "yellow_reeds",
+   "birds_rise"
   ]
  }
 }

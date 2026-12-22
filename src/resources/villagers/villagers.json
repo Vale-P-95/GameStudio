@@ -1,0 +1,131 @@
+{
+	"settings": {
+		"blend_time": 0.25,
+		"roughness": 0.85,
+		"specular": 0.3,
+		"lod_distances": [
+			0,
+			14,
+			32,
+			0
+		],
+		"outline": {
+			"color": "#4a3021",
+			"width": 0.0022,
+			"distance_gain": 0.0003,
+			"max_width": 0.006,
+			"head_factor": 0.32
+		}
+	},
+	"figures": {
+		"pim": {
+			"head_scale": 0.78,
+			"base": "boy",
+			"own_head_normal": false,
+			"height": 1.25,
+			"motion_scale": 0.537,
+			"walk_speed": 0.58,
+			"seat_height": 0.187,
+			"seat_back": 0.178,
+			"idle": "Idle",
+			"tool_clips": []
+		},
+		"boatman": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.72,
+			"motion_scale": 0.8586,
+			"walk_speed": 0.928,
+			"seat_height": 0.308,
+			"seat_back": 0.285,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff"
+			]
+		},
+		"woodcutter": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.852,
+			"motion_scale": 0.9681,
+			"walk_speed": 1.05,
+			"seat_height": 0.358,
+			"seat_back": 0.321,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff",
+				"TreeChopping"
+			]
+		},
+		"herder": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": false,
+			"height": 1.779,
+			"motion_scale": 0.9385,
+			"walk_speed": 1.02,
+			"seat_height": 0.383,
+			"seat_back": 0.311,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff"
+			]
+		},
+		"reed_cutter": {
+			"hand_scale": 0.85,
+			"base": "man",
+			"own_head_normal": true,
+			"height": 1.808,
+			"motion_scale": 0.9631,
+			"walk_speed": 1.048,
+			"seat_height": 0.394,
+			"seat_back": 0.319,
+			"idle": "Idle_FoldArms",
+			"tool_clips": []
+		},
+		"rack_woman": {
+			"base": "woman",
+			"own_head_normal": false,
+			"height": 1.76,
+			"motion_scale": 0.9981,
+			"walk_speed": 1.086,
+			"seat_height": 0.423,
+			"seat_back": 0.331,
+			"idle": "Idle_Carry",
+			"tool_clips": [
+				"Idle_Carry",
+				"Walk_Carry"
+			]
+		},
+		"net_mender": {
+			"base": "woman",
+			"own_head_normal": true,
+			"height": 1.591,
+			"motion_scale": 0.9014,
+			"walk_speed": 0.973,
+			"seat_height": 0.355,
+			"seat_back": 0.299,
+			"idle": "Idle",
+			"tool_clips": []
+		},
+		"basket_elder": {
+			"base": "woman",
+			"own_head_normal": false,
+			"height": 1.476,
+			"motion_scale": 0.8453,
+			"walk_speed": 0.911,
+			"seat_height": 0.354,
+			"seat_back": 0.28,
+			"idle": "Idle_Staff",
+			"tool_clips": [
+				"Idle_Staff",
+				"Walk_Staff"
+			]
+		}
+	}
+}

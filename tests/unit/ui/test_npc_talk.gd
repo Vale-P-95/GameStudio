@@ -18,3 +18,34 @@ func test_talk_pauses_the_game_and_gives_it_back() -> void:
 	assert_bool(done[0]).is_true()
 	assert_bool(get_tree().paused).is_false()
 	talk.queue_free()
+
+
+func test_the_game_can_load_its_script_and_it_matches_the_written_one() -> void:
+	assert_object(load(NpcTalk.SCRIPT_PATH)).is_not_null()
+	var written := "res://design/narrative/dialogue/vertical_slice.dialogue"
+	assert_str(FileAccess.get_file_as_string(NpcTalk.SCRIPT_PATH)).is_equal(
+		FileAccess.get_file_as_string(written)
+	)
+
+
+func test_the_choice_made_is_kept_by_the_session() -> void:
+	var before := GameSession.story.save_state()
+	GameSession.story.pim_guides = false
+	var talk := NpcTalk.new()
+	talk.cue = "start"
+	add_child(talk)
+	var script := "~ start\n$> Slice.pim_guides = true\nPim: This way.\n=> END\n"
+	talk.talk(DialogueManager.create_resource_from_text(script))
+	for _frame in 60:
+		await get_tree().process_frame
+		if GameSession.story.pim_guides:
+			break
+	assert_bool(GameSession.story.pim_guides).is_true()
+	get_tree().paused = false
+	talk.free()
+	GameSession.story.load_state(before)
+
+
+func test_the_people_at_the_landing_are_figures_of_the_game() -> void:
+	for person: Array in NpcTalk.PEOPLE:
+		assert_bool(Villager.figures().has(String(person[1]))).is_true()

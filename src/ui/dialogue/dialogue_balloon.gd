@@ -8,6 +8,8 @@ extends CanvasLayer
 
 ## Emitted when the conversation is over; the balloon frees itself after.
 signal finished
+## Emitted for each line shown; `character` is "" for narration.
+signal line_shown(character: String)
 
 const PORTRAITS := "res://assets/ui/portraits/%s.png"
 ## Sheet of the plan (1080p): width and least height.
@@ -132,6 +134,7 @@ func _go(id: String) -> void:
 
 func _show_line() -> void:
 	_stage.show()
+	UiSounds.play(self, "wren_page_turn")
 	var spoken := not _line.character.is_empty()
 	_ribbon.visible = spoken
 	_portrait.visible = spoken
@@ -145,6 +148,7 @@ func _show_line() -> void:
 	_show_answers()
 	_fit_sheet()
 	_text.type_out()
+	line_shown.emit(_line.character)
 
 
 func _show_portrait(character: String) -> void:
@@ -168,6 +172,7 @@ func _show_answers() -> void:
 		button.add_theme_font_size_override("font_size", roundi(UiKit.px(32 * text_scale)))
 		button.pressed.connect(_choose.bind(response.next_id))
 		button.mouse_entered.connect(button.grab_focus)
+		UiSounds.click(button)
 		slip.add_child(button)
 		_answers.add_child(slip)
 	_answers.hide()
