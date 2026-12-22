@@ -95,7 +95,7 @@ func _build_terrain() -> void:
 func ground_floor(at: Vector3) -> String:
 	var data := terrain.data
 	var painted := data.get_control_overlay_id(at)
-	if data.get_control_blend(at) < GRASS_PAINT_LIMIT:
+	if data.get_control_blend(at) < 0.5:
 		painted = data.get_control_base_id(at)
 	return "paving" if painted == LAYER_STONE and not data.get_control_auto(at) else ""
 
