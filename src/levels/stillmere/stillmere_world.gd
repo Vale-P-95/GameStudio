@@ -39,6 +39,7 @@ const CREATURE_SCENES := {
 
 const LANDING_DIR := "res://assets/art/3d/environments/landing/"
 const PROP_ROCK := "res://assets/art/3d/environments/props/prop_rock.glb"
+const PROP_DRYING_RACK := "res://assets/art/3d/environments/props/prop_drying_rack.glb"
 const PROP_LOG_PILE := "res://assets/art/3d/environments/props/prop_log_pile.glb"
 
 const KIND_COLORS := {
