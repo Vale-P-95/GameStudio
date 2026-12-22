@@ -223,7 +223,7 @@ func _build_river() -> void:
 	add_child(river)
 	var gorge: AudioStream = load(AUDIO_DIR + GORGE_BED)
 	var points: Array = layout.data["river"]["pts"]
-	for i in range(1, points.size() - 1):
+	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
 
