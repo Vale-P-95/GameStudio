@@ -8,7 +8,7 @@ def _namespace():
     exec(compile(_BASE_SRC, "base", "exec"), g); exec(compile(_src[_src.index("\nKIT = {"):_src.index("\nstats = {")], "hollow_plains_house_kit.py", "exec"), g); return g
 _BASE_SRC = '''
 COAT = None
-INNER = (.98, .80, .55)
+INNER = (.98, .74, .42)
 def plank_stone(mb, R, c, size):
     """Concio squadrato e smussato, con la texture di una pietra del muro."""
     x, y, z = c; w, d, h = size; o = mb.M; mb.M = o @ Matrix.Translation((x, y-d/2+.06, z))
@@ -16,6 +16,14 @@ def plank_stone(mb, R, c, size):
 def inside(mb, R, L, door_, places, barn):
     """Il dentro delle case in cui si entra: soffitto di travi e assi, intelaiatura, focolare, letto, tavolo e scorte. Torna le scatole di collisione."""
     iw, idp, F0, H = L/2-TH, DEP/2-TH, .23, EAVE; dc = -L/2+door_+1; boxes = []
+    quad(mb, [(-iw-.1, -idp-.1, .2), (iw+.1, -idp-.1, .2), (iw+.1, idp+.1, .2), (-iw-.1, idp+.1, .2)], DARK, .6)   # sottofondo: chiude le fessure tra assito e muri
+    with tint(mb, '#C79B66'):                                                                   # assito a tavole sfalsate, leggibili
+        k = int(2*idp/.24)
+        for i in range(k):
+            y = -idp+(i+.5)*2*idp/k; x = -iw-.02
+            while x < iw+.02:
+                e = min(iw+.02, x+R.uniform(1.1, 2.0)); e = iw+.02 if iw-e < .35 else e
+                plank(mb, R, ((x+e)/2, y, F0-.012), (e-x-.008, 2*idp/k-.008, .04), bev=.006); x = e
     n = int(2*idp/.34)
     for i in range(n): y = -idp+(i+.5)*2*idp/n; plank(mb, R, (0, y, H-.03), (2*iw+.1, 2*idp/n-.012, .04), bev=.008)
     with tint(mb, '#8C6844'):
@@ -55,6 +63,8 @@ def inside(mb, R, L, door_, places, barn):
     for q in range(3): a = q*2.1; log(mb, R, (hx0-.24*math.cos(a), idp-.26-.13*math.sin(a), F0+.17), (hx0+.24*math.cos(a), idp-.26+.13*math.sin(a), F0+.19), .05, wob=.2)
     lathe(mb, [(.02, .0, .5), (.14, .03, .5), (.18, .14, .5), (.14, .25, .5), (.15, .28, .5)], IRON, (hx0, idp-.26, F0+.28), n=(14, 8, 6)[C.lod])
     merge(mb, pot(R, .7), hx0-.6, idp-.2, 1.35); merge(mb, pot(R, .55, True), hx0+.55, idp-.2, 1.35)
+    with tint(mb, '#F2A23E'):                                                                   # brace e fiamme (cella accesa dell'atlante)
+        for dx, h_, r_ in ((-.16, .22, .07), (.02, .34, .09), (.18, .18, .06)): lathe(mb, [(r_, .0, 1), (r_*.7, h_*.45, 1), (.008, h_, 1)], FIRE, (hx0+dx, idp-.2, F0+.1), n=6)
     box((hx0-.76, idp-.5, F0), (hx0+.76, idp, F0+1.1))
     # letto lungo il fianco sinistro, con pagliericcio, coperta, cuscino e cassapanca
     bx, by = -iw+.56, idp-1.0
@@ -80,6 +90,7 @@ def inside(mb, R, L, door_, places, barn):
             for x in (tx-.4, tx+.4): plank(mb, R, (x, y, F0+.2), (.07, .2, .42), long=2)
     merge(mb, pot(R, .5), tx-.3, ty+.05, F0+.77); merge(mb, basket(R, .17, .09), tx+.22, ty-.06, F0+.77)
     box((tx-.6, ty-.36, F0), (tx+.6, ty+.36, F0+.77))
+    lantern(mb, R, tx, ty, H-.36)
     # mensole con vasi, erbe appese e scorte lungo il fianco destro
     with tint(mb, '#8C6844'):
         for z in (1.32, 1.74):
@@ -128,6 +139,13 @@ def compose(v, i, lod):
         with put(mb, x, y, 0, rz): vines(mb, random.Random(8100+i*7+q), roots, top, d=.20, lim=(.15, l-.15))
     extra = []; box = ((-L/2, -DEP/2, -.8), (L/2, DEP/2, EAVE))
     if v != 'house_ruin': DOORS.append((None, (-L/2+door_+1, -DEP/2, 0))); extra = clutter(mb, v, 300+i, box, sides=(1, 2, 3)); DOORS.clear()
+    if v != 'house_ruin':                                                                       # erba del tetto che entra nella stanza
+        def inner_(q): p = mb.v[q]; return abs(p[0]) < L/2-TH+.02 and abs(p[1]) < DEP/2-TH+.02 and .2 < p[2] < EAVE+.05
+        def roof_(k): return any(all(r[0]-1e-4 <= u[0] <= r[0]+r[2]+1e-4 and r[1]-1e-4 <= u[1] <= r[1]+r[3]+1e-4 for u in mb.uv[k]) for r in (TURF, THATCH))
+        def wide_(q): p = mb.v[q]; return abs(p[0]) < L/2-TH+.12 and abs(p[1]) < DEP/2-TH+.12 and .2 < p[2] < EAVE+.05
+        keep = [k for k, f in enumerate(mb.f) if not ((mb.m[k] == 1 and any(inner_(q) for q in f)) or (roof_(k) and any(wide_(q) for q in f)))]
+        mb.uv = [mb.uv[k] for k in keep]
+        mb.f = [mb.f[k] for k in keep]; mb.m = [mb.m[k] for k in keep]; mb.sm = [mb.sm[k] for k in keep]
     if v != 'house_ruin' and lod == 0: extra = extra+inside(mb, random.Random(5200+i), L, door_, places, v == 'barn')
     skirt(mb, random.Random(77+i), [((-L/2-.13, -DEP/2-.13, 0), (L/2+.13, DEP/2+.13, 2))]); tidy(mb); return mb, extra
 def solid(v, extra):
