@@ -1,0 +1,7 @@
+# Animazioni dell'Orochi: tempi e bersagli stanno in animazione/clip_orochi.py, qui restano i valori per il gioco.
+[clips]
+
+[gioco]
+walk_speed = 3.0  # m/s a scala 1, onda delle code senza slittare
+run_speed = 9.0
+colpo = { Attack = 1.57, orochi_double_bite = [1.57, 2.12], orochi_tail_sweep = 2.12, orochi_mist = 1.70 }  # istante in cui arriva il colpo, in secondi

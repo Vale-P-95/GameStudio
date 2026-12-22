@@ -165,3 +165,11 @@ func test_grass_next_to_a_wall_is_not_stretched() -> void:
 	ring._height_source = func(x: float, _z: float) -> float: return 3.0 if x > 0.3 else 0.0
 	var patch := ring._lay(0.0, 0.0, 0.0, 1.0, Vector3.ZERO)
 	assert_float(patch.basis.x.y).is_equal_approx(GrassRing.MAX_SLOPE, 0.001)
+
+
+func test_a_log_across_the_border_of_the_land_keeps_a_finite_place() -> void:
+	var dressing: LandDressing = auto_free(LandDressing.new())
+	dressing._height_source = func(x: float, _z: float) -> float: return NAN if x > 0.0 else 1.0
+	var laid := dressing._laid(Vector3(0.0, 1.0, 0.0), Basis.IDENTITY, 4.0)
+	assert_bool(laid.is_finite()).is_true()
+	assert_float(absf(laid.basis.determinant())).is_equal_approx(1.0, 0.001)
