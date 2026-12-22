@@ -46,8 +46,8 @@ def stilt_hut(R):
     with put(mb, .62, -a-.05, 0):                                                                # tettuccio sulla porta
         for sg in (-1, 1): log(mb, R, (sg*.75, -.62, F+.1), (sg*.75, -.62, z+1.75), .06, wob=.15)
         with tint(mb, gr):
-            for sg in (-1, 1): log(mb, R, (sg*1.05, -.75, z+1.55), (0, -.75, z+2.25), .08, wob=.1)
-        with tint(mb, '#F0D08A', False), put(mb, 0, 0, 0, 90): gable_roof(mb, R, -.75, .6, 1.05, z+1.55, z+2.25, 'thatch', T=.1, ridge=False)
+            for sg in (-1, 1): log(mb, R, (sg*1.12, -1.22, z+1.40), (-sg*.12, -1.22, z+2.42), .07, wob=.1)
+        with tint(mb, '#F0D08A', False), put(mb, 0, 0, 0, 90): gable_roof(mb, R, -1.16, .5, 1.05, z+1.50, z+2.30, 'thatch', T=.14, ridge=False)
     ladder(mb, R, (-.55, -D-.75, -.4), (-.55, -D-.02, F+.75), .55); lantern(mb, R, 1.55, -a-.35, z+1.55)
     for i in range(6): 
         with put(mb, 1.25, -D-1.0-.42*i, .28, R.uniform(-4, 4)): plank(mb, R, (0, 0, 0), (1.15, .38, .06))
@@ -55,7 +55,7 @@ def stilt_hut(R):
         for y in (-3.2, -5.2): log(mb, R, (x, y, -.9), (x, y, .55), .07, wob=.2)
     log(mb, R, (D-.1, -D+.3, F), (D+.5, -D-.3, F+2.6), .03, .015, wob=.1); log(mb, R, (D-.2, -D+.5, F), (D+.7, -D+.2, F+2.3), .03, .015, wob=.1)
     for x, c in ((-1.9, '#C9573E'), (2.0, '#8FB0B8')):
-        with put(mb, x, -D-.12, F-.55), tint(mb, c): lathe(mb, [(0, 0, .8), (.09, .06, 1), (.09, .26, 1), (0, .32, .9)], PLASTER, n=8)
+        with put(mb, x, -D-.12, F-.55), tint(mb, c): lathe(mb, [(0, 0, .8), (.09, .06, 1), (.09, .26, 1), (0, .32, .9)], PLASTER, n=L3(12, 8, 5))
     merge(mb, pot(R, 1.1, True), -.1, -a-.35, F+.16); merge(mb, basket(R, .24, .2), -1.2, -a-.35, F+.16)
     pts = [(math.cos(t)*rr_, math.sin(t)*rr_) for t, rr_ in ((R.uniform(-.4, 3.6), R.uniform(2.6, 3.8)) for _ in range(26))]
     for x, y in pts:                                                                              # canne e tife
@@ -79,13 +79,10 @@ def hull(mb, R, L, B, k, g, col, strakes=7, inner=False):
         n = L3(18, 11, 7); pts = [f(i/n, .5)-Vector((0, 0, .03)) for i in range(n+1)]; [log(mb, R, p, q, .10*L/4, wob=.06, seg=1, ends=(0, 0)) for p, q in zip(pts, pts[1:])]
     return f
 def boat_shop(R):
-    mb = MB(); L = 4.4; dk = '#7A6452'
-    f = hull(mb, R, L, lambda t: 2.0*(max(0, 1-abs(t)**2.6))**.62+.06, lambda t: .45+(3.6 if t < 0 else 2.3)*abs(t)**3.4, lambda t: 2.95+(1.75 if t < 0 else .95)*abs(t)**2.1, dk)
-    rf = lambda u, v: (lambda p, q: Vector((p.x, lerp(p.y, q.y, v), p.z+.05+.85*(1-(2*v-1)**2)*(max(0, 1-abs(2*u-1)**2.6))**.62)))(f(u, 1), f(u, 0))
-    for h in (0, 1): roof_face(mb, R, (lambda h: lambda u, v: rf(lerp(.03, .97, u), v/2 if h == 0 else 1-v/2))(h), 'shingle', '#7E7A56', su=.55, sv=.32, T=.05, under=False)
-    with tint(mb, dk):
-        log(mb, R, (-4.35, 0, 3.6), (-4.75, 0, 5.35), .17, .13, wob=.1); log(mb, R, (4.3, 0, 2.7), (4.62, 0, 4.35), .15, .12, wob=.1)
-    x0, x1, yf, yb, H = -1.35, 2.15, -2.05, -.6, 2.72                                             # fronte della bottega nello scafo
+    mb = MB(); L = 4.4; dk = TAR
+    f = tar_hull(mb, R, L, lambda t: 2.0*(max(0, 1-abs(t)**2.6))**.62+.06, lambda t: .45+(3.6 if t < 0 else 2.3)*abs(t)**3.4, lambda t: 2.95+(1.75 if t < 0 else .95)*abs(t)**2.1)
+    tarp(mb, R, f, None, .85, patches=((.28, .34, .09, .22, '#A89680'), (.74, .30, .07, .18, '#B7A58C')))
+    x0, x1, yf, yb, H = -1.35, 2.15, -2.40, -.6, 2.72                                             # fronte della bottega nello scafo
     for x, y, rz, w in ((x0, yf, 0, x1-x0), (x1, yf, 90, yb-yf), (x0, yb, -90, yb-yf)):
         with put(mb, x, y, 0, rz):
             plank_wall(mb, R, w, H+.35, -.3, '#D6D8D0', step=.26)
@@ -108,7 +105,7 @@ def boat_shop(R):
             for i in range(nx+1): pts = [g(i/nx, j/3) for j in range(4)]; [log(mb, R, p, q, .012*L3(1, 1.6, 2.6), wob=0, seg=1, ends=(0, 0)) for p, q in zip(pts, pts[1:])]
             for j in range(1, nz+1): pts = [g(i/5, j/nz) for i in range(6)]; [log(mb, R, p, q, .012*L3(1, 1.6, 2.6), wob=0, seg=1, ends=(0, 0)) for p, q in zip(pts, pts[1:])]
         for x, z, c in ((-.95, 1.35, '#C9573E'), (.2, .62, '#C9573E'), (.95, 1.3, '#8FB0B8')):
-            with put(mb, x, -.12, z), tint(mb, c): lathe(mb, [(0, 0, .8), (.10, .07, 1), (.10, .27, 1), (0, .34, .9)], PLASTER, n=8)
+            with put(mb, x, -.12, z), tint(mb, c): lathe(mb, [(0, 0, .8), (.10, .07, 1), (.10, .27, 1), (0, .34, .9)], PLASTER, n=L3(12, 8, 5))
     with put(mb, 3.2, -3.35, .05, 8): hull(mb, R, 1.55, lambda t: .42*(max(0, 1-abs(t)**2.4))**.7+.02, lambda t: .05+.28*abs(t)**3, lambda t: .48+.22*abs(t)**2, '#6E5644', 5, True); [plank(mb, R, (x, 0, .42), (.2, .72, .04), long=1) for x in (-.6, .1, .7)]
     log(mb, R, (2.3, -2.25, 0), (2.45, -2.0, 1.95), .03, wob=.1); log(mb, R, (2.6, -2.3, 0), (2.6, -2.0, 1.8), .03, wob=.1); lantern(mb, R, -.15, yf-.25, 2.15); merge(mb, basket(R, .3, .26), -1.0, yf-.5); merge(mb, basket(R, .26, .2), 1.5, yf-.45)
     with put(mb, -2.4, -2.1, 0): barrel(mb, R, .3, .72)

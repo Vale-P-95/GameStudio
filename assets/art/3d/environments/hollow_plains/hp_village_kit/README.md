@@ -45,8 +45,8 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `windmill_wood_sails` |  | 6,6 x 1,9 x 3,3 | 3.923 / 1.127 / 467 | - |
 | `apiary` | 23 apiario | 9,8 x 6,2 x 3,0 | 40.487 / 15.939 / 5.912 | 1 |
 | `ruined_tower` | 24 torre in rovina | 6,7 x 6,6 x 9,9 | 74.477 / 22.582 / 8.897 | - |
-| `marsh_stilt_hut` | 25 capanna su palafitte | 7,3 x 9,5 x 10,0 | 26.896 / 6.569 / 2.664 | 1 |
-| `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,4 | 32.616 / 7.774 / 3.043 | 1 |
+| `marsh_stilt_hut` | 25 capanna su palafitte | 7,8 x 9,6 x 10,0 | 27.192 / 6.629 / 2.644 | 1 |
+| `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,7 | 34.165 / 9.286 / 3.293 | 1 |
 | `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 27.657 / 7.493 / 3.391 | 1 |
 | `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 68.513 / 11.936 / 4.546 | 1 |
 | `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 76.770 / 19.102 / 9.544 | 2 |
@@ -212,3 +212,29 @@ Script `ruins.py`, concept `hollow-plains-insieme-borgo-sotto-rovina.jpg`. I mur
 | `castle_crest_b` | mura di cresta, 6 m, alte circa 6 m | 7,0 x 4,2 x 6,9 | 29.058 / 5.782 / 1.368 |
 | `castle_crest_c` | mura di cresta, 6 m, alte circa 8 m, due finestre | 6,7 x 3,8 x 8,4 | 34.106 / 7.340 / 1.967 |
 | `castle_arch_great` | grande arco a sesto acuto: luce 6 m, alto 8,5 m | 11,6 x 3,8 x 9,1 | 41.172 / 7.995 / 2.323 |
+
+## Villaggio su palafitte (Stillmere)
+
+In `../../stillmere/`, script `marsh.py`, concept `05-stillmere-palafitte.jpg`. La quota 0 è il pelo dell'acqua e i pali scendono a -2 m: ogni palafitta si può alzare fino a 1,4 m se il fondo è vicino. Attrezzi, panni e stenditoi hanno la quota 0 sul piano dove poggiano (0,6 m sul pontile). `tar_hull` fa lo scafo a fasciame sovrapposto e serve anche a `marsh_boat_shop`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `marsh_house_small` | palafitta piccola, piano a 3 m, timpano sul fronte, scala a pioli | 5,7 x 6,4 x 7,8 | 43.030 / 10.736 / 3.311 | 1 |
+| `marsh_house_gable` | palafitta media, piano a 3 m, ballatoio su tre lati | 8,7 x 7,3 x 8,4 | 56.418 / 14.377 / 4.498 | 1 |
+| `marsh_house_two` | palafitta a due livelli: bottega a 1,2 m, casa e ballatoio a 3,6 m | 7,8 x 6,5 x 9,0 | 73.734 / 18.131 / 5.615 | 2 |
+| `marsh_smokehouse` | affumicatoio: magazzino a 1,2 m, casa dal capo tondo e balcone a 4,1 m, lanterna di fumo sul tetto | 11,8 x 9,1 x 11,1 | 95.613 / 24.531 / 8.794 | 2 |
+| `marsh_boat_house` | barca-bottega: scafo nero di pece su piano a 1,2 m, laboratorio aperto a 1,9 m | 11,0 x 6,1 x 8,0 | 41.336 / 12.122 / 3.866 | 1 |
+| `marsh_watchtower` | torre di vedetta storta: quattro rampe esterne percorribili da 0,9 a 9,3 m, casotto con lanterna | 8,1 x 7,0 x 14,7 | 51.892 / 13.391 / 5.364 | 1 |
+| `marsh_pier_4` | pontile: modulo di 4 m, largo 2,6, piano a 0,6 m | 4,7 x 4,0 x 1,6 | 6.037 / 1.417 / 291 | 0 |
+| `marsh_pier_4_b` | pontile, variante con un'asse mancante | 4,9 x 4,2 x 1,6 | 9.241 / 2.071 / 462 | 0 |
+| `marsh_pier_end` | testa di pontile con lanterna, scaletta e nasse (il lato aperto guarda -Z) | 4,7 x 4,5 x 2,9 | 12.485 / 3.295 / 879 | 0 |
+| `marsh_catwalk_6` | passerella di corda: campata di 6 m, larga 1,3; capi a 1,2 m, centro a 0,95 m | 3,7 x 6,3 x 2,4 | 4.721 / 1.245 / 390 | 0 |
+| `marsh_reed_boat` | barca di canne, galleggia a quota 0 | 5,4 x 1,7 x 1,2 | 7.046 / 2.210 / 537 | 0 |
+| `marsh_net_rack` | stenditoio di reti, 4 m | 4,7 x 1,4 x 2,3 | 15.416 / 3.949 / 671 | 0 |
+| `marsh_fish_rack` | essiccatoio di pesce, 3 m | 4,2 x 2,2 x 2,4 | 6.705 / 2.762 / 1.057 | 0 |
+| `marsh_laundry` | panni stesi, 4 m | 4,7 x 1,2 x 2,4 | 2.665 / 496 / 124 | 0 |
+| `marsh_fish_traps` | gruppo di nasse e barile | 3,1 x 2,5 x 0,9 | 7.023 / 2.289 / 669 | 0 |
+| `marsh_reed_bed` | canneto con tife e ninfee, senza collisione | 4,7 x 3,3 x 2,8 | 3.118 / 624 / 70 | 0 |
+| `marsh_reed_bed_b` | canneto piccolo | 3,3 x 2,9 x 2,4 | 2.030 / 336 / 46 | 0 |
+
+Confronto: `production/qa/evidence/environments/stillmere-palafitte-concept-2026-12-22.jpg`.
