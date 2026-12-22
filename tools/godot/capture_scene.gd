@@ -14,7 +14,8 @@
 ## hint_<id> (shows that onboarding hint), help (opens the book on its help
 ## page), map (opens the book on its map page), language_<code> (switches
 ## the game language), presets (opens the comfort preset screen), wren_falls
-## (Wren's Ink to zero), wren_hurt (Wren loses a quarter of her max Ink).
+## (Wren's Ink to zero), wren_hurt (Wren loses a quarter of her max Ink),
+## wading (pretends Wren stands in 0.4 m of water, for the wake rings).
 ## The last frame of the sequence is the evidence screenshot.
 extends SceneTree
 
@@ -134,6 +135,8 @@ func _apply(action: String) -> void:
 		"wren_falls":
 			var health: Object = _player.get("health")
 			health.call("spend", health.get("current"))
+		"wading":
+			_player.set("water_surface_y", _player.global_position.y + 0.4)
 		"wren_hurt":
 			var hurt: Object = _player.get("health")
 			hurt.call("spend", float(hurt.get("max_health")) * 0.25)
