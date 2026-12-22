@@ -152,3 +152,18 @@ func test_the_shadow_of_a_wood_comes_from_a_lighter_mesh() -> void:
 		assert_int(caster.multimesh.instance_count).is_equal(cell.multimesh.instance_count)
 		var seen := cell.multimesh.mesh.get_faces().size()
 		assert_int(caster.multimesh.mesh.get_faces().size() * 3).is_less(seen)
+
+
+func test_the_boulders_are_sculpted_mossy_and_solid() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DRESSING))
+	var groups := 0
+	for rule: Dictionary in data["rules"]:
+		if rule.get("shape", "") != "rock":
+			continue
+		assert_str(String(rule["mesh"])).contains("boulder_")
+		assert_bool((rule["stone"] as Dictionary).has("moss")).is_true()
+		if String(rule["id"]).begins_with("mossy_rocks"):
+			groups += 1
+			assert_bool(rule.get("solid", false)).is_true()
+			assert_str(String(rule["clusters"]["shared"])).is_equal("mossy")
+	assert_int(groups).is_equal(3)
