@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
+const PEOPLE_PATH := DATA_DIR + "hollow_plains_people.json"
 const TINT_PATH := DATA_DIR + "hollow_plains_tint.png"
 const ZONES_PATH := DATA_DIR + "hollow_plains_zones.png"
 ## Index of the ground layers in `_terrain_layers`.
@@ -119,6 +120,7 @@ func _build_level_content() -> void:
 		_add_brook_sound(course["pts"])
 	_add_land_bed()
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	if show_poi_labels:
 		_build_creature_boxes()
 

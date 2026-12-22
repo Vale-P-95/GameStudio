@@ -1,0 +1,49 @@
+{
+	"source": "design/levels/hollow-plains/hollow-plains-level-design.md; places taken from hollow_plains_layout.json, kept off the paths, the doors and the rest and quest points",
+	"settings": {
+		"active_distance": 45,
+		"visible_to": 100,
+		"turn_speed": 3.0,
+		"glance_distance": 4.5,
+		"hours": [6, 21]
+	},
+	"people": [
+		{"id": "smith", "figure": "smith", "home": [-325.05, 83.6], "home_via": [[-329.6, 81.0], [-329.9, 81.5], [-329.3, 82.6]], "steps": [
+			{"clip": "Hammer", "at": [-329.01, 81.02], "face": [-328.8, 81.6], "seconds": [14, 22], "via": [[-330.1, 81.4]]},
+			{"clip": "", "at": [-329.01, 81.02], "face": [-328.8, 81.6], "seconds": [2.5, 4]},
+			{"clip": "", "at": [-329.2, 83.2], "face": [-328.4, 83.8], "seconds": [5, 8], "via": [[-330.1, 81.4]], "home_via": [[-328.6, 82.8]]}
+		]},
+		{"id": "cartwright", "figure": "cartwright", "walk": "Walk", "idle": "Idle", "home": [-317.4, 81.4], "home_via": [[-335.0, 79.6], [-334.2, 80.3], [-333.2, 80.7], [-332.4, 81.5], [-332, 82.2], [-331, 82], [-328.2, 79.2], [-327.8, 79], [-317.8, 79.2], [-317.4, 79.6]], "steps": [
+			{"clip": "Interact", "at": [-336.9, 79.0], "face": [-337.6, 79.4], "seconds": [14, 20]},
+			{"clip": "PickUp_Table", "at": [-336.2, 79.6], "face": [-335.6, 80.2], "seconds": [5, 7]},
+			{"clip": "Idle_FoldArms", "at": [-336.4, 78.9], "face": [-334.6, 77.4], "seconds": [6, 9]}
+		]},
+		{"id": "dyer", "figure": "dyer", "home": [-318.6, 72.3], "home_via": [[-317.4, 68], [-316.8, 68.8], [-316.6, 71], [-317.2, 71.6]], "steps": [
+			{"clip": "Stir", "at": [-318.0, 67.77], "face": [-318.79, 67.65], "seconds": [18, 28]},
+			{"clip": "", "at": [-318.0, 67.77], "face": [-317.25, 69.86], "seconds": [4, 6]}
+		]},
+		{"id": "market_woman", "figure": "market_woman", "home": [-310.9, 84.3], "home_via": [[-311.4, 75], [-311.6, 78.6], [-312.8, 80], [-312.8, 82.6], [-311.4, 84]], "steps": [
+			{"clip": "", "at": [-312.9, 72.6], "face": [-314.8, 73.2], "seconds": [8, 12]},
+			{"clip": "", "at": [-312.9, 80.2], "face": [-312.6, 81.2], "seconds": [6, 10], "via": [[-311.4, 74.5], [-311.6, 78.6]], "home_via": [[-312.8, 82.6], [-311.4, 84]]},
+			{"clip": "", "at": [-312.9, 74.2], "face": [-314.8, 73.8], "seconds": [8, 12], "via": [[-311.6, 78.6], [-311.4, 75.4]]}
+		]},
+		{"id": "headman", "figure": "headman", "home": [-304.4, 66.5], "steps": [
+			{"clip": "", "at": [-302.4, 67.8], "face": [-303.5, 73], "seconds": [9, 14]},
+			{"clip": "", "at": [-306.4, 67.9], "face": [-309.8, 69.4], "seconds": [9, 14]}
+		]},
+		{"id": "spinner", "figure": "spinner", "home": [-306.45, 66.6], "home_via": [[-310.6, 73.3], [-307.7, 72.2], [-307.5, 69.4], [-306.9, 68]], "steps": [
+			{"clip": "Sitting_Whittle", "at": [-311.6, 72.2], "face": [-310.2, 74.8], "seconds": [20, 30], "sit": 0.47},
+			{"clip": "Sitting_Talking", "seconds": [6, 9]}
+		]},
+		{"id": "farm_girl", "figure": "farm_girl", "home": [-317, 89.6], "home_via": [[-303, 97.2], [-303, 92.9], [-308.5, 92.4], [-316.4, 90.6]], "steps": [
+			{"clip": "Farm_Harvest", "at": [-303.4, 95.8], "face": [-305.5, 95.6], "seconds": [7, 10], "via": [[-303.0, 97.2]], "home_via": [[-303, 92.9], [-308.5, 92.4], [-316.4, 90.6]]},
+			{"clip": "Farm_PlantSeed", "at": [-305.2, 96.9], "face": [-305.5, 95.5], "seconds": [8, 11], "via": [[-303.0, 97.2]]},
+			{"clip": "Idle", "at": [-303.4, 98.0], "face": [-299, 96], "seconds": [3, 5]}
+		]},
+		{"id": "farm_boy", "figure": "farm_boy", "home": [-317, 89.6], "home_via": [[-302.1, 97.7], [-302.1, 92.9], [-308.5, 92.4], [-316.4, 90.6]], "steps": [
+			{"clip": "Farm_PlantSeed", "at": [-298.15, 100.2], "face": [-296, 100.4], "seconds": [8, 12]},
+			{"clip": "Farm_Harvest", "at": [-300.95, 100.1], "face": [-303, 100], "seconds": [7, 10]},
+			{"clip": "Idle", "at": [-299.4, 101.6], "face": [-296, 102.4], "seconds": [3, 5]}
+		]}
+	]
+}
