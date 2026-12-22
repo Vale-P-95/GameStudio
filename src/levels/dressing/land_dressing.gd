@@ -14,6 +14,11 @@ const PATH_CLEARANCE := 3.0
 const SLOPE_STEP := 2.0
 ## Attempts per requested instance before the rule gives up.
 const ATTEMPTS_PER_INSTANCE := 6
+## Cell side of a rule that does not name one, as a share of its visibility range, and the
+## smallest side used (m).
+const CELL_SHARE := 0.5
+const MIN_CELL := 48.0
+const DEFAULT_RANGE := 300.0
 const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
 const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
 
@@ -140,21 +145,25 @@ func _scatter(rule: Dictionary) -> void:
 	if rule.has("tint"):
 		mesh = tinted(mesh, Color(rule["tint"]))
 	var material := _material_for(rule)
-	var cells := _split(transforms, float(rule.get("cell", 0.0)))
+	var cells := _split(transforms, _cell_side(rule))
 	for cell: Vector2i in cells:
 		_add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
 
 
-## Groups the instances by square cells of `side` metres (0: one group for the whole land).
-## The visibility range of a MultiMesh is measured from the centre of its box, so a rule with
-## a short range over a wide land needs cells, or it shows only near the middle of the map.
+## Side of the cells of a rule: its `cell`, or a share of its visibility range.
+func _cell_side(rule: Dictionary) -> float:
+	var reach := float(rule.get("visible_to", DEFAULT_RANGE))
+	return float(rule.get("cell", maxf(reach * CELL_SHARE, MIN_CELL)))
+
+
+## Groups the instances by square cells of `side` metres. The visibility range of a MultiMesh
+## is measured from the centre of its box: without cells, a rule with a short range over a wide
+## land shows only near the middle of the map.
 func _split(transforms: Array[Transform3D], side: float) -> Dictionary[Vector2i, PackedInt32Array]:
 	var cells: Dictionary[Vector2i, PackedInt32Array] = {}
 	for i in transforms.size():
 		var at := transforms[i].origin
-		var cell := Vector2i.ZERO
-		if side > 0.0:
-			cell = Vector2i(floori(at.x / side), floori(at.z / side))
+		var cell := Vector2i(floori(at.x / side), floori(at.z / side))
 		if not cells.has(cell):
 			cells[cell] = PackedInt32Array()
 		cells[cell].append(i)
@@ -205,10 +214,7 @@ func _add_cell(
 	mesh: Mesh,
 	material: Material
 ) -> void:
-	var side := float(rule.get("cell", 0.0))
-	var origin := Vector3.ZERO
-	if side > 0.0:
-		origin = transforms[members[0]].origin
+	var origin := transforms[members[0]].origin
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
@@ -220,14 +226,12 @@ func _add_cell(
 		multi.set_instance_transform(i, at)
 		multi.set_instance_color(i, colors[members[i]])
 	var instance := MultiMeshInstance3D.new()
-	instance.name = String(rule["id"])
-	if side > 0.0:
-		instance.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
+	instance.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
 	instance.set_meta("rule_id", String(rule["id"]))
 	instance.position = origin
 	instance.multimesh = multi
 	instance.material_override = material
-	instance.visibility_range_end = float(rule.get("visible_to", 300.0))
+	instance.visibility_range_end = float(rule.get("visible_to", DEFAULT_RANGE))
 	instance.cast_shadow = (
 		GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		if rule.get("shadow", false)

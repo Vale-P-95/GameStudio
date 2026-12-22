@@ -113,9 +113,9 @@ func test_placer_counts_every_object() -> void:
 	assert_int(placer.find_children("*", "StaticBody3D", true, false).size()).is_equal(1)
 
 
-func test_dressing_in_cells_places_as_many_as_one_group() -> void:
+func test_dressing_with_a_short_range_is_split_in_cells() -> void:
 	var layout := StillmereLayout.load_file(LAYOUT)
-	var rule := {"id": "t", "shape": "tuft", "count": 80, "colors": ["#ffffff"], "cell": 64}
+	var rule := {"id": "t", "shape": "tuft", "count": 80, "colors": ["#ffffff"], "visible_to": 90}
 	var dressing: LandDressing = auto_free(LandDressing.new())
 	dressing.build(
 		{"seed": 5, "rules": [rule]},
