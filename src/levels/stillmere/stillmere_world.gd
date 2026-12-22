@@ -38,7 +38,7 @@ const CREATURE_SCENES := {
 }
 
 const LANDING_DIR := "res://assets/art/3d/environments/landing/"
-const PROP_STILT_HOUSE := LANDING_DIR + "landing_stilt_house/landing_stilt_house.glb"
+const PROP_ROCK := "res://assets/art/3d/environments/props/prop_rock.glb"
 const PROP_DRYING_RACK := "res://assets/art/3d/environments/props/prop_drying_rack.glb"
 const PROP_LOG_PILE := "res://assets/art/3d/environments/props/prop_log_pile.glb"
 
@@ -495,46 +495,21 @@ func _on_inkwell_changed(inkwell_id: String, state: StringName) -> void:
 		material.emission_enabled = state == StillmereArenaState.ALIVE
 
 
-## The Landing: houses on stilts and drying racks (design 5.2: 6 x 8 m, ridge 5.5 m).
+## The Landing stone. Houses and racks are kit pieces placed by StillmereLevels.
 func _build_village() -> void:
 	var root := Node3D.new()
 	root.name = "Village"
 	add_child(root)
-	# House id -> footprint (x, z) of the box collider; the model is 6 x 8 m and turns to fit.
-	var houses := {
-		"S04b": Vector3(8.0, 4.5, 6.0),
-		"S04c": Vector3(6.0, 5.5, 8.0),
-		"S04e": Vector3(6.0, 5.5, 8.0)
-	}
-	for id: String in houses:
-		var size: Vector3 = houses[id]
-		var yaw := 90.0 if size.x > size.z else 0.0
-		_add_prop(
-			root,
-			id + "_house",
-			PROP_STILT_HOUSE,
-			layout.poi_position(id),
-			yaw,
-			Vector3(minf(size.x, size.z), 5.5, maxf(size.x, size.z)),
-			true
-		)
 	_add_prop(
 		root,
-		"DryingRacks",
-		PROP_DRYING_RACK,
-		layout.poi_position("S04d"),
+		"DockStone",
+		PROP_ROCK,
+		layout.poi_position("S04a") + Vector3(0.0, 0.0, -2.4),
 		0.0,
-		Vector3(6.0, 2.0, 1.0)
+		Vector3(1.2, 1.4, 1.2),
+		true
 	)
 	LandSpot.add_stilt_village(root, layout.poi_position("S04c") + Vector3.UP * 2.0)
-	var dock := layout.poi_position("S04a")
-	_add_solid(
-		root,
-		"DockStone",
-		dock + Vector3(0.0, 0.7, 0.0),
-		Vector3(1.2, 1.4, 1.2),
-		Color(0.5, 0.5, 0.5)
-	)
 
 
 ## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;
