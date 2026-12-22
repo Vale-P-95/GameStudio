@@ -36,6 +36,9 @@ const CLIPS := {
 	&"throw": &"Sling_Throw",
 	# Base attack of each family without its own moveset yet ("<family>_attack").
 	&"blade_attack": &"Blade_Attack",
+	# Serpent blade and reed sickle: backhand and full-turn cuts.
+	&"blade_backhand": &"Blade_Backhand",
+	&"blade_spin": &"Blade_Spin",
 	&"twin_attack": &"Twin_Attack",
 	&"maul_attack": &"Maul_Attack",
 	&"flail_attack": &"Flail_Attack",
@@ -68,6 +71,10 @@ const UPGRADES := {
 	&"hit": &"Hit_Front",
 	&"death": &"Knock_Down",
 }
+## Clips cut to the part that reads in a short hit: clip -> start and end in
+## seconds. Blade_Spin waits 0.3 s before the turn starts.
+const TRIMS := {&"Blade_Spin": Vector2(0.3, 1.65)}
+const TRIM_LIBRARY := &"trimmed"
 ## Aiming while walking: the arms of Sling_Aim on the legs of the walk.
 const AIM_WALK_CLIP := &"Sling_Aim_Walk"
 ## Shown for a side step without its own clip.
@@ -104,6 +111,15 @@ const THROW_RELEASE := 0.17
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
 const DEFAULT_TIMES := {&"jump": 0.25, &"land": 0.3, &"skid": 0.2, &"hit": 0.33}
 const XFADE := 0.1
+## Upper body bones an emphasised clip pushes further; hips and legs stay as
+## animated, so the feet stay planted.
+const EMPHASIS_BONES: Array[String] = [
+	"DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-neck", "DEF-head"
+]
+const SKID_EMPHASIS_BONES: Array[String] = [
+	"DEF-spine.001", "DEF-spine.002", "DEF-upper_arm.L", "DEF-upper_arm.R"
+]
+const EMPHASIS_LIBRARY := &"emphasis"
 ## Gameplay states that map to one animation state whatever the ground.
 const STATE_CLIPS := {
 	Player.State.DODGE: &"roll",
@@ -263,6 +279,8 @@ func _on_state_changed(state: Player.State) -> void:
 			play_one_shot(&"formula", player.stats.formula_time)
 		Player.State.SKID:
 			play_one_shot(&"skid", player.stats.skid_time)
+			if is_nan(player.water_surface_y):
+				SkidDust.spawn(player.get_parent(), player.global_position, player.velocity)
 		Player.State.BLOCK:
 			_go(&"guard")
 		Player.State.VAULT:
@@ -300,6 +318,91 @@ func _on_attack_started(attack: AttackData) -> void:
 	var weapon := player.current_weapon()
 	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
 	play_one_shot(attack_state(attack.anim, family), attack.total_time())
+
+
+## The part of `source` between `from` and `to` seconds, resampled at 30
+## keys per second. Pure, so tests can check it.
+static func trimmed(source: Animation, from: float, to: float) -> Animation:
+	var result := Animation.new()
+	result.length = to - from
+	var steps := maxi(1, ceili(result.length * 30.0))
+	for track in source.get_track_count():
+		var type := source.track_get_type(track)
+		var types := [
+			Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D
+		]
+		if not type in types:
+			continue
+		var added := result.add_track(type)
+		result.track_set_path(added, source.track_get_path(track))
+		for step in steps + 1:
+			var time := result.length * step / steps
+			match type:
+				Animation.TYPE_POSITION_3D:
+					var position := source.position_track_interpolate(track, from + time)
+					result.position_track_insert_key(added, time, position)
+				Animation.TYPE_ROTATION_3D:
+					var rotation := source.rotation_track_interpolate(track, from + time)
+					result.rotation_track_insert_key(added, time, rotation)
+				Animation.TYPE_SCALE_3D:
+					var scale := source.scale_track_interpolate(track, from + time)
+					result.scale_track_insert_key(added, time, scale)
+	return result
+
+
+## A copy of `source` where the rotation of `bones` goes `factor` times as far
+## from the first key. Pure, so tests can check it.
+static func amplified(source: Animation, bones: Array[String], factor: float) -> Animation:
+	var result := source.duplicate(true) as Animation
+	for track in result.get_track_count():
+		if result.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var path := result.track_get_path(track)
+		if path.get_subname_count() == 0 or not String(path.get_subname(0)) in bones:
+			continue
+		var start: Quaternion = result.track_get_key_value(track, 0)
+		for key in result.track_get_key_count(track):
+			var delta: Quaternion = start.inverse() * result.track_get_key_value(track, key)
+			if delta.w < 0.0:
+				delta = -delta
+			var angle := delta.get_angle()
+			if angle < 0.001:
+				continue
+			var pushed := Quaternion(delta.get_axis().normalized(), angle * factor)
+			result.track_set_key_value(track, key, (start * pushed).normalized())
+	return result
+
+
+## Points state `id` at an emphasised copy of its clip. Only Wren's own clips
+## (the upgrades) are pushed; stand-ins play as they are.
+## The name of `clip` cut as TRIMS says, or `clip` itself.
+func _trim(clip: StringName) -> StringName:
+	if not TRIMS.has(clip) or not animation_player.has_animation(clip):
+		return clip
+	if not animation_player.has_animation_library(TRIM_LIBRARY):
+		animation_player.add_animation_library(TRIM_LIBRARY, AnimationLibrary.new())
+	var library := animation_player.get_animation_library(TRIM_LIBRARY)
+	if not library.has_animation(clip):
+		var cut: Vector2 = TRIMS[clip]
+		library.add_animation(clip, trimmed(animation_player.get_animation(clip), cut.x, cut.y))
+	return StringName("%s/%s" % [TRIM_LIBRARY, clip])
+
+
+func _emphasise(id: StringName, factor: float, bones: Array[String]) -> void:
+	var node := _machine.get_node(id) as AnimationNodeAnimation
+	if node == null or is_equal_approx(factor, 1.0) or node.animation != UPGRADES.get(id):
+		return
+	var library: AnimationLibrary
+	if animation_player.has_animation_library(EMPHASIS_LIBRARY):
+		library = animation_player.get_animation_library(EMPHASIS_LIBRARY)
+	else:
+		library = AnimationLibrary.new()
+		animation_player.add_animation_library(EMPHASIS_LIBRARY, library)
+	var clip := node.animation
+	if not library.has_animation(clip):
+		var source := animation_player.get_animation(clip)
+		library.add_animation(clip, amplified(source, bones, factor))
+	node.animation = StringName("%s/%s" % [EMPHASIS_LIBRARY, clip])
 
 
 ## The one-shot state for an attack: its own `anim` when known (other than the
@@ -390,10 +493,12 @@ func _build_tree() -> void:
 			_machine.add_node(id, _gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
 			continue
 		var anim := AnimationNodeAnimation.new()
-		anim.animation = clip_for(id, animation_player.has_animation)
+		anim.animation = _trim(clip_for(id, animation_player.has_animation))
 		_machine.add_node(id, anim)
 		if id == &"guard":
 			_guard_node = anim
+	_emphasise(&"bow", player.stats.bow_emphasis, EMPHASIS_BONES)
+	_emphasise(&"skid", player.stats.skid_emphasis, SKID_EMPHASIS_BONES)
 	var ids: Array[StringName] = [&"move"]
 	ids.append_array(CLIPS.keys())
 	for id: StringName in STEP_CLIPS:

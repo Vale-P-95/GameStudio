@@ -70,8 +70,34 @@ def base(folder):
     save(patches(rgb, (0xC9, 0xA2, 0x4E), seed=11, cover=0.35, strength=0.6), path)
 
 
+def repaint(rgb, color):
+    """Changes the colour of the paint only (the pixels bluer than red), keeping bare wood."""
+    mask = np.clip((rgb[..., 2] - rgb[..., 0] + 5) / 30.0, 0, 1)[..., None]
+    shade = ((rgb @ LUMA) / max((rgb @ LUMA)[mask[..., 0] > 0.5].mean(), 1.0))[..., None]
+    return rgb * (1 - mask) + np.array(color, dtype=np.float32) * shade * mask
+
+
 # name: variant: function
 VARIANTS = {
+    # village palette: madder red, ochre, faded teal, cream
+    "hp_painted": {
+        "rosso": lambda a: repaint(a, (0x9C, 0x4A, 0x34)),
+        "ocra": lambda a: repaint(a, (0xC9, 0x97, 0x3E)),
+        "crema": lambda a: repaint(a, (0xD9, 0xCB, 0xA6)),
+    },
+    "hp_linen": {
+        "rosso": lambda a: toward(a, (0xA8, 0x5C, 0x46)),
+        "ocra": lambda a: toward(a, (0xC9, 0x9C, 0x52)),
+        "azzurro": lambda a: toward(a, (0x6E, 0x8C, 0x92)),
+    },
+    "hp_castle": {
+        "caldo": lambda a: toward(a, (0xB5, 0x9A, 0x74)),
+        "muschio": lambda a: patches(a, (0x8A, 0x88, 0x44), seed=17, cover=0.2),
+    },
+    "hp_slate": {
+        "bruno": lambda a: toward(a, (0x80, 0x6E, 0x60)),
+        "muschio": lambda a: patches(a, (0x8A, 0x88, 0x44), seed=19, cover=0.2),
+    },
     "hp_plaster": {
         "bianco": lambda a: saturation(toward(a, (0xDF, 0xD6, 0xC2)), 0.7),
         "ocra": lambda a: toward(a, (0xC8, 0x9A, 0x5E)),

@@ -117,3 +117,35 @@ func test_third_wave_clips_replace_the_stand_ins() -> void:
 	for id: StringName in expected:
 		assert_str(PlayerAnimator.clip_for(id, all)).is_equal(expected[id])
 		assert_str(PlayerAnimator.clip_for(id, none)).is_equal(PlayerAnimator.CLIPS[id])
+
+
+func test_amplified_pushes_only_the_named_bones_further_from_the_first_key() -> void:
+	var clip := Animation.new()
+	for bone in ["DEF-spine.001", "DEF-thigh.L"]:
+		var track := clip.add_track(Animation.TYPE_ROTATION_3D)
+		clip.track_set_path(track, NodePath("Skeleton3D:%s" % bone))
+		clip.rotation_track_insert_key(track, 0.0, Quaternion.IDENTITY)
+		clip.rotation_track_insert_key(track, 1.0, Quaternion(Vector3.RIGHT, deg_to_rad(40.0)))
+	var bones: Array[String] = ["DEF-spine.001"]
+	var out := PlayerAnimator.amplified(clip, bones, 1.5)
+	var spine: Quaternion = out.track_get_key_value(0, 1)
+	var thigh: Quaternion = out.track_get_key_value(1, 1)
+	assert_float(rad_to_deg(spine.get_angle())).is_equal_approx(60.0, 0.1)
+	assert_float(rad_to_deg(thigh.get_angle())).is_equal_approx(40.0, 0.1)
+	var source_spine: Quaternion = clip.track_get_key_value(0, 1)
+	assert_float(rad_to_deg(source_spine.get_angle())).is_equal_approx(40.0, 0.1)
+
+
+func test_trimmed_keeps_only_the_middle_of_a_clip() -> void:
+	var source := Animation.new()
+	source.length = 2.0
+	var track := source.add_track(Animation.TYPE_POSITION_3D)
+	source.track_set_path(track, NodePath("rig:bone"))
+	source.position_track_insert_key(track, 0.0, Vector3.ZERO)
+	source.position_track_insert_key(track, 2.0, Vector3(2.0, 0.0, 0.0))
+
+	var cut := PlayerAnimator.trimmed(source, 0.5, 1.5)
+
+	assert_float(cut.length).is_equal_approx(1.0, 0.001)
+	assert_float(cut.position_track_interpolate(0, 0.0).x).is_equal_approx(0.5, 0.001)
+	assert_float(cut.position_track_interpolate(0, 1.0).x).is_equal_approx(1.5, 0.001)

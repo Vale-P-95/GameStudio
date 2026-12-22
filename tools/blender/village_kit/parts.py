@@ -67,7 +67,7 @@ def roof_face(mb, R, f, cover='shingle', col='#6B7078', su=.36, sv=.30, T=.14, c
                 vs += [a+n*th, b+n*th, c_+n*.006, d+n*.006, a+n*th, b+n*th, b-n*.01, a-n*.01]; F = [(0, 1, 2, 3)]+([(7, 6, 5, 4)] if C.lod < 2 else []); us += rw+[rw[0], rw[1], rw[1], rw[0]]; cs += [co]*4+[dk]*4
                 if C.lod == 2: del vs[-4:], us[-4:], cs[-4:]
             fs += [tuple(z+x for x in (g[::-1] if flip else g)) for g in F]
-    mb.add(vs, fs, us, cs, smooth=False); mb.t = ot
+    mb.add(vs, fs, us, cs, smooth=False); mb.t = ot; TILES['n'] = len(vs)//8
 def gable_f(x0, x1, y, zE, zR, sag=0, flare=0, eave=0):
     """Falda a due spioventi: lato y (con segno), colmo a y=0. sag abbassa il centro del colmo, flare incurva verso la gronda, eave ondula la gronda."""
     return lambda u, v: Vector((lerp(x0, x1, u), y*(1-v), lerp(zE, zR, v**(1+flare))+sag*((2*u-1)**2)*(.4+.6*v)+eave*math.sin(u*math.pi*3)*(1-v)))
@@ -245,11 +245,42 @@ def sign(mb, R, kind='brocca', L=.9):
     with tint(mb, '#D9B25F'):
         for sx in (-1, 1): 
             with put(mb, sx*.025, -L*.66, -.66, 0): lathe(mb, [(.05, 0, .8), (.13, .10, 1), (.11, .20, 1), (.05, .27, .9), (.08, .34, 1), (0, .34, .7)], PLASTER, n=L3(10, 7, 5))
-def ivy(mb, R, f, k, s=.14, cols=('#6F9A3E', '#8DB04C', '#557F34')):
+LEAF = [(0, .06), (.30, .16), (.56, -.10), (.36, -.30), (.42, -.58), (.17, -.66), (0, -1.), (-.17, -.66), (-.42, -.58), (-.36, -.30), (-.56, -.10), (-.30, .16)]
+LEAF6 = [(0, .1), (.58, -.04), (.30, -.44), (0, -1.), (-.30, -.44), (-.58, -.04)]
+def ivy_leaf(mb, R, p, n, q, col, roll=None, back=True):
+    """Foglia d'edera a cinque lobi, piegata sulla nervatura: p attacco, n direzione verso fuori, q lunghezza. Da lontano un rombo piu' grande."""
+    n = Vector(n).normalized(); t = n.cross(Vector((0, 0, 1))); t = t.normalized() if t.length > .05 else Vector((1, 0, 0)); u = t.cross(n); a = R.gauss(0, .55) if roll is None else roll
+    X, Z = t*math.cos(a)+u*math.sin(a), u*math.cos(a)-t*math.sin(a); lift = R.uniform(.10, .45); e = R.uniform(.78, 1.12); warm = R.uniform(-.06, .10); p = Vector(p)+n*R.uniform(.01, .05); c = lambda k: (e*k*(1+warm), e*k, e*k*(1-warm)); rear = lambda m: [tuple(range(1, m+1))[::-1]] if back and C.lod == 0 else []      # rovescio in un pezzo solo
+    P_ = lambda x, z, o: p+X*x*q+Z*z*q+n*q*(o+lift*(-z)*.55)
+    U = lambda x, z: uv(PLASTER, .5+x*.05, .5+z*.05)
+    with tint(mb, col):
+        if C.lod:
+            q *= (1, 1.35, 2.2)[C.lod]; mb.add([P_(0, .1, 0), P_(-.52, -.35, .02), P_(0, -1, 0), P_(.52, -.35, .02)], [(3, 2, 1, 0)], [U(0, 0)]*4, [c(.7), c(.95), c(1.), c(.9)], smooth=False); return
+        if (mb.M @ p).z > 4.2:                                                                     # in alto bastano tre lobi: sei triangoli
+            vs = [P_(0, -.30, .10)]+[P_(x, z, -.2*abs(x)) for x, z in LEAF6]; mb.add(vs, [(0, 1+i, 1+(i+1) % 6) for i in range(6)]+rear(6), [U(0, 0)]*7, [c(1.1), c(.62), c(.9), c(.74), c(1.), c(.74), c(.9)], smooth=False); return
+        ring = [P_(x, z, -.10*abs(x)*2) for x, z in LEAF]; k = len(ring)
+        vs = [P_(0, -.30, .10)]+ring; cs = [c(1.12)]+[c(.62 if i == 0 else 1.02 if i == 6 else .74 if i in (3, 5, 7, 9) else .92) for i in range(k)]
+        mb.add(vs, [(0, 1+i, 1+(i+1) % k) for i in range(k)]+rear(k), [U(0, 0)]*(k+1), cs, smooth=False)
+IVY = ('#6F9A3E', '#8DB04C', '#557F34', '#5F8C3C', '#7FA547', '#A9A24A')
+def ivy(mb, R, f, k, s=.14, cols=IVY):
     """Foglie sparse su una superficie f(u, v) -> (punto, normale)."""
-    for _ in range(L3(k, k//3, k//9)):
-        p, n = f(R.random(), R.random()); p, n = Vector(p), Vector(n).normalized(); t = n.cross(Vector((0, 0, 1))); t = t.normalized() if t.length > .01 else Vector((1, 0, 0)); a = R.uniform(-.9, .9); dn = (Vector((0, 0, -1))*math.cos(a)+t*math.sin(a)+n*R.uniform(.1, .5)).normalized(); sd = dn.cross(n).normalized(); q = s*L3(1, 1.7, 3)*R.uniform(.7, 1.3); o = p+n*R.uniform(.02, .12)
-        with tint(mb, R.choice(cols)): mb.add([o, o+dn*q*.45+sd*q*.45, o+dn*q, o+dn*q*.45-sd*q*.45], [(0, 1, 2, 3), (3, 2, 1, 0)], [uv(PLASTER, .5, .1), uv(PLASTER, .6, .3), uv(PLASTER, .5, .5), uv(PLASTER, .4, .3)], [.6, .95, 1., .95], smooth=False)
+    for _ in range(L3(k, k//2, k//7)):
+        p, n = f(R.random(), R.random()); ivy_leaf(mb, R, p, Vector(n)+Vector((R.gauss(0, .22), R.gauss(0, .22), R.gauss(.10, .2))), s*R.uniform(.85, 1.65), R.choice(cols))
+def twig(mb, a, b, r0, r1):
+    """Rametto sottile a quattro facce."""
+    d = (b-a).normalized(); s_ = d.cross(Vector((0, 1, 0))).normalized(); t = s_.cross(d); rw = WOODS[0]
+    mb.add([p+(s_*math.cos(k*math.pi/2)+t*math.sin(k*math.pi/2))*r for p, r in ((a-d*r0, r0), (b+d*r1, r1)) for k in range(4)], [(k, (k+1) % 4, 4+(k+1) % 4, 4+k) for k in range(4)], [uv(rw, .1+.6*(i//4), .2+.15*(i % 4)) for i in range(8)], [.62, .5, .8, .7]*2)
+def vines(mb, R, roots, zmax, d=.16, spread=.30, dens=2.4, cols=IVY, lim=None):
+    """Edera che sale sul piano y = 0 del riferimento corrente: tralci ramificati che partono da terra, foglie addensate lungo il tralcio."""
+    todo = [(x, .0, R.uniform(.55, 1.)*zmax, 0) for x in roots]
+    while todo:
+        x, z, top, g = todo.pop(); a = R.gauss(0, spread); q0 = Vector((x, -d*.7, z)); 
+        while z < top:
+            a = a*.86+R.gauss(0, spread*.55); st = .30 if z < 4.2 else .5; a = max(-1.0, min(1.0, a)); a = abs(a)*.6 if lim and x < lim[0]+.12 else -abs(a)*.6 if lim and x > lim[1]-.12 else a; x += math.sin(a)*st; z += math.cos(a)*st; q1 = Vector((x, -d*R.uniform(.6, .9), z)); fade = 1-(z/top)**3*.6
+            if C.lod < 2 and g < 2: twig(mb, q0, q1, .026*fade+.007, .024*fade+.006)
+            q0 = q1; m = dens*fade*st/.30*(1.25 if z < zmax*.45 else .9)*L3(1, .55, .16)
+            for _ in range(int(m)+(R.random() < m-int(m))): ivy_leaf(mb, R, (x+R.gauss(0, .15), -d*R.uniform(.85, 1.35), z+R.gauss(0, st*.43)), (R.gauss(0, .30), -1, R.gauss(.15, .22)), R.uniform(.13, .27), R.choice(cols), back=not lim or not lim[0]+.5 < x < lim[1]-.5)
+            if g < 2 and R.random() < .13: todo.append((x, z, min(zmax, z+R.uniform(1.2, 3.8)), g+1))
 def flowers(mb, R, pts, col='#C9607A'):
     tufts(mb, R, pts, .8)
     with tint(mb, col):
