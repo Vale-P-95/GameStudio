@@ -9,6 +9,8 @@ del volume in quel punto. Per una versione ricavata (`base` + `forma`) i punti s
 
 Pesi: calore delle ossa (`bind_mesh` della skill blender-character-rigging), poi le zone rigide e le catene si scrivono sopra per regione.
 
+Con una bocca aperta da `apri_bocca.py` (ingresso .blend) si aggiungono le ossa jaw e tongue; gli anelli `Splendor_N` hanno ossa ring_NN.
+
 Uso: blender -b --python-exit-code 1 --python rig_piccolo_popolo.py -- modello.glb punti.json uscita.blend [uscita.glb] [--base base.glb]
 """
 import json
@@ -44,10 +46,16 @@ CB = None
 
 def carica(percorso):
     prima = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.abspath(percorso))
+    if percorso.endswith(".blend"):                                  # uscita di apri_bocca.py
+        with bpy.data.libraries.load(os.path.abspath(percorso)) as (da, a):
+            a.objects = da.objects
+        for o in a.objects:
+            bpy.context.scene.collection.objects.link(o)
+    else:
+        bpy.ops.import_scene.gltf(filepath=os.path.abspath(percorso))
     nuovi = [o for o in bpy.data.objects if o not in prima]
     bpy.context.view_layer.update()
-    corpo = max((o for o in nuovi if o.type == "MESH" and "_Accessori" not in o.name), key=lambda o: len(o.data.polygons))
+    corpo = max((o for o in nuovi if o.type == "MESH" and "_Accessori" not in o.name and "_Bocca" not in o.name), key=lambda o: len(o.data.polygons))
     return corpo, nuovi
 
 
@@ -165,6 +173,15 @@ for lato, s in (("L", 1), ("R", -1)):
         k = np.array([s, 1, 1])
         osso(f"{n}.{lato}", p if p in ("chest", "hips") else f"{p}.{lato}", G[a] * k, G[b] * k)
 corpo_ossa = {b.name for b in eb if b.use_deform}
+LATO = np.array([1.0, 0, 0])                                         # asse su cui gira la mandibola
+if "bocca_lato" in corpo:
+    LATO = np.array(corpo["bocca_lato"])
+    LATO = LATO * np.sign(LATO[0])
+    pj = np.array(corpo["bocca_perno"], float)
+    ment = np.array(conf["bocca"]["mento"][0], float)
+    osso("jaw", "head", pj, [pj[0] + 0.0, ment[2:4].mean() * 0.5 + pj[1] * 0.5, ment[5]], True, True)
+    av = np.array([LATO[1], LATO[0], 0])                                # avanti della testa, che può essere girata
+    osso("tongue", "jaw", pj + av * 0.35 * conf["bocca"]["lingua"]["lunga"] - [0, 0, 0.3 * conf["bocca"]["pavimento"]], pj + av * 1.3 * conf["bocca"]["lingua"]["lunga"] - [0, 0, 0.3 * conf["bocca"]["pavimento"]], True, True)
 
 # secondarie: solo osso, i pesi si scrivono dopo
 sec = []                                                             # (nome, funzione dei pesi sui vertici)
@@ -264,6 +281,11 @@ for o in altri:
         lato = "L" if c[0] > 0 else "R"
         osso(f"eye.{lato}", "head", c, c + [0, 0.05 * H, 0], True, True)
         rigidi[o.name] = f"eye.{lato}"
+    elif o.name.startswith("Splendor_"):
+        r = np.array(o.matrix_world.translation) * [1, -1, 1]
+        nome = f"ring_{int(o.name.split('_')[1].split('.')[0]):02d}"
+        osso(nome, "root" if nome == "ring_07" else "hips", r, r + [0, 0.1 * H, 0], True, True)
+        rigidi[o.name] = nome
     elif "_Ala_" in o.name:
         lato = "L" if c[0] > 0 else "R"
         nome = ("wing_high." if "Alta" in o.name else "wing_low.") + lato
@@ -367,7 +389,7 @@ for o in altri:                                                      # via dalla
 m = corpo.matrix_world.copy()
 corpo.parent = None
 corpo.matrix_world = m
-corpo.data.materials[0].use_backface_culling = True
+corpo.data.materials[0].use_backface_culling = not conf.get("facce_doppie", False)
 esito = bind_mesh.run(armature="Scheletro", meshes=[corpo.name], method=conf.get("metodo", "proxy"), limit=6, clean=0.005)
 print("BIND", esito["meshes"])
 for n in sec_nomi:
@@ -523,6 +545,23 @@ if via.any():                                                        # le molle 
 tot = S.sum(1, keepdims=True)
 S = S / np.maximum(tot, 1)
 W = somma(W) * (1 - S.sum(1, keepdims=True)) + S
+for v in conf.get("leviga_zone", []):                                # pieghe che si aprono molto (inguine, ascella): transizione più larga
+    m = leviga(maschera(v)[:, None], 6)
+    W = W * (1 - m) + leviga(W, v["giri"]) * m
+
+
+def attributo(o, nome):
+    a = np.zeros(len(o.data.vertices), np.float32)
+    if nome in o.data.attributes:
+        o.data.attributes[nome].data.foreach_get("value", a)
+    return a.astype(float)
+
+
+if "jaw" in ix:                                                      # dopo la levigatura: labbra sopra e sotto stanno nello stesso punto
+    k = attributo(corpo, "mandibola")
+    resto = W - S
+    W = W - resto * k[:, None]
+    W[:, ix["jaw"]] += resto.sum(1) * k
 ordine = np.argsort(-W, 1)[:, 4:]
 np.put_along_axis(W, ordine, 0, 1)
 W[W < 0.004] = 0
@@ -632,6 +671,9 @@ for o in altri:
         w = np.stack([pesi_acc[x] for x in k], 1)
         np.put_along_axis(w, np.argsort(-w, 1)[:, 4:], 0, 1)
         scrivi(o, somma(w), k)
+    elif "_Bocca" in o.name:
+        j, li = attributo(o, "mandibola"), attributo(o, "lingua")
+        scrivi(o, np.stack([1 - j, j * (1 - li), j * li], 1), ["head", "jaw", "tongue"])
     else:
         o.vertex_groups.clear()
         o.vertex_groups.new(name=rigidi.get(o.name, "head")).add(list(range(len(o.data.vertices))), 1, "REPLACE")
@@ -644,6 +686,7 @@ ossa = list(arm_d.bones)                                             # padri pri
 np.savez_compressed(
     arg[2].replace(".blend", "_pesi.npz"), W=W, nomi=np.array(nomi), V=V, ossa=np.array([b.name for b in ossa]),
     padri=np.array([b.parent.name if b.parent else "" for b in ossa]), teste=np.array([b.head_local for b in ossa]), code=np.array([b.tail_local for b in ossa]),
+    lato=LATO,
 )  # fmt: skip
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg[2]))
 if len(arg) > 3:
