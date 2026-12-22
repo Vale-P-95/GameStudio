@@ -59,6 +59,8 @@ enum Queued { NONE, LIGHT, HEAVY }
 var environment_speed_scale := 1.0
 ## Set by the level: false while wading, where sprinting is not allowed.
 var sprint_allowed := true
+## Set by the level: height of the water surface under Wren, NAN on dry ground.
+var water_surface_y := NAN
 
 var state := State.MOVE
 var input := PlayerInput.new()
