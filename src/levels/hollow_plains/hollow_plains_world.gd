@@ -15,7 +15,9 @@ const LAYER_GRAVEL := 2
 const LAYER_PLOUGHED := 3
 const LAYER_STONE := 4
 ## Half width of the painted band and of its soft border, by path kind (m).
-const PAINTED_PATHS := {"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5, 1.4]}
+const PAINTED_PATHS := {
+	"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5, 1.4], "tracking": [0.3, 1.0]
+}
 
 ## Ground texture: metres per repeat are 1 / scale. The three-tone light of paint_storybook
 ## keeps the low sun from drawing every straw as a black line, so the relief stays strong.
