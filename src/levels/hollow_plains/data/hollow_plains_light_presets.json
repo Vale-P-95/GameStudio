@@ -34,7 +34,8 @@
       "light_color": "#FFB469",
       "ambient_color": "#B09A92",
       "fog_color": "#EFC596",
-      "fog_density": 0.0022
+      "fog_density": 0.001,
+      "ambient_energy": 0.72
     },
     {
       "hour": 7.8,
@@ -45,15 +46,26 @@
       "light_color": "#FFCB7D",
       "ambient_color": "#B9A993",
       "fog_color": "#F1D7A4",
-      "fog_density": 0.0018
+      "fog_density": 0.0007
     },
     {
       "hour": 10.0,
-      "preset": "plains_morning"
+      "preset": "plains_morning",
+      "energy": 1.0
     },
     {
       "hour": 12.5,
-      "preset": "plains_noon"
+      "preset": "plains_noon",
+      "energy": 1.1
+    },
+    {
+      "hour": 14.8,
+      "preset": "plains_morning",
+      "light_color": "#FFD38E",
+      "energy": 1.3,
+      "sky_top": "#3F86CC",
+      "ambient_color": "#8E90C0",
+      "fog_density": 0.0004
     },
     {
       "hour": 15.5,
@@ -68,7 +80,8 @@
       "light_color": "#FFAA62",
       "ambient_color": "#AC908C",
       "fog_color": "#E9B883",
-      "fog_density": 0.002
+      "fog_density": 0.0009,
+      "ambient_energy": 0.72
     },
     {
       "hour": 18.6,
@@ -79,7 +92,8 @@
       "light_color": "#FF9458",
       "ambient_color": "#8C7890",
       "fog_color": "#CF947E",
-      "fog_density": 0.0018
+      "fog_density": 0.0009,
+      "ambient_energy": 0.72
     },
     {
       "hour": 22.0,
