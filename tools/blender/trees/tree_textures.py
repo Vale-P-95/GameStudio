@@ -39,6 +39,7 @@ SPECIES = {
         "leaf": "needle", "leaf_len": 0.062, "leaf_wide": 0.22, "twigs": 13, "per_twig": 26,
         "shade": (24, 50, 50), "mid": (38, 82, 62), "light": (78, 122, 74), "glow": (130, 160, 92),
         "bark": [(66, 32, 28), (112, 54, 40), (150, 78, 54), (184, 110, 78)], "bark_ridges": 12,
+        "wood": [(224, 178, 122), (168, 104, 64), (206, 138, 90)],
     },
 }
 
@@ -274,6 +275,43 @@ def bark(spec):
             Image.fromarray(((normal * 0.5 + 0.5) * 255).astype(np.uint8)))
 
 
+def cut_face(spec):
+    """Left half: a sawn face with its growth rings. Right half: the bands of a shelf fungus
+    above, steel that brightens towards the edge of the blade below."""
+    rng = np.random.default_rng(11)
+    size = 1024
+    ys, xs = np.mgrid[0:size, 0:size].astype(np.float32) / size - 0.5
+    wobble = (tile_noise((size, size), (5, 5), rng) - 0.5) * 0.06 + (tile_noise((size, size), (13, 13), rng) - 0.5) * 0.02
+    far = np.hypot(xs, ys) * 2 + wobble
+    angle = np.arctan2(ys, xs)
+    grain = tile_noise((size, size), (90, 90), rng)
+    rings = np.abs(((far ** 0.85 * 13) % 1.0) - 0.5) * 2
+    line = np.clip((rings - 0.62) / 0.38, 0, 1) * (0.55 + 0.45 * tile_noise((size, size), (9, 9), rng))
+    pale, warm, heart = (np.array(c, np.float32) for c in spec["wood"])
+    share = np.clip(1.15 - far * 1.25, 0, 1)[..., None]
+    face = pale * (1 - share) + heart * share
+    face = face * (1 - 0.55 * line[..., None]) + warm * 0.55 * line[..., None]
+    # A few drying cracks run out from the heart.
+    for way in rng.uniform(-math.pi, math.pi, 5):
+        gap = np.abs(np.angle(np.exp(1j * (angle - way + (grain - 0.5) * 0.05)))) * far
+        crack = np.clip(1 - gap / 0.010, 0, 1) * (far > 0.12) * (far < rng.uniform(0.55, 0.95))
+        face = face * (1 - 0.6 * crack[..., None]) + np.array(INK, np.float32) * 0.6 * crack[..., None]
+    face *= (0.93 + 0.14 * grain)[..., None]
+    rim = np.clip((far - 0.90) / 0.06, 0, 1)[..., None]
+    face = face * (1 - rim) + np.array(spec["bark"][1], np.float32) * rim
+    u = np.linspace(0, 1, size, dtype=np.float32)[None] + (tile_noise((size, size), (4, 3), rng) - 0.5) * 0.10
+    stops = [0.0, 0.35, 0.55, 0.78, 0.90, 1.0]
+    bands = [(150, 66, 34), (196, 92, 42), (178, 78, 38), (224, 126, 58), (244, 196, 128), (250, 226, 178)]
+    shelf = np.dstack([np.interp(u, stops, [b[k] for b in bands]) for k in range(3)]) * (0.93 + 0.14 * grain)[..., None]
+    steel = np.dstack([np.interp(u, [0, 0.45, 0.78, 0.92, 1], c) for c in
+                       ((62, 78, 104, 176, 226), (62, 80, 110, 180, 228), (66, 88, 120, 184, 224))])
+    rust = np.clip(tile_noise((size, size), (6, 6), rng) * 2 - 1.05, 0, 1)[..., None] * 0.6
+    steel = steel * (1 - rust) + np.array((122, 72, 46), np.float32) * rust
+    shelf[size // 2:] = (steel * (0.90 + 0.2 * grain)[..., None])[size // 2:]
+    both = np.concatenate([face, shelf], 1)
+    return Image.fromarray(np.clip(both, 0, 255).astype(np.uint8))
+
+
 def main():
     name, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
@@ -282,6 +320,8 @@ def main():
     colour, normal = bark(spec)
     colour.save(out / f"tree_{name}_bark.png")
     normal.save(out / f"tree_{name}_bark_normal.png")
+    if "wood" in spec:
+        cut_face(spec).save(out / f"tree_{name}_cut.png")
 
 
 if __name__ == "__main__":

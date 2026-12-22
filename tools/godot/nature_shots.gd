@@ -9,7 +9,8 @@
 ## milliseconds, average and worst of 180 frames). Run it with --disable-vsync, 1920x1080.
 extends Node
 
-## [kind of object or "", index of it or position, eye offset (m), look offset (m), fov, preset].
+## [kind of object, "rule:<dressing rule>" or "", index of it or position, eye offset (m),
+## look offset (m), fov, preset].
 const VIEWS := {
 	"quercia_vicino":
 	["tree_green", 12, Vector3(7, 1.8, 9), Vector3(0, 3.6, 0), 62.0, "plains_morning"],
@@ -69,6 +70,12 @@ const CEDAR_VIEWS := {
 	["", Vector3(-80, 0, 402), Vector3(0, 2.4, 0), Vector3(30, 3, -22), 68.0, "cedar_noon"],
 	"cedar_suolo":
 	["", Vector3(-112, 0, 262), Vector3(0, 1.6, 0), Vector3(-4, 0, -4), 65.0, "cedar_noon"],
+	"cedar_tronco":
+	["rule:fallen_logs", 23, Vector3(3, 2.4, 9), Vector3(0, 0.6, 0), 62.0, "cedar_noon"],
+	"cedar_ceppo":
+	["rule:old_stumps", 12, Vector3(4, 2.6, 5), Vector3(0, 0.8, 0), 62.0, "cedar_noon"],
+	"cedar_asce":
+	["", Vector3(-12, 0, -278), Vector3(5, 1.7, 5), Vector3(-6, 0.8, -2), 62.0, "cedar_noon"],
 	"cedar_alto":
 	["", Vector3(-40, 0, 440), Vector3(0, 60, 0), Vector3(0, 40, -120), 62.0, "cedar_noon"],
 }
@@ -191,7 +198,16 @@ func _bench(view_name: String) -> void:
 	)
 
 
+## Place of an object of the layout, or of the first plant of the nth cell of a dressing rule
+## ("rule:<id>").
 func _object_spot(kind: String, index: int) -> Vector3:
+	if kind.begins_with("rule:"):
+		var cells := _world.dressing.get_children().filter(
+			func(node: Node) -> bool: return node.get_meta("rule_id", "") == kind.substr(5)
+		)
+		var cell := cells[index % cells.size()] as MultiMeshInstance3D
+		var spot := cell.position + cell.multimesh.get_instance_transform(0).origin
+		return Vector3(spot.x, 0.0, spot.z)
 	var seen := 0
 	for item: Dictionary in _world.layout.data["objects"]:
 		if item["k"] == kind:

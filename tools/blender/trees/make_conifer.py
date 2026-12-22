@@ -32,9 +32,13 @@ RECIPES = {
     "wide": {"height": 15.0, "bole": 1.5, "radius": 0.42, "reach": 4.7, "tiers": 23, "boughs": 9,
              "droop": 0.36, "lift": 0.24, "roots": (5, 1.0, 1.4), "shape": 0.80, "wide": 0.66},
     # Trunk of 3.5 m of radius at 12 m from the ground: the platforms of the Watch Ridge fit it.
-    "giant": {"height": 52.0, "bole": 19.0, "radius": 3.4, "reach": 11.0, "tiers": 24, "boughs": 7,
+    "giant": {"height": 54.0, "bole": 25.0, "radius": 3.4, "reach": 11.0, "tiers": 24, "boughs": 7,
               "droop": 0.40, "lift": 0.16, "roots": (8, 1.9, 1.5), "shape": 0.55, "wide": 0.52,
-              "bark_metres": 2.6, "low": 5},
+              "bark_metres": 2.6, "low": 4},
+    # The pillars of the wood: a bare red trunk and a crown that starts half way up.
+    "column": {"height": 34.0, "bole": 15.5, "radius": 0.95, "reach": 5.4, "tiers": 21, "boughs": 6,
+               "droop": 0.42, "lift": 0.16, "roots": (6, 1.7, 1.5), "shape": 0.6, "wide": 0.60,
+               "bark_metres": 1.7, "low": 4},
     # The great cedar of the Seven Fires.
     "great": {"height": 78.0, "bole": 27.0, "radius": 6.6, "reach": 17.0, "tiers": 24, "boughs": 8,
               "droop": 0.38, "lift": 0.16, "roots": (10, 2.1, 1.35), "shape": 0.5, "wide": 0.50,
@@ -44,7 +48,7 @@ RECIPES = {
 LODS = [
     {"sides": 2.6, "rings": 1.0, "keep": 1.0, "grow": 1.0, "fronds": 3, "folds": 4, "wood": True},
     {"sides": 1.2, "rings": 0.5, "keep": 0.62, "grow": 1.28, "fronds": 2, "folds": 2, "wood": False},
-    {"sides": 0.6, "rings": 0.28, "keep": 0.30, "grow": 1.75, "fronds": 2, "folds": 1, "wood": False},
+    {"sides": 0.6, "rings": 0.28, "keep": 0.42, "grow": 1.6, "fronds": 2, "folds": 1, "wood": False},
 ]
 
 
@@ -56,9 +60,10 @@ def trunk(mesh, spec, rng, lod, bend):
     sides = int(max(6, (34 if giant else 8) * lod["sides"]))
     foot = -0.55 * radius - 0.35
     low = np.linspace(0, 1, max(4, int((26 if giant else 9) * lod["rings"]))) ** 1.7
-    rings = np.concatenate([foot + (radius * rise * 3.2 - foot) * low,
+    cut = spec.get("cut")
+    rings = np.linspace(foot, cut, max(4, int(12 * lod["rings"]))) if cut else np.concatenate([foot + (radius * rise * 3.2 - foot) * low,
                             np.linspace(radius * rise * 3.2, height * 0.97,
-                                        max(4, int(16 * lod["rings"])))[1:]])
+                                                    max(4, int(16 * lod["rings"])))[1:]])
     turns = np.array([math.tau * (i + rng.uniform(-0.26, 0.26)) / count for i in range(count)])
     longs = rng.uniform(0.62, 1.15, count)
     thins = rng.uniform(0.17, 0.25, count) * 8 / count
@@ -92,7 +97,7 @@ def trunk(mesh, spec, rng, lod, bend):
     dz = np.gradient(grid, axis=0)
     normal = np.cross(ds, dz)
     normal /= np.linalg.norm(normal, axis=2, keepdims=True) + 1e-9
-    moss = radius * rise * 1.6 if giant else 1.2
+    moss = spec.get("moss", radius * rise * 1.6 if giant else 1.2)
     for k, z in enumerate(rings):
         if k:
             along += float(np.linalg.norm(grid[k] - grid[k - 1], axis=1).mean())
@@ -110,6 +115,7 @@ def trunk(mesh, spec, rng, lod, bend):
             q = k * w + s
             faces.append((q, q + 1, q + w + 1, q + w))
     mesh.add(verts, norms, uvs, cols, faces)
+    return grid[-1]
 
 
 def boughs(spec, rng, bend):

@@ -51,7 +51,8 @@ func test_dressing_rules_are_valid_and_deterministic() -> void:
 	assert_bool(rules.is_empty()).is_false()
 	var shapes := ["reed", "tree", "cedar", "stump", "rock"]
 	for rule: Dictionary in rules["rules"]:
-		assert_bool(shapes.has(rule["shape"])).is_true()
+		var known: bool = rule.has("bush") or rule.has("grass") or shapes.has(rule.get("shape"))
+		assert_bool(known).is_true()
 		assert_bool(int(rule["count"]) > 0).is_true()
 		assert_bool((rule["colors"] as Array).is_empty()).is_false()
 

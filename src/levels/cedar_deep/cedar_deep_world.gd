@@ -22,7 +22,7 @@ const LAYER_EARTH := 2
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.8
 ## The trodden earth of the concept is a brown under fallen needles, not a red.
-const EARTH_TINT := Color(0.66, 0.70, 0.74)
+const EARTH_TINT := Color(0.56, 0.70, 0.82)
 ## The modelled cedars of the two arenas. They keep the cylinder of the blockout as collider.
 const RIDGE_CEDAR := {
 	"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"],
@@ -33,6 +33,14 @@ const RIDGE_CEDAR := {
 const GREAT_CEDAR := {
 	"model": "tree_cedar_great", "atlas": "cedar", "lod_ends": [140.0, 320.0], "visible_to": 1400.0
 }
+## The axes that Humbaba planted in the ground, one step apart, and how far they show (m).
+const AXE := "tree_cedar_axe"
+const AXE_STEP := 1.25
+const AXE_ENDS: Array[float] = [14.0, 40.0]
+const AXE_RANGE := 140.0
+## Fallen trunk that stands for the covers of the Watch Ridge, its length (m).
+const MODEL_COVER := "forest_log_giant/forest_log_giant"
+const COVER_LENGTH := 9.0
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
@@ -288,13 +296,14 @@ func _build_watch_ridge() -> void:
 			Color(0.3, 0.25, 0.2)
 		)
 		box.rotation_degrees.y = float(cover["yaw"])
+		_dress_cover(box, float(cover["len"]))
 
 
 ## Hides the cylinder of a giant cedar, which stays as collider, and puts the modelled tree in
 ## its place. The roots stop the player with the shape of their coarsest level.
 func _dress_cedar(root: Node3D, trunk: String, at: Vector3, spec: Dictionary) -> void:
 	var holder := root.get_node(trunk) as Node3D
-	for mesh_node in holder.find_children("*", "MeshInstance3D"):
+	for mesh_node in holder.find_children("*", "MeshInstance3D", true, false):
 		(mesh_node as Node3D).hide()
 	var variant := absi(hash(trunk))
 	var turn := Transform3D(Basis(Vector3.UP, float(variant % 628) * 0.01), at)
@@ -303,13 +312,55 @@ func _dress_cedar(root: Node3D, trunk: String, at: Vector3, spec: Dictionary) ->
 	root.add_child(tree)
 
 
+## Hides the box of a cover, which stays as collider, inside a fallen trunk along its length.
+func _dress_cover(box: Node3D, length: float) -> void:
+	for mesh_node in box.find_children("*", "MeshInstance3D", true, false):
+		(mesh_node as Node3D).hide()
+	for level: Array in [["", 0.0, 60.0], ["_LOD1", 60.0, 320.0]]:
+		var path := "%s%s%s.glb" % [CEDAR_DIR, MODEL_COVER, level[0]]
+		var trunk := (load(path) as PackedScene).instantiate() as Node3D
+		trunk.position = Vector3.DOWN * 1.15
+		trunk.rotation.y = PI * 0.5
+		trunk.scale = Vector3(length / COVER_LENGTH, 1.0, 1.0)
+		for node: GeometryInstance3D in trunk.find_children("*", "GeometryInstance3D", true, false):
+			node.visibility_range_begin = level[1]
+			node.visibility_range_end = level[2]
+		box.add_child(trunk)
+
+
+## A row of old axes in place of the bar of the blockout.
+func _dress_axe_line(line: Node3D, length: float) -> void:
+	for mesh_node in line.find_children("*", "MeshInstance3D", true, false):
+		(mesh_node as Node3D).hide()
+	var axes := MultiMesh.new()
+	axes.transform_format = MultiMesh.TRANSFORM_3D
+	axes.mesh = TreeLibrary.mesh(AXE, "cedar", AXE_ENDS)
+	axes.instance_count = int(length / AXE_STEP)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(AXE)
+	for i in axes.instance_count:
+		var x := (i + 0.5) * AXE_STEP - length * 0.5 + rng.randf_range(-0.15, 0.15)
+		var z := rng.randf_range(-0.25, 0.25)
+		var at := line.position + Vector3(x, 0.0, z)
+		var lean := Basis(Vector3.RIGHT, rng.randf_range(-0.16, 0.16))
+		var turn := Basis(Vector3.UP, PI * 0.5 + rng.randf_range(-0.35, 0.35))
+		var frame := (lean * turn).scaled(Vector3.ONE * rng.randf_range(0.95, 1.25))
+		var foot := Vector3(x, height_at(at.x, at.z) - line.position.y, z)
+		axes.set_instance_transform(i, Transform3D(frame, foot))
+	var row := MultiMeshInstance3D.new()
+	row.name = "Axes"
+	row.multimesh = axes
+	row.visibility_range_end = AXE_RANGE
+	line.add_child(row)
+
+
 ## Puts the refined platform model around the trunk and hides the blockout disc, which stays
 ## as the walkable collider.
 func _dress_platform(root: Node3D, cedar_id: String, foot: Vector3, platform_y: float) -> void:
 	if not ResourceLoader.exists(MODEL_PLATFORM):
 		return
 	var disc := root.get_node("Platform_%s" % cedar_id) as Node3D
-	for mesh_node in disc.find_children("*", "MeshInstance3D"):
+	for mesh_node in disc.find_children("*", "MeshInstance3D", true, false):
 		(mesh_node as Node3D).hide()
 	var model := (load(MODEL_PLATFORM) as PackedScene).instantiate() as Node3D
 	model.name = "PlatformModel_%s" % cedar_id
@@ -354,6 +405,7 @@ func _build_great_cedars() -> void:
 		Color(0.85, 0.64, 0.1)
 	)
 	line.collision_layer = 0
+	_dress_axe_line(line, float(axe["len"]))
 
 
 func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:

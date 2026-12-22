@@ -41,15 +41,17 @@ const FLOWERS := {
 	"thistle": [4, 0.80, 13, 0.042, 0.28],
 }
 ## Ferns by kind: [plants, fronds, length (m), pairs of leaflets on a frond].
+## Fronds with at least this many pairs of leaflets are seen from near.
+const LEAFLET_PAIRS := 9
 const FERNS := {
-	"fern": [1, 9, 0.85, 13],
-	"ferns_small": [3, 7, 0.42, 9],
+	"fern": [1, 9, 0.85, 17],
+	"ferns_small": [3, 7, 0.42, 11],
 	"mid_fern": [1, 8, 0.85, 5],
 }
 ## Mushrooms by kind: [count, height (m), width of the cap (m)].
 const MUSHROOMS := {"mushrooms": [7, 0.13, 0.055]}
 ## Moss by kind: [cushions, width (m), height against the width, sprigs on a cushion].
-const MOSS := {"moss": [6, 0.20, 0.42, 26], "mid_moss": [6, 0.26, 0.42, 0]}
+const MOSS := {"moss": [11, 0.125, 0.38, 24], "mid_moss": [9, 0.18, 0.34, 0]}
 const GOLDEN := 2.39996
 
 
@@ -214,9 +216,20 @@ static func _add_frond(
 				at + (side * flip + along * 0.55).normalized() * reach - normal * reach * 0.22
 			)
 			var lit := (normal * 1.5 + Vector3.UP + side * flip * 0.35).normalized()
-			_vertex(surface, at, lit, 0.25 + 0.5 * t, tone, 0.0)
-			_vertex(surface, next, lit, 0.3 + 0.5 * t, tone, 0.0)
-			_vertex(surface, tip, lit, 0.55 + 0.45 * t, tone, 0.0)
+			var foot_tone := 0.25 + 0.5 * t
+			var tip_tone := 0.55 + 0.45 * t
+			if pairs < LEAFLET_PAIRS:
+				_vertex(surface, at, lit, foot_tone, tone, 0.0)
+				_vertex(surface, next, lit, foot_tone, tone, 0.0)
+				_vertex(surface, tip, lit, tip_tone, tone, 0.0)
+				continue
+			# Near ones are lance shaped: a narrow foot, a belly, a point that bends down.
+			var belly := at.lerp(tip, 0.42) + normal * reach * 0.07
+			var wide := along * maxf(at.distance_to(next) * 0.52, reach * 0.13)
+			for edge: float in [-1.0, 1.0]:
+				_vertex(surface, at, lit, foot_tone, tone, 0.0)
+				_vertex(surface, belly + wide * edge, lit, tip_tone - 0.12, tone, 0.0)
+				_vertex(surface, tip, lit, tip_tone, tone, 0.0)
 	var low: Vector3 = spot.call(0.0)
 	var high: Vector3 = spot.call(0.6)
 	_vertex(surface, low - side * 0.007, Vector3.UP, 0.05, tone, 0.0)
@@ -229,14 +242,21 @@ static func _add_frond(
 static func _add_moss(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
 	const SIDES := 11
 	for i in int(spec[0]):
-		var at := Vector3(cos(GOLDEN * i), 0.0, sin(GOLDEN * i)) * 0.24 * sqrt(float(i))
+		var at := Vector3(cos(GOLDEN * i), 0.0, sin(GOLDEN * i)) * 0.17 * sqrt(float(i))
 		var size := float(spec[1]) * rng.randf_range(0.5, 1.2)
 		var tall := size * float(spec[2]) * rng.randf_range(0.8, 1.3)
 		var tone := rng.randf() * 0.55
 		var phase := rng.randf() * TAU
 		var spot := func(a: float, ring: float) -> Vector3:
 			var lump := 1.0 + 0.14 * sin(a * 3.0 + phase) + 0.09 * sin(a * 5.0 - phase)
-			var bump := 1.0 + 0.10 * sin(a * 4.0 + ring * 7.0 + phase)
+			# The lumps grow from the top, where all the sides meet, to the rim.
+			var bump := (
+				1.0
+				+ (
+					(0.16 * sin(a * 4.0 + ring * 7.0 + phase) + 0.10 * sin(a * 7.0 - ring * 5.0))
+					* ring
+				)
+			)
 			var reach := sin(ring * PI * 0.5) * size * lump
 			return (
 				at
@@ -269,7 +289,7 @@ static func _add_moss(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Ar
 			var share := 0.2 + 0.5 * (1.0 - ring)
 			_vertex(surface, foot - side, out, share, tone, 0.0)
 			_vertex(surface, foot + side, out, share, tone, 0.0)
-			_vertex(surface, foot + out * rng.randf_range(0.02, 0.045), out, 0.95, tone, 0.0)
+			_vertex(surface, foot + out * rng.randf_range(0.015, 0.04), out, 0.95, tone, 0.0)
 
 
 ## A family of mushrooms: pale stems (root and body colours) under domes (ear colour).

@@ -40,7 +40,9 @@ var _fields: Array = []
 var _layout: StillmereLayout
 var _zones: LandZones
 var _patches: Dictionary = {}
-var _trunks: Dictionary[float, CylinderShape3D] = {}
+## Free radius (m) of the points of interest that do not keep the usual share of theirs.
+var _clearings: Dictionary = {}
+var _trunks: Dictionary[Vector2, CylinderShape3D] = {}
 ## Trunks and rocks that keep their own room: x, z and radius, by squares of ROOM_CELL.
 var _rooms: Dictionary[Vector2i, PackedVector3Array] = {}
 
@@ -66,6 +68,7 @@ func build(
 	_layout = layout
 	_zones = zones
 	_patches = rules.get("patches", {})
+	_clearings = rules.get("clearings", {})
 	_rules = rules.get("rules", [])
 	_seed = int(rules.get("seed", 1))
 	_height_source = height_at
@@ -98,7 +101,8 @@ func _mark_blocked(layout: StillmereLayout) -> void:
 	for spot: Array in layout.data.get("trodden", []):
 		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]))
 	for entry: Dictionary in layout.pois():
-		_block_disc(Vector2(float(entry["x"]), float(entry["z"])), float(entry["r"]) * 0.6)
+		var reach := float(_clearings.get(entry["id"], float(entry["r"]) * 0.6))
+		_block_disc(Vector2(float(entry["x"]), float(entry["z"])), reach)
 
 
 func _block_disc(center: Vector2, radius: float) -> void:
@@ -331,8 +335,9 @@ func _add_cell(
 
 
 ## A cell of trees or bushes: `bush` is a spec of TreeLibrary (model, or a list the cells take
-## in turn; atlas; lod_ends, the last one is where they vanish; trunk, radius of its collider).
-## The whole cell takes one of the colours of the rule.
+## in turn; atlas; lod_ends, the last one is where they vanish; trunk, radius of its collider;
+## trunk_height, m; lying, length (m) of a log that rests on the ground at both ends; roots, see
+## _add_roots). The whole cell takes one of the colours of the rule.
 func _add_bushes(
 	rule: Dictionary,
 	cell: Vector2i,
@@ -354,44 +359,122 @@ func _add_bushes(
 		ends.slice(0, TreeLibrary.level_count() - 1)
 	)
 	multi.instance_count = members.size()
+	# The places are kept here: reading them back from the renderer is slow, and a headless one
+	# has none.
+	var spots: Array[Transform3D] = []
 	for i in members.size():
 		var at := transforms[members[i]]
+		if spec.has("lying"):
+			at = _laid(at.origin, at.basis, float(spec["lying"]) * 0.5)
 		at.origin -= middle
 		multi.set_instance_transform(i, at)
+		spots.append(at)
 	var part := MultiMeshInstance3D.new()
 	part.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
 	part.set_meta("rule_id", String(rule["id"]))
+	part.set_meta("spots", spots)
 	part.position = middle
 	part.multimesh = multi
 	part.visibility_range_end = float(ends[-1])
 	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
 	add_child(part)
 	if spec.has("trunk"):
-		_add_trunks(part, multi, float(spec["trunk"]))
+		_add_trunks(part, spots, spec)
+	if spec.has("roots"):
+		_add_roots(part, spots, spec["roots"])
 
 
-## Cylinders that stop the player at the trunks of a cell, `radius` metres wide at scale 1.
-func _add_trunks(part: MultiMeshInstance3D, multi: MultiMesh, radius: float) -> void:
+## The transform of something `half` metres long on each side (along +X, at scale 1) that lies on
+## the ground instead of cutting the slope.
+func _laid(at: Vector3, basis: Basis, half: float) -> Transform3D:
+	var size := basis.x.length()
+	var way := basis.x / size
+	var ends: Array[Vector3] = []
+	for side: float in [-1.0, 1.0]:
+		var spot := at + way * half * size * side
+		ends.append(Vector3(spot.x, float(_height_source.call(spot.x, spot.z)), spot.z))
+	var along := (ends[1] - ends[0]).normalized()
+	var across := along.cross(Vector3.UP).normalized()
+	var frame := Basis(along, across.cross(along), across).scaled_local(Vector3.ONE * size)
+	return Transform3D(frame, (ends[0] + ends[1]) * 0.5)
+
+
+## Long roots that leave the trees of a cell and cross the ground. `spec`: model (list), each
+## (roots per tree), from (distance from the axis at scale 1, m), length (m), scale (range, over
+## the scale of the tree), visible_to (m).
+func _add_roots(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dictionary) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(part.name)
+	var models: Array = spec["model"]
+	var laid: Dictionary[int, Array] = {}
+	for tree in trees:
+		var size := tree.basis.y.length()
+		var turn := rng.randf() * TAU
+		for k in int(spec["each"]):
+			var angle := turn + TAU * (k + rng.randf_range(-0.3, 0.3)) / int(spec["each"])
+			var grow := size * rng.randf_range(float(spec["scale"][0]), float(spec["scale"][1]))
+			var way := Vector3(cos(angle), 0.0, sin(angle))
+			var half := float(spec["length"]) * 0.5 * grow
+			var middle := part.position + tree.origin + way * (float(spec["from"]) * size + half)
+			if _is_blocked(middle.x, middle.z):
+				continue
+			var frame := Basis(Vector3.UP, -angle).scaled(Vector3.ONE * grow)
+			var at := _laid(middle, frame, half / grow)
+			# The model starts at its thick end.
+			at.origin -= at.basis.x * half / grow + part.position
+			var pick := rng.randi() % models.size()
+			if not laid.has(pick):
+				laid[pick] = []
+			laid[pick].append(at)
+	for pick: int in laid:
+		var many := MultiMesh.new()
+		many.transform_format = MultiMesh.TRANSFORM_3D
+		many.mesh = TreeLibrary.mesh(String(models[pick]), String(spec["atlas"]), spec["lod_ends"])
+		many.instance_count = laid[pick].size()
+		for i in many.instance_count:
+			many.set_instance_transform(i, laid[pick][i])
+		var roots := MultiMeshInstance3D.new()
+		roots.name = "%s_roots_%d" % [part.name, pick]
+		roots.set_meta("spots", laid[pick])
+		roots.position = part.position
+		roots.multimesh = many
+		roots.visibility_range_end = float(spec["visible_to"])
+		add_child(roots)
+
+
+## Colliders that stop the player at the trunks of a cell: standing cylinders, `trunk` metres of
+## radius at scale 1, or boxes along the logs that lie on the ground.
+func _add_trunks(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dictionary) -> void:
+	var radius := float(spec["trunk"])
 	var body := StaticBody3D.new()
 	body.name = "%s_trunks" % part.name
 	body.collision_layer = LAYER_WORLD
 	body.position = part.position
-	for i in multi.instance_count:
-		var at := multi.get_instance_transform(i)
+	for at in trees:
+		var size := at.basis.y.length()
 		var shape := CollisionShape3D.new()
-		shape.shape = _trunk_shape(snappedf(radius * at.basis.y.length(), TRUNK_STEP))
-		shape.position = at.origin + Vector3.UP * (TRUNK_HEIGHT * 0.5 - 1.0)
+		if spec.has("lying"):
+			var box := BoxShape3D.new()
+			box.size = Vector3(float(spec["lying"]), radius * 1.7, radius * 1.7) * size
+			shape.shape = box
+			shape.basis = at.basis.orthonormalized()
+			shape.position = at.origin + at.basis.y * radius * 0.74
+		else:
+			var tall := float(spec.get("trunk_height", TRUNK_HEIGHT / size)) * size
+			shape.shape = _trunk_shape(snappedf(radius * size, TRUNK_STEP), snappedf(tall, 0.1))
+			shape.position = at.origin + Vector3.UP * (tall * 0.5 - 1.0)
 		body.add_child(shape)
 	add_child(body)
 
 
-func _trunk_shape(radius: float) -> CylinderShape3D:
-	if not _trunks.has(radius):
+func _trunk_shape(radius: float, tall: float) -> CylinderShape3D:
+	var key := Vector2(radius, tall)
+	if not _trunks.has(key):
 		var shape := CylinderShape3D.new()
 		shape.radius = radius
-		shape.height = TRUNK_HEIGHT
-		_trunks[radius] = shape
-	return _trunks[radius]
+		shape.height = tall
+		_trunks[key] = shape
+	return _trunks[key]
 
 
 ## Sepia ink outline (design/art/art-direction.md, variante c): a second MultiMesh with the

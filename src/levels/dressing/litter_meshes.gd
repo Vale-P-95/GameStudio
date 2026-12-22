@@ -140,22 +140,30 @@ static func _add_straw(surface: SurfaceTool, rng: RandomNumberGenerator) -> void
 			_vertex(surface, corner, Vector3.UP, STRAW, tone, high)
 
 
-## Dead sprays of a conifer: a rib with needles on both sides, dropped in every direction. They
-## take the straw colour.
+## What a conifer drops: single needles in every direction and a few small dead sprays, a rib
+## with needles on both sides. They take the straw colour.
 static func _add_needles(surface: SurfaceTool, rng: RandomNumberGenerator) -> void:
-	for i in 13:
+	for i in 56:
+		var angle := rng.randf() * TAU
+		var way := Vector3(cos(angle), 0.0, sin(angle)) * rng.randf_range(0.03, 0.075)
+		var side := Vector3(-way.z, 0.0, way.x) * 0.07
+		var foot := _spot(rng, 0.65) + Vector3.UP * rng.randf_range(0.006, 0.02)
+		var tone := rng.randf()
+		for corner: Vector3 in [foot - side, foot + side, foot + way]:
+			_vertex(surface, corner, Vector3.UP, STRAW, tone, 0.6)
+	for i in 4:
 		var turn := (
 			Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randfn(0.0, 0.12))
 		)
 		var foot := _spot(rng, 0.6) + Vector3.UP * rng.randf_range(0.008, 0.03)
-		var length := rng.randf_range(0.09, 0.24)
+		var length := rng.randf_range(0.07, 0.14)
 		var tone := rng.randf()
-		for k in 5:
-			var at := foot + turn * Vector3(length * k / 5.0, 0.0, 0.0)
-			var reach := length * 0.30 * (1.0 - 0.14 * k)
+		for k in 7:
+			var at := foot + turn * Vector3(length * k / 7.0, 0.0, 0.0)
+			var reach := length * 0.26 * (1.0 - 0.10 * k)
 			for flip: float in [-1.0, 1.0]:
 				var tip := at + turn * Vector3(reach * 0.9, 0.004, reach * flip)
-				var next := at + turn * Vector3(length * 0.16, 0.0, 0.0)
+				var next := at + turn * Vector3(length * 0.06, 0.0, 0.0)
 				for corner: Vector3 in [at, next, tip]:
 					_vertex(surface, corner, Vector3.UP, STRAW, tone, 0.8)
 
