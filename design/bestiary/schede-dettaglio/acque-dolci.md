@@ -147,7 +147,7 @@ Palette dell'ambiente (pozza profonda ai piedi di una grande cascata): blu tempe
 ---
 
 ### Jorōgumo
-*Ambigua · Pact · umana nella forma di donna; ragno con zampe di circa 3 m di apertura*
+*Ambigua · Pact · umana nella forma di donna; ragno con zampe di circa 3,7 m di apertura*
 
 Palette dell'ambiente (cascata e pozza profonda tra i boschi): verde bosco scuro `#2F4A3A`, pietra muschiata `#6B7A68`, acqua di cascata `#CFE0DE`, notte blu `#2A3348`; luce lunare fredda tra gli alberi, fili che brillano d'argento e d'oro.
 
@@ -274,7 +274,7 @@ Palette dell'ambiente (mangrovie e acquitrini lungo un grande fiume): verde mang
 - Camahueto: il mito dà due età, vitello verde e toro adulto. Scelgo il toro adulto, la forma che corre al mare e che Wren affronta. Niente corno come ricompensa: le guaritrici ne prendono le raschiature nel mito, ma D-020 vieta parti staccate dai corpi.
 - Idra: scelgo nove teste, la versione più comune del bestiario. Il granchio gigante mandato dalla dea non entra nello scontro. Testa immortale con corna e occhi d'oro: ipotesi per renderla leggibile.
 - Inkanyamba: la testa di cavallo è una variante del bestiario ("alcuni racconti"); la scelgo perché dà una sagoma riconoscibile al serpente. Da confermare. La criniera-pinna è inventata.
-- Jorōgumo: mutaforma, quindi entrambe le forme sono il mito; il prompt le descrive tutte e due. Colori giallo e blu-nero del ragno, apertura di 3 m e veste della donna sono ipotesi mie; la veste è inventata per non richiamare abiti reali.
+- Jorōgumo: mutaforma, quindi entrambe le forme sono il mito; il prompt le descrive tutte e due. Colori giallo e blu-nero del ragno, apertura di 3,7 m (quella del modello 3D) e veste della donna sono ipotesi mie; la veste è inventata per non richiamare abiti reali.
 - Makara: il bestiario dà molte combinazioni. Scelgo quella del "trattato antico" (mascella di coccodrillo, proboscide, zanne di cinghiale, occhi di scimmia, squame di pesce, coda di pavone) con zampe anteriori da elefante. Il passaggio "dalle fauci di un lato a quelle dell'altro" nasce dalla storia degli archi sacri; la prova del fiume è un'ipotesi.
 - Mokele-mbembe: il bestiario dice che le descrizioni non coincidono e che nessuno lo ha visto chiaramente fuori dall'acqua. Per questo il prompt lo tiene in gran parte sommerso e dà una forma solo al dorso, alla testa, alla coda e alle impronte a tre dita, tutte ipotesi mie; esclude in modo esplicito il dinosauro. Attirarlo sulla riva è un'ipotesi.
 - Naga: i Naga sono un popolo con forme diverse (cobra, umani col cappuccio, metà uomo e metà serpente). Scelgo il grande cobra a sette cappucci, legato alla storia del re naga che ripara il saggio. Le prove (non toccare sorgente e termitaio, restituire un oggetto) sono ipotesi.
