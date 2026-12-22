@@ -9,6 +9,10 @@
 ## The library holds six clips with fixed names: Idle, Walk, Run (looping)
 ## and Attack, Hit, Yield (one-shot). The Attack clip is time-scaled so its
 ## contact frame lands when the hitbox turns on (end of the windup).
+##
+## A model may also carry one clip per attack, named after `AttackData.id`,
+## and a Roar clip. Those are authored on the attack's own timeline (windup,
+## active, recovery), so each blow has its own tell; Attack is the fallback.
 class_name CreatureAnimator
 extends Node
 
@@ -19,6 +23,7 @@ const RUN := &"Run"
 const ATTACK := &"Attack"
 const HIT := &"Hit"
 const YIELD := &"Yield"
+const ROAR := &"Roar"
 ## Exhausted loops of a cracked posture (piano A2), kept in their own library.
 const TIRED_LIBRARY := &"tired"
 const TIRED_IDLE := &"TiredIdle"
@@ -50,6 +55,11 @@ var _creature: Creature
 var _one_shot := &""
 var _prefix := ""
 var _holding := false
+## Clip second of the blow and the speed to use from there on (0 = none).
+var _contact_at := 0.0
+var _speed_after_contact := 1.0
+## True while a clip named after the running attack plays.
+var _on_timeline := false
 
 
 func _ready() -> void:
@@ -75,6 +85,7 @@ func _ready() -> void:
 	_creature.animated = true
 	_add_tired_clips()
 	_creature.attack_started.connect(_on_attack_started)
+	_creature.roar_started.connect(_on_roar_started)
 	_creature.resolve.damaged.connect(_on_damaged)
 	_creature.resolve.posture_broken.connect(_play_one_shot.bind(HIT, 1.0))
 	_creature.resolve.yielded.connect(_play_one_shot.bind(YIELD, 1.0))
@@ -97,7 +108,12 @@ func _physics_process(_delta: float) -> void:
 		):
 			_player.pause()
 		return
+	if _blow_was_broken():
+		_play_one_shot(HIT, 1.0)
 	if _one_shot == YIELD or (_one_shot != &"" and _player.is_playing()):
+		if _contact_at > 0.0 and _player.current_animation_position >= _contact_at:
+			_player.speed_scale = _speed_after_contact
+			_contact_at = 0.0
 		return
 	_one_shot = &""
 	var v := _creature.velocity
@@ -177,9 +193,42 @@ static func attack_scale(clip_length: float, contact: float, windup: float) -> f
 	return clampf(clip_length * contact / windup, 0.5, 3.0)
 
 
+## True when a parry, a stone or a stun cut the attack short while its own
+## clip still has something to show: the body must not finish the blow.
+func _blow_was_broken() -> bool:
+	if not _on_timeline or _creature.is_attacking():
+		return false
+	_on_timeline = false
+	return _player.current_animation_length - _player.current_animation_position > 0.2
+
+
+## Playback speeds of a clip authored on the attack's timeline: x until the
+## contact, y after it. `extra_windup` only stretches the tell.
+static func timeline_scale(clip_length: float, attack: AttackData, extra_windup: float) -> Vector2:
+	var after := clip_length / maxf(attack.total_time(), 0.01)
+	if attack.windup <= 0.0:
+		return Vector2(after, after)
+	return Vector2(after * attack.windup / (attack.windup + extra_windup), after)
+
+
 func _on_attack_started(attack: AttackData) -> void:
-	var length := _player.get_animation(_full(ATTACK)).length
-	_play_one_shot(ATTACK, attack_scale(length, attack_contact, attack.windup))
+	if not _player.has_animation(_full(attack.id)):
+		var length := _player.get_animation(_full(ATTACK)).length
+		_play_one_shot(ATTACK, attack_scale(length, attack_contact, attack.windup))
+		return
+	var clip_length := _player.get_animation(_full(attack.id)).length
+	var speeds := timeline_scale(clip_length, attack, _creature.extra_windup)
+	_speed_after_contact = speeds.y
+	_play_one_shot(attack.id, speeds.x)
+	_contact_at = attack.windup * speeds.y
+	_on_timeline = true
+
+
+func _on_roar_started(duration: float) -> void:
+	if not _player.has_animation(_full(ROAR)):
+		return
+	var length := _player.get_animation(_full(ROAR)).length
+	_play_one_shot(ROAR, clampf(length / maxf(duration, 0.1), 0.6, 1.6))
 
 
 ## A held pose (Ḫumbaba down on one knee): the Yield clip, then free again.
@@ -199,6 +248,8 @@ func _on_damaged(_info: DamageInfo) -> void:
 
 
 func _play_one_shot(clip: StringName, speed: float) -> void:
+	_contact_at = 0.0
+	_on_timeline = false
 	_one_shot = clip
 	_player.stop()
 	_play(clip, speed)

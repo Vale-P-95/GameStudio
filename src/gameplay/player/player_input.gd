@@ -24,6 +24,8 @@ var interact_held := false
 var passage_pressed := false
 var sling_pressed := false
 var sling_held := false
+## Loads the next kind of sling ammunition.
+var sling_ammo_pressed := false
 ## Quick-tool slot pressed this frame (0-3), or -1.
 var tool_pressed := -1
 ## The bow gesture (a tale action for the kappa).
@@ -52,6 +54,7 @@ func read_device(delta: float) -> void:
 	passage_pressed = Input.is_action_just_pressed("passage")
 	sling_pressed = Input.is_action_just_pressed("sling")
 	sling_held = Input.is_action_pressed("sling")
+	sling_ammo_pressed = Input.is_action_just_pressed("sling_ammo")
 	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
 	lock_on_pressed = Input.is_action_just_pressed("lock_on")
 	bow_pressed = Input.is_action_just_pressed("bow")
@@ -85,6 +88,7 @@ func clear_presses() -> void:
 	attack_heavy_pressed = false
 	passage_pressed = false
 	sling_pressed = false
+	sling_ammo_pressed = false
 	switch_weapon_pressed = false
 	lock_on_pressed = false
 	tool_pressed = -1

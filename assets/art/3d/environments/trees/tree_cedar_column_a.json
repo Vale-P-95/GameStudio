@@ -1,0 +1,28 @@
+{
+ "name": "tree_cedar_column_a",
+ "recipe": "column",
+ "seed": 3,
+ "lods": [
+  {
+   "bark_tris": 11360,
+   "leaf_tris": 13824,
+   "bytes": 1012376
+  },
+  {
+   "bark_tris": 4200,
+   "leaf_tris": 2680,
+   "bytes": 301696
+  },
+  {
+   "bark_tris": 360,
+   "leaf_tris": 720,
+   "bytes": 60556
+  }
+ ],
+ "size_m": [
+  11.88,
+  11.88,
+  34.0
+ ],
+ "trunk_radius_m": 0.95
+}

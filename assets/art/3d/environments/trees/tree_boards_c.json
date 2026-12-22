@@ -1,0 +1,27 @@
+{
+ "name": "tree_boards_c",
+ "recipe": "board",
+ "seed": 7,
+ "lods": [
+  {
+   "bark_tris": 0,
+   "cut_tris": 122,
+   "bytes": 7728
+  },
+  {
+   "bark_tris": 0,
+   "cut_tris": 66,
+   "bytes": 5148
+  },
+  {
+   "bark_tris": 0,
+   "cut_tris": 24,
+   "bytes": 3212
+  }
+ ],
+ "size_m": [
+  2.13,
+  0.26,
+  0.09
+ ]
+}

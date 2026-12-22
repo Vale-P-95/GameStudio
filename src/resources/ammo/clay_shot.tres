@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SlingAmmoData" format=3]
+
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="1_ammo"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_clay_shot.tres" id="2_head"]
+
+[resource]
+script = ExtResource("1_ammo")
+id = &"clay_shot"
+name_key = "ITEM.AMMO.CLAY_SHOT"
+head = ExtResource("2_head")
+consumable_id = &"clay_shot"
+shots_per_rest = 10
+mark_time = 180.0
+leaves_trail = true
+colour = Color(0.54, 0.29, 0.17, 1)
+ball_radius = 0.085

@@ -34,11 +34,13 @@ SPECIES = {
         "leaf": "round", "leaf_len": 0.115, "leaf_wide": 0.8, "twigs": 8, "per_twig": 15,
         "shade": (48, 74, 56), "mid": (88, 118, 72), "light": (142, 160, 92), "glow": (186, 194, 118),
         "bark": [(58, 54, 52), (92, 84, 74), (128, 116, 98), (164, 150, 126)], "bark_ridges": 7,
+        "wood": [(202, 168, 120), (128, 88, 60), (186, 128, 84)],
     },
     "cedar": {
-        "leaf": "needle", "leaf_len": 0.075, "leaf_wide": 0.2, "twigs": 13, "per_twig": 46,
-        "shade": (26, 50, 44), "mid": (46, 80, 56), "light": (88, 118, 68), "glow": (132, 150, 84),
+        "leaf": "needle", "leaf_len": 0.062, "leaf_wide": 0.22, "twigs": 13, "per_twig": 26,
+        "shade": (24, 50, 50), "mid": (38, 82, 62), "light": (78, 122, 74), "glow": (130, 160, 92),
         "bark": [(66, 32, 28), (112, 54, 40), (150, 78, 54), (184, 110, 78)], "bark_ridges": 12,
+        "wood": [(224, 178, 122), (168, 104, 64), (206, 138, 90)],
     },
 }
 
@@ -135,6 +137,65 @@ def draw_spray(spec, rng, size):
     return image
 
 
+def draw_bough(spec, rng, size):
+    """One flat bough of a conifer seen from above: an axis with side twigs that get shorter
+    towards the tip, thick with short needles, lighter at the ends."""
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    lean = rng.uniform(-0.10, 0.10)
+    top, foot = 0.05, 0.97
+
+    def axis(t):
+        return (size * (0.5 + lean * t * t), size * (foot + (top - foot) * t))
+
+    twigs = [(1.0, 0.0, 0.10, 0.985)]
+    pairs = spec["twigs"]
+    for i in range(pairs * 2):
+        t = 0.04 + 0.90 * (i + rng.uniform(-0.3, 0.3)) / (pairs * 2)
+        side = 1 if i % 2 else -1
+        reach = 0.47 * (1 - t) ** 0.62 * min(1.0, 0.62 + t * 2.2) * rng.uniform(0.82, 1.08) + 0.03
+        twigs.append((side, rng.uniform(0.78, 1.08), reach, t))
+    twigs.sort(key=lambda item: item[3] + rng.uniform(-0.05, 0.05))
+    needles = []
+    for order, (side, spread, reach, at) in enumerate(twigs):
+        if spread == 0.0:
+            points = [axis(k / 40) for k in range(41)]
+        else:
+            x, y = axis(at)
+            angle = -math.pi / 2 + side * spread
+            points, steps = [(x, y)], 16
+            for k in range(steps):
+                turn = angle - side * 0.42 * (k / steps) ** 1.3  # the twigs bend to the tip
+                x += math.cos(turn) * reach * size / steps
+                y += math.sin(turn) * reach * size / steps
+                points.append((x, y))
+        width = 0.010 if spread == 0.0 else 0.005
+        for a, b in zip(points, points[1:]):
+            needles.append((order - 0.5, "wood", a, b, width, 0))
+        length = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+        count = int(length / size * spec["per_twig"] * 8) + 6
+        for k in range(count):
+            t = (k + rng.uniform(0, 1)) / count
+            index = min(len(points) - 2, int(t * (len(points) - 1)))
+            p, q = points[index], points[index + 1]
+            part = t * (len(points) - 1) - index
+            spot = (p[0] + (q[0] - p[0]) * part, p[1] + (q[1] - p[1]) * part)
+            along = math.atan2(q[1] - p[1], q[0] - p[0])
+            flip = 1 if k % 2 else -1
+            angle = along + flip * rng.uniform(0.35, 0.95) * (1 - 0.6 * t ** 4)
+            tone = 0.10 + 0.55 * t ** 1.5 + 0.18 * at + rng.normal(0, 0.10)
+            needles.append((order, "needle", spot, angle,
+                            size * spec["leaf_len"] * rng.uniform(0.7, 1.1) * (1 - 0.3 * t), tone))
+    needles.sort(key=lambda item: item[0])
+    for _, kind, *rest in needles:
+        if kind == "wood":
+            a, b, width, _ = rest
+            draw.line([a, b], fill=lerp(INK, spec["bark"][1], 0.4) + (255,), width=max(2, int(size * width)))
+        else:
+            draw_leaf(draw, spec, rest[0], rest[1], rest[2], rest[3], rng)
+    return image
+
+
 def dilate(rgba, passes=24):
     """Pushes the leaf colour under the transparent pixels, so mipmaps get no dark halo."""
     rgb = rgba[..., :3].astype(np.float32)
@@ -158,7 +219,8 @@ def leaf_atlas(name, spec):
     atlas = Image.new("RGBA", (ATLAS, ATLAS), (0, 0, 0, 0))
     for i in range(4):
         rng = np.random.default_rng(100 + i)
-        spray = draw_spray(spec, rng, CELL * SUPER).resize((CELL, CELL), Image.LANCZOS)
+        draw_cell = draw_bough if spec["leaf"] == "needle" else draw_spray
+        spray = draw_cell(spec, rng, CELL * SUPER).resize((CELL, CELL), Image.LANCZOS)
         atlas.paste(spray, ((i % 2) * CELL, (i // 2) * CELL))
     return Image.fromarray(dilate(np.asarray(atlas)))
 
@@ -214,14 +276,100 @@ def bark(spec):
             Image.fromarray(((normal * 0.5 + 0.5) * 255).astype(np.uint8)))
 
 
+def cut_face(spec):
+    """Left half: a sawn face with its growth rings. Right half: the bands of a shelf fungus
+    above, steel that brightens towards the edge of the blade below."""
+    rng = np.random.default_rng(11)
+    size = 1024
+    ys, xs = np.mgrid[0:size, 0:size].astype(np.float32) / size - 0.5
+    wobble = (tile_noise((size, size), (5, 5), rng) - 0.5) * 0.06 + (tile_noise((size, size), (13, 13), rng) - 0.5) * 0.02
+    far = np.hypot(xs, ys) * 2 + wobble
+    angle = np.arctan2(ys, xs)
+    grain = tile_noise((size, size), (90, 90), rng)
+    rings = np.abs(((far ** 0.85 * 13) % 1.0) - 0.5) * 2
+    line = np.clip((rings - 0.62) / 0.38, 0, 1) * (0.55 + 0.45 * tile_noise((size, size), (9, 9), rng))
+    pale, warm, heart = (np.array(c, np.float32) for c in spec["wood"])
+    share = np.clip(1.15 - far * 1.25, 0, 1)[..., None]
+    face = pale * (1 - share) + heart * share
+    face = face * (1 - 0.55 * line[..., None]) + warm * 0.55 * line[..., None]
+    # A few drying cracks run out from the heart.
+    for way in rng.uniform(-math.pi, math.pi, 5):
+        gap = np.abs(np.angle(np.exp(1j * (angle - way + (grain - 0.5) * 0.05)))) * far
+        crack = np.clip(1 - gap / 0.010, 0, 1) * (far > 0.12) * (far < rng.uniform(0.55, 0.95))
+        face = face * (1 - 0.6 * crack[..., None]) + np.array(INK, np.float32) * 0.6 * crack[..., None]
+    face *= (0.93 + 0.14 * grain)[..., None]
+    rim = np.clip((far - 0.90) / 0.06, 0, 1)[..., None]
+    face = face * (1 - rim) + np.array(spec["bark"][1], np.float32) * rim
+    u = np.linspace(0, 1, size, dtype=np.float32)[None] + (tile_noise((size, size), (4, 3), rng) - 0.5) * 0.10
+    stops = [0.0, 0.35, 0.55, 0.78, 0.90, 1.0]
+    bands = [(150, 66, 34), (196, 92, 42), (178, 78, 38), (224, 126, 58), (244, 196, 128), (250, 226, 178)]
+    shelf = np.dstack([np.interp(u, stops, [b[k] for b in bands]) for k in range(3)]) * (0.93 + 0.14 * grain)[..., None]
+    steel = np.dstack([np.interp(u, [0, 0.45, 0.78, 0.92, 1], c) for c in
+                       ((62, 78, 104, 176, 226), (62, 80, 110, 180, 228), (66, 88, 120, 184, 224))])
+    rust = np.clip(tile_noise((size, size), (6, 6), rng) * 2 - 1.05, 0, 1)[..., None] * 0.6
+    steel = steel * (1 - rust) + np.array((122, 72, 46), np.float32) * rust
+    shelf[size // 2:] = (steel * (0.90 + 0.2 * grain)[..., None])[size // 2:]
+    both = np.concatenate([face, shelf], 1)
+    return Image.fromarray(np.clip(both, 0, 255).astype(np.uint8))
+
+
+def boards():
+    """Four weathered boards, one over the other: grain, knots, cracks, nail rust at the ends and
+    moss that creeps in from the edges."""
+    rng = np.random.default_rng(23)
+    size, row = 1024, 256
+    out = np.zeros((size, size, 3), np.float32)
+    moss_at = tile_noise((size, size), (9, 5), rng) * 0.65 + tile_noise((size, size), (40, 26), rng) * 0.35
+    for board in range(4):
+        ys, xs = np.mgrid[0:row, 0:size].astype(np.float32)
+        ys /= row
+        xs /= size
+        bend = (tile_noise((row, size), (2, 5), rng) - 0.5) * 0.30
+        lines = ys + bend
+        for _ in range(2):
+            kx, ky = rng.uniform(0.12, 0.88), rng.uniform(0.25, 0.75)
+            near = np.exp(-(((xs - kx) * 9) ** 2 + ((ys - ky) * 3.2) ** 2) * 2.2)
+            lines = lines + near * np.sign(ys - ky) * 0.16
+        fibre = tile_noise((row, size), (64, 6), rng) * 0.6 + tile_noise((row, size), (110, 14), rng) * 0.4
+        rings = np.abs(((lines * 8.5) % 1.0) - 0.5) * 2
+        dark = np.clip((rings - 0.70) / 0.30, 0, 1) * 0.5
+        base = np.array([(150, 124, 98), (132, 112, 92), (160, 132, 100), (124, 108, 94)][board], np.float32)
+        face = base * (0.74 + 0.52 * fibre)[..., None]
+        face = face * (1 - dark[..., None]) + np.array((84, 62, 48), np.float32) * dark[..., None]
+        for _ in range(4):
+            at, start, long = rng.uniform(0.1, 0.9), rng.choice([0.0, rng.uniform(0, 0.7)]), rng.uniform(0.15, 0.45)
+            inside = np.clip((xs - start) / 0.01, 0, 1) * np.clip((start + long - xs) / (long * 0.7), 0, 1)
+            crack = np.clip(1 - np.abs(lines - at) / 0.012, 0, 1) * inside
+            face = face * (1 - 0.75 * crack[..., None]) + np.array(INK, np.float32) * 0.75 * crack[..., None]
+        for x in (0.09, 0.91):
+            for y in (0.28, 0.72):
+                nail = np.hypot((xs - x) * 7.0, ys - y)
+                stain = np.clip(1 - nail / 0.10, 0, 1)[..., None] * 0.5
+                head = np.clip((0.028 - nail) / 0.006, 0, 1)[..., None]
+                face = face * (1 - stain) + np.array((112, 62, 38), np.float32) * stain
+                face = face * (1 - head) + np.array((58, 44, 40), np.float32) * head
+        rim = np.minimum(np.minimum(ys, 1 - ys) * 2.4, np.minimum(xs, 1 - xs) * 7.0)
+        face *= (0.62 + 0.38 * np.clip(rim / 0.12, 0, 1))[..., None]
+        moss = np.clip((moss_at[board * row:(board + 1) * row] - 0.50 - 0.34 * np.clip(rim, 0, 1)
+                        + (0.10 if board % 2 else -0.04)) * 7, 0, 1)[..., None]
+        green = np.array((104, 116, 58), np.float32) * (0.62 + 0.76 * fibre)[..., None]
+        out[board * row:(board + 1) * row] = face * (1 - 0.88 * moss) + green * 0.88 * moss
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 def main():
     name, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
+    if name == "boards":
+        boards().save(out / "tree_boards_cut.png")
+        return
     spec = SPECIES[name]
     leaf_atlas(name, spec).save(out / f"tree_{name}_leaves.png")
     colour, normal = bark(spec)
     colour.save(out / f"tree_{name}_bark.png")
     normal.save(out / f"tree_{name}_bark_normal.png")
+    if "wood" in spec:
+        cut_face(spec).save(out / f"tree_{name}_cut.png")
 
 
 if __name__ == "__main__":
