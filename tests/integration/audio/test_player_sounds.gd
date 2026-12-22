@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 
 const PLAYER := "res://src/gameplay/player/player.tscn"
+const KAPPA := "res://src/gameplay/creatures/kappa/kappa.tscn"
 
 
 func test_the_floor_picks_the_step() -> void:
@@ -72,12 +73,25 @@ func test_creatures_have_their_takes() -> void:
 
 
 func test_a_hit_on_a_creature_is_heard() -> void:
-	var kappa: Creature = auto_free(
-		(load("res://src/gameplay/creatures/kappa/kappa.tscn") as PackedScene).instantiate()
-	)
+	var kappa: Creature = auto_free((load(KAPPA) as PackedScene).instantiate())
 	add_child(kappa)
 	var foley := kappa.get_node("Foley") as CreatureFoley
 	var info := DamageInfo.new()
 	info.target = kappa
 	Events.hit_landed.emit(info)
 	assert_bool(foley.players[&"hurt"].playing).is_true()
+
+
+func test_each_attack_colour_and_range_has_its_cue() -> void:
+	for parryable: bool in [true, false]:
+		for far: bool in [true, false]:
+			assert_bool(ResourceLoader.exists(CreatureFoley.tell_path(parryable, far))).is_true()
+	var kappa: Creature = auto_free((load(KAPPA) as PackedScene).instantiate())
+	add_child(kappa)
+	var foley := kappa.get_node("Foley") as CreatureFoley
+	var attack := AttackData.new()
+	attack.parryable = false
+	attack.travel_speed = 10.0
+	kappa.attack_started.emit(attack)
+	assert_bool(foley.tell.playing).is_true()
+	assert_str(foley.tell.stream.resource_path).is_equal(CreatureFoley.tell_path(false, true))
