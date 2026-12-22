@@ -13,8 +13,6 @@ const CELL := 200.0
 const KIT_CELL := 30.0
 const KIT_STEPS: Array[float] = [38.0, 80.0]
 
-## `patches` block of the land, for the ploughed soil (GroundPatches).
-var patches: Dictionary = {}
 var _kinds: Dictionary = {}
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, Shape3D] = {}
@@ -81,17 +79,6 @@ func _transform_of(item: Dictionary, height_at: Callable) -> Transform3D:
 ## An object with its own size (a ploughed field): one mesh built for it alone.
 func _add_sized(item: Dictionary, height_at: Callable) -> void:
 	var info: Dictionary = _kinds[item["k"]]
-	if info.has("soil"):
-		var rows := FieldRows.new()
-		rows.name = "%s_%s" % [item["k"], item["zone"]]
-		var wide := _vector(item["size"])
-		var at := _transform_of(item, height_at)
-		rows.build(
-			Vector2(wide.x, wide.z), at, height_at, info["soil"], patches, float(info["visible_to"])
-		)
-		add_child(rows)
-		_placed[item["k"]] = placed(item["k"]) + 1
-		return
 	var instance := MeshInstance3D.new()
 	instance.name = "%s_%s" % [item["k"], item["zone"]]
 	instance.mesh = HollowPlainsShapes.build(String(info["shape"]), _vector(item["size"]))
@@ -101,6 +88,15 @@ func _add_sized(item: Dictionary, height_at: Callable) -> void:
 	_placed[item["k"]] = placed(item["k"]) + 1
 
 
+## Every building placed; each keeps the door entries of its catalogue kind in meta "doors".
+func buildings() -> Array[KitBuilding]:
+	var found: Array[KitBuilding] = []
+	for child in get_children():
+		if child is KitBuilding:
+			found.append(child)
+	return found
+
+
 ## A building of the kit: a node of its own, with its levels of detail, doors and sails.
 func _add_building(item: Dictionary, height_at: Callable) -> void:
 	var kind := String(item["k"])
@@ -108,6 +104,7 @@ func _add_building(item: Dictionary, height_at: Callable) -> void:
 	building.name = "%s_%d" % [kind, placed(kind)]
 	building.transform = _transform_of(item, height_at)
 	building.setup(_kinds[kind], item, LAYER_WORLD)
+	building.set_meta(&"doors", _kinds[kind].get("doors", []))
 	add_child(building)
 	_placed[kind] = placed(kind) + 1
 
@@ -238,6 +235,8 @@ func _mesh_of(kind: String) -> Mesh:
 		_meshes[kind] = KitLibrary.mesh(String(info["kit"]), 0)
 		return _meshes[kind]
 	var mesh := LandDressing.mesh_from_scene(String(info.get("model", "")))
+	if mesh != null and info.get("dressed", false):
+		mesh = KitLibrary.dressed(mesh)
 	if mesh == null and String(info["shape"]) != "":
 		mesh = HollowPlainsShapes.build(String(info["shape"]), _vector(info["size"]))
 	if mesh == null:

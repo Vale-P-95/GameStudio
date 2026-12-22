@@ -164,4 +164,4 @@ func test_grass_next_to_a_wall_is_not_stretched() -> void:
 	var ring: GrassRing = auto_free(GrassRing.new())
 	ring._height_source = func(x: float, _z: float) -> float: return 3.0 if x > 0.3 else 0.0
 	var patch := ring._lay(0.0, 0.0, 0.0, 1.0, Vector3.ZERO)
-	assert_float(patch.basis.x.y).is_less_equal(GrassRing.MAX_SLOPE)
+	assert_float(patch.basis.x.y).is_equal_approx(GrassRing.MAX_SLOPE, 0.001)

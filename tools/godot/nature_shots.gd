@@ -93,7 +93,9 @@ func _soften_ground_filter() -> void:
 
 func _hide_helpers() -> void:
 	for marker in get_tree().get_nodes_in_group("poi"):
-		(marker.get_node("Pillar") as Node3D).hide()
+		var pillar := marker.get_node_or_null("Pillar") as Node3D
+		if pillar != null:
+			pillar.hide()
 	for box in get_tree().get_nodes_in_group("creature_placeholder"):
 		(box as Node3D).hide()
 	for ring in _world.find_children("ArenaRing*", "MeshInstance3D", true, false):

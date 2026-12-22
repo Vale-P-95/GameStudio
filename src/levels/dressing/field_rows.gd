@@ -61,7 +61,7 @@ func ridge_at(x: float, z: float) -> Vector2:
 	var edge := _edge(x, z)
 	var border := smoothstep(SHORE * 0.5, BORDER, edge)
 	var wander := _clods.get_noise_2d(x * 0.06, z * 0.02) * 0.22
-	var wave := absf(sin((z + wander) / ROW * PI))
+	var wave := absf(sin((z - _bend(x) + wander) / ROW * PI))
 	var share := pow(wave, 0.8)
 	var clod := _clods.get_noise_2d(x * 1.6, z * 1.6) * 0.075
 	var ridge := (RIDGE * share + clod * (0.4 + share)) * border
@@ -71,8 +71,17 @@ func ridge_at(x: float, z: float) -> Vector2:
 
 ## Distance from the ragged border of the field (m), 0 at the border.
 func _edge(x: float, z: float) -> float:
-	var edge := minf(_size.x * 0.5 - absf(x), _size.y * 0.5 - absf(z))
-	return edge - (_clods.get_noise_2d(x * 0.55, z * 0.55) * 0.5 + 0.5) * 1.3
+	return _inside(x, z) - (_clods.get_noise_2d(x * 0.55, z * 0.55) * 0.5 + 0.5) * 1.3
+
+
+## Distance from the drawn outline of the field (m), positive inside. A rectangle here.
+func _inside(x: float, z: float) -> float:
+	return minf(_size.x * 0.5 - absf(x), _size.y * 0.5 - absf(z))
+
+
+## How far a ridge leaves the straight line at `x` (m).
+func _bend(_x: float) -> float:
+	return 0.0
 
 
 func _add_strip(box: Rect2, grid: Vector2, paint: ShaderMaterial, near: float, far: float) -> void:

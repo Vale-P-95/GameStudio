@@ -1,7 +1,8 @@
 {
   "source": "design/art/art-direction.md (Hollow Plains: paglia #D8B35A, siena secca #B5683A) e concept hollow-plains-emptied-village-concept.jpg (verde, viola freddo, tavolati). Numeri di ambientazione, non di gioco",
   "seed": 606,
-  "patches": {"metres": 70, "strength": 1.0, "saturation": 0.85, "zone_strength": 0.32, "bare": 0.9, "bare_color": "#A08A6E", "gold": [1.06, 1.0, 0.90], "olive": [0.93, 0.95, 0.80], "sienna": [1.02, 0.92, 0.82]},
+  "field_soil": {"crest": "#96694A", "furrow": "#4E3730", "straw": "#CFA868"},
+ "patches": {"metres": 70, "strength": 1.0, "saturation": 0.85, "zone_strength": 0.32, "bare": 0.9, "bare_color": "#A08A6E", "gold": [1.06, 1.0, 0.90], "olive": [0.93, 0.95, 0.80], "sienna": [1.02, 0.92, 0.82]},
   "ground": {"meadow_color": "#DDB56E", "meadow_from_to": [45, 120], "meadow_strength": 0.75, "blend_sharpness": 0.6, "relief": 1.0, "wall": ["#D2AC80", "#B08464", "#7C5A50"]},
   "grass_rings": [
     {"litter": true, "seed": 77, "cell": 5, "reach": 4, "per_cell": 30, "scale": [0.8, 1.8], "kinds": ["pebbles", "pebbles", "stones", "twigs", "straw", "straw", "leaves"], "fade_out": [15, 21], "colours": {"stone": "#94867A", "wood": "#7A5C48", "straw": "#E0BC78", "leaf": "#B87840"}},

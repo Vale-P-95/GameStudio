@@ -27,15 +27,16 @@ const DIRT_TINT := Color(1.38, 1.32, 1.26)
 const STONE_TINT := Color(0.94, 0.92, 0.9)
 const STONE_UV_SCALE := 0.16
 ## Painted ground above this blend (0-1) carries no grass.
+const GRASS_PAINT_LIMIT := 0.6
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
 const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
-const GRASS_PAINT_LIMIT := 0.6
 
 var objects: ObjectPlacer
 var grass: Array[GrassRing] = []
 var zones: LandZones
 var cliffs: CliffDressing
+var visits: InteriorVisits
 var _wear := FastNoiseLite.new()
 
 
@@ -173,13 +174,27 @@ func _build_paths() -> void:
 	_paint_ground()
 
 
+## With the player come the doors of the houses that have furnished rooms.
+func _spawn_player() -> void:
+	super._spawn_player()
+	visits = InteriorVisits.new()
+	visits.name = "InteriorVisits"
+	var outdoors: Array[Node3D] = [sun, objects, dressing]
+	if grass != null:
+		outdoors.append(grass)
+	visits.setup(player, get_node("WorldEnvironment") as WorldEnvironment, outdoors)
+	add_child(visits)
+	for building in objects.buildings():
+		visits.add_building(building, building.get_meta(&"doors"))
+
+
 func _build_level_content() -> void:
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
-	objects.patches = LandDressing.load_rules(dressing_path).get("patches", {})
 	objects.build(layout.data["objects"], ObjectPlacer.load_kinds(OBJECTS_PATH), height_at)
-	_build_creature_boxes()
+	if show_poi_labels:
+		_build_creature_boxes()
 
 
 ## Paints the control map of the terrain: stream first, then village squares and fields, and
@@ -238,20 +253,21 @@ func _paint_area(points: Array, layer: int) -> void:
 
 
 func _paint_field(field: Dictionary) -> void:
-	var center := Vector2(float(field["c"][0]), float(field["c"][1]))
-	var half := Vector2(float(field["size"][0]), float(field["size"][1])) * 0.5
-	var turn := deg_to_rad(float(field["yaw"]))
-	var reach := int(half.length()) + 2
-	for dx in range(-reach, reach + 1):
-		for dz in range(-reach, reach + 1):
-			var local := Vector2(dx, dz).rotated(turn).abs() - half
-			var away := maxf(local.x, local.y)
-			away += _wear.get_noise_2d(center.x + dx, center.y + dz) * 0.8
+	var rules := LandDressing.load_rules(dressing_path)
+	var ploughed := PloughedField.new()
+	ploughed.setup(field, height_at, rules.get("field_soil", {}), rules.get("patches", {}))
+	add_child(ploughed)
+	var x := int(field["c"][0])
+	var z := int(field["c"][1])
+	var reach := int(Vector2(float(field["size"][0]), float(field["size"][1])).length() * 0.5) + 2
+	for dx in range(x - reach, x + reach + 1):
+		for dz in range(z - reach, z + reach + 1):
+			var away := ploughed.edge_distance(dx, dz) + _wear.get_noise_2d(dx, dz) * 0.8
 			if away >= -FIELD_GRASS:
 				continue
 			# Trodden earth along the border: the grass grows into it and hides the edge.
 			var layer := LAYER_DIRT if away > -FIELD_MARGIN else LAYER_PLOUGHED
-			_paint_point(center + Vector2(dx, dz), layer, clampf(-away - FIELD_GRASS, 0.0, 1.0))
+			_paint_point(Vector2(dx, dz), layer, clampf(-away - FIELD_GRASS, 0.0, 1.0))
 
 
 ## Blends `layer` over the straw at one ground vertex; the strongest paint wins.
