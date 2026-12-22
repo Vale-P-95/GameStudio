@@ -272,6 +272,29 @@ Richiesta di Valerio. Lista breve, la migliore in testa. Parte dai punti forti c
 
 **Fonti e limiti.** Verificate (lette oggi): windowscentral.com (recensioni di Monster Hunter Wilds: finale breve, difficoltà ridotta, storia debole, prestazioni), gamesradar.com (Dragon's Dogma 2: varietà dei nemici), opencritic.com (scene di Wilds), gamedeveloper.com (riassunto, pausa, diario). Sono articoli di stampa che riportano le lamentele, non un conteggio delle recensioni. Rischio di somiglianza basso per tutte.
 
+### Tredicesima tornata: generi vicini, poche idee forti (22/12/2026)
+
+Richiesta di Valerio. Generi guardati: investigazione, esplorazione, fotografia di creature, registri di viaggio. Lavoro: piccolo, medio o grande (relativo, non in giorni). Tutte **proposte**.
+
+**Idee nostre** (non le ho viste in altri giochi tra quelli controllati; non è una ricerca di priorità)
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-146 | La riga che scegli di non scrivere | Pilastro "la pagina è il gioco" | Per le creature ambigue si può lasciare in bianco l'ultima riga (il punto debole): la creatura rientra fidandosi e dona un Passage diverso, la pagina resta segnata "taciuta". Lavoro medio (dati, interfaccia, esiti); crediti 0 | Meccaniche, Narrativa | Alta | proposta |
+| I-147 | Il villaggio legge ciò che scrivi e si comporta di conseguenza | I-13 (accettata), pilastro "la pagina è il gioco" | Se la pagina dice "teme il fumo", i paesani accendono bracieri; se è incompleta, si chiudono in casa. Lavoro medio-grande (oggetti e battute per riga); crediti: da stimare, riusa prop esistenti | Level design, Narrativa | Alta | proposta |
+| I-148 | Una deduzione sbagliata resta sul libro, barrata | Pilastro "conoscere prima di cacciare" | L'errore si scopre in campo (la creatura non reagisce), la riga viene barrata a penna e resta leggibile. Nessuna punizione numerica. Lavoro piccolo; crediti 0 | Meccaniche, UI | Media | proposta |
+
+**Prese da altri giochi** (si prende il principio)
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-149 | L'illustrazione della pagina la inquadri tu | Season: A Letter to the Future (foto nel diario, GameSpot), Beasts of Maravilla Island (fotografia di creature, Wikipedia) | Dal taccuino si apre un riquadro: quello che inquadri diventa, in stile schizzo, l'illustrazione della pagina e finisce nel libro esportato (I-144). Si affianca allo schizzo automatico (I-27). Lavoro medio; crediti 0 | UI, Arte | Alta | proposta |
+| I-150 | Frasi da completare con le parole raccolte, solo per le Warden | The Case of the Golden Idol (Game Developer) | Le parole vengono da appunti e paesani; il libro dice solo "al massimo due posti sbagliati". È una forma di I-32 (conferma a blocchi), da scegliere al suo posto e non insieme. Lavoro medio; crediti 0 | Meccaniche, UI | Media | proposta |
+| I-151 | Il verso si annota e si riascolta | Season (registratore di suoni, GameSpot) | La pagina della creatura ha il suo verso, sbloccato sentendolo; serve a riconoscerla prima di vederla (nebbia, buio). Riusa i versi già scelti. Lavoro piccolo; crediti 0 | Audio, UI | Media | proposta |
+| I-152 | Sigilli che metti tu sulla mappa | Animal Well (timbri sulla mappa, PC Gamer) | Pochi sigilli disegnati (luogo chiuso, verso sentito, riga da trovare) sulla mappa a pagine (I-15). Lavoro piccolo; crediti 0 (icone disegnate a codice) | UI | Media | proposta |
+
+**Fonti e limiti.** Lette oggi: Wikipedia (Beasts of Maravilla Island), Game Developer (Golden Idol: parole in spazi vuoti e avviso "due o meno errori"), GameSpot (Season), PC Gamer (timbri di Animal Well). Rischio di somiglianza basso, medio per I-150: il formato a pergamena con spazi è riconoscibile, quindi va fatto come pagina del libro con poche righe.
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |
