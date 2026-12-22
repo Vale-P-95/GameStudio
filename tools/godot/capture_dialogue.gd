@@ -25,11 +25,13 @@ func _ready() -> void:
 	add_child(picture)
 	var source := FileAccess.get_file_as_string(SCRIPT_PATH)
 	var resource := DialogueManager.create_resource_from_text(source)
+	var lang := args[1] if args.size() > 1 else "en"
+	TranslationServer.set_locale(lang)
 	for scale: float in [1.0, 1.5]:
 		var states: Array = [{"Slice": SliceStub.new()}]
 		var balloon := DialogueBalloon.open(self, resource, "s1_landing", states, scale)
 		# Third line, then the line with the two answers.
-		for stop: Array in [[2, "line"], [6, "answers"]]:
+		for stop: Array in [[1, "wren"], [2, "line"], [6, "answers"]]:
 			while balloon.get_meta(&"at", 0) < stop[0]:
 				await _finish_typing(balloon)
 				balloon.advance()
