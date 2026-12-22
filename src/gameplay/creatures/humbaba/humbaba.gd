@@ -57,6 +57,10 @@ const ROOT_GRASP := &"h_root_grasp"
 @export_group("Splendours")
 ## Share of max Resolve lost when the splendour of the fire breaks.
 @export var splendour_share: float = 0.03
+## Glow of the ring of the current fire, the one that can be broken.
+@export var burning_glow: float = 3.5
+## Glow of the rings that wait their turn.
+@export var resting_glow: float = 1.0
 
 @export_group("Area moves")
 @export var grasp_radius: float = 2.5
@@ -308,17 +312,32 @@ func _watch_ring(delta: float) -> void:
 			resolve.apply_offense(maxf(lost, 0.0) * ring_refund)
 
 
+## Ring of light of a fire, inside the model. The fires go out from the ground
+## up: the first one burns in the lowest ring, the closest to Wren.
+func _splendour_ring(fire: int) -> MeshInstance3D:
+	return visual.find_child("Splendor_%d" % (8 - fire), true, false) as MeshInstance3D
+
+
 func _show_splendour() -> void:
 	var holder := visual.get_node_or_null("Splendours")
 	if holder == null:
 		return
-	for i in holder.get_child_count():
-		(holder.get_child(i) as Node3D).visible = i >= phase - 1
+	for fire in range(1, holder.get_child_count() + 1):
+		var ring := _splendour_ring(fire)
+		if ring == null:
+			continue
+		ring.visible = fire >= phase
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var glow := ring.get_active_material(0).duplicate() as BaseMaterial3D
+		glow.emission_energy_multiplier = burning_glow if fire == phase else resting_glow
+		ring.set_surface_override_material(0, glow)
 	if splendour != null:
 		splendour.hp = splendour.max_hp
 		splendour.hide_on_break.clear()
 		var current := holder.get_child(clampi(phase - 1, 0, holder.get_child_count() - 1))
-		splendour.hide_on_break.append(current)
+		var burning := _splendour_ring(phase)
+		if burning != null:
+			splendour.hide_on_break.append(burning)
 		if _splendour_box != null:
 			_splendour_box.position = (current as Node3D).position
 

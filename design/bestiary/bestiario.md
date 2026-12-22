@@ -248,6 +248,10 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Kappa, primo piano del volto](../../assets/art/concept/creatures/kappa/kappa_primo_piano_volto_34_stile_c.jpg)
 
+![Kappa in movimento: passo, corsa, presa, spinta, giro sul guscio, grido e inchino (motore del gioco)](../../assets/art/concept/creatures/kappa/kappa_animazioni.jpg)
+
+![Il piatto del kappa: pieno, a metà dopo il colpo pesante, vuoto dopo l'inchino (motore del gioco)](../../assets/art/concept/creatures/kappa/kappa_piatto_acqua.jpg)
+
 ### Kelpie
 
 *Acque · ostile · grande*
@@ -703,6 +707,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ![Ḫumbaba, modello 3D in stile C con i sette splendori (vista 3/4)](../../assets/art/concept/creatures/humbaba/humbaba_stile_c_34.jpg)
 
 ![Ḫumbaba, primo piano del volto](../../assets/art/concept/creatures/humbaba/humbaba_primo_piano_volto_34_stile_c.jpg)
+
+![Ḫumbaba in movimento: passo, pugno, rovescio, pestone, voce della piena, ruggito e resa (motore del gioco)](../../assets/art/concept/creatures/humbaba/humbaba_animazioni.jpg)
 
 ### Kalanoro
 

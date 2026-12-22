@@ -3,7 +3,8 @@
  "atmosphere": {
   "source": "decisione del 21/12/2026 (acqua, cielo e nuvole): shader dipinti, sonda riflessi sul villaggio, nebbia a carte sul lago",
   "reflection_probes": [{"at": [-190, 6, 70], "extents": [90, 22, 90]}],
-  "mist": {"count": 40, "size": [34, 7], "color": "#C9D4CF", "opacity": 0.45, "seed": 7}
+  "mist": {"count": 40, "size": [34, 7], "color": "#C9D4CF", "opacity": 0.45, "seed": 7},
+  "leaves": {"amount": 34, "colors": ["#A8A84A", "#C49A3C", "#7C8F45"]}
  },
  "day_cycle": {
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte con alba e tramonto (D-056). Ore dei preset della bibbia visiva; il tempo atmosferico (overcast, tarantasio) ferma l'orologio",
