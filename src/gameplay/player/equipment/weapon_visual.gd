@@ -13,6 +13,9 @@ const BINDING_SOCKET := &"BindingSocket"
 const GRAFT_SOCKET_PREFIX := "GraftSocket"
 ## Group of every node built here, so callers can find and clear them.
 const GROUP := &"weapon_visual"
+## Hero models grow along +Y (scripts/prepare_hero_weapon.py); weapons point
+## their head along -Z, like the parts.
+const HERO_BASIS := Basis(Vector3.RIGHT, -PI / 2.0)
 
 
 ## Returns a new Node3D named after the weapon. Empty if no part has a model.
@@ -23,6 +26,8 @@ static func build(weapon: Weapon) -> Node3D:
 	if weapon.shows_hero():
 		var hero := weapon.hero_scene.instantiate() as Node3D
 		hero.name = "Hero"
+		var roll := Basis(Vector3.UP, deg_to_rad(weapon.hero_roll_degrees))
+		hero.transform.basis = HERO_BASIS * roll * hero.transform.basis
 		root.add_child(hero)
 		return root
 	if weapon.haft == null or weapon.haft.visual == null:

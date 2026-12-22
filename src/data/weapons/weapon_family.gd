@@ -26,3 +26,8 @@ extends Resource
 @export var page_strike_move: AttackData
 ## Base stamina per swing before the haft's weight.
 @export var base_stamina_cost: float = 10.0
+## Start and end of the swing trail, in metres from the grip. A weapon can
+## override it.
+@export var trail_span := Vector2(0.6, 1.8)
+## How far from the back a stowed weapon of this family rides, in metres.
+@export var stow_lift: float = 0.0
