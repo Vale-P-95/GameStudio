@@ -19,7 +19,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_bridge_pier",
@@ -29,7 +30,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_bridge_span",
@@ -39,7 +41,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_bridge_span",
@@ -49,7 +52,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_bridge_pier",
@@ -59,7 +63,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_bridge_span",
@@ -69,7 +74,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_600",
@@ -79,7 +85,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -89,7 +96,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_600",
@@ -99,7 +107,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -109,7 +118,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_600",
@@ -119,7 +129,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -129,7 +140,8 @@
    "yaw": -172.41,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_600",
@@ -139,7 +151,8 @@
    "yaw": 7.59,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -149,7 +162,8 @@
    "yaw": 7.59,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_600",
@@ -159,7 +173,8 @@
    "yaw": 7.59,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -169,7 +184,8 @@
    "yaw": 7.59,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_600",
@@ -179,7 +195,8 @@
    "yaw": 7.59,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -189,7 +206,8 @@
    "yaw": 7.59,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_stairs_stone",
@@ -199,7 +217,8 @@
    "yaw": -165.96,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.1
+   "lift": 0.1,
+   "doors": []
   },
   {
    "piece": "marsh_stairs_stone",
@@ -209,7 +228,8 @@
    "yaw": -165.96,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.1
+   "lift": 0.1,
+   "doors": []
   },
   {
    "piece": "marsh_stairs_stone",
@@ -219,7 +239,8 @@
    "yaw": -165.96,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.1
+   "lift": 0.1,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -229,7 +250,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -239,7 +261,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -249,7 +272,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": false,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -259,7 +283,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -269,7 +294,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -279,7 +305,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": false,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -289,7 +316,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -299,7 +327,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -309,7 +338,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -319,7 +349,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": false,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -329,7 +360,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_retain_250",
@@ -339,7 +371,8 @@
    "yaw": 90.0,
    "sy": 1.14,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_stairs_wood",
@@ -349,7 +382,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_stairs_wood",
@@ -359,7 +393,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_walkway_high",
@@ -369,7 +404,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_walkway_high",
@@ -379,7 +415,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_walkway_high",
@@ -389,7 +426,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_walkway_high",
@@ -399,7 +437,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_walkway_high",
@@ -409,7 +448,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_walkway_high",
@@ -419,7 +459,8 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
   },
   {
    "piece": "marsh_stairs_wood",
@@ -429,7 +470,631 @@
    "yaw": 90.0,
    "sy": 1.0,
    "solid": true,
-   "lift": 0.0
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -180.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -176.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -172.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -168.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -164.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -160.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4_b",
+   "x": -156.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -152.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -148.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -144.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -140.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -136.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_end",
+   "x": -132.0,
+   "y": 0.47,
+   "z": 72.0,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -158.0,
+   "y": 0.47,
+   "z": 68.7,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -158.0,
+   "y": 0.47,
+   "z": 64.7,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -143.0,
+   "y": 0.47,
+   "z": 68.7,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -143.0,
+   "y": 0.47,
+   "z": 75.3,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -158.0,
+   "y": 0.47,
+   "z": 75.3,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -168.0,
+   "y": 0.47,
+   "z": 69.4,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -164.0,
+   "y": 0.47,
+   "z": 69.4,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -168.0,
+   "y": 0.47,
+   "z": 74.6,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -164.0,
+   "y": 0.47,
+   "z": 74.6,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -151.0,
+   "y": 0.47,
+   "z": 74.6,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -129.59,
+   "y": 0.47,
+   "z": 74.41,
+   "yaw": 45.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -126.76,
+   "y": 0.47,
+   "z": 77.24,
+   "yaw": 45.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_pier_4",
+   "x": -123.93,
+   "y": 0.47,
+   "z": 80.07,
+   "yaw": 45.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_house_two",
+   "x": -158.0,
+   "y": 0.47,
+   "z": 59,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": [
+    {
+     "file": "marsh_house_two_door.glb",
+     "x": -1.66,
+     "y": 1.2,
+     "z": 1.835,
+     "yaw": 0.0
+    },
+    {
+     "file": "marsh_house_two_door2.glb",
+     "x": -0.43,
+     "y": 3.6,
+     "z": 1.955,
+     "yaw": 0.0
+    }
+   ]
+  },
+  {
+   "piece": "marsh_boat_house",
+   "x": -143.0,
+   "y": 0.47,
+   "z": 64,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": [
+    {
+     "file": "marsh_boat_house_door.glb",
+     "x": 0.71,
+     "y": 1.95,
+     "z": 0.325,
+     "yaw": 0.0
+    }
+   ]
+  },
+  {
+   "piece": "marsh_smokehouse",
+   "x": -143.0,
+   "y": 0.47,
+   "z": 82,
+   "yaw": 180.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": [
+    {
+     "file": "marsh_smokehouse_door.glb",
+     "x": -0.81,
+     "y": 1.2,
+     "z": 2.035,
+     "yaw": 0.0
+    },
+    {
+     "file": "marsh_smokehouse_door2.glb",
+     "x": 0.19,
+     "y": 4.1,
+     "z": 2.445,
+     "yaw": 0.0
+    }
+   ]
+  },
+  {
+   "piece": "marsh_house_small",
+   "x": -158.0,
+   "y": 0.47,
+   "z": 82,
+   "yaw": 180.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": [
+    {
+     "file": "marsh_house_small_door.glb",
+     "x": 0.24,
+     "y": 3.0,
+     "z": 1.685,
+     "yaw": 0.0
+    }
+   ]
+  },
+  {
+   "piece": "marsh_house_gable",
+   "x": -123.0,
+   "y": 0.47,
+   "z": 62,
+   "yaw": -55.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": [
+    {
+     "file": "marsh_house_gable_door.glb",
+     "x": 0.14,
+     "y": 3.0,
+     "z": 2.085,
+     "yaw": 0.0
+    }
+   ]
+  },
+  {
+   "piece": "marsh_watchtower",
+   "x": -120.0,
+   "y": 0.17,
+   "z": 84.0,
+   "yaw": -135.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": [
+    {
+     "file": "marsh_watchtower_door.glb",
+     "x": 2.818,
+     "y": 9.3,
+     "z": 0.4,
+     "yaw": 90.0
+    }
+   ]
+  },
+  {
+   "piece": "marsh_catwalk_6",
+   "x": -151.4,
+   "y": 0.47,
+   "z": 60.5,
+   "yaw": 90.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_net_rack",
+   "x": -166.0,
+   "y": 1.07,
+   "z": 68.6,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_fish_traps",
+   "x": -170.0,
+   "y": 1.07,
+   "z": 74.9,
+   "yaw": 20.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_fish_rack",
+   "x": -165.0,
+   "y": 1.07,
+   "z": 75.1,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_laundry",
+   "x": -151.0,
+   "y": 1.07,
+   "z": 75.4,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_boat",
+   "x": -166.0,
+   "y": 0.02,
+   "z": 63.0,
+   "yaw": 75.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_boat",
+   "x": -152.5,
+   "y": 0.02,
+   "z": 78.5,
+   "yaw": 10.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_boat",
+   "x": -135.0,
+   "y": 0.02,
+   "z": 77.0,
+   "yaw": 100.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_boat",
+   "x": -165.0,
+   "y": 0.02,
+   "z": 79.0,
+   "yaw": 110.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed",
+   "x": -168.0,
+   "y": 0.0,
+   "z": 60.0,
+   "yaw": 0.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed",
+   "x": -168.0,
+   "y": 0.0,
+   "z": 86.0,
+   "yaw": 47.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed_b",
+   "x": -150.0,
+   "y": 0.0,
+   "z": 51.0,
+   "yaw": 94.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed",
+   "x": -131.0,
+   "y": 0.0,
+   "z": 52.0,
+   "yaw": 141.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed",
+   "x": -111.0,
+   "y": 0.0,
+   "z": 72.0,
+   "yaw": 8.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed_b",
+   "x": -134.0,
+   "y": 0.0,
+   "z": 91.0,
+   "yaw": 55.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed",
+   "x": -163.0,
+   "y": 0.0,
+   "z": 91.0,
+   "yaw": 102.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed",
+   "x": -108.0,
+   "y": 0.0,
+   "z": 92.0,
+   "yaw": 149.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed_b",
+   "x": -165.0,
+   "y": 0.0,
+   "z": 54.0,
+   "yaw": 16.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_reed_bed",
+   "x": -116.0,
+   "y": 0.0,
+   "z": 55.0,
+   "yaw": 63.0,
+   "sy": 1.0,
+   "solid": false,
+   "lift": 0.0,
+   "doors": []
   }
  ]
 }

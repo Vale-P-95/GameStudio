@@ -470,7 +470,9 @@ Nodi POI: `Marker3D` con nome = ID (`S04a`), gruppo `poi`, metadati `quests`, `d
 | Discesa al villaggio | gradinata in tre rampe di pietra (2 m ciascuna) | da +8 a +1 m circa |
 | The Landing | terrazza con muro di sostegno, passerella alta, due scale di legno a ovest e una scala di discesa a est | terrazza +3 m sul villaggio |
 
-- Le quote si cambiano in `gen_layout.py` (`add_levels`, `level_pieces`); i pezzi e le collisioni sono in `stillmere_levels.json`, montati da `src/levels/stillmere/stillmere_levels.gd`.
+- Villaggio sull'acqua (concept `05-stillmere-palafitte`): a est del molo, pontile principale con rami, sei case su palafitte, torre di vedetta percorribile, barche e canneti, con i moduli `marsh_*` (porte comprese). I pontili sono a 1,075 m, la quota delle tavole del molo.
+- Il molo di The Landing (`stillmere_landing.json`) si ferma dove comincia il pontile nuovo (4 moduli invece di 13).
+- Le quote si cambiano in `gen_layout.py` (`add_levels`, `level_pieces`, `stilt_village`); i pezzi e le collisioni sono in `stillmere_levels.json`, montati da `src/levels/stillmere/stillmere_levels.gd`.
 - Le scale si salgono sulla rampa di collisione continua: il personaggio non ha uno scalino automatico.
 - Prova di camminata: `tools/godot/stillmere_levels_walk.tscn`. Schermate: `tools/godot/stillmere_levels_shots.tscn`.
 - Non ancora fatto: santuario su più piani, navigazione delle creature sui dislivelli (fase 2 del piano).
