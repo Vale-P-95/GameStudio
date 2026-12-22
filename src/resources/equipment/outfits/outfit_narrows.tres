@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Outfit" format=3]
+
+[ext_resource type="Script" path="res://src/data/equipment/outfit.gd" id="1_outfit"]
+[ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="2_acc"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/outfits/wren_outfit_narrows.glb" id="3_body"]
+
+[resource]
+script = ExtResource("1_outfit")
+id = &"narrows"
+display_name = "Narrows deck vest"
+description = "A sea-teal oilskin vest over rolled linen, a coral sash and a rope belt for the bright strait."
+accessories = Array[ExtResource("2_acc")]([])
+body_scene = ExtResource("3_body")

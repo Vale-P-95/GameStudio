@@ -79,7 +79,7 @@ blender -b --factory-startup --python scripts/build_weapon_parts.py -- parts
 
 ## Armi intere dai concept (`hero/`, 21/12/2026)
 
-Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle creature (riferimento pulito, Hunyuan 3D v3, `tools/creature_pipeline` con texture 4K). `scripts/prepare_hero_weapon.py -- <in.glb> <out.glb> --length L --grip G` mette l'impugnatura all'origine e la testa su +Y. Se un'arma ha `hero_scene`, `WeaponVisual` usa il modello intero al posto dei tre pezzi e lo gira di 90°, così la testa guarda -Z come i pezzi (E-26). `hero_roll_degrees` lo ruota sul proprio asse se il filo sta dal lato sbagliato rispetto al colpo; `trail_span` dice dove inizia e finisce la scia.
+Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle creature (riferimento pulito, Hunyuan 3D v3, `tools/creature_pipeline` con texture 4K). `scripts/prepare_hero_weapon.py -- <in.glb> <out.glb> --length L --grip G` mette l'impugnatura all'origine e la testa su +Y. Se un'arma ha `hero_scene`, `WeaponVisual` usa il modello intero al posto dei tre pezzi e lo gira di 90°, così la testa guarda -Z come i pezzi (E-27). `hero_roll_degrees` lo ruota sul proprio asse se il filo sta dal lato sbagliato rispetto al colpo; `trail_span` dice dove inizia e finisce la scia.
 
 | File | Lunghezza | Impugnatura (frazione dal fondo) | In uso |
 | --- | --- | --- | --- |

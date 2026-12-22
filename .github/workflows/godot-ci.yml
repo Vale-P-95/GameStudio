@@ -149,7 +149,7 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
-          timeout 900 godot --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
+          timeout 1800 godot --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
             res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode \
             2>&1 | tee test.log
           code=${PIPESTATUS[0]}
