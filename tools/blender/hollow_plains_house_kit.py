@@ -17,7 +17,7 @@ TERRA = rect(3072, 3072, 512, 512); WICK = rect(3584, 3072, 512, 512); IRON = re
 DARK = rect(2560, 3584, 512, 512); BLADES = [rect(3072+k*128, 3584, 128, 512) for k in range(4)]; GLASS = rect(3584, 3584, 512, 512)
 INK = (.30, .20, .15)
 class LodCfg:
-    def __init__(s, lod): s.lod = lod; s.stone_n = (12, 8, 6)[lod]; s.log_n = (9, 6, 4)[lod]; s.blade = (1., .38, .12)[lod]; s.seg = (6, 3, 1)[lod]
+    def __init__(s, lod): s.lod = lod; s.stone_n = (10, 6, 4)[lod]; s.log_n = (8, 5, 3)[lod]; s.blade = (.8, .2, .06)[lod]; s.seg = (6, 2, 1)[lod]
 C = LodCfg(0)
 def lerp(a, b, t): return a + (b-a)*t
 def uv(r, u, v): return (r[0]+r[2]*min(max(u, 0), 1), r[1]+r[3]*min(max(v, 0), 1))
@@ -47,14 +47,14 @@ def n3(p, sc, seed=0): return noise.noise(Vector(p)*sc + Vector((seed*7.3, seed*
 def stone(mb, R, x0, z0, w, h, d=.12, y=0, gap=.003, warp=None):
     """Pietra a cuscino sul piano XZ che sporge verso -Y; anello esterno color inchiostro = linea del concept."""
     n = C.stone_n; cx, cz = x0+w/2, z0+h/2; a, b = w/2-gap, h/2-gap; sq = R.uniform(3.6, 9); ph = R.uniform(0, 1)
-    jit = [R.uniform(.93, 1.03) for _ in range(n)]; tw = R.uniform(-.05, .05); r = R.choice(STONES); fu, fv = R.random() < .5, R.random() < .5
+    jit = [R.uniform(.93, 1.03) for _ in range(12)]; tw = R.uniform(-.05, .05); r = R.choice(STONES); fu, fv = R.random() < .5, R.random() < .5
     tint = R.uniform(.80, 1.0); warm = R.uniform(-.05, .05); base = (tint*(1+warm), tint, tint*(1-warm))
     out = []
     for i in range(n):
         t = 2*math.pi*(i+ph)/n; ct, st = math.cos(t), math.sin(t); k = (abs(ct)**sq+abs(st)**sq)**(-1/sq)*jit[i]
         out.append((a*k*ct, b*k*st))
     tx, tz = R.uniform(-.16, .16), R.uniform(-.16, .08); dd = d*R.uniform(.75, 1.2)
-    prof = {0: [(1.02, 0, .15), (1.0, .55, .55), (.91, .90, 1), (.60, 1.0, 1)], 1: [(1.02, 0, .25), (1.0, .6, .9), (.68, 1, 1)], 2: [(1.04, 0, .35), (.86, 1, 1)]}[C.lod]
+    prof = {0: [(1.02, 0, .15), (.99, .62, .62), (.84, .97, 1)], 1: [(1.02, 0, .25), (.90, .88, 1)], 2: [(1.04, 0, .35), (.86, 1, 1)]}[C.lod]
     vs, cs, us = [], [], []
     for s_, q, sh in prof:
         for (px, pz) in out:
@@ -91,7 +91,7 @@ def log(mb, R, p0, p1, r0, r1=None, wob=.10, seg=None, ends=(1, 1), flat=1.):
     """Tronco sbozzato: sezione irregolare, asse ondulato, teste con anelli."""
     p0, p1 = Vector(p0), Vector(p1); r1 = r1 or r0*R.uniform(.86, 1); ax = (p1-p0); L = ax.length; ax.normalize()
     up = Vector((0, 0, 1)) if abs(ax.z) < .9 else Vector((0, 1, 0)); sx = ax.cross(up).normalized(); sy = sx.cross(ax)
-    n = C.log_n; seg = min(seg or max(2, int(L/.35)), C.seg*2 if C.lod else 99); sec = [R.uniform(1-wob, 1+wob*.6) for _ in range(n)]; sd = R.randint(0, 999)
+    n = C.log_n; seg = min(seg or max(2, int(L/.6)), C.seg*2 if C.lod else 99); sec = [R.uniform(1-wob, 1+wob*.6) for _ in range(9)]; sd = R.randint(0, 999)
     rw = R.choice(WOODS); u0 = R.uniform(0, max(0, 1-L/2.2)); tint = R.uniform(.82, 1.); vs, cs, us, fs = [], [], [], []
     rings = [(0, .86)] + [(max(.03, min(L-.03, L*i/seg)), 1) for i in range(seg+1)] + [(L, .86)] if C.lod == 0 else [(L*i/seg, 1) for i in range(seg+1)]
     for (d, k) in rings:
@@ -113,7 +113,7 @@ def log(mb, R, p0, p1, r0, r1=None, wob=.10, seg=None, ends=(1, 1), flat=1.):
 def plank(mb, R, c, size, rot=None, long=0, bev=.012):
     """Asse smussata: size=(x,y,z), long = asse della fibra."""
     hx = [s/2 for s in size]; bev = min(bev, min(hx)*.6); r = R.choice(WOODS); tint = R.uniform(.80, 1.); u0 = R.uniform(0, max(0, 1-size[long]/2.1))
-    M = Matrix.Translation(Vector(c)) @ (rot or Matrix.Rotation(0, 4, 'Z')); nb = 0 if C.lod == 2 else 1; vs, fs, us, cs = [], [], [], []
+    M = Matrix.Translation(Vector(c)) @ (rot or Matrix.Rotation(0, 4, 'Z')); nb = 0 if C.lod else 1; vs, fs, us, cs = [], [], [], []
     for ax in range(3):
         a, b = [q for q in range(3) if q != ax]; 
         for sg in (-1, 1):
@@ -149,7 +149,7 @@ def plank(mb, R, c, size, rot=None, long=0, bev=.012):
                 for w in (-1, 1): put([fv[(k, (p, q, w))] for k in range(3)])
         mb.add(vs, F, [uv(r, .3, .5)]*len(vs), [tint*.62]*len(vs), smooth=False)
 def lathe(mb, prof, r, c=(0, 0, 0), n=None, wob=0, seed=0, rep=1, tint=1., inner=True):
-    n = n or (20, 10, 6)[C.lod]; prof = prof if C.lod < 2 else prof[::2]+([prof[-1]] if len(prof) % 2 == 0 else []); vs, us, cs = [], [], []; Q = len(prof)
+    n = n or (16, 8, 5)[C.lod]; prof = prof if C.lod < 2 else prof[::2]+([prof[-1]] if len(prof) % 2 == 0 else []); vs, us, cs = [], [], []; Q = len(prof)
     for q, (rr, z, sh) in enumerate(prof):
         for i in range(n+1):
             a = 2*math.pi*(i % n)/n; k = rr*(1+wob*n3((math.cos(a)*2, math.sin(a)*2, z*14), 1.6, seed)); vs.append((c[0]+k*math.cos(a), c[1]+k*math.sin(a), c[2]+z+wob*.15*n3((a, z, 1), 3, seed)))
@@ -159,12 +159,13 @@ def blade(mb, R, p, h, w, lean, az, k, dark=.7, ang=None):
     """Filo d'erba: 3 triangoli, radice scura, normale verso l'alto data in seguito."""
     ang = R.uniform(0, math.pi) if ang is None else ang; sx = Vector((math.cos(ang), math.sin(ang), 0))*w/2; d = Vector((math.cos(az), math.sin(az), 0))*lean*h; p = Vector(p); r = BLADES[k]
     m = p+d*.32+Vector((0, 0, h*.55)); t = p+d+Vector((0, 0, h*(1-.25*lean)))
+    if C.lod: mb.add([p-sx, p+sx, t], [(0, 1, 2)], [uv(r, 0, 0), uv(r, 1, 0), uv(r, .5, 1)], [dark, dark, 1.], mat=1); return
     mb.add([p-sx, p+sx, m+sx*.72, m-sx*.72, t], [(0, 1, 2, 3), (3, 2, 4)], [uv(r, 0, 0), uv(r, 1, 0), uv(r, .9, .55), uv(r, .1, .55), uv(r, .5, 1)], [dark, dark, 1., 1., 1.], mat=1)
 # ---------- moduli
 EAVE, RISE, DEP, OVH, TH = 2.42, 1.25, 4.0, .62, .32     # gronda, salita del tetto, profondita', sporto, spessore muro
 def plaster(mb, R, x0, x1, z0, z1, hole=None, y=-.075):
     """Intonaco a griglia con superficie mossa e bordo inferiore irregolare; hole = (x0,x1,z0,z1) lasciato aperto."""
-    st = (.125, .25, .5)[C.lod]; xs = sorted(set([x0+(x1-x0)*i/round((x1-x0)/st) for i in range(round((x1-x0)/st)+1)]+([hole[0], hole[1]] if hole else []))); zs = sorted(set([z0+(z1-z0)*i/max(1, round((z1-z0)/st)) for i in range(max(1, round((z1-z0)/st))+1)]+([q for q in hole[2:] if z0 < q < z1] if hole else [])))
+    st = (.2, .4, 1.)[C.lod]; xs = sorted(set([x0+(x1-x0)*i/max(1, round((x1-x0)/st)) for i in range(max(1, round((x1-x0)/st))+1)]+([hole[0], hole[1]] if hole else []))); zs = sorted(set([z0+(z1-z0)*i/max(1, round((z1-z0)/st)) for i in range(max(1, round((z1-z0)/st))+1)]+([q for q in hole[2:] if z0 < q < z1] if hole else [])))
     ox = R.uniform(0, .0); vs, us, cs, fs = [], [], [], []; W = len(xs)
     for j, z in enumerate(zs):
         for i, x in enumerate(xs):
@@ -203,7 +204,7 @@ def herbs(mb, R, x, z, y=-.17):
     for i in range((9, 5, 3)[C.lod]):                                                      # gambi sopra il nodo
         a = R.uniform(-.35, .35); log(mb, R, (x, y, z-.02), (x+a*.16, y+R.uniform(-.03, .03), z+.13), .006, seg=1, ends=(0, 0))
     lathe(mb, [(.018, -.03, .5), (.026, 0, .8), (.018, .03, .5)], WOODS[2], (x, y, z-.02), n=(8, 5, 4)[C.lod])
-    for i in range((130, 42, 11)[C.lod]):
+    for i in range((70, 20, 6)[C.lod]):
         t = R.random(); rr = .024+.115*math.sin(min(1, t*1.25)*math.pi*.62); a = R.uniform(0, 2*math.pi); p = Vector((x+rr*math.cos(a), y+rr*.75*math.sin(a), z-.05-.46*t)); L = R.uniform(.07, .13); w = R.uniform(.028, .045)*(1, 1.5, 2.4)[C.lod]
         o_ = Vector((math.cos(a)*.45, math.sin(a)*.4, -1)).normalized(); s_ = o_.cross(Vector((math.sin(a), -math.cos(a), .3))).normalized(); s_ = Vector((-math.sin(a), math.cos(a), 0)); r = BLADES[R.choice((0, 2, 2, 1))]
         mb.add([p, p+o_*L*.5+s_*w/2, p+o_*L, p+o_*L*.5-s_*w/2], [(0, 1, 2, 3)], [uv(r, .5, .05), uv(r, 1, .4), uv(r, .5, .95), uv(r, 0, .4)], [.5, .82, .95, .82], mat=1)
@@ -249,7 +250,7 @@ def roof_z(s, x=0):
     e = 1+OVH/(DEP/2); a = math.sqrt((s*e)**2+.012); return EAVE+RISE*(1.10-a)+.10*math.cos(min(1, abs(s))*math.pi/2)+.27
 def roof(R, L=2., x_end=(0, 0), cover='turf'):
     """Falda doppia in zolle: x lungo il colmo. Il rumore si annulla ai bordi di modulo, quindi i pezzi combaciano."""
-    mb = MB(); hw = DEP/2+OVH; ns = (26, 14, 6)[C.lod]; nx = (12, 6, 2)[C.lod]; a0, a1 = -x_end[0], L+x_end[1]
+    mb = MB(); hw = DEP/2+OVH; ns = (18, 10, 6)[C.lod]; nx = (8, 4, 2)[C.lod]; a0, a1 = -x_end[0], L+x_end[1]
     def pt(i, j):
         x = lerp(a0, a1, i/nx); s = -1+2*j/ns; k = math.sin(math.pi*min(1, max(0, x/L)))**.5 if 0 < x < L else 0; dr = 0
         if x < 0: dr = (x/x_end[0])**2*.09
@@ -308,7 +309,7 @@ def roof(R, L=2., x_end=(0, 0), cover='turf'):
             for q in range(4):
                 x = a0+(a1-a0)*(q+.5)/4
                 for sg in (-1, 1): log(mb, R, (x-.12*sg, sg*.38, z-.16), (x+.12*sg, sg*.02, z+.15), .018, seg=2, ends=(0, 0))
-        wm = (1.2, 2, 3.4)[C.lod]
+        wm = (1.8, 3.4, 6)[C.lod]
         for sg in (-1, 1):
             for lay, (s_, m_) in enumerate(((1., 90), (.72, 46), (.44, 46))):
                 for _ in range(int((a1-a0)*m_*C.blade)):
@@ -316,7 +317,7 @@ def roof(R, L=2., x_end=(0, 0), cover='turf'):
                     mb.add([(x-w/2, y-sg*.05, zz+.03), (x+w/2, y-sg*.05, zz+.03), (x+w/2+dx/2, y+dy*.5, zz+dz*.45+.01), (x-w/2+dx/2, y+dy*.5, zz+dz*.45+.01), (x+dx, y+dy, zz+dz)], [(0, 1, 2, 3), (3, 2, 4)], [uv(r, 0, .3), uv(r, 1, .3), uv(r, 1, .6), uv(r, 0, .6), uv(r, .5, 1)], [.8, .8, .95, .95, 1.], mat=1)
         return mb
     # erba a ciuffi, piu' alta sul colmo e in gronda pendente
-    A = (a1-a0)*2*hw*1.15; nt = int(A*(34 if not FAST else 12)*max(C.blade, .16)); per = (4, 3, 3)[C.lod]; wm = (1.35, 2.1, 3.4)[C.lod]
+    A = (a1-a0)*2*hw*1.15; nt = int(A*(34 if not FAST else 12)*C.blade); per = (4, 3, 2)[C.lod]; wm = (1.55, 3.4, 6.5)[C.lod]
     for _ in range(nt):
         x = R.uniform(a0+.02, a1-.02); s = R.uniform(-1, 1); y = s*hw; z = roof_z(s)-.03; patch = n3((x+R0, y, 0), .9, 11); tall = 1+.7*max(0, patch*2)
         if x < 0: z -= (x/x_end[0])**2*.09
@@ -330,7 +331,7 @@ def roof(R, L=2., x_end=(0, 0), cover='turf'):
     return mb
 def porch(R):
     """Tettoia a punta sopra la porta: origine al centro della porta sul filo del muro. Colmo verso la facciata."""
-    mb = MB(); HW, RI, Y0, Y1 = 1.42, .78, -1.12, .95; zb = roof_z(1)-.02; sd = R.uniform(0, 50); ns = (18, 10, 6)[C.lod]; ny = (10, 5, 2)[C.lod]
+    mb = MB(); HW, RI, Y0, Y1 = 1.42, .78, -1.12, .95; zb = roof_z(1)-.02; sd = R.uniform(0, 50); ns = (12, 8, 4)[C.lod]; ny = (6, 3, 1)[C.lod]
     hz = lambda s: zb+RI*(1.03-math.sqrt(s*s+.006))+.05*math.cos(s*math.pi/2)
     def pt(i, j):
         y = lerp(Y0, Y1, i/ny); s_ = -1+2*j/ns; return Vector((s_*HW+(.03*n3((y+sd, s_, 0), 2, 1) if abs(s_) == 1 else 0), y, hz(s_)+.10*n3((s_*HW+sd, y, 0), 1.6, 3)-.10*max(0, 1-(y-Y0)/.35)**2))
@@ -345,7 +346,7 @@ def porch(R):
     quad(mb, [(-HW, -.74, zb-.32), (HW, -.74, zb-.32), (HW*.98, -.74, hz(1)-T-.02), (0, -.74, hz(0)-T-.02), (-HW*.98, -.74, hz(1)-T-.02)], WOODS[4], (.62, .54, .48), [(0, 0), (1, 0), (1, .3), (.5, 1), (0, .3)])
     for s_ in (-.80, -.42, 0, .42, .80): log(mb, R, (s_*HW, .1, hz(s_)-T-.13), (s_*HW+R.uniform(-.02, .02), Y0-R.uniform(.10, .20), hz(s_)-T-.13), .088*R.uniform(.9, 1.12), wob=.14, ends=(0, 1), seg=3)
     A = 2*HW*(Y1-Y0)*1.15; per = (4, 3, 3)[C.lod]; wm = (1.35, 2.1, 3.4)[C.lod]
-    for _ in range(int(A*34*max(C.blade, .16))):
+    for _ in range(int(A*34*C.blade)):
         s_ = R.uniform(-1, 1); y = R.uniform(Y0+.02, .35); z = hz(s_)-.03-.10*max(0, 1-(y-Y0)/.35)**2; kk = R.choice((0, 2, 1, 1, 3))
         for b in range(per): blade(mb, R, (s_*HW+R.uniform(-.05, .05), y+R.uniform(-.05, .05), z), R.uniform(.14, .34), R.uniform(.02, .034)*wm, R.uniform(.35, 1), .55+R.uniform(-1, 1), kk, .86)
     for _ in range(int(2*HW*70*C.blade)):                                                        # frangia corta sul fronte

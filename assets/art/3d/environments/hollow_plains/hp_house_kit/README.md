@@ -6,12 +6,12 @@ Sei edifici costruiti in Blender secondo la decisione D-055, dal concept
 
 | Edificio | Larghezza x profondità x altezza (m) | LOD0 | LOD1 | LOD2 |
 |---|---|---|---|---|
-| `house_a/` casa con tettoia, intonaco e panca | 7,8 x 6,2 x 5,0 | 93.159 | 41.784 | 15.723 |
-| `house_b/` casa in pietra con tettoia | 7,6 x 6,2 x 4,7 | 90.419 | 40.760 | 15.789 |
-| `house_long/` casa lunga, due finestre | 9,7 x 6,2 x 5,0 | 104.757 | 47.524 | 18.068 |
-| `house_thatch/` casa col tetto ripido di paglia | 7,5 x 6,1 x 5,7 | 77.311 | 37.982 | 14.046 |
-| `barn/` fienile di assi | 9,7 x 5,6 x 4,1 | 50.314 | 30.370 | 9.750 |
-| `house_ruin/` rudere | 7,7 x 5,7 x 2,9 | 62.068 | 29.756 | 13.014 |
+| `house_a/` casa con tettoia, intonaco e panca | 7,8 x 6,2 x 5,0 | 64.180 | 17.500 | 9.441 |
+| `house_b/` casa in pietra con tettoia | 7,6 x 6,2 x 4,7 | 61.412 | 16.830 | 9.419 |
+| `house_long/` casa lunga, due finestre | 9,7 x 6,2 x 5,0 | 71.804 | 19.597 | 10.755 |
+| `house_thatch/` casa col tetto ripido di paglia | 7,5 x 6,1 x 5,7 | 51.030 | 17.369 | 9.553 |
+| `barn/` fienile di assi | 9,7 x 5,6 x 4,1 | 37.046 | 12.512 | 7.304 |
+| `house_ruin/` rudere | 7,7 x 5,7 x 2,9 | 37.392 | 13.198 | 8.720 |
 
 ## Come usarli
 
@@ -26,6 +26,21 @@ Sei edifici costruiti in Blender secondo la decisione D-055, dal concept
 - Tutti gli edifici leggono lo stesso atlante (`hp_house_kit_albedo.png` 4K, `hp_house_kit_normal.png` 2K). I due file `.import`
   sono nel repo apposta: senza mipmap e compressione le pietre lontane sfarfallano.
 
+## Peso di un villaggio
+
+Scena di prova con 22 edifici, Godot 4.7.2 Forward+, triangoli per fotogramma nel punto più pesante delle tre inquadrature
+(contorno compreso):
+
+| Versione | Visibili | Ombre | Totale |
+|---|---|---|---|
+| Prima versione, ogni LOD proietta la propria ombra | 0,81 M | 2,96 M | 3,74 M |
+| Versione attuale, ombra dal solo LOD2 | 0,48 M | 0,34 M | 0,80 M |
+
+Le ombre pesano più delle case. Nel livello quindi: `cast_shadow` spento su tutti i LOD e una copia di `_LOD2` con
+`SHADOW_CASTING_SETTING_SHADOWS_ONLY`. Il tetto del catalogo è 1,5 milioni di triangoli visibili: il villaggio ci sta. I massimi
+delle colonne vengono da inquadrature diverse, quindi la somma può non coincidere. Il tempo di fotogramma sulla GTX 1660 Super
+resta da misurare nel livello.
+
 ## Come rifarli o aggiungerne
 
 ```
@@ -38,7 +53,7 @@ Le superfici sono le `surface_hp_*` di Material Maker (PR 323) più `stone_wall`
 
 ## Verifiche
 
-- Geometria: nessun bordo con più di due facce, nessuna faccia di area zero, nessun UV fuori dall'atlante. Restano da 6 a 12
-  spigoli con normale incoerente in quattro mesh (fienile LOD0; house_a, house_long e house_thatch LOD1), non visibili negli scatti.
+- Geometria: nessun bordo con più di due facce, nessuna faccia di area zero, nessun UV fuori dall'atlante. Restano 9 spigoli con
+  normale incoerente nel fienile LOD0, non visibili negli scatti.
 - Godot 4.7.2 Forward+ con renderer software: import e scatti corretti. I fotogrammi al secondo sul PC di Valerio non sono misurati.
 - Confronto con il concept: `production/qa/evidence/environments/hollow-plains-case-blender-2026-12-22.jpg`.
