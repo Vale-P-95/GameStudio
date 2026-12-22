@@ -116,3 +116,32 @@ func test_the_first_white_tell_lasts_longer_until_the_first_parry() -> void:
 	_hodag.start_attack(gore)
 	await PhysicsTicks.run(self, ceili((gore.windup + 0.05) * 60.0))
 	assert_bool(_hodag.is_telling()).is_false()
+
+
+func test_a_blow_pushes_the_body_and_it_springs_back() -> void:
+	_place_player_in_front(5.0)
+	var info := DamageInfo.new()
+	info.direction = Vector3(1.0, 0.0, 0.0)
+	_hodag.resolve.damaged.emit(info)
+	var visual := _hodag.get_node("Visual") as Node3D
+	var most := 0.0
+	for tick in 40:
+		await PhysicsTicks.run(self, 0)
+		most = maxf(most, Vector2(visual.position.x, visual.position.z).length())
+
+	assert_float(most).is_greater(0.05)
+	assert_float(Vector2(visual.position.x, visual.position.z).length()).is_less(0.01)
+
+
+func test_wren_cannot_walk_into_the_head() -> void:
+	_hodag.bt_player.active = false
+	_place_player_in_front(3.5)
+	_player.input.move = Vector2.ZERO
+	await PhysicsTicks.run(self, 10)
+
+	var toward := _hodag.global_position - _player.global_position
+	_player.velocity = Vector3.ZERO
+	for i in 120:
+		_player.move_and_collide(toward.normalized() * 0.05)
+
+	assert_float(_hodag.distance_to(_player)).is_greater(1.8)
