@@ -102,3 +102,30 @@ Ricerca per parole chiave; non ho letto il codice dei progetti citati. Le date e
 | SSAO, ReflectionProbe, MSAA ed effetti istanziati tardi possono causare scatti | confermato | [sorgente della documentazione](https://github.com/godotengine/godot-docs/blob/f2605221a4dac1b7dad3a6c363f192418552f4b6/tutorials/performance/pipeline_compilations.rst) | Testo 4.4; la pagina 4.7 non si è caricata |
 | Profiler GameSpice: MIT | confermato | API di ricerca di GitHub | Funzioni dalla sola descrizione |
 
+
+---
+
+# Terzo giro: skill di Claude e software open source (22/12/2026)
+
+Richiesta di Valerio. Solo lettura di schede e README: non ho installato né provato niente di quanto segue. Il movimento da video ha un documento suo: [mocap-da-video-2026-12.md](mocap-da-video-2026-12.md). Spazio su disco: per le skill sono pochi MB di testo; per gli altri non dichiarato salvo dove indicato.
+
+| Candidato | Cosa risolve | Licenza | Godot 4.7.2 | Giudizio |
+| --- | --- | --- | --- | --- |
+| [uzairdeveloper223/mixabridge](https://github.com/uzairdeveloper223/mixabridge) | retargeting in blocco di clip Mixamo dentro l'editor | MIT | dichiara 4.4+, da provare | utile solo se si usano clip Mixamo (termini Mixamo da controllare) |
+| [michaltomczykowski/godot-ai-animation-toolkit](https://github.com/michaltomczykowski/godot-ai-animation-toolkit) | creare e correggere clip e AnimationTree con un agente | MIT | richiede Godot AI, non installato | da valutare insieme a Godot AI, se Valerio lo approva |
+| [atelico/gdstyle](https://github.com/atelico/gdstyle) | lint e formattazione GDScript in un solo binario, più veloce da installare | MIT | 4.x | non serve: `gdscript-lint.yml` c'è già |
+| [ndragun92/gamedev-craft](https://github.com/ndragun92/gamedev-craft) | skill di revisione, con 60 lezioni da due giochi da browser | MIT | non specifica per Godot | solo la skill di audit è interessante, da leggere prima di copiarla |
+| [bgrenat/godot-game-dev-studio](https://github.com/bgrenat/godot-game-dev-studio) | raccolta di skill Godot 4.7 | LGPL-3.0 | 4.7+ | no: raccoglie skill che abbiamo già |
+| [Glade-tool/glade-mcp](https://github.com/Glade-tool/glade-mcp) | guida l'editor Godot via MCP | MIT, con servizio cloud | 4.3+ | no: Godot AI è la scelta più semplice se serve |
+| [hdrsniped/octahedral-impostor-lod-godot](https://github.com/hdrsniped/octahedral-impostor-lod-godot) | impostor per alberi lontani | nessuna licenza rilevata | da controllare | non usare senza licenza |
+
+**Controlli più rapidi senza installare nulla:** la CI importa le texture ridotte (`tools/ci/shrink_textures.gd`). Lo stesso trucco va usato nelle prove locali: l'import a piena risoluzione senza scheda video supera l'ora.
+
+## Verifica delle fonti del terzo giro (22/12/2026)
+
+| Affermazione | Esito | Fonte (titolo e indirizzo) | Nota o correzione |
+| --- | --- | --- | --- |
+| Licenze dei repository in tabella | confermato | API di ricerca di GitHub | metadati, non letti i file di licenza |
+| Funzioni dichiarate | confermato | README di ciascun repository, collegati sopra | dichiarazioni degli autori, non provate |
+
+Skill usate: `verifica-fonti`.
