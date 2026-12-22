@@ -36,6 +36,9 @@ const CLIPS := {
 	&"throw": &"Sling_Throw",
 	# Base attack of each family without its own moveset yet ("<family>_attack").
 	&"blade_attack": &"Blade_Attack",
+	# Serpent blade and reed sickle: backhand and full-turn cuts.
+	&"blade_backhand": &"Blade_Backhand",
+	&"blade_spin": &"Blade_Spin",
 	&"twin_attack": &"Twin_Attack",
 	&"maul_attack": &"Maul_Attack",
 	&"flail_attack": &"Flail_Attack",
