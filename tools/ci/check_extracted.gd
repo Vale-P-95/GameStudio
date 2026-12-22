@@ -35,10 +35,12 @@ func _init() -> void:
 	else:
 		printerr(
 			(
-				"ERRORE CI: %d modelli dipendono da file che non ci sono (vedi elenco sopra). "
-				+ "Sono texture estratte dal .glb e non rigenerate dall'import."
+				(
+					"ERRORE CI: %d modelli dipendono da file che non ci sono (vedi elenco sopra). "
+					+ "Sono texture estratte dal .glb e non rigenerate dall'import."
+				)
+				% broken
 			)
-			% broken
 		)
 	quit(1 if broken > 0 and not heal else 0)
 
