@@ -1,0 +1,72 @@
+## Candidate positions for one dressing rule. By default they are uniform over the land; a rule
+## can ask for a band along the paths or the stream (`near`: line, from, to) and for groups
+## (`clusters`: count, radius), so flowers grow in patches and stones line the roads.
+class_name ScatterSource
+extends RefCounted
+
+var _rng: RandomNumberGenerator
+var _area: Array
+var _near: Dictionary
+var _segments: Array[PackedVector2Array] = []
+var _reach := PackedFloat32Array()
+var _centers := PackedVector2Array()
+var _radius := 0.0
+
+
+func _init(
+	rule: Dictionary, layout: StillmereLayout, half: float, rng: RandomNumberGenerator
+) -> void:
+	_rng = rng
+	_area = rule.get("area", [-half, -half, half, half])
+	_near = rule.get("near", {})
+	if not _near.is_empty():
+		_collect(layout)
+	var clusters: Dictionary = rule.get("clusters", {})
+	if not clusters.is_empty():
+		_radius = float(clusters["radius"])
+		var centers := PackedVector2Array()
+		for i in int(clusters["count"]):
+			centers.append(_base())
+		_centers = centers
+
+
+## The next candidate, as (x, z).
+func next() -> Vector2:
+	if _centers.is_empty():
+		return _base()
+	var center := _centers[_rng.randi() % _centers.size()]
+	return center + Vector2.from_angle(_rng.randf() * TAU) * _radius * _rng.randf()
+
+
+func _base() -> Vector2:
+	if _segments.is_empty():
+		return Vector2(
+			_rng.randf_range(float(_area[0]), float(_area[2])),
+			_rng.randf_range(float(_area[1]), float(_area[3]))
+		)
+	# Long segments get more candidates: the pick runs over the summed length.
+	var pick := _reach.bsearch(_rng.randf() * _reach[_reach.size() - 1])
+	var segment := _segments[mini(pick, _segments.size() - 1)]
+	var along := segment[1] - segment[0]
+	var side := along.orthogonal().normalized() * (1.0 if _rng.randf() < 0.5 else -1.0)
+	var away := _rng.randf_range(float(_near["from"]), float(_near["to"]))
+	return segment[0] + along * _rng.randf() + side * away
+
+
+func _collect(layout: StillmereLayout) -> void:
+	var lines: Array = []
+	if _near["line"] == "stream":
+		lines.append(layout.data["stream"]["pts"])
+	else:
+		var paths := layout.paths()
+		for key: String in paths:
+			if paths[key]["kind"] in ["road", "trail"]:
+				lines.append(paths[key]["pts"])
+	var total := 0.0
+	for points: Array in lines:
+		for i in points.size() - 1:
+			var a := Vector2(float(points[i][0]), float(points[i][1]))
+			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			_segments.append(PackedVector2Array([a, b]))
+			total += a.distance_to(b)
+			_reach.append(total)
