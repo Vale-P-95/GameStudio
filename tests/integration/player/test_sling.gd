@@ -58,14 +58,56 @@ func test_aimed_shots_wait_for_the_reload() -> void:
 	assert_int(_stones.size()).is_equal(1)
 
 
-func test_releasing_the_sling_stops_aiming() -> void:
-	_player.input.sling_pressed = true
-	_player.input.sling_held = true
-	await PhysicsTicks.run(self, 30)
+func test_letting_go_throws_the_charged_shot_and_stops_aiming() -> void:
+	await _hold_sling(80)
 	_player.input.sling_held = false
 	await PhysicsTicks.run(self, 2)
-	assert_int(_player.state).is_equal(Player.State.MOVE)
+	assert_int(_stones.size()).is_equal(1)
+	assert_float(_stones[0].attack.damage).is_greater(_player._sling_aimed.damage)
+	assert_bool(_player.is_aiming()).is_false()
 	assert_bool(_player.camera_rig.aiming).is_false()
+	await PhysicsTicks.run(self, 40)
+	assert_int(_player.state).is_equal(Player.State.MOVE)
+	assert_int(_stones.size()).is_equal(1)
+
+
+func test_letting_go_after_a_click_does_not_throw_again() -> void:
+	await _hold_sling(30)
+	_player.input.attack_light_pressed = true
+	await PhysicsTicks.run(self, 40)
+	_player.input.sling_held = false
+	await PhysicsTicks.run(self, 20)
+	assert_int(_stones.size()).is_equal(1)
+	assert_int(_player.state).is_equal(Player.State.MOVE)
+
+
+func test_wren_whirls_the_sling_again_after_a_click_shot() -> void:
+	var animator: PlayerAnimator = _player.find_children("*", "PlayerAnimator", true, false)[0]
+	await _hold_sling(30)
+	_player.input.attack_light_pressed = true
+	await PhysicsTicks.run(self, 2)
+	assert_str(String(animator.current)).is_equal("throw")
+	await PhysicsTicks.run(self, 40)
+	assert_str(String(animator.current)).is_equal("aim")
+
+
+func test_the_guard_puts_the_sling_away_without_throwing() -> void:
+	await _hold_sling(30)
+	_player.input.block_held = true
+	await PhysicsTicks.run(self, 2)
+	_player.input.sling_held = false
+	await PhysicsTicks.run(self, 10)
+	assert_int(_stones.size()).is_equal(0)
+	assert_int(_player.state).is_equal(Player.State.BLOCK)
+
+
+func test_the_aim_line_says_which_keys_throw_and_cancel() -> void:
+	var badge: SlingAmmoBadge = _runner.scene().find_children("*", "SlingAmmoBadge", true, false)[0]
+	assert_str(badge.keys_text()).is_empty()
+	await _hold_sling(30)
+	await await_idle_frame()
+	await await_idle_frame()
+	assert_str(badge.keys_text()).contains("[X]").contains("[Q]")
 
 
 func test_a_stone_breaks_a_long_windup_but_not_a_short_one() -> void:
@@ -82,3 +124,9 @@ func test_a_stone_breaks_a_long_windup_but_not_a_short_one() -> void:
 	creature.start_attack(short_attack)
 	creature.resolve.damaged.emit(info)
 	assert_bool(creature.is_attacking()).is_true()
+
+
+func _hold_sling(ticks: int) -> void:
+	_player.input.sling_pressed = true
+	_player.input.sling_held = true
+	await PhysicsTicks.run(self, ticks)

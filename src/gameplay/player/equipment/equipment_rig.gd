@@ -13,6 +13,8 @@ const ACCESSORY_GROUP := &"equipment_accessory"
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
 ## The sling while it is held in the hand to aim.
 const SLING_HAND_GROUP := &"sling_hand_visual"
+## Mesh of the shot lying in the pouch, in a weapon's `hand_scene`.
+const SLING_STONE := "Stone"
 ## Prefix of the BoneAttachment3D nodes this rig creates.
 const SLOT_PREFIX := "Equip_"
 ## Name of the dressed-body mesh an outfit with a body_scene adds to the skeleton.
@@ -75,6 +77,7 @@ func _ready() -> void:
 	if player != null:
 		player.weapon_changed.connect(_on_weapon_changed)
 		player.state_changed.connect(_on_state_changed)
+		player.stone_thrown.connect(_on_stone_thrown)
 	if outfit != null or wear != null:
 		apply_outfit(outfit)
 
@@ -348,10 +351,32 @@ func show_sling_in_hand(ranged: Weapon) -> void:
 				child.visible = ranged == null
 	if ranged == null:
 		return
-	var model := WeaponVisual.build(ranged)
-	model.remove_from_group(WeaponVisual.GROUP)
+	var model: Node3D
+	if ranged.hand_scene != null:
+		model = ranged.hand_scene.instantiate()
+	else:
+		model = WeaponVisual.build(ranged)
+		model.remove_from_group(WeaponVisual.GROUP)
 	model.add_to_group(SLING_HAND_GROUP)
 	hand_mount.add_child(model)
+
+
+## Empties or fills the pouch of the sling in the hand: its mesh SLING_STONE
+## leaves with the shot and is back once the next one is loaded.
+func show_stone_in_sling(shown: bool) -> void:
+	if hand_mount == null:
+		return
+	for child in hand_mount.get_children():
+		if child.is_in_group(SLING_HAND_GROUP):
+			var stone := child.find_child(SLING_STONE, true, false) as Node3D
+			if stone != null:
+				stone.visible = shown
+
+
+func _on_stone_thrown(_stone: SlingStone) -> void:
+	show_stone_in_sling(false)
+	var reload := get_tree().create_timer(player.stats.sling_reload_time)
+	reload.timeout.connect(show_stone_in_sling.bind(true))
 
 
 func _on_state_changed(state: Player.State) -> void:

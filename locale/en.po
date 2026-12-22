@@ -617,6 +617,9 @@ msgstr "For centuries the dragon held the lake and the land around it. A holy ma
 msgid "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
 msgstr "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
 
+msgid "HUD.SLING.AIM_KEYS"
+msgstr "Release [{0}] to throw  ·  [{1}] cancel"
+
 msgid "ITEM.AMMO.RIVER_STONE"
 msgstr "River stones"
 

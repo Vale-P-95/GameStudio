@@ -121,7 +121,7 @@ Il combattimento è action in terza persona, deliberato e leggibile: ogni attacc
 | Shift (tenuto) | Sprint |
 | C | Camminata lenta (alterna); sul gamepad basta spingere poco lo stick |
 | L1 / Q | Guardia; premuta al momento giusto diventa parata. Interrompe un colpo leggero dopo l'impatto (I-159) |
-| L2 / X | Fionda: tenere premuto per mirare, clic sinistro per tirare, tocco per il tiro rapido |
+| L2 / X | Fionda: tenere premuto per mirare, lasciare per tirare (più si tiene, più il tiro è forte); un tocco è il tiro rapido in avanti. Mentre si mira, clic sinistro / R1 tira senza smettere di mirare e la guardia (Q / L1) annulla |
 | L3 / V | Munizione della fionda: ogni tocco passa alla successiva che ha ancora colpi, anche mentre si mira (D-060) |
 | R3 / clic centrale | Lock-on e cambio bersaglio (parti del corpo comprese) |
 | Y / E | Interagire, esaminare, pronunciare la formula |
