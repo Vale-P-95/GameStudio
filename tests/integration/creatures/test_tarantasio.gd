@@ -149,8 +149,9 @@ func test_the_dive_sinks_and_rises_without_a_jump() -> void:
 	_tara.resolve.apply_tale_action(_tara.data.max_resolve * 0.4)
 	var last := _tara.visual.position.y
 	var biggest := 0.0
-	for i in _ticks(_tara.dive_time + 1.0):
-		await PhysicsTicks.run(self, 1)
+	for i in _ticks(_tara.dive_time + 1.0) + 1:
+		# One tick at a time: PhysicsTicks.run(1) spans two.
+		await get_tree().physics_frame
 		biggest = maxf(biggest, absf(_tara.visual.position.y - last))
 		last = _tara.visual.position.y
 	assert_float(biggest).is_between(0.01, 0.3)
