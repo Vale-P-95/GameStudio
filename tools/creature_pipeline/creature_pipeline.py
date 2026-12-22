@@ -48,7 +48,7 @@ TOOL = {
 # standard del 21/12/2026 (Valerio: piu' dettaglio): ~90k triangoli a LOD0 per una creatura di taglia umana, texture
 # 4096 con la testa a 3,5 volte i texel del corpo, AO cotta dalla high, LOD1 al 50% e LOD2 al 20%
 DEFAULTS = {"height_mode": "withers", "facing": "auto", "target_tris": 90000, "bake_res": 4096,
-            "bake_samples": 8, "min_part_ratio": 0.002, "touchups": [], "review_width": 1200,
+            "bake_samples": 8, "bake_extrusion": None, "min_part_ratio": 0.002, "touchups": [], "review_width": 1200,
             "head_density": 3.5, "head_frac": 0.2, "head_axis": "z", "lod_ratios": [0.5, 0.2]}
 GPU = threading.Lock()
 PRINT = threading.Lock()
@@ -156,7 +156,8 @@ class Creature:
                                ["--low", ID, "--high", f"{ID}_high", "--maps", "normal", "basecolor", "roughness", "ao",
                                 "--res", c["bake_res"], "--samples", c["bake_samples"], "--margin-px", 8,
                                 "--device", "GPU" if got_gpu else "CPU", "--out", tex, "--name", c["name"],
-                                "--save", w / f"{ID}_baked.blend"], user_prefs=got_gpu)
+                                "--save", w / f"{ID}_baked.blend"]
+                               + (["--extrusion", c["bake_extrusion"]] if c["bake_extrusion"] else []), user_prefs=got_gpu)
                 self.report["bake_device"] = r.get("device")
                 if got_gpu and r.get("device") == "CPU":
                     self.report["bake_note"] = ("GPU chiesta ma non disponibile: Blender segnala il driver NVIDIA come non adatto "

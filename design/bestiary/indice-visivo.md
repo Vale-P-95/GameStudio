@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 44 · concept 2D: 15 · modelli 3D: 15 · immagini nel bestiario: 15.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 46 · concept 2D: 25 · modelli 3D: 25 · immagini nel bestiario: 19.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -19,11 +19,11 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Jorōgumo | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Kappa | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Kelpie | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
-| Makara | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
+| Makara | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì |  |
 | Mokele-mbembe | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Naga | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Ninki Nanka | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
-| Rusalka | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì |  |  |  |
+| Rusalka | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì |  |
 | Tarantasio | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Adaro | Mari e coste | Narrows | [narrows](schede-dettaglio/narrows.md) | sì |  |  |  |
 | Bahamut | Mari e coste | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
@@ -48,14 +48,14 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Leshy | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Mapinguari | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Rakshasa | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
-| Sasabonsam | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
+| Sasabonsam | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì |  |
 | Squonk | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì | sì | sì | sì |
 | Tikbalang | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Volpe a nove code | Foreste e giungle | Cedar Deep | [cedar-deep](schede-dettaglio/cedar-deep.md) | sì |  |  |  |
 | Vukub-Cakix | Foreste e giungle | senza terra | [foreste](schede-dettaglio/foreste.md) |  |  |  |  |
 | Almas | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Apep | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
-| Camazotz | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
+| Camazotz | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) | sì | sì | sì | sì |
 | Chimera | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Cuélebre | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Div bianco | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
@@ -70,22 +70,22 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Teriel | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Yali | Montagne, grotte e sottosuolo | senza terra | [montagne](schede-dettaglio/montagne.md) |  |  |  |  |
 | Yamata no Orochi | Montagne, grotte e sottosuolo | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì | sì | sì | sì |
-| Aigamuxa | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
-| Basilisco | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
+| Aigamuxa | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) | sì | sì | sì | sì |
+| Basilisco | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì |  |
 | Bonnacon | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) |  | sì | sì | sì |
 | Bulgasari | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Catoblepa | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Chupacabra | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Ghūl | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
-| Haetae | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
+| Haetae | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì |  |
 | Karkadann | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Khodumodumo | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
-| Manticora | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
+| Manticora | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì | sì | sì | sì |
 | Nunda | Pianure, deserti e steppe | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Púca | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Qilin | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
 | Taotie | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
-| Tepegöz | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
+| Tepegöz | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  | sì | sì |  |
 | Anzû | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Garuda | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
 | Impundulu | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |
@@ -103,7 +103,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Manananggal | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Munaciello | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Mušḫuššu | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
-| Nue | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
+| Nue | Villaggi, strade e notte | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì | sì | sì | sì |
 | Penanggalan | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Pontianak | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |
 | Rokurokubi | Villaggi, strade e notte | senza terra | [villaggi-notte](schede-dettaglio/villaggi-notte.md) |  |  |  |  |

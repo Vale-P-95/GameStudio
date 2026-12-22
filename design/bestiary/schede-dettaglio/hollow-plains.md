@@ -196,7 +196,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 ### Manticora (al servizio del consiglio dei capifamiglia)
 *Ostile · Hunt · grande, circa 1,6 m al garrese, 3 m di lunghezza*
 
-**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A man-eating beast, about 1.6 m at the shoulder and 3 m long, a human of 1.7 m beside it for scale. Muscular lion body with short reddish fur `#B5683A`, a heavy mane framing a human face with a calm, unreadable look and pale grey eyes; the mouth, slightly open, shows three rows of small sharp teeth. A thick segmented scorpion tail rises from the hips, bristling with long quills and ending in a curved stinger. Signature trait: the human face with the three rows of teeth, exaggerated by about 20%. Pose: sitting upright like a guard on a mound, tail curled over its back, watching. Setting: a dry plain beside an empty village, dusty sky `#E7D9B8`. Hard sun from the left, cool fill, warm gold rim light. Full body, three-quarter front view, camera at shoulder height, 50 mm lens, centred. Original design, no text, no logos, not a sphinx or chimera copy, not resembling any existing game or film creature.
+**Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A man-eating beast, about 1.6 m at the shoulder and 3 m long, a human of 1.7 m beside it for scale. Muscular lion body with short cinnabar-red fur `#B23A24`, a heavy dark red mane `#6E2018` swept back from a gaunt human face with weathered tan skin `#B9674A`, large blue-grey eyes `#8FA6B4` and a calm, unreadable look; a far too wide thin-lipped mouth, slightly open, shows three rows of small sharp teeth. A thick segmented scorpion tail of dark oxblood chitin `#5A1F1C` rises from the hips and ends in a curved black stinger. Signature trait exaggerated by about 30%: two rows of hollow ivory quills `#E0CFA6` along the tail, graded like the pipes of a flute, the source of its voice. Pose: sitting upright like a guard on a mound, tail curled over its back, watching. Setting: a dry plain beside an empty village, dusty sky `#E7D9B8`. Hard sun from the left, cool fill, warm gold rim light. Full body, three-quarter front view, camera at shoulder height, 50 mm lens, centred. Original design, no text, no logos, not a sphinx or chimera copy, not resembling any existing game or film creature.
 
 **Comportamento nel mondo.** Tiene lontani i curiosi dalle terre dei villaggi svuotati, per ordine del consiglio. Ama la carne umana e caccia i viandanti. Contro i nemici scaglia gli aculei della coda, anche da lontano. Obbedisce senza esitare. Con Wren è subito ostile, perché Wren è un curioso.
 
@@ -204,7 +204,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Aculei: scaglia una raffica dalla coda (tell: la coda si inarca sopra la schiena e brilla di rosso). Si evita con un riparo o scartando.
 - Morso: tre file di denti (tell: la bocca si spalanca e la voce suona come flauto e tromba insieme).
 - Balzo: salta da lontano (tell: si accovaccia).
-- Parti rompibili: il pungiglione (senza, niente raffiche da lontano) e gli aculei della coda.
+- Parti rompibili: il pungiglione (senza, niente raffiche da lontano) e gli aculei della coda. Ogni raffica svuota una parte delle canne: finché non ricrescono, la voce è più fioca e stordisce meno.
 - Azione del racconto: la sua voce di flauto e tromba stordisce chi la sente; coprirla vale come colpo forte.
 
 **Pagina.**
@@ -218,4 +218,5 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 | "Of all prey, it loves men." | heard | Ascoltare: i capifamiglia che ne parlano a bassa voce | Dedurre: ossa di viandanti presso la sua postazione |
 
 **Note.**
+- **Tratto unico (21/12/2026, libertà creativa chiesta da Valerio):** gli aculei cavi come canne di flauto sono nostra invenzione. Uniscono due cose attestate, gli aculei che si lanciano e ricrescono e la voce di flauto e tromba.
 - Il bestiario dà alla manticora "terre lontane e calde"; qui è collocata nelle Hollow Plains al servizio del consiglio, quindi la scheda dice "pianure aperte". Con D-046 ha l'aspetto del mito; come il consiglio la tenga al suo servizio dipende dal nuovo ruolo della Cancelleria.

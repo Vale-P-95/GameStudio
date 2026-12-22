@@ -1,0 +1,349 @@
+{
+ "id": "nue",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 12.0,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499794,
+    "welded_verts": 59709,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 1.3956,
+    "height_total_m": 1.4,
+    "tris_high": 499794,
+    "dimensions_m": [
+     0.537,
+     1.004,
+     1.003
+    ],
+    "seconds": 10.5
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 9.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499794,
+    "tris_low": 100000,
+    "opposite_face_edges": 1666,
+    "edges": 150000,
+    "seconds": 7.7
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 8.2,
+   "result": {
+    "head_faces": 32067,
+    "scala_testa": 2.097,
+    "densita_testa_su_corpo": 3.5,
+    "uv_tolti": [
+     "UVMap"
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 156.5,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.003,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Nue_N.png",
+     "basecolor": "//../textures/T_Nue_BC.png",
+     "roughness": "//../textures/T_Nue_R.png",
+     "ao": "//../textures/T_Nue_AO.png"
+    },
+    "saved": "/tmp/w/out/nue/_work/nue_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 1.2,
+   "result": {
+    "ok": true,
+    "material": "M_Nue",
+    "maps": {
+     "basecolor": "T_Nue_BC.png",
+     "roughness": "T_Nue_R.png",
+     "ao": "T_Nue_AO.png",
+     "normal": "T_Nue_N.png"
+    },
+    "assigned": [
+     "nue"
+    ],
+    "saved": "/tmp/w/out/nue/_work/nue_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Nue"
+    ],
+    "images": [
+     "//textures/T_Nue_AO.png",
+     "//textures/T_Nue_BC.png",
+     "//textures/T_Nue_N.png",
+     "//textures/T_Nue_R.png"
+    ],
+    "tris": 100000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 4.2,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "nue": {
+      "verts": 49998,
+      "faces": 100000,
+      "tris": 100000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.5,
+      "uv_coverage_pct": 8.6
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "nue": {
+      "LOD0": 100000,
+      "LOD1": 50000,
+      "LOD2": 20000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/w/out/nue/nue.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out/nue/nue.glb",
+      "ok": true,
+      "kb": 33875.9,
+      "objects": [
+       "nue"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 100000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.3,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/w/out/nue/nue.glb",
+    "bytes": 34688936,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.7495382,
+      1.4008715,
+      1.4001417
+     ],
+     "center_m": [
+      6.289780139923096e-05,
+      8.705258369445801e-05,
+      0.7000778880501457
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.7495382,
+      1.4008715,
+      1.4001417
+     ],
+     "center_m": [
+      6.289780139923096e-05,
+      8.705258369445801e-05,
+      0.7000778880501457
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 3.3,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out/nue/nue_LOD1.glb",
+      "ok": true,
+      "kb": 31485.6,
+      "objects": [
+       "nue_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 50000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 3.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out/nue/nue_LOD2.glb",
+      "ok": true,
+      "kb": 30349.2,
+      "objects": [
+       "nue_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 20000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.7,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 100000,
+ "dimensions_m": [
+  0.7495382,
+  1.4008715,
+  1.4001417
+ ],
+ "error": "10_review fallito (codice -6); vedi /tmp/w/out/nue/pipeline_log.txt",
+ "seconds": 208.6
+}
