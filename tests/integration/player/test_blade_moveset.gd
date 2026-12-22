@@ -46,7 +46,9 @@ func test_heavy_is_a_sweep_around_wren() -> void:
 	await PhysicsTicks.run(self, 4)
 	assert_object(_player._attack).is_same(_player._heavy_attack)
 	assert_bool(_player._attack.hit_centered).is_true()
-	assert_str(String(PlayerAnimator.attack_state(_player._attack.anim, &"blade"))).is_equal("spin")
+	assert_str(String(PlayerAnimator.attack_state(_player._attack.anim, &"blade"))).is_equal(
+		"blade_spin"
+	)
 
 
 func test_plain_cut_plays_the_blade_clip() -> void:
@@ -54,3 +56,14 @@ func test_plain_cut_plays_the_blade_clip() -> void:
 		assert_str(String(PlayerAnimator.attack_state(_player._light_attacks[0].anim, &"blade")))
 		. is_equal("blade_attack")
 	)
+
+
+func test_light_chain_mixes_cuts_and_a_full_turn() -> void:
+	var states: Array[String] = []
+	for move in _player._light_attacks:
+		states.append(String(PlayerAnimator.attack_state(move.anim, &"blade")))
+	assert_array(states).is_equal(["blade_attack", "blade_backhand", "blade_attack", "blade_spin"])
+
+
+func test_closing_turn_lasts_long_enough_to_read() -> void:
+	assert_float(_player._light_attacks[3].total_time()).is_greater_equal(0.9)

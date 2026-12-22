@@ -11,6 +11,8 @@ extends Node
 signal resolve_changed(current: float, maximum: float)
 signal damaged(info: DamageInfo)
 signal posture_broken
+## The posture fell under half (true) or recovered (false): the body shows it.
+signal cracked_changed(cracked: bool)
 signal stun_ended
 ## Something caught the creature (a snare).
 signal held
@@ -18,6 +20,9 @@ signal held
 signal yielded
 ## Resolve rose above zero again after yielding (an offence).
 signal resisting_again
+
+## Share of posture under which the creature looks cracked.
+const CRACKED_RATIO := 0.5
 
 @export var max_resolve: float = 100.0
 @export var max_poise: float = 50.0
@@ -31,6 +36,7 @@ var resolve: float = -1.0
 var poise: float = -1.0
 ## While true no hit gets through (the Tarantasio diving between phases).
 var immune := false
+var _cracked := false
 var _stun_left := 0.0
 var _held_left := 0.0
 
@@ -61,6 +67,7 @@ func reset() -> void:
 	poise = max_poise
 	_stun_left = 0.0
 	_held_left = 0.0
+	_update_cracked()
 	resolve_changed.emit(resolve, max_resolve)
 
 
@@ -93,17 +100,19 @@ func stun_for(seconds: float) -> void:
 	_stun_left = maxf(_stun_left, seconds)
 	if not was_stunned:
 		posture_broken.emit()
+	_update_cracked()
 
 
 ## Removes posture; breaks it into a stun at zero.
 func damage_posture(amount: float) -> void:
 	if is_stunned() or has_yielded():
 		return
-	poise -= amount
+	poise -= amount * GameSession.accessibility.posture_scale
 	if poise <= 0.0:
 		poise = max_poise
 		_stun_left = stun_time
 		posture_broken.emit()
+	_update_cracked()
 
 
 ## A right action from the tale (the bow, the shallows): a large drop.
@@ -128,6 +137,19 @@ func tick(delta: float) -> void:
 			stun_ended.emit()
 	elif poise < max_poise:
 		poise = minf(poise + poise_regen * delta, max_poise)
+		_update_cracked()
+
+
+## True while the posture is under half and not yet broken (piano A2).
+func is_cracked() -> bool:
+	return _cracked
+
+
+func _update_cracked() -> void:
+	var now := not is_stunned() and not has_yielded() and poise < max_poise * CRACKED_RATIO
+	if now != _cracked:
+		_cracked = now
+		cracked_changed.emit(now)
 
 
 func can_be_hit() -> bool:
@@ -173,4 +195,5 @@ func _lower(amount: float) -> void:
 	resolve_changed.emit(resolve, max_resolve)
 	if resolve <= 0.0:
 		_stun_left = 0.0
+		_update_cracked()
 		yielded.emit()

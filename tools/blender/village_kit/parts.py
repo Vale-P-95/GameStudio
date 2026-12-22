@@ -67,7 +67,7 @@ def roof_face(mb, R, f, cover='shingle', col='#6B7078', su=.36, sv=.30, T=.14, c
                 vs += [a+n*th, b+n*th, c_+n*.006, d+n*.006, a+n*th, b+n*th, b-n*.01, a-n*.01]; F = [(0, 1, 2, 3)]+([(7, 6, 5, 4)] if C.lod < 2 else []); us += rw+[rw[0], rw[1], rw[1], rw[0]]; cs += [co]*4+[dk]*4
                 if C.lod == 2: del vs[-4:], us[-4:], cs[-4:]
             fs += [tuple(z+x for x in (g[::-1] if flip else g)) for g in F]
-    mb.add(vs, fs, us, cs, smooth=False); mb.t = ot
+    mb.add(vs, fs, us, cs, smooth=False); mb.t = ot; TILES['n'] = len(vs)//8
 def gable_f(x0, x1, y, zE, zR, sag=0, flare=0, eave=0):
     """Falda a due spioventi: lato y (con segno), colmo a y=0. sag abbassa il centro del colmo, flare incurva verso la gronda, eave ondula la gronda."""
     return lambda u, v: Vector((lerp(x0, x1, u), y*(1-v), lerp(zE, zR, v**(1+flare))+sag*((2*u-1)**2)*(.4+.6*v)+eave*math.sin(u*math.pi*3)*(1-v)))

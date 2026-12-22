@@ -310,7 +310,10 @@ func filter_hit(info: DamageInfo) -> bool:
 		if _state_time <= stats.close_dodge_window:
 			_on_perfect_dodge()
 		return false
-	match Guard.resolve(guard_time(), stats.parry_window, facing(), info.direction, info.parryable):
+	var assist := GameSession.accessibility
+	info.amount *= assist.damage_taken_scale
+	var window := stats.parry_window * assist.parry_window_scale
+	match Guard.resolve(guard_time(), window, facing(), info.direction, info.parryable):
 		Guard.Result.PARRY:
 			info.parried = true
 			flow.add(stats.flow_on_parry)
@@ -332,8 +335,7 @@ func filter_hit(info: DamageInfo) -> bool:
 	return true
 
 
-## The nearest creature within reach that can be written back onto its
-## page, or null. Drives the HUD prompt and the formula.
+## Nearest creature in reach that can be written back, or null (HUD prompt and formula).
 func formula_candidate() -> Node3D:
 	var best: Node3D = null
 	var best_dist := stats.formula_range
@@ -489,6 +491,8 @@ func _try_dodge(move_dir: Vector3) -> void:
 		return
 	_dodge_time = stats.dodge_time if step else stats.roll_time
 	_dodge_iframes = stats.dodge_iframes if step else stats.roll_iframes
+	var assisted := _dodge_iframes * GameSession.accessibility.dodge_window_scale
+	_dodge_iframes = minf(assisted, _dodge_time)
 	var distance := stats.dodge_distance if step else stats.roll_distance
 	# Speed eases out as (1 - t^2), which covers 2/3 of speed * time.
 	_dodge_speed = 1.5 * distance / _dodge_time
@@ -662,8 +666,7 @@ func _process_hurt(delta: float) -> void:
 		_set_state(State.MOVE)
 
 
-## Holding the button speaks the formula (design section 4): 2 s, standing
-## still. Letting go or taking a hit (HURT) interrupts it.
+## Hold to speak the formula: 2 s standing still; letting go or a hit (HURT) interrupts.
 func _process_formula(delta: float) -> void:
 	velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
 	if not is_instance_valid(_formula_target) or not _formula_target.can_be_catalogued():
@@ -921,8 +924,7 @@ func dodge_duration() -> float:
 	return _dodge_time
 
 
-## True when the current dodge is the short side step (locked on), false for
-## the long roll in the open (mosse 25-26).
+## True for the short side step (locked on), false for the long roll (mosse 25-26).
 func dodge_is_step() -> bool:
 	return is_equal_approx(_dodge_time, stats.dodge_time)
 
@@ -945,8 +947,7 @@ func _on_perfect_dodge() -> void:
 	Feedback.emit(Feedback.Tier.MEDIUM, global_position + Vector3.UP, Feedback.GOLD, 0.0)
 
 
-## The attack as the hitbox should deal it: inside the I-48 window it hits
-## the marked part harder.
+## Inside the I-48 window the attack hits the marked part harder.
 func _with_window_bonus(attack: AttackData) -> AttackData:
 	if _perfect_left <= 0.0:
 		return attack
@@ -980,8 +981,7 @@ func _pay_sprint(delta: float) -> bool:
 # --- Traversal (piano del moveset, mosse 5-10) -------------------------------
 
 
-## Vault, ledge grab or climb, if the terrain ahead allows one. Returns true
-## when a traversal move started.
+## Vault, ledge grab or climb if the terrain allows; true when a move started.
 ## True while Wren overlaps a rest hold on a climb (I-47).
 func is_resting_on_hold() -> bool:
 	return traversal.is_resting_on_hold()
