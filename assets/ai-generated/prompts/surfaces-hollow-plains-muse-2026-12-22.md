@@ -69,3 +69,79 @@ Seamless tileable hand-painted surface material texture for village houses of a 
 ```text
 Hand-painted architectural trim sheet texture for village houses, one single square image, flat orthographic front view, flat even lighting, must match the attached concept in palette and brushwork. Architectural trim sheet divided into exactly six full-width horizontal bands stacked with no gaps and no labels, each continuing seamlessly left to right: turf roof edge with soil layer and hanging grass; hand-hewn beam with wooden pegs; row of squared warm sandstone corner stones; carved plank door lintel with iron rivets; bundled straw roof ridge tied with cord; stone window sill. Colours: wood #7A5636, stone #C2AC8A, turf #8E8C3E, soil #4A3420, straw #C9A24E, iron #4D4A44. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
 ```
+
+# Ondate 2 e 3: cortili, campi, oggetti, sala in pietra e casa-torre
+
+Nove materiali da `muse_image_2_0` (2k, 1:1; 2,25 crediti). Il campo arato è uno strato del terreno: sorgente `painted/terrain_furrows_muse.png`, finito in `assets/art/environments/terrain/terrain_furrows_*` (`painted_terrain.py`).
+
+## furrows (terreno)
+
+- Job: `045b2c80-5551-4790-8ac5-b220ca4a3815`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. Seen from straight above, 4 by 4 metres. Abandoned plowed field with six straight parallel furrows running exactly vertically, rounded earth ridges with crumbly clods, darker furrow bottoms, dry straw stubble, pale pebbles, some weeds. Colours #8A5A38, #B5683A, #5C3C2A, #D8B35A, #8E8C3E. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_ruts
+
+- Job: `6f123b16-559c-4740-b114-116b4b5cc7fa`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. Seen from straight above, 4 by 4 metres. Dusty packed earth road with two deep wheel ruts running vertically near the left and right thirds, a dry tuft strip between them, fine cracks, pebbles, faint hoof and foot prints. Colours #C08A5A, #B5683A, #7A4A34, #D8B35A, #B8A890. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_flagstones
+
+- Job: `be8f7bdc-c815-4555-ba48-072830f70b22`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. Seen from straight above, 3 by 3 metres. Irregular flat flagstones 40 to 70 cm wide with worn rounded edges, loosely set in dry packed earth with wide gaps, dry grass and pebbles in the gaps, hairline cracks, soft sepia contour. Colours #B8A890, #D6C7A8, #8A7A68, #A8683C, #D8B35A. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_terracotta
+
+- Job: `a6bc8ecf-f2b3-4b0b-b2b7-7547938d6d2a`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. 1 by 1 metre. Fired unglazed terracotta surface with horizontal wheel rings, mottled firing tones, small pits, pale lime bloom, fine scratches, no pot shape. Colours #B5683A, #CE8A58, #8A4A2C, #D9C39A. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_wicker
+
+- Job: `2265f1a8-9dcc-45c0-b843-e441421c6047`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. 0.5 by 0.5 metres. Tight hand-woven willow wicker, horizontal weavers over and under vertical stakes, slight irregularity, a few split fibres. Colours #B08A50, #D4AE6E, #7A5A32, #44301C. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_linen
+
+- Job: `40f25eb4-d530-427d-a9d0-2f8c07b03712`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. 1 by 1 metre. Coarse hand-woven undyed linen, perfectly flat, visible warp and weft, slubs, a few mended stitches, faint stains, sun-faded. Colours #D9CDB0, #EBE0C6, #B0A288, #A89070. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_ashlar
+
+- Job: `a77e4f08-944a-4f7a-ab84-38a8ae134c53`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. 3 by 3 metres, riferimento: campione di pietra (media a45105ef). Dressed masonry: squared ashlar blocks 50 to 80 cm long and 30 cm tall in staggered courses, chipped corners, thin lime mortar, a few cracked blocks, faint age staining, soft sepia contour. Colours #C2A57E, #DCC49C, #9A8670, #CDBB96, #5A4636. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_paving
+
+- Job: `8fc33c75-e81a-466c-b09f-1875104836c4`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. Seen from straight above, 3 by 3 metres. Tightly fitted large irregular polygonal flagstones 50 to 90 cm wide, narrow joints, worn centres, chipped edges, earth and tiny grass in some joints, soft sepia contour. Colours #B8A890, #D6C7A8, #8A7A68, #8A5A38, #D8B35A. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```
+
+## hp_shingles
+
+- Job: `dea227e4-01d3-4510-a465-a4d4934edd96`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. 2 by 2 metres. Hand-split weathered wooden shingles in eight overlapping horizontal rows, 15 to 25 cm wide, irregular rounded lower edges, a few split or missing, patches of moss. Colours #8A7356, #A99478, #5A4632, #8E8C3E, #33261A. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
+```

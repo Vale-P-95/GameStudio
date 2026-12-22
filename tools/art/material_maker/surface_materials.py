@@ -41,6 +41,15 @@ RECIPES = {
     "hp_thatch": (0.10, [(0.0, 0.0), (0.3, 0.5), (0.75, 1.0)], 0.45, 1.0),
     "hp_door": (0.0, [(0.0, 0.0), (0.2, 0.5), (0.6, 1.0)], 0.40, 1.0),
     "hp_trim": (0.0, [(0.0, 0.0), (0.2, 0.5), (0.6, 1.0)], 0.40, 1.0),
+    "hp_ruts": (0.10, [(0.0, 0.0), (0.3, 0.5), (0.7, 1.0)], 0.40, 1.0),
+    "hp_flagstones": (0.08, [(0.0, 0.0), (0.3, 0.4), (0.55, 0.9), (0.8, 1.0)], 0.45, 1.0),
+    "hp_terracotta": (0.12, [(0.0, 0.2), (0.5, 0.6), (0.9, 0.9)], 0.20, 0.9),
+    "hp_wicker": (0.08, [(0.0, 0.0), (0.2, 0.4), (0.6, 1.0)], 0.55, 1.0),
+    "hp_linen": (0.14, [(0.0, 0.2), (0.5, 0.6), (0.9, 0.9)], 0.20, 1.0),
+    # council hall and ruined tower-house
+    "hp_ashlar": (0.08, [(0.0, 0.0), (0.2, 0.3), (0.45, 0.9), (0.7, 1.0)], 0.50, 1.0),
+    "hp_paving": (0.08, [(0.0, 0.0), (0.2, 0.3), (0.45, 0.9), (0.7, 1.0)], 0.45, 1.0),
+    "hp_shingles": (0.10, [(0.0, 0.0), (0.2, 0.4), (0.6, 1.0)], 0.50, 1.0),
 }
 # painted once, not repeated: a single door and the trim sheet (export these at 2048)
 SINGLE = {"hp_door", "hp_trim"}
@@ -48,7 +57,9 @@ SINGLE = {"hp_door", "hp_trim"}
 SIZES = {"wood_wet": 4, "wood_cut": 2, "bark_alder": 2, "bark_cedar": 2, "thatch": 2,
          "stone_wall": 4, "stone_cedar": 4, "canvas": 2, "iron": 2, "wood_cedar": 4,
          "hp_plaster": 4, "hp_fieldstone": 4, "hp_planks": 4, "hp_timber": 2, "hp_turfroof": 4,
-         "hp_thatch": 2, "hp_door": 1, "hp_trim": 2}
+         "hp_thatch": 2, "hp_door": 1, "hp_trim": 2,
+         "hp_ruts": 8, "hp_flagstones": 6, "hp_terracotta": 2, "hp_wicker": 1,
+         "hp_linen": 2, "hp_ashlar": 6, "hp_paving": 6, "hp_shingles": 4}
 
 
 def build(name):
