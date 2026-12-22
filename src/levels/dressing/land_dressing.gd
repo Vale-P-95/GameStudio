@@ -407,7 +407,9 @@ func _laid(at: Vector3, basis: Basis, half: float) -> Transform3D:
 	var ends: Array[Vector3] = []
 	for side: float in [-1.0, 1.0]:
 		var spot := at + way * half * size * side
-		ends.append(Vector3(spot.x, float(_height_source.call(spot.x, spot.z)), spot.z))
+		# Past the border of the land there is no height.
+		var level := float(_height_source.call(spot.x, spot.z))
+		ends.append(Vector3(spot.x, level if is_finite(level) else at.y, spot.z))
 	var along := (ends[1] - ends[0]).normalized()
 	var across := along.cross(Vector3.UP).normalized()
 	var frame := Basis(along, across.cross(along), across).scaled_local(Vector3.ONE * size)
