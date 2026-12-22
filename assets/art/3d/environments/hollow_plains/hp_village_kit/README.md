@@ -181,6 +181,11 @@ I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo.
 | `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 12,6 x 7,3 | 20.496 / 2.884 / 712 | - |
 | `forest_trunk_ring` | passerella ad anello per tronchi di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi a +X e -X | 11,4 x 11,5 x 1,6 | 19.970 / 5.602 / 1.752 | - |
 | `forest_spiral_stair` | chiocciola attorno allo stesso tronco: sale 6 m in 120 gradi e arriva a +X | 7,4 x 5,0 x 7,1 | 7.888 / 2.172 / 1.131 | - |
+| `forest_trunk_ring_hatch` | come `forest_trunk_ring`, con botola fra 4 e 52 gradi da +X verso +Z per chi arriva dalla chiocciola | 11,6 x 11,6 x 1,6 | 21.324 / 5.574 / 1.787 | - |
+| `forest_rope_rail` | corrimano di corda, modulo di 3 m lungo X, paletto a X = 0 | 3,0 x 0,5 x 1,1 | 2.288 / 349 / 91 | - |
+| `forest_rope_rail_end` | paletto di testa: la corda arriva solo da -X; per l'altro capo si gira di 180 gradi | 1,9 x 0,6 x 1,2 | 2.426 / 309 / 67 | - |
+| `forest_lantern_post` | palo con lanterna di corno, luce a circa 1,9 m | 1,2 x 1,0 x 2,6 | 6.326 / 1.228 / 654 | - |
+| `forest_ledge_roots` | radici e muschio che pendono da un ciglio: origine sul bordo, roccia dietro, scende 2,4 m | 4,2 x 1,6 x 0,5 | 30.214 / 4.164 / 467 | - |
 | `forest_tool_shed` | tettoia degli attrezzi con segoni, accette e banco | 7,8 x 5,3 x 4,4 | 33.816 / 7.443 / 2.472 | - |
 | `forest_crane` | gru a mano con puleggia, rete e argano | 4,9 x 3,2 x 4,7 | 10.754 / 2.502 / 894 | - |
 | `forest_saw_trestle` | cavalletto con tronco e segone a due mani | 5,4 x 3,7 x 1,7 | 8.770 / 1.982 / 727 | - |
@@ -345,3 +350,24 @@ In `../../scrivenhold/`, script `hold.py`, concept `08-scrivenhold-mercato.jpg`.
 | `hold_paving_b` | variante | 4,4 x 4,5 x 0,3 | 3.173 / 1.320 / 240 |  |
 
 Per montarlo: piazza bassa a quota 0, corte alta a 1,6 m. Le ali si accostano a passo di 4 m con la fronte 2,4 m davanti all'origine; `hold_terrace_400` entra nella stessa fila. Un capo di fila visibile vuole `hold_wing_end`, altrimenti si vede il portico in sezione.
+
+## Viale della Cancelleria (Scrivenhold)
+
+In `../../scrivenhold/`, script `avenue.py`, concept `07-scrivenhold-viale.jpg`. Conci squadrati grigi, ardesia blu inchiostro, imposte blu, stendardi color ceralacca. Prefisso `hold_`.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `hold_palazzo_800_a` | palazzo a schiera, passo 8 m, quattro piani: imposte blu, due balconi, stendardo | 8,9 x 6,7 x 17,9 | 58.293 / 13.897 / 7.173 | - |
+| `hold_palazzo_800_b` | come sopra, con balcone continuo al primo piano e tre abbaini | 9,0 x 6,7 x 17,9 | 61.720 / 14.491 / 7.525 | - |
+| `hold_palazzo_800_c` | come sopra, con portone carraio e finestre a coppie | 9,0 x 6,8 x 17,9 | 54.436 / 13.511 / 7.082 | - |
+| `hold_sky_gallery` | galleria sospesa su mezzo arco: esce dal muro 8,6 m, corridoio e loggia, piano a 6,9 m | 4,6 x 9,5 x 11,2 | 32.278 / 6.101 / 2.476 | 1 |
+| `hold_chancellery` | palazzo della Cancelleria: 14 m, sei colonne giganti, timpano, torretta con orologio | 15,1 x 10,7 x 27,2 | 89.178 / 28.690 / 14.109 | - |
+| `hold_grand_stairs` | scalea larga 8 m: sale 1,6 m in 3,6 m (origine al piede) | 9,3 x 4,8 x 2,6 | 2.173 / 1.462 / 855 | - |
+| `hold_canal_400` | canale incassato, passo 4 m, luce 3,6 m, acqua a -1,3 m, ringhiere | 4,5 x 4,1 x 1,0 | 6.447 / 1.168 / 327 | - |
+| `hold_canal_400_bridge` | come sopra, con ponticello ad arco largo 3 m | 5,0 x 4,1 x 1,4 | 13.497 / 2.942 / 1.295 | - |
+| `hold_street_lamp` | lampione di ghisa, luce a circa 3,1 m | 1,3 x 1,6 x 4,0 | 1.930 / 731 / 331 | - |
+| `hold_notice_board` | bacheca con sei fogli senza testo leggibile | 2,9 x 1,1 x 2,9 | 3.816 / 1.178 / 385 | - |
+| `hold_bollards` | tre paletti con catena, 3 m | 3,7 x 1,3 x 1,0 | 1.215 / 484 / 171 | - |
+| `hold_paving_grey` | selciato grigio 4 x 4 m | 4,5 x 4,4 x 0,3 | 3.503 / 1.280 / 200 | - |
+
+Per montarlo: terrazze ogni 16 m, ciascuna 1,6 m più alta, con `hold_grand_stairs` al centro e `hold_plaza_wall_300` ai lati. I palazzi si accostano a passo di 8 m con la fronte 2,6 m davanti all'origine; i fianchi sono lisci, quindi un capo di fila visibile va coperto. La Cancelleria sporge di 0,9 m rispetto ai palazzi che le stanno accanto. `hold_sky_gallery` si appoggia al muro di un palazzo con la sua origine sulla linea della facciata. Il canale vuole un buco di 3,6 m nel terreno, profondo 2,2 m. Le luci dei lampioni le mette il livello.
