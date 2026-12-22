@@ -281,3 +281,15 @@ Pim e il barcaiolo sono all'approdo (`Villager`), con i ritratti dai modelli; ch
 `ControlsScreen`, dal libro: tastiera e controller per ogni azione, scambio se l'input è già usato, salvataggio in `user://settings.cfg`, ripristino. Esc e Start restano alla pausa. Fatta sul kit, senza l'add-on Maaack (avrebbe richiesto di rifarne tutto lo stile). Manca: nomi PlayStation nella schermata e sensibilità/inversione della camera.
 
 ![Comandi](../../production/qa/evidence/dialogue/comandi.jpg)
+
+## 14. Menu principale, pausa, grafica e suggerimenti (22/12)
+
+Il gioco si apre su `src/ui/menu/main_menu.tscn`: scelta della terra (Stillmere, Cedar Deep, Hollow Plains, campo di prova), Grafica, Audio, Comandi, Lingua, Esci. Entrando dal menu, `PlayKit` aggiunge alla terra HUD, libro, suggerimenti e menu di pausa (Esc o Start) se la scena non li ha.
+
+Grafica (`GraphicsSettings`, `user://settings.cfg`): schermo intero, dimensione finestra, qualità, risoluzione 3D, antialiasing, sincronia verticale, limite fotogrammi.
+
+Suggerimenti a schermo per fionda, palline della fionda e Passo: una riga, una volta sola, va via da sola dopo 14 secondi. Il testo della fionda descrive il comando nuovo (tieni per mirare, lascia per tirare) della sessione armi.
+
+![Menu](../../production/qa/evidence/menu/menu.jpg)
+
+![Suggerimento](../../production/qa/evidence/menu/suggerimento.jpg)

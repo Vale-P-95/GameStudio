@@ -29,6 +29,9 @@ const DIRT_TINT := Color(1.38, 1.32, 1.26)
 const VFX_FIRE := "res://src/vfx/fire.tscn"
 ## Distance where the lamps of the villages start to fade (m).
 const LAMP_FADE := 55.0
+## The earth of a kitchen garden: half length of its heart line and full width around it (m).
+const GARDEN_HALF := 1.0
+const GARDEN_CORE := 1.5
 ## The pale flagstones of the squares, about a metre each.
 const STONE_UV_SCALE := 0.32
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
@@ -48,6 +51,7 @@ func _init() -> void:
 	lighting_path = DATA_DIR + "hollow_plains_light_presets.json"
 	dressing_path = DATA_DIR + "hollow_plains_dressing.json"
 	landing_path = ""
+	gathering_path = DATA_DIR + "hollow_plains_gathering.json"
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
@@ -116,6 +120,8 @@ func _build_level_content() -> void:
 		brook.name = String(course["id"]).to_pascal_case()
 		brook.setup(course["pts"], float(course["width_m"]), height_at)
 		objects.add_child(brook)
+		_add_brook_sound(course["pts"])
+	_add_land_bed()
 	for spec: Array in layout.data.get("fires", []):
 		var fire := (load(VFX_FIRE) as PackedScene).instantiate() as Node3D
 		var at := Vector3(float(spec[0]), 0.0, float(spec[1]))
@@ -127,6 +133,28 @@ func _build_level_content() -> void:
 		objects.add_child(_lamp(lamp))
 	if show_poi_labels:
 		_build_creature_boxes()
+
+
+## The wind over the dry grass, with crows far away: the plains have no theme yet.
+func _add_land_bed() -> void:
+	var bed := LandAudio.new()
+	bed.name = "LandAudio"
+	bed.ambience = load("res://audio/ambience/amb_plains_day_01.ogg")
+	add_child(bed)
+
+
+## The hill brook trickles at three points along its course.
+func _add_brook_sound(points: Array) -> void:
+	var stream: AudioStream = load("res://audio/ambience/amb_plains_stream_01.ogg")
+	for i in [2, points.size() / 2, points.size() - 3]:
+		var at := Vector2(float(points[i][0]), float(points[i][1]))
+		var spot := LandSpot.new()
+		spot.name = "Brook%d" % i
+		spot.stream = stream
+		spot.position = Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y)
+		spot.unit_size = 3.0
+		spot.max_distance = 25.0
+		objects.add_child(spot)
 
 
 ## A warm light of the villages from [x, z, height, colour, energy, range]; it fades out far
@@ -164,6 +192,7 @@ func _paint_ground() -> void:
 		)
 	for field: Dictionary in layout.data["fields"]:
 		_paint_field(field)
+	_paint_gardens()
 	ground.paint_paths()
 	for lane: Dictionary in layout.data.get("lanes", []):
 		ground.paint_line(lane["pts"], float(lane["width_m"]) * 0.5, 0.9, LAYER_DIRT)
@@ -171,6 +200,19 @@ func _paint_ground() -> void:
 		ground.paint_line(course["pts"], float(course["width_m"]) * 0.6, 1.0, LAYER_GRAVEL)
 	for area: Dictionary in layout.data.get("paved", []):
 		ground.paint_area(area["poly"], LAYER_STONE)
+
+
+## Earth under the kitchen gardens: without it the wild grass grows through the cabbages.
+func _paint_gardens() -> void:
+	for item: Dictionary in layout.data["objects"]:
+		if not String(item["k"]).begins_with("garden_plot"):
+			continue
+		var size := float(item.get("s", 1.0))
+		var middle := Vector2(float(item["x"]), float(item["z"]))
+		var along := Vector2.from_angle(-deg_to_rad(float(item["yaw"]))) * GARDEN_HALF * size
+		var ends := [middle - along, middle + along]
+		var line := ends.map(func(at: Vector2) -> Array: return [at.x, at.y])
+		ground.paint_line(line, GARDEN_CORE * size, 0.9, LAYER_DIRT)
 
 
 func _paint_field(field: Dictionary) -> void:

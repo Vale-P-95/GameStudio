@@ -14,15 +14,21 @@ var _recipe_buttons: Dictionary[StringName, Button] = {}
 var _slot_buttons: Array[Button] = []
 var _close: Button
 var _was_paused: bool = false
+var _skills: SkillTree
 
 
 func setup(
-	stores: Stores, catalog: ItemCatalog, belt: QuickToolBelt, tools: Array[QuickToolData]
+	stores: Stores,
+	catalog: ItemCatalog,
+	belt: QuickToolBelt,
+	tools: Array[QuickToolData],
+	skills: SkillTree = null
 ) -> void:
 	_stores = stores
 	_catalog = catalog
 	_belt = belt
 	_tools = tools
+	_skills = skills
 
 
 func _ready() -> void:
@@ -47,6 +53,15 @@ func close() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
 	queue_free()
+
+
+## The skill tree over the bench; back returns here.
+func open_skills() -> SkillPanel:
+	var panel := SkillPanel.new()
+	panel.setup(_skills)
+	add_child(panel)
+	panel.closed.connect(_close.grab_focus)
+	return panel
 
 
 ## Makes one unit of `id`. False if the pantry falls short.
@@ -108,6 +123,11 @@ func _build() -> void:
 		UiSounds.click(button)
 		list.add_child(button)
 		_slot_buttons.append(button)
+	if _skills != null:
+		var skills := Button.new()
+		skills.text = tr("UI.SKILLS.OPEN")
+		skills.pressed.connect(open_skills)
+		list.add_child(skills)
 	_close = Button.new()
 	_close.text = tr("UI.BENCH.CLOSE")
 	_close.pressed.connect(close)

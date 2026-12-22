@@ -34,15 +34,15 @@ RECIPES = {
     # Trunk of 3.5 m of radius at 12 m from the ground: the platforms of the Watch Ridge fit it.
     "giant": {"height": 54.0, "bole": 25.0, "radius": 3.4, "reach": 11.0, "tiers": 24, "boughs": 7,
               "droop": 0.40, "lift": 0.16, "roots": (8, 1.9, 1.5), "shape": 0.55, "wide": 0.52,
-              "bark_metres": 2.6, "low": 4},
+              "bark_metres": 2.6, "low": 4, "furrows": (19, 0.055)},
     # The pillars of the wood: a bare red trunk and a crown that starts half way up.
     "column": {"height": 34.0, "bole": 15.5, "radius": 0.95, "reach": 5.4, "tiers": 21, "boughs": 6,
                "droop": 0.42, "lift": 0.16, "roots": (6, 1.7, 1.5), "shape": 0.6, "wide": 0.60,
-               "bark_metres": 1.7, "low": 4},
+               "bark_metres": 1.7, "low": 4, "furrows": (11, 0.075)},
     # The great cedar of the Seven Fires.
     "great": {"height": 78.0, "bole": 27.0, "radius": 6.6, "reach": 17.0, "tiers": 24, "boughs": 8,
               "droop": 0.38, "lift": 0.16, "roots": (10, 2.1, 1.35), "shape": 0.5, "wide": 0.50,
-              "bark_metres": 3.4, "low": 7},
+              "bark_metres": 3.4, "low": 7, "furrows": (25, 0.050)},
 }
 # Sides and rings of the trunk, share of the boughs kept and their growth, fronds per bough.
 LODS = [
@@ -58,6 +58,11 @@ def trunk(mesh, spec, rng, lod, bend):
     radius, height = spec["radius"], spec["height"]
     giant = "bark_metres" in spec
     sides = int(max(6, (34 if giant else 8) * lod["sides"]))
+    cuts, depth = spec.get("furrows", (0, 0.0))
+    if cuts and lod["wood"]:
+        sides = int(sides * 1.5)
+    cut_at = np.array([math.tau * (i + rng.uniform(-0.3, 0.3)) / cuts for i in range(cuts)])
+    cut_deep, cut_phase = rng.uniform(0.45, 1.0, cuts), rng.uniform(0, math.tau, cuts)
     foot = -0.55 * radius - 0.35
     low = np.linspace(0, 1, max(4, int((26 if giant else 9) * lod["rings"]))) ** 1.7
     cut = spec.get("cut")
@@ -86,6 +91,16 @@ def trunk(mesh, spec, rng, lod, bend):
         shape += 0.30 * flute * (lobes.max(1) - 0.35)
         shape *= 1 + 0.045 * np.cos(7 * angles + phase[0] + z * 0.16 / max(radius, 0.3))
         shape *= 1 + 0.030 * np.cos(13 * angles + phase[1] - z * 0.25 / max(radius, 0.3))
+        if cuts:
+            # Deep furrows wander up the bole. The coarse levels keep to their bottom, so the
+            # shadow that they cast never lies over the ridges.
+            deep = np.ones(sides + 1)
+            if lod["wood"]:
+                swing = 0.34 / cuts * math.tau * np.sin(cut_phase + z / (radius * 1.7))
+                off = np.angle(np.exp(1j * (angles[:, None] - (cut_at + swing)[None])))
+                alive = 0.55 + 0.45 * np.sin(cut_phase * 2.3 + z / (radius * 2.6))
+                deep = (np.exp(-np.abs(off) * cuts / 0.75) * (cut_deep * alive)[None]).max(1)
+            shape *= 1 - depth * deep
         r = radius * taper * shape
         middle = bend(z)
         grid[k] = np.stack([middle[0] + np.cos(angles) * r, middle[1] + np.sin(angles) * r,
@@ -97,6 +112,11 @@ def trunk(mesh, spec, rng, lod, bend):
     dz = np.gradient(grid, axis=0)
     normal = np.cross(ds, dz)
     normal /= np.linalg.norm(normal, axis=2, keepdims=True) + 1e-9
+    # How much wider than its share of the picture the bark is, 1 to 4: the shader repeats the
+    # plates there, on the flare and on the backs of the roots.
+    width = np.linalg.norm(ds, axis=2) * sides / (tiles * spec.get("bark_metres", 0.8))
+    width = (np.roll(width[:, :-1], 1, 1) + width[:, :-1] * 2 + np.roll(width[:, :-1], -1, 1)) / 4
+    width = np.concatenate([width, width[:, :1]], 1) if giant else np.ones((len(rings), sides + 1))
     moss = spec.get("moss", radius * rise * 1.6 if giant else 1.2)
     for k, z in enumerate(rings):
         if k:
@@ -108,7 +128,8 @@ def trunk(mesh, spec, rng, lod, bend):
             hollow = np.linalg.norm(grid[k, s, :2]) / (np.linalg.norm(grid[k, :, :2], axis=1).max() + 1e-9)
             open_ = 1.0 - 0.5 * (1 - hollow) * math.exp(-max(z, 0) / (radius * rise))
             sway = (max(z, 0) / height) ** 2 * (0.10 if giant else 0.3)
-            cols.append((sway, float(open_), float(np.clip(z / moss, 0, 1)), 1.0))
+            cols.append((sway, float(open_), float(np.clip(z / moss, 0, 1)),
+                         float(1 - np.clip((width[k, s] - 1) / 3, 0, 1))))
     w = sides + 1
     for k in range(len(rings) - 1):
         for s in range(sides):

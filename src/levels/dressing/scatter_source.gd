@@ -1,7 +1,9 @@
 ## Candidate positions for one dressing rule. By default they are uniform over the land; a rule
 ## can ask for a band along the paths, the stream or a named set of lines of the layout
 ## (`near`: line, from, to, side) and for groups (`clusters`: count, radius), so flowers grow in
-## patches and stones line the roads. `side` 1 or -1 keeps one side only: 1 is the right hand of
+## patches and stones line the roads. Rules whose `clusters` have the same `shared` name take the
+## same centres (give them the same count and band): boulders, bushes and tall grass of one
+## outcrop. `side` 1 or -1 keeps one side only: 1 is the right hand of
 ## who walks the line, seen from above.
 class_name ScatterSource
 extends RefCounted
@@ -27,8 +29,12 @@ func _init(
 	if not clusters.is_empty():
 		_radius = float(clusters["radius"])
 		var centers := PackedVector2Array()
+		if clusters.has("shared"):
+			_rng = RandomNumberGenerator.new()
+			_rng.seed = hash(String(clusters["shared"]))
 		for i in int(clusters["count"]):
 			centers.append(_base())
+		_rng = rng
 		_centers = centers
 
 

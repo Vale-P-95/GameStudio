@@ -168,10 +168,13 @@ def anim():
     for b in('pim','uomo','donna'):
         f=pickle.load(open(f'{W}fig/{dict(pim="pim",uomo="boatman",donna="rack_woman")[b]}.pkl','rb'))
         for k,(a,e) in enumerate((('testa','head'),('corpo','body'))): salva_tex(f'{W}base/{b}_{a}_N2.png',f'{OUT}shared/{dict(pim="boy",uomo="man",donna="woman")[b]}_{e}_normal.png',f['UV'],np.where(f['T'],0,1),k)
+# correzioni di testa e mani applicate in gioco (design/art/proporzioni.md)
+PROPORZIONI=dict(pim=dict(head_scale=.78),**{n:dict(hand_scale=.85) for n in('boatman','woodcutter','herder','reed_cutter')})
 if __name__=='__main__':
     for n in sys.argv[1:]: anim() if n=='anim' else figura(n)
     if len(sys.argv)==1:                             # dati di gioco da fig/*.json
         idle=dict(boatman='Idle_Staff',woodcutter='Idle_Staff',herder='Idle_Staff',basket_elder='Idle_Staff',rack_woman='Idle_Carry',reed_cutter='Idle_FoldArms'); F={}
         for n in('pim','boatman','woodcutter','herder','reed_cutter','rack_woman','net_mender','basket_elder'):
-            d=json.load(open(f'{W}fig/{n}.json')); t=d.pop('tool'); d.pop('triangles'); d['idle']=idle.get(n,'Idle'); d['tool_clips']=[] if not t else ['Idle_Carry','Walk_Carry'] if n=='rack_woman' else ['Idle_Staff','Walk_Staff']+(['TreeChopping'] if n=='woodcutter' else []); F[n]=d
+            d=json.load(open(f'{W}fig/{n}.json')); t=d.pop('tool'); d.pop('triangles'); d['idle']=idle.get(n,'Idle'); d['tool_clips']=[] if not t else ['Idle_Carry','Walk_Carry'] if n=='rack_woman' else ['Idle_Staff','Walk_Staff']+(['TreeChopping'] if n=='woodcutter' else []); F[n]=d; d.update(PROPORZIONI.get(n,{}))
+        F['pim']['height']=1.25                      # testa ridotta
         json.dump(dict(settings=dict(blend_time=.25,roughness=.85,specular=.3,lod_distances=[0,14,32,0],outline=dict(color='#4a3021',width=.0022,distance_gain=.0003,max_width=.006,head_factor=.32)),figures=F),open('/home/user/GameStudio/src/resources/villagers/villagers.json','w'),indent='\t'); print('dati scritti')
