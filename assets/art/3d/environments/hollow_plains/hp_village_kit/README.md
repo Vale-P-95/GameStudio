@@ -166,3 +166,28 @@ In `../../stillmere/`, script `levels.py`. Si percorrono lungo Z di Godot, origi
 | `marsh_walkway_high` | passerella alta: modulo di 4 m, largo 2, piano a 3 m | 3,7 x 4,1 x 4,2 | 9.590 / 2.354 / 636 |
 | `marsh_bridge_pier` | ponte con pila: 5 m di campata, carreggiata 4 m, piano a 8 m | 6,6 x 5,0 x 9,3 | 33.522 / 8.976 / 2.381 |
 | `marsh_bridge_span` | ponte, sola campata di 5 m, con un'asse rotta | 4,9 x 5,1 x 9,3 | 8.254 / 1.832 / 556 |
+
+## Gola e villaggio dei boscaioli (Cedar Deep)
+
+In `../../cedar_deep/`, script `cedar.py`. Concept: `01-cedar-ponti` e `02-cedar-boscaioli` dei dieci ambienti approvati il 22/12/2026. Tronchi di riferimento: raggio 3,5 m.
+I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo. Scala di radici e scivolo hanno l'origine al piede e salgono verso -Z di Godot. Anello, chiocciola e case sui tronchi hanno quota 0 al piano di calpestio; anello e chiocciola sono centrati sull'asse del tronco.
+
+| Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `forest_log_bridge` | ponte: cedro abbattuto e spianato, luce 18 m, piano largo 2,4 m, corrimano di corda | 21,3 x 4,2 x 1,6 | 44.146 / 5.272 / 1.632 | - |
+| `forest_rope_bridge_18` | ponte di corda: luce 18 m, largo 1,4 m, freccia 1 m | 21,2 x 3,4 x 1,7 | 17.182 / 3.176 / 1.206 | - |
+| `forest_root_stairs` | scala di pietra e radici: larga 2 m, sale 2,5 m in 4 m; le rampe si mettono in fila | 3,8 x 5,0 x 3,6 | 17.338 / 3.608 / 1.414 | - |
+| `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 12,6 x 7,3 | 16.596 / 2.936 / 872 | - |
+| `forest_trunk_ring` | passerella ad anello per tronchi di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi a +X e -X | 11,5 x 11,5 x 1,6 | 17.420 / 5.636 / 1.848 | - |
+| `forest_spiral_stair` | chiocciola attorno allo stesso tronco: sale 6 m in 120 gradi e arriva a +X | 7,5 x 5,0 x 7,1 | 6.688 / 2.188 / 1.179 | - |
+| `forest_tool_shed` | tettoia degli attrezzi con segoni, accette e banco | 7,8 x 4,9 x 4,4 | 35.654 / 6.740 / 2.244 | - |
+| `forest_crane` | gru a mano con puleggia, rete e argano | 4,9 x 3,2 x 4,7 | 10.004 / 2.512 / 926 | - |
+| `forest_saw_trestle` | cavalletto con tronco e segone a due mani | 5,4 x 3,7 x 1,7 | 8.770 / 1.982 / 727 | - |
+| `forest_log_pile` | grande catasta, teste verso il davanti | 5,8 x 6,3 x 2,8 | 13.004 / 5.388 / 1.911 | - |
+| `forest_log_giant` | tronco gigante a terra, raggio 1,25 m, lungo 9 m | 12,0 x 3,9 x 2,5 | 14.104 / 1.746 / 390 | - |
+| `forest_stump_axe` | ceppo con accetta e legna spaccata | 2,7 x 2,2 x 1,4 | 6.169 / 1.346 / 478 | - |
+| `forest_fire_ring` | falò con treppiede, paiolo e tre panche | 5,4 x 5,5 x 1,8 | 12.933 / 5.512 / 2.243 | - |
+| `forest_ring_house` | casa tonda appesa a un tronco: origine al centro della casa, asse del tronco 5,7 m dietro (-Z in Godot) | 7,0 x 8,3 x 5,4 | 34.505 / 8.542 / 3.187 | 1 |
+| `forest_bell_house` | casa alta col tetto a campana, due balconi, una porta a terra e una sul balcone | 8,8 x 7,9 x 10,2 | 70.990 / 12.835 / 4.261 | 2 |
+| `forest_gallery_house` | casa lunga di tronchi rossi con galleria, due porte | 12,0 x 8,1 x 6,4 | 70.377 / 13.446 / 4.192 | 2 |
+| `forest_cliff_house` | deposito di pietra da addossare alla roccia, che sta dietro (-Z in Godot) | 8,5 x 7,0 x 4,3 | 39.538 / 7.163 / 2.088 | 1 |
