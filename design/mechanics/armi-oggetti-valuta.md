@@ -370,7 +370,8 @@ Rimedio d'erbe, Laccio e Sweep sono in gioco. Dove il testo non basta il codice 
 | Laccio, creature grandi | Che cosa comporta avere una zampa bloccata, e che cosa succede alle creature medie? | Tiene solo le creature piccole; le altre ci passano sopra e il laccio resta teso |
 | Laccio, durata e presa | Quanto resta a terra se nessuno ci cade? La creatura presa può attaccare? | Resta finché scatta; la creatura presa non si muove e non attacca, ma la postura non è rotta |
 | Rimedio, febbre | La febbre è solo la nebbia che toglie stamina, non uno stato di Wren: che cosa toglie il rimedio? | Ridà il 40% di Ink in 8 s e basta |
-| Munizioni della fionda e della balestra | Come si sceglie la munizione? Che cosa mostra una creatura marcata, a vista e sulla mappa? La balestra non ha ancora le mosse | Argilla, palline di colore e dardi restano solo modelli |
+| Munizioni della fionda | Scelta fatta (D-060): un tasto passa da una all'altra. Restano due domande: quanto danno fanno le palline di colore? Il segno sulla mappa vale solo per il colore? | Il colore fa 4 di danno come l'argilla, perché è fatto di argilla. L'argilla macchia il corpo e lascia impronte a terra per 3 minuti, senza segno sulla mappa; il colore macchia il corpo e mostra la creatura a vista, sulla minimappa e sulla mappa per 10 minuti. Un nuovo colpo fa ripartire il tempo. I segni non si salvano |
+| Dardi della balestra | La balestra non ha ancora le mosse | I dardi restano solo modelli |
 | Brodo caldo | Il malus del freddo di Floe non è ancora definito | Resta solo un modello |
 | Bende, fumo ed esca | Il prototipo ha numeri diversi dal §7: bende 35 Ink in 3 s (qui 30% in 1 s), fumo 5 m per 8 s (qui 4 m per 6 s), esca senza la riga di abitudine | Invariati: da decidere quali numeri valgono |
 

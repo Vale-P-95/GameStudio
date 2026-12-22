@@ -73,6 +73,8 @@ var grip := 0.0
 var traversal := PlayerTraversal.new(self)
 ## Bait, smoke, offering and bandage slots (I-51).
 var belt: QuickToolBelt
+## Sling ammunition and the kind loaded now.
+var pouch: SlingPouch
 ## Uses the belt's tools (mosse 28-31).
 var tools := PlayerTools.new(self)
 
@@ -162,6 +164,7 @@ func _ready() -> void:
 	_stand_height = (body_shape.shape as CapsuleShape3D).height
 	grip = stats.climb_grip
 	belt = QuickToolBelt.new(stats.quick_tools)
+	pouch = SlingPouch.new(stats.sling_ammo)
 	_air_peak_y = global_position.y
 	_mount_weapon()
 	equip(0)
@@ -187,6 +190,8 @@ func _physics_process(delta: float) -> void:
 	tools.tick(delta)
 	if state != State.DEAD:
 		_handle_lock_on()
+		if input.sling_ammo_pressed:
+			pouch.cycle()
 	match state:
 		State.MOVE:
 			_process_move(delta)
@@ -807,23 +812,18 @@ func _throw_sling(attack: AttackData, charge: float) -> bool:
 		return false
 	var origin := global_position + Vector3.UP * 1.4 + facing() * 0.5
 	var aim := _aim_direction()
+	var speed := stats.sling_projectile_speed * lerpf(1.0, stats.sling_charged_speed, charge)
 	if is_aiming() and camera_rig != null:
 		# Aimed shot: toward the crosshair, lifted for the stone's small drop.
 		var hit := camera_rig.aim_hit()
 		if hit.has("point"):
-			var speed := (
-				stats.sling_projectile_speed * lerpf(1.0, stats.sling_charged_speed, charge)
-			)
 			aim = SlingStone.lead_for_drop(origin, hit["point"], speed) - origin
 	elif lock_on.is_locked():
 		aim = lock_on.target_point() - origin
 	visual.rotation.y = MovementMath.yaw_of(Vector3(aim.x, 0.0, aim.z))
-	var shot := attack
-	if charge > 0.0:
-		shot = attack.duplicate()
-		shot.damage = attack.damage * lerpf(1.0, stats.sling_charged_damage, charge)
-	var speed := stats.sling_projectile_speed * lerpf(1.0, stats.sling_charged_speed, charge)
-	var stone := SlingStone.create(self, shot, aim, speed)
+	var ammo := pouch.take()
+	var shot := SlingAmmoData.load_shot(attack, stats, ammo, charge)
+	var stone := SlingStone.create(self, shot, aim, speed, ammo)
 	get_parent().add_child(stone)
 	stone.global_position = origin
 	stone_thrown.emit(stone)

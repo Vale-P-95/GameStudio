@@ -82,6 +82,10 @@ def save(out, name, albedo, height, normal, rough):
     def img(rgb, a):
         return Image.fromarray((np.dstack([rgb, a]).clip(0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
+    if name.startswith("terrain_"):
+        img(albedo, height).save(f"{out}/{name}_albedo.png")
+        img(normal * 0.5 + 0.5, rough).save(f"{out}/{name}_normal.png")
+        return
     img(albedo, height).save(f"{out}/{name}_albedo_height.webp", quality=92, alpha_quality=100, method=6, exact=True)
     img(normal * 0.5 + 0.5, rough).save(f"{out}/{name}_normal_rough.webp", quality=95, alpha_quality=100, method=6, exact=True)
 
@@ -147,6 +151,28 @@ def cedar_moss(out):
             win = (star > 0.05) & (top > old)
             height[ix] = np.where(win, top, old)
             shade[ix] = np.where(win, rng.uniform(-1, 1), shade[ix])
+    # clumps of longer, irregular strands, so the cushions do not read as even beads
+    yy, xx = np.mgrid[-22:23, -22:23].astype(np.float32)
+    strands = []
+    for k in range(16):
+        a = k * np.pi / 8
+        along, across = xx * np.cos(a) + yy * np.sin(a), -xx * np.sin(a) + yy * np.cos(a)
+        t = np.clip(along / 20, 0, 1)
+        strands.append(np.where(along > 0, np.clip(1 - np.abs(across - 3 * np.sin(t * 3)) / (3.2 * (1 - t) + 0.4), 0, 1), 0)
+                       * (along < 20))
+    for _ in range(420):
+        bx, by = rng.integers(0, SIZE, 2)
+        heading = rng.integers(16)
+        base = cushion[by, bx] * 0.55 + rng.uniform(0.08, 0.24)
+        value = rng.uniform(-0.4, 1.2)
+        for _ in range(rng.integers(3, 11)):
+            cx, cy = bx + int(rng.normal(0, 9)), by + int(rng.normal(0, 9))
+            blade = strands[(heading + rng.integers(-3, 4)) % 16]
+            ix = np.ix_(np.arange(cy - 22, cy + 23) % SIZE, np.arange(cx - 22, cx + 23) % SIZE)
+            top = base + 0.1 * blade
+            win = (blade > 0.08) & (top > height[ix])
+            height[ix] = np.where(win, top, height[ix])
+            shade[ix] = np.where(win, value, shade[ix])
     height = unit(height)
     normal = normal_of(ndi.gaussian_filter(height, 0.7, mode="wrap"), 11)
     lit = normal @ np.array([-0.55, 0.45, 0.70], np.float32)
@@ -159,6 +185,141 @@ def cedar_moss(out):
                        + np.clip(-patch, 0, 1) * np.array([-0.18, -0.04, 0.10], np.float32))
     rough = 0.93 - 0.08 * np.clip(height - 0.7, 0, 1) + 0.04 * noise(20, 20, 133)
     save(out, "cedar_moss", albedo, height, normal, rough)
+
+
+def wet_mud(out, name="wet_mud", k=1.0, level=0.33):
+    """2 m tile (k times wider with k): churned dark mud with glossy puddles in the hollows and a few pebbles."""
+    wx, wy = noise(70, 70, 301) * 0.05 / k, noise(70, 70, 302) * 0.05 / k
+    clod, cid, off = cells(round(9 * k), round(9 * k), 303, wx, wy, jitter=1.0)
+    stones, sid, soff = cells(round(17 * k), round(17 * k), 304, wx, wy, jitter=1.0)
+    keep = per_cell(sid, 305, 0, 1) > 0.84
+    pebble = np.where(keep, np.sqrt(np.clip(1 - (np.hypot(soff[..., 0], soff[..., 1] * 1.15) / 0.27) ** 2, 0, 1)), 0)
+    ground = unit(noise(170, 170, 306) * 0.55 + noise(55, 55, 307) * 0.3 + np.clip(clod / 0.5, 0, 1) * 0.16
+                  + noise(14, 14, 308) * 0.07 + noise(4, 4, 309) * 0.03)
+    water = np.clip((level - ground) / 0.035, 0, 1)
+    height = np.maximum(ground, level) + pebble * 0.16 * (1 - water * 0.5)
+    height = unit(height)
+    normal = normal_of(ndi.gaussian_filter(height, 0.8, mode="wrap"), 14)
+    lit = normal @ np.array([-0.55, 0.45, 0.70], np.float32)
+    tone = 0.20 + 0.55 * ground + 0.25 * (lit - 0.65) + 0.06 * noise(8, 8, 310) + 0.04 * per_cell(cid, 311)
+    albedo = ramp(np.clip(tone, 0, 1), [(0, "#17120f"), (0.3, "#2c2219"), (0.55, "#463524"),
+                                        (0.78, "#665037"), (1, "#8b7453")])
+    pool = ramp(unit(noise(120, 120, 312)), [(0, "#141a1b"), (1, "#263232")])
+    albedo = albedo * (1 - 0.85 * water[..., None]) + pool * 0.85 * water[..., None]
+    rock = ramp(np.clip(0.12 + 0.34 * pebble + 0.45 * (lit - 0.6) + 0.14 * per_cell(sid, 313), 0, 1),
+                [(0, "#1f1a16"), (0.5, "#4f463c"), (1, "#8e8270")])
+    mask = np.clip(pebble * 2.2, 0, 1)[..., None]
+    albedo = albedo * (1 - mask) + rock * mask
+    damp = np.clip((level + 0.14 - ground) / 0.14, 0, 1)
+    albedo *= 1 - 0.22 * (damp * (1 - water))[..., None] * (1 - mask)
+    rough = 0.82 - 0.45 * damp + 0.05 * noise(20, 20, 314)
+    rough = np.where(water > 0.5, 0.06, rough)
+    rough = rough * (1 - mask[..., 0]) + 0.45 * mask[..., 0]
+    save(out, name, albedo, height, normal, rough)
+
+
+def wet_stone(out):
+    """2 m tile: rounded dark stones, damp and slightly mossy in the joints."""
+    wx = noise(60, 60, 401) * 0.035 + noise(12, 12, 402) * 0.008
+    wy = noise(60, 60, 403) * 0.035 + noise(12, 12, 404) * 0.008
+    edge, sid, off = cells(5, 7, 405, wx, wy)
+    bevel = np.clip(edge / 0.32, 0, 1) ** 0.5
+    facet = off[..., 0] * per_cell(sid, 406) * 0.3 + off[..., 1] * per_cell(sid, 407) * 0.3
+    chips, _, _ = cells(19, 23, 408, wx * 1.5, wy * 1.5)
+    grain = noise(30, 30, 409) * 0.6 + noise(7, 7, 410) * 0.3 + noise(2, 2, 411) * 0.1
+    height = unit(bevel * 0.62 + per_cell(sid, 412) * 0.1 + facet * 0.35 + np.clip(chips / 0.25, 0, 1) * 0.05
+                  + grain * 0.07)
+    normal = normal_of(ndi.gaussian_filter(height, 0.8, mode="wrap"), 20)
+    lit = normal @ np.array([-0.55, 0.45, 0.70], np.float32)
+    joint = 1 - np.clip(edge / 0.08, 0, 1)
+    tone = 0.40 + 0.34 * (lit - 0.6) + 0.13 * per_cell(sid, 413) + 0.12 * grain
+    albedo = ramp(np.clip(tone, 0, 1), [(0, "#15191c"), (0.3, "#2f373b"), (0.55, "#515b5c"),
+                                        (0.8, "#7b827c"), (1, "#a9ab9e")])
+    albedo = albedo * (1 - 0.75 * joint[..., None]) + np.array([0.05, 0.06, 0.05], np.float32) * 0.75 * joint[..., None]
+    moss = np.clip((np.clip(1 - edge / 0.22, 0, 1) + noise(90, 90, 414) * 0.9 - 0.75) * 1.6, 0, 1)
+    moss *= np.clip(0.6 + noise(4, 4, 415), 0, 1)
+    green = ramp(unit(noise(6, 6, 416) + noise(40, 40, 417)), [(0, "#152313"), (0.6, "#33491f"), (1, "#66762c")])
+    albedo = albedo * (1 - moss[..., None]) + green * moss[..., None]
+    soaked = np.clip(noise(150, 150, 418) * 1.5 + 0.2, 0, 1)
+    albedo *= 1 - 0.18 * soaked[..., None]
+    rough = 0.55 - 0.35 * soaked + 0.2 * joint + 0.05 * grain
+    rough = rough * (1 - moss) + 0.92 * moss
+    save(out, "wet_stone", albedo, height, normal, rough)
+
+
+def cedar_bark(out):
+    """2 m tile: red cedar with deep vertical furrows and stringy ridges, V along the trunk."""
+    wx = noise(40, 220, 501) * 0.028 + noise(12, 60, 502) * 0.007
+    wy = noise(90, 90, 503) * 0.02
+    ridge, rid, off = cells(11, 2, 504, wx, wy)
+    split, pid, _ = cells(27, 4, 505, wx * 1.3, wy)
+    body = np.clip(ridge / 0.30, 0, 1) ** 0.55
+    plate = np.clip(split / 0.16, 0, 1) ** 0.6
+    fibre = noise(3, 70, 506) * 0.6 + noise(2, 24, 507) * 0.3 + noise(6, 160, 508) * 0.5
+    height = unit(body * 0.62 + plate * 0.18 + per_cell(rid, 509) * 0.1 + per_cell(pid, 510) * 0.05
+                  + fibre * 0.09)
+    normal = normal_of(ndi.gaussian_filter(height, 0.7, mode="wrap"), 24)
+    lit = normal @ np.array([-0.55, 0.45, 0.70], np.float32)
+    furrow = np.clip(1 - ridge / 0.11, 0, 1)
+    tone = (0.12 + 0.55 * height + 0.25 * (lit - 0.6) + 0.12 * fibre + 0.07 * per_cell(pid, 511)
+            - 0.15 * furrow)
+    albedo = ramp(np.clip(tone, 0, 1), [(0, "#1a0b0a"), (0.22, "#3c1710"), (0.45, "#6e2b18"),
+                                        (0.68, "#a34a25"), (0.86, "#cd7338"), (1, "#eaa460")])
+    silver = np.clip(noise(40, 200, 512) * 1.6 - 0.6, 0, 1) * body
+    albedo = albedo * (1 - 0.4 * silver[..., None]) + np.array([0.55, 0.47, 0.42], np.float32) * 0.4 * silver[..., None]
+    rough = 0.9 - 0.08 * np.clip(height - 0.6, 0, 1) + 0.06 * furrow
+    save(out, "cedar_bark", albedo, height, normal, rough)
+
+
+def bank_earth(out, name="bank_earth", k=1.0):
+    """2 m tile (k times wider with k) for embankments and mounds: packed earth with stones and roots running down the
+    slope (V up the slope), a few tufts of dry grass."""
+    wx, wy = noise(60, 60, 601) * 0.04 / k, noise(60, 60, 602) * 0.04 / k
+    ground = noise(130, 130, 603) * 0.5 + noise(40, 40, 604) * 0.3 + noise(12, 12, 605) * 0.14 + noise(3, 3, 606) * 0.06
+    stones, sid, off = cells(round(11 * k), round(11 * k), 607, wx, wy, jitter=1.0)
+    size = per_cell(sid, 608, 0.2, 0.55)
+    keep = per_cell(sid, 609, 0, 1) > (0.6 if k == 1 else 0.68)
+    dome = np.where(keep, np.sqrt(np.clip(1 - (np.hypot(off[..., 0], off[..., 1] * 1.25) / size) ** 2, 0, 1)), 0)
+    y, x = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32)
+    rng = np.random.default_rng(610)
+    root = np.zeros_like(ground)
+    for _ in range(round(34 * k * k)):
+        cx, cy = rng.uniform(0, SIZE), rng.uniform(0, SIZE)
+        heading, width, length = rng.normal(np.pi / 2, 0.45), rng.uniform(3, 9), rng.integers(90, 200)
+        for k in range(length):
+            heading += rng.normal(0, 0.09)
+            cx, cy = (cx + 2.2 * np.cos(heading)) % SIZE, (cy + 2.2 * np.sin(heading)) % SIZE
+            r = max(width * (1 - k / length), 1.0)
+            span = int(r) + 1
+            gy, gx = np.mgrid[-span:span + 1, -span:span + 1].astype(np.float32)
+            disc = np.sqrt(np.clip(1 - (gx ** 2 + gy ** 2) / r ** 2, 0, 1)) * (0.4 + 0.6 * r / 9)
+            ix = np.ix_(np.arange(int(cy) - span, int(cy) + span + 1) % SIZE,
+                        np.arange(int(cx) - span, int(cx) + span + 1) % SIZE)
+            root[ix] = np.maximum(root[ix], disc)
+    height = unit(ground * 0.34 + dome * 0.5 + root * 0.36)
+    normal = normal_of(ndi.gaussian_filter(height, 0.8, mode="wrap"), 16)
+    lit = normal @ np.array([-0.55, 0.45, 0.70], np.float32)
+    shadow = np.clip((ndi.gaussian_filter(height, 6, mode="wrap") - height) * 4, 0, 1)
+    tone = 0.45 + 0.35 * ground + 0.22 * (lit - 0.65) - 0.25 * shadow + 0.07 * noise(5, 5, 611)
+    albedo = ramp(np.clip(tone, 0, 1), [(0, "#1d150f"), (0.3, "#3d2c1d"), (0.55, "#62492e"),
+                                        (0.8, "#8c6c43"), (1, "#b2925f")])
+    rock = ramp(np.clip(0.22 + 0.36 * dome + 0.45 * (lit - 0.6) + 0.17 * per_cell(sid, 612) + 0.1 * noise(9, 9, 613), 0, 1),
+                [(0, "#26241f"), (0.5, "#6a655a"), (1, "#b2aa95")])
+    mask = np.clip(dome * 4, 0, 1)[..., None]
+    albedo = albedo * (1 - mask) + rock * mask
+    wood = ramp(np.clip(0.4 + 0.5 * (lit - 0.6) + 0.15 * noise(3, 14, 614), 0, 1),
+                [(0, "#24160f"), (0.5, "#5b4028"), (1, "#a8875c")])
+    twig = np.clip(root * 6, 0, 1)[..., None]
+    albedo = albedo * (1 - twig) + wood * twig
+    tuft = np.clip((noise(70, 70, 615) - 0.35) * 2.2, 0, 1) * np.clip(noise(2, 9, 616) * 2, 0, 1)
+    grass = ramp(unit(noise(5, 5, 617)), [(0, "#3f4420"), (1, "#a5a155")])
+    albedo = albedo * (1 - tuft[..., None]) + grass * tuft[..., None]
+    if k > 1:
+        # metre-wide patches of drier and damper earth, so a wide tile does not read as uniform
+        patch = np.clip(noise(700, 700, 619) * 1.3, -1, 1)[..., None]
+        albedo = albedo * (1 + patch * np.array([0.12, 0.09, 0.05], np.float32))
+    rough = 0.9 - 0.1 * mask[..., 0] + 0.04 * noise(20, 20, 618)
+    save(out, name, albedo, height, normal, rough)
 
 
 def detail(out, name, painting, repeat, strength, rough_mean, rough_spread, turn=0):
@@ -201,7 +362,23 @@ def details(out):
     detail(out, "reed", "surface_thatch_muse", 1, 9, 0.85, 0.08)
 
 
+def terrain(out):
+    """4096 px versions for Terrain3D (same size as the other layers of a land), about 7 m
+    wide, saved as PNG with the names of the terrain layers."""
+    global SIZE
+    SIZE = 4096
+    bank_earth(out, "terrain_bank", 3.5)
+    wet_mud(out, "terrain_wetmud", 3.5, level=0.205)
+
+
 if __name__ == "__main__":
+    if sys.argv[2:] == ["terrain"]:
+        terrain(sys.argv[1])
+        sys.exit()
     gorge_rock(sys.argv[1])
     cedar_moss(sys.argv[1])
+    wet_mud(sys.argv[1])
+    wet_stone(sys.argv[1])
+    cedar_bark(sys.argv[1])
+    bank_earth(sys.argv[1])
     details(sys.argv[1])

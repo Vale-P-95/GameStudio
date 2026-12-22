@@ -151,6 +151,10 @@ atlas (no UV or mesh change):
 |---|---|---|---|
 | `gorge_rock` | 3 m, projected on three world axes, V vertical | RGB colour, A height | RGB normal (OpenGL), A roughness |
 | `cedar_moss` | 1.5 m | RGB colour, A height | RGB normal (OpenGL), A roughness |
+| `wet_mud` | 2 m, Stillmere ground near water, glossy puddles | RGB colour, A height | same |
+| `wet_stone` | 2 m, damp stones with moss in the joints | RGB colour, A height | same |
+| `cedar_bark` | 2 m, V along the trunk | RGB colour, A height | same |
+| `bank_earth` | 2 m, embankments: earth, stones, roots, V up the slope | RGB colour, A height | same |
 
 Close-up grain to lay over the shared building atlas (triplanar, on top of its relief, per land):
 `*_detail_albedo.webp` (grey multiply, alpha = weight) and `*_detail_normal_rough.webp`.
@@ -162,3 +166,7 @@ Close-up grain to lay over the shared building atlas (triplanar, on top of its r
 | `reed` | 1.0 | reed roofs |
 
 Thick moss roofs can use `cedar_moss` as their detail or surface.
+
+`gorge_materials.py <out_dir> terrain` writes `terrain_bank` and `terrain_wetmud` at 4096 px
+(about 7 m, PNG, height and roughness in alpha) for Terrain3D, where all layers of a land need
+the same size.

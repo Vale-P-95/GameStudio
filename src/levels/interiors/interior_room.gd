@@ -83,8 +83,12 @@ func _process(delta: float) -> void:
 	if not _hearths.is_empty():
 		# The bounced firelight on walls and ceiling breathes with the flames, a little less.
 		var level := lerpf(1.0, _hearths[0].level, 0.6)
-		for mesh in _glowing:
-			mesh.set_instance_shader_parameter(&"fire_level", level)
+		# A prop Wren takes is freed: it leaves the list with it.
+		for i in range(_glowing.size() - 1, -1, -1):
+			if is_instance_valid(_glowing[i]):
+				_glowing[i].set_instance_shader_parameter(&"fire_level", level)
+			else:
+				_glowing.remove_at(i)
 
 
 ## Reads the interiors file. Returns an empty Dictionary when it is missing or not valid.

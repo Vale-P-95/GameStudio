@@ -10,9 +10,14 @@
 [ext_resource type="Resource" path="res://src/resources/tools/smoke.tres" id="8_smoke"]
 [ext_resource type="Resource" path="res://src/resources/tools/cucumber.tres" id="9_cucumber"]
 [ext_resource type="Resource" path="res://src/resources/tools/bandage.tres" id="10_bandage"]
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="11_ammo"]
+[ext_resource type="Resource" path="res://src/resources/ammo/river_stone.tres" id="12_stone"]
+[ext_resource type="Resource" path="res://src/resources/ammo/clay_shot.tres" id="13_clay"]
+[ext_resource type="Resource" path="res://src/resources/ammo/colour_ball.tres" id="14_colour"]
 
 [resource]
 script = ExtResource("5_4vm8b")
 melee_weapons = Array[ExtResource("1_0pkst")]([ExtResource("2_3g6c1"), ExtResource("3_3awdp")])
 ranged_weapon = ExtResource("4_quxd4")
+sling_ammo = Array[ExtResource("11_ammo")]([ExtResource("12_stone"), ExtResource("13_clay"), ExtResource("14_colour")])
 quick_tools = Array[ExtResource("6_tool")]([ExtResource("7_bait"), ExtResource("8_smoke"), ExtResource("9_cucumber"), ExtResource("10_bandage")])

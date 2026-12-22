@@ -81,17 +81,14 @@ func _build() -> void:
 	var centre := CenterContainer.new()
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(centre)
-	var page := PanelContainer.new()
-	var style := UiPalette.box(UiPalette.PAPER, UiPalette.SEPIA, 2)
-	style.set_content_margin_all(24.0)
-	page.add_theme_stylebox_override("panel", style)
-	page.custom_minimum_size = Vector2(620, 0)
+	var page := PaperPanel.new(&"page", Vector2(110, 120))
+	page.custom_minimum_size = Vector2(UiKit.px(1080), 0)
 	centre.add_child(page)
 	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 8)
+	list.add_theme_constant_override("separation", 4)
 	page.add_child(list)
-	list.add_child(_label(tr("UI.BENCH.TITLE"), 26))
-	list.add_child(_label(tr("UI.BENCH.MAKE"), 20))
+	list.add_child(UiKit.label(tr("UI.BENCH.TITLE"), 48, UiKit.title_font()))
+	list.add_child(UiKit.label(tr("UI.BENCH.MAKE"), 34, UiKit.title_font()))
 	var recipes := _catalog.consumables()
 	recipes.sort_custom(
 		func(a: ConsumableData, b: ConsumableData) -> bool: return String(a.id) < String(b.id)
@@ -100,18 +97,18 @@ func _build() -> void:
 		# The slice is Stillmere: later lands add their recipes when they open.
 		if item.recipe.is_empty() or item.land > 1:
 			continue
-		var button := _button()
+		var button := Button.new()
 		button.pressed.connect(make.bind(item.id))
 		list.add_child(button)
 		_recipe_buttons[item.id] = button
-	list.add_child(_label(tr("UI.BENCH.BELT"), 20))
+	list.add_child(UiKit.label(tr("UI.BENCH.BELT"), 34, UiKit.title_font()))
 	for slot in QuickToolBelt.SLOTS:
-		var button := _button()
+		var button := Button.new()
 		button.pressed.connect(cycle_slot.bind(slot))
 		UiSounds.click(button)
 		list.add_child(button)
 		_slot_buttons.append(button)
-	_close = _button()
+	_close = Button.new()
 	_close.text = tr("UI.BENCH.CLOSE")
 	_close.pressed.connect(close)
 	UiSounds.click(_close)
@@ -158,30 +155,3 @@ func _refresh() -> void:
 		_slot_buttons[slot].text = tr("UI.BENCH.SLOT").format(
 			{"n": slot + 1, "name": t.display_name if t != null else "-"}
 		)
-
-
-## A button readable on the paper of the page, with a visible focus for the pad.
-func _button() -> Button:
-	var button := Button.new()
-	for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
-		button.add_theme_color_override(state, UiPalette.SEPIA)
-	button.add_theme_color_override("font_disabled_color", Color(UiPalette.SEPIA, 0.55))
-	for state in ["normal", "hover", "pressed", "disabled"]:
-		var fill := (
-			Color(UiPalette.GOLD, 0.18) if state == "hover" else Color(UiPalette.SEPIA, 0.06)
-		)
-		var style := UiPalette.box(fill, Color(UiPalette.SEPIA, 0.45), 1)
-		style.set_content_margin_all(8.0)
-		button.add_theme_stylebox_override(state, style)
-	button.add_theme_stylebox_override(
-		"focus", UiPalette.box(Color(UiPalette.GOLD, 0.0), UiPalette.GOLD, 3)
-	)
-	return button
-
-
-func _label(text: String, size: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", UiPalette.SEPIA)
-	return label
