@@ -1,0 +1,357 @@
+{
+ "id": "cedar_mature",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 8.3,
+   "result": {
+    "step": "prep",
+    "tris_raw": 498310,
+    "welded_verts": 130016,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 15.2744,
+    "height_total_m": 18.0,
+    "tris_high": 498310,
+    "dimensions_m": [
+     0.569,
+     0.551,
+     1.178
+    ],
+    "seconds": 7.7
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.4,
+   "result": {
+    "step": "decimate",
+    "tris_before": 498310,
+    "tris_low": 24000,
+    "opposite_face_edges": 7892,
+    "edges": 36000,
+    "seconds": 6.8
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 1.0,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "cedar_mature": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/cedar/out/cedar_mature/_work/cedar_mature_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 128.0,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.43393,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Cedar_Mature_N.png",
+     "basecolor": "//../textures/T_Cedar_Mature_BC.png",
+     "roughness": "//../textures/T_Cedar_Mature_R.png",
+     "ao": "//../textures/T_Cedar_Mature_AO.png"
+    },
+    "saved": "/tmp/cedar/out/cedar_mature/_work/cedar_mature_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "material": "M_Cedar_Mature",
+    "maps": {
+     "basecolor": "T_Cedar_Mature_BC.png",
+     "roughness": "T_Cedar_Mature_R.png",
+     "ao": "T_Cedar_Mature_AO.png",
+     "normal": "T_Cedar_Mature_N.png"
+    },
+    "assigned": [
+     "cedar_mature"
+    ],
+    "saved": "/tmp/cedar/out/cedar_mature/_work/cedar_mature_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Cedar_Mature"
+    ],
+    "images": [
+     "//textures/T_Cedar_Mature_AO.png",
+     "//textures/T_Cedar_Mature_BC.png",
+     "//textures/T_Cedar_Mature_N.png",
+     "//textures/T_Cedar_Mature_R.png"
+    ],
+    "tris": 24000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 1.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=0.0025 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": 0.0025,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cedar_mature": {
+      "verts": 11228,
+      "faces": 24000,
+      "tris": 24000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 2.15,
+      "uv_coverage_pct": 25.5
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cedar_mature": {
+      "LOD0": 24000,
+      "LOD1": 7200,
+      "LOD2": 5244
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/cedar/out/cedar_mature/cedar_mature.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/cedar/out/cedar_mature/cedar_mature.glb",
+      "ok": true,
+      "kb": 45328.5,
+      "objects": [
+       "cedar_mature"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 24000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/cedar/out/cedar_mature/cedar_mature.glb",
+    "bytes": 46416400,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 24000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      8.7289038,
+      8.4061904,
+      17.9964707
+     ],
+     "center_m": [
+      -0.004982948303222656,
+      0.014299154281616211,
+      9.000765222357586
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 24000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      8.7289038,
+      8.4061904,
+      17.9964707
+     ],
+     "center_m": [
+      -0.004982948303222656,
+      0.014299154281616211,
+      9.000765222357586
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/cedar/out/cedar_mature/cedar_mature_LOD1.glb",
+      "ok": true,
+      "kb": 44253.7,
+      "objects": [
+       "cedar_mature_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 7200,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/cedar/out/cedar_mature/cedar_mature_LOD2.glb",
+      "ok": true,
+      "kb": 44101.1,
+      "objects": [
+       "cedar_mature_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 5244,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.4,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 24000,
+ "dimensions_m": [
+  8.7289038,
+  8.4061904,
+  17.9964707
+ ],
+ "error": "10_review fallito (codice -6); vedi /tmp/cedar/out/cedar_mature/pipeline_log.txt",
+ "seconds": 158.1
+}
