@@ -4,6 +4,14 @@ class_name StillmereLevels
 extends RefCounted
 
 const DIR := "res://assets/art/3d/environments/stillmere/"
+## The alders of the kit give way to those of the marsh (TreeLibrary).
+const ALDER_PIECE := "stillmere_alder_a"
+const ALDER := {
+	"model": ["tree_alder_a", "tree_alder_b", "tree_alder_lean_a"],
+	"atlas": "alder",
+	"lod_ends": [32.0, 90.0],
+	"visible_to": 560.0,
+}
 ## Distance in metres at which each level of detail takes over.
 const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 ## Metres around a module, and around a house or a tower, where no plant grows.
@@ -44,8 +52,10 @@ static func footprints(path: String) -> Array:
 	return discs
 
 
-static func _build_piece(entry: Dictionary) -> StaticBody3D:
+static func _build_piece(entry: Dictionary) -> Node3D:
 	var piece := String(entry["piece"])
+	if piece == ALDER_PIECE:
+		return _build_alder(entry)
 	var body := StaticBody3D.new()
 	body.name = piece
 	body.collision_layer = StillmereWorld.LAYER_WORLD
@@ -87,6 +97,19 @@ static func _build_piece(entry: Dictionary) -> StaticBody3D:
 		solid.free()
 	KitExtras.add(body, piece)
 	return body
+
+
+## An alder of the marsh in place of the round crown of the kit, picked by where it stands.
+static func _build_alder(entry: Dictionary) -> Node3D:
+	var foot := Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
+	var variant := absi(hash(foot))
+	var grow := float(entry["sy"]) * (0.8 + 0.3 * float(variant % 100) / 100.0)
+	var turn := Basis(Vector3.UP, deg_to_rad(float(entry["yaw"])))
+	var spec := ALDER.duplicate()
+	spec["scale"] = grow
+	var tree := TreeLibrary.build(spec, Transform3D(turn, foot), variant)
+	tree.name = ALDER_PIECE
+	return tree
 
 
 static func _instance(piece: String, suffix: String) -> Node3D:

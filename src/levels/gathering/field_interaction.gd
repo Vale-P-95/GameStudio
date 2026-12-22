@@ -156,7 +156,7 @@ func restock() -> void:
 ## Opens the binder's bench over the game.
 func open_bench() -> BenchPanel:
 	var bench := BenchPanel.new()
-	bench.setup(_stores, catalog, _player.belt, _all_tools())
+	bench.setup(_stores, catalog, _player.belt, _all_tools(), GameSession.skills)
 	add_child(bench)
 	return bench
 
