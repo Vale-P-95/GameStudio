@@ -47,7 +47,7 @@ Arena S06e Cut Clearing, ellisse 76 × 60 m, 26 ceppi bassi, 6 tronchi, piste di
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `hodag_gore` | Horn gore | 1 | bianco, parabile: abbassa la testa e raspa: bagliore bianco sulle corna, sbuffo | 0.7 s | 0.2 s | 0.8 s | 18 / 25 | parata, guardia, schivata | hodag_spine_sweep, pausa |
 | `hodag_spine_sweep` | Spine sweep | 1 | bianco, parabile: si gira di fianco, le spine si alzano con un fruscio | 0.5 s | 0.25 s | 0.6 s | 12 / 15 | parata, guardia, schivata | hodag_gore, pausa |
-| `hodag_charge` | Charge | 2 | rosso, da schivare: guarda la polla nera, poi bagliore rosso inchiostro e zoccoli che raspano due volte | 0.9 s | 0.75 s | 1.1 s | 24 / 40 | schivata, copertura piena | pausa 1,5 s (fianco scoperto) |
+| `hodag_charge` | Charge | 2 | rosso, da schivare: guarda la polla nera, poi bagliore rosso inchiostro e zoccoli che raspano due volte | 0.9 s | 0.6 s | 1.1 s | 24 / 40 | schivata, copertura piena | pausa 1,5 s (fianco scoperto) |
 | `hodag_bellow` | Bellow | 2 | rosso, da schivare: si impenna e gonfia il petto: bagliore rosso; chi è entro 4 m barcolla | 0.8 s | 0.3 s | 0.9 s | 0 / 30 | schivata, copertura piena | hodag_charge |
 
 ### Azioni del racconto
