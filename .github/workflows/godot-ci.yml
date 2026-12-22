@@ -23,6 +23,9 @@ concurrency:
 env:
   # Deve coincidere con la versione dell'editor usata dal team e con il tag dell'immagine.
   GODOT_VERSION: "4.7.2"
+  # Nei test le texture si importano ridotte: la cache dell'import a piena risoluzione pesava
+  # 8,9 GB e con i 5,6 GB di LFS superava il limite di 10 GB, così GitHub le cancellava a turno.
+  CI_TEXTURE_LIMIT: "512"
   # Cartelle con .gdignore (Godot non le importa) e sorgenti .blend (tolti prima dell'import).
   LFS_EXCLUDE: "production/**,design/**,docs/**,marketing/**,tools/**,steam/**,*.blend,assets/art/environments/materials/painted/**,assets/art/environments/materials/surfaces/**"
 
@@ -38,6 +41,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # 2: serve il genitore del commit di merge per l'elenco dei file della PR.
+          fetch-depth: 2
 
       - name: Verifica file
         id: check
@@ -51,6 +57,15 @@ jobs:
             has_tests=true
           fi
           if [ "$has_project" = true ] && [ -f export_presets.cfg ]; then has_presets=true; fi
+          # PR di soli documenti: niente import né test. I dati .json sotto design/ li leggono
+          # i test, quindi contano solo i .md e le cartelle senza file letti dal gioco.
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            changed=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
+            if [ -n "$changed" ] && ! grep -qvE '\.md$|^(production|marketing|steam)/' <<< "$changed"; then
+              has_tests=false
+              echo "::notice::PR di soli documenti: import e test saltati."
+            fi
+          fi
           {
             echo "has_project=$has_project"
             echo "has_tests=$has_tests"
@@ -113,21 +128,36 @@ jobs:
           path: .git/lfs
           key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
 
-      # Cache dell'import: con le creature a 4K l'import da zero dura oltre 10 minuti.
-      # Su una chiave nuova si riparte dalla cache più vicina e Godot reimporta solo i file cambiati.
-      # Godot estrae le texture dei .glb accanto al modello (*_T_*.png, non in git):
-      # vanno in cache con .godot, altrimenti un .glb non cambiato non viene
-      # reimportato e le sue texture mancano. v2: le cache vecchie non le hanno.
+      # Cache dell'import: si salva solo su main (passo dopo l'import), le PR la leggono soltanto,
+      # così non riempiono il limite di 10 GB. Godot estrae le texture dei .glb accanto al
+      # modello (*_T_*.png, non in git): vanno in cache con .godot, altrimenti un .glb non
+      # cambiato non viene reimportato e le sue texture mancano. v3: texture ridotte.
       - name: Cache dell'import Godot
-        uses: actions/cache@v4
+        id: import-cache
+        uses: actions/cache/restore@v4
         with:
           path: |
             .godot
             assets/**/*_T_*.png
             assets/**/*_T_*.png.import
-          key: godot-import-v2-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
+          key: godot-import-v3-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
           restore-keys: |
-            godot-import-v2-${{ runner.os }}-
+            godot-import-v3-${{ runner.os }}-
+
+      # Solo nella copia di lavoro della CI: limite di lato per le texture, sia nei .import
+      # versionati sia per i file nuovi (importer_defaults).
+      - name: Riduci le texture per i test
+        shell: bash
+        run: |
+          set -euo pipefail
+          { grep -rlZ --include='*.import' '^importer="texture"' assets addons || true; } \
+            | xargs -0 -r sed -i "s|^process/size_limit=.*|process/size_limit=${CI_TEXTURE_LIMIT}|"
+          if grep -q '^\[importer_defaults\]' project.godot; then
+            echo "::warning::project.godot ha già [importer_defaults]: i file nuovi restano interi."
+          else
+            printf '\n[importer_defaults]\n\ntexture={\n"process/size_limit": %s\n}\n' \
+              "$CI_TEXTURE_LIMIT" >> project.godot
+          fi
 
       - name: Import del progetto
         shell: bash
@@ -144,6 +174,20 @@ jobs:
             echo "::error::Errori durante l'import del progetto."
             exit 1
           fi
+          # Le texture estratte dai .glb restano intere sul disco: si riducono e si reimportano.
+          godot --headless --path . -s tools/ci/shrink_textures.gd -- "$CI_TEXTURE_LIMIT"
+          timeout 900 godot --headless --path . --import
+          du -sh .godot
+
+      - name: Salva la cache dell'import (solo main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.import-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .godot
+            assets/**/*_T_*.png
+            assets/**/*_T_*.png.import
+          key: ${{ steps.import-cache.outputs.cache-primary-key }}
 
       - name: Esegui GdUnit4
         shell: bash
