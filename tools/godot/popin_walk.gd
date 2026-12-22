@@ -3,10 +3,10 @@
 ##
 ## Usage (windowed, Forward+):
 ##   godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync \
-##     res://tools/godot/popin_walk.tscn -- <land> <x0> <z0> <x1> <z1> <out> [film|bench] [noblend]
+##     res://tools/godot/popin_walk.tscn -- <land> <x0> <z0> <x1> <z1> <out> [film|bench] [blend]
 ## `film` saves one frame every STEP and writes the change between frames: a pop or a flash is
 ## a frame that changes much more than its neighbours. `bench` only measures times and draws,
-## and lists every slow frame with where its time went. `noblend` turns off the blend between
+## and lists every slow frame with where its time went. `blend` turns on the blend between
 ## shadow cascades, to compare.
 extends Node
 
@@ -52,8 +52,8 @@ func _ready() -> void:
 	_stand(camera, world, from, way)
 	for i in WARMUP:
 		await get_tree().process_frame
-	if args.has("noblend"):
-		world.sun.directional_shadow_blend_splits = false
+	if args.has("blend"):
+		world.sun.directional_shadow_blend_splits = true
 	var rid := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(rid, true)
 	var frames := int(from.distance_to(to) / SPEED * 60.0)

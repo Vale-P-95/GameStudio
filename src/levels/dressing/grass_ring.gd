@@ -14,6 +14,9 @@ const SHADER := preload("res://assets/art/shaders/storybook_grass.gdshader")
 const LITTER_SHADER := preload("res://assets/art/shaders/storybook_litter.gdshader")
 ## Cells refilled in one frame while the viewer walks.
 const CELLS_PER_FRAME := 2
+## Time all the rings of a land share in one frame to fill cells while the viewer walks
+## (microseconds). A longer queue means a start or a jump, and is filled at full pace.
+const FRAME_BUDGET_USEC := 3000
 const COLOUR_KEYS := {
 	"root": "root_color",
 	"body": "body_color",
@@ -21,6 +24,10 @@ const COLOUR_KEYS := {
 	"fresh": "fresh_color",
 	"ear": "ear_color",
 }
+
+## Shared by every ring: the frame being filled and the time spent in it.
+static var _budget_frame := -1
+static var _budget_spent := 0
 
 var _spec: Dictionary = {}
 var _height_source: Callable
@@ -116,9 +123,18 @@ func _process(_delta: float) -> void:
 	if camera == null or _spec.is_empty():
 		return
 	follow(camera.global_position)
+	var walking := _waiting.size() <= 2 * (2 * _reach + 1)
+	var frame := Engine.get_process_frames()
+	if frame != _budget_frame:
+		_budget_frame = frame
+		_budget_spent = 0
 	for i in CELLS_PER_FRAME:
+		if walking and _budget_spent >= FRAME_BUDGET_USEC:
+			return
+		var start := Time.get_ticks_usec()
 		if not _fill_next():
 			return
+		_budget_spent += Time.get_ticks_usec() - start
 
 
 ## Moves the square of cells so that it is centred on `viewer`; new cells wait their turn.

@@ -15,6 +15,8 @@ const FARTHER := 1.15
 ## A thing starts to dissolve at this share of its vanishing distance.
 const FADE_FROM := 0.82
 const DONE := &"draw_distance_done"
+## A node with more children than this is a container of the land, not one modelled piece.
+const PIECE_PARTS := 16
 
 ## Dithered copies of the plain materials, by material and distance.
 var _faded: Dictionary[String, BaseMaterial3D] = {}
@@ -57,9 +59,22 @@ func soften(node: GeometryInstance3D) -> void:
 	_dither(node, vanish)
 
 
-## True when a sibling takes over where this one ends: a swap of levels, not a disappearance.
+## True when another node takes over where this one ends: a swap of levels, not a
+## disappearance. The next level may be a sibling, or sit in a sibling scene of the same piece.
 func _is_level_switch(node: GeometryInstance3D, end: float) -> bool:
-	for other in node.get_parent().get_children():
+	var holder := node.get_parent()
+	if _takes_over(holder.get_children(), node, end):
+		return true
+	var land := get_parent()
+	while holder != land and holder.get_child_count() <= PIECE_PARTS:
+		if _takes_over(holder.find_children("*", "GeometryInstance3D", true, false), node, end):
+			return true
+		holder = holder.get_parent()
+	return false
+
+
+func _takes_over(nodes: Array[Node], node: GeometryInstance3D, end: float) -> bool:
+	for other in nodes:
 		var next := other as GeometryInstance3D
 		if next != null and next != node and is_equal_approx(next.visibility_range_begin, end):
 			return true

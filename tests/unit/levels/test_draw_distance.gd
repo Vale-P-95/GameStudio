@@ -59,6 +59,22 @@ func test_level_switches_keep_their_distance() -> void:
 	assert_float(far.visibility_range_end).is_greater(900.0)
 
 
+func test_level_in_a_scene_of_its_own_keeps_its_distance() -> void:
+	var piece := Node3D.new()
+	var near_scene := Node3D.new()
+	var far_scene := Node3D.new()
+	var near := _box(45.0)
+	var far := _box(160.0)
+	far.visibility_range_begin = 45.0
+	near_scene.add_child(near)
+	far_scene.add_child(far)
+	piece.add_child(near_scene)
+	piece.add_child(far_scene)
+	_land.add_child(piece)
+	_softener.soften(near)
+	assert_float(near.visibility_range_end).is_equal(45.0)
+
+
 func test_short_ranges_and_alpha_fades_are_left_alone() -> void:
 	var door := _box(20.0)
 	var card := _box(260.0)
