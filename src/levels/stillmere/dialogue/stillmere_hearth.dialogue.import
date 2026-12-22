@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b00f71vhc37af"
+path="res://.godot/imported/stillmere_hearth.dialogue-9486f447b04e684b736ad734de996db7.tres"
+
+[deps]
+
+source_file="res://src/levels/stillmere/dialogue/stillmere_hearth.dialogue"
+dest_files=["res://.godot/imported/stillmere_hearth.dialogue-9486f447b04e684b736ad734de996db7.tres"]
+
+[params]
+
+defaults=true

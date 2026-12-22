@@ -53,6 +53,14 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 	return node
 
 
+## Stillmere has no HUD of its own yet, so it brings the book if nobody else did.
+func _ready() -> void:
+	if get_tree().root.find_children("*", "BestiaryPanel", true, false).is_empty():
+		var book := BestiaryPanel.new()
+		book.name = "Bestiary"
+		add_child(book)
+
+
 func _place(child: Node3D, spot: Array, layout: StillmereLayout, ground: Callable) -> void:
 	var at := layout.poi_position(spot[0])
 	at.x += spot[1].x
