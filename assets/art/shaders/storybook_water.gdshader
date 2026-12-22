@@ -22,6 +22,12 @@ uniform float alpha_deep : hint_range(0.0, 1.0) = 0.94;
 uniform float foam_distance = 0.25;
 uniform float foam_bands = 2.0;
 uniform float foam_speed = 0.12;
+// How white the foam gets; broken into patches so it never draws a solid outline.
+uniform float foam_strength : hint_range(0.0, 1.0) = 0.55;
+// Metres of depth over which the water thins out towards the shore and shows the bed.
+uniform float shore_fade = 0.6;
+// Opacity right at the water's edge, as a share of the opacity of open water.
+uniform float edge_alpha : hint_range(0.0, 1.0) = 0.35;
 
 uniform sampler2D normal_a : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D normal_b : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -135,6 +141,9 @@ void fragment() {
 	float shore = 1.0 - clamp(foam_depth / foam_distance, 0.0, 1.0);
 	float bands = step(0.55, fract(shore * foam_bands + TIME * foam_speed));
 	float foam = clamp(step(0.85, shore) + bands * smoothstep(0.0, 0.25, shore), 0.0, 1.0);
+	// The red channel of the normal map swings around 0.5: use it to tear the foam apart.
+	float tear = texture(normal_a, world_xz * 0.11 + wind_field.xy * TIME * 0.01).r;
+	foam *= smoothstep(0.46, 0.56, tear) * foam_strength;
 	col = mix(col, foam_color, foam);
 
 	vec2 uv = world_xz * wave_scale;
@@ -160,5 +169,7 @@ void fragment() {
 	EMISSION = seen * mirror;
 	ROUGHNESS = mix(roughness, 1.0, foam);
 	SPECULAR = 0.5;
-	ALPHA = clamp(mix(alpha_shallow, alpha_deep, deep) + foam, 0.0, 1.0);
+	float body = mix(alpha_shallow, alpha_deep, deep);
+	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));
+	ALPHA = clamp(body + foam, 0.0, 1.0);
 }
