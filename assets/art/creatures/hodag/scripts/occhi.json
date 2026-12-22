@@ -1,0 +1,3 @@
+{"nome":"Hodag","colori":{"bianco":"7A3A12","iride":"F0A026","bordo":"5A2408","pupilla":"0E0705","palpebra":"2A1C14"},"occhi":[
+{"c":[-0.166,-2.76,1.252],"az":-38,"a":0.052,"su":0.034,"giu":0.034,"gira":4,"angolo":1.0,"iride":[0.004,0,0.030],"pupilla":[0.0085,0.022],"alza":0.05,"rima":0.5},
+{"c":[0.166,-2.76,1.252],"az":38,"a":0.052,"su":0.034,"giu":0.034,"gira":-4,"angolo":1.0,"specchia":true,"iride":[-0.004,0,0.030],"pupilla":[0.0085,0.022],"alza":0.05,"rima":0.5}]}

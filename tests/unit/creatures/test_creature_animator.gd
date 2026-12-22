@@ -7,6 +7,7 @@ const MORE_CLIPS: Array[String] = [
 	"res://src/resources/creatures/animations/basajaun_clips.res",
 	"res://src/resources/creatures/animations/leshy_clips.res",
 ]
+const HODAG_MODEL := "res://assets/art/creatures/hodag/hodag_rigged.glb"
 const CLIPS: Array[StringName] = [&"Idle", &"Walk", &"Run", &"Attack", &"Hit", &"Yield"]
 
 
@@ -67,3 +68,36 @@ func test_clips_stay_in_place() -> void:
 		var a: Vector3 = walk.track_get_key_value(t, 0)
 		var b: Vector3 = walk.track_get_key_value(t, walk.track_get_key_count(t) - 1)
 		assert_float(Vector2(b.x - a.x, b.z - a.z).length()).is_equal(0.0)
+
+
+func _attack(windup: float, active: float, recovery: float) -> AttackData:
+	var attack := AttackData.new()
+	attack.windup = windup
+	attack.active = active
+	attack.recovery = recovery
+	return attack
+
+
+func test_timeline_clip_plays_at_its_own_pace() -> void:
+	var speeds := CreatureAnimator.timeline_scale(1.7, _attack(0.7, 0.2, 0.8), 0.0)
+	assert_float(speeds.x).is_equal_approx(1.0, 0.001)
+	assert_float(speeds.y).is_equal_approx(1.0, 0.001)
+
+
+func test_extra_windup_stretches_only_the_tell() -> void:
+	var speeds := CreatureAnimator.timeline_scale(1.7, _attack(0.7, 0.2, 0.8), 0.3)
+	assert_float(speeds.x).is_equal_approx(0.7, 0.001)
+	assert_float(speeds.y).is_equal_approx(1.0, 0.001)
+
+
+func test_every_hodag_attack_has_its_own_clip_on_time() -> void:
+	var data := load("res://src/resources/creatures/hodag.tres") as CreatureData
+	var model := (load(HODAG_MODEL) as PackedScene).instantiate()
+	var player := model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	for attack in data.attacks:
+		var id := String(attack.id)
+		assert_bool(player.has_animation(attack.id)).override_failure_message(id).is_true()
+		var length := player.get_animation(attack.id).length
+		assert_float(length).override_failure_message(id).is_equal_approx(attack.total_time(), 0.03)
+	assert_bool(player.has_animation(CreatureAnimator.ROAR)).is_true()
+	model.free()
