@@ -1,0 +1,359 @@
+## Takes the player through the doors of a level: from the door leaf outside to the furnished
+## room, from room to room and back out in front of the same door. The rooms are built one at
+## a time, far below the ground, and freed on the way out.
+class_name InteriorVisits
+extends Node3D
+
+## The player is now in `room` (&"outside" when back in the open).
+signal room_changed(room: StringName)
+
+const DOOR_AREA := Vector3(1.6, 2.0, 1.6)
+## Where the rooms are built, under the door they belong to (m).
+const ROOM_DEPTH := -400.0
+## Distance from the door where the player comes back out (m).
+const STEP_OUT := 1.1
+## Height the player needs to stand and be seen (m).
+const HEADROOM := 1.9
+## An arrival higher than this over the floor is on a stair, against a wall or a ceiling (m).
+const ON_STAIRS := 0.5
+## Thickness of the unseen walls around a room (m).
+const WALL := 0.5
+## Camera pivot over the feet, and the free length behind it that makes a good view (m).
+const CAMERA_PIVOT := 1.5
+const CLEAR_VIEW := 1.5
+## A player this far above the floor of the rooms is no longer in one (m).
+const LOST_HEIGHT := 100.0
+
+## Physics layer of the player body.
+@export_flags_3d_physics var player_mask := 2
+## Half of the fade to black, in seconds.
+@export var fade_time := 0.3
+## Longest camera distance inside a room (m).
+@export var indoor_spring := 2.4
+
+var player: Node3D
+## Room the player is in; &"outside" in the open.
+var current_room := InteriorRoom.OUTSIDE
+
+var _rooms: Dictionary = {}
+var _hidden: Array[Node3D] = []
+var _world_environment: WorldEnvironment
+var _open_air: Environment
+var _room: InteriorRoom
+var _building: Node3D
+## Ways out the player stands on, the last one reached at the end.
+var _exits: Array[StringName] = []
+var _busy := false
+var _shade: ColorRect
+var _prompt: Label
+
+
+## `outdoors` are the nodes hidden while the player is in a room (sun, objects, grass).
+func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
+	player = who
+	_world_environment = sky
+	_hidden = outdoors
+	_rooms = InteriorRoom.load_data()
+	_build_screen()
+
+
+## Adds the way in of every door leaf of `building` that leads to a room.
+func add_building(building: Node3D, doors: Array) -> void:
+	for door: Dictionary in doors:
+		if not door.has("room"):
+			continue
+		var area := Area3D.new()
+		area.name = "Way_%s" % door["room"]
+		area.collision_layer = 0
+		area.collision_mask = player_mask
+		area.transform = doorstep(door)
+		area.position.y += DOOR_AREA.y * 0.5
+		area.set_meta(&"room", StringName(String(door["room"])))
+		var collider := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = DOOR_AREA
+		collider.shape = box
+		area.add_child(collider)
+		building.add_child(area)
+		area.add_to_group(&"way_in")
+
+
+## The spot in front of a door leaf, looking away from the building, in building space.
+static func doorstep(door: Dictionary) -> Transform3D:
+	var frame := Basis(Vector3.UP, deg_to_rad(float(door["yaw"])))
+	var at: Array = door["at"]
+	var hinge := Vector3(float(at[0]), float(at[1]), float(at[2]))
+	var spot := hinge + frame * Vector3(float(door["width"]) * 0.5, 0.0, STEP_OUT)
+	return Transform3D(frame, spot)
+
+
+## The room the interact action would lead to from where the player stands, or &"".
+func offered() -> StringName:
+	if _busy or player == null:
+		return &""
+	if current_room != InteriorRoom.OUTSIDE:
+		return _exits.back() if not _exits.is_empty() else &""
+	var way := _way_in()
+	return way.get_meta(&"room") if way != null else &""
+
+
+func _process(_delta: float) -> void:
+	if _room != null and not _busy and player.global_position.y > ROOM_DEPTH + LOST_HEIGHT:
+		_return_outdoors()  # Wren fell in the room and woke up at the spawn point
+	var target := offered()
+	_prompt.visible = target != &""
+	if target != &"":
+		var id := "UI.DOOR.ENTER" if current_room == InteriorRoom.OUTSIDE else "UI.DOOR.PASS"
+		if target == InteriorRoom.OUTSIDE:
+			id = "UI.DOOR.LEAVE"
+		_prompt.text = tr(id).format({"key": HintData.key_label(&"interact")})
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact") or offered() == &"":
+		return
+	get_viewport().set_input_as_handled()
+	use_door()
+
+
+## Goes through the door the player stands at, behind a short fade.
+func use_door() -> void:
+	var target := offered()
+	if target == &"":
+		return
+	_busy = true
+	if current_room == InteriorRoom.OUTSIDE:
+		_building = _way_in().get_parent() as Node3D
+	var mode := player.process_mode
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	await _fade(1.0)
+	if target == InteriorRoom.OUTSIDE:
+		_leave()
+	else:
+		await _enter(target)
+	player.process_mode = mode
+	await get_tree().physics_frame
+	await _fade(0.0)
+	_busy = false
+	room_changed.emit(current_room)
+
+
+func _enter(id: StringName) -> void:
+	var from := current_room
+	var next := InteriorRoom.new()
+	next.position = Vector3(_building.global_position.x, ROOM_DEPTH, _building.global_position.z)
+	add_child(next)
+	if not next.build(id, _rooms):
+		next.queue_free()
+		return
+	_drop_room()
+	_room = next
+	_close_perimeter(next, _rooms["rooms"][String(id)]["size"])
+	current_room = id
+	for area: Area3D in next.find_children("Exit_*", "Area3D", false, false):
+		area.collision_mask = player_mask
+	next.exit_entered.connect(_on_exit.bind(true))
+	next.exit_left.connect(_on_exit.bind(false))
+	var sky := next.get_node_or_null("Environment") as WorldEnvironment
+	if sky != null and _world_environment != null:
+		if _open_air == null:
+			_open_air = _world_environment.environment
+		_world_environment.environment = sky.environment
+		next.remove_child(sky)
+		sky.queue_free()
+	_show_outdoors(false)
+	var arrival := next.global_transform * next.arrival(from)
+	var height := float(_rooms["rooms"][String(id)]["size"][2])
+	await get_tree().physics_frame
+	if next.arrival(from).origin.y > ON_STAIRS:
+		arrival.origin = _foot_of_stairs(arrival.origin)
+	arrival.basis = _clear_view(arrival)
+	_place_player(arrival, indoor_spring, ROOM_DEPTH + height - 0.3)
+
+
+## Unseen walls around the room: the doorways are open, and the camera would back out of them.
+func _close_perimeter(room: InteriorRoom, size: Array) -> void:
+	var body := StaticBody3D.new()
+	body.name = "Perimeter"
+	var half := Vector2(float(size[0]), float(size[1])) * 0.5
+	var tall := float(size[2]) + 1.0
+	for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		var box := BoxShape3D.new()
+		box.size = Vector3(
+			WALL if side.x != 0.0 else half.x * 2.0, tall, WALL if side.y != 0.0 else half.y * 2.0
+		)
+		var wall := CollisionShape3D.new()
+		wall.shape = box
+		var at := side * (half + Vector2.ONE * WALL * 0.5)
+		wall.position = Vector3(at.x, tall * 0.5, at.y)
+		body.add_child(wall)
+	room.add_child(body)
+
+
+func _leave() -> void:
+	var door := _door_of(current_room)
+	_return_outdoors()
+	if door != null:
+		var spot := door.global_transform
+		spot.origin -= Vector3.UP * DOOR_AREA.y * 0.5
+		spot.basis = spot.basis.rotated(Vector3.UP, PI)
+		_place_player(spot, INF, INF)
+
+
+## Frees the room and brings back the open air, wherever the player is.
+func _return_outdoors() -> void:
+	_drop_room()
+	current_room = InteriorRoom.OUTSIDE
+	if _open_air != null:
+		_world_environment.environment = _open_air
+		_open_air = null
+	_show_outdoors(true)
+	var rig := player.get("camera_rig") as PlayerCamera
+	if rig != null:
+		rig.spring_limit = INF
+		rig.ceiling = INF
+
+
+## The way to look at `spot` that leaves the camera room behind the player: the wanted one when
+## it is free, otherwise the closest turn, or the one with the longest view.
+func _clear_view(spot: Transform3D) -> Basis:
+	var space := get_world_3d().direct_space_state
+	var pivot := spot.origin + Vector3.UP * CAMERA_PIVOT
+	var best := spot.basis
+	var longest := 0.0
+	for turn: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 135.0, -135.0, 180.0]:
+		var view := spot.basis.rotated(Vector3.UP, deg_to_rad(turn))
+		var ball := SphereShape3D.new()
+		ball.radius = 0.25
+		var sweep := PhysicsShapeQueryParameters3D.new()
+		sweep.shape = ball
+		sweep.collision_mask = 1
+		sweep.transform.origin = pivot
+		sweep.motion = (view.z + Vector3.UP * 0.35).normalized() * indoor_spring
+		var free := space.cast_motion(sweep)[0] * indoor_spring
+		if free > longest + 0.2:
+			longest = free
+			best = view
+		if longest >= CLEAR_VIEW:
+			break
+	return best
+
+
+## The closest free spot on the floor of the room to `top`, a step where neither the player nor
+## the camera has room. Returns `top` when there is none.
+func _foot_of_stairs(top: Vector3) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	for ring in range(1, 9):
+		for step in 16:
+			var around := Vector3.RIGHT.rotated(Vector3.UP, TAU * step / 16.0) * ring * 0.5
+			var low := Vector3(top.x + around.x, ROOM_DEPTH + 0.3, top.z + around.z)
+			var middle := Vector2(_building.global_position.x, _building.global_position.z)
+			var was := middle.distance_to(Vector2(top.x, top.z))
+			if middle.distance_to(Vector2(low.x, low.z)) > was - 0.4:
+				continue  # towards the walls
+			var down := PhysicsRayQueryParameters3D.create(low, low + Vector3.DOWN * 0.6, 1)
+			var floor_hit := space.intersect_ray(down)
+			if floor_hit.is_empty() or absf(floor_hit["position"].y - ROOM_DEPTH) > 0.2:
+				continue
+			var body := CapsuleShape3D.new()
+			body.radius = 0.4
+			body.height = HEADROOM
+			var room_for := PhysicsShapeQueryParameters3D.new()
+			room_for.shape = body
+			room_for.collision_mask = 1
+			var spot: Vector3 = floor_hit["position"]
+			room_for.transform.origin = spot + Vector3.UP * (HEADROOM * 0.5 + 0.05)
+			if space.intersect_shape(room_for, 1).is_empty():
+				return spot
+	return top
+
+
+func _drop_room() -> void:
+	_exits.clear()
+	if _room != null:
+		_room.queue_free()
+		_room = null
+
+
+func _show_outdoors(shown: bool) -> void:
+	for node in _hidden:
+		node.visible = shown
+
+
+## Puts the player at `spot`, looking along its -Z, with the camera behind.
+func _place_player(spot: Transform3D, spring: float, ceiling: float) -> void:
+	player.global_position = spot.origin + Vector3.UP * 0.05
+	player.set("velocity", Vector3.ZERO)
+	player.reset_physics_interpolation()
+	var traversal := player.get("traversal") as PlayerTraversal
+	if traversal != null:
+		traversal.forget_fall()
+	var yaw := MovementMath.yaw_of(-spot.basis.z)
+	var visual := player.get("visual") as Node3D
+	if visual != null:
+		visual.rotation.y = yaw
+	var rig := player.get("camera_rig") as PlayerCamera
+	if rig != null:
+		rig.yaw = yaw
+		rig.spring_limit = spring
+		rig.ceiling = ceiling
+		rig.snap()
+
+
+func _door_of(room: StringName) -> Area3D:
+	if _building == null:
+		return null
+	for child in _building.get_children():
+		if child.is_in_group(&"way_in") and child.get_meta(&"room") == room:
+			return child as Area3D
+	return null
+
+
+func _way_in() -> Area3D:
+	for node in get_tree().get_nodes_in_group(&"way_in"):
+		var area := node as Area3D
+		if area != null and area.overlaps_body(player):
+			return area
+	return null
+
+
+func _on_exit(target: StringName, body: Node3D, inside: bool) -> void:
+	if body != player:
+		return
+	_exits.erase(target)
+	if inside:
+		_exits.append(target)
+
+
+func _fade(to: float) -> void:
+	if fade_time <= 0.0:
+		_shade.color.a = to
+		return
+	var tween := create_tween()
+	tween.tween_property(_shade, "color:a", to, fade_time)
+	await tween.finished
+
+
+func _build_screen() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "Screen"
+	layer.layer = 50
+	add_child(layer)
+	_prompt = Label.new()
+	_prompt.name = "Prompt"
+	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_prompt.offset_top = -150.0
+	_prompt.offset_bottom = -110.0
+	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 26)
+	_prompt.add_theme_color_override("font_outline_color", Color("#3B2A1E"))
+	_prompt.add_theme_constant_override("outline_size", 8)
+	_prompt.hide()
+	layer.add_child(_prompt)
+	_shade = ColorRect.new()
+	_shade.name = "Shade"
+	_shade.color = Color(0.09, 0.06, 0.04, 0.0)
+	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_shade)

@@ -26,6 +26,15 @@ msgstr "{key}: schiva"
 msgid "HINT.FORMULA"
 msgstr "Tieni premuto {key}: pronuncia le parole"
 
+msgid "UI.DOOR.ENTER"
+msgstr "[{key}] Entra"
+
+msgid "UI.DOOR.PASS"
+msgstr "[{key}] Passa oltre"
+
+msgid "UI.DOOR.LEAVE"
+msgstr "[{key}] Esci"
+
 msgid "UI.HUD.FORMULA_PROMPT"
 msgstr "Tieni premuto [{key}] per pronunciare la formula"
 

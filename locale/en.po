@@ -26,6 +26,15 @@ msgstr "{key}: dodge"
 msgid "HINT.FORMULA"
 msgstr "Hold {key}: speak the words"
 
+msgid "UI.DOOR.ENTER"
+msgstr "[{key}] Go in"
+
+msgid "UI.DOOR.PASS"
+msgstr "[{key}] Go through"
+
+msgid "UI.DOOR.LEAVE"
+msgstr "[{key}] Go out"
+
 msgid "UI.HUD.FORMULA_PROMPT"
 msgstr "Hold [{key}] to speak the formula"
 

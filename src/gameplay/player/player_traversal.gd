@@ -232,6 +232,12 @@ func is_resting_on_hold() -> bool:
 	return false
 
 
+## The player was moved elsewhere (a door): the way there does not count as a fall.
+func forget_fall() -> void:
+	p._air_peak_y = p.global_position.y
+	p._was_on_floor = true
+
+
 ## Mossa 5: what a touchdown does after a fall of [param height] metres.
 func on_touchdown(height: float) -> void:
 	if p.state == Player.State.CLIMB:

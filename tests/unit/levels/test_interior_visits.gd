@@ -1,0 +1,102 @@
+## Doors between the open level and the furnished rooms (InteriorVisits).
+extends GdUnitTestSuite
+
+const OBJECTS := "res://src/levels/hollow_plains/data/hollow_plains_objects.json"
+
+
+func test_every_door_with_a_room_leads_to_one_that_opens_outside() -> void:
+	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
+	var kinds := ObjectPlacer.load_kinds(OBJECTS)
+	var found := 0
+	for kind: String in kinds:
+		for door: Dictionary in kinds[kind].get("doors", []):
+			if not door.has("room"):
+				continue
+			found += 1
+			assert_bool(rooms.has(door["room"])).is_true()
+			var ways: Array = rooms[door["room"]]["exits"].map(
+				func(exit: Dictionary) -> String: return exit["to"]
+			)
+			assert_array(ways).contains([String(InteriorRoom.OUTSIDE)])
+	assert_int(found).is_greater_equal(6)
+
+
+func test_the_doorstep_is_in_front_of_the_middle_of_the_leaf() -> void:
+	var door := {"at": [1.0, 0.5, 2.0], "yaw": 90.0, "width": 1.0}
+	var step := InteriorVisits.doorstep(door)
+	assert_vector(step.origin).is_equal_approx(
+		Vector3(1.0 + InteriorVisits.STEP_OUT, 0.5, 1.5), Vector3.ONE * 0.001
+	)
+
+
+func test_nothing_is_offered_away_from_the_doors() -> void:
+	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
+	add_child(player)
+	var visits: InteriorVisits = auto_free(InteriorVisits.new())
+	visits.setup(player, null, [])
+	add_child(visits)
+	assert_str(String(visits.offered())).is_empty()
+	assert_str(String(visits.current_room)).is_equal("outside")
+
+
+func test_in_and_out_brings_back_to_the_same_door() -> void:
+	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
+	player.collision_layer = 2
+	var collider := CollisionShape3D.new()
+	collider.shape = SphereShape3D.new()
+	player.add_child(collider)
+	add_child(player)
+	var building: Node3D = auto_free(Node3D.new())
+	add_child(building)
+	var visits: InteriorVisits = auto_free(InteriorVisits.new())
+	visits.fade_time = 0.0
+	visits.setup(player, null, [building])
+	add_child(visits)
+	var door := {"at": [0, 0, 3], "yaw": 0.0, "width": 1.0, "room": "bakery"}
+	visits.add_building(building, [door])
+	player.position = InteriorVisits.doorstep(door).origin
+	await _settle()
+	assert_str(String(visits.offered())).is_equal("bakery")
+	await visits.use_door()
+	assert_str(String(visits.current_room)).is_equal("bakery")
+	assert_float(player.position.y).is_less(-300.0)
+	assert_bool(building.visible).is_false()
+	var way := visits.find_child("Exit_outside", true, false) as Area3D
+	player.global_position = way.global_position
+	await _settle()
+	await visits.use_door()
+	assert_str(String(visits.current_room)).is_equal("outside")
+	assert_bool(building.visible).is_true()
+	var back := InteriorVisits.doorstep(door).origin
+	assert_float(player.position.distance_to(back)).is_less(0.2)
+
+
+func test_waking_up_at_the_spawn_point_leaves_the_room() -> void:
+	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
+	player.collision_layer = 2
+	var collider := CollisionShape3D.new()
+	collider.shape = SphereShape3D.new()
+	player.add_child(collider)
+	add_child(player)
+	var building: Node3D = auto_free(Node3D.new())
+	add_child(building)
+	var visits: InteriorVisits = auto_free(InteriorVisits.new())
+	visits.fade_time = 0.0
+	visits.setup(player, null, [building])
+	add_child(visits)
+	var door := {"at": [0, 0, 3], "yaw": 0.0, "width": 1.0, "room": "bakery"}
+	visits.add_building(building, [door])
+	player.position = InteriorVisits.doorstep(door).origin
+	await _settle()
+	await visits.use_door()
+	assert_bool(building.visible).is_false()
+	player.global_position = Vector3(50.0, 0.0, 50.0)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_str(String(visits.current_room)).is_equal("outside")
+	assert_bool(building.visible).is_true()
+
+
+func _settle() -> void:
+	for i in 4:
+		await get_tree().physics_frame
