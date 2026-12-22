@@ -231,7 +231,7 @@ func low_sweep_progress() -> float:
 ## Ends the current attack at once (stun, parry, yield).
 func cancel_attack() -> void:
 	if current_attack != null and is_attacking():
-		cooldowns[current_attack.id] = current_attack.cooldown
+		_start_cooldown(current_attack)
 	_attack_time = -1.0
 	_hit_active = false
 	hitbox.deactivate()
@@ -309,8 +309,13 @@ func _step_attack(delta: float) -> void:
 			hitbox.deactivate()
 		stop()
 	else:
-		cooldowns[a.id] = a.cooldown
+		_start_cooldown(a)
 		_attack_time = -1.0
+
+
+## Never shortens a longer cooldown: a broken part retires its attack for good.
+func _start_cooldown(attack: AttackData) -> void:
+	cooldowns[attack.id] = maxf(cooldowns.get(attack.id, 0.0), attack.cooldown)
 
 
 ## Cracked posture reads on the body (piano A2): head low, heavy breathing.
