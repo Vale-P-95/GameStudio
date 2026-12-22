@@ -18,6 +18,8 @@ var bestiary := Bestiary.new()
 var stores := Stores.new()
 ## Loose objects taken or moved. Saved under "props".
 var props := PropState.new()
+## Wren's skills and points. Saved under "skills".
+var skills := SkillTree.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
 ## Onboarding hints, shown once each. Saved under "hints".
@@ -46,6 +48,7 @@ func _ready() -> void:
 	register_saveable("bestiary", bestiary)
 	register_saveable("stores", stores)
 	register_saveable("props", props)
+	register_saveable("skills", skills)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
