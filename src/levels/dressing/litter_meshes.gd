@@ -4,7 +4,9 @@
 class_name LitterMeshes
 extends RefCounted
 
-const KINDS: PackedStringArray = ["pebbles", "stones", "twigs", "straw", "leaves"]
+const KINDS: PackedStringArray = [
+	"pebbles", "stones", "twigs", "straw", "leaves", "needles", "cones"
+]
 const STONE := 0.0
 const WOOD := 1.0 / 3.0
 const STRAW := 2.0 / 3.0
@@ -32,6 +34,11 @@ static func patch(kind: String) -> ArrayMesh:
 		"leaves":
 			for i in 16:
 				_add_leaf(surface, rng, _spot(rng, 0.6))
+		"needles":
+			_add_needles(surface, rng)
+		"cones":
+			for i in 3:
+				_add_cone(surface, rng, _spot(rng, 0.5))
 	return surface.commit()
 
 
@@ -131,6 +138,61 @@ static func _add_straw(surface: SurfaceTool, rng: RandomNumberGenerator) -> void
 		var high := clampf(middle.y * 20.0, 0.0, 1.0)
 		for corner: Vector3 in [from - side, from + side, to]:
 			_vertex(surface, corner, Vector3.UP, STRAW, tone, high)
+
+
+## Dead sprays of a conifer: a rib with needles on both sides, dropped in every direction. They
+## take the straw colour.
+static func _add_needles(surface: SurfaceTool, rng: RandomNumberGenerator) -> void:
+	for i in 13:
+		var turn := (
+			Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randfn(0.0, 0.12))
+		)
+		var foot := _spot(rng, 0.6) + Vector3.UP * rng.randf_range(0.008, 0.03)
+		var length := rng.randf_range(0.09, 0.24)
+		var tone := rng.randf()
+		for k in 5:
+			var at := foot + turn * Vector3(length * k / 5.0, 0.0, 0.0)
+			var reach := length * 0.30 * (1.0 - 0.14 * k)
+			for flip: float in [-1.0, 1.0]:
+				var tip := at + turn * Vector3(reach * 0.9, 0.004, reach * flip)
+				var next := at + turn * Vector3(length * 0.16, 0.0, 0.0)
+				for corner: Vector3 in [at, next, tip]:
+					_vertex(surface, corner, Vector3.UP, STRAW, tone, 0.8)
+
+
+## A cone of a cedar: a barrel of scales lying on its side, in the wood colour.
+static func _add_cone(surface: SurfaceTool, rng: RandomNumberGenerator, at: Vector3) -> void:
+	var size := rng.randf_range(0.028, 0.045)
+	var turn := Basis(Vector3.UP, rng.randf() * TAU)
+	var tone := rng.randf()
+	var middle := at + Vector3.UP * size * 0.7
+	for row in 5:
+		var along := (row - 2) * 0.62
+		var wide := size * (1.0 - 0.16 * along * along)
+		for k in 7:
+			var a := TAU * (k + 0.5 * (row % 2)) / 7.0
+			var out := Vector3(0.0, sin(a), cos(a))
+			var side := Vector3(0.0, cos(a), -sin(a))
+			var low := Vector3(along - 0.35, 0.0, 0.0) * size
+			var tip := Vector3(along + 0.45, 0.0, 0.0) * size + out * wide * 1.15
+			var high := 0.35 + 0.65 * clampf(out.y * 0.5 + 0.5, 0.0, 1.0)
+			_vertex(
+				surface,
+				middle + turn * (low + (out - side * 0.5) * wide * 0.8),
+				turn * out,
+				WOOD,
+				tone,
+				high * 0.6
+			)
+			_vertex(
+				surface,
+				middle + turn * (low + (out + side * 0.5) * wide * 0.8),
+				turn * out,
+				WOOD,
+				tone,
+				high * 0.6
+			)
+			_vertex(surface, middle + turn * tip, turn * out, WOOD, tone, high)
 
 
 static func _add_leaf(surface: SurfaceTool, rng: RandomNumberGenerator, at: Vector3) -> void:

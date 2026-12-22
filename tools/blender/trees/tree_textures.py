@@ -36,8 +36,8 @@ SPECIES = {
         "bark": [(58, 54, 52), (92, 84, 74), (128, 116, 98), (164, 150, 126)], "bark_ridges": 7,
     },
     "cedar": {
-        "leaf": "needle", "leaf_len": 0.075, "leaf_wide": 0.2, "twigs": 13, "per_twig": 46,
-        "shade": (26, 50, 44), "mid": (46, 80, 56), "light": (88, 118, 68), "glow": (132, 150, 84),
+        "leaf": "needle", "leaf_len": 0.062, "leaf_wide": 0.22, "twigs": 13, "per_twig": 26,
+        "shade": (24, 50, 50), "mid": (38, 82, 62), "light": (78, 122, 74), "glow": (130, 160, 92),
         "bark": [(66, 32, 28), (112, 54, 40), (150, 78, 54), (184, 110, 78)], "bark_ridges": 12,
     },
 }
@@ -135,6 +135,65 @@ def draw_spray(spec, rng, size):
     return image
 
 
+def draw_bough(spec, rng, size):
+    """One flat bough of a conifer seen from above: an axis with side twigs that get shorter
+    towards the tip, thick with short needles, lighter at the ends."""
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    lean = rng.uniform(-0.10, 0.10)
+    top, foot = 0.05, 0.97
+
+    def axis(t):
+        return (size * (0.5 + lean * t * t), size * (foot + (top - foot) * t))
+
+    twigs = [(1.0, 0.0, 0.10, 0.985)]
+    pairs = spec["twigs"]
+    for i in range(pairs * 2):
+        t = 0.04 + 0.90 * (i + rng.uniform(-0.3, 0.3)) / (pairs * 2)
+        side = 1 if i % 2 else -1
+        reach = 0.47 * (1 - t) ** 0.62 * min(1.0, 0.62 + t * 2.2) * rng.uniform(0.82, 1.08) + 0.03
+        twigs.append((side, rng.uniform(0.78, 1.08), reach, t))
+    twigs.sort(key=lambda item: item[3] + rng.uniform(-0.05, 0.05))
+    needles = []
+    for order, (side, spread, reach, at) in enumerate(twigs):
+        if spread == 0.0:
+            points = [axis(k / 40) for k in range(41)]
+        else:
+            x, y = axis(at)
+            angle = -math.pi / 2 + side * spread
+            points, steps = [(x, y)], 16
+            for k in range(steps):
+                turn = angle - side * 0.42 * (k / steps) ** 1.3  # the twigs bend to the tip
+                x += math.cos(turn) * reach * size / steps
+                y += math.sin(turn) * reach * size / steps
+                points.append((x, y))
+        width = 0.010 if spread == 0.0 else 0.005
+        for a, b in zip(points, points[1:]):
+            needles.append((order - 0.5, "wood", a, b, width, 0))
+        length = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+        count = int(length / size * spec["per_twig"] * 8) + 6
+        for k in range(count):
+            t = (k + rng.uniform(0, 1)) / count
+            index = min(len(points) - 2, int(t * (len(points) - 1)))
+            p, q = points[index], points[index + 1]
+            part = t * (len(points) - 1) - index
+            spot = (p[0] + (q[0] - p[0]) * part, p[1] + (q[1] - p[1]) * part)
+            along = math.atan2(q[1] - p[1], q[0] - p[0])
+            flip = 1 if k % 2 else -1
+            angle = along + flip * rng.uniform(0.35, 0.95) * (1 - 0.6 * t ** 4)
+            tone = 0.10 + 0.55 * t ** 1.5 + 0.18 * at + rng.normal(0, 0.10)
+            needles.append((order, "needle", spot, angle,
+                            size * spec["leaf_len"] * rng.uniform(0.7, 1.1) * (1 - 0.3 * t), tone))
+    needles.sort(key=lambda item: item[0])
+    for _, kind, *rest in needles:
+        if kind == "wood":
+            a, b, width, _ = rest
+            draw.line([a, b], fill=lerp(INK, spec["bark"][1], 0.4) + (255,), width=max(2, int(size * width)))
+        else:
+            draw_leaf(draw, spec, rest[0], rest[1], rest[2], rest[3], rng)
+    return image
+
+
 def dilate(rgba, passes=24):
     """Pushes the leaf colour under the transparent pixels, so mipmaps get no dark halo."""
     rgb = rgba[..., :3].astype(np.float32)
@@ -158,7 +217,8 @@ def leaf_atlas(name, spec):
     atlas = Image.new("RGBA", (ATLAS, ATLAS), (0, 0, 0, 0))
     for i in range(4):
         rng = np.random.default_rng(100 + i)
-        spray = draw_spray(spec, rng, CELL * SUPER).resize((CELL, CELL), Image.LANCZOS)
+        draw_cell = draw_bough if spec["leaf"] == "needle" else draw_spray
+        spray = draw_cell(spec, rng, CELL * SUPER).resize((CELL, CELL), Image.LANCZOS)
         atlas.paste(spray, ((i % 2) * CELL, (i // 2) * CELL))
     return Image.fromarray(dilate(np.asarray(atlas)))
 

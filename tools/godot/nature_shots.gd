@@ -2,6 +2,7 @@
 ## xvfb). Views stand next to a tree of the layout, so they follow it when the layout changes.
 ##
 ## Usage: godot --path . res://tools/godot/nature_shots.tscn -- <out_dir> [view,view...]
+## All the views of one run belong to one land.
 ## Environment for software renderers: NATURE_LOW=1 turns off MSAA, soft shadows and
 ## anisotropy; NATURE_HIDE=<node,node> hides children of the world by name.
 ## On a real graphics card NATURE_BENCH=1 also prints the frame time of each view (GPU and CPU
@@ -52,9 +53,33 @@ const VIEWS := {
 	["", Vector3(140, 0, 420), Vector3(0, 70, 0), Vector3(-300, 0, -300), 60.0, "plains_morning"],
 }
 
+## Views of the other lands: the first word of their name picks the world.
+const CEDAR_VIEWS := {
+	"cedar_strada":
+	["", Vector3(-150, 0, 285), Vector3(0, 1.7, 0), Vector3(-25, 2.4, -20), 68.0, "cedar_noon"],
+	"cedar_sentiero":
+	["", Vector3(-62, 0, 112), Vector3(3, 1.7, 14), Vector3(-6, 2.0, -12), 68.0, "cedar_morning"],
+	"cedar_grande":
+	["", Vector3(-12, 0, -262), Vector3(4, 2.0, 0), Vector3(-10, 9, -40), 72.0, "cedar_noon"],
+	"cedar_fuochi":
+	["", Vector3(-12, 0, -262), Vector3(4, 2.0, 0), Vector3(-10, 9, -40), 72.0, "cedar_fires"],
+	"cedar_guardia":
+	["", Vector3(74, 0, -48), Vector3(0, 1.8, 0), Vector3(2, 7, -30), 74.0, "cedar_morning"],
+	"cedar_segheria":
+	["", Vector3(-80, 0, 402), Vector3(0, 2.4, 0), Vector3(30, 3, -22), 68.0, "cedar_noon"],
+	"cedar_suolo":
+	["", Vector3(-112, 0, 262), Vector3(0, 1.6, 0), Vector3(-4, 0, -4), 65.0, "cedar_noon"],
+	"cedar_alto":
+	["", Vector3(-40, 0, 440), Vector3(0, 60, 0), Vector3(0, 40, -120), 62.0, "cedar_noon"],
+}
+const WORLDS := {
+	"cedar": "res://src/levels/cedar_deep/cedar_deep_world.tscn",
+	"stillmere": "res://src/levels/stillmere/stillmere_world.tscn",
+}
+const PLAINS := "res://src/levels/hollow_plains/hollow_plains_world.tscn"
 const BENCH_FRAMES := 180
 
-var _world: HollowPlainsWorld
+var _world: StillmereWorld
 
 
 func _ready() -> void:
@@ -66,10 +91,13 @@ func _ready() -> void:
 	camera.far = 5000.0
 	add_child(camera)
 	camera.current = true
-	_world = load("res://src/levels/hollow_plains/hollow_plains_world.tscn").instantiate()
+	var land: String = WORLDS.get(wanted[0].get_slice("_", 0), PLAINS)
+	_world = load(land).instantiate()
 	_world.with_player = false
 	_world.show_poi_labels = false
+	var built := Time.get_ticks_msec()
 	add_child(_world)
+	print("world built in %d ms" % (Time.get_ticks_msec() - built))
 	_hide_helpers()
 	if OS.get_environment("NATURE_LOW") == "1":
 		_world.apply_quality(false)
@@ -103,18 +131,23 @@ func _hide_helpers() -> void:
 
 
 func _shoot(camera: Camera3D, view_name: String, out_dir: String) -> void:
-	var view: Array = VIEWS[view_name]
+	var view: Array = VIEWS.get(view_name, CEDAR_VIEWS.get(view_name, []))
 	var at: Vector3 = view[1] if view[0] == "" else _object_spot(view[0], view[1])
 	camera.fov = view[4]
 	_world.apply_preset(view[5])
 	camera.global_position = _above(at + view[2])
 	camera.look_at(_above(at + view[3]))
+	# A software renderer takes a minute per frame: nothing is drawn until the grass is ready.
+	RenderingServer.render_loop_enabled = false
 	for i in 4:
 		await get_tree().process_frame
-	for ring in _world.grass:
+	for ring in _world.ground.grass:
 		ring.finish()
+	RenderingServer.render_loop_enabled = true
+	var started := Time.get_ticks_msec()
 	for i in 3:
 		await get_tree().process_frame
+	print("three frames in %d ms" % (Time.get_ticks_msec() - started))
 	var draws := RenderingServer.get_rendering_info(
 		RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
 	)

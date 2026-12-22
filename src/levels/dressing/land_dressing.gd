@@ -8,6 +8,12 @@ extends Node3D
 
 ## Side of the cells of the "keep clear" grid (m).
 const CLEAR_CELL := 4.0
+## Side of the squares that hold the rooms of the trunks: no room is wider (m).
+const ROOM_CELL := 16.0
+## Height of the cylinder that stops the player at a trunk, and step of its radius (m).
+const TRUNK_HEIGHT := 12.0
+const TRUNK_STEP := 0.1
+const LAYER_WORLD := 1
 ## Distance from a path centre line that stays free of props (m).
 const PATH_CLEARANCE := 3.0
 ## Sample distance for the slope check (m).
@@ -34,6 +40,9 @@ var _fields: Array = []
 var _layout: StillmereLayout
 var _zones: LandZones
 var _patches: Dictionary = {}
+var _trunks: Dictionary[float, CylinderShape3D] = {}
+## Trunks and rocks that keep their own room: x, z and radius, by squares of ROOM_CELL.
+var _rooms: Dictionary[Vector2i, PackedVector3Array] = {}
 
 
 ## Reads the rule file. Returns null when it is missing or not valid JSON.
@@ -117,6 +126,26 @@ func _in_field(x: float, z: float) -> bool:
 	return false
 
 
+## Takes a disc of `room` metres that no other trunk enters. `clear` more metres around the
+## centre must be free of paths and points of interest: a giant has roots.
+func _take_room(x: float, z: float, room: float, clear: float) -> bool:
+	if clear > 0.0:
+		for i in 8:
+			var way := Vector2.from_angle(TAU * i / 8.0) * clear
+			if _is_blocked(x + way.x, z + way.y):
+				return false
+	var cell := Vector2i(floori(x / ROOM_CELL), floori(z / ROOM_CELL))
+	for dx in range(-1, 2):
+		for dz in range(-1, 2):
+			for other in _rooms.get(cell + Vector2i(dx, dz), PackedVector3Array()):
+				if Vector2(other.x - x, other.y - z).length() < other.z + room:
+					return false
+	if not _rooms.has(cell):
+		_rooms[cell] = PackedVector3Array()
+	_rooms[cell].append(Vector3(x, z, room))
+	return true
+
+
 func _slope_at(x: float, z: float) -> float:
 	var h: float = _height_source.call(x, z)
 	var dx: float = absf(float(_height_source.call(x + SLOPE_STEP, z)) - h)
@@ -132,6 +161,8 @@ func _scatter(rule: Dictionary) -> void:
 	var zone := String(rule.get("zone", "")) if _zones != null else ""
 	var zone_tint: bool = rule.get("zone_tint", false) and _zones != null
 	var flat := float(rule.get("flat", 1.0))
+	var room := float(rule.get("room", 0.0))
+	var clear := float(rule.get("clear", 0.0))
 	var transforms: Array[Transform3D] = []
 	var colors: Array[Color] = []
 	var palette: Array = rule["colors"]
@@ -156,6 +187,8 @@ func _scatter(rule: Dictionary) -> void:
 		if _slope_at(x, z) > float(rule.get("max_slope", 1.0)):
 			continue
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
+		if room > 0.0 and not _take_room(x, z, room * scale, clear * scale):
+			continue
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
@@ -297,8 +330,9 @@ func _add_cell(
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
 
 
-## A cell of bushes: `bush` is a spec of TreeLibrary (model, atlas, lod_ends; the last end is
-## where they vanish). The whole cell takes one of the colours of the rule.
+## A cell of trees or bushes: `bush` is a spec of TreeLibrary (model, or a list the cells take
+## in turn; atlas; lod_ends, the last one is where they vanish; trunk, radius of its collider).
+## The whole cell takes one of the colours of the rule.
 func _add_bushes(
 	rule: Dictionary,
 	cell: Vector2i,
@@ -313,8 +347,11 @@ func _add_bushes(
 		middle += transforms[i].origin / members.size()
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
+	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
 	multi.mesh = TreeLibrary.mesh(
-		String(spec["model"]), String(spec["atlas"]), ends.slice(0, TreeLibrary.level_count() - 1)
+		String(models[absi(cell.x * 7 + cell.y * 3) % models.size()]),
+		String(spec["atlas"]),
+		ends.slice(0, TreeLibrary.level_count() - 1)
 	)
 	multi.instance_count = members.size()
 	for i in members.size():
@@ -329,6 +366,32 @@ func _add_bushes(
 	part.visibility_range_end = float(ends[-1])
 	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
 	add_child(part)
+	if spec.has("trunk"):
+		_add_trunks(part, multi, float(spec["trunk"]))
+
+
+## Cylinders that stop the player at the trunks of a cell, `radius` metres wide at scale 1.
+func _add_trunks(part: MultiMeshInstance3D, multi: MultiMesh, radius: float) -> void:
+	var body := StaticBody3D.new()
+	body.name = "%s_trunks" % part.name
+	body.collision_layer = LAYER_WORLD
+	body.position = part.position
+	for i in multi.instance_count:
+		var at := multi.get_instance_transform(i)
+		var shape := CollisionShape3D.new()
+		shape.shape = _trunk_shape(snappedf(radius * at.basis.y.length(), TRUNK_STEP))
+		shape.position = at.origin + Vector3.UP * (TRUNK_HEIGHT * 0.5 - 1.0)
+		body.add_child(shape)
+	add_child(body)
+
+
+func _trunk_shape(radius: float) -> CylinderShape3D:
+	if not _trunks.has(radius):
+		var shape := CylinderShape3D.new()
+		shape.radius = radius
+		shape.height = TRUNK_HEIGHT
+		_trunks[radius] = shape
+	return _trunks[radius]
 
 
 ## Sepia ink outline (design/art/art-direction.md, variante c): a second MultiMesh with the

@@ -98,6 +98,7 @@ var environment: Environment
 ## Name of the light preset currently applied.
 var current_preset: String = ""
 var dressing: LandDressing
+var ground := LandGround.new()
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -125,7 +126,8 @@ func _ready() -> void:
 	_build_level_content()
 	_build_triggers()
 	_build_rest_points()
-	_build_dressing()
+	if dressing_path != "":
+		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
 	if lighting != null:
 		apply_preset(start_preset)
@@ -135,15 +137,9 @@ func _ready() -> void:
 		_spawn_player()
 
 
-## Vegetation and rocks scattered by LandDressing from `dressing_path`.
-func _build_dressing() -> void:
-	var rules := LandDressing.load_rules(dressing_path)
-	if rules.is_empty():
-		return
-	dressing = LandDressing.new()
-	dressing.name = "Dressing"
-	add_child(dressing)
-	dressing.build(rules, layout, layout.terrain_size(), height_at)
+## Paints the control map of the terrain. The lands add their own strokes before the paths.
+func _paint_ground() -> void:
+	ground.paint_paths()
 
 
 ## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
@@ -295,6 +291,7 @@ func _build_terrain() -> void:
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
 	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
 	TerrainQuality.apply(terrain, terrain_detail, 0)
+	ground.setup(terrain, layout, LandDressing.load_rules(dressing_path), height_at)
 
 
 ## Placeholder ground layers from the colour palette of the visual bible (section 4): sage
@@ -378,8 +375,11 @@ func _build_paths() -> void:
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
 			_add_boardwalk(path, points, float(style[1]), style[0])
-		elif info["kind"] != "punt":
+		elif info["kind"] != "punt" and not ground.paints(info["kind"]):
 			_add_ribbon(path, points, float(style[1]), style[0])
+	if ground.is_painted():
+		_paint_ground()
+		ground.finish_paint()
 
 
 func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
@@ -832,19 +832,19 @@ func _build_placeholders() -> void:
 		var at: Array = spec[1]
 		var size: Vector3 = spec[2]
 		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
-		var ground := maxf(height_at(pos.x, pos.z), layout.water_level())
+		var floor_y := maxf(height_at(pos.x, pos.z), layout.water_level())
 		var scene_path: String = CREATURE_SCENES.get(spec[0], "")
 		if scene_path != "" and ResourceLoader.exists(scene_path):
 			var creature: Node3D = (load(scene_path) as PackedScene).instantiate()
 			creature.name = String(spec[0]).capitalize()
-			creature.position = Vector3(pos.x, ground, pos.z)
+			creature.position = Vector3(pos.x, floor_y, pos.z)
 			creature.add_to_group("creature_spawn")
 			creature.set_meta("creature_id", spec[0])
 			if spec[0] == "hodag":
 				creature.set_meta("phase_2_enabled", hodag_phase_2_enabled)
 			root.add_child(creature)
 			continue
-		pos.y = ground + size.y * 0.5
+		pos.y = floor_y + size.y * 0.5
 		var node := _add_solid(
 			root, "%sPlaceholder" % spec[0], pos, size, Color(0.7, 0.2, 0.2, 1.0)
 		)

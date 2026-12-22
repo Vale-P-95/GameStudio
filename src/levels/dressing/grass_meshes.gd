@@ -40,6 +40,16 @@ const FLOWERS := {
 	"cornflower": [6, 0.55, 9, 0.034, 0.55],
 	"thistle": [4, 0.80, 13, 0.042, 0.28],
 }
+## Ferns by kind: [plants, fronds, length (m), pairs of leaflets on a frond].
+const FERNS := {
+	"fern": [1, 9, 0.85, 13],
+	"ferns_small": [3, 7, 0.42, 9],
+	"mid_fern": [1, 8, 0.85, 5],
+}
+## Mushrooms by kind: [count, height (m), width of the cap (m)].
+const MUSHROOMS := {"mushrooms": [7, 0.13, 0.055]}
+## Moss by kind: [cushions, width (m), height against the width, sprigs on a cushion].
+const MOSS := {"moss": [6, 0.20, 0.42, 26], "mid_moss": [6, 0.26, 0.42, 0]}
 const GOLDEN := 2.39996
 
 
@@ -51,6 +61,15 @@ static func patch(kind: String) -> ArrayMesh:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	if FLOWERS.has(kind):
 		_add_flowers(surface, rng, FLOWERS[kind])
+		return surface.commit()
+	if FERNS.has(kind):
+		_add_ferns(surface, rng, FERNS[kind])
+		return surface.commit()
+	if MOSS.has(kind):
+		_add_moss(surface, rng, MOSS[kind])
+		return surface.commit()
+	if MUSHROOMS.has(kind):
+		_add_mushrooms(surface, rng, MUSHROOMS[kind])
 		return surface.commit()
 	var placed := 0
 	for group: Array in KINDS[kind]:
@@ -145,6 +164,150 @@ static func _add_ear(
 		_vertex(surface, at - across, normal, 0.85, tone, 1.0)
 		_vertex(surface, at + across, normal, 0.85, tone, 1.0)
 		_vertex(surface, end, normal, 1.0, tone, 1.0)
+
+
+## Ferns: fronds that rise from one root and arch over, each a rib with leaflets that shorten
+## towards the tip. The colour goes from the root to the tip like in a blade.
+static func _add_ferns(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
+	for plant in int(spec[0]):
+		var away := Vector3.ZERO
+		if int(spec[0]) > 1:
+			away = (
+				Vector3(cos(GOLDEN * plant), 0.0, sin(GOLDEN * plant)) * rng.randf_range(0.2, 0.5)
+			)
+		var spin := rng.randf() * TAU
+		for i in int(spec[1]):
+			var angle := spin + TAU * i / int(spec[1]) + rng.randf_range(-0.25, 0.25)
+			var length := float(spec[2]) * rng.randf_range(0.72, 1.15)
+			_add_frond(surface, rng, away, angle, length, int(spec[3]))
+
+
+static func _add_frond(
+	surface: SurfaceTool,
+	rng: RandomNumberGenerator,
+	foot: Vector3,
+	angle: float,
+	length: float,
+	pairs: int
+) -> void:
+	var out := Vector3(cos(angle), 0.0, sin(angle))
+	var side := Vector3(-out.z, 0.0, out.x)
+	var rise := rng.randf_range(0.62, 0.95)
+	var tone := rng.randf()
+	var spot := func(t: float) -> Vector3:
+		var up := rise * (1.15 * t - 0.85 * t * t * t)
+		return foot + (out * (0.25 * t + 0.62 * t * t) + Vector3.UP * up) * length
+	var half := length * 0.21
+	var step := 0.84 / pairs
+	for i in pairs:
+		var t := 0.14 + step * i
+		var at: Vector3 = spot.call(t)
+		var next: Vector3 = spot.call(minf(t + step * 1.05, 1.0))
+		var along := (next - at).normalized()
+		var normal := (side.cross(along) * -1.0).normalized()
+		if normal.y < 0.0:
+			normal = -normal
+		# Short at the foot, longest at a third, then down to a point.
+		var reach := half * minf(1.0, 0.45 + t * 2.0) * (1.0 - pow(t, 2.2))
+		for flip: float in [-1.0, 1.0]:
+			var tip := (
+				at + (side * flip + along * 0.55).normalized() * reach - normal * reach * 0.22
+			)
+			var lit := (normal * 1.5 + Vector3.UP + side * flip * 0.35).normalized()
+			_vertex(surface, at, lit, 0.25 + 0.5 * t, tone, 0.0)
+			_vertex(surface, next, lit, 0.3 + 0.5 * t, tone, 0.0)
+			_vertex(surface, tip, lit, 0.55 + 0.45 * t, tone, 0.0)
+	var low: Vector3 = spot.call(0.0)
+	var high: Vector3 = spot.call(0.6)
+	_vertex(surface, low - side * 0.007, Vector3.UP, 0.05, tone, 0.0)
+	_vertex(surface, low + side * 0.007, Vector3.UP, 0.05, tone, 0.0)
+	_vertex(surface, high, Vector3.UP, 0.5, tone, 0.0)
+
+
+## Soft cushions of moss: lumpy domes, dark at the rim and lit on top, with short sprigs that
+## break the outline.
+static func _add_moss(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
+	const SIDES := 11
+	for i in int(spec[0]):
+		var at := Vector3(cos(GOLDEN * i), 0.0, sin(GOLDEN * i)) * 0.24 * sqrt(float(i))
+		var size := float(spec[1]) * rng.randf_range(0.5, 1.2)
+		var tall := size * float(spec[2]) * rng.randf_range(0.8, 1.3)
+		var tone := rng.randf() * 0.55
+		var phase := rng.randf() * TAU
+		var spot := func(a: float, ring: float) -> Vector3:
+			var lump := 1.0 + 0.14 * sin(a * 3.0 + phase) + 0.09 * sin(a * 5.0 - phase)
+			var bump := 1.0 + 0.10 * sin(a * 4.0 + ring * 7.0 + phase)
+			var reach := sin(ring * PI * 0.5) * size * lump
+			return (
+				at
+				+ Vector3(
+					cos(a) * reach, cos(ring * PI * 0.5) * tall * bump - 0.012, sin(a) * reach
+				)
+			)
+		for r in 4:
+			for k in SIDES:
+				var from := TAU * k / SIDES
+				var to := TAU * (k + 1) / SIDES
+				var low := (r + 1) / 4.0
+				var high := r / 4.0
+				var corners := [[from, low], [to, low], [to, high]]
+				if r > 0:
+					corners.append_array([[from, low], [to, high], [from, high]])
+				for corner: Array in corners:
+					var point: Vector3 = spot.call(corner[0], corner[1])
+					var away := point - at
+					var normal := Vector3(away.x, tall + away.y * 0.5, away.z).normalized()
+					_vertex(
+						surface, point, normal, 0.08 + 0.62 * (1.0 - float(corner[1])), tone, 0.0
+					)
+		for k in int(spec[3]):
+			var ring := sqrt(rng.randf()) * 0.95
+			var angle := rng.randf() * TAU
+			var foot: Vector3 = spot.call(angle, ring)
+			var out := (foot - at + Vector3.UP * size * 0.7).normalized()
+			var side := out.cross(Vector3.UP).normalized() * 0.006
+			var share := 0.2 + 0.5 * (1.0 - ring)
+			_vertex(surface, foot - side, out, share, tone, 0.0)
+			_vertex(surface, foot + side, out, share, tone, 0.0)
+			_vertex(surface, foot + out * rng.randf_range(0.02, 0.045), out, 0.95, tone, 0.0)
+
+
+## A family of mushrooms: pale stems (root and body colours) under domes (ear colour).
+static func _add_mushrooms(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
+	for i in int(spec[0]):
+		var foot := Vector3(cos(GOLDEN * i), 0.0, sin(GOLDEN * i)) * (0.05 + 0.045 * i)
+		var size := rng.randf_range(0.45, 1.15)
+		var tall := float(spec[1]) * size
+		var wide := float(spec[2]) * size
+		var lean := Vector3(rng.randf_range(-0.25, 0.25), 1.0, rng.randf_range(-0.25, 0.25))
+		var neck := foot + lean * tall * 0.8
+		var tone := rng.randf() * 0.6
+		for k in 7:
+			var a := Vector3(cos(TAU * k / 7.0), 0.0, sin(TAU * k / 7.0))
+			var b := Vector3(cos(TAU * (k + 1) / 7.0), 0.0, sin(TAU * (k + 1) / 7.0))
+			_vertex(surface, foot + a * wide * 0.26, a, 0.3, tone, 0.0)
+			_vertex(surface, foot + b * wide * 0.26, b, 0.3, tone, 0.0)
+			_vertex(surface, neck, (a + b).normalized(), 0.5, tone, 0.0)
+			var top := neck + Vector3.UP * wide * 0.75
+			var ring := Vector3.UP * wide * 0.5
+			var rim := [neck + a * wide, neck + b * wide]
+			var brow := [neck + a * wide * 0.66 + ring, neck + b * wide * 0.66 + ring]
+			for corner: Array in [
+				[rim[0], a, 1.0],
+				[rim[1], b, 1.0],
+				[brow[1], b + Vector3.UP, 1.0],
+				[rim[0], a, 1.0],
+				[brow[1], b + Vector3.UP, 1.0],
+				[brow[0], a + Vector3.UP, 1.0],
+				[brow[0], a + Vector3.UP, 1.0],
+				[brow[1], b + Vector3.UP, 1.0],
+				[top, Vector3.UP, 0.8],
+				[rim[0], Vector3.DOWN, 0.1],
+				[neck, Vector3.DOWN, 0.1],
+				[rim[1], Vector3.DOWN, 0.1],
+			]:
+				var way := (corner[1] as Vector3).normalized()
+				_vertex(surface, corner[0], way, 0.7, tone, float(corner[2]))
 
 
 ## A clump of stems, each with a few leaves and one open flower. The heart of the flower takes

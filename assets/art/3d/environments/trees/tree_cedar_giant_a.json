@@ -1,0 +1,28 @@
+{
+ "name": "tree_cedar_giant_a",
+ "recipe": "giant",
+ "seed": 3,
+ "lods": [
+  {
+   "bark_tris": 12840,
+   "leaf_tris": 18560,
+   "bytes": 1293880
+  },
+  {
+   "bark_tris": 5120,
+   "leaf_tris": 3600,
+   "bytes": 390024
+  },
+  {
+   "bark_tris": 360,
+   "leaf_tris": 704,
+   "bytes": 59500
+  }
+ ],
+ "size_m": [
+  24.2,
+  24.2,
+  52.0
+ ],
+ "trunk_radius_m": 3.4
+}

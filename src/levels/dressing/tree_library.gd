@@ -13,6 +13,24 @@ const LEVELS := 3
 const LOD_ENDS: Array[float] = [28.0, 75.0]
 ## Leaf atlases that wear the bark of another species.
 const BARK_OF := {"shrub": "oak"}
+## Moss and lichen of the bark by species, over the values of the shader.
+const BARK_LOOK := {
+	"cedar":
+	{
+		"moss_color": Color("#4F6430"),
+		"moss_amount": 0.8,
+		"moss_reach": 0.5,
+		"lichen_color": Color("#8E9A7C"),
+		"lichen_amount": 0.4,
+	},
+	"alder":
+	{
+		"moss_color": Color("#74803F"),
+		"moss_amount": 0.75,
+		"lichen_color": Color("#C4C4AC"),
+		"lichen_amount": 0.6,
+	},
+}
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
@@ -66,18 +84,22 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if part == "bark":
 		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, atlas]
 		paint.set_shader_parameter("bark_normal", load(normal))
+		var look: Dictionary = BARK_LOOK.get(atlas, {})
+		for value: String in look:
+			paint.set_shader_parameter(value, look[value])
 	_materials[key] = paint
 	return paint
 
 
 ## A tree ready to be added to the scene. `spec`: model (name, or a list of variants picked by
-## `variant`), atlas, leaf_tint (colour, optional), scale (optional), visible_to (m).
+## `variant`), atlas, leaf_tint (colour, optional), scale (optional), visible_to (m), lod_ends
+## (optional, m: a giant keeps its finest level for longer).
 static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
 	tree.transform = at.scaled_local(Vector3.ONE * float(spec.get("scale", 1.0)))
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
 	var model := String(models[variant % models.size()])
-	tree.mesh = mesh(model, String(spec["atlas"]))
+	tree.mesh = mesh(model, String(spec["atlas"]), spec.get("lod_ends", LOD_ENDS))
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))

@@ -8,6 +8,31 @@
 class_name CedarDeepWorld
 extends StillmereWorld
 
+## Half width of the painted band and of its soft border, by path kind (m).
+const PAINTED_PATHS := {
+	"road": [1.9, 2.4],
+	"loop": [0.9, 1.6],
+	"trail": [0.7, 1.5],
+	"return": [0.5, 1.4],
+	"slide": [1.6, 1.8],
+	"tracking": [0.35, 1.0],
+}
+## Ground layers: moss and grass, needle litter on the steep ground, trodden red earth.
+const LAYER_EARTH := 2
+const GROUND_UV_SCALE := 0.14
+const GROUND_NORMAL_DEPTH := 0.8
+## The trodden earth of the concept is a brown under fallen needles, not a red.
+const EARTH_TINT := Color(0.66, 0.70, 0.74)
+## The modelled cedars of the two arenas. They keep the cylinder of the blockout as collider.
+const RIDGE_CEDAR := {
+	"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"],
+	"atlas": "cedar",
+	"lod_ends": [90.0, 220.0],
+	"visible_to": 1100.0,
+}
+const GREAT_CEDAR := {
+	"model": "tree_cedar_great", "atlas": "cedar", "lod_ends": [140.0, 320.0], "visible_to": 1400.0
+}
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
@@ -44,11 +69,37 @@ func _init() -> void:
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
+	ground.painted_paths = PAINTED_PATHS
+	ground.path_layer = LAYER_EARTH
 
 
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
 func _terrain_layers() -> Array:
 	return [["humus", Color("#4A4034")], ["needles", Color("#2F4A3A")], ["cedar", Color("#7A5A46")]]
+
+
+func _make_terrain_assets() -> Terrain3DAssets:
+	var assets := super._make_terrain_assets()
+	for i in assets.get_texture_count():
+		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
+		asset.uv_scale = GROUND_UV_SCALE
+		asset.normal_depth = GROUND_NORMAL_DEPTH
+	assets.get_texture_asset(LAYER_EARTH).albedo_color = EARTH_TINT
+	return assets
+
+
+## Trodden earth in the yard and at the camps, the bed of the river, then the paths.
+func _paint_ground() -> void:
+	var river: Dictionary = layout.data["river"]
+	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 2.5, LAYER_EARTH)
+	var yard: Dictionary = layout.data["timber_yard"]
+	ground.paint_line([yard["c"], yard["c"]], float(yard["r"]) * 0.42, 14.0, LAYER_EARTH)
+	for poi: Dictionary in layout.pois():
+		if poi["kind"] in ["rest", "quest"] and float(poi["r"]) < 20.0:
+			var at := [poi["x"], poi["z"]]
+			var reach := float(poi["r"])
+			ground.paint_line([at, at], reach * 0.3, reach * 0.4, LAYER_EARTH)
+	super._paint_ground()
 
 
 func _build_level_content() -> void:
@@ -104,8 +155,8 @@ func _build_river() -> void:
 	var river: Dictionary = layout.data["river"]
 	var points := PackedVector3Array()
 	for pt: Array in river["pts"]:
-		var ground := _ground(float(pt[0]), float(pt[1]))
-		points.append(ground + Vector3(0.0, 0.15, 0.0))
+		var bed := _ground(float(pt[0]), float(pt[1]))
+		points.append(bed + Vector3(0.0, 0.15, 0.0))
 	var root := Node3D.new()
 	root.name = "River"
 	add_child(root)
@@ -188,17 +239,18 @@ func _build_watch_ridge() -> void:
 	add_child(root)
 	var platform_tops: Dictionary[String, Vector3] = {}
 	for cedar: Dictionary in data["cedars"]:
-		var ground := _ground(float(cedar["x"]), float(cedar["z"]))
+		var ground_at := _ground(float(cedar["x"]), float(cedar["z"]))
 		var radius := float(cedar["trunk_r"])
 		_add_solid_cylinder(
 			root,
 			"Cedar_%s" % cedar["id"],
-			ground + Vector3(0.0, CEDAR_HEIGHT * 0.5, 0.0),
+			ground_at + Vector3(0.0, CEDAR_HEIGHT * 0.5, 0.0),
 			radius,
 			CEDAR_HEIGHT,
 			BARK
 		)
-		var top := ground + Vector3(0.0, float(cedar["platform_y"]), 0.0)
+		_dress_cedar(root, "Cedar_%s" % cedar["id"], ground_at, RIDGE_CEDAR)
+		var top := ground_at + Vector3(0.0, float(cedar["platform_y"]), 0.0)
 		platform_tops[cedar["id"]] = top
 		_add_solid_cylinder(
 			root,
@@ -208,7 +260,7 @@ func _build_watch_ridge() -> void:
 			PLATFORM_THICKNESS,
 			LOG_WOOD
 		)
-		_dress_platform(root, String(cedar["id"]), ground, float(cedar["platform_y"]))
+		_dress_platform(root, String(cedar["id"]), ground_at, float(cedar["platform_y"]))
 	for bridge: Dictionary in data["rope_bridges"]:
 		var a: Vector3 = platform_tops[bridge["a"]]
 		var b: Vector3 = platform_tops[bridge["b"]]
@@ -238,9 +290,22 @@ func _build_watch_ridge() -> void:
 		box.rotation_degrees.y = float(cover["yaw"])
 
 
+## Hides the cylinder of a giant cedar, which stays as collider, and puts the modelled tree in
+## its place. The roots stop the player with the shape of their coarsest level.
+func _dress_cedar(root: Node3D, trunk: String, at: Vector3, spec: Dictionary) -> void:
+	var holder := root.get_node(trunk) as Node3D
+	for mesh_node in holder.find_children("*", "MeshInstance3D"):
+		(mesh_node as Node3D).hide()
+	var variant := absi(hash(trunk))
+	var turn := Transform3D(Basis(Vector3.UP, float(variant % 628) * 0.01), at)
+	var tree := TreeLibrary.build(spec, turn, variant)
+	tree.name = "%sTree" % trunk
+	root.add_child(tree)
+
+
 ## Puts the refined platform model around the trunk and hides the blockout disc, which stays
 ## as the walkable collider.
-func _dress_platform(root: Node3D, cedar_id: String, ground: Vector3, platform_y: float) -> void:
+func _dress_platform(root: Node3D, cedar_id: String, foot: Vector3, platform_y: float) -> void:
 	if not ResourceLoader.exists(MODEL_PLATFORM):
 		return
 	var disc := root.get_node("Platform_%s" % cedar_id) as Node3D
@@ -248,7 +313,7 @@ func _dress_platform(root: Node3D, cedar_id: String, ground: Vector3, platform_y
 		(mesh_node as Node3D).hide()
 	var model := (load(MODEL_PLATFORM) as PackedScene).instantiate() as Node3D
 	model.name = "PlatformModel_%s" % cedar_id
-	model.position = ground + Vector3(0.0, platform_y - PLATFORM_MODEL_HEIGHT, 0.0)
+	model.position = foot + Vector3(0.0, platform_y - PLATFORM_MODEL_HEIGHT, 0.0)
 	root.add_child(model)
 
 
@@ -272,6 +337,7 @@ func _build_great_cedars() -> void:
 		GREAT_CEDAR_HEIGHT,
 		BARK
 	)
+	_dress_cedar(root, "GreatCedar", cedar_at, GREAT_CEDAR)
 	for fire: Dictionary in data["fires"]:
 		var at := _ground(float(fire["x"]), float(fire["z"]))
 		_add_fire(root, String(fire["id"]), at)
