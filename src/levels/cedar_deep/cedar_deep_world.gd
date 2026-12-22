@@ -32,6 +32,8 @@ const AUDIO_DIR := "res://audio/"
 const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
+const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
+const CUTTERS_BED := "ambience/amb_cutters_village_01.ogg"
 const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
 
 
@@ -58,6 +60,8 @@ func _build_level_content() -> void:
 	_build_watch_ridge()
 	_build_great_cedars()
 	_build_cedar_placeholders()
+	var camp := layout.poi_position("C06a") + Vector3.UP * 3.0
+	_add_spot(self, "CuttersVillage", load(AUDIO_DIR + CUTTERS_BED), camp, 55.0)
 
 
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
@@ -112,6 +116,9 @@ func _build_river() -> void:
 	_add_ribbon(root, points, RIVER_WIDTH, Color(0.16, 0.3, 0.38))
 	var ribbon := root.get_node("Ribbon") as MeshInstance3D
 	ribbon.material_override = StorybookAtmosphere.make_water_material("river")
+	var gorge: AudioStream = load(AUDIO_DIR + GORGE_BED)
+	for i in range(1, points.size() - 1):
+		_add_spot(root, "Gorge%d" % i, gorge, points[i] + Vector3.UP, 45.0)
 
 
 func _build_timber_yard() -> void:

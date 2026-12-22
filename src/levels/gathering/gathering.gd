@@ -5,7 +5,26 @@
 class_name Gathering
 extends Node3D
 
+## Which sound each material makes when it is picked up, and how many takes it has.
+const PICK_SOUND := "res://audio/sfx/sfx_pick_%s_%02d.wav"
+const PICK_KINDS := {
+	&"reed": "reed",
+	&"rush": "reed",
+	&"ash_wood": "wood",
+	&"oak_wood": "wood",
+	&"river_stone": "stone",
+	&"clay": "stone",
+}
+const TAKES := {"herb": 1, "reed": 1, "wood": 2, "stone": 2}
+
 var points: Array[GatherPoint] = []
+var _pick := AudioStreamPlayer.new()
+
+
+func _init() -> void:
+	_pick.name = "Pick"
+	_pick.bus = &"SFX"
+	add_child(_pick)
 
 
 ## Builds the points of `path`. `ground` returns the height at (x, z).
@@ -48,7 +67,19 @@ func collect(point: GatherPoint, stores: Stores, catalog: ItemCatalog) -> bool:
 	else:
 		stores.add_material(point.item_id, point.count)
 	point.set_taken(true)
+	_play_pick(point.item_id)
 	return true
+
+
+## Herbs, feathers and offerings rustle like herbs.
+func _play_pick(item: StringName) -> void:
+	var kind: String = PICK_KINDS.get(item, "herb")
+	var takes := AudioStreamRandomizer.new()
+	for take in TAKES[kind]:
+		takes.add_stream(-1, load(PICK_SOUND % [kind, take + 1]))
+	_pick.stream = takes
+	if _pick.is_inside_tree():
+		_pick.play()
 
 
 func regrow() -> void:
