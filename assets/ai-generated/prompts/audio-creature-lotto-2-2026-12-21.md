@@ -1,10 +1,27 @@
 # Audio, lotto 2 delle creature: Leshy (sentiero), Kelpie, Bonnacon, Orochi, Basajaun
 
-Stato: generati il 21/12/2026 con `seed_audio` (wav, 48 kHz, immagine del concept allegata). Valerio ha approvato un tetto di 50 crediti; spesi 46,7 per 18 generazioni (17 suoni e un rifacimento). In attesa delle sue scelte. Fonti: `design/bestiary/bestiario.md`, `design/mechanics/incontri-cedar-deep.md` §5, `design/mechanics/incontri-terre-successive.md` §3, `design/audio/sfx-e-firme-sonore.md`.
+Stato: generati il 21/12/2026 con `seed_audio` (wav, 48 kHz, immagine del concept allegata). Valerio ha approvato un tetto di 50 crediti; spesi 46,7 per 18 generazioni (17 suoni e un rifacimento). Scelte del 22/12/2026: vedi la tabella qui sotto. Fonti: `design/bestiary/bestiario.md`, `design/mechanics/incontri-cedar-deep.md` §5, `design/mechanics/incontri-terre-successive.md` §3, `design/audio/sfx-e-firme-sonore.md`.
 
 Immagini (job Higgsfield dei concept): leshy e552aeb3-77f1-4dea-bfaf-efb3f7a60423; kelpie 619282ad-ff10-46c3-8715-534365e829c7 (tavola multivista); bonnacon e605c088-cb34-406f-9ba9-d3b40e585997; orochi 9f5c65f3-02b2-4334-96e6-a548e5f970d2; basajaun 54a632fb-767c-4f8d-b246-3456b0c18d2c.
 
 Note di design: il basajaun non attacca mai, quindi ha il grido della tempesta invece dei ruggiti. Il bonnacon non attacca per primo: ha l'allarme di fuga e la scia ardente. Per Orochi non c'è ancora una scheda di scontro: i suoni si basano sul bestiario.
+
+## Scelte di Valerio (22/12/2026)
+
+| Originale | File in `audio/sfx/` |
+| --- | --- |
+| `sfx_kelpie_breath` | `sfx_kelpie_breath_01.wav` |
+| `sfx_kelpie_neigh_a` | `sfx_kelpie_neigh_01.wav` |
+| `sfx_bonnacon_breath` | `sfx_bonnacon_breath_01.wav` |
+| `sfx_bonnacon_burning_trail` | `sfx_bonnacon_burning_trail_01.wav` |
+| `sfx_bonnacon_bellow` | `sfx_bonnacon_bellow_01.wav` |
+| `sfx_orochi_breath` | `sfx_orochi_breath_01.wav` |
+| `sfx_orochi_roar_a` | `sfx_orochi_roar_01.wav` |
+| `sfx_basajaun_storm_cry_a` | `sfx_basajaun_storm_cry_01.wav` |
+| `sfx_basajaun_grunt` (rifacimento) | `sfx_basajaun_grunt_01.wav` |
+| `sfx_leshy_path_turn` | `sfx_leshy_path_turn_01.wav` |
+
+Non scelti: avviso e nitrito B del kelpie, avviso di fuga del bonnacon, avviso e ruggito B di Orochi, respiro e grido B del basajaun. Kelpie, bonnacon e Orochi restano senza avviso d'attacco: serve prima di metterli in gioco (I-43). Nessuna delle cinque creature ha ancora una scena; i suoni si collegano con un nodo `CreatureVoice` quando arriva.
 
 ## Leshy
 
