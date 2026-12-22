@@ -5,7 +5,64 @@
   "plains_noon": {"sky_top": "#3A84D0", "sky_horizon": "#CFE0EA", "cloud_light": "#FFF8E8", "cloud_coverage": 0.32, "moment": 2, "light_color": "#FFF0D0", "energy": 0.7, "rot_x": -50, "rot_y": 20, "ambient_color": "#93A0C4", "ambient_energy": 0.5, "fog_color": "#A3B4CC", "fog_density": 0.00028},
   "plains_dust": {"sky_top": "#6F8FAE", "sky_horizon": "#E4BC88", "cloud_light": "#F2DDB4", "cloud_coverage": 0.46, "moment": 3, "light_color": "#FFC47C", "energy": 0.7, "rot_x": -24, "rot_y": -60, "ambient_color": "#9A8FA8", "ambient_energy": 0.5, "fog_color": "#D2B49A", "fog_density": 0.001},
   "plains_edge": {"sky_top": "#4F6AA4", "sky_horizon": "#EDA878", "cloud_light": "#F6CFA0", "cloud_coverage": 0.46, "moment": 4, "light_color": "#FFA35E", "energy": 0.72, "rot_x": -11, "rot_y": -75, "ambient_color": "#8078A4", "ambient_energy": 0.52, "fog_color": "#B596A0", "fog_density": 0.0007},
-  "plains_evening": {"sky_top": "#3A4C86", "sky_horizon": "#E28A68", "cloud_light": "#EFB692", "cloud_coverage": 0.42, "moment": 5, "light_color": "#FF8648", "energy": 0.7, "rot_x": -6, "rot_y": -85, "ambient_color": "#6C6A9C", "ambient_energy": 0.55, "fog_color": "#8A7A9A", "fog_density": 0.0007}
+  "plains_evening": {"sky_top": "#3A4C86", "sky_horizon": "#E28A68", "cloud_light": "#EFB692", "cloud_coverage": 0.42, "moment": 5, "light_color": "#FF8648", "energy": 0.7, "rot_x": -6, "rot_y": -85, "ambient_color": "#6C6A9C", "ambient_energy": 0.55, "fog_color": "#8A7A9A", "fog_density": 0.0007},
+  "plains_night": {"sky_top": "#18213F", "sky_horizon": "#3A4670", "cloud_light": "#6A7299", "cloud_shade": "#232B48", "cloud_coverage": 0.3, "moment": 6, "light_color": "#A9BCE8", "energy": 0.18, "rot_x": -35, "rot_y": 0, "ambient_color": "#3E4A78", "ambient_energy": 0.45, "fog_color": "#2E3858", "fog_density": 0.0014}
  },
- "scene_presets": {"c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust", "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"}
+ "scene_presets": {"c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust", "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"},
+ "day_cycle": {
+  "source": "le Hollow Plains seguono lo stesso orologio di Stillmere (D-056); esposizione più bassa perché la terra è chiara",
+  "exposure": [
+    1.35,
+    0.9,
+    0.8
+  ],
+  "keys": [
+    {
+      "hour": 0.0,
+      "preset": "plains_night"
+    },
+    {
+      "hour": 5.0,
+      "preset": "plains_night"
+    },
+    {
+      "hour": 6.3,
+      "preset": "plains_edge",
+      "sky_top": "#7C8CAE",
+      "sky_horizon": "#FBC48C"
+    },
+    {
+      "hour": 7.8,
+      "preset": "plains_morning"
+    },
+    {
+      "hour": 12.5,
+      "preset": "plains_noon"
+    },
+    {
+      "hour": 15.5,
+      "preset": "plains_dust"
+    },
+    {
+      "hour": 17.6,
+      "preset": "plains_edge"
+    },
+    {
+      "hour": 18.6,
+      "preset": "plains_evening"
+    },
+    {
+      "hour": 22.0,
+      "preset": "plains_night"
+    }
+  ],
+  "preset_hours": {
+    "plains_morning": 7.8,
+    "plains_noon": 12.0,
+    "plains_dust": 15.5,
+    "plains_edge": 17.6,
+    "plains_evening": 18.6,
+    "plains_night": 0.0
+  }
+}
 }
