@@ -59,10 +59,19 @@ func test_small_pieces_keep_every_level_at_the_same_spots() -> void:
 	var other := {"k": "drystone_a", "x": 4, "z": 1, "yaw": 0, "zone": "t"}
 	var placer := _placer([wall, other])
 	var counts := []
+	var shadow_counts := []
 	for child in placer.get_children():
-		if child is MultiMeshInstance3D:
-			counts.append((child as MultiMeshInstance3D).multimesh.instance_count)
+		if child is not MultiMeshInstance3D:
+			continue
+		var group := child as MultiMeshInstance3D
+		var count := group.multimesh.instance_count
+		if group.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			shadow_counts.append(count)
+		else:
+			assert_int(group.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+			counts.append(count)
 	assert_array(counts).is_equal([2, 2, 2])
+	assert_array(shadow_counts).is_equal([2])
 
 
 func test_a_retaining_wall_keeps_its_own_height() -> void:
