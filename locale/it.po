@@ -497,6 +497,15 @@ msgstr "Per secoli il drago tenne il lago e la terra intorno. Un sant’uomo sce
 msgid "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."
 msgstr "Tarantasio: drago del lago Gerundo nella leggenda lombarda, il cui fiato portava la febbre; legato al biscione dei Visconti e a san Cristoforo. Il lago fu prosciugato nel corso del Medioevo."
 
+msgid "ITEM.AMMO.RIVER_STONE"
+msgstr "Sassi di fiume"
+
+msgid "ITEM.AMMO.CLAY_SHOT"
+msgstr "Pallottole d'argilla"
+
+msgid "ITEM.AMMO.COLOUR_BALL"
+msgstr "Palline di colore"
+
 msgid "UI.CONTROLS.TITLE"
 msgstr "Comandi"
 
