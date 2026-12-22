@@ -12,6 +12,8 @@ signal resolve_changed(current: float, maximum: float)
 signal damaged(info: DamageInfo)
 signal posture_broken
 signal stun_ended
+## Something caught the creature (a snare).
+signal held
 ## Resolve reached zero.
 signal yielded
 ## Resolve rose above zero again after yielding (an offence).
@@ -30,6 +32,7 @@ var poise: float = -1.0
 ## While true no hit gets through (the Tarantasio diving between phases).
 var immune := false
 var _stun_left := 0.0
+var _held_left := 0.0
 
 
 func _ready() -> void:
@@ -57,6 +60,7 @@ func reset() -> void:
 	resolve = max_resolve
 	poise = max_poise
 	_stun_left = 0.0
+	_held_left = 0.0
 	resolve_changed.emit(resolve, max_resolve)
 
 
@@ -117,6 +121,7 @@ func apply_offense(amount: float) -> void:
 
 
 func tick(delta: float) -> void:
+	_held_left = maxf(_held_left - delta, 0.0)
 	if _stun_left > 0.0:
 		_stun_left = maxf(_stun_left - delta, 0.0)
 		if _stun_left == 0.0:
@@ -131,6 +136,25 @@ func can_be_hit() -> bool:
 
 func is_stunned() -> bool:
 	return _stun_left > 0.0
+
+
+## Holds the creature for `seconds`: it neither moves nor attacks, but its
+## posture is not broken. Returns false if it has yielded.
+func hold_for(seconds: float) -> bool:
+	if has_yielded():
+		return false
+	_held_left = maxf(_held_left, seconds)
+	held.emit()
+	return true
+
+
+func is_held() -> bool:
+	return _held_left > 0.0
+
+
+## True while the creature cannot act: posture broken or held.
+func is_incapacitated() -> bool:
+	return is_stunned() or is_held()
 
 
 func has_yielded() -> bool:

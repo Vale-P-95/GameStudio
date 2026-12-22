@@ -105,6 +105,7 @@ Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte
 | P-05 | Cancellare i branch `claude/*` con PR già unita e nessuna PR aperta: `blender-mcp-setup`, `style-exploration`, `higgsfield-prompt-rule`, `project-thread-bfz6dc`, `-d6j43p`, `-hle6fu`, `-oiy05p`, più `-ilaake` e `-tovm5n` a lavoro finito. Approvata da Valerio (D-034) ma bloccata dalle sessioni cloud: va fatta da GitHub o dal PC. I branch senza PR (`bonnacon-*`, `-1fe9o9`, `-aox44q`, `-cz01gz`, `-e8vjmu`, `-e95kzn`, `-kyoece`, `-xlcbha`) vanno controllati a mano prima | Sessione coordinamento | repository |
 | P-06 | Dopo ogni PR di una sessione che tocca il canone, aggiungere in `design/registry/entities.yaml` i fatti che compaiono in più documenti (nomi, numeri, luoghi) | Sessione coordinamento | COORDINATION.md §6 |
 | P-07 | Macrotrama: tre alternative senza Cancelleria (A Il Divoratore, B Due libri, C La cucitura). Valerio ha rifiutato il ruolo della Cancelleria il 21/12/2026 e ha chiesto di ripensarlo da zero o toglierlo. Consiglio della sessione trama: A con il finale di C | Sessione trama | [macrotrame-alternative.md](../design/narrative/macrotrame-alternative.md) |
+| P-08 | Oggetti rapidi e Sweep: sette domande sulle regole che il documento lascia aperte (laccio sulle creature grandi, febbre, scelta delle munizioni, freddo, numeri di bende e fumo). Il codice usa intanto la lettura più prudente | Sessione armi e oggetti | armi-oggetti-valuta.md §11, "Domande aperte dal codice" |
 
 ## Conflitti noti
 

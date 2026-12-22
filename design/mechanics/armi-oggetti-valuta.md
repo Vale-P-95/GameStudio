@@ -359,6 +359,23 @@ Da scrivere in `tests/unit/weapons/` con GdUnit4:
 - **Sessione di Wren**: la resa visiva della personalizzazione. Ogni arma ha quattro punti di aggancio (testa, manico, legatura, fino a tre innesti) e ogni pezzo è un modello separato che si monta su quei punti.
 - **Prototipo**: le classi nuove e i test della sezione 10, partendo da `WeaponBench` e `PartInstance`.
 
+### Domande aperte dal codice (22/12/2026)
+
+Rimedio d'erbe, Laccio e Sweep sono in gioco. Dove il testo non basta il codice sceglie la lettura più prudente e la domanda resta qui: nessuna regola sopra è cambiata.
+
+| Tema | Cosa manca | Cosa fa il codice adesso |
+| --- | --- | --- |
+| Sweep, due parti | La seconda parte toglie anche Resolve e postura? | No: perde forza solo la parte; Resolve e postura calano una volta |
+| Sweep, sblocco | Lo sblocco con la prima pagina completa (§12) non è nel codice | Lo Sweep è subito disponibile, come colpo pesante |
+| Laccio, creature grandi | Che cosa comporta avere una zampa bloccata, e che cosa succede alle creature medie? | Tiene solo le creature piccole; le altre ci passano sopra e il laccio resta teso |
+| Laccio, durata e presa | Quanto resta a terra se nessuno ci cade? La creatura presa può attaccare? | Resta finché scatta; la creatura presa non si muove e non attacca, ma la postura non è rotta |
+| Rimedio, febbre | La febbre è solo la nebbia che toglie stamina, non uno stato di Wren: che cosa toglie il rimedio? | Ridà il 40% di Ink in 8 s e basta |
+| Munizioni della fionda e della balestra | Come si sceglie la munizione? Che cosa mostra una creatura marcata, a vista e sulla mappa? La balestra non ha ancora le mosse | Argilla, palline di colore e dardi restano solo modelli |
+| Brodo caldo | Il malus del freddo di Floe non è ancora definito | Resta solo un modello |
+| Bende, fumo ed esca | Il prototipo ha numeri diversi dal §7: bende 35 Ink in 3 s (qui 30% in 1 s), fumo 5 m per 8 s (qui 4 m per 6 s), esca senza la riga di abitudine | Invariati: da decidere quali numeri valgono |
+
+Finché crafting e inventario non ci sono, rimedio e laccio si ricaricano alla sosta fino al limite base del kit.
+
 ## 12. Progressione di Wren: il banco legge la pagina
 
 Valuta e integra la proposta di Ispirazioni [proposte-progressione-wren.md](proposte-progressione-wren.md). L'idea regge ed è coerente con *Know before you hunt*: Wren non diventa più forte con le ore, diventa più informato, e l'informazione apre cose da fare. Non aggiunge livelli, punti, costi d'inchiostro o parti staccate (D-020, D-022, D-046).
