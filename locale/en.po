@@ -224,6 +224,114 @@ msgstr "Breath sac"
 msgid "Splendour"
 msgstr "Splendour"
 
+msgid "UI.HUD.PROP_TAKE"
+msgstr "Take {name} [{key}]"
+
+msgid "UI.HUD.PROP_MOVE"
+msgstr "Lift {name} [{key}]"
+
+msgid "UI.HUD.PROP_EXAMINE"
+msgstr "Look at {name} [{key}]"
+
+msgid "UI.HUD.PROP_PUT"
+msgstr "Put down [{key}]"
+
+msgid "UI.HUD.PROP_BACK"
+msgstr "Put back [{key}]"
+
+msgid "UI.PROP.APPLE"
+msgstr "Apple"
+
+msgid "UI.PROP.LOAF"
+msgstr "Loaf"
+
+msgid "UI.PROP.CHEESE"
+msgstr "Cheese"
+
+msgid "UI.PROP.COINS"
+msgstr "Coins"
+
+msgid "UI.PROP.KEY"
+msgstr "Key"
+
+msgid "UI.PROP.HERBS"
+msgstr "Herbs"
+
+msgid "UI.PROP.BOTTLE"
+msgstr "Ink bottle"
+
+msgid "UI.PROP.CANDLE"
+msgstr "Candle"
+
+msgid "UI.PROP.STUB"
+msgstr "Candle stub"
+
+msgid "UI.PROP.TANKARD"
+msgstr "Tankard"
+
+msgid "UI.PROP.PLATE"
+msgstr "Plate"
+
+msgid "UI.PROP.BOWL"
+msgstr "Bowl"
+
+msgid "UI.PROP.JUG"
+msgstr "Jug"
+
+msgid "UI.PROP.STOOL"
+msgstr "Stool"
+
+msgid "UI.PROP.BUCKET"
+msgstr "Bucket"
+
+msgid "UI.PROP.BASKET"
+msgstr "Basket"
+
+msgid "UI.PROP.BOOTS"
+msgstr "Boots"
+
+msgid "UI.PROP.CLOTH"
+msgstr "Folded cloth"
+
+msgid "UI.PROP.BOOK"
+msgstr "Book"
+
+msgid "UI.PROP.PAPERS"
+msgstr "Papers"
+
+msgid "UI.PROP.BOARD"
+msgstr "Notice board"
+
+msgid "UI.PROP.GRAPES"
+msgstr "Grapes"
+
+msgid "UI.PROP.JAR"
+msgstr "Jar"
+
+msgid "UI.PROP.KNIFE"
+msgstr "Knife"
+
+msgid "UI.PROP.CHISEL"
+msgstr "Chisel"
+
+msgid "UI.PROP.COIL"
+msgstr "Rope coil"
+
+msgid "UI.PROP.RAG"
+msgstr "Rag"
+
+msgid "UI.PROP.SHEETS"
+msgstr "Papers"
+
+msgid "UI.PROP.SPOON"
+msgstr "Spoon"
+
+msgid "UI.PROP.LOGS"
+msgstr "Logs"
+
+msgid "UI.PROP.VEG"
+msgstr "Vegetables"
+
 msgctxt "dialogue"
 msgid "Boatman"
 msgstr "Boatman"
@@ -286,6 +394,15 @@ msgstr "The page for this one does not mention a dragon."
 
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Talk"
+
+msgid "UI.PROP.FOLDED"
+msgstr "Folded cloth"
+
+msgid "UI.PROP.MORTAR"
+msgstr "Mortar"
+
+msgid "UI.PROP.QUILL"
+msgstr "Quill"
 
 msgctxt "dialogue"
 msgid "Woodcutter"

@@ -5,14 +5,23 @@ class_name FieldInteraction
 extends Node
 
 const TOOLS_DIR := "res://src/resources/tools"
+## Seconds of kneeling for something on the ground, and of reaching to a table.
+const KNEEL_TIME := 2.2
+const REACH_TIME := 1.4
 
 ## Gathering points of this land, or null where there are none yet.
 var gathering: Gathering
 var catalog := ItemCatalog.new()
+## Loose objects of rooms and lands.
+var props: PropHandler
 var _world: StillmereWorld
 var _player: Player
 var _stores: Stores
+var _animator: PlayerAnimator
+var _rig: EquipmentRig
+var _hands_free := false
 var _prompt: String = ""
+var _busy := false
 
 
 func setup(world: StillmereWorld, player: Player, stores: Stores) -> void:
@@ -23,6 +32,14 @@ func setup(world: StillmereWorld, player: Player, stores: Stores) -> void:
 
 func _ready() -> void:
 	_bind_kit()
+	for node in _player.find_children("*", "PlayerAnimator", true, false):
+		_animator = node
+	for node in _player.find_children("*", "EquipmentRig", true, false):
+		_rig = node
+	props = PropHandler.new()
+	props.name = "Props"
+	props.setup(_player, _stores, GameSession.props, catalog)
+	add_child(props)
 	if _world.gathering_path == "":
 		return
 	gathering = Gathering.new()
@@ -35,10 +52,13 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_free_hands(_busy or props.mode == PropHandler.Mode.HOLDING)
 	var text := ""
 	var point := gathering.in_reach(_player) if gathering != null else null
 	var values := {"key": HintData.key_label(&"interact")}
-	if point != null:
+	if props.prompt(values["key"]) != "":
+		text = props.prompt(values["key"])
+	elif point != null:
 		values["name"] = Gathering.item_name(point, catalog)
 		text = tr("UI.HUD.GATHER_PROMPT").format(values)
 	elif _rest_point_in_reach() != "":
@@ -48,10 +68,21 @@ func _process(_delta: float) -> void:
 		Events.action_prompt_changed.emit(text)
 
 
+## Weapons leave Wren's hands while she picks something up or carries it.
+func _free_hands(free: bool) -> void:
+	if _rig != null and free != _hands_free:
+		_hands_free = free
+		_rig.set_hands_free(free)
+		if _animator != null:
+			_animator.set_hands_free(free)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("interact"):
 		return
-	if gather():
+	if _busy:
+		return
+	if _use_prop() or _gather_with_gesture():
 		get_viewport().set_input_as_handled()
 		return
 	var poi := _rest_point_in_reach()
@@ -59,6 +90,47 @@ func _unhandled_input(event: InputEvent) -> void:
 		_world.rest(poi)
 		open_bench()
 		get_viewport().set_input_as_handled()
+
+
+func _use_prop() -> bool:
+	if props.mode == PropHandler.Mode.IDLE and props.target == null:
+		return false
+	var taking := props.mode == PropHandler.Mode.IDLE
+	taking = taking and props.action_of(props.target) != "examine"
+	if not taking:
+		return props.use()
+	var body := props.target
+	_gesture(body.global_position, props.use)
+	return true
+
+
+func _gather_with_gesture() -> bool:
+	var point := gathering.in_reach(_player) if gathering != null else null
+	if point == null:
+		return false
+	_gesture(point.global_position, gather)
+	return true
+
+
+## Wren turns to `at` and reaches for it; `act` happens when the hand arrives.
+func _gesture(at: Vector3, act: Callable) -> void:
+	_busy = true
+	var to := at - _player.global_position
+	var visual := _player.get("visual") as Node3D
+	if visual != null and Vector2(to.x, to.z).length() > 0.05:
+		visual.rotation.y = MovementMath.yaw_of(to)
+	_player.input.move = Vector2.ZERO
+	_player.velocity = Vector3.ZERO
+	_player.read_device_input = false
+	var high := to.y > 0.5
+	var seconds := REACH_TIME if high else KNEEL_TIME
+	if _animator != null:
+		_animator.gesture(&"reach" if high else &"pickup", seconds)
+	await get_tree().create_timer(seconds * 0.55).timeout
+	act.call()
+	await get_tree().create_timer(seconds * 0.45).timeout
+	_player.read_device_input = true
+	_busy = false
 
 
 ## Picks up the gathering point Wren stands on. False if there is none.
