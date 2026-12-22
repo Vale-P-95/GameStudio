@@ -37,6 +37,13 @@ Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anc
 
 Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e capelli; le aggiunge il thread del modello, poi vanno collegate alle molle (`cloth_rig.gd`). Creature: con le sessioni che le animano.
 
+## Lame di Wren: clip di combattimento (22/12/2026)
+
+- Guardia, tre colpi e passo indietro stanno in `char_wren_blade_combat.glb` (solo scheletro e clip), scritti da `scripts/wren_blade_combat.py`: pose chiave unite da una curva continua, mani guidate dal petto, piedi da terra.
+- Presa: il manico sta nel palmo (`PoleSocket` -0,028; 0,042; 0), pugno chiuso a 70/80/55 gradi, pollice sopra le prime due dita. Si controlla in primo piano, posa per posa.
+- Pose basse e larghe in guardia, affondi lunghi, braccio libero che bilancia. Il video di riferimento generato serve a scegliere le pose; non diventa animazione da solo.
+- Da fare: camminata e corsa con la lama, le altre armi, corda al fianco ancora rigida.
+
 ## Stato di leprecauni e fate al 22/12/2026
 
 | Clip | Esito |

@@ -57,6 +57,11 @@ const OUTFIT_BODY := "OutfitBody"
 	Vector3(-0.1700, 0.3075, 0.0867)
 )
 @export var outfit: Outfit
+## How the coat tails of a dressed body swing (springs of its CLOTH-* chains).
+## Firm: they trail on a blow and settle at once instead of flying open.
+@export_range(0.0, 4.0) var coat_stiffness := 6.0
+@export_range(0.0, 1.0) var coat_drag := 0.6
+@export_range(0.0, 4.0) var coat_gravity := 0.2
 ## Land wear over the coat; null is a clean coat.
 @export var wear: CoatWear
 
@@ -164,9 +169,17 @@ func outfit_body() -> MeshInstance3D:
 	return skeleton.get_node_or_null(OUTFIT_BODY) as MeshInstance3D
 
 
+## The springs of the dressed body's coat tails, or null.
+func body_cloth() -> ClothRig:
+	return get_node_or_null("BodyCloth") as ClothRig
+
+
 ## Swaps the body for `scene`'s skinned mesh (null restores Wren's own body).
 ## The mesh keeps the Skin from its glTF, whose binds name Wren's bones.
 func _apply_body_scene(scene: PackedScene) -> void:
+	var cloth := body_cloth()
+	if cloth != null:
+		cloth.remove()
 	var old := outfit_body()
 	if old != null:
 		skeleton.remove_child(old)
@@ -193,6 +206,13 @@ func _apply_body_scene(scene: PackedScene) -> void:
 	dressed.skin = source.skin
 	for i in source.get_surface_override_material_count():
 		dressed.set_surface_override_material(i, source.get_surface_override_material(i))
+	var source_bones := source.get_parent() as Skeleton3D
+	if source_bones != null:
+		var swing := Accessory.new()
+		swing.cloth_stiffness = coat_stiffness
+		swing.cloth_drag = coat_drag
+		swing.cloth_gravity = coat_gravity
+		ClothRig.attach_body(self, source_bones, skeleton, swing)
 	root.free()
 	skeleton.add_child(dressed)
 	dressed.skeleton = dressed.get_path_to(skeleton)
