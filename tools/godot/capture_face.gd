@@ -1,8 +1,8 @@
 ## Close-up of Wren's face in game, for the face checks before a merge
 ## (REGOLE §3: primi piani di volto e occhi in Godot).
 ##
-## Usage (needs a display; in a container wrap with xvfb-run):
-##   godot --path . --write-movie out/face.png --quit-after 40 \
+## Usage (always with the renderer of the game, through the shared launcher):
+##   tools/godot/model_lab/godot_forward.sh --path . --write-movie out/face.png --quit-after 40 \
 ##     -s res://tools/godot/capture_face.gd -- <outfit.tres> [yaw_degrees] [day]
 ## "day" lights the scene with the morning preset of Stillmere (the light of the game) and turns
 ## the sun in front of the face (45 degrees up, 35 to the side), to judge skin and textures;
@@ -76,5 +76,8 @@ func _apply_day_light() -> void:
 	var lighting: RefCounted = load("res://src/levels/stillmere/stillmere_lighting.gd").load_file()
 	var sun := root.find_child("Sun", true, false) as DirectionalLight3D
 	var world := root.find_child("WorldEnvironment", true, false) as WorldEnvironment
+	# Same exposure as DayNightCycle: white at 1.0 burned the red of the skin.
 	world.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	world.environment.tonemap_white = 4.0
+	world.environment.tonemap_exposure = 0.9
 	lighting.apply(DAY_PRESET, sun, world.environment)

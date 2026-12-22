@@ -61,3 +61,16 @@ Accessori dei nuovi look (22/12/2026): `accessories/acc_cedar_cowl.glb` (`DEF-sp
 
 Limiti: la tela delle maniche e dei pantaloni ha una tinta più rosata, quindi resta per lo più chiara e cambia colore soprattutto il cappotto. Cappello e berretto coprono i capelli, che però non si schiacciano sotto.
 
+## Un solo volto e mani sulle ossa (22/12/2026)
+
+I sette vestiti (`outfits/wren_outfit_*.glb`) hanno ora **la stessa testa**, ricavata dal concept: metodo, ordine degli script e limiti in [`scripts/head_from_base/README.md`](scripts/head_from_base/README.md). Vale anche per i vestiti futuri.
+
+**Mani.** Nelle basi dei vestiti le braccia erano circa 8 cm più corte dello scheletro: le punte delle dita finivano dove cominciano le ossa delle dita, il pugno non si chiudeva e le armi sembravano fluttuare. `scripts/fix_hands.py`:
+
+- porta nocche, dita, pollice e polso sulle ossa a riposo; la mano non cambia taglia, l'allungamento è distribuito da spalla a polso;
+- rifà i pesi di `DEF-hand`, `DEF-f_*` e `DEF-thumb` (`.01`-`.03`), sinistra e destra. Lo scheletro non cambia, quindi una presa regolata su `DEF-hand` vale per tutti i vestiti;
+- dà al palmo la tinta del dorso e toglie le macchie nere fra pollice e indice;
+- corregge le normal map che puntano dentro la superficie, su tutto il vestito;
+- aggancia alla cintura la reticella di water, che prima seguiva il braccio.
+
+Prove: `production/qa/evidence/wren-volto/` (file da 10 a 15). Limiti: in scriven medio e anulare sono fusi alla base e si piegano insieme; le falde dei cappotti seguono ancora le cosce, senza fisica.

@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_humbaba_attack_tell_01.wav" id="10_warning"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_humbaba_roar_01.wav" id="11_roar"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="12_anim"]
+[ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/humbaba_tired.res" id="20_tired"]
 [ext_resource type="AnimationLibrary" path="res://src/resources/creatures/animations/humbaba_clips.res" id="13_clips"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/humbaba/humbaba_neck.gd" id="14_neck"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="90_foley"]
@@ -181,6 +182,8 @@ bellow = ExtResource("11_roar")
 [node name="CreatureAnimator" type="Node" parent="."]
 script = ExtResource("12_anim")
 library = ExtResource("13_clips")
+tired_library = ExtResource("20_tired")
+tired_stride = 0.7
 walk_speed = 4.5
 run_speed = 10.3
 attack_contact = 0.45

@@ -148,7 +148,7 @@ jobs:
 
       # Cache dell'import: si salva solo su main (passo dopo l'import), le PR la leggono soltanto,
       # così non riempiono il limite di 10 GB. Godot estrae le texture dei .glb accanto al
-      # modello (*_T_*.png, non in git): vanno in cache con .godot, altrimenti un .glb non
+      # modello (*_T_*.png o .webp, non in git): vanno in cache con .godot, altrimenti un .glb non
       # cambiato non viene reimportato e le sue texture mancano. v3: texture ridotte.
       - name: Cache dell'import Godot
         id: import-cache
@@ -158,6 +158,8 @@ jobs:
             .godot
             assets/**/*_T_*.png
             assets/**/*_T_*.png.import
+            assets/**/*_T_*.webp
+            assets/**/*_T_*.webp.import
           key: godot-import-v3-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
           restore-keys: |
             godot-import-v3-${{ runner.os }}-
@@ -205,6 +207,8 @@ jobs:
             .godot
             assets/**/*_T_*.png
             assets/**/*_T_*.png.import
+            assets/**/*_T_*.webp
+            assets/**/*_T_*.webp.import
           key: ${{ steps.import-cache.outputs.cache-primary-key }}
 
       - name: Esegui GdUnit4
