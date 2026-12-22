@@ -38,7 +38,6 @@ const CREATURE_SCENES := {
 }
 
 const LANDING_DIR := "res://assets/art/3d/environments/landing/"
-const PROP_ROCK := "res://assets/art/3d/environments/props/prop_rock.glb"
 const PROP_DRYING_RACK := "res://assets/art/3d/environments/props/prop_drying_rack.glb"
 const PROP_LOG_PILE := "res://assets/art/3d/environments/props/prop_log_pile.glb"
 
@@ -60,9 +59,20 @@ const PATH_STYLE := {
 	"trail": [Color(0.5, 0.4, 0.25), 1.6],
 	"tracking": [Color(0.8, 0.5, 0.15), 1.0],
 	"shortcut": [Color(0.76, 0.42, 0.1), 1.2],
-	"boardwalk": [Color(0.35, 0.25, 0.15), 1.6],
+	"boardwalk": [Color(0.35, 0.25, 0.15), 1.9],
 	"punt": [Color(0.2, 0.4, 0.6), 1.0],
 }
+## Half width of the painted band and of its soft border, by path kind (m).
+const MARSH_PATHS := {
+	"road": [1.6, 2.0],
+	"trail": [0.7, 1.5],
+	"tracking": [0.35, 1.0],
+	"shortcut": [0.45, 1.2],
+}
+const LAYER_BANK := 2
+const MARSH_UV_SCALE := 0.12
+## The painted mud is redder than the banks of the concepts.
+const GROUND_TINTS := {"mud": Color(0.80, 0.90, 1.02), "marsh": Color(0.92, 0.95, 0.98)}
 ## Boardwalk planks float this far above the higher of terrain and water (design 5.2).
 const BOARDWALK_LIFT := 0.35
 
@@ -99,12 +109,18 @@ var environment: Environment
 ## Name of the light preset currently applied.
 var current_preset: String = ""
 var dressing: LandDressing
+var ground := LandGround.new()
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
 
 var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
 var _fired_triggers: Dictionary[String, bool] = {}
+
+
+func _init() -> void:
+	ground.painted_paths = MARSH_PATHS
+	ground.path_layer = LAYER_BANK
 
 
 func _ready() -> void:
@@ -126,7 +142,8 @@ func _ready() -> void:
 	_build_level_content()
 	_build_triggers()
 	_build_rest_points()
-	_build_dressing()
+	if dressing_path != "":
+		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
 	if lighting != null:
 		apply_preset(start_preset)
@@ -136,15 +153,22 @@ func _ready() -> void:
 		_spawn_player()
 
 
-## Vegetation and rocks scattered by LandDressing from `dressing_path`.
-func _build_dressing() -> void:
-	var rules := LandDressing.load_rules(dressing_path)
-	if rules.is_empty():
-		return
-	dressing = LandDressing.new()
-	dressing.name = "Dressing"
-	add_child(dressing)
-	dressing.build(rules, layout, layout.terrain_size(), height_at)
+## Paints the control map of the terrain. The lands add their own strokes before the paths.
+func _paint_ground() -> void:
+	# Trodden mud around the houses, the fires and the landing.
+	for spot: Array in LandDressing.load_rules(dressing_path).get("worn", []):
+		var at := [spot[0], spot[1]]
+		var reach := float(spot[2])
+		ground.paint_line([at, at], reach * 0.3, reach * 0.8, LAYER_BANK, float(spot[3]))
+	# Under the planks lies bare mud: no blade comes up between them.
+	var paths := layout.paths()
+	for key: String in paths:
+		if paths[key]["kind"] == "boardwalk":
+			var walk := []
+			for point in Boardwalk.line(StillmereLevels.path_points(paths[key])):
+				walk.append([point.x, point.y])
+			ground.paint_line(walk, 1.15, 0.9, LAYER_BANK)
+	ground.paint_paths()
 
 
 ## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
@@ -158,6 +182,8 @@ func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
+	# Before the dressing: no alder takes root in a stair or in a house.
+	layout.data["trodden"] = StillmereLevels.footprints(levels_path)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -289,6 +315,8 @@ func _build_terrain() -> void:
 		layout.height_range(),
 		Vector2i(size, size)
 	)
+	var rules := LandDressing.load_rules(dressing_path)
+	MarshPools.carve(image, layout, rules.get("pools", {}))
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
 	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.
@@ -297,6 +325,7 @@ func _build_terrain() -> void:
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
 	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
 	TerrainQuality.apply(terrain, terrain_detail, 0)
+	ground.setup(terrain, layout, rules, height_at)
 
 
 ## Placeholder ground layers from the colour palette of the visual bible (section 4): sage
@@ -309,7 +338,8 @@ func _make_terrain_assets() -> Terrain3DAssets:
 		asset.name = layers[i][0]
 		asset.albedo_texture = _layer_texture(layers[i][0], "albedo", layers[i][1], true)
 		asset.normal_texture = _layer_texture(layers[i][0], "normal", Color(0.5, 0.5, 1.0), false)
-		asset.uv_scale = 0.05
+		asset.uv_scale = MARSH_UV_SCALE
+		asset.albedo_color = GROUND_TINTS.get(layers[i][0], Color.WHITE)
 		assets.set_texture_asset(i, asset)
 	return assets
 
@@ -359,13 +389,15 @@ func _build_paths() -> void:
 	for key: String in paths:
 		var info: Dictionary = paths[key]
 		var style: Array = PATH_STYLE.get(info["kind"], [Color.WHITE, 1.0])
+		var flat := StillmereLevels.path_points(info)
 		var points := PackedVector3Array()
-		var lift := 0.0 if info["kind"] == "boardwalk" else 0.08
-		for pt: Vector2 in StillmereLevels.path_points(info):
-			var y := height_at(pt.x, pt.y)
-			if info["kind"] == "boardwalk":
-				y = maxf(y, layout.water_level()) + BOARDWALK_LIFT
-			points.append(Vector3(pt.x, y + lift, pt.y))
+		if info["kind"] == "boardwalk":
+			points = Boardwalk.deck(
+				Boardwalk.line(flat), height_at, layout.water_level(), BOARDWALK_LIFT
+			)
+		else:
+			for pt in flat:
+				points.append(Vector3(pt.x, height_at(pt.x, pt.y) + 0.08, pt.y))
 		var curve := Curve3D.new()
 		for p in points:
 			curve.add_point(p)
@@ -376,51 +408,16 @@ func _build_paths() -> void:
 		path.set_meta("in_slice", info.get("slice", false))
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
-			_add_boardwalk(path, points, float(style[1]), style[0])
-		elif info["kind"] != "punt":
+			Boardwalk.build(path, points, float(style[1]))
+		elif info["kind"] != "punt" and not ground.paints(info["kind"]):
 			_add_ribbon(path, points, float(style[1]), style[0])
+	if ground.is_painted():
+		_paint_ground()
+		ground.finish_paint()
 
 
 func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-	for i in points.size():
-		var tangent := (
-			(points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]).normalized()
-		)
-		var side := tangent.cross(Vector3.UP).normalized() * width * 0.5
-		surface.set_normal(Vector3.UP)
-		surface.set_uv(Vector2(0.0, float(i)))
-		surface.add_vertex(points[i] - side)
-		surface.set_normal(Vector3.UP)
-		surface.set_uv(Vector2(1.0, float(i)))
-		surface.add_vertex(points[i] + side)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var instance := MeshInstance3D.new()
-	instance.name = "Ribbon"
-	instance.mesh = surface.commit()
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	parent.add_child(instance)
-
-
-func _add_boardwalk(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
-	for i in points.size() - 1:
-		var a := points[i]
-		var b := points[i + 1]
-		var length := a.distance_to(b)
-		var body := StaticBody3D.new()
-		body.name = "Plank%d" % i
-		body.collision_layer = LAYER_WORLD
-		var mid := (a + b) * 0.5
-		body.position = mid
-		body.look_at_from_position(mid, b, Vector3.UP)
-		var size := Vector3(width, 0.25, length)
-		_add_box_shape(body, size)
-		_add_box_mesh(body, size, color)
-		parent.add_child(body)
+	parent.add_child(PathRibbon.build(points, width, color))
 
 
 func _build_pois() -> void:
@@ -500,15 +497,7 @@ func _build_village() -> void:
 	var root := Node3D.new()
 	root.name = "Village"
 	add_child(root)
-	_add_prop(
-		root,
-		"DockStone",
-		PROP_ROCK,
-		layout.poi_position("S04a") + Vector3(0.0, 0.0, -2.4),
-		0.0,
-		Vector3(1.2, 1.4, 1.2),
-		true
-	)
+	root.add_child(LandingStone.create(layout.poi_position("S04a")))
 	LandSpot.add_stilt_village(root, layout.poi_position("S04c") + Vector3.UP * 2.0)
 
 
@@ -562,65 +551,8 @@ func _build_hodag_arena() -> void:
 		float(data["rx"]),
 		Color(0.75, 0.22, 0.17)
 	)
-	for i in (data["logs"] as Array).size():
-		var log_data: Dictionary = data["logs"][i]
-		var length := float(log_data["len"])
-		var pos := Vector3(float(log_data["x"]), 0.0, float(log_data["z"]))
-		pos.y = height_at(pos.x, pos.z) + 0.6
-		var body := StaticBody3D.new()
-		body.name = "Log%d" % i
-		body.collision_layer = LAYER_WORLD
-		body.position = pos
-		body.rotation_degrees.y = float(log_data["yaw"])
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = 0.6
-		mesh.bottom_radius = 0.6
-		mesh.height = length
-		var shape := CylinderShape3D.new()
-		shape.radius = 0.6
-		shape.height = length
-		var mesh_instance := MeshInstance3D.new()
-		mesh_instance.mesh = mesh
-		mesh_instance.material_override = _flat(Color(0.4, 0.28, 0.16))
-		var collider := CollisionShape3D.new()
-		collider.shape = shape
-		for node: Node3D in [mesh_instance, collider]:
-			node.rotation_degrees.x = 90.0
-			body.add_child(node)
-		root.add_child(body)
-	var stumps := StaticBody3D.new()
-	stumps.name = "Stumps"
-	stumps.collision_layer = LAYER_WORLD
-	root.add_child(stumps)
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	var stump_mesh := CylinderMesh.new()
-	stump_mesh.top_radius = 0.4
-	stump_mesh.bottom_radius = 0.5
-	stump_mesh.height = 0.8
-	multimesh.mesh = stump_mesh
-	var stump_points: Array = data["stumps"]
-	multimesh.instance_count = stump_points.size()
-	for i in stump_points.size():
-		var pt: Array = stump_points[i]
-		var pos := Vector3(float(pt[0]), height_at(float(pt[0]), float(pt[1])) + 0.4, float(pt[1]))
-		multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, pos))
-		var collider := CollisionShape3D.new()
-		var shape := CylinderShape3D.new()
-		shape.radius = 0.45
-		shape.height = 0.8
-		collider.shape = shape
-		collider.position = pos
-		stumps.add_child(collider)
-	var stump_instance := MultiMeshInstance3D.new()
-	stump_instance.multimesh = multimesh
-	stump_instance.material_override = _flat(Color(0.45, 0.33, 0.2))
-	root.add_child(stump_instance)
-	for pool: Dictionary in data["pools"]:
-		var pos := Vector3(
-			float(pool["x"]), height_at(float(pool["x"]), float(pool["z"])) + 0.05, float(pool["z"])
-		)
-		_add_disc(root, pos, float(pool["r"]), Color(0.2, 0.15, 0.1), "Pool")
+	ArenaWood.add_logs(root, data["logs"], height_at)
+	ArenaWood.add_stumps(root, data["stumps"], height_at)
 	var lever: Array = data["trap"]["lever"]
 	_add_solid(
 		root,
@@ -807,19 +739,19 @@ func _build_placeholders() -> void:
 		var at: Array = spec[1]
 		var size: Vector3 = spec[2]
 		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
-		var ground := maxf(height_at(pos.x, pos.z), layout.water_level())
+		var floor_y := maxf(height_at(pos.x, pos.z), layout.water_level())
 		var scene_path: String = CREATURE_SCENES.get(spec[0], "")
 		if scene_path != "" and ResourceLoader.exists(scene_path):
 			var creature: Node3D = (load(scene_path) as PackedScene).instantiate()
 			creature.name = String(spec[0]).capitalize()
-			creature.position = Vector3(pos.x, ground, pos.z)
+			creature.position = Vector3(pos.x, floor_y, pos.z)
 			creature.add_to_group("creature_spawn")
 			creature.set_meta("creature_id", spec[0])
 			if spec[0] == "hodag":
 				creature.set_meta("phase_2_enabled", hodag_phase_2_enabled)
 			root.add_child(creature)
 			continue
-		pos.y = ground + size.y * 0.5
+		pos.y = floor_y + size.y * 0.5
 		var node := _add_solid(
 			root, "%sPlaceholder" % spec[0], pos, size, Color(0.7, 0.2, 0.2, 1.0)
 		)
@@ -931,21 +863,6 @@ func _add_solid_cylinder(
 	instance.material_override = _flat(color)
 	body.add_child(instance)
 	parent.add_child(body)
-
-
-func _add_disc(
-	parent: Node3D, pos: Vector3, radius: float, color: Color, node_name: String
-) -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
-	mesh.height = 0.05
-	var instance := MeshInstance3D.new()
-	instance.name = node_name
-	instance.mesh = mesh
-	instance.material_override = _flat(color)
-	instance.position = pos
-	parent.add_child(instance)
 
 
 ## Thin unshaded ring that shows the footprint of an arena; no collision.

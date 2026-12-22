@@ -35,7 +35,7 @@ tempi = [0.50, 0.25, 0.60]
 
 [clips.attacchi.carica]
 nome = "hodag_charge"
-tempi = [0.90, 0.60, 1.10]
+tempi = [0.90, 0.75, 1.10]
 
 # parti staccabili in gioco: animazione/parti_rompibili.py
 [[parti]]

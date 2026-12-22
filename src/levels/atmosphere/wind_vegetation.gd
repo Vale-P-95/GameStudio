@@ -38,6 +38,10 @@ static func apply(dressing: Node) -> int:
 		# A rule with its own wind material already follows `wind_field`: leave it alone.
 		if instance.material_override is ShaderMaterial:
 			continue
+		# The trees of TreeLibrary sway with their own shaders.
+		var paint := instance.multimesh.mesh.surface_get_material(0)
+		if instance.material_override == null and paint is ShaderMaterial:
+			continue
 		# A rule split in cells names its nodes <id>_<x>_<z> and keeps the id as metadata.
 		var amplitude := amplitude_for(String(instance.get_meta("rule_id", instance.name)))
 		if amplitude <= 0.0:

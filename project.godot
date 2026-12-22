@@ -247,6 +247,10 @@ water_time={
 common/physics_interpolation=true
 3d/physics_engine="Jolt Physics"
 
+[rendering]
+
+limits/global_shader_variables/buffer_size=262144
+
 [filesystem]
 
 import/blender/enabled=false

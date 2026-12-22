@@ -1,0 +1,27 @@
+{
+ "name": "tree_alder_post_a",
+ "recipe": "post",
+ "seed": 3,
+ "lods": [
+  {
+   "bark_tris": 108,
+   "cut_tris": 9,
+   "bytes": 6392
+  },
+  {
+   "bark_tris": 30,
+   "cut_tris": 5,
+   "bytes": 3888
+  },
+  {
+   "bark_tris": 20,
+   "cut_tris": 5,
+   "bytes": 3588
+  }
+ ],
+ "size_m": [
+  0.25,
+  0.25,
+  2.32
+ ]
+}

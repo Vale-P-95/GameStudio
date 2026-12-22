@@ -1,0 +1,28 @@
+{
+ "name": "tree_alder_bush_a",
+ "recipe": "alder_bush",
+ "seed": 4,
+ "lods": [
+  {
+   "bark_tris": 1254,
+   "leaf_tris": 1752,
+   "bytes": 141212
+  },
+  {
+   "bark_tris": 290,
+   "leaf_tris": 196,
+   "bytes": 29948
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 70,
+   "bytes": 7424
+  }
+ ],
+ "size_m": [
+  2.27,
+  2.18,
+  2.67
+ ],
+ "trunk_radius_m": 0.05
+}
