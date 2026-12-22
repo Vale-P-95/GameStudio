@@ -1,0 +1,20 @@
+{
+ "source": "docs/IDEAS.md I-13: tre oggetti nuovi al villaggio dopo ogni creatura riportata (livello §3.1). Scelta degli oggetti provvisoria, correggibile qui",
+ "creatures": {
+  "hodag": [
+   {"poi": "S04b", "offset": [8.0, 2.0], "yaw": 20, "scale": 0.6, "model": "res://assets/art/3d/environments/props/prop_log_pile.glb", "note": "si torna a tagliare: legna alla sala dei barcaioli"},
+   {"poi": "S04b", "offset": [8.5, -2.5], "yaw": -35, "scale": 0.45, "model": "res://assets/art/3d/environments/props/prop_log_pile.glb", "note": "seconda catasta"},
+   {"poi": "S04b", "offset": [6.0, 5.0], "yaw": 0, "scale": 0.7, "model": "res://assets/art/3d/environments/props/prop_stump.glb", "note": "ceppo per spaccare"}
+  ],
+  "kappa": [
+   {"poi": "S04a", "offset": [-6.0, 5.0], "yaw": 0, "scale": 0.6, "model": "res://assets/art/3d/environments/props/prop_stump.glb", "note": "ceppo delle offerte"},
+   {"poi": "S04a", "offset": [-6.0, 5.0], "lift": 0.45, "yaw": 0, "scale": 2.0, "model": "res://assets/art/3d/props/quick_tools/tool_cucumber.glb", "note": "cetrioli lasciati al molo"},
+   {"poi": "S04d", "offset": [5.0, -4.0], "yaw": 40, "scale": 1.0, "model": "res://assets/art/3d/environments/props/prop_drying_rack.glb", "note": "si pesca di nuovo al guado"}
+  ],
+  "tarantasio": [
+   {"poi": "S04a", "offset": [9.0, 6.0], "yaw": 0, "scale": 1.0, "light": true, "model": "res://assets/art/3d/environments/landing/landing_lantern_tower/landing_lantern_tower.glb", "note": "lanterna riaccesa per le barche"},
+   {"poi": "S04h", "offset": [4.0, 6.0], "yaw": 75, "scale": 1.0, "model": "res://assets/art/3d/environments/landing/landing_reed_boat/landing_reed_boat.glb", "note": "le barche tornano sul lago"},
+   {"poi": "S04h", "offset": [6.0, -5.0], "yaw": 105, "scale": 1.0, "model": "res://assets/art/3d/environments/landing/landing_reed_boat/landing_reed_boat.glb", "note": "seconda barca"}
+  ]
+ }
+}

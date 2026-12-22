@@ -23,6 +23,11 @@ extends Node
 ## Level of the land bed: with the theme it keeps the calm play near -24 LUFS.
 @export var ambience_volume_db := -4.0
 
+@export_group("Warden approach")
+## How far music and ambience drop at the edge of a Warden's arena (I-10).
+@export var approach_drop_db := -30.0
+
+var _approach := 0.0
 var _wait := 0.0
 var _hush: Tween
 var _music_player := AudioStreamPlayer.new()
@@ -58,7 +63,7 @@ func _process(delta: float) -> void:
 		return
 	_wait -= delta
 	if _wait <= 0.0:
-		_music_player.volume_db = music_volume_db
+		_music_player.volume_db = music_volume_db + approach_drop_db * _approach
 		_music_player.play()
 
 
@@ -70,6 +75,18 @@ func hush() -> void:
 	_hush = create_tween()
 	_hush.tween_property(_music_player, "volume_db", -60.0, hush_fade)
 	_hush.tween_callback(_music_player.stop)
+
+
+## Draws music and ambience back as Wren nears a Warden: 0 is the calm land,
+## 1 the near silence at the edge of its arena.
+func set_approach(amount: float) -> void:
+	amount = clampf(amount, 0.0, 1.0)
+	if is_equal_approx(amount, _approach):
+		return
+	_approach = amount
+	_ambience_player.volume_db = ambience_volume_db + approach_drop_db * amount
+	if _music_player.playing and (_hush == null or not _hush.is_running()):
+		_music_player.volume_db = music_volume_db + approach_drop_db * amount
 
 
 func is_music_playing() -> bool:

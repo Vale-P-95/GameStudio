@@ -125,6 +125,7 @@ func _ready() -> void:
 	if lighting != null:
 		apply_preset(start_preset)
 	_build_atmosphere()
+	add_child(StillmereDetails.create(layout, height_at))
 	if with_player:
 		_spawn_player()
 
@@ -146,8 +147,7 @@ func _terrain_layers() -> Array:
 	return [["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]]
 
 
-## Hook for the subclasses: the village, the arenas and the creature placeholders of a land.
-## Stillmere builds the Landing and its three arenas here.
+## Hook for subclasses: a land's village, arenas and creature placeholders (here the Landing).
 func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
