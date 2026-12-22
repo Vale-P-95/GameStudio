@@ -38,6 +38,9 @@ const TIRED_WALK := &"TiredWalk"
 ## Skeleton-only scene with TiredIdle and TiredWalk for this creature's rig
 ## (tools/creature_pipeline/blender/rig_clips_tired.py). Optional.
 @export var tired_clips: PackedScene
+## The same two loops as a ready library, for two-legged rigs
+## (tools/godot/build_tired_biped.gd). Used instead of `tired_clips` when set.
+@export var tired_library: AnimationLibrary
 ## Ground speed at which the TiredWalk feet do not slide, as a share of walk_speed.
 @export var tired_stride: float = 0.5
 ## Crossfade into and out of the exhausted loops, seconds.
@@ -127,6 +130,10 @@ func _blend(leaving_tired: bool) -> float:
 
 ## Copies the exhausted loops of `tired_clips` onto the model's player.
 func _add_tired_clips() -> void:
+	if tired_library != null:
+		_player.add_animation_library(TIRED_LIBRARY, tired_library)
+		_creature.has_tired_clips = true
+		return
 	if tired_clips == null:
 		return
 	var scene := tired_clips.instantiate()
