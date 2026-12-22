@@ -132,8 +132,9 @@ func paint_paths() -> void:
 		paint_line(line[0], float(line[1][0]), float(line[1][1]), path_layer)
 
 
-## A band along `points`: full within `core` metres, gone after `soft` more.
-func paint_line(points: Array, core: float, soft: float, layer: int) -> void:
+## A band along `points`: full within `core` metres, gone after `soft` more. `strength` (0-1) is
+## the paint at the heart of the line.
+func paint_line(points: Array, core: float, soft: float, layer: int, strength := 1.0) -> void:
 	var reach := core + soft
 	for i in points.size() - 1:
 		var a := Vector2(float(points[i][0]), float(points[i][1]))
@@ -147,7 +148,7 @@ func paint_line(points: Array, core: float, soft: float, layer: int) -> void:
 				# Worn edges, never parallel to the road.
 				away += wear.get_noise_2d(x, z) * minf(core * 0.55, 1.6)
 				if away < reach:
-					paint_point(at, layer, 1.0 - smoothstep(core, reach, away))
+					paint_point(at, layer, strength * (1.0 - smoothstep(core, reach, away)))
 
 
 ## Covers a polygon with one layer, over whatever was painted before.

@@ -49,11 +49,13 @@ WALLS = [
     (250, 1.0, -8.4, [(-32, 34), (-27, 40.5), (-14, 43), (-4, 41.5), (-1.2, 36), (-1.2, 28)]),
     (250, 1.3, -7.6, [(11, 34), (11.6, 40), (10, 47), (12.4, 51), (20, 52), (30, 48)]),
 ]
+# orti a filari sul ripiano delle case nella collina: (u, v, gradi, scala, specie); i primi si vedono dalla scala
+GARDENS = [(-5.4, 37.4, 4, 1.0, ""), (-10.2, 38.8, -3, 1.0, "_squash"), (-15.2, 39.2, 3, 1.0, "_beans"), (-20.0, 38.2, -4, 0.95, "_herbs"), (-24.8, 36.8, 3, 1.0, "")]
 # mura di cresta: dal mastio scendono ai due lati e chiudono il borgo (u, v)
 CRESTS = [
     [(-7, -13), (-12.5, -8), (-17.5, -2.5), (-22, 3.5), (-26, 10), (-30, 16.5), (-33.5, 23.5), (-36.5, 30.5)],
     [(22, 5), (26.5, 10), (29.5, 16.5), (31, 23.5)],
-    [(12, -14), (17.5, -10), (21.5, -4), (21.5, 3.5)],
+    [(8.6, -7.6), (9.2, -1.6), (9.0, 4.4)],                # dal mastio al grande arco, che resta aperto sul cielo
 ]
 
 
@@ -142,10 +144,10 @@ def place(s, rng):
         a, half = math.radians(deg), STAIR_RUN / 2 - 1.2
         put("stairs_worn", edge[0] + half * math.sin(a), edge[1] + half * math.cos(a), deg, 2.6, shelf=level)
     # orto davanti alle case nella collina, orto delle arnie, panni, legna, steccato fra scala e ruscello
-    for u, v, deg, size, kind in [(-24.6, 37.0, 3, 1.0, ""), (-20.2, 38.6, -2, 0.95, "_beans"), (-15.6, 38.2, 4, 1.0, "_squash"), (-11.0, 39.4, -5, 0.9, "_herbs"),
+    for u, v, deg, size, kind in [GARDENS[0], GARDENS[1], GARDENS[2], GARDENS[3], GARDENS[4],
                                   (14.6, 27.4, -20, 0.8, "_herbs"), (19.4, 28.4, 10, 0.75, "")]:
         put("garden_plot" + kind, u, v, deg, 1.5, size)
-    put("washing_line", -6.6, 37.4, 14)
+    put("washing_line", -13.6, 34.2, 4)
     put("clothesline_6", -10.8, 19.8, 60)
     for k, u, v, deg in [("woodpile", -13.6, 30.4, 0), ("woodpile", -1.6, 13.8, 0), ("woodpile", -26.4, 31.4, 80), ("woodpile", 8.2, 9.4, 70), ("well", -12.2, 22.6, 0),
                          ("barrel_water", -14.6, 32.6, 0), ("barrel", -2.6, 32.2, 0), ("bench", -18.0, 34.0, 0), ("table_set", -23.6, 20.2, 20), ("big_jar", -21.6, 22.0, 0),
@@ -166,6 +168,26 @@ def place(s, rng):
             p = (a[0] + du * t - side * dv / n, a[1] + dv * t + side * du / n)
             if near(p, LANE) > 1.9 and not on_stairs(p):
                 put("field_rocks" if (i + j) % 4 else "rubble", *p, rng.uniform(0, 360), 0.0, rng.uniform(0.22, 0.6))
+
+
+def worn(rng):
+    """Erba bassa e terra calpestata: (x, z, raggio, forza 0-1) attorno agli orti, davanti alle porte e a chiazze."""
+    spots = [(u, v, 2.7, 0.75) for u, v, *_ in GARDENS]
+    spots += [(u, v, 2.4, 0.6) for u, v in ((-19.8, 33.4), (-7.4, 32.6), (-17.4, 21.8), (-5.6, 20.4), (4.4, 10.8))]
+    spots += [(-13.6, 34.4, 3.4, 0.35), (-12.6, 21.6, 3.2, 0.4)]
+    for _ in range(46):                                           # chiazze basse sparse sui ripiani e sul pendio
+        spots.append((rng.uniform(-34, 34), rng.uniform(-6, 62), rng.uniform(1.4, 3.6), rng.uniform(0.16, 0.42)))
+    return [[*world((u, v)), round(r, 1), round(f, 2)] for u, v, r, f in spots]
+
+
+def greens():
+    """Verde piu' fresco dove c'e' acqua o ombra: (spezzata nel mondo, raggio, colore, peso)."""
+    line = lambda pts: [world(p) for p in pts]
+    out = [(line(BROOK), 4.6, (0.46, 0.88, 0.44), 0.95)]
+    out += [(line(w), 2.8, (0.56, 0.90, 0.54), 0.8) for _, _, _, w in WALLS]
+    out += [(line(c), 3.4, (0.60, 0.90, 0.58), 0.75) for c in CRESTS]
+    out += [(line([(u, v), (u + 0.1, v)]), 4.2, (0.58, 0.92, 0.52), 0.8) for u, v, *_ in GARDENS]
+    return out
 
 
 def green_lines(blocked):

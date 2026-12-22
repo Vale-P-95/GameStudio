@@ -1,0 +1,358 @@
+{
+ "id": "leprecauno_panciuto",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 9.7,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 55262,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 0.7817,
+    "height_total_m": 0.86,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.695,
+     0.658,
+     1.1
+    ],
+    "seconds": 8.8
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 80000,
+    "opposite_face_edges": 1688,
+    "edges": 120000,
+    "seconds": 6.4
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 10.4,
+   "result": {
+    "isole": 1020,
+    "copertura": 0.548,
+    "atlanti": 1,
+    "facce_senza_area": 24,
+    "tela": [
+     4773,
+     4818
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 627.0,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.0018,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_LeprecaunoPanciuto_N.png",
+     "basecolor": "//../textures/T_LeprecaunoPanciuto_BC.png",
+     "roughness": "//../textures/T_LeprecaunoPanciuto_R.png",
+     "ao": "//../textures/T_LeprecaunoPanciuto_AO.png"
+    },
+    "saved": "/tmp/w/out2/leprecauno_panciuto/_work/leprecauno_panciuto_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 3.0,
+   "result": {
+    "ok": true,
+    "material": "M_LeprecaunoPanciuto",
+    "maps": {
+     "basecolor": "T_LeprecaunoPanciuto_BC.png",
+     "roughness": "T_LeprecaunoPanciuto_R.png",
+     "ao": "T_LeprecaunoPanciuto_AO.png",
+     "normal": "T_LeprecaunoPanciuto_N.png"
+    },
+    "assigned": [
+     "leprecauno_panciuto"
+    ],
+    "saved": "/tmp/w/out2/leprecauno_panciuto/_work/leprecauno_panciuto_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.8,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_LeprecaunoPanciuto"
+    ],
+    "images": [
+     "//textures/T_LeprecaunoPanciuto_AO.png",
+     "//textures/T_LeprecaunoPanciuto_BC.png",
+     "//textures/T_LeprecaunoPanciuto_N.png",
+     "//textures/T_LeprecaunoPanciuto_R.png"
+    ],
+    "tris": 80000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 6.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: leprecauno_panciuto (1 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "leprecauno_panciuto",
+      "tri_pairs": 1
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "leprecauno_panciuto": {
+      "verts": 39966,
+      "faces": 80000,
+      "tris": 80000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 27.7
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "leprecauno_panciuto": {
+      "LOD0": 80000,
+      "LOD1": 40000,
+      "LOD2": 16000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/w/out2/leprecauno_panciuto/leprecauno_panciuto.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/leprecauno_panciuto/leprecauno_panciuto.glb",
+      "ok": true,
+      "kb": 39675.8,
+      "objects": [
+       "leprecauno_panciuto"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 80000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/w/out2/leprecauno_panciuto/leprecauno_panciuto.glb",
+    "bytes": 40627976,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 80000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.5435368,
+      0.514676,
+      0.8599419
+     ],
+     "center_m": [
+      -7.361173629760742e-06,
+      5.796551704406738e-05,
+      0.4300048619770678
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 80000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.5435368,
+      0.514676,
+      0.8599419
+     ],
+     "center_m": [
+      -7.361173629760742e-06,
+      5.796551704406738e-05,
+      0.4300048619770678
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/leprecauno_panciuto/leprecauno_panciuto_LOD1.glb",
+      "ok": true,
+      "kb": 38425.4,
+      "objects": [
+       "leprecauno_panciuto_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 40000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 4.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/leprecauno_panciuto/leprecauno_panciuto_LOD2.glb",
+      "ok": true,
+      "kb": 37621.4,
+      "objects": [
+       "leprecauno_panciuto_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 16000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.7,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 80000,
+ "dimensions_m": [
+  0.5435368,
+  0.514676,
+  0.8599419
+ ],
+ "error": "10_review fallito (codice -6); vedi /tmp/w/out2/leprecauno_panciuto/pipeline_log.txt",
+ "seconds": 683.6
+}

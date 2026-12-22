@@ -1,0 +1,73 @@
+
+===== 1_prep =====
+/tmp/w/blender -b --factory-startup --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/prep.py -- /tmp/w/out2/fata_tonda/_work/job.json
+09:33:59 | INFO: Data are loaded, start creating Blender stuff
+09:33:59 | INFO: Blender create Mesh node node_0
+09:34:01 | INFO: glTF import finished in 2.16s
+Info: Saved as "fata_tonda_high.blend"
+RESULT {"step": "prep", "tris_raw": 499612, "welded_verts": 71763, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 0.2773, "height_total_m": 0.32, "tris_high": 499612, "dimensions_m": [0.74, 0.581, 1.154], "seconds": 18.7}
+/home/user/GameStudio/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+/tmp/w/blender -b /tmp/w/out2/fata_tonda/_work/fata_tonda_high.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/decimate.py -- /tmp/w/out2/fata_tonda/_work/job.json
+00:00.770  blend            | Read blend: "/tmp/w/out2/fata_tonda/_work/fata_tonda_high.blend"
+Info: Saved as "fata_tonda_low.blend"
+RESULT {"step": "decimate", "tris_before": 499612, "tris_low": 60000, "opposite_face_edges": 3589, "edges": 90000, "seconds": 18.6}
+
+===== 4_uv =====
+/tmp/w/blender -b /tmp/w/out2/fata_tonda/_work/fata_tonda_low.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/uv_xatlas.py -- fata_tonda --head-frac 0.36 --head-axis z --density 2.8 --res 4096 --save /tmp/w/out2/fata_tonda/_work/fata_tonda_uv.blend
+00:00.500  blend            | Read blend: "/tmp/w/out2/fata_tonda/_work/fata_tonda_low.blend"
+Info: Saved as "fata_tonda_uv.blend"
+RESULT {"isole": 1513, "copertura": 0.525, "atlanti": 1, "facce_senza_area": 614, "tela": [3271, 3223]}
+
+===== 5_bake =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/_work/fata_tonda_uv.blend /home/user/GameStudio/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low fata_tonda --high fata_tonda_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out /tmp/w/out2/fata_tonda/textures --name FataTonda --save /tmp/w/out2/fata_tonda/_work/fata_tonda_baked.blend --extrusion 0.0008
+{"ok":true,"device":"CPU","extrusion":0.0008,"res":4096,"maps":{"normal":"//../textures/T_FataTonda_N.png","basecolor":"//../textures/T_FataTonda_BC.png","roughness":"//../textures/T_FataTonda_R.png","ao":"//../textures/T_FataTonda_AO.png"},"saved":"/tmp/w/out2/fata_tonda/_work/fata_tonda_baked.blend"}
+
+===== 6_materiale =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/_work/fata_tonda_baked.blend /home/user/GameStudio/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_FataTonda --textures /tmp/w/out2/fata_tonda/textures --objects fata_tonda --save /tmp/w/out2/fata_tonda/_work/fata_tonda_mat.blend
+{"ok":true,"material":"M_FataTonda","maps":{"basecolor":"T_FataTonda_BC.png","roughness":"T_FataTonda_R.png","ao":"T_FataTonda_AO.png","normal":"T_FataTonda_N.png"},"assigned":["fata_tonda"],"saved":"/tmp/w/out2/fata_tonda/_work/fata_tonda_mat.blend"}
+
+===== 7_finalize =====
+/tmp/w/blender -b /tmp/w/out2/fata_tonda/_work/fata_tonda_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- /tmp/w/out2/fata_tonda/_work/job.json
+00:00.713  blend            | Read blend: "/tmp/w/out2/fata_tonda/_work/fata_tonda_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "fata_tonda.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "fata_tonda.blend"
+RESULT {"step": "finalize", "materials": ["M_FataTonda"], "images": ["//textures/T_FataTonda_AO.png", "//textures/T_FataTonda_BC.png", "//textures/T_FataTonda_N.png", "//textures/T_FataTonda_R.png"], "tris": 60000}
+
+===== 8_qa =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/fata_tonda.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects fata_tonda --profile game --max-tris 63000
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: fata_tonda (17 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"fata_tonda","tri_pairs":17}],"enclosed":[],"objects":{"fata_tonda":{"verts":29984,"faces":60000,"tris":60000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":27.0}}}
+
+===== 8_lod =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/fata_tonda.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects fata_tonda --mode collapse --ratios 0.5 0.2 --save /tmp/w/out2/fata_tonda/fata_tonda.blend
+{"ok":true,"mode":"collapse","lods":{"fata_tonda":{"LOD0":60000,"LOD1":30000,"LOD2":12000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"/tmp/w/out2/fata_tonda/fata_tonda.blend"}
+
+===== 9_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/fata_tonda.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects fata_tonda --out /tmp/w/out2/fata_tonda/fata_tonda.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/fata_tonda/fata_tonda.glb","ok":true,"kb":40076.2,"objects":["fata_tonda"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":60000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/fata_tonda.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file /tmp/w/out2/fata_tonda/fata_tonda.glb --source-objects fata_tonda --max-tris 63000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/w/out2/fata_tonda/fata_tonda.glb","bytes":41038012,"frame":1,"source":{"meshes":1,"tris":60000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.2052938,0.1613022,0.3201076],"center_m":[-3.688037395477295e-06,-1.3548880815505981e-05,0.160011361926081],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":60000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.2052938,0.1613022,0.3201076],"center_m":[-3.688037395477295e-06,-1.3548880815505981e-05,0.160011361926081],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/fata_tonda.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects fata_tonda_LOD1 --out /tmp/w/out2/fata_tonda/fata_tonda_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/fata_tonda/fata_tonda_LOD1.glb","ok":true,"kb":39049.8,"objects":["fata_tonda_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":30000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/fata_tonda/fata_tonda.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects fata_tonda_LOD2 --out /tmp/w/out2/fata_tonda/fata_tonda_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/fata_tonda/fata_tonda_LOD2.glb","ok":true,"kb":38398.9,"objects":["fata_tonda_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":12000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/w/blender -b /tmp/w/out2/fata_tonda/fata_tonda.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- /tmp/w/out2/fata_tonda/_work/job.json
+00:00.309  blend            | Read blend: "/tmp/w/out2/fata_tonda/fata_tonda.blend"
+00:00.350  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory

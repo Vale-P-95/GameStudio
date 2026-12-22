@@ -24,7 +24,7 @@ const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
 const DIRT_TINT := Color(1.38, 1.32, 1.26)
 ## The pale flagstones of the squares, about a metre each.
-const STONE_UV_SCALE := 0.15
+const STONE_UV_SCALE := 0.32
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
 const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
@@ -126,6 +126,11 @@ func _paint_ground() -> void:
 	for spot: Array in layout.data["trodden"]:
 		var at := [spot[0], spot[1]]
 		ground.paint_line([at, at], float(spot[2]) * 0.8, float(spot[2]) * 0.35, LAYER_DIRT)
+	for spot: Array in layout.data.get("worn", []):  # low grass: a thin coat of earth
+		var at := [spot[0], spot[1]]
+		ground.paint_line(
+			[at, at], float(spot[2]) * 0.3, float(spot[2]) * 0.8, LAYER_DIRT, float(spot[3])
+		)
 	for field: Dictionary in layout.data["fields"]:
 		_paint_field(field)
 	ground.paint_paths()
