@@ -31,11 +31,14 @@ const YIELD := &"Yield"
 @export_range(0.05, 0.95) var attack_contact: float = 0.4
 ## Crossfade between clips, seconds.
 @export var blend_time: float = 0.2
+## Share of the Yield clip where a held pose stops (down on one knee).
+@export_range(0.05, 1.0) var pose_hold_at: float = 0.45
 
 var _player: AnimationPlayer
 var _creature: Creature
 var _one_shot := &""
 var _prefix := ""
+var _holding := false
 
 
 func _ready() -> void:
@@ -65,6 +68,8 @@ func _ready() -> void:
 	_creature.resolve.yielded.connect(_play_one_shot.bind(YIELD, 1.0))
 	if _creature.has_signal(&"bowed_back"):
 		_creature.connect(&"bowed_back", _play_one_shot.bind(YIELD, 1.0))
+	if _creature.has_signal(&"pose_held"):
+		_creature.connect(&"pose_held", _on_pose_held)
 	if _creature.has_signal(&"offended"):
 		_creature.connect(&"offended", _clear_one_shot)
 	_player.animation_finished.connect(_on_animation_finished)
@@ -72,6 +77,14 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if _holding:
+		var clip := _player.get_animation(_full(YIELD))
+		if (
+			_player.is_playing()
+			and _player.current_animation_position >= clip.length * pose_hold_at
+		):
+			_player.pause()
+		return
 	if _one_shot == YIELD or (_one_shot != &"" and _player.is_playing()):
 		return
 	_one_shot = &""
@@ -115,6 +128,16 @@ static func attack_scale(clip_length: float, contact: float, windup: float) -> f
 func _on_attack_started(attack: AttackData) -> void:
 	var length := _player.get_animation(_full(ATTACK)).length
 	_play_one_shot(ATTACK, attack_scale(length, attack_contact, attack.windup))
+
+
+## A held pose (Ḫumbaba down on one knee): the Yield clip, then free again.
+func _on_pose_held(held: bool) -> void:
+	_holding = held
+	if held:
+		_play_one_shot(YIELD, 1.0)
+	else:
+		_clear_one_shot()
+		_player.stop()
 
 
 func _on_damaged(_info: DamageInfo) -> void:
