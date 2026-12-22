@@ -89,10 +89,10 @@
       "sky_horizon": "#FF9748",
       "cloud_light": "#FFDDAE",
       "light_color": "#FF9440",
-      "ambient_color": "#736AAE",
+      "ambient_color": "#A0809A",
       "fog_color": "#E9B883",
       "fog_density": 0.0009,
-      "ambient_energy": 0.55,
+      "ambient_energy": 0.72,
       "energy": 1.35
     },
     {
@@ -102,10 +102,10 @@
       "sky_horizon": "#FF8450",
       "cloud_light": "#F8C29A",
       "light_color": "#FF7E3A",
-      "ambient_color": "#665C9E",
+      "ambient_color": "#A0809A",
       "fog_color": "#CF947E",
       "fog_density": 0.0009,
-      "ambient_energy": 0.6,
+      "ambient_energy": 0.72,
       "energy": 1.1
     },
     {

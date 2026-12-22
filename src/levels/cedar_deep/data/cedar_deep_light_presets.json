@@ -3,7 +3,7 @@
  "atmosphere": {
   "source": "decisione del 21/12/2026 (acqua, cielo e nuvole): quasi niente cielo, raggi di luce dorati e nebbia bassa tra i tronchi",
   "light_shafts": {"per_poi": 4, "height": 38, "color": "#F2B84B", "spread": 14, "seed": 5},
-  "ground_mist": {"per_poi": 4, "size": [26, 5], "color": "#B9C8B4", "opacity": 0.4, "spread": 22, "seed": 9}
+  "ground_mist": {"per_poi": 4, "size": [26, 5], "color": "#B9C8B4", "opacity": 0.2, "spread": 30, "seed": 9}
  },
  "day_cycle": {
     "rain": { "cedar_storm": 1.0 },

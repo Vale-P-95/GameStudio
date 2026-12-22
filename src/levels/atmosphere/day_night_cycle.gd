@@ -273,7 +273,7 @@ func _apply_weather_light(env: Environment, sun_height: float, coverage: float) 
 ## Shafts are sunlight: they fade with the night. Mist takes the colour of the fog.
 func _apply_effects(values: Dictionary) -> void:
 	if _shafts != null:
-		_shafts.set_shader_parameter("intensity", 0.16 * shaft_strength(time_of_day))
+		_shafts.set_shader_parameter("intensity", 0.26 * shaft_strength(time_of_day))
 	if _mist != null:
 		var fog: Color = values["fog_color"]
 		_mist.set_shader_parameter("mist_color", fog.lightened(0.12))

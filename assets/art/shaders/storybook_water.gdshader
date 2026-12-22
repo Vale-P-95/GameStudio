@@ -16,7 +16,7 @@ uniform vec3 shallow_color : source_color = vec3(0.56, 0.68, 0.64);
 uniform vec3 foam_color : source_color = vec3(0.87, 0.91, 0.89);
 // Metres of water over which the colour goes from shallow to deep.
 uniform float depth_fade = 1.5;
-uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.72;
+uniform float alpha_shallow : hint_range(0.0, 1.0) = 0.84;
 uniform float alpha_deep : hint_range(0.0, 1.0) = 0.94;
 // Width of the foam strip on the shore (m) and how many painted bands it has.
 uniform float foam_distance = 0.25;
@@ -38,7 +38,7 @@ uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 // How much of the banks, houses and trees shows in the water (screen space, 0 turns it off).
-uniform float reflection_strength : hint_range(0.0, 1.0) = 0.75;
+uniform float reflection_strength : hint_range(0.0, 1.0) = 1.0;
 
 varying vec2 world_xz;
 
@@ -139,7 +139,7 @@ void fragment() {
 	if (reflection_strength > 0.0 && FRONT_FACING) {
 		vec4 hit = reflection(VERTEX, ray, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
 		float facing = clamp(dot(up, VIEW), 0.0, 1.0);
-		mirror = hit.a * reflection_strength * mix(1.0, 0.35, facing) * (1.0 - foam);
+		mirror = hit.a * reflection_strength * mix(1.0, 0.55, facing) * (1.0 - foam);
 		seen = hit.rgb;
 	}
 

@@ -16,7 +16,7 @@ const DEFAULT_SKY_TOP := Color("#8FB4CC")
 const DEFAULT_SKY_HORIZON := Color("#F2E3BF")
 ## Water of the bible (section 7): lake, ford and the Sink.
 const WATER_KINDS := {
-	"lake": {"deep": "#3F5C5C", "shallow": "#6F948C", "foam": "#DDE8E2", "fade": 1.5},
+	"lake": {"deep": "#284447", "shallow": "#557A70", "foam": "#DDE8E2", "fade": 1.5},
 	"ford": {"deep": "#7C9A92", "shallow": "#9AB8B0", "foam": "#E4ECE6", "fade": 2.5},
 	"sink": {"deep": "#3E4A3C", "shallow": "#4A5040", "foam": "#B5A845", "fade": 0.8},
 	"river": {"deep": "#3F5A52", "shallow": "#7E9C8E", "foam": "#DCE6DE", "fade": 0.35},
