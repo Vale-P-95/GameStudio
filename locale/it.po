@@ -142,3 +142,33 @@ msgstr "Clic destro"
 
 msgid "KEY.MOUSE_3"
 msgstr "Clic centrale"
+
+msgid "UI.HUD.GATHER_PROMPT"
+msgstr "Raccogli: {name} [{key}]"
+
+msgid "UI.HUD.REST_PROMPT"
+msgstr "Sosta e lettura [{key}]"
+
+msgid "UI.HUD.GATHERED"
+msgstr "+{count} {name}"
+
+msgid "UI.BENCH.TITLE"
+msgstr "Banco del rilegatore"
+
+msgid "UI.BENCH.MAKE"
+msgstr "Prepara"
+
+msgid "UI.BENCH.BELT"
+msgstr "Cintura"
+
+msgid "UI.BENCH.CLOSE"
+msgstr "Chiudi"
+
+msgid "UI.BENCH.RECIPE"
+msgstr "{name}: {cost}. Nel kit {kit}/{limit}"
+
+msgid "UI.BENCH.COST"
+msgstr "{need} {name} (hai {have})"
+
+msgid "UI.BENCH.SLOT"
+msgstr "Posto {n}: {name}"
