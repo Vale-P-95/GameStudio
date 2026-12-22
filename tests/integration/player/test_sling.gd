@@ -42,7 +42,7 @@ func test_holding_aims_and_light_throws_a_charged_shot() -> void:
 	_player.input.attack_light_pressed = true
 	await PhysicsTicks.run(self, 2)
 	assert_int(_stones.size()).is_equal(1)
-	var aimed := _player._sling_aimed
+	var aimed := _player.shooter.aimed_attack
 	assert_float(_stones[0].attack.damage).is_greater(aimed.damage)
 	assert_float(_stones[0].speed).is_greater(_player.stats.sling_projectile_speed)
 
@@ -63,7 +63,7 @@ func test_letting_go_throws_the_charged_shot_and_stops_aiming() -> void:
 	_player.input.sling_held = false
 	await PhysicsTicks.run(self, 2)
 	assert_int(_stones.size()).is_equal(1)
-	assert_float(_stones[0].attack.damage).is_greater(_player._sling_aimed.damage)
+	assert_float(_stones[0].attack.damage).is_greater(_player.shooter.aimed_attack.damage)
 	assert_bool(_player.is_aiming()).is_false()
 	assert_bool(_player.camera_rig.aiming).is_false()
 	await PhysicsTicks.run(self, 40)
@@ -117,7 +117,7 @@ func test_a_stone_breaks_a_long_windup_but_not_a_short_one() -> void:
 	long_attack.windup = 0.9
 	var short_attack := AttackData.new()
 	short_attack.windup = 0.3
-	var info := DamageInfo.from_attack(_player._sling_attack, _player, creature)
+	var info := DamageInfo.from_attack(_player.shooter.quick_attack, _player, creature)
 	creature.start_attack(long_attack)
 	creature.resolve.damaged.emit(info)
 	assert_bool(creature.is_attacking()).is_false()

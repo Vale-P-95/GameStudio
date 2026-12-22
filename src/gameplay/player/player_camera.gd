@@ -35,6 +35,8 @@ const MIN_PIVOT := 0.7
 @export var aim_blend_time: float = 0.2
 ## Mouse and stick sensitivity scale while aiming.
 @export var aim_sensitivity: float = 0.6
+## How much the stick slows over a target at full aim help, 0 to 1.
+@export var aim_pull_slowdown: float = 0.5
 ## Metres the aim ray reaches.
 @export var aim_range: float = 60.0
 ## World (1) and creature hurtboxes (5).
@@ -73,6 +75,8 @@ var _giant: CreatureData
 var _base_fov := 75.0
 var _focus_left := 0.0
 var _snap_left := 0
+## The last thing the player touched was the gamepad.
+var _on_pad := false
 var _base_spring := 5.0
 var _base_offset := Vector3(0, 1.5, 0)
 
@@ -83,6 +87,15 @@ func _ready() -> void:
 		_base_fov = pcam.fov
 		_base_spring = pcam.spring_length
 		_base_offset = pcam.follow_offset
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		_on_pad = true
+	elif event is InputEventJoypadMotion:
+		_on_pad = _on_pad or absf((event as InputEventJoypadMotion).axis_value) > 0.5
+	elif event is InputEventKey or event is InputEventMouse:
+		_on_pad = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -114,6 +127,8 @@ func _process(delta: float) -> void:
 	else:
 		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 		var scale := lerpf(1.0, aim_sensitivity, aim_blend)
+		if aiming and stick != Vector2.ZERO and aim_pull() != null:
+			scale *= 1.0 - aim_pull_slowdown * GameSession.accessibility.aim_assist
 		yaw -= stick.x * stick_sensitivity * scale * delta
 		pitch -= stick.y * stick_sensitivity * scale * delta
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
@@ -201,8 +216,18 @@ static func shoulder_offset(shoulder: Vector3, view_yaw: float) -> Vector3:
 	return shoulder.rotated(Vector3.UP, view_yaw)
 
 
+## The target the gamepad's light aim help leans toward, or null: only with the
+## stick, and as strong as the comfort setting says (I-156).
+func aim_pull() -> Node3D:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if camera == null or not _on_pad:
+		return null
+	return SlingAim.pull(camera, GameSession.accessibility.aim_assist, aim_range, aim_exclude)
+
+
 ## What the centre of the screen points at: {point, collider}. The point is
-## `aim_range` metres ahead when nothing is hit.
+## `aim_range` metres ahead when nothing is hit. A target near the centre
+## takes its place when the gamepad's aim help is on.
 func aim_hit() -> Dictionary:
 	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
 	if camera == null:
@@ -212,6 +237,11 @@ func aim_hit() -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(from, to, aim_mask, aim_exclude)
 	query.collide_with_areas = true
 	var hit := camera.get_world_3d().direct_space_state.intersect_ray(query)
+	var pulled := aim_pull() if not hit.get("collider") is Hurtbox else null
+	if pulled != null:
+		var boxes := pulled.find_children("*", "Hurtbox", true, false)
+		var box: Node = boxes[0] if not boxes.is_empty() else pulled
+		return {"point": LockOn.point_of(pulled), "collider": box}
 	if hit.is_empty():
 		return {"point": to, "collider": null}
 	return {"point": hit["position"], "collider": hit["collider"]}

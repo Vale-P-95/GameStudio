@@ -1,4 +1,5 @@
-## A stone thrown by the sling: a moving Hitbox that frees itself on impact.
+## A shot in flight, a sling's stone or a bow's arrow: a moving Hitbox that
+## frees itself on impact.
 class_name SlingStone
 extends Hitbox
 
@@ -16,6 +17,8 @@ const OUTLINE := 0.0012
 var velocity := Vector3.ZERO
 ## What was thrown; null for a plain stone.
 var ammo: SlingAmmoData
+## Where a spent arrow goes back to; null for stones.
+var quiver: SlingPouch
 var _age := 0.0
 
 
@@ -40,11 +43,25 @@ static func create(
 	sphere.radius = 0.12
 	shape.shape = sphere
 	stone.add_child(shape)
+	stone.attack = attack_data
+	if kind != null and kind.scene != null:
+		var model := kind.scene.instantiate() as Node3D
+		model.position.z = kind.scene_length
+		stone.add_child(model)
+		stone.basis = facing_basis(stone.velocity)
+		return stone
 	var ball := String(kind.id) if kind != null else PLAIN_BALL
 	var ball_size := kind.ball_radius if kind != null else MODEL_RADIUS
 	stone.add_child(KitPiece.create("sling_%s" % ball, OUTLINE, ball_size / MODEL_RADIUS))
-	stone.attack = attack_data
 	return stone
+
+
+## Turns -Z along `along`.
+static func facing_basis(along: Vector3) -> Basis:
+	if along.length_squared() < 0.0001:
+		return Basis.IDENTITY
+	var up := Vector3.UP if absf(along.normalized().y) < 0.99 else Vector3.RIGHT
+	return Basis.looking_at(along, up)
 
 
 ## The point to throw at so a stone thrown at `speed` drops onto `target`.
@@ -74,6 +91,8 @@ func _on_hit(info: DamageInfo) -> void:
 
 ## A stone on wood is heard where it lands; the stone itself is gone at once.
 func _on_body_entered(body: Node3D) -> void:
+	if body is SlingTarget:
+		(body as SlingTarget).strike(global_position, velocity)
 	if PlayerSounds.step_for(String(body.name), false) == &"wren_step_wood":
 		var knock := AudioStreamPlayer3D.new()
 		knock.stream = load("res://audio/sfx/sfx_stone_wood_01.wav")
@@ -82,6 +101,8 @@ func _on_body_entered(body: Node3D) -> void:
 		get_parent().add_child(knock)
 		knock.global_position = global_position
 		knock.play()
+	if ammo != null and ammo.recoverable and ammo.scene != null and not body is SlingTarget:
+		SpentArrow.plant(self, global_position, get_parent())
 	queue_free()
 
 
@@ -91,5 +112,28 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	velocity.y -= 9.8 * gravity_scale * delta
-	global_position += velocity * delta
+	_advance(velocity * delta)
+	if is_queued_for_deletion():
+		return
+	if ammo != null and ammo.scene != null:
+		global_basis = facing_basis(velocity)
 	super._physics_process(delta)
+
+
+## Moves by `step` without skipping what lies on the way: a full shot covers
+## almost a metre per tick, more than a wall or a creature's paw.
+func _advance(step: Vector3) -> void:
+	var query := PhysicsRayQueryParameters3D.create(
+		global_position, global_position + step, collision_mask
+	)
+	query.collide_with_areas = true
+	if attacker is CollisionObject3D:
+		query.exclude = [(attacker as CollisionObject3D).get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		global_position += step
+		return
+	# A hurtbox is struck by the overlap of the next tick, a body right here.
+	global_position = hit["position"]
+	if hit["collider"] is PhysicsBody3D:
+		_on_body_entered(hit["collider"])

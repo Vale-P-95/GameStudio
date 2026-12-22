@@ -209,6 +209,9 @@ msgstr "Velocità del gioco"
 msgid "UI.ASSIST.SHAKE"
 msgstr "Scossa della visuale"
 
+msgid "UI.ASSIST.AIM"
+msgstr "Aiuto di mira col controller"
+
 msgid "UI.ASSIST.VIBRATION"
 msgstr "Vibrazione del controller"
 
@@ -628,6 +631,12 @@ msgstr "Pallottole d'argilla"
 
 msgid "ITEM.AMMO.COLOUR_BALL"
 msgstr "Palline di colore"
+
+msgid "ITEM.AMMO.HUNTING_ARROW"
+msgstr "Frecce da caccia"
+
+msgid "ITEM.AMMO.BLUNT_ARROW"
+msgstr "Frecce smussate"
 
 msgid "UI.CONTROLS.TITLE"
 msgstr "Comandi"

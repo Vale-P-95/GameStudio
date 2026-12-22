@@ -49,7 +49,8 @@ func bind(player: Player) -> void:
 	_player = player
 	if player.pouch == null and not player.is_node_ready():
 		await player.ready
-	pouch = player.pouch
+	pouch = player.shooter.pouch()
+	player.weapon_changed.connect(func(_w: Weapon) -> void: pouch = player.shooter.pouch())
 
 
 ## True while the badge is at least partly on screen. For tests.

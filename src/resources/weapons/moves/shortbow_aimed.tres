@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"shortbow_aimed"
+display_name = "Aimed arrow"
+damage = 1.0
+poise_damage = 0.8
+knockback = 0.8
+windup = 0.0
+active = 0.05
+recovery = 0.4
+hitstop = 0.04
+shake = 0.1
+stamina_cost = 1.5
+reach = 60.0
+part_bonus = 1.5
+ranged = true
