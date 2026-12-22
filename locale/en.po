@@ -26,6 +26,15 @@ msgstr "{key}: dodge"
 msgid "HINT.FORMULA"
 msgstr "Hold {key}: speak the words"
 
+msgid "UI.DOOR.ENTER"
+msgstr "[{key}] Go in"
+
+msgid "UI.DOOR.PASS"
+msgstr "[{key}] Go through"
+
+msgid "UI.DOOR.LEAVE"
+msgstr "[{key}] Go out"
+
 msgid "UI.HUD.FORMULA_PROMPT"
 msgstr "Hold [{key}] to speak the formula"
 
@@ -142,6 +151,36 @@ msgstr "Right click"
 
 msgid "KEY.MOUSE_3"
 msgstr "Middle click"
+
+msgid "UI.HUD.GATHER_PROMPT"
+msgstr "Pick up {name} [{key}]"
+
+msgid "UI.HUD.REST_PROMPT"
+msgstr "Rest and read [{key}]"
+
+msgid "UI.HUD.GATHERED"
+msgstr "+{count} {name}"
+
+msgid "UI.BENCH.TITLE"
+msgstr "Binder's bench"
+
+msgid "UI.BENCH.MAKE"
+msgstr "Make"
+
+msgid "UI.BENCH.BELT"
+msgstr "Belt"
+
+msgid "UI.BENCH.CLOSE"
+msgstr "Close"
+
+msgid "UI.BENCH.RECIPE"
+msgstr "{name}: {cost}. In the kit {kit}/{limit}"
+
+msgid "UI.BENCH.COST"
+msgstr "{need} {name} (have {have})"
+
+msgid "UI.BENCH.SLOT"
+msgstr "Slot {n}: {name}"
 
 msgid "UI.BESTIARY.ASSIST"
 msgstr "Pencil pages"

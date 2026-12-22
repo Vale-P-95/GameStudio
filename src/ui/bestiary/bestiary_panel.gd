@@ -24,6 +24,7 @@ const STATE_NAMES := {
 ## Static pages; the slice catalog when left empty.
 @export var catalog: BestiaryCatalog
 
+var _paper: AudioStreamPlayer
 var _book: PanelContainer
 var _notebook_button: Button
 var _help_button: Button
@@ -35,6 +36,8 @@ var _audio_button: Button
 var _assist_button: Button
 var _close_label: Label
 var _showing_notebook := false
+## Lines written since their page was last read, as "creature.line" (I-127).
+var _fresh: Array[String] = []
 var _index: ItemList
 var _page: RichTextLabel
 var _ids: Array[StringName] = []
@@ -47,6 +50,10 @@ func _ready() -> void:
 		catalog = load("res://src/resources/bestiary/slice_catalog.tres")
 	_build()
 	_book.visible = false
+	Events.page_line_unlocked.connect(_on_line_written)
+	_paper = AudioStreamPlayer.new()
+	_paper.bus = &"UI"
+	add_child(_paper)
 
 
 ## The book key is read before the GUI: Tab would otherwise only move the
@@ -73,6 +80,7 @@ func toggle() -> void:
 	get_tree().paused = _book.visible
 	if _book.visible:
 		refresh()
+	_play_paper("wren_page_turn" if _book.visible else "wren_book_close")
 
 
 ## Rebuilds the index from the Bestiary and shows the first page.
@@ -107,7 +115,7 @@ func show_page(id: StringName) -> void:
 	_notebook_button.text = tr("Notebook")
 	var page: BestiaryPage = catalog.page(id) if catalog != null else null
 	if page != null:
-		_page.text = BestiaryPageText.page_bbcode(page, GameSession.bestiary)
+		_page.text = _pen_new_lines(page, BestiaryPageText.page_bbcode(page, GameSession.bestiary))
 		var state := GameSession.bestiary.state_of(id)
 		var data := GameSession.data.get_creature(id)
 		if state >= Bestiary.State.CATALOGUED and data != null and data.passage != null:
@@ -123,8 +131,23 @@ func show_page(id: StringName) -> void:
 	_page.text = page_bbcode(GameSession.data.get_creature(id), GameSession.bestiary)
 
 
+## Wraps lines not yet read in [pen], once, so they write themselves.
+func _pen_new_lines(page: BestiaryPage, text: String) -> String:
+	for line in page.lines:
+		var key := "%s.%s" % [page.creature_id, line.id]
+		if _fresh.has(key) and is_open():
+			_fresh.erase(key)
+			text = text.replace(line.text, "[pen n=%d]%s[/pen]" % [line.text.length(), line.text])
+	return text
+
+
+func _on_line_written(creature_id: StringName, line_id: StringName) -> void:
+	_fresh.append("%s.%s" % [creature_id, line_id])
+
+
 ## Switches the right side between the selected page and the notebook.
 func toggle_notebook() -> void:
+	_play_paper("wren_page_turn")
 	if _showing_notebook:
 		var selected := _index.get_selected_items()
 		if not selected.is_empty():
@@ -145,6 +168,7 @@ func show_help() -> void:
 
 ## Shows the map of the noted places on the right side.
 func show_map() -> void:
+	_play_paper("ui_map_unfold")
 	_showing_notebook = false
 	_page.visible = false
 	_map_page.visible = true
@@ -160,6 +184,15 @@ func show_map() -> void:
 ## True while the right side shows the map.
 func is_showing_map() -> bool:
 	return _map_page != null and _map_page.visible
+
+
+## Plays one of the two takes of a notebook or menu sound.
+func _play_paper(sound: String) -> void:
+	var takes := AudioStreamRandomizer.new()
+	for i in 2:
+		takes.add_stream(-1, load(PlayerSounds.DIR % [sound, i + 1]))
+	_paper.stream = takes
+	_paper.play()
 
 
 func _show_text() -> void:
@@ -278,20 +311,24 @@ func _build() -> void:
 	_help_button.text = "UI.BESTIARY.HELP"
 	_help_button.focus_mode = Control.FOCUS_ALL
 	_help_button.pressed.connect(show_help)
+	_help_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_help_button)
 	_map_button = Button.new()
 	_map_button.text = "UI.BESTIARY.MAP"
 	_map_button.focus_mode = Control.FOCUS_ALL
 	_map_button.pressed.connect(show_map)
+	_map_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_map_button)
 	_language_button = Button.new()
 	_language_button.focus_mode = Control.FOCUS_ALL
 	_language_button.pressed.connect(_on_language_pressed)
+	_language_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_language_button)
 	_comfort_button = Button.new()
 	_comfort_button.text = "UI.BESTIARY.COMFORT"
 	_comfort_button.focus_mode = Control.FOCUS_ALL
 	_comfort_button.pressed.connect(_on_comfort_pressed)
+	_comfort_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_comfort_button)
 	_audio_button = Button.new()
 	_audio_button.text = "UI.BESTIARY.AUDIO"
@@ -314,6 +351,7 @@ func _build() -> void:
 
 	_page = RichTextLabel.new()
 	_page.bbcode_enabled = true
+	_page.install_effect(PenEffect.new())
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_page.add_theme_color_override("default_color", UiPalette.SEPIA)
 	_page.add_theme_font_size_override("normal_font_size", 20)

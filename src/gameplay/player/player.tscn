@@ -22,6 +22,9 @@
 [ext_resource type="Script" path="res://src/gameplay/feedback/weapon_trail.gd" id="20_trail"]
 [ext_resource type="Script" path="res://src/gameplay/player/water_wake.gd" id="21_wake"]
 
+[ext_resource type="Script" path="res://src/gameplay/player/player_sounds.gd" id="22_sounds"]
+[ext_resource type="Script" path="res://src/gameplay/player/low_health_sounds.gd" id="23_low"]
+
 [sub_resource type="StandardMaterial3D" id="Mat_marker"]
 shading_mode = 0
 albedo_color = Color(0.55, 0.05, 0.08, 1)
@@ -201,3 +204,9 @@ source = NodePath("../Visual/WeaponPivot")
 [node name="WaterWake" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("21_wake")
 player = NodePath("..")
+
+[node name="PlayerSounds" type="Node" parent="."]
+script = ExtResource("22_sounds")
+
+[node name="LowHealthSounds" type="Node" parent="."]
+script = ExtResource("23_low")

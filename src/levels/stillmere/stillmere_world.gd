@@ -70,12 +70,15 @@ const BOARDWALK_LIFT := 0.35
 @export var heightmap_path: String = StillmereLayout.HEIGHTMAP_PATH
 @export var spawn_poi: String = "S01"
 @export var with_player: bool = true
-@export var show_poi_labels: bool = true
+## Development only: poles and names of the POIs, rings of the arenas.
+@export var show_poi_labels: bool = false
 ## Light preset applied at the start (see data/stillmere_light_presets.json).
 @export var start_preset: String = "dawn_fog"
 ## Prop scatter rules of this land (empty: no vegetation).
 @export_file("*.json") var landing_path := "res://src/levels/stillmere/data/stillmere_landing.json"
 @export var dressing_path: String = "res://src/levels/stillmere/data/stillmere_dressing.json"
+## JSON of the gathering points (empty: the land has none).
+@export_file("*.json") var gathering_path: String = ""
 ## Higher graphics quality measured on the GTX 1660 Super (design/art/art-direction.md, PR 215
 ## and 216): soft shadows on a 4096 atlas, MSAA 2x, anisotropic 8x, light glow. SSAO stays off.
 @export var high_quality: bool = true
@@ -95,6 +98,9 @@ var environment: Environment
 ## Name of the light preset currently applied.
 var current_preset: String = ""
 var dressing: LandDressing
+
+## Gathering points, pick-ups, the rest key and the bench (D-057).
+var field: FieldInteraction
 
 var _inkwell_materials: Dictionary[String, StandardMaterial3D] = {}
 var _fired_triggers: Dictionary[String, bool] = {}
@@ -124,6 +130,7 @@ func _ready() -> void:
 	if lighting != null:
 		apply_preset(start_preset)
 	_build_atmosphere()
+	add_child(StillmereDetails.create(layout, height_at))
 	if with_player:
 		_spawn_player()
 
@@ -145,8 +152,7 @@ func _terrain_layers() -> Array:
 	return [["marsh", Color("#7E8F5A")], ["hill", Color("#8A7B62")], ["mud", Color("#5A4A38")]]
 
 
-## Hook for the subclasses: the village, the arenas and the creature placeholders of a land.
-## Stillmere builds the Landing and its three arenas here.
+## Hook for subclasses: a land's village, arenas and creature placeholders (here the Landing).
 func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
@@ -193,6 +199,8 @@ func apply_preset(preset_name: String) -> bool:
 ## Rest at a rest point: the light moves on to the next preset of the chapter. Returns the
 ## name of the new preset, or an empty string when there is no light data.
 func rest(poi_id: String = "") -> String:
+	if field != null:
+		field.restock()
 	if lighting == null:
 		return ""
 	var next := lighting.next_preset(current_preset)
@@ -281,9 +289,8 @@ func _build_terrain() -> void:
 	)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
-	# Terrain3D blends the overlay in proportion to flatness (1 on flat ground), so the flat
-	# layer is the overlay and the steep one the base. Set after the data exists, when the
-	# material has built its shader, or the values are lost.
+	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.
+	# Set once the data exists and the material has its shader, or the values are lost.
 	terrain.material.set_shader_param("auto_base_texture", 1)
 	terrain.material.set_shader_param("auto_overlay_texture", 0)
 	terrain.material.set_shader_param("auto_slope", TERRAIN_AUTO_SLOPE)
@@ -339,6 +346,7 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	LandSpot.add_lake_shore(self, layout.data.get("lake", {}), layout.water_level())
 
 
 func _build_paths() -> void:
@@ -431,8 +439,8 @@ func _build_pois() -> void:
 		var color: Color = KIND_COLORS.get(entry["kind"], Color.GRAY)
 		if entry["phase"] == "F":
 			color = Color(0.7, 0.7, 0.7, 0.5)
-		_add_pillar(marker, color, entry["phase"] == "F")
 		if show_poi_labels:
+			_add_pillar(marker, color, entry["phase"] == "F")
 			var label := Label3D.new()
 			label.text = entry["id"]
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -450,13 +458,11 @@ func _add_pillar(parent: Node3D, color: Color, ghost: bool) -> void:
 	mesh.top_radius = 0.25
 	mesh.bottom_radius = 0.25
 	mesh.height = 6.0
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
+	var material := _flat(color)
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	if ghost:
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var instance := MeshInstance3D.new()
-	instance.name = "Pillar"
 	instance.mesh = mesh
 	instance.material_override = material
 	instance.position.y = 3.0
@@ -799,17 +805,6 @@ func _build_rest_points() -> void:
 		root.add_child(area)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if player == null or not event.is_action_pressed("interact"):
-		return
-	for node in get_tree().get_nodes_in_group("rest_point"):
-		var area := node as Area3D
-		if area != null and area.overlaps_body(player):
-			rest(String(area.get_meta("poi_id")))
-			get_viewport().set_input_as_handled()
-			return
-
-
 func _on_trigger_entered(body: Node3D, scene_id: String) -> void:
 	if body != player or _fired_triggers.has(scene_id):
 		return
@@ -902,6 +897,10 @@ func _spawn_player() -> void:
 	player.position = Vector3(spawn.x, spawn.y + 0.5, spawn.z)
 	add_child(player)
 	terrain.collision_target = player
+	field = FieldInteraction.new()
+	field.name = "FieldInteraction"
+	field.setup(self, player, GameSession.stores)
+	add_child(field)
 
 
 func _add_box_shape(body: Node3D, size: Vector3) -> void:
@@ -976,6 +975,8 @@ func _add_disc(
 
 ## Thin unshaded ring that shows the footprint of an arena; no collision.
 func _add_ring(parent: Node3D, pos: Vector3, radius: float, color: Color) -> void:
+	if not show_poi_labels:
+		return
 	var mesh := TorusMesh.new()
 	mesh.inner_radius = radius - 0.4
 	mesh.outer_radius = radius

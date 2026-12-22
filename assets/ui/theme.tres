@@ -1,0 +1,84 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/kit/underline_mark.png" id="1_ib6tx"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/eb_garamond.ttf" id="2_fenpc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fenpc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_omlnh"]
+texture = ExtResource("1_ib6tx")
+expand_margin_left = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvrds"]
+content_margin_left = 0.0
+content_margin_top = 1.5
+content_margin_right = 0.0
+content_margin_bottom = 1.5
+bg_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+border_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_im0sm"]
+content_margin_left = 0.0
+content_margin_top = 1.5
+content_margin_right = 0.0
+content_margin_bottom = 1.5
+bg_color = Color(0.16862746, 0.11372549, 0.078431375, 0.25)
+border_color = Color(1, 1, 1, 0)
+
+[resource]
+default_font = ExtResource("2_fenpc")
+default_font_size = 17
+Button/colors/font_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+Button/colors/font_disabled_color = Color(0.43137255, 0.41568628, 0.39215687, 0.6)
+Button/colors/font_focus_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+Button/colors/font_hover_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+Button/colors/font_hover_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+Button/colors/font_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+Button/styles/disabled = SubResource("StyleBoxEmpty_fenpc")
+Button/styles/focus = SubResource("StyleBoxTexture_omlnh")
+Button/styles/hover = SubResource("StyleBoxEmpty_fenpc")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_fenpc")
+Button/styles/normal = SubResource("StyleBoxEmpty_fenpc")
+Button/styles/pressed = SubResource("StyleBoxEmpty_fenpc")
+CheckBox/colors/font_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+CheckBox/colors/font_disabled_color = Color(0.43137255, 0.41568628, 0.39215687, 0.6)
+CheckBox/colors/font_focus_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+CheckBox/colors/font_hover_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+CheckBox/colors/font_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+CheckBox/styles/disabled = SubResource("StyleBoxEmpty_fenpc")
+CheckBox/styles/focus = SubResource("StyleBoxTexture_omlnh")
+CheckBox/styles/hover = SubResource("StyleBoxEmpty_fenpc")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_fenpc")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_fenpc")
+CheckBox/styles/pressed = SubResource("StyleBoxEmpty_fenpc")
+CheckButton/colors/font_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+CheckButton/colors/font_disabled_color = Color(0.43137255, 0.41568628, 0.39215687, 0.6)
+CheckButton/colors/font_focus_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+CheckButton/colors/font_hover_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+CheckButton/colors/font_hover_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+CheckButton/colors/font_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_fenpc")
+CheckButton/styles/focus = SubResource("StyleBoxTexture_omlnh")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_fenpc")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_fenpc")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_fenpc")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_fenpc")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_lvrds")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_lvrds")
+HSlider/styles/slider = SubResource("StyleBoxFlat_im0sm")
+Label/colors/font_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+OptionButton/colors/font_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+OptionButton/colors/font_disabled_color = Color(0.43137255, 0.41568628, 0.39215687, 0.6)
+OptionButton/colors/font_focus_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+OptionButton/colors/font_hover_color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+OptionButton/colors/font_hover_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+OptionButton/colors/font_pressed_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+OptionButton/styles/disabled = SubResource("StyleBoxEmpty_fenpc")
+OptionButton/styles/focus = SubResource("StyleBoxTexture_omlnh")
+OptionButton/styles/hover = SubResource("StyleBoxEmpty_fenpc")
+OptionButton/styles/hover_pressed = SubResource("StyleBoxEmpty_fenpc")
+OptionButton/styles/normal = SubResource("StyleBoxEmpty_fenpc")
+OptionButton/styles/pressed = SubResource("StyleBoxEmpty_fenpc")

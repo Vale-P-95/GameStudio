@@ -44,6 +44,14 @@ signal passage_granted(passage_id: StringName)
 @warning_ignore("unused_signal")
 signal feedback_requested(trauma: float, hitstop: float)
 
+## Something can be done here: `text` is the line to show ("" hides it).
+@warning_ignore("unused_signal")
+signal action_prompt_changed(text: String)
+
+## A short line for the margin of the page (a pick-up, a full pouch).
+@warning_ignore("unused_signal")
+signal margin_note_requested(text: String)
+
 ## A tiered feedback bundle (Feedback.Tier) at a world position. Fire it with
 ## `Feedback.emit()`; `hitstop` < 0 means "use the tier's value".
 @warning_ignore("unused_signal")

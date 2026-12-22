@@ -1,0 +1,26 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+  "resolution": "(1920.0, 1061.0)",
+  "village/mattina": {
+    "cloud_shadows_ms": 0.08,
+    "cost_ms": 0.54,
+    "gpu_ms_off": 8.31,
+    "gpu_ms_on": 8.85
+  },
+  "village/mezzogiorno": {
+    "cloud_shadows_ms": 0.32,
+    "cost_ms": 0.02,
+    "gpu_ms_off": 9.11,
+    "gpu_ms_on": 9.13
+  },
+  "village/notte": {
+    "cost_ms": 0.06,
+    "gpu_ms_off": 8.77,
+    "gpu_ms_on": 8.83
+  },
+  "village/tramonto": {
+    "cost_ms": 0.08,
+    "gpu_ms_off": 8.54,
+    "gpu_ms_on": 8.62
+  }
+}

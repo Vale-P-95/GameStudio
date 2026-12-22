@@ -1,0 +1,28 @@
+{
+ "name": "tree_oak_tall_a",
+ "recipe": "tall",
+ "seed": 4,
+ "lods": [
+  {
+   "bark_tris": 6194,
+   "leaf_tris": 4792,
+   "bytes": 452216
+  },
+  {
+   "bark_tris": 1268,
+   "leaf_tris": 538,
+   "bytes": 96596
+  },
+  {
+   "bark_tris": 634,
+   "leaf_tris": 190,
+   "bytes": 43608
+  }
+ ],
+ "size_m": [
+  5.64,
+  5.75,
+  8.99
+ ],
+ "trunk_radius_m": 0.36
+}

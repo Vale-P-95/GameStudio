@@ -84,7 +84,9 @@ void sky() {
 		// Light comes from the sun side of each cloud: sample a little toward the sun.
 		float d_sun = cloud_density(uv + sun_dir.xz * 0.04, t);
 		float lit = clamp(0.6 + (d - d_sun) * 2.5 + halo * 0.5, 0.0, 1.0);
-		lit = floor(lit * cloud_tones + 0.5) / cloud_tones;
+		// Painted tones with a soft step between them: a hard floor() drew stair edges.
+		float band = lit * cloud_tones;
+		lit = (floor(band) + smoothstep(0.15, 0.85, fract(band))) / cloud_tones;
 		vec3 cloud = mix(cloud_shade_color, cloud_light_color, lit);
 		cloud += sun_glow_color * halo * 0.35;
 		float fade = smoothstep(0.0, 0.12, dir.y);

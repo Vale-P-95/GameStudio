@@ -115,6 +115,7 @@ Valori da `incontri-terre-successive.md` (Resolve 150, difesa 20 per le cacce).
 - Props: pozzo, carro, albero di spine (pronti); case vuote, granaio, telaio, recinti, mulino (da generare, concept in `hollow-plains-emptied-village-concept.jpg`); scatter: erba alta, cespugli di spine, sassi, ceppi.
 - Budget (GTX 1660): scatter di erba con LOD, visibilità 150 m; nessun albero fitto. Più leggero di Cedar Deep.
 - Cielo e luce: preset "Hollow Plains" (sole duro, ombre lunghe), shader del cielo D-053.
+- Luce nelle ore (22/12/2026, scelta del coordinatore, reversibile): alba e tramonto dorati e velati (concept `hollow-plains.jpg`); di giorno cielo azzurro e ombre viola (concept del Villaggio Vuoto). I valori sono nel `day_cycle` di `hollow_plains_light_presets.json`.
 
 ## 6. Blockout (fatto il 22 dicembre 2026)
 Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/hollow-plains-blockout-2026-12-22.jpg`.
@@ -129,9 +130,11 @@ Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/
 | Volumi provvisori | `hollow_plains_shapes.gd`. Quando arriva un modello rifinito si aggiunge `model` nel catalogo e il volume sparisce |
 | Erba fitta attorno alla telecamera, scatter e tinte | `data/hollow_plains_dressing.json` |
 | Schermate e prova di camminata | `tools/godot/hollow_plains_shots.tscn`, `tools/godot/hollow_plains_walk.tscn` (percorre strade, scale e archi e raggiunge ogni porta da tre lati) |
+| Porte e interni | `src/levels/interiors/interior_visits.gd`: dalla porta alla stanza e ritorno. Il collegamento è il campo `room` di ogni anta nel catalogo; prova: `tools/godot/hollow_plains_doors.tscn` |
+| Campi arati | `ploughed_field.gd`: bordo irregolare, solchi curvi che seguono il terreno |
 
-Oggetti posati: 1.663 (il blockout del mattino ne aveva 1.336). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
-**Ancora da fare:** alberi propri al posto degli ontani, lastricato e solchi di carro come strati del terreno, interni e cantine, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
+Oggetti posati: 2.157 (il primo blockout ne aveva 1.336). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
+**Ancora da fare:** alberi propri al posto degli ontani, solchi di carro come strato del terreno, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
 luci definitive e ciclo del giorno, misura dei fotogrammi sulla GTX 1660 Super, scena separata della Pancia.
 
 ### 6.1 Luoghi d'insieme (22 dicembre 2026)
@@ -146,7 +149,7 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Cortile dei mestieri | (-338, 74), a ovest della piazza | Fucina, vasaio, falegname, carraio, tintoria, casa-torre, muro rialzato, arco d'ingresso; fuori dall'arco scuderia e bottaio | Bulgasari (patto), botteghe |
 | Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, granaio grande, pollaio, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
 | Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
-| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Tre gradoni da 2,5 m con muri e rampe, case nella collina, cortile di archi rotti, mastio di 12 × 12 × 22 m su un rialzo di 4,5 m | Luogo facoltativo, landmark visibile da lontano |
+| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Cinque ripiani irregolari tra 0 e -7,5 m, muri di sostegno da 1,2 a 2,5 m con edera, scale non allineate, ruscello con cascatella, orto rotondo delle arnie, case nella collina, cortile di archi rotti, mastio di 12 × 12 × 22 m su un rialzo di 4,5 m | Luogo facoltativo, landmark visibile da lontano |
 
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
 | Edificio | Sotto | Accesso |
@@ -157,7 +160,32 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Granaio grande della fattoria | cantina | porta bassa sul fianco |
 | Mastio in rovina | sotterraneo | botola nella base visitabile, ante modellate |
 
-Attorno alle botole resta libero almeno 1,8 m. Prove: 42 porte su 42 raggiunte a piedi, nessun intoppo; 53 test dei livelli verdi.
+Attorno alle botole resta libero almeno 1,8 m. Prove: 40 porte su 40 raggiunte a piedi, nessun intoppo.
+
+**Compattezza e merci** (dopo il confronto con i concept: spazi troppo larghi e vuoti).
+| Cosa | Prima | Ora |
+| --- | --- | --- |
+| Piazza del mercato | 34 × 26 m | 30 × 16 m, file di case a contatto sui lati lunghi |
+| Cortile dei mestieri | più aperto | 24 × 15 m, chiuso dall'arco a ovest |
+| Merci e attrezzi contro le facciate | pochi | circa 430, scelti per mestiere (`GOODS` in `gen_places.py`): botti dal bottaio, vasi dal vasaio, ceste e attrezzi dai contadini. Restano libere porte e passaggi |
+
+**Interni collegati** (stanze della PR 340): forno, tintoria, vasaio, erborista e locanda (sala, cantina, piano di sopra, camere, soffitta).
+Davanti alla porta compare il tasto per entrare; si torna fuori davanti alla stessa porta. Una stanza alla volta è in memoria, 400 m sotto il terreno.
+In una stanza la telecamera si avvicina (2,4 m) e resta sotto il soffitto; chi arriva da una scala compare ai suoi piedi, girato verso il lato con più spazio per la telecamera.
+Immagini: `production/qa/evidence/environments/hollow-plains-porte-interni-2026-12-22.jpg` e `hollow-plains-piazza-stretta-2026-12-22.jpg` (confronto con i concept).
+Ancora da collegare: cantine con uscita propria, casa-torre, Sala dei Capifamiglia, granaio, bottaio, torre campanaria, mastio (stanze in preparazione).
+
+**Borgo a ripiani** (prima parte della fase 3 di `design/levels/piano-verticalita.md`, al posto dei gradoni ad anello).
+| Cosa | Dove si modifica |
+| --- | --- |
+| Quote, scale, stradina, ruscello, muri e case | `gen_borgo.py`, in coordinate locali (u verso destra salendo, v verso valle). In cima a ogni scala il terreno ha un pianerottolo |
+| Ruscello | `src/levels/dressing/brook.gd` e `storybook_brook.gdshader`: segue il terreno, non risale mai, diventa cascata dove la pendenza è forte |
+| Orti | `garden_shapes.gd`: cavoli, fagioli sui pali, zucche, erbe |
+| Lastricato di piazza e cortile | strato `terrain_hp_paving`, fatto da `surface_hp_paving` con `tools/art/terrain_layer_from_surface.py`. Sostituisce l'ardesia, che all'ombra era viola |
+
+In piazza, attorno al pozzo: banco, carretto, vasi, ceste e panni stesi. Nel cortile il drappo non copre più la visuale.
+Confronto con i concept: `production/qa/evidence/environments/hollow-plains-borgo-ripiani-2026-12-22.jpg`.
+Differenze rimaste: alberi e vegetazione ai piedi dei muri (attendono gli alberi nuovi), lastricato ancora scuro in ombra, dislivelli nel resto del livello.
 Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
 
 ## 7. Domande per Valerio, con proposta
@@ -248,7 +276,7 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 | Margine del Cielo | pietre erette, gobba, nessun edificio (solo orizzonte) | 25 |
 | Torrente secco | ghiaia, massi, ossa, ponticello | 40 |
 | Collina NO | rovina del forte | 30 |
-| **Totale posati a mano** | | 670 previsti, 1.663 posati, più lo scatter |
+| **Totale posati a mano** | | 670 previsti, 2.084 posati, più lo scatter |
 
 ### 9.6 Ordine di lavoro
 1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.

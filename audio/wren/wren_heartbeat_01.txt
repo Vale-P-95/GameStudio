@@ -1,0 +1,2 @@
+ElevenLabs, prova low_health_heartbeat_01, scelta da Valerio il 22/12/2026. Mono, picco -14 dBFS.
+Prompt: assets/ai-generated/prompts/audio-wren-2026-12-22.md
