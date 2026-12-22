@@ -202,6 +202,18 @@ func _build() -> void:
 	if player != null:
 		wheel.bind(player)
 
+	# Beside the wheel: the sling ammunition loaded now.
+	var badge := SlingAmmoBadge.new()
+	badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	badge.offset_left = -430
+	badge.offset_top = -140
+	badge.offset_right = -270
+	badge.offset_bottom = -20
+	root.add_child(badge)
+	if player != null:
+		badge.bind(player)
+
+	root.add_child(CreatureMarkSigns.new())
 	var markers := CombatMarkers.new()
 	markers.player = player
 	root.add_child(markers)

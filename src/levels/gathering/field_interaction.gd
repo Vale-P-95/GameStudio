@@ -101,6 +101,7 @@ func _rest_point_in_reach() -> String:
 func _bind_kit() -> void:
 	_stores.stock_starter(catalog)
 	_player.belt.bind_stores(_stores, catalog)
+	_player.pouch.bind_stores(_stores, catalog)
 	if _stores.belt_tools.is_empty():
 		return
 	var by_id := {}
