@@ -1,0 +1,18 @@
+# Cedro maturo v2 (base Hunyuan 3.1 da tavola a 4 viste, GLB grezzo fuori dal repo). Chioma a lobi: LOD0 piu' ricco dell'ontano.
+id = "cedar_mature"
+name = "Cedar_Mature"
+glb = "cedro.glb"
+height_m = 18.0
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 24000
+protect_top_frac = 0.0
+protect_density = 1.0
+protect_boxes = []
+bake_res = 4096
+head_density = 1.0
+head_frac = 0.1
+lod_ratios = [0.3, 0.08]
+bake_samples = 8
+touchups = []
