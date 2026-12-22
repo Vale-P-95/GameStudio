@@ -129,9 +129,11 @@ Mappa: `hollow_plains_map.png`. Schermate: `production/qa/evidence/environments/
 | Volumi provvisori | `hollow_plains_shapes.gd`. Quando arriva un modello rifinito si aggiunge `model` nel catalogo e il volume sparisce |
 | Erba fitta attorno alla telecamera, scatter e tinte | `data/hollow_plains_dressing.json` |
 | Schermate e prova di camminata | `tools/godot/hollow_plains_shots.tscn`, `tools/godot/hollow_plains_walk.tscn` (percorre strade, scale e archi e raggiunge ogni porta da tre lati) |
+| Porte e interni | `src/levels/interiors/interior_visits.gd`: dalla porta alla stanza e ritorno. Il collegamento è il campo `room` di ogni anta nel catalogo; prova: `tools/godot/hollow_plains_doors.tscn` |
+| Campi arati | `ploughed_field.gd`: bordo irregolare, solchi curvi che seguono il terreno |
 
-Oggetti posati: 1.663 (il blockout del mattino ne aveva 1.336). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
-**Ancora da fare:** alberi propri al posto degli ontani, lastricato e solchi di carro come strati del terreno, interni e cantine, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
+Oggetti posati: 2.084 (il primo blockout ne aveva 1.336). La conca a nord (HP13) viene dal concept del Villaggio Vuoto.
+**Ancora da fare:** alberi propri al posto degli ontani, solchi di carro come strato del terreno, sorgenti di inchiostro (D-042: nessun documento dice dove sono in questa terra),
 luci definitive e ciclo del giorno, misura dei fotogrammi sulla GTX 1660 Super, scena separata della Pancia.
 
 ### 6.1 Luoghi d'insieme (22 dicembre 2026)
@@ -157,7 +159,22 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Granaio grande della fattoria | cantina | porta bassa sul fianco |
 | Mastio in rovina | sotterraneo | botola nella base visitabile, ante modellate |
 
-Attorno alle botole resta libero almeno 1,8 m. Prove: 42 porte su 42 raggiunte a piedi, nessun intoppo; 53 test dei livelli verdi.
+Attorno alle botole resta libero almeno 1,8 m. Prove: 40 porte su 40 raggiunte a piedi, nessun intoppo.
+
+**Compattezza e merci** (dopo il confronto con i concept: spazi troppo larghi e vuoti).
+| Cosa | Prima | Ora |
+| --- | --- | --- |
+| Piazza del mercato | 34 × 26 m | 30 × 16 m, file di case a contatto sui lati lunghi |
+| Cortile dei mestieri | più aperto | 24 × 15 m, chiuso dall'arco a ovest |
+| Merci e attrezzi contro le facciate | pochi | circa 430, scelti per mestiere (`GOODS` in `gen_places.py`): botti dal bottaio, vasi dal vasaio, ceste e attrezzi dai contadini. Restano libere porte e passaggi |
+
+**Interni collegati** (stanze della PR 340): forno, tintoria, vasaio, erborista e locanda (sala, cantina, piano di sopra, camere, soffitta).
+Davanti alla porta compare il tasto per entrare; si torna fuori davanti alla stessa porta. Una stanza alla volta è in memoria, 400 m sotto il terreno.
+In una stanza la telecamera si avvicina (2,4 m) e resta sotto il soffitto; chi arriva da una scala compare ai suoi piedi, girato verso il lato con più spazio per la telecamera.
+Immagini: `production/qa/evidence/environments/hollow-plains-porte-interni-2026-12-22.jpg` e `hollow-plains-piazza-stretta-2026-12-22.jpg` (confronto con i concept).
+Ancora da collegare: cantine con uscita propria, casa-torre, Sala dei Capifamiglia, granaio, bottaio, torre campanaria, mastio (stanze in preparazione).
+
+**Prossimo passo, dal piano `design/levels/piano-verticalita.md`:** borgo con terrazze spezzate, scalinata tortuosa e ruscello al posto dei gradoni ad anello.
 Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
 
 ## 7. Domande per Valerio, con proposta
@@ -248,7 +265,7 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 | Margine del Cielo | pietre erette, gobba, nessun edificio (solo orizzonte) | 25 |
 | Torrente secco | ghiaia, massi, ossa, ponticello | 40 |
 | Collina NO | rovina del forte | 30 |
-| **Totale posati a mano** | | 670 previsti, 1.663 posati, più lo scatter |
+| **Totale posati a mano** | | 670 previsti, 2.084 posati, più lo scatter |
 
 ### 9.6 Ordine di lavoro
 1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.

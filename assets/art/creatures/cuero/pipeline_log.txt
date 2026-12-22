@@ -1,91 +1,81 @@
 
 ===== 1_prep =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b --factory-startup --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\prep.py -- C:\Dev\hc_work\out\cuero\_work\job.json
-15:19:00 | INFO: Data are loaded, start creating Blender stuff
-15:19:00 | INFO: Blender create Mesh node node_0
-15:19:01 | INFO: glTF import finished in 1.10s
+/tmp/bwrap/blender -b --factory-startup --python-exit-code 1 --python /tmp/wbc/tools/creature_pipeline/blender/prep.py -- /tmp/bc/out3/cuero/_work/job.json
+08:28:59 | INFO: Data are loaded, start creating Blender stuff
+08:28:59 | INFO: Blender create Mesh node node_0
+08:29:00 | INFO: glTF import finished in 1.33s
 Info: Saved as "cuero_high.blend"
-RESULT {"step": "prep", "tris_raw": 499998, "welded_verts": 60586, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 2.7555, "height_total_m": 0.85, "tris_high": 499998, "dimensions_m": [0.986, 1.081, 0.308], "seconds": 9.8}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+RESULT {"step": "prep", "tris_raw": 499944, "welded_verts": 50134, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 2.5055, "height_total_m": 0.77, "tris_high": 499944, "dimensions_m": [1.134, 1.197, 0.307], "seconds": 11.5}
 Blender quit
-C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+/tmp/wbc/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   if m and m.use_nodes:
 
 ===== 3_decimate =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\cuero\_work\cuero_high.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\decimate.py -- C:\Dev\hc_work\out\cuero\_work\job.json
-00:01.531  blend            | Read blend: "C:\Dev\hc_work\out\cuero\_work\cuero_high.blend"
+/tmp/bwrap/blender -b /tmp/bc/out3/cuero/_work/cuero_high.blend --python-exit-code 1 --python /tmp/wbc/tools/creature_pipeline/blender/decimate.py -- /tmp/bc/out3/cuero/_work/job.json
+00:00.428  blend            | Read blend: "/tmp/bc/out3/cuero/_work/cuero_high.blend"
 Info: Saved as "cuero_low.blend"
-RESULT {"step": "decimate", "tris_before": 499998, "tris_low": 89226, "opposite_face_edges": 1061, "protected_faces_before": 142972, "ratio_protected": 0.324, "ratio_rest": 0.1223, "edges": 133839, "seconds": 5.3}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+RESULT {"step": "decimate", "tris_before": 499944, "tris_low": 89246, "opposite_face_edges": 742, "protected_faces_before": 187458, "ratio_protected": 0.324, "ratio_rest": 0.0936, "edges": 133869, "seconds": 6.2}
 Blender quit
 
 ===== 4_uv =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\cuero\_work\cuero_low.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\face_uv.py -- cuero --head-frac 0.3 --head-axis y --density 2.5 --res 4096 --save C:\Dev\hc_work\out\cuero\_work\cuero_uv.blend
-00:01.766  blend            | Read blend: "C:\Dev\hc_work\out\cuero\_work\cuero_low.blend"
+/tmp/bwrap/blender -b /tmp/bc/out3/cuero/_work/cuero_low.blend --python-exit-code 1 --python /tmp/wbc/tools/creature_pipeline/blender/uv_xatlas.py -- cuero --head-frac 0.3 --head-axis y --density 2.5 --res 4096 --save /tmp/bc/out3/cuero/_work/cuero_uv.blend
+00:00.364  blend            | Read blend: "/tmp/bc/out3/cuero/_work/cuero_low.blend"
 Info: Saved as "cuero_uv.blend"
-RESULT {"head_faces": 32458, "scala_testa": 0.807, "densita_testa_su_corpo": 2.5, "uv_tolti": ["UVMap"]}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+RESULT {"isole": 873, "copertura": 0.577, "atlanti": 1, "facce_senza_area": 0, "tela": [4695, 4691]}
 Blender quit
 
 ===== 5_bake =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\_work\cuero_uv.blend C:\Dev\GameStudio-hc\.claude\skills\blender-texture-baking\scripts\bake_maps.py -- --low cuero --high cuero_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out C:\Dev\hc_work\out\cuero\textures --name Cuero --save C:\Dev\hc_work\out\cuero\_work\cuero_baked.blend
-{"ok":true,"device":"CPU","extrusion":0.0824,"res":4096,"maps":{"normal":"//..\\textures\\T_Cuero_N.png","basecolor":"//..\\textures\\T_Cuero_BC.png","roughness":"//..\\textures\\T_Cuero_R.png","ao":"//..\\textures\\T_Cuero_AO.png"},"saved":"C:\\Dev\\hc_work\\out\\cuero\\_work\\cuero_baked.blend"}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/_work/cuero_uv.blend /tmp/wbc/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low cuero --high cuero_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out /tmp/bc/out3/cuero/textures --name Cuero --save /tmp/bc/out3/cuero/_work/cuero_baked.blend --extrusion 0.006
+{"ok":true,"device":"CPU","extrusion":0.006,"res":4096,"maps":{"normal":"//../textures/T_Cuero_N.png","basecolor":"//../textures/T_Cuero_BC.png","roughness":"//../textures/T_Cuero_R.png","ao":"//../textures/T_Cuero_AO.png"},"saved":"/tmp/bc/out3/cuero/_work/cuero_baked.blend"}
 
 ===== 6_materiale =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\_work\cuero_baked.blend C:\Dev\GameStudio-hc\.claude\skills\blender-pbr-materials\scripts\build_pbr_material.py -- --name M_Cuero --textures C:\Dev\hc_work\out\cuero\textures --objects cuero --save C:\Dev\hc_work\out\cuero\_work\cuero_mat.blend
-{"ok":true,"material":"M_Cuero","maps":{"basecolor":"T_Cuero_BC.png","roughness":"T_Cuero_R.png","ao":"T_Cuero_AO.png","normal":"T_Cuero_N.png"},"assigned":["cuero"],"saved":"C:\\Dev\\hc_work\\out\\cuero\\_work\\cuero_mat.blend"}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/_work/cuero_baked.blend /tmp/wbc/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Cuero --textures /tmp/bc/out3/cuero/textures --objects cuero --save /tmp/bc/out3/cuero/_work/cuero_mat.blend
+{"ok":true,"material":"M_Cuero","maps":{"basecolor":"T_Cuero_BC.png","roughness":"T_Cuero_R.png","ao":"T_Cuero_AO.png","normal":"T_Cuero_N.png"},"assigned":["cuero"],"saved":"/tmp/bc/out3/cuero/_work/cuero_mat.blend"}
 
 ===== 7_finalize =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\cuero\_work\cuero_mat.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\finalize.py -- C:\Dev\hc_work\out\cuero\_work\job.json
-00:01.594  blend            | Read blend: "C:\Dev\hc_work\out\cuero\_work\cuero_mat.blend"
+/tmp/bwrap/blender -b /tmp/bc/out3/cuero/_work/cuero_mat.blend --python-exit-code 1 --python /tmp/wbc/tools/creature_pipeline/blender/finalize.py -- /tmp/bc/out3/cuero/_work/job.json
+00:00.366  blend            | Read blend: "/tmp/bc/out3/cuero/_work/cuero_mat.blend"
 Info: Deleted 5 data-block(s)
 Info: Saved as "cuero.blend"
 Info: Total files 4 | Changed 4 | Failed 0
 Info: Saved "cuero.blend"
-RESULT {"step": "finalize", "materials": ["M_Cuero"], "images": ["//textures\\T_Cuero_AO.png", "//textures\\T_Cuero_BC.png", "//textures\\T_Cuero_N.png", "//textures\\T_Cuero_R.png"], "tris": 89226}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+RESULT {"step": "finalize", "materials": ["M_Cuero"], "images": ["//textures/T_Cuero_AO.png", "//textures/T_Cuero_BC.png", "//textures/T_Cuero_N.png", "//textures/T_Cuero_R.png"], "tris": 89246}
 Blender quit
 
 ===== 8_qa =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\cuero.blend C:\Dev\GameStudio-hc\.claude\skills\blender-asset-qa\scripts\qa_check.py -- --objects cuero --profile game --max-tris 94500
-{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":0.0002,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"cuero":{"verts":44613,"faces":89226,"tris":89226,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.66,"uv_coverage_pct":21.3}}}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/cuero.blend /tmp/wbc/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects cuero --profile game --max-tris 94500
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":-0.0001,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"cuero":{"verts":44625,"faces":89246,"tris":89246,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":29.2}}}
 
 ===== 8_lod =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\cuero.blend C:\Dev\GameStudio-hc\.claude\skills\blender-game-optimization\scripts\make_lods.py -- --objects cuero --mode collapse --ratios 0.5 0.2 --save C:\Dev\hc_work\out\cuero\cuero.blend
-{"ok":true,"mode":"collapse","lods":{"cuero":{"LOD0":89226,"LOD1":44612,"LOD2":17844}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"C:\\Dev\\hc_work\\out\\cuero\\cuero.blend"}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/cuero.blend /tmp/wbc/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects cuero --mode collapse --ratios 0.5 0.2 --save /tmp/bc/out3/cuero/cuero.blend
+{"ok":true,"mode":"collapse","lods":{"cuero":{"LOD0":89246,"LOD1":44622,"LOD2":17848}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"/tmp/bc/out3/cuero/cuero.blend"}
 
 ===== 9_export =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\cuero.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cuero --out C:\Dev\hc_work\out\cuero\cuero.glb
-{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\hc_work\\out\\cuero\\cuero.glb","ok":true,"kb":40537.3,"objects":["cuero"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":89226,"extensions":[],"animation_names":[]}}],"warnings":[]}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/cuero.blend /tmp/wbc/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects cuero --out /tmp/bc/out3/cuero/cuero.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/bc/out3/cuero/cuero.glb","ok":true,"kb":42902.2,"objects":["cuero"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":89246,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 9_check_export =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\cuero.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\check_export.py -- --file C:\Dev\hc_work\out\cuero\cuero.glb --source-objects cuero --max-tris 94500 --max-materials 1
-{"ok":true,"pass":true,"errors":[],"file":"C:\\Dev\\hc_work\\out\\cuero\\cuero.glb","bytes":41510188,"frame":1,"source":{"meshes":1,"tris":89226,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[2.717487,2.9778595,0.8497607],"center_m":[-0.00017279386520385742,-9.775161743164062e-06,0.42503904902696377],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":89226,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[2.717487,2.9778595,0.8497607],"center_m":[-0.00017279386520385742,-9.775161743164062e-06,0.42503904902696377],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/cuero.blend /tmp/wbc/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file /tmp/bc/out3/cuero/cuero.glb --source-objects cuero --max-tris 94500 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/bc/out3/cuero/cuero.glb","bytes":43931816,"frame":1,"source":{"meshes":1,"tris":89246,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[2.8414471,2.9981244,0.7704283],"center_m":[0.00022363662719726562,0.00016498565673828125,0.3851392381147889],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":89246,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[2.8414471,2.9981244,0.7704283],"center_m":[0.00022363662719726562,0.00016498565673828125,0.3851392381147889],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
 
 ===== 9_export_lod1 =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\cuero.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cuero_LOD1 --out C:\Dev\hc_work\out\cuero\cuero_LOD1.glb
-{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\hc_work\\out\\cuero\\cuero_LOD1.glb","ok":true,"kb":38464.1,"objects":["cuero_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":44612,"extensions":[],"animation_names":[]}}],"warnings":[]}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/cuero.blend /tmp/wbc/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects cuero_LOD1 --out /tmp/bc/out3/cuero/cuero_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/bc/out3/cuero/cuero_LOD1.glb","ok":true,"kb":41543.9,"objects":["cuero_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":44622,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 9_export_lod2 =====
-C:\Users\valer\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe C:\Dev\GameStudio-hc\.claude\skills\blender-core\scripts\run_in_blender.py --blend C:\Dev\hc_work\out\cuero\cuero.blend C:\Dev\GameStudio-hc\.claude\skills\blender-export-pipelines\scripts\export_asset.py -- --preset godot --objects cuero_LOD2 --out C:\Dev\hc_work\out\cuero\cuero_LOD2.glb
-{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"C:\\Dev\\hc_work\\out\\cuero\\cuero_LOD2.glb","ok":true,"kb":37437.6,"objects":["cuero_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":17844,"extensions":[],"animation_names":[]}}],"warnings":[]}
+/usr/local/bin/python3 /tmp/wbc/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/bc/out3/cuero/cuero.blend /tmp/wbc/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects cuero_LOD2 --out /tmp/bc/out3/cuero/cuero_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/bc/out3/cuero/cuero_LOD2.glb","ok":true,"kb":40666.5,"objects":["cuero_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":17848,"extensions":[],"animation_names":[]}}],"warnings":[]}
 
 ===== 10_review =====
-C:/Program Files/Blender Foundation/Blender 5.3/blender.exe -b C:\Dev\hc_work\out\cuero\cuero.blend --python-exit-code 1 --python C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\review_render.py -- C:\Dev\hc_work\out\cuero\_work\job.json
-00:01.453  blend            | Read blend: "C:\Dev\hc_work\out\cuero\cuero.blend"
-00:02.671  render           | Saved: 'C:\Dev\hc_work\out\cuero\review\cuero_clay_34.png'
-00:03.640  render           | Saved: 'C:\Dev\hc_work\out\cuero\review\cuero_color_34.png'
-00:04.062  render           | Saved: 'C:\Dev\hc_work\out\cuero\review\cuero_clay_laterale.png'
-00:04.515  render           | Saved: 'C:\Dev\hc_work\out\cuero\review\cuero_color_laterale.png'
-RESULT {"step": "review", "files": ["C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_clay_34.png", "C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_color_34.png", "C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_clay_laterale.png", "C:\\Dev\\hc_work\\out\\cuero\\review\\cuero_color_laterale.png"]}
-Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
-
+/tmp/bwrap/blender -b /tmp/bc/out3/cuero/cuero.blend --python-exit-code 1 --python /tmp/wbc/tools/creature_pipeline/blender/review_render.py -- /tmp/bc/out3/cuero/_work/job.json
+00:00.329  blend            | Read blend: "/tmp/bc/out3/cuero/cuero.blend"
+00:54.148  render           | Saved: '/tmp/bc/out3/cuero/review/cuero_clay_34.png'
+01:22.894  render           | Saved: '/tmp/bc/out3/cuero/review/cuero_color_34.png'
+02:44.697  render           | Saved: '/tmp/bc/out3/cuero/review/cuero_clay_laterale.png'
+03:26.059  render           | Saved: '/tmp/bc/out3/cuero/review/cuero_color_laterale.png'
+RESULT {"step": "review", "files": ["/tmp/bc/out3/cuero/review/cuero_clay_34.png", "/tmp/bc/out3/cuero/review/cuero_color_34.png", "/tmp/bc/out3/cuero/review/cuero_clay_laterale.png", "/tmp/bc/out3/cuero/review/cuero_color_laterale.png"]}
 Blender quit
-C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+/tmp/wbc/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
-C:\Dev\GameStudio-hc\tools\creature_pipeline\blender\review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+/tmp/wbc/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   clay = bpy.data.materials.new("Clay"); clay.use_nodes = True

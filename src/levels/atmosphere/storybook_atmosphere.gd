@@ -47,7 +47,12 @@ static func sky_values(preset: Dictionary) -> Dictionary:
 		"ground_color": fog.darkened(0.25),
 		"sun_glow_color": light,
 		"cloud_light_color": cloud_light.lightened(0.06),
-		"cloud_shade_color": top.lerp(fog, 0.5).darkened(0.12),
+		"cloud_shade_color":
+		(
+			Color(preset["cloud_shade"])
+			if preset.has("cloud_shade")
+			else top.lerp(fog, 0.5).darkened(0.12)
+		),
 		"cloud_coverage": float(preset.get("cloud_coverage", 0.5)),
 	}
 

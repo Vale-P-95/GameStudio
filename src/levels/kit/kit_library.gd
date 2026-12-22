@@ -56,6 +56,22 @@ static func shapes(piece: String) -> Array:
 	return found
 
 
+## A copy of a loose piece of furniture with the shared materials of the interiors, for the
+## goods and tools that stand outside the houses.
+static func dressed(source: Mesh) -> Mesh:
+	var copy := source.duplicate() as Mesh
+	for i in copy.get_surface_count():
+		var material := copy.surface_get_material(i)
+		var label := material.resource_name if material != null else ""
+		var pick := "interior_kit"
+		if label.contains("Glow"):
+			pick = "interior_glow"
+		elif label.contains("Grass"):
+			pick = "interior_foliage"
+		copy.surface_set_material(i, load("%s/%s.tres" % [InteriorRoom.ASSET_DIR, pick]))
+	return copy
+
+
 static func _add_outline(target: Mesh) -> void:
 	if _outline == null:
 		_outline = ShaderMaterial.new()

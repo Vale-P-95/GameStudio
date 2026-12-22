@@ -1,6 +1,6 @@
 # Basajaun (Cedar Deep): signore dei boschi basco, bipede peloso, circa 3,5 m (schede-dettaglio/cedar-deep.md).
 # Volto e occhi protetti, e le mani, che il mantello di pelo non deve inglobare.
-# Base fedele (D-051): Hunyuan 3.1 Pro da 4 viste, 500k facce, PBR (job 2c3c431b); GLB grezzo fuori dal repo, URL nel registro.
+# Base fedele (D-051): Hunyuan 3.1 Pro da 4 viste, 500k facce, PBR (job caed127d, 22/12, barba in volume); GLB grezzo fuori dal repo, URL nel registro.
 id = "basajaun"
 name = "Basajaun"
 glb = "basajaun.glb"
@@ -8,7 +8,7 @@ height_m = 3.5
 height_mode = "total"
 facing = "-Y"
 min_part_ratio = 0.01
-target_tris = 90000                # standard 21/12 (LOD0 80-100k); barba e capelli restano dipinti, vedi README
+target_tris = 90000                # standard 21/12 (LOD0 80-100k); barba e capelli modellati nella base
 protect_top_frac = 0.2
 protect_density = 1.8
 protect_boxes = [ [0.0, 0.0, 0.3, 0.2, 1.0, 0.52], [0.8, 0.0, 0.3, 1.0, 1.0, 0.52] ]
@@ -17,4 +17,5 @@ head_density = 3.5
 head_frac = 0.2
 lod_ratios = [0.5, 0.2]
 bake_samples = 8
-touchups = [ { script = "../../blender/rotate_z.py", args = ["--obj", "basajaun_high", "--deg", "36"] } ]   # la base Hunyuan 3.1 guarda 36 gradi a destra della vista di fronte
+bake_extrusion = 0.006
+touchups = []

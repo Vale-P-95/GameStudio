@@ -143,7 +143,11 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Ciclo:** il blocco `day_cycle` del file dei preset fissa le ore chiave (alba 6:12, mezzogiorno 12:30, tramonto 18:00, notte 22:30) e sfuma fra i preset della sezione 3. Il sole va da est a ovest passando a sud, di notte la stessa luce è la luna; cielo con stelle.
 - **Vento:** uno solo per terra (`wind_field`), con direzione fissa e forza che respira: piega canne, erba, chiome e i loro contorni, scorre sull'acqua.
 - **Acqua:** tre onde (22, 14 e 8 m, al massimo 10 cm) su una griglia che segue la camera; le barche le cavalcano; `Buoyancy` per i corpi liberi (spinta di Archimede).
-- **Ombre:** quattro cascate fuse fra loro, fino a 190 m.
+- **Ombre:** quattro cascate fuse fra loro, fino a 190 m. La prima cascata è corta, per ombre nitide vicino a Wren.
+- **Pioggia e bagnato:** nella tempesta di Cedar Deep (`day_cycle.rain` nei preset) righe di pioggia inclinate dal vento, terreno scurito, pozzanghere con riflesso del cielo e cerchi delle gocce. A Stillmere nello slice non piove.
+- **Panni e bandiere:** `storybook_cloth.gdshader` (nessuna simulazione).
+- **Raggi veri (PC potenti):** nebbia volumetrica con `god_rays` o l'argomento `--god-rays`, spenta di base.
+- **Ombre delle nuvole:** macchie morbide che scorrono col vento (`storybook_cloud_shadows.gdshader`), solo col sole alzato e secondo la copertura del cielo. Alba e tramonto hanno un bagliore più forte.
 - **Tonemap nel livello:** Filmic, bianco 4,0 (con il bianco a 1,0 la pelle di Wren si bruciava al mattino); esposizione 0,9 col sole alto e fino a 1,3 ad alba, tramonto e notte, con il 25% di luce ambiente in più a sole basso.
 
 ## 8. Inchiostro e segnali (VFX)

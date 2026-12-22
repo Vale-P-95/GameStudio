@@ -24,6 +24,7 @@ const STATE_NAMES := {
 ## Static pages; the slice catalog when left empty.
 @export var catalog: BestiaryCatalog
 
+var _paper: AudioStreamPlayer
 var _book: PanelContainer
 var _notebook_button: Button
 var _help_button: Button
@@ -47,6 +48,9 @@ func _ready() -> void:
 		catalog = load("res://src/resources/bestiary/slice_catalog.tres")
 	_build()
 	_book.visible = false
+	_paper = AudioStreamPlayer.new()
+	_paper.bus = &"UI"
+	add_child(_paper)
 
 
 ## The book key is read before the GUI: Tab would otherwise only move the
@@ -73,6 +77,7 @@ func toggle() -> void:
 	get_tree().paused = _book.visible
 	if _book.visible:
 		refresh()
+	_play_paper("wren_page_turn" if _book.visible else "wren_book_close")
 
 
 ## Rebuilds the index from the Bestiary and shows the first page.
@@ -125,6 +130,7 @@ func show_page(id: StringName) -> void:
 
 ## Switches the right side between the selected page and the notebook.
 func toggle_notebook() -> void:
+	_play_paper("wren_page_turn")
 	if _showing_notebook:
 		var selected := _index.get_selected_items()
 		if not selected.is_empty():
@@ -160,6 +166,15 @@ func show_map() -> void:
 ## True while the right side shows the map.
 func is_showing_map() -> bool:
 	return _map_page != null and _map_page.visible
+
+
+## Plays one of the two takes of a notebook or menu sound.
+func _play_paper(sound: String) -> void:
+	var takes := AudioStreamRandomizer.new()
+	for i in 2:
+		takes.add_stream(-1, load(PlayerSounds.DIR % [sound, i + 1]))
+	_paper.stream = takes
+	_paper.play()
 
 
 func _show_text() -> void:
@@ -278,20 +293,24 @@ func _build() -> void:
 	_help_button.text = "UI.BESTIARY.HELP"
 	_help_button.focus_mode = Control.FOCUS_ALL
 	_help_button.pressed.connect(show_help)
+	_help_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_help_button)
 	_map_button = Button.new()
 	_map_button.text = "UI.BESTIARY.MAP"
 	_map_button.focus_mode = Control.FOCUS_ALL
 	_map_button.pressed.connect(show_map)
+	_map_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_map_button)
 	_language_button = Button.new()
 	_language_button.focus_mode = Control.FOCUS_ALL
 	_language_button.pressed.connect(_on_language_pressed)
+	_language_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_language_button)
 	_comfort_button = Button.new()
 	_comfort_button.text = "UI.BESTIARY.COMFORT"
 	_comfort_button.focus_mode = Control.FOCUS_ALL
 	_comfort_button.pressed.connect(_on_comfort_pressed)
+	_comfort_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_comfort_button)
 	_audio_button = Button.new()
 	_audio_button.text = "UI.BESTIARY.AUDIO"
