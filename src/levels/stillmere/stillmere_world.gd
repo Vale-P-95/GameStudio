@@ -578,65 +578,8 @@ func _build_hodag_arena() -> void:
 		float(data["rx"]),
 		Color(0.75, 0.22, 0.17)
 	)
-	for i in (data["logs"] as Array).size():
-		var log_data: Dictionary = data["logs"][i]
-		var length := float(log_data["len"])
-		var pos := Vector3(float(log_data["x"]), 0.0, float(log_data["z"]))
-		pos.y = height_at(pos.x, pos.z) + 0.6
-		var body := StaticBody3D.new()
-		body.name = "Log%d" % i
-		body.collision_layer = LAYER_WORLD
-		body.position = pos
-		body.rotation_degrees.y = float(log_data["yaw"])
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = 0.6
-		mesh.bottom_radius = 0.6
-		mesh.height = length
-		var shape := CylinderShape3D.new()
-		shape.radius = 0.6
-		shape.height = length
-		var mesh_instance := MeshInstance3D.new()
-		mesh_instance.mesh = mesh
-		mesh_instance.material_override = _flat(Color(0.4, 0.28, 0.16))
-		var collider := CollisionShape3D.new()
-		collider.shape = shape
-		for node: Node3D in [mesh_instance, collider]:
-			node.rotation_degrees.x = 90.0
-			body.add_child(node)
-		root.add_child(body)
-	var stumps := StaticBody3D.new()
-	stumps.name = "Stumps"
-	stumps.collision_layer = LAYER_WORLD
-	root.add_child(stumps)
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	var stump_mesh := CylinderMesh.new()
-	stump_mesh.top_radius = 0.4
-	stump_mesh.bottom_radius = 0.5
-	stump_mesh.height = 0.8
-	multimesh.mesh = stump_mesh
-	var stump_points: Array = data["stumps"]
-	multimesh.instance_count = stump_points.size()
-	for i in stump_points.size():
-		var pt: Array = stump_points[i]
-		var pos := Vector3(float(pt[0]), height_at(float(pt[0]), float(pt[1])) + 0.4, float(pt[1]))
-		multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, pos))
-		var collider := CollisionShape3D.new()
-		var shape := CylinderShape3D.new()
-		shape.radius = 0.45
-		shape.height = 0.8
-		collider.shape = shape
-		collider.position = pos
-		stumps.add_child(collider)
-	var stump_instance := MultiMeshInstance3D.new()
-	stump_instance.multimesh = multimesh
-	stump_instance.material_override = _flat(Color(0.45, 0.33, 0.2))
-	root.add_child(stump_instance)
-	for pool: Dictionary in data["pools"]:
-		var pos := Vector3(
-			float(pool["x"]), height_at(float(pool["x"]), float(pool["z"])) + 0.05, float(pool["z"])
-		)
-		_add_disc(root, pos, float(pool["r"]), Color(0.2, 0.15, 0.1), "Pool")
+	ArenaWood.add_logs(root, data["logs"], height_at)
+	ArenaWood.add_stumps(root, data["stumps"], height_at)
 	var lever: Array = data["trap"]["lever"]
 	_add_solid(
 		root,
@@ -947,21 +890,6 @@ func _add_solid_cylinder(
 	instance.material_override = _flat(color)
 	body.add_child(instance)
 	parent.add_child(body)
-
-
-func _add_disc(
-	parent: Node3D, pos: Vector3, radius: float, color: Color, node_name: String
-) -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
-	mesh.height = 0.05
-	var instance := MeshInstance3D.new()
-	instance.name = node_name
-	instance.mesh = mesh
-	instance.material_override = _flat(color)
-	instance.position = pos
-	parent.add_child(instance)
 
 
 ## Thin unshaded ring that shows the footprint of an arena; no collision.

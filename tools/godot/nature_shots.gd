@@ -92,6 +92,10 @@ const STILLMERE_VIEWS := {
 	["", Vector3(-345, 0, -47), Vector3(0, 2.3, 0), Vector3(-14, 2.6, -20), 72.0, "dawn_fog"],
 	"stillmere_approdo":
 	["", Vector3(-195, 0, 72), Vector3(5.5, 3.6, 2.5), Vector3(-6, 0.3, -0.6), 62.0, "dawn_fog"],
+	"stillmere_hodag":
+	["", Vector3(-425, 0, -178), Vector3(8, 2.6, 21), Vector3(-4, 0.4, -8), 66.0, "dawn_fog"],
+	"stillmere_pietra":
+	["", Vector3(-195, 0, 70.2), Vector3(2.6, 1.7, 2.4), Vector3(0, 0.9, 0), 55.0, "dawn_fog"],
 	"stillmere_villaggio":
 	[
 		"",

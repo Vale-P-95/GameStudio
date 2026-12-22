@@ -1,16 +1,18 @@
-## The Landing Stone (POI S04a): a mossy boulder set on end in the mud beside the planks, where
-## the boats come in.
+## The Landing Stone (POI S04a): a tall mossy slab in the mud beside the planks, worn by the
+## mooring ropes, where the boats come in.
 class_name LandingStone
 extends StaticBody3D
 
-const MODEL := "res://assets/art/3d/environments/rocks/rock_field_b_LOD0.glb"
-const SIZE := Vector3(1.0, 2.7, 0.85)
-const TURN := Vector3(4.0, 35.0, -6.0)
+const MODEL := "res://assets/art/3d/environments/rocks/landing_stone_LOD%d.glb"
+const LODS: Array[float] = [14.0, 45.0]
+const TURN := Vector3(3.0, 60.0, -4.0)
 ## From the point of the layout (m): the planks stay free.
-const BESIDE := Vector3(0.0, -0.15, -1.75)
-const LOOK := {"stone": "#6E746E", "deep": "#363E42", "lichen": "#66743A", "dust": "#4E4A30"}
-const HEIGHT := 1.7
-const RADIUS := 0.6
+const BESIDE := Vector3(0.0, -0.2, -1.8)
+const LOOK := {"stone": "#7F857E", "deep": "#4B5352", "lichen": "#8C9350", "dust": "#5A5238"}
+const HEIGHT := 1.9
+const RADIUS := 0.55
+## The thin sepia line: metres near the camera, growth per metre, ceiling.
+const LINE := {"width": 0.004, "distance_gain": 0.0009, "max_width": 0.022}
 
 
 static func create(at: Vector3) -> LandingStone:
@@ -18,12 +20,19 @@ static func create(at: Vector3) -> LandingStone:
 	stone.name = "DockStone"
 	stone.collision_layer = StillmereWorld.LAYER_WORLD
 	stone.position = at + BESIDE
-	var model := (load(MODEL) as PackedScene).instantiate() as Node3D
-	model.basis = Basis.from_euler(TURN * (PI / 180.0)).scaled_local(SIZE)
-	stone.add_child(model)
-	var paint := LandDressing.stone_material(LOOK)
-	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-		part.material_override = paint
+	var levels: Array[Mesh] = []
+	for level in LODS.size() + 1:
+		levels.append(LandDressing.mesh_from_scene(MODEL % level))
+	var mesh := ArrayMesh.new()
+	LodMesh.join(mesh, levels, LODS)
+	stone._add_look(mesh, LandDressing.stone_material(LOOK))
+	var ink := ShaderMaterial.new()
+	ink.shader = load(LandDressing.OUTLINE_SHADER)
+	for key: String in LINE:
+		ink.set_shader_parameter(key, LINE[key])
+	var hull := stone._add_look(LandDressing.smoothed(levels[1]), ink)
+	hull.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hull.visibility_range_end = LODS[1]
 	var shape := CylinderShape3D.new()
 	shape.radius = RADIUS
 	shape.height = HEIGHT
@@ -32,3 +41,12 @@ static func create(at: Vector3) -> LandingStone:
 	collider.position.y = HEIGHT * 0.5
 	stone.add_child(collider)
 	return stone
+
+
+func _add_look(mesh: Mesh, paint: Material) -> MeshInstance3D:
+	var look := MeshInstance3D.new()
+	look.mesh = mesh
+	look.material_override = paint
+	look.rotation_degrees = TURN
+	add_child(look)
+	return look

@@ -500,7 +500,7 @@ func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: flo
 		return
 	var hull := MultiMesh.new()
 	hull.transform_format = MultiMesh.TRANSFORM_3D
-	hull.mesh = _smoothed(multi.mesh)
+	hull.mesh = smoothed(multi.mesh)
 	hull.instance_count = multi.instance_count
 	for i in multi.instance_count:
 		hull.set_instance_transform(i, multi.get_instance_transform(i))
@@ -522,7 +522,7 @@ func _add_outline(source: MultiMeshInstance3D, multi: MultiMesh, visible_to: flo
 
 ## Copy of a mesh whose normals are averaged over the vertices that share a position, so the
 ## inverted hull does not open at hard edges.
-func _smoothed(mesh: Mesh) -> Mesh:
+static func smoothed(mesh: Mesh) -> Mesh:
 	var arrays := mesh.surface_get_arrays(0)
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var normals: Dictionary[Vector3i, Vector3] = {}
