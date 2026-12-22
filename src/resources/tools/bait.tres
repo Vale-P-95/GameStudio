@@ -8,6 +8,7 @@ script = ExtResource("1_tool")
 id = &"bait"
 display_name = "Bait"
 hand_model = ExtResource("2_model")
+consumable_id = &"lure"
 kind = 0
 charges_per_rest = 3
 gesture_time = 1.0

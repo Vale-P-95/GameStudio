@@ -8,6 +8,7 @@
 
 [node name="StillmereWorld" type="Node3D"]
 script = ExtResource("1_world")
+gathering_path = "res://src/levels/stillmere/data/stillmere_gathering.json"
 
 [node name="LandAudio" parent="." instance=ExtResource("2_audio")]
 

@@ -71,7 +71,7 @@ def old_wall(mb, R, spans, z0, z1, th, L, broken=None, row=(.26, .60), d=.13, in
                     while x < b-.02:
                         w = R.choice((.34, .46, .58, .70, .82, .98, 1.22))*R.uniform(.88, 1.14)*L3(1, 1.15, 1.8); w = b-x if b-x-w < .28 else w; end = x+w >= b-.02; sr = 0 if end else R.uniform(-.055, .055); y1 = x+w; near = broken(X(a), z) and abs(x-a) < 1.0 or broken(X(b), z) and abs(b-y1) < 1.0
                         A, B, E, D_ = (x+sl, lo(x)), (y1+sr, lo(y1)), (y1-sr, hi(y1)), (x-sl, hi(x)); r_ = R.random()
-                        if r_ < (.06 if near else .010) and 0 < kk and w < .75 and z < z1-2: quad(mb, [(x+.02, -.012, z+.02), (y1-.02, -.012, z+.02), (y1-.02, -.012, z+h-.02), (x+.02, -.012, z+h-.02)], PLASTER, (.17, .14, .11))                             # pietra caduta: resta il buco scuro
+                        if r_ < (.06 if near else .010) and 0 < kk and w < .75 and z < z1-2: quad(mb, [(x+.02, -.012, z+.02), (y1-.02, -.012, z+.02), (y1-.02, -.012, z+h-.02), (x+.02, -.012, z+h-.02)], PLASTER, (.075, .06, .05))                             # pietra caduta: resta il buco scuro
                         elif r_ < .20 and h > .36 and C.lod == 0: t = R.uniform(.34, .66); m1, m2 = (lerp(A[0], D_[0], t), lerp(A[1], D_[1], t)), (lerp(B[0], E[0], t), lerp(B[1], E[1], t)+R.uniform(-.03, .03)); block(mb, R, (A, B, m2, m1), d, 0, fr); block(mb, R, (m1, m2, E, D_), d, 0, fr)
                         elif r_ < .30 and w > .62 and C.lod == 0:                                     # concio con zeppa
                             t = R.uniform(.62, .80); u_ = R.uniform(.4, .6); n1, n2 = (lerp(A[0], B[0], t), lerp(A[1], B[1], t)), (lerp(D_[0], E[0], t), lerp(D_[1], E[1], t)); v1, v2 = (lerp(n1[0], n2[0], u_), lerp(n1[1], n2[1], u_)), (lerp(B[0], E[0], u_), lerp(B[1], E[1], u_)); block(mb, R, (A, n1, n2, D_), d); block(mb, R, (n1, B, v2, v1), d*.9); block(mb, R, (v1, v2, E, n2), d*.9)
@@ -107,8 +107,8 @@ def castle_keep(R):
     finally: stone = old
 def castle_keep_(R):
     """Mastio 12 x 12 m, alto 22 al coronamento e 27 in cima alla torretta: spigolo anteriore destro crollato, tre solai sfondati, botola per il sotterraneo."""
-    mb = MB(); A, H, t = 6., 22., 1.5; g, lt = '#BDAE97', '#D6C7A9'; FL = (5.6, 10.8, 16.0)
-    PR = {1: ((-1, .2), (1.2, .5), (2.4, 1.7), (4.2, 2.6), (5.4, 4.3), (7.6, 4.7), (8.8, 6.0), (11.5, 6.3), (12.9, 7.5), (16.4, 7.8), (17.6, 9.0), (20., 9.2), (22.3, 9.9)), 2: ((-1, .3), (1.6, .9), (3.4, 1.4), (4.6, 3.1), (7.2, 3.6), (8.4, 5.1), (10.6, 5.4), (12.2, 6.9), (15.2, 7.1), (16.8, 8.3), (19.4, 8.5), (22.3, 9.3))}
+    mb = MB(); A, H, t = 6., 22., 1.5; g, lt = '#DCC497', '#EFDDB4'; FL = (5.6, 10.8, 16.0)
+    PR = {1: ((-1, .3), (1.0, .9), (2.0, 2.6), (3.6, 4.7), (5.0, 5.9), (6.6, 7.1), (8.8, 7.7), (11.5, 8.0), (12.9, 8.5), (16.4, 8.7), (17.6, 9.5), (20., 9.6), (22.3, 10.1)), 2: ((-1, .3), (1.6, .9), (3.4, 1.4), (4.6, 3.1), (7.2, 3.6), (8.4, 5.1), (10.6, 5.4), (12.2, 6.9), (15.2, 7.1), (16.8, 8.3), (19.4, 8.5), (22.3, 9.3))}
     def cut(b, s_):                                                                               # quanto manca dallo spigolo: grandi morsi, poi denti irregolari
         P_ = PR[s_]; c = next((lerp(p[1], q[1], (b-p[0])/(q[0]-p[0])) for p, q in zip(P_, P_[1:]) if p[0] <= b <= q[0]), P_[-1][1]); return c+(.75*n3((s_*5.1, b*1.05, 0), 1., s_)+.50*n3((s_, b*3.3, s_*2), 1.))*(1 if b > 1.5 else .4)
     merl = lambda S, b, w, s_: S if b < H-1.25 else [q for a, d in S for i in range(6) for q in [(max(a, .1+2.02*i+.25*n3((i, s_, 0), 1.)), min(d, 1.35+2.02*i))] if q[1]-q[0] > .5 and (i*3+int(s_)) % 7 != 2 and b < H-.55-.7*max(0, n3((i*1.7, s_*3, 0), 1.))+.3]
@@ -236,7 +236,7 @@ def castle_keep_(R):
                 with tint(mb, c): sheet(mb, (lambda u, v, f=f, fl=fl: f(u, v)+Vector((0, .012 if fl else 0, 0))), L3(10, 6, 3), L3(12, 7, 3), PLASTER, lambda u, v: .95-.35*v+.10*math.sin(u*9), flip=not fl)
                 with tint(mb, '#E2B65F'): sheet(mb, (lambda u, v, f=f, fl=fl: f(u, .06+.05*v)+Vector((0, .02 if fl else -.012, 0))), L3(10, 6, 3), 1, PLASTER, .9, flip=not fl)
     tufts(mb, R, [(R.uniform(-6.5, 1), R.uniform(-7.2, -6.5)) for _ in range(16)]+[(R.uniform(2, 9), R.uniform(-9, -6)) for _ in range(20)])
-    W = [((-A-.35, -A-.35, -.6), (-A+4.4-1.25, -A+t, H-1.3)), ((-A+4.4+1.25, -A-.35, -.6), (2.6, -A+t, 6.5)), ((-A+4.4+1.25, -A, 6.5), (.2, -A+t, 13.)), ((-A+4.4-1.25, -A, 4.0), (-A+4.4+1.25, -A+t, H-3)), ((-A-.35, -A+t, -.6), (-A+t, A+.35, H-1.3)), ((-A+t, A-t, -.6), (A+.35, A+.35, H-1.3)), ((A-t, -1.6, -.6), (A+.35, A-t, 6.5)), ((A-t, 1.2, 6.5), (A+.35, A-t, 13.)), ((A-t, 3.4, 13.), (A+.35, A-t, H-1.3)), ((tx-r, ty-r, -.6), (tx+r, ty+r, HT+1.5))]
+    W = [((-A-.35, -A-.35, -.6), (-A+4.4-1.25, -A+t, H-1.3)), ((-A+4.4+1.25, -A-.35, -.6), (3.3, -A+t, 1.9)), ((-A+4.4+1.25, -A, 1.9), (1.6, -A+t, 3.5)), ((-A+4.4+1.25, -A, 3.5), (.1, -A+t, 5.4)), ((-A+4.4-1.25, -A, 4.0), (-A+4.4+1.25, -A+t, 7.0)), ((-A+4.4-1.25, -A, 7.0), (-A+4.4-.45, -A+t, H-3)), ((-A-.35, -A+t, -.6), (-A+t, A+.35, H-1.3)), ((-A+t, A-t, -.6), (A+.35, A+.35, H-1.3)), ((A-t, -1.6, -.6), (A+.35, A-t, 6.5)), ((A-t, 1.2, 6.5), (A+.35, A-t, 13.)), ((A-t, 3.4, 13.), (A+.35, A-t, H-1.3)), ((tx-r, ty-r, -.6), (tx+r, ty+r, HT+1.5))]
     W += [((lo, b_, z-.1), (hi, hi, z+.26)) for z, b_ in zip(FL, (-.6, .9, 2.3))]
     W += [((sx0-run*n, hi-1.44, -.2), (sx0, hi, 0), rise*n, 0., 'x'), ((lo, -1.2-1.3, -.3), (lo+1.85, .1, 1.)), ((1.9, -7.4, -.4), (6.6, -2.2, 1.3)), ((5.2, -8.2, -.4), (7.6, -6.4, 1.3)), ((6.6, -5.8, -.4), (8.4, -3.4, 1.2))]
     return mb, W
