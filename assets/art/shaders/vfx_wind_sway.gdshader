@@ -14,6 +14,9 @@ uniform vec3 tip_color : source_color = vec3(0.62, 0.72, 0.38);
 uniform float pigment_variation : hint_range(0.0, 0.5) = 0.1;
 uniform float pigment_scale : hint_range(0.1, 8.0) = 1.6;
 
+// How much the instance colour (MultiMesh) tints the plant: 0 ignores it.
+uniform float instance_tint : hint_range(0.0, 1.0) = 0.0;
+
 group_uniforms wind;
 // Horizontal direction the wind blows toward (world XZ, normalised in the shader).
 uniform vec2 wind_direction = vec2(1.0, 0.35);
@@ -50,6 +53,7 @@ uniform float band_softness : hint_range(0.001, 0.3) = 0.08;
 
 varying float v_weight;
 varying vec3 v_world;
+varying vec3 v_tint;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -81,6 +85,7 @@ void vertex() {
 	}
 	w = pow(w, stiffness);
 	v_weight = w;
+	v_tint = mix(vec3(1.0), COLOR.rgb, instance_tint);
 
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 origin = MODEL_MATRIX[3].xyz;
@@ -106,7 +111,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 col = mix(base_color, tip_color, v_weight);
+	vec3 col = mix(base_color, tip_color, v_weight) * v_tint;
 	float pig = noise3(v_world * pigment_scale) - 0.5;
 	col *= 1.0 + pig * pigment_variation * 2.0;
 	ALBEDO = clamp(col, 0.0, 1.0);

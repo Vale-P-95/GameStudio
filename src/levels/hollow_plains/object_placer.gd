@@ -154,7 +154,8 @@ func _mesh_of(kind: String) -> Mesh:
 		box.size = _vector(info["size"])
 		mesh = box
 	if info.has("tint"):
-		mesh = LandDressing.tinted(mesh, Color(info["tint"]))
+		var tint := Color(info["tint"]) * float(info.get("brighten", 1.0))
+		mesh = LandDressing.tinted(mesh, tint)
 	_meshes[kind] = mesh
 	return mesh
 
