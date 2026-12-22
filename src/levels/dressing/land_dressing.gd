@@ -127,10 +127,11 @@ func _scatter(rule: Dictionary) -> void:
 		multi.set_instance_transform(i, transforms[i])
 		multi.set_instance_color(i, colors[i])
 	instance.multimesh = multi
-	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	instance.material_override = material
+	if not rule.get("textured", false):
+		var material := StandardMaterial3D.new()
+		material.vertex_color_use_as_albedo = true
+		material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		instance.material_override = material
 	instance.visibility_range_end = float(rule.get("visible_to", 300.0))
 	instance.cast_shadow = (
 		GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -187,7 +188,8 @@ func _smoothed(mesh: Mesh) -> Mesh:
 
 ## First mesh found in a glb/scene (the modelled props of tools/blender/make_props.py), or
 ## null when `path` is empty or cannot be loaded. Its vertex colours are kept: the instance
-## colour of the rule multiplies them, so rules with a mesh use near-white tints.
+## colour of the rule multiplies them, so rules with a mesh use near-white tints. A rule with
+## `"textured": true` keeps the glb's own material (baked texture) instead.
 func _mesh_from_scene(path: String) -> Mesh:
 	if path == "" or not ResourceLoader.exists(path):
 		return null

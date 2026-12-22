@@ -148,13 +148,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** La jorōgumo è un ragno che prende l’aspetto di una donna bellissima. Il suo nome significa “donna-ragno”. Usa la bellezza per attirare le prede nella sua tela.
 
-**Aspetto.** La forma vera è quella di un grande ragno. La forma ingannevole è quella di una giovane donna molto bella. Tesse fili sottili e resistenti, quasi invisibili. Può comandare piccoli ragni che sputano fuoco.
+**Aspetto.** La forma vera è quella di un grande ragno nero e giallo. Tiene l'addome dritto dietro la testa, e sull'addome porta scolpito un volto di donna pallido, a occhi chiusi, incorniciato da capelli neri. L'addome è alto quanto una persona: da lontano, nella nebbia della cascata, si vede solo una donna che dorme in piedi. Le otto zampe si notano quando è tardi. La forma ingannevole è quella di una giovane donna molto bella. Tesse fili sottili e resistenti, quasi invisibili. Può comandare piccoli ragni che sputano fuoco.
 
 **Comportamento.** Attira gli uomini con l’inganno e li avvolge nella tela. Nella sua tana restano ossa e resti umani. Teme chi la riconosce e chi la colpisce con una lama. Non tutte sono crudeli: alcune proteggono le acque e le persone vicine.
 
 **Ambientazione.** Vive presso cascate, pozze profonde e fiumi tra i boschi. Si nasconde anche nelle soffitte delle case isolate.
 
 **Storia.** Un giovane guerriero incontra di notte una donna misteriosa e la colpisce con la spada. Il giorno dopo trova in soffitta un ragno morto tra resti umani. Presso una cascata, la padrona delle acque getta i suoi fili sui passanti per trascinarli giù. Un boscaiolo lega i fili a un ceppo, e il ceppo viene strappato via al posto suo. In un’altra pozza la donna-ragno è invece venerata come protettrice dalle inondazioni.
+
+**Immagini.**
+
+![Jorōgumo, tavola multivista Higgsfield](../../assets/art/concept/creatures/jorogumo/jorogumo_tavola_multivista.jpg)
+
+![Jorōgumo, modello 3D (vista 3/4)](../../assets/art/concept/creatures/jorogumo/jorogumo_modello_3d_34.jpg)
+
+![Jorōgumo, modello 3D (primo piano)](../../assets/art/concept/creatures/jorogumo/jorogumo_modello_3d_volto.jpg)
 
 ### Kappa
 
@@ -1204,13 +1212,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il taotie è uno dei Quattro Flagelli del mondo. Incarna l’ingordigia. Il suo volto a maschera decora gli antichi vasi rituali.
 
-**Aspetto.** Nelle immagini più antiche è una maschera animale vista di fronte. Il volto è simmetrico, con grandi occhi sporgenti e di solito senza mascella inferiore. Ha la testa ma non il corpo. In altri racconti è quasi umano, coperto di pelo e con un cappuccio da maiale.
+**Aspetto.** Nelle immagini più antiche è una maschera animale vista di fronte. Il volto è simmetrico, con grandi occhi sporgenti e di solito senza mascella inferiore. Ha la testa ma non il corpo. È di bronzo antico, verde nelle pieghe, con due corna da ariete e sopracciglia a spirale. Una fessura dritta divide il volto in due metà uguali, come due bestie che si toccano muso contro muso: quando la fame diventa furia, il volto si apre lì, come una porta. Non avendo stomaco, porta sulla nuca tutto ciò che ha divorato, mezzo fuso nel metallo: calderoni, ciotole, sacchi di riso, monete, la ruota di un carro. In altri racconti è quasi umano, coperto di pelo e con un cappuccio da maiale.
 
 **Comportamento.** È avido di cibo e di ricchezze. Quando mangia le persone le ferisce invece di inghiottirle. È feroce come un lupo con i vecchi e i deboli. Però teme i gruppi numerosi.
 
 **Ambientazione.** Vive nelle terre desolate ai confini del mondo. Torna a farsi vedere dove si accumulano cibo e ricchezze.
 
 **Storia.** In origine il taotie era il figlio ingordo di un’antica famiglia. Divorava cibo e ricchezze senza mai saziarsi. Un sovrano saggio lo esiliò ai confini del mondo, insieme agli altri tre Flagelli. Lì perse la forma umana e divenne una bestia. Più tardi si disse che fosse uno dei figli del drago, amante del cibo e delle bevande.
+
+**Immagini.**
+
+![Taotie, tavola multivista Higgsfield](../../assets/art/concept/creatures/taotie/taotie_tavola_multivista.jpg)
+
+![Taotie, modello 3D (vista 3/4)](../../assets/art/concept/creatures/taotie/taotie_modello_3d_34.jpg)
+
+![Taotie, modello 3D (primo piano)](../../assets/art/concept/creatures/taotie/taotie_modello_3d_volto.jpg)
 
 ### Tepegöz
 

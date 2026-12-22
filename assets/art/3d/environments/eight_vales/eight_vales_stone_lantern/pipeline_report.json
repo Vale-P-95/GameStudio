@@ -1,0 +1,362 @@
+{
+ "id": "eight_vales_stone_lantern",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 8.3,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 35567,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 1.606,
+    "height_total_m": 1.5,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.592,
+     0.578,
+     0.934
+    ],
+    "seconds": 7.7
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.3,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 8000,
+    "opposite_face_edges": 355,
+    "edges": 12000,
+    "seconds": 6.6
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "eight_vales_stone_lantern": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/pozzo/out6/eight_vales_stone_lantern/_work/eight_vales_stone_lantern_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 375.8,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.04008,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Eight_Vales_Stone_Lantern_N.png",
+     "basecolor": "//../textures/T_Eight_Vales_Stone_Lantern_BC.png",
+     "roughness": "//../textures/T_Eight_Vales_Stone_Lantern_R.png",
+     "ao": "//../textures/T_Eight_Vales_Stone_Lantern_AO.png"
+    },
+    "saved": "/tmp/pozzo/out6/eight_vales_stone_lantern/_work/eight_vales_stone_lantern_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 1.6,
+   "result": {
+    "ok": true,
+    "material": "M_Eight_Vales_Stone_Lantern",
+    "maps": {
+     "basecolor": "T_Eight_Vales_Stone_Lantern_BC.png",
+     "roughness": "T_Eight_Vales_Stone_Lantern_R.png",
+     "ao": "T_Eight_Vales_Stone_Lantern_AO.png",
+     "normal": "T_Eight_Vales_Stone_Lantern_N.png"
+    },
+    "assigned": [
+     "eight_vales_stone_lantern"
+    ],
+    "saved": "/tmp/pozzo/out6/eight_vales_stone_lantern/_work/eight_vales_stone_lantern_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.4,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Eight_Vales_Stone_Lantern"
+    ],
+    "images": [
+     "//textures/T_Eight_Vales_Stone_Lantern_AO.png",
+     "//textures/T_Eight_Vales_Stone_Lantern_BC.png",
+     "//textures/T_Eight_Vales_Stone_Lantern_N.png",
+     "//textures/T_Eight_Vales_Stone_Lantern_R.png"
+    ],
+    "tris": 8000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.0001,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "eight_vales_stone_lantern": {
+      "verts": 3976,
+      "faces": 8000,
+      "tris": 8000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.03,
+      "uv_coverage_pct": 45.9
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 1.3,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "eight_vales_stone_lantern": {
+      "LOD0": 8000,
+      "LOD1": 2400,
+      "LOD2": 800
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/pozzo/out6/eight_vales_stone_lantern/eight_vales_stone_lantern.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 6.5,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out6/eight_vales_stone_lantern/eight_vales_stone_lantern.glb",
+      "ok": true,
+      "kb": 31682.1,
+      "objects": [
+       "eight_vales_stone_lantern"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 8000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.6,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/pozzo/out6/eight_vales_stone_lantern/eight_vales_stone_lantern.glb",
+    "bytes": 32442500,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 8000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.9507802,
+      0.9298154,
+      1.4993434
+     ],
+     "center_m": [
+      -8.447468280792236e-05,
+      -0.00018364191055297852,
+      0.7497664876718773
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 8000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.9507802,
+      0.9298154,
+      1.4993434
+     ],
+     "center_m": [
+      -8.447468280792236e-05,
+      -0.00018364191055297852,
+      0.7497664876718773
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 4.4,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out6/eight_vales_stone_lantern/eight_vales_stone_lantern_LOD1.glb",
+      "ok": true,
+      "kb": 31436.1,
+      "objects": [
+       "eight_vales_stone_lantern_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 2400,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out6/eight_vales_stone_lantern/eight_vales_stone_lantern_LOD2.glb",
+      "ok": true,
+      "kb": 31348.3,
+      "objects": [
+       "eight_vales_stone_lantern_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 800,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 147.4,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/pozzo/out6/eight_vales_stone_lantern/review/eight_vales_stone_lantern_clay_34.png",
+     "/tmp/pozzo/out6/eight_vales_stone_lantern/review/eight_vales_stone_lantern_color_34.png",
+     "/tmp/pozzo/out6/eight_vales_stone_lantern/review/eight_vales_stone_lantern_clay_laterale.png",
+     "/tmp/pozzo/out6/eight_vales_stone_lantern/review/eight_vales_stone_lantern_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 8000,
+ "dimensions_m": [
+  0.9507802,
+  0.9298154,
+  1.4993434
+ ],
+ "seconds": 561.5
+}

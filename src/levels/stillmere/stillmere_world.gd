@@ -210,6 +210,7 @@ func _physics_process(_delta: float) -> void:
 	)
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
+	player.set("water_surface_y", layout.water_level() if depth > 0.0 else NAN)
 
 
 ## Terrain height at a world position, from Terrain3D.

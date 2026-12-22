@@ -1,0 +1,18 @@
+# Pino nero giapponese delle Eight Vales, base Hunyuan 3.1 da 4 viste (GLB grezzo fuori dal repo)
+id = "eight_vales_pine"
+name = "Eight_Vales_Pine"
+glb = "eight_vales_pine.glb"
+height_m = 9.0
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 24000
+protect_top_frac = 0.0
+protect_density = 1.0
+protect_boxes = []
+bake_res = 4096
+head_density = 1.0
+head_frac = 0.1
+lod_ratios = [0.3, 0.1]
+bake_samples = 8
+touchups = []

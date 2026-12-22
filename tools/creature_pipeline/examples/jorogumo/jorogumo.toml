@@ -1,0 +1,18 @@
+# Jorōgumo: base Hunyuan 3.1 Pro da 3 viste (500k, PBR). La fascia alta è l'addome con il volto di donna: UV più dense lì.
+id = "jorogumo"
+name = "Jorogumo"
+glb = "jorogumo.glb"
+height_m = 1.75
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.005
+target_tris = 100000
+bake_res = 4096
+uv_tool = "xatlas"  # poche isole grandi: circa il doppio dei texel utili dello smart project
+head_density = 2.5
+head_frac = 0.5
+head_axis = "z"
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+bake_extrusion = 0.003  # metri
+touchups = []

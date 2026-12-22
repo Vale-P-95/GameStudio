@@ -49,7 +49,8 @@ TOOL = {
 # 4096 con la testa a 3,5 volte i texel del corpo, AO cotta dalla high, LOD1 al 50% e LOD2 al 20%
 DEFAULTS = {"height_mode": "withers", "facing": "auto", "target_tris": 90000, "bake_res": 4096,
             "bake_samples": 8, "bake_extrusion": None, "min_part_ratio": 0.002, "touchups": [], "review_width": 1200,
-            "head_density": 3.5, "head_frac": 0.2, "head_axis": "z", "lod_ratios": [0.5, 0.2]}
+            "head_density": 3.5, "head_frac": 0.2, "head_axis": "z", "lod_ratios": [0.5, 0.2],
+            "uv_tool": "smart"}                               # "xatlas": poche isole grandi (blender/uv_xatlas.py)
 GPU = threading.Lock()
 PRINT = threading.Lock()
 
@@ -143,7 +144,11 @@ class Creature:
                     raise RuntimeError(f"il ritocco {script.name} non ha salvato {nxt}")
                 high = nxt
             self.ours("3_decimate", "decimate.py", high)
-            if c["head_density"] > 1:                     # piu' texel sulla testa (blender/face_uv.py)
+            if c["uv_tool"] == "xatlas":
+                self._run("4_uv", [self.exe, "-b", w / f"{ID}_low.blend", "--python-exit-code", "1", "--python",
+                                   HERE / "blender" / "uv_xatlas.py", "--", ID, "--head-frac", c["head_frac"], "--head-axis",
+                                   c["head_axis"], "--density", c["head_density"], "--res", c["bake_res"], "--save", w / f"{ID}_uv.blend"])
+            elif c["head_density"] > 1:                   # piu' texel sulla testa (blender/face_uv.py)
                 self._run("4_uv", [self.exe, "-b", w / f"{ID}_low.blend", "--python-exit-code", "1", "--python",
                                    HERE / "blender" / "face_uv.py", "--", ID, "--head-frac", c["head_frac"], "--head-axis",
                                    c["head_axis"], "--density", c["head_density"], "--res", c["bake_res"], "--save", w / f"{ID}_uv.blend"])
