@@ -13,6 +13,15 @@ func _generate_name() -> String:
 	return "Roar %.1fs" % duration
 
 
+func _enter() -> void:
+	if _roared:
+		return
+	var creature := agent as Creature
+	if creature.roar_duration > 0.0:
+		duration = creature.roar_duration
+	creature.roar_started.emit(duration)
+
+
 func _tick(delta: float) -> Status:
 	if _roared:
 		return SUCCESS

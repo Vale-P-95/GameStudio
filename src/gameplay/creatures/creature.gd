@@ -9,6 +9,8 @@ extends CharacterBody3D
 
 signal attack_started(attack: AttackData)
 signal phase_changed(phase: int)
+## The aggro bellow begins; it lasts `duration` seconds.
+signal roar_started(duration: float)
 ## The aggro bellow, once per encounter.
 signal roared
 ## The formula was spoken and the creature went back onto its page.
@@ -57,6 +59,8 @@ const CRACKED_EASE := 0.6
 ## Page line written when Wren hears the aggro roar.
 @export var roar_line: StringName
 @export var hearing_range: float = 30.0
+## Seconds the aggro roar lasts; 0 keeps the roar task's own value.
+@export var roar_duration: float = 0.0
 
 ## True when a CreatureAnimator plays skeletal clips: the placeholder tilt
 ## and sink for stun and yield are then skipped.
@@ -65,6 +69,8 @@ var phase := 1
 var home := Vector3.ZERO
 var current_attack: AttackData
 var cooldowns: Dictionary[StringName, float] = {}
+## Seconds added to the running attack's tell (slower first parry).
+var extra_windup := 0.0
 ## Set by the CreatureAnimator when the rig has its own exhausted loops.
 var has_tired_clips := false
 
@@ -73,7 +79,6 @@ var _attack_time := -1.0
 var _hit_active := false
 var _speed_scale := 1.0
 var _clue_timer := 0.0
-var _extra_windup := 0.0
 var _cracked_time := 0.0
 var _flinch: Tween
 var _clench_tween: Tween
@@ -189,9 +194,9 @@ func start_attack(attack: AttackData) -> bool:
 		return false
 	current_attack = attack
 	_attack_time = 0.0
-	_extra_windup = 0.0
+	extra_windup = 0.0
 	if attack.parryable and not GameSession.onboarding.first_parry_done:
-		_extra_windup = first_parry_extra_windup
+		extra_windup = first_parry_extra_windup
 	_hit_active = false
 	var box := hitbox_shape.shape as BoxShape3D
 	if box != null:
@@ -214,7 +219,7 @@ func is_low_sweep_telegraphed() -> bool:
 		is_attacking()
 		and current_attack.jumpable
 		and not _hit_active
-		and (_attack_time < _extra_windup + current_attack.windup)
+		and (_attack_time < extra_windup + current_attack.windup)
 	)
 
 
@@ -276,11 +281,11 @@ func _step_attack(delta: float) -> void:
 	var a := current_attack
 	_attack_time += delta
 	var foe := target()
-	if _attack_time < _extra_windup:
+	if _attack_time < extra_windup:
 		# The slower first tell: hold the pose a little longer.
 		stop()
 		return
-	var t := _attack_time - _extra_windup
+	var t := _attack_time - extra_windup
 	if t < a.windup:
 		stop()
 		if foe != null and t < a.windup * a.aim_cutoff:

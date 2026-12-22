@@ -1,0 +1,22 @@
+# Testa di Yamata no Orochi, una sola base montata sugli otto colli (orochi/scripts/01_teste_nuove.py).
+# Base Hunyuan 3.1 Pro da 4 viste, 500k facce, PBR (job 374ed6d0, 22/12); GLB grezzo fuori dal repo, URL in AI_ASSET_LOG.md.
+id = "orochi_testa"
+name = "OrochiTesta"
+glb = "orochi_testa.glb"
+height_m = 1.0
+height_mode = "total"
+facing = "-Y"
+min_part_ratio = 0.002
+target_tris = 16000
+protect_top_frac = 0.0
+protect_boxes = [ [0.0, 0.0, 0.0, 1.0, 0.45, 1.0] ]   # muso, occhi, zanne
+protect_density = 1.8
+bake_res = 4096
+head_axis = "y"
+head_density = 1.6
+head_frac = 0.45
+lod_ratios = [0.5, 0.2]
+bake_samples = 8
+bake_extrusion = 0.006
+uv_tool = "xatlas"
+touchups = []
