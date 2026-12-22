@@ -279,6 +279,7 @@ func _add_fire(entry: Dictionary) -> void:
 	fire.position = _vector(entry["pos"])
 	add_child(fire)
 	_hearths.append(fire)
+	LandSpot.add_fire(self, fire.position, _hearths.size() - 1)
 
 
 func _hearth_near(spot: Vector3) -> HearthFire:
