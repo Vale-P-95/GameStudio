@@ -189,7 +189,7 @@ func _build_level_content() -> void:
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
 	# Before the dressing: no alder takes root in a stair or in a house.
-	layout.data["trodden"] = StillmereLevels.footprints(levels_path)
+	layout.data["trodden"] = (StillmereLevels.footprints(levels_path) + HodagTraces.footprints())
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()

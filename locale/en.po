@@ -1073,11 +1073,14 @@ msgstr "{key}: change the sling ammunition"
 msgid "HINT.PASSAGE"
 msgstr "{key}: use the Passage you learned"
 
-msgid "UI.MENU.SUBTITLE"
-msgstr "Choose a land"
+msgid "UI.MENU.TEST_LANDS"
+msgstr "Test lands"
 
-msgid "UI.MENU.STILLMERE"
-msgstr "Stillmere, the marsh"
+msgid "UI.MENU.CONTINUE"
+msgstr "Continue"
+
+msgid "UI.MENU.NEW_GAME"
+msgstr "New game"
 
 msgid "UI.MENU.CEDAR"
 msgstr "Cedar Deep, the cedar forest"

@@ -29,6 +29,7 @@ var people: Dictionary[String, Villager] = {}
 var balloon: DialogueBalloon
 var _rest: Dictionary[String, StringName] = {}
 var _was_paused := false
+var _playing := ""
 
 
 func _ready() -> void:
@@ -86,7 +87,7 @@ func _on_line(character: String) -> void:
 
 
 ## Opens the conversation. Does nothing while one is running.
-func talk(resource: DialogueResource = null) -> void:
+func talk(resource: DialogueResource = null, start := "") -> void:
 	if is_instance_valid(balloon):
 		return
 	if resource == null:
@@ -98,7 +99,8 @@ func talk(resource: DialogueResource = null) -> void:
 	get_tree().paused = true
 	if station != null:
 		station.hide()
-	balloon = DialogueBalloon.open(self, resource, cue, [{"Slice": GameSession.story}])
+	_playing = start if start != "" else cue
+	balloon = DialogueBalloon.open(self, resource, _playing, [{"Slice": GameSession.story}])
 	balloon.line_shown.connect(_on_line)
 	balloon.process_mode = Node.PROCESS_MODE_ALWAYS
 	balloon.finished.connect(_on_finished)
@@ -109,4 +111,4 @@ func _on_finished() -> void:
 	_on_line("")
 	if station != null:
 		station.show()
-	talk_finished.emit(cue)
+	talk_finished.emit(_playing)
