@@ -20,7 +20,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | File | Tavola | L x P x H (m) | LOD0 / 1 / 2 | Porte |
 |---|---|---|---|---|
 | `shop_bakery` | 1 forno | 7,7 x 7,5 x 6,1 | 34.709 / 12.834 / 6.236 | 1 |
-| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 38.927 / 15.008 / 7.607 | - |
+| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 41.206 / 16.190 / 7.715 | - |
 | `shop_dyer` | 3 tintoria | 7,6 x 6,2 x 8,1 | 43.737 / 10.500 / 4.981 | 1 |
 | `shop_potter` | 4 vasaio | 8,5 x 7,5 x 5,1 | 47.352 / 15.888 / 5.952 | 3 |
 | `shop_herbalist` | 5 erborista | 7,2 x 6,5 x 6,0 | 70.182 / 14.145 / 6.158 | 1 |
@@ -32,7 +32,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `house_tower` | 11 casa torre | 6,5 x 5,5 x 10,5 | 57.910 / 20.036 / 10.261 | 2 |
 | `house_aframe` | 12 casa a capanna | 6,8 x 6,8 x 8,2 | 24.666 / 7.240 / 3.211 | 1 |
 | `house_courtyard` | 13 casa a corte | 8,7 x 8,6 x 5,0 | 54.682 / 11.550 / 4.469 | 1 |
-| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 48.392 / 18.491 / 9.064 | 1 |
+| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 51.694 / 20.885 / 10.162 | 1 |
 | `house_stepped` | 15 casa a gradoni | 7,8 x 6,8 x 7,5 | 32.652 / 9.102 / 3.875 | 3 |
 | `house_wavy` | 16 casa dal tetto a onda | 10,1 x 7,4 x 4,7 | 48.286 / 12.187 / 5.945 | 1 |
 | `windmill_stone` | 17 mulino di pietra | 6,2 x 6,2 x 8,7 | 26.664 / 9.569 / 4.851 | 2 |
@@ -274,3 +274,16 @@ In `../../eight_vales/`, script `vales.py`, concept `06-eight-vales-borgo.jpg`. 
 | `mountain_paving_a` | lastricato 4 x 4 m, sporge 6 cm, bordo sfrangiato; si ruota di 90 gradi per variare; senza collisione, vale quella del terreno | 4,3 x 4,5 x 0,3 | 3.423 / 1.300 / 200 | - |
 | `mountain_paving_b` | lo stesso, variante b | 4,4 x 4,4 x 0,3 | 3.333 / 1.670 / 240 | - |
 | `mountain_irises` | ciuffo di iris viola, senza collisione | 0,8 x 0,9 x 0,9 | 3.234 / 302 / 80 | - |
+
+## Piazza e cortile dei mestieri
+
+Script `square.py`, concept `hollow-plains-insieme-piazza-mercato` e `hollow-plains-insieme-cortile-mestieri`. Nella stessa revisione: `shop_smithy` ha un focolare con arco di conci, mucchio di carboni accesi, cappa e pareti annerite; le fiamme non ci sono più, fuoco e luce si mettono nel punto locale (-1,35, 1,15, -0,85) di Godot. `house_bridge` ha la volta in conci e un lampione al centro del passaggio: fiamma nel punto (0, 2,2, 0), sotto restano 2 m liberi.
+
+| Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 |
+|---|---|---|---|
+| `well_roofed` | pozzo tondo con tettoia di scandole, verricello, secchio appeso e due a terra | 3,1 x 3,0 x 3,2 | 11.609 / 4.684 / 1.887 |
+| `trough_stone` | vasca di pietra con acqua, cannella su palo, due secchi; pelo dell'acqua a 0,6 m | 2,8 x 2,2 x 1,1 | 3.089 / 1.214 / 594 |
+| `garden_wall_250` | muro di cinta intonacato con zoccolo e copertina, 3 m lungo X, alto 2,5 m, spesso 0,4 | 3,7 x 1,6 x 2,5 | 5.177 / 1.650 / 810 |
+| `garden_wall_250_b` | lo stesso, variante b con edera sul davanti | 3,5 x 1,5 x 2,5 | 9.388 / 1.966 / 921 |
+| `garden_wall_250_c` | lo stesso, variante c | 3,5 x 1,4 x 2,5 | 5.424 / 2.040 / 1.029 |
+| `garden_wall_pillar` | pilastro 0,7 x 0,7 m, alto 2,9, per angoli, testate e cancelli | 1,7 x 1,7 x 3,0 | 4.300 / 2.468 / 1.340 |
