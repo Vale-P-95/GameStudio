@@ -1159,3 +1159,79 @@ msgstr "Alta"
 
 msgid "UI.GRAPHICS.DONE"
 msgstr "Fatto"
+
+msgctxt "dialogue"
+msgid "Horns did that. See? Two gouges, same height, every stump."
+msgstr "Le corna, sono state. Vedi? Due solchi, alla stessa altezza, su ogni ceppo."
+
+msgctxt "dialogue"
+msgid "The page says only “Savage”. It does not say horns."
+msgstr "La pagina dice solo «Feroce». Di corna non parla."
+
+msgctxt "dialogue"
+msgid "Then your page is short."
+msgstr "Allora la tua pagina è corta."
+
+msgctxt "dialogue"
+msgid "Told you. Eggs and wet dog."
+msgstr "Te l’avevo detto. Uova e cane bagnato."
+
+msgctxt "dialogue"
+msgid "Noted. “A sickening smell goes before it.”"
+msgstr "Annotato. «Un odore nauseante lo precede.»"
+
+msgctxt "dialogue"
+msgid "It’s loud, but it never comes into the village. Why shout if you don’t come?"
+msgstr "Fa un gran rumore, ma nel villaggio non entra mai. Perché gridare, se poi non vieni?"
+
+msgctxt "dialogue"
+msgid "It hides near cut woods. It keeps away from the people who cut them."
+msgstr "Si nasconde vicino ai boschi tagliati. Sta lontano da chi li taglia."
+
+msgctxt "dialogue"
+msgid "So it’s scared of us?"
+msgstr "Allora ha paura di noi?"
+
+msgctxt "dialogue"
+msgid "The page does not say. I am only writing what I see."
+msgstr "La pagina non lo dice. Io scrivo solo quello che vedo."
+
+msgctxt "dialogue"
+msgid "The hodag is down. Its spines rise and fall. It is watching you."
+msgstr "L’hodag è a terra. Le spine si alzano e si abbassano. Ti guarda."
+
+msgctxt "dialogue"
+msgid "What is told takes shape. What is written stays."
+msgstr "Ciò che si racconta prende forma. Ciò che si scrive resta."
+
+msgctxt "dialogue"
+msgid "Hodag. Stay."
+msgstr "Hodag. Resta."
+
+msgctxt "dialogue"
+msgid "The beast comes apart into lines. The lines run up your arm and onto the page."
+msgstr "La bestia si scioglie in linee. Le linee ti salgono lungo il braccio e finiscono sulla pagina."
+
+msgctxt "dialogue"
+msgid "The page is warm. One passage on it glows and stays lit."
+msgstr "La pagina è tiepida. Un passaggio brilla e resta acceso."
+
+msgctxt "dialogue"
+msgid "It went in the book."
+msgstr "È andato nel libro."
+
+msgctxt "dialogue"
+msgid "It went back in the book. There is a difference."
+msgstr "È tornato nel libro. C’è differenza."
+
+msgctxt "dialogue"
+msgid "Is it dead?"
+msgstr "È morto?"
+
+msgctxt "dialogue"
+msgid "It is written."
+msgstr "È scritto."
+
+msgctxt "dialogue"
+msgid "That’s not what I asked."
+msgstr "Non ho chiesto questo."
