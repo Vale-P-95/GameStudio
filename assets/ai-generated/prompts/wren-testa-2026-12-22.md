@@ -1,0 +1,26 @@
+# Wren, testa unica dal concept H (22/12/2026)
+
+Richiesta di Valerio: "rifai il volto in modo che sia perfettamente uguale a quello del concept".
+Una sola testa per tutti i vestiti, anche futuri. Il collo è nudo per poterla montare su qualsiasi colletto.
+
+## Tavola multivista della testa
+
+`seedream_5_5`, 4K, 21:9, 2,5 crediti. Riferimenti: 1 = i quattro primi piani della testa ritagliati dal PNG originale
+del look H (media 523fe237-fbae-47e4-9884-83713351c6c7), 2 = look H intero (job 59d04766-2c6c-4f6c-8f31-572a5b8fc549).
+
+```text
+PURPOSE: exact orthographic reference plate for building one 3D game character head from four views; fidelity to the reference is more important than anything else. REFERENCES: image 1 shows four close-ups of the head of the SAME approved character (top left front, top right three-quarter, bottom left profile, bottom right back); image 2 shows the same character full body. Copy this exact face and this exact hair: same person, same proportions, same expression, same hair locks in the same places. Do not redesign, beautify, age or slim the face.
+LAYOUT: one single 21:9 image, four views of the same head and bare neck in one row, left to right: (1) strict front view, nose exactly on the centre line, both ears equally visible; (2) strict left-profile view at 90 degrees, nose pointing to the LEFT edge of the image, like the profile in image 1; (3) strict back view; (4) strict right-profile view at 90 degrees, nose pointing to the RIGHT edge of the image. All four heads exactly the same height and scale, eyes, nose tip, mouth and chin on the same horizontal lines in every view, head upright and level, no tilt, orthographic projection without perspective, generous empty space between the heads, nothing overlapping, nothing cropped.
+SUBJECT: Wren, androgynous young adult apprentice scribe about 20, stylized storybook proportions. FACE SHAPE: soft rounded oval, full smooth cheeks, widest at cheekbone level just below the eyes, short soft jaw and a small ROUNDED chin, never pointed, never long; the distance from eyes to chin is about 40 percent of the total head height including hair. EYES: large, round and open, height about 10 percent of the head height, warm dark brown iris #4A2A18 with a lighter amber lower half, round black pupil, one small white highlight at upper left, clean white sclera visible on both sides, soft thick upper lash line, thin upper eyelid crease, gaze straight ahead. EYEBROWS: two soft solid dark brown masses #3B2A20, thick at the inner end, gently arched, inner ends slightly raised for a kind and slightly worried look, clearly separated from the eyes and from the fringe. NOSE: small to medium, soft straight bridge, rounded slightly upturned tip, small nostrils, in profile it projects gently like in image 1. MOUTH: small, calm, closed, thin soft lips #B5705A, corners barely lifted in a faint smile. EARS: medium-large rounded ears, fully visible below the hair, simple inner fold, slightly redder than the face. SKIN: warm tan peach #D9A07C with soft hand-painted variation, warm blush #C9694F across the nose bridge, nose tip and cheeks with completely soft edges, fine small irregular freckles #A85F42 scattered lightly across the nose and upper cheeks only. NECK: slim bare neck in the same skin tone, visible on all sides down to the start of the shoulders, cut horizontally and cleanly at the collarbones, no scarf, no collar, no clothing.
+HAIR: short tousled dark brown hair #3A2618 with slightly lighter brown #5A3E2C painted strands, built from chunky sculpted locks with clear thickness and pointed tips; parting high above the character's left eye; the long fringe sweeps from the parting towards the character's right side in four or five thick pointed locks that end ABOVE the eyebrows; a second mass falls from the parting to the character's left temple and ends in front of the ear in one pointed sideburn; one curled lock lifts at the top front, one tall thin curved cowlick and one shorter one stand at the crown; the locks at both sides flick outwards; the back is full and round, layered in long overlapping locks that narrow into a V at the nape. Same locks in all four views, consistent with each other.
+FACE CLEAR: forehead below the fringe, both eyes, eyebrows, nose, cheeks and mouth completely free of hair in every view, no thin strands, no wisps, no loose hairs crossing the skin.
+MATERIALS AND STYLE: stylized 3D game character in a living storybook look, smooth soft hand-painted clay-like skin, matte hair with a soft satin sheen, simple rounded forms, crisp clean detail on eyes, brows, lips and freckles, very thin sepia outline on the outer silhouette only.
+LIGHTING: completely even flat neutral studio light from all sides, no cast shadows, no rim light, no warm or cool tint, no dark side of the face, so the image shows pure surface colour.
+BACKGROUND: plain flat neutral mid-grey #8C8C8C, no floor, no gradient.
+CONSTRAINTS: no text, no labels, no logos, no watermark, no existing franchise designs, original design, no hat, no jewellery, no scarf, no clothing, exactly four heads, no film grain, no paper texture, no vignette.
+```
+
+## Base 3D della sola testa
+
+`hunyuan3d_v3_1_image_to_3d`, quattro viste (fronte, sinistra, retro, destra), 500.000 facce, PBR, `generate_type` Normal,
+22 crediti.
