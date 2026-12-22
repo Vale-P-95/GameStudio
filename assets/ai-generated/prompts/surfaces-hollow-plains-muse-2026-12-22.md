@@ -145,3 +145,119 @@ Seamless tileable hand-painted material texture for a stylized 3D fantasy action
 ```text
 Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, the material fills the whole square edge to edge, flat even overcast lighting so colours read as pure albedo, no focal point. Must match the attached reference in palette and brushwork. 2 by 2 metres. Hand-split weathered wooden shingles in eight overlapping horizontal rows, 15 to 25 cm wide, irregular rounded lower edges, a few split or missing, patches of moss. Colours #8A7356, #A99478, #5A4632, #8E8C3E, #33261A. Painterly storybook look. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly.
 ```
+
+# Ondata 4: interni, mobili, castello e terreni
+
+14 dipinti `muse_image_2_0` (2k, 1:1; 3,5 crediti), riferimento il concept del villaggio svuotato salvo dove indicato. Resi ripetibili con `grade.py seam`.
+
+## hp_castle
+
+- Job: `efc9a641-6ef6-47a2-b150-4e17c3754031`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 4 x 4 m, riferimento: campione di pietra. Formal military ashlar, blocks 60 to 100 x 35 to 45 cm, strict courses with staggered joints, rock-faced with dressed margin, pale lime mortar, some darker replacement blocks, sepia contour. #9C948A #BDB4A4 #7A7268 #B59A74 #4E463E. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## hp_slate
+
+- Job: `0d0105c3-6238-41c8-8dbe-6434c68fd8a2`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 2 x 2 m. Hand-split slate tiles, rounded lower edges, nine overlapping rows, 18 to 25 cm, chipped and replaced tiles, lichen freckles. #6E7580 #8D939C #6F6674 #7E7064 #B5A84E #2F2C30. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## hp_wood_light
+
+- Job: `5bb998d5-73ff-42d1-b826-5bc50f317f91`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 1 x 1 m. Planed oiled ash and elm furniture boards, cathedral grain, small knots, worn pale patches, wooden pegs, smooth, no nails. #B88A55 #D0A874 #8A603A #5E3F26. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## hp_wood_dark
+
+- Job: `922e451f-3bf6-4444-a667-4addf616b391`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 1 x 1 m. Waxed walnut furniture boards, flowing grain, burls, soft painted highlights, dark pegs. #5A3A26 #7A5236 #3C2618 #94683F. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## hp_iron
+
+- Job: `98f7b8f6-2677-4ac2-b383-3a775bd5189c`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 0.5 x 0.5 m. Hand-forged pewter-grey iron plate with overlapping hammer marks, forge scale, rust in the pits. #7C7874 #A19C94 #56524F #94603C. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## hp_rug
+
+- Job: `a27039ba-275c-4623-b999-e2c1db42ce3e`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 1 x 1 m. Hand-loomed wool, horizontal stripes with original stepped diamonds, tally ticks and sun dots, a mended patch, not copied from a real culture. #9C4A34 #5E8288 #C9973E #E2D4B2 #5A4030. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## hp_painted
+
+- Job: `65bff0f2-93a7-4e7a-b7c6-69623d7daf4f`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 1 x 1 m. Six vertical boards in faded teal limewash paint, flaking, bare warm wood showing, small nail heads. #5E8288 #86A6A4 #9A7C5A #3E3026. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## hp_floor
+
+- Job: `e57894e6-01d9-4375-b6a1-c5d15a9535a8`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 3 x 3 m, from above. Wide worn floorboards 25 to 35 cm running vertically, staggered joints, pale walked paths, pegs, straw and dust in gaps. #8E6A45 #B08A5E #5C432C #C9A24E. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## terrain drygrass
+
+- Job: `aa732059-f69b-4d0b-a56b-8b8c6c88ea7c`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 5 x 5 m, from above. Patchy dry olive grass in brushed clumps, pale blades, tiny dry flowers, grey-brown earth and stones. #9A9454 #A8A878 #6E6C3C #C9BC8A #7E6450, no orange. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## terrain paving
+
+- Job: `e7a46477-fb45-40f0-90ab-60f9ff8503f5`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 5 x 5 m, from above. Irregular light flagstones 30 to 80 cm, sepia contour, wide joints with earth and olive grass, cracked and sunken stones. #CDBF9F #AFA28A #8A7E6A #8E8C48 #7E6450, no orange. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## terrain cobble
+
+- Job: `3e83bccc-c75b-40dc-87f9-4f3138a4b89b`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 5 x 5 m, from above. Cobbles 10 to 20 cm crossed by two vertical cart ruts worn smooth, dirt and straw in the middle and edges. #9C9080 #BDB29E #5E5044 #7E6048 #C9AE6A, no orange. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## terrain straw
+
+- Job: `f88754c2-67d0-47dc-bf98-6cc65ed4bf5c`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 5 x 5 m, from above, sostituisce il dipinto del 21 dicembre. Thick dry straw, long blades and seed heads in raised and trampled clumps, shaded gaps with soil and stones. #C9AE6A #E2D4A4 #A88A4A #6E5C3A #6E5644. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## terrain dirt
+
+- Job: `4651f26f-f5db-4fb8-b023-02bc23850679`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 5 x 5 m, from above, sostituisce il dipinto del 21 dicembre. Trampled road: crumbly clods, half-buried stones, dry cracks, damp hollows, prints, straw bits, cool brown. #7E6048 #A08A70 #54402F #A39886 #BFA670. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```
+
+## terrain gravel
+
+- Job: `ddc0b253-d837-441e-80f7-d4e2f8e0d167`
+
+```text
+Seamless tileable hand-painted material texture for a stylized 3D fantasy action RPG, one single square image, flat orthographic view, fills the whole square edge to edge, flat even lighting so colours read as pure albedo. Brushwork of the attached concept. 5 x 5 m, from above, sostituisce il dipinto del 21 dicembre. Pebbles 3 to 30 cm, large stones on top with painted contact shading, grit, weeds, limestone chips. #9E968A #C3BBA8 #6E675E #7E6E5A #9A9454. No text, no logos, no frame, no perspective, no cast shadows, edges continue seamlessly on all four sides.
+```

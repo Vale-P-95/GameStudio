@@ -5,7 +5,7 @@
 ##     --quit-after 120 -s res://tools/godot/capture_scene.gd -- <scene> <steps>
 ## <steps> is a comma list of frame:action, e.g. "20:lock_on,40:move_forward".
 ## Actions: lock_on, dodge, attack_light, attack_heavy, block, move_forward,
-## move_stop, near_creature (puts Wren 6 m in front of the first Creature,
+## move_stop, move_back (turns around, to brake a sprint), near_creature (puts Wren 6 m in front of the first Creature,
 ## facing it), close_creature (same, 2.2 m), far_creature (same, 12 m, for giants), yield_creature (Resolve to 0),
 ## interact (holds the formula button), bestiary (opens the book),
 ## sprint, move_left, move_right, jump, course_vault, course_slide, course_ledge,
@@ -134,6 +134,8 @@ func _apply(action: String) -> void:
 			var panels := root.find_children("*", "BestiaryPanel", true, false)
 			if not panels.is_empty():
 				panels[0].call("toggle")
+		"move_back":
+			input.move = Vector2(0, 1)
 		"move_stop":
 			input.move = Vector2.ZERO
 			input.block_held = false

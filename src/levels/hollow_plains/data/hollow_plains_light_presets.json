@@ -1,14 +1,11 @@
 {
- "source": "provvisorio: sole duro, ombre lunghe, cielo polveroso #E7D9B8 (art direction, Hollow Plains). Luci in ordine di giornata (moment), da rivedere con il thread di cielo e luce",
+ "source": "provvisorio: sole duro, ombre lunghe, cielo azzurro sopra e polveroso all'orizzonte, ombre viola fredde (concept del Villaggio Vuoto). Luci in ordine di giornata (moment), da rivedere con il thread di cielo e luce",
  "presets": {
-  "plains_morning": {"sky_top": "#5F93BE", "sky_horizon": "#E9CF9C", "cloud_light": "#FFF0D2", "cloud_coverage": 0.42, "moment": 1, "light_color": "#FFDCA0", "energy": 0.52, "rot_x": -24, "rot_y": 55, "ambient_color": "#B4B4C4", "ambient_energy": 0.62, "fog_color": "#E7D9B8", "fog_density": 0.0010},
-  "plains_noon": {"sky_top": "#5C95C4", "sky_horizon": "#E7D9B8", "cloud_light": "#FFF8E8", "cloud_coverage": 0.38, "moment": 2, "light_color": "#FFF1D2", "energy": 0.52, "rot_x": -52, "rot_y": 20, "ambient_color": "#BDB8B4", "ambient_energy": 0.62, "fog_color": "#E7D9B8", "fog_density": 0.0008},
-  "plains_dust": {"sky_top": "#8E9CA0", "sky_horizon": "#DDBB8A", "cloud_light": "#F2DDB4", "cloud_coverage": 0.5, "moment": 3, "light_color": "#FFCF90", "energy": 0.52, "rot_x": -26, "rot_y": -60, "ambient_color": "#B8A894", "ambient_energy": 0.62, "fog_color": "#DDBB8A", "fog_density": 0.0022},
-  "plains_edge": {"sky_top": "#6A7A9C", "sky_horizon": "#E0A878", "cloud_light": "#F6CFA0", "cloud_coverage": 0.5, "moment": 4, "light_color": "#FFB070", "energy": 0.52, "rot_x": -11, "rot_y": -75, "ambient_color": "#98889C", "ambient_energy": 0.62, "fog_color": "#C99A78", "fog_density": 0.0016},
-  "plains_evening": {"sky_top": "#4E5C86", "sky_horizon": "#D99070", "cloud_light": "#EFB692", "cloud_coverage": 0.45, "moment": 5, "light_color": "#FF9458", "energy": 0.52, "rot_x": -5, "rot_y": -85, "ambient_color": "#7C7590", "ambient_energy": 0.62, "fog_color": "#A8848A", "fog_density": 0.0016}
+  "plains_morning": {"sky_top": "#3F86CC", "sky_horizon": "#E6D2B4", "cloud_light": "#FFF0D2", "cloud_coverage": 0.34, "moment": 1, "light_color": "#FFD38E", "energy": 0.72, "rot_x": -20, "rot_y": 55, "ambient_color": "#8E90C0", "ambient_energy": 0.5, "fog_color": "#A6A4BE", "fog_density": 0.0003},
+  "plains_noon": {"sky_top": "#3A84D0", "sky_horizon": "#CFE0EA", "cloud_light": "#FFF8E8", "cloud_coverage": 0.32, "moment": 2, "light_color": "#FFF0D0", "energy": 0.7, "rot_x": -50, "rot_y": 20, "ambient_color": "#93A0C4", "ambient_energy": 0.5, "fog_color": "#A3B4CC", "fog_density": 0.00028},
+  "plains_dust": {"sky_top": "#6F8FAE", "sky_horizon": "#E4BC88", "cloud_light": "#F2DDB4", "cloud_coverage": 0.46, "moment": 3, "light_color": "#FFC47C", "energy": 0.7, "rot_x": -24, "rot_y": -60, "ambient_color": "#9A8FA8", "ambient_energy": 0.5, "fog_color": "#D2B49A", "fog_density": 0.001},
+  "plains_edge": {"sky_top": "#4F6AA4", "sky_horizon": "#EDA878", "cloud_light": "#F6CFA0", "cloud_coverage": 0.46, "moment": 4, "light_color": "#FFA35E", "energy": 0.72, "rot_x": -11, "rot_y": -75, "ambient_color": "#8078A4", "ambient_energy": 0.52, "fog_color": "#B596A0", "fog_density": 0.0007},
+  "plains_evening": {"sky_top": "#3A4C86", "sky_horizon": "#E28A68", "cloud_light": "#EFB692", "cloud_coverage": 0.42, "moment": 5, "light_color": "#FF8648", "energy": 0.7, "rot_x": -6, "rot_y": -85, "ambient_color": "#6C6A9C", "ambient_energy": 0.55, "fog_color": "#8A7A9A", "fog_density": 0.0007}
  },
- "scene_presets": {
-  "c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust",
-  "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"
- }
+ "scene_presets": {"c6_empty_village": "plains_morning", "c6_council": "plains_noon", "c6_bonnacon": "plains_noon", "c6_old_woman": "plains_dust", "c6_manticore_after": "plains_dust", "c6_khodumodumo_approach": "plains_edge", "c6_rest": "plains_evening"}
 }

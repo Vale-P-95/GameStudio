@@ -26,3 +26,4 @@
 - Prima di generare si legge sempre il preventivo: un prompt tre volte più lungo costa circa il triplo.
 - **Controllo dopo ogni lotto:** `seed_audio` nasce per la voce e può leggere il prompt ad alta voce invece di produrre il suono (successo una volta su 16 nel lotto 1). Se la durata supera di molto quella richiesta, il file è parlato e si scarta. I suoni molto delicati (foglie, vento) escono quasi muti, circa -40 LUFS: vanno alzati e possono avere fruscio.
 - **Concept già su Higgsfield:** come immagine si può usare l'id del job del concept (`AI_ASSET_LOG.md`), senza ricaricarlo.
+- **Ambienti con `seed_audio` (22/12/2026):** un prompt lungo di sola descrizione viene letto ad alta voce (5 su 5). Iniziare con `Sound effect only, wordless ..., no speech, no narration, no music.`, poi citare l'immagine e la durata, restando brevi.

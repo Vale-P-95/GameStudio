@@ -1,0 +1,29 @@
+{
+  "cedar_deep/forest_noon": {
+    "cost_ms": 0.15,
+    "gpu_ms_off": 13.52,
+    "gpu_ms_on": 13.67
+  },
+  "cedar_deep/forest_rays": {
+    "cost_ms": 0.96,
+    "gpu_ms_off": 13.78,
+    "gpu_ms_on": 14.74
+  },
+  "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+  "resolution": "(1920.0, 1061.0)",
+  "stillmere/ford_sunset": {
+    "cost_ms": 0.15,
+    "gpu_ms_off": 8.96,
+    "gpu_ms_on": 9.11
+  },
+  "stillmere/lake_sky": {
+    "cost_ms": 0.26,
+    "gpu_ms_off": 8.69,
+    "gpu_ms_on": 8.95
+  },
+  "stillmere/lake_village": {
+    "cost_ms": 0.83,
+    "gpu_ms_off": 9.51,
+    "gpu_ms_on": 10.34
+  }
+}

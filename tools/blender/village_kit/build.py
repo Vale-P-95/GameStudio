@@ -1,0 +1,57 @@
+"""Kit del villaggio: botteghe, case dalle forme diverse, strutture ed edifici delle altre terre, in Blender e senza crediti (D-055).
+
+Uso:  python tools/blender/village_kit/build.py <cartella atlante case> <uscita> [nomi...]
+Riusa le primitive di hollow_plains_house_kit.py (pietre, travi, assi, erba) e aggiunge tinte, tetti e forme nuove.
+Ogni edificio e' una funzione (random) -> (MB, scatole di collisione): fronte verso -Y, origine al centro a terra, metri.
+Con una lista di nomi rifa' solo quelli: piu' processi in parallelo non si pestano, le statistiche vanno in <uscita>/stats/.
+"""
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_src = open(f"{HERE}/../hollow_plains_house_kit.py").read()
+exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), globals())
+exec(compile(_src[_src.index("import struct\ndef patch"):_src.index("from PIL import Image as PI")], "patch", "exec"), globals())
+for part in ("parts.py", "forms.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+ONLY = [a for a in sys.argv[3:] if not a.startswith("--")]
+os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); sc = bpy.context.scene
+from PIL import Image as PI
+SMALL = tempfile.mkdtemp()
+for im in list(bpy.data.images):
+    if im.filepath: p = f"{SMALL}/{os.path.basename(im.filepath)}"; PI.new("RGB", (4, 4), (128, 128, 255)).save(p); im.filepath = p; im.reload()
+def check(me):
+    bad = sum(p.area < 1e-9 for p in me.polygons); uvs = me.uv_layers[0].data; out = sum(not (-.001 <= q.uv.x <= 1.001 and -.001 <= q.uv.y <= 1.001) for q in uvs); used = set(i for p in me.polygons for i in p.vertices); nan = sum(any(c != c for c in v.co) for v in me.vertices); return [bad, out, len(me.vertices)-len(used), nan]
+stats = {}; tri = lambda me: sum(len(p.vertices)-2 for p in me.polygons)
+def export(o, path, imgs=True):
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_vertex_color='ACTIVE', export_yup=True, export_animations=False)
+    if imgs: patch(path, "hp_village_kit"); fix_uri(path)
+LAND = {"marsh": "stillmere", "forest": "cedar_deep", "mountain": "eight_vales", "coast": "narrows"}
+def land(v): return LAND.get(v.split("_")[0], "hollow_plains")
+def fix_uri(path):
+    """Gli edifici delle altre terre puntano agli atlanti condivisi nella cartella di Hollow Plains."""
+    if land(os.path.basename(path)) == "hollow_plains": return
+    b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
+    for im in j["images"]: im["uri"] = "../../hollow_plains/" + im["uri"][3:]
+    t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
+ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS}
+for i, (v, fn) in enumerate(ALL.items()):
+    if ONLY and v not in ONLY: continue
+    os.makedirs(f"{OUT}/{land(v)}/{v}", exist_ok=True)
+    for lod in (0, 1, 2):
+        C = LodCfg(lod); DOORS.clear(); mb, boxes = fn(random.Random(900+i*31)); skirt(mb, random.Random(77+i), [q[:2] for q in boxes if len(q) == 2]); o = mb.obj(v+("" if not lod else f"_LOD{lod}"), sc.collection); bpy.context.view_layer.update(); assert any(p.material_index == 1 for p in o.data.polygons), v
+        export(o, f"{OUT}/{land(v)}/{v}/{v}{'' if not lod else f'_LOD{lod}'}.glb"); d = o.dimensions; e = stats.setdefault(v, {"tri": []}); e["tri"].append(tri(o.data)); e.setdefault("check", []).append(check(o.data))
+        if lod == 0: e["misure"] = [round(d.x, 1), round(d.y, 1), round(max(c[2] for c in o.bound_box), 1)]
+        o.hide_set(True)
+        if lod == 0 and DOORS:
+            e["porte"] = []                                                                       # coordinate Blender: x, y, z e rotazione attorno a Z
+            for k, (lf, pos, rot, w, h, *ap) in enumerate(DOORS): dn = f"{v}_door{k+1 if k else ''}"; d_ = lf.obj(dn, sc.collection); bpy.context.view_layer.update(); export(d_, f"{OUT}/{land(v)}/{v}/{dn}.glb"); d_.hide_set(True); e["porte"].append({"file": dn+".glb", "pos": pos, "rot_z": rot, "largh": w, "alt": h, "apri": ap[0] if ap else -70, **({"incl": ap[1]} if len(ap) > 1 else {}), "tri": tri(d_.data)})
+    if not boxes: print('EDIFICIO', v, stats[v]); continue
+    vs, fs = [], []
+    for a, b, *rp in boxes:                                                                       # rp = quota all'inizio e alla fine della rampa, lungo y o lungo x
+        k = len(vs); top = (lambda x, y: b[2]) if not rp else (lambda x, y: rp[x == b[0]]) if len(rp) == 3 else (lambda x, y: rp[y == b[1]])
+        vs += [(x, y, z if z == a[2] else top(x, y)) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
+    me = bpy.data.meshes.new(v+"_col-colonly"); me.from_pydata(vs, [], fs); c = bpy.data.objects.new(v+"_col-colonly", me); sc.collection.objects.link(c); export(c, f"{OUT}/{land(v)}/{v}/{v}_collision.glb", False)
+    print("EDIFICIO", v, stats[v])
+json.dump(stats, open(f"{OUT}/stats/{ONLY[0] if ONLY else 'tutti'}.json", "w"), indent=1); print("OK", round(time.time()-T0, 1))

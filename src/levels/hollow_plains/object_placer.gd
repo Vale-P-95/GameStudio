@@ -8,6 +8,10 @@ extends Node3D
 const LAYER_WORLD := 1
 ## Zones wider than this are split in cells of this side, for distance culling (m).
 const CELL := 200.0
+## Small pieces of the building kit (walls, fences) are grouped in cells of this side (m), so
+## each cell can pass to the next level of detail on its own, at these distances.
+const KIT_CELL := 30.0
+const KIT_STEPS: Array[float] = [38.0, 80.0]
 
 var _kinds: Dictionary = {}
 var _meshes: Dictionary[String, Mesh] = {}
@@ -43,7 +47,12 @@ func build(objects: Array, kinds: Dictionary, height_at: Callable) -> void:
 		if item.has("size"):
 			_add_sized(item, height_at)
 			continue
-		var cell := Vector2i(floori(float(item["x"]) / CELL), floori(float(item["z"]) / CELL))
+		var info: Dictionary = kinds[item["k"]]
+		if info.get("building", false):
+			_add_building(item, height_at)
+			continue
+		var side := KIT_CELL if info.has("kit") else CELL
+		var cell := Vector2i(floori(float(item["x"]) / side), floori(float(item["z"]) / side))
 		var key := "%s_%d_%d" % [item["k"], cell.x, cell.y]
 		if not groups.has(key):
 			groups[key] = []
@@ -57,11 +66,13 @@ func placed(kind: String) -> int:
 	return _placed.get(kind, 0)
 
 
+## An object stands on the ground, or at its own `y` (retaining walls), `up` metres higher.
 func _transform_of(item: Dictionary, height_at: Callable) -> Transform3D:
 	var x := float(item["x"])
 	var z := float(item["z"])
 	var turn := Basis(Vector3.UP, deg_to_rad(float(item["yaw"])))
-	var at := Vector3(x, float(height_at.call(x, z)), z)
+	var ground := float(item["y"]) if item.has("y") else float(height_at.call(x, z))
+	var at := Vector3(x, ground + float(item.get("up", 0.0)), z)
 	return Transform3D(turn.scaled(Vector3.ONE * float(item.get("s", 1.0))), at)
 
 
@@ -75,6 +86,17 @@ func _add_sized(item: Dictionary, height_at: Callable) -> void:
 	_set_visibility(instance, info)
 	add_child(instance)
 	_placed[item["k"]] = placed(item["k"]) + 1
+
+
+## A building of the kit: a node of its own, with its levels of detail, doors and sails.
+func _add_building(item: Dictionary, height_at: Callable) -> void:
+	var kind := String(item["k"])
+	var building := KitBuilding.new()
+	building.name = "%s_%d" % [kind, placed(kind)]
+	building.transform = _transform_of(item, height_at)
+	building.setup(_kinds[kind], item, LAYER_WORLD)
+	add_child(building)
+	_placed[kind] = placed(kind) + 1
 
 
 func _add_group(key: String, items: Array, height_at: Callable) -> void:
@@ -102,13 +124,39 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 		body.collision_layer = LAYER_WORLD
 		body.position = origin
 		add_child(body)
+	var spots: Array[Transform3D] = []
 	for i in items.size():
 		var at := _transform_of(items[i], height_at)
 		at.origin -= origin
 		multi.set_instance_transform(i, at)
+		spots.append(at)
 		if body != null:
 			_add_collider(body, kind, at)
+	if info.has("kit"):
+		_add_kit_levels(instance, spots, info)
 	_placed[kind] = placed(kind) + items.size()
+
+
+## Farther levels of detail of a group of small kit pieces, at the same `spots`.
+func _add_kit_levels(
+	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary
+) -> void:
+	near.visibility_range_end = KIT_STEPS[0]
+	for level: int in [1, 2]:
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = KitLibrary.mesh(String(info["kit"]), level)
+		multi.instance_count = spots.size()
+		for i in spots.size():
+			multi.set_instance_transform(i, spots[i])
+		var far := MultiMeshInstance3D.new()
+		far.name = "%s_LOD%d" % [near.name, level]
+		far.position = near.position
+		far.multimesh = multi
+		_set_visibility(far, info)
+		far.visibility_range_begin = KIT_STEPS[level - 1]
+		far.visibility_range_end = KIT_STEPS[1] if level == 1 else float(info["visible_to"])
+		add_child(far)
 
 
 func _set_visibility(instance: GeometryInstance3D, info: Dictionary) -> void:
@@ -124,6 +172,13 @@ func _set_visibility(instance: GeometryInstance3D, info: Dictionary) -> void:
 ## colliders are only used by kinds that are placed at their real size.
 func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 	var info: Dictionary = _kinds[kind]
+	if info["collide"] == "kit":
+		for pair: Array in KitLibrary.shapes(String(info["kit"])):
+			var part := CollisionShape3D.new()
+			part.shape = pair[0]
+			part.transform = at.orthonormalized() * (pair[1] as Transform3D)
+			body.add_child(part)
+		return
 	var ratio := at.basis.get_scale().x
 	var collider := CollisionShape3D.new()
 	var size := _vector(info["size"]) * ratio
@@ -146,6 +201,9 @@ func _mesh_of(kind: String) -> Mesh:
 	if _meshes.has(kind):
 		return _meshes[kind]
 	var info: Dictionary = _kinds[kind]
+	if info.has("kit"):
+		_meshes[kind] = KitLibrary.mesh(String(info["kit"]), 0)
+		return _meshes[kind]
 	var mesh := LandDressing.mesh_from_scene(String(info.get("model", "")))
 	if mesh == null and String(info["shape"]) != "":
 		mesh = HollowPlainsShapes.build(String(info["shape"]), _vector(info["size"]))
@@ -154,7 +212,8 @@ func _mesh_of(kind: String) -> Mesh:
 		box.size = _vector(info["size"])
 		mesh = box
 	if info.has("tint"):
-		mesh = LandDressing.tinted(mesh, Color(info["tint"]))
+		var tint := Color(info["tint"]) * float(info.get("brighten", 1.0))
+		mesh = LandDressing.tinted(mesh, tint)
 	_meshes[kind] = mesh
 	return mesh
 
