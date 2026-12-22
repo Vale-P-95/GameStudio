@@ -98,7 +98,7 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 *Acque · ambigua · minuscola*
 
-**Descrizione.** Le fate dei canneti sono un piccolo popolo che vive ai margini delle paludi. Sono cortesi con chi è cortese e pericolose con chi non lo è. Non amano essere ringraziate a voce: preferiscono un pasto lasciato fuori dalla porta.
+**Descrizione.** Le fate dei canneti sono un piccolo popolo che vive ai margini delle paludi. La gente li chiama “la buona gente”, per prudenza. Sono cortesi con chi è cortese e pericolose con chi non lo è. Non amano essere ringraziate a voce: preferiscono un pasto lasciato fuori dalla porta.
 
 **Aspetto.** Sono donne e uomini adulti, alti poco più di una spanna e mezza. Hanno pelle pallida color muschio, orecchie a foglia e grandi occhi verdi con la pupilla ovale. I capelli sono raccolti in alto e sembrano una mazza di tifa matura, con un ciuffo di lanugine chiara. Vestono foglie di canna e petali di ninfea. Hanno quattro ali strette e trasparenti, e le nervature sembrano righe scritte a mano in una lingua che nessuno sa leggere.
 

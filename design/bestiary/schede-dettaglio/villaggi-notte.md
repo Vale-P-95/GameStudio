@@ -132,7 +132,7 @@ Palette per ambiente (ipotesi mie, vedi Note):
 **Combattimento o prova.** Pact, in forma di prova di sguardo e poi di commercio.
 - Via principale: seguire il battito del martello e tenerlo al centro della vista mentre ci si avvicina. A pochi passi si arrende e il banco si apre.
 - Distrazioni: indica alle spalle di Wren, fa cadere un cassetto, grida un nome (tell: alza il sopracciglio un attimo prima). Se Wren si volta, sparisce e lo si ritrova altrove il giorno dopo.
-- Commercio: materiali delle terre già visitate, borse del kit, qualche ricetta di innesto. Si paga nelle stesse monete di sempre; compra ai prezzi dell'artigiano. Scorte fisse e limitate.
+- Commercio: materiali delle terre già visitate, borse del kit, qualche ricetta di innesto. Si paga nelle stesse monete di sempre, ai prezzi di `design/mechanics/armi-oggetti-valuta.md` §8; compra i materiali al 25%. Scorte fisse e limitate.
 - Se Wren lo colpisce: sparisce e i prezzi non cambiano, ma per qualche giorno si sente solo il martello.
 - Nessuna parte rompibile: non è un nemico.
 

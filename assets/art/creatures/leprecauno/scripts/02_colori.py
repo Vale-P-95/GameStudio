@@ -1,8 +1,8 @@
-"""Leprecauno: ritocchi sulla texture cotta, senza toccare il volto né la geometria.
+"""Leprecauno: ritocchi sulla texture cotta, senza toccare il volto né la geometria (i triangoli piegati li distende prima pieghe.py).
 
 - petto, grembiule, martello e scarpa: monete, cuciture e fibbia vengono dalla vista di fronte della tavola, in registro;
 - piede destro: calza a coste color ocra, con cucitura sulla punta e rattoppo scuro sul tallone, come nella tavola;
-- cappello: lo stemma inventato dalla base, che sembrava una sigla, diventa una moneta liscia; sparisce una giunta orizzontale.
+- cappello: lo stemma inventato dalla base, che sembrava una sigla, diventa una moneta liscia; spariscono due giunte orizzontali.
 
 Uso: python 02_colori.py leprecauno.glb BC_in.png N_in.png rend_fronte.png vista_fronte.png BC_out.png N_out.png maschera_occhi.png
 (rend_fronte: base vista di fronte, ortografica, solo colore, 2048 px con la figura alta 1800)
@@ -104,6 +104,20 @@ salto = np.median(C[sopra], 0) - np.median(C[sotto], 0)
 q = np.exp(-(y - GIUNTA).clip(0) / 0.02) / (1 + np.exp(((GIUNTA - y) / 0.0006).clip(-50, 50))) * cuoio
 C = C - q[:, None] * salto
 print("salto della giunta", salto.round(1))
+# seconda giunta, sulla falda: un gradino di pochi toni e un filo nella mappa delle normali
+FILO_Y = 0.9238
+falda = cuoio & (np.abs(x) > 0.05)
+for lato in (-1, 1):
+    for fr in (1, -1):
+        s = falda & (x * lato > 0) & (N[:, 2] * fr > 0)
+        su, giu_ = s & (np.abs(y - FILO_Y - 0.003) < 0.0015), s & (np.abs(y - FILO_Y + 0.003) < 0.0015)
+        if min(su.sum(), giu_.sum()) > 50:
+            salto = np.median(C[su], 0) - np.median(C[giu_], 0)
+            q = np.exp(-(y - FILO_Y).clip(0) / 0.03) / (1 + np.exp(((FILO_Y - y) / 0.0008).clip(-50, 50))) * s
+            C = C - q[:, None] * salto
+            print("giunta della falda", lato, fr, salto.round(1))
+k = (cuoio * (1 - liscio(np.abs(y - FILO_Y), 0.004, 0.010)))[:, None]
+Nc = Nc * (1 - k) + PIATTA * k
 
 im[t.yy, t.xx] = C.clip(0, 255)
 nm[t.yy, t.xx] = Nc

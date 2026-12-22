@@ -6,7 +6,7 @@
 - giunta orizzontale lasciata dalla base sugli avambracci: tolta;
 - varianti: ninfea gialla e ninfea viola, solo colore (petali, capelli, foglie).
 
-Uso: python 02_colori.py fate.glb BC_in.png rend_fronte.png rend_retro.png vista_fronte.png vista_retro.png cartella_uscita
+Uso: python 02_colori.py fate.glb BC_in.png rend_fronte.png rend_retro.png vista_fronte.png vista_retro.png cartella_uscita N_in.png
 (rend_*: base vista di fronte e di retro, ortografica, solo colore, 2048 px con la figura alta 1800)
 """
 import sys
@@ -76,6 +76,34 @@ C = C * (1 - chiaro) + C * [0.99, 0.975, 0.94] * chiaro
 testa = y > 0.70
 bruno = (testa & (C[:, 0] > C[:, 1] + 14) & (C[:, 0] < 190)).astype(float)[:, None] * (1 - chiaro)
 C = C * (1 - bruno) + C * [1.12, 1.09, 1.0] * bruno
+
+# --- chignon: pelo di tifa al posto delle ciocche mozze (la geometria la liscia 01b_chignon.py) ---
+NASTRO, ASSE = np.array([0.0071, 0.8824, -0.0322]), np.array([0.030, 0.766, -0.642])
+sopra = (P - NASTRO) @ ASSE
+ciuffo = np.zeros(im.shape[:2], np.uint8)
+ciuffo[t.yy, t.xx] = (C.min(1) > 150) & (y > 0.94)
+ciuffo = cv2.dilate(cv2.morphologyEx(ciuffo, cv2.MORPH_OPEN, np.ones((5, 5))), np.ones((9, 9)))[t.yy, t.xx] > 0
+tifa = liscio(sopra, 0.010, 0.018) * (y > 0.83) * ~ciuffo * (C[:, 1] < C[:, 0])
+q = P - NASTRO - sopra[:, None] * ASSE
+u1 = np.cross(ASSE, [0, 0, 1.0])
+u1 /= np.linalg.norm(u1)
+giro = np.arctan2(q @ np.cross(ASSE, u1), q @ u1) / (2 * np.pi) + 0.5
+caso = np.random.default_rng(7)
+pelo = np.zeros(len(P))
+for quanti, passi, forza in ((90, 5, 0.5), (220, 12, 0.7), (420, 26, 0.55)):
+    tab = caso.normal(size=(passi, quanti))
+    tab = np.hstack([tab, tab[:, :1]])
+    pelo += forza * map_coordinates(tab, [(sopra / 0.15).clip(0, 1) * (passi - 1), giro * quanti], order=1, mode="nearest")
+alto = liscio(sopra, 0.01, 0.13)[:, None]
+base_pelo = np.array([98, 62, 36]) * (1 - alto) + np.array([134, 91, 55]) * alto
+C = C * (1 - tifa[:, None]) + base_pelo * (1 + 0.15 * pelo[:, None].clip(-2.2, 2.2)) * tifa[:, None]
+bruno = np.maximum(bruno, tifa[:, None])
+
+# --- mappa delle normali: piatta sullo chignon ---
+nm = cv2.imread(sys.argv[8])[..., ::-1].astype(np.float32)
+v = nm[t.yy, t.xx]
+nm[t.yy, t.xx] = v * (1 - tifa[:, None]) + np.array([128, 128, 255]) * tifa[:, None]
+cv2.imwrite(str(uscita / "fate.n.png"), t.riempi(nm)[..., ::-1].astype(np.uint8))
 
 
 def scrivi(col, nome):

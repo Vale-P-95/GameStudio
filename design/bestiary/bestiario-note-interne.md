@@ -315,3 +315,8 @@ Verifica sul web delle 34 creature segnate "da verificare", con la skill `verifi
 | Fate: statura | variante | [Fairy (Wikipedia)](https://en.wikipedia.org/wiki/Fairy) | Da minuscole a umane; usiamo 35 cm |
 | Fate: chi entra nel cerchio balla fino allo sfinimento e serve aiuto da fuori | confermato | [Fairy ring (Wikipedia)](https://en.wikipedia.org/wiki/Fairy_ring) | |
 | Fate: capelli di tifa, vestito di ninfea, ali scritte | non verificato | nessuna fonte letta | Da non usare come fatto: nel gioco è nostra invenzione |
+
+## Creature di contorno: il piccolo popolo (22 dicembre 2026)
+
+- **Leprecauno.** Folklore irlandese: folletto solitario e ciabattino con un tesoro nascosto, che sfugge appena si distoglie lo sguardo; la storia del nastro è "The Field of Boliauns". Fonti: [Ashliman, Università di Pittsburgh](https://sites.pitt.edu/~dash/leprechaun.html), [World History Encyclopedia](https://www.worldhistory.org/Leprechaun/). Il ruolo di commerciante è un'aggiunta di gioco.
+- **Fate.** Folklore irlandese e britannico: la "buona gente", i cerchi, i sentieri da non sbarrare, le offerte di cibo, l'avversione al ferro. La casa con le due porte aperte riprende il tema dei racconti sui sentieri delle fate. Fonti: [Fairy path](https://en.wikipedia.org/wiki/Fairy_path), [RTÉ Brainstorm](https://rte.ie/brainstorm/2025/0903/1531549-folklore-fairy-belief-ireland).

@@ -75,6 +75,9 @@ anche nei TOML:
 - **Ritocchi alla texture in coordinate del modello** (`texel.py`, dal 22/12): dà posizione e normale di ogni texel, riempie lo
   spazio tra le isole (niente puntini neri nei LOD) e porta in registro una vista della tavola con il flusso ottico, per vestiti e
   accessori. Esempi: `assets/art/creatures/leprecauno/scripts/02_colori.py` e `fate/scripts/02_colori.py`.
+- **Triangoli piegati dopo la riduzione** (`pieghe.py`, dal 22/12): segni scuri piccoli sulla pelle liscia sono spesso triangoli
+  rovesciati, non difetti della texture. `python pieghe.py modello.glb uscita.glb` li distende senza toccare UV e texture; si passa su
+  tutti i LOD, poi si ripete la QA. Per rifare liscia una zona intera, esempio in `fate/scripts/01b_chignon.py`.
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.

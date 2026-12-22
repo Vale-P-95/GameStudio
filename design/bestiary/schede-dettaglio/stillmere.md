@@ -200,7 +200,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Via principale: lasciare un pasto accanto al cerchio e fare qualche passo indietro. Le fate mangiano, poi una indica la traccia di un animale o un incarico vicino.
 - Il cerchio: se Wren ci entra, balla e perde stamina (tell: i giunchi si raddrizzano e la musica accelera). Ne esce solo uscendo dal bordo che resta fermo, oppure se un compagno la tira fuori.
 - Offesa: rubare il cibo offerto o colpire una canna le fa sparire fino alla notte dopo (tell: le ali si chiudono tutte insieme).
-- Il ferro: con un'arma in mano restano sopra le canne e non scendono.
+- Il ferro: con un'arma in mano, o se Wren corre, restano sopra le canne e non scendono.
 - Nessuna parte rompibile: non sono nemiche.
 
 **Pagina.**
@@ -213,7 +213,7 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 | "Step into their ring and you dance until you drop." | heard | Ascoltare: il vicino che ha ancora male ai piedi | Osservare: entrare nel cerchio e perdere fiato |
 | "They grant no wishes. They return a kindness." | seen | Osservare: la traccia indicata dopo il pasto | Dedurre: un tetto di canne nuove su una casa povera |
 
-**Note.** Le ali con le nervature a scrittura sono nostra invenzione. Il disegno resta distinto da janas (tessitrici nella roccia) e da laumė (filatrice del bosco). Varianti di gruppo solo nel colore di petali, capelli e pelle. Quantità del cibo e della stamina: da decidere nelle meccaniche. Ruolo in `design/mechanics/creature-di-contorno.md`.
+**Note.** Le ali con le nervature a scrittura sono nostra invenzione. Il disegno resta distinto da janas (tessitrici nella roccia) e da laumė (filatrice del bosco). Varianti del modello attuale nel colore di petali, capelli e foglie; altre versioni (uomo, anziana, tonda, notturna) sono in concept (`assets/art/concept/creatures/fate/fate_versioni_concept.jpg`) e si modellano dopo la scelta di Valerio. Quantità del cibo e della stamina: da decidere nelle meccaniche. Ruolo in `design/mechanics/creature-di-contorno.md`.
 
 ---
 

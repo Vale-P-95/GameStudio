@@ -20,7 +20,8 @@ La base grezza è in `/mnt/project-files/creature-test/3d/fate_base.glb`.
    `assets/ai-generated/prompts/creature-leprecauno-fate-fedeli.md`.
 2. Pipeline con `tools/creature_pipeline/examples/fate/fate.toml`, UV di xatlas, più texel sulla testa. `scripts/01_petali_sovrapposti.py` allontana di mezzo
    millimetro quattro coppie di triangoli quasi sovrapposti (prima QA non passata, seconda PASS).
-3. `scripts/02_colori.py`: nervature di foglie e chiocciola dalla tavola, tinta di pelle e capelli, giunta sugli avambracci, due varianti di colore.
+   `scripts/01b_chignon.py`, dopo la pipeline e in tutti i LOD: chignon liscio come la mazza di tifa della tavola, triangoli piegati distesi.
+3. `scripts/02_colori.py`: pelo dello chignon, nervature di foglie e chiocciola dalla tavola, tinta di pelle e capelli, giunta sugli avambracci, due varianti di colore.
    **Il volto è quello della base, non ridipinto.**
 4. Occhi modellati a parte con `tools/creature_pipeline/blender/occhi_da_maschera.py` e `scripts/occhi.json`.
 5. `scripts/03_ali.py`: quattro ali separate (`fate_Ala_{Alta,Bassa}_{R,L}`), origine alla radice, membrana trasparente. In tutti i LOD.
@@ -32,4 +33,4 @@ Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline
 
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL); controllare l'ordine delle trasparenze delle ali.
 - Battito d'ali: rotazione dei quattro oggetti, oppure shader. Scheletro del corpo.
-- Altre fisionomie (uomini, anziane) se il gruppo sembra troppo uguale.
+- Altre versioni (uomo, anziana, tonda, notturna): concept in `assets/art/concept/creatures/fate/fate_versioni_concept.jpg`, scelta di Valerio in attesa.

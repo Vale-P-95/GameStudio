@@ -22,6 +22,7 @@ La base grezza è in `/mnt/project-files/creature-test/3d/leprecauno_base.glb`.
    lo stemma inventato sul cappello diventa una moneta liscia. **Il volto è quello della base, non ridipinto.**
 5. Occhi modellati a parte con `tools/creature_pipeline/blender/occhi_da_maschera.py` e `scripts/occhi.json`, in tutti i LOD.
 6. Roughness con pavimento 0,35.
+7. Dopo la pipeline e prima del passo 4, `tools/creature_pipeline/pieghe.py` distende i triangoli piegati dalla riduzione, in tutti i LOD.
 
 Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline/leprecauno-fate/`.
 
@@ -30,3 +31,4 @@ Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL).
 - Cassetti apribili: la cassettiera è un pezzo unico con il corpo; per il banco aperto serve separarla.
 - Scheletro e animazioni (camminata, martello, gesto per distrarre).
+- Altre versioni (panciuto, giovane, anziano, robusto): concept in `assets/art/concept/creatures/leprecauno/leprecauno_versioni_concept.jpg`, scelta di Valerio in attesa.

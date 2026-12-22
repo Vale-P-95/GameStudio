@@ -14,6 +14,8 @@ import sys
 
 import numpy as np
 from scipy.sparse import coo_matrix, diags
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial import cKDTree
 
 TIPI = {5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 COMPONENTI = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -94,22 +96,37 @@ class Glb:
             for passo in (lam, mu):
                 self.v += passo * peso[:, None] * (self.media @ self.v - self.v)
 
-    def gira(self, quali):
-        """Inverte il verso di alcune facce (maschera): i doppioni rovesciati di una superficie rifatta non si vedono più neri."""
+    def salda(self, maschera, distanza):
+        """Unisce i vertici della maschera più vicini di `distanza` (in altezze) ed elimina le facce che si chiudono."""
+        k = np.nonzero(maschera)[0]
+        coppie = cKDTree(self.v[k]).query_pairs(distanza * np.ptp(self.originali[:, 1]), output_type="ndarray")
+        grafo = coo_matrix((np.ones(len(coppie)), coppie.T), shape=(len(k),) * 2)
+        _, gruppo = connected_components(grafo, directed=False)
+        rappresentante = np.zeros(gruppo.max() + 1, int)
+        rappresentante[gruppo[::-1]] = k[::-1]
+        nuovo = np.arange(len(self.v))
+        nuovo[k] = rappresentante[gruppo]
+        self.v = self.v[nuovo]
+        f = nuovo[self.f]
+        buone = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])
+        # due facce sugli stessi tre vertici sono una tasca rimasta chiusa: via entrambe
+        _, terna, volte = np.unique(np.sort(f, axis=1), axis=0, return_inverse=True, return_counts=True)
+        buone &= volte[terna.ravel()] == 1
         a = self.j["accessors"][self.prim["indices"]]
         inizio = self.j["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
-        self.f[quali], self.facce[quali] = self.f[quali][:, ::-1], self.facce[quali][:, ::-1]
+        # i vertici uniti restano doppi nel file (hanno UV diverse) ma nello stesso punto e con la stessa normale
+        self.f, self.facce, self.di = f[buone], self.facce[buone], nuovo[self.di]
         dati = self.facce.astype(TIPI[a["componentType"]]).tobytes()
         self.bin = self.bin[:inizio] + dati + self.bin[inizio + len(dati) :]
-        return int(quali.sum())
+        a["count"] = self.facce.size
+        a.pop("min", None)
+        a.pop("max", None)
+        return int((~buone).sum())
 
-    def salva(self, percorso, normali=None):
-        """`normali`: coppia (maschera, vettori) per vertice saldato, dove quelle ricavate dalle facce non bastano."""
+    def salva(self, percorso):
         mossi = np.linalg.norm(self.v - self.originali, axis=1) > 1e-7 * np.ptp(self.originali[:, 1])
         vicini = mossi | (self.media @ mossi.astype(float) > 0)
         _, nv = self.normali()
-        if normali is not None:
-            nv[normali[0]] = normali[1][normali[0]]
         a = self.j["accessors"][self.prim["attributes"]["POSITION"]]
         pos, nor = self.pos.copy(), self.nor.copy()
         pos[mossi[self.di]] = self.v[self.di][mossi[self.di]]
