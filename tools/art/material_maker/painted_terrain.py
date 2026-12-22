@@ -1,7 +1,7 @@
 """Terrain materials from Higgsfield (Muse) paintings, finished in Material Maker.
 
 Lands: marsh, hill, mud, gravel, woods, silt (Stillmere); humus, needles, cedar, roots, ridge
-(Cedar Deep); straw, dirt (Hollow Plains); terrace, slate (Eight Vales).
+(Cedar Deep); straw, dirt, furrows (Hollow Plains); terrace, slate (Eight Vales).
 Each source is a 2048 px top-down painting of a 4 m patch, generated from the approved
 concept of its land (prompts in assets/ai-generated/prompts/terrain-muse-2026-12-21.md).
 Material Maker makes it seamless (make_tileable), repeats it 2x2 so the 4096 px export
@@ -39,10 +39,15 @@ RECIPES = {
     # Hollow Plains: dry straw grass, cracked dirt of tracks and yards
     "straw": (0.12, [(0.0, 0.0), (0.4, 0.4), (0.85, 1.0)], 0.28),
     "dirt": (0.16, [(0.0, 0.0), (0.4, 0.45), (0.85, 0.85)], 0.22),
+    # Hollow Plains plowed field (furrows run along V)
+    "furrows": (0.10, [(0.0, 0.0), (0.3, 0.4), (0.7, 1.0)], 0.55),
     # Eight Vales: terrace grass, slate
     "terrace": (0.12, [(0.0, 0.0), (0.3, 0.4), (0.7, 1.0)], 0.28),
     "slate": (0.10, [(0.0, 0.0), (0.25, 0.2), (0.5, 0.85), (0.75, 1.0)], 0.45),
 }
+
+# paintings per 4096 tile side when not 2: furrows need their real spacing (5 m per painting)
+REPEATS = {"furrows": 4}
 
 
 def build(name):
@@ -50,7 +55,7 @@ def build(name):
     g = Graph("terrain_%s_painted" % name)
     src = g.node("image", image=os.path.join(PAINTED, "terrain_%s_muse.png" % name))
     tile = g.link(src, g.node("make_tileable", w=width))
-    albedo = g.repeat(tile, 2)
+    albedo = g.repeat(tile, REPEATS.get(name, 2))
     height = g.remap(albedo, ramp)
     g.material(albedo, height, normal_strength=strength, roughness_value=1.0,
                depth_scale=0.3, size=12)
