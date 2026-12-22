@@ -336,6 +336,14 @@ def marsh_traps(R):
     with put(mb, -.75, .45, .02, 20, 82): barrel(mb, R, .28, .72)
     cord(mb, [Vector((.2+.35*math.cos(a)*(1+.1*a), -.35+.25*math.sin(a), .03)) for a in (i*.6 for i in range(14))], .025); reeds(mb, R, [(-.9, -.2), (1.3, -.3), (.4, .7)], .9)
     return mb, [((-.45, -.45, 0), (.45, .45, .75)), ((.6, -.1, 0), (1.3, .6, .6)), ((-1.1, .1, 0), (-.4, .8, .5))]
+def marsh_lamp_post(R):
+    """Palo da lanterna del pontile: tronco da ormeggio, braccio con saetta e lampione appeso. Il lampione sporge verso -Y; quota 0 = piano su cui poggia."""
+    mb = MB(); H = 2.55; pile(mb, R, 0, 0, -.5, H+.12, .085, .015, rope=.95)
+    with tint(mb, BOAT2): log(mb, R, (0, .10, H-.03), (0, -.62, H+.04), .052, .045, wob=.10); log(mb, R, (0, -.02, H-.55), (0, -.38, H), .036, wob=.08)
+    wrap(mb, 0, 0, H-.02, .105, 4); wrap(mb, 0, 0, H-.55, .10, 3)
+    hang_lamp(mb, R, 0, -.55, H, drop=.14, s=1.)
+    [blade(mb, R, (R.gauss(0, .12), R.gauss(0, .12), 0), R.uniform(.08, .22), .025, .4, R.uniform(0, 6.28), 1, .7) for _ in range(L3(9, 4, 1))]
+    return mb, [((-.11, -.11, -.4), (.11, .11, H+.1))]
 TAR = '#4A4243'
 def tar_hull(mb, R, L, B, k, g, n=8, hole=None, col=TAR, posts=True, cols=None, rim=1.):
     """Scafo nero di pece a fasciame sovrapposto: ogni corso copre quello sotto con un labbro. hole(x, y, z) toglie i corsi dove c'e' un'apertura. Restituisce f(u, v) come hull."""

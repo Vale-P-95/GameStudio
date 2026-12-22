@@ -58,6 +58,7 @@ func _ready() -> void:
 	register_saveable("story", story)
 	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
+	Events.creature_catalogued.connect(skills.on_creature_catalogued)
 	language.load_saved()
 	audio.load_saved()
 	controls.load_saved()
