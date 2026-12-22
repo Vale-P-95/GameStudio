@@ -12,6 +12,9 @@ signal stranded
 ## Emitted when it dives between phases, and when it surfaces again.
 signal dive_changed(diving: bool)
 
+## Depth of the hit box that leads a charge, metres.
+const CHARGE_DEPTH := 4.0
+
 ## Seconds of the dive between phases.
 @export var dive_time: float = 3.0
 ## Share of max Resolve lost when it runs aground.
@@ -87,6 +90,10 @@ func start_attack(attack: AttackData) -> bool:
 		if attack.hit_centered:
 			box.size.z = attack.hit_width
 			hitbox_shape.position.z = 0.0
+		elif attack.travel_speed > 0.0:
+			# A charge strikes with the head: from the centre it never got past the body.
+			box.size.z = CHARGE_DEPTH
+			hitbox_shape.position.z = -(head_distance + 1.0)
 	return true
 
 

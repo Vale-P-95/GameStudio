@@ -6,7 +6,7 @@ extends MeshInstance3D
 
 const SHADER := preload("res://src/shaders/ink_ground_stroke.gdshader")
 ## Longest radius drawn: far sweeps keep a readable ring near the body.
-const MAX_RADIUS := 6.0
+const MAX_RADIUS := 11.0
 const WIDTH := 0.5
 const SEGMENTS := 96
 ## The pen starts behind the creature, where the tail is.

@@ -1,6 +1,6 @@
 # ---------- Scrivenhold, viale della Cancelleria (concept 07-scrivenhold-viale): palazzi a schiera, gallerie sospese, canale, scalea, lampioni, palazzo con la torretta
 # Pietra grigia, ardesia blu inchiostro, imposte blu, stendardi color ceralacca. I palazzi si accostano a passo di 8 m, fronte a y = -2,6.
-AST = ('#A9A49A', '#9A958D', '#BDB7AB'); AROOF, ABLUE, AWAX, AFL = '#2C4684', '#35548E', '#A02E2C', (3.7, 6.9, 10.0, 13.0); CUT = ('#A7A29C', '#9D9995', '#B9B3AA', '#A29FA2')
+AST = ('#A9A49A', '#9A958D', '#BDB7AB'); AROOF, ABLUE, AWAX, AFL = '#2C4684', '#35548E', '#A02E2C', (3.7, 6.9, 10.0, 13.0); ACUT = ('#A7A29C', '#9D9995', '#B9B3AA', '#A29FA2')
 def cut_box(mb, x0, x1, y0, y1, z, h, k=1., c=.022):
     """Lastra squadrata con spigolo smussato e consumato: pedata, naso chiaro, alzata, fianchi."""
     P_ = [(x0, y0, z-h), (x1, y0, z-h), (x0, y0, z-c), (x1, y0, z-c), (x0+c*.4, y0+c, z), (x1-c*.4, y0+c, z), (x0, y1, z), (x1, y1, z), (x0, y1, z-h), (x1, y1, z-h)]
@@ -10,7 +10,7 @@ def cut_box(mb, x0, x1, y0, y1, z, h, k=1., c=.022):
     mb.add(vs, F, us, cs, smooth=False)
 def cut_wall(mb, R, spans, z0, z1, d=.05, row=.40, wd=(.7, 1.2), c=.020, col=None):
     """Muro di conci squadrati a corsi regolari e giunti sfalsati, smusso in luce sopra e in ombra sotto. Dietro resta il piano scuro delle fughe."""
-    n = max(1, round((z1-z0)/row)); g = .006; tones = col or CUT
+    n = max(1, round((z1-z0)/row)); g = .006; tones = col or ACUT
     for r_ in range(n):
         a, b = lerp(z0, z1, r_/n), lerp(z0, z1, (r_+1)/n)
         for s0, s1 in spans(a, b):
@@ -38,7 +38,7 @@ def cut_arch(mb, cx, r, zs, n, h=.30, d=.16, y=0):
 def cut_win(mb, R, x, z, w=.78, h=1.35, lit=True, shut=None, hood=True):
     """Finestra con cornice di pietra squadrata, davanzale su mensole e cappello sporgente."""
     with put(mb, x, -.03, z): win(mb, R, w, h, frame=HWD, lit=lit, box=False, shutters=shut)
-    with tint(mb, CUT[2]):
+    with tint(mb, ACUT[2]):
         for x0, x1, z_, h_, d in ((x-w/2-.20, x+w/2+.20, z+h+.17, .15, .15),)+(((x-w/2-.30, x+w/2+.30, z+h+.26, .09, .25),) if hood else ())+((x-w/2-.24, x+w/2+.24, z-.02, .12, .21),)+(() if shut else ((x-w/2-.18, x-w/2-.04, z+h+.03, h+.04, .12), (x+w/2+.04, x+w/2+.18, z+h+.03, h+.04, .12))): cut_box(mb, x0, x1, -d, 0, z_, h_)
         if C.lod == 0: [cut_box(mb, x+sg*(w/2+.06)-.06, x+sg*(w/2+.06)+.06, -.13, 0, z-.13, .15, .85) for sg in (-1, 1)]
 def cornice(mb, x0, x1, z, prof=((.20, .24),), m=2.2):
@@ -46,7 +46,7 @@ def cornice(mb, x0, x1, z, prof=((.20, .24),), m=2.2):
     n = max(1, round((x1-x0)/m))
     for h, d in prof:
         z += h
-        with tint(mb, CUT[2]): [cut_box(mb, lerp(x0, x1, i/n)+.003, lerp(x0, x1, (i+1)/n)-.003, -d, .02, z, h, .96+.06*(i % 2)) for i in range(n)]
+        with tint(mb, ACUT[2]): [cut_box(mb, lerp(x0, x1, i/n)+.003, lerp(x0, x1, (i+1)/n)-.003, -d, .02, z, h, .96+.06*(i % 2)) for i in range(n)]
 def grey(fn):
     """Lo stesso repertorio di hold.py con la pietra grigia del viale."""
     def go(R):

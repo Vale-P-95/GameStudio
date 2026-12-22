@@ -61193,3 +61193,8 @@ Mancano: le figure di Pim e del barcaiolo (nessun concept né modello) e i loro 
 
 Mancano: le figure di Pim e del barcaiolo (nessun concept né modello) e i loro ritratti, le figure nel livello. Le scelte sono in `GameSession.story` (`StoryState`) e finiscono nel salvataggio.
 
+## 13. Comandi (I-101, fatto il 22/12)
+
+`ControlsScreen`, dal libro: tastiera e controller per ogni azione, scambio se l'input è già usato, salvataggio in `user://settings.cfg`, ripristino. Esc e Start restano alla pausa. Fatta sul kit, senza l'add-on Maaack (avrebbe richiesto di rifarne tutto lo stile). Manca: nomi PlayStation nella schermata e sensibilità/inversione della camera.
+
+![Comandi](../../production/qa/evidence/dialogue/comandi.jpg)

@@ -40,8 +40,18 @@ func _draw() -> void:
 	if kind == &"sheet":
 		fit = minf(_scale, size.y / _box.texture.get_height())
 	var area := Rect2(Vector2.ZERO, size / fit)
+	# Past the painting's size the tiles show their joins: stretch instead.
+	for box: StyleBoxTexture in [_box, _shade]:
+		box.axis_stretch_horizontal = _axis(area.size.x, box.texture.get_width())
+		box.axis_stretch_vertical = _axis(area.size.y, box.texture.get_height())
 	if shadow:
 		draw_set_transform(Vector2(UiKit.px(8), UiKit.px(12)), 0.0, Vector2(fit, fit))
 		draw_style_box(_shade, area)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(fit, fit))
 	draw_style_box(_box, area)
+
+
+static func _axis(length: float, painted: int) -> StyleBoxTexture.AxisStretchMode:
+	if length > painted:
+		return StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+	return StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
