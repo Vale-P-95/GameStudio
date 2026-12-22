@@ -19,6 +19,7 @@ func test_all_eight_families_are_listed() -> void:
 
 func test_only_families_with_a_moveset_are_playable() -> void:
 	assert_bool(_model.is_playable(&"pole")).is_true()
+	assert_bool(_model.is_playable(&"blade")).is_true()
 	assert_bool(_model.is_playable(&"maul")).is_false()
 
 

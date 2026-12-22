@@ -1,0 +1,376 @@
+{
+ "id": "hollow_plains_thorn_tree",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 11.8,
+   "result": {
+    "step": "prep",
+    "tris_raw": 497300,
+    "welded_verts": 58242,
+    "parts_found": 2,
+    "parts_kept": 2,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 4.2768,
+    "height_total_m": 3.5,
+    "tris_high": 497300,
+    "dimensions_m": [
+     0.861,
+     0.704,
+     0.818
+    ],
+    "seconds": 10.8
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 9.9,
+   "result": {
+    "step": "decimate",
+    "tris_before": 497300,
+    "tris_low": 16000,
+    "opposite_face_edges": 1295,
+    "edges": 24000,
+    "seconds": 8.5
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 1.4,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "hollow_plains_thorn_tree": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/pozzo/out6/hollow_plains_thorn_tree/_work/hollow_plains_thorn_tree_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 222.6,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.1181,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Hollow_Plains_Thorn_Tree_N.png",
+     "basecolor": "//../textures/T_Hollow_Plains_Thorn_Tree_BC.png",
+     "roughness": "//../textures/T_Hollow_Plains_Thorn_Tree_R.png",
+     "ao": "//../textures/T_Hollow_Plains_Thorn_Tree_AO.png"
+    },
+    "saved": "/tmp/pozzo/out6/hollow_plains_thorn_tree/_work/hollow_plains_thorn_tree_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 1.9,
+   "result": {
+    "ok": true,
+    "material": "M_Hollow_Plains_Thorn_Tree",
+    "maps": {
+     "basecolor": "T_Hollow_Plains_Thorn_Tree_BC.png",
+     "roughness": "T_Hollow_Plains_Thorn_Tree_R.png",
+     "ao": "T_Hollow_Plains_Thorn_Tree_AO.png",
+     "normal": "T_Hollow_Plains_Thorn_Tree_N.png"
+    },
+    "assigned": [
+     "hollow_plains_thorn_tree"
+    ],
+    "saved": "/tmp/pozzo/out6/hollow_plains_thorn_tree/_work/hollow_plains_thorn_tree_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Hollow_Plains_Thorn_Tree"
+    ],
+    "images": [
+     "//textures/T_Hollow_Plains_Thorn_Tree_AO.png",
+     "//textures/T_Hollow_Plains_Thorn_Tree_BC.png",
+     "//textures/T_Hollow_Plains_Thorn_Tree_N.png",
+     "//textures/T_Hollow_Plains_Thorn_Tree_R.png"
+    ],
+    "tris": 16000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+     "floating/detached part in hollow_plains_thorn_tree (87 verts at [-1.526, 0.168, 0.511])"
+    ],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": 0.001,
+    "zfighting": [],
+    "floating": [
+     {
+      "object": "hollow_plains_thorn_tree",
+      "island_verts": 87,
+      "center": [
+       -1.526,
+       0.168,
+       0.511
+      ]
+     }
+    ],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "hollow_plains_thorn_tree": {
+      "verts": 7964,
+      "faces": 16000,
+      "tris": 16000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 2.38,
+      "uv_coverage_pct": 29.0
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 1.0,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "hollow_plains_thorn_tree": {
+      "LOD0": 16000,
+      "LOD1": 4800,
+      "LOD2": 1600
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/pozzo/out6/hollow_plains_thorn_tree/hollow_plains_thorn_tree.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out6/hollow_plains_thorn_tree/hollow_plains_thorn_tree.glb",
+      "ok": true,
+      "kb": 30452.8,
+      "objects": [
+       "hollow_plains_thorn_tree"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 16000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/pozzo/out6/hollow_plains_thorn_tree/hollow_plains_thorn_tree.glb",
+    "bytes": 31183668,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 16000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.6840032,
+      3.0093477,
+      3.4989993
+     ],
+     "center_m": [
+      -0.001449882984161377,
+      0.00028228759765625,
+      1.7505351557047106
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 16000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.6840032,
+      3.0093477,
+      3.4989993
+     ],
+     "center_m": [
+      -0.001449882984161377,
+      0.00028228759765625,
+      1.7505351557047106
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out6/hollow_plains_thorn_tree/hollow_plains_thorn_tree_LOD1.glb",
+      "ok": true,
+      "kb": 29944.8,
+      "objects": [
+       "hollow_plains_thorn_tree_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 4800,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out6/hollow_plains_thorn_tree/hollow_plains_thorn_tree_LOD2.glb",
+      "ok": true,
+      "kb": 29770.4,
+      "objects": [
+       "hollow_plains_thorn_tree_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1600,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 169.2,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/pozzo/out6/hollow_plains_thorn_tree/review/hollow_plains_thorn_tree_clay_34.png",
+     "/tmp/pozzo/out6/hollow_plains_thorn_tree/review/hollow_plains_thorn_tree_color_34.png",
+     "/tmp/pozzo/out6/hollow_plains_thorn_tree/review/hollow_plains_thorn_tree_clay_laterale.png",
+     "/tmp/pozzo/out6/hollow_plains_thorn_tree/review/hollow_plains_thorn_tree_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": false,
+ "qa_errors": [
+  "floating/detached part in hollow_plains_thorn_tree (87 verts at [-1.526, 0.168, 0.511])"
+ ],
+ "export_pass": true,
+ "tris": 16000,
+ "dimensions_m": [
+  3.6840032,
+  3.0093477,
+  3.4989993
+ ],
+ "seconds": 431.3
+}

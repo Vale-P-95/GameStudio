@@ -65,6 +65,10 @@ anche nei TOML:
   cuciture e grana restano dove i poligoni calano.
 - **Texture:** 4096 px (`bake_res`); la testa a 3-4 volte i texel del corpo (`head_density` 3,5, `head_frac` la fascia
   della testa, `head_axis` z per i bipedi, y per i quadrupedi a muso basso).
+- **UV per le basi image-to-3D** (`uv_tool = "xatlas"`, dal 22/12): sulle mesh ridotte lo smart project crea migliaia di
+  schegge e usa poca texture (copertura misurata dalla QA: circa 8% su Jorōgumo e Nue). `blender/uv_xatlas.py` fa isole grandi e
+  porta la copertura al 16-18%, cioè il doppio dei texel sul volto. Serve `pip install xatlas scipy` nel Python di Blender; il
+  default resta `"smart"`.
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
 - **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.

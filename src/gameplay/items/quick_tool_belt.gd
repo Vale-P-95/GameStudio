@@ -12,6 +12,11 @@ var _charges: Array[int] = []
 
 
 func _init(slot_tools: Array[QuickToolData] = []) -> void:
+	equip(slot_tools)
+
+
+## Puts `slot_tools` in the slots, with full charges.
+func equip(slot_tools: Array[QuickToolData]) -> void:
 	tools = slot_tools.duplicate()
 	tools.resize(SLOTS)
 	_charges.resize(SLOTS)

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"blade_air"
+display_name = "Falling cut"
+damage = 1.5
+poise_damage = 1.7
+knockback = 2.5
+windup = 0.1
+active = 0.4
+recovery = 0.38
+hitstop = 0.06
+shake = 0.28
+stamina_cost = 1.4
+reach = 1.8
+anim = &"hook_attack"
+until_ground = true
+dive_speed = 6.0

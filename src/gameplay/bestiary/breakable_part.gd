@@ -42,11 +42,19 @@ func can_be_hit() -> bool:
 
 ## Damages the part with the raw hit, then forwards it to Resolve.
 func apply_damage(info: DamageInfo) -> float:
-	if not is_broken() and (info.ranged or not ranged_only):
-		hp = maxf(hp - part_damage(info), 0.0)
-		if is_broken():
-			_break()
+	damage_part(info)
 	return resolve.apply_damage(info) if resolve != null else 0.0
+
+
+## Damages the part alone, leaving Resolve as it is. Returns false when the
+## part is already broken or this hit cannot hurt it.
+func damage_part(info: DamageInfo) -> bool:
+	if is_broken() or (ranged_only and not info.ranged):
+		return false
+	hp = maxf(hp - part_damage(info), 0.0)
+	if is_broken():
+		_break()
+	return true
 
 
 ## Damage the part itself takes from a hit, after part bonuses.

@@ -1,0 +1,358 @@
+{
+ "id": "jorogumo",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 12.1,
+   "result": {
+    "step": "prep",
+    "tris_raw": 455334,
+    "welded_verts": 46588,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 3.752,
+    "height_total_m": 1.75,
+    "tris_high": 455332,
+    "dimensions_m": [
+     0.98,
+     0.951,
+     0.466
+    ],
+    "seconds": 10.4
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.0,
+   "result": {
+    "step": "decimate",
+    "tris_before": 455332,
+    "tris_low": 100000,
+    "opposite_face_edges": 1073,
+    "edges": 150000,
+    "seconds": 6.3
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 20.3,
+   "result": {
+    "isole": 1262,
+    "copertura": 0.469,
+    "atlanti": 1,
+    "facce_senza_area": 2,
+    "tela": [
+     5210,
+     5165
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 367.5,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.003,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Jorogumo_N.png",
+     "basecolor": "//../textures/T_Jorogumo_BC.png",
+     "roughness": "//../textures/T_Jorogumo_R.png",
+     "ao": "//../textures/T_Jorogumo_AO.png"
+    },
+    "saved": "/tmp/w/out2/jorogumo/_work/jorogumo_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 1.5,
+   "result": {
+    "ok": true,
+    "material": "M_Jorogumo",
+    "maps": {
+     "basecolor": "T_Jorogumo_BC.png",
+     "roughness": "T_Jorogumo_R.png",
+     "ao": "T_Jorogumo_AO.png",
+     "normal": "T_Jorogumo_N.png"
+    },
+    "assigned": [
+     "jorogumo"
+    ],
+    "saved": "/tmp/w/out2/jorogumo/_work/jorogumo_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 1.0,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Jorogumo"
+    ],
+    "images": [
+     "//textures/T_Jorogumo_AO.png",
+     "//textures/T_Jorogumo_BC.png",
+     "//textures/T_Jorogumo_N.png",
+     "//textures/T_Jorogumo_R.png"
+    ],
+    "tris": 100000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 4.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: jorogumo (1 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": -0.0001,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "jorogumo",
+      "tri_pairs": 1
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "jorogumo": {
+      "verts": 49914,
+      "faces": 100000,
+      "tris": 100000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 15.8
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "jorogumo": {
+      "LOD0": 100000,
+      "LOD1": 50000,
+      "LOD2": 20000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/w/out2/jorogumo/jorogumo.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/jorogumo/jorogumo.glb",
+      "ok": true,
+      "kb": 38765.4,
+      "objects": [
+       "jorogumo"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 100000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/w/out2/jorogumo/jorogumo.glb",
+    "bytes": 39695732,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.6771908,
+      3.567795,
+      1.7501024
+     ],
+     "center_m": [
+      -9.632110595703125e-05,
+      9.632110595703125e-05,
+      0.8749188758956734
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 100000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      3.6771908,
+      3.567795,
+      1.7501024
+     ],
+     "center_m": [
+      -9.632110595703125e-05,
+      9.632110595703125e-05,
+      0.8749188758956734
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 3.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/jorogumo/jorogumo_LOD1.glb",
+      "ok": true,
+      "kb": 36614.3,
+      "objects": [
+       "jorogumo_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 50000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 3.8,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/w/out2/jorogumo/jorogumo_LOD2.glb",
+      "ok": true,
+      "kb": 35593.6,
+      "objects": [
+       "jorogumo_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 20000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.6,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 100000,
+ "dimensions_m": [
+  3.6771908,
+  3.567795,
+  1.7501024
+ ],
+ "error": "10_review fallito (codice -6); vedi /tmp/w/out2/jorogumo/pipeline_log.txt",
+ "seconds": 22.4
+}

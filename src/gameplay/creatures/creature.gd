@@ -71,6 +71,7 @@ func _ready() -> void:
 	add_to_group(LockOn.GROUP)
 	resolve.configure(data)
 	resolve.posture_broken.connect(_on_posture_broken)
+	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)
 	resolve.damaged.connect(_on_damaged_interrupt)
 	Events.actor_died.connect(_on_actor_died)
@@ -153,7 +154,7 @@ func can_see(node: Node3D) -> bool:
 
 ## Starts `attack`. Returns false while another attack runs.
 func start_attack(attack: AttackData) -> bool:
-	if is_attacking() or resolve.is_stunned() or resolve.has_yielded():
+	if is_attacking() or resolve.is_incapacitated() or resolve.has_yielded():
 		return false
 	current_attack = attack
 	_attack_time = 0.0
@@ -361,7 +362,7 @@ func _on_damaged_interrupt(info: DamageInfo) -> void:
 ## A bait landed: a hungry creature within smell range follows it for
 ## `seconds`, then forgets it (mossa 28).
 func smell_bait(bait: Node3D, seconds: float) -> void:
-	if bait_smell_range <= 0.0 or resolve.is_stunned() or resolve.has_yielded():
+	if bait_smell_range <= 0.0 or resolve.is_incapacitated() or resolve.has_yielded():
 		return
 	if global_position.distance_to(bait.global_position) > bait_smell_range:
 		return

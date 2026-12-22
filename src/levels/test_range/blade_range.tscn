@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/test_range/test_range.tscn" id="1_range"]
+[ext_resource type="Script" path="res://src/levels/test_range/loadout_override.gd" id="2_loadout"]
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="3_weapon"]
+[ext_resource type="Resource" path="res://src/resources/weapons/serpent_blade.tres" id="4_serpent"]
+[ext_resource type="Resource" path="res://src/resources/weapons/reed_sickle.tres" id="5_sickle"]
+
+[node name="BladeRange" instance=ExtResource("1_range")]
+
+[node name="LoadoutOverride" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2_loadout")
+player = NodePath("../Player")
+melee_weapons = Array[ExtResource("3_weapon")]([ExtResource("4_serpent"), ExtResource("5_sickle")])

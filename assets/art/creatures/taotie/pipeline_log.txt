@@ -1,0 +1,163 @@
+
+===== 1_prep =====
+/tmp/w/blender -b --factory-startup --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/prep.py -- /tmp/w/out2/taotie/_work/job.json
+01:41:30 | INFO: Data are loaded, start creating Blender stuff
+01:41:30 | INFO: Blender create Mesh node node_0
+01:41:32 | INFO: glTF import finished in 2.06s
+Info: Saved as "taotie_high.blend"
+RESULT {"step": "prep", "tris_raw": 821456, "welded_verts": 94392, "parts_found": 4, "parts_kept": 2, "holes_filled": 0, "boundary_edges": 1441, "nonmanifold_edges": 1442, "facing": "-Y", "scale": 1.7691, "height_total_m": 1.6, "tris_high": 815914, "dimensions_m": [0.873, 0.875, 0.904], "seconds": 20.1}
+/home/user/GameStudio/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+/tmp/w/blender -b /tmp/w/out2/taotie/_work/taotie_high.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/decimate.py -- /tmp/w/out2/taotie/_work/job.json
+00:00.310  blend            | Read blend: "/tmp/w/out2/taotie/_work/taotie_high.blend"
+Info: Saved as "taotie_low.blend"
+RESULT {"step": "decimate", "tris_before": 815914, "tris_low": 99999, "opposite_face_edges": 2770, "edges": 150115, "seconds": 13.8}
+
+===== 4_uv =====
+/tmp/w/blender -b /tmp/w/out2/taotie/_work/taotie_low.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/uv_xatlas.py -- taotie --head-frac 0.2 --head-axis z --density 1 --res 4096 --save /tmp/w/out2/taotie/_work/taotie_uv.blend
+00:00.553  blend            | Read blend: "/tmp/w/out2/taotie/_work/taotie_low.blend"
+Info: Saved as "taotie_uv.blend"
+RESULT {"isole": 1929, "copertura": 0.53, "atlanti": 1, "facce_senza_area": 6, "tela": [4871, 4903]}
+
+===== 5_bake =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/_work/taotie_uv.blend /home/user/GameStudio/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low taotie --high taotie_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out /tmp/w/out2/taotie/textures --name Taotie --save /tmp/w/out2/taotie/_work/taotie_baked.blend --extrusion 0.003
+{"ok":true,"device":"CPU","extrusion":0.003,"res":4096,"maps":{"normal":"//../textures/T_Taotie_N.png","basecolor":"//../textures/T_Taotie_BC.png","roughness":"//../textures/T_Taotie_R.png","ao":"//../textures/T_Taotie_AO.png"},"saved":"/tmp/w/out2/taotie/_work/taotie_baked.blend"}
+
+===== 6_materiale =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/_work/taotie_baked.blend /home/user/GameStudio/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Taotie --textures /tmp/w/out2/taotie/textures --objects taotie --save /tmp/w/out2/taotie/_work/taotie_mat.blend
+{"ok":true,"material":"M_Taotie","maps":{"basecolor":"T_Taotie_BC.png","roughness":"T_Taotie_R.png","ao":"T_Taotie_AO.png","normal":"T_Taotie_N.png"},"assigned":["taotie"],"saved":"/tmp/w/out2/taotie/_work/taotie_mat.blend"}
+
+===== 7_finalize =====
+/tmp/w/blender -b /tmp/w/out2/taotie/_work/taotie_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- /tmp/w/out2/taotie/_work/job.json
+00:00.408  blend            | Read blend: "/tmp/w/out2/taotie/_work/taotie_mat.blend"
+Info: Deleted 9 data-block(s)
+Info: Saved as "taotie.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "taotie.blend"
+RESULT {"step": "finalize", "materials": ["M_Taotie"], "images": ["//textures/T_Taotie_AO.png", "//textures/T_Taotie_BC.png", "//textures/T_Taotie_N.png", "//textures/T_Taotie_R.png"], "tris": 99999}
+
+===== 8_qa =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects taotie --profile game --max-tris 105000
+{"ok":true,"pass":false,"errors":["taotie: 3 zero-area UV faces","taotie: 1 edges with inconsistent face winding"],"warnings":["taotie: non-manifold edges=1 wire=0","hidden back-to-back faces: taotie (88 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0003,"zfighting":[],"floating":[],"back_to_back":[{"where":"taotie","tri_pairs":88}],"enclosed":[],"objects":{"taotie":{"verts":49841,"faces":99999,"tris":99999,"ngons":0,"boundary_edges":234,"nonmanifold_edges":1,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":1,"duplicate_verts":0,"islands":2,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":3,"uv_overlap_pct":0.0,"uv_coverage_pct":17.5}}}
+
+===== 8_lod =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects taotie --mode collapse --ratios 0.5 0.2 --save /tmp/w/out2/taotie/taotie.blend
+{"ok":true,"mode":"collapse","lods":{"taotie":{"LOD0":99999,"LOD1":49999,"LOD2":19999}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"/tmp/w/out2/taotie/taotie.blend"}
+
+===== 9_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie --out /tmp/w/out2/taotie/taotie.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie.glb","ok":true,"kb":44702.5,"objects":["taotie"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":99999,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file /tmp/w/out2/taotie/taotie.glb --source-objects taotie --max-tris 105000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/w/out2/taotie/taotie.glb","bytes":45775328,"frame":1,"source":{"meshes":1,"tris":99999,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.5454725,1.5476074,1.6005386],"center_m":[0.00013065338134765625,-0.00010967254638671875,0.7999270620348398],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":99999,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.5454725,1.5476074,1.6005386],"center_m":[0.00013065338134765625,-0.00010967254638671875,0.7999270620348398],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie_LOD1 --out /tmp/w/out2/taotie/taotie_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie_LOD1.glb","ok":true,"kb":42546.1,"objects":["taotie_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":49999,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie_LOD2 --out /tmp/w/out2/taotie/taotie_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie_LOD2.glb","ok":true,"kb":41507.4,"objects":["taotie_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":19999,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/w/blender -b /tmp/w/out2/taotie/taotie.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- /tmp/w/out2/taotie/_work/job.json
+00:00.460  blend            | Read blend: "/tmp/w/out2/taotie/taotie.blend"
+00:00.534  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+
+##### ripresa dal passo 7: i triangoli senza area UV spostati di un quarto di pixel #####
+
+===== 7_finalize =====
+/tmp/w/blender -b /tmp/w/out2/taotie/_work/taotie_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- /tmp/w/out2/taotie/_work/job.json
+00:00.400  blend            | Read blend: "/tmp/w/out2/taotie/_work/taotie_mat.blend"
+Info: Deleted 9 data-block(s)
+Info: Saved as "taotie.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "taotie.blend"
+RESULT {"step": "finalize", "materials": ["M_Taotie"], "images": ["//textures/T_Taotie_AO.png", "//textures/T_Taotie_BC.png", "//textures/T_Taotie_N.png", "//textures/T_Taotie_R.png"], "tris": 99999}
+
+===== 8_qa =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects taotie --profile game --max-tris 105000
+{"ok":true,"pass":false,"errors":["taotie: 1 edges with inconsistent face winding"],"warnings":["taotie: non-manifold edges=1 wire=0","hidden back-to-back faces: taotie (88 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0003,"zfighting":[],"floating":[],"back_to_back":[{"where":"taotie","tri_pairs":88}],"enclosed":[],"objects":{"taotie":{"verts":49841,"faces":99999,"tris":99999,"ngons":0,"boundary_edges":234,"nonmanifold_edges":1,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":1,"duplicate_verts":0,"islands":2,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":17.5}}}
+
+===== 8_lod =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects taotie --mode collapse --ratios 0.5 0.2 --save /tmp/w/out2/taotie/taotie.blend
+{"ok":true,"mode":"collapse","lods":{"taotie":{"LOD0":99999,"LOD1":49999,"LOD2":19999}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"/tmp/w/out2/taotie/taotie.blend"}
+
+===== 9_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie --out /tmp/w/out2/taotie/taotie.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie.glb","ok":true,"kb":44702.5,"objects":["taotie"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":99999,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file /tmp/w/out2/taotie/taotie.glb --source-objects taotie --max-tris 105000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/w/out2/taotie/taotie.glb","bytes":45775372,"frame":1,"source":{"meshes":1,"tris":99999,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.5454725,1.5476074,1.6005386],"center_m":[0.00013065338134765625,-0.00010967254638671875,0.7999270620348398],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":99999,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.5454725,1.5476074,1.6005386],"center_m":[0.00013065338134765625,-0.00010967254638671875,0.7999270620348398],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie_LOD1 --out /tmp/w/out2/taotie/taotie_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie_LOD1.glb","ok":true,"kb":42546.1,"objects":["taotie_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":49999,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie_LOD2 --out /tmp/w/out2/taotie/taotie_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie_LOD2.glb","ok":true,"kb":41507.4,"objects":["taotie_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":19999,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/w/blender -b /tmp/w/out2/taotie/taotie.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- /tmp/w/out2/taotie/_work/job.json
+00:00.287  blend            | Read blend: "/tmp/w/out2/taotie/taotie.blend"
+00:00.339  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+
+##### ripresa dal passo 7: tolta una faccia di 5e-8 m2 con verso incoerente #####
+
+===== 7_finalize =====
+/tmp/w/blender -b /tmp/w/out2/taotie/_work/taotie_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- /tmp/w/out2/taotie/_work/job.json
+00:00.464  blend            | Read blend: "/tmp/w/out2/taotie/_work/taotie_mat.blend"
+Info: Deleted 9 data-block(s)
+Info: Saved as "taotie.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "taotie.blend"
+RESULT {"step": "finalize", "materials": ["M_Taotie"], "images": ["//textures/T_Taotie_AO.png", "//textures/T_Taotie_BC.png", "//textures/T_Taotie_N.png", "//textures/T_Taotie_R.png"], "tris": 99998}
+
+===== 8_qa =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects taotie --profile game --max-tris 105000
+{"ok":true,"pass":true,"errors":[],"warnings":["taotie: non-manifold edges=0 wire=2","hidden back-to-back faces: taotie (88 pairs) - delete to save tris"],"skipped":[],"ground_z":-0.0003,"zfighting":[],"floating":[],"back_to_back":[{"where":"taotie","tri_pairs":88}],"enclosed":[],"objects":{"taotie":{"verts":49841,"faces":99998,"tris":99998,"ngons":0,"boundary_edges":232,"nonmanifold_edges":0,"wire_edges":2,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":2,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":17.5}}}
+
+===== 8_lod =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects taotie --mode collapse --ratios 0.5 0.2 --save /tmp/w/out2/taotie/taotie.blend
+{"ok":true,"mode":"collapse","lods":{"taotie":{"LOD0":99998,"LOD1":49998,"LOD2":19998}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"/tmp/w/out2/taotie/taotie.blend"}
+
+===== 9_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie --out /tmp/w/out2/taotie/taotie.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie.glb","ok":true,"kb":44702.4,"objects":["taotie"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":99998,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file /tmp/w/out2/taotie/taotie.glb --source-objects taotie --max-tris 105000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/w/out2/taotie/taotie.glb","bytes":45775228,"frame":1,"source":{"meshes":1,"tris":99998,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.5454725,1.5476074,1.6005386],"center_m":[0.00013065338134765625,-0.00010967254638671875,0.7999270620348398],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":99998,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[1.5454725,1.5476074,1.6005386],"center_m":[0.00013065338134765625,-0.00010967254638671875,0.7999270620348398],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie_LOD1 --out /tmp/w/out2/taotie/taotie_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie_LOD1.glb","ok":true,"kb":42546.0,"objects":["taotie_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":49998,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/tmp/bv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/w/out2/taotie/taotie.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects taotie_LOD2 --out /tmp/w/out2/taotie/taotie_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/w/out2/taotie/taotie_LOD2.glb","ok":true,"kb":41507.2,"objects":["taotie_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":19998,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/w/blender -b /tmp/w/out2/taotie/taotie.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- /tmp/w/out2/taotie/_work/job.json
+00:00.383  blend            | Read blend: "/tmp/w/out2/taotie/taotie.blend"
+00:00.446  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory

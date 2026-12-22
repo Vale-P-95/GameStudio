@@ -255,6 +255,8 @@ func equip(index: int) -> void:
 		var ranged := stats.ranged_weapon
 		_sling_attack = ranged.build_attack(ranged.family.light_moves[0])
 		_sling_aimed = ranged.build_attack(ranged.family.heavy_move)
+	if trail != null:
+		trail.fit(weapon.get_trail_span())
 	weapon_changed.emit(weapon)
 
 

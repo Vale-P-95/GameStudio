@@ -105,6 +105,20 @@ func test_a_hero_model_replaces_the_parts() -> void:
 	model.free()
 
 
+func test_hero_models_point_the_head_forward_like_the_parts() -> void:
+	for id: String in ["punt_pole", "pole_billhook", "marsh_fork", "serpent_blade", "reed_sickle"]:
+		var weapon: Weapon = load("res://src/resources/weapons/%s.tres" % id)
+		var model := WeaponVisual.build(weapon)
+		var hero := model.get_node("Hero") as Node3D
+		var box := AABB()
+		for mesh: MeshInstance3D in hero.find_children("*", "MeshInstance3D", true, false):
+			box = box.merge(_relative(hero, mesh) * mesh.get_aabb())
+		box = hero.transform * box
+		assert_float(-box.position.z).override_failure_message(id).is_greater(box.end.z)
+		assert_float(box.size.z).override_failure_message(id).is_greater(box.size.y)
+		model.free()
+
+
 func test_stock_punt_pole_shows_the_whole_model() -> void:
 	var model := WeaponVisual.build(load(PUNT_POLE))
 	assert_object(model.get_node_or_null("Hero")).is_not_null()
@@ -129,3 +143,13 @@ func test_hero_without_stock_parts_always_shows() -> void:
 	var weapon := _sickle()
 	weapon.hero_scene = (load(PUNT_POLE) as Weapon).hero_scene
 	assert_bool(weapon.shows_hero()).is_true()
+
+
+## Transform of `node` in `root`'s space, for nodes outside the tree.
+func _relative(root: Node3D, node: Node3D) -> Transform3D:
+	var xf := Transform3D.IDENTITY
+	var current: Node = node
+	while current != root:
+		xf = (current as Node3D).transform * xf
+		current = current.get_parent()
+	return xf

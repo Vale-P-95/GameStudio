@@ -2,7 +2,7 @@
 
 File generato da `strumenti/genera_indice.py`: non modificarlo a mano, rilancia lo script dopo ogni nuova scheda, concept, modello o immagine.
 
-Creature: 104 · schede di dettaglio: 104 · prompt pronti: 46 · concept 2D: 25 · modelli 3D: 25 · immagini nel bestiario: 19.
+Creature: 104 · schede di dettaglio: 104 · prompt pronti: 48 · concept 2D: 27 · modelli 3D: 27 · immagini nel bestiario: 21.
 
 Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Claude, che si aggiornano insieme. La terra viene dal file della scheda di dettaglio.
 
@@ -16,7 +16,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Hodag | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Idra | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
 | Inkanyamba | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
-| Jorōgumo | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) |  |  |  |  |
+| Jorōgumo | Acque dolci e paludi | senza terra | [acque-dolci](schede-dettaglio/acque-dolci.md) | sì | sì | sì | sì |
 | Kappa | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Kelpie | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì | sì |
 | Makara | Acque dolci e paludi | Stillmere | [stillmere](schede-dettaglio/stillmere.md) | sì | sì | sì |  |
@@ -84,7 +84,7 @@ Le immagini nel bestiario valgono sia per `bestiario.md` sia per il documento Cl
 | Nunda | Pianure, deserti e steppe | Scrivenhold | [scrivenhold](schede-dettaglio/scrivenhold.md) | sì |  |  |  |
 | Púca | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
 | Qilin | Pianure, deserti e steppe | Hollow Plains | [hollow-plains](schede-dettaglio/hollow-plains.md) | sì |  |  |  |
-| Taotie | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  |  |  |  |
+| Taotie | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) | sì | sì | sì | sì |
 | Tepegöz | Pianure, deserti e steppe | senza terra | [pianure](schede-dettaglio/pianure.md) |  | sì | sì |  |
 | Anzû | Cieli | Eight Vales | [eight-vales](schede-dettaglio/eight-vales.md) | sì |  |  |  |
 | Garuda | Cieli | senza terra | [mari-e-cieli](schede-dettaglio/mari-e-cieli.md) |  |  |  |  |

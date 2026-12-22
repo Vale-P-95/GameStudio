@@ -1,0 +1,364 @@
+{
+ "id": "cedar_deep_giant_trunk",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 5.0,
+   "result": {
+    "step": "prep",
+    "tris_raw": 499554,
+    "welded_verts": 24853,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 14.2496,
+    "height_total_m": 12.0,
+    "tris_high": 499554,
+    "dimensions_m": [
+     0.767,
+     0.759,
+     0.842
+    ],
+    "seconds": 4.5
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 6.3,
+   "result": {
+    "step": "decimate",
+    "tris_before": 499554,
+    "tris_low": 12000,
+    "opposite_face_edges": 245,
+    "edges": 18000,
+    "seconds": 5.8
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "cedar_deep_giant_trunk": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/envq/out/cedar_deep_giant_trunk/_work/cedar_deep_giant_trunk_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 76.8,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.38995,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Cedar_Deep_Giant_Trunk_N.png",
+     "basecolor": "//../textures/T_Cedar_Deep_Giant_Trunk_BC.png",
+     "roughness": "//../textures/T_Cedar_Deep_Giant_Trunk_R.png",
+     "ao": "//../textures/T_Cedar_Deep_Giant_Trunk_AO.png"
+    },
+    "saved": "/tmp/envq/out/cedar_deep_giant_trunk/_work/cedar_deep_giant_trunk_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "ok": true,
+    "material": "M_Cedar_Deep_Giant_Trunk",
+    "maps": {
+     "basecolor": "T_Cedar_Deep_Giant_Trunk_BC.png",
+     "roughness": "T_Cedar_Deep_Giant_Trunk_R.png",
+     "ao": "T_Cedar_Deep_Giant_Trunk_AO.png",
+     "normal": "T_Cedar_Deep_Giant_Trunk_N.png"
+    },
+    "assigned": [
+     "cedar_deep_giant_trunk"
+    ],
+    "saved": "/tmp/envq/out/cedar_deep_giant_trunk/_work/cedar_deep_giant_trunk_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.6,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Cedar_Deep_Giant_Trunk"
+    ],
+    "images": [
+     "//textures/T_Cedar_Deep_Giant_Trunk_AO.png",
+     "//textures/T_Cedar_Deep_Giant_Trunk_BC.png",
+     "//textures/T_Cedar_Deep_Giant_Trunk_N.png",
+     "//textures/T_Cedar_Deep_Giant_Trunk_R.png"
+    ],
+    "tris": 12000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 1.3,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=0.0028 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": 0.0028,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "cedar_deep_giant_trunk": {
+      "verts": 6000,
+      "faces": 12000,
+      "tris": 12000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 39.4
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "cedar_deep_giant_trunk": {
+      "LOD0": 12000,
+      "LOD1": 3600,
+      "LOD2": 1200
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/envq/out/cedar_deep_giant_trunk/cedar_deep_giant_trunk.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.1,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_giant_trunk/cedar_deep_giant_trunk.glb",
+      "ok": true,
+      "kb": 18884.5,
+      "objects": [
+       "cedar_deep_giant_trunk"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 12000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/envq/out/cedar_deep_giant_trunk/cedar_deep_giant_trunk.glb",
+    "bytes": 19337708,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 12000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      10.9170952,
+      10.8198881,
+      11.9955385
+     ],
+     "center_m": [
+      0.0024514198303222656,
+      -0.004836082458496094,
+      6.000545603921637
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 12000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      10.9170952,
+      10.8198881,
+      11.9955385
+     ],
+     "center_m": [
+      0.0024514198303222656,
+      -0.004836082458496094,
+      6.000545603921637
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_giant_trunk/cedar_deep_giant_trunk_LOD1.glb",
+      "ok": true,
+      "kb": 18587.5,
+      "objects": [
+       "cedar_deep_giant_trunk_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 3600,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.2,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/envq/out/cedar_deep_giant_trunk/cedar_deep_giant_trunk_LOD2.glb",
+      "ok": true,
+      "kb": 18493.7,
+      "objects": [
+       "cedar_deep_giant_trunk_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1200,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 77.5,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/envq/out/cedar_deep_giant_trunk/review/cedar_deep_giant_trunk_clay_34.png",
+     "/tmp/envq/out/cedar_deep_giant_trunk/review/cedar_deep_giant_trunk_color_34.png",
+     "/tmp/envq/out/cedar_deep_giant_trunk/review/cedar_deep_giant_trunk_clay_laterale.png",
+     "/tmp/envq/out/cedar_deep_giant_trunk/review/cedar_deep_giant_trunk_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 12000,
+ "dimensions_m": [
+  10.9170952,
+  10.8198881,
+  11.9955385
+ ],
+ "seconds": 176.8
+}

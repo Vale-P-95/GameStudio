@@ -1,0 +1,362 @@
+{
+ "id": "hollow_plains_well",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 7.6,
+   "result": {
+    "step": "prep",
+    "tris_raw": 500000,
+    "welded_verts": 44446,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 1.9945,
+    "height_total_m": 1.7,
+    "tris_high": 500000,
+    "dimensions_m": [
+     0.924,
+     0.803,
+     0.852
+    ],
+    "seconds": 7.0
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.2,
+   "result": {
+    "step": "decimate",
+    "tris_before": 500000,
+    "tris_low": 12000,
+    "opposite_face_edges": 520,
+    "edges": 18000,
+    "seconds": 6.5
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00195,
+    "objects": {
+     "hollow_plains_well": {
+      "uv_maps": [
+       "UVMap"
+      ]
+     }
+    },
+    "warnings": [],
+    "saved": "/tmp/pozzo/out/hollow_plains_well/_work/hollow_plains_well_uv.blend"
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 128.8,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.05952,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_Hollow_Plains_Well_N.png",
+     "basecolor": "//../textures/T_Hollow_Plains_Well_BC.png",
+     "roughness": "//../textures/T_Hollow_Plains_Well_R.png",
+     "ao": "//../textures/T_Hollow_Plains_Well_AO.png"
+    },
+    "saved": "/tmp/pozzo/out/hollow_plains_well/_work/hollow_plains_well_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 0.9,
+   "result": {
+    "ok": true,
+    "material": "M_Hollow_Plains_Well",
+    "maps": {
+     "basecolor": "T_Hollow_Plains_Well_BC.png",
+     "roughness": "T_Hollow_Plains_Well_R.png",
+     "ao": "T_Hollow_Plains_Well_AO.png",
+     "normal": "T_Hollow_Plains_Well_N.png"
+    },
+    "assigned": [
+     "hollow_plains_well"
+    ],
+    "saved": "/tmp/pozzo/out/hollow_plains_well/_work/hollow_plains_well_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_Hollow_Plains_Well"
+    ],
+    "images": [
+     "//textures/T_Hollow_Plains_Well_AO.png",
+     "//textures/T_Hollow_Plains_Well_BC.png",
+     "//textures/T_Hollow_Plains_Well_N.png",
+     "//textures/T_Hollow_Plains_Well_R.png"
+    ],
+    "tris": 12000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 1.1,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "skipped": [],
+    "ground_z": -0.0001,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "hollow_plains_well": {
+      "verts": 5994,
+      "faces": 12000,
+      "tris": 12000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 45.0
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "hollow_plains_well": {
+      "LOD0": 12000,
+      "LOD1": 3600,
+      "LOD2": 1200
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/pozzo/out/hollow_plains_well/hollow_plains_well.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 2.7,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out/hollow_plains_well/hollow_plains_well.glb",
+      "ok": true,
+      "kb": 31199.8,
+      "objects": [
+       "hollow_plains_well"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 12000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/pozzo/out/hollow_plains_well/hollow_plains_well.glb",
+    "bytes": 31948632,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 12000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.8433359,
+      1.6023906,
+      1.7004843
+     ],
+     "center_m": [
+      5.9664249420166016e-05,
+      0.0001157224178314209,
+      0.8501066989556421
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 12000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      1.8433359,
+      1.6023906,
+      1.7004843
+     ],
+     "center_m": [
+      5.9664249420166016e-05,
+      0.0001157224178314209,
+      0.8501066989556421
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out/hollow_plains_well/hollow_plains_well_LOD1.glb",
+      "ok": true,
+      "kb": 30846.6,
+      "objects": [
+       "hollow_plains_well_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 3600,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 2.6,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/pozzo/out/hollow_plains_well/hollow_plains_well_LOD2.glb",
+      "ok": true,
+      "kb": 30711.0,
+      "objects": [
+       "hollow_plains_well_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 1200,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": true,
+   "seconds": 77.8,
+   "result": {
+    "step": "review",
+    "files": [
+     "/tmp/pozzo/out/hollow_plains_well/review/hollow_plains_well_clay_34.png",
+     "/tmp/pozzo/out/hollow_plains_well/review/hollow_plains_well_color_34.png",
+     "/tmp/pozzo/out/hollow_plains_well/review/hollow_plains_well_clay_laterale.png",
+     "/tmp/pozzo/out/hollow_plains_well/review/hollow_plains_well_color_laterale.png"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 12000,
+ "dimensions_m": [
+  1.8433359,
+  1.6023906,
+  1.7004843
+ ],
+ "seconds": 234.3
+}

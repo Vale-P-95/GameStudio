@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"h_stomp"
+display_name = "Stomp"
+damage = 26.0
+poise_damage = 45.0
+knockback = 5.0
+parryable = false
+windup = 1.0
+active = 0.3
+recovery = 1.4
+hitstop = 0.15
+shake = 0.6
+stamina_cost = 0.0
+reach = 4.0
+cooldown = 4.0
+aim_cutoff = 0.5

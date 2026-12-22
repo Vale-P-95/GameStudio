@@ -59,6 +59,21 @@ const GLYPHS := {
 		{"arc": [-0.2, 0.0, 0.22, 0.0, 360.0]},
 		{"line": [-0.2, 0.48, 0.7, 0.48, 0.78, 0.2, 0.18, 0.2]},
 	],
+	# A sprig: a stem with three pairs of leaves.
+	&"remedy":
+	[
+		{"line": [0.0, 0.75, 0.0, -0.7]},
+		{"line": [0.0, 0.4, -0.5, 0.15, 0.0, 0.15, 0.5, 0.15, 0.0, 0.4]},
+		{"line": [0.0, 0.0, -0.42, -0.25, 0.0, -0.22, 0.42, -0.25, 0.0, 0.0]},
+		{"line": [0.0, -0.38, -0.3, -0.62, 0.0, -0.6, 0.3, -0.62, 0.0, -0.38]},
+	],
+	# A running noose with its rope end.
+	&"snare":
+	[
+		{"arc": [0.0, 0.2, 0.5, 0.0, 360.0]},
+		{"line": [0.0, -0.3, -0.14, -0.45, 0.0, -0.6, 0.14, -0.45, 0.0, -0.3]},
+		{"line": [0.0, -0.6, 0.2, -0.85, 0.55, -0.75]},
+	],
 }
 ## Glyph for each tool kind, when the id has no glyph of its own.
 const KIND_GLYPH := {
@@ -66,6 +81,8 @@ const KIND_GLYPH := {
 	QuickToolData.Kind.SMOKE: &"smoke",
 	QuickToolData.Kind.OFFERING: &"cucumber",
 	QuickToolData.Kind.BANDAGE: &"bandage",
+	QuickToolData.Kind.REMEDY: &"remedy",
+	QuickToolData.Kind.SNARE: &"snare",
 }
 
 ## Seconds the wheel stays fully visible after a tool is pressed or used.
