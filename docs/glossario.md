@@ -68,19 +68,19 @@ Skill usate: `verifica-fonti` (controlli Steam e conteggi nei documenti), `world
 | Voce | The Voice | |
 | I quattro pilastri | Know before you hunt; The page is the game; Every creature has its way; Small, dense, handmade | |
 
-## 5. Creature (104, nomi del mito, D-017: non cambiano)
+## 5. Creature (106, nomi del mito, D-017: non cambiano)
 
 Il nome inglese coincide con quello del bestiario salvo dove indicato. Dove il bestiario usa la forma italiana, il nome inglese del gioco proposto è nella colonna a destra.
 
 | Ambiente | Creature |
 | --- | --- |
-| Acque dolci e paludi (17) | Ahuizotl; Amaru; Anguana; Camahueto; Cuero; Hodag; Idra (Hydra); Inkanyamba; Jorōgumo; Kappa; Kelpie; Makara; Mokele-mbembe; Naga; Ninki Nanka; Rusalka; Tarantasio |
+| Acque dolci e paludi (18) | Ahuizotl; Amaru; Anguana; Camahueto; Cuero; Fate (Fairies); Hodag; Idra (Hydra); Inkanyamba; Jorōgumo; Kappa; Kelpie; Makara; Mokele-mbembe; Naga; Ninki Nanka; Rusalka; Tarantasio |
 | Mari e coste (9) | Adaro; Bahamut; Bakunawa; Iku-Turso; Jörmungandr; Menehune; Scilla (Scylla); Selkie; Tupilaq |
 | Foreste e giungle (19) | Baba Jaga; Bake-danuki; Basajaun; Boitatá; Curupira; Diavolo delle pinete (da definire); Eloko; Homo salvadego (Wild man of the woods); Ḫumbaba; Kalanoro; Laumė; Leshy; Mapinguari; Rakshasa; Sasabonsam; Squonk; Tikbalang; Volpe a nove code (Nine-tailed fox); Vukub-Cakix |
 | Montagne, grotte, sottosuolo (17) | Almas; Apep; Camazotz; Chimera (Chimera); Cuélebre; Div bianco (White Div); Fenrir; Grifone (Griffin); Janas; Níðhöggr; Patupaiarehe; Qiongqi; Tatzelwurm; Tengu; Teriel; Yali; Yamata no Orochi |
 | Pianure, deserti, steppe (16) | Aigamuxa; Basilisco (Basilisk); Bonnacon; Bulgasari; Catoblepa (Catoblepas); Chupacabra; Ghūl (Ghoul); Haetae; Karkadann; Khodumodumo; Manticora (Manticore); Nunda; Púca; Qilin; Taotie; Tepegöz |
 | Cieli (6) | Anzû; Garuda; Impundulu; Pazuzu; Rukh; Simurgh |
-| Villaggi, strade, notte (16) | Adze; Ammit; Baku; Banshee; Cadejo; Kikimora; Krasue; Lamassu; Manananggal; Munaciello; Mušḫuššu; Nue; Penanggalan; Pontianak; Rokurokubi; Soucouyant |
+| Villaggi, strade, notte (17) | Adze; Ammit; Baku; Banshee; Cadejo; Kikimora; Krasue; Lamassu; Leprecauno (Leprechaun); Manananggal; Munaciello; Mušḫuššu; Nue; Penanggalan; Pontianak; Rokurokubi; Soucouyant |
 | Terre gelate (4) | Akhlut; Mahaha; Qalupalik; Stallo |
 
 I nomi con segni particolari (ḫ, ū, ð, ž) vanno decisi una volta per i file e per il gioco: proposta, usare la forma con segni nei testi e la forma semplice (Humbaba, Ghul, Nidhoggr, Mushhushshu) nei nomi dei file.
