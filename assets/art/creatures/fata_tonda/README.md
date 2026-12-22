@@ -6,6 +6,7 @@ Fata robusta e allegra, 32 cm: cappello di foglia di ninfea, vestito di petali g
 | --- | --- |
 | `fata_tonda.glb` | LOD0, 60.000 triangoli più occhi e quattro ali, texture 4K incorporate |
 | `fata_tonda_LOD1.glb`, `fata_tonda_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+| `fata_tonda_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point, Dance), texture 4K in JPEG |
 | `scripts/` | ritocchi riproducibili e impostazioni di occhi e ali |
 | `pipeline_report.json`, `pipeline_log.txt` | passi della pipeline: QA ed export PASS; il passo 10 (render di controllo) fallisce in cloud perché manca EGL |
 

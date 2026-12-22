@@ -7,6 +7,7 @@ Tratti unici: le monete al posto dei bottoni, una scarpa sola e la cassettiera s
 | --- | --- |
 | `leprecauno.glb` | LOD0, texture 4K (BC, N, R, AO) incorporate |
 | `leprecauno_LOD1.glb`, `leprecauno_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
+| `leprecauno_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point), texture 4K in JPEG |
 | `scripts/` | ritocchi riproducibili, in ordine |
 | `pipeline_report.json`, `pipeline_log.txt` | passi della pipeline: QA ed export PASS; il passo 10 (render di controllo) fallisce in cloud perché manca EGL |
 
@@ -30,5 +31,5 @@ Primi piani e confronto con la tavola: `production/qa/evidence/creature-pipeline
 
 - Render in stile C e scatti in gioco sul PC (il cloud non ha EGL).
 - Cassetti apribili: la cassettiera è un pezzo unico con il corpo; per il banco aperto serve separarla.
-- Scheletro e animazioni (camminata, martello, gesto per distrarre).
+- Clip al banco da calzolaio (martello): non ancora fatta.
 - Altre versioni, fatte il 22/12: `leprecauno_panciuto`, `leprecauno_anziano`, `leprecauno_fiera`, `leprecauno_cenciaio`.
