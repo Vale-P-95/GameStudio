@@ -106,6 +106,8 @@ static func make_reflection_probe(at: Vector3, extents: Vector3) -> ReflectionPr
 	probe.name = "WaterReflection"
 	probe.update_mode = ReflectionProbe.UPDATE_ONCE
 	probe.size = extents * 2.0
+	# A wide blend: at the default 1 m the box showed as a straight edge across the lake.
+	probe.blend_distance = 30.0
 	probe.position = at
 	probe.max_distance = 400.0
 	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
