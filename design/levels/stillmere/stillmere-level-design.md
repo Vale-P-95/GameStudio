@@ -462,6 +462,19 @@ Nodi POI: `Marker3D` con nome = ID (`S04a`), gruppo `poi`, metadati `quests`, `d
 
 ---
 
+### 5.7 Livelli: il pilota (D-059, 22 dicembre 2026)
+
+| Luogo | Cosa c'è | Quota |
+| --- | --- | --- |
+| Strada d'arrivo | argine che sale dalla Road Gate, con un ponte di pietra e legno sullo Slow (si passa anche sotto) | +8 m in cima |
+| Discesa al villaggio | gradinata in tre rampe di pietra (2 m ciascuna) | da +8 a +1 m circa |
+| The Landing | terrazza con muro di sostegno, passerella alta, due scale di legno a ovest e una scala di discesa a est | terrazza +3 m sul villaggio |
+
+- Le quote si cambiano in `gen_layout.py` (`add_levels`, `level_pieces`); i pezzi e le collisioni sono in `stillmere_levels.json`, montati da `src/levels/stillmere/stillmere_levels.gd`.
+- Le scale si salgono sulla rampa di collisione continua: il personaggio non ha uno scalino automatico.
+- Prova di camminata: `tools/godot/stillmere_levels_walk.tscn`. Schermate: `tools/godot/stillmere_levels_shots.tscn`.
+- Non ancora fatto: santuario su più piani, navigazione delle creature sui dislivelli (fase 2 del piano).
+
 ## 6. Piano di blockout per la sessione prototipo
 
 Ogni passo ha un controllo di fine e, quando cambia ciò che si vede, uno screenshot in `production/qa/evidence/` (regola di CLAUDE.md: un controllo di sintassi non è un'esecuzione).

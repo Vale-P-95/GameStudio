@@ -72,3 +72,20 @@ static func _local_to(node: Node3D, root: Node3D) -> Transform3D:
 		out = (parent as Node3D).transform * out
 		parent = parent.get_parent()
 	return out
+
+
+## Path vertices; ground paths are resampled so ribbons follow slopes instead of cutting them.
+## Boardwalks keep their own vertices: each segment is one straight deck.
+static func path_points(info: Dictionary) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var step := 0.0 if info["kind"] == "boardwalk" else 2.0
+	var pts: Array = info["pts"]
+	for i in pts.size():
+		var here := Vector2(float(pts[i][0]), float(pts[i][1]))
+		if i > 0 and step > 0.0:
+			var from := out[out.size() - 1]
+			var count := ceili(from.distance_to(here) / step)
+			for k in range(1, count):
+				out.append(from.lerp(here, float(k) / count))
+		out.append(here)
+	return out

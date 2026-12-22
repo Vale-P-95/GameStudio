@@ -7,10 +7,17 @@ extends Node
 
 ## Route name -> [waypoints (x, z), height in metres expected at the end].
 const ROUTES := {
-	"arrival": [
+	"arrival":
+	[
 		[
-			Vector2(-140, 590), Vector2(-140, 520), Vector2(-143, 457), Vector2(-147, 427),
-			Vector2(-165, 340), Vector2(-190, 230), Vector2(-215, 130), Vector2(-235, 85),
+			Vector2(-140, 590),
+			Vector2(-140, 520),
+			Vector2(-143, 457),
+			Vector2(-147, 427),
+			Vector2(-165, 340),
+			Vector2(-190, 230),
+			Vector2(-215, 130),
+			Vector2(-235, 85),
 		],
 		0.95,
 	],
