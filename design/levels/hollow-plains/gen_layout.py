@@ -4,6 +4,8 @@
 Da questo file escono, sempre coerenti tra loro:
   - hollow_plains_layout.json        POI, percorsi, arene, campi e oggetti posati (metri, schema Godot)
   - hollow_plains_height.r16         heightmap grezza (uint16 little-endian, 1536 x 1536)
+  - hollow_plains_tint.png           colore del suolo e dell'erba, zona per zona (768 x 768, 2 m per pixel)
+  - hollow_plains_zones.png          pesi delle zone per lo scatter: R prato, G brughiera, B grano
   - hollow_plains_map.png            mappa del livello con POI, percorsi e oggetti
 
 Uso:  python3 gen_layout.py [--out DIR] [--install]
@@ -41,6 +43,25 @@ OPEN_ARENA = dict(c=(520, -300), r=150)
 NW_HILL = dict(c=(-430, -380), r=130, h=24.0)
 SCOOP = dict(c=(230, -560), r=125, depth=26.0)   # la conca scavata all'orizzonte del concept
 STREAM = [(196, -452), (185, -410), (215, -330), (190, -190), (215, -60), (195, 80), (225, 230), (205, 400), (230, 700)]
+
+# tavolati di roccia al bordo (concept: mesas all'orizzonte): centro, semiassi, altezza
+MESAS = [
+    dict(c=(-650, -610), size=(120, 80), h=30.0), dict(c=(-80, -690), size=(150, 60), h=26.0),
+    dict(c=(690, -90), size=(55, 120), h=28.0), dict(c=(640, 560), size=(100, 90), h=30.0),
+    dict(c=(-690, 330), size=(60, 130), h=27.0), dict(c=(-330, 680), size=(130, 60), h=22.0),
+]
+# boschetti: centro, raggio, alberi. Lontani dalle arene e dalle strade: chiudono le viste lunghe
+GROVES = [
+    ((-545, 290), 46, 16), ((-590, 70), 34, 10), ((330, 330), 44, 15), ((430, 110), 36, 12), ((50, -290), 40, 13),
+    ((-130, -330), 48, 17), ((-260, -500), 40, 12), ((610, 90), 40, 12), ((350, 540), 48, 16), ((-400, 440), 44, 15),
+    ((540, 380), 36, 11), ((-130, 520), 34, 11), ((130, 400), 30, 9), ((-70, 200), 20, 5), ((340, -300), 34, 10),
+    ((-390, -140), 32, 9), ((60, -520), 36, 10),
+]
+# filari: da, a, passo (m). Bordano campi e strade
+ROWS = [
+    ((-446, 170), (-352, 220), 11), ((-440, -20), (-360, -36), 11), ((-222, 2), (-196, -34), 11), ((78, 232), (84, 300), 11),
+    ((-205, 372), (-130, 384), 11), ((-150, 262), (-222, 205), 14), ((22, 640), (18, 520), 15), ((-210, 132), (-120, 134), 15),
+]
 
 # campi: centro, lati (m), rotazione (gradi). I solchi corrono lungo il lato x.
 FIELDS = [
@@ -193,13 +214,17 @@ def flatten(h, X, Z, cx, cz, r, margin):
 def build_height():
     ax = np.arange(N, dtype=np.float32) - HALF
     X, Z = np.meshgrid(ax, ax)
-    h = PLAIN + 9.0 * fbm(SEED, 384, 2) + 2.2 * fbm(SEED + 5, 96, 3) + 0.25 * fbm(SEED + 11, 12, 2)
+    h = PLAIN + 13.0 * fbm(SEED, 384, 2) + 2.2 * fbm(SEED + 5, 96, 3) + 0.25 * fbm(SEED + 11, 12, 2)
     # colline basse al bordo: l'orizzonte resta lontano e il limite della mappa non si vede
     edge = (np.abs(X) ** 4 + np.abs(Z) ** 4) ** 0.25 + 130 * fbm(SEED + 21, 256, 2)
     h += 26 * smoothstep(600, 860, edge)
     for hill in (SKY_EDGE, NW_HILL):
         d = np.hypot(X - hill["c"][0], Z - hill["c"][1])
         h += hill["h"] * smoothstep(hill["r"] * 1.6, hill["r"] * 0.15, d)
+    ragged = 0.22 * fbm(SEED + 31, 64, 3)
+    for m in MESAS:                        # due gradoni, bordo frastagliato
+        d = np.hypot((X - m["c"][0]) / m["size"][0], (Z - m["c"][1]) / m["size"][1]) + ragged
+        h += m["h"] * (0.6 * smoothstep(1.0, 0.86, d) + 0.4 * smoothstep(0.66, 0.54, d))
     d = np.hypot(X - SCOOP["c"][0], Z - SCOOP["c"][1])
     h -= SCOOP["depth"] * smoothstep(SCOOP["r"], SCOOP["r"] * 0.55, d)
     h = flatten(h, X, Z, *EMPTY_VILLAGE["c"], EMPTY_VILLAGE["r"], 45)
@@ -218,6 +243,51 @@ def build_height():
             w = smoothstep(8.0, 2.5, dist_to_polyline(X, Z, p["pts"])) * 0.9
             h = h * (1 - w) + soft * w
     return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
+
+
+def build_zones(items):
+    """Pesi 0-1 delle zone (prato, brughiera, grano, terra bruciata, gesso) e colore del suolo."""
+    ax = np.arange(N, dtype=np.float32) - HALF
+    X, Z = np.meshgrid(ax, ax)
+    broad, fine = fbm(SEED + 41, 192, 3), fbm(SEED + 43, 48, 3)
+
+    def near(c, r0, r1, wobble=70):
+        return smoothstep(r1, r0, np.hypot(X - c[0], Z - c[1]) + wobble * (broad + 0.5 * fine))
+
+    meadow = smoothstep(75, 18, dist_to_polyline(X, Z, STREAM) + 40 * broad + 20 * fine)
+    for v in (EMPTY_VILLAGE, LIVED_VILLAGE):
+        meadow = np.maximum(meadow, 0.8 * near(v["c"], 60, 150))
+    for c, r, _ in GROVES:
+        meadow = np.maximum(meadow, 0.9 * near(c, r * 0.8, r + 34, 30))
+    meadow = np.maximum(meadow, 0.75 * smoothstep(0.12, 0.42, broad + 0.35 * fine))   # chiazze nella pianura
+    heath = np.maximum(near(NW_HILL["c"], 150, 330), near((-60, -470), 120, 300))
+    wheat = np.maximum(near((-330, 400), 130, 300), near((300, 420), 110, 260))
+    scorched = near((520, -290), 130, 300)
+    chalk = near(SCOOP["c"], SCOOP["r"] * 0.9, SCOOP["r"] * 1.15, 12)
+    tint = np.ones((N, N, 3), np.float32) * np.array([0.87, 0.95, 1.0])
+    for weight, col in [(smoothstep(-0.1, -0.5, broad), (0.78, 0.78, 0.88)), (wheat, (0.96, 1.0, 0.92)), (heath, (0.70, 0.80, 1.0)),
+                        (meadow, (0.66, 0.92, 0.72)), (scorched, (0.80, 0.66, 0.66)), (chalk, (0.96, 1.0, 1.0))]:
+        w = np.clip(weight, 0, 1)[..., None]
+        tint = tint * (1 - w) + np.array(col) * w
+    tint = np.clip(tint * (1 + 0.10 * fine[..., None]), 0, 1)
+    # la terra battuta (strade, piazze, sotto gli edifici) tiene il suo colore, appena raffreddato
+    earth = np.zeros((N, N), np.float32)
+    for p in PATHS.values():
+        if p["kind"] in ("road", "trail"):
+            earth = np.maximum(earth, smoothstep(6.0, 2.5, dist_to_polyline(X, Z, p["pts"])))
+    spots = [(*EMPTY_VILLAGE["c"], 20), (*LIVED_VILLAGE["c"], 19)] + [(i["x"], i["z"], TRODDEN[i["k"]]) for i in items if i["k"] in TRODDEN]
+    for x, z, r in spots:
+        i, j, k = int(z) + HALF, int(x) + HALF, int(r) + 8
+        cut = (slice(max(i - k, 0), i + k), slice(max(j - k, 0), j + k))
+        earth[cut] = np.maximum(earth[cut], smoothstep(r + 5, r - 1, np.hypot(X[cut] - x, Z[cut] - z)))
+    tint = tint * (1 - earth[..., None]) + np.array([0.90, 0.93, 1.0]) * earth[..., None]
+    clear = 1 - np.clip(scorched + chalk, 0, 1)
+    return tint, np.stack([meadow * clear, heath * clear, wheat * (1 - meadow) * clear], -1)
+
+
+def save_map(a, step, path):
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+    im.resize((N // step, N // step), Image.BOX).save(path)
 
 
 def sample_height(h, x, z):
@@ -453,11 +523,46 @@ def place_objects():
     pl.scatter("rubble", 14, (-432, -376), 11, 34, 1.2, zone, s=(0.7, 1.6))
     pl.scatter("thorn_tree", 3, (-432, -376), 30, 70, 2.5, zone, s=(0.9, 1.6))
 
+    # --- Boschetti, filari, alberi lungo il torrente e attorno alle case
+    keep_open = [(a["center"], a["r"] + 6) for a in ARENAS.values()] + [(SKY_EDGE["c"], 60)]
+    def tree(x, z, zone, r, road=True):
+        if not pl.free(x, z, r, road) or any(math.hypot(x - c[0], z - c[1]) < k for c, k in keep_open):
+            return False
+        pl.put("tree_gold" if rng.random() < 0.3 else "tree_green", x, z, rng.uniform(0, 360), r, zone, rng.uniform(0.6, 1.15))
+        return True
+    for c, radius, count in GROVES:
+        for _ in range(count * 12):
+            if count == 0:
+                break
+            a, d = rng.uniform(0, 2 * math.pi), radius * math.sqrt(rng.random())
+            count -= tree(c[0] + d * math.cos(a), c[1] + d * math.sin(a), "grove", 2.6)
+    for a, b, step in ROWS:
+        n = int(math.hypot(b[0] - a[0], b[1] - a[1]) / step)
+        for i in range(n + 1):
+            tree(a[0] + (b[0] - a[0]) * i / n + rng.uniform(-0.8, 0.8), a[1] + (b[1] - a[1]) * i / n + rng.uniform(-0.8, 0.8), "row", 1.5)
+    for (x0, z0), (x1, z1) in zip(STREAM[:-1], STREAM[1:]):
+        for _ in range(max(1, int(math.hypot(x1 - x0, z1 - z0) / 14))):
+            t, side = rng.random(), rng.choice((-1, 1)) * rng.uniform(10, 24)
+            if -400 < z0 < 600 and rng.random() < 0.7:
+                tree(x0 + (x1 - x0) * t + side, z0 + (z1 - z0) * t, "dry_stream", 2.6)
+    for c, r0, r1, count in [(ev, 52, 84, 8), (lv, 54, 88, 9), ((-100, 128), 10, 30, 3), ((-195, 205), 8, 26, 2), ((-20, -46), 6, 16, 1)]:
+        for _ in range(count * 30):
+            if count == 0:
+                break
+            a, d = rng.uniform(0, 2 * math.pi), rng.uniform(r0, r1)
+            count -= tree(c[0] + d * math.cos(a), c[1] + d * math.sin(a), "village_trees", 2.6)
+
     # --- La pianura: alberi di spine, mulino sulla cresta, sassi
     pl.discs += [(*EMPTY_VILLAGE["c"], 60), (*LIVED_VILLAGE["c"], 60)]    # niente massi nelle piazze
     pl.put("windmill", 20, 420, 200, 6.0, "plain")
     pl.scatter("thorn_tree", 14, (0, 0), 120, 620, 2.5, "plain", s=(0.8, 1.7))
     pl.scatter("boulder", 60, (0, 0), 80, 640, 1.8, "plain", s=(0.4, 1.4))
+    for m in MESAS:                        # frane ai piedi dei tavolati
+        for _ in range(16):
+            a, k = rng.uniform(0, 2 * math.pi), rng.uniform(1.0, 1.3)
+            x, z = m["c"][0] + m["size"][0] * k * math.cos(a), m["c"][1] + m["size"][1] * k * math.sin(a)
+            if max(abs(x), abs(z)) < HALF - 20 and pl.free(x, z, 2.0):
+                pl.put("boulder", x, z, rng.uniform(0, 360), 2.0, "mesa", rng.uniform(1.0, 3.0))
     pl.scatter("rubble", 10, SCOOP["c"], 112, 140, 1.2, "scoop", s=(0.8, 1.8))
     return pl.items
 
@@ -560,6 +665,9 @@ def main():
     for out in outs:
         os.makedirs(out, exist_ok=True)
     draw_map(h, items, os.path.join(a.out, "hollow_plains_map.png"))
+    tint, zones = build_zones(items)
+    save_map(tint, 2, os.path.join(outs[-1], "hollow_plains_tint.png"))
+    save_map(zones, 4, os.path.join(outs[-1], "hollow_plains_zones.png"))
     r16 = np.clip(np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535), 0, 65535).astype("<u2")
     r16.tofile(os.path.join(outs[-1], "hollow_plains_height.r16"))
     # una riga per oggetto: i diff restano leggibili

@@ -54,7 +54,7 @@ func _ready() -> void:
 		world.apply_preset(view[3])
 		camera.global_position = _above(world, view[0])
 		camera.look_at(_above(world, view[1]))
-		for i in 8:
+		for i in 4:
 			await get_tree().process_frame
 		var draws := RenderingServer.get_rendering_info(
 			RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME

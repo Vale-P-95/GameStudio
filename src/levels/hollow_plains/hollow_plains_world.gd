@@ -7,6 +7,8 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
+const TINT_PATH := DATA_DIR + "hollow_plains_tint.png"
+const ZONES_PATH := DATA_DIR + "hollow_plains_zones.png"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_DIRT := 1
 const LAYER_GRAVEL := 2
@@ -25,6 +27,7 @@ const GRASS_PAINT_LIMIT := 0.35
 
 var objects: ObjectPlacer
 var grass: GrassRing
+var zones: LandZones
 
 
 func _init() -> void:
@@ -58,15 +61,40 @@ func _make_terrain_assets() -> Terrain3DAssets:
 	return assets
 
 
-## The scattered dressing plus the thick grass that follows the camera.
+## The terrain with the colour of each zone multiplied over the painted ground.
+func _build_terrain() -> void:
+	super._build_terrain()
+	zones = LandZones.load_from(TINT_PATH, ZONES_PATH, layout.terrain_size())
+	if zones == null:
+		return
+	var tint := zones.ground_image()
+	var side := int(terrain.region_size)
+	var corner := int(layout.terrain_size()) / 2
+	for at: Vector2i in terrain.data.get_region_locations():
+		var from := at * side + Vector2i.ONE * corner
+		var region := terrain.data.get_region(at)
+		region.color_map = tint.get_region(Rect2i(from, Vector2i.ONE * side))
+	terrain.data.update_maps(Terrain3DRegion.TYPE_COLOR)
+
+
+## The scattered dressing, the thick grass that follows the camera and the far horizon.
 func _build_dressing() -> void:
-	super._build_dressing()
-	var spec: Dictionary = LandDressing.load_rules(dressing_path).get("grass_ring", {})
+	var rules := LandDressing.load_rules(dressing_path)
+	dressing = LandDressing.new()
+	dressing.name = "Dressing"
+	add_child(dressing)
+	dressing.build(rules, layout, layout.terrain_size(), height_at, zones)
+	if rules.has("horizon"):
+		var horizon := HorizonRing.new()
+		horizon.name = "Horizon"
+		horizon.setup(rules["horizon"], layout.terrain_size() * 0.5, height_at)
+		add_child(horizon)
+	var spec: Dictionary = rules.get("grass_ring", {})
 	if spec.is_empty():
 		return
 	grass = GrassRing.new()
 	grass.name = "GrassRing"
-	grass.setup(spec, height_at, _grows_grass)
+	grass.setup(spec, height_at, _grows_grass, zones)
 	add_child(grass)
 
 
