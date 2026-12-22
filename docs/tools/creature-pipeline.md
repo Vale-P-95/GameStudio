@@ -78,6 +78,9 @@ anche nei TOML:
 - **Ritocchi alla texture in coordinate del modello** (`texel.py`, dal 22/12): dà posizione e normale di ogni texel, riempie lo
   spazio tra le isole (niente puntini neri nei LOD) e porta in registro una vista della tavola con il flusso ottico, per vestiti e
   accessori. Esempi: `assets/art/creatures/leprecauno/scripts/02_colori.py` e `fate/scripts/02_colori.py`.
+- **Resti dell'occhio dipinto** (`orlo_occhio.py`, dal 22/12): attorno alla calotta di `occhi_calotta.py` le schegge dell'occhio della base
+  diventano la rima scura della palpebra. Adatto ai musi scuri (volpe); sulla pelle chiara si usa `palpebre.py`. Controllare sempre
+  l'angolo interno dell'occhio di tre quarti, dove i resti si vedono di più.
 - **Triangoli piegati dopo la riduzione** (`pieghe.py`, dal 22/12): segni scuri piccoli sulla pelle liscia sono spesso triangoli
   rovesciati, non difetti della texture. `python pieghe.py modello.glb uscita.glb` li distende senza toccare UV e texture; si passa su
   tutti i LOD, poi si ripete la QA. Per rifare liscia una zona intera, esempio in `fate/scripts/01b_chignon.py`.
