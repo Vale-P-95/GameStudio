@@ -25,7 +25,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `shop_potter` | 4 vasaio | 8,5 x 7,5 x 5,1 | 47.352 / 15.888 / 5.952 | 3 |
 | `shop_herbalist` | 5 erborista | 7,2 x 6,5 x 6,0 | 70.182 / 14.145 / 6.158 | 1 |
 | `shop_cartwright` | 6 carradore | 8,2 x 6,1 x 4,8 | 24.366 / 6.816 / 3.609 | - |
-| `inn` | 7 locanda | 9,9 x 8,1 x 9,8 | 96.668 / 34.064 / 15.573 | 4 |
+| `inn` | 7 locanda | 11,0 x 8,0 x 9,8 | 101.597 / 35.579 / 16.158 | 4 |
 | `market_hall` | 8 mercato coperto | 8,2 x 8,2 x 7,7 | 53.735 / 9.498 / 4.239 | - |
 | `house_hill` | 9 casa nella collina | 9,8 x 7,1 x 4,4 | 33.274 / 8.688 / 3.551 | 1 |
 | `house_twin` | 10 due torri | 9,1 x 6,5 x 8,1 | 33.181 / 13.044 / 6.098 | 1 |
@@ -62,7 +62,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `remembrance_house` | 38 casa del ricordo | 8,1 x 7,5 x 7,0 | 31.361 / 12.992 / 5.987 | - |
 | `poultry_yard` | 39 pollaio e recinto | 7,8 x 5,3 x 3,5 | 29.064 / 5.589 / 2.580 | 1 |
 | `gatehouse` | 40 porta del villaggio | 15,5 x 5,5 x 10,9 | 72.505 / 31.872 / 16.008 | 2 |
-| `castle_keep` | mastio in rovina | 17,6 x 17,8 x 27,3 | 288.046 / 74.780 / 20.336 | 2 |
+| `castle_keep` | mastio in rovina | 17,9 x 17,8 x 27,3 | 273.150 / 74.600 / 20.542 | 2 |
 
 `castle_keep` ha muri propri (`old_wall`, `block`, `chunk`, `weather` in `keep.py`): conci irregolari, nucleo a vista nel crollo, muschio e colature nei colori dei vertici. L'edera (`ivy_leaf`, `vines` in `parts.py`) è fatta di foglie a cinque lobi, usata anche dalle chiome. Il mastio è molto grande: LOD0 sotto i 20 m, LOD2 oltre i 60 m. Base visitabile, fronte verso +Z di Godot, spigolo crollato a destra.
 
@@ -111,12 +111,12 @@ Le `row_house_*` hanno fianchi piatti e larghezza esatta (4 o 6 m) per stare att
 | `wall_low_straight` |  | 3,9 x 1,6 x 1,1 | 3.826 / 1.512 / 674 | - |
 | `wall_low_corner` |  | 2,4 x 1,9 x 1,1 | 4.510 / 1.970 / 989 | - |
 | `wall_low_end` |  | 4,1 x 1,5 x 1,1 | 6.382 / 2.500 / 899 | - |
-| `wall_retain_120_straight` |  | 3,6 x 1,3 x 1,5 | 4.527 / 956 / 314 | - |
-| `wall_retain_120_corner` |  | 2,3 x 2,4 x 1,5 | 5.087 / 1.228 / 429 | - |
-| `wall_retain_120_end` |  | 3,9 x 1,8 x 1,5 | 6.472 / 2.146 / 736 | - |
-| `wall_retain_250_straight` |  | 3,8 x 1,4 x 2,8 | 5.121 / 1.188 / 419 | - |
-| `wall_retain_250_corner` |  | 2,4 x 2,3 x 2,8 | 6.113 / 1.822 / 672 | - |
-| `wall_retain_250_end` |  | 4,1 x 2,1 x 2,8 | 8.067 / 2.814 / 1.048 | - |
+| `wall_retain_120_straight` |  | 3,7 x 1,5 x 1,6 | 5.783 / 1.046 / 314 | - |
+| `wall_retain_120_corner` |  | 2,3 x 2,4 x 1,6 | 5.938 / 1.200 / 540 | - |
+| `wall_retain_120_end` |  | 3,9 x 2,0 x 1,6 | 6.196 / 1.055 / 357 | - |
+| `wall_retain_250_straight` |  | 3,8 x 1,5 x 3,0 | 8.987 / 1.392 / 419 | - |
+| `wall_retain_250_corner` |  | 2,5 x 2,6 x 2,9 | 10.234 / 1.824 / 709 | - |
+| `wall_retain_250_end` |  | 4,0 x 1,9 x 2,9 | 10.478 / 1.905 / 559 | - |
 
 ## Come rifarli
 
@@ -150,6 +150,7 @@ Confronto prima e dopo: `production/qa/evidence/environments/villaggio-usura-pri
 - `craft.py` si carica dopo `wear.py`: pietre spaccate una per una con facce e angoli rotti propri, cantonali ammorsati (`quoins`), intonaco con crepe, rappezzi, colature e strappi su mattoni, pietrame o cannicciato, vetri piccoli inclinati uno per uno, tende. `door`, `win`, `arch_win`, `round_win`, `niche` e `depth_room` annotano un vano con `hole`; `finish` alla fine lo taglia in tutto quello che lo copre.
 - `tales.py`: gli oggetti che raccontano chi ci abita. `WHO` e `ROWS` dicono quali vanno a ogni edificio, `TALES` li mette a mano dove serve. Chi aggiunge una casa abitata le assegna due o tre segni qui.
 - `relief.py` ridisegna pietra e intonaco nell'atlante e nel rilievo: `python3 relief.py <albedo da atlas.py> <hp_house_kit_relief.png> <cartella>`. Va lanciato sull'uscita di `atlas.py`, mai su un atlante già passato.
+- `light.py` va lanciato per ultimo, sulla cartella con le due mappe finite: ridipinge le teste dei tronchi e scrive `hp_village_kit_glow.png`, la mappa di emissione di finestre, lanterne e braci. È collegata solo nei GLB che hanno qualcosa di acceso; chi sostituisce `M_HP_HouseKit` deve conservare `emission_texture`. Per spegnere le luci di giorno basta portare a 0 `emission_energy_multiplier`.
 
 Confronti: `production/qa/evidence/environments/villaggio-mestiere-{concept,prima-dopo,dettagli}-2026-12-22.jpg`.
 
@@ -174,20 +175,40 @@ I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo.
 
 | Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
 |---|---|---|---|---|
-| `forest_log_bridge` | ponte: cedro abbattuto e spianato, luce 18 m, piano largo 2,4 m, corrimano di corda | 21,3 x 4,2 x 1,6 | 44.146 / 5.272 / 1.632 | - |
-| `forest_rope_bridge_18` | ponte di corda: luce 18 m, largo 1,4 m, freccia 1 m | 21,2 x 3,4 x 1,7 | 17.182 / 3.176 / 1.206 | - |
-| `forest_root_stairs` | scala di pietra e radici: larga 2 m, sale 2,5 m in 4 m; le rampe si mettono in fila | 3,8 x 5,0 x 3,6 | 17.338 / 3.608 / 1.414 | - |
-| `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 12,6 x 7,3 | 16.596 / 2.936 / 872 | - |
-| `forest_trunk_ring` | passerella ad anello per tronchi di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi a +X e -X | 11,5 x 11,5 x 1,6 | 17.420 / 5.636 / 1.848 | - |
-| `forest_spiral_stair` | chiocciola attorno allo stesso tronco: sale 6 m in 120 gradi e arriva a +X | 7,5 x 5,0 x 7,1 | 6.688 / 2.188 / 1.179 | - |
-| `forest_tool_shed` | tettoia degli attrezzi con segoni, accette e banco | 7,8 x 4,9 x 4,4 | 35.654 / 6.740 / 2.244 | - |
-| `forest_crane` | gru a mano con puleggia, rete e argano | 4,9 x 3,2 x 4,7 | 10.004 / 2.512 / 926 | - |
+| `forest_log_bridge` | ponte: cedro abbattuto e spianato, luce 18 m, piano largo 2,4 m, corrimano di corda | 21,3 x 4,2 x 1,6 | 98.420 / 6.810 / 1.900 | - |
+| `forest_rope_bridge_18` | ponte di corda: luce 18 m, largo 1,4 m, freccia 1 m | 21,1 x 3,4 x 1,7 | 18.232 / 3.164 / 1.174 | - |
+| `forest_root_stairs` | scala di pietra e radici: larga 2 m, sale 2,5 m in 4 m; le rampe si mettono in fila | 3,8 x 4,9 x 3,6 | 22.258 / 3.548 / 1.222 | - |
+| `forest_log_slide` | scivolo in un mezzo tronco: dislivello 6 m in 12 m | 4,0 x 12,6 x 7,3 | 20.496 / 2.884 / 712 | - |
+| `forest_trunk_ring` | passerella ad anello per tronchi di raggio 3,5 m: piano da 3,7 a 5,6 m, varchi a +X e -X | 11,4 x 11,5 x 1,6 | 19.970 / 5.602 / 1.752 | - |
+| `forest_spiral_stair` | chiocciola attorno allo stesso tronco: sale 6 m in 120 gradi e arriva a +X | 7,4 x 5,0 x 7,1 | 7.888 / 2.172 / 1.131 | - |
+| `forest_tool_shed` | tettoia degli attrezzi con segoni, accette e banco | 7,8 x 5,3 x 4,4 | 33.816 / 7.443 / 2.472 | - |
+| `forest_crane` | gru a mano con puleggia, rete e argano | 4,9 x 3,2 x 4,7 | 10.754 / 2.502 / 894 | - |
 | `forest_saw_trestle` | cavalletto con tronco e segone a due mani | 5,4 x 3,7 x 1,7 | 8.770 / 1.982 / 727 | - |
-| `forest_log_pile` | grande catasta, teste verso il davanti | 5,8 x 6,3 x 2,8 | 13.004 / 5.388 / 1.911 | - |
-| `forest_log_giant` | tronco gigante a terra, raggio 1,25 m, lungo 9 m | 12,0 x 3,9 x 2,5 | 14.104 / 1.746 / 390 | - |
-| `forest_stump_axe` | ceppo con accetta e legna spaccata | 2,7 x 2,2 x 1,4 | 6.169 / 1.346 / 478 | - |
-| `forest_fire_ring` | falò con treppiede, paiolo e tre panche | 5,4 x 5,5 x 1,8 | 12.933 / 5.512 / 2.243 | - |
-| `forest_ring_house` | casa tonda appesa a un tronco: origine al centro della casa, asse del tronco 5,7 m dietro (-Z in Godot) | 7,0 x 8,3 x 5,4 | 34.505 / 8.542 / 3.187 | 1 |
-| `forest_bell_house` | casa alta col tetto a campana, due balconi, una porta a terra e una sul balcone | 8,8 x 7,9 x 10,2 | 70.990 / 12.835 / 4.261 | 2 |
-| `forest_gallery_house` | casa lunga di tronchi rossi con galleria, due porte | 12,0 x 8,1 x 6,4 | 70.377 / 13.446 / 4.192 | 2 |
-| `forest_cliff_house` | deposito di pietra da addossare alla roccia, che sta dietro (-Z in Godot) | 8,5 x 7,0 x 4,3 | 39.538 / 7.163 / 2.088 | 1 |
+| `forest_log_pile` | grande catasta, teste verso il davanti | 5,8 x 6,2 x 2,8 | 14.204 / 5.372 / 1.863 | - |
+| `forest_log_giant` | tronco gigante a terra, raggio 1,25 m, lungo 9 m | 11,8 x 3,9 x 2,5 | 16.654 / 1.712 / 294 | - |
+| `forest_stump_axe` | ceppo con accetta e legna spaccata | 2,7 x 2,3 x 1,4 | 6.844 / 1.338 / 462 | - |
+| `forest_fire_ring` | falò con treppiede, paiolo e tre panche | 5,4 x 5,4 x 1,8 | 13.608 / 5.504 / 2.227 | - |
+| `forest_ring_house` | casa tonda appesa a un tronco: origine al centro della casa, asse del tronco 5,7 m dietro (-Z in Godot) | 7,2 x 8,3 x 5,4 | 45.365 / 10.147 / 3.481 | 1 |
+| `forest_bell_house` | casa alta col tetto a campana, due balconi, una porta a terra e una sul balcone | 8,2 x 8,5 x 12,1 | 98.451 / 17.123 / 5.315 | 2 |
+| `forest_gallery_house` | casa lunga di tronchi rossi con galleria, due porte | 12,0 x 8,3 x 6,4 | 76.849 / 15.342 / 4.581 | 2 |
+| `forest_cliff_house` | deposito di pietra da addossare alla roccia, che sta dietro (-Z in Godot) | 8,5 x 7,0 x 4,3 | 43.366 / 8.178 / 2.307 | 1 |
+
+## Borgo sotto la rovina
+
+Script `ruins.py`, concept `hollow-plains-insieme-borgo-sotto-rovina.jpg`. I muri di contenimento `wall_retain_*` (anche `straight`, che è la variante a, `corner` ed `end`) hanno i conci del mastio, il ciglio erboso e l'edera a tralci; origine e ingombro non cambiano e i moduli si affiancano ogni 3 m lungo X. Le mura di cresta si leggono dai due lati e salgono verso +X.
+
+| Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 |
+|---|---|---|---|
+| `wall_retain_250_b` | muro a secco alto 2,5 m, variante b, 3 m, senza edera | 3,7 x 1,7 x 3,0 | 4.807 / 1.268 / 342 |
+| `wall_retain_250_c` | variante c, 3 m, edera fitta | 3,8 x 1,7 x 3,0 | 10.071 / 1.442 / 447 |
+| `wall_retain_250_bulge` | spanciatura e breccia con le pietre a terra, 3 m | 3,6 x 2,1 x 2,9 | 9.469 / 1.808 / 614 |
+| `wall_retain_250_half` | modulo da 1,5 m per le curve strette | 2,4 x 1,7 x 2,9 | 4.744 / 812 / 265 |
+| `wall_retain_120_b` | muro a secco alto 1,2 m, variante b, 3 m, senza edera | 3,8 x 1,7 x 1,7 | 3.903 / 900 / 262 |
+| `wall_retain_120_c` | variante c, 3 m, edera fitta | 3,8 x 1,6 x 1,6 | 5.763 / 1.052 / 319 |
+| `wall_retain_120_bulge` | spanciatura e breccia con le pietre a terra, 3 m | 3,8 x 2,3 x 1,6 | 7.193 / 1.350 / 525 |
+| `wall_retain_120_half` | modulo da 1,5 m per le curve strette | 2,4 x 1,7 x 1,7 | 2.900 / 578 / 204 |
+| `stairs_worn` | gradoni consumati: passaggio 3,4 m, sale 3,25 m su 7,8 m, origine al centro come `stairs_ramp` | 5,7 x 8,1 x 3,6 | 11.766 / 2.947 / 1.511 |
+| `castle_crest_a` | mura di cresta, 6 m, alte circa 4 m | 6,8 x 4,7 x 4,5 | 27.010 / 4.359 / 1.114 |
+| `castle_crest_b` | mura di cresta, 6 m, alte circa 6 m | 7,0 x 4,2 x 6,9 | 29.058 / 5.782 / 1.368 |
+| `castle_crest_c` | mura di cresta, 6 m, alte circa 8 m, due finestre | 6,7 x 3,8 x 8,4 | 34.106 / 7.340 / 1.967 |
+| `castle_arch_great` | grande arco a sesto acuto: luce 6 m, alto 8,5 m | 11,6 x 3,8 x 9,1 | 41.172 / 7.995 / 2.323 |

@@ -25,6 +25,7 @@ var _note_label: Label
 var _note_tween: Tween
 var _hint: Label
 var _crosshair: Crosshair
+var _action_text: String = ""
 
 
 func _ready() -> void:
@@ -33,6 +34,8 @@ func _ready() -> void:
 	Events.creature_catalogued.connect(_on_catalogued)
 	Events.passage_granted.connect(_on_passage_granted)
 	Events.creature_fled.connect(_on_creature_fled)
+	Events.action_prompt_changed.connect(_on_action_prompt)
+	Events.margin_note_requested.connect(_show_note)
 	GameSession.hints.shown.connect(_on_hint_shown)
 	GameSession.hints.cleared.connect(_on_hint_cleared)
 	if GameSession.hints.current != null:
@@ -94,10 +97,20 @@ func _update_prompt() -> void:
 	if player.state == Player.State.FORMULA:
 		return
 	var candidate := player.formula_candidate()
-	_prompt.visible = candidate != null
+	_prompt.visible = candidate != null or _action_text != ""
+	_prompt.text = _action_text
 	_formula_bar.visible = false
 	if candidate != null:
 		_prompt.text = tr("UI.HUD.FORMULA_PROMPT").format({"key": HintData.key_label(&"interact")})
+
+
+## Text of the prompt line ("" if hidden). For tests.
+func prompt_text() -> String:
+	return _prompt.text if _prompt.visible else ""
+
+
+func _on_action_prompt(text: String) -> void:
+	_action_text = text
 
 
 func _on_ratio(current: float, maximum: float, setter: Callable) -> void:

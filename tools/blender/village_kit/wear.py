@@ -92,6 +92,7 @@ def drum(mb, R, r, z0, z1, r1=None, n=None, foot=.75, wob=.012):
         with on_drum(mb, rr, W.uniform(0, 360), z, -lean): scar(mb, W, lambda x, q: rr-math.sqrt(max(.01, rr*rr-x*x))-.012, 0, 0, w, h, kind)
 def beam(mb, R, a, b, t=.16, d=.14):
     """Trave sbozzata ad ascia: asse un po' curvo, spigoli consumati e chiari, fenditure e cavicchi."""
+    t, d = t*BK, d*lerp(1, BK, .6)
     if C.lod == 2: return _beam(mb, R, a, b, t, d)
     mu = _Mute(); mu.M = mb.M; _beam(mu, R, a, b, t, d); W = own(mb, *a, *b); A, B = Vector((a[0], 0, a[1])), Vector((b[0], 0, b[1])); L = (B-A).length; X = (B-A)/L; Z = Vector((-X.z, 0, X.x)); A -= X*.01; L += .02; m = L3(max(2, round(L/.42)), 1, 1); r = W.choice(WOODS); e = W.uniform(.80, 1.02); u0 = W.uniform(0, max(0, 1-L/2.2)); sd = W.uniform(0, 99); t *= W.uniform(.90, 1.14); vs, cs, us = [], [], []
     yc = -d*.32; c = min(.034, t*.2, d*.25)

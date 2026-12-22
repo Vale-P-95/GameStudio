@@ -8,6 +8,7 @@ script = ExtResource("1_tool")
 id = &"cucumber"
 display_name = "Cucumber"
 hand_model = ExtResource("2_model")
+consumable_id = &"offering"
 kind = 2
 charges_per_rest = 2
 gesture_time = 1.0
