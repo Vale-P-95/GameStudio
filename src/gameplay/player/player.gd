@@ -230,7 +230,7 @@ func _physics_process(delta: float) -> void:
 	if traversal.moves_by_physics():
 		_apply_gravity(delta)
 		var fall_speed := -velocity.y
-		traversal.step_up(delta)
+		PlayerStepUp.apply(self, delta)
 		move_and_slide()
 		_check_landing(fall_speed)
 	_update_lean(delta)

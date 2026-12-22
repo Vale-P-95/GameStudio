@@ -222,3 +222,11 @@ func test_the_camera_knows_a_closed_room_from_the_open() -> void:
 	var space := _player.get_world_3d().direct_space_state
 	assert_float(CameraShelter.ceiling_over(space, feet, 1)).is_equal_approx(feet.y + 3.0, 0.01)
 	assert_bool(is_finite(CameraShelter.ceiling_over(space, START, 1))).is_false()
+
+
+func test_walk_in_houses_have_a_ceiling_the_camera_cannot_pass() -> void:
+	for piece: String in ["house_a", "house_b", "house_long", "house_thatch", "barn"]:
+		var body := auto_free(StaticBody3D.new()) as StaticBody3D
+		KitExtras.add(body, piece)
+		var ceiling := body.get_child(0) as CollisionShape3D
+		assert_float(ceiling.position.y).is_between(2.4, 2.5)

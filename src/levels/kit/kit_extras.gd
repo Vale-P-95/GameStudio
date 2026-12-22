@@ -1,5 +1,6 @@
 ## What the collision meshes of the building kit leave out (kit_extras.json): the ladders, and
-## the posts, barrels and rails Wren would otherwise walk through.
+## the posts, barrels and rails Wren would otherwise walk through, and the ceilings of the
+## houses she walks into, which the camera would otherwise pass.
 class_name KitExtras
 extends RefCounted
 

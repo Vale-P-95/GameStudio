@@ -34,9 +34,9 @@ func _ready() -> void:
 
 
 func _check(ladder: KitLadder) -> void:
-	var name_ := String(ladder.get_parent().name)
-	if name_ == "Body":
-		name_ = String(ladder.get_parent().get_parent().name)
+	var ladder_name := String(ladder.get_parent().name)
+	if ladder_name == "Body":
+		ladder_name = String(ladder.get_parent().get_parent().name)
 	# From below: on whatever is under the foot of the ladder, walking at it.
 	var start := ladder.foot + ladder.normal * 0.7
 	var space := _player.get_world_3d().direct_space_state
@@ -58,9 +58,19 @@ func _check(ladder: KitLadder) -> void:
 	if not up or not down:
 		_problems += 1
 	print(
-		"%s at %s: from y %.2f up %s (ends %.2f, deck %.2f), down %s (ends %.2f)"
-		% [name_, ladder.top.snappedf(0.1), start.y, up, from_top.y, ladder.top.y, down,
-		_player.global_position.y]
+		(
+			"%s at %s: from y %.2f up %s (ends %.2f, deck %.2f), down %s (ends %.2f)"
+			% [
+				ladder_name,
+				ladder.top.snappedf(0.1),
+				start.y,
+				up,
+				from_top.y,
+				ladder.top.y,
+				down,
+				_player.global_position.y
+			]
+		)
 	)
 
 
