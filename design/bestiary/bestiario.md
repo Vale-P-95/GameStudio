@@ -754,13 +754,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Camazotz è lo spirito pipistrello al servizio dei signori del mondo di sotto. Il suo nome significa “pipistrello della morte”. Vola nell’oscurità insieme a uno stormo di pipistrelli.
 
-**Aspetto.** È un pipistrello mortale, padrone della notte sotterranea. Vive in mezzo a uno stormo che volteggia nel buio. Le immagini antiche lo mostrano in molti modi diversi. Nessuna forma è considerata davvero sicura.
+**Aspetto.** È un pipistrello alto come una persona, padrone della notte sotterranea. Ha orecchie enormi e, al posto della foglia sul naso, una lama di ossidiana nera. Altre lame più corte gli crescono lungo gli avambracci. L'interno delle ali è blu notte, punteggiato di macchie chiare come stelle viste dal fondo di una grotta. Vive in mezzo a uno stormo che volteggia nel buio. Le immagini antiche lo mostrano in molti modi diversi.
 
 **Comportamento.** Abita una casa piena di pipistrelli nel regno dei morti. Attacca chi deve passarvi la notte. Colpisce chiunque si mostri allo scoperto. Si dice che porti malattie ai nemici.
 
 **Ambientazione.** Vive nelle caverne e nelle sale buie del mondo sotterraneo.
 
 **Storia.** Un tempo due gemelli eroi scesero nel mondo di sotto per sfidarne i signori. Dovettero passare la notte nella Casa dei Pipistrelli. Per difendersi si infilarono dentro le loro cerbottane. All’alba uno dei due sporse la testa per guardare. Camazotz gliela staccò e la portò al campo del gioco della palla, dove fu appesa come palla.
+
+**Immagini.**
+
+![Camazotz, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/camazotz/camazotz_tavola_multivista.jpg)
+
+![Camazotz, modello 3D (vista 3/4)](../../assets/art/concept/creatures/camazotz/camazotz_modello_3d_34.jpg)
+
+![Camazotz, primo piano del modello 3D](../../assets/art/concept/creatures/camazotz/camazotz_modello_3d_volto.jpg)
 
 ### Chimera
 
@@ -972,13 +980,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** L’aigamuxa è un essere che divora gli esseri umani. Vive tra le dune del deserto. Ha gli occhi sotto i piedi, e per questo è quasi cieco quando cammina.
 
-**Aspetto.** Ha un corpo più o meno umano e denti lunghi da predatore. Il suo tratto più strano sono gli occhi, posti sul collo del piede o sulla pianta. Cammina a tentoni, inciampando tra le dune.
+**Aspetto.** Ha un corpo più o meno umano, magro e curvo, color sabbia, e denti lunghissimi da predatore. Sul volto non ha occhi: dalle narici in su c'è solo una fronte liscia, che si allunga all'indietro come la cresta di una duna scolpita dal vento. Gli occhi li ha sui piedi, uno su ogni collo del piede, grandi come arance. Le braccia sono più lunghe e forti delle gambe, con le mani callose. Cammina a tentoni, inciampando tra le dune.
 
-**Comportamento.** Insegue gli esseri umani per mangiarli. Per vedere la preda deve fermarsi, mettersi a quattro zampe o sollevare un piede. Questo difetto lo rende lento e goffo. Le vittime astute riescono spesso a scappare.
+**Comportamento.** Insegue gli esseri umani per mangiarli. Per vedere la preda deve fermarsi, sollevare un piede o mettersi sulle mani, con i piedi in aria come due vedette. Questo difetto lo rende lento e goffo. Le vittime astute riescono spesso a scappare.
 
 **Ambientazione.** Abita i deserti di sabbia e le distese di dune. Si aggira dove passano viandanti e pastori.
 
 **Storia.** I viandanti del deserto raccontano storie dell’aigamuxa a metà tra il terrore e la beffa. Ogni volta che il mostro vuole vedere la preda, deve fermarsi e alzare un piede. In quei momenti le vittime più furbe si allontanano in silenzio. Molte storie finiscono con l’aigamuxa che resta solo, a tentoni tra le dune. Così i racconti insegnano che l’astuzia vince la forza.
+
+**Immagini.**
+
+![Aigamuxa, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/aigamuxa/aigamuxa_tavola_multivista.jpg)
+
+![Aigamuxa, modello 3D (vista 3/4)](../../assets/art/concept/creatures/aigamuxa/aigamuxa_modello_3d_34.jpg)
+
+![Aigamuxa, modello 3D (primo piano)](../../assets/art/concept/creatures/aigamuxa/aigamuxa_modello_3d_volto.jpg)
 
 ### Basilisco
 
@@ -1124,13 +1140,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** La manticora è una belva divoratrice di uomini. Il suo nome significa “mangiatore di uomini”. La sua fama arriva da terre lontane.
 
-**Aspetto.** Ha corpo di leone, di colore rossastro, e volto umano. La bocca ha tre file di denti. La coda termina con un pungiglione da scorpione, irta di aculei. La sua voce somiglia al suono di un flauto e di una tromba insieme.
+**Aspetto.** Ha corpo di leone, rosso come il cinabro, e volto umano con occhi grigio-azzurri. La bocca, larga fin quasi alle orecchie, ha tre file di denti. La coda è corazzata a segmenti e termina con un pungiglione da scorpione. È irta di aculei cavi, disposti come le canne di un flauto: quando l'aria li attraversa, la sua voce suona come un flauto e una tromba insieme.
 
-**Comportamento.** Ama la carne umana sopra ogni altra preda. Caccia i viandanti e li divora. Contro i nemici scaglia gli aculei della coda. Attacca anche da lontano.
+**Comportamento.** Ama la carne umana sopra ogni altra preda. Caccia i viandanti e li divora. Contro i nemici scaglia gli aculei della coda. Attacca anche da lontano. Gli aculei lanciati ricrescono, e finché mancano la sua voce è più fioca.
 
 **Ambientazione.** Vive in terre lontane e calde. Si muove in pianure aperte e regioni selvagge.
 
 **Storia.** Un medico che viveva alla corte di un grande re raccontò di questa belva. Diceva che la belva scagliava gli aculei della coda contro i nemici. Poi divorava le vittime con le sue tre file di denti. La sua voce sembrava un flauto e una tromba insieme. Da allora i viaggiatori temono quel suono nelle terre lontane.
+
+**Immagini.**
+
+![Manticora, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/manticora/manticora_tavola_multivista.jpg)
+
+![Manticora, modello 3D (vista 3/4)](../../assets/art/concept/creatures/manticora/manticora_modello_3d_34.jpg)
+
+![Manticora, primo piano del modello 3D](../../assets/art/concept/creatures/manticora/manticora_modello_3d_volto.jpg)
 
 ### Nunda
 
@@ -1450,13 +1474,21 @@ Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue i
 
 **Descrizione.** Il nue è una chimera notturna che porta malattia e sventura. È famoso per il suo verso lugubre. Arriva avvolto in una nuvola nera.
 
-**Aspetto.** Ha testa di scimmia, corpo di cane procione, zampe di tigre e un serpente al posto della coda. Altri racconti gli danno testa di gatto, dorso di tigre, busto di gallo e coda di volpe. Il suo grido somiglia al canto triste di un tordo. Si muove dentro una nube scura.
+**Aspetto.** Ha testa di scimmia, con il volto nudo e rugoso, corpo di cane procione, zampe di tigre e un serpente al posto della coda. Il serpente guarda sempre all'indietro e gli copre le spalle. La nube nera nasce dalle sue stesse strisce: salgono dalle zampe, si staccano dal pelo e gli si arricciano sul dorso in volute scure, come una criniera. Altri racconti gli danno testa di gatto, dorso di tigre, busto di gallo e coda di volpe. Il suo grido somiglia al canto triste di un tordo.
 
 **Comportamento.** Si posa di notte sui tetti delle grandi dimore. Con il suo verso fa ammalare chi lo ascolta. Preghiere e medicine non servono contro di lui. Si può fermare solo uccidendolo.
 
 **Ambientazione.** Appare sopra i palazzi e le città, nelle notti senza luna. Dopo la morte, il suo corpo viaggia sui fiumi.
 
 **Storia.** Un antico imperatore si ammalò per le grida che sentiva ogni notte sopra il palazzo. Nessuna preghiera lo guarì. Un guerriero esperto d’arco salì di guardia e vide la nuvola nera. Scoccò una freccia e la creatura cadde, poi il suo servitore la finì con la spada. L’imperatore guarì. Il corpo fu affidato al fiume e fu sepolto dove approdò, sotto un tumulo.
+
+**Immagini.**
+
+![Nue, tavola multivista Higgsfield (fronte, sinistra, retro, destra)](../../assets/art/concept/creatures/nue/nue_tavola_multivista.jpg)
+
+![Nue, modello 3D (vista 3/4)](../../assets/art/concept/creatures/nue/nue_modello_3d_34.jpg)
+
+![Nue, modello 3D (primo piano)](../../assets/art/concept/creatures/nue/nue_modello_3d_volto.jpg)
 
 ### Penanggalan
 

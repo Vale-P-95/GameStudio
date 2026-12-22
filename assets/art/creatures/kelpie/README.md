@@ -37,6 +37,14 @@ Evidenze: `production/qa/evidence/creature-pipeline/kelpie-anguana-fedele/` (kel
 - La geometria della base ha il collo un filo più corto e il corpo un filo più basso della vista.
 - Le frange della criniera non hanno buchi da chiudere: i nastri sono pieni.
 
+## Rifatto con il volto dalla base (21/12/2026, sera)
+
+Il controllo dei primi piani ha trovato una fascia chiara semitrasparente sul muso, tra occhi e narici, lasciata dalla
+proiezione delle viste. Il Kelpie è ricotto dalla base Hunyuan 3.1 (job 7c39aa04) senza proiezione e senza ridipinture
+(regola "Volto dalla base", E-22 in `docs/ERRORI.md`), con estrusione del bake corta (`bake_extrusion = 0.004`).
+LOD0 88.676 tris, texture 4K; LOD1 e LOD2 con texture 2K e 1K; niente .blend né PNG separati (regola "solo file
+finali"). Lo scheletro con le clip (`kelpie_rigged.glb`, PR 296) è rifatto sulla stessa mesh. La descrizione sopra è
+della versione precedente.
 ## Scheletro (21/12/2026)
 
 `kelpie_rigged.glb`: stessa mesh del GLB statico con uno scheletro da 29 ossa (schiena, collo, testa, coda in 5 pezzi, quattro zampe da 4 ossa), pesi al massimo 4 per vertice, `rig_check` PASS. Punti di riferimento in `tools/creature_pipeline/examples/kelpie/kelpie_rig.toml`, pose di prova in `production/qa/evidence/creature-pipeline/scheletri-quadrupedi/`. Metodo in `docs/tools/creature-pipeline.md`, sezione Scheletro.

@@ -1,5 +1,13 @@
 # Anguana (Stillmere): metodo fedele (D-051)
 
+> **Rifatta il 21/12/2026 con la regola "Volto dalla base"** (E-22 in `docs/ERRORI.md`). La texture è cotta dalla base
+> Hunyuan 3.1 (job c6801768) senza proiezione delle viste e senza ridipinture: naso e bocca sdoppiati e le macchie sulle
+> guance venivano dalla proiezione. Bake con estrusione corta (`bake_extrusion = 0.003`: con quella automatica la pelle
+> finiva su qualche ciocca). Di nuovo `scripts/01_zoccoli_senza_tacco.py` sui tre LOD. LOD0 88.618 tris, texture 4K;
+> LOD1 e LOD2 con texture 2K e 1K; niente .blend né PNG separati (regola "solo file finali"). La versione precedente è
+> nella storia git. La sezione qui sotto descrive la versione precedente.
+
+
 Donna delle acque di montagna, 1,65 m: zoccoli di capra con ciuffo bruno (niente piedi umani), veste di lino
 #D8D2BE sopra le caviglie, cintura ocra annodata con due capi, capelli castano scuro fino al retro delle ginocchia.
 Sostituisce la versione provvisoria del ramo claude/kelpie-anguana (99f06df).

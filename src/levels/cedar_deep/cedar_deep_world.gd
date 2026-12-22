@@ -24,6 +24,7 @@ const MODEL_HALL := CEDAR_DIR + "cedar_timber_hall/cedar_timber_hall.glb"
 const MODEL_PLATFORM := CEDAR_DIR + "cedar_tree_platform/cedar_tree_platform.glb"
 const MODEL_FIRE_BASIN := CEDAR_DIR + "cedar_fire_basin/cedar_fire_basin.glb"
 ## Height of the refined platform model: its deck sits this far above the model origin.
+const VFX_FIRE := "res://src/vfx/fire.tscn"
 const PLATFORM_MODEL_HEIGHT := 3.3
 const HALL_OFFSET := Vector3(-14.0, 0.0, -10.0)
 const HALL_COLLIDER := Vector3(12.0, 5.3, 10.4)
@@ -279,8 +280,15 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	holder.position = at
 	holder.add_to_group("humbaba_fire")
 	parent.add_child(holder)
-	var mesh := CylinderMesh.new()
 	var has_basin := ResourceLoader.exists(MODEL_FIRE_BASIN)
+	if has_basin:
+		holder.add_child((load(MODEL_FIRE_BASIN) as PackedScene).instantiate())
+	if ResourceLoader.exists(VFX_FIRE):
+		var fire := (load(VFX_FIRE) as PackedScene).instantiate() as Node3D
+		fire.position.y = 0.4 if has_basin else 0.0
+		holder.add_child(fire)
+		return
+	var mesh := CylinderMesh.new()
 	var flame_scale := 0.5 if has_basin else 1.0
 	mesh.top_radius = 0.7 * flame_scale
 	mesh.bottom_radius = 0.9 * flame_scale
@@ -294,8 +302,6 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	instance.material_override = material
 	instance.position.y = FIRE_HEIGHT * 0.5 * flame_scale + (0.4 if has_basin else 0.0)
 	holder.add_child(instance)
-	if has_basin:
-		holder.add_child((load(MODEL_FIRE_BASIN) as PackedScene).instantiate())
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.65, 0.3)
 	light.omni_range = FIRE_LIGHT_RANGE
