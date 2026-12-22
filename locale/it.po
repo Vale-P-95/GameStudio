@@ -687,7 +687,7 @@ msgid "UI.CONTROLS.LOCK_TARGET_NEXT"
 msgstr "Bersaglio successivo"
 
 msgid "UI.CONTROLS.BOW"
-msgstr "Arco"
+msgstr "Inchino"
 
 msgid "UI.CONTROLS.SLING"
 msgstr "Fionda"
@@ -733,3 +733,102 @@ msgstr "Rotella giù"
 
 msgid "UI.CONTROLS.SLING_AMMO"
 msgstr "Cambia munizione"
+
+msgid "HINT.SLING"
+msgstr "{key}: tieni premuto per mirare con la fionda, lascia per tirare; un tocco è un tiro rapido"
+
+msgid "HINT.SLING_AMMO"
+msgstr "{key}: cambia il tipo di palline della fionda"
+
+msgid "HINT.PASSAGE"
+msgstr "{key}: usa il Passo imparato dalla creatura"
+
+msgid "UI.MENU.SUBTITLE"
+msgstr "Scegli la terra"
+
+msgid "UI.MENU.STILLMERE"
+msgstr "Stillmere, la palude"
+
+msgid "UI.MENU.CEDAR"
+msgstr "Cedar Deep, la foresta di cedri"
+
+msgid "UI.MENU.PLAINS"
+msgstr "Hollow Plains, le pianure cave"
+
+msgid "UI.MENU.RANGE"
+msgstr "Campo di prova"
+
+msgid "UI.MENU.LOADING"
+msgstr "Caricamento…"
+
+msgid "UI.MENU.GRAPHICS"
+msgstr "Grafica"
+
+msgid "UI.MENU.AUDIO"
+msgstr "Audio"
+
+msgid "UI.MENU.CONTROLS"
+msgstr "Comandi"
+
+msgid "UI.MENU.LANGUAGE"
+msgstr "Lingua: {name}"
+
+msgid "UI.MENU.QUIT"
+msgstr "Esci dal gioco"
+
+msgid "UI.PAUSE.TITLE"
+msgstr "Pausa"
+
+msgid "UI.PAUSE.RESUME"
+msgstr "Riprendi"
+
+msgid "UI.PAUSE.MENU"
+msgstr "Menu principale"
+
+msgid "UI.GRAPHICS.TITLE"
+msgstr "Grafica"
+
+msgid "UI.GRAPHICS.FULLSCREEN"
+msgstr "Schermo intero"
+
+msgid "UI.GRAPHICS.WINDOW"
+msgstr "Dimensione finestra"
+
+msgid "UI.GRAPHICS.QUALITY"
+msgstr "Qualità (ombre, bagliori)"
+
+msgid "UI.GRAPHICS.SCALE"
+msgstr "Risoluzione 3D"
+
+msgid "UI.GRAPHICS.AA"
+msgstr "Antialiasing"
+
+msgid "UI.GRAPHICS.VSYNC"
+msgstr "Sincronia verticale"
+
+msgid "UI.GRAPHICS.FPS"
+msgstr "Limite fotogrammi"
+
+msgid "UI.GRAPHICS.ON"
+msgstr "Sì"
+
+msgid "UI.GRAPHICS.OFF"
+msgstr "No"
+
+msgid "UI.GRAPHICS.DEFAULT"
+msgstr "Predefinita"
+
+msgid "UI.GRAPHICS.NONE"
+msgstr "Nessuno"
+
+msgid "UI.GRAPHICS.LOW"
+msgstr "Bassa"
+
+msgid "UI.GRAPHICS.MEDIUM"
+msgstr "Media"
+
+msgid "UI.GRAPHICS.HIGH"
+msgstr "Alta"
+
+msgid "UI.GRAPHICS.DONE"
+msgstr "Fatto"
