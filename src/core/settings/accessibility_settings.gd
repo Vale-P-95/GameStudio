@@ -6,6 +6,7 @@ extends Resource
 ## The values of the "pencil pages" screen, kept in user settings.
 const ASSIST: Array[StringName] = [
 	&"offscreen_indicator",
+	&"shake_strength",
 	&"parry_window_scale",
 	&"dodge_window_scale",
 	&"posture_scale",

@@ -206,6 +206,9 @@ msgstr "Damage taken"
 msgid "UI.ASSIST.SPEED"
 msgstr "Game speed"
 
+msgid "UI.ASSIST.SHAKE"
+msgstr "Camera shake"
+
 msgid "UI.ASSIST.OFFSCREEN"
 msgstr "Mark attacks from out of view"
 

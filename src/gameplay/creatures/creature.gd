@@ -66,6 +66,7 @@ var _attack_time := -1.0
 var _hit_active := false
 var _speed_scale := 1.0
 var _clue_timer := 0.0
+var _ink_telling := false
 var _extra_windup := 0.0
 var _cracked_time := 0.0
 var _cracked_blend := 0.0
@@ -180,9 +181,13 @@ func start_attack(attack: AttackData) -> bool:
 	if box != null:
 		box.size.z = maxf(attack.reach, 1.0) if attack.travel_speed <= 0.0 else 2.0
 		hitbox_shape.position.z = -box.size.z * 0.5
-	_set_tell(attack.parryable, true)
-	if attack.jumpable and not has_node(^"LowSweepMark"):
-		add_child(LowSweepMark.new())
+	# A low sweep is told by the ink on the ground, not by a tint on the body.
+	_ink_telling = attack.jumpable
+	if attack.jumpable:
+		if not has_node(^"LowSweepMark"):
+			add_child(LowSweepMark.new())
+	else:
+		_set_tell(attack.parryable, true)
 	attack_started.emit(attack)
 	return true
 
@@ -191,14 +196,14 @@ func is_attacking() -> bool:
 	return _attack_time >= 0.0
 
 
-## True while a low sweep is coming and has not struck yet.
-func is_low_sweep_telegraphed() -> bool:
-	return (
-		is_attacking()
-		and current_attack.jumpable
-		and not _hit_active
-		and (_attack_time < _extra_windup + current_attack.windup)
-	)
+## How far a low sweep's windup has come, 0 to 1; negative when none is coming.
+func low_sweep_progress() -> float:
+	if not is_attacking() or not current_attack.jumpable or _hit_active:
+		return -1.0
+	var windup := _extra_windup + current_attack.windup
+	if _attack_time >= windup:
+		return -1.0
+	return clampf(_attack_time / maxf(windup, 0.01), 0.0, 1.0)
 
 
 ## Ends the current attack at once (stun, parry, yield).
@@ -358,6 +363,8 @@ func _on_actor_died(actor: Node) -> void:
 
 
 func _set_tell(parryable: bool, on: bool) -> void:
+	if not on:
+		_ink_telling = false
 	if _tell_material == null:
 		return
 	var color := TELEGRAPH_PARRYABLE if parryable else TELEGRAPH_DODGE
@@ -372,6 +379,8 @@ func _set_tell(parryable: bool, on: bool) -> void:
 
 ## True while the white or red tell shows (for tests and the HUD).
 func is_telling() -> bool:
+	if _ink_telling:
+		return true
 	if _tell_material == null:
 		return false
 	if _tell_material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
