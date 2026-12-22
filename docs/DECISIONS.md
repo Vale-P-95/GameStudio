@@ -94,6 +94,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | --- | --- | --- | --- | --- |
 | D-033 | 20/12/2026 | Il merge autonomo non vale per le PR che fissano scelte di canone senza una decisione di Valerio. Nota all'ADR 0002 sul crafting. Prima di lavorare ogni sessione controlla le PR aperte | Domande 5-8, COORDINATION.md §4 e §8 | Approvata |
 | D-034 | 20/12/2026 | `.github/CODEOWNERS` assegna a `@Vale-P-95`; resta solo il modello di PR italiano; si cancellano i branch `claude/*` già uniti | Domande 6-8 | Approvata, applicata |
+| D-055 | 22/12/2026 | Case, castelli, mobili e oggetti semplici si costruiscono in Blender, anche via script, senza crediti; Hunyuan solo per creature, personaggi, volti e forme organiche uniche. Restano concept Higgsfield, texture 4K, contorno seppia sottile e confronto con il concept prima di unire | scelta di Valerio sulla scheda "Sì, Hunyuan solo per creature"; [3d-blender-senza-crediti.md](tools/3d-blender-senza-crediti.md) §4 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 
@@ -106,7 +107,6 @@ Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte
 | P-06 | Dopo ogni PR di una sessione che tocca il canone, aggiungere in `design/registry/entities.yaml` i fatti che compaiono in più documenti (nomi, numeri, luoghi) | Sessione coordinamento | COORDINATION.md §6 |
 | P-07 | Macrotrama: tre alternative senza Cancelleria (A Il Divoratore, B Due libri, C La cucitura). Valerio ha rifiutato il ruolo della Cancelleria il 21/12/2026 e ha chiesto di ripensarlo da zero o toglierlo. Consiglio della sessione trama: A con il finale di C | Sessione trama | [macrotrame-alternative.md](../design/narrative/macrotrame-alternative.md) |
 | P-08 | Oggetti rapidi e Sweep: sette domande sulle regole che il documento lascia aperte (laccio sulle creature grandi, febbre, scelta delle munizioni, freddo, numeri di bende e fumo). Il codice usa intanto la lettura più prudente | Sessione armi e oggetti | armi-oggetti-valuta.md §11, "Domande aperte dal codice" |
-| P-10 | Architettura, pezzi modulari, mobili e oggetti semplici costruiti in Blender senza crediti; Hunyuan solo per creature, personaggi, volti e forme organiche uniche. Oggi la regola di progetto vieta i modelli costruiti via script | Sessione crediti 3D | [3d-blender-senza-crediti.md](tools/3d-blender-senza-crediti.md) §4 |
 
 ## Conflitti noti
 

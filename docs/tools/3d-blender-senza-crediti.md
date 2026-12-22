@@ -1,7 +1,7 @@
 # 3D in Blender senza crediti: prova, generatori locali, skill
 
-Ricerca e prova del 22/12/2026 (thread "Ridurre i crediti 3D con Blender"). La regola sui modelli **non è cambiata**: la
-proposta al §4 è la P-10 di [DECISIONS.md](../DECISIONS.md) e decide Valerio.
+Ricerca e prova del 22/12/2026 (thread "Ridurre i crediti 3D con Blender"). La regola al §4 è stata approvata
+da Valerio lo stesso giorno (D-055 in [DECISIONS.md](../DECISIONS.md)).
 
 ## 1. Prova: casa di Hollow Plains
 
@@ -50,11 +50,11 @@ Higgsfield ha condizioni sue, che qui non sono state verificate.
 - **Decisione di Valerio (22/12/2026):** i tutorial YouTube si lasciano stare, nessuna skill da installare.
 - **Reddit:** l'accesso ai dati richiede [l'approvazione di Reddit](https://www.sprites.ai/blog/reddit-mcp) (fonte secondaria).
 
-## 4. Proposta di regola (P-10)
+## 4. Regola approvata (D-055)
 
 | In Blender, zero crediti | Con Hunyuan |
 |---|---|
-| Case, muri, torri, castelli, ponti, recinti, mobili, casse, attrezzi e armi semplici | Creature, personaggi, volti, animali |
-| Prop ripetuti in molte copie e pezzi modulari | Forme organiche uniche (alberi monumentali, statue) e armi da eroe |
+| Case, muri, torri, castelli, ponti, recinti, mobili, casse, attrezzi semplici | Creature, personaggi, volti, animali |
+| Prop ripetuti in molte copie e pezzi modulari | Forme organiche uniche (alberi monumentali, statue) |
 
 Restano validi concept Higgsfield, texture 4K, contorno seppia sottile e confronto con il concept prima di unire.
