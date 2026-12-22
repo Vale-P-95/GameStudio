@@ -1,0 +1,211 @@
+# Hollow Plains: design del livello
+
+> **Stato (22 dicembre 2026, 07:00):** Valerio ha approvato con "Ok" dimensioni (1,5 km), durata (60-75 minuti) e boss prima in campo aperto. Le altre
+> proposte della sezione 7 (creature in due fasi, numerazione quest, conferma scene) sono **scelte provvisorie**, da confermare.
+>
+> Documento della sessione ambienti, nel formato di Stillmere e Cedar Deep. Le proposte segnate *[PROPOSTA]* non coperte dall'approvazione restano provvisorie.
+
+Terra 3 del gioco, atto II, capitolo 6 "The belly of the plain". È lo specchio di Wren: chi salva è temuto dai salvati. Nessun
+patto con il Warden: Khodumodumo non si sazia mai.
+
+**Fonti usate:** `design/narrative/act2-hollow-plains-script.md` (scene 6.1-6.8, pagine di bestiario),
+`design/narrative/regioni-e-creature.md` (sezione Hollow Plains), `design/mechanics/incontri-terre-successive.md` (§1-§3: bonnacon,
+basilisco, haetae, qilin, karkadann, bulgasari), `docs/world-lore.md`, `design/art/art-direction.md` (palette Hollow Plains),
+`design/levels/stillmere/stillmere-level-design.md` (formato e metriche), concept `assets/art/concept/environments/hollow-plains-*.jpg`.
+
+---
+
+## 1. Concept del livello
+
+### 1.1 Idea in una frase
+Un altopiano erboso senza fine in cui il vuoto è il pericolo: villaggi con le porte aperte, un orizzonte che si avvicina, e alla fine
+una scelta: combattere il mostro in campo aperto oppure farsi inghiottire e lavorare da dentro.
+
+### 1.2 Tema, emozione, regola di leggibilità
+- **Tema:** l'ingratitudine verso chi salva. Il livello non punisce: lascia che la gente rimasta usi il silenzio come un'arma (i campi seminati, il consiglio).
+- **Emozione:** disagio calmo, poi meraviglia (la pancia di Khodumodumo), poi amarezza (le pietre, la sera).
+- **Palette** (art direction): paglia `#D8B35A`, siena secca `#B5683A`, cielo polveroso `#E7D9B8`. Sole duro, ombre lunghe, orizzonte enorme.
+- **Regola di leggibilità:** pochi oggetti verticali isolati. Ogni punto di interesse (casa vuota, pozzo, carro, albero di spine) è una verticale
+  visibile da lontano su un piano orizzontale. Niente nebbia fitta: qui si vede lontano e si vede che non c'è nessuno.
+
+### 1.3 Flusso e ritmo (proposta 60-75 minuti, come Stillmere)
+| Beat | Capitolo | Intensità | Tipo |
+| --- | --- | --- | --- |
+| Arrivo e villaggio svuotato, haetae che esita (6.1) | apertura | 0,1 | insegna (guardare, non agire) |
+| Consiglio dei capifamiglia (6.2) | dialogo | 0,2 | scelte morali, quest |
+| Bonnacon sulla strada (6.3) | riposo attivo | 0,3 | prova di lettura prima dell'azione |
+| La donna nascosta nella cantina (6.4) | riposo | 0,2 | lore, note di bestiario |
+| Manticora sulla strada est (6.5) | combattimento | 0,6 | caccia con racconto |
+| Prove opzionali (haetae, basilisco, karkadann, bulgasari) | variabile | 0,3-0,6 | esplorazione |
+| Margine del cielo, scelta aperto/dentro (6.6) | tensione | 0,7 | scelta |
+| Khodumodumo (campo aperto o pancia) | climax | 1,0 | boss |
+| La porta nella pancia e le pietre (6.7) | consegna | 0,5 | scelta morale |
+| La sera amara, rifugio (6.8) | riposo | 0,1 | lettura a riposo = salvataggio |
+
+Rispetta la regola del ritmo: un riposo prima del climax (6.6 è tensione ma senza combattimento, c'è il rifugio sulla strada est) e uno dopo.
+
+---
+
+## 2. Mappa
+
+### 2.1 Dimensioni *[PROPOSTA]*
+| Misura | Valore proposto | Motivo |
+| --- | --- | --- |
+| Terreno totale | 1.536 × 1.536 m (6 × 6 regioni da 256 m) | Come Stillmere e Cedar Deep: stessi strumenti, stesso budget di memoria |
+| Nucleo giocabile | circa 1,2 × 1,2 km | Un altopiano deve sembrare grande; il vuoto è il tema, ma a 4,5 m/s servono POI ogni 30 secondi |
+| Rilievo | piatto (±12 m), con un'unica gobba bassa a est (il "margine del cielo") e due letti di torrente secco | Orizzontale totale (art direction); il piano permette di vedere i POI da 300 m |
+| Percorso critico | circa 2.600 m, 7 tratti | Ritmo da 60-75 minuti con i dialoghi |
+| Distanza massima da un POI | 120 m | Un POI ogni 25-30 secondi |
+
+### 2.2 Zone *[PROPOSTA di disposizione, coordinate indicative, X est, Z sud, acqua assente]*
+| Zona | Dove (m) | Carattere |
+| --- | --- | --- |
+| Strada d'ingresso | da (0, 560) a (0, 430) | Strada sterrata su steppa, una direzione |
+| Il Villaggio Vuoto (6.1) | (-60, 300), raggio 70 | Dodici case a porte aperte, pozzo, carro, telaio; haetae sulla strada |
+| Il Villaggio Abitato (6.2) | (-300, 80), raggio 60 | L'unico ancora vissuto, consiglio dei capifamiglia, campi seminati intorno |
+| Il Pascolo (6.3) | (120, 160) | Prateria con il bonnacon; albero di spine isolato |
+| La Cantina (6.4) | (-180, -60) | Granaio in rovina con cantina, la vecchia |
+| La Strada Est (6.5) | da (150, 0) a (450, -150) | Strada della manticora, rifugio a metà |
+| Il Margine del Cielo (6.6) | (480, -250) | Gobba bassa a est; da qui si vede Khodumodumo |
+| L'Arena Aperta | cerchio di 150 m a (520, -300) | Campo aperto del boss |
+| La Pancia (percorso "dentro") | scena separata, caricata dal Margine | Interno vivo: strade, recinti, capre, villaggi |
+| Il Rifugio (6.8) | (-100, 120) | Capanna di rifugio, riposo = salvataggio |
+| Torrente secco | da nord a sud, x ≈ 200 | Passaggio per basilisco e karkadann |
+
+### 2.3 Landmark (visibili da lontano)
+Albero di spine isolato nel Pascolo; torre del pozzo nel Villaggio Vuoto; il mulino del Villaggio Abitato; la gobba del Margine del Cielo,
+con la linea scura di Khodumodumo sull'orizzonte che si avvicina a ogni capitolo (stesso trucco della "nebbia che avanza": cambia la quota dell'orizzonte).
+
+### 2.4 Percorso critico *[PROPOSTA]*
+1. Strada d'ingresso → Villaggio Vuoto (6.1). 2. → Villaggio Abitato (6.2). 3. → Pascolo (6.3, può essere saltato). 4. → Cantina (6.4, obbligatoria: dà le note del bestiario).
+5. → Strada Est e manticora (6.5). 6. → Margine del Cielo (6.6, scelta). 7. → Arena Aperta o Pancia, poi la porta (6.7) e il rifugio (6.8).
+
+### 2.5 Percorsi opzionali
+Prova dell'haetae (nel Villaggio Vuoto, dopo 6.1), basilisco nel torrente secco, karkadann sul fianco ovest, bulgasari nel villaggio abitato (patto di metallo), qilin
+all'alba dopo Khodumodumo solo se il campo è tornato a chi ne aveva diritto.
+
+### 2.6 Punti di riposo
+Rifugio (6.8), capanna sulla Strada Est, la cantina. Lettura a riposo = salvataggio.
+
+---
+
+## 3. Punti di interesse, quest, scene e lore
+Le scene 6.1-6.8 sono nello script: si usano così come sono. Gli oggetti di scena già rifiniti: pozzo, carro, albero di spine
+(`assets/art/3d/environments/hollow_plains/`), più case vuote e un granaio da modellare (priorità P0).
+
+## 4. Arene e creature *[PROPOSTE]*
+Valori da `incontri-terre-successive.md` (Resolve 150, difesa 20 per le cacce).
+| Arena | Creatura | Via | Proposta di arena |
+| --- | --- | --- | --- |
+| Strada Est (S-HP5) | Manticora | caccia (redatta) | Strada lunga e rettilinea, 40 m di erba su ogni lato; il rifugio a metà strada; la coda a distanza |
+| Pascolo | Bonnacon | patto | Prateria aperta di 100 m, senza ostacoli: la scia bruciante serve spazio per fuggire |
+| Torrente secco | Basilisco | caccia | Letto stretto, 12 m, riflessi: piccola arena a sassi |
+| Villaggio Vuoto | Haetae | prova | Nessuna arena: la prova avviene sulla strada |
+| Fianco ovest | Karkadann | caccia | Piana con rocce sparse, 80 m |
+| Villaggio Abitato | Bulgasari | patto | Fucina del villaggio; l'arma offerta si perde (riga della pagina) |
+| Arena Aperta | Khodumodumo (campo aperto) | boss | Cerchio di 150 m; il Warden occupa l'orizzonte, si combatte le parti che toccano il suolo |
+| La Pancia | Khodumodumo (dentro) | boss | Percorso a strade e recinti; la forma del boss cambia qui, specifica da scrivere (la specifica dei Warden è ancora da fare, `incontri-terre-successive.md` §1) |
+
+---
+
+## 5. Specifiche tecniche
+- Metriche del giocatore e griglia: come Stillmere (§5.1-5.2). Scala 1 unità = 1 m, X est, Z sud.
+- Terrain3D: 36 regioni da 256 m a 1 m per vertice; layer proposti: paglia (base), siena secca (pendii), polvere (strade), terra arata (campi del Villaggio Abitato), ghiaia (torrente secco). Strati già prodotti da Material Maker: `assets/art/environments/terrain/` (straw, dirt, gravel, terrace).
+- Qualità terreno: `TerrainQuality.apply` come negli altri livelli.
+- Props: pozzo, carro, albero di spine (pronti); case vuote, granaio, telaio, recinti, mulino (da generare, concept in `hollow-plains-emptied-village-concept.jpg`); scatter: erba alta, cespugli di spine, sassi, ceppi.
+- Budget (GTX 1660): scatter di erba con LOD, visibilità 150 m; nessun albero fitto. Più leggero di Cedar Deep.
+- Cielo e luce: preset "Hollow Plains" (sole duro, ombre lunghe), shader del cielo D-053.
+
+## 6. Piano di blockout
+Solo dopo l'approvazione: layout JSON e `gen_layout.py` (come Stillmere), terreno, case vuote a blocchi, POI numerati HP-xx, poi screenshot ed evidenze in `production/qa/evidence/`.
+
+## 7. Domande per Valerio, con proposta
+1. **Dimensioni:** 1,5 km di terreno e circa 1,2 km di nucleo? *Proposta sì: stessi strumenti, il vuoto si ottiene con la distanza tra i POI.*
+2. **Percorso e durata:** 60-75 minuti con 7 tratti, la cantina obbligatoria? *Proposta sì: è la scena che spiega il Warden.*
+3. **Boss in due versioni:** scelta aperto/dentro già nello script. *Proposta: costruire prima il campo aperto, poi la pancia in un secondo passo (è una scena a parte).*
+4. **Creature comuni nello slice della terra:** *Proposta: manticora, bonnacon, haetae e basilisco subito; karkadann, bulgasari e qilin come seconda fase.*
+5. **Il ruolo della Cancelleria** (P-07) decide come tenere la manticora; il nome delle quest HP-xx non è ancora in `docs/quest-registry.md` (solo scene dello script): *Proposta: numerarle quando il documento viene approvato.*
+6. **Consistenza:** la sessione trama dovrebbe confermare le scene 6.1-6.8 come definitive.
+
+## 8. Conflitti e dubbi
+- La numerazione HP-3 (bonnacon) e HP-9 (qilin) citata nelle meccaniche non compare nel registro delle quest: da allineare.
+- Nessun documento fissa la mappa di Hollow Plains; questa bozza non è vincolante.
+
+
+---
+
+## 9. Elementi per riempire il livello (lista completa, per zona)
+
+Richiesta di Valerio (22 dicembre): il livello non deve essere spoglio, con case, villaggi, castelli. Il tema resta il vuoto, ma "vuoto" significa
+**tracce di chi è andato via**, non terreno senza oggetti: ogni 30 secondi di cammino c'è un oggetto che racconta qualcosa. Le quantità sono proposte
+(*[PROPOSTA]*); le misure sono reali (1 unità = 1 m). Priorità: **P0** serve al blockout giocabile, **P1** slice completo, **P2** rifinitura.
+Stato: ✓ pronto e rifinito, ◐ volume provvisorio con le misure giuste (finché i moduli Blender sono pronti), ○ da fare.
+
+### 9.1 Edifici e strutture
+| Elemento | Misure | Quantità | Dove | Pri. | Stato |
+| --- | --- | --- | --- | --- | --- |
+| Casa contadina a porte aperte (tetto di paglia, 2 varianti) | 7 × 5 × 4,5 m | 14 vuote + 8 abitate | Villaggio Vuoto, Villaggio Abitato | P0 | ◐ |
+| Granaio con cantina | 10 × 7 × 6 m | 3 | Cantina (6.4), campi | P0 | ◐ |
+| Fienile aperto | 12 × 8 × 6 m | 4 | campi, Pascolo | P1 | ○ |
+| Mulino a vento | base 6 m, altezza 14 m | 2 | Villaggio Abitato, cresta | P1 | ○ |
+| Casa dei capifamiglia (sala del consiglio, in pietra, a due piani) | 16 × 10 × 9 m | 1 | Villaggio Abitato | P0 | ○ |
+| Rifugio sulla strada (capanna) | 5 × 4 × 3,5 m | 3 | rifugio 6.8, Strada Est | P0 | ◐ |
+| Torre di guardia di legno | 3 × 3 × 10 m | 5 | Strada Est, margini | P1 | ○ |
+| Recinti e stalle | 10 × 10 m | 12 | villaggi, Pascolo | P1 | ○ |
+| **Castello: la Casa-torre dei Fell?** vedi 9.4 | torre 12 × 12 × 22 m + cortile 40 × 30 m | 1 | collina nord-ovest | P2 | ○ |
+
+### 9.2 Prop (arredo, tracce di vita, segni del vuoto)
+| Elemento | Misure | Quantità | Dove | Pri. | Stato |
+| --- | --- | --- | --- | --- | --- |
+| Pozzo | circa 1,6 m | 6 | piazze dei villaggi, Pascolo | P0 | ✓ (`hollow_plains_well`) |
+| Carro (anche rovesciato) | circa 3 m | 10 | strade, campi | P0 | ✓ (`hollow_plains_cart`) |
+| Albero di spine isolato | circa 7 m | 25 | pianura, bordi strada | P0 | ✓ (`hollow_plains_thorn_tree`) |
+| Telaio con navetta a metà | 2 × 1,5 × 1,8 m | 6 | case vuote | P1 | ○ |
+| Tavola con pane duro, pentole su focolari freddi | prop piccoli | 30 set | case vuote | P1 | ○ |
+| Staccionate e cancelli aperti | 3 m a modulo | 80 moduli | campi, case | P0 | ◐ |
+| Spaventapasseri | 2,2 m | 12 | campi seminati | P1 | ○ |
+| Covoni e balle di paglia | 1,2 m | 120 | campi | P1 | ○ |
+| Aratro abbandonato, attrezzi | 2 m | 20 | campi | P2 | ○ |
+| Abbeveratoi e mangiatoie | 2 m | 15 | stalle, Pascolo | P2 | ○ |
+| Cippi di confine e pietre dei campi | 0,8-1,2 m | 40 | confini dei campi (tema: la terra contesa) | P1 | ○ |
+| Altarini di strada con la campana (riferimento all'haetae) | 1,2 m | 6 | incroci | P2 | ○ |
+| Ossa di animali (scheletro di capra, di bue) | 1-2 m | 15 | strada est, torrente | P2 | ○ |
+
+### 9.3 Natura e scatter
+| Elemento | Quantità | Pri. | Stato |
+| --- | --- | --- | --- |
+| Erba alta (3 densità, vento) | 100.000 istanze, visibilità 150 m | P0 | ○ (shader vento dal thread effetti) |
+| Cespugli di spine e arbusti secchi | 3.000 | P1 | ○ |
+| Rocce e massi di campo (riuso di quelli esistenti in tinta siena) | 400 | P1 | ◐ |
+| Ceppi e tronchi caduti (riuso Cedar Deep, tinta secca) | 60 | P2 | ◐ |
+| Fiori selvatici, ciuffi di paglia | 5.000 | P2 | ○ |
+| Letto del torrente secco: ghiaia e massi tondi | 1 strip da 800 m | P1 | ○ |
+| Gobba del Margine del Cielo con pietre erette | 12 | P1 | ○ |
+
+### 9.4 Il castello: dove e perché *[PROPOSTA]*
+Nei documenti di trama di Hollow Plains non c'è un castello: la terra ha un **consiglio di capifamiglia**, non un signore (a Cedar Deep c'è Lord Halvard Fell, a Stillmere Lady Ilda). Per
+non inventare un potere che la trama non ha, propongo due elementi invece di un castello vero:
+1. **La Sala dei Capifamiglia** (P0): edificio di pietra a due piani, 16 × 10 × 9 m, nel Villaggio Abitato. È il "castello" del livello: dove si svolge 6.2.
+2. **Rovina di un forte sulla collina nord-ovest** (P2): una casa-torre abbandonata di chi possedeva queste terre prima delle ondate di Khodumodumo, 12 × 12 × 22 m con cortile in macerie. Funziona da
+   landmark visibile da 400 m (l'unico "oggetto verticale" grande, in linea con la regola di leggibilità) e da luogo di esplorazione opzionale (nota di bestiario sul basilisco, riparo per il rifugio).
+Un castello abitato richiede una decisione di trama: *domanda per Valerio*, se vuole un signore delle Hollow Plains al posto del consiglio.
+
+### 9.5 Per zona
+| Zona | Elementi principali | Conteggio di riferimento |
+| --- | --- | --- |
+| Strada d'ingresso | 8 pali di recinto, 2 carri, 3 spine, cartello | 25 |
+| Villaggio Vuoto (r 70 m) | 14 case, pozzo, 2 carri, telaio, 12 recinti, 30 set da tavola, haetae sulla strada | 120 |
+| Villaggio Abitato (r 60 m) | 8 case, Sala dei Capifamiglia, mulino, fucina (bulgasari), 2 pozzi, 12 recinti, spaventapasseri | 100 |
+| Campi seminati | 120 covoni, 12 spaventapasseri, aratri, cippi | 200 |
+| Pascolo | albero di spine, 2 abbeveratoi, recinto aperto, bonnacon | 40 |
+| Cantina | granaio in rovina, cantina, carri, botti | 30 |
+| Strada Est | 5 torri di guardia, rifugio, ossa, cartelli, spine | 60 |
+| Margine del Cielo | pietre erette, gobba, nessun edificio (solo orizzonte) | 25 |
+| Torrente secco | ghiaia, massi, ossa, ponticello | 40 |
+| Collina NO | rovina del forte | 30 |
+| **Totale posati a mano** | | circa 670 oggetti, più lo scatter |
+
+### 9.6 Ordine di lavoro
+1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.
+2. P0 pronti: pozzi, carri, alberi di spine, staccionate semplici.
+3. P1 dopo il blockout approvato; P2 in rifinitura. Nessuna nuova base Hunyuan per ora (decisione di Valerio del 22 dicembre).
