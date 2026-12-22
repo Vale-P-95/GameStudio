@@ -23,6 +23,10 @@ const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
 const DIRT_TINT := Color(1.38, 1.32, 1.26)
+## Flame, embers, smoke and light of the forge.
+const VFX_FIRE := "res://src/vfx/fire.tscn"
+## Distance where the lamps of the villages start to fade (m).
+const LAMP_FADE := 55.0
 ## The pale flagstones of the squares, about a metre each.
 const STONE_UV_SCALE := 0.32
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
@@ -110,8 +114,32 @@ func _build_level_content() -> void:
 		brook.name = String(course["id"]).to_pascal_case()
 		brook.setup(course["pts"], float(course["width_m"]), height_at)
 		objects.add_child(brook)
+	for spec: Array in layout.data.get("fires", []):
+		var fire := (load(VFX_FIRE) as PackedScene).instantiate() as Node3D
+		var at := Vector3(float(spec[0]), 0.0, float(spec[1]))
+		fire.position = at + Vector3.UP * (height_at(at.x, at.z) + float(spec[2]))
+		fire.scale = Vector3.ONE * float(spec[3])
+		objects.add_child(fire)
+	for lamp: Array in layout.data.get("lamps", []):
+		objects.add_child(_lamp(lamp))
 	if show_poi_labels:
 		_build_creature_boxes()
+
+
+## A warm light of the villages from [x, z, height, colour, energy, range]; it fades out far
+## away, where the lit windows are enough.
+func _lamp(spec: Array) -> OmniLight3D:
+	var light := OmniLight3D.new()
+	var x := float(spec[0])
+	var z := float(spec[1])
+	light.position = Vector3(x, height_at(x, z) + float(spec[2]), z)
+	light.light_color = Color(String(spec[3]))
+	light.light_energy = float(spec[4])
+	light.omni_range = float(spec[5])
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = LAMP_FADE
+	light.distance_fade_length = LAMP_FADE * 0.4
+	return light
 
 
 ## Paints the control map of the terrain: stream first, then village squares and fields, and

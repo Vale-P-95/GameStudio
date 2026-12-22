@@ -95,3 +95,8 @@ func test_each_attack_colour_and_range_has_its_cue() -> void:
 	kappa.attack_started.emit(attack)
 	assert_bool(foley.tell.playing).is_true()
 	assert_str(foley.tell.stream.resource_path).is_equal(CreatureFoley.tell_path(false, true))
+	attack.jumpable = true
+	attack.parryable = true
+	kappa.attack_started.emit(attack)
+	assert_str(foley.tell.stream.resource_path).is_equal(CreatureFoley.tell_path(false, true))
+	assert_float(foley.tell.pitch_scale).is_less(1.0)

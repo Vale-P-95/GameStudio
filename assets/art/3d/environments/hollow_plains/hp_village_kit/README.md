@@ -20,7 +20,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | File | Tavola | L x P x H (m) | LOD0 / 1 / 2 | Porte |
 |---|---|---|---|---|
 | `shop_bakery` | 1 forno | 7,7 x 7,5 x 6,1 | 34.709 / 12.834 / 6.236 | 1 |
-| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 38.927 / 15.008 / 7.607 | - |
+| `shop_smithy` | 2 fucina | 8,2 x 5,6 x 7,5 | 47.806 / 15.910 / 7.695 | - |
 | `shop_dyer` | 3 tintoria | 7,6 x 6,2 x 8,1 | 43.737 / 10.500 / 4.981 | 1 |
 | `shop_potter` | 4 vasaio | 8,5 x 7,5 x 5,1 | 47.352 / 15.888 / 5.952 | 3 |
 | `shop_herbalist` | 5 erborista | 7,2 x 6,5 x 6,0 | 70.182 / 14.145 / 6.158 | 1 |
@@ -32,7 +32,7 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `house_tower` | 11 casa torre | 6,5 x 5,5 x 10,5 | 57.910 / 20.036 / 10.261 | 2 |
 | `house_aframe` | 12 casa a capanna | 6,8 x 6,8 x 8,2 | 24.666 / 7.240 / 3.211 | 1 |
 | `house_courtyard` | 13 casa a corte | 8,7 x 8,6 x 5,0 | 54.682 / 11.550 / 4.469 | 1 |
-| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 48.392 / 18.491 / 9.064 | 1 |
+| `house_bridge` | 14 casa ponte | 10,1 x 4,9 x 8,0 | 51.694 / 20.885 / 10.162 | 1 |
 | `house_stepped` | 15 casa a gradoni | 7,8 x 6,8 x 7,5 | 32.652 / 9.102 / 3.875 | 3 |
 | `house_wavy` | 16 casa dal tetto a onda | 10,1 x 7,4 x 4,7 | 48.286 / 12.187 / 5.945 | 1 |
 | `windmill_stone` | 17 mulino di pietra | 6,2 x 6,2 x 8,7 | 26.664 / 9.569 / 4.851 | 2 |
@@ -49,11 +49,11 @@ Gli edifici delle altre terre stanno nella cartella della terra: `marsh_*` in `s
 | `marsh_boat_shop` | 26 cantiere delle barche | 10,9 x 6,4 x 5,7 | 34.165 / 9.286 / 3.293 | 1 |
 | `forest_loggers_house` | 27 casa dei taglialegna | 9,9 x 8,5 x 5,3 | 27.657 / 7.493 / 3.391 | 1 |
 | `forest_tree_house` | 28 casa sull'albero | 11,4 x 11,1 x 14,0 | 68.513 / 11.936 / 4.546 | 1 |
-| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 76.770 / 19.102 / 9.544 | 2 |
-| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,6 x 7,5 | 37.195 / 11.505 / 5.910 | 2 |
+| `mountain_tea_shop` | 29 bottega del tè | 10,6 x 9,0 x 9,8 | 89.752 / 22.470 / 10.374 | 2 |
+| `mountain_water_mill` | 30 mulino ad acqua | 7,3 x 6,7 x 8,3 | 42.280 / 12.855 / 6.232 | 2 |
 | `mountain_water_mill_wheel` |  | 3,3 x 0,9 x 1,6 | 5.003 / 1.105 / 817 | - |
-| `coast_fishmonger` | 31 pescivendolo | 7,0 x 7,1 x 5,2 | 32.184 / 9.241 / 4.461 | 1 |
-| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,3 x 11,1 | 23.592 / 8.038 / 3.448 | 1 |
+| `coast_fishmonger` | 31 pescivendolo | 7,9 x 7,3 x 5,5 | 60.049 / 20.947 / 6.481 | 1 |
+| `coast_tide_tower` | 32 torre delle maree | 6,9 x 6,4 x 11,1 | 19.147 / 6.608 / 3.284 | 1 |
 | `stables` | 33 stalle e maniscalco | 12,0 x 6,2 x 4,9 | 45.606 / 11.495 / 5.514 | - |
 | `cooperage` | 34 birraio e bottaio | 10,7 x 9,3 x 6,5 | 51.924 / 21.083 / 11.295 | 2 |
 | `bell_tower` | 35 torre campanaria | 5,9 x 6,1 x 12,9 | 37.894 / 14.091 / 7.143 | 2 |
@@ -241,3 +241,74 @@ In `../../stillmere/`, script `marsh.py`, concept `05-stillmere-palafitte.jpg`. 
 | `marsh_reed_bed_b` | canneto piccolo | 3,3 x 2,9 x 2,4 | 2.030 / 336 / 46 | 0 |
 
 Confronto: `production/qa/evidence/environments/stillmere-palafitte-concept-2026-12-22.jpg`.
+
+## Borgo di montagna (Eight Vales)
+
+In `../../eight_vales/`, script `vales.py`, concept `06-eight-vales-borgo.jpg`. Tetti d'ardesia ricurvi con travi di colmo rialzate, chiazze di neve e muschio, lanterne rosse. Terrazze di 3 m: il ciglio del muro sta sulla linea del modulo e il terreno dietro parte circa 0,5 m più indietro, perché il muro è inclinato. Scale e muri nascono da `ruins.py` con la pietra più chiara (`in_stone`). Bottega del tè e mulino hanno gli stessi tetti; nomi e origini non cambiano.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `mountain_house_green` | casa col timpano a travi verdi, porta verde, tetto ricurvo | 6,2 x 6,3 x 5,4 | 33.955 / 8.252 / 3.486 | 1 |
+| `mountain_house_red` | casa bassa con porta rossa e tettoia laterale | 7,2 x 5,1 x 5,0 | 31.440 / 7.434 / 3.535 | 1 |
+| `mountain_bakery` | forno in intonaco rosso: due bocche accese, tenda a righe, banco del pane | 7,4 x 6,0 x 5,0 | 51.650 / 8.172 / 3.305 | 1 |
+| `mountain_corner_shop` | bottega d'angolo con due banchi, barili e tendine | 7,0 x 6,5 x 5,4 | 49.915 / 11.902 / 5.004 | 2 |
+| `mountain_teahouse` | casa da tè a due piani, legno verde e rosso, ballatoio, lanterne | 8,7 x 7,7 x 8,3 | 86.484 / 20.482 / 8.135 | 1 |
+| `mountain_pavilion` | padiglione ottagonale col tetto verde | 6,2 x 6,5 x 5,7 | 26.627 / 6.182 / 2.936 | 1 |
+| `mountain_gatehouse` | torretta di arrivo del ponte, porta a 0,9 m, scala di pietra | 4,8 x 5,4 x 4,5 | 24.400 / 6.930 / 2.940 | 1 |
+| `mountain_house_balcony` | casa alta col ballatoio | 7,5 x 5,5 x 7,1 | 48.404 / 11.606 / 5.560 | 2 |
+| `mountain_covered_bridge` | ponte coperto: modulo di 6 m lungo X, quota 0 al piano | 7,0 x 3,4 x 3,6 | 12.588 / 3.070 / 1.610 | - |
+| `mountain_bridge_pillar` | pila di pietra per il ponte: testa a -0,3 m, scende 5 m | 3,6 x 3,4 x 0,2 | 11.611 / 4.744 / 2.588 | - |
+| `mountain_bridge_arc` | ponticello ad arco, 5 m lungo X, sale 0,55 m | 6,4 x 2,4 x 1,4 | 4.222 / 1.100 / 684 | - |
+| `mountain_banners` | stendardi su corda tra due pali | 5,5 x 1,1 x 3,9 | 4.076 / 706 / 279 | - |
+| `mountain_retain_300_straight` | muro di sostegno chiaro 3 x 3 m | 3,7 x 1,7 x 3,5 | 10.235 / 1.600 / 462 | - |
+| `mountain_retain_300_b` | lo stesso, variante b | 3,7 x 1,8 x 3,4 | 5.251 / 1.322 / 353 | - |
+| `mountain_retain_300_c` | lo stesso, variante c | 3,6 x 1,8 x 3,5 | 12.089 / 1.768 / 502 | - |
+| `mountain_retain_300_half` | mezzo modulo, 1,5 m | 2,3 x 1,7 x 3,4 | 5.672 / 1.088 / 334 | - |
+| `mountain_retain_300_corner` | angolo | 2,4 x 2,4 x 3,4 | 9.490 / 2.042 / 742 | - |
+| `mountain_retain_300_end` | testata | 3,7 x 2,3 x 3,4 | 11.996 / 2.043 / 638 | - |
+| `mountain_retain_120_straight` | muretto 3 x 1,2 m | 3,9 x 1,6 x 1,6 | 6.381 / 1.152 / 349 | - |
+| `mountain_retain_120_b` | lo stesso, variante b | 3,6 x 1,6 x 1,6 | 3.579 / 922 / 270 | - |
+| `mountain_stairs` | scala consumata larga 2,6 m, sale 3,25 m | 4,9 x 8,4 x 3,7 | 11.943 / 2.929 / 1.493 | - |
+| `mountain_stairs_curve` | la stessa in curva di 35 gradi | 7,0 x 9,8 x 3,4 | 12.210 / 2.973 / 1.519 | - |
+| `mountain_stairs_curve_m` | la curva specchiata | 7,2 x 9,8 x 3,5 | 11.799 / 2.974 / 1.517 | - |
+| `mountain_paving_a` | lastricato 4 x 4 m, sporge 6 cm, bordo sfrangiato; si ruota di 90 gradi per variare; senza collisione, vale quella del terreno | 4,3 x 4,5 x 0,3 | 3.423 / 1.300 / 200 | - |
+| `mountain_paving_b` | lo stesso, variante b | 4,4 x 4,4 x 0,3 | 3.333 / 1.670 / 240 | - |
+| `mountain_irises` | ciuffo di iris viola, senza collisione | 0,8 x 0,9 x 0,9 | 3.234 / 302 / 80 | - |
+
+## Piazza e cortile dei mestieri
+
+Script `square.py`, concept `hollow-plains-insieme-piazza-mercato` e `hollow-plains-insieme-cortile-mestieri`. Nella stessa revisione: `shop_smithy` ha un focolare con arco di conci, mucchio di carboni accesi, cappa e pareti annerite; le fiamme non ci sono più, fuoco e luce si mettono nel punto locale (-1,35, 1,15, -0,85) di Godot. `house_bridge` ha la volta in conci e un lampione al centro del passaggio: fiamma nel punto (0, 2,2, 0), sotto restano 2 m liberi.
+
+| Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 |
+|---|---|---|---|
+| `well_roofed` | pozzo tondo con tettoia di scandole, verricello, secchio appeso e due a terra | 3,1 x 3,0 x 3,2 | 12.413 / 4.876 / 1.908 |
+| `trough_stone` | vasca di pietra con acqua, cannella su palo, due secchi; pelo dell'acqua a 0,6 m | 2,8 x 2,2 x 1,1 | 4.195 / 1.584 / 622 |
+| `garden_wall_250` | muro di cinta intonacato con zoccolo e copertina, 3 m lungo X, alto 2,5 m, spesso 0,4 | 3,7 x 1,6 x 2,5 | 5.177 / 1.650 / 810 |
+| `garden_wall_250_b` | lo stesso, variante b con edera sul davanti | 3,5 x 1,5 x 2,5 | 9.388 / 1.966 / 921 |
+| `garden_wall_250_c` | lo stesso, variante c | 3,5 x 1,4 x 2,5 | 5.424 / 2.040 / 1.029 |
+| `garden_wall_pillar` | pilastro 0,7 x 0,7 m, alto 2,9, per angoli, testate e cancelli | 1,7 x 1,7 x 3,0 | 4.300 / 2.468 / 1.340 |
+
+## Porto di Narrows
+
+In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco rosa, legno verde mare, legno di deriva sui colmi. `coast_fishmonger` ha ora il tetto di valve a ventaglio e l'insegna intagliata a pesce, `coast_tide_tower` il cappuccio della porta tondo e gli scogli sfaccettati: nomi, porte e origini non cambiano.
+
+| Modulo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
+|---|---|---|---|---|
+| `coast_house_pink` | casa rosa di testa: timpano sul fronte, zoccolo di pietra, scala e ballatoio a destra (piano interno a 0,95 m) | 6,5 x 6,7 x 6,1 | 45.665 / 14.046 / 6.230 | 1 |
+| `coast_house_pink_long` | casa rosa lunga con loggia di legno (piano a 0,45 m) | 9,6 x 5,4 x 5,4 | 45.308 / 12.482 / 5.792 | 1 |
+| `coast_boat_cabin_a` | capanna rosa sotto uno scafo rovesciato legato con funi, camino di ferro | 7,1 x 5,4 x 5,4 | 20.695 / 6.976 / 2.865 | 1 |
+| `coast_boat_cabin_b` | la stessa idea, più piccola e senza camino | 6,5 x 5,2 x 4,9 | 19.470 / 6.462 / 2.604 | 1 |
+| `coast_net_house` | casa delle reti: torre di pietra di 3 m e casotto di legno con ballatoio. Il retro si accosta a un gradone di 3 m, da cui si entra | 5,4 x 4,8 x 6,7 | 63.206 / 18.806 / 6.769 | 2 |
+| `coast_quay_house` | casa bassa di assi rosse con tettoia e pesci appesi | 9,4 x 5,3 x 4,7 | 32.895 / 9.721 / 4.500 | 1 |
+| `coast_quay_300_a` | banchina, modulo di 3 m: muro, pali, cordolo, lastricato profondo 2 m. Calpestio a 2 m sopra la sabbia | 3,9 x 3,6 x 2,5 | 5.004 / 1.665 / 443 |  |
+| `coast_quay_300_b` | come sopra, con scaletta e attrezzi | 3,9 x 3,6 x 2,6 | 8.085 / 2.663 / 726 |  |
+| `coast_quay_300_corner` | come sopra, con lo spigolo a destra | 4,0 x 3,5 x 2,9 | 5.666 / 2.243 / 630 |  |
+| `coast_quay_300_deck` | come sopra, con pontile di legno che sporge 2,75 m | 4,0 x 5,5 x 2,9 | 12.346 / 3.629 / 957 |  |
+| `coast_quay_300_steps` | come sopra, con la scala di legno fino alla sabbia | 4,0 x 6,0 x 2,9 | 7.613 / 2.021 / 629 |  |
+| `coast_stairs` | scala di pietra stretta tra i gradoni: sale 3,25 m su 7,8 m, paletti e corda | 3,9 x 8,1 x 4,2 | 12.090 / 3.225 / 1.657 |  |
+| `coast_smack` | barca da pesca con albero, sartie e vela raccolta, in secca sui puntelli | 6,9 x 4,4 x 5,4 | 16.387 / 5.904 / 1.755 |  |
+| `coast_rowboat` | barca a remi | 4,1 x 2,3 x 1,2 | 8.956 / 3.258 / 1.008 |  |
+| `coast_rowboat_teal` | barca a remi con corso verde mare | 3,8 x 2,2 x 1,2 | 8.764 / 3.234 / 996 |  |
+| `coast_catch` | pescato: casse di pesce, nasse, galleggianti e rete | 3,4 x 1,8 x 1,2 | 14.365 / 5.045 / 1.338 |  |
+
+Per montarlo: sabbia a quota 0, banchina a 2 m, primo gradone a 5,25 m, secondo a 8,5 m (una `coast_stairs` tra un livello e l'altro). `coast_net_house` va sul primo gradone, col retro contro il secondo. Le barche appoggiano a quota 0 con la prua verso -X; in acqua si abbassano di circa 0,25 m. I conci e i pali della banchina scendono 0,5 m sotto la sabbia.

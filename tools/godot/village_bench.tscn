@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/godot/village_bench.gd" id="1_bench"]
+
+[node name="VillageBench" type="Node"]
+script = ExtResource("1_bench")

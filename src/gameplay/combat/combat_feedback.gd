@@ -153,6 +153,7 @@ func _make_pool(material: ParticleProcessMaterial, size: float) -> Array:
 	draw.vertex_color_use_as_albedo = true
 	draw.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	draw.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	draw.albedo_texture = _spark_texture()
 	quad.material = draw
 	var pool: Array = []
 	for i in POOL_SIZE:
@@ -168,6 +169,21 @@ func _make_pool(material: ParticleProcessMaterial, size: float) -> Array:
 		add_child(emitter)
 		pool.append(emitter)
 	return pool
+
+
+## A soft round dot: bare quads read as flying squares.
+func _spark_texture() -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	gradient.colors = PackedColorArray([Color.WHITE, Color.WHITE, Color(1.0, 1.0, 1.0, 0.0)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.width = 32
+	texture.height = 32
+	return texture
 
 
 func _ink_material() -> ParticleProcessMaterial:

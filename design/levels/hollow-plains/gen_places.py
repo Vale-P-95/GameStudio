@@ -12,7 +12,7 @@ import gen_borgo as borgo
 
 # ingombro dei muri di ogni edificio: x0, z0, x1, z1 (m, fronte +Z)
 FOOT = dict(
-    apiary=(-4.26, -4.28, 4.26, 0.79), barn=(-4.55, -2.62, 4.55, 2.71), dovecote=(-1.9, -1.9, 1.9, 1.9),
+    apiary=(-4.26, -4.28, 4.26, 1.15), barn=(-4.55, -2.62, 4.55, 2.71), dovecote=(-1.9, -1.9, 1.9, 1.9),
     elders_hall=(-4.52, -2.82, 4.52, 4.85), granary=(-2.8, -2.0, 2.8, 2.52), house_a=(-3.71, -2.62, 3.71, 2.72),
     house_aframe=(-2.55, -2.7, 2.55, 3.0), house_b=(-3.55, -2.62, 3.55, 2.71), house_bridge=(-4.35, -1.6, 4.35, 1.6),
     house_courtyard=(-3.7, -3.6, 3.7, 3.5), house_hill=(-4.2, -2.4, 4.2, 1.85), house_long=(-4.55, -2.62, 4.71, 2.72),
@@ -33,23 +33,41 @@ EMPTY = (-60, 300)
 HILL = borgo.HILL
 
 # strade dentro i luoghi: i tracciati di gen_layout.PATHS finiscono qui
-SQUARE_JUNCTION = (-303, 79.4)
-EAST_LANE = [SQUARE_JUNCTION, (-291, 79.8), (-277.5, 79.6), (-271.5, 90), (-260, 101)]
-WEST_LANE = [SQUARE_JUNCTION, (-311, 78.6), (-319.5, 78), (-328, 77), (-337, 75.5), (-343, 71.5), (-348.6, 70.2), (-368, 69)]
+SQUARE_JUNCTION = (-303, 78.4)
+EAST_LANE = [SQUARE_JUNCTION, (-291, 78.4), (-277.5, 79.4), (-271.5, 90), (-260, 101)]
+WEST_LANE = [SQUARE_JUNCTION, (-311, 78.6), (-319.5, 78), (-327, 77), (-334, 73), (-340, 70.4), (-348.6, 69.2), (-368, 69)]
 
 # gradoni sopra il suolo spianato: poligono e dislivello (m). Il bordo lo tengono i muri di contenimento
 TERRACES = [
-    dict(id="hall_terrace", poly=[(-304, 52), (-287.9, 52), (-287.9, 66), (-304, 66)], rise=1.0),
-    dict(id="yard_ledge", poly=[(-350, 55), (-325, 55), (-325, 66), (-350, 66)], rise=1.0),
+    dict(id="hall_terrace", poly=[(-300.6, 52), (-285.4, 52), (-285.4, 66), (-300.6, 66)], rise=1.0),
+    dict(id="yard_ledge", poly=[(-353, 55), (-324, 55), (-324, 66), (-353, 66)], rise=1.0),
 ]
 
 # pavimentazioni: lastre (stone) dove il villaggio e' vivo o l'aia e' lastricata; le altre superfici restano terra battuta
 PAVED = [
-    dict(poly=[(-318, 66.5), (-287, 66.5), (-287, 78), (-279, 78), (-279, 82.6), (-287, 82.6), (-287, 85.4), (-318, 85.4)], layer="stone"),
+    dict(poly=[(-318, 66.5), (-287, 66.5), (-287, 76.6), (-279, 77), (-279, 82.0), (-287, 82.0), (-287, 85.4), (-318, 85.4)], layer="stone"),
     dict(poly=[(-323, 75.8), (-317, 75.8), (-317, 80.2), (-323, 80.2)], layer="stone"),
     dict(poly=[(-347, 66), (-327.5, 66), (-322, 74), (-322, 82.2), (-347, 82.2)], layer="stone"),
     dict(poly=[(EMPTY[0] + 9.4 * math.sin(i * math.pi / 8), EMPTY[1] + 9.4 * math.cos(i * math.pi / 8)) for i in range(16)], layer="gravel"),
 ]
+
+
+# luci calde: x, z, altezza dal suolo, colore, energia, raggio (m)
+LAMPS = [
+    (-319.5, 78.0, 2.2, "#FFB45E", 1.0, 5.0),                                             # lampione sotto la casa-ponte
+    (-303.5, 73.0, 2.9, "#FFB45E", 2.2, 8.0), (-304.0, 82.6, 2.5, "#FFB45E", 1.6, 6.0),    # mercato coperto, portico
+    (-292.0, 82.6, 2.5, "#FFB45E", 1.6, 6.0), (-320.0, 76.4, 2.8, "#FFB45E", 1.8, 6.0),    # portico, casa-ponte
+]
+
+
+# fuochi accesi (fiamma, braci, fumo e luce che trema): x, z, altezza dal suolo, scala
+FIRES = [(-333.57, 84.59, 1.15, 0.8)]                                                      # il braciere della fucina
+
+
+def ruts(pts, half=0.75, step=0.5, radius=0.28, strength=0.55):
+    """Solchi delle ruote dei carri: due file di chiazze di terra ai lati dell'asse di una strada lastricata."""
+    return [[round(x + side * uz * half, 2), round(z - side * ux * half, 2), radius, strength]
+            for x, z, ux, uz in along(pts, step) for side in (-1, 1)]
 
 
 def around(c, deg, r):
@@ -242,78 +260,88 @@ def lived_village(pl, near_road):
     s.house("shop_bakery", -320.6, 86.3, yaw=90)
     s.house("row_house_6x2_c", -312, 63.4)
     s.house("row_house_4x2_d", -307, 63.4)
-    s.house("elders_hall", -299, 58.9, cellar=True)
-    s.house("bell_tower", -292.1, 60.8)
-    s.house("shop_herbalist", -285.3, 62.6)
-    s.house("inn", -284, 72.4, yaw=-90, cellar=True)
+    s.house("row_house_4x1_c", -302.8, 63.4)
+    s.house("elders_hall", -296, 58.9, cellar=True)        # in cima alla scalinata, sullo sfondo della piazza
+    s.house("bell_tower", -289.2, 60.8)
+    s.house("shop_herbalist", -281.4, 63.4)
+    s.house("inn", -284, 71.4, yaw=-90, cellar=True)
     s.house("row_house_4x2_e", -284.2, 84.8, yaw=-90)
     s.house("row_house_6x2_b", -290, 87.5, yaw=180)
     s.house("house_long", -297.8, 87.6, yaw=180)
     s.house("house_thatch", -306.4, 87.6, yaw=180)
     s.house("row_house_6x2_a", -313.3, 87.5, yaw=180)
-    s.house("market_hall", -295.6, 74.2)
-    s.put("stairs_wide", -299, 66.95)
-    for x in (-303.0, -295.0, -292.4, -289.4):
+    s.house("market_hall", -303.5, 73.0)
+    s.put("stairs_wide", -296.4, 66.95)
+    for x in (-291.9, -288.9):
         s.put("wall_retain_120_straight", x, 66.95)
+    s.put("wall_retain_120_half", -286.6, 66.95)
     for i in range(6):
         s.put("portico_bay_goods" if i in (1, 4) else "portico_bay", -288.6 - 3 * i, 83.7, 180)
     s.put("portico_end", -305.1, 83.7, 180)
-    s.put("village_oak", -307.6, 71.2, 20, 2.4, 0.72)      # la quercia sta dietro il pozzo, alta come i tetti due volte
-    s.put("ring_bench", -307.6, 71.2)
-    s.put("well", -303.4, 75.4, 30, 1.6)
-    for k, x, z, yaw in [("stall_cloth", -290.1, 76.2, -90), ("stall_vegetables", -290.1, 72.0, -90), ("stall_pottery", -288.9, 68.9, -40), ("stall_vegetables", -314.6, 72.2, 100),
-                         ("stall_cloth", -311.2, 82.6, 180), ("stall_pottery", -301.8, 70.2, 14)]:
+    s.put("village_oak", -309.8, 69.4, 20, 2.4, 0.72)      # dietro il mercato, alta due volte i tetti
+    s.put("ring_bench", -309.8, 69.4)
+    s.put("well_roofed", -296.3, 74.9, 30, 1.6)
+    for k, x, z, yaw in [("stall_vegetables", -296.4, 80.4, 215), ("stall_cloth", -289.4, 76.0, -90), ("stall_vegetables", -289.4, 71.6, -90), ("stall_pottery", -290.6, 68.9, -20),
+                         ("stall_vegetables", -314.8, 73.4, 100), ("stall_cloth", -311.2, 81.9, 180)]:
         s.put(k, x, z, yaw, 1.4)
     s.put("cart", -315, 82.4, 110, 1.6)
-    # il cuore della piazza: banco, carretto e merci attorno al pozzo (concept)
-    for k, x, z, yaw in [("handcart", -296.6, 82.0, 90), ("big_jar", -291.6, 82.2, 0), ("bucket", -302.2, 76.4, 0), ("bucket", -304.6, 76.6, 30), ("basket_logs", -301.6, 74.6, 20),
-                         ("barrel", -290.8, 82.0, 0), ("cask", -289.6, 77.6, 60), ("crate_apples", -294.7, 82.2, -14), ("basket_straw", -298.4, 82.2, 0), ("sack_pile", -300.2, 76.6, 20),
-                         ("barrel_water", -309.9, 81.4, 0), ("crate_apples", -312.6, 81.2, 24), ("basket_wool", -309.6, 81.6, 0), ("bench", -304.0, 81.6, 180), ("big_jar", -306.6, 81.9, 0),
-                         ("pot", -307.4, 81.7, 0), ("pot", -305.8, 82.0, 0), ("spinning_wheel", -314.4, 77.2, 80), ("cask_table", -290.6, 74.2, 0), ("stool", -291.6, 74.0, 0), ("stool", -290.4, 75.0, 0),
-                         ("crate_apples", -302.9, 71.6, 12), ("crate_apples", -302.3, 71.0, -25), ("basket_wool", -306.3, 72.0, 0), ("sack_pile", -302.2, 69.6, 50), ("pot", -303.6, 76.1, 0),
-                         ("crate_empty", -299.9, 75.4, 30), ("basket_straw", -300.4, 73.6, 0), ("stool", -305.6, 71.9, 0), ("trestle", -307.2, 76.3, 15), ("skein_rack", -312.4, 75.4, 30)]:
+    # primo piano a destra del portico, attorno al pozzo e sotto la tettoia del mercato (concept)
+    for k, x, z, yaw in [("handcart", -299.0, 80.4, 118), ("crate_apples", -299.9, 80.9, -14), ("basket_logs", -299.6, 82.4, 20), ("sack_pile", -294.7, 81.8, 20), ("barrel_water", -294.4, 80.8, 0),
+                         ("basket_straw", -298.0, 82.9, 0), ("crate_apples", -297.2, 82.7, 24), ("big_jar", -302.6, 82.6, 0), ("pot", -303.2, 82.4, 0), ("pot", -302.2, 82.2, 0),
+                         ("bucket", -295.0, 75.8, 0), ("bucket", -297.6, 75.6, 30), ("crate_empty", -294.9, 74.0, 30), ("basket_straw", -297.7, 73.6, 0),
+                         ("crate_apples", -300.0, 74.6, 80), ("crate_apples", -300.0, 73.4, 95), ("basket_wool", -300.0, 72.2, 0), ("sack_pile", -300.2, 70.6, 50), ("barrel_water", -300.1, 75.8, 0),
+                         ("bench", -304.4, 76.6, 0), ("basket_straw", -302.6, 76.7, 0), ("crate_apples", -306.8, 76.4, 12), ("cask", -307.3, 75.4, 60), ("sack_pile", -307.2, 73.8, 90),
+                         ("barrel_water", -309.9, 81.4, 0), ("crate_apples", -312.6, 81.2, 24), ("basket_wool", -309.6, 81.6, 0), ("big_jar", -306.6, 81.9, 0), ("pot", -305.8, 82.0, 0),
+                         ("spinning_wheel", -314.4, 77.0, 80), ("skein_rack", -313.4, 70.4, 60), ("stool", -311.6, 72.2, 0), ("stool", -308.4, 71.8, 0), ("trestle", -312.6, 75.2, 15),
+                         ("cask_table", -290.4, 74.0, 0), ("stool", -291.4, 73.8, 0), ("stool", -290.2, 74.8, 0), ("barrel_water", -290.8, 82.0, 0), ("cask", -289.4, 77.9, 60)]:
         s.put(k, x, z, yaw, 0.4)
-    s.put("clothesline_10", -303.6, 71.0, 12, up=4.4)
+    for x, z, yaw in [(-299.6, 67.0, 5), (-293.4, 67.7, 0)]:                       # vasi ai piedi della scalinata
+        s.put("big_jar", x, z, yaw)
+    s.put("clothesline_10", -308.0, 66.6, 4, up=4.6)
+    s.put("clothesline_6", -292.4, 69.6, -20, up=3.6)
     for x, z, yaw, k in [(-287.3, 80, 90, "clothesline_6"), (-315.9, 67.4, 37, "clothesline_6"), (-285.6, 67.2, -64, "clothesline_6"), (-317.4, 82, 100, "clothesline_6")]:
         s.put(k, x, z, yaw, up=3.5)
-    s.put("cellar_hatch", -300.5, 55.0, 180)
+    s.put("cellar_hatch", -297.5, 55.0, 180)
 
-    # Cortile dei mestieri, 24 x 15 m: si entra sotto la casa-ponte, si esce a ovest dall'arco
-    s.house("shop_smithy", -334, 83.7, yaw=180)
-    s.house("row_house_4x2_f", -341.3, 84.2, yaw=180)
-    s.house("shop_cartwright", -347.8, 80.6, yaw=90)
-    s.house("shop_potter", -345.4, 59.6)
-    s.house("house_tower", -339.0, 60.6, cellar=True)     # la torre dal tetto blu, sopra il muro del cortile
-    s.house("joinery", -330.4, 60.2)
-    s.house("row_house_4x1_a", -327.4, 85.6, yaw=180)
+    # Cortile dei mestieri, 24 x 15 m (concept): si entra sotto la casa-ponte; la fucina guarda l'ingresso, la tettoia del
+    # carradore chiude il fondo col mulino alle spalle, torre e vasaio stanno sul gradone; l'uscita a ovest resta di lato
+    s.house("shop_smithy", -333.4, 83.0, yaw=116)
+    s.house("shop_cartwright", -341.6, 77.8, yaw=80)
+    s.house("house_thatch", -340.4, 88.2, yaw=180)
+    s.house("row_house_4x2_f", -347.6, 82.6, yaw=-90)      # la porta guarda la strada dell'ovest
+    s.house("row_house_4x1_a", -326.6, 86.6, yaw=180)
+    s.house("shop_potter", -329.2, 60.2)
+    s.house("house_tower", -338.0, 61.6, cellar=True)     # la torre dal tetto blu, sopra il muro del cortile
+    s.house("joinery", -347.6, 59.6)
+    s.house("windmill_wood", -355.0, 77.0, look=(-320, 77), s=1.5)   # le pale spuntano sopra il carradore
     # la strada dell'ovest: scuderia e bottaio fanno da ingresso al cortile
-    s.house("stables", -358.5, 62)
-    s.house("cooperage", -360.6, 77.4, yaw=180)
-    s.put("arch_gate", -348.6, 70.2, 90)
-    s.put("stairs_wide", -335.4, 66.95)
-    for x in (-345.4, -342.4, -339.4, -331.4, -328.4):
+    s.house("stables", -360.5, 61.4)
+    s.house("cooperage", -368.6, 77.6, yaw=180)
+    s.put("arch_gate", -348.6, 69.2, 90)
+    s.put("stairs_wide", -334.4, 66.95)
+    for x in (-345.4, -342.4, -339.4, -330.4, -327.4):
         s.put("wall_retain_120_straight", x, 66.95)
-    s.put("wall_retain_120_end", -325.6, 66.95)
-    s.put("lean_to", -324.4, 81.6, -90)
-    s.put("tree_green", -329.6, 71.2, 0, 1.8, 0.3)          # alberello nel suo anello di pietra
-    s.put("ring_bench", -329.6, 71.2)
-    s.put("trough", -328.6, 80.6, 75, 1.0)
-    s.put("cart", -335.2, 72.2, 58, 1.8)
-    s.house("windmill_wood", -369.5, 92, look=(-340, 76))   # le pale spuntano sopra il carradore
-    for k, x, z, yaw in [("anvil", -331.2, 79.6, 20), ("grindstone", -337.6, 80.2, -10), ("coal_bin", -338.8, 81.0, 0), ("smith_bench", -326.6, 81.8, 90), ("barrel_water", -325.4, 80.4, 0),
-                         ("wheel_stand", -343.6, 74.6, 90), ("lumber_rack", -341.2, 69.0, 0), ("spoke_barrel", -339.0, 69.2, 0), ("shaving_horse", -332.6, 69.0, 25), ("crate_empty", -327.4, 73.4, 15),
-                         ("basket_straw", -326.8, 72.6, 0), ("bench", -329.8, 74.4, 5), ("wheelbarrow_clay", -341.6, 66.0, 30), ("clay_rack", -347.0, 67.8, 60), ("basket_logs", -333.4, 81.0, 0),
-                         ("bucket", -329.8, 79.6, 0), ("pot_iron", -332.9, 79.9, 0), ("trestle", -340.0, 74.0, 70), ("big_jar", -343.6, 67.6, 0)]:
+    s.put("wall_retain_120_end", -324.6, 66.95)
+    s.put("tree_green", -327.8, 71.0, 0, 1.8, 0.27)         # alberello nel suo anello di pietra
+    s.put("ring_bench", -327.8, 71.0, s=0.8)
+    s.put("cart", -334.6, 77.4, 58, 1.8)
+    s.put("trough_stone", -327.8, 80.3, 50, 1.2)
+    for k, x, z, yaw in [("anvil", -328.8, 81.6, 20), ("smith_bench", -322.8, 83.4, -90), ("barrel_water", -322.8, 81.6, 0), ("barrel_water", -323.0, 80.4, 0), ("grindstone", -328.4, 83.8, 50),
+                         ("coal_bin", -336.6, 81.6, 30), ("basket_logs", -329.2, 85.0, 0), ("bucket", -329.8, 79.0, 0), ("pot_iron", -330.6, 79.4, 0), ("spoke_barrel", -335.6, 80.2, 0),
+                         ("wheel_stand", -338.0, 74.6, 80), ("shaving_horse", -337.6, 79.4, 60), ("trestle", -336.6, 76.0, 70), ("lumber_rack", -344.6, 71.8, 170), ("crate_empty", -325.0, 73.0, 15),
+                         ("basket_straw", -324.4, 72.2, 0), ("bench", -327.6, 73.6, 5), ("crate_apples", -330.6, 69.4, 30), ("wheelbarrow_clay", -325.8, 65.0, 30), ("clay_rack", -324.6, 62.6, -80),
+                         ("big_jar", -331.6, 65.2, 0), ("big_jar", -330.6, 65.4, 0), ("pot", -329.8, 65.6, 0), ("pot", -326.8, 65.6, 0)]:
         s.put(k, x, z, yaw, 0.4)
-    s.put("cart_unfinished", -344.2, 78.2, 100, 1.4)
-    for x, z, yaw in [(-342.5, 68, 5), (-338.8, 68, 0), (-346, 75.2, 95)]:
+    s.put("cart_unfinished", -352.0, 72.8, 100, 1.4)
+    for x, z, yaw in [(-342.4, 68.2, 5), (-338.8, 68.2, 0), (-337.4, 83.6, 40)]:
         s.put("woodpile", x, z, yaw, 1.0)
-    s.put("stall_pottery", -344.6, 68.7, 0, 1.4)
-    s.put("stall_cloth", -325.9, 70.4, -110, 1.4)
-    for x, z in [(-331.6, 80.2), (-332.3, 80.8), (-329.4, 67.8), (-328.6, 68.3), (-340.6, 68), (-337.2, 64.4), (-336.6, 63.6)]:
-        s.put("barrel", x, z, x * 7, 0.4)
-    s.wall([(-324.6, 66.6), (-323.4, 72)])
-    s.wall([(-348.4, 66.6), (-348.4, 55)])
+    for x, z in [(-331.4, 68.0), (-332.0, 68.4), (-341.0, 65.0), (-341.6, 64.2), (-345.6, 73.4)]:
+        s.put("barrel_water", x, z, x * 7, 0.4)
+    plaster = ("garden_wall_250", "garden_wall_250_b", "garden_wall_250_c", "garden_wall_250_b")
+    for line in ([(-323.6, 66.6), (-323.6, 72)], [(-353.0, 54.4), (-324.0, 54.4)], [(-353.6, 66.4), (-353.6, 55)], [(-347.9, 72.6), (-343.4, 74.4)]):
+        s.wall(line, kinds=plaster, clear=1.2)
+    for x, z in [(-323.6, 72.4), (-323.6, 54.4), (-353.6, 54.4), (-353.6, 66.6), (-348.4, 72.4)]:
+        s.put("garden_wall_pillar", x, z, 0)
     s.put("clothesline_6", -342, 67.4, 0, up=3.4)
 
     # Vicolo est: case ai due lati, la piazza si scopre solo dopo la curva
@@ -339,14 +367,14 @@ def lived_village(pl, near_road):
     s.wall([(-356, 83), (-359, 93), (-348, 99), (-334, 97), (-324, 90)], broken=0.12)
     s.wall([(-247, 138), (-262, 134), (-271, 122), (-272, 112)], broken=0.12)
     for x, z, yaw in [(-311, 95, 0), (-305.5, 95.5, 4), (-299, 96, -3), (-292, 95.6, 2), (-310, 99.4, 0), (-303, 100, 0), (-296, 100.4, 0),
-                      (-347, 92, 8), (-341, 92.6, 8), (-334, 92, 8), (-315, 54, 0), (-309.5, 50, 0), (-283, 56, -20), (-262, 116, 40)]:
+                      (-349, 93.4, 8), (-341, 94.4, 8), (-334, 92, 8), (-315, 54, 0), (-309.5, 50, 0), (-283, 56, -20), (-262, 116, 40)]:
         s.put("garden_plot", x, z, yaw, 1.6)
-    for x, z, size in [(-314.5, 99, 0.8), (-287, 101, 0.85), (-353, 91, 0.9), (-327, 92, 0.8), (-318.6, 57, 0.95), (-303, 48.5, 0.8), (-284, 50, 0.9),
+    for x, z, size in [(-314.5, 99, 0.8), (-287, 101, 0.85), (-355, 90, 0.9), (-327, 92, 0.8), (-318.6, 57, 0.95), (-303, 48.5, 0.8), (-284, 50, 0.9),
                        (-258, 82, 0.8), (-250, 108.5, 0.9), (-281, 100, 0.7), (-266, 128, 0.9)]:
         s.put("tree_green" if size > 0.8 else "tree_gold", x, z, x * 13, 2.2, round(size * 0.62, 2))
     s.put("pen", -372, 88, 12, 6.0)
     s.put("pen", -290, 124, -6, 6.0)
-    s.put("trough", -372, 80.5, 12, 1.0)
+    s.put("trough", -361.5, 84.5, 12, 1.0)
     for x, z in [(-376, 60), (-300, 124), (-281, 120)]:
         s.put("haystack", x, z, x * 5, 1.4)
 

@@ -35,10 +35,10 @@ RAMPS = [
     dict(half=2.0, pts=[(2.4, 25.6, -4.7), (3.3, 28.6, -7.4), (1.9, 31.6, -8.2), (0.9, 34.4, -8.9), (2.5, 37.6, -9.9), (0.4, 42.6, -10.8)]),
 ]
 # scale: (u, v) del bordo da cui scendono, direzione di discesa in gradi locali, quota in cima
-STAIR_RISE, STAIR_RUN = 3.25, 7.8                       # stairs_worn: gradoni consumati larghi 3,4 m
+STAIR_RISE, STAIR_RUN = 3.25, 7.8                       # stairs_worn_curve: gradoni ad arco, larghi 4,5 m
 CREST_SIZE = 1.35                                       # le mura di cresta si toccano: rotte, ma continue come nel concept
 STAIRS = [((7.6, 31.4), 2.0, -4.6), ((7.9, 40.4), -24.0, -7.85)]
-LANE = [(12, 72), (9, 60), (5.1, 47.6), (7.9, 40.2), (7.8, 38.6), (7.6, 31.0), (5.6, 26), (5.8, 19.5), (9.3, 13.5), (13.8, 8.2), (15.4, 3), (14.0, -1.5)]
+LANE = [(12, 72), (8, 60), (4.5, 48.4), (6.3, 43.4), (7.9, 40.2), (7.8, 38.6), (7.6, 31.0), (5.6, 26), (5.8, 19.5), (9.3, 13.5), (13.8, 8.2), (15.4, 3), (14.0, -1.5)]
 BROOK = [(-0.6, 13), (1.6, 18), (1.2, 21.5), (2.4, 25.6), (3.3, 28.6), (1.9, 31.6), (0.9, 34.4), (2.5, 37.6), (0.4, 42.6), (-4.6, 45.6), (-11, 47.4), (-19, 50.5), (-28, 58), (-36, 72)]
 # muri di contenimento: (altezza del modulo, scala, quota del ripiano che reggono, spezzata percorsa con la valle a destra di chi guarda dall'alto)
 WALLS = [
@@ -78,7 +78,7 @@ def near(p, line):
     return best
 
 
-def on_stairs(p, aside=2.4):
+def on_stairs(p, aside=3.0):
     for edge, deg, _level in STAIRS:
         s, c = math.sin(math.radians(deg)), math.cos(math.radians(deg))
         du, dv = p[0] - edge[0], p[1] - edge[1]
@@ -138,11 +138,14 @@ def place(s, rng):
     house("house_stepped", -17.4, 17.6, -8)
     house("house_aframe", -5.6, 15.8, 8)
     house("dovecote", 4.4, 7.4, 0)
-    house("apiary", APIARY[0] + 1.6, APIARY[1] - 2.4, -16)
+    house("apiary", APIARY[0] + 0.6, APIARY[1] - 1.4, -26, s=1.25)       # la cupola di paglia si legge dalla scala
+    for deg in (-62, -40, -18, 6, 30):                             # arnie sfuse sul bordo dell'orto rotondo
+        a = math.radians(deg)
+        put("beehive_skep", APIARY[0] + 6.6 * math.sin(a), APIARY[1] + 6.6 * math.cos(a), deg, 0.7, 1.15)
     retaining(s, rng)
     for edge, deg, level in STAIRS:
         a, half = math.radians(deg), STAIR_RUN / 2 - 1.2
-        put("stairs_worn", edge[0] + half * math.sin(a), edge[1] + half * math.cos(a), deg, 2.6, shelf=level)
+        put("stairs_worn_curve_m", edge[0] + half * math.sin(a), edge[1] + half * math.cos(a), deg, 2.6, shelf=level)
     # orto davanti alle case nella collina, orto delle arnie, panni, legna, steccato fra scala e ruscello
     for u, v, deg, size, kind in [GARDENS[0], GARDENS[1], GARDENS[2], GARDENS[3], GARDENS[4],
                                   (14.6, 27.4, -20, 0.8, "_herbs"), (19.4, 28.4, 10, 0.75, "")]:
@@ -155,7 +158,7 @@ def place(s, rng):
                          ("signpost", 11.8, 58, 20), ("fence_post", -3.6, 46.8, 12), ("basket", -17.6, 36.2, 0), ("spades", -25.2, 34.2, 0), ("wheelbarrow_clay", 22.6, 25.6, 30), ("crate_apples", -9.2, 21.0, 20),
                          ("rocking_chair", -4.6, 33.0, -8), ("stone_table", 13.0, 22.4, 0), ("bench", 12.6, 25.0, 60), ("basket_straw", 16.4, 19.6, 0), ("bucket", -11.4, 23.6, 0)]:
         put(k, u, v, deg, 0.6)
-    for u, v, deg in [(4.6, 45.4, 66), (5.4, 37.6, 88), (5.2, 34.4, 86), (3.7, 27.8, 70), (3.8, 23.4, 92), (4.0, 20.2, 88)]:
+    for u, v, deg in [(2.7, 45.0, 66), (4.5, 37.6, 88), (4.4, 34.4, 88), (3.7, 27.8, 70), (3.8, 23.4, 92), (4.0, 20.2, 88)]:
         put("fence_a" if rng.random() < 0.5 else "fence_b", u, v, deg)
     for u, v, k, size in [(-9.6, 44.6, "thorn_tree", 1.7), (-33.0, 46.0, "thorn_tree", 1.3), (26.4, 41.0, "tree_gold", 0.8), (-29.4, 19.0, "tree_green", 0.55), (25, 0, "tree_gold", 0.6), (-27, 0, "tree_gold", 0.8),
                           (34, 32, "tree_green", 0.9), (28, 60, "walnut_tree", 0.8)]:
