@@ -148,6 +148,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Panni e bandiere:** `storybook_cloth.gdshader` (nessuna simulazione).
 - **Raggi veri (PC potenti):** nebbia volumetrica con `god_rays` o l'argomento `--god-rays`, spenta di base.
 - **Ombre delle nuvole:** macchie morbide che scorrono col vento (`storybook_cloud_shadows.gdshader`), solo col sole alzato e secondo la copertura del cielo. Alba e tramonto hanno un bagliore più forte.
+- **Nuvole a pennellata:** il bordo delle nuvole è tirato lungo il vento (`brush_strength` in `storybook_sky.gdshader`) e cielo, ombre delle nuvole, foglie, acqua e stoffe seguono la stessa direzione (`wind_field`).
 - **Tonemap nel livello:** Filmic, bianco 4,0 (con il bianco a 1,0 la pelle di Wren si bruciava al mattino); esposizione 0,9 col sole alto e fino a 1,3 ad alba, tramonto e notte, con il 25% di luce ambiente in più a sole basso.
 
 ## 8. Inchiostro e segnali (VFX)
