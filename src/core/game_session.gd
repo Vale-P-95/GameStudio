@@ -16,6 +16,8 @@ var save_service := SaveService.new()
 var bestiary := Bestiary.new()
 ## Coins, materials, kit and weapon rack. Saved under "stores".
 var stores := Stores.new()
+## Loose objects taken or moved. Saved under "props".
+var props := PropState.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
 ## Onboarding hints, shown once each. Saved under "hints".
@@ -39,6 +41,7 @@ var _saveables: Dictionary[String, Object] = {}
 func _ready() -> void:
 	register_saveable("bestiary", bestiary)
 	register_saveable("stores", stores)
+	register_saveable("props", props)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)

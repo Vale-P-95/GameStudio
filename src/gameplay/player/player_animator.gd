@@ -47,6 +47,8 @@ const CLIPS := {
 	&"crossbow_attack": &"Crossbow_Shoot",
 	# Quick-tool gesture stand-in (PR F).
 	&"use": &"Interact",
+	&"pickup": &"PickUp",
+	&"reach": &"PickUp_Table",
 	&"bow": &"Crouch_Idle",
 }
 ## Directional side steps (piano animazioni e controlli, PR 4). Added to the
@@ -201,7 +203,7 @@ func _physics_process(delta: float) -> void:
 		tree.set(&"parameters/aim/scale/scale", gait_time_scale(minf(flat.length(), aim_speed)))
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
 	# One-shots that end on their own (land, skid) return to "move" by timer.
-	if current in [&"land", &"skid"] and wanted == &"move":
+	if current in [&"land", &"skid", &"pickup", &"reach"] and wanted == &"move":
 		return
 	if wanted != current and wanted in [&"move", &"fall", &"guard"]:
 		_go(wanted)
@@ -257,8 +259,13 @@ func play_one_shot(id: StringName, seconds: float = -1.0) -> void:
 		node.stretch_time_scale = true
 	_enter(id)
 	current = id
-	if id in [&"land", &"skid"]:
+	if id in [&"land", &"skid", &"pickup", &"reach"]:
 		get_tree().create_timer(length).timeout.connect(_end_one_shot.bind(id))
+
+
+## A one-off gesture of the hand while standing: &"pickup" or &"reach".
+func gesture(id: StringName, seconds: float) -> void:
+	play_one_shot(id, seconds)
 
 
 ## The stone already flies when this fires: the throw clip starts at its

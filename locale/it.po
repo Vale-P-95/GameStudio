@@ -220,3 +220,111 @@ msgstr "Sacca del soffio"
 
 msgid "Splendour"
 msgstr "Splendore"
+
+msgid "UI.HUD.PROP_TAKE"
+msgstr "Raccogli: {name} [{key}]"
+
+msgid "UI.HUD.PROP_MOVE"
+msgstr "Sposta: {name} [{key}]"
+
+msgid "UI.HUD.PROP_EXAMINE"
+msgstr "Esamina: {name} [{key}]"
+
+msgid "UI.HUD.PROP_PUT"
+msgstr "Posa [{key}]"
+
+msgid "UI.HUD.PROP_BACK"
+msgstr "Rimetti a posto [{key}]"
+
+msgid "UI.PROP.APPLE"
+msgstr "Mela"
+
+msgid "UI.PROP.LOAF"
+msgstr "Pagnotta"
+
+msgid "UI.PROP.CHEESE"
+msgstr "Formaggio"
+
+msgid "UI.PROP.COINS"
+msgstr "Monete"
+
+msgid "UI.PROP.KEY"
+msgstr "Chiave"
+
+msgid "UI.PROP.HERBS"
+msgstr "Erbe"
+
+msgid "UI.PROP.BOTTLE"
+msgstr "Bottiglietta"
+
+msgid "UI.PROP.CANDLE"
+msgstr "Candela"
+
+msgid "UI.PROP.STUB"
+msgstr "Mozzicone"
+
+msgid "UI.PROP.TANKARD"
+msgstr "Boccale"
+
+msgid "UI.PROP.PLATE"
+msgstr "Piatto"
+
+msgid "UI.PROP.BOWL"
+msgstr "Ciotola"
+
+msgid "UI.PROP.JUG"
+msgstr "Brocca"
+
+msgid "UI.PROP.STOOL"
+msgstr "Sgabello"
+
+msgid "UI.PROP.BUCKET"
+msgstr "Secchio"
+
+msgid "UI.PROP.BASKET"
+msgstr "Cesto"
+
+msgid "UI.PROP.BOOTS"
+msgstr "Stivali"
+
+msgid "UI.PROP.CLOTH"
+msgstr "Panni piegati"
+
+msgid "UI.PROP.BOOK"
+msgstr "Libro"
+
+msgid "UI.PROP.PAPERS"
+msgstr "Fogli"
+
+msgid "UI.PROP.BOARD"
+msgstr "Bacheca"
+
+msgid "UI.PROP.GRAPES"
+msgstr "Uva"
+
+msgid "UI.PROP.JAR"
+msgstr "Barattolo"
+
+msgid "UI.PROP.KNIFE"
+msgstr "Coltello"
+
+msgid "UI.PROP.CHISEL"
+msgstr "Scalpello"
+
+msgid "UI.PROP.COIL"
+msgstr "Corda arrotolata"
+
+msgid "UI.PROP.RAG"
+msgstr "Straccio"
+
+msgid "UI.PROP.SHEETS"
+msgstr "Fogli"
+
+msgid "UI.PROP.SPOON"
+msgstr "Cucchiaio"
+
+msgid "UI.PROP.LOGS"
+msgstr "Ceppi"
+
+msgid "UI.PROP.VEG"
+msgstr "Verdure"
