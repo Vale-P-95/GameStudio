@@ -14,8 +14,10 @@ Una mossa è finita quando passa tutti i controlli qui sotto. La colonna "Come s
 | 4 | **Posa riconoscibile** per ogni stato | parata, mira, inchino e simili si distinguono dall'attesa anche di spalle (almeno un osso a più di 30°) | test sulla guardia; filmato |
 | 5 | **Peso e appoggio**: i piedi non scivolano | velocità del passo legata alla velocità vera, fra 0,5x e 2x | `gait_time_scale` e suo test; filmato |
 | 6 | **Seguito** di vestiti, capelli e corda | si muovono dopo il corpo e si fermano dopo di lui | filmato ravvicinato |
-| 7 | **Scia** dell'arma morbida e luminosa | curva senza spigoli, chiara, sfuma verso l'impugnatura | `tests/unit/feedback/test_weapon_trail.gd`; filmato |
+| 7 | **Scia** dell'arma a pennellata di luce | mezzaluna sottile, attaccata alla lama, piena al filo, sfumata verso la coda, bordo d'inchiostro | `tests/unit/feedback/test_weapon_trail.gd`; filmato |
 | 8 | **Impatto** dosato | fermo d'impatto, scossa e particelle secondo il livello del colpo (`combat_feedback.gd`), disattivabili dall'accessibilità | filmato con colpo a segno |
+
+Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anche rallentato: `tools/godot/capture_closeup.gd`.
 
 ## Prima di consegnare
 
@@ -27,9 +29,10 @@ Una mossa è finita quando passa tutti i controlli qui sotto. La colonna "Come s
 
 | Mossa | Esito |
 | --- | --- |
-| Catena delle lame e colpo pesante | passa 1-3 e 7 |
+| Catena delle lame e colpo pesante | passa 1-3, 7 e 8 (il nemico arretra quando è colpito) |
 | Parata | passa 1 e 4 (posa di guardia da `Punch_Enter`) |
 | Schivata e rotolata | passa 1; l'avambraccio gira fino a circa 90° nel primo istante, vicino al limite |
 | Corsa, scatto e arresto | passa 1 e 5 |
+| Asta e fionda | guardate da vicino, nessuno scatto visibile; la scia dell'asta è molto ampia |
 
-Da verificare ancora: criterio 6 per tutte le mosse, criterio 8 con un bersaglio colpito, asta e fionda, creature.
+Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e capelli; le aggiunge il thread del modello, poi vanno collegate alle molle (`cloth_rig.gd`). Creature: con le sessioni che le animano.

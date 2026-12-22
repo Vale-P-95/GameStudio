@@ -18,6 +18,9 @@ const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 ## Opacity of the tell glow laid over a 3D model.
 const TELL_OVERLAY_ALPHA := 0.45
+## Metres the body gives way under a light and a heavy blow.
+const FLINCH_LIGHT := 0.14
+const FLINCH_HEAVY := 0.28
 ## Cracked posture: degrees of head-low pitch, sway and breaths per second.
 const CRACKED_PITCH := 10.0
 const CRACKED_SWAY := 2.0
@@ -62,6 +65,7 @@ var _speed_scale := 1.0
 var _clue_timer := 0.0
 var _extra_windup := 0.0
 var _cracked_time := 0.0
+var _flinch: Tween
 
 @onready var resolve: ResolveComponent = $ResolveComponent
 @onready var hitbox: Hitbox = $Visual/Hitbox
@@ -79,6 +83,7 @@ func _ready() -> void:
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)
 	resolve.damaged.connect(_on_damaged_interrupt)
+	resolve.damaged.connect(_on_damaged_flinch)
 	Events.actor_died.connect(_on_actor_died)
 	if bt_player.behavior_tree == null:
 		bt_player.behavior_tree = CreatureBrain.build_hunter()
@@ -376,6 +381,25 @@ func _on_damaged_interrupt(info: DamageInfo) -> void:
 		return
 	if current_attack.windup >= interruptible_windup and _attack_time < current_attack.windup:
 		cancel_attack()
+
+
+## The body gives way under a blow and springs back, so a hit is seen on the
+## creature and not only in the sparks. Sideways only: states own the height.
+func _on_damaged_flinch(info: DamageInfo) -> void:
+	if info.direction == Vector3.ZERO:
+		return
+	var reach := FLINCH_HEAVY if info.heavy else FLINCH_LIGHT
+	var push := global_basis.inverse() * info.direction.normalized() * reach
+	if _flinch != null:
+		_flinch.kill()
+	_flinch = create_tween()
+	_flinch.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_flinch.tween_property(visual, "position:x", push.x, 0.05)
+	_flinch.parallel().tween_property(visual, "position:z", push.z, 0.05)
+	var back := _flinch.tween_property(visual, "position:x", 0.0, 0.2)
+	back.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var back_z := _flinch.parallel().tween_property(visual, "position:z", 0.0, 0.2)
+	back_z.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## A bait landed: a hungry creature within smell range follows it for

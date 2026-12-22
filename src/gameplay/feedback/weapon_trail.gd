@@ -13,12 +13,13 @@ const SMOOTH_STEPS := 6
 ## The light the attack's ink colour is lifted toward, and how far.
 const GLOW := Color(1.0, 0.82, 0.42)
 const GLOW_MIX := 0.85
-## The light reads on pale ground only if it is stronger and lasts longer
-## than the ink ribbon the attack data was tuned for.
+## The light reads on pale ground only if it is stronger than the ink ribbon
+## the attack data was tuned for.
 const ALPHA_BOOST := 1.35
-const LIFE_STRETCH := 1.6
-## Where the bright core sits between the hands (0) and the tip (1).
-const CORE := 0.75
+const LIFE_STRETCH := 1.25
+## Width of the crescent at the blade, as a part of the span from hands to tip.
+const WIDTH := 0.45
+const SHADER := preload("res://src/vfx/weapon_trail.gdshader")
 
 ## The node the trail follows (the weapon pivot).
 @export var source: Node3D
@@ -40,12 +41,8 @@ func _ready() -> void:
 	global_transform = Transform3D.IDENTITY
 	mesh = _mesh
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.vertex_color_use_as_albedo = true
+	var material := ShaderMaterial.new()
+	material.shader = SHADER
 	material_override = material
 
 
@@ -111,24 +108,29 @@ func _rebuild() -> void:
 	bases = rounded(bases, SMOOTH_STEPS)
 	tips = rounded(tips, SMOOTH_STEPS)
 	var glow := color.lerp(GLOW, GLOW_MIX)
-	var core := glow.lerp(Color.WHITE, 0.6)
-	# Two strips: clear at the hands up to a white core, then gold to the edge.
-	for band in [[0.0, CORE, 0.0, 1.0, glow, core], [CORE, 1.0, 1.0, 0.55, core, glow]]:
-		_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-		for i in tips.size():
-			# Age of this curve point, between the two samples it lies between.
-			var at := float(i) / SMOOTH_STEPS
-			var from := mini(int(at), _points.size() - 1)
-			var to := mini(from + 1, _points.size() - 1)
-			var age := lerpf(_points[from].age, _points[to].age, at - from)
-			var fade := 1.0 - clampf(age / life, 0.0, 1.0)
-			var alpha := minf(color.a * ALPHA_BOOST, 1.0) * fade * sqrt(fade)
-			var inner: Color = band[4]
-			var outer: Color = band[5]
-			inner.a = alpha * band[2]
-			outer.a = alpha * band[3]
-			_mesh.surface_set_color(inner)
-			_mesh.surface_add_vertex(bases[i].lerp(tips[i], band[0]))
-			_mesh.surface_set_color(outer)
-			_mesh.surface_add_vertex(bases[i].lerp(tips[i], band[1]))
-		_mesh.surface_end()
+	glow.a = minf(color.a * ALPHA_BOOST, 1.0)
+	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in tips.size():
+		# Age of this curve point, between the two samples it lies between.
+		var at := float(i) / SMOOTH_STEPS
+		var from := mini(int(at), _points.size() - 1)
+		var to := mini(from + 1, _points.size() - 1)
+		var age := lerpf(_points[from].age, _points[to].age, at - from)
+		var fresh := 1.0 - clampf(age / life, 0.0, 1.0)
+		# The crescent runs from the oldest curve point to the blade, so it
+		# comes to a point even when the swing has just begun.
+		var u := float(i) / (tips.size() - 1)
+		var tint := Color(glow, glow.a * sqrt(fresh))
+		_mesh.surface_set_color(tint)
+		_mesh.surface_set_uv(Vector2(u, 0.0))
+		_mesh.surface_add_vertex(tips[i].lerp(bases[i], crescent_width(u)))
+		_mesh.surface_set_color(tint)
+		_mesh.surface_set_uv(Vector2(u, 1.0))
+		_mesh.surface_add_vertex(tips[i])
+	_mesh.surface_end()
+
+
+## Part of the hands-to-tip span the stroke covers at `u` (0 tail, 1 blade):
+## it closes to a point at the tail, like a crescent. Pure, for tests.
+static func crescent_width(u: float) -> float:
+	return WIDTH * sqrt(clampf(u, 0.0, 1.0))
