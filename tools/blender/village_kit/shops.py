@@ -36,13 +36,50 @@ def bakery(R):
     with put(mb, -.10, -r-.95, 0): merge(mb, basket(R, .30, .34)); heap(mb, R, 0, 0, .26, .3, .3, '#C98A45', 6, .13)
     merge(mb, pot(R, 1.2, True), -2.75, -1.35); merge(mb, pot(R, .95), -2.35, -1.85); tufts(mb, R, [(2.2*math.cos(a)*1.3, 2.2*math.sin(a)*1.3) for a in (.8, 1.9, 3.0, 3.6)])
     return mb, [((-1.9, -1.9, -.5), (1.9, 1.9, 4.2)), ((-2.55, -.95, -.5), (2.55, .95, 2.6)), ((-.95, -2.55, -.5), (.95, 2.55, 2.6)), ((1.75, -2.4, -.5), (3.75, -.3, 1.8)), ((-2.6, -2.95, .8), (-.9, -2.0, 1.05))]
+def sooty(mb, n0, c, r0, r1, k=.24):
+    """Fuliggine: scurisce i vertici da n0 in poi verso il punto c (coordinate dell'edificio), piena entro r0 e nulla oltre r1; sale piu' che scendere."""
+    for i in range(n0, len(mb.v)):
+        d = Vector(mb.v[i])-c; d.z *= .55 if d.z > 0 else 1.2; t = min(1, max(0, (d.length+.35*n3((mb.v[i][0]*1.5, mb.v[i][1]*1.5, mb.v[i][2]*1.5), 1.)-r0)/(r1-r0))); q = lerp(k, 1, t*t*(3-2*t))
+        mb.c[i] = tuple(a*q for a in mb.c[i]) if isinstance(mb.c[i], (tuple, list)) else mb.c[i]*q
+def voussoirs_front(mb, R, r, z, y, n, h=.24):
+    """Arco di conci visto solo dal fronte, faccia a y."""
+    for i in range(n):
+        an = 180*(i+.5)/n; W = math.pi*(r+h*.4)/n
+        with put(mb, r*math.cos(math.radians(an)), y, z+r*math.sin(math.radians(an)), 0, 0, 90-an): stone(mb, R, -W/2, 0, W, h*R.uniform(.92, 1.12), .20)
+def coal_bed(mb, R, x, y, z, a, b, h):
+    """Mucchio di carboni: cupola incandescente al centro e scura al bordo, coperta di pezzi accesi e spenti."""
+    n, m = L3(24, 14, 8), L3(6, 4, 2); P_, F, U, K = [], [], [], []
+    for j in range(m+1):
+        for i in range(n):
+            t = j/m; q = 2*math.pi*i/n; P_.append((x+a*t*math.cos(q), y+b*t*math.sin(q), z+h*(1-t*t)*(1+.25*n3((math.cos(q)*t*3, math.sin(q)*t*3, 5), 1.4)))); U.append(uv(LITC, .25+.6*t, .5)); K.append((1.25, lerp(.72, .10, t**.8), lerp(.22, .02, t)))
+    F = [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(m) for i in range(n)]
+    with fired(True): mb.add([(px, py, z+(pz-z)*.82) for px, py, pz in P_], F, U, K)
+    N = L3(125, 46, 13)
+    for i in range(N):                                                                            # pezzi grossi e irregolari, disposti a spirale perche' coprano tutto
+        t = math.sqrt((i+.5)/N)*1.08; q = i*2.39996+R.uniform(-.3, .3); hot = R.random() < 1.10-t*.95; s_ = R.uniform(.055, .115)*(1.1-.35*t)*L3(1, 1.25, 1.9)*min(1, a/.4+.25)
+        col = R.choice(('#FFA030', '#FF6A18', '#F0480E')) if hot and t < .75 else R.choice(('#D8380C', '#9E2A10')) if hot else R.choice(('#2B2422', '#40332E', '#1E1A1A'))
+        with tint(mb, col), fired(hot): chunk(mb, R, (x+a*t*math.cos(q), y+b*t*math.sin(q), z+h*max(0, 1-t*t)+s_*.25), (s_*R.uniform(1.0, 1.7), s_*R.uniform(.9, 1.3), s_*R.uniform(.8, 1.15)), False, C.lod == 0)
+def ember_glow(mb, n0, c, r, k=(1.9, .75, .15)):
+    """Alone caldo: schiarisce d'arancio i vertici da n0 in poi vicino alla brace c."""
+    for i in range(n0, len(mb.v)):
+        d = (Vector(mb.v[i])-c).length
+        if d < r: g = (1-d/r)**1.6; q = mb.c[i]; mb.c[i] = tuple(a+g*b for a, b in zip(q, k))
+def ripple(mb, R, P_, z, deep='#2C6676', lit='#8FCFD6', cx=0, cy=0):
+    """Specchio d'acqua a increspature: P_(u, v) -> (x, y) dentro la vasca; chiaro sulle creste e lungo il bordo."""
+    a, b = hx(deep), hx(lit); nu, nv = L3(26, 13, 5), L3(16, 8, 3); vs, cs, us = [], [], []
+    for i in range(nu+1):
+        for j in range(nv+1):
+            u, v = i/nu, j/nv; x, y = P_(u, v); w = math.sin(math.hypot(x-cx, y-cy)*15+n3((x*2, y*2, 0), 1.3, 3)*3); q = n3((x*3.2, y*5.5, 1), 1.2, 5); e = max(0, 1-min(u, 1-u, v, 1-v)*9) if C.lod < 2 else .3; k = min(1, max(0, .22+.55*q+.22*w*math.exp(-math.hypot(x-cx, y-cy)*1.6)+.45*e)); vs.append((x, y, z+.007*w+.006*q)); cs.append(tuple(lerp(c, d, k) for c, d in zip(a, b))); us.append(uv(PLASTER, .5, .5))
+    ot, mb.t = getattr(mb, 't', None), None; mb.add(vs, [(i*(nv+1)+j, (i+1)*(nv+1)+j, (i+1)*(nv+1)+j+1, i*(nv+1)+j+1) for i in range(nu) for j in range(nv)], us, cs, smooth=False); mb.t = ot
 def smithy(R):
     mb = MB(); x0, x1, y0, y1, H = -2.6, 3.0, -2.0, 2.0, 2.6; dk = '#8E827A'
     with tint(mb, dk):
         with put(mb, x1, y1, 0, 180): stone_wall(mb, R, x1-x0, H)
         with put(mb, x0, y1, 0, -90): stone_wall(mb, R, y1-y0, H)
         for px, py, rz, w in ((x0, y1-.02, 0, x1-x0), (x0+.02, y0, 90, y1-y0)):                      # facce interne
+            n0 = len(mb.v)
             with put(mb, px, py-.02 if rz == 0 else py, 0, rz): plaster_wall(mb, R, w, H, 0, foot=.55)
+            sooty(mb, n0, Vector((-1.35, 1.2, 1.3)), .9, 3.0)
         with put(mb, x0, y0, 0): stone_wall(mb, R, .55, H)
         with put(mb, x0+.55, y0, 0, 90): stone_wall(mb, R, .6, H, back_=True)
     with put(mb, x0-.35, -.3, 0):                                                                # camino rastremato, piu' alto della casa
@@ -62,9 +99,23 @@ def smithy(R):
         with tint(mb, dk): stone_field(mb, R, -.75, .75, 0, .85, .14, y=-.65, row=(.26, .34), wd=(.35, .6)); 
         with put(mb, .75, -.65, 0, 90), tint(mb, dk): stone_field(mb, R, 0, 1.3, 0, .85, .12, row=(.26, .34), wd=(.35, .6))
         
-        with tint(mb, '#3A2A22'): quad(mb, [(-.8, -.72, .84), (.8, -.72, .84), (.8, .8, .84), (-.8, .8, .84)], PLASTER, 1.); quad(mb, [(-.76, -.6, 0), (.76, -.6, 0), (.76, -.6, .84), (-.76, -.6, .84)], PLASTER, 1.)
-        embers(mb, R, 0, 0, .85, 1.1, .9, 60, .44)
-        with tint(mb, dk): lathe(mb, [(.95, 1.55, .6), (.90, 1.75, .9), (.45, 2.6, .8)], S_PAINT[1], n=L3(12, 8, 6))
+        with tint(mb, '#2E2522'): quad(mb, [(-.8, -.72, .84), (.8, -.72, .84), (.8, .8, .84), (-.8, .8, .84)], PLASTER, 1.); quad(mb, [(-.76, -.6, 0), (.76, -.6, 0), (.76, -.6, .84), (-.76, -.6, .84)], PLASTER, 1.)
+        n0 = len(mb.v)
+        with tint(mb, '#A89A8C'):                                                              # orlo del focolare e arco di conci sul fondo
+            for k in range(L3(5, 4, 3)): w = 1.56/L3(5, 4, 3); stone(mb, R, -.78+k*w, .84, w, .15, .20, y=-.52)
+            for sg in (-1, 1):
+                for k in range(3):
+                    with put(mb, sg*.70, -.36+k*.36, .84, 90*sg): stone(mb, R, -.18, 0, .36, .14, .16, y=.04)
+            voussoirs_front(mb, R, .62, .98, .42, L3(9, 7, 5), .24)
+            for sg in (-1, 1): stone(mb, R, sg*.74-.13, .84, .26, .22, .22, y=.42)
+        sooty(mb, n0, Vector((-1.35, .95, 1.25)), .55, 1.5, .30)
+        with tint(mb, '#1E1715'): mb.add([(0, .60, .98)]+[(math.cos(math.pi*k/12)*.70, .60, .98+math.sin(math.pi*k/12)*.70) for k in range(13)], [(0, k+1, k+2) for k in range(12)], [uv(PLASTER, .5, .5)]*14, [(1.6, .75, .4)]+[.8]*13, smooth=False)
+        coal_bed(mb, R, 0, .10, .85, .58, .46, .26); ember_glow(mb, n0, Vector((-1.35, .85, 1.05)), .95)
+        n0 = len(mb.v)
+        with tint(mb, dk): lathe(mb, [(.95, 1.78, .5), (.99, 1.86, .7), (.90, 1.98, .9), (.45, 2.75, .8)], S_PAINT[1], n=L3(16, 10, 6))
+        with tint(mb, '#3A3230'): lathe(mb, [(.40, 2.70, .3), (.86, 1.96, .3), (.93, 1.80, .4)], PLASTER, n=L3(16, 10, 6))
+        lathe(mb, [(.985, 1.80, .8), (1.01, 1.82, 1), (1.01, 1.90, 1), (.985, 1.92, .8)], IRON, n=L3(16, 10, 6))
+        sooty(mb, n0, Vector((-1.35, .95, 1.6)), .5, 1.5, .40)
     with put(mb, 1.35, -.75, 0):                                                                 # incudine su ceppo
         log(mb, R, (0, 0, -.05), (0, 0, .52), .30, .27, wob=.08); 
         for c, s_ in (((0, 0, .56), (.42, .24, .08)), ((0, 0, .68), (.20, .15, .18)), ((0, 0, .82), (.58, .20, .13))): 

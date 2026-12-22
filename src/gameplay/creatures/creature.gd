@@ -14,10 +14,17 @@ signal roared
 ## The formula was spoken and the creature went back onto its page.
 signal catalogued
 
+const TELL_SHADER := preload("res://src/vfx/creature_tell.gdshader")
 const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 ## Opacity of the tell glow laid over a 3D model.
-const TELL_OVERLAY_ALPHA := 0.45
+const TELL_OVERLAY_ALPHA := 0.9
+## Metres the body gives way under a light and a heavy blow.
+const FLINCH_LIGHT := 0.14
+const FLINCH_HEAVY := 0.28
+## How much the body contracts, as a part of its size.
+const CLENCH_LIGHT := 0.05
+const CLENCH_HEAVY := 0.1
 ## Cracked posture: degrees of head-low pitch, sway and breaths per second.
 const CRACKED_PITCH := 10.0
 const CRACKED_SWAY := 2.0
@@ -69,6 +76,9 @@ var _clue_timer := 0.0
 var _ink_telling := false
 var _extra_windup := 0.0
 var _cracked_time := 0.0
+var _flinch: Tween
+var _clench_tween: Tween
+var _rest_scale := Vector3.ONE
 var _cracked_blend := 0.0
 
 @onready var resolve: ResolveComponent = $ResolveComponent
@@ -76,7 +86,11 @@ var _cracked_blend := 0.0
 @onready var hitbox_shape: CollisionShape3D = $Visual/Hitbox/CollisionShape3D
 @onready var visual: Node3D = $Visual
 @onready var bt_player: BTPlayer = $BTPlayer
-@onready var _tell_material: StandardMaterial3D = _find_tell_material()
+## Solid front of a long body: it turns with the model, so nothing walks into
+## the head. Optional.
+@onready var _snout: CollisionShape3D = get_node_or_null("SnoutShape")
+@onready var _snout_rest: Vector3 = _snout.position if _snout != null else Vector3.ZERO
+@onready var _tell_material: Material = _find_tell_material()
 
 
 func _ready() -> void:
@@ -87,12 +101,15 @@ func _ready() -> void:
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)
 	resolve.damaged.connect(_on_damaged_interrupt)
+	resolve.damaged.connect(_on_damaged_flinch)
 	Events.actor_died.connect(_on_actor_died)
 	if bt_player.behavior_tree == null:
 		bt_player.behavior_tree = CreatureBrain.build_hunter()
 
 
 func _physics_process(delta: float) -> void:
+	if _snout != null:
+		_snout.position = _snout_rest.rotated(Vector3.UP, visual.rotation.y)
 	for id in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	_check_clues(delta)
@@ -368,13 +385,15 @@ func _set_tell(parryable: bool, on: bool) -> void:
 	if _tell_material == null:
 		return
 	var color := TELEGRAPH_PARRYABLE if parryable else TELEGRAPH_DODGE
-	if _tell_material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
-		# Overlay on a 3D model: a see-through glow over the whole body.
-		_tell_material.albedo_color = Color(color, TELL_OVERLAY_ALPHA if on else 0.0)
+	var overlay := _tell_material as ShaderMaterial
+	if overlay != null:
+		# Overlay on a 3D model: a glow along the body's outline.
+		overlay.set_shader_parameter(&"tint", Color(color, TELL_OVERLAY_ALPHA if on else 0.0))
 		return
-	_tell_material.emission_enabled = on
-	_tell_material.emission = color
-	_tell_material.emission_energy_multiplier = 1.5
+	var mat := _tell_material as StandardMaterial3D
+	mat.emission_enabled = on
+	mat.emission = color
+	mat.emission_energy_multiplier = 1.5
 
 
 ## True while the white or red tell shows (for tests and the HUD).
@@ -383,12 +402,13 @@ func is_telling() -> bool:
 		return true
 	if _tell_material == null:
 		return false
-	if _tell_material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
-		return _tell_material.albedo_color.a > 0.0
-	return _tell_material.emission_enabled
+	var overlay := _tell_material as ShaderMaterial
+	if overlay != null:
+		return (overlay.get_shader_parameter(&"tint") as Color).a > 0.0
+	return (_tell_material as StandardMaterial3D).emission_enabled
 
 
-func _find_tell_material() -> StandardMaterial3D:
+func _find_tell_material() -> Material:
 	var model := get_node_or_null("Visual/Model")
 	if model != null:
 		return _make_tell_overlay(model)
@@ -412,6 +432,44 @@ func _on_damaged_interrupt(info: DamageInfo) -> void:
 		cancel_attack()
 
 
+## The body gives way under a blow and springs back, so a hit is seen on the
+## creature and not only in the sparks. Sideways only: states own the height.
+func _on_damaged_flinch(info: DamageInfo) -> void:
+	if info.direction == Vector3.ZERO:
+		return
+	var reach := FLINCH_HEAVY if info.heavy else FLINCH_LIGHT
+	var push := global_basis.inverse() * info.direction.normalized() * reach
+	if _flinch != null:
+		_flinch.kill()
+	_flinch = create_tween()
+	_flinch.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_flinch.tween_property(visual, "position:x", push.x, 0.05)
+	_flinch.parallel().tween_property(visual, "position:z", push.z, 0.05)
+	var back := _flinch.tween_property(visual, "position:x", 0.0, 0.2)
+	back.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var back_z := _flinch.parallel().tween_property(visual, "position:z", 0.0, 0.2)
+	back_z.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_clench(info.heavy)
+
+
+## The body contracts under the blow and lets go again.
+func _clench(heavy: bool) -> void:
+	var model := visual.get_node_or_null("Model") as Node3D
+	if model == null:
+		return
+	if _clench_tween != null:
+		_clench_tween.kill()
+	else:
+		_rest_scale = model.scale
+	var amount := CLENCH_HEAVY if heavy else CLENCH_LIGHT
+	_clench_tween = create_tween()
+	_clench_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	var squeezed := _rest_scale * Vector3(1.0 + amount, 1.0 - amount, 1.0 - amount)
+	_clench_tween.tween_property(model, "scale", squeezed, 0.05)
+	var release := _clench_tween.tween_property(model, "scale", _rest_scale, 0.22)
+	release.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 ## A bait landed: a hungry creature within smell range follows it for
 ## `seconds`, then forgets it (mossa 28).
 func smell_bait(bait: Node3D, seconds: float) -> void:
@@ -428,11 +486,10 @@ func smell_bait(bait: Node3D, seconds: float) -> void:
 
 ## A 3D model's materials come from the art pipeline: the tell glows as a
 ## transparent overlay on every mesh of the model instead.
-func _make_tell_overlay(model: Node) -> StandardMaterial3D:
-	var overlay := StandardMaterial3D.new()
-	overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	overlay.albedo_color = Color(TELEGRAPH_PARRYABLE, 0.0)
+func _make_tell_overlay(model: Node) -> ShaderMaterial:
+	var overlay := ShaderMaterial.new()
+	overlay.shader = TELL_SHADER
+	overlay.set_shader_parameter(&"tint", Color(TELEGRAPH_PARRYABLE, 0.0))
 	for node in model.find_children("*", "MeshInstance3D", true, false):
 		(node as MeshInstance3D).material_overlay = overlay
 	return overlay
