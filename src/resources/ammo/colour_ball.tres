@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SlingAmmoData" format=3]
+
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="1_ammo"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_clay_shot.tres" id="2_head"]
+
+[resource]
+script = ExtResource("1_ammo")
+id = &"colour_ball"
+name_key = "ITEM.AMMO.COLOUR_BALL"
+head = ExtResource("2_head")
+consumable_id = &"colour_ball"
+shots_per_rest = 5
+mark_time = 600.0
+shows_on_map = true
+colour = Color(0.16, 0.36, 0.68, 1)
+ball_radius = 0.085

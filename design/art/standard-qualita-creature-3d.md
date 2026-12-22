@@ -69,5 +69,9 @@ Per ogni creatura la consegna include, oltre ai render in stile c:
 - confronto con il riferimento Higgsfield e con la scheda, e la lista dei punti di canone verificati;
 - tabella dei colori di `color_check.py` e mappa di copertura della proiezione.
 
+**Blender e Godot devono coincidere (22/12/2026).** Prima di unire un modello 3D si esegue `tools/godot/model_lab/model_lab.py`, che confronta i due programmi e mostra il modello nelle tre luci del gioco. Le foto di Godot si fanno solo con il renderer del gioco (Forward+, `godot_forward.sh`), mai con Compatibility. Dopo ogni modifica alle texture si esegue `tools/blender/pad_textures.py`. Cause note e rimedi: README di `tools/godot/model_lab/`.
+
+Per chi ha mani, si guarda anche il pugno chiuso: le dita devono seguire le loro ossa.
+
 Se un tratto non riesce (per esempio una lunghezza di pelo che la base non regge), si segnala nel README della
 creatura e a Valerio invece di forzarlo.

@@ -47,6 +47,9 @@ const CLIPS := {
 	&"crossbow_attack": &"Crossbow_Shoot",
 	# Quick-tool gesture stand-in (PR F).
 	&"use": &"Interact",
+	# Gathering: down on one knee, then up. Lifting from a table: a reach.
+	&"pickup": &"Fixing_Kneeling",
+	&"reach": &"Interact",
 	&"bow": &"Crouch_Idle",
 }
 ## Directional side steps (piano animazioni e controlli, PR 4). Added to the
@@ -75,6 +78,9 @@ const UPGRADES := {
 ## Clips cut to the part that reads in a short hit: clip -> start and end in
 ## seconds. Blade_Spin waits 0.3 s before the turn starts.
 const TRIMS := {&"Blade_Spin": Vector2(0.3, 1.65)}
+## Long clips joined from the parts that read: clip -> spans in seconds. The
+## kneel keeps the way down, a moment of work and the way up.
+const SPLICES := {&"Fixing_Kneeling": [Vector2(0.0, 1.2), Vector2(4.3, 5.16)]}
 const TRIM_LIBRARY := &"trimmed"
 ## Bones whose keys are averaged with their neighbours: the retargeted wrist
 ## of Blade_Attack turns 120 degrees between two keys.
@@ -201,7 +207,7 @@ func _physics_process(delta: float) -> void:
 		tree.set(&"parameters/aim/scale/scale", gait_time_scale(minf(flat.length(), aim_speed)))
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
 	# One-shots that end on their own (land, skid) return to "move" by timer.
-	if current in [&"land", &"skid"] and wanted == &"move":
+	if current in [&"land", &"skid", &"pickup", &"reach"] and wanted == &"move":
 		return
 	if wanted != current and wanted in [&"move", &"fall", &"guard"]:
 		_go(wanted)
@@ -245,6 +251,16 @@ static func pick(state: Player.State, on_floor: bool, vertical_speed: float) -> 
 	return &"jump" if vertical_speed > 0.5 else &"fall"
 
 
+## With the weapon put aside Wren stands and walks empty-handed.
+func set_hands_free(free: bool) -> void:
+	if tree == null:
+		return
+	if free:
+		_idle_node.animation = &"Idle"
+	else:
+		_on_weapon_changed(player.current_weapon())
+
+
 ## Restarts state `id`, stretched to `seconds` when given (> 0).
 func play_one_shot(id: StringName, seconds: float = -1.0) -> void:
 	if tree == null:
@@ -257,8 +273,13 @@ func play_one_shot(id: StringName, seconds: float = -1.0) -> void:
 		node.stretch_time_scale = true
 	_enter(id)
 	current = id
-	if id in [&"land", &"skid"]:
+	if id in [&"land", &"skid", &"pickup", &"reach"]:
 		get_tree().create_timer(length).timeout.connect(_end_one_shot.bind(id))
+
+
+## A one-off gesture of the hand while standing: &"pickup" or &"reach".
+func gesture(id: StringName, seconds: float) -> void:
+	play_one_shot(id, seconds)
 
 
 ## The stone already flies when this fires: the throw clip starts at its
@@ -376,8 +397,17 @@ static func softened(source: Animation, bones: Array, passes: int) -> Animation:
 ## The part of `source` between `from` and `to` seconds, resampled at 30
 ## keys per second. Pure, so tests can check it.
 static func trimmed(source: Animation, from: float, to: float) -> Animation:
+	return spliced(source, [Vector2(from, to)])
+
+
+## The `spans` of `source` (start and end in seconds) one after the other,
+## resampled at 30 keys per second. Pure, so tests can check it.
+static func spliced(source: Animation, spans: Array) -> Animation:
 	var result := Animation.new()
-	result.length = to - from
+	var length := 0.0
+	for span: Vector2 in spans:
+		length += span.y - span.x
+	result.length = length
 	var steps := maxi(1, ceili(result.length * 30.0))
 	for track in source.get_track_count():
 		var type := source.track_get_type(track)
@@ -390,17 +420,28 @@ static func trimmed(source: Animation, from: float, to: float) -> Animation:
 		result.track_set_path(added, source.track_get_path(track))
 		for step in steps + 1:
 			var time := result.length * step / steps
+			var at := _span_time(spans, time)
 			match type:
 				Animation.TYPE_POSITION_3D:
-					var position := source.position_track_interpolate(track, from + time)
+					var position := source.position_track_interpolate(track, at)
 					result.position_track_insert_key(added, time, position)
 				Animation.TYPE_ROTATION_3D:
-					var rotation := source.rotation_track_interpolate(track, from + time)
+					var rotation := source.rotation_track_interpolate(track, at)
 					result.rotation_track_insert_key(added, time, rotation)
 				Animation.TYPE_SCALE_3D:
-					var scale := source.scale_track_interpolate(track, from + time)
+					var scale := source.scale_track_interpolate(track, at)
 					result.scale_track_insert_key(added, time, scale)
 	return result
+
+
+## Second of the source clip shown at `time` of the joined spans.
+static func _span_time(spans: Array, time: float) -> float:
+	var left := time
+	for span: Vector2 in spans:
+		if left <= span.y - span.x:
+			return span.x + left
+		left -= span.y - span.x
+	return (spans.back() as Vector2).y
 
 
 ## A copy of `source` where the rotation of `bones` goes `factor` times as far
@@ -430,7 +471,7 @@ static func amplified(source: Animation, bones: Array[String], factor: float) ->
 ## (the upgrades) are pushed; stand-ins play as they are.
 ## The name of `clip` cut as TRIMS says or eased as SOFTEN says, or `clip`.
 func _trim(clip: StringName) -> StringName:
-	var changed := TRIMS.has(clip) or SOFTEN.has(clip)
+	var changed := TRIMS.has(clip) or SOFTEN.has(clip) or SPLICES.has(clip)
 	if not changed or not animation_player.has_animation(clip):
 		return clip
 	if not animation_player.has_animation_library(TRIM_LIBRARY):
@@ -443,6 +484,8 @@ func _trim(clip: StringName) -> StringName:
 		if TRIMS.has(clip):
 			var cut: Vector2 = TRIMS[clip]
 			anim = trimmed(anim, cut.x, cut.y)
+		if SPLICES.has(clip):
+			anim = spliced(anim, SPLICES[clip])
 		library.add_animation(clip, anim)
 	return StringName("%s/%s" % [TRIM_LIBRARY, clip])
 
