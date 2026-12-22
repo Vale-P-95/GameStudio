@@ -96,6 +96,8 @@ Linguaggio comune: **colore piatto con una pennellata di variazione**, ombre blu
 
 Contorno: sepia `#2B1D14` sottile e a larghezza variabile (nessun pennello). **Edifici e props di arredo: contorno più sottile** (0,6 del valore delle creature), terreno e canne **senza contorno** (rumore visivo e costo).
 
+**Aggiornamento 22/12/2026:** i valori per categoria di edifici, arredi, rocce, muretti, tronchi e chiome sono in [revisione-grafica-2026-12-22.md](revisione-grafica-2026-12-22.md) ("Regola dei contorni del mondo").
+
 ## 5. Vegetazione
 
 | Elemento | Forma | Colore | Note per la costruzione |
