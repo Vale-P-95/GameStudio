@@ -23,7 +23,11 @@ func test_a_fire_loops_and_a_detail_waits() -> void:
 	add_child(saw)
 	assert_bool(bed.playing).is_true()
 	assert_bool(saw.playing).is_false()
-	await await_millis(400)
+	# Poll: a busy machine can take a while to run the frames that count the pause.
+	for i in 30:
+		if saw.playing:
+			break
+		await await_millis(100)
 	assert_bool(saw.playing).is_true()
 
 

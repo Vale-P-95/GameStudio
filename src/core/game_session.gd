@@ -47,6 +47,8 @@ func _ready() -> void:
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	language.load_saved()
 	audio.load_saved()
+	accessibility.load_assist()
+	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():
 		presets.apply(accessibility)
 	elif DisplayServer.get_name() != "headless" and Engine.get_write_movie_path() == "":

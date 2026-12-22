@@ -18,6 +18,10 @@ const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 ## Opacity of the tell glow laid over a 3D model.
 const TELL_OVERLAY_ALPHA := 0.45
+## Cracked posture: degrees of head-low pitch, sway and breaths per second.
+const CRACKED_PITCH := 10.0
+const CRACKED_SWAY := 2.0
+const CRACKED_BREATH_HZ := 1.6
 
 @export var data: CreatureData
 ## Windups at least this long count as charged: a sling stone breaks them.
@@ -57,6 +61,7 @@ var _hit_active := false
 var _speed_scale := 1.0
 var _clue_timer := 0.0
 var _extra_windup := 0.0
+var _cracked_time := 0.0
 
 @onready var resolve: ResolveComponent = $ResolveComponent
 @onready var hitbox: Hitbox = $Visual/Hitbox
@@ -83,6 +88,7 @@ func _physics_process(delta: float) -> void:
 	for id in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	_check_clues(delta)
+	_show_posture(delta)
 	if is_attacking():
 		_step_attack(delta)
 	else:
@@ -258,6 +264,19 @@ func _step_attack(delta: float) -> void:
 	else:
 		cooldowns[a.id] = a.cooldown
 		_attack_time = -1.0
+
+
+## Cracked posture reads on the body (piano A2): head low, heavy breathing.
+## A pitch on the whole visual, so it works with and without animation clips.
+func _show_posture(delta: float) -> void:
+	if not resolve.is_cracked():
+		if _cracked_time > 0.0:
+			_cracked_time = 0.0
+			visual.rotation.x = 0.0
+		return
+	_cracked_time += delta
+	var breath := sin(_cracked_time * TAU * CRACKED_BREATH_HZ)
+	visual.rotation.x = -deg_to_rad(CRACKED_PITCH + CRACKED_SWAY * breath)
 
 
 func _check_clues(delta: float) -> void:
