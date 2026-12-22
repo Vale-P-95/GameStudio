@@ -20,6 +20,7 @@ var attack_light_pressed := false
 var attack_heavy_pressed := false
 var attack_heavy_held := false
 var block_held := false
+var block_pressed := false
 var interact_held := false
 var passage_pressed := false
 ## Active skill slot used this frame (0 or 1), or -1.
@@ -56,6 +57,7 @@ func read_device(delta: float) -> void:
 	attack_heavy_pressed = Input.is_action_just_pressed("attack_heavy")
 	attack_heavy_held = Input.is_action_pressed("attack_heavy")
 	block_held = Input.is_action_pressed("block")
+	block_pressed = Input.is_action_just_pressed("block")
 	interact_held = Input.is_action_pressed("interact")
 	_read_passage()
 	sling_pressed = Input.is_action_just_pressed("sling")
@@ -111,6 +113,7 @@ func update_dodge_button(held: bool, delta: float) -> void:
 func clear_presses() -> void:
 	jump_pressed = false
 	dodge_pressed = false
+	block_pressed = false
 	attack_light_pressed = false
 	attack_heavy_pressed = false
 	passage_pressed = false

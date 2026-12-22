@@ -120,7 +120,7 @@ Il combattimento è action in terza persona, deliberato e leggibile: ogni attacc
 | B / Alt sinistro | Schivata; sul gamepad B tenuto è anche lo sprint |
 | Shift (tenuto) | Sprint |
 | C | Camminata lenta (alterna); sul gamepad basta spingere poco lo stick |
-| L1 / Q | Guardia; premuta al momento giusto diventa parata |
+| L1 / Q | Guardia; premuta al momento giusto diventa parata. Interrompe un colpo leggero dopo l'impatto (I-159) |
 | L2 / X | Fionda: tenere premuto per mirare, clic sinistro per tirare, tocco per il tiro rapido |
 | L3 / V | Munizione della fionda: ogni tocco passa alla successiva che ha ancora colpi, anche mentre si mira (D-060) |
 | R3 / clic centrale | Lock-on e cambio bersaglio (parti del corpo comprese) |
@@ -564,6 +564,8 @@ La sosta è breve e sempre uguale: leggere, salvare e cambiare i Passage richied
 ### Salvataggio
 
 La lettura alla sosta è il salvataggio principale, come vuole la trama. Per non far perdere progressi, il gioco salva anche in automatico all'uscita e dopo ogni creatura riportata, in uno slot separato. Se il protagonista sbiadisce, torna all'ultimo rifugio letto senza perdere appunti né Passage. Perdere una caccia non ferma il gioco: la creatura fugge in un'altra parte del suo territorio, recupera metà della Resolve persa, e il taccuino registra una riga su come è andata (I-33).
+
+Se Wren cade in combattimento si rialza dove stava prima che la creatura se ne accorgesse, non all'ingresso della terra; dopo un attimo il salto accorcia l'attesa (I-158). Il controller vibra su colpi, parate e schivate perfette, con un cursore nelle "pagine a matita" (I-161).
 
 ### Accessibilità
 
