@@ -89,6 +89,7 @@ func _init() -> void:
 	landing_path = ""
 	spawn_poi = "K01"
 	start_preset = "hold_dusk"
+	kit_grime = 0.85
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_GRAVEL
