@@ -51,7 +51,10 @@ func _flowing(look: Dictionary, width: float, length: float) -> ShaderMaterial:
 	material.set_shader_parameter("deep_color", water)
 	material.set_shader_parameter("shallow_color", water.lerp(light, 0.6))
 	material.set_shader_parameter("foam_color", look.get("foam_color", Color(0.93, 0.95, 0.9)))
-	material.set_shader_parameter("reflection_strength", float(look.get("mirror", 1.0)))
+	# A dim mirror does not earn its march over the screen: under the cedars the frame is full.
+	var mirror := float(look.get("mirror", 1.0))
+	material.set_shader_parameter("reflection_strength", mirror if mirror > 0.3 else 0.0)
+	material.set_shader_parameter("sky_shine", 0.5 * mirror)
 	material.set_shader_parameter("alpha_shallow", 1.0 - 0.45 * float(look.get("clearness", 0.6)))
 	# A narrow bed: the shore bands and the soft edge of a lake would cover it all.
 	material.set_shader_parameter("foam_strength", 0.0)

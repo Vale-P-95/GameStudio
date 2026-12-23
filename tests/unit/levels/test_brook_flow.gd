@@ -13,7 +13,7 @@ func test_a_river_with_a_flow_map_runs_on_the_lake_shader() -> void:
 	var material := brook.material_override as ShaderMaterial
 	assert_str(material.shader.resource_path).ends_with("storybook_water.gdshader")
 	assert_float(material.get_shader_parameter("flow_length")).is_greater(12.0)
-	assert_float(material.get_shader_parameter("reflection_strength")).is_equal_approx(0.25, 0.001)
+	assert_float(material.get_shader_parameter("reflection_strength")).is_equal(0.0)
 	assert_object(material.get_shader_parameter("flow_map")).is_not_null()
 
 

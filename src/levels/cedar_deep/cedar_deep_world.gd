@@ -59,6 +59,7 @@ const RIVER_LOOK := {
 	"mirror": 0.25,
 	"clearness": 0.45,
 	"threads": 1.0,
+	"flow": "cedar_run",
 }
 const OBJECTS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_objects.json"
 ## Rope bridge of the kit and the span it is built for (m).
