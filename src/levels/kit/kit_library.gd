@@ -18,6 +18,8 @@ const LANDS := {
 ## Pieces with these first words wear the atlas of their own land.
 const ATLAS_LANDS := {"forest": "cedar_deep", "mountain": "eight_vales"}
 const SOLID_MATERIAL := "M_HP_HouseKit"
+## Pieces that water runs over, with how wet their timber is.
+const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 ## Pieces of this land have living leaves (wind, light through them), by the word after the
@@ -45,6 +47,8 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 		found = mesh(piece, level - 1, folder)
 	KitCloth.dress(found)
 	_add_grain(found, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
+	if found != null and SOAKED.has(piece):
+		_soak(found, SOAKED[piece])
 	if found != null and level == 0:
 		_add_outline(found)
 	if found != null and piece.begins_with(LEAF_LAND):
@@ -124,6 +128,13 @@ static func _add_grain(target: Mesh, land: String) -> void:
 		var plain := target.surface_get_material(i) as BaseMaterial3D
 		if plain != null and plain.resource_name == SOLID_MATERIAL:
 			target.surface_set_material(i, KitSurface.from(plain, land))
+
+
+static func _soak(target: Mesh, amount: float) -> void:
+	for i in target.get_surface_count():
+		var plain := target.surface_get_material(i) as ShaderMaterial
+		if plain != null and plain.resource_name == SOLID_MATERIAL:
+			target.surface_set_material(i, KitSurface.soaked(plain, amount))
 
 
 static func _add_outline(target: Mesh) -> void:
