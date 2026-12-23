@@ -194,7 +194,8 @@ func _process(_delta: float) -> void:
 	if _player == null or _cameras.is_empty():
 		return
 	var at := _player.global_position
-	at.y = 0.0
+	# Half the height of a jump: it still reads as rising and the head stays in frame.
+	at.y *= 0.5
 	for i in VIEWS.size():
 		var aim: Vector3 = at + Vector3(0.0, VIEWS[i][2], 0.0)
 		_cameras[i].look_at_from_position(aim + VIEWS[i][1], aim)
