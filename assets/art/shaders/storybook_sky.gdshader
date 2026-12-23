@@ -72,8 +72,13 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	// Where a tower stands and how high it climbs.
 	float tower = textureLod(cloud_noise, round_about * 0.27 + drift, 0.0).r;
 	// Broad domes, never a thin column: the square root fattens the flanks of each heap.
-	float top = sqrt(smoothstep(0.42, 0.74, tower)) * smoothstep(0.42, 0.56, tower) * 0.26 * cumulus;
-	if (top < 0.02 || dir.y > top + 0.09) {
+	// A low bank, and here and there a head that towers over it as in the concepts.
+	float bank = sqrt(smoothstep(0.42, 0.7, tower)) * smoothstep(0.42, 0.56, tower) * 0.22;
+	float head = sqrt(smoothstep(0.46, 0.72, textureLod(cloud_noise, round_about * 0.2 + drift + 0.4, 0.0).r));
+	// A head only rises out of a bank, or it stands alone as a column.
+	float top = bank * (1.0 + head * 0.9) * cumulus;
+	// Below a few degrees a heap would be a stray puff, cut out and pasted on.
+	if (top < 0.07 || dir.y > top + 0.12) {
 		return vec4(0.0);
 	}
 	// Round billows, two sizes, as wide as they are tall. The whole turns of the tile around
@@ -82,10 +87,10 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	vec2 puff_uv = vec2(turn * 9.0, dir.y * 1.43);
 	float big = textureLod(cloud_noise, puff_uv, 0.0).r - 0.5;
 	float small = textureLod(cloud_noise, puff_uv * 3.0 + vec2(0.31, 0.77), 0.0).r - 0.5;
-	float edge = top + big * 0.15 + small * 0.07;
+	float edge = top + big * (0.15 + head * 0.08) + small * 0.07;
 	// The crown is crisp where it is lit and frays on the far side, like a brush running dry.
-	float fray = 0.008 + 0.035 * smoothstep(-0.05, 0.2, -small - big * 0.5);
-	float body = smoothstep(fray, -fray, dir.y - edge) * smoothstep(0.02, 0.11, top) * 0.94;
+	float fray = 0.022 + 0.05 * smoothstep(-0.05, 0.2, -small - big * 0.5);
+	float body = smoothstep(fray, -fray, dir.y - edge) * smoothstep(0.07, 0.17, top) * 0.9;
 	// Lit crowns over cool bellies; the billows inside catch the light on their upper side.
 	float above = textureLod(cloud_noise, puff_uv + vec2(0.02, 0.05), 0.0).r - 0.5;
 	float height = clamp(dir.y / max(edge, 0.02), 0.0, 1.0);
@@ -93,6 +98,9 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	float lit = clamp(height * 0.9 + (big - above) * 2.6 + small * 0.5 + facing * 0.12, 0.0, 1.0);
 	lit = smoothstep(0.15, 0.85, lit);
 	vec3 colour = mix(mix(cloud_shade_color, sky_horizon_color, 0.25), cloud_light_color, lit);
+	// The rim takes the colour of the air behind it: a painted edge, not a paper cut.
+	colour = mix(colour, mix(sky_horizon_color, sky_top_color, dir.y),
+			smoothstep(edge - 0.05, edge, dir.y) * 0.45);
 	// The foot dissolves in the haze of the horizon.
 	colour = mix(sky_horizon_color, colour, smoothstep(0.0, 0.07, dir.y));
 	return vec4(colour, body);
