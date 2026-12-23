@@ -78,7 +78,7 @@ def water(h):
     level = min(_height(h, x, z - 1.0), STEP_BED) + 0.24
     drop = level - (_height(h, x, z + 2.0) + 0.22)
     return dict(flume=[round(mx + 12.45, 2), FLOOR, round(mz + 2.0, 2)],
-                cascade=[round(x, 2), round(level, 2), round(z, 2), 16.7, 3.4, round(drop, 2)])
+                cascade=[round(x, 2), round(level, 2), round(z, 2), 16.7, 2.7, round(drop, 2)])
 
 
 # modello di masso della gola, scostamento dal filo del torrente (x), z, affondamento, giro, misura

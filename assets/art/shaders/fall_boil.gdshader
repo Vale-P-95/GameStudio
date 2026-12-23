@@ -12,9 +12,14 @@ void fragment() {
 	float away = length(at) / (metres * 0.5);
 	vec2 way = at / max(length(at), 0.01);
 	float turn = texture(flow_noise, at * 0.07 + 0.4).r;
-	vec2 drift = at - way * TIME * 0.5;
-	float cells = texture(flow_noise, drift * 0.16 + turn * 0.2).r;
-	float small = texture(flow_noise, drift * 0.47 - turn * 0.3).r;
+	// Two drifts half a cycle apart, so the rings never stretch into spokes as TIME grows.
+	float first = fract(TIME * 0.125);
+	float second = fract(first + 0.5);
+	float blend = abs(first * 2.0 - 1.0);
+	vec2 one = at - way * first * 4.0;
+	vec2 two = at - way * second * 4.0 + vec2(3.7, 1.9);
+	float cells = mix(texture(flow_noise, one * 0.16 + turn * 0.2).r, texture(flow_noise, two * 0.16 + turn * 0.2).r, blend);
+	float small = mix(texture(flow_noise, one * 0.47 - turn * 0.3).r, texture(flow_noise, two * 0.47 - turn * 0.3).r, blend);
 	float net = 1.0 - smoothstep(0.0, 0.07, abs(cells * 0.6 + small * 0.4 - 0.5));
 	float full = smoothstep(0.75, 0.10, away + (cells - 0.5) * 0.7);
 	ALBEDO = foam_color;
