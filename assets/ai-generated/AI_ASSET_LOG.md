@@ -659,3 +659,48 @@ PERFORMANCE, left to right: 0.0-1.6 s: UPRIGHT sprint from the far left, long fa
 
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
+
+### Terza ripresa di salto e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 10 crediti in due, approvati da Valerio.
+
+**Salto con raccolta e braccia contrapposte** (job `56003167-a74d-48ce-ae95-b2fd5146e79c`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete clearing an invisible knee-high obstacle with a RUNNING PRECISION JUMP, filmed like a biomechanics study. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. No coat, no bag, no gloves, no props. Bare open relaxed hands, never fists.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 45 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right, four clearly readable key poses:
+1) RUN-UP (0.0-1.4 s): three running strides with normal sprinting arms, always OPPOSITE: when the left leg is forward the right arm is forward and the left arm is behind.
+2) LOAD AND PUSH (1.4-1.8 s): sinks on the left leg, knee and hip clearly bent, then drives up from the left foot; the RIGHT KNEE drives forward-up while the LEFT ARM punches forward-up to eye level and the RIGHT ARM swings back behind the hip. The two arms are NEVER parallel and never move together.
+3) APEX TUCK (1.8-2.2 s): compact tuck, BOTH knees pulled up under the chest together, feet close together under the hips, NO split legs, elbows bent and out to the sides for balance, one hand higher than the other.
+4) LANDING (2.2-3.0 s): legs extend down side by side, lands on the balls of both feet, sinks into a soft half squat with hands just in front of the knees, then immediately rises and steps out into a run to the right (3.0-5.0 s).
+
+PHYSICS: normal Earth gravity, airborne about 0.7 seconds, no floating, real weight and momentum, correct joints, five fingers per hand, no rubber limbs, no foot sliding.
+```
+
+**Frenata su una gamba** (job `08430b9c-8dfe-4896-9331-94f2c4cc6594`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult athlete performing a SPRINT followed by an abrupt ONE-LEG BRAKING STOP, the way a tennis or football player stops to change direction. This is not a jump and not a squat. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. Nothing loose, no props. Bare open relaxed hands.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 40 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right:
+1) 0.0-1.5 s: upright sprint, long strides, arms opposite to legs.
+2) 1.5-2.0 s: PLANT: the right leg reaches FAR FORWARD almost straight and its heel digs into the floor in front of the body; the torso leans clearly BACKWARD behind that foot; the hips stay high, never below knee height; the left leg stays behind, bent, toe touching the floor; arms are ASYMMETRIC: left arm forward, right arm out and back.
+3) 2.0-2.5 s: the front foot slides a few centimetres, the front knee bends moderately and takes the weight, the torso comes forward to vertical over it.
+4) 2.5-5.0 s: recovers to a tall upright standing position, left foot stepping up beside the right, arms relaxing down, then stands still and upright, legs almost straight.
+
+FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both arms held straight forward.
+
+PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
+```

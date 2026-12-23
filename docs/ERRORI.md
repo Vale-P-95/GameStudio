@@ -91,6 +91,9 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 | E-74 | 23/12 | Scatti e pop-in | Prove di alleggerimento senza guadagno o con perdita: occlusion culling in Eight Vales, shader del terreno del borgo (PR 583), ombre a metà distanza, celle di piante da 20 m | Il collo di bottiglia era altrove (terreno ombreggiato per pixel, GPU) o la resa cambiava | Tempo speso senza risultato | Non unite; prima di ottimizzare si misura quanto pesa ogni parte (tools/godot/village_probe) | Si ottimizza solo ciò che la sonda indica, a parità di immagine | Chiuso |
 | E-75 | 23/12 | Scatti e pop-in | Misure sul PC da ripetere o poco affidabili: copia di prova che non importava due terre, viste finite nelle chiome o sott'acqua; tra due giri uguali i ms oscillano di circa 0,8 | Copia di prova incompleta, viste non controllate, un solo giro | Numeri provvisori | Controllare l'importazione e lo scatto di ogni vista; differenze sotto 0,8 ms si confermano con un secondo giro | docs/tech/misure-prestazioni.md | Chiuso |
 | E-76 | 23/12 | Scatti e pop-in | Borgo alto delle Pianure sopra 16,7 ms (17,2-17,8; piazza alta 16-17) | Terreno, istanze e ombre del sole; era già oltre prima della salita nuova | Sotto i 60 fps in un punto | In corso nel lavoro dei materiali (terreno: un solo angolo di campionamento vale circa 3 ms, resa da verificare) | nessuna ancora | Aperto |
+| E-77 | 23/12 | Movimenti da video | Mani chiuse a pugno nelle clip rifatte | La posa delle dita veniva copiata dalla clip `Idle`, che ha le falangi a 77°: è un pugno | Salto e capriola con mani da sonnambulo | Posa rilassata fissa in `tools/mocap/retarget.py` (indice 12/22/10, medio 18/28/14, anulare 24/34/18, mignolo 30/38/20, pollice 0/15/12). La clip `Idle` del gioco ha ancora il pugno | Non si copia una posa da una clip senza misurarla | Da verificare |
+| E-78 | 23/12 | Movimenti da video | Due giri di video per salto e frenata con pose sbagliate (braccia parallele, spaccata, squat) | Il prompt descriveva l'azione, non le pose chiave né ciò che non deve succedere; il controllo era solo "figura intera e camera ferma" | 20 crediti per riprese poi rifatte | Prompt con le pose chiave numerate, arti nominati (quale gamba, quale braccio) e una riga di divieti; prima di calcolare il movimento si guarda la tavola dei fotogrammi contro i criteri del banco | Si controllano le pose del video prima di usarlo | Da verificare |
+| E-79 | 23/12 | Movimenti da video | Gomito piegato di lato (fino a 47°) e avambraccio con scatti nella capriola compressa | La stima da una sola camera non sa che il gomito è una cerniera; comprimendo il tempo due pose lontane diventano vicine | Braccio innaturale | Limite a cerniera di 20° e limite di 35° per fotogramma in `retarget.py`, poi riaggancio delle ossa al genitore | Ogni movimento stimato passa da `wren_motion_check.py` | Chiuso |
 
 ## Lezioni per progetti futuri
 
@@ -130,3 +133,13 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 - La mesh ha due gruppi di pesi (`JOINTS_0` e `JOINTS_1`): vanno deformati insieme.
 - Prima di toccare le ossa si confronta il vestito con il concept: un cappotto troppo lungo e un bracciale troppo grosso falsano le proporzioni più delle ossa.
 - Prima di filmare si legge in `player_animator.gd` quali clip usa il gioco.
+
+**Movimento ricavato da video (GEM-X, `tools/mocap/`), correzioni del 23/12:**
+
+- Attore in abiti aderenti su fondo liscio: il cappotto lungo nasconde le articolazioni.
+- La posa del video si copia: se il video ha le braccia parallele, la clip le ha parallele. Si giudica il video prima della clip.
+- Camminata e corsa "sul posto" danno un passo troppo corto per il gioco (0,8 e 1,6 m/s contro 1,6 e 3,9).
+- Il salto generato dura più di quello del gioco: si prendono le pose (carico, spinta, raccolta, atterraggio), il tempo lo dà il gioco.
+- Nelle andature il polso resta entro 6° dall'avambraccio (E-69, per queste clip). Tallone e pianta nella camminata non sono ancora corretti.
+- Ritmo diverso per carico, azione e uscita con `KNOTS`, invece di comprimere tutto allo stesso modo.
+
