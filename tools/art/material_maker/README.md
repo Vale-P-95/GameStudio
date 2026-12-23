@@ -170,3 +170,14 @@ Thick moss roofs can use `cedar_moss` as their detail or surface.
 `gorge_materials.py <out_dir> terrain` writes `terrain_bank` and `terrain_wetmud` at 4096 px
 (about 7 m, PNG, height and roughness in alpha) for Terrain3D, where all layers of a land need
 the same size.
+
+## Streets and village walls seen up close (23 December)
+
+`street_materials.py <out_dir>` writes the Terrain3D layers `hp_paving`, `cobble`, `dirt` and
+`gravel` (4096 px, tileable): cream flagstones with mossy joints, rounded granite setts, packed
+earth with pebbles and straw, loose gravel. Copy the pairs over `assets/art/environments/terrain/`.
+`cobble` no longer paints cart ruts: the terrain shader draws them from the road map.
+
+`village_surfaces.py <dir>` finishes the village atlas used by Hollow Plains and Scrivenhold
+(wood, stone, plaster zones; same layout). It rewrites the files in place, so run it once, after
+`village_kit/atlas.py`, `relief.py` and `light.py`.
