@@ -141,7 +141,8 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 	body.collision_layer = StillmereWorld.LAYER_WORLD
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
 	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
-	var scale := size_of(entry)
+	body.rotation_degrees += PropVariety.turn_at(piece, body.position)
+	var scale := size_of(entry) * PropVariety.size_at(piece, body.position)
 	var parts: Array = []
 	for level in LOD_RANGES.size():
 		var suffix := "" if level == 0 else "_LOD%d" % level
@@ -190,6 +191,7 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			body.add_child(shape)
 		solid.free()
 	KitExtras.add(body, piece, scale)
+	PropVariety.weather(body, piece, body.position)
 	return body
 
 

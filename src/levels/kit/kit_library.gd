@@ -15,6 +15,8 @@ const LANDS := {
 	"floe": "floe/",
 	"hold": "scrivenhold/"
 }
+## Pieces with these first words wear the atlas of their own land.
+const ATLAS_LANDS := {"forest": "cedar_deep", "mountain": "eight_vales"}
 const SOLID_MATERIAL := "M_HP_HouseKit"
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
@@ -42,7 +44,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	if found == null and level > 0:
 		found = mesh(piece, level - 1, folder)
 	KitCloth.dress(found)
-	_add_grain(found)
+	_add_grain(found, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
 	if found != null and level == 0:
 		_add_outline(found)
 	if found != null and piece.begins_with(LEAF_LAND):
@@ -117,11 +119,11 @@ static func dressed(source: Mesh) -> Mesh:
 
 
 ## The solid surface gets the grain of its matter up close and the stone colour of the land.
-static func _add_grain(target: Mesh) -> void:
+static func _add_grain(target: Mesh, land: String) -> void:
 	for i in target.get_surface_count() if target != null else 0:
 		var plain := target.surface_get_material(i) as BaseMaterial3D
 		if plain != null and plain.resource_name == SOLID_MATERIAL:
-			target.surface_set_material(i, KitSurface.from(plain))
+			target.surface_set_material(i, KitSurface.from(plain, land))
 
 
 static func _add_outline(target: Mesh) -> void:

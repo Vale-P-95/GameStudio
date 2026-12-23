@@ -185,3 +185,11 @@ earth with pebbles and straw, loose gravel. Copy the pairs over `assets/art/envi
 `house_stone_relief.py <dir>` rebuilds the relief of the sixteen stone squares of the house atlas
 (dry walls, field rocks, boundary stones of Hollow Plains). The old normal was steep noise that
 read as leopard or zebra skin. Run it once, after `hollow_plains_house_atlas.py`.
+
+## Land variants of the village atlas (23 December)
+
+`land_atlas.py <village atlas dir> <out_dir> <eight_vales|cedar_deep>` writes
+`assets/art/3d/environments/<land>/<land>_kit/<land>_kit_{albedo,relief}.png`, same layout as the
+village atlas. `KitLibrary.ATLAS_LANDS` gives them to the `mountain_*` and `forest_*` pieces, so no
+model or UV changes. `kit_surface.gdshader` also starts each building from a different stone square
+of its row.
