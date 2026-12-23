@@ -567,7 +567,8 @@ func _fly_about(
 		animal.state = &"idle"
 		var turn := animal.phase * 7.0 + time * 1.7
 		var reach := 1.0 + fposmod(animal.phase * 3.0 + time, 2.0)
-		var height := 0.35 + fposmod(animal.phase + time * 0.6, 0.8)
+		# Over the tall grass, or they are never seen.
+		var height := 0.9 + fposmod(animal.phase + time * 0.6, 0.8)
 		animal.goal = animal.home + Vector3(cos(turn) * reach, height, sin(turn) * reach)
 		# A dragonfly hangs still and darts; a butterfly never stops.
 		animal.timer = 0.7 + fposmod(animal.phase * 5.0 + time, 1.8)

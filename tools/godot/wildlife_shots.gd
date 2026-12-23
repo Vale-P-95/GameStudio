@@ -1,7 +1,7 @@
 ## Films the small animals of a land from close: the camera walks up to a group, which answers
 ## to it as it would to Wren. One frame per step, saved as JPEG.
 ##   xvfb-run godot --path . --fixed-fps 12 --resolution 960x540 \
-##     -s res://tools/godot/wildlife_shots.gd -- <land> <out_dir> <kind:seconds[:hour]>...
+##     -s res://tools/godot/wildlife_shots.gd -- <land> <out_dir> <kind[#n]:seconds[:hour]>...
 ## With seconds 0 a single still of the group is taken, to check framing and look.
 extends SceneTree
 
@@ -41,10 +41,15 @@ func _process(_delta: float) -> bool:
 	var parts := _args[_shot].split(":")
 	var seconds := float(parts[1])
 	var group: Object = null
+	var wanted := parts[0].get_slice("#", 0)
+	var skip := int(parts[0].get_slice("#", 1)) if "#" in parts[0] else 0
 	for candidate: Object in life.get("groups"):
-		if candidate.kind == parts[0]:
+		if candidate.kind != wanted:
+			continue
+		if skip == 0:
 			group = candidate
 			break
+		skip -= 1
 	# With a window the game may pause itself (focus, menus): the film goes on.
 	paused = false
 	for layer in root.find_children("*", "CanvasLayer", true, false):
@@ -62,7 +67,7 @@ func _process(_delta: float) -> bool:
 	var reach := near
 	if seconds > 0.0:
 		reach = lerpf(near + 2.0, flee * 0.55 + 0.6, smoothstep(0.35, 0.85, done))
-	var height := float(HEIGHTS.get(parts[0], 1.2))
+	var height := float(HEIGHTS.get(wanted, 1.2))
 	if _side == Vector3.ZERO and _frame >= 4:
 		_side = _clear_side(middle, near, height)
 	var side := _side if _side != Vector3.ZERO else Vector3(0.55, 0.0, 0.83)
