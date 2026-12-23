@@ -618,3 +618,38 @@ PERFORMANCE (second by second): 0.0-0.3 s: the athlete is already visible at the
 
 PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
 ```
+
+### Nuove riprese di salto e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 5 crediti l'una.
+
+**Salto in corsa, spinta leggibile e braccia alte** (job `b30782d6-f1fe-45bc-85b0-9e258996d8c1`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing one RUNNING LONG JUMP from one foot, with a very readable take-off. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. No coat, no scarf, no bag, no gloves, no props. BOTH HANDS BARE AND OPEN for the whole clip, fingers long and relaxed and slightly apart, never a fist, never holding anything.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 45 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right: 0.0-1.2 s: starts ON THE GROUND at the far left and runs three fast strides, arms pumping in clear OPPOSITION to the legs (right arm forward with left leg, left arm forward with right leg), elbows bent 90 degrees, one hand in front at chest height while the other is behind the hip. 1.2-1.5 s: ANTICIPATION: a longer, lower penultimate stride, hips sink, both arms sweep down and back behind the hips. 1.5-1.7 s: TAKE-OFF: left foot flat on the floor, heel then ball then toes, knee and hip compressed, then an explosive push that fully extends ankle, knee and hip; the toes are the last to leave the floor; the right knee drives up to hip height. 1.7-2.1 s: the arms swing forward and then UP, one hand above head height and the other at shoulder height, clearly separated from each other, chest open. 2.1-2.6 s: quick natural fall with normal gravity, legs reaching forward, arms circling down. 2.6-3.0 s: two-foot landing into a deep crouch, hands forward for balance. 3.0-5.0 s: drives out of the crouch into running strides to the right.
+
+PHYSICS: normal Earth gravity, airborne for less than one second, no floating or hovering, real weight, correct joints, exactly five fingers per hand, no rubber limbs, no foot sliding.
+```
+
+**Scatto e arresto** (job `08e0a456-6575-48d0-919e-a31a652b8cde`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult sprinter performing a SPRINT AND HARD STOP, like a football player braking sharply. NOT A JUMP: the athlete never leaps, never hops, never crouches on all fours; after the braking starts at least one sole stays on the floor at every instant. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. Nothing loose, no props. Bare open hands with relaxed fingers.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 40 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right: 0.0-1.6 s: UPRIGHT sprint from the far left, long fast strides, arms pumping opposite to the legs, reaching top speed at the middle of the frame. 1.6-2.0 s: BRAKING: the right leg shoots far forward and plants heel first with the knee bending, the whole torso leans clearly BACKWARD, hips low and behind the front foot, arms swing forward and out for balance. 2.0-2.4 s: the front sole skids a few centimetres, the left foot comes down beside and behind it as a second braking step. 2.4-3.0 s: the chest rocks forward over the feet and settles. 3.0-5.0 s: stands upright, breathing, still.
+
+PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
+```
