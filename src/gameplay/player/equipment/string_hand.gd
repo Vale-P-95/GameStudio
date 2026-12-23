@@ -31,9 +31,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var hand: Vector3 = grip.call()
 	var near := shoulder.distance_to(elbow)
 	var far := elbow.distance_to(hand)
-	var reach := clampf(
-		shoulder.distance_to(target), absf(near - far) + 0.001, near + far - 0.001
-	)
+	var reach := clampf(shoulder.distance_to(target), absf(near - far) + 0.001, near + far - 0.001)
 	var aim := shoulder.direction_to(target)
 	# The elbow stays on the side the clip put it.
 	var side := (elbow - shoulder) - aim * aim.dot(elbow - shoulder)

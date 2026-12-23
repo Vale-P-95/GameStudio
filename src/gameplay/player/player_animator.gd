@@ -286,9 +286,7 @@ func _add_string_hand() -> void:
 	_string_hand.influence = 0.0
 	_string_hand.active = false
 	var skeleton := skeletons[0] as Skeleton3D
-	skeleton.modifier_callback_mode_process = (
-		Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS
-	)
+	skeleton.modifier_callback_mode_process = (Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS)
 	skeleton.add_child(_string_hand)
 
 
