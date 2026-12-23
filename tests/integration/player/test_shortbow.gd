@@ -46,6 +46,19 @@ func test_a_full_draw_hits_about_twice_as_hard_and_flies_faster() -> void:
 	assert_int(_quiver_arrows()).is_equal(7)
 
 
+func test_wren_draws_the_string_with_the_right_hand() -> void:
+	await _aim(100)
+	var animator: PlayerAnimator = _player.find_children("*", "PlayerAnimator", true, false)[0]
+	assert_str(animator.current).is_equal("archer_aim")
+	var rig: Skeleton3D = _player.find_children("*", "Skeleton3D", true, false)[0]
+	var hand := rig.global_transform * rig.get_bone_global_pose(rig.find_bone("DEF-hand.R")).origin
+	var nocked: Node3D = _bow().get("_arrow")
+	assert_float(hand.distance_to(nocked.global_position)).is_less(0.16)
+	_player.input.sling_held = false
+	await PhysicsTicks.run(self, 6)
+	assert_str(animator.current).is_equal("archer_release")
+
+
 func test_the_attack_buttons_shoot_too() -> void:
 	_player.input.attack_light_pressed = true
 	await PhysicsTicks.run(self, 25)
