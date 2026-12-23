@@ -8,6 +8,7 @@ extends StillmereWorld
 const DATA_DIR := "res://src/levels/eight_vales/data/"
 const PEOPLE_PATH := DATA_DIR + "eight_vales_people.json"
 const OBJECTS_PATH := DATA_DIR + "eight_vales_objects.json"
+const FAR_PATH := DATA_DIR + "eight_vales_far.json"
 const ROOMS_PATH := DATA_DIR + "eight_vales_rooms.json"
 const LEDGES_PATH := DATA_DIR + "eight_vales_ledges.json"
 const ASSET_DIR := "res://assets/art/3d/environments/eight_vales/"
@@ -168,6 +169,7 @@ func _build_level_content() -> void:
 	horizon.name = "HighHorizon"
 	horizon.setup(ASSET_DIR + "vale_mountains/", CLOUD_LEVEL)
 	add_child(horizon)
+	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL)
 	_build_decks()
 	_build_streams()
 	_build_pool()
@@ -175,6 +177,10 @@ func _build_level_content() -> void:
 	banks.name = "RiceBanks"
 	banks.setup(layout.data["lines"]["rice_lips"], height_at)
 	add_child(banks)
+	var props := ValeProps.new()
+	props.name = "ValeProps"
+	add_child(props)
+	props.setup({}, height_at)
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_add_sounds()
 

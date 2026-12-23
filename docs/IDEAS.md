@@ -330,7 +330,7 @@ Richiesta di Valerio. Sedici idee numerate (creature, personaggi, ambienti, ogge
 
 | ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
 | --- | --- | --- | --- | --- | --- | --- |
-| I-162 | Spiriti e piccoli popoli nuovi accanto a fate e leprecauno | Folklore europeo e giapponese (vedi fonti) | La regola della sola magia d'inchiostro resta, se Valerio conferma: oggetti come doni concreti, luoghi curati dalle creature | Bestiario, Narrativa, Level design, Meccaniche | Alta | proposta |
+| I-162 | Spiriti e piccoli popoli nuovi accanto a fate e leprecauno | Folklore europeo e giapponese (vedi fonti) | La regola della sola magia d'inchiostro resta, se Valerio conferma: oggetti come doni concreti, luoghi curati dalle creature | Bestiario, Narrativa, Level design, Meccaniche | Alta | accettata in parte (Valerio, 23/12/2026): in produzione 209, 210, 212, 213, 214, 216; scartate 208, 211, 215, 217 |
 
 ## Schede per gioco di riferimento
 
