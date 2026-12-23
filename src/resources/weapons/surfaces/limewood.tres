@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_wood_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_wood_normal.webp" id="3"]
+
+[resource]
+resource_name = "limewood"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.8627, 0.7647, 0.5804, 1)
+shader_parameter/contrast = 1.25
+shader_parameter/dark_colour = Color(0.6902, 0.5608, 0.3608, 1)
+shader_parameter/grime = 0.75
+shader_parameter/grime_colour = Color(0.4784, 0.3608, 0.2039, 1)
+shader_parameter/light_colour = Color(0.9333, 0.8627, 0.7137, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 1.2
+shader_parameter/roughness = 0.62
+shader_parameter/tiles = Vector2(3.0, 1.1)
+shader_parameter/wear = 0.45
+shader_parameter/worn_colour = Color(0.9490, 0.8941, 0.7686, 1)
+shader_parameter/worn_roughness = 0.42

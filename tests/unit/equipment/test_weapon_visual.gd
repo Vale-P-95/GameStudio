@@ -153,3 +153,28 @@ func _relative(root: Node3D, node: Node3D) -> Transform3D:
 		xf = (current as Node3D).transform * xf
 		current = current.get_parent()
 	return xf
+
+
+func test_whole_weapon_models_wear_the_scratched_metal() -> void:
+	var model := WeaponVisual.build(load(PUNT_POLE))
+	var dressed := 0
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var piece := node as MeshInstance3D
+		for i in piece.mesh.get_surface_count():
+			var material := piece.get_active_material(i) as ShaderMaterial
+			if material != null and material.shader == WeaponVisual.HERO_SHADER:
+				dressed += 1
+	assert_int(dressed).is_greater(0)
+	model.free()
+
+
+func test_a_graft_lashing_fits_the_haft() -> void:
+	var weapon := _modular_pole()
+	var grafts: Array[Graft] = [load("res://src/resources/weapons/grafts/graft_ox_horn.tres")]
+	weapon.grafts = grafts
+	var model := WeaponVisual.build(weapon)
+	var socket := model.get_node("Haft").find_child("GraftSocket1") as Node3D
+	var tie := model.get_node("Graft1").find_child("Tie") as Node3D
+	var haft_radius := Vector2(socket.position.x, socket.position.y).length()
+	assert_float(tie.scale.x * WeaponVisual.GRAFT_TIE_RADIUS).is_equal_approx(haft_radius, 0.0005)
+	model.free()

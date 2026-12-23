@@ -101,7 +101,7 @@ L'arco è stato chiesto e il suo aspetto approvato da Valerio il 22/12/2026; ruo
 | Colpi | sassi infiniti | 8 | 4 |
 | Posto | sempre con sé | uno dei due posti delle armi principali | come l'altra |
 
-Le frecce che colpiscono una creatura si perdono, le altre restano dove si piantano per 90 secondi e si riprendono passandoci accanto. L'arco si trova a Cedar Deep, nel rifugio dei cacciatori (Hunter's Hollow): il punto esatto resta da mettere nel livello. L'identificativo è `shortbow`, perché `bow` nel codice è l'inchino. La famiglia non è ancora in `data/armi-oggetti.json`.
+Le frecce che colpiscono una creatura si perdono, le altre restano dove si piantano per 90 secondi e si riprendono passandoci accanto. L'arco si trova a Cedar Deep, nel rifugio dei cacciatori (Hunter's Hollow): il punto esatto resta da mettere nel livello. Dal 23/12/2026, su richiesta di Valerio, Wren parte con pertica e arco (`player_stats.tres`), così l'arco si prova subito; il roncone resta tra le armi montabili. L'identificativo è `shortbow`, perché `bow` nel codice è l'inchino. La famiglia non è ancora in `data/armi-oggetti.json`.
 
 ## 5. Catalogo dei pezzi
 

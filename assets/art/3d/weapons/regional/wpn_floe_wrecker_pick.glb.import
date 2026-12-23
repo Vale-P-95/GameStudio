@@ -1,0 +1,118 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bko17xmwk6318"
+path="res://.godot/imported/wpn_floe_wrecker_pick.glb-68ccbe92ef38a65f7e5616108ec272f6.scn"
+
+[deps]
+
+source_file="res://assets/art/3d/weapons/regional/wpn_floe_wrecker_pick.glb"
+dest_files=["res://.godot/imported/wpn_floe_wrecker_pick.glb-68ccbe92ef38a65f7e5616108ec272f6.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"M_palewood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/palewood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/palewood.tres"
+},
+"M_tealrag": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/tealrag.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/tealrag.tres"
+},
+"M_leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+},
+"M_hidecord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/hidecord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/hidecord.tres"
+},
+"M_palerope": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/palerope.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/palerope.tres"
+},
+"M_sailteal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/sailteal.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/sailteal.tres"
+},
+"M_coralcloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/coralcloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/coralcloth.tres"
+},
+"M_hemp": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
+},
+"M_castiron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
+},
+"M_shell": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/shell.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/shell.tres"
+},
+"M_coral": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/coral.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/coral.tres"
+},
+"M_barnacle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/barnacle.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/barnacle.tres"
+},
+"M_oldbone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/oldbone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/oldbone.tres"
+},
+"M_floesteel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/floesteel.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/floesteel.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1
