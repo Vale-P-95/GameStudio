@@ -31,3 +31,13 @@ static func play(from: Node, sound: String) -> void:
 ## The confirm sound each time `button` is pressed.
 static func click(button: BaseButton) -> void:
 	button.pressed.connect(UiSounds.play.bind(button, "ui_confirm"))
+	button.focus_entered.connect(UiSounds._moved_to.bind(button))
+
+
+## The tick of moving through the entries with keys or stick: not heard when a
+## screen opens with its first button already chosen.
+static func _moved_to(button: BaseButton) -> void:
+	for action: StringName in [&"ui_up", &"ui_down", &"ui_left", &"ui_right"]:
+		if Input.is_action_just_pressed(action):
+			UiSounds.play(button, "ui_scroll")
+			return

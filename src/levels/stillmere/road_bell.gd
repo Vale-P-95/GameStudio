@@ -5,7 +5,7 @@ class_name RoadBell
 extends Node3D
 
 const MODEL := "res://assets/art/3d/environments/stillmere/road_bell/road_bell.glb"
-const RING := "res://audio/sfx/sfx_bell_road_01.wav"
+const RING := "res://audio/sfx/sfx_bell_hit_01.wav"
 ## Middle of the bell under its hook, and its size for the collision, metres.
 const BELL_CENTRE := Vector3(0.0, -0.33, 0.0)
 const BELL_RADIUS := 0.25

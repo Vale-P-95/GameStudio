@@ -68,7 +68,7 @@ func open_skills() -> SkillPanel:
 func make(id: StringName) -> bool:
 	var made := _stores.craft_consumable(_catalog.get_consumable(id))
 	_refresh()
-	UiSounds.play(self, "ui_confirm" if made else "ui_error")
+	UiSounds.play(self, "ui_item" if made else "ui_error")
 	return made
 
 

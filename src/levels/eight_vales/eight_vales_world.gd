@@ -19,7 +19,7 @@ const PAINTED_PATHS := {"road": [1.5, 1.8], "trail": [0.7, 1.1], "street": [1.3,
 const GROUND_UV_SCALE := 0.16
 const GROUND_NORMAL_DEPTH := 0.9
 const STONE_UV_SCALE := 0.5
-const WIND_BED := "res://audio/ambience/amb_plains_day_01.ogg"
+const WIND_BED := "res://audio/ambience/amb_eight_vales_01.ogg"
 const FALL_BED := "res://audio/ambience/amb_cedar_gorge_01.ogg"
 const BROOK_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
 ## One point of the brook out of this many has its sound.

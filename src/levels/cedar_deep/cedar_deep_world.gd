@@ -100,7 +100,11 @@ const HOOK_BITE := 0.3
 ## hid his face. This brings back the brown of the concept.
 const SASABONSAM_COAT := Color(2.1, 1.95, 1.8)
 const AUDIO_DIR := "res://audio/"
-const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
+const FIRE_BEDS := [
+	"ambience/amb_seven_fires_01.ogg",
+	"ambience/amb_seven_fires_02.ogg",
+	"ambience/amb_hearth_01.ogg",
+]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"

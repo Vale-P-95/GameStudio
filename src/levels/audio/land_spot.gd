@@ -15,7 +15,9 @@ var _wait := 0.0
 static func add_fire(parent: Node, at: Vector3, index: int) -> LandSpot:
 	var spot := LandSpot.new()
 	spot.name = "Crackle%d" % index
-	spot.stream = load("res://audio/ambience/amb_seven_fires_%02d.ogg" % (index % 2 + 1))
+	# Two of the seven fires and a house hearth, in turn.
+	var beds: Array[String] = ["seven_fires_01", "seven_fires_02", "hearth_01"]
+	spot.stream = load("res://audio/ambience/amb_%s.ogg" % beds[index % beds.size()])
 	spot.unit_size = 3.0
 	spot.max_distance = 18.0
 	spot.volume_db = -10.0

@@ -12,6 +12,10 @@ signal hit_landed(info: DamageInfo)
 
 ## A creature that beat Wren for the first time ran back to its lair
 ## instead of standing over her (I-92, I-33).
+## A creature was seen for the first time: it has a new page.
+@warning_ignore("unused_signal")
+signal creature_sighted(creature_id: StringName)
+
 @warning_ignore("unused_signal")
 signal creature_fled(creature_id: StringName)
 
