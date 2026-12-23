@@ -15,6 +15,15 @@ const STRIDES: Dictionary[StringName, float] = {
 	&"hodag": 2.2, &"kappa": 0.9, &"humbaba": 3.6, &"tarantasio": 0.0, &"mapinguari": 1.1
 }
 
+## What the blade lands on, heard with its blow. Fur sounds like hide.
+const IMPACT_DIR := "res://audio/sfx/sfx_combat_impact_%s_%%02d.wav"
+const IMPACTS: Dictionary[int, String] = {
+	CreatureData.Surface.FLESH: "flesh",
+	CreatureData.Surface.FUR: "flesh",
+	CreatureData.Surface.SCALES: "scales",
+	CreatureData.Surface.SHELL: "shell",
+	CreatureData.Surface.BARK: "bark",
+}
 const TELL_DIR := "res://audio/sfx/sfx_tell_%s_%s_01.wav"
 var tell: AudioStreamPlayer3D
 var players: Dictionary[StringName, AudioStreamPlayer3D] = {}
@@ -69,6 +78,9 @@ func _listen() -> void:
 			_contacts.min_gap = 0.18
 			add_child(_contacts)
 			_contacts.planted.connect(_on_foot_planted)
+	var impact := Sfx.takes(IMPACT_DIR % IMPACTS[_creature.data.surface])
+	if impact != null:
+		players[&"impact"] = _make_player(impact)
 	Events.hit_landed.connect(_on_hit_landed)
 	for moment: StringName in [&"posture_break", &"yield"]:
 		var takes := Sfx.takes("res://audio/sfx/sfx_combat_" + moment + "_%02d.wav")
@@ -115,8 +127,12 @@ func _on_attack_started(attack: AttackData) -> void:
 
 
 func _on_hit_landed(info: DamageInfo) -> void:
-	if info.target == _creature:
-		play(&"hurt")
+	if info.target != _creature:
+		return
+	play(&"hurt")
+	# Arrows and stones have their own arrival; a stopped blow never reaches the skin.
+	if not (info.ranged or info.blocked or info.parried):
+		play(&"impact")
 
 
 func _on_moment(creature_id: StringName, moment: StringName) -> void:
