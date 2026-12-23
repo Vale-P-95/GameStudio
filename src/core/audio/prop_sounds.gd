@@ -28,6 +28,7 @@ const BY_KIND := {
 	&"knife": ["prop_metal_lift", "prop_metal_set"],
 	&"loaf": ["prop_food", "prop_food"],
 	&"logs": ["pick_wood", "pick_wood"],
+	&"mallet": ["prop_wood_lift", "prop_wood_set"],
 	&"mortar": ["pick_stone", "pick_stone"],
 	&"plate": ["prop_ceramic_lift", "prop_ceramic_set"],
 	&"quill": ["prop_quill", "prop_quill"],

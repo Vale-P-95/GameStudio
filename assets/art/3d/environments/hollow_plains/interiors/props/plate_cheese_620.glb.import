@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://p1kpvanyuiav"
-path="res://.godot/imported/plate_bones_0bb.glb-5214e372395939b3f212fa5c7d306409.scn"
+uid="uid://b13nbxk65xqva"
+path="res://.godot/imported/plate_cheese_620.glb-2c82a5feb4d051a9e10d626f36a6dce5.scn"
 
 [deps]
 
-source_file="res://assets/art/3d/environments/hollow_plains/interiors/props/plate_bones_0bb.glb"
-dest_files=["res://.godot/imported/plate_bones_0bb.glb-5214e372395939b3f212fa5c7d306409.scn"]
+source_file="res://assets/art/3d/environments/hollow_plains/interiors/props/plate_cheese_620.glb"
+dest_files=["res://.godot/imported/plate_cheese_620.glb-2c82a5feb4d051a9e10d626f36a6dce5.scn"]
 
 [params]
 
