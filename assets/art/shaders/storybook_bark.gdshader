@@ -13,6 +13,8 @@ uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, rep
 uniform sampler2D bark_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float normal_depth : hint_range(0.0, 2.0) = 1.0;
 instance uniform vec3 bark_tint : source_color = vec3(1.0);
+// Dead wood: what is left of the red, green and blue of the living bark.
+uniform vec3 weathering = vec3(1.0);
 uniform vec3 moss_color : source_color = vec3(0.46, 0.47, 0.22);
 uniform float moss_amount : hint_range(0.0, 1.0) = 0.45;
 // How far the moss climbs on the foot, as a share of the mossy height, and the size of a tuft (m).
@@ -75,18 +77,31 @@ void fragment() {
 		paint = mix(paint, textureGrad(bark_tex, UV * high, near_x * high, near_y * high).rgb, more);
 		bump = mix(bump, textureGrad(bark_normal, UV * high, near_x * high, near_y * high).rgb, more);
 	}
-	paint *= bark_tint;
+	paint *= bark_tint * weathering;
 	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
 	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
 	vec2 skin = vec2(v_world.x + v_world.z * 0.7, v_world.y * 0.8 + v_world.z * 0.35) / moss_metres;
 	float tufts = tuft_noise(skin) * 0.6 + tuft_noise(skin * 2.9 + 7.0) * 0.4;
-	float climb = 1.0 - smoothstep(-0.35, 0.40, COLOR.b - moss_reach * (0.35 + 1.3 * tufts));
-	float moss = max(smoothstep(0.35, 0.8, v_up.y + (tufts - 0.5) * 0.9) * 0.8, climb);
+	// Near the eye the cushion is made of tips: a ragged edge, dark where it meets the bark.
+	float near = 1.0 - smoothstep(14.0, 30.0, length(VERTEX));
+	float nap = 0.5;
+	if (near > 0.0) {
+		nap = mix(0.5, tuft_noise(skin * 9.0) * 0.55 + tuft_noise(skin * 23.0 + 5.0) * 0.45, near);
+	}
+	float cover = moss_reach * (0.35 + 1.3 * tufts) - COLOR.b + (nap - 0.5) * 0.30;
+	float climb = smoothstep(mix(-0.40, -0.03, near), mix(0.35, 0.11, near), cover);
+	float above = v_up.y + (tufts - 0.5) * 0.9 + (nap - 0.5) * 0.4;
+	float moss = max(smoothstep(mix(0.35, 0.50, near), mix(0.8, 0.64, near), above) * 0.8, climb);
 	float patch_at = tuft_noise(skin * moss_metres / patch_metres + 3.0) * 0.7 + tufts * 0.3;
 	moss *= mix(1.0, smoothstep(0.46, 0.60, patch_at), moss_patches);
 	float lichen = smoothstep(0.62, 0.74, tuft_noise(skin * 0.8 + 31.0) * 0.5 + tuft_noise(skin * 4.0) * 0.5);
 	paint = mix(paint, lichen_color * (0.7 + luma), lichen * lichen_amount);
-	paint = mix(paint, moss_color * (0.5 + luma * 1.2 + tufts * 0.4), moss * moss_amount);
+	float cushion = moss * moss_amount;
+	vec3 green = moss_color * mix(0.5 + luma * 1.2 + tufts * 0.4, 0.34 + luma * 0.6 + tufts * 0.4 + nap * 0.8, near);
+	green *= 1.0 - 0.45 * near * (1.0 - smoothstep(0.35, 0.95, moss));
+	paint = mix(paint, green, cushion);
+	vec2 tips = vec2(nap, tuft_noise(skin * 9.0 + 31.0)) - 0.5;
+	bump = mix(bump, vec3(0.5 + tips * 0.9, 1.0), cushion * near);
 	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
 	float rim = clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
 	// The line keeps about the same width on screen near and far.

@@ -1,6 +1,11 @@
 ## DrawDistance: far things live longer by the radius of their box and dissolve on their own.
 extends GdUnitTestSuite
 
+## Room the renderer keeps for the instance uniforms of a node, and nodes that use them in the
+## richest land, with a margin.
+const VALUES_PER_NODE := 16
+const NODES_OF_A_WOOD := 60000
+
 var _land: Node3D
 var _softener: DrawDistance
 
@@ -96,6 +101,15 @@ func test_short_ranges_and_alpha_fades_are_left_alone() -> void:
 	_softener.soften(card)
 	assert_float(door.visibility_range_end).is_equal(20.0)
 	assert_float(card.visibility_range_end).is_equal(260.0)
+
+
+## Regression (E-49): with room for 16,384 nodes the woods of Cedar Deep ran out of it, and the
+## logs read the colour of something else.
+func test_every_node_of_a_wood_has_room_for_its_own_values() -> void:
+	var room := int(
+		ProjectSettings.get_setting("rendering/limits/global_shader_variables/buffer_size")
+	)
+	assert_int(room / VALUES_PER_NODE).is_greater_equal(NODES_OF_A_WOOD)
 
 
 func _box(end: float) -> MeshInstance3D:

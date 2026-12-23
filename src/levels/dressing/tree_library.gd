@@ -13,8 +13,22 @@ const LEVELS := 3
 const LOD_ENDS: Array[float] = [28.0, 75.0]
 ## Leaf atlases that wear the bark of another species.
 const BARK_OF := {"shrub": "oak"}
+## Looks that use the pictures of another species.
+const PICTURES_OF := {"fallen_cedar": "cedar"}
 ## Moss and lichen of the bark by species, over the values of the shader.
 const BARK_LOOK := {
+	# Dead wood on the ground: the red has washed out to grey brown and moss covers the top.
+	"fallen_cedar":
+	{
+		"weathering": Vector3(0.66, 1.22, 1.34),
+		"normal_depth": 1.4,
+		"moss_patches": 0.35,
+		"moss_color": Color("#4F6330"),
+		"moss_amount": 0.92,
+		"moss_reach": 0.5,
+		"lichen_color": Color("#8B917A"),
+		"lichen_amount": 0.4,
+	},
 	"cedar":
 	{
 		"normal_depth": 1.4,
@@ -111,7 +125,8 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if _materials.has(key):
 		return _materials[key]
 	var paint := ShaderMaterial.new()
-	var texture := "%stextures/tree_%s_%s.png" % [DIR, atlas, part]
+	var pictures: String = PICTURES_OF.get(atlas, atlas)
+	var texture := "%stextures/tree_%s_%s.png" % [DIR, pictures, part]
 	paint.shader = LEAVES_SHADER if part == "leaves" else BARK_SHADER
 	paint.set_shader_parameter("%s_tex" % ("leaves" if part == "leaves" else "bark"), load(texture))
 	if part == "cut":
@@ -120,7 +135,7 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if part == "leaves":
 		_set_look(paint, LEAF_LOOK.get(atlas, {}))
 	if part == "bark":
-		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, atlas]
+		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, pictures]
 		paint.set_shader_parameter("bark_normal", load(normal))
 		_set_look(paint, BARK_LOOK.get(atlas, {}))
 	_materials[key] = paint
