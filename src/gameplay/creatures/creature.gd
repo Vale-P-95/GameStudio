@@ -103,6 +103,9 @@ var _cracked_blend := 0.0
 ## the head. Optional.
 @onready var _snout: CollisionShape3D = get_node_or_null("SnoutShape")
 @onready var _snout_rest: Vector3 = _snout.position if _snout != null else Vector3.ZERO
+## Solid shape of the body. Only the visual turns, so a long box must be turned with it.
+@onready var _body_shape: CollisionShape3D = get_node_or_null("CollisionShape3D")
+@onready var _long_body := _body_shape != null and _body_shape.shape is BoxShape3D
 @onready var _tell_material: Material = _find_tell_material()
 
 
@@ -128,6 +131,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _snout != null:
 		_snout.position = _snout_rest.rotated(Vector3.UP, visual.rotation.y)
+	if _long_body:
+		_body_shape.rotation.y = visual.rotation.y
 	for id in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	_check_clues(delta)
