@@ -14,10 +14,17 @@ const PIECES := 48
 const WRIST_LIMIT := 70.0
 ## Around a hand the haft is inside the fist and the sleeve.
 const HAND_CLEAR := 0.13
-const POSES: Array[String] = ["idle", "walk", "run", "sprint", "guard", "light", "heavy", "reach", "pickup"]
+const POSES: Array[String] = [
+	"idle", "walk", "run", "sprint", "guard", "light", "heavy", "reach", "pickup"
+]
 
 var _weapons: Array = [
-	"punt_pole", "pole_billhook", "marsh_fork", "serpent_blade", "reed_sickle", "hunting_bow",
+	"punt_pole",
+	"pole_billhook",
+	"marsh_fork",
+	"serpent_blade",
+	"reed_sickle",
+	"hunting_bow",
 ]
 var _outfits: Array = ["default", "cedar", "cold", "fever", "narrows", "scriven", "water"]
 var _poses: Array = POSES
@@ -221,7 +228,9 @@ func _axis(model: Node3D) -> PackedVector3Array:
 		var mesh := node as MeshInstance3D
 		if mesh.mesh == null or not mesh.is_visible_in_tree():
 			continue
-		var here := model.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
+		var here := (
+			model.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
+		)
 		box = here if first else box.merge(here)
 		first = false
 	if first:
@@ -242,13 +251,23 @@ func _check(two_hands: bool) -> Dictionary:
 		var bend := _wrist_bend(side)
 		if bend > WRIST_LIMIT:
 			found["wrist_" + side] = bend
-	for holder in [_rig.hand_mount, _rig.slot(_rig.off_hand_bone), _rig.slot(_rig.back_bone), _rig.slot(_rig.hip_bone)]:
+	for holder in [
+		_rig.hand_mount,
+		_rig.slot(_rig.off_hand_bone),
+		_rig.slot(_rig.back_bone),
+		_rig.slot(_rig.hip_bone)
+	]:
 		if holder == null:
 			continue
 		var held: bool = holder == _rig.hand_mount or String(holder.name).contains("hand")
-		var where := "in_hand" if held else ("back" if holder == _rig.slot(_rig.back_bone) else "hip")
+		var where := (
+			"in_hand" if held else ("back" if holder == _rig.slot(_rig.back_bone) else "hip")
+		)
 		for child in holder.get_children():
-			if not child.is_in_group(&"weapon_visual") and not child.is_in_group(WeaponVisual.GROUP):
+			if (
+				not child.is_in_group(&"weapon_visual")
+				and not child.is_in_group(WeaponVisual.GROUP)
+			):
 				continue
 			if not (child as Node3D).is_visible_in_tree():
 				continue
@@ -261,16 +280,25 @@ func _check(two_hands: bool) -> Dictionary:
 				var from := line[0] + step * i
 				var to := from + step
 				var mid := (from + to) * 0.5
-				if held and hands.any(func(h: Vector3) -> bool: return h.distance_to(mid) < HAND_CLEAR):
+				if (
+					held
+					and hands.any(func(h: Vector3) -> bool: return h.distance_to(mid) < HAND_CLEAR)
+				):
 					continue
 				for body in bodies:
 					var local: Transform3D = body[1]
-					if not (body[0] as TriangleMesh).intersect_segment(local * from, local * to).is_empty():
+					if not (
+						(body[0] as TriangleMesh)
+						. intersect_segment(local * from, local * to)
+						. is_empty()
+					):
 						through += 1.0
 						break
 			# A piece that crosses the surface is at least its own length in it.
 			if through > 0.0:
-				found[where + "_through"] = maxf(found.get(where + "_through", 0.0), through * step.length() * 100.0)
+				found[where + "_through"] = maxf(
+					found.get(where + "_through", 0.0), through * step.length() * 100.0
+				)
 			if holder == _rig.hand_mount:
 				var grip := Geometry3D.get_closest_point_to_segment(hands[0], line[0], line[1])
 				if grip.distance_to(hands[0]) > 0.12:
