@@ -58,9 +58,9 @@ func test_attack_without_family_clip_falls_back_to_the_swing() -> void:
 
 func test_gait_points_match_the_three_player_speeds() -> void:
 	var stats := PlayerStats.new()
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Walk"]).is_equal(stats.stroll_speed)
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Jog_Fwd"]).is_equal(stats.walk_speed)
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Sprint"]).is_equal(stats.sprint_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Walk"]).is_equal(stats.stroll_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Jog"]).is_equal(stats.walk_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Sprint"]).is_equal(stats.sprint_speed)
 
 
 func test_side_step_picks_its_direction() -> void:
