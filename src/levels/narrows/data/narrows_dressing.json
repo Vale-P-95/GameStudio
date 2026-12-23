@@ -1188,6 +1188,9 @@
     "trunk": 0.4,
     "shadow_level": 2
    }
-  }
- ]
+  },
+    {"id": "flats_pebbles", "shape": "rock", "count": 1500, "avoid_paths": false, "max_slope": 0.8, "colors": ["#FFFFFF", "#E6E8F4"], "scale": [0.05, 0.2], "cell": 24, "visible_to": 60, "shadow": false, "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A8988A", "deep": "#4C4450", "lichen": "#6E8C6A", "dust": "#C8AC80"}, "far_meshes": ["res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"], "far_from": [14], "area": [-60, -60, 40, 110], "min_h": 10.04, "max_h": 10.9},
+    {"id": "flats_tufts", "shape": "tall", "count": 900, "avoid_paths": true, "max_slope": 0.8, "colors": ["#FFFFFF", "#EEF6DC"], "scale": [0.45, 0.85], "cell": 16, "visible_to": 115, "grass": {"colours": {"root": "#4A3A22", "body": "#7E7632", "tip": "#C0A452", "fresh": "#5E7A3A", "ear": "#B89A5A"}, "freshness": 0.45, "sway": 0.03, "thins_out": 0.0}, "far_shape": "mid_tall", "far_from": 16, "area": [-60, -60, 40, 110], "min_h": 10.16, "max_h": 10.9},
+    {"id": "flats_weed", "shape": "moss", "count": 900, "avoid_paths": true, "max_slope": 0.8, "colors": ["#FFFFFF", "#EEF6DC"], "scale": [0.35, 0.9], "cell": 16, "visible_to": 65, "grass": {"colours": {"root": "#2A2E1C", "body": "#4E5A2A", "tip": "#7E7A38", "fresh": "#46663A", "ear": "#8A7A40"}, "freshness": 0.4, "sway": 0.02, "thins_out": 0.0}, "far_shape": "mid_moss", "far_from": 16, "area": [-60, -60, 40, 110], "min_h": 10.0, "max_h": 10.55}
+  ]
 }

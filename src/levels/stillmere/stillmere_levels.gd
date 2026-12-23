@@ -17,6 +17,8 @@ const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 ## Metres around a module, and around a house or a tower, where no plant grows.
 const CLEAR_MODULE := 3.0
 const CLEAR_HOUSE := 6.0
+## The low walls of the shrine are mossy: rocks and ferns grow right against them (concept 03).
+const CLEAR_WALL: Dictionary[String, float] = {"marsh_retain_250": 1.2}
 ## Length in metres of the modules people walk on, laid along their local Z.
 const DECKS: Dictionary[String, float] = {
 	"marsh_pier_4": 4.0,
@@ -125,7 +127,7 @@ static func footprints(path: String) -> Array:
 		var piece := String(entry["piece"])
 		var wide := "house" in piece or "tower" in piece
 		var clear := CLEAR_HOUSE * size_of(entry).x if wide else CLEAR_MODULE
-		discs.append([entry["x"], entry["z"], clear])
+		discs.append([entry["x"], entry["z"], CLEAR_WALL.get(piece, clear)])
 	return discs
 
 

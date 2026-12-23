@@ -42,7 +42,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 ## 4. Errori e controlli prima di consegnare (regola di Valerio, 21/12/2026)
 
 1. **Ogni errore diventa una regola.** Quando una sessione commette un errore e si trova la soluzione, la scrive qui come regola (con il coordinatore, via PR) e la registra in [ERRORI.md](ERRORI.md).
-2. **Ogni sessione registra i propri errori** in [ERRORI.md](ERRORI.md): ID, data, sessione, cosa è successo, causa, impatto, soluzione, regola nata, stato. Il registro copre l'intero progetto; le lezioni per i progetti futuri stanno in fondo al file.
+2. **Ogni sessione registra i propri errori, e ogni correzione che Valerio chiede,** in [ERRORI.md](ERRORI.md), il registro del know-how del progetto (regola del 23/12/2026): ID, data, sessione, cosa è successo, causa, impatto, soluzione, regola nata, stato. Il registro copre l'intero progetto; le lezioni per i progetti futuri stanno in fondo al file.
 3. **Immagini.** Prima di consegnare o unire un file immagine si controlla con `file` che sia davvero un PNG o un JPEG e non un puntatore Git LFS o un riferimento a GitHub (E-08).
 4. **Controlli rossi.** Non si unisce una PR con un controllo rosso, e un controllo deve contare anche i test falliti, non solo quelli in corso (E-09).
 5. **CI.** Dopo una modifica alla CI si verifica un giro completo su `main` (E-10).

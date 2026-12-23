@@ -91,3 +91,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 - Collegare dialoghi, missioni e abitanti (compresi i luoghi di S-ST1 e S-ST2, che non hanno ancora un POI).
 
 **Di altre sessioni:** arene di Bakunawa (N11) e adaro (N08), Scilla.
+
+## La bassa marea
+
+La sabbia scoperta dalla marea ha una pelle a parte (`src/levels/narrows/tide_flats.gd`, `assets/art/shaders/tide_flats.gdshader`): sabbia bagnata, pozze, bordi di schiuma, rigagnoli e onde lasciate nella sabbia, dal rumore in coordinate del mondo. Non ha collisioni e non cambia il terreno.

@@ -240,10 +240,11 @@ def pose_frame(f, hips_pos, ankles):
         if src.endswith("Hand"):  # wrist: never bend more than a real one does
             neutral = base.to_quaternion()
             delta = neutral.rotation_difference(q)
-            if delta.angle > np.radians(35):
+            limit = np.radians(6 if MODE == "cycle" else 35)  # gaits: hand in line with the forearm
+            if delta.angle > limit:
                 axis, ang = delta.to_axis_angle()
                 ang = (ang + np.pi) % (2 * np.pi) - np.pi
-                q = neutral @ (neutral.inverted() @ Quaternion(axis, np.clip(ang, -0.61, 0.61)) @ neutral)
+                q = neutral @ (neutral.inverted() @ Quaternion(axis, np.clip(ang, -limit, limit)) @ neutral)
         if src.endswith("ForeArm"):
             q = hinge_clamp(M[p], p, n, q)
         M[n] = Matrix.LocRotScale(pos, q, None)

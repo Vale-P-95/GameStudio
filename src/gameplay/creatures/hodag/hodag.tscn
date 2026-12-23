@@ -210,6 +210,7 @@ run_speed = 4.53
 turn_radius = 0.75
 attack_contact = 0.412
 tired_stride = 0.65
+tired_run_speed = 3.18
 tired_clips = ExtResource("13_tired")
 
 [node name="Foley" type="Node3D" parent="."]
