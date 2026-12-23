@@ -208,9 +208,13 @@ void fragment() {
 		// Threads of foam drawn out along the current, thick behind stones and on the falls.
 		float lace = carried(normal_a, along, velocity, vec2(0.55, 0.16)).r * 0.6
 				+ carried(normal_b, along, velocity, vec2(1.3, 0.45)).g * 0.4;
+		// The channels of a normal map stay close to 0.5: spread them before the cut.
+		lace = (lace - 0.5) * 3.0 + 0.5;
 		float wanted = clamp(flow.b + smoothstep(0.25, 0.9, fall), 0.0, 1.0);
 		float threads = smoothstep(0.66 - wanted * 0.3, 0.74 - wanted * 0.24, lace);
-		foam = max(foam, threads * mix(0.25, 0.95, wanted));
+		foam = max(foam, threads * mix(0.4, 0.95, wanted));
+		// Darker and paler bands slide with the water, so the current reads even where it is calm.
+		col = mix(col, shallow_color * 1.5, smoothstep(0.5, 0.75, lace) * 0.3);
 	}
 	col = mix(col, foam_color, foam);
 
