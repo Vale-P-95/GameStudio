@@ -14114,5 +14114,198 @@
     "tri": 415
    }
   ]
+ },
+ "coast_loft_house": {
+  "tri": [
+   74826,
+   19686,
+   7246
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.9,
+   5.3,
+   6.7
+  ],
+  "porte": [
+   {
+    "file": "coast_loft_house_door.glb",
+    "pos": [
+     -0.975,
+     -1.365,
+     0.05
+    ],
+    "rot_z": 0.0,
+    "largh": 0.95,
+    "alt": 1.9,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "coast_loft_house_door2.glb",
+    "pos": [
+     -1.2,
+     -1.275,
+     2.6
+    ],
+    "rot_z": 0.0,
+    "largh": 0.9,
+    "alt": 1.75,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "coast_gallery_houses": {
+  "tri": [
+   82864,
+   21422,
+   9399
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   10.3,
+   5.3,
+   6.4
+  ],
+  "porte": [
+   {
+    "file": "coast_gallery_houses_door.glb",
+    "pos": [
+     -3.69,
+     -1.645,
+     0.5
+    ],
+    "rot_z": 0.0,
+    "largh": 0.98,
+    "alt": 1.9,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "coast_gallery_houses_door2.glb",
+    "pos": [
+     -1.365,
+     -0.85,
+     2.55
+    ],
+    "rot_z": 90.0,
+    "largh": 0.9,
+    "alt": 1.6,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "coast_gallery_houses_door3.glb",
+    "pos": [
+     2.71,
+     -1.645,
+     0.5
+    ],
+    "rot_z": 0.0,
+    "largh": 0.98,
+    "alt": 1.9,
+    "apri": -70,
+    "tri": 415
+   },
+   {
+    "file": "coast_gallery_houses_door4.glb",
+    "pos": [
+     1.365,
+     0.05,
+     2.55
+    ],
+    "rot_z": -90.0,
+    "largh": 0.9,
+    "alt": 1.6,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "coast_shell_house": {
+  "tri": [
+   62518,
+   17772,
+   6760
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.5,
+   5.2,
+   6.8
+  ],
+  "porte": [
+   {
+    "file": "coast_shell_house_door.glb",
+    "pos": [
+     -0.09,
+     -1.565,
+     0.45
+    ],
+    "rot_z": 0.0,
+    "largh": 0.98,
+    "alt": 1.88,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
  }
 }
