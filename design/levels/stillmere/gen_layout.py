@@ -109,7 +109,7 @@ POIS = [
     poi("S08f", "Kappa Inkwell", "The Ford", "S", "inkwell", 46, 304, 7, lore=["Black spring in the Slow"], note="Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio"),
     poi("S10i", "Tarantasio Inkwell", "The Sink", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
     poi("F01", "Keep of Wyrmcrest", "Wyrmcrest Crag", "F", "reserved", 430, -440, 40, ["M-03", "M-04"], note="Rocca di Lady Ilda: nello slice solo sagoma lontana"),
-    poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie corretto, di notte"),
+    poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie, di notte: lingua di fango e polla profonda"),
     poi("F04", "Still Pool", "West Bog", "F", "reserved", -515, -40, 30, ["S-AQ1"], note="Rusalka"),
     poi("F05", "Open Lake (cuero)", "The Sink", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
     poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 7)"),
@@ -491,6 +491,29 @@ def dist_to_polyline(X, Z, pts):
         d = np.minimum(d, np.hypot(X - (x0 + t * dx), Z - (z0 + t * dz)))
     return d
 
+# Whisper Reeds (kelpie): a tongue of mud from the north shore to the edge of a deep black pool,
+# with tussocks around it, so the shallows are not one flat floor.
+KELPIE_POOL = dict(c=(232.0, -224.0), r=17.0, bed=-2.6)
+KELPIE_TONGUE = [(292, -283), (276, -270), (266, -258), (254, -250), (247, -241)]
+
+
+def whisper_reeds(X, Z, h):
+    wobble, grain = fbm(SEED + 41, 14, 3), fbm(SEED + 43, 5, 2)
+    near = smoothstep(62, 44, np.hypot(X - 248, Z + 240))
+    # tussocks and channels in the shallows around the arena
+    lumps = smoothstep(0.08, 0.55, wobble) * 0.55 - smoothstep(0.1, 0.6, -wobble) * 0.28
+    h = h + near * (lumps + 0.07 * grain)
+    # the tongue of mud, humped and uneven
+    dt = dist_to_polyline(X, Z, KELPIE_TONGUE) + 1.6 * wobble
+    w = smoothstep(7.5, 2.0, dt)
+    h = h * (1 - w) + np.maximum(h, 0.2 + 0.09 * wobble + 0.05 * grain) * w
+    # the pool: an irregular bowl with a steep lip
+    cx, cz = KELPIE_POOL["c"]
+    d = np.hypot(X - cx, Z - cz) * (1 + 0.16 * wobble) / KELPIE_POOL["r"]
+    w = smoothstep(1.05, 0.55, d)
+    return h * (1 - w) + (KELPIE_POOL["bed"] + 0.15 * grain) * w
+
+
 def build_height():
     ax = np.arange(N, dtype=np.float32) - HALF
     X, Z = np.meshgrid(ax, ax)               # righe = z, colonne = x
@@ -594,6 +617,7 @@ def build_height():
         h = h * (1 - wd) + np.maximum(h, -0.12) * wd
     h = add_levels(X, Z, h)
     h = shrine_levels(X, Z, h)
+    h = whisper_reeds(X, Z, h)
     # cresta di bordo che chiude il mondo
     edge = np.maximum(np.abs(X), np.abs(Z))
     rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)

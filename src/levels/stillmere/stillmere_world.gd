@@ -202,6 +202,8 @@ func _build_level_content() -> void:
 	# The pier too stands on bare mud, or tall grass comes up between its planks.
 	for line: Array in StillmereLevels.deck_lines(levels_path):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
+	# The tongue of mud out to the Whisper Reeds, where the kelpie grazes.
+	ground.paint_line(KelpieScenes.TONGUE, 1.4, 1.6, LAYER_BANK)
 	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
 	layout.data["trodden"] = (
@@ -209,12 +211,14 @@ func _build_level_content() -> void:
 		+ HodagTraces.footprints()
 		+ FairyRing.footprints()
 		+ WildManScenes.footprints()
+		+ KelpieScenes.footprints()
 	)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
 	_build_placeholders()
 	_build_thin_flats()
+	add_child(KelpieScenes.new())
 	# Only here: the other lands override this hook, and have no landing and no hodag.
 	add_child(StillmereDetails.create(layout, height_at))
 
