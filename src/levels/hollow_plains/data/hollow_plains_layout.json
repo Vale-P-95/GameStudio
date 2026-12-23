@@ -26273,6 +26273,7 @@
  "max_distance_to_poi_m": 92,
  "walk_speed_mps": 4.5,
  "objects": [
+  {"k": "far_spire", "x": 150.0, "z": -720.0, "yaw": 8.0, "y": 6.0, "s": 1.55, "zone": "horizon"},
   {"k": "toll_gate", "x": -1.21, "z": 548.0, "yaw": 2.4, "zone": "entry_road"},
   {"k": "ruin_wall_a", "x": -7.25, "z": 546.95, "yaw": 358.5, "zone": "entry_road"},
   {"k": "ruin_wall_b", "x": 4.77, "z": 547.74, "yaw": 6.4, "zone": "entry_road"},

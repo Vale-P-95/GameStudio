@@ -351,6 +351,68 @@ def thistle(mb, R):
             blade(mb, r, tuple(p), r.uniform(.10, .20), (.045, .07, .10)[LOD], r.uniform(.8, 1.3), r.uniform(0, 6.28), 0, .7)
 
 
+# ---------- 6. guglia in rovina all'orizzonte (tavola 132): si vede da lontano, non ci si arriva
+def block(mb, R, c, size, tint=WHITE, yaw=0.0, n=(6, 3, 2), rough=.04, sq=14.0):
+    """Concio gigante: pochi triangoli, si legge la sagoma a corsi."""
+    rock(mb, random.Random(R.random()), c, size, tint, sq=sq, chips=6, rough=rough, n=n, period=max(size) * .8,
+         rot=Matrix.Rotation(yaw, 4, 'Z'))
+
+
+def shaft(mb, R, cx, width, depth, z0, z1, taper=.35, lean=0.0, holes=()):
+    """Fusto a corsi di conci che si stringe salendo; `holes` = [(centro z, raggio)]: occhi e archi passanti."""
+    course = 4.6
+    z = z0
+    while z < z1:
+        f = (z - z0) / (z1 - z0)
+        w = width * (1 - taper * f) * R.uniform(.94, 1.04)
+        if f > .86:
+            w *= max(.3, 1 - (f - .86) * 5 * R.uniform(.6, 1.0))        # cima rotta
+        mid = cx + lean * f + (R.uniform(-.25, .25) * width * .5 if f > .9 else 0)
+        spans = [(mid - w / 2, mid + w / 2)]
+        for hz, hr in holes:
+            d = abs(z + course / 2 - hz)
+            if d < hr:
+                half = math.sqrt(hr * hr - d * d) * .8
+                spans = [part for a, b in spans for part in ((a, min(b, mid - half)), (max(a, mid + half), b))
+                         if part[1] - part[0] > 1.5]
+        for a, b in spans:
+            count = max(1, round((b - a) / 7.5))
+            step = (b - a) / count
+            for i in range(count):
+                shade = R.uniform(.9, 1.0)
+                block(mb, R, (a + step * (i + .5), R.uniform(-.4, .4), z + course / 2),
+                      (step * 1.04, depth * (1 - taper * f * .8), course * 1.04),
+                      tuple(j * shade for j in WHITE))
+        z += course
+
+
+def far_spire(mb, R):
+    # collina di strati d'arenaria
+    for i, (z, h, w) in enumerate(((-12, 22, 250), (8, 14, 200), (20, 12, 155), (30, 10, 118))):
+        parts = 7 - i
+        for k in range(parts):
+            x = -w / 2 + (k + .5) * w / parts + R.uniform(-6, 6)
+            block(mb, R, (x, R.uniform(-8, 8), z + h / 2 - abs(x) / w * h * .7), (w / parts * 1.25, w * .42, h),
+                  BEDS[(0, 4, 2, 0)[i]], yaw=R.uniform(-.2, .2), n=(14, 7, 3), rough=.1, sq=6.0)
+    # la guglia: due fusti che si cercano in alto, con l'occhio in mezzo
+    shaft(mb, R, -2, 34, 16, 36, 158, taper=.45, holes=((68, 11), (112, 9)))
+    shaft(mb, R, -26, 13, 12, 36, 104, taper=.3, lean=3)
+    shaft(mb, R, 25, 11, 11, 36, 82, taper=.3, lean=-2)
+    shaft(mb, R, -5, 7, 8, 150, 182, taper=.6, lean=-3)
+    # mura, torri mozze e case attorno al piede
+    for x, w, top in ((-92, 9, 50), (-70, 15, 44), (-50, 11, 60), (46, 13, 52), (64, 17, 40), (88, 8, 56), (108, 12, 30),
+                      (-112, 10, 26)):
+        shaft(mb, R, x, w, w * .8, 30 - abs(x) * .16, top, taper=.15)
+    x = -100.0
+    while x < 100:
+        h = R.uniform(5, 12)
+        block(mb, R, (x, -30 + R.uniform(-8, 8), 33 - abs(x) * .12 + h / 2), (R.uniform(7, 13), 7, h),
+              R.choice((WHITE, CHALK, WARM)))
+        x += R.uniform(9, 16)
+    for k in range(90):                                                  # sterpi grandi sui ripiani
+        grass_clump(mb, R, R.uniform(-105, 105), -R.uniform(34, 50), 7, R.uniform(4, 8), spread=2.0, ears=False, z=22.0)
+
+
 # nome: (funzione, scatole di collisione (min, max), seme)
 PIECES = {
     "toll_gate": (toll_gate, [((-3.3, -.45, 0), (-2.03, .45, 4.85)), ((2.05, -.45, 0), (3.24, .45, 3.55)),
@@ -364,6 +426,7 @@ PIECES = {
     "feather_grass_b": (lambda mb, R: feather_grass(mb, R, 1), None, 97),
     "poppies": (poppies, None, 101),
     "thistle": (thistle, None, 103),
+    "far_spire": (far_spire, None, 107),
 }
 
 _tail = _src[_src.index("def build(name, fn"):].replace("roadside_stats.json", "entry_stats.json")
