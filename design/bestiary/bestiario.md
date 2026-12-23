@@ -608,6 +608,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ### Boitatá
 
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026). La scheda resta come riferimento e nessun file si cancella.
+
 *Foreste · ambigua · grande*
 
 **Misure.** Altezza e ingombro: circa 12 m di lunghezza. Peso: 1,2 t.
@@ -917,6 +919,8 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 ![Volpe a nove code, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_stile_c_34.jpg)
 
 ### Vukub-Cakix
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026). La scheda resta come riferimento e nessun file si cancella.
 
 *Foreste · ambigua · grande*
 

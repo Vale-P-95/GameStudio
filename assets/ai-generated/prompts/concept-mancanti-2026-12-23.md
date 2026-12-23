@@ -278,7 +278,7 @@ Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one 
 
 ## Terzo giro (23/12/2026)
 
-Stato: **in attesa di approvazione di Valerio**. Immagini nei file di progetto, `concept/giro-2026-12-23/`. 6 crediti, saldo 44,62.
+Stato: **approvate da Valerio il 23/12/2026** le tavole 31 (Tupilaq) e 34 (Níðhöggr), in `assets/art/concept/creatures/`; 32 (Vukub-Cakix) e 33 (Boitatá) **scartate**. 6 crediti, saldo 44,62.
 
 ### 31-tupilaq
 
