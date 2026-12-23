@@ -9,8 +9,8 @@ const NOISE := ChimneySmoke.FLOW_NOISE
 const SHAPES := 5
 const SIDES := 30
 const RINGS := 26
-const ROCK := Color(0.24, 0.29, 0.44)
-const ROCK_WARM := Color(0.40, 0.38, 0.42)
+const ROCK := Color(0.44, 0.50, 0.66)
+const ROCK_WARM := Color(0.66, 0.62, 0.60)
 const MOSS := Color(0.16, 0.30, 0.17)
 const PINE := Color(0.10, 0.23, 0.20)
 const MASONRY := Color(0.52, 0.52, 0.58)
@@ -121,7 +121,7 @@ func _shape(seed_offset: int) -> Dictionary:
 ## Pines on the head and the shelves of one needle.
 func _dress(pines: Array, shape: Dictionary, spot: Transform3D, wide: float) -> void:
 	for root: Vector3 in shape["roots"]:
-		if _random.randf() > 0.95:
+		if _random.randf() > 0.6:
 			continue
 		var tall := _random.randf_range(8.0, 17.0) * clampf(wide / 24.0, 0.5, 1.2)
 		var basis := Basis(Vector3.UP, _random.randf() * TAU).scaled_local(

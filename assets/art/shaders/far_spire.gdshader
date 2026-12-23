@@ -7,7 +7,7 @@ uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 uniform vec3 air_color : source_color = vec3(0.66, 0.74, 0.86);
 uniform float air_light = 1.0;
 // Metres at which half of the colour has gone into the air, and where the clouds lie.
-uniform float air_half = 3200.0;
+uniform float air_half = 1700.0;
 uniform float cloud_level = 24.0;
 
 varying vec3 world;
@@ -19,7 +19,8 @@ void vertex() {
 void fragment() {
 	float streaks = texture(grain, vec2((world.x + world.z) * 0.031, world.y * 0.006)).r;
 	float blotch = texture(grain, (world.xz + world.yy) * 0.009).r;
-	vec3 colour = COLOR.rgb * (0.66 + 0.5 * streaks + 0.22 * blotch);
+	// Vertex colours are written as seen on screen: the light wants them linear.
+	vec3 colour = pow(COLOR.rgb, vec3(2.2)) * (0.66 + 0.5 * streaks + 0.22 * blotch);
 	float away = length(world - CAMERA_POSITION_WORLD);
 	float air = 1.0 - exp2(-away / air_half);
 	// The feet fade into the white of the clouds.
