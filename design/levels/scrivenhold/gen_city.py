@@ -21,6 +21,7 @@ CITY_HALL = 1.45                        # scala della Cancelleria: 20 m di front
 CAMP = (34.0, 196.0)                    # campo fuori le mura
 PALAZZI = ("hold_palazzo_800_a", "hold_palazzo_800_b", "hold_palazzo_800_c")
 BAY, TALL = "hold_palazzo_800_bay", "hold_palazzo_800_tall"
+FRONTS = ("hold_archive_front_a", "hold_archive_front_b", "hold_archive_front_c")  # cortile del Grande Archivio
 
 
 def terrace(z):
@@ -159,22 +160,19 @@ def archive_yard(p):
             p.put("hold_wall_lantern", x, z, yaw, y + 3.3, s=1.5)
         for z in (-25.8, 1.4):
             p.put("hold_archive_banner", x + (0.2 if yaw > 0 else -0.2), z, yaw, y + 9.2)
-    for dx in (-3.95, 3.95):                                                 # i due stendardi tra le colonne del portico
-        p.put("hold_archive_banner", XS + dx, -26.35, 0, y + 10.4, s=1.25)
     p.put("hold_square_inlay", XS, -10.0, 0, y + 0.034)
-    p.put("hold_archive_medallion", XS, -26.0, 0, y + 11.3 * CITY_HALL, s=1.6)
-    return [(wx + 1.9, -8.5), (ex - 1.9, -15.6), (18.4, -25.2), (-12.4, -25.6)]
+    return [(wx + 1.9, -8.5), (ex - 1.9, -15.6), (18.4, -25.2), (-12.4, -25.6), (XS - 3.6, -27.6), (XS + 3.6, -27.6)]
 
 
 def square(p):
     west, east, north = SQUARE
-    a, b, c = PALAZZI
+    fa, fb, fc = FRONTS
     p.put("hold_chancellery", XS, -34.0, 0, s=CITY_HALL)
-    for x, k in ((XS - 14.2, TALL), (XS + 14.2, TALL), (XS - 22.2, a), (XS + 22.2, c)):
+    for x, k in ((XS - 14.2, fb), (XS + 14.2, fb), (XS - 22.2, fa), (XS + 22.2, fc)):
         p.put(k, x, -31.6, 0)
     for i, z in enumerate((-4, -12, -20, -28)):
-        p.put((c, BAY, TALL, b)[i], west - 2.6, z, 90)
-        p.put((TALL, a, BAY, c)[i], east + 2.6, z, -90)
+        p.put((fc, fa, fb, fa)[i], west - 2.6, z, 90)
+        p.put((fb, fc, fa, fc)[i], east + 2.6, z, -90)
     for x in (-32, -24, 26, 34):                                             # tetti dietro la Cancelleria
         p.put(p.rng.choice(PALAZZI), x, -44, 0)
     for x in (-14.5, -6.5, 1.5, 9.5, 17.5):
@@ -374,7 +372,7 @@ def ends(p):
 
 def occluders(items):
     """Scatole piene dentro le case: [centro, misure, yaw]. Nell'androne la scatola parte da sopra la volta."""
-    size = {"hold_palazzo_800": (7.9, 13.5, 4.4, 0), "hold_palazzo_800_arch": (7.9, 9.6, 4.4, 3.9), "hold_chancellery": (13.4 * CITY_HALL, 13.5 * CITY_HALL, 6.8 * CITY_HALL, 0), "hold_palazzo_800_bay": (7.9, 12.2, 4.4, 0), "hold_city_wall": (8, 7, 2.2, 0), "hold_wing_400": (4, 2.8, 3.6, 3.5), "hold_corner_house": (6, 7.5, 5.4, 0)}
+    size = {"hold_palazzo_800": (7.9, 13.5, 4.4, 0), "hold_archive_front": (7.9, 12, 4.4, 0), "hold_palazzo_800_arch": (7.9, 9.6, 4.4, 3.9), "hold_chancellery": (13.4 * CITY_HALL, 8.8 * CITY_HALL, 6.8 * CITY_HALL, 0), "hold_palazzo_800_bay": (7.9, 12.2, 4.4, 0), "hold_city_wall": (8, 7, 2.2, 0), "hold_wing_400": (4, 2.8, 3.6, 3.5), "hold_corner_house": (6, 7.5, 5.4, 0)}
     out = []
     for o in items:
         key = next((k for k in sorted(size, key=len, reverse=True) if o["k"].startswith(k)), None)
