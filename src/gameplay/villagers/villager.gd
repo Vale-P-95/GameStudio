@@ -78,6 +78,7 @@ func _ready() -> void:
 	animator.add_animation_library(&"", _library())
 	animator.playback_default_blend_time = _settings["blend_time"]
 	play(start_clip if start_clip != &"" else StringName(_data["idle"]))
+	add_child(WorkSounds.new(self))
 
 
 ## Plays a clip of the shared library and shows the tool only when that clip

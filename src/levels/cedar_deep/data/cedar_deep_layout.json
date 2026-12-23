@@ -439,6 +439,13 @@
    "zone": "gorge"
   },
   {
+   "k": "forest_offering_stump",
+   "x": -190.0,
+   "z": 250.0,
+   "yaw": 38,
+   "zone": "leshy"
+  },
+  {
    "k": "giant_cedar",
    "x": -16.4,
    "z": 24.2,

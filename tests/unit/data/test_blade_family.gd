@@ -36,14 +36,20 @@ func test_fourth_hit_of_the_chain_deals_a_fifth_more() -> void:
 
 func test_blade_chain_is_quicker_and_shorter_than_the_pole() -> void:
 	var pole: WeaponFamily = load(W + "families/pole.tres")
+	var blade_total := 0.0
+	var pole_total := 0.0
 	for i in pole.light_moves.size():
 		var blade_move := _blade.light_moves[i]
 		var pole_move := pole.light_moves[i]
-		# The opening cut is traced on the approved reference video and runs at
-		# its tempo, so it is the one blade move slower than the pole's.
+		var seconds := _length(blade_move) / blade_move.tempo
+		blade_total += seconds
+		pole_total += _length(pole_move)
+		# The opening cut follows the approved reference video closely, so it
+		# alone is a little slower than the pole's: the chain as a whole is not.
 		if i > 0:
-			assert_float(_length(blade_move)).is_less(_length(pole_move))
+			assert_float(seconds).is_less(_length(pole_move))
 		assert_float(blade_move.reach).is_less(pole_move.reach)
+	assert_float(blade_total).is_less(pole_total)
 
 
 func test_every_special_move_is_filled_in() -> void:

@@ -289,6 +289,64 @@ def hill_shelves(h, X, Z):
     h -= 0.45 * smoothstep(1.7, 0.5, d)
 
 
+CRAG = dict(floor=16.0, drop=17.0, face=11.0, ledge=2.5)    # sperone di roccia sotto il borgo
+
+
+def crag_mask():
+    """Cio' che nel borgo deve restare dov'e': ripiani, muri, sentieri, ruscello e il masso del mastio."""
+    im = Image.new("L", (N, N))
+    d = ImageDraw.Draw(im)
+    px = lambda p: (p[0] + HALF, p[1] + HALF)
+    for shelf in borgo.SHELVES:
+        d.polygon([px(borgo.world(p)) for p in shelf["poly"]], fill=255, outline=255)
+    lines = [(borgo.LANE, 11), (borgo.BROOK[:11], 5)] + [(c, 7) for c in borgo.CRESTS] + [(w[3], 5) for w in borgo.WALLS]
+    lines += [([q[:2] for q in r["pts"]], 8) for r in borgo.RAMPS]
+    for line, width in lines:
+        d.line([px(borgo.world(p)) for p in line], fill=255, width=width, joint="curve")
+    d.line([px(p) for p in places.HILL_LANE], fill=255, width=11, joint="curve")
+    (kx, kz), r = places.KEEP["c"], places.KEEP["foot"] - 4
+    d.ellipse([px((kx - r, kz - r)), px((kx + r, kz + r))], fill=255)
+    return np.asarray(im) > 127
+
+
+def crag(h, X, Z):
+    """Fa del colle uno sperone: fuori dal borgo il terreno cade a picco fino alla pianura."""
+    built = crag_mask()
+    cx, cz = NW_HILL["c"]
+    j0, i0, side = int(cx + HALF) - 170, int(cz + HALF) - 170, 340
+    part = built[i0:i0 + side, j0:j0 + side]
+    inner = part.copy()
+    inner[1:-1, 1:-1] &= part[:-2, 1:-1] & part[2:, 1:-1] & part[1:-1, :-2] & part[1:-1, 2:]
+    edge = np.argwhere(part & ~inner).astype(np.float32)
+    cells = np.stack(np.mgrid[0:side, 0:side], -1).reshape(-1, 2).astype(np.float32)
+    gap = np.concatenate([np.sqrt(((c[:, None] - edge[None]) ** 2).sum(-1).min(1))
+                          for c in np.array_split(cells, 64)]).reshape(side, side)
+    gap[part] = 0
+    view = (slice(i0, i0 + side), slice(j0, j0 + side))
+    # speroni e rientranze: il ciglio non e' un anello
+    gap = np.maximum(gap + CRAG["ledge"] * 2.0 * fbm(SEED + 41, 48, 3)[view] * smoothstep(0, 6, gap), 0)
+    a = math.radians(borgo.AXIS)
+    v = (X[view] - borgo.HILL[0]) * math.sin(a) + (Z[view] - borgo.HILL[1]) * math.cos(a)
+    soft = 1.0 - 0.6 * smoothstep(34.0, 58.0, v)                # verso valle, dove sale il sentiero, e' piu' dolce
+    drop = CRAG["drop"] * soft * (0.35 * smoothstep(0.5, 3.5, gap) + 0.65 * smoothstep(5.0, CRAG["face"] + 3, gap))
+    drop += 0.3 * np.clip(gap - CRAG["face"], 0, 60)
+    low = np.minimum(h[view], CRAG["floor"] + 1.2 * fbm(SEED + 43, 32, 2)[view])
+    fade = smoothstep(40.0, 72.0, gap)                          # lontano dal borgo la pianura resta la sua
+    h[view] = np.maximum(h[view] - drop, low) * (1 - fade) + h[view] * fade
+
+
+def crag_keeps():
+    """Cerchi senza roccia automatica: solo sopra il borgo costruito, non sulle pareti dello sperone."""
+    built = crag_mask()
+    cx, cz = NW_HILL["c"]
+    out = []
+    for z in range(int(cz) - 100, int(cz) + 100, 6):
+        for x in range(int(cx) - 100, int(cx) + 100, 6):
+            if built[z + HALF - 3:z + HALF + 4, x + HALF - 3:x + HALF + 4].mean() > 0.6:
+                out.append([x, z, 4.5])
+    return out
+
+
 def build_height():
     ax = np.arange(N, dtype=np.float32) - HALF
     X, Z = np.meshgrid(ax, ax)
@@ -316,6 +374,7 @@ def build_height():
     hill_shelves(h, X, Z)
     keep = places.KEEP
     h += keep["rise"] * smoothstep(keep["foot"], keep["flat"], np.hypot(X - keep["c"][0], Z - keep["c"][1]))
+    crag(h, X, Z)
     ds = dist_to_polyline(X, Z, STREAM)
     h -= 3.2 * smoothstep(11.0, 4.0, ds)
     soft = box_blur(box_blur(h, 15), 15)
@@ -718,7 +777,7 @@ def main():
                      r16_file="hollow_plains_height.r16", import_position=[-HALF, 0, -HALF], water_level_y=None),
         stream=dict(name="Dry Stream", width_m=11, pts=[list(p) for p in STREAM]),
         lanes=[dict(id="hill_lane", width_m=1.7, pts=[list(borgo.world(p)) for p in borgo.LANE])],
-        no_cliffs=[[*borgo.world((0, 24)), 46]],
+        no_cliffs=crag_keeps(),
         lines=dict(**borgo.green_lines(lambda x, z: any(places.gap(i, x, z) < 0.5 for i in items if i["k"] in places.FOOT and i["zone"] == "nw_hill")),
                    house_foot=places.house_feet(items, near_road)),
         fires=[list(fire) for fire in places.FIRES],

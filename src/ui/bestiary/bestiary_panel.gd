@@ -189,7 +189,7 @@ func _on_line_written(creature_id: StringName, line_id: StringName) -> void:
 
 ## Switches the right side between the selected page and the notebook.
 func toggle_notebook() -> void:
-	_play_paper("wren_page_turn")
+	UiSounds.play(self, "ui_tab")
 	if _showing_notebook:
 		var selected := _index.get_selected_items()
 		if not selected.is_empty():

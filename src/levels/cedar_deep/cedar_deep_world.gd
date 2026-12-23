@@ -60,6 +60,7 @@ const RIVER_LOOK := {
 	"mirror": 0.25,
 	"clearness": 0.45,
 	"threads": 1.0,
+	"flow": "cedar_run",
 }
 const OBJECTS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_objects.json"
 ## Rope bridge of the kit and the span it is built for (m).
@@ -80,32 +81,23 @@ const MODEL_FIRE_BASIN := CEDAR_DIR + "cedar_fire_basin/cedar_fire_basin.glb"
 const VFX_FIRE := "res://src/vfx/fire.tscn"
 const PLATFORM_MODEL_HEIGHT := 3.3
 const HUMBABA_SCENE := "res://src/gameplay/creatures/humbaba/humbaba.tscn"
-const MODEL_SASABONSAM := "res://assets/art/creatures/sasabonsam/sasabonsam_LOD1.glb"
-## Room the sasabonsam takes on the platform, metres.
-const SASABONSAM_SIZE := Vector3(3.0, 5.5, 2.2)
-## The dead bough he sits on, below the platform and the crown so that his head shows against
-## the wood. Height of its axis and its radius under his feet, as in make_bough.py (m).
-const BOUGH := {
-	"model": "tree_cedar_bough",
-	"atlas": "cedar",
-	"lod_ends": [30.0, 90.0],
-	"visible_to": 320.0,
-}
-const BOUGH_HEIGHT := 8.0
-const BOUGH_RADIUS := 0.42
-## How far along the bough his feet are, from the bark, and how deep the hooks bite (m).
+const SASABONSAM_SCENE := "res://src/gameplay/creatures/sasabonsam/sasabonsam.tscn"
+## How far along his bough the sasabonsam sits, from the bark (m). The bough is the dead one below
+## the platform and the crown, so that his head shows against the wood.
 const SASABONSAM_PERCH := 2.6
-const HOOK_BITE := 0.3
-## His coat is painted for the light of a studio: in the shade of the crowns it turned black and
-## hid his face. This brings back the brown of the concept.
-const SASABONSAM_COAT := Color(2.1, 1.95, 1.8)
 const AUDIO_DIR := "res://audio/"
-const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
+const FIRE_BEDS := [
+	"ambience/amb_seven_fires_01.ogg",
+	"ambience/amb_seven_fires_02.ogg",
+	"ambience/amb_hearth_01.ogg",
+]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
 const CUTTERS_BED := "ambience/amb_cutters_village_01.ogg"
 const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
+## Radius of the bare hollow under each place where the squonk weeps (m).
+const SQUONK_HOLLOW := 0.95
 
 var objects: ObjectPlacer
 
@@ -192,11 +184,14 @@ func _build_level_content() -> void:
 	_build_timber_yard()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
+	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
+	(layout.data["trodden"] as Array).append_array(LeshyClues.footprints())
 	_build_watch_ridge()
 	_build_great_cedars()
 	_build_cedar_creatures()
 	var camp := layout.poi_position("C06a") + Vector3.UP * 3.0
 	_add_spot(self, "CuttersVillage", load(AUDIO_DIR + CUTTERS_BED), camp, 55.0)
+	_build_squonk_glen()
 
 
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
@@ -294,11 +289,6 @@ func _build_leshy_ring() -> void:
 		root.add_child(marker)
 		if show_poi_labels:
 			_add_pillar(marker, CLUE_COLOR, false)
-	var stump: Array = data["offering_stump"]
-	var stump_at := _ground(float(stump[0]), float(stump[1]))
-	_add_solid_cylinder(
-		root, "OfferingStump", stump_at + Vector3(0.0, 0.5, 0.0), 0.8, 1.0, Color(0.4, 0.28, 0.16)
-	)
 	var exit_at: Array = data["exit"]
 	var exit_marker := Marker3D.new()
 	exit_marker.name = "Exit"
@@ -536,8 +526,8 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	holder.add_child(light)
 
 
-## The two adversaries of the land. Ḫumbaba is his playable scene at the keeper's spot; the
-## sasabonsam has no fight yet, so his finished model stands watching from the edge of a platform.
+## The two adversaries of the land, as playable scenes: Ḫumbaba at the keeper's spot, the
+## sasabonsam on his bough, watching who walks below.
 func _build_cedar_creatures() -> void:
 	var root := Node3D.new()
 	root.name = "Creatures"
@@ -554,46 +544,55 @@ func _build_cedar_creatures() -> void:
 	var trunk := _ground(float(cedar["x"]), float(cedar["z"]))
 	var center: Array = arena["center"]
 	var inward := Vector3(float(center[0]) - trunk.x, 0.0, float(center[1]) - trunk.z).normalized()
-	var watcher := StaticBody3D.new()
-	watcher.name = "Sasabonsam"
-	watcher.collision_layer = LAYER_WORLD
-	# The bough grows across his gaze, so the hooks of both feet close around it.
+	var hunter := (load(SASABONSAM_SCENE) as PackedScene).instantiate() as Sasabonsam
+	hunter.name = "Sasabonsam"
+	# The bough grows across his gaze, so his legs hang in front of it over the path.
 	var along := inward.cross(Vector3.UP)
-	var trunk_r := float(cedar["trunk_r"])
-	var bark := trunk + Vector3.UP * BOUGH_HEIGHT + along * trunk_r
-	_add_bough(root, bark, along)
-	watcher.position = (bark + along * SASABONSAM_PERCH + Vector3.UP * (BOUGH_RADIUS - HOOK_BITE))
-	# The model looks along +Z.
-	watcher.rotation.y = atan2(inward.x, inward.z)
-	var body := (load(MODEL_SASABONSAM) as PackedScene).instantiate() as Node3D
-	watcher.add_child(body)
-	CreatureInk.apply(body)
-	for node in body.find_children("*", "MeshInstance3D", true, false):
-		# The copies made for the line, not the imported material.
-		var skin := (node as MeshInstance3D).get_surface_override_material(0) as BaseMaterial3D
-		if skin != null:
-			skin.albedo_color = SASABONSAM_COAT
-	var shape := BoxShape3D.new()
-	shape.size = SASABONSAM_SIZE
-	var collider := CollisionShape3D.new()
-	collider.shape = shape
-	collider.position.y = SASABONSAM_SIZE.y * 0.5
-	watcher.add_child(collider)
-	_register_creature(root, watcher, "sasabonsam")
+	var seat := trunk + along * (float(cedar["trunk_r"]) + SASABONSAM_PERCH)
+	seat.y = height_at(seat.x, seat.z) + Sasabonsam.PERCH_HEIGHT
+	hunter.position = seat
+	(hunter.get_node("Visual") as Node3D).rotation.y = MovementMath.yaw_of(inward)
+	hunter.ground = height_at
+	hunter.bough = _add_bough(root, seat - along * SASABONSAM_PERCH, along)
+	_register_creature(root, hunter, "sasabonsam")
 
 
-## A thick broken bough that leaves the bark of the trunk at `from`, towards `along`.
-func _add_bough(root: Node3D, from: Vector3, along: Vector3) -> void:
-	var turn := Basis(Vector3.UP, atan2(-along.z, along.x))
-	var bough := TreeLibrary.build(BOUGH, Transform3D(turn, from))
+## A thick broken bough that leaves the bark of the trunk under `from`, towards `along`.
+func _add_bough(root: Node3D, from: Vector3, along: Vector3) -> SasabonsamBough:
+	var bough := SasabonsamBough.new()
 	bough.name = "SasabonsamBough"
+	bough.seat_from_bark = SASABONSAM_PERCH
+	bough.position = from + Vector3.DOWN * SasabonsamBough.RADIUS
+	bough.rotation.y = atan2(-along.z, along.x)
 	root.add_child(bough)
+	return bough
 
 
 func _register_creature(root: Node3D, creature: Node3D, creature_id: String) -> void:
 	creature.add_to_group("creature_spawn")
 	creature.set_meta("creature_id", creature_id)
 	root.add_child(creature)
+
+
+## The squonk weeps in its glen at dusk and dissolves if someone runs at it (D-038).
+func _build_squonk_glen() -> void:
+	var squonk := Squonk.new()
+	squonk.name = "Squonk"
+	squonk.position = _ground(layout.poi_position("C05a").x, layout.poi_position("C05a").z)
+	squonk.height_at = height_at
+	squonk.hour_of_day = _hour
+	add_child(squonk)
+	# Its pool of tears must show among the moss.
+	for spot in squonk.temper.spots:
+		ground.bare_spots.append(
+			Vector3(squonk.position.x + spot.x, squonk.position.z + spot.y, SQUONK_HOLLOW)
+		)
+
+
+## The hour on the clock of the land; noon if it has none.
+func _hour() -> float:
+	var clock := get_node_or_null(^"DayNightCycle") as DayNightCycle
+	return clock.time_of_day if clock != null else 12.0
 
 
 ## A looping LandSpot, or a detail heard every `pause.x` to `pause.y` seconds.

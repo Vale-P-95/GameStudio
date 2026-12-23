@@ -131,6 +131,18 @@ func test_nothing_grows_in_the_stairs_and_in_the_houses() -> void:
 		assert_bool(dressing.is_kept_clear(float(disc[0]), float(disc[1]))).is_true()
 
 
+func test_every_deck_of_the_pier_has_bare_ground_under_it() -> void:
+	var lines := StillmereLevels.deck_lines(LEVELS)
+	assert_int(lines.size()).is_greater(20)
+	for line: Array in lines:
+		var from := Vector2(line[0][0], line[0][1])
+		var to := Vector2(line[1][0], line[1][1])
+		assert_float(from.distance_to(to)).is_between(3.9, 6.1)
+		# The village pier runs from west to east.
+		if absf(from.y - 72.0) < 0.5 and from.x > -190.0 and from.x < -130.0:
+			assert_float(to.y).is_equal_approx(from.y, 0.01)
+
+
 func test_the_shadow_of_a_wood_comes_from_a_lighter_mesh() -> void:
 	var rule := {
 		"id": "wood",

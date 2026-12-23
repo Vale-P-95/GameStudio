@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"s_dive"
+display_name = "Dive"
+damage = 26.0
+poise_damage = 40.0
+knockback = 6.0
+hit_type = 2
+parryable = false
+windup = 1.8
+active = 0.25
+recovery = 1.55
+hitstop = 0.12
+shake = 0.45
+stamina_cost = 0.0
+reach = 9.5
+cooldown = 0.0
+aim_cutoff = 0.3

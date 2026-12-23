@@ -35,6 +35,34 @@ const TAKES := {
 	&"wren_sling_stretch": 2,
 	&"wren_climb_grab": 2,
 	&"ui_error": 2,
+	&"wren_step_gravel": 2,
+	&"wren_step_leaves": 2,
+	&"wren_step_snow": 2,
+	&"wren_step_ice": 1,
+	&"wren_step_sand": 2,
+	&"wren_bow_draw": 2,
+	&"wren_bow_release": 1,
+	&"wren_blade_hit": 2,
+	&"wren_coat": 1,
+	&"wren_down": 1,
+	&"wren_charge_ready": 1,
+	&"wren_skill_lunge": 1,
+	&"wren_skill_knockdown": 1,
+	&"wren_skill_pagestrike": 2,
+	&"wren_skill_sweep": 2,
+	&"wren_sling_whirl": 2,
+	&"wren_blade_heavy": 1,
+	&"wren_perfect_dodge": 1,
+	&"wren_ladder": 1,
+}
+## Metres climbed between two rungs of a ladder.
+const RUNG := 0.4
+## The sound of each carried skill, heard with its blow in place of the swing.
+const SKILL_SOUNDS: Dictionary[StringName, StringName] = {
+	&"charged_lunge": &"wren_skill_lunge",
+	&"knockdown_blow": &"wren_skill_knockdown",
+	&"page_strike": &"wren_skill_pagestrike",
+	&"sweep": &"wren_skill_sweep",
 }
 ## Water this deep over Wren's feet sounds like a swimming stroke.
 const SWIM_DEPTH := 0.9
@@ -76,7 +104,12 @@ const STONE_WORDS: Array[String] = [
 ## Seconds from the start of each whoosh to its loudest part: it starts this
 ## much before the blow, so the two are heard and seen together.
 const SWING_LEAD: Dictionary[StringName, float] = {
-	&"wren_swing_light": 0.03, &"wren_swing_heavy": 0.14
+	&"wren_swing_light": 0.03,
+	&"wren_swing_heavy": 0.14,
+	&"wren_skill_lunge": 0.1,
+	&"wren_skill_knockdown": 0.1,
+	&"wren_skill_pagestrike": 0.1,
+	&"wren_skill_sweep": 0.1,
 }
 ## Hands of Wren's skeleton, to find the blow inside a swing clip.
 const HANDS: Array[String] = ["DEF-hand.L", "DEF-hand.R"]
@@ -105,6 +138,8 @@ var _swing: StringName = &""
 var _swing_at := 0.0
 var _strikes: Dictionary[Animation, float] = {}
 var _counter_left := 0.0
+var _skill: StringName = &""
+var _rung_height := 0.0
 
 @onready var player := get_parent() as Player
 
@@ -132,6 +167,9 @@ func _listen() -> void:
 	player.health.damaged.connect(_on_damaged)
 	player.hitbox.hit_confirmed.connect(_on_hit_confirmed)
 	player.tool_used.connect(_on_tool_used)
+	player.charge_level_changed.connect(_on_charge_level)
+	player.skills.used.connect(_on_skill_used)
+	player.perfect_dodge.connect(func() -> void: _play(_page, &"wren_perfect_dodge"))
 	_contacts = FootContacts.find_under(player, player)
 	if _contacts != null:
 		add_child(_contacts)
@@ -143,6 +181,9 @@ static func step_for(floor_name: String, wading: bool) -> StringName:
 	if wading:
 		return &"wren_step_water"
 	var said := floor_name.to_lower()
+	# The painted grounds of the lands name their material outright.
+	if said in ["gravel", "leaves", "snow", "ice", "sand"]:
+		return StringName("wren_step_" + said)
 	for word in WOOD_WORDS:
 		if said.contains(word):
 			return &"wren_step_wood"
@@ -160,17 +201,29 @@ func _watch_actions() -> void:
 	var attack: AttackData = player.get(&"_attack")
 	if entered and (state == Player.State.DODGE or state == Player.State.ROLL):
 		_play(_body, &"wren_dodge")
+		# The long roll also throws the coat.
+		if state == Player.State.ROLL or not player.dodge_is_step():
+			_play(_page, &"wren_coat")
+	elif entered and state == Player.State.DEAD:
+		_play(_body, &"wren_down")
 	elif state == Player.State.ATTACK and (entered or attack != _last_attack):
 		var heavy: bool = (
 			attack == player.get(&"_heavy_attack") or attack == player.get(&"_heavy_followup")
 		)
-		_start_swing(attack, &"wren_swing_heavy" if heavy else &"wren_swing_light")
+		var sound := &"wren_swing_heavy" if heavy else &"wren_swing_light"
+		_start_swing(attack, _skill if _skill != &"" else sound)
+		_skill = &""
 	_watch_swing(state)
+	_watch_ladder(state)
 	_watch_formula(state, entered)
 	if entered and state == Player.State.AIM:
-		_play(_body, &"wren_sling_stretch")
+		var bow := player.shooter.has_bow()
+		_play(_body, &"wren_bow_draw" if bow else &"wren_sling_stretch")
+		if not bow:
+			_play(_page, &"wren_sling_whirl")
 	elif entered and (state == Player.State.CLIMB or state == Player.State.LEDGE):
 		_play(_body, &"wren_climb_grab")
+		_rung_height = player.global_position.y
 	elif entered and state == Player.State.TOOL:
 		if player.belt.tool_at(player.tools.slot).id == &"bandage":
 			_play(_body, &"wren_bandage")
@@ -185,10 +238,20 @@ func _watch_actions() -> void:
 				_play(_body, &"ui_error")
 	var fired := player.shooter.fired
 	if fired and not _sling_fired:
-		_play(_body, &"wren_sling_shot")
+		var bow := player.shooter.has_bow()
+		_play(_body, &"wren_bow_release" if bow else &"wren_sling_shot")
 	_sling_fired = fired
 	_last_state = state
 	_last_attack = attack
+
+
+## A knock on each rung passed, up or down.
+func _watch_ladder(state: Player.State) -> void:
+	if state != Player.State.CLIMB or player.traversal.get(&"_ladder") == null:
+		return
+	if absf(player.global_position.y - _rung_height) >= RUNG:
+		_rung_height = player.global_position.y
+		_play(_feet, &"wren_ladder")
 
 
 ## Holds the whoosh back until the blow is about to be seen.
@@ -295,6 +358,30 @@ func _on_damaged(info: DamageInfo) -> void:
 func _on_hit_confirmed(info: DamageInfo) -> void:
 	if info.weak_point:
 		_play(_body, &"wren_hit_weak_spot")
+	elif _is_light_blade_blow():
+		_play(_body, &"wren_blade_hit")
+	elif player.state == Player.State.ATTACK:
+		_play(_body, &"wren_blade_heavy")
+
+
+## A light blow of the melee weapon; the heavy one lands with its own sound.
+func _is_light_blade_blow() -> bool:
+	var attack: AttackData = player.get(&"_attack")
+	return (
+		player.state == Player.State.ATTACK
+		and attack != null
+		and attack != player.get(&"_heavy_attack")
+		and attack != player.get(&"_heavy_followup")
+	)
+
+
+func _on_charge_level(level: int) -> void:
+	if level > 0:
+		_play(_page, &"wren_charge_ready")
+
+
+func _on_skill_used(id: StringName) -> void:
+	_skill = SKILL_SOUNDS.get(id, &"")
 
 
 func _on_tool_used(_slot: int, tool_data: QuickToolData) -> void:

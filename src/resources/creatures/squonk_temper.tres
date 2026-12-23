@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SquonkTemper" format=3]
+
+[ext_resource type="Script" path="res://src/data/squonk_temper.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+spots = PackedVector2Array(-9, -7, 6, -10.5, -11.5, 4, -2, 11, 10.5, -3)

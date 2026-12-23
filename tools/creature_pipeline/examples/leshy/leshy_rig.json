@@ -1,0 +1,33 @@
+{
+ "giunti": {
+  "hips": [0, -0.03, 1.02], "spine": [0, -0.03, 1.19], "chest": [0, -0.06, 1.41], "neck": [0, -0.07, 1.74], "head": [0, -0.01, 1.86], "cima": [0, 0.03, 2.16],
+  "spalla": [0.07, -0.07, 1.68], "braccio": [0.235, -0.09, 1.655], "gomito": [0.40, -0.135, 1.36], "polso": [0.505, -0.055, 1.04], "nocche": [0.54, -0.01, 0.9], "dita": [0.545, 0.0, 0.73],
+  "anca": [0.14, -0.03, 0.98], "ginocchio": [0.225, 0.0, 0.53], "caviglia": [0.25, -0.09, 0.13], "avampiede": [0.28, 0.04, 0.03], "punta": [0.34, 0.17, 0.05]
+ },
+ "rigide": [
+  {"osso": "tassel", "padre": "hips", "da": [0.225, 0.15, 1.2], "a": [0.235, 0.16, 1.08], "zone": [[0.185, 0.29, 0.1, 0.3, 1.05, 1.2]], "sfuma": 0.012}
+ ],
+ "catene": [
+  {"osso": "beard", "padre": "head", "punti": [[0.0, 0.16, 1.77], [0.0, 0.18, 1.67], [-0.01, 0.175, 1.57], [-0.015, 0.165, 1.46]],
+   "zone": [[-0.12, 0.10, 0.128, 0.4, 1.44, 1.80]], "sfuma": 0.014, "entrata": 0.5}
+ ],
+ "gonna": {"ossa": 8, "alto": 1.24, "basso": 0.62, "avanti": -0.03, "raggio_alto": [0.18, 0.18], "raggio_basso": [0.27, 0.24], "gamba": 0.1, "fondo": 0.58, "esclusi": [[0.36, 0.8, -0.5, 0.5, 0.4, 1.3]]},
+ "accessori": {
+  "leshy": [
+   {"osso": "mane", "pezzo": 0, "specchio": true, "padre": "head", "punti": [[0.09, -0.14, 2.06], [0.13, -0.24, 1.88], [0.16, -0.29, 1.7], [0.18, -0.3, 1.52], [0.19, -0.29, 1.36]],
+    "pelle": {"modo": "vertice", "ossa": ["head", "neck", "chest", "spine", "shoulder"], "molla": 0.62}},
+   {"osso": "fern", "pezzo": 1, "specchio": true, "padre": "shoulder.$", "da": [0.18, -0.04, 1.74], "a": [0.27, 0.0, 1.84]},
+   {"pezzo": 2, "padre": "chest", "pelle": {"modo": "radice", "ossa": ["chest", "shoulder", "upper_arm", "neck"]}},
+   {"pezzo": 3, "padre": "head", "pelle": {"modo": "vertice"}},
+   {"pezzo": 4, "padre": "chest"}
+  ]
+ },
+ "solo": [
+  {"ossa": ["head"], "zone": [[-0.21, 0.21, -0.02, 0.35, 1.86, 2.3]], "sfuma": 0.035},
+  {"ossa": ["foot.L", "toe.L", "shin.L", "foot.R", "toe.R", "shin.R"], "zone": [[-0.5, 0.5, -0.4, 0.5, -0.05, 0.13]], "sfuma": 0.02}
+ ],
+ "leviga_zone": [
+  {"zone": [[0.18, 0.36, -0.3, 0.1, 1.45, 1.8]], "giri": 16, "sfuma": 0.05}
+ ],
+ "leviga": 8
+}

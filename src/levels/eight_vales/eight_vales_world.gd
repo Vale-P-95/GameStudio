@@ -1,11 +1,12 @@
 ## The lowest of the Eight Vales, built at runtime from `eight_vales_layout.json`
 ## (design/levels/eight-vales/eight-vales-level-design.md): the bamboo gorge with its jade pool,
-## the two waterfalls and the red bridge, the rice terraces and the village on nine shelves above
+## the two waterfalls and the red bridge, the rice terraces and the village on eleven shelves above
 ## the sea of clouds. It reuses the generic parts of StillmereWorld.
 class_name EightValesWorld
 extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/eight_vales/data/"
+const PEOPLE_PATH := DATA_DIR + "eight_vales_people.json"
 const OBJECTS_PATH := DATA_DIR + "eight_vales_objects.json"
 const LEDGES_PATH := DATA_DIR + "eight_vales_ledges.json"
 const ASSET_DIR := "res://assets/art/3d/environments/eight_vales/"
@@ -19,7 +20,7 @@ const PAINTED_PATHS := {"road": [1.5, 1.8], "trail": [0.7, 1.1], "street": [1.3,
 const GROUND_UV_SCALE := 0.16
 const GROUND_NORMAL_DEPTH := 0.9
 const STONE_UV_SCALE := 0.5
-const WIND_BED := "res://audio/ambience/amb_plains_day_01.ogg"
+const WIND_BED := "res://audio/ambience/amb_eight_vales_01.ogg"
 const FALL_BED := "res://audio/ambience/amb_cedar_gorge_01.ogg"
 const BROOK_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
 ## One point of the brook out of this many has its sound.
@@ -164,6 +165,7 @@ func _build_level_content() -> void:
 	banks.name = "RiceBanks"
 	banks.setup(layout.data["lines"]["rice_lips"], height_at)
 	add_child(banks)
+	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_add_sounds()
 
 

@@ -102,7 +102,11 @@ func ground_floor(at: Vector3) -> String:
 	var painted := data.get_control_overlay_id(at)
 	if data.get_control_blend(at) < 0.5:
 		painted = data.get_control_base_id(at)
-	return "paving" if painted == LAYER_STONE and not data.get_control_auto(at) else ""
+	if data.get_control_auto(at):
+		return ""
+	if painted == LAYER_GRAVEL:
+		return "gravel"
+	return "paving" if painted == LAYER_STONE else ""
 
 
 ## With the player come the doors of the houses that have furnished rooms.
@@ -128,7 +132,8 @@ func _build_level_content() -> void:
 	for course: Dictionary in layout.data.get("brooks", []):
 		var brook := Brook.new()
 		brook.name = String(course["id"]).to_pascal_case()
-		brook.setup(course["pts"], float(course["width_m"]), height_at)
+		var look := {"flow": String(course["id"])}
+		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
 	_add_land_bed()
@@ -144,6 +149,15 @@ func _add_land_bed() -> void:
 	bed.name = "LandAudio"
 	bed.ambience = load("res://audio/ambience/amb_plains_day_01.ogg")
 	add_child(bed)
+	for village: Dictionary in layout.data["villages"]:
+		var centre: Array = village["c"]
+		var spot := LandSpot.new()
+		spot.name = "PlainsVillage"
+		spot.stream = load("res://audio/ambience/amb_plains_village_01.ogg")
+		spot.unit_size = 6.0
+		spot.max_distance = float(village["r"]) * 1.5
+		spot.position = Vector3(centre[0], height_at.call(centre[0], centre[1]) + 2.0, centre[1])
+		add_child(spot)
 
 
 ## The hill brook trickles at three points along its course.

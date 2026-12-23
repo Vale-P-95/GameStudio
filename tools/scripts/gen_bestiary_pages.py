@@ -28,8 +28,13 @@ KIND = {"seen": 0, "heard": 1}
 ROUTE = {"observe": 0, "deduce": 1, "fight": 2, "listen": 3}
 WARDENS = {"tarantasio", "humbaba"}
 NAMES = {"hodag": "Hodag", "kappa": "Kappa", "tarantasio": "Tarantasio", "leshy": "Leshy", "squonk": "Squonk",
-         "curupira": "Curupira", "basajaun": "Basajaun", "humbaba": "Ḫumbaba"}
+         "curupira": "Curupira", "basajaun": "Basajaun", "humbaba": "Ḫumbaba",
+         "sasabonsam": "Sasabonsam"}
 TEXTS = {
+    "sasabonsam": {
+        "tales": [("whole", "", "The hunters tell of the thing that waits without moving on the branches. When a man passes below, two hairy legs come down and take him with their hooks. It lifts him into the leaves, and nobody sees him again. So whoever enters the deep forest looks up.")],
+        "curator": "Sasabonsam: forest being of Akan folklore, in Ghana and the lands around it. He sits in the tallest trees with his long legs hanging and takes with his hooked feet the hunters who pass below. The tales kept people out of the deep forest on the days when it had to rest.",
+    },
     "hodag": {
         "tales": [("whole", "", "A beast of the wooded marsh, horned and spined, foul-smelling and loud. It hides near the cut woods and frightens the woodcutters without ever coming close. A timber merchant swore he had caught one and showed it at a fair, behind a curtain, where it moved and bellowed and many paid to look. Later he owned that it was a trick. By then nobody cared. The hodag had been told too many times to stop being true.")],
         "curator": "Hodag: lumberjack folklore of northern Wisconsin, made famous by Eugene Shepard's staged capture near Rhinelander (1893-1896), later admitted to be a hoax.",

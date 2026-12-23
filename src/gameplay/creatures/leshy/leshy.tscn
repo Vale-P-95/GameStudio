@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/creatures/leshy/leshy.gd" id="1_leshy"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/leshy/leshy_rigged.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="3_hurtbox"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.36
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="Shape_hurt"]
+radius = 0.5
+height = 1.9
+
+[node name="Leshy" type="Node3D"]
+script = ExtResource("1_leshy")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Body" type="AnimatableBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
+shape = SubResource("Shape_body")
+
+[node name="Hurtbox" type="Area3D" parent="." node_paths=PackedStringArray("receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hurtbox")
+receiver = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("Shape_hurt")
