@@ -96,6 +96,8 @@ const YARD_BED := "ambience/amb_timber_yard_01.ogg"
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
 const CUTTERS_BED := "ambience/amb_cutters_village_01.ogg"
 const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
+## Radius of the bare hollow under each place where the squonk weeps (m).
+const SQUONK_HOLLOW := 0.95
 
 var objects: ObjectPlacer
 
@@ -187,6 +189,7 @@ func _build_level_content() -> void:
 	_build_cedar_creatures()
 	var camp := layout.poi_position("C06a") + Vector3.UP * 3.0
 	_add_spot(self, "CuttersVillage", load(AUDIO_DIR + CUTTERS_BED), camp, 55.0)
+	_build_squonk_glen()
 
 
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
@@ -572,6 +575,27 @@ func _register_creature(root: Node3D, creature: Node3D, creature_id: String) -> 
 	creature.add_to_group("creature_spawn")
 	creature.set_meta("creature_id", creature_id)
 	root.add_child(creature)
+
+
+## The squonk weeps in its glen at dusk and dissolves if someone runs at it (D-038).
+func _build_squonk_glen() -> void:
+	var squonk := Squonk.new()
+	squonk.name = "Squonk"
+	squonk.position = _ground(layout.poi_position("C05a").x, layout.poi_position("C05a").z)
+	squonk.height_at = height_at
+	squonk.hour_of_day = _hour
+	add_child(squonk)
+	# Its pool of tears must show among the moss.
+	for spot in squonk.temper.spots:
+		ground.bare_spots.append(
+			Vector3(squonk.position.x + spot.x, squonk.position.z + spot.y, SQUONK_HOLLOW)
+		)
+
+
+## The hour on the clock of the land; noon if it has none.
+func _hour() -> float:
+	var clock := get_node_or_null(^"DayNightCycle") as DayNightCycle
+	return clock.time_of_day if clock != null else 12.0
 
 
 ## A looping LandSpot, or a detail heard every `pause.x` to `pause.y` seconds.
