@@ -30,6 +30,9 @@ uniform float wet : hint_range(0.0, 1.0) = 0.0;
 global uniform float street_drying;
 // Timber that water runs over, such as a mill wheel (0 dry, 1 soaked).
 uniform float soaked : hint_range(0.0, 1.0) = 0.0;
+// Weather of a place, painted over the same atlas: rain-worn masonry (city) and rime (ice).
+uniform float grime : hint_range(0.0, 1.0) = 0.0;
+uniform float frost : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 sky_in_water : source_color = vec3(0.30, 0.40, 0.72);
 uniform float grain_colour : hint_range(0.0, 2.0) = 1.0;
 uniform float wood_boost : hint_range(0.0, 2.0) = 1.4;
@@ -42,6 +45,7 @@ varying flat float stone_shift;
 varying vec3 ground_at;
 varying float facing_up;
 varying vec3 local_at;
+varying flat float foot_y;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -59,6 +63,7 @@ float noise(vec2 p) {
 
 void vertex() {
 	local_at = VERTEX;
+	foot_y = MODEL_MATRIX[3].y;
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	stone_shift = floor(hash(floor(MODEL_MATRIX[3].xz * 0.37)) * 8.0) / 8.0;
 	ground_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -153,5 +158,41 @@ void fragment() {
 		ALBEDO = mix(ALBEDO, vec3(0.022, 0.050, 0.010) * (0.5 + specks), weed * 0.9);
 		ROUGHNESS = mix(ROUGHNESS, 0.18 + 0.40 * (1.0 - run) + weed * 0.35, film);
 		SPECULAR = mix(SPECULAR, 0.75, film);
+	}
+	vec2 where = UV * 4096.0;
+	bool masonry = where.y >= 1024.0 && (where.y < 2048.0 || (where.y < 3072.0 && where.x < 2048.0));
+	if (grime > 0.0 && masonry && facing_up < 0.6) {
+		float along = ground_at.x + ground_at.z;
+		float height = ground_at.y - foot_y;
+		// stones of a wall are never one colour: warmer and cooler, lighter and darker
+		float quarry = noise(vec2(along * 1.3, height * 2.7));
+		float patch = noise(vec2(along * 0.35, height * 0.55) + 17.0);
+		ALBEDO *= mix(vec3(1.0), mix(vec3(0.74, 0.76, 0.86), vec3(1.14, 1.05, 0.92), quarry), grime);
+		// what the rain carries down the face, and the splash at the foot
+		float streak = noise(vec2(along * 7.0, height * 0.45)) * noise(vec2(along * 2.1, height * 0.2) + 5.0);
+		streak = smoothstep(0.22, 0.55, streak);
+		float splash = 1.0 - smoothstep(0.1, 1.3, height + (patch - 0.5) * 1.1);
+		float dirt = max(streak * 0.8, splash) * grime;
+		ALBEDO = mix(ALBEDO, ALBEDO * vec3(0.46, 0.46, 0.50), dirt);
+		ROUGHNESS = mix(ROUGHNESS, ROUGHNESS * 0.6, streak * grime);
+	}
+	if (frost > 0.0) {
+		// lie the noise on the face, or walls get diagonal stripes that read as falling snow
+		vec2 face = facing_up > 0.5 ? ground_at.xz : vec2(ground_at.x + ground_at.z, ground_at.y);
+		float broad = noise(face * 1.6);
+		float fine = noise(face * 11.0);
+		// summer green turns to frozen straw
+		float green = clamp((ALBEDO.g - max(ALBEDO.r, ALBEDO.b)) * 9.0, 0.0, 1.0);
+		float grey = dot(ALBEDO, vec3(0.3, 0.6, 0.1));
+		ALBEDO = mix(ALBEDO, vec3(grey) * vec3(1.20, 1.08, 0.88), green * frost);
+		// snow lies on what faces up, thin and broken on the slopes; rime climbs from the foot
+		float lie = smoothstep(0.35, 0.85, facing_up + (broad - 0.5) * 0.7 + (fine - 0.5) * 0.3);
+		float climb = 1.0 - smoothstep(0.0, 0.9, ground_at.y - foot_y + (broad - 0.5) * 0.9);
+		float rime = smoothstep(0.70, 0.95, fine * 0.55 + broad * 0.5);
+		float snow = clamp(max(lie, max(climb * 0.85, rime * 0.55)) * frost, 0.0, 1.0);
+		ALBEDO = mix(ALBEDO, vec3(0.64, 0.72, 0.84) * (0.9 + fine * 0.2), snow);
+		ROUGHNESS = mix(ROUGHNESS, 0.55, snow);
+		NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), lie * frost * 0.7);
+		EMISSION += vec3(0.5, 0.6, 0.8) * step(0.93, noise(face * 60.0)) * snow * 0.25;
 	}
 }
