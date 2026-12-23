@@ -39,7 +39,7 @@ varying float v_tone;
 varying flat vec3 v_tint;
 
 void vertex() {
-	v_shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_open = COLOR.g;
 	v_tone = COLOR.b;
 	// A far block joins trees of several tints: theirs travels with each instance.
@@ -53,9 +53,6 @@ void vertex() {
 }
 
 void fragment() {
-	if (far_cut(FRAGCOORD.xy)) {
-		discard;
-	}
 	vec4 tex = texture(leaves_tex, UV);
 	// Sprays seen edge-on give thin lines: they dissolve instead.
 	vec3 face = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));

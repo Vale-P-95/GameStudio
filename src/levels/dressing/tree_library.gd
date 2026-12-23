@@ -72,6 +72,7 @@ static func level_count() -> int:
 ## Mesh of a model ("tree_oak_a") wearing the paint of `atlas` ("oak"). The levels of detail
 ## live inside it, so one node or one MultiMesh is enough. Null when a file is missing.
 ## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
+## One more distance in `ends` than the models need adds a last level, made by ThinMesh.
 static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
 	var key := "%s|%s|%s|%d" % [model, atlas, ends, finest]
 	if _meshes.has(key):
@@ -82,6 +83,8 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 		if source == null:
 			return null
 		levels.append(source)
+	if ends.size() >= levels.size():
+		levels.append(ThinMesh.of(levels[-1]))
 	var joined := ArrayMesh.new()
 	for part: String in ["bark", "leaves", "cut"]:
 		LodMesh.join(joined, levels, ends, part)
