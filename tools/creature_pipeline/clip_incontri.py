@@ -256,7 +256,8 @@ def kappa(c, S):
     def marcia_kappa(sorg, corsa=False, stanco=False):
         car = dict(KAPPA)
         if corsa:
-            car.update(ritmo=1.22, passo=1.30, alza=0.95, rimbalzo=1.25, dondola=5.0, braccia=1.0, basso=0.02)
+            # insegue a 4 m/s su gambe di 13 cm: falcata lunga e cadenza alta, altrimenti i piedi pattinano
+            car.update(ritmo=1.60, passo=2.0, alza=1.2, rimbalzo=1.25, dondola=5.0, braccia=1.0, basso=0.045)
         if stanco:
             car.update(ritmo=0.70, passo=0.70, alza=0.62, rimbalzo=1.2, dondola=8.5, basso=0.045, braccia=0.55, posa={"upper_arm": (8, -4, 0), "forearm": (10, 0, 6)})
         m = cammina(c, S, car, sorg, tronco=0.45, corsa=corsa, curva=10 if corsa else 9 if stanco else 0)

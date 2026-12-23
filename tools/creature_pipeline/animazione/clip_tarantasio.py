@@ -7,7 +7,7 @@ coda e muggisce ad arco, con testa e coda fuori dall'acqua. I tempi dei colpi ar
 import math
 
 from clip_quadrupede import Channels, Clip, Rig, Steps, paw, reared, run_gait, run_slide, walk_channels
-from motore import LEGS, Gait, Settle, blend_feet, smooth
+from motore import LEGS, Fluida, Gait, Settle, blend_feet, smooth
 
 TAU = 2 * math.pi
 CROC_PHASES = {"hind.L": 0.0, "front.R": 0.40, "hind.R": 0.5, "front.L": 0.90}
@@ -396,4 +396,5 @@ def clips(sk, cfg):
     out.append(lunge(rig, cfg, *at["affondo"]["tempi"], "Attack"))  # colpo di riserva di CreatureAnimator
     for clip in out:
         Settle(sk, clip)
+        Fluida(sk, clip)
     return out
