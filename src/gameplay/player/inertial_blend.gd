@@ -32,6 +32,9 @@ const NO_DIRECTION := 0.05
 			mixer.mixer_applied.connect(_on_mixer_applied)
 ## Bones whose position is blended too. Missing names are skipped.
 @export var position_bones: Array[StringName] = [&"root", &"DEF-hips"]
+## Applications of `mixer` after a request that still show the old pose. An
+## AnimationTree state machine that cuts (xfade 0) needs one.
+@export var skip_applies := 1
 ## Furthest, in radians, that the old velocity may carry a bone off its path.
 @export_range(0.0, 1.0, 0.01) var max_bulge_angle: float = 0.25
 ## The same for positions, in metres.
@@ -60,6 +63,8 @@ var _target_rotation: Array[Quaternion] = []
 var _target_position: PackedVector3Array = []
 var _pending := 0.0
 var _armed := false
+## Mixer applications still showing the old clip: a tree cut shows one tick late.
+var _skip := 0
 ## True on the tick after a capture, when the new clip's velocity is first known.
 var _correct := false
 var _has_history := false
@@ -71,6 +76,7 @@ var _has_history := false
 func request(duration: float) -> void:
 	_pending = maxf(duration, 0.0)
 	_armed = mixer == null
+	_skip = 0 if mixer == null else skip_applies
 
 
 ## Forgets the history and every offset, so the next pose shows as it is (respawn).
@@ -197,6 +203,9 @@ func _resize(count: int) -> void:
 
 
 func _on_mixer_applied() -> void:
+	if _skip > 0:
+		_skip -= 1
+		return
 	if _pending > 0.0:
 		_armed = true
 

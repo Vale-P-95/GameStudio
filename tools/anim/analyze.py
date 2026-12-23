@@ -12,12 +12,12 @@ for r in records:
         # Stance foot: the lower one, when it is near the ground.
         i = 0 if r["feet"][0][1] < r["feet"][1][1] else 1
         height = r["feet"][i][1] - r["body_y"]
-        if height < 0.16:
+        if height < 0.12:
             a, b = prev["feet"][i], r["feet"][i]
             s["slide"].append(math.hypot(b[0] - a[0], b[2] - a[2]) * 60)
     prev = r
 for name, s in steps.items():
-    slide = sum(s["slide"]) / len(s["slide"]) if s["slide"] else 0.0
+    slide = sorted(s["slide"])[len(s["slide"]) // 2] if s["slide"] else 0.0
     jumps = sorted(s["jumps"], reverse=True)
     peak = jumps[0] if jumps else (0, "")
     snaps = sum(1 for j, _ in jumps if j > 18)

@@ -46,6 +46,8 @@ const SIDES: Array[String] = ["L", "R"]
 const HIPS_BONE := "DEF-hips"
 ## Longest the leg gets, as a share of thigh plus shin, so the knee never snaps.
 const MAX_EXTENSION := 0.995
+## The knee is taken to stand at least this far ahead of the hip-ankle line (m).
+const MIN_BEND := 0.025
 ## Lift over the rest height (m) under which a foot may plant, and over which it
 ## is let go.
 const PLANT_LIFT := 0.07
@@ -98,6 +100,14 @@ var _last_origin: Vector3 = Vector3.ZERO
 var _fresh: bool = true
 var _dip: float = 0.0
 var _dip_speed: float = 0.0
+
+
+## Lets go of the legs at once, with no easing: for a tumble, where a solve
+## half applied would wring the knees. The inertial blend hides the change.
+func drop() -> void:
+	active_weight = 0.0
+	_weight = 0.0
+	reset()
 
 
 ## Forgets all locks and smoothing; call after a teleport or respawn.
@@ -156,7 +166,10 @@ static func solve_leg(
 	var bend := (knee - hip) - old_axis * (knee - hip).dot(old_axis)
 	# A nearly straight leg has no trustworthy bend: lean on `forward`.
 	var hint := forward - old_axis * forward.dot(old_axis)
-	bend += hint.normalized() * maxf(0.01 - bend.length(), 0.0)
+	# Knees only ever bend forward: a straight or locked-back one is pushed there,
+	# or a hair of difference would flip it from one frame to the next.
+	var ahead := hint.normalized()
+	bend += ahead * maxf(MIN_BEND - bend.dot(ahead), 0.0)
 	bend = Quaternion(old_axis, axis) * bend
 	bend = (bend - axis * bend.dot(axis)).normalized()
 	var along := (upper * upper - lower * lower + reach * reach) / (2.0 * reach)

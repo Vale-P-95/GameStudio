@@ -141,6 +141,10 @@ const RISE_TIME_MIN := 0.2
 const RISE_TIME_MAX := 0.55
 ## Fall speed (m/s) from which the knees give on touchdown.
 const DIP_MIN_SPEED := 2.0
+## Off the floor for less than this and not falling fast (steps going down) is
+## still walking: no flight pose.
+const AIR_GRACE := 0.12
+const AIR_GRACE_SPEED := 3.5
 ## Gameplay states in which the feet are put on the ground.
 const PLANTED_STATES: Array[Player.State] = [
 	Player.State.MOVE, Player.State.BLOCK, Player.State.AIM, Player.State.HURT,
@@ -277,6 +281,7 @@ var _blend: InertialBlend
 var _planter: FootPlanter
 var _family: StringName = &""
 var _running_jump := false
+var _air_time := 0.0
 
 
 func _ready() -> void:
@@ -319,10 +324,15 @@ func _physics_process(delta: float) -> void:
 		_lift_model(move_toward(_aim_lift, 0.0, delta))
 	_hold_string(delta)
 	_push_pitch(delta)
+	_air_time = 0.0 if player.is_on_floor() else _air_time + delta
+	var grounded := is_grounded(_air_time, player.velocity.y)
 	if _planter != null:
-		var planted := player.is_on_floor() and player.state in PLANTED_STATES
-		_planter.active_weight = 1.0 if planted else 0.0
-	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
+		var planted := grounded and player.state in PLANTED_STATES
+		if player.state in [Player.State.DODGE, Player.State.ROLL]:
+			_planter.drop()
+		else:
+			_planter.active_weight = 1.0 if planted else 0.0
+	var wanted := pick(player.state, grounded, player.velocity.y)
 	# A landing gives way as soon as Wren sets off again, so the legs never slide.
 	if current == &"land" and player.state == Player.State.MOVE and not _running_jump:
 		if flat.length() > player.stats.stroll_speed:
@@ -432,6 +442,11 @@ func _lift_model(lift: float) -> void:
 	var model := animation_player.get_node(animation_player.root_node) as Node3D
 	model.position.y += lift - _aim_lift
 	_aim_lift = lift
+
+
+## True on the floor, and through the short hops of a flight of steps. Pure.
+static func is_grounded(air_time: float, vertical_speed: float) -> bool:
+	return air_time < AIR_GRACE and absf(vertical_speed) < AIR_GRACE_SPEED
 
 
 ## The animation state for a gameplay state. Pure, so tests can check it.

@@ -153,6 +153,8 @@ func test_request_after_the_mixer_tick_waits_for_the_new_pose() -> void:
 	add_child(player)
 	auto_free(player)
 	_blend.mixer = player
+	# An AnimationPlayer shows the new clip at once: nothing to skip.
+	_blend.skip_applies = 0
 	player.play(&"a")
 	for i in 3:
 		await get_tree().physics_frame
