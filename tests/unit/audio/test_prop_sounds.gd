@@ -19,5 +19,12 @@ func test_pewter_tankards_ring_and_wooden_ones_knock() -> void:
 	assert_str(PropSounds.format_for(&"tankard", "tankard_staves_01", true)).contains("wood_set")
 
 
+func test_the_inn_follows_the_hour() -> void:
+	assert_str(InteriorVisits.bed_name_of(&"inn_common", 20.0)).is_equal("inn_evening")
+	assert_str(InteriorVisits.bed_name_of(&"inn_common", 11.0)).is_equal("inn_quiet")
+	assert_str(InteriorVisits.bed_name_of(&"inn_common", 2.0)).is_equal("inn_night")
+	assert_str(InteriorVisits.bed_name_of(&"inn_cellar", 20.0)).is_equal("cellar")
+
+
 func test_unknown_kind_is_silent() -> void:
 	assert_str(PropSounds.format_for(&"anvil", "anvil_00", false)).is_empty()

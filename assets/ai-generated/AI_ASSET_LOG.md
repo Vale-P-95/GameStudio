@@ -446,4 +446,11 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 | `amb_room_tower` | Inside the top room of a wooden watch tower: gentle wind passing through open windows, beams creaking softly once in a while. Seamless loop. |
 | `amb_room_barn` | Room tone of a large wooden barn full of grain sacks: hollow still air, straw rustling faintly, a wood creak, a pigeon cooing once far up in the rafters. Seamless loop. |
 
+| `prop_rope_set` | A heavy bundle of thick rope dropped flat on a wooden floor, one dull soft thud. |
+| `prop_rope_lift` (due versioni) | A thick ship rope pulled tight, one short low creak of twisted fibres under tension. |
+| `prop_rope_lift` (una versione) | A coarse hemp rope sliding quickly through a gloved hand, one short dry swish. |
+| `amb_room_inn_night` | An empty old wooden inn room at quiet hours: a fireplace crackling gently, a floorboard or chair creaking now and then. Seamless loop, no people. |
+| `amb_room_inn_quiet` | A small quiet tavern where just two or three people talk in low relaxed voices at a far table, warm wooden room, unintelligible words. Seamless loop. |
+| `amb_room_inn_evening` | A lively medieval village tavern: cheerful crowd chatter, wooden spoons in clay bowls, mugs and plates clinking, an occasional hearty laugh. Seamless loop. |
+
 `prop_bucket_set` riusa la versione scelta del secchio al pozzo.
