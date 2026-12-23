@@ -6,6 +6,7 @@ exports skeleton + clips to <out dir>/<prefix>.glb and prints a RESULT line with
 phase frames and the foot slide measured on the retargeted skeleton.
 """
 
+import os
 import sys
 
 import bpy
@@ -67,21 +68,16 @@ rel = {n: (rest_m[par[n]].inverted() @ rest_m[n]) if par[n] else rest_m[n] for n
 for pb in rig.pose.bones:
     pb.rotation_mode = "QUATERNION"
 
-# relaxed finger pose taken from the current idle clip
-fingers = {}
-idle = next((a for a in bpy.data.actions if a.name.startswith("Idle")), None)
-if idle:
-    rig.animation_data_create()
-    rig.animation_data.action = idle
-    if idle.slots:
-        rig.animation_data.action_slot = idle.slots[0]
-    bpy.context.scene.frame_set(int(idle.frame_range[0]))
-    for n in order:
-        if "f_" in n or "thumb" in n or "palm" in n:
-            fingers[n] = rig.pose.bones[n].rotation_quaternion.copy()
-    rig.animation_data.action = None
 for a in list(bpy.data.actions):
     bpy.data.actions.remove(a)
+
+# relaxed open hand (degrees of flexion per phalanx, chosen by the animation bench): the Idle clip is a fist
+RELAXED = {"f_index": (12, 22, 10), "f_middle": (18, 28, 14), "f_ring": (24, 34, 18),
+           "f_pinky": (30, 38, 20), "thumb": (0, 15, 12)}
+fingers = {f"DEF-{k}.0{i + 1}.{side}": Quaternion((1, 0, 0), np.radians(v))
+           for k, angles in RELAXED.items() for i, v in enumerate(angles) for side in "LR"}
+assert set(fingers) <= set(order)
+MODE = os.environ.get("MODE", "jump")  # jump | cycle (walk/run on the spot) | roll
 
 head = lambda n: np.array(rest_m[n].translation)
 
@@ -125,7 +121,7 @@ def smooth(a, sigma):
 
 
 for src in Q:
-    Q[src] = smooth(Q[src], 0.8)
+    Q[src] = smooth(Q[src], 1.4 if MODE == "roll" else 0.8)
     Q[src] /= np.linalg.norm(Q[src], axis=1, keepdims=True)
 
 # ---- trajectory, ground and foot contacts -------------------------------------------------
@@ -152,6 +148,9 @@ while f < T:
     lows.append(np.percentile(toe_z[f:g + 1].min(1), 25))
     f = g + 1
 floor = np.interp(np.arange(T), mid, lows)
+if MODE == "roll":
+    radius = np.array([0.09 if n in ("Hips", "Spine1", "Spine2", "Chest", "Head") else 0.03 for n in names[1:]])
+    floor = smooth((sm[:, :, 2] - radius).min(1)[:, None], 3.0)[:, 0]
 sm = sm.copy()
 sm[:, :, 2] -= floor[:, None]
 feet = {S: sm[:, J[S + "Foot"]] for S in ("Left", "Right")}
@@ -206,9 +205,10 @@ def spans(mask):
     return out
 
 
+pinned = contact if MODE == "jump" else {S: np.zeros(T, bool) for S in contact}
 for S in A:  # plant the feet: one position for the whole contact, blended in and out
     raw = A[S].copy()
-    for a, b in spans(contact[S]):
+    for a, b in spans(pinned[S]):
         if b - a < 2:
             continue
         pin = np.median(raw[a:b + 1], axis=0)
@@ -218,9 +218,10 @@ for S in A:  # plant the feet: one position for the whole contact, blended in an
             A[S][f] = raw[f] * (1 - w) + pin * w
     A[S][:, 2] = np.maximum(A[S][:, 2], ankle_w * 0.9)
 
-airborne = ~grounded
-air = max(spans(airborne), key=lambda s_: s_[1] - s_[0])
-takeoff, landing = max(air[0] - 1, 0), min(air[1] + 1, T - 1)
+if MODE == "jump":
+    airborne = ~grounded
+    air = max(spans(airborne), key=lambda s_: s_[1] - s_[0])
+    takeoff, landing = max(air[0] - 1, 0), min(air[1] + 1, T - 1)
 
 
 # ---- pose building --------------------------------------------------------------------------
@@ -243,6 +244,8 @@ def pose_frame(f, hips_pos, ankles):
                 axis, ang = delta.to_axis_angle()
                 ang = (ang + np.pi) % (2 * np.pi) - np.pi
                 q = neutral @ (neutral.inverted() @ Quaternion(axis, np.clip(ang, -0.61, 0.61)) @ neutral)
+        if src.endswith("ForeArm"):
+            q = hinge_clamp(M[p], p, n, q)
         M[n] = Matrix.LocRotScale(pos, q, None)
         for S, side_ in (("Left", "L"), ("Right", "R")):
             if n == "DEF-thigh." + side_:
@@ -258,6 +261,21 @@ L2 = {s_: np.linalg.norm(head("DEF-foot." + s_) - head("DEF-shin." + s_)) for s_
 
 def aim(q, cur, want):
     return Vector(cur).normalized().rotation_difference(Vector(want).normalized()) @ q
+
+
+def hinge_clamp(upper_world, upper, fore, q, limit=np.radians(20)):
+    """Keep the elbow a hinge: at most `limit` of sideways bend (single-camera estimates drift)."""
+    frame = rest_m[upper].to_3x3().normalized()
+    straight = frame.inverted() @ (rest_m[fore].translation - rest_m[upper].translation).normalized()
+    side = frame.inverted() @ Vector((0, -1, 0))  # elbows fold forwards
+    axis = straight.cross(side - straight * side.dot(straight)).normalized()
+    up = upper_world.to_quaternion()
+    d = up.inverted() @ (q @ Vector((0, 1, 0)))
+    off = np.arcsin(np.clip(d.dot(axis), -1, 1))
+    if abs(off) <= limit:
+        return q
+    want = (d - axis * d.dot(axis)).normalized() * np.cos(limit) + axis * np.sin(limit) * np.sign(off)
+    return (up @ d).rotation_difference(up @ want) @ q
 
 
 def solve_thigh(M, n, side_, f, target, src):
@@ -284,6 +302,29 @@ def solve_shin(M, n, side_, f, target):
     origin = (M[par[n]] @ rel[n]).translation
     q_shin = Quaternion(Q[("Left" if side_ == "L" else "Right") + "Shin"][f])
     return Matrix.LocRotScale(origin, aim(q_shin, q_shin @ Vector((0, 1, 0)), Vector(target) - origin), None)
+
+
+def limit_pops(frames):
+    """A compressed take can snap a joint: limit each bone's turn between two frames, keep the elbows
+    hinged, then re-attach every bone to its parent."""
+    for n in order:
+        qs = [f_[n].to_quaternion() for f_ in frames]
+        for _ in range(8):
+            for i in range(1, len(qs) - 1):
+                turn = qs[i - 1].rotation_difference(qs[i]).angle
+                if min(turn, 2 * np.pi - turn) > np.radians(35):
+                    qs[i] = qs[i - 1].slerp(qs[i + 1], 0.5)
+                    frames[i][n] = Matrix.LocRotScale(frames[i][n].translation, qs[i], None)
+    for M in frames:
+        for n in order:
+            p = par[n]
+            if p is None:
+                continue
+            q = M[n].to_quaternion()
+            if n.startswith("DEF-forearm.") and p.startswith("DEF-upper_arm."):
+                q = hinge_clamp(M[p], p, n, q)
+            pos = M[n].translation if n == "DEF-hips" else (M[p] @ rel[n]).translation
+            M[n] = Matrix.LocRotScale(pos, q, None)
 
 
 def write(name, frames):
@@ -317,6 +358,59 @@ def write(name, frames):
     return act
 
 
+def export(extra):
+    for pb in rig.pose.bones:
+        pb.matrix_basis = Matrix.Identity(4)
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        bpy.data.objects.remove(o)
+    bpy.ops.export_scene.gltf(filepath=f"{OUT}/{PREFIX}.glb", export_format="GLB", export_animations=True,
+                              export_animation_mode="ACTIONS", export_optimize_animation_size=False,
+                              use_selection=False)
+    print("RESULT", {"frames": T, "K": round(float(K), 3), **extra})
+
+
+if MODE == "cycle":
+    # best period: the pose that repeats most closely; the residual is spread over the loop
+    pose = np.concatenate([Q[n] for n in MAP], 1)
+    lo, hi = int(os.environ.get("PMIN", 14)), int(os.environ.get("PMAX", 45))
+    _, s0, p = min((np.mean((pose[i:i + 3] - pose[i + p:i + p + 3]) ** 2), i, p)
+                   for p in range(lo, hi) for i in range(4, T - p - 6))
+    w = np.linspace(0, 1, p + 1)
+    for n in Q:
+        Q[n][s0:s0 + p + 1] -= w[:, None] * (Q[n][s0 + p] - Q[n][s0])
+        Q[n][s0:s0 + p + 1] /= np.linalg.norm(Q[n][s0:s0 + p + 1], axis=1, keepdims=True)
+    rel_a = {S: A[S] - H * np.array([1, 1, 0]) for S in A}
+    z = H[s0:s0 + p + 1, 2].copy()
+    z -= w * (z[-1] - z[0])
+    for S in rel_a:
+        seg = rel_a[S][s0:s0 + p + 1]
+        seg -= w[:, None] * (seg[-1] - seg[0])
+    mean_y = H[s0:s0 + p, 1].mean() * 0
+    frames = [pose_frame(s0 + i, np.array([0, mean_y, z[i]]), {S: rel_a[S][s0 + i] for S in A}) for i in range(p + 1)]
+    write(PREFIX, frames)
+    v = []  # natural ground speed: how fast the planted foot travels back under the hips
+    for side_ in "LR":
+        pts = np.array([fr["DEF-foot." + side_].translation for fr in frames])
+        low = pts[:-1, 2] < pts[:, 2].min() + 0.05
+        v += list(np.diff(pts[:, 1])[low] * FPS)
+    export({"start": s0, "period_frames": p, "period_s": round(p / FPS, 2),
+            "speed_m_s": round(float(np.median(np.abs(v))), 2)})
+    sys.exit()
+
+if MODE == "roll":
+    # from the first drop of the hips to the recovery, hips kept over the origin, resampled to LEN frames
+    low = H[:, 2] < 0.85 * np.percentile(H[:, 2], 90)
+    a_, b_ = max(spans(low), key=lambda s_: H[s_[0]:s_[1] + 1, 2].max() - H[s_[0]:s_[1] + 1, 2].min())
+    a_, b_ = max(a_ - 10, 0), min(b_ + int(os.environ.get("TAIL", 6)), T - 1)
+    ids = np.linspace(a_, b_, int(os.environ.get("LEN", 27))).round().astype(int)
+    frames = [pose_frame(f, H[f] * np.array([0, 0, 1]), {S: A[S][f] - H[f] * np.array([1, 1, 0]) for S in A})
+              for f in ids]
+    limit_pops(frames)
+    write(PREFIX, frames)
+    export({"from": int(a_), "to": int(b_), "captured_s": round((b_ - a_) / FPS, 2),
+            "clip_s": round((len(ids) - 1) / FPS, 2)})
+    sys.exit()
+
 full = [pose_frame(f, H[f], {S: A[S][f] for S in A}) for f in range(T)]
 write(PREFIX + "_full", full)
 
@@ -336,17 +430,18 @@ def in_place(f, hips_z=None):
     return pose_frame(f, h, ank)
 
 
-n_start = 8  # 0.25 s, the length the animator gives the jump one-shot
-a0 = max(takeoff - 2, 0)
+n_start = 8  # 0.27 s, the length the animator gives the jump one-shot
+# load, push and arm swing, compressed into the one-shot: hips follow the take while the feet are down
+ids = np.linspace(max(takeoff - 28, 0), min(takeoff + 4, air[1]), n_start + 1).round().astype(int)
 start = []
-for i in range(n_start + 1):
-    f = min(a0 + i, T - 1)
-    w = min(max((f - takeoff) / max(1, a0 + n_start - takeoff), 0.0), 1.0)
+for f in ids:
+    w = min(max((f - takeoff) / max(1, ids[-1] - takeoff), 0.0), 1.0)
     start.append(in_place(f, H[min(f, takeoff), 2] * (1 - w) + (stand + 0.03) * w))
+limit_pops(start)
 write(PREFIX + "_Jump_Start", start)
 # airborne loop: from the pose after take-off to the apex and back, closing on itself
-mid0 = min(a0 + n_start, air[1])
-mid1 = min(mid0 + 14, max(mid0 + 1, air[1] - 2))
+mid1 = max(landing - 4, int(ids[-1]) + 2)
+mid0 = max(mid1 - 12, int(ids[-1]))
 ids = list(range(mid0, mid1 + 1)) + list(range(mid1 - 1, mid0, -1))
 write(PREFIX + "_Jump_Loop", [in_place(f, stand + 0.03) for f in ids + [mid0]])
 # absorb at captured speed, then drive up and out twice as fast: the game needs control back soon

@@ -30,6 +30,11 @@ func setup(info: Dictionary, item: Dictionary, layer: int) -> void:
 	_add_body(piece, layer)
 	for door: Dictionary in info.get("doors", []):
 		_add_door(piece, door, bool(item.get("open", false)))
+	# A leaf in its doorway throws no shadow worth its draws: the catalogue can turn them off.
+	if not info.get("door_shadows", true):
+		for leaf in find_children("*", "MeshInstance3D", false, false):
+			if leaf.is_in_group(DOOR_GROUP):
+				leaf.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if info.has("sails"):
 		var hub := Node3D.new()
 		hub.name = "Sails"

@@ -30,12 +30,12 @@ const SAND_UNDER_CLIFF := 1.0
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7}
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.96, 1.60, 1.12),
+	"rock_tint": Vector3(1.92, 1.68, 1.16),
 	"moss_gain": 0.22,
 	"moss_light": Color("#98A050"),
 	"moss_deep": Color("#56703A"),
 	"ink_color": Color("#3A2A2C"),
-	"shadow_tint": Color(0.62, 0.55, 0.62),
+	"shadow_tint": Color(0.64, 0.58, 0.55),
 }
 const SEA_LOOK := {
 	"deep_color": Color("#0C5A72"),
@@ -47,6 +47,7 @@ const SEA_LOOK := {
 	"sky_shine": 0.32,
 	"foam_distance": 0.34,
 	"foam_strength": 0.9,
+	"glitter": 1.0,
 	"wave_scale": 0.07,
 	"wave_strength": 0.85,
 	"fresnel_strength": 0.24,
@@ -153,6 +154,10 @@ func _build_level_content() -> void:
 	walls.use(ROCK_DIR, ROCK_TILES, DATA_DIR + "narrows_boulders.json")
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), ROCK_LOOK)
+	# One material for walls, boulders and cave: most of the strait is rock on screen.
+	(walls.get_child(0) as MeshInstance3D).material_override.set_shader_parameter(
+		"skip_unseen", true
+	)
 	var cave := ScyllaCave.new()
 	cave.name = "ScyllaCave"
 	add_child(cave)
