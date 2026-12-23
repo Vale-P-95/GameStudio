@@ -1287,6 +1287,87 @@ msgstr "Nel quaderno: {name}"
 msgid "UI.COLL.FAMILY_DONE"
 msgstr "{name} di Stillmere: raccolta completa."
 
+msgid "UI.HUD.OPEN_CHEST"
+msgstr "{key}  Apri la cassa"
+
+msgid "UI.HUD.OPEN_STALL"
+msgstr "{key}  Guarda le armi in vendita"
+
+msgid "UI.ARMS.FOUND"
+msgstr "Trovata: {name}. Si sceglie al banco di un rifugio"
+
+msgid "UI.ARMS.COINS"
+msgstr "+{count} monete"
+
+msgid "UI.ARMS.THANKS"
+msgstr "Chi vive con lei ti ringrazia: +{count} monete"
+
+msgid "Woodcutters' bow"
+msgstr "Arco dei boscaioli"
+
+msgid "Leather sling"
+msgstr "Fionda di cuoio"
+
+msgid "Punt pole"
+msgstr "Pertica da barca"
+
+msgid "UI.ARMS.STALL"
+msgstr "Bottega delle armi"
+
+msgid "UI.ARMS.RACK"
+msgstr "Rastrelliera"
+
+msgid "UI.ARMS.OPEN"
+msgstr "Scegli le armi"
+
+msgid "UI.ARMS.PURSE"
+msgstr "Monete: {coins}"
+
+msgid "UI.ARMS.COUNT"
+msgstr "Armi trovate: {count}"
+
+msgid "UI.ARMS.PRICE"
+msgstr "{name}  ·  {price} monete"
+
+msgid "UI.ARMS.FREE"
+msgstr "{name}  ·  in dono"
+
+msgid "UI.ARMS.OWNED"
+msgstr "{name}  ·  già tua"
+
+msgid "UI.ARMS.BUNDLE"
+msgstr "Da chi ti ha raccontato la creatura: {list}"
+
+msgid "UI.ARMS.DISCOUNT"
+msgstr "Le pagine complete di questa terra abbassano il prezzo dei pezzi più belli."
+
+msgid "UI.ARMS.FREE_PIECE"
+msgstr "Tutte le pagine di questa terra sono complete: uno dei pezzi più belli è un dono."
+
+msgid "UI.ARMS.SLOT_1"
+msgstr "Prima arma: {name}"
+
+msgid "UI.ARMS.SLOT_2"
+msgstr "Seconda arma: {name}"
+
+msgid "UI.ARMS.SLOT_SLING"
+msgstr "Fionda: {name}"
+
+msgid "UI.ARMS.NONE"
+msgstr "nessuna"
+
+msgid "UI.ARMS.NUMBERS"
+msgstr "Danno {damage} ({hit})  ·  Equilibrio {posture}  ·  Portata {reach}%  ·  Ritmo {speed}%"
+
+msgid "UI.ARMS.SLASH"
+msgstr "taglio"
+
+msgid "UI.ARMS.PIERCE"
+msgstr "punta"
+
+msgid "UI.ARMS.BLUNT"
+msgstr "urto"
+
 msgid "UI.HUD.TAKE_KEEPSAKE"
 msgstr "{key}  Raccogli: {name}"
 

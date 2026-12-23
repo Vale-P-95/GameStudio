@@ -154,6 +154,12 @@ python assets/art/3d/weapons/scripts/make_regional_resources.py                 
 
 Confronti con le tavole: `production/qa/evidence/armi-regionali/`.
 
+### Dove si trovano nel gioco (24/12/2026)
+
+Luoghi, casse, botteghe e prezzi: `src/resources/weapons/regional/weapon_finds.json` (regole in `design/mechanics/armi-oggetti-valuta.md` §15).
+Gli oggetti attorno (ceppo, zaino, cassa, banco, rastrelliera) sono in `../props/binder_kit/`, fatti da `scripts/build_binder_kit.py`.
+Per rivederle sul posto: `tools/godot/capture_finds.gd`.
+
 ## Da fare
 
 Mancano ancora il segno dei pezzi rodati (serve prima lo stato "rodato" nei dati) e i modelli definitivi delle tracce dei Warden.
