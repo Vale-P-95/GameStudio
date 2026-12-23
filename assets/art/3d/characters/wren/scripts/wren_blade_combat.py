@@ -40,6 +40,8 @@ TILT = math.radians(28.0)
 BLADE_OPEN = (30.0, 92.0)
 # The traced poses were measured with a slightly wider wrist.
 BLADE_OPEN_TRACED = (22.0, 94.0)
+# Largest turn of an arm bone between two frames of a traced cut, degrees.
+MAX_ARM_STEP = 52.0
 # The smallest finger closes tightest, following the slant of the handle.
 FINGER_CLOSE = {"index": 0.86, "middle": 0.95, "ring": 1.04, "pinky": 1.12}
 # The free hand: loose curl per finger and where its thumb rests.
@@ -539,16 +541,53 @@ def traced_cut(data):
     length = keys[-1][0]
     frames = round(length * FPS)
     channels = [c for c in keys[0][1] if c not in data["body"]]
+    posed_frames, turns = [], []
     for f in range(frames + 1):
         t = length * f / frames
         p = {c: spline(keys, c, t) for c in channels}
         p.update(body_at(t, data))
         apply(p)
-        for n in arms:
-            q = Quaternion([spline(tracks[n][i], "q", t) for i in range(4)])
-            PB[n].matrix_basis = Matrix.LocRotScale(PB[n].matrix_basis.to_translation(), q.normalized(), None)
-        update()
+        posed_frames.append(p)
+        turns.append({n: Quaternion([spline(tracks[n][i], "q", t) for i in range(4)]).normalized() for n in arms})
+    calm_arms(posed_frames, turns, arms)
+    for p, turn in zip(posed_frames, turns):
+        apply(p)
+        turn_arms(turn)
         yield
+
+
+def turn_arms(turn):
+    for n, q in turn.items():
+        PB[n].matrix_basis = Matrix.LocRotScale(PB[n].matrix_basis.to_translation(), q, None)
+    update()
+
+
+def calm_arms(poses, turns, arms):
+    """Spread the fastest turns of the arms over their neighbour frames. A cut
+    played faster than it is baked (AttackData.tempo) must still not snap."""
+    for _ in range(40):
+        seen = []
+        for p, turn in zip(poses, turns):
+            apply(p)
+            turn_arms(turn)
+            seen.append([PB[n].matrix.to_quaternion() for n in arms])
+        fast = set()
+        for f in range(1, len(seen)):
+            for a, b in zip(seen[f - 1], seen[f]):
+                if abs(a.dot(b)) < math.cos(math.radians(MAX_ARM_STEP / 2)):
+                    fast.update((f - 1, f))
+        if not fast:
+            return
+        old = [dict(t) for t in turns]
+        for f in fast:
+            if 0 < f < len(turns) - 1:
+                for n in arms:
+                    mid = old[f][n]
+                    total = [2.0 * c for c in mid]
+                    for near in (old[f - 1][n], old[f + 1][n]):
+                        sign = 1.0 if near.dot(mid) >= 0 else -1.0
+                        total = [t + sign * c for t, c in zip(total, near)]
+                    turns[f][n] = Quaternion(total).normalized()
 
 
 def traced_guard(seconds=2.0):
