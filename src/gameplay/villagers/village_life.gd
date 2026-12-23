@@ -46,7 +46,7 @@ static func _prop(data: Dictionary, height_at: Callable, settings: Dictionary) -
 	var prop := (load(data["model"]) as PackedScene).instantiate() as Node3D
 	var x := float(data["at"][0])
 	var z := float(data["at"][1])
-	prop.position = Vector3(x, float(height_at.call(x, z)), z)
+	prop.position = Vector3(x, VillagerRoutine.ground_height(height_at, Vector2(x, z)), z)
 	prop.rotation_degrees.y = float(data["yaw"])
 	for node in prop.find_children("*", "MeshInstance3D", true, false):
 		(node as MeshInstance3D).visibility_range_end = float(settings["visible_to"])
