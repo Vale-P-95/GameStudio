@@ -20,7 +20,8 @@ const VISIBLE_TO := 220.0
 
 
 ## `data` is the "sawmill_water" entry of the layout: "flume" [x, y, z] of the flume piece and
-## "cascade" [x, y of the water above, z, yaw in degrees, width, drop].
+## "cascades": each
+## [x, y of the water above, z, yaw in degrees, width, drop].
 func setup(data: Dictionary) -> void:
 	var flume: Array = data["flume"]
 	var strip := MeshInstance3D.new()
@@ -36,14 +37,15 @@ func setup(data: Dictionary) -> void:
 	strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	strip.visibility_range_end = VISIBLE_TO
 	add_child(strip)
-	var cascade: Array = data["cascade"]
-	var fall := Waterfall.new()
-	fall.name = "Cascade"
-	fall.position = Vector3(cascade[0], cascade[1], cascade[2])
-	fall.rotation_degrees.y = float(cascade[3])
-	# No spray: on a step this low it hides the stones in a fog.
-	fall.setup(float(cascade[4]), float(cascade[5]), 0.0, false)
-	add_child(fall)
+	# Two uneven tongues with a stone between them, rather than one straight sheet.
+	for cascade: Array in data["cascades"]:
+		var fall := Waterfall.new()
+		fall.name = "Cascade%d" % get_child_count()
+		fall.position = Vector3(cascade[0], cascade[1], cascade[2])
+		fall.rotation_degrees.y = float(cascade[3])
+		# No spray: on a step this low it hides the stones in a fog.
+		fall.setup(float(cascade[4]), float(cascade[5]), 0.0, false)
+		add_child(fall)
 
 
 ## The channel runs toward -X and then arcs down. UV.y counts metres along it; COLOR.r says how far

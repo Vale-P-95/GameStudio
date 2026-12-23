@@ -26,6 +26,7 @@ import numpy as np
 from PIL import Image
 
 import gen_floor as floor
+import gen_props as props
 import gen_sawmill as sawmill
 import gen_gorge as gorge
 import gen_village as village
@@ -572,6 +573,8 @@ def main():
         p = next(q for q in pois if q["id"] == ink["id"])
         inkwells.append(dict(id=ink["id"], scale=ink["scale"], note=ink["note"], x=p["x"], y=p["y"], z=p["z"], r=p["r"],
                              states=dict(alive="inchiostro che si muove piano (D-042)", quiet="fermo: nessuna creatura legata")))
+    built = gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS
+    prop_objects, prop_rooms, prop_lamps = props.place(h, built, PATHS, RIVER, props.people())
     data = dict(
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
         terrain=dict(size_m=N, region_size=256, regions="4 x 4", vertex_spacing=1.0, height_range=[H_MIN, H_MAX],
@@ -582,9 +585,9 @@ def main():
         stream=dict(pts=[list(p) for p in gorge.COURSE], width_m=4.6),   # tratto con massi e felci fitti
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
-        gorge=gorge_info, objects=gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps(), yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
+        gorge=gorge_info, objects=built + prop_objects, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps() + prop_lamps, yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
                 sawmill_water=sawmill.water(h), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
-        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + floor.walked(),
+        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,
         arenas=dict(leshy=LESHY_ARENA, sasabonsam=WATCH_RIDGE, humbaba=GREAT_CEDAR_ARENA),

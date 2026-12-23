@@ -52,7 +52,7 @@ def under_roof(mb, R, f, W, step=1.3):
     n = max(2, round(W/step))
     for i in range(n+1):
         u = i/n*.97+.015; timber(mb, R, f(u, -.015)-V3(0, 0, .14), f(u, 1.)-V3(0, 0, .14), .13, .15, MILL_DARK, (1, 0, 0), .02)
-def dry_wall(mb, R, x0, x1, z0, z1, d=.5, moss=1.):
+def mill_dry_wall(mb, R, x0, x1, z0, z1, d=.5, moss=1.):
     """Muro a secco muschiato lungo X: conci spaccati con la faccia verso -Y in y = 0 e fondo scuro dietro."""
     quad(mb, [(x0+.1, .34, z0), (x1-.1, .34, z0), (x1-.1, .34, z1-.1), (x0+.1, .34, z1-.1)], PLASTER, (.14, .13, .14))
     z = z1-.02; row = 0
@@ -160,10 +160,10 @@ def forest_sawmill(R):
     """Capannone aperto 14 x 9 m: tetto lungo di scandole, sega a telaio col tronco sul carrello, tettoia a sinistra, piloni della ruota, muro a secco fino a -3,5 m."""
     mb = MB(); X, Y = 7.0, 4.5; zE = 3.7
     # ---- fondazione
-    with put(mb, 0, -5.3, 0): dry_wall(mb, R, -7.35, 7.35, -3.5, -.10, .55)
-    with put(mb, 7.35, 0, 0, 90): dry_wall(mb, R, -5.2, 4.9, -3.5, -.04, .5, .6)
-    with put(mb, -7.35, 0, 0, -90): dry_wall(mb, R, -4.9, 5.2, -3.5, -.04, .5, .8)
-    with put(mb, 0, 4.95, 0, 180): dry_wall(mb, R, -7.35, 7.35, -3.5, -.04, .5, .4)
+    with put(mb, 0, -5.3, 0): mill_dry_wall(mb, R, -7.35, 7.35, -3.5, -.10, .55)
+    with put(mb, 7.35, 0, 0, 90): mill_dry_wall(mb, R, -5.2, 4.9, -3.5, -.04, .5, .6)
+    with put(mb, -7.35, 0, 0, -90): mill_dry_wall(mb, R, -4.9, 5.2, -3.5, -.04, .5, .8)
+    with put(mb, 0, 4.95, 0, 180): mill_dry_wall(mb, R, -7.35, 7.35, -3.5, -.04, .5, .4)
     x = -7.45
     while x < 7.3:                                                                                            # lastre di testa sul fronte
         w = R.uniform(.7, 1.35); w = min(w, 7.45-x)
@@ -227,7 +227,7 @@ def forest_sawmill(R):
     for x0, x1, z in ((-.95, .55, 1.35), (-.95, .55, 2.5)): timber(mb, R, (x0, Y+.06, z), (x1, Y+.06, z), .12, .14, MILL_DARK, (0, 0, 1))
     for z in (.55, 1.95, 3.2): timber(mb, R, (-7.0, Y+.05, z), (-.95 if z == 1.95 else 3.0, Y+.05, z), .13, .08, MILL_DARK, (0, 0, 1), .012)
     timber(mb, R, (.55, Y+.05, 1.95), (3.0, Y+.05, 1.95), .13, .08, MILL_DARK, (0, 0, 1), .012)
-    with put(mb, 0, Y-.02, 0): dry_wall(mb, R, 3.05, 6.9, 0, zE-.05, .42, .15)
+    with put(mb, 0, Y-.02, 0): mill_dry_wall(mb, R, 3.05, 6.9, 0, zE-.05, .42, .15)
     wall_boards(mb, R, 2.95, 6.95, Y+.42, -.02, zE-.02, col=('#8A5E42', '#7C543C', '#6E4A36'), w=.33)
     with put(mb, 7.08, 0, 0, 90): wall_boards(mb, R, -.2, Y, 0, -.02, zE, col=('#8A5E42', '#7C543C', '#9A6A48'), gaps=((1.4, 2.8, 1.3, 2.5),)); [timber(mb, R, (-.2, -.06, z), (Y, -.06, z), .14, .1, MILL_DARK, (0, 0, 1)) for z in (.5, 2.75)]
     with put(mb, -7.08, 0, 0, -90): wall_boards(mb, R, -4.5, -.9, 0, -.02, 1.15); timber(mb, R, (-4.6, -.02, 1.2), (-.8, -.02, 1.2), .2, .14, MILL_DARK, (0, 0, 1))
