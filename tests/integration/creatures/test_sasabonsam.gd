@@ -178,3 +178,48 @@ func test_beaten_on_the_bough_he_comes_down_before_the_formula() -> void:
 	await PhysicsTicks.run(self, 5)
 	assert_str(_him.current_move()).is_equal(Sasabonsam.YIELD)
 	assert_bool(_him.can_be_catalogued()).is_true()
+
+
+func test_his_body_is_heard_where_the_clip_puts_it() -> void:
+	var sounds := _him.get_node("Sounds") as SasabonsamSounds
+	for sound: StringName in [
+		&"ambush",
+		&"back_fall",
+		&"call",
+		&"caught",
+		&"chain",
+		&"climb",
+		&"dive_fall",
+		&"dive_land",
+		&"foot_hit",
+		&"getup",
+		&"rage",
+		&"slam",
+		&"yield"
+	]:
+		assert_bool(sounds.players.has(sound)).override_failure_message(sound).is_true()
+	_him.travel(Sasabonsam.DIVE)
+	await PhysicsTicks.run(self, 30)
+	assert_bool(sounds.players[&"dive_fall"].playing).is_false()
+	await PhysicsTicks.run(self, 18)
+	assert_bool(sounds.players[&"dive_fall"].playing).is_true()
+	assert_bool(sounds.players[&"dive_land"].playing).is_false()
+
+
+func test_each_blow_but_the_dive_has_a_warning_of_his_own() -> void:
+	var voice := _him.get_node("Voice") as CreatureVoice
+	for attack in _him.data.attacks:
+		assert_bool(voice.attack_warnings.has(attack.id)).is_equal(attack.id != Sasabonsam.DIVE)
+		if attack.id != Sasabonsam.DIVE:
+			# The warning is over when the blow lands.
+			assert_float(voice.attack_warnings[attack.id].get_length()).is_less(
+				attack.windup + 0.05
+			)
+
+
+func test_a_blow_on_his_hooks_rings() -> void:
+	var sounds := _him.get_node("Sounds") as SasabonsamSounds
+	_hit("BodyHurtbox", true)
+	assert_bool(sounds.players[&"foot_hit"].playing).is_false()
+	_hit("FootHurtboxL", false)
+	assert_bool(sounds.players[&"foot_hit"].playing).is_true()

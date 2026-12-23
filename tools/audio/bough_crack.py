@@ -1,6 +1,6 @@
-"""The sounds of the sasabonsam's bough, made without any recording: the creak of wood that
-opens, the snap, and the thud of the piece on the forest floor. Placeholders until recorded or
-generated ones are chosen (design/mechanics/incontro-sasabonsam.md).
+"""The thud of the sasabonsam's bough on the forest floor, made without any recording. The creak
+and the snap were placeholders too, until the generated ones were chosen on 23 December 2026
+(design/mechanics/incontro-sasabonsam.md).
 
 Run: python tools/audio/bough_crack.py <out dir>  (needs numpy). Mono, 44.1 kHz.
 """
@@ -41,41 +41,6 @@ def put(track, sound, at, loud=1.0):
     track[start:end] += loud * sound[: end - start]
 
 
-def fibre(rng, high):
-    """One fibre that lets go: a click with a short woody ring."""
-    click = band(noise(rng, 0.02), 900, high) * np.exp(-np.arange(int(RATE * 0.02)) / RATE / 0.0025)
-    ring = wood(rng, 0.09, [(rng.uniform(380, 900), 0.5), (rng.uniform(1200, 2600), 0.3)], 0.05)
-    ring[: click.size] += click * 2.2
-    return ring
-
-
-def creak(rng, seconds):
-    """Stick and slip: fibres that let go faster and faster, through the body of the bough."""
-    out = np.zeros(int(RATE * (seconds + 0.5)))
-    at, gap = 0.0, 0.05
-    while at < seconds:
-        put(out, fibre(rng, 5200), at, rng.uniform(0.25, 1.0) * (0.4 + at / seconds))
-        gap = max(gap * rng.uniform(0.86, 1.05), 0.006)
-        at += gap * rng.uniform(0.7, 1.4)
-    t = np.arange(out.size) / RATE
-    groan = np.sin(2 * np.pi * np.cumsum(88 + 26 * np.sin(2 * np.pi * 1.7 * t) + 5 * band(noise(rng, t.size / RATE + 0.001)[: t.size], 2, 14)) / RATE)
-    swell = np.clip(t / 0.12, 0, 1) * np.clip((seconds + 0.15 - t) / 0.3, 0, 1)
-    return out + 0.5 * band(np.sign(groan) * np.abs(groan) ** 0.6, 90, 900) * swell
-
-
-def snap(rng):
-    out = np.zeros(int(RATE * 1.9))
-    for at, loud in [(0.0, 0.5), (0.05, 0.8), (0.16, 1.6)]:
-        crack = band(noise(rng, 0.25), 250, 7500) * np.exp(-np.arange(int(RATE * 0.25)) / RATE / 0.028)
-        put(out, crack * 2.4, at, loud)
-        put(out, wood(rng, 0.8, [(74, 1.0), (131, 0.8), (212, 0.6), (365, 0.45), (640, 0.3)], 0.22), at, loud * 1.1)
-    for _ in range(46):
-        at = 0.16 + rng.exponential(0.22)
-        if at < 1.5:
-            put(out, fibre(rng, 6500), at, 0.75 * np.exp(-at / 0.5) * rng.uniform(0.3, 1.0))
-    return out
-
-
 def thud(rng):
     out = np.zeros(int(RATE * 1.8))
     for at, loud in [(0.0, 1.0), (0.24, 0.45), (0.41, 0.2)]:
@@ -101,9 +66,6 @@ def save(path, x, peak_db):
 
 def main():
     out = Path(sys.argv[1])
-    for n, seconds in enumerate([0.55, 0.8, 0.68], 1):
-        save(out / f"sfx_sasabonsam_bough_creak_{n:02d}.wav", creak(np.random.default_rng(40 + n), seconds), -9)
-    save(out / "sfx_sasabonsam_bough_snap_01.wav", snap(np.random.default_rng(7)), -3)
     save(out / "sfx_sasabonsam_bough_thud_01.wav", thud(np.random.default_rng(11)), -5)
 
 

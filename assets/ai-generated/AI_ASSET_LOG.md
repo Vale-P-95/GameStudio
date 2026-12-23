@@ -371,3 +371,6 @@ Legenda colonne:
 
 ### Leshy con scheletro e oggetti dei suoi indizi (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 11 clip scritti in Blender e numpy sul modello già registrato (`assets/art/concept/creatures/leshy/README.md`); quattro oggetti costruiti e simulati in Blender (`assets/art/3d/environments/cedar_deep/leshy_clues/`, script `tools/creature_pipeline/examples/leshy/indizi.py`); ritratto dei dialoghi `assets/ui/portraits/wife.png` scattato in Godot da una figura già registrata.
+
+### Suoni di Sasabonsam e uomo selvatico (23/12/2026)
+- 29 suoni `audio/sfx/sfx_sasabonsam_*.wav` e 2 `audio/sfx/sfx_wild_man_*.wav`, ElevenLabs `eleven_text_to_sound_v3` (influenza 0,5), scelti da Valerio tra le versioni generate nella notte 22-23/12. I creak e snap del ramo sostituiscono i sintetici. Prompt completi in `assets/ai-generated/prompts/audio-sasabonsam-uomo-selvatico-2026-12-23.md`.
