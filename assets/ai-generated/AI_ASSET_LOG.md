@@ -356,6 +356,7 @@ Legenda colonne:
 | 2026-12-22 | Tarantasio, base nuova: tavola a quattro viste (profili, fronte, retro) | Higgsfield seedream_5_5 4k 21:9, job 79955190-d8e6-44a3-b8a4-5ea59dd1c5b7, 2,5 crediti | `assets/art/concept/creatures/tarantasio/tarantasio_tavola_multivista.jpg` | Prompt completo in `assets/ai-generated/prompts/creature-tarantasio-2026-12-22.md`; riferimenti `tarantasio_concept_in_scena.jpg` e `tarantasio_riferimento_higgsfield.jpg` |
 | 2026-12-22 | Tarantasio, base nuova: modello 3D da quattro viste | Higgsfield hunyuan3d_v3_1_image_to_3d, 500k facce, PBR, job 6860d5e8-b2ed-4ff7-93fa-d89e2e15f393, 22 crediti | `assets/art/creatures/tarantasio/tarantasio.glb` e derivati (base grezza fuori dal repo) | Squame, colori, occhi, scheletro e clip fatti in locale; sostituisce la base Hunyuan 3D v3 del 20/12 |
 | 2026-12-22 | ElevenLabs eleven_text_to_sound_v3 | `audio/wren/wren_step_water_01..02.wav`, `audio/ambience/amb_interior_wood_01..03.ogg` (scelte di Valerio: passo 1 e 2, interni 3, 4 e 5) | prompt in `assets/ai-generated/prompts/audio-passi-interni-2026-12-22.md` |
+| 2026-12-23 | Maren, la ragazza di Eight Vales: tavola a quattro viste per la base 3D | Higgsfield muse_image_2_0 2k 16:9, job ad1dcb11-d2e7-46c5-bbac-e317d45bd879, 0,25 crediti | `assets/art/concept/characters/paesani/maren_tavola.jpg` | Prompt completo in `assets/ai-generated/prompts/maren-2026-12-23.md`; nessuna immagine di riferimento |
 
 ### pose 3D da fotogrammi (22-23/12/2026)
 - `sam_3_3d_body` (Meta, su Higgsfield), 1 credito ciascuno, senza prompt, solo riferimento per le pose (non entra nel gioco). Tavole 2x2 di fotogrammi del video di riferimento dei colpi.
@@ -413,3 +414,10 @@ Convertiti in WAV mono 44,1 kHz (effetti) o OGG (ambienti) e portati al livello 
 | hearth | `audio/ambience/amb_hearth_NN` (versioni 2) | A small cosy wood fire in a stone hearth: warm steady crackle, soft flame flutter, tiny embers popping. Seamless loop, stereo, even level. No music, no voices. |
 
 Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio/rifatti/elenco.md`): `wren_arrow_stone`, `wren_sling_whirl`, `wren_blade_heavy`, `wren_perfect_dodge`, `wren_ladder`, `ui_close`, `ui_skill`, `amb_shrine`.
+
+### Sasabonsam con scheletro e fate leggere (23/12/2026)
+- Nessuna generazione, nessun credito: scheletro, pesi e 17 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
+- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) e cinque suoni del legno sintetizzati (`tools/audio/bough_crack.py`, `audio/sfx/sfx_sasabonsam_bough_*.wav`), provvisori. Nessuna generazione, nessun credito.
+
+### Uomo selvatico con scheletro (23/12/2026)
+- Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.

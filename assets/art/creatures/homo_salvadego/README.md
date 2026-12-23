@@ -10,6 +10,7 @@ testa niente proiezione del concept e niente ridipintura.
 | `homo_salvadego.glb` | LOD0: 88.058 tris, 1 materiale, texture 4K (BC, N, R, AO) |
 | `homo_salvadego_LOD1.glb`, `homo_salvadego_LOD2.glb` | 44.028 e 17.610 tris |
 | `homo_salvadego.blend` | i tre LOD |
+| `homo_salvadego_rigged.glb` | LOD0 con 39 ossa e 14 clip, quello usato in gioco (vedi "Scheletro e clip") |
 | `scripts/01_contorno_libero_sul_volto.py` | niente contorno a inchiostro sul viso nei render in stile C |
 | `textures/` | base color cotta dalla base Higgsfield così com'è, roughness con pavimento 0,6 |
 
@@ -30,6 +31,25 @@ testa niente proiezione del concept e niente ridipintura.
 
 I passi del vecchio modello non servono più e sono stati tolti: proiezione delle viste, ridipintura del volto, ciocche
 e sopracciglia rifatte, occhi modellati. Restano nella storia di git.
+
+## Scheletro e clip (23/12/2026)
+
+Scheletro e pesi: `tools/creature_pipeline/blender/rig_piccolo_popolo.py` con `examples/homo_salvadego/homo_salvadego_rig.json`.
+39 ossa: corpo, `club` rigida nella mano destra, `herb.L/R` alla cintura, sei ossa di barba e sei di capelli. La clava, la
+barba e i capelli prendono solo la superficie attaccata a loro (`semi`), così il piede e i polpacci vicini restano fuori.
+
+Clip: `tools/creature_pipeline/clip_selvatico.py`, 60 fps. In ciclo: `Idle` (10 s), `Study`, `Talk`, `Walk` (1,104 m/s, dal passo
+catturato di Wren appesantito), `CarryIdle`, `SitIdle` (sedile a 0,50 m). Una volta: `Sniff`, `Teach`, `ClubUp`, `ClubDown`, `Scare`
+(clava a terra a 1,02 s, urlo a 1,9 s), `Hit`, `Yield`, `StandUp`. Con la clava piantata la punta resta ferma nel mondo.
+
+```
+python tools/creature_pipeline/blender/rig_piccolo_popolo.py -- homo_salvadego.glb homo_salvadego_rig.json rig.blend
+python tools/creature_pipeline/clip_selvatico.py rig_pesi.npz wren.npz clip.npz
+python tools/creature_pipeline/blender/clip_scrivi.py -- rig.blend clip.npz anim.blend anim.glb
+python tools/creature_pipeline/texture_per_godot.py anim.glb homo_salvadego_rigged.glb
+```
+
+Volto e texture non sono stati toccati. Il ritratto dei dialoghi (`assets/ui/portraits/wild_man.png`) è uno scatto di questo modello.
 
 ## Scostamenti onesti
 

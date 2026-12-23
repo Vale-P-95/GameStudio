@@ -203,7 +203,24 @@ def maschera(voce):
         w = np.maximum(w, cassa(c, voce.get("sfuma", 0.01 * H)))
     for c in voce.get("esclusi", []):
         w *= 1 - cassa(c, voce.get("sfuma", 0.01 * H))
+    if "semi" in voce:                                               # solo i pezzi che, dentro la zona, sono attaccati a questi punti
+        w *= attaccati(w > 0, np.array(voce["semi"], float))
     return w
+
+
+def attaccati(dentro, semi):
+    """Vertici che si raggiungono dai semi camminando sulla superficie senza uscire da `dentro`: il piede vicino alla clava resta fuori."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    e = np.empty(len(corpo.data.edges) * 2, int)
+    corpo.data.edges.foreach_get("vertices", e)
+    u = np.unique(np.round(P / H, 6), axis=0, return_inverse=True)[1].ravel()
+    k = dentro[e.reshape(-1, 2)].all(1)
+    e = u[e.reshape(-1, 2)[k]]
+    pezzo = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(u.max() + 1,) * 2), False)[1][u]
+    q = np.where(dentro)[0]
+    return np.isin(pezzo, pezzo[q[cKDTree(P[q]).query(semi)[1]]]) & dentro
 
 
 for v in conf.get("rigide", []):                                     # zaino, pancia, orecchie: un osso, una zona

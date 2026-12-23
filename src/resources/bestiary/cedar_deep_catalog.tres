@@ -6,8 +6,9 @@
 [ext_resource type="Resource" path="res://src/resources/bestiary/page_squonk.tres" id="p_squonk"]
 [ext_resource type="Resource" path="res://src/resources/bestiary/page_curupira.tres" id="p_curupira"]
 [ext_resource type="Resource" path="res://src/resources/bestiary/page_basajaun.tres" id="p_basajaun"]
+[ext_resource type="Resource" path="res://src/resources/bestiary/page_sasabonsam.tres" id="p_sasabonsam"]
 [ext_resource type="Resource" path="res://src/resources/bestiary/page_humbaba.tres" id="p_humbaba"]
 
 [resource]
 script = ExtResource("catalog")
-pages = Array[ExtResource("page")]([ExtResource("p_leshy"), ExtResource("p_squonk"), ExtResource("p_curupira"), ExtResource("p_basajaun"), ExtResource("p_humbaba")])
+pages = Array[ExtResource("page")]([ExtResource("p_leshy"), ExtResource("p_squonk"), ExtResource("p_curupira"), ExtResource("p_basajaun"), ExtResource("p_sasabonsam"), ExtResource("p_humbaba")])

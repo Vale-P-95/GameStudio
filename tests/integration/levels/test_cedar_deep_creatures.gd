@@ -15,7 +15,7 @@ func test_the_two_adversaries_stand_where_the_layout_puts_them() -> void:
 	var at := Vector2(humbaba.position.x, humbaba.position.z)
 	assert_float(at.distance_to(Vector2(float(keeper[0]), float(keeper[1])))).is_less(0.5)
 
-	var watcher := world.get_node("Creatures/Sasabonsam") as Node3D
+	var watcher := world.get_node("Creatures/Sasabonsam") as Sasabonsam
 	assert_array(watcher.find_children("*", "MeshInstance3D", true, false)).is_not_empty()
 	var arena := world.layout.arena("sasabonsam")
 	var cedar: Dictionary = arena["cedars"][2]
@@ -26,5 +26,11 @@ func test_the_two_adversaries_stand_where_the_layout_puts_them() -> void:
 		- float(cedar["trunk_r"])
 	)
 	assert_float(from_bark).is_equal_approx(CedarDeepWorld.SASABONSAM_PERCH, 0.05)
+	# He waits alive: the clip runs, and the head can follow Wren.
+	var clips: AnimationPlayer = watcher.find_children("*", "AnimationPlayer", true, false)[0]
+	assert_str(clips.current_animation).is_equal("PerchIdle")
+	assert_array(watcher.find_children("Gaze", "", true, false)).is_not_empty()
 	# His hooks close on a bough, not on the air.
 	assert_object(world.get_node_or_null("Creatures/SasabonsamBough")).is_not_null()
+	assert_object(watcher.bough).is_not_null()
+	assert_int(watcher.place).is_equal(Sasabonsam.Place.BOUGH)
