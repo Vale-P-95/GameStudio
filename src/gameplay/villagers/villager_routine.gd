@@ -103,6 +103,12 @@ func advance(delta: float, wren: Node3D) -> void:
 			_stay(delta)
 
 
+## Puts the villager at step `index` at once, as if they had been there all along.
+func stand_at_step(index: int) -> void:
+	step = index % steps().size()
+	_place()
+
+
 ## Sends the villager home for the night, through `home` ([x, z] of the door); without a home
 ## they stay out. `seen` false: nobody watches, so they are gone at once.
 func go_home(seen: bool) -> void:

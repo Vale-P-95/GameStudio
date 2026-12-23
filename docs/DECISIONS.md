@@ -115,6 +115,7 @@ Chi le ha viste per prima le ha scritte nel documento di dominio; qui sono tutte
 | P-07 | Macrotrama: tre alternative senza Cancelleria (A Il Divoratore, B Due libri, C La cucitura). Valerio ha rifiutato il ruolo della Cancelleria il 21/12/2026 e ha chiesto di ripensarlo da zero o toglierlo. Consiglio della sessione trama: A con il finale di C | Sessione trama | [macrotrame-alternative.md](../design/narrative/macrotrame-alternative.md) |
 | P-08 | Oggetti rapidi e Sweep: domande sulle regole che il documento lascia aperte (laccio sulle creature grandi, febbre, danno delle palline di colore, freddo, numeri di bende e fumo). Il codice usa intanto la lettura più prudente | Sessione armi e oggetti | armi-oggetti-valuta.md §11, "Domande aperte dal codice" |
 | P-10 | Menu, scritte e dialoghi: stile "quaderno e fogli sciolti", caratteri OFL, spazi per i testi degli NPC, elenco degli elementi e fasi | Sessione interfaccia | [piano-interfaccia.md](../design/ui-ux/piano-interfaccia.md) |
+| P-11 | Spostarsi senza andare sempre a piedi: guide tra i rifugi, strada conosciuta più veloce, pagina del viaggio tra le terre; in alternativa mezzi per terra o il kelpie da cavalcare | Sessione viaggi | [piano-spostamenti.md](../design/mechanics/piano-spostamenti.md) |
 
 ## Conflitti noti
 
