@@ -12,6 +12,7 @@ const GAP := 1.7
 ## A leap this tall boils and raises spray at its foot.
 const SPRAY_DROP := 3.0
 const COLUMNS := 8
+const STRANDS := 0.55
 ## The water over the rock it flies over, and how much it arches in the middle (m).
 const LIFT := 0.3
 const ARCH := 0.2
@@ -91,7 +92,9 @@ static func _sheet(
 		var along := lerpf(span.x, span.y, share)
 		var at := curve.sample_baked(along)
 		var ahead := curve.sample_baked(along + 0.1) - curve.sample_baked(along - 0.1)
-		var across := ahead.normalized().orthogonal() * width * lerpf(0.8, 2.1, share)
+		# Ragged, never a ribbon of one width: it narrows and spreads as it goes.
+		var ragged := 1.0 + 0.3 * sin(along * 2.6) * sin(along * 1.1 + 1.0)
+		var across := ahead.normalized().orthogonal() * width * lerpf(0.8, 2.1, share) * ragged
 		var flight := lerpf(heights.x, heights.y, pow(share, 1.25))
 		run += Vector2((span.y - span.x) / rows, before - flight).length()
 		before = flight
@@ -100,7 +103,8 @@ static func _sheet(
 			var spot := at + across * side
 			var rock: float = height_at.call(spot.x, spot.y)
 			var y := maxf(flight, rock + LIFT) + ARCH * cos(side * PI)
-			tool.set_color(Color(share, 0.0, 0.0))
+			# Green: how much of the sheet is loose strands, with the rock showing between.
+			tool.set_color(Color(share, STRANDS, 0.0))
 			tool.set_uv(Vector2(side + 0.5, run))
 			tool.add_vertex(Vector3(spot.x, y, spot.y) - origin)
 	var line := COLUMNS + 1

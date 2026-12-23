@@ -67,9 +67,9 @@ func _find_clock() -> DayNightCycle:
 	return null
 
 
-## Only the foam and the spray of the foot, here, under a sheet hung by someone else.
+## Only the spray of the foot, here, under a sheet hung by someone else. The disc of foam of a
+## tall fall lies on a pool: on bare rock it read as a flat milky plate.
 func splash(width: float, drop: float) -> void:
-	_add_boil(Vector3.ZERO, width)
 	_add_spray(Vector3.ZERO, width, drop * 0.4)
 
 

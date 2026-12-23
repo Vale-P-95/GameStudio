@@ -73,12 +73,12 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	float tower = textureLod(cloud_noise, round_about * 0.27 + drift, 0.0).r;
 	// Broad domes, never a thin column: the square root fattens the flanks of each heap.
 	// A low bank, and here and there a head that towers over it as in the concepts.
-	float bank = sqrt(smoothstep(0.42, 0.7, tower)) * smoothstep(0.42, 0.56, tower) * 0.22;
+	float bank = sqrt(smoothstep(0.42, 0.7, tower)) * smoothstep(0.42, 0.56, tower) * 0.25;
 	float head = sqrt(smoothstep(0.46, 0.72, textureLod(cloud_noise, round_about * 0.2 + drift + 0.4, 0.0).r));
 	// A head only rises out of a bank, or it stands alone as a column.
 	float top = bank * (1.0 + head * 0.9) * cumulus;
 	// Below a few degrees a heap would be a stray puff, cut out and pasted on.
-	if (top < 0.07 || dir.y > top + 0.12) {
+	if (top <= 0.001 || dir.y > top + 0.12) {
 		return vec4(0.0);
 	}
 	// Round billows, two sizes, as wide as they are tall. The whole turns of the tile around
@@ -87,10 +87,13 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	vec2 puff_uv = vec2(turn * 9.0, dir.y * 1.43);
 	float big = textureLod(cloud_noise, puff_uv, 0.0).r - 0.5;
 	float small = textureLod(cloud_noise, puff_uv * 3.0 + vec2(0.31, 0.77), 0.0).r - 0.5;
-	float edge = top + big * (0.15 + head * 0.08) + small * 0.07;
+	// The outline alone shapes the sides: a fade that followed only the bearing cut them
+	// with straight vertical lines. A low bank sinks under the horizon by itself.
+	float edge = top - 0.045
+			+ (big * (0.18 + head * 0.08) + small * 0.09) * smoothstep(0.0, 0.14, top);
 	// The crown is crisp where it is lit and frays on the far side, like a brush running dry.
 	float fray = 0.022 + 0.05 * smoothstep(-0.05, 0.2, -small - big * 0.5);
-	float body = smoothstep(fray, -fray, dir.y - edge) * smoothstep(0.07, 0.17, top) * 0.9;
+	float body = smoothstep(fray, -fray, dir.y - edge) * 0.9;
 	// Lit crowns over cool bellies; the billows inside catch the light on their upper side.
 	float above = textureLod(cloud_noise, puff_uv + vec2(0.02, 0.05), 0.0).r - 0.5;
 	float height = clamp(dir.y / max(edge, 0.02), 0.0, 1.0);
