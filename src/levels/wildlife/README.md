@@ -9,10 +9,10 @@ Piccoli animali di Stillmere e Cedar Deep: uccelli, scoiattoli, lepri, galline, 
 
 ## Stato (23/12/2026)
 
-Non ancora provato in gioco. Fatto: gdlint e gdformat puliti, modelli controllati su una tavola di render.
+Provato in gioco nel cloud (disegno software). Si vedono bene: galline (Stillmere e Timber Yard), lepri, rane, anatre. Video in `/mnt/project-files/fauna/`, ripresa con `tools/godot/wildlife_shots.gd`.
 
-Prossimi passi:
-1. Avere tutti i file LFS (la copia in `lfs-cache` non ha quelli aggiunti dopo il 22/12) e lanciare `test_wildlife.gd`.
-2. Guardare gli animali in Stillmere e Cedar Deep, registrare un breve video nel cloud.
-3. Misurare il costo per fotogramma sul PC (tetto 0,3 ms), su turno.
-4. Collegare i suoni con la sessione audio, poi unire la PR.
+Da fare:
+1. Uccelli posati e scoiattoli restano coperti da erba, felci e arredi: spostarne i punti su tetti, pali e terra nuda.
+2. Guardare trote, libellule e farfalle da vicino.
+3. Misurare il costo per fotogramma sul PC (tetto 0,3 ms), su turno. Solo dopo, unire la PR.
+4. Collegare i suoni (`startled`) con la sessione audio.
