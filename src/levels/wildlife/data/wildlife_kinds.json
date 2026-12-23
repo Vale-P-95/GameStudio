@@ -4,8 +4,8 @@
   "behaviour": "perch",
   "surface": "perch",
   "scale": [
-   1.0,
-   1.3
+   1.25,
+   1.6
   ],
   "flee": 7.0,
   "speed": 5.5,
@@ -36,8 +36,8 @@
   "behaviour": "ground",
   "surface": "ground",
   "scale": [
-   0.9,
-   1.1
+   1.25,
+   1.5
   ],
   "flee": 6.0,
   "speed": 4.2,
@@ -66,8 +66,8 @@
   "behaviour": "ground",
   "surface": "ground",
   "scale": [
-   0.9,
-   1.1
+   1.2,
+   1.45
   ],
   "flee": 9.0,
   "speed": 6.5,
@@ -96,8 +96,8 @@
   "behaviour": "ground",
   "surface": "ground",
   "scale": [
-   0.9,
-   1.1
+   1.15,
+   1.35
   ],
   "flee": 2.2,
   "speed": 2.2,
@@ -128,8 +128,8 @@
   "behaviour": "float",
   "surface": "water",
   "scale": [
-   0.9,
-   1.1
+   1.15,
+   1.35
   ],
   "flee": 5.0,
   "speed": 1.4,
@@ -185,8 +185,8 @@
   "behaviour": "leap",
   "surface": "shore",
   "scale": [
-   0.9,
-   1.3
+   1.2,
+   1.6
   ],
   "flee": 3.5,
   "speed": 2.6,
@@ -212,8 +212,8 @@
   "behaviour": "flutter",
   "surface": "ground",
   "scale": [
-   0.8,
-   1.15
+   1.1,
+   1.5
   ],
   "flee": 1.6,
   "speed": 0.8,
@@ -242,8 +242,8 @@
   "behaviour": "dart",
   "surface": "water",
   "scale": [
-   0.9,
-   1.1
+   1.2,
+   1.5
   ],
   "flee": 2.5,
   "speed": 3.5,
