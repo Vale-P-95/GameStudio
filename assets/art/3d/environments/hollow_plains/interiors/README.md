@@ -79,6 +79,8 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `ev_slope_house` | Eight Vales, casa sul pendio | 6,2 x 5,8 x 4,55 | 330.380 | 26 | fuori |
 | `ev_balcony_house` | Eight Vales, casa col balcone | 6,0 x 5,5 x 2,8 | 175.670 | 29 | fuori, `ev_balcony_up` |
 | `ev_balcony_up` | Eight Vales, casa col balcone, piano di sopra | 6,0 x 5,5 x 3,95 | 153.549 | 16 | fuori, `ev_balcony_house` |
+| `ev_gate_room` | Eight Vales, torretta della porta | 6,2 x 5,6 x 4,2 | 301.611 | 25 | fuori |
+| `ev_pavilion_room` | Eight Vales, padiglione ottagonale | 6,1 x 6,1 x 4,3 | 121.860 | 16 | fuori |
 | `nr_loft_room` | Narrows, casa alta, stanza sul mare | 6,8 x 5,9 x 4,05 | 331.891 | 31 | fuori |
 | `nr_net_store` | Narrows, casa alta, magazzino delle reti | 6,4 x 5,6 x 2,85 | 218.684 | 24 | fuori |
 | `nr_drum_house` | Narrows, casa dei tamburi | 6,2 x 5,6 x 2,8 | 162.633 | 31 | fuori, `nr_drum_up` |
@@ -88,6 +90,11 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `nr_shell_shop` | Narrows, bottega delle conchiglie | 6,4 x 5,8 x 2,8 | 361.785 | 44 | fuori, `nr_shell_up` |
 | `nr_shell_up` | Narrows, bottega delle conchiglie, piano di sopra | 6,6 x 5,8 x 4,45 | 286.723 | 27 | `nr_shell_shop` |
 | `nr_hull_cabin` | Narrows, cabina nello scafo | 7,0 x 5,1 x 3,4 | 161.487 | 33 | fuori |
+| `cd_long_house` | Cedar Deep, casa lunga dei taglialegna | 7,8 x 6,2 x 4,35 | 328.395 | 34 | fuori |
+| `cd_root_hut` | Cedar Deep, capanna fra le radici | 6,4 x 5,8 x 2,7 | 210.868 | 41 | fuori |
+| `cd_a_frame` | Cedar Deep, capanna a spioventi | 6,0 x 6,2 x 5,6 | 261.787 | 27 | fuori |
+| `cd_stilt_hut` | Cedar Deep, capanna sui pali | 6,4 x 5,7 x 3,9 | 248.506 | 38 | fuori |
+| `cd_saw_hall` | Cedar Deep, sala delle ruote della segheria | 9,6 x 7,8 x 3,3 | 304.264 | 29 | fuori |
 
 ## Misure: tutto sta su Wren
 
@@ -100,6 +107,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 
 - **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
+- **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
 
 ## Uso in Godot
@@ -154,10 +162,11 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 - **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
 - **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
-- **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda). Torretta e padiglione restano chiusi finché non hanno le misure finali.
+- **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda).
 - **Narrows**: `src/levels/narrows/data/narrows_rooms.json`, stesso formato. Tamburi e sale comunicano al piano di sopra attraverso la galleria coperta, che dalla strada non si raggiunge.
+- **Cedar Deep**: `src/levels/cedar_deep/data/cedar_deep_rooms.json`, stesso formato. La casa lunga ha un vano con due battenti che danno sulla stessa stanza. La porta della segheria sta sulla parete di fondo del capannone (`MILL_DOOR` in `village_kit/sawmill.py`).
 
-Eight Vales e Narrows leggono la loro tabella con `HouseRooms` (`src/levels/interiors/house_rooms.gd`).
+Eight Vales, Narrows e Cedar Deep leggono la loro tabella con `HouseRooms` (`src/levels/interiors/house_rooms.gd`).
 
 Una stanza con due porte sulla strada ha due uscite, `outside` e `outside_<nome>`: il campo `way` dell'anta dice da quale si entra e si esce (bottega d'angolo, bottega del tè).
 

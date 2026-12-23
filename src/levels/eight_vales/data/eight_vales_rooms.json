@@ -8,7 +8,9 @@
   "mountain_teahouse": [{"room": "ev_teahouse", "step": 1.7, "drop": 0.54}],
   "mountain_water_mill": [{"room": "ev_water_mill"}, {"room": "ev_mill_loft", "step": 0.35}],
   "mountain_tea_shop": [{"room": "ev_tea_shop", "step": 0.6}, {"room": "ev_tea_shop", "way": "outside_side", "step": 0.6}],
-  "mountain_house_balcony": [{"room": "ev_balcony_house"}, {"room": "ev_balcony_up", "step": 0.45}]
+  "mountain_house_balcony": [{"room": "ev_balcony_house"}, {"room": "ev_balcony_up", "step": 0.45}],
+  "mountain_gatehouse": [{"room": "ev_gate_room", "step": 2.1, "drop": 0.9}],
+  "mountain_pavilion": [{"room": "ev_pavilion_room", "step": 1.7, "drop": 0.6}]
  },
  "places": [
   {"k": "mountain_house_red", "x": 18.0, "z": -54.0, "ways": [{"room": "ev_elders_house", "drop": 0.36}]}

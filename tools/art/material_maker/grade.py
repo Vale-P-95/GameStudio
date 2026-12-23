@@ -77,8 +77,72 @@ def repaint(rgb, color):
     return rgb * (1 - mask) + np.array(color, dtype=np.float32) * shade * mask
 
 
+def repaint_pale(rgb, color):
+    """Colours cream paint (much bluer, for its red, than bare wood), keeping the wood."""
+    mask = np.clip((rgb[..., 2] / np.maximum(rgb[..., 0], 1.0) - 0.62) / 0.16, 0, 1)[..., None]
+    shade = ((rgb @ LUMA) / max((rgb @ LUMA)[mask[..., 0] > 0.5].mean(), 1.0))[..., None]
+    return rgb * (1 - mask) + np.array(color, dtype=np.float32) * shade * mask
+
+
 # name: variant: function
 VARIANTS = {
+    # shared materials for the approved boards 49-207
+    "paint_peeled": {
+        "acqua": lambda a: repaint_pale(a, (0x3E, 0x8A, 0x84)),
+        "rosso": lambda a: repaint_pale(a, (0xA8, 0x40, 0x2E)),
+        "blu": lambda a: repaint_pale(a, (0x3C, 0x5A, 0x78)),
+    },
+    "canvas_patched": {
+        "acqua": lambda a: toward(a, (0x4E, 0x94, 0x8C)),
+        "corallo": lambda a: toward(a, (0xC8, 0x6E, 0x54)),
+        "blu": lambda a: toward(a, (0x4A, 0x66, 0x8A)),
+        "verde": lambda a: toward(a, (0x7E, 0x86, 0x52)),
+        "ruggine": lambda a: toward(a, (0xB4, 0x70, 0x3C)),
+    },
+    "wood_salt": {
+        "argento": lambda a: saturation(toward(a, (0x9C, 0x96, 0x8A)), 0.55),
+        "scuro": lambda a: toward(a, (0x58, 0x3E, 0x2E)),
+        "muschio": lambda a: patches(toward(a, (0x6E, 0x5C, 0x40)), (0x6E, 0x7A, 0x3A), seed=23),
+    },
+    "rope": {
+        "catrame": lambda a: toward(a, (0x6A, 0x54, 0x3C)),
+        "palude": lambda a: toward(a, (0x8E, 0x80, 0x50)),
+    },
+    "leather": {
+        "scuro": lambda a: toward(a, (0x5C, 0x38, 0x26)),
+        "blu": lambda a: toward(a, (0x34, 0x48, 0x68)),
+        "verde": lambda a: toward(a, (0x55, 0x60, 0x3A)),
+    },
+    "iron_worn": {
+        "ruggine": lambda a: patches(a, (0x8A, 0x4E, 0x2E), seed=29, cover=0.35),
+        "nero": lambda a: saturation(toward(a, (0x3A, 0x3C, 0x42)), 0.7),
+    },
+    "bronze": {
+        "verderame": lambda a: patches(a, (0x5E, 0x9A, 0x80), seed=31, cover=0.45),
+        "scuro": lambda a: toward(a, (0x6E, 0x50, 0x2E)),
+    },
+    "rock_mountain": {
+        "neve": lambda a: patches(a, (0xE8, 0xEE, 0xF6), seed=37, cover=0.35, strength=0.9),
+        "calda": lambda a: toward(a, (0x9C, 0x86, 0x6E)),
+    },
+    "rock_sandstone": {
+        "chiara": lambda a: saturation(toward(a, (0xD8, 0xC0, 0x94)), 0.75),
+    },
+    "stone_city": {
+        "caldo": lambda a: toward(a, (0x94, 0x86, 0x76)),
+        "muschio": lambda a: patches(a, (0x5A, 0x6A, 0x44), seed=41, cover=0.22),
+    },
+    "ice_glacier": {
+        "neve": lambda a: patches(a, (0xF0, 0xF4, 0xF8), seed=43, cover=0.4, strength=0.9),
+        "profondo": lambda a: toward(a, (0x2E, 0x6A, 0x9A)),
+    },
+    "bone": {
+        "scuro": lambda a: toward(a, (0x9E, 0x88, 0x6A)),
+    },
+    "rush_weave": {
+        "secco": lambda a: toward(a, (0xB8, 0x98, 0x5C)),
+        "scuro": lambda a: toward(a, (0x66, 0x56, 0x38)),
+    },
     # village palette: madder red, ochre, faded teal, cream
     "hp_painted": {
         "rosso": lambda a: repaint(a, (0x9C, 0x4A, 0x34)),
@@ -125,11 +189,18 @@ VARIANTS = {
 }
 
 
-def variants(folder):
+def variants(folder, names=()):
     for name, recipes in VARIANTS.items():
+        if names and name not in names:
+            continue
         rgb = load(os.path.join(folder, "surface_%s_albedo.png" % name))
         for variant, fn in recipes.items():
-            save(fn(rgb), os.path.join(folder, "surface_%s_%s_albedo.png" % (name, variant)))
+            path = os.path.join(folder, "surface_%s_%s_albedo" % (name, variant))
+            if name.startswith("hp_"):
+                save(fn(rgb), path + ".png")
+            else:
+                pixels = np.clip(fn(rgb) + 0.5, 0, 255).astype(np.uint8)
+                Image.fromarray(pixels).save(path + ".jpg", quality=95, subsampling=0)
             print(name, variant)
 
 
@@ -177,6 +248,6 @@ if __name__ == "__main__":
     elif command == "base":
         base(sys.argv[2])
     elif command == "variants":
-        variants(sys.argv[2])
+        variants(sys.argv[2], sys.argv[3:])
     else:
         sys.exit(__doc__)

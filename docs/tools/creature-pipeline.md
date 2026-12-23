@@ -345,9 +345,18 @@ Nelle rotazioni locali del GLB il picco peggiore è sceso da 33 a 5 gradi nel co
 
 **Piedi che coprono il terreno in gioco.** `walk_speed` e `run_speed` di `CreatureAnimator` sono metri al secondo **dopo** la scala del modello:
 il Kappa aveva i valori prima della scala (0,647) e in corsa pattinava di quasi 2 m/s; la sua `Run` ora copre tre volte il terreno di prima (`raccogli` in `clip_incontri.py`). Il test `test_feet_keep_up_with_the_body` controlla passo e corsa,
-anche con la postura incrinata. Il passo sfinito si usa solo fino alla velocità che i suoi passi coprono; oltre resta l'andatura normale.
+anche con la postura incrinata. Il passo sfinito si usa solo fino alla velocità che i suoi passi coprono; oltre parte `TiredRun`.
 Un colpo, una botta o la resa sfumano dalla posa in corso in 0,14 s: prima `AnimationPlayer.stop()` cancellava la posa e il corpo saltava in un fotogramma
 (`test_creature_transitions.gd`). `turn_radius` è la distanza in metri tra l'asse del corpo e i piedi: chi si gira sul posto cammina invece di ruotare da fermo.
+
+**Inseguire da sfiniti (`TiredRun`).** Con la postura incrinata una creatura insegue al 65% della corsa. Hodag, Tarantasio, Kappa e Ḫumbaba hanno per questo una
+corsa trascinata: corpo basso, testa che cade sul lato sano, appoggi più lunghi. `tired_run_speed` del `CreatureAnimator` è la velocità in m/s, dopo la scala, a cui i piedi non
+scivolano (3,18 / 3,77 / 2,07 / 3,85). Senza clip o senza valore resta l'andatura normale. Le pose vengono da `tired_run` (`clip_quadrupede.py`, `clip_tarantasio.py`) e da
+`marcia_*(corsa=True, stanco=True)` (`clip_incontri.py`); `applica_clip.py --aggiungi TiredRun` la aggiunge a un GLB finito. Prova: `test_a_worn_out_chase_limps`.
+
+**Guardare un duello a velocità normale.** `tools/film/combattimento_creature.tscn` mette Wren contro l'Hodag o il Tarantasio nello Stillmere, con la telecamera del gioco:
+`godot --path . --write-movie OUT.avi --fixed-fps 60 --resolution 1920x1080 res://tools/film/combattimento_creature.tscn -- creatura=hodag` (o `creatura=tarantasio`).
+Senza `--write-movie` stampa il registro di clip, attacchi e colpi. Le forzature (fase, postura, riposo degli attacchi) sono scritte in testa allo script.
 
 **Zampe corte e pose basse.** `Settle(..., arm=(davanti, dietro))` cambia il braccio con cui testa e coda reagiscono, per i corpi piccoli.
 
