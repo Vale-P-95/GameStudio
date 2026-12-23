@@ -442,7 +442,7 @@ def empty_village(pl, near_road):
     s.put("table_set", -63.2, 302.8, 82, 2.0, up=0.08)
     s.put("cart", -50.2, 304.8, 130, 1.8)
     for x, z, yaw in [(-68.6, 306, 40), (-30, 337, 15)]:
-        s.put("washing_line", x, z, yaw)
+        s.put("clothesline_6", x, z, yaw)
     s.put("clothesline_10", -51.4, 326.6, 15, up=2.9)
     s.put("lean_to", -73.4, 322.4, 0)
     s.put("gate_wood", -104.6, 330.6, 60)
