@@ -137,6 +137,35 @@ def avenue(p):
     return lamps
 
 
+def archive_yard(p):
+    """Il cortile del Grande Archivio (concept 205): il cantiere sta contro i muri, il centro resta libero per l'arena."""
+    west, east, north = SQUARE
+    wx, ex, nz = west + 0.12, east - 0.12, north - 0.45                      # fili delle facciate
+    y = TERRACES[-1][0]
+    for k, z in (("hold_scaffold_a", -8.5), ("hold_archive_ladder", -14.2), ("hold_scaffold_b", -19.0), ("hold_bales_a", -24.6), ("hold_bales_c", -0.6), ("hold_archive_ladder", 3.4)):
+        p.put(k, wx, z, 90, y)
+    for k, z in (("hold_bales_b", 2.6), ("hold_scaffold_b", -3.6), ("hold_archive_ladder", -10.4), ("hold_scaffold_a", -15.6), ("hold_bales_c", -21.0)):
+        p.put(k, ex, z, -90, y)
+    p.put("hold_timber_frame", -12.4, nz, 0, y)
+    p.put("hold_bales_b", -18.6, nz, 0, y)
+    p.put("hold_archive_crane", 18.6, nz, 0, y, s=1.3)
+    p.put("hold_bales_c", 22.6, nz, 0, y)
+    for x, z in ((-16.4, -7.5), (-16.4, -16.5), (19.4, -7.5), (19.4, -16.5)):
+        p.put("hold_bollard_seal", x, z, 90, y)
+    for x in (-7.6, -6.4, 9.4, 10.6):
+        p.put("hold_bollard_iron", x, 6.6, 0, y)
+    for x, yaw in ((wx, 90), (ex, -90)):
+        for z in (-2.4, -13.0, -23.0):
+            p.put("hold_wall_lantern", x, z, yaw, y + 3.3, s=1.5)
+        for z in (-25.8, 1.4):
+            p.put("hold_archive_banner", x + (0.2 if yaw > 0 else -0.2), z, yaw, y + 9.2)
+    for dx in (-3.95, 3.95):                                                 # i due stendardi tra le colonne del portico
+        p.put("hold_archive_banner", XS + dx, -26.35, 0, y + 10.4, s=1.25)
+    p.put("hold_square_inlay", XS, -10.0, 0, y + 0.034)
+    p.put("hold_archive_medallion", XS, -26.0, 0, y + 11.3 * CITY_HALL, s=1.6)
+    return [(wx + 1.9, -8.5), (ex - 1.9, -15.6), (18.4, -25.2), (-12.4, -25.6)]
+
+
 def square(p):
     west, east, north = SQUARE
     a, b, c = PALAZZI
@@ -154,18 +183,12 @@ def square(p):
         for x in range(-20, 25, 4):
             if z > 0 and not -13 < x < 12:
                 continue
-            middle = -15 < x < 17
-            p.put(p.rng.choice(("hold_cobbles_400", "hold_cobbles_400_b")) if middle else "hold_paving_grey", x + 0.5, z, p.rng.choice((0, 180)), 12.8 if middle else 12.78)
-    for x in (-11.5, 14.5):
-        for z in (-4, -21):
-            p.put("hold_topiary_b", x, z, 0, s=1.4)
-        p.put("hold_bollards", x, -12.5, 90)
-    p.put("hold_topiary_a", -8.4, -23.4, 0, s=1.5)
-    p.put("hold_topiary_a", 11.4, -23.4, 0, s=1.5)
+            middle = -15 < x < 17                                            # stessa serie di sorteggi di prima: il resto della citta' non cambia
+            p.put(p.rng.choice(("hold_flags_400", "hold_flags_400_b")) if middle else "hold_flags_400", x + 0.5, z, p.rng.choice((0, 180)), 12.822)
     lamps = [(x, z) for x in (-16.5, 19.5) for z in (-3, -12, -21)] + [(-6.0, -23.6), (9.0, -23.6), (-1.9, -22.4), (4.9, -22.4)]
     for x, z in lamps:
         p.put("hold_street_lamp", x, z, 90 if x < 0 else -90)
-    return lamps
+    return lamps + archive_yard(p)
 
 
 def market(p):
