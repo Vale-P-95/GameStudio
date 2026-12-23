@@ -818,6 +818,10 @@ func _spawn_player() -> void:
 	field.name = "FieldInteraction"
 	field.setup(self, player, GameSession.stores)
 	add_child(field)
+	var walker := RoadWalker.new()
+	walker.name = "RoadWalker"
+	walker.setup(scene_file_path, layout.paths(), player as Player, GameSession.travel)
+	add_child(walker)
 	var hud := Hud.new()
 	hud.name = "Hud"
 	hud.player = player
