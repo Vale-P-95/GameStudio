@@ -84,11 +84,6 @@ script = ExtResource("note")
 id = &"yellow_reeds"
 text = "canne gialle Y1-Y5 viste prima dello scontro"
 
-[sub_resource type="Resource" id="note_birds_rise"]
-script = ExtResource("note")
-id = &"birds_rise"
-text = "gli uccelli si alzano dal lago quando il serpente è vicino"
-
 [sub_resource type="Resource" id="tale_boatmen"]
 script = ExtResource("tale")
 id = &"boatmen"
@@ -108,6 +103,6 @@ display_name = "Tarantasio"
 warden = true
 as_found = "Devours. Fouls the air. Kill."
 lines = Array[ExtResource("line")]([SubResource("line_seen"), SubResource("line_breath"), SubResource("line_drain")])
-notes = Array[ExtResource("note")]([SubResource("note_serpent_in_reeds"), SubResource("note_yellow_reeds"), SubResource("note_birds_rise")])
+notes = Array[ExtResource("note")]([SubResource("note_serpent_in_reeds"), SubResource("note_yellow_reeds")])
 tale_versions = Array[ExtResource("tale")]([SubResource("tale_boatmen"), SubResource("tale_gran")])
 curator_note = "Tarantasio: dragon of Lake Gerundo in Lombard legend, whose breath brought fever; linked to the Visconti serpent and to Saint Christopher. The lake was drained over the Middle Ages."

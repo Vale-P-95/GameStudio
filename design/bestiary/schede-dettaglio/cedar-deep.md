@@ -223,7 +223,9 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Parti rompibili: i piedi a uncino (senza non può più afferrare).
 - Debolezza: sta fermo, quindi chi guarda in alto lo vede prima. Azione del racconto: spezzare il ramo su cui siede.
 
-**In gioco (23/12/2026).** Sul ramo del terzo cedro di Watch Ridge aspetta quasi immobile; quando Wren passa entro 22 m si appiattisce, tace e la segue con la testa; oltre 30 m, dopo 4 secondi, torna a dondolare. Il ramo si piega sotto il suo peso. Presa, picchiata, discesa, risalita, caduta, colpito, stanchezza e resa sono pronte come animazioni; lo scontro che le usa è da fare.
+**In gioco (23/12/2026).** Sul ramo del terzo cedro di Watch Ridge aspetta quasi immobile; quando Wren passa entro 22 m si appiattisce, tace e la segue con la testa; oltre 30 m, dopo 4 secondi, torna a dondolare. Il ramo si piega sotto il suo peso. Lo scontro c'è: presa e picchiata dall'alto, artigliata e pugni a terra, uncini che si rompono, ramo che si consuma e si spezza facendolo cadere ([regole e numeri](../../mechanics/incontro-sasabonsam.md)). La scena della trama (5.5) resta in sospeso.
+
+![Lo scontro in una scena di prova](../../../production/qa/evidence/creature-pipeline/sasabonsam-vivo-e-fate/scontro-2026-12-23.jpg)
 
 **Pagina.**
 - As found: "Strikes from above."

@@ -6,7 +6,7 @@ Sasabonsam: mostro akan delle cime dei cedri, 5,5 m in piedi.
 | --- | --- |
 | `sasabonsam.glb` | LOD0, 100000 tris, texture 4K (BC, N, R, AO) |
 | `sasabonsam_LOD1.glb`, `sasabonsam_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
-| `sasabonsam_rigged.glb` | LOD0 con scheletro (43 ossa) e 15 clip a 60 fps, texture 4K: è quello del gioco |
+| `sasabonsam_rigged.glb` | LOD0 con scheletro (43 ossa) e 17 clip a 60 fps, texture 4K: è quello del gioco |
 
 Il `.blend` e i PNG separati delle texture restano sul disco di lavoro (regola "Cosa va su GitHub" in
 `.claude/skills/fedelta-riferimento/SKILL.md`): le texture sono già incorporate nei GLB, il `.blend` si rigenera con la
@@ -28,13 +28,12 @@ pipeline dal toml in `tools/creature_pipeline/examples/sasabonsam/`. La prima ve
 - `tools/creature_pipeline/blender/rig_sasabonsam.py` con i giunti di `examples/sasabonsam/sasabonsam_rig.json`: dita, pollici e tre uncini per piede con ossa proprie,
   volto rigido sulla testa (nessuna deformazione degli occhi o della bocca), osso `perch` per il ramo che si piega.
 - `tools/creature_pipeline/clip_sasabonsam.py` scrive le clip con cadute a gravità vera, gambe a pendolo e ramo a molla; `blender/clip_scrivi.py` le mette nel GLB.
-- Sul ramo: PerchIdle, Ambush, AmbushIdle, PerchHit, s_grab (contatto a 1,10 s), s_dive (1,86 s), Descend, Climb, Fall. A terra: Idle, Walk (1,86 m/s), Hit, TiredIdle, TiredWalk (0,70 m/s), Yield.
-- In gioco: `src/gameplay/creatures/sasabonsam/` (attesa, agguato entro 22 m, testa che segue Wren, ramo che si piega).
+- Sul ramo: PerchIdle, Ambush, AmbushIdle, PerchHit, s_grab (contatto a 1,10 s), s_dive (1,86 s), Descend, Climb, Fall. A terra: Idle, Walk (1,86 m/s), s_rake (0,90 s), s_slam (1,15 s), Hit, TiredIdle, TiredWalk (0,70 m/s), Yield.
+- In gioco: `src/gameplay/creatures/sasabonsam/` (scontro completo: `design/mechanics/incontro-sasabonsam.md`).
 
 ## Da fare
 
-- Lo scontro vero: danni, parti rompibili, ramo che si spezza, e la posa appesa ai ganci a fine scontro (nota del livello, C07f).
-
+- La posa appesa ai ganci a fine scontro (nota del livello, C07f).
 - Render di controllo e in stile C, con il contorno escluso dal viso come sull'Homo salvadego v2, e scatti in gioco: sul PC
   (il cloud non ha EGL).
 - Orientamento forzato a `facing = "-Y"`: il rilevamento automatico lo girava di 90°.

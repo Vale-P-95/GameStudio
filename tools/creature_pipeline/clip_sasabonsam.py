@@ -466,44 +466,64 @@ def scivola(T, k):
 
 
 APPESO = -5.10                                                       # bacino con le braccia tese sotto il ramo
+PENDE = 1.30                                                         # secondi in cui resta appeso prima di tirarsi su: è il momento di Wren
+
+
+def dopo(*punti, da=1.18):
+    """Chiavi scritte come se risalisse subito: quelle dopo `da` aspettano che abbia finito di pendere."""
+    return tuple((t if t <= da else t + PENDE, *v) for t, *v in punti)
 
 
 def s_grab(c):
-    """Presa. 1,1 s di preparazione: si gela, si raccoglie, poi scivola giù e le gambe scendono dritte; gli uncini si chiudono; strappo e risalita.
+    """Presa. 1,1 s di preparazione: si gela, si raccoglie, poi scivola giù e le gambe scendono dritte; gli uncini si chiudono; se stringono il vuoto
+    pende dalle braccia, dondola e fruga con i piedi a portata di lama; poi raccoglie le gambe, si strappa su e risale.
 
     Il colpo è a 1,1 s; il ramo prende tutto il peso nello stesso istante."""
-    m = nuovo(c, 3.9)
+    fine = 3.9 + PENDE
+    m = nuovo(c, fine)
     T = m.T
     t0, giu = 0.42, 0.68                                             # si lancia verso il basso spingendo con le braccia
     v0 = (0.50 - APPESO - 0.14 - 0.5 * G * giu**2) / giu
     cad = [(t0 + u, 0.42 + 0.22 * min(u / 0.3, 1) - 0.60 * max(u - 0.3, 0), 0.50 - v0 * u - 0.5 * G * u * u) for u in np.arange(0.0, giu - 0.02, 0.04)]
-    m.bacino = scivola(T, [(0, -0.06, 0.40), (0.12, -0.06, 0.40), (0.29, -0.20, 0.56), (0.36, 0.16, 0.60), *cad, (1.10, 0.34, APPESO + 0.14), (1.17, 0.27, APPESO - 0.05), (1.30, 0.12, APPESO + 0.10),
-                           (1.50, 0.05, APPESO + 0.32), (1.72, 0.42, APPESO + 1.15), (2.05, 0.72, -2.2), (2.35, 0.66, -0.55), (2.62, 0.44, 0.42), (2.85, 0.10, 0.56), (3.1, -0.08, 0.43), (3.4, -0.06, 0.40), (3.9, -0.06, 0.40)])
-    att = chiavi(T, (0, 1), (0.40, 1), (0.52, 0.15), (0.98, 0.1), (1.10, 1), (3.9, 1))
-    m.perch = ramo(m.bacino[:, 2], att, cede=0.115, urti=((1.10, -0.9),))
-    segue = chiavi(T, (0, 1), (0.42, 1), (0.6, 0), (1.05, 0), (1.2, 0.8), (3.9, 1))
+    # appeso: il peso rimbalza sulle braccia, dondola avanti e indietro e si affloscia un'ultima volta prima dello strappo
+    pende = [(1.17, 0.27, APPESO - 0.05), (1.32, 0.10, APPESO + 0.09), (1.56, -0.12, APPESO - 0.02), (1.86, -0.02, APPESO + 0.035), (2.16, 0.17, APPESO + 0.0), (2.42, 0.10, APPESO + 0.01),
+             (2.62, -0.02, APPESO - 0.07)]
+    m.bacino = scivola(T, [(0, -0.06, 0.40), (0.12, -0.06, 0.40), (0.29, -0.20, 0.56), (0.36, 0.16, 0.60), *cad, (1.10, 0.34, APPESO + 0.14), *pende,
+                           *dopo((1.52, 0.05, APPESO + 0.32), (1.72, 0.42, APPESO + 1.15), (2.05, 0.72, -2.2), (2.35, 0.66, -0.55), (2.62, 0.44, 0.42), (2.85, 0.10, 0.56), (3.1, -0.08, 0.43),
+                                 (3.4, -0.06, 0.40), (3.9, -0.06, 0.40))])
+    att = chiavi(T, (0, 1), (0.40, 1), (0.52, 0.15), (0.98, 0.1), (1.10, 1), (fine, 1))
+    m.perch = ramo(m.bacino[:, 2], att, cede=0.115, urti=((1.10, -0.9), (1.36 + PENDE, -0.5)))
+    segue = chiavi(T, (0, 1), (0.42, 1), (0.6, 0), (1.05, 0), (1.2, 0.8), (fine, 1))
     m.bacino[:, 2] += m.perch * segue
-    bac = chiavi(T, (0, -14), (0.12, -14), (0.34, 6), (0.52, -4), (0.75, -16), (1.10, -4), (1.35, 4), (1.72, -24), (2.05, -18), (2.35, 10), (2.62, 14), (2.95, -10), (3.4, -14), (3.9, -14))
-    tronco(m, bac, chiavi(T, (0, 24), (0.34, 36), (0.6, 14), (1.10, -4), (1.35, 6), (1.72, 26), (2.35, 30), (2.7, 34), (3.2, 24), (3.9, 24)),
-           tardi(chiavi(T, (0, 22), (0.34, 32), (0.6, 12), (1.10, -6), (1.35, 4), (1.72, 22), (2.35, 30), (2.7, 32), (3.2, 22), (3.9, 22)), 0.03))
-    spalle(m, su=chiavi(T, (0, 0), (0.34, 12), (0.6, 10), (0.9, 34), (1.10, 46), (1.6, 40), (2.2, 22), (2.7, 10), (3.3, 0), (3.9, 0)))
-    testa(m, chiavi(T, (0, 24), (0.10, 42), (0.40, 46), (0.8, 56), (1.12, 62), (1.3, 50), (1.7, 40), (2.2, 34), (2.7, 30), (3.3, 24), (3.9, 24)))
+    onda = chiavi(T, (0, 0), (1.18, 0), (1.52, 1), (2.10, -0.8), (2.55, 0.35), (2.85, 0), (fine, 0))   # il dondolio, uno per tutto il corpo
+    bac = chiavi(T, *dopo((0, -14), (0.12, -14), (0.34, 6), (0.52, -4), (0.75, -16), (1.10, -4), (1.35, 4), (1.72, -24), (2.05, -18), (2.35, 10), (2.62, 14), (2.95, -10), (3.4, -14), (3.9, -14)))
+    tronco(m, bac + 5 * onda, chiavi(T, *dopo((0, 24), (0.34, 36), (0.6, 14), (1.10, -4), (1.35, 6), (1.72, 26), (2.35, 30), (2.7, 34), (3.2, 24), (3.9, 24))) - 4 * tardi(onda, 0.05),
+           tardi(chiavi(T, *dopo((0, 22), (0.34, 32), (0.6, 12), (1.10, -6), (1.35, 4), (1.72, 22), (2.35, 30), (2.7, 32), (3.2, 22), (3.9, 22))), 0.03) - 5 * tardi(onda, 0.09))
+    spalle(m, su=chiavi(T, *dopo((0, 0), (0.34, 12), (0.6, 10), (0.9, 34), (1.10, 46), (1.6, 40), (2.2, 22), (2.7, 10), (3.3, 0), (3.9, 0))))
+    cerca = chiavi(T, (0, 0), (1.25, 0), (1.62, 1), (1.85, 0.9), (2.22, -0.8), (2.42, -0.7), (2.80, 0), (fine, 0))    # cerca Wren tra i suoi piedi
+    testa(m, chiavi(T, *dopo((0, 24), (0.10, 42), (0.40, 46), (0.8, 56), (1.12, 62), (1.3, 50), (1.7, 40), (2.2, 34), (2.7, 30), (3.3, 24), (3.9, 24))), 17 * cerca, -8 * tardi(cerca, 0.06))
     for lato, _ in LATI:
         presa_ramo(m, lato, m.perch, stringe=1.08)
-    # gambe: si raccolgono, si distendono dritte come funi, si chiudono e risalgono
-    tesa = chiavi(T, (0, 0), (0.44, 0), (0.80, 1), (1.18, 1), (1.42, 0), (3.9, 0))
-    q = chiavi(T, (0, COSCIA), (0.12, 58), (0.36, 96), (0.46, 92), (0.80, 8), (1.10, -2), (1.18, 0), (1.42, 74), (1.75, 104), (2.2, 98), (2.6, 78), (2.95, 58), (3.4, COSCIA), (3.9, COSCIA))
-    rip = chiavi(T, (0, -0.10), (0.12, -0.12), (0.36, -1.0), (0.46, -0.9), (0.80, 0.0), (1.18, 0.0), (1.42, -1.05), (1.8, -1.2), (2.5, -0.8), (2.8, -0.2), (3.9, -0.10))
-    g = gambe_pendenti(m, (q, tardi(q, 0.02)), 9.0, riposo=rip, hz=chiavi(T, (0, 0.8), (0.3, 3.0), (1.3, 3.4), (1.9, 2.6), (2.6, 1.4), (2.95, 0.2), (3.9, 0.15)),
-                       freno=chiavi(T, (0, 0.6), (1.9, 0.5), (2.7, 0.25), (3.0, 0.0), (3.9, 0.06)))
-    giu = dir_gamba(np.zeros(T) + 0.02, 4.0, 1)
-    for lato, s in LATI:                                             # nella discesa le gambe sono due funi parallele
+    # gambe: si raccolgono, si distendono dritte come funi, si chiudono, frugano a vuoto e risalgono
+    tesa = chiavi(T, (0, 0), (0.44, 0), (0.80, 1), (1.18, 1), (1.45, 0.72), (2.42, 0.72), (2.72, 0), (fine, 0))
+    q = chiavi(T, *dopo((0, COSCIA), (0.12, 58), (0.36, 96), (0.46, 92), (0.80, 8), (1.10, -2), (1.18, 0), (1.22, 2), (1.42, 74), (1.75, 104), (2.2, 98), (2.6, 78), (2.95, 58), (3.4, COSCIA), (3.9, COSCIA)))
+    rip = chiavi(T, *dopo((0, -0.10), (0.12, -0.12), (0.36, -1.0), (0.46, -0.9), (0.80, 0.0), (1.18, 0.0), (1.22, -0.05), (1.42, -1.05), (1.8, -1.2), (2.5, -0.8), (2.8, -0.2), (3.9, -0.10)))
+    passo = chiavi(T, (0, 0), (1.25, 0), (1.55, 1), (1.95, -0.8), (2.30, 0.6), (2.62, 0), (fine, 0))                    # un piede fruga avanti mentre l'altro torna
+    g = gambe_pendenti(m, (q + 12 * passo - 5 * onda, tardi(q, 0.02) - 11 * tardi(passo, 0.05) - 5 * onda), 9.0, riposo=rip,
+                       hz=chiavi(T, *dopo((0, 0.8), (0.3, 3.0), (1.3, 3.4), (1.9, 2.6), (2.6, 1.4), (2.95, 0.2), (3.9, 0.15))),
+                       freno=chiavi(T, *dopo((0, 0.6), (1.9, 0.5), (2.7, 0.25), (3.0, 0.0), (3.9, 0.06))))
+    for i, (lato, s) in enumerate(LATI):                             # nella discesa le gambe sono due funi parallele
         d1, d2, p, th = g[lato]
-        dritta = giu * [s, 1, 1]
+        fruga = np.radians(13 * tardi(passo, 0.05 * i) * (1 - 2 * i) + 7 * tardi(onda, 0.08))
+        dritta = dir_gamba(0.02 + fruga, 4.0, 1) * [s, 1, 1]
+        stinco = dir_gamba(0.02 + tardi(fruga, 0.10) * 1.1, 4.0, 1) * [s, 1, 1]
         w = tesa * 0.92
-        g[lato] = (mescola(d1, dritta, w), mescola(d2, dritta, w), p * (1 - tesa) + tesa * chiavi(T, (0, 20), (0.95, 20), (1.10, 40), (1.22, 66), (3.9, 40)), th)
-    a = chiavi(T, (0, 0), (0.10, 0), (0.34, 48), (0.95, 58), (1.09, 62), (1.17, -58), (1.35, -48), (2.4, -44), (2.9, -6), (3.3, 0), (3.9, 0))
-    stampa_gambe(m, g, a)
+        g[lato] = (mescola(d1, dritta, w), mescola(d2, stinco, w),
+                   p * (1 - tesa) + tesa * chiavi(T, (0, 20), (0.95, 20), (1.10, 40), (1.22, 66), (1.55, 44), (1.95, 58), (2.30, 42), (2.62, 56), (fine, 40)), th)
+    # uncini: chiusi sul vuoto, si riaprono e stringono ancora due volte
+    a = chiavi(T, *dopo((0, 0), (0.10, 0), (0.34, 48), (0.95, 58), (1.09, 62), (1.17, -58)), (1.40, -50), (1.64, 26), (1.78, 30), (1.90, -52), (2.06, -46), (2.28, 14), (2.42, -48),
+               *dopo((1.35, -48), (2.4, -44), (2.9, -6), (3.3, 0), (3.9, 0)))
+    stampa_gambe(m, g, (a, tardi(a, 0.07)))
     return finisci(m, False, 0.9)
 
 
@@ -968,8 +988,98 @@ def yield_(c):
     return finisci(m, False, 1.1)
 
 
+def s_rake(c):
+    """Artigliata. 0,9 s: carica il busto e tira indietro il braccio destro mentre il sinistro cerca appoggio a terra; il corpo gira prima, la mano arriva per ultima.
+
+    Il colpo passa davanti a 0,90 s e finisce oltre il fianco sinistro: lì resta scoperto finché non ritrova l'equilibrio."""
+    m = nuovo(c, 2.3)
+    T = m.T
+    gira = chiavi(T, (0, 0), (0.12, 4), (0.62, -40), (0.74, -42), (0.92, 14), (1.06, 44), (1.20, 47), (1.45, 40), (2.0, 4), (2.3, 0))
+    peso = chiavi(T, (0, 0), (0.6, -1), (0.74, -1), (0.96, 0.5), (1.12, 1), (1.45, 0.8), (2.05, 0), (2.3, 0))      # dal piede destro al sinistro
+    giu = chiavi(T, (0, 0), (0.30, 0.10), (0.68, -0.05), (0.92, 0.42), (1.10, 0.52), (1.5, 0.36), (2.1, 0), (2.3, 0))
+    piega = chiavi(T, (0, 0), (0.6, -8), (0.74, -9), (0.95, 12), (1.12, 16), (1.5, 11), (2.1, 0), (2.3, 0))
+    a_terra(m, x=0.26 * peso, y=-0.20 * tardi(peso, 0.02), giu=giu, piega=(piega, tardi(piega, 0.03), tardi(piega, 0.06)), inclina=-7 * tardi(peso, 0.05))
+    for nome, q, r in (("hips", 0.30, 0.0), ("spine", 0.30, 0.035), ("chest", 0.40, 0.07)):                              # torsione dal basso in alto
+        m.aggiungi(nome, Z, tardi(gira, r) * q)
+    spalle(m, su=chiavi(T, (0, 0), (0.62, 26), (0.78, 28), (0.96, 6), (1.5, 0), (2.3, 0)), avanti=chiavi(T, (0, 0), (0.7, -14), (0.96, 18), (1.4, 10), (2.1, 0), (2.3, 0)), solo="R")
+    testa(m, chiavi(T, (0, 6), (0.35, 14), (0.75, 16), (1.05, 22), (1.6, 14), (2.3, 6)), 0.22 * tardi(gira, 0.08), chiavi(T, (0, 0), (0.6, -10), (1.05, 9), (1.8, 0), (2.3, 0)))
+    q = terra_mani(m)
+    # destra: su e indietro, poi un arco basso davanti al corpo
+    k = chiavi(T, (0, 0), (0.45, 1), (1.55, 1), (2.15, 0), (2.3, 0))[:, None]
+    arco = vet(T, (0, (-1.2, -0.6, 2.0)), (0.40, (-2.1, 0.5, 2.9)), (0.62, (-2.35, 0.75, 4.1)), (0.76, (-2.45, 0.45, 4.35)), (0.83, (-2.30, -1.2, 3.4)), (0.90, (-1.15, -2.75, 1.95)), (0.96, (0.10, -3.05, 1.25)),
+               (1.05, (1.45, -2.35, 1.05)), (1.20, (1.95, -1.65, 1.25)), (1.45, (1.60, -1.60, 1.30)), (2.3, (-0.6, -1.6, 1.4)))
+    q["R"] = q["R"] * (1 - k) + arco * k
+    # sinistra: si pianta a terra e regge la torsione
+    w = chiavi(T, (0, 0), (0.42, 1), (1.45, 1), (2.0, 0), (2.3, 0))[:, None]
+    q["L"] = q["L"] * (1 - w) + np.array([1.35, -1.75, 0.52]) * w + 4 * w * (1 - w) * [0.15, -0.1, 0.10]
+    for lato, s in LATI:
+        braccio(m, lato, q[lato], (0.65, 0.7, 0.1) if lato == "L" else None)
+        ap = k if lato == "R" else w
+        if lato == "R":
+            d = unita(vet(T, (0, (0.0, -0.35, -1.0)), (0.22, (-0.8, -0.45, -0.45)), (0.36, (-0.9, -0.2, 0.35)), (0.52, (-0.5, 0.1, 0.9)), (0.78, (-0.5, 0.1, 0.9)), (0.90, (-0.2, -1.0, -0.2)), (1.05, (0.9, -0.55, -0.25)), (1.3, (0.9, -0.1, -0.5)), (2.1, (0.0, -0.35, -1.0)), (2.3, (0.0, -0.35, -1.0))))
+            pl = unita(vet(T, (0, (1.0, 0.5, 0.0)), (0.22, (0.75, -0.6, -0.5)), (0.36, (0.5, -0.9, 0.0)), (0.52, (0.45, -0.9, 0.2)), (0.78, (0.5, -0.9, 0.2)), (0.90, (1.0, -0.1, -0.3)), (1.05, (0.4, 0.9, -0.2)), (1.3, (0.3, 0.9, -0.2)), (2.1, (1.0, 0.5, 0.0)), (2.3, (1.0, 0.5, 0.0))))
+            chiude = chiavi(T, (0, 26), (0.5, 6), (0.78, 4), (0.92, 24), (1.15, 40), (1.6, 34), (2.3, 26))
+        else:
+            d = np.array([0, -0.35, -1.0]) * (1 - ap) + np.array([0.3, -1.0, -0.2]) * ap
+            pl = np.array([-1.0, 0.5, 0.0]) * (1 - ap) + np.array([0, -0.2, -1.0]) * ap
+            chiude = 26 - 20 * w[:, 0]
+        mano_verso(m, lato, d, pl, 0.9)
+        chiudi_dita(m, lato, chiude, ventaglio=6 * ap[:, 0])
+    piedi_fermi(m, largo=0.18, apre=chiavi(T, (0, 0), (0.6, 14), (0.95, -10), (1.5, 0), (2.3, 0)))
+    m.contatto = 0.90
+    return approda_fermo(finisci(m, False, 0.8))
+
+
+def s_slam(c):
+    """Schianto. Si raccoglie, si alza a tutta altezza con le braccia sopra la testa, poi cade con il peso intero sui pugni e ci resta appoggiato.
+
+    Il colpo arriva a 1,15 s; per più di un secondo ha i pugni a terra e il collo basso."""
+    m = nuovo(c, 3.2)
+    T = m.T
+    tc = 1.15
+    giu = chiavi(T, (0, 0), (0.24, 0.34), (0.74, -0.30), (0.92, -0.34), (tc, 0.62), (tc + 0.10, 0.80), (tc + 0.32, 0.66), (2.1, 0.62), (2.8, 0), (3.2, 0))
+    piega = chiavi(T, (0, 0), (0.24, 14), (0.74, -24), (0.92, -29), (tc - 0.05, 16), (tc + 0.10, 28), (tc + 0.32, 22), (2.1, 21), (2.8, 0), (3.2, 0))
+    r = np.sin(2 * np.pi * (np.arange(T) / FPS - 1.5) / 0.75) * chiavi(T, (0, 0), (1.45, 0), (1.65, 1), (2.1, 0.6), (2.4, 0), (3.2, 0))          # fiato grosso
+    a_terra(m, y=chiavi(T, (0, 0), (0.24, 0.10), (0.85, 0.16), (tc, -0.34), (tc + 0.3, -0.36), (2.1, -0.32), (2.8, 0), (3.2, 0)), giu=giu + 0.02 * r, piega=(piega * 0.7 + r, tardi(piega, 0.03) - 1.5 * r, tardi(piega, 0.055) - 2 * r))
+    spalle(m, su=chiavi(T, (0, 0), (0.7, 40), (0.95, 44), (tc, 8), (tc + 0.15, 16), (2.1, 14), (2.8, 0), (3.2, 0)) + 2.5 * r)
+    testa(m, chiavi(T, (0, 6), (0.24, 20), (0.75, 12), (0.95, 16), (tc, 34), (tc + 0.1, 46), (tc + 0.4, 26), (2.1, 22), (2.8, 6), (3.2, 6)) - 2 * r)
+    q = terra_mani(m)
+    for lato, s in LATI:
+        rt = 0.03 if lato == "R" else 0.0
+        k = chiavi(T, (0, 0), (0.30, 1), (2.05 + rt * 3, 1), (2.75 + rt * 3, 0), (3.2, 0))[:, None]
+        arco = vet(T, (0, (s * 1.1, -0.9, 1.4)), (0.30, (s * 1.35, -0.75, 1.75)), (0.52 + rt, (s * 1.75, -0.95, 3.9)), (0.74 + rt, (s * 1.10, -0.10, 6.0)), (0.94 + rt, (s * 0.85, 0.30, 6.25)), (1.02 + rt / 2, (s * 0.80, -1.25, 5.7)),
+                   (1.09, (s * 0.78, -2.65, 3.3)), (tc, (s * 0.80, -2.85, 0.66)), (tc + 0.10, (s * 0.84, -2.80, 0.62)), (tc + 0.22, (s * 0.84, -2.80, 0.66)), (2.05, (s * 0.84, -2.80, 0.64)), (3.2, (s * 0.95, -1.9, 1.2)))
+        q[lato] = q[lato] * (1 - k) + arco * k
+        braccio(m, lato, q[lato])
+        d = unita(vet(T, (0, (0, -0.35, -1.0)), (0.35, (s * 0.2, -0.3, -0.8)), (0.60, (s * 0.7, -0.4, 0.6)), (0.80, (0, 0.1, 1.0)), (0.96, (0, 0.4, 1.0)), (1.06, (0, -1.0, 0.3)), (tc, (0, -0.55, -1.0)), (2.1, (0, -0.55, -1.0)), (2.8, (0, -0.35, -1.0)), (3.2, (0, -0.35, -1.0))))
+        pl = unita(vet(T, (0, (-s, 0.5, 0)), (0.60, (-s, -0.2, 0.2)), (0.96, (-s, 0, 0)), (tc, (-s, 0.2, 0)), (2.1, (-s, 0.2, 0)), (3.2, (-s, 0.5, 0))))
+        mano_verso(m, lato, d, pl, 0.9)
+        chiudi_dita(m, lato, chiavi(T, (0, 26), (0.45, 20), (0.85, 62), (2.0, 64), (2.7, 26), (3.2, 26)))
+    piedi_fermi(m, largo=0.20, apre=chiavi(T, (0, 0), (0.7, -10), (tc, 10), (1.6, 0), (3.2, 0)))
+    m.contatto = tc
+    return approda_fermo(finisci(m, False, 0.8))
+
+
+def approda_fermo(m):
+    """Come `approda`, per le clip che non cambiano posto."""
+    m.fine = (0.0, 0.0, 0.0)
+    return approda(parte_da(m, "Idle"), "Idle", 0.5)
+
+
+def parte_da(m, ciclo, secondi=0.22):
+    """I primi istanti partono dal primo fotogramma del ciclo che precede."""
+    prima = CLIP[ciclo](m.c)
+    k = 1 - (np.arange(m.T) / FPS / secondi).clip(0, 1)
+    k = k * k * k * (k * (6 * k - 15) + 10)
+    for n in m.c.nomi:
+        a = Rot.from_matrix(m.D[n])
+        m.D[n] = (a * Rot.from_rotvec((a.inv() * Rot.from_matrix(prima.D[n][0])).as_rotvec() * k[:, None])).as_matrix()
+    m.bacino = m.bacino * (1 - k[:, None]) + prima.bacino[0] * k[:, None]
+    return m
+
+
 CLIP = dict(PerchIdle=perch_idle, Ambush=ambush, AmbushIdle=ambush_idle, PerchHit=perch_hit, s_grab=s_grab, s_dive=s_dive, Descend=descend, Climb=climb, Fall=fall,
-            Idle=idle, Walk=walk, Hit=hit, TiredIdle=tired_idle, TiredWalk=tired_walk, Yield=yield_)
+            Idle=idle, Walk=walk, Hit=hit, s_rake=s_rake, s_slam=s_slam, TiredIdle=tired_idle, TiredWalk=tired_walk, Yield=yield_)
 
 
 def controlla(m):

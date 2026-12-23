@@ -363,4 +363,5 @@ Legenda colonne:
   - job `0c2977ed-e9c3-4701-b15c-45deab2c558c`, immagine `6aed7f1c-53cd-498b-b54c-661999d0ed6f`: fotogrammi 15, 25, 28, 40.
 
 ### Sasabonsam con scheletro e fate leggere (23/12/2026)
-- Nessuna generazione, nessun credito: scheletro, pesi e 15 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
+- Nessuna generazione, nessun credito: scheletro, pesi e 17 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
+- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) e cinque suoni del legno sintetizzati (`tools/audio/bough_crack.py`, `audio/sfx/sfx_sasabonsam_bough_*.wav`), provvisori. Nessuna generazione, nessun credito.
