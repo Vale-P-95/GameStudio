@@ -1,10 +1,14 @@
 # Wren 3D nuovo: prompt delle viste pulite
 
-23 dicembre 2026 · **Pronti, non ancora lanciati: si aspetta l'ok di Valerio ai crediti.** Proporzioni: `design/art/wren-proporzioni-nuovo-3d.md`. Struttura: `design/art/guida-prompt-higgsfield.md` §7 e skill `fedelta-riferimento`.
+23 dicembre 2026 · **Approvati da Valerio corpo e vestito 1 (49 crediti); gli altri cinque si decidono dopo la prova nel gioco.** Proporzioni: `design/art/wren-proporzioni-nuovo-3d.md`. Struttura: `design/art/guida-prompt-higgsfield.md` §7 e skill `fedelta-riferimento`.
 
 - Viste: `seedream_5_5`, 21:9, 4K, 2,5 crediti l'una. Riferimento: il ritaglio della riga del vestito dalla tavola approvata; per il corpo, la figura 1.
 - Base 3D: `hunyuan3d_v3_1_image_to_3d`, 4 viste, `face_count` 500000, `enable_pbr`, `generate_type` Normal, 22 crediti l'una (preventivo verificato il 23/12).
 - Borsa, tracolla, cintura e boccette non sono nelle viste: si fanno a parte in Blender, così restano oggetti rigidi.
+
+- Lanciati il 23/12: corpo, job `350e4bbb-dd93-4be6-9669-cb41f42d9763`; vestito 1, job `da96b961-a325-493a-a5e3-d077c7728b4a` (2,5 crediti l'uno). Differenze rispetto ai testi qui sotto:
+  - corpo: aggiunto che i vestiti, la borsa e la cintura del riferimento non ci sono, niente cintura e niente scarpe;
+  - vestito 1: aggiunto senza borsa, tracolla, cintura e boccette; fettuccia di bordo su colletto, apertura, orlo e polsini; stivaletti con risvolto e un cinturino; fazzoletto annodato davanti; filo d'oro solo sulla manica sinistra.
 
 ## Corpo base
 
