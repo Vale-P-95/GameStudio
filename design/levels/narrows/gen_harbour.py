@@ -33,7 +33,7 @@ YARD = [("coast_drying_rack", 44.4, -12.2, 90), ("coast_drying_rack", 37.4, 19.0
         ("marsh_lamp_post", -58.8, 17.6, 90), ("marsh_lamp_post", -74.6, 23.4, 90), ("marsh_mooring_post", 20.6, 12.4, 0), ("marsh_mooring_post", 24.0, -17.6, 40), ("marsh_mooring_post", 23.6, 29.4, 80), ("marsh_mooring_post", -46.0, 24.0, 0),
         # oggetti di scena delle tavole 160-167: il mercato del pesce sulla banchina e quello sopravvento
         ("coast_fish_stall", 40.4, -14.6, -90), ("coast_shell_stall", 40.5, -2.0, -90), ("coast_clay_oven", 43.4, -16.8, -60), ("coast_salt_mats", 38.0, 22.4, 30), ("coast_jar_cluster", 45.4, 18.0, -40),
-        ("coast_signal_post", 37.0, 25.2, 0), ("coast_brazier", 37.2, -6.2, 0), ("coast_sea_chest", 37.6, -19.4, -80), ("coast_awning", 40.0, -24.2, -90),
+        ("coast_signal_post", 37.0, 25.2, 0), ("coast_brazier", 41.4, -8.0, 0), ("coast_sea_chest", 37.6, -19.4, -80), ("coast_awning", 40.0, -24.2, -90),
         ("coast_fish_stall", -62.6, 33.4, 90), ("coast_shell_stall", -63.0, 11.6, 70), ("coast_awning", -70.0, 27.0, 90), ("coast_brazier", -61.6, 19.0, 0), ("coast_sea_chest", -72.4, 23.2, 60),
         ("coast_jar_cluster", -60.0, 27.6, 0), ("coast_salt_mats", -64.6, 24.4, -20)]
 GOODS = [("barrel", 37.6, -10.2), ("barrel", 38.2, -10.9), ("crate_empty", 38.4, -9.4), ("sack_pile", 43.6, -10.6), ("barrel_water", 37.4, 17.9), ("crate_empty", 37.2, 6.4), ("basket", 38.2, 6.0), ("barrel", 51.6, -10.2), ("basket", 51.8, -27.0),

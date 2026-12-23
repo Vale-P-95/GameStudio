@@ -319,12 +319,12 @@ def coast_brazier(R):
         with tint(mb, SEA_WOOD): log(mb, R, (c*.55, s*.55, 0), (c*.3, s*.3, .9), .075, .065, wob=.15, seg=2); log(mb, R, (c*.3, s*.3, .9), (c*.46, s*.46, 1.72), .06, .045, wob=.15, seg=2)
         stones_foot(mb, R, c*.55, s*.55, 3)
     for z, r in ((.42, .42), (.95, .34), (1.3, .39), (1.62, .45)):
-        with tint(mb, '#46403C'): lathe(mb, [(r*.97, z-.035, .8), (r*1.04, z, 1.1), (r*.97, z+.035, .8), (r*.9, z, .6), (r*.97, z-.035, .8)], IRON, n=L3(20, 12, 8))
+        with tint(mb, '#B08A62'): lathe(mb, [(r*.97, z-.035, .8), (r*1.04, z, 1.15), (r*.97, z+.035, .8), (r*.9, z, .6), (r*.97, z-.035, .8)], WOODS[0], n=L3(20, 12, 8))
         wrap(mb, 0, 0, z+.07, r, 2)
     for i in range(L3(12, 8, 5)):
         a = i*2*math.pi/L3(12, 8, 5)
-        with tint(mb, SEA_WOOD2): log(mb, R, (math.cos(a)*.31, math.sin(a)*.31, .98), (math.cos(a)*.44, math.sin(a)*.44, 1.68), .028, wob=.1, seg=1)
-    with put(mb, 0, 0, .98): lathe(mb, [(0, 0, .5), (.3, .02, .7), (.36, .34, .9)], IRON, n=L3(14, 9, 6))
+        with tint(mb, '#C49A6C'): log(mb, R, (math.cos(a)*.31, math.sin(a)*.31, .98), (math.cos(a)*.44, math.sin(a)*.44, 1.68), .028, wob=.1, seg=1)
+    with put(mb, 0, 0, .98), tint(mb, '#B5784F'): lathe(mb, [(0, 0, .7), (.3, .02, 1.), (.36, .34, 1.2)], PLASTER, n=L3(14, 9, 6))
     for i in range(L3(22, 10, 5)):
         a = R.uniform(0, 6.28); d = R.random()**.5*.28
         with tint(mb, R.choice(('#FFC060', '#FF8A38', '#C8462A'))):
