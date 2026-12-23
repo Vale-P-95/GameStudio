@@ -220,11 +220,6 @@ func _try_ladder(dir: Vector3) -> bool:
 	return false
 
 
-## True while the climb under way is a ladder.
-func is_on_ladder() -> bool:
-	return _ladder != null
-
-
 func _start_ladder(ladder: KitLadder, from_above: bool) -> void:
 	_ladder = ladder
 	_ladder_stick_held = from_above

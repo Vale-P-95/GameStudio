@@ -246,7 +246,7 @@ func _watch_actions() -> void:
 
 ## A knock on each rung passed, up or down.
 func _watch_ladder(state: Player.State) -> void:
-	if state != Player.State.CLIMB or not player.traversal.is_on_ladder():
+	if state != Player.State.CLIMB or player.traversal.get(&"_ladder") == null:
 		return
 	if absf(player.global_position.y - _rung_height) >= RUNG:
 		_rung_height = player.global_position.y
