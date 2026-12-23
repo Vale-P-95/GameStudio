@@ -16,6 +16,8 @@ const BOULDER_CELL := 32.0
 const LAYER_WORLD := 1
 ## Pieces of each place of Cedar Deep.
 const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2}
+## Detail of the mesh that casts the shadow of a wall, against the one on screen.
+const SHADOW_DETAIL := 0.12
 const VISIBLE_TO := 420.0
 
 var _dir := DIR
@@ -56,6 +58,7 @@ func _add_tile(path: String, rock: ShaderMaterial) -> void:
 	part.material_override = rock
 	part.visibility_range_end = VISIBLE_TO
 	add_child(part)
+	_add_shadow(part)
 	var body := StaticBody3D.new()
 	body.name = part.name + "_body"
 	body.collision_layer = LAYER_WORLD
@@ -63,6 +66,19 @@ func _add_tile(path: String, rock: ShaderMaterial) -> void:
 	shape.shape = part.mesh.create_trimesh_shape()
 	body.add_child(shape)
 	add_child(body)
+
+
+## The shadow of a wall comes from a lighter level of detail: the sun draws it in every cascade.
+func _add_shadow(part: MeshInstance3D) -> void:
+	var caster := MeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.mesh = part.mesh
+	caster.material_override = part.material_override
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.lod_bias = SHADOW_DETAIL
+	caster.visibility_range_end = VISIBLE_TO
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.add_child(caster)
 
 
 func _add_boulders(rock: ShaderMaterial) -> void:

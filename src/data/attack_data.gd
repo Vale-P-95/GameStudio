@@ -20,6 +20,9 @@ extends Resource
 @export var windup: float = 0.25
 @export var active: float = 0.15
 @export var recovery: float = 0.35
+## Player moveset only: how fast the whole blow plays, clip included (1.2 is
+## 20% quicker). The one value to retune a blow traced on a reference video.
+@export_range(0.5, 2.0) var tempo := 1.0
 @export_group("Feel")
 ## Seconds the game freezes on contact.
 @export var hitstop: float = 0.05
