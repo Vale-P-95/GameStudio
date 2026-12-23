@@ -1798,6 +1798,23 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_cd1": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.126,
+   -0.001
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.244,
+   0.255,
+   0.173
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
  "jug_cd3": {
   "action": "move",
   "center": [
@@ -2482,6 +2499,23 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_129": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.21,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.429,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_174": {
   "action": "move",
   "center": [
@@ -2856,6 +2890,23 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_9cf": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.225,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.458,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_aba": {
   "action": "move",
   "center": [
@@ -2869,6 +2920,23 @@
    0.34,
    0.428,
    0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_b4d": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.225,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.458,
+   0.38
   ],
   "solid": true,
   "triangles": 336
