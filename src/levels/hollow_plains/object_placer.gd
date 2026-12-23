@@ -15,11 +15,15 @@ const KIT_CELL := 30.0
 const KIT_STEPS: Array[float] = [22.0, 55.0]
 ## Level of detail that casts the shadows of the kit pieces.
 const SHADOW_LEVEL := 2
+## From MERGE_FROM metres on, kinds with their own small `cell` are drawn by cells this wide (m).
+const MERGE_FROM := 60.0
+const MERGE_CELL := 40.0
 
 var _kinds: Dictionary = {}
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, Shape3D] = {}
 var _placed: Dictionary[String, int] = {}
+var _far: Dictionary[String, Dictionary] = {}
 
 
 ## Reads the catalogue file; an empty dictionary when it is missing or not valid JSON.
@@ -62,6 +66,7 @@ func build(objects: Array, kinds: Dictionary, height_at: Callable) -> void:
 		groups[key].append(item)
 	for key: String in groups:
 		_add_group(key, groups[key], height_at)
+	_add_far_cells()
 
 
 ## How many objects of a kind were placed.
@@ -172,6 +177,9 @@ func _add_kit_levels(
 		var far := _kit_group(near, spots, info, level)
 		far.visibility_range_begin = float(steps[level - 1])
 		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
+		if level == 2 and _is_merged(info):
+			far.visibility_range_end = MERGE_FROM + MERGE_CELL
+			_keep_far(near.position, spots, info)
 		add_child(far)
 		parts.append(far)
 	LodBounds.share(self, parts)
@@ -208,7 +216,50 @@ func _add_kit_shadow(
 	shade.visibility_range_end = (
 		float(info["visible_to"]) if info.get("far_shadow", true) else near_end
 	)
+	if _is_merged(info):
+		shade.visibility_range_end = minf(shade.visibility_range_end, MERGE_FROM + MERGE_CELL)
 	add_child(shade)
+
+
+## True for a kind that wide cells draw from far away.
+func _is_merged(info: Dictionary) -> bool:
+	return info.has("cell") and float(info["visible_to"]) > MERGE_FROM + MERGE_CELL
+
+
+## Puts the pieces of a small cell in the wide cell that draws them from far away.
+func _keep_far(origin: Vector3, spots: Array[Transform3D], info: Dictionary) -> void:
+	var cell := Vector2i(floori(origin.x / MERGE_CELL), floori(origin.z / MERGE_CELL))
+	var key := "%s_far_%d_%d" % [info["kit"], cell.x, cell.y]
+	if not _far.has(key):
+		_far[key] = {"info": info, "spots": [] as Array[Transform3D]}
+	for at in spots:
+		_far[key]["spots"].append(Transform3D(at.basis, at.origin + origin))
+
+
+## Kinds with small cells (bamboo, irises) would cost a draw call for every cell in sight: from
+## MERGE_FROM on, a wide cell draws them with the same mesh, so where the two overlap nothing
+## shows.
+func _add_far_cells() -> void:
+	for key: String in _far:
+		var info: Dictionary = _far[key]["info"]
+		var spots: Array[Transform3D] = _far[key]["spots"]
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = KitLibrary.mesh(String(info["kit"]), 2)
+		multi.instance_count = spots.size()
+		var origin := spots[0].origin
+		for i in spots.size():
+			multi.set_instance_transform(i, Transform3D(spots[i].basis, spots[i].origin - origin))
+		var wide := MultiMeshInstance3D.new()
+		wide.name = key
+		wide.position = origin
+		wide.multimesh = multi
+		_set_visibility(wide, info)
+		wide.visibility_range_begin = MERGE_FROM
+		if not info.get("far_shadow", true):
+			wide.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(wide)
+	_far.clear()
 
 
 ## Trees keep a node each, because every tree picks its own level of detail; the renderer
@@ -244,7 +295,7 @@ func _set_visibility(instance: GeometryInstance3D, info: Dictionary) -> void:
 func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 	var info: Dictionary = _kinds[kind]
 	if info["collide"] == "kit":
-		for pair: Array in KitLibrary.shapes(String(info["kit"])):
+		for pair: Array in KitLibrary.shapes(String(info["kit"]), at.basis.get_scale().x):
 			var part := CollisionShape3D.new()
 			part.shape = pair[0]
 			part.transform = at.orthonormalized() * (pair[1] as Transform3D)

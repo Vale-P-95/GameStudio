@@ -5,6 +5,9 @@
 class_name HollowPlainsWorld
 extends StillmereWorld
 
+## Warm cream of the walls and of the ruined keep, the lightest note of the village (concept
+## hollow-plains-insieme-borgo-sotto-rovina.jpg).
+const STONE_TINT := Vector3(1.58, 1.38, 1.16)
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
 const PEOPLE_PATH := DATA_DIR + "hollow_plains_people.json"
@@ -49,6 +52,7 @@ func _init() -> void:
 	dressing_path = DATA_DIR + "hollow_plains_dressing.json"
 	landing_path = ""
 	gathering_path = DATA_DIR + "hollow_plains_gathering.json"
+	stone_tint = STONE_TINT
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"

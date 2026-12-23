@@ -1,0 +1,62 @@
+# Eight Vales, la valle più bassa: design del livello
+
+*Capitolo 6, "Otto porte, otto tini". Pilota di 512 × 512 m, 22 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/capitoli-atto2.md` (EV-1…EV-8), `design/art/art-direction.md` §9 (giada, ardesia, vermiglio, neve), concept 04 "gola di bambù" e 06 "borgo sul pendio", approvati da Valerio il 22/12/2026.*
+
+**Skill usate:** `level-design`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
+
+**File:** `gen_layout.py` (fonte unica, con `gen_vale.py` e `gen_village.py`), `gen_rock.py` (pareti scolpite), `gen_mountains.py` (montagne attorno), `eight_vales_layout.json`, `eight_vales_map.png`. La scena è `src/levels/eight_vales/eight_vales_world.tscn`.
+
+---
+
+## 1. Idea
+
+Si entra dal basso e si sale sempre: una gola chiusa e umida dove l'acqua fa tutto il rumore, poi il cielo che si apre sulle risaie, poi un borgo appeso sopra le nuvole. La valle più bassa è quella su cui cade sempre il sorteggio: la pianta lo dice, perché da ogni terrazza si guarda in su verso le altre.
+
+- **Prima si vede, poi ci si arriva.** Dal guado si vedono insieme la pozza, le due cascate, il ponte rosso e la cima innevata: il percorso intero in un'inquadratura.
+- **Niente in piano.** Dal guado (41 m) alla casa degli anziani (99 m) ci sono sei quote nella gola e nove ripiani nel borgo; ogni ripiano ha una scala, un muro e una vista sul precedente.
+- **Verticalità leggibile.** Vermiglio = passaggio (ponte, porte, lanterne). Giada = acqua. Neve = lontano.
+
+## 2. Percorso
+
+| Tratto | Dove | Lunghezza | Quote |
+| --- | --- | --- | --- |
+| 1 | Strada, guado a pietre, gradoni fino al riparo | 151 m | 40 → 46 |
+| 2 | Cengia, scale scolpite, ponte rosso | 44 m | 46 → 53 |
+| 3 | Taglio nella roccia, risaie, ponticello | 119 m | 53 → 73 |
+| 4 | Il borgo, dalla piazza del forno alla casa di Old Tam e Old Edda | 108 m | 73 → 99 |
+| 5 | Cresta dei pini e belvedere | 76 m | 99 → 115 |
+
+Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta alle risaie: nessuna salita è un vicolo cieco.
+
+## 3. Luoghi
+
+| POI | Luogo | Funzione |
+| --- | --- | --- |
+| V01, V02 | Vale Road, Ford Stones | Ingresso e prima vista |
+| V03 | Traveller's Shelter | Riposo R1 |
+| V04 | Red Bridge | EV-4, di notte: il racconto vietato di Maren |
+| V05, V06 | Rice Terraces, Cloud Edge | Viste sul borgo e sul mare di nuvole |
+| V07 | Oven Square | EV-5: qui gli anziani delle valli si parlano |
+| V08 | Water Mill | Storia: il mulino gira anche se nessuno porta grano |
+| V09, V10 | Teahouse, Village Rest | EV-5 e riposo R2 |
+| V11 | House of Old Tam and Old Edda | EV-1: i sette letti rifatti |
+| V12 | Pine Ridge Lookout | EV-8: il nido del Simurgh, lontanissimo |
+| V13, V14 | Poisoned Pass, Eight Gates Field | Riservati (EV-2 e EV-6): spazio lasciato libero, da progettare con la sessione dei combattimenti |
+
+## 4. Come è costruito
+
+- **Rocce.** Pareti, ciglio e rupe sono scolpiti in coordinate di livello (`rock_sculpt.py`, lo stesso di Cedar Deep) e lasciano liberi sentieri, scale e cascate.
+- **Acqua.** La pozza è un foglio a sé a quota 40: si nuota solo lì. Il torrente e il ruscello seguono il terreno; le due cascate (`Waterfall`) hanno schiuma, spruzzi e l'arcobaleno che si vede solo con il sole alto.
+- **Lontano.** `HighHorizon`: montagne dipinte dall'alto e mare di nuvole a quota 24, che seguono la luce dell'ora.
+- **Distanze di dettaglio.** Bambù, aceri e pini cambiano modello a 16 e 46 m, il sottobosco a 12 e 30 m (`lod` e `cell` in `eight_vales_objects.json`).
+- **Suoni.** Vento di montagna ovunque, lo scroscio ai piedi delle due cascate, il ruscello lungo il borgo. Sono i suoni già presenti di Pianure e Cedar Deep: la valle non ha ancora un tema suo.
+
+## 5. Verifiche
+
+- `tools/godot/verify_eight_vales.tscn`: quote dei luoghi, acqua, riposi e una capsula delle dimensioni di Wren che percorre tutti i sentieri nei due sensi.
+- `tests/unit/levels/test_eight_vales_layout.gd`: catalogo, linee di vegetazione, luci, cascata.
+- `tools/godot/eight_vales_shots.tscn`: le inquadrature dei due concept e le altre viste.
+- Immagini: `production/qa/evidence/environments/eight-vales-concept-2026-12-23.jpg` (concept 04 e 06 a sinistra, gioco a destra, sotto le risaie dall'alto e dal sentiero).
+- Risaie: i ripiani seguono le curve di livello del terreno (`gen_vale.py`, funzioni `rice_*`, con `skimage.measure.find_contours`); su ogni ciglio corre un argine di terra (`src/levels/eight_vales/rice_banks.gd`), le file di riso stanno solo sulla parte piana.
+- Peso alla qualità ridotta (gola): 6,5 milioni di triangoli e 3.060 chiamate di disegno. Bambù, iris e sottobosco stanno in celle da 10 m vicino al giocatore; oltre 60 m una cella da 40 m disegna tutto insieme (`ObjectPlacer`, `MERGE_FROM` e `MERGE_CELL`). Il tempo sulla GTX 1660 Super è da misurare.
+- Le viste si scattano una per processo: con due viste di fila l'erba della prima resta sospesa nella seconda.

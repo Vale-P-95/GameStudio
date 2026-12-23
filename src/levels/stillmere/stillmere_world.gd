@@ -123,6 +123,8 @@ var environment: Environment
 var current_preset: String = ""
 var dressing: LandDressing
 var ground := LandGround.new()
+## Tint of the bare stone of the buildings (see KitSurface.set_stone_tint).
+var stone_tint := Vector3.ONE
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -145,6 +147,7 @@ func _ready() -> void:
 	arena_state.name = "ArenaState"
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
+	KitSurface.set_stone_tint(stone_tint)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
@@ -420,11 +423,17 @@ func _build_paths() -> void:
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
 			Boardwalk.build(path, points, float(style[1]))
-		elif info["kind"] != "punt" and not ground.paints(info["kind"]):
+		elif info["kind"] != "punt" and _needs_ribbon(info["kind"]):
 			_add_ribbon(path, points, float(style[1]), style[0])
 	if ground.is_painted():
 		_paint_ground()
 		ground.finish_paint()
+
+
+## Steps, bridges and stepping stones are built objects: a kind of path without a colour of its
+## own has no ribbon, or a flat white band would show through them.
+func _needs_ribbon(kind: String) -> bool:
+	return PATH_STYLE.has(kind) and not ground.paints(kind)
 
 
 func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
