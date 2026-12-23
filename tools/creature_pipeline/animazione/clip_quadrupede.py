@@ -515,11 +515,33 @@ def tired_walk(rig, cfg):
     return Clip("TiredWalk", g.period, pose, loop=True, speed=g.speed)
 
 
+def tired_run(rig, cfg):
+    """Insegue sfinito: trotto basso e zoppo. La testa cade a ogni appoggio dell'anteriore sano, l'altro tocca appena, la coda pende."""
+    phases = {"hind.L": 0.0, "front.R": 0.06, "hind.R": 0.5, "front.L": 0.54}
+    g = Gait(rig.sk, 0.5, 0.40, cfg.get("tired_run_stride", 0.78) * rig.h, 0.055 * rig.h, phases, narrow=0.88, heel=40, curl=60,
+             bias={"hind": 0.10 * rig.h, "front": -0.02 * rig.h})
+    base = walk_channels(cfg, g.period, 0.8, {"z": -.045, "neck": 10.0, "head": 5.0, "spine": 5.0, "tail": -12.0})
+
+    def ch(name, t):
+        a = TAU * t / g.period
+        extra = {"neck": 7.0 * math.cos(a - 3.6), "head": 4.0 * math.cos(a - 3.9), "roll": 2.6 * math.cos(a - 3.2),
+                 "z": 0.012 * math.cos(2 * a - 2.6), "pitch": 1.5 * math.cos(a - 3.4)}.get(name, 0.0)
+        return base(name, t) + extra
+
+    def pose(t):
+        p = rig.body(ch, t)
+        for leg in LEGS:
+            p["foot"][leg] = g.foot(leg, t)
+            p["slide"][leg] = (0.22 if leg.startswith("front") else 0.12) * (p["foot"][leg]["pos"][1] - rig.sk.ball[leg][1])
+        return p
+    return Clip("TiredRun", g.period, pose, loop=True, speed=g.speed)
+
+
 def clips(sk, cfg):
     rig = Rig(sk, cfg)
     at = cfg.get("attacchi", {})
     out = [idle(rig, cfg), walk(rig, cfg), run(rig, cfg), hit(rig, cfg), yield_(rig, cfg), bellow(rig),
-           tired_idle(rig, cfg), tired_walk(rig, cfg)]
+           tired_idle(rig, cfg), tired_walk(rig, cfg), tired_run(rig, cfg)]
     if "cornata" in at:
         # la stessa cornata vale per il suo attacco e come "Attack", il colpo di riserva di CreatureAnimator
         for name in ("Attack", at["cornata"].get("nome")):
