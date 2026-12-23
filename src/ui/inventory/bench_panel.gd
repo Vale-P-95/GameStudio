@@ -149,7 +149,7 @@ func _refresh() -> void:
 						. format(
 							{
 								"need": item.recipe[material_id],
-								"name": material.display_name,
+								"name": tr(material.display_name),
 								"have": _stores.materials.get(material_id, 0),
 							}
 						)
@@ -161,7 +161,7 @@ func _refresh() -> void:
 			tr("UI.BENCH.RECIPE")
 			. format(
 				{
-					"name": item.display_name,
+					"name": tr(item.display_name),
 					"cost": ", ".join(costs),
 					"kit": _stores.kit.get(id, 0),
 					"limit": _stores.kit_limit(item),
@@ -173,5 +173,5 @@ func _refresh() -> void:
 	for slot in _slot_buttons.size():
 		var t := _belt.tool_at(slot)
 		_slot_buttons[slot].text = tr("UI.BENCH.SLOT").format(
-			{"n": slot + 1, "name": t.display_name if t != null else "-"}
+			{"n": slot + 1, "name": tr(t.display_name) if t != null else "-"}
 		)

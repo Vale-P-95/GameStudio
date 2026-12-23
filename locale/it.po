@@ -1253,3 +1253,510 @@ msgstr "È scritto."
 msgctxt "dialogue"
 msgid "That’s not what I asked."
 msgstr "Non ho chiesto questo."
+
+msgid "UI.COLL.FAMILY.KEEPSAKE"
+msgstr "Ricordi"
+
+msgid "UI.COLL.FAMILY.TALE"
+msgstr "Racconti"
+
+msgid "UI.COLL.FAMILY.SKETCH"
+msgstr "Schizzi dal vero"
+
+msgid "UI.COLL.FAMILY.RECIPE"
+msgstr "Ricette"
+
+msgid "UI.COLL.FAMILY.TORN_PAGE"
+msgstr "Pagine strappate"
+
+msgid "UI.COLL.FOUND"
+msgstr "Nel quaderno: {name}"
+
+msgid "UI.COLL.FAMILY_DONE"
+msgstr "{name} di Stillmere: raccolta completa."
+
+msgid "UI.HUD.TAKE_KEEPSAKE"
+msgstr "{key}  Raccogli: {name}"
+
+msgid "UI.HUD.READ_TALE"
+msgstr "{key}  Leggi: {name}"
+
+msgid "UI.HUD.DRAW_SKETCH"
+msgstr "{key}  Disegna: {name}"
+
+msgid "COLL.REED_WHISTLE.NAME"
+msgstr "Fischietto di canna"
+
+msgid "COLL.REED_WHISTLE.TEXT"
+msgstr "Tagliato da una canna verde, mai gialla. Ai bambini si spiega il perché prima ancora delle lettere."
+
+msgid "COLL.REED_WHISTLE.HINT"
+msgstr "Dove i bambini giocano tra le canne."
+
+msgid "COLL.SERPENT_TOKEN.NAME"
+msgstr "Gettone del serpente"
+
+msgid "COLL.SERPENT_TOKEN.TEXT"
+msgstr "Un distintivo di piombo con un serpente arrotolato, venduto alla porta della rocca. I barcaioli lo portano girato verso il petto."
+
+msgid "COLL.SERPENT_TOKEN.HINT"
+msgstr "Sulla strada che la rocca ha chiuso."
+
+msgid "COLL.FAIR_TICKET.NAME"
+msgstr "Biglietto della fiera"
+
+msgid "COLL.FAIR_TICKET.TEXT"
+msgstr "Un foglietto timbrato: UNO SGUARDO. Il Terrore dei Boschi Tagliati. Niente rimborsi. Qualcuno l'ha conservato sessant'anni."
+
+msgid "COLL.FAIR_TICKET.HINT"
+msgstr "Dove dorme la bestia dei boschi tagliati."
+
+msgid "COLL.RIBBON_LETTER.NAME"
+msgstr "Una lettera mai spedita"
+
+msgid "COLL.RIBBON_LETTER.TEXT"
+msgstr "La mamma dice che l'ha presa il lago e di smettere di chiedere. La nonna dice che l'acqua ferma restituisce se le porti qualcosa di bello. Tengo il mio nastro buono."
+
+msgid "COLL.RIBBON_LETTER.HINT"
+msgstr "Tra i graticci dove si stende ad asciugare."
+
+msgid "COLL.CHEESE_PRESS.NAME"
+msgstr "Pressa del mandriano"
+
+msgid "COLL.CHEESE_PRESS.TEXT"
+msgstr "Chiedi prima di prendere. Ringrazia prima di andare. In mezzo cammina piano. Inciso dentro il coperchio."
+
+msgid "COLL.CHEESE_PRESS.HINT"
+msgstr "In alto, dove i mandriani passano l'estate."
+
+msgid "COLL.BOAT_FLOAT.NAME"
+msgstr "Galleggiante intaccato"
+
+msgid "COLL.BOAT_FLOAT.TEXT"
+msgstr "Sughero e frassino, con una tacca per ogni inverno in cui il lago non si è preso il padrone."
+
+msgid "COLL.BOAT_FLOAT.HINT"
+msgstr "All'ormeggio del barchino in paese."
+
+msgid "COLL.POLE_FERRULE.NAME"
+msgstr "Puntale di pertica"
+
+msgid "COLL.POLE_FERRULE.TEXT"
+msgstr "Il calzare di ferro di una pertica da barcaiolo, consumato da un lato solo."
+
+msgid "COLL.POLE_FERRULE.HINT"
+msgstr "Dove il barchino approda al santuario."
+
+msgid "COLL.CHALK_STUB.NAME"
+msgstr "Mozzicone di gesso"
+
+msgid "COLL.CHALK_STUB.TEXT"
+msgstr "Uno per la pertica, due per la barca, tre per le canne dove non si va mai soli."
+
+msgid "COLL.CHALK_STUB.HINT"
+msgstr "Vicino agli scafi tirati in secco al molo."
+
+msgid "COLL.OX_BELL.NAME"
+msgstr "Campanaccio"
+
+msgid "COLL.OX_BELL.TEXT"
+msgstr "Un campanaccio ammaccato su una cinghia rosicchiata. Il mandriano ha perso due buoi e ne ha sentito uno solo."
+
+msgid "COLL.OX_BELL.HINT"
+msgstr "Fuori nei pascoli del bestiame."
+
+msgid "COLL.WIRE_CLAW.NAME"
+msgstr "Legno e fil di ferro"
+
+msgid "COLL.WIRE_CLAW.TEXT"
+msgstr "Un artiglio intagliato su un filo di ferro. Poi disse che era legno e fil di ferro. L'avevamo vista muoversi tutti."
+
+msgid "COLL.WIRE_CLAW.HINT"
+msgstr "Un carro che non rotolerà più."
+
+msgid "COLL.TALE_FORD_POST.NAME"
+msgstr "Palo del guado"
+
+msgid "COLL.TALE_FORD_POST.TEXT"
+msgstr "INCHINATI PRIMA. Più vecchio del paese. Nessuno ricorda chi l'ha inciso."
+
+msgid "COLL.TALE_FORD_POST.HINT"
+msgstr "Si legge prima di guadare col bestiame."
+
+msgid "COLL.TALE_LINTEL.NAME"
+msgstr "Architrave della casa più vecchia"
+
+msgid "COLL.TALE_LINTEL.TEXT"
+msgstr "Sono selvatico per natura. Chi mi fa torto, lo spavento. Accanto, una figura dipinta con la clava, quasi cancellata."
+
+msgid "COLL.TALE_LINTEL.HINT"
+msgstr "Sopra la porta più vecchia."
+
+msgid "COLL.TALE_LANDING_STONE.NAME"
+msgstr "Pietra dell'approdo"
+
+msgid "COLL.TALE_LANDING_STONE.TEXT"
+msgstr "QUI IL SIGNORE DI WYRMCREST SBARCÒ LA TESTA DEL SERPENTE. Sotto, graffiato con un chiodo: non è vero."
+
+msgid "COLL.TALE_LANDING_STONE.HINT"
+msgstr "Dove attraccano le barche."
+
+msgid "COLL.TALE_BONE_SHRINE.NAME"
+msgstr "Santuario tra le canne"
+
+msgid "COLL.TALE_BONE_SHRINE.TEXT"
+msgstr "Queste ossa furono grandi. Lascia l'acqua dov'è."
+
+msgid "COLL.TALE_BONE_SHRINE.HINT"
+msgstr "Sotto una costola più alta di una porta."
+
+msgid "COLL.TALE_BOUNDARY_STONE.NAME"
+msgstr "Cippo di confine"
+
+msgid "COLL.TALE_BOUNDARY_STONE.TEXT"
+msgstr "Abbattuto con licenza della rocca. Sotto, col carbone: ti guarda mentre lo fai."
+
+msgid "COLL.TALE_BOUNDARY_STONE.HINT"
+msgstr "Al limite degli alberi abbattuti."
+
+msgid "COLL.TALE_CHANCERY_NOTICE.NAME"
+msgstr "Avviso della Cancelleria"
+
+msgid "COLL.TALE_CHANCERY_NOTICE.TEXT"
+msgstr "Per ordine: i racconti sulle bestie si narrano come sono scritti. Le versioni più lunghe vanno denunciate."
+
+msgid "COLL.TALE_CHANCERY_NOTICE.HINT"
+msgstr "Inchiodato sopra parole più vecchie, sulla strada d'ingresso."
+
+msgid "COLL.SKETCH_VILLAGE_GLOW.NAME"
+msgstr "Il bagliore del paese"
+
+msgid "COLL.SKETCH_VILLAGE_GLOW.TEXT"
+msgstr "Le lampade sotto la nebbia, viste dal primo ponte di assi."
+
+msgid "COLL.SKETCH_VILLAGE_GLOW.HINT"
+msgstr "Dal primo ponte, guarda avanti."
+
+msgid "COLL.SKETCH_CUT_WOODS.NAME"
+msgstr "I boschi tagliati"
+
+msgid "COLL.SKETCH_CUT_WOODS.TEXT"
+msgstr "Ceppi fino in fondo alla vista, disegnati dalla vedetta dei boscaioli."
+
+msgid "COLL.SKETCH_CUT_WOODS.HINT"
+msgstr "Sali dove i boscaioli facevano la guardia."
+
+msgid "COLL.SKETCH_HILL_CREST.NAME"
+msgstr "Tutta Stillmere"
+
+msgid "COLL.SKETCH_HILL_CREST.TEXT"
+msgstr "Lago, canne, tetti e la rocca lontana, in una sola pagina."
+
+msgid "COLL.SKETCH_HILL_CREST.HINT"
+msgstr "Il punto più alto dei boschi dell'uomo selvatico."
+
+msgid "COLL.SKETCH_SHRINE.NAME"
+msgstr "La grande costola"
+
+msgid "COLL.SKETCH_SHRINE.TEXT"
+msgstr "Il santuario e la sua costola, più alta di una porta."
+
+msgid "COLL.SKETCH_SHRINE.HINT"
+msgstr "Dalla lanterna dove si siede Pim."
+
+msgid "COLL.SKETCH_DEER_WATER.NAME"
+msgstr "Dove beve il cervo"
+
+msgid "COLL.SKETCH_DEER_WATER.TEXT"
+msgstr "Impronte nel fango, e l'acqua ferma che le conserva."
+
+msgid "COLL.SKETCH_DEER_WATER.HINT"
+msgstr "Dove gli zoccoli scendono a bere."
+
+msgid "COLL.RECIPE_FEVER_BARK.NAME"
+msgstr "Corteccia della febbre"
+
+msgid "COLL.RECIPE_FEVER_BARK.TEXT"
+msgstr "Corteccia amara, bollita due volte. I barcaioli dicono che la ricetta venne dal fiume, e la pagarono con un braccio."
+
+msgid "COLL.RECIPE_FEVER_BARK.HINT"
+msgstr "Nei boschetti dove si scorteccia."
+
+msgid "COLL.RECIPE_HERDER_CHEESE.NAME"
+msgstr "Formaggio del mandriano"
+
+msgid "COLL.RECIPE_HERDER_CHEESE.TEXT"
+msgstr "Duro, giallo, avvolto in una foglia. Un uomo peloso insegnò ai nonni a farlo e chiese solo buone maniere."
+
+msgid "COLL.RECIPE_HERDER_CHEESE.HINT"
+msgstr "Nella radura dove si accampa l'uomo selvatico."
+
+msgid "COLL.PAGE_REGISTER.NAME"
+msgstr "Foglio strappato del registro"
+
+msgid "COLL.PAGE_REGISTER.TEXT"
+msgstr "Pagina 12. Prima: quarantuno righe. Dopo la revisione: una riga. Motivo: chiarezza."
+
+msgid "COLL.PAGE_REGISTER.HINT"
+msgstr "Dove i barcaioli tengono il conto."
+
+msgid "COLL.PAGE_HODAG_NOTE.NAME"
+msgstr "Una nota a margine"
+
+msgid "COLL.PAGE_HODAG_NOTE.TEXT"
+msgstr "Breve. Ero giovane, avevo fretta e qualcuno gridava. Ritorna su questa."
+
+msgid "COLL.PAGE_HODAG_NOTE.HINT"
+msgstr "Tra i ceppi scavati."
+
+msgid "UI.NOTEBOOK.PAGES"
+msgstr "Pagine"
+
+msgid "UI.NOTEBOOK.BENCH"
+msgstr "Banco"
+
+msgid "UI.NOTEBOOK.KIT"
+msgstr "Kit"
+
+msgid "UI.NOTEBOOK.COLLECTIONS"
+msgstr "Raccolte"
+
+msgid "UI.NOTEBOOK.BELT"
+msgstr "Cintura"
+
+msgid "UI.NOTEBOOK.CARRIED"
+msgstr "Addosso"
+
+msgid "UI.NOTEBOOK.EMPTY_SLOT"
+msgstr "vuoto"
+
+msgid "UI.NOTEBOOK.NOTHING"
+msgstr "Ancora niente."
+
+msgid "UI.NOTEBOOK.PANTRY"
+msgstr "Dispensa"
+
+msgid "UI.NOTEBOOK.RACK"
+msgstr "Parti d'arma (grado)"
+
+msgid "Ash punt pole"
+msgstr "Pertica di frassino"
+
+msgid "Ash wood"
+msgstr "Legno di frassino"
+
+msgid "Bait"
+msgstr "Esca"
+
+msgid "Bandage linen"
+msgstr "Lino per bende"
+
+msgid "Bandage"
+msgstr "Benda"
+
+msgid "Barbed bolts"
+msgstr "Quadrelli uncinati"
+
+msgid "Beeswax"
+msgstr "Cera d'api"
+
+msgid "Billhook blade"
+msgstr "Lama da roncola"
+
+msgid "Binder's awl and knife"
+msgstr "Lesina e coltello da rilegatore"
+
+msgid "Binder's mallet head"
+msgstr "Testa di mazzuolo da rilegatore"
+
+msgid "Blunt arrows"
+msgstr "Frecce spuntate"
+
+msgid "Cane knife"
+msgstr "Coltello da canne"
+
+msgid "Cedar limbs"
+msgstr "Flettenti di cedro"
+
+msgid "Cedar resin"
+msgstr "Resina di cedro"
+
+msgid "Clay shot"
+msgstr "Proiettili d'argilla"
+
+msgid "Clay"
+msgstr "Argilla"
+
+msgid "Colour balls"
+msgstr "Palle di colore"
+
+msgid "Common ink"
+msgstr "Inchiostro comune"
+
+msgid "Copper"
+msgstr "Rame"
+
+msgid "Cucumber"
+msgstr "Cetriolo"
+
+msgid "Fisher's harpoon"
+msgstr "Arpione da pescatore"
+
+msgid "Forked stick"
+msgstr "Bastone biforcuto"
+
+msgid "Grapnel"
+msgstr "Rampino"
+
+msgid "Healing herbs"
+msgstr "Erbe curative"
+
+msgid "Hemp rope"
+msgstr "Corda di canapa"
+
+msgid "Hemp"
+msgstr "Canapa"
+
+msgid "Herb remedy"
+msgstr "Rimedio d'erbe"
+
+msgid "Herbal remedy"
+msgstr "Rimedio d'erbe"
+
+msgid "Heron feather"
+msgstr "Piuma d'airone"
+
+msgid "Hide glue"
+msgstr "Colla di pelle"
+
+msgid "Hot broth"
+msgstr "Brodo caldo"
+
+msgid "Hunting arrows"
+msgstr "Frecce da caccia"
+
+msgid "Hunting bolts"
+msgstr "Quadrelli da caccia"
+
+msgid "Hunting stock"
+msgstr "Calcio da caccia"
+
+msgid "Iron bands"
+msgstr "Fasce di ferro"
+
+msgid "Iron chain"
+msgstr "Catena di ferro"
+
+msgid "Iron pole cap"
+msgstr "Puntale di ferro"
+
+msgid "Iron"
+msgstr "Ferro"
+
+msgid "Lead"
+msgstr "Piombo"
+
+msgid "Leather strap"
+msgstr "Cinghia di cuoio"
+
+msgid "Leather"
+msgstr "Cuoio"
+
+msgid "Light linden stock"
+msgstr "Calcio leggero di tiglio"
+
+msgid "Linden wood"
+msgstr "Legno di tiglio"
+
+msgid "Needle and wire cutter"
+msgstr "Ago e tronchesina"
+
+msgid "Oak pole"
+msgstr "Pertica di quercia"
+
+msgid "Oak wood"
+msgstr "Legno di quercia"
+
+msgid "Ox bone"
+msgstr "Osso di bue"
+
+msgid "Ox horn"
+msgstr "Corno di bue"
+
+msgid "Ox-bone grip"
+msgstr "Impugnatura d'osso di bue"
+
+msgid "Paper"
+msgstr "Carta"
+
+msgid "Paper-mill pestle"
+msgstr "Pestello di cartiera"
+
+msgid "Pitch"
+msgstr "Pece"
+
+msgid "Pitchfork tines"
+msgstr "Rebbi di forcone"
+
+msgid "Reed sickle"
+msgstr "Falcetto da canne"
+
+msgid "Reeds"
+msgstr "Canne"
+
+msgid "River stones"
+msgstr "Sassi di fiume"
+
+msgid "Rope"
+msgstr "Corda"
+
+msgid "Rushes"
+msgstr "Giunchi"
+
+msgid "Serpent-tail blade"
+msgstr "Lama a coda di serpente"
+
+msgid "Short oak handle"
+msgstr "Manico corto di quercia"
+
+msgid "Sinew"
+msgstr "Tendine"
+
+msgid "Smoke pouch"
+msgstr "Sacchetto di fumo"
+
+msgid "Smoke"
+msgstr "Fumo"
+
+msgid "Snare kit"
+msgstr "Laccio da caccia"
+
+msgid "Snare"
+msgstr "Laccio"
+
+msgid "Spiked weight"
+msgstr "Peso chiodato"
+
+msgid "Steel"
+msgstr "Acciaio"
+
+msgid "Tale offering"
+msgstr "Offerta del racconto"
+
+msgid "Tar"
+msgstr "Catrame"
+
+msgid "Tarred hemp"
+msgstr "Canapa catramata"
+
+msgid "Threshing swingle"
+msgstr "Vetta di correggiato"
+
+msgid "Twisted sinew"
+msgstr "Tendine ritorto"
+
+msgid "Waxed cord"
+msgstr "Cordino cerato"
+
+msgid "Waxed thread"
+msgstr "Filo cerato"
