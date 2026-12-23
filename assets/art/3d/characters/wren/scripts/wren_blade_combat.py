@@ -1141,6 +1141,7 @@ def straighten_wrist(side, keep=3.0):
 # Where the walk looks, degrees from level (negative is down). The exported head
 # reads 3 degrees higher than this, so -6 gives the wanted -3.
 WALK_GAZE = -6.0
+NECK_ROLL = -1.0  # the neck's mean sideways lean in a gait, degrees
 
 
 def mocap_clip(kind, cyclic=True):
@@ -1217,6 +1218,23 @@ def mocap_clip(kind, cyclic=True):
         looks = sorted((turn_of(q) @ vec(0.0, 0.0, 1.0)).normalized().z for q in turns["Head"])
         lift = WALK_GAZE - math.degrees(math.asin(looks[len(looks) // 2]))
 
+    def gaze(f, name):
+        q = turns["Head"][f]
+        if name == "DEF-neck":
+            q = turns["Spine1"][f].slerp(q, 0.5)
+        return pitch_matrix(-lift * (0.4 if name == "DEF-neck" else 1.0)) @ turn_of(q)
+
+    # A gait carries its head upright on average; the sway around that stays.
+    level_head = {}
+    if cyclic and kind in GAITS.values():
+        for name, wanted in (("DEF-neck", NECK_ROLL), ("DEF-head", 0.0)):
+            rolls = []
+            for f in range(frames - 1):
+                up = gaze(f, name) @ Vector((0.0, 0.0, 1.0))
+                rolls.append(math.degrees(math.atan2(up.x, up.z)))
+            excess = sum(rolls) / len(rolls) - wanted
+            level_head[name] = Matrix.Rotation(math.radians(excess), 3, vec(0.0, 0.0, 1.0))
+
     for f in range(frames):
         for pb in PB:
             pb.matrix_basis = Matrix.Identity(4)
@@ -1230,7 +1248,6 @@ def mocap_clip(kind, cyclic=True):
             bend = pitch_matrix(-17.0 * braced(f / (frames - 1)))
         hips_turn = turns["Hips"][f]
         chest_turn = turns["Spine1"][f]
-        head_turn = turns["Head"][f]
         mid = mids[f]
         centre = vec(mid.x * leg, ANKLE + mid.y * leg - drops[f], (mid.z - mean_mid.z) * leg)
         place("DEF-hips", turn_of(hips_turn) @ B["DEF-hips"].matrix_local.to_3x3(),
@@ -1238,9 +1255,9 @@ def mocap_clip(kind, cyclic=True):
         for i, name in enumerate(("DEF-spine.001", "DEF-spine.002", "DEF-spine.003")):
             q = hips_turn.slerp(chest_turn, (i + 1) / 3.0)
             place(name, bend @ turn_of(q) @ B[name].matrix_local.to_3x3())
-        for name, q, share in (("DEF-neck", chest_turn.slerp(head_turn, 0.5), 0.4),
-                               ("DEF-head", head_turn, 1.0)):
-            place(name, pitch_matrix(-lift * share) @ turn_of(q) @ B[name].matrix_local.to_3x3())
+        for name in ("DEF-neck", "DEF-head"):
+            place(name, level_head.get(name, Matrix.Identity(3)) @ gaze(f, name)
+                  @ B[name].matrix_local.to_3x3())
         for prefix, side, sign in (("Left", "L", 1.0), ("Right", "R", -1.0)):
             foot = "DEF-foot." + side
             knee = data[prefix + "Leg"][f] - (data[prefix + "UpLeg"][f] + data[prefix + "Foot"][f]) * 0.5
