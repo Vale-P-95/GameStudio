@@ -20,6 +20,8 @@ var parryable := true
 var hitstop: float = 0.0
 ## World direction from attacker to target, flattened on the XZ plane.
 var direction := Vector3.ZERO
+## Where the blow met the body, set by the hurtbox.
+var position := Vector3.ZERO
 ## Set by the receiver: the hit was blocked or parried.
 var blocked := false
 var parried := false
