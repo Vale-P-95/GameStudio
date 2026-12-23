@@ -81,4 +81,78 @@ SLAM = [
     (0.98, _STANCE),
 ]
 
-CLIPS = {"Pole_Thrust": THRUST, "Pole_Spin": SPIN, "Pole_Slam": SLAM}
+# Guard: the shaft slanted across the body, hands wide, weight settled. Loops.
+_GUARD = _key(hip=(0.0, -0.11, -0.01), yaw=-18.0, twist=-4.0, lean=11.0,
+              rh=(-0.20, -0.14, 0.22), blade=(0.62, 0.68, 0.39), lshaft=0.42,
+              lf=(0.16, 0.09, 0.20), rf=(-0.19, 0.09, -0.18))
+
+
+def _breath(a):
+    return dict(_GUARD, hip=(0.0, -0.11 - 0.012 * a, -0.01), lean=11.0 + 1.6 * a,
+                rh=(-0.20, -0.14 - 0.012 * a, 0.22))
+
+
+GUARD = [(0.0, _breath(0.0)), (0.5, _breath(0.5)), (1.0, _breath(1.0)), (1.5, _breath(0.5)), (2.0, _breath(0.0))]
+
+
+def _side_step(way):
+    """A hop to Wren's left (`way` 1) or right (-1), in place: the game moves
+    her. The far leg pushes, both feet leave the ground, the near foot lands
+    first and the hips keep sinking after it."""
+    lead, trail = ("lf", "rf") if way > 0 else ("rf", "lf")
+    home = {"lf": (0.13, 0.09, 0.19), "rf": (-0.17, 0.09, -0.17)}
+
+    def feet(lead_x, lead_y, trail_x, trail_y):
+        a, b = home[lead], home[trail]
+        return {lead: (a[0] + way * lead_x, lead_y, a[2]), trail: (b[0] + way * trail_x, trail_y, b[2])}
+
+    return [
+        (0.0, _STANCE),
+        (0.06, _key(hip=(-0.07 * way, -0.17, 0.0), lean=12.0, blade=(0.45, 0.50, 0.74),
+                    rh=(-0.18, -0.15, 0.12), **feet(0.04, 0.11, -0.03, 0.09))),
+        (0.15, _key(hip=(0.07 * way, -0.05, 0.0), lean=6.0, twist=-6.0 - 10.0 * way,
+                    blade=(0.45, 0.55, 0.70), rh=(-0.18, -0.13, 0.14), **feet(0.14, 0.24, 0.02, 0.19))),
+        (0.25, _key(hip=(0.06 * way, -0.21, 0.0), lean=18.0, twist=-6.0 + 8.0 * way,
+                    blade=(0.40, 0.42, 0.82), rh=(-0.18, -0.19, 0.14), **feet(0.10, 0.09, -0.02, 0.11))),
+        (0.34, _key(hip=(0.02 * way, -0.14, 0.0), lean=14.0, **feet(0.03, 0.09, 0.0, 0.09))),
+        (0.45, _STANCE),
+    ]
+
+
+# A backward spring: crouch, both feet off, land low with the point still ahead.
+BACK_STEP = [
+    (0.0, _STANCE),
+    (0.055, _key(hip=(0.0, -0.20, 0.09), lean=20.0, rh=(-0.17, -0.17, 0.18), blade=(0.22, 0.22, 0.95))),
+    (0.15, _key(hip=(0.0, -0.02, -0.13), lean=-8.0, rh=(-0.17, -0.08, 0.24), blade=(0.20, 0.40, 0.89),
+                lf=(0.13, 0.24, 0.30), rf=(-0.17, 0.22, 0.02), lfp=-10.0, rfp=20.0)),
+    (0.25, _key(hip=(0.0, -0.26, -0.08), lean=26.0, rh=(-0.16, -0.18, 0.22), blade=(0.24, 0.30, 0.92),
+                lf=(0.14, 0.09, 0.28), rf=(-0.18, 0.09, -0.34))),
+    (0.42, _STANCE),
+]
+
+# Struck in the chest: head and ribs go first, the hips follow, a foot catches
+# the weight and the guard comes back. The pole never leaves the hands.
+HIT = [
+    (0.0, _STANCE),
+    (0.05, _key(hip=(0.0, -0.08, -0.04), yaw=-20.0, twist=14.0, lean=-13.0,
+                rh=(-0.20, -0.10, 0.06), blade=(0.48, 0.62, 0.62))),
+    (0.13, _key(hip=(-0.02, -0.14, -0.12), yaw=-14.0, twist=20.0, lean=-18.0,
+                rh=(-0.23, -0.12, 0.03), blade=(0.55, 0.66, 0.50),
+                rf=(-0.19, 0.15, -0.30), rfp=18.0)),
+    (0.24, _key(hip=(-0.02, -0.22, -0.11), yaw=-32.0, twist=0.0, lean=17.0,
+                rh=(-0.20, -0.20, 0.10), blade=(0.36, 0.30, 0.88),
+                rf=(-0.20, 0.09, -0.37))),
+    (0.40, _key(hip=(0.0, -0.11, -0.04), lean=11.0, rf=(-0.18, 0.11, -0.25))),
+    (0.55, _STANCE),
+]
+
+CLIPS = {
+    "Pole_Thrust": THRUST,
+    "Pole_Spin": SPIN,
+    "Pole_Slam": SLAM,
+    "Pole_Guard_Loop": GUARD,
+    "Pole_Dodge_Left": _side_step(1),
+    "Pole_Dodge_Right": _side_step(-1),
+    "Pole_Dodge_Back": BACK_STEP,
+    "Pole_Hit": HIT,
+}
