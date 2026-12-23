@@ -11,7 +11,9 @@ const HIGH := 1.15
 ## Lift over the terrain, against z-fighting (m).
 const LIFT := 0.03
 ## Side of a square of the skin that is culled on its own (m).
-const CHUNK := 48
+const CHUNK := 96
+## Side of the noise texture in texels.
+const NOISE_SIZE := 512
 
 
 ## Lays the skin inside `area` (x, z in metres), leaving out the paved rectangles
@@ -27,7 +29,7 @@ func build(area: Rect2i, height_at: Callable, sea: float, paved: Array) -> void:
 			skin.mesh = mesh
 			skin.material_override = material
 			skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			skin.visibility_range_end = 260.0
+			skin.visibility_range_end = 260.0  # the shader has faded it out well before
 			add_child(skin)
 
 
@@ -68,20 +70,31 @@ func _is_paved(x: int, z: int, paved: Array) -> bool:
 
 
 func _material(sea: float) -> ShaderMaterial:
-	var noise := FastNoiseLite.new()
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	noise.seed = 909
-	noise.frequency = 0.02
-	noise.fractal_octaves = 3
-	var texture := NoiseTexture2D.new()
-	texture.width = 512
-	texture.height = 512
-	texture.seamless = true
-	texture.normalize = true
-	texture.noise = noise
 	var material := ShaderMaterial.new()
 	material.shader = SHADER
-	material.set_shader_parameter("noise", texture)
+	material.set_shader_parameter("noise", _noise())
 	material.set_shader_parameter("sea", sea)
 	material.render_priority = -1  # under the sheet of the sea
 	return material
+
+
+## Four seamless noises packed in the channels of one texture, so the shader fetches less.
+func _noise() -> ImageTexture:
+	var channels: Array[PackedByteArray] = []
+	for i in 4:
+		var noise := FastNoiseLite.new()
+		noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		noise.seed = 909 + i * 17
+		noise.frequency = 0.02
+		noise.fractal_octaves = 3
+		var layer := noise.get_seamless_image(NOISE_SIZE, NOISE_SIZE)
+		layer.convert(Image.FORMAT_L8)
+		channels.append(layer.get_data())
+	var data := PackedByteArray()
+	data.resize(NOISE_SIZE * NOISE_SIZE * 4)
+	for pixel in NOISE_SIZE * NOISE_SIZE:
+		for i in 4:
+			data[pixel * 4 + i] = channels[i][pixel]
+	var image := Image.create_from_data(NOISE_SIZE, NOISE_SIZE, false, Image.FORMAT_RGBA8, data)
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
