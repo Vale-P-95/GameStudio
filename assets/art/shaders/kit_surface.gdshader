@@ -22,6 +22,8 @@ uniform sampler2D straw_grain : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D straw_relief : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D mineral_grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D mineral_relief : filter_linear_mipmap_anisotropic, repeat_enable;
+// Stone after the rain (0 dry, 1 wet): darker, and smooth enough to stretch the lamps on it.
+uniform float wet : hint_range(0.0, 1.0) = 0.0;
 uniform float grain_colour : hint_range(0.0, 2.0) = 1.0;
 uniform float wood_boost : hint_range(0.0, 2.0) = 1.4;
 uniform float grain_depth : hint_range(0.0, 2.0) = 0.8;
@@ -70,10 +72,11 @@ void fragment() {
 		rough = clamp(rough + (1.0 - level) * 0.35, 0.05, 1.0);
 	}
 
-	ALBEDO = base;
-	ROUGHNESS = rough;
+	ALBEDO = base * mix(1.0, 0.62, wet);
+	ROUGHNESS = mix(rough, 0.13 + rough * 0.16, wet);
+	SPECULAR = mix(0.5, 0.9, wet);
 	METALLIC = orm.b;
 	AO = mix(1.0, orm.r, 0.6);
-	NORMAL_MAP = vec3(clamp(relief, 0.0, 1.0), 1.0);
+	NORMAL_MAP = vec3(clamp(mix(relief, vec2(0.5), wet * 0.6), 0.0, 1.0), 1.0);
 	EMISSION = texture(glow_atlas, UV).rgb * glow_colour * glow_energy;
 }
