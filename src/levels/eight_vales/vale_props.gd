@@ -42,6 +42,10 @@ const SHADE_FOOT := 0.70
 ## Random lightness of a single face, either way.
 const FACE_JITTER := 0.07
 const GLOW_ENERGY := 1.6
+## Pieces too big to walk through, with the box that stops the hero (m).
+const SOLID: Dictionary[String, Vector3] = {
+	"rack": Vector3(1.7, 1.6, 0.6), "wood": Vector3(1.3, 0.9, 0.7)
+}
 
 ## Triangles drawn by the visible meshes and by the shadow meshes, filled by `setup`.
 var triangle_count := 0
@@ -112,6 +116,8 @@ func _add_cluster(
 		_foot = at.y
 		_casting = true
 		_build(String(item[3]))
+		if SOLID.has(item[3]):
+			_block(_place, SOLID[item[3]])
 	var mesh := _matte.commit()
 	mesh.surface_set_material(0, materials[0])
 	if _glow_used > 0:
@@ -120,6 +126,18 @@ func _add_cluster(
 	triangle_count += _triangles(mesh)
 	var instance := _instance(String(cluster["id"]), mesh, origin, rules)
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## An invisible box standing on the ground at `place`.
+func _block(place: Transform3D, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.transform = place.translated(Vector3.UP * size.y * 0.5)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	body.add_child(shape)
+	add_child(body)
 
 
 func _instance(title: String, mesh: ArrayMesh, at: Vector3, rules: Dictionary) -> MeshInstance3D:
