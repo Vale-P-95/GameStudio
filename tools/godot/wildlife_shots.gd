@@ -67,7 +67,8 @@ func _process(_delta: float) -> bool:
 	var reach := near
 	if seconds > 0.0:
 		reach = lerpf(near + 2.0, flee * 0.55 + 0.6, smoothstep(0.35, 0.85, done))
-	var height := float(HEIGHTS.get(wanted, 1.2))
+	# High enough to look over the tall grass.
+	var height := maxf(float(HEIGHTS.get(wanted, 1.2)), near * 0.42)
 	if _side == Vector3.ZERO and _frame >= 4:
 		_side = _clear_side(middle, near, height)
 	var side := _side if _side != Vector3.ZERO else Vector3(0.55, 0.0, 0.83)
