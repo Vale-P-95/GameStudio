@@ -9,6 +9,7 @@ display_name = "Vault strike"
 damage = 2.4
 poise_damage = 3.0
 knockback = 5.0
+anim = &"slam"
 windup = 0.35
 active = 0.14
 recovery = 0.55
