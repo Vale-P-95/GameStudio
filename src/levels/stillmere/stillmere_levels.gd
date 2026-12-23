@@ -17,6 +17,13 @@ const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 ## Metres around a module, and around a house or a tower, where no plant grows.
 const CLEAR_MODULE := 3.0
 const CLEAR_HOUSE := 6.0
+## Length in metres of the modules people walk on, laid along their local Z.
+const DECKS: Dictionary[String, float] = {
+	"marsh_pier_4": 4.0,
+	"marsh_pier_4_b": 4.0,
+	"marsh_pier_end": 4.0,
+	"marsh_catwalk_6": 6.0,
+}
 
 
 ## Builds the pieces under `world`; does nothing when the file is missing.
@@ -50,6 +57,21 @@ static func footprints(path: String) -> Array:
 		var wide := "house" in piece or "tower" in piece
 		discs.append([entry["x"], entry["z"], CLEAR_HOUSE if wide else CLEAR_MODULE])
 	return discs
+
+
+## Middle lines [[x, z], [x, z]] of the decks of `path`: no blade may grow under their planks.
+static func deck_lines(path: String) -> Array:
+	var lines := []
+	if not FileAccess.file_exists(path):
+		return lines
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for entry: Dictionary in data["pieces"]:
+		var length: float = DECKS.get(String(entry["piece"]), 0.0)
+		if length > 0.0:
+			var half := Vector2(0.0, length * 0.5).rotated(-deg_to_rad(float(entry["yaw"])))
+			var at := Vector2(float(entry["x"]), float(entry["z"]))
+			lines.append([[at.x - half.x, at.y - half.y], [at.x + half.x, at.y + half.y]])
+	return lines
 
 
 static func _build_piece(entry: Dictionary) -> Node3D:
