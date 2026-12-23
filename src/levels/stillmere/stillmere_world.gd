@@ -16,6 +16,7 @@ const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
 ## Physics layer of the creature bodies (layer 3 = bit value 4).
 const LAYER_CREATURE_BODY := 4
+const LAYER_SWIM := 64
 const THIN_FLATS_SCRIPT := "res://src/gameplay/creatures/tarantasio/thin_flats.gd"
 const THIN_FLATS_SIDES := 24
 const THIN_FLATS_DEPTH := 2.0
@@ -390,6 +391,23 @@ func _build_water() -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
 	LandSpot.add_lake_shore(self, layout.data.get("lake", {}), layout.water_level())
+	_build_swim_depth()
+
+
+## Where the lake is deeper than Wren can stand she swims with her head out: a floor that only
+## she touches holds her up. Under dry land and in the shallows the ground is above it.
+func _build_swim_depth() -> void:
+	var body := StaticBody3D.new()
+	body.name = "SwimDepth"
+	body.collision_layer = LAYER_SWIM
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = Vector3(layout.terrain_size(), 1.0, layout.terrain_size())
+	shape.shape = slab
+	body.add_child(shape)
+	body.position.y = layout.water_level() - StillmereWater.DEEP_MIN - slab.size.y * 0.5
+	add_child(body)
 
 
 func _build_paths() -> void:
@@ -763,6 +781,7 @@ func _spawn_player() -> void:
 	player = player_scene.instantiate()
 	player.name = "Player"
 	player.position = Vector3(spawn.x, spawn.y + 0.5, spawn.z)
+	player.set("collision_mask", int(player.get("collision_mask")) | LAYER_SWIM)
 	add_child(player)
 	terrain.collision_target = player
 	field = FieldInteraction.new()

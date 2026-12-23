@@ -21,6 +21,11 @@ const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 ## Opacity of the tell glow laid over a 3D model.
 const TELL_OVERLAY_ALPHA := 0.9
+const LAYER_WORLD := 1
+## Metres above and below the feet where a creature in the air looks for the ground.
+const GROUND_PROBE_UP := 1.5
+const GROUND_PROBE_DOWN := 30.0
+const GROUND_SLACK := 0.1
 ## Metres the body gives way under a light and a heavy blow.
 const FLINCH_LIGHT := 0.14
 const FLINCH_HEAVY := 0.28
@@ -127,8 +132,28 @@ func _physics_process(delta: float) -> void:
 	else:
 		_update_phase()
 	if not is_on_floor():
-		velocity.y -= _gravity * delta
+		_fall(delta)
 	move_and_slide()
+
+
+## Falls only towards a ground that is there. The terrain has collision just around Wren: a
+## creature far from her would drop through the land and be gone when she arrives.
+func _fall(delta: float) -> void:
+	var from := global_position + Vector3.UP * GROUND_PROBE_UP
+	var query := PhysicsRayQueryParameters3D.create(
+		from, global_position + Vector3.DOWN * GROUND_PROBE_DOWN, LAYER_WORLD
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		velocity.y = 0.0
+		return
+	var ground: float = (hit["position"] as Vector3).y
+	if ground > global_position.y + GROUND_SLACK:
+		# It wandered under the land while the ground was away.
+		global_position.y = ground
+		velocity.y = 0.0
+		return
+	velocity.y -= _gravity * delta
 
 
 ## Lock-on point: chest height.

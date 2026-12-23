@@ -15,11 +15,17 @@ const LANDS := {
 	"stillmere": "res://src/levels/stillmere/stillmere_world.tscn",
 	"cedar_deep": "res://src/levels/cedar_deep/cedar_deep_world.tscn",
 }
+const FOLK := {
+	"leprecauno": "",
+	"fata_tonda": "res://assets/art/creatures/fata_tonda/fata_tonda_rigged.glb",
+	"fata_uomo": "res://assets/art/creatures/fata_uomo/fata_uomo_rigged.glb",
+}
 ## Metres from the creature's centre at which Wren starts.
 const START := {"tarantasio": 15.0, "humbaba": 9.0, "hodag": 9.0, "kappa": 5.0, "sasabonsam": 3.0}
 ## Metres from the centre at which her blade reaches the body.
 const REACH := {"tarantasio": 9.0, "humbaba": 2.6, "hodag": 3.0, "kappa": 1.8}
 const FRAME_BUDGET_MS := 16.7
+const SIZE := Vector2i(1920, 1080)
 const DODGE_LEAD := 0.12
 const STRIKE_EVERY := 0.7
 
@@ -27,6 +33,8 @@ var _world: StillmereWorld
 var _player: Player
 var _body: Node3D
 var _camera: Camera3D
+var _clock: Node
+var _hour := -1.0
 var _side := Vector3.RIGHT
 var _dodge_in := -1.0
 var _strike_in := 1.0
@@ -54,14 +62,20 @@ func _ready() -> void:
 	var hour := _number(args, "hour=", -1.0)
 	for node in _world.find_children("*", "DayNightCycle", true, false):
 		node.set("day_minutes", 0.0)
-		if hour >= 0.0:
-			node.set("time_of_day", hour)
-			node.call("apply")
+		_clock = node
+	_hour = hour
+	# The settings of the player cap the frames and choose the window: not here.
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 0
+	get_window().mode = Window.MODE_WINDOWED
+	get_window().size = SIZE
 	_player = _world.player as Player
 	_player.read_device_input = false
 	for node in get_tree().get_nodes_in_group("creature_spawn"):
 		if String(node.get_meta("creature_id")) == id:
 			_body = node as Node3D
+	if FOLK.has(id):
+		_body = _folk(id)
 	if _body == null:
 		printerr("no creature ", id)
 		get_tree().quit(1)
@@ -76,16 +90,37 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+## The leprechaun at his bench, and a fairy beside him: no land has the fairies yet.
+func _folk(id: String) -> Node3D:
+	var cobbler := _world.find_child("Leprechaun", true, false) as Node3D
+	if id == "leprecauno" or cobbler == null:
+		return cobbler
+	var fairy := (load(FOLK[id]) as PackedScene).instantiate() as Node3D
+	_world.add_child(fairy)
+	var at := cobbler.global_position + Vector3(2.5, 0.0, 2.5)
+	at.y = _ground(at)
+	fairy.global_position = at
+	CreatureInk.apply(fairy)
+	var player := fairy.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player != null:
+		for clip in player.get_animation_list():
+			if clip.to_lower().contains("idle") or clip.to_lower().contains("respiro"):
+				player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+				player.play(clip)
+				break
+	return fairy
+
+
 ## Puts Wren in front of the creature, on the side of the middle of its ground.
 func _meet(id: String) -> void:
 	var at := _body.global_position
-	var arena := _world.layout.arena(id)
+	var arena: Dictionary = {} if FOLK.has(id) else _world.layout.arena(id)
 	var middle: Array = arena.get("center", [at.x, at.z + 10.0])
 	var way := Vector3(float(middle[0]) - at.x, 0.0, float(middle[1]) - at.z)
 	way = Vector3.BACK if way.length() < 2.0 else way.normalized()
 	_side = way.cross(Vector3.UP)
 	_reach = REACH.get(id, 3.0)
-	var stand := at + way * float(START[id])
+	var stand := at + way * float(START.get(id, 2.5))
 	if _body is Creature:
 		stand.y = _ground(stand) + 0.3
 		var creature := _body as Creature
@@ -117,16 +152,17 @@ func _shots(id: String, out: String) -> void:
 	_camera.make_current()
 	var box := _box(_body)
 	print("%s: height %.2f, length %.2f" % [id, box.size.y, maxf(box.size.x, box.size.z)])
-	# Wren level with the shoulder, a step out of the body, seen from her side.
+	# Wren a step in front of it: both are seen whole from the side.
 	var span := maxf(box.size.y * 1.3, maxf(box.size.x, box.size.z) * 0.62)
-	var foot := _body.global_position + _side * (minf(box.size.x, box.size.z) * 0.5 + 0.8)
-	foot.y = _ground(foot) + 0.1 if _body is Creature else _body.global_position.y
+	var ahead := _side.cross(Vector3.UP) * -1.0
+	var foot := _body.global_position + ahead * (_reach_of(box, ahead) + 0.9)
+	foot.y = _ground(foot) + 0.1
+	_player.visual.rotation.y = atan2(ahead.x, ahead.z)
 	_player.global_position = foot
 	await _frames(40)
 	var target := _body.global_position + Vector3.UP * box.size.y * 0.45
 	await _look(target + _side * span * 1.5 + Vector3.UP * box.size.y * 0.25, target, 45.0)
 	await _save("%s/%s_side.jpg" % [out, id])
-	var ahead := _side.cross(Vector3.UP) * -1.0
 	var corner := (_side + ahead).normalized()
 	await _look(target + corner * span * 1.3 + Vector3.UP * box.size.y * 0.1, target, 45.0)
 	await _save("%s/%s_front.jpg" % [out, id])
@@ -163,6 +199,7 @@ func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
 	var gpus: Array[float] = []
 	var cpus: Array[float] = []
 	var physics := 0.0
+	var physics_all: Array[float] = []
 	var draws := 0
 	var attacks: Dictionary[String, int] = {}
 	creature.attack_started.connect(
@@ -184,7 +221,8 @@ func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
 		last = now
 		gpus.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
 		cpus.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
-		physics = maxf(physics, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+		physics_all.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+		physics = maxf(physics, physics_all[-1])
 		draws = maxi(
 			draws,
 			RenderingServer.get_rendering_info(
@@ -199,11 +237,12 @@ func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
 	var over := walls.filter(func(ms: float) -> bool: return ms > FRAME_BUDGET_MS).size()
 	var report := {
 		"gpu": RenderingServer.get_video_adapter_name(),
-		"resolution": str(get_viewport().get_visible_rect().size),
+		"resolution": str(get_window().size),
 		"frames": walls.size(),
 		"wall_ms": _spread(walls),
 		"gpu_ms": _spread(gpus),
 		"cpu_render_ms": _spread(cpus),
+		"physics_ms": _spread(physics_all),
 		"physics_ms_max": snappedf(physics, 0.01),
 		"over_budget_percent": snappedf(100.0 * over / walls.size(), 0.01),
 		"draw_calls_max": draws,
@@ -241,6 +280,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	# The scenes that she walks into set their own light: the hour asked for wins.
+	if _clock != null and _hour >= 0.0:
+		_clock.set("holding", false)
+		_clock.set("time_of_day", _hour)
 	if not _fighting or _camera == null:
 		return
 	var weight := 1.0 - exp(-2.5 * delta)
@@ -257,6 +300,12 @@ func _wanted_view() -> Vector3:
 	var view := _middle() + _side * (4.0 + spread * 1.25) + Vector3.UP * (0.8 + spread * 0.18)
 	view.y = maxf(view.y, _ground(view) + 1.0)
 	return view
+
+
+## Metres from the middle of the creature to the end of its box on one side.
+func _reach_of(box: AABB, way: Vector3) -> float:
+	var out := box.get_support(way) - _body.global_position
+	return maxf(out.dot(way), 0.3)
 
 
 func _strip_ink() -> void:

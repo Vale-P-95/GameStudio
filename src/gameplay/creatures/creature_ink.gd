@@ -3,7 +3,7 @@
 ## follows the skeleton. Eyes, mouth, wings and lights have no line: it would blacken them.
 class_name CreatureInk
 
-const SHADER := preload("res://assets/art/shaders/ink_outline.gdshader")
+const SHADER := preload("res://assets/art/shaders/creature_ink.gdshader")
 ## Line width in metres of the world for each metre of body height: a small creature is seen
 ## from close and a boss from far, and the line must look the same on both.
 const WIDTH_PER_METRE := 0.0009
@@ -18,11 +18,7 @@ const BARE: Array[String] = ["Occhi", "Bocca", "Ala", "Splendor", "Catino"]
 
 ## Draws the line on every body mesh under `model`.
 static func apply(model: Node3D) -> void:
-	var line := ShaderMaterial.new()
-	line.shader = SHADER
-	line.set_shader_parameter(&"width", width_for(_height(model)))
-	line.set_shader_parameter(&"distance_gain", DISTANCE_GAIN)
-	line.set_shader_parameter(&"max_width", FAR_WIDTH)
+	var width := width_for(_height(model))
 	for node in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh := node as MeshInstance3D
 		if mesh.mesh == null:
@@ -32,8 +28,19 @@ static func apply(model: Node3D) -> void:
 			if takes_line(material):
 				# On a copy: the imported material is shared with every other user of the model.
 				var inked := material.duplicate() as BaseMaterial3D
-				inked.next_pass = line
+				inked.next_pass = _line(width, material.albedo_texture)
 				mesh.set_surface_override_material(surface, inked)
+
+
+static func _line(width: float, skin: Texture2D) -> ShaderMaterial:
+	var line := ShaderMaterial.new()
+	line.shader = SHADER
+	line.set_shader_parameter(&"width", width)
+	line.set_shader_parameter(&"distance_gain", DISTANCE_GAIN)
+	line.set_shader_parameter(&"max_width", FAR_WIDTH)
+	if skin != null:
+		line.set_shader_parameter(&"skin", skin)
+	return line
 
 
 static func width_for(height: float) -> float:

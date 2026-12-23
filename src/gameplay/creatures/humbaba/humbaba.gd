@@ -28,6 +28,13 @@ const FLOOD_VOICE := &"h_flood_voice"
 const FIRE_WORD := &"h_fire_word"
 const DEATH_BREATH := &"h_death_breath"
 const ROOT_GRASP := &"h_root_grasp"
+const SPLENDOUR_COLOR := Color(1.0, 0.76, 0.38)
+## Lamps around his body, their distance from his middle and their height for the lowest and
+## the highest ring (m).
+const LAMPS := 3
+const LAMP_RADIUS := 3.2
+const LAMP_LOW := 1.6
+const LAMP_HIGH := 5.5
 
 @export_group("Fires")
 ## Moves of each fire, in order (fire 1 first). Ids of `data.attacks`.
@@ -61,6 +68,9 @@ const ROOT_GRASP := &"h_root_grasp"
 @export var burning_glow: float = 3.5
 ## Glow of the rings that wait their turn.
 @export var resting_glow: float = 1.0
+## Light that the burning splendour throws on his body and on the ground, and its reach (m).
+@export var splendour_light: float = 1.6
+@export var splendour_reach: float = 9.0
 
 @export_group("Area moves")
 @export var grasp_radius: float = 2.5
@@ -93,6 +103,8 @@ var _refunded := false
 var _wind_left := 0.0
 var _last_red := false
 
+var _lamps: Array[OmniLight3D] = []
+
 @onready var splendour: BreakablePart = get_node_or_null("SplendourPart")
 @onready var _splendour_box: Area3D = get_node_or_null("Visual/SplendourHurtbox")
 @onready var _neck_box: Area3D = get_node_or_null("Visual/NeckHurtbox")
@@ -105,6 +117,7 @@ func _ready() -> void:
 	attack_started.connect(_on_attack_started)
 	if splendour != null:
 		splendour.broken.connect(_on_splendour_broken)
+	_light_splendour()
 	_show_splendour()
 
 
@@ -318,7 +331,28 @@ func _splendour_ring(fire: int) -> MeshInstance3D:
 	return visual.find_child("Splendor_%d" % (8 - fire), true, false) as MeshInstance3D
 
 
+## Lamps outside the rings: the splendours are his only light under the crowns, and without
+## it his dark skin is a hole in the wood. No shadows, so they cost little.
+func _light_splendour() -> void:
+	for i in LAMPS:
+		var lamp := OmniLight3D.new()
+		lamp.name = "SplendourLamp%d" % (i + 1)
+		lamp.light_color = SPLENDOUR_COLOR
+		lamp.omni_range = splendour_reach
+		lamp.omni_attenuation = 1.2
+		lamp.light_specular = 0.3
+		lamp.shadow_enabled = false
+		var turn := TAU * (i + 0.5) / LAMPS
+		lamp.position = Vector3(sin(turn) * LAMP_RADIUS, 0.0, -cos(turn) * LAMP_RADIUS)
+		visual.add_child(lamp)
+		_lamps.append(lamp)
+
+
 func _show_splendour() -> void:
+	for lamp in _lamps:
+		lamp.position.y = lerpf(LAMP_LOW, LAMP_HIGH, (clampi(phase, 1, 7) - 1) / 6.0)
+		lamp.light_energy = splendour_light
+		lamp.visible = phase <= 7
 	var holder := visual.get_node_or_null("Splendours")
 	if holder == null:
 		return
