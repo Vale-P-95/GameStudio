@@ -110,6 +110,7 @@ func _ready() -> void:
 	var model := get_node_or_null("Visual/Model") as Node3D
 	if model != null:
 		CreatureInk.apply(model)
+		CreaturePaint.apply(model)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)

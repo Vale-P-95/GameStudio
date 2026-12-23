@@ -14,11 +14,11 @@ func test_the_body_has_the_line_and_the_eyes_do_not() -> void:
 		for node in model.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
 			for surface in mesh.mesh.get_surface_count():
-				var material := mesh.get_active_material(surface) as BaseMaterial3D
+				var material := mesh.get_active_material(surface)
 				if material != null and material.next_pass != null:
 					inked += 1
 					assert_str(material.resource_name).not_contains("Occhi")
-					assert_bool(material.emission_enabled).is_false()
+					assert_str(material.resource_name).not_contains("Splendor")
 		assert_int(inked).override_failure_message("%s has no line" % id).is_greater(0)
 
 

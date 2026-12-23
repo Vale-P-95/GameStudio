@@ -55,7 +55,7 @@ In tutti e due i casi `leshy_path_open = true` e il giro finisce. Al ceppo compa
 
 ## I gesti
 
-`Idle`, `Watch`, `Walk` (1,02 m/s), `Palm`, `Mislead`, `Regard`, `StepAside`, `Laugh`, `Part`, `Vanish`, `Bow`. `Vanish` e `Part` finiscono nella stessa posa d'albero; la corteccia è un guscio a parte (`leshy_tronco.glb`, shader `leshy_bark.gdshader`, corteccia dei cedri di Cedar Deep, che sale a lingue). Il corpo usa `leshy_coat.gdshader`, con la stessa luce degli alberi: all'ombra resta leggibile. I gesti nella scena seguono l'inizio della riga del copione: un test avvisa se una di quelle righe cambia.
+`Idle`, `Watch`, `Walk` (1,02 m/s), `Palm`, `Mislead`, `Regard`, `StepAside`, `Laugh`, `Part`, `Vanish`, `Bow`. `Vanish` e `Part` finiscono nella stessa posa d'albero; la corteccia è un guscio a parte (`leshy_tronco.glb`, shader `leshy_bark.gdshader`, corteccia dei cedri di Cedar Deep, che sale a lingue). Il corpo usa il materiale comune delle creature (`creature_paint.gd`), con una luce simile a quella degli alberi: all'ombra resta leggibile. I gesti nella scena seguono l'inizio della riga del copione: un test avvisa se una di quelle righe cambia.
 
 ## Dove si regola
 
