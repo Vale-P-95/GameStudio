@@ -102,6 +102,8 @@ func _init() -> void:
 	spawn_poi = "C01"
 	# Gorge on the GTX 1660 Super: 1.6 ms less, and no visible change under the crowns.
 	shadow_map_size = 2048
+	# The trunks and the mist close the view long before.
+	shadow_distance = 140.0
 	start_preset = "cedar_morning"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""

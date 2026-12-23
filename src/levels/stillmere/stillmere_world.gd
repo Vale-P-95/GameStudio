@@ -102,6 +102,8 @@ const BOARDWALK_LIFT := 0.35
 ## Side of the shadow map of the sun at high quality. A land where the sun draws a whole forest
 ## can halve it: under the crowns the shadows are soft anyway.
 @export var shadow_map_size: int = 4096
+## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
+@export var shadow_distance: float = 190.0
 ## Light preset file of this land.
 @export var lighting_path: String = StillmereLighting.DEFAULT_PATH
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.

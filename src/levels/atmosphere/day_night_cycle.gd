@@ -252,10 +252,7 @@ func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_blend_splits = false
 	# A short first cascade: crisp shadows of leaves and feet around Wren.
-	sun.directional_shadow_split_1 = 0.06
-	sun.directional_shadow_split_2 = 0.18
-	sun.directional_shadow_split_3 = 0.45
-	sun.directional_shadow_max_distance = 190.0
+	sun.directional_shadow_max_distance = _world.get("shadow_distance")
 	sun.directional_shadow_fade_start = 0.85
 	sun.directional_shadow_split_1 = 0.07
 	sun.directional_shadow_split_2 = 0.18

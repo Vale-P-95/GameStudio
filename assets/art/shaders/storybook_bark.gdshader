@@ -94,7 +94,11 @@ void fragment() {
 	float moss = max(smoothstep(mix(0.35, 0.50, near), mix(0.8, 0.64, near), above) * 0.8, climb);
 	float patch_at = tuft_noise(skin * moss_metres / patch_metres + 3.0) * 0.7 + tufts * 0.3;
 	moss *= mix(1.0, smoothstep(0.46, 0.60, patch_at), moss_patches);
-	float lichen = smoothstep(0.62, 0.74, tuft_noise(skin * 0.8 + 31.0) * 0.5 + tuft_noise(skin * 4.0) * 0.5);
+	// Crusts with a ragged edge: each layer of noise is turned, or its grid shows as squares.
+	vec2 turned = mat2(vec2(0.80, 0.60), vec2(-0.60, 0.80)) * skin;
+	float crust = tuft_noise(turned * 1.1 + 31.0) * 0.42 + tuft_noise(skin * 3.1) * 0.33;
+	crust += tuft_noise(turned.yx * 8.3 + 11.0) * 0.25;
+	float lichen = smoothstep(0.60, 0.68, crust);
 	paint = mix(paint, lichen_color * (0.7 + luma), lichen * lichen_amount);
 	float cushion = moss * moss_amount;
 	vec3 green = moss_color * mix(0.5 + luma * 1.2 + tufts * 0.4, 0.34 + luma * 0.6 + tufts * 0.4 + nap * 0.8, near);
