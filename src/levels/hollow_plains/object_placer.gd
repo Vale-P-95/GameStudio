@@ -12,7 +12,7 @@ const CELL := 200.0
 ## each cell can pass to the next level of detail on its own, at these distances. A kind that is
 ## heavy or stands in thick groups (bamboo, maples) has its own `cell` and `lod` in the catalogue.
 const KIT_CELL := 30.0
-const KIT_STEPS: Array[float] = [38.0, 80.0]
+const KIT_STEPS: Array[float] = [22.0, 55.0]
 ## Level of detail that casts the shadows of the kit pieces.
 const SHADOW_LEVEL := 2
 
