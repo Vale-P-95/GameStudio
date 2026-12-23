@@ -70,9 +70,10 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	vec2 round_about = normalize(dir.xz + vec2(1e-5));
 	vec2 drift = vec2(t * cloud_speed * 0.15);
 	// Where a tower stands and how high it climbs.
-	float tower = textureLod(cloud_noise, round_about * 0.42 + drift, 0.0).r;
-	float top = smoothstep(0.42, 0.72, tower) * 0.3 * cumulus;
-	if (dir.y > top + 0.09) {
+	float tower = textureLod(cloud_noise, round_about * 0.27 + drift, 0.0).r;
+	// Broad domes, never a thin column: the square root fattens the flanks of each heap.
+	float top = sqrt(smoothstep(0.42, 0.74, tower)) * smoothstep(0.42, 0.56, tower) * 0.26 * cumulus;
+	if (top < 0.02 || dir.y > top + 0.09) {
 		return vec4(0.0);
 	}
 	// Round billows, two sizes, as wide as they are tall. The whole turns of the tile around
@@ -82,7 +83,9 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	float big = textureLod(cloud_noise, puff_uv, 0.0).r - 0.5;
 	float small = textureLod(cloud_noise, puff_uv * 3.0 + vec2(0.31, 0.77), 0.0).r - 0.5;
 	float edge = top + big * 0.15 + small * 0.07;
-	float body = smoothstep(0.008, -0.008, dir.y - edge) * smoothstep(0.015, 0.06, top);
+	// The crown is crisp where it is lit and frays on the far side, like a brush running dry.
+	float fray = 0.008 + 0.035 * smoothstep(-0.05, 0.2, -small - big * 0.5);
+	float body = smoothstep(fray, -fray, dir.y - edge) * smoothstep(0.02, 0.11, top) * 0.94;
 	// Lit crowns over cool bellies; the billows inside catch the light on their upper side.
 	float above = textureLod(cloud_noise, puff_uv + vec2(0.02, 0.05), 0.0).r - 0.5;
 	float height = clamp(dir.y / max(edge, 0.02), 0.0, 1.0);

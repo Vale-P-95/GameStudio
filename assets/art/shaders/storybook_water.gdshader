@@ -306,6 +306,12 @@ void fragment() {
 	float body = mix(alpha_shallow, alpha_deep, deep);
 	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));
 	// The ribbon of a river thins out at its own edges.
-	float rim_fade = river ? smoothstep(1.0, 0.86, abs(UV.x - 0.5) * 2.0) : 1.0;
+	float rim_fade = 1.0;
+	if (river) {
+		// The course swells and pinches as it runs, or it reads as a pipe of one width.
+		float bank = 0.74 + 0.18 * sin(UV.y * 1.7) * sin(UV.y * 0.53 + 2.0)
+				+ 0.08 * sin(UV.y * 4.3 + UV.x * 2.0);
+		rim_fade = smoothstep(bank, bank - 0.2, abs(UV.x - 0.5) * 2.0);
+	}
 	ALPHA = clamp(body + foam, 0.0, 1.0) * rim_fade;
 }
