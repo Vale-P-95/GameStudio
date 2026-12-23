@@ -33,8 +33,12 @@ const TIRED_WALK := &"TiredWalk"
 ## Slowest and fastest playback of a gait that still reads as a gait.
 const SLOWEST_GAIT := 0.5
 const FASTEST_GAIT := 1.8
-## How fast the measured turn rate follows the body, per second.
+## Longest crossfade into a blow, a hit or a yield, seconds.
+const SNAP_BLEND := 0.14
+## How fast the measured turn rate follows the body, per second: gently when a
+## turn begins, at once when it ends, so the feet stop with the body.
 const TURN_EASE := 10.0
+const TURN_STOP_EASE := 25.0
 
 @export var library: AnimationLibrary
 ## Ground speed (m/s) at which the Walk clip's feet do not slide.
@@ -98,6 +102,7 @@ func _ready() -> void:
 			if _player.has_animation(clip):
 				_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_creature.animated = true
+	_last_yaw = _creature.visual.global_rotation.y
 	_add_tired_clips()
 	_creature.attack_started.connect(_on_attack_started)
 	_creature.roar_started.connect(_on_roar_started)
@@ -149,7 +154,8 @@ func _measure_turn(delta: float) -> void:
 	var yaw := _creature.visual.global_rotation.y
 	if delta > 0.0:
 		var rate := absf(angle_difference(_last_yaw, yaw)) / delta
-		_turn_rate = lerpf(_turn_rate, rate, 1.0 - exp(-TURN_EASE * delta))
+		var ease_rate := TURN_EASE if rate > _turn_rate else TURN_STOP_EASE
+		_turn_rate = lerpf(_turn_rate, rate, 1.0 - exp(-ease_rate * delta))
 	_last_yaw = yaw
 
 
@@ -299,8 +305,17 @@ func _play_one_shot(clip: StringName, speed: float) -> void:
 	_contact_at = 0.0
 	_on_timeline = false
 	_one_shot = clip
-	_player.stop()
-	_play(clip, speed)
+	# stop() also throws away the pose to blend from: only for the same clip again,
+	# or every blow would cut in from the walk in a single frame.
+	if _player.current_animation == _full(clip):
+		_player.stop()
+	_play(clip, speed, blend_into(speed))
+
+
+## Crossfade into a one-shot, seconds: quick clips take over sooner, so the tell
+## still reads from its first frames.
+func blend_into(speed: float) -> float:
+	return minf(blend_time, SNAP_BLEND / maxf(speed, 0.5))
 
 
 func _clear_one_shot() -> void:

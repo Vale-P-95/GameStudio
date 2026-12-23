@@ -346,7 +346,8 @@ Nelle rotazioni locali del GLB il picco peggiore è sceso da 33 a 5 gradi nel co
 **Piedi che coprono il terreno in gioco.** `walk_speed` e `run_speed` di `CreatureAnimator` sono metri al secondo **dopo** la scala del modello:
 il Kappa aveva i valori prima della scala (0,647) e in corsa pattinava di quasi 2 m/s; la sua `Run` ora copre tre volte il terreno di prima (`raccogli` in `clip_incontri.py`). Il test `test_feet_keep_up_with_the_body` controlla passo e corsa,
 anche con la postura incrinata. Il passo sfinito si usa solo fino alla velocità che i suoi passi coprono; oltre resta l'andatura normale.
-`turn_radius` è la distanza in metri tra l'asse del corpo e i piedi: chi si gira sul posto cammina invece di ruotare da fermo.
+Un colpo, una botta o la resa sfumano dalla posa in corso in 0,14 s: prima `AnimationPlayer.stop()` cancellava la posa e il corpo saltava in un fotogramma
+(`test_creature_transitions.gd`). `turn_radius` è la distanza in metri tra l'asse del corpo e i piedi: chi si gira sul posto cammina invece di ruotare da fermo.
 
 **Zampe corte e pose basse.** `Settle(..., arm=(davanti, dietro))` cambia il braccio con cui testa e coda reagiscono, per i corpi piccoli.
 
