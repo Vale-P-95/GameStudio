@@ -28,4 +28,3 @@ counter_move = ExtResource("12_counter")
 page_strike_move = ExtResource("13_page_strike")
 base_stamina_cost = 8.0
 trail_span = Vector2(0.25, 0.85)
-stow_lift = 0.08

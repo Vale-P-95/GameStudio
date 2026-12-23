@@ -103,7 +103,7 @@ func test_short_ranges_and_alpha_fades_are_left_alone() -> void:
 	assert_float(card.visibility_range_end).is_equal(260.0)
 
 
-## Regression (E-49): with room for 16,384 nodes the woods of Cedar Deep ran out of it, and the
+## Regression (E-50): with room for 16,384 nodes the woods of Cedar Deep ran out of it, and the
 ## logs read the colour of something else.
 func test_every_node_of_a_wood_has_room_for_its_own_values() -> void:
 	var room := int(
