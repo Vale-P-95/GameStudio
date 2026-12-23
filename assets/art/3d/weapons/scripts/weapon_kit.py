@@ -338,6 +338,7 @@ def whipping(y0, y1, r, cord=0.0011, rng=None):
 
 def ring_band(y, half, r, thick=0.0025, seg=28, rivets=0, squash=1.0):
     """Forged band with a raised lip on both sides."""
+    r = r(y) if callable(r) else r
     p = [
         (r - 0.002, y - half),
         (r + thick, y - half),
@@ -618,7 +619,7 @@ def _material(name):
     return m
 
 
-def export_part(path, layers, sockets=None):
+def export_part(path, layers, sockets=None, tangents=True):
     """Write a GLB from (material, Shape[, node name]) layers and {name: Matrix} sockets."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objects = []
@@ -636,7 +637,7 @@ def export_part(path, layers, sockets=None):
         export_format="GLB",
         export_yup=True,
         export_apply=True,
-        export_tangents=True,
+        export_tangents=tangents,
         export_vertex_color="ACTIVE",
         export_all_vertex_colors=False,
         export_active_vertex_color_when_no_material=True,

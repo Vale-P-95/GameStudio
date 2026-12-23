@@ -19,6 +19,6 @@ shader_parameter/light_colour = Color(0.8118, 0.6039, 0.3333, 1)
 shader_parameter/metallic = 0.0
 shader_parameter/relief = 0.9
 shader_parameter/roughness = 0.48
-shader_parameter/tiles = Vector2(30.0, 12.0)
+shader_parameter/tiles = Vector2(15.0, 6.0)
 shader_parameter/wear = 0.35
 shader_parameter/worn_roughness = 0.8

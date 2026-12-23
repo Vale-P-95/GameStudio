@@ -128,6 +128,32 @@ blender -b --python scripts/build_sling_hand.py -- hero/wpn_hero_sling.glb --hip
 
 `slim_shaft.py` parte dal modello originale: non va eseguito due volte sullo stesso file.
 
+## Armi delle terre (`regional/`, tavole 49-81, 23/12/2026)
+
+Armi intere costruite in Blender senza crediti: ogni arma nelle finiture di tre terre (palude di **Stillmere**, **Eight Vales**, ghiaccio del **Floe**), più due pezzi unici (`floe_wrecker_pick`, tavola 80; `stillmere_warden_spear`, tavola 81). Nome del file: `wpn_<terra>_<arma>.glb`.
+
+| Famiglia | Armi | In gioco |
+| --- | --- | --- |
+| Aste | `capped_spear`, `halberd`, `pitchfork`, `reed_spear`, `boathook`, `wrecker_pick`, `warden_spear` | `src/resources/weapons/regional/*.tres` |
+| Lame | `scale_cleaver`, `reed_knife`, `sickle`, `bone_knife`, `cleaver` | come sopra |
+| Fionde | `sack_sling`, `strap_sling`, `reed_sling`, `shell_sling`, `staff_sling` (al fianco) e `_hand` (tesa, con le ossa `SLING-1..4`) | come sopra |
+| Archi | `longbow`, `recurve_bow`, `horn_bow`, `wrapped_bow`, `dark_bow`, shape key `Draw` | come sopra |
+| Munizioni | `quiver_a..d`, `arrow_broad`, `arrow_blunt` | freccia sull'arco; faretre pronte |
+| Magli, mazzafrusti, ganci, gemelle, balestre | gli script le costruiscono già | i modelli e le risorse arrivano con le mosse della famiglia |
+
+- **Come sono fatte.** `scripts/regional_kit.py` dà a ogni forma il legno, le legature, i collari e i pendagli della terra; `build_regional_weapons.py`, `regional_arms.py`, `regional_ranged.py` e `regional_uniques.py` disegnano le armi; `regional_export.py` scrive i GLB.
+- **Materiali.** Stesso shader e stesse maschere dei pezzi modulari. Le 15 superfici 4K di `surfaces/` sono condivise; otto vengono da Material Maker (grafi in `surfaces/graphs/`). Colori e tessitura stanno nella tabella di `link_weapon_materials.py`.
+- **Numeri.** Ogni arma prende i valori dai pezzi modulari indicati nella tabella di `make_regional_resources.py`: il bilanciamento resta in `src/resources/weapons/parts/`. Al banco, cambiando un pezzo, si torna ai pezzi modulari.
+- **Fogli sottili** (stracci, piume, foglie): servono due facce chiuse sul bordo (`hem`), altrimenti il ricalcolo delle normali ne nasconde una.
+
+```
+python scripts/build_regional_weapons.py <cartella> [terra_arma | arma | famiglia ...]   # serve bpy
+python assets/art/3d/weapons/scripts/link_weapon_materials.py                            # dalla radice, dopo l'import in Godot
+python assets/art/3d/weapons/scripts/make_regional_resources.py                          # dalla radice
+```
+
+Confronti con le tavole: `production/qa/evidence/armi-regionali/`.
+
 ## Da fare
 
 Mancano ancora il segno dei pezzi rodati (serve prima lo stato "rodato" nei dati) e i modelli definitivi delle tracce dei Warden.

@@ -2,11 +2,11 @@
 
 Usage: python build_weapon_surfaces.py <out_dir>   (needs numpy and Pillow)
 
-For each surface it writes two 2048 px WebP files that weapon_part.gdshader reads:
+For each surface it writes two 4096 px WebP files that weapon_part.gdshader reads:
 - srf_<name>_detail.webp: R tone (0.5 = the material's own colour), G roughness (0.5 = the
   material's own roughness), B height;
 - srf_<name>_normal.webp: OpenGL normal map of the same height.
-V runs along the weapon and U around it. One tile covers 15 to 35 cm of weapon, so a part has 60
+V runs along the weapon and U around it. One tile covers 20 to 90 cm of weapon, so a part has 60
 to 140 px per centimetre, more than a 4K texture unwrapped on a whole weapon."""
 
 import math
@@ -16,7 +16,10 @@ import sys
 import numpy as np
 from PIL import Image
 
-SIZE = 2048
+SIZE = 4096
+# Features are sized in pixels, so a larger image holds more of them at the same density.
+AREA = (SIZE // 2048) ** 2
+SPAN = SIZE // 2048
 FREQ_V = np.fft.fftfreq(SIZE)[:, None].astype(np.float32)
 FREQ_U = np.fft.rfftfreq(SIZE)[None, :].astype(np.float32)
 
@@ -33,6 +36,7 @@ def noise(rng, size_u, size_v=None):
 
 def cells(rng, count):
     """Tileable Worley noise: distance to the nearest and the second nearest of count points."""
+    count *= AREA
     side = SIZE // 4
     points = rng.random((count, 2)) * side
     v, u = np.mgrid[0:side, 0:side].astype(np.float32)
@@ -62,7 +66,7 @@ def _enlarge(small):
 def strokes(rng, count, length, angle, spread, width=1.0):
     """Tileable straight scratches: count strokes about `angle` degrees from U."""
     out = np.zeros((SIZE, SIZE), np.float32)
-    for _ in range(count):
+    for _ in range(count * AREA):
         a = math.radians(angle + rng.normal(0.0, spread))
         n = int(length * rng.lognormal(0.0, 0.5))
         t = np.arange(n)
@@ -111,7 +115,7 @@ def iron(rng):
 def wood(rng):
     u = np.arange(SIZE, dtype=np.float32)[None, :] / SIZE
     warp = 0.9 * noise(rng, 260, 1500) + 0.25 * noise(rng, 70, 700)
-    phase = 11.0 * u + warp * 0.9
+    phase = 11.0 * SPAN * u + warp * 0.9
     ring = phase - np.floor(phase)
     late = ramp(ring, 0.35, 0.92) * (1.0 - ramp(ring, 0.92, 1.0))
     fibre = noise(rng, 2.0, 130) * 0.6 + noise(rng, 6, 260) * 0.4
@@ -139,7 +143,7 @@ def leather(rng):
 
 def fibre(rng):
     v, u = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32) / SIZE
-    slide = (14.0 * u + 6.0 * v) + 0.10 * noise(rng, 120)
+    slide = (14.0 * SPAN * u + 6.0 * SPAN * v) + 0.10 * noise(rng, 120)
     yarn = np.abs(np.sin(np.pi * slide))
     hair = strokes(rng, 2600, 110, 66, 12)
     threads = noise(rng, 2.5, 60)
