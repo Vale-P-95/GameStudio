@@ -1226,6 +1226,10 @@ WEAPON_ARM = {"jump_start": 0.8, "jump_air": 0.85, "jump_land": 0.6,
 FREE_ARM_SPREAD = 0.3
 
 
+# Set while the unarmed clips are posed: both hands empty and at ease.
+FREE = False
+
+
 def arm_hold(kind, side, k, arm, low):
     """The arm directions (x left, y up, z ahead) after the game's own constraints."""
     sign = 1.0 if side == "L" else -1.0
@@ -1236,7 +1240,7 @@ def arm_hold(kind, side, k, arm, low):
                 low.lerp(Vector((sign * 0.1, -0.8, 0.55)), w).normalized())
     if kind not in WEAPON_ARM:
         return arm, low
-    if side == "R":
+    if side == "R" and not FREE:
         w = WEAPON_ARM[kind]
         return (arm.lerp(Vector((sign * 0.3, -1.0, 0.1)), w).normalized(),
                 low.lerp(Vector((sign * 0.12, -0.7, 0.7)), w).normalized())
@@ -1478,9 +1482,9 @@ def mocap_clip(kind, cyclic=True):
                 solve_limb(names[0], names[1], names[2], wrist, hint, vec(0.0, 0.0, -1.0))
             rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
             place(names[2], PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
-            if cyclic:
+            if cyclic or FREE:
                 straighten_wrist(side)
-            close = MOCAP_GRIP.get(kind, (1.0, None))[0 if side == "R" else 1]
+            close = None if FREE else MOCAP_GRIP.get(kind, (1.0, None))[0 if side == "R" else 1]
             if close is None:
                 relax(side)
             else:
@@ -1602,6 +1606,173 @@ def cleaned(name, action):
         update()
         yield
 
+
+# ---- Unarmed locomotion and the gestures that draw and put away a weapon ----
+# Where the rig stows a weapon (equipment_rig.gd), in the bone's own frame.
+BACK_GRIP = Vector((0.07, -0.132, -0.12))  # the grip, at the default back depth
+BACK_AXIS = Vector((-0.5, 0.866, 0.0))  # the way the haft leaves it
+HIP_GRIP = Vector((-0.147, 0.161, -0.152))
+SOCKET_FORWARD = Vector((0.0, 0.4695, 0.8829))  # the weapon's forward in the hand
+HAFT_REACH = 0.36  # how far up the stowed haft the hand takes hold
+
+
+def still_pose(kind, free):
+    global FREE
+    FREE = free
+    shot = mocap_clip(kind)
+    next(shot)
+    posed = {n: PB[n].matrix_basis.copy() for n in ORDER}
+    shot.close()
+    FREE = False
+    return posed
+
+
+def show_pose(posed):
+    for n in ORDER:
+        PB[n].matrix_basis = posed[n]
+    update()
+
+
+def reach(side, wrist, turn):
+    """Arm to `wrist` with the elbow out and down, the hand turned `turn` from the
+    line of the forearm."""
+    sign = 1.0 if side == "L" else -1.0
+    names = [f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-hand.{side}"]
+    # The elbow trails while the hand is low and leads as it goes over the shoulder.
+    shoulder = PB[names[0]].head.copy()
+    high = smooth(-0.35, 0.02, wrist.z - shoulder.z)
+    hint = vec(sign * 0.35, -0.2, -1.0).lerp(vec(sign * 0.8, -0.1, 0.8), high)
+    # Never so close to the shoulder that the elbow folds flat.
+    if (wrist - shoulder).length < 0.18:
+        wrist = shoulder + (wrist - shoulder).normalized() * 0.18
+    for _ in range(3):
+        solve_limb(*names, wrist, hint, vec(0.0, 0.0, -1.0))
+    rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
+    place(names[2], turn.to_matrix() @ PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
+    clamped_wrist(side)
+
+
+FINGERS = {}  # side -> (names, at ease, closed), worked out once
+
+
+def grasp(side, close):
+    """Fingers between hanging at ease (0) and closed on a grip (1)."""
+    if side not in FINGERS:
+        names = [n for n in ORDER if n.endswith("." + side) and ("f_" in n or "thumb" in n)]
+        relax(side)
+        easy = [PB[n].matrix_basis.to_quaternion() for n in names]
+        fist(side)
+        FINGERS[side] = (names, easy, [PB[n].matrix_basis.to_quaternion() for n in names])
+    for n, a, b in zip(*FINGERS[side]):
+        PB[n].matrix_basis = a.slerp(b, close).to_matrix().to_4x4()
+    update()
+
+
+def path(points, u):
+    """Catmull-Rom through `points` [(time, value)] at time `u`."""
+    i = max(k for k, (t, _) in enumerate(points[:-1]) if t <= u)
+    (t0, a), (t1, b) = points[i], points[i + 1]
+    before, after = points[max(i - 1, 0)][1], points[min(i + 2, len(points) - 1)][1]
+    k = smooth(0.0, 1.0, (u - t0) / (t1 - t0)) * 0.5 + (u - t0) / (t1 - t0) * 0.5
+    return 0.5 * (2 * a + (b - before) * k + (2 * before - 5 * a + 4 * b - after) * k * k
+                  + (3 * a - before - 3 * b + after) * k * k * k)
+
+
+def stow_point(where, hand_side="R"):
+    """Wrist target and hand turn that take hold of the stowed weapon."""
+    bone = "DEF-hips" if where == "hip" else "DEF-spine.003"
+    local = HIP_GRIP if where == "hip" else BACK_GRIP + BACK_AXIS * HAFT_REACH
+    grip = PB[bone].matrix @ local
+    names = [f"DEF-upper_arm.{hand_side}", f"DEF-forearm.{hand_side}", f"DEF-hand.{hand_side}"]
+    shoulder = PB[names[0]].head.copy()
+    # The palm is a few centimetres past the wrist, toward the grip.
+    wrist = grip + (shoulder - grip).normalized() * 0.06
+    turn = Quaternion()
+    if where != "hip":
+        reach(hand_side, wrist, turn)
+        axis = (PB[bone].matrix.to_3x3() @ BACK_AXIS).normalized()
+        now = (PB[names[2]].matrix.to_3x3() @ SOCKET_FORWARD).normalized()
+        turn = Quaternion().slerp(now.rotation_difference(axis), 0.6)
+    return wrist, turn
+
+
+def gesture(where, stow=False, to_left=False, seconds=0.7):
+    """Reach for the stowed weapon and bring it to the ready, or the reverse.
+
+    The weapon changes parent at 0.45 of the clip (drawing) or 0.55 (stowing).
+    With `to_left` the bow goes on into the left hand at 0.75."""
+    free, armed = still_pose("stand", True), still_pose("stand", False)
+    show_pose(free)
+    rest_at = {s: PB[f"DEF-hand.{s}"].head.copy() for s in "RL"}
+    wrist, turn = stow_point(where)
+    show_pose(armed)
+    ready = PB["DEF-hand.R"].head.copy()
+    shoulder = PB["DEF-upper_arm.R"].head.copy()
+    via = (shoulder + vec(-0.30, 0.06, 0.02) if where != "hip"
+           else (rest_at["R"] + wrist) * 0.5 + vec(-0.10, 0.04, 0.0))
+    chest = vec(0.0, 0.0, 1.0)
+    meet = Vector((0.0, shoulder.y, shoulder.z)) + vec(0.0, -0.18, 0.30)
+    if to_left:
+        right = [(0.0, rest_at["R"]), (0.22, via), (0.42, wrist), (0.55, wrist),
+                 (0.75, meet + vec(-0.07, 0.04, 0.0)), (1.0, rest_at["R"])]
+        left = [(0.0, rest_at["L"]), (0.45, rest_at["L"]), (0.75, meet + vec(0.05, -0.04, 0.0)),
+                (1.0, rest_at["L"] + vec(0.04, 0.12, 0.16))]
+    else:
+        right = [(0.0, rest_at["R"]), (0.22, via), (0.42, wrist), (0.52, wrist),
+                 (0.72, via + chest * 0.18), (1.0, ready)]
+        left = None
+    # Solve the arm only at the key points, then turn the joints between them:
+    # no solver runs in between, so the elbow cannot flip.
+    def keys(side, points, turned):
+        out = []
+        names = [f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-hand.{side}"]
+        for t, wrist_at in points:
+            show_pose(free)
+            reach(side, wrist_at, turned.get(t, Quaternion()))
+            quats = [PB[n].matrix_basis.to_quaternion() for n in names]
+            if out:
+                for i, q in enumerate(quats):
+                    if Vector(q).dot(out[-1][1][i]) < 0:
+                        q.negate()
+            out.append((t, [Vector(q) for q in quats]))
+        return names, out
+
+    turned = {t: turn for t, w in right if w is wrist}
+    arms = {"R": keys("R", right, turned)}
+    if left:
+        arms["L"] = keys("L", left, {})
+    frames = round(seconds * FPS)
+    for f in range(frames + 1):
+        u = f / frames
+        v = 1.0 - u if stow else u
+        show_pose(free)
+        look = smooth(0.1, 0.4, v) * smooth(0.75, 0.5, v)
+        # The chest gives a little toward the reaching shoulder.
+        for name, share in (("DEF-spine.003", 1.0), ("DEF-neck", -0.3), ("DEF-head", -0.4)):
+            place(name, yaw_matrix(-14.0 * look * share) @ PB[name].matrix.to_3x3())
+        for names, track in arms.values():
+            for i, name in enumerate(names):
+                q = Quaternion(path([(t, quats[i]) for t, quats in track], v))
+                PB[name].matrix_basis = q.normalized().to_matrix().to_4x4()
+        update()
+        grasp("R", smooth(0.32, 0.46, v) * (smooth(0.86, 0.72, v) if to_left else 1.0))
+        if left:
+            grasp("L", smooth(0.64, 0.78, v))
+        update()
+        yield
+
+
+FREE = True
+for name, kind in GAITS.items():
+    record(name.replace("Gait_", "Free_"), mocap_clip(kind), loop=True)
+record("Free_Stand_Loop", mocap_clip("stand"), loop=True)
+for name, kind in SHOTS.items():
+    free_name = name.replace("Move_", "Free_")
+    record(free_name, on_floor(kind) if name in GROUNDED else mocap_clip(kind, cyclic=False))
+FREE = False
+for name, where, to_left in (("Back", "back", False), ("Hip", "hip", False), ("Bow", "back", True)):
+    record("Draw_" + name, gesture(where, to_left=to_left, seconds=1.15 if to_left else 0.9))
+    record("Stow_" + name, gesture(where, stow=True, to_left=to_left, seconds=1.15 if to_left else 0.9))
 
 for name, action in sorted(body_actions.items()):
     record(name, cleaned(name, action))
@@ -1799,7 +1970,7 @@ def tidy(action):
 
 
 for action in sorted(bpy.data.actions, key=lambda a: a.name):
-    if not action.name.startswith("Gait_"):
+    if not action.name.startswith(("Gait_", "Free_Walk", "Free_Jog", "Free_Sprint")):
         tidy(action)
 for pb in PB:
     pb.matrix_basis = Matrix.Identity(4)
