@@ -178,8 +178,17 @@ def hand_frame(tip, fingers, flat=0.0):
     return Matrix((x, y, z)).transposed()
 
 
+def open_hand(side, thumb=False):
+    """Fingers back to rest, so closing them twice does not curl them twice."""
+    for name in ORDER:
+        if name.endswith("." + side) and ("f_" in name or (thumb and "thumb" in name)):
+            PB[name].matrix_basis = Matrix.Identity(4)
+    update()
+
+
 def fist(side, close=1.0):
     """Close the fingers toward the palm; `close` 1 is a full fist on the grip."""
+    open_hand(side, thumb=True)
     hand = f"DEF-hand.{side}"
     sign = 1.0 if side == "R" else -1.0
     basis = PB[hand].matrix.to_3x3()
@@ -222,6 +231,7 @@ RELAXED_BEND = {
 
 def relax(side):
     """Let the fingers of an empty hand hang with a slight curl."""
+    open_hand(side, thumb=True)
     sign = 1.0 if side == "R" else -1.0
     palm_axis = PB[f"DEF-hand.{side}"].matrix.to_3x3().col[0].normalized() * -sign
     for name in ORDER:
@@ -435,6 +445,9 @@ def hold_shaft(grip, blade, p):
 # What a wrist does without pinching the sleeve (tools/audit/wren_motion_check.py),
 # degrees: bend, its own twist, and the roll the forearm takes for it.
 WRIST_BEND, WRIST_TWIST, FOREARM_ROLL = 62.0, 46.0, 44.0
+FOREARM_TWIST = 56.0
+# Clips whose arms are brought inside those limits as they are written.
+LIMITED = ("Blade_", "Bow_", "Dodge_")
 LAST_TURN = {}
 
 
@@ -732,11 +745,61 @@ def bake(name, keys):
     record(name, posed())
 
 
+def limit_arm(side, last):
+    """Bring a posed arm inside what the skeleton can bend without pinching:
+    the forearm takes the wrist's spare roll, then the wrist is eased. The hand
+    stays where it is; only its turn changes, and only when past the limits."""
+    upper, fore, hand = ("DEF-%s.%s" % (part, side) for part in ("upper_arm", "forearm", "hand"))
+
+    def parts(parent, child):
+        rest = B[parent].matrix_local.to_3x3().inverted() @ B[child].matrix_local.to_3x3()
+        q = ((PB[parent].matrix.to_3x3() @ rest).inverted() @ PB[child].matrix.to_3x3()).to_quaternion()
+        if q.w < 0.0:
+            q.negate()
+        twist = Quaternion((q.w, 0.0, q.y, 0.0))
+        twist.normalize()
+        return q @ twist.inverted(), 2.0 * math.atan2(twist.y, twist.w)
+
+    def near(value, key):
+        """`value` on the turn of the previous frame's."""
+        before = last.get((key, side), value)
+        return (value - before + math.pi) % (2.0 * math.pi) - math.pi + before
+
+    wanted = PB[hand].matrix.to_3x3()
+    _, turn = parts(fore, hand)
+    turn = near(turn, "wrist")
+    last[("wrist", side)] = max(min(turn, math.pi), -math.pi)
+    most = math.radians(WRIST_TWIST)
+    spare = turn - max(min(turn, most), -most)
+    _, rolled = parts(upper, fore)
+    limit = math.radians(FOREARM_TWIST)
+    roll = max(min(rolled + spare, limit), -limit) - rolled
+    if abs(roll) > 1e-4:
+        matrix = PB[fore].matrix.to_3x3()
+        place(fore, Matrix.Rotation(roll, 3, matrix.col[1].normalized()) @ matrix)
+        update()
+    swing, turn = parts(fore, hand)
+    axis, angle = swing.to_axis_angle()
+    angle = min(angle, math.radians(WRIST_BEND))
+    turn = max(min(near(turn, "eased"), most), -most)
+    last[("eased", side)] = turn
+    rest = B[fore].matrix_local.to_3x3().inverted() @ B[hand].matrix_local.to_3x3()
+    eased = Quaternion(axis, angle) @ Quaternion((0.0, 1.0, 0.0), turn)
+    target = PB[fore].matrix.to_3x3() @ rest @ eased.to_matrix()
+    if wanted.to_quaternion().rotation_difference(target.to_quaternion()).angle > 1e-3 or abs(roll) > 1e-4:
+        place(hand, target, PB[fore].tail.copy())
+        update()
+
+
 def record(name, posed, loop=False):
     """Write an action from a generator that poses the rig once per frame."""
     data = {n: [] for n in ORDER}
     previous = {}
+    turned = {}
     for f, _ in enumerate(posed):
+        if name.startswith(LIMITED):
+            for side in "RL":
+                limit_arm(side, turned)
         for n in ORDER:
             pb = PB[n]
             q = pb.matrix_basis.to_quaternion()

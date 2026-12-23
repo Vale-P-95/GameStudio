@@ -63,10 +63,10 @@ SPIN = [
 # Overhead: rise on the toes, hang an instant, drop the whole body behind the head.
 SLAM = [
     (0.0, _STANCE),
-    (0.13, _key(hip=(0.0, -0.04, -0.05), yaw=-16.0, lean=-4.0,
+    (0.10, _key(hip=(0.0, -0.04, -0.05), yaw=-16.0, lean=-4.0,
                 rh=(-0.17, 0.12, 0.06), blade=(0.12, 0.96, 0.24), lshaft=0.30,
                 lf=(0.14, 0.16, 0.30), lfp=18.0, lhx=1.0, lhy=-0.3, lhz=0.2)),
-    (0.21, _key(hip=(0.0, -0.02, -0.04), yaw=-10.0, lean=-12.0,
+    (0.18, _key(hip=(0.0, -0.02, -0.04), yaw=-10.0, lean=-12.0,
                 rh=(-0.13, 0.27, 0.03), blade=(0.04, 0.95, -0.30), lshaft=0.28,
                 lf=(0.14, 0.18, 0.36), lfp=22.0, rfp=14.0, rhx=-0.9, rhy=0.1, rhz=0.2, lhx=1.0, lhy=0.0, lhz=0.3)),
     (0.33, _key(hip=(0.0, -0.28, 0.12), yaw=-2.0, twist=4.0, lean=34.0,
