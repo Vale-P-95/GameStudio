@@ -120,15 +120,11 @@ Due clip dalla libreria Higgsfield (`3d_rigging`, 8 crediti ciascuna), ritargett
 
 Fogli di controllo: `production/qa/evidence/wren-clip/05-blade-backhand.jpg` e `06-blade-spin.jpg`. Il collegamento all'AnimationTree e la catena delle combo sono del thread del prototipo.
 
-## Andature: due versioni a confronto (23/12/2026, in attesa della scelta di Valerio)
+## Andature da cattura del movimento (23/12/2026, scelta di Valerio)
 
 `combat/Gait_Walk`, `Gait_Jog` e `Gait_Sprint` sostituiscono le clip di libreria per camminata, jogging e scatto.
-Le costruisce `scripts/wren_blade_combat.py` in due modi:
-
-- **Scritta a mano (predefinita):** appoggi dei piedi e curve di bacino, spalle e braccia calcolati dallo script.
-- **Da cattura (`WREN_GAITS=mocap`):** un ciclo delle prove CMU 07_01, 35_17 e 127_06, ritagliato da
-  `scripts/wren_mocap_extract.py` e adattato allo scheletro di Wren. La falcata di jogging e scatto è
-  allungata (1,4 e 1,5) e lo scatto raddrizzato di 14 gradi. Con questa versione `NATURAL_SPEEDS` del jogging
-  e dello scatto in `player_animator.gd` diventa 3,0 e 3,9.
+Sono un ciclo delle prove CMU 07_01, 35_17 e 127_06, ritagliato da `scripts/wren_mocap_extract.py`
+(`wren_mocap_gaits.json`) e adattato allo scheletro di Wren da `scripts/wren_blade_combat.py`. La falcata di
+jogging e scatto è allungata (1,4 e 1,5) e lo scatto raddrizzato di 14 gradi. Velocità naturali: 1,6, 3,0 e 3,9 m/s.
 
 Sciarpa, borse e falde non hanno ossa proprie: il ritardo di stoffe e oggetti non si può animare con le clip.
