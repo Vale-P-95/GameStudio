@@ -20857,7 +20857,7 @@
   {"k": "clothesline_6", "x": -315.9, "z": 67.4, "yaw": 37, "zone": "lived_village", "up": 3.5},
   {"k": "clothesline_6", "x": -285.6, "z": 67.2, "yaw": 296, "zone": "lived_village", "up": 3.5},
   {"k": "clothesline_6", "x": -317.4, "z": 82, "yaw": 100, "zone": "lived_village", "up": 3.5},
-  {"k": "cellar_hatch", "x": -297.5, "z": 55.0, "yaw": 180, "zone": "lived_village"},
+  {"k": "elders_hatch", "x": -297.5, "z": 55.0, "yaw": 180, "zone": "lived_village"},
   {"k": "shop_smithy", "x": -333.4, "z": 83.0, "yaw": 116, "zone": "lived_village"},
   {"k": "shop_cartwright", "x": -341.6, "z": 77.8, "yaw": 80, "zone": "lived_village"},
   {"k": "house_thatch", "x": -340.4, "z": 88.2, "yaw": 180, "zone": "lived_village"},

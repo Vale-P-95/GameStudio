@@ -13,6 +13,8 @@ const KINDS := {
 	"mid_dry": [[7, 5, 0.24, 0.20, 0.016, 2]],
 	"mid_meadow": [[10, 6, 0.38, 0.22, 0.016, 2]],
 	"mid_tall": [[9, 6, 0.55, 0.28, 0.017, 2]],
+	# The rice of the terraces from afar: fewer blades, twice as wide.
+	"far_tall": [[6, 5, 0.55, 0.28, 0.034, 1]],
 	"far": [[11, 5, 0.48, 0.26, 0.036, 1]],
 	"barley": [[5, 9, 0.66, 0.30, 0.008, 4], [3, 8, 0.34, 0.22, 0.008, 3]],
 	"mid_barley": [[8, 6, 0.62, 0.30, 0.018, 2]],
@@ -35,6 +37,7 @@ const EARS := {
 	"tall": [6, 0.92, 7, 1.0],
 	"mid_meadow": [1, 0.70, 3, 2.0],
 	"mid_tall": [4, 0.92, 3, 2.0],
+	"far_tall": [2, 0.92, 2, 4.0],
 	"far": [2, 0.85, 2, 3.0],
 	"barley": [9, 1.22, 11, 1.7],
 	"mid_barley": [6, 1.22, 5, 2.6],
@@ -72,17 +75,23 @@ const FERNS := {
 }
 ## Mushrooms by kind: [count, height (m), width of the cap (m)].
 const MUSHROOMS := {"mushrooms": [7, 0.13, 0.055]}
+## How far apart the cushions of a patch of moss are (m): they overlap in one mat.
+const MOSS_STEP := 0.115
 ## Moss by kind: [cushions, width (m), height against the width, sprigs on a cushion, sides,
 ## rings].
 const MOSS := {
-	"moss": [11, 0.125, 0.38, 24, 11, 4],
-	"mid_moss": [9, 0.18, 0.34, 0, 11, 4],
-	"far_moss": [9, 0.18, 0.34, 0, 6, 2],
+	"moss": [13, 0.15, 0.24, 92, 9, 3],
+	"mid_moss": [9, 0.18, 0.24, 0, 11, 4],
+	"far_moss": [9, 0.18, 0.24, 0, 6, 2],
 }
 ## Kinds that lay their pieces exactly like another one: its simpler version for the distance.
 const SAME_LAY := {"far_moss": "mid_moss"}
 ## Distance (m) where a patch of the rings gives way to its simpler version.
 const SIMPLER := {"mid_moss": ["far_moss", 26.0]}
+## Levels of a scattered patch: [from (m), one blade kept in, growth of its width].
+const THINNER := [[18.0, 2, 1.4], [42.0, 5, 2.1]]
+## Triangles under which a patch is left whole.
+const SMALL_PATCH := 90
 const GOLDEN := 2.39996
 
 
@@ -91,6 +100,22 @@ static func patch_with_levels(kind: String) -> ArrayMesh:
 	if not SIMPLER.has(kind):
 		return patch(kind)
 	return joined([patch(kind), patch(SIMPLER[kind][0])], [SIMPLER[kind][1]])
+
+
+## A scattered patch with its thinner levels inside. `finest` 1 or 2 starts from a thinner one:
+## the shadow of a bush does not need every leaf.
+static func patch_for_scatter(kind: String, finest: int = 0) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.create_from(patch(kind), 0)
+	tool.index()
+	var whole := tool.commit()
+	if whole.surface_get_array_index_len(0) / 3 < SMALL_PATCH:
+		return whole
+	var levels: Array[ArrayMesh] = [whole]
+	for step: Array in THINNER:
+		levels.append(ThinMesh.of_patch(whole, step[1], step[2]))
+	var ends := THINNER.map(func(step: Array) -> float: return step[0])
+	return joined(levels.slice(finest), ends.slice(finest))
 
 
 ## One mesh out of several patches, the finest first; `ends`: where each gives way (m).
@@ -390,7 +415,7 @@ static func _add_moss(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Ar
 	var sides := int(spec[4])
 	var rings := int(spec[5])
 	for i in int(spec[0]):
-		var at := Vector3(cos(GOLDEN * i), 0.0, sin(GOLDEN * i)) * 0.17 * sqrt(float(i))
+		var at := Vector3(cos(GOLDEN * i), 0.0, sin(GOLDEN * i)) * MOSS_STEP * sqrt(float(i))
 		var size := float(spec[1]) * rng.randf_range(0.5, 1.2)
 		var tall := size * float(spec[2]) * rng.randf_range(0.8, 1.3)
 		var tone := rng.randf() * 0.55
@@ -425,19 +450,29 @@ static func _add_moss(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Ar
 					var point: Vector3 = spot.call(corner[0], corner[1])
 					var away := point - at
 					var normal := Vector3(away.x, tall + away.y * 0.5, away.z).normalized()
-					_vertex(
-						surface, point, normal, 0.08 + 0.62 * (1.0 - float(corner[1])), tone, 0.0
-					)
+					# Light and dark tufts on the cushion, the same for the triangles that share a
+					# corner.
+					var fleck := 0.13 * sin(point.x * 173.0 + phase) * sin(point.z * 191.0 - phase)
+					var share := 0.08 + 0.44 * (1.0 - float(corner[1])) + fleck
+					_vertex(surface, point, normal, maxf(share, 0.02), tone, 0.0)
 		for k in int(spec[3]):
-			var ring := sqrt(rng.randf()) * 0.95
+			var ring := sqrt(rng.randf())
 			var angle := rng.randf() * TAU
 			var foot: Vector3 = spot.call(angle, ring)
-			var out := (foot - at + Vector3.UP * size * 0.7).normalized()
-			var side := out.cross(Vector3.UP).normalized() * 0.006
-			var share := 0.2 + 0.5 * (1.0 - ring)
+			var stray := Vector3(rng.randf_range(-0.5, 0.5), 0.0, rng.randf_range(-0.5, 0.5))
+			var out := (foot - at + (Vector3.UP * 0.7 + stray) * size).normalized()
+			var side := out.cross(Vector3.UP).normalized() * 0.007
+			var share := 0.12 + 0.4 * (1.0 - ring)
 			_vertex(surface, foot - side, out, share, tone, 0.0)
 			_vertex(surface, foot + side, out, share, tone, 0.0)
-			_vertex(surface, foot + out * rng.randf_range(0.015, 0.04), out, 0.95, tone, 0.0)
+			_vertex(
+				surface,
+				foot + out * rng.randf_range(0.015, 0.036),
+				out,
+				rng.randf_range(0.55, 0.95),
+				tone,
+				0.0
+			)
 
 
 ## A family of mushrooms: pale stems (root and body colours) under domes (ear colour).

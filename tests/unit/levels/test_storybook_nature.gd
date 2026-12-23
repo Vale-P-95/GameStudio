@@ -193,3 +193,33 @@ func test_the_simple_moss_lies_where_the_full_one_does() -> void:
 	assert_vector(simple.get_aabb().get_center()).is_equal_approx(
 		full.get_aabb().get_center(), Vector3.ONE * 0.03
 	)
+
+
+func test_scattered_patches_thin_out_with_distance_and_in_their_shadow() -> void:
+	for kind: String in ["lavender", "fern", "tall"]:
+		var whole := GrassMeshes.patch_for_scatter(kind)
+		var shade := GrassMeshes.patch_for_scatter(kind, 1)
+		assert_int(shade.get_faces().size()).is_less(whole.get_faces().size() * 6 / 10)
+		assert_float(shade.get_aabb().size.y).is_greater(whole.get_aabb().size.y * 0.75)
+
+
+func test_a_ring_keeps_every_cell_with_standing_blades_in_range() -> void:
+	var ring: GrassRing = auto_free(GrassRing.new())
+	var spec := {
+		"cell": 9,
+		"reach": 1,
+		"per_cell": 4,
+		"scale": [1.0, 1.0],
+		"kinds": ["mid_dry"],
+		"fade_in": [12, 17],
+		"fade_out": [40, 52]
+	}
+	var flat := func(_x: float, _z: float) -> float: return 0.0
+	var grown := func(_x: float, _z: float) -> float: return 1.0
+	ring.setup(spec, {}, flat, grown)
+	add_child(ring)
+	ring.follow(Vector3.ZERO)
+	ring.finish()
+	var part := ring.find_children("*", "MultiMeshInstance3D", true, false)[0]
+	assert_float(part.visibility_range_end).is_greater_equal(52.0 + 6.0 + 9.0 * 0.71)
+	assert_float(part.visibility_range_begin).is_less_equal(12.0 - 2.5 - 9.0 * 0.71 + 0.01)

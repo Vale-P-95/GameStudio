@@ -6,6 +6,8 @@
 class_name LandDressing
 extends Node3D
 
+## Distance at which a stone one metre wide stops casting a shadow (m).
+const SHADOW_REACH := 75.0
 ## Side of the cells of the "keep clear" grid (m).
 const CLEAR_CELL := 4.0
 ## Side of the squares that hold the rooms of the trunks: no room is wider (m).
@@ -262,13 +264,18 @@ func _scatter(rule: Dictionary) -> void:
 			_join_far(rule, parts)
 		return
 	var mesh := mesh_from_scene(String(rule.get("mesh", "")))
+	# The mesh that casts the shadow, when it is lighter than the one on screen.
+	var shade: Mesh = null
 	if mesh != null and rule.has("far_meshes"):
 		var levels: Array[Mesh] = [mesh]
 		for path: String in rule["far_meshes"]:
 			levels.append(mesh_from_scene(path))
-		var joined := ArrayMesh.new()
-		LodMesh.join(joined, levels, rule["far_from"])
-		mesh = joined
+		mesh = _with_levels(levels, rule["far_from"])
+		# A big rock keeps a closer shape, or its own shadow would stain it.
+		var from := levels.size() - 1 if float(scale_range[1]) < 1.0 else 1
+		shade = _with_levels(levels.slice(from), rule["far_from"].slice(from))
+	elif rule.has("grass"):
+		shade = GrassMeshes.patch_for_scatter(String(rule["shape"]), 1)
 	if rule.has("grass"):
 		mesh = _patch_for(rule)
 	elif mesh == null:
@@ -277,7 +284,15 @@ func _scatter(rule: Dictionary) -> void:
 		mesh = tinted(mesh, Color(rule["tint"]) * float(rule.get("brighten", 1.0)))
 	var material := _material_for(rule)
 	for cell: Vector2i in cells:
-		_add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
+		var part := _add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
+		if shade != null and rule.get("shadow", false):
+			_add_light_shadow(part, shade, _shadow_reach(rule))
+
+
+static func _with_levels(levels: Array[Mesh], ends: Array) -> Mesh:
+	var joined := ArrayMesh.new()
+	LodMesh.join(joined, levels, ends)
+	return joined
 
 
 ## Side of the cells of a rule: its `cell`, or a share of its visibility range.
@@ -303,9 +318,9 @@ func _split(transforms: Array[Transform3D], side: float) -> Dictionary[Vector2i,
 ## The plants of a `grass` rule. `far_shape` and `far_from` (m): the simpler patch of the same
 ## kind that takes over at that distance, or a list of both.
 func _patch_for(rule: Dictionary) -> Mesh:
-	var near := GrassMeshes.patch(String(rule["shape"]))
 	if not rule.has("far_shape"):
-		return near
+		return GrassMeshes.patch_for_scatter(String(rule["shape"]))
+	var near := GrassMeshes.patch(String(rule["shape"]))
 	var shapes: Array = rule["far_shape"] if rule["far_shape"] is Array else [rule["far_shape"]]
 	var ends: Array = rule["far_from"] if rule["far_from"] is Array else [rule["far_from"]]
 	var patches: Array[ArrayMesh] = [near]
@@ -378,7 +393,7 @@ func _add_cell(
 	colors: Array[Color],
 	mesh: Mesh,
 	material: Material
-) -> void:
+) -> MultiMeshInstance3D:
 	var origin := transforms[members[0]].origin
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
@@ -413,6 +428,29 @@ func _add_cell(
 		_add_hulls(instance, mesh, members, transforms)
 	if rule.get("outline", false):
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
+	return instance
+
+
+## The shadow of plants and stones comes from their lighter levels.
+func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh, reach: float) -> void:
+	var light := part.multimesh.duplicate() as MultiMesh
+	light.mesh = mesh
+	var caster := MultiMeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.multimesh = light
+	caster.material_override = part.material_override
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = minf(part.visibility_range_end, reach)
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.add_child(caster)
+
+
+## How far the shadow of the biggest stone of `rule` can still be seen (m). A pebble loses it
+## soon: past that it is thinner than a dot of the shadow map.
+static func _shadow_reach(rule: Dictionary) -> float:
+	if rule.get("shape", "") != "rock":
+		return INF
+	return SHADOW_REACH * float((rule.get("scale", [1.0, 1.0]) as Array)[-1])
 
 
 ## Convex colliders of the instances of a cell (`solid`): nobody walks through a boulder.

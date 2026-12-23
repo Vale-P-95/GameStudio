@@ -12,9 +12,23 @@ const LEVELS := 3
 ## 65 degree camera on a 1080 line screen. The engine scales it for other screens and sizes.
 const LOD_ENDS: Array[float] = [28.0, 75.0]
 ## Leaf atlases that wear the bark of another species.
-const BARK_OF := {"shrub": "oak"}
+const BARK_OF := {"shrub": "oak", "maple": "oak"}
+## Looks that use the pictures of another species.
+const PICTURES_OF := {"fallen_cedar": "cedar"}
 ## Moss and lichen of the bark by species, over the values of the shader.
 const BARK_LOOK := {
+	# Dead wood on the ground: the red has washed out to grey brown and moss covers the top.
+	"fallen_cedar":
+	{
+		"weathering": Vector3(0.66, 1.22, 1.34),
+		"normal_depth": 1.4,
+		"moss_patches": 0.35,
+		"moss_color": Color("#4F6330"),
+		"moss_amount": 0.92,
+		"moss_reach": 0.5,
+		"lichen_color": Color("#8B917A"),
+		"lichen_amount": 0.4,
+	},
 	"cedar":
 	{
 		"normal_depth": 1.4,
@@ -40,6 +54,19 @@ const BARK_LOOK := {
 ## Light on the leaves by species, over the values of the shader: a cedar wood is dark, its
 ## shadows are blue and little light comes through the needles.
 const LEAF_LOOK := {
+	"maple":
+	{
+		"deep_tint": Color(0.34, 0.24, 0.36),
+		"sunny_tint": Color(1.0, 0.95, 0.80),
+		"tone_variation": 0.5,
+		"shadow_tint": Color(0.26, 0.20, 0.40),
+		"mid_tint": Color(0.62, 0.54, 0.56),
+		"light_tint": Vector3(1.30, 1.30, 1.10),
+		"band_low": 0.30,
+		"band_high": 0.70,
+		"through_color": Color(0.80, 0.34, 0.14),
+		"through_strength": 0.24,
+	},
 	"alder":
 	{
 		"deep_tint": Color(0.56, 0.62, 0.62),
@@ -111,7 +138,8 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if _materials.has(key):
 		return _materials[key]
 	var paint := ShaderMaterial.new()
-	var texture := "%stextures/tree_%s_%s.png" % [DIR, atlas, part]
+	var pictures: String = PICTURES_OF.get(atlas, atlas)
+	var texture := "%stextures/tree_%s_%s.png" % [DIR, pictures, part]
 	paint.shader = LEAVES_SHADER if part == "leaves" else BARK_SHADER
 	paint.set_shader_parameter("%s_tex" % ("leaves" if part == "leaves" else "bark"), load(texture))
 	if part == "cut":
@@ -120,7 +148,7 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if part == "leaves":
 		_set_look(paint, LEAF_LOOK.get(atlas, {}))
 	if part == "bark":
-		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, atlas]
+		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, pictures]
 		paint.set_shader_parameter("bark_normal", load(normal))
 		_set_look(paint, BARK_LOOK.get(atlas, {}))
 	_materials[key] = paint
@@ -133,23 +161,41 @@ static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
 
 
 ## A tree ready to be added to the scene. `spec`: model (name, or a list of variants picked by
-## `variant`), atlas, leaf_tint (colour, optional), scale (optional), visible_to (m), lod_ends
+## `variant`), atlas, leaf_tint (colour, optional) or leaf_tints (a palette,
+## one colour per tree), scale (optional), visible_to (m), lod_ends
 ## (optional, m: a giant keeps its finest level for longer).
 static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
 	tree.transform = at.scaled_local(Vector3.ONE * float(spec.get("scale", 1.0)))
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
 	var model := String(models[variant % models.size()])
-	tree.mesh = mesh(model, String(spec["atlas"]), spec.get("lod_ends", LOD_ENDS))
+	var ends: Array = spec.get("lod_ends", LOD_ENDS)
+	tree.mesh = mesh(model, String(spec["atlas"]), ends)
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
+	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1))
 	return tree
+
+
+## The shadow of a tree comes from its second level of detail: a giant would draw all its leaves
+## again in every cascade of the sun.
+static func _add_shadow(tree: MeshInstance3D, light: Mesh) -> void:
+	if light == null:
+		return
+	var caster := MeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.mesh = light
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = tree.visibility_range_end
+	tree.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	tree.add_child(caster)
 
 
 ## Colour of one tree: the tint of the kind with a small change of its own.
 static func _tint_of(spec: Dictionary, variant: int) -> Color:
-	var tint := Color(spec.get("leaf_tint", "#FFFFFF"))
+	var tints: Array = spec.get("leaf_tints", [spec.get("leaf_tint", "#FFFFFF")])
+	var tint := Color(String(tints[hash(variant * 7 + 3) % tints.size()]))
 	var shift := float(hash(variant) % 100) / 100.0 - 0.5
 	return Color(tint.r * (1.0 + shift * 0.16), tint.g * (1.0 + shift * 0.05), tint.b)

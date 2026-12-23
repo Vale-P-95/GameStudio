@@ -78,6 +78,16 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			parts.append(mesh)
 			if level + 1 < LOD_RANGES.size():
 				mesh.visibility_range_end = LOD_RANGES[level + 1]
+			if level == 0:
+				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			elif level == 1:
+				# Near the eye too the shadow comes from here: the sun draws it up to four times.
+				var shade := mesh.duplicate() as MeshInstance3D
+				shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+				shade.visibility_range_begin = 0.0
+				shade.visibility_range_end = LOD_RANGES[1]
+				mesh.get_parent().add_child(shade)
+				parts.append(shade)
 		body.add_child(model)
 	LodBounds.share(body, parts)
 	for door: Dictionary in entry.get("doors", []):

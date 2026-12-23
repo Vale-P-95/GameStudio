@@ -24,7 +24,7 @@
   "forest_log_giant": {"kit": "forest_log_giant", "shape": "", "size": [9, 3, 6], "collide": "kit", "visible_to": 350, "shadow": true},
   "forest_stump_axe": {"kit": "forest_stump_axe", "shape": "", "size": [1.2, 1.4, 1.2], "collide": "kit", "visible_to": 350, "shadow": true, "far_shadow": false},
   "forest_fire_ring": {"kit": "forest_fire_ring", "shape": "", "size": [5, 1, 5], "collide": "kit", "visible_to": 350, "shadow": true},
-  "giant_cedar": {"tree": {"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"], "atlas": "cedar", "lod_ends": [90, 220], "visible_to": 1100}, "shape": "", "size": [6.8, 40, 6.8], "collide": "trunk", "visible_to": 1100, "shadow": true},
+  "giant_cedar": {"tree": {"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"], "atlas": "cedar", "lod_ends": [60, 170], "visible_to": 1100}, "shape": "", "size": [6.8, 40, 6.8], "collide": "trunk", "visible_to": 1100, "shadow": true},
   "cedar_root": {"tree": {"model": ["tree_cedar_root_a", "tree_cedar_root_b"], "atlas": "cedar", "lod_ends": [22, 60], "visible_to": 130}, "shape": "", "size": [9, 1, 1], "collide": "none", "visible_to": 130, "shadow": true}
  }
 }

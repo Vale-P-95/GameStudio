@@ -11,6 +11,8 @@ const BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_boulders.json"
 ## A stone smaller than this does not stop the player (radius, m).
 const STEP_OVER := 0.5
 const BOULDER_VISIBLE_TO := 160.0
+## Side of the cells the boulders are grouped in (m).
+const BOULDER_CELL := 32.0
 const LAYER_WORLD := 1
 ## Pieces of each place of Cedar Deep.
 const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2}
@@ -69,28 +71,36 @@ func _add_boulders(rock: ShaderMaterial) -> void:
 	body.name = "Boulders_body"
 	body.collision_layer = LAYER_WORLD
 	add_child(body)
-	var groups: Dictionary[int, Array] = {}
+	# The engine picks one level of detail for a whole group: small groups let the far ones go light.
+	var groups: Dictionary[Vector3i, Array] = {}
 	for spot: Array in data["boulders"]:
-		var model := int(spot[0])
-		if not groups.has(model):
-			groups[model] = []
+		var key := Vector3i(
+			floori(float(spot[1]) / BOULDER_CELL),
+			int(spot[0]),
+			floori(float(spot[3]) / BOULDER_CELL)
+		)
+		if not groups.has(key):
+			groups[key] = []
 		var turn := Basis(Vector3.UP, deg_to_rad(float(spot[4])))
 		var at := Vector3(spot[1], spot[2], spot[3])
-		groups[model].append(Transform3D(turn.scaled(Vector3.ONE * float(spot[5])), at))
-	for model in groups:
-		var mesh := _mesh_in(_dir + "boulder_%d.glb" % model)
+		groups[key].append(Transform3D(turn.scaled(Vector3.ONE * float(spot[5])), at))
+	var meshes: Dictionary[int, Mesh] = {}
+	var hulls: Dictionary[int, PackedVector3Array] = {}
+	for key in groups:
+		if not meshes.has(key.y):
+			meshes[key.y] = _mesh_in(_dir + "boulder_%d.glb" % key.y)
+			hulls[key.y] = meshes[key.y].create_convex_shape().points
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = mesh
-		many.instance_count = groups[model].size()
-		var hull := mesh.create_convex_shape().points
+		many.mesh = meshes[key.y]
+		many.instance_count = groups[key].size()
 		for i in many.instance_count:
-			var at: Transform3D = groups[model][i]
+			var at: Transform3D = groups[key][i]
 			many.set_instance_transform(i, at)
 			if at.basis.y.length() > STEP_OVER:
-				_add_hull(body, hull, at)
+				_add_hull(body, hulls[key.y], at)
 		var part := MultiMeshInstance3D.new()
-		part.name = "Boulders_%d" % model
+		part.name = "Boulders_%d_%d_%d" % [key.y, key.x, key.z]
 		part.multimesh = many
 		part.material_override = rock
 		part.visibility_range_end = BOULDER_VISIBLE_TO

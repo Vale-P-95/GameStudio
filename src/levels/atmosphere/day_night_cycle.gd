@@ -33,6 +33,8 @@ const SUNSET := 19.0
 @export var god_rays := false
 ## Height of the noon sun (degrees).
 @export var noon_elevation := 62.0
+## Turns the whole path of the sun around the land (degrees): where it rises and sets.
+@export var sun_turn := 0.0
 
 var time_of_day := 8.0
 var holding := false
@@ -109,7 +111,8 @@ func apply() -> void:
 	var night := night_amount(time_of_day)
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
-	sun.basis = Basis.looking_at(-(light["to_light"] as Vector3), Vector3.UP)
+	var to_light := (light["to_light"] as Vector3).rotated(Vector3.UP, deg_to_rad(sun_turn))
+	sun.basis = Basis.looking_at(-to_light, Vector3.UP)
 	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -224,6 +227,8 @@ func _load() -> bool:
 	_hours = cycle.get("preset_hours", {})
 	# A pale land (Hollow Plains) asks for less opening up than a forest.
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
+	noon_elevation = float(cycle.get("noon_elevation", noon_elevation))
+	sun_turn = float(cycle.get("sun_turn", sun_turn))
 	exposure_low_sun = float(exposure[0])
 	exposure_high_sun = float(exposure[1])
 	exposure_night = float(exposure[2]) if exposure.size() > 2 else exposure_low_sun
@@ -252,10 +257,7 @@ func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_blend_splits = false
 	# A short first cascade: crisp shadows of leaves and feet around Wren.
-	sun.directional_shadow_split_1 = 0.06
-	sun.directional_shadow_split_2 = 0.18
-	sun.directional_shadow_split_3 = 0.45
-	sun.directional_shadow_max_distance = 190.0
+	sun.directional_shadow_max_distance = _world.get("shadow_distance")
 	sun.directional_shadow_fade_start = 0.85
 	sun.directional_shadow_split_1 = 0.07
 	sun.directional_shadow_split_2 = 0.18

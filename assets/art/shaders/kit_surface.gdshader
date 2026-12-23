@@ -14,6 +14,8 @@ uniform vec3 glow_colour : source_color = vec3(1.0);
 uniform float glow_energy = 0.0;
 // multiplied on the albedo: the same rock reads mossy in a forest and dusty on a plain
 uniform vec3 tint : source_color = vec3(1.0);
+// Colour of the bare stone of the land: only the stone strips of the atlas take it.
+uniform vec3 stone_tint = vec3(1.0);
 uniform sampler2D wood_grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D wood_relief : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D straw_grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -29,6 +31,9 @@ uniform float fade_to = 14.0;
 void fragment() {
 	vec3 orm = texture(orm_atlas, UV).rgb;
 	vec3 base = texture(albedo_atlas, UV).rgb * COLOR.rgb * tint;
+	if (UV.y >= 0.25 && UV.y < 0.5) {
+		base *= stone_tint;
+	}
 	vec2 relief = texture(normal_atlas, UV).rg;
 	float rough = orm.g;
 

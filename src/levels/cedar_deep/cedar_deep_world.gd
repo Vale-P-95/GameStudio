@@ -32,7 +32,7 @@ const EARTH_TINT := Color(0.56, 0.70, 0.82)
 const RIDGE_CEDAR := {
 	"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"],
 	"atlas": "cedar",
-	"lod_ends": [90.0, 220.0],
+	"lod_ends": [60.0, 170.0],
 	"visible_to": 1100.0,
 }
 const GREAT_CEDAR := {
@@ -46,6 +46,7 @@ const AXE_RANGE := 140.0
 ## Fallen trunk that stands for the covers of the Watch Ridge, its length (m).
 const MODEL_COVER := "forest_log_giant/forest_log_giant"
 const COVER_LENGTH := 9.0
+const PEOPLE_PATH := "res://src/levels/cedar_deep/data/cedar_deep_people.json"
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
@@ -63,6 +64,9 @@ const RIVER_LOOK := {
 const OBJECTS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_objects.json"
 ## Rope bridge of the kit and the span it is built for (m).
 const ROPE_BRIDGE := "forest_rope_bridge_18"
+## The levels change by the distance from the middle of the span (m).
+const ROPE_BRIDGE_STEPS: Array[float] = [26.0, 60.0]
+const ROPE_BRIDGE_REACH := 420.0
 const ROPE_BRIDGE_SPAN := 18.0
 const FIRE_HEIGHT := 1.2
 const FIRE_LIGHT_RANGE := 22.0
@@ -110,6 +114,10 @@ func _init() -> void:
 	spawn_poi = "C01"
 	# Gorge on the GTX 1660 Super: 1.6 ms less, and no visible change under the crowns.
 	shadow_map_size = 2048
+	# 0.8 ms less in the gorge on a GTX 1660 Super, with the same look.
+	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	# The trunks and the mist close the view long before.
+	shadow_distance = 140.0
 	start_preset = "cedar_morning"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""
@@ -179,6 +187,7 @@ func _build_level_content() -> void:
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
+	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	_build_watch_ridge()
 	_build_great_cedars()
@@ -359,10 +368,10 @@ func _add_rope_bridge(root: Node3D, label: String, a: Vector3, b: Vector3) -> vo
 	bridge.collision_layer = LAYER_WORLD
 	bridge.transform = Transform3D(frame, (a + b) * 0.5)
 	var stretch := Vector3(span / ROPE_BRIDGE_SPAN, 1.0, 1.0)
-	var model := MeshInstance3D.new()
-	model.mesh = KitLibrary.mesh(ROPE_BRIDGE, 0)
+	var model := Node3D.new()
 	model.scale = stretch
 	bridge.add_child(model)
+	KitBuilding.add_levels(model, ROPE_BRIDGE, ROPE_BRIDGE, ROPE_BRIDGE_REACH, ROPE_BRIDGE_STEPS)
 	for pair: Array in KitLibrary.shapes(ROPE_BRIDGE):
 		var source := pair[0] as ConcavePolygonShape3D
 		if source == null:

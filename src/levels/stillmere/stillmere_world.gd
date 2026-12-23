@@ -103,6 +103,10 @@ const BOARDWALK_LIFT := 0.35
 ## Side of the shadow map of the sun at high quality. A land where the sun draws a whole forest
 ## can halve it: under the crowns the shadows are soft anyway.
 @export var shadow_map_size: int = 4096
+## Softness of the shadow edges: a finer one costs more where shadows fill the view.
+@export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
+@export var shadow_distance: float = 190.0
 ## Light preset file of this land.
 @export var lighting_path: String = StillmereLighting.DEFAULT_PATH
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
@@ -120,6 +124,8 @@ var environment: Environment
 var current_preset: String = ""
 var dressing: LandDressing
 var ground := LandGround.new()
+## Tint of the bare stone of the buildings (see KitSurface.set_stone_tint).
+var stone_tint := Vector3.ONE
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -142,6 +148,7 @@ func _ready() -> void:
 	arena_state.name = "ArenaState"
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
+	KitSurface.set_stone_tint(stone_tint)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
@@ -208,11 +215,7 @@ func _build_level_content() -> void:
 func apply_quality(high: bool) -> void:
 	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size if high else 2048, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
-		(
-			RenderingServer.SHADOW_QUALITY_SOFT_HIGH
-			if high
-			else RenderingServer.SHADOW_QUALITY_SOFT_LOW
-		)
+		shadow_filter if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	)
 	sun.shadow_blur = 1.6 if high else 1.0
 	var viewport := get_viewport()
@@ -438,11 +441,17 @@ func _build_paths() -> void:
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
 			Boardwalk.build(path, points, float(style[1]))
-		elif info["kind"] != "punt" and not ground.paints(info["kind"]):
+		elif info["kind"] != "punt" and _needs_ribbon(info["kind"]):
 			_add_ribbon(path, points, float(style[1]), style[0])
 	if ground.is_painted():
 		_paint_ground()
 		ground.finish_paint()
+
+
+## Steps, bridges and stepping stones are built objects: a kind of path without a colour of its
+## own has no ribbon, or a flat white band would show through them.
+func _needs_ribbon(kind: String) -> bool:
+	return PATH_STYLE.has(kind) and not ground.paints(kind)
 
 
 func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
