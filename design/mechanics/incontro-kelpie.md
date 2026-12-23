@@ -48,3 +48,10 @@ Suoni: `sfx_kelpie_breath_01` e `_neigh_01`; per zoccoli e tuffo per ora `sfx_ka
 - **Non ha salute**: non si abbatte, si ferma solo con la briglia. I colpi mentre si scrolla lo tengono giù un poco di più.
 - **Le vie "ascoltare"** (madri, barcaioli, storia dei bambini) non hanno ancora chi le racconta.
 - **Suoni** di zoccoli, acqua e pelle che trattiene: da generare quando ci sarà il credito.
+
+## Stato al 23/12 (in pausa)
+
+- Fatto: incontro, test, materiale comune `CreaturePaint`, PR 532 aperta. Mai visto a schermo nel livello vero.
+- Prossimo passo: rendering software nel cloud (lavapipe, `xvfb-run`) con `tools/godot/kelpie_shots.tscn` e le impostazioni grafiche del gioco; correggere, video breve; poi unire la PR.
+- Copia di prova: i file di `main` che servono e non erano in cache sono in `/mnt/project-files/lfs-cache/lfs-24.tar` e `lfs-25.tar`. In una copia a parte del progetto si escludono documenti, concept e le altre creature; l'import dura circa 25 minuti su 4 core.
+- Sul PC restano solo le misure di tempo per fotogramma.
