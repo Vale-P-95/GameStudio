@@ -482,6 +482,63 @@ def stilt_village(add):
         add(piece, float(x), 0.0, float(z), float(i * 47 % 180), solid=False)
 
 
+# ------------------------------------------------------------ suolo mosso
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src",
+                        "levels", "stillmere", "data")
+
+
+def placed_spots():
+    """(x, z, raggio) di tutto cio che ha gia un posto: li il suolo resta com'era."""
+    spots = [(p["x"], p["z"], p["r"] + 3) for p in POIS]
+    spots += [(p["x"], p["z"], 9 if p["piece"].startswith("marsh_house") else 4)
+              for p in level_pieces()]
+    for name in ("stillmere_gathering.json", "stillmere_collectibles.json"):
+        with open(os.path.join(DATA_DIR, name), encoding="utf-8") as f:
+            stack = [json.load(f)]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if "x" in node and "z" in node:
+                    spots.append((node["x"], node["z"], 3))
+                stack += node.values()
+            elif isinstance(node, list):
+                stack += node
+    return spots
+
+
+def floor_relief(X, Z, h):
+    """Dossi, gobbe e spallette lungo i sentieri (bibbia visiva: la palude non e un tavolo).
+    Solo sulla terra asciutta, mai sotto percorsi, case, luoghi, arene e punti di raccolta."""
+    def calm(d, near, far):
+        return smoothstep(near, far, d).astype(np.float32)
+
+    mask = np.ones(h.shape, dtype=np.float32)
+    road = np.full(h.shape, 1e9, dtype=np.float32)
+    for p in PATHS.values():
+        road = np.minimum(road, dist_to_polyline(X, Z, p["pts"]))
+    mask *= calm(dist_to_polyline(X, Z, STREAM), 9, 17)
+    mask *= calm(dist_to_polyline(X, Z, FORD_ROUTE), 3, 10)
+    for x, z, r in placed_spots():
+        i0, i1 = max(int(z - r - 9) + HALF, 0), min(int(z + r + 10) + HALF, N)
+        j0, j1 = max(int(x - r - 9) + HALF, 0), min(int(x + r + 10) + HALF, N)
+        d = np.hypot(X[i0:i1, j0:j1] - x, Z[i0:i1, j0:j1] - z)
+        mask[i0:i1, j0:j1] *= calm(d, r, r + 8)
+    # villaggio, arene e banco del santuario
+    for cx, cz, rx, rz in [(-235, 80, 58, 52), (-425, -178, HODAG["rx"] + 6, HODAG["rz"] + 6),
+                           (20, 350, 34, 34), (SHRINE[0], 150, 34, 52)]:
+        mask *= calm(np.hypot((X - cx) / rx, (Z - cz) / rz), 1.0, 1.3)
+    dry = smoothstep(0.25, 0.75, h).astype(np.float32)
+
+    swell = smoothstep(0.0, 0.55, fbm(SEED + 31, 46, 2))    # dossi larghi
+    humps = fbm(SEED + 37, 17, 2)                            # gobbe e buche
+    hilly = 1.0 + 0.5 * smoothstep(1.5, 5.0, h)
+    lift = (1.9 * swell + 0.6 * np.clip(humps, -0.45, 1.0)) * hilly * calm(road, 3.5, 13)
+    # spallette: il sentiero sta un poco incassato, a tratti
+    bank = np.exp(-(((road - 4.6) / 1.5) ** 2)) * smoothstep(-0.15, 0.35, fbm(SEED + 41, 34, 2))
+    lift = (lift + 0.55 * bank * calm(road, 2.2, 3.4)) * mask * dry
+    return np.where(h > 0.25, np.maximum(h + lift, 0.2), h).astype(np.float32)
+
+
 # ------------------------------------------------------------ geometria base
 def smoothstep(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
@@ -613,6 +670,7 @@ def build_height():
         h = h * (1 - wd) + np.maximum(h, -0.12) * wd
     h = add_levels(X, Z, h)
     h = shrine_levels(X, Z, h)
+    h = floor_relief(X, Z, h)
     # cresta di bordo che chiude il mondo
     edge = np.maximum(np.abs(X), np.abs(Z))
     rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)
