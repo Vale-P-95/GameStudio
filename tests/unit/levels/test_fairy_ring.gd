@@ -48,3 +48,20 @@ func test_the_rushes_stay_low_and_close_to_the_circle() -> void:
 func test_no_cattail_stands_in_the_ring() -> void:
 	for i in FairyRing.CLUMPS.size():
 		assert_float(FairyRing.clump_place(i).length()).is_greater(FairyRing.RADIUS + 0.4)
+
+
+func test_their_wings_are_heard_when_they_rise_and_not_before() -> void:
+	var ring: FairyRing = auto_free(
+		FairyRing.create(func(_x: float, _z: float) -> float: return 0.0)
+	)
+	add_child(ring)
+	ring.set_process(false)
+	ring.advance(0.1, null, 12.0)
+	for wings in ring._wings:
+		assert_bool(wings.playing).is_false()
+	for i in 2:
+		ring.advance(0.1, null, 19.0)
+	assert_bool(ring._wings[0].playing).is_true()
+	assert_bool(ring._wings[1].playing).is_false()
+	ring.advance(FairyRing.RISE_GAP, null, 19.0)
+	assert_bool(ring._wings[1].playing).is_true()

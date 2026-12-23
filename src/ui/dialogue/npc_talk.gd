@@ -22,6 +22,9 @@ const FACING := Vector2(4.0, 0.0)
 @export var poi := "S04a"
 @export var cue := "s1_landing"
 @export var radius := 6.0
+## The people of this place, written like PEOPLE, and the script they speak.
+@export var cast: Array = PEOPLE
+@export_file("*.dialogue") var script_path := SCRIPT_PATH
 
 var station: Station
 ## The figures in the level, by the name they have in the script.
@@ -49,7 +52,7 @@ func _ready() -> void:
 
 
 func _stand_people(world: StillmereWorld) -> void:
-	for person: Array in PEOPLE:
+	for person: Array in cast:
 		var offset: Vector2 = person[2]
 		var spot := station.position + Vector3(offset.x, 0.0, offset.y)
 		spot.y = world.height_at(spot.x, spot.z)
@@ -91,16 +94,18 @@ func talk(resource: DialogueResource = null, start := "") -> void:
 	if is_instance_valid(balloon):
 		return
 	if resource == null:
-		resource = load(SCRIPT_PATH)
+		resource = load(script_path)
 	if resource == null:
-		push_error("NpcTalk: dialogue not loaded from %s" % SCRIPT_PATH)
+		push_error("NpcTalk: dialogue not loaded from %s" % script_path)
 		return
 	_was_paused = get_tree().paused
 	get_tree().paused = true
 	if station != null:
 		station.hide()
 	_playing = start if start != "" else cue
-	balloon = DialogueBalloon.open(self, resource, _playing, [{"Slice": GameSession.story}])
+	# The scripts of the first act call it Slice, those of the others Story.
+	var states := [{"Slice": GameSession.story, "Story": GameSession.story}]
+	balloon = DialogueBalloon.open(self, resource, _playing, states)
 	balloon.line_shown.connect(_on_line)
 	balloon.process_mode = Node.PROCESS_MODE_ALWAYS
 	balloon.finished.connect(_on_finished)

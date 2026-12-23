@@ -329,15 +329,21 @@ def isole(o):
 
 
 pesi_acc = {}
+pelle_acc = []                                                       # pezzi che seguono la pelle sotto di loro
 acc = next((o for o in altri if "_Accessori" in o.name), None)
 if acc is not None:
     q = punti(acc)
     isola, n = isole(acc)
+    pezzo = np.zeros(n, int)
+    if "pezzo" in acc.data.attributes:
+        acc.data.attributes["pezzo"].data.foreach_get("value", pezzo)
     alzate = np.zeros(n)                                             # "alza": metri in più, per lasciare spazio al cappello che si china
     for v in conf.get("accessori", {}).get(acc.name.split("_Accessori")[0], []):
         for lato, s in (("L", 1), ("R", -1)) if v.get("specchio") else ((None, 1),):
             k = np.array([s, 1, 1])
             nome = v.get("osso", "") + (f".{lato}" if lato else "")
+            if lato and "padre" in v:
+                v = {**v, "padre": v["padre"].replace("$", lato)}
             if v.get("alza") and not v.get("allunga"):
                 v = {**v, "da": [*v["da"][:2], v["da"][2] + v["alza"]], "a": [*v["a"][:2], v["a"][2] + v["alza"]]}
             catena = v.get("punti")
@@ -355,12 +361,17 @@ if acc is not None:
             for h in np.unique(isola):                               # un'isola appartiene alla voce se il suo centro sta nella zona
                 m = isola == h
                 c = (q[m].min(0) + q[m].max(0)) / 2 * k
-                z = v["zona"]
+                if v.get("pezzo", pezzo[m][0]) != pezzo[m][0]:
+                    continue
+                z = v.get("zona", [0 if lato else -9, 9, -9, 9, -9, 9])
                 if not (z[0] <= c[0] <= z[1] and z[2] <= c[1] <= z[3] and z[4] <= c[2] <= z[5]) or h in pesi_acc.setdefault("prese", set()):
                     continue
                 pesi_acc["prese"].add(h)
                 if v.get("alza"):
                     alzate[m] = v["alza"] * (liscio(q[m][:, 2], *v["allunga"]) if "allunga" in v else 1)
+                if "pelle" in v:                                     # {"modo": vertice|radice, "ossa": [...], "molla": 0-1}
+                    pelle_acc.append((np.where(m)[0], v["pelle"], nomi if catena else [], np.array(catena, float) * k if catena else None))
+                    continue
                 if len(nomi) == 1 and not v.get("penzola"):
                     pesi_acc.setdefault(nomi[0], np.zeros(n))[m] = 1
                 else:
@@ -381,6 +392,7 @@ if acc is not None:
                     for i, g in enumerate(nomi):
                         w = np.interp(t, [i - 0.5, i + 0.5, i + 1.5], [1.0 if i == 0 else 0, 1, 1.0 if i == len(nomi) - 1 else 0])
                         pesi_acc.setdefault(g, np.zeros(n))[m] = w * entra
+    pesi_acc = {k_: w_ for k_, w_ in pesi_acc.items() if k_ == "prese" or w_.any()}
     prese = pesi_acc.pop("prese", set())
     if alzate.any():
         co = np.empty(n * 3)
@@ -684,8 +696,35 @@ scrivi(corpo, W, nomi)
 aggancia(corpo)
 for o in altri:
     if o is acc:
-        k = list(pesi_acc)
-        w = np.stack([pesi_acc[x] for x in k], 1)
+        w = np.zeros((len(acc.data.vertices), len(nomi)))
+        for x, y in pesi_acc.items():
+            w[:, ix[x]] = y
+        k = nomi
+        if pelle_acc:
+            q = punti(acc)
+            for ii, come, cat, pp in pelle_acc:
+                buone = np.array([any(x_ == y_ or x_.startswith(y_ + "_") or x_.startswith(y_ + ".") for y_ in come["ossa"]) for x_ in nomi]) if "ossa" in come else np.ones(len(nomi), bool)
+                WB = somma(np.where(buone, W, 0))
+                ok = np.where((W * buone).sum(1) > 0.25)[0]
+                alb = cKDTree(V[ok])
+                if come["modo"] == "radice":
+                    r_ = ii[np.argmin(alb.query(q[ii])[0])]
+                    w[ii] = WB[ok[alb.query(q[r_], 6)[1]]].mean(0)
+                else:
+                    w[ii] = WB[ok[alb.query(q[ii], 6)[1]]].mean(1)
+                if cat:                                              # la punta della ciocca dondola con la catena, la radice resta sulla pelle
+                    best, t = np.full(len(ii), 1e9), np.zeros(len(ii))
+                    for i in range(len(pp) - 1):
+                        d = pp[i + 1] - pp[i]
+                        u = (((q[ii] - pp[i]) @ d) / (d @ d)).clip(0, 1)
+                        e_ = np.linalg.norm(q[ii] - (pp[i] + u[:, None] * d), axis=1)
+                        j = e_ < best
+                        best[j], t[j] = e_[j], (i + u)[j]
+                    zz = q[ii][:, 2]
+                    giu = come["molla"] * liscio((zz.max() - zz) / 0.42, 0.15, 1.0)
+                    w[ii] *= (1 - giu)[:, None]
+                    for i, g in enumerate(cat):
+                        w[ii, ix[g]] += giu * np.interp(t, [i - 0.5, i + 0.5, i + 1.5], [1.0 if i == 0 else 0, 1, 1.0 if i == len(cat) - 1 else 0])
         np.put_along_axis(w, np.argsort(-w, 1)[:, 4:], 0, 1)
         scrivi(o, somma(w), k)
     elif "_Bocca" in o.name:
