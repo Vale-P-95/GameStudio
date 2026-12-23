@@ -4,19 +4,19 @@
  "seed": 1,
  "lods": [
   {
-   "bark_tris": 684,
-   "cut_tris": 1188,
-   "bytes": 66864
+   "bark_tris": 738,
+   "cut_tris": 1206,
+   "bytes": 70336
   },
   {
-   "bark_tris": 180,
-   "cut_tris": 596,
-   "bytes": 32796
+   "bark_tris": 210,
+   "cut_tris": 606,
+   "bytes": 34796
   },
   {
-   "bark_tris": 76,
-   "cut_tris": 12,
-   "bytes": 6724
+   "bark_tris": 94,
+   "cut_tris": 18,
+   "bytes": 7996
   }
  ],
  "size_m": [

@@ -339,6 +339,23 @@
   "solid": true,
   "triangles": 768
  },
+ "basket_862": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.177,
+   -0.0
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.469,
+   0.36,
+   0.474
+  ],
+  "solid": true,
+  "triangles": 768
+ },
  "basket_898": {
   "action": "move",
   "center": [
@@ -1611,6 +1628,23 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_5b4": {
+  "action": "move",
+  "center": [
+   0.016,
+   0.106,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.205,
+   0.214,
+   0.144
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
  "jug_66f": {
   "action": "move",
   "center": [
@@ -1662,6 +1696,23 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_8ad": {
+  "action": "move",
+  "center": [
+   0.016,
+   0.106,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.205,
+   0.214,
+   0.144
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
  "jug_92d": {
   "action": "move",
   "center": [
@@ -1675,6 +1726,23 @@
    0.244,
    0.255,
    0.173
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
+ "jug_ae5": {
+  "action": "move",
+  "center": [
+   0.016,
+   0.106,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.205,
+   0.214,
+   0.144
   ],
   "solid": false,
   "triangles": 3380
@@ -1866,6 +1934,23 @@
   "solid": false,
   "triangles": 360
  },
+ "mallet_0": {
+  "action": "move",
+  "center": [
+   -0.007,
+   0.036,
+   0.012
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.315,
+   0.076,
+   0.134
+  ],
+  "solid": false,
+  "triangles": 76
+ },
  "mortar_0": {
   "action": "move",
   "center": [
@@ -1882,23 +1967,6 @@
   ],
   "solid": false,
   "triangles": 716
- },
- "plate_bones_0bb": {
-  "action": "move",
-  "center": [
-   0.0,
-   0.013,
-   -0.0
-  ],
-  "kind": "plate",
-  "shape": "cylinder",
-  "size": [
-   0.22,
-   0.027,
-   0.22
-  ],
-  "solid": false,
-  "triangles": 1280
  },
  "plate_bones_208": {
   "action": "move",
@@ -2019,6 +2087,23 @@
   "solid": false,
   "triangles": 1263
  },
+ "plate_cheese_620": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.03,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.06,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 1263
+ },
  "plate_cheese_c3f": {
   "action": "move",
   "center": [
@@ -2035,6 +2120,23 @@
   ],
   "solid": false,
   "triangles": 1263
+ },
+ "plate_empty_0bb": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.013,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.025,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 864
  },
  "plate_empty_1f5": {
   "action": "move",
@@ -2054,6 +2156,23 @@
   "triangles": 864
  },
  "plate_empty_620": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.013,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.025,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 864
+ },
+ "plate_empty_c3f": {
   "action": "move",
   "center": [
    0.0,
@@ -3032,7 +3151,41 @@
   "solid": false,
   "triangles": 540
  },
+ "tankard_mug_087": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
  "tankard_mug_23c": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_mug_313": {
   "action": "move",
   "center": [
    0.023,
@@ -3168,6 +3321,57 @@
   "solid": false,
   "triangles": 2008
  },
+ "tankard_mug_7d4": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_mug_85e": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_mug_95b": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
  "tankard_mug_9b2": {
   "action": "move",
   "center": [
@@ -3203,6 +3407,23 @@
   "triangles": 2008
  },
  "tankard_mug_a82": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_mug_ab7": {
   "action": "move",
   "center": [
    0.023,

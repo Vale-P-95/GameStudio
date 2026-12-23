@@ -59,7 +59,7 @@ const WET_TINT := Color(0.74, 0.80, 0.95)
 const WETNESS := 0.85
 ## The market is dry and in full sun: its pale slabs lean to grey, or they burn out.
 const MARKET_PIECES: Array[String] = ["hold_paving_a", "hold_paving_b"]
-const MARKET_TINT := Color(0.80, 0.79, 0.84)
+const MARKET_TINT := Color(0.74, 0.72, 0.76)
 ## Glow of the glass of the street lamps.
 const LAMP_GLASS := 6.0
 const DRESSED := "scrivenhold_stone"
@@ -89,6 +89,7 @@ func _init() -> void:
 	landing_path = ""
 	spawn_poi = "K01"
 	start_preset = "hold_dusk"
+	kit_grime = 0.85
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_GRAVEL

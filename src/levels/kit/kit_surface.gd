@@ -5,11 +5,17 @@ extends RefCounted
 const SHADER := "res://assets/art/shaders/kit_surface.gdshader"
 const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
+## Atlas of the buildings of one land, same layout as the village one (tools land_atlas.py).
+const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s.png"
 
-static var _cache: Dictionary[Material, ShaderMaterial] = {}
+static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
+## Weather painted on every piece of the place: x rain-worn masonry, y rime and snow.
+static var _weather := Vector2.ZERO
 ## Copies with an outline of their own: they follow the stone of the land too.
 static var _copies: Array[ShaderMaterial] = []
+## Atlas every kit piece wears while a place is loaded, whatever land it comes from.
+static var _place := ""
 
 
 ## Tints the bare stone of every kit piece, the ones already made included. Each land sets its own
@@ -18,6 +24,39 @@ static func set_stone_tint(tint: Vector3) -> void:
 	_stone_tint = tint
 	for made: ShaderMaterial in _cache.values() + _copies:
 		made.set_shader_parameter("stone_tint", tint)
+
+
+## Dresses every kit piece, the ones already made included, with the atlas of `place` (a key of
+## LAND_ATLAS such as "narrows"; "" gives each piece its own back). One atlas for all the pieces
+## of a place keeps the video memory where it was.
+static func set_place_atlas(place: String) -> void:
+	if place == _place:
+		return
+	_place = place
+	for made: ShaderMaterial in _cache.values() + _copies:
+		_dress(made)
+
+
+static func _dress(made: ShaderMaterial) -> void:
+	var key: Array = made.get_meta("kit_key")
+	var source := key[0] as BaseMaterial3D
+	var land := _place if _place != "" else String(key[1])
+	var albedo: Texture2D = source.albedo_texture
+	var relief: Texture2D = source.normal_texture
+	if land != "":
+		albedo = load(LAND_ATLAS % [land, land, land, "albedo"])
+		relief = load(LAND_ATLAS % [land, land, land, "relief"])
+	made.set_shader_parameter("albedo_atlas", albedo)
+	made.set_shader_parameter("normal_atlas", relief)
+
+
+## Paints the weather of a place over every kit piece, the ones already made included: `grime`
+## streaks and stains the masonry, `frost` lays snow and rime (both 0..1, no texture added).
+static func set_weather(grime: float, frost: float) -> void:
+	_weather = Vector2(grime, frost)
+	for made: ShaderMaterial in _cache.values() + _copies:
+		made.set_shader_parameter("grime", grime)
+		made.set_shader_parameter("frost", frost)
 
 
 ## A copy of a kit `material` drawn again by `next`, such as the sepia outline.
@@ -29,16 +68,20 @@ static func inked(material: Material, next: Material) -> Material:
 	return copy
 
 
-## The grain shader with the textures of `source`; one shared material per source.
-static func from(source: BaseMaterial3D) -> ShaderMaterial:
-	if _cache.has(source):
-		return _cache[source]
+## The grain shader with the textures of `source`; one shared material per source. `land` picks
+## the atlas of that land ("" keeps the one of the model).
+static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
+	var key := [source, land]
+	if _cache.has(key):
+		return _cache[key]
 	var made := ShaderMaterial.new()
 	made.resource_name = source.resource_name
 	made.shader = load(SHADER)
 	made.set_shader_parameter("stone_tint", _stone_tint)
-	made.set_shader_parameter("albedo_atlas", source.albedo_texture)
-	made.set_shader_parameter("normal_atlas", source.normal_texture)
+	made.set_shader_parameter("grime", _weather.x)
+	made.set_shader_parameter("frost", _weather.y)
+	made.set_meta("kit_key", key)
+	_dress(made)
 	if source.roughness_texture != null:
 		made.set_shader_parameter("orm_atlas", source.roughness_texture)
 	if source.emission_enabled:
@@ -54,8 +97,16 @@ static func from(source: BaseMaterial3D) -> ShaderMaterial:
 		)
 	made.set_shader_parameter("mineral_grain", load(MINERAL % "albedo"))
 	made.set_shader_parameter("mineral_relief", load(MINERAL % "normal"))
-	_cache[source] = made
+	_cache[key] = made
 	return made
+
+
+## A copy of a kit `material` whose timber is wet through (`amount` 0..1), outline included.
+static func soaked(material: ShaderMaterial, amount: float) -> ShaderMaterial:
+	var copy := material.duplicate() as ShaderMaterial
+	copy.set_shader_parameter("soaked", amount)
+	_copies.append(copy)
+	return copy
 
 
 ## A copy of a kit `material` with its albedo multiplied by `tint`, outline included.
@@ -63,4 +114,5 @@ static func tinted(material: ShaderMaterial, tint: Color) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial
 	var before: Variant = copy.get_shader_parameter("tint")
 	copy.set_shader_parameter("tint", tint if before == null else tint * (before as Color))
+	_copies.append(copy)
 	return copy

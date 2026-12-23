@@ -7,42 +7,42 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 
 | Stanza | Cosa è | Larghezza x profondità x altezza (m) | Triangoli | Oggetti sciolti | Uscite |
 |---|---|---|---|---|---|
-| `bakery` | Forno | 6,0 x 6,0 x 4,5 | 123.752 | 16 | fuori, `bakery_loft`, `bakery_cellar` |
-| `bakery_loft` | Forno, camera sotto il tetto | 5,8 x 5,8 x 4,0 | 77.479 | 19 | `bakery` |
-| `bakery_cellar` | Forno, mulino e farina | 6,0 x 6,0 x 3,5 | 85.650 | 34 | `bakery` |
-| `smithy` | Fucina | 6,8 x 5,0 x 4,3 | 160.613 | 30 | fuori |
-| `dyer` | Tintoria, due livelli | 5,2 x 5,2 x 5,9 | 150.414 | 22 | fuori, `dyer_attic` |
-| `dyer_attic` | Tintoria, soffitta dei teli | 5,6 x 5,6 x 4,1 | 119.382 | 23 | `dyer` |
-| `potter` | Vasaio | 6,6 x 4,8 x 2,7 | 137.363 | 21 | fuori, `potter_cellar` |
-| `potter_cellar` | Vasaio, cava d'argilla | 6,6 x 5,0 x 2,9 | 116.748 | 29 | `potter`, fuori |
-| `herbalist` | Erborista | 6,2 x 6,2 x 5,1 | 138.492 | 36 | fuori, `herbalist_cellar` |
-| `herbalist_cellar` | Erborista, grotta della sorgente | 6,3 x 6,3 x 3,4 | 167.886 | 14 | `herbalist` |
-| `cartwright` | Carradore | 8,0 x 5,4 x 4,6 | 105.406 | 23 | fuori |
-| `inn_common` | Locanda, sala comune | 8,2 x 6,4 x 3,0 | 206.084 | 94 | fuori, `inn_cellar`, `inn_landing` |
-| `inn_landing` | Locanda, pianerottolo | 8,4 x 3,5 x 2,7 | 109.328 | 22 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
-| `inn_guest` | Locanda, camera | 6,2 x 5,2 x 4,4 | 80.765 | 34 | `inn_landing` |
-| `inn_attic` | Locanda, camerata | 8,4 x 5,9 x 3,8 | 123.299 | 31 | `inn_landing` |
-| `inn_cellar` | Locanda, cantina | 8,4 x 6,0 x 3,5 | 146.306 | 42 | `inn_common`, fuori |
+| `bakery` | Forno | 7,5 x 7,5 x 5,0 | 124.294 | 16 | fuori, `bakery_loft`, `bakery_cellar` |
+| `bakery_loft` | Forno, camera sotto il tetto | 7,2 x 7,2 x 4,5 | 81.599 | 19 | `bakery` |
+| `bakery_cellar` | Forno, mulino e farina | 7,5 x 7,5 x 3,9 | 87.032 | 34 | `bakery` |
+| `smithy` | Fucina | 8,5 x 6,2 x 4,8 | 165.011 | 30 | fuori |
+| `dyer` | Tintoria, due livelli | 6,5 x 6,5 x 6,6 | 160.510 | 22 | fuori, `dyer_attic` |
+| `dyer_attic` | Tintoria, soffitta dei teli | 7,0 x 7,0 x 4,6 | 125.056 | 23 | `dyer` |
+| `potter` | Vasaio | 8,6 x 6,2 x 3,1 | 139.029 | 21 | fuori, `potter_cellar` |
+| `potter_cellar` | Vasaio, cava d'argilla | 8,6 x 6,5 x 3,2 | 119.720 | 29 | `potter`, fuori |
+| `herbalist` | Erborista | 7,8 x 7,8 x 5,7 | 141.558 | 36 | fuori, `herbalist_cellar` |
+| `herbalist_cellar` | Erborista, grotta della sorgente | 7,9 x 7,9 x 3,7 | 167.200 | 14 | `herbalist` |
+| `cartwright` | Carradore | 10,0 x 6,8 x 5,2 | 112.030 | 23 | fuori |
+| `inn_common` | Locanda, sala comune | 9,8 x 7,7 x 3,3 | 250.750 | 94 | fuori, `inn_cellar`, `inn_landing` |
+| `inn_landing` | Locanda, pianerottolo | 10,1 x 4,2 x 3,0 | 113.094 | 22 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
+| `inn_guest` | Locanda, camera | 7,4 x 6,2 x 4,8 | 87.553 | 34 | `inn_landing` |
+| `inn_attic` | Locanda, camerata | 10,1 x 7,1 x 4,2 | 123.911 | 31 | `inn_landing` |
+| `inn_cellar` | Locanda, cantina | 10,1 x 7,2 x 3,9 | 148.154 | 42 | `inn_common`, fuori |
 | `tithe_barn` | Granaio delle decime | 12,0 x 6,0 x 7,0 | 232.012 | 21 | fuori |
-| `barn_cellar` | Granaio, cantina | 7,0 x 4,5 x 3,4 | 186.880 | 23 | fuori |
-| `cooperage` | Bottaio | 8,0 x 6,6 x 4,4 | 111.461 | 25 | fuori |
-| `gate_room` | Stanza sopra il portale | 6,5 x 4,1 x 3,8 | 140.954 | 38 | fuori |
-| `bell_base` | Campanile, base e corde | 4,9 x 4,9 x 3,9 | 67.431 | 13 | fuori |
-| `bell_ringer` | Campanile, stanza del campanaro | 4,5 x 4,5 x 2,8 | 91.297 | 26 | fuori |
+| `barn_cellar` | Granaio, cantina | 9,1 x 5,8 x 3,4 | 190.350 | 23 | fuori |
+| `cooperage` | Bottaio | 10,4 x 8,6 x 5,1 | 121.769 | 25 | fuori |
+| `gate_room` | Stanza sopra il portale | 8,4 x 5,3 x 4,1 | 147.454 | 38 | fuori |
+| `bell_base` | Campanile, base e corde | 6,1 x 6,1 x 4,3 | 67.831 | 13 | fuori |
+| `bell_ringer` | Campanile, stanza del campanaro | 5,6 x 5,6 x 3,0 | 95.081 | 26 | fuori |
 | `keep_undercroft` | Mastio, sotterraneo | 10,0 x 7,2 x 4,0 | 113.620 | 38 | fuori, `keep_archive` |
-| `keep_archive` | Mastio, archivio nascosto | 6,0 x 6,0 x 4,2 | 146.907 | 25 | `keep_undercroft` |
-| `elders_hall` | Sala degli anziani | 10,0 x 7,4 x 6,5 | 321.897 | 59 | fuori |
-| `elders_cellar` | Sala degli anziani, cantina | 7,0 x 5,1 x 3,0 | 180.671 | 37 | fuori |
-| `tower_house` | Casa torre, piano terra | 4,6 x 4,4 x 3,0 | 174.193 | 30 | fuori, `tower_top`, `tower_cellar` |
-| `tower_top` | Casa torre, stanza in cima | 5,6 x 5,2 x 5,0 | 114.374 | 27 | `tower_house` |
-| `tower_cellar` | Casa torre, cantina | 4,6 x 4,4 x 2,6 | 125.567 | 26 | `tower_house` |
-| `house_hill` | Casa nella collina | 7,6 x 5,1 x 3,0 | 170.066 | 52 | fuori |
-| `house_twin` | Casa a due torri | 7,8 x 5,1 x 4,3 | 181.915 | 42 | fuori |
-| `house_aframe` | Casa a capanna | 5,7 x 6,1 x 6,7 | 148.603 | 21 | fuori |
-| `house_stepped` | Casa a gradoni | 6,2 x 5,2 x 4,0 | 278.620 | 42 | fuori |
-| `house_courtyard` | Casa a corte | 7,6 x 6,8 x 3,0 | 301.169 | 54 | fuori |
-| `house_bridge` | Casa ponte | 8,8 x 3,9 x 3,8 | 248.417 | 25 | fuori |
-| `house_wavy` | Casa onda | 8,4 x 5,5 x 3,5 | 355.781 | 43 | fuori |
+| `keep_archive` | Mastio, archivio nascosto | 7,5 x 7,5 x 4,6 | 149.229 | 25 | `keep_undercroft` |
+| `elders_hall` | Sala degli anziani | 11,5 x 8,5 x 7,1 | 327.235 | 59 | fuori |
+| `elders_cellar` | Sala degli anziani, cantina | 9,1 x 6,6 x 3,3 | 183.809 | 37 | fuori |
+| `tower_house` | Casa torre, piano terra | 6,2 x 5,9 x 3,4 | 177.829 | 30 | fuori, `tower_top`, `tower_cellar` |
+| `tower_top` | Casa torre, stanza in cima | 7,6 x 7,0 x 5,6 | 123.574 | 27 | `tower_house` |
+| `tower_cellar` | Casa torre, cantina | 6,2 x 5,9 x 3,0 | 129.897 | 26 | `tower_house` |
+| `house_hill` | Casa nella collina | 9,9 x 6,6 x 3,4 | 170.538 | 52 | fuori |
+| `house_twin` | Casa a due torri | 10,1 x 6,6 x 4,9 | 184.031 | 42 | fuori |
+| `house_aframe` | Casa a capanna | 8,0 x 8,5 x 8,0 | 159.695 | 21 | fuori |
+| `house_stepped` | Casa a gradoni | 8,7 x 7,3 x 4,9 | 292.432 | 42 | fuori |
+| `house_courtyard` | Casa a corte | 9,9 x 8,8 x 3,4 | 306.275 | 54 | fuori |
+| `house_bridge` | Casa ponte | 11,0 x 4,9 x 4,2 | 252.349 | 25 | fuori |
+| `house_wavy` | Casa onda | 10,9 x 7,2 x 4,0 | 360.171 | 43 | fuori |
 | `marsh_net_shop` | Casa a due piani, retaio | 7,0 x 5,5 x 2,8 | 254.525 | 29 | fuori |
 | `marsh_net_home` | Casa a due piani, abitazione del retaio | 7,4 x 5,7 x 5,0 | 244.368 | 37 | fuori |
 | `marsh_reed_shop` | Seconda casa a due piani, cestaio | 7,0 x 5,5 x 2,8 | 223.733 | 24 | fuori |
@@ -67,6 +67,18 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `marsh_wash_home` | Casa sopra la lavanderia | 7,4 x 5,7 x 5,0 | 256.873 | 34 | fuori |
 | `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,3 x 6,0 x 3,5 | 242.043 | 30 | fuori |
 | `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,7 x 7,7 x 4,4 | 272.611 | 14 | fuori |
+| `ev_teahouse` | Eight Vales, casa del tè, sala | 8,9 x 6,8 x 2,92 | 243.347 | 48 | fuori, `ev_teahouse_up` |
+| `ev_teahouse_up` | Eight Vales, casa del tè, camere | 7,2 x 5,5 x 4,0 | 228.604 | 20 | `ev_teahouse` |
+| `ev_corner_shop` | Eight Vales, bottega d'angolo | 7,3 x 6,0 x 2,85 | 346.943 | 36 | fuori (due porte) |
+| `ev_tea_shop` | Eight Vales, bottega del tè | 8,0 x 6,2 x 2,95 | 311.994 | 38 | fuori (due porte) |
+| `ev_bakery` | Eight Vales, forno | 7,0 x 5,5 x 2,75 | 245.444 | 21 | fuori |
+| `ev_water_mill` | Eight Vales, mulino, macine | 5,5 x 6,2 x 3,05 | 117.255 | 31 | fuori, `ev_mill_loft` |
+| `ev_mill_loft` | Eight Vales, mulino, soffitta | 5,5 x 6,2 x 4,1 | 159.416 | 17 | fuori, `ev_water_mill` |
+| `ev_elders_house` | Eight Vales, casa degli anziani | 6,3 x 5,6 x 4,35 | 244.943 | 38 | fuori |
+| `ev_weaver_house` | Eight Vales, casa della tessitura | 6,3 x 5,5 x 4,3 | 222.997 | 22 | fuori |
+| `ev_slope_house` | Eight Vales, casa sul pendio | 6,2 x 5,8 x 4,55 | 330.380 | 26 | fuori |
+| `ev_balcony_house` | Eight Vales, casa col balcone | 6,0 x 5,5 x 2,8 | 175.670 | 29 | fuori, `ev_balcony_up` |
+| `ev_balcony_up` | Eight Vales, casa col balcone, piano di sopra | 6,0 x 5,5 x 3,95 | 153.549 | 16 | fuori, `ev_balcony_house` |
 
 ## Misure: tutto sta su Wren
 
@@ -75,7 +87,10 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Pavimento comodo.** `walk` misura a piedi il pavimento raggiungibile dall'arrivo. Con mezzo metro abbondante attorno (raggio 0,55 m) ne servono almeno 6 m². Sotto i 5 m² la stanza è stretta.
 - **Si allarga il guscio, non i mobili.** `tools/blender/hollow_plains_interior_space.py` allarga muri, pavimento, tetto, porte e finestre. I mobili tengono la loro misura e seguono il muro a cui sono appoggiati: si apre il centro.
 - **La casa vista da fuori cresce uguale.** Stillmere: 1,3 in pianta e 1,15 in altezza (`HOUSE_GROW` in `gen_layout.py`). Floe: 1,3 (`GROWN` in `gen_camp.py`).
-- Le stanze di Hollow Plains hanno ancora le misure di prima: sono le prossime.
+- Hollow Plains: da 1,15 a 1,4 in pianta secondo la stanza (`SPACE`), con le case esterne nella stessa scala (`s` in `hollow_plains_layout.json`). Restano come prima `tithe_barn` e `keep_undercroft`, che erano già ampie.
+
+- **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
+- **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
 
 ## Uso in Godot
 
@@ -129,5 +144,8 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 - **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
 - **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
+- **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda). Torretta e padiglione restano chiusi finché non hanno le misure finali.
 
-`step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.
+Una stanza con due porte sulla strada ha due uscite, `outside` e `outside_<nome>`: il campo `way` dell'anta dice da quale si entra e si esce (bottega d'angolo, bottega del tè).
+
+`drop` è quanto è più basso il terreno ai piedi degli scalini (Eight Vales). `step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.

@@ -173,7 +173,7 @@ In `../../stillmere/`, script `levels.py`. Si percorrono lungo Z di Godot, origi
 
 ## Gola e villaggio dei boscaioli (Cedar Deep)
 
-In `../../cedar_deep/`, script `cedar.py`. Concept: `01-cedar-ponti` e `02-cedar-boscaioli` dei dieci ambienti approvati il 22/12/2026. Tronchi di riferimento: raggio 3,5 m.
+In `../../cedar_deep/`, script `cedar.py` e `cedar_rites.py` (radura dei Sette Fuochi e crinale di guardia, concept `cedar-deep-great-cedars` e `cedar-deep-watch-ridge`). Concept: `01-cedar-ponti` e `02-cedar-boscaioli` dei dieci ambienti approvati il 22/12/2026. Tronchi di riferimento: raggio 3,5 m.
 I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo. Scala di radici e scivolo hanno l'origine al piede e salgono verso -Z di Godot. Anello, chiocciola e case sui tronchi hanno quota 0 al piano di calpestio; anello e chiocciola sono centrati sull'asse del tronco.
 
 | Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
@@ -200,6 +200,13 @@ I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo.
 | `forest_bell_house` | casa alta col tetto a campana, due balconi, una porta a terra e una sul balcone | 8,2 x 8,5 x 12,1 | 101.887 / 17.763 / 5.315 | 2 |
 | `forest_gallery_house` | casa lunga di tronchi rossi con galleria, due porte | 12,0 x 8,3 x 6,4 | 79.857 / 16.168 / 4.581 | 2 |
 | `forest_cliff_house` | deposito di pietra da addossare alla roccia, che sta dietro (-Z in Godot) | 8,5 x 7,0 x 4,3 | 45.826 / 8.844 / 2.307 | 1 |
+| `forest_great_roots` | corona di radici del grande cedro dei Sette Fuochi: undici contrafforti attorno a un tronco di raggio 7 m (non incluso), origine al centro del tronco; varco libero di circa 5 m verso il fronte (+Z in Godot), un poco a destra, per la pozza | 33,5 x 34,6 x 7,3 | 44.713 / 12.414 / 3.235 | - |
+| `forest_fallen_giant` | cedro gigante schiantato, lungo 18 m e largo 3,2: capo a schegge verso -X, capo cavo verso +X (la collisione è piena) | 21,9 x 5,9 x 5,4 | 21.663 / 4.136 / 1.019 | - |
+| `forest_fungus_log` | tronco muschioso lungo 7 m con funghi a mensola arancio e felci | 8,7 x 2,1 x 1,9 | 11.529 / 2.393 / 608 | - |
+| `forest_cairn_axe` | tumulo di pietre muschiate con la scure piantata in cima e una striscia di stoffa rossa (si muove al vento) | 2,5 x 2,4 x 2,5 | 7.112 / 2.484 / 1.085 | - |
+| `forest_hook_chain` | catena arrugginita con gancio: origine in alto, pende 6 m sotto. Senza collisione | 0,5 x 0,3 x 6,3 | 3.867 / 1.698 / 739 | - |
+| `forest_rope_ladder` | scala di corda, pende da 12 m fino a terra, pioli ogni 0,38 m. Senza collisione | 1,0 x 0,5 x 12,1 | 7.249 / 1.281 / 330 | - |
+| `forest_claw_bark` | cinque solchi di artiglio da posare su un tronco di raggio 3,5 m con asse sull'origine: centro a 6 m, davanti (+Z in Godot). Senza collisione | 2,4 x 0,6 x 3,0 | 4.983 / 1.481 / 301 | - |
 
 ## Borgo sotto la rovina
 
@@ -308,6 +315,13 @@ In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco
 | `coast_boat_cabin_b` | la stessa idea, più piccola e senza camino | 6,5 x 5,2 x 4,9 | 25.304 / 6.748 / 2.616 | 1 |
 | `coast_net_house` | casa delle reti: torre di pietra di 3 m e casotto di legno con ballatoio. Il retro si accosta a un gradone di 3 m, da cui si entra | 5,4 x 4,8 x 6,7 | 70.862 / 19.038 / 6.805 | 2 |
 | `coast_quay_house` | casa bassa di assi rosse con tettoia e pesci appesi | 9,4 x 5,3 x 4,7 | 34.701 / 9.893 / 4.524 | 1 |
+| `coast_house_teal` | `coast_house_pink` in color acqua con imposte corallo, per la riva sopravvento (piano interno a 0,95 m) | 6,5 x 6,7 x 6,1 | 47.831 / 14.280 / 6.273 | 1 |
+| `coast_house_teal_long` | `coast_house_pink_long` in un acqua più scuro, con loggia di legno (piano a 0,45 m) | 9,6 x 5,4 x 5,4 | 47.060 / 12.326 / 5.681 | 1 |
+| `coast_boat_cabin_teal` | `coast_boat_cabin_a` in color acqua: capanna sotto lo scafo rovesciato | 7,0 x 5,4 x 5,4 | 26.718 / 7.354 / 2.787 | 1 |
+| `coast_quay_house_teal` | `coast_quay_house` in color acqua | 9,3 x 5,2 x 4,7 | 33.903 / 9.441 / 4.296 | 1 |
+| `coast_loft_house` | loft delle reti: zoccolo di pietra, stanza di legno col timpano sul fronte, ballatoio con grandi reti appese e scala esterna (ballatoio a 2,6 m) | 5,9 x 5,3 x 6,7 | 74.826 / 19.686 / 7.246 | 2 |
+| `coast_gallery_houses` | due case rosa alte unite da una galleria coperta a 2,55 m, con passaggio sotto | 10,3 x 5,3 x 6,4 | 82.864 / 21.422 / 9.399 | 4 |
+| `coast_shell_house` | casa stretta a due piani, piano alto a sbalzo, tetto ripido di conchiglie rosa, banco e pesci appesi | 5,5 x 5,2 x 6,8 | 62.518 / 17.772 / 6.760 | 1 |
 | `coast_quay_300_a` | banchina, modulo di 3 m: muro, pali, cordolo, lastricato profondo 2 m. Calpestio a 2 m sopra la sabbia | 3,9 x 3,6 x 2,5 | 5.844 / 1.665 / 443 |  |
 | `coast_quay_300_b` | come sopra, con scaletta e attrezzi | 3,9 x 3,6 x 2,6 | 10.845 / 2.663 / 726 |  |
 | `coast_quay_300_corner` | come sopra, con lo spigolo a destra | 4,0 x 3,5 x 2,9 | 6.506 / 2.243 / 630 |  |
@@ -318,6 +332,8 @@ In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco
 | `coast_rowboat` | barca a remi | 4,1 x 2,3 x 1,2 | 12.266 / 3.748 / 1.008 |  |
 | `coast_rowboat_teal` | barca a remi con corso verde mare | 3,8 x 2,2 x 1,2 | 12.182 / 3.672 / 996 |  |
 | `coast_catch` | pescato: casse di pesce, nasse, galleggianti e rete | 3,4 x 1,8 x 1,2 | 19.685 / 5.145 / 1.338 |  |
+
+`coast_loft_house`, `coast_gallery_houses` e `coast_shell_house` stanno in coda a `ALL` in `build.py` (dizionario `CRAG` di `coast.py`), così i semi dei pezzi già approvati non cambiano. Nel catalogo `narrows_objects.json` le case sono `building` con le loro ante (`doors`, dalle `porte` di `stats.json`: `at` = x, z, -y).
 
 Per montarlo: sabbia a quota 0, banchina a 2 m, primo gradone a 5,25 m, secondo a 8,5 m (una `coast_stairs` tra un livello e l'altro). `coast_net_house` va sul primo gradone, col retro contro il secondo. Le barche appoggiano a quota 0 con la prua verso -X; in acqua si abbassano di circa 0,25 m. I conci e i pali della banchina scendono 0,5 m sotto la sabbia.
 
@@ -414,6 +430,11 @@ In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, p
 | `floe_ice_crystals_b` | come sopra, bassi e larghi | 3,4 x 2,4 x 0,7 | 1.938 / 467 / 69 | - |
 | `floe_iceberg_a` | iceberg con guglia (quota 0 = pelo dell'acqua) | 16,6 x 13,0 x 7,5 | 6.438 / 1.583 / 289 | - |
 | `floe_iceberg_b` | iceberg a tavola | 12,9 x 10,0 x 3,0 | 6.438 / 1.583 / 289 | - |
+| `floe_whale_bones` | scheletro di balena sulla neve: si passa fra le costole | 7,5 x 22,7 x 5,1 | 24.055 / 7.354 / 1.555 | - |
+| `floe_serac_a` | torre di ghiaccio spezzata | 9,1 x 7,2 x 6,2 | 8.762 / 2.039 / 387 | - |
+| `floe_serac_b` | torre di ghiaccio bassa e larga | 11,1 x 5,9 x 3,0 | 8.871 / 2.033 / 387 | - |
+| `floe_ice_arch` | arco di ghiaccio con stalattiti: ci si passa sotto | 15,0 x 5,7 x 6,1 | 6.948 / 1.582 / 321 | - |
+| `floe_rock_tor` | torrione di roccia con neve sulle cenge | 9,9 x 7,8 x 6,8 | 10.463 / 2.499 / 645 | - |
 | `floe_mountain_a` | montagna da sfondo | 90,0 x 60,0 x 38,1 | 16.931 / 4.233 / 1.059 | - |
 | `floe_mountain_b` | come sopra, due cime | 70,0 x 48,0 x 29,8 | 16.931 / 4.233 / 1.059 | - |
 

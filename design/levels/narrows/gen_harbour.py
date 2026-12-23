@@ -1,0 +1,147 @@
+"""Narrows: case, banchina, barche e merci delle due rive, scogli e luci. I pezzi stanno in tools/blender/village_kit/coast.py."""
+import math
+
+import numpy as np
+
+import gen_strait as g
+from gen_strait import HALF, QUAY, SEA, SEED
+
+FRONT = 33.9                                                            # filo della banchina
+#        pezzo, x, z, yaw, quota
+HOMES = [("coast_fishmonger", 41.2, -20.4, -90, QUAY), ("coast_quay_house", 42.0, 13.6, -90, QUAY), ("coast_tide_tower", 40.8, 23.0, -90, QUAY),
+         ("coast_boat_cabin_a", 49.0, -14.6, -90, g.T1), ("coast_boat_cabin_b", 48.8, -23.8, -82, g.T1), ("coast_net_house", 56.6, 14.6, -90, g.LEDGE),
+         ("coast_house_pink", 64.2, -8.6, -90, g.T2), ("coast_house_pink_long", 64.6, -20.6, -90, g.T2), ("coast_boat_cabin_b", 70.4, 12.6, -100, g.T2), ("coast_house_pink", 70.8, 3.6, -90, g.T2), ("coast_boat_cabin_a", 49.4, -32.0, -68, g.T1),
+         # case fitte sulla rupe (concept 09): in fondo al primo gradone, sui due ripiani nuovi e in alto
+         ("coast_loft_house", 55.4, -19.0, -90, g.T1), ("coast_shell_house", 55.4, -32.4, -90, g.T1), ("coast_gallery_houses", 49.4, 13.8, -90, g.T1),
+         ("coast_loft_house", 63.0, 14.4, -90, g.T2 - .2), ("coast_shell_house", 70.3, -6.4, -90, g.T2), ("coast_gallery_houses", 77.4, -10.4, -90, g.T3),
+         ("coast_quay_house_teal", -66.8, 36.0, 90, 13.0), ("coast_boat_cabin_teal", -66.6, 11.4, 90, 13.0),
+         ("coast_house_teal", -81.0, 7.4, 90, 16.25), ("coast_house_teal_long", -80.6, 26.6, 90, 16.25)]
+ROOM = dict(coast_fishmonger=5.4, coast_tide_tower=4.6)
+# le case un poco piu' grandi, come nel concept: presenza dal mare e stanze ampie per Wren
+HOME_SCALE = 1.2
+SCALE = dict(coast_tide_tower=1.12)
+BOATS = [("coast_smack", 23.4, 15.0, 24), ("coast_rowboat_teal", 27.0, 26.6, 118), ("coast_rowboat", 24.8, 3.0, -36), ("coast_rowboat", 30.6, -9.4, 70), ("coast_rowboat_teal", 25.4, -20.0, 152),
+         ("coast_rowboat", 25.0, 52.0, 30), ("coast_smack", -48.6, 12.0, 200), ("coast_rowboat_teal", -50.0, 26.0, 60), ("coast_rowboat_teal", -47.0, 44.0, 140), ("coast_rowboat", -52.0, -6.0, 20)]
+AFLOAT = [("coast_rowboat", 12.6, 36.0, 70), ("coast_smack", 4.0, 14.0, 80), ("coast_rowboat_teal", -34.0, 4.0, 100), ("coast_smack", -26.0, -24.0, 262), ("coast_rowboat", 11.4, 118.4, 20)]
+CATCH = [("coast_catch", 36.9, -14.6, -90, QUAY), ("coast_catch", 38.1, -6.2, -90, QUAY), ("coast_catch", 48.0, -8.6, 0, g.T1), ("coast_catch", 54.4, 8.0, -90, g.LEDGE), ("coast_catch", 60.8, -27.6, -90, g.T2), ("coast_catch", -61.4, 30.0, 90, 13.0),
+         ("coast_catch", -77.6, 14.0, 90, 16.25), ("coast_catch", 49.4, 21.0, -90, g.T1)]
+# reti, pesce ad asciugare, nasse, panni e lampioni: pezzo, x, z, yaw
+YARD = [("marsh_net_rack", 38.6, -26.0, 90), ("marsh_fish_rack", 44.4, -12.2, 90), ("marsh_fish_rack", 37.4, 19.0, 90), ("marsh_net_rack", 63.0, -30.0, 60), ("marsh_laundry", 65.0, -28.4, 90),
+        ("marsh_fish_rack", 53.6, 6.2, 90), ("marsh_net_rack", 29.6, 19.4, 70), ("marsh_fish_traps", 30.4, -5.6, 20), ("marsh_fish_traps", 29.8, 12.2, 80), ("marsh_net_rack", 27.6, -24.6, 110),
+        ("marsh_laundry", 59.4, -30.4, 0), ("marsh_net_rack", -54.4, 34.0, 80), ("marsh_fish_rack", -61.2, 40.8, 90), ("marsh_laundry", -76.2, 29.6, 90), ("marsh_fish_traps", -53.6, 15.4, 40),
+        ("marsh_lamp_post", 35.2, 3.4, -90), ("marsh_lamp_post", 35.2, -21.0, -90), ("marsh_lamp_post", 35.2, 16.6, -90), ("marsh_lamp_post", 47.4, -9.6, -90), ("marsh_lamp_post", 60.0, -31.0, -90), ("marsh_lamp_post", 57.4, 6.6, -90),
+        ("marsh_lamp_post", -58.8, 17.6, 90), ("marsh_lamp_post", -74.6, 23.4, 90), ("marsh_mooring_post", 20.6, 12.4, 0), ("marsh_mooring_post", 24.0, -17.6, 40), ("marsh_mooring_post", 23.6, 29.4, 80), ("marsh_mooring_post", -46.0, 24.0, 0)]
+GOODS = [("barrel", 37.6, -10.2), ("barrel", 38.2, -10.9), ("crate_empty", 38.4, -9.4), ("sack_pile", 43.6, -10.6), ("barrel_water", 37.4, 17.9), ("crate_empty", 37.2, 6.4), ("basket", 38.2, 6.0), ("barrel", 51.6, -10.2), ("basket", 51.8, -27.0),
+         ("crate_empty", 46.4, -35.0), ("barrel", 46.9, 21.3), ("basket", 59.2, -25.4), ("barrel_water", 50.8, 6.6), ("bench", 66.6, -2.2), ("sack_pile", 64.4, 4.0), ("barrel", -62.0, 41.6), ("crate_empty", -61.6, 15.6), ("basket", -61.4, 7.6),
+         ("bench", -77.2, 20.4), ("barrel", -77.6, 1.4), ("crate_apples", -78.0, 31.6), ("sack_pile", -71.8, 28.0), ("barrel", 9.0, 119.4), ("basket", 41.0, 3.2)]
+
+
+def dense(points, step=1.0):
+    out = []
+    for a, b in zip(points, points[1:]):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / step))
+        out += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n)]
+    return np.array([*out, points[-1][:2]], float)
+
+
+def quay():
+    """Moduli da 3 m del filo di banchina: riva, x, z, yaw, quota, pezzo."""
+    out = []
+    kind = lambda i, special: special.get(i, "coast_quay_300_" + "ab"[i % 3 == 1])
+    for i in range(18):
+        out.append((kind(i, {2: "coast_quay_300_deck", 8: "coast_quay_300_steps", 14: "coast_quay_300_deck"}), FRONT, -25.5 + 3 * i, -90, QUAY - 2.0))
+    for i in range(13):
+        out.append((kind(i, {5: "coast_quay_300_steps", 10: "coast_quay_300_deck"}), -57.6, 7.5 + 3 * i, 90, 11.0))
+    for i in range(4):                                                      # i due fianchi della banchina
+        out.append((kind(i, {}), FRONT + 1.5 + 3 * i, 27.5, 0, QUAY - 2.0))
+        out.append((kind(i + 1, {}), FRONT + 1.5 + 3 * i, -27.5, 180, QUAY - 2.0))
+    return out
+
+
+def objects(ground, field, paths):
+    """Tutti i pezzi posati. `ground` da' la quota, `field` le distanze da rive (es, ws) e rupi (ec, wc)."""
+    rng = np.random.default_rng(SEED)
+    out, taken = [], []
+    walks = np.vstack([dense(p) for p in paths])
+
+    def put(kind, x, z, yaw=0.0, y=None, s=1.0, pitch=None, zone="harbour"):
+        o = dict(k=kind, x=round(float(x), 2), z=round(float(z), 2), yaw=round(float(yaw), 1), zone=zone, y=round(float(ground(x, z) if y is None else y), 2))
+        if s != 1.0:
+            o["s"] = round(float(s), 2)
+        if pitch:
+            o["pitch"] = pitch
+        out.append(o)
+
+    at = lambda name, p: float(field[name][int(np.clip(p[1] + HALF, 0, 511)), int(np.clip(p[0] + HALF, 0, 511))])
+    for kind, x, z, yaw, y in HOMES:
+        grow = SCALE.get(kind, HOME_SCALE)
+        put(kind, x, z, yaw, y, grow, zone="home")
+        taken.append((x, z, ROOM.get(kind, 4.6) * grow))
+    for kind, x, z, yaw, y in quay():
+        put(kind, x, z, yaw, y, zone="quay")
+        taken.append((x, z, 3.4))
+    for foot, head in g.STAIRS[:6]:
+        put("coast_stairs", foot[0], (foot[1] + head[1]) / 2, 180 if head[1] > foot[1] else 0, foot[2], zone="stairs")
+        taken.append((foot[0], (foot[1] + head[1]) / 2, 5))
+    put("coast_stairs", -65.4 - g.RUN / 2, 20, 90, 13.0, zone="stairs")
+    for kind, x, z, yaw in BOATS:
+        put(kind, x, z, yaw, ground(x, z) - 0.06, zone="boat")
+        taken.append((x, z, 3.4))
+    for kind, x, z, yaw in AFLOAT:
+        put(kind, x, z, yaw, SEA - (0.42 if "smack" in kind else 0.24), zone="boat")
+    for kind, x, z, yaw, y in CATCH:
+        put(kind, x, z, yaw, y)
+        taken.append((x, z, 1.8))
+    for kind, x, z, yaw in YARD:
+        put(kind, x, z, yaw)
+        taken.append((x, z, 0.5 if "post" in kind else 2.0))
+    for kind, x, z in GOODS:
+        put(kind, x, z, rng.uniform(0, 360))
+        taken.append((x, z, 0.8))
+    # ponte di corda, pino dello sperone, capanna degli Unbound sull'acqua col suo pontile
+    (x0, z0, y0), (x1, _, _) = g.BRIDGE
+    put("forest_rope_bridge_18", (x0 + x1) / 2, z0, 0, y0, zone="bridge")
+    put("mountain_cliff_pine", g.SPUR[0] - 3.4, g.SPUR[1] + 1.4, -100, g.BRIDGE[1][2] - 0.1, 1.5, zone="tree")
+    for x, z, s in ((74.6, -48.4, 1.25), (58.6, -51.0, 1.0), (47.0, -33.4, 0.8), (76.4, -4.0, 1.3), (76.0, 15.0, 1.1), (50.4, 22.6, 0.9), (-88.0, 14.0, 1.2), (-74.4, 37.4, 1.0)):
+        put("mountain_cliff_pine", x, z, rng.uniform(-140, -40), None, s, zone="tree")
+        taken.append((x, z, 2.4))
+    hx, hz = g.HUT
+    put("marsh_stilt_hut", hx, hz, 90, SEA - 0.2, zone="hut")
+    for x in (13, 17, 21, 25, 29):
+        put("marsh_pier_4", x, hz, 90, SEA - 0.1, zone="hut")
+    taken.append((hx, hz, 7))
+
+    def scatter(kinds, count, room, sizes, test, path=1.6, zone="shore", sunk=0.1, area=250):
+        done = tries = 0
+        while done < count and tries < 12000:
+            tries += 1
+            p = rng.uniform(-area, area, 2)
+            s = float(rng.uniform(*sizes))
+            if not test(p) or np.hypot(*(walks - p).T).min() < room * s + path or any(math.hypot(p[0] - a, p[1] - b) < room * s + c for a, b, c in taken):
+                continue
+            put(str(rng.choice(kinds)), p[0], p[1], rng.uniform(0, 360), ground(*p) - sunk * s, s, zone=zone)
+            taken.append((p[0], p[1], room * s * 0.8))
+            done += 1
+
+    sand = lambda p: (at("es", p) > 1 and at("ec", p) < -1.5) or (at("ws", p) > 1 and at("wc", p) < -1.5)
+    near = lambda p: math.hypot(p[0] - 28, p[1] - 8) < 46 or math.hypot(p[0] + 52, p[1] - 22) < 34
+    foot = lambda p: -7 < at("ec", p) < -1.6 or -7 < at("wc", p) < -1.6
+    reef = lambda p: -9 < at("es", p) < -1.5 or -9 < at("ws", p) < -1.5
+    scatter(["mountain_gorge_rock_a", "mountain_gorge_rock_b"], 150, 1.8, (0.5, 1.5), lambda p: sand(p) and foot(p), sunk=0.35)
+    scatter(["mountain_gorge_rock_b"], 60, 1.2, (0.35, 0.8), lambda p: sand(p) and near(p), sunk=0.3)
+    scatter(["mountain_gorge_rock_a", "mountain_gorge_rock_b"], 90, 2.0, (0.6, 1.7), reef, 0.0, "reef", 0.2)
+    scatter(["basket", "barrel", "crate_empty"], 34, 0.7, (0.9, 1.1), lambda p: sand(p) and near(p), 0.8, sunk=0.05)
+    return out
+
+
+def lights():
+    """Lanterne delle case, lampada del faro, fuoco sul banco di sabbia, fumi dei camini."""
+    warm = "#FFB058"
+    lamps = []
+    for kind, x, z, yaw, y in HOMES:
+        a = math.radians(yaw)
+        lamps.append([round(x + 4.6 * math.sin(a), 2), round(z + 4.6 * math.cos(a), 2), 2.4, warm, 2.6, 9.0])
+    lamps += [[x, z, 2.3, warm, 2.2, 8.0] for kind, x, z, _ in YARD if kind == "marsh_lamp_post"]
+    lamps += [[40.8, 23.0, 8.6, "#FFD890", 7.0, 26.0], [-12, 60, 1.2, "#FF9A48", 3.4, 15.0], [g.HUT[0] + 3.6, g.HUT[1], 3.4, warm, 2.4, 9.0]]
+    return dict(lamps=lamps, fires=[[-12, 60, 0.1, 1.0]],
+                smokes=[[42.8, 10.6, 5.2, 0.5], [50.0, 10.2, 22.6, 0.45], [70.9, -5.4, 31.5, 0.4], [50.6, -13.8, 6.0, 0.4], [63.8, -9.4, 6.4, 0.5], [63.0, -22.2, 5.8, 0.45], [-66.0, 39.0, 5.2, 0.45], [-80.2, 6.6, 6.4, 0.5]])

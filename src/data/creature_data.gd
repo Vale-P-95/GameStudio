@@ -10,11 +10,14 @@ extends Resource
 
 enum Disposition { HOSTILE, NEUTRAL, BENEVOLENT }
 enum Size { SMALL, MEDIUM, LARGE, HUGE }
+## What a blow throws off the body.
+enum Surface { FLESH, FUR, SCALES, SHELL, BARK }
 
 @export var id: StringName
 @export var display_name: String
 @export var disposition := Disposition.HOSTILE
 @export var size := Size.LARGE
+@export var surface := Surface.FLESH
 
 @export_group("Page")
 ## The redacted text the creature walks out with ("As found").

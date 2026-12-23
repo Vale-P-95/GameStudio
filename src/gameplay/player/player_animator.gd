@@ -52,7 +52,31 @@ const CLIPS := {
 	&"pickup": &"Fixing_Kneeling",
 	&"reach": &"Interact",
 	&"bow": &"Crouch_Idle",
+	# Archery (the &"bow" above is the bow of greeting).
+	&"archer_aim": &"combat/Bow_100",
+	&"archer_release": &"combat/Bow_Release",
 }
+## The poses of the draw: clip -> how far the string is pulled. The aim blends
+## between them with PlayerShooter.draw_amount(), so the hand stays on it.
+const DRAW_POINTS := {
+	&"combat/Bow_00": 0.0,
+	&"combat/Bow_25": 0.25,
+	&"combat/Bow_50": 0.5,
+	&"combat/Bow_75": 0.75,
+	&"combat/Bow_100": 1.0,
+}
+## Bones an archer on the move takes from the walk.
+## Share of the right arm held still in the gaits while a long haft is in hand:
+## a free swing makes the pole whip across the legs.
+const CARRY_STILL := {&"pole": 0.6}
+const LEG_BONES: Array[String] = ["thigh", "shin", "foot", "toe"]
+## Seconds of Bow_Release after an arrow leaves.
+## The archery poses sink the hips into the stance; walking legs need them back
+## up by this much, or the feet go under the ground.
+const AIM_WALK_LIFT := 0.1
+## Seconds the right hand takes to reach the string as Wren takes aim.
+const STRING_GRAB := 0.14
+const RELEASE_TIME := 0.5
 ## Directional side steps (piano animazioni e controlli, PR 4). Added to the
 ## tree only when Wren's .glb has the clip; until then the step shows a quick
 ## low dip instead of a roll squeezed into a quarter second.
@@ -109,14 +133,18 @@ const FAMILY_IDLES := {
 }
 ## Blend points of the "move" state: clip -> ground speed in m/s. The three
 ## gaits match the player's speeds: slow walk (C), normal pace, sprint.
-const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 6.0}
+const MOVE_POINTS := {
+	&"Idle": 0.0, &"combat/Gait_Walk": 1.8, &"combat/Gait_Jog": 4.5, &"combat/Gait_Sprint": 6.0
+}
 ## The .glb names these clips Walk_Loop, Jog_Fwd_Loop and Sprint_Loop: Godot
 ## strips the _Loop suffix on import and loops them. New cycles from the Wren
 ## session replace them under the same names (piano animazioni, PR 3).
 ## Ground speed in m/s at which each gait clip plays at 1x, measured on the
 ## new cycles (design/art/wren-animazioni.md). The move state scales playback
 ## by speed / natural speed so the feet keep their grip at the player's speeds.
-const NATURAL_SPEEDS := {&"Walk": 1.3, &"Jog_Fwd": 3.5, &"Sprint": 3.9}
+const NATURAL_SPEEDS := {
+	&"combat/Gait_Walk": 1.6, &"combat/Gait_Jog": 3.0, &"combat/Gait_Sprint": 3.9
+}
 ## Playback scale of the gaits is kept within this range.
 ## The run made for a known road (D-062), once the Wren session's clip is in the combat pack.
 ## Without it the road is no faster than the sprint.
@@ -138,6 +166,8 @@ const GAIT_FOLLOW_RATE := 10.0
 ## Crossfade into a state, in seconds, when XFADE is not right: blows and
 ## reactions snap in faster, the return to standing eases out.
 const XFADE_INTO := {
+	&"archer_release": 0.05,
+	&"archer_aim": 0.16,
 	&"move": 0.18,
 	&"guard": 0.1,
 	&"hit": 0.06,
@@ -188,6 +218,10 @@ var _machine: AnimationNodeStateMachine
 var _was_on_floor := true
 var _idle_node: AnimationNodeAnimation
 var _aim_walk := false
+var _aim_lift := 0.0
+var _carry := 0.0
+var _string_hand: StringHand
+var _draw := 0.0
 var _gait_speed := 0.0
 
 
@@ -196,6 +230,7 @@ func _ready() -> void:
 		return
 	add_combat_clips(animation_player)
 	_build_tree()
+	_add_string_hand()
 	player.state_changed.connect(_on_state_changed)
 	player.landed.connect(_on_landed)
 	player.attack_started.connect(_on_attack_started)
@@ -214,6 +249,7 @@ func _physics_process(delta: float) -> void:
 	var stepping := player.state in [Player.State.DODGE, Player.State.ATTACK]
 	_gait_speed = lerpf(_gait_speed, 0.0 if stepping else flat.length(), follow)
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
+	tree.set(&"parameters/move/carry/blend_amount", _carry)
 	var gait_scale := gait_time_scale(_gait_speed)
 	if has_road_run():
 		gait_scale = road_time_scale(_gait_speed, gait_scale)
@@ -222,6 +258,11 @@ func _physics_process(delta: float) -> void:
 		var aim_speed := player.stats.walk_speed * player.shooter.profile.aim_walk
 		tree.set(&"parameters/aim/gait/blend_position", clampf(flat.length() / aim_speed, 0.0, 1.0))
 		tree.set(&"parameters/aim/scale/scale", gait_time_scale(minf(flat.length(), aim_speed)))
+	if current == &"archer_aim":
+		_follow_draw(flat.length(), delta)
+	elif _aim_lift > 0.0:
+		_lift_model(move_toward(_aim_lift, 0.0, delta))
+	_hold_string(delta)
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
 	# One-shots that end on their own (land, skid) return to "move" by timer.
 	if current in [&"land", &"skid", &"pickup", &"reach"] and wanted == &"move":
@@ -231,17 +272,70 @@ func _physics_process(delta: float) -> void:
 	_was_on_floor = player.is_on_floor()
 
 
+## Draws with the string: at once when pulled, eased when let down (as
+## BowVisual does), and walks the legs when Wren does.
+func _follow_draw(speed: float, delta: float) -> void:
+	var wanted := player.shooter.draw_amount()
+	_draw = wanted if wanted >= _draw else move_toward(_draw, wanted, BowVisual.EASE_BACK * delta)
+	var aim_speed := player.stats.walk_speed * player.shooter.profile.aim_walk
+	tree.set(&"parameters/archer_aim/draw/blend_position", _draw)
+	var walking := clampf(speed / aim_speed, 0.0, 1.0)
+	tree.set(&"parameters/archer_aim/legs/blend_amount", walking)
+	_lift_model(walking * AIM_WALK_LIFT)
+	tree.set(&"parameters/archer_aim/scale/scale", gait_time_scale(minf(speed, aim_speed)))
+
+
+func _add_string_hand() -> void:
+	var model := animation_player.get_node(animation_player.root_node)
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return
+	_string_hand = StringHand.new()
+	_string_hand.name = "StringHand"
+	_string_hand.influence = 0.0
+	_string_hand.active = false
+	var skeleton := skeletons[0] as Skeleton3D
+	skeleton.modifier_callback_mode_process = (Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS)
+	skeleton.add_child(_string_hand)
+
+
+## Puts the right hand on the string while Wren aims a bow; lets go at once when
+## the arrow is loosed, and eases off when the draw is cancelled.
+func _hold_string(delta: float) -> void:
+	if _string_hand == null:
+		return
+	var holding := current == &"archer_aim" and player.state == Player.State.AIM
+	var loosed := current == &"archer_release" or player.shooter.fired
+	var wanted := 1.0 if holding else 0.0
+	var influence := move_toward(_string_hand.influence, wanted, delta / STRING_GRAB)
+	if loosed:
+		influence = 0.0
+	if influence > 0.0 and not is_instance_valid(_string_hand.bow):
+		var found := _string_hand.get_skeleton().find_children("*", "Node3D", true, false)
+		for node in found:
+			if node is BowVisual:
+				_string_hand.bow = node
+	_string_hand.influence = influence
+	_string_hand.active = influence > 0.0
+
+
+func _lift_model(lift: float) -> void:
+	var model := animation_player.get_node(animation_player.root_node) as Node3D
+	model.position.y += lift - _aim_lift
+	_aim_lift = lift
+
+
 ## The animation state for a gameplay state. Pure, so tests can check it.
 ## Playback scale of the gait blend at ground speed `speed`: the speed over
 ## the natural speed of the clips blended there. Below the walk it eases from
 ## 1x at rest, so the idle never slows down. Pure, so tests can check it.
 static func gait_time_scale(speed: float) -> float:
-	var walk: float = MOVE_POINTS[&"Walk"]
+	var walk: float = MOVE_POINTS[&"combat/Gait_Walk"]
 	if speed <= walk:
-		var walk_scale: float = walk / NATURAL_SPEEDS[&"Walk"]
+		var walk_scale: float = walk / NATURAL_SPEEDS[&"combat/Gait_Walk"]
 		return lerpf(1.0, walk_scale, clampf(speed / walk, 0.0, 1.0))
-	var gaits: Array[StringName] = [&"Walk", &"Jog_Fwd", &"Sprint"]
-	var natural: float = NATURAL_SPEEDS[&"Sprint"]
+	var gaits: Array[StringName] = [&"combat/Gait_Walk", &"combat/Gait_Jog", &"combat/Gait_Sprint"]
+	var natural: float = NATURAL_SPEEDS[&"combat/Gait_Sprint"]
 	for i in gaits.size() - 1:
 		var a: float = MOVE_POINTS[gaits[i]]
 		var b: float = MOVE_POINTS[gaits[i + 1]]
@@ -254,7 +348,7 @@ static func gait_time_scale(speed: float) -> float:
 
 ## Past the sprint the scale eases from the sprint's one to the road run's. Pure.
 static func road_time_scale(speed: float, scale: float) -> float:
-	var sprint: float = MOVE_POINTS[&"Sprint"]
+	var sprint: float = MOVE_POINTS[&"combat/Gait_Sprint"]
 	if speed <= sprint:
 		return scale
 	var at_sprint := gait_time_scale(sprint)
@@ -319,6 +413,13 @@ func gesture(id: StringName, seconds: float) -> void:
 func _on_stone_thrown(_stone: SlingStone) -> void:
 	if tree == null:
 		return
+	if player.shooter.has_bow():
+		# The release is a standing pose: on the move the legs keep walking.
+		if Vector2(player.velocity.x, player.velocity.z).length() > 0.5:
+			return
+		play_one_shot(&"archer_release", RELEASE_TIME)
+		get_tree().create_timer(RELEASE_TIME).timeout.connect(_end_release)
+		return
 	var node := _machine.get_node(&"throw") as AnimationNodeAnimation
 	var anim := animation_player.get_animation(CLIPS[&"throw"])
 	if node != null and anim != null:
@@ -330,6 +431,13 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 		get_tree().create_timer(node.timeline_length).timeout.connect(_end_throw)
 	_enter(&"throw")
 	current = &"throw"
+
+
+## Back to drawing the next arrow when Wren is still aiming.
+func _end_release() -> void:
+	if current == &"archer_release" and player.state == Player.State.AIM:
+		_draw = 0.0
+		_go(&"archer_aim")
 
 
 ## Back to whirling the sling when Wren threw and is still aiming.
@@ -389,7 +497,8 @@ func _on_state_changed(state: Player.State) -> void:
 		Player.State.LAND_HARD:
 			play_one_shot(&"land", player.stats.hard_landing_time)
 		Player.State.AIM:
-			_go(&"aim")
+			_draw = 0.0
+			_go(&"archer_aim" if player.shooter.has_bow() else &"aim")
 		Player.State.BOW:
 			play_one_shot(&"bow", player.stats.bow_time)
 		Player.State.TOOL:
@@ -581,9 +690,43 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
 	_idle_node.animation = idle
+	_carry = CARRY_STILL.get(family, 0.0)
 	if _machine.has_node(&"step_back"):
 		var back := _machine.get_node(&"step_back") as AnimationNodeAnimation
 		back.animation = FAMILY_BACK_STEPS.get(family, STEP_CLIPS[&"step_back"])
+
+
+## The draw poses blended by the pull, with the legs of the walk over them.
+func _archer_blend() -> AnimationNodeBlendTree:
+	var draw := AnimationNodeBlendSpace1D.new()
+	draw.min_space = 0.0
+	draw.max_space = 1.0
+	draw.sync = true
+	for clip: StringName in DRAW_POINTS:
+		animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		var anim := AnimationNodeAnimation.new()
+		anim.animation = clip
+		draw.add_blend_point(anim, DRAW_POINTS[clip])
+	var walk := AnimationNodeAnimation.new()
+	walk.animation = &"Walk"
+	var legs := AnimationNodeBlend2.new()
+	legs.filter_enabled = true
+	var gait := animation_player.get_animation(&"Walk")
+	for track in gait.get_track_count():
+		var path := gait.track_get_path(track)
+		var bone := String(path.get_concatenated_subnames())
+		if LEG_BONES.any(func(part: String) -> bool: return bone.contains(part)):
+			legs.set_filter_path(path, true)
+	var blend := AnimationNodeBlendTree.new()
+	blend.add_node(&"draw", draw)
+	blend.add_node(&"walk", walk)
+	blend.add_node(&"scale", AnimationNodeTimeScale.new())
+	blend.add_node(&"legs", legs)
+	blend.connect_node(&"scale", 0, &"walk")
+	blend.connect_node(&"legs", 0, &"draw")
+	blend.connect_node(&"legs", 1, &"scale")
+	blend.connect_node(&"output", 0, &"legs")
+	return blend
 
 
 ## A synced 1D blend (clip -> position) behind a time scale, as a blend tree
@@ -605,6 +748,26 @@ func _gait_blend(points: Dictionary) -> AnimationNodeBlendTree:
 	return tree_node
 
 
+## Holds the arm that carries a long weapon near its idle pose over the gaits.
+func _add_carry_arm(move_tree: AnimationNodeBlendTree) -> void:
+	var rest := AnimationNodeAnimation.new()
+	rest.animation = &"Idle"
+	var carry := AnimationNodeBlend2.new()
+	carry.filter_enabled = true
+	var idle := animation_player.get_animation(&"Idle")
+	for track in idle.get_track_count():
+		var path := idle.track_get_path(track)
+		var bone := String(path.get_concatenated_subnames())
+		var leg := LEG_BONES.any(func(part: String) -> bool: return bone.contains(part))
+		if bone.ends_with(".R") and not leg:
+			carry.set_filter_path(path, true)
+	move_tree.add_node(&"rest", rest)
+	move_tree.add_node(&"carry", carry)
+	move_tree.connect_node(&"carry", 0, &"scale")
+	move_tree.connect_node(&"carry", 1, &"rest")
+	move_tree.connect_node(&"output", 0, &"carry")
+
+
 func _build_tree() -> void:
 	for clip: StringName in LOOPING:
 		var anim := animation_player.get_animation(clip)
@@ -618,6 +781,8 @@ func _build_tree() -> void:
 	# when Wren speeds up from walk to jog to sprint.
 	move.sync = true
 	for clip: StringName in MOVE_POINTS:
+		if MOVE_POINTS[clip] > 0.0:
+			animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = clip
 		move.add_blend_point(anim, MOVE_POINTS[clip])
@@ -634,12 +799,15 @@ func _build_tree() -> void:
 	move_tree.add_node(&"gait", move)
 	move_tree.add_node(&"scale", AnimationNodeTimeScale.new())
 	move_tree.connect_node(&"scale", 0, &"gait")
-	move_tree.connect_node(&"output", 0, &"scale")
+	_add_carry_arm(move_tree)
 	_machine.add_node(&"move", move_tree)
 	_aim_walk = animation_player.has_animation(AIM_WALK_CLIP)
 	for id: StringName in CLIPS:
 		if id == &"aim" and _aim_walk:
 			_machine.add_node(id, _gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
+			continue
+		if id == &"archer_aim":
+			_machine.add_node(id, _archer_blend())
 			continue
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = _trim(clip_for(id, animation_player.has_animation))

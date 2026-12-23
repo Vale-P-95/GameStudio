@@ -170,3 +170,40 @@ Thick moss roofs can use `cedar_moss` as their detail or surface.
 `gorge_materials.py <out_dir> terrain` writes `terrain_bank` and `terrain_wetmud` at 4096 px
 (about 7 m, PNG, height and roughness in alpha) for Terrain3D, where all layers of a land need
 the same size.
+
+## Streets and village walls seen up close (23 December)
+
+`street_materials.py <out_dir>` writes the Terrain3D layers `hp_paving`, `cobble`, `dirt` and
+`gravel` (4096 px, tileable): cream flagstones with mossy joints, rounded granite setts, packed
+earth with pebbles and straw, loose gravel. Copy the pairs over `assets/art/environments/terrain/`.
+`cobble` no longer paints cart ruts: the terrain shader draws them from the road map.
+
+`village_surfaces.py <dir>` finishes the village atlas used by Hollow Plains and Scrivenhold
+(wood, stone, plaster zones; same layout). It rewrites the files in place, so run it once, after
+`village_kit/atlas.py`, `relief.py` and `light.py`.
+
+`house_stone_relief.py <dir>` rebuilds the relief of the sixteen stone squares of the house atlas
+(dry walls, field rocks, boundary stones of Hollow Plains). The old normal was steep noise that
+read as leopard or zebra skin. Run it once, after `hollow_plains_house_atlas.py`.
+
+## Land variants of the village atlas (23 December)
+
+`land_atlas.py <village atlas dir> <out_dir> <eight_vales|cedar_deep|narrows>` writes
+`assets/art/3d/environments/<land>/<land>_kit/<land>_kit_{albedo,relief}.png`, same layout as the
+village atlas. `KitLibrary.ATLAS_LANDS` gives them to the `mountain_*` and `forest_*` pieces, so no
+model or UV changes. `kit_surface.gdshader` also starts each building from a different stone square
+of its row.
+
+`narrows` (concept 09) is worn by the whole harbour: `NarrowsWorld.kit_atlas` calls
+`KitSurface.set_place_atlas`, so `coast_*`, `marsh_*` and `mountain_*` pieces share one atlas
+there and the video memory is the same as with the Eight Vales one the gorge rocks loaded before.
+
+**Sawmill (board 36).** The two cut-end cells of `cedar_deep` carry growth rings, medullary rays,
+saw arcs and a mossy bark rim. `KitLibrary.SOAKED` makes the timber of `forest_waterwheel` and
+`forest_log_flume` wet (dark glossy streaks and weed) with no extra texture: `kit_surface.gdshader`
+`soaked` touches only the wood strips and the cut ends, not the water sheets.
+
+**Weather of a place (no texture).** Scrivenhold and Floe wear the village atlas, and a second
+one would cost about 28 MB of video memory, so `KitSurface.set_weather(grime, frost)` paints them
+in `kit_surface.gdshader`: warmer and cooler stones, rain streaks and splash (`kit_grime`);
+frozen grass, snow on what faces up and rime from the foot (`kit_frost`).

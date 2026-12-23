@@ -1,0 +1,2 @@
+ElevenLabs, eleven_text_to_sound_v3, take 3 scelta da Valerio il 23/12/2026. Mono, picco -7 dBFS.
+Prompt: assets/ai-generated/AI_ASSET_LOG.md, sezione "Parata e barcollo".

@@ -201,6 +201,8 @@ func _fill_next() -> bool:
 
 func _new_holder() -> Node3D:
 	var holder := Node3D.new()
+	# A cell used again elsewhere must jump there, not glide through the sky for a tick.
+	holder.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for key: String in _meshes:
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D

@@ -49,6 +49,12 @@ var _last_hour := -1
 var _probes: Array[Node] = []
 var _shafts: ShaderMaterial
 var _clouds: CloudShadows
+## Added to the sky's coverage for the shadows on the ground only: an open land shows them.
+var _shadow_clouds := 0.0
+## How much darker than usual those shadows are, and they keep it under a low sun.
+var _shadow_weight := 1.0
+## Glow of the fog toward the sun, when the day cycle asks for one.
+var _sun_scatter := -1.0
 var _rain: RainWeather
 var _rain_presets: Dictionary = {}
 var _showers: Dictionary = {}
@@ -113,6 +119,10 @@ func apply() -> void:
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
 	var to_light := (light["to_light"] as Vector3).rotated(Vector3.UP, deg_to_rad(sun_turn))
 	sun.basis = Basis.looking_at(-to_light, Vector3.UP)
+	var glint := clampf(sun.light_energy, 0.0, 1.0) * (1.0 - 0.6 * night) * (1.0 - wet)
+	RenderingServer.global_shader_parameter_set(
+		&"sun_glint", Vector4(to_light.x, to_light.y, to_light.z, glint)
+	)
 	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -126,6 +136,8 @@ func apply() -> void:
 		apply_depth_fog(env, _depth_fog, float(values["fog_density"]))
 	if _fog_aerial >= 0.0:
 		env.fog_aerial_perspective = _fog_aerial
+	if _sun_scatter >= 0.0:
+		env.fog_sun_scatter = _sun_scatter
 	_apply_sky(env, values, night)
 	_apply_effects(values)
 	_light_rooms(sun)
@@ -226,6 +238,8 @@ func _load() -> bool:
 	_keys = build_keys(parsed["presets"], cycle)
 	_hours = cycle.get("preset_hours", {})
 	# A pale land (Hollow Plains) asks for less opening up than a forest.
+	_shadow_clouds = float(cycle.get("cloud_shadow_bias", 0.0))
+	_shadow_weight = float(cycle.get("cloud_shadow_weight", 1.0))
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
 	noon_elevation = float(cycle.get("noon_elevation", noon_elevation))
 	sun_turn = float(cycle.get("sun_turn", sun_turn))
@@ -239,6 +253,7 @@ func _load() -> bool:
 	_rain_presets = cycle.get("rain", {})
 	_showers = cycle.get("showers", {})
 	_fog_aerial = float(cycle.get("fog_aerial", -1.0))
+	_sun_scatter = float(cycle.get("fog_sun_scatter", -1.0))
 	_depth_fog = cycle.get("depth_fog", {})
 	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
 		_god_rays(_world.get("environment"), _world.get("sun"))
@@ -315,7 +330,9 @@ func _light_rooms(sun: DirectionalLight3D) -> void:
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
 func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
 	if _clouds != null:
-		_clouds.set_sky(sun_height, coverage)
+		_clouds.set_sky(
+			minf(sun_height * _shadow_weight, 1.3), clampf(coverage + _shadow_clouds, 0.0, 1.0)
+		)
 	if env.glow_enabled:
 		env.glow_intensity = lerpf(0.55, 0.35, sun_height)
 		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_height)

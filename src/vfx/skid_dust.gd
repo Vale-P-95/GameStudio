@@ -1,40 +1,54 @@
 class_name SkidDust
 extends GPUParticles3D
-## One-shot puff of dust under Wren's feet when she brakes hard out of a
-## sprint; frees itself when the last mote is gone.
+## One-shot burst of painted dust and grit under Wren's feet when she brakes hard out of a
+## sprint; lit by sun and ambient, it rolls off with the wind and frees itself when done.
 ##
 ## [codeblock]
 ## SkidDust.spawn(player.get_parent(), player.global_position, player.velocity)
 ## [/codeblock]
 
+const DUST_SHADER := preload("res://assets/art/shaders/skid_dust.gdshader")
 const AMOUNT := 40
 const LIFE := 0.6
-const COLOR := Color(0.78, 0.7, 0.56, 0.75)
+const COLOR := Color(0.76, 0.65, 0.48, 0.85)
+const CARD := 0.34
+
+## Shared by every burst, so the shader is built once.
+static var _card: QuadMesh
 
 
 ## Spawns a puff at `where`, thrown the way Wren was going (`velocity`).
 static func spawn(parent: Node, where: Vector3, velocity: Vector3) -> SkidDust:
+	var dust := burst(velocity)
+	parent.add_child(dust)
+	dust.global_position = where + Vector3.UP * 0.1
+	dust.finished.connect(dust.queue_free)
+	dust.restart()
+	return dust
+
+
+## The emitter of one puff, not yet in the tree.
+static func burst(velocity: Vector3) -> SkidDust:
 	var dust := SkidDust.new()
 	dust.amount = AMOUNT
 	dust.lifetime = LIFE
 	dust.one_shot = true
 	dust.explosiveness = 0.85
 	dust.process_material = _motion(velocity)
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.34, 0.34)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	material.vertex_color_use_as_albedo = true
-	material.albedo_texture = _soft_dot()
-	quad.material = material
-	dust.draw_pass_1 = quad
-	parent.add_child(dust)
-	dust.global_position = where + Vector3.UP * 0.1
-	dust.finished.connect(dust.queue_free)
-	dust.restart()
+	dust.draw_pass_1 = _mesh()
 	return dust
+
+
+static func _mesh() -> QuadMesh:
+	if _card == null:
+		var look := ShaderMaterial.new()
+		look.shader = DUST_SHADER
+		look.set_shader_parameter("flow_noise", ChimneySmoke.FLOW_NOISE)
+		look.set_shader_parameter("life_time", LIFE)
+		_card = QuadMesh.new()
+		_card.size = Vector2.ONE * CARD
+		_card.material = look
+	return _card
 
 
 static func _motion(velocity: Vector3) -> ParticleProcessMaterial:
@@ -60,6 +74,7 @@ static func _motion(velocity: Vector3) -> ParticleProcessMaterial:
 	return motion
 
 
+## A soft radial dot, kept for the effects that still use one.
 static func _soft_dot() -> GradientTexture2D:
 	var gradient := Gradient.new()
 	gradient.set_color(0, Color.WHITE)

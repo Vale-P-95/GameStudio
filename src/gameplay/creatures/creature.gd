@@ -78,6 +78,9 @@ var cooldowns: Dictionary[StringName, float] = {}
 var extra_windup := 0.0
 ## Set by the CreatureAnimator when the rig has its own exhausted loops.
 var has_tired_clips := false
+## Seconds before the running attack strikes; negative once it has, or with
+## no attack.
+var strike_in := -1.0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _attack_time := -1.0
@@ -116,6 +119,7 @@ func _ready() -> void:
 	resolve.yielded.connect(_on_yielded)
 	resolve.damaged.connect(_on_damaged_interrupt)
 	resolve.damaged.connect(_on_damaged_flinch)
+	add_child(HitReaction.new())
 	Events.actor_died.connect(_on_actor_died)
 	if bt_player.behavior_tree == null:
 		bt_player.behavior_tree = CreatureBrain.build_hunter()
@@ -224,6 +228,7 @@ func start_attack(attack: AttackData) -> bool:
 		return false
 	current_attack = attack
 	_attack_time = 0.0
+	strike_in = attack.windup
 	extra_windup = 0.0
 	if attack.parryable and not GameSession.onboarding.first_parry_done:
 		extra_windup = first_parry_extra_windup
@@ -262,6 +267,7 @@ func cancel_attack() -> void:
 	if current_attack != null and is_attacking():
 		_start_cooldown(current_attack)
 	_attack_time = -1.0
+	strike_in = -1.0
 	_hit_active = false
 	hitbox.deactivate()
 	_set_tell(true, false)
@@ -320,6 +326,7 @@ func _step_attack(delta: float) -> void:
 		stop()
 		return
 	var t := _attack_time - extra_windup
+	strike_in = a.windup - t if t < a.windup else -1.0
 	if t < a.windup:
 		stop()
 		if foe != null and t < a.windup * a.aim_cutoff:

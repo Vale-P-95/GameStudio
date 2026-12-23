@@ -20,6 +20,12 @@ const VIEWS := {
 	"risaie": [Vector3(-34.0, 3.0, 56.0), Vector3(4.0, 84.0, -14.0), 70.0, "9.5"],
 	"risaie_alte": [Vector3(-24.0, 14.0, 66.0), Vector3(-34.0, 66.0, 26.0), 65.0, "9.5"],
 	"nuvole": [Vector3(33.0, 2.6, 46.0), Vector3(140.0, 74.0, -20.0), 72.0, "16.5"],
+	# At the height of Wren's camera along the way between gorge, rice and village.
+	"taglio": [Vector3(-12.0, 2.2, 66.0), Vector3(-12.0, 68.0, 44.0), 70.0, "9.5"],
+	"sentiero": [Vector3(-12.5, 2.2, 47.0), Vector3(4.0, 72.0, 20.0), 70.0, "9.5"],
+	"prato": [Vector3(10.0, 2.2, 34.0), Vector3(20.0, 72.0, -4.0), 70.0, "9.5"],
+	"riva": [Vector3(2.5, 2.0, 60.0), Vector3(-3.0, 67.0, 30.0), 70.0, "9.5"],
+	"guado": [Vector3(3.0, 2.2, 156.0), Vector3(-2.0, 43.0, 130.0), 70.0, "10.5"],
 	"cresta": [Vector3(20.0, 1.8, -112.0), Vector3(6.0, 86.0, -20.0), 70.0, "17.6"],
 }
 

@@ -192,6 +192,7 @@ bellow = SubResource("Stream_roar")
 script = ExtResource("15_anim")
 walk_speed = 2.79
 run_speed = 6.51
+turn_radius = 2.0
 attack_contact = 0.355
 tired_clips = ExtResource("16_tired")
 tired_stride = 0.29
