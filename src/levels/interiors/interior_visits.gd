@@ -31,7 +31,12 @@ const ROOM_BEDS := {
 	"bell_": "tower",
 	"barn": "barn",
 }
-const ROOM_BED := "res://audio/ambience/amb_room_%s_01.ogg"
+const ROOM_BED := "res://audio/ambience/amb_room_%s_%02d.ogg"
+## Hours the inn is full, and the hours it only has a few guests; asleep otherwise.
+const INN_EVENING := Vector2(18.0, 23.0)
+const INN_DAY := Vector2(8.0, 18.0)
+## Seconds the inn takes to pass from one mood to the next.
+const BED_FADE := 4.0
 ## Camera pivot over the feet, and the free length behind it that makes a good view (m).
 const CAMERA_PIVOT := 1.5
 const CLEAR_VIEW := 1.5
@@ -63,6 +68,10 @@ var _prompt: PromptSlip
 var _door_open: AudioStreamPlayer
 var _door_close: AudioStreamPlayer
 var _room_tone := AudioStreamPlayer.new()
+## The loop fading out while the next one comes in.
+var _room_tail := AudioStreamPlayer.new()
+var _bed_name := ""
+var _clock: DayNightCycle
 
 
 ## `outdoors` are the nodes hidden while the player is in a room (sun, objects, grass).
@@ -77,6 +86,9 @@ func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
 	_room_tone.name = "RoomTone"
 	_room_tone.bus = &"Ambience"
 	add_child(_room_tone)
+	_room_tail.name = "RoomTail"
+	_room_tail.bus = &"Ambience"
+	add_child(_room_tail)
 
 
 ## Adds the way in of every door leaf of `building` that leads to a room.
@@ -122,6 +134,8 @@ func offered() -> StringName:
 func _process(_delta: float) -> void:
 	if _room != null and not _busy and player.global_position.y > ROOM_DEPTH + LOST_HEIGHT:
 		_return_outdoors()  # Wren fell in the room and woke up at the spawn point
+	if _room != null and not _busy and bed_name_of(current_room, _hour()) != _bed_name:
+		_cross_to(current_room)
 	var target := offered()
 	_prompt.visible = target != &""
 	if target != &"":
@@ -304,27 +318,67 @@ static func room_tone_of(id: StringName, rooms: Array) -> int:
 	return wooden.find(String(id)) % ROOM_TONES
 
 
-## The loop only this kind of room has, "" if it has none yet.
-static func room_bed_of(id: StringName) -> String:
+## Name of the loop only this kind of room has at `hour`, "" if it has none.
+static func bed_name_of(id: StringName, hour: float) -> String:
 	for part: String in ROOM_BEDS:
-		if String(id).contains(part):
-			var path := ROOM_BED % ROOM_BEDS[part]
-			return path if ResourceLoader.exists(path) else ""
+		if not String(id).contains(part):
+			continue
+		if ROOM_BEDS[part] != "inn":
+			return ROOM_BEDS[part]
+		if hour >= INN_EVENING.x and hour < INN_EVENING.y:
+			return "inn_evening"
+		return "inn_quiet" if hour >= INN_DAY.x and hour < INN_DAY.y else "inn_night"
 	return ""
+
+
+## One of the takes of that loop, "" if there is none yet.
+static func room_bed_of(id: StringName, hour := 12.0) -> String:
+	var bed := bed_name_of(id, hour)
+	if bed == "":
+		return ""
+	var takes := 0
+	while ResourceLoader.exists(ROOM_BED % [bed, takes + 1]):
+		takes += 1
+	return ROOM_BED % [bed, randi_range(1, takes)] if takes > 0 else ""
+
+
+## The hour of the level's clock, noon where there is none.
+func _hour() -> float:
+	if _clock == null and get_parent() != null:
+		for child in get_parent().get_children():
+			if child is DayNightCycle:
+				_clock = child
+	return _clock.time_of_day if _clock != null else 12.0
+
+
+## The hour has changed the room: the new loop comes in over the old one.
+func _cross_to(id: StringName) -> void:
+	var old := _room_tone
+	_room_tone = _room_tail
+	_room_tail = old
+	_sound_room(id)
+	_room_tone.volume_db = -40.0
+	var fade := create_tween().set_parallel()
+	fade.tween_property(_room_tone, "volume_db", 0.0, BED_FADE)
+	fade.tween_property(old, "volume_db", -40.0, BED_FADE)
+	fade.chain().tween_callback(old.stop)
 
 
 ## The sound of the place: the room's own inside, the land muffled behind it.
 func _sound_room(id: StringName) -> void:
 	get_tree().call_group(CreatureVoice.HUSH_GROUP, &"set_indoors", id != InteriorRoom.OUTSIDE)
-	var path := room_bed_of(id)
+	_bed_name = bed_name_of(id, _hour())
+	var path := room_bed_of(id, _hour())
 	if path == "" and id != InteriorRoom.OUTSIDE and InteriorRoom.floor_of_room(id) == "wood":
 		path = ROOM_TONE % (room_tone_of(id, _rooms["rooms"].keys()) + 1)
 	if path == "":
 		_room_tone.stop()
+		_room_tail.stop()
 		return
 	var stream := load(path) as AudioStreamOggVorbis
 	stream.loop = true
 	_room_tone.stream = stream
+	_room_tone.volume_db = 0.0
 	_room_tone.play()
 
 
