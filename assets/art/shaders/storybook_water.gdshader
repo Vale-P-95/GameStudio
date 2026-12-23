@@ -218,9 +218,22 @@ void fragment() {
 				+ carried(normal_b, along, velocity, vec2(1.3, 0.45)).g * 0.4;
 		// The channels of a normal map stay close to 0.5: spread them before the cut.
 		lace = (lace - 0.5) * 3.0 + 0.5;
+		// Far away the threads are thinner than a pixel and break into dashes: their mean.
+		float far = clamp(fwidth(UV.y) * 1.6 - 0.15, 0.0, 1.0);
+		lace = mix(lace, 0.5, far);
 		float wanted = clamp(flow.b + smoothstep(0.25, 0.9, fall), 0.0, 1.0);
 		float threads = smoothstep(0.66 - wanted * 0.3, 0.74 - wanted * 0.24, lace);
 		foam = max(foam, threads * mix(0.4, 0.95, wanted));
+		// A fall stays one white sheet from any distance.
+		// Never a flat white stripe: the sheet thins and thickens as it slides.
+		float slide = carried(normal_a, along, velocity, vec2(0.2, 0.07)).g;
+		foam = max(foam, smoothstep(0.3, 0.9, fall) * far * clamp(0.4 + (slide - 0.5) * 3.0, 0.1, 0.65));
+		// From across the plain the whole course would be one white scratch: only short falls
+		// stay white, with water between them.
+		float away = smoothstep(30.0, 90.0, -VERTEX.z);
+		float steps = smoothstep(0.1, 0.8, sin(UV.y * 0.8 + sin(UV.y * 0.23) * 2.0));
+		foam *= mix(1.0, 0.12 + 0.6 * steps * smoothstep(0.2, 0.6, fall), away);
+		col = mix(col, shallow_color * 0.8, away * 0.6);
 		// Darker and paler bands slide with the water, so the current reads even where it is calm.
 		col = mix(col, shallow_color * 1.5, smoothstep(0.5, 0.75, lace) * 0.3);
 	}
