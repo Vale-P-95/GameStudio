@@ -398,7 +398,13 @@ def apply(p, plan=None):
                    vec(0.0, 0.0, -1.0))
         forearm = PB["DEF-forearm.R"].matrix.to_3x3().col[1].normalized()
     frame = hand_frame(blade, knuckles(p, "R", forearm), p.get("flat", 0.0))
+    if "lshaft" in p:
+        frame = ease_wrist(frame, "R")
+        # The pole goes where the eased hand points it.
+        blade = frame @ Vector((0.0, math.sin(TILT), math.cos(TILT)))
     roll_forearm(frame, "R", "lshaft" in p)
+    if "lshaft" in p:
+        frame = ease_wrist(frame, "R", True)
     place("DEF-hand.R", frame, PB["DEF-forearm.R"].tail.copy())
     fist("R")
     if "lshaft" in p:
@@ -414,16 +420,49 @@ def apply(p, plan=None):
 def hold_shaft(grip, blade, p):
     """Close the left hand on the shaft at `grip`, thumb toward the pole's head."""
     forearm = (grip - PB["DEF-upper_arm.L"].head).normalized()
-    for _ in range(3):
-        frame = hand_frame(blade, knuckles(p, "L", forearm))
+    frame = hand_frame(blade, knuckles(p, "L", forearm))
+    for _ in range(4):
         wrist = grip - frame.col[1] * GRIP_ALONG - frame.col[0] * GRIP_PALM
         solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", wrist,
                    vec(p.get("lhx", 0.8), p.get("lhy", -0.8), p.get("lhz", -0.2)), vec(0.0, 0.0, -1.0))
         forearm = PB["DEF-forearm.L"].matrix.to_3x3().col[1].normalized()
-    frame = hand_frame(blade, knuckles(p, "L", forearm))
+        frame = ease_wrist(hand_frame(blade, knuckles(p, "L", forearm)), "L")
     roll_forearm(frame, "L", True)
-    place("DEF-hand.L", frame, PB["DEF-forearm.L"].tail.copy())
+    place("DEF-hand.L", ease_wrist(frame, "L", True), PB["DEF-forearm.L"].tail.copy())
     fist("L")
+
+
+# What a wrist does without pinching the sleeve (tools/audit/wren_motion_check.py),
+# degrees: bend, its own twist, and the roll the forearm takes for it.
+WRIST_BEND, WRIST_TWIST, FOREARM_ROLL = 62.0, 46.0, 44.0
+LAST_TURN = {}
+
+
+def ease_wrist(hand, side, rolled=False):
+    """`hand` brought inside the wrist's reach: the forearm takes the roll it
+    can, the wrist keeps the rest up to its limits. The shaft then crosses the
+    palm a little off square, as it does in a real grip."""
+    fore = PB["DEF-forearm." + side].matrix.to_3x3()
+    rest = (B["DEF-forearm." + side].matrix_local.to_3x3().inverted()
+            @ B["DEF-hand." + side].matrix_local.to_3x3())
+    q = ((fore @ rest).inverted() @ hand).to_quaternion()
+    if q.w < 0.0:
+        q.negate()
+    twist = Quaternion((q.w, 0.0, q.y, 0.0))
+    twist.normalize()
+    swing = q @ twist.inverted()
+    turn = 2.0 * math.atan2(twist.y, twist.w)
+    # Stay on the branch of the previous frame: no jump across half a turn.
+    last = LAST_TURN.get(side, turn)
+    turn = (turn - last + math.pi) % (2.0 * math.pi) - math.pi + last
+    most = math.radians(WRIST_TWIST if rolled else WRIST_TWIST + FOREARM_ROLL)
+    turn = max(min(turn, most), -most)
+    if rolled:
+        LAST_TURN[side] = turn
+    axis, angle = swing.to_axis_angle()
+    angle = min(angle, math.radians(WRIST_BEND))
+    eased = Quaternion(axis, angle) @ Quaternion((0.0, 1.0, 0.0), turn)
+    return fore @ rest @ eased.to_matrix()
 
 
 def knuckles(p, side, forearm):
@@ -453,7 +492,7 @@ def roll_forearm(hand, side="R", follow=False):
         centre = LAST_ROLL.get(side, centre)
     angle = (angle - centre + math.pi) % (2.0 * math.pi) - math.pi + centre
     if follow:
-        angle = max(min(angle, math.radians(150.0)), math.radians(-150.0))
+        angle = max(min(angle, math.radians(2.0 * FOREARM_ROLL)), math.radians(-2.0 * FOREARM_ROLL))
         LAST_ROLL[side] = angle
     place("DEF-forearm." + side, Matrix.Rotation(angle * 0.5, 3, axis) @ fore)
 
@@ -673,6 +712,7 @@ def keyed_free(keys):
     frames = round(keys[-1][0] * FPS)
     channels = list(keys[0][1])
     LAST_ROLL.clear()
+    LAST_TURN.clear()
     for f in range(frames + 1):
         apply({c: spline(keys, c, keys[-1][0] * f / frames) for c in channels})
         yield
@@ -745,7 +785,7 @@ BOW_BODY = pose(
     lfy=4.0, rfy=-68.0, gaze=1.0, fyaw=4.0, fpitch=3.0, froll=0.0,
 )
 # draw amount: bow arm (pitch below level, degrees; grip lowered, m; drawn in, m)
-BOW_RAISE = ((0.0, 34.0, 0.24, 0.12), (0.25, 17.0, 0.11, 0.05), (0.5, 5.0, 0.03, 0.01), (1.0, 0.0, 0.0, 0.0))
+BOW_RAISE = ((0.0, 34.0, 0.24, 0.23), (0.25, 17.0, 0.11, 0.09), (0.5, 5.0, 0.03, 0.02), (1.0, 0.0, 0.0, 0.0))
 
 
 def bow_raise(d):
