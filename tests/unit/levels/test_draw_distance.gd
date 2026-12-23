@@ -151,3 +151,18 @@ func test_a_large_piece_lives_until_its_edge_is_far() -> void:
 	soft.soften(river)
 
 	assert_float(river.visibility_range_end).is_greater(200.0)
+
+
+func test_every_scatter_shader_dissolves_far_away() -> void:
+	for shader in [
+		"interior_kit",
+		"kit_leaves",
+		"kit_surface",
+		"land_line",
+		"storybook_bark",
+		"storybook_grass",
+		"storybook_leaves",
+		"storybook_stone",
+	]:
+		var path := "res://assets/art/shaders/%s.gdshader" % shader
+		assert_str((load(path) as Shader).code).contains("far_shown(")
