@@ -607,14 +607,21 @@ func _lantern(hook: Vector3, form: int) -> void:
 		Vector2(0.66, 0.5)
 	]
 	if form == 0:
-		levels = [Vector2(0.8, -0.5), Vector2(1.0, -0.25), Vector2(1.04, 0.0), Vector2(1.0, 0.25), Vector2(0.8, 0.5)]
+		var square: Array[Vector2] = [
+			Vector2(0.8, -0.5), Vector2(1.0, -0.25), Vector2(1.04, 0.0), Vector2(1.0, 0.25)
+		]
+		square.append(Vector2(0.8, 0.5))
+		levels = square
 	var dim: Array[float] = [0.28, 0.02, 0.06, 0.34]
 	for band in levels.size() - 1:
 		var lower := _ring(
 			centre, Vector2(levels[band].x * size * bulge, levels[band].y * high), sides, spin
 		)
 		var upper := _ring(
-			centre, Vector2(levels[band + 1].x * size * bulge, levels[band + 1].y * high), sides, spin
+			centre,
+			Vector2(levels[band + 1].x * size * bulge, levels[band + 1].y * high),
+			sides,
+			spin
 		)
 		for i in sides:
 			var j := (i + 1) % sides
