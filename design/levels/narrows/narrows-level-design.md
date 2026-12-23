@@ -1,5 +1,7 @@
 # I Narrows, il porto delle due rive: design del livello
 
+> **Fuori dal gioco (scelta di Valerio, 23/12/2026):** l'adaro non si usa e non si rifà. La sua arena (N08), la missione e il dialogo `c10_adaro_after` restano da riassegnare.
+
 *Capitolo 10, “La luna inghiottita”. Livello di 512 × 512 m, 23 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/act3-narrows-floe-script.md` (capitolo 10), `docs/world-lore.md`, `docs/quest-registry.md` (M-10, F-03, S-ST1, S-ST2, S-ST3), concept `assets/art/concept/environments/09-narrows-porto.jpg`.*
 
 **Skill usate:** `level-design`.

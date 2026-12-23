@@ -318,3 +318,9 @@ Approvati da Valerio: si possono costruire. Le scritte che compaiono su alcune t
 | tutte | soste, segnali e bordi di strada | C02, C03, C05 | [soste-segnali-sheet](../../assets/art/concept/environments/props/soste-segnali-sheet.jpg) |
 | Scrivenhold | arredo urbano | K06 | [scrivenhold-arredo-sheet](../../assets/art/concept/environments/props/scrivenhold-arredo-sheet.jpg) |
 | Narrows | barche e porto | N02 | [narrows-barche-porto-sheet](../../assets/art/concept/environments/props/narrows-barche-porto-sheet.jpg) |
+| Eight Vales | case di pendio e terrazze | V01, V02 | [eight-vales-case-terrazze-sheet](../../assets/art/concept/environments/eight-vales-case-terrazze-sheet.jpg) |
+| Cedar Deep | case dei boscaioli e segheria ad acqua | F01, F02 | [cedar-deep-case-segheria-sheet](../../assets/art/concept/environments/cedar-deep-case-segheria-sheet.jpg) |
+| Eight Vales | mulini, casa degli anziani, ponti, torri e lanterne | V04, V05, V06 | [eight-vales-mulini-ponti-sheet](../../assets/art/concept/environments/eight-vales-mulini-ponti-sheet.jpg) |
+| da assegnare | luogo: radici profonde | - | [radici-profonde-concept](../../assets/art/concept/environments/radici-profonde-concept.jpg) |
+| da assegnare | luogo: nido in cima tra le tempeste | - | [nido-tempesta-concept](../../assets/art/concept/environments/nido-tempesta-concept.jpg) |
+| da assegnare | luogo: stretto con il gorgo | - | [stretto-gorgo-concept](../../assets/art/concept/environments/stretto-gorgo-concept.jpg) |
