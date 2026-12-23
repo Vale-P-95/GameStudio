@@ -39,12 +39,16 @@ def p_logger_hearth(R, h=2.5, w=1.75, d=.78):
     for x, y, rz, L, hole in ((-w/2, -d, 0, w, (w/2-ow/2, w/2+ow/2, -1, oh)), (w/2, -d, 90, d, None), (-w/2, 0, -90, d, None)):
         with put(mb, x, y, 0, rz), tint(mb, '#928F9A'): stone_field(mb, R, 0, L, -.02, 1.42, .13, row=(.17, .30), wd=(.22, .46), hole=hole)
     with tint(mb, '#3E3230'): quad(mb, [(-ow/2-.06, -.22, 0), (ow/2+.06, -.22, 0), (ow/2+.06, -.22, oh+.1), (-ow/2-.06, -.22, oh+.1)], PLASTER, .55); [quad(mb, V, PLASTER, .6) for V in ([(-ow/2, -d+.02, 0), (-ow/2, -.22, 0), (-ow/2, -.22, oh), (-ow/2, -d+.02, oh)], [(ow/2, -.22, 0), (ow/2, -d+.02, 0), (ow/2, -d+.02, oh), (ow/2, -.22, oh)], [(-ow/2, -d+.02, oh), (-ow/2, -.22, oh), (ow/2, -.22, oh), (ow/2, -d+.02, oh)])]
+    MORT = '#77706A'; pw = (w-ow)/2-.015                                                            # nucleo di malta: niente vuoti fra i sassi
+    [box(mb, R, (s_*(ow/2+pw/2), -d/2+.03, .71), (pw, d-.05, 1.42), MORT, 2, bev=.02) for s_ in (-1, 1)]; box(mb, R, (0, -d/2+.03, (oh+1.44)/2), (ow+.1, d-.05, 1.44-oh), MORT, 0, bev=.02); box(mb, R, (0, -d/2-.02, .06), (ow+.1, d, .13), '#4A4240', 0, bev=.01)
+    [soft(mb, (s_*(ow/2+pw*(.28+.5*(i % 2))), -d-.02, .13+.115*i), (pw*1.0, .15, .17), R.choice(ST), 3.2, .10, 11, 8) for s_ in (-1, 1) for i in range(7)]
     for i in range(9): a = math.pi*(i+.5)/9; soft(mb, ((ow/2+.03)*math.cos(a), -d-.05, .46+(oh-.40)*math.sin(a)-.10), (.21, .20, .21), R.choice(ST), 3.2, .10, 11, 8)
     box(mb, R, (0, -d-.20, .055), (w+.34, .62, .13), '#8A8894', 0, bev=.03); [soft(mb, (lerp(-w/2-.1, w/2+.1, (i+.5)/6), -d-.46, .0), (.36, .22, .17), R.choice(ST), 3.4, .10, 11, 8) for i in range(6)]
     box(mb, R, (0, -d/2-.06, 1.50), (w+.30, d+.20, .17), '#86592F', 0, bev=.035); [box(mb, R, (s_*(w/2-.10), -d-.02, 1.36), (.15, .22, .16), '#754B28', 2, bev=.02) for s_ in (-1, 1)]
     z0 = 1.58; n = 3; hh = (h-z0)                                                                    # cappa rastremata a tre fasce
     for j in range(n):
         a = lerp(t, t-.40, j/n); dd = lerp(d-.10, d-.26, j/n); za, zb = z0+hh*j/n-.02, z0+hh*(j+1)/n
+        box(mb, R, (0, -dd/2+.03, (za+zb)/2), (a-.08, dd-.05, zb-za+.02), MORT, 2, bev=.02)
         for x, y, rz, L in ((-a/2, -dd, 0, a), (a/2, -dd, 90, dd), (-a/2, 0, -90, dd)):
             with put(mb, x, y, 0, rz), tint(mb, '#96929C'): stone_field(mb, R, 0, L, za, zb, .11, row=(.15, .26), wd=(.20, .40))
     with put(mb, .06, -d+.02, min(h-.08, 2.42)): hide_scrap_wall(mb, R, .62, .74)
@@ -52,12 +56,17 @@ def p_logger_hearth(R, h=2.5, w=1.75, d=.78):
     with put(mb, 0, -.52, .20): flame(mb, R, .48, .40, 3)
     rod(mb, (-ow/2-.02, -.52, oh-.10), (ow/2+.02, -.52, oh-.10), .014, IRONC); [ring_rod(mb, (0, -.52, oh-.13-.045*i), .024, .006, IRONC, 10, 'y' if i % 2 else 'x') for i in range(4)]; tube(mb, [(-.15, -.52, .66), (0, -.52, .80), (.15, -.52, .66)], .009, col=IRONC, n=6, reg=PLASTER); turn(mb, [(0, .42, .5), (.12, .43, .7), (.185, .52, 1), (.180, .62, 1), (.155, .665, .9), (.175, .685, 1.1), (.155, .69, .9), (.14, .64, .4), (0, .63, .4)], '#3E3A3A', (0, -.52, 0), n=26, sm=1, reg=PLASTER)
     mossy(mb, R, [(-w/2+.05, -d-.05, 1.30), (w/2-.08, -d-.06, .62), (-w/2+.02, -d-.08, .16), (w/2+.05, -d-.40, .14), (-.45, -d+.02, 1.62), (.62, -.3, 1.62), (-t/2+.05, -d+.08, 2.05)], 1.1); [leaf(mb, R, Vector((-.55+R.gauss(0, .12), -d-.03+R.gauss(0, .05), 1.61+R.uniform(0, .05))), R.uniform(.05, .10), MOSSC) for _ in range(18)]
-    jar(mb, .52, -d+.02, 1.585, '#6E4A34', .22, .085); jar(mb, .74, -d+.05, 1.585, '#4E6A4A', .17, .07); stub(mb, R, -.05, -d-.02, 1.585); return mb
+    jar(mb, w/2-.20, -d+.02, 1.585, '#6E4A34', .22, .085); jar(mb, w/2-.02, -d+.05, 1.585, '#4E6A4A', .17, .07); stub(mb, R, -.05, -d-.02, 1.585); return mb
+def hide_edge(a):
+    """Contorno di una pelle tesa: quattro zampe, collo largo, fianchi rientranti, orlo irregolare."""
+    k = .80-.06*math.cos(math.radians(2*a))
+    for c, h, w in ((52, .38, 13), (128, .36, 12), (232, .40, 12), (309, .37, 14), (92, .20, 17), (270, .12, 9)): k += h*math.exp(-((((a-c+180) % 360)-180)/w)**2)
+    return k+.025*math.sin(math.radians(11*a))+.018*math.sin(math.radians(23*a+40))
 def hide_scrap_wall(mb, R, w, h, cols=('#A8452E', '#D9C2A0')):
     """Pelle pezzata appesa per l'orlo alto, contorno irregolare."""
-    n = 30; f = lambda u, v: (lambda a, k: Vector((w/2*k*v*math.cos(a), -.075-.02*math.sin(3*a)*v-.012*math.sin(9*u*v), -h/2+h/2*k*v*math.sin(a))))(6.2832*u, 1+.16*math.sin(5*6.2832*u+.5)+.10*math.sin(9*6.2832*u))
+    n = 30; f = lambda u, v: (lambda a, k: Vector((w/2*k*v*math.cos(a), -.075-.02*math.sin(3*a)*v-.012*math.sin(9*u*v), -h/2+h/2*k*v*math.sin(a))))(6.2832*u, hide_edge(360*u))
     pat = lambda u, v: hx(cols[0]) if n3((math.cos(6.2832*u)*v*2.1, math.sin(6.2832*u)*v*2.1, 3.3), 1.) > -.03 else hx(cols[1])
-    [sheet(mb, f, n*2, 14, PLASTER, lambda u, v: tuple(q*(1 if v < .93 else .72) for q in pat(u, v)), lambda u, v: (.2+.6*abs(u*2-1), .8*v), flip=q) for q in (False, True)]; [soft(mb, (x, -.09, -.05), (.03, .03, .03), IRONC, 2, 0, 7, 5) for x in (-.16, .16)]
+    [sheet(mb, f, n*2, 14, PLASTER, lambda u, v: tuple(q*(1 if v < .93 else .72) for q in pat(u, v)), lambda u, v: (.2+.6*abs(u*2-1), .8*v), flip=q) for q in (True,)]; [soft(mb, (x, -.09, -.05), (.03, .03, .03), IRONC, 2, 0, 7, 5) for x in (-.16, .16)]
 def saw_hung(mb, R, x, z, L=1.25, a=90, w=.17, y=-.05):
     """Segone a due mani appeso: lama coi denti, manici di legno."""
     with put(mb, x, y, z, 0, 0, a):
@@ -87,7 +96,7 @@ def p_split_basket(R, r=.30, h=.36):
     mb = MB(); merge(mb, basket(R, r, h))
     for i in range(20): a = 2.4*i; q = r*.72*((i % 10)/10)**.5; box(mb, R, (q*math.cos(a), q*math.sin(a), h*(.78+.13*(i//10))+R.uniform(0, .05)), (.24, .075, .06), R.choice(('#B8583A', '#A8462E', '#D99A6A', '#C96A46')), 0, Matrix.Rotation(R.uniform(0, 3.1), 4, 'Z') @ Matrix.Rotation(R.uniform(-.5, .5), 4, 'Y'), .010)
     return mb
-def p_axe_stump(R): mb = MB(); stump(mb, R, .27, .46, '#5E4030'); axe_hung(mb, R, .10, .98, .78, 158, y=-.02) if False else None; tube(mb, [(.02, 0, .50), (.16, 0, .82), (.30, .01, 1.08)], .019, .021, HONEYC, 9, W_PAINT[1], 4); box(mb, R, (.0, 0, .49), (.16, .035, .11), '#6E767C', 0, Matrix.Rotation(-1.1, 4, 'Y'), .010); [box(mb, R, (.42*math.cos(a), .42*math.sin(a), .035), (.26, .08, .065), R.choice(('#B8583A', '#D99A6A')), 0, Matrix.Rotation(a+1, 4, 'Z'), .010) for a in (.6, 2.4, 4.4)]; return mb
+def p_axe_stump(R): mb = MB(); stump(mb, R, .27, .46, '#5E4030'); tube(mb, [(.02, 0, .50), (.16, 0, .82), (.30, .01, 1.08)], .019, .021, HONEYC, 9, W_PAINT[1], 4); box(mb, R, (.0, 0, .49), (.16, .035, .11), '#6E767C', 0, Matrix.Rotation(-1.1, 4, 'Y'), .010); [box(mb, R, (.42*math.cos(a), .42*math.sin(a), .035), (.26, .08, .065), R.choice(('#B8583A', '#D99A6A')), 0, Matrix.Rotation(a+1, 4, 'Z'), .010) for a in (.6, 2.4, 4.4)]; return mb
 def p_loft_bunk(R, L=2.0, w=1.0, z=1.42, top=2.4):
     """Letto alto del concept: ritti di tronco, sponda, coperta verde e pelle, lanterna, scala a pioli; sotto, baule e posto per gli attrezzi. Lungo la parete."""
     mb = MB(); [log(mb, R, (sx*(L/2-.06), y, 0), (sx*(L/2-.06), y, z+.52), .072, .062, wob=.08) for sx in (-1, 1) for y in (-.08, -w+.06)]; [(log(mb, R, (-L/2-.04, y, z-.05), (L/2+.04, y, z-.05), .070, wob=.06), log(mb, R, (-L/2-.04, y, z+.40), (L/2+.04, y, z+.40), .045, wob=.08)) for y in (-.08, -w+.06)]
@@ -129,7 +138,7 @@ def p_saw_line(R, L=5.4):
     mb = MB(); [box(mb, R, (lerp(-L/2+.15, L/2-.15, i/9), 0, .04), (.16, 1.12, .08), '#6E4A30', 1, bev=.014) for i in range(10)]; [(box(mb, R, (0, y, .125), (L, .11, .10), '#7E5232', 0, bev=.014), box(mb, R, (0, y, .195), (L, .045, .045), '#6E7276', 0, bev=.008)) for y in (-.40, .40)]
     c = .75
     for x in (c-.95, c, c+.95): [(turn_y_at(mb, (x, y+.05, .30), .105, .10, '#5E5A58'), turn_y_at(mb, (x, y+.02, .30), .05, .15, '#8E8A86')) for y in (-.40, .40)]; box(mb, R, (x, 0, .40), (.18, .98, .11), '#7E3E24', 1, bev=.018); [box(mb, R, (x, s_*.36, .52), (.11, .09, .18), '#6E4A30', 2, Matrix.Rotation(-s_*.35, 4, 'X'), .014) for s_ in (-1, 1)]
-    log(mb, R, (c-1.45, 0, .74), (c+1.45, 0, .74), .30, .285, wob=.05, seg=6) if False else trunk_red(mb, R, c-1.45, c+1.45, .74, .30)
+    trunk_red(mb, R, c-1.45, c+1.45, .74, .30)
     x = -.95                                                                                            # telaio
     for s_ in (-1, 1): box(mb, R, (x, s_*.72, .98), (.20, .17, 1.96), '#8E4426', 2, bev=.022); box(mb, R, (x-.36, s_*.72, .42), (.12, .12, 1.0), '#7E3E24', 2, Matrix.Rotation(.72, 4, 'Y'), .016); box(mb, R, (x, s_*.72, .08), (1.1, .20, .16), '#6E4030', 0, bev=.02)
     box(mb, R, (x, 0, 1.98), (.24, 1.80, .19), '#8E4426', 1, bev=.025); [box(mb, R, (x, 0, z), (.13, 1.22, .12), '#A86A3C', 1, bev=.016) for z in (1.22, 1.70)]; [box(mb, R, (x, s_*.55, 1.46), (.12, .09, .58), '#A86A3C', 2, bev=.014) for s_ in (-1, 1)]
@@ -139,14 +148,14 @@ def p_saw_line(R, L=5.4):
 def trunk_red(mb, R, x0, x1, z, r):
     """Tronco di cedro rosso: corteccia a solchi, teste chiare con gli anelli."""
     n = 34; f = lambda u, v: (lambda a, q: Vector((lerp(x0, x1, v), q*math.cos(a), z+q*math.sin(a))))(6.2832*u, r*(1+.05*n3((math.cos(6.2832*u)*2, math.sin(6.2832*u)*2, v*3), 1.)+(.045 if int(u*n+.5) % 2 else -.02)))
-    sheet(mb, f, n, 22, W_PAINT[1], lambda u, v: tuple(q*(.62 if int(u*n+.5) % 2 == 0 else 1.05)*(1+.3*n3((u*20, v*8, 1), 1.)) for q in hx('#A4452F')), lambda u, v: (tri_wave(v*3), .1+.8*abs(2*u-1)), flip=True); sheet(mb, f, n, 22, W_PAINT[1], lambda u, v: hx('#5E2A1E'), lambda u, v: (tri_wave(v*3), .1+.8*abs(2*u-1)), flip=False)
+    sheet(mb, f, n, 22, W_PAINT[1], lambda u, v: tuple(q*(.62 if int(u*n+.5) % 2 == 0 else 1.05)*(1+.3*n3((u*20, v*8, 1), 1.)) for q in hx('#A4452F')), lambda u, v: (tri_wave(v*3), .1+.8*abs(2*u-1)), flip=False)
     for x, s_ in ((x0, 90), (x1, -90)):
-        with put(mb, x, 0, z, s_*-1 if False else (-90 if x == x0 else 90)): [turn_y_at(mb, (0, -.004*i+.03, 0), r*q, .034, c) for i, (q, c) in enumerate(((.97, '#C98E5A'), (.86, '#E2B27C'), (.66, '#CF9A64'), (.50, '#E6BA86'), (.30, '#CB935C'), (.16, '#B87A48')))]
+        with put(mb, x, 0, z, -90 if x == x0 else 90): [turn_y_at(mb, (0, -.004*i+.03, 0), r*q, .034, c) for i, (q, c) in enumerate(((.97, '#C98E5A'), (.86, '#E2B27C'), (.66, '#CF9A64'), (.50, '#E6BA86'), (.30, '#CB935C'), (.16, '#B87A48')))]
 def dustfloor(rm, R, P):
     """Segatura sul pavimento: mucchietti bassi a granuli, piu' fitti al centro, coi trucioli sopra."""
     m = rm.g['Base']; C_ = ('#B8894C', '#A97A40', '#C79A5C', '#9C6E38')
     for x, y, rx, ry in P:
-        n = 26; sheet(m, lambda u, v: (lambda a, q: Vector((x+rx*q*math.cos(a), y+ry*q*math.sin(a), .004+.040*(1-v)**1.6+.010*n3((x+q*math.cos(a)*7, y+q*math.sin(a)*7, 1), 1.)*(1-v))))(6.2832*u, v*(1+.22*math.sin(3*6.2832*u+x)+.10*math.sin(7*6.2832*u+y))), n*2, 12, PLASTER, lambda u, v: tuple(c*(.80+.35*n3((u*60, v*22, x), 1.)+.12*(1-v)) for c in hx(C_[0])), lambda u, v: (.2+.6*abs(2*u-1), .8*v), flip=False)
+        n = 26; sheet(m, lambda u, v: (lambda a, q: Vector((x+rx*q*math.cos(a), y+ry*q*math.sin(a), .004+.040*(1-v)**1.6+.010*n3((x+q*math.cos(a)*7, y+q*math.sin(a)*7, 1), 1.)*(1-v))))(6.2832*u, v*(1+.22*math.sin(3*6.2832*u+x)+.10*math.sin(7*6.2832*u+y))), n*2, 12, PLASTER, lambda u, v: tuple(c*(.80+.35*n3((u*60, v*22, x), 1.)+.12*(1-v)) for c in hx(C_[0])), lambda u, v: (.2+.6*abs(2*u-1), .8*v), flip=True)
         for _ in range(170): a, q = R.uniform(0, 6.2832), abs(R.gauss(0, .55)); box(m, R, (x+rx*q*math.cos(a), y+ry*q*math.sin(a), .010+.03*max(0, 1-q)), (R.uniform(.012, .034), R.uniform(.008, .016), .006), R.choice(C_), 0, Matrix.Rotation(a*3, 4, 'Z'), 0)
         wood_curls(m, R, x, y, rx, ry, 18)
 def p_big_roots(R, L=2.2):
@@ -194,18 +203,18 @@ def cd_long_house(R):
     F = cedar_room(rm, R, X, Y, h, [('WallFront', D, '#A03A28', '#8E5E34', 'outside')], [('WallFront', 1.2, 1.0, .95, .95, HONEYC), ('WallLeft', 1.35, 1.05, .9, 1.0, HONEYC), ('WallLeft', 4.75, 1.05, .9, 1.0, HONEYC)], n=4, top='x', zr=zr)
     on_wall(rm, F, 'WallBack', p_logger_hearth(R, h), 2.35, out=.03); rm.light('omni', (-X+2.35, Y-1.60, .80), '#FF8A3A', 1.7, 6., True); on_wall(rm, F, 'WallBack', p_tool_wall(R, 2.35), 4.75, 1.0, .06, False); on_wall(rm, F, 'WallBack', p_pan_rack(R, .8), .75, 1.75, .06, False); on_wall(rm, F, 'WallBack', p_logs(R, .95, 4), .72, out=.42)
     on_wall(rm, F, 'WallBack', p_split_basket(R), 3.80, out=.42); on_wall(rm, F, 'WallBack', p_carved_chest(R, 1.25), 5.0, out=.08)
-    on_wall(rm, F, 'WallRight', p_loft_bunk(R), 1.15, out=.06); on_wall(rm, F, 'WallRight', p_loft_bunk(R), 4.95, out=.06) if False else on_wall(rm, F, 'WallRight', p_log_bed(R), 4.95, out=.06); on_wall(rm, F, 'WallRight', p_antler_hooks(R), 2.95, 1.75, .06, False); on_wall(rm, F, 'WallRight', p_boot_rack(R), 3.0, out=.10); m = MB(); axe_hung(m, R, -.28, .1); saw_hung(m, R, .28, -.18, .9, 90, .15); on_wall(rm, F, 'WallRight', m, 4.95, 1.65, .06, False)
+    on_wall(rm, F, 'WallRight', p_loft_bunk(R), 1.15, out=.06); on_wall(rm, F, 'WallRight', p_log_bed(R), 4.95, out=.06); on_wall(rm, F, 'WallRight', p_antler_hooks(R), 2.95, 1.75, .06, False); on_wall(rm, F, 'WallRight', p_boot_rack(R), 3.0, out=.10); m = MB(); axe_hung(m, R, -.28, .1); saw_hung(m, R, .28, -.18, .9, 90, .15); on_wall(rm, F, 'WallRight', m, 4.95, 1.65, .06, False)
     rm.put(p_rug_oval(R, 2.0, 1.25, ('#A04A2C', '#A04A2C', '#46603A', '#46603A', '#C2A070', '#A04A2C', '#46603A')), -.35, -.55, 0, .004, solid=False)
-    m = p_table(R, 2.1, .88, .76, '#B8854E'); weave_ = p_table_runner(R, .8, .88, .76, .60, FORG) if False else None; loaf(m, R, -.62, .12, .76, .30, 15); loaf(m, R, -.38, -.18, .76, .22, 60, True); jug(m, R, .55, .14, .76, '#4E6A3E', .24, 30); clay_mug(m, R, -.82, -.15, .76, '#4A4644', 20); clay_mug(m, R, .78, -.22, .76, '#7E4A34', 200); candle(m, R, .30, .08, .785); plate(m, R, .28, -.20, .785); bowl(m, .02, -.26, .76, .13, '#8E5A34') if False else None; rm.put(m, -.35, -.50, 0); rm.put(p_runner_short(R), -.05, -.50, 90, 0, 'Base', False)
-    [rm.put(p_log_bench(R, 1.7) if False else p_bench(R, 1.7, .34, .44, '#A87440'), -.35, y, 0) for y in (-1.12, .52)]
-    on_wall(rm, F, 'WallLeft', p_axe_stump(R), 2.55, out=.62); on_wall(rm, F, 'WallLeft', p_split_basket(R, .27, .32), 1.35, out=.42); on_wall(rm, F, 'WallLeft', p_carved_chest(R, 1.1, .5, .5), 4.05, out=.08); on_wall(rm, F, 'WallFront', p_split_basket(R, .26, .30), 2.4-.6, out=.42) if False else on_wall(rm, F, 'WallLeft', p_split_basket(R, .26, .30), 4.95, out=.42)
+    m = p_table(R, 2.1, .88, .76, '#B8854E'); loaf(m, R, -.62, .12, .76, .30, 15); loaf(m, R, -.38, -.18, .76, .22, 60, True); jug(m, R, .55, .14, .76, '#4E6A3E', .24, 30); clay_mug(m, R, -.82, -.15, .76, '#4A4644', 20); clay_mug(m, R, .78, -.22, .76, '#7E4A34', 200); candle(m, R, .30, .08, .785); plate(m, R, .28, -.20, .785); rm.put(m, -.35, -.50, 0); rm.put(p_runner_short(R), -.05, -.50, 90, 0, 'Base', False)
+    [rm.put(p_bench(R, 1.7, .34, .44, '#A87440'), -.35, y, 0) for y in (-1.12, .52)]
+    on_wall(rm, F, 'WallLeft', p_axe_stump(R), 2.55, out=.62); on_wall(rm, F, 'WallLeft', p_split_basket(R, .27, .32), 1.35, out=.42); on_wall(rm, F, 'WallLeft', p_carved_chest(R, 1.1, .5, .5), 4.05, out=.08); on_wall(rm, F, 'WallLeft', p_split_basket(R, .26, .30), 4.95, out=.42)
     on_wall(rm, F, 'WallFront', p_shelf(R, 1.2, 2, .26, .36, '#8E5A34', fill_tavern), 7.05, 1.15, .06, False); on_wall(rm, F, 'WallFront', p_barrel(R, .30, .70), 7.2, out=.44)
     dustfloor(rm, R, ((-2.7, -.6, .5, .4),)); cedar_lights(rm, R, ((-.35, -.5, h+.02, .10), (2.3, .5, h+.02, .10), (-2.8, .6, h+.02, .10)), 1.05); return rm
 def cd_root_hut(R):
     """Capanna sotto il cedro: pietra muschiata, radici che scendono dal tetto, letto ad armadio, erbe e funghi."""
     rm = Room('cd_root_hut'); X, Y, h = 3.2, 2.9, 2.70; D = X; ST = ('#8A8890', '#7A7A80', '#9A968E', '#6E7078')
     F = cedar_room(rm, R, X, Y, h, [('WallFront', D, '#A03A28', '#8E5E34', 'outside')], [('WallFront', 1.35, 1.10, .85, .85, HONEYC), ('WallFront', 5.05, 1.10, .85, .85, HONEYC)], {'*': ('sasso', ST), 'WallRight': ('tronchi', CEDR)}, wood='#6E4A30', n=3, floor='slab', fcol=('#8E8A88', '#7E7C80', '#9A948C', '#76747A'), planks=('#7E5636', '#8E6440', '#6E4A2E'))
-    on_wall(rm, F, 'WallBack', p_box_bed(R), 4.95, out=.05); on_wall(rm, F, 'WallBack', p_mushrooms(R, 1.2), 1.0, 1.45, .10, False); on_wall(rm, F, 'WallBack', p_work_bench(R, 1.5) if False else p_mould_table(R) if False else p_table(R, 1.3, .6, .78, '#8E5E38'), 1.0, out=.42)
+    on_wall(rm, F, 'WallBack', p_box_bed(R), 4.95, out=.05); on_wall(rm, F, 'WallBack', p_mushrooms(R, 1.2), 1.0, 1.45, .10, False); on_wall(rm, F, 'WallBack', p_table(R, 1.3, .6, .78, '#8E5E38'), 1.0, out=.42)
     m = MB(); mortar(m, R, -.35, 0, .78); herb_pile(m, R, .05, .02, .78); leaves_dry(m, R, .40, -.05, .78); bottle(m, .52, .14, .78, '#6E8A4A'); stub(m, R, -.10, .16, .78); on_wall(rm, F, 'WallBack', m, 1.0, 0, .42, False)
     rm.put(p_round_stove_small(R, h), -.35, Y-.55, 0); rm.light('omni', (-.35, Y-1.2, .6), '#FF8A3A', 2.2, 4.8, True); on_wall(rm, F, 'WallBack', p_split_basket(R, .26, .30), 2.10, out=.40)
     m = MB()                                                                                            # radici grosse che abbracciano gli angoli
@@ -222,7 +231,7 @@ def cd_a_frame(R):
     on_wall(rm, F, 'WallLeft', p_log_bed(R, 1.0, 1.95, ('#A04E2C', '#E2D2B0', '#C98A4A', '#EADFC6', '#6E3428', '#D9B47C')), 5.0, out=.06); on_wall(rm, F, 'WallLeft', p_carved_chest(R, 1.0, .5, .5), 3.3, out=.08)
     m = p_table(R, 1.5, .70, .76, '#B07C46'); ship_lantern(m, R, -.55, .15, .76, 1.05, **RUSTL); sheets(m, R, .05, 0, .76, 4); quill(m, R, .32, .14, .76); clay_mug(m, R, .55, -.12, .76, '#4E6A4A'); knife(m, R, .30, -.20, .76, 30); on_wall(rm, F, 'WallBack', m, 3.0, out=.48); rm.light('omni', (-.55, Y-.6, 1.25), '#FFB45E', 1.0, 3.2); rm.put(p_stool(R, .19, .45, '#B8583A'), .10, Y-1.25, 10)
     on_wall(rm, F, 'WallRight', p_cast_stove(R, h+.5), 1.2, out=.10); rm.light('omni', (X-1.3, Y-1.2, .6), '#FF8A3A', 2.3, 5., True); on_wall(rm, F, 'WallRight', p_logs(R, .8, 4), 2.25, out=.40); on_wall(rm, F, 'WallRight', p_tool_wall(R, 1.75, 2, 3), 4.2, .95, .06, False); on_wall(rm, F, 'WallRight', p_bench(R, 1.5, .34, .44, '#A87440'), 4.2, out=.08)
-    on_wall(rm, F, 'WallBack', p_coast_map(R) if False else p_snowshoes(R), 5.1, 1.55, .05, False); on_wall(rm, F, 'WallBack', p_antler_hooks(R), .95, 1.75, .06, False); on_wall(rm, F, 'WallBack', p_split_basket(R, .27, .32), 5.45, out=.44)
+    on_wall(rm, F, 'WallBack', p_snowshoes(R), 5.1, 1.55, .05, False); on_wall(rm, F, 'WallBack', p_antler_hooks(R), .95, 1.75, .06, False); on_wall(rm, F, 'WallBack', p_split_basket(R, .27, .32), 5.45, out=.44)
     rm.put(p_fur_hide(R, 1.25), .1, -.35, 25, .004, solid=False); rm.put(p_fur_stump(R), -.65, -.55, 0); m = MB(); stump(m, R, .34, .40, '#6E4632'); candle(m, R, .08, .10, .405); clay_mug(m, R, -.12, -.06, .405, '#7E4A34'); rm.put(m, .25, -.20, 0, solid=.8)
     on_wall(rm, F, 'WallFront', p_boot_rack(R), 1.0, out=.10); on_wall(rm, F, 'WallFront', p_barrel(R, .28, .66), 5.45, out=.42); m = MB(); saw_hung(m, R, 0, 0, 1.6, 0, .20); on_wall(rm, F, 'WallBack', m, 3.0, 2.62, .16, False); on_wall(rm, F, 'WallLeft', p_split_basket(R, .26, .30), 1.05, out=.44)
     cedar_lights(rm, R, ((.1, -.3, h+.05, .15), (-1.4, 1.5, h+.05, .12)), 1.15); return rm
@@ -243,7 +252,7 @@ def p_furs_wall(R):
     mb = MB()
     for i, (x, c, w, h) in enumerate(((-.62, ('#A8603C', '#E2CDA8'), .52, .74), (.02, ('#6E4A34', '#8E6A4A'), .56, .86), (.66, ('#C98A56', '#EAD9B8'), .50, .70))):
         z = .92; [pole(mb, R, (x+s_*(w/2+.05), -.045, z-h/2-.12), (x+s_*(w/2+.05), -.045, z+h/2+.12), .018, '#8E6440', .05) for s_ in (-1, 1)]; [pole(mb, R, (x-w/2-.11, -.045, z+s_*(h/2+.05)), (x+w/2+.11, -.045, z+s_*(h/2+.05)), .018, '#8E6440', .05) for s_ in (-1, 1)]; [lash(mb, (x+a*(w/2+.05), -.045, z+b*(h/2+.05)), .026, (1, 0, 0), 3, .005) for a in (-1, 1) for b in (-1, 1)]
-        with put(mb, x, .02, z+h/2): hide_scrap_wall(mb, R, w*.86, h, c)
+        with put(mb, x, .02, z+h/2): hide_scrap_wall(mb, R, w*1.12, h*1.06, c)
         [rod(mb, (x+.40*w*math.cos(a), -.06, z+.44*h*math.sin(a)), (x+(w/2+.05)*max(-1, min(1, 1.35*math.cos(a))), -.05, z+(h/2+.05)*max(-1, min(1, 1.35*math.sin(a)))), .004, '#D9C49A', n=4) for a in (.7854*j+.39 for j in range(8))]
     return mb
 def cd_saw_hall(R):
@@ -253,7 +262,7 @@ def cd_saw_hall(R):
     on_wall(rm, F, 'WallBack', p_mill_train(R), 2.75, out=.06); on_wall(rm, F, 'WallBack', p_mill_shelf(R, 1.9), 8.15, 1.35, .05, False); on_wall(rm, F, 'WallLeft', p_mill_shelf(R, 1.6), 6.35, 1.45, .05, False); on_wall(rm, F, 'WallFront', p_mill_shelf(R, 1.9), 6.9, 1.55, .05, False); on_wall(rm, F, 'WallBack', p_board_stack(R, 2.2), 5.75, out=.10); on_wall(rm, F, 'WallBack', p_board_stack(R, 1.9, .85, 3), 8.2, out=.10)
     rm.put(p_saw_line(R), -1.45, -1.35, 0)
     on_wall(rm, F, 'WallRight', p_work_bench(R, 2.3), 3.0, out=.08); on_wall(rm, F, 'WallRight', p_tool_wall(R, 2.4, 3, 5), 3.0, 1.15, .06, False); m = MB(); ship_lantern(m, R, 0, 0, .86, 1.1, **RUSTL); on_wall(rm, F, 'WallRight', m, 3.95, 0, .28, False); rm.light('omni', (X-.7, Y-3.95, 1.4), '#FFB45E', 1.1, 3.6); on_wall(rm, F, 'WallRight', p_crate(R, .55, .34, None), 1.25, out=.45); on_wall(rm, F, 'WallRight', p_split_basket(R), 4.75, out=.46)
-    on_wall(rm, F, 'WallLeft', p_barrel(R, .32, .76), 1.0, out=.48); on_wall(rm, F, 'WallLeft', p_board_stack(R, 1.8, .7, 2, ('#B8583A', '#A8462E', '#C96A46')), 5.9, out=.10); on_wall(rm, F, 'WallLeft', p_windlass(R), 3.6, out=.62) if False else on_wall(rm, F, 'WallLeft', p_tool_wall(R, 1.7, 2, 3), 4.6, 1.1, .06, False)
+    on_wall(rm, F, 'WallLeft', p_barrel(R, .32, .76), 1.0, out=.48); on_wall(rm, F, 'WallLeft', p_board_stack(R, 1.8, .7, 2, ('#B8583A', '#A8462E', '#C96A46')), 5.9, out=.10); on_wall(rm, F, 'WallLeft', p_tool_wall(R, 1.7, 2, 3), 4.6, 1.1, .06, False)
     rm.put(p_rope_coil(R, .30, 6), 1.55, .55, 40); rm.put(p_rope_coil(R, .25, 6), 2.05, .20, 160); rm.put(p_axe_stump(R), 2.9, 1.3, 20); on_wall(rm, F, 'WallFront', p_barrel(R, .30, .72), .75, out=.46); on_wall(rm, F, 'WallFront', p_logs(R, 1.2, 4), 6.8, out=.45); on_wall(rm, F, 'WallFront', p_split_basket(R, .28, .34), 5.75, out=.45)
     rm.put(p_block_tackle(R), -.3, -1.35, 0, h-.12, 'Ceiling', False); dustfloor(rm, R, ((-2.2, -2.3, 1.2, .5), (-2.4, -.35, 1.1, .4), (.6, -2.2, .9, .5), (1.8, 1.6, .8, .5), (3.2, -.6, .5, .7)))
     cedar_lights(rm, R, ((-2.4, .5, h-.12, .30), (.8, .9, h-.12, .30), (2.9, -1.6, h-.12, .30), (-2.6, -2.9, h-.12, .30)), 1.25); return rm
