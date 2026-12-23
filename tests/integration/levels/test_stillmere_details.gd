@@ -170,3 +170,21 @@ func test_the_fairies_dance_at_dusk_and_leave_when_their_ring_is_trodden() -> vo
 		assert_float(fairy.position.y).is_greater(2.0)
 	evening.call(1.0, 7.0)
 	assert_int(ring.mood).is_equal(FairyRing.Mood.HIDDEN)
+
+
+## The little folk market stands under the bridge by day; at dusk its lanterns are lit and
+## a fairy minds each of three stalls, standing over the counter.
+func test_the_little_folk_market_opens_at_dusk() -> void:
+	var market := _world.get_node("Details/LittleFolkMarket") as LittleFolkMarket
+	market.set_process(false)
+	var stalls := market.find_children("marsh_stall_*", "MeshInstance3D", false, false)
+	assert_int(stalls.size()).is_equal(LittleFolkMarket.STALLS.size())
+	for stall: MeshInstance3D in stalls:
+		assert_object(stall.mesh).is_not_null()
+	assert_int(market.fairies.size()).is_equal(LittleFolkMarket.KEPT.size())
+	market.advance(1.0 / 30.0, 5.0, 12.0)
+	for fairy in market.fairies:
+		assert_bool(fairy.visible).is_false()
+	market.advance(1.0 / 30.0, 5.0, 19.0)
+	for fairy in market.fairies:
+		assert_bool(fairy.visible).is_true()

@@ -1,0 +1,11 @@
+{
+ "source": "Rooms behind the doors of the sawmill hamlet, one per leaf in the order of `doors` in cedar_deep_objects.json; read by HouseRooms. The long house has one doorway with two leaves.",
+ "kinds": {
+  "forest_long_house": [{"room": "cd_long_house", "drop": 0.57}, {"room": "cd_long_house", "drop": 0.57}],
+  "forest_root_hut": [{"room": "cd_root_hut", "drop": 0.48}],
+  "forest_a_frame_hut": [{"room": "cd_a_frame", "drop": 0.48}],
+  "forest_stilt_hut": [{"room": "cd_stilt_hut", "drop": 1.47}],
+  "forest_sawmill": [{"room": "cd_saw_hall"}]
+ },
+ "places": []
+}

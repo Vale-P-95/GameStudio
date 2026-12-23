@@ -18,7 +18,7 @@
   "forest_cliff_house": {"kit": "forest_cliff_house", "shape": "", "size": [6, 4, 5], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
   "forest_ring_house": {"kit": "forest_ring_house", "shape": "", "size": [13, 8, 13], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
   "forest_tool_shed": {"kit": "forest_tool_shed", "shape": "", "size": [7, 4, 5], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
-  "forest_sawmill": {"kit": "forest_sawmill", "shape": "", "size": [22.2, 11.1, 12.2], "collide": "kit", "visible_to": 600, "shadow": true, "building": true, "lod": [35, 80], "sails": {"file": "forest_waterwheel", "at": [10, 1.6, 2], "speed": -18}},
+  "forest_sawmill": {"kit": "forest_sawmill", "shape": "", "size": [22.2, 11.1, 12.2], "collide": "kit", "visible_to": 600, "shadow": true, "building": true, "lod": [35, 80], "sails": {"file": "forest_waterwheel", "at": [10, 1.6, 2], "speed": -18}, "doors": [{"file": "forest_sawmill_door", "at": [1.53, 0.0, -4.355], "yaw": 0.0, "width": 1.04, "open": -70}]},
   "forest_waterwheel": {"kit": "forest_waterwheel", "shape": "", "size": [5.7, 5.7, 2.7], "collide": "none", "visible_to": 450, "shadow": true, "building": true, "lod": [35, 80]},
   "forest_log_flume": {"kit": "forest_log_flume", "shape": "", "size": [8.9, 8.4, 3.8], "collide": "kit", "visible_to": 450, "shadow": true, "building": true, "lod": [30, 70]},
   "forest_log_chute": {"kit": "forest_log_chute", "shape": "", "size": [12.7, 13.3, 6.3], "collide": "kit", "visible_to": 450, "shadow": true, "building": true, "lod": [30, 70]},
