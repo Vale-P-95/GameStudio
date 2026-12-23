@@ -1,7 +1,8 @@
 ## The things in Stillmere that answer the player: the village (I-13), the
 ## ink thread on the deer trail (I-26), the silence and the birds before the
 ## Warden (I-10, I-122), the common table (I-118), the leprechaun's bench (I-114),
-## the fairies' ring and the bell on the road (I-156), the little folk market under the bridge. Kept apart from StillmereWorld, which
+## the fairies' ring and the bell on the road (I-156), the little folk market under the
+## Plank Bridge. Kept apart from StillmereWorld, which
 ## builds the land itself.
 class_name StillmereDetails
 extends Node3D
