@@ -198,6 +198,8 @@ Il fiume Cedar Run non è un lago: ruscello (4-9 m di larghezza) con ribbon e ra
 ### 5.5 Moduli (priorità P0 per il blockout)
 P0: cedro gigante (tronco cilindrico 3,5 e 7 m di raggio), tronco caduto, ceppo, ponte di corda, piattaforma a 12 m, scivolo dei tronchi, capanna. P1: casa del cantiere, segheria, fuochi. P2: rifiniture.
 
+**Segheria sul Cedar Run (tavola 36).** `gen_sawmill.py` mette sulla sponda ovest, attorno a (52, 196), la segheria con la ruota che gira nel fiume, il canale, lo scivolo dei tronchi e la passerella, quattro capanne diverse lungo il sentiero del ritorno, cataste, cavalletti e attrezzi. Spiana un piano sotto ogni costruzione e tiene gli alberi lontani con dischi di terra battuta. Mancano ancora l'acqua in movimento sul canale, la cascata con i massi muschiosi e il boscaiolo.
+
 ---
 
 ## 6. Piano di blockout (sessione prototipo)
