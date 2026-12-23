@@ -2,7 +2,7 @@
 ## player needs, and their day goes round without jumps.
 extends GdUnitTestSuite
 
-const LANDS: Array[String] = ["hollow_plains"]
+const LANDS: Array[String] = ["hollow_plains", "cedar_deep"]
 const PEOPLE := "res://src/levels/%s/data/%s_people.json"
 const LAYOUT := "res://src/levels/%s/data/%s_layout.json"
 ## Nobody stops closer than this to the middle of a path (m).

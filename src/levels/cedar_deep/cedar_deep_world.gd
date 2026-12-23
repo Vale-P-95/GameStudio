@@ -46,6 +46,7 @@ const AXE_RANGE := 140.0
 ## Fallen trunk that stands for the covers of the Watch Ridge, its length (m).
 const MODEL_COVER := "forest_log_giant/forest_log_giant"
 const COVER_LENGTH := 9.0
+const PEOPLE_PATH := "res://src/levels/cedar_deep/data/cedar_deep_people.json"
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
@@ -175,6 +176,7 @@ func _build_level_content() -> void:
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
+	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	_build_watch_ridge()
 	_build_great_cedars()
