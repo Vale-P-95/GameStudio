@@ -597,4 +597,4 @@ pontiletto stretto e le bricole. Costruttori in `tools/blender/village_kit/boats
 `moorings()` di `gen_layout.py`. Le barche non hanno collisione solida per non chiudere il passaggio; i
 pontili si camminano. Il suolo non cambia.
 
-Dalle cinque case del villaggio con la canna fumaria sale il fumo (`CHIMNEYS` in `stillmere_levels.gd`), come nel concept 05.
+Da tre edifici del villaggio (barca-bottega, affumicatoio, casa a due piani) sale il fumo, fino a 90 m (`CHIMNEYS` in `stillmere_levels.gd`), come nel concept 05.
