@@ -73,7 +73,7 @@ func setup(
 	for kind in _kinds:
 		if _meshes.has(kind):
 			continue
-		var mesh := LitterMeshes.patch(kind) if litter else GrassMeshes.patch(kind)
+		var mesh := LitterMeshes.patch(kind) if litter else GrassMeshes.patch_with_levels(kind)
 		mesh.surface_set_material(0, paint)
 		_meshes[kind] = mesh
 

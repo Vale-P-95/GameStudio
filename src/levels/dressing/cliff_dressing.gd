@@ -163,28 +163,45 @@ func _add_group(key: String, pieces: Array) -> void:
 		body.add_child(part)
 	var instance := MultiMeshInstance3D.new()
 	instance.name = key
+	instance.set_meta("model", model)
 	instance.position = origin
 	instance.multimesh = multi
 	instance.material_override = _material
 	instance.visibility_range_end = float(_spec.get("visible_to", 600.0))
 	add_child(instance)
+	_add_shadow(instance)
 	add_child(body)
 	_placed[model] = placed(model) + pieces.size()
 
 
-## Mesh of a model with its levels of detail. Null when a file is missing.
-static func mesh_of(model: String) -> Mesh:
-	if _meshes.has(model):
-		return _meshes[model]
+## The shadow of a cliff starts from the second level: the sun draws it up to four times.
+func _add_shadow(source: MultiMeshInstance3D) -> void:
+	var multi := source.multimesh.duplicate() as MultiMesh
+	multi.mesh = mesh_of(source.get_meta("model"), 1)
+	var caster := MultiMeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.multimesh = multi
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = minf(source.visibility_range_end, LandDressing.SHADOW_RANGE)
+	source.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	source.add_child(caster)
+
+
+## Mesh of a model with its levels of detail, from the level `finest` on. Null when a file is
+## missing.
+static func mesh_of(model: String, finest: int = 0) -> Mesh:
+	var key := "%s|%d" % [model, finest]
+	if _meshes.has(key):
+		return _meshes[key]
 	var levels: Array[Mesh] = []
-	for level in LOD_ENDS.size() + 1:
+	for level in range(finest, LOD_ENDS.size() + 1):
 		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
 		if source == null:
 			return null
 		levels.append(source)
 	var joined := ArrayMesh.new()
-	LodMesh.join(joined, levels, LOD_ENDS)
-	_meshes[model] = joined
+	LodMesh.join(joined, levels, LOD_ENDS.slice(0, levels.size() - 1))
+	_meshes[key] = joined
 	return joined
 
 

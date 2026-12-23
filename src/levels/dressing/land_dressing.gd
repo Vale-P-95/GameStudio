@@ -40,6 +40,10 @@ const FAR_WIDE := 32.0
 const FAR_CELL_LIMIT := 48.0
 ## A block that would begin past this share of the distance where the trees vanish is not worth it.
 const FAR_SHARE := 0.75
+## A joined tree takes its thinnest level (ThinMesh) at this many times the distance where the
+## last model begins; a shadow does it from THIN_SHADOW (m): nobody counts its leaves.
+const THIN_FROM := 2.5
+const THIN_SHADOW := 70.0
 const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
 const STONE_SHADER := preload("res://assets/art/shaders/storybook_stone.gdshader")
 const OUTLINE_SHADER := "res://assets/art/shaders/land_line.gdshader"
@@ -297,20 +301,17 @@ func _split(transforms: Array[Transform3D], side: float) -> Dictionary[Vector2i,
 
 
 ## The plants of a `grass` rule. `far_shape` and `far_from` (m): the simpler patch of the same
-## kind that takes over at that distance.
+## kind that takes over at that distance, or a list of both.
 func _patch_for(rule: Dictionary) -> Mesh:
 	var near := GrassMeshes.patch(String(rule["shape"]))
 	if not rule.has("far_shape"):
 		return near
-	var levels: Array[Mesh] = []
-	for patch: ArrayMesh in [near, GrassMeshes.patch(String(rule["far_shape"]))]:
-		var tool := SurfaceTool.new()
-		tool.create_from(patch, 0)
-		tool.index()
-		levels.append(tool.commit())
-	var joined := ArrayMesh.new()
-	LodMesh.join(joined, levels, [float(rule["far_from"])])
-	return joined
+	var shapes: Array = rule["far_shape"] if rule["far_shape"] is Array else [rule["far_shape"]]
+	var ends: Array = rule["far_from"] if rule["far_from"] is Array else [rule["far_from"]]
+	var patches: Array[ArrayMesh] = [near]
+	for shape: String in shapes:
+		patches.append(GrassMeshes.patch(shape))
+	return GrassMeshes.joined(patches, ends)
 
 
 ## Null keeps the material of the mesh (`textured`); `grass` paints blades and flowers like the
@@ -478,10 +479,9 @@ func _add_bushes(
 	add_child(part)
 	# `shadow_level`: level of detail the shadow starts from (1, or 2 where the trees are many).
 	var level := int(spec.get("shadow_level", 1))
-	_add_shadow(
-		part,
-		TreeLibrary.mesh(model, String(spec["atlas"]), steps.slice(0, steps.size() - level), level)
-	)
+	var shade := steps.slice(0, steps.size() - level)
+	shade.append(maxf(THIN_SHADOW, float(shade[-1]) * 1.5 if shade else 0.0))
+	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
 	if spec.has("trunk"):
 		_add_trunks(part, spots, spec)
 	if spec.has("roots"):
@@ -528,7 +528,7 @@ func _join_far(rule: Dictionary, parts: Dictionary[Vector2i, MultiMeshInstance3D
 		multi.mesh = TreeLibrary.mesh(
 			String(near[0].get_meta("model")),
 			String(spec["atlas"]),
-			[],
+			[float(ends[-2]) * THIN_FROM],
 			TreeLibrary.level_count() - 1
 		)
 		if multi.mesh == null:

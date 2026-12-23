@@ -39,15 +39,12 @@ float noise3(vec3 p) {
 }
 
 void vertex() {
-	v_shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_local = VERTEX + MODEL_MATRIX[3].xyz * 0.37;
 	v_up = vec3(VERTEX.y, NORMAL.y, 0.0);
 }
 
 void fragment() {
-	if (far_cut(FRAGCOORD.xy)) {
-		discard;
-	}
 	float wash = noise3(v_local * 2.1) * 0.6 + noise3(v_local * 6.3) * 0.4;
 	float grain = noise3(v_local * 19.0);
 	vec3 paint = mix(deep_color, stone_color, smoothstep(0.22, 0.62, wash + v_up.y * 0.18));

@@ -173,3 +173,23 @@ func test_a_log_across_the_border_of_the_land_keeps_a_finite_place() -> void:
 	var laid := dressing._laid(Vector3(0.0, 1.0, 0.0), Basis.IDENTITY, 4.0)
 	assert_bool(laid.is_finite()).is_true()
 	assert_float(absf(laid.basis.determinant())).is_equal_approx(1.0, 0.001)
+
+
+func test_the_thin_level_of_a_tree_keeps_its_crown_with_fewer_triangles() -> void:
+	var source := LandDressing.mesh_from_scene(TreeLibrary.DIR + "tree_cedar_column_a_LOD2.glb")
+	var thin := ThinMesh.of(source)
+	assert_int(thin.get_surface_count()).is_equal(source.get_surface_count())
+	var share := float(thin.get_faces().size()) / source.get_faces().size()
+	assert_float(share).is_less(0.6)
+	assert_float(thin.get_aabb().size.y).is_equal_approx(
+		source.get_aabb().size.y, source.get_aabb().size.y * 0.15
+	)
+
+
+func test_the_simple_moss_lies_where_the_full_one_does() -> void:
+	var full := GrassMeshes.patch("mid_moss")
+	var simple := GrassMeshes.patch("far_moss")
+	assert_int(simple.get_faces().size() * 3).is_less(full.get_faces().size())
+	assert_vector(simple.get_aabb().get_center()).is_equal_approx(
+		full.get_aabb().get_center(), Vector3.ONE * 0.03
+	)
