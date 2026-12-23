@@ -69,3 +69,11 @@ func test_a_waterfall_reaches_its_foot() -> void:
 	assert_float(sheet.position.y).is_less_equal(-9.0)
 	assert_float(sheet.end.y).is_greater_equal(0.0)
 	assert_object(fall.get_node_or_null("Rainbow")).is_not_null()
+
+
+## Stairs, bridges and stepping stones are built objects: a ribbon under them showed as flat
+## blue patches between the steps of the gorge.
+func test_built_paths_have_no_ribbon_under_them() -> void:
+	var world: EightValesWorld = auto_free(EightValesWorld.new())
+	for kind: String in ["steps", "bridge", "stones"]:
+		assert_bool(world._needs_ribbon(kind)).override_failure_message(kind).is_false()

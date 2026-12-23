@@ -423,11 +423,17 @@ func _build_paths() -> void:
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
 			Boardwalk.build(path, points, float(style[1]))
-		elif info["kind"] != "punt" and not ground.paints(info["kind"]):
+		elif info["kind"] != "punt" and _needs_ribbon(info["kind"]):
 			_add_ribbon(path, points, float(style[1]), style[0])
 	if ground.is_painted():
 		_paint_ground()
 		ground.finish_paint()
+
+
+## Steps, bridges and stepping stones are built objects: a kind of path without a colour of its
+## own has no ribbon, or a flat white band would show through them.
+func _needs_ribbon(kind: String) -> bool:
+	return PATH_STYLE.has(kind) and not ground.paints(kind)
 
 
 func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:
