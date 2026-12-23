@@ -66,6 +66,9 @@ const DRAW_POINTS := {
 	&"combat/Bow_100": 1.0,
 }
 ## Bones an archer on the move takes from the walk.
+## Share of the right arm held still in the gaits while a long haft is in hand:
+## a free swing makes the pole whip across the legs.
+const CARRY_STILL := {&"pole": 0.85}
 const LEG_BONES: Array[String] = ["thigh", "shin", "foot", "toe"]
 ## Seconds of Bow_Release after an arrow leaves.
 ## The archery poses sink the hips into the stance; walking legs need them back
@@ -212,6 +215,7 @@ var _was_on_floor := true
 var _idle_node: AnimationNodeAnimation
 var _aim_walk := false
 var _aim_lift := 0.0
+var _carry := 0.0
 var _string_hand: StringHand
 var _draw := 0.0
 var _gait_speed := 0.0
@@ -241,6 +245,7 @@ func _physics_process(delta: float) -> void:
 	var stepping := player.state in [Player.State.DODGE, Player.State.ATTACK]
 	_gait_speed = lerpf(_gait_speed, 0.0 if stepping else flat.length(), follow)
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
+	tree.set(&"parameters/move/carry/blend_amount", _carry)
 	var gait_scale := gait_time_scale(_gait_speed)
 	if has_road_run():
 		gait_scale = road_time_scale(_gait_speed, gait_scale)
@@ -681,6 +686,7 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
 	_idle_node.animation = idle
+	_carry = CARRY_STILL.get(family, 0.0)
 	if _machine.has_node(&"step_back"):
 		var back := _machine.get_node(&"step_back") as AnimationNodeAnimation
 		back.animation = FAMILY_BACK_STEPS.get(family, STEP_CLIPS[&"step_back"])
@@ -738,6 +744,26 @@ func _gait_blend(points: Dictionary) -> AnimationNodeBlendTree:
 	return tree_node
 
 
+## Holds the arm that carries a long weapon near its idle pose over the gaits.
+func _add_carry_arm(move_tree: AnimationNodeBlendTree) -> void:
+	var rest := AnimationNodeAnimation.new()
+	rest.animation = &"Idle"
+	var carry := AnimationNodeBlend2.new()
+	carry.filter_enabled = true
+	var idle := animation_player.get_animation(&"Idle")
+	for track in idle.get_track_count():
+		var path := idle.track_get_path(track)
+		var bone := String(path.get_concatenated_subnames())
+		var leg := LEG_BONES.any(func(part: String) -> bool: return bone.contains(part))
+		if bone.ends_with(".R") and not leg:
+			carry.set_filter_path(path, true)
+	move_tree.add_node(&"rest", rest)
+	move_tree.add_node(&"carry", carry)
+	move_tree.connect_node(&"carry", 0, &"scale")
+	move_tree.connect_node(&"carry", 1, &"rest")
+	move_tree.connect_node(&"output", 0, &"carry")
+
+
 func _build_tree() -> void:
 	for clip: StringName in LOOPING:
 		var anim := animation_player.get_animation(clip)
@@ -767,7 +793,7 @@ func _build_tree() -> void:
 	move_tree.add_node(&"gait", move)
 	move_tree.add_node(&"scale", AnimationNodeTimeScale.new())
 	move_tree.connect_node(&"scale", 0, &"gait")
-	move_tree.connect_node(&"output", 0, &"scale")
+	_add_carry_arm(move_tree)
 	_machine.add_node(&"move", move_tree)
 	_aim_walk = animation_player.has_animation(AIM_WALK_CLIP)
 	for id: StringName in CLIPS:
