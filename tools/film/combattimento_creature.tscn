@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/film/combattimento_creature.gd" id="1_film"]
+
+[node name="CombattimentoCreature" type="Node"]
+process_mode = 3
+script = ExtResource("1_film")

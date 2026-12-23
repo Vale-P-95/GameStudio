@@ -144,6 +144,16 @@ func test_the_breath_sacs_follow_the_raised_throat() -> void:
 	assert_float(gap).is_less(0.4)
 
 
+## Sixteen metres of body: turned across, the solid shape is across too.
+func test_the_solid_body_turns_with_the_model() -> void:
+	_tara.bt_player.set_active(false)
+	for degrees: float in [0.0, 90.0, 210.0]:
+		_tara.visual.rotation.y = deg_to_rad(degrees)
+		await PhysicsTicks.run(self, 2)
+		var solid := (_tara.get_node("CollisionShape3D") as Node3D).global_basis.z
+		assert_float(absf(solid.dot(_tara.facing()))).is_equal_approx(1.0, 0.001)
+
+
 func test_the_dive_sinks_and_rises_without_a_jump() -> void:
 	_tara.bt_player.set_active(false)
 	_tara.resolve.apply_tale_action(_tara.data.max_resolve * 0.4)
