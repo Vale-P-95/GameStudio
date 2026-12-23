@@ -42,6 +42,8 @@ func _ready() -> void:
 		button.disabled = _stores.coins < _fare
 		_buttons.append(button)
 	_close = MenuSheet.button(column, "UI.TRAVEL.STAY", close)
+	column.add_child(MenuFooter.create(true))
+	MenuSheet.reveal(column)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	(_buttons[0] if not _buttons.is_empty() else _close).grab_focus()
 

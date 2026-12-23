@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://p1kpvanyuiav"
-path="res://.godot/imported/plate_bones_0bb.glb-5214e372395939b3f212fa5c7d306409.scn"
+uid="uid://q8g03134t8ru"
+path="res://.godot/imported/coll_bird.glb-14ea5f1fca0ad037b471b5f88558e48d.scn"
 
 [deps]
 
-source_file="res://assets/art/3d/environments/hollow_plains/interiors/props/plate_bones_0bb.glb"
-dest_files=["res://.godot/imported/plate_bones_0bb.glb-5214e372395939b3f212fa5c7d306409.scn"]
+source_file="res://assets/art/3d/props/collectibles/coll_bird.glb"
+dest_files=["res://.godot/imported/coll_bird.glb-14ea5f1fca0ad037b471b5f88558e48d.scn"]
 
 [params]
 

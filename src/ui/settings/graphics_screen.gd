@@ -38,6 +38,8 @@ func _ready() -> void:
 		_rows[key] = MenuSheet.button(row, "", cycle.bind(key))
 		_rows[key].custom_minimum_size.x = UiKit.px(220)
 	MenuSheet.button(column, "UI.GRAPHICS.DONE", close)
+	column.add_child(MenuFooter.create(true))
+	MenuSheet.reveal(column)
 	_refresh()
 	_was_paused = get_tree().paused
 	get_tree().paused = true

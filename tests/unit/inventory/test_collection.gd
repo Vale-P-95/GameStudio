@@ -63,3 +63,18 @@ func test_the_notebook_page_hides_what_is_missing() -> void:
 	assert_str(page.entry_of(&"serpent_token").text).is_equal("· · · · ·")
 	page.entry_of(&"serpent_token").pressed.emit()
 	assert_str(page.shown_text()).is_equal(tr("COLL.SERPENT_TOKEN.HINT"))
+
+
+func test_every_land_row_has_texts_and_a_model() -> void:
+	var collection := Collection.new()
+	var seen := {}
+	for land: String in Collection.LANDS:
+		for row: Dictionary in collection.rows(land):
+			var id := StringName(row["id"])
+			assert_bool(seen.has(id)).is_false()
+			seen[id] = true
+			for what in ["NAME", "TEXT", "HINT"]:
+				var key := Collection.key(id, what)
+				assert_str(tr(key)).is_not_equal(key)
+			var model := CollectibleSpot.MODELS % String(row["model"])
+			assert_bool(ResourceLoader.exists(model)).is_true()

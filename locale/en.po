@@ -320,6 +320,9 @@ msgstr "Knife"
 msgid "UI.PROP.CHISEL"
 msgstr "Chisel"
 
+msgid "UI.PROP.MALLET"
+msgstr "Mallet"
+
 msgid "UI.PROP.COIL"
 msgstr "Rope coil"
 
@@ -1187,6 +1190,12 @@ msgstr "High"
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
 
+msgid "UI.FOOTER.CHOOSE"
+msgstr "Choose"
+
+msgid "UI.FOOTER.BACK"
+msgstr "Back"
+
 msgid "UI.COLL.FAMILY.KEEPSAKE"
 msgstr "Keepsakes"
 
@@ -1762,3 +1771,216 @@ msgstr "East Road Shelter"
 
 msgid "UI.TRAVEL.REFUGE.HP09"
 msgstr "The Shelter"
+
+msgid "UI.COLL.LAND.STILLMERE"
+msgstr "Stillmere"
+
+msgid "UI.COLL.LAND.CEDAR_DEEP"
+msgstr "Cedar Deep"
+
+msgid "COLL.CD_STUB_GLOVE.NAME"
+msgstr "A two-fingered mitten"
+
+msgid "COLL.CD_STUB_GLOVE.TEXT"
+msgstr "Sewn narrow on purpose. Whoever wore it had stopped counting the fingers they lost."
+
+msgid "COLL.CD_STUB_GLOVE.HINT"
+msgstr "Where old hands still warm themselves by a fire."
+
+msgid "COLL.CD_AXE_HEAD.NAME"
+msgstr "A rusted axe head"
+
+msgid "COLL.CD_AXE_HEAD.TEXT"
+msgstr "It never touched the trunk. Someone buried it at the line and walked home without it."
+
+msgid "COLL.CD_AXE_HEAD.HINT"
+msgstr "Where the sound of axes stops."
+
+msgid "COLL.CD_CARVED_BIRD.NAME"
+msgstr "A carved bird"
+
+msgid "COLL.CD_CARVED_BIRD.TEXT"
+msgstr "Cedar, whittled small. A child was told it would call their father home."
+
+msgid "COLL.CD_CARVED_BIRD.HINT"
+msgstr "By the hut where bread is baked for someone lost."
+
+msgid "COLL.CD_TALLY_STICK.NAME"
+msgstr "A tally stick"
+
+msgid "COLL.CD_TALLY_STICK.TEXT"
+msgstr "Forty notches for trunks. Eleven shorter ones, on the other side."
+
+msgid "COLL.CD_TALLY_STICK.HINT"
+msgstr "Where a lord counts everything."
+
+msgid "COLL.CD_IRON_HOOK.NAME"
+msgstr "An iron hook"
+
+msgid "COLL.CD_IRON_HOOK.TEXT"
+msgstr "Not forged by anyone here. The bark around it was scored from above."
+
+msgid "COLL.CD_IRON_HOOK.HINT"
+msgstr "Look up, then look at your feet."
+
+msgid "COLL.CD_TEAR_VIAL.NAME"
+msgstr "A stoppered vial"
+
+msgid "COLL.CD_TEAR_VIAL.TEXT"
+msgstr "The water in it is salt, and warm, and nobody will say why they kept it."
+
+msgid "COLL.CD_TEAR_VIAL.HINT"
+msgstr "In the glade where something wept its way out of a sack."
+
+msgid "COLL.CD_HORN_CUP.NAME"
+msgstr "A horn cup"
+
+msgid "COLL.CD_HORN_CUP.TEXT"
+msgstr "Left full for a traveller. The traveller is late."
+
+msgid "COLL.CD_HORN_CUP.HINT"
+msgstr "A hunter's resting hollow before the last climb."
+
+msgid "COLL.CD_SALT_POUCH.NAME"
+msgstr "A pouch of salt"
+
+msgid "COLL.CD_SALT_POUCH.TEXT"
+msgstr "Tied with red thread. Bread and salt, so the road gives you back."
+
+msgid "COLL.CD_SALT_POUCH.HINT"
+msgstr "Near the stump where offerings are left."
+
+msgid "COLL.CD_CLAY_PIPE.NAME"
+msgstr "A clay pipe"
+
+msgid "COLL.CD_CLAY_PIPE.TEXT"
+msgstr "Still smells of resin. Someone waited out a storm here and left in a hurry."
+
+msgid "COLL.CD_CLAY_PIPE.HINT"
+msgstr "A shelter far to the east, where storms are announced."
+
+msgid "COLL.CD_FOX_PEARL.NAME"
+msgstr "A dull white bead"
+
+msgid "COLL.CD_FOX_PEARL.TEXT"
+msgstr "Worn smooth by a mouth, not by water."
+
+msgid "COLL.CD_FOX_PEARL.HINT"
+msgstr "At the far western shrine, on the fox's trail."
+
+msgid "COLL.CD_TALE_CAIRNS.NAME"
+msgstr "Eleven cairns"
+
+msgid "COLL.CD_TALE_CAIRNS.TEXT"
+msgstr "Eleven names, scratched with a nail. Under each one, the same word: sent."
+
+msgid "COLL.CD_TALE_CAIRNS.HINT"
+msgstr "Where the stones are piled, near the great cedars."
+
+msgid "COLL.CD_TALE_SEVEN.NAME"
+msgstr "The stone of seven marks"
+
+msgid "COLL.CD_TALE_SEVEN.TEXT"
+msgstr "Seven marks, one above another. Someone has struck through none of them."
+
+msgid "COLL.CD_TALE_SEVEN.HINT"
+msgstr "Beyond the keeper, where the forest is oldest."
+
+msgid "COLL.CD_TALE_CISTERN.NAME"
+msgstr "The cistern wall"
+
+msgid "COLL.CD_TALE_CISTERN.TEXT"
+msgstr "A margin, scratched in a slanted hand: what is short is not finished."
+
+msgid "COLL.CD_TALE_CISTERN.HINT"
+msgstr "Behind the refuge, where water is kept."
+
+msgid "COLL.CD_TALE_LEDGER.NAME"
+msgstr "Fell's ledger post"
+
+msgid "COLL.CD_TALE_LEDGER.TEXT"
+msgstr "Trunks in one column, wages in another. Nothing is written for the dead."
+
+msgid "COLL.CD_TALE_LEDGER.HINT"
+msgstr "A post in the timber yard."
+
+msgid "COLL.CD_TALE_SPRING.NAME"
+msgstr "The cutters' spring"
+
+msgid "COLL.CD_TALE_SPRING.TEXT"
+msgstr "A song in four lines. The last one asks the listener to leave the tall ones standing."
+
+msgid "COLL.CD_TALE_SPRING.HINT"
+msgstr "By a spring near the old camp."
+
+msgid "COLL.CD_SKETCH_ROW.NAME"
+msgstr "The felled row"
+
+msgid "COLL.CD_SKETCH_ROW.TEXT"
+msgstr "From here the trunks look like houses lying down."
+
+msgid "COLL.CD_SKETCH_ROW.HINT"
+msgstr "A vista over the cedars already cut."
+
+msgid "COLL.CD_SKETCH_MARKER.NAME"
+msgstr "The ridge climb"
+
+msgid "COLL.CD_SKETCH_MARKER.TEXT"
+msgstr "Rope, rock, and very far below, the thread of the run."
+
+msgid "COLL.CD_SKETCH_MARKER.HINT"
+msgstr "Where the rock is marked for climbing."
+
+msgid "COLL.CD_SKETCH_FIRES.NAME"
+msgstr "Seven fires, far off"
+
+msgid "COLL.CD_SKETCH_FIRES.TEXT"
+msgstr "The sound of the forest draws back. You draw what is left."
+
+msgid "COLL.CD_SKETCH_FIRES.HINT"
+msgstr "From here the seven fires can be seen."
+
+msgid "COLL.CD_SKETCH_GIANT.NAME"
+msgstr "The giant that fell alone"
+
+msgid "COLL.CD_SKETCH_GIANT.TEXT"
+msgstr "No axe. It was only very old."
+
+msgid "COLL.CD_SKETCH_GIANT.HINT"
+msgstr "A cedar as wide as a house, lying on the way back."
+
+msgid "COLL.CD_RECIPE_RESIN.NAME"
+msgstr "Cedar resin salve"
+
+msgid "COLL.CD_RECIPE_RESIN.TEXT"
+msgstr "Resin, tallow, a little ash. Spread thin; it pulls the splinter and keeps the wound."
+
+msgid "COLL.CD_RECIPE_RESIN.HINT"
+msgstr "Kept by the old cutters."
+
+msgid "COLL.CD_RECIPE_BREAD.NAME"
+msgstr "Bread for a road"
+
+msgid "COLL.CD_RECIPE_BREAD.TEXT"
+msgstr "Rye, coarse salt, baked flat. One piece to eat, one to leave."
+
+msgid "COLL.CD_RECIPE_BREAD.HINT"
+msgstr "The woodcutter's wife writes it down."
+
+msgid "COLL.CD_PAGE_WATCH.NAME"
+msgstr "A torn page: the watchman"
+
+msgid "COLL.CD_PAGE_WATCH.TEXT"
+msgstr "\"...he was not hired. He was given, as one gives a dog to a neighbour.\""
+
+msgid "COLL.CD_PAGE_WATCH.HINT"
+msgstr "Near the second rope bridge."
+
+msgid "COLL.CD_PAGE_KEEPER.NAME"
+msgstr "A torn page: the voices"
+
+msgid "COLL.CD_PAGE_KEEPER.TEXT"
+msgstr "\"...if it answers you in your own voice, do not ask it the way.\""
+
+msgid "COLL.CD_PAGE_KEEPER.HINT"
+msgstr "A hollow in the west that repeats what you say."

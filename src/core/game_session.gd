@@ -48,10 +48,17 @@ var journey := Journey.new()
 ## Refuges read and roads walked (D-062). Saved under "travel".
 var travel := TravelLog.new()
 
+## Which device the player last used, for prompts and menu footers.
+var glyphs: InputGlyphs
+
 var _saveables: Dictionary[String, Object] = {}
 
 
 func _ready() -> void:
+	# Prompts follow the device even while a menu holds the game.
+	glyphs = InputGlyphs.new()
+	glyphs.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(glyphs)
 	register_saveable("bestiary", bestiary)
 	register_saveable("stores", stores)
 	register_saveable("props", props)
