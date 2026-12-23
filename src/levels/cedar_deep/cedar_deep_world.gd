@@ -119,6 +119,10 @@ func _init() -> void:
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_EARTH
+	# Forest paths: moss eats into them, needles cover them.
+	ground.path_ragged = 2.6
+	ground.path_threadbare = 0.45
+	ground.path_litter = 0.35
 
 
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.

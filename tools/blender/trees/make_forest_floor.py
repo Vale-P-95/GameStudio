@@ -4,7 +4,7 @@ surface, "cut" (texture tree_<species>_cut.png: growth rings on the left; fungi 
 and steel below on the right).
 
 Usage: python make_forest_floor.py <recipe> <out_dir> [--seed N] [--name NAME]
-Logs and roots lie along +X. A log is centred on its middle; a root starts at the origin.
+Logs and roots lie along +X. A log and an arched root are centred on their middle; a root starts at the origin.
 """
 
 import argparse
@@ -26,6 +26,8 @@ RECIPES = {
                     "moss": 1.7, "bark_metres": 1.7},
     "log": {"kind": "log", "length": 13.0, "radius": 0.85, "bark_metres": 1.7, "fungi": 5, "stubs": 5},
     "root": {"kind": "root", "length": 9.0, "radius": 0.36, "bark_metres": 1.0, "forks": 2},
+    # Roots with no trunk in sight (concept cedar-deep.jpg): they come out of the ground, arch and dive again.
+    "root_arch": {"kind": "arch", "length": 6.4, "radius": 0.23, "rise": 0.50, "bark_metres": 0.8, "strands": 3},
     "axe": {"kind": "axe", "length": 1.45},
     # The cut alders of Stillmere: mossy stumps that sprout again, thinner logs and roots.
     "stump_alder": {"kind": "stump", "radius": 0.46, "cut": 0.80, "height": 60.0, "roots": (6, 1.6, 1.0),
@@ -216,6 +218,27 @@ def root(bark, _cut, spec, rng, lod):
         run(points[i], math.atan2(ahead[1], ahead[0]) + way * 0.7, length * (0.42 - 0.08 * k), r[i] * 0.72)
 
 
+def arch(bark, _cut, spec, rng, lod):
+    """A few roots twisted together. Both ends of each lie under the ground, so no cut shows."""
+    def share(q, out):
+        # Moss on the back of the root, earth on its flanks.
+        return 0.40 + 0.60 * max(0.0, min(1.0, out[2] + 0.5)), 0.62 - 0.34 * max(0.0, out[2])
+
+    for k in range(spec["strands"]):
+        big = 1.0 - 0.27 * k
+        long, thick = spec["length"] * (big if k else 1.0), spec["radius"] * big
+        t = np.linspace(0, 1, 29)[:: lod["step"]]
+        t = np.append(t, 1.0) if t[-1] < 1 else t
+        phase, humps = rng.uniform(0, 6.28), rng.uniform(1.6, 2.5)
+        x = (t - 0.5) * long + rng.uniform(-0.5, 0.5) * k
+        y = 0.42 * np.sin(1.5 * math.pi * t + phase) * (1 + 0.3 * k) + rng.uniform(-0.6, 0.6) * k
+        up = np.clip(np.sin(math.pi * t), 0, 1) ** 0.55
+        z = spec["rise"] * big * up * (0.30 + 0.70 * np.abs(np.sin(humps * math.pi * t + phase)))
+        z -= (thick + 0.16) * (1 - up) ** 1.2 + thick * 0.35
+        r = thick * (0.62 + 0.38 * np.sin(math.pi * t)) * (1 + 0.12 * np.sin(9 * t + phase)) * (1 - 0.35 * t)
+        pipe(bark, np.stack([x, y, z], 1), r, max(5, lod["ring"] // 2), spec["bark_metres"], share)
+
+
 def axe(bark, cut, spec, _rng, lod):
     """Handle in the ground, head up. The curved handle is a little forward of the head."""
     t = np.linspace(0, 1, 9)[:: min(lod["step"], 4)]
@@ -326,7 +349,7 @@ def main():
     report = {"name": name, "recipe": args.recipe, "seed": args.seed, "lods": []}
     for level, lod in enumerate(LODS):
         parts = [Mesh() for _ in materials]
-        {"stump": stump, "log": log, "root": root, "axe": axe, "board": board, "post": post}[spec["kind"]](*parts[:2], spec, np.random.default_rng(args.seed), lod)
+        {"stump": stump, "log": log, "root": root, "arch": arch, "axe": axe, "board": board, "post": post}[spec["kind"]](*parts[:2], spec, np.random.default_rng(args.seed), lod)
         if "shoots" in spec:
             shoots(parts[0], parts[2], spec, lod)
         obj = to_object(f"{name}_LOD{level}", parts, materials)
