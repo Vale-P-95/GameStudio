@@ -20,6 +20,7 @@ var stores := Stores.new()
 var props := PropState.new()
 ## Wren's skills and points. Saved under "skills".
 var skills := SkillTree.new()
+var collection := Collection.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
 ## Onboarding hints, shown once each. Saved under "hints".
@@ -55,6 +56,7 @@ func _ready() -> void:
 	register_saveable("stores", stores)
 	register_saveable("props", props)
 	register_saveable("skills", skills)
+	register_saveable("collection", collection)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
