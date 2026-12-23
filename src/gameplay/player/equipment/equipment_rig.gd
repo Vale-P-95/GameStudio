@@ -10,6 +10,8 @@ extends Node
 ## Group of accessory models, so they can be cleared on outfit change.
 const FLAT_META := &"stow_flat"
 const LIFT_META := &"stow_lift"
+## How fast the carrying arm takes over from the clip, and lets go, per second.
+const CARRY_EASE := 8.0
 const ACCESSORY_GROUP := &"equipment_accessory"
 ## Group of the quick-tool model held during the gesture.
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
@@ -42,6 +44,8 @@ const OUTFIT_BODY := "OutfitBody"
 )
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
+## Long weapons, carried upright between blows and held in both hands on guard.
+@export var carried_long: Array[StringName] = [&"pole"]
 @export var back_bone: StringName = &"DEF-spine.003"
 ## Stowed weapons cross the back diagonally, 30 degrees from the spine, head up
 ## over the right shoulder. +Y points away from the back; how far out they ride
@@ -84,6 +88,8 @@ const OUTFIT_BODY := "OutfitBody"
 @export var wear: CoatWear
 
 var _bow: BowVisual
+var _haft: HaftCarry
+var _hands_free := false
 
 
 func _ready() -> void:
@@ -286,8 +292,76 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 
 
 func _process(delta: float) -> void:
+	_carry_weapon(delta)
 	if _bow != null and is_instance_valid(_bow) and player != null:
 		_bow.follow(player.shooter.draw_amount(), player.shooter.fired, delta)
+
+
+## Sets the arm that carries a long weapon, between blows (HaftCarry).
+func _carry_weapon(delta: float) -> void:
+	if _haft == null:
+		_add_haft_carry()
+	if _haft == null:
+		return
+	var weapon := player.current_weapon()
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	var wanted := HaftCarry.Stance.NONE
+	var shown := not _hands_free and player.state in [Player.State.MOVE, Player.State.BLOCK]
+	if shown and player.is_on_floor():
+		if carried_long.has(family):
+			var blocking := player.state == Player.State.BLOCK
+			wanted = HaftCarry.Stance.GUARD if blocking else HaftCarry.Stance.CARRY
+		elif family == &"blade" and player.state == Player.State.MOVE and _moving():
+			wanted = HaftCarry.Stance.LOW
+		elif family == &"shortbow" and player.state == Player.State.MOVE:
+			wanted = HaftCarry.Stance.BOW
+	if wanted != HaftCarry.Stance.NONE:
+		_haft.stance = wanted
+	var target := 0.0 if wanted == HaftCarry.Stance.NONE else 1.0
+	_haft.influence = move_toward(_haft.influence, target, delta * CARRY_EASE)
+	_haft.active = _haft.influence > 0.0
+
+
+func _moving() -> bool:
+	return Vector2(player.velocity.x, player.velocity.z).length() > 0.5
+
+
+func _add_haft_carry() -> void:
+	if player == null or skeleton == null:
+		return
+	var socket := skeleton.find_child("PoleSocket", true, false) as Node3D
+	var animations := player.find_children("*", "AnimationPlayer", true, false)
+	if socket == null or animations.is_empty():
+		return
+	var animator := animations[0] as AnimationPlayer
+	_haft = HaftCarry.new()
+	_haft.name = "HaftCarry"
+	_haft.player = player
+	_haft.right_socket = socket.transform
+	_haft.left_socket = off_hand_offset
+	_haft.right_fist = _fist(animator, &"Pole_Idle", ".R")
+	_haft.left_fist = _fist(animator, &"Punch_Enter", ".L")
+	_haft.active = false
+	_haft.influence = 0.0
+	skeleton.add_child(_haft)
+
+
+## The finger rotations of one hand at the end of `clip`.
+func _fist(
+	animator: AnimationPlayer, clip: StringName, side: String
+) -> Dictionary[StringName, Quaternion]:
+	var out: Dictionary[StringName, Quaternion] = {}
+	if not animator.has_animation(clip):
+		return out
+	var anim := animator.get_animation(clip)
+	for track in anim.get_track_count():
+		if anim.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var bone := String(anim.track_get_path(track).get_concatenated_subnames())
+		var finger := bone.contains("f_") or bone.contains("thumb")
+		if finger and bone.ends_with(side):
+			out[StringName(bone)] = anim.rotation_track_interpolate(track, anim.length)
+	return out
 
 
 ## The model of the bow in the left hand, or null.
@@ -405,6 +479,7 @@ func show_quick_tool(tool: QuickToolData) -> void:
 ## Takes the weapon out of Wren's hands while she handles something else, and
 ## gives it back.
 func set_hands_free(free: bool) -> void:
+	_hands_free = free
 	for hand: Node in [hand_mount, slot(off_hand_bone)]:
 		if hand == null:
 			continue

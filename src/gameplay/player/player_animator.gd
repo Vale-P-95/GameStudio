@@ -122,7 +122,7 @@ const STEP_FALLBACK := &"skid"
 const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Sling_Aim"]
 ## Grip idle of each weapon family: shown standing still and on guard.
 const FAMILY_IDLES := {
-	&"pole": &"Pole_Idle",
+	&"pole": &"Idle",
 	&"blade": &"combat/Blade_Guard",
 	&"twin": &"Twin_Idle",
 	&"maul": &"Maul_Idle",
