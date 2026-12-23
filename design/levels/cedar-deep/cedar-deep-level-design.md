@@ -202,6 +202,16 @@ P0: cedro gigante (tronco cilindrico 3,5 e 7 m di raggio), tronco caduto, ceppo,
 
 ---
 
+**Interni.** Cinque stanze sulla tavola approvata `cedar-deep-interni-concept.jpg`. Le porte stanno in `cedar_deep_rooms.json`. Confronto con la tavola: `production/qa/evidence/environments/cedar-deep-interni-2026-12-23.jpg`.
+
+| Casa | Stanza | Cosa racconta |
+| --- | --- | --- |
+| Casa lunga | `cd_long_house` | La squadra mangia e dorme insieme: tavolo apparecchiato sul tappeto intrecciato, camino di pietra, seghe e asce in fila, letti a soppalco. |
+| Capanna fra le radici | `cd_root_hut` | Chi raccoglie erbe, sotto il ceppo: radici che scendono dal soffitto, erbe e vasetti, il letto chiuso nell'armadio. |
+| Capanna a spioventi | `cd_a_frame` | Un taglialegna solo: stufa di ferro, pelle a terra, ceppo per tavolo, racchette da neve al muro. |
+| Capanna sui pali | `cd_stilt_hut` | Chi lavora le pelli: quelle tese ad asciugare, corna, coperta di pezze e il banco per la concia. |
+| Segheria | `cd_saw_hall` | La sala delle ruote dietro la porta rossa sul fondo: ingranaggi mossi dal fiume, il tronco sul carrello, assi, segatura. |
+
 ## 6. Piano di blockout (sessione prototipo)
 Stessa pipeline di Stillmere (`src/levels/stillmere/`: `StillmereLayout`, `StillmereWorld`, `StillmereArenaState`). Passi proposti:
 

@@ -54,7 +54,7 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 - **Distanze di dettaglio.** Bambù, aceri e pini cambiano modello a 16 e 46 m, il sottobosco a 12 e 30 m (`lod` e `cell` in `eight_vales_objects.json`).
 - **Suoni.** Vento di montagna ovunque, lo scroscio ai piedi delle due cascate, il ruscello lungo il borgo. Sono i suoni già presenti di Pianure e Cedar Deep: la valle non ha ancora un tema suo.
 
-- **Interni.** Dodici stanze per nove case, sulla tavola approvata `eight-vales-interni-concept.jpg`. Le porte stanno in `eight_vales_rooms.json`.
+- **Interni.** Quattordici stanze per undici case, sulla tavola approvata `eight-vales-interni-concept.jpg`. Le porte stanno in `eight_vales_rooms.json`.
 
 | Casa | Stanze | Cosa racconta |
 | --- | --- | --- |
@@ -67,6 +67,8 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 | Casa rossa sul ripiano | `ev_elders_house` | Old Tam e Old Edda (EV-1): sette letti rifatti, sette nastri, sette paia di scarpine; i cuscini usati sono due |
 | Casa col balcone | `ev_balcony_house`, `ev_balcony_up` | Cucina sotto, camera e panni tinti sopra, con la porta sul balcone |
 | Bottega del tè | `ev_tea_shop` | Graticci di foglie, tavolo della cernita, bilancia; due porte |
+| Torretta della porta | `ev_gate_room` | Chi sta di guardia qui aspetta i viandanti: il gong per annunciarli, il registro dei passaggi, i mantelli di paglia, gli stivali in fila e le lanterne di carta da finire. |
+| Padiglione ottagonale | `ev_pavilion_room` | Il posto dove il villaggio si ferma: panche sotto le vetrate, una partita di pietre lasciata a metà, la cetra, i nastri con le campanelle. |
 
 ## 5. Verifiche
 
