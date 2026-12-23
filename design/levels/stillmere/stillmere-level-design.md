@@ -588,3 +588,11 @@ Ogni zona è una scena separata. Il passaggio da una zona all'altra usa il caric
 - `PropVariety` (`src/levels/stillmere/prop_variety.gd`) varia usura, misure, giro e inclinazione degli oggetti ripetuti; case e passerelle cambiano solo l'usura.
 - Oltre il bordo: colline con chiome (`horizon.woods` nel file di arredo) e la sagoma lontana della rocca (F01).
 
+
+## Barche e pontili del villaggio (23/12/2026)
+
+Dal concept 05 e dalla tavola 43 dei trasporti: cinque barche nuove oltre a quella di canne (con la polena
+ad airone, da pesca con rete e nasse, coperta, chiatta, barchetta color miele), un pontile con le reti, un
+pontiletto stretto e le bricole. Costruttori in `tools/blender/village_kit/boats.py`, posizioni in
+`moorings()` di `gen_layout.py`. Le barche non hanno collisione solida per non chiudere il passaggio; i
+pontili si camminano. Il suolo non cambia.

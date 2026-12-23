@@ -8,6 +8,8 @@ render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specula
 #include "res://assets/art/shaders/wind.gdshaderinc"
 // Seconds of the water clock, shared with WaterWaves on the CPU so boats ride these waves.
 global uniform float water_time;
+// Toward the sun (xyz) and how hard it shines (w), set by DayNightCycle.
+global uniform vec4 sun_glint;
 // 0 keeps the surface flat (rivers), 1 is the lake swell.
 uniform float wave_height = 0.0;
 
@@ -39,6 +41,9 @@ uniform float roughness : hint_range(0.0, 1.0) = 0.05;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
 // Share of the open sky the surface gives back: low for a shaded pool that shows its bed.
 uniform float sky_shine : hint_range(0.0, 1.0) = 0.5;
+// Stars of sun on the waves, thickest toward the sun: 0 off.
+uniform float glitter : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 glitter_color : source_color = vec3(1.0, 0.95, 0.8);
 uniform float fresnel_power = 4.0;
 uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.12;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
@@ -165,6 +170,19 @@ void vertex() {
 	NORMAL = normalize(vec3(-grad.x * wave_height, 1.0, -grad.y * wave_height));
 }
 
+// One four-pointed star per cell of the sea, each twinkling in its own time. The cells double
+// with the distance, so the stars stay a few pixels wide instead of turning into noise.
+float star_field(vec2 at, float away) {
+	float size = 0.3 * pow(2.0, floor(log2(max(away / 14.0, 1.0))));
+	vec2 id = floor(at / size);
+	float luck = fract(sin(dot(id, vec2(127.1, 311.7))) * 43758.5453);
+	float other = fract(luck * 71.7);
+	vec2 p = fract(at / size) - 0.5 - (vec2(luck, other) - 0.5) * 0.5;
+	float star = smoothstep(0.012, 0.0, abs(p.x * p.y)) * smoothstep(0.26, 0.02, length(p));
+	float twinkle = pow(max(sin(TIME * (1.6 + other * 2.4) + luck * 6.2831853), 0.0), 8.0);
+	return star * twinkle * step(0.45, fract(luck * 13.3));
+}
+
 void fragment() {
 	// Water depth along the view ray: scene depth behind the surface minus the surface depth.
 	float raw = texture(depth_texture, SCREEN_UV).r;
@@ -207,6 +225,8 @@ void fragment() {
 			+ texture(normal_b, world_xz * 0.73 - wind_field.xy * TIME * 0.02).g * 0.45;
 	foam *= smoothstep(0.47, 0.56, tear) * foam_strength;
 	bool river = flow_length > 0.0;
+	// How far a stretch of river is, for the eye: 0 near, 1 across the plain.
+	float distant = 0.0;
 	vec2 along = vec2((UV.x - 0.5) * flow_width, UV.y);
 	vec2 velocity = vec2(0.0);
 	if (river) {
@@ -234,6 +254,7 @@ void fragment() {
 		float steps = smoothstep(0.1, 0.8, sin(UV.y * 0.8 + sin(UV.y * 0.23) * 2.0));
 		foam *= mix(1.0, 0.12 + 0.6 * steps * smoothstep(0.2, 0.6, fall), away);
 		col = mix(col, shallow_color * 0.8, away * 0.6);
+		distant = away;
 		// Darker and paler bands slide with the water, so the current reads even where it is calm.
 		col = mix(col, shallow_color * 1.5, smoothstep(0.5, 0.75, lace) * 0.3);
 	}
@@ -268,10 +289,20 @@ void fragment() {
 		seen = hit.rgb;
 	}
 
+	// From far off the sky and the sun on the thin course drew it as one white scratch.
+	mirror *= 1.0 - distant;
 	ALBEDO = col * (1.0 - mirror);
 	EMISSION = seen * mirror;
-	ROUGHNESS = mix(roughness, 1.0, foam);
-	SPECULAR = sky_shine;
+	ROUGHNESS = mix(roughness, 1.0, max(foam, distant));
+	SPECULAR = sky_shine * (1.0 - distant);
+	if (glitter > 0.0 && sun_glint.w > 0.0) {
+		vec3 to_eye = CAMERA_POSITION_WORLD - (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float toward = dot(normalize(-to_eye.xz), normalize(sun_glint.xz + vec2(1e-4)));
+		// A broad path under the sun and a few strays everywhere else.
+		float path = 0.12 + pow(max(toward, 0.0), 6.0);
+		EMISSION += glitter_color * glitter * sun_glint.w * path * 4.0
+				* star_field(world_xz + wind_field.xy * TIME * 0.1, length(to_eye));
+	}
 	float body = mix(alpha_shallow, alpha_deep, deep);
 	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));
 	// The ribbon of a river thins out at its own edges.

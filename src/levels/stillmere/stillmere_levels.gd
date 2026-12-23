@@ -22,6 +22,8 @@ const DECKS: Dictionary[String, float] = {
 	"marsh_pier_4": 4.0,
 	"marsh_pier_4_b": 4.0,
 	"marsh_pier_end": 4.0,
+	"marsh_pier_nets": 4.0,
+	"marsh_jetty_narrow": 4.0,
 	"marsh_catwalk_6": 6.0,
 }
 ## Rooms behind the doors of the houses.

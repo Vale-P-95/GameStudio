@@ -135,3 +135,34 @@ func _box(end: float) -> MeshInstance3D:
 	node.mesh = BoxMesh.new()
 	node.visibility_range_end = end
 	return node
+
+
+func test_a_large_piece_lives_until_its_edge_is_far() -> void:
+	var land: Node3D = auto_free(Node3D.new())
+	var river := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(200.0, 1.0, 10.0)
+	river.mesh = mesh
+	river.visibility_range_end = 100.0
+	land.add_child(river)
+	var soft: DrawDistance = auto_free(DrawDistance.new())
+	land.add_child(soft)
+
+	soft.soften(river)
+
+	assert_float(river.visibility_range_end).is_greater(200.0)
+
+
+func test_every_scatter_shader_dissolves_far_away() -> void:
+	for shader in [
+		"interior_kit",
+		"kit_leaves",
+		"kit_surface",
+		"land_line",
+		"storybook_bark",
+		"storybook_grass",
+		"storybook_leaves",
+		"storybook_stone",
+	]:
+		var path := "res://assets/art/shaders/%s.gdshader" % shader
+		assert_str((load(path) as Shader).code).contains("far_shown(")
