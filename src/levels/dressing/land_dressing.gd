@@ -22,6 +22,11 @@ const AFLOAT := 0.03
 const PATH_CLEARANCE := 3.0
 ## Sample distance for the slope check (m).
 const SLOPE_STEP := 2.0
+## Points around a trunk where the ground is read (`seat`).
+const SEAT_POINTS := 8
+## A patch that hugs the ground reads the slope over this step (m) and never leans more.
+const HUG_STEP := 0.6
+const HUG_LIMIT := 0.9
 ## Attempts per requested instance before the rule gives up.
 const ATTEMPTS_PER_INSTANCE := 6
 ## The same for a rule that grows only in one zone, where most candidates fall outside.
@@ -245,11 +250,15 @@ func _scatter(rule: Dictionary) -> void:
 			continue
 		if rule.get("afloat", false):
 			h = float_level()
+		if rule.has("seat"):
+			h = _seat(x, z, h, float(rule["seat"]) * scale)
 		h -= float(rule.get("sink", 0.0)) * scale
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
 		if rule.has("tilt"):
 			var lean := deg_to_rad(rng.randf_range(0.0, float(rule["tilt"])))
 			basis = basis.rotated(Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU), lean)
+		if rule.get("hug", false):
+			basis = _along_the_ground(x, z) * basis
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
@@ -501,6 +510,10 @@ func _add_bushes(
 		var at := transforms[members[i]]
 		if spec.has("lying"):
 			at = _laid(at.origin, at.basis, float(spec["lying"]) * 0.5)
+			# `middle`: how far the middle of the model is from its origin; `sink`: how deep it
+			# lies in the ground. Both in metres at scale 1.
+			at.origin -= at.basis.x * float(spec.get("middle", 0.0))
+			at.origin.y -= float(spec.get("sink", 0.0)) * at.basis.y.length()
 		at.origin -= middle
 		multi.set_instance_transform(i, at)
 		spots.append(at)
@@ -629,6 +642,32 @@ func _laid(at: Vector3, basis: Basis, half: float) -> Transform3D:
 	var across := along.cross(Vector3.UP).normalized()
 	var frame := Basis(along, across.cross(along), across).scaled_local(Vector3.ONE * size)
 	return Transform3D(frame, (ends[0] + ends[1]) * 0.5)
+
+
+## Height of a trunk `radius` metres wide on uneven ground: the lowest of its foot, so that no
+## side of it hangs in the air.
+func _seat(x: float, z: float, h: float, radius: float) -> float:
+	var low := h
+	for i in SEAT_POINTS:
+		var way := Vector2.from_angle(TAU * i / SEAT_POINTS) * radius
+		var level := float(_height_source.call(x + way.x, z + way.y))
+		if is_finite(level):
+			low = minf(low, level)
+	return low
+
+
+## Shears a flat patch along the slope under it: a mat of moss follows a mound, blades stay up.
+func _along_the_ground(x: float, z: float) -> Basis:
+	var h := float(_height_source.call(x, z))
+	var rise_x := (float(_height_source.call(x + HUG_STEP, z)) - h) / HUG_STEP
+	var rise_z := (float(_height_source.call(x, z + HUG_STEP)) - h) / HUG_STEP
+	if not is_finite(rise_x + rise_z):
+		return Basis.IDENTITY
+	return Basis(
+		Vector3(1.0, clampf(rise_x, -HUG_LIMIT, HUG_LIMIT), 0.0),
+		Vector3.UP,
+		Vector3(0.0, clampf(rise_z, -HUG_LIMIT, HUG_LIMIT), 1.0)
+	)
 
 
 ## Long roots that leave the trees of a cell and cross the ground. `spec`: model (list), each
