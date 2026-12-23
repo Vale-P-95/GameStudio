@@ -91,6 +91,25 @@ Le voci seguenti cambiano l'immagine. Non si applicano senza il via di Valerio, 
 | Distanza delle ombre, Distance Fade delle luci, atlas posizionale | Ombre e luci lontane, popping oltre il limite di luci | Basso (proprietà) | Ombre tagliate, luci che spariscono, popping | [lights_and_shadows.rst, 4.7](https://github.com/godotengine/godot-docs/blob/4.7/tutorials/3d/lights_and_shadows.rst) [V] |
 | Riduzione della risoluzione delle texture a distanza, streaming | VRAM di Stillmere | Non trattato nelle fonti lette | Grana e sfocatura dei mipmap | [N] |
 
+### Seconda passata: letteratura
+
+Fonti complete, con tag e link: [letteratura_2.md](../research_notes/Ottimizzazione%20Godot%20senza%20perdere%20qualit%C3%A0/letteratura_2.md) e [FONTI.md](../research_notes/Ottimizzazione%20Godot%20senza%20perdere%20qualit%C3%A0/FONTI.md) (sezione S2). Lette 9 fonti, una solo come abstract (GDC 2019). Nessuna fonte è stata rifiutata dal proxy. Non ho trovato voci JCGT, I3D 2024 o HPG 2025 pertinenti: restano da cercare con titoli precisi.
+
+| Tecnica | Lossless o lossy | Problema | Effort in Godot 4.7 | Fonte |
+|---|---|---|---|---|
+| Vento per oggetto calcolato nel vertex shader, senza un drawcall per cluster | Lossless | (b) draw call di erba e canne | Ore, shader spaziale. Esempio Godot non verificato [N] | [GPU Gems cap. 7](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-7-rendering-countless-blades-waving-grass) [V] |
+| Culling dei fili per frustum e orientamento, poi disegno indiretto (Jahrmann, I3D 2017) | Lossless per frustum e orientamento; lossy per distanza | (b), (d) | Giorni o settimane. Serve compute o RenderingDevice; un MultiMesh con culling per chunk è la versione semplice [I] | [Jahrmann 2017](https://www.cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG/JAHRMANN-2017-RRTG-draft.pdf) [V]: 123 fps a 1024x768 su GTX 780M con 397 881 fili, circa tre quarti scartati |
+| Budget di primitive con immagini a layer per la geometria lontana (Aliaga 1999) | Lossy | (b), (d) | Settimane, con preprocessing. Non pratico senza GDExtension [I] | [Aliaga 1999](https://www.cs.purdue.edu/cgvlab/www/resources/papers/Aliaga-SIGGRAPH-1999-Automatic_Image_Placement_to_Provide_A_Guaranteed_Frame_Rate.pdf) [V] |
+| Erba come billboard o fili tessellati a LOD (Habel 2007; Jahrmann 2013) | Lossy a distanza | (b) | Giorni (billboard) o settimane (tessellation, non esposta in modo semplice in Godot 4.7) [I] | [Habel 2007](https://www.cg.tuwien.ac.at/research/publications/2007/Habel_2007_IAG/Habel_2007_IAG-Preprint.pdf) [V]; [Jahrmann 2013](https://www.cg.tuwien.ac.at/research/publications/2013/JAHRMANN-2013-IGR/JAHRMANN-2013-IGR-paper.pdf) [V] |
+| Ombre tracciate per frustum mescolate con PCSS (HFTS, NVIDIA) | Lossy rispetto a PCSS | (c) | Settimane, shader di luce. Non nel renderer 4.7 [I] | [Story 2016](https://developer.download.nvidia.com/gameworks/events/GDC2016/jstory_hfts.pdf) [V], slide senza numeri in ms |
+| Ombre statiche compresse in octree/DAG (Sintorn 2014) | Lossless sui dati, ma solo per luci e geometria statiche | (c), (a) | Molto alto, ricerca. Idea applicabile: lightmap statiche [I] | [Sintorn 2014](https://www.cse.chalmers.se/~d00sint/CompressedShadowsPreprint.pdf) [V] |
+
+Sintesi:
+- Le tecniche lossless per erba e vegetazione sono il vento per oggetto nel vertex shader e il culling per frustum e orientamento con disegno indiretto. Entrambe attaccano il problema (b).
+- Per le ombre (c) nessuna fonte letta offre un'opzione lossless applicabile in Godot 4.7 senza ricerca o GDExtension. Il primo passo resta misurare il costo per cascata.
+- Per la VRAM (a) le fonti lette non trattano lo streaming di texture. Da cercare nella terza passata.
+- Il GDC 2019 di Sony (God of War, vento e card-cluster LOD) è a pagamento: letto solo l'abstract [N].
+
 ## Impostazioni Godot 4.7 verificate dal sorgente
 
 Nomi e default dal sorgente RST del branch 4.7. Dove il default non è riportato, la cella lo dice. I nomi interni dei project setting vanno confermati nell'editor [I].
