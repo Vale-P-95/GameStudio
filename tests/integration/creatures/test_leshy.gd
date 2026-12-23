@@ -73,7 +73,8 @@ func test_he_never_changes_size() -> void:
 	_man.appear(Vector2.ZERO, Vector2(0.0, 5.0))
 	_man.gesture(&"Vanish")
 	var model := _man.get_node("Model") as Node3D
-	for frame in 700:
+	var deadline := Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 		assert_vector(model.scale).is_equal(Vector3.ONE)
 		assert_vector(_man._trunk.scale).is_equal(Vector3.ONE)
@@ -110,7 +111,8 @@ func test_the_gestures_come_one_after_the_other() -> void:
 	_man.gesture(&"Laugh")
 	_man.gesture(&"Vanish")
 	var seen: Array[String] = []
-	for frame in 700:
+	var deadline := Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 		var clip := String(_man.current_clip())
 		if clip != "" and (seen.is_empty() or seen.back() != clip):
