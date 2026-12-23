@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_bone_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_bone_normal.webp" id="3"]
+
+[resource]
+resource_name = "wax"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.8510, 0.6431, 0.2549, 1)
+shader_parameter/dark_colour = Color(0.6588, 0.4549, 0.1373, 1)
+shader_parameter/grime = 0.6
+shader_parameter/inner_colour = Color(0.6588, 0.3922, 0.0588, 1)
+shader_parameter/inner_energy = 0.14
+shader_parameter/light_colour = Color(0.9451, 0.8039, 0.4863, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 0.4
+shader_parameter/roughness = 0.36
+shader_parameter/tiles = Vector2(9.0, 9.0)
+shader_parameter/wear = 0.4
+shader_parameter/worn_colour = Color(0.9647, 0.8627, 0.6118, 1)

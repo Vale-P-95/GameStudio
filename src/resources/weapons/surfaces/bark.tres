@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_wood_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_wood_normal.webp" id="3"]
+
+[resource]
+resource_name = "bark"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.3647, 0.2667, 0.1882, 1)
+shader_parameter/contrast = 1.6
+shader_parameter/dark_colour = Color(0.2196, 0.1569, 0.1098, 1)
+shader_parameter/grime = 0.75
+shader_parameter/light_colour = Color(0.4902, 0.3765, 0.2745, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 1.2
+shader_parameter/roughness = 0.9
+shader_parameter/tiles = Vector2(9.0, 4.0)
+shader_parameter/wear = 0.45
+shader_parameter/worn_colour = Color(0.5255, 0.4118, 0.2980, 1)
+shader_parameter/worn_roughness = 0.42

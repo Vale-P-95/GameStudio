@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_bone_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_bone_normal.webp" id="3"]
+
+[resource]
+resource_name = "trace_narrows"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.5608, 0.4353, 0.7686, 1)
+shader_parameter/dark_colour = Color(0.3451, 0.2471, 0.5255, 1)
+shader_parameter/grime = 0.0
+shader_parameter/inner_colour = Color(0.4510, 0.2706, 0.7529, 1)
+shader_parameter/inner_energy = 0.9
+shader_parameter/light_colour = Color(0.7333, 0.6275, 0.9098, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.35
+shader_parameter/tiles = Vector2(20.0, 20.0)
+shader_parameter/wear = 0.0
