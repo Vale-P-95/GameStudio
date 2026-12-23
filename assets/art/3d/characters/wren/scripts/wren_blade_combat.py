@@ -676,7 +676,7 @@ def bow_pose(d, breath=0.0, past=0.0, tip_over=0.0, lower=0.0):
     apply(body)
     ahead, up = vec(0.0, 0.0, 1.0), vec(0.0, 1.0, 0.0)
     head = PB["DEF-head"].head.copy()
-    anchor = head + vec(-0.035, 0.035, 0.07)
+    anchor = head + vec(-0.095, 0.02, 0.07)  # beside the cheek
     pitch, drop, closer = bow_raise(d if lower <= 0.0 else 1.0 - lower)
     turn = pitch_matrix(pitch)
     forward, rise = turn @ ahead, turn @ up

@@ -46,17 +46,31 @@ func test_a_full_draw_hits_about_twice_as_hard_and_flies_faster() -> void:
 	assert_int(_quiver_arrows()).is_equal(7)
 
 
-func test_wren_draws_the_string_with_the_right_hand() -> void:
-	await _aim(100)
-	var animator: PlayerAnimator = _player.find_children("*", "PlayerAnimator", true, false)[0]
-	assert_str(animator.current).is_equal("archer_aim")
+func test_the_fingers_stay_on_the_string_through_the_whole_draw() -> void:
 	var rig: Skeleton3D = _player.find_children("*", "Skeleton3D", true, false)[0]
-	var hand := rig.global_transform * rig.get_bone_global_pose(rig.find_bone("DEF-hand.R")).origin
-	var nocked: Node3D = _bow().get("_arrow")
-	assert_float(hand.distance_to(nocked.global_position)).is_less(0.16)
+	var fingers: Array[BoneAttachment3D] = []
+	for bone in StringHand.HOOK:
+		var mount := BoneAttachment3D.new()
+		mount.bone_name = bone
+		rig.add_child(mount)
+		fingers.append(mount)
+	var animator: PlayerAnimator = _player.find_children("*", "PlayerAnimator", true, false)[0]
+	_player.input.sling_pressed = true
+	_player.input.sling_held = true
+	await PhysicsTicks.run(self, 22)
+	# Standing, then sidestepping, from the first pull to the full draw.
+	var worst := 0.0
+	for tick in 100:
+		_player.input.move = Vector2(1, 0) if tick > 50 else Vector2.ZERO
+		await PhysicsTicks.run(self, 1)
+		await await_idle_frame()
+		var hand := fingers[0].global_position.lerp(fingers[1].global_position, 0.5)
+		worst = maxf(worst, hand.distance_to(_bow().string_point()))
+	assert_float(worst).is_less(0.015)
+	assert_str(animator.current).is_equal("archer_aim")
 	_player.input.sling_held = false
-	await PhysicsTicks.run(self, 6)
-	assert_str(animator.current).is_equal("archer_release")
+	await PhysicsTicks.run(self, 3)
+	assert_float(_bow().draw).is_equal(0.0)
 
 
 func test_the_attack_buttons_shoot_too() -> void:

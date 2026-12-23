@@ -71,6 +71,8 @@ const LEG_BONES: Array[String] = ["thigh", "shin", "foot", "toe"]
 ## The archery poses sink the hips into the stance; walking legs need them back
 ## up by this much, or the feet go under the ground.
 const AIM_WALK_LIFT := 0.1
+## Seconds the right hand takes to reach the string as Wren takes aim.
+const STRING_GRAB := 0.14
 const RELEASE_TIME := 0.5
 ## Directional side steps (piano animazioni e controlli, PR 4). Added to the
 ## tree only when Wren's .glb has the clip; until then the step shows a quick
@@ -204,6 +206,7 @@ var _was_on_floor := true
 var _idle_node: AnimationNodeAnimation
 var _aim_walk := false
 var _aim_lift := 0.0
+var _string_hand: StringHand
 var _draw := 0.0
 var _gait_speed := 0.0
 
@@ -213,6 +216,7 @@ func _ready() -> void:
 		return
 	add_combat_clips(animation_player)
 	_build_tree()
+	_add_string_hand()
 	player.state_changed.connect(_on_state_changed)
 	player.landed.connect(_on_landed)
 	player.attack_started.connect(_on_attack_started)
@@ -240,6 +244,7 @@ func _physics_process(delta: float) -> void:
 		_follow_draw(flat.length(), delta)
 	elif _aim_lift > 0.0:
 		_lift_model(move_toward(_aim_lift, 0.0, delta))
+	_hold_string(delta)
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
 	# One-shots that end on their own (land, skid) return to "move" by timer.
 	if current in [&"land", &"skid", &"pickup", &"reach"] and wanted == &"move":
@@ -260,6 +265,42 @@ func _follow_draw(speed: float, delta: float) -> void:
 	tree.set(&"parameters/archer_aim/legs/blend_amount", walking)
 	_lift_model(walking * AIM_WALK_LIFT)
 	tree.set(&"parameters/archer_aim/scale/scale", gait_time_scale(minf(speed, aim_speed)))
+
+
+func _add_string_hand() -> void:
+	var model := animation_player.get_node(animation_player.root_node)
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return
+	_string_hand = StringHand.new()
+	_string_hand.name = "StringHand"
+	_string_hand.influence = 0.0
+	_string_hand.active = false
+	var skeleton := skeletons[0] as Skeleton3D
+	skeleton.modifier_callback_mode_process = (
+		Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS
+	)
+	skeleton.add_child(_string_hand)
+
+
+## Puts the right hand on the string while Wren aims a bow; lets go at once when
+## the arrow is loosed, and eases off when the draw is cancelled.
+func _hold_string(delta: float) -> void:
+	if _string_hand == null:
+		return
+	var holding := current == &"archer_aim" and player.state == Player.State.AIM
+	var loosed := current == &"archer_release" or player.shooter.fired
+	var wanted := 1.0 if holding else 0.0
+	var influence := move_toward(_string_hand.influence, wanted, delta / STRING_GRAB)
+	if loosed:
+		influence = 0.0
+	if influence > 0.0 and not is_instance_valid(_string_hand.bow):
+		var found := _string_hand.get_skeleton().find_children("*", "Node3D", true, false)
+		for node in found:
+			if node is BowVisual:
+				_string_hand.bow = node
+	_string_hand.influence = influence
+	_string_hand.active = influence > 0.0
 
 
 func _lift_model(lift: float) -> void:
