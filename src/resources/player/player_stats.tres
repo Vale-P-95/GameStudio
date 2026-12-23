@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="1_0pkst"]
 [ext_resource type="Resource" path="res://src/resources/weapons/punt_pole.tres" id="2_3g6c1"]
-[ext_resource type="Resource" path="res://src/resources/weapons/pole_billhook.tres" id="3_3awdp"]
+[ext_resource type="Resource" path="res://src/resources/weapons/hunting_bow.tres" id="3_3awdp"]
 [ext_resource type="Resource" path="res://src/resources/weapons/leather_sling.tres" id="4_quxd4"]
 [ext_resource type="Script" path="res://src/data/player_stats.gd" id="5_4vm8b"]
 [ext_resource type="Script" path="res://src/data/quick_tool_data.gd" id="6_tool"]

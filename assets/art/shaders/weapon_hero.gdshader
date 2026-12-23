@@ -3,7 +3,7 @@
 // are read as metal and take the shared scratched steel (assets/art/3d/weapons/surfaces),
 // projected from three sides in the model's own space so it never slides or stretches.
 shader_type spatial;
-render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform sampler2D albedo_map : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic;

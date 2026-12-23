@@ -7,7 +7,10 @@ Ogni `WeaponPart` (`src/resources/weapons/parts/*.tres`) ha nel campo `visual` i
 - L'unità è il metro. In Blender l'asse dell'arma è +Y, che in Godot diventa -Z dopo l'export Y-up.
 - L'origine di un **Haft** (manico) è il punto della presa. Il manico contiene due empty: `HeadSocket` (dove inizia la testa) e `BindingSocket` (dove sta la legatura).
 - **Head** (testa) e **Binding** (legatura) partono dalla propria origine e crescono lungo +Y.
-- Stile v02 (21/12/2026, `scripts/build_weapon_parts_v2.py`): fattura medievale dalla tavola `assets/art/concept/characters/wren/fantasy/wren_armi_fantasy.jpg`, con lame smussate e sgusce, bandelle, rivetti, fasciature a spirale, guardie, pomoli e maglie di catena. Piccole texture dipinte (256 px, venatura del legno lungo l'arma, ferro martellato, acciaio, cuoio, corda) generate dallo script e incluse in ogni GLB. Da 100 a 3.500 triangoli a pezzo. Gli innesti restano quelli della v01 (`scripts/build_weapon_parts.py`).
+- Stile v03 (23/12/2026, `scripts/build_weapon_parts_v3.py` con `scripts/weapon_kit.py`): lame forgiate con filo, sguscia e tacche, corde ritorte, cuoio sovrapposto e cucito, rivetti e maglie di catena modellati. Da 2.000 a 46.000 triangoli a pezzo, con i LOD di Godot. Stessi nomi e stessa presa della v02; le lame corte ora portano il filo in alto (+Y in Godot).
+- I GLB non hanno texture. Portano UV in metri e quattro maschere nel colore dei vertici (R spigolo consumato, G aria aperta, B sporco, A acciaio molato). `scripts/build_weapon_surfaces.py` dipinge le superfici ripetibili di `surfaces/` (60-140 px per centimetro d'arma) e `scripts/link_weapon_materials.py` scrive i materiali di `src/resources/weapons/surfaces/` e li collega ai GLB: i colori si cambiano nella sua tabella, non nei `.tres`.
+- La legatura di un innesto è il nodo `Tie`: `WeaponVisual` lo scala al raggio del manico.
+- Le armi intere di `hero/` tengono la loro texture 4K; `weapon_hero.gdshader` dà metallo e graffi alle parti grigie.
 
 ## Pezzi e innesti (v01)
 
@@ -74,7 +77,9 @@ Ogni manico ha tre empty `GraftSocket1..3` attorno alla legatura. `WeaponVisual`
 Per rifarli:
 
 ```
-blender -b --factory-startup --python scripts/build_weapon_parts.py -- parts
+python scripts/build_weapon_parts_v3.py parts        # serve bpy; un nome in coda rifà solo quel pezzo
+python scripts/build_weapon_surfaces.py surfaces
+python assets/art/3d/weapons/scripts/link_weapon_materials.py   # dalla radice, dopo il primo import in Godot
 ```
 
 ## Armi intere dai concept (`hero/`, 21/12/2026)
