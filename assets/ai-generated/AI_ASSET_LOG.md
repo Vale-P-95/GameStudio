@@ -516,4 +516,5 @@ Tutti con "Dry close recording, instant attack, no music, no voice."
 
 | File | Tool | Prompt | Data | Licenza/termini | Modifiche manuali |
 |---|---|---|---|---|---|
-| 26 tavole in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |
+| `assets/art/concept/environments/` e `creatures/{qalupalik,bakunawa,scilla}/` (21 tavole approvate; le 5 scartate restano nei file di progetto) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |
+| 4 creature del secondo giro, in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |

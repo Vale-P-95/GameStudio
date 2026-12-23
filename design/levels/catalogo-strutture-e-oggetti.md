@@ -293,3 +293,28 @@ Ogni famiglia passa per gli stessi passi: una tavola concept con più viste e de
 - I livelli di Eight Vales, Narrows, Floe e Scrivenhold non sono ancora progettati: per loro l'elenco si basa su trama e sceneggiature, non su mappe.
 
 Fonti: [regioni-e-creature.md](../narrative/regioni-e-creature.md), sceneggiature dell'atto II e III, [world-lore.md](../../docs/world-lore.md), design di Stillmere e Cedar Deep. Skill: `level-design`, `blender-environment-kits`.
+
+## Concept approvati il 23/12/2026
+
+Approvati da Valerio: si possono costruire. Le scritte che compaiono su alcune tavole sono didascalie e non vanno nel gioco. Prompt in `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md`.
+
+| Terra | Soggetto | Id | Concept |
+| --- | --- | --- | --- |
+| Cedar Deep | interni (casa del boscaiolo, segheria) | F01, F02 | [cedar-deep-interni-concept](../../assets/art/concept/environments/cedar-deep-interni-concept.jpg) |
+| Eight Vales | interni (casa sul pendio, casa del tè) | V01, B21 | [eight-vales-interni-concept](../../assets/art/concept/environments/eight-vales-interni-concept.jpg) |
+| Narrows | interni (palafitta, casa a scafo) | N01 | [narrows-interni-concept](../../assets/art/concept/environments/narrows-interni-concept.jpg) |
+| Scrivenhold | interni (casa del copista, casa del medico) | K02 | [scrivenhold-interni-concept](../../assets/art/concept/environments/scrivenhold-interni-concept.jpg) |
+| Scrivenhold | palazzo della Cancelleria | K04 | [scrivenhold-palazzo-cancelleria-concept](../../assets/art/concept/environments/scrivenhold-palazzo-cancelleria-concept.jpg) |
+| Scrivenhold | sala degli scrivani e stanza della prima pagina | K04 | [scrivenhold-sale-cancelleria-concept](../../assets/art/concept/environments/scrivenhold-sale-cancelleria-concept.jpg) |
+| Scrivenhold | mura, torri e grande porta | K01 | [scrivenhold-mura-porta-concept](../../assets/art/concept/environments/scrivenhold-mura-porta-concept.jpg) |
+| Scrivenhold | tetti percorribili | K03 | [scrivenhold-tetti-concept](../../assets/art/concept/environments/scrivenhold-tetti-concept.jpg) |
+| Scrivenhold | cunicoli e canali | K05 | [scrivenhold-cunicoli-concept](../../assets/art/concept/environments/scrivenhold-cunicoli-concept.jpg) |
+| Narrows | banco di sabbia dell'eclissi | N03, N04 | [narrows-banco-eclissi-concept](../../assets/art/concept/environments/narrows-banco-eclissi-concept.jpg) |
+| Floe | arene Wolf's Door e Knocking Ice | G03 | [floe-arene-concept](../../assets/art/concept/environments/floe-arene-concept.jpg) |
+| Stillmere | rocca di Wyrmcrest | S06 | [stillmere-rocca-wyrmcrest-concept](../../assets/art/concept/environments/stillmere-rocca-wyrmcrest-concept.jpg) |
+| Stillmere | mulino di Pulpwater | S07 | [stillmere-mulino-pulpwater-concept](../../assets/art/concept/environments/stillmere-mulino-pulpwater-concept.jpg) |
+| tutte | strade della Cancelleria | C06 | [cancelleria-strade-sheet](../../assets/art/concept/environments/props/cancelleria-strade-sheet.jpg) |
+| tutte | santuari vuoti e sorgenti di inchiostro | C07, C08 | [santuari-sorgenti-sheet](../../assets/art/concept/environments/props/santuari-sorgenti-sheet.jpg) |
+| tutte | soste, segnali e bordi di strada | C02, C03, C05 | [soste-segnali-sheet](../../assets/art/concept/environments/props/soste-segnali-sheet.jpg) |
+| Scrivenhold | arredo urbano | K06 | [scrivenhold-arredo-sheet](../../assets/art/concept/environments/props/scrivenhold-arredo-sheet.jpg) |
+| Narrows | barche e porto | N02 | [narrows-barche-porto-sheet](../../assets/art/concept/environments/props/narrows-barche-porto-sheet.jpg) |
