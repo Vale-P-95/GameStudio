@@ -121,8 +121,12 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 				half_step *= 0.5;
 				q += ray * (scene_z(uv, inv_projection) > q.z ? -half_step : half_step);
 			}
-			vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
-			return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+			// Behind a thin post or blade the search ends in the sky past it: a white bar on the
+			// water. Only a point that really lies on what is drawn there is mirrored.
+			if (abs(scene_z(uv, inv_projection) - q.z) < 0.2 + stride * 0.15) {
+				vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
+				return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+			}
 		}
 		stride *= 1.23;
 	}
