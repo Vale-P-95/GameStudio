@@ -39,6 +39,10 @@ Per guardarli e controllarli nel livello vero: `tools/godot/village_life_shots.t
 
 Il banco da sega di Cedar Deep (`../../environments/cedar_deep/sawbuck/`) è fatto da `scripts/cavalletto.py`.
 
+### Eight Vales
+
+Dieci figure dai concept 04 e 06 (giacche incrociate, fasce, paglia): `old_tam`, `old_edda`, `vales_elder`, `vales_baker`, `vat_brewer`, `goatherd`, `bridge_porter`, `rice_farmer`, `vales_child` e `rice_helper`, che riusa il modello di `rice_farmer` con altre tinte. Si fanno con `paesani3.py <figura>`, poi `esporta.py <figura>` e `esporta.py dati3`, che aggiunge le voci al JSON senza toccare le altre. Il corpo nascosto sotto la giacca viene tolto (`togli_coperte`), così nei gesti ampi non la buca. Maren manca: dalla base di Pim sembrava un bambino, le serve una base propria.
+
 ## Come si usano
 
 ```gdscript

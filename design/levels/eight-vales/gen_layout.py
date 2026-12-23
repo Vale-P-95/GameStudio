@@ -34,11 +34,10 @@ PATHS = {
     "red_bridge": dict(kind="bridge", pts=[g(vale.BRIDGE[1]), g(vale.BRIDGE[0])]),
     "gorge_cut": dict(kind="trail", pts=[g(p[:2]) for p in LEFT]),
     "vale_path": dict(kind="trail", pts=[tuple(p) for p in vale.VALE_PATH]),
-    "village_street": dict(kind="street", pts=[(8.5, 9.5), *[w(p[:2]) for p in (S[0][0], S[0][1], (0.4, 5.0), S[1][0], S[1][1], (6.4, 22.0), S[2][0], S[2][1], S[3][0], S[3][1], (5.6, 45.7), S[4][0], S[4][1], S[5][0], S[5][1],
-                                                                                (-15.4, 50.0), (-13.4, 58.0), S[6][0], S[6][1], S[7][0], S[7][1], (5.2, 62.9), (4.6, 66.4))]]),
+    "village_street": dict(kind="street", pts=[(8.5, 9.5), *[w(p[:2]) for p in village.STREET[1:]]]),
     "ridge": dict(kind="trail", pts=[w(p[:2]) for p in village.RIDGE]),
     "west_return": dict(kind="trail", pts=[w(p[:2]) for p in village.WEST]),
-    "shop_lane": dict(kind="street", pts=[w(p[:2]) for p in ((-1.6, -9.3), (4.0, -4.6), (8.5, 1.0), (10.0, 3.0))]),
+    "shop_lane": dict(kind="street", pts=[w(p) for p in village.SHOP_LANE]),
 }
 LEGS = [("1", "Strada, guado e gradoni fino al riparo", ["road_in", "ford", "gorge_steps"]), ("2", "Cengia, scale e ponte rosso", ["gorge_climb", "red_bridge"]),
         ("3", "Taglio nella roccia e risaie", ["gorge_cut", "vale_path"]), ("4", "Il borgo, dalla piazza del forno alla casa degli anziani", ["village_street"]), ("5", "Cresta dei pini e belvedere", ["ridge"])]
@@ -55,11 +54,11 @@ POIS = [
     poi("V04", "Red Bridge", "quest", g((-2, 38)), 6, quests=["M-07"], note="EV-4: di notte Maren racconta qui il racconto vietato"),
     poi("V05", "Rice Terraces", "vista", (-30, 44), 6, zone="Vale", note="Risaie a ventaglio: dal ponticello si vede tutto il borgo"),
     poi("V06", "Cloud Edge", "vista", (31, 42), 6, zone="Vale", note="Ciglio sul mare di nuvole: si vedono le altre valli"),
-    poi("V07", "Oven Square", "quest", w((-1, 5)), 6, quests=["M-07"], zone="Village", note="Piazza del forno: gli anziani delle valli si parlano solo qui"),
-    poi("V08", "Water Mill", "lore", w((-11.6, 21)), 4, zone="Village", note="Il mulino gira anche adesso che nessuno porta grano"),
-    poi("V09", "Teahouse", "quest", w((-3, 44)), 4, quests=["M-07"], zone="Village", note="Casa da te' col ponte coperto: qui si convince la prima valle"),
-    poi("V10", "Village Rest", "rest", w((6, 52)), 4, zone="Village", note="Riposo R2 fra padiglione e casa col ballatoio"),
-    poi("V11", "House of Old Tam and Old Edda", "quest", w((-4, 68)), 6, quests=["M-07"], zone="Village", note="EV-1: sette letti rifatti. Maren e' la piu' calma della stanza"),
+    poi("V07", "Oven Square", "quest", w((0.2, 4)), 6, quests=["M-07"], zone="Village", note="Piazza del forno: gli anziani delle valli si parlano solo qui"),
+    poi("V08", "Water Mill", "lore", w((-9.8, 13.6)), 4, zone="Village", note="Il mulino gira anche adesso che nessuno porta grano"),
+    poi("V09", "Teahouse", "quest", w((0.4, 23.6)), 4, quests=["M-07"], zone="Village", note="Casa da te' col ponte coperto: qui si convince la prima valle"),
+    poi("V10", "Village Rest", "rest", w((2.0, 38.4)), 4, zone="Village", note="Riposo R2 fra padiglione e casa col ballatoio"),
+    poi("V11", "House of Old Tam and Old Edda", "quest", w((-1.8, 52)), 6, quests=["M-07"], zone="Village", note="EV-1: sette letti rifatti. Maren e' la piu' calma della stanza"),
     poi("V12", "Pine Ridge Lookout", "vista", w((17, 126)), 7, zone="Ridge", note="EV-8: da qui, lontanissimo, il nido del Simurgh"),
     poi("V13", "Poisoned Pass", "reserved", w((-38, 118)), 14, "F", zone="Ridge", note="EV-2, il tatzelwurm: riservato"),
     poi("V14", "Eight Gates Field", "reserved", (60, -215), 30, "F", zone="North", note="EV-6, otto porte e otto tini: arena riservata, da progettare con la sessione dei combattimenti"),
@@ -135,7 +134,7 @@ def decks(h):
     ford = [(*g(p), vale.POOL_Y + 0.33) for p in vale.FORD]
     start, end = g((-9.6, 2.4)), g((10.2, 2.4))
     strip([(start[0], ground(*start), start[1]), *[(x, y, z) for x, z, y in ford], (end[0], 40.6, end[1]), (*np.array([g((11.4, 3.6))[0], 40.72]), g((11.4, 3.6))[1])], 1.5)
-    links = [vale.to_map(line) for line in [vale.LEDGE] + vale.LINKS] + [village.lift(line) for line in (*village.LINKS[:3], *village.LINKS[-2:])]
+    links = [vale.to_map(line) for line in [vale.LEDGE] + vale.LINKS] + [village.lift(line) for line in (*village.LINKS[:5], *village.LINKS[-3:])]
     stairs = [vale.to_map(s) for s in vale.STAIRS] + [village.lift(s) for s in village.STAIRS]
     heads = [(b, a) for a, b in stairs] + [(a, b) for a, b in stairs]
     joined = [p for line in links for p in (line[0], line[-1])]
