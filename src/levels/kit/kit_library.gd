@@ -21,6 +21,13 @@ const SOLID_MATERIAL := "M_HP_HouseKit"
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
+## Shared 4K surfaces (materials/surfaces/README.md) worn by the rock and the ice of the Floe.
+const FLOE_ROCK := "res://assets/art/environments/materials/floe/floe_rock_%s.webp"
+const FLOE_ICE := "res://assets/art/environments/materials/floe/floe_ice_%s.webp"
+## Surface of the GLB -> shader.
+const FLOE_SURFACES: Dictionary[String, String] = {
+	"M_HP_FloeRock": "floe_rock", "M_HP_FloeIce": "floe_ice"
+}
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 ## Pieces of this land have living leaves (wind, light through them), by the word after the
 ## land in their name; "" is the look of the others.
@@ -33,6 +40,7 @@ const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
+static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
 
 
 ## Mesh of a piece at a level of detail (0 near, 2 far); the nearest existing one when the
@@ -51,6 +59,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 		_soak(found, SOAKED[piece])
 	if found != null and level == 0:
 		_add_outline(found)
+	_add_floe_surfaces(found)
 	if found != null and piece.begins_with(LEAF_LAND):
 		_enliven_leaves(found, piece.get_slice("_", 1))
 	_meshes[key] = found
@@ -135,6 +144,33 @@ static func _soak(target: Mesh, amount: float) -> void:
 		var plain := target.surface_get_material(i) as ShaderMaterial
 		if plain != null and plain.resource_name == SOLID_MATERIAL:
 			target.surface_set_material(i, KitSurface.soaked(plain, amount))
+
+
+## The slate and the ice of the Floe: surfaces of their own with the shared textures.
+static func _add_floe_surfaces(target: Mesh) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i)
+		if plain != null and FLOE_SURFACES.has(plain.resource_name):
+			target.surface_set_material(i, _floe_material(plain.resource_name))
+
+
+## No ink hull here: on hard faceted blocks it opens at every edge and shows as broken strokes.
+static func _floe_material(label: String) -> ShaderMaterial:
+	if _floe_materials.has(label):
+		return _floe_materials[label]
+	var made := ShaderMaterial.new()
+	made.resource_name = label
+	var file: String = FLOE_SURFACES[label]
+	made.shader = load("res://assets/art/shaders/%s.gdshader" % file)
+	if file == "floe_rock":
+		made.set_shader_parameter("rock_albedo", load(FLOE_ROCK % "albedo"))
+		made.set_shader_parameter("rock_normal", load(FLOE_ROCK % "normal"))
+		made.set_shader_parameter("snow_albedo", load(FloeWorld.SNOW_ALBEDO))
+	else:
+		made.set_shader_parameter("ice_albedo", load(FLOE_ICE % "albedo"))
+		made.set_shader_parameter("ice_normal", load(FLOE_ICE % "normal"))
+	_floe_materials[label] = made
+	return made
 
 
 static func _add_outline(target: Mesh) -> void:

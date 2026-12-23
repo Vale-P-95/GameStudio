@@ -18,6 +18,7 @@ ONLY = [a for a in sys.argv[3:] if not a.startswith("--")]
 os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); sc = bpy.context.scene
 MATS.append(MATS[1].copy()); MATS[2].name = "M_HP_HouseLeaf"                                       # terza superficie: foglie a doppia faccia coi colori dei vertici, senza contorno
 MATS.append(MATS[2].copy()); MATS[3].name = "M_HP_HouseCloth"                                      # quarta superficie: stoffa, nel gioco prende storybook_cloth.gdshader e si muove al vento
+for n_ in ("M_HP_FloeRock", "M_HP_FloeIce"): MATS.append(MATS[2].copy()); MATS[-1].name = n_               # quinta e sesta: ardesia e ghiaccio di Floe (triplanari nel gioco)
 from PIL import Image as PI
 SMALL = tempfile.mkdtemp()
 for im in list(bpy.data.images):
@@ -35,7 +36,7 @@ def export(o, path, imgs=True):
 def surface_maps(path, lit=False):
     """Collega al materiale dell'atlante il rilievo pulito e la mappa ORM di Material Maker (occlusione, rugosita', metallo)."""
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
-    for me_ in j["meshes"]: me_["primitives"].sort(key=lambda p: ("M_HP_HouseGrass", "M_HP_HouseKit", "M_HP_HouseLeaf", "M_HP_HouseCloth").index(j["materials"][p["material"]]["name"]) if "material" in p else 9)   # erba, kit, foglie: Godot non legge i colori sulla prima
+    for me_ in j["meshes"]: me_["primitives"].sort(key=lambda p: ("M_HP_HouseGrass", "M_HP_HouseKit", "M_HP_HouseLeaf", "M_HP_HouseCloth", "M_HP_FloeRock", "M_HP_FloeIce").index(j["materials"][p["material"]]["name"]) if "material" in p else 9)   # erba, kit, foglie: Godot non legge i colori sulla prima
     for im in j["images"]: im["uri"] = im["uri"].replace("hp_house_kit/hp_house_kit_normal.png", "hp_village_kit/hp_village_kit_relief.png"); im["name"] = im["uri"].split("/")[-1][:-4]
     for m in j["materials"]:
         if m["name"] != "M_HP_HouseKit": continue
