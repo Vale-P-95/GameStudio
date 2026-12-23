@@ -355,3 +355,8 @@ Legenda colonne:
 | 2026-12-22 | Tarantasio, base nuova: tavola a quattro viste (profili, fronte, retro) | Higgsfield seedream_5_5 4k 21:9, job 79955190-d8e6-44a3-b8a4-5ea59dd1c5b7, 2,5 crediti | `assets/art/concept/creatures/tarantasio/tarantasio_tavola_multivista.jpg` | Prompt completo in `assets/ai-generated/prompts/creature-tarantasio-2026-12-22.md`; riferimenti `tarantasio_concept_in_scena.jpg` e `tarantasio_riferimento_higgsfield.jpg` |
 | 2026-12-22 | Tarantasio, base nuova: modello 3D da quattro viste | Higgsfield hunyuan3d_v3_1_image_to_3d, 500k facce, PBR, job 6860d5e8-b2ed-4ff7-93fa-d89e2e15f393, 22 crediti | `assets/art/creatures/tarantasio/tarantasio.glb` e derivati (base grezza fuori dal repo) | Squame, colori, occhi, scheletro e clip fatti in locale; sostituisce la base Hunyuan 3D v3 del 20/12 |
 | 2026-12-22 | ElevenLabs eleven_text_to_sound_v3 | `audio/wren/wren_step_water_01..02.wav`, `audio/ambience/amb_interior_wood_01..03.ogg` (scelte di Valerio: passo 1 e 2, interni 3, 4 e 5) | prompt in `assets/ai-generated/prompts/audio-passi-interni-2026-12-22.md` |
+
+### pose 3D da fotogrammi (22-23/12/2026)
+- `sam_3_3d_body` (Meta, su Higgsfield), 1 credito ciascuno, senza prompt, solo riferimento per le pose (non entra nel gioco). Tavole 2x2 di fotogrammi del video di riferimento dei colpi.
+  - job `c2e4f549-34ff-43f6-9f59-5fb538a916fc`, immagine `8c462c83-c4ab-45c3-b17d-fe4c38941d20`: fotogrammi 0, 20, 30, 36.
+  - job `0c2977ed-e9c3-4701-b15c-45deab2c558c`, immagine `6aed7f1c-53cd-498b-b54c-661999d0ed6f`: fotogrammi 15, 25, 28, 40.
