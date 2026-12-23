@@ -61,6 +61,9 @@ func _ready() -> void:
 	register_saveable("journey", journey)
 	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
+	Events.creature_sighted.connect(func(_id: StringName) -> void: _chime("ui_bestiary_page"))
+	Events.game_saved.connect(func(_slot: int) -> void: _chime("ui_save"))
+	map.place_noted.connect(func(_id: StringName) -> void: _chime("ui_map_pin"))
 	Events.creature_catalogued.connect(skills.on_creature_catalogued)
 	language.load_saved()
 	audio.load_saved()
@@ -152,3 +155,8 @@ func load_game(slot: int = DEFAULT_SLOT) -> bool:
 static func _load_hints() -> Array[HintData]:
 	var catalog := load("res://src/resources/hints/onboarding_hints.tres") as HintCatalog
 	return catalog.hints if catalog != null else ([] as Array[HintData])
+
+
+## A paper sound for something noted in the book.
+func _chime(sound: String) -> void:
+	UiSounds.play(self, sound)

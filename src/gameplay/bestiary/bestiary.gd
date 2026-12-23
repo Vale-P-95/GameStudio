@@ -52,6 +52,7 @@ func has_passage(passage_id: StringName) -> bool:
 func sight(id: StringName) -> void:
 	if state_of(id) == State.UNKNOWN:
 		_set_state(id, State.SIGHTED)
+		Events.creature_sighted.emit(id)
 
 
 ## Writes a seen line (observing, deducing, fighting or listening).

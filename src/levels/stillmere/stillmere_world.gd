@@ -199,6 +199,10 @@ func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
+	# The pier too stands on bare mud, or tall grass comes up between its planks.
+	for line: Array in StillmereLevels.deck_lines(levels_path):
+		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
+	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
 	layout.data["trodden"] = (
 		StillmereLevels.footprints(levels_path)
@@ -543,6 +547,7 @@ func _build_village() -> void:
 	add_child(root)
 	root.add_child(LandingStone.create(layout.poi_position("S04a")))
 	LandSpot.add_stilt_village(root, layout.poi_position("S04c") + Vector3.UP * 2.0)
+	LandSpot.add_shrine(root, layout.poi_position("S09b") + Vector3.UP * 2.0)
 
 
 ## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;

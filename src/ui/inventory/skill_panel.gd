@@ -46,7 +46,7 @@ func button_of(id: StringName) -> Button:
 ## Learns `id` if the points and the branch allow it.
 func learn(id: StringName) -> bool:
 	var done := _tree.unlock(id)
-	UiSounds.play(self, "ui_confirm" if done else "ui_error")
+	UiSounds.play(self, "ui_skill" if done else "ui_error")
 	_refresh()
 	_describe(id)
 	return done

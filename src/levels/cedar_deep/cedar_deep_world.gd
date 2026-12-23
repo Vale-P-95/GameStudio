@@ -86,7 +86,11 @@ const SASABONSAM_SCENE := "res://src/gameplay/creatures/sasabonsam/sasabonsam.ts
 ## the platform and the crown, so that his head shows against the wood.
 const SASABONSAM_PERCH := 2.6
 const AUDIO_DIR := "res://audio/"
-const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
+const FIRE_BEDS := [
+	"ambience/amb_seven_fires_01.ogg",
+	"ambience/amb_seven_fires_02.ogg",
+	"ambience/amb_hearth_01.ogg",
+]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
@@ -178,6 +182,8 @@ func _build_level_content() -> void:
 	_build_timber_yard()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
+	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
+	(layout.data["trodden"] as Array).append_array(LeshyClues.footprints())
 	_build_watch_ridge()
 	_build_great_cedars()
 	_build_cedar_creatures()
@@ -280,11 +286,6 @@ func _build_leshy_ring() -> void:
 		root.add_child(marker)
 		if show_poi_labels:
 			_add_pillar(marker, CLUE_COLOR, false)
-	var stump: Array = data["offering_stump"]
-	var stump_at := _ground(float(stump[0]), float(stump[1]))
-	_add_solid_cylinder(
-		root, "OfferingStump", stump_at + Vector3(0.0, 0.5, 0.0), 0.8, 1.0, Color(0.4, 0.28, 0.16)
-	)
 	var exit_at: Array = data["exit"]
 	var exit_marker := Marker3D.new()
 	exit_marker.name = "Exit"

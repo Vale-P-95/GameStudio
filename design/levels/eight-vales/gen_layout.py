@@ -85,7 +85,7 @@ def build():
     h, drop = vale.land(X, Z, waves)
     h, flat = vale.rice(X, Z, h)
     h = village.shape(X, Z, h, waves[1], drop)
-    h = vale.carve(X, Z, h, waves)
+    h = village.restore(X, Z, vale.carve(X, Z, h, waves))
     h, line = vale.vale(X, Z, h)
     flat &= vale.line_field(X, Z, line)[0] > 2.4
     flat &= vale.line_field(X, Z, vale.RIVER)[0] > 5.0

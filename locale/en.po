@@ -398,6 +398,15 @@ msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "The page for this one does not mention a dragon."
 
+msgid "UI.LESHY.STUMP"
+msgstr "[{key}] Stop at the stump"
+
+msgid "UI.LESHY.COAT"
+msgstr "[{key}] Turn your coat inside out"
+
+msgid "UI.LESHY.PAGE"
+msgstr "[{key}] Write the leshy in the Bestiary"
+
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Talk"
 

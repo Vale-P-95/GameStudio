@@ -70,6 +70,12 @@ func _listen() -> void:
 			add_child(_contacts)
 			_contacts.planted.connect(_on_foot_planted)
 	Events.hit_landed.connect(_on_hit_landed)
+	for moment: StringName in [&"posture_break", &"yield"]:
+		var takes := Sfx.takes("res://audio/sfx/sfx_combat_" + moment + "_%02d.wav")
+		if takes != null:
+			players[moment] = _make_player(takes)
+	Events.creature_stunned.connect(_on_moment.bind(&"posture_break"))
+	Events.creature_yielded.connect(_on_moment.bind(&"yield"))
 	tell = _make_player(null)
 	_creature.attack_started.connect(_on_attack_started)
 	for part in _creature.find_children("*", "BreakablePart", true, false):
@@ -111,6 +117,11 @@ func _on_attack_started(attack: AttackData) -> void:
 func _on_hit_landed(info: DamageInfo) -> void:
 	if info.target == _creature:
 		play(&"hurt")
+
+
+func _on_moment(creature_id: StringName, moment: StringName) -> void:
+	if creature_id == _creature.data.id:
+		play(moment)
 
 
 func _on_dive_changed(diving: bool) -> void:
