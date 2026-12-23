@@ -60,7 +60,9 @@ func _process(_delta: float) -> void:
 	var text := ""
 	var point := gathering.in_reach(_player) if gathering != null else null
 	var values := {"key": HintData.key_label(&"interact")}
-	if props.prompt(values["key"]) != "":
+	if _at_a_door():
+		text = ""  # the same key opens the door, which has its own prompt
+	elif props.prompt(values["key"]) != "":
 		text = props.prompt(values["key"])
 	elif point != null:
 		values["name"] = Gathering.item_name(point, catalog)
@@ -70,6 +72,10 @@ func _process(_delta: float) -> void:
 	if text != _prompt:
 		_prompt = text
 		Events.action_prompt_changed.emit(text)
+
+
+func _at_a_door() -> bool:
+	return _world.visits != null and _world.visits.offered() != &""
 
 
 ## Weapons leave Wren's hands while she picks something up or carries it.

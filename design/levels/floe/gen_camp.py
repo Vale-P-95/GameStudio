@@ -16,6 +16,7 @@ HOMES = [("floe_bone_hall", (-1.5, 24.5), (4.5, 52)), ("floe_sod_house", (20.5, 
          ("floe_outpost", coast.OUTPOST, (82.5, -46)), ("floe_snowbank_den", coast.DEN, (43, -115.6)), ("floe_ice_house", (117.0, 45.4), (106, 49))]
 ROOM = dict(floe_bone_hall=6.0, floe_hull_shed=5.4, floe_outpost=5.6, floe_snowbank_den=5.0)              # ingombro (m)
 PILED = dict(floe_bone_hall=5.0, floe_sod_house=4.2, floe_hull_shed=4.4, floe_ice_house=3.2, floe_outpost=4.6)   # distanza dei cumuli dal centro
+GROWN = dict(floe_outpost=1.3, floe_ice_house=1.3)                                                       # case con la stanza dentro: a misura di Wren
 THINGS = [("floe_fish_rack", (-7.6, 43.6), 78), ("floe_fish_rack", (11.0, 36.5), -34), ("floe_fish_rack", (-27.5, -39.0), 60), ("floe_fish_rack", (105, 36.6), 20),
           ("floe_sled", (10.5, 57.0), 24), ("floe_sled", (-11.0, 32.0), -38), ("floe_sled", (-13.4, -47.4), 80), ("floe_sled", (103, 60), 10), ("floe_sled", (70, -46), 130),
           ("floe_windbreak_300", (22.4, 46.2), 200), ("floe_windbreak_300", (19.2, 47.4), 200), ("floe_windbreak_corner", (25.6, 43.6), 180), ("floe_windbreak_300", (112, 32), 0), ("floe_windbreak_300", (109, 32), 0),
@@ -72,11 +73,11 @@ def objects(ground, shore, bluff, paths):
 
     at = lambda field, p: float(field[int(np.clip(p[1] + HALF, 0, 511)), int(np.clip(p[0] + HALF, 0, 511))])
     for kind, p, look in HOMES:
-        put(kind, p, facing(p, look), y=ground(*p) + 0.03, zone="home")
-        keep(p, ROOM.get(kind, 4.4))
+        put(kind, p, facing(p, look), GROWN.get(kind, 1.0), y=ground(*p) + 0.03, zone="home")
+        keep(p, ROOM.get(kind, 4.4) * GROWN.get(kind, 1.0))
         if kind in ("floe_snowbank_den", "floe_sled_shop"):
             continue
-        front, wide = math.radians(facing(p, look)), PILED.get(kind, 3.3)
+        front, wide = math.radians(facing(p, look)), PILED.get(kind, 3.3) * GROWN.get(kind, 1.0)
         for turn in (75, 128, 180, 232, 285):                               # la neve si ammucchia contro i muri, mai davanti alla porta
             a = front + math.radians(turn + rng.uniform(-14, 14))
             q = (p[0] + wide * math.sin(a), p[1] + (wide + (0.9 if "hall" in kind else 0)) * math.cos(a))

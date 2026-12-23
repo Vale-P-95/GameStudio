@@ -116,6 +116,8 @@ var terrain_detail := "res://assets/art/environments/terrain/detail/terrain_mars
 var layout: StillmereLayout
 var terrain: Terrain3D
 var player: Node3D
+## The doors of the furnished houses; null in a land that has none.
+var visits: InteriorVisits
 var arena_state: StillmereArenaState
 var lighting: StillmereLighting
 var sun: DirectionalLight3D
@@ -822,6 +824,35 @@ func _spawn_player() -> void:
 	hud.name = "Hud"
 	hud.player = player
 	add_child(hud)
+	_open_doors()
+
+
+## Puts the ways in at the doors of the houses that have furnished rooms.
+func _open_doors() -> void:
+	var houses := _furnished_houses()
+	if houses.is_empty():
+		return
+	visits = InteriorVisits.new()
+	visits.name = "InteriorVisits"
+	visits.setup(player, get_node("WorldEnvironment") as WorldEnvironment, _outdoors())
+	add_child(visits)
+	for house in houses:
+		visits.add_building(house, house.get_meta(&"doors"))
+
+
+## Hook for subclasses: the houses with an inside, their door entries in meta "doors".
+func _furnished_houses() -> Array[Node3D]:
+	return StillmereLevels.furnished(self)
+
+
+## What is not drawn while the player is in a room: everything that stands in the open.
+func _outdoors() -> Array[Node3D]:
+	var shown: Array[Node3D] = []
+	for child in get_children():
+		var node := child as Node3D
+		if node != null and node.visible and node != player and node != field:
+			shown.append(node)
+	return shown
 
 
 func _add_box_shape(body: Node3D, size: Vector3) -> void:
