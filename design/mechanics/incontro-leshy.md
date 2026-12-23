@@ -32,11 +32,11 @@ Un indizio si legge guardandolo da vicino (4,2 m) per 0,8 s. Compare solo dove W
 
 ## Il leshy nel giro
 
-- **È uno degli alberi.** Tra i tronchi, da 25 a 34 m, c'è un vecchio tronco spezzato in più. Quando Wren lo guarda per 0,9 s la corteccia scende dalla testa ai piedi (2,4 s) ed è lui. Resta al massimo 26 s; torna dopo 10–18 s.
+- **È uno degli alberi.** Tra i tronchi, da 17 a 26 m, c'è un vecchio tronco spezzato in più. Quando Wren lo guarda per 0,9 s la corteccia scende dalla testa ai piedi (2,4 s) ed è lui. Resta al massimo 26 s; torna dopo 10–18 s.
 - **Si nasconde tornando albero** (`Vanish`, 3,2 s): si ferma, alza le braccia, radici e corteccia gli salgono addosso dai piedi, poi il muschio; cadono foglie, il legno scricchiola e resta il tronco. Non cambia mai misura e non sfuma (richiesta di Valerio, 23 dicembre).
 - **Il tronco arriva e se ne va solo dove Wren non può vederlo**: fuori dall'inquadratura, dietro altri tronchi, oltre 90 m o nella nebbia chiusa. Se Wren si volta e poi torna a guardare, il tronco può non esserci più.
 - **Aspetta Wren vicino al ceppo** (entro 60 m) e vicino al cappotto appeso (entro 45 m), già in forma di tronco: è lui che ride o che si china sul pane.
-- **Mai più vicino di 20 m**: se Wren si avvicina, torna tronco.
+- **Mai più vicino di 13 m**: se Wren si avvicina, torna tronco. (Prima 20 m: nel livello vero, tra le felci, non si leggeva.)
 - **Non fa ombra.** Guardarlo per 1,2 s scrive la riga `no_shadow`.
 - **Svia**: quando Wren lo guarda, indica il punto opposto all'indizio da trovare. Chi se ne accorge sa dove andare. Se dalla sua posizione il gesto non può puntare giusto, cammina dietro il tronco vicino.
 - **Colpito**: la lama trova legno (`Part`, 1,5 s): la corteccia si chiude in meno di un secondo e resta il tronco. Non perde niente, e nemmeno Wren.
@@ -55,7 +55,7 @@ In tutti e due i casi `leshy_path_open = true` e il giro finisce. Al ceppo compa
 
 ## I gesti
 
-`Idle`, `Watch`, `Walk` (1,02 m/s), `Palm`, `Mislead`, `Regard`, `StepAside`, `Laugh`, `Part`, `Vanish`, `Bow`. `Vanish` e `Part` finiscono nella stessa posa d'albero; la corteccia è un guscio a parte (`leshy_tronco.glb`, shader `leshy_bark.gdshader`). I gesti nella scena seguono l'inizio della riga del copione: un test avvisa se una di quelle righe cambia.
+`Idle`, `Watch`, `Walk` (1,02 m/s), `Palm`, `Mislead`, `Regard`, `StepAside`, `Laugh`, `Part`, `Vanish`, `Bow`. `Vanish` e `Part` finiscono nella stessa posa d'albero; la corteccia è un guscio a parte (`leshy_tronco.glb`, shader `leshy_bark.gdshader`, corteccia dei cedri di Cedar Deep, che sale a lingue). Il corpo usa `leshy_coat.gdshader`, con la stessa luce degli alberi: all'ombra resta leggibile. I gesti nella scena seguono l'inizio della riga del copione: un test avvisa se una di quelle righe cambia.
 
 ## Dove si regola
 

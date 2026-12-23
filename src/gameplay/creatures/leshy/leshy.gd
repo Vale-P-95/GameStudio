@@ -35,7 +35,11 @@ const BARK_CLIMBS := {&"Vanish": Vector2(0.8, 3.0), &"Part": Vector2(0.1, 0.95)}
 const MOSS_FROM := 0.55
 const TRUNK := "res://assets/art/creatures/leshy/leshy_tronco.glb"
 const BARK_SHADER := preload("res://assets/art/shaders/leshy_bark.gdshader")
-const BARK_PAINT := "res://assets/art/3d/environments/trees/textures/tree_alder_bark%s.png"
+const BARK_PAINT := "res://assets/art/3d/environments/trees/textures/tree_cedar_bark%s.png"
+## Paint of his body, lit like the trees, and the shine of the eyes.
+const COAT_SHADER := preload("res://assets/art/shaders/leshy_coat.gdshader")
+const EYES := "Occhi"
+const EYES_GLINT := 1.6
 ## Leaves he shakes off as he changes, and half the size of the space they fall from (m).
 const LEAVES := 90
 const LEAVES_FROM := Vector3(0.75, 0.55, 0.75)
@@ -86,6 +90,7 @@ func _ready() -> void:
 	_gaze.name = "Gaze"
 	_skeleton.add_child(_gaze)
 	CreatureInk.apply(_model)
+	_paint_like_the_wood()
 	# "He casts no shadow": it is the one thing that gives him away.
 	for node in _model.find_children("*", "GeometryInstance3D", true, false):
 		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -308,6 +313,27 @@ func _height(at: Vector2) -> float:
 func _body_on(on: bool) -> void:
 	($Body/CollisionShape3D as CollisionShape3D).set_deferred(&"disabled", not on)
 	($Hurtbox/CollisionShape3D as CollisionShape3D).set_deferred(&"disabled", not on)
+
+
+## The same textures under the light of the trees; the line of ink stays as the next pass.
+func _paint_like_the_wood() -> void:
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		for surface in mesh.mesh.get_surface_count():
+			var plain := mesh.get_active_material(surface) as BaseMaterial3D
+			if plain == null:
+				continue
+			var coat := ShaderMaterial.new()
+			coat.shader = COAT_SHADER
+			coat.next_pass = plain.next_pass
+			coat.set_shader_parameter(&"skin_tex", plain.albedo_texture)
+			if plain.normal_texture != null:
+				coat.set_shader_parameter(&"skin_normal", plain.normal_texture)
+			if plain.ao_texture != null:
+				coat.set_shader_parameter(&"skin_orm", plain.ao_texture)
+			if plain.resource_name.contains(EYES):
+				coat.set_shader_parameter(&"glint", EYES_GLINT)
+			mesh.set_surface_override_material(surface, coat)
 
 
 func _add_trunk() -> void:
