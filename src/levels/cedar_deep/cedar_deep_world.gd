@@ -184,6 +184,8 @@ func _build_level_content() -> void:
 	_build_timber_yard()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
+	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
+	(layout.data["trodden"] as Array).append_array(LeshyClues.footprints())
 	_build_watch_ridge()
 	_build_great_cedars()
 	_build_cedar_creatures()
@@ -287,11 +289,6 @@ func _build_leshy_ring() -> void:
 		root.add_child(marker)
 		if show_poi_labels:
 			_add_pillar(marker, CLUE_COLOR, false)
-	var stump: Array = data["offering_stump"]
-	var stump_at := _ground(float(stump[0]), float(stump[1]))
-	_add_solid_cylinder(
-		root, "OfferingStump", stump_at + Vector3(0.0, 0.5, 0.0), 0.8, 1.0, Color(0.4, 0.28, 0.16)
-	)
 	var exit_at: Array = data["exit"]
 	var exit_marker := Marker3D.new()
 	exit_marker.name = "Exit"

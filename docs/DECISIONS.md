@@ -102,6 +102,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-059 | 22/12/2026 | Piano dei livelli approvato (era P-09): negli ambienti aperti tre quote per terra, salite, discese, scalinate e ponti; pilota su Stillmere (argine d'arrivo, ponte sullo Slow, gradinata, villaggio su due piani), poi le altre terre dopo la prova di Valerio | Valerio nel thread del piano (carta di decisione) | Valida |
 | D-060 | 22/12/2026 | La munizione della fionda si sceglie con un tasto che passa da una all'altra (sassi, argilla, palline di colore), senza aprire menu: V sulla tastiera, L3 sul pad, rimappabile | Valerio, 22/12/2026, "ok" alla proposta del coordinatore | Approvata, applicata |
 | D-061 | 22/12/2026 | Fisicità di personaggi e creature coerenti tra loro, con altezza e peso nel bestiario. Come è applicata: [proporzioni.md](../design/art/proporzioni.md) | messaggio di Valerio | Approvata |
+| D-062 | 23/12/2026 | Spostarsi sulla mappa (era P-11): scelta "Guide e strade conosciute": viaggio tra i rifugi già letti con le guide del posto, Wren più veloce sui sentieri già percorsi, pagina del viaggio tra le terre. Mezzi per terra e kelpie da cavalcare non fanno parte della scelta | [piano-spostamenti.md](../design/mechanics/piano-spostamenti.md), scelta di Valerio sulla scheda | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

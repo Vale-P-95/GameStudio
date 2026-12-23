@@ -25,6 +25,13 @@ R = 0.42                                                             # raggio de
 CADUTA = 9.55                                                        # dalla cima del ramo al suolo, come in cedar_deep_world.gd
 SEDUTO = np.array([0.0, 0.06, 0.40])                                 # bacino quando siede
 PRESA = 1.18                                                         # mani sul ramo, metri dal centro
+# Il ramo vero (tree_cedar_bough) è storto: dove poggiano le mani il suo asse è spostato avanti o indietro. Metri, misurati sulla mesh.
+RAMO_MANO = dict(L=(0.159, 0.451), R=(-0.148, 0.415))                # (scarto dell'asse in y, raggio)
+# La presa, misurata sulla pelle: il polso sopra la corteccia e i gradi delle due falangi (dito a, b, c) e delle due del pollice. Le unghie
+# toccano il legno senza entrarci.
+PRESA_POLSO = 0.06
+PRESA_DITA = [[37.0, 32.0, 15.0], [6.0, 6.0, 6.0]]
+PRESA_POLLICE = [32.0, -20.0]
 LATI = (("L", 1), ("R", -1))
 DITA = ("finger_a", "finger_b", "finger_c")
 
@@ -142,18 +149,20 @@ def mano_verso(m, lato, dita, palmo, w=1.0):
         m.D[x] = Q @ m.D[x]
 
 
-def chiudi_dita(m, lato, gradi, pollice=None, ventaglio=0.0):
-    """Dita che si chiudono verso il palmo; ogni dito arriva un attimo dopo il vicino."""
+def chiudi_dita(m, lato, gradi, pollice=None, ventaglio=0.0, seconda=None):
+    """Dita che si chiudono verso il palmo; ogni dito arriva un attimo dopo il vicino. gradi: (T,) o (T, 3), uno per dito;
+    seconda: gradi dell'ultima falange, se non segue la prima."""
     s = 1 if lato == "L" else -1
-    g = np.broadcast_to(np.asarray(gradi, float), (m.T,))
+    g = np.asarray(gradi, float)
+    g = np.broadcast_to(g if g.ndim == 2 else np.broadcast_to(g, (m.T,))[:, None], (m.T, 3))
+    g2 = g * 0.85 if seconda is None else np.broadcast_to(np.asarray(seconda, float), (m.T, 3))
     for i, d in enumerate(DITA):
-        q = tardi(g, 0.025 * i)
-        m.aggiungi_locale(f"{d}1.{lato}", s * Y, q)
-        m.aggiungi_locale(f"{d}2.{lato}", s * Y, q * 0.85)
+        m.aggiungi_locale(f"{d}1.{lato}", s * Y, tardi(g[:, i], 0.025 * i))
+        m.aggiungi_locale(f"{d}2.{lato}", s * Y, tardi(g2[:, i], 0.025 * i))
         m.aggiungi_locale(f"{d}1.{lato}", s * X, (i - 1) * np.asarray(ventaglio, float))
-    p = g * 0.7 if pollice is None else np.broadcast_to(np.asarray(pollice, float), (m.T,))
-    m.aggiungi_locale(f"thumb_1.{lato}", s * Y, -p * 0.7)
-    m.aggiungi_locale(f"thumb_2.{lato}", s * Y, -p)
+    p = g[:, :1] * [0.49, 0.7] if pollice is None else np.broadcast_to(np.asarray(pollice, float), (m.T, 2))
+    m.aggiungi_locale(f"thumb_1.{lato}", s * Y, -p[:, 0])
+    m.aggiungi_locale(f"thumb_2.{lato}", s * Y, -p[:, 1])
 
 
 def uncini(m, lato, apre):
@@ -215,32 +224,34 @@ def braccio(m, lato, polso, polo=None):
     verso(m, b, d2, n, n0)
 
 
-def presa_ramo(m, lato, perch, x=PRESA, w=None, libero=None, stringe=1.0):
+def presa_ramo(m, lato, perch, x=PRESA, w=None, libero=None):
     """Mano sulla corteccia. La presa gira attorno al ramo secondo da dove tira il braccio. w (T,): 1 sul ramo, 0 su `libero`:
     dict(polso, dita, palmo, chiude)."""
     s = 1 if lato == "L" else -1
+    storto, raggio = RAMO_MANO[lato]
     sp = m.pos(f"upper_arm.{lato}")
-    asse = np.stack([np.full(m.T, s * x), np.zeros(m.T), perch - R], 1)
+    asse = np.stack([np.full(m.T, s * x), np.full(m.T, storto), perch - R], 1)
     d = sp - asse
     fi = np.degrees(np.arctan2(d[:, 1] + 0.35, d[:, 2]))             # 0 spalla sopra, 90 dietro, 180 sotto
     fi = np.where(fi < -90, fi + 360, fi)
     gira = np.interp(fi, [-20, 20, 100, 180, 230], [0, 8, 60, 92, 100])
     gira = gaussian_filter1d(gira, 3, mode="nearest")
     Q = rot(X, -gira)
-    polso = asse + (Q @ np.array([0, 0.34, 0.53]))
+    polso = asse + (Q @ np.array([0, 0.34, raggio + PRESA_POLSO]))
     dita, palmo = Q @ (-Y + 0.05 * Z), Q @ -Z
-    chiude = np.full(m.T, 58.0) * stringe
-    poll = np.full(m.T, 34.0)
+    chiude, seconda = (np.tile(g, (m.T, 1)) for g in PRESA_DITA)
+    poll = np.tile(PRESA_POLLICE, (m.T, 1))
     if w is not None:
         k = np.asarray(w, float)[:, None]
         polso = libero["polso"] * (1 - k) + polso * k
         dita = unita(np.broadcast_to(libero["dita"], (m.T, 3))) * (1 - k) + dita * k
         palmo = unita(np.broadcast_to(libero["palmo"], (m.T, 3)) * [1, 1, 1]) * (1 - k) + palmo * k
-        chiude = libero["chiude"] * (1 - k[:, 0]) + chiude * k[:, 0]
-        poll = libero["chiude"] * 0.6 * (1 - k[:, 0]) + poll * k[:, 0]
+        lib = np.broadcast_to(np.asarray(libero["chiude"], float), (m.T,))[:, None]
+        chiude, seconda = lib * (1 - k) + chiude * k, lib * 0.85 * (1 - k) + seconda * k
+        poll = lib * [0.42, 0.6] * (1 - k) + poll * k
     braccio(m, lato, polso)
     mano_verso(m, lato, dita, palmo)
-    chiudi_dita(m, lato, chiude, poll)
+    chiudi_dita(m, lato, chiude, poll, seconda=seconda)
 
 
 # --- gambe ---
@@ -414,7 +425,7 @@ def ambush(c):
     spalle(m, su=9 * w)
     testa(m, chiavi(T, (0, 24), (0.10, 24), (0.38, 44), (1.8, AGGUATO["giu"])), 0, chiavi(T, (0, 0), (0.12, 0), (0.4, 7), (0.9, 0), (1.8, 0)))
     for lato, _ in LATI:
-        presa_ramo(m, lato, m.perch, stringe=1 + 0.10 * w)
+        presa_ramo(m, lato, m.perch)
     cos = COSCIA + (AGGUATO["coscia"] - COSCIA) * tardi(w, 0.05)
     g = gambe_pendenti(m, (cos, cos - 3 * (1 - w)), FUORI, hz=0.15 + 0.9 * w, freno=0.7 * w, sfasa=0.03)
     stampa_gambe(m, g, (chiavi(T, (0, 0), (0.55, 0), (1.0, 46), (1.8, AGGUATO["apre"])), chiavi(T, (0, 0), (0.75, 0), (1.25, 46), (1.8, AGGUATO["apre"]))))
@@ -433,7 +444,7 @@ def ambush_idle(c):
     spalle(m, su=9 + 0.6 * r)
     testa(m, a["giu"] + 0.25 * r, 0.6 * onda(T, 1, 0.3))
     for lato, _ in LATI:
-        presa_ramo(m, lato, m.perch, stringe=1.10)
+        presa_ramo(m, lato, m.perch)
     g = gambe_pendenti(m, a["coscia"], FUORI, ciclo=True, hz=1.05, freno=0.7)
     s = chiavi(T, (0, 0), (1.7, 0), (1.82, 5), (2.1, 0), (3.6, 0), (3.7, -4), (4.0, 0), (5, 0))
     stampa_gambe(m, g, (a["apre"] + s, a["apre"] - s))
@@ -450,7 +461,7 @@ def perch_hit(c):
     t = tardi(w, 0.05)
     testa(m, 24 + 16 * t - 10 * chiavi(T, (0, 0), (0.05, 1), (0.15, 0), (1.9, 0)), 13 * t, -12 * t)
     for lato, _ in LATI:
-        presa_ramo(m, lato, m.perch, stringe=1 + 0.15 * w)
+        presa_ramo(m, lato, m.perch)
     q = chiavi(T, (0, COSCIA), (0.10, 112), (0.40, 106), (0.80, 58), (1.1, COSCIA - 2), (1.9, COSCIA))
     g = gambe_pendenti(m, (q, tardi(q, 0.045) - 3), FUORI, riposo=chiavi(T, (0, -0.10), (0.1, -0.45), (0.42, -0.40), (0.7, -0.10), (1.9, -0.10)),
                        hz=chiavi(T, (0, 3.2), (0.45, 2.4), (0.65, 0.2), (1.9, 0.15)), freno=chiavi(T, (0, 0.5), (0.5, 0.3), (0.7, 0), (1.9, 0.05)), piede=30)
@@ -503,7 +514,7 @@ def s_grab(c):
     cerca = chiavi(T, (0, 0), (1.25, 0), (1.62, 1), (1.85, 0.9), (2.22, -0.8), (2.42, -0.7), (2.80, 0), (fine, 0))    # cerca Wren tra i suoi piedi
     testa(m, chiavi(T, *dopo((0, 24), (0.10, 42), (0.40, 46), (0.8, 56), (1.12, 62), (1.3, 50), (1.7, 40), (2.2, 34), (2.7, 30), (3.3, 24), (3.9, 24))), 17 * cerca, -8 * tardi(cerca, 0.06))
     for lato, _ in LATI:
-        presa_ramo(m, lato, m.perch, stringe=1.08)
+        presa_ramo(m, lato, m.perch)
     # gambe: si raccolgono, si distendono dritte come funi, si chiudono, frugano a vuoto e risalgono
     tesa = chiavi(T, (0, 0), (0.44, 0), (0.80, 1), (1.18, 1), (1.45, 0.72), (2.42, 0.72), (2.72, 0), (fine, 0))
     q = chiavi(T, *dopo((0, COSCIA), (0.12, 58), (0.36, 96), (0.46, 92), (0.80, 8), (1.10, -2), (1.18, 0), (1.22, 2), (1.42, 74), (1.75, 104), (2.2, 98), (2.6, 78), (2.95, 58), (3.4, COSCIA), (3.9, COSCIA)))

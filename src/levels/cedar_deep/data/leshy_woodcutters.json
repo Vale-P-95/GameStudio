@@ -1,0 +1,181 @@
+{
+ "source": "design/mechanics/incontro-leshy.md: i tre boscaioli escono dal sentiero dove stava il leshy e vanno dalla moglie (C04b). Provvisorio: usa figure dei villaggi, in attesa di figure loro.",
+ "settings": {
+  "active_distance": 60,
+  "visible_to": 100,
+  "turn_speed": 3.0,
+  "glance_distance": 4.5,
+  "hours": [
+   0,
+   24
+  ]
+ },
+ "people": [
+  {
+   "id": "husband",
+   "figure": "woodcutter",
+   "steps": [
+    {
+     "clip": "",
+     "at": [
+      -195.2,
+      245.2
+     ],
+     "face": [
+      -186,
+      254
+     ],
+     "seconds": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "clip": "",
+     "at": [
+      -163.2,
+      283.2
+     ],
+     "face": [
+      -165.6,
+      285.4
+     ],
+     "seconds": [
+      90000,
+      90001
+     ],
+     "via": [
+      [
+       -191.5,
+       246.4
+      ],
+      [
+       -186.2,
+       247.6
+      ],
+      [
+       -177.0,
+       260.5
+      ],
+      [
+       -166.5,
+       270.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brother",
+   "figure": "cartwright",
+   "steps": [
+    {
+     "clip": "",
+     "at": [
+      -196.8,
+      246.4
+     ],
+     "face": [
+      -186,
+      254
+     ],
+     "seconds": [
+      1.5,
+      1.7000000000000002
+     ]
+    },
+    {
+     "clip": "",
+     "at": [
+      -162.4,
+      285.6
+     ],
+     "face": [
+      -165.6,
+      285.4
+     ],
+     "seconds": [
+      90000,
+      90001
+     ],
+     "via": [
+      [
+       -191.9,
+       245.7
+      ],
+      [
+       -186.0,
+       246.6
+      ],
+      [
+       -176.0,
+       259.4
+      ],
+      [
+       -165.2,
+       270.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "youngest",
+   "figure": "reed_cutter",
+   "steps": [
+    {
+     "clip": "",
+     "at": [
+      -196.3,
+      243.6
+     ],
+     "face": [
+      -186,
+      254
+     ],
+     "seconds": [
+      2.6,
+      2.8000000000000003
+     ]
+    },
+    {
+     "clip": "",
+     "at": [
+      -164.0,
+      287.6
+     ],
+     "face": [
+      -165.6,
+      285.4
+     ],
+     "seconds": [
+      90000,
+      90001
+     ],
+     "via": [
+      [
+       -191.6,
+       244.9
+      ],
+      [
+       -185.4,
+       246.0
+      ],
+      [
+       -175.4,
+       258.6
+      ],
+      [
+       -164.4,
+       269.8
+      ],
+      [
+       -161.0,
+       284.5
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
