@@ -5,6 +5,9 @@
 class_name Outfit
 extends Resource
 
+## Distance (m) from the spine to the back of the bare body.
+const BODY_BACK_DEPTH := 0.12
+
 @export var id: StringName
 @export var display_name: String
 @export_multiline var description: String
@@ -15,3 +18,6 @@ extends Resource
 ## Wren's bones). When set it replaces the body mesh; the Skin it carries holds
 ## its own bind pose, so Wren's animations drive it by bone name.
 @export var body_scene: PackedScene
+## Distance (m) from the spine to the outside of the outfit's back, where a
+## stowed weapon rests: thick hoods and coats need more.
+@export var back_depth: float = BODY_BACK_DEPTH

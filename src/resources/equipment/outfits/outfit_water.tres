@@ -11,3 +11,4 @@ display_name = "Oiled coat"
 description = "The bound coat waxed against rain and marsh water, with an oilskin hat."
 accessories = Array[ExtResource("2_acc")]([])
 body_scene = ExtResource("3_body")
+back_depth = 0.17
