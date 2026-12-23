@@ -251,3 +251,16 @@ Screenshot (renderer Compatibility) in `production/qa/evidence/cedar-deep/`.
 | Gola e villaggio dei boscaioli dai concept 01 e 02 (22 dicembre) | fatto: moduli, pareti scolpite, verde, luci; confronto in `production/qa/evidence/environments/` |
 | Fumo dai comignoli, lampade che seguono l'orologio, pozze nei solchi (`village_lights.gd`, `chimney_smoke.gd`, `puddle.gdshader`; dati nelle chiavi `lamps`, `smokes`, `puddles` del layout) | fatto |
 | Profilo GTX 1660 | da rifare con le ombre leggere della PR 435: prima misura 20,7-22,6 ms (limite 16,7); viste più piene: villaggio 5.491 chiamate di disegno e 7,8 M di primitive, gola 5.781 e 10,7 M, oltre il budget del §5.4 |
+
+### 8.1 Grandi Cedri e Watch Ridge: da dove riprendere (23 dicembre)
+
+Confronto con `cedar-deep-great-cedars-concept.jpg` e `cedar-deep-watch-ridge-concept.jpg`: sono i luoghi più lontani dal concept rimasti nel livello. Ai Grandi Cedri il cedro sta in una piana aperta sotto molto cielo; il concept è un bosco fitto e scuro, con radici enormi e fuochi vicini.
+
+**Fatto:** sette pezzi in `tools/blender/village_kit/cedar_rites.py`, già esportati in `assets/art/3d/environments/cedar_deep/` ma non ancora posati né provati in Godot.
+
+**Da fare**
+1. Posare `forest_great_roots` al grande cedro (-30, -322): il varco verso -Y del pezzo, 12 gradi a destra, è per la pozza nera (C09b). Se le punte si staccano dal tronco, scala 0,95.
+2. Bosco fitto attorno: il vuoto di C09a in `cedar_deep_dressing.json` è di 58 m; i sette fuochi stanno a circa 70 m dal centro dell'arena e devono restare liberi (raggio 16).
+3. `forest_cairn_axe` per gli undici cumuli (C10f), `forest_fallen_giant` per il cedro caduto (C10e).
+4. Cresta: `forest_hook_chain` ai tre `hook_anchors`, `forest_rope_ladder` e `forest_claw_bark` sui cinque cedri (raggio 3,5 m), `forest_fungus_log` a terra. La posa dello scatto `cresta` va cambiata: oggi l'immagine esce nera.
+5. Luce `cedar_fires` più scura e azzurra, da concordare con la sessione delle luci.

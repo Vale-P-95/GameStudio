@@ -173,7 +173,7 @@ In `../../stillmere/`, script `levels.py`. Si percorrono lungo Z di Godot, origi
 
 ## Gola e villaggio dei boscaioli (Cedar Deep)
 
-In `../../cedar_deep/`, script `cedar.py`. Concept: `01-cedar-ponti` e `02-cedar-boscaioli` dei dieci ambienti approvati il 22/12/2026. Tronchi di riferimento: raggio 3,5 m.
+In `../../cedar_deep/`, script `cedar.py` e `cedar_rites.py` (radura dei Sette Fuochi e crinale di guardia, concept `cedar-deep-great-cedars` e `cedar-deep-watch-ridge`). Concept: `01-cedar-ponti` e `02-cedar-boscaioli` dei dieci ambienti approvati il 22/12/2026. Tronchi di riferimento: raggio 3,5 m.
 I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo. Scala di radici e scivolo hanno l'origine al piede e salgono verso -Z di Godot. Anello, chiocciola e case sui tronchi hanno quota 0 al piano di calpestio; anello e chiocciola sono centrati sull'asse del tronco.
 
 | Pezzo | Cosa | Misure x, y, z (m) | Triangoli LOD0 / 1 / 2 | Porte |
@@ -200,6 +200,13 @@ I ponti corrono lungo X con l'origine a metà luce e quota 0 al piano di arrivo.
 | `forest_bell_house` | casa alta col tetto a campana, due balconi, una porta a terra e una sul balcone | 8,2 x 8,5 x 12,1 | 101.887 / 17.763 / 5.315 | 2 |
 | `forest_gallery_house` | casa lunga di tronchi rossi con galleria, due porte | 12,0 x 8,3 x 6,4 | 79.857 / 16.168 / 4.581 | 2 |
 | `forest_cliff_house` | deposito di pietra da addossare alla roccia, che sta dietro (-Z in Godot) | 8,5 x 7,0 x 4,3 | 45.826 / 8.844 / 2.307 | 1 |
+| `forest_great_roots` | corona di radici del grande cedro dei Sette Fuochi: undici contrafforti attorno a un tronco di raggio 7 m (non incluso), origine al centro del tronco; varco libero di circa 5 m verso il fronte (+Z in Godot), un poco a destra, per la pozza | 33,5 x 34,6 x 7,3 | 44.713 / 12.414 / 3.235 | - |
+| `forest_fallen_giant` | cedro gigante schiantato, lungo 18 m e largo 3,2: capo a schegge verso -X, capo cavo verso +X (la collisione è piena) | 21,9 x 5,9 x 5,4 | 21.663 / 4.136 / 1.019 | - |
+| `forest_fungus_log` | tronco muschioso lungo 7 m con funghi a mensola arancio e felci | 8,7 x 2,1 x 1,9 | 11.529 / 2.393 / 608 | - |
+| `forest_cairn_axe` | tumulo di pietre muschiate con la scure piantata in cima e una striscia di stoffa rossa (si muove al vento) | 2,5 x 2,4 x 2,5 | 7.112 / 2.484 / 1.085 | - |
+| `forest_hook_chain` | catena arrugginita con gancio: origine in alto, pende 6 m sotto. Senza collisione | 0,5 x 0,3 x 6,3 | 3.867 / 1.698 / 739 | - |
+| `forest_rope_ladder` | scala di corda, pende da 12 m fino a terra, pioli ogni 0,38 m. Senza collisione | 1,0 x 0,5 x 12,1 | 7.249 / 1.281 / 330 | - |
+| `forest_claw_bark` | cinque solchi di artiglio da posare su un tronco di raggio 3,5 m con asse sull'origine: centro a 6 m, davanti (+Z in Godot). Senza collisione | 2,4 x 0,6 x 3,0 | 4.983 / 1.481 / 301 | - |
 
 ## Borgo sotto la rovina
 
