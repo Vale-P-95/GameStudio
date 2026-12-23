@@ -320,6 +320,9 @@ msgstr "Coltello"
 msgid "UI.PROP.CHISEL"
 msgstr "Scalpello"
 
+msgid "UI.PROP.MALLET"
+msgstr "Mazzuolo"
+
 msgid "UI.PROP.COIL"
 msgstr "Corda arrotolata"
 

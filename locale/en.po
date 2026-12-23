@@ -320,6 +320,9 @@ msgstr "Knife"
 msgid "UI.PROP.CHISEL"
 msgstr "Chisel"
 
+msgid "UI.PROP.MALLET"
+msgstr "Mallet"
+
 msgid "UI.PROP.COIL"
 msgstr "Rope coil"
 
