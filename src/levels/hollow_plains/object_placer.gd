@@ -159,6 +159,7 @@ func _add_kit_levels(
 ) -> void:
 	var steps: Array = info.get("steps", KIT_STEPS)
 	near.visibility_range_end = float(steps[0])
+	var parts: Array = [near]
 	for level: int in [1, 2]:
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
@@ -176,6 +177,8 @@ func _add_kit_levels(
 		if not info.get("far_shadow", true):
 			far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(far)
+		parts.append(far)
+	LodBounds.share(self, parts)
 
 
 ## Trees keep a node each, because every tree picks its own level of detail; the renderer

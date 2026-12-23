@@ -211,6 +211,7 @@ func _shape() -> String:
 ## Materials, distance versions and outline on the meshes of the model.
 func _dress() -> void:
 	var ranges: Array = _settings["lod_distances"]
+	var levels: Array = []
 	for node in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh := node as MeshInstance3D
 		for surface in mesh.mesh.get_surface_count():
@@ -222,9 +223,12 @@ func _dress() -> void:
 		if mesh.name.begins_with("Body_LOD"):
 			var level := int(String(mesh.name).right(1))
 			mesh.visibility_range_begin = ranges[level]
+			levels.append(mesh)
 			mesh.visibility_range_end = ranges[level + 1]
 		else:
 			mesh.visibility_range_end = ranges[1]
+	# Room for the arms and legs: the box of a skinned mesh is the one of its rest pose.
+	LodBounds.share(model, levels, 0.5)
 
 
 ## The figure's own colours over the relief shared by the figures of its base.
