@@ -33,6 +33,8 @@ uniform float grain_depth : hint_range(0.0, 2.0) = 0.8;
 uniform float fade_from = 8.0;
 uniform float fade_to = 14.0;
 
+// which of the eight stones of a row each building starts from, so neighbours do not repeat
+varying flat float stone_shift;
 varying vec3 ground_at;
 varying float facing_up;
 
@@ -51,17 +53,26 @@ float noise(vec2 p) {
 }
 
 void vertex() {
+	stone_shift = floor(hash(floor(MODEL_MATRIX[3].xz * 0.37)) * 8.0) / 8.0;
 	ground_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing_up = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y;
 }
 
 void fragment() {
-	vec3 orm = texture(orm_atlas, UV).rgb;
-	vec3 base = texture(albedo_atlas, UV).rgb * COLOR.rgb * tint;
+	// The stone rows hold eight squares each: move along the row by whole squares. The lit glass
+	// cell that sits between four of them stays where it is.
+	vec2 at = UV;
+	if (UV.y >= 0.25 && UV.y < 0.5 && any(greaterThan(abs(UV * 4096.0 - vec2(2048.0, 1536.0)), vec2(44.0)))) {
+		at.x = fract(UV.x + stone_shift);
+	}
+	vec2 ddx = dFdx(UV);
+	vec2 ddy = dFdy(UV);
+	vec3 orm = textureGrad(orm_atlas, at, ddx, ddy).rgb;
+	vec3 base = textureGrad(albedo_atlas, at, ddx, ddy).rgb * COLOR.rgb * tint;
 	if (UV.y >= 0.25 && UV.y < 0.5) {
 		base *= stone_tint;
 	}
-	vec2 relief = texture(normal_atlas, UV).rg;
+	vec2 relief = textureGrad(normal_atlas, at, ddx, ddy).rg;
 	float rough = orm.g;
 
 	float near = 1.0 - smoothstep(fade_from, fade_to, length(VERTEX));

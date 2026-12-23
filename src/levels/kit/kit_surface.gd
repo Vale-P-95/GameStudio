@@ -5,8 +5,10 @@ extends RefCounted
 const SHADER := "res://assets/art/shaders/kit_surface.gdshader"
 const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
+## Atlas of the buildings of one land, same layout as the village one (tools land_atlas.py).
+const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s.png"
 
-static var _cache: Dictionary[Material, ShaderMaterial] = {}
+static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
 ## Copies with an outline of their own: they follow the stone of the land too.
 static var _copies: Array[ShaderMaterial] = []
@@ -29,10 +31,12 @@ static func inked(material: Material, next: Material) -> Material:
 	return copy
 
 
-## The grain shader with the textures of `source`; one shared material per source.
-static func from(source: BaseMaterial3D) -> ShaderMaterial:
-	if _cache.has(source):
-		return _cache[source]
+## The grain shader with the textures of `source`; one shared material per source. `land` picks
+## the atlas of that land ("" keeps the one of the model).
+static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
+	var key := [source, land]
+	if _cache.has(key):
+		return _cache[key]
 	var made := ShaderMaterial.new()
 	made.resource_name = source.resource_name
 	made.shader = load(SHADER)
@@ -54,7 +58,10 @@ static func from(source: BaseMaterial3D) -> ShaderMaterial:
 		)
 	made.set_shader_parameter("mineral_grain", load(MINERAL % "albedo"))
 	made.set_shader_parameter("mineral_relief", load(MINERAL % "normal"))
-	_cache[source] = made
+	if land != "":
+		made.set_shader_parameter("albedo_atlas", load(LAND_ATLAS % [land, land, land, "albedo"]))
+		made.set_shader_parameter("normal_atlas", load(LAND_ATLAS % [land, land, land, "relief"]))
+	_cache[key] = made
 	return made
 
 
