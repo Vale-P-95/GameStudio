@@ -250,7 +250,7 @@ void fragment() {
 		foam = max(foam, smoothstep(0.3, 0.9, fall) * far * clamp(0.4 + (slide - 0.5) * 3.0, 0.1, 0.65));
 		// From across the plain the whole course would be one white scratch: only short falls
 		// stay white, with water between them.
-		float away = smoothstep(30.0, 90.0, -VERTEX.z);
+		float away = smoothstep(15.0, 55.0, -VERTEX.z);
 		float steps = smoothstep(0.1, 0.8, sin(UV.y * 0.8 + sin(UV.y * 0.23) * 2.0));
 		foam *= mix(1.0, 0.12 + 0.6 * steps * smoothstep(0.2, 0.6, fall), away);
 		col = mix(col, shallow_color * 0.8, away * 0.6);
