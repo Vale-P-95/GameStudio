@@ -52,6 +52,7 @@ const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
 ## The water fills the groove that the terrain has for it.
+const SAWMILL_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_sawmill_boulders.json"
 const RIVER_WIDTH := 4.6
 const RIVER_LOOK := {
 	"water_color": Color("#17303A"),
@@ -186,6 +187,7 @@ func _build_level_content() -> void:
 	walls.name = "GorgeWalls"
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
+	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
@@ -256,6 +258,19 @@ func _build_river() -> void:
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+
+
+## The moving water of the sawmill and the mossy boulders around its step in the stream.
+func _build_sawmill(patches: Dictionary) -> void:
+	var water := SawmillWater.new()
+	water.name = "SawmillWater"
+	water.setup(layout.data["sawmill_water"])
+	add_child(water)
+	var stones := GorgeWalls.new()
+	stones.name = "SawmillBoulders"
+	stones.use(GorgeWalls.DIR, {}, SAWMILL_BOULDERS)
+	add_child(stones)
+	stones.build(patches)
 
 
 func _build_timber_yard() -> void:

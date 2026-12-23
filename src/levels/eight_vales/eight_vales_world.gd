@@ -18,8 +18,6 @@ const LAYER_STONE := 3
 const LAYER_MUD := 4
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {"road": [1.5, 1.8], "trail": [0.7, 1.1], "street": [1.3, 0.8]}
-## A house of `eight_vales_rooms.json` is the one that stands this close to its place (m).
-const SAME_PLACE := 3.0
 const GROUND_UV_SCALE := 0.16
 const GROUND_NORMAL_DEPTH := 0.9
 const STONE_UV_SCALE := 0.5
@@ -183,32 +181,7 @@ func _build_level_content() -> void:
 
 ## The houses of the village with a furnished inside, each with its doors in meta "doors".
 func _furnished_houses() -> Array[Node3D]:
-	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOMS_PATH))
-	var houses: Array[Node3D] = []
-	for house in objects.buildings():
-		var at := Vector2(house.position.x, house.position.z)
-		var ways := ways_of(table, house.name, at, house.get_meta(&"doors"))
-		if not ways.is_empty():
-			house.set_meta(&"doors", ways)
-			houses.append(house)
-	return houses
-
-
-## The door entries of a house joined with the rooms behind them, leaf by leaf; empty if the
-## house stays shut. A house named in `places` by where it stands wins over its kind.
-static func ways_of(table: Dictionary, house: String, at: Vector2, doors: Array) -> Array:
-	var behind: Array = []
-	for kind: String in table["kinds"]:
-		if house.begins_with(kind + "_") and house.trim_prefix(kind + "_").is_valid_int():
-			behind = table["kinds"][kind]
-	for place: Dictionary in table["places"]:
-		var spot := Vector2(float(place["x"]), float(place["z"]))
-		if house.begins_with(String(place["k"])) and at.distance_to(spot) < SAME_PLACE:
-			behind = place["ways"]
-	var ways: Array = []
-	for i in mini(behind.size(), doors.size()):
-		ways.append((doors[i] as Dictionary).merged(behind[i], true))
-	return ways
+	return HouseRooms.furnish(objects, ROOMS_PATH)
 
 
 ## Unseen floors where the pieces and the ground do not meet: ford, ledges, sills of stairs and

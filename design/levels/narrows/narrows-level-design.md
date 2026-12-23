@@ -62,8 +62,19 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 - **Luce.** Giorno e notte (D-056), preset alba, mattino, mezzogiorno, tramonto e notte; il riposo li scorre in ordine.
 - **Suono.** Il villaggio dei barcaioli su tutta la terra e la risacca lungo le due rive.
 
+- **Interni.** Nove stanze sulla tavola approvata `narrows-interni-concept.jpg`. Le porte stanno in `narrows_rooms.json`; le case non elencate restano chiuse.
+
+| Casa | Stanze | Cosa racconta |
+| --- | --- | --- |
+| Casa alta (`coast_loft_house`) | `nr_net_store`, `nr_loft_room` | Sotto si rammendano le reti; sopra, l'amaca e la grande finestra sul mare |
+| Casa dei tamburi (`coast_gallery_houses`) | `nr_drum_house`, `nr_drum_up` | Chi costruisce e accorda i tamburi delle onde |
+| Casa del sale (`coast_gallery_houses`) | `nr_salt_house`, `nr_salt_up` | Pesce ad asciugare, ghiaccio e sale; sopra, il letto fatto con una barca |
+| Bottega delle conchiglie (`coast_shell_house`) | `nr_shell_shop`, `nr_shell_up` | Banco di conchiglie e coralli; sopra, la camera di chi ci lavora |
+| Case nello scafo (`coast_boat_cabin_*`) | `nr_hull_cabin` | Una barca rovesciata: costole di legno, oblò, canne e reti |
+
 ## 5. Verifiche
 
+- Interni: `production/qa/evidence/environments/narrows-interni-2026-12-23.jpg`, tavola approvata sopra e stanze nel gioco sotto.
 - `tools/godot/verify_narrows.tscn`: una capsula percorre gli undici sentieri nei due sensi. All'ultima prova: 1 intoppo su 11 percorsi (una barca a remi sul sentiero della banchina). La barca è stata spostata nei dati, ma la prova non è stata ripetuta.
 - `tests/unit/levels/test_narrows_layout.gd`: catalogo, pezzi e pareti presenti, ciclo delle luci, quote del porto e del banco, colori delle rive.
 - `tools/godot/narrows_shots.tscn`: undici inquadrature per il confronto con il concept. Con il renderer software e qualità bassa: 850-1.410 chiamate di disegno, 1,6-2,4 milioni di primitive.

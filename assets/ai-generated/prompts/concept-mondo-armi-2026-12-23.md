@@ -1,7 +1,7 @@
 # Concept di armi, ambienti, prop ed elementi di paesaggio (23/12/2026)
 
 159 tavole numerate da 49 a 207, `muse_image_2_0`, 2k, 16:9, 0,25 crediti l'una: 39,75 crediti (saldo da 501,12 a 461,37).
-**Stato: in attesa di approvazione.** Le immagini stanno nei file di progetto (`concept/giro-mondo-2026-12-23/`: 9 tavole riassuntive e 159 originali); in `assets/art/concept/` entrano solo quelle approvate.
+**Stato: approvate tutte il 23/12/2026 (D-063).** Immagini nei file di progetto `concept-2026-12-23/`; lista di produzione in `design/art/produzione-concept-2026-12-23.md`.
 
 | Numeri | Contenuto |
 |---|---|

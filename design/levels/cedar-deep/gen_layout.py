@@ -26,6 +26,7 @@ import numpy as np
 from PIL import Image
 
 import gen_floor as floor
+import gen_sawmill as sawmill
 import gen_gorge as gorge
 import gen_village as village
 
@@ -299,6 +300,7 @@ def build_height():
     gorge_info["yard_y"] = round(yard_h, 2)
     h = village.shape(X, Z, h, gorge_info["yard_y"])
     h = forest_floor(X, Z, h)
+    h = sawmill.shape(X, Z, h)
     # sorgenti: una piccola conca
     for p in POIS:
         if p["kind"] == "inkwell":
@@ -580,8 +582,9 @@ def main():
         stream=dict(pts=[list(p) for p in gorge.COURSE], width_m=4.6),   # tratto con massi e felci fitti
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
-        gorge=gorge_info, objects=gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + LESHY_OBJECTS, fires=fires, lamps=lamps + gorge.lamps(), yard_paint=village.paint(), smokes=village.smokes(), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
-        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + floor.walked(),
+        gorge=gorge_info, objects=gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps(), yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
+                sawmill_water=sawmill.water(h), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
+        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,
         arenas=dict(leshy=LESHY_ARENA, sasabonsam=WATCH_RIDGE, humbaba=GREAT_CEDAR_ARENA),
@@ -600,6 +603,8 @@ def main():
         data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../src/levels/cedar_deep/data")
         for name in ("cedar_deep_layout.json", "cedar_deep_height.r16"):
             shutil.copy(os.path.join(a.out, name), data_dir)
+        with open(os.path.join(data_dir, "cedar_deep_sawmill_boulders.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(source="gen_sawmill.py: [modello, x, y, z, giro in gradi, misura]", boulders=sawmill.boulders(h)), f)
     print("ok: %d POI, percorso critico %d m, salita %d m, h min %.1f max %.1f, distanza max da un POI %d m (%s)" % (
         len(pois), data["critical_path_total_m"], sum(c["climb_m"] for c in crit), h.min(), h.max(), worst, where))
 
