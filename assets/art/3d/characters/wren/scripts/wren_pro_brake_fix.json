@@ -1,0 +1,3 @@
+{"sources": {"b": "$PRO_BRAKE"}, "clips": [
+ {"name": "Pro_Brake_Fast", "source": "b", "action": "Pro_Brake_Fast", "mode": "air"},
+ {"name": "Pro_Brake_Fast_B", "source": "b", "action": "Pro_Brake_Fast_B", "mode": "air"}]}

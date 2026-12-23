@@ -147,3 +147,7 @@ Velocità naturali misurate: jogging 4,0 m/s, scatto 4,7 m/s (vicine ai 4,5 e 6 
 vanno da 0,5 a 0,9 m/s, troppo lente per i 1,8 del gioco.
 
 Fonti e licenze: `docs/tech/ricerca-animazioni-wren-2026-12.md`.
+
+Se cambiano le proporzioni dello scheletro, si rifà tutto dagli script: `wren_pro_retarget.py wren_pro_clips.json`, poi
+`wren_pro_brake_fast.py` e una passata `wren_pro_retarget.py wren_pro_brake_fix.json` (`PRO_BRAKE` è il GLB appena
+uscito) che rimette le ginocchia nel loro piano e le dita a riposo. `PRO_M2M`, `PRO_UAL1` e `PRO_UAL2` indicano le librerie.
