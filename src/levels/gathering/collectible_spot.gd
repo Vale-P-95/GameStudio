@@ -1,0 +1,124 @@
+## One collectible in the world (D-057): a thing to pick up, an inscription to
+## read or a view to sketch. Unlike a gathering point it never grows back.
+class_name CollectibleSpot
+extends Area3D
+
+const REACH := 2.0
+const SMALL_SCALE := 1.4
+## Models already at their true size.
+const STANDING: Array[String] = ["post", "slab", "charcoal", "cairn", "seven", "notice", "seat"]
+const MODELS := "res://assets/art/3d/props/collectibles/coll_%s.glb"
+const OUTLINE := "res://assets/art/shaders/ink_outline.gdshader"
+const OUTLINE_WIDTH := 0.003
+const OUTLINE_GAIN := 0.0006
+## What the interact key does with each family.
+const PROMPTS := {&"tale": "UI.HUD.READ_TALE", &"sketch": "UI.HUD.DRAW_SKETCH"}
+
+var id: StringName
+var family: StringName
+## Gold motes rising over what is still to be found: seen above the grass,
+## without a mark on any map.
+var _motes: CPUParticles3D
+
+
+static func create(row: Dictionary, player_layer: int) -> CollectibleSpot:
+	var spot := CollectibleSpot.new()
+	spot.id = StringName(row["id"])
+	spot.family = StringName(row["family"])
+	spot.name = String(spot.id)
+	spot.collision_layer = 0
+	spot.collision_mask = player_layer
+	var shape := SphereShape3D.new()
+	shape.radius = REACH
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position.y = 0.8
+	spot.add_child(collider)
+	spot._build_look(String(row["model"]))
+	spot._motes = _make_motes()
+	spot.add_child(spot._motes)
+	return spot
+
+
+func prompt_key() -> String:
+	return PROMPTS.get(family, "UI.HUD.TAKE_KEEPSAKE")
+
+
+## Things picked up leave the world; inscriptions and views stay where they are.
+func on_found() -> void:
+	set_deferred("monitoring", false)
+	_motes.visible = false
+	if not PROMPTS.has(family):
+		visible = false
+
+
+static func _make_motes() -> CPUParticles3D:
+	var glow := Gradient.new()
+	glow.set_color(0, Color(1.0, 0.86, 0.45, 1.0))
+	glow.set_color(1, Color(1.0, 0.7, 0.2, 0.0))
+	var dot := GradientTexture2D.new()
+	dot.gradient = glow
+	dot.fill = GradientTexture2D.FILL_RADIAL
+	dot.fill_from = Vector2(0.5, 0.5)
+	dot.fill_to = Vector2(0.5, 0.0)
+	var paint := StandardMaterial3D.new()
+	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	paint.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	paint.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	paint.vertex_color_use_as_albedo = true
+	paint.albedo_texture = dot
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.06, 0.06)
+	quad.material = paint
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0))
+	fade.set_color(1, Color(1, 1, 1, 0))
+	fade.add_point(0.3, Color.WHITE)
+	var motes := CPUParticles3D.new()
+	motes.name = "Motes"
+	motes.mesh = quad
+	motes.amount = 12
+	motes.lifetime = 3.2
+	motes.preprocess = 3.2
+	motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	motes.emission_sphere_radius = 0.22
+	motes.direction = Vector3.UP
+	motes.spread = 12.0
+	motes.gravity = Vector3.ZERO
+	motes.initial_velocity_min = 0.18
+	motes.initial_velocity_max = 0.34
+	motes.scale_amount_min = 0.5
+	motes.scale_amount_max = 1.2
+	motes.color_ramp = fade
+	motes.position.y = 0.3
+	motes.visibility_range_end = 40.0
+	motes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return motes
+
+
+func _build_look(model_id: String) -> void:
+	var path := MODELS % model_id
+	if not ResourceLoader.exists(path):
+		push_warning("Collectible: no model at %s" % path)
+		return
+	var model := (load(path) as PackedScene).instantiate() as Node3D
+	add_child(model)
+	# Hand-sized things are drawn a little larger than life, to be read from a few steps.
+	if model_id not in STANDING:
+		model.scale = Vector3.ONE * SMALL_SCALE
+	var ink := ShaderMaterial.new()
+	ink.shader = load(OUTLINE)
+	ink.set_shader_parameter("width", OUTLINE_WIDTH)
+	ink.set_shader_parameter("distance_gain", OUTLINE_GAIN)
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := (node as MeshInstance3D).mesh
+		for surface in mesh.get_surface_count():
+			var paint := mesh.surface_get_material(surface) as BaseMaterial3D
+			if paint != null:
+				paint.vertex_color_use_as_albedo = true
+		var hull := MeshInstance3D.new()
+		hull.mesh = mesh
+		hull.material_override = ink
+		hull.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_child(hull)

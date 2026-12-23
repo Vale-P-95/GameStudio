@@ -235,7 +235,7 @@ Le montagne non sono un modello unico: sono terreno più moduli.
 | Id | Struttura | Varianti | Pri. | Stato |
 | --- | --- | --- | --- | --- |
 | G01 | Ripari e case semiinterrate | 4 ricette | P0 | ◐ sala d’osso, casa di zolle, tende, rimessa, bottega, ghiacciaia, riparo |
-| G02 | Avamposto della Cancelleria | unico | P0 | ✓ esterno (`floe_outpost`), interno da fare |
+| G02 | Avamposto della Cancelleria | unico | P0 | ✓ esterno (`floe_outpost`) e interno (`floe_outpost_room`) |
 | G03 | Lastre, creste, ponti e grotte di ghiaccio | 6 moduli | P0 | ✓ |
 | G04 | Slitte, rastrelliere, segnali di osso e pietra | 3 per tipo | P1 | ✓ |
 

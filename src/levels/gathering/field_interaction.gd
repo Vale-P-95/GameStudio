@@ -8,9 +8,13 @@ const TOOLS_DIR := "res://src/resources/tools"
 ## Seconds of kneeling for something on the ground, and of reaching to a table.
 const KNEEL_TIME := 2.2
 const REACH_TIME := 1.4
+## Radius cleared of grass around a collectible (m).
+const CLEARING := 1.6
 
 ## Gathering points of this land, or null where there are none yet.
 var gathering: Gathering
+## Collectibles of this land, or null where there are none yet.
+var collectibles: Collectibles
 var catalog := ItemCatalog.new()
 ## Loose objects of rooms and lands.
 var props: PropHandler
@@ -44,6 +48,7 @@ func _ready() -> void:
 	props.name = "Props"
 	props.setup(_player, _stores, GameSession.props, catalog)
 	add_child(props)
+	_build_collectibles()
 	if _world.gathering_path == "":
 		return
 	gathering = Gathering.new()
@@ -59,9 +64,15 @@ func _process(_delta: float) -> void:
 	_free_hands(_busy or props.mode == PropHandler.Mode.HOLDING)
 	var text := ""
 	var point := gathering.in_reach(_player) if gathering != null else null
+	var spot := collectibles.in_reach(_player) if collectibles != null else null
 	var values := {"key": HintData.key_label(&"interact")}
-	if props.prompt(values["key"]) != "":
+	if _at_a_door():
+		text = ""  # the same key opens the door, which has its own prompt
+	elif props.prompt(values["key"]) != "":
 		text = props.prompt(values["key"])
+	elif spot != null:
+		values["name"] = tr(Collection.key(spot.id, "NAME"))
+		text = tr(spot.prompt_key()).format(values)
 	elif point != null:
 		values["name"] = Gathering.item_name(point, catalog)
 		text = tr("UI.HUD.GATHER_PROMPT").format(values)
@@ -70,6 +81,10 @@ func _process(_delta: float) -> void:
 	if text != _prompt:
 		_prompt = text
 		Events.action_prompt_changed.emit(text)
+
+
+func _at_a_door() -> bool:
+	return _world.visits != null and _world.visits.offered() != &""
 
 
 ## Weapons leave Wren's hands while she picks something up or carries it.
@@ -86,11 +101,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _busy:
 		return
-	if _use_prop() or _gather_with_gesture():
+	if _use_prop() or _collect_with_gesture() or _gather_with_gesture():
 		get_viewport().set_input_as_handled()
 		return
 	var poi := _rest_point_in_reach()
 	if poi != "":
+		var land := _world.scene_file_path
+		GameSession.travel.note_refuge(land, poi, _player.global_position)
 		_world.rest(poi)
 		open_bench()
 		get_viewport().set_input_as_handled()
@@ -105,6 +122,14 @@ func _use_prop() -> bool:
 		return props.use()
 	var body := props.target
 	_gesture(body.global_position, props.use)
+	return true
+
+
+func _collect_with_gesture() -> bool:
+	var spot := collectibles.in_reach(_player) if collectibles != null else null
+	if spot == null:
+		return false
+	_gesture(spot.global_position, collectibles.collect.bind(spot, GameSession.skills))
 	return true
 
 
@@ -164,6 +189,8 @@ func restock() -> void:
 func open_bench() -> BenchPanel:
 	var bench := BenchPanel.new()
 	bench.setup(_stores, catalog, _player.belt, _all_tools(), GameSession.skills)
+	bench.can_travel = not _player.is_in_combat() and not _destinations().is_empty()
+	bench.travel_requested.connect(open_travel)
 	add_child(bench)
 	return bench
 
@@ -174,6 +201,27 @@ func _rest_point_in_reach() -> String:
 		if area != null and area.overlaps_body(_player):
 			return String(area.get_meta("poi_id"))
 	return ""
+
+
+## Each land with a list next to its layout gets its collectibles.
+func _build_collectibles() -> void:
+	var land := _world.layout_path.get_file().trim_suffix("_layout.json")
+	if not Collection.LANDS.has(land):
+		return
+	GameSession.collection.current_land = land
+	collectibles = Collectibles.new()
+	collectibles.name = "Collectibles"
+	_world.add_child(collectibles)
+	for row: Dictionary in GameSession.collection.rows(land):
+		if not row.has("room"):
+			_world.ground.clearings.append(Vector3(float(row["x"]), float(row["z"]), CLEARING))
+	var water := _world.layout.water_level() if _world.layout.has_water() else -INF
+	collectibles.build(
+		land, GameSession.collection, _world.height_at, water, StillmereWorld.LAYER_PLAYER_BODY
+	)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	collectibles.settle()
 
 
 ## The passive skills act on Wren's own copy of the numbers and on the tools.
@@ -191,6 +239,32 @@ func _apply_skills() -> void:
 	stamina.max_stamina = _player.stats.max_stamina
 	stamina.current = minf(stamina.current, stamina.max_stamina)
 	stamina.changed.emit(stamina.current, stamina.max_stamina)
+
+
+## The guides' page with the other refuges read.
+func open_travel() -> TravelScreen:
+	var config: TravelConfig = load(RoadWalker.CONFIG_PATH)
+	var screen := TravelScreen.new()
+	screen.setup(_destinations(), _stores, config.fare)
+	add_child(screen)
+	var was_paused := get_tree().paused
+	get_tree().paused = true
+	var back := func() -> void:
+		get_tree().paused = was_paused
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	screen.closed.connect(back)
+	screen.chosen.connect(
+		func(refuge: Dictionary) -> void:
+			back.call()
+			JourneyPage.travel(get_tree(), refuge)
+	)
+	return screen
+
+
+func _destinations() -> Array[Dictionary]:
+	return TravelScreen.elsewhere(
+		GameSession.travel.refuges(), _world.scene_file_path, _player.global_position
+	)
 
 
 ## The belt draws on the Stores, with the slots chosen at the bench.

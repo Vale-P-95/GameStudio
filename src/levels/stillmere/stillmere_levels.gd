@@ -24,6 +24,10 @@ const DECKS: Dictionary[String, float] = {
 	"marsh_pier_end": 4.0,
 	"marsh_catwalk_6": 6.0,
 }
+## Rooms behind the doors of the houses.
+const ROOMS_PATH := "res://src/levels/stillmere/data/stillmere_rooms.json"
+## Farthest a house may stand from the place its rooms are listed at (m).
+const SAME_HOUSE := 1.0
 
 
 ## Builds the pieces under `world`; does nothing when the file is missing.
@@ -34,8 +38,60 @@ static func build(world: StillmereWorld, path: String) -> void:
 	var root := Node3D.new()
 	root.name = "Levels"
 	world.add_child(root)
+	var rooms: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOMS_PATH))
 	for entry: Dictionary in data["pieces"]:
-		root.add_child(_build_piece(entry))
+		var piece := _build_piece(entry)
+		var ways := door_ways(entry, rooms)
+		if not ways.is_empty():
+			piece.set_meta(&"doors", ways)
+		root.add_child(piece)
+
+
+## The houses under `world` that have furnished rooms, each with its doors in meta "doors".
+static func furnished(world: Node3D) -> Array[Node3D]:
+	var found: Array[Node3D] = []
+	var root := world.get_node_or_null("Levels")
+	if root == null:
+		return found
+	for piece in root.get_children():
+		if piece.has_meta(&"doors"):
+			found.append(piece as Node3D)
+	return found
+
+
+## Door entries of a placed piece as InteriorVisits wants them, from the list of the `rooms`
+## file; empty when the house stays shut.
+static func door_ways(entry: Dictionary, rooms: Dictionary) -> Array:
+	var spot := Vector2(float(entry["x"]), float(entry["z"]))
+	for house: Dictionary in rooms["houses"]:
+		var here := Vector2(float(house["x"]), float(house["z"]))
+		if house["piece"] != entry["piece"] or here.distance_to(spot) > SAME_HOUSE:
+			continue
+		var leaves: Array = rooms["leaves"][entry["piece"]]
+		var size := size_of(entry)
+		var ways := []
+		for i in (house["rooms"] as Array).size():
+			var door: Dictionary = entry["doors"][i]
+			var way := {
+				"at":
+				[float(door["x"]) * size.x, float(door["y"]) * size.y, float(door["z"]) * size.z],
+				"yaw": door["yaw"],
+				"width": float(leaves[i]["width"]) * size.x,
+				"step": float(leaves[i]["step"]) * size.x,
+				"room": house["rooms"][i],
+			}
+			if leaves[i].has("view"):
+				way["view"] = leaves[i]["view"]
+			ways.append(way)
+		return ways
+	return []
+
+
+## Scale of a placed piece: `sy` is its height, `wide` its plan (the houses with rooms are
+## larger than the kit, so that Wren has space inside).
+static func size_of(entry: Dictionary) -> Vector3:
+	var wide := float(entry.get("wide", 1.0))
+	return Vector3(wide, float(entry["sy"]), wide)
 
 
 ## One solid module with its levels of detail, standing at the local origin.
@@ -55,7 +111,8 @@ static func footprints(path: String) -> Array:
 	for entry: Dictionary in data["pieces"]:
 		var piece := String(entry["piece"])
 		var wide := "house" in piece or "tower" in piece
-		discs.append([entry["x"], entry["z"], CLEAR_HOUSE if wide else CLEAR_MODULE])
+		var clear := CLEAR_HOUSE * size_of(entry).x if wide else CLEAR_MODULE
+		discs.append([entry["x"], entry["z"], clear])
 	return discs
 
 
@@ -84,7 +141,7 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 	body.collision_layer = StillmereWorld.LAYER_WORLD
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
 	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
-	var scale := Vector3(1.0, float(entry["sy"]), 1.0)
+	var scale := size_of(entry)
 	var parts: Array = []
 	for level in LOD_RANGES.size():
 		var suffix := "" if level == 0 else "_LOD%d" % level
@@ -117,8 +174,9 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			piece, "_" + String(door["file"]).get_basename().get_slice(piece + "_", 1)
 		)
 		if leaf != null:
-			leaf.position = Vector3(float(door["x"]), float(door["y"]), float(door["z"]))
+			leaf.position = Vector3(float(door["x"]), float(door["y"]), float(door["z"])) * scale
 			leaf.rotation_degrees.y = float(door["yaw"])
+			leaf.scale = scale
 			body.add_child(leaf)
 	var solid := _instance(piece, "_collision") if bool(entry["solid"]) else null
 	if solid != null:
@@ -131,7 +189,7 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			)
 			body.add_child(shape)
 		solid.free()
-	KitExtras.add(body, piece)
+	KitExtras.add(body, piece, scale)
 	return body
 
 

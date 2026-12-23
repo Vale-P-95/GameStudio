@@ -562,13 +562,13 @@ FURNITURE = {
  'rug_round_teal': p_rug_round, 'rug_round_green': lambda R: p_rug_round(R, 1.3, ('#5E8A4A', '#7E9A4E', '#4E7A5A', '#93A860')), 'rug_plum': p_rug, 'pegs_cloaks': p_pegs, 'wall_lantern': p_wall_lantern, 'straw_ring': p_straw, 'straw_disc': lambda R: p_straw(R, 'disc'), 'straw_broom': lambda R: p_straw(R, 'broom'),
  'shelf_pots': lambda R: p_shelf(R, 1.75, 3, .34, .46, HONEY, fill_pots(('#B5653E', '#CDA27C', CREAM, TEAL))), 'shelf_bottles': lambda R: p_shelf(R, 1.4, 3, .24, .37, HONEY, fill_bottles), 'shelf_tavern': lambda R: p_shelf(R, 1.7, 2, .26, .42, HONEY, fill_tavern), 'shelf_linen': lambda R: p_shelf(R, 1.4, 1, .30, .4, HONEY, fill_linen),
  'tools_smith': lambda R: p_tool_rail(R, ('hammer', 'tongs', 'tongs', 'blade', 'hammer', 'mallet', 'tongs'), 1.8, .46), 'tools_joiner': lambda R: p_tool_rail(R, ('saw', 'saw', 'blade', 'hammer', 'mallet', 'saw'), 1.4, .46, True)}
-for path in ("hollow_plains_interiors_2.py", "hollow_plains_interiors_3.py", "hollow_plains_interiors_4.py", "hollow_plains_interiors_5.py", "hollow_plains_interiors_6.py", "hollow_plains_interiors_7.py", "hollow_plains_interiors_8.py", "hollow_plains_interior_props.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
+for path in ("hollow_plains_interiors_2.py", "hollow_plains_interiors_3.py", "hollow_plains_interiors_4.py", "hollow_plains_interiors_5.py", "hollow_plains_interiors_6.py", "hollow_plains_interiors_7.py", "hollow_plains_interiors_8.py", "hollow_plains_interiors_9.py", "hollow_plains_interiors_10.py", "hollow_plains_interiors_11.py", "hollow_plains_interiors_12.py", "hollow_plains_interiors_13.py", "hollow_plains_interior_props.py", "hollow_plains_interior_space.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
 LOOK = dict(background='#f3e6cf', ambient='#b79cae', ambient_energy=.34, light_gain=.95, range_gain=1.15, sun=dict(color='#ffe2c0', energy=.12, rotation=[-55, 40, 0]))
-GAIN = dict(inn_common=1.)                                                                             # la sala della locanda ha gia' il suo lampadario
+GAIN = dict(inn_common=1., floe_outpost_room=1.25, floe_ice_cellar=1.1)                                                                             # la sala della locanda ha gia' il suo lampadario
 def grade(rm):
     """Luce della stanza come nei concept: lanterne e fuoco dominano e fanno ombra, i riempimenti e la luce fredda restano sotto."""
     def key(l): r, g, b = (int(l['color'][i:i+2], 16)/255 for i in (1, 3, 5)); return 'cool' if b >= r else 'fire' if b < .52 and r > .95 else 'fill'
-    rm.lights = [l for l in rm.lights if key(l) == 'fire']
+    rm.lights = [l for l in rm.lights if key(l) == 'fire' or getattr(rm, 'cool', False) and key(l) == 'cool']      # le stanze di ghiaccio e pietra tengono la luce fredda
     for l in rm.lights:
         k = key(l); l['energy'] = round(l['energy']*dict(cool=.50, fire=1.45*GAIN.get(rm.name, 1.75), fill=.42)[k], 3); l['range'] = round(l['range']*dict(cool=.95, fire=1.0 if rm.name in GAIN else 1.35, fill=1.)[k], 2)
         if k == 'fire': c = [int(l['color'][i:i+2], 16) for i in (1, 3, 5)]; l['color'] = '#%02X%02X%02X' % tuple(round(lerp(u, v, .8)) for u, v in zip(c, (255, 198, 144)))
@@ -627,7 +627,7 @@ def main():
     rd = lambda f, d: json.load(open(f"{OUT}/{f}")) if os.path.exists(f"{OUT}/{f}") else d; data = rd("interiors.json", dict(rooms={})); data['look'] = LOOK; furn = rd("furniture.json", {}); zlib = __import__('zlib')
     for name, fn in ROOMS.items():
         if ONLY and name not in ONLY: continue
-        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); settle(rm, random.Random(name+"vita")); rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
+        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); grow(rm, *SPACE.get(name, (1, 1))); settle(rm, random.Random(name+"vita")); rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
         walk(rm, name); cb = MB(); vs, fs = [], []
         for M, a, b_ in (c_ for i_, c_ in enumerate(rm.col) if i_ not in getattr(rm, 'loose', ())): k = len(vs); vs += [M @ Vector((x, y, z)) for x in (a[0], b_[0]) for y in (a[1], b_[1]) for z in (a[2], b_[2])]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
         for key in ('ramp', 'stair'):

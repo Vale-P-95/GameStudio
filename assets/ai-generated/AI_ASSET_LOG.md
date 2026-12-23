@@ -315,6 +315,7 @@ Legenda colonne:
 | 2026-12-22 | Wren, testa unica dal concept H: tavola multivista (fronte, sinistra, retro, destra, collo nudo) | Higgsfield seedream_5_5 4k 21:9, job 32b92184-3116-4c7a-a997-6df5e685076a, 2,5 crediti | `assets/art/concept/characters/wren/riferimenti-3d/tavola_multivista_testa.jpg` | Prompt completo in `assets/ai-generated/prompts/wren-testa-2026-12-22.md`; riferimenti media 523fe237 (primi piani del look H) e job 59d04766 (look H) |
 | 2026-12-22 | Wren, testa unica dal concept H: base 3D da quattro viste | Higgsfield hunyuan3d_v3_1_image_to_3d, 500k facce, PBR, job adcf1ea4-525f-44d5-ab5a-422b9ab4ac06, 22 crediti | base grezza fuori dal repo, rifinita negli outfit di `assets/art/3d/characters/wren/outfits/` | Viste ritagliate dalla tavola del job 32b92184; stesso file di prompt |
 | 2026-12-22 | Terreni della costa di Floe: neve portata dal vento, ghiaccio marino, neve calpestata | Higgsfield muse_image_2_0 2k 1:1, job 4d41152e, 4b79b264, 2a762f16, 0,75 crediti | `assets/art/environments/materials/painted/terrain_{snow,seaice,trodsnow}_muse.png`, finite in `assets/art/environments/terrain/terrain_{snow,seaice,trodsnow}_{albedo,normal}.png` (4096) | Prompt completi in `assets/ai-generated/prompts/terrain-floe-2026-12-22.md` |
+| 2026-12-23 | Roccia dei monti di Floe | Higgsfield muse_image_2_0 2k 1:1, job b28ae410, 0,25 crediti | `assets/art/environments/materials/painted/terrain_frostcliff_muse.png`, finita in `assets/art/environments/terrain/terrain_frostcliff_{albedo,normal}.png` (4096) | Prompt completo in `assets/ai-generated/prompts/terrain-floe-2026-12-22.md` |
 | 2026-12-22 | Interni di Hollow Plains, terza serie: dodici ambienti in sei tavole (sala dei capifamiglia e cantina, casa torre, casa nella collina, due torri, capanna, corte, ponte, gradoni, onda) | Higgsfield muse_image_2_0 2k 16:9, 6 generazioni, 1,5 crediti; job 95e9a8d5-f84b-43b7-a154-6e7908d8011b, 6c3f25fe-1329-4494-8322-dc8709e159db, 923dc5a4-ce61-4c73-be66-f6c93fb4d30c, f5ee976e-dc32-4234-bf89-81abb93abb8d, 2ee4d291-15bc-4f7e-921c-d3b3af601438, 9a4875f9-6022-44f8-ba1b-1d9230031232 | `assets/art/concept/environments/hollow-plains-interni-13-sala-capifamiglia-cantina.jpg` … `hollow-plains-interni-18-casa-gradoni-casa-onda.jpg` | Prompt completi e riferimenti in `assets/ai-generated/prompts/interni-hollow-plains-2026-12-22.md` |
 | 2026-12-22 | Arco di Wren: tavola con arco, due frecce, faretra, impugnatura, modo di portarlo e posa di tiro | Higgsfield muse_image_2_0 2k 16:9, job 4996fdf1-c135-46da-a8ab-9b1126f54422, 0,25 crediti | `assets/art/concept/characters/wren/fantasy/wren_arco_fantasy.jpg` | Prompt completo in `assets/ai-generated/prompts/wren-arco-2026-12-22.md`; riferimenti job f1beb178 (armi) e media 395b3352 (look H) |
 | 2026-12-22 | Video di riferimento per le pose della sequenza con le lame di Wren (guardia, tre colpi, passo indietro); non è nel gioco | Higgsfield seedance_2_0_mini, 720p, 5 s, senza audio, job 6e1f1c7a-6b87-4b9a-a245-2738bdd93532, immagine di partenza un render del gioco (media 0043e4d2-2787-4cbf-a15e-9baeccd3e2c5), 5 crediti | Nessun file nel repo: clip fatte a mano in `assets/art/3d/characters/wren/scripts/wren_blade_combat.py` | Motion-capture reference footage of the exact character in the start image: a slim young adult of average height (about 1.70 m, roughly 6.5 heads tall), short tousled dark brown hair, long cream-white split-tail coat with brown leather bracers, brown scarf, loose cream trousers, wrapped ankles, brown leather shoes, coiled rope and pouches at the hip, a curved hook blade slung on the back. The right hand grips a long slender curved pale jade-green sword by its wrapped handle, fist closed tightly around it at all times; the blade never leaves the hand, never changes length, never bends and is fully visible in every frame. The left hand is empty and used for balance. CAMERA: completely locked off, static tripod, no pan, no zoom, no cuts, no shake; full body from head to shoes always in frame with margin; three-quarter view as in the start image. BACKGROUND: the same flat neutral grey studio backdrop and even soft light, no scenery, no props, no effects, no motion trails, no particles, no text, no logos. PERFORMANCE, one continuous take, realistic weight and balance, smooth arcs, feet planted and stepping with intent, hips and shoulders leading each cut: (1) 0.0-0.6 s: settle into a ready fencing guard, right foot forward, knees soft, blade angled up toward the front, head up looking at the opponent off screen to the right. (2) 0.6-1.5 s: cut one, a clear wind-up with the blade drawn back over the right shoulder, weight on the back foot, then a fast diagonal slash from high right to low left while stepping forward, follow-through. (3) 1.5-2.4 s: cut two, a backhand slash returning from low left to high right, hips rotating the other way. (4) 2.4-3.4 s: cut three, a big committed horizontal sweep at waist height after a short coil, with a deep lunge. (5) 3.4-4.2 s: a quick low hop-step backwards to dodge, torso leaning away. (6) 4.2-5.0 s: recover smoothly into the same ready guard as at the start. Each strike has a readable anticipation, a sharp impact pose and a calm recovery; no floating feet, no sliding, no extra limbs, no deformation of hands or face. |
@@ -422,6 +423,45 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
+| 2026-12-22 | Interni di Stillmere: quattordici ambienti in sette tavole (retaio e casa, cestaio e casa, barca-bottega, cantiere delle barche, sala dei barcaioli, casa della nonna di Pim, casa più antica, pescatore, torre di vedetta, ciabattino, affumicatoio e casa tonda) | Higgsfield muse_image_2_0 2k 16:9, 7 generazioni, 1,75 crediti; job f9f274b0-2f51-435f-a1cd-01ea8f2cfdce, a3c0d1b6-366c-4511-be23-e18eed107e30, 490f07ed-17e3-4e69-a0bb-86ccbaad1328, eef453f1-b123-4b6c-85f2-abc85b4463b1, 0b7a1ddc-fd0d-496d-ab6c-c47904378f38, e8c3f8d2-b92d-4f7d-8453-17ebfd71bbfc, f02b394f-fc1c-4191-b92b-61093fa93b83 | `assets/art/concept/environments/stillmere-interni-19-retaio-casa-sopra.jpg` … `stillmere-interni-25-affumicatoio-casa-tonda.jpg` | Prompt completi e riferimento in `assets/ai-generated/prompts/interni-stillmere-2026-12-22.md` |
+| 2026-12-22 | Interni della costa di Floe: avamposto della Cancelleria e ghiacciaia dei cacciatori in una tavola | Higgsfield muse_image_2_0 2k 16:9, 1 generazione, 0,25 crediti; job b4e1b09d-dd98-468b-b7d3-9386f0a5d4c6 | `assets/art/concept/environments/floe-interni-26-avamposto-ghiacciaia.jpg` | Prompt completo e riferimenti in `assets/ai-generated/prompts/interni-floe-2026-12-22.md` |
+
+### Video di riferimento per l'arco di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 720p, 5 s, 5 crediti (job `e4ae0b49-602a-43ae-a2cf-6972e59ed49b`, immagine di partenza `204093cb-d2fe-4aa2-8e8b-a079d8220270`). Solo riferimento per le pose scritte a mano in `wren_blade_combat.py`: il video non entra nel gioco. Termini: piano Higgsfield dell'utente, uso commerciale come da termini del servizio.
+- Prompt completo: "Motion-capture reference footage, ARCHERY SHOT CYCLE, of the exact character in the start image: a slim young adult of average height (about 1.70 m, roughly 6.5 heads tall), short tousled dark brown hair, brown scarf wrapped at the neck, long cream-white split-tail coat with buttons, brown leather bracers, loose cream trousers, ankles wrapped in cream cloth with brown straps, brown leather shoes, pouches and a shoulder strap, a quiver full of arrows and a curved hook blade carried on the back. The bow is a short wooden recurve hunting bow with a pale grip wrap and a single thin string; it stays in the LEFT hand for the whole clip, never changes hand, never changes length, never disappears, and its limbs flex only slightly when drawn. Arrows are drawn and loosed with the RIGHT hand only, one arrow, thin wooden shaft with small fletching, always straight and fully visible. CAMERA: completely locked off, static tripod, pure side view of the character's right side at waist height, long lens, no pan, no zoom, no cuts, no shake; the full body from hair to soles and the whole bow stay inside the frame with margin. The character faces screen right for the whole clip and aims at a target far off screen to the right. BACKGROUND: the same flat neutral grey studio backdrop and soft even light, no scenery, no floor texture, no props, no effects, no motion trails, no text, no logos, no motion blur. PERFORMANCE, one continuous take, realistic weight and balance, smooth arcs: (1) 0.0-0.6 s: stand relaxed, then step the left foot forward into a solid side-on archer stance, feet shoulder width apart, knees soft. (2) 0.6-1.3 s: the right hand reaches back to the quiver, takes one arrow, brings it over to the bow and nocks it on the string, eyes following the hands. (3) 1.3-2.4 s: the left arm raises the bow upright to shoulder height, arm almost straight, while the right hand draws the string smoothly back to the corner of the mouth, right elbow high and level behind the head, chest open, shoulders down, back muscles working. (4) 2.4-3.2 s: hold at full draw, still and focused, head upright looking down the arrow with a little breathing. (5) 3.2-3.5 s: clean release, the arrow flies off screen to the right, the right hand slips back past the ear, the bow arm stays up and the bow rocks slightly forward. (6) 3.5-5.0 s: follow through, then lower the bow smoothly and relax into a ready posture. The head and gaze move naturally with the torso; planted feet do not slide or float; coat tails, scarf and quiver follow with believable delay. No extra limbs, no extra bows or arrows, no deformation of hands, face or clothing."
+
+### Oggetti delle case e stanze, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+
+| Asset | Richiesta (gli effetti finiscono con «Dry close recording, instant attack, no music, no voice.», le stanze con «no music, no voices.») |
+|---|---|
+| `prop_wood_lift` | A small solid wooden stool lifted off a plank floor, one short dry wooden scrape and knock. |
+| `prop_wood_set` | A small solid wooden object set down on an oak table, one single warm round wooden tok. |
+| `prop_wicker` | An empty wicker basket picked up by hand, one short dry creak of woven willow. |
+| `prop_metal_lift` | A heavy pewter tankard lifted off a wooden table, one soft dull metallic clink. |
+| `prop_metal_set` | A heavy pewter tankard set down on a wooden table, one solid low metal thunk. |
+| `prop_key` | One old iron key picked up from a wooden shelf, a brief small iron jingle against its ring. |
+| `prop_ceramic_lift` | A glazed clay jug lifted from a wooden shelf, one short gritty earthenware scrape. |
+| `prop_ceramic_set` | A clay bowl set down on a wooden table, one dull ceramic clunk. |
+| `prop_glass` | A thick glass bottle set down on a wooden table, one short clear glass knock with a little liquid inside. |
+| `prop_cloth` | A folded linen cloth picked up, one soft short fabric rustle. |
+| `prop_leather` | A pair of old leather boots set down on a plank floor, one soft double leather thud. |
+| `prop_coins` | A small handful of copper coins scooped off a wooden table, one quick bright clink. |
+| `prop_wax` | A wax candle pulled off a wooden holder, one small dull waxy tap. |
+| `prop_quill` | A goose feather quill pulled out of an ink pot, one light tap on the glass rim. |
+| `prop_food` | A fresh apple set down on a wooden table, one soft short thud. |
+| `amb_room_cellar` | Room tone of a small stone cellar: still cold air, one water drip every few seconds echoing softly on stone. Quiet, seamless loop. |
+| `amb_room_smithy` | Room tone of a blacksmith's forge at rest: a low glowing coal fire breathing, small coal ticks, cooling iron pinging once in a while. Seamless loop, no hammering. |
+| `amb_room_tower` | Inside the top room of a wooden watch tower: gentle wind passing through open windows, beams creaking softly once in a while. Seamless loop. |
+| `amb_room_barn` | Room tone of a large wooden barn full of grain sacks: hollow still air, straw rustling faintly, a wood creak, a pigeon cooing once far up in the rafters. Seamless loop. |
+
+| `prop_rope_set` | A heavy bundle of thick rope dropped flat on a wooden floor, one dull soft thud. |
+| `prop_rope_lift` (due versioni) | A thick ship rope pulled tight, one short low creak of twisted fibres under tension. |
+| `prop_rope_lift` (una versione) | A coarse hemp rope sliding quickly through a gloved hand, one short dry swish. |
+| `amb_room_inn_night` | An empty old wooden inn room at quiet hours: a fireplace crackling gently, a floorboard or chair creaking now and then. Seamless loop, no people. |
+| `amb_room_inn_quiet` | A small quiet tavern where just two or three people talk in low relaxed voices at a far table, warm wooden room, unintelligible words. Seamless loop. |
+| `amb_room_inn_evening` | A lively medieval village tavern: cheerful crowd chatter, wooden spoons in clay bowls, mugs and plates clinking, an occasional hearty laugh. Seamless loop. |
+
+`prop_bucket_set` riusa la versione scelta del secchio al pozzo.
 
 ### Squonk vivo nella radura (23/12/2026)
 - Nessun credito Higgsfield: occhi, palpebre, lacrime, scheletro e 7 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/squonk/README.md`).
@@ -435,3 +475,45 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
 - Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).
+
+### Mapinguari vivo a Cedar Deep (23/12/2026)
+- Nessun credito Higgsfield: gola, lingua, scheletro (35 ossa) e 13 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/mapinguari/README.md`).
+- Suoni ElevenLabs `eleven_text_to_sound_v3` scelti da Valerio il 23/12, tutti con la chiusa "Dry close isolated game SFX, instant attack, no music, no voice.":
+  - `audio/sfx/sfx_mapinguari_breath_01.wav`: "A massive slow forest beast breathing heavily close by: wet deep inhale, long rough exhale with a low stomach rumble, faint hiss of foul air."
+  - `audio/sfx/sfx_mapinguari_charge_tell_01..02.wav`: "A massive forest beast grunting before it charges: one deep short grunt rising from the belly, claws scraping bark. Original creature."
+  - `audio/sfx/sfx_mapinguari_hurt_01..02.wav`: "A huge shaggy beast hit: low pained bellow, short and thick, with a matted fur thud. Original creature, not a bear recording."
+  - `audio/sfx/sfx_mapinguari_step_01..03.wav`: "One enormous backward-footed beast footstep on forest floor: very deep soft thud, twigs crushed, roots groaning."
+
+### Scrivenhold, suono di città scelto il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_rain_stone_light_01` | Gentle steady rain falling on wide stone paving in a city street, soft even patter. |
+| `amb_rain_stone` (2) | Heavy rain on a stone boulevard with water pouring from a gutter spout and splashing into a drain. |
+| `amb_fountain_small_01` | A small stone fountain with one thin stream of water falling into a full basin, clear and calm. |
+| `amb_fountain_square_01` | A large city square fountain: several jets and spouts pouring into a wide stone basin. |
+| `amb_market_calm_01` | A calm morning outdoor market in an old stone city: a few people talking quietly, a crate set down, footsteps on paving. |
+| `amb_market_busy_01` | A busy medieval outdoor market crowd: many voices bargaining, a seller calling far away, baskets and coins. |
+| `sfx_bell_tower` (2) | One single strike of a large deep bronze tower bell heard across a city, long natural decay. |
+| `sfx_bell_tower_peal` (2) | Three slow solemn strikes of one deep old bronze bell, far away, echoing between tall stone walls. |
+| `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |
+
+### Parata e barcollo, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `audio/wren/wren_parry_01..03` | A steel sword parrying a heavy blow, one sharp bright metal clang with a very short ring. Dry close recording, instant attack, no music, no voice. |
+| `audio/sfx/sfx_combat_posture_break_01..03` | A very heavy large animal losing balance, two quick heavy foot stomps on packed earth. Dry close recording, no music, no voice. |
+
+### Colpi per materiale, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+Tutti con "Dry close recording, instant attack, no music, no voice."
+| Asset | Richiesta |
+|---|---|
+| `audio/sfx/sfx_combat_impact_flesh_01..03` | A steel blade striking a thick animal hide, one heavy dull leathery thwack. |
+| `audio/sfx/sfx_combat_impact_bark_01..02` | An axe blade biting into the thick bark of a living tree, one woody chop with a little splinter crack. |
+| `audio/sfx/sfx_combat_impact_shell_01..02` | A blade striking a large turtle shell, one hollow hard knock. |
+| `audio/sfx/sfx_combat_impact_scales_01..02` | A blade sliding across large hard reptile scales, one short rasping scrape ending in a dull hit. |
+
+## Concept mancanti, primo giro (23/12/2026)
+
+| File | Tool | Prompt | Data | Licenza/termini | Modifiche manuali |
+|---|---|---|---|---|---|
+| 26 tavole in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |

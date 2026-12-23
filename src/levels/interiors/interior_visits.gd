@@ -18,6 +18,12 @@ const HEADROOM := 1.9
 const ON_STAIRS := 0.5
 ## Thickness of the unseen walls around a room (m).
 const WALL := 0.5
+## Free space kept between a closed street door and the camera.
+const DOOR_GAP := 0.35
+## Rooms where Wren arrives closer than this to the door are too small for that space (m).
+const CURTAIN_FROM := 1.0
+## Farthest a street door stands from the edge of its room (m).
+const DOOR_IN_WALL := 0.9
 const DOOR_SOUND := "res://audio/sfx/sfx_door_%s_%02d.wav"
 const ROOM_TONE := "res://audio/ambience/amb_interior_wood_%02d.ogg"
 const ROOM_TONES := 3
@@ -31,10 +37,25 @@ const ROOM_BEDS := {
 	"bell_": "tower",
 	"barn": "barn",
 }
-const ROOM_BED := "res://audio/ambience/amb_room_%s_01.ogg"
+const ROOM_BED := "res://audio/ambience/amb_room_%s_%02d.ogg"
+## Hours the inn is full, and the hours it only has a few guests; asleep otherwise.
+const INN_EVENING := Vector2(18.0, 23.0)
+const INN_DAY := Vector2(8.0, 18.0)
+## Seconds the inn takes to pass from one mood to the next.
+const BED_FADE := 4.0
 ## Camera pivot over the feet, and the free length behind it that makes a good view (m).
 const CAMERA_PIVOT := 1.5
 const CLEAR_VIEW := 1.5
+## Free length behind that still does in a corner, when the view ahead is open (m).
+const CLOSE_VIEW := 0.9
+## Free length ahead of somebody who has just walked through a door (m).
+const SIGHT := 2.2
+## Turns of the view tried on the way into a room, and in front of a house on the way out: there
+## the camera stands off the wall, so that neither the wall nor the eaves fill the screen (deg).
+const INDOOR_TURNS: Array[float] = [
+	0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 135.0, -135.0, 180.0
+]
+const OUTDOOR_TURNS: Array[float] = [0.0, 125.0, -125.0, 150.0, -150.0, 180.0, 90.0, -90.0]
 ## A player this far above the floor of the rooms is no longer in one (m).
 const LOST_HEIGHT := 100.0
 
@@ -63,6 +84,10 @@ var _prompt: PromptSlip
 var _door_open: AudioStreamPlayer
 var _door_close: AudioStreamPlayer
 var _room_tone := AudioStreamPlayer.new()
+## The loop fading out while the next one comes in.
+var _room_tail := AudioStreamPlayer.new()
+var _bed_name := ""
+var _clock: DayNightCycle
 
 
 ## `outdoors` are the nodes hidden while the player is in a room (sun, objects, grass).
@@ -77,9 +102,13 @@ func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
 	_room_tone.name = "RoomTone"
 	_room_tone.bus = &"Ambience"
 	add_child(_room_tone)
+	_room_tail.name = "RoomTail"
+	_room_tail.bus = &"Ambience"
+	add_child(_room_tail)
 
 
-## Adds the way in of every door leaf of `building` that leads to a room.
+## Adds the way in of every door leaf of `building` that leads to a room. A door under a roof
+## that has no collision names in `view` the turn of the view on the way out (deg).
 func add_building(building: Node3D, doors: Array) -> void:
 	for door: Dictionary in doors:
 		if not door.has("room"):
@@ -91,6 +120,8 @@ func add_building(building: Node3D, doors: Array) -> void:
 		area.transform = doorstep(door)
 		area.position.y += DOOR_AREA.y * 0.5
 		area.set_meta(&"room", StringName(String(door["room"])))
+		if door.has("view"):
+			area.set_meta(&"view", float(door["view"]))
 		var collider := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = DOOR_AREA
@@ -100,12 +131,14 @@ func add_building(building: Node3D, doors: Array) -> void:
 		area.add_to_group(&"way_in")
 
 
-## The spot in front of a door leaf, looking away from the building, in building space.
+## The spot in front of a door leaf, looking away from the building, in building space. A door
+## on a narrow balcony names its own distance in `step`.
 static func doorstep(door: Dictionary) -> Transform3D:
 	var frame := Basis(Vector3.UP, deg_to_rad(float(door["yaw"])))
 	var at: Array = door["at"]
 	var hinge := Vector3(float(at[0]), float(at[1]), float(at[2]))
-	var spot := hinge + frame * Vector3(float(door["width"]) * 0.5, 0.0, STEP_OUT)
+	var out := float(door.get("step", STEP_OUT))
+	var spot := hinge + frame * Vector3(float(door["width"]) * 0.5, 0.0, out)
 	return Transform3D(frame, spot)
 
 
@@ -122,6 +155,8 @@ func offered() -> StringName:
 func _process(_delta: float) -> void:
 	if _room != null and not _busy and player.global_position.y > ROOM_DEPTH + LOST_HEIGHT:
 		_return_outdoors()  # Wren fell in the room and woke up at the spawn point
+	if _room != null and not _busy and bed_name_of(current_room, _hour()) != _bed_name:
+		_cross_to(current_room)
 	var target := offered()
 	_prompt.visible = target != &""
 	if target != &"":
@@ -172,7 +207,7 @@ func _enter(id: StringName) -> void:
 		return
 	_drop_room()
 	_room = next
-	_close_perimeter(next, _rooms["rooms"][String(id)]["size"])
+	_close_perimeter(next, _rooms["rooms"][String(id)])
 	current_room = id
 	for area: Area3D in next.find_children("Exit_*", "Area3D", false, false):
 		area.collision_mask = player_mask
@@ -197,7 +232,8 @@ func _enter(id: StringName) -> void:
 
 
 ## Unseen walls around the room: the doorways are open, and the camera would back out of them.
-func _close_perimeter(room: InteriorRoom, size: Array) -> void:
+func _close_perimeter(room: InteriorRoom, data: Dictionary) -> void:
+	var size: Array = data["size"]
 	var body := StaticBody3D.new()
 	body.name = "Perimeter"
 	var half := Vector2(float(size[0]), float(size[1])) * 0.5
@@ -212,7 +248,37 @@ func _close_perimeter(room: InteriorRoom, size: Array) -> void:
 		var at := side * (half + Vector2.ONE * WALL * 0.5)
 		wall.position = Vector3(at.x, tall * 0.5, at.y)
 		body.add_child(wall)
+	for way: Dictionary in data["exits"]:
+		var board := _door_curtain(way, half, tall)
+		if board != null:
+			body.add_child(board)
 	room.add_child(body)
+
+
+## Unseen board just inside a street door: the leaf has no collision, and the camera of someone
+## who has just come in would stand in it. Ladders and hatches away from the walls have none.
+func _door_curtain(way: Dictionary, half: Vector2, tall: float) -> CollisionShape3D:
+	var door := Vector3(float(way["at"][0]), 0.0, float(way["at"][2]))
+	var arrive := Vector3(float(way["arrive"][0]), 0.0, float(way["arrive"][2]))
+	if way["to"] != String(InteriorRoom.OUTSIDE) or float(way["at"][1]) > ON_STAIRS:
+		return null
+	if door.distance_to(arrive) < CURTAIN_FROM:
+		return null
+	var off_side := half.x - absf(door.x)
+	var off_end := half.y - absf(door.z)
+	if minf(off_side, off_end) > DOOR_IN_WALL:
+		return null
+	var inwards := Vector3.BACK * -signf(door.z)
+	if off_side < off_end:
+		inwards = Vector3.RIGHT * -signf(door.x)
+	var box := BoxShape3D.new()
+	box.size = Vector3(DOOR_AREA.x, tall, WALL)
+	var board := CollisionShape3D.new()
+	board.name = "DoorCurtain"
+	board.shape = box
+	board.position = door + inwards * (DOOR_GAP - WALL * 0.5) + Vector3.UP * tall * 0.5
+	board.rotation.y = atan2(inwards.x, inwards.z)
+	return board
 
 
 func _leave() -> void:
@@ -222,6 +288,11 @@ func _leave() -> void:
 		var spot := door.global_transform
 		spot.origin -= Vector3.UP * DOOR_AREA.y * 0.5
 		spot.basis = spot.basis.rotated(Vector3.UP, PI)
+		# Right behind Wren stands the house: the camera looks along its front instead.
+		var turns: Array[float] = OUTDOOR_TURNS.duplicate()
+		if door.has_meta(&"view"):
+			turns.push_front(door.get_meta(&"view"))
+		spot.basis = _clear_view(spot, turns)
 		_place_player(spot, INF, INF)
 
 
@@ -241,13 +312,16 @@ func _return_outdoors() -> void:
 
 
 ## The way to look at `spot` that leaves the camera room behind the player: the wanted one when
-## it is free, otherwise the closest turn, or the one with the longest view.
-func _clear_view(spot: Transform3D) -> Basis:
+## it is free, otherwise the closest turn, or the one with the longest view. Indoors the room
+## has to lie ahead, not a wall.
+func _clear_view(spot: Transform3D, turns: Array[float] = INDOOR_TURNS) -> Basis:
 	var space := get_world_3d().direct_space_state
 	var pivot := spot.origin + Vector3.UP * CAMERA_PIVOT
 	var best := spot.basis
 	var longest := 0.0
-	for turn: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 135.0, -135.0, 180.0]:
+	var near := spot.basis
+	var near_free := 0.0
+	for turn in turns:
 		var view := spot.basis.rotated(Vector3.UP, deg_to_rad(turn))
 		var ball := SphereShape3D.new()
 		ball.radius = 0.25
@@ -257,12 +331,25 @@ func _clear_view(spot: Transform3D) -> Basis:
 		sweep.transform.origin = pivot
 		sweep.motion = (view.z + Vector3.UP * 0.35).normalized() * indoor_spring
 		var free := space.cast_motion(sweep)[0] * indoor_spring
-		if free > longest + 0.2:
+		if longest < CLEAR_VIEW and free > longest + 0.2:
 			longest = free
 			best = view
-		if longest >= CLEAR_VIEW:
-			break
-	return best
+		if turns != INDOOR_TURNS:
+			if free >= CLEAR_VIEW:
+				return view
+		elif free >= CLOSE_VIEW and _sees_far(pivot, view):
+			if free >= CLEAR_VIEW:
+				return view
+			if near_free < free:
+				near_free = free
+				near = view
+	return near if near_free > 0.0 else best
+
+
+## Whether somebody at `pivot` who looks along `view` has the room ahead, not a wall.
+func _sees_far(pivot: Vector3, view: Basis) -> bool:
+	var ahead := PhysicsRayQueryParameters3D.create(pivot, pivot - view.z * SIGHT, 1)
+	return get_world_3d().direct_space_state.intersect_ray(ahead).is_empty()
 
 
 ## The closest free spot on the floor of the room to `top`, a step where neither the player nor
@@ -304,27 +391,67 @@ static func room_tone_of(id: StringName, rooms: Array) -> int:
 	return wooden.find(String(id)) % ROOM_TONES
 
 
-## The loop only this kind of room has, "" if it has none yet.
-static func room_bed_of(id: StringName) -> String:
+## Name of the loop only this kind of room has at `hour`, "" if it has none.
+static func bed_name_of(id: StringName, hour: float) -> String:
 	for part: String in ROOM_BEDS:
-		if String(id).contains(part):
-			var path := ROOM_BED % ROOM_BEDS[part]
-			return path if ResourceLoader.exists(path) else ""
+		if not String(id).contains(part):
+			continue
+		if ROOM_BEDS[part] != "inn":
+			return ROOM_BEDS[part]
+		if hour >= INN_EVENING.x and hour < INN_EVENING.y:
+			return "inn_evening"
+		return "inn_quiet" if hour >= INN_DAY.x and hour < INN_DAY.y else "inn_night"
 	return ""
+
+
+## One of the takes of that loop, "" if there is none yet.
+static func room_bed_of(id: StringName, hour := 12.0) -> String:
+	var bed := bed_name_of(id, hour)
+	if bed == "":
+		return ""
+	var takes := 0
+	while ResourceLoader.exists(ROOM_BED % [bed, takes + 1]):
+		takes += 1
+	return ROOM_BED % [bed, randi_range(1, takes)] if takes > 0 else ""
+
+
+## The hour of the level's clock, noon where there is none.
+func _hour() -> float:
+	if _clock == null and get_parent() != null:
+		for child in get_parent().get_children():
+			if child is DayNightCycle:
+				_clock = child
+	return _clock.time_of_day if _clock != null else 12.0
+
+
+## The hour has changed the room: the new loop comes in over the old one.
+func _cross_to(id: StringName) -> void:
+	var old := _room_tone
+	_room_tone = _room_tail
+	_room_tail = old
+	_sound_room(id)
+	_room_tone.volume_db = -40.0
+	var fade := create_tween().set_parallel()
+	fade.tween_property(_room_tone, "volume_db", 0.0, BED_FADE)
+	fade.tween_property(old, "volume_db", -40.0, BED_FADE)
+	fade.chain().tween_callback(old.stop)
 
 
 ## The sound of the place: the room's own inside, the land muffled behind it.
 func _sound_room(id: StringName) -> void:
 	get_tree().call_group(CreatureVoice.HUSH_GROUP, &"set_indoors", id != InteriorRoom.OUTSIDE)
-	var path := room_bed_of(id)
+	_bed_name = bed_name_of(id, _hour())
+	var path := room_bed_of(id, _hour())
 	if path == "" and id != InteriorRoom.OUTSIDE and InteriorRoom.floor_of_room(id) == "wood":
 		path = ROOM_TONE % (room_tone_of(id, _rooms["rooms"].keys()) + 1)
 	if path == "":
 		_room_tone.stop()
+		_room_tail.stop()
 		return
 	var stream := load(path) as AudioStreamOggVorbis
 	stream.loop = true
 	_room_tone.stream = stream
+	_room_tone.volume_db = 0.0
 	_room_tone.play()
 
 

@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/creatures/mapinguari/mapinguari.gd" id="1_mapinguari"]
+[ext_resource type="Resource" path="res://src/resources/creatures/mapinguari.tres" id="2_data"]
+[ext_resource type="Script" path="res://src/gameplay/components/resolve_component.gd" id="3_resolve"]
+[ext_resource type="Script" path="res://src/gameplay/combat/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Script" path="res://src/gameplay/bestiary/breakable_part.gd" id="6_part"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/mapinguari/mapinguari_rigged.glb" id="7_model"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_foley.gd" id="8_foley"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_voice.gd" id="9_voice"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/creature_animator.gd" id="10_anim"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/mapinguari/mapinguari_navel.gd" id="11_navel"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_mapinguari_breath_01.wav" id="12_breath"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_mapinguari_charge_tell_01.wav" id="13_tell"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_mapinguari_charge_tell_02.wav" id="14_call"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.95
+height = 3.7
+
+[sub_resource type="BoxShape3D" id="Shape_hit"]
+resource_local_to_scene = true
+size = Vector3(2.6, 3, 2.5)
+
+[sub_resource type="BoxShape3D" id="Shape_hurt"]
+size = Vector3(2.3, 3.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="Shape_mouth"]
+size = Vector3(0.7, 1.4, 0.9)
+
+[sub_resource type="SphereShape3D" id="Shape_navel"]
+radius = 0.6
+
+[node name="Mapinguari" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_mapinguari")
+data = ExtResource("2_data")
+interruptible_windup = 1.2
+
+roar_duration = 3.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" parent="Visual" instance=ExtResource("7_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Hitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("attacker")]
+collision_layer = 0
+collision_mask = 8
+monitoring = false
+monitorable = false
+script = ExtResource("4_hitbox")
+attacker = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Shape_hit")
+
+[node name="BodyHurtbox" type="Area3D" parent="." node_paths=PackedStringArray("damageable", "receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+damageable = NodePath("../ResolveComponent")
+receiver = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyHurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+shape = SubResource("Shape_hurt")
+
+[node name="MouthHurtbox" type="Area3D" parent="." node_paths=PackedStringArray("damageable", "receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+damageable = NodePath("../MouthPart")
+receiver = NodePath("..")
+hit_priority = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MouthHurtbox"]
+shape = SubResource("Shape_mouth")
+
+[node name="NavelHurtbox" type="Area3D" parent="." node_paths=PackedStringArray("damageable", "receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+damageable = NodePath("../Navel")
+receiver = NodePath("..")
+hit_priority = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavelHurtbox"]
+shape = SubResource("Shape_navel")
+
+[node name="ResolveComponent" type="Node" parent="."]
+script = ExtResource("3_resolve")
+
+[node name="MouthPart" type="Node" parent="." node_paths=PackedStringArray("resolve")]
+script = ExtResource("6_part")
+part_name = "Belly mouth"
+max_hp = 70.0
+resolve = NodePath("../ResolveComponent")
+creature_id = &"mapinguari"
+line_id = &"one_eye"
+retires_attacks = Array[StringName]([&"mp_vertical_bite"])
+
+[node name="Navel" type="Node" parent="." node_paths=PackedStringArray("mapinguari")]
+script = ExtResource("11_navel")
+mapinguari = NodePath("..")
+
+[node name="BTPlayer" type="BTPlayer" parent="."]
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+volume_db = -2.0
+unit_size = 10.0
+max_distance = 70.0
+bus = &"SFX"
+script = ExtResource("9_voice")
+breath = ExtResource("12_breath")
+warning = ExtResource("13_tell")
+attack_warnings = Dictionary[StringName, AudioStream]({
+&"mp_howl": ExtResource("12_breath")
+})
+bellow = ExtResource("14_call")
+
+[node name="HowlVoice" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+stream = ExtResource("14_call")
+volume_db = 3.0
+unit_size = 16.0
+pitch_scale = 0.72
+max_distance = 120.0
+bus = &"SFX"
+
+[node name="Foley" type="Node3D" parent="."]
+script = ExtResource("8_foley")
+
+[node name="CreatureAnimator" type="Node" parent="."]
+script = ExtResource("10_anim")
+walk_speed = 1.239
+run_speed = 4.896
+tired_stride = 0.52
