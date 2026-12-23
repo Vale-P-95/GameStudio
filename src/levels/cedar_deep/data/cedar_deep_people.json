@@ -35,6 +35,15 @@
 			{"clip": "", "at": [-35.8, 413.2], "face": [-37.6, 410.4], "seconds": [9, 14], "via": [[-14.5, 409.2], [-15.6, 412.8], [-20.5, 415.8], [-31, 414.6]]},
 			{"clip": "", "at": [-14.4, 406.4], "face": [-14.4, 402.4], "seconds": [9, 14], "via": [[-31, 414.6], [-20.5, 415.8], [-15.6, 412.8], [-14.5, 409.2]]}
 		]},
+		{"id": "mill_sawyer", "figure": "woodcutter", "steps": [
+			{"clip": "Saw", "at": [49.6, 199.75], "face": [49.6, 198.7], "seconds": [15, 22]},
+			{"clip": "", "at": [49.6, 199.75], "face": [52.5, 200.4], "seconds": [3, 6]},
+			{"clip": "Saw", "at": [51.4, 200.0], "face": [51.4, 199.0], "seconds": [10, 16]}
+		]},
+		{"id": "mill_carter", "figure": "cartwright", "steps": [
+			{"clip": "", "at": [45.6, 207.6], "face": [46, 209], "seconds": [6, 10]},
+			{"clip": "", "at": [47.5, 202.3], "face": [49.6, 199.75], "seconds": [5, 9]}
+		]},
 		{"id": "herb_gatherer", "figure": "herb_gatherer", "walk": "Walk", "idle": "Idle", "steps": [
 			{"clip": "Farm_Harvest", "at": [-44.6, 412.6], "face": [-45.0, 413.8], "seconds": [8, 11]},
 			{"clip": "Farm_Harvest", "at": [-47.2, 410.6], "face": [-45.9, 408.6], "seconds": [8, 11]},
