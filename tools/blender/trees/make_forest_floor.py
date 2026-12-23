@@ -60,6 +60,27 @@ def disc(mesh, ring, middle, facing):
     mesh.add(verts, norms, uvs, cols, faces)
 
 
+def hollow(bark, cut, ring, facing):
+    """A broken end: a rim of splintered wood around a rotten hole, dark inside."""
+    middle = ring[:-1].mean(0)
+    inner = middle + (ring - middle) * 0.70 - facing * 0.16
+    deep = middle + (ring - middle) * 0.34 - facing * 1.1
+    count = len(ring)
+    turn = np.arange(count) / (count - 1)
+    for mesh, near, far, u, open_near, open_far in [
+        (cut, ring, inner, (0.30, 0.42), 0.75, 0.40), (bark, inner, deep, (0.0, 0.8), 0.28, 0.0)
+    ]:
+        verts = [*near, *far]
+        norms = [unit(facing + unit(middle - p) * 0.5) for p in verts]
+        uvs = [(u[0], v) for v in turn] + [(u[1], v) for v in turn]
+        cols = [(0, open_near, 1, 1)] * count + [(0, open_far, 1, 1)] * count
+        faces = [(i, i + 1, count + i + 1, count + i) for i in range(count - 1)]
+        mesh.add(verts, norms, uvs, cols, faces)
+    mesh = bark
+    mesh.add([*deep, middle - facing * 1.2], [facing] * (count + 1), [(0.5, 0.5)] * (count + 1),
+             [(0, 0.0, 1, 1)] * (count + 1), [(i, i + 1, count) for i in range(count - 1)])
+
+
 def pipe(mesh, points, radii, sides, metres, share, rough=None):
     """A tube with a colour function; `share(point, out)` gives openness and mossy height."""
     tiles = max(1, round(math.tau * float(np.max(radii)) / metres))
@@ -165,7 +186,7 @@ def log(bark, cut, spec, rng, lod):
     start = np.array(rings[0])
     disc(cut, start[::-1], start[:-1].mean(0), np.array([-1.0, 0, 0]))
     end = np.array(rings[-1])
-    disc(cut, end, end[:-1].mean(0) - np.array([0.7, 0, 0]), np.array([1.0, 0, 0]))
+    hollow(bark, cut, end, np.array([1.0, 0, 0]))
     for _ in range(spec["stubs"]):
         at = rng.uniform(-0.3, 0.42) * length
         a = rng.uniform(-0.2, math.pi + 0.2)
