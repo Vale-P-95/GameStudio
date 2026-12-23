@@ -29,4 +29,7 @@ void fragment() {
 	ALBEDO = colour * (1.0 - gone);
 	EMISSION = air_color * gone * air_light;
 	ROUGHNESS = 1.0;
+	// Where the normals of a sharp fold cancel out the pixel would be NaN, which the bloom
+	// turns into a white disc: there the face looks back at the eye. NaN fails the test.
+	NORMAL = dot(NORMAL, NORMAL) > 0.5 ? NORMAL : VIEW;
 }
