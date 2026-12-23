@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 from clip_piccolo_popolo import chiavi, corpo_da, dita, dondolio, mira_braccio, onda, punte_a_terra
 from movimento import FPS, Moto, Sorgente, X, Y, Z, altezze, anello, capsule_corpo, controlla, frazione, gambe, marcia, molle, pianta, riadatta, rot
 
@@ -111,6 +112,21 @@ def fremito(T, dal, al, ampiezza, hz=9.0, seme=0):
     w = chiavi(T, (-0.01, 0), (dal, 0), (dal + 0.18, 1), (al - 0.25, 1), (al, 0), (T / FPS + 0.01, 0))
     f = sum(np.sin(2 * np.pi * hz * k * t + seme + 2.1 * i) * a for i, (k, a) in enumerate(((1, 0.5), (1.37, 0.3), (0.61, 0.35))))
     return ampiezza * w * f
+
+
+def raccogli(m, dietro, alto):
+    """Falcata lunga su gambe corte: il piede in volo non calcia fino all'anca. Metri (inizio, limite) dietro l'anca e sopra il suolo."""
+
+    def limite(x, da, a):
+        return np.where(x > da, da + (a - da) * np.tanh((x - da) / (a - da)), x)
+
+    for lato, _ in LATI:
+        p, anca = m.piedi[lato], m.c.testa[f"thigh.{lato}"][1]
+        suolo = p[:, 2].min()
+        p[:, 1] = anca + limite(p[:, 1] - anca, *dietro)
+        p[:, 2] = suolo + limite(p[:, 2] - suolo, *alto)
+        sotto = (-altezze(m, lato, p).min(1)).clip(0)                # la punta che pende non striscia nel terreno
+        p[:, 2] += np.maximum(gaussian_filter1d(sotto, 1.5, mode="wrap"), sotto)
 
 
 def chiudi(m, ciclo, ginocchia, vento=0.0, liscia=1.2):
@@ -257,10 +273,12 @@ def kappa(c, S):
         car = dict(KAPPA)
         if corsa:
             # insegue a 4 m/s su gambe di 13 cm: falcata lunga e cadenza alta, altrimenti i piedi pattinano
-            car.update(ritmo=1.60, passo=2.0, alza=1.2, rimbalzo=1.25, dondola=5.0, braccia=1.0, basso=0.045)
+            car.update(ritmo=1.35, passo=2.3, suola=0.15, alza=0.9, rimbalzo=1.25, dondola=5.0, braccia=1.0, basso=0.015)
         if stanco:
             car.update(ritmo=0.70, passo=0.70, alza=0.62, rimbalzo=1.2, dondola=8.5, basso=0.045, braccia=0.55, posa={"upper_arm": (8, -4, 0), "forearm": (10, 0, 6)})
         m = cammina(c, S, car, sorg, tronco=0.45, corsa=corsa, curva=10 if corsa else 9 if stanco else 0)
+        if corsa:
+            raccogli(m, dietro=(0.09, 0.14), alto=(0.03, 0.05))
         if stanco:
             m.aggiungi("neck", X, 9 + 3 * onda(m.T, 2, 0.1))
         dita(m, 10)

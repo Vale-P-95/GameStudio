@@ -339,6 +339,9 @@ def gambe(m, ginocchia=0.0, ciclo=True, margine=0.985):
         polo = (rot(Z, s * ginocchia) @ (frazione(m.D["hips"], 0.7) @ AVANTI)[..., None])[..., 0]
         polo = polo * 0.6 + (m.D[f"foot.{lato}"] @ AVANTI) * 0.4
         polo = polo - (polo * u).sum(1, keepdims=True) * u
+        # coscia alta e corta: il polo quasi coincide con la gamba e il ginocchio girerebbe di scatto; i vicini, più certi, lo tengono fermo
+        polo = gaussian_filter1d(polo, 2.5, axis=0, mode=md)
+        polo = polo - (polo * u).sum(1, keepdims=True) * u
         polo /= np.linalg.norm(polo, axis=1, keepdims=True)
         a = ((L1**2 - L2**2 + n2**2) / (2 * n2)).clip(-L1, L1)
         h = np.sqrt((L1**2 - a**2).clip(0))

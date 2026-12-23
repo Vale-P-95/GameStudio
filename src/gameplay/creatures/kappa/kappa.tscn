@@ -71,7 +71,7 @@ script = ExtResource("3_resolve")
 [node name="CreatureAnimator" type="Node" parent="."]
 script = ExtResource("7_anim")
 walk_speed = 0.343
-run_speed = 2.3
+run_speed = 2.2
 turn_radius = 0.12
 attack_contact = 0.33
 tired_clips = ExtResource("6_model")

@@ -344,7 +344,7 @@ e in volo tiene la zampa piegata. `controlla_clip.py` stampa `scatto_piedi`, il 
 Nelle rotazioni locali del GLB il picco peggiore è sceso da 33 a 5 gradi nel colpo subito dall'Hodag e da 35 a 3 in quello del Tarantasio.
 
 **Piedi che coprono il terreno in gioco.** `walk_speed` e `run_speed` di `CreatureAnimator` sono metri al secondo **dopo** la scala del modello:
-il Kappa aveva i valori prima della scala (0,647) e in corsa pattinava di quasi 2 m/s. Il test `test_feet_keep_up_with_the_body` controlla passo e corsa,
+il Kappa aveva i valori prima della scala (0,647) e in corsa pattinava di quasi 2 m/s; la sua `Run` ora copre tre volte il terreno di prima (`raccogli` in `clip_incontri.py`). Il test `test_feet_keep_up_with_the_body` controlla passo e corsa,
 anche con la postura incrinata. Il passo sfinito si usa solo fino alla velocità che i suoi passi coprono; oltre resta l'andatura normale.
 `turn_radius` è la distanza in metri tra l'asse del corpo e i piedi: chi si gira sul posto cammina invece di ruotare da fermo.
 
@@ -436,7 +436,7 @@ python tools/creature_pipeline/texture_per_godot.py kappa_e.glb kappa_rigged.glb
 
 | Creatura | `walk_speed` | `run_speed` | `tired_stride` | `attack_contact` |
 | --- | --- | --- | --- | --- |
-| `kappa` | 0,343 | 2,3 | 0,33 | 0,33 |
+| `kappa` | 0,343 | 2,2 | 0,33 | 0,33 |
 | `humbaba` (scala 1,556) | 2,76 | 6,71 | 0,51 | 0,38 |
 
 Prova: `tests/integration/creatures/test_refined_bipeds.gd` (clip presenti, durata uguale ai dati, nessuno scatto fra due fotogrammi).
