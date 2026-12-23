@@ -73,6 +73,10 @@ var animated := false
 var phase := 1
 var home := Vector3.ZERO
 var current_attack: AttackData
+## The last attack started: the next one is a different one.
+var last_attack: AttackData
+## Draws the attacks. Tests seed it.
+var rng := RandomNumberGenerator.new()
 var cooldowns: Dictionary[StringName, float] = {}
 ## Seconds added to the running attack's tell (slower first parry).
 var extra_windup := 0.0
@@ -232,6 +236,7 @@ func start_attack(attack: AttackData) -> bool:
 	if is_attacking() or resolve.is_incapacitated() or resolve.has_yielded():
 		return false
 	current_attack = attack
+	last_attack = attack
 	_attack_time = 0.0
 	strike_in = attack.windup
 	extra_windup = 0.0

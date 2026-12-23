@@ -20,3 +20,4 @@ cooldown = 2.5
 min_phase = 1
 travel_speed = 0
 aim_cutoff = 0.5
+follow_ups = Array[StringName]([&"hodag_gore"])
