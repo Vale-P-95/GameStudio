@@ -69,6 +69,14 @@ func line_text() -> String:
 	return "" if _line == null else _text.get_parsed_text()
 
 
+## The line on screen as the script has it, before the translation; "" between lines.
+func line_key() -> String:
+	if _line == null:
+		return ""
+	# The id of a line shown carries its file in front: "file@line".
+	return String(_resource.lines[_line.id.split("@")[-1]].text)
+
+
 ## Name on the ribbon, "" for narration. For tests.
 func speaker() -> String:
 	return _speaker.text if _ribbon.visible else ""

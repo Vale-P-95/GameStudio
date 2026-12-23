@@ -368,3 +368,6 @@ Legenda colonne:
 
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
+
+### Leshy con scheletro e oggetti dei suoi indizi (23/12/2026)
+- Nessuna generazione, nessun credito: scheletro, pesi e 11 clip scritti in Blender e numpy sul modello già registrato (`assets/art/concept/creatures/leshy/README.md`); quattro oggetti costruiti e simulati in Blender (`assets/art/3d/environments/cedar_deep/leshy_clues/`, script `tools/creature_pipeline/examples/leshy/indizi.py`); ritratto dei dialoghi `assets/ui/portraits/wife.png` scattato in Godot da una figura già registrata.

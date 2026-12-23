@@ -34,3 +34,29 @@ func test_the_two_adversaries_stand_where_the_layout_puts_them() -> void:
 	assert_object(world.get_node_or_null("Creatures/SasabonsamBough")).is_not_null()
 	assert_object(watcher.bough).is_not_null()
 	assert_int(watcher.place).is_equal(Sasabonsam.Place.BOUGH)
+
+
+## The leshy's ring in the real wood: the stump of the kit, the clues on the ground, a road in
+## that is free, and a talk with the wife who waits at C04b.
+func test_the_ring_of_the_leshy_is_in_the_wood() -> void:
+	var before := GameSession.story.save_state()
+	GameSession.story.load_state({})
+	var world: CedarDeepWorld = auto_free((load(SCENE) as PackedScene).instantiate())
+	add_child(world)
+	await PhysicsTicks.run(self, 3)
+	var scenes := world.get_node("LeshyScenes") as LeshyScenes
+	assert_object(scenes.man).is_not_null()
+	assert_bool(scenes.man.visible).is_false()
+	assert_float(scenes.start.distance_to(scenes.center)).is_equal_approx(
+		scenes.radius - LeshyScenes.INSIDE, 0.1
+	)
+	assert_int(world.objects.placed("forest_offering_stump")).is_equal(1)
+	for place in scenes.clues.get_children():
+		var spot := (place as Node3D).position
+		assert_float(spot.y).is_equal_approx(world.height_at(spot.x, spot.z), 0.05)
+		assert_bool(world.dressing.is_kept_clear(spot.x, spot.z)).is_true()
+	var talk := world.get_node("NpcTalk") as NpcTalk
+	assert_bool(talk.people.has("Wife")).is_true()
+	# Before any clue, nothing at the stump asks for a key.
+	assert_int(scenes.station.process_mode).is_equal(Node.PROCESS_MODE_DISABLED)
+	GameSession.story.load_state(before)

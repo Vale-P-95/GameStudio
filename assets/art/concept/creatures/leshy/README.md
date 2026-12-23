@@ -33,3 +33,15 @@ LOD1 al 50% e LOD2 al 20%. Gli occhi sono bulbi separati (`leshy_Occhio_L`/`_R`,
 `T_Leshy_Occhi.png`) fatti con `tools/creature_pipeline/face_pass.py`: iride verde (#4E9A3A), trovata da sola per tinta, pupilla netta, riflesso e palpebra, niente
 emissivo. Contorno a inchiostro molto piu' sottile (circa un terzo), seppia `#4A3021`, sul viso a 0,3 dello spessore.
 Prima e dopo: `leshy_prima_dopo.jpg` (a sinistra la versione della PR 220).
+
+## Scheletro, clip e incontro del 23/12/2026
+
+`assets/art/creatures/leshy/leshy_rigged.glb`: lo stesso modello, volto invariato, con scheletro, pesi, ciocche di barba e
+capelli che seguono il corpo e 11 clip (`Idle`, `Watch`, `Walk`, `Palm`, `Mislead`, `Regard`, `StepAside`, `Laugh`, `Part`,
+`Vanish`, `Bow`). Nessun attacco: la scheda dice che nel gioco non ne ha. Guarda lungo +Z; `Mislead` indica circa 68 gradi alla
+sua sinistra. Si rifa' con `tools/creature_pipeline/clip_leshy.py`, `blender/rig_piccolo_popolo.py` e
+`examples/leshy/{raddrizza,tessuto,ciocche}.py`, tabella in `examples/leshy/leshy_rig.json`.
+
+Gli oggetti dei suoi indizi (cappotto al rovescio, muschio strappato, erba schiacciata, pane e sale) stanno in
+`assets/art/3d/environments/cedar_deep/leshy_clues/` e nascono da `examples/leshy/indizi.py`; il cappotto e' una stoffa simulata.
+L'incontro e' descritto in `design/mechanics/incontro-leshy.md`; un foglio di fotogrammi dal gioco in `leshy_nel_gioco.jpg`.
