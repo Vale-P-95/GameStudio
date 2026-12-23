@@ -54,6 +54,20 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 - **Distanze di dettaglio.** Bambù, aceri e pini cambiano modello a 16 e 46 m, il sottobosco a 12 e 30 m (`lod` e `cell` in `eight_vales_objects.json`).
 - **Suoni.** Vento di montagna ovunque, lo scroscio ai piedi delle due cascate, il ruscello lungo il borgo. Sono i suoni già presenti di Pianure e Cedar Deep: la valle non ha ancora un tema suo.
 
+- **Interni.** Dodici stanze per nove case, sulla tavola approvata `eight-vales-interni-concept.jpg`. Le porte stanno in `eight_vales_rooms.json`.
+
+| Casa | Stanze | Cosa racconta |
+| --- | --- | --- |
+| Casa verde | `ev_slope_house` | La casa sul pendio: il fianco della montagna fa da parete, il focolare sta nella roccia |
+| Forno | `ev_bakery` | Cucina a due bocche, cestelli per il vapore, panini piegati a mano |
+| Bottega d'angolo | `ev_corner_shop` | Sete, spezie, ombrelli di carta appesi; due porte sulla strada |
+| Mulino | `ev_water_mill`, `ev_mill_loft` | La ruota e le macine ci sono, la tramoggia e i sacchi sono vuoti (V08) |
+| Casa del tè | `ev_teahouse`, `ev_teahouse_up` | Banco sotto la tettoia d'ardesia, veduta sulle terrazze; sopra, stuoie per chi passa la notte |
+| Casa rossa del vicolo | `ev_weaver_house` | Chi tesse: telaio, arcolaio, matasse |
+| Casa rossa sul ripiano | `ev_elders_house` | Old Tam e Old Edda (EV-1): sette letti rifatti, sette nastri, sette paia di scarpine; i cuscini usati sono due |
+| Casa col balcone | `ev_balcony_house`, `ev_balcony_up` | Cucina sotto, camera e panni tinti sopra, con la porta sul balcone |
+| Bottega del tè | `ev_tea_shop` | Graticci di foglie, tavolo della cernita, bilancia; due porte |
+
 Secondo giro grafico (23/12, tavole 35 e 37):
 
 - risaie con un velo d'acqua per campo e muretti a secco con bordo erboso (`rice_banks.gd`), niente prato dentro i campi;
