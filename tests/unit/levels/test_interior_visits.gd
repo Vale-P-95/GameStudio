@@ -72,6 +72,24 @@ func test_in_and_out_brings_back_to_the_same_door() -> void:
 	assert_float(player.position.distance_to(back)).is_less(0.2)
 
 
+func test_the_camera_is_kept_out_of_the_door_only_where_there_is_space() -> void:
+	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
+	add_child(player)
+	var visits: InteriorVisits = auto_free(InteriorVisits.new())
+	visits.setup(player, null, [])
+	add_child(visits)
+	for inside: float in [1.3, 2.0]:
+		var room: InteriorRoom = auto_free(InteriorRoom.new())
+		visits.add_child(room)
+		var way := {"to": "outside", "at": [0.0, 0.0, 2.7], "arrive": [0.0, 0.0, inside]}
+		visits.call("_close_perimeter", room, {"size": [6.0, 6.0, 3.0], "exits": [way]})
+		var board := room.find_child("DoorCurtain", true, false) as Node3D
+		assert_bool(board != null).is_equal(inside < 2.0)
+		if board != null:
+			var face := board.position.z - InteriorVisits.WALL * 0.5
+			assert_float(face).is_equal_approx(2.7 - InteriorVisits.DOOR_GAP, 0.001)
+
+
 func test_waking_up_at_the_spawn_point_leaves_the_room() -> void:
 	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
 	player.collision_layer = 2

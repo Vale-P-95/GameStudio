@@ -35,7 +35,7 @@ const BARK_CLIMBS := {&"Vanish": Vector2(0.8, 3.0), &"Part": Vector2(0.1, 0.95)}
 const MOSS_FROM := 0.55
 const TRUNK := "res://assets/art/creatures/leshy/leshy_tronco.glb"
 const BARK_SHADER := preload("res://assets/art/shaders/leshy_bark.gdshader")
-const BARK_PAINT := "res://assets/art/3d/environments/trees/textures/tree_alder_bark%s.png"
+const BARK_PAINT := "res://assets/art/3d/environments/trees/textures/tree_cedar_bark%s.png"
 ## Leaves he shakes off as he changes, and half the size of the space they fall from (m).
 const LEAVES := 90
 const LEAVES_FROM := Vector3(0.75, 0.55, 0.75)
@@ -86,6 +86,7 @@ func _ready() -> void:
 	_gaze.name = "Gaze"
 	_skeleton.add_child(_gaze)
 	CreatureInk.apply(_model)
+	CreaturePaint.apply(_model)
 	# "He casts no shadow": it is the one thing that gives him away.
 	for node in _model.find_children("*", "GeometryInstance3D", true, false):
 		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

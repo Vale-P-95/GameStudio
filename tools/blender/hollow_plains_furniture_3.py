@@ -221,7 +221,7 @@ def p_open_vat(R, r=.62, h=.95, liquid='#8FB0B8', step=True):
 def p_chop_block(R):
     mb = MB(); turn(mb, [(0, 0, .6), (.33, 0, .65), (.29, .08, .85), (.27, .46, .95), (.28, .50, 1)], '#7E5838', reg=W_PAINT[1], n=16); turn(mb, [(.28, .50, .95), (0, .505, 1)], '#D9AE78', reg=W_PAINT[0], n=16); [ring_rod(mb, (0, 0, .503), q, .004, '#A67A50', 16) for q in (.09, .16, .22)]
     with put(mb, .06, 0, .50, 35, 0, -28): rod(mb, (0, 0, .10), (.52, 0, .22), .020, '#9A6E46', reg=W_PAINT[1]); box(mb, R, (0, 0, .08), (.10, .045, .22), STEEL, 2, bev=.012); box(mb, R, (-.01, 0, -.02), (.17, .022, .10), '#B4C2CA', bev=.008)
-    shavings(mb, R, 0, 0, .01, 1.4, 1.3, 40, '#E2BD88'); return mb
+    wood_curls(mb, R, 0, 0, 1.25, .015, 46); return mb
 # ---------- portale
 def p_windlass(R):
     """Argano del portone: tamburo, catena avvolta, razze e cavalletto."""
@@ -295,13 +295,13 @@ def p_clockwork(R, h=2.45):
     gear(mb, (-.06, -.34, 1.38), .23, '#A67A50', 18); gear(mb, (.13, -.26, 1.76), .17, '#8E6240', 13); gear(mb, (-.12, -.40, 1.98), .13, '#B98A56', 10); gear(mb, (.10, -.44, 1.18), .10, BRASS, 9, .035); gear(mb, (.02, -.20, 2.16), .11, '#9A6E46', 9)
     for x, z in ((-.06, 1.38), (.13, 1.76), (-.12, 1.98), (.10, 1.18), (.02, 2.16)): rod(mb, (x, -.55, z), (x, -.05, z), .014)
     rope(mb, (-.06, -.34, 1.16), (-.06, -.34, .62), '#D9C08A', .014); turn(mb, [(0, .26, .7), (.085, .26, .8), (.10, .32, 1), (.085, .56, 1), (.03, .62, .9), (0, .62, .9)], '#9A968C', c=(-.06, -.34, 0), reg=S_PAINT[0], n=12); rod(mb, (.20, -.55, 1.30), (.36, -.62, 1.30), .016); rod(mb, (.36, -.62, 1.30), (.36, -.62, 1.10), .016); rod(mb, (.36, -.60, 1.10), (.36, -.74, 1.10), .024, OAK); return mb
-def p_curved_bench(R, r=1.85, a0=150, a1=222, col='#3F8A86'):
+def p_curved_bench(R, r=1.85, a0=150, a1=222, col='#3F8A86', backs=('#3F8A86', '#4A9690')):
     """Panca curva lungo un muro tondo di raggio r (centro della stanza nell'origine), con cuscini."""
     mb = MB(); ring = lambda t0, t1, q0, q1: [(q*math.cos(math.radians(t)), q*math.sin(math.radians(t))) for q, t in ((q0, t1), (q0, t0), (q1, t0), (q1, (t0+t1)/2), (q1, t1))]; n = 4
     for i in range(n):
         t0, t1 = lerp(a0, a1, i/n), lerp(a0, a1, (i+1)/n); m = math.radians((t0+t1)/2); tile(mb, R, ring(t0, t1, r-.50, r-.03), '#7E5434', W_PAINT, .40, h=.07, wood=True)
         with put(mb, (r-.44)*math.cos(m), (r-.44)*math.sin(m), 0, math.degrees(m)+90): box(mb, R, (0, 0, .18), (2*math.pi*(r-.44)*(t1-t0)/360-.02, .04, .33), '#8E6240', 1)
-        with put(mb, (r-.27)*math.cos(m), (r-.27)*math.sin(m), .40, math.degrees(m)-90): soft(mb, (0, 0, 0), (2*math.pi*(r-.3)*(t1-t0)/360-.03, .42, .15), col, 6, .03, 18, 8); soft(mb, (0, .16, .12), (2*math.pi*(r-.15)*(t1-t0)/360-.08, .15, .42), ('#3F8A86', '#4A9690')[i % 2], 5, .04, 18, 8)
+        with put(mb, (r-.27)*math.cos(m), (r-.27)*math.sin(m), .40, math.degrees(m)-90): soft(mb, (0, 0, 0), (2*math.pi*(r-.3)*(t1-t0)/360-.03, .42, .15), col, 6, .03, 18, 8); soft(mb, (0, .16, .12), (2*math.pi*(r-.15)*(t1-t0)/360-.08, .15, .42), backs[i % len(backs)], 5, .04, 18, 8)
     for t in (a0, a1): m = math.radians(t); sg = -1 if t == a0 else 1; o = mb.M.copy(); mb.M = o @ Matrix.Rotation(m, 4, 'Z') @ Matrix.Translation((r-.27, sg*.03, 0)); box(mb, R, (0, 0, .34), (.50, .06, .68), '#7E5434', 2); mb.M = o
     return mb
 def p_handbells(R):

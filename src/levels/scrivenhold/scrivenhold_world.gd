@@ -41,7 +41,7 @@ const CANAL_LOOK := {
 	"wave_strength": 0.22,
 	"reflection_strength": 0.45,
 }
-const CITY_BED := "res://audio/ambience/amb_plains_day_01.ogg"
+const CITY_BED := "res://audio/ambience/amb_scrivenhold_01.ogg"
 const CANAL_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
 const LOCK_REACH := 30.0
 ## Pieces of the street that keep the rain: they mirror the lamps.
@@ -59,7 +59,7 @@ const WET_TINT := Color(0.74, 0.80, 0.95)
 const WETNESS := 0.85
 ## The market is dry and in full sun: its pale slabs lean to grey, or they burn out.
 const MARKET_PIECES: Array[String] = ["hold_paving_a", "hold_paving_b"]
-const MARKET_TINT := Color(0.80, 0.79, 0.84)
+const MARKET_TINT := Color(0.74, 0.72, 0.76)
 ## Glow of the glass of the street lamps.
 const LAMP_GLASS := 6.0
 const DRESSED := "scrivenhold_stone"
@@ -68,6 +68,7 @@ var objects: ObjectPlacer
 
 
 func _ready() -> void:
+	add_to_group(RainWeather.STONE_GROUP)
 	super._ready()
 	# The rows of houses hide most of the city from the streets.
 	get_viewport().use_occlusion_culling = true
@@ -145,6 +146,10 @@ func _build_level_content() -> void:
 	bed.name = "LandAudio"
 	bed.ambience = load(CITY_BED)
 	add_child(bed)
+	var voices := ScrivenholdAudio.new()
+	voices.name = "CityVoices"
+	voices.setup(layout.data["objects"])
+	add_child(voices)
 
 
 ## The materials of the city: wet stone on the avenue, since it has just rained, greyer slabs in

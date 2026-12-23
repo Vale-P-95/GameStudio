@@ -188,19 +188,21 @@ sec = []                                                             # (nome, fu
 P = VB                                                               # le regioni si leggono sulla base: stessi vertici
 
 
-def cassa(c, sf):
-    """Peso 1 dentro il riquadro [x0, x1, a0, a1, z0, z1] (x in valore assoluto se x0 >= 0), sfumato ai bordi."""
+def cassa(c, sf, centro=False):
+    """Peso 1 dentro il riquadro [x0, x1, a0, a1, z0, z1] (x in valore assoluto se x0 >= 0), sfumato ai bordi.
+
+    `centro`: pieno fino alla mezzeria, senza sfumatura verso x = 0 (labbra di una bocca verticale)."""
     x = np.abs(P[:, 0]) if c[0] >= 0 else P[:, 0]
     w = np.ones(len(P))
     for q, lo, hi in ((x, c[0], c[1]), (P[:, 1], c[2], c[3]), (P[:, 2], c[4], c[5])):
-        w *= liscio(q, lo - sf, lo + sf) * (1 - liscio(q, hi - sf, hi + sf))
+        w *= (1 if centro and q is x else liscio(q, lo - sf, lo + sf)) * (1 - liscio(q, hi - sf, hi + sf))
     return w
 
 
 def maschera(voce):
     w = np.zeros(len(P))
     for c in voce["zone"]:
-        w = np.maximum(w, cassa(c, voce.get("sfuma", 0.01 * H)))
+        w = np.maximum(w, cassa(c, voce.get("sfuma", 0.01 * H), voce.get("centro", False)))
     for c in voce.get("esclusi", []):
         w *= 1 - cassa(c, voce.get("sfuma", 0.01 * H))
     if "semi" in voce:                                               # solo i pezzi che, dentro la zona, sono attaccati a questi punti

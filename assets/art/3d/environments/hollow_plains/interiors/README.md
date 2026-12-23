@@ -1,48 +1,81 @@
 # Interni di Hollow Plains (22/12/2026)
 
-Trentasei stanze arredate per ventuno edifici, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
-`assets/art/concept/environments/hollow-plains-interni-*.jpg`. Ogni piano è una stanza a sé. Le misure seguono l'edificio visto
+Sessanta stanze arredate: trentasei per ventuno edifici di Hollow Plains, ventidue (`marsh_*`) per le case di Stillmere e due (`floe_*`) per la costa di Floe, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
+`assets/art/concept/environments/hollow-plains-interni-*.jpg`, `stillmere-interni-*.jpg` e `floe-interni-*.jpg`. Ogni piano è una stanza a sé. Le misure seguono l'edificio visto
 da fuori, con un po' di respiro in più; finestre, botole, abbaini e grate stanno dove sono all'esterno. Fucina e carradore da
 fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vetri in alto. Il livello di riferimento, approvato da Valerio, è la sala comune della locanda.
 
 | Stanza | Cosa è | Larghezza x profondità x altezza (m) | Triangoli | Oggetti sciolti | Uscite |
 |---|---|---|---|---|---|
-| `bakery` | Forno | 6,0 x 6,0 x 4,5 | 123.752 | 16 | fuori, `bakery_loft`, `bakery_cellar` |
-| `bakery_loft` | Forno, camera sotto il tetto | 5,8 x 5,8 x 4,0 | 77.479 | 19 | `bakery` |
-| `bakery_cellar` | Forno, mulino e farina | 6,0 x 6,0 x 3,5 | 85.650 | 34 | `bakery` |
-| `smithy` | Fucina | 6,8 x 5,0 x 4,3 | 160.613 | 30 | fuori |
-| `dyer` | Tintoria, due livelli | 5,2 x 5,2 x 5,9 | 150.414 | 22 | fuori, `dyer_attic` |
-| `dyer_attic` | Tintoria, soffitta dei teli | 5,6 x 5,6 x 4,1 | 119.382 | 23 | `dyer` |
-| `potter` | Vasaio | 6,6 x 4,8 x 2,7 | 137.363 | 21 | fuori, `potter_cellar` |
-| `potter_cellar` | Vasaio, cava d'argilla | 6,6 x 5,0 x 2,9 | 116.748 | 29 | `potter`, fuori |
-| `herbalist` | Erborista | 6,2 x 6,2 x 5,1 | 138.492 | 36 | fuori, `herbalist_cellar` |
-| `herbalist_cellar` | Erborista, grotta della sorgente | 6,3 x 6,3 x 3,4 | 167.886 | 14 | `herbalist` |
-| `cartwright` | Carradore | 8,0 x 5,4 x 4,6 | 105.406 | 23 | fuori |
-| `inn_common` | Locanda, sala comune | 8,2 x 6,4 x 3,0 | 206.084 | 94 | fuori, `inn_cellar`, `inn_landing` |
-| `inn_landing` | Locanda, pianerottolo | 8,4 x 3,5 x 2,7 | 109.328 | 22 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
-| `inn_guest` | Locanda, camera | 6,2 x 5,2 x 4,4 | 80.765 | 34 | `inn_landing` |
-| `inn_attic` | Locanda, camerata | 8,4 x 5,9 x 3,8 | 123.299 | 31 | `inn_landing` |
-| `inn_cellar` | Locanda, cantina | 8,4 x 6,0 x 3,5 | 146.306 | 42 | `inn_common`, fuori |
+| `bakery` | Forno | 7,5 x 7,5 x 5,0 | 124.294 | 16 | fuori, `bakery_loft`, `bakery_cellar` |
+| `bakery_loft` | Forno, camera sotto il tetto | 7,2 x 7,2 x 4,5 | 81.599 | 19 | `bakery` |
+| `bakery_cellar` | Forno, mulino e farina | 7,5 x 7,5 x 3,9 | 87.032 | 34 | `bakery` |
+| `smithy` | Fucina | 8,5 x 6,2 x 4,8 | 165.011 | 30 | fuori |
+| `dyer` | Tintoria, due livelli | 6,5 x 6,5 x 6,6 | 160.510 | 22 | fuori, `dyer_attic` |
+| `dyer_attic` | Tintoria, soffitta dei teli | 7,0 x 7,0 x 4,6 | 125.056 | 23 | `dyer` |
+| `potter` | Vasaio | 8,6 x 6,2 x 3,1 | 139.029 | 21 | fuori, `potter_cellar` |
+| `potter_cellar` | Vasaio, cava d'argilla | 8,6 x 6,5 x 3,2 | 119.720 | 29 | `potter`, fuori |
+| `herbalist` | Erborista | 7,8 x 7,8 x 5,7 | 141.558 | 36 | fuori, `herbalist_cellar` |
+| `herbalist_cellar` | Erborista, grotta della sorgente | 7,9 x 7,9 x 3,7 | 167.200 | 14 | `herbalist` |
+| `cartwright` | Carradore | 10,0 x 6,8 x 5,2 | 112.030 | 23 | fuori |
+| `inn_common` | Locanda, sala comune | 9,8 x 7,7 x 3,3 | 250.750 | 94 | fuori, `inn_cellar`, `inn_landing` |
+| `inn_landing` | Locanda, pianerottolo | 10,1 x 4,2 x 3,0 | 113.094 | 22 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
+| `inn_guest` | Locanda, camera | 7,4 x 6,2 x 4,8 | 87.553 | 34 | `inn_landing` |
+| `inn_attic` | Locanda, camerata | 10,1 x 7,1 x 4,2 | 123.911 | 31 | `inn_landing` |
+| `inn_cellar` | Locanda, cantina | 10,1 x 7,2 x 3,9 | 148.154 | 42 | `inn_common`, fuori |
 | `tithe_barn` | Granaio delle decime | 12,0 x 6,0 x 7,0 | 232.012 | 21 | fuori |
-| `barn_cellar` | Granaio, cantina | 7,0 x 4,5 x 3,4 | 186.880 | 23 | fuori |
-| `cooperage` | Bottaio | 8,0 x 6,6 x 4,4 | 111.461 | 25 | fuori |
-| `gate_room` | Stanza sopra il portale | 6,5 x 4,1 x 3,8 | 140.954 | 38 | fuori |
-| `bell_base` | Campanile, base e corde | 4,9 x 4,9 x 3,9 | 67.431 | 13 | fuori |
-| `bell_ringer` | Campanile, stanza del campanaro | 4,5 x 4,5 x 2,8 | 91.297 | 26 | fuori |
+| `barn_cellar` | Granaio, cantina | 9,1 x 5,8 x 3,4 | 190.350 | 23 | fuori |
+| `cooperage` | Bottaio | 10,4 x 8,6 x 5,1 | 121.769 | 25 | fuori |
+| `gate_room` | Stanza sopra il portale | 8,4 x 5,3 x 4,1 | 147.454 | 38 | fuori |
+| `bell_base` | Campanile, base e corde | 6,1 x 6,1 x 4,3 | 67.831 | 13 | fuori |
+| `bell_ringer` | Campanile, stanza del campanaro | 5,6 x 5,6 x 3,0 | 95.081 | 26 | fuori |
 | `keep_undercroft` | Mastio, sotterraneo | 10,0 x 7,2 x 4,0 | 113.620 | 38 | fuori, `keep_archive` |
-| `keep_archive` | Mastio, archivio nascosto | 6,0 x 6,0 x 4,2 | 146.907 | 25 | `keep_undercroft` |
-| `elders_hall` | Sala degli anziani | 10,0 x 7,4 x 6,5 | 321.897 | 59 | fuori |
-| `elders_cellar` | Sala degli anziani, cantina | 7,0 x 5,1 x 3,0 | 180.671 | 37 | fuori |
-| `tower_house` | Casa torre, piano terra | 4,6 x 4,4 x 3,0 | 174.193 | 30 | fuori, `tower_top`, `tower_cellar` |
-| `tower_top` | Casa torre, stanza in cima | 5,6 x 5,2 x 5,0 | 114.374 | 27 | `tower_house` |
-| `tower_cellar` | Casa torre, cantina | 4,6 x 4,4 x 2,6 | 125.567 | 26 | `tower_house` |
-| `house_hill` | Casa nella collina | 7,6 x 5,1 x 3,0 | 170.066 | 52 | fuori |
-| `house_twin` | Casa a due torri | 7,8 x 5,1 x 4,3 | 181.915 | 42 | fuori |
-| `house_aframe` | Casa a capanna | 5,7 x 6,1 x 6,7 | 148.603 | 21 | fuori |
-| `house_stepped` | Casa a gradoni | 6,2 x 5,2 x 4,0 | 278.620 | 42 | fuori |
-| `house_courtyard` | Casa a corte | 7,6 x 6,8 x 3,0 | 301.169 | 54 | fuori |
-| `house_bridge` | Casa ponte | 8,8 x 3,9 x 3,8 | 248.417 | 25 | fuori |
-| `house_wavy` | Casa onda | 8,4 x 5,5 x 3,5 | 355.781 | 43 | fuori |
+| `keep_archive` | Mastio, archivio nascosto | 7,5 x 7,5 x 4,6 | 149.229 | 25 | `keep_undercroft` |
+| `elders_hall` | Sala degli anziani | 11,5 x 8,5 x 7,1 | 327.235 | 59 | fuori |
+| `elders_cellar` | Sala degli anziani, cantina | 9,1 x 6,6 x 3,3 | 183.809 | 37 | fuori |
+| `tower_house` | Casa torre, piano terra | 6,2 x 5,9 x 3,4 | 177.829 | 30 | fuori, `tower_top`, `tower_cellar` |
+| `tower_top` | Casa torre, stanza in cima | 7,6 x 7,0 x 5,6 | 123.574 | 27 | `tower_house` |
+| `tower_cellar` | Casa torre, cantina | 6,2 x 5,9 x 3,0 | 129.897 | 26 | `tower_house` |
+| `house_hill` | Casa nella collina | 9,9 x 6,6 x 3,4 | 170.538 | 52 | fuori |
+| `house_twin` | Casa a due torri | 10,1 x 6,6 x 4,9 | 184.031 | 42 | fuori |
+| `house_aframe` | Casa a capanna | 8,0 x 8,5 x 8,0 | 159.695 | 21 | fuori |
+| `house_stepped` | Casa a gradoni | 8,7 x 7,3 x 4,9 | 292.432 | 42 | fuori |
+| `house_courtyard` | Casa a corte | 9,9 x 8,8 x 3,4 | 306.275 | 54 | fuori |
+| `house_bridge` | Casa ponte | 11,0 x 4,9 x 4,2 | 252.349 | 25 | fuori |
+| `house_wavy` | Casa onda | 10,9 x 7,2 x 4,0 | 360.171 | 43 | fuori |
+| `marsh_net_shop` | Casa a due piani, retaio | 7,0 x 5,5 x 2,8 | 254.525 | 29 | fuori |
+| `marsh_net_home` | Casa a due piani, abitazione del retaio | 7,4 x 5,7 x 5,0 | 244.368 | 37 | fuori |
+| `marsh_reed_shop` | Seconda casa a due piani, cestaio | 7,0 x 5,5 x 2,8 | 223.733 | 24 | fuori |
+| `marsh_reed_home` | Seconda casa a due piani, abitazione del cestaio | 7,4 x 5,7 x 5,0 | 274.831 | 23 | fuori |
+| `marsh_boat_house` | Casa ricavata da una barca | 8,3 x 5,1 x 3,6 | 164.485 | 33 | fuori |
+| `marsh_boat_yard` | Cantiere delle barche | 9,9 x 6,8 x 4,6 | 224.939 | 19 | fuori |
+| `marsh_boatmen_hall` | Sala dei barcaioli | 9,9 x 7,5 x 5,6 | 300.385 | 32 | fuori |
+| `marsh_gran_house` | Casa della nonna | 7,3 x 6,2 x 5,1 | 227.893 | 39 | fuori |
+| `marsh_oldest_house` | La casa più antica | 7,3 x 6,2 x 4,9 | 357.441 | 34 | fuori |
+| `marsh_fisher_cabin` | Casetta del pescatore | 5,7 x 5,5 x 4,6 | 210.089 | 29 | fuori |
+| `marsh_watch_room` | Torre di vedetta, stanza in cima | 6,1 x 6,1 x 4,8 | 152.546 | 23 | fuori |
+| `marsh_cobbler_cabin` | Casetta del ciabattino | 5,7 x 5,5 x 4,6 | 238.849 | 30 | fuori |
+| `marsh_smoke_hall` | Affumicatoio | 8,3 x 6,2 x 3,5 | 261.666 | 26 | fuori |
+| `marsh_smoke_home` | Affumicatoio, casa accanto | 9,4 x 6,2 x 5,1 | 279.384 | 43 | fuori |
+| `marsh_herb_house` | Casa delle erbe | 7,3 x 6,2 x 5,1 | 252.871 | 27 | fuori |
+| `marsh_pickle_hall` | Bottega dei sottaceti | 8,3 x 6,2 x 3,5 | 328.789 | 30 | fuori |
+| `marsh_pickle_home` | Casa sopra i sottaceti | 9,4 x 6,2 x 5,1 | 210.336 | 59 | fuori |
+| `marsh_whistle_cabin` | Casetta del fischiettaio | 5,7 x 5,5 x 4,6 | 192.021 | 24 | fuori |
+| `marsh_candle_cabin` | Casetta della candelaia | 5,7 x 5,5 x 4,6 | 203.085 | 36 | fuori |
+| `marsh_duck_cabin` | Casetta delle anatre | 5,7 x 5,5 x 4,6 | 186.818 | 24 | fuori |
+| `marsh_wash_shop` | Lavanderia | 7,0 x 5,5 x 2,8 | 150.709 | 29 | fuori |
+| `marsh_wash_home` | Casa sopra la lavanderia | 7,4 x 5,7 x 5,0 | 256.873 | 34 | fuori |
+| `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,3 x 6,0 x 3,5 | 242.043 | 30 | fuori |
+| `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,7 x 7,7 x 4,4 | 272.611 | 14 | fuori |
+
+## Misure: tutto sta su Wren
+
+Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio del 23/12/2026 (REGOLE §3.11): oggetti e stanze in proporzione a Wren, con molto pavimento libero.
+
+- **Pavimento comodo.** `walk` misura a piedi il pavimento raggiungibile dall'arrivo. Con mezzo metro abbondante attorno (raggio 0,55 m) ne servono almeno 6 m². Sotto i 5 m² la stanza è stretta.
+- **Si allarga il guscio, non i mobili.** `tools/blender/hollow_plains_interior_space.py` allarga muri, pavimento, tetto, porte e finestre. I mobili tengono la loro misura e seguono il muro a cui sono appoggiati: si apre il centro.
+- **La casa vista da fuori cresce uguale.** Stillmere: 1,3 in pianta e 1,15 in altezza (`HOUSE_GROW` in `gen_layout.py`). Floe: 1,3 (`GROWN` in `gen_camp.py`).
+- Hollow Plains: da 1,15 a 1,4 in pianta secondo la stanza (`SPACE`), con le case esterne nella stessa scala (`s` in `hollow_plains_layout.json`). Restano come prima `tithe_barn` e `keep_undercroft`, che erano già ampie.
 
 ## Uso in Godot
 
@@ -88,3 +121,13 @@ Fuoco della locanda con lingue più profonde attorno ai ciocchi e braci più lar
 nella tavola 4.
 
 Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.jpg`.
+
+## Porte dei livelli
+
+`InteriorVisits` (`src/levels/interiors/interior_visits.gd`) porta Wren dentro e fuori: la stanza si costruisce quando si entra e si libera quando si esce, quindi all'aperto non pesa.
+
+- **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
+- **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
+- **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
+
+`step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.

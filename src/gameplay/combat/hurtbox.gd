@@ -47,6 +47,7 @@ func receive_hit(info: DamageInfo) -> bool:
 		hit_refused.emit(info)
 		return false
 	info.target = receiver
+	info.position = contact_point(info.direction)
 	# A part still standing is "the right spot" (I-50).
 	var weak_point: bool = damageable is BreakablePart and not damageable.is_broken()
 	info.weak_point = weak_point
@@ -65,3 +66,19 @@ func receive_hit(info: DamageInfo) -> bool:
 	else:
 		Feedback.emit(Feedback.Tier.MEDIUM, at, Feedback.INK, info.hitstop)
 	return true
+
+
+## Where a blow coming along `direction` meets this hurtbox: on the near side
+## of its shape, not at its centre.
+func contact_point(direction: Vector3) -> Vector3:
+	var centre := global_position
+	var radius := 0.4
+	for child in get_children():
+		var holder := child as CollisionShape3D
+		if holder == null or holder.shape == null:
+			continue
+		centre = holder.global_position
+		var box := holder.shape.get_debug_mesh().get_aabb()
+		radius = minf(box.size.x, box.size.z) * 0.5
+		break
+	return centre - direction * radius

@@ -73,7 +73,7 @@ Regole controllate sul diagramma: si apre con riposo e dialogo (insegnamento); n
 | Hunter's Hollow / Dark Approach | (30, -205) → (-20, -300) | R3 e avvicinamento di circa 220 m |
 | Great Cedars | (-20, -300), raggio 150 | Plateau del guardiano, sette fuochi, sorgente maggiore |
 | Cedar Run | fiume da (-30, -330) a (140, 500) | Spina della valle, ritorno PATTO |
-| Rami facoltativi | ovest (-385, -125), est (330, 100), sud-est (290, 300) | Volpe a nove code (S-BO3), basajaun, curupira, mapinguari (riservato) |
+| Rami facoltativi | ovest (-385, -125), est (330, 100), sud-est (290, 300) | Volpe a nove code (S-BO3), basajaun, curupira, mapinguari |
 
 ### 2.2 Landmark (senza minimappa)
 - **I grandi cedri** si vedono dal cantiere sopra le cime (i tronchi come case, la chioma sopra la nebbia): la direzione è sempre "nord e in su".
@@ -126,7 +126,7 @@ La gola (concept `01-cedar-ponti.jpg`) sta fra il campo e la cresta. Dal ciglio 
 **C08a** R3. **C08b** vista dei sette fuochi, **C08c** linea d'ascia (la prova si fa qui). **C09a** Ḫumbaba (`c5_humbaba`), **C09b** sorgente maggiore sotto le radici (5.6, 5.8), **C09c** pietra dei sette splendori. **C10f Undici cumuli** (risposta alla domanda di 5.1: tutti i morti sono ai grandi cedri, non al margine) e **C10e** cedro caduto, sul ritorno.
 
 ### 3.6 Facoltativi
-**C11a** altare della volpe (S-BO3), **C11b** rifugio del basajaun (avvisa della tempesta), **C11c** tana del curupira; **F01-F03** riservati (mapinguari, corte della volpe, passo verso le altre terre).
+**C11a** altare della volpe (S-BO3), **C11b** rifugio del basajaun (avvisa della tempesta), **C11c** tana del curupira; **F01** palude del mapinguari (dal 23/12 è lì, in agguato verso la pista); **F02-F03** riservati (corte della volpe, passo verso le altre terre).
 
 ### 3.7 Missioni nel livello
 
@@ -168,7 +168,7 @@ Il sasabonsam sta in alto: l'arena obbliga a guardare in su e a usare le piattaf
 **Via PATTO:** la prova è una conversazione alla linea d'ascia: nessun combattimento. **Via FORZA:** si gira sui sette fuochi in ordine; ogni fuoco insegna o verifica una sola abilità, l'ultimo le combina (I-55), con 20 s di micro-riposo tra uno e l'altro (proposta 3 del pacing). Nessun fuoco oltre 3 minuti. Il guardiano si sposta nel cerchio senza lasciare l'arena. I punti di cura sono i fuochi spenti.
 
 ### 4.4 Altre creature
-Non nell'asse: curupira (ambiguo), basajaun (benevolo), volpe a nove code (ambigua), mapinguari (ostile, riservato). Solo tane e piste.
+Non nell'asse: curupira (ambiguo), basajaun (benevolo), volpe a nove code (ambigua), mapinguari (ostile, vivo nella sua palude, F01). Per gli altri solo tane e piste.
 
 ### 4.5 Le sorgenti (D-042)
 Una maggiore (C09b) e tre minori (C10b-C10d). Stato `alive`/`quiet` come a Stillmere. Non ricaricano mai l'inchiostro: sono luoghi, non fonti (regola di mondo; l'inchiostro vivo si guadagna annullando una redazione, e questo dipende dal nuovo ruolo della Cancelleria). Le sorgenti minori sono landmark e, come proposta, punti di lettura facoltativi ma non di salvataggio (da decidere con le Meccaniche).
@@ -251,3 +251,16 @@ Screenshot (renderer Compatibility) in `production/qa/evidence/cedar-deep/`.
 | Gola e villaggio dei boscaioli dai concept 01 e 02 (22 dicembre) | fatto: moduli, pareti scolpite, verde, luci; confronto in `production/qa/evidence/environments/` |
 | Fumo dai comignoli, lampade che seguono l'orologio, pozze nei solchi (`village_lights.gd`, `chimney_smoke.gd`, `puddle.gdshader`; dati nelle chiavi `lamps`, `smokes`, `puddles` del layout) | fatto |
 | Profilo GTX 1660 | da rifare con le ombre leggere della PR 435: prima misura 20,7-22,6 ms (limite 16,7); viste più piene: villaggio 5.491 chiamate di disegno e 7,8 M di primitive, gola 5.781 e 10,7 M, oltre il budget del §5.4 |
+
+### 8.1 Grandi Cedri e Watch Ridge: da dove riprendere (23 dicembre)
+
+Confronto con `cedar-deep-great-cedars-concept.jpg` e `cedar-deep-watch-ridge-concept.jpg`: sono i luoghi più lontani dal concept rimasti nel livello. Ai Grandi Cedri il cedro sta in una piana aperta sotto molto cielo; il concept è un bosco fitto e scuro, con radici enormi e fuochi vicini.
+
+**Fatto:** sette pezzi in `tools/blender/village_kit/cedar_rites.py`, già esportati in `assets/art/3d/environments/cedar_deep/` ma non ancora posati né provati in Godot.
+
+**Da fare**
+1. Posare `forest_great_roots` al grande cedro (-30, -322): il varco verso -Y del pezzo, 12 gradi a destra, è per la pozza nera (C09b). Se le punte si staccano dal tronco, scala 0,95.
+2. Bosco fitto attorno: il vuoto di C09a in `cedar_deep_dressing.json` è di 58 m; i sette fuochi stanno a circa 70 m dal centro dell'arena e devono restare liberi (raggio 16).
+3. `forest_cairn_axe` per gli undici cumuli (C10f), `forest_fallen_giant` per il cedro caduto (C10e).
+4. Cresta: `forest_hook_chain` ai tre `hook_anchors`, `forest_rope_ladder` e `forest_claw_bark` sui cinque cedri (raggio 3,5 m), `forest_fungus_log` a terra. La posa dello scatto `cresta` va cambiata: oggi l'immagine esce nera.
+5. Luce `cedar_fires` più scura e azzurra, da concordare con la sessione delle luci.

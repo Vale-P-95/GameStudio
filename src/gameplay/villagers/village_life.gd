@@ -17,6 +17,7 @@ var _settings: Dictionary = {}
 var _near: Array[VillagerRoutine] = []
 var _wait := 0.0
 var _night := false
+var _clock: DayNightCycle
 
 
 ## Adds the people of `path` under `parent`; null when the file is missing or not valid.
@@ -40,8 +41,8 @@ static func build(parent: Node3D, path: String, height_at: Callable) -> VillageL
 	return life
 
 
-## A thing somebody works at that the level does not have: "model", "at", "yaw" and "solid",
-## the size of the box one bumps into.
+## A thing somebody works at that the level does not have: "model", "at", "yaw", "scale" (1 when
+## missing) and "solid", the size in metres of the box one bumps into.
 static func _prop(data: Dictionary, height_at: Callable, settings: Dictionary) -> Node3D:
 	var prop := (load(data["model"]) as PackedScene).instantiate() as Node3D
 	var x := float(data["at"][0])
@@ -50,6 +51,7 @@ static func _prop(data: Dictionary, height_at: Callable, settings: Dictionary) -
 	prop.rotation_degrees.y = float(data["yaw"])
 	for node in prop.find_children("*", "MeshInstance3D", true, false):
 		(node as MeshInstance3D).visibility_range_end = float(settings["visible_to"])
+		(node as MeshInstance3D).scale *= float(data.get("scale", 1.0))
 	var box := BoxShape3D.new()
 	box.size = Vector3(data["solid"][0], data["solid"][1], data["solid"][2])
 	var shape := CollisionShape3D.new()
@@ -111,8 +113,13 @@ static func is_night(hour: float, hours: Array) -> bool:
 
 
 func _hour() -> float:
-	var clocks := get_tree().root.find_children("*", "DayNightCycle", true, false)
-	return (clocks[0] as DayNightCycle).time_of_day if not clocks.is_empty() else 12.0
+	# Searching the whole land costs 11 ms: the clock is found once and kept.
+	if not is_instance_valid(_clock):
+		var clocks := get_tree().root.find_children("*", "DayNightCycle", true, false)
+		if clocks.is_empty():
+			return 12.0
+		_clock = clocks[0]
+	return _clock.time_of_day
 
 
 func _eye(wren: Node3D) -> Vector3:

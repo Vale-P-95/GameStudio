@@ -19,6 +19,9 @@
   ],
   "showers": {"chance": 0.3, "hours": 2.0, "peak": 0.8},
   "depth_fog": {"begin": 60, "end": 650, "strength": 400},
+  "fog_aerial": 0.5,
+  "cloud_shadow_bias": 0.2,
+  "cloud_shadow_weight": 2.2,
     "keys": [
     {
       "hour": 0.0,

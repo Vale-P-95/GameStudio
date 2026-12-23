@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"mp_vertical_bite"
+display_name = "Vertical bite"
+damage = 18.0
+poise_damage = 30.0
+knockback = 3.0
+parryable = true
+windup = 0.6
+active = 0.25
+recovery = 0.9
+hitstop = 0.1
+shake = 0.35
+stamina_cost = 0.0
+reach = 2.5
+min_phase = 1
+cooldown = 0.0
+aim_cutoff = 0.6
+hit_type = 1

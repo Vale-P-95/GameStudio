@@ -645,9 +645,152 @@ def record(name, posed):
     action.use_fake_user = True
 
 
+# --- Bow ---------------------------------------------------------------------
+# Side-on archery, traced by eye on a Higgsfield reference video. The bow hangs
+# from the left fist as EquipmentRig.off_hand_offset places it and its string
+# follows bow_visual.gd, so the drawing hand is solved from the same numbers.
+BOW_STRING_REST, BOW_STRING_DRAWN = 0.157, 0.602
+BOW_GRIP_OFFSET = (0.028, 0.042, 0.0)
+# Draw amounts that get their own clip; the game blends between them.
+BOW_DRAWS = {"Bow_00": 0.0, "Bow_25": 0.25, "Bow_50": 0.5, "Bow_75": 0.75, "Bow_100": 1.0}
+BOW_BODY = pose(
+    hip=(0.0, -0.10, 0.0), yaw=-28.0, twist=-52.0, lean=3.0, lf=(0.12, 0.09, 0.27), rf=(-0.17, 0.09, -0.24),
+    lfy=4.0, rfy=-68.0, gaze=1.0, fyaw=4.0, fpitch=3.0, froll=0.0,
+)
+# draw amount: bow arm (pitch below level, degrees; grip lowered, m; drawn in, m)
+BOW_RAISE = ((0.0, 34.0, 0.24, 0.12), (0.25, 17.0, 0.11, 0.05), (0.5, 5.0, 0.03, 0.01), (1.0, 0.0, 0.0, 0.0))
+
+
+def bow_raise(d):
+    for (d0, *a), (d1, *b) in zip(BOW_RAISE, BOW_RAISE[1:]):
+        if d <= d1:
+            k = (d - d0) / (d1 - d0)
+            return [x + (y - x) * k for x, y in zip(a, b)]
+    return list(BOW_RAISE[-1][1:])
+
+
+def bow_pose(d, breath=0.0, past=0.0, tip_over=0.0, lower=0.0):
+    """Pose the archer with the string pulled `d` (0-1). `past` slides the string
+    hand back beyond the anchor and `tip_over` rolls the bow forward: the shot."""
+    body = dict(BOW_BODY, hip=(0.0, BOW_BODY["hip"][1] - 0.008 * breath, 0.0), lean=BOW_BODY["lean"] + 0.8 * breath)
+    apply(body)
+    ahead, up = vec(0.0, 0.0, 1.0), vec(0.0, 1.0, 0.0)
+    head = PB["DEF-head"].head.copy()
+    anchor = head + vec(-0.095, 0.02, 0.07)  # beside the cheek
+    pitch, drop, closer = bow_raise(d if lower <= 0.0 else 1.0 - lower)
+    turn = pitch_matrix(pitch)
+    forward, rise = turn @ ahead, turn @ up
+    # The bow's grip when fully raised: one arrow length ahead of the anchor.
+    origin = anchor + forward * (BOW_STRING_DRAWN - closer) + vec(0.0, -0.03 - drop, 0.0)
+    shoulder = PB["DEF-upper_arm.L"].head.copy()
+    reach = ARM_LENGTH * 0.995 + 0.05
+    if (origin - shoulder).length > reach:
+        origin = shoulder + (origin - shoulder).normalized() * reach
+    tipped = pitch_matrix(pitch + tip_over)
+    bow_forward, bow_up = tipped @ ahead, tipped @ up
+    frame = hand_frame(bow_up, bow_forward)
+    wrist = origin - frame @ Vector(BOW_GRIP_OFFSET)
+    for _ in range(2):
+        solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", wrist, vec(0.5, -0.8, 0.1), vec(0.0, 0.0, -1.0))
+    place("DEF-hand.L", frame, PB["DEF-forearm.L"].tail.copy())
+    fist("L")
+    # The string hand: its fingers hook the string where the arrow is nocked.
+    pull = BOW_STRING_REST + (BOW_STRING_DRAWN - BOW_STRING_REST) * d
+    # A loosed hand keeps the line of the shot: it does not follow the bow.
+    nock = origin - (bow_forward if past <= 0.0 else forward) * pull + up * 0.03 - forward * past + vec(-0.04, 0.01, 0.0) * (past * 8.0)
+    fingers = vec(0.75, 0.05, 0.65).normalized()
+    grip = hand_frame(bow_up, fingers)
+    hold = nock - grip.col[1] * 0.085 - vec(0.01, 0.0, 0.0)
+    for _ in range(2):
+        solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", hold, vec(-0.7, 0.25 * d + 0.05, -0.65),
+                   vec(0.0, 0.0, -1.0))
+    roll_forearm(grip)
+    place("DEF-hand.R", grip, PB["DEF-forearm.R"].tail.copy())
+    fist("R", 0.75 if past <= 0.0 else 0.45)
+    update()
+
+
+def bow_hold(d, seconds=2.0):
+    """A held draw, breathing."""
+    for f in range(round(seconds * FPS) + 1):
+        bow_pose(d, 0.5 - 0.5 * math.cos(2.0 * math.pi * f / (seconds * FPS)))
+        yield
+
+
+def bow_release(seconds=0.5):
+    """From the full draw: the string hand slips back past the ear, the bow
+    rocks forward, then both arms come down toward the next arrow."""
+    for f in range(round(seconds * FPS) + 1):
+        t = seconds * f / (round(seconds * FPS))
+        snap = 1.0 - (1.0 - min(t / 0.09, 1.0)) ** 3
+        down = min(max((t - 0.24) / (seconds - 0.24), 0.0), 1.0)
+        down = down * down * (3.0 - 2.0 * down)
+        if down <= 0.0:
+            bow_pose(1.0, past=0.14 * snap, tip_over=22.0 * snap)
+        else:
+            bow_pose(1.0 - down, past=0.14 * (1.0 - down), tip_over=22.0 * (1.0 - down))
+        yield
+
+
+# --- Road run ---
+# Flat out on a known road: two strides of 1.8 m in 0.4 s is 9 m/s, and each
+# foot moves back at that speed while it is down, so nothing slides.
+ROAD_FRAMES = 24
+ROAD_SPEED = 9.0
+ROAD_STANCE = 0.17  # share of the cycle a foot is on the ground
+# Swing of one foot: (phase, ahead, ankle height, toes down in degrees).
+ROAD_SWING = (
+    (ROAD_STANCE, -0.332, 0.16, 40.0), (0.31, -0.43, 0.42, 65.0), (0.49, -0.16, 0.48, 40.0),
+    (0.67, 0.22, 0.40, 5.0), (0.85, 0.39, 0.23, -12.0), (1.0, 0.28, 0.09, -4.0),
+)
+
+
+def road_foot(p):
+    """Ahead, height and pitch of a foot at phase `p` of its own cycle."""
+    if p <= ROAD_STANCE:
+        k = p / ROAD_STANCE
+        travelled = ROAD_SPEED * p * ROAD_FRAMES / FPS
+        return 0.28 - travelled, 0.09 + 0.07 * k**3, -4.0 + 44.0 * k**2
+    keys = ROAD_SWING
+    i = next(i for i in range(len(keys) - 1) if p <= keys[i + 1][0])
+    a, b = keys[i], keys[i + 1]
+    t = (p - a[0]) / (b[0] - a[0])
+    out = []
+    for c in (1, 2, 3):
+        m0 = (b[c] - keys[max(i - 1, 0)][c]) / (b[0] - keys[max(i - 1, 0)][0])
+        m1 = (keys[min(i + 2, len(keys) - 1)][c] - a[c]) / (keys[min(i + 2, len(keys) - 1)][0] - a[0])
+        h = b[0] - a[0]
+        out.append(
+            (2 * t**3 - 3 * t**2 + 1) * a[c] + (t**3 - 2 * t**2 + t) * h * m0
+            + (-2 * t**3 + 3 * t**2) * b[c] + (t**3 - t**2) * h * m1
+        )
+    return tuple(out)
+
+
+def road_run():
+    for f in range(ROAD_FRAMES + 1):
+        p = (f % ROAD_FRAMES) / ROAD_FRAMES
+        swing = math.cos(2.0 * math.pi * (p - 0.06))  # left leg ahead at 1
+        bounce = math.cos(4.0 * math.pi * (p - ROAD_STANCE / 2.0))
+        lz, ly, lp = road_foot(p)
+        rz, ry, rp = road_foot((p + 0.5) % 1.0)
+        apply(pose(
+            hip=(0.0, -0.095 - 0.028 * bounce, 0.02), yaw=-7.0 * swing, twist=13.0 * swing,
+            lean=21.0 + 2.0 * bounce, gaze=1.0, lf=(0.075, ly, lz), rf=(-0.075, ry, rz),
+            lfp=lp, rfp=rp, lfy=2.0, rfy=-2.0, ext=0.0, aim=(0.0, 0.0, 1.0),
+            rh=(-0.19, -0.19 + 0.11 * swing, 0.08 + 0.23 * swing), blade=(0.1, 0.45, 0.89),
+            lh=(0.20, -0.19 - 0.11 * swing, 0.08 - 0.23 * swing),
+        ))
+        yield
+
+
 record("Blade_Guard_Loop", traced_guard())
 for number in (1, 2, 3):
     record("Blade_Cut%d" % number, traced_cut(traced(number)))
+for name, amount in BOW_DRAWS.items():
+    record(name, bow_hold(amount))
+record("Bow_Release", bow_release())
+record("Road_Run", road_run())
 for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for pb in PB:

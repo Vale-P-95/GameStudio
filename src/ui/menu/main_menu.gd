@@ -20,8 +20,11 @@ var _loading := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var shade := UiPalette.SEPIA.darkened(0.55)
-	_column = MenuSheet.build(self, shade, "The Last Word of the Bestiary", 620)
+	add_child(MenuBackdrop.new())
+	_column = MenuSheet.build(self, Color.TRANSPARENT, "The Last Word of the Bestiary", 620)
+	# The page lies to the left, the painting stays in sight beside it.
+	(_column.get_parent().get_parent() as Control).anchor_right = 0.52
+	MenuSheet.reveal(_column)
 	if GameSession.save_service.has_slot(GameSession.DEFAULT_SLOT):
 		_first = MenuSheet.button(_column, "UI.MENU.CONTINUE", continue_game)
 	var fresh := MenuSheet.button(_column, "UI.MENU.NEW_GAME", new_game)
@@ -39,7 +42,9 @@ func _ready() -> void:
 	MenuSheet.button(_column, "UI.MENU.CONTROLS", _open.bind(ControlsScreen))
 	_language = MenuSheet.button(_column, "", _next_language)
 	MenuSheet.button(_column, "UI.MENU.QUIT", func() -> void: get_tree().quit())
+	_column.add_child(MenuFooter.create(false))
 	_show_language()
+	ScreenFade.cover(get_tree()).lift.call_deferred()
 
 
 ## The first-launch comfort screen may take the focus: take it back after it.
@@ -71,19 +76,12 @@ func enter(path: String, spot: Variant = null) -> void:
 	if _loading:
 		return
 	_loading = true
-	var note := UiKit.label("UI.MENU.LOADING", 34)
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_column.add_child(note)
+	var fade := ScreenFade.cover(get_tree(), "UI.MENU.LOADING")
 	# Two frames, so the note is on screen before the land is built.
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var tree := get_tree()
-	var level: Node = (load(path) as PackedScene).instantiate()
-	tree.root.add_child(level)
-	tree.current_scene = level
-	PlayKit.attach(level)
-	if spot != null and level.get("player") is Node3D:
-		(level.get("player") as Node3D).global_position = spot + Vector3.UP * 0.3
+	PlayKit.open_land(get_tree(), path, spot)
+	fade.lift()
 	queue_free()
 
 

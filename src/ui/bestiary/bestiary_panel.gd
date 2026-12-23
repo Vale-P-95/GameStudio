@@ -10,6 +10,8 @@
 ## onboarding hints already shown (I-90), and the language button switches
 ## the game's language (docs/tech/localizzazione.md, section 4). The Map
 ## button turns the right side into the notebook map (MapPage, I-15, I-76).
+## The tabs along the top are the notebook's four (I-76): Pages, Bench, Kit,
+## Map; the collections of a land are one of the Pages.
 class_name BestiaryPanel
 extends CanvasLayer
 
@@ -33,6 +35,14 @@ var _sketch := InkSketch.new()
 var _drawn: Array[StringName] = []
 var _notebook_button: Button
 var _help_button: Button
+var _collections_button: Button
+var _pages_tab: Button
+var _bench_tab: Button
+var _kit_tab: Button
+## Page built on demand on the right side (collections, bench, kit), or null.
+var _section: Control
+var _content: HBoxContainer
+var _catalog_items: ItemCatalog
 var _map_button: Button
 var _map_page: MapPage
 var _language_button: Button
@@ -74,6 +84,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var button := event as InputEventJoypadButton
+	if is_open() and button != null and button.pressed:
+		if button.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			step_tab(1 if button.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1)
+			get_viewport().set_input_as_handled()
+			return
 	if is_open() and event.is_action_pressed("ui_cancel"):
 		toggle()
 		get_viewport().set_input_as_handled()
@@ -192,10 +208,59 @@ func show_help() -> void:
 	_page.text = help_bbcode(GameSession.hints, tr)
 
 
+## Moves to the tab `by` places along, going round (shoulder buttons).
+func step_tab(by: int) -> void:
+	var tabs: Array[Button] = [_pages_tab, _bench_tab, _kit_tab, _map_button]
+	var at := 0
+	for i in tabs.size():
+		if tabs[i].button_pressed:
+			at = i
+	var tab := tabs[wrapi(at + by, 0, tabs.size())]
+	tab.grab_focus()
+	tab.pressed.emit()
+
+
+## The Pages tab: the selected creature, or the empty book.
+func show_pages() -> void:
+	var selected := _index.get_selected_items()
+	if selected.is_empty():
+		_show_text()
+		_page.text = "[i]%s[/i]" % tr("UI.BESTIARY.EMPTY")
+	else:
+		show_page(_ids[selected[0]])
+
+
+## What the land holds and what has been found of it.
+func show_collections() -> CollectionPage:
+	var page := CollectionPage.new()
+	page.setup(GameSession.collection, GameSession.collection.current_land)
+	_show_section(page, _pages_tab)
+	return page
+
+
+func show_bench() -> PantryPage:
+	var page := PantryPage.new()
+	page.setup(GameSession.stores, _items())
+	_show_section(page, _bench_tab)
+	return page
+
+
+func show_kit() -> KitPage:
+	var player := get_tree().get_first_node_in_group("player") as Player
+	var page := KitPage.new()
+	page.setup(
+		GameSession.stores, _items(), player.belt if player != null else null, GameSession.skills
+	)
+	_show_section(page, _kit_tab)
+	return page
+
+
 ## Shows the map of the noted places on the right side.
 func show_map() -> void:
 	_play_paper("ui_map_unfold")
 	_showing_notebook = false
+	_clear_section()
+	_map_button.button_pressed = true
 	_page.visible = false
 	_sketch.visible = false
 	_map_page.visible = true
@@ -223,9 +288,36 @@ func _play_paper(sound: String) -> void:
 
 
 func _show_text() -> void:
+	_clear_section()
+	_pages_tab.button_pressed = true
 	_sketch.visible = false
 	_page.visible = true
 	_map_page.visible = false
+
+
+func _show_section(page: Control, tab: Button) -> void:
+	_clear_section()
+	tab.button_pressed = true
+	_showing_notebook = false
+	_page.visible = false
+	_sketch.visible = false
+	_map_page.visible = false
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_section = page
+	_content.add_child(page)
+
+
+func _clear_section() -> void:
+	if _section != null:
+		_content.remove_child(_section)
+		_section.queue_free()
+		_section = null
+
+
+func _items() -> ItemCatalog:
+	if _catalog_items == null:
+		_catalog_items = ItemCatalog.new()
+	return _catalog_items
 
 
 ## BBCode for the help page. Static so tests can check it without a scene.
@@ -280,6 +372,19 @@ func _notification(what: int) -> void:
 		_update_language_button()
 
 
+func _tab(row: HBoxContainer, group: ButtonGroup, text: String, action: Callable) -> Button:
+	var tab := Button.new()
+	tab.text = text
+	tab.toggle_mode = true
+	tab.button_group = group
+	tab.add_theme_font_override("font", UiKit.title_font())
+	tab.add_theme_font_size_override("font_size", roundi(UiKit.px(34)))
+	tab.pressed.connect(action)
+	tab.pressed.connect(_play_paper.bind("ui_confirm"))
+	row.add_child(tab)
+	return tab
+
+
 ## BBCode for one page. Static so tests can check it without a scene.
 static func page_bbcode(data: CreatureData, book: Bestiary) -> String:
 	var state := book.state_of(data.id)
@@ -329,9 +434,21 @@ func _build() -> void:
 	var leaf := PaperPanel.new(&"sheet", Vector2(96, 76))
 	leaf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spread.add_child(leaf)
-	var content := HBoxContainer.new()
-	content.add_theme_constant_override("separation", 16)
-	leaf.add_child(content)
+	var right := VBoxContainer.new()
+	right.add_theme_constant_override("separation", 6)
+	leaf.add_child(right)
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", roundi(UiKit.px(36)))
+	right.add_child(tabs)
+	var group := ButtonGroup.new()
+	_pages_tab = _tab(tabs, group, "UI.NOTEBOOK.PAGES", show_pages)
+	_bench_tab = _tab(tabs, group, "UI.NOTEBOOK.BENCH", show_bench)
+	_kit_tab = _tab(tabs, group, "UI.NOTEBOOK.KIT", show_kit)
+	_map_button = _tab(tabs, group, "UI.BESTIARY.MAP", show_map)
+	_content = HBoxContainer.new()
+	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_theme_constant_override("separation", 16)
+	right.add_child(_content)
 
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 0)
@@ -361,12 +478,11 @@ func _build() -> void:
 	_help_button.pressed.connect(show_help)
 	_help_button.pressed.connect(_play_paper.bind("ui_confirm"))
 	left.add_child(_help_button)
-	_map_button = Button.new()
-	_map_button.text = "UI.BESTIARY.MAP"
-	_map_button.focus_mode = Control.FOCUS_ALL
-	_map_button.pressed.connect(show_map)
-	_map_button.pressed.connect(_play_paper.bind("ui_confirm"))
-	left.add_child(_map_button)
+	_collections_button = Button.new()
+	_collections_button.text = "UI.NOTEBOOK.COLLECTIONS"
+	_collections_button.pressed.connect(show_collections)
+	_collections_button.pressed.connect(_play_paper.bind("ui_confirm"))
+	left.add_child(_collections_button)
 	_language_button = Button.new()
 	_language_button.focus_mode = Control.FOCUS_ALL
 	_language_button.pressed.connect(_on_language_pressed)
@@ -409,12 +525,12 @@ func _build() -> void:
 	for style: String in ["normal", "italics", "bold"]:
 		_page.add_theme_font_override(style + "_font", UiKit.body_font())
 		_page.add_theme_font_size_override(style + "_font_size", 19)
-	content.add_child(_page)
+	_content.add_child(_page)
 	_sketch.custom_minimum_size.x = 310
 	_sketch.visible = false
-	content.add_child(_sketch)
+	_content.add_child(_sketch)
 
 	_map_page = MapPage.new()
 	_map_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_map_page.visible = false
-	content.add_child(_map_page)
+	_content.add_child(_map_page)

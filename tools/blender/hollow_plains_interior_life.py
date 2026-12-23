@@ -95,7 +95,7 @@ def settle(rm, R, tops=26, floors=20):
             hit = T.ray_cast(Vector((x, y, z)), dn, 9.)
             if hit[0] is None: break
             p, n, i, _d = hit; z = p.z-.03
-            if n.z < .97 or p.z > 2.0: continue
+            if n.z < .97 or p.z > 2.0 or math.hypot(x, y) > getattr(rm, 'within', 99): continue
             g = own[i][0]
             if g == 'Props': continue
             low = p.z < .10

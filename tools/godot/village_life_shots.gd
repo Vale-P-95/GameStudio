@@ -35,6 +35,11 @@ const VIEWS := {
 		[Vector3(-11.6, 1.7, 53.5), Vector3(-18.0, 0.6, 46.6)],
 		[Vector3(-12.4, 1.7, 69.0), Vector3(-20.0, 0.8, 58.0)],
 		[Vector3(-22.6, 1.7, 180.0), Vector3(-29.0, 0.8, 198.0)],
+		[Vector3(10.8, 1.7, -1.9), Vector3(5.4, 1.9, -3.4)],
+		[Vector3(8.6, 1.7, -3.9), Vector3(13.4, 0.8, -2.8)],
+		[Vector3(-11.6, 1.8, -7.0), Vector3(-9.8, 0.8, -4.1)],
+		[Vector3(12.6, 1.8, -54.6), Vector3(7.0, 0.8, -58.6)],
+		[Vector3(13.6, 1.8, -61.4), Vector3(17.6, 0.7, -58.8)],
 	],
 }
 ## Where to look at a person from: angles from their face (rad).
@@ -52,6 +57,7 @@ const PROBE_HEIGHT := 1.0
 var _world: StillmereWorld
 var _life: VillageLife
 var _camera := Camera3D.new()
+var _preset := ""
 
 
 func _ready() -> void:
@@ -72,7 +78,9 @@ func _ready() -> void:
 	await _frames(3)
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
-	_world.apply_preset(PRESETS[land])
+	# That screen stops the game, and with it the terrain: it would stay as coarse as from afar.
+	get_tree().paused = false
+	_preset = PRESETS[land]
 	_life = _world.find_children("*", "VillageLife", true, false)[0]
 	# This tool moves the people itself, always by the same steps.
 	_life.set_process(false)
@@ -230,6 +238,13 @@ func _over_ground(point: Vector3) -> Vector3:
 
 
 func _shot(path: String) -> void:
-	await _frames(2)
+	# The terrain and the plants follow the camera one frame late, and the light goes on.
+	await _frames(6)
+	_world.apply_preset(_preset)
+	# As in the game, but the Compatibility renderer turns the glow into a dark frame.
+	_world.environment.glow_enabled = (
+		RenderingServer.get_current_rendering_method() == "forward_plus"
+	)
+	await _frames(1)
 	get_viewport().get_texture().get_image().save_png(path)
 	print("saved ", path)

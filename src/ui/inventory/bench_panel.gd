@@ -5,6 +5,11 @@ class_name BenchPanel
 extends CanvasLayer
 
 signal closed
+## The player asked the guides of the refuge to travel.
+signal travel_requested
+
+## True when another refuge can be reached from here.
+var can_travel := false
 
 var _stores: Stores
 var _catalog: ItemCatalog
@@ -53,6 +58,11 @@ func close() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
 	queue_free()
+
+
+func _ask_to_travel() -> void:
+	close()
+	travel_requested.emit()
 
 
 ## The skill tree over the bench; back returns here.
@@ -128,6 +138,12 @@ func _build() -> void:
 		skills.text = tr("UI.SKILLS.OPEN")
 		skills.pressed.connect(open_skills)
 		list.add_child(skills)
+	if can_travel:
+		var travel := Button.new()
+		travel.text = tr("UI.TRAVEL.OPEN")
+		travel.pressed.connect(_ask_to_travel)
+		UiSounds.click(travel)
+		list.add_child(travel)
 	_close = Button.new()
 	_close.text = tr("UI.BENCH.CLOSE")
 	_close.pressed.connect(close)
@@ -149,7 +165,7 @@ func _refresh() -> void:
 						. format(
 							{
 								"need": item.recipe[material_id],
-								"name": material.display_name,
+								"name": tr(material.display_name),
 								"have": _stores.materials.get(material_id, 0),
 							}
 						)
@@ -161,7 +177,7 @@ func _refresh() -> void:
 			tr("UI.BENCH.RECIPE")
 			. format(
 				{
-					"name": item.display_name,
+					"name": tr(item.display_name),
 					"cost": ", ".join(costs),
 					"kit": _stores.kit.get(id, 0),
 					"limit": _stores.kit_limit(item),
@@ -173,5 +189,5 @@ func _refresh() -> void:
 	for slot in _slot_buttons.size():
 		var t := _belt.tool_at(slot)
 		_slot_buttons[slot].text = tr("UI.BENCH.SLOT").format(
-			{"n": slot + 1, "name": t.display_name if t != null else "-"}
+			{"n": slot + 1, "name": tr(t.display_name) if t != null else "-"}
 		)

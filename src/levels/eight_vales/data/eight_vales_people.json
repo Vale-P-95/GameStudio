@@ -1,5 +1,5 @@
 {
-	"source": "design/levels/eight-vales/eight-vales-level-design.md; places taken from eight_vales_layout.json (rice terraces V05, valley road V01), kept off paths, bridges and quest circles. The village comes after its terraces change",
+	"source": "design/levels/eight-vales/eight-vales-level-design.md; places taken from eight_vales_layout.json (rice terraces V05, valley road V01, village V07-V11), kept off paths, stairs, bridges and the place where one rests",
 	"settings": {
 		"active_distance": 45,
 		"visible_to": 100,
@@ -10,7 +10,22 @@
 			21
 		]
 	},
-	"props": [],
+	"props": [
+		{
+			"model": "res://assets/art/3d/environments/eight_vales/eight_vales_wine_vat/eight_vales_wine_vat_LOD1.glb",
+			"scale": 0.6,
+			"at": [
+				-10.36,
+				-4.35
+			],
+			"yaw": 0,
+			"solid": [
+				0.95,
+				0.9,
+				0.95
+			]
+		}
+	],
 	"people": [
 		{
 			"id": "rice_farmer",
@@ -208,8 +223,8 @@
 				{
 					"clip": "",
 					"at": [
-						-20.6,
-						168.0
+						-19.4,
+						163.8
 					],
 					"face": [
 						-10,
@@ -233,8 +248,8 @@
 				{
 					"clip": "",
 					"at": [
-						-37.6,
-						224.0
+						-41.6,
+						224.8
 					],
 					"face": [
 						-42,
@@ -252,6 +267,333 @@
 						[
 							-29.9,
 							204.0
+						]
+					]
+				}
+			]
+		},
+		{
+			"id": "vales_baker",
+			"figure": "vales_baker",
+			"y": 76.06,
+			"home": [
+				4.49,
+				-3.94
+			],
+			"steps": [
+				{
+					"clip": "",
+					"at": [
+						5.6,
+						-2.9
+					],
+					"face": [
+						9.5,
+						-1.6
+					],
+					"seconds": [
+						12,
+						18
+					]
+				},
+				{
+					"clip": "Interact",
+					"at": [
+						6.95,
+						-3.12
+					],
+					"face": [
+						7.3,
+						-4.6
+					],
+					"seconds": [
+						6,
+						9
+					],
+					"rest": 1.5,
+					"via": [
+						[
+							5.7,
+							-2.6
+						]
+					],
+					"home_via": [
+						[
+							5.7,
+							-2.6
+						]
+					]
+				},
+				{
+					"clip": "PickUp_Table",
+					"at": [
+						2.4,
+						-3.2
+					],
+					"face": [
+						1.4,
+						-3.9
+					],
+					"seconds": [
+						4,
+						6
+					],
+					"rest": 2.0,
+					"via": [
+						[
+							5.7,
+							-2.6
+						]
+					]
+				}
+			]
+		},
+		{
+			"id": "vales_elder",
+			"figure": "vales_elder",
+			"y": 76.06,
+			"home": [
+				4.49,
+				-3.94
+			],
+			"home_via": [
+				[
+					11.6,
+					-2.5
+				],
+				[
+					5.4,
+					-2.4
+				]
+			],
+			"steps": [
+				{
+					"clip": "Sitting_Idle",
+					"at": [
+						13.6,
+						-2.8
+					],
+					"face": [
+						10.0,
+						-3.4
+					],
+					"seconds": [
+						30,
+						45
+					],
+					"sit": 0.45
+				},
+				{
+					"clip": "",
+					"at": [
+						11.8,
+						-2.6
+					],
+					"face": [
+						11.2,
+						6.0
+					],
+					"seconds": [
+						12,
+						18
+					]
+				}
+			]
+		},
+		{
+			"id": "vat_brewer",
+			"figure": "vat_brewer",
+			"steps": [
+				{
+					"clip": "Stir",
+					"at": [
+						-9.65,
+						-4.05
+					],
+					"face": [
+						-10.25,
+						-4.3
+					],
+					"seconds": [
+						18,
+						26
+					]
+				},
+				{
+					"clip": "",
+					"face": [
+						-6.6,
+						-7.2
+					],
+					"seconds": [
+						6,
+						9
+					]
+				}
+			]
+		},
+		{
+			"id": "old_tam",
+			"figure": "old_tam",
+			"home": [
+				16.8,
+				-50.95
+			],
+			"home_via": [
+				[
+					12.8,
+					-57.0
+				],
+				[
+					13.4,
+					-51.2
+				]
+			],
+			"steps": [
+				{
+					"clip": "",
+					"at": [
+						8.6,
+						-57.2
+					],
+					"face": [
+						8.5,
+						-58.8
+					],
+					"seconds": [
+						16,
+						24
+					],
+					"via": [
+						[
+							6.5,
+							-57.3
+						]
+					]
+				},
+				{
+					"clip": "",
+					"at": [
+						6.2,
+						-60.0
+					],
+					"face": [
+						8.1,
+						-60.8
+					],
+					"seconds": [
+						12,
+						18
+					],
+					"via": [
+						[
+							6.5,
+							-57.3
+						]
+					],
+					"home_via": [
+						[
+							6.5,
+							-57.3
+						],
+						[
+							12.8,
+							-57.0
+						],
+						[
+							13.4,
+							-51.2
+						]
+					]
+				}
+			]
+		},
+		{
+			"id": "old_edda",
+			"figure": "old_edda",
+			"home": [
+				16.8,
+				-50.95
+			],
+			"home_via": [
+				[
+					13.2,
+					-57.0
+				],
+				[
+					13.4,
+					-51.2
+				]
+			],
+			"steps": [
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						16.2,
+						-58.7
+					],
+					"face": [
+						17.6,
+						-58.7
+					],
+					"seconds": [
+						14,
+						20
+					]
+				},
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						17.6,
+						-60.5
+					],
+					"face": [
+						17.6,
+						-59.2
+					],
+					"seconds": [
+						14,
+						20
+					],
+					"via": [
+						[
+							16.0,
+							-60.5
+						]
+					],
+					"home_via": [
+						[
+							16.0,
+							-60.5
+						],
+						[
+							13.2,
+							-57.0
+						],
+						[
+							13.4,
+							-51.2
+						]
+					]
+				},
+				{
+					"clip": "",
+					"at": [
+						14.0,
+						-57.6
+					],
+					"face": [
+						8.5,
+						-58.8
+					],
+					"seconds": [
+						8,
+						12
+					],
+					"via": [
+						[
+							16.0,
+							-60.5
 						]
 					]
 				}
