@@ -1088,7 +1088,7 @@ def arm_hold(kind, side, k, arm, low):
 
 def braced(k):
     """How far into the brace a stop is at `k` of its clip: in fast, held, mostly recovered."""
-    return smooth(0.0, 1.0, min(k / 0.3, 1.0)) * smooth(1.0, 0.25, max(k - 0.65, 0.0) / 0.35)
+    return smooth(0.0, 1.0, min(k / 0.45, 1.0)) * smooth(1.0, 0.25, max(k - 0.65, 0.0) / 0.35)
 
 
 def brace(kind, data):
@@ -1098,13 +1098,13 @@ def brace(kind, data):
     frames = len(data["Hips"])
     for f in range(frames):
         w = braced(f / (frames - 1))
-        for prefix, ahead in (("Left", 0.45), ("Right", -0.18)):
+        for prefix, ahead in (("Left", 0.50), ("Right", -0.28)):
             for part in ("Foot", "ToeBase", "Leg"):
                 v = data[prefix + part][f]
                 share = 0.5 if part == "Leg" else 1.0
                 data[prefix + part][f] = Vector((v.x, v.y * (1.0 - 0.8 * w * share), v.z + ahead * w * share))
         for name in ("LeftUpLeg", "RightUpLeg"):
-            data[name][f] = data[name][f] - Vector((0.0, 0.16 * w, 0.06 * w))
+            data[name][f] = data[name][f] - Vector((0.0, 0.16 * w, 0.09 * w))
 
 
 def tuck(kind, data):
@@ -1125,6 +1125,17 @@ def tuck(kind, data):
             data[prefix + "Foot"][f] += Vector((0.0, up, ahead)) * weight
             data[prefix + "ToeBase"][f] += Vector((0.0, up - 0.06, ahead - 0.04)) * weight
             data[prefix + "Leg"][f] += Vector((0.0, up * 0.5, ahead * 0.5 + 0.12)) * weight
+
+
+def straighten_wrist(side, keep=3.0):
+    """Bring the hand onto the line of the forearm, leaving `keep` degrees of give."""
+    hand, fore = PB["DEF-hand." + side], PB["DEF-forearm." + side]
+    along = (hand.head - fore.head).normalized()
+    out = (PB["DEF-f_middle.01." + side].head - hand.head).normalized()
+    turn = out.rotation_difference(along)
+    if math.degrees(turn.angle) > keep:
+        turn = Quaternion(turn.axis, turn.angle - math.radians(keep))
+        place(hand.name, turn.to_matrix() @ hand.matrix.to_3x3())
 
 
 def mocap_clip(kind, cyclic=True):
@@ -1205,7 +1216,7 @@ def mocap_clip(kind, cyclic=True):
         if kind == "stand":
             bend = pitch_matrix(-BREATH * math.sin(2.0 * math.pi * BREATHS * f / (frames - 1)))
         if kind == "stop":
-            bend = pitch_matrix(-20.0 * braced(f / (frames - 1)))
+            bend = pitch_matrix(-17.0 * braced(f / (frames - 1)))
         hips_turn = turns["Hips"][f]
         chest_turn = turns["Spine1"][f]
         head_turn = turns["Head"][f]
@@ -1221,8 +1232,12 @@ def mocap_clip(kind, cyclic=True):
         for prefix, side, sign in (("Left", "L", 1.0), ("Right", "R", -1.0)):
             foot = "DEF-foot." + side
             knee = data[prefix + "Leg"][f] - (data[prefix + "UpLeg"][f] + data[prefix + "Foot"][f]) * 0.5
+            bend_to = vec(knee.x, knee.y, knee.z + 0.02)
+            if cyclic and kind in GAITS.values():
+                # Seen from the front the knee stays over the hip-ankle line.
+                bend_to = turn_of(hips_turn) @ vec(0.04 * sign, 0.0, 1.0)
             solve_limb("DEF-thigh." + side, "DEF-shin." + side, foot, ankle(prefix, f),
-                       vec(knee.x, knee.y, knee.z + 0.02), vec(0.0, 0.0, 1.0))
+                       bend_to, vec(0.0, 0.0, 1.0))
             d = data[prefix + "ToeBase"][f] - data[prefix + "Foot"][f]
             rest_foot = B[foot].matrix_local.to_3x3()
             if not cyclic:
@@ -1275,6 +1290,8 @@ def mocap_clip(kind, cyclic=True):
                 solve_limb(names[0], names[1], names[2], wrist, hint, vec(0.0, 0.0, -1.0))
             rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
             place(names[2], PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
+            if cyclic:
+                straighten_wrist(side)
             close = MOCAP_GRIP.get(kind, (1.0, None))[0 if side == "R" else 1]
             if close is None:
                 relax(side)

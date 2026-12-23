@@ -166,3 +166,5 @@ Fonti e licenze: `docs/tech/ricerca-animazioni-wren-2026-12.md`.
 Se cambiano le proporzioni dello scheletro, si rifà tutto dagli script: `wren_pro_retarget.py wren_pro_clips.json`, poi
 `wren_pro_brake_fast.py` e una passata `wren_pro_retarget.py wren_pro_brake_fix.json` (`PRO_BRAKE` è il GLB appena
 uscito) che rimette le ginocchia nel loro piano e le dita a riposo. `PRO_M2M`, `PRO_UAL1` e `PRO_UAL2` indicano le librerie.
+
+- Criteri nuovi (PR 603): nelle andature la mano resta in linea con l'avambraccio (3°), il ginocchio resta sopra la linea anca-caviglia (1 cm); frenata con piede avanzato e busto indietro di 17°.
