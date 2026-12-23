@@ -1,0 +1,33 @@
+{
+  "attacks": {},
+  "cpu_render_ms": {
+    "max": 2.62,
+    "mean": 1.55,
+    "p95": 1.74,
+    "p99": 2.0
+  },
+  "draw_calls_max": 1176,
+  "frames": 2401,
+  "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+  "gpu_ms": {
+    "max": 17.63,
+    "mean": 15.95,
+    "p95": 16.46,
+    "p99": 16.72
+  },
+  "over_budget_percent": 35.69,
+  "physics_ms": {
+    "max": 6.09,
+    "mean": 2.38,
+    "p95": 3.5,
+    "p99": 6.09
+  },
+  "physics_ms_max": 6.09,
+  "resolution": "(1172.0, 648.0)",
+  "wall_ms": {
+    "max": 18.51,
+    "mean": 16.67,
+    "p95": 16.84,
+    "p99": 16.95
+  }
+}

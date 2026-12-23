@@ -1,0 +1,30 @@
+diff --git a/tools/godot/creature_level_check.gd b/tools/godot/creature_level_check.gd
+index 66f0d9e3..266a25e4 100644
+--- a/tools/godot/creature_level_check.gd
++++ b/tools/godot/creature_level_check.gd
+@@ -163,6 +163,7 @@ func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
+ 	var gpus: Array[float] = []
+ 	var cpus: Array[float] = []
+ 	var physics := 0.0
++	var physics_all: Array[float] = []
+ 	var draws := 0
+ 	var attacks: Dictionary[String, int] = {}
+ 	creature.attack_started.connect(
+@@ -184,7 +185,8 @@ func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
+ 		last = now
+ 		gpus.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+ 		cpus.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
+-		physics = maxf(physics, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
++		physics_all.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
++		physics = maxf(physics, physics_all[-1])
+ 		draws = maxi(
+ 			draws,
+ 			RenderingServer.get_rendering_info(
+@@ -204,6 +206,7 @@ func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
+ 		"wall_ms": _spread(walls),
+ 		"gpu_ms": _spread(gpus),
+ 		"cpu_render_ms": _spread(cpus),
++		"physics_ms": _spread(physics_all),
+ 		"physics_ms_max": snappedf(physics, 0.01),
+ 		"over_budget_percent": snappedf(100.0 * over / walls.size(), 0.01),
+ 		"draw_calls_max": draws,
