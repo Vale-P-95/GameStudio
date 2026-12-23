@@ -862,6 +862,12 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 
 ![Squonk, riferimento Higgsfield](../../assets/art/concept/creatures/squonk/squonk_riferimento_higgsfield.jpg)
 
+![Squonk, primo piano del volto (modello di gioco)](../../production/qa/evidence/creature-pipeline/squonk/squonk_volto.jpg)
+
+![Squonk nella sua radura al crepuscolo](../../production/qa/evidence/creature-pipeline/squonk/squonk_radura.jpg)
+
+![Squonk che si scioglie in lacrime](../../production/qa/evidence/creature-pipeline/squonk/squonk_si_scioglie.jpg)
+
 ![Squonk, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/squonk/squonk_stile_c_34.jpg)
 
 ### Tikbalang

@@ -1,0 +1,28 @@
+# Scheletro e clip dello squonk (Cedar Deep). Frazioni del riquadro: y 0 = muso, 1 = punta della coda; z 0 = terra.
+[rig]
+type = "quadruped"
+belly_z = 0.30
+spine = [[0.70, 0.62], [0.60, 0.66], [0.48, 0.66], [0.36, 0.58]]
+neck = [[0.29, 0.56], [0.235, 0.56]]
+head_tip = [0.01, 0.47]
+tail = [[0.80, 0.70], [0.855, 0.60], [0.90, 0.47], [0.95, 0.36], [0.995, 0.30]]
+
+[rig.front]
+y = 0.285
+joints = [0.50, 0.33, 0.18, 0.06]
+radius = 0.10
+top_x = 0.85
+toe_len = 0.035
+
+[rig.hind]
+y = 0.74
+joints = [0.52, 0.36, 0.20, 0.06]
+radius = 0.12
+top_x = 0.8
+toe_len = 0.035
+
+[clips]
+crouch = 0.02
+lag = 0.035
+# dall'angolo interno a quello esterno dell'occhio sinistro
+asse_palpebra = [0.9459, 0.2534, -0.2027]
