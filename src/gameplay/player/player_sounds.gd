@@ -19,7 +19,7 @@ const TAKES := {
 	&"wren_jump_land": 2,
 	&"wren_sling_shot": 1,
 	&"wren_hit_weak_spot": 2,
-	&"wren_parry": 2,
+	&"wren_parry": 3,
 	&"wren_guard_block": 1,
 	&"wren_hurt": 2,
 	&"wren_quill_write": 2,

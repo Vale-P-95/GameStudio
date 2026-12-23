@@ -26,7 +26,7 @@ const GLANCE_TIME := 0.45
 
 static var _file: Dictionary = {}
 static var _clips: AnimationLibrary
-static var _materials: Dictionary[String, StandardMaterial3D] = {}
+static var _materials: Dictionary[String, ShaderMaterial] = {}
 
 ## Which villager this is: a key of villagers.json.
 @export var figure: StringName = &"pim"
@@ -228,28 +228,50 @@ func _dress() -> void:
 			mesh.visibility_range_end = ranges[level + 1]
 		else:
 			mesh.visibility_range_end = ranges[1]
+	levels.append(_shadow(levels, ranges[2]))
 	# Room for the arms and legs: the box of a skinned mesh is the one of its rest pose.
 	LodBounds.share(model, levels, 0.5)
 
 
+## The middle version, without outline, casts the shadow up to `end` metres in place of the two
+## nearer ones: in the shadow nobody sees the difference, and each cascade draws it again.
+func _shadow(levels: Array, end: float) -> MeshInstance3D:
+	var middle: MeshInstance3D
+	for mesh: MeshInstance3D in levels:
+		if mesh.name.ends_with("LOD2"):
+			continue
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if mesh.name.ends_with("LOD1"):
+			middle = mesh
+	var shadow := middle.duplicate() as MeshInstance3D
+	shadow.name = "Shadow"
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	shadow.visibility_range_begin = 0.0
+	shadow.visibility_range_end = end
+	for surface in shadow.mesh.get_surface_count():
+		var part := StringName(shadow.mesh.surface_get_material(surface).resource_name)
+		shadow.set_surface_override_material(surface, _material(part, false))
+	middle.get_parent().add_child(shadow)
+	return shadow
+
+
 ## The figure's own colours over the relief shared by the figures of its base.
-func _material(part: StringName, outlined := true) -> StandardMaterial3D:
+func _material(part: StringName, outlined := true) -> ShaderMaterial:
 	var key := "%s_%s" % [figure, part]
 	if not outlined:
 		return _without_line(key, part)
 	if _materials.has(key):
 		return _materials[key]
-	var material := StandardMaterial3D.new()
-	material.resource_name = key
-	material.albedo_texture = load("%s%s/%s.jpg" % [MODELS, figure, key])
-	material.roughness = _settings["roughness"]
-	material.metallic_specular = _settings["specular"]
+	var plain := StandardMaterial3D.new()
+	plain.resource_name = key
+	plain.albedo_texture = load("%s%s/%s.jpg" % [MODELS, figure, key])
+	plain.roughness = _settings["roughness"]
 	if part != &"extra":
-		material.normal_enabled = true
+		plain.normal_enabled = true
 		var relief := "%sshared/%s_%s_normal.png" % [MODELS, _data["base"], part]
 		if part == &"head" and _data["own_head_normal"]:
 			relief = "%s%s/%s_%s_normal.png" % [MODELS, _shape(), _shape(), part]
-		material.normal_texture = load(relief)
+		plain.normal_texture = load(relief)
 	var ink := ShaderMaterial.new()
 	ink.shader = OUTLINE_SHADER
 	var line: Dictionary = _settings["outline"]
@@ -258,18 +280,19 @@ func _material(part: StringName, outlined := true) -> StandardMaterial3D:
 	ink.set_shader_parameter(&"width", float(line["width"]) * thin)
 	ink.set_shader_parameter(&"distance_gain", float(line["distance_gain"]) * thin)
 	ink.set_shader_parameter(&"max_width", float(line["max_width"]) * thin)
-	material.next_pass = ink
-	_materials[key] = material
-	return material
+	plain.next_pass = ink
+	# The paint of the creatures: in the shade the face keeps its colours, as the land does.
+	_materials[key] = CreaturePaint.painted(plain)
+	return _materials[key]
 
 
-func _without_line(key: String, part: StringName) -> StandardMaterial3D:
-	var plain := key + "_far"
-	if not _materials.has(plain):
-		var material := _material(part).duplicate() as StandardMaterial3D
+func _without_line(key: String, part: StringName) -> ShaderMaterial:
+	var far := key + "_far"
+	if not _materials.has(far):
+		var material := _material(part).duplicate() as ShaderMaterial
 		material.next_pass = null
-		_materials[plain] = material
-	return _materials[plain]
+		_materials[far] = material
+	return _materials[far]
 
 
 static func _library() -> AnimationLibrary:

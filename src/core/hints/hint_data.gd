@@ -3,6 +3,9 @@
 class_name HintData
 extends Resource
 
+## The device of the last press, kept by GameSession.glyphs.
+static var device := InputGlyphs.Device.KEYBOARD
+
 ## Stable id, used by the save and by the triggers.
 @export var id: StringName
 ## Translation key of the line, e.g. `HINT.LOCK_ON`. The text may use `{key}`.
@@ -19,8 +22,18 @@ func text(translate: Callable = Callable()) -> String:
 	return raw.format({"key": HintData.key_label(action)})
 
 
-## A short label for the first key bound to `action_name`, or "" if none.
+## The button or key to show for `action_name`: the gamepad's while the last
+## press came from one, the keyboard's otherwise.
 static func key_label(action_name: StringName) -> String:
+	if device != InputGlyphs.Device.KEYBOARD:
+		var pad := InputGlyphs.label(action_name, device)
+		if pad != "":
+			return pad
+	return keyboard_label(action_name)
+
+
+## A short label for the first key bound to `action_name`, or "" if none.
+static func keyboard_label(action_name: StringName) -> String:
 	if action_name == &"" or not InputMap.has_action(action_name):
 		return ""
 	for event in InputMap.action_get_events(action_name):

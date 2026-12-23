@@ -14,7 +14,7 @@ import bpy  # must come first: it provides bmesh and mathutils
 import bmesh
 from mathutils import Matrix, Vector
 
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("assets/art/3d/props/gather")
+OUT = Path("assets/art/3d/props/gather")
 
 
 def rgb(code):
@@ -93,7 +93,8 @@ class Model:
         faces = [f if n % 2 == 0 else [i + back for i in f] for n, f in enumerate(faces)]
         self.add(verts, faces, colour)
 
-    def export(self, name):
+    def export(self, name, out=None):
+        out = out or OUT
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.verts, [], self.faces)
@@ -112,8 +113,8 @@ class Model:
         mesh.update()
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.collection.objects.link(obj)
-        OUT.mkdir(parents=True, exist_ok=True)
-        bpy.ops.export_scene.gltf(filepath=str(OUT / f"{name}.glb"), export_format="GLB", export_yup=True)
+        out.mkdir(parents=True, exist_ok=True)
+        bpy.ops.export_scene.gltf(filepath=str(out / f"{name}.glb"), export_format="GLB", export_yup=True)
         print(name, len(self.faces), "faces")
 
 
@@ -282,10 +283,17 @@ def offering(m):
             m.leaf(top, top + out * 0.6 + side * spread, 0.13, "568C3A" if i % 2 else "497A32", 0.04, 4)
 
 
-for index, build in enumerate(
-    [herbs, rush, reed, clay, river_stone, ash_wood, oak_wood, beeswax, heron_feather, offering]
-):
-    random.seed(57 + index)
-    model = Model()
-    build(model)
-    model.export("gather_" + build.__name__)
+def main():
+    for index, build in enumerate(
+        [herbs, rush, reed, clay, river_stone, ash_wood, oak_wood, beeswax, heron_feather, offering]
+    ):
+        random.seed(57 + index)
+        model = Model()
+        build(model)
+        model.export("gather_" + build.__name__)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        OUT = Path(sys.argv[1])
+    main()

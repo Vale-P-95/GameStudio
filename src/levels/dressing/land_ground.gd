@@ -23,10 +23,19 @@ var bare_layers: Array[int] = []
 var water_level := -INF
 var zones: LandZones
 var grass: Array[GrassRing] = []
+## Small discs where no grass grows, as (x, z, radius): around things to be seen
+## and picked up. Set before the grass there is built.
+var clearings: Array[Vector3] = []
 var cliffs: CliffDressing
 ## Places trodden bare, or where water gathers: x, z and radius (m). The grass that follows
 ## the camera thins out there. To be filled before `build`.
 var bare_spots: PackedVector3Array = []
+## How far the edges of a painted path wander, against the usual wear, and the share of the
+## paint (0-1) that needles and moss cover here and there.
+var path_ragged := 1.0
+var path_threadbare := 0.0
+## Litter (0-1) that lies on a painted path besides the usual one.
+var path_litter := 0.0
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
 
@@ -109,13 +118,19 @@ func build(host: Node3D) -> LandDressing:
 func grows_grass(x: float, z: float) -> float:
 	if _is_off_land(x, z):
 		return 0.0
+	var room := 1.0
+	for disc in clearings:
+		var away := Vector2(x - disc.x, z - disc.y).length()
+		room = minf(room, smoothstep(disc.z * 0.55, disc.z, away))
+	if room <= 0.0:
+		return 0.0
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data
 	# On a steep bank, painted or not, the bare earth shows.
 	var flat := smoothstep(0.80, 0.93, data.get_normal(spot).y) * (1.0 - bareness(x, z))
 	if data.get_control_auto(spot):
-		return flat
-	return flat * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
+		return flat * room
+	return flat * room * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
 
 
 ## 1 in the middle of a bare spot, 0 out of all of them.
@@ -154,7 +169,8 @@ func holds_litter(x: float, z: float) -> float:
 		return LITTER
 	if data.get_control_overlay_id(spot) in bare_layers:
 		return 0.0
-	return LITTER + 0.35 * sin(PI * data.get_control_blend(spot))
+	var paint := data.get_control_blend(spot)
+	return LITTER + 0.35 * sin(PI * paint) + path_litter * paint
 
 
 func _is_off_land(x: float, z: float) -> bool:
@@ -167,12 +183,28 @@ func _is_off_land(x: float, z: float) -> bool:
 ## Paints every path whose kind is in `painted_paths`.
 func paint_paths() -> void:
 	for line: Array in _painted_lines():
-		paint_line(line[0], float(line[1][0]), float(line[1][1]), path_layer)
+		paint_line(
+			line[0],
+			float(line[1][0]),
+			float(line[1][1]),
+			path_layer,
+			1.0,
+			path_ragged,
+			path_threadbare
+		)
 
 
 ## A band along `points`: full within `core` metres, gone after `soft` more. `strength` (0-1) is
-## the paint at the heart of the line.
-func paint_line(points: Array, core: float, soft: float, layer: int, strength := 1.0) -> void:
+## the paint at the heart of the line; `ragged` and `threadbare` as for the paths.
+func paint_line(
+	points: Array,
+	core: float,
+	soft: float,
+	layer: int,
+	strength := 1.0,
+	ragged := 1.0,
+	threadbare := 0.0
+) -> void:
 	var reach := core + soft
 	for i in points.size() - 1:
 		var a := Vector2(float(points[i][0]), float(points[i][1]))
@@ -184,9 +216,11 @@ func paint_line(points: Array, core: float, soft: float, layer: int, strength :=
 				var at := Vector2(x, z)
 				var away := at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b))
 				# Worn edges, never parallel to the road.
-				away += wear.get_noise_2d(x, z) * minf(core * 0.55, 1.6)
+				var worn := wear.get_noise_2d(x, z)
+				away += worn * minf(core * 0.55, 1.6) * ragged
+				var paint := strength * (1.0 - smoothstep(0.0, 0.5, worn) * threadbare)
 				if away < reach:
-					paint_point(at, layer, strength * (1.0 - smoothstep(core, reach, away)))
+					paint_point(at, layer, paint * (1.0 - smoothstep(core, reach, away)))
 
 
 ## Covers a polygon with one layer, over whatever was painted before.

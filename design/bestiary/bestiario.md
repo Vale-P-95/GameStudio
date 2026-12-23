@@ -1446,6 +1446,8 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 
 ### Nunda
 
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026: il concept è troppo semplice). La scheda resta come riferimento e nessun file si cancella. Ruolo previsto e da ridefinire: boss finale di Scrivenhold (capitolo 13, missione M-13, `design/mechanics/boss-nunda.md`) e origine dell'Autore.
+
 *Pianure · ostile · enorme*
 
 **Misure.** Altezza e ingombro: 4,5 m al garrese. Peso: 9 t.
@@ -1477,6 +1479,8 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 **Storia.** Dopo la festa di fine raccolto nessuno raccoglie più le more. Si dice che il púca ci sputi sopra, e chi le mangia ne paga le conseguenze. Una notte un contadino tornava a casa da solo. Un cavallo nero dagli occhi dorati lo caricò sulla schiena. Lo portò in una corsa folle per campi e colline, e poi sparì.
 
 ### Qilin
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026: il concept è troppo semplice). La scheda resta come riferimento e nessun file si cancella. Ruolo previsto e da ridefinire: premio della scelta in S-PI1 nelle Hollow Plains (HP-9) e immagine dell'epilogo (13-11).
 
 *Pianure · benevola · grande*
 
@@ -1624,6 +1628,8 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 
 ### Simurgh
 
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026: il concept è troppo semplice). La scheda resta come riferimento e nessun file si cancella. Ruolo previsto e da ridefinire: guida della storia principale, con le tre piume (M-04, M-08, finale) e il nido visto dalle Eight Vales (EV-8).
+
 *Cieli · benevola · enorme*
 
 **Misure.** Altezza e ingombro: oltre 20 m di apertura alare. Peso: 4 t.
@@ -1753,6 +1759,8 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 **Storia.** Si dice che il Krasue sia una persona malvagia o truffatrice rinata come spirito. Altri raccontano di una donna che fallì in un rito proibito. Altri ancora parlano di una colpa commessa in una vita passata. La maledizione non si spezza da sola. Finisce solo quando lo spirito riesce a passarla a un’altra donna.
 
 ### Lamassu
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026: il concept è troppo semplice). La scheda resta come riferimento e nessun file si cancella. Ruolo previsto e da ridefinire: porta di Scrivenhold (scena 12-2, missione M-12) e porta chiusa nello scontro col nunda (13-7).
 
 *Città e palazzi · benevola · grande*
 
@@ -1939,6 +1947,8 @@ Non sono tutti uguali. C’è il grosso con i baffi bianchi, che porta le merci 
 ## Terre gelate
 
 ### Akhlut
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026: il concept è troppo semplice). La scheda resta come riferimento e nessun file si cancella. Ruolo previsto e da ridefinire: creatura chiave del Floe (capitolo 11, missione M-11, arena I11 e orme nel livello).
 
 *Ghiacci · ostile · grande*
 

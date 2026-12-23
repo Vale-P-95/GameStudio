@@ -1866,6 +1866,23 @@
   "solid": false,
   "triangles": 360
  },
+ "mallet_0": {
+  "action": "move",
+  "center": [
+   -0.007,
+   0.036,
+   0.012
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.315,
+   0.076,
+   0.134
+  ],
+  "solid": false,
+  "triangles": 76
+ },
  "mortar_0": {
   "action": "move",
   "center": [
@@ -1882,23 +1899,6 @@
   ],
   "solid": false,
   "triangles": 716
- },
- "plate_bones_0bb": {
-  "action": "move",
-  "center": [
-   0.0,
-   0.013,
-   -0.0
-  ],
-  "kind": "plate",
-  "shape": "cylinder",
-  "size": [
-   0.22,
-   0.027,
-   0.22
-  ],
-  "solid": false,
-  "triangles": 1280
  },
  "plate_bones_208": {
   "action": "move",
@@ -2019,6 +2019,23 @@
   "solid": false,
   "triangles": 1263
  },
+ "plate_cheese_620": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.03,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.06,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 1263
+ },
  "plate_cheese_c3f": {
   "action": "move",
   "center": [
@@ -2035,6 +2052,23 @@
   ],
   "solid": false,
   "triangles": 1263
+ },
+ "plate_empty_0bb": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.013,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.025,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 864
  },
  "plate_empty_1f5": {
   "action": "move",
@@ -2054,6 +2088,23 @@
   "triangles": 864
  },
  "plate_empty_620": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.013,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.025,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 864
+ },
+ "plate_empty_c3f": {
   "action": "move",
   "center": [
    0.0,

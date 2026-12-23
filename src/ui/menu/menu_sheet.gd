@@ -3,6 +3,8 @@
 class_name MenuSheet
 extends RefCounted
 
+const REVEAL_TIME := 0.22
+
 
 ## Builds the sheet inside `parent` and returns the column to fill.
 static func build(parent: Node, shade: Color, title: String, width: float) -> VBoxContainer:
@@ -29,11 +31,29 @@ static func build(parent: Node, shade: Color, title: String, width: float) -> VB
 	return column
 
 
+## A sheet coming up: fades in and, unless camera motion is reduced, rises a
+## little. `column` is what build() returned.
+static func reveal(column: Control) -> void:
+	var page := column.get_parent() as Control
+	var root := page.get_parent().get_parent() as Control
+	var tween := root.create_tween().set_parallel()
+	root.modulate.a = 0.0
+	tween.tween_property(root, "modulate:a", 1.0, REVEAL_TIME)
+	if GameSession.accessibility.reduce_camera_motion:
+		return
+	page.offset_transform_enabled = true
+	page.offset_transform_position = Vector2(0.0, UiKit.px(28))
+	var rise := tween.tween_property(page, "offset_transform_position", Vector2.ZERO, REVEAL_TIME)
+	rise.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
 ## A choice of the column, with the menu sound.
 static func button(column: Container, text: String, action: Callable) -> Button:
 	var node := Button.new()
 	node.text = text
-	node.pressed.connect(action)
+	node.add_theme_font_size_override("font_size", roundi(UiKit.px(34)))
+	if action.is_valid():
+		node.pressed.connect(action)
 	UiSounds.click(node)
 	column.add_child(node)
 	return node

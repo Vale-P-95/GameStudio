@@ -333,8 +333,16 @@ def coast_stairs(R):
         y = lerp(-L/2+.3, L/2-.2, i/5); x = 1.20+R.uniform(-.06, .06); z = Z(y); log(mb, R, (x, y, z-.4), (x+R.uniform(-.06, .08), y, z+1.05), .06, .05, wob=.16); P_.append(Vector((x+.02, y, z+.92)))
     for a, b in zip(P_, P_[1:]): cord(mb, sag(a, b, .16) if callable(sag) else [a, b], .026)
     return mb, [((-.95, -L/2, -.3), (.95, L/2, 0), 0., H)]
+def windward(f, wall='#93C4BE', wall2='#6C9FA8', shut='#D8744C'):
+    """La riva sopravvento: gli stessi mestieri, muri d'acqua e imposte corallo."""
+    def go(R):
+        global PINK, PINK2, TEAL
+        old = PINK, PINK2, TEAL; PINK, PINK2, TEAL = wall, wall2, shut
+        try: return f(R)
+        finally: PINK, PINK2, TEAL = old
+    return go
 COAST = {"coast_house_pink": house_pink, "coast_house_pink_long": house_pink_long, "coast_boat_cabin_a": boat_cabin('a'), "coast_boat_cabin_b": boat_cabin('b'), "coast_net_house": net_house, "coast_quay_house": quay_house,
          "coast_quay_300_a": quay('a'), "coast_quay_300_b": quay('b'), "coast_quay_300_corner": quay('corner'), "coast_quay_300_deck": quay('deck'), "coast_quay_300_steps": quay('steps'), "coast_smack": coast_boat(6.4, 2.3, .95, ('#5C4638', '#6E5342', '#7C604B', '#64503F', '#6E5342', '#4F9690', '#6A5040'), True),
-         "coast_rowboat": coast_boat(3.7, 1.35, .58, ('#6E5342', '#86644A', '#745540', '#94735A', '#7A5A44', '#86644A', '#5E4838')), "coast_rowboat_teal": coast_boat(3.4, 1.3, .56, ('#6A5040', '#7A5C48', '#8A6A52', '#7A5C48', '#86644A', '#4F9690', '#5C4638')), "coast_catch": coast_catch, "coast_stairs": in_stone(coast_stairs, ('#B9AEA2', '#A79C94', '#C9BDAE'))}
+         "coast_rowboat": coast_boat(3.7, 1.35, .58, ('#6E5342', '#86644A', '#745540', '#94735A', '#7A5A44', '#86644A', '#5E4838')), "coast_rowboat_teal": coast_boat(3.4, 1.3, .56, ('#6A5040', '#7A5C48', '#8A6A52', '#7A5C48', '#86644A', '#4F9690', '#5C4638')), "coast_catch": coast_catch, "coast_house_teal": windward(house_pink), "coast_house_teal_long": windward(house_pink_long, wall='#6C9FA8'), "coast_boat_cabin_teal": windward(boat_cabin('a')), "coast_quay_house_teal": windward(quay_house), "coast_stairs": in_stone(coast_stairs, ('#B9AEA2', '#A79C94', '#C9BDAE'))}
 COAST = {n_: weathered(f_, 1.2 if "stairs" in n_ else .9 if "quay_300" in n_ else 1., 1.) if "boat" not in n_ or "cabin" in n_ else f_ for n_, f_ in COAST.items()}
 LANDS["coast_fishmonger"] = weathered(fishmonger_shell); LANDS["coast_tide_tower"] = weathered(tide_tower)

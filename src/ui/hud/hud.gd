@@ -10,6 +10,8 @@ class_name Hud
 extends CanvasLayer
 
 const NOTE_TIME := 4.0
+## Screens that need a clear view hide every HUD in this group.
+const GROUP := &"hud"
 
 @export var player: Player
 
@@ -29,6 +31,7 @@ var _action_text: String = ""
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_build()
 	Events.page_line_unlocked.connect(_on_page_line)
 	Events.creature_catalogued.connect(_on_catalogued)
@@ -38,6 +41,7 @@ func _ready() -> void:
 	Events.margin_note_requested.connect(_show_note)
 	GameSession.hints.shown.connect(_on_hint_shown)
 	GameSession.hints.cleared.connect(_on_hint_cleared)
+	GameSession.glyphs.device_changed.connect(_on_device_changed)
 	if GameSession.hints.current != null:
 		_on_hint_shown(GameSession.hints.current)
 	if player == null:
@@ -157,6 +161,11 @@ func _on_passage_granted(passage_id: StringName) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and _hint != null and _hint.visible:
+		_on_hint_shown(GameSession.hints.current)
+
+
+func _on_device_changed(_device: InputGlyphs.Device) -> void:
+	if _hint.visible:
 		_on_hint_shown(GameSession.hints.current)
 
 

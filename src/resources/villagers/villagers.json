@@ -2,7 +2,6 @@
 	"settings": {
 		"blend_time": 0.25,
 		"roughness": 0.85,
-		"specular": 0.3,
 		"lod_distances": [
 			0,
 			10,
