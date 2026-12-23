@@ -185,9 +185,9 @@ def dirt():
                      [(0, "#55402F"), (0.45, "#765F4B"), (0.8, "#8F785F"), (1, "#A99276")])
     crumbs, _ = pebbles(130, 74, 0.55, 0.42)
     colour = colour * (1 + crumbs[..., None] * 0.14)
-    small, small_id = pebbles(52, 80, 0.30, 0.30)
+    small, small_id = pebbles(52, 80, 0.20, 0.28)
     large, large_id = pebbles(17, 90, 0.22, 0.27)
-    stones = ["#B4A58C", "#9A8B76", "#8A7762", "#C3B59A", "#7C6A58"]
+    stones = ["#998870", "#847360", "#725F4C", "#A5937A", "#685543"]
     s_on = smooth(0.05, 0.35, small)
     l_on = smooth(0.05, 0.30, large)
     lit = (1 + gm.noise(9, 9, 91) * 0.12)[..., None]
