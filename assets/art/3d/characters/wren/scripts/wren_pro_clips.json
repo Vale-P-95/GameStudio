@@ -1,0 +1,23 @@
+{
+ "sources": {"m2m": "$PRO_M2M/{blend}.blend", "ual1": "$PRO_UAL1", "ual2": "$PRO_UAL2"},
+ "clips": [
+  {"name": "Pro_Jump_Rise_M2M", "source": "m2m", "blend": "jump-start", "frames": [1, 15], "mode": "air"},
+  {"name": "Pro_Jump_Air_M2M_Loop", "source": "m2m", "blend": "jump-air", "mode": "air", "loop": true},
+  {"name": "Pro_Jump_Land_M2M", "source": "m2m", "blend": "jump-land", "frames": [1, 24]},
+  {"name": "Pro_Jump_Rise_Ninja", "source": "ual2", "action": "NinjaJump_Start", "frames": [1, 15], "mode": "air"},
+  {"name": "Pro_Jump_Air_Ninja_Loop", "source": "ual2", "action": "NinjaJump_Idle_Loop", "mode": "air", "loop": true},
+  {"name": "Pro_Jump_Land_Ninja", "source": "ual2", "action": "NinjaJump_Land", "frames": [1, 22]},
+  {"name": "Pro_Jump_Rise_UAL1", "source": "ual1", "action": "Jump_Start", "mode": "air"},
+  {"name": "Pro_Jump_Air_UAL1_Loop", "source": "ual1", "action": "Jump_Loop", "mode": "air", "loop": true},
+  {"name": "Pro_Jump_Land_UAL1", "source": "ual1", "action": "Jump_Land"},
+  {"name": "Pro_Jump_Running_Air_M2M_Loop", "source": "m2m", "blend": "jump-running", "mode": "air", "loop": true},
+  {"name": "Pro_Jump_Full_M2M", "source": "m2m", "blend": "jump-2", "mode": "air"},
+  {"name": "Pro_Land_Hard_M2M", "source": "m2m", "blend": "land-three-point", "frames": [9, 33]},
+  {"name": "Pro_Roll_UAL1", "source": "ual1", "action": "Roll", "mode": "air"},
+  {"name": "Pro_Roll_Short_UAL1", "source": "ual1", "action": "Roll", "frames": [2, 27], "mode": "air"},
+  {"name": "Pro_Walk_Relaxed_M2M_Loop", "source": "m2m", "blend": "walk-relaxed", "mode": "gait", "loop": true},
+  {"name": "Pro_Walk_UAL1_Loop", "source": "ual1", "action": "Walk_Loop", "mode": "gait", "loop": true},
+  {"name": "Pro_Jog_UAL1_Loop", "source": "ual1", "action": "Jog_Fwd_Loop", "mode": "gait", "loop": true},
+  {"name": "Pro_Sprint_UAL1_Loop", "source": "ual1", "action": "Sprint_Loop", "mode": "gait", "loop": true}
+ ]
+}
