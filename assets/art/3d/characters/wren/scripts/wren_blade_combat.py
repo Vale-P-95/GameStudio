@@ -865,6 +865,8 @@ CROUCH_LEAN = {"jump_start": 16.0, "jump_land": 26.0}
 CROUCH_REACH = {"jump_start": 30.0, "jump_land": 75.0}
 # The captured walk is shy at this size: arm swing and hip bounce are turned up.
 WALK_ARM_SWING, WALK_BOUNCE = 1.45, 1.6
+# How much higher than the actor the free foot comes off the ground, so the knee bends.
+WALK_LIFT = 1.45
 # Degrees the chest opens and closes with each breath while standing, and breaths per clip.
 BREATH, BREATHS = 2.2, 2
 
@@ -955,7 +957,7 @@ def mocap_clip(kind, cyclic=True):
         v = data[prefix + "Foot"][f]
         ahead = mean_foot.z + (v.z - mean_foot.z) * stride - mean_mid.z
         x = math.copysign(max(abs(v.x * leg), 0.065), v.x)
-        return vec(x, ANKLE + v.y * leg, ahead * leg)
+        return vec(x, ANKLE + v.y * leg * (WALK_LIFT if kind == "walk" else 1.0), ahead * leg)
 
     # Hips low enough for the longer stride to reach the planted foot.
     drops = [] if cyclic else [0.0] * frames
@@ -1073,6 +1075,34 @@ def mocap_clip(kind, cyclic=True):
         yield
 
 
+# How far the body reaches from each joint, so a tumble can be kept on the floor: the
+# outfit's thickness at head, trunk, arms, legs and soles.
+FLESH = {
+    "DEF-head": 0.13, "DEF-spine.001": 0.13, "DEF-spine.003": 0.14, "DEF-hips": 0.14,
+    "DEF-upper_arm.L": 0.11, "DEF-upper_arm.R": 0.11, "DEF-forearm.L": 0.07,
+    "DEF-forearm.R": 0.07, "DEF-hand.L": 0.06, "DEF-hand.R": 0.06, "DEF-shin.L": 0.14,
+    "DEF-shin.R": 0.14, "DEF-foot.L": 0.09, "DEF-foot.R": 0.09, "DEF-toe.L": 0.03,
+    "DEF-toe.R": 0.03, "DEF-f_middle.03.L": 0.07, "DEF-f_middle.03.R": 0.07,
+    "DEF-f_index.03.L": 0.07, "DEF-f_index.03.R": 0.07,
+}
+GROUNDED = ("Move_Roll",)
+
+
+def on_floor(kind):
+    """The captured clip with the hips lifted, frame by frame, until nothing is below ground."""
+    needs = [
+        max(max(r - PB[n].head.z for n, r in FLESH.items() if n in ORDER), 0.0)
+        for _ in mocap_clip(kind, cyclic=False)
+    ]
+    last = len(needs) - 1
+    wide = [max(needs[max(f - 2, 0) : f + 3]) for f in range(last + 1)]
+    lifts = [sum(wide[min(max(f + k, 0), last)] for k in (-2, -1, 0, 1, 2)) / 5 for f in range(last + 1)]
+    for f, _ in enumerate(mocap_clip(kind, cyclic=False)):
+        hips = PB["DEF-hips"]
+        place("DEF-hips", hips.matrix.to_3x3(), hips.head + Vector((0.0, 0.0, lifts[f])))
+        yield
+
+
 record("Blade_Guard_Loop", traced_guard())
 for number in (1, 2, 3):
     record("Blade_Cut%d" % number, traced_cut(traced(number)))
@@ -1084,7 +1114,7 @@ for name, kind in GAITS.items():
     record(name, mocap_clip(kind), loop=True)
 record("Stand_Armed_Loop", mocap_clip("stand"), loop=True)
 for name, kind in SHOTS.items():
-    record(name, mocap_clip(kind, cyclic=False))
+    record(name, on_floor(kind) if name in GROUNDED else mocap_clip(kind, cyclic=False))
 # --- Body clips, cleaned -----------------------------------------------------
 # Same poses, with elbows and knees on their hinge, wrists within reach and hands that
 # are not fists unless they hold something.
@@ -1140,7 +1170,7 @@ def cleaned(name, action):
                 # Eased from frame to frame, so the plane never jumps across.
                 hint = hint.normalized()
                 if lower in planes:
-                    hint = (planes[lower] + hint).normalized()
+                    hint = (planes[lower] * 2.5 + hint).normalized()
                 planes[lower] = hint.copy()
                 rest_bend = vec(0.0, 0.0, sign)
                 for _ in range(2):
