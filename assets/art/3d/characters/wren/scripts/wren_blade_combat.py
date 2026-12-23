@@ -617,7 +617,7 @@ def bake(name, keys):
     record(name, posed())
 
 
-def record(name, posed):
+def record(name, posed, loop=False):
     """Write an action from a generator that poses the rig once per frame."""
     data = {n: [] for n in ORDER}
     previous = {}
@@ -629,6 +629,18 @@ def record(name, posed):
                 q.negate()
             previous[n] = q
             data[n].append((f, q, pb.matrix_basis.to_translation()))
+    if loop:
+        # A captured cycle does not end quite where it began: spread the gap.
+        for n, keys in data.items():
+            gap = keys[0][1] @ keys[-1][1].inverted()
+            if gap.w < 0:
+                gap.negate()
+            drift = keys[0][2] - keys[-1][2]
+            last = len(keys) - 1
+            data[n] = [
+                (f, Quaternion().slerp(gap, f / last) @ q, at + drift * (f / last))
+                for f, q, at in keys
+            ]
     action = bpy.data.actions.new(name)
     slot = action.slots.new(id_type="OBJECT", name="Rig")
     bag = anim_utils.action_ensure_channelbag_for_slot(action, slot)
@@ -784,6 +796,124 @@ def road_run():
         yield
 
 
+# --- Walk, jog, sprint -------------------------------------------------------
+# Retargeted from motion capture (wren_mocap_gaits.json, see wren_mocap_extract.py).
+# All three cycles are the same length, so their phases stay together in the blend.
+GAITS = {"Gait_Walk": "walk", "Gait_Jog": "jog", "Gait_Sprint": "sprint"}
+MOCAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_mocap_gaits.json")
+# Stride lengthening: Wren's short legs cannot cover the game's speeds otherwise.
+MOCAP_STRIDE = {"walk": 1.0, "jog": 1.4, "sprint": 1.5}
+# The sprinting actor leans more than Wren should, in degrees.
+MOCAP_UPRIGHT = {"walk": 0.0, "jog": 0.0, "sprint": 14.0}
+ANKLE = 0.09
+
+
+def mocap_gait(kind):
+    with open(MOCAP, encoding="utf-8") as file:
+        raw = json.load(file)[kind]
+    data = {k: [Vector(v) for v in raw[k]] for k in raw if k != "seconds" and not k.endswith("_turn")}
+    turns = {
+        k: [Matrix(m).to_quaternion() for m in raw[k + "_turn"]] for k in ("Hips", "Spine1", "Head")
+    }
+    frames = len(data["Hips"])
+    upright = pitch_matrix(-MOCAP_UPRIGHT[kind])
+    to_blender = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
+    thigh = B["DEF-thigh.L"]
+    leg = (thigh.tail_local - thigh.head_local).length + (
+        B["DEF-foot.L"].head_local - B["DEF-shin.L"].head_local
+    ).length
+    stride = MOCAP_STRIDE[kind]
+    hip_joints = (thigh.head_local + B["DEF-thigh.R"].head_local) * 0.5
+    above = HIPS_REST - hip_joints
+    mids = [(data["LeftUpLeg"][f] + data["RightUpLeg"][f]) * 0.5 for f in range(frames)]
+    mean_mid = sum(mids, Vector()) / frames
+    mean_foot = sum(data["LeftFoot"] + data["RightFoot"], Vector()) / (2 * frames)
+
+    def turn_of(quaternion):
+        return upright @ to_blender @ quaternion.to_matrix() @ to_blender.transposed()
+
+    def ankle(prefix, f):
+        v = data[prefix + "Foot"][f]
+        ahead = mean_foot.z + (v.z - mean_foot.z) * stride - mean_mid.z
+        x = math.copysign(max(abs(v.x * leg), 0.065), v.x)
+        return vec(x, ANKLE + v.y * leg, ahead * leg)
+
+    # Hips low enough for the longer stride to reach the planted foot.
+    drops = []
+    for f in range(frames):
+        drop = 0.0
+        for prefix, side in (("Left", "L"), ("Right", "R")):
+            if data[prefix + "Foot"][f].y > 0.12:
+                continue
+            target = ankle(prefix, f)
+            joint = vec(B["DEF-thigh." + side].head_local.x, ANKLE + mids[f].y * leg,
+                        (mids[f].z - mean_mid.z) * leg)
+            flat = Vector((target.x - joint.x, target.y - joint.y)).length
+            height = math.sqrt(max((leg * 0.985) ** 2 - flat**2, 0.04))
+            drop = max(drop, (joint.z - target.z) - height)
+        drops.append(drop)
+    cycle = frames - 1
+    for _ in range(2):
+        drops = [max(drops[f], 0.5 * (drops[(f - 3) % cycle] + drops[(f + 3) % cycle])) for f in range(frames)]
+    for _ in range(3):
+        drops = [(drops[(f - 1) % cycle] + 2 * drops[f] + drops[(f + 1) % cycle]) / 4 for f in range(frames)]
+
+    def pitch_of(prefix, f):
+        d = data[prefix + "ToeBase"][f] - data[prefix + "Foot"][f]
+        return math.degrees(math.atan2(-d.y, math.hypot(d.x, d.z)))
+
+    flat_pitch = {}
+    for prefix in ("Left", "Right"):
+        planted = sorted(pitch_of(prefix, f) for f in range(frames) if data[prefix + "Foot"][f].y < 0.08)
+        flat_pitch[prefix] = planted[len(planted) // 2]
+
+    for f in range(frames):
+        for pb in PB:
+            pb.matrix_basis = Matrix.Identity(4)
+        update()
+        hips_turn = turns["Hips"][f]
+        chest_turn = turns["Spine1"][f]
+        head_turn = turns["Head"][f]
+        mid = mids[f]
+        centre = vec(mid.x * leg, ANKLE + mid.y * leg - drops[f], (mid.z - mean_mid.z) * leg)
+        place("DEF-hips", turn_of(hips_turn) @ B["DEF-hips"].matrix_local.to_3x3(),
+              centre + turn_of(hips_turn) @ above)
+        for i, name in enumerate(("DEF-spine.001", "DEF-spine.002", "DEF-spine.003")):
+            q = hips_turn.slerp(chest_turn, (i + 1) / 3.0)
+            place(name, turn_of(q) @ B[name].matrix_local.to_3x3())
+        for name, q in (("DEF-neck", chest_turn.slerp(head_turn, 0.5)), ("DEF-head", head_turn)):
+            place(name, turn_of(q) @ B[name].matrix_local.to_3x3())
+        for prefix, side, sign in (("Left", "L", 1.0), ("Right", "R", -1.0)):
+            foot = "DEF-foot." + side
+            knee = data[prefix + "Leg"][f] - (data[prefix + "UpLeg"][f] + data[prefix + "Foot"][f]) * 0.5
+            solve_limb("DEF-thigh." + side, "DEF-shin." + side, foot, ankle(prefix, f),
+                       vec(knee.x, knee.y, knee.z + 0.02), vec(0.0, 0.0, 1.0))
+            d = data[prefix + "ToeBase"][f] - data[prefix + "Foot"][f]
+            yaw = max(min(math.degrees(math.atan2(d.x, d.z)), 14.0), -14.0)
+            toes = pitch_matrix(pitch_of(prefix, f) - flat_pitch[prefix])
+            place(foot, yaw_matrix(yaw) @ toes @ B[foot].matrix_local.to_3x3())
+
+            names = ["DEF-upper_arm." + side, "DEF-forearm." + side, "DEF-hand." + side]
+            upper = (B[names[0]].tail_local - B[names[0]].head_local).length
+            fore = (B[names[2]].head_local - B[names[1]].head_local).length
+            arm = (data[prefix + "ForeArm"][f] - data[prefix + "Arm"][f]).normalized()
+            low = (data[prefix + "Hand"][f] - data[prefix + "ForeArm"][f]).normalized()
+            # A touch wider than the actor, to clear Wren's coat and belt.
+            arm.x += sign * 0.16
+            low.x += sign * 0.05
+            shoulder = PB[names[0]].head.copy()
+            elbow_at = shoulder + vec(*arm.normalized()) * upper
+            wrist = elbow_at + vec(*low.normalized()) * fore
+            hint = elbow_at - (shoulder + wrist) * 0.5
+            for _ in range(3):
+                solve_limb(names[0], names[1], names[2], wrist, hint, vec(0.0, 0.0, -1.0))
+            rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
+            place(names[2], PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
+            fist(side, 0.45 if kind == "walk" else 0.95)
+        update()
+        yield
+
+
 record("Blade_Guard_Loop", traced_guard())
 for number in (1, 2, 3):
     record("Blade_Cut%d" % number, traced_cut(traced(number)))
@@ -791,6 +921,8 @@ for name, amount in BOW_DRAWS.items():
     record(name, bow_hold(amount))
 record("Bow_Release", bow_release())
 record("Road_Run", road_run())
+for name, kind in GAITS.items():
+    record(name, mocap_gait(kind), loop=True)
 for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for pb in PB:

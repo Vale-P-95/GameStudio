@@ -517,6 +517,10 @@ Tutti con "Dry close recording, instant attack, no music, no voice."
 | File | Tool | Prompt | Data | Licenza/termini | Modifiche manuali |
 |---|---|---|---|---|---|
 | `assets/art/concept/environments/` e `creatures/{qalupalik,bakunawa,scilla}/` (21 tavole approvate; le 5 scartate restano nei file di progetto) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |
+| 4 creature del secondo giro: Bulgasari, Mahaha e Anzû approvati (`assets/art/concept/creatures/`), tavola dell'Adaro non scelta | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 4 creature del terzo giro: Tupilaq e Níðhöggr approvati (`assets/art/concept/creatures/`), Vukub-Cakix e Boitatá scartati | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 6 tavole del mondo (Eight Vales, Cedar Deep, tre luoghi), approvate (`assets/art/concept/environments/`) | Higgsfield `muse_image_2_0`, 1,5 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 8 tavole dei mezzi di trasporto: approvate 41 e 43-48 (`assets/art/concept/transport/`), 42 scartata | Higgsfield `muse_image_2_0`, 2 crediti | `assets/ai-generated/prompts/concept-trasporti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
 | 4 creature del secondo giro, in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
 
 ### Porto dei Narrows, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)

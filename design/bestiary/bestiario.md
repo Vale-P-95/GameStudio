@@ -404,6 +404,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ### Adaro
 
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026). La scheda resta come riferimento e nessun file si cancella. Ruolo da ridefinire: arena del Broken Reef nei Narrows (N08, M-10, `c10_adaro_after`).
+
 *Mari · ostile · umana*
 
 **Misure.** Altezza e ingombro: 1,80 m con il rostro. Peso: 85 kg.
@@ -605,6 +607,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 ![Basajaun, primo piano del volto](../../assets/art/concept/creatures/basajaun/basajaun_primo_piano_volto_34_stile_c.jpg)
 
 ### Boitatá
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026). La scheda resta come riferimento e nessun file si cancella.
 
 *Foreste · ambigua · grande*
 
@@ -915,6 +919,8 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 ![Volpe a nove code, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/volpe_nove_code/volpe_nove_code_stile_c_34.jpg)
 
 ### Vukub-Cakix
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026). La scheda resta come riferimento e nessun file si cancella.
 
 *Foreste · ambigua · grande*
 
