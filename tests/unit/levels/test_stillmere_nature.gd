@@ -167,3 +167,35 @@ func test_the_boulders_are_sculpted_mossy_and_solid() -> void:
 			assert_bool(rule.get("solid", false)).is_true()
 			assert_str(String(rule["clusters"]["shared"])).is_equal("mossy")
 	assert_int(groups).is_equal(3)
+
+
+func test_the_far_trees_of_a_wood_are_joined_in_blocks() -> void:
+	var rule := {
+		"id": "wood",
+		"count": 60,
+		"colors": ["#FFFFFF", "#D0E0C0"],
+		"cell": 20,
+		"bush": {"model": "tree_alder_a", "atlas": "alder", "lod_ends": [30, 80, 400]},
+	}
+	var dressing: LandDressing = auto_free(LandDressing.new())
+	var flat := func(_x: float, _z: float) -> float: return 1.0
+	dressing.build({"seed": 3, "rules": [rule]}, _layout(), 200.0, flat)
+	var near := 0
+	var far := 0
+	var cells := 0
+	for part: MultiMeshInstance3D in dressing.get_children():
+		if part.visibility_range_begin > 0.0:
+			far += part.multimesh.instance_count
+			assert_float(part.visibility_range_begin).is_greater(80.0)
+			assert_float(part.visibility_range_end).is_equal(400.0)
+			continue
+		cells += 1
+		near += part.multimesh.instance_count
+		var block := part.get_node(part.visibility_parent) as MultiMeshInstance3D
+		# No tree changes its look when the block takes over: all of them are past the last level.
+		for spot: Transform3D in part.get_meta("spots"):
+			var gap := part.position + spot.origin - block.position
+			var reach := Vector2(gap.x, gap.z).length()
+			assert_float(block.visibility_range_begin - reach).is_greater_equal(79.9)
+	assert_int(far).is_equal(near)
+	assert_int((dressing.get_child_count() - cells) * 2).is_less(cells)

@@ -64,7 +64,8 @@ Regole controllate sul diagramma: si apre con riposo e dialogo (insegnamento); n
 | Zona | Centro | Funzione |
 | --- | --- | --- |
 | Approach / Refuge | (-100, 470) / (-150, 440) | Ingresso, A1 e 5.10, riposo R1 |
-| Timber Yard | (-40, 380), raggio 40 | Hub: Lord Fell, conti, riposo R4, lettura ad alta voce (5.7) |
+| Timber Yard, villaggio dei boscaioli | (-22, 394), raggio 50 | Hub: Lord Fell, conti, riposo R4, lettura ad alta voce (5.7). Quattro quote: cortile, terrazza a +5 m, anelli e ponti di corda sui cedri |
+| Gola del Cedar Run | da (-32, -32) a (30, 92) | Percorso critico su tre quote: fondo con torrente e ritorno, cigli a +15 m con ponte di tronco, ponte di corda in alto |
 | Lower Forest (leshy) | (-190, 250), anello r 120 | Labirinto, storm road |
 | Squonk Glen | (-290, 210) | Radura delle lacrime |
 | Old Cutters' Camp | (-60, 120) | Annotate, R2, scivolo dei tronchi |
@@ -107,6 +108,7 @@ Viaggio rapido solo tra riposi già letti.
 
 ### 3.1 Refuge e Timber Yard
 - **C02a Refuge**: `a1_refuge`, `c5_rest`. **C02b** appunti sul muro, facoltativo.
+- **Com'è fatto (concept `02-cedar-boscaioli.jpg`)**: cortile di terra battuta con segatura, fuoco, cavalletto da sega e gru; casa dei boscaioli a sinistra, terrazza di roccia con casa della campana e casa con la loggia a destra, casa sull'albero e ponti di corda sopra la strada. La vecchia sala comune non c'è più.
 - **C03a Timber Yard**: hub con Lord Fell (`c5_lord_fell`); **C03b** tavolo del signore, dove si legge ad alta voce (`c5_yard_reading`, PATTO 5.7); **C03d** file di cedri abbattuti (scala di ciò che è in gioco); **C03e** conti dei morti; **C03c** fuoco R4.
 
 ### 3.2 Lower Forest: il labirinto del leshy (5.2)
@@ -117,6 +119,8 @@ Anello di 735 m con **sei indizi** (C04d-C04i) a distanza regolare (circa 120 m,
 
 ### 3.4 Watchman's Path e Watch Ridge (5.5)
 Salita con due ponti di corda (C07a, C07d) e una superficie segnata da arrampicare (C07b): è il solo punto dove il mondo marca l'arrampicata. **C07c** giovane boscaiolo (`c5_sasabonsam_warning`), **C07e** arena (`c5_sasabonsam_after`), **C07f** ramo basso.
+
+La gola (concept `01-cedar-ponti.jpg`) sta fra il campo e la cresta. Dal ciglio ovest si vede subito tutto: ponte di tronco, scala di radici, scivolo e torrente. Chi scende trova il sentiero di ritorno (via PATTO), chi sale a chiocciola sui cedri trova il ponte di corda.
 
 ### 3.5 Hunter's Hollow, avvicinamento e Great Cedars (5.6-5.9)
 **C08a** R3. **C08b** vista dei sette fuochi, **C08c** linea d'ascia (la prova si fa qui). **C09a** Ḫumbaba (`c5_humbaba`), **C09b** sorgente maggiore sotto le radici (5.6, 5.8), **C09c** pietra dei sette splendori. **C10f Undici cumuli** (risposta alla domanda di 5.1: tutti i morti sono ai grandi cedri, non al margine) e **C10e** cedro caduto, sul ritorno.
@@ -186,6 +190,8 @@ Il fiume Cedar Run non è un lago: ruscello (4-9 m di larghezza) con ribbon e ra
 - Luce: un solo sole direzionale con tre cascate, nebbia di altezza, niente SDFGI né SSR (come in Stillmere). Il buio del bosco sacro viene dal grading e dalla nebbia, non da luci aggiuntive.
 - Budget: 16,6 ms, 1,5 M di triangoli visibili, 1000 draw call, 4,5 GB di VRAM (proposta).
 
+**Pareti scolpite.** Nella gola e sulla terrazza la roccia non è fatta di pezzi appoggiati: `gen_gorge_rock.py` legge la heightmap e scolpisce una parete unica, con lastre verticali che sporgono fino a 2 m, fessure, mensole e orlo di muschio. Lo stesso script fa i massi del torrente. Sentieri, scala e scivolo restano liberi perché lo script ne conosce il tracciato. Il materiale è `gorge_rock.gdshader`, con le texture `gorge_rock` e `cedar_moss`. Ordine di lancio: `gen_layout.py --install`, poi `gen_gorge_rock.py`.
+
 ### 5.5 Moduli (priorità P0 per il blockout)
 P0: cedro gigante (tronco cilindrico 3,5 e 7 m di raggio), tronco caduto, ceppo, ponte di corda, piattaforma a 12 m, scivolo dei tronchi, capanna. P1: casa del cantiere, segheria, fuochi. P2: rifiniture.
 
@@ -226,19 +232,21 @@ Stessa pipeline di Stillmere (`src/levels/stillmere/`: `StillmereLayout`, `Still
 ### Controllo di coerenza (`quest-narrative-coherence`)
 Luoghi nuovi non in `docs/world-lore.md`: Timber Yard, Lower Forest, Squonk Glen, Old Cutters' Camp, Watch Ridge, Hunter's Hollow, Great Cedars, Cedar Run. NPC liberi: Lord Fell, la moglie del boscaiolo, il giovane boscaiolo, i vecchi boscaioli, un cacciatore; nessun doppio impegno. Non ho toccato `world-lore.md`.
 
-## 8. Stato del blockout (21 dicembre)
+## 8. Stato (aggiornato il 22 dicembre)
 
 Il blockout giocabile esiste: `src/levels/cedar_deep/cedar_deep_world.tscn` (classe `CedarDeepWorld`, che estende `StillmereWorld`).
-Dati in `src/levels/cedar_deep/data/` (JSON, R16, luci provvisorie). Controllo: `godot --headless --script res://tools/godot/verify_cedar_deep.gd`.
+Dati in `src/levels/cedar_deep/data/` (JSON, R16, luci provvisorie). Controllo: `godot --headless --fixed-fps 60 --path . res://tools/godot/verify_cedar_deep.tscn` (quote, pendenze, scene, riposi e camminata vera nella gola e nel villaggio, nei due sensi).
 Screenshot (renderer Compatibility) in `production/qa/evidence/cedar-deep/`.
 
 | Pezzo | Stato |
 |---|---|
 | Terreno 1024 m, 48 POI, 17 sentieri, trigger di scena, punti di riposo | fatto |
-| Anello del leshy (6 indizi, ceppo dell'offerta, uscita), Timber Yard, fiume | fatto, primitive |
+| Anello del leshy (6 indizi, ceppo dell'offerta, uscita) | fatto, primitive |
 | Watch Ridge: 5 cedri, piattaforme a 12 m, 4 ponti di corda, ganci, coperture | fatto, primitive |
 | Great Cedars: grande cedro, 7 fuochi con luce, linea d'ascia | fatto, primitive |
 | Segnaposto sasabonsam e Humbaba | fatto (dimensioni provvisorie) |
 | Luci | 6 preset provvisori, in attesa dell'art director |
 | Il riposo (tasto `interact` su un POI di riposo) avanza al preset seguente | fatto, vale anche per Stillmere |
-| Texture reali, prop, profilo GTX 1660 | da fare |
+| Gola e villaggio dei boscaioli dai concept 01 e 02 (22 dicembre) | fatto: moduli, pareti scolpite, verde, luci; confronto in `production/qa/evidence/environments/` |
+| Fumo dai comignoli, lampade che seguono l'orologio, pozze nei solchi (`village_lights.gd`, `chimney_smoke.gd`, `puddle.gdshader`; dati nelle chiavi `lamps`, `smokes`, `puddles` del layout) | fatto |
+| Profilo GTX 1660 | da rifare con le ombre leggere della PR 435: prima misura 20,7-22,6 ms (limite 16,7); viste più piene: villaggio 5.491 chiamate di disegno e 7,8 M di primitive, gola 5.781 e 10,7 M, oltre il budget del §5.4 |

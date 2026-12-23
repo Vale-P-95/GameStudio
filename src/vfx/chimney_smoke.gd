@@ -1,0 +1,65 @@
+## Slow blue-grey smoke of a chimney or of a camp fire: soft puffs that climb, widen and lean
+## with the wind. It has no light and no collision, and it is not drawn far away.
+class_name ChimneySmoke
+extends GPUParticles3D
+
+const SMOKE_SHADER := preload("res://assets/art/shaders/hearth_smoke.gdshader")
+const FLOW_NOISE := preload(
+	"res://assets/art/3d/environments/hollow_plains/interiors/interior_wear_noise.png"
+)
+const PUFFS := 16
+const LIFE := 7.0
+const RANGE := 140.0
+## Colour near the mouth of the chimney, colour of the high puffs and their opacity.
+const LIT := Color("#C9BBAA")
+const COOL := Color("#9FA9B8")
+const DENSITY := 0.34
+## The puffs are born this far down the flue (m): they are already thick when they come out.
+const FLUE := 1.2
+
+## Width of a puff at the mouth of the chimney (m).
+@export var size := 0.55
+
+
+func _ready() -> void:
+	name = "ChimneySmoke"
+	amount = PUFFS
+	lifetime = LIFE
+	preprocess = LIFE
+	randomness = 0.35
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	visibility_range_end = RANGE
+	visibility_aabb = AABB(Vector3(-3.0, -1.0, -3.0), Vector3(8.0, 10.0, 6.0))
+	process_material = _motion()
+	var card := QuadMesh.new()
+	card.size = Vector2.ONE * size
+	var look := ShaderMaterial.new()
+	look.shader = SMOKE_SHADER
+	look.set_shader_parameter("flow_noise", FLOW_NOISE)
+	look.set_shader_parameter("lit_color", LIT)
+	look.set_shader_parameter("cool_color", COOL)
+	look.set_shader_parameter("density", DENSITY)
+	card.material = look
+	draw_pass_1 = card
+
+
+func _motion() -> ParticleProcessMaterial:
+	var motion := ParticleProcessMaterial.new()
+	motion.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	motion.emission_sphere_radius = size * 0.2
+	motion.emission_shape_offset = Vector3.DOWN * FLUE
+	motion.direction = Vector3.UP
+	motion.spread = 7.0
+	motion.initial_velocity_min = 0.6
+	motion.initial_velocity_max = 0.85
+	motion.gravity = Vector3(0.09, 0.01, 0.03)
+	motion.scale_min = 0.8
+	motion.scale_max = 1.2
+	var growth := Curve.new()
+	growth.max_value = 4.0
+	growth.add_point(Vector2(0.0, 0.7))
+	growth.add_point(Vector2(1.0, 4.0))
+	var texture := CurveTexture.new()
+	texture.curve = growth
+	motion.scale_curve = texture
+	return motion

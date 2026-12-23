@@ -169,11 +169,14 @@ Attorno alle botole resta libero almeno 1,8 m. Prove: 41 porte su 41 raggiunte a
 | Cortile dei mestieri | più aperto | 24 × 15 m, chiuso dall'arco a ovest |
 | Merci e attrezzi contro le facciate | pochi | circa 430, scelti per mestiere (`GOODS` in `gen_places.py`): botti dal bottaio, vasi dal vasaio, ceste e attrezzi dai contadini. Restano libere porte e passaggi |
 
-**Interni collegati** (stanze della PR 340): forno, tintoria, vasaio, erborista e locanda (sala, cantina, piano di sopra, camere, soffitta).
+**Interni collegati**: forno, tintoria, vasaio, erborista, locanda (sala, cantina, piano di sopra, camere, soffitta), bottaio, torre campanaria
+(base e cella del campanaro), stanza sopra il portale, sotterraneo e archivio del mastio, cantina del granaio, e gli ingressi dalle botole di locanda e vasaio.
+Portoni e botole a due ante hanno l'ingresso nel campo `ways` del catalogo, perché nessuna delle due ante sta al centro.
+Mancano granaio, fucina e carradore (le stanze hanno un lato aperto o un arrivo stretto: le corregge chi cura gli interni), sala degli anziani, casa-torre e case 9-16.
 Davanti alla porta compare il tasto per entrare; si torna fuori davanti alla stessa porta. Una stanza alla volta è in memoria, 400 m sotto il terreno.
 In una stanza la telecamera si avvicina (2,4 m) e resta sotto il soffitto; chi arriva da una scala compare ai suoi piedi, girato verso il lato con più spazio per la telecamera.
-Immagini: `production/qa/evidence/environments/hollow-plains-porte-interni-2026-12-22.jpg` e `hollow-plains-piazza-stretta-2026-12-22.jpg` (confronto con i concept).
-Ancora da collegare: cantine con uscita propria, casa-torre, Sala dei Capifamiglia, granaio, bottaio, torre campanaria, mastio (stanze in preparazione).
+Immagini: `production/qa/evidence/environments/hollow-plains-porte-interni-2026-12-22.jpg`, `hollow-plains-porte-interni-2-2026-12-22.jpg` e `hollow-plains-piazza-stretta-2026-12-22.jpg` (confronto con i concept).
+Le scatole rosse e le colonne colorate al posto delle creature compaiono solo nella vista di lavoro (`show_poi_labels`), qui e in Cedar Deep.
 
 **Borgo a ripiani** (prima parte della fase 3 di `design/levels/piano-verticalita.md`, al posto dei gradoni ad anello).
 | Cosa | Dove si modifica |
@@ -204,12 +207,14 @@ In piazza, attorno al pozzo: banco, carretto, vasi, ceste e panni stesi. Nel cor
 | Cortile: fucina rivolta all'ingresso, tettoia del carradore in fondo col mulino dietro, torre e vasaio sul gradone di 1 m, muri di cinta intonacati, vasca di pietra | `lived_village()`, `TERRACES`, `WEST_LANE` |
 | Fuoco della fucina e luci calde (portico, mercato, casa-ponte) | `FIRES` e `LAMPS` in `gen_places.py`, chiavi `fires` e `lamps` del layout |
 | Solchi dei carri sul selciato | `ruts()` in `gen_places.py`, aggiunti alle chiazze `worn` |
+| Fumo dai comignoli, lampade che si accendono la sera | `smokes` e `lamps` in `gen_places.py`, costruiti da `src/levels/dressing/village_lights.gd` |
+| Verde fitto ai piedi di mura e case | regole `*_foot` in `src/levels/hollow_plains/data/hollow_plains_dressing.json`; prova: `hollow-plains-verde-comignoli-2026-12-22.jpg` |
 | Scala curva e arnie del borgo | `STAIRS` e `beehive_skep` in `gen_borgo.py` |
 
 Confronto dei tre luoghi con i concept: `production/qa/evidence/environments/hollow-plains-tre-luoghi-concept-2026-12-22.jpg`.
 Borgo, primo confronto: `production/qa/evidence/environments/hollow-plains-borgo-concept-2026-12-22.jpg`
 (prima versione: `hollow-plains-borgo-ripiani-2026-12-22.jpg`).
-Differenze rimaste: alberi e vegetazione ai piedi dei muri (attendono gli alberi nuovi), lastricato ancora scuro in ombra, dislivelli nel resto del livello.
+Differenze rimaste: lastricato ancora scuro in ombra, dislivelli nel resto del livello.
 Costo misurato in software: 385-1.590 chiamate di disegno, 1,1-2,1 milioni di primitive per vista. Manca la misura sulla GTX 1660 Super.
 
 ## 7. Domande per Valerio, con proposta

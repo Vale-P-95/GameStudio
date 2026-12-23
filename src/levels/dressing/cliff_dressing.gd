@@ -19,6 +19,8 @@ const FACE_DEPTH := 3.0
 const SIZES: Array[float] = [0.8, 1.05, 1.4]
 ## A face comes this far out of the hill, so that it hides the ground behind it (m).
 const COME_OUT := 0.7
+## A face kept under the rim may still show this much over it (m).
+const RIM_OVER := 0.25
 ## Side of the groups drawn together (m).
 const CELL := 64.0
 
@@ -36,7 +38,11 @@ var _placed: Dictionary[String, int] = {}
 
 ## `spec`: seed, faces and scree (names of models), min_slope (rise over run), spacing (m),
 ## scree_spacing (m), clear (m kept free around paths and objects), visible_to (m), colours
-## (light, mid, dark, top). `height_at` is a Callable(x, z) -> float.
+## (light, mid, dark, top), sizes (few: each has its own collision), clear_objects (m, when it is
+## not the same as for the paths), depth (share of the thickness of the faces), folds (0-1, see
+## the shader), skip (areas [x0, x1, z0, z1] with walls of their own), under_rim (true: no
+## face rises over the ground behind the wall).
+## `height_at` is a Callable(x, z) -> float.
 func build(
 	spec: Dictionary,
 	patches: Dictionary,
@@ -51,6 +57,7 @@ func build(
 	_material.shader = SHADER
 	for key: String in spec.get("colours", {}):
 		_material.set_shader_parameter("%s_color" % key, Color(spec["colours"][key]))
+	_material.set_shader_parameter("folds", float(spec.get("folds", 0.0)))
 	GroundPatches.apply(_material, patches)
 	_keep_clear(layout)
 	var groups: Dictionary[String, Array] = {}
@@ -94,17 +101,30 @@ func _find_places(groups: Dictionary[String, Array]) -> void:
 	_shuffle(walls, rng)
 	_shuffle(feet, rng)
 	var faces: Array = _spec["faces"]
+	var sizes: Array = _spec.get("sizes", SIZES)
 	for at in walls:
-		var size := SIZES[rng.randi() % SIZES.size()]
+		var size := float(sizes[rng.randi() % sizes.size()])
 		if _is_clear(at) and _take(at, float(_spec["spacing"]) * size):
 			var sink := maxf(0.4, FACE_HEIGHT - FACE_DEPTH * at.y) * size
+			if _spec.get("under_rim", false):
+				sink = maxf(sink, _over_rim(at, size))
 			_put(groups, String(faces[rng.randi() % faces.size()]), at, size, sink, rng)
 	_taken.clear()
 	var scree: Array = _spec["scree"]
 	for at in feet:
-		var size := SIZES[rng.randi() % SIZES.size()]
+		var size := float(sizes[rng.randi() % sizes.size()])
 		if _is_clear(at) and _take(at, float(_spec["scree_spacing"]) * size):
 			_put(groups, String(scree[rng.randi() % scree.size()]), at, size, 0.05, rng)
+
+
+## How deep a face must sink to end level with the highest ground just behind it (m).
+func _over_rim(at: Vector3, size: float) -> float:
+	var up := _rise(at.x, at.z).normalized()
+	var here: float = _height_source.call(at.x, at.z)
+	var rim := here
+	for step: float in [1.5, 3.0, 4.5, 6.0]:
+		rim = maxf(rim, float(_height_source.call(at.x + up.x * step, at.z + up.y * step)))
+	return FACE_HEIGHT * size - (rim - here) - RIM_OVER
 
 
 ## Uphill direction with the slope (rise over run) as its length.
@@ -129,8 +149,9 @@ func _put(
 	var rise := _rise(at.x, at.z)
 	var turn := atan2(-rise.x, -rise.y) + rng.randf_range(-0.16, 0.16)
 	var height: float = _height_source.call(at.x, at.z)
-	var basis := Basis(Vector3.UP, turn).scaled(Vector3.ONE * size)
-	var out := -rise.normalized() * (COME_OUT if at.y > float(_spec["min_slope"]) else 0.0)
+	var thick := float(_spec.get("depth", 1.0))
+	var basis := Basis(Vector3.UP, turn).scaled_local(Vector3(size, size, size * thick))
+	var out := -rise.normalized() * (COME_OUT * thick if at.y > float(_spec["min_slope"]) else 0.0)
 	var spot := Transform3D(basis, Vector3(at.x + out.x, height - sink, at.z + out.y))
 	var key := "%s_%d_%d" % [model, floori(at.x / CELL), floori(at.z / CELL)]
 	if not groups.has(key):
@@ -163,28 +184,45 @@ func _add_group(key: String, pieces: Array) -> void:
 		body.add_child(part)
 	var instance := MultiMeshInstance3D.new()
 	instance.name = key
+	instance.set_meta("model", model)
 	instance.position = origin
 	instance.multimesh = multi
 	instance.material_override = _material
 	instance.visibility_range_end = float(_spec.get("visible_to", 600.0))
 	add_child(instance)
+	_add_shadow(instance)
 	add_child(body)
 	_placed[model] = placed(model) + pieces.size()
 
 
-## Mesh of a model with its levels of detail. Null when a file is missing.
-static func mesh_of(model: String) -> Mesh:
-	if _meshes.has(model):
-		return _meshes[model]
+## The shadow of a cliff starts from the second level: the sun draws it up to four times.
+func _add_shadow(source: MultiMeshInstance3D) -> void:
+	var multi := source.multimesh.duplicate() as MultiMesh
+	multi.mesh = mesh_of(source.get_meta("model"), 1)
+	var caster := MultiMeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.multimesh = multi
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = minf(source.visibility_range_end, LandDressing.SHADOW_RANGE)
+	source.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	source.add_child(caster)
+
+
+## Mesh of a model with its levels of detail, from the level `finest` on. Null when a file is
+## missing.
+static func mesh_of(model: String, finest: int = 0) -> Mesh:
+	var key := "%s|%d" % [model, finest]
+	if _meshes.has(key):
+		return _meshes[key]
 	var levels: Array[Mesh] = []
-	for level in LOD_ENDS.size() + 1:
+	for level in range(finest, LOD_ENDS.size() + 1):
 		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
 		if source == null:
 			return null
 		levels.append(source)
 	var joined := ArrayMesh.new()
-	LodMesh.join(joined, levels, LOD_ENDS)
-	_meshes[model] = joined
+	LodMesh.join(joined, levels, LOD_ENDS.slice(0, levels.size() - 1))
+	_meshes[key] = joined
 	return joined
 
 
@@ -196,7 +234,7 @@ func _shape_of(model: String, size: float) -> Shape3D:
 		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, last])
 		var faces := source.get_faces()
 		for i in faces.size():
-			faces[i] *= size
+			faces[i] *= Vector3(size, size, size * float(_spec.get("depth", 1.0)))
 		var shape := ConcavePolygonShape3D.new()
 		shape.set_faces(faces)
 		_shapes[key] = shape
@@ -216,8 +254,9 @@ func _keep_clear(layout: StillmereLayout) -> void:
 			var steps := maxi(1, int(a.distance_to(b) / 2.0))
 			for step in steps + 1:
 				_clear_disc(a.lerp(b, float(step) / steps), margin)
+	var beside := float(_spec.get("clear_objects", margin))
 	for item: Dictionary in layout.data.get("objects", []):
-		_clear_disc(Vector2(float(item["x"]), float(item["z"])), margin)
+		_clear_disc(Vector2(float(item["x"]), float(item["z"])), beside)
 
 
 func _clear_disc(center: Vector2, radius: float) -> void:
@@ -230,6 +269,9 @@ func _clear_disc(center: Vector2, radius: float) -> void:
 
 
 func _is_clear(at: Vector3) -> bool:
+	for area: Array in _spec.get("skip", []):
+		if at.x > area[0] and at.x < area[1] and at.z > area[2] and at.z < area[3]:
+			return false
 	return not _clear.has(Vector2i(floori(at.x / 2.0), floori(at.z / 2.0)))
 
 

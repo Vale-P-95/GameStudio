@@ -13,6 +13,8 @@ uniform float flow_speed = 0.55;
 uniform float mirror : hint_range(0.0, 1.0) = 1.0;
 // How much of the bed shows through the calm water: low where the water is deep and dark.
 uniform float clearness : hint_range(0.0, 1.0) = 0.6;
+// 0 = solid rims of foam, 1 = thin threads that break up: a dark stream in a gorge.
+uniform float threads : hint_range(0.0, 1.0) = 0.0;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5);
@@ -41,6 +43,9 @@ void fragment() {
 	float lace = noise(vec2(UV.x * 9.0, down * 2.6)) * 0.6 + noise(vec2(UV.x * 21.0, down * 6.0)) * 0.4;
 	lace = mix(lace, 0.45, far);
 	float foam = smoothstep(0.62, 0.95, bank * 0.72 + lace * 0.5) * 0.75;
+	float net = noise(vec2(UV.x * 13.0 + bend * 6.0, down * 3.4)) * 0.65 + noise(vec2(UV.x * 31.0, down * 8.0)) * 0.35;
+	float thread = 1.0 - smoothstep(0.02, 0.11, abs(net - 0.5));
+	foam *= mix(1.0, thread * (1.0 - far) + 0.12, threads);
 	foam = max(foam, smoothstep(0.70, 0.80, lace) * 0.35);
 	foam = max(foam, smoothstep(0.3, 0.9, fall) * smoothstep(0.30, 0.62, streak * 0.6 + lace * 0.5));
 	vec3 col = mix(water_color, light_color, smoothstep(0.55, 0.78, streak) * 0.45);

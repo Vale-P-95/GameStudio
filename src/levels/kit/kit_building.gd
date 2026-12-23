@@ -76,10 +76,11 @@ func _add_body(piece: String, layer: int) -> void:
 	KitExtras.add(body, piece)
 
 
+## A leaf on its hinge; `piece` in the entry borrows the leaf of another building.
 func _add_door(piece: String, door: Dictionary, open: bool) -> void:
 	var leaf := MeshInstance3D.new()
 	leaf.name = String(door["file"])
-	leaf.mesh = KitLibrary.mesh(leaf.name, 0, piece)
+	leaf.mesh = KitLibrary.mesh(leaf.name, 0, String(door.get("piece", piece)))
 	leaf.position = _vector(door["at"])
 	leaf.basis = door_basis(door, open)
 	leaf.visibility_range_end = DOOR_VISIBLE_TO
