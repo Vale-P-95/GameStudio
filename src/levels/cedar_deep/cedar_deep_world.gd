@@ -541,7 +541,9 @@ func _build_cedar_creatures() -> void:
 	)
 	# The model looks along +Z.
 	watcher.rotation.y = atan2(inward.x, inward.z)
-	watcher.add_child((load(MODEL_SASABONSAM) as PackedScene).instantiate())
+	var body := (load(MODEL_SASABONSAM) as PackedScene).instantiate() as Node3D
+	watcher.add_child(body)
+	CreatureInk.apply(body)
 	var shape := BoxShape3D.new()
 	shape.size = SASABONSAM_SIZE
 	var collider := CollisionShape3D.new()

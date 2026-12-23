@@ -1,0 +1,322 @@
+## The creatures where the player meets them: size beside Wren, feet on the ground, sepia line,
+## legibility in the light of the land, and the cost of a real fight.
+##
+## Usage (windowed, Forward+):
+##   godot --path . --resolution 1920x1080 --disable-vsync \
+##     res://tools/godot/creature_level_check.tscn -- <land> <creature> <out> [shots|fight]
+##     [seconds=<n>] [hour=<0-24>] [noink] [cinema]
+## `shots` freezes the creature in its idle and saves the game view, a side view with Wren next
+## to it and the feet. `fight` lets its brain run against a Wren who walks up, strikes and
+## dodges, and writes the frame times to <out>/<creature>_fight.json.
+## `cinema` films the fight from the side; use it with --write-movie <file>.avi --fixed-fps 30.
+extends Node
+
+const LANDS := {
+	"stillmere": "res://src/levels/stillmere/stillmere_world.tscn",
+	"cedar_deep": "res://src/levels/cedar_deep/cedar_deep_world.tscn",
+}
+## Metres from the creature's centre at which Wren starts.
+const START := {"tarantasio": 15.0, "humbaba": 9.0, "hodag": 9.0, "kappa": 5.0, "sasabonsam": 3.0}
+## Metres from the centre at which her blade reaches the body.
+const REACH := {"tarantasio": 9.0, "humbaba": 2.6, "hodag": 3.0, "kappa": 1.8}
+const FRAME_BUDGET_MS := 16.7
+const DODGE_LEAD := 0.12
+const STRIKE_EVERY := 0.7
+
+var _world: StillmereWorld
+var _player: Player
+var _body: Node3D
+var _camera: Camera3D
+var _side := Vector3.RIGHT
+var _dodge_in := -1.0
+var _strike_in := 1.0
+var _fighting := false
+var _reach := 3.0
+
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() < 3 or not LANDS.has(args[0]):
+		printerr("usage: -- <land> <creature> <out> [shots|fight]")
+		get_tree().quit(1)
+		return
+	var id: String = args[1]
+	var out: String = args[2]
+	DirAccess.make_dir_recursive_absolute(out)
+	_world = load(LANDS[args[0]]).instantiate()
+	_world.with_player = true
+	_world.show_poi_labels = false
+	add_child(_world)
+	await _frames(5)
+	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		node.queue_free()
+	get_tree().paused = false
+	var hour := _number(args, "hour=", -1.0)
+	for node in _world.find_children("*", "DayNightCycle", true, false):
+		node.set("day_minutes", 0.0)
+		if hour >= 0.0:
+			node.set("time_of_day", hour)
+			node.call("apply")
+	_player = _world.player as Player
+	_player.read_device_input = false
+	for node in get_tree().get_nodes_in_group("creature_spawn"):
+		if String(node.get_meta("creature_id")) == id:
+			_body = node as Node3D
+	if _body == null:
+		printerr("no creature ", id)
+		get_tree().quit(1)
+		return
+	if args.has("noink"):
+		_strip_ink()
+	await _meet(id)
+	if args.has("fight"):
+		await _fight(id, out, _number(args, "seconds=", 40.0), args.has("cinema"))
+	else:
+		await _shots(id, out)
+	get_tree().quit()
+
+
+## Puts Wren in front of the creature, on the side of the middle of its ground.
+func _meet(id: String) -> void:
+	var at := _body.global_position
+	var arena := _world.layout.arena(id)
+	var middle: Array = arena.get("center", [at.x, at.z + 10.0])
+	var way := Vector3(float(middle[0]) - at.x, 0.0, float(middle[1]) - at.z)
+	way = Vector3.BACK if way.length() < 2.0 else way.normalized()
+	_side = way.cross(Vector3.UP)
+	_reach = REACH.get(id, 3.0)
+	var stand := at + way * float(START[id])
+	if _body is Creature:
+		stand.y = _ground(stand) + 0.3
+		var creature := _body as Creature
+		creature.bt_player.set_active(false)
+		creature.visual.global_basis = Basis.looking_at(way, Vector3.UP)
+	else:
+		stand.y = at.y + 0.3
+	_player.global_position = stand
+	_player.velocity = Vector3.ZERO
+	_player.camera_rig.yaw = atan2(way.x, way.z)
+	_player.camera_rig.snap()
+	# The terrain collision and the scattered plants gather around her first.
+	await _frames(90)
+	print(
+		(
+			"%s: creature %s, wren %s, on floor %s"
+			% [id, _body.global_position, _player.global_position, _player.is_on_floor()]
+		)
+	)
+
+
+func _shots(id: String, out: String) -> void:
+	await _save("%s/%s_game.jpg" % [out, id])
+	for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		(node as CanvasLayer).visible = false
+	_camera = Camera3D.new()
+	_camera.far = 4000.0
+	add_child(_camera)
+	_camera.make_current()
+	var box := _box(_body)
+	print("%s: height %.2f, length %.2f" % [id, box.size.y, maxf(box.size.x, box.size.z)])
+	# Wren level with the shoulder, a step out of the body, seen from her side.
+	var span := maxf(box.size.y * 1.3, maxf(box.size.x, box.size.z) * 0.62)
+	var foot := _body.global_position + _side * (minf(box.size.x, box.size.z) * 0.5 + 0.8)
+	foot.y = _ground(foot) + 0.1 if _body is Creature else _body.global_position.y
+	_player.global_position = foot
+	await _frames(40)
+	var target := _body.global_position + Vector3.UP * box.size.y * 0.45
+	await _look(target + _side * span * 1.5 + Vector3.UP * box.size.y * 0.25, target, 45.0)
+	await _save("%s/%s_side.jpg" % [out, id])
+	var ahead := _side.cross(Vector3.UP) * -1.0
+	var corner := (_side + ahead).normalized()
+	await _look(target + corner * span * 1.3 + Vector3.UP * box.size.y * 0.1, target, 45.0)
+	await _save("%s/%s_front.jpg" % [out, id])
+	var toes := _body.global_position + Vector3.UP * box.size.y * 0.08
+	await _look(toes + corner * span * 0.9 + Vector3.UP * 0.5, toes, 28.0)
+	await _save("%s/%s_feet.jpg" % [out, id])
+
+
+func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
+	var creature := _body as Creature
+	creature.attack_started.connect(
+		func(attack: AttackData) -> void:
+			_dodge_in = attack.windup + creature.extra_windup - DODGE_LEAD
+	)
+	_player.lock_on.set_target(creature)
+	creature.bt_player.blackboard.set_var(&"target", _player)
+	if creature.has_method(&"start_wrestle"):
+		creature.call(&"start_wrestle", _player)
+	creature.bt_player.set_active(true)
+	if cinema:
+		for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
+			(node as CanvasLayer).visible = false
+		_camera = Camera3D.new()
+		_camera.far = 4000.0
+		_camera.fov = 42.0
+		add_child(_camera)
+		_camera.make_current()
+		_camera.global_position = _wanted_view()
+	_fighting = true
+	await _frames(60)
+	var rid := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(rid, true)
+	var walls: Array[float] = []
+	var gpus: Array[float] = []
+	var cpus: Array[float] = []
+	var physics := 0.0
+	var draws := 0
+	var attacks: Dictionary[String, int] = {}
+	creature.attack_started.connect(
+		func(attack: AttackData) -> void:
+			attacks[String(attack.id)] = attacks.get(String(attack.id), 0) + 1
+	)
+	var started := Time.get_ticks_msec()
+	var played := 0.0
+	var last := Time.get_ticks_usec()
+	while played < seconds:
+		await RenderingServer.frame_post_draw
+		played = (
+			played + get_process_delta_time()
+			if cinema
+			else (Time.get_ticks_msec() - started) / 1000.0
+		)
+		var now := Time.get_ticks_usec()
+		walls.append((now - last) / 1000.0)
+		last = now
+		gpus.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+		cpus.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
+		physics = maxf(physics, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+		draws = maxi(
+			draws,
+			RenderingServer.get_rendering_info(
+				RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
+			)
+		)
+		# Neither of the two may fall: the fight has to last.
+		_player.health.reset()
+		if creature.resolve.resolve < creature.resolve.max_resolve * 0.35:
+			creature.resolve.apply_offense(creature.resolve.max_resolve)
+	_fighting = false
+	var over := walls.filter(func(ms: float) -> bool: return ms > FRAME_BUDGET_MS).size()
+	var report := {
+		"gpu": RenderingServer.get_video_adapter_name(),
+		"resolution": str(get_viewport().get_visible_rect().size),
+		"frames": walls.size(),
+		"wall_ms": _spread(walls),
+		"gpu_ms": _spread(gpus),
+		"cpu_render_ms": _spread(cpus),
+		"physics_ms_max": snappedf(physics, 0.01),
+		"over_budget_percent": snappedf(100.0 * over / walls.size(), 0.01),
+		"draw_calls_max": draws,
+		"attacks": attacks,
+	}
+	var file := FileAccess.open("%s/%s_fight.json" % [out, id], FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "  "))
+	file.close()
+	print(id, " ", JSON.stringify(report))
+
+
+## Wren's hands: close in, strike, roll aside just before the blow lands.
+func _physics_process(delta: float) -> void:
+	if not _fighting:
+		return
+	var input := _player.input
+	input.dodge_pressed = false
+	input.attack_light_pressed = false
+	var gap := _body.global_position - _player.global_position
+	gap.y = 0.0
+	input.move = Vector2(0, -1) if gap.length() > _reach else Vector2.ZERO
+	if _player.lock_on.target == null:
+		_player.lock_on.set_target(_body)
+	if _dodge_in >= 0.0:
+		_dodge_in -= delta
+		if _dodge_in < 0.0:
+			input.move = Vector2(1, 0)
+			input.dodge_pressed = true
+			_strike_in = STRIKE_EVERY
+			return
+	_strike_in -= delta
+	if _strike_in <= 0.0 and gap.length() <= _reach + 0.5:
+		input.attack_light_pressed = true
+		_strike_in = STRIKE_EVERY
+
+
+func _process(delta: float) -> void:
+	if not _fighting or _camera == null:
+		return
+	var weight := 1.0 - exp(-2.5 * delta)
+	_camera.global_position = _camera.global_position.lerp(_wanted_view(), weight)
+	_camera.look_at(_middle())
+
+
+func _middle() -> Vector3:
+	return _body.global_position.lerp(_player.global_position, 0.55) + Vector3.UP * 1.0
+
+
+func _wanted_view() -> Vector3:
+	var spread := maxf(_body.global_position.distance_to(_player.global_position), _reach)
+	var view := _middle() + _side * (4.0 + spread * 1.25) + Vector3.UP * (0.8 + spread * 0.18)
+	view.y = maxf(view.y, _ground(view) + 1.0)
+	return view
+
+
+func _strip_ink() -> void:
+	for node in _body.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		for surface in mesh.get_surface_override_material_count():
+			var material := mesh.get_surface_override_material(surface)
+			if material != null:
+				material.next_pass = null
+
+
+func _ground(at: Vector3) -> float:
+	return _world.height_at(at.x, at.z)
+
+
+func _box(root: Node3D) -> AABB:
+	var box := AABB()
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if not mesh.is_visible_in_tree() or mesh.mesh == null:
+			continue
+		var part := mesh.global_transform * mesh.get_aabb()
+		box = part if box.size == Vector3.ZERO else box.merge(part)
+	return box
+
+
+func _look(from: Vector3, target: Vector3, fov: float) -> void:
+	from.y = maxf(from.y, _ground(from) + 0.4)
+	_camera.fov = fov
+	_camera.global_position = from
+	_camera.look_at(target)
+	await _frames(30)
+
+
+func _save(path: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(path, 0.92)
+
+
+func _spread(values: Array[float]) -> Dictionary:
+	var sorted := values.duplicate()
+	sorted.sort()
+	var total := 0.0
+	for value: float in sorted:
+		total += value
+	return {
+		"mean": snappedf(total / sorted.size(), 0.01),
+		"p95": snappedf(sorted[int(sorted.size() * 0.95)], 0.01),
+		"p99": snappedf(sorted[int(sorted.size() * 0.99)], 0.01),
+		"max": snappedf(sorted[-1], 0.01),
+	}
+
+
+func _number(args: PackedStringArray, key: String, fallback: float) -> float:
+	for word in args:
+		if word.begins_with(key):
+			return float(word.trim_prefix(key))
+	return fallback
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().process_frame

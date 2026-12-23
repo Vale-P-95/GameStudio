@@ -102,6 +102,9 @@ func _ready() -> void:
 	home = global_position
 	add_to_group(LockOn.GROUP)
 	resolve.configure(data)
+	var model := get_node_or_null("Visual/Model") as Node3D
+	if model != null:
+		CreatureInk.apply(model)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)
