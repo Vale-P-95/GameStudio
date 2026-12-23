@@ -6,6 +6,8 @@
 class_name LandDressing
 extends Node3D
 
+## Distance at which a stone one metre wide stops casting a shadow (m).
+const SHADOW_REACH := 75.0
 ## Side of the cells of the "keep clear" grid (m).
 const CLEAR_CELL := 4.0
 ## Side of the squares that hold the rooms of the trunks: no room is wider (m).
@@ -270,7 +272,7 @@ func _scatter(rule: Dictionary) -> void:
 			levels.append(mesh_from_scene(path))
 		mesh = _with_levels(levels, rule["far_from"])
 		# A big rock keeps a closer shape, or its own shadow would stain it.
-		var from := levels.size() - 1 if float(rule["scale"][1]) < 1.0 else 1
+		var from := levels.size() - 1 if float(scale_range[1]) < 1.0 else 1
 		shade = _with_levels(levels.slice(from), rule["far_from"].slice(from))
 	elif rule.has("grass"):
 		shade = GrassMeshes.patch_for_scatter(String(rule["shape"]), 1)
@@ -284,7 +286,7 @@ func _scatter(rule: Dictionary) -> void:
 	for cell: Vector2i in cells:
 		var part := _add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
 		if shade != null and rule.get("shadow", false):
-			_add_light_shadow(part, shade)
+			_add_light_shadow(part, shade, _shadow_reach(rule))
 
 
 static func _with_levels(levels: Array[Mesh], ends: Array) -> Mesh:
@@ -430,7 +432,7 @@ func _add_cell(
 
 
 ## The shadow of plants and stones comes from their lighter levels.
-func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh) -> void:
+func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh, reach: float) -> void:
 	var light := part.multimesh.duplicate() as MultiMesh
 	light.mesh = mesh
 	var caster := MultiMeshInstance3D.new()
@@ -438,9 +440,17 @@ func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh) -> void:
 	caster.multimesh = light
 	caster.material_override = part.material_override
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	caster.visibility_range_end = part.visibility_range_end
+	caster.visibility_range_end = minf(part.visibility_range_end, reach)
 	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	part.add_child(caster)
+
+
+## How far the shadow of the biggest stone of `rule` can still be seen (m). A pebble loses it
+## soon: past that it is thinner than a dot of the shadow map.
+static func _shadow_reach(rule: Dictionary) -> float:
+	if rule.get("shape", "") != "rock":
+		return INF
+	return SHADOW_REACH * float((rule.get("scale", [1.0, 1.0]) as Array)[-1])
 
 
 ## Convex colliders of the instances of a cell (`solid`): nobody walks through a boulder.

@@ -112,6 +112,15 @@ func test_every_node_of_a_wood_has_room_for_its_own_values() -> void:
 	assert_int(room / VALUES_PER_NODE).is_greater_equal(NODES_OF_A_WOOD)
 
 
+func test_a_giant_casts_the_shadow_of_its_second_level() -> void:
+	var spec := {"model": "tree_cedar_giant_a", "atlas": "cedar", "lod_ends": [60.0, 170.0]}
+	var giant: MeshInstance3D = auto_free(TreeLibrary.build(spec, Transform3D.IDENTITY))
+	var caster := giant.get_node("Shadow") as MeshInstance3D
+	assert_int(giant.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	assert_int(caster.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	assert_int(caster.mesh.get_faces().size() * 3).is_less(giant.mesh.get_faces().size())
+
+
 func _box(end: float) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.mesh = BoxMesh.new()
