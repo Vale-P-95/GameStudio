@@ -119,6 +119,8 @@ var environment: Environment
 var current_preset: String = ""
 var dressing: LandDressing
 var ground := LandGround.new()
+## Tint of the bare stone of the buildings (see KitSurface.set_stone_tint).
+var stone_tint := Vector3.ONE
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -141,6 +143,7 @@ func _ready() -> void:
 	arena_state.name = "ArenaState"
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
+	KitSurface.set_stone_tint(stone_tint)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()

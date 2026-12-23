@@ -1,0 +1,219 @@
+{
+ "source": "design/art/art-direction.md §9: aria chiara, verde giada, grigio ardesia, vermiglio, bianco neve; concept 04 e 06 (22/12/2026). L'orologio e' quello di Stillmere (D-056)",
+ "atmosphere": {
+  "vale_mist": {
+   "size": [
+    13,
+    6
+   ],
+   "color": "#EAF4FA",
+   "opacity": 0.34,
+   "at": [
+    [
+     -2,
+     41,
+     123
+    ],
+    [
+     -6,
+     41,
+     125
+    ],
+    [
+     3,
+     41,
+     124
+    ],
+    [
+     -2,
+     49,
+     101
+    ],
+    [
+     -5,
+     49,
+     103
+    ],
+    [
+     2,
+     49,
+     102
+    ]
+   ]
+  }
+ },
+ "day_cycle": {
+  "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
+  "exposure": [
+   1.25,
+   0.95,
+   1.1
+  ],
+  "keys": [
+   {
+    "hour": 0,
+    "preset": "vale_night",
+    "sky_top": "#101A38",
+    "sky_horizon": "#2E4470",
+    "cloud_coverage": 0.25
+   },
+   {
+    "hour": 4.8,
+    "preset": "vale_night",
+    "sky_top": "#1C2850",
+    "sky_horizon": "#5A6494",
+    "cloud_coverage": 0.25
+   },
+   {
+    "hour": 6.4,
+    "preset": "vale_dawn",
+    "sky_top": "#5468AC",
+    "sky_horizon": "#FFB48C",
+    "cloud_light": "#FFDCC0",
+    "cloud_coverage": 0.3,
+    "horizon_curve": 0.6
+   },
+   {
+    "hour": 8.5,
+    "preset": "vale_morning",
+    "sky_top": "#2468C8",
+    "sky_horizon": "#B0D2F0",
+    "cloud_light": "#FFF6E6",
+    "cloud_coverage": 0.42,
+    "horizon_curve": 0.45
+   },
+   {
+    "hour": 10.5,
+    "preset": "vale_morning",
+    "sky_top": "#1A62CC",
+    "sky_horizon": "#9CCBF4",
+    "cloud_light": "#FFFAF0",
+    "cloud_coverage": 0.42,
+    "horizon_curve": 0.4,
+    "energy": 2.35
+   },
+   {
+    "hour": 13,
+    "preset": "vale_noon",
+    "sky_top": "#1A62CA",
+    "sky_horizon": "#9CCAF4",
+    "cloud_light": "#FFFFFA",
+    "cloud_coverage": 0.4,
+    "horizon_curve": 0.4
+   },
+   {
+    "hour": 16,
+    "preset": "vale_noon",
+    "light_color": "#FFDDA4",
+    "sky_top": "#3A7CC8",
+    "sky_horizon": "#E0E4E6",
+    "cloud_light": "#FFF0D8",
+    "cloud_coverage": 0.28,
+    "horizon_curve": 0.5
+   },
+   {
+    "hour": 17.8,
+    "preset": "vale_dusk",
+    "sky_top": "#5460A4",
+    "sky_horizon": "#FFA468",
+    "cloud_light": "#FFD0A4",
+    "cloud_coverage": 0.34,
+    "horizon_curve": 0.6
+   },
+   {
+    "hour": 19.2,
+    "preset": "vale_dusk",
+    "light_color": "#E88A6C",
+    "energy": 0.7,
+    "sky_top": "#36407C",
+    "sky_horizon": "#C47C84",
+    "cloud_light": "#E0A0A0",
+    "cloud_coverage": 0.32,
+    "horizon_curve": 0.6
+   },
+   {
+    "hour": 21.5,
+    "preset": "vale_night",
+    "sky_top": "#141E40",
+    "sky_horizon": "#34487A",
+    "cloud_coverage": 0.25
+   }
+  ],
+  "preset_hours": {
+   "vale_dawn": 6.4,
+   "vale_morning": 9.0,
+   "vale_noon": 13.0,
+   "vale_dusk": 17.8,
+   "vale_night": 0.0
+  }
+ },
+ "presets": {
+  "vale_dawn": {
+   "moment": 1,
+   "light_color": "#FFB072",
+   "energy": 1.2,
+   "rot_x": -12,
+   "rot_y": 70,
+   "ambient_color": "#7C86BC",
+   "ambient_energy": 0.6,
+   "fog_color": "#C9BFD8",
+   "fog_density": 0.0009
+  },
+  "vale_morning": {
+   "moment": 2,
+   "light_color": "#FFD292",
+   "energy": 2.0,
+   "rot_x": -38,
+   "rot_y": 45,
+   "ambient_color": "#94A0B8",
+   "ambient_energy": 0.48,
+   "fog_color": "#C6D2DC",
+   "fog_density": 0.0004
+  },
+  "vale_noon": {
+   "moment": 3,
+   "light_color": "#FFF0D2",
+   "energy": 2.1,
+   "rot_x": -60,
+   "rot_y": 5,
+   "ambient_color": "#90A8D0",
+   "ambient_energy": 0.55,
+   "fog_color": "#B4D0EA",
+   "fog_density": 0.0003
+  },
+  "vale_dusk": {
+   "moment": 4,
+   "light_color": "#FF9A54",
+   "energy": 1.4,
+   "rot_x": -10,
+   "rot_y": 280,
+   "ambient_color": "#8478B4",
+   "ambient_energy": 0.68,
+   "fog_color": "#D8AFA4",
+   "fog_density": 0.0008
+  },
+  "vale_night": {
+   "moment": 5,
+   "light_color": "#8FA4DC",
+   "energy": 0.34,
+   "rot_x": -35,
+   "rot_y": 200,
+   "ambient_color": "#33436E",
+   "ambient_energy": 0.6,
+   "fog_color": "#2C3A5C",
+   "fog_density": 0.0008
+  },
+  "vale_snowfall": {
+   "moment": 6,
+   "light_color": "#D4DCE8",
+   "energy": 0.8,
+   "rot_x": -48,
+   "rot_y": 60,
+   "ambient_color": "#98A8C0",
+   "ambient_energy": 0.8,
+   "fog_color": "#C4CEDC",
+   "fog_density": 0.004
+  }
+ },
+ "scene_presets": {}
+}

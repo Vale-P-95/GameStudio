@@ -7,6 +7,26 @@ const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
 
 static var _cache: Dictionary[Material, ShaderMaterial] = {}
+static var _stone_tint := Vector3.ONE
+## Copies with an outline of their own: they follow the stone of the land too.
+static var _copies: Array[ShaderMaterial] = []
+
+
+## Tints the bare stone of every kit piece, the ones already made included. Each land sets its own
+## before it places anything (1, 1, 1 keeps the colour of the atlas).
+static func set_stone_tint(tint: Vector3) -> void:
+	_stone_tint = tint
+	for made: ShaderMaterial in _cache.values() + _copies:
+		made.set_shader_parameter("stone_tint", tint)
+
+
+## A copy of a kit `material` drawn again by `next`, such as the sepia outline.
+static func inked(material: Material, next: Material) -> Material:
+	var copy := material.duplicate() as Material
+	copy.next_pass = next
+	if copy is ShaderMaterial:
+		_copies.append(copy as ShaderMaterial)
+	return copy
 
 
 ## The grain shader with the textures of `source`; one shared material per source.
@@ -16,6 +36,7 @@ static func from(source: BaseMaterial3D) -> ShaderMaterial:
 	var made := ShaderMaterial.new()
 	made.resource_name = source.resource_name
 	made.shader = load(SHADER)
+	made.set_shader_parameter("stone_tint", _stone_tint)
 	made.set_shader_parameter("albedo_atlas", source.albedo_texture)
 	made.set_shader_parameter("normal_atlas", source.normal_texture)
 	if source.roughness_texture != null:

@@ -12,7 +12,7 @@ const LEVELS := 3
 ## 65 degree camera on a 1080 line screen. The engine scales it for other screens and sizes.
 const LOD_ENDS: Array[float] = [28.0, 75.0]
 ## Leaf atlases that wear the bark of another species.
-const BARK_OF := {"shrub": "oak"}
+const BARK_OF := {"shrub": "oak", "maple": "oak"}
 ## Moss and lichen of the bark by species, over the values of the shader.
 const BARK_LOOK := {
 	"cedar":
@@ -40,6 +40,16 @@ const BARK_LOOK := {
 ## Light on the leaves by species, over the values of the shader: a cedar wood is dark, its
 ## shadows are blue and little light comes through the needles.
 const LEAF_LOOK := {
+	"maple":
+	{
+		"deep_tint": Color(0.56, 0.42, 0.50),
+		"sunny_tint": Color(1.0, 0.94, 0.80),
+		"shadow_tint": Color(0.46, 0.34, 0.48),
+		"mid_tint": Color(0.76, 0.68, 0.66),
+		"light_tint": Vector3(1.18, 1.14, 1.0),
+		"through_color": Color(0.80, 0.30, 0.16),
+		"through_strength": 0.28,
+	},
 	"alder":
 	{
 		"deep_tint": Color(0.56, 0.62, 0.62),
