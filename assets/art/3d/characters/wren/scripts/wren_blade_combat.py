@@ -330,7 +330,8 @@ def apply(p, plan=None):
     update()
     hips = PB["DEF-hips"]
     turn = yaw_matrix(p["yaw"])
-    place("DEF-hips", turn @ hips.matrix.to_3x3(), HIPS_REST + vec(*p["hip"]))
+    drop = Matrix.Rotation(math.radians(p.get("hiproll", 0.0)), 3, turn @ vec(0.0, 0.0, 1.0))
+    place("DEF-hips", drop @ turn @ hips.matrix.to_3x3(), HIPS_REST + vec(*p["hip"]))
     for name in ("DEF-spine.001", "DEF-spine.002", "DEF-spine.003"):
         bend = yaw_matrix(p["twist"] / 3.0) @ turn @ pitch_matrix(p["lean"] / 3.0) @ turn.inverted()
         place(name, bend @ PB[name].matrix.to_3x3())
@@ -617,7 +618,7 @@ def bake(name, keys):
     record(name, posed())
 
 
-def record(name, posed):
+def record(name, posed, loop=False):
     """Write an action from a generator that poses the rig once per frame."""
     data = {n: [] for n in ORDER}
     previous = {}
@@ -629,6 +630,18 @@ def record(name, posed):
                 q.negate()
             previous[n] = q
             data[n].append((f, q, pb.matrix_basis.to_translation()))
+    if loop:
+        # A captured cycle does not end quite where it began: spread the gap.
+        for n, keys in data.items():
+            gap = keys[0][1] @ keys[-1][1].inverted()
+            if gap.w < 0:
+                gap.negate()
+            drift = keys[0][2] - keys[-1][2]
+            last = len(keys) - 1
+            data[n] = [
+                (f, Quaternion().slerp(gap, f / last) @ q, at + drift * (f / last))
+                for f, q, at in keys
+            ]
     action = bpy.data.actions.new(name)
     slot = action.slots.new(id_type="OBJECT", name="Rig")
     bag = anim_utils.action_ensure_channelbag_for_slot(action, slot)
@@ -784,6 +797,227 @@ def road_run():
         yield
 
 
+# --- Walk, jog, sprint ---
+# The three gaits last the same, so their footfalls stay in step while they
+# blend. Each planted foot moves back at the clip's own speed.
+GAIT_FRAMES = 40
+GAITS = {
+    "Gait_Walk": dict(
+        speed=1.6, stance=0.58, drop=0.05, bob=0.018, lean=4.0, pelvis=9.0, chest=15.0,
+        roll=4.0, sway=0.022, arm=33.0, elbow=18.0, flex=28.0, out=11.0, bias=-4.0,
+        swing=((0.72, -0.22, 0.17, 30.0), (0.86, 0.12, 0.15, -6.0)),
+    ),
+    "Gait_Jog": dict(
+        speed=4.5, stance=0.22, drop=0.085, bob=-0.032, lean=12.0, pelvis=9.0, chest=13.0,
+        roll=5.0, sway=0.012, arm=34.0, elbow=80.0, flex=12.0, out=14.0, bias=-14.0,
+        swing=((0.40, -0.40, 0.38, 60.0), (0.60, -0.02, 0.36, 25.0), (0.82, 0.37, 0.23, -12.0)),
+    ),
+    "Gait_Sprint": dict(
+        speed=6.0, stance=0.165, drop=0.09, bob=-0.030, lean=18.0, pelvis=9.0, chest=14.0,
+        roll=4.0, sway=0.008, arm=44.0, elbow=90.0, flex=12.0, out=13.0, bias=-15.0,
+        swing=((0.34, -0.43, 0.42, 65.0), (0.55, -0.08, 0.47, 30.0), (0.80, 0.39, 0.27, -12.0)),
+    ),
+}
+
+
+def gait_foot(g, p):
+    """Ahead, height and toes-down pitch of a foot at phase `p` of its cycle."""
+    stance = g["stance"]
+    travel = g["speed"] * stance * GAIT_FRAMES / FPS
+    front = travel * 0.5
+    walking = g["bob"] > 0.0
+    strike = -14.0 if walking else -5.0
+    if p <= stance:
+        k = p / stance
+        heel = max(k - 0.62, 0.0) / 0.38
+        pitch = strike * max(1.0 - k / 0.18, 0.0) + 34.0 * heel**2
+        return front - travel * k, 0.09 + 0.065 * heel**2, pitch
+    keys = ((stance, front - travel, 0.155, 34.0),) + g["swing"] + ((1.0, front, 0.09, strike),)
+    i = next(i for i in range(len(keys) - 1) if p <= keys[i + 1][0])
+    a, b = keys[i], keys[i + 1]
+    before, after = keys[max(i - 1, 0)], keys[min(i + 2, len(keys) - 1)]
+    h = b[0] - a[0]
+    t = (p - a[0]) / h
+    out = []
+    for c in (1, 2, 3):
+        m0 = (b[c] - before[c]) / (b[0] - before[0])
+        m1 = (after[c] - a[c]) / (after[0] - a[0])
+        out.append(
+            (2 * t**3 - 3 * t**2 + 1) * a[c] + (t**3 - 2 * t**2 + t) * h * m0
+            + (-2 * t**3 + 3 * t**2) * b[c] + (t**3 - t**2) * h * m1
+        )
+    return tuple(out)
+
+
+def loose_arm(side, swing, elbow, out, turn):
+    """A free arm: swung `swing` degrees forward, bent `elbow`, `out` from the
+    body, in the frame of a chest turned by `turn`. The wrist stays straight."""
+    sign = -1.0 if side == "R" else 1.0
+    names = ["DEF-upper_arm." + side, "DEF-forearm." + side, "DEF-hand." + side]
+    upper = (B[names[0]].tail_local - B[names[0]].head_local).length
+    fore = (B[names[2]].head_local - B[names[1]].head_local).length
+
+    def direction(angle, spread):
+        a, o = math.radians(angle), math.radians(spread)
+        return turn @ vec(sign * math.sin(o), -math.cos(a) * math.cos(o), math.sin(a) * math.cos(o))
+
+    shoulder = PB[names[0]].head.copy()
+    elbow_at = shoulder + direction(swing, out) * upper
+    wrist = elbow_at + direction(swing + elbow, out * 0.45) * fore
+    for _ in range(3):
+        solve_limb(names[0], names[1], names[2], wrist, turn @ vec(sign * 0.35, -0.1, -1.0),
+                   vec(0.0, 0.0, -1.0))
+    rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
+    place(names[2], PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
+
+
+def gait(name):
+    g = GAITS[name]
+    for f in range(GAIT_FRAMES + 1):
+        p = (f % GAIT_FRAMES) / GAIT_FRAMES
+        stride = math.cos(2.0 * math.pi * p)  # 1 as the left foot lands ahead
+        late = math.cos(2.0 * math.pi * (p - 0.04))  # arms trail the legs
+        bounce = math.cos(4.0 * math.pi * (p - g["stance"] / 2.0))
+        lz, ly, lp = gait_foot(g, p)
+        rz, ry, rp = gait_foot(g, (p + 0.5) % 1.0)
+        sway = g["sway"] * math.cos(2.0 * math.pi * (p - g["stance"] / 2.0))
+        yaw = -g["pelvis"] * stride
+        twist = g["chest"] * late
+        body = pose(
+            hip=(sway, -g["drop"] + g["bob"] * bounce, 0.015), yaw=yaw, twist=twist,
+            lean=g["lean"] + 1.6 * bounce, gaze=0.92,
+            lf=(0.075 - sway * 0.2, ly, lz), rf=(-0.075 - sway * 0.2, ry, rz),
+            lfp=lp, rfp=rp, lfy=3.0, rfy=-3.0, ext=0.0, aim=(0.0, 0.0, 1.0),
+            hiproll=g["roll"] * math.sin(2.0 * math.pi * p),
+        )
+        apply(body)
+        # The hips are led by the leg under them; shoulders answer the other way.
+        turn = yaw_matrix(yaw + twist)
+        for side, way in (("R", 1.0), ("L", -1.0)):
+            swing = way * g["arm"] * late + g["bias"]
+            loose_arm(side, swing, g["elbow"] + g["flex"] * max(way * late, -0.3), g["out"], turn)
+            fist(side, 0.45 if name == "Gait_Walk" else 0.95)
+        update()
+        yield
+
+
+# --- Captured gaits ----------------------------------------------------------
+# The same three gaits retargeted from motion capture (wren_mocap_gaits.json, see
+# wren_mocap_extract.py). WREN_GAITS=mocap records them as the game's gait clips.
+MOCAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_mocap_gaits.json")
+# Stride lengthening: Wren's short legs cannot cover the game's speeds otherwise.
+MOCAP_STRIDE = {"walk": 1.0, "jog": 1.4, "sprint": 1.5}
+# The sprinting actor leans more than Wren should, in degrees.
+MOCAP_UPRIGHT = {"walk": 0.0, "jog": 0.0, "sprint": 14.0}
+ANKLE = 0.09
+
+
+def mocap_gait(kind):
+    with open(MOCAP, encoding="utf-8") as file:
+        raw = json.load(file)[kind]
+    data = {k: [Vector(v) for v in raw[k]] for k in raw if k != "seconds" and not k.endswith("_turn")}
+    turns = {
+        k: [Matrix(m).to_quaternion() for m in raw[k + "_turn"]] for k in ("Hips", "Spine1", "Head")
+    }
+    frames = len(data["Hips"])
+    upright = pitch_matrix(-MOCAP_UPRIGHT[kind])
+    to_blender = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
+    thigh = B["DEF-thigh.L"]
+    leg = (thigh.tail_local - thigh.head_local).length + (
+        B["DEF-foot.L"].head_local - B["DEF-shin.L"].head_local
+    ).length
+    stride = MOCAP_STRIDE[kind]
+    hip_joints = (thigh.head_local + B["DEF-thigh.R"].head_local) * 0.5
+    above = HIPS_REST - hip_joints
+    mids = [(data["LeftUpLeg"][f] + data["RightUpLeg"][f]) * 0.5 for f in range(frames)]
+    mean_mid = sum(mids, Vector()) / frames
+    mean_foot = sum(data["LeftFoot"] + data["RightFoot"], Vector()) / (2 * frames)
+
+    def turn_of(quaternion):
+        return upright @ to_blender @ quaternion.to_matrix() @ to_blender.transposed()
+
+    def ankle(prefix, f):
+        v = data[prefix + "Foot"][f]
+        ahead = mean_foot.z + (v.z - mean_foot.z) * stride - mean_mid.z
+        x = math.copysign(max(abs(v.x * leg), 0.065), v.x)
+        return vec(x, ANKLE + v.y * leg, ahead * leg)
+
+    # Hips low enough for the longer stride to reach the planted foot.
+    drops = []
+    for f in range(frames):
+        drop = 0.0
+        for prefix, side in (("Left", "L"), ("Right", "R")):
+            if data[prefix + "Foot"][f].y > 0.12:
+                continue
+            target = ankle(prefix, f)
+            joint = vec(B["DEF-thigh." + side].head_local.x, ANKLE + mids[f].y * leg,
+                        (mids[f].z - mean_mid.z) * leg)
+            flat = Vector((target.x - joint.x, target.y - joint.y)).length
+            height = math.sqrt(max((leg * 0.985) ** 2 - flat**2, 0.04))
+            drop = max(drop, (joint.z - target.z) - height)
+        drops.append(drop)
+    cycle = frames - 1
+    for _ in range(2):
+        drops = [max(drops[f], 0.5 * (drops[(f - 3) % cycle] + drops[(f + 3) % cycle])) for f in range(frames)]
+    for _ in range(3):
+        drops = [(drops[(f - 1) % cycle] + 2 * drops[f] + drops[(f + 1) % cycle]) / 4 for f in range(frames)]
+
+    def pitch_of(prefix, f):
+        d = data[prefix + "ToeBase"][f] - data[prefix + "Foot"][f]
+        return math.degrees(math.atan2(-d.y, math.hypot(d.x, d.z)))
+
+    flat_pitch = {}
+    for prefix in ("Left", "Right"):
+        planted = sorted(pitch_of(prefix, f) for f in range(frames) if data[prefix + "Foot"][f].y < 0.08)
+        flat_pitch[prefix] = planted[len(planted) // 2]
+
+    for f in range(frames):
+        for pb in PB:
+            pb.matrix_basis = Matrix.Identity(4)
+        update()
+        hips_turn = turns["Hips"][f]
+        chest_turn = turns["Spine1"][f]
+        head_turn = turns["Head"][f]
+        mid = mids[f]
+        centre = vec(mid.x * leg, ANKLE + mid.y * leg - drops[f], (mid.z - mean_mid.z) * leg)
+        place("DEF-hips", turn_of(hips_turn) @ B["DEF-hips"].matrix_local.to_3x3(),
+              centre + turn_of(hips_turn) @ above)
+        for i, name in enumerate(("DEF-spine.001", "DEF-spine.002", "DEF-spine.003")):
+            q = hips_turn.slerp(chest_turn, (i + 1) / 3.0)
+            place(name, turn_of(q) @ B[name].matrix_local.to_3x3())
+        for name, q in (("DEF-neck", chest_turn.slerp(head_turn, 0.5)), ("DEF-head", head_turn)):
+            place(name, turn_of(q) @ B[name].matrix_local.to_3x3())
+        for prefix, side, sign in (("Left", "L", 1.0), ("Right", "R", -1.0)):
+            foot = "DEF-foot." + side
+            knee = data[prefix + "Leg"][f] - (data[prefix + "UpLeg"][f] + data[prefix + "Foot"][f]) * 0.5
+            solve_limb("DEF-thigh." + side, "DEF-shin." + side, foot, ankle(prefix, f),
+                       vec(knee.x, knee.y, knee.z + 0.02), vec(0.0, 0.0, 1.0))
+            d = data[prefix + "ToeBase"][f] - data[prefix + "Foot"][f]
+            yaw = max(min(math.degrees(math.atan2(d.x, d.z)), 14.0), -14.0)
+            toes = pitch_matrix(pitch_of(prefix, f) - flat_pitch[prefix])
+            place(foot, yaw_matrix(yaw) @ toes @ B[foot].matrix_local.to_3x3())
+
+            names = ["DEF-upper_arm." + side, "DEF-forearm." + side, "DEF-hand." + side]
+            upper = (B[names[0]].tail_local - B[names[0]].head_local).length
+            fore = (B[names[2]].head_local - B[names[1]].head_local).length
+            arm = (data[prefix + "ForeArm"][f] - data[prefix + "Arm"][f]).normalized()
+            low = (data[prefix + "Hand"][f] - data[prefix + "ForeArm"][f]).normalized()
+            # A touch wider than the actor, to clear Wren's coat and belt.
+            arm.x += sign * 0.16
+            low.x += sign * 0.05
+            shoulder = PB[names[0]].head.copy()
+            elbow_at = shoulder + vec(*arm.normalized()) * upper
+            wrist = elbow_at + vec(*low.normalized()) * fore
+            hint = elbow_at - (shoulder + wrist) * 0.5
+            for _ in range(3):
+                solve_limb(names[0], names[1], names[2], wrist, hint, vec(0.0, 0.0, -1.0))
+            rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
+            place(names[2], PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
+            fist(side, 0.45 if kind == "walk" else 0.95)
+        update()
+        yield
+
+
 record("Blade_Guard_Loop", traced_guard())
 for number in (1, 2, 3):
     record("Blade_Cut%d" % number, traced_cut(traced(number)))
@@ -791,6 +1025,11 @@ for name, amount in BOW_DRAWS.items():
     record(name, bow_hold(amount))
 record("Bow_Release", bow_release())
 record("Road_Run", road_run())
+for name in GAITS:
+    if os.environ.get("WREN_GAITS") == "mocap":
+        record(name, mocap_gait(name.split("_")[1].lower()), loop=True)
+    else:
+        record(name, gait(name))
 for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for pb in PB:

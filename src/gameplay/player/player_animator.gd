@@ -68,7 +68,7 @@ const DRAW_POINTS := {
 ## Bones an archer on the move takes from the walk.
 ## Share of the right arm held still in the gaits while a long haft is in hand:
 ## a free swing makes the pole whip across the legs.
-const CARRY_STILL := {&"pole": 0.85}
+const CARRY_STILL := {&"pole": 0.6}
 const LEG_BONES: Array[String] = ["thigh", "shin", "foot", "toe"]
 ## Seconds of Bow_Release after an arrow leaves.
 ## The archery poses sink the hips into the stance; walking legs need them back
@@ -133,14 +133,18 @@ const FAMILY_IDLES := {
 }
 ## Blend points of the "move" state: clip -> ground speed in m/s. The three
 ## gaits match the player's speeds: slow walk (C), normal pace, sprint.
-const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 6.0}
+const MOVE_POINTS := {
+	&"Idle": 0.0, &"combat/Gait_Walk": 1.8, &"combat/Gait_Jog": 4.5, &"combat/Gait_Sprint": 6.0
+}
 ## The .glb names these clips Walk_Loop, Jog_Fwd_Loop and Sprint_Loop: Godot
 ## strips the _Loop suffix on import and loops them. New cycles from the Wren
 ## session replace them under the same names (piano animazioni, PR 3).
 ## Ground speed in m/s at which each gait clip plays at 1x, measured on the
 ## new cycles (design/art/wren-animazioni.md). The move state scales playback
 ## by speed / natural speed so the feet keep their grip at the player's speeds.
-const NATURAL_SPEEDS := {&"Walk": 1.3, &"Jog_Fwd": 3.5, &"Sprint": 3.9}
+const NATURAL_SPEEDS := {
+	&"combat/Gait_Walk": 1.6, &"combat/Gait_Jog": 4.5, &"combat/Gait_Sprint": 6.0
+}
 ## Playback scale of the gaits is kept within this range.
 ## The run made for a known road (D-062), once the Wren session's clip is in the combat pack.
 ## Without it the road is no faster than the sprint.
@@ -326,12 +330,12 @@ func _lift_model(lift: float) -> void:
 ## the natural speed of the clips blended there. Below the walk it eases from
 ## 1x at rest, so the idle never slows down. Pure, so tests can check it.
 static func gait_time_scale(speed: float) -> float:
-	var walk: float = MOVE_POINTS[&"Walk"]
+	var walk: float = MOVE_POINTS[&"combat/Gait_Walk"]
 	if speed <= walk:
-		var walk_scale: float = walk / NATURAL_SPEEDS[&"Walk"]
+		var walk_scale: float = walk / NATURAL_SPEEDS[&"combat/Gait_Walk"]
 		return lerpf(1.0, walk_scale, clampf(speed / walk, 0.0, 1.0))
-	var gaits: Array[StringName] = [&"Walk", &"Jog_Fwd", &"Sprint"]
-	var natural: float = NATURAL_SPEEDS[&"Sprint"]
+	var gaits: Array[StringName] = [&"combat/Gait_Walk", &"combat/Gait_Jog", &"combat/Gait_Sprint"]
+	var natural: float = NATURAL_SPEEDS[&"combat/Gait_Sprint"]
 	for i in gaits.size() - 1:
 		var a: float = MOVE_POINTS[gaits[i]]
 		var b: float = MOVE_POINTS[gaits[i + 1]]
@@ -344,7 +348,7 @@ static func gait_time_scale(speed: float) -> float:
 
 ## Past the sprint the scale eases from the sprint's one to the road run's. Pure.
 static func road_time_scale(speed: float, scale: float) -> float:
-	var sprint: float = MOVE_POINTS[&"Sprint"]
+	var sprint: float = MOVE_POINTS[&"combat/Gait_Sprint"]
 	if speed <= sprint:
 		return scale
 	var at_sprint := gait_time_scale(sprint)
@@ -777,6 +781,8 @@ func _build_tree() -> void:
 	# when Wren speeds up from walk to jog to sprint.
 	move.sync = true
 	for clip: StringName in MOVE_POINTS:
+		if MOVE_POINTS[clip] > 0.0:
+			animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = clip
 		move.add_blend_point(anim, MOVE_POINTS[clip])
