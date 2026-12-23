@@ -314,7 +314,7 @@ Concept art colossal boss creature model sheet for a stylized 3D fantasy action 
 
 ## Quarto giro: mondo (23/12/2026)
 
-Stato: **in attesa di approvazione di Valerio**. Immagini nei file di progetto, `concept/giro-2026-12-23/`. 1,5 crediti (il primo tentativo della 40 è fallito).
+Stato: **approvate da Valerio il 23/12/2026**, in `assets/art/concept/environments/`. Le 38, 39 e 40 valgono come luoghi: chi li abita non è deciso. 1,5 crediti (il primo tentativo della 40 è fallito).
 
 ### 35-eight-vales-case-terrazze
 

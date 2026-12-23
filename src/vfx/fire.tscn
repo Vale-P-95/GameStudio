@@ -1,103 +1,23 @@
 [gd_scene format=3]
 
-[ext_resource type="Shader" path="res://assets/art/shaders/vfx_flame.gdshader" id="1_flame"]
-[ext_resource type="Shader" path="res://assets/art/shaders/vfx_glow_mote.gdshader" id="2_glow"]
-[ext_resource type="Script" path="res://src/vfx/flicker_light.gd" id="3_flicker"]
-[ext_resource type="Script" path="res://src/levels/kit/kit_piece.gd" id="4_piece"]
-
-[sub_resource type="Curve" id="Curve_flame"]
-_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.35), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTex_flame"]
-curve = SubResource("Curve_flame")
-
-[sub_resource type="ParticleProcessMaterial" id="Process_flames"]
-emission_shape = 1
-emission_sphere_radius = 0.12
-direction = Vector3(0, 1, 0)
-spread = 8.0
-initial_velocity_min = 0.5
-initial_velocity_max = 0.8
-gravity = Vector3(0, 0.3, 0)
-scale_min = 0.7
-scale_max = 1.1
-scale_curve = SubResource("CurveTex_flame")
-
-[sub_resource type="ShaderMaterial" id="Mat_flame"]
-render_priority = 0
-shader = ExtResource("1_flame")
-
-[sub_resource type="QuadMesh" id="Quad_flame"]
-material = SubResource("Mat_flame")
-size = Vector2(0.55, 0.75)
-center_offset = Vector3(0, 0.3, 0)
-
-[sub_resource type="ParticleProcessMaterial" id="Process_embers"]
-emission_shape = 1
-emission_sphere_radius = 0.15
-direction = Vector3(0, 1, 0)
-spread = 20.0
-initial_velocity_min = 0.6
-initial_velocity_max = 1.2
-gravity = Vector3(0, 0.1, 0)
-scale_min = 0.6
-scale_max = 1.2
-turbulence_enabled = true
-turbulence_noise_strength = 1.2
-turbulence_noise_scale = 1.5
-turbulence_influence_min = 0.1
-turbulence_influence_max = 0.2
-
-[sub_resource type="ShaderMaterial" id="Mat_ember"]
-render_priority = 0
-shader = ExtResource("2_glow")
-shader_parameter/glow_color = Color(1, 0.45, 0.12, 1)
-shader_parameter/core_color = Color(1, 0.85, 0.5, 1)
-shader_parameter/energy = 2.5
-shader_parameter/core_radius = 0.1
-shader_parameter/halo_power = 3.0
-shader_parameter/blink_amount = 0.3
-shader_parameter/blink_speed = 9.0
-shader_parameter/fade_over_life = true
-
-[sub_resource type="QuadMesh" id="Quad_ember"]
-material = SubResource("Mat_ember")
-size = Vector2(0.06, 0.06)
+[ext_resource type="Script" path="res://src/vfx/hearth_fire.gd" id="1_fire"]
+[ext_resource type="Script" path="res://src/levels/kit/kit_piece.gd" id="2_piece"]
 
 [node name="Fire" type="Node3D"]
 
 [node name="Base" type="Node3D" parent="."]
-script = ExtResource("4_piece")
+script = ExtResource("2_piece")
 piece = "camp_fire_base"
 line = 0.0025
 
-[node name="Flames" type="GPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
-cast_shadow = 0
-amount = 18
-lifetime = 0.9
-preprocess = 1.0
-randomness = 0.3
-visibility_aabb = AABB(-1, -0.5, -1, 2, 3, 2)
-process_material = SubResource("Process_flames")
-draw_pass_1 = SubResource("Quad_flame")
-
-[node name="Embers" type="GPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-cast_shadow = 0
-amount = 14
-lifetime = 2.2
-preprocess = 2.2
-randomness = 0.5
-visibility_aabb = AABB(-2, -0.5, -2, 4, 5, 4)
-process_material = SubResource("Process_embers")
-draw_pass_1 = SubResource("Quad_ember")
-
-[node name="Light" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+[node name="Flames" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("1_fire")
+size = Vector2(0.72, 0.68)
+depth = 0.28
+with_light = true
+light_shadows = false
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 1.4
-omni_range = 6.0
-omni_attenuation = 1.4
-script = ExtResource("3_flicker")
+seen_from = 90.0
+seed_from_place = true
