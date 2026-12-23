@@ -220,7 +220,9 @@ func _fill(holder: Node3D, cell: Vector2i) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(cell) + int(_spec.get("seed", 1))
 	var corner := Vector2(cell) * _cell
-	var origin := Vector3(corner.x, _height_source.call(corner.x, corner.y), corner.y)
+	var height := float(_height_source.call(corner.x, corner.y))
+	# The corner of a cell on the rim of the land has no ground: its height is not a number.
+	var origin := Vector3(corner.x, height if is_finite(height) else 0.0, corner.y)
 	holder.position = origin
 	var limits: Array = _spec["scale"]
 	var counts: Dictionary[String, int] = {}

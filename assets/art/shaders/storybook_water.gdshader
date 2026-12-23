@@ -37,6 +37,8 @@ uniform vec2 wave_dir_b = vec2(-0.007, 0.01);
 uniform float wave_strength : hint_range(0.0, 1.0) = 0.4;
 uniform float roughness : hint_range(0.0, 1.0) = 0.05;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
+// Share of the open sky the surface gives back: low for a shaded pool that shows its bed.
+uniform float sky_shine : hint_range(0.0, 1.0) = 0.5;
 uniform float fresnel_power = 4.0;
 uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.12;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
@@ -168,7 +170,7 @@ void fragment() {
 	ALBEDO = col * (1.0 - mirror);
 	EMISSION = seen * mirror;
 	ROUGHNESS = mix(roughness, 1.0, foam);
-	SPECULAR = 0.5;
+	SPECULAR = sky_shine;
 	float body = mix(alpha_shallow, alpha_deep, deep);
 	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));
 	ALPHA = clamp(body + foam, 0.0, 1.0);

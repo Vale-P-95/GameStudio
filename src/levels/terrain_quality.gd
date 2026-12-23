@@ -230,6 +230,11 @@ static func paint_storybook(
 		for i in 3:
 			mat.set_shader_param(["wall_light", "wall_mid", "wall_dark"][i], Color(wall[i]))
 		mat.set_shader_param("wall_strength", 1.0)
+	if spec.has("tones"):  # shadow, middle and light of the ground, when the land is not earth
+		var tones: Array = spec["tones"]
+		for i in 3:
+			var tone := Vector3(float(tones[i][0]), float(tones[i][1]), float(tones[i][2]))
+			mat.set_shader_param(["ground_shadow", "ground_mid", "ground_light"][i], tone)
 	if spec.has("shore"):
 		var shore: Dictionary = spec["shore"]
 		mat.set_shader_param("shore_color", Color(shore["color"]))

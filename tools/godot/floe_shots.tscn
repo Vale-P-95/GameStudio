@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/godot/floe_shots.gd" id="1_shots"]
+
+[node name="FloeShots" type="Node"]
+script = ExtResource("1_shots")

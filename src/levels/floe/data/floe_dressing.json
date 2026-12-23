@@ -1,0 +1,135 @@
+{
+ "source": "design/levels/floe/floe-level-design.md e concept 10. Numeri di ambientazione, non di gioco",
+ "seed": 1010,
+ "clearings": {},
+ "auto_slope": 0.75,
+ "patches": {
+  "metres": 26,
+  "strength": 1.0,
+  "saturation": 1.0,
+  "zone_strength": 0.0,
+  "bare": 0.0,
+  "bare_color": "#9DBFD8",
+  "gold": [
+   1.02,
+   1.0,
+   0.99
+  ],
+  "olive": [
+   0.9,
+   0.96,
+   1.03
+  ],
+  "sienna": [
+   1.05,
+   1.02,
+   1.0
+  ]
+ },
+ "ground": {
+  "meadow_color": "#C3DBEA",
+  "meadow_from_to": [
+   60,
+   160
+  ],
+  "meadow_strength": 0.0,
+  "blend_sharpness": 0.6,
+  "relief": 0.7,
+  "tones": [
+   [
+    0.38,
+    0.5,
+    0.82
+   ],
+   [
+    0.76,
+    0.86,
+    1.0
+   ],
+   [
+    1.03,
+    1.01,
+    1.03
+   ]
+  ]
+ },
+ "horizon": {
+  "seed": 10,
+  "reach": 1500,
+  "hills": 6,
+  "base": -6,
+  "ground": "#C3DBEA",
+  "cliff": "#8492AC",
+  "mesas": []
+ },
+ "rules": [
+  {
+   "id": "foot_grass",
+   "shape": "tall",
+   "count": 1500,
+   "near": {
+    "line": "bluff_foot",
+    "from": 0.6,
+    "to": 6.0
+   },
+   "avoid_paths": true,
+   "max_slope": 1.2,
+   "colors": [
+    "#FFFFFF",
+    "#FFF0D0"
+   ],
+   "scale": [
+    0.6,
+    1.15
+   ],
+   "cell": 40,
+   "visible_to": 70,
+   "grass": {
+    "colours": {
+     "root": "#3E3428",
+     "body": "#6E5A3C",
+     "tip": "#9C875C",
+     "fresh": "#74623F",
+     "ear": "#AE9C72"
+    },
+    "freshness": 0.1,
+    "sway": 0.14,
+    "thins_out": 0.0
+   }
+  },
+  {
+   "id": "foot_tufts",
+   "shape": "tall",
+   "count": 500,
+   "near": {
+    "line": "bluff_foot",
+    "from": 4.0,
+    "to": 16.0
+   },
+   "avoid_paths": true,
+   "max_slope": 1.2,
+   "colors": [
+    "#FFFFFF",
+    "#FFF0D0"
+   ],
+   "scale": [
+    0.6,
+    1.15
+   ],
+   "cell": 40,
+   "visible_to": 70,
+   "grass": {
+    "colours": {
+     "root": "#3E3428",
+     "body": "#6E5A3C",
+     "tip": "#9C875C",
+     "fresh": "#74623F",
+     "ear": "#AE9C72"
+    },
+    "freshness": 0.1,
+    "sway": 0.14,
+    "thins_out": 0.0
+   }
+  }
+ ]
+}

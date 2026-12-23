@@ -339,7 +339,7 @@ def lived_village(pl, near_road):
     s.put("clothesline_6", -292.4, 69.6, -20, up=3.6)
     for x, z, yaw, k in [(-287.3, 80, 90, "clothesline_6"), (-315.9, 67.4, 37, "clothesline_6"), (-285.6, 67.2, -64, "clothesline_6"), (-317.4, 82, 100, "clothesline_6")]:
         s.put(k, x, z, yaw, up=3.5)
-    s.put("cellar_hatch", -297.5, 55.0, 180)
+    s.put("elders_hatch", -297.5, 55.0, 180)
 
     # Cortile dei mestieri, 24 x 15 m (concept): si entra sotto la casa-ponte; la fucina guarda l'ingresso, la tettoia del
     # carradore chiude il fondo col mulino alle spalle, torre e vasaio stanno sul gradone; l'uscita a ovest resta di lato
