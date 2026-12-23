@@ -160,14 +160,48 @@ func test_he_always_points_away_from_the_clue() -> void:
 
 func test_he_shows_himself_and_never_comes_near() -> void:
 	_enter_ring()
-	_go(_scenes.center)
-	_scenes._show_him()
-	assert_bool(_scenes.man.here).is_true()
-	assert_float(_scenes.man.position.distance_to(_world.player.position)).is_greater(
+	_go(_scenes.center + Vector2(0.0, 80.0))
+	var man := _scenes.man
+	man.leave()
+	for attempt in 20:
+		if not man.is_tree:
+			_scenes._plant()
+	assert_bool(man.is_tree).is_true()
+	assert_float(man.position.distance_to(_world.player.position)).is_greater(
 		LeshyScenes.NEVER_NEARER
 	)
-	_go(Vector2(_scenes.man.position.x, _scenes.man.position.z))
-	assert_bool(not _scenes.man.here or _scenes.man.is_leaving()).is_true()
+	# In a wood with no trunks the only hidden places are those Wren does not look at.
+	assert_bool(_scenes._is_hidden(Vector2(man.position.x, man.position.z))).is_true()
+	man.wake()
+	_go(Vector2(man.position.x, man.position.z))
+	assert_bool(not man.here or man.is_leaving()).is_true()
+
+
+func test_his_trunk_comes_and_goes_only_out_of_sight() -> void:
+	_enter_ring()
+	_go(_scenes.center + Vector2(0.0, 80.0))
+	var man := _scenes.man
+	# With no camera Wren looks to -Z.
+	var before := _scenes.center + Vector2(0.0, 55.0)
+	man.stand(before, _scenes.center)
+	_scenes._visit(0.1)
+	assert_bool(man.is_tree).is_true()
+	assert_bool(_scenes._is_hidden(before)).is_false()
+	# Walked past: it is behind them, and too near to be him again.
+	_go(before + Vector2(0.0, -12.0))
+	var now := Vector2(man.position.x, man.position.z)
+	assert_bool(man.is_tree and now.distance_to(before) < 0.1).is_false()
+
+
+func test_he_waits_as_a_trunk_beside_the_stump() -> void:
+	_enter_ring()
+	_go(_scenes.center + Vector2(0.0, -40.0))
+	var man := _scenes.man
+	assert_bool(man.is_tree).is_true()
+	(
+		assert_float(Vector2(man.position.x, man.position.z).distance_to(_scenes._stump_side()))
+		. is_less(0.1)
+	)
 
 
 func test_the_coat_gives_the_path_back_but_not_the_woodcutters() -> void:

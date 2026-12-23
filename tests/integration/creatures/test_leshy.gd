@@ -23,8 +23,8 @@ func _wait(seconds: float) -> void:
 	await PhysicsTicks.run(self, roundi(seconds * Engine.physics_ticks_per_second))
 
 
-func _size() -> float:
-	return (_man.get_node("Model") as Node3D).scale.x
+func _bark() -> float:
+	return (_man._bark as ShaderMaterial).get_shader_parameter(&"grown")
 
 
 func test_every_clip_he_uses_is_in_the_model() -> void:
@@ -46,24 +46,54 @@ func test_he_throws_no_shadow() -> void:
 		)
 
 
-func test_he_grows_out_of_the_grass_and_sinks_back() -> void:
+func test_he_comes_out_of_a_trunk_and_turns_back_into_it() -> void:
 	assert_bool(_man.visible).is_false()
-	_man.appear(Vector2.ZERO, Vector2(0.0, 5.0))
-	assert_bool(_man.visible).is_true()
-	assert_float(_size()).is_less(0.1)
-	await _wait(Leshy.GROW_TIME + 0.3)
-	assert_float(_size()).is_equal_approx(1.0, 0.001)
+	_man.stand(Vector2.ZERO, Vector2(0.0, 5.0))
+	assert_bool(_man.visible and _man.is_tree).is_true()
+	assert_bool(_man.here).is_false()
+	assert_float(_bark()).is_equal(1.0)
+	_man.wake()
+	await _wait(Leshy.WAKE_TIME + 0.3)
+	assert_float(_bark()).is_equal(0.0)
+	assert_bool(_man._trunk.visible).is_false()
 	assert_str(String(_man.current_clip())).is_equal("Watch")
 	monitor_signals(_man, false)
 	_man.vanish()
-	await _wait(2.4)
+	await _wait(3.8)
 	await assert_signal(_man).is_emitted("vanished")
-	assert_bool(_man.visible).is_false()
+	# The trunk stays where he stood, until somebody takes it away out of sight.
+	assert_bool(_man.visible and _man.is_tree).is_true()
+	assert_float(_bark()).is_equal(1.0)
+	_man.leave()
+	assert_bool(_man.visible or _man.is_tree).is_false()
+
+
+## Valerio, 23 December 2026: he must never shrink again.
+func test_he_never_changes_size() -> void:
+	_man.appear(Vector2.ZERO, Vector2(0.0, 5.0))
+	_man.gesture(&"Vanish")
+	var model := _man.get_node("Model") as Node3D
+	for frame in 700:
+		await get_tree().process_frame
+		assert_vector(model.scale).is_equal(Vector3.ONE)
+		assert_vector(_man._trunk.scale).is_equal(Vector3.ONE)
+		if _man.is_tree:
+			break
+	assert_bool(_man.is_tree).is_true()
+
+
+## The bark reaches every part of him only after that part has stopped.
+func test_the_bark_climbs_on_a_still_body() -> void:
+	for clip: StringName in Leshy.BARK_CLIMBS:
+		var climbs: Vector2 = Leshy.BARK_CLIMBS[clip]
+		var length := _man._clips.get_animation(clip).length
+		assert_float(climbs.x).is_less(climbs.y)
+		assert_float(climbs.y).is_less(length)
 
 
 func test_he_walks_at_the_pace_of_his_feet() -> void:
 	_man.appear(Vector2.ZERO, Vector2(0.0, 5.0))
-	await _wait(Leshy.GROW_TIME + 0.3)
+	await _wait(Leshy.WAKE_TIME + 0.3)
 	_man.walk([Vector2(2.0, 2.0)] as Array[Vector2])
 	var last := _man.position
 	var from := Engine.get_process_frames()
@@ -92,7 +122,7 @@ func test_the_gestures_come_one_after_the_other() -> void:
 
 func test_a_blow_finds_nobody() -> void:
 	_man.appear(Vector2.ZERO, Vector2(0.0, 5.0))
-	await _wait(Leshy.GROW_TIME + 0.3)
+	await _wait(Leshy.WAKE_TIME + 0.3)
 	monitor_signals(_man, false)
 	var info := DamageInfo.new()
 	info.amount = 30.0
@@ -102,3 +132,4 @@ func test_a_blow_finds_nobody() -> void:
 	assert_str(String(_man.current_clip())).is_equal("Part")
 	await _wait(2.0)
 	assert_bool(_man.here).is_false()
+	assert_bool(_man.is_tree).is_true()

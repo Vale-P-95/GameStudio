@@ -2,8 +2,9 @@
 ## 5.2). Whoever walks into it lost walks out where they walked in: the mist closes, and opens on
 ## the same bend of the road, turned towards the clue they have not read yet.
 ##
-## Every 90 seconds a clue comes out. In between he shows himself among the trunks, never nearer
-## than 20 m, and points away from what Wren should look for. Bread and salt on the stump, or the
+## Every 90 seconds a clue comes out. In between an old broken trunk among the others turns out to
+## be him, never nearer than 20 m, and points away from what Wren should look for. The trunk is put
+## there, and taken away, only where Wren cannot see it. Bread and salt on the stump, or the
 ## coat inside out, give the path back; whoever strikes him, or a living tree, waits longer.
 ##
 ## Child of a CedarDeepWorld, beside the NpcTalk of the woodcutter's wife.
@@ -51,6 +52,20 @@ const TRAVELLED := 8.0
 ## He shows himself this far from Wren (m), and goes when they come closer than NEVER_NEARER.
 const APPEARS := Vector2(25.0, 34.0)
 const NEVER_NEARER := 20.0
+## Wren looks at the trunk this long before it moves (s).
+const TRUNK_TIME := 0.9
+## Farther than this the mist of the ring hides a trunk (m).
+const MIST_HIDES := 90.0
+## Places tried each second for the next trunk, and how far from where Wren looks (radians): first
+## those behind something, that come into view as they walk.
+const TRIES := 14
+const AHEAD := 0.6
+const ASIDE := 1.7
+## Closer than this to the stump, or to the coat once it is out, he waits for Wren there (m).
+const HOME_REACH := 60.0
+const COAT_REACH := 45.0
+## A trunk this close to Wren is the one that laughs (m).
+const LAUGHS_WITHIN := 9.0
 ## Seconds between two of his visits, and how long one lasts at most.
 const AWAY := Vector2(10.0, 18.0)
 const STAYS := 26.0
@@ -64,8 +79,16 @@ const TURNED := 0.8
 ## When Wren turns the coat he laughs this far from them (m), on the first of these sides (radians
 ## from where they look) that has this much room (m).
 const LAUGHS_FROM := 4.5
-const LAUGHS_AT: Array[float] = [0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.5, -1.5]
+const LAUGHS_AT: Array[float] = [0.7, -0.7, 1.05, -1.05, 1.5, -1.5, 1.9, -1.9, 2.4, -2.4, PI]
 const ROOM := 1.5
+## Points of his trunk that must all be out of sight for it to come or go: aside, up (m).
+const TRUNK_POINTS: Array[Vector3] = [
+	Vector3(0.0, 0.2, 0.0),
+	Vector3(0.0, 1.3, 0.0),
+	Vector3(0.0, 2.6, 0.0),
+	Vector3(-1.0, 2.1, 0.0),
+	Vector3(1.0, 2.1, 0.0),
+]
 
 ## The stump of the layout (`forest_offering_stump`) is turned so that the clear side of its top is
 ## his, across from the road.
@@ -110,6 +133,8 @@ var _mist := LeshyMist.new()
 var _bread: Node3D
 var _last := Vector2.INF
 var _away := 4.0
+var _try := 0.0
+var _coat_spot := Vector2.INF
 var _stays := 0.0
 var _seen := 0.0
 var _pointing := false
@@ -152,6 +177,8 @@ func _process(delta: float) -> void:
 	_mist.apply(_world.environment)
 	_update_stations()
 	if not lost:
+		if man.is_tree and _is_hidden(_flat(man.position)):
+			man.leave()
 		return
 	wait -= delta
 	if wait <= 0.0:
@@ -200,13 +227,15 @@ func offend() -> void:
 		wait = minf(wait + OFFENCE, LONGEST_WAIT)
 
 
-## The conversation at the stump: he comes out of the grass on the other side of it.
+## The conversation at the stump: the old trunk on the other side of it is him.
 func meet() -> void:
 	if _talk == null or is_instance_valid(_talk.balloon) or GameSession.story.leshy_path_open:
 		return
-	var place := stump.to_global(Vector3(HIS_SIDE.x, 0.0, HIS_SIDE.y))
 	man.process_mode = PROCESS_MODE_ALWAYS
-	man.appear(Vector2(place.x, place.z), Vector2(stump.position.x, stump.position.z), &"Watch")
+	if man.is_tree and _flat(man.position).distance_to(_stump_side()) < 0.1:
+		man.wake()
+	else:
+		man.appear(_stump_side(), _flat(stump.position), &"Watch")
 	_talk.talk(load(SCRIPT_PATH), MEETING)
 	_talk.balloon.line_shown.connect(_on_line)
 
@@ -215,8 +244,11 @@ func meet() -> void:
 func turn_coat() -> void:
 	if GameSession.story.leshy_path_open:
 		return
-	var from := Vector2(_wren.global_position.x, _wren.global_position.z)
-	man.appear(_free_spot(), from, &"Laugh")
+	var from := _flat(_wren.global_position)
+	if man.is_tree and _flat(man.position).distance_to(from) < LAUGHS_WITHIN:
+		man.wake(&"Laugh")
+	else:
+		man.appear(_free_spot(from, _looks(), true), from, &"Laugh")
 	man.gesture(&"Vanish")
 	GameSession.story.leshy_offered = false
 	_open_path()
@@ -322,8 +354,8 @@ func _carry_back() -> void:
 	_last = start
 	_turn_sound.play()
 	_sound_far_off(start + ahead * LAP_SOUND_FROM)
-	if man.here:
-		man.vanish()
+	# The mist is closed: nobody sees him go.
+	man.leave()
 	_away = 3.0
 	carried_back.emit(laps)
 
@@ -373,13 +405,38 @@ func _next_clue() -> void:
 	clues.show_up_to(GameSession.story.leshy_clues)
 
 
-## He comes and goes among the trunks.
+## He comes and goes among the trunks, as one of them.
 func _visit(delta: float) -> void:
-	if not man.here:
-		_away -= delta
-		if _away <= 0.0:
-			_away = 1.0
-			_show_him()
+	if man.here:
+		_watch_wren(delta)
+		return
+	_away -= delta
+	_try -= delta
+	var at := _flat(man.position)
+	var from := _flat(_wren.global_position)
+	var home := _home(from)
+	if man.is_tree:
+		var stays := at.distance_to(home) < 0.1 if home != Vector2.INF else _in_reach(at, from)
+		if not stays and _is_hidden(at):
+			man.leave()
+		elif home == Vector2.INF and _away <= 0.0 and at.distance_to(from) > NEVER_NEARER:
+			_seen = _seen + delta if _sees_him() else 0.0
+			if _seen >= TRUNK_TIME:
+				_seen = 0.0
+				_stays = STAYS
+				man.wake()
+	elif home != Vector2.INF:
+		if _is_hidden(home):
+			var toward := stump.position if home == _stump_side() else _ground(from)
+			man.stand(home, _flat(toward))
+	elif _away <= 1.0 and _try <= 0.0:
+		_try = 1.0
+		_plant()
+
+
+## He is a man, and Wren may be looking.
+func _watch_wren(delta: float) -> void:
+	if man.is_leaving():
 		return
 	_stays -= delta
 	var near := man.global_position.distance_to(_wren.global_position)
@@ -387,7 +444,7 @@ func _visit(delta: float) -> void:
 		man.vanish()
 		return
 	_seen = _seen + delta if _sees_him() else 0.0
-	if _seen < SEEN_TIME:
+	if _seen < Leshy.WAKE_TIME + SEEN_TIME:
 		return
 	_seen = -INF
 	BestiaryDiscovery.route_completed(
@@ -402,21 +459,37 @@ func _visit(delta: float) -> void:
 		man.walk([Vector2(goal.x, goal.z)] as Array[Vector2])
 
 
-## Looks for a place among the trunks that Wren sees, and has him grow there.
-func _show_him() -> void:
+## Where he waits for Wren when they are near the stump or the coat, or INF.
+func _home(from: Vector2) -> Vector2:
+	if from.distance_to(_flat(stump.position)) < HOME_REACH:
+		return _stump_side()
+	var coat: Vector2 = LeshyClues.CLUES[2]["at"]
+	if GameSession.story.leshy_clues > 2 and from.distance_to(coat) < COAT_REACH:
+		if _coat_spot == Vector2.INF:
+			# Wren will stand before the trunk, on the side of the stump: he is at their shoulder.
+			var before := (_flat(stump.position) - coat).normalized() * COAT_RADIUS
+			_coat_spot = _free_spot(coat + before, Vector3(before.x, 0.0, before.y))
+		return _coat_spot
+	return Vector2.INF
+
+
+func _in_reach(at: Vector2, from: Vector2) -> bool:
+	var far := at.distance_to(from)
+	return far > NEVER_NEARER and far < APPEARS.y + 8.0
+
+
+## Puts the next trunk where Wren cannot see it yet, but soon will.
+func _plant() -> void:
 	var from := _wren.global_position
 	var looks := _looks()
-	for i in 10:
-		var way := looks.rotated(Vector3.UP, _rng.randf_range(-0.55, 0.55))
-		var spot := from + way * _rng.randf_range(APPEARS.x, APPEARS.y)
-		var at := Vector2(spot.x, spot.z)
-		if at.distance_to(center) > radius - 4.0:
-			continue
-		spot.y = _world.height_at(at.x, at.y)
-		if not _is_clear(from + Vector3.UP * 1.5, spot + Vector3.UP * 1.3):
+	for i in TRIES:
+		var most := AHEAD if i * 3 < TRIES * 2 else ASIDE
+		var way := looks.rotated(Vector3.UP, _rng.randf_range(-most, most))
+		var at := _flat(from + way * _rng.randf_range(APPEARS.x, APPEARS.y))
+		if at.distance_to(center) > radius - 4.0 or not _has_room(at) or not _is_hidden(at):
 			continue
 		var next := clues.pending()
-		var toward := Vector2(from.x, from.z)
+		var toward := _flat(from)
 		_pointing = false
 		if next >= 0:
 			var yaw := lying_yaw(at, LeshyClues.CLUES[next]["at"])
@@ -424,31 +497,64 @@ func _show_him() -> void:
 			_pointing = absf(angle_difference(yaw, to_wren)) < TURNED
 			if _pointing:
 				toward = at + Vector2(sin(yaw), cos(yaw))
-		man.appear(at, toward, &"Watch")
-		_stays = STAYS
+		man.stand(at, toward)
 		_seen = 0.0
 		return
 
 
-## A place near Wren, as close as possible to where they look, with no trunk in it or before it.
-func _free_spot() -> Vector2:
-	var from := _wren.global_position
+## A place LAUGHS_FROM away from somebody at `from` who looks along `looks`, with no trunk in it or
+## before it. `unseen`: only where Wren does not look, so that nothing springs up before them.
+func _free_spot(from: Vector2, looks: Vector3, unseen := false) -> Vector2:
+	var eyes := _ground(from) + Vector3.UP * 1.5
+	for turn: float in LAUGHS_AT:
+		var at := from + _flat(looks.rotated(Vector3.UP, turn)) * LAUGHS_FROM
+		if unseen and not _is_hidden(at):
+			continue
+		if _has_room(at) and _is_clear(eyes, _ground(at) + Vector3.UP * (ROOM + 0.9)):
+			return at
+	return from - _flat(looks) * LAUGHS_FROM
+
+
+## No trunk and no rock within ROOM.
+func _has_room(at: Vector2) -> bool:
 	var room := SphereShape3D.new()
 	room.radius = ROOM
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = room
 	query.collision_mask = StillmereWorld.LAYER_WORLD
-	var space := _wren.get_world_3d().direct_space_state
-	for turn: float in LAUGHS_AT:
-		var spot := from + _looks().rotated(Vector3.UP, turn) * LAUGHS_FROM
-		# Above the slope: only trunks and rocks reach this high.
-		query.transform.origin = _ground(Vector2(spot.x, spot.z)) + Vector3.UP * (ROOM + 0.9)
-		if not space.intersect_shape(query, 1).is_empty():
-			continue
-		if _is_clear(from + Vector3.UP * 1.5, query.transform.origin):
-			return Vector2(spot.x, spot.z)
-	var back := from - _looks() * LAUGHS_FROM
-	return Vector2(back.x, back.z)
+	# Above the slope: only trunks and rocks reach this high.
+	query.transform.origin = _ground(at) + Vector3.UP * (ROOM + 0.9)
+	return _wren.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+## True when a trunk can come or go at `at` and Wren would not notice.
+func _is_hidden(at: Vector2) -> bool:
+	if _mist.amount > 0.98:
+		return true
+	var foot := _ground(at)
+	var camera := _wren.get_viewport().get_camera_3d()
+	var eyes := _wren.global_position + Vector3.UP * 1.7
+	if camera != null:
+		eyes = camera.global_position
+	if eyes.distance_to(foot) > MIST_HIDES:
+		return true
+	var side := (foot - eyes).cross(Vector3.UP).normalized()
+	for point: Vector3 in TRUNK_POINTS:
+		var spot := foot + side * point.x + Vector3.UP * point.y
+		var framed := absf(_flat(spot - eyes).angle_to(_flat(_looks()))) < 1.0
+		if camera != null:
+			framed = camera.is_position_in_frustum(spot)
+		if framed and _is_clear(eyes, spot):
+			return false
+	return true
+
+
+func _stump_side() -> Vector2:
+	return _flat(stump.to_global(Vector3(HIS_SIDE.x, 0.0, HIS_SIDE.y)))
+
+
+static func _flat(at: Vector3) -> Vector2:
+	return Vector2(at.x, at.z)
 
 
 ## How he must stand at `at` for his arm to point straight away from `clue`.

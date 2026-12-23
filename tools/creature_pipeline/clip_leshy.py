@@ -1,4 +1,4 @@
-"""Le clip del leshy di Cedar Deep: alto, asciutto, leggero. Non attacca mai: guarda, inganna, accetta il pane, ride senza suono, sparisce.
+"""Le clip del leshy di Cedar Deep: alto, asciutto, leggero. Non attacca mai: guarda, inganna, accetta il pane, ride senza suono, torna albero.
 
 Il passo parte dal movimento catturato di Wren (`clip_incontri.cammina`): ginocchia alte come tra le felci, busto quasi fermo, nessun rimbalzo. Il resto sono
 pose chiave con i piedi fermi. Chioma, barba e felci si muovono da sole anche senza vento (scheda in `design/bestiary/schede-dettaglio/cedar-deep.md`).
@@ -312,39 +312,45 @@ def leshy(c, S):
     dita(m, 7 + 10 * k + 5 * s_, "L")
     r["Laugh"] = chiudi(m, False, liscia=1.0, brezza=1 + 2.2 * k)
 
-    # colpito: non dolore, fronde spostate. Si apre attorno al colpo e si richiude, offeso
-    m = base(c, 1.7)
+    def albero(m, corpo_, sin, des, capo):
+        """La posa in cui diventa tronco, sempre la stessa: il guscio di corteccia (`examples/leshy/tronco.py`) è costruito su questa. Quattro curve
+        0-1 perché la corteccia sale dai piedi: prima si ferma il busto, poi le braccia fanno da rami spezzati, il capo per ultimo."""
+        corpo(m, lato=0.02 * corpo_ / c.alt, avanti=-0.01 * corpo_ / c.alt)
+        postura(m, curvo=1 - 0.7 * corpo_)
+        busto(m, piega=-5 * corpo_, gira=-16 * corpo_, inclina=5 * corpo_, quote=(0.34, 0.33, 0.33))
+        testa_ferma(m, 0.35)
+        testa(m, -10 * capo, -9 * capo, 5 + 9 * capo)
+        occhi(m, 0, -5 * capo)
+        for lato, k, fine, dita_ in (("L", sin, (0.36, -0.03, 0.40), (0.35, -0.10, 1.0)), ("R", des, (0.37, 0.10, 0.10), (0.75, 0.25, 0.75))):
+            s = 1 if lato == "L" else -1
+            m.aggiungi(f"shoulder.{lato}", Y, -s * (15 if lato == "L" else 6) * k)
+            a, k3 = np.array(RIPOSO[lato]), k[:, None]
+            arco = np.sin(np.pi * k.clip(0, 1))[:, None] * np.array([0.20, 0.12, 0.0])
+            p = m.pos(f"upper_arm.{lato}") + (a * (1 - k3) + np.array(fine) * k3 + arco) * [s, -1, 1]
+            mira_braccio(m, lato, p, np.ones(m.T), gomito=[s * 0.8, 0.45, -0.5])
+            punta_mano(m, lato, (np.array([0.10, 0.16, -1.0]) * (1 - k3) + np.array(dita_) * k3 + arco) * [s, -1, 1], 0.92, -s * 20 * k)
+            dita(m, 7 - 20 * k, lato)
+
+    # colpito: la lama trova legno. Un sussulto, e la posa da albero scatta prima che il colpo sia finito
+    m = base(c, 1.5)
     T = m.T
-    k = chiavi(T, (0, 0), (0.12, 1), (0.34, 0.85), (0.85, 0.1), (1.7, 0))
-    sf = np.exp(-3.2 * m.t) * np.sin(2 * np.pi * 2.6 * (m.t - 0.06).clip(0))
-    corpo(m, avanti=-0.075 * k / c.alt, giu=0.035 * k / c.alt, lato=(0.05 * k + 0.02 * sf) / c.alt)
-    postura(m)
-    busto(m, piega=13 * k, gira=-22 * k - 6 * sf, inclina=9 * k + 5 * sf, quote=(0.25, 0.35, 0.40))
-    testa_ferma(m, 0.45)
-    testa(m, 14 * k, 6 * k, 5 - 12 * k + chiavi(T, (0, 0), (0.7, 0), (1.2, 3), (1.7, 0)))
-    for lato, s, q in (("L", 1, 1.0), ("R", -1, 0.7)):
-        a = RIPOSO[lato]
-        braccio(m, lato, [(0, *a), (0.13, a[0] + 0.24 * q, a[1] + 0.10, a[2] + 0.20 * q), (0.36, a[0] + 0.20 * q, a[1] + 0.12, a[2] + 0.15 * q), (0.95, *a), (1.7, *a)], gomito=(0.6, 0.6, -0.4))
-        mano(m, lato, [(0, 0.10, 0.16, -1), (0.15, 0.6, 0.3, -0.5), (0.4, 0.5, 0.3, -0.6), (1.0, 0.10, 0.16, -1), (1.7, 0.10, 0.16, -1)], 0.8)
-    dita(m, 7 - 16 * k, "LR")
+    k = chiavi(T, (0, 0), (0.10, 1), (0.30, 0.5), (0.62, 0), (1.5, 0))
+    sf = np.exp(-6.0 * m.t) * np.sin(2 * np.pi * 5.0 * (m.t - 0.05).clip(0))
+    corpo(m, avanti=(-0.045 * k - 0.012 * sf) / c.alt)
+    busto(m, piega=7 * k + 3 * sf, gira=-9 * k)
+    albero(m, chiavi(T, (0, 0), (0.05, 0), (0.42, 1.06), (0.60, 1), (1.5, 1)), chiavi(T, (0, 0), (0.05, 0), (0.50, 1.07), (0.70, 1), (1.5, 1)),
+           chiavi(T, (0, 0), (0.05, 0), (0.46, 1.07), (0.66, 1), (1.5, 1)), chiavi(T, (0, 0), (0.08, 0), (0.55, 1.05), (0.75, 1), (1.5, 1)))
     r["Part"] = chiudi(m, False, liscia=0.8, brezza=1 + 2 * k)
 
-    # sparisce: raccoglie le braccia nella chioma, si china e si avvita; il gioco intanto lo fa piccolo come un filo d'erba
-    m = base(c, 1.9)
+    # si nasconde: smette di essere un uomo. Si drizza, le braccia salgono da rami, il capo si piega e resta lì; la corteccia intanto sale dai piedi
+    m = base(c, 3.2)
     T = m.T
-    k = chiavi(T, (0, 0), (0.18, -0.12), (1.15, 1), (1.9, 1.08))
-    g = chiavi(T, (0, 0), (0.18, -9), (0.7, 22), (1.35, 74), (1.9, 88))
-    corpo(m, giu=(0.03 * k.clip(-1, 0) + 0.34 * k.clip(0)) / c.alt, avanti=0.05 * k / c.alt)
-    postura(m)
-    busto(m, piega=40 * k, gira=g, quote=(0.42, 0.28, 0.30))
-    testa_ferma(m, 0.25)
-    testa(m, chiavi(T, (0, 0), (0.5, -26), (0.95, -24), (1.5, 4), (1.9, 6)), -16 * k.clip(0), 5 + 8 * k)
-    for lato, s in LATI:
-        a = RIPOSO[lato]
-        braccio(m, lato, [(0, *a), (0.20, a[0] + 0.10, a[1] + 0.02, a[2] + 0.06), (0.85, 0.02, 0.36, -0.24), (1.25, -0.13, 0.30, -0.20), (1.9, -0.14, 0.28, -0.20)], gomito=(0.85, 0.1, -0.6), gira=g.clip(0))
-        mano(m, lato, [(0, 0.10, 0.16, -1), (0.25, 0.2, 0.3, -0.9), (0.9, -0.5, 0.6, 0.5), (1.3, -0.75, 0.2, 0.45), (1.9, -0.75, 0.2, 0.45)], 0.9, gira=g.clip(0))
-    dita(m, 7 + 20 * k.clip(0), "LR")
-    r["Vanish"] = chiudi(m, False, liscia=1.6, brezza=1 + 2.5 * k.clip(0))
+    k = chiavi(T, (0, 0), (0.22, -0.05), (1.15, 1.03), (1.45, 1), (3.2, 1))
+    fremito = 0.5 * np.exp(-(((m.t - 1.5) / 0.35) ** 2)) * np.sin(2 * np.pi * 6 * m.t)
+    busto(m, gira=fremito)
+    albero(m, k, chiavi(T, (0, 0), (0.30, 0), (0.42, -0.03), (1.70, 1.03), (2.0, 1), (3.2, 1)), chiavi(T, (0, 0), (0.18, 0), (0.30, -0.03), (1.45, 1.03), (1.75, 1), (3.2, 1)),
+           chiavi(T, (0, 0), (0.7, 0), (1.9, 1.02), (2.2, 1), (3.2, 1)))
+    r["Vanish"] = chiudi(m, False, liscia=1.6, brezza=chiavi(T, (0, 1), (0.8, 2.6), (2.2, 0.3), (3.2, 0)))
 
     # si offre al libro: una mano al petto, il capo basso, poi le due mani aperte
     m = base(c, 6.0)

@@ -375,3 +375,6 @@ Legenda colonne:
 
 ### Suoni di Sasabonsam, uomo selvatico, leshy e fate (23/12/2026)
 - 39 suoni `audio/sfx/sfx_sasabonsam_*.wav`, 4 `sfx_wild_man_*.wav`, 6 `sfx_leshy_*.wav` (struck, sniff, step, woodpecker, brook, voices) e 2 `sfx_fairy_pass_*.wav`, ElevenLabs `eleven_text_to_sound_v3` (influenza 0,5), scelti da Valerio tra le versioni generate il 22 e 23/12. Creak, snap e thud del ramo sostituiscono i sintetici. Prompt completi in `assets/ai-generated/prompts/audio-sasabonsam-uomo-selvatico-2026-12-23.md`.
+
+### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
+- Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).

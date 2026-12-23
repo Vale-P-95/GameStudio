@@ -32,18 +32,21 @@ Un indizio si legge guardandolo da vicino (4,2 m) per 0,8 s. Compare solo dove W
 
 ## Il leshy nel giro
 
-- **Compare** crescendo dall'erba tra i tronchi, da 25 a 34 m, dove Wren può vederlo. Resta al massimo 26 s; torna dopo 10–18 s.
-- **Mai più vicino di 20 m**: se Wren si avvicina, torna piccolo come un filo d'erba.
+- **È uno degli alberi.** Tra i tronchi, da 25 a 34 m, c'è un vecchio tronco spezzato in più. Quando Wren lo guarda per 0,9 s la corteccia scende dalla testa ai piedi (2,4 s) ed è lui. Resta al massimo 26 s; torna dopo 10–18 s.
+- **Si nasconde tornando albero** (`Vanish`, 3,2 s): si ferma, alza le braccia, radici e corteccia gli salgono addosso dai piedi, poi il muschio; cadono foglie, il legno scricchiola e resta il tronco. Non cambia mai misura e non sfuma (richiesta di Valerio, 23 dicembre).
+- **Il tronco arriva e se ne va solo dove Wren non può vederlo**: fuori dall'inquadratura, dietro altri tronchi, oltre 90 m o nella nebbia chiusa. Se Wren si volta e poi torna a guardare, il tronco può non esserci più.
+- **Aspetta Wren vicino al ceppo** (entro 60 m) e vicino al cappotto appeso (entro 45 m), già in forma di tronco: è lui che ride o che si china sul pane.
+- **Mai più vicino di 20 m**: se Wren si avvicina, torna tronco.
 - **Non fa ombra.** Guardarlo per 1,2 s scrive la riga `no_shadow`.
 - **Svia**: quando Wren lo guarda, indica il punto opposto all'indizio da trovare. Chi se ne accorge sa dove andare. Se dalla sua posizione il gesto non può puntare giusto, cammina dietro il tronco vicino.
-- **Colpito**: la lama passa nel muschio (`Part`), lui non c'è più. Non perde niente, e nemmeno Wren.
+- **Colpito**: la lama trova legno (`Part`, 1,5 s): la corteccia si chiude in meno di un secondo e resta il tronco. Non perde niente, e nemmeno Wren.
 
 ## Le due uscite
 
 | | Pane e sale | Cappotto al rovescio |
 | --- | --- | --- |
 | Dove | Al ceppo | Al ceppo, o dal cappotto appeso (C04e) |
-| Cosa fa | Compare dall'altra parte del ceppo, guarda il pane a lungo, lo annusa, si fa da parte, si inchina e sparisce | Ride senza suono e sparisce |
+| Cosa fa | Il tronco dall'altra parte del ceppo è lui: guarda il pane a lungo, lo annusa, si fa da parte, si inchina e torna tronco | Ride senza suono e torna tronco |
 | Il sentiero | Si apre dove stava | Si apre |
 | I tre boscaioli | Escono da dove stava e tornano dalla moglie | Non escono |
 | Salvataggio | `leshy_offered = true` | `leshy_offered = false` |
@@ -52,13 +55,13 @@ In tutti e due i casi `leshy_path_open = true` e il giro finisce. Al ceppo compa
 
 ## I gesti
 
-`Idle`, `Watch`, `Walk` (1,02 m/s), `Palm`, `Mislead`, `Regard`, `StepAside`, `Laugh`, `Part`, `Vanish`, `Bow`. I gesti nella scena seguono l'inizio della riga del copione: un test avvisa se una di quelle righe cambia.
+`Idle`, `Watch`, `Walk` (1,02 m/s), `Palm`, `Mislead`, `Regard`, `StepAside`, `Laugh`, `Part`, `Vanish`, `Bow`. `Vanish` e `Part` finiscono nella stessa posa d'albero; la corteccia è un guscio a parte (`leshy_tronco.glb`, shader `leshy_bark.gdshader`). I gesti nella scena seguono l'inizio della riga del copione: un test avvisa se una di quelle righe cambia.
 
 ## Dove si regola
 
-`src/gameplay/creatures/leshy/leshy.gd` (gesti, crescita, passo), `src/levels/cedar_deep/leshy_scenes.gd` (giro, visite, patto), `leshy_clues.gd` (indizi), `leshy_mist.gd` (nebbia), `data/leshy_woodcutters.json` (i tre boscaioli).
+`src/gameplay/creatures/leshy/leshy.gd` (gesti, corteccia, foglie, passo), `src/levels/cedar_deep/leshy_scenes.gd` (giro, visite, patto), `leshy_clues.gd` (indizi), `leshy_mist.gd` (nebbia), `data/leshy_woodcutters.json` (i tre boscaioli).
 
-Suoni: `sfx_leshy_presence_01`, `_laugh_01`, `_path_turn_01`, e i tre scelti da Valerio il 23 dicembre, `_struck_01` (0,05 s di `Part`), `_sniff_01` (4,1 s di `Regard`), `_step_01` (0,6 e 1,9 s di `StepAside`). A ogni ritorno sulla strada se ne sente uno lontano, a turno, dalla parte dell'indizio da trovare: `_woodpecker_01`, `_brook_01` e `_voices_01`, le voci dei boscaioli.
+Suoni: `sfx_leshy_presence_01`, `_laugh_01`, `_path_turn_01`, e i tre scelti da Valerio il 23 dicembre, `_struck_01` (0,05 s di `Part`), `_sniff_01` (4,1 s di `Regard`), `_step_01` (0,6 e 1,9 s di `StepAside`). A ogni ritorno sulla strada se ne sente uno lontano, a turno, dalla parte dell'indizio da trovare: `_woodpecker_01`, `_brook_01` e `_voices_01`, le voci dei boscaioli. Il cambio usa anche lo scricchiolio del ramo di Sasabonsam (`sfx_sasabonsam_bough_creak`).
 
 ## Differenze dal progetto, da decidere
 

@@ -1,15 +1,17 @@
-## The leshy of Cedar Deep (design/mechanics/incontro-leshy.md): he never fights. He stands
-## among the trunks no bigger than a blade of grass or as tall as a man, watches whoever is lost,
-## points the wrong way, and takes bread and salt. Struck, he is simply no longer there.
+## The leshy of Cedar Deep (design/mechanics/incontro-leshy.md): he never fights. He watches
+## whoever is lost, points the wrong way, and takes bread and salt. When he has had enough he
+## stops being a man: he raises his arms, bark climbs over him from the feet up, and an old broken
+## trunk is left where he stood. He comes back the same way. Struck, he is wood before the blow
+## is over.
 ##
-## The node is the ground under his feet; he looks along its +Z. He casts no shadow. Where he is
-## and what he does there is decided by LeshyScenes.
+## The node is the ground under his feet; he looks along its +Z. He casts no shadow, and neither
+## does the trunk. Where he is and what he does there is decided by LeshyScenes.
 class_name Leshy
 extends Node3D
 
 ## Wren struck him.
 signal struck
-## He is as small as a blade of grass again, and cannot be seen.
+## The bark has closed over him: there is only a trunk (`is_tree`), until `leave`.
 signal vanished
 ## He got to the end of `walk`.
 signal arrived
@@ -25,12 +27,20 @@ const START_TIME := 0.5
 const REACHED := 0.25
 ## How far to his right the clip "StepAside" leaves him (m).
 const STEP_ASIDE := 0.86
-## Seconds he takes to grow out of the grass, and to sink back into it.
-const GROW_TIME := 1.9
-## Part of the clip "Vanish" in which he shrinks, from 0 to 1.
-const SHRINK_FROM := 0.35
-## His size among the blades of grass.
-const GRASS_SIZE := 0.03
+## Seconds he takes to come out of the trunk.
+const WAKE_TIME := 2.4
+## Seconds of the two clips between which the bark climbs over him, from the feet to the top.
+const BARK_CLIMBS := {&"Vanish": Vector2(0.8, 3.0), &"Part": Vector2(0.1, 0.95)}
+## Share of the bark that is there when the moss starts to follow it.
+const MOSS_FROM := 0.55
+const TRUNK := "res://assets/art/creatures/leshy/leshy_tronco.glb"
+const BARK_SHADER := preload("res://assets/art/shaders/leshy_bark.gdshader")
+const BARK_PAINT := "res://assets/art/3d/environments/trees/textures/tree_alder_bark%s.png"
+## Leaves he shakes off as he changes, and half the size of the space they fall from (m).
+const LEAVES := 90
+const LEAVES_FROM := Vector3(0.75, 0.55, 0.75)
+const LEAVES_HEIGHT := 2.1
+const CREAK := "res://audio/sfx/sfx_sasabonsam_bough_creak_%02d.wav"
 const SOUND := "res://audio/sfx/sfx_leshy_%s_%02d.wav"
 ## Sounds of the clips: clip, second, sound. Missing files are simply not heard.
 const CUES: Array[Array] = [
@@ -39,20 +49,28 @@ const CUES: Array[Array] = [
 	[&"Regard", 4.1, &"sniff"],
 	[&"StepAside", 0.6, &"step"],
 	[&"StepAside", 1.9, &"step"],
+	[&"Vanish", 0.15, &"presence"],
+	[&"Vanish", 0.75, &"creak"],
+	[&"Part", 0.12, &"creak"],
 ]
 
 ## Callable(x, z) -> float: height of the ground.
 var ground := Callable()
 ## Whom he watches; found in the group "player" when left empty.
 var wren: Node3D
-## False while he is hidden in the grass.
+## True while he is a man, or is turning into one or into a trunk.
 var here := false
+## True while there is a trunk in his place.
+var is_tree := false
 
 var _way: Array[Vector2] = []
 var _pace := 0.0
 var _wanted: Array[StringName] = []
 var _last_at := 0.0
-var _growing := false
+var _waking := false
+var _trunk: MeshInstance3D
+var _bark := ShaderMaterial.new()
+var _leaves := LeafFall.new()
 var _sounds: Dictionary[StringName, AudioStreamPlayer3D] = {}
 var _gaze := SasabonsamGaze.new()
 
@@ -71,10 +89,11 @@ func _ready() -> void:
 	# "He casts no shadow": it is the one thing that gives him away.
 	for node in _model.find_children("*", "GeometryInstance3D", true, false):
 		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_add_trunk()
+	_add_leaves()
 	for cue in CUES:
 		_add_sound(cue[2])
-	_add_sound(&"presence")
-	_hide()
+	leave()
 
 
 func _process(delta: float) -> void:
@@ -83,7 +102,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(wren):
 		wren = get_tree().get_first_node_in_group(&"player") as Node3D
 	_gaze.target = wren if current_clip() in [&"Watch", &"Idle", &"Walk", &"Bow"] else null
-	_resize()
+	_grow_bark()
 	if is_walking():
 		_walk(delta)
 	_run_cues()
@@ -97,42 +116,75 @@ func is_walking() -> bool:
 	return not _way.is_empty()
 
 
-## True from the moment he starts to sink into the grass.
+## True from the moment he starts to turn into a trunk.
 func is_leaving() -> bool:
-	return current_clip() in [&"Vanish", &"Part"] and not _growing
+	return current_clip() in [&"Vanish", &"Part"] and not _waking
 
 
-## Grows out of the grass at `at` (x, z), looking at `toward`, and goes on with `clip`.
-func appear(at: Vector2, toward: Vector2, clip: StringName = &"Watch") -> void:
-	_way.clear()
-	_wanted.assign([clip])
+## Puts the old trunk at `at` (x, z), turned as he will be when he comes out of it.
+func stand(at: Vector2, toward: Vector2) -> void:
 	position = Vector3(at.x, _height(at), at.y)
 	rotation.y = atan2(toward.x - at.x, toward.y - at.y)
-	here = true
-	show()
+	_way.clear()
+	_wanted.clear()
+	_waking = false
+	_clips.play(&"Vanish")
+	_clips.seek(_clips.get_animation(&"Vanish").length, true)
+	_become_tree()
 	_body_on(true)
-	_growing = true
+	show()
+
+
+## The trunk turns out to be him, and he goes on with `clip`.
+func wake(clip: StringName = &"Watch") -> void:
+	if not is_tree:
+		return
+	_wanted.assign([clip])
+	is_tree = false
+	here = true
+	_waking = true
 	_last_at = INF
-	_clips.play(&"Vanish", 0.0, -_clips.get_animation(&"Vanish").length / GROW_TIME, true)
-	_resize()
+	_clips.play(&"Vanish", 0.0, -_clips.get_animation(&"Vanish").length / WAKE_TIME, true)
 	_sounds[&"presence"].play()
+	_sounds[&"creak"].play()
+	_leaves.shake_down()
 
 
-## Sinks back into the grass. Does nothing when he is already going.
+## Comes out of a trunk at `at` (x, z), looking at `toward`, and goes on with `clip`. For when no
+## trunk could be put there before Wren looked: otherwise `stand`, then `wake`.
+func appear(at: Vector2, toward: Vector2, clip: StringName = &"Watch") -> void:
+	stand(at, toward)
+	wake(clip)
+
+
+## Turns into a trunk. Does nothing when he is already doing it.
 func vanish() -> void:
 	if not here or is_leaving():
 		return
 	_way.clear()
 	_wanted.clear()
-	_growing = false
-	_play(&"Vanish", 0.2)
+	_waking = false
+	_play(&"Vanish", 0.35)
+	_leaves.shake_down()
+
+
+## Neither man nor trunk: only for when nobody can see the place.
+func leave() -> void:
+	here = false
+	is_tree = false
+	_waking = false
+	_way.clear()
+	_wanted.clear()
+	_clips.stop()
+	_body_on(false)
+	hide()
 
 
 ## Plays a gesture, after the one he is making. Loops give way at once.
 func gesture(clip: StringName) -> void:
 	if not here or is_leaving():
 		return
-	if _growing or is_walking() or not current_clip() in LOOPS:
+	if _waking or is_walking() or not current_clip() in LOOPS:
 		_wanted.append(clip)
 	elif current_clip() != clip:
 		_play(clip)
@@ -140,20 +192,25 @@ func gesture(clip: StringName) -> void:
 
 ## Walks through `way` (x, z) and goes back to watching.
 func walk(way: Array[Vector2]) -> void:
-	if way.is_empty() or not here or is_leaving() or _growing:
+	if way.is_empty() or not here or is_leaving() or _waking:
 		return
 	_way = way.duplicate()
 	_pace = 0.0
 	_play(&"Walk", 0.4)
 
 
-## Hurtbox hook: a blow finds only moss and wind.
+## Hurtbox hook: a blow finds only wood.
 func filter_hit(info: DamageInfo) -> bool:
-	if info.attacker != null and info.attacker.is_in_group(&"player") and not is_leaving():
+	var by_wren := info.attacker != null and info.attacker.is_in_group(&"player")
+	if by_wren and is_tree:
+		_sounds[&"struck"].play()
+		struck.emit()
+	elif by_wren and here and not is_leaving():
 		_way.clear()
 		_wanted.clear()
-		_growing = false
+		_waking = false
 		_play(&"Part", 0.06)
+		_leaves.shake_down()
 		struck.emit()
 	return false
 
@@ -164,11 +221,11 @@ func _play(clip: StringName, blend := BLEND) -> void:
 
 
 func _on_clip_finished(clip: StringName) -> void:
-	if clip == &"Vanish" and not _growing or clip == &"Part":
-		_hide()
+	if clip == &"Vanish" and not _waking or clip == &"Part":
+		_become_tree()
 		vanished.emit()
 		return
-	_growing = false
+	_waking = false
 	var blend := BLEND
 	if clip == &"StepAside":
 		# The clip leaves his body to the right of the node: the node catches up.
@@ -186,26 +243,29 @@ func _on_clip_finished(clip: StringName) -> void:
 		_clips.advance(0.0)
 
 
-func _hide() -> void:
+## The last frame of the clip stays: his hair hangs out of the bark like moss.
+func _become_tree() -> void:
 	here = false
-	_growing = false
+	is_tree = true
 	_way.clear()
 	_wanted.clear()
-	_clips.stop()
-	_body_on(false)
-	hide()
+	_clips.pause()
+	_set_bark(1.0)
 
 
-## As tall as the clip "Vanish" says: whole at first, then down into the grass.
-func _resize() -> void:
-	var size := 1.0
-	if current_clip() == &"Vanish":
-		var t := _clips.current_animation_position / _clips.current_animation_length
-		size = lerpf(1.0, GRASS_SIZE, smoothstep(SHRINK_FROM, 1.0, t))
-	elif current_clip() == &"Part":
-		var t := _clips.current_animation_position / _clips.current_animation_length
-		size = lerpf(1.0, GRASS_SIZE, smoothstep(0.55, 1.0, t))
-	_model.scale = Vector3.ONE * size
+## The bark is where the clip says: it climbs after each part of him has stopped moving.
+func _grow_bark() -> void:
+	var climbs: Vector2 = BARK_CLIMBS.get(current_clip(), Vector2.ZERO)
+	if climbs == Vector2.ZERO:
+		_set_bark(0.0)
+	else:
+		_set_bark(smoothstep(climbs.x, climbs.y, _clips.current_animation_position))
+
+
+func _set_bark(grown: float) -> void:
+	_trunk.visible = grown > 0.0
+	_bark.set_shader_parameter(&"grown", grown)
+	_bark.set_shader_parameter(&"moss_grown", smoothstep(MOSS_FROM, 1.0, grown))
 
 
 ## He always goes the way he looks, and turns as he goes: no foot ever slides sideways.
@@ -244,10 +304,38 @@ func _height(at: Vector2) -> float:
 	return float(ground.call(at.x, at.y)) if ground.is_valid() else position.y
 
 
-## Nobody bumps into a man as small as a blade of grass, or strikes him.
+## Nobody bumps into him, or strikes him, where he is not.
 func _body_on(on: bool) -> void:
 	($Body/CollisionShape3D as CollisionShape3D).set_deferred(&"disabled", not on)
 	($Hurtbox/CollisionShape3D as CollisionShape3D).set_deferred(&"disabled", not on)
+
+
+func _add_trunk() -> void:
+	var model := (load(TRUNK) as PackedScene).instantiate()
+	_trunk = model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	_trunk.owner = null
+	_trunk.get_parent().remove_child(_trunk)
+	model.free()
+	_trunk.name = "Trunk"
+	add_child(_trunk)
+	_trunk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_bark.shader = BARK_SHADER
+	_bark.set_shader_parameter(&"bark_tex", load(BARK_PAINT % ""))
+	_bark.set_shader_parameter(&"bark_normal", load(BARK_PAINT % "_normal"))
+	_trunk.material_override = _bark
+
+
+## The leaves of the Wild Man, fewer and closer: these come off him, not off a whole crown.
+func _add_leaves() -> void:
+	_leaves.name = "Leaves"
+	add_child(_leaves)
+	_leaves.amount = LEAVES
+	_leaves.explosiveness = 0.35
+	_leaves.position.y = LEAVES_HEIGHT
+	var way := _leaves.process_material as ParticleProcessMaterial
+	way.emission_box_extents = LEAVES_FROM
+	way.initial_velocity_min = 0.2
+	way.initial_velocity_max = 0.8
 
 
 func _add_sound(sound: StringName) -> void:
@@ -261,8 +349,9 @@ func _add_sound(sound: StringName) -> void:
 	var takes := AudioStreamRandomizer.new()
 	takes.random_pitch = 1.05
 	var n := 1
-	while ResourceLoader.exists(SOUND % [sound, n]):
-		takes.add_stream(-1, load(SOUND % [sound, n]))
+	var path := CREAK if sound == &"creak" else SOUND.replace("%s", sound)
+	while ResourceLoader.exists(path % n):
+		takes.add_stream(-1, load(path % n))
 		n += 1
 	player.stream = takes if n > 1 else null
 	add_child(player)

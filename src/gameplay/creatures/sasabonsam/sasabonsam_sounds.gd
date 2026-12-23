@@ -83,8 +83,7 @@ func _listen() -> void:
 			_add_player(cue[1])
 	for sound in EVENTS:
 		_add_player(sound)
-	_hooks.broken.connect(play.bind(&"hooks_break"))
-	_hooks.broken.connect(play.bind(&"rage"))
+	_hooks.broken.connect(_on_hooks_broken)
 	Events.hit_landed.connect(_on_hit_landed)
 
 
@@ -109,6 +108,12 @@ func _on_hit_landed(info: DamageInfo) -> void:
 	elif info.target == _him and _hooks.hp < _hooks_hp:
 		_hooks_hp = _hooks.hp
 		play(&"foot_hit")
+
+
+## One handler for both sounds: a signal takes the same method only once, whatever is bound to it.
+func _on_hooks_broken() -> void:
+	play(&"hooks_break")
+	play(&"rage")
 
 
 func _add_player(sound: StringName) -> void:
