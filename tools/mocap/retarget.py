@@ -403,6 +403,10 @@ if MODE == "roll":
     a_, b_ = max(spans(low), key=lambda s_: H[s_[0]:s_[1] + 1, 2].max() - H[s_[0]:s_[1] + 1, 2].min())
     a_, b_ = max(a_ - 10, 0), min(b_ + int(os.environ.get("TAIL", 6)), T - 1)
     ids = np.linspace(a_, b_, int(os.environ.get("LEN", 27))).round().astype(int)
+    if "KNOTS" in os.environ:  # "source frame:clip frame,...": own pace for load, roll and exit
+        src_k, out_k = zip(*(map(int, k.split(":")) for k in os.environ["KNOTS"].split(",")))
+        ids = np.interp(np.arange(out_k[-1] + 1), out_k, src_k).round().astype(int)
+        a_, b_ = src_k[0], src_k[-1]
     frames = [pose_frame(f, H[f] * np.array([0, 0, 1]), {S: A[S][f] - H[f] * np.array([1, 1, 0]) for S in A})
               for f in ids]
     limit_pops(frames)
