@@ -19,6 +19,9 @@ func test_every_opaque_part_is_painted_and_lights_are_not() -> void:
 			for surface in mesh.mesh.get_surface_count():
 				var worn := mesh.get_active_material(surface)
 				var plain := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+				if plain == null:
+					# Water of the dish and the like: added by code, with a shader of its own.
+					continue
 				if not CreaturePaint.takes_paint(plain):
 					assert_bool(worn is ShaderMaterial).is_false()
 					continue
