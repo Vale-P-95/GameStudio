@@ -4,7 +4,7 @@
 ## Usage (windowed, Forward+):
 ##   godot --path . --resolution 1920x1080 --disable-vsync \
 ##     res://tools/godot/creature_level_check.tscn -- <land> <creature> <out> [shots|fight|cost|pan]
-##     [seconds=<n>] [hour=<0-24>] [noink] [cinema]
+##     [seconds=<n>] [hour=<0-24>] [noink] [cinema] [far=<x>] [lift=<x>]
 ## `shots` freezes the creature in its idle and saves the game view, a side view with Wren next
 ## to it and the feet. `fight` lets its brain run against a Wren who walks up, strikes and
 ## dodges, and writes the frame times to <out>/<creature>_fight.json.
@@ -87,7 +87,9 @@ func _ready() -> void:
 		_strip_ink()
 	await _meet(id)
 	if args.has("pan"):
-		await _pan(_number(args, "seconds=", 5.0))
+		await _pan(
+			_number(args, "seconds=", 5.0), _number(args, "far=", 1.0), _number(args, "lift=", 0.12)
+		)
 	elif args.has("cost"):
 		await _cost(id, out)
 	elif args.has("fight"):
@@ -325,7 +327,7 @@ func _floor(from: Vector3) -> float:
 	return _ground(from) if hit.is_empty() else (hit["position"] as Vector3).y
 
 
-func _pan(seconds: float) -> void:
+func _pan(seconds: float, far: float, lift: float) -> void:
 	for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		(node as CanvasLayer).visible = false
 	_player.global_position += _side.cross(Vector3.UP) * -12.0
@@ -335,8 +337,8 @@ func _pan(seconds: float) -> void:
 	add_child(_camera)
 	_camera.make_current()
 	var box := _box(_body)
-	var target := box.get_center() + Vector3.UP * box.size.y * 0.12
-	var away := maxf(box.size.y * 1.9, maxf(box.size.x, box.size.z) * 1.3)
+	var target := box.get_center() + Vector3.UP * box.size.y * lift
+	var away := maxf(box.size.y * 1.9, maxf(box.size.x, box.size.z) * 1.3) * far
 	var played := 0.0
 	while played < seconds:
 		var turn := lerpf(-0.45, 0.55, smoothstep(0.0, 1.0, played / seconds))
@@ -352,7 +354,7 @@ func _cost(id: String, out: String) -> void:
 	RenderingServer.viewport_set_measure_render_time(rid, true)
 	var report := {
 		"window": str(get_window().size),
-		"picture": str(get_viewport().get_texture().get_size()),
+		"picture": str(get_viewport().get_texture().get_image().get_size()),
 		"scale_3d": get_viewport().scaling_3d_scale,
 		"msaa": get_viewport().msaa_3d,
 	}

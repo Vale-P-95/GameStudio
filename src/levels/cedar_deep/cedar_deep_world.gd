@@ -96,6 +96,9 @@ const BOUGH_RADIUS := 0.42
 ## How far along the bough his feet are, from the bark, and how deep the hooks bite (m).
 const SASABONSAM_PERCH := 2.6
 const HOOK_BITE := 0.3
+## His coat is painted for the light of a studio: in the shade of the crowns it turned black and
+## hid his face. This brings back the brown of the concept.
+const SASABONSAM_COAT := Color(2.1, 1.95, 1.8)
 const AUDIO_DIR := "res://audio/"
 const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
@@ -565,6 +568,11 @@ func _build_cedar_creatures() -> void:
 	var body := (load(MODEL_SASABONSAM) as PackedScene).instantiate() as Node3D
 	watcher.add_child(body)
 	CreatureInk.apply(body)
+	for node in body.find_children("*", "MeshInstance3D", true, false):
+		# The copies made for the line, not the imported material.
+		var skin := (node as MeshInstance3D).get_surface_override_material(0) as BaseMaterial3D
+		if skin != null:
+			skin.albedo_color = SASABONSAM_COAT
 	var shape := BoxShape3D.new()
 	shape.size = SASABONSAM_SIZE
 	var collider := CollisionShape3D.new()
