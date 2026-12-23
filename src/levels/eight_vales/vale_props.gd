@@ -288,29 +288,32 @@ func _herb_bunch(top: Vector3) -> void:
 
 ## A sheet over the rail, longer on one side, in soft vertical folds.
 func _hung_cloth(top: Vector3, width: float, drop: float, dye: Color) -> void:
-	var cols := 6
+	var cols := 12
 	var phase := _rng.randf() * TAU
 	var frays := _rng.randf_range(0.01, 0.07)
 	for face: int in [-1, 1]:
 		var long := drop * _rng.randf_range(0.55, 1.0)
 		var rows: Array[PackedVector3Array] = []
-		for r in 4:
-			var part := r / 3.0
+		for r in 7:
+			var part := r / 6.0
 			var row := PackedVector3Array()
 			for c in cols + 1:
 				var x := top.x + (float(c) / cols - 0.5) * width * (1.0 - 0.12 * sin(part * PI))
-				var fold := sin(c * 2.1 + phase) * 0.045 * part
-				var hem := _rng.randf_range(-frays, frays) if r == 3 else 0.0
+				var fold := sin(c * 1.55 + phase) * 0.095 * sqrt(part)
+				fold += sin(part * 9.0 + c * 0.7 + phase) * 0.018
+				var hem := _rng.randf_range(-frays, frays) if r == 6 else 0.0
 				row.append(
 					Vector3(
 						x, top.y - long * part + hem, top.z + face * (0.04 + part * 0.03) + fold
 					)
 				)
 			rows.append(row)
-		for r in 3:
+		for r in 6:
 			for c in cols:
-				var tone := dye.darkened(0.14 if c % 2 == 0 else 0.0)
-				if r == 2 and c % 3 == 0:
+				# Troughs of the folds take the shadow, crests the light.
+				var depth := face * sin((c + 0.5) * 1.55 + phase)
+				var tone := dye.darkened(clampf(0.16 - 0.22 * depth, 0.0, 0.34))
+				if r == 4 and c % 5 < 2:
 					tone = tone.lightened(0.10)
 				_quad(
 					rows[r][c],
@@ -592,22 +595,34 @@ func _lantern(hook: Vector3, form: int) -> void:
 	var high := size * (2.4 if form == 2 else 2.0)
 	var centre := hook + Vector3.DOWN * (high * 0.5 + 0.08)
 	var paper := _pick(PAPER)
-	var sides: int = [4, 9, 6][form]
-	var bulge: float = [1.0, 1.25, 1.05][form]
+	var sides: int = [4, 12, 6][form]
+	var bulge: float = [1.0, 1.28, 1.08][form]
 	var spin := PI / 4 if form == 0 else _rng.randf()
-	var levels: Array[Vector2] = [Vector2(0.72, -0.5), Vector2(bulge, 0.0), Vector2(0.72, 0.5)]
-	for band in 2:
+	# A rounded profile, lit from inside: bright at the waist, dim towards the frames.
+	var levels: Array[Vector2] = [
+		Vector2(0.66, -0.5),
+		Vector2(0.94, -0.3),
+		Vector2(1.0, 0.0),
+		Vector2(0.94, 0.3),
+		Vector2(0.66, 0.5)
+	]
+	if form == 0:
+		levels = [Vector2(0.8, -0.5), Vector2(1.0, -0.25), Vector2(1.04, 0.0), Vector2(1.0, 0.25), Vector2(0.8, 0.5)]
+	var dim: Array[float] = [0.28, 0.02, 0.06, 0.34]
+	for band in levels.size() - 1:
 		var lower := _ring(
-			centre, Vector2(levels[band].x * size, levels[band].y * high), sides, spin
+			centre, Vector2(levels[band].x * size * bulge, levels[band].y * high), sides, spin
 		)
 		var upper := _ring(
-			centre, Vector2(levels[band + 1].x * size, levels[band + 1].y * high), sides, spin
+			centre, Vector2(levels[band + 1].x * size * bulge, levels[band + 1].y * high), sides, spin
 		)
 		for i in sides:
 			var j := (i + 1) % sides
-			var tone := paper.darkened(0.12) if i % 2 == 0 else paper
+			var tone := paper.darkened(dim[band] + (0.16 if i % 2 == 0 else 0.0))
 			_glow_quad(lower[i], lower[j], upper[j], upper[i], centre, tone)
-			_beam(lower[i], upper[i], 0.007, 0.007, 3, IRON)
+			_beam(lower[i], upper[i], 0.008, 0.008, 3, IRON)
+			if band > 0:
+				_beam(lower[i], lower[j], 0.004, 0.004, 3, IRON)
 	var cap := centre + Vector3.UP * high * 0.5
 	var roof := SLATE if form != 1 else Color("#9E3A28")
 	_beam(cap, cap + Vector3.UP * 0.07, size * 1.25, size * 0.2, maxi(sides, 4), roof, roof)

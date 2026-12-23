@@ -32,6 +32,8 @@ WISHED = [
     ("plume_grass", 34.0, 24.0), ("plume_grass", -34.0, 66.0), ("plume_grass", 0.0, -90.0), ("stump_sapling", -24.0, 50.0),
     ("stump_fern", -22.0, -72.0), ("log_roots", -34.0, 40.0), ("log_arch", -30.0, 16.0), ("toadstools", -32.0, 44.0),
     ("toadstools", -24.0, -76.0),
+    # Neve rimasta in cima al crinale (vedute 150-153).
+    ("snow_patch", -10.0, -104.0), ("snow_patch", 2.0, -112.0), ("snow_patch", -2.0, -122.0), ("snow_patch", 12.0, -128.0), ("snow_patch", 26.0, -132.0), ("snow_patch", -14.0, -92.0),
 ]# Tavole 136 e 139-141: pezzi grandi, fuori dalla gola (che è al limite dei millisecondi).
 LARGE = [
     ("ruin_tower", -30.0, 30.0), ("fallen_pieces", -24.0, 34.0), ("ruin_wall_tree", -38.0, 46.0), ("ruin_plinth", -24.0, 22.0),
@@ -65,6 +67,34 @@ def away(point, a, b):
     return float(np.linalg.norm(p - near)), near
 
 
+def edges(paths, ground, built):
+    """Vedute 150-153: paletti con catena sulla strada d'arrivo, ringhiera rossa nel borgo, dove il fianco scende."""
+    found = []
+    for line, piece in (("road_in", "chain_post"), ("village_street", "red_rail"), ("west_return", "red_rail"), ("vale_path", "red_rail")):
+        points = [np.array((p[0], p[-1]), float) for p in paths[line]["pts"]]
+        walked = 0.0
+        for a, b in zip(points, points[1:]):
+            length = float(np.linalg.norm(b - a))
+            along = (b - a) / max(length, 1e-6)
+            side = np.array((-along[1], along[0]))
+            step = walked
+            while step < length:
+                spot = a + along * step
+                sides = [(ground(*spot) - ground(*(spot + side * s * 5.0)), s) for s in (1, -1) if abs(ground(*(spot + side * s * 2.1)) - ground(*spot)) < 0.4]
+                drop, sign = max(sides, default=(0.0, 1))
+                if drop > 1.0:
+                    here = spot + side * sign * 2.1
+                    ends = [here + along * d for d in (-1.55, 0.0, 1.55)]
+                    ways = [((p["pts"][i][0], p["pts"][i][-1]), (p["pts"][i + 1][0], p["pts"][i + 1][-1])) for p in paths.values() for i in range(len(p["pts"]) - 1)]
+                    clear = all(away(e, a0, b0)[0] > 1.7 for e in ends for a0, b0 in ways) and not any(math.hypot(here[0] - x, here[1] - z) < 4.5 for x, z in built)
+                    if clear and not any(math.hypot(here[0] - o["x"], here[1] - o["z"]) < 2.9 for o in found):
+                        yaw = math.degrees(math.atan2(-along[1], along[0]))
+                        found.append({"k": f"mountain_{piece}", "x": round(float(here[0]), 2), "z": round(float(here[1]), 2), "yaw": round(yaw, 1), "zone": "village" if line == "village_street" else "vale"})
+                step += 3.1
+            walked = step - length
+    return found
+
+
 def main():
     layout = json.loads((DATA / "eight_vales_layout.json").read_text())
     kinds = json.loads((DATA / "eight_vales_objects.json").read_text())["kinds"]
@@ -88,7 +118,7 @@ def main():
     wet = list(segments(layout["lines"]["river"] + layout["lines"]["brook"] + layout["lines"]["rice_rows"]))
     taken = []
     for thing in layout["objects"]:
-        if thing["k"].startswith(tuple(f"mountain_{n}" for n, _, _ in WISHED + LARGE)) or any(s in thing["k"] for s in SOFT):
+        if thing["k"].startswith(tuple(f"mountain_{n}" for n, _, _ in WISHED + LARGE) + ("mountain_red_rail", "mountain_chain_post", "mountain_snow_patch")) or any(s in thing["k"] for s in SOFT):
             continue
         span = kinds.get(thing["k"], {}).get("size", [1.0, 1.0, 1.0])
         radius = 0.9 if any(s in thing["k"] for s in ("bamboo", "maple", "pine")) else 0.45 * max(span[0], span[2]) * thing.get("s", 1.0)
@@ -127,11 +157,12 @@ def main():
             yaw = (index * 137.5) % 360.0
         out.append({"k": f"mountain_{name}", "x": round(x, 2), "z": round(z, 2), "yaw": round(yaw, 1), "zone": zone})
         taken.append((x, z, radius))
+    out += edges(layout["paths"], ground, [(o["x"], o["z"]) for o in layout["objects"] if any(w in o["k"] for w in ("stairs", "bridge", "gallery"))])
     (HERE / "props_placed.json").write_text(json.dumps(out + FIXED, indent=1) + "\n")
-    for name in sorted({n for n, _, _ in WISHED + LARGE} | {"crag_arch"}):
+    for name in sorted({n for n, _, _ in WISHED + LARGE} | {"crag_arch", "red_rail", "chain_post", "snow_patch"}):
         key = f"mountain_{name}"
         span = glb_size(name)
-        kinds_line = {"kit": key, "shape": "", "size": span, "collide": "kit", "visible_to": 420 if max(span) > 3.0 else 95 if max(span) < 2.5 else 160, "shadow": True}
+        kinds_line = {"kit": key, "shape": "", "size": span, "collide": "kit", "visible_to": 140 if name in ("red_rail", "chain_post", "snow_patch") else 420 if max(span) > 3.0 else 95 if max(span) < 2.5 else 160, "shadow": True}
         print(json.dumps(key) + ": " + json.dumps(kinds_line))
     print("posti", len(out), "senza posto", missing)
 
