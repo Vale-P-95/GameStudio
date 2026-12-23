@@ -44,6 +44,22 @@ func test_a_blow_does_not_cut_in(id: String, test_parameters := CREATURES) -> vo
 	)
 
 
+## Worn out, it still chases at its own pace, dragging itself.
+# gdlint: disable=unused-argument
+func test_a_worn_out_chase_limps(id: String, test_parameters := CREATURES) -> void:
+	var path := "res://src/gameplay/creatures/%s/%s.tscn" % [id, id]
+	var creature := auto_free((load(path) as PackedScene).instantiate()) as Creature
+	add_child(creature)
+	await PhysicsTicks.run(self, 3)
+	var animator := creature.get_node("CreatureAnimator") as CreatureAnimator
+	var chase := creature.data.run_speed * Creature.CRACKED_PACE
+	assert_str(String(animator.tired_clip(0.0))).is_equal("TiredIdle")
+	assert_str(String(animator.tired_clip(chase))).is_equal("TiredRun")
+	assert_str(String(animator.tired_clip(chase * creature.data.phase_two_speed_scale))).is_equal(
+		"TiredRun"
+	)
+
+
 func _pose(skeleton: Skeleton3D) -> Array[Quaternion]:
 	var pose: Array[Quaternion] = []
 	for i in skeleton.get_bone_count():

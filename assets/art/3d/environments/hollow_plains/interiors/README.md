@@ -79,6 +79,15 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `ev_slope_house` | Eight Vales, casa sul pendio | 6,2 x 5,8 x 4,55 | 330.380 | 26 | fuori |
 | `ev_balcony_house` | Eight Vales, casa col balcone | 6,0 x 5,5 x 2,8 | 175.670 | 29 | fuori, `ev_balcony_up` |
 | `ev_balcony_up` | Eight Vales, casa col balcone, piano di sopra | 6,0 x 5,5 x 3,95 | 153.549 | 16 | fuori, `ev_balcony_house` |
+| `nr_loft_room` | Narrows, casa alta, stanza sul mare | 6,8 x 5,9 x 4,05 | 331.891 | 31 | fuori |
+| `nr_net_store` | Narrows, casa alta, magazzino delle reti | 6,4 x 5,6 x 2,85 | 218.684 | 24 | fuori |
+| `nr_drum_house` | Narrows, casa dei tamburi | 6,2 x 5,6 x 2,8 | 162.633 | 31 | fuori, `nr_drum_up` |
+| `nr_drum_up` | Narrows, casa dei tamburi, piano di sopra | 6,2 x 5,6 x 3,95 | 244.327 | 16 | `nr_salt_up`, `nr_drum_house` |
+| `nr_salt_house` | Narrows, casa del sale | 6,4 x 5,5 x 2,75 | 184.236 | 43 | fuori, `nr_salt_up` |
+| `nr_salt_up` | Narrows, casa del sale, piano di sopra | 6,4 x 5,5 x 3,95 | 211.328 | 16 | `nr_drum_up`, `nr_salt_house` |
+| `nr_shell_shop` | Narrows, bottega delle conchiglie | 6,4 x 5,8 x 2,8 | 361.785 | 44 | fuori, `nr_shell_up` |
+| `nr_shell_up` | Narrows, bottega delle conchiglie, piano di sopra | 6,6 x 5,8 x 4,45 | 286.723 | 27 | `nr_shell_shop` |
+| `nr_hull_cabin` | Narrows, cabina nello scafo | 7,0 x 5,1 x 3,4 | 161.487 | 33 | fuori |
 
 ## Misure: tutto sta su Wren
 
@@ -90,6 +99,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - Hollow Plains: da 1,15 a 1,4 in pianta secondo la stanza (`SPACE`), con le case esterne nella stessa scala (`s` in `hollow_plains_layout.json`). Restano come prima `tithe_barn` e `keep_undercroft`, che erano già ampie.
 
 - **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
+- **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
 - **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
 
 ## Uso in Godot
@@ -145,6 +155,9 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
 - **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
 - **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda). Torretta e padiglione restano chiusi finché non hanno le misure finali.
+- **Narrows**: `src/levels/narrows/data/narrows_rooms.json`, stesso formato. Tamburi e sale comunicano al piano di sopra attraverso la galleria coperta, che dalla strada non si raggiunge.
+
+Eight Vales e Narrows leggono la loro tabella con `HouseRooms` (`src/levels/interiors/house_rooms.gd`).
 
 Una stanza con due porte sulla strada ha due uscite, `outside` e `outside_<nome>`: il campo `way` dell'anta dice da quale si entra e si esce (bottega d'angolo, bottega del tè).
 
