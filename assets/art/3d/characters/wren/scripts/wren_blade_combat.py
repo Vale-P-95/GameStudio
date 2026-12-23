@@ -866,33 +866,85 @@ def limit_arm(side, last):
         update()
 
 
-# Clips whose arm snaps are spread over neighbour frames. A fist that changes
-# side on the haft must slide round it, not jump.
-SOFTENED = ("Maul_", "Flail_", "Hook_", "Pole_Slam", "Crossbow_Reload")
-SOFT_STEP = math.radians(24.0)  # the most an arm bone turns in one frame at 60 fps
+# No joint of an arm turns faster than this in one frame at 60 fps: under the
+# 45 degrees per 1/30 s of tools/audit/wren_motion_check.py.
+SOFTENED = ("Pole_", "Blade_", "Bow_", "Sling_", "Dodge_", "Maul_", "Flail_", "Hook_", "Twin_", "Crossbow_")
+SOFT_STEP = math.radians(21.0)
+ARM_CHAIN = [n for n in ORDER if n in ARMS or "f_" in n or "thumb" in n or n.startswith("DEF-spine")]
 
 
 def soften(data):
-    """Average the arm bones' turns where they are faster than SOFT_STEP,
-    leaving the first and last frames as written."""
-    for n in ARMS:
-        keys = data[n]
-        for _ in range(60):
-            quats = [q.copy() for _, q, _ in keys]
-            fast = set()
-            for f in range(1, len(quats)):
-                if abs(quats[f - 1].dot(quats[f])) < math.cos(SOFT_STEP / 2):
-                    fast.update((f - 1, f))
-            fast -= {0, len(quats) - 1}
-            if not fast:
-                break
-            for f in fast:
-                mid = quats[f]
+    """Where a shoulder, arm or finger turns too fast in the world, average the
+    arm's own turns with the frames around, so a strike keeps its path but takes
+    one or two frames more. The first and last frames stay as written."""
+    last = len(data[ORDER[0]]) - 1
+    for _ in range(200):
+        seen = []
+        for f in range(last + 1):
+            for n in ORDER:
+                _, q, at = data[n][f]
+                PB[n].matrix_basis = Matrix.LocRotScale(at, q, None)
+            update()
+            seen.append({n: PB[n].matrix.to_quaternion() for n in ARM_CHAIN})
+        fast = {}
+        for f in range(1, last + 1):
+            for n in ARM_CHAIN:
+                if abs(seen[f - 1][n].dot(seen[f][n])) < math.cos(SOFT_STEP / 2):
+                    # A torso that whips round carries both arms with it.
+                    side = "T" if n.startswith("DEF-spine") else n[-1]
+                    for near in (f - 2, f - 1, f, f + 1):
+                        if 0 < near < last:
+                            fast.setdefault(near, set()).add(side)
+        if not fast:
+            return
+        old = {n: [q.copy() for _, q, _ in data[n]] for n in ARM_CHAIN}
+        for f, sides in fast.items():
+            for n in ARM_CHAIN:
+                if ("T" if n.startswith("DEF-spine") else n[-1]) not in sides:
+                    continue
+                mid = old[n][f]
                 total = [2.0 * c for c in mid]
-                for near in (quats[f - 1], quats[f + 1]):
+                for near in (old[n][f - 1], old[n][f + 1]):
                     sign = 1.0 if near.dot(mid) >= 0 else -1.0
                     total = [t + sign * c for t, c in zip(total, near)]
-                keys[f] = (keys[f][0], Quaternion(total).normalized(), keys[f][2])
+                data[n][f] = (data[n][f][0], Quaternion(total).normalized(), data[n][f][2])
+
+
+def retime(data):
+    """Give more frames to the steps where the body itself whips round, and take
+    them from the slow ones. Every bone moves on the same new clock, so hands,
+    grips and planted feet stay as posed and the clip keeps its length."""
+    last = len(data[ORDER[0]]) - 1
+    for _ in range(12):
+        seen = []
+        for f in range(last + 1):
+            for n in ORDER:
+                _, q, at = data[n][f]
+                PB[n].matrix_basis = Matrix.LocRotScale(at, q, None)
+            update()
+            seen.append([PB[n].matrix.to_quaternion() for n in ORDER])
+        need = [max(2.0 * math.acos(min(abs(a.dot(b)), 1.0)) for a, b in zip(seen[f], seen[f + 1]))
+                / SOFT_STEP for f in range(last)]
+        if max(need) <= 1.02:
+            return
+        # Frames a step asks for; the slow steps share what is left.
+        slow = [i for i, w in enumerate(need) if w <= 1.0]
+        over = sum(w - 1.0 for w in need if w > 1.0)
+        share = max(1.0 - over / len(slow), 0.6)
+        width = [max(w, 1.0) if w > 1.0 else share for w in need]
+        clock = [0.0]
+        for w in width:
+            clock.append(clock[-1] + w * last / sum(width))
+        old = {n: list(keys) for n, keys in data.items()}
+        i = 0
+        for f in range(1, last):
+            while clock[i + 1] < f:
+                i += 1
+            s = (f - clock[i]) / (clock[i + 1] - clock[i])
+            for n in ORDER:
+                _, qa, a = old[n][i]
+                _, qb, b = old[n][i + 1]
+                data[n][f] = (f, qa.slerp(qb, s), a.lerp(b, s))
 
 
 def record(name, posed, loop=False):
@@ -925,6 +977,7 @@ def record(name, posed, loop=False):
             ]
     if name.startswith(SOFTENED):
         soften(data)
+        retime(data)
     action = bpy.data.actions.new(name)
     slot = action.slots.new(id_type="OBJECT", name="Rig")
     bag = anim_utils.action_ensure_channelbag_for_slot(action, slot)
