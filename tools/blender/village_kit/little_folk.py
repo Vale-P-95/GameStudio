@@ -79,3 +79,104 @@ def forest_herb_rack(R):
     return mb, [((-.46, -.04, 0), (.46, .04, .6))]
 FOLK = {"forest_notch_stump_big": notch_stump(1.0, .74, 9, 4, loaf=True), "forest_notch_stump_a": notch_stump(.46, .66, 6, 2), "forest_notch_stump_b": notch_stump(.38, .44, 5, 2), "forest_notch_stump_c": notch_stump(.43, .98, 6, 1),
         "forest_moss_door": forest_moss_door, "forest_herb_rack": forest_herb_rack}
+# ---- mercatino del piccolo popolo sotto il ponte di Stillmere (concept 210)
+def disc_leaf(mb, R, c, rx, ry, tilt, col, sag=.05):
+    """Foglia di ninfea tesa a tettoia: disco a spicchi, con lo spacco e le nervature piu' chiare."""
+    o = getattr(mb, 't', None); mb.t = None; n, m = L3(22, 12, 8), L3(4, 2, 1); gap = .45; base = hx(col); vs, us, cs = [], [], []; a0 = R.uniform(-.4, .4)
+    for j in range(m+1):
+        for i in range(n+1):
+            a = a0+gap/2+(2*math.pi-gap)*i/n+math.pi/2; t = j/m; x, y = math.cos(a)*rx*t, math.sin(a)*ry*t
+            vs.append(Vector(c)+Vector((x, y, tilt*y/ry+sag*(1-t*t)-.035*t**6+.012*n3((x*9, y*9, 0), 1.)))); us.append(uv(PLASTER, .5+.4*t*math.cos(a), .5+.4*t*math.sin(a)))
+            cs.append(tuple(z*((1.25 if i % max(1, n//7) == 0 and t > .1 else 1.)*(1.1-.3*t*t)) for z in base))
+    mb.add(vs, [(j*(n+1)+i, (j+1)*(n+1)+i, (j+1)*(n+1)+i+1, j*(n+1)+i+1) for j in range(m) for i in range(n)], us, cs, mat=2); mb.t = o
+def snail(mb, R, p, s, col='#B98A55'):
+    """Guscio di chiocciola in piedi: spirale che si stringe, con le righe piu' scure."""
+    p = Vector(p); turns = 2.35; m = L3(46, 26, 14)
+    P_ = []
+    for i in range(m+1):
+        t = i/m; a = 2*math.pi*turns*t; rr = s*.66*(1-t)**1.05
+        P_.append(p+Vector((math.cos(a)*rr, -.42*s*t, s*.66+math.sin(a)*rr)))
+    P_ = [p+Vector((s*1.12, .02, s*.10)), p+Vector((s*.92, 0, s*.22))]+P_
+    limb(mb, R, P_, lambda t: s*(.27*(1-t)**.95+.03), col, 12, .02, .03, 0., 3)
+    for k in range(3, m-6, L3(5, 6, 7)):
+        a = P_[k]; d = (P_[k+1]-P_[k-1]).normalized(); u = d.orthogonal().normalized(); v = d.cross(u); rr = s*(.27*(1-k/m)**.95+.03)*1.05
+        if C.lod < 2: cord(mb, [a+(u*math.cos(6.283*i/10)+v*math.sin(6.283*i/10))*rr for i in range(11)], .004+.008*s*(1-k/m), '#E8CF9C' if k % 2 else '#7A4A2C')
+def reed_post(mb, R, x, y, h):
+    for i in range(L3(4, 3, 1)):
+        dx, dy = R.gauss(0, .011), R.gauss(0, .011)
+        with tint(mb, R.choice(('#B89A5A', '#A88A48', '#C4AA68'))): log(mb, R, (x+dx, y+dy, -.06), (x+dx*1.8, y+dy*1.8, h+R.uniform(-.02, .08)), .011, .007, wob=.1, seg=1)
+    if C.lod < 2: cord(mb, [Vector((x+math.cos(6.283*i/8)*.028, y+math.sin(6.283*i/8)*.028, h*.72)) for i in range(9)], .006, '#8A6E42')
+def pod(mb, R, p, s=1.):
+    """Lanterna di baccello secco: la cella accesa dell'atlante, con le nervature scure."""
+    with put(mb, p[0], p[1], p[2], s=s):
+        lathe(mb, [(0, 0, 1.), (.028, .018, 1.), (.046, .05, 1.), (.037, .088, 1.), (.014, .107, 1.), (0, .11, 1.)], LITC, n=L3(12, 8, 6))
+        if C.lod < 2:
+            for k in range(6): a = 6.283*k/6; cord(mb, [Vector((math.cos(a)*r, math.sin(a)*r, z)) for r, z in ((.006, -.002), (.030, .018), (.048, .05), (.039, .088), (.008, .112))], .0028, '#7A5A34')
+def wares(mb, R, x, y, z, kind):
+    if kind == 'cream':
+        for i in range(3):
+            with put(mb, x+.055*i, y+R.gauss(0, .008), z):
+                with tint(mb, '#A8AEB4'): lathe(mb, [(0, 0, .7), (.020, 0, .8), (.025, .034, 1.1), (.022, .036, .6)], PLASTER, n=L3(10, 7, 5))
+                with tint(mb, '#F2E8CE'): lathe(mb, [(.022, .030, 1.), (.013, .046, 1.1), (0, .052, 1.1)], PLASTER, n=L3(10, 7, 5))
+    elif kind == 'beads':
+        with put(mb, x+.04, y, z), tint(mb, '#8A5A36'): lathe(mb, [(0, 0, .7), (.040, 0, .8), (.052, .020, 1.), (.046, .022, .6), (0, .012, .4)], PLASTER, n=L3(14, 9, 6))
+        for i in range(L3(26, 12, 4)):
+            with put(mb, x+.04+R.gauss(0, .016), y+R.gauss(0, .016), z+.020+R.uniform(0, .008)), tint(mb, R.choice(('#4E7FB0', '#C65A44', '#E0B24C', '#7FA66A', '#E9E2D2'))): lathe(mb, [(0, 0, .8), (.0065, .006, 1.1), (0, .012, 1.)], PLASTER, n=6)
+    else:
+        for i in range(3):
+            with put(mb, x+.05*i, y+R.gauss(0, .01), z):
+                with tint(mb, '#C9A678'): lathe(mb, [(0, 0, .8), (.022, .001, 1.), (.010, .006, .8), (.010, .042, .8), (.022, .048, 1.1), (0, .05, .9)], PLASTER, n=L3(10, 7, 5))
+                with tint(mb, R.choice(('#E9E2D2', '#A9C4CC', '#C98A8A'))): lathe(mb, [(.012, .008, 1.), (.018, .025, 1.1), (.012, .040, 1.)], PLASTER, n=L3(10, 7, 5))
+def stall_table(mb, R, goods):
+    with tint(mb, '#8A6240'):
+        for x in (-.19, .19):
+            for y in (-.08, .09): log(mb, R, (x, y, -.06), (x*.96, y*.96, .17), .022, .018, wob=.2, seg=1)
+        for i in range(4): plank(mb, R, (0, -.09+.063*i, .185+R.uniform(-.004, .004)), (.48+R.uniform(-.02, .03), .058, .026), bev=.006)
+    with tint(mb, R.choice(('#C9B06A', '#B5764E', '#8FA27A'))): plank(mb, R, (R.uniform(-.06, .06), -.05, .203), (.22, .20, .006), bev=.002); plank(mb, R, (.02, -.152, .165), (.20, .008, .075), bev=.002)
+    for k, x in zip(goods, (-.19, -.01, .10)): wares(mb, R, x, -.03+R.gauss(0, .02), .206, k)
+def stall_base(mb, R):
+    for _ in range(L3(60, 20, 5)): blade(mb, R, (R.uniform(-.34, .34), R.uniform(-.02, .26), -.02), R.uniform(.05, .14), L3(.014, .03, .07), R.uniform(.2, .9), R.uniform(0, 6.28), R.choice((0, 1, 2)), .7)
+    for i in range(L3(4, 3, 1)):
+        with tint(mb, R.choice(('#7E8494', '#6E7486'))): boulder(mb, R, (R.uniform(-.36, .36), R.uniform(.10, .24), -.01), (.09, .07, .045))
+def marsh_stall_leaf(R):
+    """Banco del piccolo popolo con la tettoia di foglia su pali di canna."""
+    mb = MB(); stall_table(mb, R, ('cream', 'beads', 'thread'))
+    for x in (-.27, .27): reed_post(mb, R, x, .10, .52)
+    disc_leaf(mb, R, (0, .02, .56), .39, .27, .07, '#6F8F45')
+    pod(mb, R, (-.20, -.14, .37), .85); cord(mb, [Vector((-.20, -.14, .465)), Vector((-.20, -.14, .54))], .003, '#6E4F38'); snail(mb, R, (.13, .15, .17), .15); stall_base(mb, R)
+    return mb, [((-.28, -.12, 0), (.28, .16, .22))]
+def marsh_stall_thatch(R):
+    """Banco con il tettuccio di paglia."""
+    mb = MB(); stall_table(mb, R, ('thread', 'cream', 'beads'))
+    for x in (-.26, .26):
+        for y in (-.11, .13): reed_post(mb, R, x, y, .46)
+    for i in range(L3(170, 70, 20)):
+        x = R.uniform(-.34, .34); s = R.choice((-1, 1)); top = Vector((x*.8, .01, .66+R.uniform(-.012, .012))); low = Vector((x+R.gauss(0, .02), .01+s*R.uniform(.19, .25), .47+R.uniform(-.03, .02)))
+        lam(mb, top.lerp(low, .5), low-top, (low-top).length*1.06, .022, hx(R.choice(('#C4A45C', '#B08F4C', '#D2B56A', '#98803E'))), R.uniform(.8, 1.1))
+    with tint(mb, '#8A6E42'): log(mb, R, (-.30, .01, .665), (.30, .01, .665), .020, .020, wob=.2, seg=2)
+    pod(mb, R, (.19, -.17, .34), .8); cord(mb, [Vector((.19, -.17, .43)), Vector((.19, -.19, .48))], .003, '#6E4F38'); stall_base(mb, R)
+    return mb, [((-.28, -.12, 0), (.28, .16, .22))]
+def marsh_stall_shell(R):
+    """Banco addossato a un grande guscio di chiocciola."""
+    mb = MB(); stall_table(mb, R, ('beads', 'thread', 'cream')); snail(mb, R, (-.04, .25, -.03), .36, '#C9975E')
+    reed_post(mb, R, .29, .08, .60); cord(mb, [Vector((.29, .08, .60)), Vector((.22, .0, .64)), Vector((.16, -.06, .61))], .006, '#8A6E42'); pod(mb, R, (.16, -.06, .49), 1.); stall_base(mb, R)
+    return mb, [((-.28, -.12, 0), (.28, .40, .3))]
+def marsh_pod_post(R):
+    """Lanterna su uno stelo storto, fra i sassi."""
+    mb = MB()
+    with tint(mb, '#7A5A34'): limb(mb, R, [(0, 0, -.08), (.03, .0, .26), (-.02, .01, .52), (.05, 0, .70), (.14, -.02, .72), (.17, -.02, .66)], lambda t: lerp(.020, .006, t), '#8A6A3C', 7, .08, .1, .3, 1)
+    pod(mb, R, (.17, -.02, .545), 1.15)
+    for _ in range(L3(24, 10, 3)): blade(mb, R, (R.gauss(0, .06), R.gauss(0, .06), -.02), R.uniform(.08, .2), L3(.014, .03, .07), R.uniform(.2, .8), R.uniform(0, 6.28), 1, .8)
+    return mb, []
+def marsh_market_stones(R):
+    """Il selciato del mercatino: lastre piatte, radici e ciuffi, raggio 2,6 m."""
+    mb = MB()
+    for i in range(L3(105, 60, 24)):
+        a = 2.4*i; q = 2.6*math.sqrt((i+.5)/L3(105, 60, 24)); x, y = math.cos(a)*q+R.gauss(0, .07), math.sin(a)*q*.8+R.gauss(0, .07); w = R.uniform(.30, .50)
+        with tint(mb, R.choice(('#7E8494', '#6E7486', '#8C8A86', '#77706A'))), put(mb, x, y, -.035, R.uniform(0, 360)): boulder(mb, R, (0, 0, .02), (w, w*R.uniform(.6, .85), .075), rough=.09)
+    for k in range(5):
+        a = R.uniform(0, 6.28); P_ = [(math.cos(a+.25*j)*(2.5-.45*j), math.sin(a+.25*j)*(2.0-.36*j), .0 if j else -.1) for j in range(4)]
+        with tint(mb, '#6E4F38'): limb(mb, R, [(x, y, z+.02*(j % 2)) for j, (x, y, z) in enumerate(P_)], lambda t: lerp(.06, .015, t), '#6E4F38', 7, .12, .1, .4, k)
+    for _ in range(L3(130, 45, 8)): a, q = R.uniform(0, 6.28), R.uniform(1.4, 2.9); blade(mb, R, (math.cos(a)*q, math.sin(a)*q*.8, -.02), R.uniform(.05, .15), L3(.014, .03, .07), R.uniform(.2, .8), R.uniform(0, 6.28), R.choice((0, 1, 2)), .7)
+    return mb, []
+FOLK.update({"marsh_market_stones": marsh_market_stones, "marsh_stall_leaf": marsh_stall_leaf, "marsh_stall_thatch": marsh_stall_thatch, "marsh_stall_shell": marsh_stall_shell, "marsh_pod_post": marsh_pod_post})

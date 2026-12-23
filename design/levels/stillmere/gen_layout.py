@@ -513,6 +513,98 @@ def moorings(add):
         add("marsh_mooring_cluster", x, 0.0, z, float(yaw), solid=False)
 
 
+# ------------------------------------------------------------ paesaggio (tavole 82-87)
+# Gruppi lungo le strade dello slice, fuori dal villaggio: ogni voce e' (pezzo, avanti, di lato).
+SCENERY_LAND = [
+    [("marsh_crag", 0, 0), ("marsh_loosestrife", -3.2, -1.2), ("marsh_fungus_log", 3.6, -1.6), ("marsh_loosestrife", 2.4, 2.4)],
+    [("marsh_snag", 0, 1.0), ("marsh_stump_hollow", -3.0, -1.0), ("marsh_loosestrife", 1.8, -1.4), ("marsh_fungus_log", 3.8, 1.4)],
+    [("marsh_menhir", 0, 0), ("marsh_loosestrife", -1.8, -1.0), ("marsh_wattle", 3.6, -1.8), ("marsh_path_litter", -3.8, -2.0)],
+    [("marsh_peat_bank", 0, 1.6), ("marsh_reed_mat", -2.8, -0.8), ("marsh_path_litter", 3.2, -1.4), ("marsh_stump_hollow", 4.6, 1.2)],
+]
+SCENERY_WATER = [
+    [("marsh_arch_ruin", 0, 2.0), ("marsh_old_posts", -5.5, -0.5), ("marsh_step_slabs", 3.8, -1.0)],
+    [("marsh_sunk_roof", 0, 2.0), ("marsh_old_posts", 5.0, -1.0), ("marsh_hull_ribs", -5.5, 0)],
+    [("marsh_hull_ribs", 0, 0), ("marsh_snag", 4.5, 2.5), ("marsh_log_bridge", -4.0, 0.5)],
+    [("marsh_sluice", 0, 1.0), ("marsh_weir", 3.4, 1.0), ("marsh_weir", -3.4, 1.0), ("marsh_step_slabs", 0, -2.6)],
+    [("marsh_snag", 0, 0), ("marsh_crag", -5.0, 2.0), ("marsh_log_bridge", 4.5, -1.0)],
+]
+SCENERY_EVERY = 34.0  # metri di strada fra un gruppo e il successivo
+SCENERY_VILLAGE = (-250.0, -100.0, 30.0, 150.0)  # qui il villaggio ha gia' i suoi oggetti
+
+
+def scenery_pieces(h, taken):
+    """Rocce, ceppi, rovine e sentieri nelle zone vuote lungo le strade; `taken` = pezzi gia' posati."""
+    rng = np.random.default_rng(8287)
+    out = []
+    kept = [(p["x"], p["z"], 7.0 if p["piece"].startswith("marsh_house") else 4.0) for p in taken]
+    kept += [(p["x"], p["z"], p["r"] + 2.0) for p in POIS]
+    roads = [np.array(v["pts"], float) for v in PATHS.values()]
+
+    def road_gap(x, z):
+        best = 1e9
+        for pts in roads:
+            a, b = pts[:-1], pts[1:]
+            d = b - a
+            t = np.clip(((np.array([x, z]) - a) * d).sum(1) / (d * d).sum(1), 0.0, 1.0)
+            best = min(best, float(np.hypot(*(a + d * t[:, None] - (x, z)).T).min()))
+        return best
+
+    def place(piece, x, z, yaw, wet):
+        y = sample_height(h, x, z)
+        rise = max(abs(sample_height(h, x + dx, z + dz) - y) for dx, dz in ((2, 0), (-2, 0), (0, 2), (0, -2)))
+        if wet and not -1.6 <= y - WATER_Y <= 0.1:
+            return
+        if not wet and (y - WATER_Y < 0.15 or rise > 0.7):
+            return
+        if road_gap(x, z) < 3.4 or any(math.hypot(x - a, z - b) < r for a, b, r in kept):
+            return
+        v = SCENERY_VILLAGE
+        if v[0] <= x <= v[1] and v[2] <= z <= v[3]:
+            return
+        kept.append((x, z, 2.2))
+        out.append(dict(piece=piece, x=round(x, 2), y=round(WATER_Y if wet else y - 0.04, 2), z=round(z, 2),
+                        yaw=round(yaw, 2), sy=1.0, solid=True, lift=0.0, pitch=0.0, doors=[]))
+
+    turn = [0, 0]
+    station = 0
+    for name in ("shore_road", "archive_road", "woods_path", "ford_road", "spit_boardwalk",
+                 "cutwoods_boardwalk", "old_goat_path", "deer_trail"):
+        pts = PATHS[name]["pts"]
+        walked, side = 0.0, 1
+        for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+            length = math.hypot(bx - ax, bz - az)
+            ux, uz = (bx - ax) / length, (bz - az) / length
+            while walked < length:
+                side, station = -side, station + 1
+                # un gruppo asciutto accanto alla strada; ogni due soste anche uno in acqua, piu' lontano
+                searches = [(False, (5.5, 7.0, 9.0, 12.0))]
+                if station % 2:
+                    searches.append((True, (9.0, 13.0, 18.0, 24.0, 32.0, 42.0, 55.0)))
+                for wet, offsets in searches:
+                    found = None
+                    for flip, off in ((f, o) for o in offsets for f in (side, -side)):
+                        x, z = ax + ux * walked - uz * off * flip, az + uz * walked + ux * off * flip
+                        y = sample_height(h, x, z) - WATER_Y
+                        if (-1.6 <= y <= -0.2) if wet else y >= 0.15:
+                            found = (x, z, flip)
+                            break
+                    if not found:
+                        continue
+                    x, z, flip = found
+                    groups = SCENERY_WATER if wet else SCENERY_LAND
+                    group = groups[turn[wet] % len(groups)]
+                    turn[wet] += 1
+                    # il lato lungo del gruppo corre con la strada, il fondo guarda lontano
+                    yaw = math.degrees(math.atan2(-uz, ux)) + (180.0 if flip > 0 else 0.0)
+                    gx, gz = -uz * flip, ux * flip
+                    for piece, ahead, away in group:
+                        place(piece, x + ux * ahead + gx * away, z + uz * ahead + gz * away,
+                              yaw + float(rng.uniform(-22, 22)), wet)
+                walked += SCENERY_EVERY
+            walked -= length
+    return out
+
+
 # ------------------------------------------------------------ suolo mosso
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src",
                         "levels", "stillmere", "data")
@@ -1052,7 +1144,7 @@ def main():
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=level_pieces()), f, indent=1)
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + scenery_pieces(h, built)), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)
