@@ -2295,6 +2295,150 @@
    "z": 250.0,
    "yaw": 38,
    "zone": "leshy"
+  },
+  {
+   "k": "forest_notch_stump_big",
+   "x": -46.39,
+   "z": 456.55,
+   "yaw": -165,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_notch_stump_a",
+   "x": -42.25,
+   "z": 458.03,
+   "yaw": -151,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_notch_stump_b",
+   "x": -42.37,
+   "z": 461.08,
+   "yaw": -183,
+   "zone": "moss",
+   "s": 1.1
+  },
+  {
+   "k": "forest_notch_stump_c",
+   "x": -39.84,
+   "z": 461.96,
+   "yaw": -156,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_notch_stump_a",
+   "x": -42.76,
+   "z": 465.03,
+   "yaw": -176,
+   "zone": "moss",
+   "s": 0.85
+  },
+  {
+   "k": "forest_notch_stump_b",
+   "x": -48.42,
+   "z": 460.21,
+   "yaw": -144,
+   "zone": "moss",
+   "s": 0.95
+  },
+  {
+   "k": "forest_notch_stump_c",
+   "x": -48.15,
+   "z": 463.57,
+   "yaw": -173,
+   "zone": "moss",
+   "s": 0.9
+  },
+  {
+   "k": "forest_notch_stump_b",
+   "x": -45.77,
+   "z": 464.69,
+   "yaw": -159,
+   "zone": "moss",
+   "s": 0.85
+  },
+  {
+   "k": "forest_notch_stump_a",
+   "x": -50.35,
+   "z": 461.56,
+   "yaw": -187,
+   "zone": "moss",
+   "s": 0.9
+  },
+  {
+   "k": "forest_moss_door",
+   "x": -38.38,
+   "z": 459.28,
+   "yaw": -77,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "giant_cedar",
+   "x": -35.36,
+   "z": 458.56,
+   "yaw": 0,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_moss_door",
+   "x": -51.3,
+   "z": 464.62,
+   "yaw": 121,
+   "zone": "moss",
+   "s": 0.9
+  },
+  {
+   "k": "giant_cedar",
+   "x": -53.95,
+   "z": 466.23,
+   "yaw": 0,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_moss_door",
+   "x": -43.93,
+   "z": 468.05,
+   "yaw": -170,
+   "zone": "moss",
+   "s": 1.1
+  },
+  {
+   "k": "giant_cedar",
+   "x": -43.38,
+   "z": 471.1,
+   "yaw": 0,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_herb_rack",
+   "x": -38.23,
+   "z": 462.57,
+   "yaw": -103,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_herb_rack",
+   "x": -49.79,
+   "z": 467.13,
+   "yaw": 144,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_herb_rack",
+   "x": -46.8,
+   "z": 468.2,
+   "yaw": 168,
+   "zone": "moss",
+   "s": 1.0
   }
  ],
  "fires": [
@@ -4638,6 +4782,28 @@
      300
     ]
    ]
+  },
+  "moss_trail": {
+   "kind": "trail",
+   "length_m": 22,
+   "pts": [
+    [
+     -53,
+     432
+    ],
+    [
+     -52,
+     440
+    ],
+    [
+     -49,
+     447
+    ],
+    [
+     -47,
+     453
+    ]
+   ]
   }
  },
  "pois": [
@@ -5039,6 +5205,23 @@
    ],
    "note": "Sorgente del campo, facoltativa",
    "y": 45.04
+  },
+  {
+   "id": "C11d",
+   "name": "Notched Stump Clearing",
+   "zone": "Road",
+   "phase": "L",
+   "kind": "lore",
+   "x": -46,
+   "z": 458,
+   "r": 11,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Tre tacche parallele: il ceppo e' delle donne del muschio"
+   ],
+   "note": "Radura dei ceppi (concept 213): rifugio del piccolo popolo del muschio fuori dalla strada; facoltativa",
+   "y": 7.3
   },
   {
    "id": "C06d",

@@ -246,6 +246,8 @@ def retarget_clip(wren, clip):
             if clip.get("arms"):
                 drive_arm(pose, s, clip["arms"], i / max(1, len(built) - 1))
             fix_joints(pose, s)
+            if clip.get("mode") == "gait":
+                straight_wrist(pose, s)
             fix_hinge(pose, f"DEF-thigh.{s}", f"DEF-shin.{s}", f"DEF-foot.{s}", Vector((0, 1, 0)))
             relax_fingers(pose, s, fist)
     return wren, built, k
@@ -501,6 +503,14 @@ def aim_arm(pose, side, upper, lower):
     fore, hand = names[1], names[2]
     pose.turn(hand, pose.rot[fore] @ wren.rest[fore].to_3x3().inverted()
               @ wren.rest[hand].to_3x3() @ pose.rot[hand].inverted())
+
+
+def straight_wrist(pose, side):
+    """In the gaits the hand carries on in line with the forearm."""
+    wren = pose.wren
+    fore, hand = f"DEF-forearm.{side}", f"DEF-hand.{side}"
+    goal = pose.rot[fore] @ wren.rest[fore].to_3x3().inverted() @ wren.rest[hand].to_3x3()
+    pose.turn(hand, goal @ pose.rot[hand].inverted())
 
 
 def fix_hinge(pose, upper, lower, end, bends_to):
