@@ -17,6 +17,7 @@ func setup(collection: Collection, land: String = "stillmere") -> void:
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 4)
+	_add_lands()
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -32,6 +33,34 @@ func _ready() -> void:
 	_text.custom_minimum_size.y = UiKit.px(120)
 	add_child(_text)
 	_describe(StringName(_collection.rows(_land)[0]["id"]))
+
+
+## One button per land that holds collectibles; the shown one is marked.
+func _add_lands() -> void:
+	var row := HBoxContainer.new()
+	add_child(row)
+	var group := ButtonGroup.new()
+	for land: String in Collection.LANDS:
+		var button := Button.new()
+		button.text = "UI.COLL.LAND.%s" % land.to_upper()
+		button.toggle_mode = true
+		button.button_group = group
+		button.button_pressed = land == _land
+		button.modulate.a = 1.0 if land == _land else 0.5
+		button.pressed.connect(show_land.bind(land))
+		row.add_child(button)
+
+
+## Lays out the page again for `land`.
+func show_land(land: String) -> void:
+	if land == _land:
+		return
+	_land = land
+	_entries.clear()
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	_ready()
 
 
 func entry_of(id: StringName) -> Button:

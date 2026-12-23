@@ -6,7 +6,7 @@ extends Area3D
 const REACH := 2.0
 const SMALL_SCALE := 1.4
 ## Models already at their true size.
-const STANDING: Array[String] = ["post", "slab", "charcoal"]
+const STANDING: Array[String] = ["post", "slab", "charcoal", "cairn", "seven", "notice", "seat"]
 const MODELS := "res://assets/art/3d/props/collectibles/coll_%s.glb"
 const OUTLINE := "res://assets/art/shaders/ink_outline.gdshader"
 const OUTLINE_WIDTH := 0.003

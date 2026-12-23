@@ -6,13 +6,18 @@ extends RefCounted
 
 signal changed
 
-const LANDS := {"stillmere": "res://src/levels/stillmere/data/stillmere_collectibles.json"}
+const LANDS := {
+	"stillmere": "res://src/levels/stillmere/data/stillmere_collectibles.json",
+	"cedar_deep": "res://src/levels/cedar_deep/data/cedar_deep_collectibles.json",
+}
 ## Families in the order of the notebook.
 const FAMILIES: Array[StringName] = [&"keepsake", &"tale", &"sketch", &"recipe", &"torn_page"]
 ## Families that are worth a skill point when a land's set is complete.
 const POINT_FAMILIES: Array[StringName] = [&"tale", &"sketch"]
 
 var found: Array[StringName] = []
+## The land last entered, for the notebook. Not saved.
+var current_land := "stillmere"
 ## Land -> rows (id, family, x, z, model), read once.
 var _rows: Dictionary[String, Array] = {}
 

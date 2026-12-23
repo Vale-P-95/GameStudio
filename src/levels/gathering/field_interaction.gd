@@ -203,11 +203,12 @@ func _rest_point_in_reach() -> String:
 	return ""
 
 
-## Each land with a list next to its gathering points gets its collectibles.
+## Each land with a list next to its layout gets its collectibles.
 func _build_collectibles() -> void:
-	var land := _world.gathering_path.get_file().trim_suffix("_gathering.json")
+	var land := _world.layout_path.get_file().trim_suffix("_layout.json")
 	if not Collection.LANDS.has(land):
 		return
+	GameSession.collection.current_land = land
 	collectibles = Collectibles.new()
 	collectibles.name = "Collectibles"
 	_world.add_child(collectibles)
