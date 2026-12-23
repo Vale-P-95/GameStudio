@@ -4,8 +4,8 @@ from mathutils.bvhtree import BVHTree
 # Roccia = poliedri convessi tagliati a piani (facce vive, spigoli smussati e schiariti, texture di pietra per faccia),
 # muschio = calotte irregolari sulle facce che guardano in su, radici e legno di cedro rosso. Fronte -Y, origine a terra.
 # Ogni elemento prende un seme proprio da R: i tre LOD hanno la stessa sagoma.
-ST_ROCK = ('#414D62', '#4B586C', '#394357', '#4E5A66', '#434A63')
-ST_SHADE, ST_WOOD, ST_RED, ST_DARK, ST_PALE = '#3C3858', '#8A4A30', '#733522', '#5C3828', '#D89A5E'
+ST_ROCK = ('#76859C', '#8391A6', '#697790', '#86929C', '#77809C')
+ST_SHADE, ST_WOOD, ST_RED, ST_DARK, ST_PALE = '#5A5878', '#8A4A30', '#733522', '#5C3828', '#D89A5E'
 ST_MOSS = ('#253B15', '#4A661A', '#93982C'); ST_LICHEN = ('#8C9C84', '#B7C4A4', '#D6DDBA')
 ST_EDGE = ('#98A2B2', '#B0AC9C', '#7F8AA2')
 ST_CFG = {'crag': False, 'dens': 10., 'hi': True}                                                  # scelti da st_piece per ogni elemento
@@ -117,7 +117,7 @@ def st_crag_faces(R, faces, amp):
         move.append(v.normal.lerp(s0[3], .75)*max(-amp*1.6, min(amp*1.25, off))*k*(.35+.65*foot))
     for v, m in zip(bm.verts, move): v.co += m
     bm.normal_update()
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(ST_CFG.get('angle', 17.)), verts=bm.verts[:], edges=bm.edges[:])
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(ST_CFG.get('angle', 24.)), verts=bm.verts[:], edges=bm.edges[:])
     bmesh.ops.triangulate(bm, faces=bm.faces[:]); bm.normal_update()
     out = [[v.co.copy() for v in f.verts] for f in bm.faces if f.calc_area() > 1e-6]
     sharp = []
@@ -162,7 +162,7 @@ def st_solid(mb, R, faces, bev=.05, tone=None, moss=0., lichen=0., rough=.07, ba
     crag = C.lod == 0 and ST_CFG['crag'] and max(d) > .5
     shown, sharp = faces, []
     if crag:
-        amp = min(.15, max(.025, min(d)*.14), max(.03, max(d)*.06)); shown, sharp = st_crag_faces(R, faces, amp)
+        amp = min(.11, max(.02, min(d)*.11), max(.025, max(d)*.045)); shown, sharp = st_crag_faces(R, faces, amp)
     elif C.lod == 0 and ST_CFG['hi']:
         E = {}
         for f in faces:
@@ -181,7 +181,7 @@ def st_solid(mb, R, faces, bev=.05, tone=None, moss=0., lichen=0., rough=.07, ba
     base = {}
     for f in shown:
         n = st_nrm(f); wn = (M3 @ n).normalized(); w = wn.z; c = sum(f, Vector())/len(f)
-        if w < -.15: col, sh = ST_SHADE, .66
+        if w < -.5: col, sh = ST_SHADE, .95
         else:
             col = tone; sh = .84+.36*max(0, w)+.15*n3((c.x*2.3, c.y*2.3, c.z*2.3), 1.)+.07*R.uniform(-1, 1)
         x = (W3 @ Vector((0, 0, 1))).cross(n)

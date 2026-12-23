@@ -6,6 +6,7 @@ MILL_STONE = ('#6A6E80', '#7C808E', '#5C6072', '#73707E', '#848A94')
 MILL_SHINGLE = ('#B8713C', '#A5622F', '#C98544', '#8E5A34', '#B46A38', '#9C6A40', '#D09050')
 MILL_MOSS = ('#5F7A34', '#6E8A3C', '#4F6A2E', '#8A9A48')
 WHEEL_AT = (10.0, -2.0, 1.6)
+MILL_DOOR = 2.05                                      # x della porta sul fondo, dentro il capannone
 # nome: (spostamento in metri sugli assi di Blender dall'origine della segheria, rotazione in gradi attorno a Z)
 SAWMILL_PLACE = {"forest_sawmill": [((0, 0, 0), 0)], "forest_waterwheel": [(WHEEL_AT, 0)], "forest_log_flume": [((12.45, -2.0, 0), 0)],
                  "forest_log_chute": [((-5.0, 6.3, 0), -20)], "forest_mill_walkway": [((-10.25, -4.45, -.35), 0), ((-16.25, -4.45, -.35), 0)]}
@@ -248,15 +249,15 @@ def forest_sawmill(R):
     with put(mb, -4.3, 3.45, .0): merge(mb, woodpile(R, 2.0, 3), 0, 0, 0)
     # ---- attrezzi appesi alla parete di fondo
     yw = Y-.06
-    for x, z, L, a in ((-6.0, 2.6, 1.3, 74), (-2.1, 2.45, 1.5, 4), (-2.05, 2.0, 1.35, -3), (1.7, 1.45, 1.2, 86), (2.35, 2.7, 1.1, 2)):
+    for x, z, L, a in ((-6.0, 2.6, 1.3, 74), (-2.1, 2.45, 1.5, 4), (-2.05, 2.0, 1.35, -3), (-5.0, 1.8, 1.2, 86), (2.05, 2.75, 1.1, 2)):
         with put(mb, x, yw-.04, z, 0, 0, a):
             saw_blade(mb, L, .15)
             for sg in (-1, 1):
                 with tint(mb, '#A87048'): log(mb, R, (sg*(L/2+.03), 0, -.11), (sg*(L/2+.03), 0, .2), .026, wob=.1, seg=1)
     for x, z, a in ((-.2, 3.0, -62), (.3, 3.05, -55), (.8, 2.98, -68)):
         with put(mb, x, yw-.06, z-.5): axe(mb, R, (0, 0, 0), 0, a, .65)
-    for i, x in enumerate((-6.55, -1.0, .85, 1.25, 2.0, 2.75)):
-        z = (2.0, 3.1, 1.55, 1.75, 2.3, 1.9)[i]; log_iron(mb, R, (x, yw, z+.15), (x, yw-.08, z))
+    for i, x in enumerate((-6.55, -1.0, .85, 1.12, -2.9, -1.2)):          # il tratto da 1,3 a 2,8 resta libero per la porta
+        z = (2.0, 3.1, 1.55, 1.75, 1.75, 1.9)[i]; log_iron(mb, R, (x, yw, z+.15), (x, yw-.08, z))
         if i % 2: hank(mb, R, x, yw-.1, z, .2, 4)
         else: timber(mb, R, (x, yw-.09, z), (x+.04, yw-.09, z-.75), .06, .04, MILL_WOOD, (1, 0, 0), .006); log_iron(mb, R, (x+.04, yw-.09, z-.75), (x+.16, yw-.09, z-.9)); log_iron(mb, R, (x+.04, yw-.09, z-.75), (x-.08, yw-.09, z-.92))
     for z in (1.55, 2.25):                                                                                    # mensole sul muro di pietra
@@ -345,8 +346,21 @@ def forest_sawmill(R):
     for x, y, s_ in ((-7.5, -5.3, .7), (7.6, -5.25, .65), (-10.3, 4.9, .7), (-7.4, -1.0, .45), (7.55, .4, .5), (7.7, 4.9, .6)): fern(mb, R, x, y, -.05 if y > -2 else -.6, s_)
     for x, y in ((-7.3, -4.9), (7.3, -4.9), (6.8, -5.05), (-6.1, -5.1)):
         for _ in range(L3(12, 4, 2)): blade(mb, R, (x+R.gauss(0, .12), y+R.gauss(0, .1), -.02), R.uniform(.1, .3), .025*L3(1, 1.8, 2.8), R.uniform(.3, 1.), R.uniform(0, 6.28), 1, .8)
+    # ---- porta della sala delle ruote, col bussolotto di assi che la copre sul retro
+    dx, yb = MILL_DOOR, 6.0
+    with put(mb, dx, Y-.10, 0): door(mb, R, 1.04, 1.95, arch=False, col=MILL_RED, stones=False, step=False)
+    lt = lambda y: lerp(3.12, 2.60, (y-4.66)/(yb-4.66))
+    wall_boards(mb, R, dx-.98, dx+.98, yb, -.14, lt(yb), col=('#8A5E42', '#7C543C', '#9A6A48', '#6E4A36'), w=.28)
+    for sg in (-1, 1):
+        with put(mb, dx+sg*.98, 0, 0, 90): wall_boards(mb, R, 4.66, yb, 0, -.14, lt, col=('#8A5E42', '#7C543C', '#9A6A48'), w=.28)
+        timber(mb, R, (dx+sg*.98, yb, -3.5), (dx+sg*.98, yb, 2.62), .17, .17, MILL_WOOD); timber(mb, R, (dx+sg*.98, 4.75, .02), (dx+sg*.98, yb, .02), .13, .16, MILL_DARK, (1, 0, 0))
+        timber(mb, R, (dx+sg*.98, yb, -1.15), (dx+sg*.98, 5.05, -.22), .12, .12, MILL_DARK, (1, 0, 0))
+    timber(mb, R, (dx-1.1, yb, -.20), (dx+1.1, yb, -.20), .18, .18, MILL_DARK, (0, 0, 1)); timber(mb, R, (dx-1.05, yb+.05, 1.3), (dx+1.05, yb+.05, 1.3), .12, .08, MILL_DARK, (0, 0, 1), .012)
+    for i in range(5): timber(mb, R, (dx-1.0, 4.9+i*.25, -.07), (dx+1.0, 4.9+i*.25, -.07), .24, .06, '#8A5E42', (0, 1, 0), .01)
+    af = lambda u, v: V3(lerp(dx+1.25, dx-1.25, u), lerp(yb+.30, 4.66, v), lerp(2.55, 3.20, v))
+    under_roof(mb, R, af, 2.5, 1.2); shingles(mb, R, af, .34, .38, moss=2.)
     F = .07
-    bx = [((-7.3, -5.3, -3.5), (7.3, 4.9, 0.)), ((-9.95, -.6, -.3), (-7.3, 4.8, 0.)),
+    bx = [((dx-1.08, 4.75, -3.5), (dx+1.08, yb+.1, 2.6)), ((-7.3, -5.3, -3.5), (7.3, 4.9, 0.)), ((-9.95, -.6, -.3), (-7.3, 4.8, 0.)),
           ((-7.0, 4.5, F), (7.1, 4.75, zE)), ((6.98, -.2, F), (7.2, 4.5, zE)), ((-7.2, -4.5, F), (-6.98, -.9, 1.2))]
     bx += [((x-.17, y-.17, F), (x+.17, y+.17, zE)) for y, xs in ((-Y, front), (Y, back)) for x in xs]+[((x-.14, y-.14, F), (x+.14, y+.14, zE)) for x in (-7, 7) for y in (-1.5, 1.5)]
     bx += [((-1.1, -1.4, F), (-.75, -.7, 3.6)), ((1.85, -1.4, F), (2.2, -.7, 3.6)), ((-.75, -1.2, 1.2), (1.85, -.9, 3.3))]

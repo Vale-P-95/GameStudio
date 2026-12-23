@@ -21,7 +21,7 @@ GROUPS = [
     # il cantiere del legname: mercato, cucina, mestieri e stoffe
     ((-28, 390), 11, ["cauldron_kitchen", "market_stall", "mushroom_rack", "berry_trays", "flour_sacks", "stump_table+served_food",
                       "carved_chest", "open_barrel", "bark_basket", "plank_bench", "tool_wall", "blanket_rack", "shawl_rail",
-                      "apron_rail", "hide_curtain", "blanket_stool", "shingle_lantern", "drum_frame", "bell_post", "shingle_lantern"]),
+                      "drum_frame", "bell_post", "shingle_lantern"]),
     # il rifugio
     ((-150, 440), 8, ["rocking_chair", "plank_bench", "stump_table", "honey_pot", "shingle_lantern", "cloth_sacks", "frame_pack", "trunk_tent"]),
     # l'ingresso della terra
@@ -40,7 +40,7 @@ GROUPS = [
     ((330, 100), 10, ["slab_arch", "rock_stairs", "rock_flat_slab", "rock_shards"]),
     ((-345, 40), 6, ["rock_rooted_boulder", "trail_root_edge"]),
     ((-70, -88), 3, ["ruin_wall_roots"]),
-    ((-40, 150), 7, ["rock_root_cliff", "rock_flat_slab", "rock_shards"]),
+    ((-22, 166), 7, ["rock_root_cliff", "rock_flat_slab", "rock_shards"]),
     ((-52, -160), 11, ["ruin_tree_platform", "rock_rooted_boulder"]),
     ((-290, 210), 12, ["rock_root_cliff", "rock_rooted_boulder", "rock_shards", "carved_face_stump"]),
     ((30, -205), 8, ["stump_table", "plank_bench", "boundary_post_b", "shingle_lantern"]),

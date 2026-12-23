@@ -33,6 +33,8 @@ const VIEWS := {
 	"oggetti_rovine": [Vector3(-40, 5.0, -142), Vector3(-54, 4.0, -162), 72.0, "cedar_noon"],
 	"oggetti_rupe": [Vector3(-36, 3.0, 128), Vector3(-50, 4.0, 138), 72.0, "cedar_noon"],
 	"oggetti_strada": [Vector3(-124, 2.0, 437), Vector3(-92, 1.0, 437), 72.0, "cedar_morning"],
+	"oggetti_rocce": [Vector3(21, 4.0, 157), Vector3(11, 3.0, 167), 68.0, "cedar_noon"],
+	"oggetti_arco": [Vector3(347, 3.0, 73), Vector3(357, 3.0, 79), 72.0, "cedar_noon"],
 	"leshy": [Vector3(-150, 1.8, 280), Vector3(-190, 3, 250), 65.0, "cedar_noon"],
 	"cresta": [Vector3(58, 1.8, -38), Vector3(85, 14, -95), 70.0, "cedar_dusk"],
 	"grandi_cedri": [Vector3(5, 1.8, -245), Vector3(-28, 14, -318), 70.0, "cedar_fires"],
