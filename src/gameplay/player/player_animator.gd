@@ -110,6 +110,43 @@ const UPGRADES := {
 ## and its animations only, added to the AnimationPlayer as "combat/<clip>".
 const COMBAT_PACK := preload("res://assets/art/3d/characters/wren/char_wren_blade_combat.glb")
 const COMBAT_LIBRARY := &"combat"
+## Clips a family swaps in for the body's while its weapon is in hand, when the
+## combat pack has them: family -> state -> clip.
+const FAMILY_CLIPS := {
+	&"pole":
+	{
+		&"thrust": &"combat/Pole_Thrust",
+		&"spin": &"combat/Pole_Spin",
+		&"slam": &"combat/Pole_Slam",
+		&"guard": &"combat/Pole_Guard",
+		&"hit": &"combat/Pole_Hit",
+		&"step_left": &"combat/Pole_Dodge_Left",
+		&"step_right": &"combat/Pole_Dodge_Right",
+		&"step_back": &"combat/Pole_Dodge_Back",
+	},
+}
+## Relaxed stance with a long weapon, in place of the family's grip idle.
+const ARMED_STAND := &"combat/Stand_Armed"
+const ARMED_STAND_FAMILIES: Array[StringName] = [&"pole", &"maul", &"flail", &"hook"]
+## Take-off, flight and landing on the run: state -> clip.
+const RUN_JUMP_CLIPS := {
+	&"jump": &"combat/Move_Jump_Run_Start",
+	&"fall": &"combat/Move_Jump_Run",
+	&"land": &"combat/Move_Land_Run",
+}
+## Ground speed (m/s) from which a jump is a running one.
+const RUN_JUMP_SPEED := 3.0
+## The take-off lasts until the apex, within these seconds.
+const RISE_TIME_MIN := 0.2
+const RISE_TIME_MAX := 0.55
+## Fall speed (m/s) from which the knees give on touchdown.
+const DIP_MIN_SPEED := 2.0
+## Gameplay states in which the feet are put on the ground.
+const PLANTED_STATES: Array[Player.State] = [
+	Player.State.MOVE, Player.State.BLOCK, Player.State.AIM, Player.State.HURT,
+	Player.State.FORMULA, Player.State.BOW, Player.State.TOOL, Player.State.SKID,
+	Player.State.LAND_HARD,
+]
 ## Back step of a family with its own, instead of the body's Dodge_Back.
 const FAMILY_BACK_STEPS := {&"blade": &"combat/Dodge_Back"}
 ## Clips cut to the part that reads in a short hit: clip -> start and end in
@@ -170,12 +207,12 @@ const PUSH_PITCH_DEGREES := 9.0
 const PUSH_FULL_ACCEL := 25.0
 ## How fast the pitch follows, per second.
 const PUSH_RATE := 10.0
-const DEFAULT_TIMES := {&"jump": 0.25, &"land": 0.3, &"skid": 0.2, &"hit": 0.33}
+const DEFAULT_TIMES := {&"jump": 0.4, &"land": 0.45, &"skid": 0.2, &"hit": 0.33}
 const XFADE := 0.12
 ## How fast the gait blend follows the ground speed, per second. A sudden
 ## change of speed would otherwise jump between gait poses.
 const GAIT_FOLLOW_RATE := 10.0
-## Crossfade into a state, in seconds, when XFADE is not right: blows and
+## Seconds of the blend into a state, when XFADE is not right: blows and
 ## reactions snap in faster, the return to standing eases out.
 const XFADE_INTO := {
 	&"archer_release": 0.05,
@@ -236,6 +273,10 @@ var _last_speed := 0.0
 var _string_hand: StringHand
 var _draw := 0.0
 var _gait_speed := 0.0
+var _blend: InertialBlend
+var _planter: FootPlanter
+var _family: StringName = &""
+var _running_jump := false
 
 
 func _ready() -> void:
@@ -244,6 +285,7 @@ func _ready() -> void:
 	add_combat_clips(animation_player)
 	_build_tree()
 	_add_string_hand()
+	_add_modifiers()
 	player.state_changed.connect(_on_state_changed)
 	player.landed.connect(_on_landed)
 	player.attack_started.connect(_on_attack_started)
@@ -277,13 +319,20 @@ func _physics_process(delta: float) -> void:
 		_lift_model(move_toward(_aim_lift, 0.0, delta))
 	_hold_string(delta)
 	_push_pitch(delta)
+	if _planter != null:
+		var planted := player.is_on_floor() and player.state in PLANTED_STATES
+		_planter.active_weight = 1.0 if planted else 0.0
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
+	# A landing gives way as soon as Wren sets off again, so the legs never slide.
+	if current == &"land" and player.state == Player.State.MOVE and not _running_jump:
+		if flat.length() > player.stats.stroll_speed:
+			_go(&"move")
 	# One-shots that end on their own (land, skid) return to "move" by timer.
 	if current in [&"land", &"skid", &"pickup", &"reach"] and wanted == &"move":
 		return
 	# A jump leaves the state as it was, so the take-off is picked up here.
 	if wanted == &"jump" and current == &"move":
-		play_one_shot(&"jump")
+		_take_off()
 	elif wanted != current and wanted in [&"move", &"fall", &"guard"]:
 		_go(wanted)
 	_was_on_floor = player.is_on_floor()
@@ -300,6 +349,33 @@ func _follow_draw(speed: float, delta: float) -> void:
 	tree.set(&"parameters/archer_aim/legs/blend_amount", walking)
 	_lift_model(walking * AIM_WALK_LIFT)
 	tree.set(&"parameters/archer_aim/scale/scale", gait_time_scale(minf(speed, aim_speed)))
+
+
+## The inertial blend comes first, the foot planter right after it, both before
+## everything that follows the pose (string hand, coat, springs).
+func _add_modifiers() -> void:
+	var model := animation_player.get_node(animation_player.root_node)
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return
+	var skeleton := skeletons[0] as Skeleton3D
+	skeleton.modifier_callback_mode_process = (Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS)
+	_blend = InertialBlend.new()
+	_blend.name = "InertialBlend"
+	_blend.mixer = tree
+	skeleton.add_child(_blend)
+	skeleton.move_child(_blend, 0)
+	_planter = FootPlanter.new()
+	_planter.name = "FootPlanter"
+	_planter.body = player
+	skeleton.add_child(_planter)
+	skeleton.move_child(_planter, 1)
+
+
+## Carries the pose over a change of clip, over `XFADE_INTO` seconds.
+func _smooth_into(id: StringName) -> void:
+	if _blend != null:
+		_blend.request(float(XFADE_INTO.get(id, XFADE)))
 
 
 func _add_string_hand() -> void:
@@ -415,6 +491,7 @@ func set_hands_free(free: bool) -> void:
 	if tree == null:
 		return
 	if free:
+		_smooth_into(&"move")
 		_idle_node.animation = &"Idle"
 	else:
 		_on_weapon_changed(player.current_weapon())
@@ -430,6 +507,7 @@ func play_one_shot(id: StringName, seconds: float = -1.0) -> void:
 		node.use_custom_timeline = true
 		node.timeline_length = length
 		node.stretch_time_scale = true
+	_smooth_into(id)
 	_enter(id)
 	current = id
 	if id in [&"land", &"skid", &"pickup", &"reach"]:
@@ -462,6 +540,7 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 		node.timeline_length = anim.length - offset
 		node.stretch_time_scale = false
 		get_tree().create_timer(node.timeline_length).timeout.connect(_end_throw)
+	_smooth_into(&"throw")
 	_enter(&"throw")
 	current = &"throw"
 
@@ -489,6 +568,7 @@ func _enter(id: StringName) -> void:
 
 
 func _go(id: StringName) -> void:
+	_smooth_into(id)
 	_playback.travel(id)
 	current = id
 
@@ -541,12 +621,43 @@ func _on_state_changed(state: Player.State) -> void:
 			if player.is_on_floor():
 				_go(&"move")
 			elif player.velocity.y > 0.5:
-				play_one_shot(&"jump")
+				_take_off()
 
 
+## Picks the standing or running jump and lasts it as long as the rise does.
+func _take_off() -> void:
+	var speed := Vector2(player.velocity.x, player.velocity.z).length()
+	_running_jump = speed > RUN_JUMP_SPEED
+	for id: StringName in RUN_JUMP_CLIPS:
+		var clip := clip_for(id, animation_player.has_animation)
+		if _running_jump and animation_player.has_animation(RUN_JUMP_CLIPS[id]):
+			clip = RUN_JUMP_CLIPS[id]
+		(_machine.get_node(id) as AnimationNodeAnimation).animation = clip
+	var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+	play_one_shot(&"jump", rise_time(player.velocity.y, gravity))
+
+
+## Seconds from take-off at `vertical_speed` to the apex, within limits. Pure.
+static func rise_time(vertical_speed: float, gravity: float) -> float:
+	return clampf(vertical_speed / gravity, RISE_TIME_MIN, RISE_TIME_MAX)
+
+
+## The knees take the fall. A clip of the landing plays only where it does not
+## slide: standing, or on the run when there is a running landing.
 func _on_landed(fall_speed: float) -> void:
-	if player.state == Player.State.MOVE and fall_speed >= player.stats.heavy_landing_speed:
-		play_one_shot(&"land")
+	if player.state != Player.State.MOVE:
+		return
+	if _planter != null and fall_speed >= DIP_MIN_SPEED:
+		_planter.impact(fall_speed)
+	if fall_speed < player.stats.heavy_landing_speed and not current in [&"jump", &"fall"]:
+		return
+	var speed := Vector2(player.velocity.x, player.velocity.z).length()
+	var on_the_run := _running_jump and animation_player.has_animation(RUN_JUMP_CLIPS[&"land"])
+	if speed < 1.0 or (on_the_run and speed >= RUN_JUMP_SPEED):
+		play_one_shot(&"land", 0.3 if on_the_run else -1.0)
+	else:
+		_go(&"move")
+	_running_jump = false
 
 
 func _on_attack_started(attack: AttackData) -> void:
@@ -720,13 +831,38 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 		return
 	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
 	var idle := idle_clip(family, &"Idle")
+	if family in ARMED_STAND_FAMILIES and animation_player.has_animation(ARMED_STAND):
+		idle = ARMED_STAND
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
+	_family = family
+	_dress_states(family)
+	_smooth_into(&"move")
 	_idle_node.animation = idle
 	_carry = CARRY_STILL.get(family, 0.0)
-	if _machine.has_node(&"step_back"):
-		var back := _machine.get_node(&"step_back") as AnimationNodeAnimation
-		back.animation = FAMILY_BACK_STEPS.get(family, STEP_CLIPS[&"step_back"])
+
+
+## Gives each state of FAMILY_CLIPS the family's clip, or back the default one.
+func _dress_states(family: StringName) -> void:
+	var swapped := {}
+	for table: Dictionary in FAMILY_CLIPS.values():
+		for id: StringName in table:
+			swapped[id] = true
+	for id: StringName in swapped:
+		if not _machine.has_node(id):
+			continue
+		var clip: StringName = STEP_CLIPS[id] if STEP_CLIPS.has(id) else StringName()
+		if clip.is_empty():
+			clip = clip_for(id, animation_player.has_animation)
+		var own: StringName = FAMILY_CLIPS.get(family, {}).get(id, &"")
+		if not own.is_empty() and animation_player.has_animation(own):
+			clip = own
+		elif id == &"step_back":
+			clip = FAMILY_BACK_STEPS.get(family, clip)
+		if id == &"guard" and animation_player.has_animation(clip):
+			if clip == own:
+				animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		(_machine.get_node(id) as AnimationNodeAnimation).animation = _trim(clip)
 
 
 ## The draw poses blended by the pull, with the legs of the walk over them.
@@ -859,7 +995,8 @@ func _build_tree() -> void:
 		for to in ids:
 			if from != to:
 				var t := AnimationNodeStateMachineTransition.new()
-				t.xfade_time = XFADE_INTO.get(to, XFADE)
+				# The inertial blend carries the change, so the tree cuts.
+				t.xfade_time = 0.0
 				_machine.add_transition(from, to, t)
 	tree = AnimationTree.new()
 	tree.name = "AnimationTree"
