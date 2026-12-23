@@ -82,7 +82,8 @@ I pesi automatici avevano macchie e salti: da fermi non si vedeva, nei colpi tra
 1. `heal_patch.py` (fever, default, narrows e la manica di cold) o `fix_cuff.py` (scriven): ritocchi alla texture;
 2. `add_cloth_bones.py`: ossa delle falde, non serve a cedar. Riconosce le falde dai pesi vecchi, quindi va prima del passo 3;
 3. `fix_strain_weights.py`: pesi nuovi e nomi `T_*` alle texture del viso, che la cache della CI altrimenti scarta;
-4. `tools/pipelines/glb_webp.py`: texture in WebP. I sette vestiti passano da 367 a 183 MB.
+4. `add_lap_bones.py`: solo i cinque cappotti, ossa `CLOTH-lap`, `CLOTH-knee` e `CLOTH-leg`. Con la coscia oltre i 60 gradi `coat_lap.gd` porta la falda davanti sulla coscia, così il ginocchio non la buca (accovacciata, capriola, atterraggio, affondi). Sotto quell'angolo non cambia nulla. Un vestito senza queste ossa funziona come prima;
+5. `tools/pipelines/glb_webp.py`: texture in WebP. I sette vestiti passano da 367 a 183 MB.
 
 Prova: `tools/godot/capture_cloth_motion.tscn` mostra i vestiti in movimento con le molle attive, con qualunque clip. Un vestito nuovo si guarda qui almeno in `combat/Blade_Cut2:0.25`, `combat/Blade_Cut3:0.185`, `Sprint:0.25` e `Roll:0.35`, davanti e dietro. Immagini in `production/qa/evidence/wren-stoffe/`.
 

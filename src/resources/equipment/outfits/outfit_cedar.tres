@@ -12,3 +12,4 @@ display_name = "Cedar forager's jacket"
 description = "Cedar-red waxed canvas under a moss-green capelet, with resin jars on the belt for Cedar Deep."
 accessories = Array[ExtResource("2_acc")]([ExtResource("4_acc")])
 body_scene = ExtResource("3_body")
+back_depth = 0.21
