@@ -202,3 +202,8 @@ there and the video memory is the same as with the Eight Vales one the gorge roc
 saw arcs and a mossy bark rim. `KitLibrary.SOAKED` makes the timber of `forest_waterwheel` and
 `forest_log_flume` wet (dark glossy streaks and weed) with no extra texture: `kit_surface.gdshader`
 `soaked` touches only the wood strips and the cut ends, not the water sheets.
+
+**Weather of a place (no texture).** Scrivenhold and Floe wear the village atlas, and a second
+one would cost about 28 MB of video memory, so `KitSurface.set_weather(grime, frost)` paints them
+in `kit_surface.gdshader`: warmer and cooler stones, rain streaks and splash (`kit_grime`);
+frozen grass, snow on what faces up and rime from the foot (`kit_frost`).

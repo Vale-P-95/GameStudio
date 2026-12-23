@@ -10,6 +10,8 @@ const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s.png"
 
 static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
+## Weather painted on every piece of the place: x rain-worn masonry, y rime and snow.
+static var _weather := Vector2.ZERO
 ## Copies with an outline of their own: they follow the stone of the land too.
 static var _copies: Array[ShaderMaterial] = []
 ## Atlas every kit piece wears while a place is loaded, whatever land it comes from.
@@ -48,6 +50,15 @@ static func _dress(made: ShaderMaterial) -> void:
 	made.set_shader_parameter("normal_atlas", relief)
 
 
+## Paints the weather of a place over every kit piece, the ones already made included: `grime`
+## streaks and stains the masonry, `frost` lays snow and rime (both 0..1, no texture added).
+static func set_weather(grime: float, frost: float) -> void:
+	_weather = Vector2(grime, frost)
+	for made: ShaderMaterial in _cache.values() + _copies:
+		made.set_shader_parameter("grime", grime)
+		made.set_shader_parameter("frost", frost)
+
+
 ## A copy of a kit `material` drawn again by `next`, such as the sepia outline.
 static func inked(material: Material, next: Material) -> Material:
 	var copy := material.duplicate() as Material
@@ -67,6 +78,8 @@ static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
 	made.resource_name = source.resource_name
 	made.shader = load(SHADER)
 	made.set_shader_parameter("stone_tint", _stone_tint)
+	made.set_shader_parameter("grime", _weather.x)
+	made.set_shader_parameter("frost", _weather.y)
 	made.set_meta("kit_key", key)
 	_dress(made)
 	if source.roughness_texture != null:
@@ -101,4 +114,5 @@ static func tinted(material: ShaderMaterial, tint: Color) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial
 	var before: Variant = copy.get_shader_parameter("tint")
 	copy.set_shader_parameter("tint", tint if before == null else tint * (before as Color))
+	_copies.append(copy)
 	return copy

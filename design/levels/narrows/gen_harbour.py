@@ -9,8 +9,11 @@ from gen_strait import HALF, QUAY, SEA, SEED
 FRONT = 33.9                                                            # filo della banchina
 #        pezzo, x, z, yaw, quota
 HOMES = [("coast_fishmonger", 41.2, -20.4, -90, QUAY), ("coast_quay_house", 42.0, 13.6, -90, QUAY), ("coast_tide_tower", 40.8, 23.0, -90, QUAY),
-         ("coast_boat_cabin_a", 50.6, -14.6, -90, g.T1), ("coast_boat_cabin_b", 50.2, -24.6, -78, g.T1), ("coast_net_house", 56.6, 14.6, -90, g.LEDGE),
-         ("coast_house_pink", 64.2, -8.6, -90, g.T2), ("coast_house_pink_long", 64.6, -20.6, -90, g.T2), ("coast_boat_cabin_b", 70.4, 12.6, -100, g.T2), ("coast_house_pink", 70.8, 3.6, -90, g.T2), ("coast_boat_cabin_a", 53.4, -32.2, -62, g.T1),
+         ("coast_boat_cabin_a", 49.0, -14.6, -90, g.T1), ("coast_boat_cabin_b", 48.8, -23.8, -82, g.T1), ("coast_net_house", 56.6, 14.6, -90, g.LEDGE),
+         ("coast_house_pink", 64.2, -8.6, -90, g.T2), ("coast_house_pink_long", 64.6, -20.6, -90, g.T2), ("coast_boat_cabin_b", 70.4, 12.6, -100, g.T2), ("coast_house_pink", 70.8, 3.6, -90, g.T2), ("coast_boat_cabin_a", 49.4, -32.0, -68, g.T1),
+         # case fitte sulla rupe (concept 09): in fondo al primo gradone, sui due ripiani nuovi e in alto
+         ("coast_loft_house", 55.4, -19.0, -90, g.T1), ("coast_shell_house", 55.4, -32.4, -90, g.T1), ("coast_gallery_houses", 49.4, 13.8, -90, g.T1),
+         ("coast_loft_house", 63.0, 14.4, -90, g.T2 - .2), ("coast_shell_house", 70.3, -6.4, -90, g.T2), ("coast_gallery_houses", 77.4, -10.4, -90, g.T3),
          ("coast_quay_house_teal", -66.8, 36.0, 90, 13.0), ("coast_boat_cabin_teal", -66.6, 11.4, 90, 13.0),
          ("coast_house_teal", -81.0, 7.4, 90, 16.25), ("coast_house_teal_long", -80.6, 26.6, 90, 16.25)]
 ROOM = dict(coast_fishmonger=5.4, coast_tide_tower=4.6)
@@ -21,15 +24,15 @@ BOATS = [("coast_smack", 23.4, 15.0, 24), ("coast_rowboat_teal", 27.0, 26.6, 118
          ("coast_rowboat", 25.0, 52.0, 30), ("coast_smack", -48.6, 12.0, 200), ("coast_rowboat_teal", -50.0, 26.0, 60), ("coast_rowboat_teal", -47.0, 44.0, 140), ("coast_rowboat", -52.0, -6.0, 20)]
 AFLOAT = [("coast_rowboat", 12.6, 36.0, 70), ("coast_smack", 4.0, 14.0, 80), ("coast_rowboat_teal", -34.0, 4.0, 100), ("coast_smack", -26.0, -24.0, 262), ("coast_rowboat", 11.4, 118.4, 20)]
 CATCH = [("coast_catch", 36.9, -14.6, -90, QUAY), ("coast_catch", 38.1, -6.2, -90, QUAY), ("coast_catch", 48.0, -8.6, 0, g.T1), ("coast_catch", 54.4, 8.0, -90, g.LEDGE), ("coast_catch", 60.8, -27.6, -90, g.T2), ("coast_catch", -61.4, 30.0, 90, 13.0),
-         ("coast_catch", -77.6, 14.0, 90, 16.25), ("coast_catch", 66.4, 14.8, 180, g.T2)]
+         ("coast_catch", -77.6, 14.0, 90, 16.25), ("coast_catch", 49.4, 21.0, -90, g.T1)]
 # reti, pesce ad asciugare, nasse, panni e lampioni: pezzo, x, z, yaw
-YARD = [("marsh_net_rack", 38.6, -26.0, 90), ("marsh_fish_rack", 44.4, -12.2, 90), ("marsh_fish_rack", 37.4, 19.0, 90), ("marsh_net_rack", 48.0, -29.6, 60), ("marsh_laundry", 56.4, -20.2, 90), ("marsh_laundry", 72.6, -4.0, 90),
-        ("marsh_fish_rack", 53.6, 6.2, 90), ("marsh_net_rack", 60.2, 15.6, 90), ("marsh_net_rack", 29.6, 19.4, 70), ("marsh_fish_traps", 30.4, -5.6, 20), ("marsh_fish_traps", 29.8, 12.2, 80), ("marsh_net_rack", 27.6, -24.6, 110),
-        ("marsh_fish_traps", 47.6, -19.6, 0), ("marsh_laundry", 59.4, -30.4, 0), ("marsh_net_rack", -54.4, 34.0, 80), ("marsh_fish_rack", -61.2, 40.8, 90), ("marsh_laundry", -76.2, 29.6, 90), ("marsh_fish_traps", -53.6, 15.4, 40),
+YARD = [("marsh_net_rack", 38.6, -26.0, 90), ("marsh_fish_rack", 44.4, -12.2, 90), ("marsh_fish_rack", 37.4, 19.0, 90), ("marsh_net_rack", 63.0, -30.0, 60), ("marsh_laundry", 65.0, -28.4, 90),
+        ("marsh_fish_rack", 53.6, 6.2, 90), ("marsh_net_rack", 29.6, 19.4, 70), ("marsh_fish_traps", 30.4, -5.6, 20), ("marsh_fish_traps", 29.8, 12.2, 80), ("marsh_net_rack", 27.6, -24.6, 110),
+        ("marsh_laundry", 59.4, -30.4, 0), ("marsh_net_rack", -54.4, 34.0, 80), ("marsh_fish_rack", -61.2, 40.8, 90), ("marsh_laundry", -76.2, 29.6, 90), ("marsh_fish_traps", -53.6, 15.4, 40),
         ("marsh_lamp_post", 35.2, 3.4, -90), ("marsh_lamp_post", 35.2, -21.0, -90), ("marsh_lamp_post", 35.2, 16.6, -90), ("marsh_lamp_post", 47.4, -9.6, -90), ("marsh_lamp_post", 60.0, -31.0, -90), ("marsh_lamp_post", 57.4, 6.6, -90),
         ("marsh_lamp_post", -58.8, 17.6, 90), ("marsh_lamp_post", -74.6, 23.4, 90), ("marsh_mooring_post", 20.6, 12.4, 0), ("marsh_mooring_post", 24.0, -17.6, 40), ("marsh_mooring_post", 23.6, 29.4, 80), ("marsh_mooring_post", -46.0, 24.0, 0)]
-GOODS = [("barrel", 37.6, -10.2), ("barrel", 38.2, -10.9), ("crate_empty", 38.4, -9.4), ("sack_pile", 43.6, -10.6), ("barrel_water", 37.4, 17.9), ("crate_empty", 37.2, 6.4), ("basket", 38.2, 6.0), ("barrel", 47.0, -19.4), ("basket", 47.4, -29.4),
-         ("crate_empty", 53.4, -29.0), ("barrel", 71.8, -3.4), ("basket", 59.2, -25.4), ("barrel_water", 72.6, -8.6), ("bench", 66.6, -2.2), ("sack_pile", 64.4, 4.0), ("barrel", -62.0, 41.6), ("crate_empty", -61.6, 15.6), ("basket", -61.4, 7.6),
+GOODS = [("barrel", 37.6, -10.2), ("barrel", 38.2, -10.9), ("crate_empty", 38.4, -9.4), ("sack_pile", 43.6, -10.6), ("barrel_water", 37.4, 17.9), ("crate_empty", 37.2, 6.4), ("basket", 38.2, 6.0), ("barrel", 51.6, -10.2), ("basket", 51.8, -27.0),
+         ("crate_empty", 46.4, -35.0), ("barrel", 46.9, 21.3), ("basket", 59.2, -25.4), ("barrel_water", 50.8, 6.6), ("bench", 66.6, -2.2), ("sack_pile", 64.4, 4.0), ("barrel", -62.0, 41.6), ("crate_empty", -61.6, 15.6), ("basket", -61.4, 7.6),
          ("bench", -77.2, 20.4), ("barrel", -77.6, 1.4), ("crate_apples", -78.0, 31.6), ("sack_pile", -71.8, 28.0), ("barrel", 9.0, 119.4), ("basket", 41.0, 3.2)]
 
 
@@ -141,4 +144,4 @@ def lights():
     lamps += [[x, z, 2.3, warm, 2.2, 8.0] for kind, x, z, _ in YARD if kind == "marsh_lamp_post"]
     lamps += [[40.8, 23.0, 8.6, "#FFD890", 7.0, 26.0], [-12, 60, 1.2, "#FF9A48", 3.4, 15.0], [g.HUT[0] + 3.6, g.HUT[1], 3.4, warm, 2.4, 9.0]]
     return dict(lamps=lamps, fires=[[-12, 60, 0.1, 1.0]],
-                smokes=[[42.8, 10.6, 5.2, 0.5], [50.6, -13.8, 6.0, 0.4], [63.8, -9.4, 6.4, 0.5], [63.0, -22.2, 5.8, 0.45], [-66.0, 39.0, 5.2, 0.45], [-80.2, 6.6, 6.4, 0.5]])
+                smokes=[[42.8, 10.6, 5.2, 0.5], [50.0, 10.2, 22.6, 0.45], [70.9, -5.4, 31.5, 0.4], [50.6, -13.8, 6.0, 0.4], [63.8, -9.4, 6.4, 0.5], [63.0, -22.2, 5.8, 0.45], [-66.0, 39.0, 5.2, 0.45], [-80.2, 6.6, 6.4, 0.5]])
