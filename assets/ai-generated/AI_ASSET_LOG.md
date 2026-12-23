@@ -516,4 +516,26 @@ Tutti con "Dry close recording, instant attack, no music, no voice."
 
 | File | Tool | Prompt | Data | Licenza/termini | Modifiche manuali |
 |---|---|---|---|---|---|
-| 26 tavole in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |
+| `assets/art/concept/environments/` e `creatures/{qalupalik,bakunawa,scilla}/` (21 tavole approvate; le 5 scartate restano nei file di progetto) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |
+| 4 creature del secondo giro: Bulgasari, Mahaha e Anzû approvati (`assets/art/concept/creatures/`), tavola dell'Adaro non scelta | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 4 creature del terzo giro: Tupilaq e Níðhöggr approvati (`assets/art/concept/creatures/`), Vukub-Cakix e Boitatá scartati | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 6 tavole del mondo (Eight Vales, Cedar Deep, tre luoghi), approvate (`assets/art/concept/environments/`) | Higgsfield `muse_image_2_0`, 1,5 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 8 tavole dei mezzi di trasporto: approvate 41 e 43-48 (`assets/art/concept/transport/`), 42 scartata | Higgsfield `muse_image_2_0`, 2 crediti | `assets/ai-generated/prompts/concept-trasporti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 4 creature del secondo giro, in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+
+### Porto dei Narrows, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_narrows_harbour_01` | Small sea harbour in a narrow strait: waves slapping moored hulls, ropes and masts creaking, gulls far off, wind. |
+| `amb_narrows_surf_01` | Sea surf in a narrow strait washing against a stone quay, slow regular swells and backwash. |
+| `amb_narrows_sea_night_01` | Calm night sea, tiny gentle wavelets lapping on a pebble shore. |
+| `amb_narrows_whirlpool_01` | A large sea whirlpool, deep swirling water sucking and gurgling continuously. |
+| `amb_narrows_cave_drips_01` | Inside a large sea cave: water drops falling into pools with long echo, faint swell at the entrance. |
+| `amb_narrows_cliff_wind_01..02` | Sea wind on high cliffs moving through pine branches, natural gusts. |
+| `amb_narrows_campfire_01` | A small beach campfire, dry driftwood crackling with soft flame. |
+| `sfx_narrows_gull_01` | Two or three seagull calls over a harbour, natural wildlife recording, some distance. |
+| `sfx_narrows_boat_knock_01..02` | A small wooden boat knocking once against a stone quay, one hollow wooden bump with a little water slap. |
+| `sfx_narrows_pier_creak_01..03` | Old wooden pier planks groaning once under slow weight, one long low wooden creak. |
+| `sfx_narrows_mooring_rope_01..03` | Thick wet mooring rope stretching tight on a wooden bollard, one slow straining creak. |
+| `sfx_narrows_laundry_01` | Damp linen laundry on a line flapping twice in a sea breeze. |
+| `sfx_narrows_rope_bridge_01..02` | An old rope and plank bridge creaking once as someone steps on it, ropes straining. |
