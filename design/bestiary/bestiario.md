@@ -780,7 +780,7 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Leshy, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/leshy/leshy_stile_c_34.jpg)
 
-![Leshy nel gioco: compare tra i tronchi, svia, annusa il pane sul ceppo, si fa da parte](../../assets/art/concept/creatures/leshy/leshy_nel_gioco.jpg)
+![Leshy nel gioco, a Cedar Deep: fermo come un tronco, da vicino appena uscito dalla corteccia, mentre svia, di nuovo albero](../../assets/art/concept/creatures/leshy/leshy_nel_gioco.jpg)
 
 Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 

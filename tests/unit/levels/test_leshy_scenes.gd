@@ -10,6 +10,9 @@ const WRITTEN := "res://design/narrative/dialogue/act2_cedar_deep.dialogue"
 class FlatCedarDeep:
 	extends CedarDeepWorld
 
+	## Rise of the ground for each metre towards +X.
+	var slope := 0.0
+
 	func _ready() -> void:
 		layout = StillmereLayout.load_file(layout_path)
 		environment = Environment.new()
@@ -21,8 +24,8 @@ class FlatCedarDeep:
 		player.add_to_group(&"player")
 		add_child(player)
 
-	func height_at(_x: float, _z: float) -> float:
-		return 0.0
+	func height_at(x: float, _z: float) -> float:
+		return x * slope
 
 
 var _story: Dictionary
@@ -191,6 +194,14 @@ func test_his_trunk_comes_and_goes_only_out_of_sight() -> void:
 	_go(before + Vector2(0.0, -12.0))
 	var now := Vector2(man.position.x, man.position.z)
 	assert_bool(man.is_tree and now.distance_to(before) < 0.1).is_false()
+
+
+func test_he_never_stands_where_his_roots_would_hang_in_the_air() -> void:
+	_enter_ring()
+	var at := _scenes.center + Vector2(0.0, 60.0)
+	assert_bool(_scenes._has_room(at)).is_true()
+	_world.slope = 0.9
+	assert_bool(_scenes._has_room(at)).is_false()
 
 
 func test_he_waits_as_a_trunk_beside_the_stump() -> void:
