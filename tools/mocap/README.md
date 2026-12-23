@@ -12,7 +12,7 @@ Percorso provato il 23/12/2026 sul salto in corsa. Riferimenti e licenze: `docs/
 
 `run.py` non usa un rilevatore di persone: ricava il riquadro dal fondo grigio (colore o nero). Con video girati col
 telefono va sostituito. `retarget.py` legge `MODE`: `jump` (predefinito), `cycle` per camminata e corsa sul posto (`PMIN`, `PMAX` = periodo in fotogrammi),
-`roll` per la capriola (`LEN` = fotogrammi della clip, `TAIL` = coda dopo la risalita). Le mani usano una posa rilassata fissa.
+`roll` per la capriola (`LEN` = fotogrammi della clip, `TAIL` = coda dopo la risalita, `KNOTS` = ritmo a tratti "sorgente:clip"). Le mani usano una posa rilassata fissa.
 
 Ambiente: GEM-X con `pip install -e '.[video]'`; in `weights/` i file `body_s240000.ckpt`, `vitpose.pth`,
 `motion_native77_e774_s292175.ckpt`, `motion_stats_raw.npz`, `body_video_native77.yaml` (huggingface.co/nvidia/GEM-X, liberi);

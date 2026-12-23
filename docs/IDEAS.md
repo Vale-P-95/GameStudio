@@ -324,6 +324,14 @@ Confronto su peso dei colpi, lettura degli attacchi, telecamera, schivata e risp
 
 Fonti: [gamesradar su Elden Ring](https://www.gamesradar.com/elden-ring-bosses-wont-require-a-trek-to-get-back-to), [Game Developer, "Combat Canceled: God of War"](https://www.gamedeveloper.com/pc/combat-canceled-i-god-of-war-i-action-game-design), [GameSpot su Ghost of Tsushima senza aggancio](https://www.gamespot.com/articles/why-ghost-of-tsushima-doesnt-have-a-lockon-mechani/1100-6479890), [Game Accessibility Guidelines sulle vibrazioni](https://gameaccessibilityguidelines.com/include-toggle-slider-for-any-haptics/).
 
+### Elementi fiabeschi (23/12/2026)
+
+Richiesta di Valerio. Sedici idee numerate (creature, personaggi, ambienti, oggetti) nel [piano da esaminare](https://claude.ai/artifact/751eLZtza3f6AkHAjVarzW); fonti in [ricerche/folklore-piccolo-popolo](ricerche/folklore-piccolo-popolo/README.md). Niente va in produzione prima della scelta; le idee scelte si scrivono poi nei documenti di `design/`.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-162 | Spiriti e piccoli popoli nuovi accanto a fate e leprecauno | Folklore europeo e giapponese (vedi fonti) | La regola della sola magia d'inchiostro resta, se Valerio conferma: oggetti come doni concreti, luoghi curati dalle creature | Bestiario, Narrativa, Level design, Meccaniche | Alta | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |

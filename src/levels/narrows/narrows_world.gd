@@ -6,6 +6,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
+const ROOMS_PATH := DATA_DIR + "narrows_rooms.json"
 const ROCK_DIR := "res://assets/art/3d/environments/narrows/narrows_rock_walls/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_ROCK := 1
@@ -165,6 +166,11 @@ func _build_level_content() -> void:
 	LevelDecks.build(self, layout.data["decks"])
 	_build_whirlpool()
 	_add_sounds()
+
+
+## The houses of the harbour with a furnished inside, each with its doors in meta "doors".
+func _furnished_houses() -> Array[Node3D]:
+	return HouseRooms.furnish(objects, ROOMS_PATH)
 
 
 ## The whirl that drinks the sea down, [x, z, radius].
