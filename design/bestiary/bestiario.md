@@ -404,6 +404,8 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ### Adaro
 
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026: il concept è troppo semplice). La scheda resta come riferimento e nessun file si cancella. Ruolo previsto e da ridefinire: boss finale di Scrivenhold (capitolo 13, missione M-13, `design/mechanics/boss-nunda.md`) e origine dell'Autore.
+
 *Mari · ostile · umana*
 
 **Misure.** Altezza e ingombro: 1,80 m con il rostro. Peso: 85 kg.
