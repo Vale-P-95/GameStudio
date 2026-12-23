@@ -521,6 +521,9 @@ msgstr "Vada per le canne."
 msgid "Sit at the table"
 msgstr "Siediti a tavola"
 
+msgid "Turn the cloak"
+msgstr "Rivolta il mantello"
+
 msgid "The little hammer"
 msgstr "Il martelletto"
 

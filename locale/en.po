@@ -521,6 +521,9 @@ msgstr "Reeds it is."
 msgid "Sit at the table"
 msgstr "Sit at the table"
 
+msgid "Turn the cloak"
+msgstr "Turn the cloak"
+
 msgid "The little hammer"
 msgstr "The little hammer"
 
