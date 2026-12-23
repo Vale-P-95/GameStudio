@@ -24,6 +24,7 @@ uniform sampler2D mineral_grain : source_color, filter_linear_mipmap_anisotropic
 uniform sampler2D mineral_relief : filter_linear_mipmap_anisotropic, repeat_enable;
 // Stone after the rain (0 dry, 1 wet): darker, and smooth enough to stretch the lamps on it.
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 sky_in_water : source_color = vec3(0.30, 0.40, 0.72);
 uniform float grain_colour : hint_range(0.0, 2.0) = 1.0;
 uniform float wood_boost : hint_range(0.0, 2.0) = 1.4;
 uniform float grain_depth : hint_range(0.0, 2.0) = 0.8;
@@ -96,15 +97,19 @@ void fragment() {
 
 	// Where the rain has pooled on flat stone: darker water, smooth as a mirror.
 	float pool = 0.0;
-	if (wet > 0.0 && facing_up > 0.9) {
+	// Cobbles are round: their tops count as flat too, and the water lies across them.
+	if (wet > 0.0 && facing_up > 0.55) {
 		float spread = noise(ground_at.xz * 0.45) * 0.7 + noise(ground_at.xz * 1.9) * 0.3;
-		pool = smoothstep(0.5, 0.64, spread) * wet;
+		pool = smoothstep(0.44, 0.54, spread) * wet;
 	}
-	ALBEDO = base * mix(1.0, 0.62, wet) * mix(1.0, 0.6, pool);
-	ROUGHNESS = mix(mix(rough, 0.13 + rough * 0.16, wet), 0.03, pool);
+	ALBEDO = base * mix(1.0, 0.56, wet) * mix(1.0, 0.35, pool);
+	ROUGHNESS = mix(mix(rough, 0.09 + rough * 0.12, wet), 0.02, pool);
 	SPECULAR = mix(0.5, 0.9, wet);
 	METALLIC = orm.b;
 	AO = mix(1.0, orm.r, 0.6);
 	NORMAL_MAP = vec3(clamp(mix(relief, vec2(0.5), max(wet * 0.6, pool)), 0.0, 1.0), 1.0);
 	EMISSION = texture(glow_atlas, UV).rgb * glow_colour * glow_energy;
+	// The sky in the water, seen at a slant: what makes a pool read as a pool at night.
+	float slant = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+	EMISSION += sky_in_water * slant * (wet * 0.25 + pool);
 }

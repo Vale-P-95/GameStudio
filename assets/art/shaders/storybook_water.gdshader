@@ -225,7 +225,9 @@ void fragment() {
 		float threads = smoothstep(0.66 - wanted * 0.3, 0.74 - wanted * 0.24, lace);
 		foam = max(foam, threads * mix(0.4, 0.95, wanted));
 		// A fall stays one white sheet from any distance.
-		foam = max(foam, smoothstep(0.3, 0.9, fall) * 0.7 * far);
+		// Never a flat white stripe: the sheet thins and thickens as it slides.
+		float slide = carried(normal_a, along, velocity, vec2(0.2, 0.07)).g;
+		foam = max(foam, smoothstep(0.3, 0.9, fall) * far * clamp(0.4 + (slide - 0.5) * 3.0, 0.1, 0.65));
 		// Darker and paler bands slide with the water, so the current reads even where it is calm.
 		col = mix(col, shallow_color * 1.5, smoothstep(0.5, 0.75, lace) * 0.3);
 	}

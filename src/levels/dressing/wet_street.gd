@@ -8,13 +8,11 @@ extends Node3D
 const STREAK_SHADER := preload("res://assets/art/shaders/lamp_streak.gdshader")
 const DRIP_SHADER := preload("res://assets/art/shaders/rain_drip.gdshader")
 ## Strength of a reflection at night; under a high sun it is gone.
-const STREAK_STRENGTH := 1.5
+const STREAK_STRENGTH := 2.6
 ## Shortest pause between two drops of an eave, and how much longer it can be (s).
 const DRIP_PAUSE := 1.7
 const DRIP_SPREAD := 1.6
 const UPDATE_EVERY := 0.25
-## Length of the march of the screen reflections.
-const SSR_STEPS := 40
 
 var _streaks: ShaderMaterial
 var _drips: MultiMeshInstance3D
@@ -42,7 +40,6 @@ func apply(hour: float, raining: bool) -> void:
 		_streaks.set_shader_parameter("strength", STREAK_STRENGTH * streak_share(hour))
 	if _drips != null:
 		_drips.visible = raining
-	_mirror(streak_share(hour) > 0.5)
 
 
 func _process(delta: float) -> void:
@@ -54,20 +51,6 @@ func _process(delta: float) -> void:
 	var rain := get_parent().get_node_or_null("RainWeather") as Node3D
 	if clock != null:
 		apply(clock.time_of_day, rain != null and rain.visible)
-
-
-## The wet stone mirrors the lit windows, the lamps and the banners while the lamps burn; by day
-## the pass costs its time and shows nothing.
-func _mirror(on: bool) -> void:
-	if not is_inside_tree():
-		return
-	var environment := get_viewport().find_world_3d().environment
-	if environment == null or environment.ssr_enabled == on:
-		return
-	environment.ssr_enabled = on
-	environment.ssr_max_steps = SSR_STEPS
-	environment.ssr_fade_in = 0.1
-	environment.ssr_fade_out = 2.0
 
 
 func _add_streaks(specs: Array) -> void:

@@ -64,7 +64,8 @@ void fragment() {
 	// Splashes show only close by: farther they would be noise.
 	float close = 1.0 - smoothstep(9.0, 22.0, length(view.xyz));
 	if (close > 0.0) {
-		sheen += splash(world.xz * 2.6, TIME) * flat_ground * close * 0.55;
+		float drop = splash(world.xz * 2.6, TIME) + splash(world.xz * 3.7 + 11.0, TIME * 1.13);
+		sheen += drop * flat_ground * close * 1.4;
 	}
 	float soak = 0.28;
 	float total = soak + sheen;

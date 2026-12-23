@@ -25,8 +25,8 @@ group_uniforms wind;
 uniform float sway = 0.16;
 // Waves of the gusts running across a meadow: how far they bow the blades (m) and how much
 // paler the bowed tips turn.
-uniform float wave_bow = 0.14;
-uniform float wave_sheen : hint_range(0.0, 0.6) = 0.22;
+uniform float wave_bow = 0.24;
+uniform float wave_sheen : hint_range(0.0, 0.6) = 0.42;
 // 1 for the leaves that lie on the lake and rise with its waves.
 uniform float floats : hint_range(0.0, 1.0) = 0.0;
 
