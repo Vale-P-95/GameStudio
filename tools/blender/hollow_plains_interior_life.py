@@ -133,3 +133,45 @@ _cup0 = cup
 def cup(mb, x, y, z, col='#8C9296', s=1.):
     if s < 1.2: _cup0(mb, x, y, z, col, s); return
     with put(mb, x, y, z, (x*911+y*377) % 360, s=s/1.3): turn(mb, [(0, 0, .6), (.056, 0, .8), (.056, .010, 1), (.049, .018, .85), (.047, .060, .95), (.049, .064, 1.1), (.046, .070, .9), (.044, .112, 1), (.048, .118, 1.1), (.041, .118, .8), (.040, .070, .45), (0, .070, .4)], PEWTER if col in ('#9A9C9C', '#8C9296') else col, reg=PLASTER, n=20); tube(mb, [(.044, 0, .104), (.082, 0, .100), (.090, 0, .066), (.066, 0, .030), (.046, 0, .030)], .0065, col=PEWTER if col in ('#9A9C9C', '#8C9296') else col, n=7)
+# ---- stoviglie da primo piano: profili torniti con labbro, piede e manico pieni (Valerio, 22/12: niente oggetti a bassa qualita')
+def jar(mb, x, y, z, col=CLAY, h=.24, r=.09, neck=.5, plug=None):
+    """Vaso smaltato: piede, ventre, due solchi del tornio, collo e labbro arrotondato."""
+    n, s = (18, 1) if h < .16 else (24, 2) if h < .4 else (34, 3); k = r*neck
+    turn(mb, [(0, 0, .6), (r*.58, 0, .62), (r*.63, h*.025, .8), (r*.60, h*.06, .85), (r*.95, h*.27, .92), (r, h*.45, 1), (r*.975, h*.52, .98), (r*.955, h*.535, .74), (r*.955, h*.55, .98), (r*.84, h*.67, 1), (k*1.10, h*.79, .90), (k, h*.86, .86), (k*1.10, h*.93, 1), (k*1.24, h*.975, 1.08), (k*1.16, h, 1.1), (k*.92, h*.985, .75), (k*.84, h*.84, .32), (0, h*.78, .22)], col, (x, y, z), PLASTER, n, sm=s, wob=.02)
+    if plug: turn(mb, [(k*.92, h*.95, .7), (k*.98, h*1.03, .95), (k*.86, h*1.10, 1.05), (k*.30, h*1.13, 1), (0, h*1.13, 1)], plug, (x, y, z), PLASTER, 16)
+def bottle(mb, x, y, z, col='#5E8A4A', h=.22, r=.045):
+    """Bottiglia di vetro soffiato con anello al collo, tappo di sughero e filo di spago."""
+    turn(mb, [(0, .004, .55), (r*.86, 0, .62), (r, h*.03, .8), (r*1.03, h*.25, 1), (r*1.0, h*.47, 1), (r*.72, h*.60, .95), (r*.38, h*.70, .88), (r*.35, h*.86, 1), (r*.50, h*.89, 1.1), (r*.50, h*.92, 1.1), (r*.38, h*.94, .85), (r*.42, h, 1.1), (r*.28, h, .6)], col, (x, y, z), PLASTER, 18, sm=1); turn(mb, [(r*.30, h*.97, .7), (r*.33, h*1.07, 1), (r*.27, h*1.09, 1.05), (0, h*1.09, 1)], '#C9A06A', (x, y, z), PLASTER, 12); ring_rod(mb, (x, y, z+h*.72), r*.40, r*.05, '#D9C08A', 16)
+def bowl(mb, x, y, z, r=.12, col=OAK, fill=None):
+    """Ciotola tornita: piede ad anello, parete tonda, bordo pieno."""
+    turn(mb, [(0, r*.05, .5), (r*.34, r*.04, .5), (r*.40, 0, .6), (r*.47, r*.01, .72), (r*.46, r*.08, .74), (r*.72, r*.20, .88), (r*.92, r*.42, .97), (r, r*.62, 1.05), (r*.975, r*.665, 1.12), (r*.92, r*.64, 1.0), (r*.84, r*.42, .72), (r*.58, r*.24, .58), (0, r*.17, .55)], col, (x, y, z), PLASTER, 28, sm=1)
+    if fill: turn(mb, [(r*.875, r*.50, .82), (r*.70, r*.54, .95), (r*.35, r*.60, 1), (0, r*.62, 1.02)], fill, (x, y, z), PLASTER, 24)
+def mug(mb, x, y, z, col='#8E5A3A', s=1.):
+    """Tazza di coccio con labbro consumato, fascia smaltata e manico a orecchio."""
+    with put(mb, x, y, z, (x*911+y*377) % 360, s=s): turn(mb, [(0, .003, .5), (.034, 0, .55), (.039, .004, .75), (.0365, .010, .82), (.0415, .030, .92), (.0455, .060, 1), (.0450, .074, .98), (.0440, .077, .78), (.0445, .080, 1), (.0450, .098, 1.05), (.0435, .103, 1.12), (.0405, .101, .95), (.0385, .090, .6), (.0370, .030, .38), (0, .024, .34)], col, reg=PLASTER, n=28, sm=1); tube(mb, [(.0425, 0, .084), (.066, 0, .088), (.079, 0, .064), (.070, 0, .038), (.0435, 0, .030)], .0068, .0060, col, 10, PLASTER, 6)
+_plate_old = plate
+def plate(mb, R, x, y, z, r=.11, col=PEWTER, food=None):
+    """Piatto con piede, cavetto, tesa inclinata e filo sul bordo; il cibo resta quello di prima."""
+    turn(mb, [(0, .003, .5), (r*.50, .002, .55), (r*.56, 0, .62), (r*.60, .004, .75), (r*.86, .014, .92), (r*.985, .021, 1), (r, .0245, 1.12), (r*.975, .0255, 1.12), (r*.94, .0225, .86), (r*.90, .0205, 1), (r*.68, .0130, .97), (r*.62, .0090, .76), (r*.56, .0078, .86), (0, .0078, .92)], col, (x, y, z), PLASTER, 36)
+    if food: _plate_old(mb, R, x, y, z-.0004, r*.62, col, food)
+def jug(mb, R, x, y, z, col='#6E4A34', h=.24, a=0):
+    """Brocca con becco versatoio e manico spesso schiacciato alle attaccature."""
+    with put(mb, x, y, z, a):
+        k0 = len(mb.v); r = h*.36; jar(mb, 0, 0, 0, col, h, r, .55); inv = mb.M.inverted()
+        for i in range(k0, len(mb.v)):                                                               # becco: il labbro si allunga e si alza dal lato opposto al manico
+            p = inv @ mb.v[i]
+            if p.z > h*.86 and p.x < 0: q = min(1, (p.z-h*.86)/(h*.12))*max(0, -p.x/max(1e-4, math.hypot(p.x, p.y)))**6; mb.v[i] = mb.M @ Vector((p.x-.045*q*h/.24, p.y*(1-.35*q), p.z+.012*q))
+        tube(mb, [(h*.225, 0, h*.90), (h*.36, 0, h*.97), (h*.53, 0, h*.80), (h*.50, 0, h*.52), (h*.335, 0, h*.40)], .0125, .0105, col, 12, PLASTER, 7); [soft(mb, (px*h, 0, pz*h-.011), (d, d*1.2, .026), col, 2, 0, 10, 7) for px, pz, d in ((.250, .90, .024), (.350, .40, .032))]
+def loaf(mb, R, x, y, z, s=.24, rz=0, rnd=False):
+    """Pagnotta: crosta irregolare e tagli aperti che seguono la curva, con l'orlo tostato e la mollica chiara."""
+    e = 2.3; a, b, c = s/2, s*(.95 if rnd else .55)/2, s*.22; col = R.choice(('#C07C36', '#B56C2C', '#CC8C46'))
+    top = lambda u, v: c*(1+max(0., 1-abs(u/a)**e-abs(v/b)**e)**(1/e))
+    with put(mb, x, y, z, rz):
+        soft(mb, (0, 0, 0), (a*2, b*2, c*2), col, e, .02, 28, 16, dark=.50)
+        for q in (-.46, 0, .46):
+            L, w, t = b*(1.05 if q else 1.25), s*.036, math.radians(62); K = 10; row = []
+            for i in range(K+1):
+                g = -1+2*i/K; f = max(.06, 1-g*g); m = (q*a+g*L*.5*math.cos(t), g*L*.62*math.sin(t)); row.append([(m[0]-o*w*f*math.sin(t), m[1]+o*w*f*math.cos(t), k*s*(.35+.65*f)) for o, k in ((-1.5, -.012), (-1.05, .022), (-.62, .006), (0, .013), (.62, .006), (1.05, .022), (1.5, -.012))])
+            for cc, j0, j1, sh in (('#8E5222', 0, 2, (.8, 1.05, .7)), ('#F0D6A4', 2, 4, (.72, 1.05, .72)), ('#8E5222', 4, 6, (.7, 1.05, .8))):
+                n = j1-j0+1; vs = [(u, v, top(u, v)+k) for r_ in row for u, v, k in r_[j0:j1+1]]
+                with tint(mb, cc): mb.add(vs, [(i*n+j, (i+1)*n+j, (i+1)*n+j+1, i*n+j+1) for i in range(K) for j in range(n-1)], [uv(PLASTER, .2+.6*i/K, .3+.1*j) for i in range(K+1) for j in range(n)], [sh[j] for _ in row for j in range(n)])

@@ -63,7 +63,7 @@ def gable_in(rm, R, x0, x1, y1, h, zr, wood, boards, gcol=None, gboards=None, co
         mc = rm.g[g]; f = 1 if x < 0 else -1
         if gboards: gable_boards(mc, R, x, f, -Y, Y, zf, gboards, h, 18)
         else:
-            with tint(mc, gcol): p = [(x, -Y, h), (x, Y, h), (x, 0, zr)]; quad(mc, p if f > 0 else p[::-1], PLASTER, 1., [(0, 0), (.9, 0), (.45, .8)])
+            with tint(mc, gcol if isinstance(gcol, str) else gcol[x > 0]): p = [(x, -Y, h), (x, Y, h), (x, 0, zr)]; quad(mc, p if f > 0 else p[::-1], PLASTER, 1., [(0, 0), (.9, 0), (.45, .8)])
         [box(mc, R, (x+f*.04, sg*Y/2, (h+zr)/2-.06), (.14, Ls, .16), wood, 1, Matrix.Rotation(-sg*an, 4, 'X')) for sg in (-1, 1)]; box(mc, R, (x+f*.04, 0, h+(zr-h)/2), (.13, .15, zr-h), wood, 2); box(mc, R, (x+f*.04, 0, h-.02), (.14, 2*Y, .17), wood, 1)
     if collar: zc = lerp(h, zr, .52); [box(rm.g['Ceiling'], R, (lerp(x0, x1, q), 0, zc), (.12, 2*Y*.48, .15), wood, 1) for q in (.34, .67)]
 def wall_split(rm, R, x0, x1, y0, y1, h, paint):
@@ -116,7 +116,7 @@ def walk(rm, name, st=.1, rad=.27, up=.36):
     for e in rm.exits:
         q = e['at']; D = [(math.hypot(p[0]-q[0], p[2]-q[2])+abs(p[1]-q[1]), p) for p in P if abs(p[1]-q[1]) < 1.3]
         if not D or min(D)[0] > 1.25: print('IRRAGGIUNGIBILE', name, e['to'], round(min(D)[0], 2) if D else None); continue
-        far = [d for d in D if d[0] > max(.75, min(D)[0]+.15)]; p = min(far or D)[1]; e['arrive'] = [round(v, 2) for v in p]
+        lim = max(e.pop('lontano', .75), min(D)[0]+.15); far = [d for d in D if d[0] > lim]; p = min(far or D)[1]; e['arrive'] = [round(v, 2) for v in p]
     rm.info['walk_m2'] = round(len({(i, j) for _, i, j in seen})*st*st, 1)
 # ---------- forno
 def bakery_cellar(R):
@@ -267,8 +267,8 @@ def potter_cellar(R):
     rm.exits += [dict(to='potter', at=[-2.9, .0, -.55]), dict(to='outside', at=[xh+.30, 0, -yh])]; dim(rm, .78); rm.info = dict(size=[6.6, 5., 2.9], spawn=[-1.2, .05, -.35], cam='corner'); return rm
 # ---------- locanda
 def inn_cellar(R):
-    rm = Room('inn_cellar'); X, Y, zs, rise = 4.2, 3.0, 1.55, 1.95; b = rm.g['Base']; B = rect_poly(-X, X, -Y, Y); st = ('#5E6C84', '#697892', '#56647E', '#728098', '#626F8A'); blue = '#5C7598'; wood = '#7A5236'; room_box(rm, -X, X, -Y, Y, 3.4)
-    under(b, rect_poly(-X-.16, X+.16, -Y-.16, Y+.16), '#3A3A40'); fl_slabs(b, R, B, .72, ('#66686E', '#74767C', '#5E6068', '#7C7C80'), .12, .012); rim(rm, R, B, wood, '#7E8894', .22)
+    rm = Room('inn_cellar'); X, Y, zs, rise = 4.2, 3.0, 1.55, 1.95; b = rm.g['Base']; B = rect_poly(-X, X, -Y, Y); st = ('#7286B0', '#7F93BC', '#687CA6', '#8A9CC2', '#768AB2'); blue = '#5F80B4'; wood = '#7A5236'; room_box(rm, -X, X, -Y, Y, 3.4)
+    under(b, rect_poly(-X-.16, X+.16, -Y-.16, Y+.16), '#3A3A40'); fl_slabs(b, R, B, .72, ('#7A82A0', '#8890AC', '#727A98', '#9096AE'), .12, .012); rim(rm, R, B, wood, '#7E8894', .22)
     box(b, R, (.15, 0, .004), (.20, 2*Y, .03), '#3E3E44', 1); [box(b, R, (.15, -Y+2*Y*(i+.5)/46, .020), (.17, .045, .014), IRONC, bev=.004) for i in range(46)]
     arc = lambda t: (X*math.cos(t), zs+rise*math.sin(t)); per = lambda y: math.sqrt(max(0, 1-(y/X)**2))
     def lun(mb, x_door=None):
@@ -293,9 +293,9 @@ def inn_cellar(R):
     for y in (-Y+.12, -.95, .95, Y-.12):                                                                 # arconi
         for i in range(17):
             t = math.pi*(i+.5)/17; x, z = arc(t); g = rm.g['WallLeft' if x < -X*.55 else 'WallRight' if x > X*.55 and y > -Y+.5 else 'WallBack' if y > 0 else 'Ceiling']; T = math.atan2(rise*math.cos(t), -X*math.sin(t)); L = math.dist(arc(math.pi*i/17), arc(math.pi*(i+1)/17)); nx, nz = math.cos(t)*rise, math.sin(t)*X; q = math.hypot(nx, nz)
-            vouss(g, R, (x-.10*nx/q, y, z-.10*nz/q), (math.cos(T), 0, math.sin(T)), (-nx, 0, -nz), L-.004, .34, .24, R.choice(('#7C8AA0', '#8794A8', '#728096')))
+            vouss(g, R, (x-.10*nx/q, y, z-.10*nz/q), (math.cos(T), 0, math.sin(T)), (-nx, 0, -nz), L-.004, .34, .24, R.choice(('#8C9CC0', '#98A8CA', '#8292B8')))
         for sx, g in ((-1, 'WallLeft'), (1, 'WallRight')):
-            with put(rm.g[g], sx*(X-.10), y, 0, -90*sx), tint(rm.g[g], '#8A96A6'): [stone(rm.g[g], R, -.19, zs*k/5, .38, zs/5, .16) for k in range(5)]
+            with put(rm.g[g], sx*(X-.10), y, 0, -90*sx), tint(rm.g[g], '#94A2C0'): [stone(rm.g[g], R, -.19, zs*k/5, .38, zs/5, .16) for k in range(5)]
     F = wall_frames(-X, X, -Y, Y); on_wall(rm, F, 'WallLeft', p_great_casks(R, 4, 1.16), 2.72, out=.10); rm.put(p_rug(R, 2.7, 1.0, ('#6E2434', '#C99A50', '#7E2F3E', '#A8763E', '#5E1E2E')), -1.65, -.75, 90, .01, solid=False)
     on_wall(rm, F, 'WallBack', p_bottle_lattice(R, 1.75, 1.95), 1.55, out=.08); on_wall(rm, F, 'WallLeft', p_crate(R, .46, .34), 5.55, out=.55); on_wall(rm, F, 'WallBack', p_walled_arch(R), 3.55, out=.05)
     zt = .96; xs = 5.05-X; sst = ('#8A92A0', '#949CA8', '#7E8696')                                              # scala di pietra e porta verso la sala

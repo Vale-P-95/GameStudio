@@ -34,7 +34,7 @@ def stub(mb, R, x, y, z, h=.07, r=.020, lit=True): h = min((.04, .07, .10), key=
 def knife(mb, R, x, y, z, a=0): prop(mb, 'knife', 'table', lambda m, Q: _kn(m, Q, 0, 0, 0, 0), x, y, z, a)
 def spoon(mb, R, x, y, z, a=0, col='#9A6E46'): prop(mb, 'spoon', 'wood', lambda m, Q: _sp(m, Q, 0, 0, 0, 0), x, y, z, a)
 def cup(mb, x, y, z, col='#8C9296', s=1.):
-    if s < 1.2: _cup0(mb, x, y, z, col, s)
+    if s < 1.2: prop(mb, 'tankard', f'mug_{crc(col)}', lambda m, Q: mug(m, 0, 0, 0, col, 1.15), x, y, z, (x*911+y*377) % 360)
     else: prop(mb, 'tankard', 'pewter', lambda m, Q: _tk(m, Q, 0, 0, 0, 0, False, 1., True), x, y, z, (x*911+y*377) % 360)
 def feast(mb, R, h, items):
     for it in items:

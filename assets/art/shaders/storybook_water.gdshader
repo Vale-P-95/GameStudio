@@ -38,7 +38,7 @@ uniform float wave_strength : hint_range(0.0, 1.0) = 0.4;
 uniform float roughness : hint_range(0.0, 1.0) = 0.05;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
 uniform float fresnel_power = 4.0;
-uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.2;
+uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.12;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
@@ -161,7 +161,7 @@ void fragment() {
 	if (reflection_strength > 0.0 && FRONT_FACING) {
 		vec4 hit = reflection(VERTEX, ray, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
 		float facing = clamp(dot(up, VIEW), 0.0, 1.0);
-		mirror = hit.a * reflection_strength * mix(1.0, 0.55, facing) * (1.0 - foam);
+		mirror = hit.a * reflection_strength * mix(1.0, 0.7, facing) * (1.0 - foam);
 		seen = hit.rgb;
 	}
 

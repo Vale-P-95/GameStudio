@@ -154,6 +154,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 - **Bordo dell'acqua:** schiuma rada e spezzata (`foam_strength` 0,55), mai un contorno continuo; l'acqua si assottiglia negli ultimi 0,6 m e lascia vedere il fondo (`shore_fade`, `edge_alpha`).
 - **Foglie al vento:** poche foglie portate da `wind_field` attorno alla telecamera, con i colori della terra (`atmosphere.leaves` nei preset): ontano a Stillmere, paglia secca nelle Pianure; non si vedono negli interni.
 - **Rovesci e temporali:** in alcuni giorni di gioco piove per 2-2,5 ore (`day_cycle.showers`, Stillmere più spesso delle Pianure): sole debole, cielo chiuso, più foschia e vento; sopra metà intensità lampo e poi tuono. Con `reduce_flashing` il lampo non c'è. Il primo giorno è sempre sereno.
+- **Luce calda, ombre blu, foschia lontana** (seconda revisione grafica): sole ambrato e ambiente azzurro; la foschia parte a 45 m a Stillmere e 35 m a Cedar Deep (`day_cycle.depth_fog`); l'acqua del lago è più scura e riflette di più.
 - **Tonemap nel livello:** Filmic, bianco 4,0 (con il bianco a 1,0 la pelle di Wren si bruciava al mattino); esposizione 0,9 col sole alto e fino a 1,3 ad alba, tramonto e notte, con il 25% di luce ambiente in più a sole basso.
 
 ## 8. Inchiostro e segnali (VFX)
