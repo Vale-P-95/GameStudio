@@ -264,7 +264,7 @@ func _physics_process(_delta: float) -> void:
 
 
 ## Height of the lake over a world position, NAN where the ground is dry.
-func water_surface_at(at: Vector3) -> float:
+func lake_surface_at(at: Vector3) -> float:
 	var level := layout.water_level()
 	return level if level > height_at(at.x, at.z) else NAN
 
@@ -401,7 +401,7 @@ func _build_water() -> void:
 	var rings := WaterRippleField.new()
 	rings.name = "WaterRipples"
 	rings.material = material
-	rings.surface = water_surface_at
+	rings.surface = lake_surface_at
 	add_child(rings)
 	LandSpot.add_lake_shore(self, layout.data.get("lake", {}), layout.water_level())
 
