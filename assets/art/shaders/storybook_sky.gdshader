@@ -30,6 +30,8 @@ uniform float brush_strength : hint_range(0.0, 1.0) = 0.6;
 // How many painted tones the clouds use (3 = light, middle, shadow).
 uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
+// Tall heaps of cloud standing on the horizon, as in the concepts (0 none). Only by day.
+uniform float cumulus : hint_range(0.0, 1.0) = 0.8;
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float star_density : hint_range(0.0, 0.1) = 0.032;
@@ -60,6 +62,37 @@ vec3 stars(vec3 dir, float t) {
 	float twinkle = 0.75 + 0.25 * sin(t * 2.0 + pick * 900.0);
 	float glow = smoothstep(0.14, 0.0, d) * twinkle;
 	return mix(vec3(0.75, 0.82, 1.0), vec3(1.0, 0.93, 0.75), fract(pick * 53.0)) * glow;
+}
+
+// The heaps on the horizon. rgb = their colour, a = how much they cover. Sampled on a circle,
+// so the bank closes on itself with no seam.
+vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
+	vec2 round_about = normalize(dir.xz + vec2(1e-5));
+	vec2 drift = vec2(t * cloud_speed * 0.15);
+	// Where a tower stands and how high it climbs.
+	float tower = textureLod(cloud_noise, round_about * 0.42 + drift, 0.0).r;
+	float top = smoothstep(0.42, 0.72, tower) * 0.3 * cumulus;
+	if (dir.y > top + 0.09) {
+		return vec4(0.0);
+	}
+	// Round billows, two sizes, as wide as they are tall. The whole turns of the tile around
+	// the circle (9, 27) close it with no seam.
+	float turn = atan(dir.z, dir.x) / 6.2831853 + drift.x;
+	vec2 puff_uv = vec2(turn * 9.0, dir.y * 1.43);
+	float big = textureLod(cloud_noise, puff_uv, 0.0).r - 0.5;
+	float small = textureLod(cloud_noise, puff_uv * 3.0 + vec2(0.31, 0.77), 0.0).r - 0.5;
+	float edge = top + big * 0.15 + small * 0.07;
+	float body = smoothstep(0.008, -0.008, dir.y - edge) * smoothstep(0.015, 0.06, top);
+	// Lit crowns over cool bellies; the billows inside catch the light on their upper side.
+	float above = textureLod(cloud_noise, puff_uv + vec2(0.02, 0.05), 0.0).r - 0.5;
+	float height = clamp(dir.y / max(edge, 0.02), 0.0, 1.0);
+	float facing = dot(round_about, normalize(sun_dir.xz + vec2(1e-5)));
+	float lit = clamp(height * 0.9 + (big - above) * 2.6 + small * 0.5 + facing * 0.12, 0.0, 1.0);
+	lit = smoothstep(0.15, 0.85, lit);
+	vec3 colour = mix(mix(cloud_shade_color, sky_horizon_color, 0.25), cloud_light_color, lit);
+	// The foot dissolves in the haze of the horizon.
+	colour = mix(sky_horizon_color, colour, smoothstep(0.0, 0.07, dir.y));
+	return vec4(colour, body);
 }
 
 void sky() {
@@ -97,6 +130,12 @@ void sky() {
 		cloud += sun_glow_color * halo * 0.35;
 		float fade = smoothstep(0.0, 0.12, dir.y);
 		col = mix(col, cloud, d * cloud_opacity * fade);
+		float day = 1.0 - night_amount;
+		if (cumulus > 0.0 && day > 0.0) {
+			vec4 bank = heaps(dir, sun_dir, t);
+			// An overcast sky swallows them.
+			col = mix(col, bank.rgb, bank.a * day * (1.0 - smoothstep(0.6, 0.85, cloud_coverage)));
+		}
 	}
 	if (LIGHT0_ENABLED && dir.y > -0.02) {
 		float disc = smoothstep(1.0 - sun_disc_size, 1.0 - sun_disc_size * 0.6, sun_dot);
