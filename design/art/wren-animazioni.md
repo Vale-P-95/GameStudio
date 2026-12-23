@@ -128,3 +128,22 @@ Sono un ciclo delle prove CMU 07_01, 35_17 e 127_06, ritagliato da `scripts/wren
 jogging e scatto è allungata (1,4 e 1,5) e lo scatto raddrizzato di 14 gradi. Velocità naturali: 1,6, 3,0 e 3,9 m/s.
 
 Sciarpa, borse e falde non hanno ossa proprie: il ritardo di stoffe e oggetti non si può animare con le clip.
+
+## Candidate da librerie fatte a mano e da 100STYLE (23/12/2026, non ancora nel gioco)
+
+Sono in concorso nel banco di confronto comune; entrano nel gioco solo se vengono scelte.
+
+- `scripts/wren_pro_retarget.py` con `wren_pro_clips.json`: salti, atterraggi, capriola e andature da Universal Animation
+  Library 1 e 2 (Quaternius) e Mesh2Motion, tutte CC0. Piedi piantati con IK, gomiti e ginocchia tenuti nel loro piano,
+  torsione dell'avambraccio limitata, dita in posa rilassata. Le braccia dei salti sono ridisegnate con pose chiave.
+- `scripts/wren_pro_brake.py` e `wren_pro_brake_fast.py`: frenate da 100STYLE (Ian Mason e altri, CC BY 4.0).
+  **Se una di queste entra nel gioco, il credito a 100STYLE va nei titoli di coda e in `docs/third-party/art-assets.md`.**
+
+Tempi: il salto del gioco sale in circa 0,5 s e scende in 0,4 s. Oggi l'animator comprime lo stacco in 0,25 s
+(`DEFAULT_TIMES`), e così qualunque clip di salto diventa uno scatto: servono circa 0,5 s per lo stacco e 0,45 s
+per l'atterraggio.
+
+Velocità naturali misurate: jogging 4,0 m/s, scatto 4,7 m/s (vicine ai 4,5 e 6 del gioco); le camminate di libreria
+vanno da 0,5 a 0,9 m/s, troppo lente per i 1,8 del gioco.
+
+Fonti e licenze: `docs/tech/ricerca-animazioni-wren-2026-12.md`.

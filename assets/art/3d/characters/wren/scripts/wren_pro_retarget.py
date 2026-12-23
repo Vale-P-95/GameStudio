@@ -25,7 +25,13 @@ TARGET = os.path.join(HERE, "..", "outfits", "wren_outfit_default.glb")
 FPS = 60
 WRIST_BEND = math.radians(40.0)  # most the hand bends away from the forearm
 WRIST_TWIST = 0.65  # share of the hand's twist carried by the forearm
-FINGER_RELAX = 0.65  # how far the source fingers go toward the relaxed pose
+FOREARM_TWIST = math.radians(55.0)  # no twist bones: more wrings the sleeve
+HINGE_FLEX = math.radians(145.0)  # tightest elbow or knee
+# Loose natural curl, degrees per phalanx, root to tip.
+CURLS = {
+    "f_index": (12, 22, 10), "f_middle": (18, 28, 14), "f_ring": (24, 34, 18),
+    "f_pinky": (30, 38, 20), "thumb": (0, 15, 12),
+}
 CONTACT_HEIGHT = 0.035  # ankle this close to its rest height counts as planted
 CONTACT_SPEED = 0.35  # m/s, stance clips only
 
@@ -96,7 +102,7 @@ def sample(clip):
     first, last = clip.get("frames", list(act.frame_range))
     world = rig.matrix_world.copy()
     rest = {d: world @ rig.data.bones[s].matrix_local for d, s in names.items()}
-    count = max(1, round((last - first) / src_fps * FPS))
+    count = max(1, round(clip.get("seconds", (last - first) / src_fps) * FPS))
     poses = []
     for i in range(count + 1):
         t = first + (last - first) * i / count
@@ -224,10 +230,13 @@ def retarget_clip(wren, clip):
                 reach_foot(pose, s, target, weight)
     lift_from_floor(wren, built)
     relaxed = relaxed_hand(wren)
-    for pose in built:
+    for i, pose in enumerate(built):
         for s in "LR":
+            if clip.get("arms"):
+                drive_arm(pose, s, clip["arms"], i / max(1, len(built) - 1))
+            fix_joints(pose, s)
+            fix_hinge(pose, f"DEF-thigh.{s}", f"DEF-shin.{s}", f"DEF-foot.{s}", Vector((0, 1, 0)))
             relax_fingers(pose, s, relaxed)
-            ease_wrist(pose, s)
     return wren, built, k
 
 
@@ -328,7 +337,6 @@ def lift_from_floor(wren, built):
 
 def relaxed_hand(wren):
     """Finger rotations relative to the hand for a loose, natural curl."""
-    curls = {"f_index": 14.0, "f_middle": 20.0, "f_ring": 25.0, "f_pinky": 30.0, "thumb": 8.0}
     result = {}
     for s in "LR":
         hand = wren.head(f"DEF-hand.{s}")
@@ -338,13 +346,13 @@ def relaxed_hand(wren):
         # The thumb sits on the palm side of the knuckles.
         if (wren.head(f"DEF-thumb.02.{s}") - hand).dot(palm) < 0:
             palm.negate()
-        for finger, angle in curls.items():
+        for finger, angles in CURLS.items():
             total = Matrix.Identity(3)
             for i in (1, 2, 3):
                 n = f"DEF-{finger}.0{i}.{s}"
                 direction = (wren.rest[n].to_3x3() @ Vector((0, 1, 0))).normalized()
                 axis = direction.cross(palm).normalized()
-                total = Matrix.Rotation(math.radians(angle), 3, axis) @ total
+                total = Matrix.Rotation(math.radians(angles[i - 1]), 3, axis) @ total
                 result[n] = total @ wren.rest[n].to_3x3()
         result[f"DEF-hand.{s}"] = wren.rest[f"DEF-hand.{s}"].to_3x3()
     return result
@@ -356,9 +364,119 @@ def relax_fingers(pose, side, relaxed):
     for n, m in relaxed.items():
         if n == hand or not n.endswith(f".{side}"):
             continue
-        aim = (carry @ m).to_quaternion()
-        pose.rot[n] = pose.rot[n].to_quaternion().slerp(aim, FINGER_RELAX).to_matrix()
+        pose.rot[n] = carry @ m
     pose.solve()
+
+
+# Arm drive for jumps, in the chest's frame: (time 0..1, upper arm, forearm), each
+# direction as (outwards, forward, up). Library jumps leave the arms hanging.
+ARM_KEYS = {
+    "rise": [
+        (0.0, (0.25, -0.6, -0.75), (0.2, -0.35, -0.92)),
+        (0.28, (0.3, 0.45, -0.84), (0.15, 0.85, -0.5)),
+        (0.6, (0.45, 0.72, 0.4), (0.15, 0.45, 0.88)),
+        (1.0, (0.9, 0.3, 0.0), (0.65, 0.45, 0.55)),
+    ],
+    "air": [
+        (0.0, (0.9, 0.3, 0.0), (0.65, 0.45, 0.55)),
+        (0.5, (0.95, 0.15, -0.2), (0.78, 0.45, 0.3)),
+        (1.0, (0.9, 0.3, 0.0), (0.65, 0.45, 0.55)),
+    ],
+    "land": [
+        (0.0, (0.9, 0.3, 0.0), (0.65, 0.45, 0.55)),
+        (0.22, (0.4, 0.75, -0.52), (0.1, 0.97, -0.2)),
+        (0.55, (0.35, 0.45, -0.82), (0.1, 0.75, -0.65)),
+        (1.0, (0.2, 0.05, -0.98), (0.1, 0.22, -0.97)),
+    ],
+}
+
+
+def arm_key(kind, t):
+    keys = ARM_KEYS[kind]
+    for (t0, u0, f0), (t1, u1, f1) in zip(keys, keys[1:]):
+        if t <= t1:
+            w = (t - t0) / (t1 - t0)
+            w = w * w * (3 - 2 * w)
+            return (
+                Vector(u0).normalized().slerp(Vector(u1).normalized(), w),
+                Vector(f0).normalized().slerp(Vector(f1).normalized(), w),
+            )
+    return Vector(keys[-1][1]).normalized(), Vector(keys[-1][2]).normalized()
+
+
+def drive_arm(pose, side, kind, t):
+    wren = pose.wren
+    out = 1.0 if wren.head(f"DEF-upper_arm.{side}").x > 0 else -1.0
+    chest = pose.rot["DEF-spine.003"].normalized() @ wren.rest["DEF-spine.003"].to_3x3().inverted()
+    # Half the chest's lean: arms thrown forward must not point at the floor.
+    chest = Quaternion().slerp(chest.to_quaternion(), 0.5).to_matrix()
+    names = [f"DEF-{p}.{side}" for p in ("upper_arm", "forearm", "hand")]
+    for bone, end, wanted in zip(names, names[1:], arm_key(kind, t)):
+        target = chest @ Vector((wanted.x * out, -wanted.y, wanted.z))
+        if out < 0:  # the two arms never move as a mirror image
+            target += Vector((0.0, 0.14, -0.18))
+        now = pose.world[end].translation - pose.world[bone].translation
+        pose.turn(bone, now.rotation_difference(target).to_matrix())
+
+
+def fix_hinge(pose, upper, lower, end, bends_to):
+    """Keep an elbow or knee in its own plane and short of folding onto itself."""
+    wren = pose.wren
+    a, b, c = wren.head(upper), wren.head(lower), wren.head(end)
+    frame = wren.rest[upper].to_3x3().normalized()
+    straight = frame.inverted() @ (b - a).normalized()
+    side = frame.inverted() @ bends_to
+    side = (side - straight * side.dot(straight)).normalized()
+
+    def read():
+        at = [pose.world[n].translation for n in (upper, lower, end)]
+        d = pose.rot[upper].normalized().inverted() @ (at[2] - at[1]).normalized()
+        out = d - straight * d.dot(straight)
+        return d, out
+
+    d, out = read()
+    bend = straight.angle(d, 0.0)
+    if out.length > 1e-4 and bend > math.radians(8):
+        # Roll the upper bone so the joint's plane holds the lower one.
+        turn = side.angle(out, 0.0)
+        if side.cross(out).dot(straight) < 0:
+            turn = -turn
+        weight = min(1.0, (bend - math.radians(8)) / math.radians(22))
+        axis = (pose.rot[upper].normalized() @ straight).normalized()
+        keep = {n: pose.rot[n].copy() for n in pose.subtree(lower)}
+        pose.turn(upper, Matrix.Rotation(turn * weight, 3, axis))
+        for n, m in keep.items():
+            pose.rot[n] = m
+        pose.solve()
+    d, out = read()
+    bend = straight.angle(d, 0.0)
+    if bend > HINGE_FLEX:
+        world = pose.rot[upper].normalized()
+        axis = (world @ d).cross(world @ straight)
+        if axis.length > 1e-5:
+            pose.turn(lower, Matrix.Rotation(bend - HINGE_FLEX, 3, axis.normalized()))
+
+
+def limit_forearm(pose, side):
+    """Take back forearm twist past what the sleeve can stand."""
+    wren = pose.wren
+    upper, fore = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}"
+    rest = wren.rest[upper].to_3x3().inverted() @ wren.rest[fore].to_3x3()
+    now = pose.rot[upper].inverted() @ pose.rot[fore]
+    q = (rest.inverted() @ now).to_quaternion()
+    if q.w < 0:
+        q.negate()
+    twist = 2 * math.atan2(q.y, q.w)
+    if abs(twist) > FOREARM_TWIST:
+        axis = (pose.rot[fore] @ Vector((0, 1, 0))).normalized()
+        excess = twist - math.copysign(FOREARM_TWIST, twist)
+        pose.turn(fore, Matrix.Rotation(-excess, 3, axis))
+
+
+def fix_joints(pose, side):
+    fix_hinge(pose, f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-hand.{side}", Vector((0, -1, 0)))
+    ease_wrist(pose, side)
+    limit_forearm(pose, side)
 
 
 def ease_wrist(pose, side):
