@@ -842,7 +842,7 @@ SHOTS = {
 }
 ANKLE = 0.09
 # How far the right (weapon) and left hands close; None is an empty hand at ease.
-MOCAP_GRIP = {"walk": (0.6, None), "stand": (0.95, None), "jog": (0.95, 0.5), "sprint": (0.95, 0.5)}
+MOCAP_GRIP = {"walk": (1.0, None), "stand": (1.0, None), "jog": (1.0, None), "sprint": (1.0, None)}
 # Weight going into the legs bends the back and swings the arms ahead, in degrees at the
 # deepest point of the load and of the landing.
 CROUCH_LEAN = {"jump_start": 16.0, "jump_land": 26.0}
@@ -1025,7 +1025,7 @@ def mocap_clip(kind, cyclic=True):
                 solve_limb(names[0], names[1], names[2], wrist, hint, vec(0.0, 0.0, -1.0))
             rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
             place(names[2], PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
-            close = MOCAP_GRIP.get(kind, (0.95, None))[0 if side == "R" else 1]
+            close = MOCAP_GRIP.get(kind, (1.0, None))[0 if side == "R" else 1]
             if close is None:
                 relax(side)
             else:

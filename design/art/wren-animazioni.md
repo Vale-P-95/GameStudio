@@ -134,3 +134,12 @@ clip (Wren è a piena velocità in pochi istanti e scivolerebbe): il busto si in
 Le svolte usano l'inclinazione in curva già presente in `player.gd`.
 
 Sciarpa, borse e falde non hanno ossa proprie: il ritardo di stoffe e oggetti non si può animare con le clip.
+
+### Secondo giro (23/12): salto, capriola, frenata, posa da fermo
+
+- `Stand_Armed_Loop` (CMU 137_28): posa da fermo rilassata per le armi impugnate con una mano; sostituisce le pose a ginocchia piegate con la mano sinistra che stringeva l'aria (l'effetto "braccio di gomma").
+- Salto da fermo (13_11): `Move_Jump_Start`, `Move_Jump`, `Move_Land`. Rifinitura a mano sopra la cattura: gambe raccolte in volo (`TUCK`), braccia alzate di più (`ARM_RAISE`), discesa dei fianchi amplificata in carico e atterraggio (`DEEPEN`), schiena che si piega (`CROUCH_LEAN`).
+- Salto in corsa (49_05): `Move_Jump_Run_Start`, `Move_Jump_Run`, `Move_Land_Run`, stacco su una gamba e falcata aperta.
+- Capriola (127_23, 75-190) e frenata (127_20, 92-140) con finestre più strette.
+- Mani: vuote rilassate (gradi per falange in `RELAXED_BEND`), pugno pieno solo sulla mano dell'arma.
+- Se Godot non reimporta il pacchetto dopo la ricostruzione, cancellare `.godot/imported/char_wren_blade_combat.glb-*` prima di `--import`.
