@@ -17,7 +17,7 @@ La documentazione ufficiale raccomanda MultiMesh (e, sopra le migliaia di istanz
 - La pagina "Optimization using MultiMeshes" (Godot 4.4) dice, nella meta-descrizione, che per grandi numeri di istanze (nell'ordine delle migliaia) che devono essere elaborate di continuo "using servers directly is the recommended optimization" — [Godot docs 4.4, using_multimesh](https://docs.godotengine.org/en/4.4/tutorials/performance/using_multimesh.html) (solo meta-descrizione letta; il corpo non è stato estratto)
 - La pagina "Optimizing 3D performance" (4.8) elenca, nel suo indice, le voci "Using MultiMeshInstance3D", "Mesh level of detail (LOD)", "Visibility ranges (HLOD)", "Occlusion culling", "Resolution scaling", "Variable rate shading", "3D lights and shadows" — [Godot docs 4.8, optimizing_3d_performance](https://docs.godotengine.org/en/4.8/tutorials/performance/optimizing_3d_performance.html) (dal menu, non dal corpo)
 - Il frustum culling è automatico: "Godot will automatically perform view frustum culling in order to prevent rendering objects that are outside the viewport." — [Godot docs 4.8, optimizing_3d_performance](https://docs.godotengine.org/en/4.8/tutorials/performance/optimizing_3d_performance.html) (meta-descrizione)
-- Secondo la doc del repo (sezione 3, citando la doc dell'instancer di Terrain3D 1.2.0): un MultiMesh per cella da 32 m; il culling agisce per cella e non per singola istanza; una sola mesh per MultiMesh; materiale alpha scissor invece di alpha blend, per evitare il disegno da dietro a davanti. — [docs/tech/ottimizzazione-godot-gtx1660.md, §3](/home/user/GameStudio/docs/tech/ottimizzazione-godot-gtx1660.md). Fonte interna, non verificata in questa sessione.
+- Secondo la doc del repo (sezione 3, citando la doc dell'instancer di Terrain3D 1.2.0): un MultiMesh per cella da 32 m; il culling agisce per cella e non per singola istanza; una sola mesh per MultiMesh; materiale alpha scissor invece di alpha blend, per evitare il disegno da dietro a davanti. — [docs/tech/ottimizzazione-godot-gtx1660.md, §3](/docs/tech/ottimizzazione-godot-gtx1660.md). Fonte interna, non verificata in questa sessione.
 
 ### Inferences
 - Il numero di draw call per la vegetazione dipende dal numero di celle attive per tipo di mesh per LOD (fino a 4 LOD per asset). Ridurre le celle visibili o il numero di tipi di mesh riduce i draw call più di qualsiasi ottimizzazione per singolo nodo.
@@ -37,7 +37,7 @@ Godot 4 ha i visibility range (begin/end, con margine e fade) e la documentazion
 
 ### Cited Findings
 - La documentazione dei visibility range dice, nella meta-descrizione, che sono "another tool to improve performance in large, complex 3D scenes" — [Godot docs 4.8, visibility_ranges](https://docs.godotengine.org/en/4.8/tutorials/3d/visibility_ranges.html) (solo meta-descrizione letta)
-- La doc del repo (sezione 4) dice di usare il visibility range per HLOD di edifici e rovine, con margine e fade, e per spegnere le particelle oltre 40-60 m (valori da misurare); e che il cambio LOD dell'instancer per cella produce pop-in se i LOD sono molto diversi, quindi serve silhouette simile e un ultimo LOD come billboard — [docs/tech/ottimizzazione-godot-gtx1660.md, §3-§4](/home/user/GameStudio/docs/tech/ottimizzazione-godot-gtx1660.md). Fonte interna.
+- La doc del repo (sezione 4) dice di usare il visibility range per HLOD di edifici e rovine, con margine e fade, e per spegnere le particelle oltre 40-60 m (valori da misurare); e che il cambio LOD dell'instancer per cella produce pop-in se i LOD sono molto diversi, quindi serve silhouette simile e un ultimo LOD come billboard — [docs/tech/ottimizzazione-godot-gtx1660.md, §3-§4](/docs/tech/ottimizzazione-godot-gtx1660.md). Fonte interna.
 - La doc del repo indica impostor oltre 60 m e visibilità a 150 m (§5.5, non riletta qui).
 
 ### Inferences
@@ -58,7 +58,7 @@ Non ho ottenuto il corpo della pagina sull'occlusion culling. La doc del repo (�
 
 ### Cited Findings
 - La pagina ufficiale "Occlusion culling" esiste nelle versioni 4.4, 4.7 e 4.8 — [Godot docs 4.8, occlusion_culling](https://docs.godotengine.org/en/4.8/tutorials/3d/occlusion_culling.html) (solo meta-descrizione letta: "the advantages and pitfalls of occlusion culling")
-- La doc del repo (§4) dice: nelle Stillmere aperte serve poco, spesso serve aggiungere muri; usarlo per interni (miniera, sala di Cedar Deep); non spostare mai OccluderInstance3D a runtime (ricostruzione BVH sulla CPU, stutter); bakeli nella scena. — [docs/tech/ottimizzazione-godot-gtx1660.md, §4](/home/user/GameStudio/docs/tech/ottimizzazione-godot-gtx1660.md). Fonte interna.
+- La doc del repo (§4) dice: nelle Stillmere aperte serve poco, spesso serve aggiungere muri; usarlo per interni (miniera, sala di Cedar Deep); non spostare mai OccluderInstance3D a runtime (ricostruzione BVH sulla CPU, stutter); bakeli nella scena. — [docs/tech/ottimizzazione-godot-gtx1660.md, §4](/docs/tech/ottimizzazione-godot-gtx1660.md). Fonte interna.
 
 ### Inferences
 - Il culling per occlusione è un costo CPU fisso per frame. In un esterno aperto il guadagno è probabilmente basso e il costo non nullo: va misurato con e senza occluder nella scena di prova.
@@ -78,7 +78,7 @@ La documentazione ufficiale sul caricamento in background (`ResourceLoader.load_
 ### Cited Findings
 - La pagina "Background loading" descrive il caricamento asincrono, ad esempio per un loading screen con progresso al cambio di livello — [Godot docs 4.4, background_loading](https://docs.godotengine.org/en/4.4/tutorials/io/background_loading.html) (solo meta-descrizione letta)
 - Thread di forum con titoli "Background Loading Stalls/Stuck" e "Background Loading freezing main thread" segnalano stalli del caricamento in background e blocchi del thread principale — [Forum, t/104045](https://forum.godotengine.org/t/background-loading-stalls-stuck/104045) e [Forum, t/54782](https://forum.godotengine.org/t/background-loading-freezing-main-thread/54782). Solo titoli letti: il contenuto e le cause non sono verificati.
-- Il repo (§4) raccomanda `load_threaded_request` con `call_deferred` per aggiungere i nodi, e dice che i mondi a tile caricate on demand sono il consiglio ufficiale di Godot. — [docs/tech/ottimizzazione-godot-gtx1660.md, §4](/home/user/GameStudio/docs/tech/ottimizzazione-godot-gtx1660.md). La seconda affermazione (consiglio ufficiale) non è stata verificata in questa sessione.
+- Il repo (§4) raccomanda `load_threaded_request` con `call_deferred` per aggiungere i nodi, e dice che i mondi a tile caricate on demand sono il consiglio ufficiale di Godot. — [docs/tech/ottimizzazione-godot-gtx1660.md, §4](/docs/tech/ottimizzazione-godot-gtx1660.md). La seconda affermazione (consiglio ufficiale) non è stata verificata in questa sessione.
 
 ### Inferences
 - L'hitch da streaming viene di solito dall'istanziazione dei nodi e dei MultiMesh sul thread principale, più che dal caricamento dei file. Per questo conviene misurare separatamente il tempo di `instantiate` e di `add_child`.
