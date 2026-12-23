@@ -1,5 +1,7 @@
 # Eight Vales, la valle più bassa: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** Il Simurgh è fuori dal gioco: il nido visto da V12 (EV-8) è da ridefinire. Dettagli nelle schede del bestiario.
+
 *Capitolo 6, "Otto porte, otto tini". Pilota di 512 × 512 m, 22 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/capitoli-atto2.md` (EV-1…EV-8), `design/art/art-direction.md` §9 (giada, ardesia, vermiglio, neve), concept 04 "gola di bambù" e 06 "borgo sul pendio", approvati da Valerio il 22/12/2026.*
 
 **Skill usate:** `level-design`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.

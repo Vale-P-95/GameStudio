@@ -1,5 +1,7 @@
 # Catalogo di strutture e oggetti di scena
 
+> **Scelta di Valerio, 23/12/2026.** I lamassu sono fuori dal gioco: le mura e la grande porta (K01) si costruiscono senza di loro. Dettagli nelle schede del bestiario.
+
 > Richiesta di Valerio (22 dicembre 2026): la casa di Hollow Plains piace come resa, ma serve varietà. Piano del set completo
 > di strutture e oggetti: vialetti, mulini, castelli, montagne e il resto.
 >
