@@ -37,6 +37,10 @@ var interrupts_charge := false
 var heavy := false
 ## The hit came from a thrown stone.
 var ranged := false
+## Special mechanic of the blow (AttackData.effect).
+var effect: StringName
+## Defence points ignored on a part still standing.
+var defense_pierce := 0.0
 ## A low sweep that passes under a jump.
 var jumpable := false
 
@@ -58,4 +62,6 @@ static func from_attack(attack: AttackData, from: Node, to: Node) -> DamageInfo:
 	info.heavy = attack.heavy
 	info.ranged = attack.ranged
 	info.jumpable = attack.jumpable
+	info.effect = attack.effect
+	info.defense_pierce = attack.defense_pierce
 	return info

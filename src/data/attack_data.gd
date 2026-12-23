@@ -80,6 +80,11 @@ extends Resource
 @export var interrupts_charge := false
 ## A thrown stone, not a swing: reaches parts only a shot can (breath sacs).
 @export var ranged := false
+## Special mechanic of the blow, resolved by WeaponEffects: "drop", "whirl",
+## "hook", "stitch" or "pin". Empty: none.
+@export var effect: StringName
+## Defence points ignored when the blow lands on a part still standing.
+@export var defense_pierce: float = 0.0
 @export_group("Trail")
 ## Colour of the weapon trail drawn during the active window.
 @export var trail_color := Color(0.12, 0.09, 0.06, 0.85)

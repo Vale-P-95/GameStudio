@@ -130,6 +130,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 	_clear_weapons(slot(hip_bone))
 	var has_model := false
 	var is_bow := active != null and active.family != null and active.family.shot != null
+	is_bow = is_bow and not active.family.held_right
 	if active != null and hand_mount != null and not is_bow:
 		var model := WeaponVisual.build(active)
 		hand_mount.add_child(model)
