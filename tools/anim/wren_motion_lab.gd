@@ -3,7 +3,7 @@
 ## (foot slide in stance, pose jumps between ticks). With --write-movie it is
 ## also the before/after film.
 ##
-##   godot --headless --fixed-fps 60 --path . res://tools/anim/wren_motion_lab.tscn -- --out=/tmp/m.json
+##   godot --headless --fixed-fps 60 --path . res://tools/anim/wren_motion_lab.tscn -- --out=m.json
 extends Node3D
 
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
@@ -27,9 +27,21 @@ const SCRIPT_STEPS := [
 	["fermo_in_pendenza", 1.5, Vector2.ZERO, ""],
 ]
 const BONES: Array[String] = [
-	"DEF-spine", "DEF-spine.003", "DEF-head", "DEF-upper_arm.L", "DEF-forearm.L",
-	"DEF-hand.L", "DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", "DEF-thigh.L",
-	"DEF-shin.L", "DEF-foot.L", "DEF-thigh.R", "DEF-shin.R", "DEF-foot.R",
+	"DEF-spine",
+	"DEF-spine.003",
+	"DEF-head",
+	"DEF-upper_arm.L",
+	"DEF-forearm.L",
+	"DEF-hand.L",
+	"DEF-upper_arm.R",
+	"DEF-forearm.R",
+	"DEF-hand.R",
+	"DEF-thigh.L",
+	"DEF-shin.L",
+	"DEF-foot.L",
+	"DEF-thigh.R",
+	"DEF-shin.R",
+	"DEF-foot.R",
 ]
 
 

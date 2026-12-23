@@ -11,6 +11,7 @@
 class_name FootPlanter
 extends SkeletonModifier3D
 
+
 ## Returned by [method step_lock]: what one foot remembers between frames.
 class FootLock:
 	extends RefCounted
