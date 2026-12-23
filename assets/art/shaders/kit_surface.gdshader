@@ -6,6 +6,8 @@
 shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
 uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D orm_atlas : hint_default_white, filter_linear_mipmap_anisotropic;
@@ -51,6 +53,7 @@ float noise(vec2 p) {
 }
 
 void vertex() {
+	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	ground_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing_up = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y;
 }
