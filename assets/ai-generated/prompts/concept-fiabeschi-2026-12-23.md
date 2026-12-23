@@ -97,3 +97,19 @@ SUBJECT: the Domovoi, an old house spirit, 55 cm tall, stocky, big head, short b
 ```text
 SUBJECT: the Klabautermann, the caulker spirit of ships, 65 cm tall, small broad-shouldered old sailor, long arms, big calloused hands with five separate fingers, short legs, wide bare feet. FACE CLEAR: wind-cracked face #A9745A, pale sea-glass eyes, large red nose, short white-green beard stiff with salt starting below the cheekbones, closed mouth, seaweed-like hair only behind the ears; forehead under the cap, eyes, nose and cheeks completely free in every view. Clothing: soft dark green-grey knitted cap, faded red wool jacket #9E4A36 open with horn buttons, blue-and-cream striped undyed shirt, wide tarred canvas trousers rolled at the shin, broad leather belt with three iron caulking irons on the right hip and a small black pitch pot on the left hip, a coil of tarred rope worn across the chest from the right shoulder, a few small barnacles on elbows. Pose: neutral relaxed A-pose, arms clearly away from the body, legs apart, identical in every view, empty hands. Constraints: original design, no mallet, no pipe, nothing held in the hands, no text, no labels, no logos, no insets, no extra views, not a pirate.
 ```
+
+## Suoni (seed_audio, immagine di riferimento: tavola 209)
+
+```text
+Video game sound effect for a stylized storybook fantasy action RPG, no music, no speech, no voice, no words. Scene as in the reference image: a marsh at dusk, black mirror water, low fog, pale gold false lights drifting over a rotten boardwalk. Function in game: seamless looping ambience that comes from the false lights themselves and lures the player, heard in 3D up to 25 metres. Duration 8 seconds, loopable, no clear beginning or end. Layers: 1) a soft glassy shimmer, like wet fingertips on a crystal rim, 1.5 to 5 kHz, very quiet, slowly drifting; 2) a faint airy hum around 300 Hz that swells and fades every two seconds, as if something breathes; 3) sparse tiny liquid ink drips and one or two little bubbling plops from the black water. Enchanting and slightly wrong, never scary, no bells, no chimes with melody, dry close recording, no reverb tail at the cut points.
+```
+
+```text
+Video game sound effect for a stylized storybook fantasy action RPG, no music, no speech, no voice, no words. Scene as in the reference image: a traveller turns a wool cloak inside out in a marsh at dusk and the false lights die. Function in game: one-shot that tells the player the spell is broken and the true path has appeared. Duration 3 seconds. Timeline: 0.0 to 0.3 s the pale lights snuff out one after another with four short soft puffs like candle wicks in wet air, falling in pitch; 0.3 to 1.2 s a quick wet brush stroke of ink racing away along the ground, a rising liquid swish from 200 Hz to 3 kHz; 1.2 to 3.0 s a warm low wooden knock and a gentle breath of wind through dry reeds settling to silence. Clear, satisfying, restrained, no melody, no cymbal, clean ending, mono-compatible.
+```
+
+La rivelazione usata in gioco è di `mirelo_text_to_sfx_2`, 3 s (il take di seed_audio qui sopra è uscito di 52 s, senza gli eventi):
+
+```text
+Video game one-shot, stylized storybook fantasy, no music, no voice. Four short soft puffs like candle wicks snuffing out in wet marsh air, falling in pitch; then a quick wet ink brush stroke racing away along the ground, a rising liquid swish; then a warm low wooden knock and a gentle breath of wind through dry reeds, settling to silence. Clear, restrained, clean ending.
+```

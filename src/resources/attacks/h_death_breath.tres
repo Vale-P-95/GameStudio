@@ -19,3 +19,4 @@ stamina_cost = 0.0
 reach = 14.0
 cooldown = 10.0
 aim_cutoff = 0.8
+follow_ups = Array[StringName]([&"h_backhand"])
