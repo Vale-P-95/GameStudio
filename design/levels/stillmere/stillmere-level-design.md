@@ -202,6 +202,7 @@ L'elenco completo con coordinate e quota è nel JSON (43 POI, 36 dello slice). Q
 | S06c Reek Vent | Nube gialla bassa, odore | `s1_smell_found` | Linea: "A sickening smell goes before it" |
 | S06d Woodcutters' Lookout | Piattaforma a 3 m sulla radura | `s1_bellow_heard` | Linea: "Hides in marsh and cut woods..." |
 | S06f Fuoco R4 | Il bosco tagliato è dove si trova la pertica con roncola in asta (famiglia Pole), prima arma dello slice | | |
+| Cerchio delle fate (-351,5, -107) | Giunchi piegati tra le tife, 9 m a ovest del fuoco R4; tre fate, danza dal tramonto all'alba | | Scheda Fate; `src/levels/stillmere/fairy_ring.gd` |
 | S06g Hodag Lair | Cassa da fiera di legno e filo di ferro, tenda a brandelli | | "wood and wire. We had all seen it move": la tana è il trucco dell'hodag raccontato dal mercante |
 | S06e Cut Clearing | Arena | `s1_first_wound` (sangue nero), `s1_binding` | |
 
@@ -512,7 +513,7 @@ Costruito in `src/levels/stillmere/` (`stillmere_world.tscn`, dati in `data/`, c
 | 3 | Fatto | Piano d'acqua a Y = 0 e rallentamento per profondità (`StillmereWater`: 85% nelle pozze, 65% e niente sprint nel guado, 50% in acque profonde), con due variabili nuove nel giocatore (`environment_speed_scale`, `sprint_allowed`) |
 | 4 | Fatto | 48 POI come `Marker3D` nel gruppo `poi` (metadati quests, dialogue, lore), percorsi come `Path3D` con nastro; passerelle con collisione a 0,35 m sopra l'acqua |
 | 5, 6, 7, 9, 10 | Parziale | Villaggio a scatole, radura dell'hodag (6 tronchi, 26 ceppi, 3 pozze, leva), guado del kappa, Hollow (7 isole, 4 relitti, 8 pali, 5 canne gialle come `Area3D` nel gruppo `fever_fog`); mancano mostri segnaposto, trigger di scena, trappola e paratie |
-| 8 | Non fatto | Boschi dell'uomo selvatico: solo percorsi e POI |
+| 8 | Parziale | Boschi dell'uomo selvatico: percorsi, POI e l'uomo selvatico in persona, alla quercia (S07b) e seduto nella radura (S07c) ([regole](../../mechanics/incontro-uomo-selvatico.md)); mancano la quercia di confine, il campo arredato e le tappe della pista del cervo |
 | 11 | Parziale | 11 preset di luce in `data/stillmere_light_presets.json` (bibbia visiva, D-032), applicati dai trigger di scena; manca il riposo che avanza al preset seguente e un controllo su tutti e 12 gli screenshot |
 | 12, 13 | Parziale | Verifica automatica in `tools/godot/verify_stillmere.gd`; profilo su GTX 1660 non fatto |
 

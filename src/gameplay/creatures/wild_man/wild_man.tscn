@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/creatures/wild_man/wild_man.gd" id="1_man"]
+[ext_resource type="PackedScene" path="res://assets/art/creatures/homo_salvadego/homo_salvadego_rigged.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://src/gameplay/creatures/wild_man/leaf_fall.gd" id="4_leaves"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.48
+height = 2.05
+
+[sub_resource type="CapsuleShape3D" id="Shape_hurt"]
+radius = 0.6
+height = 2.1
+
+[node name="WildMan" type="Node3D"]
+script = ExtResource("1_man")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Body" type="AnimatableBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0)
+shape = SubResource("Shape_body")
+
+[node name="Hurtbox" type="Area3D" parent="." node_paths=PackedStringArray("receiver")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hurtbox")
+receiver = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("Shape_hurt")
+
+[node name="LeafFall" type="GPUParticles3D" parent="."]
+script = ExtResource("4_leaves")

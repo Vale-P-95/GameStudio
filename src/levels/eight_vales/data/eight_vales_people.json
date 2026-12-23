@@ -1,0 +1,261 @@
+{
+	"source": "design/levels/eight-vales/eight-vales-level-design.md; places taken from eight_vales_layout.json (rice terraces V05, valley road V01), kept off paths, bridges and quest circles. The village comes after its terraces change",
+	"settings": {
+		"active_distance": 45,
+		"visible_to": 100,
+		"turn_speed": 3.0,
+		"glance_distance": 4.5,
+		"hours": [
+			6,
+			21
+		]
+	},
+	"props": [],
+	"people": [
+		{
+			"id": "rice_farmer",
+			"figure": "rice_farmer",
+			"steps": [
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						-16.6,
+						49.5
+					],
+					"face": [
+						-16.9,
+						46.0
+					],
+					"seconds": [
+						14,
+						20
+					]
+				},
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						-16.3,
+						46.6
+					],
+					"face": [
+						-16.0,
+						43.5
+					],
+					"seconds": [
+						14,
+						20
+					]
+				},
+				{
+					"clip": "",
+					"at": [
+						-16.6,
+						49.5
+					],
+					"face": [
+						-12,
+						50
+					],
+					"seconds": [
+						4,
+						7
+					]
+				}
+			]
+		},
+		{
+			"id": "rice_helper",
+			"figure": "rice_helper",
+			"steps": [
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						-24.2,
+						47.4
+					],
+					"face": [
+						-24.0,
+						44.0
+					],
+					"seconds": [
+						12,
+						18
+					]
+				},
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						-24.6,
+						50.6
+					],
+					"face": [
+						-24.9,
+						54.0
+					],
+					"seconds": [
+						12,
+						18
+					]
+				},
+				{
+					"clip": "Farm_PlantSeed",
+					"at": [
+						-24.6,
+						50.6
+					],
+					"face": [
+						-23.5,
+						53.0
+					],
+					"seconds": [
+						8,
+						12
+					]
+				}
+			]
+		},
+		{
+			"id": "vales_child",
+			"figure": "vales_child",
+			"steps": [
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						-18.4,
+						42.6
+					],
+					"face": [
+						-19.2,
+						41.6
+					],
+					"seconds": [
+						6,
+						9
+					]
+				},
+				{
+					"clip": "",
+					"at": [
+						-18.8,
+						45.0
+					],
+					"face": [
+						-16.3,
+						46.6
+					],
+					"seconds": [
+						4,
+						7
+					]
+				},
+				{
+					"clip": "Farm_Harvest",
+					"at": [
+						-19.2,
+						51.8
+					],
+					"face": [
+						-20.0,
+						52.6
+					],
+					"seconds": [
+						5,
+						8
+					]
+				}
+			]
+		},
+		{
+			"id": "goatherd",
+			"figure": "goatherd",
+			"steps": [
+				{
+					"clip": "",
+					"at": [
+						-18.6,
+						61.0
+					],
+					"face": [
+						-22,
+						50
+					],
+					"seconds": [
+						14,
+						22
+					]
+				},
+				{
+					"clip": "",
+					"at": [
+						-18.2,
+						67.2
+					],
+					"face": [
+						-30,
+						50
+					],
+					"seconds": [
+						14,
+						22
+					]
+				}
+			]
+		},
+		{
+			"id": "bridge_porter",
+			"figure": "bridge_porter",
+			"steps": [
+				{
+					"clip": "",
+					"at": [
+						-20.6,
+						168.0
+					],
+					"face": [
+						-10,
+						150
+					],
+					"seconds": [
+						8,
+						12
+					],
+					"via": [
+						[
+							-29.9,
+							204.0
+						],
+						[
+							-23.1,
+							180.0
+						]
+					]
+				},
+				{
+					"clip": "",
+					"at": [
+						-37.6,
+						224.0
+					],
+					"face": [
+						-42,
+						240
+					],
+					"seconds": [
+						8,
+						12
+					],
+					"via": [
+						[
+							-23.1,
+							180.0
+						],
+						[
+							-29.9,
+							204.0
+						]
+					]
+				}
+			]
+		}
+	]
+}

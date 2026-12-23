@@ -143,3 +143,30 @@ func test_the_cobbler_offers_his_pieces_and_takes_the_order() -> void:
 	await PhysicsTicks.run(self, 3)
 	assert_str(GameSession.cobbler.order).is_equal(CobblerOrders.OFFERS[1])
 	balloon.queue_free()
+
+
+## The fairies hang among the cattails by day, dance over their ring at dusk and go up above the
+## reeds, for the whole evening, when Wren steps on it.
+func test_the_fairies_dance_at_dusk_and_leave_when_their_ring_is_trodden() -> void:
+	var ring := _world.get_node("Details/FairyRing") as FairyRing
+	ring.set_process(false)
+	assert_int(ring.fairies.size()).is_equal(FairyRing.MODELS.size())
+	var wren: Node3D = auto_free(Node3D.new())
+	add_child(wren)
+	var evening := func(seconds: float, hour: float) -> void:
+		for i in roundi(seconds * 30.0):
+			ring.advance(1.0 / 30.0, null, hour)
+	evening.call(2.0, 12.0)
+	assert_int(ring.mood).is_equal(FairyRing.Mood.HIDDEN)
+	evening.call(6.0, 19.0)
+	assert_int(ring.mood).is_equal(FairyRing.Mood.DANCING)
+	for fairy in ring.fairies:
+		assert_float(Vector2(fairy.position.x, fairy.position.z).length()).is_less(FairyRing.RADIUS)
+	wren.global_position = ring.global_position
+	ring.advance(1.0 / 30.0, wren, 19.0)
+	evening.call(8.0, 19.0)
+	assert_int(ring.mood).is_equal(FairyRing.Mood.WARY)
+	for fairy in ring.fairies:
+		assert_float(fairy.position.y).is_greater(2.0)
+	evening.call(1.0, 7.0)
+	assert_int(ring.mood).is_equal(FairyRing.Mood.HIDDEN)

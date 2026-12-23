@@ -123,6 +123,9 @@ func _process(delta: float) -> void:
 		yaw = MovementMath.turn_toward(yaw, target_yaw, lock_follow_speed, delta)
 		var framing := framing_of(lock_on.target)
 		var wanted := lock_pitch_degrees if framing == null else framing.lock_camera_pitch_degrees
+		if framing != null and lock_on.target.has_method(&"lock_camera_pitch"):
+			# One that climbs above her asks for its own view.
+			wanted = lock_on.target.call(&"lock_camera_pitch", origin)
 		pitch = lerpf(pitch, deg_to_rad(wanted), 1.0 - exp(-lock_follow_speed * delta))
 	else:
 		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")

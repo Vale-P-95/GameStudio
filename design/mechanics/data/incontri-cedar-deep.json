@@ -638,6 +638,298 @@
       ]
     },
     {
+      "id": "sasabonsam",
+      "way": "hunt",
+      "disposition": "hostile",
+      "size": "large",
+      "arena": "cd_watch_ridge",
+      "rest_before": "A2",
+      "arena_note": "un ramo a 9,55 m sul terzo cedro di Watch Ridge; lo scontro si svolge entro 26 m dal piede del ramo",
+      "resolve": 420,
+      "poise": 160,
+      "poise_regen": 10,
+      "stun_time": 3.5,
+      "skin": "tough",
+      "defense": 14,
+      "minutes_target": [
+        3,
+        6
+      ],
+      "resolve_note": "Sotto il boss della terra (560 di tabella) e sopra le creature minori: spezzare il ramo ne toglie un quarto.",
+      "page_as_found": "Strikes from above.",
+      "notes": [
+        {
+          "id": "broken_branches",
+          "where": "Watch Ridge: rami grossi spezzati a terra, tutti dallo stesso lato del sentiero"
+        },
+        {
+          "id": "empty_path_below",
+          "where": "Watch Ridge: il sentiero sotto i cedri senza un'orma da giorni"
+        },
+        {
+          "id": "lost_hunters",
+          "where": "Hollow: tre nomi di cacciatori sulla porta, nessuno cancellato"
+        }
+      ],
+      "lines": [
+        {
+          "id": "legs_and_hooks",
+          "category": "appearance",
+          "kind": "seen",
+          "text": "Tall, thin and hairy, with very long legs and hooked feet.",
+          "routes": [
+            {
+              "type": "observe",
+              "clue": "canopy_shape",
+              "where": "guardare le chiome da un punto aperto della cresta"
+            },
+            {
+              "type": "fight",
+              "event": "part_broken",
+              "part": "hooks",
+              "detail": "rompere i piedi a uncino"
+            }
+          ],
+          "reveals": [
+            "highlight_part:hooks"
+          ]
+        },
+        {
+          "id": "sits_on_high_branches",
+          "category": "place",
+          "kind": "seen",
+          "text": "He sits on high branches and lets his legs hang down.",
+          "routes": [
+            {
+              "type": "deduce",
+              "notes": [
+                "broken_branches",
+                "empty_path_below"
+              ],
+              "where": "appunti: rami spezzati + sentiero vuoto sotto"
+            },
+            {
+              "type": "observe",
+              "clue": "dangling_legs",
+              "where": "le gambe che dondolano tra le fronde, dal sentiero"
+            }
+          ],
+          "reveals": [
+            "highlight_part:bough",
+            "prompt:tale_action:break_bough"
+          ]
+        },
+        {
+          "id": "snatches_from_above",
+          "category": "habit",
+          "kind": "heard",
+          "text": "He snatches hunters passing below.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "young_cutter",
+              "where": "C07c, il giovane boscaiolo: un compagno sparito dal sentiero"
+            },
+            {
+              "type": "fight",
+              "event": "dodged:s_grab",
+              "detail": "schivare la presa dopo averne letto il segnale"
+            }
+          ],
+          "reveals": [
+            "outline:sasabonsam_on_bough"
+          ]
+        },
+        {
+          "id": "prefers_the_lone_hunter",
+          "category": "habit",
+          "kind": "heard",
+          "text": "He prefers a hunter who walks alone.",
+          "routes": [
+            {
+              "type": "listen",
+              "source": "hollow_innkeeper",
+              "where": "Hollow, la locanda: 'mai da soli'"
+            },
+            {
+              "type": "deduce",
+              "notes": [
+                "empty_path_below",
+                "lost_hunters"
+              ],
+              "where": "appunti: sentiero deserto + cacciatori scomparsi"
+            }
+          ],
+          "reveals": [
+            "map_hint:watch_ridge"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "id": 1,
+          "line": "Strikes from above.",
+          "enter_at": 1.0,
+          "attacks": [
+            "s_grab",
+            "s_dive",
+            "s_rake",
+            "s_slam"
+          ],
+          "question": "Guardare in alto: dove cade la sua ombra?",
+          "behaviour": "sul ramo sceglie in base alla distanza (presa fino a 1,8 m dal piede del ramo, picchiata fino a 9,5 m); dopo la picchiata resta 9 s a terra, poi risale"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "s_grab",
+          "name": "Snatch",
+          "damage": 24,
+          "poise_damage": 30,
+          "parryable": false,
+          "windup": 1.1,
+          "active": 0.2,
+          "recovery": 3.9,
+          "reach": 1.8,
+          "min_phase": 1,
+          "cooldown": 0,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "rosso, da schivare: apre gli uncini e si cala appeso alle mani; la sua ombra bordata di rosso si allarga sotto il ramo",
+          "aim_cutoff": 0,
+          "defenses": [
+            "schivata fuori dall'ombra"
+          ],
+          "next": [
+            "resta appeso e fruga con i piedi per circa 1,3 s: colpirli",
+            "pausa 1,3-2,3 s"
+          ]
+        },
+        {
+          "id": "s_dive",
+          "name": "Dive",
+          "damage": 26,
+          "poise_damage": 40,
+          "parryable": false,
+          "windup": 1.8,
+          "active": 0.25,
+          "recovery": 1.55,
+          "reach": 9.5,
+          "min_phase": 1,
+          "cooldown": 0,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "rosso, da schivare: si raccoglie sul ramo e si lascia cadere a piedi avanti; il punto di arrivo si ferma dopo 0,55 s",
+          "aim_cutoff": 0.3,
+          "defenses": [
+            "schivata o corsa fuori dall'ombra: 1,25 s di tempo"
+          ],
+          "next": [
+            "s_rake",
+            "s_slam"
+          ]
+        },
+        {
+          "id": "s_rake",
+          "name": "Claw rake",
+          "damage": 18,
+          "poise_damage": 24,
+          "parryable": true,
+          "windup": 0.84,
+          "active": 0.2,
+          "recovery": 1.26,
+          "reach": 3.4,
+          "min_phase": 1,
+          "cooldown": 1.5,
+          "travel_speed": 0,
+          "hit_type": "slash",
+          "tell": "bianco, parabile: il braccio destro si carica dietro la spalla e spazza basso",
+          "aim_cutoff": 0.5,
+          "defenses": [
+            "parata",
+            "guardia",
+            "schivata"
+          ],
+          "next": [
+            "s_slam",
+            "pausa"
+          ]
+        },
+        {
+          "id": "s_slam",
+          "name": "Two-fist slam",
+          "damage": 24,
+          "poise_damage": 40,
+          "parryable": false,
+          "windup": 1.1,
+          "active": 0.15,
+          "recovery": 1.95,
+          "reach": 3.6,
+          "min_phase": 1,
+          "cooldown": 5,
+          "travel_speed": 0,
+          "hit_type": "blunt",
+          "tell": "rosso, da schivare: si alza tutto con i pugni sopra la testa",
+          "aim_cutoff": 0.45,
+          "defenses": [
+            "schivata di lato o alle spalle"
+          ],
+          "next": [
+            "s_rake",
+            "pausa"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "hooks",
+          "count": 1,
+          "breakable": true,
+          "hp": 90,
+          "effect": "i due piedi hanno una forza sola: rotti gli uncini perde la presa per sempre; postura -60 e riga legs_and_hooks"
+        },
+        {
+          "id": "bough",
+          "breakable": true,
+          "hp": 100,
+          "note": "la forza del ramo, con numeri suoi: vedi incontro-sasabonsam.md"
+        }
+      ],
+      "tale_actions": [
+        {
+          "id": "break_bough",
+          "name": "Spezzare il ramo",
+          "trigger": "portare a zero la forza del ramo mentre lui ci sta sopra o ci pende",
+          "resolve_pct": -25,
+          "stun_s": 5.8,
+          "once": true,
+          "needs_line": null,
+          "effect": "cade di schiena e resta a terra per il resto dello scontro",
+          "fact": null,
+          "signpost": "il ramo si apre a vista sotto il 60% della forza; riga sits_on_high_branches"
+        }
+      ],
+      "offences": [],
+      "outcomes": [
+        {
+          "id": "caught",
+          "condition": "Resolve a zero, sceso a terra, e formula tenuta",
+          "facts": {
+            "sasabonsam_catalogued": true
+          }
+        },
+        {
+          "id": "lost",
+          "condition": "Wren sbiadisce",
+          "effect": "recupera metà della Resolve persa e torna sul ramo, se c'è ancora"
+        }
+      ],
+      "pending": [
+        "Il ruolo del sasabonsam nella trama (scena 5.5, redazione, inchiostro vivo) dipende dalla Cancelleria: qui c'è solo lo scontro",
+        "Pendere dai ganci a fine scontro (C07f) non è fatto: si arrende a terra"
+      ]
+    },
+    {
       "id": "humbaba",
       "way": "trial",
       "disposition": "ambiguous",
@@ -1211,7 +1503,8 @@
   "simulation": {
     "effective_dps": {
       "curupira": 1.3,
-      "humbaba": 1.6
+      "humbaba": 1.6,
+      "sasabonsam": 1.5
     },
     "note": "Stesso modello del slice: circa un colpo a segno ogni 6-8 secondi. Ḫumbaba ha un DPS un po' più alto perché è grande e lento, ma ogni fuoco chiede una cosa nuova.",
     "tale_uses": {
@@ -1222,11 +1515,15 @@
       "humbaba_force": {
         "neck_strike": 7,
         "douse_splendour": 7
+      },
+      "sasabonsam": {
+        "break_bough": 1
       }
     },
     "stun_bonus_s": {
       "curupira": 3.0,
-      "humbaba": 14.0
+      "humbaba": 14.0,
+      "sasabonsam": 11.6
     },
     "targets": {
       "tale_saves_min_pct": 40,

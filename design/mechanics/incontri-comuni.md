@@ -21,7 +21,7 @@ Skill usate: `game-bosses` (una riga per mossa con segnale, impegno, difese, rec
 Restano fuori, e perché:
 
 - **Kelpie.** Nella scheda è "al servizio di Lady Ilda": un signore con una creatura al suo servizio è lo schema della Cancelleria, che è in revisione (P-07). Lo specifico quando la trama decide come Lady Ilda lo tiene.
-- **Sasabonsam.** Nella sceneggiatura di Cedar Deep è la creatura redatta della scena 5.5, quindi dipende anche lei dalla Cancelleria (già in sospeso in [incontri-cedar-deep.md](incontri-cedar-deep.md)).
+- **Sasabonsam.** Nella sceneggiatura di Cedar Deep è la creatura redatta della scena 5.5, quindi dipende anche lei dalla Cancelleria (già in sospeso in [incontri-cedar-deep.md](incontri-cedar-deep.md)). Lo scontro, senza la trama, è costruito: [incontro-sasabonsam.md](incontro-sasabonsam.md).
 - **Hodag e kappa** (slice), **leshy, squonk, curupira e basajaun** (Cedar Deep) hanno già la loro specifica. **Tarantasio e Ḫumbaba** sono boss ([boss-non-letali.md](boss-non-letali.md)).
 
 ## 2. Regole comuni

@@ -8,7 +8,7 @@ Fonti: `src/data/player_stats.gd` (vita, stamina, schivata, parata), le mosse de
 
 Skill usate: `game-bosses` (impegno, finestre di punizione, catene di mosse, cambio di fase a fine azione), già eseguita in questa sessione per le specifiche degli incontri.
 
-**Niente qui dipende dalla Cancelleria.** Il sasabonsam di Cedar Deep e le battute su Chancery e Redactor restano fuori finché la trama non presenta le nuove macrotrame.
+**Niente qui dipende dalla Cancelleria.** Il sasabonsam di Cedar Deep e le battute su Chancery e Redactor restano fuori finché la trama non presenta le nuove macrotrame. Del sasabonsam esiste però lo scontro, senza trama: [incontro-sasabonsam.md](incontro-sasabonsam.md).
 
 ## 1. Cosa vuol dire "non letale"
 
