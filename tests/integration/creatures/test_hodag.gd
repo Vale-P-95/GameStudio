@@ -42,6 +42,20 @@ func test_posture_break_stuns_hodag() -> void:
 	assert_bool(_hodag.is_attacking()).is_false()
 
 
+## A broken posture is a pause, not the end of the fight.
+func test_hodag_fights_again_after_the_stun() -> void:
+	_place_player_in_front(3.0)
+	await PhysicsTicks.run(self, 90)
+	_hodag.resolve.damage_posture(_hodag.data.max_poise + 1.0)
+	await PhysicsTicks.run(self, 5)
+	assert_bool(_hodag.is_attacking()).is_false()
+	var state := {"attacks": 0}
+	_hodag.attack_started.connect(func(_a: AttackData) -> void: state.attacks += 1)
+	await PhysicsTicks.run(self, ceili((_hodag.resolve.stun_time + 4.0) * 60.0))
+	assert_bool(_hodag.resolve.is_stunned()).is_false()
+	assert_int(state.attacks).is_greater(0)
+
+
 func test_zero_resolve_yields_and_stops_attacking() -> void:
 	var state := {"yielded": false}
 	Events.creature_yielded.connect(func(_id: StringName) -> void: state.yielded = true)

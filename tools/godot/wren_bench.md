@@ -46,6 +46,11 @@ python3 -I tools/audit/wren_motion_check.py <clip.glb> [clip ...]
 | Scombinato | un'articolazione in 1/30 s | 45° |
 | Scombinato | piega del polso | 65° |
 | Mani | piega di ogni falange | 100° |
+| Ginocchio | di fronte, verso l'interno rispetto alla linea anca-piede | 4 cm, 2 cm nelle andature |
+| Ginocchio | di fronte, verso l'esterno (solo andature) | 6 cm |
+| Polso (andature) | mano fuori dalla linea dell'avambraccio | 8° |
+| Camminata | chi tocca terra per primo | il tallone, di almeno 0,5 cm più basso dell'avampiede |
+| Camminata | pianta in appoggio | tallone e avampiede entro 2 cm |
 | Rigido (andature) | ginocchio, oscillazione del braccio, gomito, bacino, torsione busto-bacino | almeno 50°, 20°, 10°, 2 cm, 6° |
 
 Una clip che non passa non entra nel video per Valerio, a meno che il numero sia spiegato dal gesto
