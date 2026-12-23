@@ -37,3 +37,16 @@ func test_the_inn_follows_the_hour() -> void:
 
 func test_unknown_kind_is_silent() -> void:
 	assert_str(PropSounds.format_for(&"anvil", "anvil_00", false)).is_empty()
+
+
+func test_the_new_rooms_have_their_own_sound() -> void:
+	var beds := {
+		&"ev_water_mill": "mill",
+		&"ev_mill_loft": "mill",
+		&"ev_bakery": "bakery",
+		&"ev_teahouse": "tea",
+		&"ev_tea_shop": "tea",
+	}
+	for id: StringName in beds:
+		assert_str(InteriorVisits.bed_name_of(id, 12.0)).is_equal(beds[id])
+		assert_str(InteriorVisits.room_bed_of(id)).is_not_empty()
