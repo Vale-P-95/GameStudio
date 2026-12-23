@@ -23,6 +23,10 @@ uniform float thins_out : hint_range(0.0, 1.0) = 1.0;
 
 group_uniforms wind;
 uniform float sway = 0.16;
+// Waves of the gusts running across a meadow: how far they bow the blades (m) and how much
+// paler the bowed tips turn.
+uniform float wave_bow = 0.14;
+uniform float wave_sheen : hint_range(0.0, 0.6) = 0.22;
 // 1 for the leaves that lie on the lake and rise with its waves.
 uniform float floats : hint_range(0.0, 1.0) = 0.0;
 
@@ -43,6 +47,7 @@ varying float v_tone;
 varying float v_ear;
 varying vec3 v_patch;
 varying vec3 v_zone;
+varying float v_wave;
 
 void vertex() {
 	v_height = COLOR.r;
@@ -67,6 +72,13 @@ void vertex() {
 	// Wide leaves lying at the surface would still show on a slope: what is gone sinks deeper.
 	world.y = mix(root.y - 0.05, world.y, shown) - 0.35 * (1.0 - smoothstep(0.0, 0.2, shown));
 	world += wind_offset(floor(root * 1.5) / 1.5, world, v_height * v_height, sway, TIME) * shown;
+	// Long fronts across the wind, bent here and there so they never read as stripes.
+	float run = dot(root.xz, wind_field.xy);
+	float side = dot(root.xz, vec2(-wind_field.y, wind_field.x));
+	float front = sin(run * 0.16 - TIME * 1.5 + sin(side * 0.06) * 2.2 + sin(run * 0.047 + side * 0.031));
+	v_wave = smoothstep(0.35, 1.0, front) * clamp(wind_field.z, 0.0, 1.6) * (1.0 - floats);
+	world.xz += wind_field.xy * v_wave * wave_bow * v_height * v_height * shown;
+	world.y -= v_wave * wave_bow * 0.4 * v_height * v_height * shown;
 	if (floats > 0.0) {
 		world.y += lake_height(world.xz) * floats;
 	}
@@ -79,6 +91,7 @@ void fragment() {
 	paint = mix(paint, tip_color, smoothstep(0.5, 1.0, v_height) * (1.0 - 0.5 * step(1.0 - freshness, v_tone)));
 	paint = mix(paint, ear_color, v_ear);
 	paint *= 0.86 + 0.28 * fract(v_tone * 13.0);
+	paint *= 1.0 + v_wave * wave_sheen * smoothstep(0.3, 1.0, v_height);
 	ALBEDO = clamp(ground_pigment(paint * v_patch * v_zone), 0.0, 1.0);
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
 	ROUGHNESS = 1.0;

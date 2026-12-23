@@ -49,6 +49,8 @@ var _last_hour := -1
 var _probes: Array[Node] = []
 var _shafts: ShaderMaterial
 var _clouds: CloudShadows
+## Added to the sky's coverage for the shadows on the ground only: an open land shows them.
+var _shadow_clouds := 0.0
 var _rain: RainWeather
 var _rain_presets: Dictionary = {}
 var _showers: Dictionary = {}
@@ -226,6 +228,7 @@ func _load() -> bool:
 	_keys = build_keys(parsed["presets"], cycle)
 	_hours = cycle.get("preset_hours", {})
 	# A pale land (Hollow Plains) asks for less opening up than a forest.
+	_shadow_clouds = float(cycle.get("cloud_shadow_bias", 0.0))
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
 	noon_elevation = float(cycle.get("noon_elevation", noon_elevation))
 	sun_turn = float(cycle.get("sun_turn", sun_turn))
@@ -315,7 +318,7 @@ func _light_rooms(sun: DirectionalLight3D) -> void:
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
 func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
 	if _clouds != null:
-		_clouds.set_sky(sun_height, coverage)
+		_clouds.set_sky(sun_height, clampf(coverage + _shadow_clouds, 0.0, 1.0))
 	if env.glow_enabled:
 		env.glow_intensity = lerpf(0.55, 0.35, sun_height)
 		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_height)
