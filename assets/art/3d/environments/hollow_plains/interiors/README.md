@@ -108,6 +108,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
+- **Revisione del 23/12/2026** (`_19.py`): dodici stanze che erano vuote, buie o di un colore solo hanno arredi, tappeti, lanterne e luce nuovi.
 - **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
 
 ## Uso in Godot
@@ -137,6 +138,9 @@ room.exit_entered.connect(func(target, body): pass)  # il livello decide dissolv
 - `<stanza>/<stanza>.glb` con i gruppi `Base`, `WallBack`, `WallLeft`, `WallRight`, `WallFront`, `Ceiling`, `Lamps`; `<stanza>_collision.glb` con le collisioni semplici.
 - `props/` e `props.json`: modelli degli oggetti sciolti, condivisi tra le stanze.
 - Texture condivise con le case: `../hp_village_kit/hp_village_kit_albedo.png` (4K, tinta nei vertici) e `../hp_house_kit/hp_house_kit_normal.png`.
+- `interior_detail_albedo.png` e `interior_detail_normal.png`: cinque superfici ravvicinate (vimini, taglio del tronco, ferro battuto, lino, intonaco), una sotto l'altra,
+  1024 px ciascuna. `interior_kit.gdshader` le posa in scala reale sopra le tinte delle stanze. Quattro vengono dal catalogo comune
+  `assets/art/environments/materials/surfaces/`, il taglio del tronco è generato. Si rifanno con `tools/art/interior_detail.py`.
 - `interior_kit.tres` (contorno seppia), `interior_foliage.tres` (foglie, due facce), `interior_glow.tres` (fiamme e vetri accesi).
 
 ## Rigenerare
