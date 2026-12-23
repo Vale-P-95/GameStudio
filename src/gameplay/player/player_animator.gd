@@ -231,7 +231,7 @@ const MOVE_POINTS := {
 ## new cycles (design/art/wren-animazioni.md). The move state scales playback
 ## by speed / natural speed so the feet keep their grip at the player's speeds.
 const NATURAL_SPEEDS := {
-	&"combat/Gait_Walk": 1.6, &"combat/Gait_Jog": 3.0, &"combat/Gait_Sprint": 3.9
+	&"combat/Gait_Walk": 1.7, &"combat/Gait_Jog": 3.3, &"combat/Gait_Sprint": 4.2
 }
 ## Playback scale of the gaits is kept within this range.
 ## The run made for a known road (D-062), once the Wren session's clip is in the combat pack.
