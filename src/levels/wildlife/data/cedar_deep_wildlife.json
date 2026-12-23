@@ -1,0 +1,263 @@
+{
+ "groups": [
+  {
+   "kind": "songbird",
+   "x": -100,
+   "z": 468,
+   "r": 10,
+   "count": 6
+  },
+  {
+   "kind": "squirrel",
+   "x": -112,
+   "z": 462,
+   "r": 12,
+   "count": 2
+  },
+  {
+   "kind": "butterfly",
+   "x": -130,
+   "z": 448,
+   "r": 10,
+   "count": 4
+  },
+  {
+   "kind": "hen",
+   "x": -152,
+   "z": 436,
+   "r": 7,
+   "count": 3
+  },
+  {
+   "kind": "songbird",
+   "x": -150,
+   "z": 444,
+   "r": 12,
+   "count": 6
+  },
+  {
+   "kind": "hare",
+   "x": -92,
+   "z": 436,
+   "r": 14,
+   "count": 2
+  },
+  {
+   "kind": "hen",
+   "x": -26,
+   "z": 401,
+   "r": 9,
+   "count": 5
+  },
+  {
+   "kind": "songbird",
+   "x": -24,
+   "z": 398,
+   "r": 18,
+   "count": 8
+  },
+  {
+   "kind": "butterfly",
+   "x": -12,
+   "z": 398,
+   "r": 12,
+   "count": 3
+  },
+  {
+   "kind": "songbird",
+   "x": -5,
+   "z": 352,
+   "r": 16,
+   "count": 6
+  },
+  {
+   "kind": "squirrel",
+   "x": -8,
+   "z": 348,
+   "r": 14,
+   "count": 3
+  },
+  {
+   "kind": "squirrel",
+   "x": -108,
+   "z": 310,
+   "r": 14,
+   "count": 3
+  },
+  {
+   "kind": "hare",
+   "x": -166,
+   "z": 286,
+   "r": 14,
+   "count": 2
+  },
+  {
+   "kind": "songbird",
+   "x": -132,
+   "z": 330,
+   "r": 14,
+   "count": 5
+  },
+  {
+   "kind": "squirrel",
+   "x": -243,
+   "z": 314,
+   "r": 14,
+   "count": 2
+  },
+  {
+   "kind": "hare",
+   "x": -295,
+   "z": 252,
+   "r": 14,
+   "count": 2
+  },
+  {
+   "kind": "songbird",
+   "x": -131,
+   "z": 172,
+   "r": 14,
+   "count": 5
+  },
+  {
+   "kind": "squirrel",
+   "x": -288,
+   "z": 212,
+   "r": 14,
+   "count": 2
+  },
+  {
+   "kind": "hen",
+   "x": -64,
+   "z": 116,
+   "r": 8,
+   "count": 3
+  },
+  {
+   "kind": "songbird",
+   "x": -70,
+   "z": 116,
+   "r": 14,
+   "count": 6
+  },
+  {
+   "kind": "squirrel",
+   "x": -52,
+   "z": 132,
+   "r": 14,
+   "count": 3
+  },
+  {
+   "kind": "butterfly",
+   "x": -40,
+   "z": 150,
+   "r": 9,
+   "count": 6
+  },
+  {
+   "kind": "frog",
+   "x": -40,
+   "z": 150,
+   "r": 8,
+   "count": 2
+  },
+  {
+   "kind": "trout",
+   "x": 11,
+   "z": 58,
+   "r": 14,
+   "count": 5
+  },
+  {
+   "kind": "frog",
+   "x": 9,
+   "z": 48,
+   "r": 14,
+   "count": 4
+  },
+  {
+   "kind": "dragonfly",
+   "x": 14,
+   "z": 62,
+   "r": 14,
+   "count": 2
+  },
+  {
+   "kind": "trout",
+   "x": -4,
+   "z": 18,
+   "r": 14,
+   "count": 4
+  },
+  {
+   "kind": "frog",
+   "x": -6,
+   "z": 20,
+   "r": 12,
+   "count": 3
+  },
+  {
+   "kind": "trout",
+   "x": 60,
+   "z": 180,
+   "r": 22,
+   "count": 6
+  },
+  {
+   "kind": "dragonfly",
+   "x": 62,
+   "z": 184,
+   "r": 20,
+   "count": 3
+  },
+  {
+   "kind": "frog",
+   "x": 90,
+   "z": 280,
+   "r": 22,
+   "count": 4
+  },
+  {
+   "kind": "trout",
+   "x": 90,
+   "z": 278,
+   "r": 20,
+   "count": 5
+  },
+  {
+   "kind": "songbird",
+   "x": 30,
+   "z": -205,
+   "r": 16,
+   "count": 5
+  },
+  {
+   "kind": "squirrel",
+   "x": 26,
+   "z": -198,
+   "r": 14,
+   "count": 2
+  },
+  {
+   "kind": "butterfly",
+   "x": -135,
+   "z": 342,
+   "r": 10,
+   "count": 4
+  },
+  {
+   "kind": "frog",
+   "x": 290,
+   "z": 300,
+   "r": 26,
+   "count": 7
+  },
+  {
+   "kind": "dragonfly",
+   "x": 288,
+   "z": 298,
+   "r": 22,
+   "count": 4
+  }
+ ]
+}

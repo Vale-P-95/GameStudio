@@ -1,0 +1,270 @@
+{
+ "songbird": {
+  "model": "songbird_perched",
+  "behaviour": "perch",
+  "surface": "perch",
+  "scale": [
+   1.0,
+   1.3
+  ],
+  "flee": 7.0,
+  "speed": 5.5,
+  "hours": [
+   5.0,
+   21.0
+  ],
+  "in_rain": false,
+  "ink": 0.003,
+  "reach": 50.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#d8c8b8",
+   "#c8d4e0"
+  ],
+  "shader": {
+   "flap_speed": 38.0,
+   "flap_angle": 0.95,
+   "wing_hinge": 0.02,
+   "peck_drop": 0.035,
+   "tail_sway": 0.008
+  },
+  "fly_model": "songbird_fly"
+ },
+ "squirrel": {
+  "model": "squirrel",
+  "behaviour": "ground",
+  "surface": "ground",
+  "scale": [
+   0.9,
+   1.1
+  ],
+  "flee": 6.0,
+  "speed": 4.2,
+  "hours": [
+   6.0,
+   20.0
+  ],
+  "in_rain": false,
+  "ink": 0.004,
+  "reach": 50.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#e6d2c0"
+  ],
+  "shader": {
+   "tail_sway": 0.035,
+   "stride": 0.035,
+   "stride_speed": 22.0,
+   "peck_drop": 0.05
+  },
+  "hop": 0.12
+ },
+ "hare": {
+  "model": "hare",
+  "behaviour": "ground",
+  "surface": "ground",
+  "scale": [
+   0.9,
+   1.1
+  ],
+  "flee": 9.0,
+  "speed": 6.5,
+  "hours": [
+   4.5,
+   22.0
+  ],
+  "in_rain": true,
+  "ink": 0.005,
+  "reach": 50.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#ddd3c4"
+  ],
+  "shader": {
+   "stride": 0.09,
+   "stride_speed": 17.0,
+   "peck_drop": 0.09,
+   "tail_sway": 0.01
+  },
+  "hop": 0.3
+ },
+ "hen": {
+  "model": "hen",
+  "behaviour": "ground",
+  "surface": "ground",
+  "scale": [
+   0.9,
+   1.1
+  ],
+  "flee": 2.2,
+  "speed": 2.2,
+  "hours": [
+   6.0,
+   19.5
+  ],
+  "in_rain": false,
+  "ink": 0.005,
+  "reach": 50.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#d9c0a0",
+   "#8a7a70",
+   "#fff2dc"
+  ],
+  "shader": {
+   "stride": 0.07,
+   "stride_speed": 14.0,
+   "peck_drop": 0.17,
+   "tail_sway": 0.012
+  },
+  "stays": true
+ },
+ "duck": {
+  "model": "duck",
+  "behaviour": "float",
+  "surface": "water",
+  "scale": [
+   0.9,
+   1.1
+  ],
+  "flee": 5.0,
+  "speed": 1.4,
+  "hours": [
+   5.0,
+   21.0
+  ],
+  "in_rain": true,
+  "ink": 0.005,
+  "reach": 50.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#cbb59a"
+  ],
+  "shader": {
+   "peck_drop": 0.14,
+   "tail_sway": 0.02
+  },
+  "stays": true,
+  "min_depth": 0.25
+ },
+ "trout": {
+  "model": "trout",
+  "behaviour": "swim",
+  "surface": "water",
+  "scale": [
+   0.7,
+   1.2
+  ],
+  "flee": 4.0,
+  "speed": 0.6,
+  "hours": [
+   0.0,
+   24.0
+  ],
+  "in_rain": true,
+  "ink": 0.0,
+  "reach": 35.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff"
+  ],
+  "shader": {
+   "tail_speed": 7.0,
+   "tail_sway": 0.045
+  },
+  "min_depth": 0.18,
+  "depth": 0.12
+ },
+ "frog": {
+  "model": "frog",
+  "behaviour": "leap",
+  "surface": "shore",
+  "scale": [
+   0.9,
+   1.3
+  ],
+  "flee": 3.5,
+  "speed": 2.6,
+  "hours": [
+   0.0,
+   24.0
+  ],
+  "in_rain": true,
+  "ink": 0.003,
+  "reach": 30.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#c8b890"
+  ],
+  "shader": {
+   "peck_drop": 0.008,
+   "stride": 0.03
+  }
+ },
+ "butterfly": {
+  "model": "butterfly",
+  "behaviour": "flutter",
+  "surface": "ground",
+  "scale": [
+   0.8,
+   1.15
+  ],
+  "flee": 1.6,
+  "speed": 0.8,
+  "hours": [
+   7.5,
+   18.5
+  ],
+  "in_rain": false,
+  "ink": 0.0,
+  "reach": 30.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#ffe9a0",
+   "#b8d0ff",
+   "#ffffff"
+  ],
+  "shader": {
+   "flap_speed": 17.0,
+   "flap_angle": 1.15,
+   "wing_hinge": 0.004
+  }
+ },
+ "dragonfly": {
+  "model": "dragonfly",
+  "behaviour": "dart",
+  "surface": "water",
+  "scale": [
+   0.9,
+   1.1
+  ],
+  "flee": 2.5,
+  "speed": 3.5,
+  "hours": [
+   8.0,
+   19.0
+  ],
+  "in_rain": false,
+  "ink": 0.0,
+  "reach": 30.0,
+  "back_after": 20.0,
+  "tints": [
+   "#ffffff",
+   "#ffc8a0",
+   "#a8e0b0"
+  ],
+  "shader": {
+   "flap_speed": 75.0,
+   "flap_angle": 0.35,
+   "wing_hinge": 0.006
+  },
+  "min_depth": 0.02
+ }
+}
