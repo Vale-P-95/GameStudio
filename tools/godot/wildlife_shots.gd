@@ -79,7 +79,9 @@ func _process(_delta: float) -> bool:
 		place.y += flee + 3.0
 	# A long lens: the animals are small.
 	_camera.fov = clampf(rad_to_deg(2.0 * atan(1.5 / reach)), 16.0, 50.0)
-	_camera.look_at_from_position(place, middle + Vector3.UP * 0.15)
+	# Birds get up: the camera follows them with its eyes.
+	var rise := 2.2 * smoothstep(0.55, 0.85, done) if wanted == "songbird" else 0.15
+	_camera.look_at_from_position(place, middle + Vector3.UP * rise)
 	_camera.make_current()
 	if parts.size() > 2:
 		for clock in root.find_children("*", "DayNightCycle", true, false):
