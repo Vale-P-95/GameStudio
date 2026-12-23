@@ -193,7 +193,7 @@ func _kit_group(
 ) -> MultiMeshInstance3D:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.mesh = KitLibrary.mesh(String(info["kit"]), level)
+	multi.mesh = _kit_mesh(info, level)
 	multi.instance_count = spots.size()
 	for i in spots.size():
 		multi.set_instance_transform(i, spots[i])
@@ -324,13 +324,21 @@ func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 	body.add_child(collider)
 
 
+## One level of a kit piece, with the tint the catalogue asks for (the wheat is turned golden).
+func _kit_mesh(info: Dictionary, level: int) -> Mesh:
+	var mesh := KitLibrary.mesh(String(info["kit"]), level)
+	if info.has("tint"):
+		mesh = LandDressing.tinted(mesh, Color(info["tint"]) * float(info.get("brighten", 1.0)))
+	return mesh
+
+
 ## The refined model when the catalogue names one that exists, else the blockout shape.
 func _mesh_of(kind: String) -> Mesh:
 	if _meshes.has(kind):
 		return _meshes[kind]
 	var info: Dictionary = _kinds[kind]
 	if info.has("kit"):
-		_meshes[kind] = KitLibrary.mesh(String(info["kit"]), 0)
+		_meshes[kind] = _kit_mesh(info, 0)
 		return _meshes[kind]
 	var mesh := LandDressing.mesh_from_scene(String(info.get("model", "")))
 	if mesh != null and info.get("dressed", false):
