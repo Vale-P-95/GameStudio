@@ -15,6 +15,11 @@ const FARTHER := 1.15
 ## A thing starts to dissolve at this share of its vanishing distance.
 const FADE_FROM := 0.82
 const DONE := &"draw_distance_done"
+## A mesh wider than this (radius, m) is a river, a cliff or a paved strip: it cannot shrink into
+## its origin, and it must live until its nearest edge is as far as the data asks.
+const LARGE := 12.0
+## A mesh modelled further than this from its origin would slide away if it shrank into it (m).
+const OFF_FOOT := 2.0
 ## A node with more children than this is a container of the land, not one modelled piece.
 const PIECE_PARTS := 16
 
@@ -59,13 +64,26 @@ func soften(node: GeometryInstance3D) -> void:
 	var radius := 0.0
 	if node is MultiMeshInstance3D:
 		var box := node.custom_aabb if node.custom_aabb.has_volume() else node.get_aabb()
-		var size := box.size
-		radius = Vector2(size.x, size.z).length() * 0.5
+		radius = _radius(box)
+	else:
+		var box := node.get_aabb()
+		var centre := box.get_center()
+		var spread := maxf(node.scale.x, node.scale.z)
+		var off := Vector2(centre.x, centre.z).length() * spread
+		if _radius(box) * spread > LARGE or off > OFF_FOOT:
+			radius = _radius(box) * spread
+	var large := radius > 0.0 and not node is MultiMeshInstance3D
 	node.visibility_range_end = vanish + radius
 	if node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 		node.visibility_range_end = minf(vanish + radius, maxf(end, LandDressing.SHADOW_RANGE))
-	node.set_instance_shader_parameter(&"vanish", Vector2(vanish * FADE_FROM, vanish))
-	_dither(node, vanish)
+	# A large piece goes when its far edge is out of sight: nothing to shrink or dither.
+	if not large:
+		node.set_instance_shader_parameter(&"vanish", Vector2(vanish * FADE_FROM, vanish))
+		_dither(node, vanish)
+
+
+func _radius(box: AABB) -> float:
+	return Vector2(box.size.x, box.size.z).length() * 0.5
 
 
 ## True when another node takes over where this one ends: a swap of levels, not a
