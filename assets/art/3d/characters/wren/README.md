@@ -73,4 +73,17 @@ I sette vestiti (`outfits/wren_outfit_*.glb`) hanno ora **la stessa testa**, ric
 - corregge le normal map che puntano dentro la superficie, su tutto il vestito;
 - aggancia alla cintura la reticella di water, che prima seguiva il braccio.
 
-Prove: `production/qa/evidence/wren-volto/` (file da 10 a 15). Limiti: in scriven medio e anulare sono fusi alla base e si piegano insieme; le falde dei cappotti seguono ancora le cosce, senza fisica.
+Prove: `production/qa/evidence/wren-volto/` (file da 10 a 15). Limiti: in scriven medio e anulare sono fusi alla base e si piegano insieme.
+
+## Stoffe senza strappi (23/12/2026)
+
+I pesi automatici avevano macchie e salti: da fermi non si vedeva, nei colpi tracolla, falde e pantaloni si tiravano come stracci. I sette vestiti hanno pesi nuovi (fino a otto ossa per vertice) e i cappotti hanno le ossa `CLOTH-*` per le molle di `cloth_rig.gd`. Forma e UV non cambiano. Ordine degli script, da rispettare anche per un vestito nuovo:
+
+1. `heal_patch.py` (fever, default, narrows e la manica di cold) o `fix_cuff.py` (scriven): ritocchi alla texture;
+2. `add_cloth_bones.py`: ossa delle falde, non serve a cedar. Riconosce le falde dai pesi vecchi, quindi va prima del passo 3;
+3. `fix_strain_weights.py`: pesi nuovi e nomi `T_*` alle texture del viso, che la cache della CI altrimenti scarta;
+4. `tools/pipelines/glb_webp.py`: texture in WebP. I sette vestiti passano da 367 a 183 MB.
+
+Prova: `tools/godot/capture_cloth_motion.tscn` mostra i vestiti in movimento con le molle attive, con qualunque clip. Un vestito nuovo si guarda qui almeno in `combat/Blade_Cut2:0.25`, `combat/Blade_Cut3:0.185`, `Sprint:0.25` e `Roll:0.35`, davanti e dietro. Immagini in `production/qa/evidence/wren-stoffe/`.
+
+Limiti: accovacciandosi il ginocchio esce dalle falde davanti (succedeva anche prima) e su water si apre un taglietto dietro; triangoli chiari fra le cinture di cold; una lieve tinta azzurra al polsino di scriven.
