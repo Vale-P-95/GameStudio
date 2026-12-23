@@ -1,5 +1,5 @@
 # Interni del borgo di Eight Vales, seconda parte: forno, bottega, mulino, case, bottega del te' e piani di sopra.
-RED_CLAY, BLUEV, OCHREV, LILAC = '#B9705A', '#A9BCC4', '#DDB978', '#C9B8C4'
+RED_CLAY, BLUEV, OCHREV, LILAC = '#B9705A', '#7FA4BE', '#DDB978', '#B094BE'
 def vale_room(rm, R, X, Y, h, doors, wins=(), wood='#7A5030', cols=None, foot='#9A948E', dado=.42, floor='slab', fcol=None, top='beams', zr=None, n=3, frame=None, ext='#8E8A90', planks=('#8E6440', '#7E5636', '#9A704A', '#86603E'), hole=None):
     """Guscio di una stanza della valle. doors: (parete, t, tinta, cornice, uscita); wins: (parete, t, z, w, h, cornice). top: 'beams' o l'asse del colmo ('x'/'y')."""
     b = rm.g['Base']; B = rect_poly(-X, X, -Y, Y); F = wall_frames(-X, X, -Y, Y); room_box(rm, -X, X, -Y, Y, h); cols = cols or {}
@@ -276,8 +276,8 @@ def ev_elders_house(R):
 # ---------- casa rossa del vicolo: chi tesse
 def ev_weaver_house(R):
     rm = Room('ev_weaver_house'); X, Y, h, zr = 3.15, 2.75, 2.6, 4.3; D = X+1.10
-    F = vale_room(rm, R, X, Y, h, [('WallFront', D, VERMV, '#6E4628', 'outside')], [('WallFront', 1.45, 1.05, 1.1, 1.1, VERMV), ('WallLeft', 1.5, 1.1, .95, .95, VERMV)], '#6A442C', {'*': BLUEV, 'WallBack': '#9CB2BC'}, floor='x', fcol=('#9A6A44', '#8A5C3A', '#A8784E', '#7E5434'), top='x', zr=zr, n=4)
-    rm.put(p_loom(R), 1.75, -.75, 0); on_wall(rm, F, 'WallBack', p_vale_range(R, 1.9, .80, .78, '#A8806A', True, h, False), 1.25, out=.03); on_wall(rm, F, 'WallBack', p_kang(R, 2.5, 1.30, .42, 3, '#4E6A8E'), 4.88, out=.06); on_wall(rm, F, 'WallBack', p_jar_shelves(R, 1.35, 2, .28, .38), 4.7, 1.40, .05, False)
+    F = vale_room(rm, R, X, Y, h, [('WallFront', D, VERMV, '#6E4628', 'outside')], [('WallFront', 1.45, 1.05, 1.1, 1.1, VERMV), ('WallLeft', 1.5, 1.1, .95, .95, VERMV)], '#6A442C', {'*': BLUEV, 'WallBack': '#6E96B4'}, floor='x', fcol=('#9A6A44', '#8A5C3A', '#A8784E', '#7E5434'), top='x', zr=zr, n=4)
+    rm.put(p_loom(R), 1.75, -.75, 0); on_wall(rm, F, 'WallBack', p_vale_range(R, 1.9, .80, .78, '#8E5238', True, h, False), 1.25, out=.03); on_wall(rm, F, 'WallBack', p_kang(R, 2.5, 1.30, .42, 3, '#4E6A8E'), 4.88, out=.06); on_wall(rm, F, 'WallBack', p_jar_shelves(R, 1.35, 2, .28, .38), 4.7, 1.40, .05, False)
     on_wall(rm, F, 'WallRight', p_skein_rack(R), 2.55, out=.08); on_wall(rm, F, 'WallLeft', p_spinning_wheel(R), 2.65, out=.45); on_wall(rm, F, 'WallFront', p_basket(R, .28, .30, 'wool') if False else p_rice_basket(R, .27, .30, False, '#C9698A'), 2.75, out=.42, solid=.8); on_wall(rm, F, 'WallFront', p_drying_rail(R, 1.3, ('pepper', 'herb', 'kaki', 'corn')), 2.95, 2.25, .06, False)
     rm.put(p_rug(R, 2.5, 1.6, ('#4E6480', '#E0C890', '#A8402E', '#8AA0B0', '#5E7894')), -.85, -.45, 0, .003, solid=False); rm.put(p_low_table_ev(R, .95, .68), -.95, -.45, 6); cushions(rm, R, -.95, -.45, .85, .70, (5, 95, 185, 275), ('#B8402C', '#E4D4AE', '#4E6A8E', '#D8B26A'))
     on_wall(rm, F, 'WallFront', p_pegs(R, .7, ((-.16, .32, .9, '#7A3E4A'), (.17, .3, .8, '#4E6A5E'))), D+.95, 1.8, .06, False); on_wall(rm, F, 'WallFront', p_charm(R, .8), D-.95, 2.05, .06, False); flower_pot(rm, R, F, 'WallLeft', .50, .50, '#E2A03A')
@@ -286,8 +286,8 @@ def ev_weaver_house(R):
 # ---------- bottega del te' sul ripiano: asciugatura, cernita, vendita
 def ev_tea_shop(R):
     rm = Room('ev_tea_shop'); X, Y, h = 4.0, 3.1, 2.95; D1, D2 = X+1.75, X-1.75
-    F = vale_room(rm, R, X, Y, h, [('WallFront', D1, '#2F6E4E', '#7A4E2C', 'outside'), ('WallFront', D2, '#2F6E4E', '#7A4E2C', 'outside_side')], [('WallFront', X, 1.1, 1.25, 1.1, JADEV), ('WallLeft', 3.1, 1.15, .95, .95, JADEV), ('WallRight', 3.1, 1.15, .95, .95, JADEV)], '#6E4A2E', {'*': '#DCD6B4', 'WallBack': '#C2CCA4'}, dado=.36, floor='x', fcol=('#A8784A', '#94663E', '#B68656', '#8A5E3A'), n=4)
-    on_wall(rm, F, 'WallBack', p_tea_wall(R, 3.5, 2.1), 2.35, out=.03); rm.put(p_tea_counter(R, 2.9, .72, .96), -1.55, 1.10, 0); on_wall(rm, F, 'WallBack', p_vale_range(R, 2.0, .84, .78, '#8E9A7E', True, h, False), 6.65, out=.03)
+    F = vale_room(rm, R, X, Y, h, [('WallFront', D1, '#2F6E4E', '#7A4E2C', 'outside'), ('WallFront', D2, '#2F6E4E', '#7A4E2C', 'outside_side')], [('WallFront', X, 1.1, 1.25, 1.1, JADEV), ('WallLeft', 3.1, 1.15, .95, .95, JADEV), ('WallRight', 3.1, 1.15, .95, .95, JADEV)], '#6E4A2E', {'*': '#C9D09A', 'WallBack': '#A4B87E'}, dado=.36, floor='x', fcol=('#A8784A', '#94663E', '#B68656', '#8A5E3A'), n=4)
+    on_wall(rm, F, 'WallBack', p_tea_wall(R, 3.5, 2.1), 2.35, out=.03); rm.put(p_tea_counter(R, 2.9, .72, .96), -1.55, 1.10, 0); on_wall(rm, F, 'WallBack', p_vale_range(R, 2.0, .84, .78, '#5E7E5E', True, h, False), 6.65, out=.03)
     on_wall(rm, F, 'WallRight', p_tray_rack(R, 1.6, 5), 4.75, out=.05); on_wall(rm, F, 'WallLeft', p_tray_rack(R, 1.35, 5, fills=('tea', 'kaki', '#E2B24A', 'tea')), 5.15-.35, out=.05) if False else None; on_wall(rm, F, 'WallLeft', p_futon_chest(R, 1.35), 1.35, out=.05)
     rm.put(p_rug(R, 3.2, 2.0, ('#4E6E4A', '#E4D4A0', '#8A5A3A', '#C98A5A', '#6E8A5E')), 1.05, -.55, 0, .003, solid=False)
     m = p_table(R, 1.7, .85, .76, '#8A5A34'); [flat_basket(m, R, x, y, .76, .24, 'tea') for x, y in ((-.52, .10), (.05, -.12), (.56, .12))]; crock(m, R, -.12, .27, .76, 1.); clay_mug(m, R, .30, -.26, .76, '#C9D2CE'); rm.put(m, 1.15, -.15, 0); [rm.put(p_woven_stool(R), x, y, a) for x, y, a in ((.75, -.90, 5), (1.60, -.88, -8), (1.2, .62, 3))]
@@ -315,8 +315,8 @@ def ev_teahouse_up(R):
 # ---------- casa col balcone: cucina sotto, camera e panni tinti sopra
 def ev_balcony_house(R):
     rm = Room('ev_balcony_house'); X, Y, h = 3.0, 2.75, 2.8; D = X+.83
-    F = vale_room(rm, R, X, Y, h, [('WallFront', D, '#2F6E4E', '#7A4E2C', 'outside')], [('WallFront', 1.35, 1.05, 1.1, 1.05, JADEV), ('WallLeft', 1.5, 1.1, .9, .9, JADEV)], '#7E5434', {'*': LILAC, 'WallBack': '#BBA8B8'}, dado=.40, fcol=('#A8988E', '#988A88', '#B6A698', '#8A8088'), n=4)
-    on_wall(rm, F, 'WallBack', p_vale_range(R, 2.1, .84, .80, '#6E8A8E', True, h), 1.35, out=.03); on_wall(rm, F, 'WallBack', p_stairs(R, 2.6, h, .92, '#7E5434'), 4.35, out=.06); rm.col.pop(); rm.info['stair'] = [[-X+4.35+1.32, Y-.54, 0], [-X+4.35-1.28, Y-.54, h], .88]; rm.exits += [dict(to='ev_balcony_up', at=[-X+4.35-1.28, h, -(Y-.54)])]
+    F = vale_room(rm, R, X, Y, h, [('WallFront', D, '#2F6E4E', '#7A4E2C', 'outside')], [('WallFront', 1.35, 1.05, 1.1, 1.05, JADEV), ('WallLeft', 1.5, 1.1, .9, .9, JADEV)], '#7E5434', {'*': LILAC, 'WallBack': '#A084B0'}, dado=.40, fcol=('#A8988E', '#988A88', '#B6A698', '#8A8088'), n=4)
+    on_wall(rm, F, 'WallBack', p_vale_range(R, 2.1, .84, .80, '#4E7480', True, h), 1.35, out=.03); on_wall(rm, F, 'WallBack', p_stairs(R, 2.6, h, .92, '#7E5434'), 4.35, out=.06); rm.col.pop(); rm.info['stair'] = [[-X+4.35+1.32, Y-.54, 0], [-X+4.35-1.28, Y-.54, h], .88]; rm.exits += [dict(to='ev_balcony_up', at=[-X+4.35-1.28, h, -(Y-.54)])]
     rm.put(p_rug_oval(R, 1.55, 1.05, ('#6E8A8E', '#E4D4AE', '#8A4A6E')), -.55, -.45, 0, .003, solid=False)
     m = p_table(R, 1.45, .85, .76, '#8A5A34'); steamer(m, R, -.35, .10, .76, .18, 2, False, True); clay_mug(m, R, .20, -.22, .76, '#C9D2CE'); clay_mug(m, R, .48, .18, .76, '#E6DCC6'); jug(m, R, .15, .20, .76, '#4E6E66', .20, 20); rm.put(m, -.55, -.35, 0); [rm.put(p_woven_stool(R), x, y, a) for x, y, a in ((-.95, -1.05, 4), (-.15, -1.02, -7), (-1.58, -.35, 90), (.48, -.30, 88))]
     on_wall(rm, F, 'WallRight', p_jar_shelves(R, 1.6, 3, .32, .42), 3.0, .62, .06); on_wall(rm, F, 'WallRight', p_boot_bench(R, 1.05, PADS[4]), 4.55, out=.08); on_wall(rm, F, 'WallLeft', p_big_jar(R, .80, .30, '#5A4438'), 2.75, out=.40); rice_basket(rm, F, R, 'WallLeft', .55, .45); on_wall(rm, F, 'WallLeft', p_drying_rail(R, 1.4, ('kaki', 'pepper', 'kaki', 'herb')), 3.15, 2.35, .06, False)
