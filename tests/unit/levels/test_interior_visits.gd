@@ -29,6 +29,13 @@ func test_the_doorstep_is_in_front_of_the_middle_of_the_leaf() -> void:
 	)
 
 
+func test_a_door_above_some_stairs_has_its_step_on_the_ground() -> void:
+	var door := {"at": [0.0, 0.5, 2.0], "yaw": 0.0, "width": 1.0, "step": 1.7, "drop": 0.5}
+	assert_vector(InteriorVisits.doorstep(door).origin).is_equal_approx(
+		Vector3(0.5, 0.0, 3.7), Vector3.ONE * 0.001
+	)
+
+
 func test_nothing_is_offered_away_from_the_doors() -> void:
 	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
 	add_child(player)

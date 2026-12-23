@@ -136,4 +136,4 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 
 Una stanza con due porte sulla strada ha due uscite, `outside` e `outside_<nome>`: il campo `way` dell'anta dice da quale si entra e si esce (bottega d'angolo, bottega del tè).
 
-`step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.
+`drop` è quanto è più basso il terreno ai piedi degli scalini (Eight Vales). `step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.

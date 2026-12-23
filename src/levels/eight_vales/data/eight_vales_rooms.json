@@ -1,16 +1,16 @@
 {
- "source": "Rooms behind the doors of the village, one per leaf in the order of `doors` in eight_vales_objects.json. `kinds` holds for every house of a kind, `places` for the one that stands there. A house that is not listed stays shut. `way` names the exit of the room behind a second street door.",
+ "source": "Rooms behind the doors of the village, one per leaf in the order of `doors` in eight_vales_objects.json. `kinds` holds for every house of a kind, `places` for the one that stands there. A house that is not listed stays shut. `way` names the exit of the room behind a second street door, `step` how far from the leaf Wren stands, `drop` how much lower the ground is at the foot of the stairs (m of the model).",
  "kinds": {
-  "mountain_house_green": [{"room": "ev_slope_house"}],
-  "mountain_house_red": [{"room": "ev_weaver_house"}],
+  "mountain_house_green": [{"room": "ev_slope_house", "drop": 0.54}],
+  "mountain_house_red": [{"room": "ev_weaver_house", "drop": 0.36}],
   "mountain_bakery": [{"room": "ev_bakery"}],
-  "mountain_corner_shop": [{"room": "ev_corner_shop"}, {"room": "ev_corner_shop", "way": "outside_side"}],
-  "mountain_teahouse": [{"room": "ev_teahouse"}],
-  "mountain_water_mill": [{"room": "ev_water_mill"}, {"room": "ev_mill_loft"}],
-  "mountain_tea_shop": [{"room": "ev_tea_shop"}, {"room": "ev_tea_shop", "way": "outside_side"}],
-  "mountain_house_balcony": [{"room": "ev_balcony_house"}, {"room": "ev_balcony_up"}]
+  "mountain_corner_shop": [{"room": "ev_corner_shop", "drop": 0.54}, {"room": "ev_corner_shop", "way": "outside_side", "drop": 0.54}],
+  "mountain_teahouse": [{"room": "ev_teahouse", "step": 1.7, "drop": 0.54}],
+  "mountain_water_mill": [{"room": "ev_water_mill"}, {"room": "ev_mill_loft", "step": 0.35}],
+  "mountain_tea_shop": [{"room": "ev_tea_shop", "step": 0.6}, {"room": "ev_tea_shop", "way": "outside_side", "step": 0.6}],
+  "mountain_house_balcony": [{"room": "ev_balcony_house"}, {"room": "ev_balcony_up", "step": 0.45}]
  },
  "places": [
-  {"k": "mountain_house_red", "x": 18.0, "z": -54.0, "ways": [{"room": "ev_elders_house"}]}
+  {"k": "mountain_house_red", "x": 18.0, "z": -54.0, "ways": [{"room": "ev_elders_house", "drop": 0.36}]}
  ]
 }

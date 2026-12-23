@@ -304,13 +304,13 @@ def p_tea_wall(R, L=3.3, H=2.1):
     slate_canopy(mb, R, L+.20, H+.42, .80, .34); return mb
 def p_square_stove(R, pipe=3.0, bend=.0):
     """Stufetta di ghisa della tavola: sportello con la brace a vista, bollitore sopra, tubo che sale."""
-    mb = MB(); w, d, h = .62, .54, .74; c = '#4C4A4C'; [box(mb, R, (sx*(w/2-.06), sy*(d/2-.06), .06), (.07, .07, .13), c, 2, bev=.012) for sx in (-1, 1) for sy in (-1, 1)]; box(mb, R, (0, 0, .12+(h-.12)/2), (w-.04, d-.04, h-.14), c, 2, bev=.018); [box(mb, R, (0, 0, z), (w+.03, d+.03, .045), '#5A585A', 0, bev=.012) for z in (.14, h-.01)]
+    mb = MB(); w, d, h = .62, .54, .74; c = '#34302F'; [box(mb, R, (sx*(w/2-.06), sy*(d/2-.06), .06), (.07, .07, .13), c, 2, bev=.012) for sx in (-1, 1) for sy in (-1, 1)]; box(mb, R, (0, 0, .12+(h-.12)/2), (w-.04, d-.04, h-.14), c, 2, bev=.018); [box(mb, R, (0, 0, z), (w+.03, d+.03, .045), '#4A4644', 0, bev=.012) for z in (.14, h-.01)]
     with put(mb, 0, -d/2+.012, .40):
-        box(mb, R, (0, -.018, 0), (.40, .03, .36), '#5E5A5A', 2, bev=.010)
-        with glow(mb, '#FFFFFF'): mb.t = None; P = [(-.13, -.036, -.10), (.13, -.036, -.10), (.13, -.036, .10), (-.13, -.036, .10), (0, -.036, -.03)]; mb.add(P, [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [uv(PLASTER, .4, .4)]*5, [hx('#E8641A')]*2+[hx('#A83A0E')]*2+[hx('#FFD070')], smooth=False)
-        [box(mb, R, (x, -.042, 0), (.014, .012, .22), '#3A3838', 2, bev=.003) for x in (-.09, -.045, 0, .045, .09)]; [box(mb, R, (0, -.044, z), (.28, .014, .020), '#5E5A5A', 0, bev=.004) for z in (-.11, .11)]; rod(mb, (.17, -.03, -.03), (.17, -.075, -.03), .009, BRASS); [soft(mb, (-.185, -.040, z-.015), (.03, .025, .05), '#6A6666', 2, 0, 7, 5) for z in (-.10, .10)]
+        box(mb, R, (0, -.018, 0), (.40, .03, .36), '#4A4442', 2, bev=.010)
+        with glow(mb, '#FFFFFF'): mb.t = None; P = [(-.13, -.036, -.10), (.13, -.036, -.10), (.13, -.036, .10), (-.13, -.036, .10), (0, -.036, -.03)]; mb.add(P, [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [uv(PLASTER, .4, .4)]*5, [hx('#C8480F')]*2+[hx('#7A2408')]*2+[hx('#F09030')], smooth=False)
+        [box(mb, R, (x, -.042, 0), (.014, .012, .22), '#3A3838', 2, bev=.003) for x in (-.09, -.045, 0, .045, .09)]; [box(mb, R, (0, -.044, z), (.28, .014, .020), '#4A4442', 0, bev=.004) for z in (-.11, .11)]; rod(mb, (.17, -.03, -.03), (.17, -.075, -.03), .009, BRASS); [soft(mb, (-.185, -.040, z-.015), (.03, .025, .05), '#544E4C', 2, 0, 7, 5) for z in (-.10, .10)]
     with put(mb, 0, -d/2-.05, .47): flame(mb, R, .001, .001, 0)
-    P = [(.10, .12, h), (.10, .12, pipe)]; turn(mb, [(.088, 0, .7), (.088, pipe-h, 1)], '#5E5450', (.10, .12, h), n=18); [turn(mb, [(.092, -.016, .7), (.102, 0, 1.15), (.092, .016, .8)], '#7A6A5E', (.10, .12, z), n=18) for z in (h+.03, 1.35, 2.05, 2.7) if z < pipe]; iron_kettle(mb, R, -.12, -.06, h+.012, 1.05, a=150); return mb
+    P = [(.10, .12, h), (.10, .12, pipe)]; turn(mb, [(.088, 0, .7), (.088, pipe-h, 1)], '#4A423E', (.10, .12, h), n=18); [turn(mb, [(.092, -.016, .7), (.102, 0, 1.15), (.092, .016, .8)], '#5E524A', (.10, .12, z), n=18) for z in (h+.03, 1.35, 2.05, 2.7) if z < pipe]; iron_kettle(mb, R, -.12, -.06, h+.012, 1.05, a=150); return mb
 def p_woven_stool(R, s=.36, h=.44, col='#7A4E2E'):
     """Sgabello quadro della tavola: telaio tondo, seduta di paglia intrecciata a quarti."""
     mb = MB(); a = s/2-.03; [rod(mb, (sx*(a+.025), sy*(a+.025), 0), (sx*a, sy*a, h-.01), .022, col, .020, reg=W_PAINT[1]) for sx in (-1, 1) for sy in (-1, 1)]; [rod(mb, (sx*(a+.015), -a, z), (sx*(a+.015), a, z), .012, col, reg=W_PAINT[1]) for sx in (-1, 1) for z in (.15,)]; [rod(mb, (-a, sy*(a+.015), .20), (a, sy*(a+.015), .20), .012, col, reg=W_PAINT[1]) for sy in (-1, 1)]
@@ -357,7 +357,7 @@ def ev_teahouse(R):
     on_wall(rm, F, 'WallRight', m, 2.35, h-.40, .20, False)
     on_wall(rm, F, 'WallBack', p_drying_rail(R, 1.5, ('herb', 'kaki', 'herb', 'pepper')), .90, 2.46, .06, False); rm.put(p_barrel(R, .30, .74), -X+1.0, Y-.40); on_wall(rm, F, 'WallBack', p_bench(R, 1.35, .36, .44, '#7E5030'), 2.40, out=.12); m = MB(); [pad(m, R, x, -.0, 0, .46, .36, c, 0) for x, c in ((-.40, '#B8402C'), (.10, '#3E7A4E'))]; on_wall(rm, F, 'WallBack', m, 2.42, .45, .30, False)
     on_wall(rm, F, 'WallFront', p_charm(R, .95), X-dx+.98, 2.15, .06, False); on_wall(rm, F, 'WallFront', p_pegs(R, .8, ((-.2, .32, .9, '#4E5E7E'), (.18, .3, .8, '#8A6A48'))), X-dx-.95, 1.80, .06, False)
-    ridge_lights(rm, R, ((-1.55, .20, h-.12, .32), (1.45, 1.0, h-.12, .42), (2.9, -1.5, h-.12, .30), (-.9, -1.75, h-.12, .30)), .9); rm.light('omni', (-X+1.15, -Y+.70, .55), '#FF8A3A', 1.5, 3.6, True)
+    ridge_lights(rm, R, ((-1.55, .20, h-.12, .32), (1.45, 1.0, h-.12, .42), (2.9, -1.5, h-.12, .30), (-.9, -1.75, h-.12, .30)), .9); rm.light('omni', (-X+1.55, -Y+.80, .80), '#FF8A3A', 1.0, 3.6, True)
     rm.exits += [dict(to='outside', at=[dx, 0, Y-.14]), dict(to='ev_teahouse_up', at=[-X+6.05-1.33, h, -(Y-.60)])]; rm.info.update(size=[2*X, 2*Y, h], spawn=[dx, .05, Y-.62], cam='corner', sky=1.9); rm.ampia = True; return rm
 ROOMS.update(ev_slope_house=ev_slope_house, ev_teahouse=ev_teahouse)
 THEME_OF.update(ev_slope_house='bed', ev_teahouse='inn')

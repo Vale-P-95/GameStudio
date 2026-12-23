@@ -134,11 +134,12 @@ func add_building(building: Node3D, doors: Array) -> void:
 
 
 ## The spot in front of a door leaf, looking away from the building, in building space. A door
-## on a narrow balcony names its own distance in `step`.
+## on a narrow balcony names its own distance in `step`; one at the top of a few stairs names in
+## `drop` how much lower the ground is, so that nobody lands in mid air.
 static func doorstep(door: Dictionary) -> Transform3D:
 	var frame := Basis(Vector3.UP, deg_to_rad(float(door["yaw"])))
 	var at: Array = door["at"]
-	var hinge := Vector3(float(at[0]), float(at[1]), float(at[2]))
+	var hinge := Vector3(float(at[0]), float(at[1]) - float(door.get("drop", 0.0)), float(at[2]))
 	var out := float(door.get("step", STEP_OUT))
 	var spot := hinge + frame * Vector3(float(door["width"]) * 0.5, 0.0, out)
 	return Transform3D(frame, spot)
