@@ -32,6 +32,8 @@ var _ink: ShaderMaterial
 var _home: Transform3D
 var _layers := Vector2i.ZERO
 var _settling: Dictionary[RigidBody3D, float] = {}
+## Put-down props still in the air, with how fast they were falling.
+var _falling: Dictionary[RigidBody3D, float] = {}
 
 
 func setup(player: Player, stores: Stores, state: PropState, catalog: ItemCatalog) -> void:
@@ -70,6 +72,7 @@ func _physics_process(delta: float) -> void:
 			_settling.erase(body)
 			continue
 		_settling[body] -= delta
+		_land(body)
 		if _settling[body] <= 0.0 or body.sleeping:
 			_pin(body)
 
@@ -173,6 +176,7 @@ func take(body: RigidBody3D) -> void:
 		_stores.add_consumable(_catalog.get_consumable(id), amount)
 	elif _catalog.get_material(id) != null:
 		_stores.add_material(id, amount)
+	PropSounds.play(self, body)
 	_state.take(body)
 	_point_at(null)
 	body.remove_from_group(GROUP)
@@ -186,6 +190,8 @@ func lift(body: RigidBody3D) -> void:
 	_point_at(body)
 	_clear_outline()
 	_settling.erase(body)
+	_falling.erase(body)
+	PropSounds.play(self, body)
 	_hold_still(body)
 	mode = Mode.HOLDING
 
@@ -206,6 +212,7 @@ func put_down() -> void:
 	body.linear_velocity = Vector3.ZERO
 	body.angular_velocity = Vector3.ZERO
 	_settling[body] = SETTLE_TIME
+	_falling[body] = 0.0
 	target = null
 
 
@@ -213,6 +220,7 @@ func examine(body: RigidBody3D) -> void:
 	_point_at(body)
 	_clear_outline()
 	_home = body.global_transform
+	PropSounds.play(self, body)
 	_hold_still(body)
 	var camera := get_viewport().get_camera_3d()
 	if camera != null:
@@ -226,6 +234,7 @@ func end_examine() -> void:
 		target.global_transform = _home
 		target.collision_layer = _layers.x
 		target.collision_mask = _layers.y
+		PropSounds.play(self, target, true)
 	mode = Mode.IDLE
 	target = null
 
@@ -258,8 +267,21 @@ func _hold_still(body: RigidBody3D) -> void:
 	body.collision_mask = 0
 
 
+## The knock of a put-down prop, as it stops falling.
+func _land(body: RigidBody3D) -> void:
+	if not _falling.has(body):
+		return
+	var speed := body.linear_velocity.y
+	if _falling[body] < -0.6 and speed > -0.2:
+		_falling.erase(body)
+		PropSounds.play(self, body, true)
+	else:
+		_falling[body] = minf(_falling[body], speed)
+
+
 func _pin(body: RigidBody3D) -> void:
 	_settling.erase(body)
+	_falling.erase(body)
 	body.freeze = true
 	_state.keep_place(body)
 	_refresh_light(body)
