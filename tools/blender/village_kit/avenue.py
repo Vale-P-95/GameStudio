@@ -96,26 +96,43 @@ def passage_back(mb, R, w, top, r, zs, Y):
     for y in (.9, 2*Y-.9):
         with put(mb, c, y, 0), tint(mb, HS3): cut_arch(mb, 0, r-.12, zs, L3(11, 9, 7), .14, .22)
     log_iron(mb, R, (c, Y, zs+r), (c, Y, zs+r-.34)); lantern(mb, R, c, Y, zs+r-.36)
+def bay(mb, R, F, top, stone):
+    """Bovindo di pietra sopra la bottega: tre piani di finestre a coppie, mensole a gradoni e timpano d'ardesia che buca la gronda. Muro a y = 0, asse x = 4."""
+    x0, x1, d = 2.65, 5.35, .90; z0, z1 = F[0]-.10, top+.35
+    with put(mb, x0, -d, 0):
+        cut_wall(mb, R, lambda p, q: [(0, x1-x0)], z0, z1, .05, .40, (.6, 1.0), col=stone)
+        for fl in range(3): [cut_win(mb, R, x, F[fl]+.62, .74, 1.62-.14*fl, True, None, False) for x in (.72, 1.98)]; cornice(mb, -.06, x1-x0+.06, F[fl]-.02 if fl else z0-.02, ((.10, .10), (.08, .18)))
+    for x, y, rz in ((x0, 0, -90), (x1, -d, 90)):
+        with put(mb, x, y, 0, rz): cut_wall(mb, R, lambda p, q: [(0, d)], z0, z1, .05, .40, (.5, .8), col=stone); [cut_win(mb, R, d/2, F[fl]+.72, .40, 1.4-.12*fl, True, None, False) for fl in range(3)]
+    with tint(mb, HS3):
+        for k in range(4): cut_box(mb, x0+.10+.16*k, x1-.10-.16*k, -d*(1-.24*k), .02, z0-.02-.17*k, .17, .96-.05*k)
+    with put(mb, 4, -d-.02, z1), tint(mb, HPL): gable_tri(mb, 1.42, 1.62, HPL)
+    with put(mb, 4, -d-.05, z1+.62, 0, 90), tint(mb, AWAX): lathe(mb, [(.30, 0, .7), (.30, .04, 1.1), (.21, .05, .8), (.19, .08, 1.1), (0, .08, 1)], PLASTER, n=L3(18, 10, 6))
+    with put(mb, 4, 0, 0, 90): slate_gable(mb, R, -d-.32, 2.1, 1.62, z1-.05, z1+1.75, HROOF, board=(1, 0))
 def palazzo(kind):
     def go(R):
         """Palazzo a schiera, passo 8 m, profondo 5,2 m, quattro piani, gronda a 13 m e colmo a 16,5. a = imposte blu e balconi al terzo piano, b = balcone continuo al secondo e stendardo, c = bottega ad arco e finestre a coppie, d = androne passante al piano terra (luce 3 m), che porta al quartiere dietro la fila."""
-        mb = MB(); X, Y = 4., 2.6; w = 8.; F = AFL; top = F[-1]; dx = {'a': 5.9, 'b': 2.1, 'c': 4.0, 'd': 4.0}[kind]; r, zs = (.85, 1.95) if kind in 'ab' else (1.45, 1.55) if kind == 'c' else (1.5, 1.78)
+        mb = MB(); X, Y = 4., 2.6; w = 8.; F = {'e': (3.5, 6.4, 9.2, 11.8), 'f': (4.4, 8.0, 11.5, 14.9)}.get(kind, AFL); top = F[-1]; dx = {'a': 5.9, 'b': 2.1, 'f': 4.0}.get(kind, 4.0); r, zs = (.85, 1.95) if kind in 'ab' else (1.45, 1.55) if kind in 'ce' else (1.15, 2.2) if kind == 'f' else (1.5, 1.78); stone = {'e': ('#B5A48C', '#A8977F', '#C4B49B', '#AFA089'), 'f': ('#8F939E', '#848995', '#A0A3AB', '#8B8E97')}.get(kind); shut = {'e': '#7C3F38', 'f': '#3C5A5E'}.get(kind, ABLUE)
         with put(mb, -X, -Y, 0):
-            cut_wall(mb, R, arch_gap(0, w, dx, r+.03, zs), -.3, F[0]-.2, .10, .50, (.9, 1.5), .040); arch_plate(mb, 0, w, F[0]-.2, dx, r+.02, zs, .02, HS2); arch_soffit(mb, dx, r, zs, -.01, .32); (hold_gate(mb, R, dx, r, zs, .24, '#5E4030') if kind != 'd' else None)
+            cut_wall(mb, R, arch_gap(0, w, dx, r+.03, zs), -.3, F[0]-.2, .10, .50, (.9, 1.5), .040, stone); arch_plate(mb, 0, w, F[0]-.2, dx, r+.02, zs, .02, HS2); arch_soffit(mb, dx, r, zs, -.01, .32); (hold_gate(mb, R, dx, r, zs, .24, '#5E4030') if kind != 'd' else None)
             with put(mb, dx, 0, 0), tint(mb, HS3): cut_arch(mb, 0, r, zs, L3(11, 9, 7))
-            cut_wall(mb, R, lambda p, q: [(0, w)], F[0], top-.1)
+            cut_wall(mb, R, lambda p, q: [(0, w)], F[0], top-.1, col=stone)
             for i, z in enumerate(F[:-1]): cornice(mb, 0, w, z-.24, ((.10, .13), (.07, .20), (.09, .30)) if i == 0 else ((.08, .12), (.09, .20)))
             cornice(mb, 0, w, top-.36, ((.12, .14), (.10, .24), (.14, .42)))
             with tint(mb, HS3): [cut_box(mb, i*.5+.17, i*.5+.33, -.30, 0, top-.35, .20) for i in range(L3(16, 16, 0))]
             gx = [x for x in ((1.25, 3.55) if kind == 'a' else (4.6, 6.7) if kind == 'b' else (1.2, 6.8))]; [cut_win(mb, R, x, 1.15, .85, 1.35) for x in gx]
-            xs = {'a': (1.0, 3.0, 5.0, 7.0), 'b': (1.0, 3.0, 5.0, 7.0), 'c': (1.05, 2.35, 5.65, 6.95), 'd': (1.0, 3.0, 5.0, 7.0)}[kind]
+            xs = {'a': (1.0, 3.0, 5.0, 7.0), 'b': (1.0, 3.0, 5.0, 7.0), 'c': (1.05, 2.35, 5.65, 6.95), 'd': (1.0, 3.0, 5.0, 7.0), 'e': (1.2, 6.8), 'f': (1.2, 4.0, 6.8)}[kind]
             for fl in range(3):
                 for i, x in enumerate(xs):
-                    bal = (kind == 'a' and fl == 1 and i in (1, 2)) or (kind == 'b' and fl == 0) or (kind == 'c' and fl == 1 and i in (0, 3))
-                    cut_win(mb, R, x, F[fl]+(.12 if bal else .82), .78, 1.95 if bal else 1.35-.12*fl, R.random() < .72, ABLUE if kind != 'c' or fl == 1 else None, fl < 2)
+                    bal = (kind == 'a' and fl == 1 and i in (1, 2)) or (kind == 'b' and fl == 0) or (kind == 'c' and fl == 1 and i in (0, 3)) or (kind == 'f' and fl == 0)
+                    cut_win(mb, R, x, F[fl]+(.12 if bal else .82), .78, 1.95 if bal else 1.35-.12*fl, R.random() < .72, shut if kind != 'c' or fl == 1 else None, fl < 2)
             if kind == 'a': balcony(mb, R, 3.0, F[1]+.08); balcony(mb, R, 5.0, F[1]+.08); wall_lamp(mb, R, dx-1.35, 2.4); wall_banner(mb, R, 7.85, F[1]+.9)
             elif kind == 'b': balcony(mb, R, 4.0, F[0]+.08, 7.4, .85); wall_banner(mb, R, 4.0, F[2]+.2, 2.9); wall_lamp(mb, R, dx+1.3, 2.4)
             elif kind == 'd': balcony(mb, R, 4.0, F[1]+.08, 3.6); wall_lamp(mb, R, 1.95, 2.4); wall_lamp(mb, R, 6.05, 2.4); wall_banner(mb, R, .15, F[1]+.9); wall_banner(mb, R, 7.85, F[1]+.9)
+            elif kind == 'e': bay(mb, R, F, top, stone); wall_lamp(mb, R, 2.2, 2.4); wall_lamp(mb, R, 5.8, 2.4); wall_banner(mb, R, .15, F[1]+.6)
+            elif kind == 'f':
+                balcony(mb, R, 4.0, F[0]+.08, 7.2, .95); wall_banner(mb, R, 2.6, F[2]+.3, 3.2, .95); wall_banner(mb, R, 5.4, F[2]+.3, 3.2, .95); wall_lamp(mb, R, 2.4, 2.6); wall_lamp(mb, R, 5.6, 2.6)
+                with put(mb, 0, -.22, 0): balustrade(mb, R, .1, w-.1, top+.06)
             else: balcony(mb, R, 1.05, F[1]+.08); balcony(mb, R, 6.95, F[1]+.08); wall_lamp(mb, R, 2.2, 2.4); wall_lamp(mb, R, 5.8, 2.4); wall_banner(mb, R, 4.0, F[1]+1.5, 3.0, .95)
             with tint(mb, HS3): [cut_box(mb, q*(w-.44), q*(w-.44)+.44, -.17, 0, i*.5+.27, .47) for q in (0, 1) for i in range(-1, 7)]
         with put(mb, X, Y, 0, 180):
@@ -127,9 +144,9 @@ def palazzo(kind):
         for sg in (-1, 1):
             P_ = [(sg*X, -Y, -.3), (sg*X, Y, -.3), (sg*X, Y, top), (sg*X, Y-1.0, top+2.4), (sg*X, 0, top+3.3), (sg*X, -Y+1.0, top+2.4), (sg*X, -Y, top)]
             with tint(mb, HPL): mb.add(P_, [tuple(range(7)) if sg > 0 else tuple(range(7))[::-1]], [uv(PLASTER, .5+p[1]/8, tri_wave(p[2]/9)) for p in P_], [.8]*7, smooth=False)
-        mansard(mb, R, -X, X, Y+.34, top+.05, dorm=(-2., 2.) if kind != 'b' else (-2.6, 0, 2.6)); stack(mb, R, {'a': -3.2, 'b': 1.4, 'c': 3.1, 'd': -1.2}[kind], .5, top+2.5, top+4.4, .36, 3)
+        mansard(mb, R, -X, X, Y+.34, top+.05, dorm=(-2.6, 0, 2.6) if kind in 'bf' else (-2.75, 2.75) if kind == 'e' else (-2., 2.)); stack(mb, R, {'a': -3.2, 'b': 1.4, 'c': 3.1, 'd': -1.2, 'e': 3.0, 'f': -3.1}[kind], .5, top+2.5, top+4.4, .36, 3)
         goods(mb, R, 0, (('barrel', -3.5, -Y-.5), ('crate', 3.4, -Y-.5)) if kind not in 'bd' else (('crate', 3.5, -Y-.5),)); tufts_at(mb, R, -X, X, -Y-.35, -Y-.18, 0, L3(16, 7, 2))
-        return mb, ([((-X, -Y, -.3), (-r, Y, 3.5)), ((r, -Y, -.3), (X, Y, 3.5)), ((-X, -Y, 3.3), (X, Y, top+1.5))] if kind == 'd' else [((-X, -Y, -.3), (X, Y, top+1.5))])+([((-3.7, -Y-.85, F[0]-.1), (3.7, -Y, F[0]+1.0))] if kind == 'b' else [])
+        return mb, ([((-X, -Y, -.3), (-r, Y, 3.5)), ((r, -Y, -.3), (X, Y, 3.5)), ((-X, -Y, 3.3), (X, Y, top+1.5))] if kind == 'd' else [((-X, -Y, -.3), (X, Y, top+1.5))])+([((-3.7, -Y-.85, F[0]-.1), (3.7, -Y, F[0]+1.0))] if kind in 'bf' else [((-1.35, -Y-.9, F[0]-.1), (1.35, -Y, top+.4))] if kind == 'e' else [])
     return go
 def sky_gallery(R):
     """Galleria sospesa: mezzo arco di conci che esce dal muro verso -Y per 8,6 m, corridoio illuminato e loggia aperta in punta. Origine a terra sulla linea del muro; piano a 6,9 m, sotto si passa."""

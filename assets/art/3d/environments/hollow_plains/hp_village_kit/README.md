@@ -592,6 +592,8 @@ In `../../scrivenhold/`, script `city.py` (e `avenue.py` per il palazzo con andr
 | `hold_cobbles_400` | cubetti del viale, si affianca senza giunti; `_b` seconda versione. Senza collisione | 4,0 x 4,1 x 0,5 | 3.049 / 336 / 63 |
 | `hold_kerb_400` | cordolo fra carreggiata e marciapiede, senza collisione | 1,0 x 4,0 x 0,5 | 197 / 112 / 45 |
 | `hold_palazzo_800_arch` | palazzo con androne passante largo 3 m | 8,9 x 6,7 x 17,9 | 60.785 / 13.978 / 6.892 |
+| `hold_palazzo_800_bay` | palazzo con bovindo e timpano, pietra calda, imposte rosso cera, gronda a 11,8 m | 9,0 x 7,0 x 16,7 | 66.800 / 15.300 / 7.800 |
+| `hold_palazzo_800_tall` | palazzo alto in pietra grigio azzurra, balcone lungo, balaustra sul tetto, due stendardi, gronda a 14,9 m | 9,1 x 6,7 x 19,8 | 73.300 / 17.100 / 8.100 |
 | `hold_palazzo_end` | testata di pietra di una fila di palazzi, origine sul giunto | 1,6 x 5,6 x 18,2 | 22.726 / 6.859 / 4.148 |
 | `hold_rampart_160` | muro di terrazza con balaustra, dislivello 1,6 m | 4,0 x 1,6 x 2,7 | 2.269 / 994 / 368 |
 | `hold_rampart_300` | come sopra, 3 m; `_b` seconda versione | 3,8 x 1,6 x 4,3 | 2.773 / 1.238 / 519 |

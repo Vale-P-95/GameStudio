@@ -218,7 +218,7 @@ def cobbles(seed):
                 with tint(mb, V.choice(('#8E8F96', '#7F828C', '#9C9A98', '#747985'))):
                     if C.lod == 0: vs = [(*P, .0) for P in O]+[(*P, z-.022) for P in O]+[(P[0], P[1], z+tx*k+ty*q) for P, k, q in zip(I, (-1, 1, 1, -1), (-1, -1, 1, 1))]; mb.add(vs, [(q_*4+i, q_*4+(i+1) % 4, q_*4+4+(i+1) % 4, q_*4+4+i) for q_ in (0, 1) for i in range(4)]+[(8, 9, 10, 11)], [um(P) for P in O+O+I], [.35*e]*4+[.78*e]*4+[1.02*e]*4, smooth=True)
                     else: mb.add([(*P, z) for P in O], [(0, 1, 2, 3)], [um(P) for P in O], [.92*e]*4, smooth=False)
-        tufts_at(mb, R, -1.9, 1.9, -1.9, 1.9, .02, L3(9, 3, 1)); return mb, []
+        return mb, []
     return go
 def kerb(R):
     """Cordolo tra il viale e il marciapiede, 4 m lungo Y: conci di pietra chiara consunti e canaletta scura."""
@@ -247,7 +247,7 @@ def palazzo_end(R):
                     with put(mb, a.x, 0, a.z, 0, 0, -an): cut_box(mb, 0, L, -.20, .30, .10 if sg < 0 else .16, .22, 1., .03)
     for y in (-1.0, 1.0): stack(mb, R, -.45, y, top+2.2, top+4.7, .34, 3)
     tufts_at(mb, R, .1, .4, -Y, Y, 0, L3(12, 5, 2)); return mb, [((0, -Y, -.6), (.12, Y, top+1))]
-CITY = {"hold_palazzo_800_arch": palazzo('d'), "hold_rampart_300": rampart(3.2), "hold_rampart_300_b": rampart(3.2, 'b'), "hold_rampart_480": rampart(4.8), "hold_rampart_480_b": rampart(4.8, 'b'), "hold_rampart_pier": ramp_pier(3.2), "hold_rampart_pier_480": ramp_pier(4.8),
+CITY = {"hold_palazzo_800_arch": palazzo('d'), "hold_palazzo_800_bay": palazzo('e'), "hold_palazzo_800_tall": palazzo('f'), "hold_rampart_300": rampart(3.2), "hold_rampart_300_b": rampart(3.2, 'b'), "hold_rampart_480": rampart(4.8), "hold_rampart_480_b": rampart(4.8, 'b'), "hold_rampart_pier": ramp_pier(3.2), "hold_rampart_pier_480": ramp_pier(4.8),
         "hold_lock_160": lock(1.6), "hold_lock_320": lock(3.2), "hold_canal_mouth": canal_mouth(4.8), "hold_city_wall_800": city_wall, "hold_wall_tower": wall_tower, "hold_city_gate": city_gate, "hold_guardian_plinth": guardian_plinth,
         "hold_rampart_160": low_wall, "hold_rampart_pier_160": ramp_pier(1.6), "hold_stair_block_160": stair_block(1.6), "hold_stair_block_320": stair_block(3.2)}
 CITY = {n_: grey(weathered(f_, .4, .7)) for n_, f_ in CITY.items()}; CITY.update(hold_cobbles_400=cobbles(61), hold_cobbles_400_b=cobbles(67), hold_kerb_400=grey(kerb), hold_palazzo_end=grey(weathered(palazzo_end, .35, .7))); CITY["hold_terrace_400_stair"] = weathered(terrace_stair, .55, .8)
