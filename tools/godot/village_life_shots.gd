@@ -3,7 +3,7 @@
 ##
 ## Usage: godot --path . --rendering-driver opengl3 \
 ##   res://tools/godot/village_life_shots.tscn -- <land> <out_dir> [mode] [ids]
-## <land> is hollow_plains or cedar_deep. Modes:
+## <land> is hollow_plains, cedar_deep or eight_vales. Modes:
 ##   "check" (default) four minutes pass, then they go home from each step: what a person
 ##   bumps into, feet off the floor, steps they never get home from ("lost");
 ##   "people" each person at each step of their day;
@@ -11,7 +11,11 @@
 ##   "views" the squares; "night" the same views while the people go home.
 extends Node
 
-const PRESETS := {"hollow_plains": "plains_morning", "cedar_deep": "cedar_noon"}
+const PRESETS := {
+	"hollow_plains": "plains_morning",
+	"cedar_deep": "cedar_noon",
+	"eight_vales": "vale_morning",
+}
 ## Eye and target of the wide views: x, metres over the ground, z.
 const VIEWS := {
 	"hollow_plains":
@@ -26,9 +30,17 @@ const VIEWS := {
 		[Vector3(-22.6, 1.7, 415.4), Vector3(-17.2, 0.7, 411.6)],
 		[Vector3(-34.2, 1.6, 405.6), Vector3(-37.0, 0.7, 402.4)],
 	],
+	"eight_vales":
+	[
+		[Vector3(-11.6, 1.7, 53.5), Vector3(-18.0, 0.6, 46.6)],
+		[Vector3(-12.4, 1.7, 69.0), Vector3(-20.0, 0.8, 58.0)],
+		[Vector3(-22.6, 1.7, 180.0), Vector3(-29.0, 0.8, 198.0)],
+	],
 }
 ## Where to look at a person from: angles from their face (rad).
 const SIDES: Array[float] = [0.9, -0.9, 1.4, -1.4, 0.4, -0.4]
+## Terrain3DCollision.FULL_GAME.
+const COLLISION_FULL_GAME := 3
 const STEP := 0.1
 const WATCHED := 240.0
 ## Longest walk to the door (s).
@@ -55,6 +67,8 @@ func _ready() -> void:
 	_world = load("res://src/levels/%s/%s_world.tscn" % [land, land]).instantiate()
 	_world.with_player = false
 	add_child(_world)
+	# The floor of the whole land, not only around the camera: feet are checked everywhere.
+	_world.terrain.collision_mode = COLLISION_FULL_GAME
 	await _frames(3)
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()

@@ -73,6 +73,14 @@ func test_nobody_stops_on_a_path_or_where_one_rests() -> void:
 					assert_float(away).override_failure_message(who).is_greater(reach)
 
 
+func test_feet_follow_a_slope_without_steps() -> void:
+	# Like the terrain: one height for each whole metre, along x and z.
+	var steps := func(x: float, z: float) -> float: return floorf(x) * 0.5 + floorf(z) * 0.2
+	for at: Vector2 in [Vector2(3.25, 1.75), Vector2(3.75, 1.25), Vector2(-2.5, -0.1)]:
+		var height := VillagerRoutine.ground_height(steps, at)
+		assert_float(height).is_equal_approx(at.x * 0.5 + at.y * 0.2, 0.0001)
+
+
 func _distance_to_paths(at: Vector2, paths: Dictionary) -> float:
 	var nearest := INF
 	for key: String in paths:
