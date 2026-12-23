@@ -93,9 +93,15 @@ func _ready() -> void:
 	process_physics_priority = -100
 	var names: Array = MOVES.keys() + ["poses"]
 	var outfit := "default"
+	var candidates := PackedStringArray()
+	var swaps := PackedStringArray()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--moves="):
 			names = Array(arg.trim_prefix("--moves=").split(","))
+		elif arg.begins_with("--clips="):
+			candidates = arg.trim_prefix("--clips=").split(",")
+		elif arg.begins_with("--map="):
+			swaps = arg.trim_prefix("--map=").split(",")
 		elif arg.begins_with("--outfit="):
 			outfit = arg.trim_prefix("--outfit=")
 	# The warm-up compiles every effect of the game: minutes on a software renderer.
@@ -109,6 +115,8 @@ func _ready() -> void:
 	var equipment := _player.get_node("EquipmentRig") as EquipmentRig
 	await get_tree().physics_frame
 	equipment.apply_outfit(load(OUTFIT_PATH % outfit))
+	if not swaps.is_empty():
+		_swap_clips(candidates, swaps)
 	await _hold({}, SETTLE)
 	_first = Engine.get_process_frames()
 	for move_name: String in names:
@@ -187,6 +195,86 @@ func _process(_delta: float) -> void:
 	var facing := _player.facing()
 	var side := facing.cross(Vector3.UP).normalized()
 	_close.look_at_from_position(middle + side * 1.5 + facing * 0.6, middle)
+
+
+## Puts clips of other .glb files in the place of the game's, without importing
+## them. Each swap is "GameClip:NewClip[:stretch[:from:to]]": stretch is the
+## natural speed of the new gait over the old one, from and to cut the clip.
+func _swap_clips(paths: PackedStringArray, swaps: PackedStringArray) -> void:
+	var animator := _player.get_node("PlayerAnimator")
+	var target := animator.get("animation_player") as AnimationPlayer
+	var bones := target.get_node(target.root_node).get_path_to(_skeleton)
+	var sources: Array[AnimationPlayer] = []
+	var scenes: Array[Node] = []
+	for path in paths:
+		var document := GLTFDocument.new()
+		var state := GLTFState.new()
+		var error := document.append_from_file(path, state)
+		assert(error == OK, "cannot read " + path)
+		var scene := document.generate_scene(state)
+		scenes.append(scene)
+		sources.append(scene.find_children("*", "AnimationPlayer", true, false)[0])
+	for swap in swaps:
+		var part := swap.split(":")
+		var old := _find_clip(target, part[0])
+		var clip: Animation = null
+		for source in sources:
+			var name_there := _find_clip(source, part[1])
+			if name_there != &"":
+				clip = source.get_animation(name_there)
+				break
+		if old == &"" or clip == null:
+			push_error("BENCH no clip for swap " + swap)
+			continue
+		var stretch := float(part[2]) if part.size() > 2 else 1.0
+		var from := float(part[3]) if part.size() > 4 else 0.0
+		var to := float(part[4]) if part.size() > 4 else clip.length
+		var into := target.get_animation(old)
+		var loop := into.loop_mode
+		into.clear()
+		into.length = (to - from) * stretch
+		into.loop_mode = loop
+		_copy_tracks(clip, into, bones, Vector3(from, to, stretch))
+		print("BENCH swap %s <- %s" % [old, part[1]])
+	for scene in scenes:
+		scene.free()
+
+
+## `cut` is (from, to, stretch).
+func _copy_tracks(clip: Animation, into: Animation, bones: NodePath, cut: Vector3) -> void:
+	for track in clip.get_track_count():
+		var bone := clip.track_get_path(track).get_concatenated_subnames()
+		if _skeleton.find_bone(bone) < 0:
+			continue
+		var type := clip.track_get_type(track)
+		var index := into.add_track(type)
+		into.track_set_path(index, NodePath("%s:%s" % [bones, bone]))
+		var steps := int(ceil((cut.y - cut.x) * 30.0))
+		for i in steps + 1:
+			var at := minf(cut.x + i / 30.0, cut.y)
+			var time := (at - cut.x) * cut.z
+			match type:
+				Animation.TYPE_POSITION_3D:
+					into.position_track_insert_key(
+						index, time, clip.position_track_interpolate(track, at)
+					)
+				Animation.TYPE_ROTATION_3D:
+					into.rotation_track_insert_key(
+						index, time, clip.rotation_track_interpolate(track, at)
+					)
+				Animation.TYPE_SCALE_3D:
+					into.scale_track_insert_key(
+						index, time, clip.scale_track_interpolate(track, at)
+					)
+
+
+## A clip by name in any library; the importer drops the _Loop suffix, a raw .glb keeps it.
+func _find_clip(player: AnimationPlayer, wanted: String) -> StringName:
+	for clip: String in player.get_animation_list():
+		var short := clip.get_slice("/", clip.get_slice_count("/") - 1)
+		if clip == wanted or short == wanted or short == wanted + "_Loop":
+			return StringName(clip)
+	return &""
 
 
 func _build_screen() -> void:

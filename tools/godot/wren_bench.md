@@ -27,6 +27,11 @@ Mosse: `idle walk run sprint brake turn_back jump_still jump_run roll poses`.
 `poses` ferma le clip e mette le articolazioni al limite (braccia alte, gomiti, polsi, anca, ginocchia, busto):
 serve a giudicare modello e pesi senza dipendere dalle animazioni.
 
+Per provare clip candidate senza importarle né toccare l'animator:
+`--clips=/percorso/a.glb[,b.glb] --map=GameClip:NuovaClip[:allunga[:da:a]],...`
+`allunga` è la velocità naturale della nuova andatura divisa per quella che l'animator si aspetta
+(camminata 1,6, corsa 3,0, scatto 3,9 m/s); `da:a` taglia la clip in secondi.
+
 ## Controllo delle clip, articolazione per articolazione
 
 ```sh
