@@ -1,10 +1,14 @@
+import bmesh
+from mathutils.bvhtree import BVHTree
 # ---------- Cedar Deep: rocce, rovine e sentieri (tavole concept 100, 104 e 105 del cedar del 23/12).
 # Roccia = poliedri convessi tagliati a piani (facce vive, spigoli smussati e schiariti, texture di pietra per faccia),
 # muschio = calotte irregolari sulle facce che guardano in su, radici e legno di cedro rosso. Fronte -Y, origine a terra.
 # Ogni elemento prende un seme proprio da R: i tre LOD hanno la stessa sagoma.
-ST_ROCK = ('#4A5668', '#556274', '#414C60', '#5A6670', '#49526A')
-ST_SHADE, ST_WOOD, ST_RED, ST_DARK, ST_PALE = '#3C3858', '#8A4A30', '#A4532F', '#5C3828', '#D89A5E'
-ST_MOSS = ('#2F3F1C', '#566B24', '#93A03A'); ST_LICHEN = ('#8C9C84', '#B7C4A4', '#D6DDBA')
+ST_ROCK = ('#414D62', '#4B586C', '#394357', '#4E5A66', '#434A63')
+ST_SHADE, ST_WOOD, ST_RED, ST_DARK, ST_PALE = '#3C3858', '#8A4A30', '#733522', '#5C3828', '#D89A5E'
+ST_MOSS = ('#253B15', '#4A661A', '#93982C'); ST_LICHEN = ('#8C9C84', '#B7C4A4', '#D6DDBA')
+ST_EDGE = ('#98A2B2', '#B0AC9C', '#7F8AA2')
+ST_CFG = {'crag': False, 'dens': 10., 'hi': True}                                                  # scelti da st_piece per ogni elemento
 def st_sub(R): return random.Random(R.randrange(1 << 30))
 def st_clip(faces, n, d):
     """Taglia un poliedro convesso (lista di poligoni) col piano n.p <= d e richiude il buco."""
@@ -61,40 +65,155 @@ def st_face(mb, R, pts, n, col, tile, scale=1.7, rough=0., shade=1.):
         k = shade*(1+.20*n3((p.x*1.3, p.y*1.3, p.z*1.3), 1.))
         cs.append(tuple(min(1, q*k) for q in base))
     o = getattr(mb, 't', None); mb.t = None; mb.add(V, F, U, cs, smooth=False); mb.t = o
-def st_solid(mb, R, faces, bev=.05, tone=None, moss=0., lichen=0., rough=.07, base_dark=True, hang=.5):
-    """Disegna il poliedro: facce rientrate di bev, spigoli smussati chiari, muschio e licheni sulle facce in su."""
-    tone = tone or R.choice(ST_ROCK); tile = S_PAINT[R.randrange(len(S_PAINT))]
-    M3 = mb.M.to_3x3(); tops = []
-    pts = [p for f in faces for p in f]; z0, z1 = min(p.z for p in pts), max(p.z for p in pts)
-    def col_of(n):
-        w = (M3 @ n).normalized().z
-        return (ST_SHADE if w < -.15 else tone), (.62 if w < -.15 else .86+.34*max(0, w)+.10*R.uniform(-1, 1))
-    b = bev if C.lod == 0 else 0
-    ins = []
+def st_faces_bm(faces):
+    bm = bmesh.new(); I = {}
     for f in faces:
-        c = sum(f, Vector())/len(f); ins.append([p+(c-p)*min(.3, b/max(1e-4, (c-p).length)) for p in f])
-    for f, g in zip(faces, ins):
-        n = st_nrm(f); col, sh = col_of(n)
-        st_face(mb, R, g, n, col, tile, rough=rough, shade=sh)
-        if (M3 @ n).normalized().z > .55: tops.append((f, n))
-    if b:
-        E = {}; W = {}; key = lambda p: (round(p.x, 3), round(p.y, 3), round(p.z, 3))
-        for fi, f in enumerate(faces):
+        g = []
+        for p in f:
+            k = (round(p.x, 3), round(p.y, 3), round(p.z, 3))
+            if k not in I: I[k] = bm.verts.new(p)
+            if I[k] not in g: g.append(I[k])
+        if len(g) > 2:
+            try: bm.faces.new(g)
+            except ValueError: pass
+    return bm
+def st_bvh(mb, faces):
+    """Albero di ricerca (coordinate del mondo) sulla roccia gia' disegnata: muschio e radici ci si appoggiano."""
+    if not hasattr(mb, 'rk'): mb.rk = ([], [])
+    V, F = mb.rk
+    for f in faces:
+        k = len(V); V.extend(mb.M @ p for p in f); F.extend((k, k+i, k+i+1) for i in range(1, len(f)-1))
+    mb.rk_tree = None
+def st_tree(mb):
+    if not getattr(mb, 'rk', None) or not mb.rk[0]: return None
+    if mb.rk_tree is None: mb.rk_tree = BVHTree.FromPolygons(mb.rk[0], mb.rk[1])
+    return mb.rk_tree
+def st_crag_faces(R, faces, amp):
+    """Scolpisce il poliedro: lastre a piani spezzati (celle allungate in verticale), mensole orizzontali e fessure; poi fonde le facce complanari."""
+    bm = st_faces_bm(faces); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    pts = [v.co for v in bm.verts]; lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)]); d = hi-lo
+    big = max(d); e = min(.55, max(.15, big/ST_CFG.get('grid', 7.5)))
+    for _ in range(6):
+        long = [ed for ed in bm.edges if ed.calc_length() > e]
+        if not long: break
+        bmesh.ops.subdivide_edges(bm, edges=long, cuts=1, use_grid_fill=False); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.normal_update()
+    cell = min(1.35, max(.45, big*.36)); met = lambda v: Vector((v.x, v.y, v.z*.55))
+    order = list(bm.verts); R.shuffle(order); seeds = []
+    for v in order:
+        if all((met(v.co)-s_).length > cell*.8 for s_, *_ in seeds):
+            seeds.append((met(v.co), R.uniform(-1.15, .85)*amp, Vector((R.uniform(-1, 1), R.uniform(-1, 1), R.uniform(-.3, .8)))*(amp*.75/cell), (v.normal+Vector((R.uniform(-.2, .2), R.uniform(-.2, .2), R.uniform(-.1, .2)))).normalized()))
+    ledges = [(lo.z+d.z*R.uniform(.18, .85), R.choice((-1, 1))*R.uniform(.35, .8)*amp) for _ in range(2 if d.z > 1. else 1)]
+    move = []
+    for v in bm.verts:
+        q = met(v.co); near = sorted(seeds, key=lambda s_: (q-s_[0]).length_squared*(1.6-.6*max(0., v.normal.dot(s_[3]))))[:2]; s0 = near[0]
+        off = s0[1]+s0[2].dot(q-s0[0])
+        for z, st in ledges:
+            if v.co.z > z+.12*n3((v.co.x*1.7, v.co.y*1.7, z), 1.): off += st*.6
+        if len(near) > 1 and (q-near[1][0]).length-(q-s0[0]).length < e*.6: off -= amp*.6
+        k = 1.
+        if v.normal.z > .7: k = .25                                                                # i piani calpestabili restano piani
+        foot = min(1., max(0., (v.co.z-lo.z)/.2))
+        move.append(v.normal.lerp(s0[3], .75)*max(-amp*1.6, min(amp*1.25, off))*k*(.35+.65*foot))
+    for v, m in zip(bm.verts, move): v.co += m
+    bm.normal_update()
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(ST_CFG.get('angle', 17.)), verts=bm.verts[:], edges=bm.edges[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:]); bm.normal_update()
+    out = [[v.co.copy() for v in f.verts] for f in bm.faces if f.calc_area() > 1e-6]
+    sharp = []
+    for ed in bm.edges:
+        if len(ed.link_faces) != 2: continue
+        a, b = ed.link_faces
+        if a.normal.angle(b.normal, 0) > math.radians(34) and ed.is_convex: sharp.append((ed.verts[0].co.copy(), ed.verts[1].co.copy(), a.normal.copy(), b.normal.copy(), a.calc_center_median(), b.calc_center_median()))
+    bm.free(); return out, sharp
+def st_strip(mb, a, b, c, col, tile, n):
+    """Pennellata: triangolo sottile appoggiato alla roccia (spigolo in luce o crepa)."""
+    if (b-a).cross(c-a).dot(n) < 0: b, c = c, b
+    o = getattr(mb, 't', None); mb.t = None; mb.add([a, b, c], [(0, 1, 2)], [uv(tile, .4, .4), uv(tile, .5, .5), uv(tile, .45, .6)], [col]*3, smooth=False); mb.t = o
+def st_cracks(mb, R, faces, tile, k):
+    """Crepe disegnate sulle facce ripide: spezzata scura che scende, con un filo chiaro accanto."""
+    V, F = [], []
+    for f in faces:
+        i = len(V); V.extend(f); F.extend((i, i+j, i+j+1) for j in range(1, len(f)-1))
+    tree = BVHTree.FromPolygons(V, F); M3 = mb.M.to_3x3()
+    side = [(f, st_nrm(f), st_nrm_area(f)) for f in faces]; side = [q for q in side if abs((M3 @ q[1]).z) < .75 and q[2] > .03]
+    if not side: return
+    w_ = [q[2] for q in side]; up = M3.inverted() @ Vector((0, 0, 1))
+    dark = hx('#171B2A'); lit = hx('#8E96A8')
+    for _ in range(k):
+        f, n, _a = R.choices(side, weights=w_)[0]; a_, b_ = R.random(), R.random(); p = sum(f, Vector())/len(f); p = p.lerp(f[R.randrange(len(f))], R.random()*.8)
+        d = -up+Vector((R.uniform(-.8, .8), R.uniform(-.8, .8), R.uniform(-.3, .3))); wid = R.uniform(.02, .042); seg = R.randint(3, 5)
+        for i in range(seg):
+            d2 = (d+Vector((R.uniform(-.9, .9), R.uniform(-.9, .9), R.uniform(-.6, .4)))*.6); d2 -= n*d2.dot(n)
+            if d2.length < .1: break
+            q = p+d2.normalized()*R.uniform(.09, .2); hit = tree.find_nearest(q)
+            if hit[0] is None: break
+            q, n2 = hit[0], hit[1]
+            if (q-p).length < .03: break
+            sx = n.cross(q-p).normalized(); w0 = wid*(1-i/seg); o0, o1 = p+n*.008, q+n2*.008
+            st_strip(mb, o0-sx*w0, o0+sx*w0, o1, dark, tile, n)
+            st_strip(mb, o0+sx*w0, o0+sx*w0*2.1, o1, lit, tile, n)
+            p, n = q, n2
+def st_solid(mb, R, faces, bev=.05, tone=None, moss=0., lichen=0., rough=.07, base_dark=True, hang=.5):
+    """Disegna la roccia: facce piane scolpite, spigoli in luce, crepe, muschio e licheni sulle facce in su."""
+    tone = tone or R.choice(ST_ROCK); tile = S_PAINT[R.randrange(len(S_PAINT))]
+    M3 = mb.M.to_3x3(); W3 = M3.inverted()
+    pts = [p for f in faces for p in f]; lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)]); d = hi-lo; z0 = lo.z
+    crag = C.lod == 0 and ST_CFG['crag'] and max(d) > .5
+    shown, sharp = faces, []
+    if crag:
+        amp = min(.15, max(.025, min(d)*.14), max(.03, max(d)*.06)); shown, sharp = st_crag_faces(R, faces, amp)
+    elif C.lod == 0 and ST_CFG['hi']:
+        E = {}
+        for f in faces:
+            n = st_nrm(f)
             for i, a in enumerate(f):
-                c_ = f[(i+1) % len(f)]; ka, kb = key(a), key(c_); E.setdefault(frozenset((ka, kb)), []).append((fi, i, (i+1) % len(f), ka)); W.setdefault(ka, []).append(ins[fi][i])
-        lit = hx('#8A93A0'); dk = hx(tone); o = getattr(mb, 't', None); mb.t = None; uu = lambda k_: [uv(tile, .2+.05*i, .3+.04*i) for i in range(k_)]
-        for l in E.values():
-            if len(l) != 2: continue
-            (f1, a1, b1, k1), (f2, a2, b2, k2) = l; p, q = ins[f1][a1], ins[f1][b1]; r, s_ = ins[f2][a2], ins[f2][b2]
-            if k1 != k2: r, s_ = s_, r
-            V = [q, p, r, s_]; n = st_nrm(faces[f1])+st_nrm(faces[f2]); up = (M3 @ n).normalized().z
-            if st_nrm(V).dot(n) < 0: V = V[::-1]
-            col = tuple((x*.45+y*.55) if up > .1 else y*.8 for x, y in zip(lit, dk)); mb.add(V, [(0, 1, 2, 3)], uu(4), [tuple(min(1, z*(1.+.2*R.uniform(-1, 1))) for z in col)]*4, smooth=False)
-        for k_, l in W.items():
-            if len(l) < 3: continue
-            c = sum(l, Vector())/len(l); n = (Vector(k_)-c).normalized(); x = (l[0]-c).normalized(); y = n.cross(x); l = sorted(l, key=lambda p: math.atan2((p-c).dot(y), (p-c).dot(x)))
-            mb.add(l, [tuple(range(len(l)))], uu(len(l)), [tuple(z*.95 for z in dk)]*len(l), smooth=False)
-        mb.t = o
+                b = f[(i+1) % len(f)]; k = frozenset(((round(a.x, 3), round(a.y, 3), round(a.z, 3)), (round(b.x, 3), round(b.y, 3), round(b.z, 3)))); E.setdefault(k, []).append((a, b, n, sum(f, Vector())/len(f)))
+        sharp = [(l[0][0], l[0][1], l[0][2], l[1][2], l[0][3], l[1][3]) for l in E.values() if len(l) == 2]
+    st_bvh(mb, shown)
+    if C.lod == 0 and max(d) > .5:                                                                # per togliere dopo le facce sepolte
+        cc = sum(pts, Vector())/len(pts); pl = []
+        for f in faces:
+            n = (M3 @ st_nrm(f)).normalized(); q = mb.M @ f[0]
+            if n.dot(q-mb.M @ cc) < 0: n = -n
+            pl.append((n, n.dot(q)))
+        mb.solids = getattr(mb, 'solids', [])+[pl]
+    base = {}
+    for f in shown:
+        n = st_nrm(f); wn = (M3 @ n).normalized(); w = wn.z; c = sum(f, Vector())/len(f)
+        if w < -.15: col, sh = ST_SHADE, .66
+        else:
+            col = tone; sh = .84+.36*max(0, w)+.15*n3((c.x*2.3, c.y*2.3, c.z*2.3), 1.)+.07*R.uniform(-1, 1)
+        x = (W3 @ Vector((0, 0, 1))).cross(n)
+        x = x.normalized() if x.length > .05 else n.orthogonal().normalized(); y = n.cross(x)
+        s_ = 1.9; u0 = (c.x*.31+c.y*.17) % .35; v0 = (c.z*.29+c.y*.13) % .35
+        U = [uv(tile, u0+.3+(p-c).dot(x)/s_, v0+.3+(p-c).dot(y)/s_) for p in f]
+        b = hx(col, sat=.9); cs = []
+        for p in f:
+            k = sh*(.78+.22*min(1., max(0., (p.z-z0)/max(.3, d.z*.6))))*(1+.28*n3((p.x*1.6, p.y*1.6, p.z*1.6), 1.))
+            cs.append(tuple(min(1, q*k) for q in b))
+        o = getattr(mb, 't', None); mb.t = None; mb.add(f, [tuple(range(len(f)))], U, cs, smooth=False); mb.t = o
+    lit = [hx(q) for q in ST_EDGE]; sun = Vector((.45, -.6, .66)).normalized()
+    for a, b, n1, n2, c1, c2 in sharp:
+        L = (b-a).length
+        if L < .2: continue
+        w1, w2 = (M3 @ n1).normalized(), (M3 @ n2).normalized()
+        if max(w1.z, w2.z) < -.1: continue
+        n, c = (n1, c1) if w1.dot(sun) >= w2.dot(sun) else (n2, c2)
+        up = max(w1.z, w2.z)
+        if not crag and up < .3: continue
+        if crag and R.random() < (.55 if up < .3 else .25): continue
+        e = (b-a).normalized(); v = c-a; v -= e*v.dot(e)
+        if v.length < .02: continue
+        v.normalize(); wid = min(.052 if crag else .026, L*.13)*R.uniform(.6, 1.2)
+        col = lit[0 if up > .5 else 2]
+        if R.random() < .3: col = lit[1]
+        k = 1.0 if up > .5 else .72; col = tuple(min(1, q*k) for q in col)
+        o_ = n*.006
+        st_strip(mb, a+e*L*R.uniform(0, .12)+o_, b-e*L*R.uniform(0, .12)+o_, a.lerp(b, R.uniform(.3, .7))+v*wid+o_, col, tile, n)
+    if crag:
+        area = sum(st_nrm_area(f) for f in shown); st_cracks(mb, st_sub(R), shown, tile, min(18, int(area*ST_CFG.get('cracks', .35))+1))
+    tops = [(f, st_nrm(f)) for f in faces if (M3 @ st_nrm(f)).normalized().z > .55]
     for f, n in tops:
         area = st_nrm_area(f)
         if moss and R.random() < moss and area > .03: st_moss(mb, st_sub(R), f, n, hang=hang)
@@ -129,41 +248,111 @@ def st_lod(k):
     o = C; C = LodCfg(max(k, o.lod))
     try: yield
     finally: C = o
+def st_clump(mb, R, p, n, r, col, h=.8):
+    """Zolla di muschio: cupola bitorzoluta di 15 triangoli, chiara in cima e scura al bordo."""
+    x = n.orthogonal().normalized(); y = n.cross(x); k = 5 if r > .095 and not ST_CFG.get('lean') else 4; a0 = R.uniform(0, 6.3); b = hx(col); H = r*h*R.uniform(.85, 1.4)
+    V = [p+n*H+x*R.uniform(-.2, .2)*r+y*R.uniform(-.2, .2)*r]; cs = [tuple(min(1, q*1.14) for q in b)]
+    for t, z, sh in ((.7, .66, .92), (1.08, -.12, .5)):
+        for i in range(k):
+            a = a0+6.283*(i+.5*(t > .9))/k; q = r*t*R.uniform(.68, 1.35); V.append(p+(x*math.cos(a)+y*math.sin(a))*q+n*H*z*R.uniform(.75, 1.25)); cs.append(tuple(min(1, z_*sh*R.uniform(.8, 1.25)) for z_ in b))
+    F = [(0, 1+i, 1+(i+1) % k) for i in range(k)]+[(1+i, 1+k+i, 1+(i+1) % k) for i in range(k)]+[(1+(i+1) % k, 1+k+i, 1+k+(i+1) % k) for i in range(k)]
+    u0, v0 = R.uniform(.05, .8), R.uniform(.05, .6); uu = [uv(S_PAINT[4], u0+(v-p).dot(x)*.6+.08, v0+(v-p).dot(y)*.6+.15) for v in V]
+    o = getattr(mb, 't', None); mb.t = None; mb.add(V, F, uu, cs, smooth=True); mb.t = o
+def st_leaflet(mb, R, p, d, L, col, n):
+    """Ciuffo a punta (doppia faccia): da' al muschio l'orlo frastagliato."""
+    side = d.cross(n); side = side.normalized() if side.length > .02 else d.orthogonal().normalized(); w = L*R.uniform(.28, .45)
+    b = hx(col); o = getattr(mb, 't', None); mb.t = None; r = BLADES[R.choice((0, 2))]
+    mb.add([p-side*w, p+side*w, p+d*L], [(0, 1, 2)], [uv(r, .2, .3), uv(r, .8, .3), uv(r, .5, .7)], [tuple(min(1, q*.75) for q in b)]*2+[tuple(min(1, q*1.15) for q in b)], mat=1); mb.t = o
 def st_moss(mb, R, f, n, T=.07, cols=ST_MOSS, k=1.02, hang=.5, tuft=True, shift=None):
-    """Calotta di muschio a orlo frastagliato su un poligono piano; dove sporge ricade oltre il bordo."""
+    """Cuscino di muschio su un poligono piano: pelle di base, zolle a tre verdi, orlo frastagliato e ricadute oltre il ciglio."""
     c = sum(f, Vector())/len(f)
     if shift is not None: c = c+shift
     size = sum((p-c).length for p in f)/len(f)
     if size < .08: return
-    L = [(f[(i+1) % len(f)]-p).length for i, p in enumerate(f)]; P = sum(L); m = max(6, min(L3(22, 11, 6), round(P/L3(.16, .4, .9)))); B = []
+    lich = cols == ST_LICHEN
+    L = [(f[(i+1) % len(f)]-p).length for i, p in enumerate(f)]; P = sum(L); m = max(6, min(L3(20, 9, 6), round(P/L3(.2, .5, .9)))); B = []
     for j in range(m):
         s = P*j/m; i = 0
         while s > L[i]: s -= L[i]; i += 1
         B.append(f[i].lerp(f[(i+1) % len(f)], s/L[i]))
-    sd = R.uniform(0, 90); rings = L3((0, .58, 1.), (0, .65, 1.), (0, 1.)); T = min(T, size*.3); a, b_, d_ = (hx(q) for q in cols)
+    sd = R.uniform(0, 90); rings = L3((0, .55, 1.), (0, .65, 1.), (0, 1.)); a, b_, d_ = (hx(q) for q in cols)
+    tree = st_tree(mb) if C.lod == 0 else None; Mi = mb.M.inverted(); wn = (mb.M.to_3x3() @ n).normalized()
+    def snap(p):
+        """Appoggia il punto sulla roccia scolpita."""
+        if tree is None: return p
+        q = mb.M @ p; hit = tree.ray_cast(q+wn*.35, -wn, .7)
+        return Mi @ hit[0] if hit[0] is not None else p
+    Tm = min(T*L3(1.1, 1.1, 1.), size*.3)
     V, cs = [], []
-    reach = [k*(1+.45*n3((math.cos(6.283*j/m)*2.2, math.sin(6.283*j/m)*2.2, sd), 1.)+R.uniform(-.12, .1)) for j in range(m)]
+    reach = [k*(1+.42*n3((math.cos(6.283*j/m)*2.2, math.sin(6.283*j/m)*2.2, sd), 1.)+R.uniform(-.2, .12)) for j in range(m)]
     def col(p, t):
-        g = min(1, max(0, .55+.9*n3((p.x*2.3, p.y*2.3, p.z*2.3), 1., sd)+R.uniform(-.14, .2)-.25*t))
+        g = min(1, max(0, .5+1.1*n3((p.x*1.9, p.y*1.9, p.z*1.9), 1., sd)+R.uniform(-.14, .2)-.25*t))
         return mix3(a, b_, g*2) if g < .5 else mix3(b_, d_, g*2-1)
-    V.append(c+n*T*1.25); cs.append(col(V[0], 0))
+    V.append(snap(c)+n*Tm*1.1); cs.append(col(V[0], 0))
     for t in rings[1:]:
         for j in range(m):
-            r = t*reach[j]; p = c.lerp(B[j], r); h = T*(1-.75*t**3)*(1+1.0*n3((p.x*7, p.y*7, p.z*7), 1., sd))
-            p = p+n*(h if t < 1 else .012)
-            if r > 1.: p = p-n*0-Vector((0, 0, (r-1)*size*hang*1.6))+n*.02
+            r = t*reach[j]; p = c.lerp(B[j], r); h = Tm*(1-.75*t**3)*(1+.9*n3((p.x*6, p.y*6, p.z*6), 1., sd))
+            p = snap(p)+n*(h if t < 1 else .012)
+            if r > 1. and hang: p -= Vector((0, 0, (r-1)*size*hang*1.2))
             V.append(p); cs.append(col(p, t))
     F = [(0, 1+j, 1+(j+1) % m) for j in range(m)]
     for q in range(len(rings)-2): F += [(1+q*m+j, 1+(q+1)*m+j, 1+(q+1)*m+(j+1) % m, 1+q*m+(j+1) % m) for j in range(m)]
-    rs = S_PAINT[R.choice((0, 3, 4, 7))]; o = getattr(mb, 't', None); mb.t = None
+    if C.lod == 0 and not lich: cs = [tuple(z*.82 for z in q) for q in cs]
+    o = getattr(mb, 't', None); mb.t = None
     if st_nrm([V[0], V[1], V[2]]).dot(n) < 0: F = [g[::-1] for g in F]
-    mb.add(V, F, [uv(rs, tri_wave(p.x*.9+p.z*.3), tri_wave(p.y*.9+p.z*.4)) for p in V], cs); mb.t = o
-    if not tuft: return
+    mb.add(V, F, [uv(S_PAINT[0], tri_wave(p.x*.9+p.z*.4), tri_wave(p.y*.9+p.z*.6)) for p in V], cs); mb.t = o
     ar = st_nrm_area(f)
-    for _ in range(min(L3(36, 10, 2), max(2, round(ar*L3(17, 6, 1.5))))):
-        j = R.randrange(m); p = c.lerp(B[j], R.random()**.55*reach[j]*.95)+n*T*.75
-        if R.random() < .42: blade(mb, R, p, R.uniform(.05, .16), L3(.028, .06, .14), R.uniform(.3, 1.2), R.uniform(0, 6.28), R.choice((1, 1, 2)), R.uniform(.5, .75))
-        elif C.lod == 0: st_pad(mb, R, p-n*.025, R.uniform(.045, .10), R.choice(('#34491F', '#4E6424', '#697C2A', '#2A3D1B', '#7E8A34')))
+    if lich:
+        if C.lod == 0:
+            for _ in range(min(30, max(3, round(ar*30)))):
+                j = R.randrange(m); p = snap(c.lerp(B[j], R.random()**.35*reach[j]*1.12))
+                st_clump(mb, R, p-n*.002, n, R.uniform(.05, .11), R.choice(cols), h=.22)
+        return
+    if not tuft or C.lod == 2: return
+    pick = lambda p: cols[0] if (g := n3((p.x*2.1, p.y*2.1, p.z*2.1), 1., sd)+R.uniform(-.25, .25)) < -.18 else cols[2] if g > .22 else cols[1]
+    dens = ST_CFG['dens']*(1 if wn.z > .55 else .6)
+    N = min(L3(ST_CFG.get('cap', 70), 7, 0), max((2 if ST_CFG.get('lean') else 3) if ar > .08 else 1, round(ar*L3(dens, 2., 0))))
+    for i in range(N):
+        j = R.randrange(m); u = R.random()**.5 if i % 3 else R.uniform(.82, 1.0); p = snap(c.lerp(B[j], u*min(1.04, reach[j])))
+        r = R.uniform(.07, .15)*(1.2-.4*u)*min(1.25, .72+size*.45)*L3(1, 1.6, 2)
+        cl = pick(p); st_clump(mb, R, p+n*(Tm*(1.-.7*u*u)), n, r, cl, h=.62)
+        if C.lod == 0:
+            for _ in range(max(1, round((4 if u > .7 else 2)*ST_CFG.get('leaf', 1.)))):
+                a = R.uniform(0, 6.28); x = n.orthogonal().normalized(); dd = x*math.cos(a)+n.cross(x)*math.sin(a)
+                if u > .7: e = p-c; e -= n*e.dot(n); dd = (e.normalized()+dd*.6).normalized() if e.length > .05 else dd
+                st_leaflet(mb, R, p+dd*r*R.uniform(.35, .85)+n*(Tm*.6*(1-u*u)+r*.3), (dd+n*R.uniform(.1, 1.1)).normalized(), R.uniform(.05, .13), cols[2] if R.random() < .35 else cl, n)
+    if C.lod or not hang or wn.z < .55: return
+    if ar > .5 and R.random() < .3:
+        p = snap(c.lerp(B[R.randrange(m)], .6)); st_fern(mb, R, p+n*Tm*.5, n, R.uniform(.16, .28))
+    down = mb.M.to_3x3().inverted() @ Vector((0, 0, -1)); hn = min(L3(ST_CFG.get('drapes', 10), 0, 0), max(2, round(P*1.5*min(1., hang*1.7))))
+    for _ in range(hn):
+        j = R.randrange(m); e = B[j]-c; e -= n*e.dot(n)
+        if e.length < .05: continue
+        e.normalize(); p = c.lerp(B[j], min(1.06, reach[j]))+e*.02; r = R.uniform(.06, .11); drop = R.uniform(.14, .28+.55*hang)
+        prev = p; steps = max(2, round(drop/.085))
+        for q in range(steps):
+            t = (q+1)/steps; qp = p+down*drop*t+e*(.04*math.sin(t*3))+e.cross(down)*R.uniform(-.04, .04)
+            if tree is not None:
+                w = mb.M @ qp; hit = tree.find_nearest(w)
+                if hit[0] is None or (hit[0]-w).length > .28: break                              # oltre lo spigolo non c'e' piu' roccia
+                nn = Mi.to_3x3() @ hit[1]; qp = Mi @ hit[0]; qp += nn.normalized()*r*.04; fn = nn.normalized()
+            else: fn = e
+            cl = pick(qp); st_clump(mb, R, qp, fn, r*(1.15-.6*t), cl, h=.34)
+            st_leaflet(mb, R, qp+fn*r*.2, (down+e*R.uniform(-.2, .5)+e.cross(down)*R.uniform(-.7, .7)).normalized(), R.uniform(.08, .17), cl, fn)
+            st_leaflet(mb, R, qp+fn*r*.3, (down*.5+e.cross(down)*R.choice((-1, 1))+fn*.3).normalized(), R.uniform(.06, .12), cl, fn)
+            prev = qp
+def st_fern(mb, R, p, n, s):
+    """Felce piccola su una mensola: cinque fronde ad arco, seghettate."""
+    if C.lod: return
+    x = n.orthogonal().normalized(); y = n.cross(x); a0 = R.uniform(0, 6.3)
+    for i in range(6):
+        a = a0+6.283*i/6+R.uniform(-.3, .3); d = x*math.cos(a)+y*math.sin(a); w = n.cross(d); l = s*R.uniform(.8, 1.25)
+        P_ = [p+d*l*t+n*l*(1.25*t-1.1*t*t) for t in (0, .28, .52, .76, 1.)]; col = R.choice(('#4E6E24', '#6E8A2C', '#3A5620'))
+        o = getattr(mb, 't', None); mb.t = None; r = BLADES[0]
+        for j in range(4):
+            q = l*.2*(1-j*.2); e = P_[j].lerp(P_[j+1], .9)
+            for sg in (-1, 1): mb.add([P_[j], P_[j+1], e+w*sg*q-n*q*.3][::sg], [(0, 1, 2)], [uv(r, .3, .4), uv(r, .6, .6), uv(r, .5, .5)], [hx(col)]*3, mat=1)
+        mb.t = o
 def st_lip(mb, R, x0, x1, y, z, d, T=.06):
     """Orlo di muschio lungo il ciglio anteriore di un gradino, che ricade sull'alzata."""
     S = st_sub(R)
@@ -187,6 +376,15 @@ def st_rock(mb, R, pos, size, rz=0, tilt=(0, 0), cuts=8, depth=(.05, .24), col=N
         x, y, z = size; V = st_hex(x, y, z); j = st_sub(S); V = [p+Vector((j.uniform(-.09, .09)*x, j.uniform(-.09, .09)*y, j.uniform(-.06, .06)*z if i > 3 else 0)) for i, p in enumerate(V)]
         V[4:] = [Vector((p.x, p.y, V[4+i].z)) for i, p in enumerate(V[4:])]
         faces = st_poly(S, V, cuts, depth); st_solid(mb, S, faces, k.pop('bev', min(.07, min(size)*.07)), col, **k); return st_world(mb, faces)
+def st_gem(mb, R, c, r, rz=0, **k):
+    """Masso tondeggiante a grandi facce: icosaedro suddiviso e mosso, centro c, semiassi r."""
+    S = st_sub(R)
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.)
+    for v in bm.verts:
+        q = v.co.normalized(); w = S.uniform(.84, 1.12)
+        v.co = Vector((q.x*r[0]*w, q.y*r[1]*w, max(-r[2]*.96, min(r[2]*.96, q.z*r[2]*w*1.06))))
+    faces = [[v.co.copy() for v in f.verts] for f in bm.faces]; bm.free()
+    with put(mb, *c, rz): st_solid(mb, S, faces, **k); return st_world(mb, faces)
 def st_block(mb, R, pos, size, rz=0, moss=0., col=None, tilt=(0, 0), **k):
     """Concio squadrato e consumato (muri, gradini, cordoli)."""
     return st_rock(mb, R, pos, size, rz, tilt, cuts=2 if C.lod < 2 else 0, depth=(.03, .09), col=col, moss=moss, rough=k.pop('rough', .025), bev=k.pop('bev', .035), **k)
@@ -205,14 +403,66 @@ def st_leaves(mb, R, x0, x1, y0, y1, k, z=.012, cols=('#B4542A', '#C98A2E', '#8E
         x, y = S.uniform(x0, x1), S.uniform(y0, y1); zz = zf(x, y) if zf else z; a = S.uniform(0, 6.28); l = S.uniform(.05, .11)
         d = Vector((math.cos(a), math.sin(a), 0))*l; w = Vector((-d.y, d.x, 0))*.45; p = Vector((x, y, zz))
         with tint(mb, S.choice(cols)): mb.add([p-d, p-w, p+d+Vector((0, 0, S.uniform(0, .04))), p+w+Vector((0, 0, .02))], [(0, 1, 2, 3)], [uv(W_PAINT[0], .3, .5)]*4, [1.]*4, smooth=False)
-def st_root(mb, P_, r0, r1, col=ST_RED, w=.8):
-    """Radice di cedro: tubo storto con una o due venature parallele."""
-    S = random.Random(int(abs(P_[0][0]*977+P_[0][1]*131+P_[-1][2]*71+P_[-1][0]*53)*10)+5)
-    with st_lod(0 if r0 > .2 else 1): root(mb, S, P_, r0, r1, col, w)
-    if C.lod == 0 and r0 > .18:
-        with st_lod(1):
-            for s, cl in ((1, '#7C3A24'), (-1, '#B8653A')):
-                o = Vector((s*r0*.66, -r0*.5*s, r0*.4)); root(mb, S, [Vector(p)+o*(1-.6*i/(len(P_)-1)) for i, p in enumerate(P_)], r0*.34, r1*.4, cl, w*1.3)
+def st_path(P_, m):
+    out = []
+    for i in range(m+1):
+        t = i/m*(len(P_)-1); a = min(int(t), len(P_)-2); u = t-a; p0, p1, p2, p3 = P_[max(0, a-1)], P_[a], P_[a+1], P_[min(len(P_)-1, a+2)]
+        out.append(.5*((2*p1)+(p2-p0)*u+(2*p0-5*p1+4*p2-p3)*u*u+(3*p1-p0-3*p2+p3)*u**3))
+    return out
+def st_tube(mb, R, Q, r0, r1, col, n=10, knots=True):
+    """Radice: sezione a coste di corteccia che si attorcigliano, solchi scuri, dorsi chiari, punta sottile."""
+    m = len(Q)-1; prof = (1.17, .8, 1.06, .95, 1.19, .8, 1.01, .85, 1.11, .88)[:n] if n >= 8 else (1.1, .9)*4
+    prof = prof[:n]; c = hx(col); vs, cs, us = [], [], []; s_ = None; sd = R.uniform(0, 90); tw = R.uniform(-.28, .28)
+    o = getattr(mb, 't', None); mb.t = None; dist = 0.
+    for i, p in enumerate(Q):
+        d = (Q[min(i+1, m)]-Q[max(i-1, 0)]).normalized(); s_ = (s_-d*s_.dot(d)).normalized() if s_ else d.orthogonal().normalized(); t = d.cross(s_)
+        if i: dist += (p-Q[i-1]).length
+        rr = lerp(r0, r1, (i/m)**.75)*(1+(.36*n3((dist*2.4, sd, 1), 1.)+.22*max(0, 1-i/max(1, m*.16)) if knots else 0))
+        for k in range(n+1):
+            kk = k % n; a = 6.283*kk/n+dist*tw*2.6+.25*n3((dist*1.7, kk, sd), 1.); g = prof[kk]*(1+.14*n3((dist*4, kk*1.3, sd), 1.))
+            vs.append(p+(s_*math.cos(a)+t*math.sin(a))*rr*g)
+            sh = max(.22, .8+(g-1)*2.6+.14*n3((dist*6, kk*2.1, sd), 1.))
+            warm = 1.+max(0, g-1.05)*1.6
+            cs.append((min(1, c[0]*sh*warm), min(1, c[1]*sh*(1+max(0, g-1.05)*1.3)), min(1, c[2]*sh)))
+            us.append(uv(CLEAN, tri_wave(dist*.35), .08+.84*k/n))
+    F = [(i*(n+1)+k, i*(n+1)+k+1, (i+1)*(n+1)+k+1, (i+1)*(n+1)+k) for i in range(m) for k in range(n)]
+    vs += [Q[0], Q[-1]+(Q[-1]-Q[-2]).normalized()*r1*2]; us += [us[0]]*2; cs += [cs[0]]*2; e = m*(n+1)
+    mb.add(vs, F+[(k+1, k, len(vs)-2) for k in range(n)]+[(e+k, e+k+1, len(vs)-1) for k in range(n)], us, cs, smooth=False); mb.t = o
+def st_root(mb, P_, r0, r1, col=ST_RED, w=.8, hug=True, full=False):
+    """Radice di cedro nodosa che si stringe alla roccia, con le radichette laterali."""
+    R = random.Random(int(abs(P_[0][0]*977+P_[0][1]*131+P_[-1][2]*71+P_[-1][0]*53)*10)+5)
+    P_ = [Vector(p) for p in P_]; length = sum((b-a).length for a, b in zip(P_, P_[1:]))
+    m = max(len(P_)-1, min(L3(44, 12, 4), round(length/L3(ST_CFG.get('step', .22), .6, 1.6))))
+    Q = st_path(P_, m); wob = r0*w*.6
+    Q = [p+Vector([n3((i*.55, h*7, r0*31), 1.)*wob*(0 < i < m) for h in range(3)]) for i, p in enumerate(Q)]
+    tree = st_tree(mb) if hug else None; Mi = mb.M.inverted(); N = [None]*len(Q)
+    if tree is not None:
+        rad = [lerp(r0, r1, (i/m)**.75) for i in range(len(Q))]
+        def lay_():
+            for i, p in enumerate(Q):
+                q = mb.M @ p; hit = tree.find_nearest(q)
+                if hit[0] is None: continue
+                h, nn = hit[0], hit[1]; side = (q-h).dot(nn); gap = (q-h).length
+                if full and q.z > .35: Q[i] = Mi @ (h+((q-h).normalized() if side > 0 and gap > .01 else nn)*rad[i]*.7); continue
+                if side < 0 and gap < 1.2: Q[i] = Mi @ (h+nn*rad[i]*.85); N[i] = nn
+                elif side >= 0 and gap < max(.75, rad[i]*2.5): Q[i] = Mi @ (h+(q-h).normalized()*(rad[i]*.85+(gap-rad[i]*.85)*.2 if gap > rad[i]*.85 else rad[i]*.85)); N[i] = nn
+        lay_()
+        for k_ in range(6):
+            Q[1:-1] = [Q[i]*.5+(Q[i-1]+Q[i+1])*.25 for i in range(1, len(Q)-1)]
+            if k_ == 2: lay_()
+    st_tube(mb, R, Q, r0, r1, col, n=L3(ST_CFG.get('sides', 10) if r0 > .15 else 7, 5, 3))
+    if C.lod == 0 and r0 > .1:
+        for j in range(1 if r0 < .3 else 3):                                                      # radichette che si staccano e si aggrappano
+            i = R.randrange(max(1, m//5), max(2, m-1)); p = Q[i]; d = (Q[min(i+1, m)]-Q[i-1]).normalized(); side = d.orthogonal().normalized()
+            side = Matrix.Rotation(R.uniform(0, 6.28), 3, d) @ side
+            rr = lerp(r0, r1, (i/m)**.75)*R.uniform(.28, .46); ln = R.uniform(.35, 1.0)*min(1.6, .5+r0*3)
+            pts = [p, p+(side*.55+d*.45)*ln*.45+Vector((0, 0, -ln*.12)), p+(side*.7+d*.9)*ln*.62+Vector((0, 0, -ln*.5)), p+(side*.75+d*1.15)*ln*.7+Vector((0, 0, -ln*.8))]
+            S = st_path(pts, 9)
+            if tree is not None:
+                for q_ in range(1, len(S)):
+                    q = mb.M @ S[q_]; hit = tree.find_nearest(q)
+                    if hit[0] is not None and (hit[0]-q).length < .8: S[q_] = Mi @ (hit[0]+hit[1]*rr*(1-q_/10)*.6)
+            st_tube(mb, R, S, rr, rr*.12, col, n=6, knots=False)
 def st_splinters(mb, R, p, r, h, col=ST_PALE, k=6):
     """Testa spezzata di un palo o di un trave: schegge a punta."""
     S = st_sub(R); p = Vector(p)
@@ -257,23 +507,23 @@ def forest_rock_root_cliff(R):
                    ([(-2.0, 2.0, 7.4), (-.9, 2.9, 6.2), (-.1, 3.4, 4.0), (.3, 3.6, 2.0), (.9, 3.9, -.15)], .40),
                    ([(-1.0, -1.6, 4.6), (-2.1, -2.05, 3.6), (-2.5, -2.3, 2.0), (-2.9, -2.35, .9), (-3.2, -2.7, -.1)], .17),
                    ([(-3.9, -1.7, 4.8), (-3.3, -1.9, 3.7), (-3.45, -1.75, 2.6), (-3.1, -1.9, 1.6)], .11)):
-        st_root(mb, P_, r0, r0*.22)
-    st_ferns(mb, R, [(-3.7, -2.55, 0, .8), (.4, -2.3, 0, .6), (5.5, -1.9, 0, .5), (-5.6, .9, 0, .7), (2.2, -1.95, 0, .5)])
+        st_root(mb, P_, r0*(1.4 if r0 > .3 else 1.15), r0*.2)
+    st_ferns(mb, R, [(-3.7, -2.55, 0, .8), (.4, -2.3, 0, .6), (5.5, -1.9, 0, .5)])
     st_grass(mb, R, [(-4.2, -2.5), (-2.6, -2.5), (-1.2, -2.4), (.3, -2.0), (2.6, -1.9), (3.8, -1.95), (-5.4, -1.2), (-3.8, .1, 7.0), (1.1, 1.2, 6.9), (-1.9, -.6, 6.9)], 1.3)
     st_leaves(mb, R, -5.5, 5.5, -3.0, -1.8, 60); st_leaves(mb, R, -3.6, -.4, -.9, 1.6, 30, zf=lambda x, y: 6.98)
     B.append(((1.5, -1.65, -.3), (5.3, .85, 0), 1.72, .06, 'x'))                                  # rampa sopra i gradoni
     return mb, B
 def forest_rock_rooted_boulder(R):
     """Masso di scisto stretto da radici rosse."""
-    mb = MB(); B = [st_rock(mb, R, (0, 0, -.3), (3.0, 2.6, 3.4), rz=14, cuts=30, depth=(.12, .3), moss=.45, rough=.09, hang=.35)]
+    mb = MB(); B = [st_gem(mb, R, (0, 0, 1.4), (1.62, 1.42, 1.85), rz=14, moss=.8, hang=.35)]
     B.append(st_rock(mb, R, (.75, .25, -.1), (1.3, 1.4, 1.5), rz=-25, cuts=9, moss=.8)); st_rock(mb, R, (-1.1, -.55, -.1), (.8, .8, .7), rz=40, cuts=7, moss=.9)
     for P_, r0 in (([(-.1, -.2, 3.2), (-.55, -1.0, 2.75), (-.15, -1.3, 1.95), (.5, -1.32, 1.25), (.75, -1.35, .6), (1.4, -1.5, .12), (2.35, -1.7, -.1)], .25),
                    ([(.3, .1, 3.15), (-.6, -.65, 2.85), (-1.25, -.65, 2.0), (-1.3, -.9, 1.1), (-1.45, -1.05, .3), (-2.1, -1.35, -.1)], .21),
-                   ([(-.55, -1.0, 2.7), (.3, -1.1, 2.5), (1.0, -.95, 1.8), (1.35, -.85, .85), (1.75, -.9, -.1)], .14),
-                   ([(-.15, -1.3, 1.95), (-.65, -1.3, 1.4), (-.55, -1.35, .7), (-.9, -1.55, -.08)], .11),
-                   ([(.2, .5, 3.1), (1.0, .9, 2.4), (1.5, .8, 1.2), (2.0, 1.1, -.1)], .18), ([(-.3, .4, 3.1), (-1.2, .8, 2.0), (-1.5, .7, .8), (-1.9, 1.0, -.1)], .16),
-                   ([(.75, -1.33, .65), (.2, -1.6, .2), (.35, -2.05, -.08)], .09)):
-        st_root(mb, P_, r0, r0*.28)
+                                      ([(.2, .5, 3.1), (1.0, .9, 2.4), (1.5, .8, 1.2), (2.0, 1.1, -.1)], .18), ([(-.3, .4, 3.1), (-1.2, .8, 2.0), (-1.5, .7, .8), (-1.9, 1.0, -.1)], .16),
+                   ([(.75, -1.33, .65), (.2, -1.6, .2), (.35, -2.05, -.08)], .09),
+                   ([(-.3, -.6, 3.1), (-1.0, -1.1, 2.6), (-.5, -1.4, 2.1), (.3, -1.45, 2.05), (1.15, -1.1, 1.75), (1.7, -.4, 1.3), (1.75, .5, .6), (2.1, .7, -.1)], .15),
+                   ([(1.0, -.6, 3.0), (1.45, -.7, 2.3), (.8, -1.35, 1.6), (-.2, -1.45, 1.05), (-1.0, -1.25, .7), (-1.7, -.7, .2), (-2.3, -.8, -.1)], .12)):
+        st_root(mb, P_, r0*1.2, r0*.25, full=True)
     st_grass(mb, R, [(-1.5, -1.0), (-.6, -1.5), (.6, -1.55), (1.3, -.9), (-1.6, .3), (1.6, .5)], 1.1); st_ferns(mb, R, [(-1.55, -.7, 0, .55), (1.2, -1.3, 0, .4)])
     st_leaves(mb, R, -2.0, 2.2, -2.0, -1.1, 30)
     return mb, B
@@ -310,6 +560,10 @@ def forest_slab_arch(R):
         B.append(st_rock(mb, R, (sg*2.35, -1.0, -.1), (1.15, .95, 1.25 if sg < 0 else 1.0), rz=sg*14, cuts=4, moss=1.))
         st_rock(mb, R, (sg*2.55, .3, -.1), (.9, 1.0, .8), rz=sg*31, cuts=7, moss=1.)
     for x, y, z, s in ((-1.75, -1.15, 1.2, .5), (1.6, -1.1, 1.7, .55), (1.0, -.95, 2.9, .45), (-2.3, -1.45, 0, .65), (2.35, -1.45, 0, .7), (-1.0, -1.25, 0, .4), (1.0, -1.25, 0, .4)): st_ferns(mb, R, [(x, y, z, s)])
+    for x, y, z, rx in ((-1.55, -.9, 1.75, .3), (1.5, -.85, 2.25, .32), (.55, -.75, 3.55, .24), (-1.95, -.2, 2.5, .35), (1.75, .1, 1.5, .4)):
+        S = st_sub(R); hit = st_tree(mb).find_nearest(Vector((x, y, z))) if C.lod == 0 else (None,)
+        if hit[0] is not None:
+            q = hit[0]; st_moss(mb, S, [Vector((q.x+math.cos(a)*rx, q.y-.02+math.sin(a)*.2, q.z+.05)) for a in (6.283*i/8 for i in range(8))], Vector((0, 0, 1)), T=.1, hang=.9)
     st_root(mb, [(-.75, .2, 3.9), (-1.6, -.1, 3.5), (-1.9, -.7, 2.6), (-2.25, -.6, 1.6), (-2.45, -.4, .5)], .17, .05)
     st_root(mb, [(-.8, .5, 3.7), (-1.3, 1.1, 2.9), (-1.9, 1.3, 1.2), (-2.3, 1.6, -.1)], .14, .05)
     bark_log(mb, st_sub(R), (-.95, .25, 3.5), (-1.3, .3, 4.65), .34, .24, col=ST_RED, caps=(0, 0), seg=2); st_splinters(mb, R, (-1.3, .3, 4.6), .25, .6)
@@ -338,7 +592,7 @@ def forest_rock_flat_slab(R):
         for f in ([top[i], top[j], inner[j], inner[i]], [inner[i], inner[j], c]): st_face(mb, T, f, st_nrm(f), '#687486', tile, shade=T.uniform(1.0, 1.2))
     up = Vector((0, 0, 1))
     for x, y, r in ((-.95, .1, .62), (.15, .65, .55), (.55, -.35, .6), (1.15, .35, .42), (-.35, -.75, .4)):                      # licheni
-        q = [Vector((x+math.cos(a)*r*T.uniform(.7, 1.2), y+math.sin(a)*r*.75*T.uniform(.7, 1.2), .668)) for a in (6.283*i/8 for i in range(8))]
+        q = [Vector((x+math.cos(a)*r*(k_ := T.uniform(.45, 1.3)), y+math.sin(a)*r*.75*k_, .668)) for a in (6.283*i/15 for i in range(15))]
         st_moss(mb, st_sub(R), q, up, T=.022, cols=ST_LICHEN, k=1., hang=0, tuft=False)
     for i in range(n):                                                                            # muschio a cavallo del ciglio
         if i % 3 == 1: continue
@@ -902,11 +1156,23 @@ def forest_trail_mud_ruts(R):
     st_pebbles(mb, R, 0, 0, 2.0, .95, 14, .09); st_needles(mb, R, 0, 0, 2.1, 1.0, 320, z=.09, cols=('#6A4A24', '#8E6A30', '#304024', '#A87838'))
     st_grass(mb, R, [(-2.0, .7), (1.7, -.85), (.4, 1.05)], .35)
     return mb, []
+def st_cull(mb):
+    """Toglie le facce del tutto sepolte dentro un altro blocco: non si vedono e pesano."""
+    S = getattr(mb, 'solids', None)
+    if not S: return
+    deep = [any(all(n.dot(p)-d < -.3 for n, d in pl) for pl in S) for p in mb.v]
+    keep = [i for i, f in enumerate(mb.f) if not all(deep[j] for j in f)]
+    for a in ('f', 'uv', 'm', 'sm'): v = getattr(mb, a); setattr(mb, a, [v[i] for i in keep])
 def st_piece(fn, seed):
     """Seme fisso e niente ciuffi automatici: le scatole escono girate di zero gradi."""
+    name = fn.__name__
     def go(R):
-        mb, b = fn(random.Random(seed)); return mb, [(*q, 'rot', 0) if len(q) == 2 else q for q in b]
+        ST_CFG.clear(); ST_CFG.update(leaf=1., crag=name.startswith(('forest_rock_', 'forest_slab_', 'forest_trail_kerb_rough')), hi=name.startswith(('forest_rock_', 'forest_slab_', 'forest_ruin_', 'forest_trail_kerb_', 'forest_trail_bridge')), dens=20., angle=17.)
+        ST_CFG.update(ST_PER.get(name, {}))
+        mb, b = fn(random.Random(seed)); st_cull(mb); return mb, [(*q, 'rot', 0) if len(q) == 2 else q for q in b]
     return go
+ST_RUIN = dict(dens=4., cap=16, lean=True, drapes=2, leaf=.6, step=.34, sides=8)
+ST_PER = {'forest_ruin_tree_platform': ST_RUIN, 'forest_ruin_saw_pit': ST_RUIN, 'forest_ruin_shrine_plinth': ST_RUIN, 'forest_ruin_wall_roots': ST_RUIN, 'forest_trail_log_steps': dict(dens=8., lean=True, drapes=3, step=.3, sides=8), 'forest_rock_root_cliff': dict(grid=2.1, dens=1.8, cap=9, lean=True, cracks=.06, step=.42, sides=8, leaf=.6, drapes=3), 'forest_rock_stairs': dict(grid=5., dens=9., leaf=.8, drapes=7), 'forest_slab_arch': dict(grid=4.5, dens=2.8, cap=12, lean=True, cracks=.12, drapes=3, leaf=.6, step=.34, sides=8)}
 STONES_KIT_ = (forest_rock_root_cliff, forest_rock_rooted_boulder, forest_rock_stairs, forest_slab_arch, forest_rock_flat_slab, forest_rock_shards,
                forest_ruin_tree_platform, forest_ruin_saw_pit, forest_ruin_shrine_plinth, forest_ruin_wall_roots,
                forest_trail_plank_walk, forest_trail_beam_walk, forest_trail_bridgehead, forest_trail_log_steps, forest_trail_kerb_dressed, forest_trail_kerb_rough,
