@@ -56,6 +56,7 @@ class Animal:
 	var yaw := 0.0
 	var size := 1.0
 	var phase := 0.0
+	var pace := 0.0
 	var timer := 0.0
 	var state := &"idle"
 
@@ -412,25 +413,26 @@ func _walk(
 		group.rest.multimesh.set_instance_transform(index, GONE)
 		if animal.timer <= 0.0 and animal.home.distance_to(wren) > flee * 2.2:
 			animal.at = animal.home
+			animal.pace = 0.0
 			animal.state = &"idle"
 		return
 	if animal.state != &"flee" and _flat_distance(animal.at, wren) < flee:
 		_scare(group, animal, wren, &"flee")
 		animal.timer = 0.9 if stays else 2.6
-	var moving := 0.0
 	var head := 0.0
-	var step := Vector3.ZERO
+	var wanted := 0.0
+	var heading := Vector3.ZERO
 	if animal.state == &"flee":
-		step = animal.velocity * speed * delta
-		moving = 1.0
+		heading = animal.velocity
+		wanted = speed
 		if animal.timer <= 0.0:
 			animal.state = &"idle" if stays else &"away"
 			animal.timer = 1.0 if stays else float(group.spec["back_after"])
 	elif animal.state == &"walk":
 		var to := animal.goal - animal.at
 		to.y = 0.0
-		step = to.normalized() * speed * 0.3 * delta
-		moving = 0.45
+		heading = to.normalized()
+		wanted = speed * 0.3
 		if to.length() < 0.15 or animal.timer <= 0.0:
 			animal.state = &"idle"
 			animal.timer = 1.0 + fposmod(animal.phase * 3.0 + _time, 3.0)
@@ -442,6 +444,14 @@ func _walk(
 			animal.goal = animal.home + Vector3(cos(turn), 0.0, sin(turn)) * reach
 			animal.state = &"walk"
 			animal.timer = 4.0
+	# Nothing starts or stops at once: it springs off and slows into its rest.
+	animal.pace = move_toward(
+		animal.pace, wanted, speed * delta * (4.0 if wanted > animal.pace else 2.5)
+	)
+	if wanted == 0.0 and animal.pace > 0.0:
+		heading = Vector3(-sin(animal.yaw), 0.0, -cos(animal.yaw))
+	var step := heading * animal.pace * delta
+	var moving := clampf(animal.pace / (speed * 0.7), 0.0, 1.0)
 	if step != Vector3.ZERO:
 		_face(animal, step, delta)
 		var to := animal.at + step
@@ -468,7 +478,7 @@ func _walk(
 		lift = sin(_time * 2.1 + animal.phase) * 0.012
 	var size := animal.size
 	if animal.state == &"flee" and not stays:
-		animal.size = size * clampf(animal.timer / 0.6, 0.0, 1.0)
+		animal.size = size * clampf(animal.timer / 0.35, 0.0, 1.0)
 	_write(group.rest, index, animal, Color(0.0, animal.phase, moving, head), pitch, lift)
 	animal.size = size
 
