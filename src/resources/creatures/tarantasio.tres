@@ -39,6 +39,7 @@ id = &"tarantasio"
 display_name = "Tarantasio"
 disposition = 0
 size = 3
+surface = 2
 page_as_found = "Devours. Fouls the air. Kill."
 page_lines = Array[ExtResource("20_line")]([SubResource("Line_seen"), SubResource("Line_breath"), SubResource("Line_drain")])
 max_resolve = 480.0

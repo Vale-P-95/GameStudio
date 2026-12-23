@@ -8,9 +8,13 @@ const TOOLS_DIR := "res://src/resources/tools"
 ## Seconds of kneeling for something on the ground, and of reaching to a table.
 const KNEEL_TIME := 2.2
 const REACH_TIME := 1.4
+## Radius cleared of grass around a collectible (m).
+const CLEARING := 1.6
 
 ## Gathering points of this land, or null where there are none yet.
 var gathering: Gathering
+## Collectibles of this land, or null where there are none yet.
+var collectibles: Collectibles
 var catalog := ItemCatalog.new()
 ## Loose objects of rooms and lands.
 var props: PropHandler
@@ -44,6 +48,7 @@ func _ready() -> void:
 	props.name = "Props"
 	props.setup(_player, _stores, GameSession.props, catalog)
 	add_child(props)
+	_build_collectibles()
 	if _world.gathering_path == "":
 		return
 	gathering = Gathering.new()
@@ -59,9 +64,15 @@ func _process(_delta: float) -> void:
 	_free_hands(_busy or props.mode == PropHandler.Mode.HOLDING)
 	var text := ""
 	var point := gathering.in_reach(_player) if gathering != null else null
+	var spot := collectibles.in_reach(_player) if collectibles != null else null
 	var values := {"key": HintData.key_label(&"interact")}
-	if props.prompt(values["key"]) != "":
+	if _at_a_door():
+		text = ""  # the same key opens the door, which has its own prompt
+	elif props.prompt(values["key"]) != "":
 		text = props.prompt(values["key"])
+	elif spot != null:
+		values["name"] = tr(Collection.key(spot.id, "NAME"))
+		text = tr(spot.prompt_key()).format(values)
 	elif point != null:
 		values["name"] = Gathering.item_name(point, catalog)
 		text = tr("UI.HUD.GATHER_PROMPT").format(values)
@@ -70,6 +81,10 @@ func _process(_delta: float) -> void:
 	if text != _prompt:
 		_prompt = text
 		Events.action_prompt_changed.emit(text)
+
+
+func _at_a_door() -> bool:
+	return _world.visits != null and _world.visits.offered() != &""
 
 
 ## Weapons leave Wren's hands while she picks something up or carries it.
@@ -86,7 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _busy:
 		return
-	if _use_prop() or _gather_with_gesture():
+	if _use_prop() or _collect_with_gesture() or _gather_with_gesture():
 		get_viewport().set_input_as_handled()
 		return
 	var poi := _rest_point_in_reach()
@@ -107,6 +122,14 @@ func _use_prop() -> bool:
 		return props.use()
 	var body := props.target
 	_gesture(body.global_position, props.use)
+	return true
+
+
+func _collect_with_gesture() -> bool:
+	var spot := collectibles.in_reach(_player) if collectibles != null else null
+	if spot == null:
+		return false
+	_gesture(spot.global_position, collectibles.collect.bind(spot, GameSession.skills))
 	return true
 
 
@@ -178,6 +201,26 @@ func _rest_point_in_reach() -> String:
 		if area != null and area.overlaps_body(_player):
 			return String(area.get_meta("poi_id"))
 	return ""
+
+
+## Each land with a list next to its gathering points gets its collectibles.
+func _build_collectibles() -> void:
+	var land := _world.gathering_path.get_file().trim_suffix("_gathering.json")
+	if not Collection.LANDS.has(land):
+		return
+	collectibles = Collectibles.new()
+	collectibles.name = "Collectibles"
+	_world.add_child(collectibles)
+	for row: Dictionary in GameSession.collection.rows(land):
+		if not row.has("room"):
+			_world.ground.clearings.append(Vector3(float(row["x"]), float(row["z"]), CLEARING))
+	var water := _world.layout.water_level() if _world.layout.has_water() else -INF
+	collectibles.build(
+		land, GameSession.collection, _world.height_at, water, StillmereWorld.LAYER_PLAYER_BODY
+	)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	collectibles.settle()
 
 
 ## The passive skills act on Wren's own copy of the numbers and on the tools.

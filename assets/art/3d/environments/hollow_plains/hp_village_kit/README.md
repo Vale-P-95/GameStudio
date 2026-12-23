@@ -448,8 +448,8 @@ Aperture, in coordinate Godot del pezzo (fronte +Z), per collegare gli interni:
 |---|---|---|---|
 | `floe_hull_shed` | 0; 0; 3,1 | 3,0 x 2,4 | già modellato, si entra senza cambio di scena |
 | `floe_snowbank_den` | 0; 0; 2,4 | 1,2 x 1,5 | già modellato; il cunicolo finisce a z 0,9 |
-| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | da fare; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
-| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | da fare; portello chiuso, soglia a filo di terra |
+| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | stanza `floe_outpost_room`; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
+| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | stanza `floe_ice_cellar`; portello chiuso, soglia a filo di terra |
 
 Il pontile parte dal bordo della banchisa: prima `floe_jetty_300` col centro 1,2 m oltre il bordo, poi un modulo ogni 3 m e la testata in fondo. La collisione del piano è una lastra continua da un modulo all'altro. Per appoggiarlo più in alto, `floe_jetty_ramp` va girata di 180 gradi all'attacco e il pontile alzato di 0,5 m.
 

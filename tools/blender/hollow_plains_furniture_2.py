@@ -463,11 +463,11 @@ def p_ramp(R, L=1.5, w=.62, h=.62):
     for sy in (-1, 1): box(mb, R, (0, sy*w/2, h/2+.03), (math.hypot(L, h)+.05, .08, .13), '#7E5638', 0, r_, .02); box(mb, R, (L/2-.08, sy*(w/2-.05), h*.46), (.10, .10, h*.9), '#7E5638', 2)
     [box(mb, R, (-L/2+L*(i+.7)/7, 0, h*(i+.7)/7+.03), (.04, w-.08, .03), HONEY, 1, r_) for i in range(7)]; return mb
 # ---------- soffitta della locanda
-def p_hammock(R, L=2.2, cloth='#B4522E'):
+def p_hammock(R, L=2.2, cloth='#B4522E', reg=None):
     mb = MB(); c = '#7E5638'
     for sx in (-1, 1): turn(mb, [(.085, 0, .7), (.075, .06, 1), (.07, 1.28, 1), (.10, 1.32, .9), (.09, 1.42, 1), (0, 1.48, 1)], c, (sx*L/2, 0, 0), W_PAINT[1], 14); box(mb, R, (sx*L/2, 0, .05), (.36, .36, .09), c)
     w = .82; f = lambda u, v: Vector(((u-.5)*(L-.55), (v-.5)*w*(.35+.65*math.sin(math.pi*u)), 1.02-.52*math.sin(math.pi*u)+.16*(2*v-1)**2*math.sin(math.pi*u)))
-    with tint(mb, '#D9CBB0'): [sheet(mb, f, 20, 8, WICK, lambda u, v: .8+.2*math.sin(u*60), lambda u, v: (tri_wave(u*3), v), flip=fl) for fl in (False, True)]
+    with tint(mb, '#D9CBB0'): [sheet(mb, f, 20, 8, reg or WICK, lambda u, v: .8+.2*math.sin(u*60), lambda u, v: (tri_wave(u*3), v), flip=fl) for fl in (False, True)]
     for sx in (-1, 1):
         for i in range(7): v = (i+.5)/7; p = f(0 if sx < 0 else 1, v); rod(mb, tuple(p), (sx*(L/2-.08), 0, 1.20), .006, '#C9A46A', n=4)
     g = lambda u, v: f(lerp(.34, .80, u), lerp(0, 1.0, (v-.3)/.7))+Vector((0, 0, .05+.02*math.sin(u*14)+.02*math.sin(v*9))) if v > .3 else f(lerp(.34, .80, u), 0)+Vector((0, -.04-.03*math.sin(u*14)-.02*math.sin(v*20), .05-(.34+.05*math.sin(u*5))*(1-v/.3)))

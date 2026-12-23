@@ -28,6 +28,7 @@ id = &"kappa"
 display_name = "Kappa"
 disposition = 1
 size = 0
+surface = 3
 page_as_found = "Drowns."
 page_lines = Array[ExtResource("5_line")]([SubResource("Line_seen"), SubResource("Line_bow"), SubResource("Line_cucumbers")])
 max_resolve = 90.0

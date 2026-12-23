@@ -81,6 +81,7 @@ const MODEL_FIRE_BASIN := CEDAR_DIR + "cedar_fire_basin/cedar_fire_basin.glb"
 const VFX_FIRE := "res://src/vfx/fire.tscn"
 const PLATFORM_MODEL_HEIGHT := 3.3
 const HUMBABA_SCENE := "res://src/gameplay/creatures/humbaba/humbaba.tscn"
+const MAPINGUARI_SCENE := "res://src/gameplay/creatures/mapinguari/mapinguari.tscn"
 const SASABONSAM_SCENE := "res://src/gameplay/creatures/sasabonsam/sasabonsam.tscn"
 ## How far along his bough the sasabonsam sits, from the bark (m). The bough is the dead one below
 ## the platform and the crown, so that his head shows against the wood.
@@ -530,8 +531,8 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	holder.add_child(light)
 
 
-## The two adversaries of the land, as playable scenes: Ḫumbaba at the keeper's spot, the
-## sasabonsam on his bough, watching who walks below.
+## The adversaries of the land, as playable scenes: Ḫumbaba at the keeper's spot, the
+## sasabonsam on his bough, watching who walks below, the mapinguari in his marsh.
 func _build_cedar_creatures() -> void:
 	var root := Node3D.new()
 	root.name = "Creatures"
@@ -559,6 +560,16 @@ func _build_cedar_creatures() -> void:
 	hunter.ground = height_at
 	hunter.bough = _add_bough(root, seat - along * SASABONSAM_PERCH, along)
 	_register_creature(root, hunter, "sasabonsam")
+
+	# The mapinguari crouches in his marsh, off the main road, facing the trail that leads there.
+	var marsh := layout.poi_position("F01")
+	var trail: Array = layout.data["paths"]["mapinguari_trail"]["pts"]
+	var back := Vector3(trail[-2][0] - marsh.x, 0.0, trail[-2][1] - marsh.z)
+	var mapinguari := (load(MAPINGUARI_SCENE) as PackedScene).instantiate() as Mapinguari
+	mapinguari.name = "Mapinguari"
+	mapinguari.position = _ground(marsh.x, marsh.z)
+	(mapinguari.get_node("Visual") as Node3D).rotation.y = MovementMath.yaw_of(back)
+	_register_creature(root, mapinguari, "mapinguari")
 
 
 ## A thick broken bough that leaves the bark of the trunk under `from`, towards `along`.
