@@ -170,7 +170,8 @@ func _ready() -> void:
 	_build_rest_points()
 	# No fern takes root where the weapons of the land wait.
 	layout.data["trodden"] = (
-		layout.data.get("trodden", []) + WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
+		layout.data.get("trodden", [])
+		+ WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
 	)
 	if dressing_path != "":
 		dressing = ground.build(self)
