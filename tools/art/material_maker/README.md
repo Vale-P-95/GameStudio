@@ -197,3 +197,8 @@ of its row.
 `narrows` (concept 09) is worn by the whole harbour: `NarrowsWorld.kit_atlas` calls
 `KitSurface.set_place_atlas`, so `coast_*`, `marsh_*` and `mountain_*` pieces share one atlas
 there and the video memory is the same as with the Eight Vales one the gorge rocks loaded before.
+
+**Sawmill (board 36).** The two cut-end cells of `cedar_deep` carry growth rings, medullary rays,
+saw arcs and a mossy bark rim. `KitLibrary.SOAKED` makes the timber of `forest_waterwheel` and
+`forest_log_flume` wet (dark glossy streaks and weed) with no extra texture: `kit_surface.gdshader`
+`soaked` touches only the wood strips and the cut ends, not the water sheets.

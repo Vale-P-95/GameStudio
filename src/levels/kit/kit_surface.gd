@@ -88,6 +88,14 @@ static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
 	return made
 
 
+## A copy of a kit `material` whose timber is wet through (`amount` 0..1), outline included.
+static func soaked(material: ShaderMaterial, amount: float) -> ShaderMaterial:
+	var copy := material.duplicate() as ShaderMaterial
+	copy.set_shader_parameter("soaked", amount)
+	_copies.append(copy)
+	return copy
+
+
 ## A copy of a kit `material` with its albedo multiplied by `tint`, outline included.
 static func tinted(material: ShaderMaterial, tint: Color) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial

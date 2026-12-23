@@ -258,8 +258,24 @@ def cedar_end(rng, part):
     rings = 0.5 + 0.5 * np.cos(r * 118 + band(rng, h, w, 60, 60) * 2.5)
     saw = band(rng, h, w, 3, 60)
     face = face * (light * (1 - rings * 0.14 + saw * 0.06))[..., None]
+    turn = np.arctan2(y - h / 2, x - w / 2)
+    wobble = band(rng, h, w, 30, 30)
+    ray = smooth(0.93, 1.0, np.cos(turn * 71 + wobble * 5)) * smooth(0.12, 0.35, r)
+    ray = ray * smooth(-0.2, 0.7, band(rng, h, w, 46, 46))
+    # the arcs the frame saw leaves, struck from far below the log
+    pass_ = np.hypot(x - w * rng.uniform(0.2, 0.8), y - h * 2.6) + wobble * 3
+    tooth = smooth(0.72, 1.0, np.cos(pass_ / 3.6)) * smooth(-0.3, 0.6, band(rng, h, w, 90, 60))
+    grime = smooth(0.35, 1.0, band(rng, h, w, 90, 70) + (y / h - 0.6))
+    face = face * (1 + ray * 0.16 - tooth * 0.11)[..., None]
+    face = tone(face, (96, 66, 46), grime * 0.3)
     out = part + (face - part) * wood[..., None]
-    return out, (saw * 0.5 - rings * 0.7) * wood
+    ridge = band(rng, h, w, 9, 9) + np.cos(turn * 38 + wobble * 6) * 0.8
+    bark = smooth(1.06, 1.11, r) * (1 - smooth(1.22, 1.3, r))
+    out = out * (1 + ridge * bark * 0.22)[..., None]
+    moss = smooth(0.7, 1.1, band(rng, h, w, 26, 26) + band(rng, h, w, 5, 5) * 0.4) * bark
+    out = tone(out, (84, 104, 46), moss * 0.85)
+    height = (saw * 0.5 - rings * 0.7 - tooth * 0.9 + ray * 0.4) * wood
+    return out, height + (ridge * 2.6 + moss * 1.5) * bark
 
 
 def main(source, out_dir, land):
