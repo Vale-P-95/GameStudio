@@ -38,7 +38,9 @@ float splash(vec2 p, float t) {
 	}
 	vec2 centre = vec2(hash(id + floor(beat)), hash(id.yx + floor(beat) * 1.7)) * 0.6 + 0.2;
 	float d = length(fract(p) - centre);
-	return smoothstep(0.05, 0.0, abs(d - 0.04 - age * 0.14)) * (1.0 - age);
+	float crown = smoothstep(0.09, 0.02, abs(d - 0.05 - age * 0.18)) * (1.0 - age);
+	// The bead thrown up where the drop lands.
+	return max(crown, smoothstep(0.11, 0.03, d) * step(age, 0.3));
 }
 
 void fragment() {
@@ -63,12 +65,16 @@ void fragment() {
 	sheen += ring(world.xz * 3.0, TIME) * puddle * near * 0.5;
 	// Splashes show only close by: farther they would be noise.
 	float close = 1.0 - smoothstep(9.0, 22.0, length(view.xyz));
+	float crowns = 0.0;
 	if (close > 0.0) {
 		float drop = splash(world.xz * 2.6, TIME) + splash(world.xz * 3.7 + 11.0, TIME * 1.13);
-		sheen += drop * flat_ground * close * 1.4;
+		crowns = min(drop, 1.0) * flat_ground * close;
+		sheen += crowns * 2.0;
 	}
 	float soak = 0.28;
 	float total = soak + sheen;
 	ALBEDO = mix(soak_color.rgb, sheen_color.rgb, sheen / max(total, 0.001));
-	ALPHA = is_sky ? 0.0 : clamp(total, 0.0, 0.85) * wetness;
+	// A splash is as bright in a drizzle as in a downpour: the drizzle only has fewer wet sheens.
+	float shown = clamp(total, 0.0, 0.85) * wetness + crowns * min(wetness * 3.0, 1.0) * 0.6;
+	ALPHA = is_sky ? 0.0 : min(shown, 0.85);
 }

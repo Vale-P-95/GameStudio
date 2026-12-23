@@ -38,6 +38,8 @@ static func streak_share(hour: float) -> float:
 func apply(hour: float, raining: bool) -> void:
 	if _streaks != null:
 		_streaks.set_shader_parameter("strength", STREAK_STRENGTH * streak_share(hour))
+	var drying := (1.0 - streak_share(hour)) * (0.5 if raining else 1.0)
+	RenderingServer.global_shader_parameter_set(&"street_drying", drying)
 	if _drips != null:
 		_drips.visible = raining
 
