@@ -121,8 +121,12 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 				half_step *= 0.5;
 				q += ray * (scene_z(uv, inv_projection) > q.z ? -half_step : half_step);
 			}
-			vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
-			return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+			// Behind a thin post or blade the search ends in the sky past it: a white bar on the
+			// water. Only a point that really lies on what is drawn there is mirrored.
+			if (abs(scene_z(uv, inv_projection) - q.z) < 0.2 + stride * 0.15) {
+				vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
+				return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+			}
 		}
 		stride *= 1.23;
 	}
@@ -193,11 +197,15 @@ void fragment() {
 	col = mix(col, fresnel_color, rim * fresnel_strength);
 
 	float shore = 1.0 - clamp(foam_depth / foam_distance, 0.0, 1.0);
-	float bands = step(0.55, fract(shore * foam_bands + TIME * foam_speed));
-	float foam = clamp(step(0.85, shore) + bands * smoothstep(0.0, 0.25, shore), 0.0, 1.0);
+	// Soft edges on the rim and on the bands: hard cuts drew white tiles along the shore.
+	float wave = sin((shore * foam_bands + TIME * foam_speed) * 6.2831853);
+	float bands = smoothstep(0.1, 0.9, wave);
+	float foam = clamp(smoothstep(0.75, 0.95, shore) + bands * smoothstep(0.0, 0.35, shore) * 0.6, 0.0, 1.0);
 	// The red channel of the normal map swings around 0.5: use it to tear the foam apart.
-	float tear = texture(normal_a, world_xz * 0.11 + wind_field.xy * TIME * 0.01).r;
-	foam *= smoothstep(0.46, 0.56, tear) * foam_strength;
+	// A coarse tear for the patches and a fine one for their lace.
+	float tear = texture(normal_a, world_xz * 0.11 + wind_field.xy * TIME * 0.01).r * 0.55
+			+ texture(normal_b, world_xz * 0.73 - wind_field.xy * TIME * 0.02).g * 0.45;
+	foam *= smoothstep(0.47, 0.56, tear) * foam_strength;
 	bool river = flow_length > 0.0;
 	vec2 along = vec2((UV.x - 0.5) * flow_width, UV.y);
 	vec2 velocity = vec2(0.0);
