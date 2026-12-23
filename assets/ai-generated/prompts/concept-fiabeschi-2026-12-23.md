@@ -63,3 +63,37 @@ Concept art creature model sheet for a stylized 3D fantasy action RPG, one singl
 ```text
 Concept art character sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background (#F2E8D0). Subject: the Old Caulker of the Narrows, a human boat mender of about seventy, 1.68 m tall, who leaves a cup of drink for the ship spirit every night and can read the knocks inside a hull. Proportions: lean, bent back, long arms, huge knotted hands, bandy legs; silhouette in one phrase: a bent old man with an ear pressed to a hull and a mallet. Face: sun-leathered skin, deep lines, one half-closed eye, the other very alert pale blue, short white stubble, thinning white hair tied back, one notched ear. Clothing: sea-teal faded linen smock #2F7F86, driftwood-brown leather apron #8C7B65 black with pitch, rolled sleeves showing rope burns, coral knotted neck cloth #E2724A, patched canvas trousers, worn sandals. Props: wooden caulking mallet, three iron caulking tools, oakum hank, small pitch pot on a chain, a pewter cup, a knotted cord he uses to count the nights. Layout: left large three-quarter full body listening with his ear to an upturned boat hull and tapping with one knuckle; centre neutral front and back views; right insets: face, hands and tools, the offering cup left on the keel at night by lantern light. Style: stylized storybook 3D look, clean thin sepia ink outlines, painterly soft light, three-tone shading, violet-blue shadows, warm cream highlights, rich material detail, no film grain, no paper texture, no vignette. Constraints: original design, no text, no labels, no logos, no captain hat, not a pirate, no extra accessories.
 ```
+
+## Scelta di Valerio (23/12/2026)
+
+Approvate 209, 210, 212, 213, 214, 216. Scartate 208, 211, 215, 217.
+
+## Tavole a quattro viste e basi 3D
+
+Modello `seedream_5_5`, 2k, 16:9, 1,5 crediti, con il concept approvato come `image_references`. Basi `hunyuan3d_v3_1_image_to_3d`, PBR, 500.000 facce, `Normal`, 22 crediti, viste nell'ordine fronte, sinistra, retro, destra.
+
+| Creatura | Concept di riferimento (job) | Tavola (job) | Base 3D (job) |
+| --- | --- | --- | --- |
+| donna_muschio | c7717c65-6c77-479f-9c25-0d2943305c84 | 59f7e5a6-5e55-46d8-8c16-782c220abf3b | dcb9900e-4488-42ba-9d4e-6109d27634c1 |
+| domovoj | 870a5089-4cbf-47dd-af5d-e7cd89b817a9 | 633eedd2-1dba-4e5d-8642-7c4b849b2b1a | 96361d6c-984e-451a-8a86-b01c0d8da5ac |
+| klabautermann | 4730c456-1e64-48b0-9920-c0df22d9b87e | df6cffa7-ab9d-4aec-b77c-cb6b9c9f1514 | c509cf7e-012c-4312-a243-117156e919d7 |
+
+Parte comune del prompt di ogni tavola:
+
+```text
+Orthographic character turnaround plate for a stylized 3D fantasy action RPG, made as the exact reference for building a 3D model, one single 16:9 image on a plain flat neutral mid-grey background (#8C8C8C), no floor, no cast shadows. Four full-body views of the SAME creature as in the reference image, in one row, left to right: front view, left side view (nose pointing to the left edge), back view, right side view (nose pointing to the right edge). All four exactly the same height and scale, feet on the same baseline, generous empty space between figures, nothing overlapping, nothing cropped. [...] Lighting: flat, even, shadowless studio light from the front, no rim light, pure local colour. Style: stylized storybook 3D look with clean thin sepia outlines #4A3021, painterly soft forms, chunky readable shapes, crisp detail, no film grain, no paper texture, no vignette.
+```
+
+Soggetti (al posto di `[...]`):
+
+```text
+SUBJECT: the Moss Woman, a tiny old forest wife, 55 cm tall, small wiry body, thin long arms, long four-jointed fingers separated, bare gnarled root-like feet, slightly hunched. FACE CLEAR: wrinkled bark-brown face #7A5A3E, very large dark amber eyes with horizontal pupils, small flat nose, closed mouth, shelf-fungus ears; forehead, eyes, nose, cheeks and mouth completely free in every view. Hair: long grey-green lichen #9AA684 in a few thick compact locks falling behind the ears and down the back, no thin wisps. Clothing: cloak of thick cushion moss #4F6B3A in solid chunky clumps, dress of woven cedar bark #8A5A3A to below the knees, root-fibre belt with one seed pouch, a small round bark basket strapped on her back, two small pale mushrooms and one seedling on the left shoulder. Pose: neutral relaxed A-pose, arms slightly away from the body, legs apart, mouth closed, identical in every view, empty hands. Constraints: original design, no text, no labels, no logos, no insets, no extra views, no smoke, no glow, no loose particles, nothing held in the hands.
+```
+
+```text
+SUBJECT: the Domovoi, an old house spirit, 55 cm tall, stocky, big head, short bowed legs, very large rough hands with five separate fingers, covered in thick soft grey fur drawn as chunky compact tufts. FACE CLEAR: weathered skin #B08160 around eyes and nose, small bright ember-orange eyes with round pupils, two heavy soft brow masses, big nose; long ash-grey beard #9C958A starting below the cheekbones with one braid tied with red thread, mouth hidden only by the moustache; forehead, eyes, nose and cheeks completely free in every view. Clothing: patched undyed linen shirt to the knees with a faded red embroidered collar and cuffs #9E3B2E, rope belt with a wooden spoon and one iron key at the front, bare furry feet. Pose: neutral relaxed A-pose, arms clearly away from the body, legs apart, identical in every view, empty hands. Constraints: original design, no text, no labels, no logos, no insets, no extra views, no broom, no bread, no boot, no pot, no hat, nothing held in the hands, no religious symbols.
+```
+
+```text
+SUBJECT: the Klabautermann, the caulker spirit of ships, 65 cm tall, small broad-shouldered old sailor, long arms, big calloused hands with five separate fingers, short legs, wide bare feet. FACE CLEAR: wind-cracked face #A9745A, pale sea-glass eyes, large red nose, short white-green beard stiff with salt starting below the cheekbones, closed mouth, seaweed-like hair only behind the ears; forehead under the cap, eyes, nose and cheeks completely free in every view. Clothing: soft dark green-grey knitted cap, faded red wool jacket #9E4A36 open with horn buttons, blue-and-cream striped undyed shirt, wide tarred canvas trousers rolled at the shin, broad leather belt with three iron caulking irons on the right hip and a small black pitch pot on the left hip, a coil of tarred rope worn across the chest from the right shoulder, a few small barnacles on elbows. Pose: neutral relaxed A-pose, arms clearly away from the body, legs apart, identical in every view, empty hands. Constraints: original design, no mallet, no pipe, nothing held in the hands, no text, no labels, no logos, no insets, no extra views, not a pirate.
+```

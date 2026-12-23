@@ -51,6 +51,12 @@ func _ready() -> void:
 		"contorni": _no_outlines,
 		"grana_vicina": _no_grain,
 		"scala_77": _smaller,
+		"terreno_senza_pittura": _terrain_code.bind(TerrainQuality.STORYBOOK_PAINT, ""),
+		"terreno_un_solo_angolo":
+		_terrain_code.bind("bool bilerp = region_mip", "bool bilerp = false && region_mip"),
+		"terreno_senza_ombra": _no_terrain_shadow,
+		"ombre_delle_piante": _no_plant_shadows,
+		"anisotropia_2x": _less_anisotropy,
 	}
 	for view_name in WANTED:
 		var view: Array = Shots.VIEWS[view_name]
@@ -145,6 +151,33 @@ func _no_grain() -> void:
 
 func _smaller() -> void:
 	_turn(get_viewport(), &"scaling_3d_scale", 0.77)
+
+
+## Measures the ground with a piece of its shader changed: what that piece costs.
+func _terrain_code(from: String, to: String) -> void:
+	var shader := _world.terrain.material.shader_override
+	var code := shader.code
+	if not code.contains(from):
+		push_warning("village_probe: the terrain shader has no '%s'" % from.left(40))
+		return
+	_undo.append(shader.set_code.bind(code))
+	shader.code = code.replace(from, to)
+
+
+func _no_terrain_shadow() -> void:
+	_turn(_world.terrain, &"cast_shadows", RenderingServer.SHADOW_CASTING_SETTING_OFF)
+
+
+func _no_plant_shadows() -> void:
+	for node: GeometryInstance3D in _all("MultiMeshInstance3D"):
+		if node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			_turn(node, &"visible", false)
+		else:
+			_turn(node, &"cast_shadow", GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+
+
+func _less_anisotropy() -> void:
+	_turn(get_viewport(), &"anisotropic_filtering_level", Viewport.ANISOTROPY_2X)
 
 
 func _measure() -> Dictionary:

@@ -183,6 +183,7 @@ def lines(flat):
         brook=[[list(w(p[:2])) for p in village.BROOK]],
         wall_foot=[[list(w(spec["poly"][i])), list(w(spec["poly"][(i + 1) % len(spec["poly"])]))] for spec in village.SHELVES for i in spec["walls"]],
         street=[[list(p) for p in PATHS["village_street"]["pts"]]],
+        trail_edges=[[list(p) for p in PATHS[k]["pts"]] for k in ("vale_path", "west_return", "gorge_cut")],
     )
 
 
