@@ -153,6 +153,23 @@ def cedar_daub(rng, part):
     return out, straw * 1.2 + moss * 3.0
 
 
+def cedar_end(rng, part):
+    """Cut face of a red cedar log over the painted rings: deep heart, pale sapwood, checks."""
+    h, w = part.shape[:2]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.hypot(x - w / 2, y - h / 2) / (w / 2 - 34) + band(rng, h, w, 40, 40) * 0.025
+    wood = 1 - smooth(0.84, 0.9, r)
+    light = part.mean(-1) / max(float(part[h // 4 : -h // 4, w // 4 : -w // 4].mean()), 1e-4)
+    heart = np.array((150, 70, 46), np.float32) / 255
+    sap = np.array((214, 160, 108), np.float32) / 255
+    face = heart + (sap - heart) * smooth(0.55, 0.72, r)[..., None]
+    rings = 0.5 + 0.5 * np.cos(r * 118 + band(rng, h, w, 60, 60) * 2.5)
+    saw = band(rng, h, w, 3, 60)
+    face = face * (light * (1 - rings * 0.14 + saw * 0.06))[..., None]
+    out = part + (face - part) * wood[..., None]
+    return out, (saw * 0.5 - rings * 0.7) * wood
+
+
 def main(source, out_dir, land):
     albedo = np.asarray(Image.open(f"{source}/hp_village_kit_albedo.png").convert("RGB")).copy()
     normal = np.asarray(Image.open(f"{source}/hp_village_kit_relief.png").convert("RGB"))
@@ -178,6 +195,9 @@ def main(source, out_dir, land):
         work(1024 + (k // 8) * 512, (k % 8) * 512, 512, 512, 0.8,
              vale_stone if vale else cedar_stone, k < 8)
     work(2048, 0, 1024, 2048, 0.8, vale_lime if vale else cedar_daub)
+    if not vale:  # the two cut ends of the logs
+        work(3072, 2048, 512, 512, 1.0, cedar_end)
+        work(3072, 2560, 512, 512, 1.0, cedar_end)
 
     albedo[ly : ly + side, lx : lx + side] = lit
     normal[ly // factor : (ly + side) // factor, lx // factor : (lx + side) // factor] = lit_normal
