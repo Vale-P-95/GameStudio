@@ -52,6 +52,8 @@ var _rain_presets: Dictionary = {}
 var _showers: Dictionary = {}
 ## How much the distance takes the colour of the sky; under 0 the preset's own value stays.
 var _fog_aerial := -1.0
+## Distance fog: {"begin", "end" (m), "strength"}. Empty keeps the exponential fog.
+var _depth_fog: Dictionary = {}
 var _mist: ShaderMaterial
 
 
@@ -117,6 +119,8 @@ func apply() -> void:
 	)
 	env.fog_light_color = values["fog_color"]
 	env.fog_density = float(values["fog_density"])
+	if not _depth_fog.is_empty():
+		apply_depth_fog(env, _depth_fog, float(values["fog_density"]))
 	if _fog_aerial >= 0.0:
 		env.fog_aerial_perspective = _fog_aerial
 	_apply_sky(env, values, night)
@@ -130,6 +134,16 @@ func apply() -> void:
 		_last_hour = int(time_of_day)
 		_refresh_probes()
 		hour_changed.emit(_last_hour)
+
+
+## Haze that starts some way off and leaves the near ground clear. In this mode the density is
+## how opaque the far end gets, so the density of the keys is scaled by `strength`.
+static func apply_depth_fog(env: Environment, spec: Dictionary, density: float) -> void:
+	env.fog_mode = Environment.FOG_MODE_DEPTH
+	env.fog_depth_begin = float(spec.get("begin", 30.0))
+	env.fog_depth_end = float(spec.get("end", 400.0))
+	env.fog_depth_curve = 1.0
+	env.fog_density = clampf(density * float(spec.get("strength", 200.0)), 0.0, 0.92)
 
 
 ## Sun by day (east to west over the south), moon by night. `fade` goes to 0 at the horizon
@@ -220,6 +234,7 @@ func _load() -> bool:
 	_rain_presets = cycle.get("rain", {})
 	_showers = cycle.get("showers", {})
 	_fog_aerial = float(cycle.get("fog_aerial", -1.0))
+	_depth_fog = cycle.get("depth_fog", {})
 	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
 		_god_rays(_world.get("environment"), _world.get("sun"))
 	_shadows(_world.get("sun"))
