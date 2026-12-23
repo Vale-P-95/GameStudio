@@ -823,3 +823,81 @@ Le note citano anche due file interni del repository (`docs/tech/ottimizzazione-
 - Copre: capitoli su LOD, impostor, culling, shadow e pipeline (contenuto non letto nelle note)
 - Utile per: tutti; base teorica per LOD, impostor e culling
 - Inizio lettura: Capitoli su LOD, impostor e culling (cercarli nell'indice del libro)
+
+## letteratura, seconda passata (S2)
+
+Dettagli e tag [V]/[N]/[I]: [letteratura_2.md](letteratura_2.md).
+
+### S2-A. Instant Animated Grass
+- Autori: Ralf Habel, Michael Wimmer, Stefan Jeschke
+- Anno: 2007 (dalla bibliografia, non dalla pagina)
+- Tipo: preprint, TU Wien
+- Stato: letto (riassunto di pagina)
+- Link: https://www.cg.tuwien.ac.at/research/publications/2007/Habel_2007_IAG/Habel_2007_IAG-Preprint.pdf
+
+### S2-B. Interactive Grass Rendering Using Real-Time Tessellation
+- Autori: Klemens Jahrmann, Michael Wimmer
+- Anno: circa 2013 (non dichiarato)
+- Tipo: paper, TU Wien
+- Stato: letto (riassunto di pagina)
+- Link: https://www.cg.tuwien.ac.at/research/publications/2013/JAHRMANN-2013-IGR/JAHRMANN-2013-IGR-paper.pdf
+
+### S2-C. Responsive Real-Time Grass Rendering for General 3D Scenes
+- Autori: Klemens Jahrmann, Michael Wimmer
+- Anno: 2017
+- Venue: I3D 2017
+- Stato: letto (bozza)
+- Link: https://www.cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG/JAHRMANN-2017-RRTG-draft.pdf
+
+### S2-D. Rendering Countless Blades of Waving Grass (GPU Gems cap. 7)
+- Autore: Kurt Pelzer
+- Anno: 2004
+- Tipo: capitolo di libro, NVIDIA
+- Stato: letto (pagina web)
+- Link: https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-7-rendering-countless-blades-waving-grass
+
+### S2-E. Automatic Image Placement to Provide a Guaranteed Frame Rate
+- Autori: Daniel G. Aliaga, Anselmo Lastra
+- Anno: 1999
+- Venue: SIGGRAPH 1999
+- Stato: letto (PDF tramite riassunto)
+- Link: https://www.cs.purdue.edu/cgvlab/www/resources/papers/Aliaga-SIGGRAPH-1999-Automatic_Image_Placement_to_Provide_A_Guaranteed_Frame_Rate.pdf
+
+### S2-F. Advanced Geometrically Correct Shadows for Modern Game Engines (HFTS)
+- Autore: Jon Story (NVIDIA)
+- Anno: 2016
+- Tipo: slide
+- Stato: letto (slide, riassunto)
+- Link: https://developer.download.nvidia.com/gameworks/events/GDC2016/jstory_hfts.pdf
+
+### S2-G. Compact Precomputed Voxelized Shadows
+- Autori: Erik Sintorn, Viktor Kampe, Ola Olsson, Ulf Assarsson
+- Anno: 2014
+- Venue: ACM Transactions on Graphics 33(4)
+- Stato: letto (preprint)
+- Link: https://www.cse.chalmers.se/~d00sint/CompressedShadowsPreprint.pdf
+
+### S2-H. Real-Time Rendering and Animation of Vegetation
+- Autore: Ralf Habel
+- Anno: circa 2007-2010 (non dichiarato)
+- Tipo: paper, TU Wien
+- Stato: letto (riassunto di pagina)
+- Link: https://www.cg.tuwien.ac.at/research/publications/2010/Habel_RAV_2010/Habel_RAV_2010-paper.pdf
+
+### S2-I. Procedural grass rendering (mesh shaders)
+- Autore: Max Oberberger, con Carsten Faber, Bastian Kuth, Quirin Meyer
+- Anno: 2024
+- Tipo: articolo tecnico, AMD GPUOpen
+- Stato: letto (circa 90% del testo, riassunto)
+- Link: https://gpuopen.com/learn/mesh_shaders/mesh_shaders-procedural_grass_rendering/
+
+### S2-J. Interactive Wind and Vegetation in God of War
+- Autore: Sean Feeley (Sony Santa Monica)
+- Anno: 2019
+- Tipo: talk GDC, a pagamento
+- Stato: solo abstract (pagina a pagamento)
+- Link: https://gdcvault.com/play/1026036/Interactive-Wind-and-Vegetation-in
+
+### Non trovato in questa passata
+- JCGT, I3D 2024, HPG 2025: nessuna voce pertinente nei risultati di ricerca. Da cercare con titoli precisi.
+- GPU Gems capp. 6 e 16 (alberi, Crysis): compaiono nei risultati, non letti.
