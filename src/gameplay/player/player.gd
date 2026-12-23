@@ -61,6 +61,13 @@ var environment_speed_scale := 1.0
 var sprint_allowed := true
 ## Set by the level: height of the water surface under Wren, NAN on dry ground.
 var water_surface_y := NAN
+## Set by the level: true on a road Wren has walked before (D-062).
+var on_known_road := false
+## Sprint speed on a known road (m/s) and seconds to reach it, set by the level.
+var road_speed := 0.0
+var road_ramp := 0.6
+## How far into the road speed she is, 0 (sprint) to 1.
+var road_blend := 0.0
 
 var state := State.MOVE
 var input := PlayerInput.new()
@@ -388,6 +395,8 @@ func _process_move(delta: float) -> void:
 	if sprinting and not _sprinting:
 		Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
 	_sprinting = sprinting
+	if not sprinting:
+		road_blend = 0.0
 	if camera_rig != null:
 		camera_rig.sprinting = sprinting
 	if traversal.try_start(dir, on_floor):
@@ -397,7 +406,7 @@ func _process_move(delta: float) -> void:
 		_set_state(State.SKID)
 		return
 	var pace := stats.stroll_speed if input.walking else stats.walk_speed
-	var speed := (stats.sprint_speed if sprinting else pace) * environment_speed_scale
+	var speed := (_sprint_speed(sprinting, delta) if sprinting else pace) * environment_speed_scale
 	var accel := stats.acceleration * (1.0 if on_floor else stats.air_control)
 	velocity = MovementMath.approach(velocity, dir * speed, accel, delta)
 	_update_facing(dir, sprinting, delta)
@@ -446,6 +455,14 @@ func _process_move(delta: float) -> void:
 		_set_state(State.FORMULA)
 	elif input.block_held:
 		_set_state(State.BLOCK)
+
+
+## The sprint, faster on a known road while no creature is after her and she is dry.
+func _sprint_speed(sprinting: bool, delta: float) -> float:
+	var fast := sprinting and on_known_road and environment_speed_scale >= 1.0
+	fast = fast and road_speed > stats.sprint_speed and not is_in_combat()
+	road_blend = move_toward(road_blend, 1.0 if fast else 0.0, delta / maxf(road_ramp, 0.01))
+	return lerpf(stats.sprint_speed, maxf(road_speed, stats.sprint_speed), road_blend)
 
 
 func _update_facing(move_dir: Vector3, sprinting: bool, delta: float, speed_scale := 1.0) -> void:

@@ -39,3 +39,10 @@ func test_the_level_places_the_fires_the_saw_and_the_creak() -> void:
 	assert_int(world.find_children("Crackle", "", true, false).size()).is_equal(7)
 	for spot_name: String in ["YardBed", "FarSaw", "CedarCreak"]:
 		assert_int(world.find_children(spot_name, "", true, false).size()).is_equal(1)
+	# The level is slow to build: its other sound, the squonk that sobs in the glen, is checked here.
+	var squonk := world.get_node_or_null(^"Squonk") as Squonk
+	assert_object(squonk).is_not_null()
+	var glen := world.layout.poi_position("C05a")
+	assert_float(squonk.global_position.x).is_equal_approx(glen.x, 0.01)
+	assert_float(squonk.global_position.z).is_equal_approx(glen.z, 0.01)
+	assert_float(squonk.global_position.y).is_equal_approx(world.height_at(glen.x, glen.z), 0.5)

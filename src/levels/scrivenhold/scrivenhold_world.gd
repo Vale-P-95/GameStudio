@@ -1,0 +1,223 @@
+## Scrivenhold, the capital of the Chancellery, built at runtime from `scrivenhold_layout.json`
+## (design/levels/scrivenhold/scrivenhold-level-design.md): the camp outside the walls, the gate of
+## the guardians, the avenue that climbs five terraces beside its canal, the market on two levels
+## and the clock garden that joins them. It reuses the generic parts of StillmereWorld.
+class_name ScrivenholdWorld
+extends StillmereWorld
+
+const DATA_DIR := "res://src/levels/scrivenhold/data/"
+const OBJECTS_PATH := DATA_DIR + "scrivenhold_objects.json"
+const ASSET_DIR := "res://assets/art/3d/environments/scrivenhold/"
+## Index of the ground layers in `_terrain_layers`.
+const LAYER_GRAVEL := 2
+const LAYER_COBBLE := 3
+const LAYER_PAVING := 4
+## Ground layer of the names used by the `paved` list of the layout.
+const PAVED_LAYERS := {"cobble": LAYER_COBBLE, "paving": LAYER_PAVING}
+## Half width of the painted band and of its soft border, by path kind (m). The streets are
+## paved already by the `paved` areas.
+const PAINTED_PATHS := {"road": [2.0, 1.8], "trail": [0.8, 1.1]}
+const GROUND_UV_SCALE := 0.16
+const STONE_UV_SCALE := 0.34
+const GROUND_NORMAL_DEPTH := 1.0
+const TINTS: Dictionary[int, Color] = {
+	0: Color(0.86, 0.84, 0.62),
+	LAYER_GRAVEL: Color(0.90, 0.86, 0.78),
+	LAYER_COBBLE: Color(0.40, 0.46, 0.60),
+	LAYER_PAVING: Color(0.50, 0.49, 0.52),
+}
+## Ink-blue water between stone banks, still enough to mirror the lamps.
+const CANAL_LOOK := {
+	"deep_color": Color("#101A48"),
+	"shallow_color": Color("#27407C"),
+	"foam_color": Color("#C6D2F0"),
+	"depth_fade": 1.4,
+	"alpha_shallow": 0.86,
+	"alpha_deep": 0.97,
+	"sky_shine": 0.22,
+	"foam_distance": 0.05,
+	"foam_strength": 0.2,
+	"wave_scale": 0.22,
+	"wave_strength": 0.22,
+	"reflection_strength": 0.45,
+}
+const CITY_BED := "res://audio/ambience/amb_scrivenhold_01.ogg"
+const CANAL_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
+const LOCK_REACH := 30.0
+## Pieces of the street that keep the rain: they mirror the lamps.
+const WET_PIECES: Array[String] = [
+	"hold_cobbles_400",
+	"hold_cobbles_400_b",
+	"hold_kerb_400",
+	"hold_paving_grey",
+	"hold_grand_stairs",
+	"hold_stair_block_160",
+	"hold_stair_block_320",
+]
+## The light stone of the kit under the blue evening of the avenue.
+const WET_TINT := Color(0.74, 0.80, 0.95)
+const WETNESS := 0.85
+## The market is dry and in full sun: its pale slabs lean to grey, or they burn out.
+const MARKET_PIECES: Array[String] = ["hold_paving_a", "hold_paving_b"]
+const MARKET_TINT := Color(0.80, 0.79, 0.84)
+## Glow of the glass of the street lamps.
+const LAMP_GLASS := 6.0
+const DRESSED := "scrivenhold_stone"
+
+var objects: ObjectPlacer
+
+
+func _ready() -> void:
+	super._ready()
+	# The rows of houses hide most of the city from the streets.
+	get_viewport().use_occlusion_culling = true
+
+
+func _exit_tree() -> void:
+	get_viewport().use_occlusion_culling = false
+
+
+func _init() -> void:
+	# The streets are narrow: a shorter reach of the shadows is lighter and finer.
+	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	shadow_distance = 120.0
+	layout_path = DATA_DIR + "scrivenhold_layout.json"
+	heightmap_path = DATA_DIR + "scrivenhold_height.r16"
+	lighting_path = DATA_DIR + "scrivenhold_light_presets.json"
+	dressing_path = DATA_DIR + "scrivenhold_dressing.json"
+	landing_path = ""
+	spawn_poi = "K01"
+	start_preset = "hold_dusk"
+	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
+	ground.painted_paths = PAINTED_PATHS
+	ground.path_layer = LAYER_GRAVEL
+	ground.bare_layers = [LAYER_COBBLE, LAYER_PAVING]
+
+
+## Meadow outside the walls and in the clock garden, slate on steep ground, gravel on the road,
+## cobbles of the avenue, warm paving of the market.
+func _terrain_layers() -> Array:
+	return [
+		["terrace", Color("#7F9A4E")],
+		["slate", Color("#6C7FA3")],
+		["gravel", Color("#8E8778")],
+		["cobble", Color("#8E8C86")],
+		["hp_paving", Color("#C2B8A3")],
+	]
+
+
+func _make_terrain_assets() -> Terrain3DAssets:
+	var assets := super._make_terrain_assets()
+	for i in assets.get_texture_count():
+		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
+		asset.uv_scale = STONE_UV_SCALE if i >= LAYER_COBBLE else GROUND_UV_SCALE
+		asset.normal_depth = GROUND_NORMAL_DEPTH
+		asset.albedo_color = TINTS.get(i, Color.WHITE)
+	return assets
+
+
+func _paint_ground() -> void:
+	ground.paint_paths()
+	for area: Array in layout.data["paved"]:
+		var low := Vector2(area[0], area[1])
+		var high := Vector2(area[2], area[3])
+		var corners := [[low.x, low.y], [high.x, low.y], [high.x, high.y], [low.x, high.y]]
+		ground.paint_area(corners, PAVED_LAYERS[area[4]])
+
+
+func _build_level_content() -> void:
+	# Barrels, carts and benches come from the Hollow Plains, the camp fire from the Cedar Deep.
+	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
+	kinds.merge(ObjectPlacer.load_kinds(CedarDeepWorld.OBJECTS_PATH), true)
+	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	objects = ObjectPlacer.new()
+	objects.name = "Objects"
+	add_child(objects)
+	objects.build(layout.data["objects"], kinds, height_at)
+	_dress_the_stone()
+	_build_occluders()
+	VillageLights.build(objects, layout.data, height_at)
+	WetStreet.build(self, layout.data)
+	LevelDecks.build(self, layout.data["decks"])
+	_build_canal()
+	_build_locks()
+	var bed := LandAudio.new()
+	bed.name = "LandAudio"
+	bed.ambience = load(CITY_BED)
+	add_child(bed)
+
+
+## The materials of the city: wet stone on the avenue, since it has just rained, greyer slabs in
+## the market, brighter glass in the street lamps.
+func _dress_the_stone() -> void:
+	for piece in WET_PIECES:
+		_retouch(piece, WET_TINT, "wet", WETNESS)
+	for piece in MARKET_PIECES:
+		_retouch(piece, MARKET_TINT, "wet", 0.0)
+	_retouch("hold_street_lamp", Color.WHITE, "glow_energy", LAMP_GLASS)
+
+
+## Gives the solid surfaces of a piece their own copy of the kit material.
+func _retouch(piece: String, tint: Color, key: String, value: float) -> void:
+	for level in KitLibrary.LOD_SUFFIXES.size():
+		var mesh := KitLibrary.mesh(piece, level)
+		for i in mesh.get_surface_count():
+			var before := mesh.surface_get_material(i) as ShaderMaterial
+			if before != null and before.resource_name == KitLibrary.SOLID_MATERIAL:
+				var after := KitSurface.tinted(before, tint)
+				after.set_shader_parameter(key, value)
+				# The name marks the work as done: the meshes stay in memory between two visits.
+				after.resource_name = DRESSED
+				mesh.surface_set_material(i, after)
+
+
+## Plain boxes inside the houses, [middle, size, yaw]: what stands behind them is not drawn.
+func _build_occluders() -> void:
+	var holder := Node3D.new()
+	holder.name = "Occluders"
+	add_child(holder)
+	for spec: Array in layout.data["occluders"]:
+		var box := BoxOccluder3D.new()
+		box.size = Vector3(spec[1][0], spec[1][1], spec[1][2])
+		var occluder := OccluderInstance3D.new()
+		occluder.occluder = box
+		occluder.position = Vector3(spec[0][0], spec[0][1], spec[0][2])
+		occluder.rotation.y = deg_to_rad(float(spec[2]))
+		holder.add_child(occluder)
+
+
+## One sheet of water for each stretch of the canal, between two locks.
+func _build_canal() -> void:
+	var material := StorybookAtmosphere.make_water_material("ford")
+	for key: String in CANAL_LOOK:
+		material.set_shader_parameter(key, CANAL_LOOK[key])
+	for i in layout.data["canal"].size():
+		var reach: Dictionary = layout.data["canal"][i]
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(float(reach["width"]), float(reach["south"]) - float(reach["north"]))
+		plane.subdivide_depth = 12
+		var water := MeshInstance3D.new()
+		water.name = "Canal%d" % i
+		water.mesh = plane
+		water.material_override = material
+		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var middle := (float(reach["south"]) + float(reach["north"])) * 0.5
+		water.position = Vector3(float(reach["x"]), float(reach["y"]), middle)
+		add_child(water)
+
+
+func _build_locks() -> void:
+	var falls: Array = layout.data["falls"]
+	for i in falls.size():
+		var spec: Dictionary = falls[i]
+		var fall := Waterfall.new()
+		fall.name = "LockFall%d" % i
+		fall.position = Vector3(float(spec["x"]), float(spec["top"]), float(spec["z"]))
+		fall.setup(float(spec["width"]), float(spec["top"]) - float(spec["foot"]), 0.0, false)
+		add_child(fall)
+		var spot := LandSpot.new()
+		spot.stream = load(CANAL_BED)
+		spot.position = Vector3(float(spec["x"]), float(spec["foot"]) + 0.5, float(spec["z"]))
+		spot.max_distance = LOCK_REACH
+		spot.unit_size = LOCK_REACH / 8.0
+		add_child(spot)

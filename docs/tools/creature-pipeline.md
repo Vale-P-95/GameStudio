@@ -322,6 +322,7 @@ numpy, si controlla in pochi secondi e solo alla fine si scrive in Blender. Segu
 | --- | --- |
 | `motore.py` | curve morbide, scheletro, zampe piantate con IK a due ossa e tallone che si alza da solo, `Settle` (testa, coda e pancia seguono in ritardo e non entrano nel terreno) |
 | `clip_quadrupede.py` | `Idle`, `Walk`, `Run`, `Hit`, `Yield`, `Roar`, `TiredIdle`, `TiredWalk` e gli attacchi `cornata`, `spazzata`, `carica` |
+| `clip_squonk.py` | esempio di clip di carattere, senza combattimento: `Weep`, `Notice`, `Tremble`, `Melt` con occhi, palpebre, orecchie e mento |
 | `clip_tarantasio.py` | Drago basso da 18 m: camminata con l'onda della colonna, mandibola, morsi, coda, fiato, schianto e carica |
 | `cerca_galoppo.py` | cerca oscillazione e beccheggio del galoppo in cui le zampe arrivano a terra senza allungarsi; il risultato va in `run_body` |
 | `controlla_clip.py` | limiti: 50° in 1/60 s per osso, 0,15 m/s di scivolamento, 0,06 m di errore delle zampe, 0,05 m di corpo nel terreno |
@@ -336,6 +337,8 @@ python controlla_clip.py hodag.npz clip_quadrupede ../examples/hodag/hodag_rig.t
 blender -b hodag_parti.blend -P esporta_clip.py -- --npz hodag.npz --modulo clip_quadrupede \
   --config ../examples/hodag/hodag_rig.toml --out hodag_clip.blend --glb-out hodag_rigged.glb --tired-out hodag_tired.glb
 ```
+
+**Zampe corte e pose basse.** `Settle(..., arm=(davanti, dietro))` cambia il braccio con cui testa e coda reagiscono, per i corpi piccoli.
 
 **Una clip per attacco.** In `[clips.attacchi.<movimento>]` si scrivono il nome, uguale ad `AttackData.id`, e i tempi di anticipazione, colpo e
 recupero, uguali a quelli dell'attacco. `CreatureAnimator` usa quella clip se c'è, altrimenti `Attack`. `Roar` parte con il muggito.

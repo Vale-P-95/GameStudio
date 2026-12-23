@@ -115,7 +115,7 @@ Viaggio rapido solo tra riposi già letti.
 Anello di 735 m con **sei indizi** (C04d-C04i) a distanza regolare (circa 120 m, cioè uno ogni 25-30 s di giro) e un nuovo indizio ogni 90 s di permanenza (proposta 2 del pacing): un segno d'ascia, un cappotto rovesciato, muschio al contrario, un ceppo senza ombra, voci dei boscaioli, sale. Si esce dopo l'offerta al ceppo di pane e sale (C04c) o rovesciando il cappotto (S-BO2). **C04b** moglie del boscaiolo (`c5_leshy_wife`); **C04a** tratto della tempesta A2 (`a2_storm`). Il labirinto non ha nemici e non è un muro: l'uscita C04j si apre in modo leggibile.
 
 ### 3.3 Squonk Glen (5.3) e campo dei boscaioli (5.4)
-**C05a** `c5_squonk`, **C05b** il sacco (S-BO1). **C06a** `c5_old_cutters` (Annotate), **C06b** R2, **C06c** sorgente del campo, **C06d** scivolo.
+**C05a** `c5_squonk` (al crepuscolo lo squonk vero, in cinque punti intorno al centro), **C05b** il sacco (S-BO1). **C06a** `c5_old_cutters` (Annotate), **C06b** R2, **C06c** sorgente del campo, **C06d** scivolo.
 
 ### 3.4 Watchman's Path e Watch Ridge (5.5)
 Salita con due ponti di corda (C07a, C07d) e una superficie segnata da arrampicare (C07b): è il solo punto dove il mondo marca l'arrampicata. **C07c** giovane boscaiolo (`c5_sasabonsam_warning`), **C07e** arena (`c5_sasabonsam_after`), **C07f** ramo basso.

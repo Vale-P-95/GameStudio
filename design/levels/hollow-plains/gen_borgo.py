@@ -133,10 +133,10 @@ def place(s, rng):
     house("castle_keep", *KEEP["at"], -30, cellar=True)           # lo spigolo crollato guarda la salita
     put("castle_arch_great", 15.0, 4.6, 14)
     crests(s)
-    house("house_hill", -19.8, 29.4, 2)
-    house("house_wavy", -7.4, 28.9, -4)
-    house("house_stepped", -17.4, 17.6, -8)
-    house("house_aframe", -5.6, 15.8, 8)
+    house("house_hill", -21.8, 29.4, 2, s=1.3)        # interni piu' ampi (Valerio, 23/12/2026)
+    house("house_wavy", -7.4, 28.9, -4, s=1.3)
+    house("house_stepped", -17.4, 17.6, -8, s=1.4)
+    house("house_aframe", -5.6, 15.8, 8, s=1.4)
     house("dovecote", 4.4, 7.4, 0)
     house("apiary", APIARY[0] + 0.6, APIARY[1] - 1.4, -26, s=1.25)       # la cupola di paglia si legge dalla scala
     for deg in (-62, -40, -18, 6, 30):                             # arnie sfuse sul bordo dell'orto rotondo
@@ -150,7 +150,7 @@ def place(s, rng):
     for u, v, deg, size, kind in [GARDENS[0], GARDENS[1], GARDENS[2], GARDENS[3], GARDENS[4],
                                   (14.6, 27.4, -20, 0.8, "_herbs"), (19.4, 28.4, 10, 0.75, "")]:
         put("garden_plot" + kind, u, v, deg, 1.5, size)
-    put("washing_line", -13.6, 34.2, 4)
+    put("clothesline_6", -13.6, 34.2, 4)
     put("clothesline_6", -10.8, 19.8, 60)
     for k, u, v, deg in [("woodpile", -13.6, 30.4, 0), ("woodpile", -1.6, 13.8, 0), ("woodpile", -26.4, 31.4, 80), ("woodpile", 8.2, 9.4, 70), ("well", -12.2, 22.6, 0),
                          ("barrel_water", -14.6, 32.6, 0), ("barrel", -2.6, 32.2, 0), ("bench", -18.0, 34.0, 0), ("table_set", -23.6, 20.2, 20), ("big_jar", -21.6, 22.0, 0),
@@ -176,7 +176,7 @@ def place(s, rng):
 def worn(rng):
     """Erba bassa e terra calpestata: (x, z, raggio, forza 0-1) attorno agli orti, davanti alle porte e a chiazze."""
     spots = [(u, v, 2.7, 0.75) for u, v, *_ in GARDENS]
-    spots += [(u, v, 2.4, 0.6) for u, v in ((-19.8, 33.4), (-7.4, 32.6), (-17.4, 21.8), (-5.6, 20.4), (4.4, 10.8))]
+    spots += [(u, v, 2.4, 0.6) for u, v in ((-21.8, 34.2), (-7.4, 33.4), (-17.4, 23.4), (-5.6, 22.2), (4.4, 10.8))]
     spots += [(-13.6, 34.4, 3.4, 0.35), (-12.6, 21.6, 3.2, 0.4)]
     for _ in range(46):                                           # chiazze basse sparse sui ripiani e sul pendio
         spots.append((rng.uniform(-34, 34), rng.uniform(-6, 62), rng.uniform(1.4, 3.6), rng.uniform(0.16, 0.42)))

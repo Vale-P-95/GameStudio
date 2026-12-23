@@ -398,6 +398,15 @@ msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "La pagina di questa cosa non parla di draghi."
 
+msgid "UI.LESHY.STUMP"
+msgstr "[{key}] Fermati al ceppo"
+
+msgid "UI.LESHY.COAT"
+msgstr "[{key}] Metti il cappotto al rovescio"
+
+msgid "UI.LESHY.PAGE"
+msgstr "[{key}] Scrivi il leshy nel Bestiario"
+
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Parla"
 
@@ -1357,3 +1366,120 @@ msgstr "Non respirare dove le canne ingialliscono. Affrontala dove l’acqua è 
 msgctxt "dialogue"
 msgid "And when it’s over, look at what’s left of your page. Then come and tell me it’s enough."
 msgstr "E quando è finita, guarda cosa resta della tua pagina. Poi vieni a dirmi che basta."
+
+msgctxt "dialogue"
+msgid "Wife"
+msgstr "Moglie"
+
+msgctxt "dialogue"
+msgid "Two days. I can hear them calling. I walk toward them and come out where I went in."
+msgstr "Due giorni. Li sento chiamare. Vado verso di loro ed esco da dove sono entrata."
+
+msgctxt "dialogue"
+msgid "“Leshy. Misleads.” That is the whole page."
+msgstr "«Leshy. Svia.» La pagina è tutta qui."
+
+msgctxt "dialogue"
+msgid "My mother left bread and salt on a stump before she ever picked a mushroom."
+msgstr "Mia madre lasciava pane e sale su un ceppo prima di cogliere un solo fungo."
+
+msgctxt "dialogue"
+msgid "And if you got turned round anyway, you put your coat on inside out. Then the path came back."
+msgstr "E se finivi lo stesso a girare in tondo, ti mettevi il cappotto al rovescio. Allora il sentiero tornava."
+
+msgctxt "dialogue"
+msgid "A man stands among the trunks. Moss for a beard. His coat is on backwards. He casts no shadow."
+msgstr "Un uomo sta in piedi tra i tronchi. Ha il muschio per barba e il cappotto messo al contrario. Non fa ombra."
+
+msgctxt "dialogue"
+msgid "Leave bread and salt on the stump"
+msgstr "Lascia pane e sale sul ceppo"
+
+msgctxt "dialogue"
+msgid "He looks at the bread a long time. Then he steps aside, and there is a path where he stood."
+msgstr "Guarda il pane a lungo. Poi si fa da parte, e dove stava c’è un sentiero."
+
+msgctxt "dialogue"
+msgid "Three woodcutters stumble out of it, hoarse and ashamed."
+msgstr "Ne escono tre boscaioli, malfermi, senza voce e pieni di vergogna."
+
+msgctxt "dialogue"
+msgid "Turn your coat inside out"
+msgstr "Mettiti il cappotto al rovescio"
+
+msgctxt "dialogue"
+msgid "He laughs, soundlessly, like wind in a hedge. The path comes back. He is gone."
+msgstr "Ride senza suono, come vento in una siepe. Il sentiero torna. Lui non c’è più."
+
+msgctxt "dialogue"
+msgid "He protects those who leave something. That was never written."
+msgstr "Protegge chi lascia qualcosa. Questo non l’aveva mai scritto nessuno."
+
+msgid "UI.TRAVEL.OPEN"
+msgstr "Chiedi alle guide"
+
+msgid "UI.TRAVEL.TITLE"
+msgstr "Dove si va?"
+
+msgid "UI.TRAVEL.PURSE"
+msgstr "La guida chiede {fare} monete. Ne hai {coins}."
+
+msgid "UI.TRAVEL.STAY"
+msgstr "Resta qui"
+
+msgid "UI.TRAVEL.LAND.STILLMERE"
+msgstr "Stillmere"
+
+msgid "UI.TRAVEL.LAND.CEDAR_DEEP"
+msgstr "Cedar Deep"
+
+msgid "UI.TRAVEL.LAND.HOLLOW_PLAINS"
+msgstr "Hollow Plains"
+
+msgid "UI.TRAVEL.LAND.EIGHT_VALES"
+msgstr "Eight Vales"
+
+msgid "UI.TRAVEL.LAND.FLOE"
+msgstr "Il Floe"
+
+msgid "UI.TRAVEL.REFUGE.S04f"
+msgstr "Il fuoco della lettura"
+
+msgid "UI.TRAVEL.REFUGE.S06f"
+msgstr "Il fuoco dei boscaioli"
+
+msgid "UI.TRAVEL.REFUGE.S08a"
+msgstr "Il campo del mandriano"
+
+msgid "UI.TRAVEL.REFUGE.S09c"
+msgstr "La lanterna del santuario"
+
+msgid "UI.TRAVEL.REFUGE.C02a"
+msgstr "Il rifugio"
+
+msgid "UI.TRAVEL.REFUGE.C03c"
+msgstr "Il fuoco della segheria"
+
+msgid "UI.TRAVEL.REFUGE.C06b"
+msgstr "Il fuoco del campo"
+
+msgid "UI.TRAVEL.REFUGE.C08a"
+msgstr "La conca del cacciatore"
+
+msgid "UI.TRAVEL.REFUGE.V03"
+msgstr "Il riparo del viandante"
+
+msgid "UI.TRAVEL.REFUGE.V10"
+msgstr "La sosta del villaggio"
+
+msgid "UI.TRAVEL.REFUGE.I04"
+msgstr "La sala d'ossa"
+
+msgid "UI.TRAVEL.REFUGE.HP05b"
+msgstr "La sosta della cantina"
+
+msgid "UI.TRAVEL.REFUGE.HP06b"
+msgstr "Il riparo della via est"
+
+msgid "UI.TRAVEL.REFUGE.HP09"
+msgstr "Il riparo"

@@ -418,7 +418,7 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Sasabonsam con scheletro e fate leggere (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 17 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
-- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) e cinque suoni del legno sintetizzati (`tools/audio/bough_crack.py`, `audio/sfx/sfx_sasabonsam_bough_*.wav`), provvisori. Nessuna generazione, nessun credito.
+- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) ; i suoni del legno, prima sintetici, sono stati sostituiti lo stesso giorno (riga sotto). Nessuna generazione, nessun credito.
 
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
@@ -426,3 +426,54 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 ### Video di riferimento per l'arco di Wren (23/12/2026)
 - Higgsfield `seedance_2_0_mini`, 720p, 5 s, 5 crediti (job `e4ae0b49-602a-43ae-a2cf-6972e59ed49b`, immagine di partenza `204093cb-d2fe-4aa2-8e8b-a079d8220270`). Solo riferimento per le pose scritte a mano in `wren_blade_combat.py`: il video non entra nel gioco. Termini: piano Higgsfield dell'utente, uso commerciale come da termini del servizio.
 - Prompt completo: "Motion-capture reference footage, ARCHERY SHOT CYCLE, of the exact character in the start image: a slim young adult of average height (about 1.70 m, roughly 6.5 heads tall), short tousled dark brown hair, brown scarf wrapped at the neck, long cream-white split-tail coat with buttons, brown leather bracers, loose cream trousers, ankles wrapped in cream cloth with brown straps, brown leather shoes, pouches and a shoulder strap, a quiver full of arrows and a curved hook blade carried on the back. The bow is a short wooden recurve hunting bow with a pale grip wrap and a single thin string; it stays in the LEFT hand for the whole clip, never changes hand, never changes length, never disappears, and its limbs flex only slightly when drawn. Arrows are drawn and loosed with the RIGHT hand only, one arrow, thin wooden shaft with small fletching, always straight and fully visible. CAMERA: completely locked off, static tripod, pure side view of the character's right side at waist height, long lens, no pan, no zoom, no cuts, no shake; the full body from hair to soles and the whole bow stay inside the frame with margin. The character faces screen right for the whole clip and aims at a target far off screen to the right. BACKGROUND: the same flat neutral grey studio backdrop and soft even light, no scenery, no floor texture, no props, no effects, no motion trails, no text, no logos, no motion blur. PERFORMANCE, one continuous take, realistic weight and balance, smooth arcs: (1) 0.0-0.6 s: stand relaxed, then step the left foot forward into a solid side-on archer stance, feet shoulder width apart, knees soft. (2) 0.6-1.3 s: the right hand reaches back to the quiver, takes one arrow, brings it over to the bow and nocks it on the string, eyes following the hands. (3) 1.3-2.4 s: the left arm raises the bow upright to shoulder height, arm almost straight, while the right hand draws the string smoothly back to the corner of the mouth, right elbow high and level behind the head, chest open, shoulders down, back muscles working. (4) 2.4-3.2 s: hold at full draw, still and focused, head upright looking down the arrow with a little breathing. (5) 3.2-3.5 s: clean release, the arrow flies off screen to the right, the right hand slips back past the ear, the bow arm stays up and the bow rocks slightly forward. (6) 3.5-5.0 s: follow through, then lower the bow smoothly and relax into a ready posture. The head and gaze move naturally with the torso; planted feet do not slide or float; coat tails, scarf and quiver follow with believable delay. No extra limbs, no extra bows or arrows, no deformation of hands, face or clothing."
+
+### Oggetti delle case e stanze, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+
+| Asset | Richiesta (gli effetti finiscono con «Dry close recording, instant attack, no music, no voice.», le stanze con «no music, no voices.») |
+|---|---|
+| `prop_wood_lift` | A small solid wooden stool lifted off a plank floor, one short dry wooden scrape and knock. |
+| `prop_wood_set` | A small solid wooden object set down on an oak table, one single warm round wooden tok. |
+| `prop_wicker` | An empty wicker basket picked up by hand, one short dry creak of woven willow. |
+| `prop_metal_lift` | A heavy pewter tankard lifted off a wooden table, one soft dull metallic clink. |
+| `prop_metal_set` | A heavy pewter tankard set down on a wooden table, one solid low metal thunk. |
+| `prop_key` | One old iron key picked up from a wooden shelf, a brief small iron jingle against its ring. |
+| `prop_ceramic_lift` | A glazed clay jug lifted from a wooden shelf, one short gritty earthenware scrape. |
+| `prop_ceramic_set` | A clay bowl set down on a wooden table, one dull ceramic clunk. |
+| `prop_glass` | A thick glass bottle set down on a wooden table, one short clear glass knock with a little liquid inside. |
+| `prop_cloth` | A folded linen cloth picked up, one soft short fabric rustle. |
+| `prop_leather` | A pair of old leather boots set down on a plank floor, one soft double leather thud. |
+| `prop_coins` | A small handful of copper coins scooped off a wooden table, one quick bright clink. |
+| `prop_wax` | A wax candle pulled off a wooden holder, one small dull waxy tap. |
+| `prop_quill` | A goose feather quill pulled out of an ink pot, one light tap on the glass rim. |
+| `prop_food` | A fresh apple set down on a wooden table, one soft short thud. |
+| `amb_room_cellar` | Room tone of a small stone cellar: still cold air, one water drip every few seconds echoing softly on stone. Quiet, seamless loop. |
+| `amb_room_smithy` | Room tone of a blacksmith's forge at rest: a low glowing coal fire breathing, small coal ticks, cooling iron pinging once in a while. Seamless loop, no hammering. |
+| `amb_room_tower` | Inside the top room of a wooden watch tower: gentle wind passing through open windows, beams creaking softly once in a while. Seamless loop. |
+| `amb_room_barn` | Room tone of a large wooden barn full of grain sacks: hollow still air, straw rustling faintly, a wood creak, a pigeon cooing once far up in the rafters. Seamless loop. |
+
+| `prop_rope_set` | A heavy bundle of thick rope dropped flat on a wooden floor, one dull soft thud. |
+| `prop_rope_lift` (due versioni) | A thick ship rope pulled tight, one short low creak of twisted fibres under tension. |
+| `prop_rope_lift` (una versione) | A coarse hemp rope sliding quickly through a gloved hand, one short dry swish. |
+| `amb_room_inn_night` | An empty old wooden inn room at quiet hours: a fireplace crackling gently, a floorboard or chair creaking now and then. Seamless loop, no people. |
+| `amb_room_inn_quiet` | A small quiet tavern where just two or three people talk in low relaxed voices at a far table, warm wooden room, unintelligible words. Seamless loop. |
+| `amb_room_inn_evening` | A lively medieval village tavern: cheerful crowd chatter, wooden spoons in clay bowls, mugs and plates clinking, an occasional hearty laugh. Seamless loop. |
+
+`prop_bucket_set` riusa la versione scelta del secchio al pozzo.
+
+### Squonk vivo nella radura (23/12/2026)
+- Nessun credito Higgsfield: occhi, palpebre, lacrime, scheletro e 7 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/squonk/README.md`).
+- `audio/sfx/sfx_squonk_sob_01.wav`: ElevenLabs `eleven_text_to_sound_v3` (versione 1, scelta da Valerio il 23/12). Prompt: "A small shy forest creature quietly sobbing and sniffling, wet tiny hiccups, fine drips of tears falling on leaves. Gentle, sad, animal not human. Dry close isolated game SFX, instant attack, no music, no voice."
+
+### Leshy con scheletro e oggetti dei suoi indizi (23/12/2026)
+- Nessuna generazione, nessun credito: scheletro, pesi e 11 clip scritti in Blender e numpy sul modello già registrato (`assets/art/concept/creatures/leshy/README.md`); quattro oggetti costruiti e simulati in Blender (`assets/art/3d/environments/cedar_deep/leshy_clues/`, script `tools/creature_pipeline/examples/leshy/indizi.py`); ritratto dei dialoghi `assets/ui/portraits/wife.png` scattato in Godot da una figura già registrata.
+
+### Suoni di Sasabonsam, uomo selvatico, leshy e fate (23/12/2026)
+- 39 suoni `audio/sfx/sfx_sasabonsam_*.wav`, 4 `sfx_wild_man_*.wav`, 6 `sfx_leshy_*.wav` (struck, sniff, step, woodpecker, brook, voices) e 2 `sfx_fairy_pass_*.wav`, ElevenLabs `eleven_text_to_sound_v3` (influenza 0,5), scelti da Valerio tra le versioni generate il 22 e 23/12. Creak, snap e thud del ramo sostituiscono i sintetici. Prompt completi in `assets/ai-generated/prompts/audio-sasabonsam-uomo-selvatico-2026-12-23.md`.
+
+### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
+- Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).
+
+### Scrivenhold, suono di città scelto il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |

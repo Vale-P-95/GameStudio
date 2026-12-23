@@ -322,3 +322,5 @@ design/levels/cedar-deep/__pycache__/
 # Texture che Godot estrae dai .glb con immagini WebP (i .png estratti hanno la stessa sorte)
 assets/**/*_T_*.webp
 assets/**/*_T_*.webp.import
+assets/**/*_T_*.jpg
+assets/**/*_T_*.jpg.import

@@ -1,0 +1,209 @@
+{
+ "source": "design/levels/scrivenhold/scrivenhold-level-design.md. Numeri di ambientazione, non di gioco",
+ "seed": 1213,
+ "clearings": {},
+ "auto_slope": 0.85,
+ "patches": {
+  "metres": 60,
+  "strength": 0.8,
+  "saturation": 0.95,
+  "zone_strength": 0.0,
+  "bare": 0.35,
+  "bare_color": "#9A8A6E",
+  "gold": [
+   1.05,
+   1.02,
+   0.92
+  ],
+  "olive": [
+   0.93,
+   0.98,
+   0.86
+  ],
+  "sienna": [
+   1.03,
+   0.97,
+   0.9
+  ]
+ },
+ "ground": {
+  "meadow_color": "#A9AC62",
+  "meadow_from_to": [
+   60,
+   160
+  ],
+  "meadow_strength": 0.6,
+  "blend_sharpness": 0.6,
+  "relief": 0.8
+ },
+ "grass_rings": [
+  {
+   "litter": true,
+   "seed": 1213,
+   "cell": 5,
+   "reach": 4,
+   "per_cell": 30,
+   "scale": [
+    0.8,
+    1.8
+   ],
+   "kinds": [
+    "pebbles",
+    "pebbles",
+    "stones",
+    "twigs",
+    "straw",
+    "straw",
+    "leaves"
+   ],
+   "fade_out": [
+    15,
+    21
+   ],
+   "colours": {
+    "stone": "#94867A",
+    "wood": "#7A5C48",
+    "straw": "#E0BC78",
+    "leaf": "#B87840"
+   }
+  },
+  {
+   "seed": 1213,
+   "cell": 5,
+   "reach": 3,
+   "per_cell": 54,
+   "scale": [
+    0.8,
+    1.25
+   ],
+   "clump_metres": 14,
+   "kinds": [
+    "dry",
+    "meadow",
+    "tall",
+    "barley"
+   ],
+   "fade_out": [
+    13,
+    18
+   ],
+   "freshness": 0.4,
+   "sway": 0.13,
+   "colours": {
+    "root": "#5E6038",
+    "body": "#93A050",
+    "tip": "#C2C070",
+    "fresh": "#7E9A4C",
+    "ear": "#D2C684"
+   }
+  },
+  {
+   "seed": 1213,
+   "cell": 12,
+   "reach": 4,
+   "per_cell": 125,
+   "scale": [
+    0.95,
+    1.45
+   ],
+   "clump_metres": 14,
+   "kinds": [
+    "mid_dry",
+    "mid_meadow",
+    "mid_tall",
+    "mid_barley"
+   ],
+   "fade_in": [
+    12,
+    17
+   ],
+   "fade_out": [
+    42,
+    54
+   ],
+   "freshness": 0.4,
+   "sway": 0.13,
+   "colours": {
+    "root": "#5E6038",
+    "body": "#93A050",
+    "tip": "#C2C070",
+    "fresh": "#7E9A4C",
+    "ear": "#D2C684"
+   }
+  },
+  {
+   "seed": 1213,
+   "cell": 32,
+   "reach": 4,
+   "per_cell": 300,
+   "scale": [
+    1.05,
+    1.65
+   ],
+   "clump_metres": 14,
+   "kinds": [
+    "far"
+   ],
+   "fade_in": [
+    40,
+    52
+   ],
+   "fade_out": [
+    105,
+    140
+   ],
+   "freshness": 0.4,
+   "sway": 0.13,
+   "colours": {
+    "root": "#5E6038",
+    "body": "#93A050",
+    "tip": "#C2C070",
+    "fresh": "#7E9A4C",
+    "ear": "#D2C684"
+   }
+  }
+ ],
+ "horizon": {
+  "mesa_colours": {
+   "light": "#CFA27E",
+   "mid": "#A87866",
+   "dark": "#6C5060",
+   "top": "#A89A58",
+   "fan": "#AC8A60"
+  },
+  "seed": 1213,
+  "reach": 3000,
+  "base": 6,
+  "hills": 30,
+  "ground": "#8A9458",
+  "cliff": "#6E7488",
+  "mesas": []
+ },
+ "rules": [
+  {
+   "id": "field_shrubs",
+   "count": 500,
+   "max_slope": 0.9,
+   "avoid_paths": true,
+   "colors": [
+    "#C8E0A8",
+    "#D8E0A0",
+    "#B8D8B0"
+   ],
+   "scale": [
+    0.5,
+    1.1
+   ],
+   "cell": 40,
+   "bush": {
+    "model": "tree_bush_b",
+    "atlas": "shrub",
+    "lod_ends": [
+     22,
+     62,
+     220
+    ]
+   }
+  }
+ ]
+}

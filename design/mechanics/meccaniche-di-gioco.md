@@ -59,7 +59,8 @@ Il mondo è aperto dentro ogni atto ma piccolo e denso: Stillmere, la regione de
 | Nuoto | In acqua bassa si cammina lenti; in acqua alta si nuota consumando stamina | Il protagonista è fatto d'inchiostro: l'acqua profonda lo stanca il doppio (vedi Inkweight) | Sì |
 | Barchino (*punt*) | A Stillmere ci si sposta tra i canneti con una barca a pertica dei barcaioli | Solo nei canali e nel lago | No: rimandato a dopo lo slice (I-45). Nel slice Stillmere si gira a piedi e a nuoto |
 | Passage di movimento | Alcune creature lasciano un modo di muoversi: il *River grip* del kappa tira il protagonista oltre un breve tratto d'acqua, altri fanno nuotare sott'acqua o correre sui tetti | Uno solo attivo per volta | Kappa |
-| Viaggio rapido | Solo tra rifugi già letti, con barcaioli, carri o sentieri | Mai da un punto qualsiasi | Sì, tra i rifugi: una dissolvenza con i barcaioli |
+| Strada conosciuta (D-062) | Sui sentieri già percorsi lo sprint va a 9 m/s invece di 6, con gocce d’inchiostro ai piedi; i sentieri percorsi si segnano sulla mappa | Mai su un sentiero nuovo, in combattimento o nell’acqua; serve la corsa animata per quella velocità | Sì, quando c’è la clip della corsa veloce |
+| Viaggio rapido (D-062) | Solo dal banco di un rifugio verso un altro già letto, anche in un’altra terra, con le guide del posto (5 monete); la pagina del viaggio disegna la strada mentre la scena cambia | Mai da un punto qualsiasi né con una creatura addosso | Sì, tra i rifugi |
 
 Ogni terra ha un traversal suo, preso dal luogo: il barchino a Stillmere (dopo il vertical slice), le funi tra i cedri a Cedar Deep, le carovane nelle Hollow Plains, i ponti sospesi delle Eight Vales. È una variazione economica, perché riusa le stesse animazioni base.
 
