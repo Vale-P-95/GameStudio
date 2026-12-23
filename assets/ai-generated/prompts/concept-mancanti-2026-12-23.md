@@ -311,3 +311,55 @@ Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one 
 ```text
 Concept art colossal boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A monstrous, hateful dragon of the deepest underworld: Nidhoggr, who gnaws without rest at a root of the world tree; about 25 m long. It must NOT look like a classic scaly fantasy dragon. Anatomy: long serpentine body, short strong clawed legs, very long coiling tail, broad ragged wings folded tight, the whole body covered not in scales but in thick dark raven-like feathers, black-brown #2A2224 with oily blue-green sheen #2E4A4E; a long narrow featherless head like weathered horn, a heavy lower jaw with huge chisel-like rodent gnawing teeth worn and splintered from the wood, small burning red-orange eyes full of spite. Signature, exaggerated: tangled in the plumage of its wings and back, many pale wrapped shroud bundles of the dead, faceless and quiet, and a knot of smaller black serpents writhing around its legs and neck; frost pale #BFD0D8 on the feather tips. Layout: left, large three-quarter view from below, teeth sunk into a gigantic black-brown world tree root #2E241E that crosses the frame, head turned upward in a snarl, a dark icy spring below, painted as a self-contained vignette; centre, side view and top view with wings fully open showing the bundles; right, three insets: the head and teeth, the feathers with one shrouded bundle, the small serpents; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, soft hand-painted materials, painterly soft light, three-tone shading (violet-blue shadows, warm cream highlights), warm gold ink accents, readable bold silhouette. CONSTRAINTS: no corpse faces, no runes, no gore, no text, no labels, no logos, original design, not resembling any existing game or film creature.
 ```
+
+## Quarto giro: mondo (23/12/2026)
+
+Stato: **in attesa di approvazione di Valerio**. Immagini nei file di progetto, `concept/giro-2026-12-23/`. 1,5 crediti (il primo tentativo della 40 è fallito).
+
+### 35-eight-vales-case-terrazze
+
+`muse_image_2_0`, job `80c2d862-88b4-4b29-9272-c241770107f8`
+
+```text
+Game environment kit sheet, one 16:9 plate. The Eight Vales, a mountain land of steep river valleys under very high peaks and seas of cloud. Palette: pale limewash #D9CDB4, slate blue #6C7FA3, brick red #A65A45, dark slate #4A5568, verdigris #4E9A7A, vermilion accents #C8452F, gold ochre #C79A4B. Materials: slate, weathered timber, vermilion paint, stacked dry stone; roofs with very wide eaves. Subject: the hillside houses and farming terraces. Upper half: a large three-quarter view of a slope with five different houses stepped one above the other, each with a distinct shape (projecting upper floor on brackets, house leaning on the rock with one-pitch roof, house with a wooden gallery all around, eight-sided house with lantern skylight, twin bodies joined by a high covered passage), linked by stone stairs. Lower half: separate modular pieces on a plain cream background: five retaining wall modules (straight, corner, with stair, with water spout, broken), two terraced paddy sections with water, a drying rack, baskets, a door and two windows. A 1.7 m person beside one house for scale; doors 2.2 m high. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: invented fantasy architecture not copied from any real-world culture, no torii, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 36-cedar-case-segheria
+
+`muse_image_2_0`, job `2be7374f-1bd0-428a-a046-c37051fabbde`
+
+```text
+Game environment kit sheet, one 16:9 plate. Cedar Deep, an ancient forest of gigantic cedars whose trunks are wider than houses, filtered green light and mist. Palette: rust red #7A3E2A, cedar tan #A8794F, dark stone #6B6A60, deep green #1F3A2E, ochre fabrics #C27B3A. Materials: cedar beams, split wooden shingles, rope, mossy dark stone; long low roofs. Subject: loggers' homes and the water-powered sawmill. Upper half: a large three-quarter view of the sawmill on a fast stream, big wooden water wheel, open-sided saw hall with a long frame saw and a log carriage, a log chute coming down the slope between giant trunks. Lower half: five different loggers' cabins (long low house, cabin built against a cedar root, house with gallery and porch, small A-shaped bunkhouse, house on short stilts), three styles of stacked timber piles, a sledge, axes and two-man saws on a rack, on a plain cream background. A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: invented fantasy architecture not copied from any real-world culture, no torii, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 37-eight-vales-mulini-ponti
+
+`muse_image_2_0`, job `6f43478c-1806-49d9-9707-82399a15da15`
+
+```text
+Game environment kit sheet, one 16:9 plate. The Eight Vales, a mountain land of steep river valleys under very high peaks and seas of cloud. Palette: pale limewash #D9CDB4, slate blue #6C7FA3, brick red #A65A45, dark slate #4A5568, verdigris #4E9A7A, vermilion accents #C8452F, gold ochre #C79A4B. Materials: slate, weathered timber, vermilion paint, stacked dry stone; roofs with very wide eaves. Subject: water mills, the elders' house and mountain crossings. Upper half: a deep gorge vista with two different water mills on a torrent, a tall arched bridge in vermilion timber on stone piers, a long stair carved up a cliff. Lower half on a plain cream background: the elders' house (large, with a round council porch), three different signal towers with bronze gongs or fire baskets, four kinds of stone lantern, a rope bridge module, a small roadside rest shelter. A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: invented fantasy architecture not copied from any real-world culture, no torii, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 38-radici-profonde
+
+`muse_image_2_0`, job `c071c7bb-93d8-44ab-a0bd-45f4abe31a8b`
+
+```text
+Game environment concept, one 16:9 plate, the arena of a huge dark feathered dragon that gnaws the roots of the world tree (the creature is NOT shown). Deep underworld cavern: colossal black-brown roots #2E241E forming arches, ramps and walkable paths, one giant root scarred with deep gnaw marks and heaps of splinters, a round icy black spring #3E5C6E with frost #BFD0D8 rimming it in the centre, drifts of dark feathers, cold earth #4A4038, pale light rising from the water, darkness above. A wide flat combat ground about 60 m across with clear cover from fallen root pieces. Main view large on the left and centre; right column three insets: a top-down plan of the arena, the gnawed root detail, a small set of prop pieces (root arch, broken root cover, frozen stones). A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: no dragon or other creature, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 39-nido-tempesta
+
+`muse_image_2_0`, job `72849505-5761-4b5f-8aa3-b0a2025759ef`
+
+```text
+Game environment concept, one 16:9 plate, the arena of a colossal lion-headed storm bird (the creature is NOT shown). The highest peak of a mountain land above a sea of clouds: a broad wind-scoured summit plateau about 60 m across, an enormous nest built of whole broken tree trunks, bent weapons and torn banners, long bronze claw scratches on the rocks, lightning-fused glassy stone, a narrow climbing path with iron chains, storm clouds slate blue #6C7FA3 and charcoal with pale gold lightning #D9A441. Main view large; right column three insets: top-down plan, the nest detail, prop pieces (lightning rock, chain post, broken spear cluster, giant feather). A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: no bird or other creature, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 40-stretto-scilla
+
+`muse_image_2_0`, job `e4843334-3182-4834-a203-b29b576ccea9`
+
+```text
+Game environment concept, one 16:9 plate: a boss arena in a narrow sea strait, no creatures in the picture. Two towering dark rock cliffs facing each other across churning teal water #2F7F86, a whirlpool on one side, a sea cave mouth high in one cliff with long scrape marks on the stone, jagged reefs, broken wooden boats and torn sails caught on rocks, walkable rock ledges, wooden walkways and rope anchors at different heights, pale foam #A9D6CF, overcast light with a warm break in the clouds. Main view large; right column three insets: top-down plan of the strait, the cave mouth, modular pieces (cliff block, reef rock, wreck piece, rope anchor). A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
