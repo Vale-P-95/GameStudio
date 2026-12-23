@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="2_line"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="3_data"]
+[ext_resource type="Resource" path="res://src/resources/attacks/mp_ambush_leap.tres" id="4_leap"]
+[ext_resource type="Resource" path="res://src/resources/attacks/mp_vertical_bite.tres" id="5_bite"]
+[ext_resource type="Resource" path="res://src/resources/attacks/mp_howl.tres" id="6_howl"]
+[ext_resource type="Resource" path="res://src/resources/attacks/mp_palm_swing.tres" id="7_swing"]
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("2_line")
+id = &"one_eye"
+text = "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly."
+category = 0
+kind = 0
+reveals = Array[StringName]([&"highlight_part:belly_mouth"])
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("2_line")
+id = &"backward_hooves"
+text = "He walks upright on donkey hooves turned backward."
+category = 0
+kind = 0
+reveals = Array[StringName]([&"sense:true_heading"])
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("2_line")
+id = &"navel"
+text = "Bullets bounce off his fur. His navel is his only weakness."
+category = 3
+kind = 1
+reveals = Array[StringName]([&"highlight_part:navel", &"prompt:tale_action:navel_strike"])
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("2_line")
+id = &"bends_palms"
+text = "He bends palm trees to eat their fruit."
+category = 2
+kind = 1
+reveals = Array[StringName]([&"map_hint:bent_palms"])
+
+[resource]
+script = ExtResource("3_data")
+id = &"mapinguari"
+display_name = "Mapinguari"
+size = 3
+page_as_found = "Devours."
+page_lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4")])
+max_resolve = 180.0
+max_poise = 110.0
+poise_regen = 14.0
+defense = 15.0
+walk_speed = 1.24
+run_speed = 4.9
+turn_speed = 3.2
+lock_camera_length = 6.6
+lock_camera_rise = 0.5
+lock_camera_pitch_degrees = -12.0
+sight_range = 22.0
+sight_angle = 200.0
+leash_range = 34.0
+attacks = Array[ExtResource("1_attack")]([ExtResource("4_leap"), ExtResource("5_bite"), ExtResource("6_howl"), ExtResource("7_swing")])
+phase_two_speed_scale = 1.1

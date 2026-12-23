@@ -800,6 +800,12 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 
 ![Mapinguari, tavola di riferimento Higgsfield](../../assets/art/concept/creatures/mapinguari/mapinguari_tavola_multivista.jpg)
 
+![Mapinguari, primo piano (modello di gioco)](../../production/qa/evidence/creature-pipeline/mapinguari/mapinguari_volto.jpg)
+
+![Mapinguari nella sua palude](../../production/qa/evidence/creature-pipeline/mapinguari/mapinguari_palude.jpg)
+
+![Mapinguari, le mosse: balzo, morso, urlo, ramo](../../production/qa/evidence/creature-pipeline/mapinguari/mapinguari_mosse.jpg)
+
 ![Mapinguari, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/mapinguari/mapinguari_stile_c_34.jpg)
 
 ### Rakshasa
