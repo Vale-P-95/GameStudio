@@ -3,11 +3,13 @@
 ##
 ## Usage (windowed, Forward+):
 ##   godot --path . --resolution 1920x1080 --disable-vsync \
-##     res://tools/godot/creature_level_check.tscn -- <land> <creature> <out> [shots|fight]
+##     res://tools/godot/creature_level_check.tscn -- <land> <creature> <out> [shots|fight|cost|pan]
 ##     [seconds=<n>] [hour=<0-24>] [noink] [cinema]
 ## `shots` freezes the creature in its idle and saves the game view, a side view with Wren next
 ## to it and the feet. `fight` lets its brain run against a Wren who walks up, strikes and
 ## dodges, and writes the frame times to <out>/<creature>_fight.json.
+## `cost` tells the creature from the land: GPU time with it, without it and without its line,
+## with v-sync off and on. `pan` turns the camera slowly around it, for a film.
 ## `cinema` films the fight from the side; use it with --write-movie <file>.avi --fixed-fps 30.
 extends Node
 
@@ -40,6 +42,7 @@ var _dodge_in := -1.0
 var _strike_in := 1.0
 var _fighting := false
 var _reach := 3.0
+var _tall := 2.0
 
 
 func _ready() -> void:
@@ -83,7 +86,11 @@ func _ready() -> void:
 	if args.has("noink"):
 		_strip_ink()
 	await _meet(id)
-	if args.has("fight"):
+	if args.has("pan"):
+		await _pan(_number(args, "seconds=", 5.0))
+	elif args.has("cost"):
+		await _cost(id, out)
+	elif args.has("fight"):
 		await _fight(id, out, _number(args, "seconds=", 40.0), args.has("cinema"))
 	else:
 		await _shots(id, out)
@@ -97,8 +104,8 @@ func _folk(id: String) -> Node3D:
 		return cobbler
 	var fairy := (load(FOLK[id]) as PackedScene).instantiate() as Node3D
 	_world.add_child(fairy)
-	var at := cobbler.global_position + Vector3(2.5, 0.0, 2.5)
-	at.y = _ground(at)
+	var at := cobbler.global_position + Vector3(0.9, 0.0, 2.3)
+	at.y = _floor(at + Vector3.UP * 1.5)
 	fairy.global_position = at
 	CreatureInk.apply(fairy)
 	var player := fairy.find_child("AnimationPlayer", true, false) as AnimationPlayer
@@ -127,7 +134,7 @@ func _meet(id: String) -> void:
 		creature.bt_player.set_active(false)
 		creature.visual.global_basis = Basis.looking_at(way, Vector3.UP)
 	else:
-		stand.y = at.y + 0.3
+		stand.y = _floor(stand + Vector3.UP * 1.5) + 0.1
 	_player.global_position = stand
 	_player.velocity = Vector3.ZERO
 	_player.camera_rig.yaw = atan2(way.x, way.z)
@@ -156,7 +163,7 @@ func _shots(id: String, out: String) -> void:
 	var span := maxf(box.size.y * 1.3, maxf(box.size.x, box.size.z) * 0.62)
 	var ahead := _side.cross(Vector3.UP) * -1.0
 	var foot := _body.global_position + ahead * (_reach_of(box, ahead) + 0.9)
-	foot.y = _ground(foot) + 0.1
+	foot.y = _floor(foot + Vector3.UP * 1.5) + 0.1
 	_player.visual.rotation.y = atan2(ahead.x, ahead.z)
 	_player.global_position = foot
 	await _frames(40)
@@ -182,6 +189,7 @@ func _fight(id: String, out: String, seconds: float, cinema: bool) -> void:
 	if creature.has_method(&"start_wrestle"):
 		creature.call(&"start_wrestle", _player)
 	creature.bt_player.set_active(true)
+	_tall = _box(_body).size.y
 	if cinema:
 		for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
 			(node as CanvasLayer).visible = false
@@ -273,6 +281,10 @@ func _physics_process(delta: float) -> void:
 			input.dodge_pressed = true
 			_strike_in = STRIKE_EVERY
 			return
+	if (_body as Creature).resolve.is_stunned():
+		# She steps back and lets it rise: a creature kept on its knees shows no attacks.
+		input.move = Vector2(0, 1) if gap.length() < _reach + 2.0 else Vector2.ZERO
+		return
 	_strike_in -= delta
 	if _strike_in <= 0.0 and gap.length() <= _reach + 0.5:
 		input.attack_light_pressed = true
@@ -292,14 +304,84 @@ func _process(delta: float) -> void:
 
 
 func _middle() -> Vector3:
-	return _body.global_position.lerp(_player.global_position, 0.55) + Vector3.UP * 1.0
+	return (
+		_body.global_position.lerp(_player.global_position, 0.55)
+		+ Vector3.UP * maxf(_tall * 0.45, 0.9)
+	)
 
 
 func _wanted_view() -> Vector3:
 	var spread := maxf(_body.global_position.distance_to(_player.global_position), _reach)
-	var view := _middle() + _side * (4.0 + spread * 1.25) + Vector3.UP * (0.8 + spread * 0.18)
+	var away := maxf(4.0 + spread * 1.25, _tall * 2.0)
+	var view := _middle() + _side * away + Vector3.UP * (1.2 + spread * 0.25)
 	view.y = maxf(view.y, _ground(view) + 1.0)
 	return view
+
+
+## Height of the first solid thing under a point: a pier is above the ground of the lake.
+func _floor(from: Vector3) -> float:
+	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 40.0, 1)
+	var hit := _world.get_world_3d().direct_space_state.intersect_ray(query)
+	return _ground(from) if hit.is_empty() else (hit["position"] as Vector3).y
+
+
+func _pan(seconds: float) -> void:
+	for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		(node as CanvasLayer).visible = false
+	_player.global_position += _side.cross(Vector3.UP) * -12.0
+	_camera = Camera3D.new()
+	_camera.far = 4000.0
+	_camera.fov = 38.0
+	add_child(_camera)
+	_camera.make_current()
+	var box := _box(_body)
+	var target := box.get_center() + Vector3.UP * box.size.y * 0.12
+	var away := maxf(box.size.y * 1.9, maxf(box.size.x, box.size.z) * 1.3)
+	var played := 0.0
+	while played < seconds:
+		var turn := lerpf(-0.45, 0.55, smoothstep(0.0, 1.0, played / seconds))
+		var way := (_side.cross(Vector3.UP) * -1.0).rotated(Vector3.UP, turn)
+		_camera.global_position = target + way * away + Vector3.UP * box.size.y * 0.05
+		_camera.look_at(target)
+		await get_tree().process_frame
+		played += get_process_delta_time()
+
+
+func _cost(id: String, out: String) -> void:
+	var rid := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(rid, true)
+	var report := {
+		"window": str(get_window().size),
+		"picture": str(get_viewport().get_texture().get_size()),
+		"scale_3d": get_viewport().scaling_3d_scale,
+		"msaa": get_viewport().msaa_3d,
+	}
+	for synced: bool in [false, true]:
+		DisplayServer.window_set_vsync_mode(
+			DisplayServer.VSYNC_ENABLED if synced else DisplayServer.VSYNC_DISABLED
+		)
+		for there: bool in [true, false]:
+			_body.visible = there
+			await _frames(60)
+			var gpus: Array[float] = []
+			for i in 400:
+				await RenderingServer.frame_post_draw
+				gpus.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+			var key := "%s_%s" % ["vsync" if synced else "free", "creature" if there else "land"]
+			report[key] = _spread(gpus)
+	_body.visible = true
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	_strip_ink()
+	await _frames(60)
+	var bare: Array[float] = []
+	for i in 400:
+		await RenderingServer.frame_post_draw
+		bare.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+	report["free_no_line"] = _spread(bare)
+	var file := FileAccess.open("%s/%s_cost.json" % [out, id], FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "  "))
+	file.close()
+	print(id, " ", JSON.stringify(report))
 
 
 ## Metres from the middle of the creature to the end of its box on one side.
