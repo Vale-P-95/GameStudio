@@ -36,8 +36,8 @@ func test_every_figure_has_skeleton_clips_and_materials() -> void:
 		for node in villager.model.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
 			for surface in mesh.mesh.get_surface_count():
-				var material := mesh.get_active_material(surface) as StandardMaterial3D
-				assert_object(material.albedo_texture).is_not_null()
+				var material := mesh.get_active_material(surface) as ShaderMaterial
+				assert_object(material.get_shader_parameter(&"skin_tex")).is_not_null()
 				# The farthest version has no line: it would be thinner than a pixel. Nor has the
 				# one that only casts the shadow.
 				var lined := not mesh.name.ends_with("LOD2") and mesh.name != &"Shadow"
