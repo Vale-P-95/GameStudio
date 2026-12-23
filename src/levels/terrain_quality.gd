@@ -35,6 +35,22 @@ uniform vec3 ground_shadow : source_color = vec3(0.62, 0.57, 0.76);
 uniform vec3 ground_mid : source_color = vec3(0.98, 0.95, 0.90);
 uniform vec3 ground_light = vec3(1.30, 1.24, 1.12);
 """
+## The last texels read for one kind of sample: where, and what they were.
+const SHARED_FETCH := """
+struct Fetched { vec3 at; vec4 dd; vec4 alb; vec4 nrm; };
+
+void shared_fetch(const vec3 at, const vec4 dd, inout Fetched last, out vec4 alb, out vec4 nrm) {
+	if (at != last.at || dd != last.dd) {
+		last.at = at;
+		last.dd = dd;
+		last.alb = textureGrad(_texture_array_albedo, at, dd.xy, dd.zw);
+		last.nrm = textureGrad(_texture_array_normal, at, dd.xy, dd.zw);
+	}
+	alb = last.alb;
+	nrm = last.nrm;
+}
+"""
+
 ## `straw` is the share of layer 0, the one that carries grass.
 const STORYBOOK_PAINT := """
 	vec4 straw_0 = vec4(equal(t_id[0], ivec4(0))) * weights_id_0;
@@ -179,7 +195,7 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 		)
 	)
 	var patched := Shader.new()
-	patched.code = _inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW))
+	patched.code = share_fetches(_inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW)))
 	mat.shader_override = patched
 	for p in params:
 		mat.set_shader_param(p, params[p])
@@ -187,6 +203,71 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 	mat.set_shader_param("detail_metres", DETAIL_METRES)
 	mat.set_shader_param("detail_strength", DETAIL_STRENGTH)
 	mat.set_shader_param("detail_fade", DETAIL_FADE)
+
+
+## The plugin blends the four corners of every metre of ground, and on most of them the four read
+## the same texels: each is now read once and used again, which gives the same picture for a
+## quarter of the reads. The code comes back untouched if the plugin no longer looks as expected.
+static func share_fetches(code: String) -> String:
+	var read := (
+		RegEx
+		. create_from_string(
+			(
+				"(vec4 )?(\\w*alb) = textureGrad\\(_texture_array_albedo, (vec3\\([^;]*\\)), (\\w+)\\.xy, "
+				+ "\\4\\.zw\\);\\s*(?:vec4 )?(\\w*nrm) = textureGrad\\(_texture_array_normal, [^;]*;"
+			)
+		)
+	)
+	var reads := read.search_all(code)
+	var head := "void accumulate_material("
+	var tail := "inout material mat) {"
+	if reads.size() != 3 or not code.contains(head) or not code.contains(tail):
+		push_warning("TerrainQuality: the terrain shader changed, its reads are not shared")
+		return code
+	var caches := {"far_alb": "far_seen", "alb": "base_seen"}
+	var mains := 0
+	for i in reads.size():
+		var found := reads[i]
+		var alb := found.get_string(2)
+		var cache: String = caches[alb]
+		if alb == "alb":
+			mains += 1
+			cache = "base_seen" if mains == 1 else "over_seen"
+		var declare := "vec4 alb;\n\t\tvec4 nrm;\n\t\t" if found.get_string(1) != "" else ""
+		code = code.replace(
+			found.get_string(),
+			(
+				"%sshared_fetch(%s, %s, %s, %s, %s);"
+				% [
+					declare,
+					found.get_string(3),
+					found.get_string(4),
+					cache,
+					alb,
+					found.get_string(5)
+				]
+			)
+		)
+	code = code.replace(head, SHARED_FETCH + "\n" + head)
+	code = (
+		code
+		. replace(
+			tail,
+			"inout material mat, inout Fetched base_seen, inout Fetched over_seen, inout Fetched far_seen) {"
+		)
+	)
+	code = code.replace("h[3], mat);", "h[3], mat, base_seen, over_seen, far_seen);")
+	code = code.replace("h[2], mat);", "h[2], mat, base_seen, over_seen, far_seen);")
+	code = code.replace("h[1], mat);", "h[1], mat, base_seen, over_seen, far_seen);")
+	code = code.replace("h[0], mat);", "h[0], mat, base_seen, over_seen, far_seen);")
+	return code.replace(
+		"material mat = material(",
+		(
+			"Fetched base_seen = Fetched(vec3(-1.0e9), vec4(0.0), vec4(0.0), vec4(0.0));\n"
+			+ "\tFetched over_seen = base_seen;\n\tFetched far_seen = base_seen;\n"
+			+ "\tmaterial mat = material("
+		)
+	)
 
 
 ## The plugin reads its region tables with index -1 past the border of the land: most drivers
