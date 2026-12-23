@@ -49,7 +49,13 @@ const TAKES := {
 	&"wren_skill_knockdown": 1,
 	&"wren_skill_pagestrike": 2,
 	&"wren_skill_sweep": 2,
+	&"wren_sling_whirl": 2,
+	&"wren_blade_heavy": 1,
+	&"wren_perfect_dodge": 1,
+	&"wren_ladder": 1,
 }
+## Metres climbed between two rungs of a ladder.
+const RUNG := 0.4
 ## The sound of each carried skill, heard with its blow in place of the swing.
 const SKILL_SOUNDS: Dictionary[StringName, StringName] = {
 	&"charged_lunge": &"wren_skill_lunge",
@@ -132,6 +138,7 @@ var _swing_at := 0.0
 var _strikes: Dictionary[Animation, float] = {}
 var _counter_left := 0.0
 var _skill: StringName = &""
+var _rung_height := 0.0
 
 @onready var player := get_parent() as Player
 
@@ -161,6 +168,7 @@ func _listen() -> void:
 	player.tool_used.connect(_on_tool_used)
 	player.charge_level_changed.connect(_on_charge_level)
 	player.skills.used.connect(_on_skill_used)
+	player.perfect_dodge.connect(func() -> void: _play(_page, &"wren_perfect_dodge"))
 	_contacts = FootContacts.find_under(player, player)
 	if _contacts != null:
 		add_child(_contacts)
@@ -205,12 +213,16 @@ func _watch_actions() -> void:
 		_start_swing(attack, _skill if _skill != &"" else sound)
 		_skill = &""
 	_watch_swing(state)
+	_watch_ladder(state)
 	_watch_formula(state, entered)
 	if entered and state == Player.State.AIM:
 		var bow := player.shooter.has_bow()
 		_play(_body, &"wren_bow_draw" if bow else &"wren_sling_stretch")
+		if not bow:
+			_play(_page, &"wren_sling_whirl")
 	elif entered and (state == Player.State.CLIMB or state == Player.State.LEDGE):
 		_play(_body, &"wren_climb_grab")
+		_rung_height = player.global_position.y
 	elif entered and state == Player.State.TOOL:
 		if player.belt.tool_at(player.tools.slot).id == &"bandage":
 			_play(_body, &"wren_bandage")
@@ -230,6 +242,15 @@ func _watch_actions() -> void:
 	_sling_fired = fired
 	_last_state = state
 	_last_attack = attack
+
+
+## A knock on each rung passed, up or down.
+func _watch_ladder(state: Player.State) -> void:
+	if state != Player.State.CLIMB or not player.traversal.is_on_ladder():
+		return
+	if absf(player.global_position.y - _rung_height) >= RUNG:
+		_rung_height = player.global_position.y
+		_play(_feet, &"wren_ladder")
 
 
 ## Holds the whoosh back until the blow is about to be seen.
@@ -338,9 +359,11 @@ func _on_hit_confirmed(info: DamageInfo) -> void:
 		_play(_body, &"wren_hit_weak_spot")
 	elif _is_light_blade_blow():
 		_play(_body, &"wren_blade_hit")
+	elif player.state == Player.State.ATTACK:
+		_play(_body, &"wren_blade_heavy")
 
 
-## A light blow of the melee weapon: the heavy one has no impact sound yet.
+## A light blow of the melee weapon; the heavy one lands with its own sound.
 func _is_light_blade_blow() -> bool:
 	var attack: AttackData = player.get(&"_attack")
 	return (

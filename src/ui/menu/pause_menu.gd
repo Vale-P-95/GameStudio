@@ -36,6 +36,8 @@ func open() -> void:
 
 
 func close() -> void:
+	if visible:
+		UiSounds.play(self, "ui_close")
 	visible = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

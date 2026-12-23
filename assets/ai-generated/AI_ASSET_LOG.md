@@ -411,3 +411,5 @@ Convertiti in WAV mono 44,1 kHz (effetti) o OGG (ambienti) e portati al livello 
 | amb_floe | `audio/ambience/amb_floe_NN` (versioni 2) | Frozen northern hunters' shore: cold steady wind, sea lapping under ice plates, slow deep ice creaks, a few far seabirds, drying racks tapping. Seamless loop, stereo, even level. No music, no voices. |
 | amb_plains_village | `audio/ambience/amb_plains_village_NN` (versioni 1) | Small farming village in dry golden hills by day: far hens and a goat, wooden gate creaking, breeze in thatch, distant tools. No speech. Seamless loop, stereo, even level. No music, no voices. |
 | hearth | `audio/ambience/amb_hearth_NN` (versioni 2) | A small cosy wood fire in a stone hearth: warm steady crackle, soft flame flutter, tiny embers popping. Seamless loop, stereo, even level. No music, no voices. |
+
+Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio/rifatti/elenco.md`): `wren_arrow_stone`, `wren_sling_whirl`, `wren_blade_heavy`, `wren_perfect_dodge`, `wren_ladder`, `ui_close`, `ui_skill`, `amb_shrine`.

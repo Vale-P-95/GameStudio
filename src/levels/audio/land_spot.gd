@@ -37,6 +37,17 @@ static func add_stilt_village(parent: Node, at: Vector3) -> void:
 	parent.add_child(spot)
 
 
+## The hush of the bone shrine: a low breeze and a drop now and then.
+static func add_shrine(parent: Node, at: Vector3) -> void:
+	var spot := LandSpot.new()
+	spot.name = "Shrine"
+	spot.stream = load("res://audio/ambience/amb_shrine_01.ogg")
+	spot.unit_size = 4.0
+	spot.max_distance = 30.0
+	spot.position = at
+	parent.add_child(spot)
+
+
 ## Water lapping at four points of the edge of a lake ellipse (`c`, `a`, `b`).
 static func add_lake_shore(parent: Node, lake: Dictionary, level: float) -> void:
 	if lake.is_empty():

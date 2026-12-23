@@ -107,12 +107,14 @@ func _is_arrow() -> bool:
 
 ## What the shot sounds like where it stops.
 func _sound_on(body: Node3D) -> void:
-	var wood := PlayerSounds.step_for(String(body.name), false) == &"wren_step_wood"
+	var struck := PlayerSounds.step_for(String(body.name), false)
+	var wood := struck == &"wren_step_wood"
 	var format := ""
 	if _is_arrow():
-		# An arrow on rock has no sound of its own yet.
 		if wood:
 			format = "res://audio/wren/wren_arrow_wood_%02d.wav"
+		elif struck == &"wren_step_stone":
+			format = "res://audio/wren/wren_arrow_stone_%02d.wav"
 	elif wood:
 		format = "res://audio/sfx/sfx_stone_wood_%02d.wav"
 	elif not body is SlingTarget:
