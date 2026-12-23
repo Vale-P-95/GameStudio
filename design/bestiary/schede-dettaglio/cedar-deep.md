@@ -223,6 +223,8 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Parti rompibili: i piedi a uncino (senza non può più afferrare).
 - Debolezza: sta fermo, quindi chi guarda in alto lo vede prima. Azione del racconto: spezzare il ramo su cui siede.
 
+**In gioco (23/12/2026).** Sul ramo del terzo cedro di Watch Ridge aspetta quasi immobile; quando Wren passa entro 22 m si appiattisce, tace e la segue con la testa; oltre 30 m, dopo 4 secondi, torna a dondolare. Il ramo si piega sotto il suo peso. Presa, picchiata, discesa, risalita, caduta, colpito, stanchezza e resa sono pronte come animazioni; lo scontro che le usa è da fare.
+
 **Pagina.**
 - As found: "Strikes from above."
 

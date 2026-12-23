@@ -80,22 +80,21 @@ const MODEL_FIRE_BASIN := CEDAR_DIR + "cedar_fire_basin/cedar_fire_basin.glb"
 const VFX_FIRE := "res://src/vfx/fire.tscn"
 const PLATFORM_MODEL_HEIGHT := 3.3
 const HUMBABA_SCENE := "res://src/gameplay/creatures/humbaba/humbaba.tscn"
-const MODEL_SASABONSAM := "res://assets/art/creatures/sasabonsam/sasabonsam_LOD1.glb"
-## Room the sasabonsam takes on the platform, metres.
-const SASABONSAM_SIZE := Vector3(3.0, 5.5, 2.2)
+const MODEL_SASABONSAM := "res://assets/art/creatures/sasabonsam/sasabonsam_rigged.glb"
+## Room the sasabonsam takes on his bough, hanging legs included, and its centre above the bark (m).
+const SASABONSAM_SIZE := Vector3(2.6, 4.6, 1.8)
+const SASABONSAM_MIDDLE := -0.6
 ## The dead bough he sits on, below the platform and the crown so that his head shows against
-## the wood. Height of its axis and its radius under his feet, as in make_bough.py (m).
+## the wood. Its radius under him, as in make_bough.py (m).
 const BOUGH := {
 	"model": "tree_cedar_bough",
 	"atlas": "cedar",
 	"lod_ends": [30.0, 90.0],
 	"visible_to": 320.0,
 }
-const BOUGH_HEIGHT := 8.0
 const BOUGH_RADIUS := 0.42
-## How far along the bough his feet are, from the bark, and how deep the hooks bite (m).
+## How far along the bough he sits, from the bark (m).
 const SASABONSAM_PERCH := 2.6
-const HOOK_BITE := 0.3
 ## His coat is painted for the light of a studio: in the shade of the crowns it turned black and
 ## hid his face. This brings back the brown of the concept.
 const SASABONSAM_COAT := Color(2.1, 1.95, 1.8)
@@ -537,7 +536,7 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 
 
 ## The two adversaries of the land. Ḫumbaba is his playable scene at the keeper's spot; the
-## sasabonsam has no fight yet, so his finished model stands watching from the edge of a platform.
+## sasabonsam has no fight yet: he lurks alive on his bough and watches who walks below.
 func _build_cedar_creatures() -> void:
 	var root := Node3D.new()
 	root.name = "Creatures"
@@ -554,17 +553,22 @@ func _build_cedar_creatures() -> void:
 	var trunk := _ground(float(cedar["x"]), float(cedar["z"]))
 	var center: Array = arena["center"]
 	var inward := Vector3(float(center[0]) - trunk.x, 0.0, float(center[1]) - trunk.z).normalized()
-	var watcher := StaticBody3D.new()
+	var watcher := SasabonsamWatch.new()
 	watcher.name = "Sasabonsam"
 	watcher.collision_layer = LAYER_WORLD
-	# The bough grows across his gaze, so the hooks of both feet close around it.
+	# The bough grows across his gaze, so his legs hang in front of it over the path.
 	var along := inward.cross(Vector3.UP)
-	var trunk_r := float(cedar["trunk_r"])
-	var bark := trunk + Vector3.UP * BOUGH_HEIGHT + along * trunk_r
-	_add_bough(root, bark, along)
-	watcher.position = (bark + along * SASABONSAM_PERCH + Vector3.UP * (BOUGH_RADIUS - HOOK_BITE))
+	var seat := trunk + along * (float(cedar["trunk_r"]) + SASABONSAM_PERCH)
+	seat.y = height_at(seat.x, seat.z) + SasabonsamWatch.PERCH_HEIGHT
+	watcher.position = seat
 	# The model looks along +Z.
 	watcher.rotation.y = atan2(inward.x, inward.z)
+	watcher.ground = height_at
+	watcher.seat_from_bark = SASABONSAM_PERCH
+	watcher.bough_along = along
+	watcher.bough = _add_bough(
+		root, seat - along * SASABONSAM_PERCH + Vector3.DOWN * BOUGH_RADIUS, along
+	)
 	var body := (load(MODEL_SASABONSAM) as PackedScene).instantiate() as Node3D
 	watcher.add_child(body)
 	CreatureInk.apply(body)
@@ -577,17 +581,19 @@ func _build_cedar_creatures() -> void:
 	shape.size = SASABONSAM_SIZE
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
-	collider.position.y = SASABONSAM_SIZE.y * 0.5
+	collider.position.y = SASABONSAM_MIDDLE
 	watcher.add_child(collider)
+	watcher.ready.connect(watcher.setup.bind(body))
 	_register_creature(root, watcher, "sasabonsam")
 
 
 ## A thick broken bough that leaves the bark of the trunk at `from`, towards `along`.
-func _add_bough(root: Node3D, from: Vector3, along: Vector3) -> void:
+func _add_bough(root: Node3D, from: Vector3, along: Vector3) -> Node3D:
 	var turn := Basis(Vector3.UP, atan2(-along.z, along.x))
 	var bough := TreeLibrary.build(BOUGH, Transform3D(turn, from))
 	bough.name = "SasabonsamBough"
 	root.add_child(bough)
+	return bough
 
 
 func _register_creature(root: Node3D, creature: Node3D, creature_id: String) -> void:

@@ -202,6 +202,7 @@ L'elenco completo con coordinate e quota è nel JSON (43 POI, 36 dello slice). Q
 | S06c Reek Vent | Nube gialla bassa, odore | `s1_smell_found` | Linea: "A sickening smell goes before it" |
 | S06d Woodcutters' Lookout | Piattaforma a 3 m sulla radura | `s1_bellow_heard` | Linea: "Hides in marsh and cut woods..." |
 | S06f Fuoco R4 | Il bosco tagliato è dove si trova la pertica con roncola in asta (famiglia Pole), prima arma dello slice | | |
+| Cerchio delle fate (-351,5, -107) | Giunchi piegati tra le tife, 9 m a ovest del fuoco R4; tre fate, danza dal tramonto all'alba | | Scheda Fate; `src/levels/stillmere/fairy_ring.gd` |
 | S06g Hodag Lair | Cassa da fiera di legno e filo di ferro, tenda a brandelli | | "wood and wire. We had all seen it move": la tana è il trucco dell'hodag raccontato dal mercante |
 | S06e Cut Clearing | Arena | `s1_first_wound` (sangue nero), `s1_binding` | |
 

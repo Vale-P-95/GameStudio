@@ -73,6 +73,11 @@ for chiave in [k[2:] for k in d.files if k.startswith("D_")]:
             t = (B[quadri] - riposo[n][:3, 3]) @ R
             for k in range(3):
                 curva(base + "location", k, t[:, k], n)
+        elif f"P_{chiave}_{n}" in d:                                 # osso figlio di root che si sposta (il ramo del Sasabonsam)
+            p_ = d[f"P_{chiave}_{n}"]
+            t = ((np.concatenate([p_, p_[:1]]) if ciclo else p_)[quadri] - riposo[n][:3, 3]) @ R
+            for k in range(3):
+                curva(base + "location", k, t[:, k], n)
     a["velocita"] = v
     a["ciclo"] = ciclo
     a.frame_range = (0, len(D) - 1)

@@ -232,6 +232,8 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Il ferro: con un'arma in mano, o se Wren corre, restano sopra le canne e non scendono.
 - Nessuna parte rompibile: non sono nemiche.
 
+**In gioco (23/12/2026).** Tre fate (Fata, Fata uomo, Fata tonda) attorno a un cerchio di giunchi piegati sulla riva bassa accanto al Fuoco dei taglialegna (R4, S06f), a 9 m dal fuoco: l'ultimo riposo prima dell'hodag, con i ceppi incisi (S06b), prima traccia, 30 m più a ovest. Di giorno stanno tra le tife; dalle 18:24 alle 6:12 danzano in cerchio. Guardano Wren entro 16 m, la salutano con un inchino se arriva piano, salgono sopra le canne se corre, colpisce o si avvicina a meno di 2,6 m; se calpesta il cerchio restano su fino al cambio tra giorno e notte. Il pasto offerto, la traccia indicata e la stamina persa nel cerchio sono ancora da fare.
+
 **Pagina.**
 - As found: "Pretty. Grants wishes."
 

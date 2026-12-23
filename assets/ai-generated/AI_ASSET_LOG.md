@@ -361,3 +361,6 @@ Legenda colonne:
 - `sam_3_3d_body` (Meta, su Higgsfield), 1 credito ciascuno, senza prompt, solo riferimento per le pose (non entra nel gioco). Tavole 2x2 di fotogrammi del video di riferimento dei colpi.
   - job `c2e4f549-34ff-43f6-9f59-5fb538a916fc`, immagine `8c462c83-c4ab-45c3-b17d-fe4c38941d20`: fotogrammi 0, 20, 30, 36.
   - job `0c2977ed-e9c3-4701-b15c-45deab2c558c`, immagine `6aed7f1c-53cd-498b-b54c-661999d0ed6f`: fotogrammi 15, 25, 28, 40.
+
+### Sasabonsam con scheletro e fate leggere (23/12/2026)
+- Nessuna generazione, nessun credito: scheletro, pesi e 15 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
