@@ -660,6 +660,12 @@ PERFORMANCE, left to right: 0.0-1.6 s: UPRIGHT sprint from the far left, long fa
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
 
+## Dungeon «La Sentina di Wyrmcrest» (23/12/2026)
+
+| Data | Asset | Strumento e costo | File | Note |
+|---|---|---|---|---|
+| 2026-12-23 | Dungeon «La Sentina di Wyrmcrest»: 25 tavole, 23 tenute (301-303 e 305-324), di esterni, ingressi, stanze, boss, arredi e pianta | Higgsfield muse_image_2_0 2k 16:9, 25 generazioni riuscite, 6,25 crediti (una fallita e rimborsata) | `assets/art/concept/environments/sentina-wyrmcrest/` | Prompt completi e job in `assets/ai-generated/prompts/dungeon-sentina-wyrmcrest-2026-12-23.md`; riferimenti: concept della rocca, look H di Wren, kappa, Tarantasio. Skill: level-design, game-bosses. Piano Higgsfield a pagamento; concept, in attesa della scelta di Valerio |
+
 ### Terza ripresa di salto e frenata di Wren (23/12/2026)
 - Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 10 crediti in due, approvati da Valerio.
 
