@@ -220,6 +220,7 @@ def main():
     a = ap.parse_args()
     h, flat = build()
     objects = vale.objects() + village.objects()
+    objects += json.loads((HERE / "props_placed.json").read_text())      # tavole 142-149 (place_props.py)
     legs = []
     for num, name, keys in LEGS:
         pts = [list(p) for key in keys for p in PATHS[key]["pts"]]
