@@ -104,6 +104,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-061 | 22/12/2026 | Fisicità di personaggi e creature coerenti tra loro, con altezza e peso nel bestiario. Come è applicata: [proporzioni.md](../design/art/proporzioni.md) | messaggio di Valerio | Approvata |
 | D-062 | 23/12/2026 | Spostarsi sulla mappa (era P-11): scelta "Guide e strade conosciute": viaggio tra i rifugi già letti con le guide del posto, Wren più veloce sui sentieri già percorsi, pagina del viaggio tra le terre. Mezzi per terra e kelpie da cavalcare non fanno parte della scelta | [piano-spostamenti.md](../design/mechanics/piano-spostamenti.md), scelta di Valerio sulla scheda | Approvata |
 | D-063 | 23/12/2026 | Approvati tutti i concept di armi, ambienti, prop ed elementi di paesaggio (tavole 49-207): vanno in produzione in Blender e Material Maker alla massima risoluzione e dettaglio | messaggio di Valerio; [lista di produzione](../design/art/produzione-concept-2026-12-23.md) | Approvata |
+| D-064 | 23/12/2026 | Elementi fiabeschi: la sola magia resta l'inchiostro vivo (opzione A). Approvati e da produrre: mantello al rovescio, mercatino sotto il ponte, donna del muschio, radura dei ceppi, domovoj, klabautermann (tavole 209, 210, 212, 213, 214, 216). Scartati vedova della soglia, punta d'elfo, casa che aspetta, vecchio calafato (208, 211, 215, 217) | Messaggi di Valerio; [prompt delle tavole](../assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md) | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

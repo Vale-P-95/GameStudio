@@ -11,6 +11,7 @@ Material Maker sul PC, e si esporta da riga di comando anche in cloud.
 | `terrain_materials.py` | Versione procedurale dei sei terreni (`marsh`, `hill`, `mud`, `humus`, `needles`, `cedar`), di riserva |
 | `pack_terrain.py` | Impacchetta l'export per Terrain3D: albedo RGB + altezza in A, normali RGB + rugosità in A; `--flatten` attenua le macchie grandi che si ripetono |
 | `surface_materials.py` | Dieci materiali di edifici e prop dai dipinti di Muse (legno, corteccia, paglia del tetto, pietra, tela, ferro), 4096 px in `assets/art/environments/materials/surfaces/`; misura reale di un tile in `SIZES` |
+| `shared_paintings.py` | Rende senza giunture i dipinti delle superfici condivise (catalogo in `assets/art/environments/materials/surfaces/README.md`) |
 | `quality_options.gd/.tscn` | Confronto delle strade per la qualità del terreno dalla stessa inquadratura (4K, 8K, dettaglio da vicino, anti-ripetizione, fusione tra strati, nebbia ridotta); non cambia i livelli |
 | `ground_shots.gd/.tscn` | Screenshot dei terreni nei livelli veri, dall'altezza della telecamera, con i preset di luce |
 
@@ -99,7 +100,7 @@ Il trim sheet ha sei fasce alte uguali, dall'alto: bordo di zolle, trave, conci 
 
 Travi meno rosse e tetto più dorato (`grade.py base`, da lanciare una volta dopo l'export). La pietra di campo è un dipinto unico da 4 m reso ripetibile tagliando lungo le fughe (`grade.py seam`): niente ripetizione ogni 2 m.
 
-Varianti (`grade.py variants`), solo albedo, con la normale del materiale base: `surface_<nome>_<variante>_albedo.png`.
+Varianti (`grade.py variants`), solo albedo, con la normale del materiale base: `surface_<nome>_<variante>_albedo.png` (`.jpg` per i materiali condivisi).
 
 | Materiale | Varianti |
 | --- | --- |

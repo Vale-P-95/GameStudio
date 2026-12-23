@@ -30,6 +30,7 @@ const STAGGER := &"Stagger"
 const TIRED_LIBRARY := &"tired"
 const TIRED_IDLE := &"TiredIdle"
 const TIRED_WALK := &"TiredWalk"
+const TIRED_RUN := &"TiredRun"
 ## Slowest and fastest playback of a gait that still reads as a gait.
 const SLOWEST_GAIT := 0.5
 const FASTEST_GAIT := 1.8
@@ -62,6 +63,9 @@ const TURN_STOP_EASE := 25.0
 @export var tired_library: AnimationLibrary
 ## Ground speed at which the TiredWalk feet do not slide, as a share of walk_speed.
 @export var tired_stride: float = 0.5
+## Ground speed (m/s) at which the TiredRun feet do not slide: the limping chase
+## of a cracked posture. 0 = no such clip, the normal gait takes over.
+@export var tired_run_speed: float = 0.0
 ## Crossfade into and out of the exhausted loops, seconds.
 @export var tired_blend_time: float = 0.6
 ## Share of the Yield clip where a held pose stops (down on one knee).
@@ -142,10 +146,11 @@ func _physics_process(delta: float) -> void:
 		Vector2(v.x, v.z).length(), _turn_rate, turn_radius, run_threshold(walk_speed, run_speed)
 	)
 	var clip := locomotion_clip(speed, idle_threshold, walk_speed, run_speed)
-	var limps := speed <= walk_speed * tired_stride * FASTEST_GAIT
-	if _creature.has_tired_clips and _creature.resolve.is_cracked() and limps:
-		_play_tired(clip, speed)
-		return
+	if _creature.has_tired_clips and _creature.resolve.is_cracked():
+		var tired := tired_clip(speed)
+		if tired != &"":
+			_play_tired(tired, speed)
+			return
 	var leaving := String(_player.current_animation).begins_with("%s/" % TIRED_LIBRARY)
 	_play(clip, locomotion_scale(clip, speed, walk_speed, run_speed), _blend(leaving))
 
@@ -159,17 +164,31 @@ func _measure_turn(delta: float) -> void:
 	_last_yaw = yaw
 
 
-## The exhausted loops, only at a pace their short steps can cover: faster than
-## that the tired feet would skate, so the caller keeps the normal gait.
+## The exhausted loop whose steps cover `speed`: idle, the dragged walk, then the
+## limping chase. Empty when none does, and the caller keeps the normal gait.
+func tired_clip(speed: float) -> StringName:
+	if speed < idle_threshold:
+		return TIRED_IDLE
+	if speed <= walk_speed * tired_stride * FASTEST_GAIT:
+		return TIRED_WALK
+	var can_chase := tired_run_speed > 0.0 and speed <= tired_run_speed * FASTEST_GAIT
+	return TIRED_RUN if can_chase and _player.has_animation(_tired(TIRED_RUN)) else &""
+
+
 func _play_tired(clip: StringName, speed: float) -> void:
-	var tired := TIRED_IDLE if clip == IDLE else TIRED_WALK
 	var scale := 1.0
-	if tired == TIRED_WALK:
+	if clip == TIRED_WALK:
 		scale = clampf(speed / (walk_speed * tired_stride), SLOWEST_GAIT, FASTEST_GAIT)
-	var full := StringName("%s/%s" % [TIRED_LIBRARY, tired])
+	elif clip == TIRED_RUN:
+		scale = clampf(speed / tired_run_speed, SLOWEST_GAIT, FASTEST_GAIT)
+	var full := _tired(clip)
 	if _player.current_animation != full:
 		_player.play(full, tired_blend_time)
 	_player.speed_scale = scale
+
+
+func _tired(clip: StringName) -> StringName:
+	return StringName("%s/%s" % [TIRED_LIBRARY, clip])
 
 
 func _blend(leaving_tired: bool) -> float:
@@ -188,7 +207,7 @@ func _add_tired_clips() -> void:
 	var found := scene.find_children("*", "AnimationPlayer", true, false)
 	var library_of_tired := AnimationLibrary.new()
 	if not found.is_empty():
-		for clip in [TIRED_IDLE, TIRED_WALK]:
+		for clip in [TIRED_IDLE, TIRED_WALK, TIRED_RUN]:
 			var source := found[0] as AnimationPlayer
 			if not source.has_animation(clip):
 				continue
@@ -196,7 +215,7 @@ func _add_tired_clips() -> void:
 			copy.loop_mode = Animation.LOOP_LINEAR
 			library_of_tired.add_animation(clip, copy)
 	scene.free()
-	if library_of_tired.get_animation_list().size() == 2:
+	if library_of_tired.has_animation(TIRED_IDLE) and library_of_tired.has_animation(TIRED_WALK):
 		_player.add_animation_library(TIRED_LIBRARY, library_of_tired)
 		_creature.has_tired_clips = true
 
