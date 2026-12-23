@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_leather_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_leather_normal.webp" id="3"]
+
+[resource]
+resource_name = "saddle"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.6039, 0.3529, 0.1725, 1)
+shader_parameter/contrast = 1.2
+shader_parameter/dark_colour = Color(0.3882, 0.2039, 0.0824, 1)
+shader_parameter/grime = 0.7
+shader_parameter/grime_colour = Color(0.2275, 0.1176, 0.0471, 1)
+shader_parameter/light_colour = Color(0.7608, 0.4980, 0.2784, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 0.9
+shader_parameter/roughness = 0.52
+shader_parameter/tiles = Vector2(4.0, 4.0)
+shader_parameter/wear = 0.65
+shader_parameter/worn_colour = Color(0.8275, 0.6039, 0.3843, 1)
+shader_parameter/worn_roughness = 0.45
