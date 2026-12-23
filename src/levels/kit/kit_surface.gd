@@ -12,6 +12,8 @@ static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
 ## Copies with an outline of their own: they follow the stone of the land too.
 static var _copies: Array[ShaderMaterial] = []
+## Atlas every kit piece wears while a place is loaded, whatever land it comes from.
+static var _place := ""
 
 
 ## Tints the bare stone of every kit piece, the ones already made included. Each land sets its own
@@ -20,6 +22,30 @@ static func set_stone_tint(tint: Vector3) -> void:
 	_stone_tint = tint
 	for made: ShaderMaterial in _cache.values() + _copies:
 		made.set_shader_parameter("stone_tint", tint)
+
+
+## Dresses every kit piece, the ones already made included, with the atlas of `place` (a key of
+## LAND_ATLAS such as "narrows"; "" gives each piece its own back). One atlas for all the pieces
+## of a place keeps the video memory where it was.
+static func set_place_atlas(place: String) -> void:
+	if place == _place:
+		return
+	_place = place
+	for made: ShaderMaterial in _cache.values() + _copies:
+		_dress(made)
+
+
+static func _dress(made: ShaderMaterial) -> void:
+	var key: Array = made.get_meta("kit_key")
+	var source := key[0] as BaseMaterial3D
+	var land := _place if _place != "" else String(key[1])
+	var albedo: Texture2D = source.albedo_texture
+	var relief: Texture2D = source.normal_texture
+	if land != "":
+		albedo = load(LAND_ATLAS % [land, land, land, "albedo"])
+		relief = load(LAND_ATLAS % [land, land, land, "relief"])
+	made.set_shader_parameter("albedo_atlas", albedo)
+	made.set_shader_parameter("normal_atlas", relief)
 
 
 ## A copy of a kit `material` drawn again by `next`, such as the sepia outline.
@@ -41,8 +67,8 @@ static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
 	made.resource_name = source.resource_name
 	made.shader = load(SHADER)
 	made.set_shader_parameter("stone_tint", _stone_tint)
-	made.set_shader_parameter("albedo_atlas", source.albedo_texture)
-	made.set_shader_parameter("normal_atlas", source.normal_texture)
+	made.set_meta("kit_key", key)
+	_dress(made)
 	if source.roughness_texture != null:
 		made.set_shader_parameter("orm_atlas", source.roughness_texture)
 	if source.emission_enabled:
@@ -58,9 +84,6 @@ static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
 		)
 	made.set_shader_parameter("mineral_grain", load(MINERAL % "albedo"))
 	made.set_shader_parameter("mineral_relief", load(MINERAL % "normal"))
-	if land != "":
-		made.set_shader_parameter("albedo_atlas", load(LAND_ATLAS % [land, land, land, "albedo"]))
-		made.set_shader_parameter("normal_atlas", load(LAND_ATLAS % [land, land, land, "relief"]))
 	_cache[key] = made
 	return made
 

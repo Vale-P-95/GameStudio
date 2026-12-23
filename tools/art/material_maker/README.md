@@ -188,8 +188,12 @@ read as leopard or zebra skin. Run it once, after `hollow_plains_house_atlas.py`
 
 ## Land variants of the village atlas (23 December)
 
-`land_atlas.py <village atlas dir> <out_dir> <eight_vales|cedar_deep>` writes
+`land_atlas.py <village atlas dir> <out_dir> <eight_vales|cedar_deep|narrows>` writes
 `assets/art/3d/environments/<land>/<land>_kit/<land>_kit_{albedo,relief}.png`, same layout as the
 village atlas. `KitLibrary.ATLAS_LANDS` gives them to the `mountain_*` and `forest_*` pieces, so no
 model or UV changes. `kit_surface.gdshader` also starts each building from a different stone square
 of its row.
+
+`narrows` (concept 09) is worn by the whole harbour: `NarrowsWorld.kit_atlas` calls
+`KitSurface.set_place_atlas`, so `coast_*`, `marsh_*` and `mountain_*` pieces share one atlas
+there and the video memory is the same as with the Eight Vales one the gorge rocks loaded before.
