@@ -180,3 +180,7 @@ Dettaglio e ragioni in [missioni-come-storie.md](missioni-come-storie.md). Le ta
 - **S-ST3 è tolta**: la scelta tra i sei rematori e il carico è già una scena di M-10.
 - **S-PI2** ha un costo: lo specchio o la donnola lasciano bruciato un campo diverso.
 - **F-03** si apre con M-10 iniziata e F-02.
+
+## Mantello al rovescio (approvato da Valerio il 23 dicembre 2026)
+
+**S-PP1 Le lanterne perdute** (discovery, Stillmere, dopo M-01). Dal tramonto all'alba le luci false della torbiera ovest fanno girare in tondo. Rivoltando il mantello (vecchia usanza contro gli inganni dei folletti) le luci si spengono e un filo d'inchiostro vivo porta alle lanterne di baccello che le fate hanno perso presso il carro rotto. Nessuno la dà a parole. Il gesto di Wren e la fodera rossa arrivano dopo il nuovo corpo di Wren; la logica è in `src/levels/stillmere/marsh_lights.gd`.
