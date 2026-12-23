@@ -106,6 +106,13 @@ def sample(clip):
     poses = []
     for i in range(count + 1):
         t = first + (last - first) * i / count
+        warp = clip.get("warp")  # [[share of the clip, source frame], ...]
+        if warp:
+            u = i / count
+            for (u0, f0), (u1, f1) in zip(warp, warp[1:]):
+                if u <= u1:
+                    t = f0 + (f1 - f0) * (u - u0) / (u1 - u0)
+                    break
         scene.frame_set(int(t), subframe=t - int(t))
         bpy.context.view_layer.update()
         poses.append({d: rig.matrix_world @ rig.pose.bones[s].matrix for d, s in names.items()})
@@ -230,14 +237,17 @@ def retarget_clip(wren, clip):
             if weight > 0.0:
                 reach_foot(pose, s, target, weight)
     lift_from_floor(wren, built)
-    relaxed = relaxed_hand(wren)
+    if clip.get("pump"):
+        for s in "LR":
+            run_arms(built, s, *clip["pump"])
+    fist = relaxed_hand(wren, clip.get("curl", 1.0))
     for i, pose in enumerate(built):
         for s in "LR":
             if clip.get("arms"):
                 drive_arm(pose, s, clip["arms"], i / max(1, len(built) - 1))
             fix_joints(pose, s)
             fix_hinge(pose, f"DEF-thigh.{s}", f"DEF-shin.{s}", f"DEF-foot.{s}", Vector((0, 1, 0)))
-            relax_fingers(pose, s, relaxed)
+            relax_fingers(pose, s, fist)
     return wren, built, k
 
 
@@ -378,7 +388,7 @@ def lift_from_floor(wren, built):
                 reach_foot(pose, s, at, 1.0)
 
 
-def relaxed_hand(wren):
+def relaxed_hand(wren, strength=1.0):
     """Finger rotations relative to the hand for a loose, natural curl."""
     result = {}
     for s in "LR":
@@ -395,7 +405,7 @@ def relaxed_hand(wren):
                 n = f"DEF-{finger}.0{i}.{s}"
                 direction = (wren.rest[n].to_3x3() @ Vector((0, 1, 0))).normalized()
                 axis = direction.cross(palm).normalized()
-                total = Matrix.Rotation(math.radians(angles[i - 1]), 3, axis) @ total
+                total = Matrix.Rotation(math.radians(angles[i - 1] * strength), 3, axis) @ total
                 result[n] = total @ wren.rest[n].to_3x3()
         result[f"DEF-hand.{s}"] = wren.rest[f"DEF-hand.{s}"].to_3x3()
     return result
@@ -460,6 +470,37 @@ def drive_arm(pose, side, kind, t):
             target += Vector((0.0, 0.14, -0.18))
         now = pose.world[end].translation - pose.world[bone].translation
         pose.turn(bone, now.rotation_difference(target).to_matrix())
+
+
+def run_arms(pose_list, side, swing_back, swing_front, elbow):
+    """Arms that pump against the legs: close to the body, elbow bent."""
+    other = "R" if side == "L" else "L"
+    ahead = [-(p.world[f"DEF-foot.{other}"].translation.y - p.world["DEF-hips"].translation.y) for p in pose_list]
+    low, high = min(ahead), max(ahead)
+    for pose, value in zip(pose_list, ahead):
+        w = (value - low) / max(1e-6, high - low)
+        angle = math.radians(-swing_back + (swing_back + swing_front) * w)
+        fore = angle + math.radians(elbow + 14.0 * (w - 0.5))
+        upper = (0.2, math.sin(angle), -math.cos(angle))
+        lower = (0.04, math.sin(fore), -math.cos(fore))
+        aim_arm(pose, side, upper, lower)
+
+
+def aim_arm(pose, side, upper, lower):
+    wren = pose.wren
+    out = 1.0 if wren.head(f"DEF-upper_arm.{side}").x > 0 else -1.0
+    chest = pose.rot["DEF-spine.003"].normalized() @ wren.rest["DEF-spine.003"].to_3x3().inverted()
+    chest = Quaternion().slerp(chest.to_quaternion(), 0.5).to_matrix()
+    names = [f"DEF-{p}.{side}" for p in ("upper_arm", "forearm", "hand")]
+    for bone, end, wanted in zip(names, names[1:], (upper, lower)):
+        v = Vector(wanted).normalized()
+        target = chest @ Vector((v.x * out, -v.y, v.z))
+        now = pose.world[end].translation - pose.world[bone].translation
+        pose.turn(bone, now.rotation_difference(target).to_matrix())
+    # The hand carries on from the forearm.
+    fore, hand = names[1], names[2]
+    pose.turn(hand, pose.rot[fore] @ wren.rest[fore].to_3x3().inverted()
+              @ wren.rest[hand].to_3x3() @ pose.rot[hand].inverted())
 
 
 def fix_hinge(pose, upper, lower, end, bends_to):
