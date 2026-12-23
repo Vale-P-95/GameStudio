@@ -42,7 +42,7 @@ const SHADE_FOOT := 0.70
 ## Random lightness of a single face, either way.
 const FACE_JITTER := 0.07
 ## Soft: brighter, the bloom turns a far lantern into a white dot floating before the peaks.
-const GLOW_ENERGY := 0.45
+const GLOW_ENERGY := 0.95
 ## Pieces too big to walk through, with the box that stops the hero (m).
 const SOLID: Dictionary[String, Vector3] = {
 	"rack": Vector3(1.7, 1.6, 0.6), "wood": Vector3(1.3, 0.9, 0.7)
@@ -958,7 +958,7 @@ static func _material(glows: bool) -> StandardMaterial3D:
 	material.roughness = 0.95
 	material.metallic_specular = 0.2
 	if glows:
-		# Unshaded paper brighter than white: it reads as lit by day and blooms at dusk.
+		# Unshaded paper, just under white: it reads as lit by day without blooming.
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		material.albedo_color = Color(GLOW_ENERGY, GLOW_ENERGY, GLOW_ENERGY)
 	return material
