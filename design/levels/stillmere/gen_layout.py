@@ -471,15 +471,46 @@ def stilt_village(add):
     for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.0, 0), (-146.0, 69.3, 60),
                       (-163.0, 75.0, 110), (-134.5, 69.6, 35)]:
         add("marsh_fish_traps", x, deck, z, float(yaw), solid=False)
-    for x, z, yaw in [(-172, 68.6, 95), (-173.5, 76.0, 80), (-163.5, 77.3, 40),
+    for x, z, yaw in [(-172, 68.6, 95), (-173.5, 76.0, 80), (-156.0, 92.0, 40),
                       (-133, 69.0, 82), (-133.5, 76.6, 120), (-167, 63.5, 20)]:
         add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw), solid=False)
+    moorings(add)
     reeds = [(-168, 60), (-161, 60.5), (-154, 60), (-147, 60), (-136, 59), (-166, 80),
              (-154, 82.5), (-143.5, 82), (-134, 82), (-121, 74), (-129, 66), (-171, 83),
              (-175, 61), (-158, 55), (-119, 84)]
     for i, (x, z) in enumerate(reeds):
         piece = "marsh_reed_bed_b" if i % 3 == 2 else "marsh_reed_bed"
         add(piece, float(x), 0.0, float(z), float(i * 47 % 180), solid=False)
+
+
+def moorings(add):
+    """Barche e pontili fitti (concept 05, tavola 43): pontiletti, ormeggi e barche diverse."""
+    # un molo sottile che scende a sud tra le case, col piano alla quota del pontile principale,
+    # e due teste con le reti stese
+    for z in (77.9, 81.9):
+        add("marsh_jetty_narrow", -164.0, PIER_Y + 0.15, z, 0.0)
+    add("marsh_pier_nets", -164.0, PIER_Y, 85.9, 180.0)
+    add("marsh_pier_nets", -130.6, PIER_Y, 68.7, 180.0)
+    # prua verso +X a yaw 0; l'acqua comincia a est di x = -168
+    for piece, x, z, yaw in [
+        ("marsh_boat_heron", -163.0, 54.0, 12),
+        ("marsh_boat_fisher", -166.3, 82.4, 92),
+        ("marsh_boat_awning", -161.6, 82.0, 86),
+        ("marsh_boat_skiff", -152.0, 86.5, 104),
+        ("marsh_boat_raft", -124.0, 69.4, 8),
+        ("marsh_boat_skiff", -128.4, 58.4, 158),
+        ("marsh_boat_fisher", -145.0, 56.0, 6),
+        ("marsh_boat_heron", -144.0, 88.5, 192),
+        ("marsh_boat_skiff", -134.0, 85.6, 28),
+        ("marsh_boat_raft", -153.5, 54.5, 74),
+        ("marsh_boat_awning", -124.5, 89.0, 214),
+        ("marsh_boat_fisher", -147.0, 84.6, 4),
+        ("marsh_boat_skiff", -139.6, 83.6, 176),
+    ]:
+        add(piece, x, 0.02, z, float(yaw), solid=False)
+    for x, z, yaw in [(-160.5, 90.0, 0), (-120.5, 71.0, 70), (-149.0, 57.5, 140),
+                      (-129.0, 87.0, 215), (-167.0, 56.0, 300)]:
+        add("marsh_mooring_cluster", x, 0.0, z, float(yaw), solid=False)
 
 
 # ------------------------------------------------------------ suolo mosso

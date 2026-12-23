@@ -176,6 +176,7 @@ def lines(flat):
     return dict(
         rice_rows=vale.rice_rows(flat),
         rice_lips=vale.rice_lips(flat),
+        rice_plants=vale.rice_rows(flat, 5),        # file piantate, rade: fra l'una e l'altra si vede l'acqua
         gorge_walk=[[list(g(p[:2])) for p in vale.STEPS], [list(g(p[:2])) for p in CLIMB[:-1]], [list(g(p[:2])) for p in LEFT[1:]]],
         pool=[[list(g((vale.POOL["c"][0] + (vale.POOL["a"] + 1.5) * math.cos(t), vale.POOL["c"][1] + (vale.POOL["b"] + 1.5) * math.sin(t)))) for t in np.linspace(0, 2 * math.pi, 25)]],
         river=[[[x, z] for x, z, _ in vale.RIVER], [list(g(p)) for p in vale.OUTFLOW]],

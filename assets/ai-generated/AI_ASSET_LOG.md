@@ -539,3 +539,82 @@ Tutti con "Dry close recording, instant attack, no music, no voice."
 | `sfx_narrows_mooring_rope_01..03` | Thick wet mooring rope stretching tight on a wooden bollard, one slow straining creak. |
 | `sfx_narrows_laundry_01` | Damp linen laundry on a line flapping twice in a sea breeze. |
 | `sfx_narrows_rope_bridge_01..02` | An old rope and plank bridge creaking once as someone steps on it, ropes straining. |
+
+### Video di riferimento per il salto in corsa di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 720p, 5 s, senza audio, 2 riprese, 10 crediti (job `90c1d97b-2cde-40ad-966c-0633fa32b05c` e `8c90904b-6679-40b4-b1cc-7f654a9abea2`), solo testo, nessuna immagine di partenza. Solo sorgente di movimento (GEM-X, `tools/mocap/`): il video non entra nel gioco. File in `/mnt/project-files/animazioni/video-a-3d/salto-in-corsa/`.
+- Prompt completo: "Photorealistic motion-capture reference footage of one real adult parkour athlete performing a single RUNNING JUMP. SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. The clothing colours contrast clearly with the background so every joint (shoulders, elbows, wrists, hips, knees, ankles) stays readable. CAMERA: completely locked off on a tripod at waist height, long telephoto lens with almost no perspective distortion, side view turned very slightly (about 20 degrees) so that both arms and both legs stay distinguishable. No pan, no tilt, no zoom, no cuts, no shake, no slow motion, real-time speed. FRAMING: wide horizontal frame; the whole body from hair to soles is inside the frame in every single frame, with generous margin above the highest point of the jump and below the feet; the athlete occupies about half of the frame height. BACKGROUND: seamless flat light-grey studio cyclorama with a matte grey floor, soft even light from the front, one soft contact shadow under the feet, no lines, no objects, no other people, no text, no logos, no motion blur. PERFORMANCE, one continuous take, moving from screen left to screen right, realistic body weight and gravity: (1) 0.0-0.4 s: starts near the left edge already moving, two powerful running strides, torso leaning forward 10 degrees, bent arms pumping opposite to the legs. (2) 1.4-1.7 s window: the last stride is slightly longer and lower, the take-off foot plants heel to ball just ahead of the hips, knee and hip compress, both arms swing back. (3) take-off from ONE foot with a full triple extension of ankle, knee and hip, opposite knee driving up to hip height, both arms swinging forward and up to chest height. (4) flight of about 0.8 seconds in a clean natural arc, hips rising about 0.7 m, torso upright and slightly forward, front knee high, rear leg trailing bent, then both legs swinging forward and reaching down to the ground. (5) landing near the centre right on the balls of both feet, one slightly ahead of the other, ankles, knees and hips absorbing into a deep crouch, torso folding forward, arms coming down and forward for balance, feet planted without sliding. (6) drives out of the crouch straight into two more running strides toward the right. Every phase is clear and physically believable: no floating, no hovering, no foot sliding, no extra limbs, no deformed hands, constant body proportions."
+
+### Video di riferimento per capriola, camminata, corsa e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 5 crediti l'uno (20 in tutto). Solo sorgente di movimento (`tools/mocap/`).
+
+**Capriola di schivata in avanti (parkour shoulder roll)** (job `8744e3a8-7665-431d-ba54-e44c21f5362e`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing one forward dodge shoulder roll that flows straight into a running step. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: whole body from hair to soles inside every frame with generous margin, athlete about half of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): 0.0-0.8 s: standing in a light ready stance on the left third of the frame, facing right, feet hip width, knees soft, arms relaxed, eyes forward. 0.8-1.4 s: two quick low accelerating steps to the right, torso tipping forward, hips dropping. 1.4-1.7 s: push off the front foot and dive low and long, both arms reaching forward in a rounded frame, palms and fingers touching the floor first, elbows bending to absorb, chin tucked. 1.7-2.2 s: roll diagonally over the right shoulder across the back to the left hip, never over the head or the spine line, body in a tight compact ball, knees close to the chest, no pause on the ground. 2.2-2.6 s: the left shin and right foot catch the floor, momentum carries the hips up, chest lifts, one hand may brush the floor, rising straight onto the feet. 2.6-3.3 s: two decelerating steps forward out of the roll, arms swinging naturally, stopping on the right third of the frame. 3.3-5.0 s: stand balanced in the same ready stance, breathing, completely in frame. The roll itself is fast, fluid and committed, one single roll only.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```
+
+**Ciclo di camminata** (job `ea36a3ed-fc1d-4f29-bf6d-17266a706fb9`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing a steady brisk walk cycle on the spot, as on an invisible treadmill. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: whole body from hair to soles inside every frame with generous margin, athlete about half of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): the athlete faces right and stays at the exact centre of the frame for the whole clip, no treadmill or machine visible; each planted foot travels smoothly backwards under the body at walking speed (about 1.8 m/s), the swinging foot travels forward. One full cycle (two steps) lasts about 1.0 second, identical rhythm throughout. 0.0-1.0 s: cycle one, already walking: right heel strikes ahead with toes up, foot rolls flat, knee gives slightly, body passes over a nearly straight right leg, left toe pushes off and swings through with the knee bent about 60 degrees and toes clearing the floor, left heel strikes. 1.0-2.0 s: cycle two, hips rise a few centimetres at mid-stance and drop at heel strike, pelvis rotates a little, shoulders counter-rotate, each arm swings opposite to the leg with a soft elbow. 2.0-3.0 s: cycle three, torso upright with a very slight forward lean, head level, gaze ahead. 3.0-4.0 s: cycle four, same stride length and tempo, short double support at each step. 4.0-5.0 s: cycle five, continue walking without slowing down.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```
+
+**Ciclo di corsa a circa 6 m/s** (job `2726a72c-fedf-4ec4-98fe-bf951f4862fd`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing a fast steady running cycle at about 6 metres per second on the spot, as on an invisible treadmill. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: whole body from hair to soles inside every frame with generous margin, athlete about half of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): the athlete faces right and stays at the exact centre of the frame for the whole clip, no treadmill or machine visible; feet strike just ahead of the hips and drive quickly backwards. One full cycle (two steps) lasts about 0.6 seconds, roughly 200 steps per minute, identical rhythm throughout. 0.0-1.0 s: already at full speed: forefoot-to-midfoot strike, ground contact very short (about 0.17 s), knee flexing to absorb. 1.0-2.0 s: powerful push-off with hip, knee and ankle fully extending, then a clear flight phase with both feet off the floor. 2.0-3.0 s: recovery leg folds high with the heel close to the buttock, front knee drives forward to nearly hip height. 3.0-4.0 s: elbows bent about 90 degrees pumping front to back, hands reaching chest height in front and passing the hip behind, shoulders counter-rotating against the hips. 4.0-5.0 s: torso leaning forward about 10 degrees from the ankles, head stable, gaze ahead, same speed to the last frame.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```
+
+**Arresto dallo scatto (frenata)** (job `b0a1c803-0bb4-48e0-a638-29defc799546`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing a hard sprint stop from a fast run. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: wide shot, whole body from hair to soles inside every frame with generous margin, athlete about one third of frame height, the full run and stop happen inside the frame.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): 0.0-0.3 s: the athlete is already visible at the far left of the frame in a staggered sprint-ready crouch, facing right. 0.3-1.7 s: explosive acceleration to the right, short then longer strides, strong arm drive, torso rising from a forward lean, reaching a fast run by the middle of the frame. 1.7-2.0 s: penultimate step, hips drop, torso comes upright, arms widen for balance. 2.0-2.3 s: hard braking plant, the front foot lands well ahead of the hips, heel and sole flat, knee bending deeply, torso leaning back against the motion, rear knee low, arms thrown slightly forward and out. 2.3-2.7 s: one short second braking step, sole grips with at most a very small slide, momentum is absorbed by hips and knees, the chest rocks forward and settles. 2.7-3.5 s: low wide balanced stance on the right third of the frame, weight centred, then rising. 3.5-5.0 s: stand upright and relaxed, breathing, completely still in frame.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```

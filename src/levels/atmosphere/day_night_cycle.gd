@@ -53,6 +53,8 @@ var _clouds: CloudShadows
 var _shadow_clouds := 0.0
 ## How much darker than usual those shadows are, and they keep it under a low sun.
 var _shadow_weight := 1.0
+## Glow of the fog toward the sun, when the day cycle asks for one.
+var _sun_scatter := -1.0
 var _rain: RainWeather
 var _rain_presets: Dictionary = {}
 var _showers: Dictionary = {}
@@ -117,6 +119,10 @@ func apply() -> void:
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
 	var to_light := (light["to_light"] as Vector3).rotated(Vector3.UP, deg_to_rad(sun_turn))
 	sun.basis = Basis.looking_at(-to_light, Vector3.UP)
+	var glint := clampf(sun.light_energy, 0.0, 1.0) * (1.0 - 0.6 * night) * (1.0 - wet)
+	RenderingServer.global_shader_parameter_set(
+		&"sun_glint", Vector4(to_light.x, to_light.y, to_light.z, glint)
+	)
 	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -130,6 +136,8 @@ func apply() -> void:
 		apply_depth_fog(env, _depth_fog, float(values["fog_density"]))
 	if _fog_aerial >= 0.0:
 		env.fog_aerial_perspective = _fog_aerial
+	if _sun_scatter >= 0.0:
+		env.fog_sun_scatter = _sun_scatter
 	_apply_sky(env, values, night)
 	_apply_effects(values)
 	_light_rooms(sun)
@@ -245,6 +253,7 @@ func _load() -> bool:
 	_rain_presets = cycle.get("rain", {})
 	_showers = cycle.get("showers", {})
 	_fog_aerial = float(cycle.get("fog_aerial", -1.0))
+	_sun_scatter = float(cycle.get("fog_sun_scatter", -1.0))
 	_depth_fog = cycle.get("depth_fog", {})
 	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
 		_god_rays(_world.get("environment"), _world.get("sun"))
