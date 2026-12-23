@@ -1,6 +1,7 @@
 ## Open fires, warm lamps, chimney smoke and puddles of the villages, from the lists of a layout
 ## file: `fires` [x, z, height, scale], `lamps` [x, z, height, colour, energy, range],
 ## `smokes` [x, z, height, scale] and `puddles` [x, z, length, width, yaw].
+## `lamp_fade` (m), when given, is the distance where the lamps start to fade.
 ## The lamps follow the clock of the land: low by day, full from dusk to dawn.
 class_name VillageLights
 extends Node3D
@@ -16,6 +17,7 @@ const UPDATE_EVERY := 0.2
 ## A puddle lies this much above the ground (m).
 const PUDDLE_LIFT := 0.03
 
+var _fade := LAMP_FADE
 var _lamps: Array[OmniLight3D] = []
 var _energies: Array[float] = []
 var _clock: DayNightCycle
@@ -38,6 +40,7 @@ static func build(host: Node3D, data: Dictionary, height_at: Callable) -> Villag
 		smoke.position = _spot(spec, height_at)
 		smoke.size = float(spec[3])
 		lights.add_child(smoke)
+	lights._fade = float(data.get("lamp_fade", LAMP_FADE))
 	for spec: Array in data.get("lamps", []):
 		lights._add_lamp(spec, height_at)
 	lights._add_puddles(data.get("puddles", []), height_at)
@@ -83,8 +86,8 @@ func _add_lamp(spec: Array, height_at: Callable) -> void:
 	light.light_energy = float(spec[4])
 	light.omni_range = float(spec[5])
 	light.distance_fade_enabled = true
-	light.distance_fade_begin = LAMP_FADE
-	light.distance_fade_length = LAMP_FADE * 0.4
+	light.distance_fade_begin = _fade
+	light.distance_fade_length = _fade * 0.4
 	add_child(light)
 	_lamps.append(light)
 	_energies.append(light.light_energy)

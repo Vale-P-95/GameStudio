@@ -1,0 +1,190 @@
+"""Scrivenhold, la capitale: heightmap, layout e mappa del livello (512 x 512 m).
+
+Uso:  python3 gen_layout.py [--install]      (richiede numpy e Pillow)
+Scrive scrivenhold_layout.json, scrivenhold_height.r16 e scrivenhold_map.png; con --install copia i primi due in
+src/levels/scrivenhold/data. Quote e pezzi della citta' stanno in gen_city.py; i pezzi 3D in tools/blender/village_kit
+(hold.py, avenue.py, city.py).
+"""
+import argparse
+import json
+import math
+import pathlib
+import shutil
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import gen_city as city
+
+HERE = pathlib.Path(__file__).resolve().parent
+DATA = HERE.parents[2] / "src/levels/scrivenhold/data"
+N, HALF, SEED = 512, 256, 1213
+H_MIN, H_MAX = -12.0, 48.0
+XS, XC = city.XS, city.XC
+WEST, EAST, NORTH, SOUTH = city.WALLS
+CX, CZ = city.CAMP
+
+# Rettangoli lastricati [x0, z0, x1, z1, strato]; il resto dentro le mura e' prato (il giardino dell'orologio).
+PAVED = [[WEST - 1, NORTH - 1, 25, SOUTH + 6, "cobble"], [24, NORTH - 1, EAST + 1, 3, "cobble"], [24, 39, EAST + 1, SOUTH + 1, "paving"], [70, 2, EAST + 1, 40, "cobble"], [20, 72, 36, 80, "paving"],
+         [42, 6, 49, 40, "paving"], [24, 18, 62, 24, "paving"], [24, 9, 30, 24, "paving"], [34, 33, 53, 40, "paving"], [-12, SOUTH, 15, 110, "cobble"]]
+AVENUE = [(XS, 88), (XS, 60.2), (XS, 54), (XS, 41.5), (XS, 30), (XS, 17.5), (XS, 6), (XS, -1.5), (XS, -18)]
+PATHS = {
+    "south_road": dict(kind="road", pts=[(12, 252), (16, 228), (22, 208), (20, 186), (10, 160), (3, 134), (XS, 112), (XS, 88)]),
+    "camp_walk": dict(kind="trail", pts=[(22, 200), (28, 199), (31, 198.4)]),
+    "avenue": dict(kind="street", pts=[*AVENUE, (XS, -42.5)]),
+    "canal_walk": dict(kind="street", pts=[(XS, 80), (-4.5, 77.6), (-6.4, 70), (XC, 70), (-13.2, 70), (-13.2, 82), (-13.2, 62)]),
+    "canal_walk_2": dict(kind="street", pts=[(XS, 49), (-6.2, 42), (XC, 42), (-13.2, 42), (-13.2, 50)]),
+    "market_gate": dict(kind="street", pts=[(XS, 80), (11, 76), (22, 76), (31, 76), (36.6, 75.0), (41, 71), (41, 63.5), (41, 57), (36.3, 53.4), (36.3, 45.4), (36.3, 40.0), (36.3, 35.5), (31, 31.5)]),
+    "market_east": dict(kind="street", pts=[(41, 71), (46.5, 76.0), (53, 71.6), (54.6, 70.8), (58.8, 70.8), (59.8, 62), (58.4, 53.6), (53.6, 53), (50.3, 51.8), (50.3, 44), (50.3, 38), (50.2, 31)]),
+    "garden_walk": dict(kind="street", pts=[(50.2, 31), (45.4, 27.4), (40.6, 24.6), (33, 21), (26, 13.6), (20, 12), (11, 12), (7.5, 20), (XS, 21)]),
+    "back_lane": dict(kind="street", pts=[(22, 76), (22, 60), (22, 44), (22, 28), (22, 14), (20, 12)]),
+    "square_walk": dict(kind="street", pts=[(XS, -24), (-13.5, -28), (-13.8, -44.6), (12.0, -45.0), (11.4, -28), (XS, -24)]),
+}
+LEGS = [("1", "Dal campo alla porta dei guardiani", ["south_road"]), ("2", "Il viale fino alla Cancelleria", ["avenue"])]
+
+
+def poi(id, name, kind, x, z, r=6, quests=(), dialogue=(), note="", zone="City", phase="L"):
+    return dict(id=id, name=name, zone=zone, phase=phase, kind=kind, x=x, z=z, r=r, quests=list(quests), dialogue=list(dialogue), lore=[], note=note)
+
+
+POIS = [
+    poi("K01", "Road Outside the Walls", "entry", 14, 236, 8, zone="Fields", note="Si arriva dal Floe: la citta' intera sul colle, la torretta della Cancelleria in cima"),
+    poi("K02", "The Camp", "quest", 31, 198.4, 8, ["M-12"], ["c12_camp"], "Il campo di chi e' venuto a piedi. Riposo", "Fields"),
+    poi("K03", "Gate of the Lamassu", "quest", XS, 104, 7, ["M-12"], ["c12_gates"], "Due basamenti vuoti: i lamassu li mette la sessione delle creature"),
+    poi("K04", "The Lock", "quest", -6.4, 62, 5, ["M-12"], ["c12_canal"], "La chiusa bassa del canale: hodag corretto o barcaiolo di Wyrmcrest"),
+    poi("K05", "Tannery Grating", "lore", 22, 84, 4, ["S-CA1"], ["c12_tunnels"], "Il vicolo dietro il viale: qui sbuca la via dei cunicoli"),
+    poi("K06", "Two-Level Market", "rest", 41, 71, 6, zone="Market", note="Piazza bassa, fontana e banchi; riposo"),
+    poi("K07", "Clock Garden", "vista", 45.4, 27.4, 6, zone="Garden", note="Giardino alto dietro la torre dell'orologio, ricongiunge mercato e viale"),
+    poi("K08", "The Physician's Door", "quest", 9, 20, 5, ["M-12"], ["c12_nue_warning"], "Quartiere alto: una lampada ogni tre finestre"),
+    poi("K09", "Chancellery Square", "reserved", XS, -24, 14, ["M-12"], ["c12_nue_after"], "Arena del nue: 46 x 30 m, da progettare con la sessione dei combattimenti", phase="F"),
+    poi("K10", "Chancellery Door", "exit", XS, -42, 5, ["M-13"], [], "Ingresso alla sala della prima pagina (capitolo 13)", phase="F"),
+]
+
+
+def noise(seed, cell):
+    """Rumore morbido N x N, ampiezza circa 1."""
+    rng = np.random.default_rng(seed)
+    out, amp = np.zeros((N, N), np.float32), 1.0
+    for o in range(4):
+        c = max(2, cell // 2 ** o)
+        n = N // c + 4
+        im = Image.fromarray(rng.uniform(-1, 1, (n, n)).astype(np.float32)).resize((n * c, n * c), Image.BICUBIC)
+        out += np.asarray(im)[c:c + N, c:c + N] * amp
+        amp *= 0.5
+    return out / 1.4
+
+
+def smooth(a, b, v):
+    t = np.clip((v - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def road_distance(X, Z, pts):
+    best = np.full(X.shape, 1e9, np.float32)
+    for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+        dx, dz = bx - ax, bz - az
+        t = np.clip(((X - ax) * dx + (Z - az) * dz) / max(dx * dx + dz * dz, 1e-6), 0, 1)
+        best = np.minimum(best, np.hypot(X - ax - dx * t, Z - az - dz * t))
+    return best
+
+
+def build():
+    ax = np.arange(N, dtype=np.float32) - HALF
+    X, Z = np.meshgrid(ax, ax)
+    # Fuori: colline basse che salgono verso nord con la citta', piatte vicino alle mura, il campo su un rialzo.
+    inside = np.array([[city.level(float(np.clip(x, WEST, EAST)), float(np.clip(z, NORTH, SOUTH - 1))) for x in ax] for z in ax], np.float32)
+    away = np.hypot(np.maximum(0, np.maximum(WEST - X, X - EAST)), np.maximum(0, np.maximum(NORTH - Z, Z - SOUTH)))
+    land = 5.0 * noise(SEED, 120) + 1.6 * noise(SEED + 1, 34) + 0.35 * noise(SEED + 2, 9)
+    land += 5.0 * np.exp(-((X - CX) ** 2 + (Z - CZ) ** 2) / (2 * 30 ** 2)) + 11 * smooth(60, -200, Z)
+    land -= 1.5
+    h = np.where(away > 0, inside - 0.3 + (land - inside) * smooth(6, 70, away), inside)
+    near = road_distance(X, Z, PATHS["south_road"]["pts"])
+    soft = h.copy()                                                         # la strada spiana le gobbe
+    for _ in range(10):
+        soft = (np.roll(soft, 1, 0) + np.roll(soft, -1, 0) + np.roll(soft, 1, 1) + np.roll(soft, -1, 1) + soft) / 5
+    h = np.where(away > 0, soft + (h - soft) * smooth(2.5, 9, near), h)
+    camp = np.hypot(X - CX, Z - CZ)
+    flat = float(h[int(CZ + HALF), int(CX + HALF)])
+    h = np.where(away > 0, flat + (h - flat) * smooth(8, 20, camp), h)
+    trough = (X >= XC - 1.6) & (X <= XC + 1.6) & (Z > -16) & (Z <= 90)
+    h = np.where(trough, h - 2.3, h)
+    return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32), away
+
+
+def at(h, x, z):
+    i, j = np.clip(z + HALF, 0, N - 1.001), np.clip(x + HALF, 0, N - 1.001)
+    a, b = int(i), int(j)
+    s, t = i - a, j - b
+    return float((h[a, b] * (1 - t) + h[a, b + 1] * t) * (1 - s) + (h[a + 1, b] * (1 - t) + h[a + 1, b + 1] * t) * s)
+
+
+def length(pts):
+    return round(sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])))
+
+
+def picture(h, objects, path):
+    """Mappa ombreggiata, 3 pixel al metro."""
+    k = 3
+    big = np.asarray(Image.fromarray(h).resize((N * k, N * k), Image.BILINEAR))
+    gz, gx = np.gradient(big, 1 / k)
+    light = np.clip(0.62 + (-gx * 0.5 - gz * 0.35) / np.sqrt(1 + gx ** 2 + gz ** 2), 0.15, 1.15)[..., None]
+    im = Image.fromarray(np.clip(np.array([150, 158, 120]) * light, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    m = lambda x, z: ((x + HALF) * k, (z + HALF) * k)
+    sizes = dict(palazzo=(4, 2.6), wing_400=(2, 2.4), terrace=(2, 2.4), chancellery=(7, 4), corner=(3.5, 3), timber=(2.7, 2.7), clock=(2, 2), canal_400=(2, 2), lock=(2.4, .5), stairs=(4.5, 2), rampart=(1.5, .3), plaza_wall=(1.5, .3), city_wall=(4, 1.3), wall_tower=(3, 3), city_gate=(10.4, 3), stair_block=(4.5, 1), sky_gallery=(1.5, 4))
+    tint = dict(palazzo=(70, 84, 130), chancellery=(40, 50, 100), canal_400=(50, 90, 160), lock=(110, 80, 50), stairs=(225, 220, 205), rampart=(60, 60, 66), plaza_wall=(120, 100, 70), city_wall=(80, 80, 88), stair_block=(200, 195, 180))
+    for o in sorted(objects, key=lambda o: "paving" not in o["k"]):
+        key = next((s for s in sizes if s in o["k"]), None)
+        x, y = m(o["x"], o["z"])
+        if key is None:
+            r = 6 if "paving" in o["k"] else 2
+            d.rectangle([x - r, y - r, x + r, y + r], fill=(188, 184, 172) if r == 6 else (90, 70, 50))
+            continue
+        a, b = sizes[key] if o["yaw"] % 180 == 0 else sizes[key][::-1]
+        d.rectangle([x - a * k, y - b * k, x + a * k, y + b * k], fill=tint.get(key, (120, 104, 84)), outline=(30, 30, 36))
+    for p in PATHS.values():
+        d.line([m(*q) for q in p["pts"]], fill=(200, 60, 40), width=2)
+    for p in POIS:
+        x, y = m(p["x"], p["z"])
+        d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(240, 200, 60), outline=(30, 30, 30))
+        d.text((x + 8, y - 6), p["id"] + " " + p["name"], fill=(20, 20, 20))
+    im.save(path)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--install", action="store_true", help="copia JSON e R16 in src/levels/scrivenhold/data")
+    a = ap.parse_args()
+    h, away = build()
+    ground = lambda x, z: at(h, x, z)
+    road = PATHS["south_road"]["pts"]
+
+    def free(x, z):
+        d = min(road_distance(np.array([[x]]), np.array([[z]]), road)[0, 0], 1e9)
+        return away[int(z + HALF), int(x + HALF)] > 16 and d > 9 and math.hypot(x - CX, z - CZ) > 22 and not (abs(x - 8) < 34 and z > 90)
+
+    objects, lamps = city.objects(ground, free)
+    lights = [[x, z, 3.15, "#FFB050", 5.5, 13.0] for x, z in lamps] + [[XS, SOUTH, 5.0, "#FFB45E", 2.4, 9.0]]
+    legs = [dict(leg=n, name=name, length_m=length([p for k in keys for p in PATHS[k]["pts"]]), pts=[list(p) for k in keys for p in PATHS[k]["pts"]]) for n, name, keys in LEGS]
+    data = dict(
+        schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
+        terrain=dict(size_m=N, region_size=256, regions="2 x 2", vertex_spacing=1.0, height_range=[H_MIN, H_MAX], r16_file="scrivenhold_height.r16",
+                     r16_format="uint16 little-endian, righe da nord a sud, colonne da ovest a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)", water_level_y=None),
+        objects=objects, occluders=city.occluders(objects), decks=city.decks(), falls=city.falls(), canal=city.water(), fires=[[CX, CZ, 0.1, 1.0]], lamps=lights, lamp_fade=130, puddles=[],
+        smokes=[[30.4 + 2, 41, 11.0 - 3.6, 1.0], [63.6 + 2, 41, 11.0 - 3.6, 1.0], [-17.6, 44, 17.6, 1.2], [15.6, 28, 17.6, 1.2], [15.6, 68, 17.6, 1.2], [-17.6, 4, 17.6, 1.2]],
+        paved=PAVED, trodden=[[x, z, 12.0] for x in range(int(WEST), int(EAST) + 8, 12) for z in range(int(NORTH), int(SOUTH) + 8, 12)], lines={},
+        paths={k: dict(kind=v["kind"], length_m=length(v["pts"]), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
+        pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS], inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
+    )
+    (HERE / "scrivenhold_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "scrivenhold_height.r16")
+    picture(h, objects, HERE / "scrivenhold_map.png")
+    if a.install:
+        DATA.mkdir(parents=True, exist_ok=True)
+        for name in ("scrivenhold_layout.json", "scrivenhold_height.r16"):
+            shutil.copy(HERE / name, DATA)
+    print("ok:", len(objects), "oggetti,", len(lights), "lampade, quote", round(float(h.min()), 1), round(float(h.max()), 1))
+
+
+if __name__ == "__main__":
+    main()

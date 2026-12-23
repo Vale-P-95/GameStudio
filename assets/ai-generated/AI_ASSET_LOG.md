@@ -418,9 +418,22 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Sasabonsam con scheletro e fate leggere (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 17 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
-- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) e cinque suoni del legno sintetizzati (`tools/audio/bough_crack.py`, `audio/sfx/sfx_sasabonsam_bough_*.wav`), provvisori. Nessuna generazione, nessun credito.
+- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) ; i suoni del legno, prima sintetici, sono stati sostituiti lo stesso giorno (riga sotto). Nessuna generazione, nessun credito.
 
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
 | 2026-12-22 | Interni di Stillmere: quattordici ambienti in sette tavole (retaio e casa, cestaio e casa, barca-bottega, cantiere delle barche, sala dei barcaioli, casa della nonna di Pim, casa più antica, pescatore, torre di vedetta, ciabattino, affumicatoio e casa tonda) | Higgsfield muse_image_2_0 2k 16:9, 7 generazioni, 1,75 crediti; job f9f274b0-2f51-435f-a1cd-01ea8f2cfdce, a3c0d1b6-366c-4511-be23-e18eed107e30, 490f07ed-17e3-4e69-a0bb-86ccbaad1328, eef453f1-b123-4b6c-85f2-abc85b4463b1, 0b7a1ddc-fd0d-496d-ab6c-c47904378f38, e8c3f8d2-b92d-4f7d-8453-17ebfd71bbfc, f02b394f-fc1c-4191-b92b-61093fa93b83 | `assets/art/concept/environments/stillmere-interni-19-retaio-casa-sopra.jpg` … `stillmere-interni-25-affumicatoio-casa-tonda.jpg` | Prompt completi e riferimento in `assets/ai-generated/prompts/interni-stillmere-2026-12-22.md` |
 | 2026-12-22 | Interni della costa di Floe: avamposto della Cancelleria e ghiacciaia dei cacciatori in una tavola | Higgsfield muse_image_2_0 2k 16:9, 1 generazione, 0,25 crediti; job b4e1b09d-dd98-468b-b7d3-9386f0a5d4c6 | `assets/art/concept/environments/floe-interni-26-avamposto-ghiacciaia.jpg` | Prompt completo e riferimenti in `assets/ai-generated/prompts/interni-floe-2026-12-22.md` |
+
+### Squonk vivo nella radura (23/12/2026)
+- Nessun credito Higgsfield: occhi, palpebre, lacrime, scheletro e 7 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/squonk/README.md`).
+- `audio/sfx/sfx_squonk_sob_01.wav`: ElevenLabs `eleven_text_to_sound_v3` (versione 1, scelta da Valerio il 23/12). Prompt: "A small shy forest creature quietly sobbing and sniffling, wet tiny hiccups, fine drips of tears falling on leaves. Gentle, sad, animal not human. Dry close isolated game SFX, instant attack, no music, no voice."
+
+### Leshy con scheletro e oggetti dei suoi indizi (23/12/2026)
+- Nessuna generazione, nessun credito: scheletro, pesi e 11 clip scritti in Blender e numpy sul modello già registrato (`assets/art/concept/creatures/leshy/README.md`); quattro oggetti costruiti e simulati in Blender (`assets/art/3d/environments/cedar_deep/leshy_clues/`, script `tools/creature_pipeline/examples/leshy/indizi.py`); ritratto dei dialoghi `assets/ui/portraits/wife.png` scattato in Godot da una figura già registrata.
+
+### Suoni di Sasabonsam, uomo selvatico, leshy e fate (23/12/2026)
+- 39 suoni `audio/sfx/sfx_sasabonsam_*.wav`, 4 `sfx_wild_man_*.wav`, 6 `sfx_leshy_*.wav` (struck, sniff, step, woodpecker, brook, voices) e 2 `sfx_fairy_pass_*.wav`, ElevenLabs `eleven_text_to_sound_v3` (influenza 0,5), scelti da Valerio tra le versioni generate il 22 e 23/12. Creak, snap e thud del ramo sostituiscono i sintetici. Prompt completi in `assets/ai-generated/prompts/audio-sasabonsam-uomo-selvatico-2026-12-23.md`.
+
+### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
+- Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).

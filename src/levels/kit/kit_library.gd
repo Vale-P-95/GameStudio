@@ -12,7 +12,8 @@ const LANDS := {
 	"marsh": "stillmere/",
 	"mountain": "eight_vales/",
 	"coast": "narrows/",
-	"floe": "floe/"
+	"floe": "floe/",
+	"hold": "scrivenhold/"
 }
 const SOLID_MATERIAL := "M_HP_HouseKit"
 const LEAF_MATERIAL := "M_HP_HouseLeaf"

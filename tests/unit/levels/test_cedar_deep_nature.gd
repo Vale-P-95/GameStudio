@@ -154,3 +154,12 @@ func test_a_land_paints_only_the_paths_it_names() -> void:
 	ground.setup(terrain, layout, {"rules": []}, _slope)
 	assert_bool(ground.is_painted()).is_false()
 	assert_bool(ground.paints("road")).is_false()
+
+
+func test_the_grass_leaves_the_bare_spots_free() -> void:
+	var ground := LandGround.new()
+	assert_float(ground.bareness(10.0, 20.0)).is_equal(0.0)
+	ground.bare_spots.append(Vector3(10.0, 20.0, 1.0))
+	assert_float(ground.bareness(10.0, 20.5)).is_equal(1.0)
+	assert_float(ground.bareness(10.85, 20.0)).is_between(0.1, 0.9)
+	assert_float(ground.bareness(11.1, 20.0)).is_equal(0.0)

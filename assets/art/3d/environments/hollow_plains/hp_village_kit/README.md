@@ -582,3 +582,28 @@ nessuna collisione, contorno più sottile per le cose piccole).
 | `bait_laid` | esca posata (`Bait`) | 2.300 / 740 / 220 |
 | `snare_loop` | laccio teso (`Snare`), raggio 0,8 m | 2.700 / 920 / 280 |
 | `sling_river_stone`, `sling_clay_shot`, `sling_colour_ball` | proiettili della fionda (`SlingStone`), raggio 8 cm, centro nell'origine | 900 / 300 / 40-130 |
+
+## Mura, chiuse e terrazze di Scrivenhold
+
+In `../../scrivenhold/`, script `city.py` (e `avenue.py` per il palazzo con androne), concept `07-scrivenhold-viale.jpg`. Le scale salgono verso −Z di Godot.
+
+| Pezzo | Cosa è | Misure (m) | Triangoli LOD0 / 1 / 2 |
+|---|---|---|---|
+| `hold_cobbles_400` | cubetti del viale, si affianca senza giunti; `_b` seconda versione. Senza collisione | 4,0 x 4,1 x 0,5 | 3.049 / 336 / 63 |
+| `hold_kerb_400` | cordolo fra carreggiata e marciapiede, senza collisione | 1,0 x 4,0 x 0,5 | 197 / 112 / 45 |
+| `hold_palazzo_800_arch` | palazzo con androne passante largo 3 m | 8,9 x 6,7 x 17,9 | 60.785 / 13.978 / 6.892 |
+| `hold_palazzo_end` | testata di pietra di una fila di palazzi, origine sul giunto | 1,6 x 5,6 x 18,2 | 22.726 / 6.859 / 4.148 |
+| `hold_rampart_160` | muro di terrazza con balaustra, dislivello 1,6 m | 4,0 x 1,6 x 2,7 | 2.269 / 994 / 368 |
+| `hold_rampart_300` | come sopra, 3 m; `_b` seconda versione | 3,8 x 1,6 x 4,3 | 2.773 / 1.238 / 519 |
+| `hold_rampart_480` | come sopra, 4,8 m; `_b` seconda versione | 3,6 x 1,4 x 5,9 | 2.959 / 1.304 / 540 |
+| `hold_rampart_pier` | pilastro del muro; anche `_160` e `_480` | 1,7 x 2,0 x 5,5 | 2.668 / 596 / 247 |
+| `hold_stair_block_160` | rampa del viale fra due spalle di pietra, 1,6 m | 10,0 x 6,2 x 3,5 | 6.350 / 1.178 / 469 |
+| `hold_stair_block_320` | come sopra, 3,2 m | 10,0 x 6,3 x 5,0 | 5.050 / 1.308 / 494 |
+| `hold_terrace_400_stair` | modulo di terrazza con scala | 5,0 x 5,9 x 4,7 | 10.463 / 4.250 / 1.506 |
+| `hold_lock_160` | chiusa del canale, salto 1,6 m | 5,6 x 2,0 x 2,6 | 5.670 / 1.048 / 501 |
+| `hold_lock_320` | chiusa del canale, salto 3,2 m | 5,8 x 1,8 x 4,2 | 5.998 / 1.134 / 539 |
+| `hold_canal_mouth` | bocca del canale nel muro | 5,5 x 3,7 x 5,9 | 7.245 / 2.916 / 894 |
+| `hold_city_wall_800` | mura merlate, passo 8 m | 9,0 x 4,5 x 8,3 | 9.226 / 2.455 / 949 |
+| `hold_wall_tower` | torre delle mura | 7,4 x 7,6 x 19,9 | 36.736 / 10.278 / 5.415 |
+| `hold_city_gate` | porta della città con due torri | 22,3 x 7,8 x 23,1 | 87.035 / 26.218 / 14.175 |
+| `hold_guardian_plinth` | basamento di un lamassu | 4,4 x 5,9 x 1,5 | 2.005 / 544 / 293 |

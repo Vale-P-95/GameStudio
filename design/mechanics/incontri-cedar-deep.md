@@ -91,6 +91,20 @@ Il crepuscolo sotto gli abeti. Niente combattimento, niente caccia: **è la lezi
 2. **choose**: scegliere: scrivere la riga 'Cannot be caught. Dissolves into tears.' oppure lasciare la pagina vuota
 3. **dusk**: facoltativo: ad altri crepuscoli, sotto gli abeti, lo squonk si può vedere da più di 12 m restando accucciati; sotto i 6 m o correndo si scioglie e torna il crepuscolo dopo in un altro punto (D-038)
 
+### In gioco (22/12/2026)
+
+Dalle 18 alle 21 lo squonk piange nella Squonk Glen (C05a), ogni crepuscolo in uno di cinque punti, sotto un ultimo raggio dorato. I numeri
+stanno in `src/resources/creatures/squonk_temper.tres`, il comportamento in `src/gameplay/creatures/squonk/squonk.gd`.
+
+| Cosa fa Wren | Cosa fa lo squonk |
+| --- | --- |
+| Resta oltre 12 m | Piange, si alza, cambia posto lasciando una scia di lacrime |
+| Si avvicina piano o lo fissa | Si accorge, si gira di spalla e trema; se lei insiste fugge una volta, poi si scioglie |
+| Si ferma, o si inchina | La paura scende e torna a piangere |
+| Corre entro 12 m, o arriva entro 6 m | Si scioglie: pioggia fine, una pozza a terra, e torna il crepuscolo dopo in un altro punto |
+
+Nel gioco Wren non può accucciarsi: al suo posto contano l'inchino e lo stare fermi.
+
 ### Esiti
 
 | Esito | Condizione | Fatti | Effetto |

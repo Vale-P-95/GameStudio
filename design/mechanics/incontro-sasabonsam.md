@@ -81,6 +81,6 @@ Coperti da `tests/integration/creatures/test_sasabonsam.gd` e `tests/unit/creatu
 ## Da fare
 
 - Vederlo nel livello vero e misurarne il costo a schermo.
-- Suoni definitivi: quelli del legno sono sintetici e provvisori (`tools/audio/bough_crack.py`); lui è ancora senza voce.
+- I suoni li ha scelti Valerio il 23 dicembre: i momenti stanno in `sasabonsam_sounds.gd` e, per gli avvisi dei colpi, nel nodo `Voice` della scena.
 - Pendere dai ganci a fine scontro (C07f): oggi si arrende a terra.
 - Trama della scena 5.5, quando il ruolo della Cancelleria è deciso.

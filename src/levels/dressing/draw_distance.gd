@@ -20,12 +20,19 @@ const PIECE_PARTS := 16
 
 ## Dithered copies of the plain materials, by material and distance.
 var _faded: Dictionary[String, BaseMaterial3D] = {}
+## Where the nodes of a container start to show, while the whole land is softened. A land holds
+## thousands of siblings: comparing each with all the others took minutes.
+var _starts: Dictionary[Node, PackedFloat32Array] = {}
+var _whole_land := false
 
 
 func _ready() -> void:
 	var land := get_parent()
+	_whole_land = true
 	for node in land.find_children("*", "GeometryInstance3D", true, false):
 		soften(node as GeometryInstance3D)
+	_whole_land = false
+	_starts.clear()
 	get_tree().node_added.connect(_on_node_added)
 
 
@@ -65,22 +72,41 @@ func soften(node: GeometryInstance3D) -> void:
 ## disappearance. The next level may be a sibling, or sit in a sibling scene of the same piece.
 func _is_level_switch(node: GeometryInstance3D, end: float) -> bool:
 	var holder := node.get_parent()
-	if _takes_over(holder.get_children(), node, end):
+	if _takes_over(_starts_of(holder), end):
 		return true
 	var land := get_parent()
 	while holder != land and holder.get_child_count() <= PIECE_PARTS:
-		if _takes_over(holder.find_children("*", "GeometryInstance3D", true, false), node, end):
-			return true
+		for part in holder.find_children("*", "GeometryInstance3D", true, false):
+			if part != node and _starts_at(part, end):
+				return true
 		holder = holder.get_parent()
 	return false
 
 
-func _takes_over(nodes: Array[Node], node: GeometryInstance3D, end: float) -> bool:
-	for other in nodes:
-		var next := other as GeometryInstance3D
-		if next != null and next != node and is_equal_approx(next.visibility_range_begin, end):
+func _takes_over(starts: PackedFloat32Array, end: float) -> bool:
+	for start in starts:
+		if is_equal_approx(start, end):
 			return true
 	return false
+
+
+func _starts_at(node: Node, end: float) -> bool:
+	return is_equal_approx((node as GeometryInstance3D).visibility_range_begin, end)
+
+
+## The different starting distances among the children of a container. A node cannot take over
+## from itself: it would have to start where it ends.
+func _starts_of(holder: Node) -> PackedFloat32Array:
+	if _whole_land and _starts.has(holder):
+		return _starts[holder]
+	var starts := PackedFloat32Array()
+	for child in holder.get_children():
+		var other := child as GeometryInstance3D
+		if other != null and not starts.has(other.visibility_range_begin):
+			starts.append(other.visibility_range_begin)
+	if _whole_land:
+		_starts[holder] = starts
+	return starts
 
 
 ## Plain materials cannot read `vanish`: the node gets copies that dither with distance.
