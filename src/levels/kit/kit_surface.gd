@@ -4,7 +4,8 @@ extends RefCounted
 
 const SHADER := "res://assets/art/shaders/kit_surface.gdshader"
 ## Pale limestone, graded from the shared surface stone_city (source art, never imported).
-## Pale limestone graded from the shared surface stone_city (source art, not imported).
+const LIMESTONE_DIR := "res://assets/art/3d/environments/scrivenhold/limestone/"
+const LIMESTONE := LIMESTONE_DIR + "scrivenhold_limestone_%s.webp"
 const LIMESTONE_TINT := Color(0.86, 0.86, 0.9)
 const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
