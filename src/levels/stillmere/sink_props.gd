@@ -44,6 +44,7 @@ static func add_piece(
 	body.collision_layer = LAYER_WORLD
 	body.position = at
 	body.rotation_degrees.y = yaw
+	var parts: Array = []
 	for level in LODS.size():
 		var part := MeshInstance3D.new()
 		part.name = "LOD%d" % level
@@ -51,6 +52,8 @@ static func add_piece(
 		part.scale = Vector3.ONE * size
 		_set_range(part, LOD_ENDS, level)
 		body.add_child(part)
+		parts.append(part)
+	LodBounds.share(body, parts)
 	if solid:
 		for shape in _shapes(piece, size):
 			body.add_child(shape)
@@ -140,6 +143,7 @@ static func add_ink_spring(
 
 static func _add_reed_group(parent: Node3D, piece: String, spots: Array) -> void:
 	var origin: Vector3 = spots[0].origin
+	var groups: Array = []
 	for level in LODS.size():
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
@@ -157,6 +161,8 @@ static func _add_reed_group(parent: Node3D, piece: String, spots: Array) -> void
 		if level > 0:
 			group.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		parent.add_child(group, true)
+		groups.append(group)
+	LodBounds.share(parent, groups)
 
 
 static func _add_fever_mist(parent: Node3D, radius: float, water_y: float) -> void:

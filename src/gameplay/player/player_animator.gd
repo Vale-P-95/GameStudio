@@ -389,6 +389,18 @@ func _on_attack_started(attack: AttackData) -> void:
 	play_one_shot(attack_state(attack.anim, family), attack.total_time())
 
 
+## The clip that will show `attack`, or null before the tree is built.
+func attack_clip(attack: AttackData) -> Animation:
+	if tree == null:
+		return null
+	var weapon := player.current_weapon()
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	var node := _machine.get_node(attack_state(attack.anim, family)) as AnimationNodeAnimation
+	if node == null or not animation_player.has_animation(node.animation):
+		return null
+	return animation_player.get_animation(node.animation)
+
+
 ## Adds the clips of COMBAT_PACK to `target` as the COMBAT_LIBRARY library.
 static func add_combat_clips(target: AnimationPlayer) -> void:
 	if target.has_animation_library(COMBAT_LIBRARY):

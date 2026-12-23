@@ -19,6 +19,8 @@ const ON_STAIRS := 0.5
 ## Thickness of the unseen walls around a room (m).
 const WALL := 0.5
 const DOOR_SOUND := "res://audio/sfx/sfx_door_%s_%02d.wav"
+const ROOM_TONE := "res://audio/ambience/amb_interior_wood_%02d.ogg"
+const ROOM_TONES := 3
 ## Camera pivot over the feet, and the free length behind it that makes a good view (m).
 const CAMERA_PIVOT := 1.5
 const CLEAR_VIEW := 1.5
@@ -49,6 +51,7 @@ var _shade: ColorRect
 var _prompt: PromptSlip
 var _door_open: AudioStreamPlayer
 var _door_close: AudioStreamPlayer
+var _room_tone := AudioStreamPlayer.new()
 
 
 ## `outdoors` are the nodes hidden while the player is in a room (sun, objects, grass).
@@ -60,6 +63,9 @@ func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
 	_build_screen()
 	_door_open = _door_player("open", 2)
 	_door_close = _door_player("close", 1)
+	_room_tone.name = "RoomTone"
+	_room_tone.bus = &"Ambience"
+	add_child(_room_tone)
 
 
 ## Adds the way in of every door leaf of `building` that leads to a room.
@@ -169,6 +175,7 @@ func _enter(id: StringName) -> void:
 		next.remove_child(sky)
 		sky.queue_free()
 	_show_outdoors(false)
+	_sound_room(id)
 	var arrival := next.global_transform * next.arrival(from)
 	var height := float(_rooms["rooms"][String(id)]["size"][2])
 	await get_tree().physics_frame
@@ -211,6 +218,7 @@ func _leave() -> void:
 func _return_outdoors() -> void:
 	_drop_room()
 	current_room = InteriorRoom.OUTSIDE
+	_sound_room(InteriorRoom.OUTSIDE)
 	if _open_air != null:
 		_world_environment.environment = _open_air
 		_open_air = null
@@ -273,6 +281,29 @@ func _foot_of_stairs(top: Vector3) -> Vector3:
 			if space.intersect_shape(room_for, 1).is_empty():
 				return spot
 	return top
+
+
+## Which of the ROOM_TONES loops a wooden room plays: the houses take turns.
+static func room_tone_of(id: StringName, rooms: Array) -> int:
+	var wooden: Array[String] = []
+	for room: String in rooms:
+		if InteriorRoom.floor_of_room(StringName(room)) == "wood":
+			wooden.append(room)
+	wooden.sort()
+	return wooden.find(String(id)) % ROOM_TONES
+
+
+## The sound of the place: the room's own inside, the land muffled behind it.
+func _sound_room(id: StringName) -> void:
+	get_tree().call_group(CreatureVoice.HUSH_GROUP, &"set_indoors", id != InteriorRoom.OUTSIDE)
+	if id == InteriorRoom.OUTSIDE or InteriorRoom.floor_of_room(id) != "wood":
+		_room_tone.stop()
+		return
+	var tone := room_tone_of(id, _rooms["rooms"].keys()) + 1
+	var stream := load(ROOM_TONE % tone) as AudioStreamOggVorbis
+	stream.loop = true
+	_room_tone.stream = stream
+	_room_tone.play()
 
 
 func _drop_room() -> void:
