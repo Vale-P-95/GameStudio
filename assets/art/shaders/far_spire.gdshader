@@ -7,7 +7,7 @@ uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 uniform vec3 air_color : source_color = vec3(0.66, 0.74, 0.86);
 uniform float air_light = 1.0;
 // Metres at which half of the colour has gone into the air, and where the clouds lie.
-uniform float air_half = 1100.0;
+uniform float air_half = 3200.0;
 uniform float cloud_level = 24.0;
 
 varying vec3 world;
@@ -24,7 +24,7 @@ void fragment() {
 	float air = 1.0 - exp2(-away / air_half);
 	// The feet fade into the white of the clouds.
 	float foot = 1.0 - smoothstep(cloud_level, cloud_level + 16.0, world.y);
-	float gone = max(air, foot * 0.8);
+	float gone = max(air, foot * 0.7);
 	ALBEDO = colour * (1.0 - gone);
 	EMISSION = air_color * gone * air_light;
 	ROUGHNESS = 1.0;

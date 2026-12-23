@@ -7,11 +7,11 @@ extends Node3D
 const SHADER := preload("res://assets/art/shaders/far_spire.gdshader")
 const NOISE := ChimneySmoke.FLOW_NOISE
 const SHAPES := 5
-const SIDES := 22
-const RINGS := 16
-const ROCK := Color(0.36, 0.40, 0.52)
-const ROCK_WARM := Color(0.54, 0.50, 0.50)
-const MOSS := Color(0.24, 0.36, 0.22)
+const SIDES := 30
+const RINGS := 26
+const ROCK := Color(0.24, 0.29, 0.44)
+const ROCK_WARM := Color(0.40, 0.38, 0.42)
+const MOSS := Color(0.16, 0.30, 0.17)
 const PINE := Color(0.10, 0.23, 0.20)
 const MASONRY := Color(0.52, 0.52, 0.58)
 
@@ -77,13 +77,13 @@ func _shape(seed_offset: int) -> Dictionary:
 			var out := Vector2.from_angle(turn)
 			var rough := noise.get_noise_3d(out.x * 1.6, up * 2.2, out.y * 1.6)
 			var groove := noise.get_noise_3d(out.x * 4.0, up * 0.7, out.y * 4.0)
-			var reach := waist * (1.0 + 0.55 * rough + 0.34 * groove)
+			var reach := waist * (1.0 + 0.45 * rough + 0.42 * groove)
 			var level := up + 0.035 * noise.get_noise_2d(out.x * 3.0, out.y * 3.0 + up * 9.0)
 			row.append(Vector3(out.x * reach, level, out.y * reach))
 		rows.append(row)
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_smooth_group(-1)
+	tool.set_smooth_group(0)
 	var roots := PackedVector3Array()
 	var crown := Vector3(0.0, 1.03, 0.0)
 	for ring in RINGS:
@@ -97,7 +97,7 @@ func _shape(seed_offset: int) -> Dictionary:
 			# Where the rock steps in, a shelf holds moss and trees.
 			var step := Vector2(low[side].x, low[side].z).length()
 			step -= Vector2(high[side].x, high[side].z).length()
-			if step > 0.1 and ring > 4:
+			if step > 0.05 and ring > 4:
 				tint = tint.lerp(MOSS, 0.75)
 				roots.append(high[side])
 			for corner: Vector3 in [
@@ -112,6 +112,7 @@ func _shape(seed_offset: int) -> Dictionary:
 			tool.add_vertex(corner)
 		roots.append(top[side].lerp(crown, _random.randf_range(0.1, 0.8)))
 		roots.append(top[side].lerp(crown, _random.randf_range(0.1, 0.8)))
+	tool.index()
 	tool.generate_normals()
 	tool.set_material(material)
 	return {"mesh": tool.commit(), "roots": roots}
@@ -120,9 +121,9 @@ func _shape(seed_offset: int) -> Dictionary:
 ## Pines on the head and the shelves of one needle.
 func _dress(pines: Array, shape: Dictionary, spot: Transform3D, wide: float) -> void:
 	for root: Vector3 in shape["roots"]:
-		if _random.randf() > 0.8:
+		if _random.randf() > 0.95:
 			continue
-		var tall := _random.randf_range(4.0, 9.0) * clampf(wide / 24.0, 0.5, 1.2)
+		var tall := _random.randf_range(8.0, 17.0) * clampf(wide / 24.0, 0.5, 1.2)
 		var basis := Basis(Vector3.UP, _random.randf() * TAU).scaled_local(
 			Vector3(tall, tall * _random.randf_range(0.85, 1.3), tall)
 		)

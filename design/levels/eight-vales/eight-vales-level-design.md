@@ -54,6 +54,12 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 - **Distanze di dettaglio.** Bambù, aceri e pini cambiano modello a 16 e 46 m, il sottobosco a 12 e 30 m (`lod` e `cell` in `eight_vales_objects.json`).
 - **Suoni.** Vento di montagna ovunque, lo scroscio ai piedi delle due cascate, il ruscello lungo il borgo. Sono i suoni già presenti di Pianure e Cedar Deep: la valle non ha ancora un tema suo.
 
+Secondo giro grafico (23/12, tavole 35 e 37):
+
+- risaie con un velo d'acqua per campo e muretti a secco con bordo erboso (`rice_banks.gd`), niente prato dentro i campi;
+- pinnacoli con pini e vecchi ponti nel mare di nuvole (`far_spires.gd`, posizioni in `eight_vales_far.json`);
+- oggetti di scena variati accanto a case e sentieri: rastrelliere, ceste, covoni, legna, lanterne, fioriere (`vale_props.gd`, posizioni in `eight_vales_props.json`). Non hanno collisione.
+
 ## 5. Verifiche
 
 - `tools/godot/verify_eight_vales.tscn`: quote dei luoghi, acqua, riposi e una capsula delle dimensioni di Wren che percorre tutti i sentieri nei due sensi.
