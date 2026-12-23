@@ -10,7 +10,7 @@ extends Node3D
 const FLAME_SHADER := preload("res://assets/art/shaders/hearth_flame.gdshader")
 const SMOKE_SHADER := preload("res://assets/art/shaders/hearth_smoke.gdshader")
 const HAZE_SHADER := preload("res://assets/art/shaders/hearth_haze.gdshader")
-const SPARK_SHADER := preload("res://assets/art/shaders/vfx_glow_mote.gdshader")
+const SPARK_SHADER := preload("res://assets/art/shaders/vfx_spark.gdshader")
 const FLOW_NOISE := preload(
 	"res://assets/art/3d/environments/hollow_plains/interiors/interior_wear_noise.png"
 )
@@ -28,7 +28,13 @@ const FLOW_NOISE := preload(
 @export var light_color := Color("ffb070")
 @export var light_energy := 2.0
 @export var light_range := 6.0
+## Shadows of its own light; out in the open they cost more than they show.
+@export var light_shadows := true
+## Beyond this the flames, sparks and smoke are not drawn (m); 0 draws them at any distance.
+@export var seen_from := 0.0
 @export var noise_seed := 1
+## Takes the seed from the place instead, so that neighbouring fires do not burn in step.
+@export var seed_from_place := false
 
 ## Strength of the fire right now, around 1.0.
 var level := 1.0
@@ -39,6 +45,8 @@ var _light: OmniLight3D
 
 
 func _ready() -> void:
+	if seed_from_place:
+		noise_seed = 1 + absi(roundi(global_position.x * 7.0 + global_position.z * 13.0)) % 997
 	_time = float(noise_seed) * 13.7
 	_build_flames()
 	if with_haze:
@@ -52,8 +60,11 @@ func _ready() -> void:
 		_light.light_color = light_color
 		_light.omni_range = light_range
 		_light.omni_attenuation = 1.35
-		_light.shadow_enabled = true
+		_light.shadow_enabled = light_shadows
 		add_child(_light)
+	if seen_from > 0.0:
+		for part in find_children("*", "GeometryInstance3D", false, false):
+			(part as GeometryInstance3D).visibility_range_end = seen_from
 	_process(0.0)
 
 
@@ -156,14 +167,6 @@ func _build_smoke() -> void:
 func _build_sparks() -> void:
 	var material := ShaderMaterial.new()
 	material.shader = SPARK_SHADER
-	material.set_shader_parameter(&"glow_color", Color(1.0, 0.42, 0.10))
-	material.set_shader_parameter(&"core_color", Color(1.0, 0.86, 0.52))
-	material.set_shader_parameter(&"energy", 3.0)
-	material.set_shader_parameter(&"core_radius", 0.10)
-	material.set_shader_parameter(&"halo_power", 3.0)
-	material.set_shader_parameter(&"blink_amount", 0.35)
-	material.set_shader_parameter(&"blink_speed", 9.0)
-	material.set_shader_parameter(&"fade_over_life", true)
 	material.render_priority = 6
 	var process := _process_material(Vector3(size.x * 0.32, 0.02, depth * 0.4))
 	process.initial_velocity_min = size.y * 0.8
@@ -175,7 +178,10 @@ func _build_sparks() -> void:
 	process.scale_min = 0.35
 	process.scale_max = 1.0
 	process.scale_curve = _ramp(1.0, 0.2)
-	_particles("Sparks", 12, 1.7, size.y * 0.12, process, material, Vector2.ONE * 0.05)
+	var sparks := _particles(
+		"Sparks", 16, 1.7, size.y * 0.12, process, material, Vector2(0.022, 0.085)
+	)
+	sparks.transform_align = GPUParticles3D.TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY
 
 
 func _process_material(extents: Vector3) -> ParticleProcessMaterial:
@@ -195,7 +201,7 @@ func _particles(
 	process: ParticleProcessMaterial,
 	material: ShaderMaterial,
 	card: Vector2
-) -> void:
+) -> GPUParticles3D:
 	var quad := QuadMesh.new()
 	quad.size = card
 	quad.material = material
@@ -211,6 +217,7 @@ func _particles(
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.visibility_aabb = AABB(Vector3(-1, -0.5, -1) * 1.5, Vector3(3, 3.5, 3))
 	add_child(node)
+	return node
 
 
 func _ramp(from: float, to: float) -> CurveTexture:
