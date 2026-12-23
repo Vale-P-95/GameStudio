@@ -67,6 +67,18 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `marsh_wash_home` | Casa sopra la lavanderia | 7,4 x 5,7 x 5,0 | 256.873 | 34 | fuori |
 | `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,3 x 6,0 x 3,5 | 242.043 | 30 | fuori |
 | `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,7 x 7,7 x 4,4 | 272.611 | 14 | fuori |
+| `ev_teahouse` | Eight Vales, casa del tè, sala | 8,9 x 6,8 x 2,92 | 243.347 | 48 | fuori, `ev_teahouse_up` |
+| `ev_teahouse_up` | Eight Vales, casa del tè, camere | 7,2 x 5,5 x 4,0 | 228.604 | 20 | `ev_teahouse` |
+| `ev_corner_shop` | Eight Vales, bottega d'angolo | 7,3 x 6,0 x 2,85 | 346.943 | 36 | fuori (due porte) |
+| `ev_tea_shop` | Eight Vales, bottega del tè | 8,0 x 6,2 x 2,95 | 311.994 | 38 | fuori (due porte) |
+| `ev_bakery` | Eight Vales, forno | 7,0 x 5,5 x 2,75 | 245.444 | 21 | fuori |
+| `ev_water_mill` | Eight Vales, mulino, macine | 5,5 x 6,2 x 3,05 | 117.255 | 31 | fuori, `ev_mill_loft` |
+| `ev_mill_loft` | Eight Vales, mulino, soffitta | 5,5 x 6,2 x 4,1 | 159.416 | 17 | fuori, `ev_water_mill` |
+| `ev_elders_house` | Eight Vales, casa degli anziani | 6,3 x 5,6 x 4,35 | 244.943 | 38 | fuori |
+| `ev_weaver_house` | Eight Vales, casa della tessitura | 6,3 x 5,5 x 4,3 | 222.997 | 22 | fuori |
+| `ev_slope_house` | Eight Vales, casa sul pendio | 6,2 x 5,8 x 4,55 | 330.380 | 26 | fuori |
+| `ev_balcony_house` | Eight Vales, casa col balcone | 6,0 x 5,5 x 2,8 | 175.670 | 29 | fuori, `ev_balcony_up` |
+| `ev_balcony_up` | Eight Vales, casa col balcone, piano di sopra | 6,0 x 5,5 x 3,95 | 153.549 | 16 | fuori, `ev_balcony_house` |
 
 ## Misure: tutto sta su Wren
 
@@ -76,6 +88,9 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Si allarga il guscio, non i mobili.** `tools/blender/hollow_plains_interior_space.py` allarga muri, pavimento, tetto, porte e finestre. I mobili tengono la loro misura e seguono il muro a cui sono appoggiati: si apre il centro.
 - **La casa vista da fuori cresce uguale.** Stillmere: 1,3 in pianta e 1,15 in altezza (`HOUSE_GROW` in `gen_layout.py`). Floe: 1,3 (`GROWN` in `gen_camp.py`).
 - Hollow Plains: da 1,15 a 1,4 in pianta secondo la stanza (`SPACE`), con le case esterne nella stessa scala (`s` in `hollow_plains_layout.json`). Restano come prima `tithe_barn` e `keep_undercroft`, che erano già ampie.
+
+- **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
+- **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
 
 ## Uso in Godot
 
@@ -129,5 +144,8 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 - **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
 - **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
+- **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda). Torretta e padiglione restano chiusi finché non hanno le misure finali.
 
-`step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.
+Una stanza con due porte sulla strada ha due uscite, `outside` e `outside_<nome>`: il campo `way` dell'anta dice da quale si entra e si esce (bottega d'angolo, bottega del tè).
+
+`drop` è quanto è più basso il terreno ai piedi degli scalini (Eight Vales). `step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.
