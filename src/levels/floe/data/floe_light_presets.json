@@ -3,6 +3,7 @@
  "atmosphere": {},
  "day_cycle": {
   "source": "D-056",
+  "sun_turn": -80,
   "exposure": [
    1.15,
    0.95,
@@ -73,12 +74,12 @@
    {
     "hour": 17.6,
     "preset": "floe_dusk",
-    "sky_top": "#1C4694",
-    "sky_horizon": "#FFB273",
-    "cloud_light": "#FFCB94",
-    "cloud_coverage": 0.3,
+    "sky_top": "#123A80",
+    "sky_horizon": "#D8A890",
+    "cloud_light": "#FFAE7C",
+    "cloud_coverage": 0.34,
     "horizon_curve": 0.3,
-    "cloud_shade": "#74709C"
+    "cloud_shade": "#6A6890"
    },
    {
     "hour": 19,
@@ -135,13 +136,13 @@
   },
   "floe_dusk": {
    "moment": 3,
-   "light_color": "#FFB474",
-   "energy": 1.45,
-   "rot_x": -10,
-   "rot_y": 280,
-   "ambient_color": "#6C80C0",
-   "ambient_energy": 0.8,
-   "fog_color": "#B4A0B0",
+   "light_color": "#FFA45A",
+   "energy": 2.1,
+   "rot_x": -8,
+   "rot_y": 222,
+   "ambient_color": "#6682CC",
+   "ambient_energy": 0.84,
+   "fog_color": "#8C94B8",
    "fog_density": 0.0006
   },
   "floe_night": {

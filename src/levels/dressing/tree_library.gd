@@ -42,13 +42,16 @@ const BARK_LOOK := {
 const LEAF_LOOK := {
 	"maple":
 	{
-		"deep_tint": Color(0.56, 0.42, 0.50),
-		"sunny_tint": Color(1.0, 0.94, 0.80),
-		"shadow_tint": Color(0.46, 0.34, 0.48),
-		"mid_tint": Color(0.76, 0.68, 0.66),
-		"light_tint": Vector3(1.18, 1.14, 1.0),
-		"through_color": Color(0.80, 0.30, 0.16),
-		"through_strength": 0.28,
+		"deep_tint": Color(0.34, 0.24, 0.36),
+		"sunny_tint": Color(1.0, 0.95, 0.80),
+		"tone_variation": 0.5,
+		"shadow_tint": Color(0.26, 0.20, 0.40),
+		"mid_tint": Color(0.62, 0.54, 0.56),
+		"light_tint": Vector3(1.30, 1.30, 1.10),
+		"band_low": 0.30,
+		"band_high": 0.70,
+		"through_color": Color(0.80, 0.34, 0.14),
+		"through_strength": 0.24,
 	},
 	"alder":
 	{
@@ -143,7 +146,8 @@ static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
 
 
 ## A tree ready to be added to the scene. `spec`: model (name, or a list of variants picked by
-## `variant`), atlas, leaf_tint (colour, optional), scale (optional), visible_to (m), lod_ends
+## `variant`), atlas, leaf_tint (colour, optional) or leaf_tints (a palette,
+## one colour per tree), scale (optional), visible_to (m), lod_ends
 ## (optional, m: a giant keeps its finest level for longer).
 static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
@@ -160,6 +164,7 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 
 ## Colour of one tree: the tint of the kind with a small change of its own.
 static func _tint_of(spec: Dictionary, variant: int) -> Color:
-	var tint := Color(spec.get("leaf_tint", "#FFFFFF"))
+	var tints: Array = spec.get("leaf_tints", [spec.get("leaf_tint", "#FFFFFF")])
+	var tint := Color(String(tints[hash(variant * 7 + 3) % tints.size()]))
 	var shift := float(hash(variant) % 100) / 100.0 - 0.5
 	return Color(tint.r * (1.0 + shift * 0.16), tint.g * (1.0 + shift * 0.05), tint.b)

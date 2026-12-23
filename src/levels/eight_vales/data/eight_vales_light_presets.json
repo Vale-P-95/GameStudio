@@ -7,7 +7,7 @@
     6
    ],
    "color": "#EAF4FA",
-   "opacity": 0.34,
+   "opacity": 0.2,
    "at": [
     [
      -2,
@@ -44,7 +44,7 @@
  },
  "day_cycle": {
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
-  "exposure": [
+  "noon_elevation": 46, "exposure": [
    1.25,
    0.95,
    1.1
@@ -90,7 +90,7 @@
     "cloud_light": "#FFFAF0",
     "cloud_coverage": 0.42,
     "horizon_curve": 0.4,
-    "energy": 2.35
+    "energy": 2.7
    },
    {
     "hour": 13,
@@ -161,12 +161,12 @@
   },
   "vale_morning": {
    "moment": 2,
-   "light_color": "#FFD292",
-   "energy": 2.0,
-   "rot_x": -38,
+   "light_color": "#FFC27A",
+   "energy": 2.6,
+   "rot_x": -27,
    "rot_y": 45,
-   "ambient_color": "#94A0B8",
-   "ambient_energy": 0.48,
+   "ambient_color": "#6F88D0",
+   "ambient_energy": 0.46,
    "fog_color": "#C6D2DC",
    "fog_density": 0.0004
   },

@@ -6,7 +6,7 @@ import numpy as np
 import gen_coast as coast
 from gen_coast import HALF, SEA, SEED, SHELF, facing
 
-FIRE = (2.0, 42.0)
+FIRE = coast.snug((2.0, 42.0))
 # case: (pezzo, posto, verso cui guarda la porta)
 HOMES = [("floe_bone_hall", (-1.5, 24.5), (4.5, 52)), ("floe_sod_house", (20.5, 32.5), (8, 48)),
          ("floe_tent_a", (-15.6, 37.0), FIRE), ("floe_tent_b", (-19.6, 21.6), (-8, 34)), ("floe_tent_a", (-17.0, 12.0), (-6, 26)), ("floe_tent_b", (-10.5, 4.0), (0, 16)),
@@ -23,14 +23,16 @@ THINGS = [("floe_fish_rack", (-7.6, 43.6), 78), ("floe_fish_rack", (11.0, 36.5),
           ("floe_supplies", (10.4, 47.6), 60), ("floe_supplies", (-3.4, 49.2), 150), ("floe_supplies", (26.6, 35.4), -50), ("floe_supplies", (4.2, 30.5), 20), ("floe_supplies", (13.0, 1.6), 200),
           ("floe_supplies", (-23.4, 26.2), 30), ("floe_supplies", (-13.5, -36.0), 10), ("floe_supplies", (104, 50), 10), ("floe_supplies", (-7.0, 19.0), 100),
           ("floe_supplies", (-11.4, 39.4), 70), ("floe_supplies", (-15.4, 25.4), 200), ("floe_supplies", (-12.4, 9.4), 320), ("floe_supplies", (15.2, 38.0), 15), ("floe_supplies", (-0.6, 51.6), 95), ("floe_supplies", (5.6, 23.0), 80),
-          ("floe_supplies", (-5.6, 7.6), 140), ("floe_supplies", (-29.6, -40.8), 220), ("floe_sled", (-12.4, 20.6), 100), ("floe_sled", (15.4, 22.8), 60), ("floe_fish_rack", (-10.6, 47.4), 20), ("floe_brazier", (-3.6, 38.0), 0),
+          ("floe_supplies", (-5.6, 7.6), 140), ("floe_supplies", (-29.6, -40.8), 220), ("floe_sled", (-12.4, 20.6), 100), ("floe_sled", (14.2, 16.6), 60), ("floe_fish_rack", (-10.6, 47.4), 20), ("floe_brazier", (-3.6, 38.0), 0),
           ("floe_brazier", (-6.6, -21.6), 0), ("floe_cairn", coast.LOOKOUT, 30), ("floe_banner_post", (-1.0, -28.6), 20), ("floe_cairn", (-1.5, 139), 80), ("floe_banner_post", (7.5, 147), 200),
           ("floe_cairn", (26, -56), 0), ("floe_cairn", (50, -88), 140), ("floe_banner_post", (76, -48), 300), ("floe_cairn", (92, 84), 60), ("floe_cairn", (-40, -182), 10), ("floe_brazier", (8.6, 28.5), 0),
           ("floe_cairn", (-86, -224), 40), 
           ("floe_drum", (-3.2, 34.4), 20), ("floe_harpoon_stand", (4.4, 32.4), 10), ("floe_log_pile", (12.6, 43.0), 70), ("floe_log_pile", (14.4, 28.6), 95), ("floe_hide_rack", (-12.6, 28.6), 60), ("floe_hide_rack", (15.4, 48.8), -30),
           ("floe_hide_rack", (4.8, 14.6), 15), ("floe_harpoon_stand", (17.6, 14.8), -60), ("floe_harpoon_stand", (-16.6, -36.4), 200), ("floe_hide_rack", (-30.6, -39.4), 70), ("floe_log_pile", (-28.4, -50.6), 30),
-          ("floe_kayak", (16.6, 10.8), 24), ("floe_kayak", (-25.4, 33.4), 60), ("floe_sled", (24.4, 59.4), 40), ("floe_supplies", (15.4, 57.6), 40), ("floe_supplies", (33.2, 33.2), 80), ("floe_harpoon_stand", (105.8, 53.4), 40), ("floe_hide_rack", (112.4, 38.8), 15),
+          ("floe_kayak", (16.6, 10.8), 24), ("floe_kayak", (-25.0, 40.4), 60), ("floe_sled", (24.4, 59.4), 40), ("floe_supplies", (15.4, 57.6), 40), ("floe_supplies", (33.2, 33.2), 80), ("floe_harpoon_stand", (105.8, 53.4), 40), ("floe_hide_rack", (112.4, 38.8), 15),
           ("floe_log_pile", (109.4, 52.6), 100), ("floe_breathing_hole", (-30.4, 4.0), 40), ("floe_fire_ring", FIRE, 0), ("floe_fire_ring", (-23.5, -42.5), 40), ("floe_fire_ring", (103, 47), 0)]
+HOMES = [(kind, coast.snug(p), coast.snug(look)) for kind, p, look in HOMES]
+THINGS = [(kind, p if p == FIRE else coast.snug(p), yaw) for kind, p, yaw in THINGS]
 CRYSTALS = [("floe_ice_crystals_a", (37.6, 3.2), 30, 2.25), ("floe_ice_crystals_a", (34.6, 8.6), 110, 1.5), ("floe_ice_crystals_b", (33.0, 4.6), 10, 1.5), ("floe_ice_crystals_b", (14.4, 0.6), 200, 1.5),
             ("floe_ice_crystals_a", (11.6, -3.0), 160, 1.75), ("floe_ice_crystals_b", (17.4, 4.6), 80, 1.0), ("floe_ice_crystals_a", (30.8, 12.0), 60, 0.75), ("floe_ice_crystals_a", (19.4, -13.4), 20, 0.75), ("floe_ice_crystals_a", (29.0, -12.6), 190, 0.75)]
 TRACKS = [(16, 84), (9, 72), (2, 63), (-5, 57), (-11.6, 55.4)]            # zampe di lupo, dal pendio al bordo del ghiaccio
@@ -134,6 +136,9 @@ def objects(ground, shore, bluff, paths):
     high = lambda p: at(bluff, p) > 5
     scatter(["floe_snow_rock_a", "floe_snow_rock_b"], 84, 2.0, [0.75, 1.0, 1.25, 1.75], lambda p: at(shore, p) > 4 and -7 < at(bluff, p) < -1.5)
     scatter(["floe_ice_crystals_a", "floe_ice_crystals_b", "floe_ice_plate_a"], 60, 1.7, [0.5, 0.75, 1.0], lambda p: low(p) and at(shore, p) < 14)
+    near = lambda p: low(p) and math.hypot(p[0] - 2, p[1] - 30) < 44                                   # attorno al campo la neve non resta vuota
+    scatter(["floe_snow_drift"], 46, 1.7, [0.5, 0.75, 1.0], near, 1.4)
+    scatter(["floe_ice_plate_a", "floe_ice_plate_b", "floe_ice_crystals_b", "floe_snow_rock_a"], 34, 1.5, [0.35, 0.5, 0.75], lambda p: near(p) and at(shore, p) < 20)
     scatter(["floe_snow_drift"], 130, 2.2, [0.75, 1.0, 1.25, 1.5], low, 1.6)
     scatter(["floe_snow_rock_a", "floe_snow_rock_b"], 90, 2.4, [0.75, 1.0, 1.25, 1.5], lambda p: high(p) and at(bluff, p) < 110)
     scatter(["floe_snow_hill"], 9, 8.0, [1.0], lambda p: 16 < at(bluff, p) < 90, 5.0)
@@ -160,19 +165,22 @@ def objects(ground, shore, bluff, paths):
 def lights():
     """Falo', fumi e luci del campo: [x, z, altezza, ...] come le vuole VillageLights."""
     warm = "#FF9A48"
-    lamps = [[*FIRE, 1.3, warm, 3.4, 15.0], [-23.5, -42.5, 1.2, warm, 2.4, 11.0], [103, 47, 1.2, warm, 2.4, 11.0], [-6.6, -21.6, 2.0, warm, 2.6, 13.0], [8.6, 28.5, 2.0, warm, 1.6, 8.0], [-3.6, 38.0, 2.0, warm, 1.6, 8.0]]
+    lamps = [[*FIRE, 1.3, warm, 3.4, 15.0], [-23.5, -42.5, 1.2, warm, 2.4, 11.0], [103, 47, 1.2, warm, 2.4, 11.0], [-6.6, -21.6, 2.0, warm, 2.6, 13.0], [*coast.snug((8.6, 28.5)), 2.0, warm, 1.6, 8.0], [*coast.snug((-3.6, 38.0)), 2.0, warm, 1.6, 8.0]]
     for kind, p, look in HOMES:
         out = {"floe_bone_hall": 5.6, "floe_sod_house": 3.6, "floe_hull_shed": 1.0, "floe_outpost": 4.2, "floe_snowbank_den": 0.0}.get(kind, 3.1)
         n = math.hypot(look[0] - p[0], look[1] - p[1])
         lamps.append([round(p[0] + (look[0] - p[0]) / n * out, 2), round(p[1] + (look[1] - p[1]) / n * out, 2), 1.5, "#FFB060", 1.2, 6.0])
     ice = "#4FD8F0"
     lamps += [[24.0, -13.0, 3.4, ice, 7.0, 17.0], [24.0, -3.0, 4.2, ice, 4.0, 18.0]]
-    return dict(lamps=lamps, fires=[[*FIRE, 0.35, 1.0], [-23.5, -42.5, 0.35, 0.8], [103, 47, 0.35, 0.8], [-6.6, -21.6, 1.35, 0.5], [8.6, 28.5, 1.35, 0.45], [-3.6, 38.0, 1.35, 0.45]],
-                smokes=[[*FIRE, 1.6, 0.55], [-1.5, 25.5, 3.9, 0.6], [20.5, 32.0, 2.5, 0.5], [-15.6, 37.0, 3.3, 0.34], [31.0, 38.6, 2.0, 0.2], [-16.0, -40.5, 3.3, 0.34], [108, 43.5, 2.5, 0.5]], puddles=[])
+    return dict(lamps=lamps, fires=[[*FIRE, 0.35, 1.0], [-23.5, -42.5, 0.35, 0.8], [103, 47, 0.35, 0.8], [-6.6, -21.6, 1.35, 0.5], [*coast.snug((8.6, 28.5)), 1.35, 0.45], [*coast.snug((-3.6, 38.0)), 1.35, 0.45]],
+                smokes=[[*FIRE, 1.6, 0.55], [*coast.snug((-1.5, 25.5)), 3.9, 0.6], [*coast.snug((20.5, 32.0)), 2.5, 0.5], [*coast.snug((-15.6, 37.0)), 3.3, 0.34], [*coast.snug((31.0, 38.6)), 2.0, 0.2], [-16.0, -40.5, 3.3, 0.34], [108, 43.5, 2.5, 0.5]], puddles=[])
 
 
 def tracks():
     """Strisce di orme: tipo e punti. Le disegna SnowTracks."""
-    return [dict(kind="wolf", pts=[list(p) for p in TRACKS]), dict(kind="sled", pts=[[12, 58], [16, 76], [23, 98], [27, 118]]), dict(kind="boots", pts=[[4, 50], [9, 38], [10, 22], [7, 6], [4, -3]]),
-            dict(kind="boots", pts=[[-2, 44], [-9, 35], [-12, 20], [-17, -4], [-22, -22], [-23, -36]]), dict(kind="boots", pts=[[9, 14], [18, 5], [24, -2]]), dict(kind="boots", pts=[[-9, 33], [-20, 30], [-29, 30]]), dict(kind="wolf", pts=[[-31, -30], [-35, -36], [-40, -40]]),
+    walk = lambda *pts: dict(kind="boots", pts=[list(coast.snug(p)) for p in pts])          # il via vai fra tende, fuoco e rastrelliere
+    camp = [walk((3, 47), (9, 45), (16, 50)), walk((-1, 40), (-7, 41), (-12, 40), (-13, 37)), walk((4, 38), (12, 38), (17, 35)), walk((0, 45), (-6, 46), (-10, 50), (-9, 54)), walk((-3, 33), (-9, 27), (-15, 23)),
+            walk((6, 44), (10, 50), (11, 55)), walk((8, 30), (15, 25), (21, 22)), walk((-10, 24), (-13, 17), (-13, 13)), walk((22, 41), (26, 40), (28, 39.5)), walk((-6, 20), (-8, 12), (-8, 7))]
+    return camp + [dict(kind="wolf", pts=[list(p) for p in TRACKS]), dict(kind="sled", pts=[list(coast.snug((12, 58))), [16, 76], [23, 98], [27, 118]]), dict(kind="boots", pts=[list(coast.snug(p)) for p in ((4, 50), (9, 38), (10, 22), (7, 6))] + [[4, -3]]),
+            dict(kind="boots", pts=[list(coast.snug(p)) for p in ((-2, 44), (-9, 35), (-12, 20))] + [[-17, -4], [-22, -22], [-23, -36]]), dict(kind="boots", pts=[[9, 14], [18, 5], [24, -2]]), dict(kind="boots", pts=[list(coast.snug((-9, 33))), list(coast.snug((-20, 30))), [-29, 30]]), dict(kind="wolf", pts=[[-31, -30], [-35, -36], [-40, -40]]),
             dict(kind="sled", pts=[[98, 60], [97, 80], [92, 98], [84, 121]])]

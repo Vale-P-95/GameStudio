@@ -56,7 +56,7 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 - `tools/godot/verify_eight_vales.tscn`: quote dei luoghi, acqua, riposi e una capsula delle dimensioni di Wren che percorre tutti i sentieri nei due sensi.
 - `tests/unit/levels/test_eight_vales_layout.gd`: catalogo, linee di vegetazione, luci, cascata.
 - `tools/godot/eight_vales_shots.tscn`: le inquadrature dei due concept e le altre viste.
-- Immagini: `production/qa/evidence/environments/eight-vales-concept-2026-12-22.jpg` (concept 04 e 06 a sinistra, gioco a destra, sotto le risaie dall'alto e dal sentiero).
+- Immagini: `production/qa/evidence/environments/eight-vales-concept-2026-12-23.jpg` (concept 04 e 06 a sinistra, gioco a destra, sotto le risaie dall'alto e dal sentiero).
 - Risaie: i ripiani seguono le curve di livello del terreno (`gen_vale.py`, funzioni `rice_*`, con `skimage.measure.find_contours`); su ogni ciglio corre un argine di terra (`src/levels/eight_vales/rice_banks.gd`), le file di riso stanno solo sulla parte piana.
 - Peso alla qualità ridotta (gola): 6,5 milioni di triangoli e 3.060 chiamate di disegno. Bambù, iris e sottobosco stanno in celle da 10 m vicino al giocatore; oltre 60 m una cella da 40 m disegna tutto insieme (`ObjectPlacer`, `MERGE_FROM` e `MERGE_CELL`). Il tempo sulla GTX 1660 Super è da misurare.
 - Le viste si scattano una per processo: con due viste di fila l'erba della prima resta sospesa nella seconda.

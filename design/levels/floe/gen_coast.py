@@ -40,6 +40,14 @@ JETTY_AT, JETTY_PARTS = (-34.0, 29.0), 3               # attacco cercato sulla r
 RIDGES = [([(-76, 252), (70, 252), (96, 252)], 3.8), ([(-16, 178), (8, 172), (30, 178), (52, 172)], 3.6), ([(-26, 146), (-6, 140), (12, 146)], 3.0), ([(18, 124), (40, 118), (54, 124)], 2.6)]   # creste di pressione, altezza
 
 
+def snug(p):
+    """Il campo stretto attorno al fuoco, come nella tavola: i posti sono disegnati larghi e qui si avvicinano."""
+    x, z = p[:2]
+    if not (-28 < x < 34 and 2 < z < 63):
+        return tuple(p)
+    return (round(3 + (x - 3) * 0.86, 2), round(3 + (z - 2) * 0.80, 2), *p[2:])
+
+
 def coast_line():
     """La riva spezzata dal mare: punti ogni EDGE_STEP metri, con denti e insenature di qualche metro."""
     points = np.array(COAST, float)

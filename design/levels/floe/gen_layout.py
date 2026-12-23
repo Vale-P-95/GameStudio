@@ -52,11 +52,17 @@ def poi(id, name, kind, p, r=6, phase="L", quests=(), dialogue=(), note="", zone
     return dict(id=id, name=name, zone=zone, phase=phase, kind=kind, x=p[0], z=p[1], r=r, quests=list(quests), dialogue=list(dialogue), lore=[], note=note)
 
 
+PATHS["camp_walk"]["pts"] = [coast.snug(p) for p in PATHS["camp_walk"]["pts"]]
+PATHS["hull_walk"]["pts"] = [coast.snug(p) for p in PATHS["hull_walk"]["pts"]]
+PATHS["ice_road"]["pts"][-1] = coast.snug((4, 52))
+for _name in ("north_shelf", "jetty_walk"):
+    PATHS[_name]["pts"][:2] = [coast.snug(p) for p in PATHS[_name]["pts"][:2]]
+PATHS["cave_walk"]["pts"][0] = coast.snug((9, 14))
 POIS = [
     poi("I01", "Ice Road", "entry", (14, 240), 8, note="Si arriva dai Narrows sul mare gelato"),
     poi("I02", "Pressure Ridges", "vista", (3, 143), 7, note="Il varco fra le creste: di la' si vedono il campo e l'aurora"),
-    poi("I03", "Hunters' Camp", "quest", (3, 47), 8, quests=["M-11"], dialogue=["c11_hunters"], zone="Camp", note="Due cacciatori presi nella stessa notte"),
-    poi("I04", "Bone Hall Rest", "rest", (6, 37), 4, zone="Camp", note="Riposo R1 davanti alla sala di costole"),
+    poi("I03", "Hunters' Camp", "quest", coast.snug((3, 47)), 8, quests=["M-11"], dialogue=["c11_hunters"], zone="Camp", note="Due cacciatori presi nella stessa notte"),
+    poi("I04", "Bone Hall Rest", "rest", coast.snug((6, 37)), 4, zone="Camp", note="Riposo R1 davanti alla sala di costole"),
     poi("I05", "Where the Feet Stop", "quest", camp.TRACKS[-1], 6, quests=["M-11"], dialogue=["c11_edge"], note="Le tracce arrivano al bordo e finiscono nell'acqua"),
     poi("I06", "Ice Cave", "lore", (24, -9), 5, zone="Bluff", note="Grotta turchese: cristalli e silenzio, luce che viene dal ghiaccio"),
     poi("I07", "Lookout Cairn", "vista", coast.LOOKOUT, 5, zone="Bluff", note="Ometto, braciere e stendardo: si vede tutta la costa"),

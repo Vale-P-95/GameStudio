@@ -40,24 +40,27 @@ const ROCK_LOOK := {
 	"ink_color": Color("#2A2624"),
 }
 const SEA_LOOK := {
-	"deep_color": Color("#0B2547"),
-	"shallow_color": Color("#1C6A8C"),
+	"deep_color": Color("#06162E"),
+	"shallow_color": Color("#15506E"),
 	"foam_color": Color("#DDEFF6"),
 	"depth_fade": 2.4,
 	"alpha_shallow": 0.72,
 	"alpha_deep": 0.98,
+	"sky_shine": 0.3,
 	"foam_distance": 0.16,
 	"foam_strength": 0.35,
 	"wave_scale": 0.055,
 	"wave_strength": 0.75,
 	"fresnel_strength": 0.20,
-	"fresnel_color": Color("#4A6690"),
-	"reflection_strength": 0.8,
+	"fresnel_color": Color("#1C3860"),
+	"reflection_strength": 0.42,
 }
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0
+## The sun itself is small and far (one minus the cosine of its radius).
+const SUN_DISC := 0.0011
 ## Width (0-1) and strength of the glow around the sun.
-const SUN_GLOW := Vector2(0.84, 0.85)
+const SUN_GLOW := Vector2(0.60, 0.80)
 const DECK_THICKNESS := 0.16
 const WIND_BED := "res://audio/ambience/amb_plains_day_01.ogg"
 const SHORE_BED := "res://audio/ambience/amb_lake_shore_02.ogg"
@@ -130,13 +133,14 @@ func _paint_ice(sheet: Array) -> void:
 	ground.paint_line([[from.x, from.y], [to.x, to.y]], core * 0.7, core * 0.5, LAYER_ICE)
 
 
-## The low sun of the north spreads a wide golden glow over the sea.
+## The low sun of the north lays a golden glow over the sea.
 func _build_environment() -> void:
 	super._build_environment()
 	environment.fog_sky_affect = 0.06
 	var sky := environment.sky.sky_material as ShaderMaterial
 	sky.set_shader_parameter("sun_glow_size", SUN_GLOW.x)
 	sky.set_shader_parameter("sun_glow_strength", SUN_GLOW.y)
+	sky.set_shader_parameter("sun_disc_size", SUN_DISC)
 
 
 ## The sea runs to the horizon, dark and slow.

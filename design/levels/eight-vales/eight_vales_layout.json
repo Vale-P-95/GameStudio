@@ -1363,6 +1363,206 @@
    "s": 0.9
   },
   {
+   "k": "mountain_irises",
+   "x": -13.52,
+   "z": 143.44,
+   "yaw": 174.3,
+   "zone": "gorge",
+   "s": 1.29
+  },
+  {
+   "k": "mountain_irises",
+   "x": -14.28,
+   "z": 143.38,
+   "yaw": 347.1,
+   "zone": "gorge",
+   "s": 1.36
+  },
+  {
+   "k": "mountain_irises",
+   "x": 10.16,
+   "z": 142.09,
+   "yaw": 359.8,
+   "zone": "gorge",
+   "s": 1.36
+  },
+  {
+   "k": "mountain_irises",
+   "x": 8.99,
+   "z": 144.8,
+   "yaw": 32.9,
+   "zone": "gorge",
+   "s": 1.06
+  },
+  {
+   "k": "mountain_irises",
+   "x": -14.09,
+   "z": 142.47,
+   "yaw": 2.9,
+   "zone": "gorge",
+   "s": 1.33
+  },
+  {
+   "k": "mountain_irises",
+   "x": 9.62,
+   "z": 142.72,
+   "yaw": 143.0,
+   "zone": "gorge",
+   "s": 1.2
+  },
+  {
+   "k": "mountain_irises",
+   "x": 9.43,
+   "z": 143.81,
+   "yaw": 58.6,
+   "zone": "gorge",
+   "s": 1.15
+  },
+  {
+   "k": "mountain_irises",
+   "x": -1.31,
+   "z": 150.52,
+   "yaw": 339.8,
+   "zone": "gorge",
+   "s": 1.1
+  },
+  {
+   "k": "mountain_irises",
+   "x": -8.89,
+   "z": 148.97,
+   "yaw": 122.2,
+   "zone": "gorge",
+   "s": 1.22
+  },
+  {
+   "k": "mountain_irises",
+   "x": 9.78,
+   "z": 142.63,
+   "yaw": 132.0,
+   "zone": "gorge",
+   "s": 1.05
+  },
+  {
+   "k": "mountain_irises",
+   "x": -10.69,
+   "z": 146.92,
+   "yaw": 41.6,
+   "zone": "gorge",
+   "s": 1.01
+  },
+  {
+   "k": "mountain_irises",
+   "x": 10.63,
+   "z": 143.15,
+   "yaw": 302.4,
+   "zone": "gorge",
+   "s": 1.02
+  },
+  {
+   "k": "mountain_irises",
+   "x": 10.86,
+   "z": 130.5,
+   "yaw": 71.8,
+   "zone": "gorge",
+   "s": 1.08
+  },
+  {
+   "k": "mountain_irises",
+   "x": 9.77,
+   "z": 143.1,
+   "yaw": 332.2,
+   "zone": "gorge",
+   "s": 1.34
+  },
+  {
+   "k": "mountain_irises",
+   "x": -2.2,
+   "z": 149.97,
+   "yaw": 193.7,
+   "zone": "gorge",
+   "s": 1.39
+  },
+  {
+   "k": "mountain_irises",
+   "x": -15.21,
+   "z": 140.88,
+   "yaw": 253.5,
+   "zone": "gorge",
+   "s": 1.16
+  },
+  {
+   "k": "mountain_irises",
+   "x": -11.23,
+   "z": 146.16,
+   "yaw": 304.0,
+   "zone": "gorge",
+   "s": 1.14
+  },
+  {
+   "k": "mountain_irises",
+   "x": 11.42,
+   "z": 132.42,
+   "yaw": 304.2,
+   "zone": "gorge",
+   "s": 0.92
+  },
+  {
+   "k": "mountain_irises",
+   "x": -15.77,
+   "z": 139.84,
+   "yaw": 274.1,
+   "zone": "gorge",
+   "s": 1.01
+  },
+  {
+   "k": "mountain_irises",
+   "x": -4.4,
+   "z": 150.38,
+   "yaw": 334.6,
+   "zone": "gorge",
+   "s": 1.38
+  },
+  {
+   "k": "mountain_irises",
+   "x": 9.28,
+   "z": 144.12,
+   "yaw": 181.8,
+   "zone": "gorge",
+   "s": 1.0
+  },
+  {
+   "k": "mountain_irises",
+   "x": -14.77,
+   "z": 141.44,
+   "yaw": 208.8,
+   "zone": "gorge",
+   "s": 1.1
+  },
+  {
+   "k": "mountain_irises",
+   "x": 11.29,
+   "z": 141.33,
+   "yaw": 209.7,
+   "zone": "gorge",
+   "s": 1.26
+  },
+  {
+   "k": "mountain_irises",
+   "x": 8.84,
+   "z": 144.74,
+   "yaw": 92.9,
+   "zone": "gorge",
+   "s": 1.3
+  },
+  {
+   "k": "mountain_irises",
+   "x": -14.13,
+   "z": 142.23,
+   "yaw": 162.6,
+   "zone": "gorge",
+   "s": 1.21
+  },
+  {
    "k": "mountain_undergrowth_a",
    "x": -26.57,
    "z": 94.25,
@@ -5147,8 +5347,8 @@
   },
   {
    "k": "mountain_tea_shop",
-   "x": -11.0,
-   "z": -85.8,
+   "x": -4.0,
+   "z": -71.2,
    "yaw": 29.9,
    "zone": "village",
    "y": 98.75,
@@ -5156,8 +5356,8 @@
   },
   {
    "k": "mountain_house_red",
-   "x": 15.2,
-   "z": -57.6,
+   "x": 16.0,
+   "z": -56.2,
    "yaw": 0.0,
    "zone": "village",
    "y": 92.25,
@@ -5213,17 +5413,17 @@
   },
   {
    "k": "mountain_stairs",
-   "x": -3.9,
-   "z": -65.27,
-   "yaw": 7.4,
+   "x": 0.3,
+   "z": -62.5,
+   "yaw": -90.0,
    "zone": "village",
    "y": 92.25
   },
   {
    "k": "mountain_stairs",
-   "x": -4.2,
-   "z": -74.3,
-   "yaw": -2.9,
+   "x": 9.3,
+   "z": -62.5,
+   "yaw": -90.0,
    "zone": "village",
    "y": 95.5
   },
@@ -5637,8 +5837,8 @@
   },
   {
    "k": "bench",
-   "x": -0.4,
-   "z": -58.8,
+   "x": 0.6,
+   "z": -60.2,
    "yaw": 180,
    "zone": "village",
    "y": 92.25
@@ -5709,56 +5909,56 @@
   },
   {
    "k": "eight_vales_wine_vat",
-   "x": 1.0,
-   "z": -83.4,
+   "x": 3.6,
+   "z": -73.8,
    "yaw": 0,
    "zone": "village",
    "y": 98.75
   },
   {
    "k": "eight_vales_wine_vat",
-   "x": 2.8,
-   "z": -86.0,
+   "x": 2.0,
+   "z": -76.0,
    "yaw": 0,
    "zone": "village",
    "y": 98.75
   },
   {
    "k": "bench",
-   "x": -2.4,
-   "z": -81.6,
+   "x": 5.0,
+   "z": -66.4,
    "yaw": -20,
    "zone": "village",
    "y": 98.75
   },
   {
    "k": "garden_plot_herbs",
-   "x": -12.4,
-   "z": -80.0,
+   "x": -12.6,
+   "z": -67.4,
    "yaw": 0,
    "zone": "village",
    "y": 98.75
   },
   {
    "k": "garden_plot_squash",
-   "x": 3.2,
-   "z": -89.4,
+   "x": 13.4,
+   "z": -73.6,
    "yaw": 0,
    "zone": "village",
    "y": 98.75
   },
   {
    "k": "eight_vales_stone_lantern",
-   "x": -5.8,
-   "z": -79.4,
+   "x": -0.6,
+   "z": -65.6,
    "yaw": 0,
    "zone": "village",
    "y": 98.75
   },
   {
    "k": "eight_vales_stone_lantern",
-   "x": -1.8,
-   "z": -79.4,
+   "x": 17.6,
+   "z": -66.0,
    "yaw": 0,
    "zone": "village",
    "y": 98.75
@@ -5822,8 +6022,8 @@
   },
   {
    "k": "mountain_maple_a",
-   "x": 11.8,
-   "z": -63.6,
+   "x": 18.4,
+   "z": -74.6,
    "yaw": 34.7,
    "zone": "village",
    "s": 1.1
@@ -5838,8 +6038,8 @@
   },
   {
    "k": "mountain_maple_a",
-   "x": -20.0,
-   "z": -88.0,
+   "x": -15.4,
+   "z": -76.0,
    "yaw": 120.0,
    "zone": "village",
    "s": 1.1
@@ -5894,15 +6094,15 @@
   },
   {
    "k": "mountain_bamboo_a",
-   "x": 22.4,
-   "z": -63.4,
+   "x": 22.8,
+   "z": -71.5,
    "yaw": 195.5,
    "zone": "village"
   },
   {
    "k": "mountain_bamboo_c",
-   "x": 14.0,
-   "z": -65.6,
+   "x": 10.6,
+   "z": -81.0,
    "yaw": 106.3,
    "zone": "village"
   },
@@ -6156,17 +6356,33 @@
   },
   {
    "k": "mountain_paving_a",
-   "x": -3.8,
-   "z": -80.2,
+   "x": 14.6,
+   "z": -65.4,
    "yaw": 271.3,
    "zone": "village",
    "y": 98.77
   },
   {
    "k": "mountain_paving_b",
-   "x": -4.8,
-   "z": -83.4,
+   "x": 12.0,
+   "z": -67.0,
    "yaw": 180.3,
+   "zone": "village",
+   "y": 98.77
+  },
+  {
+   "k": "mountain_paving_a",
+   "x": 8.8,
+   "z": -67.4,
+   "yaw": 3.7,
+   "zone": "village",
+   "y": 98.77
+  },
+  {
+   "k": "mountain_paving_b",
+   "x": 4.6,
+   "z": -68.6,
+   "yaw": 272.0,
    "zone": "village",
    "y": 98.77
   },
@@ -6211,42 +6427,42 @@
    "y": 76.12
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_b",
    "x": 17.86,
    "z": 1.5,
-   "yaw": 5.1,
+   "yaw": 4.1,
    "zone": "village",
    "y": 69.77
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 20.56,
-   "z": 1.3,
-   "yaw": 4.7,
-   "zone": "village",
-   "y": 69.77
-  },
-  {
-   "k": "mountain_retain_120_straight",
-   "x": 20.55,
-   "z": 1.25,
-   "yaw": 4.0,
-   "zone": "village",
-   "y": 71.71
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 23.26,
-   "z": 1.1,
+   "x": 20.56,
+   "z": 1.3,
    "yaw": 3.6,
    "zone": "village",
    "y": 69.77
   },
   {
    "k": "mountain_retain_120_b",
+   "x": 20.55,
+   "z": 1.25,
+   "yaw": 5.2,
+   "zone": "village",
+   "y": 71.71
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 23.26,
+   "z": 1.1,
+   "yaw": 3.9,
+   "zone": "village",
+   "y": 69.77
+  },
+  {
+   "k": "mountain_retain_120_straight",
    "x": 23.25,
    "z": 1.05,
-   "yaw": 5.2,
+   "yaw": 5.4,
    "zone": "village",
    "y": 71.71
   },
@@ -6254,15 +6470,15 @@
    "k": "mountain_retain_300_c",
    "x": 25.96,
    "z": 0.9,
-   "yaw": 3.9,
+   "yaw": 4.2,
    "zone": "village",
    "y": 69.77
   },
   {
-   "k": "mountain_retain_120_straight",
+   "k": "mountain_retain_120_b",
    "x": 25.95,
    "z": 0.85,
-   "yaw": 5.4,
+   "yaw": 3.1,
    "zone": "village",
    "y": 71.71
   },
@@ -6270,23 +6486,23 @@
    "k": "mountain_retain_300_c",
    "x": 28.66,
    "z": 0.7,
-   "yaw": 4.2,
+   "yaw": 2.9,
    "zone": "village",
    "y": 69.77
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": 28.65,
    "z": 0.65,
-   "yaw": 3.1,
+   "yaw": 4.7,
    "zone": "village",
    "y": 71.71
   },
   {
-   "k": "mountain_retain_300_c",
+   "k": "mountain_retain_300_straight",
    "x": 17.88,
    "z": 1.8,
-   "yaw": 2.9,
+   "yaw": 5.6,
    "zone": "village",
    "y": 66.77
   },
@@ -6294,7 +6510,7 @@
    "k": "mountain_retain_300_straight",
    "x": 20.58,
    "z": 1.6,
-   "yaw": 4.5,
+   "yaw": 4.6,
    "zone": "village",
    "y": 66.77
   },
@@ -6310,23 +6526,23 @@
    "k": "mountain_retain_300_straight",
    "x": 25.98,
    "z": 1.2,
-   "yaw": 4.6,
+   "yaw": 3.4,
    "zone": "village",
    "y": 66.77
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_c",
    "x": 28.68,
    "z": 1.0,
-   "yaw": 5.6,
+   "yaw": 3.7,
    "zone": "village",
    "y": 66.77
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_c",
    "x": 30.59,
    "z": -0.84,
-   "yaw": 69.2,
+   "yaw": 69.3,
    "zone": "village",
    "y": 69.77
   },
@@ -6334,7 +6550,7 @@
    "k": "mountain_retain_120_b",
    "x": 30.55,
    "z": -0.86,
-   "yaw": 69.4,
+   "yaw": 70.3,
    "zone": "village",
    "y": 71.71
   },
@@ -6342,15 +6558,15 @@
    "k": "mountain_retain_300_c",
    "x": 31.59,
    "z": -3.59,
-   "yaw": 69.3,
+   "yaw": 70.8,
    "zone": "village",
    "y": 69.77
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": 31.55,
    "z": -3.61,
-   "yaw": 70.3,
+   "yaw": 68.3,
    "zone": "village",
    "y": 71.71
   },
@@ -6358,23 +6574,23 @@
    "k": "mountain_retain_300_c",
    "x": 30.88,
    "z": -0.74,
-   "yaw": 70.8,
-   "zone": "village",
-   "y": 66.77
-  },
-  {
-   "k": "mountain_retain_300_straight",
-   "x": 31.88,
-   "z": -3.49,
-   "yaw": 68.7,
+   "yaw": 71.0,
    "zone": "village",
    "y": 66.77
   },
   {
    "k": "mountain_retain_300_c",
+   "x": 31.88,
+   "z": -3.49,
+   "yaw": 69.1,
+   "zone": "village",
+   "y": 66.77
+  },
+  {
+   "k": "mountain_retain_300_b",
    "x": 31.93,
    "z": -6.35,
-   "yaw": 98.1,
+   "yaw": 98.2,
    "zone": "village",
    "y": 69.77
   },
@@ -6382,7 +6598,7 @@
    "k": "mountain_retain_120_b",
    "x": 31.88,
    "z": -6.34,
-   "yaw": 95.9,
+   "yaw": 97.9,
    "zone": "village",
    "y": 71.71
   },
@@ -6390,7 +6606,7 @@
    "k": "mountain_retain_300_b",
    "x": 31.6,
    "z": -9.01,
-   "yaw": 98.2,
+   "yaw": 98.3,
    "zone": "village",
    "y": 69.77
   },
@@ -6398,7 +6614,7 @@
    "k": "mountain_retain_120_b",
    "x": 31.55,
    "z": -9.01,
-   "yaw": 97.9,
+   "yaw": 97.4,
    "zone": "village",
    "y": 71.71
   },
@@ -6414,7 +6630,7 @@
    "k": "mountain_retain_120_b",
    "x": 31.22,
    "z": -11.67,
-   "yaw": 97.4,
+   "yaw": 95.5,
    "zone": "village",
    "y": 71.71
   },
@@ -6422,7 +6638,7 @@
    "k": "mountain_retain_300_b",
    "x": 32.23,
    "z": -6.38,
-   "yaw": 98.3,
+   "yaw": 98.6,
    "zone": "village",
    "y": 66.77
   },
@@ -6430,31 +6646,31 @@
    "k": "mountain_retain_300_c",
    "x": 31.9,
    "z": -9.05,
-   "yaw": 95.9,
-   "zone": "village",
-   "y": 66.77
-  },
-  {
-   "k": "mountain_retain_300_b",
-   "x": 31.56,
-   "z": -11.72,
-   "yaw": 98.6,
+   "yaw": 96.8,
    "zone": "village",
    "y": 66.77
   },
   {
    "k": "mountain_retain_300_c",
+   "x": 31.56,
+   "z": -11.72,
+   "yaw": 96.4,
+   "zone": "village",
+   "y": 66.77
+  },
+  {
+   "k": "mountain_retain_300_b",
    "x": 3.22,
    "z": -0.3,
-   "yaw": -0.3,
+   "yaw": 0.8,
    "zone": "village",
    "y": 73.02
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": 3.22,
    "z": -0.35,
-   "yaw": -0.9,
+   "yaw": 0.8,
    "zone": "village",
    "y": 74.96
   },
@@ -6470,31 +6686,31 @@
    "k": "mountain_retain_120_straight",
    "x": 12.97,
    "z": -0.35,
-   "yaw": 0.8,
-   "zone": "village",
-   "y": 74.96
-  },
-  {
-   "k": "mountain_retain_300_b",
-   "x": 14.9,
-   "z": -1.79,
-   "yaw": 82.7,
-   "zone": "village",
-   "y": 73.02
-  },
-  {
-   "k": "mountain_retain_120_straight",
-   "x": 14.85,
-   "z": -1.79,
-   "yaw": 82.0,
+   "yaw": 0.1,
    "zone": "village",
    "y": 74.96
   },
   {
    "k": "mountain_retain_300_straight",
+   "x": 14.9,
+   "z": -1.79,
+   "yaw": 81.7,
+   "zone": "village",
+   "y": 73.02
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 14.85,
+   "z": -1.79,
+   "yaw": 83.9,
+   "zone": "village",
+   "y": 74.96
+  },
+  {
+   "k": "mountain_retain_300_b",
    "x": 15.3,
    "z": -4.59,
-   "yaw": 81.7,
+   "yaw": 83.1,
    "zone": "village",
    "y": 73.02
   },
@@ -6502,7 +6718,7 @@
    "k": "mountain_retain_120_b",
    "x": 15.25,
    "z": -4.59,
-   "yaw": 83.9,
+   "yaw": 80.1,
    "zone": "village",
    "y": 74.96
   },
@@ -6510,22 +6726,6 @@
    "k": "mountain_retain_300_b",
    "x": 15.5,
    "z": -7.5,
-   "yaw": 91.2,
-   "zone": "village",
-   "y": 73.02
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": 15.45,
-   "z": -7.5,
-   "yaw": 88.2,
-   "zone": "village",
-   "y": 74.96
-  },
-  {
-   "k": "mountain_retain_300_b",
-   "x": 15.5,
-   "z": -10.5,
    "yaw": 91.0,
    "zone": "village",
    "y": 73.02
@@ -6533,8 +6733,24 @@
   {
    "k": "mountain_retain_120_straight",
    "x": 15.45,
-   "z": -10.5,
+   "z": -7.5,
    "yaw": 88.5,
+   "zone": "village",
+   "y": 74.96
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 15.5,
+   "z": -10.5,
+   "yaw": 88.7,
+   "zone": "village",
+   "y": 73.02
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 15.45,
+   "z": -10.5,
+   "yaw": 88.3,
    "zone": "village",
    "y": 74.96
   },
@@ -6542,15 +6758,15 @@
    "k": "mountain_retain_300_b",
    "x": -11.73,
    "z": -2.0,
-   "yaw": 3.2,
+   "yaw": 5.0,
    "zone": "village",
    "y": 73.22
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": -11.73,
    "z": -2.05,
-   "yaw": 2.8,
+   "yaw": 4.0,
    "zone": "village",
    "y": 75.16
   },
@@ -6558,7 +6774,7 @@
    "k": "mountain_retain_300_b",
    "x": -9.19,
    "z": -2.2,
-   "yaw": 5.0,
+   "yaw": 4.0,
    "zone": "village",
    "y": 73.22
   },
@@ -6566,7 +6782,7 @@
    "k": "mountain_retain_120_straight",
    "x": -9.2,
    "z": -2.25,
-   "yaw": 4.0,
+   "yaw": 2.7,
    "zone": "village",
    "y": 75.16
   },
@@ -6574,7 +6790,7 @@
    "k": "mountain_retain_300_b",
    "x": -6.66,
    "z": -2.4,
-   "yaw": 4.0,
+   "yaw": 4.5,
    "zone": "village",
    "y": 73.22
   },
@@ -6590,15 +6806,15 @@
    "k": "mountain_retain_300_b",
    "x": -5.23,
    "z": -4.0,
-   "yaw": 87.3,
+   "yaw": 85.8,
    "zone": "village",
    "y": 73.22
   },
   {
-   "k": "mountain_retain_120_straight",
+   "k": "mountain_retain_120_b",
    "x": -5.28,
    "z": -4.0,
-   "yaw": 85.5,
+   "yaw": 85.9,
    "zone": "village",
    "y": 75.16
   },
@@ -6606,7 +6822,7 @@
    "k": "mountain_retain_300_b",
    "x": -5.1,
    "z": -6.8,
-   "yaw": 85.8,
+   "yaw": 86.0,
    "zone": "village",
    "y": 73.22
   },
@@ -6614,29 +6830,13 @@
    "k": "mountain_retain_120_b",
    "x": -5.15,
    "z": -6.8,
-   "yaw": 85.9,
+   "yaw": 86.1,
    "zone": "village",
    "y": 75.16
   },
   {
-   "k": "mountain_retain_300_b",
-   "x": 6.1,
-   "z": -17.3,
-   "yaw": -1.3,
-   "zone": "village",
-   "y": 76.27
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": 6.1,
-   "z": -17.35,
-   "yaw": -1.2,
-   "zone": "village",
-   "y": 78.21
-  },
-  {
    "k": "mountain_retain_300_straight",
-   "x": 9.5,
+   "x": 6.1,
    "z": -17.3,
    "yaw": 0.1,
    "zone": "village",
@@ -6644,7 +6844,7 @@
   },
   {
    "k": "mountain_retain_120_b",
-   "x": 9.5,
+   "x": 6.1,
    "z": -17.35,
    "yaw": 1.4,
    "zone": "village",
@@ -6652,9 +6852,25 @@
   },
   {
    "k": "mountain_retain_300_b",
+   "x": 9.5,
+   "z": -17.3,
+   "yaw": -1.3,
+   "zone": "village",
+   "y": 76.27
+  },
+  {
+   "k": "mountain_retain_120_straight",
+   "x": 9.5,
+   "z": -17.35,
+   "yaw": -1.7,
+   "zone": "village",
+   "y": 78.21
+  },
+  {
+   "k": "mountain_retain_300_c",
    "x": 19.57,
    "z": -16.0,
-   "yaw": -5.4,
+   "yaw": -4.7,
    "zone": "village",
    "y": 76.27
   },
@@ -6662,31 +6878,31 @@
    "k": "mountain_retain_120_straight",
    "x": 19.58,
    "z": -16.05,
-   "yaw": -5.8,
-   "zone": "village",
-   "y": 78.21
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 22.33,
-   "z": -15.8,
-   "yaw": -4.7,
-   "zone": "village",
-   "y": 76.27
-  },
-  {
-   "k": "mountain_retain_120_straight",
-   "x": 22.34,
-   "z": -15.85,
    "yaw": -3.9,
    "zone": "village",
    "y": 78.21
   },
   {
    "k": "mountain_retain_300_b",
+   "x": 22.33,
+   "z": -15.8,
+   "yaw": -4.4,
+   "zone": "village",
+   "y": 76.27
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 22.34,
+   "z": -15.85,
+   "yaw": -2.7,
+   "zone": "village",
+   "y": 78.21
+  },
+  {
+   "k": "mountain_retain_300_c",
    "x": 25.09,
    "z": -15.6,
-   "yaw": -4.4,
+   "yaw": -3.0,
    "zone": "village",
    "y": 76.27
   },
@@ -6694,7 +6910,7 @@
    "k": "mountain_retain_120_b",
    "x": 25.1,
    "z": -15.65,
-   "yaw": -2.7,
+   "yaw": -4.2,
    "zone": "village",
    "y": 78.21
   },
@@ -6702,28 +6918,28 @@
    "k": "mountain_retain_300_c",
    "x": 27.85,
    "z": -15.4,
-   "yaw": -3.0,
-   "zone": "village",
-   "y": 76.27
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": 27.86,
-   "z": -15.45,
-   "yaw": -4.2,
-   "zone": "village",
-   "y": 78.21
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 30.61,
-   "z": -15.2,
    "yaw": -3.4,
    "zone": "village",
    "y": 76.27
   },
   {
    "k": "mountain_retain_120_straight",
+   "x": 27.86,
+   "z": -15.45,
+   "yaw": -6.1,
+   "zone": "village",
+   "y": 78.21
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 30.61,
+   "z": -15.2,
+   "yaw": -2.8,
+   "zone": "village",
+   "y": 76.27
+  },
+  {
+   "k": "mountain_retain_120_b",
    "x": 30.62,
    "z": -15.25,
    "yaw": -6.1,
@@ -6731,7 +6947,7 @@
    "y": 78.21
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_b",
    "x": 32.45,
    "z": -16.63,
    "yaw": 77.7,
@@ -6742,15 +6958,15 @@
    "k": "mountain_retain_120_b",
    "x": 32.4,
    "z": -16.64,
-   "yaw": 74.4,
+   "yaw": 75.8,
    "zone": "village",
    "y": 78.21
   },
   {
-   "k": "mountain_retain_300_b",
+   "k": "mountain_retain_300_straight",
    "x": 33.15,
    "z": -19.53,
-   "yaw": 77.7,
+   "yaw": 76.5,
    "zone": "village",
    "y": 76.27
   },
@@ -6758,7 +6974,7 @@
    "k": "mountain_retain_120_b",
    "x": 33.1,
    "z": -19.54,
-   "yaw": 75.8,
+   "yaw": 76.9,
    "zone": "village",
    "y": 78.21
   },
@@ -6766,15 +6982,15 @@
    "k": "mountain_retain_300_straight",
    "x": 33.33,
    "z": -22.26,
-   "yaw": 97.7,
+   "yaw": 99.1,
    "zone": "village",
    "y": 76.27
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": 33.28,
    "z": -22.26,
-   "yaw": 98.1,
+   "yaw": 96.4,
    "zone": "village",
    "y": 78.21
   },
@@ -6782,7 +6998,7 @@
    "k": "mountain_retain_300_straight",
    "x": 33.0,
    "z": -24.76,
-   "yaw": 99.1,
+   "yaw": 97.7,
    "zone": "village",
    "y": 76.27
   },
@@ -6790,23 +7006,23 @@
    "k": "mountain_retain_120_straight",
    "x": 32.95,
    "z": -24.76,
-   "yaw": 96.4,
+   "yaw": 97.6,
    "zone": "village",
    "y": 78.21
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_c",
    "x": 32.67,
    "z": -27.26,
-   "yaw": 97.7,
+   "yaw": 97.9,
    "zone": "village",
    "y": 76.27
   },
   {
-   "k": "mountain_retain_120_straight",
+   "k": "mountain_retain_120_b",
    "x": 32.62,
    "z": -27.26,
-   "yaw": 97.6,
+   "yaw": 96.3,
    "zone": "village",
    "y": 78.21
   },
@@ -6814,29 +7030,13 @@
    "k": "mountain_retain_300_c",
    "x": -8.97,
    "z": -18.7,
-   "yaw": 0.3,
+   "yaw": 0.1,
    "zone": "village",
    "y": 75.42
   },
   {
-   "k": "mountain_retain_300_c",
-   "x": -1.46,
-   "z": -30.1,
-   "yaw": -1.0,
-   "zone": "village",
-   "y": 82.77
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": -1.46,
-   "z": -30.15,
-   "yaw": 0.1,
-   "zone": "village",
-   "y": 84.71
-  },
-  {
    "k": "mountain_retain_300_straight",
-   "x": 1.62,
+   "x": -1.46,
    "z": -30.1,
    "yaw": 1.4,
    "zone": "village",
@@ -6844,7 +7044,7 @@
   },
   {
    "k": "mountain_retain_120_b",
-   "x": 1.62,
+   "x": -1.46,
    "z": -30.15,
    "yaw": 0.5,
    "zone": "village",
@@ -6852,7 +7052,7 @@
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 4.7,
+   "x": 1.62,
    "z": -30.1,
    "yaw": -1.0,
    "zone": "village",
@@ -6860,7 +7060,7 @@
   },
   {
    "k": "mountain_retain_120_straight",
-   "x": 4.7,
+   "x": 1.62,
    "z": -30.15,
    "yaw": 1.6,
    "zone": "village",
@@ -6868,7 +7068,7 @@
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 7.78,
+   "x": 4.7,
    "z": -30.1,
    "yaw": -0.1,
    "zone": "village",
@@ -6876,7 +7076,7 @@
   },
   {
    "k": "mountain_retain_120_b",
-   "x": 7.78,
+   "x": 4.7,
    "z": -30.15,
    "yaw": 1.9,
    "zone": "village",
@@ -6884,7 +7084,7 @@
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": 10.86,
+   "x": 7.78,
    "z": -30.1,
    "yaw": -0.8,
    "zone": "village",
@@ -6892,7 +7092,7 @@
   },
   {
    "k": "mountain_retain_120_b",
-   "x": 10.86,
+   "x": 7.78,
    "z": -30.15,
    "yaw": 0.3,
    "zone": "village",
@@ -6900,23 +7100,23 @@
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": -1.46,
-   "z": -29.8,
+   "x": 10.86,
+   "z": -30.1,
    "yaw": -1.2,
    "zone": "village",
-   "y": 79.77
+   "y": 82.77
   },
   {
-   "k": "mountain_retain_300_c",
-   "x": 1.62,
-   "z": -29.8,
-   "yaw": -1.5,
+   "k": "mountain_retain_120_b",
+   "x": 10.86,
+   "z": -30.15,
+   "yaw": -2.0,
    "zone": "village",
-   "y": 79.77
+   "y": 84.71
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 4.7,
+   "x": -1.46,
    "z": -29.8,
    "yaw": 0.1,
    "zone": "village",
@@ -6924,7 +7124,7 @@
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": 7.78,
+   "x": 1.62,
    "z": -29.8,
    "yaw": -1.3,
    "zone": "village",
@@ -6932,7 +7132,7 @@
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 10.86,
+   "x": 4.7,
    "z": -29.8,
    "yaw": -1.0,
    "zone": "village",
@@ -6940,22 +7140,38 @@
   },
   {
    "k": "mountain_retain_300_b",
+   "x": 7.78,
+   "z": -29.8,
+   "yaw": 0.8,
+   "zone": "village",
+   "y": 79.77
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 10.86,
+   "z": -29.8,
+   "yaw": 1.1,
+   "zone": "village",
+   "y": 79.77
+  },
+  {
+   "k": "mountain_retain_300_c",
    "x": 12.65,
    "z": -31.89,
-   "yaw": 85.8,
+   "yaw": 84.1,
    "zone": "village",
    "y": 82.77
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": 12.6,
    "z": -31.9,
-   "yaw": 86.5,
+   "yaw": 86.8,
    "zone": "village",
    "y": 84.71
   },
   {
-   "k": "mountain_retain_300_c",
+   "k": "mountain_retain_300_b",
    "x": 12.95,
    "z": -35.29,
    "yaw": 84.1,
@@ -6966,7 +7182,7 @@
    "k": "mountain_retain_120_straight",
    "x": 12.9,
    "z": -35.3,
-   "yaw": 86.8,
+   "yaw": 85.0,
    "zone": "village",
    "y": 84.71
   },
@@ -6974,7 +7190,7 @@
    "k": "mountain_retain_300_b",
    "x": 12.95,
    "z": -31.86,
-   "yaw": 84.1,
+   "yaw": 84.0,
    "zone": "village",
    "y": 79.77
   },
@@ -6982,7 +7198,7 @@
    "k": "mountain_retain_300_b",
    "x": 13.25,
    "z": -35.26,
-   "yaw": 85.0,
+   "yaw": 85.1,
    "zone": "village",
    "y": 79.77
   },
@@ -6990,7 +7206,7 @@
    "k": "mountain_retain_300_b",
    "x": 13.1,
    "z": -39.2,
-   "yaw": 89.0,
+   "yaw": 90.5,
    "zone": "village",
    "y": 82.77
   },
@@ -6998,15 +7214,15 @@
    "k": "mountain_retain_120_straight",
    "x": 13.05,
    "z": -39.2,
-   "yaw": 90.1,
+   "yaw": 89.2,
    "zone": "village",
    "y": 84.71
   },
   {
-   "k": "mountain_retain_300_b",
+   "k": "mountain_retain_300_straight",
    "x": 13.4,
    "z": -39.2,
-   "yaw": 90.5,
+   "yaw": 90.1,
    "zone": "village",
    "y": 79.77
   },
@@ -7014,39 +7230,39 @@
    "k": "mountain_retain_300_b",
    "x": 25.26,
    "z": -30.43,
-   "yaw": -3.2,
-   "zone": "village",
-   "y": 82.77
-  },
-  {
-   "k": "mountain_retain_120_straight",
-   "x": 25.26,
-   "z": -30.48,
-   "yaw": -2.5,
-   "zone": "village",
-   "y": 84.71
-  },
-  {
-   "k": "mountain_retain_300_b",
-   "x": 28.2,
-   "z": -30.3,
    "yaw": -1.2,
    "zone": "village",
    "y": 82.77
   },
   {
    "k": "mountain_retain_120_b",
-   "x": 28.2,
-   "z": -30.35,
+   "x": 25.26,
+   "z": -30.48,
    "yaw": -3.2,
    "zone": "village",
    "y": 84.71
   },
   {
    "k": "mountain_retain_300_straight",
+   "x": 28.2,
+   "z": -30.3,
+   "yaw": -2.7,
+   "zone": "village",
+   "y": 82.77
+  },
+  {
+   "k": "mountain_retain_120_straight",
+   "x": 28.2,
+   "z": -30.35,
+   "yaw": -1.6,
+   "zone": "village",
+   "y": 84.71
+  },
+  {
+   "k": "mountain_retain_300_b",
    "x": 31.13,
    "z": -30.17,
-   "yaw": -2.7,
+   "yaw": -3.5,
    "zone": "village",
    "y": 82.77
   },
@@ -7054,55 +7270,55 @@
    "k": "mountain_retain_120_straight",
    "x": 31.13,
    "z": -30.22,
-   "yaw": -1.6,
+   "yaw": -1.4,
    "zone": "village",
    "y": 84.71
   },
   {
-   "k": "mountain_retain_300_b",
+   "k": "mountain_retain_300_c",
    "x": 25.25,
    "z": -30.13,
-   "yaw": -3.5,
-   "zone": "village",
-   "y": 79.77
-  },
-  {
-   "k": "mountain_retain_300_straight",
-   "x": 28.18,
-   "z": -30.0,
-   "yaw": -1.7,
-   "zone": "village",
-   "y": 79.77
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 31.12,
-   "z": -29.87,
    "yaw": -2.3,
    "zone": "village",
    "y": 79.77
   },
   {
    "k": "mountain_retain_300_c",
+   "x": 28.18,
+   "z": -30.0,
+   "yaw": -1.4,
+   "zone": "village",
+   "y": 79.77
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 31.12,
+   "z": -29.87,
+   "yaw": -2.0,
+   "zone": "village",
+   "y": 79.77
+  },
+  {
+   "k": "mountain_retain_300_straight",
    "x": 33.15,
    "z": -31.62,
-   "yaw": 74.0,
+   "yaw": 71.7,
    "zone": "village",
    "y": 82.77
   },
   {
-   "k": "mountain_retain_120_straight",
+   "k": "mountain_retain_120_b",
    "x": 33.1,
    "z": -31.64,
-   "yaw": 73.7,
+   "yaw": 72.2,
    "zone": "village",
    "y": 84.71
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_b",
    "x": 34.05,
    "z": -34.52,
-   "yaw": 71.7,
+   "yaw": 71.6,
    "zone": "village",
    "y": 82.77
   },
@@ -7110,7 +7326,7 @@
    "k": "mountain_retain_120_b",
    "x": 34.0,
    "z": -34.54,
-   "yaw": 72.2,
+   "yaw": 74.0,
    "zone": "village",
    "y": 84.71
   },
@@ -7118,23 +7334,23 @@
    "k": "mountain_retain_300_b",
    "x": 33.43,
    "z": -31.53,
-   "yaw": 71.6,
-   "zone": "village",
-   "y": 79.77
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 34.33,
-   "z": -34.43,
-   "yaw": 73.7,
+   "yaw": 74.2,
    "zone": "village",
    "y": 79.77
   },
   {
    "k": "mountain_retain_300_b",
+   "x": 34.33,
+   "z": -34.43,
+   "yaw": 74.0,
+   "zone": "village",
+   "y": 79.77
+  },
+  {
+   "k": "mountain_retain_300_straight",
    "x": 34.05,
    "z": -37.53,
-   "yaw": 108.1,
+   "yaw": 107.2,
    "zone": "village",
    "y": 82.77
   },
@@ -7142,31 +7358,31 @@
    "k": "mountain_retain_120_straight",
    "x": 34.0,
    "z": -37.51,
-   "yaw": 108.3,
-   "zone": "village",
-   "y": 84.71
-  },
-  {
-   "k": "mountain_retain_300_straight",
-   "x": 33.15,
-   "z": -40.53,
-   "yaw": 107.2,
-   "zone": "village",
-   "y": 82.77
-  },
-  {
-   "k": "mountain_retain_120_straight",
-   "x": 33.1,
-   "z": -40.51,
    "yaw": 106.9,
    "zone": "village",
    "y": 84.71
   },
   {
    "k": "mountain_retain_300_b",
+   "x": 33.15,
+   "z": -40.53,
+   "yaw": 105.9,
+   "zone": "village",
+   "y": 82.77
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 33.1,
+   "z": -40.51,
+   "yaw": 106.8,
+   "zone": "village",
+   "y": 84.71
+  },
+  {
+   "k": "mountain_retain_300_straight",
    "x": 34.33,
    "z": -37.61,
-   "yaw": 105.9,
+   "yaw": 107.2,
    "zone": "village",
    "y": 79.77
   },
@@ -7174,15 +7390,15 @@
    "k": "mountain_retain_300_c",
    "x": 33.43,
    "z": -40.61,
-   "yaw": 106.8,
+   "yaw": 105.4,
    "zone": "village",
    "y": 79.77
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_b",
    "x": 23.88,
    "z": -40.58,
-   "yaw": -90.5,
+   "yaw": -89.5,
    "zone": "village",
    "y": 82.77
   },
@@ -7190,15 +7406,15 @@
    "k": "mountain_retain_120_b",
    "x": 23.93,
    "z": -40.58,
-   "yaw": -92.8,
+   "yaw": -90.2,
    "zone": "village",
    "y": 84.71
   },
   {
-   "k": "mountain_retain_300_b",
+   "k": "mountain_retain_300_straight",
    "x": 23.83,
    "z": -37.73,
-   "yaw": -89.5,
+   "yaw": -92.3,
    "zone": "village",
    "y": 82.77
   },
@@ -7206,44 +7422,44 @@
    "k": "mountain_retain_120_b",
    "x": 23.88,
    "z": -37.73,
-   "yaw": -90.2,
-   "zone": "village",
-   "y": 84.71
-  },
-  {
-   "k": "mountain_retain_300_straight",
-   "x": 23.78,
-   "z": -34.88,
-   "yaw": -92.3,
-   "zone": "village",
-   "y": 82.77
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": 23.83,
-   "z": -34.88,
    "yaw": -93.0,
    "zone": "village",
    "y": 84.71
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": 23.73,
-   "z": -32.03,
+   "x": 23.78,
+   "z": -34.88,
    "yaw": -89.6,
    "zone": "village",
    "y": 82.77
   },
   {
    "k": "mountain_retain_120_straight",
-   "x": 23.78,
-   "z": -32.03,
+   "x": 23.83,
+   "z": -34.88,
    "yaw": -92.5,
    "zone": "village",
    "y": 84.71
   },
   {
    "k": "mountain_retain_300_b",
+   "x": 23.73,
+   "z": -32.03,
+   "yaw": -91.1,
+   "zone": "village",
+   "y": 82.77
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 23.78,
+   "z": -32.03,
+   "yaw": -91.0,
+   "zone": "village",
+   "y": 84.71
+  },
+  {
+   "k": "mountain_retain_300_straight",
    "x": 23.58,
    "z": -40.58,
    "yaw": -91.1,
@@ -7251,10 +7467,10 @@
    "y": 79.77
   },
   {
-   "k": "mountain_retain_300_c",
+   "k": "mountain_retain_300_straight",
    "x": 23.53,
    "z": -37.73,
-   "yaw": -91.0,
+   "yaw": -91.3,
    "zone": "village",
    "y": 79.77
   },
@@ -7262,23 +7478,23 @@
    "k": "mountain_retain_300_straight",
    "x": 23.48,
    "z": -34.88,
-   "yaw": -91.1,
+   "yaw": -92.3,
    "zone": "village",
    "y": 79.77
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_c",
    "x": 23.43,
    "z": -32.03,
-   "yaw": -91.3,
+   "yaw": -91.4,
    "zone": "village",
    "y": 79.77
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_b",
    "x": 15.5,
    "z": -47.84,
-   "yaw": -3.6,
+   "yaw": -2.9,
    "zone": "village",
    "y": 89.27
   },
@@ -7286,15 +7502,15 @@
    "k": "mountain_retain_120_b",
    "x": 15.5,
    "z": -47.89,
-   "yaw": -2.8,
+   "yaw": -3.1,
    "zone": "village",
    "y": 91.21
   },
   {
-   "k": "mountain_retain_300_b",
+   "k": "mountain_retain_300_straight",
    "x": 18.5,
    "z": -47.72,
-   "yaw": -2.9,
+   "yaw": -3.5,
    "zone": "village",
    "y": 89.27
   },
@@ -7302,15 +7518,15 @@
    "k": "mountain_retain_120_b",
    "x": 18.5,
    "z": -47.77,
-   "yaw": -3.1,
+   "yaw": -4.3,
    "zone": "village",
    "y": 91.21
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_c",
    "x": 21.5,
    "z": -47.6,
-   "yaw": -3.5,
+   "yaw": -3.4,
    "zone": "village",
    "y": 89.27
   },
@@ -7318,23 +7534,23 @@
    "k": "mountain_retain_120_b",
    "x": 21.5,
    "z": -47.65,
-   "yaw": -4.3,
+   "yaw": -4.0,
    "zone": "village",
    "y": 91.21
   },
   {
-   "k": "mountain_retain_300_c",
+   "k": "mountain_retain_300_b",
    "x": 24.5,
    "z": -47.48,
-   "yaw": -3.4,
+   "yaw": -2.5,
    "zone": "village",
    "y": 89.27
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": 24.5,
    "z": -47.53,
-   "yaw": -4.0,
+   "yaw": -1.5,
    "zone": "village",
    "y": 91.21
   },
@@ -7342,15 +7558,15 @@
    "k": "mountain_retain_300_b",
    "x": 27.5,
    "z": -47.36,
-   "yaw": -2.5,
+   "yaw": -1.6,
    "zone": "village",
    "y": 89.27
   },
   {
-   "k": "mountain_retain_120_straight",
+   "k": "mountain_retain_120_b",
    "x": 27.5,
    "z": -47.41,
-   "yaw": -1.5,
+   "yaw": -3.9,
    "zone": "village",
    "y": 91.21
   },
@@ -7358,7 +7574,7 @@
    "k": "mountain_retain_300_b",
    "x": 15.48,
    "z": -47.54,
-   "yaw": -1.6,
+   "yaw": -2.0,
    "zone": "village",
    "y": 86.27
   },
@@ -7366,23 +7582,23 @@
    "k": "mountain_retain_300_c",
    "x": 18.48,
    "z": -47.42,
-   "yaw": -3.5,
+   "yaw": -2.5,
    "zone": "village",
    "y": 86.27
   },
   {
-   "k": "mountain_retain_300_b",
+   "k": "mountain_retain_300_straight",
    "x": 21.48,
    "z": -47.3,
-   "yaw": -2.0,
+   "yaw": -1.8,
    "zone": "village",
    "y": 86.27
   },
   {
-   "k": "mountain_retain_300_c",
+   "k": "mountain_retain_300_straight",
    "x": 24.48,
    "z": -47.18,
-   "yaw": -2.5,
+   "yaw": -3.6,
    "zone": "village",
    "y": 86.27
   },
@@ -7390,7 +7606,7 @@
    "k": "mountain_retain_300_straight",
    "x": 27.48,
    "z": -47.06,
-   "yaw": -1.8,
+   "yaw": -3.1,
    "zone": "village",
    "y": 86.27
   },
@@ -7398,15 +7614,15 @@
    "k": "mountain_retain_300_straight",
    "x": 29.59,
    "z": -48.77,
-   "yaw": 69.0,
+   "yaw": 71.0,
    "zone": "village",
    "y": 89.27
   },
   {
-   "k": "mountain_retain_120_straight",
+   "k": "mountain_retain_120_b",
    "x": 29.55,
    "z": -48.78,
-   "yaw": 69.2,
+   "yaw": 71.5,
    "zone": "village",
    "y": 91.21
   },
@@ -7414,15 +7630,15 @@
    "k": "mountain_retain_300_straight",
    "x": 30.59,
    "z": -51.57,
-   "yaw": 71.0,
+   "yaw": 71.5,
    "zone": "village",
    "y": 89.27
   },
   {
-   "k": "mountain_retain_120_b",
+   "k": "mountain_retain_120_straight",
    "x": 30.55,
    "z": -51.58,
-   "yaw": 71.5,
+   "yaw": 68.5,
    "zone": "village",
    "y": 91.21
   },
@@ -7430,7 +7646,7 @@
    "k": "mountain_retain_300_straight",
    "x": 29.88,
    "z": -48.67,
-   "yaw": 71.5,
+   "yaw": 70.0,
    "zone": "village",
    "y": 86.27
   },
@@ -7438,39 +7654,39 @@
    "k": "mountain_retain_300_b",
    "x": 30.88,
    "z": -51.47,
-   "yaw": 68.9,
+   "yaw": 70.1,
    "zone": "village",
    "y": 86.27
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_b",
    "x": 30.66,
    "z": -54.3,
-   "yaw": 108.6,
-   "zone": "village",
-   "y": 89.27
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": 30.61,
-   "z": -54.28,
-   "yaw": 108.7,
-   "zone": "village",
-   "y": 91.21
-  },
-  {
-   "k": "mountain_retain_300_b",
-   "x": 29.79,
-   "z": -56.83,
    "yaw": 110.3,
    "zone": "village",
    "y": 89.27
   },
   {
    "k": "mountain_retain_120_straight",
+   "x": 30.61,
+   "z": -54.28,
+   "yaw": 110.2,
+   "zone": "village",
+   "y": 91.21
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 29.79,
+   "z": -56.83,
+   "yaw": 110.2,
+   "zone": "village",
+   "y": 89.27
+  },
+  {
+   "k": "mountain_retain_120_b",
    "x": 29.75,
    "z": -56.82,
-   "yaw": 110.2,
+   "yaw": 108.3,
    "zone": "village",
    "y": 91.21
   },
@@ -7478,7 +7694,7 @@
    "k": "mountain_retain_300_straight",
    "x": 28.93,
    "z": -59.37,
-   "yaw": 110.2,
+   "yaw": 109.7,
    "zone": "village",
    "y": 89.27
   },
@@ -7486,23 +7702,23 @@
    "k": "mountain_retain_120_b",
    "x": 28.88,
    "z": -59.35,
-   "yaw": 108.3,
+   "yaw": 108.5,
    "zone": "village",
    "y": 91.21
   },
   {
-   "k": "mountain_retain_300_straight",
+   "k": "mountain_retain_300_c",
    "x": 30.95,
    "z": -54.4,
-   "yaw": 109.7,
+   "yaw": 110.0,
    "zone": "village",
    "y": 86.27
   },
   {
-   "k": "mountain_retain_300_c",
+   "k": "mountain_retain_300_b",
    "x": 30.08,
    "z": -56.93,
-   "yaw": 108.6,
+   "yaw": 109.9,
    "zone": "village",
    "y": 86.27
   },
@@ -7510,273 +7726,425 @@
    "k": "mountain_retain_300_c",
    "x": 29.21,
    "z": -59.46,
-   "yaw": 110.0,
+   "yaw": 108.0,
    "zone": "village",
    "y": 86.27
   },
   {
-   "k": "mountain_retain_300_b",
-   "x": -16.43,
-   "z": -77.86,
-   "yaw": -0.6,
+   "k": "mountain_retain_300_straight",
+   "x": -16.47,
+   "z": -64.1,
+   "yaw": 0.1,
    "zone": "village",
    "y": 95.77
   },
   {
    "k": "mountain_retain_120_b",
-   "x": -16.43,
-   "z": -77.91,
-   "yaw": -2.8,
+   "x": -16.47,
+   "z": -64.15,
+   "yaw": 1.4,
    "zone": "village",
    "y": 97.71
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": -13.29,
-   "z": -77.77,
-   "yaw": -1.5,
-   "zone": "village",
-   "y": 95.77
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": -13.29,
-   "z": -77.82,
-   "yaw": -0.2,
-   "zone": "village",
-   "y": 97.71
-  },
-  {
-   "k": "mountain_retain_300_straight",
-   "x": -10.15,
-   "z": -77.69,
-   "yaw": -0.3,
+   "x": -13.41,
+   "z": -64.1,
+   "yaw": 1.3,
    "zone": "village",
    "y": 95.77
   },
   {
    "k": "mountain_retain_120_straight",
-   "x": -10.14,
-   "z": -77.74,
-   "yaw": -0.5,
+   "x": -13.41,
+   "z": -64.15,
+   "yaw": 1.1,
    "zone": "village",
    "y": 97.71
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": -7.0,
-   "z": -77.6,
-   "yaw": -2.7,
+   "x": -10.35,
+   "z": -64.1,
+   "yaw": -1.1,
    "zone": "village",
    "y": 95.77
   },
   {
    "k": "mountain_retain_120_b",
-   "x": -7.0,
-   "z": -77.65,
-   "yaw": -0.7,
+   "x": -10.35,
+   "z": -64.15,
+   "yaw": 0.9,
    "zone": "village",
    "y": 97.71
   },
   {
    "k": "mountain_retain_300_c",
-   "x": -0.72,
-   "z": -77.43,
-   "yaw": -0.7,
+   "x": -7.29,
+   "z": -64.1,
+   "yaw": 0.9,
    "zone": "village",
    "y": 95.77
   },
   {
    "k": "mountain_retain_120_straight",
-   "x": -0.72,
-   "z": -77.48,
-   "yaw": -3.2,
+   "x": -7.29,
+   "z": -64.15,
+   "yaw": -1.6,
    "zone": "village",
    "y": 97.71
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 2.43,
-   "z": -77.34,
-   "yaw": -2.7,
+   "x": -4.23,
+   "z": -64.1,
+   "yaw": -1.1,
    "zone": "village",
    "y": 95.77
   },
   {
    "k": "mountain_retain_120_straight",
-   "x": 2.43,
-   "z": -77.39,
-   "yaw": 0.0,
+   "x": -4.23,
+   "z": -64.15,
+   "yaw": 1.6,
    "zone": "village",
    "y": 97.71
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": -16.44,
-   "z": -77.56,
-   "yaw": -0.2,
+   "x": -16.47,
+   "z": -63.8,
+   "yaw": 1.4,
    "zone": "village",
    "y": 92.77
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": -13.3,
-   "z": -77.47,
-   "yaw": -0.5,
+   "x": -13.41,
+   "z": -63.8,
+   "yaw": 1.1,
    "zone": "village",
    "y": 92.77
   },
   {
    "k": "mountain_retain_300_b",
-   "x": -10.15,
-   "z": -77.39,
-   "yaw": -2.9,
-   "zone": "village",
-   "y": 92.77
-  },
-  {
-   "k": "mountain_retain_300_b",
-   "x": -7.01,
-   "z": -77.3,
-   "yaw": -0.6,
-   "zone": "village",
-   "y": 92.77
-  },
-  {
-   "k": "mountain_retain_300_straight",
-   "x": -0.73,
-   "z": -77.13,
-   "yaw": -0.1,
-   "zone": "village",
-   "y": 92.77
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 2.42,
-   "z": -77.04,
+   "x": -10.35,
+   "z": -63.8,
    "yaw": -1.3,
    "zone": "village",
    "y": 92.77
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 5.08,
-   "z": -78.74,
-   "yaw": 54.0,
-   "zone": "village",
-   "y": 95.77
-  },
-  {
-   "k": "mountain_retain_120_straight",
-   "x": 5.04,
-   "z": -78.77,
-   "yaw": 55.1,
-   "zone": "village",
-   "y": 97.71
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 7.08,
-   "z": -81.54,
-   "yaw": 55.6,
-   "zone": "village",
-   "y": 95.77
-  },
-  {
-   "k": "mountain_retain_120_b",
-   "x": 7.04,
-   "z": -81.57,
-   "yaw": 53.9,
-   "zone": "village",
-   "y": 97.71
-  },
-  {
-   "k": "mountain_retain_300_c",
-   "x": 5.33,
-   "z": -78.57,
-   "yaw": 54.7,
+   "x": -7.29,
+   "z": -63.8,
+   "yaw": 1.0,
    "zone": "village",
    "y": 92.77
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": 7.33,
-   "z": -81.37,
-   "yaw": 55.0,
+   "x": -4.23,
+   "z": -63.8,
+   "yaw": 1.5,
    "zone": "village",
    "y": 92.77
   },
   {
-   "k": "mountain_retain_300_b",
-   "x": 7.42,
-   "z": -84.54,
-   "yaw": 112.7,
+   "k": "mountain_retain_300_c",
+   "x": -16.47,
+   "z": -63.5,
+   "yaw": 0.3,
    "zone": "village",
-   "y": 95.77
+   "y": 89.77
   },
   {
-   "k": "mountain_retain_120_b",
-   "x": 7.38,
-   "z": -84.52,
-   "yaw": 115.2,
+   "k": "mountain_retain_300_b",
+   "x": -13.41,
+   "z": -63.5,
+   "yaw": -0.5,
    "zone": "village",
-   "y": 97.71
+   "y": 89.77
   },
   {
    "k": "mountain_retain_300_straight",
-   "x": 6.09,
-   "z": -87.54,
-   "yaw": 113.0,
+   "x": -10.35,
+   "z": -63.5,
+   "yaw": 0.4,
    "zone": "village",
-   "y": 95.77
+   "y": 89.77
   },
   {
-   "k": "mountain_retain_120_b",
-   "x": 6.05,
-   "z": -87.52,
-   "yaw": 115.7,
+   "k": "mountain_retain_300_c",
+   "x": -7.29,
+   "z": -63.5,
+   "yaw": 1.1,
    "zone": "village",
-   "y": 97.71
+   "y": 89.77
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 4.76,
-   "z": -90.54,
-   "yaw": 113.6,
+   "x": -4.23,
+   "z": -63.5,
+   "yaw": -0.5,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 14.95,
+   "z": -61.3,
+   "yaw": 0.2,
    "zone": "village",
    "y": 95.77
   },
   {
    "k": "mountain_retain_120_straight",
-   "x": 4.71,
-   "z": -90.52,
-   "yaw": 114.8,
+   "x": 14.95,
+   "z": -61.35,
+   "yaw": 0.6,
    "zone": "village",
    "y": 97.71
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 7.7,
-   "z": -84.66,
-   "yaw": 113.7,
+   "x": 18.05,
+   "z": -61.3,
+   "yaw": -1.3,
+   "zone": "village",
+   "y": 95.77
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 18.05,
+   "z": -61.35,
+   "yaw": 1.2,
+   "zone": "village",
+   "y": 97.71
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 14.95,
+   "z": -61.0,
+   "yaw": -1.0,
+   "zone": "village",
+   "y": 92.77
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 18.05,
+   "z": -61.0,
+   "yaw": 1.3,
    "zone": "village",
    "y": 92.77
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 6.37,
-   "z": -87.66,
-   "yaw": 115.3,
+   "x": 14.95,
+   "z": -60.7,
+   "yaw": -0.4,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 18.05,
+   "z": -60.7,
+   "yaw": 0.6,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 19.9,
+   "z": -63.04,
+   "yaw": 82.8,
+   "zone": "village",
+   "y": 95.77
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 19.85,
+   "z": -63.04,
+   "yaw": 84.9,
+   "zone": "village",
+   "y": 97.71
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 20.3,
+   "z": -66.34,
+   "yaw": 82.0,
+   "zone": "village",
+   "y": 95.77
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 20.25,
+   "z": -66.34,
+   "yaw": 83.5,
+   "zone": "village",
+   "y": 97.71
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 20.2,
+   "z": -63.0,
+   "yaw": 81.8,
+   "zone": "village",
+   "y": 92.77
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 20.6,
+   "z": -66.3,
+   "yaw": 83.3,
    "zone": "village",
    "y": 92.77
   },
   {
    "k": "mountain_retain_300_b",
-   "x": 5.03,
-   "z": -90.66,
-   "yaw": 112.9,
+   "x": 20.49,
+   "z": -62.97,
+   "yaw": 81.8,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 20.89,
+   "z": -66.27,
+   "yaw": 83.0,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 19.68,
+   "z": -69.3,
+   "yaw": 123.0,
+   "zone": "village",
+   "y": 95.77
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 19.64,
+   "z": -69.28,
+   "yaw": 121.8,
+   "zone": "village",
+   "y": 97.71
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 18.08,
+   "z": -71.8,
+   "yaw": 123.5,
+   "zone": "village",
+   "y": 95.77
+  },
+  {
+   "k": "mountain_retain_120_b",
+   "x": 18.04,
+   "z": -71.78,
+   "yaw": 124.5,
+   "zone": "village",
+   "y": 97.71
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 16.48,
+   "z": -74.3,
+   "yaw": 121.5,
+   "zone": "village",
+   "y": 95.77
+  },
+  {
+   "k": "mountain_retain_120_straight",
+   "x": 16.44,
+   "z": -74.28,
+   "yaw": 121.1,
+   "zone": "village",
+   "y": 97.71
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 14.88,
+   "z": -76.8,
+   "yaw": 121.8,
+   "zone": "village",
+   "y": 95.77
+  },
+  {
+   "k": "mountain_retain_120_straight",
+   "x": 14.84,
+   "z": -76.78,
+   "yaw": 121.0,
+   "zone": "village",
+   "y": 97.71
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 19.94,
+   "z": -69.47,
+   "yaw": 123.1,
    "zone": "village",
    "y": 92.77
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 18.34,
+   "z": -71.97,
+   "yaw": 123.2,
+   "zone": "village",
+   "y": 92.77
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 16.74,
+   "z": -74.47,
+   "yaw": 123.0,
+   "zone": "village",
+   "y": 92.77
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 15.14,
+   "z": -76.97,
+   "yaw": 122.2,
+   "zone": "village",
+   "y": 92.77
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 20.19,
+   "z": -69.63,
+   "yaw": 122.4,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_straight",
+   "x": 18.59,
+   "z": -72.13,
+   "yaw": 123.8,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_c",
+   "x": 16.99,
+   "z": -74.63,
+   "yaw": 121.9,
+   "zone": "village",
+   "y": 89.77
+  },
+  {
+   "k": "mountain_retain_300_b",
+   "x": 15.39,
+   "z": -77.13,
+   "yaw": 121.7,
+   "zone": "village",
+   "y": 89.77
   },
   {
    "k": "mountain_retain_120_b",
@@ -7803,76 +8171,36 @@
    "y": 73.35
   },
   {
-   "k": "mountain_irises",
-   "x": 32.06,
-   "z": -39.27,
-   "yaw": 29.7,
-   "zone": "village",
-   "s": 0.84
-  },
-  {
    "k": "mountain_undergrowth_a",
-   "x": 6.51,
-   "z": -28.69,
-   "yaw": 290.3,
+   "x": 18.95,
+   "z": -46.5,
+   "yaw": 0.8,
    "zone": "village",
-   "s": 0.78
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -12.74,
-   "z": -79.09,
-   "yaw": 257.0,
-   "zone": "village",
-   "s": 0.85
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": 19.32,
-   "z": -49.01,
-   "yaw": 329.4,
-   "zone": "village",
-   "s": 0.71
+   "s": 0.8
   },
   {
    "k": "mountain_irises",
-   "x": -8.62,
-   "z": -20.06,
-   "yaw": 278.7,
-   "zone": "village",
-   "s": 1.0
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 31.85,
-   "z": -32.39,
-   "yaw": 312.2,
-   "zone": "village",
-   "s": 0.64
-  },
-  {
-   "k": "mountain_irises",
-   "x": -6.45,
-   "z": -2.67,
-   "yaw": 133.6,
-   "zone": "village",
-   "s": 0.69
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": 35.92,
-   "z": -37.42,
+   "x": 17.57,
+   "z": -59.65,
    "yaw": 178.4,
    "zone": "village",
    "s": 0.98
   },
   {
-   "k": "mountain_irises",
-   "x": 28.8,
-   "z": -55.0,
-   "yaw": 79.5,
+   "k": "mountain_undergrowth_b",
+   "x": 33.28,
+   "z": -2.47,
+   "yaw": 164.9,
    "zone": "village",
-   "s": 0.97
+   "s": 0.75
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": -11.19,
+   "z": -0.53,
+   "yaw": 88.2,
+   "zone": "village",
+   "s": 0.84
   },
   {
    "k": "mountain_irises",
@@ -7956,8 +8284,8 @@
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": 4.63,
-   "z": -80.62,
+   "x": 18.6,
+   "z": -64.42,
    "yaw": 298.3,
    "zone": "village",
    "s": 0.91
@@ -8004,8 +8332,8 @@
   },
   {
    "k": "mountain_irises",
-   "x": -17.7,
-   "z": -76.11,
+   "x": -17.51,
+   "z": -62.32,
    "yaw": 192.8,
    "zone": "village",
    "s": 0.78
@@ -8100,8 +8428,8 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 6.63,
-   "z": -83.83,
+   "x": 19.49,
+   "z": -63.0,
    "yaw": 102.4,
    "zone": "village",
    "s": 0.85
@@ -8172,8 +8500,8 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 6.77,
-   "z": -83.8,
+   "x": 19.54,
+   "z": -62.87,
    "yaw": 80.8,
    "zone": "village",
    "s": 0.8
@@ -8252,8 +8580,8 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 0.99,
-   "z": -79.14,
+   "x": 14.89,
+   "z": -62.25,
    "yaw": 16.4,
    "zone": "village",
    "s": 0.81
@@ -8380,8 +8708,8 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 7.52,
-   "z": -88.43,
+   "x": 21.77,
+   "z": -64.65,
    "yaw": 224.0,
    "zone": "village",
    "s": 0.86
@@ -8475,17 +8803,17 @@
    "s": 0.6
   },
   {
-   "k": "mountain_undergrowth_a",
-   "x": 28.17,
-   "z": 2.11,
-   "yaw": 307.4,
+   "k": "mountain_irises",
+   "x": 3.33,
+   "z": -65.21,
+   "yaw": 308.3,
    "zone": "village",
-   "s": 0.84
+   "s": 0.83
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -11.68,
-   "z": -79.45,
+   "x": -10.96,
+   "z": -3.79,
    "yaw": 76.0,
    "zone": "village",
    "s": 0.9
@@ -8516,8 +8844,8 @@
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": 3.55,
-   "z": -78.8,
+   "x": 11.91,
+   "z": -65.59,
    "yaw": 152.1,
    "zone": "village",
    "s": 0.77
@@ -8532,8 +8860,8 @@
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": 7.2,
-   "z": -88.1,
+   "x": 18.29,
+   "z": -73.78,
    "yaw": 113.0,
    "zone": "village",
    "s": 0.8
@@ -8572,8 +8900,8 @@
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": 1.17,
-   "z": -78.72,
+   "x": 8.61,
+   "z": -65.44,
    "yaw": 351.8,
    "zone": "village",
    "s": 0.64
@@ -8604,16 +8932,16 @@
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": 8.68,
-   "z": -86.53,
+   "x": 20.21,
+   "z": -72.1,
    "yaw": 264.4,
    "zone": "village",
    "s": 0.81
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": 6.98,
-   "z": -89.65,
+   "x": 17.67,
+   "z": -75.55,
    "yaw": 37.2,
    "zone": "village",
    "s": 0.73
@@ -8676,8 +9004,8 @@
   },
   {
    "k": "mountain_irises",
-   "x": 5.63,
-   "z": -84.43,
+   "x": 18.21,
+   "z": -63.11,
    "yaw": 40.0,
    "zone": "village",
    "s": 0.88
@@ -8692,8 +9020,8 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 8.49,
-   "z": -85.77,
+   "x": 21.35,
+   "z": -62.78,
    "yaw": 112.4,
    "zone": "village",
    "s": 0.98
@@ -8836,8 +9164,8 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 5.64,
-   "z": -77.26,
+   "x": 14.16,
+   "z": -59.98,
    "yaw": 258.2,
    "zone": "village",
    "s": 0.65
@@ -8860,8 +9188,8 @@
   },
   {
    "k": "mountain_irises",
-   "x": 8.74,
-   "z": -80.36,
+   "x": 18.05,
+   "z": -59.26,
    "yaw": 328.3,
    "zone": "village",
    "s": 0.73
@@ -8883,36 +9211,60 @@
    "s": 0.7
   },
   {
-   "k": "mountain_irises",
-   "x": -3.75,
-   "z": -90.55,
+   "k": "mountain_undergrowth_b",
+   "x": 31.09,
+   "z": -58.09,
+   "yaw": 156.4,
+   "zone": "village",
+   "s": 0.62
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 10.26,
+   "z": -2.01,
+   "yaw": 6.4,
+   "zone": "village",
+   "s": 0.99
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": 30.8,
+   "z": -13.18,
    "yaw": 83.6,
    "zone": "village",
-   "s": 0.89
+   "s": 0.69
+  },
+  {
+   "k": "mountain_irises",
+   "x": 17.26,
+   "z": -63.3,
+   "yaw": 137.6,
+   "zone": "village",
+   "s": 0.93
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 20.44,
-   "z": -59.19,
-   "yaw": 246.1,
+   "x": -15.56,
+   "z": -75.99,
+   "yaw": 196.9,
    "zone": "village",
-   "s": 0.7
-  },
-  {
-   "k": "mountain_maple_b",
-   "x": -15.93,
-   "z": -90.95,
-   "yaw": 232.0,
-   "zone": "village",
-   "s": 0.97
+   "s": 0.6
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 29.79,
-   "z": -16.56,
-   "yaw": 56.9,
+   "x": 4.56,
+   "z": -3.18,
+   "yaw": 303.2,
    "zone": "village",
-   "s": 0.64
+   "s": 0.85
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 16.48,
+   "z": -63.96,
+   "yaw": 134.0,
+   "zone": "village",
+   "s": 0.6
   },
   {
    "k": "mountain_undergrowth_b",
@@ -8940,8 +9292,8 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -0.94,
-   "z": -87.03,
+   "x": 7.2,
+   "z": -72.35,
    "yaw": 199.8,
    "zone": "village",
    "s": 0.93
@@ -8956,46 +9308,6 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -7.64,
-   "z": -81.43,
-   "yaw": 127.2,
-   "zone": "village",
-   "s": 0.66
-  },
-  {
-   "k": "mountain_maple_b",
-   "x": -11.71,
-   "z": -6.78,
-   "yaw": 241.0,
-   "zone": "village",
-   "s": 0.92
-  },
-  {
-   "k": "mountain_irises",
-   "x": -11.21,
-   "z": -6.72,
-   "yaw": 129.1,
-   "zone": "village",
-   "s": 0.82
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 10.08,
-   "z": -59.4,
-   "yaw": 32.9,
-   "zone": "village",
-   "s": 0.76
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -11.42,
-   "z": -8.94,
-   "yaw": 359.2,
-   "zone": "village",
-   "s": 0.76
-  },
-  {
-   "k": "mountain_undergrowth_b",
    "x": 4.18,
    "z": -1.67,
    "yaw": 181.9,
@@ -9003,36 +9315,36 @@
    "s": 0.91
   },
   {
-   "k": "mountain_maple_b",
-   "x": 10.8,
-   "z": -38.3,
-   "yaw": 203.1,
+   "k": "mountain_irises",
+   "x": -6.55,
+   "z": -76.29,
+   "yaw": 209.5,
    "zone": "village",
-   "s": 0.86
+   "s": 0.93
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 26.09,
-   "z": -12.62,
-   "yaw": 43.9,
+   "x": 8.59,
+   "z": -40.92,
+   "yaw": 107.6,
    "zone": "village",
-   "s": 0.52
+   "s": 0.72
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -5.37,
-   "z": -87.1,
-   "yaw": 77.2,
+   "x": 15.88,
+   "z": -69.31,
+   "yaw": 14.3,
    "zone": "village",
-   "s": 0.54
+   "s": 0.72
   },
   {
-   "k": "mountain_maple_b",
-   "x": 11.93,
-   "z": -35.39,
-   "yaw": 114.6,
+   "k": "mountain_irises",
+   "x": 9.32,
+   "z": -69.6,
+   "yaw": 331.1,
    "zone": "village",
-   "s": 0.84
+   "s": 0.92
   },
   {
    "k": "mountain_undergrowth_b",
@@ -9052,19 +9364,19 @@
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": -2.38,
-   "z": -87.09,
+   "x": 5.07,
+   "z": -72.42,
    "yaw": 148.6,
    "zone": "village",
    "s": 0.88
   },
   {
-   "k": "mountain_undergrowth_b",
-   "x": -2.49,
-   "z": -84.01,
-   "yaw": 282.6,
+   "k": "mountain_undergrowth_a",
+   "x": 27.19,
+   "z": -16.69,
+   "yaw": 51.6,
    "zone": "village",
-   "s": 0.69
+   "s": 0.51
   },
   {
    "k": "mountain_undergrowth_a",
@@ -9083,44 +9395,84 @@
    "s": 0.69
   },
   {
-   "k": "mountain_undergrowth_a",
-   "x": 8.55,
-   "z": -41.88,
-   "yaw": 28.6,
+   "k": "mountain_undergrowth_b",
+   "x": 0.98,
+   "z": -67.66,
+   "yaw": 227.4,
    "zone": "village",
-   "s": 0.8
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -4.95,
-   "z": -87.67,
-   "yaw": 206.4,
-   "zone": "village",
-   "s": 0.73
+   "s": 0.97
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 28.49,
-   "z": -48.71,
-   "yaw": 17.3,
+   "x": 5.64,
+   "z": -71.72,
+   "yaw": 63.8,
+   "zone": "village",
+   "s": 0.59
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": -3.8,
+   "z": -39.75,
+   "yaw": 145.0,
    "zone": "village",
    "s": 0.78
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -3.44,
-   "z": -86.3,
-   "yaw": 240.5,
+   "x": -6.92,
+   "z": -6.65,
+   "yaw": 40.2,
+   "zone": "village",
+   "s": 0.82
+  },
+  {
+   "k": "mountain_maple_b",
+   "x": 5.93,
+   "z": -75.25,
+   "yaw": 96.4,
+   "zone": "village",
+   "s": 0.68
+  },
+  {
+   "k": "mountain_irises",
+   "x": -8.07,
+   "z": -7.11,
+   "yaw": 315.1,
+   "zone": "village",
+   "s": 0.83
+  },
+  {
+   "k": "mountain_maple_b",
+   "x": -10.91,
+   "z": -10.26,
+   "yaw": 147.2,
    "zone": "village",
    "s": 0.7
   },
   {
-   "k": "mountain_maple_b",
-   "x": -14.62,
-   "z": -90.06,
-   "yaw": 42.9,
+   "k": "mountain_undergrowth_b",
+   "x": -8.27,
+   "z": -65.54,
+   "yaw": 255.0,
    "zone": "village",
-   "s": 0.94
+   "s": 0.53
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 8.3,
+   "z": -71.05,
+   "yaw": 296.0,
+   "zone": "village",
+   "s": 0.84
+  },
+  {
+   "k": "mountain_irises",
+   "x": -12.34,
+   "z": -9.9,
+   "yaw": 39.6,
+   "zone": "village",
+   "s": 1.06
   },
   {
    "k": "mountain_undergrowth_b",
@@ -9147,25 +9499,25 @@
    "s": 0.9
   },
   {
-   "k": "mountain_undergrowth_b",
-   "x": 7.97,
-   "z": -60.15,
-   "yaw": 156.4,
+   "k": "mountain_undergrowth_a",
+   "x": 11.32,
+   "z": -37.79,
+   "yaw": 252.1,
    "zone": "village",
-   "s": 0.72
+   "s": 0.54
   },
   {
-   "k": "mountain_irises",
-   "x": -7.97,
-   "z": -8.11,
-   "yaw": 344.5,
+   "k": "mountain_undergrowth_b",
+   "x": 27.03,
+   "z": -11.75,
+   "yaw": 312.9,
    "zone": "village",
-   "s": 1.04
+   "s": 0.79
   },
   {
    "k": "mountain_irises",
    "x": 0.65,
-   "z": -53.23,
+   "z": -54.44,
    "yaw": 156.1,
    "zone": "village",
    "s": 1.19
@@ -9187,12 +9539,52 @@
    "s": 0.64
   },
   {
-   "k": "mountain_undergrowth_a",
-   "x": -10.47,
-   "z": -6.61,
-   "yaw": 163.7,
+   "k": "mountain_irises",
+   "x": -14.58,
+   "z": -72.98,
+   "yaw": 156.3,
    "zone": "village",
-   "s": 0.53
+   "s": 1.06
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 6.7,
+   "z": -40.67,
+   "yaw": 43.2,
+   "zone": "village",
+   "s": 0.76
+  },
+  {
+   "k": "mountain_irises",
+   "x": 4.06,
+   "z": -76.68,
+   "yaw": 335.4,
+   "zone": "village",
+   "s": 0.93
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 6.87,
+   "z": -4.59,
+   "yaw": 104.6,
+   "zone": "village",
+   "s": 0.88
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": -12.33,
+   "z": -9.82,
+   "yaw": 200.8,
+   "zone": "village",
+   "s": 0.85
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": 0.69,
+   "z": -55.79,
+   "yaw": 48.7,
+   "zone": "village",
+   "s": 0.83
   },
   {
    "k": "mountain_maple_b",
@@ -9212,11 +9604,11 @@
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -7.26,
-   "z": -55.72,
-   "yaw": 1.8,
+   "x": -6.19,
+   "z": -7.17,
+   "yaw": 278.8,
    "zone": "village",
-   "s": 0.77
+   "s": 0.6
   },
   {
    "k": "mountain_irises",
@@ -9236,48 +9628,88 @@
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": -0.74,
-   "z": -89.77,
+   "x": 7.49,
+   "z": -75.46,
    "yaw": 122.7,
    "zone": "village",
    "s": 0.84
   },
   {
-   "k": "mountain_undergrowth_a",
-   "x": 18.14,
-   "z": -8.69,
-   "yaw": 39.4,
+   "k": "mountain_irises",
+   "x": 17.86,
+   "z": -62.48,
+   "yaw": 187.2,
    "zone": "village",
-   "s": 0.51
+   "s": 0.83
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": -8.38,
+   "z": -75.34,
+   "yaw": 57.3,
+   "zone": "village",
+   "s": 0.8
+  },
+  {
+   "k": "mountain_maple_b",
+   "x": 6.62,
+   "z": -68.83,
+   "yaw": 253.4,
+   "zone": "village",
+   "s": 0.98
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -7.91,
-   "z": -6.58,
-   "yaw": 312.5,
+   "x": -8.92,
+   "z": -3.26,
+   "yaw": 67.2,
    "zone": "village",
-   "s": 0.73
+   "s": 0.6
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 10.21,
+   "z": -67.96,
+   "yaw": 260.5,
+   "zone": "village",
+   "s": 0.7
   },
   {
    "k": "mountain_irises",
-   "x": 4.77,
-   "z": -41.99,
-   "yaw": 292.0,
+   "x": 9.61,
+   "z": -73.98,
+   "yaw": 285.0,
    "zone": "village",
-   "s": 1.12
+   "s": 0.89
   },
   {
-   "k": "mountain_undergrowth_b",
-   "x": -5.26,
-   "z": -85.65,
-   "yaw": 342.8,
+   "k": "mountain_maple_b",
+   "x": 7.64,
+   "z": -75.87,
+   "yaw": 3.1,
    "zone": "village",
-   "s": 0.76
+   "s": 0.95
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": 26.24,
-   "z": -58.87,
+   "x": 10.4,
+   "z": -76.2,
+   "yaw": 329.7,
+   "zone": "village",
+   "s": 0.79
+  },
+  {
+   "k": "mountain_irises",
+   "x": 6.02,
+   "z": -77.03,
+   "yaw": 249.1,
+   "zone": "village",
+   "s": 0.81
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": 30.17,
+   "z": -12.02,
    "yaw": 339.0,
    "zone": "village",
    "s": 0.6
@@ -9292,11 +9724,51 @@
   },
   {
    "k": "mountain_irises",
-   "x": 12.76,
-   "z": -51.67,
-   "yaw": 182.4,
+   "x": -10.54,
+   "z": -68.94,
+   "yaw": 195.9,
    "zone": "village",
-   "s": 0.82
+   "s": 0.99
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": -11.57,
+   "z": -74.68,
+   "yaw": 64.4,
+   "zone": "village",
+   "s": 0.84
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": -11.53,
+   "z": -6.38,
+   "yaw": 290.7,
+   "zone": "village",
+   "s": 0.54
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 9.18,
+   "z": -70.5,
+   "yaw": 302.9,
+   "zone": "village",
+   "s": 0.75
+  },
+  {
+   "k": "mountain_irises",
+   "x": 5.69,
+   "z": -18.57,
+   "yaw": 162.0,
+   "zone": "village",
+   "s": 0.99
+  },
+  {
+   "k": "mountain_maple_b",
+   "x": -7.81,
+   "z": -6.59,
+   "yaw": 267.9,
+   "zone": "village",
+   "s": 0.79
   },
   {
    "k": "mountain_undergrowth_a",
@@ -9307,28 +9779,28 @@
    "s": 0.61
   },
   {
-   "k": "mountain_undergrowth_a",
-   "x": -0.35,
-   "z": -55.2,
-   "yaw": 352.0,
+   "k": "mountain_undergrowth_b",
+   "x": 25.32,
+   "z": -58.22,
+   "yaw": 311.9,
    "zone": "village",
-   "s": 0.81
+   "s": 0.54
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 21.8,
-   "z": -59.12,
+   "x": 29.31,
+   "z": -17.75,
+   "yaw": 260.9,
+   "zone": "village",
+   "s": 0.68
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 11.65,
+   "z": -75.66,
    "yaw": 34.1,
    "zone": "village",
    "s": 0.7
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 6.92,
-   "z": -41.0,
-   "yaw": 321.7,
-   "zone": "village",
-   "s": 0.89
   },
   {
    "k": "mountain_undergrowth_b",
@@ -9357,146 +9829,186 @@
   {
    "k": "mountain_irises",
    "x": 16.26,
-   "z": -48.89,
+   "z": -49.52,
    "yaw": 344.4,
    "zone": "village",
    "s": 0.96
   },
   {
-   "k": "mountain_undergrowth_b",
-   "x": 0.65,
-   "z": -40.21,
-   "yaw": 339.3,
-   "zone": "village",
-   "s": 0.66
-  },
-  {
    "k": "mountain_undergrowth_a",
-   "x": 32.04,
-   "z": -40.41,
-   "yaw": 79.7,
-   "zone": "village",
-   "s": 0.73
-  },
-  {
-   "k": "mountain_maple_b",
-   "x": -1.12,
-   "z": -84.59,
-   "yaw": 225.8,
-   "zone": "village",
-   "s": 0.62
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": -6.15,
-   "z": -82.32,
-   "yaw": 339.5,
-   "zone": "village",
-   "s": 0.92
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": -6.28,
-   "z": -6.21,
-   "yaw": 234.3,
-   "zone": "village",
-   "s": 0.75
-  },
-  {
-   "k": "mountain_maple_b",
-   "x": -0.19,
-   "z": -90.89,
-   "yaw": 182.0,
-   "zone": "village",
-   "s": 0.81
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -11.17,
-   "z": -11.17,
-   "yaw": 42.8,
-   "zone": "village",
-   "s": 0.75
-  },
-  {
-   "k": "mountain_irises",
-   "x": -2.4,
-   "z": -90.28,
-   "yaw": 344.2,
-   "zone": "village",
-   "s": 0.82
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -0.5,
-   "z": -40.08,
-   "yaw": 349.7,
-   "zone": "village",
-   "s": 0.77
-  },
-  {
-   "k": "mountain_maple_b",
-   "x": 30.81,
-   "z": -6.35,
-   "yaw": 124.6,
-   "zone": "village",
-   "s": 0.85
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -9.53,
-   "z": -5.71,
-   "yaw": 82.3,
+   "x": -11.65,
+   "z": -71.7,
+   "yaw": 70.2,
    "zone": "village",
    "s": 0.67
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": 6.8,
-   "z": -3.31,
-   "yaw": 327.2,
+   "x": 21.82,
+   "z": -12.55,
+   "yaw": 148.7,
    "zone": "village",
-   "s": 0.58
+   "s": 0.94
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -15.46,
-   "z": -80.05,
-   "yaw": 236.1,
+   "x": -11.2,
+   "z": -65.8,
+   "yaw": 219.7,
    "zone": "village",
-   "s": 0.56
+   "s": 0.71
   },
   {
-   "k": "mountain_undergrowth_a",
-   "x": -11.67,
-   "z": -6.11,
-   "yaw": 331.5,
+   "k": "mountain_irises",
+   "x": 7.82,
+   "z": -73.79,
+   "yaw": 7.1,
    "zone": "village",
-   "s": 0.84
+   "s": 1.11
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -11.47,
-   "z": -8.44,
-   "yaw": 257.6,
+   "x": 3.17,
+   "z": -1.68,
+   "yaw": 138.1,
+   "zone": "village",
+   "s": 0.93
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 15.48,
+   "z": -67.48,
+   "yaw": 234.3,
+   "zone": "village",
+   "s": 0.75
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 10.48,
+   "z": -70.29,
+   "yaw": 326.3,
    "zone": "village",
    "s": 0.87
   },
   {
+   "k": "mountain_irises",
+   "x": -7.77,
+   "z": -52.27,
+   "yaw": 221.9,
+   "zone": "village",
+   "s": 0.9
+  },
+  {
    "k": "mountain_undergrowth_a",
-   "x": -1.1,
-   "z": -52.89,
-   "yaw": 288.1,
+   "x": 28.25,
+   "z": -16.77,
+   "yaw": 49.6,
+   "zone": "village",
+   "s": 0.75
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 13.94,
+   "z": -75.62,
+   "yaw": 184.1,
+   "zone": "village",
+   "s": 0.67
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 17.76,
+   "z": -70.42,
+   "yaw": 85.3,
+   "zone": "village",
+   "s": 0.77
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": 11.23,
+   "z": -38.04,
+   "yaw": 15.4,
+   "zone": "village",
+   "s": 0.82
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": -6.59,
+   "z": -76.5,
+   "yaw": 218.0,
+   "zone": "village",
+   "s": 0.53
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 3.77,
+   "z": -71.84,
+   "yaw": 26.7,
+   "zone": "village",
+   "s": 0.99
+  },
+  {
+   "k": "mountain_irises",
+   "x": -12.73,
+   "z": -70.13,
+   "yaw": 194.3,
+   "zone": "village",
+   "s": 0.86
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": -14.05,
+   "z": -71.17,
+   "yaw": 344.1,
    "zone": "village",
    "s": 0.58
   },
   {
    "k": "mountain_undergrowth_a",
-   "x": -7.88,
-   "z": -8.57,
-   "yaw": 177.3,
+   "x": -12.59,
+   "z": -72.75,
+   "yaw": 97.5,
    "zone": "village",
-   "s": 0.82
+   "s": 0.58
+  },
+  {
+   "k": "mountain_maple_b",
+   "x": 16.65,
+   "z": -62.42,
+   "yaw": 32.0,
+   "zone": "village",
+   "s": 0.72
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 27.67,
+   "z": -11.44,
+   "yaw": 353.8,
+   "zone": "village",
+   "s": 0.75
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": 5.89,
+   "z": -2.44,
+   "yaw": 81.0,
+   "zone": "village",
+   "s": 0.8
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": -12.22,
+   "z": -9.7,
+   "yaw": 214.7,
+   "zone": "village",
+   "s": 0.67
+  },
+  {
+   "k": "mountain_irises",
+   "x": -7.28,
+   "z": -65.92,
+   "yaw": 153.2,
+   "zone": "village",
+   "s": 0.9
   },
   {
    "k": "mountain_undergrowth_b",
@@ -9524,243 +10036,83 @@
   },
   {
    "k": "mountain_irises",
-   "x": 0.88,
-   "z": -56.65,
-   "yaw": 26.0,
-   "zone": "village",
-   "s": 1.02
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -11.18,
-   "z": -11.84,
-   "yaw": 28.4,
-   "zone": "village",
-   "s": 0.58
-  },
-  {
-   "k": "mountain_maple_b",
-   "x": 11.05,
-   "z": -43.69,
-   "yaw": 84.6,
-   "zone": "village",
-   "s": 0.65
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 25.92,
-   "z": -12.58,
-   "yaw": 347.9,
-   "zone": "village",
-   "s": 0.56
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": 11.75,
-   "z": -37.59,
-   "yaw": 131.2,
-   "zone": "village",
-   "s": 0.71
-  },
-  {
-   "k": "mountain_irises",
-   "x": -15.7,
-   "z": -79.89,
-   "yaw": 21.5,
+   "x": -12.19,
+   "z": -6.42,
+   "yaw": 200.7,
    "zone": "village",
    "s": 0.89
   },
   {
-   "k": "mountain_irises",
-   "x": -9.55,
-   "z": -7.43,
-   "yaw": 179.2,
+   "k": "mountain_undergrowth_a",
+   "x": -8.72,
+   "z": -74.76,
+   "yaw": 239.9,
    "zone": "village",
-   "s": 0.89
-  },
-  {
-   "k": "mountain_irises",
-   "x": -6.42,
-   "z": -6.27,
-   "yaw": 125.9,
-   "zone": "village",
-   "s": 1.18
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": -6.87,
-   "z": -7.55,
-   "yaw": 308.9,
-   "zone": "village",
-   "s": 0.76
-  },
-  {
-   "k": "mountain_irises",
-   "x": 3.8,
-   "z": -81.17,
-   "yaw": 7.1,
-   "zone": "village",
-   "s": 0.97
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 22.58,
-   "z": -16.93,
-   "yaw": 46.7,
-   "zone": "village",
-   "s": 0.58
-  },
-  {
-   "k": "mountain_irises",
-   "x": -2.23,
-   "z": -84.54,
-   "yaw": 279.1,
-   "zone": "village",
-   "s": 1.07
+   "s": 0.61
   },
   {
    "k": "mountain_maple_b",
-   "x": -5.48,
-   "z": -84.88,
-   "yaw": 98.9,
+   "x": -7.68,
+   "z": -46.96,
+   "yaw": 73.2,
    "zone": "village",
-   "s": 0.76
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": 9.89,
-   "z": -37.91,
-   "yaw": 151.0,
-   "zone": "village",
-   "s": 0.85
+   "s": 0.98
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -6.38,
-   "z": -56.65,
-   "yaw": 320.1,
+   "x": -11.71,
+   "z": -7.32,
+   "yaw": 218.5,
    "zone": "village",
-   "s": 0.74
+   "s": 0.77
+  },
+  {
+   "k": "mountain_undergrowth_b",
+   "x": -9.61,
+   "z": -6.62,
+   "yaw": 95.1,
+   "zone": "village",
+   "s": 0.52
   },
   {
    "k": "mountain_irises",
-   "x": 4.63,
-   "z": -82.39,
-   "yaw": 35.6,
-   "zone": "village",
-   "s": 1.17
-  },
-  {
-   "k": "mountain_maple_b",
-   "x": 20.26,
-   "z": -11.79,
-   "yaw": 14.8,
-   "zone": "village",
-   "s": 0.86
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": -8.67,
-   "z": -3.95,
-   "yaw": 32.3,
-   "zone": "village",
-   "s": 0.62
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": -1.75,
-   "z": -54.62,
-   "yaw": 262.1,
-   "zone": "village",
-   "s": 0.95
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -2.48,
-   "z": -84.35,
-   "yaw": 99.2,
+   "x": 0.27,
+   "z": -56.68,
+   "yaw": 179.3,
    "zone": "village",
    "s": 0.84
   },
   {
+   "k": "mountain_undergrowth_b",
+   "x": -0.58,
+   "z": -43.54,
+   "yaw": 94.8,
+   "zone": "village",
+   "s": 0.93
+  },
+  {
+   "k": "mountain_undergrowth_a",
+   "x": -12.98,
+   "z": -6.58,
+   "yaw": 45.2,
+   "zone": "village",
+   "s": 0.65
+  },
+  {
    "k": "mountain_irises",
-   "x": 20.63,
-   "z": -11.55,
-   "yaw": 9.6,
+   "x": 30.65,
+   "z": -4.49,
+   "yaw": 320.8,
    "zone": "village",
    "s": 0.93
   },
   {
    "k": "mountain_undergrowth_b",
-   "x": -1.2,
-   "z": -87.25,
-   "yaw": 40.7,
+   "x": -6.97,
+   "z": -56.07,
+   "yaw": 307.3,
    "zone": "village",
-   "s": 0.58
-  },
-  {
-   "k": "mountain_irises",
-   "x": -11.8,
-   "z": -7.89,
-   "yaw": 319.9,
-   "zone": "village",
-   "s": 1.18
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -6.17,
-   "z": -89.89,
-   "yaw": 91.2,
-   "zone": "village",
-   "s": 0.53
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 28.28,
-   "z": -0.39,
-   "yaw": 345.7,
-   "zone": "village",
-   "s": 0.99
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": -12.48,
-   "z": -9.75,
-   "yaw": 255.7,
-   "zone": "village",
-   "s": 0.8
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 0.73,
-   "z": -54.16,
-   "yaw": 216.5,
-   "zone": "village",
-   "s": 0.99
-  },
-  {
-   "k": "mountain_undergrowth_a",
-   "x": -8.0,
-   "z": -81.15,
-   "yaw": 231.1,
-   "zone": "village",
-   "s": 0.51
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": -13.17,
-   "z": -8.13,
-   "yaw": 313.6,
-   "zone": "village",
-   "s": 0.83
-  },
-  {
-   "k": "mountain_undergrowth_b",
-   "x": 0.81,
-   "z": -89.06,
-   "yaw": 117.4,
-   "zone": "village",
-   "s": 0.97
+   "s": 0.89
   }
  ],
  "decks": [
@@ -9970,14 +10322,14 @@
   [
    2.2,
    [
-    -4.4,
+    4.2,
     95.5,
-    -69.14
+    -62.5
    ],
    [
-    -4.4,
+    5.4,
     95.5,
-    -70.4
+    -62.5
    ]
   ],
   [
@@ -9996,6 +10348,24 @@
     -5.4,
     92.25,
     -50.0
+   ]
+  ],
+  [
+   2.2,
+   [
+    13.2,
+    98.75,
+    -62.5
+   ],
+   [
+    15.2,
+    98.75,
+    -62.9
+   ],
+   [
+    14.6,
+    98.75,
+    -66.4
    ]
   ],
   [
@@ -10120,7 +10490,7 @@
    ],
    [
     15.76,
-    85.61,
+    85.611,
     -46.1
    ]
   ],
@@ -10145,37 +10515,19 @@
   [
    2.2,
    [
-    -3.44,
+    -3.3,
     92.375,
-    -61.7
+    -62.5
    ],
    [
-    -3.4,
+    -3.6,
     92.25,
-    -61.4
+    -62.5
    ],
    [
-    -3.18,
-    92.156,
-    -59.71
-   ]
-  ],
-  [
-   2.2,
-   [
-    -4.02,
-    98.625,
-    -77.89
-   ],
-   [
-    -4.0,
-    98.75,
-    -78.19
-   ],
-   [
-    -3.91,
-    98.643,
-    -79.89
+    -5.3,
+    92.133,
+    -62.5
    ]
   ],
   [
@@ -10343,16 +10695,16 @@
    8.0
   ],
   [
-   -6.89,
-   -81.49,
+   0.11,
+   -66.89,
    3.54,
    "#FF7A44",
    2.0,
    9.0
   ],
   [
-   15.91,
-   -53.82,
+   16.71,
+   -52.42,
    2.71,
    "#FFB060",
    1.3,
@@ -10385,8 +10737,8 @@
    0.42
   ],
   [
-   -12.99,
-   -85.47,
+   -5.99,
+   -70.87,
    11.09,
    0.5
   ]
@@ -10490,13 +10842,13 @@
    5.5
   ],
   [
-   -11.0,
-   -85.8,
+   -4.0,
+   -71.2,
    5.5
   ],
   [
-   15.2,
-   -57.6,
+   16.0,
+   -56.2,
    5.5
   ],
   [
@@ -10755,8 +11107,8 @@
    3.0
   ],
   [
-   -0.4,
-   -58.8,
+   0.6,
+   -60.2,
    3.0
   ],
   [
@@ -10800,38 +11152,38 @@
    3.0
   ],
   [
-   1.0,
-   -83.4,
+   3.6,
+   -73.8,
    3.0
   ],
   [
-   2.8,
-   -86.0,
+   2.0,
+   -76.0,
    3.0
   ],
   [
-   -2.4,
-   -81.6,
+   5.0,
+   -66.4,
    3.0
   ],
   [
-   -12.4,
-   -80.0,
+   -12.6,
+   -67.4,
    3.0
   ],
   [
-   3.2,
-   -89.4,
+   13.4,
+   -73.6,
    3.0
   ],
   [
-   -5.8,
-   -79.4,
+   -0.6,
+   -65.6,
    3.0
   ],
   [
-   -1.8,
-   -79.4,
+   17.6,
+   -66.0,
    3.0
   ]
  ],
@@ -22418,31 +22770,51 @@
    [
     [
      -18.0,
+     -64.2
+    ],
+    [
+     12.6,
+     -64.2
+    ]
+   ],
+   [
+    [
+     12.6,
+     -64.2
+    ],
+    [
+     13.4,
+     -61.4
+    ]
+   ],
+   [
+    [
+     13.4,
+     -61.4
+    ],
+    [
+     19.6,
+     -61.4
+    ]
+   ],
+   [
+    [
+     19.6,
+     -61.4
+    ],
+    [
+     20.4,
+     -68.0
+    ]
+   ],
+   [
+    [
+     20.4,
+     -68.0
+    ],
+    [
+     14.0,
      -78.0
-    ],
-    [
-     4.0,
-     -77.4
-    ]
-   ],
-   [
-    [
-     4.0,
-     -77.4
-    ],
-    [
-     8.0,
-     -83.0
-    ]
-   ],
-   [
-    [
-     8.0,
-     -83.0
-    ],
-    [
-     4.0,
-     -92.0
     ]
    ]
   ],
@@ -22521,20 +22893,28 @@
      -58.0
     ],
     [
-     -3.4,
-     -61.4
+     -3.6,
+     -62.5
     ],
     [
-     -4.4,
-     -69.14
+     4.2,
+     -62.5
     ],
     [
-     -4.4,
-     -70.4
+     5.4,
+     -62.5
     ],
     [
-     -4.0,
-     -78.19
+     13.2,
+     -62.5
+    ],
+    [
+     15.2,
+     -62.9
+    ],
+    [
+     14.6,
+     -66.4
     ]
    ]
   ]
@@ -22721,14 +23101,26 @@
    1.0
   ],
   [
-   -3.8,
-   -80.2,
+   14.6,
+   -65.4,
    2.2,
    1.0
   ],
   [
-   -4.8,
-   -83.4,
+   12.0,
+   -67.0,
+   2.2,
+   1.0
+  ],
+  [
+   8.8,
+   -67.4,
+   2.2,
+   1.0
+  ],
+  [
+   4.6,
+   -68.6,
    2.2,
    1.0
   ]
@@ -22962,7 +23354,7 @@
   },
   "village_street": {
    "kind": "street",
-   "length_m": 109,
+   "length_m": 115,
    "pts": [
     [
      8.5,
@@ -23037,34 +23429,50 @@
      -58.0
     ],
     [
-     -3.4,
-     -61.4
+     -3.6,
+     -62.5
     ],
     [
-     -4.4,
-     -69.14
+     4.2,
+     -62.5
     ],
     [
-     -4.4,
-     -70.4
+     5.4,
+     -62.5
     ],
     [
-     -4.0,
-     -78.19
+     13.2,
+     -62.5
+    ],
+    [
+     15.2,
+     -62.9
+    ],
+    [
+     14.6,
+     -66.4
     ]
    ]
   },
   "ridge": {
    "kind": "trail",
-   "length_m": 76,
+   "length_m": 95,
    "pts": [
     [
-     -4.0,
-     -78.19
+     14.6,
+     -66.4
     ],
     [
-     -4.0,
-     -86.0
+     9.0,
+     -71.0
+    ],
+    [
+     4.0,
+     -79.0
+    ],
+    [
+     -5.0,
+     -88.0
     ],
     [
      -14.0,
@@ -23090,15 +23498,15 @@
   },
   "west_return": {
    "kind": "trail",
-   "length_m": 104,
+   "length_m": 103,
    "pts": [
     [
-     -17.0,
-     -84.0
+     -14.0,
+     -72.0
     ],
     [
      -28.0,
-     -76.0
+     -74.0
     ],
     [
      -34.0,
@@ -23312,8 +23720,8 @@
    "zone": "Village",
    "phase": "L",
    "kind": "quest",
-   "x": -4.0,
-   "z": -81.0,
+   "x": 6.0,
+   "z": -68.0,
    "r": 6,
    "quests": [
     "M-07"
@@ -23586,7 +23994,7 @@
   {
    "leg": "4",
    "name": "Il borgo, dalla piazza del forno alla casa degli anziani",
-   "length_m": 109,
+   "length_m": 115,
    "climb_m": 26,
    "steepest_deg": 26,
    "pts": [
@@ -23663,37 +24071,53 @@
      -58.0
     ],
     [
-     -3.4,
-     -61.4
+     -3.6,
+     -62.5
     ],
     [
-     -4.4,
-     -69.14
+     4.2,
+     -62.5
     ],
     [
-     -4.4,
-     -70.4
+     5.4,
+     -62.5
     ],
     [
-     -4.0,
-     -78.19
+     13.2,
+     -62.5
+    ],
+    [
+     15.2,
+     -62.9
+    ],
+    [
+     14.6,
+     -66.4
     ]
    ]
   },
   {
    "leg": "5",
    "name": "Cresta dei pini e belvedere",
-   "length_m": 76,
+   "length_m": 95,
    "climb_m": 16,
    "steepest_deg": 18,
    "pts": [
     [
-     -4.0,
-     -78.19
+     14.6,
+     -66.4
     ],
     [
-     -4.0,
-     -86.0
+     9.0,
+     -71.0
+    ],
+    [
+     4.0,
+     -79.0
+    ],
+    [
+     -5.0,
+     -88.0
     ],
     [
      -14.0,
@@ -23718,5 +24142,5 @@
    ]
   }
  ],
- "critical_path_total_m": 498
+ "critical_path_total_m": 523
 }

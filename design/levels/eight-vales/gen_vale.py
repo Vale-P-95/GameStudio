@@ -295,6 +295,12 @@ def objects():
     for u, v, s in ((-7.2, -0.8, 1.3), (-12.8, 0.6, 1.2), (-8.6, -1.6, 1.1), (-11.8, 6.2, 1.1), (-10.8, 24.2, 1.2), (-9.4, 25.6, 1.0), (10.4, 8.2, 1.1), (11.0, 9.6, 1.2), (9.6, 19.4, 1.0), (22.6, 14.6, 1.1), (18.4, 15.0, 1.0),
                     (17.4, 10.6, 1.0), (6.2, 24.8, 1.0), (-15.0, 11.0, 1.1), (13.2, 16.6, 0.9), (-6.6, 33.6, 0.9), (7.0, 41.4, 0.9)):
         put("mountain_irises", g((u, v)), rng.uniform(0, 360), None, s)
+    bank = np.random.default_rng(34)
+    for i in range(34):                                                       # iris in mazzi sulla riva, piu' fitti davanti
+        a = math.radians(bank.choice((205, 235, 265, 300, 330, 20)) + bank.uniform(-9, 9))
+        u, v = POOL["c"][0] + (POOL["a"] + bank.uniform(0.7, 2.1)) * math.cos(a), POOL["c"][1] + (POOL["b"] + bank.uniform(0.7, 2.1)) * math.sin(a)
+        if min(math.hypot(u - q[0], v - q[1]) for q in FORD) > 2.2:
+            put("mountain_irises", g((u, v)), bank.uniform(0, 360), None, bank.uniform(0.9, 1.4))
     for _ in range(64):
         v = rng.uniform(-14, 62)
         u = rng.choice((-1, 1)) * rng.uniform(13, 32) - 1

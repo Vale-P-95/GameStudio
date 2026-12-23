@@ -18,7 +18,7 @@ const WAVE := 170.0
 const FIRST_LIGHT := 16.2
 const FULL := 20.0
 const LAST_LIGHT := 7.0
-const DUSK_SHARE := 0.8
+const DUSK_SHARE := 0.52
 const UPDATE_EVERY := 0.25
 
 var _look := ShaderMaterial.new()

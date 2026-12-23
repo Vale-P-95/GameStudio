@@ -50,7 +50,7 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 - **Rocce.** Rupe e gradoni del piano alto scolpiti in coordinate di livello (`rock_sculpt.py`), con la neve al posto del muschio.
 - **Mare gelido.** Il bordo è alto 1,2 m e dall'acqua non si risale: dopo 1,4 secondi in acqua fonda Wren torna sull'ultimo punto asciutto. Valori `COLD_*` in `floe_world.gd`, da confermare con la sessione delle meccaniche.
 - **Orme.** `SnowTracks` stende lupo, stivali e pattini di slitta lungo le linee `tracks` del layout.
-- **Aurora.** `Aurora`: tre tende di luce a nord, all'80% al tramonto e piene dalle 20. Seguono l'orologio e spariscono sotto la nevicata.
+- **Aurora.** `Aurora`: tre tende di luce a nord, a metà forza al tramonto, quando il sole basso e dorato sta davanti al campo (`sun_turn` nei preset gira il suo cammino), e piene dalle 20. Seguono l'orologio e spariscono sotto la nevicata.
 - **Luce.** Sole mai oltre 24 gradi; il livello parte alle 17:36.
 - **Suoni.** Vento e risacca sono quelli già presenti di Pianure e Stillmere: il vento polare è da fare.
 
