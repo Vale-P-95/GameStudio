@@ -45,6 +45,7 @@ reveals = Array[StringName]([&"highlight_part:neck", &"prompt:tale_action:neck_s
 script = ExtResource("3_data")
 id = &"humbaba"
 display_name = "Ḫumbaba"
+surface = 4
 page_as_found = "Terrible. Kills those who enter the forest."
 page_lines = Array[ExtResource("2_line")]([SubResource("Line_guard"), SubResource("Line_felling"), SubResource("Line_splendours"), SubResource("Line_tale")])
 max_resolve = 1120.0

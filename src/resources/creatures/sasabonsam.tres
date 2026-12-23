@@ -44,6 +44,7 @@ reveals = Array[StringName]([&"map_hint:watch_ridge"])
 script = ExtResource("3_data")
 id = &"sasabonsam"
 display_name = "Sasabonsam"
+surface = 1
 page_as_found = "Strikes from above."
 page_lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4")])
 max_resolve = 420.0

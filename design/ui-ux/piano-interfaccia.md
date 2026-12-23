@@ -111,7 +111,7 @@ Stato: **C'è** (nel gioco, da vestire con lo stile), **Parziale**, **Da fare**.
 
 | ID | Elemento | Stato | Fase |
 | --- | --- | --- | --- |
-| C01 | Cornice del quaderno con schede laterali | Da fare | 3 |
+| C01 | Cornice del quaderno con schede laterali | Parziale (schede Pagine, Banco, Kit, Mappa in alto, anche con LB/RB) | 3 |
 | C02 | Indice delle creature per terra | Parziale | 3 |
 | C03 | Pagina della creatura (tre stati) | C'è | 3 |
 | C04 | Appunti e collegamento di una riga | Parziale | 3 |
@@ -119,11 +119,11 @@ Stato: **C'è** (nel gioco, da vestire con lo stile), **Parziale**, **Da fare**.
 | C06 | Racconti raccolti e fonti | Da fare | 3 |
 | C07 | Mappa | C'è | 3 |
 | C08 | Pagina di Wren: Passage e slot | Da fare | 3 |
-| C09 | Albero delle abilità (con inventario) | Da fare | 3 |
-| C10 | Kit da caccia (con inventario) | Da fare | 3 |
+| C09 | Albero delle abilità (con inventario) | C'è (si apre dalla scheda Kit) | 3 |
+| C10 | Kit da caccia (con inventario) | C'è (scheda Kit: cintura, scorte, rastrelliera) | 3 |
 | C11 | Banco delle armi (con inventario) | Parziale | 3 |
 | C12 | Aspetto e vestiti di Wren | C'è | 3 |
-| C13 | Collezionabili per terra (con inventario) | Da fare | 3 |
+| C13 | Collezionabili per terra (con inventario) | C'è a Stillmere (25 pezzi, pagina Raccolte); altre terre e interni da fare | 3 |
 | C14 | Pagine d'aiuto | Parziale | 3 |
 | C15 | Statistiche e tempo di gioco | Da fare | 4 |
 

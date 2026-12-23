@@ -228,8 +228,31 @@ func _dress() -> void:
 			mesh.visibility_range_end = ranges[level + 1]
 		else:
 			mesh.visibility_range_end = ranges[1]
+	levels.append(_shadow(levels, ranges[2]))
 	# Room for the arms and legs: the box of a skinned mesh is the one of its rest pose.
 	LodBounds.share(model, levels, 0.5)
+
+
+## The middle version, without outline, casts the shadow up to `end` metres in place of the two
+## nearer ones: in the shadow nobody sees the difference, and each cascade draws it again.
+func _shadow(levels: Array, end: float) -> MeshInstance3D:
+	var middle: MeshInstance3D
+	for mesh: MeshInstance3D in levels:
+		if mesh.name.ends_with("LOD2"):
+			continue
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if mesh.name.ends_with("LOD1"):
+			middle = mesh
+	var shadow := middle.duplicate() as MeshInstance3D
+	shadow.name = "Shadow"
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	shadow.visibility_range_begin = 0.0
+	shadow.visibility_range_end = end
+	for surface in shadow.mesh.get_surface_count():
+		var part := StringName(shadow.mesh.surface_get_material(surface).resource_name)
+		shadow.set_surface_override_material(surface, _material(part, false))
+	middle.get_parent().add_child(shadow)
+	return shadow
 
 
 ## The figure's own colours over the relief shared by the figures of its base.

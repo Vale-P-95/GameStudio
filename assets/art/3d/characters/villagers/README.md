@@ -43,6 +43,8 @@ Il banco da sega di Cedar Deep (`../../environments/cedar_deep/sawbuck/`) è fat
 
 Dieci figure dai concept 04 e 06 (giacche incrociate, fasce, paglia): `old_tam`, `old_edda`, `vales_elder`, `vales_baker`, `vat_brewer`, `goatherd`, `bridge_porter`, `rice_farmer`, `vales_child` e `rice_helper`, che riusa il modello di `rice_farmer` con altre tinte. Si fanno con `paesani3.py <figura>`, poi `esporta.py <figura>` e `esporta.py dati3`, che aggiunge le voci al JSON senza toccare le altre. Il corpo nascosto sotto la giacca viene tolto (`togli_coperte`), così nei gesti ampi non la buca. Maren manca: dalla base di Pim sembrava un bambino, le serve una base propria.
 
+I posti stanno in `src/levels/eight_vales/data/eight_vales_people.json`: cinque tra risaie e gola, cinque nel borgo. La fornaia e l'anziano della piazza hanno `"y": 76.06`, perché camminano sulle lastre, che non hanno collisione; se la piazza del forno cambia quota va cambiato anche quel numero. Il tino piccolo del mastro è un `props` con `"scale"`: lo stesso modello dei tini grandi, al 60%.
+
 ## Come si usano
 
 ```gdscript
