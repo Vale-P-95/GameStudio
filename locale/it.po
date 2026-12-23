@@ -1414,3 +1414,9 @@ msgstr "Ride senza suono, come vento in una siepe. Il sentiero torna. Lui non câ
 msgctxt "dialogue"
 msgid "He protects those who leave something. That was never written."
 msgstr "Protegge chi lascia qualcosa. Questo non lâ€™aveva mai scritto nessuno."
+
+msgid "UI.FOOTER.CHOOSE"
+msgstr "Scegli"
+
+msgid "UI.FOOTER.BACK"
+msgstr "Indietro"

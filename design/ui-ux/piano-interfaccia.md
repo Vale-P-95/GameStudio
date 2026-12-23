@@ -301,3 +301,13 @@ Barra di vita, suggerimenti, richieste di azione, note a margine, «Parla» e sc
 ![Stillmere](../../production/qa/evidence/menu/pergamena-stillmere.jpg)
 
 ![Pianure](../../production/qa/evidence/menu/pergamena-pianure.jpg)
+
+## 16. Menu, gamepad e transizioni a 1080p (23/12)
+
+- **Menu iniziale:** il dipinto di Stillmere (concept 03, `assets/ui/menu/backdrop.jpg`) si muove lentissimo dietro la pagina, che sta a sinistra. Voci a 34 px.
+- **Gamepad:** A sceglie e B torna indietro in ogni menu (`ui_accept` e `ui_cancel` in `project.godot`). Richieste a schermo, suggerimenti e piè di pagina dei menu nominano il tasto dell'ultimo dispositivo usato (`GameSession.glyphs`, `HintData.key_label`).
+- **Transizioni:** menu, pausa e riquadro di dialogo salgono in dissolvenza; tra menu e terre c'è il buio del libro chiuso (`ScreenFade`). Con «riduci movimento» restano solo le dissolvenze.
+- **Dialoghi:** mentre si parla la barra, la mappa e i suggerimenti si nascondono.
+- **Audio:** stessa pagina degli altri menu, con cursori a goccia d'inchiostro.
+
+![Schermate](../../production/qa/evidence/menu/tavola-schermate-1080p.jpg)

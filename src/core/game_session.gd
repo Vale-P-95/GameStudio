@@ -45,10 +45,16 @@ var story := StoryState.new()
 ## Where Wren was at the last save. Saved under "journey".
 var journey := Journey.new()
 
+## Which device the player last used, for prompts and menu footers.
+var glyphs := InputGlyphs.new()
+
 var _saveables: Dictionary[String, Object] = {}
 
 
 func _ready() -> void:
+	# Prompts follow the device even while a menu holds the game.
+	glyphs.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(glyphs)
 	register_saveable("bestiary", bestiary)
 	register_saveable("stores", stores)
 	register_saveable("props", props)

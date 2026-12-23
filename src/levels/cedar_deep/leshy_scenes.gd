@@ -305,8 +305,7 @@ func _build(arena: Dictionary) -> void:
 
 
 func _add_station(text: String, reach: float, at: Vector3, action: Callable) -> Station:
-	var key := HintData.key_label(&"interact")
-	var made := Station.create(tr(text).format({"key": key}), reach)
+	var made := Station.create(tr(text), reach)
 	made.position = at
 	made.used.connect(func(_player: Node3D) -> void: action.call())
 	add_child(made)

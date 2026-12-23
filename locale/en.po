@@ -1186,3 +1186,9 @@ msgstr "High"
 
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
+
+msgid "UI.FOOTER.CHOOSE"
+msgstr "Choose"
+
+msgid "UI.FOOTER.BACK"
+msgstr "Back"
