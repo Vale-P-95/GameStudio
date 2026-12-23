@@ -38,8 +38,9 @@ func test_every_figure_has_skeleton_clips_and_materials() -> void:
 			for surface in mesh.mesh.get_surface_count():
 				var material := mesh.get_active_material(surface) as StandardMaterial3D
 				assert_object(material.albedo_texture).is_not_null()
-				# The farthest version has no line: it would be thinner than a pixel.
-				var lined := not mesh.name.ends_with("LOD2")
+				# The farthest version has no line: it would be thinner than a pixel. Nor has the
+				# one that only casts the shadow.
+				var lined := not mesh.name.ends_with("LOD2") and mesh.name != &"Shadow"
 				assert_bool(material.next_pass != null).is_equal(lined)
 
 
@@ -60,6 +61,21 @@ func test_distance_versions_follow_each_other() -> void:
 			assert_float(mesh.visibility_range_begin).is_equal(ends[level - 1])
 		ends.append(mesh.visibility_range_end)
 	assert_float(ends[2]).is_equal(0.0)
+
+
+func test_the_shadow_is_cast_by_one_light_version_at_every_distance() -> void:
+	var villager := _placed(&"herder")
+	var casters: Array[MeshInstance3D] = []
+	for mesh: MeshInstance3D in villager.model.find_children("*", "MeshInstance3D", true, false):
+		if mesh.name != &"Tool" and mesh.cast_shadow != mesh.SHADOW_CASTING_SETTING_OFF:
+			casters.append(mesh)
+	(
+		assert_array(casters.map(func(mesh: Node) -> String: return mesh.name))
+		. contains_exactly_in_any_order(["Shadow", "Body_LOD2"])
+	)
+	var far := villager.model.find_child("Body_LOD2", true, false) as MeshInstance3D
+	var near := villager.model.find_child("Shadow", true, false) as MeshInstance3D
+	assert_float(near.visibility_range_end).is_equal(far.visibility_range_begin)
 
 
 func test_the_tool_shows_only_when_a_clip_holds_it() -> void:
