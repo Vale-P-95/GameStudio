@@ -93,6 +93,8 @@ func _ready() -> void:
 		player.stone_thrown.connect(_on_stone_thrown)
 	if outfit != null or wear != null:
 		apply_outfit(outfit)
+	else:
+		_refresh_body_material()
 
 
 ## Turns a stowed hero model about its haft from the hand's roll to the back's.
@@ -339,33 +341,22 @@ func apply_wear(look: CoatWear) -> void:
 	_refresh_body_material()
 
 
-## Rebuilds the visible body's override material (the outfit's dressed body
-## when there is one) from the outfit's colours and the wear's detail layer;
-## no override when both are default.
+## Repaints the visible body (the outfit's dressed body when there is one): the outfit's colours,
+## the wear of the land on the clothes, and Wren's own light on every surface (WrenLook).
 func _refresh_body_material() -> void:
 	var mesh := outfit_body()
 	if mesh == null:
 		mesh = body_mesh()
 	if mesh == null:
 		return
-	var texture: Texture2D = outfit.body_texture if outfit != null else null
-	var has_wear := wear != null and wear.albedo != null and wear.mask != null
 	mesh.set_surface_override_material(0, null)
-	if texture == null and not has_wear:
-		return
+	var texture: Texture2D = outfit.body_texture if outfit != null else null
 	var base := mesh.get_active_material(0)
-	if not base is BaseMaterial3D:
-		return
-	var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
-	if texture != null:
+	if texture != null and base is BaseMaterial3D:
+		var material := (base as BaseMaterial3D).duplicate() as BaseMaterial3D
 		material.albedo_texture = texture
-	if has_wear:
-		material.detail_enabled = true
-		material.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MIX
-		material.detail_uv_layer = BaseMaterial3D.DETAIL_UV_1
-		material.detail_albedo = wear.albedo
-		material.detail_mask = wear.mask
-	mesh.set_surface_override_material(0, material)
+		mesh.set_surface_override_material(0, material)
+	WrenLook.dress_mesh(mesh, wear)
 
 
 func _clear_weapons(parent: Node) -> void:
