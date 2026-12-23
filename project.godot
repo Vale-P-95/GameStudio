@@ -248,6 +248,7 @@ water_time={
 3d_physics/layer_4="player_hurtbox"
 3d_physics/layer_5="creature_hurtbox"
 3d_physics/layer_6="interactable"
+3d_physics/layer_7="swim_depth"
 
 [physics]
 

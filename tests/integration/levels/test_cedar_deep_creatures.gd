@@ -26,3 +26,5 @@ func test_the_two_adversaries_stand_where_the_layout_puts_them() -> void:
 		- float(cedar["trunk_r"])
 	)
 	assert_float(from_bark).is_equal_approx(CedarDeepWorld.SASABONSAM_PERCH, 0.05)
+	# His hooks close on a bough, not on the air.
+	assert_object(world.get_node_or_null("Creatures/SasabonsamBough")).is_not_null()
