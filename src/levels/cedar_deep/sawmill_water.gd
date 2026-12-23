@@ -3,7 +3,8 @@
 class_name SawmillWater
 extends Node3D
 
-## Half the width of the water in the flume (m), its length, and its height at the mouth and the top.
+## Half the width of the water in the flume (m), its length, and its height at the mouth and the
+## top.
 const HALF := 0.43
 const LENGTH := 8.0
 const MOUTH := 3.26
@@ -60,7 +61,9 @@ func _flume() -> ArrayMesh:
 	for row in spine.size():
 		var spot := spine[row]
 		if row > 0:
-			along += Vector2(spot.x, spot.y).distance_to(Vector2(spine[row - 1].x, spine[row - 1].y))
+			along += Vector2(spot.x, spot.y).distance_to(
+				Vector2(spine[row - 1].x, spine[row - 1].y)
+			)
 		for column in COLUMNS + 1:
 			var across := float(column) / COLUMNS
 			tool.set_color(Color(spot.z, 0.0, 0.0))
