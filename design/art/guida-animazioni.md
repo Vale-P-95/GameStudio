@@ -17,7 +17,7 @@ Una mossa è finita quando passa tutti i controlli qui sotto. La colonna "Come s
 | 7 | **Scia** dell'arma a pennellata di luce | mezzaluna sottile, attaccata alla lama, piena al filo, sfumata verso la coda, bordo d'inchiostro | `tests/unit/feedback/test_weapon_trail.gd`; filmato |
 | 8 | **Impatto** dosato | fermo d'impatto, scossa e particelle secondo il livello del colpo (`combat_feedback.gd`), disattivabili dall'accessibilità | filmato con colpo a segno |
 
-Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anche rallentato: `tools/godot/capture_closeup.gd`.
+Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anche rallentato: `tools/godot/capture_closeup.gd` per Wren, `tools/godot/capture_spot.gd` per un personaggio fermo nel livello.
 
 ## Prima di consegnare
 
@@ -33,9 +33,16 @@ Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anc
 | Parata | passa 1 e 4 (posa di guardia da `Punch_Enter`) |
 | Schivata e rotolata | passa 1; l'avambraccio gira fino a circa 90° nel primo istante, vicino al limite |
 | Corsa, scatto e arresto | passa 1 e 5 |
-| Asta e fionda | guardate da vicino, nessuno scatto visibile; la scia dell'asta è molto ampia |
+| Asta e fionda | guardate da vicino, nessuno scatto visibile; la scia dell'asta è accorciata e segue l'arco (controllata con i test, da rivedere in filmato) |
 
 Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e capelli; le aggiunge il thread del modello, poi vanno collegate alle molle (`cloth_rig.gd`). Creature: con le sessioni che le animano.
+
+## Lame di Wren: clip di combattimento (22/12/2026)
+
+- Guardia, tre colpi e passo indietro stanno in `char_wren_blade_combat.glb` (solo scheletro e clip), scritti da `scripts/wren_blade_combat.py`: pose chiave unite da una curva continua, mani guidate dal petto, piedi da terra.
+- Presa: il manico sta nel palmo (`PoleSocket` -0,028; 0,042; 0), pugno chiuso a 70/80/55 gradi, pollice sopra le prime due dita. Si controlla in primo piano, posa per posa.
+- Pose basse e larghe in guardia, affondi lunghi, braccio libero che bilancia. Il video di riferimento generato serve a scegliere le pose; non diventa animazione da solo.
+- Da fare: camminata e corsa con la lama, le altre armi, corda al fianco ancora rigida.
 
 ## Stato di leprecauni e fate al 22/12/2026
 
@@ -46,4 +53,7 @@ Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e 
 | Attack | passa 3: carica fino a 0,46 s, colpo a 0,60 s, recupero fino a 1,3 s |
 | Barbe, gonne, tenda, monete, sacco, boccioli | passa 6 nel filmato in Godot (`production/qa/evidence/creature-pipeline/leprecauno-fate/*_clip_godot.jpg`, video in `creature-test/animazioni/` nella cartella condivisa) |
 
-Da fare: ripresa da vicino in un ambiente del gioco (il filmato attuale è su un terreno di prova); criterio 8, quando avranno un attacco vero nel gioco.
+Nel gioco: `leprecauno` lavora al suo banco di Stillmere (`src/levels/stillmere/cobbler_at_work.gd`) con le clip `Hammer`, `HammerDown`, `HammerUp` e `HammerBow`;
+il suono parte sul quadro in cui il martello tocca la suola. Fotogrammi: `production/qa/evidence/creature-pipeline/leprecauno-fate/leprecauno_al_banco.jpg`.
+
+Da fare: ripresa in un ambiente del gioco per le altre nove versioni, quando avranno un posto; criterio 8, quando avranno un attacco vero nel gioco.

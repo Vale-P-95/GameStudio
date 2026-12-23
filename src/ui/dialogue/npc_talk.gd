@@ -29,6 +29,7 @@ var people: Dictionary[String, Villager] = {}
 var balloon: DialogueBalloon
 var _rest: Dictionary[String, StringName] = {}
 var _was_paused := false
+var _playing := ""
 
 
 func _ready() -> void:
@@ -44,7 +45,6 @@ func _ready() -> void:
 	station.position = world.layout.poi_position(poi)
 	station.used.connect(func(_player: Node3D) -> void: talk())
 	add_child(station)
-	_dress_prompt()
 	_stand_people(world)
 
 
@@ -86,19 +86,8 @@ func _on_line(character: String) -> void:
 			people[who].play(clip)
 
 
-## The prompt stays readable over Wren and the scenery, in the game's lettering.
-func _dress_prompt() -> void:
-	for label: Label3D in station.find_children("*", "Label3D", false, false):
-		label.position.y = 2.6
-		label.no_depth_test = true
-		label.font = UiKit.body_font()
-		label.font_size = 56
-		label.outline_size = 16
-		label.outline_modulate = UiKit.INK
-
-
 ## Opens the conversation. Does nothing while one is running.
-func talk(resource: DialogueResource = null) -> void:
+func talk(resource: DialogueResource = null, start := "") -> void:
 	if is_instance_valid(balloon):
 		return
 	if resource == null:
@@ -110,7 +99,8 @@ func talk(resource: DialogueResource = null) -> void:
 	get_tree().paused = true
 	if station != null:
 		station.hide()
-	balloon = DialogueBalloon.open(self, resource, cue, [{"Slice": GameSession.story}])
+	_playing = start if start != "" else cue
+	balloon = DialogueBalloon.open(self, resource, _playing, [{"Slice": GameSession.story}])
 	balloon.line_shown.connect(_on_line)
 	balloon.process_mode = Node.PROCESS_MODE_ALWAYS
 	balloon.finished.connect(_on_finished)
@@ -121,4 +111,4 @@ func _on_finished() -> void:
 	_on_line("")
 	if station != null:
 		station.show()
-	talk_finished.emit(cue)
+	talk_finished.emit(_playing)

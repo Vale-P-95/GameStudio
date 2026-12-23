@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponPart" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"head_blunt_arrow"
+display_name = "Blunt arrows"
+description = "A leather knob instead of a point: it stuns, it does not wound."
+slot = 0
+families = Array[StringName]([&"shortbow"])
+damage = 5.0
+hit_type = 2

@@ -22,6 +22,9 @@ var _rig: EquipmentRig
 var _hands_free := false
 var _prompt: String = ""
 var _busy := false
+## Wren's numbers before the passive skills.
+var _base_stats: PlayerStats
+var _rng := RandomNumberGenerator.new()
 
 
 func setup(world: StillmereWorld, player: Player, stores: Stores) -> void:
@@ -32,6 +35,7 @@ func setup(world: StillmereWorld, player: Player, stores: Stores) -> void:
 
 func _ready() -> void:
 	_bind_kit()
+	_bind_skills()
 	for node in _player.find_children("*", "PlayerAnimator", true, false):
 		_animator = node
 	for node in _player.find_children("*", "EquipmentRig", true, false):
@@ -138,10 +142,13 @@ func gather() -> bool:
 	var point := gathering.in_reach(_player) if gathering != null else null
 	if point == null:
 		return false
+	var times := 1
+	if _rng.randf() < SkillEffects.chance(GameSession.skills, &"gather_double"):
+		times = 2
 	var text := tr("UI.HUD.GATHERED").format(
-		{"count": point.count, "name": Gathering.item_name(point, catalog)}
+		{"count": point.count * times, "name": Gathering.item_name(point, catalog)}
 	)
-	gathering.collect(point, _stores, catalog)
+	gathering.collect(point, _stores, catalog, times)
 	Events.margin_note_requested.emit(text)
 	return true
 
@@ -167,6 +174,23 @@ func _rest_point_in_reach() -> String:
 		if area != null and area.overlaps_body(_player):
 			return String(area.get_meta("poi_id"))
 	return ""
+
+
+## The passive skills act on Wren's own copy of the numbers and on the tools.
+func _bind_skills() -> void:
+	_base_stats = _player.stats
+	_player.stats = _base_stats.duplicate() as PlayerStats
+	_player.tools.skills = GameSession.skills
+	_apply_skills()
+	GameSession.skills.changed.connect(_apply_skills)
+
+
+func _apply_skills() -> void:
+	SkillEffects.apply(_player.stats, _base_stats, GameSession.skills)
+	var stamina := _player.stamina
+	stamina.max_stamina = _player.stats.max_stamina
+	stamina.current = minf(stamina.current, stamina.max_stamina)
+	stamina.changed.emit(stamina.current, stamina.max_stamina)
 
 
 ## The belt draws on the Stores, with the slots chosen at the bench.

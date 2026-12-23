@@ -1,7 +1,7 @@
 ## The things in Stillmere that answer the player: the village (I-13), the
 ## ink thread on the deer trail (I-26), the silence and the birds before the
-## Warden (I-10, I-122), the common table (I-118) and the leprechaun's bench
-## (I-114). Kept apart from StillmereWorld, which builds the land itself.
+## Warden (I-10, I-122), the common table (I-118), the leprechaun's bench (I-114)
+## and the bell on the road (I-156). Kept apart from StillmereWorld, which builds the land itself.
 class_name StillmereDetails
 extends Node3D
 
@@ -10,6 +10,8 @@ const WARDEN_ARENA := "tarantasio"
 ## Spots by point of interest and offset from it, metres.
 ## The two widenings of the village pier, on the planks.
 const TABLE_SPOT := Vector3(-150.0, 1.07, 69.4)
+## Beside the Archive road, in sight of the start (I-156).
+const BELL_SPOT := Vector3(-145.5, 0.0, 556.0)
 const COBBLER_SPOT := Vector3(-140.0, 1.07, 69.4)
 ## How far ahead of Wren the birds get up.
 const BIRDS_AHEAD := 22.0
@@ -21,6 +23,7 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 	node.name = "Details"
 	var village := VillageChanges.new()
 	node.add_child(village)
+	node.add_child(HodagTraces.create(ground))
 	var route := PackedVector3Array()
 	for at: Array in layout.paths().get(TRACKING_PATH, {}).get("pts", []):
 		route.append(Vector3(float(at[0]), 0.0, float(at[1])))
@@ -50,6 +53,9 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 		)
 	node._place(CommonTable.new(), TABLE_SPOT)
 	node._place(CobblerBench.new(), COBBLER_SPOT)
+	var bell := RoadBell.new()
+	bell.name = "RoadBell"
+	node._place(bell, Vector3(BELL_SPOT.x, ground.call(BELL_SPOT.x, BELL_SPOT.z), BELL_SPOT.z))
 	return node
 
 

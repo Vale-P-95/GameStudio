@@ -18,4 +18,4 @@ hero_scene = ExtResource("6_hero")
 hero_head = ExtResource("3_head")
 hero_haft = ExtResource("4_haft")
 hero_binding = ExtResource("5_binding")
-hero_roll_degrees = 180.0
+hero_roll_degrees = 90.0

@@ -20,8 +20,14 @@ var attack_light_pressed := false
 var attack_heavy_pressed := false
 var attack_heavy_held := false
 var block_held := false
+var block_pressed := false
 var interact_held := false
 var passage_pressed := false
+## Active skill slot used this frame (0 or 1), or -1.
+var skill_slot := -1
+## Set by Player while a skill is equipped: the Passage button then casts on
+## release, and held with an attack it uses a skill instead.
+var skills_armed := false
 var sling_pressed := false
 var sling_held := false
 ## Loads the next kind of sling ammunition.
@@ -34,6 +40,7 @@ var switch_weapon_pressed := false
 var lock_on_pressed := false
 var lock_cycle := 0
 var _dodge_held_time := -1.0
+var _chorded := false
 
 
 ## Reads the InputMap actions defined in project.godot.
@@ -50,8 +57,9 @@ func read_device(delta: float) -> void:
 	attack_heavy_pressed = Input.is_action_just_pressed("attack_heavy")
 	attack_heavy_held = Input.is_action_pressed("attack_heavy")
 	block_held = Input.is_action_pressed("block")
+	block_pressed = Input.is_action_just_pressed("block")
 	interact_held = Input.is_action_pressed("interact")
-	passage_pressed = Input.is_action_just_pressed("passage")
+	_read_passage()
 	sling_pressed = Input.is_action_just_pressed("sling")
 	sling_held = Input.is_action_pressed("sling")
 	sling_ammo_pressed = Input.is_action_just_pressed("sling_ammo")
@@ -69,6 +77,27 @@ func read_device(delta: float) -> void:
 		lock_cycle = -1
 
 
+## Tap: the Passage. Held with light or heavy: the skill in slot 0 or 1.
+func _read_passage() -> void:
+	skill_slot = -1
+	if not skills_armed:
+		passage_pressed = Input.is_action_just_pressed("passage")
+		return
+	if Input.is_action_just_pressed("passage"):
+		_chorded = false
+	if Input.is_action_pressed("passage"):
+		if attack_light_pressed:
+			skill_slot = 0
+		elif attack_heavy_pressed:
+			skill_slot = 1
+		if skill_slot >= 0:
+			_chorded = true
+			attack_light_pressed = false
+			attack_heavy_pressed = false
+			attack_heavy_held = false
+	passage_pressed = Input.is_action_just_released("passage") and not _chorded
+
+
 ## Splits the shared dodge/sprint button into a tap (dodge) or hold (sprint).
 func update_dodge_button(held: bool, delta: float) -> void:
 	sprint = false
@@ -84,9 +113,11 @@ func update_dodge_button(held: bool, delta: float) -> void:
 func clear_presses() -> void:
 	jump_pressed = false
 	dodge_pressed = false
+	block_pressed = false
 	attack_light_pressed = false
 	attack_heavy_pressed = false
 	passage_pressed = false
+	skill_slot = -1
 	sling_pressed = false
 	sling_ammo_pressed = false
 	switch_weapon_pressed = false

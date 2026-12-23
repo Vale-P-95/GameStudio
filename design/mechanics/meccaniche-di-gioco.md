@@ -120,12 +120,13 @@ Il combattimento è action in terza persona, deliberato e leggibile: ogni attacc
 | B / Alt sinistro | Schivata; sul gamepad B tenuto è anche lo sprint |
 | Shift (tenuto) | Sprint |
 | C | Camminata lenta (alterna); sul gamepad basta spingere poco lo stick |
-| L1 / Q | Guardia; premuta al momento giusto diventa parata |
-| L2 / X | Fionda: tenere premuto per mirare, clic sinistro per tirare, tocco per il tiro rapido |
+| L1 / Q | Guardia; premuta al momento giusto diventa parata. Interrompe un colpo leggero dopo l'impatto (I-159) |
+| L2 / X | Fionda: tenere premuto per mirare, lasciare per tirare (più si tiene, più il tiro è forte); un tocco è il tiro rapido in avanti. Mentre si mira, clic sinistro / R1 tira senza smettere di mirare e la guardia (Q / L1) annulla. Un anello d'inchiostro segna dove cadrà il sasso; col gamepad il tiro tende leggermente al bersaglio vicino al mirino (I-156, "Aiuto di mira col controller", 0 = spento) |
+| L2 / X con l'arco in mano | Arco: stesso gesto della fionda, tenere per tendere e lasciare per tirare. Anche clic destro / R2 tende, clic sinistro / R1 è il tiro rapido; V passa dalle frecce da caccia a quelle smussate. Con l'altra arma in mano X torna alla fionda |
 | L3 / V | Munizione della fionda: ogni tocco passa alla successiva che ha ancora colpi, anche mentre si mira (D-060) |
 | R3 / clic centrale | Lock-on e cambio bersaglio (parti del corpo comprese) |
 | Y / E | Interagire, esaminare, pronunciare la formula |
-| X / F | Passage tecnico attivo |
+| X / F | Passage tecnico attivo; con un'abilità attiva equipaggiata si attiva al rilascio, e tenuto più R1 o R2 usa l'attiva 1 o 2 (costa Flusso) |
 | Croce direzionale / 1-4 | Strumenti rapidi: esche, fumo, cetrioli, bende |
 | Touchpad o Select / Tab (anche M) | Taccuino e Bestiario |
 
@@ -137,7 +138,7 @@ Valerio ha deciso il 20 dicembre 2026 che le armi devono essere tante, scoperte 
 
 #### Famiglie
 
-Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie vengono dagli attrezzi del mondo. Sei famiglie da mischia e due a distanza coprono tutto il gioco.
+Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie vengono dagli attrezzi del mondo. Sei famiglie da mischia e tre a distanza coprono tutto il gioco.
 
 | Famiglia | Esempi di armi | Ruolo | Punto forte | Punto debole | Da quando |
 | --- | --- | --- | --- | --- | --- |
@@ -149,6 +150,7 @@ Il protagonista è un apprendista rilegatore, non un guerriero: le famiglie veng
 | **Hook and line** (uncino e corda) | Arpione da pescatore, rampino | Mischia corta più aggancio a distanza | Aggancia una parte e la tira, apre le creature che fuggono | Danno basso | Atto III |
 | **Sling** (fionda) | Fionda di cuoio, fionda a bastone | Distanza, sempre con sé | Colpisce parti lontane, interrompe attacchi caricati, marca le creature | Danno basso | Vertical slice |
 | **Crossbow** (balestra) | Balestra da caccia, balestra della Cancelleria | Distanza, colpo pesante | Rompe le parti lontane | Ricarica lenta | Atto II |
+| **Shortbow** (arco, 22/12/2026) | Arco dei boscaioli | Distanza, ferisce da lontano | Il tiro più forte dopo la balestra, frecce che si riprendono da terra | Frecce contate, in mano toglie la mischia | Atto II (Cedar Deep) |
 
 **Specifica implementabile.** Nessun pezzo arriva da un lancio di dadi: ognuno ha una fonte fissa, un luogo o un'azione (I-73). Pezzi, statistiche, regole di tag, ricette, consumabili e valuta sono dettagliati come classi Godot e dati in [armi-oggetti-valuta.md](armi-oggetti-valuta.md), con il catalogo in `data/armi-oggetti.json` e lo script di verifica `tools/balance/check_weapons.py`.
 
@@ -564,6 +566,8 @@ La sosta è breve e sempre uguale: leggere, salvare e cambiare i Passage richied
 ### Salvataggio
 
 La lettura alla sosta è il salvataggio principale, come vuole la trama. Per non far perdere progressi, il gioco salva anche in automatico all'uscita e dopo ogni creatura riportata, in uno slot separato. Se il protagonista sbiadisce, torna all'ultimo rifugio letto senza perdere appunti né Passage. Perdere una caccia non ferma il gioco: la creatura fugge in un'altra parte del suo territorio, recupera metà della Resolve persa, e il taccuino registra una riga su come è andata (I-33).
+
+Se Wren cade in combattimento si rialza dove stava prima che la creatura se ne accorgesse, non all'ingresso della terra; dopo un attimo il salto accorcia l'attesa (I-158). Il controller vibra su colpi, parate e schivate perfette, con un cursore nelle "pagine a matita" (I-161).
 
 ### Accessibilità
 

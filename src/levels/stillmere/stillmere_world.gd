@@ -155,6 +155,7 @@ func _ready() -> void:
 		apply_preset(start_preset)
 	_build_atmosphere()
 	add_child(StillmereDetails.create(layout, height_at))
+	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
 
@@ -189,7 +190,7 @@ func _build_level_content() -> void:
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
 	# Before the dressing: no alder takes root in a stair or in a house.
-	layout.data["trodden"] = StillmereLevels.footprints(levels_path)
+	layout.data["trodden"] = (StillmereLevels.footprints(levels_path) + HodagTraces.footprints())
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -247,9 +248,9 @@ func rest(poi_id: String = "") -> String:
 func _physics_process(_delta: float) -> void:
 	if player == null or terrain == null:
 		return
-	var depth := (
-		layout.water_level() - height_at(player.global_position.x, player.global_position.z)
-	)
+	# Measured from Wren's feet: on a pier over the lake she is dry.
+	var at := player.global_position
+	var depth := layout.water_level() - maxf(at.y, height_at(at.x, at.z))
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 	player.set("water_surface_y", layout.water_level() if depth > 0.0 else NAN)
@@ -764,6 +765,10 @@ func _spawn_player() -> void:
 	field.name = "FieldInteraction"
 	field.setup(self, player, GameSession.stores)
 	add_child(field)
+	var hud := Hud.new()
+	hud.name = "Hud"
+	hud.player = player
+	add_child(hud)
 
 
 func _add_box_shape(body: Node3D, size: Vector3) -> void:

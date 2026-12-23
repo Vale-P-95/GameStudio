@@ -3,7 +3,8 @@
 ## the key that changes it. River stones never run out and have no tallies.
 ##
 ## Shown at the bottom right, beside the wheel, while Wren aims and for a
-## moment after the ammunition changes. It owns no game state.
+## moment after the ammunition changes. While Wren aims, a line above it says
+## how to throw and how to put the sling away. It owns no game state.
 class_name SlingAmmoBadge
 extends Control
 
@@ -28,20 +29,19 @@ var pouch: SlingPouch:
 var _player: Player
 var _hold_left := 0.0
 var _name: Label
+var _keys: Label
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modulate.a = 0.0
-	_name = Label.new()
-	_name.add_theme_color_override("font_color", UiPalette.SEPIA)
-	_name.add_theme_color_override("font_outline_color", UiPalette.PAPER)
-	_name.add_theme_constant_override("outline_size", 6)
-	_name.add_theme_font_size_override("font_size", 16)
-	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_name.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_name = _line(Control.PRESET_BOTTOM_WIDE, 16)
 	_name.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	add_child(_name)
+	_keys = _line(Control.PRESET_CENTER_TOP, 20)
+	_keys.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_keys.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_keys.offset_top = -14.0
+	_keys.offset_bottom = -14.0
 
 
 ## Starts following `player` and its pouch.
@@ -49,12 +49,18 @@ func bind(player: Player) -> void:
 	_player = player
 	if player.pouch == null and not player.is_node_ready():
 		await player.ready
-	pouch = player.pouch
+	pouch = player.shooter.pouch()
+	player.weapon_changed.connect(func(_w: Weapon) -> void: pouch = player.shooter.pouch())
 
 
 ## True while the badge is at least partly on screen. For tests.
 func is_shown() -> bool:
 	return modulate.a > 0.0
+
+
+## The line that says how to throw ("" while Wren is not aiming). For tests.
+func keys_text() -> String:
+	return _keys.text if _keys.visible else ""
 
 
 ## Tally marks to draw for `shots`: how many on each row. Pure, for tests.
@@ -69,6 +75,10 @@ static func tally_rows(shots: int, per_row: int) -> Array[int]:
 func _process(delta: float) -> void:
 	_hold_left = maxf(_hold_left - delta, 0.0)
 	var wanted := _hold_left > 0.0 or (_player != null and _player.is_aiming())
+	_keys.visible = _player != null and _player.is_aiming()
+	if _keys.visible:
+		var keys := [HintData.key_label(&"sling"), HintData.key_label(&"block")]
+		_keys.text = tr("HUD.SLING.AIM_KEYS").format(keys)
 	var speed := delta / maxf(fade_time, 0.01)
 	if GameSession.accessibility.reduce_camera_motion:
 		speed = 1.0
@@ -76,6 +86,18 @@ func _process(delta: float) -> void:
 	if wanted and pouch != null and pouch.current() != null:
 		var key := HintData.key_label(&"sling_ammo")
 		_name.text = "[%s] %s" % [key, tr(pouch.current().name_key)]
+
+
+func _line(preset: Control.LayoutPreset, font_size: int) -> Label:
+	var label := Label.new()
+	label.add_theme_color_override("font_color", UiPalette.SEPIA)
+	label.add_theme_color_override("font_outline_color", UiPalette.PAPER)
+	label.add_theme_constant_override("outline_size", 6)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.set_anchors_and_offsets_preset(preset)
+	add_child(label)
+	return label
 
 
 func _on_selected(_ammo: SlingAmmoData) -> void:
