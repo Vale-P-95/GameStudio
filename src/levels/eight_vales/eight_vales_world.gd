@@ -81,6 +81,9 @@ var objects: ObjectPlacer
 
 
 func _init() -> void:
+	# As in Cedar Deep: the walls of the gorge close the view, and a shorter reach is lighter.
+	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	shadow_distance = 140.0
 	layout_path = DATA_DIR + "eight_vales_layout.json"
 	heightmap_path = DATA_DIR + "eight_vales_height.r16"
 	lighting_path = DATA_DIR + "eight_vales_light_presets.json"
@@ -148,6 +151,8 @@ func _build_level_content() -> void:
 	walls.use(ASSET_DIR + "vale_rock_walls/", ROCK_TILES, DATA_DIR + "eight_vales_boulders.json")
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), ROCK_LOOK)
+	# Steep ground hides behind the sculpted walls, which cast its shadow already.
+	terrain.cast_shadows = RenderingServer.SHADOW_CASTING_SETTING_OFF
 	var horizon := HighHorizon.new()
 	horizon.name = "HighHorizon"
 	horizon.setup(ASSET_DIR + "vale_mountains/", CLOUD_LEVEL)

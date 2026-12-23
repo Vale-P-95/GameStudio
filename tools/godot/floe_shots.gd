@@ -50,8 +50,11 @@ func _ready() -> void:
 		var view: Array = VIEWS[view_name]
 		camera.fov = view[2]
 		await _set_light(world, view[3])
-		# The Compatibility renderer of these shots turns the glow into a dark frame.
-		world.environment.glow_enabled = false
+		# As in the game, but the Compatibility renderer turns the glow into a dark frame.
+		world.environment.glow_enabled = (
+			RenderingServer.get_current_rendering_method() == "forward_plus"
+			and OS.get_environment("SHOTS_LOW") != "1"
+		)
 		# The game spreads the reflected sky over many frames: here it must be ready at once, or
 		# the sea of the night mirrors the sky of the day.
 		world.environment.sky.process_mode = Sky.PROCESS_MODE_QUALITY

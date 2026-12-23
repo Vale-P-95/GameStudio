@@ -8,6 +8,8 @@ const MOUNTAINS := preload("res://assets/art/shaders/vale_mountains.gdshader")
 const CLOUDS := preload("res://assets/art/shaders/cloud_sea.gdshader")
 const NOISE := ChimneySmoke.FLOW_NOISE
 const SECTORS := 8
+## The mountains are kilometres away: their relief is in the picture more than in the mesh.
+const MOUNTAIN_DETAIL := 0.4
 ## Rings and spokes of the cloud sheet, and where it ends (m).
 const CLOUD_RINGS := 90
 const CLOUD_SPOKES := 160
@@ -34,6 +36,7 @@ func setup(folder: String, cloud_level: float) -> void:
 		part.mesh = LandDressing.mesh_from_scene("%smountains_%d.glb" % [folder, sector])
 		part.material_override = _stone
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		part.lod_bias = MOUNTAIN_DETAIL
 		add_child(part)
 	_clouds.shader = CLOUDS
 	_clouds.set_shader_parameter("flow_noise", NOISE)
