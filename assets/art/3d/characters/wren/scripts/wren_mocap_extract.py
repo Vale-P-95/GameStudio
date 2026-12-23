@@ -19,13 +19,17 @@ FRAMES = 40
 # One-off moves: trial, first and last frame. Wren's controller moves the body, so these stay on
 # the spot; "lift" also takes out the rise of the jump.
 SHOTS = {
-    "stop": ("127_05", 55, 135, False),
-    "roll": ("127_23", 55, 205, False),
+    "stop": ("127_20", 92, 140, False),
+    "roll": ("127_23", 75, 190, False),
     # One standing forward jump: load and push with the arms swinging up, the flight,
     # and the absorbed landing.
     "jump_start": ("13_11", 212, 262, True),
     "jump_air": ("13_11", 258, 286, True),
     "jump_land": ("13_11", 282, 356, True),
+    # A jump taken at a run, one take: push off one leg, split flight, landing that runs on.
+    "run_jump_start": ("49_05", 42, 80, True),
+    "run_jump": ("49_05", 80, 108, True),
+    "run_land": ("49_05", 108, 160, True),
     # Standing at ease, the hands low.
     "stand": ("137_28", 1450, 1930, False),
 }

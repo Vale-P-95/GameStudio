@@ -836,6 +836,9 @@ SHOTS = {
     "Move_Jump_Start": "jump_start",
     "Move_Jump": "jump_air",
     "Move_Land": "jump_land",
+    "Move_Jump_Run_Start": "run_jump_start",
+    "Move_Jump_Run": "run_jump",
+    "Move_Land_Run": "run_land",
 }
 ANKLE = 0.09
 # How far the right (weapon) and left hands close; None is an empty hand at ease.
@@ -855,7 +858,8 @@ TUCK_FEET = {"Left": (0.42, 0.18), "Right": (0.24, -0.14)}
 # The actor's arm swing is shy for a game: degrees added upwards at the top of the jump,
 # and weight at the first and last frame of the clip.
 ARM_RAISE = 55.0
-ARM_SWING = {"jump_start": (0.0, 1.0), "jump_air": (1.0, 0.1)}
+ARM_SWING = {"jump_start": (0.0, 1.0), "jump_air": (1.0, 0.1),
+             "run_jump_start": (0.0, 0.7), "run_jump": (0.7, 0.2)}
 # How much further than the actor the hips sink to load the jump and absorb the landing.
 DEEPEN = {"jump_start": 1.5, "jump_land": 1.8}
 STANDING_HIP = 0.975  # hip height of the standing actor over the ankles, in leg lengths
