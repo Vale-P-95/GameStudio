@@ -130,6 +130,9 @@ var ground := LandGround.new()
 var stone_tint := Vector3.ONE
 ## Atlas that dresses all the kit pieces here (see KitSurface.set_place_atlas).
 var kit_atlas := ""
+## Weather painted on the kit pieces here (see KitSurface.set_weather): masonry grime, frost.
+var kit_grime := 0.0
+var kit_frost := 0.0
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -154,6 +157,7 @@ func _ready() -> void:
 	add_child(arena_state)
 	KitSurface.set_stone_tint(stone_tint)
 	KitSurface.set_place_atlas(kit_atlas)
+	KitSurface.set_weather(kit_grime, kit_frost)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
@@ -177,6 +181,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	KitSurface.set_place_atlas("")
+	KitSurface.set_weather(0.0, 0.0)
 
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.
