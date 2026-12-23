@@ -11,14 +11,19 @@ metres, origin on the ground under the hips. Hands are placed from the chest,
 feet from the ground, so the weight can move over planted feet. Keys are joined
 with a spline: the motion keeps its speed through a key instead of stopping on
 every pose. Timings follow the attack data (windup, active, recovery).
-Poses were matched by eye to a Higgsfield reference video (AI_ASSET_LOG.md)."""
+The guard and the first cut are traced on a Higgsfield reference video
+(AI_ASSET_LOG.md): wren_blade_cut1.json holds their poses, with the arms from a
+3D pose of the video frames and the legs and head set per frame. The other clips
+are keys written here, still to be traced."""
 
+import json
 import math
+import os
 import sys
 
 import bpy
 from bpy_extras import anim_utils
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 SRC, OUT = sys.argv[-2], sys.argv[-1]
 FPS = 60
@@ -33,6 +38,10 @@ THUMB_TIP = Vector((-0.056, 0.078, 0.018))
 TILT = math.radians(28.0)
 # Blade to forearm, degrees. Inside this range the wrist bends 30 degrees at most.
 BLADE_OPEN = (30.0, 92.0)
+# The traced poses were measured with a slightly wider wrist.
+BLADE_OPEN_TRACED = (22.0, 94.0)
+# Largest turn of an arm bone between two frames of a traced cut, degrees.
+MAX_ARM_STEP = 52.0
 # The smallest finger closes tightest, following the slant of the handle.
 FINGER_CLOSE = {"index": 0.86, "middle": 0.95, "ring": 1.04, "pinky": 1.12}
 # The free hand: loose curl per finger and where its thumb rests.
@@ -42,6 +51,7 @@ RELAXED_THUMB_TIP = Vector((-0.050, 0.085, 0.048))
 # Blade tip speed (m/s) from which the edge starts to lead the swing, and fully does.
 SWING_SPEED = (2.0, 6.0)
 BLADE_LENGTH = 0.7
+TRACED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_blade_cut1.json")
 # Roll of the hand about the forearm, degrees: the guard's, how far either way a
 # wrist goes from it, and the most it turns in one frame.
 ROLL_CENTRE = 40.0
@@ -148,10 +158,14 @@ def across(v, axis):
     return v - axis * v.dot(axis)
 
 
-def hand_frame(tip, fingers):
-    """Hand basis holding a blade that points at `tip`, edge toward `fingers`."""
+def hand_frame(tip, fingers, flat=0.0):
+    """Hand basis holding a blade that points at `tip`, edge toward `fingers`.
+    `flat` turns the edge level, so a thrust shows a straight blade from the side."""
     tip = tip.normalized()
     edge = across(fingers, tip)
+    if flat > 0.0:
+        level = tip.cross(vec(0, 1, 0)).normalized()
+        edge = edge.normalized().lerp(level if level.x > 0 else -level, min(flat, 1.0))
     if edge.length < 1e-3:
         edge = across(vec(0, 0, 1), tip)
     edge.normalize()
@@ -223,88 +237,7 @@ def pose(base=GUARD, **changes):
     return out
 
 
-# Cut 1: from high on the right, down across to the left, stepping in.
-C1_WIND = pose(
-    hip=(-0.09, -0.19, -0.14), yaw=-34.0, twist=-42.0, lean=-6.0,
-    rh=(-0.40, 0.34, -0.14), blade=(-0.25, 0.60, -0.76), lh=(0.22, 0.10, 0.44),
-    rf=(-0.17, 0.09, 0.22), lf=(0.24, 0.09, -0.24),
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C1_TOP = pose(
-    C1_WIND, hip=(-0.04, -0.12, -0.02), yaw=-18.0, twist=-24.0, lean=4.0,
-    rh=(-0.30, 0.42, 0.14), blade=(-0.30, 0.90, 0.30), rf=(-0.17, 0.20, 0.40),
-    ext=0.35, aim=(-0.45, 0.45, 0.77),
-)
-C1_HIT = pose(
-    hip=(0.02, -0.32, 0.24), yaw=18.0, twist=30.0, lean=36.0,
-    rh=(0.00, 0.00, 0.52), blade=(0.05, -0.14, 0.99), lh=(0.46, 0.06, -0.22),
-    rf=(-0.18, 0.09, 0.64), lf=(0.24, 0.09, -0.24), lfy=40.0, rfy=-10.0,
-    ext=1.0, aim=(0.02, -0.08, 1.0),
-)
-C1_THROUGH = pose(
-    C1_HIT, hip=(0.06, -0.33, 0.27), yaw=42.0, twist=40.0, lean=38.0,
-    rh=(0.30, -0.26, 0.28), blade=(0.88, -0.46, 0.10), lh=(0.30, 0.02, -0.40),
-    ext=0.85, aim=(0.42, -0.45, 0.78),
-)
-C1_REST = pose(
-    C1_THROUGH, hip=(0.04, -0.25, 0.22), yaw=36.0, twist=24.0, lean=20.0,
-    rh=(0.24, -0.20, 0.28), blade=(0.80, -0.35, 0.25),
-    ext=0.4, aim=(0.4, -0.45, 0.8),
-)
 
-# Cut 2: the backhand returns from low left to high right, left foot stepping through.
-C2_COIL = pose(
-    C1_THROUGH, hip=(0.07, -0.29, 0.14), yaw=50.0, twist=36.0, lean=26.0,
-    rh=(0.32, -0.18, 0.14), blade=(0.70, -0.15, -0.68), lh=(0.34, -0.14, -0.12),
-    lf=(0.22, 0.18, 0.04), rf=(-0.17, 0.09, 0.40), lfy=20.0,
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C2_SWING = pose(
-    C2_COIL, hip=(0.02, -0.24, 0.20), yaw=22.0, twist=14.0, lean=18.0,
-    rh=(0.24, -0.02, 0.44), blade=(0.92, 0.00, 0.40), lh=(0.40, -0.08, -0.14),
-    lf=(0.22, 0.14, 0.22), rf=(-0.18, 0.09, 0.36),
-    ext=0.5, aim=(0.45, -0.2, 0.87),
-)
-C2_HIT = pose(
-    hip=(-0.03, -0.30, 0.22), yaw=-12.0, twist=-20.0, lean=27.0,
-    rh=(-0.10, 0.08, 0.54), blade=(-0.1, 0.02, 0.99), lh=(0.46, -0.02, -0.26),
-    rf=(-0.20, 0.09, 0.12), lf=(0.18, 0.09, 0.52), rfy=-30.0, lfy=10.0,
-    ext=1.0, aim=(-0.12, -0.02, 0.99),
-)
-C2_THROUGH = pose(
-    C2_HIT, hip=(-0.07, -0.28, 0.20), yaw=-44.0, twist=-36.0, lean=18.0,
-    rh=(-0.52, 0.20, 0.12), blade=(-0.94, 0.30, -0.18), lh=(0.34, 0.06, 0.34),
-    ext=0.85, aim=(-0.75, 0.15, 0.64),
-)
-C2_REST = pose(
-    C2_THROUGH, hip=(-0.05, -0.19, 0.12), yaw=-36.0, twist=-28.0, lean=6.0,
-    rh=(-0.46, 0.20, 0.06), blade=(-0.80, 0.45, -0.40),
-    ext=0.35, aim=(-0.75, 0.15, 0.64),
-)
-
-# Cut 3: a rising coil on the toes, then everything drops into a long lunge.
-C3_LIFT = pose(
-    hip=(-0.02, -0.07, -0.06), yaw=-16.0, twist=-18.0, lean=-18.0,
-    rh=(-0.16, 0.54, -0.12), blade=(0.00, 0.40, -0.92), lh=(0.26, 0.24, 0.40),
-    rf=(-0.16, 0.24, 0.24), lf=(0.22, 0.09, -0.18), rfy=-6.0, lfy=40.0,
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C3_TOP = pose(
-    C3_LIFT, hip=(-0.01, -0.05, 0.12), lean=-4.0,
-    rh=(-0.12, 0.55, 0.14), blade=(0.02, 0.98, 0.18), rf=(-0.17, 0.30, 0.54),
-    ext=0.0, aim=(0.0, 0.0, 1.0),
-)
-C3_HIT = pose(
-    hip=(0.00, -0.38, 0.33), yaw=14.0, twist=14.0, lean=42.0,
-    rh=(-0.08, -0.02, 0.55), blade=(0.0, -0.16, 0.99), lh=(0.46, 0.16, -0.34),
-    rf=(-0.19, 0.09, 0.78), lf=(0.26, 0.09, -0.24), rfy=-4.0, lfy=60.0,
-    ext=1.0, aim=(-0.02, -0.1, 0.99),
-)
-C3_DEEP = pose(
-    C3_HIT, hip=(0.00, -0.40, 0.35), lean=48.0,
-    rh=(-0.08, -0.20, 0.50), blade=(0.04, -0.62, 0.78),
-    ext=0.95, aim=(-0.02, -0.42, 0.91),
-)
 
 # Back step: a real evasion. Crouch, throw the body back off both feet, land
 # low and skid, the blade always between Wren and the enemy.
@@ -335,17 +268,19 @@ def breathe(a):
     )
 
 
+def as_pose(raw):
+    return {c: tuple(v) if isinstance(v, list) else v for c, v in raw.items()}
+
+
+with open(TRACED, encoding="utf-8") as file:
+    CUT = json.load(file)
+CUT_KEYS = [(k["t"], as_pose(k["pose"])) for k in CUT["keys"]]
+# The traced guard, in the channels of the keyed clips, so they start and end on it.
+READY = {c: CUT_KEYS[0][1].get(c, v) for c, v in GUARD.items()}
+
 # name: [(seconds, pose)], times matched to windup / active / recovery.
 CLIPS = {
-    "Blade_Guard_Loop": [(0.0, GUARD), (0.5, breathe(0.5)), (1.0, breathe(1.0)),
-                         (1.5, breathe(0.5)), (2.0, GUARD)],
-    "Blade_Cut1": [(0.0, GUARD), (0.085, C1_WIND), (0.13, C1_TOP), (0.18, C1_HIT),
-                   (0.245, C1_THROUGH), (0.32, C1_REST), (0.44, GUARD)],
-    "Blade_Cut2": [(0.0, C1_REST), (0.065, C2_COIL), (0.115, C2_SWING), (0.155, C2_HIT), (0.225, C2_THROUGH),
-                   (0.31, C2_REST), (0.44, GUARD)],
-    "Blade_Cut3": [(0.0, C2_REST), (0.08, C3_LIFT), (0.13, C3_TOP), (0.185, C3_HIT),
-                   (0.25, C3_DEEP), (0.33, C3_DEEP), (0.46, GUARD)],
-    "Dodge_Back": [(0.0, GUARD), (0.055, B_PUSH), (0.14, B_AIR), (0.23, B_LAND), (0.34, GUARD)],
+    "Dodge_Back": [(0.0, READY), (0.055, B_PUSH), (0.14, B_AIR), (0.23, B_LAND), (0.34, READY)],
 }
 
 
@@ -375,6 +310,17 @@ def spline(keys, name, t):
             + values[i + 1] * (-2 * s3 + 3 * s2) + m1 * (s3 - s2))
 
 
+def face(yaw, pitch, roll):
+    """Turn the head where it looks (body frame, degrees; positive yaw is toward
+    Wren's left, positive pitch is down). The neck goes half way from the chest."""
+    chest = (PB["DEF-spine.003"].matrix.to_3x3()
+             @ B["DEF-spine.003"].matrix_local.to_3x3().inverted()).to_quaternion()
+    head = (yaw_matrix(yaw) @ pitch_matrix(pitch)
+            @ Matrix.Rotation(math.radians(roll), 3, vec(0, 0, 1))).to_quaternion()
+    for name, turn in (("DEF-neck", chest.slerp(head, 0.45)), ("DEF-head", head)):
+        place(name, turn.to_matrix() @ B[name].matrix_local.to_3x3())
+
+
 def apply(p, plan=None):
     """Pose the rig. Without a `plan` the blade points as written in the pose and
     the result is (forearm, blade, tip position) for `plan_wrist`; with a plan
@@ -389,15 +335,20 @@ def apply(p, plan=None):
         bend = yaw_matrix(p["twist"] / 3.0) @ turn @ pitch_matrix(p["lean"] / 3.0) @ turn.inverted()
         place(name, bend @ PB[name].matrix.to_3x3())
     # The head stays on the enemy while the body turns under it.
-    back = yaw_matrix(-(p["yaw"] + p["twist"]) * 0.45)
-    for name in ("DEF-neck", "DEF-head"):
-        place(name, back @ pitch_matrix(-p["lean"] * 0.3) @ PB[name].matrix.to_3x3())
+    back = yaw_matrix(-(p["yaw"] + p["twist"]) * p.get("gaze", 0.45))
+    if "fyaw" in p:
+        face(p["fyaw"], p["fpitch"], p["froll"])
+    else:
+        for name in ("DEF-neck", "DEF-head"):
+            place(name, back @ pitch_matrix(-p["lean"] * 0.3) @ PB[name].matrix.to_3x3())
     for side, key, angle in (("R", "rf", p["rfy"]), ("L", "lf", p["lfy"])):
         out = -1.0 if side == "R" else 1.0
         foot = f"DEF-foot.{side}"
         knee = yaw_matrix(angle * 0.6) @ vec(out * 0.15, 0.0, 1.0)
         solve_limb(f"DEF-thigh.{side}", f"DEF-shin.{side}", foot, vec(*p[key]), knee, vec(0.0, 0.0, 1.0))
-        place(foot, yaw_matrix(angle) @ B[foot].matrix_local.to_3x3())
+        # pitch: positive points the toes down, negative lands on the heel
+        toes = pitch_matrix(p.get(key + "p", 0.0))
+        place(foot, yaw_matrix(angle) @ toes @ B[foot].matrix_local.to_3x3())
     chest = PB["DEF-spine.003"].head.copy()
     # Right hand on the grip.
     tip = vec(*p["blade"]).normalized()
@@ -414,18 +365,18 @@ def apply(p, plan=None):
             roll, opening = plan
             side = Matrix.Rotation(math.radians(roll), 3, forearm) @ neutral_side(forearm)
             blade = forearm * math.cos(opening) + side * math.sin(opening)
-        frame = hand_frame(blade, forearm)
+        frame = hand_frame(blade, forearm, p.get("flat", 0.0))
         wrist = grip - frame.col[1] * GRIP_ALONG + frame.col[0] * GRIP_PALM
-        solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", wrist, vec(-0.8, -0.7, -0.4),
+        solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", wrist, vec(*p.get("rhint", (-0.8, -0.7, -0.4))),
                    vec(0.0, 0.0, -1.0))
         forearm = PB["DEF-forearm.R"].matrix.to_3x3().col[1].normalized()
-    frame = hand_frame(blade, forearm)
+    frame = hand_frame(blade, forearm, p.get("flat", 0.0))
     roll_forearm(frame)
     place("DEF-hand.R", frame, PB["DEF-forearm.R"].tail.copy())
     fist("R")
     # Free left hand, for balance.
     solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", chest + vec(*p["lh"]),
-               vec(0.35, -1.0, -0.35), vec(0.0, 0.0, -1.0))
+               vec(*p.get("lhint", (0.35, -1.0, -0.35))), vec(0.0, 0.0, -1.0))
     fist("L", 0.55)
     return forearm, tip, grip + tip * BLADE_LENGTH - chest
 
@@ -504,15 +455,173 @@ def plan_wrist(poses):
     return list(zip(smooth_rolls, smooth_openings))
 
 
+def monotone(times, values, t):
+    """Monotone cubic (PCHIP): no overshoot, so a planted foot does not slide."""
+    n = len(times)
+    h = [times[i + 1] - times[i] for i in range(n - 1)]
+    d = [(values[i + 1] - values[i]) / h[i] for i in range(n - 1)]
+
+    def end(h0, h1, d0, d1):
+        m = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1)
+        if m * d0 <= 0:
+            return 0.0
+        return 3 * d0 if d0 * d1 <= 0 and abs(m) > 3 * abs(d0) else m
+
+    def slope(i):
+        if i == 0:
+            return end(h[0], h[1], d[0], d[1])
+        if i == n - 1:
+            return end(h[-1], h[-2], d[-1], d[-2])
+        if d[i - 1] * d[i] <= 0:
+            return 0.0
+        w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+        return (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
+
+    i = 0
+    while i < n - 2 and t > times[i + 1]:
+        i += 1
+    s = min(max((t - times[i]) / h[i], 0.0), 1.0)
+    s2, s3 = s * s, s * s * s
+    return (values[i] * (2 * s3 - 3 * s2 + 1) + slope(i) * h[i] * (s3 - 2 * s2 + s)
+            + values[i + 1] * (-2 * s3 + 3 * s2) + slope(i + 1) * h[i] * (s3 - s2))
+
+
+def body_at(t, data=None):
+    """Hips, feet and head of the traced clips at `t` seconds."""
+    out = {}
+    data = data or CUT
+    for channel, values in data["body"].items():
+        if isinstance(values[0], list):
+            out[channel] = tuple(monotone(data["body_times"], [v[i] for v in values], t) for i in range(3))
+        else:
+            out[channel] = monotone(data["body_times"], values, t)
+    return out
+
+
+def held_blade(p):
+    """`p` with its blade kept inside the angle a wrist allows on the solved arm."""
+    low, high = (math.radians(a) for a in BLADE_OPEN_TRACED)
+    p = dict(p)
+    want = vec(*p["blade"]).normalized()
+    for _ in range(3):
+        forearm = apply(p)[0]
+        side = across(want, forearm).normalized()
+        opening = min(max(forearm.angle(want), low), high)
+        want = forearm * math.cos(opening) + side * math.sin(opening)
+        p["blade"] = (want.x, want.z, -want.y)
+    return p
+
+
+ARMS = [f"DEF-{part}.{side}" for side in "RL" for part in ("shoulder", "upper_arm", "forearm", "hand")]
+
+
+def traced(number):
+    with open(TRACED.replace("cut1", "cut%d" % number), encoding="utf-8") as file:
+        return json.load(file)
+
+
+def traced_cut(data):
+    """Frame poses of the traced cut. The arms are turned joint by joint between
+    the key poses: solving them on every frame made the elbow and the wrist snap
+    from one side to the other. The free arm follows the measured poses only."""
+    arms = [n for n in ARMS if n in PB]
+    keys = [(k["t"], as_pose(k["pose"])) for k in data["keys"]]
+    quats = []
+    for t, pose_now in keys:
+        apply(held_blade(dict(pose_now, **body_at(t, data))))
+        now = {n: PB[n].matrix_basis.to_quaternion() for n in arms}
+        if quats:
+            for n in arms:
+                if now[n].dot(quats[-1][1][n]) < 0:
+                    now[n].negate()
+        quats.append((t, now))
+    measured = [q for q in quats if any(abs(q[0] - m) < 1e-3 for m in data["main"])]
+    tracks = {n: [[(t, {"q": q[n][i]}) for t, q in (quats if n.endswith(".R") else measured)]
+                  for i in range(4)] for n in arms}
+    length = keys[-1][0]
+    frames = round(length * FPS)
+    channels = [c for c in keys[0][1] if c not in data["body"]]
+    posed_frames, turns = [], []
+    for f in range(frames + 1):
+        t = length * f / frames
+        p = {c: spline(keys, c, t) for c in channels}
+        p.update(body_at(t, data))
+        apply(p)
+        posed_frames.append(p)
+        turns.append({n: Quaternion([spline(tracks[n][i], "q", t) for i in range(4)]).normalized() for n in arms})
+    calm_arms(posed_frames, turns, arms)
+    for p, turn in zip(posed_frames, turns):
+        apply(p)
+        turn_arms(turn)
+        yield
+
+
+def turn_arms(turn):
+    for n, q in turn.items():
+        PB[n].matrix_basis = Matrix.LocRotScale(PB[n].matrix_basis.to_translation(), q, None)
+    update()
+
+
+def calm_arms(poses, turns, arms):
+    """Spread the fastest turns of the arms over their neighbour frames. A cut
+    played faster than it is baked (AttackData.tempo) must still not snap."""
+    for _ in range(40):
+        seen = []
+        for p, turn in zip(poses, turns):
+            apply(p)
+            turn_arms(turn)
+            seen.append([PB[n].matrix.to_quaternion() for n in arms])
+        fast = set()
+        for f in range(1, len(seen)):
+            for a, b in zip(seen[f - 1], seen[f]):
+                if abs(a.dot(b)) < math.cos(math.radians(MAX_ARM_STEP / 2)):
+                    fast.update((f - 1, f))
+        if not fast:
+            return
+        old = [dict(t) for t in turns]
+        for f in fast:
+            if 0 < f < len(turns) - 1:
+                for n in arms:
+                    mid = old[f][n]
+                    total = [2.0 * c for c in mid]
+                    for near in (old[f - 1][n], old[f + 1][n]):
+                        sign = 1.0 if near.dot(mid) >= 0 else -1.0
+                        total = [t + sign * c for t, c in zip(total, near)]
+                    turns[f][n] = Quaternion(total).normalized()
+
+
+def traced_guard(seconds=2.0):
+    """The traced ready pose, breathing."""
+    ready = dict(CUT_KEYS[0][1], **body_at(0.0))
+    for f in range(round(seconds * FPS) + 1):
+        a = 0.5 - 0.5 * math.cos(2.0 * math.pi * f / (seconds * FPS))
+        p = dict(ready, lean=ready["lean"] + 2.0 * a)
+        for channel, drop in (("hip", 0.016), ("rh", 0.014), ("lh", 0.03), ("blade", 0.04)):
+            x, y, z = p[channel]
+            p[channel] = (x, y - drop * a, z)
+        apply(held_blade(p))
+        yield
+
+
 def bake(name, keys):
     frames = round(keys[-1][0] * FPS)
     channels = list(keys[0][1])
-    data = {n: [] for n in ORDER}
-    previous = {}
     poses = [{c: spline(keys, c, keys[-1][0] * f / frames) for c in channels} for f in range(frames + 1)]
     plan = plan_wrist(poses)
-    for f in range(frames + 1):
-        apply(poses[f], plan[f])
+
+    def posed():
+        for f in range(frames + 1):
+            apply(poses[f], plan[f])
+            yield
+
+    record(name, posed())
+
+
+def record(name, posed):
+    """Write an action from a generator that poses the rig once per frame."""
+    data = {n: [] for n in ORDER}
+    previous = {}
+    for f, _ in enumerate(posed):
         for n in ORDER:
             pb = PB[n]
             q = pb.matrix_basis.to_quaternion()
@@ -536,6 +645,9 @@ def bake(name, keys):
     action.use_fake_user = True
 
 
+record("Blade_Guard_Loop", traced_guard())
+for number in (1, 2, 3):
+    record("Blade_Cut%d" % number, traced_cut(traced(number)))
 for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for pb in PB:
@@ -549,4 +661,4 @@ bpy.ops.export_scene.gltf(
     export_optimize_animation_size=False,
     export_def_bones=False,
 )
-print("RESULT", sorted(CLIPS))
+print("RESULT", sorted(a.name for a in bpy.data.actions))

@@ -398,6 +398,15 @@ msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "La pagina di questa cosa non parla di draghi."
 
+msgid "UI.LESHY.STUMP"
+msgstr "[{key}] Fermati al ceppo"
+
+msgid "UI.LESHY.COAT"
+msgstr "[{key}] Metti il cappotto al rovescio"
+
+msgid "UI.LESHY.PAGE"
+msgstr "[{key}] Scrivi il leshy nel Bestiario"
+
 msgid "UI.NPC.TALK"
 msgstr "[{key}] Parla"
 
@@ -1253,3 +1262,155 @@ msgstr "È scritto."
 msgctxt "dialogue"
 msgid "That’s not what I asked."
 msgstr "Non ho chiesto questo."
+
+msgctxt "dialogue"
+msgid "Wild Man"
+msgstr "Uomo selvatico"
+
+msgctxt "dialogue"
+msgid "Stop there. Don’t talk yet."
+msgstr "Non un passo di più. Non parlare ancora."
+
+msgctxt "dialogue"
+msgid "He leans in and smells your hair, your collar, your hands."
+msgstr "Si china e ti annusa i capelli, il colletto, le mani."
+
+msgctxt "dialogue"
+msgid "You smell of book. That’s no insult. It’s a smell."
+msgstr "Sai di libro. Non è un insulto. È un odore."
+
+msgctxt "dialogue"
+msgid "I am the apprentice of the Archive. I am looking for what left the Bestiary."
+msgstr "Vengo dall’Archivio, sono lì come apprendista. Cerco ciò che ha lasciato il Bestiario."
+
+msgctxt "dialogue"
+msgid "I left it. I’m wild by nature. Wrong me, and I’ll give you a fright."
+msgstr "Io l’ho lasciato. Sono selvatico per natura. Fammi un torto e ti faccio paura."
+
+msgctxt "dialogue"
+msgid "I have not wronged you"
+msgstr "Non ti ho fatto torto"
+
+msgctxt "dialogue"
+msgid "Not yet. You walked loud, though. Everything from here to the lake heard you."
+msgstr "Non ancora. Però cammini forte. Ti hanno sentito tutti, da qui al lago."
+
+msgctxt "dialogue"
+msgid "The order says to bring back every page"
+msgstr "L’ordine dice di riportare ogni pagina"
+
+msgctxt "dialogue"
+msgid "Orders. Sit down. You can’t even follow a goat yet."
+msgstr "Ordini. Siediti. Non sai ancora seguire nemmeno una capra."
+
+msgctxt "dialogue"
+msgid "First watch where it drinks. Then decide if it’s wicked."
+msgstr "Prima guarda dove beve. Poi decidi se è malvagio."
+
+msgctxt "dialogue"
+msgid "Look low, look for water, look for what’s been eaten. Go on. Try the deer."
+msgstr "Guarda in basso, cerca l’acqua, cerca cosa è stato mangiato. Su. Prova con il cervo."
+
+msgctxt "dialogue"
+msgid "Give it here. I want to see where they kept me."
+msgstr "Dammelo. Voglio vedere dove mi tenevano."
+
+msgctxt "dialogue"
+msgid "He turns the pages with one thick finger, very gently."
+msgstr "Gira le pagine con un dito grosso, con molta delicatezza."
+
+msgctxt "dialogue"
+msgid "That’s me? There’s nothing on it. White as milk."
+msgstr "Quello sono io? Non c’è niente. Bianca come il latte."
+
+msgctxt "dialogue"
+msgid "You look. On his page there is one word: “Wild.”"
+msgstr "Guardi. Sulla sua pagina c’è una parola sola: «Selvatico»."
+
+msgctxt "dialogue"
+msgid "Tell him what it says"
+msgstr "Digli che cosa c’è scritto"
+
+msgctxt "dialogue"
+msgid "It says “Wild”. One word."
+msgstr "Dice «Selvatico». Una parola."
+
+msgctxt "dialogue"
+msgid "Forty winters teaching herders to make cheese, and they kept one word."
+msgstr "Quaranta inverni a insegnare il formaggio ai pastori, e hanno tenuto una parola."
+
+msgctxt "dialogue"
+msgid "Say nothing"
+msgstr "Non dire niente"
+
+msgctxt "dialogue"
+msgid "You cannot see it?"
+msgstr "Non la vedi?"
+
+msgctxt "dialogue"
+msgid "White as milk, I said. Maybe a page doesn’t show itself to its owner."
+msgstr "Bianca come il latte, ho detto. Forse una pagina non si mostra al suo padrone."
+
+msgctxt "dialogue"
+msgid "Something’s drowning cattle at the ford. Small. Green. Proud. Go and be polite to it."
+msgstr "Al guado qualcosa annega il bestiame. Piccolo. Verde. Orgoglioso. Vai, e sii gentile."
+
+msgctxt "dialogue"
+msgid "The lake thing. I can smell it from here. Fever smell."
+msgstr "La cosa del lago. La sento da qui. Odore di febbre."
+
+msgctxt "dialogue"
+msgid "Don’t breathe where the reeds go yellow. Fight it where the water’s deep, or pull it where it’s thin."
+msgstr "Non respirare dove le canne ingialliscono. Affrontala dove l’acqua è fonda, o tirala dove è bassa."
+
+msgctxt "dialogue"
+msgid "And when it’s over, look at what’s left of your page. Then come and tell me it’s enough."
+msgstr "E quando è finita, guarda cosa resta della tua pagina. Poi vieni a dirmi che basta."
+
+msgctxt "dialogue"
+msgid "Wife"
+msgstr "Moglie"
+
+msgctxt "dialogue"
+msgid "Two days. I can hear them calling. I walk toward them and come out where I went in."
+msgstr "Due giorni. Li sento chiamare. Vado verso di loro ed esco da dove sono entrata."
+
+msgctxt "dialogue"
+msgid "“Leshy. Misleads.” That is the whole page."
+msgstr "«Leshy. Svia.» La pagina è tutta qui."
+
+msgctxt "dialogue"
+msgid "My mother left bread and salt on a stump before she ever picked a mushroom."
+msgstr "Mia madre lasciava pane e sale su un ceppo prima di cogliere un solo fungo."
+
+msgctxt "dialogue"
+msgid "And if you got turned round anyway, you put your coat on inside out. Then the path came back."
+msgstr "E se finivi lo stesso a girare in tondo, ti mettevi il cappotto al rovescio. Allora il sentiero tornava."
+
+msgctxt "dialogue"
+msgid "A man stands among the trunks. Moss for a beard. His coat is on backwards. He casts no shadow."
+msgstr "Un uomo sta in piedi tra i tronchi. Ha il muschio per barba e il cappotto messo al contrario. Non fa ombra."
+
+msgctxt "dialogue"
+msgid "Leave bread and salt on the stump"
+msgstr "Lascia pane e sale sul ceppo"
+
+msgctxt "dialogue"
+msgid "He looks at the bread a long time. Then he steps aside, and there is a path where he stood."
+msgstr "Guarda il pane a lungo. Poi si fa da parte, e dove stava c’è un sentiero."
+
+msgctxt "dialogue"
+msgid "Three woodcutters stumble out of it, hoarse and ashamed."
+msgstr "Ne escono tre boscaioli, malfermi, senza voce e pieni di vergogna."
+
+msgctxt "dialogue"
+msgid "Turn your coat inside out"
+msgstr "Mettiti il cappotto al rovescio"
+
+msgctxt "dialogue"
+msgid "He laughs, soundlessly, like wind in a hedge. The path comes back. He is gone."
+msgstr "Ride senza suono, come vento in una siepe. Il sentiero torna. Lui non c’è più."
+
+msgctxt "dialogue"
+msgid "He protects those who leave something. That was never written."
+msgstr "Protegge chi lascia qualcosa. Questo non l’aveva mai scritto nessuno."

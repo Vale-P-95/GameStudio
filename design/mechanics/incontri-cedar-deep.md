@@ -8,6 +8,8 @@ Fonti: la sceneggiatura del capitolo 5 in `design/narrative/act2-cedar-deep-scri
 
 Skill usate: `game-bosses` (una riga per mossa con segnale, impegno, difese, recupero e mosse successive; cambio di fase solo a fine azione) e `godot-resources` (pagine come Resource generate dai dati). Le regole di ritmo (sette fuochi come sette decisioni, micro-riposi, nessuna fase oltre 3 minuti, labirinto che si rompe da solo) vengono dal documento del ritmo di Cedar Deep.
 
+**Sasabonsam (23/12/2026).** Lo scontro è costruito e ha un documento suo, [incontro-sasabonsam.md](incontro-sasabonsam.md); i dati sono nello stesso JSON. Resta in sospeso solo il suo ruolo nella trama.
+
 **In sospeso, perché dipende dalla Cancelleria** (D-046, trama in revisione): il sasabonsam redatto della scena 5.5 e l'inchiostro vivo che si guadagna togliendo la redazione, le battute di Lord Fell su Chancery e Redactor (5.1, 5.7), la paga della Chancery al cacciatore dello squonk (5.3), e il costo in inchiostro di Annotate. Qui le note a margine dello script diventano **righe udite** della pagina: nell'atto II si possono scrivere.
 
 **Curupira e basajaun non sono nello script.** Li propongo come incontri secondari della terra (la scheda di `regioni-e-creature.md` li elenca tra le altre creature). Luoghi, pastore e cacciatori sono segnaposto: li scrive la Narrativa e li posa il Level design.
@@ -88,6 +90,20 @@ Il crepuscolo sotto gli abeti. Niente combattimento, niente caccia: **è la lezi
 1. **listen**: ascoltare il cacciatore e guardare dentro il sacco (le due vie rendono possibile la riga, non la scrivono)
 2. **choose**: scegliere: scrivere la riga 'Cannot be caught. Dissolves into tears.' oppure lasciare la pagina vuota
 3. **dusk**: facoltativo: ad altri crepuscoli, sotto gli abeti, lo squonk si può vedere da più di 12 m restando accucciati; sotto i 6 m o correndo si scioglie e torna il crepuscolo dopo in un altro punto (D-038)
+
+### In gioco (22/12/2026)
+
+Dalle 18 alle 21 lo squonk piange nella Squonk Glen (C05a), ogni crepuscolo in uno di cinque punti, sotto un ultimo raggio dorato. I numeri
+stanno in `src/resources/creatures/squonk_temper.tres`, il comportamento in `src/gameplay/creatures/squonk/squonk.gd`.
+
+| Cosa fa Wren | Cosa fa lo squonk |
+| --- | --- |
+| Resta oltre 12 m | Piange, si alza, cambia posto lasciando una scia di lacrime |
+| Si avvicina piano o lo fissa | Si accorge, si gira di spalla e trema; se lei insiste fugge una volta, poi si scioglie |
+| Si ferma, o si inchina | La paura scende e torna a piangere |
+| Corre entro 12 m, o arriva entro 6 m | Si scioglie: pioggia fine, una pozza a terra, e torna il crepuscolo dopo in un altro punto |
+
+Nel gioco Wren non può accucciarsi: al suo posto contano l'inchino e lo stare fermi.
 
 ### Esiti
 
@@ -281,11 +297,13 @@ leshy       via pact  righe 3 attacchi 0 azioni del racconto 2 esiti 2
 squonk      via trial righe 1 attacchi 0 azioni del racconto 0 esiti 2
 curupira    via hunt  righe 3 attacchi 4 azioni del racconto 3 esiti 3
 basajaun    via trial righe 3 attacchi 0 azioni del racconto 0 esiti 2
+sasabonsam  via hunt  righe 4 attacchi 4 azioni del racconto 1 esiti 2
 humbaba     via trial righe 4 attacchi 7 azioni del racconto 4 esiti 3
 
 Tempo per azzerare la Resolve (Resolve tolta al secondo in uno scontro vero)
   curupira_hunt  : senza racconto  1.7 min, con racconto  0.7 min, risparmio  62%
   humbaba_force  : senza racconto 11.7 min, con racconto  4.5 min, risparmio  62%
+  sasabonsam     : senza racconto  4.7 min, con racconto  2.2 min, risparmio  53%
   leshy (bread_and_salt): Resolve a zero con un gesto, circa 0,1 min
   leshy (coat_inside_out): Resolve a zero con un gesto, circa 0,1 min
   curupira (leave_tobacco): Resolve a zero con un gesto, circa 0,1 min

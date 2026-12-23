@@ -1,0 +1,59 @@
+# Scrivenhold, la capitale: design del livello
+
+*Capitoli 12 e 13. Pilota di 512 × 512 m, 23 dicembre 2026, sessione Ambienti. Fonti: `docs/world-lore.md` (Scrivenhold, due lamassu alle porte, nue sul tetto della Cancelleria, cunicoli), `docs/quest-registry.md` (M-12, M-13, S-CA1), concept `assets/art/concept/environments/07-scrivenhold-viale.jpg` e `08-scrivenhold-mercato.jpg`.*
+
+**Skill usate:** `level-design`, `blender-environment-kits`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
+
+**File:** `gen_layout.py` (fonte unica) e `gen_city.py` (pianta della città), `scrivenhold_layout.json`, `scrivenhold_map.png`. Si rigenera con `python3 gen_layout.py --install`. La scena è `src/levels/scrivenhold/scrivenhold_world.tscn`.
+
+---
+
+## 1. Idea
+
+Una città costruita come una pagina: righe di finestre tutte uguali, simmetrie, un viale che sale dritto alla Cancelleria. Chi entra legge subito dove sta il potere, e per arrivarci deve salire.
+
+- **Si sale sempre.** Cinque terrazze da 0 a 12,8 m. La torretta della Cancelleria si vede dalla strada fuori le mura e resta in cima a ogni rampa.
+- **La pietra riflette la luce.** È notte e pioviggina sotto un cielo coperto: cubetti, lastre e gradini del viale sono bagnati e ogni lampione ci lascia una lunga striscia calda, spezzata dalle file di cubetti.
+- **Il mercato è il rovescio del viale.** Caldo, storto, pieno di merce, su due piani a 2,4 m di dislivello; la piazza bassa è stretta (14,5 × 15,5 m) e i banchi stanno addosso alla fontana; il giardino dell'orologio lo ricongiunge al quartiere alto.
+
+## 2. Percorso
+
+| Tratto | Dove |
+| --- | --- |
+| 1 | Dal campo alla porta dei guardiani |
+| 2 | Il viale fino alla Cancelleria, quattro salite di gradini |
+
+Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte alta, giardino dell'orologio, secondo androne nel quartiere alto. Lungo il viale, il canale scende con quattro chiuse e si cammina anche sulla sua riva. Un vicolo dietro le case porta alla grata della conceria.
+
+## 3. Luoghi
+
+| POI | Luogo | Funzione |
+| --- | --- | --- |
+| K01, K02 | Road Outside the Walls, The Camp | Arrivo dal Floe; campo e riposo, scena `c12_camp` |
+| K03 | Gate of the Lamassu | Scena `c12_gates`. I basamenti sono vuoti: i due lamassu spettano alla sessione delle creature |
+| K04 | The Lock | Scena `c12_canal` |
+| K05 | Tannery Grating | Sbocco dei cunicoli, S-CA1 |
+| K06, K07 | Two-Level Market, Clock Garden | Riposo e vista |
+| K08 | The Physician's Door | Scena `c12_nue_warning` |
+| K09 | Chancellery Square | Riservato: arena del nue, 46 × 28 m, da progettare con la sessione dei combattimenti |
+| K10 | Chancellery Door | Ingresso alla sala del capitolo 13, riservato |
+
+## 4. Come è costruito
+
+- **Quote.** `TERRACES` in `gen_city.py` decide i piani; muri, scale e canale ne discendono. `LevelDecks` stende i piani calpestabili dove modulo e terreno non combaciano.
+- **Case.** Palazzi da 8 m schiena contro schiena, con testate di pietra dove una fila finisce in vista. Due hanno l'androne passante.
+- **Bagnato.** Parametro `wet` di `kit_surface.gdshader`, solo sui pezzi elencati in `WET_PIECES`.
+- **Peso.** Scatole di occlusione dentro le case (`occluders` nel layout): dalla strada, quello che sta dietro una fila di palazzi non viene disegnato. È attivo solo in questo livello.
+- **Strada sotto la pioggia.** `WetStreet` (`src/levels/dressing/wet_street.gd`) disegna le strisce dei lampioni (`streaks`) e le gocce da gallerie e gronde (`drips`), in due sole chiamate di disegno; la pioggia è `RainWeather`, accesa dal preset `hold_night`.
+- **Lampioni.** `lamp_fade` a 130 m: la fila di luci del viale si legge fino in cima.
+
+## 5. Verifiche
+
+- `tools/godot/verify_scrivenhold.tscn`: una capsula delle dimensioni di Wren percorre i dieci sentieri nei due sensi, scale, ponticelli e androni compresi.
+- `tests/unit/levels/test_scrivenhold_layout.gd`: catalogo, quote del viale, occlusione, lampioni.
+- `tools/godot/scrivenhold_shots.tscn`: inquadrature per il confronto con i concept.
+
+## 6. Da fare
+
+- Misura sul PC di Valerio contro i 16,7 ms.
+- Lamassu, nue e arena; interni delle case; abitanti.

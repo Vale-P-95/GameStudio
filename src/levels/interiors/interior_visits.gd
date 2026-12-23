@@ -21,6 +21,17 @@ const WALL := 0.5
 const DOOR_SOUND := "res://audio/sfx/sfx_door_%s_%02d.wav"
 const ROOM_TONE := "res://audio/ambience/amb_interior_wood_%02d.ogg"
 const ROOM_TONES := 3
+## Rooms with a sound of their own: part of the id -> loop name. First match wins.
+const ROOM_BEDS := {
+	"cellar": "cellar",
+	"undercroft": "cellar",
+	"smithy": "smithy",
+	"inn_common": "inn",
+	"tower_top": "tower",
+	"bell_": "tower",
+	"barn": "barn",
+}
+const ROOM_BED := "res://audio/ambience/amb_room_%s_01.ogg"
 ## Camera pivot over the feet, and the free length behind it that makes a good view (m).
 const CAMERA_PIVOT := 1.5
 const CLEAR_VIEW := 1.5
@@ -293,14 +304,25 @@ static func room_tone_of(id: StringName, rooms: Array) -> int:
 	return wooden.find(String(id)) % ROOM_TONES
 
 
+## The loop only this kind of room has, "" if it has none yet.
+static func room_bed_of(id: StringName) -> String:
+	for part: String in ROOM_BEDS:
+		if String(id).contains(part):
+			var path := ROOM_BED % ROOM_BEDS[part]
+			return path if ResourceLoader.exists(path) else ""
+	return ""
+
+
 ## The sound of the place: the room's own inside, the land muffled behind it.
 func _sound_room(id: StringName) -> void:
 	get_tree().call_group(CreatureVoice.HUSH_GROUP, &"set_indoors", id != InteriorRoom.OUTSIDE)
-	if id == InteriorRoom.OUTSIDE or InteriorRoom.floor_of_room(id) != "wood":
+	var path := room_bed_of(id)
+	if path == "" and id != InteriorRoom.OUTSIDE and InteriorRoom.floor_of_room(id) == "wood":
+		path = ROOM_TONE % (room_tone_of(id, _rooms["rooms"].keys()) + 1)
+	if path == "":
 		_room_tone.stop()
 		return
-	var tone := room_tone_of(id, _rooms["rooms"].keys()) + 1
-	var stream := load(ROOM_TONE % tone) as AudioStreamOggVorbis
+	var stream := load(path) as AudioStreamOggVorbis
 	stream.loop = true
 	_room_tone.stream = stream
 	_room_tone.play()

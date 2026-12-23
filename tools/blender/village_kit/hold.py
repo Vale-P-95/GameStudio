@@ -1,6 +1,6 @@
 # ---------- Scrivenhold, mercato a corte su due livelli (concept 08-scrivenhold-mercato): ali su portico a passo di 4 m, torre dell'orologio, fontana, banchi
 # Piano terra 0-3,6 m, piano alto 3,6-6,2 m. Le ali hanno la fronte a y = -2,4 e si accostano lungo X; la piazza bassa sta 1,6 m sotto.
-HS, HS2, HS3, HPL, HROOF, HROOF2, HWD = '#D9C8A8', '#CDBB9A', '#E4D6BA', '#E6D7B8', '#56698C', '#6F7E94', '#7A5A40'
+HS, HS2, HS3, HPL, HROOF, HROOF2, HWD = '#D9C8A8', '#CDBB9A', '#E4D6BA', '#E6D7B8', '#3A5594', '#4C669E', '#7A5A40'
 def ashlar(mb, R, spans, z0, z1, d=.12, row=(.34, .46), wd=(.55, 1.05), **k):
     with tint(mb, HS): rows_wall(mb, R, spans, z0, z1, d, row=row, wd=wd, back_=(.60, .53, .44), **k)
 def arch_gap(x0, x1, cx, r, zs):
@@ -253,7 +253,7 @@ def hold_terrace(R):
 def planter(mb, R, x, y, z, r=.3, h=.4, k=60):
     """Vaso di pietra con cespuglio."""
     with put(mb, x, y, z), tint(mb, HS2): lathe(mb, [(r*.62, 0, .6), (r*.75, h*.12, .9), (r*.70, h*.2, .8), (r*1.0, h*.85, 1.05), (r*1.12, h*.88, 1.1), (r*1.12, h, 1.1), (r*.9, h, .6), (r*.85, h*.8, .3)], PLASTER, n=L3(14, 9, 6))
-    leaves(mb, R, Vector((x, y, z+h+r*.75)), Vector((r*1.15, r*1.15, r*.95)), L3(k, k//2, k//5), s=L3(.13, .18, .30))
+    leaves(mb, R, Vector((x, y, z+h+r*.75)), Vector((r*1.15, r*1.15, r*.95)), L3(k*4, k, k//4), s=L3(.062, .125, .27))
 def flight(mb, R, W, H, L, n, z0=0., cheek=.30, landing=0.):
     """Rampa di pietra che sale verso +Y da y = 0, con spallette inclinate di conci e copertina."""
     rise, run = H/n, L/n; hw = W/2; k = L3(2, 2, 1)
@@ -382,9 +382,9 @@ def topiary(kind):
         S_ = [(1.75, .62)] if kind == 'a' else [(1.30, .50), (2.12, .34)]
         log(mb, R, (0, 0, .55), (.02, 0, S_[-1][0]), .055, .04, wob=.12)
         for z, r in S_:
-            with tint(mb, '#54702E'): boulder(mb, R, (0, 0, z), (r*.90, r*.90, r*.90), .02)
-            def f(u, v, z=z, r=r): c = 1-2*v; q = math.sqrt(max(0, 1-c*c)); d = Vector((q*math.cos(2*math.pi*u), q*math.sin(2*math.pi*u), c)); return Vector((0, 0, z))+d*r*R.uniform(.88, 1.0), d
-            ivy(mb, R, f, round(L3(620, 190, 46)*(r/.62)**2), L3(.105, .17, .32), ('#86A042', '#A3BB5A', '#64803A', '#93AC4C'))
+            with tint(mb, '#46602A'): boulder(mb, R, (0, 0, z), (r*.94, r*.94, r*.94), .02)
+            def f(u, v, z=z, r=r): c = 1-2*v; q = math.sqrt(max(0, 1-c*c)); d = Vector((q*math.cos(2*math.pi*u), q*math.sin(2*math.pi*u), c)); return Vector((0, 0, z))+d*r*R.uniform(.94, 1.01), d
+            ivy(mb, R, f, round(L3(1150, 420, 70)*(r/.62)**2), L3(.072, .12, .27), ('#6F8A38', '#8CA648', '#53702F', '#7C963E'))
         tufts_at(mb, R, -.3, .3, -.3, .3, .60, L3(16, 7, 2)); 
         if C.lod < 2:
             with put(mb, 0, 0, .60): flowers(mb, R, [(R.uniform(-.3, .3), R.uniform(-.3, .3)) for _ in range(L3(10, 5, 0))], '#E8C25A')

@@ -199,8 +199,17 @@ func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
+	# The pier too stands on bare mud, or tall grass comes up between its planks.
+	for line: Array in StillmereLevels.deck_lines(levels_path):
+		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
+	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
-	layout.data["trodden"] = (StillmereLevels.footprints(levels_path) + HodagTraces.footprints())
+	layout.data["trodden"] = (
+		StillmereLevels.footprints(levels_path)
+		+ HodagTraces.footprints()
+		+ FairyRing.footprints()
+		+ WildManScenes.footprints()
+	)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -262,6 +271,12 @@ func _physics_process(_delta: float) -> void:
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 	player.set("water_surface_y", layout.water_level() if depth > 0.0 else NAN)
+
+
+## Height of the lake over a world position, NAN where the ground is dry.
+func lake_surface_at(at: Vector3) -> float:
+	var level := layout.water_level()
+	return level if level > height_at(at.x, at.z) else NAN
 
 
 ## Terrain height at a world position, from Terrain3D.
@@ -393,6 +408,11 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	var rings := WaterRippleField.new()
+	rings.name = "WaterRipples"
+	rings.material = material
+	rings.surface = lake_surface_at
+	add_child(rings)
 	LandSpot.add_lake_shore(self, layout.data.get("lake", {}), layout.water_level())
 	_build_swim_depth()
 
@@ -527,6 +547,7 @@ func _build_village() -> void:
 	add_child(root)
 	root.add_child(LandingStone.create(layout.poi_position("S04a")))
 	LandSpot.add_stilt_village(root, layout.poi_position("S04c") + Vector3.UP * 2.0)
+	LandSpot.add_shrine(root, layout.poi_position("S09b") + Vector3.UP * 2.0)
 
 
 ## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;

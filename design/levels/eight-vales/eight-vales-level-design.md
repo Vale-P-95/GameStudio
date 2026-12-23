@@ -13,18 +13,19 @@
 Si entra dal basso e si sale sempre: una gola chiusa e umida dove l'acqua fa tutto il rumore, poi il cielo che si apre sulle risaie, poi un borgo appeso sopra le nuvole. La valle più bassa è quella su cui cade sempre il sorteggio: la pianta lo dice, perché da ogni terrazza si guarda in su verso le altre.
 
 - **Prima si vede, poi ci si arriva.** Dal guado si vedono insieme la pozza, le due cascate, il ponte rosso e la cima innevata: il percorso intero in un'inquadratura.
-- **Niente in piano.** Dal guado (41 m) alla casa degli anziani (99 m) ci sono sei quote nella gola e nove ripiani nel borgo; ogni ripiano ha una scala, un muro e una vista sul precedente.
+- **Niente in piano.** Dal guado (41 m) alla casa degli anziani (102 m) ci sono sei quote nella gola e undici ripiani nel borgo; ogni ripiano ha una scala, un muro e una vista sul precedente.
+- **Il borgo è una scala a zigzag.** Fra la piazza del forno e la casa degli anziani si salgono 26 m in 48 m di profondità: otto rampe da 3,25 m che vanno e vengono lungo i muri a secco, come nel concept 06. Il lato a valle di ogni rampa è un muro di pietra (`FLANKS` e `LINKS` in `gen_village.py`), mai un terrapieno nudo.
 - **Verticalità leggibile.** Vermiglio = passaggio (ponte, porte, lanterne). Giada = acqua. Neve = lontano.
 
 ## 2. Percorso
 
 | Tratto | Dove | Lunghezza | Quote |
 | --- | --- | --- | --- |
-| 1 | Strada, guado a pietre, gradoni fino al riparo | 151 m | 40 → 46 |
-| 2 | Cengia, scale scolpite, ponte rosso | 44 m | 46 → 53 |
-| 3 | Taglio nella roccia, risaie, ponticello | 119 m | 53 → 73 |
-| 4 | Il borgo, dalla piazza del forno alla casa di Old Tam e Old Edda | 108 m | 73 → 99 |
-| 5 | Cresta dei pini e belvedere | 76 m | 99 → 115 |
+| 1 | Strada, guado a pietre, gradoni fino al riparo | 148 m | 40 → 46 |
+| 2 | Cengia, scale scolpite, ponte rosso | 48 m | 46 → 53 |
+| 3 | Taglio nella roccia, risaie, ponticello | 117 m | 53 → 73 |
+| 4 | Il borgo, dalla piazza del forno alla casa di Old Tam e Old Edda | 136 m | 73 → 102 |
+| 5 | Cresta dei pini e belvedere | 103 m | 102 → 115 |
 
 Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta alle risaie: nessuna salita è un vicolo cieco.
 
@@ -58,5 +59,5 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 - `tools/godot/eight_vales_shots.tscn`: le inquadrature dei due concept e le altre viste.
 - Immagini: `production/qa/evidence/environments/eight-vales-concept-2026-12-23.jpg` (concept 04 e 06 a sinistra, gioco a destra, sotto le risaie dall'alto e dal sentiero).
 - Risaie: i ripiani seguono le curve di livello del terreno (`gen_vale.py`, funzioni `rice_*`, con `skimage.measure.find_contours`); su ogni ciglio corre un argine di terra (`src/levels/eight_vales/rice_banks.gd`), le file di riso stanno solo sulla parte piana.
-- Peso alla qualità ridotta (gola): 6,5 milioni di triangoli e 3.060 chiamate di disegno. Bambù, iris e sottobosco stanno in celle da 10 m vicino al giocatore; oltre 60 m una cella da 40 m disegna tutto insieme (`ObjectPlacer`, `MERGE_FROM` e `MERGE_CELL`). Il tempo sulla GTX 1660 Super è da misurare.
+- Peso (triangoli visibili più ombre, 720p): scala della gola 3,8 milioni, gola 3,4. Le pareti di roccia fanno ombra da un livello di dettaglio leggero (`GorgeWalls.SHADOW_DETAIL`) e il terreno non fa ombra propria. Bambù, iris e sottobosco stanno in celle da 10 m vicino al giocatore; oltre 60 m una cella da 40 m disegna tutto insieme (`ObjectPlacer`, `MERGE_FROM` e `MERGE_CELL`).
 - Le viste si scattano una per processo: con due viste di fila l'erba della prima resta sospesa nella seconda.

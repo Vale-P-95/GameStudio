@@ -232,6 +232,8 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Il ferro: con un'arma in mano, o se Wren corre, restano sopra le canne e non scendono.
 - Nessuna parte rompibile: non sono nemiche.
 
+**In gioco (23/12/2026).** Tre fate (Fata, Fata uomo, Fata tonda) attorno a un cerchio di giunchi piegati sulla riva bassa accanto al Fuoco dei taglialegna (R4, S06f), a 9 m dal fuoco: l'ultimo riposo prima dell'hodag, con i ceppi incisi (S06b), prima traccia, 30 m più a ovest. Di giorno stanno tra le tife; dalle 18:24 alle 6:12 danzano in cerchio. Guardano Wren entro 16 m, la salutano con un inchino se arriva piano, salgono sopra le canne se corre, colpisce o si avvicina a meno di 2,6 m; se calpesta il cerchio restano su fino al cambio tra giorno e notte. Il pasto offerto, la traccia indicata e la stamina persa nel cerchio sono ancora da fare.
+
 **Pagina.**
 - As found: "Pretty. Grants wishes."
 
@@ -265,6 +267,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - Spavento: se Wren lo offende (lo attacca, gli ruba, lo prende in giro), alza la clava e lancia un urlo che fa fuggire (tell: batte la clava a terra e le foglie cadono dagli alberi). Non ferisce: allontana Wren dalla radura per un giorno.
 - La scelta: catalogarlo o lasciarlo nel bosco. Le conseguenze stanno nella trama, non nella prova.
 - Nessuna parte rompibile: non è un nemico da abbattere.
+
+**In gioco (23/12/2026).** Aspetta appoggiato alla clava sotto la Boundary Oak, ferma Wren, si avvicina ad annusare, insegna le tracce e torna a casa con la clava in spalla; poi lo si ritrova seduto nella radura. Chi lo colpisce lo vede battere la clava a terra tra le foglie che cadono e viene spinto indietro dal suo urlo, senza ferite ([regole e numeri](../../mechanics/incontro-uomo-selvatico.md)). La scelta di catalogarlo resta in sospeso.
+
+![L'uomo selvatico con Wren](../../../production/qa/evidence/creature-pipeline/homo-salvadego-vivo/incontro-2026-12-23.jpg)
 
 **Pagina.**
 - As found: "Wild by nature."

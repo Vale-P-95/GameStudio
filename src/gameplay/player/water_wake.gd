@@ -1,8 +1,9 @@
 ## Rings on the water under Wren's feet while she wades (effetti ambientali).
 ##
 ## The level writes `Player.water_surface_y` every physics tick (NAN when the
-## ground is dry). Each time Wren covers `stride` metres in water, one
-## WaterRipple is spawned on the surface where she stands.
+## ground is dry). Each time Wren covers `stride` metres in water, one ring starts
+## where she stands: in the water shader where the level has a WaterRippleField,
+## else as a WaterRipple laid on the surface.
 class_name WaterWake
 extends Node
 
@@ -32,7 +33,12 @@ func _physics_process(_delta: float) -> void:
 	_last = pos
 	if _travelled >= stride:
 		_travelled = fmod(_travelled, stride)
-		WaterRipple.spawn(player.get_parent(), Vector3(pos.x, surface, pos.z))
+		var at := Vector3(pos.x, surface, pos.z)
+		var field := WaterRippleField.find(get_tree())
+		if field != null:
+			field.add(at)
+		else:
+			WaterRipple.spawn(player.get_parent(), at)
 
 
 ## True when the feet at `feet_y` are under a surface at `surface_y` by a

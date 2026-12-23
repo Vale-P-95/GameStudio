@@ -12,6 +12,15 @@ const DROPS := 3000
 const REACH := 18.0
 const FALL_SPEED := 17.0
 const BED := "res://audio/ambience/amb_forest_rain_01.ogg"
+const DRIZZLE_BEDS: Array[String] = [
+	"res://audio/ambience/amb_rain_drizzle_01.ogg", "res://audio/ambience/amb_rain_drizzle_02.ogg"
+]
+const INDOOR_BED := "res://audio/ambience/amb_rain_indoor_01.ogg"
+## Lighter than this it is a drizzle.
+const DRIZZLE_UNDER := 0.45
+const THUNDER_NEAR := "res://audio/sfx/sfx_thunder_near_%02d.wav"
+## Share of the strikes that fall close by.
+const NEAR_CHANCE := 0.25
 const THUNDER := "res://audio/sfx/sfx_thunder_far_%02d.wav"
 ## Level of the rain bed at full storm (dB).
 const BED_DB := -3.0
@@ -29,6 +38,9 @@ var _thunder := AudioStreamPlayer.new()
 var _amount := 0.0
 var _until_thunder := THUNDER_PAUSE.x
 var _bolt := DirectionalLight3D.new()
+var _near := AudioStreamPlayer.new()
+var _indoors := false
+var _drizzle := 0
 
 
 func _init() -> void:
@@ -63,16 +75,43 @@ func set_amount(amount: float) -> void:
 	_drops.amount_ratio = clampf(amount, 0.0, 1.0)
 	(_wet.material_override as ShaderMaterial).set_shader_parameter("wetness", amount)
 	_amount = amount
+	_pick_bed()
 	_bed.volume_db = BED_DB + linear_to_db(clampf(amount, 0.01, 1.0))
 	if not is_inside_tree():
 		return
+	if not raining:
+		_drizzle = 1 - _drizzle
 	if raining and not _bed.playing:
 		_bed.play()
 	elif not raining:
 		_bed.stop()
 
 
+## Under a roof the rain is heard on the house, not in the open.
+func set_indoors(inside: bool) -> void:
+	_indoors = inside
+	_pick_bed()
+
+
+func _pick_bed() -> void:
+	var path := BED
+	if _indoors:
+		path = INDOOR_BED
+	elif _amount < DRIZZLE_UNDER:
+		path = DRIZZLE_BEDS[_drizzle]
+	if _bed.stream != null and _bed.stream.resource_path == path:
+		return
+	var bed: AudioStreamOggVorbis = load(path)
+	bed.loop = true
+	var was_playing := _bed.playing
+	_bed.stream = bed
+	if was_playing:
+		_bed.play()
+
+
 func _ready() -> void:
+	# Visits to houses tell the hush group when Wren goes in and out.
+	add_to_group(CreatureVoice.HUSH_GROUP)
 	if _amount > 0.01:
 		_bed.play()
 
@@ -91,6 +130,10 @@ func _add_sounds() -> void:
 	_thunder.stream = rolls
 	_thunder.bus = &"Ambience"
 	add_child(_thunder)
+	_near.name = "ThunderNear"
+	_near.stream = Sfx.takes(THUNDER_NEAR)
+	_near.bus = &"Ambience"
+	add_child(_near)
 
 
 func _storm(delta: float) -> void:
@@ -111,8 +154,10 @@ func _strike() -> void:
 		for peak: float in [1.0, 0.6]:
 			flash.tween_property(_bolt, "light_energy", BOLT_ENERGY * peak, 0.04)
 			flash.tween_property(_bolt, "light_energy", 0.0, 0.14)
-	await get_tree().create_timer(randf_range(BOLT_DELAY.x, BOLT_DELAY.y)).timeout
-	_thunder.play()
+	var close := randf() < NEAR_CHANCE
+	var delay := 0.15 if close else randf_range(BOLT_DELAY.x, BOLT_DELAY.y)
+	await get_tree().create_timer(delay).timeout
+	(_near if close else _thunder).play()
 
 
 static func _make_drops() -> GPUParticles3D:

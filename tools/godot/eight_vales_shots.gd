@@ -10,7 +10,7 @@ const VIEWS := {
 	"gola": [Vector3(4.0, 3.6, 151.0), Vector3(0.5, 53.0, 112.0), 58.0, "10.5"],
 	"gola_alta": [Vector3(-1.0, 44.0, 176.0), Vector3(1.0, 52.0, 118.0), 52.0, "10.5"],
 	"gola_scale": [Vector3(13.5, 1.8, 139.0), Vector3(-1.0, 53.0, 116.0), 78.0, "10.5"],
-	"gola_ponte": [Vector3(-2.0, 7.6, 112.4), Vector3(-2.0, 42.0, 150.0), 75.0, "10.5"],
+	"gola_ponte": [Vector3(-2.0, 9.8, 112.4), Vector3(-2.0, 42.0, 150.0), 75.0, "10.5"],
 	"gola_salita": [Vector3(6.0, 1.8, 110.0), Vector3(-2.0, 62.0, 96.0), 80.0, "10.5"],
 	# The village from the rice terraces, as in its concept, from the air and from its street.
 	"borgo": [Vector3(3.0, 8.0, 15.0), Vector3(12.0, 85.0, -24.0), 58.0, "9.5"],
@@ -20,7 +20,7 @@ const VIEWS := {
 	"risaie": [Vector3(-34.0, 3.0, 56.0), Vector3(4.0, 84.0, -14.0), 70.0, "9.5"],
 	"risaie_alte": [Vector3(-24.0, 14.0, 66.0), Vector3(-34.0, 66.0, 26.0), 65.0, "9.5"],
 	"nuvole": [Vector3(33.0, 2.6, 46.0), Vector3(140.0, 74.0, -20.0), 72.0, "16.5"],
-	"cresta": [Vector3(25.0, 1.8, -118.0), Vector3(6.0, 86.0, -20.0), 70.0, "17.6"],
+	"cresta": [Vector3(20.0, 1.8, -112.0), Vector3(6.0, 86.0, -20.0), 70.0, "17.6"],
 }
 
 
@@ -56,8 +56,11 @@ func _ready() -> void:
 		var view: Array = VIEWS[view_name]
 		camera.fov = view[2]
 		await _set_light(world, view[3])
-		# The Compatibility renderer of these shots turns the glow into a dark frame.
-		world.environment.glow_enabled = false
+		# As in the game, but the Compatibility renderer turns the glow into a dark frame.
+		world.environment.glow_enabled = (
+			RenderingServer.get_current_rendering_method() == "forward_plus"
+			and OS.get_environment("SHOTS_LOW") != "1"
+		)
 		camera.global_position = _above(world, view[0])
 		camera.look_at(view[1])
 		for i in 4:
