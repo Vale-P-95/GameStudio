@@ -11,11 +11,20 @@ const DIR := "res://audio/sfx/sfx_sasabonsam_%s_%02d.wav"
 ## Sounds of each clip: second, sound, level in dB.
 const CUES: Dictionary[StringName, Array] = {
 	Sasabonsam.AMBUSH: [[0.0, &"ambush", -4.0]],
+	Sasabonsam.LURKING: [[1.6, &"hook_click", -6.0]],
 	Sasabonsam.PERCH_HIT: [[0.3, &"chain", -6.0]],
+	Sasabonsam.GRAB: [[0.85, &"grab_snap", 0.0]],
 	Sasabonsam.DIVE: [[0.7, &"dive_fall", 0.0], [1.86, &"dive_land", 2.0]],
-	Sasabonsam.DESCEND: [[0.6, &"climb", -4.0], [3.3, &"dive_land", -8.0]],
+	Sasabonsam.DESCEND: [[0.5, &"descend", 0.0], [3.3, &"dive_land", -8.0]],
 	Sasabonsam.CLIMB: [[1.12, &"climb", 0.0], [2.45, &"climb", -3.0]],
-	Sasabonsam.FALL: [[1.54, &"back_fall", 3.0], [3.5, &"getup", 0.0], [5.7, &"rage", 0.0]],
+	Sasabonsam.FALL:
+	[
+		[0.1, &"falling", 0.0],
+		[1.54, &"back_fall", 3.0],
+		[3.5, &"getup", 0.0],
+		[5.7, &"rage", 0.0],
+	],
+	Sasabonsam.RAKE: [[0.74, &"claw", 0.0]],
 	Sasabonsam.SLAM: [[1.15, &"slam", 0.0]],
 	Sasabonsam.YIELD: [[0.2, &"yield", 0.0]],
 }

@@ -105,6 +105,8 @@ func test_whoever_walks_out_comes_back_where_they_walked_in() -> void:
 	assert_float(_world.environment.fog_depth_end).is_less(6.0)
 	_go(edge - Vector2(1.0, 0.0))
 	assert_int(_scenes.laps).is_equal(1)
+	# And something is heard far off, from where the next clue is.
+	assert_object(_scenes._far_sound.stream).is_not_null()
 	var at := Vector2(_world.player.position.x, _world.player.position.z)
 	assert_float(at.distance_to(_scenes.start)).is_less(0.5)
 	for i in 40:

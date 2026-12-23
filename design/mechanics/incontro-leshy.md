@@ -58,12 +58,12 @@ In tutti e due i casi `leshy_path_open = true` e il giro finisce. Al ceppo compa
 
 `src/gameplay/creatures/leshy/leshy.gd` (gesti, crescita, passo), `src/levels/cedar_deep/leshy_scenes.gd` (giro, visite, patto), `leshy_clues.gd` (indizi), `leshy_mist.gd` (nebbia), `data/leshy_woodcutters.json` (i tre boscaioli).
 
-Suoni già in uso: `sfx_leshy_presence_01`, `sfx_leshy_laugh_01`, `sfx_leshy_path_turn_01`. Suoni attesi, che entrano da soli quando ci sono i file: `sfx_leshy_struck_01` (0,05 s di `Part`), `sfx_leshy_sniff_01` (4,1 s di `Regard`), `sfx_leshy_step_01` (0,6 e 1,9 s di `StepAside`).
+Suoni: `sfx_leshy_presence_01`, `_laugh_01`, `_path_turn_01`, e i tre scelti da Valerio il 23 dicembre, `_struck_01` (0,05 s di `Part`), `_sniff_01` (4,1 s di `Regard`), `_step_01` (0,6 e 1,9 s di `StepAside`). A ogni ritorno sulla strada se ne sente uno lontano, a turno, dalla parte dell'indizio da trovare: `_woodpecker_01`, `_brook_01`, e `_voices_01` quando ci sarà.
 
 ## Differenze dal progetto, da decidere
 
 - **Il cappotto "in qualunque punto del giro"**: oggi si gira al ceppo o al cappotto appeso, perché Wren non ha ancora un gesto suo per farlo ovunque, né un cappotto che si veda al rovescio.
 - **Quattro indizi e non sei**: il [level design](../levels/cedar-deep/cedar-deep-level-design.md) §3.2 ne elenca sei. Mancano il segno d'ascia e le voci dei boscaioli, che è un suono; il muschio al contrario è diventato muschio strappato ad altezza d'uomo.
-- **Il suono che cambia a ogni giro** (picchio, ruscello, voci dei boscaioli): mancano i tre suoni; oggi si sente il sentiero che gira.
+- **Le voci dei boscaioli** tra i suoni dei giri: da rifare; entrano da sole quando c'è il file.
 - **Il pane** non consuma un oggetto: nessun personaggio vende ancora pane e sale, e il giro non deve bloccare chi ne è privo.
 - **I boscaioli e la moglie** usano figure dei villaggi, in attesa di figure loro.

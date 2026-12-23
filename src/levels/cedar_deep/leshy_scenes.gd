@@ -18,6 +18,15 @@ const SCRIPT_PATH := "res://src/data/dialogue/act2_cedar_deep.dialogue"
 const PEOPLE_PATH := "res://src/levels/cedar_deep/data/leshy_woodcutters.json"
 const BREAD := "res://assets/art/3d/environments/cedar_deep/leshy_clues/leshy_bread_and_salt.glb"
 const PATH_TURN := "res://audio/sfx/sfx_leshy_path_turn_01.wav"
+## Something far off that Wren hears each time the path turns, never the same twice in a row: it
+## comes from the clue still to be found. How far (m), and how long after the mist opens (s).
+const LAP_SOUNDS: Array[String] = [
+	"res://audio/sfx/sfx_leshy_woodpecker_01.wav",
+	"res://audio/sfx/sfx_leshy_brook_01.wav",
+	"res://audio/sfx/sfx_leshy_voices_01.wav",
+]
+const LAP_SOUND_FROM := 24.0
+const LAP_SOUND_AFTER := 2.2
 const CREATURE := &"leshy"
 const MEETING := "c5_leshy"
 const WIFE_TALK := "c5_leshy_wife"
@@ -107,6 +116,8 @@ var _pointing := false
 var _swing := -1.0
 var _wren: Node3D
 var _turn_sound: AudioStreamPlayer
+var _far_sound: AudioStreamPlayer3D
+var _lap_sounds: Array[AudioStream] = []
 var _cutters: VillageLife
 var _rng := RandomNumberGenerator.new()
 
@@ -250,6 +261,14 @@ func _build(arena: Dictionary) -> void:
 	_turn_sound.bus = &"SFX"
 	_turn_sound.stream = load(PATH_TURN) if ResourceLoader.exists(PATH_TURN) else null
 	add_child(_turn_sound)
+	_far_sound = AudioStreamPlayer3D.new()
+	_far_sound.bus = &"SFX"
+	_far_sound.unit_size = 14.0
+	_far_sound.max_distance = 90.0
+	add_child(_far_sound)
+	for path in LAP_SOUNDS:
+		if ResourceLoader.exists(path):
+			_lap_sounds.append(load(path))
 	_rng.seed = 52
 
 
@@ -302,10 +321,21 @@ func _carry_back() -> void:
 	_place_wren(_ground(start), Vector3(ahead.x, 0.0, ahead.y))
 	_last = start
 	_turn_sound.play()
+	_sound_far_off(start + ahead * LAP_SOUND_FROM)
 	if man.here:
 		man.vanish()
 	_away = 3.0
 	carried_back.emit(laps)
+
+
+func _sound_far_off(at: Vector2) -> void:
+	if _lap_sounds.is_empty():
+		return
+	_far_sound.stream = _lap_sounds[(laps - 1) % _lap_sounds.size()]
+	_far_sound.position = _ground(at) + Vector3.UP * 3.0
+	var later := create_tween()
+	later.tween_interval(LAP_SOUND_AFTER)
+	later.tween_callback(_far_sound.play)
 
 
 func _place_wren(at: Vector3, ahead: Vector3) -> void:

@@ -364,7 +364,7 @@ Legenda colonne:
 
 ### Sasabonsam con scheletro e fate leggere (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 17 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
-- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) e cinque suoni del legno sintetizzati (`tools/audio/bough_crack.py`, `audio/sfx/sfx_sasabonsam_bough_*.wav`), provvisori. Nessuna generazione, nessun credito.
+- Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) ; i suoni del legno, prima sintetici, sono stati sostituiti lo stesso giorno (riga sotto). Nessuna generazione, nessun credito.
 
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
@@ -372,5 +372,5 @@ Legenda colonne:
 ### Leshy con scheletro e oggetti dei suoi indizi (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 11 clip scritti in Blender e numpy sul modello già registrato (`assets/art/concept/creatures/leshy/README.md`); quattro oggetti costruiti e simulati in Blender (`assets/art/3d/environments/cedar_deep/leshy_clues/`, script `tools/creature_pipeline/examples/leshy/indizi.py`); ritratto dei dialoghi `assets/ui/portraits/wife.png` scattato in Godot da una figura già registrata.
 
-### Suoni di Sasabonsam e uomo selvatico (23/12/2026)
-- 29 suoni `audio/sfx/sfx_sasabonsam_*.wav` e 2 `audio/sfx/sfx_wild_man_*.wav`, ElevenLabs `eleven_text_to_sound_v3` (influenza 0,5), scelti da Valerio tra le versioni generate nella notte 22-23/12. I creak e snap del ramo sostituiscono i sintetici. Prompt completi in `assets/ai-generated/prompts/audio-sasabonsam-uomo-selvatico-2026-12-23.md`.
+### Suoni di Sasabonsam, uomo selvatico e leshy (23/12/2026)
+- 37 suoni `audio/sfx/sfx_sasabonsam_*.wav`, 3 `sfx_wild_man_*.wav` e 5 `sfx_leshy_*.wav` (struck, sniff, step, woodpecker, brook), ElevenLabs `eleven_text_to_sound_v3` (influenza 0,5), scelti da Valerio tra le versioni generate il 22 e 23/12. Creak, snap e thud del ramo sostituiscono i sintetici. Prompt completi in `assets/ai-generated/prompts/audio-sasabonsam-uomo-selvatico-2026-12-23.md`.
