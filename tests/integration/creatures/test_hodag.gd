@@ -172,3 +172,11 @@ func test_breaking_the_tail_tip_hides_it_and_keeps_every_attack() -> void:
 		. is_false()
 	)
 	assert_float(_hodag.cooldowns.get(&"hodag_charge", 0.0)).is_less(INF)
+
+
+func test_it_waits_in_its_place_until_the_ground_has_collision() -> void:
+	# The terrain has collision just around Wren: far from her there is nothing under its feet.
+	_hodag.global_position = Vector3(4000.0, 40.0, 4000.0)
+	_hodag.velocity = Vector3.ZERO
+	await PhysicsTicks.run(self, 60)
+	assert_float(_hodag.global_position.y).is_equal_approx(40.0, 0.01)

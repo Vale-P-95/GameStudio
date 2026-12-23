@@ -19,6 +19,7 @@ Costruiti da script, senza crediti. Ogni modello ha tre livelli di dettaglio (`_
 | `tree_cedar_log_a`, `_b` | 1, 4 | tronchi caduti con funghi a mensola |
 | `tree_cedar_root_a`, `_b` | 1, 6 | radici che attraversano il suolo |
 | `tree_cedar_axe` | 1 | ascia piantata, per la fila di Humbaba |
+| `tree_cedar_bough` | 1 | ramo secco spezzato su cui sta il Sasabonsam (`make_bough.py`) |
 | `tree_alder_high_a`, `_b` | 3, 9 | ontani alti di Stillmere: tronco nudo e contorto, chioma rada, radici ad arco sull'acqua |
 | `tree_alder_a`, `_b`, `tree_alder_lean_a`, `tree_alder_tall_a`, `_b`, `tree_alder_bush_a` | nel `.json` | ontani della palude, piegati, da riva e in cespuglio |
 | `tree_alder_stump_a`, `_log_a`, `_root_a` | nel `.json` | ceppi con i ricacci, tronchi caduti, radici |

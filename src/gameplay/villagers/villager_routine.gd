@@ -376,8 +376,22 @@ func _seconds(value: Variant) -> float:
 
 
 func _on_ground(at: Vector2) -> Vector3:
-	var floor_y: float = person["y"] if person.has("y") else float(height_at.call(at.x, at.y))
+	var floor_y: float = person["y"] if person.has("y") else ground_height(height_at, at)
 	return Vector3(at.x, floor_y, at.y)
+
+
+## Height of the ground between the points of the terrain, on the same triangles one sees and
+## walks on: read directly, the terrain gives one height per metre and slopes become steps.
+static func ground_height(heights: Callable, at: Vector2) -> float:
+	var cell := at.floor()
+	var in_cell := at - cell
+	var near: float = heights.call(cell.x, cell.y)
+	var far: float = heights.call(cell.x + 1.0, cell.y + 1.0)
+	if in_cell.x > in_cell.y:
+		var east: float = heights.call(cell.x + 1.0, cell.y)
+		return near + (east - near) * in_cell.x + (far - east) * in_cell.y
+	var south: float = heights.call(cell.x, cell.y + 1.0)
+	return near + (south - near) * in_cell.y + (far - south) * in_cell.x
 
 
 func _body_on(on: bool) -> void:
