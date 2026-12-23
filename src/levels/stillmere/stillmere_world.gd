@@ -543,6 +543,7 @@ func _build_village() -> void:
 	add_child(root)
 	root.add_child(LandingStone.create(layout.poi_position("S04a")))
 	LandSpot.add_stilt_village(root, layout.poi_position("S04c") + Vector3.UP * 2.0)
+	LandSpot.add_shrine(root, layout.poi_position("S09b") + Vector3.UP * 2.0)
 
 
 ## A modelled prop (glb) on a box collider. The model origin is its centre on the ground;

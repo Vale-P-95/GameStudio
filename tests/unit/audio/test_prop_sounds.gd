@@ -1,0 +1,23 @@
+extends GdUnitTestSuite
+
+const PROPS := "res://assets/art/3d/environments/hollow_plains/interiors/props.json"
+
+
+func test_every_kind_in_the_rooms_has_a_sound() -> void:
+	var kinds: Dictionary = InteriorRoom.load_data(PROPS)
+	for label: String in kinds:
+		var kind := StringName(String(kinds[label]["kind"]))
+		(
+			assert_str(PropSounds.format_for(kind, label, false))
+			. override_failure_message(label)
+			. is_not_empty()
+		)
+
+
+func test_pewter_tankards_ring_and_wooden_ones_knock() -> void:
+	assert_str(PropSounds.format_for(&"tankard", "tankard_pewter_03", true)).contains("metal_set")
+	assert_str(PropSounds.format_for(&"tankard", "tankard_staves_01", true)).contains("wood_set")
+
+
+func test_unknown_kind_is_silent() -> void:
+	assert_str(PropSounds.format_for(&"anvil", "anvil_00", false)).is_empty()

@@ -134,7 +134,7 @@ func _go(id: String) -> void:
 
 func _show_line() -> void:
 	_stage.show()
-	UiSounds.play(self, "wren_page_turn")
+	UiSounds.play(self, "ui_dialogue")
 	var spoken := not _line.character.is_empty()
 	_ribbon.visible = spoken
 	_portrait.visible = spoken

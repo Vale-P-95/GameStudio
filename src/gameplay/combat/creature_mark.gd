@@ -43,6 +43,7 @@ static func apply(
 		mark = CreatureMark.new()
 		mark.ammo = kind
 		target.add_child(mark)
+		Sfx.play_at(target, hit_point, "res://audio/sfx/sfx_combat_mark_%02d.wav")
 	mark.time_left = kind.mark_time
 	mark._place_stain(hit_point, flight)
 	return mark

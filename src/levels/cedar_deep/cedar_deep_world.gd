@@ -86,7 +86,11 @@ const SASABONSAM_SCENE := "res://src/gameplay/creatures/sasabonsam/sasabonsam.ts
 ## the platform and the crown, so that his head shows against the wood.
 const SASABONSAM_PERCH := 2.6
 const AUDIO_DIR := "res://audio/"
-const FIRE_BEDS := ["ambience/amb_seven_fires_01.ogg", "ambience/amb_seven_fires_02.ogg"]
+const FIRE_BEDS := [
+	"ambience/amb_seven_fires_01.ogg",
+	"ambience/amb_seven_fires_02.ogg",
+	"ambience/amb_hearth_01.ogg",
+]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"

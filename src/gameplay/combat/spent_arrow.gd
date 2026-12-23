@@ -37,4 +37,5 @@ func _physics_process(delta: float) -> void:
 	if archer == null or quiver == null or not is_instance_valid(archer):
 		return
 	if archer.global_position.distance_to(global_position) <= REACH and quiver.give_back(ammo):
+		Sfx.play_at(get_parent(), global_position, "res://audio/wren/wren_arrow_pickup_%02d.wav")
 		queue_free()

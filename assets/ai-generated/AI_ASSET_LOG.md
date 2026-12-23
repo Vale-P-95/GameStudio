@@ -363,6 +363,58 @@ Legenda colonne:
   - job `c2e4f549-34ff-43f6-9f59-5fb538a916fc`, immagine `8c462c83-c4ab-45c3-b17d-fe4c38941d20`: fotogrammi 0, 20, 30, 36.
   - job `0c2977ed-e9c3-4701-b15c-45deab2c558c`, immagine `6aed7f1c-53cd-498b-b54c-661999d0ed6f`: fotogrammi 15, 25, 28, 40.
 
+
+## Suoni scelti da Valerio il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+
+Convertiti in WAV mono 44,1 kHz (effetti) o OGG (ambienti) e portati al livello dei suoni già nel gioco.
+
+| Gruppo | File | Prompt |
+| --- | --- | --- |
+| bow_draw | `audio/wren/wren_bow_draw_NN` (versioni 1, 2) | A wooden hunting bow drawn slowly: dry yew creaking and bending, waxed hemp string tightening, leather glove friction, tension rising to the end, low wood groan plus thin high fibre ticks. No release. Dry close isolated game SFX, instant attack, no music, no voice. |
+| bow_release | `audio/wren/wren_bow_release_NN` (versioni 3) | A wooden bow loosing an arrow: sharp low string thump, short wood snap, fast airy whoosh of the shaft leaving, no impact. Punchy mids, crisp. Dry close isolated game SFX, instant attack, no music, no voice. |
+| arrow_wood | `audio/wren/wren_arrow_wood_NN` (versioni 3) | An arrow striking a thick wooden post: solid dull thock, short shaft quiver buzzing and dying. Low mids weight, crisp transient. Dry close isolated game SFX, instant attack, no music, no voice. |
+| arrow_flesh | `audio/wren/wren_arrow_flesh_NN` (versioni 1, 2, 3) | An arrow hitting a large beast's thick hide: muffled padded thud with a leathery snap, restrained, no gore, no animal cry. Dry close isolated game SFX, instant attack, no music, no voice. |
+| arrow_pickup | `audio/wren/wren_arrow_pickup_NN` (versioni 1) | Pulling a spent arrow out of wood and sliding it into a leather quiver: small wooden creak, soft leather slide, light clack. Dry close isolated game SFX, instant attack, no music, no voice. |
+| stone_ground | `audio/wren/wren_stone_ground_NN` (versioni 2, 3) | A thrown pebble landing on packed earth and grass: short dull tap, two tiny bounces, a few grains. Dry close isolated game SFX, instant attack, no music, no voice. |
+| blade_hit_light | `audio/wren/wren_blade_hit_NN` (versioni 2, 3) | A short blade striking tough hide: quick slicing snap with a small padded thud, clean, no gore, no voice. Dry close isolated game SFX, instant attack, no music, no voice. |
+| coat_swish | `audio/wren/wren_coat_NN` (versioni 3) | A heavy waxed wool coat flaring as the wearer spins: one broad cloth swoosh with a small buckle tick. Dry close isolated game SFX, instant attack, no music, no voice. |
+| wren_down | `audio/wren/wren_down_NN` (versioni 1) | A traveller collapsing: knees and body falling on earth, coat settling, a notebook slapping shut, ink drops, slow and quiet. No voice. Dry close isolated game SFX, instant attack, no music, no voice. |
+| charge_ready | `audio/wren/wren_charge_ready_NN` (versioni 2) | A weapon fully charged: one tight rising creak ending in a clear small metallic tick, readable over combat. Dry close isolated game SFX, instant attack, no music, no voice. |
+| skill_lunge | `audio/wren/wren_skill_lunge_NN` (versioni 3) | A charged lunge: short gathering leather creak, explosive forward rush of air and cloth, pointed steel drive at the end. Dry close isolated game SFX, instant attack, no music, no voice. |
+| skill_knockdown | `audio/wren/wren_skill_knockdown_NN` (versioni 3) | A knockdown blow: heavy wooden shaft swinging low, massive dull smash, ground thump and dust settling. Dry close isolated game SFX, instant attack, no music, no voice. |
+| skill_pagestrike | `audio/wren/wren_skill_pagestrike_NN` (versioni 1, 2) | A magic strike made of paper and ink: pages fluttering fast, one wet ink slap, a sharp quill scratch accent, no sparkle synth. Dry close isolated game SFX, instant attack, no music, no voice. |
+| skill_sweep | `audio/wren/wren_skill_sweep_NN` (versioni 1, 2) | A wide horizontal weapon sweep: long heavy air whoosh from left to right with blade ring at the edge. Dry close isolated game SFX, instant attack, no music, no voice. |
+| step_gravel | `audio/wren/wren_step_gravel_NN` (versioni 1, 3) | One leather boot footstep on a gravel and cobble country road: compact crunch, small stones shifting. Dry close isolated game SFX, instant attack, no music, no voice. |
+| step_leaves | `audio/wren/wren_step_leaves_NN` (versioni 1, 3) | One leather boot footstep on a thick carpet of dry cedar needles and leaves: soft crisp crunch. Dry close isolated game SFX, instant attack, no music, no voice. |
+| step_snow | `audio/wren/wren_step_snow_NN` (versioni 2, 3) | One leather boot footstep compressing cold fresh snow: tight squeaky crunch. Dry close isolated game SFX, instant attack, no music, no voice. |
+| step_ice | `audio/wren/wren_step_ice_NN` (versioni 2) | One leather boot footstep on hard thick ice: short hard tap with a tiny glassy creak. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_tick | `audio/wren/ui_scroll_NN` (versioni 3) | A very soft single paper tick for moving between menu entries: fingertip on parchment, tiny, subtle. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_open | `audio/wren/ui_open_NN` (versioni 3) | Unrolling a small sheet of parchment to open a menu: soft crisp paper unfurl, gentle. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_tab | `audio/wren/ui_tab_NN` (versioni 2) | Flipping a thick notebook tab page: one quick crisp flick. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_dialogue | `audio/wren/ui_dialogue_NN` (versioni 1, 2) | Tiny quill tip touch on paper to advance a dialogue line, soft, unobtrusive. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_item | `audio/wren/ui_item_NN` (versioni 1) | Receiving an item: small cloth pouch drop with a light wooden click and a warm paper rustle. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_entry | `audio/wren/ui_bestiary_page_NN` (versioni 1, 3) | A new bestiary page written: pages turning, quill scratching quickly, ink absorbing, ending in a gentle paper tap. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_marker | `audio/wren/ui_map_pin_NN` (versioni 1, 3) | Placing a marker on a paper map: a small wooden pin pushed into parchment. Dry close isolated game SFX, instant attack, no music, no voice. |
+| ui_save | `audio/wren/ui_save_NN` (versioni 2) | A leather notebook closed and its strap tied: soft thud, strap creak, small buckle tick. Dry close isolated game SFX, instant attack, no music, no voice. |
+| bell_hit | `audio/sfx/sfx_bell_hit_NN` (versioni 3) | A small old bronze bell on a roadside post struck once by a stone: clear warm strike, rich slightly uneven partials, long natural decay, outdoors. Dry close isolated game SFX, instant attack, no music, no voice. |
+| posture_break | `audio/sfx/sfx_combat_posture_break_NN` (versioni 1, 2) | A large creature's balance breaking: a dry wooden crack, heavy stumble thud, short dust. Clear reward cue, no voice. Dry close isolated game SFX, instant attack, no music, no voice. |
+| creature_yield | `audio/sfx/sfx_combat_yield_NN` (versioni 2) | A wild creature giving up the fight: a long slow exhale of air through a big chest, body settling down on earth, a soft page rustle. Calm, relieved, no words. Dry close isolated game SFX, instant attack, no music, no voice. |
+| mark_apply | `audio/sfx/sfx_combat_mark_NN` (versioni 1, 2) | An ink mark stamped onto a target: thick wet ink dab, a quick quill flick, tiny low thump. Dry close isolated game SFX, instant attack, no music, no voice. |
+| work_hammer | `audio/sfx/sfx_work_anvil_NN` (versioni 1) | A village smith hammering hot iron twice on an anvil: ringing hits with short bounce. Dry close isolated game SFX, instant attack, no music, no voice. |
+| work_chop | `audio/sfx/sfx_work_chop_NN` (versioni 1, 2, 3) | An axe splitting a log on a chopping block: sharp woody crack and two halves dropping. Dry close isolated game SFX, instant attack, no music, no voice. |
+| work_broom | `audio/sfx/sfx_work_broom_NN` (versioni 1) | A straw broom sweeping a stone doorstep, two slow strokes, dry bristles. Dry close isolated game SFX, instant attack, no music, no voice. |
+| work_hoe | `audio/sfx/sfx_work_hoe_NN` (versioni 1, 2, 3) | A hoe striking and dragging through dry field soil: dull chop, clods crumbling. Dry close isolated game SFX, instant attack, no music, no voice. |
+| work_loom | `audio/sfx/sfx_work_loom_NN` (versioni 3) | A wooden hand loom: shuttle sliding through threads and the beater knocking twice. Dry close isolated game SFX, instant attack, no music, no voice. |
+| thunder_close | `audio/sfx/sfx_thunder_near_NN` (versioni 2, 3) | A close lightning strike: sharp splitting crack then a deep rolling boom with long rumbling tail. No rain. Dry close isolated game SFX, instant attack, no music, no voice. |
+| rain_light | `audio/ambience/amb_rain_drizzle_NN` (versioni 1, 2) | Light drizzle over open grass and a village: fine soft rain, sparse drips from eaves, gentle air. Seamless loop, stereo, even level. No music, no voices. |
+| rain_roof | `audio/ambience/amb_rain_indoor_NN` (versioni 2) | Steady rain heard from inside a small wooden house: muffled patter on a thatched and shingle roof, a drip in a gutter outside. Seamless loop, stereo, even level. No music, no voices. |
+| amb_eight_vales | `audio/ambience/amb_eight_vales_NN` (versioni 2) | Terraced green valley with bamboo: clear water running through stone channels, bamboo knocking and rustling in breeze, distant waterfall, small birds. Seamless loop, stereo, even level. No music, no voices. |
+| amb_floe | `audio/ambience/amb_floe_NN` (versioni 2) | Frozen northern hunters' shore: cold steady wind, sea lapping under ice plates, slow deep ice creaks, a few far seabirds, drying racks tapping. Seamless loop, stereo, even level. No music, no voices. |
+| amb_plains_village | `audio/ambience/amb_plains_village_NN` (versioni 1) | Small farming village in dry golden hills by day: far hens and a goat, wooden gate creaking, breeze in thatch, distant tools. No speech. Seamless loop, stereo, even level. No music, no voices. |
+| hearth | `audio/ambience/amb_hearth_NN` (versioni 2) | A small cosy wood fire in a stone hearth: warm steady crackle, soft flame flutter, tiny embers popping. Seamless loop, stereo, even level. No music, no voices. |
+
+Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio/rifatti/elenco.md`): `wren_arrow_stone`, `wren_sling_whirl`, `wren_blade_heavy`, `wren_perfect_dodge`, `wren_ladder`, `ui_close`, `ui_skill`, `amb_shrine`.
+
 ### Sasabonsam con scheletro e fate leggere (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 17 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
 - Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) e cinque suoni del legno sintetizzati (`tools/audio/bough_crack.py`, `audio/sfx/sfx_sasabonsam_bough_*.wav`), provvisori. Nessuna generazione, nessun credito.

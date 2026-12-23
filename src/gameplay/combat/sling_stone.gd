@@ -86,6 +86,8 @@ func _on_hit(info: DamageInfo) -> void:
 	var struck := info.target as Node3D
 	if ammo != null and ammo.marks() and struck != null and struck.is_in_group(LockOn.GROUP):
 		CreatureMark.apply(struck, ammo, global_position, velocity)
+	if _is_arrow() and struck != null and struck.is_in_group(LockOn.GROUP):
+		Sfx.play_at(get_parent(), global_position, "res://audio/wren/wren_arrow_flesh_%02d.wav")
 	queue_free()
 
 
@@ -93,17 +95,32 @@ func _on_hit(info: DamageInfo) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is SlingTarget:
 		(body as SlingTarget).strike(global_position, velocity)
-	if PlayerSounds.step_for(String(body.name), false) == &"wren_step_wood":
-		var knock := AudioStreamPlayer3D.new()
-		knock.stream = load("res://audio/sfx/sfx_stone_wood_01.wav")
-		knock.bus = &"SFX"
-		knock.finished.connect(knock.queue_free)
-		get_parent().add_child(knock)
-		knock.global_position = global_position
-		knock.play()
+	_sound_on(body)
 	if ammo != null and ammo.recoverable and ammo.scene != null and not body is SlingTarget:
 		SpentArrow.plant(self, global_position, get_parent())
 	queue_free()
+
+
+func _is_arrow() -> bool:
+	return ammo != null and ammo.scene != null
+
+
+## What the shot sounds like where it stops.
+func _sound_on(body: Node3D) -> void:
+	var struck := PlayerSounds.step_for(String(body.name), false)
+	var wood := struck == &"wren_step_wood"
+	var format := ""
+	if _is_arrow():
+		if wood:
+			format = "res://audio/wren/wren_arrow_wood_%02d.wav"
+		elif struck == &"wren_step_stone":
+			format = "res://audio/wren/wren_arrow_stone_%02d.wav"
+	elif wood:
+		format = "res://audio/sfx/sfx_stone_wood_%02d.wav"
+	elif not body is SlingTarget:
+		format = "res://audio/wren/wren_stone_ground_%02d.wav"
+	if format != "":
+		Sfx.play_at(get_parent(), global_position, format)
 
 
 func _physics_process(delta: float) -> void:
