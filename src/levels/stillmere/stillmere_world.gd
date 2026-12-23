@@ -128,6 +128,8 @@ var dressing: LandDressing
 var ground := LandGround.new()
 ## Tint of the bare stone of the buildings (see KitSurface.set_stone_tint).
 var stone_tint := Vector3.ONE
+## Atlas that dresses all the kit pieces here (see KitSurface.set_place_atlas).
+var kit_atlas := ""
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -151,6 +153,7 @@ func _ready() -> void:
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	KitSurface.set_stone_tint(stone_tint)
+	KitSurface.set_place_atlas(kit_atlas)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
@@ -170,6 +173,10 @@ func _ready() -> void:
 	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
+
+
+func _exit_tree() -> void:
+	KitSurface.set_place_atlas("")
 
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.

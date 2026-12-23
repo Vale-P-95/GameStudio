@@ -5,6 +5,8 @@
 shader_type spatial;
 render_mode cull_disabled;
 
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/ground_patches.gdshaderinc"
 #include "res://assets/art/shaders/water_waves.gdshaderinc"
@@ -60,6 +62,7 @@ void vertex() {
 	if (fade_in.y > 0.0) {
 		shown *= smoothstep(fade_in.x, fade_in.y, away + (v_tone - 0.5) * (fade_in.y - fade_in.x));
 	}
+	shown *= far_shown(root, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	// Nothing stands right in front of the eye: the whole patch lies down when it comes close.
 	vec3 near_point = MODEL_MATRIX[3].xyz;
 	near_point.y += clamp(CAMERA_POSITION_WORLD.y - near_point.y, 0.0, 1.6);

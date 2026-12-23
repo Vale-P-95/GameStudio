@@ -47,6 +47,7 @@ const SEA_LOOK := {
 	"sky_shine": 0.32,
 	"foam_distance": 0.34,
 	"foam_strength": 0.9,
+	"glitter": 1.0,
 	"wave_scale": 0.07,
 	"wave_strength": 0.85,
 	"fresnel_strength": 0.24,
@@ -70,6 +71,7 @@ func _init() -> void:
 	landing_path = ""
 	spawn_poi = "N01"
 	start_preset = "narrows_noon"
+	kit_atlas = "narrows"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_PATH

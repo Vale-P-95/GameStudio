@@ -15,6 +15,12 @@ const LOOSE := {
 	"marsh_net_rack": 9.0,
 	"marsh_laundry": 7.0,
 	"marsh_reed_boat": 14.0,
+	"marsh_boat_heron": 4.0,
+	"marsh_boat_fisher": 6.0,
+	"marsh_boat_awning": 6.0,
+	"marsh_boat_raft": 6.0,
+	"marsh_boat_skiff": 8.0,
+	"marsh_mooring_cluster": 180.0,
 }
 ## Built things that must keep their measures: only the weathering changes.
 const WEATHERED: Array[String] = [
@@ -25,6 +31,8 @@ const WEATHERED: Array[String] = [
 	"marsh_boat_shop",
 	"marsh_smokehouse",
 	"marsh_pier_4",
+	"marsh_pier_nets",
+	"marsh_jetty_narrow",
 	"marsh_catwalk_6",
 	"marsh_walkway_high",
 ]

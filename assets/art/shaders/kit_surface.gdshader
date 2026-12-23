@@ -6,6 +6,8 @@
 shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
 uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D orm_atlas : hint_default_white, filter_linear_mipmap_anisotropic;
@@ -26,6 +28,8 @@ uniform sampler2D mineral_relief : filter_linear_mipmap_anisotropic, repeat_enab
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
 // How far the day has dried the street (0 the wet night, 1 noon), set by WetStreet.
 global uniform float street_drying;
+// Timber that water runs over, such as a mill wheel (0 dry, 1 soaked).
+uniform float soaked : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 sky_in_water : source_color = vec3(0.30, 0.40, 0.72);
 uniform float grain_colour : hint_range(0.0, 2.0) = 1.0;
 uniform float wood_boost : hint_range(0.0, 2.0) = 1.4;
@@ -37,6 +41,7 @@ uniform float fade_to = 14.0;
 varying flat float stone_shift;
 varying vec3 ground_at;
 varying float facing_up;
+varying vec3 local_at;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -53,6 +58,8 @@ float noise(vec2 p) {
 }
 
 void vertex() {
+	local_at = VERTEX;
+	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	stone_shift = floor(hash(floor(MODEL_MATRIX[3].xz * 0.37)) * 8.0) / 8.0;
 	ground_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing_up = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y;
@@ -117,15 +124,34 @@ void fragment() {
 		pool = smoothstep(0.44, 0.54, spread) * wet * (1.0 - 0.85 * street_drying);
 	}
 	ALBEDO = base * mix(1.0, 0.56, damp) * mix(1.0, 0.35, pool);
-	ROUGHNESS = mix(mix(rough, 0.14 + rough * 0.18, damp), 0.02, pool);
-	SPECULAR = mix(0.5, 0.75, damp);
+	ROUGHNESS = mix(mix(rough, 0.26 + rough * 0.2, damp), 0.02, pool);
+	SPECULAR = mix(0.5, 0.65, damp);
 	METALLIC = orm.b;
 	AO = mix(1.0, orm.r, 0.6);
-	NORMAL_MAP = vec3(clamp(mix(relief, vec2(0.5), max(damp * 0.6, pool)), 0.0, 1.0), 1.0);
+	NORMAL_MAP = vec3(clamp(mix(relief, vec2(0.5), max(damp * 0.85, pool)), 0.0, 1.0), 1.0);
 	EMISSION = texture(glow_atlas, UV).rgb * glow_colour * glow_energy;
 	// Standing water lies flat over the round stones, or each one shines like a bead of glass.
-	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, pool * 0.85));
+	NORMAL = normalize(mix(
+			NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz,
+			max(pool * 0.97, damp * 0.55 * step(0.55, facing_up))));
 	// The sky in the water, seen at a slant: what makes a pool read as a pool at night.
 	float slant = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	EMISSION += sky_in_water * slant * (damp * 0.2 + pool);
+	// Running water on the timber only (wood strips and cut ends): dark, glossy streaks that run
+	// down, and green weed where it lingers. The water sheets of the same piece stay as they are.
+	vec2 cell = UV * 4096.0;
+	bool timber = cell.y < 1024.0 || (cell.y >= 3072.0 && cell.y < 3584.0 && cell.x >= 2048.0 && cell.x < 3072.0);
+	if (soaked > 0.0 && timber) {
+		float run = noise(vec2((local_at.x + local_at.z) * 11.0, local_at.y * 1.6));
+		float film = soaked * (0.65 + 0.35 * run);
+		// ragged patches broken into hanging threads and specks, not flat paint
+		float weed = noise(local_at.xy * 2.3 + local_at.z * 1.7);
+		float threads = noise(vec2((local_at.x + local_at.z) * 38.0, local_at.y * 7.0));
+		float specks = noise(local_at.xy * 55.0 + local_at.z * 41.0);
+		weed = smoothstep(0.55, 0.85, weed) * smoothstep(0.35, 0.75, threads * 0.65 + specks * 0.5) * soaked;
+		ALBEDO *= mix(1.0, 0.5, film);
+		ALBEDO = mix(ALBEDO, vec3(0.022, 0.050, 0.010) * (0.5 + specks), weed * 0.9);
+		ROUGHNESS = mix(ROUGHNESS, 0.18 + 0.40 * (1.0 - run) + weed * 0.35, film);
+		SPECULAR = mix(SPECULAR, 0.75, film);
+	}
 }

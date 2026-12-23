@@ -29,14 +29,14 @@ const BROOK_SOUND_STEP := 3
 const TINTS: Dictionary[int, Color] = {
 	0: Color(0.82, 0.76, 0.52),
 	LAYER_SLATE: Color(0.84, 0.98, 0.90),
-	LAYER_PATH: Color(0.86, 0.84, 0.78),
-	LAYER_MUD: Color(0.80, 0.86, 0.72)
+	LAYER_PATH: Color(0.70, 0.76, 0.84),
+	LAYER_MUD: Color(0.56, 0.66, 0.56)
 }
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"gorge": 4, "edge": 6, "crag": 5}
 const ROCK_LOOK := {
-	"rock_tint": Vector3(0.94, 1.15, 1.17),
-	"moss_gain": 0.16,
+	"rock_tint": Vector3(0.80, 1.06, 1.30),
+	"moss_gain": 0.24,
 	"moss_light": Color("#93A443"),
 	"moss_deep": Color("#3A5A34"),
 	"ink_color": Color("#2C3444"),
@@ -124,6 +124,15 @@ func _paint_ground() -> void:
 	var data := layout.data
 	for row: Array in data["lines"]["rice_rows"]:
 		ground.paint_line(row, 0.35, 0.35, LAYER_MUD)
+	# The whole of every field is mud under water: no meadow grows in it.
+	for lip: Array in data["lines"]["rice_lips"]:
+		var field := RiceBanks.field_of(lip, height_at)
+		var far: PackedVector2Array = field["far"]
+		far.reverse()
+		var shape: Array = []
+		for spot: Vector2 in (field["near"] as PackedVector2Array) + far:
+			shape.append([spot.x, spot.y])
+		ground.paint_area(shape, LAYER_MUD)
 	ground.paint_line(data["river"]["pts"], float(data["river"]["width_m"]) * 0.5, 1.4, LAYER_PATH)
 	ground.paint_line(data["outflow"], 3.2, 2.0, LAYER_PATH)
 	ground.paint_line(data["brook"], BROOK_WIDTH * 0.6, 0.8, LAYER_PATH)
