@@ -50,3 +50,10 @@ Il cedro maturo è in `cedar_mature/`.
 | `cedar_deep_boulders/` massi muschiosi | alti 1,6 m | 6.000 | 1,4 |
 
 Confronto: `production/qa/evidence/environments/cedar-deep-elementi-2026-12-21.jpg`.
+
+## Radura dei ceppi (23/12/2026)
+
+`forest_notch_stump_big/_a/_b/_c`, `forest_moss_door`, `forest_herb_rack`: pezzi del kit in Blender, senza crediti, dal
+concept `assets/art/concept/fiabeschi/213-radura-dei-ceppi.jpg`. Sorgente `tools/blender/village_kit/little_folk.py`.
+LOD0 da 1.700 a 9.900 triangoli, tre livelli e collisione, atlante condiviso delle case. Render di confronto in
+`production/qa/evidence/environments/radura-ceppi/`.

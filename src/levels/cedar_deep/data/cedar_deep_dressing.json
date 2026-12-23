@@ -1,7 +1,7 @@
 {
   "source": "design/art/art-direction.md (Cedar Deep: verde nero, rosso cedro) e concept cedar-deep*.jpg in assets/art/concept/environments. Numeri di ambientazione, non di gioco",
   "seed": 777,
-  "clearings": {"C09a": 58, "C07e": 20},
+  "clearings": {"C09a": 58, "C07e": 20, "C11d": 10},
   "patches": {"metres": 26, "strength": 1.0, "saturation": 0.66, "zone_strength": 0.0, "bare": 0.6, "bare_color": "#4B4238", "gold": [0.92, 0.97, 0.88], "olive": [0.8, 0.92, 0.74], "sienna": [0.82, 0.84, 0.84]},
   "ground": {"meadow_color": "#4F5E34", "meadow_from_to": [30, 80], "meadow_strength": 0.65, "blend_sharpness": 0.6, "relief": 1.0, "wall": ["#5C6078", "#454860", "#2A2D44"]},
   "grass_rings": [
