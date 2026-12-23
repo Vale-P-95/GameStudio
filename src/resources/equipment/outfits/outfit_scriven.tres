@@ -12,3 +12,4 @@ display_name = "Scrivenhold clerk's coat"
 description = "Night-ink wool with sealing-wax piping and brass buttons, for the lamp-lit archive city."
 accessories = Array[ExtResource("2_acc")]([ExtResource("4_acc")])
 body_scene = ExtResource("3_body")
+back_depth = 0.12

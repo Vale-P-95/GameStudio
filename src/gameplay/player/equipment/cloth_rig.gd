@@ -29,6 +29,8 @@ const ARMS := {
 var cloth_skeleton: Skeleton3D
 var body_skeleton: Skeleton3D
 var simulator: SpringBoneSimulator3D
+## Lays the front of a coat on the raised thigh; null for a mantle.
+var lap: CoatLap
 var _colliders: Dictionary = {}
 ## The bones the colliders follow (ARMS for a mantle, LEGS for coat tails).
 var _followed: Dictionary = ARMS
@@ -78,6 +80,7 @@ static func attach_body(
 	var rig := ClothRig.new()
 	rig.name = "BodyCloth"
 	owner_node.add_child(rig)
+	rig.lap = CoatLap.attach(skeleton)
 	rig.setup(skeleton, skeleton, settings, roots, LEGS)
 	return rig
 
@@ -162,6 +165,9 @@ func follow_arms() -> void:
 
 ## Frees the rig with its simulator, which lives under the cloth skeleton.
 func remove() -> void:
+	if is_instance_valid(lap):
+		lap.get_parent().remove_child(lap)
+		lap.queue_free()
 	if is_instance_valid(simulator):
 		simulator.get_parent().remove_child(simulator)
 		simulator.queue_free()

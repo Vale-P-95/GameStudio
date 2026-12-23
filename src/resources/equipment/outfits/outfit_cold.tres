@@ -11,3 +11,4 @@ display_name = "Wool coat"
 description = "Felted blue-grey wool and a fur-lined cap for the cold lands."
 accessories = Array[ExtResource("2_acc")]([])
 body_scene = ExtResource("3_body")
+back_depth = 0.165

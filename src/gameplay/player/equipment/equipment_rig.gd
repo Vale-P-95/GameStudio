@@ -8,6 +8,8 @@ class_name EquipmentRig
 extends Node
 
 ## Group of accessory models, so they can be cleared on outfit change.
+const FLAT_META := &"stow_flat"
+const LIFT_META := &"stow_lift"
 const ACCESSORY_GROUP := &"equipment_accessory"
 ## Group of the quick-tool model held during the gesture.
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
@@ -41,19 +43,16 @@ const OUTFIT_BODY := "OutfitBody"
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
 @export var back_bone: StringName = &"DEF-spine.003"
-## Stowed weapons cross the back diagonally, head up over the right shoulder.
-## Solved from the bone's rest frame: see the equipment README.
+## Stowed weapons cross the back diagonally, 30 degrees from the spine, head up
+## over the right shoulder. +Y points away from the back; how far out they ride
+## is the outfit's `back_depth`.
 @export var back_offset := Transform3D(
-	Basis(
-		Vector3(-0.8421, -0.2861, 0.4572),
-		Vector3(-0.1023, -0.7476, -0.6561),
-		Vector3(0.5296, -0.5993, 0.6004)
-	),
-	Vector3(0.0917, -0.2688, -0.0008)
+	Basis(Vector3(-0.866, -0.5, 0.0), Vector3(0.0, 0.0, -1.0), Vector3(0.5, -0.866, 0.0)),
+	Vector3(0.07, -0.132, 0.0)
 )
 ## Hero models are rolled for the hand (Weapon.hero_roll_degrees). On the back
 ## they roll to this instead, so a curved blade lies flat against the coat.
-@export var stow_roll_degrees := 225.0
+@export var stow_roll_degrees := 180.0
 @export var hip_bone: StringName = &"DEF-hips"
 ## The coiled sling hangs from the belt behind the right hand, clear of the
 ## arm's swing and of the coats (wpn_hero_sling.glb at 86% of its size).
@@ -103,6 +102,23 @@ func _lay_flat(model: Node3D, weapon: Weapon) -> void:
 		model.transform.basis = model.transform.basis * Basis(Vector3.FORWARD, turn)
 
 
+## Lays the stowed weapons on the back of the outfit worn now.
+func _seat_stowed() -> void:
+	var back := slot(back_bone)
+	if back == null:
+		return
+	var depth := outfit.back_depth if outfit != null else Outfit.BODY_BACK_DEPTH
+	var row := 0
+	for model in back.get_children():
+		if not model.has_meta(FLAT_META) or model.is_queued_for_deletion():
+			continue
+		var lift: float = model.get_meta(LIFT_META)
+		var seat := back_offset.translated_local(Vector3(0.06 * row, depth + lift, 0.0))
+		seat.basis = seat.basis * (model.get_meta(FLAT_META) as Basis)
+		(model as Node3D).transform = seat
+		row += 1
+
+
 ## Rebuilds every weapon model: `active` in the hand, `stowed` on the back,
 ## `ranged` on the hip. Any of them may be null or empty.
 func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void:
@@ -128,10 +144,11 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		if stowed[i] == null or back == null:
 			continue
 		var model := WeaponVisual.build(stowed[i])
-		var lift := stowed[i].family.stow_lift if stowed[i].family != null else 0.0
-		model.transform = back_offset.translated_local(Vector3(0.06 * i, lift, 0.0))
 		_lay_flat(model, stowed[i])
+		model.set_meta(FLAT_META, model.transform.basis)
+		model.set_meta(LIFT_META, stowed[i].family.stow_lift if stowed[i].family != null else 0.0)
 		back.add_child(model)
+	_seat_stowed()
 	var hip := slot(hip_bone)
 	if ranged != null and hip != null:
 		var model := WeaponVisual.build(ranged)
@@ -152,6 +169,7 @@ func apply_outfit(look: Outfit) -> void:
 	outfit = look
 	_apply_body_scene(look.body_scene if look != null else null)
 	_refresh_body_material()
+	_seat_stowed()
 	for node in _accessories():
 		node.get_parent().remove_child(node)
 		node.queue_free()

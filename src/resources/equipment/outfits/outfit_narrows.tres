@@ -12,3 +12,4 @@ display_name = "Narrows deck vest"
 description = "A sea-teal oilskin vest over rolled linen, a coral sash and a rope belt for the bright strait."
 accessories = Array[ExtResource("2_acc")]([ExtResource("4_acc")])
 body_scene = ExtResource("3_body")
+back_depth = 0.19
