@@ -5,6 +5,11 @@ class_name BenchPanel
 extends CanvasLayer
 
 signal closed
+## The player asked the guides of the refuge to travel.
+signal travel_requested
+
+## True when another refuge can be reached from here.
+var can_travel := false
 
 var _stores: Stores
 var _catalog: ItemCatalog
@@ -53,6 +58,11 @@ func close() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
 	queue_free()
+
+
+func _ask_to_travel() -> void:
+	close()
+	travel_requested.emit()
 
 
 ## The skill tree over the bench; back returns here.
@@ -128,6 +138,12 @@ func _build() -> void:
 		skills.text = tr("UI.SKILLS.OPEN")
 		skills.pressed.connect(open_skills)
 		list.add_child(skills)
+	if can_travel:
+		var travel := Button.new()
+		travel.text = tr("UI.TRAVEL.OPEN")
+		travel.pressed.connect(_ask_to_travel)
+		UiSounds.click(travel)
+		list.add_child(travel)
 	_close = Button.new()
 	_close.text = tr("UI.BENCH.CLOSE")
 	_close.pressed.connect(close)

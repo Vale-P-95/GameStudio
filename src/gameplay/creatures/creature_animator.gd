@@ -24,6 +24,8 @@ const ATTACK := &"Attack"
 const HIT := &"Hit"
 const YIELD := &"Yield"
 const ROAR := &"Roar"
+## Posture broken, as long as the stun; a model without it plays Hit.
+const STAGGER := &"Stagger"
 ## Exhausted loops of a cracked posture (piano A2), kept in their own library.
 const TIRED_LIBRARY := &"tired"
 const TIRED_IDLE := &"TiredIdle"
@@ -90,7 +92,7 @@ func _ready() -> void:
 	_creature.attack_started.connect(_on_attack_started)
 	_creature.roar_started.connect(_on_roar_started)
 	_creature.resolve.damaged.connect(_on_damaged)
-	_creature.resolve.posture_broken.connect(_play_one_shot.bind(HIT, 1.0))
+	_creature.resolve.posture_broken.connect(_on_posture_broken)
 	_creature.resolve.yielded.connect(_play_one_shot.bind(YIELD, 1.0))
 	if _creature.has_signal(&"bowed_back"):
 		_creature.connect(&"bowed_back", _play_one_shot.bind(YIELD, 1.0))
@@ -248,8 +250,12 @@ func _on_pose_held(held: bool) -> void:
 		_player.stop()
 
 
+func _on_posture_broken() -> void:
+	_play_one_shot(STAGGER if _player.has_animation(_full(STAGGER)) else HIT, 1.0)
+
+
 func _on_damaged(_info: DamageInfo) -> void:
-	if _creature.is_attacking() or _one_shot == YIELD:
+	if _creature.is_attacking() or _one_shot in [YIELD, STAGGER]:
 		return
 	_play_one_shot(HIT, 1.0)
 

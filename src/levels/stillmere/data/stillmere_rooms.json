@@ -1,0 +1,32 @@
+{
+ "source": "Rooms behind the doors of the stilt houses, one per leaf in the order of `doors` in stillmere_levels.json. A house is found by piece and place; one that is not listed stays shut (Pim's House at S04e: Gran is heard, never seen).",
+ "leaves_note": "Width of each leaf and how far in front of it Wren stands (m): the balconies are narrow.",
+ "leaves": {
+  "marsh_house_two": [{"width": 0.92, "step": 1.1}, {"width": 0.92, "step": 0.6}],
+  "marsh_house_gable": [{"width": 0.92, "step": 0.65}],
+  "marsh_house_small": [{"width": 0.92, "step": 0.8}],
+  "marsh_smokehouse": [{"width": 0.92, "step": 1.1}, {"width": 0.92, "step": 0.75}],
+  "marsh_boat_house": [{"width": 0.88, "step": 1.1, "view": 180}],
+  "marsh_boat_shop": [{"width": 0.95, "step": 1.1}],
+  "marsh_watchtower": [{"width": 0.8, "step": 1.1}]
+ },
+ "houses": [
+  {"piece": "marsh_house_two", "x": -162.0, "z": 63.98, "rooms": ["marsh_net_shop", "marsh_net_home"]},
+  {"piece": "marsh_boat_house", "x": -151.0, "z": 63.31, "rooms": ["marsh_boat_house"]},
+  {"piece": "marsh_house_small", "x": -158.0, "z": 77.9, "rooms": ["marsh_fisher_cabin"]},
+  {"piece": "marsh_smokehouse", "x": -149.0, "z": 79.52, "rooms": ["marsh_smoke_hall", "marsh_smoke_home"]},
+  {"piece": "marsh_house_small", "x": -138.73, "z": 77.87, "rooms": ["marsh_cobbler_cabin"]},
+  {"piece": "marsh_watchtower", "x": -125.18, "z": 78.82, "rooms": ["marsh_watch_room"]},
+  {"piece": "marsh_house_gable", "x": -270.99, "z": 87.0, "rooms": ["marsh_oldest_house"]},
+  {"piece": "marsh_boat_shop", "x": -252.0, "z": 53.86, "rooms": ["marsh_boat_yard"]},
+  {"piece": "marsh_house_gable", "x": -228.74, "z": 54.04, "rooms": ["marsh_boatmen_hall"]},
+  {"piece": "marsh_house_two", "x": -197.65, "z": 57.04, "rooms": ["marsh_reed_shop", "marsh_reed_home"]},
+  {"piece": "marsh_house_gable", "x": -204.01, "z": 86.0, "rooms": ["marsh_gran_house"]},
+  {"piece": "marsh_house_gable", "x": -139.33, "z": 63.03, "rooms": ["marsh_herb_house"]},
+  {"piece": "marsh_smokehouse", "x": -281.32, "z": 106.0, "rooms": ["marsh_pickle_hall", "marsh_pickle_home"]},
+  {"piece": "marsh_house_small", "x": -212.0, "z": 55.1, "rooms": ["marsh_whistle_cabin"]},
+  {"piece": "marsh_house_small", "x": -262.9, "z": 80.0, "rooms": ["marsh_candle_cabin"]},
+  {"piece": "marsh_house_small", "x": -195.1, "z": 112.0, "rooms": ["marsh_duck_cabin"]},
+  {"piece": "marsh_house_two", "x": -233.02, "z": 126.0, "rooms": ["marsh_wash_shop", "marsh_wash_home"]}
+ ]
+}

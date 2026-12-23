@@ -83,6 +83,7 @@ func _ready() -> void:
 	_gaze.name = "Gaze"
 	_skeleton.add_child(_gaze)
 	CreatureInk.apply($Model)
+	CreaturePaint.apply($Model)
 	for cue in CUES:
 		_add_sound(cue[2])
 	_play(_rest_clip(), 0.0)

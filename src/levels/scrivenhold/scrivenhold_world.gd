@@ -41,7 +41,7 @@ const CANAL_LOOK := {
 	"wave_strength": 0.22,
 	"reflection_strength": 0.45,
 }
-const CITY_BED := "res://audio/ambience/amb_plains_day_01.ogg"
+const CITY_BED := "res://audio/ambience/amb_scrivenhold_01.ogg"
 const CANAL_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
 const LOCK_REACH := 30.0
 ## Pieces of the street that keep the rain: they mirror the lamps.
@@ -68,6 +68,7 @@ var objects: ObjectPlacer
 
 
 func _ready() -> void:
+	add_to_group(RainWeather.STONE_GROUP)
 	super._ready()
 	# The rows of houses hide most of the city from the streets.
 	get_viewport().use_occlusion_culling = true
@@ -145,6 +146,10 @@ func _build_level_content() -> void:
 	bed.name = "LandAudio"
 	bed.ambience = load(CITY_BED)
 	add_child(bed)
+	var voices := ScrivenholdAudio.new()
+	voices.name = "CityVoices"
+	voices.setup(layout.data["objects"])
+	add_child(voices)
 
 
 ## The materials of the city: wet stone on the avenue, since it has just rained, greyer slabs in

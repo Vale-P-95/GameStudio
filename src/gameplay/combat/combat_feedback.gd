@@ -16,6 +16,9 @@ const MAX_FLASHES_PER_SECOND := 3
 @export var camera: Camera3D
 @export var tiers: FeedbackTiers
 @export var max_offset: float = 0.25
+## Metres the view is shoved by a light and by a heavy blow.
+@export var light_kick: float = 0.07
+@export var heavy_kick: float = 0.16
 ## Trauma lost per real second.
 @export var trauma_decay: float = 1.6
 ## Time scale while hit-stop is active.
@@ -23,6 +26,9 @@ const MAX_FLASHES_PER_SECOND := 3
 @export var enable_hitstop := true
 
 var trauma := 0.0
+## Camera shove along the last blow, in metres on screen, and its speed.
+var kick := Vector2.ZERO
+var _kick_speed := Vector2.ZERO
 var _noise := FastNoiseLite.new()
 var _time := 0.0
 var _last_usec := 0
@@ -41,6 +47,7 @@ func _ready() -> void:
 	_last_usec = Time.get_ticks_usec()
 	Events.feedback_requested.connect(_on_feedback_requested)
 	Events.feedback_event.connect(_on_feedback_event)
+	Events.hit_landed.connect(_on_hit_landed)
 	_pools[Feedback.INK] = _make_pool(_ink_material(), 0.05)
 	_pools[Feedback.DUST] = _make_pool(_dust_material(), 0.12)
 	_pools[Feedback.GOLD] = _make_pool(_gold_material(), 0.06)
@@ -57,12 +64,24 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var amount := max_offset * trauma * trauma
-	camera.h_offset = amount * _noise.get_noise_2d(_time * 60.0, 0.0)
-	camera.v_offset = amount * _noise.get_noise_2d(0.0, _time * 60.0)
+	_step_kick(minf(real_dt, 1.0 / 30.0))
+	camera.h_offset = amount * _noise.get_noise_2d(_time * 60.0, 0.0) + kick.x
+	camera.v_offset = amount * _noise.get_noise_2d(0.0, _time * 60.0) + kick.y
 
 
 func _exit_tree() -> void:
 	_restore_speed()
+
+
+## Shoves the view `distance` metres the way a blow travels, then lets it
+## spring back. A blow straight into the screen dips it instead.
+func add_kick(direction: Vector3, distance: float) -> void:
+	var settings := GameSession.accessibility
+	if camera == null or settings.reduce_camera_motion:
+		return
+	var local := camera.global_basis.inverse() * direction.normalized()
+	var across := Vector2(local.x, local.y - 0.5 * absf(local.z))
+	_kick_speed += across * distance * 34.0 * settings.shake_strength
 
 
 ## Adds camera trauma, clamped to 1 and scaled by the comfort setting.
@@ -130,6 +149,16 @@ func burst(kind: StringName, position: Vector3, count: int) -> void:
 	emitter.global_position = position
 	emitter.amount_ratio = clampf(float(count) / emitter.amount, 0.0, 1.0)
 	emitter.restart()
+
+
+func _step_kick(delta: float) -> void:
+	_kick_speed += (-320.0 * kick - 24.0 * _kick_speed) * delta
+	kick += _kick_speed * delta
+
+
+func _on_hit_landed(info: DamageInfo) -> void:
+	var strong := info.heavy or info.weak_point
+	add_kick(info.direction, heavy_kick if strong else light_kick)
 
 
 func _vibrate(motors: Vector3) -> void:

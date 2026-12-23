@@ -284,12 +284,12 @@ def p_drum(R, r=.18, col='#A8553A', skin='#E6D2A8'):
     mb = MB()
     with put(mb, 0, -.09, 0): turn_y_at(mb, (0, 0, 0), r, .15, col); turn_y_at(mb, (0, -.005, 0), r*.96, .155, skin); [ring_rod(mb, (0, y, 0), r*1.01, .010, '#8A5636', 28, 'y') for y in (-.075, .070)]; [rod(mb, (r*1.01*math.cos(a), -.07, r*1.01*math.sin(a)), (r*1.01*math.cos(a+.2), .07, r*1.01*math.sin(a+.2)), .005, '#E6D2A8', n=4) for a in (.4*i for i in range(16))]
     return mb
-def boat_hull(mb, R, L, w, d, cols):
+def boat_hull(mb, R, L, w, d, cols, rep=0):
     """Guscio di barca a fasciame: carena tonda, prua e poppa rialzate, bordo."""
     B = lambda t: (w/2)*max(.02, 1-abs(2*t-1)**3.2)**.55; S = lambda t: .30*abs(2*t-1)**2.6
     def f(t, a): c = math.cos(a); return Vector((lerp(-L/2, L/2, t)*(1-.05*(1-abs(c))), B(t)*math.copysign(abs(c)**.75, c), d*(1-math.sin(a)**.8)+S(t)*(1-.55*math.sin(a))))
     n = 10
-    for i in range(n): a0, a1 = math.pi*i/n+.012, math.pi*(i+1)/n-.012; c = R.choice(cols); [(lambda tn: (tn.__enter__(), sheet(mb, lambda u, v: f(u, lerp(a0, a1, v))*(1. if fl else .985)+Vector((0, 0, 0 if fl else .012)), 30, 2, W_PAINT[1], lambda u, v: (1. if fl else .82)*(.96 if v in (0, 1) else 1.), lambda u, v: (u*.95, .1+.08*v), flip=not fl), tn.__exit__(None, None, None)))(tint(mb, c)) for fl in (True, False)]
+    for i in range(n): a0, a1 = math.pi*i/n+.012, math.pi*(i+1)/n-.012; c = R.choice(cols); [(lambda tn: (tn.__enter__(), sheet(mb, lambda u, v: f(u, lerp(a0, a1, v))*(1. if fl else .985)+Vector((0, 0, 0 if fl else .012)), 30, 2, W_PAINT[1], lambda u, v: (1. if fl else .82)*(.96 if v in (0, 1) else 1.), lambda u, v: ((tri_wave(u*rep) if rep else u*.95), .1+(.8 if rep else .08)*v), flip=not fl), tn.__exit__(None, None, None)))(tint(mb, c)) for fl in (True, False)]
     [tube(mb, [f(i/30, a)+Vector((0, 0, .012)) for i in range(31)], .024, col='#7A4A2A', n=8, reg=W_PAINT[1], k=1) for a in (0, math.pi)]; [tube(mb, [f(t, math.pi/2)+Vector((0, 0, -.02)), f(t, 0).lerp(f(t, math.pi), .5)+Vector((math.copysign(.02, t-.5), 0, .10))], .036, .030, '#7A4A2A', 9, W_PAINT[1], 4) for t in (.0, 1.)]
 def p_boat_bunks(R, L=2.05):
     """Letti a castello fatti con due barche: scaletta, materassi, coperte dipinte."""

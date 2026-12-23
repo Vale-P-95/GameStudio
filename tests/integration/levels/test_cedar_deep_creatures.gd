@@ -1,11 +1,11 @@
 extends GdUnitTestSuite
-## Cedar Deep shows its two adversaries, not test boxes
+## Cedar Deep shows its adversaries, not test boxes
 ## (design/art/revisione-grafica-2026-12-22.md, item 2).
 
 const SCENE := "res://src/levels/cedar_deep/cedar_deep_world.tscn"
 
 
-func test_the_two_adversaries_stand_where_the_layout_puts_them() -> void:
+func test_the_adversaries_stand_where_the_layout_puts_them() -> void:
 	var world: CedarDeepWorld = auto_free((load(SCENE) as PackedScene).instantiate())
 	add_child(world)
 	assert_array(world.find_children("*Placeholder", "", true, false)).is_empty()
@@ -34,6 +34,15 @@ func test_the_two_adversaries_stand_where_the_layout_puts_them() -> void:
 	assert_object(world.get_node_or_null("Creatures/SasabonsamBough")).is_not_null()
 	assert_object(watcher.bough).is_not_null()
 	assert_int(watcher.place).is_equal(Sasabonsam.Place.BOUGH)
+
+	# The mapinguari waits on his own feet in the marsh, away from the main road.
+	var beast := world.get_node("Creatures/Mapinguari") as Mapinguari
+	var marsh := world.layout.poi_position("F01")
+	assert_float(Vector2(beast.position.x - marsh.x, beast.position.z - marsh.z).length()).is_less(
+		0.5
+	)
+	assert_float(beast.position.y).is_equal_approx(world.height_at(marsh.x, marsh.z), 0.1)
+	assert_array(beast.find_children("*", "MapinguariEye", true, false)).is_not_empty()
 
 
 ## The leshy's ring in the real wood: the stump of the kit, the clues on the ground, a road in

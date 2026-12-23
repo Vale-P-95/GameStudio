@@ -3,7 +3,7 @@
 ## the same bend of the road, turned towards the clue they have not read yet.
 ##
 ## Every 90 seconds a clue comes out. In between an old broken trunk among the others turns out to
-## be him, never nearer than 20 m, and points away from what Wren should look for. The trunk is put
+## be him, never nearer than 13 m, and points away from what Wren should look for. The trunk is put
 ## there, and taken away, only where Wren cannot see it. Bread and salt on the stump, or the
 ## coat inside out, give the path back; whoever strikes him, or a living tree, waits longer.
 ##
@@ -50,8 +50,8 @@ const MIST_OPENS := 2.6
 ## A step longer than this is not a step: Wren rested or travelled (m).
 const TRAVELLED := 8.0
 ## He shows himself this far from Wren (m), and goes when they come closer than NEVER_NEARER.
-const APPEARS := Vector2(25.0, 34.0)
-const NEVER_NEARER := 20.0
+const APPEARS := Vector2(17.0, 26.0)
+const NEVER_NEARER := 13.0
 ## Wren looks at the trunk this long before it moves (s).
 const TRUNK_TIME := 0.9
 ## Farther than this the mist of the ring hides a trunk (m).

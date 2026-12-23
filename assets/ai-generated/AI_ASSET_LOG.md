@@ -422,6 +422,41 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
+| 2026-12-22 | Interni di Stillmere: quattordici ambienti in sette tavole (retaio e casa, cestaio e casa, barca-bottega, cantiere delle barche, sala dei barcaioli, casa della nonna di Pim, casa più antica, pescatore, torre di vedetta, ciabattino, affumicatoio e casa tonda) | Higgsfield muse_image_2_0 2k 16:9, 7 generazioni, 1,75 crediti; job f9f274b0-2f51-435f-a1cd-01ea8f2cfdce, a3c0d1b6-366c-4511-be23-e18eed107e30, 490f07ed-17e3-4e69-a0bb-86ccbaad1328, eef453f1-b123-4b6c-85f2-abc85b4463b1, 0b7a1ddc-fd0d-496d-ab6c-c47904378f38, e8c3f8d2-b92d-4f7d-8453-17ebfd71bbfc, f02b394f-fc1c-4191-b92b-61093fa93b83 | `assets/art/concept/environments/stillmere-interni-19-retaio-casa-sopra.jpg` … `stillmere-interni-25-affumicatoio-casa-tonda.jpg` | Prompt completi e riferimento in `assets/ai-generated/prompts/interni-stillmere-2026-12-22.md` |
+| 2026-12-22 | Interni della costa di Floe: avamposto della Cancelleria e ghiacciaia dei cacciatori in una tavola | Higgsfield muse_image_2_0 2k 16:9, 1 generazione, 0,25 crediti; job b4e1b09d-dd98-468b-b7d3-9386f0a5d4c6 | `assets/art/concept/environments/floe-interni-26-avamposto-ghiacciaia.jpg` | Prompt completo e riferimenti in `assets/ai-generated/prompts/interni-floe-2026-12-22.md` |
+
+### Oggetti delle case e stanze, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+
+| Asset | Richiesta (gli effetti finiscono con «Dry close recording, instant attack, no music, no voice.», le stanze con «no music, no voices.») |
+|---|---|
+| `prop_wood_lift` | A small solid wooden stool lifted off a plank floor, one short dry wooden scrape and knock. |
+| `prop_wood_set` | A small solid wooden object set down on an oak table, one single warm round wooden tok. |
+| `prop_wicker` | An empty wicker basket picked up by hand, one short dry creak of woven willow. |
+| `prop_metal_lift` | A heavy pewter tankard lifted off a wooden table, one soft dull metallic clink. |
+| `prop_metal_set` | A heavy pewter tankard set down on a wooden table, one solid low metal thunk. |
+| `prop_key` | One old iron key picked up from a wooden shelf, a brief small iron jingle against its ring. |
+| `prop_ceramic_lift` | A glazed clay jug lifted from a wooden shelf, one short gritty earthenware scrape. |
+| `prop_ceramic_set` | A clay bowl set down on a wooden table, one dull ceramic clunk. |
+| `prop_glass` | A thick glass bottle set down on a wooden table, one short clear glass knock with a little liquid inside. |
+| `prop_cloth` | A folded linen cloth picked up, one soft short fabric rustle. |
+| `prop_leather` | A pair of old leather boots set down on a plank floor, one soft double leather thud. |
+| `prop_coins` | A small handful of copper coins scooped off a wooden table, one quick bright clink. |
+| `prop_wax` | A wax candle pulled off a wooden holder, one small dull waxy tap. |
+| `prop_quill` | A goose feather quill pulled out of an ink pot, one light tap on the glass rim. |
+| `prop_food` | A fresh apple set down on a wooden table, one soft short thud. |
+| `amb_room_cellar` | Room tone of a small stone cellar: still cold air, one water drip every few seconds echoing softly on stone. Quiet, seamless loop. |
+| `amb_room_smithy` | Room tone of a blacksmith's forge at rest: a low glowing coal fire breathing, small coal ticks, cooling iron pinging once in a while. Seamless loop, no hammering. |
+| `amb_room_tower` | Inside the top room of a wooden watch tower: gentle wind passing through open windows, beams creaking softly once in a while. Seamless loop. |
+| `amb_room_barn` | Room tone of a large wooden barn full of grain sacks: hollow still air, straw rustling faintly, a wood creak, a pigeon cooing once far up in the rafters. Seamless loop. |
+
+| `prop_rope_set` | A heavy bundle of thick rope dropped flat on a wooden floor, one dull soft thud. |
+| `prop_rope_lift` (due versioni) | A thick ship rope pulled tight, one short low creak of twisted fibres under tension. |
+| `prop_rope_lift` (una versione) | A coarse hemp rope sliding quickly through a gloved hand, one short dry swish. |
+| `amb_room_inn_night` | An empty old wooden inn room at quiet hours: a fireplace crackling gently, a floorboard or chair creaking now and then. Seamless loop, no people. |
+| `amb_room_inn_quiet` | A small quiet tavern where just two or three people talk in low relaxed voices at a far table, warm wooden room, unintelligible words. Seamless loop. |
+| `amb_room_inn_evening` | A lively medieval village tavern: cheerful crowd chatter, wooden spoons in clay bowls, mugs and plates clinking, an occasional hearty laugh. Seamless loop. |
+
+`prop_bucket_set` riusa la versione scelta del secchio al pozzo.
 
 ### Squonk vivo nella radura (23/12/2026)
 - Nessun credito Higgsfield: occhi, palpebre, lacrime, scheletro e 7 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/squonk/README.md`).
@@ -435,3 +470,24 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
 - Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).
+
+### Mapinguari vivo a Cedar Deep (23/12/2026)
+- Nessun credito Higgsfield: gola, lingua, scheletro (35 ossa) e 13 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/mapinguari/README.md`).
+- Suoni ElevenLabs `eleven_text_to_sound_v3` scelti da Valerio il 23/12, tutti con la chiusa "Dry close isolated game SFX, instant attack, no music, no voice.":
+  - `audio/sfx/sfx_mapinguari_breath_01.wav`: "A massive slow forest beast breathing heavily close by: wet deep inhale, long rough exhale with a low stomach rumble, faint hiss of foul air."
+  - `audio/sfx/sfx_mapinguari_charge_tell_01..02.wav`: "A massive forest beast grunting before it charges: one deep short grunt rising from the belly, claws scraping bark. Original creature."
+  - `audio/sfx/sfx_mapinguari_hurt_01..02.wav`: "A huge shaggy beast hit: low pained bellow, short and thick, with a matted fur thud. Original creature, not a bear recording."
+  - `audio/sfx/sfx_mapinguari_step_01..03.wav`: "One enormous backward-footed beast footstep on forest floor: very deep soft thud, twigs crushed, roots groaning."
+
+### Scrivenhold, suono di città scelto il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_rain_stone_light_01` | Gentle steady rain falling on wide stone paving in a city street, soft even patter. |
+| `amb_rain_stone` (2) | Heavy rain on a stone boulevard with water pouring from a gutter spout and splashing into a drain. |
+| `amb_fountain_small_01` | A small stone fountain with one thin stream of water falling into a full basin, clear and calm. |
+| `amb_fountain_square_01` | A large city square fountain: several jets and spouts pouring into a wide stone basin. |
+| `amb_market_calm_01` | A calm morning outdoor market in an old stone city: a few people talking quietly, a crate set down, footsteps on paving. |
+| `amb_market_busy_01` | A busy medieval outdoor market crowd: many voices bargaining, a seller calling far away, baskets and coins. |
+| `sfx_bell_tower` (2) | One single strike of a large deep bronze tower bell heard across a city, long natural decay. |
+| `sfx_bell_tower_peal` (2) | Three slow solemn strikes of one deep old bronze bell, far away, echoing between tall stone walls. |
+| `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |

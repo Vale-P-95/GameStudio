@@ -22,4 +22,21 @@ Sorgenti (`.blend` e texture 4K separate) in `/mnt/project-files/sorgenti-creatu
 ## Scostamenti dal concept
 
 - Il muschio copre una parte più larga delle spalle.
-- Scheletro e clip da fare.
+
+## Gola, scheletro e animazioni (23/12/2026)
+
+`mapinguari_rigged.glb` è il modello di gioco. Si rifà così, con una cartella di lavoro `W` e nessun credito:
+
+```bash
+S=assets/art/creatures/mapinguari/scripts; T=tools/creature_pipeline
+blender -b -P $S/gola.py -- assets/art/creatures/mapinguari/mapinguari.glb $W/gola.blend  # bocca verticale scavata fino in gola, carne dipinta, lingua lunga
+blender -b -P $T/blender/rig_piccolo_popolo.py -- $W/gola.blend $T/examples/mapinguari/mapinguari_rig.json $W/r.blend
+python $T/clip_mapinguari.py $W/r_pesi.npz wren.npz $W/clip.npz
+blender -b -P $T/blender/clip_scrivi.py -- $W/r.blend $W/clip.npz $W/anim.blend $W/e.glb 1
+python $T/texture_per_godot.py $W/e.glb assets/art/creatures/mapinguari/mapinguari_rigged.glb
+```
+
+- **Labbra**: quattro ossa (`lip_up`, `lip_low`, destra e sinistra) aprono la bocca di lato; la lingua ha quattro ossa; l'occhio ha il suo (`eye.R`).
+- **Osso `prop`**: nella mano destra, porta il ramo del colpo `mp_palm_swing`.
+- **Clip**: Idle, Walk (1,24 m/s), Run sulle nocche (4,9 m/s), TiredIdle, TiredWalk, Roar, Hit, Stagger (3,5 s), Yield e una per attacco, lunga quanto il suo file.
+- In gioco: `src/gameplay/creatures/mapinguari/`, regole in `design/mechanics/incontri-comuni.md`, sezione 6.

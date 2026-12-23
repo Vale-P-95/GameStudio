@@ -80,13 +80,7 @@ func enter(path: String, spot: Variant = null) -> void:
 	# Two frames, so the note is on screen before the land is built.
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var tree := get_tree()
-	var level: Node = (load(path) as PackedScene).instantiate()
-	tree.root.add_child(level)
-	tree.current_scene = level
-	PlayKit.attach(level)
-	if spot != null and level.get("player") is Node3D:
-		(level.get("player") as Node3D).global_position = spot + Vector3.UP * 0.3
+	PlayKit.open_land(get_tree(), path, spot)
 	fade.lift()
 	queue_free()
 

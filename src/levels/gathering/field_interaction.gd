@@ -60,7 +60,9 @@ func _process(_delta: float) -> void:
 	var text := ""
 	var point := gathering.in_reach(_player) if gathering != null else null
 	var values := {"key": HintData.key_label(&"interact")}
-	if props.prompt(values["key"]) != "":
+	if _at_a_door():
+		text = ""  # the same key opens the door, which has its own prompt
+	elif props.prompt(values["key"]) != "":
 		text = props.prompt(values["key"])
 	elif point != null:
 		values["name"] = Gathering.item_name(point, catalog)
@@ -70,6 +72,10 @@ func _process(_delta: float) -> void:
 	if text != _prompt:
 		_prompt = text
 		Events.action_prompt_changed.emit(text)
+
+
+func _at_a_door() -> bool:
+	return _world.visits != null and _world.visits.offered() != &""
 
 
 ## Weapons leave Wren's hands while she picks something up or carries it.
@@ -91,6 +97,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var poi := _rest_point_in_reach()
 	if poi != "":
+		var land := _world.scene_file_path
+		GameSession.travel.note_refuge(land, poi, _player.global_position)
 		_world.rest(poi)
 		open_bench()
 		get_viewport().set_input_as_handled()
@@ -164,6 +172,8 @@ func restock() -> void:
 func open_bench() -> BenchPanel:
 	var bench := BenchPanel.new()
 	bench.setup(_stores, catalog, _player.belt, _all_tools(), GameSession.skills)
+	bench.can_travel = not _player.is_in_combat() and not _destinations().is_empty()
+	bench.travel_requested.connect(open_travel)
 	add_child(bench)
 	return bench
 
@@ -191,6 +201,32 @@ func _apply_skills() -> void:
 	stamina.max_stamina = _player.stats.max_stamina
 	stamina.current = minf(stamina.current, stamina.max_stamina)
 	stamina.changed.emit(stamina.current, stamina.max_stamina)
+
+
+## The guides' page with the other refuges read.
+func open_travel() -> TravelScreen:
+	var config: TravelConfig = load(RoadWalker.CONFIG_PATH)
+	var screen := TravelScreen.new()
+	screen.setup(_destinations(), _stores, config.fare)
+	add_child(screen)
+	var was_paused := get_tree().paused
+	get_tree().paused = true
+	var back := func() -> void:
+		get_tree().paused = was_paused
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	screen.closed.connect(back)
+	screen.chosen.connect(
+		func(refuge: Dictionary) -> void:
+			back.call()
+			JourneyPage.travel(get_tree(), refuge)
+	)
+	return screen
+
+
+func _destinations() -> Array[Dictionary]:
+	return TravelScreen.elsewhere(
+		GameSession.travel.refuges(), _world.scene_file_path, _player.global_position
+	)
 
 
 ## The belt draws on the Stores, with the slots chosen at the bench.

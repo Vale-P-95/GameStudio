@@ -39,7 +39,6 @@ const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
 
 var objects: ObjectPlacer
-var visits: InteriorVisits
 
 
 func _init() -> void:
@@ -109,19 +108,18 @@ func ground_floor(at: Vector3) -> String:
 	return "paving" if painted == LAYER_STONE else ""
 
 
-## With the player come the doors of the houses that have furnished rooms.
-func _spawn_player() -> void:
-	super._spawn_player()
-	visits = InteriorVisits.new()
-	visits.name = "InteriorVisits"
-	var outdoors: Array[Node3D] = [sun, objects, dressing]
-	outdoors.append_array(ground.grass)
+func _furnished_houses() -> Array[Node3D]:
+	var houses: Array[Node3D] = []
+	houses.assign(objects.buildings())
+	return houses
+
+
+func _outdoors() -> Array[Node3D]:
+	var shown: Array[Node3D] = [sun, objects, dressing]
+	shown.append_array(ground.grass)
 	if ground.cliffs != null:
-		outdoors.append(ground.cliffs)
-	visits.setup(player, get_node("WorldEnvironment") as WorldEnvironment, outdoors)
-	add_child(visits)
-	for building in objects.buildings():
-		visits.add_building(building, building.get_meta(&"doors"))
+		shown.append(ground.cliffs)
+	return shown
 
 
 func _build_level_content() -> void:

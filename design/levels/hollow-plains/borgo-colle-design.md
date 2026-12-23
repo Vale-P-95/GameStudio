@@ -1,35 +1,25 @@
 # Borgo sotto la rovina: un colle vero
 
-Disegno per la voce 6 di `design/art/revisione-grafica-2026-12-22.md`. Concept:
-`assets/art/concept/environments/hollow-plains-insieme-borgo-sotto-rovina.jpg`. Profilo: `borgo-colle-profilo.png`.
-La scena si tocca solo dopo l'unione delle PR 435 e 436, che modificano le Pianure.
+Voce 6 di `design/art/revisione-grafica-2026-12-22.md`. Concept:
+`assets/art/concept/environments/hollow-plains-insieme-borgo-sotto-rovina.jpg`. Confronto:
+`production/qa/evidence/environments/hollow-plains-colle-borgo-2026-12-23.jpg`.
 
-## Perché oggi sembra un disco
+## Com'è fatto (`gen_layout.py`)
 
-La cima è già 34 m sopra la pianura, ma la salita si spalma su circa 150 m (media 13 gradi), i muri
-seguono anelli quasi concentrici e `no_cliffs` (raggio 46 m) toglie la roccia da tutto il colle.
+- `crag()`: ripiani, muri, sentieri, ruscello e masso del mastio restano alle loro quote; fuori da questa impronta il
+  terreno cade di circa 17 m in 11 m, fino alla pianura. Verso valle, dove sale il sentiero, la caduta è più dolce.
+  `CliffDressing` veste le pareti di roccia. Manopole: `CRAG`.
+- `crag_keeps()`: `no_cliffs` copre solo il borgo costruito (prima un cerchio di 46 m).
+- Case del borgo più ampie (`s=1.3` e `1.4` in `gen_borgo.py`), con `house_hill` 2 m più a ovest.
 
-## Cosa cambia
+`borgo-colle-profilo.png` è il primo schizzo; le quote dei ripiani non sono cambiate.
 
-1. **Sperone di roccia.** A monte e sui fianchi il terreno cade a picco (18 m in circa 15 m in pianta):
-   `CliffDressing` lo veste di roccia. `no_cliffs` si restringe ai soli ripiani costruiti.
-2. **Pianta allungata e irregolare.** Una dorsale lungo le mura di cresta, due speroni di roccia con alberi
-   spinosi, niente anelli.
-3. **Mastio su un masso** 8 m sopra la corte (oggi 4,6): è il punto più alto visto da ogni strada.
-4. **Ripiani a valle più netti**: corte 49, case 43 e 40, orti 35, piede 30 (quote in metri). Ogni salto
-   di 5 m ha due rampe di scale sfalsate, con pianerottolo.
-5. **Arco grande sul filo del cielo**, al bordo della corte, come nel concept.
-6. **Intorno**: piede del colle con massi e cespugli, così non c'è il bordo netto con la pianura.
+## Rigenerare il layout
 
-## Cosa resta
+Il layout in `src/levels/hollow_plains/data/` ha varianti di oggetti messe a mano (PR 435) che il generatore non
+conosce. `gen_layout.py --install` le perde: confrontare l'uscita con quella del generatore precedente e portare solo
+la differenza.
 
-Case, colombaia, arnie, orti, ruscello, sentiero e posizioni in pianta: cambiano solo le quote.
+## Da fare
 
-## Da concordare
-
-- Interni (porte delle case): ogni casa mantiene posizione e imbardata, cambia la quota.
-- Telecamera e scale: rampe `stairs_worn_curve` (salto 3,25 m) in coppia; verificare passo e camera.
-
-## Verifiche prima dell'unione
-
-Percorso a capsula dal sentiero al mastio e ritorno, ogni porta raggiungibile, schermate accanto al concept.
+Tempo per fotogramma non misurato sulla GTX 1660 Super. Qui il numero di primitive è simile a prima.
