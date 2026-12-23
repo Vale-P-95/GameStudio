@@ -740,6 +740,7 @@ FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both a
 
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
+| 2026-12-23 | Suoni del mantello al rovescio: richiamo delle luci false (anello) e rivelazione | Higgsfield seed_audio con immagine di riferimento (tavola 209), 3 job (seed_audio 8a23d9ee per il richiamo, mirelo_text_to_sfx_2 c9d31b09 per la rivelazione; 3cb226f8 scartato perché lungo e senza gli eventi) | `audio/sfx/sfx_false_lights_loop_01.wav`, `sfx_turned_cloak_reveal_01.wav`; prompt in `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` |
 
 ### Sei suoni rifatti, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
 | Asset | Richiesta |
@@ -750,4 +751,3 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
 | `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
 | `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
-
