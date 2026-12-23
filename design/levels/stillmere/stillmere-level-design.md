@@ -184,12 +184,14 @@ L'elenco completo con coordinate e quota è nel JSON (43 POI, 36 dello slice). Q
 | POI | Contenuto | Scena o missione | Lore collocato |
 | --- | --- | --- | --- |
 | S04a Landing Stone e molo | Barcaiolo e Pim; lettera di Ilda; barca della Cancelleria. Il molo è lungo 52 m, la barca 14 m | `s1_landing`, `s3_letter`, `s4_redactor`, `s4_choice` (M-01, M-04) | Pietra "HERE THE LORD OF WYRMCREST LANDED..." con il graffio *no he didnt*; boatman's pole |
-| S04b Boatmen's Hall | Stanza 8 × 6 m con tavolo e bacheca | Barks | Tally dei barcaioli (ultima pagina), fair bill, le battute di sottofondo |
+| S04b Boatmen's Hall | Stanza 9,9 × 7,5 m con tavolo e bacheca | Barks | Tally dei barcaioli (ultima pagina), fair bill, le battute di sottofondo |
 | S04c Oldest House | La casa più vecchia, architrave | Aggancio S-AQ3 | Architrave con l'uomo selvatico dipinto: "I am a wild man by nature..." |
 | S04d Drying Racks | Griglie per il pesce | `s4_gran` | Lettera mai spedita (sorella di Pim) |
 | S04e Pim's House | Finestra illuminata, Gran si sente e non si vede | S-AQ1 (F) | |
 | S04f Reading Fire R1 | Fuoco tra le barche | `s1_rest`, `s4_end` | Filastrocca dei bambini sullo scafo; manuale *The Keeping of Pages* |
 | S04g Bambini | Fischietti di canna **verde** | | Reed whistle |
+
+**Case visitabili.** Diciassette palafitte hanno interni arredati (22 stanze): elenco e posizioni in `src/levels/stillmere/data/stillmere_rooms.json`. Tra queste la casa più antica (S04c), la sala dei barcaioli nella casa a timpano accanto a S04b e il cantiere delle barche. La casa di Pim (S04e) resta chiusa: Gran si sente e non si vede. Dal 23/12/2026 le diciotto case su palafitte sono più grandi, 1,3 volte in pianta e 1,15 in altezza, perché dentro ci sia spazio per camminare (`HOUSE_GROW` in `gen_layout.py`). La porta resta al suo posto sul pontile e la casa cresce all'indietro.
 
 ### 3.2 Cut Woods e radura dell'hodag
 

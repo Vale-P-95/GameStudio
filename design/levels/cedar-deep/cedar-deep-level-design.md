@@ -73,7 +73,7 @@ Regole controllate sul diagramma: si apre con riposo e dialogo (insegnamento); n
 | Hunter's Hollow / Dark Approach | (30, -205) → (-20, -300) | R3 e avvicinamento di circa 220 m |
 | Great Cedars | (-20, -300), raggio 150 | Plateau del guardiano, sette fuochi, sorgente maggiore |
 | Cedar Run | fiume da (-30, -330) a (140, 500) | Spina della valle, ritorno PATTO |
-| Rami facoltativi | ovest (-385, -125), est (330, 100), sud-est (290, 300) | Volpe a nove code (S-BO3), basajaun, curupira, mapinguari (riservato) |
+| Rami facoltativi | ovest (-385, -125), est (330, 100), sud-est (290, 300) | Volpe a nove code (S-BO3), basajaun, curupira, mapinguari |
 
 ### 2.2 Landmark (senza minimappa)
 - **I grandi cedri** si vedono dal cantiere sopra le cime (i tronchi come case, la chioma sopra la nebbia): la direzione è sempre "nord e in su".
@@ -126,7 +126,7 @@ La gola (concept `01-cedar-ponti.jpg`) sta fra il campo e la cresta. Dal ciglio 
 **C08a** R3. **C08b** vista dei sette fuochi, **C08c** linea d'ascia (la prova si fa qui). **C09a** Ḫumbaba (`c5_humbaba`), **C09b** sorgente maggiore sotto le radici (5.6, 5.8), **C09c** pietra dei sette splendori. **C10f Undici cumuli** (risposta alla domanda di 5.1: tutti i morti sono ai grandi cedri, non al margine) e **C10e** cedro caduto, sul ritorno.
 
 ### 3.6 Facoltativi
-**C11a** altare della volpe (S-BO3), **C11b** rifugio del basajaun (avvisa della tempesta), **C11c** tana del curupira; **F01-F03** riservati (mapinguari, corte della volpe, passo verso le altre terre).
+**C11a** altare della volpe (S-BO3), **C11b** rifugio del basajaun (avvisa della tempesta), **C11c** tana del curupira; **F01** palude del mapinguari (dal 23/12 è lì, in agguato verso la pista); **F02-F03** riservati (corte della volpe, passo verso le altre terre).
 
 ### 3.7 Missioni nel livello
 
@@ -168,7 +168,7 @@ Il sasabonsam sta in alto: l'arena obbliga a guardare in su e a usare le piattaf
 **Via PATTO:** la prova è una conversazione alla linea d'ascia: nessun combattimento. **Via FORZA:** si gira sui sette fuochi in ordine; ogni fuoco insegna o verifica una sola abilità, l'ultimo le combina (I-55), con 20 s di micro-riposo tra uno e l'altro (proposta 3 del pacing). Nessun fuoco oltre 3 minuti. Il guardiano si sposta nel cerchio senza lasciare l'arena. I punti di cura sono i fuochi spenti.
 
 ### 4.4 Altre creature
-Non nell'asse: curupira (ambiguo), basajaun (benevolo), volpe a nove code (ambigua), mapinguari (ostile, riservato). Solo tane e piste.
+Non nell'asse: curupira (ambiguo), basajaun (benevolo), volpe a nove code (ambigua), mapinguari (ostile, vivo nella sua palude, F01). Per gli altri solo tane e piste.
 
 ### 4.5 Le sorgenti (D-042)
 Una maggiore (C09b) e tre minori (C10b-C10d). Stato `alive`/`quiet` come a Stillmere. Non ricaricano mai l'inchiostro: sono luoghi, non fonti (regola di mondo; l'inchiostro vivo si guadagna annullando una redazione, e questo dipende dal nuovo ruolo della Cancelleria). Le sorgenti minori sono landmark e, come proposta, punti di lettura facoltativi ma non di salvataggio (da decidere con le Meccaniche).

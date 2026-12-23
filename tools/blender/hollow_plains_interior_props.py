@@ -60,7 +60,12 @@ def _room_put(s, piece, x, y, rz=0, z=0., g='Base', solid=True, sc=1.):
 def _put0_col(s, piece, x, y, rz, z, solid):
     lo = [min(v[i] for v in piece.v) for i in range(3)]; hi = [max(v[i] for v in piece.v) for i in range(3)]
     if solid and lo[2]+z < 1.5 and hi[2]+z > .28: s.col.append((Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, 'Z'), lo, hi))
-Room.put = _room_put
+def _slim_put(s, piece, x, y, rz=0, z=0., g='Base', solid=True, sc=1.):
+    """solid tra 0 e 1: ingombro ridotto attorno al centro, per i pezzi tondi o sporgenti che altrimenti chiudono il passaggio."""
+    k = len(s.col); _room_put(s, piece, x, y, rz, z, g, bool(solid), sc)
+    if isinstance(solid, float):
+        for i in range(k, len(s.col)): M, a, b = s.col[i]; c = [(a[j]+b[j])/2 for j in (0, 1)]; s.col[i] = (M, [c[0]+(a[0]-c[0])*solid, c[1]+(a[1]-c[1])*solid, a[2]], [c[0]+(b[0]-c[0])*solid, c[1]+(b[1]-c[1])*solid, b[2]])
+Room.put = _slim_put
 # i piccoli oggetti posati da settle() diventano pezzi sciolti, in poche varianti
 for _k, _n in (('knife', 0), ('spoon', 0), ('sheets', 3), ('quill', 2), ('folded', 3), ('rag', 2), ('mallet', 1), ('chisel', 1), ('coil', 2), ('veg', 3), ('herbs', 3), ('mortar', 1), ('bottle', 3), ('jar', 4), ('bowl', 3), ('boots', 2), ('logs', 1), ('key', 1), ('coins', 2)):
     if _n: _f, _r, _h = _T[_k]; _T[_k] = ((lambda f, k, n: lambda m, R, x, y, z: prop(m, k, str(R.randrange(n)), lambda o, Q: f(o, Q, 0, 0, 0), x, y, z, R.uniform(0, 360)))(_f, _k, _n), _r, _h)

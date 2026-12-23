@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-const ROOM_COUNT := 36
+const ROOM_COUNT := 60
 
 
 func _sample() -> Dictionary:
@@ -97,3 +97,27 @@ func test_every_room_only_uses_known_objects() -> void:
 	for id: String in rooms:
 		for entry: Dictionary in rooms[id].get("props", []):
 			assert_bool(kinds.has(entry["name"])).is_true()
+
+
+func test_every_arrival_has_a_floor_under_it() -> void:
+	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
+	var world: Node3D = auto_free(Node3D.new())
+	add_child(world)
+	var bare: Array[String] = []
+	for id: String in rooms:
+		var path := "%s/%s/%s_collision.glb" % [InteriorRoom.ASSET_DIR, id, id]
+		var walls := (load(path) as PackedScene).instantiate() as Node3D
+		world.add_child(walls)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		for exit: Dictionary in rooms[id]["exits"]:
+			var at: Array = exit["arrive"]
+			var spot := Vector3(float(at[0]), float(at[1]), float(at[2]))
+			var ray := PhysicsRayQueryParameters3D.create(
+				spot + Vector3.UP * 0.3, spot + Vector3.DOWN * 0.5
+			)
+			if world.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+				bare.append("%s <- %s" % [id, exit["to"]])
+		world.remove_child(walls)
+		walls.free()
+	assert_array(bare).is_empty()
