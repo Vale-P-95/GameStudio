@@ -233,7 +233,7 @@ func show_pages() -> void:
 ## What the land holds and what has been found of it.
 func show_collections() -> CollectionPage:
 	var page := CollectionPage.new()
-	page.setup(GameSession.collection)
+	page.setup(GameSession.collection, GameSession.collection.current_land)
 	_show_section(page, _pages_tab)
 	return page
 
