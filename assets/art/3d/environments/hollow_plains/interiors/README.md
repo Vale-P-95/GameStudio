@@ -77,6 +77,9 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **La casa vista da fuori cresce uguale.** Stillmere: 1,3 in pianta e 1,15 in altezza (`HOUSE_GROW` in `gen_layout.py`). Floe: 1,3 (`GROWN` in `gen_camp.py`).
 - Hollow Plains: da 1,15 a 1,4 in pianta secondo la stanza (`SPACE`), con le case esterne nella stessa scala (`s` in `hollow_plains_layout.json`). Restano come prima `tithe_barn` e `keep_undercroft`, che erano già ampie.
 
+- **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
+- **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
+
 ## Uso in Godot
 
 ```gdscript
@@ -129,5 +132,8 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 - **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
 - **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
+- **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda). Torretta e padiglione restano chiusi finché non hanno le misure finali.
+
+Una stanza con due porte sulla strada ha due uscite, `outside` e `outside_<nome>`: il campo `way` dell'anta dice da quale si entra e si esce (bottega d'angolo, bottega del tè).
 
 `step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.

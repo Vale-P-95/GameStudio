@@ -108,7 +108,8 @@ func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
 
 
 ## Adds the way in of every door leaf of `building` that leads to a room. A door under a roof
-## that has no collision names in `view` the turn of the view on the way out (deg).
+## that has no collision names in `view` the turn of the view on the way out (deg). A room with
+## two street doors tells them apart by `way`: the name of the exit behind that leaf.
 func add_building(building: Node3D, doors: Array) -> void:
 	for door: Dictionary in doors:
 		if not door.has("room"):
@@ -120,6 +121,7 @@ func add_building(building: Node3D, doors: Array) -> void:
 		area.transform = doorstep(door)
 		area.position.y += DOOR_AREA.y * 0.5
 		area.set_meta(&"room", StringName(String(door["room"])))
+		area.set_meta(&"way", StringName(String(door.get("way", InteriorRoom.OUTSIDE))))
 		if door.has("view"):
 			area.set_meta(&"view", float(door["view"]))
 		var collider := CollisionShape3D.new()
@@ -161,7 +163,7 @@ func _process(_delta: float) -> void:
 	_prompt.visible = target != &""
 	if target != &"":
 		var id := "UI.DOOR.ENTER" if current_room == InteriorRoom.OUTSIDE else "UI.DOOR.PASS"
-		if target == InteriorRoom.OUTSIDE:
+		if InteriorRoom.is_way_out(target):
 			id = "UI.DOOR.LEAVE"
 		_prompt.label.text = tr(id).format({"key": HintData.key_label(&"interact")})
 
@@ -180,15 +182,17 @@ func use_door() -> void:
 		return
 	_busy = true
 	_door_open.play()
+	var way := current_room
 	if current_room == InteriorRoom.OUTSIDE:
 		_building = _way_in().get_parent() as Node3D
+		way = _way_in().get_meta(&"way", InteriorRoom.OUTSIDE)
 	var mode := player.process_mode
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	await _fade(1.0)
-	if target == InteriorRoom.OUTSIDE:
-		_leave()
+	if InteriorRoom.is_way_out(target):
+		_leave(target)
 	else:
-		await _enter(target)
+		await _enter(target, way)
 	player.process_mode = mode
 	_door_close.play()
 	await get_tree().physics_frame
@@ -197,8 +201,7 @@ func use_door() -> void:
 	room_changed.emit(current_room)
 
 
-func _enter(id: StringName) -> void:
-	var from := current_room
+func _enter(id: StringName, from: StringName) -> void:
 	var next := InteriorRoom.new()
 	next.position = Vector3(_building.global_position.x, ROOM_DEPTH, _building.global_position.z)
 	add_child(next)
@@ -260,7 +263,7 @@ func _close_perimeter(room: InteriorRoom, data: Dictionary) -> void:
 func _door_curtain(way: Dictionary, half: Vector2, tall: float) -> CollisionShape3D:
 	var door := Vector3(float(way["at"][0]), 0.0, float(way["at"][2]))
 	var arrive := Vector3(float(way["arrive"][0]), 0.0, float(way["arrive"][2]))
-	if way["to"] != String(InteriorRoom.OUTSIDE) or float(way["at"][1]) > ON_STAIRS:
+	if not InteriorRoom.is_way_out(way["to"]) or float(way["at"][1]) > ON_STAIRS:
 		return null
 	if door.distance_to(arrive) < CURTAIN_FROM:
 		return null
@@ -281,8 +284,8 @@ func _door_curtain(way: Dictionary, half: Vector2, tall: float) -> CollisionShap
 	return board
 
 
-func _leave() -> void:
-	var door := _door_of(current_room)
+func _leave(way: StringName) -> void:
+	var door := _door_of(current_room, way)
 	_return_outdoors()
 	if door != null:
 		var spot := door.global_transform
@@ -487,11 +490,13 @@ func _place_player(spot: Transform3D, spring: float, ceiling: float) -> void:
 		rig.snap()
 
 
-func _door_of(room: StringName) -> Area3D:
+func _door_of(room: StringName, way: StringName) -> Area3D:
 	if _building == null:
 		return null
 	for child in _building.get_children():
-		if child.is_in_group(&"way_in") and child.get_meta(&"room") == room:
+		if not child.is_in_group(&"way_in") or child.get_meta(&"room") != room:
+			continue
+		if child.get_meta(&"way", InteriorRoom.OUTSIDE) == way:
 			return child as Area3D
 	return null
 
