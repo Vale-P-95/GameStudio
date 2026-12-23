@@ -150,7 +150,8 @@ Anello di 120 m di raggio, 735 m di circonferenza. Bosco fitto con una sola rego
 | Centro | (85, -95), ellisse 110 × 90 m |
 | Cedri giganti | 5 (T1-T5), tronco 3,5 m di raggio, piattaforme a 12 m, collegate da 4 ponti di corda |
 | Coperture a terra | 3 tronchi caduti (7-9 m) |
-| Ganci | 3 punti dove il sasabonsam pende a fine scontro (C07f) |
+| Ganci | 3 punti dove il sasabonsam pende a fine scontro (C07f); non ancora usati: oggi si arrende a terra |
+| Ramo | a 9,55 m sul terzo cedro: ci sta seduto, e si può spezzare ([incontro-sasabonsam.md](../../mechanics/incontro-sasabonsam.md)) |
 | Ingressi | S (sentiero), E (ponte di corda 2, uscita alta), N (verso il Hollow) |
 
 Il sasabonsam sta in alto: l'arena obbliga a guardare in su e a usare le piattaforme per raggiungere i punti deboli. **Una sola forma** (D-046): niente barre nere sul corpo; la redazione cade nel racconto (vedi conflitti).

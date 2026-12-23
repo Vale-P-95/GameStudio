@@ -7,6 +7,7 @@ Uomo delle canne, 42 cm: alto e magro, capelli dritti come carice, tunica di fog
 | `fata_uomo.glb` | LOD0, 60.000 triangoli più occhi e quattro ali, texture 4K incorporate |
 | `fata_uomo_LOD1.glb`, `fata_uomo_LOD2.glb` | 50% e 20% dei triangoli, texture a 2K e 1K |
 | `fata_uomo_rigged.glb` | scheletro e clip (Idle, Walk, Run, Attack, Hit, Yield, Talk, Bow, Point, Dance), texture 4K in JPEG |
+| `fata_uomo_vicina.glb` | il rigged più leggero (31.000 triangoli, texture 2K, stesse clip) per il cerchio di Stillmere: `tools/creature_pipeline/blender/rig_leggero.py` |
 | `scripts/` | ritocchi riproducibili e impostazioni di occhi e ali |
 | `pipeline_report.json`, `pipeline_log.txt` | passi della pipeline: QA ed export PASS; il passo 10 (render di controllo) fallisce in cloud perché manca EGL |
 

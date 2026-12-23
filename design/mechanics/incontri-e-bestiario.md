@@ -179,6 +179,8 @@ La riga `drain` è **udita**: nello slice Wren può ascoltarla ma non scriverla 
 
 Niente combattimento. La prova ha tre passi: ascoltare senza parlare quando lo chiede, seguire il cervo come insegna (sblocca il tracciamento), poi nel 4.5 scegliere se catalogarlo leggendo la sua pagina con gentilezza o risparmiarlo. Il fatto `wild_man_choice` vale `"catalogue"` o `"spare"` e torna nel capitolo 9. Il passo 4.5 passa dal Redactor ed è in sospeso con la Cancelleria.
 
+I primi passi sono costruiti (23/12/2026), con lo spavento per chi lo offende: [incontro-uomo-selvatico.md](incontro-uomo-selvatico.md).
+
 ## 6. Verifica dei dati
 
 ```text

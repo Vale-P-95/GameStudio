@@ -8,6 +8,8 @@ Fonti: la sceneggiatura del capitolo 5 in `design/narrative/act2-cedar-deep-scri
 
 Skill usate: `game-bosses` (una riga per mossa con segnale, impegno, difese, recupero e mosse successive; cambio di fase solo a fine azione) e `godot-resources` (pagine come Resource generate dai dati). Le regole di ritmo (sette fuochi come sette decisioni, micro-riposi, nessuna fase oltre 3 minuti, labirinto che si rompe da solo) vengono dal documento del ritmo di Cedar Deep.
 
+**Sasabonsam (23/12/2026).** Lo scontro è costruito e ha un documento suo, [incontro-sasabonsam.md](incontro-sasabonsam.md); i dati sono nello stesso JSON. Resta in sospeso solo il suo ruolo nella trama.
+
 **In sospeso, perché dipende dalla Cancelleria** (D-046, trama in revisione): il sasabonsam redatto della scena 5.5 e l'inchiostro vivo che si guadagna togliendo la redazione, le battute di Lord Fell su Chancery e Redactor (5.1, 5.7), la paga della Chancery al cacciatore dello squonk (5.3), e il costo in inchiostro di Annotate. Qui le note a margine dello script diventano **righe udite** della pagina: nell'atto II si possono scrivere.
 
 **Curupira e basajaun non sono nello script.** Li propongo come incontri secondari della terra (la scheda di `regioni-e-creature.md` li elenca tra le altre creature). Luoghi, pastore e cacciatori sono segnaposto: li scrive la Narrativa e li posa il Level design.
@@ -281,11 +283,13 @@ leshy       via pact  righe 3 attacchi 0 azioni del racconto 2 esiti 2
 squonk      via trial righe 1 attacchi 0 azioni del racconto 0 esiti 2
 curupira    via hunt  righe 3 attacchi 4 azioni del racconto 3 esiti 3
 basajaun    via trial righe 3 attacchi 0 azioni del racconto 0 esiti 2
+sasabonsam  via hunt  righe 4 attacchi 4 azioni del racconto 1 esiti 2
 humbaba     via trial righe 4 attacchi 7 azioni del racconto 4 esiti 3
 
 Tempo per azzerare la Resolve (Resolve tolta al secondo in uno scontro vero)
   curupira_hunt  : senza racconto  1.7 min, con racconto  0.7 min, risparmio  62%
   humbaba_force  : senza racconto 11.7 min, con racconto  4.5 min, risparmio  62%
+  sasabonsam     : senza racconto  4.7 min, con racconto  2.2 min, risparmio  53%
   leshy (bread_and_salt): Resolve a zero con un gesto, circa 0,1 min
   leshy (coat_inside_out): Resolve a zero con un gesto, circa 0,1 min
   curupira (leave_tobacco): Resolve a zero con un gesto, circa 0,1 min
