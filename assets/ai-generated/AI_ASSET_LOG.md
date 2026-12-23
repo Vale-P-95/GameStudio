@@ -307,11 +307,13 @@ Legenda colonne:
 | 2026-12-22 | fogli strappati e targhetta del kit | Higgsfield muse_image_2_0 2k, job 8bb328b9-f736-4f28-8018-8f6949d00440, 0,25 crediti | `assets/ui/kit/` (sheet_dialogue, page_menu, slip, ribbon_name) | Prompt completo in `assets/ai-generated/prompts/ui-kit-2026-12-22.md`. Ritagliati e ridotti: asset di gioco |
 | 2026-12-22 | ornamenti del kit (pennino, sottolineatura, cornice del ritratto, divisore, sigillo, edera) | Higgsfield muse_image_2_0 2k, job 11c48188-6e83-4966-9414-85d137a608be, 0,25 crediti | `assets/ui/kit/` | Prompt completo in `assets/ai-generated/prompts/ui-kit-2026-12-22.md`. Ritagliati e ridotti: asset di gioco |
 | 2026-12-22 | Strato di terreno lastricato di Hollow Plains (piazza e cortile) | Nessun credito: ricavato da `surface_hp_paving` con `tools/art/terrain_layer_from_surface.py` | `assets/art/environments/terrain/terrain_hp_paving_{albedo,normal}.png` | Stesso prompt della superficie di partenza. |
+| 2026-12-23 | Quattordici superfici condivise per le tavole 49-207 (legno di mare, corda, cuoio, ferro, bronzo, legno dipinto, tela rattoppata, giunco, tre rocce, muro di città, ghiaccio, osso) | Higgsfield muse_image_2_0 2k 1:1, 14 generazioni, 3,5 crediti; riferimento le tavole approvate | `painted/surface_*_muse.png`, finite in `surfaces/` (4096/2048 px, 30 varianti) con `shared_paintings.py`, `surface_materials.py`, `grade.py variants` | Prompt e job in `assets/ai-generated/prompts/surfaces-shared-muse-2026-12-23.md` |
 | 2026-12-22 | Tre tavole multivista dei paesani di Stillmere (Pim, uomo adulto, donna adulta) | Higgsfield muse_image_2_0 2k 16:9, job 775d1804-1528-407f-9035-fcc9445f92a9, d85fa21b-d8f4-4129-b87a-39e6d5324aa2, 5ff713f5-b1ac-4fad-8151-245ad3e2bb02, 0,75 crediti | `assets/art/concept/characters/paesani/{pim,uomo,donna}_tavola.jpg` | Prompt completi in `assets/ai-generated/prompts/paesani-2026-12-22.md`. Convertite in JPEG |
 | 2026-12-22 | Tre basi 3D dei paesani (da rifinire in Blender) | Higgsfield hunyuan3d_v3_1_image_to_3d, 500k facce, PBR, 4 viste, job 6abdbe05-3b46-4a24-a26d-b9bf0c02033c (Pim), e25d16a8-cd21-4040-892e-a5cc46e3c003 (uomo), c2953538-12cf-46d0-a9cb-891c43fa1185 (donna), 66 crediti | GLB grezzi fuori dal repo (cartella condivisa del progetto, `paesani/`) | Nessuna |
 | 2026-12-22 | Interni di Hollow Plains, seconda serie: otto ambienti in quattro tavole (granaio e cantina, bottaio e stanza del portale, campanile, sotterraneo e archivio del mastio) | Higgsfield muse_image_2_0 2k 16:9, 4 generazioni, 1 credito; job 705fd842-1c48-4dd0-b6b0-6dae042b2d54, 68066e93-ef1a-4fd0-9692-1f731ee8e874, 00b37074-b7e8-48e1-9dd4-5eb88f2a4ab1, 39b7bc88-a92b-45b4-a415-d4bcaa88be92 | `assets/art/concept/environments/hollow-plains-interni-9-granaio-cantina.jpg` … `hollow-plains-interni-12-mastio-sotterraneo.jpg` | Prompt completi, riferimenti e note in `assets/ai-generated/prompts/interni-hollow-plains-2026-12-22.md` |
 | 2026-12-22 | Kappa e Ḫumbaba: scheletro e clip nuovi | Nessuna generazione, 0 crediti: `tools/creature_pipeline/clip_incontri.py` sulle mesh già registrate | `assets/art/creatures/kappa/kappa_rigged.glb`, `assets/art/creatures/humbaba/humbaba_rigged.glb` | Sostituiscono i rig e le librerie Meshy del 21/12 (`assets/ai-generated/rigs/` e `<id>_clips.res`), tolti dal repository |
 | 2026-12-23 | Hodag, Tarantasio e Kappa: clip senza scatti ai piedi | Nessuna generazione, 0 crediti: `tools/creature_pipeline/animazione/applica_clip.py` sui GLB già registrati, che cambia solo le animazioni | `assets/art/creatures/hodag/hodag_rigged.glb`, `hodag_tired.glb`, `assets/art/creatures/tarantasio/tarantasio_rigged.glb`, `tarantasio_tired.glb`, `assets/art/creatures/kappa/kappa_rigged.glb` | Zampe di Hodag e Tarantasio in tutte le clip; per il Kappa solo `Run` |
+| 2026-12-23 | Hodag, Tarantasio, Kappa e Ḫumbaba: clip `TiredRun` (inseguire da sfiniti) | Nessuna generazione, 0 crediti: `applica_clip.py --aggiungi TiredRun`, che cambia solo le animazioni | `assets/art/creatures/hodag/hodag_tired.glb`, `assets/art/creatures/tarantasio/tarantasio_tired.glb`, `assets/art/creatures/kappa/kappa_rigged.glb`, `assets/art/creatures/humbaba/humbaba_rigged.glb` | Una clip in più per creatura, mesh e texture invariate |
 | 2026-12-22 | Terre mute e raccolta: 15 suoni (pianure, pioggia, tuoni, villaggi, ruscello, gola, raccolta) | ElevenLabs eleven_text_to_sound_v3, flow cnWQ8Bmp9XIxjbuYhDxd | `/mnt/project-files/audio/lotto-terre/originali/` | Prompt in `assets/ai-generated/prompts/audio-terre-2026-12-22.md`; versioni tenute da Valerio in `audio/ambience/` e `audio/sfx/`, loop con dissolvenza di 1 s e volume pareggiato (ffmpeg); interno di legno scartato |
 | 2026-12-22 | Wren, testa unica dal concept H: tavola multivista (fronte, sinistra, retro, destra, collo nudo) | Higgsfield seedream_5_5 4k 21:9, job 32b92184-3116-4c7a-a997-6df5e685076a, 2,5 crediti | `assets/art/concept/characters/wren/riferimenti-3d/tavola_multivista_testa.jpg` | Prompt completo in `assets/ai-generated/prompts/wren-testa-2026-12-22.md`; riferimenti media 523fe237 (primi piani del look H) e job 59d04766 (look H) |
 | 2026-12-22 | Wren, testa unica dal concept H: base 3D da quattro viste | Higgsfield hunyuan3d_v3_1_image_to_3d, 500k facce, PBR, job adcf1ea4-525f-44d5-ab5a-422b9ab4ac06, 22 crediti | base grezza fuori dal repo, rifinita negli outfit di `assets/art/3d/characters/wren/outfits/` | Viste ritagliate dalla tavola del job 32b92184; stesso file di prompt |
@@ -523,7 +525,8 @@ Tutti con "Dry close recording, instant attack, no music, no voice."
 | 6 tavole del mondo (Eight Vales, Cedar Deep, tre luoghi), approvate (`assets/art/concept/environments/`) | Higgsfield `muse_image_2_0`, 1,5 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
 | 8 tavole dei mezzi di trasporto: approvate 41 e 43-48 (`assets/art/concept/transport/`), 42 scartata | Higgsfield `muse_image_2_0`, 2 crediti | `assets/ai-generated/prompts/concept-trasporti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
 | 159 tavole di armi, ambienti, prop ed elementi di paesaggio (numeri 49-207): approvate tutte il 23/12/2026 (D-063), nei file di progetto `concept-2026-12-23/` | Higgsfield `muse_image_2_0`, 39,75 crediti | `assets/ai-generated/prompts/concept-mondo-armi-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
-| 10 tavole concept degli elementi fiabeschi (208-217), in attesa di approvazione, nei file di progetto `concept-2026-12-23/fiabeschi/` | Higgsfield `muse_image_2_0`, 2,5 crediti | `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 10 tavole concept degli elementi fiabeschi (208-217), approvate 209, 210, 212, 213, 214, 216, `assets/art/concept/fiabeschi/` | Higgsfield `muse_image_2_0`, 2,5 crediti | `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| Donna del muschio, domovoj, klabautermann: tavole a quattro viste e basi 3D | Higgsfield `seedream_5_5` (4,5 crediti) e `hunyuan3d_v3_1_image_to_3d` (66 crediti) | `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Rifinitura in Blender |
 | 4 creature del secondo giro, in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
 
 ### Porto dei Narrows, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
@@ -653,6 +656,51 @@ CAMERA: locked off on a tripod at waist height, long telephoto lens, side view t
 BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
 
 PERFORMANCE, left to right: 0.0-1.6 s: UPRIGHT sprint from the far left, long fast strides, arms pumping opposite to the legs, reaching top speed at the middle of the frame. 1.6-2.0 s: BRAKING: the right leg shoots far forward and plants heel first with the knee bending, the whole torso leans clearly BACKWARD, hips low and behind the front foot, arms swing forward and out for balance. 2.0-2.4 s: the front sole skids a few centimetres, the left foot comes down beside and behind it as a second braking step. 2.4-3.0 s: the chest rocks forward over the feet and settles. 3.0-5.0 s: stands upright, breathing, still.
+
+PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
+```
+
+### Terza ripresa di salto e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 10 crediti in due, approvati da Valerio.
+
+**Salto con raccolta e braccia contrapposte** (job `56003167-a74d-48ce-ae95-b2fd5146e79c`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete clearing an invisible knee-high obstacle with a RUNNING PRECISION JUMP, filmed like a biomechanics study. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. No coat, no bag, no gloves, no props. Bare open relaxed hands, never fists.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 45 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right, four clearly readable key poses:
+1) RUN-UP (0.0-1.4 s): three running strides with normal sprinting arms, always OPPOSITE: when the left leg is forward the right arm is forward and the left arm is behind.
+2) LOAD AND PUSH (1.4-1.8 s): sinks on the left leg, knee and hip clearly bent, then drives up from the left foot; the RIGHT KNEE drives forward-up while the LEFT ARM punches forward-up to eye level and the RIGHT ARM swings back behind the hip. The two arms are NEVER parallel and never move together.
+3) APEX TUCK (1.8-2.2 s): compact tuck, BOTH knees pulled up under the chest together, feet close together under the hips, NO split legs, elbows bent and out to the sides for balance, one hand higher than the other.
+4) LANDING (2.2-3.0 s): legs extend down side by side, lands on the balls of both feet, sinks into a soft half squat with hands just in front of the knees, then immediately rises and steps out into a run to the right (3.0-5.0 s).
+
+PHYSICS: normal Earth gravity, airborne about 0.7 seconds, no floating, real weight and momentum, correct joints, five fingers per hand, no rubber limbs, no foot sliding.
+```
+
+**Frenata su una gamba** (job `08430b9c-8dfe-4896-9331-94f2c4cc6594`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult athlete performing a SPRINT followed by an abrupt ONE-LEG BRAKING STOP, the way a tennis or football player stops to change direction. This is not a jump and not a squat. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. Nothing loose, no props. Bare open relaxed hands.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 40 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right:
+1) 0.0-1.5 s: upright sprint, long strides, arms opposite to legs.
+2) 1.5-2.0 s: PLANT: the right leg reaches FAR FORWARD almost straight and its heel digs into the floor in front of the body; the torso leans clearly BACKWARD behind that foot; the hips stay high, never below knee height; the left leg stays behind, bent, toe touching the floor; arms are ASYMMETRIC: left arm forward, right arm out and back.
+3) 2.0-2.5 s: the front foot slides a few centimetres, the front knee bends moderately and takes the weight, the torso comes forward to vertical over it.
+4) 2.5-5.0 s: recovers to a tall upright standing position, left foot stepping up beside the right, arms relaxing down, then stands still and upright, legs almost straight.
+
+FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both arms held straight forward.
 
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```

@@ -128,6 +128,8 @@ La gola (concept `01-cedar-ponti.jpg`) sta fra il campo e la cresta. Dal ciglio 
 ### 3.6 Facoltativi
 **C11a** altare della volpe (S-BO3), **C11b** rifugio del basajaun (avvisa della tempesta), **C11c** tana del curupira; **F01** palude del mapinguari (dal 23/12 è lì, in agguato verso la pista); **F02-F03** riservati (corte della volpe, passo verso le altre terre).
 
+**C11d** radura dei ceppi (concept 213, Valerio 23/12/2026): a 27 m dalla strada fra Refuge e Timber Yard, per un sentiero breve. Nove ceppi di cedro con tre tacche d'ascia parallele, un pane sul ceppo grande, tre porte del piccolo popolo del muschio fra le radici di tre cedri e tre stenditoi di erbe. Facoltativa; i pezzi sono in `tools/blender/village_kit/little_folk.py`, la disposizione in `gen_layout.py` (`moss_clearing`).
+
 ### 3.7 Missioni nel livello
 
 | Missione | Dove | Note di livello |
