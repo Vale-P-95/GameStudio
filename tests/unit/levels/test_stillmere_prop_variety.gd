@@ -21,3 +21,18 @@ func test_boats_do_not_lean() -> void:
 	var turn := PropVariety.turn_at("marsh_reed_boat", AT)
 	assert_float(turn.x).is_equal(0.0)
 	assert_float(turn.z).is_equal(0.0)
+
+
+func test_every_new_boat_stays_level() -> void:
+	for piece: String in PropVariety.LOOSE:
+		if not "_boat" in piece:
+			continue
+		var turn := PropVariety.turn_at(piece, AT)
+		assert_vector(Vector2(turn.x, turn.z)).is_equal(Vector2.ZERO)
+
+
+func test_the_house_with_a_flue_smokes_at_its_mouth() -> void:
+	var house: StaticBody3D = auto_free(StillmereLevels.single("marsh_house_two"))
+	var smokes := house.find_children("*", "GPUParticles3D", false, false)
+	assert_int(smokes.size()).is_equal(1)
+	assert_float((smokes[0] as Node3D).position.y).is_greater(8.0)
