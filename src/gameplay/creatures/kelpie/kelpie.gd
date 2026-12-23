@@ -6,7 +6,6 @@ extends Node3D
 
 const MODEL := "res://assets/art/creatures/kelpie/kelpie_rigged.glb"
 const GESTURES := "res://assets/art/creatures/kelpie/kelpie_gesti.glb"
-const COAT := "res://assets/art/shaders/leshy_coat.gdshader"
 const DIR := "res://audio/sfx/"
 ## design/art/proporzioni.md: 1.6 m at the withers.
 const SCALE := 1.2
@@ -49,7 +48,7 @@ func _ready() -> void:
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
 	_add_gestures()
 	CreatureInk.apply(_model)
-	_paint_wet()
+	CreaturePaint.apply(_model)
 	for drip in DRIPS:
 		_add_drip(drip[0], drip[1], drip[2])
 	_splash = _drops(70, 0.7, 0.45, Vector3(0, 1, 0), 45.0, Vector2(1.6, 3.6))
@@ -224,31 +223,6 @@ func _add_gestures() -> void:
 		library.add_animation(gesture, animation)
 	source.free()
 	_clips.add_animation_library(LIBRARY, library)
-
-
-## The same textures under the three-tone light of the trees, so that at night and in shade it is
-## not a black shape; the hide stays wet, and the line of ink stays as the next pass.
-func _paint_wet() -> void:
-	if not ResourceLoader.exists(COAT):
-		return
-	for node in _model.find_children("*", "MeshInstance3D", true, false):
-		var mesh := node as MeshInstance3D
-		for surface in mesh.mesh.get_surface_count():
-			var plain := mesh.get_active_material(surface) as BaseMaterial3D
-			if plain == null:
-				continue
-			var coat := ShaderMaterial.new()
-			coat.shader = load(COAT)
-			coat.next_pass = plain.next_pass
-			coat.set_shader_parameter(&"skin_tex", plain.albedo_texture)
-			if plain.normal_texture != null:
-				coat.set_shader_parameter(&"skin_normal", plain.normal_texture)
-			if plain.ao_texture != null:
-				coat.set_shader_parameter(&"skin_orm", plain.ao_texture)
-			# Cool wet shine of a seal's hide, and the warmth taken out of the shade.
-			coat.set_shader_parameter(&"glint", 0.35)
-			coat.set_shader_parameter(&"shadow_tint", Color(0.66, 0.74, 0.82))
-			mesh.set_surface_override_material(surface, coat)
 
 
 func _add_drip(bone: String, spread: float, amount: int) -> void:
