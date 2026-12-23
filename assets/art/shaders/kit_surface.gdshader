@@ -106,14 +106,16 @@ void fragment() {
 		pool = smoothstep(0.44, 0.54, spread) * wet * (1.0 - 0.85 * street_drying);
 	}
 	ALBEDO = base * mix(1.0, 0.56, damp) * mix(1.0, 0.35, pool);
-	ROUGHNESS = mix(mix(rough, 0.14 + rough * 0.18, damp), 0.02, pool);
-	SPECULAR = mix(0.5, 0.75, damp);
+	ROUGHNESS = mix(mix(rough, 0.26 + rough * 0.2, damp), 0.02, pool);
+	SPECULAR = mix(0.5, 0.65, damp);
 	METALLIC = orm.b;
 	AO = mix(1.0, orm.r, 0.6);
-	NORMAL_MAP = vec3(clamp(mix(relief, vec2(0.5), max(damp * 0.6, pool)), 0.0, 1.0), 1.0);
+	NORMAL_MAP = vec3(clamp(mix(relief, vec2(0.5), max(damp * 0.85, pool)), 0.0, 1.0), 1.0);
 	EMISSION = texture(glow_atlas, UV).rgb * glow_colour * glow_energy;
 	// Standing water lies flat over the round stones, or each one shines like a bead of glass.
-	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, pool * 0.85));
+	NORMAL = normalize(mix(
+			NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz,
+			max(pool * 0.97, damp * 0.55 * step(0.55, facing_up))));
 	// The sky in the water, seen at a slant: what makes a pool read as a pool at night.
 	float slant = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	EMISSION += sky_in_water * slant * (damp * 0.2 + pool);
