@@ -12,6 +12,11 @@ const FRAMES := 4
 const SETTLE_FRAMES := 2
 const AHEAD := 3.0
 const INTERIOR_SHAFT := "/interior_shaft.tres"
+const AMBIENT_SCENES: Array[String] = [
+	"res://src/vfx/fireflies.tscn",
+	"res://src/vfx/falling_leaves.tscn",
+	"res://src/vfx/drifting_fog.tscn",
+]
 
 var _waited := 0
 var _samples: Node3D
@@ -73,6 +78,7 @@ static func build_samples(world: Node) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = "WarmupSamples"
 	_add_fire(holder)
+	_add_ambient(holder)
 	_add_clouds(holder)
 	_add_ground_marks(holder)
 	_add_weather(holder)
@@ -85,6 +91,24 @@ static func _add_fire(holder: Node3D) -> void:
 	var fire := HearthFire.new()
 	fire.name = "Hearth"
 	holder.add_child(fire)
+
+
+## Smoke of the chimneys, insects, leaves, fog, dust, lamps and the ink of the fairy ring.
+static func _add_ambient(holder: Node3D) -> void:
+	var chimney := ChimneySmoke.new()
+	chimney.name = "ChimneySmoke"
+	holder.add_child(chimney)
+	for path: String in AMBIENT_SCENES:
+		holder.add_child((load(path) as PackedScene).instantiate())
+	var dust := SkidDust.burst(Vector3.FORWARD)
+	dust.name = "SkidDust"
+	dust.one_shot = false
+	holder.add_child(dust)
+	var lamps: Array[Dictionary] = [
+		LampGlow.lamp(Vector3.ZERO, Color.WHITE, Vector2.ONE * 0.1, 1, true, true)
+	]
+	holder.add_child(LampGlow.create(lamps))
+	holder.add_child(InkSparks.create(2, {}, func(_at: Vector3) -> float: return 0.0))
 
 
 static func _add_clouds(holder: Node3D) -> void:
