@@ -11,6 +11,7 @@ const DOOR_GROUP := &"kit_door"
 const SAIL_SPEED := 14.0
 
 var _sails: Node3D
+var _sails_speed := SAIL_SPEED
 
 
 func _ready() -> void:
@@ -18,7 +19,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_sails.rotate_z(deg_to_rad(SAIL_SPEED) * delta)
+	_sails.rotate_z(deg_to_rad(_sails_speed) * delta)
 
 
 ## Builds the piece named in the catalogue entry `info`. `item` is the layout object: `open`
@@ -43,6 +44,7 @@ func setup(info: Dictionary, item: Dictionary, layer: int) -> void:
 		add_levels(hub, sails, sails, float(info["visible_to"]), LOD_STEPS)
 		if not item.get("still", false):
 			_sails = hub
+			_sails_speed = float(info["sails"].get("speed", SAIL_SPEED))
 
 
 ## Puts the levels of detail of `piece` and its cheap shadow under `holder`.
