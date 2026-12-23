@@ -99,6 +99,9 @@ const BOARDWALK_LIFT := 0.35
 ## Higher graphics quality measured on the GTX 1660 Super (design/art/art-direction.md, PR 215
 ## and 216): soft shadows on a 4096 atlas, MSAA 2x, anisotropic 8x, light glow. SSAO stays off.
 @export var high_quality: bool = true
+## Side of the shadow map of the sun at high quality. A land where the sun draws a whole forest
+## can halve it: under the crowns the shadows are soft anyway.
+@export var shadow_map_size: int = 4096
 ## Light preset file of this land.
 @export var lighting_path: String = StillmereLighting.DEFAULT_PATH
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
@@ -116,6 +119,8 @@ var environment: Environment
 var current_preset: String = ""
 var dressing: LandDressing
 var ground := LandGround.new()
+## Tint of the bare stone of the buildings (see KitSurface.set_stone_tint).
+var stone_tint := Vector3.ONE
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -138,6 +143,7 @@ func _ready() -> void:
 	arena_state.name = "ArenaState"
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
+	KitSurface.set_stone_tint(stone_tint)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
@@ -154,7 +160,6 @@ func _ready() -> void:
 	if lighting != null:
 		apply_preset(start_preset)
 	_build_atmosphere()
-	add_child(StillmereDetails.create(layout, height_at))
 	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
@@ -196,12 +201,14 @@ func _build_level_content() -> void:
 	_build_hollow()
 	_build_placeholders()
 	_build_thin_flats()
+	# Only here: the other lands override this hook, and have no landing and no hodag.
+	add_child(StillmereDetails.create(layout, height_at))
 
 
 ## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
 ## restores the starting values.
 func apply_quality(high: bool) -> void:
-	RenderingServer.directional_shadow_atlas_set_size(4096 if high else 2048, true)
+	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size if high else 2048, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		(
 			RenderingServer.SHADOW_QUALITY_SOFT_HIGH
@@ -427,11 +434,17 @@ func _build_paths() -> void:
 		root.add_child(path)
 		if info["kind"] == "boardwalk":
 			Boardwalk.build(path, points, float(style[1]))
-		elif info["kind"] != "punt" and not ground.paints(info["kind"]):
+		elif info["kind"] != "punt" and _needs_ribbon(info["kind"]):
 			_add_ribbon(path, points, float(style[1]), style[0])
 	if ground.is_painted():
 		_paint_ground()
 		ground.finish_paint()
+
+
+## Steps, bridges and stepping stones are built objects: a kind of path without a colour of its
+## own has no ribbon, or a flat white band would show through them.
+func _needs_ribbon(kind: String) -> bool:
+	return PATH_STYLE.has(kind) and not ground.paints(kind)
 
 
 func _add_ribbon(parent: Node3D, points: PackedVector3Array, width: float, color: Color) -> void:

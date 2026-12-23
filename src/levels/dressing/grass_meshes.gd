@@ -13,6 +13,8 @@ const KINDS := {
 	"mid_dry": [[7, 5, 0.24, 0.20, 0.016, 2]],
 	"mid_meadow": [[10, 6, 0.38, 0.22, 0.016, 2]],
 	"mid_tall": [[9, 6, 0.55, 0.28, 0.017, 2]],
+	# The rice of the terraces from afar: fewer blades, twice as wide.
+	"far_tall": [[6, 5, 0.55, 0.28, 0.034, 1]],
 	"far": [[11, 5, 0.48, 0.26, 0.036, 1]],
 	"barley": [[5, 9, 0.66, 0.30, 0.008, 4], [3, 8, 0.34, 0.22, 0.008, 3]],
 	"mid_barley": [[8, 6, 0.62, 0.30, 0.018, 2]],
@@ -35,6 +37,7 @@ const EARS := {
 	"tall": [6, 0.92, 7, 1.0],
 	"mid_meadow": [1, 0.70, 3, 2.0],
 	"mid_tall": [4, 0.92, 3, 2.0],
+	"far_tall": [2, 0.92, 2, 4.0],
 	"far": [2, 0.85, 2, 3.0],
 	"barley": [9, 1.22, 11, 1.7],
 	"mid_barley": [6, 1.22, 5, 2.6],
@@ -72,15 +75,44 @@ const FERNS := {
 }
 ## Mushrooms by kind: [count, height (m), width of the cap (m)].
 const MUSHROOMS := {"mushrooms": [7, 0.13, 0.055]}
-## Moss by kind: [cushions, width (m), height against the width, sprigs on a cushion].
-const MOSS := {"moss": [11, 0.125, 0.38, 24], "mid_moss": [9, 0.18, 0.34, 0]}
+## Moss by kind: [cushions, width (m), height against the width, sprigs on a cushion, sides,
+## rings].
+const MOSS := {
+	"moss": [11, 0.125, 0.38, 24, 11, 4],
+	"mid_moss": [9, 0.18, 0.34, 0, 11, 4],
+	"far_moss": [9, 0.18, 0.34, 0, 6, 2],
+}
+## Kinds that lay their pieces exactly like another one: its simpler version for the distance.
+const SAME_LAY := {"far_moss": "mid_moss"}
+## Distance (m) where a patch of the rings gives way to its simpler version.
+const SIMPLER := {"mid_moss": ["far_moss", 26.0]}
 const GOLDEN := 2.39996
+
+
+## Mesh of a kind with its simpler version inside, when there is one (see SIMPLER).
+static func patch_with_levels(kind: String) -> ArrayMesh:
+	if not SIMPLER.has(kind):
+		return patch(kind)
+	return joined([patch(kind), patch(SIMPLER[kind][0])], [SIMPLER[kind][1]])
+
+
+## One mesh out of several patches, the finest first; `ends`: where each gives way (m).
+static func joined(patches: Array[ArrayMesh], ends: Array) -> ArrayMesh:
+	var levels: Array[Mesh] = []
+	for source in patches:
+		var tool := SurfaceTool.new()
+		tool.create_from(source, 0)
+		tool.index()
+		levels.append(tool.commit())
+	var whole := ArrayMesh.new()
+	LodMesh.join(whole, levels, ends)
+	return whole
 
 
 ## Mesh of a kind. The same kind always gives the same mesh.
 static func patch(kind: String) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(kind)
+	rng.seed = hash(SAME_LAY.get(kind, kind))
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	if FLOWERS.has(kind):
@@ -358,7 +390,8 @@ static func _add_frond(
 ## Soft cushions of moss: lumpy domes, dark at the rim and lit on top, with short sprigs that
 ## break the outline.
 static func _add_moss(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
-	const SIDES := 11
+	var sides := int(spec[4])
+	var rings := int(spec[5])
 	for i in int(spec[0]):
 		var at := Vector3(cos(GOLDEN * i), 0.0, sin(GOLDEN * i)) * 0.17 * sqrt(float(i))
 		var size := float(spec[1]) * rng.randf_range(0.5, 1.2)
@@ -382,12 +415,12 @@ static func _add_moss(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Ar
 					cos(a) * reach, cos(ring * PI * 0.5) * tall * bump - 0.012, sin(a) * reach
 				)
 			)
-		for r in 4:
-			for k in SIDES:
-				var from := TAU * k / SIDES
-				var to := TAU * (k + 1) / SIDES
-				var low := (r + 1) / 4.0
-				var high := r / 4.0
+		for r in rings:
+			for k in sides:
+				var from := TAU * k / sides
+				var to := TAU * (k + 1) / sides
+				var low := (r + 1) / float(rings)
+				var high := r / float(rings)
 				var corners := [[from, low], [to, low], [to, high]]
 				if r > 0:
 					corners.append_array([[from, low], [to, high], [from, high]])

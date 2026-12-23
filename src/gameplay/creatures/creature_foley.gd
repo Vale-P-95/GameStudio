@@ -9,7 +9,8 @@ extends Node3D
 
 const DIR := "res://audio/sfx/sfx_%s_%s_%02d.wav"
 const SOUNDS: Array[StringName] = [&"hurt", &"step", &"spine_break", &"dish_spill", &"emerge"]
-## Metres between two footsteps; bigger bodies take longer strides.
+## Metres between two footsteps of a body without a skeleton (those with one
+## step when their feet come down).
 const STRIDES: Dictionary[StringName, float] = {
 	&"hodag": 2.2, &"kappa": 0.9, &"humbaba": 3.6, &"tarantasio": 0.0
 }
@@ -18,6 +19,8 @@ const TELL_DIR := "res://audio/sfx/sfx_tell_%s_%s_01.wav"
 var tell: AudioStreamPlayer3D
 var players: Dictionary[StringName, AudioStreamPlayer3D] = {}
 
+var _contacts: FootContacts
+var _speed := 0.0
 var _walked := 0.0
 var _last_position := Vector3.ZERO
 
@@ -37,6 +40,9 @@ func _physics_process(delta: float) -> void:
 	_last_position = _creature.global_position
 	var stride: float = STRIDES.get(_creature.data.id, 0.0)
 	var speed := Vector2(moved.x, moved.z).length() / maxf(delta, 0.001)
+	_speed = speed
+	if _contacts != null:
+		return
 	# A teleport or a fall is not a walk.
 	if stride <= 0.0 or speed < 0.3 or speed > 20.0 or not _creature.is_on_floor():
 		return
@@ -57,6 +63,12 @@ func _listen() -> void:
 		if takes != null:
 			players[sound] = _make_player(takes)
 	_last_position = _creature.global_position
+	if players.has(&"step") and STRIDES.get(_creature.data.id, 0.0) > 0.0:
+		_contacts = FootContacts.find_under(_creature, _creature)
+		if _contacts != null:
+			_contacts.min_gap = 0.18
+			add_child(_contacts)
+			_contacts.planted.connect(_on_foot_planted)
 	Events.hit_landed.connect(_on_hit_landed)
 	tell = _make_player(null)
 	_creature.attack_started.connect(_on_attack_started)
@@ -73,6 +85,11 @@ func _listen() -> void:
 ## Which cue an attack gets: `cord` when it travels or starts unseen, else `breath`.
 static func tell_path(parryable: bool, far: bool) -> String:
 	return TELL_DIR % ["cord" if far else "breath", "parry" if parryable else "dodge"]
+
+
+func _on_foot_planted() -> void:
+	if _speed >= 0.3 and _speed <= 20.0 and _creature.is_on_floor():
+		play(&"step")
 
 
 func _on_attack_started(attack: AttackData) -> void:

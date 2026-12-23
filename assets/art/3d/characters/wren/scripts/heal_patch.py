@@ -4,7 +4,7 @@ Uso:
   blender -b --python heal_patch.py -- <outfit.glb> <out.glb> <nome>
 
 Le basi hanno il colore di un pezzo proiettato sul pezzo vicino: bracciale sulla manica (default), camicia sul gilet
-(narrows), pelliccia sulla borsa e blu chiaro sul fianco (cold), viola sulla falda (fever). Ogni voce di JOBS dice da dove si guarda la macchia,
+(narrows), pelliccia sulla borsa blu chiaro sul fianco e grigio sulla manica (cold), viola sulla falda (fever). Ogni voce di JOBS dice da dove si guarda la macchia,
 il suo contorno in quella vista e quali colori sono sbagliati. Il colore nuovo e' la media dei campioni buoni vicini
 sulla superficie. Piu' pezzi possono usare gli stessi texel (manica e fianco di default): guardare entrambi dopo. Cambia solo il colore: forma, normali e ruvidita' restano.
 """
@@ -73,7 +73,12 @@ JOBS = {
         dict(views=[((0.15, 0, 1.0), (0.6, 0.8, 0), [(500, 400), (800, 440), (800, 560), (500, 560)])],
              wrong=lambda c: (c[:, 2] > c[:, 0] * 1.04) & (light(c) > 0.35),
              good=lambda c: (c[:, 2] > c[:, 0] * 1.04) & (light(c) < 0.34) & (light(c) > 0.22),
-             part="trunk", reach=0.08)],
+             part="trunk", reach=0.08),
+        # manica sinistra: grigio del cappotto proiettato sull'interno del braccio
+        dict(views=[((0.30, 0, 1.13), way, [(0, 0), (800, 0), (800, 800), (0, 800)])
+                    for way in ((-1, 0, 0), (0, 1, 0), (1, 0, 0), (0, -1, 0), (-0.7, 0.7, 0), (-0.7, -0.7, 0), (0.7, 0.7, 0), (0.7, -0.7, 0))],
+             wrong=lambda c: (c[:, 0] < c[:, 2] * 1.05) & (light(c) < 0.5) & ((c[:, 2] < c[:, 0] * 1.2) | (light(c) < 0.385)),
+             good=lambda c: (c[:, 2] > c[:, 0] * 1.2) & (light(c) > 0.385) & (light(c) < 0.5), part="arm", reach=0.12, fall=1.2)],
 }
 
 bpy.ops.wm.read_factory_settings(use_empty=True)

@@ -130,3 +130,15 @@ func test_aiming_swaps_the_hand_weapon_for_the_sling() -> void:
 	for child in _hand.get_children() + hip.get_children():
 		if child.is_in_group(WeaponVisual.GROUP):
 			assert_bool(child.visible).is_true()
+
+
+func test_a_stowed_weapon_rests_on_the_back_of_the_outfit_worn() -> void:
+	var stowed: Array[Weapon] = [load(BILLHOOK)]
+	_rig.show_weapons(null, stowed, null)
+	var look := Outfit.new()
+	look.back_depth = 0.3
+	_rig.apply_outfit(look)
+	var model := _rig.slot(&"DEF-spine.003").get_child(0) as Node3D
+	# the back faces -Z, and the weapon runs along it
+	assert_float(model.position.z).is_equal_approx(-0.3, 0.001)
+	assert_float(model.transform.basis.z.z).is_equal_approx(0.0, 0.001)

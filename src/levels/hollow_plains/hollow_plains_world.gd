@@ -5,6 +5,9 @@
 class_name HollowPlainsWorld
 extends StillmereWorld
 
+## Warm cream of the walls and of the ruined keep, the lightest note of the village (concept
+## hollow-plains-insieme-borgo-sotto-rovina.jpg).
+const STONE_TINT := Vector3(1.58, 1.38, 1.16)
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
 const PEOPLE_PATH := DATA_DIR + "hollow_plains_people.json"
@@ -26,15 +29,11 @@ const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
 const DIRT_TINT := Color(1.38, 1.32, 1.26)
-## Flame, embers, smoke and light of the forge.
-const VFX_FIRE := "res://src/vfx/fire.tscn"
-## Distance where the lamps of the villages start to fade (m).
-const LAMP_FADE := 55.0
 ## The earth of a kitchen garden: half length of its heart line and full width around it (m).
 const GARDEN_HALF := 1.0
 const GARDEN_CORE := 1.5
 ## The pale flagstones of the squares, about a metre each.
-const STONE_UV_SCALE := 0.32
+const STONE_UV_SCALE := 0.55
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
 const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
@@ -53,6 +52,7 @@ func _init() -> void:
 	dressing_path = DATA_DIR + "hollow_plains_dressing.json"
 	landing_path = ""
 	gathering_path = DATA_DIR + "hollow_plains_gathering.json"
+	stone_tint = STONE_TINT
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
@@ -133,15 +133,7 @@ func _build_level_content() -> void:
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
 	_add_land_bed()
-	for spec: Array in layout.data.get("fires", []):
-		var fire := (load(VFX_FIRE) as PackedScene).instantiate() as Node3D
-		var at := Vector3(float(spec[0]), 0.0, float(spec[1]))
-		fire.position = at + Vector3.UP * (height_at(at.x, at.z) + float(spec[2]))
-		fire.scale = Vector3.ONE * float(spec[3])
-		objects.add_child(fire)
-		LandSpot.add_fire(objects, fire.position, 0)
-	for lamp: Array in layout.data.get("lamps", []):
-		objects.add_child(_lamp(lamp))
+	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	if show_poi_labels:
 		_build_creature_boxes()
@@ -167,22 +159,6 @@ func _add_brook_sound(points: Array) -> void:
 		spot.unit_size = 3.0
 		spot.max_distance = 25.0
 		objects.add_child(spot)
-
-
-## A warm light of the villages from [x, z, height, colour, energy, range]; it fades out far
-## away, where the lit windows are enough.
-func _lamp(spec: Array) -> OmniLight3D:
-	var light := OmniLight3D.new()
-	var x := float(spec[0])
-	var z := float(spec[1])
-	light.position = Vector3(x, height_at(x, z) + float(spec[2]), z)
-	light.light_color = Color(String(spec[3]))
-	light.light_energy = float(spec[4])
-	light.omni_range = float(spec[5])
-	light.distance_fade_enabled = true
-	light.distance_fade_begin = LAMP_FADE
-	light.distance_fade_length = LAMP_FADE * 0.4
-	return light
 
 
 ## Paints the control map of the terrain: stream first, then village squares and fields, and

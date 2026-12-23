@@ -1,0 +1,30 @@
+{
+ "source": "design/levels/cedar-deep/cedar-deep-level-design.md §9. Misure in metri; i moduli sono in assets/art/3d/environments/cedar_deep/",
+ "kinds": {
+  "forest_log_bridge": {"kit": "forest_log_bridge", "steps": [38, 80], "shape": "", "size": [18, 3.4, 2.8], "collide": "kit", "visible_to": 600, "shadow": true},
+  "forest_rope_bridge_18": {"kit": "forest_rope_bridge_18", "steps": [38, 80], "shape": "", "size": [18, 2.2, 1.6], "collide": "kit", "visible_to": 600, "shadow": true},
+  "forest_trunk_ring": {"kit": "forest_trunk_ring", "shape": "", "size": [11.2, 2.6, 11.2], "collide": "kit", "visible_to": 600, "shadow": true},
+  "forest_trunk_ring_hatch": {"kit": "forest_trunk_ring_hatch", "shape": "", "size": [11.2, 2.6, 11.2], "collide": "kit", "visible_to": 600, "shadow": true},
+  "forest_rope_rail": {"kit": "forest_rope_rail", "shape": "", "size": [3, 1.1, 0.2], "collide": "kit", "visible_to": 140, "shadow": true, "far_shadow": false},
+  "forest_rope_rail_end": {"kit": "forest_rope_rail_end", "shape": "", "size": [0.2, 1.1, 0.2], "collide": "kit", "visible_to": 140, "shadow": true, "far_shadow": false},
+  "forest_lantern_post": {"kit": "forest_lantern_post", "shape": "", "size": [0.6, 2.4, 0.6], "collide": "kit", "visible_to": 220, "shadow": true, "far_shadow": false},
+  "forest_ledge_roots": {"kit": "forest_ledge_roots", "shape": "", "size": [4, 2.5, 1], "collide": "none", "visible_to": 260, "shadow": true, "far_shadow": false},
+  "forest_spiral_stair": {"kit": "forest_spiral_stair", "shape": "", "size": [11.2, 7, 11.2], "collide": "kit", "visible_to": 450, "shadow": true},
+  "forest_root_stairs": {"kit": "forest_root_stairs", "shape": "", "size": [2.6, 3.4, 4.2], "collide": "kit", "visible_to": 450, "shadow": true},
+  "forest_log_slide": {"kit": "forest_log_slide", "shape": "", "size": [1.6, 6.6, 12.4], "collide": "kit", "visible_to": 450, "shadow": true},
+  "forest_loggers_house": {"kit": "forest_loggers_house", "shape": "", "size": [9, 5, 6], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
+  "forest_bell_house": {"kit": "forest_bell_house", "shape": "", "size": [7, 11, 7], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
+  "forest_gallery_house": {"kit": "forest_gallery_house", "shape": "", "size": [10, 7, 8], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
+  "forest_cliff_house": {"kit": "forest_cliff_house", "shape": "", "size": [6, 4, 5], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
+  "forest_ring_house": {"kit": "forest_ring_house", "shape": "", "size": [13, 8, 13], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
+  "forest_tool_shed": {"kit": "forest_tool_shed", "shape": "", "size": [7, 4, 5], "collide": "kit", "visible_to": 600, "shadow": true, "building": true},
+  "forest_crane": {"kit": "forest_crane", "shape": "", "size": [3, 6, 3], "collide": "kit", "visible_to": 350, "shadow": true},
+  "forest_saw_trestle": {"kit": "forest_saw_trestle", "shape": "", "size": [4, 2, 2], "collide": "kit", "visible_to": 350, "shadow": true},
+  "forest_log_pile": {"kit": "forest_log_pile", "shape": "", "size": [4, 2, 3], "collide": "kit", "visible_to": 350, "shadow": true},
+  "forest_log_giant": {"kit": "forest_log_giant", "shape": "", "size": [9, 3, 6], "collide": "kit", "visible_to": 350, "shadow": true},
+  "forest_stump_axe": {"kit": "forest_stump_axe", "shape": "", "size": [1.2, 1.4, 1.2], "collide": "kit", "visible_to": 350, "shadow": true, "far_shadow": false},
+  "forest_fire_ring": {"kit": "forest_fire_ring", "shape": "", "size": [5, 1, 5], "collide": "kit", "visible_to": 350, "shadow": true},
+  "giant_cedar": {"tree": {"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"], "atlas": "cedar", "lod_ends": [90, 220], "visible_to": 1100}, "shape": "", "size": [6.8, 40, 6.8], "collide": "trunk", "visible_to": 1100, "shadow": true},
+  "cedar_root": {"tree": {"model": ["tree_cedar_root_a", "tree_cedar_root_b"], "atlas": "cedar", "lod_ends": [22, 60], "visible_to": 130}, "shape": "", "size": [9, 1, 1], "collide": "none", "visible_to": 130, "shadow": true}
+ }
+}

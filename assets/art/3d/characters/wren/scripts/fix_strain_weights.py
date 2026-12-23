@@ -10,6 +10,8 @@ I pesi automatici avevano macchie sbagliate (interno del ginocchio legato al bac
 fermi non si vede, in affondo i triangoli si tirano come stracci. Lo script mette il vestito in pose difficili, trova
 i vertici con gli spigoli piu' tesi e ricalcola i loro pesi sfumandoli da quelli buoni intorno (equazione di Laplace
 sulla superficie). Fodera e stoffa, che si toccano di schiena, sono legate: si piegano insieme e una non buca l'altra.
+Dove la gamba buca comunque la falda, la falda prende i pesi della gamba che copre e ci si appoggia sopra (cover_legs).
+Limite: accovacciandosi la coscia sale fino all'orizzontale e il ginocchio esce ancora dalle falde davanti.
 """
 import json
 import struct
@@ -23,7 +25,9 @@ from scipy.spatial import cKDTree
 POSES = [("Blade_Cut1", 0.2), ("Blade_Cut1", 0.35), ("Blade_Cut2", 0.2), ("Blade_Cut2", 0.35), ("Blade_Cut3", 0.185),
          ("Blade_Cut3", 0.4), ("Dodge_Back", 0.2), ("Jog_Fwd_Loop", 0.2), ("Jog_Fwd_Loop", 0.5), ("Sprint_Loop", 0.15), ("Sprint_Loop", 0.4),
          ("Roll", 0.4), ("Roll", 0.7), ("Crouch_Fwd_Loop", 0.4), ("Jump_Start", 0.3)]
-ROUNDS, THICK, STRETCH, SLACK, LINING, FOLD = 3, 0.022, 1.7, 0.006, 0.03, 0.45
+ROUNDS, THICK, STRETCH, SLACK, LINING, FOLD, COVER, PIN, SHIN = 3, 0.022, 1.7, 0.006, 0.03, 0.45, 0.0, 0.2, 0.55
+FACE_NAMES = (("texture_pbr_20250901", "T_Wren_Face_BC"), ("texture_pbr_20250901_normal", "T_Wren_Face_N"),
+              ("texture_pbr_20250901_metallic-texture_pbr_20250901_roughness", "T_Wren_Face_MR"))
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 SIZES = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
@@ -177,7 +181,7 @@ def main(src, dst, *sources):
         while outfit.doc["nodes"][i]["name"].startswith("CLOTH"):
             i = outfit.parent[i]
         guide.append(names.index(outfit.doc["nodes"][i]["name"]))
-    frames = []
+    frames, used = [], []
     for path in sources:
         body = Glb(path)
         clips = {a["name"]: a for a in body.doc.get("animations", [])}
@@ -186,6 +190,7 @@ def main(src, dst, *sources):
                 world = body.pose(clips[clip], time)
                 moves = np.stack([world[k] @ b if k in world else np.eye(4) for k, b in zip(names, bind)])
                 frames.append(moves[guide])
+                used.append((clip, time))
     # e le falde che oscillano: tutte in fuori, tutte in dentro, una si' e una no
     heads = np.linalg.inv(bind)[:, :3, 3]
     still_frames = len(frames)
@@ -217,23 +222,89 @@ def main(src, dst, *sources):
                 worst = np.maximum(worst, np.where(step > FOLD * length + 0.003, STRETCH + 0.01, 0))
         return worst
 
-    start, bad = w.copy(), np.zeros(n, bool)
-    for turn in range(ROUNDS):
-        pull = tension(w)
-        print(f"giro {turn}: tesi {(pull > STRETCH).sum()}, molto tesi {(pull > 4).sum()}, da rifare {bad.sum()}", flush=True)
-        bad[edge[pull > STRETCH].ravel()] = True
-        for _ in range(3 if turn == 0 else 1):
-            grow = np.zeros(n, bool)
-            grow[edge[bad[edge[:, 0]], 1]] = grow[edge[bad[edge[:, 1]], 0]] = True
-            bad |= grow
-        bad &= ~fixed
-        hold = np.where(fixed, 1e4, np.where(bad, 1e-4, 1.0))
-        w = splu((laplace + diags(hold)).tocsc()).solve(hold[:, None] * start)
-        w = np.maximum(w, 0)
-        w[w < 0.002] = 0
-        w = np.maximum(w - np.sort(w, 1)[:, -9][:, None], 0)  # otto ossa al massimo, senza salti tra un vertice e l'altro
+    def turned_normals(q):
+        way = np.zeros((n, 3))
+        flat = np.cross(q[tri[:, 1]] - q[tri[:, 0]], q[tri[:, 2]] - q[tri[:, 0]])
+        for c in range(3):
+            np.add.at(way, tri[:, c], flat)
+        return way / np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-12)
+
+    tails = [i for i, k in enumerate(names) if k.startswith("CLOTH-") and k[6:7].isdigit() and k[6] != "7"]
+    coat = w[:, tails].sum(1) > 0.01
+
+    def cover_legs():
+        """dove in una posa la gamba buca la falda, la falda prende i pesi della gamba che copre: ci si appoggia sopra"""
+        nonlocal w, pinned
+        if not tails:
+            return
+        bones = [i for i, k in enumerate(names) if "thigh" in k or "shin" in k]
+        leg = ~coat & (w[:, bones].sum(1) > 0.6) & (p[:, 1] > 0.25) & (p[:, 1] < 0.86) & ((w[:, bones].max(1)) > 0.4)
+        legs, cloth = np.nonzero(leg)[0], np.nonzero(coat)[0]
+        under = np.zeros((len(cloth), len(names)))
+        for side in (-1, 1):  # ogni falda guarda solo la gamba dalla sua parte
+            mine, his = np.sign(p[cloth, 0] + 1e-6) == side, legs[np.sign(p[legs, 0] + 1e-6) == side]
+            far, near = cKDTree(p[his]).query(p[cloth[mine]], 24)
+            share = 1 / (far + 0.02) ** 2
+            under[mine] = (w[his[near]] * (share / share.sum(1, keepdims=True))[:, :, None]).sum(1)
+        for side in "LR":  # sotto il ginocchio la stoffa pende: si piega meno dello stinco
+            shin, thigh = names.index(f"DEF-shin.{side}"), names.index(f"DEF-thigh.{side}")
+            under[:, thigh] += (1 - SHIN) * under[:, shin]
+            under[:, shin] *= SHIN
+        need = np.zeros(n)
+        for m in [f for f, (clip, _) in zip(frames, used) if clip not in ("Roll", "Crouch_Fwd_Loop", "Jump_Start")]:
+            place = lambda table, at: np.einsum("vb,bij,vj->vi", table, m, wide[at], optimize=True)[:, :3]
+            whole = place(w, np.arange(n))
+            way, tree = turned_normals(whole)[legs], cKDTree(whole[legs])
+            open_ = np.ones(len(cloth), bool)
+            for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+                q = place((1 - t) * w[cloth] + t * under, cloth)
+                far, near = tree.query(q, 4)
+                depth = ((q[:, None] - whole[legs[near]]) * way[near]).sum(2)
+                hit = (depth < COVER).mean(1) > 0.5
+                hit &= far[:, 0] < 0.13
+                need[cloth[open_ & ~hit]] = np.maximum(need[cloth[open_ & ~hit]], t)
+                open_ &= hit
+            need[cloth[open_]] = 1.0
+        base, t = need.copy(), need.copy()
+        ends = np.concatenate([links, links[:, ::-1]])
+        ends = ends[coat[ends[:, 0]] & coat[ends[:, 1]]]
+        many = np.maximum(np.bincount(ends[:, 0], minlength=n), 1)
+        for _ in range(80):
+            t = np.maximum(base, 0.985 * np.bincount(ends[:, 0], t[ends[:, 1]], n) / many)
+        for _ in range(12):
+            t = np.where(coat, (t + np.bincount(ends[:, 0], t[ends[:, 1]], n) / many) / 2, 0)
+        t *= np.clip((0.90 - p[:, 1]) / 0.12, 0, 1)  # alla cintura la falda resta sul bacino
+        pinned |= t > 0.3
+        w[cloth] = (1 - t[cloth, None]) * w[cloth] + t[cloth, None] * under
+        w = np.maximum(w - np.sort(w, 1)[:, -9][:, None], 0)
         w /= w.sum(1, keepdims=True)
-    pull = tension(w)
+        print(f"falda: {len(cloth)} vertici, bucati {int((need > 0).sum())}, seguono la gamba per piu' di meta' {int((t > 0.5).sum())}")
+
+    def relax(rounds):
+        """rifa' i pesi dei vertici tesi sfumandoli da quelli buoni; dove la falda copre la gamba si muovono meno"""
+        nonlocal w
+        start, bad = w.copy(), np.zeros(n, bool)
+        for turn in range(rounds):
+            pull = tension(w)
+            print(f"giro {turn}: tesi {(pull > STRETCH).sum()}, molto tesi {(pull > 4).sum()}, da rifare {bad.sum()}", flush=True)
+            bad[edge[pull > STRETCH].ravel()] = True
+            for _ in range(3 if turn == 0 else 1):
+                grow = np.zeros(n, bool)
+                grow[edge[bad[edge[:, 0]], 1]] = grow[edge[bad[edge[:, 1]], 0]] = True
+                bad |= grow
+            bad &= ~fixed
+            hold = np.where(fixed, 1e4, np.where(bad, np.where(pinned, PIN, 1e-4), 1.0))
+            w = splu((laplace + diags(hold)).tocsc()).solve(hold[:, None] * start)
+            w = np.maximum(w, 0)
+            w[w < 0.002] = 0
+            w = np.maximum(w - np.sort(w, 1)[:, -9][:, None], 0)  # otto ossa al massimo, senza salti tra un vertice e l'altro
+            w /= w.sum(1, keepdims=True)
+
+    pinned = np.zeros(n, bool)
+    relax(ROUNDS)
+    for _ in range(3 if tails else 0):  # sfumando, qualche punto torna a bucarsi: si ripete
+        cover_legs()
+        relax(2)
     # la fodera guarda verso l'osso: prende i pesi della stoffa che ha alle spalle, cosi' piegandosi non la buca
     limb = {k: (names.index(k), names.index(j)) for side in "LR" for k, j in (
         (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}"), (f"DEF-forearm.{side}", f"DEF-hand.{side}"))}
@@ -256,7 +327,7 @@ def main(src, dst, *sources):
         bary, far = on_triangles(p[todo], p[f])
         spot = (bary[:, :, None] * p[f]).sum(1)
         behind = (((spot - p[todo]) * normal[todo]).sum(1) < -0.75 * far) & ((face[near[:, c]] * normal[todo]).sum(1) < -0.3)
-        take = behind & (far < gap) & (far < LINING)
+        take = behind & (far < gap) & (far < np.where(coat[todo], 1.7 * LINING, LINING))
         gap[take] = far[take]
         new[take] = (bary[take, :, None] * w[f[take]]).sum(1)
     done = np.zeros(n, bool)
@@ -285,7 +356,13 @@ def main(src, dst, *sources):
             outfit.write(at[f"{key}_1"], table[weld, 4:])
         else:
             at[f"{key}_1"] = outfit.append(at[f"{key}_0"], table[weld, 4:])
+    # la cache della CI conserva solo le texture che si chiamano *_T_*: quelle del viso avevano il nome della base
+    for item in outfit.doc["images"]:
+        for old, new in FACE_NAMES:
+            if item.get("name") == old:
+                item["name"] = new
     outfit.save(dst)
 
 
-main(*sys.argv[1:])
+if __name__ == "__main__":
+    main(*sys.argv[1:])

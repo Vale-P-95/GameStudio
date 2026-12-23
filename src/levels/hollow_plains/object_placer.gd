@@ -9,14 +9,21 @@ const LAYER_WORLD := 1
 ## Zones wider than this are split in cells of this side, for distance culling (m).
 const CELL := 200.0
 ## Small pieces of the building kit (walls, fences) are grouped in cells of this side (m), so
-## each cell can pass to the next level of detail on its own, at these distances.
+## each cell can pass to the next level of detail on its own, at these distances. A kind that is
+## heavy or stands in thick groups (bamboo, maples) has its own `cell` and `lod` in the catalogue.
 const KIT_CELL := 30.0
-const KIT_STEPS: Array[float] = [38.0, 80.0]
+const KIT_STEPS: Array[float] = [22.0, 55.0]
+## Level of detail that casts the shadows of the kit pieces.
+const SHADOW_LEVEL := 2
+## From MERGE_FROM metres on, kinds with their own small `cell` are drawn by cells this wide (m).
+const MERGE_FROM := 60.0
+const MERGE_CELL := 40.0
 
 var _kinds: Dictionary = {}
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, Shape3D] = {}
 var _placed: Dictionary[String, int] = {}
+var _far: Dictionary[String, Dictionary] = {}
 
 
 ## Reads the catalogue file; an empty dictionary when it is missing or not valid JSON.
@@ -51,7 +58,7 @@ func build(objects: Array, kinds: Dictionary, height_at: Callable) -> void:
 		if info.get("building", false):
 			_add_building(item, height_at)
 			continue
-		var side := KIT_CELL if info.has("kit") else CELL
+		var side := float(info.get("cell", KIT_CELL if info.has("kit") else CELL))
 		var cell := Vector2i(floori(float(item["x"]) / side), floori(float(item["z"]) / side))
 		var key := "%s_%d_%d" % [item["k"], cell.x, cell.y]
 		if not groups.has(key):
@@ -59,6 +66,7 @@ func build(objects: Array, kinds: Dictionary, height_at: Callable) -> void:
 		groups[key].append(item)
 	for key: String in groups:
 		_add_group(key, groups[key], height_at)
+	_add_far_cells()
 
 
 ## How many objects of a kind were placed.
@@ -66,11 +74,14 @@ func placed(kind: String) -> int:
 	return _placed.get(kind, 0)
 
 
-## An object stands on the ground, or at its own `y` (retaining walls), `up` metres higher.
+## An object stands on the ground, or at its own `y` (retaining walls), `up` metres higher. A
+## `pitch` (degrees) raises its +X end: a handrail follows the slope of its path.
 func _transform_of(item: Dictionary, height_at: Callable) -> Transform3D:
 	var x := float(item["x"])
 	var z := float(item["z"])
 	var turn := Basis(Vector3.UP, deg_to_rad(float(item["yaw"])))
+	if item.has("pitch"):
+		turn *= Basis(Vector3.BACK, deg_to_rad(float(item["pitch"])))
 	var ground := float(item["y"]) if item.has("y") else float(height_at.call(x, z))
 	var at := Vector3(x, ground + float(item.get("up", 0.0)), z)
 	return Transform3D(turn.scaled(Vector3.ONE * float(item.get("s", 1.0))), at)
@@ -97,14 +108,16 @@ func buildings() -> Array[KitBuilding]:
 	return found
 
 
-## A building of the kit: a node of its own, with its levels of detail, doors and sails.
+## A building of the kit: a node of its own, with its levels of detail, doors and sails. `ways`
+## in the catalogue are ways in without a leaf of their own: gates and hatches with two leaves.
 func _add_building(item: Dictionary, height_at: Callable) -> void:
 	var kind := String(item["k"])
 	var building := KitBuilding.new()
 	building.name = "%s_%d" % [kind, placed(kind)]
 	building.transform = _transform_of(item, height_at)
 	building.setup(_kinds[kind], item, LAYER_WORLD)
-	building.set_meta(&"doors", _kinds[kind].get("doors", []))
+	var doors: Array = _kinds[kind].get("doors", [])
+	building.set_meta(&"doors", doors + (_kinds[kind].get("ways", []) as Array))
 	add_child(building)
 	_placed[kind] = placed(kind) + 1
 
@@ -157,25 +170,96 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 func _add_kit_levels(
 	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary
 ) -> void:
-	var steps: Array = info.get("steps", KIT_STEPS)
+	var steps: Array = info.get("steps", info.get("lod", KIT_STEPS))
 	near.visibility_range_end = float(steps[0])
+	var parts: Array = [near]
 	for level: int in [1, 2]:
-		var multi := MultiMesh.new()
-		multi.transform_format = MultiMesh.TRANSFORM_3D
-		multi.mesh = KitLibrary.mesh(String(info["kit"]), level)
-		multi.instance_count = spots.size()
-		for i in spots.size():
-			multi.set_instance_transform(i, spots[i])
-		var far := MultiMeshInstance3D.new()
-		far.name = "%s_LOD%d" % [near.name, level]
-		far.position = near.position
-		far.multimesh = multi
-		_set_visibility(far, info)
+		var far := _kit_group(near, spots, info, level)
 		far.visibility_range_begin = float(steps[level - 1])
 		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
-		if not info.get("far_shadow", true):
-			far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if level == 2 and _is_merged(info):
+			far.visibility_range_end = MERGE_FROM + MERGE_CELL
+			_keep_far(near.position, spots, info)
 		add_child(far)
+		parts.append(far)
+	LodBounds.share(self, parts)
+	near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if info["shadow"]:
+		_add_kit_shadow(near, spots, info, float(steps[0]))
+
+
+func _kit_group(
+	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary, level: int
+) -> MultiMeshInstance3D:
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = KitLibrary.mesh(String(info["kit"]), level)
+	multi.instance_count = spots.size()
+	for i in spots.size():
+		multi.set_instance_transform(i, spots[i])
+	var group := MultiMeshInstance3D.new()
+	group.name = "%s_LOD%d" % [near.name, level]
+	group.position = near.position
+	group.multimesh = multi
+	group.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return group
+
+
+## The shadow of the whole group comes from the lightest mesh, as for the buildings: the full
+## models would be drawn again in every cascade of the sun.
+func _add_kit_shadow(
+	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary, near_end: float
+) -> void:
+	var shade := _kit_group(near, spots, info, SHADOW_LEVEL)
+	shade.name = "%s_shadow" % near.name
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	shade.visibility_range_end = (
+		float(info["visible_to"]) if info.get("far_shadow", true) else near_end
+	)
+	if _is_merged(info):
+		shade.visibility_range_end = minf(shade.visibility_range_end, MERGE_FROM + MERGE_CELL)
+	add_child(shade)
+
+
+## True for a kind that wide cells draw from far away.
+func _is_merged(info: Dictionary) -> bool:
+	return info.has("cell") and float(info["visible_to"]) > MERGE_FROM + MERGE_CELL
+
+
+## Puts the pieces of a small cell in the wide cell that draws them from far away.
+func _keep_far(origin: Vector3, spots: Array[Transform3D], info: Dictionary) -> void:
+	var cell := Vector2i(floori(origin.x / MERGE_CELL), floori(origin.z / MERGE_CELL))
+	var key := "%s_far_%d_%d" % [info["kit"], cell.x, cell.y]
+	if not _far.has(key):
+		_far[key] = {"info": info, "spots": [] as Array[Transform3D]}
+	for at in spots:
+		_far[key]["spots"].append(Transform3D(at.basis, at.origin + origin))
+
+
+## Kinds with small cells (bamboo, irises) would cost a draw call for every cell in sight: from
+## MERGE_FROM on, a wide cell draws them with the same mesh, so where the two overlap nothing
+## shows.
+func _add_far_cells() -> void:
+	for key: String in _far:
+		var info: Dictionary = _far[key]["info"]
+		var spots: Array[Transform3D] = _far[key]["spots"]
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = KitLibrary.mesh(String(info["kit"]), 2)
+		multi.instance_count = spots.size()
+		var origin := spots[0].origin
+		for i in spots.size():
+			multi.set_instance_transform(i, Transform3D(spots[i].basis, spots[i].origin - origin))
+		var wide := MultiMeshInstance3D.new()
+		wide.name = key
+		wide.position = origin
+		wide.multimesh = multi
+		_set_visibility(wide, info)
+		wide.visibility_range_begin = MERGE_FROM
+		if not info.get("far_shadow", true):
+			wide.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(wide)
+	_far.clear()
 
 
 ## Trees keep a node each, because every tree picks its own level of detail; the renderer
@@ -183,6 +267,7 @@ func _add_kit_levels(
 func _add_trees(key: String, items: Array, height_at: Callable) -> void:
 	var kind := String(items[0]["k"])
 	var info: Dictionary = _kinds[kind]
+	var solid := String(info["collide"]) != "none"
 	var body := StaticBody3D.new()
 	body.name = "%s_body" % key
 	body.collision_layer = LAYER_WORLD
@@ -191,7 +276,8 @@ func _add_trees(key: String, items: Array, height_at: Callable) -> void:
 		var at := _transform_of(item, height_at)
 		var spot := Vector2i(roundi(float(item["x"]) * 10.0), roundi(float(item["z"]) * 10.0))
 		add_child(TreeLibrary.build(info["tree"], at, absi(hash(spot))))
-		_add_collider(body, kind, at)
+		if solid:
+			_add_collider(body, kind, at)
 	_placed[kind] = placed(kind) + items.size()
 
 
@@ -209,7 +295,7 @@ func _set_visibility(instance: GeometryInstance3D, info: Dictionary) -> void:
 func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 	var info: Dictionary = _kinds[kind]
 	if info["collide"] == "kit":
-		for pair: Array in KitLibrary.shapes(String(info["kit"])):
+		for pair: Array in KitLibrary.shapes(String(info["kit"]), at.basis.get_scale().x):
 			var part := CollisionShape3D.new()
 			part.shape = pair[0]
 			part.transform = at.orthonormalized() * (pair[1] as Transform3D)
@@ -223,6 +309,12 @@ func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 			_shapes[kind] = _meshes[kind].create_trimesh_shape()
 		collider.shape = _shapes[kind]
 		collider.transform = at
+	elif info["collide"] == "trunk":
+		var trunk := CylinderShape3D.new()
+		trunk.radius = size.x * 0.5
+		trunk.height = size.y
+		collider.shape = trunk
+		collider.position = at.origin + Vector3(0.0, size.y * 0.5 - 1.0, 0.0)
 	else:
 		var box := BoxShape3D.new()
 		box.size = size

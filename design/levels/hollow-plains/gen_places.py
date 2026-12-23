@@ -160,6 +160,44 @@ def corners(item):
             for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))]
 
 
+# comignoli accesi: bocca della canna nel modulo (x, alto, z), misurata sui modelli. Fumano solo i luoghi abitati:
+# nel Villaggio Vuoto i camini sono spenti
+CHIMNEYS = dict(
+    house_courtyard=(2.6, 5.0, -2.6), house_hill=(2.6, 4.45, -0.2), house_stepped=(-1.2, 7.5, -2.4), house_wavy=(3.0, 4.75, -1.0), inn=(-3.6, 9.8, -0.2),
+    row_house_4x1_a=(1.2, 6.0, -0.8), row_house_4x2_d=(-1.2, 8.3, -0.8), row_house_4x2_f=(-1.2, 8.3, -0.8), row_house_6x2_a=(2.4, 8.3, -0.8),
+    row_house_6x2_c=(2.4, 8.3, -0.8), shop_bakery=(1.2, 6.1, -0.8), shop_herbalist=(-1.6, 6.0, -0.8), shop_smithy=(-3.0, 7.5, 0.2),
+)
+SMOKE_WIDTH = dict(shop_smithy=0.8, shop_bakery=0.7, inn=0.7)
+
+
+def smokes(items):
+    """Comignoli accesi dei luoghi abitati: [x, z, altezza dal suolo, larghezza dello sbuffo]."""
+    out = []
+    for i in items:
+        if i["k"] in CHIMNEYS and i["zone"] in ("lived_village", "nw_hill"):
+            (lx, up, lz), s, a = CHIMNEYS[i["k"]], i.get("s", 1.0), math.radians(i["yaw"])
+            x, z = i["x"] + (lx * math.cos(a) + lz * math.sin(a)) * s, i["z"] + (lz * math.cos(a) - lx * math.sin(a)) * s
+            out.append([round(x, 2), round(z, 2), round(up * s, 2), SMOKE_WIDTH.get(i["k"], 0.5)])
+    return out
+
+
+def house_feet(items, near_road):
+    """Piede dei muri di ogni edificio, dietro e sui fianchi (il davanti resta libero), a tratti di circa 1,2 m.
+    Si saltano i tratti su una strada o dentro un altro edificio. Il lato esterno e' il +1 dello scatter."""
+    houses, out = [i for i in items if i["k"] in FOOT and i["k"] not in ("house_bridge", "gatehouse")], []
+    for house in houses:
+        others = [i for i in houses if i is not house and math.hypot(i["x"] - house["x"], i["z"] - house["z"]) < 25]
+        c = corners(house)
+        for p, q in ((c[2], c[1]), (c[1], c[0]), (c[0], c[3])):
+            n = max(1, round(math.hypot(q[0] - p[0], q[1] - p[1]) / 1.2))
+            for i in range(n):
+                a, b = [(p[0] + (q[0] - p[0]) * t / n, p[1] + (q[1] - p[1]) * t / n) for t in (i, i + 1)]
+                m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                if near_road(*m) > 2.6 and all(gap(o, *m) > 0.9 for o in others):
+                    out.append([[round(v, 2) for v in a], [round(v, 2) for v in b]])
+    return out
+
+
 def overlap(a, b):
     """Compenetrazione di due ingombri (m); negativa se sono staccati."""
     best = 1e9
@@ -301,7 +339,7 @@ def lived_village(pl, near_road):
     s.put("clothesline_6", -292.4, 69.6, -20, up=3.6)
     for x, z, yaw, k in [(-287.3, 80, 90, "clothesline_6"), (-315.9, 67.4, 37, "clothesline_6"), (-285.6, 67.2, -64, "clothesline_6"), (-317.4, 82, 100, "clothesline_6")]:
         s.put(k, x, z, yaw, up=3.5)
-    s.put("cellar_hatch", -297.5, 55.0, 180)
+    s.put("elders_hatch", -297.5, 55.0, 180)
 
     # Cortile dei mestieri, 24 x 15 m (concept): si entra sotto la casa-ponte; la fucina guarda l'ingresso, la tettoia del
     # carradore chiude il fondo col mulino alle spalle, torre e vasaio stanno sul gradone; l'uscita a ovest resta di lato

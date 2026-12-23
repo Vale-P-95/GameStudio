@@ -1,36 +1,48 @@
 # Interni di Hollow Plains (22/12/2026)
 
-Ventiquattro stanze arredate per dodici edifici, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
+Trentasei stanze arredate per ventuno edifici, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
 `assets/art/concept/environments/hollow-plains-interni-*.jpg`. Ogni piano è una stanza a sé. Le misure seguono l'edificio visto
-da fuori, con un po' di respiro in più; finestre, botole, abbaini e grate stanno dove sono all'esterno. Fucina e carradore restano
-tettoie aperte e non hanno altri piani. Il livello di riferimento, approvato da Valerio, è la sala comune della locanda.
+da fuori, con un po' di respiro in più; finestre, botole, abbaini e grate stanno dove sono all'esterno. Fucina e carradore da
+fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vetri in alto. Il livello di riferimento, approvato da Valerio, è la sala comune della locanda.
 
 | Stanza | Cosa è | Larghezza x profondità x altezza (m) | Triangoli | Oggetti sciolti | Uscite |
 |---|---|---|---|---|---|
-| `bakery` | Forno | 6,0 x 6,0 x 4,5 | 97.072 | 14 | fuori, `bakery_loft`, `bakery_cellar` |
+| `bakery` | Forno | 6,0 x 6,0 x 4,5 | 123.752 | 16 | fuori, `bakery_loft`, `bakery_cellar` |
 | `bakery_loft` | Forno, camera sotto il tetto | 5,8 x 5,8 x 4,0 | 77.479 | 19 | `bakery` |
 | `bakery_cellar` | Forno, mulino e farina | 6,0 x 6,0 x 3,5 | 85.650 | 34 | `bakery` |
-| `smithy` | Fucina | 6,8 x 5,0 x 4,3 | 146.581 | 32 | fuori |
+| `smithy` | Fucina | 6,8 x 5,0 x 4,3 | 160.613 | 30 | fuori |
 | `dyer` | Tintoria, due livelli | 5,2 x 5,2 x 5,9 | 150.414 | 22 | fuori, `dyer_attic` |
 | `dyer_attic` | Tintoria, soffitta dei teli | 5,6 x 5,6 x 4,1 | 119.382 | 23 | `dyer` |
-| `potter` | Vasaio | 6,6 x 4,8 x 2,7 | 82.091 | 21 | fuori, `potter_cellar` |
+| `potter` | Vasaio | 6,6 x 4,8 x 2,7 | 137.363 | 21 | fuori, `potter_cellar` |
 | `potter_cellar` | Vasaio, cava d'argilla | 6,6 x 5,0 x 2,9 | 116.748 | 29 | `potter`, fuori |
-| `herbalist` | Erborista | 6,2 x 6,2 x 5,1 | 87.364 | 36 | fuori, `herbalist_cellar` |
-| `herbalist_cellar` | Erborista, grotta della sorgente | 6,3 x 6,3 x 3,4 | 142.086 | 14 | `herbalist` |
-| `cartwright` | Carradore | 8,0 x 5,4 x 4,6 | 88.540 | 23 | fuori |
+| `herbalist` | Erborista | 6,2 x 6,2 x 5,1 | 138.492 | 36 | fuori, `herbalist_cellar` |
+| `herbalist_cellar` | Erborista, grotta della sorgente | 6,3 x 6,3 x 3,4 | 167.886 | 14 | `herbalist` |
+| `cartwright` | Carradore | 8,0 x 5,4 x 4,6 | 105.406 | 23 | fuori |
 | `inn_common` | Locanda, sala comune | 8,2 x 6,4 x 3,0 | 206.084 | 94 | fuori, `inn_cellar`, `inn_landing` |
-| `inn_landing` | Locanda, pianerottolo | 8,4 x 3,5 x 2,7 | 74.129 | 19 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
+| `inn_landing` | Locanda, pianerottolo | 8,4 x 3,5 x 2,7 | 109.328 | 22 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
 | `inn_guest` | Locanda, camera | 6,2 x 5,2 x 4,4 | 80.765 | 34 | `inn_landing` |
 | `inn_attic` | Locanda, camerata | 8,4 x 5,9 x 3,8 | 123.299 | 31 | `inn_landing` |
-| `inn_cellar` | Locanda, cantina | 8,4 x 6,0 x 3,5 | 88.104 | 39 | `inn_common`, fuori |
-| `tithe_barn` | Granaio delle decime | 12,0 x 6,0 x 7,0 | 204.654 | 24 | fuori |
-| `barn_cellar` | Granaio, cantina | 7,0 x 4,5 x 3,4 | 95.896 | 15 | fuori |
+| `inn_cellar` | Locanda, cantina | 8,4 x 6,0 x 3,5 | 146.306 | 42 | `inn_common`, fuori |
+| `tithe_barn` | Granaio delle decime | 12,0 x 6,0 x 7,0 | 232.012 | 21 | fuori |
+| `barn_cellar` | Granaio, cantina | 7,0 x 4,5 x 3,4 | 186.880 | 23 | fuori |
 | `cooperage` | Bottaio | 8,0 x 6,6 x 4,4 | 111.461 | 25 | fuori |
-| `gate_room` | Stanza sopra il portale | 6,5 x 4,1 x 3,8 | 86.454 | 34 | fuori |
+| `gate_room` | Stanza sopra il portale | 6,5 x 4,1 x 3,8 | 140.954 | 38 | fuori |
 | `bell_base` | Campanile, base e corde | 4,9 x 4,9 x 3,9 | 67.431 | 13 | fuori |
-| `bell_ringer` | Campanile, stanza del campanaro | 4,5 x 4,5 x 2,8 | 76.633 | 26 | fuori |
+| `bell_ringer` | Campanile, stanza del campanaro | 4,5 x 4,5 x 2,8 | 91.297 | 26 | fuori |
 | `keep_undercroft` | Mastio, sotterraneo | 10,0 x 7,2 x 4,0 | 113.620 | 38 | fuori, `keep_archive` |
 | `keep_archive` | Mastio, archivio nascosto | 6,0 x 6,0 x 4,2 | 146.907 | 25 | `keep_undercroft` |
+| `elders_hall` | Sala degli anziani | 10,0 x 7,4 x 6,5 | 321.897 | 59 | fuori |
+| `elders_cellar` | Sala degli anziani, cantina | 7,0 x 5,1 x 3,0 | 180.671 | 37 | fuori |
+| `tower_house` | Casa torre, piano terra | 4,6 x 4,4 x 3,0 | 174.193 | 30 | fuori, `tower_top`, `tower_cellar` |
+| `tower_top` | Casa torre, stanza in cima | 5,6 x 5,2 x 5,0 | 114.374 | 27 | `tower_house` |
+| `tower_cellar` | Casa torre, cantina | 4,6 x 4,4 x 2,6 | 125.567 | 26 | `tower_house` |
+| `house_hill` | Casa nella collina | 7,6 x 5,1 x 3,0 | 170.066 | 52 | fuori |
+| `house_twin` | Casa a due torri | 7,8 x 5,1 x 4,3 | 181.915 | 42 | fuori |
+| `house_aframe` | Casa a capanna | 5,7 x 6,1 x 6,7 | 148.603 | 21 | fuori |
+| `house_stepped` | Casa a gradoni | 6,2 x 5,2 x 4,0 | 278.620 | 42 | fuori |
+| `house_courtyard` | Casa a corte | 7,6 x 6,8 x 3,0 | 301.169 | 54 | fuori |
+| `house_bridge` | Casa ponte | 8,8 x 3,9 x 3,8 | 248.417 | 25 | fuori |
+| `house_wavy` | Casa onda | 8,4 x 5,5 x 3,5 | 355.781 | 43 | fuori |
 
 ## Uso in Godot
 

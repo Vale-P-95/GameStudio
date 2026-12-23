@@ -5,8 +5,25 @@
 class_name KitLibrary
 extends RefCounted
 
-const ROOT := "res://assets/art/3d/environments/hollow_plains/"
+const ROOT := "res://assets/art/3d/environments/"
+## Land folder of a piece, by the first word of its name; the others are of Hollow Plains.
+const LANDS := {
+	"forest": "cedar_deep/",
+	"marsh": "stillmere/",
+	"mountain": "eight_vales/",
+	"coast": "narrows/",
+	"floe": "floe/"
+}
 const SOLID_MATERIAL := "M_HP_HouseKit"
+const LEAF_MATERIAL := "M_HP_HouseLeaf"
+const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
+## Pieces of this land have living leaves (wind, light through them), by the word after the
+## land in their name; "" is the look of the others.
+const LEAF_LAND := "mountain"
+const LEAF_LOOKS := {
+	"": {"tall": 1.6, "sway_amplitude": 0.05},
+	"bamboo": {"tall": 9.0, "sway_amplitude": 0.10, "tint": Vector3(0.62, 0.80, 0.62)},
+}
 const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 
 static var _meshes: Dictionary[String, Mesh] = {}
@@ -19,23 +36,33 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	var key := "%s%s" % [piece, LOD_SUFFIXES[level]]
 	if _meshes.has(key):
 		return _meshes[key]
-	var path := "%s%s/%s.glb" % [ROOT, folder if folder != "" else piece, key]
+	var path := "%s%s.glb" % [_folder(folder if folder != "" else piece), key]
 	var found := LandDressing.mesh_from_scene(path)
 	if found == null and level > 0:
 		found = mesh(piece, level - 1, folder)
 	KitCloth.dress(found)
+	_add_grain(found)
 	if found != null and level == 0:
 		_add_outline(found)
+	if found != null and piece.begins_with(LEAF_LAND):
+		_enliven_leaves(found, piece.get_slice("_", 1))
 	_meshes[key] = found
 	return found
 
 
-## Collision of a piece as [Shape3D, Transform3D] pairs; empty when it has none.
-static func shapes(piece: String) -> Array:
+static func _folder(piece: String) -> String:
+	return "%s%s%s/" % [ROOT, LANDS.get(piece.get_slice("_", 0), "hollow_plains/"), piece]
+
+
+## Collision of a piece as [Shape3D, Transform3D] pairs; empty when it has none. A shape takes no
+## scale from its node: a piece placed `size` times larger has shapes of its own.
+static func shapes(piece: String, size := 1.0) -> Array:
+	if not is_equal_approx(size, 1.0):
+		return _grown_shapes(piece, snappedf(size, 0.01))
 	if _shapes.has(piece):
 		return _shapes[piece]
 	var found := []
-	var path := "%s%s/%s_collision.glb" % [ROOT, piece, piece]
+	var path := "%s%s_collision.glb" % [_folder(piece), piece]
 	if ResourceLoader.exists(path):
 		var scene := (load(path) as PackedScene).instantiate()
 		for node in scene.find_children("*", "CollisionShape3D", true, false):
@@ -49,6 +76,27 @@ static func shapes(piece: String) -> Array:
 		scene.free()
 	_shapes[piece] = found
 	return found
+
+
+static func _grown_shapes(piece: String, size: float) -> Array:
+	var key := "%s*%s" % [piece, size]
+	if _shapes.has(key):
+		return _shapes[key]
+	var grown := []
+	var wider := Transform3D(Basis.from_scale(Vector3.ONE * size), Vector3.ZERO)
+	for pair: Array in shapes(piece):
+		var shape := (pair[0] as Shape3D).duplicate() as Shape3D
+		if shape is ConcavePolygonShape3D:
+			var faces := (shape as ConcavePolygonShape3D).get_faces()
+			(shape as ConcavePolygonShape3D).set_faces(wider * faces)
+		elif shape is ConvexPolygonShape3D:
+			(shape as ConvexPolygonShape3D).points = wider * (shape as ConvexPolygonShape3D).points
+		elif shape is BoxShape3D:
+			(shape as BoxShape3D).size *= size
+		var at: Transform3D = pair[1]
+		grown.append([shape, Transform3D(at.basis, at.origin * size)])
+	_shapes[key] = grown
+	return grown
 
 
 ## A copy of a loose piece of furniture with the shared materials of the interiors, for the
@@ -67,10 +115,31 @@ static func dressed(source: Mesh) -> Mesh:
 	return copy
 
 
+## The solid surface gets the grain of its matter up close and the stone colour of the land.
+static func _add_grain(target: Mesh) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i) as BaseMaterial3D
+		if plain != null and plain.resource_name == SOLID_MATERIAL:
+			target.surface_set_material(i, KitSurface.from(plain))
+
+
 static func _add_outline(target: Mesh) -> void:
 	for i in target.get_surface_count():
 		var material := target.surface_get_material(i)
 		if material != null and material.resource_name == SOLID_MATERIAL:
-			var inked := material.duplicate() as Material
-			inked.next_pass = LandDressing.ink_material()
-			target.surface_set_material(i, inked)
+			target.surface_set_material(i, KitSurface.inked(material, LandDressing.ink_material()))
+
+
+static func _enliven_leaves(target: Mesh, plant: String) -> void:
+	for i in target.get_surface_count():
+		var flat := target.surface_get_material(i) as BaseMaterial3D
+		if flat == null or flat.resource_name != LEAF_MATERIAL:
+			continue
+		var living := ShaderMaterial.new()
+		living.resource_name = LEAF_MATERIAL
+		living.shader = load(LEAF_SHADER)
+		living.set_shader_parameter("paint_tex", flat.albedo_texture)
+		var look: Dictionary = LEAF_LOOKS.get(plant, LEAF_LOOKS[""])
+		for key: String in look:
+			living.set_shader_parameter(key, look[key])
+		target.surface_set_material(i, living)

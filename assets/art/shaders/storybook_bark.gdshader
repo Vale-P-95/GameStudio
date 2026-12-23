@@ -44,7 +44,7 @@ varying vec3 v_world;
 varying vec3 v_up;
 
 void vertex() {
-	v_shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_up = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	vec3 offset = wind_offset(MODEL_MATRIX[3].xyz, v_world, COLOR.r, sway_amplitude, TIME);
@@ -61,9 +61,6 @@ float tuft_noise(vec2 p) {
 }
 
 void fragment() {
-	if (far_cut(FRAGCOORD.xy)) {
-		discard;
-	}
 	// On the flare the plates repeat instead of stretching: two whole numbers of them, blended.
 	float stretch = 1.0 + 3.0 * (1.0 - COLOR.a);
 	float few = floor(stretch + 0.01);

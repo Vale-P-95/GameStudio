@@ -3,7 +3,7 @@
 ## The engine hides an instance, or a whole MultiMesh cell, at once, measuring from the centre
 ## of its box. So a 64 m cell of grass or rocks used to appear as one block, up to 45 m closer
 ## than its distance. Here the node lives longer by the radius of its box, and each thing
-## dissolves on its own before its distance: in the shader (`vanish`, far_fade.gdshaderinc) or
+## draws back on its own before its distance: in the shader (`vanish`, far_fade.gdshaderinc) or
 ## with the pixel dither of a BaseMaterial3D. Levels of detail keep their switch distances.
 class_name DrawDistance
 extends Node
@@ -55,6 +55,8 @@ func soften(node: GeometryInstance3D) -> void:
 		var size := box.size
 		radius = Vector2(size.x, size.z).length() * 0.5
 	node.visibility_range_end = vanish + radius
+	if node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+		node.visibility_range_end = minf(vanish + radius, maxf(end, LandDressing.SHADOW_RANGE))
 	node.set_instance_shader_parameter(&"vanish", Vector2(vanish * FADE_FROM, vanish))
 	_dither(node, vanish)
 

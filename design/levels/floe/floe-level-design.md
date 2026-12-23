@@ -1,0 +1,63 @@
+# Costa di Floe: design del livello
+
+*Capitolo 11, il ghiaccio. Pilota di 512 × 512 m, 22 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/capitoli-atto3.md` (capitolo 11), `design/narrative/act3-narrows-floe-script.md` (11.1–11.4), `design/art/art-direction.md` (ghiaccio, blu notte, osso, aurora), concept 10 "costa di Floe", approvato da Valerio il 22/12/2026.*
+
+**Skill usate:** `level-design`, `blender-environment-kits`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
+
+**File:** `gen_layout.py` (fonte unica, con `gen_coast.py` e `gen_camp.py`), `gen_rock.py` (pareti scolpite e massi), `floe_layout.json`, `floe_map.png`. La scena è `src/levels/floe/floe_world.tscn`.
+
+---
+
+## 1. Idea
+
+Una costa stretta fra due cose che non perdonano: il mare nero a ovest e la rupe a est. In mezzo, il campo dei cacciatori è l'unica luce calda. L'aurora comincia già al tramonto.
+
+- **Il caldo è piccolo.** Falò, bracieri e porte sono gli unici arancioni; tutto il resto è blu. Si legge da lontano dove si può stare.
+- **Il ghiaccio chiama.** La grotta turchese si vede dal campo e sta accanto alla scala: chi sale al piano alto ci passa davanti. Dal 23/12/2026 è larga una volta e mezza il pezzo del kit, come nel concept, sotto un dosso di roccia più alto della rupe.
+- **Le tracce finiscono nell'acqua.** Orme di lupo vere sulla neve portano dal pendio al bordo della banchisa e lì si fermano: è la prima prova dell'akhlut.
+
+## 2. Percorso
+
+| Tratto | Dove | Lunghezza |
+| --- | --- | --- |
+| 1 | Strada sul mare gelato, varchi nelle creste di pressione, campo | 212 m |
+| 2 | Le tracce fino al bordo del ghiaccio | 41 m |
+| 3 | Campo, scala sulla rupe, piano alto, riparo nella neve | 225 m |
+| 4 | Rampa nord, baia delle lastre, strada per Scrivenhold | 139 m |
+
+Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla baia, il sentiero a est passa dall'avamposto e dalla casa assediata e scende alle creste con la rampa sud.
+
+## 3. Luoghi
+
+| POI | Luogo | Funzione |
+| --- | --- | --- |
+| I01, I02 | Ice Road, Pressure Ridges | Arrivo dai Narrows; dal varco si vedono campo e aurora |
+| I03, I04 | Hunters' Camp, Bone Hall Rest | Scena `c11_hunters` e riposo |
+| I05 | Where the Feet Stop | Scena `c11_edge`: le orme finiscono in acqua |
+| I06 | Ice Cave | Grotta turchese, si entra |
+| I07 | Lookout Cairn | Vista su tutta la costa |
+| I08 | Chancellery Outpost | Avamposto di Calla: cubo di pietra grigia col sigillo; l'interno è affidato alla sessione degli interni |
+| I09 | Snowbank Shelter | Scena `c11_storm`: la notte di tempesta con Calla, nella stanza scavata nella neve |
+| I10 | Besieged House | La famiglia assediata |
+| I11, I12 | Wolf's Door, Knocking Ice | Riservati: arena dell'akhlut e qalupalik, da progettare con la sessione dei combattimenti |
+| I13 | Road to Scrivenhold | Uscita |
+
+## 4. Come è costruito
+
+- **Terreno.** Quattro strati dipinti: neve, roccia sui pendii, neve calpestata, ghiaccio marino. La neve ha toni di luce suoi (`tones` nel file di vegetazione), così l'ombra è blu e non viola.
+- **Riva.** Una spezzata con denti di qualche metro; il bordo è fatto con i pezzi `floe_shelf_edge_*`, e le lastre che si staccano gli stanno addosso.
+- **Riva dei cacciatori.** Pontile di tre moduli e testata con la barca da carico e il kayak in acqua, dritto davanti alle tende; rimessa sotto lo scafo rovesciato (si entra), bottega delle slitte, ghiacciaia, tamburo, telai di pelli e rastrelliere di arpioni attorno al fuoco; il buco nel ghiaccio sta a I12.
+- **Rocce.** Rupe e gradoni del piano alto scolpiti in coordinate di livello (`rock_sculpt.py`), con la neve al posto del muschio.
+- **Mare gelido.** Il bordo è alto 1,2 m e dall'acqua non si risale: dopo 1,4 secondi in acqua fonda Wren torna sull'ultimo punto asciutto. Valori `COLD_*` in `floe_world.gd`, da confermare con la sessione delle meccaniche.
+- **Orme.** `SnowTracks` stende lupo, stivali e pattini di slitta lungo le linee `tracks` del layout.
+- **Aurora.** `Aurora`: tre tende di luce a nord, a metà forza al tramonto, quando il sole basso e dorato sta davanti al campo (`sun_turn` nei preset gira il suo cammino), e piene dalle 20. Seguono l'orologio e spariscono sotto la nevicata.
+- **Luce.** Sole mai oltre 24 gradi; il livello parte alle 17:36.
+- **Suoni.** Vento e risacca sono quelli già presenti di Pianure e Stillmere: il vento polare è da fare.
+
+## 5. Verifiche
+
+- `tools/godot/verify_floe.tscn`: quote dei luoghi, ritorno dal mare gelido, riposo e una capsula delle dimensioni di Wren che percorre tutti i sentieri nei due sensi, scala e grotta comprese.
+- `tests/unit/levels/test_floe_layout.gd`: catalogo, luoghi all'asciutto, orme, ore dell'aurora.
+- `tools/godot/floe_shots.tscn`: l'inquadratura del concept e le altre viste.
+- Immagini: `production/qa/evidence/environments/floe-concept-2026-12-23.jpg`.
+- Peso alla qualità ridotta: circa 700 chiamate di disegno e 1,5 milioni di triangoli sul campo, 2,9 milioni davanti alla grotta. Il tempo sulla GTX 1660 Super è da misurare.

@@ -196,6 +196,8 @@ func paint_area(points: Array, layer: int) -> void:
 func paint_point(at: Vector2, layer: int, strength: float) -> void:
 	var data := _terrain.data
 	var spot := Vector3(at.x, 0.0, at.y)
+	if not data.has_regionp(spot):  # a road may run off the edge of the land
+		return
 	if not data.get_control_auto(spot) and data.get_control_blend(spot) > strength:
 		return
 	data.set_control_auto(spot, false)

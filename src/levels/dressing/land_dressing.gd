@@ -31,6 +31,19 @@ const MIN_CELL := 48.0
 ## The shadows of the sun end at 190 m (DayNightCycle); a cell reaches a little further.
 const SHADOW_RANGE := 220.0
 const DEFAULT_RANGE := 300.0
+## Beyond their last level of detail the trees of this many cells on each side are drawn as one
+## block: the far forest costs a tenth of the draw calls and looks the same.
+const FAR_BLOCK := 3
+## Wide cells join two by two, or the blocks draw too many trees out of the view.
+const FAR_WIDE := 32.0
+## Cells wider than this (m) are not joined: the block would begin too far away.
+const FAR_CELL_LIMIT := 48.0
+## A block that would begin past this share of the distance where the trees vanish is not worth it.
+const FAR_SHARE := 0.75
+## A joined tree takes its thinnest level (ThinMesh) at this many times the distance where the
+## last model begins; a shadow does it from THIN_SHADOW (m): nobody counts its leaves.
+const THIN_FROM := 2.5
+const THIN_SHADOW := 70.0
 const WIND_MATERIAL := "res://src/vfx/wind_foliage.tres"
 const STONE_SHADER := preload("res://assets/art/shaders/storybook_stone.gdshader")
 const OUTLINE_SHADER := "res://assets/art/shaders/land_line.gdshader"
@@ -242,8 +255,11 @@ func _scatter(rule: Dictionary) -> void:
 		return
 	var cells := _split(transforms, _cell_side(rule))
 	if rule.has("bush"):
+		var parts: Dictionary[Vector2i, MultiMeshInstance3D] = {}
 		for cell: Vector2i in cells:
-			_add_bushes(rule, cell, cells[cell], transforms, colors)
+			parts[cell] = _add_bushes(rule, cell, cells[cell], transforms, colors)
+		if _cell_side(rule) <= FAR_CELL_LIMIT and (rule["bush"]["lod_ends"] as Array).size() > 2:
+			_join_far(rule, parts)
 		return
 	var mesh := mesh_from_scene(String(rule.get("mesh", "")))
 	if mesh != null and rule.has("far_meshes"):
@@ -254,7 +270,7 @@ func _scatter(rule: Dictionary) -> void:
 		LodMesh.join(joined, levels, rule["far_from"])
 		mesh = joined
 	if rule.has("grass"):
-		mesh = GrassMeshes.patch(String(rule["shape"]))
+		mesh = _patch_for(rule)
 	elif mesh == null:
 		mesh = _mesh_for(String(rule["shape"]))
 	if rule.has("tint"):
@@ -282,6 +298,20 @@ func _split(transforms: Array[Transform3D], side: float) -> Dictionary[Vector2i,
 			cells[cell] = PackedInt32Array()
 		cells[cell].append(i)
 	return cells
+
+
+## The plants of a `grass` rule. `far_shape` and `far_from` (m): the simpler patch of the same
+## kind that takes over at that distance, or a list of both.
+func _patch_for(rule: Dictionary) -> Mesh:
+	var near := GrassMeshes.patch(String(rule["shape"]))
+	if not rule.has("far_shape"):
+		return near
+	var shapes: Array = rule["far_shape"] if rule["far_shape"] is Array else [rule["far_shape"]]
+	var ends: Array = rule["far_from"] if rule["far_from"] is Array else [rule["far_from"]]
+	var patches: Array[ArrayMesh] = [near]
+	for shape: String in shapes:
+		patches.append(GrassMeshes.patch(shape))
+	return GrassMeshes.joined(patches, ends)
 
 
 ## Null keeps the material of the mesh (`textured`); `grass` paints blades and flowers like the
@@ -413,7 +443,7 @@ func _add_bushes(
 	members: PackedInt32Array,
 	transforms: Array[Transform3D],
 	colors: Array[Color]
-) -> void:
+) -> MultiMeshInstance3D:
 	var spec: Dictionary = rule["bush"]
 	var ends: Array = spec["lod_ends"]
 	var middle := Vector3.ZERO
@@ -440,16 +470,88 @@ func _add_bushes(
 	part.name = "%s_%d_%d" % [rule["id"], cell.x, cell.y]
 	part.set_meta("rule_id", String(rule["id"]))
 	part.set_meta("spots", spots)
+	part.set_meta("model", model)
+	part.set_meta("tint", colors[members[0]])
 	part.position = middle
 	part.multimesh = multi
 	part.visibility_range_end = float(ends[-1])
 	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
 	add_child(part)
-	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), steps.slice(0, 1), 1))
+	# `shadow_level`: level of detail the shadow starts from (1, or 2 where the trees are many).
+	var level := int(spec.get("shadow_level", 1))
+	var shade := steps.slice(0, steps.size() - level)
+	shade.append(maxf(THIN_SHADOW, float(shade[-1]) * 1.5 if shade else 0.0))
+	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
 	if spec.has("trunk"):
 		_add_trunks(part, spots, spec)
 	if spec.has("roots"):
 		_add_roots(part, spots, spec["roots"])
+	return part
+
+
+## Joins the far trees of neighbouring cells (see FAR_BLOCK). Each block shows the last level of
+## detail from where all its trees have already reached it, and hides its cells in the same
+## frame (visibility_parent): nothing changes on screen.
+func _join_far(rule: Dictionary, parts: Dictionary[Vector2i, MultiMeshInstance3D]) -> void:
+	var spec: Dictionary = rule["bush"]
+	var ends: Array = spec["lod_ends"]
+	var step := float(FAR_BLOCK if _cell_side(rule) <= FAR_WIDE else FAR_BLOCK - 1)
+	var blocks: Dictionary[String, Array] = {}
+	for cell in parts:
+		var block := Vector2i(floori(cell.x / step), floori(cell.y / step))
+		var key := "%s_far_%d_%d_%s" % [rule["id"], block.x, block.y, parts[cell].get_meta("model")]
+		if not blocks.has(key):
+			blocks[key] = []
+		blocks[key].append(parts[cell])
+	for key in blocks:
+		var near: Array = blocks[key]
+		var middle := Vector3.ZERO
+		for part: MultiMeshInstance3D in near:
+			middle += part.position / near.size()
+		var trees: Array[Transform3D] = []
+		var tints: Array[Color] = []
+		var radius := 0.0
+		for part: MultiMeshInstance3D in near:
+			for spot: Transform3D in part.get_meta("spots"):
+				var at := spot
+				at.origin += part.position - middle
+				trees.append(at)
+				tints.append(part.get_meta("tint"))
+				radius = maxf(radius, Vector2(at.origin.x, at.origin.z).length())
+		# The distance is measured from the centre of the box, the trees stand around it.
+		var begin := float(ends[-2]) + radius
+		if begin > float(ends[-1]) * FAR_SHARE:
+			continue
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.use_custom_data = true
+		multi.mesh = TreeLibrary.mesh(
+			String(near[0].get_meta("model")),
+			String(spec["atlas"]),
+			[float(ends[-2]) * THIN_FROM],
+			TreeLibrary.level_count() - 1
+		)
+		if multi.mesh == null:
+			continue
+		multi.instance_count = trees.size()
+		for i in trees.size():
+			multi.set_instance_transform(i, trees[i])
+			var tint := tints[i].srgb_to_linear()
+			# Alpha tells the leaves that the tint of the instance is here (storybook_leaves).
+			tint.a = 1.0
+			multi.set_instance_custom_data(i, tint)
+		var far := MultiMeshInstance3D.new()
+		far.name = key
+		far.set_meta("rule_id", String(rule["id"]))
+		far.position = middle
+		far.multimesh = multi
+		far.visibility_range_begin = begin
+		far.visibility_range_end = float(ends[-1])
+		far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(far)
+		for part: MultiMeshInstance3D in near:
+			part.visibility_range_end = 0.0
+			part.visibility_parent = part.get_path_to(far)
 
 
 ## The shadow of a cell comes from a lighter mesh: the sun draws each tree up to four times, and
@@ -481,8 +583,9 @@ func _laid(at: Vector3, basis: Basis, half: float) -> Transform3D:
 	var ends: Array[Vector3] = []
 	for side: float in [-1.0, 1.0]:
 		var spot := at + way * half * size * side
-		# Past the border of the land there is no height.
 		var level := float(_height_source.call(spot.x, spot.z))
+		# Past the edge of the land there is no height (NAN): one such collider breaks the
+		# search of the physics engine, and the player falls through bridges far away.
 		ends.append(Vector3(spot.x, level if is_finite(level) else at.y, spot.z))
 	var along := (ends[1] - ends[0]).normalized()
 	var across := along.cross(Vector3.UP).normalized()

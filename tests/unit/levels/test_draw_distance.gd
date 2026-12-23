@@ -47,6 +47,17 @@ func test_cell_lives_longer_by_the_radius_of_its_box() -> void:
 	)
 
 
+func test_shadow_of_a_cell_stops_where_the_shadows_of_the_sun_end() -> void:
+	var caster := MultiMeshInstance3D.new()
+	caster.multimesh = MultiMesh.new()
+	caster.custom_aabb = AABB(Vector3(-30.0, 0.0, -40.0), Vector3(60.0, 1.0, 80.0))
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = LandDressing.SHADOW_RANGE
+	_land.add_child(caster)
+	_softener.soften(caster)
+	assert_float(caster.visibility_range_end).is_equal_approx(LandDressing.SHADOW_RANGE, 0.01)
+
+
 func test_level_switches_keep_their_distance() -> void:
 	var near := _box(45.0)
 	var far := _box(900.0)

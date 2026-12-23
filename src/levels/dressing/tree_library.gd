@@ -12,7 +12,7 @@ const LEVELS := 3
 ## 65 degree camera on a 1080 line screen. The engine scales it for other screens and sizes.
 const LOD_ENDS: Array[float] = [28.0, 75.0]
 ## Leaf atlases that wear the bark of another species.
-const BARK_OF := {"shrub": "oak"}
+const BARK_OF := {"shrub": "oak", "maple": "oak"}
 ## Moss and lichen of the bark by species, over the values of the shader.
 const BARK_LOOK := {
 	"cedar":
@@ -40,6 +40,19 @@ const BARK_LOOK := {
 ## Light on the leaves by species, over the values of the shader: a cedar wood is dark, its
 ## shadows are blue and little light comes through the needles.
 const LEAF_LOOK := {
+	"maple":
+	{
+		"deep_tint": Color(0.34, 0.24, 0.36),
+		"sunny_tint": Color(1.0, 0.95, 0.80),
+		"tone_variation": 0.5,
+		"shadow_tint": Color(0.26, 0.20, 0.40),
+		"mid_tint": Color(0.62, 0.54, 0.56),
+		"light_tint": Vector3(1.30, 1.30, 1.10),
+		"band_low": 0.30,
+		"band_high": 0.70,
+		"through_color": Color(0.80, 0.34, 0.14),
+		"through_strength": 0.24,
+	},
 	"alder":
 	{
 		"deep_tint": Color(0.56, 0.62, 0.62),
@@ -72,6 +85,7 @@ static func level_count() -> int:
 ## Mesh of a model ("tree_oak_a") wearing the paint of `atlas` ("oak"). The levels of detail
 ## live inside it, so one node or one MultiMesh is enough. Null when a file is missing.
 ## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
+## One more distance in `ends` than the models need adds a last level, made by ThinMesh.
 static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
 	var key := "%s|%s|%s|%d" % [model, atlas, ends, finest]
 	if _meshes.has(key):
@@ -82,6 +96,8 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 		if source == null:
 			return null
 		levels.append(source)
+	if ends.size() >= levels.size():
+		levels.append(ThinMesh.of(levels[-1]))
 	var joined := ArrayMesh.new()
 	for part: String in ["bark", "leaves", "cut"]:
 		LodMesh.join(joined, levels, ends, part)
@@ -130,7 +146,8 @@ static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
 
 
 ## A tree ready to be added to the scene. `spec`: model (name, or a list of variants picked by
-## `variant`), atlas, leaf_tint (colour, optional), scale (optional), visible_to (m), lod_ends
+## `variant`), atlas, leaf_tint (colour, optional) or leaf_tints (a palette,
+## one colour per tree), scale (optional), visible_to (m), lod_ends
 ## (optional, m: a giant keeps its finest level for longer).
 static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
@@ -147,6 +164,7 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 
 ## Colour of one tree: the tint of the kind with a small change of its own.
 static func _tint_of(spec: Dictionary, variant: int) -> Color:
-	var tint := Color(spec.get("leaf_tint", "#FFFFFF"))
+	var tints: Array = spec.get("leaf_tints", [spec.get("leaf_tint", "#FFFFFF")])
+	var tint := Color(String(tints[hash(variant * 7 + 3) % tints.size()]))
 	var shift := float(hash(variant) % 100) / 100.0 - 0.5
 	return Color(tint.r * (1.0 + shift * 0.16), tint.g * (1.0 + shift * 0.05), tint.b)

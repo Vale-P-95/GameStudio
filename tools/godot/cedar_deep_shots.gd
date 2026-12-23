@@ -1,54 +1,98 @@
-## Takes the evidence screenshots of the Cedar Deep blockout (needs a display or xvfb).
+## Takes the evidence screenshots of Cedar Deep (needs a display or xvfb).
 ##
 ## Usage: godot --path . --rendering-driver opengl3 \
-##   res://tools/godot/cedar_deep_shots.tscn -- <out_dir>
-## Writes top.png, yard.png, leshy.png, watch_ridge.png and great_cedars.png.
+##   res://tools/godot/cedar_deep_shots.tscn -- <out_dir> [view,view...]
+## Every view is [eye (x, height above ground, z), target (same), fov, light preset or hour].
 extends Node
 
 const VIEWS := {
-	"top": [Vector3(0, 1300, 0), Vector3(0, 0, 0), 40.0, "cedar_noon"],
-	"yard": [Vector3(-90, 40, 440), Vector3(-40, 5, 380), 70.0, "cedar_morning"],
-	"leshy": [Vector3(-190, 140, 400), Vector3(-190, 20, 250), 60.0, "cedar_noon"],
-	"watch_ridge": [Vector3(30, 40, -10), Vector3(85, 25, -95), 70.0, "cedar_dusk"],
-	"great_cedars": [Vector3(-20, 130, -150), Vector3(-20, 95, -300), 70.0, "cedar_fires"],
+	# The gorge of the Cedar Run, from the eye of the player and from above, as in its concept.
+	"gola": [Vector3(11.0, 7.0, 81.0), Vector3(10.5, 5.5, 50), 74.0, "11.0"],
+	"gola_alto": [Vector3(20, 46, 104), Vector3(9, 0, 46), 58.0, "11.0"],
+	"gola_fondo": [Vector3(22, 1.7, 68), Vector3(5, 7, 36), 78.0, "cedar_noon"],
+	"gola_ponte": [Vector3(-3, 1.8, 57), Vector3(15, 1.5, 39.0), 75.0, "cedar_noon"],
+	"gola_guado": [Vector3(-13, 1.7, -4), Vector3(-1, 5, 26), 75.0, "cedar_noon"],
+	"sentiero": [Vector3(-34, 1.8, 91), Vector3(-8, 3, 60), 70.0, "cedar_morning"],
+	"cantiere": [Vector3(-90, 20, 440), Vector3(-40, 5, 380), 70.0, "cedar_morning"],
+	"cantiere_terra": [Vector3(-66, 1.8, 398), Vector3(-36, 4, 372), 72.0, "cedar_morning"],
+	# The loggers' village at the Timber Yard, as in its concept and from the four levels.
+	"villaggio": [Vector3(-27.0, 3.2, 416.5), Vector3(-25, 5.0, 390), 70.0, "9.5"],
+	"villaggio_alto": [Vector3(-34, 44, 436), Vector3(-22, 0, 388), 60.0, "9.5"],
+	"villaggio_strada": [Vector3(-31, 1.7, 401), Vector3(-34, 6, 372), 75.0, "cedar_morning"],
+	"villaggio_terrazza": [Vector3(-12, 1.8, 397), Vector3(-36, 3, 386), 75.0, "cedar_morning"],
+	"leshy": [Vector3(-150, 1.8, 280), Vector3(-190, 3, 250), 65.0, "cedar_noon"],
+	"cresta": [Vector3(58, 1.8, -38), Vector3(85, 14, -95), 70.0, "cedar_dusk"],
+	"grandi_cedri": [Vector3(5, 1.8, -245), Vector3(-28, 14, -318), 70.0, "cedar_fires"],
 }
 
 
 func _ready() -> void:
-	var out_dir := "user://shots"
 	var args := OS.get_cmdline_user_args()
-	if args.size() > 0:
-		out_dir = args[0]
+	var out_dir := args[0] if args.size() > 0 else "user://shots"
+	var wanted := args[1].split(",") if args.size() > 1 else PackedStringArray(VIEWS.keys())
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	var camera := Camera3D.new()
 	camera.far = 4000.0
 	add_child(camera)
 	camera.current = true
+	var started := Time.get_ticks_msec()
 	var world: CedarDeepWorld = (
 		load("res://src/levels/cedar_deep/cedar_deep_world.tscn").instantiate()
 	)
 	world.with_player = false
-	world.show_poi_labels = true
+	world.show_poi_labels = false
 	add_child(world)
+	if OS.get_environment("SHOTS_LOW") == "1":
+		world.apply_quality(false)
+	# Software Vulkan (lavapipe) is unstable with anisotropy on the ground arrays.
+	var ground := world.terrain.material.shader_override
+	if ground != null:
+		ground.code = ground.code.replace("_mipmap_anisotropic", "_mipmap")
+	print("built in %d ms" % (Time.get_ticks_msec() - started))
 	await get_tree().process_frame
-	# The comfort preset screen opens on a first launch and would cover every shot.
+	# The comfort preset screen opens on a first launch: it pauses the game and covers the view.
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
-	await get_tree().process_frame
-	for view_name: String in VIEWS:
+	get_tree().paused = false
+	for view_name in wanted:
 		var view: Array = VIEWS[view_name]
 		camera.fov = view[2]
-		var env: Environment = (world.get_node("WorldEnvironment") as WorldEnvironment).environment
-		world.apply_preset(view[3])
-		env.fog_enabled = view_name != "top"
-		env.fog_density *= 0.35
-		var eye: Vector3 = view[0]
-		eye.y = maxf(eye.y, world.height_at(eye.x, eye.z) + 18.0)
-		camera.global_position = eye
-		camera.look_at(view[1], Vector3.FORWARD if view_name == "top" else Vector3.UP)
-		for i in 10:
+		await _set_light(world, view[3])
+		# The Compatibility renderer of these shots turns the glow into a dark frame.
+		world.environment.glow_enabled = false
+		camera.global_position = _above(world, view[0])
+		camera.look_at(_above(world, view[1]))
+		for i in 4:
 			await get_tree().process_frame
-		var image := get_viewport().get_texture().get_image()
-		image.save_png("%s/%s.png" % [out_dir, view_name])
-		print("saved ", view_name)
-	get_tree().quit()
+		for ring in world.ground.grass:
+			ring.finish()
+		await get_tree().process_frame
+		var draws := RenderingServer.get_rendering_info(
+			RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
+		)
+		var tris := RenderingServer.get_rendering_info(
+			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
+		)
+		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
+		print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
+	# The teardown of the level takes minutes on a software renderer: leave at once.
+	OS.kill(OS.get_process_id())
+
+
+func _above(world: CedarDeepWorld, at: Vector3) -> Vector3:
+	return Vector3(at.x, world.height_at(at.x, at.z) + at.y, at.z)
+
+
+## `light` is the name of a preset, or an hour of the day cycle ("9.5"), as in the game.
+func _set_light(world: CedarDeepWorld, light: String) -> void:
+	if not light.is_valid_float():
+		world.apply_preset(light)
+		return
+	var cycle := world.get_node("DayNightCycle") as DayNightCycle
+	world.apply_preset("cedar_noon")
+	cycle.day_minutes = 0.0
+	for i in 2:  # the cycle sees the preset and jumps to its hour: set ours after that
+		await get_tree().process_frame
+	cycle.time_of_day = light.to_float()
+	cycle.apply()
+	cycle.holding = true

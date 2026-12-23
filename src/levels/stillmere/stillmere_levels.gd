@@ -63,6 +63,7 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 	body.position = Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
 	body.rotation_degrees = Vector3(float(entry.get("pitch", 0.0)), float(entry["yaw"]), 0.0)
 	var scale := Vector3(1.0, float(entry["sy"]), 1.0)
+	var parts: Array = []
 	for level in LOD_RANGES.size():
 		var suffix := "" if level == 0 else "_LOD%d" % level
 		var model := _instance(piece, suffix)
@@ -74,9 +75,11 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 		for node in model.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
 			mesh.visibility_range_begin = LOD_RANGES[level]
+			parts.append(mesh)
 			if level + 1 < LOD_RANGES.size():
 				mesh.visibility_range_end = LOD_RANGES[level + 1]
 		body.add_child(model)
+	LodBounds.share(body, parts)
 	for door: Dictionary in entry.get("doors", []):
 		var leaf := _instance(
 			piece, "_" + String(door["file"]).get_basename().get_slice(piece + "_", 1)

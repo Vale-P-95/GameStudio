@@ -101,7 +101,7 @@ Volto e accessori (seconda passata, 21/12/2026): ogni outfit ha ora occhi modell
 - I sei render qui sotto sono precedenti alle clip per famiglia: le armi pendono dalla mano. Da rifare con `render_wren_looks.tscn`, che ora usa l'idle della famiglia.
 - Le clip sono pose chiave generate da script: leggibili, ma rigide (catena del correggiato e corda dell'uncino senza fisica).
 - Cappello e berretto stanno sopra i capelli, che non si schiacciano.
-- Il cappotto lungo non ha ancora fisica: segue le cosce con i pesi. Mantelline e scialle invece usano SpringBone.
+- Le falde dei cappotti oscillano con le molle e nei colpi si appoggiano alla gamba. Accovacciandosi il ginocchio esce ancora dalle falde davanti.
 
 ## Prossimi passi
 
