@@ -24,6 +24,9 @@ var water_level := -INF
 var zones: LandZones
 var grass: Array[GrassRing] = []
 var cliffs: CliffDressing
+## Places trodden bare, or where water gathers: x, z and radius (m). The grass that follows
+## the camera thins out there. To be filled before `build`.
+var bare_spots: PackedVector3Array = []
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
 
@@ -109,10 +112,19 @@ func grows_grass(x: float, z: float) -> float:
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data
 	# On a steep bank, painted or not, the bare earth shows.
-	var flat := smoothstep(0.80, 0.93, data.get_normal(spot).y)
+	var flat := smoothstep(0.80, 0.93, data.get_normal(spot).y) * (1.0 - bareness(x, z))
 	if data.get_control_auto(spot):
 		return flat
 	return flat * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
+
+
+## 1 in the middle of a bare spot, 0 out of all of them.
+func bareness(x: float, z: float) -> float:
+	var bare := 0.0
+	for spot in bare_spots:
+		var away := Vector2(x - spot.x, z - spot.y).length()
+		bare = maxf(bare, 1.0 - smoothstep(spot.z * 0.7, spot.z, away))
+	return bare
 
 
 ## Reeds (0-1) stand in wide beds along the shore, their feet in shallow water or wet mud, away

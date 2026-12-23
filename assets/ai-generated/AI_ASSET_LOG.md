@@ -456,6 +456,10 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 `prop_bucket_set` riusa la versione scelta del secchio al pozzo.
 
+### Squonk vivo nella radura (23/12/2026)
+- Nessun credito Higgsfield: occhi, palpebre, lacrime, scheletro e 7 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/squonk/README.md`).
+- `audio/sfx/sfx_squonk_sob_01.wav`: ElevenLabs `eleven_text_to_sound_v3` (versione 1, scelta da Valerio il 23/12). Prompt: "A small shy forest creature quietly sobbing and sniffling, wet tiny hiccups, fine drips of tears falling on leaves. Gentle, sad, animal not human. Dry close isolated game SFX, instant attack, no music, no voice."
+
 ### Leshy con scheletro e oggetti dei suoi indizi (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 11 clip scritti in Blender e numpy sul modello già registrato (`assets/art/concept/creatures/leshy/README.md`); quattro oggetti costruiti e simulati in Blender (`assets/art/3d/environments/cedar_deep/leshy_clues/`, script `tools/creature_pipeline/examples/leshy/indizi.py`); ritratto dei dialoghi `assets/ui/portraits/wife.png` scattato in Godot da una figura già registrata.
 
@@ -464,3 +468,8 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
 - Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).
+
+### Scrivenhold, suono di città scelto il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |

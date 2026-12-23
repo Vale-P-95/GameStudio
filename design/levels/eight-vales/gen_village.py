@@ -138,6 +138,15 @@ def shape(X, Z, h, mid, drop):
     return np.where(d < 4.5, np.minimum(h, y + 1.7 * np.maximum(d - BROOK_HALF, 0.0)), h)
 
 
+def restore(X, Z, h):
+    """Rimette in quota i ripiani che lo scavo del torrente ha abbassato: la sorgente e' a pochi metri dalla piazza del forno."""
+    brook = line_field(X, Z, lift(BROOK))[0]
+    for spec in SHELVES:
+        edge = inside(X, Z, [w(p) for p in spec["poly"]])
+        h = np.where((edge > 0.75) & (brook > 2.0), np.maximum(h, BASE + spec["y"]), h)
+    return h
+
+
 def objects():
     out = []
 
@@ -165,7 +174,7 @@ def objects():
         put(kind, p, 0 if "pine" in kind else rng.uniform(0, 360), None, s)
     for id, spots in PAVED:
         for i, p in enumerate(spots):
-            put("mountain_paving_" + "ab"[i % 2], p, 90 * int(rng.integers(4)) + rng.uniform(-6, 6), level_at(id) + 0.02)
+            put("mountain_paving_" + "ab"[i % 2], p, 90 * int(rng.integers(4)) + rng.uniform(-6, 6), level_at(id) - 0.03)
     # ponte coperto fra casa da te' e torretta, sopra la scala
     for u in (5.4, 11.4):
         put("mountain_covered_bridge", (u, 23.6), 0, 4 * R)

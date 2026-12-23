@@ -1,6 +1,6 @@
 # Piano: come spostarsi senza andare sempre a piedi
 
-> **Stato: PROPOSTA (23/12/2026), in attesa della scelta di Valerio (P-11).** Niente di quanto segue è costruito. La trama è sospesa: si usa solo quello che i documenti contengono già.
+> **Stato: APPROVATO da Valerio il 23/12/2026 (D-062): A1 guide dei rifugi, A2 strada conosciuta, T1 pagina del viaggio.** Le altre idee restano proposte. Niente di quanto segue è ancora costruito. La trama è sospesa: si usa solo quello che i documenti contengono già.
 
 ## 1. Com'è oggi
 
@@ -42,7 +42,7 @@ Ogni terra si carica intera, come scena a sé: serve comunque una schermata di p
 | T2 | **Il tratto in barca o in carro** | Breve scena giocabile o guardata, con chi accompagna che parla | Medio per ogni tratta |
 | T3 | **In volo su una grande creatura** | Scena cinematografica, ripresa dal racconto di chi si aggrappa al rukh | Grande; il rukh non è assegnato a una terra |
 
-## 4. Proposta consigliata
+## 4. Scelta approvata (D-062)
 
 **A1 + A2 + T1**, poi un mezzo per terra quando la terra si rifinisce (B4, B1, B3; B2 solo dopo che Cedar Deep sta sotto 16,7 ms).
 

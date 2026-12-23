@@ -273,11 +273,12 @@ class Settle:
 
     Per ogni fotogramma misura quanto il bacino va spostato perché le zampe in appoggio arrivino a terra e quanto collo
     e coda vanno alzati per non entrare nel terreno; poi ammorbidisce le correzioni nel tempo e le riapplica.
+    `clearance` e `arm` (braccio minimo e margine) sono in metri: per creature piccole vanno rimpiccioliti.
     """
 
     FPS = 60
 
-    def __init__(self, sk, clip, rounds=9, clearance=0.02, width=2.2):
+    def __init__(self, sk, clip, rounds=9, clearance=0.02, width=2.2, arm=(0.5, 0.4)):
         self.inner, self.clip = clip.pose, clip
         self.n = clip.frames(self.FPS) + 1
         self.hips = np.zeros((self.n, 3))
@@ -297,8 +298,8 @@ class Settle:
                     if z < clearance:
                         k = sk.i[bone]
                         root = X[sk.i[sk.necks[0] if part == "neck" else sk.tails[0]]]
-                        arm = max(0.5, float(np.linalg.norm((X[k] - root)[:2])) + 0.4)
-                        up[part][f] = math.degrees((clearance - z) / arm) * 0.8
+                        reach = max(arm[0], float(np.linalg.norm((X[k] - root)[:2])) + arm[1])
+                        up[part][f] = math.degrees((clearance - z) / reach) * 0.8
             self.hips += self._soft(pull, width, spread=2)
             for k in up:
                 self.lift[k] += self._soft(up[k][:, None], width, spread=2)[:, 0]

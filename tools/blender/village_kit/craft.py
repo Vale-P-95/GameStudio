@@ -324,7 +324,7 @@ def finish(mb):
     keep = [i for i in range(len(mb.f)) if i not in dead]
     for A_ in ('f', 'uv', 'm', 'sm'): L = getattr(mb, A_); setattr(mb, A_, [L[i] for i in keep])
     used = sorted({i for f in mb.f for i in f}); mp = {j: i for i, j in enumerate(used)}; mb.v = [mb.v[j] for j in used]; mb.c = [mb.c[j] for j in used]; mb.f = [[mp[i] for i in f] for f in mb.f]
-SEPOLTI = ('wall_retain', 'mountain_retain', 'mountain_gorge_cliff', 'mountain_fall', 'floe_cliff', 'floe_shelf', 'floe_ice', 'floe_mountain', 'floe_snow', 'coast_quay_300', 'hold_plaza_wall', 'hold_canal', 'marsh_retain', 'stairs_', 'mountain_stairs', 'mountain_path', 'hold_stairs', 'hold_grand', 'hold_plaza_stairs', 'coast_stairs', 'cellar_hatch', 'mountain_bamboo', 'mountain_maple', 'threshing', 'mountain_undergrowth', 'mountain_pool')
+SEPOLTI = ('wall_retain', 'mountain_retain', 'mountain_gorge_cliff', 'mountain_fall', 'floe_cliff', 'floe_shelf', 'floe_ice', 'floe_mountain', 'floe_snow', 'coast_quay_300', 'hold_plaza_wall', 'hold_rampart', 'hold_lock', 'hold_canal', 'marsh_retain', 'stairs_', 'mountain_stairs', 'mountain_path', 'hold_stairs', 'hold_grand', 'hold_stair_block', 'hold_plaza_stairs', 'coast_stairs', 'cellar_hatch', 'mountain_bamboo', 'mountain_maple', 'threshing', 'mountain_undergrowth', 'mountain_pool')
 def line_backs(mb, v):
     """Fodera i rovesci che si vedono da fuori: raggi dall'altezza degli occhi e dall'alto, tutto intorno al pezzo; dove colpiscono il retro di una faccia
     aggiunge una copia girata, scura, 12 mm piu' in la'. Senza, il retro si vede bruno pieno per via del contorno. SEPOLTI = pezzi col dorso nel terreno."""
