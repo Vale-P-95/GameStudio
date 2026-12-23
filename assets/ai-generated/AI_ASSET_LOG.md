@@ -365,3 +365,6 @@ Legenda colonne:
 ### Sasabonsam con scheletro e fate leggere (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 17 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/sasabonsam/README.md`); tre fate ridotte a 2K dai modelli con scheletro già registrati (`*_vicina.glb`).
 - Scontro del Sasabonsam: ramo spezzato in due pezzi (`tools/blender/trees/make_bough.py`) e cinque suoni del legno sintetizzati (`tools/audio/bough_crack.py`, `audio/sfx/sfx_sasabonsam_bough_*.wav`), provvisori. Nessuna generazione, nessun credito.
+
+### Uomo selvatico con scheletro (23/12/2026)
+- Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.

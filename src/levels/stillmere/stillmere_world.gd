@@ -201,7 +201,10 @@ func _build_level_content() -> void:
 	StillmereLevels.build(self, levels_path)
 	# Before the dressing: no alder takes root in a stair or in a house.
 	layout.data["trodden"] = (
-		StillmereLevels.footprints(levels_path) + HodagTraces.footprints() + FairyRing.footprints()
+		StillmereLevels.footprints(levels_path)
+		+ HodagTraces.footprints()
+		+ FairyRing.footprints()
+		+ WildManScenes.footprints()
 	)
 	_build_hodag_arena()
 	_build_kappa_ford()

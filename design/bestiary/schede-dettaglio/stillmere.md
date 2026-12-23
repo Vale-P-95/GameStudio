@@ -268,6 +268,10 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 - La scelta: catalogarlo o lasciarlo nel bosco. Le conseguenze stanno nella trama, non nella prova.
 - Nessuna parte rompibile: non è un nemico da abbattere.
 
+**In gioco (23/12/2026).** Aspetta appoggiato alla clava sotto la Boundary Oak, ferma Wren, si avvicina ad annusare, insegna le tracce e torna a casa con la clava in spalla; poi lo si ritrova seduto nella radura. Chi lo colpisce lo vede battere la clava a terra tra le foglie che cadono e viene spinto indietro dal suo urlo, senza ferite ([regole e numeri](../../mechanics/incontro-uomo-selvatico.md)). La scelta di catalogarlo resta in sospeso.
+
+![L'uomo selvatico con Wren](../../../production/qa/evidence/creature-pipeline/homo-salvadego-vivo/incontro-2026-12-23.jpg)
+
 **Pagina.**
 - As found: "Wild by nature."
 

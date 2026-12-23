@@ -513,7 +513,7 @@ Costruito in `src/levels/stillmere/` (`stillmere_world.tscn`, dati in `data/`, c
 | 3 | Fatto | Piano d'acqua a Y = 0 e rallentamento per profondità (`StillmereWater`: 85% nelle pozze, 65% e niente sprint nel guado, 50% in acque profonde), con due variabili nuove nel giocatore (`environment_speed_scale`, `sprint_allowed`) |
 | 4 | Fatto | 48 POI come `Marker3D` nel gruppo `poi` (metadati quests, dialogue, lore), percorsi come `Path3D` con nastro; passerelle con collisione a 0,35 m sopra l'acqua |
 | 5, 6, 7, 9, 10 | Parziale | Villaggio a scatole, radura dell'hodag (6 tronchi, 26 ceppi, 3 pozze, leva), guado del kappa, Hollow (7 isole, 4 relitti, 8 pali, 5 canne gialle come `Area3D` nel gruppo `fever_fog`); mancano mostri segnaposto, trigger di scena, trappola e paratie |
-| 8 | Non fatto | Boschi dell'uomo selvatico: solo percorsi e POI |
+| 8 | Parziale | Boschi dell'uomo selvatico: percorsi, POI e l'uomo selvatico in persona, alla quercia (S07b) e seduto nella radura (S07c) ([regole](../../mechanics/incontro-uomo-selvatico.md)); mancano la quercia di confine, il campo arredato e le tappe della pista del cervo |
 | 11 | Parziale | 11 preset di luce in `data/stillmere_light_presets.json` (bibbia visiva, D-032), applicati dai trigger di scena; manca il riposo che avanza al preset seguente e un controllo su tutti e 12 gli screenshot |
 | 12, 13 | Parziale | Verifica automatica in `tools/godot/verify_stillmere.gd`; profilo su GTX 1660 non fatto |
 
