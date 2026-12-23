@@ -1,0 +1,236 @@
+## The middle distance of a high valley (board 35): needles of rock with pines rising out of the
+## sea of clouds, and old stone bridges between some of them. Built from a few shapes drawn many
+## times; where they stand is data.
+class_name FarSpires
+extends Node3D
+
+const SHADER := preload("res://assets/art/shaders/far_spire.gdshader")
+const NOISE := ChimneySmoke.FLOW_NOISE
+const SHAPES := 5
+const SIDES := 22
+const RINGS := 16
+const ROCK := Color(0.36, 0.40, 0.52)
+const ROCK_WARM := Color(0.54, 0.50, 0.50)
+const MOSS := Color(0.24, 0.36, 0.22)
+const PINE := Color(0.10, 0.23, 0.20)
+const MASONRY := Color(0.52, 0.52, 0.58)
+
+## Shared by rock, pines and bridges: HighHorizon hands it the colour of the air.
+var material := ShaderMaterial.new()
+var _random := RandomNumberGenerator.new()
+
+
+## `rules` holds `seed`, `spires` ([x, z, top, radius, needles around]) and `bridges`
+## ([x0, z0, x1, z1, deck height]).
+func setup(rules: Dictionary, cloud_level: float) -> void:
+	_random.seed = int(rules.get("seed", 1))
+	material.shader = SHADER
+	material.set_shader_parameter("grain", NOISE)
+	material.set_shader_parameter("cloud_level", cloud_level)
+	var places: Array[Array] = []
+	places.resize(SHAPES)
+	for i in SHAPES:
+		places[i] = []
+	var pines: Array = []
+	var shapes: Array[Dictionary] = []
+	for i in SHAPES:
+		shapes.append(_shape(i))
+	for spire: Array in rules.get("spires", []):
+		var at := Vector2(spire[0], spire[1])
+		var radius := float(spire[3])
+		# One needle and, around it, smaller ones leaning on its flanks.
+		for n in 1 + int(spire[4]):
+			var share := 1.0 if n == 0 else _random.randf_range(0.34, 0.66)
+			var way := (
+				Vector2.from_angle(_random.randf() * TAU) * radius * (0.0 if n == 0 else 1.25)
+			)
+			var foot := cloud_level - 26.0
+			var height := (float(spire[2]) - foot) * (1.0 if n == 0 else share + 0.18)
+			var wide := radius * (1.0 if n == 0 else share)
+			var kind := _random.randi_range(0, SHAPES - 1)
+			var basis := Basis(Vector3.UP, _random.randf() * TAU).scaled_local(
+				Vector3(wide, height, wide * _random.randf_range(0.75, 1.15))
+			)
+			var spot := Transform3D(basis, Vector3(at.x + way.x, foot, at.y + way.y))
+			places[kind].append(spot)
+			_dress(pines, shapes[kind], spot, wide)
+	for i in SHAPES:
+		_add_many("Needles%d" % i, shapes[i]["mesh"], places[i])
+	_add_many("Pines", _pine(), pines)
+	_add_bridges(rules.get("bridges", []), cloud_level)
+
+
+## A needle one metre across and one high, and the spots on it where pines can root.
+func _shape(seed_offset: int) -> Dictionary:
+	var noise := FastNoiseLite.new()
+	noise.seed = int(_random.seed) + seed_offset * 31
+	noise.frequency = 0.9
+	var rows: Array[PackedVector3Array] = []
+	for ring in RINGS + 1:
+		var up := float(ring) / RINGS
+		var row := PackedVector3Array()
+		# Broad at the foot, shoulders half way, a blunt broken head.
+		var waist := lerpf(1.35, 0.42, pow(up, 0.75))
+		waist += 0.22 * noise.get_noise_1d(up * 4.0 + seed_offset)
+		for side in SIDES:
+			var turn := TAU * side / SIDES
+			var out := Vector2.from_angle(turn)
+			var rough := noise.get_noise_3d(out.x * 1.6, up * 2.2, out.y * 1.6)
+			var groove := noise.get_noise_3d(out.x * 4.0, up * 0.7, out.y * 4.0)
+			var reach := waist * (1.0 + 0.55 * rough + 0.34 * groove)
+			var level := up + 0.035 * noise.get_noise_2d(out.x * 3.0, out.y * 3.0 + up * 9.0)
+			row.append(Vector3(out.x * reach, level, out.y * reach))
+		rows.append(row)
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	var roots := PackedVector3Array()
+	var crown := Vector3(0.0, 1.03, 0.0)
+	for ring in RINGS:
+		var low := rows[ring]
+		var high := rows[ring + 1]
+		for side in SIDES:
+			var next := (side + 1) % SIDES
+			var tint := ROCK.lerp(
+				ROCK_WARM, clampf(noise.get_noise_2d(side * 0.5, ring) + 0.4, 0, 1)
+			)
+			# Where the rock steps in, a shelf holds moss and trees.
+			var step := Vector2(low[side].x, low[side].z).length()
+			step -= Vector2(high[side].x, high[side].z).length()
+			if step > 0.1 and ring > 4:
+				tint = tint.lerp(MOSS, 0.75)
+				roots.append(high[side])
+			for corner: Vector3 in [
+				low[side], low[next], high[side], high[side], low[next], high[next]
+			]:
+				tool.set_color(tint)
+				tool.add_vertex(corner)
+	var top := rows[RINGS]
+	for side in SIDES:
+		for corner: Vector3 in [top[side], top[(side + 1) % SIDES], crown]:
+			tool.set_color(MOSS)
+			tool.add_vertex(corner)
+		roots.append(top[side].lerp(crown, _random.randf_range(0.1, 0.8)))
+		roots.append(top[side].lerp(crown, _random.randf_range(0.1, 0.8)))
+	tool.generate_normals()
+	tool.set_material(material)
+	return {"mesh": tool.commit(), "roots": roots}
+
+
+## Pines on the head and the shelves of one needle.
+func _dress(pines: Array, shape: Dictionary, spot: Transform3D, wide: float) -> void:
+	for root: Vector3 in shape["roots"]:
+		if _random.randf() > 0.8:
+			continue
+		var tall := _random.randf_range(4.0, 9.0) * clampf(wide / 24.0, 0.5, 1.2)
+		var basis := Basis(Vector3.UP, _random.randf() * TAU).scaled_local(
+			Vector3(tall, tall * _random.randf_range(0.85, 1.3), tall)
+		)
+		pines.append(Transform3D(basis, spot * root - Vector3.UP * tall * 0.12))
+
+
+## A pine one metre high: three ragged skirts of boughs.
+func _pine() -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	var tips := 9
+	for tier in 3:
+		var low := 0.06 + 0.27 * tier
+		var reach := 0.34 - 0.08 * tier
+		var peak := Vector3(0.0, low + 0.46 - 0.02 * tier, 0.0)
+		for i in tips * 2:
+			var a := TAU * i / (tips * 2)
+			var b := TAU * (i + 1) / (tips * 2)
+			var ra := reach * (1.0 if i % 2 == 0 else 0.55)
+			var rb := reach * (1.0 if i % 2 == 1 else 0.55)
+			var from := Vector3(cos(a) * ra, low + (0.0 if i % 2 == 0 else 0.08), sin(a) * ra)
+			var to := Vector3(cos(b) * rb, low + (0.0 if i % 2 == 1 else 0.08), sin(b) * rb)
+			for corner: Vector3 in [from, to, peak]:
+				tool.set_color(PINE.lightened(0.07 * tier + (0.08 if corner == peak else 0.0)))
+				tool.add_vertex(corner)
+	tool.generate_normals()
+	tool.set_material(material)
+	return tool.commit()
+
+
+func _add_many(title: String, mesh: Mesh, spots: Array) -> void:
+	if spots.is_empty():
+		return
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.mesh = mesh
+	many.instance_count = spots.size()
+	for i in spots.size():
+		many.set_instance_transform(i, spots[i])
+	var node := MultiMeshInstance3D.new()
+	node.name = title
+	node.multimesh = many
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+
+
+## Old bridges: a deck on tall piers with round arches between them.
+func _add_bridges(bridges: Array, cloud_level: float) -> void:
+	if bridges.is_empty():
+		return
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	for bridge: Array in bridges:
+		var from := Vector3(bridge[0], bridge[4], bridge[1])
+		var to := Vector3(bridge[2], bridge[4], bridge[3])
+		var along := to - from
+		var spans := maxi(int(along.length() / 34.0), 1)
+		var step := along / spans
+		var side := Vector3(-along.z, 0.0, along.x).normalized() * 4.0
+		var thick := step.length() * 0.12
+		for i in spans + 1:
+			var at := from + step * i
+			var foot := Vector3(at.x, cloud_level - 20.0, at.z)
+			_add_block(tool, foot, at - Vector3.UP * 1.0, step.normalized() * thick * 0.5, side)
+			_add_block(
+				tool, at, at + Vector3.UP * 3.0, step.normalized() * thick * 0.3, side * 1.15
+			)
+		for i in spans:
+			var at := from + step * i
+			# The arch: short lintels that hang lower towards the piers.
+			for k in 10:
+				var near := float(k) / 10.0
+				var far := float(k + 1) / 10.0
+				var bend := 1.0 - sin(PI * (near + far) * 0.5)
+				var drop := 1.6 + bend * step.length() * 0.36
+				var middle := at + step * (near + far) * 0.5
+				_add_block(
+					tool,
+					middle - Vector3.UP * drop,
+					middle + Vector3.UP * 0.4,
+					step * 0.05,
+					side * 0.9
+				)
+	tool.generate_normals()
+	tool.set_material(material)
+	var node := MeshInstance3D.new()
+	node.name = "Bridges"
+	node.mesh = tool.commit()
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+
+
+## An upright block from `low` to `high`, half as long as `half` and half as deep as `side`.
+func _add_block(
+	tool: SurfaceTool, low: Vector3, high: Vector3, half: Vector3, side: Vector3
+) -> void:
+	var deep := side * 0.5
+	var ring: Array[Vector3] = [-half - deep, half - deep, half + deep, -half + deep]
+	var faces: Array = []
+	for i in 4:
+		var a := ring[i]
+		var b := ring[(i + 1) % 4]
+		faces.append([low + a, low + b, high + b, high + a])
+	faces.append([high + ring[0], high + ring[1], high + ring[2], high + ring[3]])
+	for face: Array in faces:
+		var tint := MASONRY.darkened(_random.randf() * 0.14)
+		for i: int in [0, 1, 2, 0, 2, 3]:
+			tool.set_color(tint)
+			tool.add_vertex(face[i])
