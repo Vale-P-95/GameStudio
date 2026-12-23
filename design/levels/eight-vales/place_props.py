@@ -25,7 +25,23 @@ WISHED = [
     ("flag_pole", 14.0, -68.0), ("ribbon_cairns", -4.0, -86.0), ("standing_stone", -14.0, -100.0), ("chime_post", 8.0, -112.0),
     ("flag_pole", 22.0, -122.0), ("bell_post", 30.0, -122.0), ("bowl_shelf", -30.0, -66.0), ("haul_sled", -36.0, -48.0),
     ("tool_block", -34.0, -28.0), ("pack_frame", 18.0, 128.0), ("coal_brazier", 24.0, 134.0), ("torch_post", -40.0, -20.0),
+    # Tavole 137 e 138: alberelli e piante, fuori dalla gola.
+    ("blossom_tree", 22.0, -34.0), ("blossom_tree", 22.0, 36.0), ("cloud_shrub", 6.0, -6.0), ("cloud_shrub", 2.0, -52.0),
+    ("mound_shrub", -6.0, -4.0), ("mound_shrub", 26.0, -20.0), ("mound_shrub", -8.0, 44.0), ("mound_shrub", 16.0, -70.0),
+    ("rock_blooms", 14.0, -6.0), ("rock_blooms", 4.0, -30.0), ("rock_blooms", -20.0, 56.0), ("plume_grass", -28.0, 4.0),
+    ("plume_grass", 34.0, 24.0), ("plume_grass", -34.0, 66.0), ("plume_grass", 0.0, -90.0), ("stump_sapling", -24.0, 50.0),
+    ("stump_fern", -22.0, -72.0), ("log_roots", -34.0, 40.0), ("log_arch", -30.0, 16.0), ("toadstools", -32.0, 44.0),
+    ("toadstools", -24.0, -76.0),
+]# Tavole 136 e 139-141: pezzi grandi, fuori dalla gola (che è al limite dei millisecondi).
+LARGE = [
+    ("ruin_tower", -30.0, 30.0), ("fallen_pieces", -24.0, 34.0), ("ruin_wall_tree", -38.0, 46.0), ("ruin_plinth", -24.0, 22.0),
+    ("ruin_wall_tree", 34.0, -92.0), ("spring_basin", 30.0, 22.0), ("sluice_cascade", -62.0, 72.0), ("terrace_ledge", -58.0, -84.0),
+    ("ledge_steps", -28.0, -96.0), ("crag_pinnacle", -48.0, -80.0), ("crag_pinnacle", 46.0, 60.0), ("crag_pinnacle", 34.0, -134.0),
+    ("snow_boulder", -20.0, -124.0), ("snow_boulder", 24.0, -104.0), ("snow_boulder", -32.0, 62.0), ("snow_boulder", 40.0, 30.0),
+    ("fallen_pieces", 20.0, -138.0),
 ]
+# A cavallo di un sentiero, a mano: l'arco di roccia fa da porta della valle (passaggio di 2,6 m).
+FIXED = [{"k": "mountain_crag_arch", "x": -13.0, "z": 61.0, "yaw": -168.7, "zone": "vale"}]
 SOFT = ("paving", "irises", "undergrowth", "wild_bank", "pool_shore", "path_", "stairs", "retain", "ford")
 
 
@@ -72,22 +88,23 @@ def main():
     wet = list(segments(layout["lines"]["river"] + layout["lines"]["brook"] + layout["lines"]["rice_rows"]))
     taken = []
     for thing in layout["objects"]:
-        if thing["k"].startswith(tuple(f"mountain_{n}" for n, _, _ in WISHED)) or any(s in thing["k"] for s in SOFT):
+        if thing["k"].startswith(tuple(f"mountain_{n}" for n, _, _ in WISHED + LARGE)) or any(s in thing["k"] for s in SOFT):
             continue
         span = kinds.get(thing["k"], {}).get("size", [1.0, 1.0, 1.0])
         radius = 0.9 if any(s in thing["k"] for s in ("bamboo", "maple", "pine")) else 0.45 * max(span[0], span[2]) * thing.get("s", 1.0)
         taken.append((thing["x"], thing["z"], radius))
 
     out, missing = [], []
-    for name, x0, z0 in WISHED:
+    for index, (name, x0, z0) in enumerate(WISHED + LARGE):
+        large = index >= len(WISHED)
         span = glb_size(name)
-        radius = 0.42 * max(span[0], span[2])
+        radius = (0.5 if large else 0.42) * max(span[0], span[2])
         found = None
-        for ring in np.arange(0.0, 14.0, 0.6):
+        for ring in np.arange(0.0, 45.0 if large else 14.0, 0.6):
             for turn in np.linspace(0, 2 * math.pi, max(int(ring * 8), 1), endpoint=False):
                 x, z = x0 + ring * math.cos(turn), z0 + ring * math.sin(turn)
                 around = [ground(x + dx * radius, z + dz * radius) for dx in (-1, 0, 1) for dz in (-1, 0, 1)]
-                if max(around) - min(around) > (0.3 if ring < 7.0 else 0.55):
+                if max(around) - min(around) > (1.0 if large else 0.3 if ring < 7.0 else 0.55):
                     continue
                 if any(away((x, z), a, b)[0] < radius + 1.4 for a, b in paths):
                     continue
@@ -106,13 +123,15 @@ def main():
         _, near = min((away((x, z), a, b) for a, b in paths), key=lambda r: r[0])
         yaw = math.degrees(math.atan2(near[0] - x, near[1] - z))
         zone = "village" if -60 < z < 12 else "gorge" if z > 76 else "vale"
+        if large and name in ("crag_pinnacle", "snow_boulder", "fallen_pieces"):
+            yaw = (index * 137.5) % 360.0
         out.append({"k": f"mountain_{name}", "x": round(x, 2), "z": round(z, 2), "yaw": round(yaw, 1), "zone": zone})
         taken.append((x, z, radius))
-    (HERE / "props_placed.json").write_text(json.dumps(out, indent=1) + "\n")
-    for name in sorted({n for n, _, _ in WISHED}):
+    (HERE / "props_placed.json").write_text(json.dumps(out + FIXED, indent=1) + "\n")
+    for name in sorted({n for n, _, _ in WISHED + LARGE} | {"crag_arch"}):
         key = f"mountain_{name}"
         span = glb_size(name)
-        kinds_line = {"kit": key, "shape": "", "size": span, "collide": "kit", "visible_to": 420 if max(span) > 3.0 else 160, "shadow": True}
+        kinds_line = {"kit": key, "shape": "", "size": span, "collide": "kit", "visible_to": 420 if max(span) > 3.0 else 95 if max(span) < 2.5 else 160, "shadow": True}
         print(json.dumps(key) + ": " + json.dumps(kinds_line))
     print("posti", len(out), "senza posto", missing)
 
