@@ -44,6 +44,8 @@ var cobbler := CobblerOrders.new()
 var story := StoryState.new()
 ## Where Wren was at the last save. Saved under "journey".
 var journey := Journey.new()
+## Refuges read and roads walked (D-062). Saved under "travel".
+var travel := TravelLog.new()
 
 var _saveables: Dictionary[String, Object] = {}
 
@@ -59,6 +61,7 @@ func _ready() -> void:
 	register_saveable("cobbler", cobbler)
 	register_saveable("story", story)
 	register_saveable("journey", journey)
+	register_saveable("travel", travel)
 	Events.creature_catalogued.connect(cobbler.on_creature_catalogued)
 	Events.hit_landed.connect(onboarding.on_hit_landed)
 	Events.creature_sighted.connect(func(_id: StringName) -> void: _chime("ui_bestiary_page"))

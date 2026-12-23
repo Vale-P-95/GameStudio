@@ -118,6 +118,12 @@ const MOVE_POINTS := {&"Idle": 0.0, &"Walk": 1.8, &"Jog_Fwd": 4.5, &"Sprint": 6.
 ## by speed / natural speed so the feet keep their grip at the player's speeds.
 const NATURAL_SPEEDS := {&"Walk": 1.3, &"Jog_Fwd": 3.5, &"Sprint": 3.9}
 ## Playback scale of the gaits is kept within this range.
+## The run made for a known road (D-062), once the Wren session's clip is in the combat pack.
+## Without it the road is no faster than the sprint.
+const ROAD_CLIP := &"combat/Road_Run"
+## Blend point and natural speed of the road run (m/s).
+const ROAD_POINT := 9.0
+const ROAD_NATURAL := 9.0
 const GAIT_SCALE_MIN := 0.5
 const GAIT_SCALE_MAX := 2.0
 ## Second of Sling_Throw where the stone leaves the pouch. The stone is
@@ -208,7 +214,10 @@ func _physics_process(delta: float) -> void:
 	var stepping := player.state in [Player.State.DODGE, Player.State.ATTACK]
 	_gait_speed = lerpf(_gait_speed, 0.0 if stepping else flat.length(), follow)
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
-	tree.set(&"parameters/move/scale/scale", gait_time_scale(_gait_speed))
+	var gait_scale := gait_time_scale(_gait_speed)
+	if has_road_run():
+		gait_scale = road_time_scale(_gait_speed, gait_scale)
+	tree.set(&"parameters/move/scale/scale", gait_scale)
 	if _aim_walk:
 		var aim_speed := player.stats.walk_speed * player.shooter.profile.aim_walk
 		tree.set(&"parameters/aim/gait/blend_position", clampf(flat.length() / aim_speed, 0.0, 1.0))
@@ -241,6 +250,21 @@ static func gait_time_scale(speed: float) -> float:
 			natural = lerpf(NATURAL_SPEEDS[gaits[i]], NATURAL_SPEEDS[gaits[i + 1]], t)
 			break
 	return clampf(speed / natural, GAIT_SCALE_MIN, GAIT_SCALE_MAX)
+
+
+## Past the sprint the scale eases from the sprint's one to the road run's. Pure.
+static func road_time_scale(speed: float, scale: float) -> float:
+	var sprint: float = MOVE_POINTS[&"Sprint"]
+	if speed <= sprint:
+		return scale
+	var at_sprint := gait_time_scale(sprint)
+	var t := clampf((speed - sprint) / (ROAD_POINT - sprint), 0.0, 1.0)
+	return lerpf(at_sprint, speed / ROAD_NATURAL, t)
+
+
+## True when the clip of the road run is there.
+func has_road_run() -> bool:
+	return animation_player != null and animation_player.has_animation(ROAD_CLIP)
 
 
 ## Clip of state `id`: the Wren session's own clip when the .glb has it, else
@@ -599,6 +623,12 @@ func _build_tree() -> void:
 		move.add_blend_point(anim, MOVE_POINTS[clip])
 		if MOVE_POINTS[clip] == 0.0:
 			_idle_node = anim
+	if has_road_run():
+		animation_player.get_animation(ROAD_CLIP).loop_mode = Animation.LOOP_LINEAR
+		var road := AnimationNodeAnimation.new()
+		road.animation = ROAD_CLIP
+		move.max_space = ROAD_POINT
+		move.add_blend_point(road, ROAD_POINT)
 	# The gait blend runs through a time scale set from the ground speed.
 	var move_tree := AnimationNodeBlendTree.new()
 	move_tree.add_node(&"gait", move)

@@ -13,8 +13,8 @@
 Una città costruita come una pagina: righe di finestre tutte uguali, simmetrie, un viale che sale dritto alla Cancelleria. Chi entra legge subito dove sta il potere, e per arrivarci deve salire.
 
 - **Si sale sempre.** Cinque terrazze da 0 a 12,8 m. La torretta della Cancelleria si vede dalla strada fuori le mura e resta in cima a ogni rampa.
-- **La pietra riflette la luce.** È notte dopo la pioggia: cubetti, lastre e gradini del viale sono bagnati e allungano i lampioni.
-- **Il mercato è il rovescio del viale.** Caldo, storto, pieno di merce, su due piani; il giardino dell'orologio lo ricongiunge al quartiere alto.
+- **La pietra riflette la luce.** È notte e pioviggina sotto un cielo coperto: cubetti, lastre e gradini del viale sono bagnati e ogni lampione ci lascia una lunga striscia calda, spezzata dalle file di cubetti.
+- **Il mercato è il rovescio del viale.** Caldo, storto, pieno di merce, su due piani a 2,4 m di dislivello; la piazza bassa è stretta (14,5 × 15,5 m) e i banchi stanno addosso alla fontana; il giardino dell'orologio lo ricongiunge al quartiere alto.
 
 ## 2. Percorso
 
@@ -35,7 +35,7 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 | K05 | Tannery Grating | Sbocco dei cunicoli, S-CA1 |
 | K06, K07 | Two-Level Market, Clock Garden | Riposo e vista |
 | K08 | The Physician's Door | Scena `c12_nue_warning` |
-| K09 | Chancellery Square | Riservato: arena del nue, 46 × 30 m, da progettare con la sessione dei combattimenti |
+| K09 | Chancellery Square | Riservato: arena del nue, 46 × 28 m, da progettare con la sessione dei combattimenti |
 | K10 | Chancellery Door | Ingresso alla sala del capitolo 13, riservato |
 
 ## 4. Come è costruito
@@ -44,6 +44,7 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 - **Case.** Palazzi da 8 m schiena contro schiena, con testate di pietra dove una fila finisce in vista. Due hanno l'androne passante.
 - **Bagnato.** Parametro `wet` di `kit_surface.gdshader`, solo sui pezzi elencati in `WET_PIECES`.
 - **Peso.** Scatole di occlusione dentro le case (`occluders` nel layout): dalla strada, quello che sta dietro una fila di palazzi non viene disegnato. È attivo solo in questo livello.
+- **Strada sotto la pioggia.** `WetStreet` (`src/levels/dressing/wet_street.gd`) disegna le strisce dei lampioni (`streaks`) e le gocce da gallerie e gronde (`drips`), in due sole chiamate di disegno; la pioggia è `RainWeather`, accesa dal preset `hold_night`.
 - **Lampioni.** `lamp_fade` a 130 m: la fila di luci del viale si legge fino in cima.
 
 ## 5. Verifiche

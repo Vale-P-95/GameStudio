@@ -423,6 +423,39 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
 
+### Oggetti delle case e stanze, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+
+| Asset | Richiesta (gli effetti finiscono con «Dry close recording, instant attack, no music, no voice.», le stanze con «no music, no voices.») |
+|---|---|
+| `prop_wood_lift` | A small solid wooden stool lifted off a plank floor, one short dry wooden scrape and knock. |
+| `prop_wood_set` | A small solid wooden object set down on an oak table, one single warm round wooden tok. |
+| `prop_wicker` | An empty wicker basket picked up by hand, one short dry creak of woven willow. |
+| `prop_metal_lift` | A heavy pewter tankard lifted off a wooden table, one soft dull metallic clink. |
+| `prop_metal_set` | A heavy pewter tankard set down on a wooden table, one solid low metal thunk. |
+| `prop_key` | One old iron key picked up from a wooden shelf, a brief small iron jingle against its ring. |
+| `prop_ceramic_lift` | A glazed clay jug lifted from a wooden shelf, one short gritty earthenware scrape. |
+| `prop_ceramic_set` | A clay bowl set down on a wooden table, one dull ceramic clunk. |
+| `prop_glass` | A thick glass bottle set down on a wooden table, one short clear glass knock with a little liquid inside. |
+| `prop_cloth` | A folded linen cloth picked up, one soft short fabric rustle. |
+| `prop_leather` | A pair of old leather boots set down on a plank floor, one soft double leather thud. |
+| `prop_coins` | A small handful of copper coins scooped off a wooden table, one quick bright clink. |
+| `prop_wax` | A wax candle pulled off a wooden holder, one small dull waxy tap. |
+| `prop_quill` | A goose feather quill pulled out of an ink pot, one light tap on the glass rim. |
+| `prop_food` | A fresh apple set down on a wooden table, one soft short thud. |
+| `amb_room_cellar` | Room tone of a small stone cellar: still cold air, one water drip every few seconds echoing softly on stone. Quiet, seamless loop. |
+| `amb_room_smithy` | Room tone of a blacksmith's forge at rest: a low glowing coal fire breathing, small coal ticks, cooling iron pinging once in a while. Seamless loop, no hammering. |
+| `amb_room_tower` | Inside the top room of a wooden watch tower: gentle wind passing through open windows, beams creaking softly once in a while. Seamless loop. |
+| `amb_room_barn` | Room tone of a large wooden barn full of grain sacks: hollow still air, straw rustling faintly, a wood creak, a pigeon cooing once far up in the rafters. Seamless loop. |
+
+| `prop_rope_set` | A heavy bundle of thick rope dropped flat on a wooden floor, one dull soft thud. |
+| `prop_rope_lift` (due versioni) | A thick ship rope pulled tight, one short low creak of twisted fibres under tension. |
+| `prop_rope_lift` (una versione) | A coarse hemp rope sliding quickly through a gloved hand, one short dry swish. |
+| `amb_room_inn_night` | An empty old wooden inn room at quiet hours: a fireplace crackling gently, a floorboard or chair creaking now and then. Seamless loop, no people. |
+| `amb_room_inn_quiet` | A small quiet tavern where just two or three people talk in low relaxed voices at a far table, warm wooden room, unintelligible words. Seamless loop. |
+| `amb_room_inn_evening` | A lively medieval village tavern: cheerful crowd chatter, wooden spoons in clay bowls, mugs and plates clinking, an occasional hearty laugh. Seamless loop. |
+
+`prop_bucket_set` riusa la versione scelta del secchio al pozzo.
+
 ### Squonk vivo nella radura (23/12/2026)
 - Nessun credito Higgsfield: occhi, palpebre, lacrime, scheletro e 7 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/squonk/README.md`).
 - `audio/sfx/sfx_squonk_sob_01.wav`: ElevenLabs `eleven_text_to_sound_v3` (versione 1, scelta da Valerio il 23/12). Prompt: "A small shy forest creature quietly sobbing and sniffling, wet tiny hiccups, fine drips of tears falling on leaves. Gentle, sad, animal not human. Dry close isolated game SFX, instant attack, no music, no voice."
@@ -435,3 +468,8 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 
 ### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
 - Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).
+
+### Scrivenhold, suono di città scelto il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |

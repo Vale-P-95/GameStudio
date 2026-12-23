@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 const DATA := "res://src/levels/scrivenhold/data/"
 ## Height of the Chancellery square over the gate (m).
 const SQUARE := 12.8
+const MIN_STREAKS := 30
 
 
 func _layout() -> StillmereLayout:
@@ -56,11 +57,22 @@ func test_the_avenue_climbs_to_the_square() -> void:
 
 
 func test_occluders_stay_inside_the_walls_of_the_houses() -> void:
-	var occluders: Array = _layout().data["occluders"]
+	var data := _layout().data
+	var kinds := ObjectPlacer.load_kinds(ScrivenholdWorld.OBJECTS_PATH)
+	var houses := {}
+	for item: Dictionary in data["objects"]:
+		if str(item["k"]).begins_with("hold_") and kinds.has(item["k"]):
+			var size: Array = kinds[item["k"]]["size"]
+			var scale := float(item.get("s", 1.0))
+			var spot := Vector2(item["x"], item["z"])
+			var whole := Vector3(size[0], size[1], size[2]) * scale
+			houses[spot] = whole.max(houses.get(spot, Vector3.ZERO))
+	var occluders: Array = data["occluders"]
 	assert_array(occluders).is_not_empty()
 	for spec: Array in occluders:
-		for side: float in spec[1]:
-			assert_float(side).is_between(1.0, 15.0)
+		var house: Vector3 = houses[Vector2(spec[0][0], spec[0][2])]
+		for axis in 3:
+			assert_float(spec[1][axis]).is_between(1.0, house[axis])
 
 
 func test_a_land_can_ask_for_lamps_seen_from_afar() -> void:
@@ -69,3 +81,16 @@ func test_a_land_can_ask_for_lamps_seen_from_afar() -> void:
 	var data := {"lamps": [[0, 0, 3, "#FFB050", 5.5, 13.0]], "lamp_fade": 130}
 	var lamp := VillageLights.build(host, data, flat).get_child(0) as OmniLight3D
 	assert_float(lamp.distance_fade_begin).is_equal(130.0)
+
+
+func test_every_lamp_of_the_avenue_has_its_reflection() -> void:
+	var streaks: Array = _layout().data["streaks"]
+	assert_int(streaks.size()).is_greater_equal(MIN_STREAKS)
+	for spec: Array in streaks:
+		# The lamp stands on the stretch of ground its reflection may cover.
+		assert_float(spec[2]).is_between(spec[4], spec[5])
+
+
+func test_reflections_belong_to_the_night() -> void:
+	assert_float(WetStreet.streak_share(0.0)).is_equal_approx(1.0, 0.01)
+	assert_float(WetStreet.streak_share(12.0)).is_less(0.05)

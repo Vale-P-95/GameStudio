@@ -25,6 +25,8 @@ const PARCHMENT := Color("eedcb6")
 @export var frame: float = 22.0
 
 var _knowledge: MapKnowledge
+## Roads walked before, as lines on the ground plane (D-062).
+var _roads: Array[PackedVector2Array] = []
 var _landmarks: Array = []
 ## Creatures marked by a colour ball: {at, colour}.
 var _marks: Array[Dictionary] = []
@@ -54,7 +56,11 @@ func show_world(
 		_player_forward = MapProjection.forward_of(player)
 	_creatures = creatures
 	_marks.clear()
+	_roads.clear()
 	if is_inside_tree():
+		var walker := get_tree().get_first_node_in_group("road_walker") as RoadWalker
+		if walker != null:
+			_roads = walker.known_lines()
 		for mark in CreatureMark.on_map(get_tree()):
 			_marks.append({"at": mark.global_position, "colour": mark.ammo.colour})
 	queue_redraw()
@@ -125,6 +131,7 @@ func _draw_land() -> void:
 				MapSketch.draw_trail(
 					self, spots[i], spots[j], Color(UiPalette.SEPIA, 0.4), 5.0, i + j
 				)
+	_draw_roads(rect, land, scale)
 	for i in places.size():
 		_draw_popup(places[i], spots[i])
 	for mark in _marks:
@@ -134,6 +141,19 @@ func _draw_land() -> void:
 	if _has_player:
 		var at := MapProjection.to_page(_player_position, rect, land)
 		MapSketch.draw_quill(self, at, MapProjection.heading(_player_forward), popup_size * 0.8)
+
+
+## The walked roads, inked over the pencil trails. Stretches off the page are left out.
+func _draw_roads(rect: Rect2, land: Rect2, scale: float) -> void:
+	var offset := land.get_center() - rect.get_center() * scale
+	for road in _roads:
+		var line := PackedVector2Array()
+		for point in road:
+			var at := point * scale + offset
+			if land.has_point(at):
+				line.append(at)
+		if line.size() > 1:
+			draw_polyline(line, Color(UiPalette.SEPIA, 0.85), 2.2, true)
 
 
 ## One landmark as a cut-out standing up from the page.

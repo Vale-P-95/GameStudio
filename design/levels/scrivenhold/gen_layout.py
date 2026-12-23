@@ -25,20 +25,20 @@ WEST, EAST, NORTH, SOUTH = city.WALLS
 CX, CZ = city.CAMP
 
 # Rettangoli lastricati [x0, z0, x1, z1, strato]; il resto dentro le mura e' prato (il giardino dell'orologio).
-PAVED = [[WEST - 1, NORTH - 1, 25, SOUTH + 6, "cobble"], [24, NORTH - 1, EAST + 1, 3, "cobble"], [24, 39, EAST + 1, SOUTH + 1, "paving"], [70, 2, EAST + 1, 40, "cobble"], [20, 72, 36, 80, "paving"],
-         [42, 6, 49, 40, "paving"], [24, 18, 62, 24, "paving"], [24, 9, 30, 24, "paving"], [34, 33, 53, 40, "paving"], [-12, SOUTH, 15, 110, "cobble"]]
-AVENUE = [(XS, 88), (XS, 60.2), (XS, 54), (XS, 41.5), (XS, 30), (XS, 17.5), (XS, 6), (XS, -1.5), (XS, -18)]
+PAVED = [[WEST - 1, NORTH - 1, 25, SOUTH + 6, "cobble"], [24, NORTH - 1, EAST + 1, 3, "cobble"], [24, 47, EAST + 1, SOUTH + 1, "paving"], [66, 2, EAST + 1, 48, "cobble"], [20, 72, 36, 80, "paving"],
+         [42, 6, 49, 48, "paving"], [24, 18, 62, 24, "paving"], [24, 18, 30, 31, "paving"], [34, 41, 53, 48, "paving"], [-12, SOUTH, 15, 110, "cobble"]]
+AVENUE = [(XS, 88), (XS, 60.2), (XS, 54), (XS, 49.2), (XS, 38.2), (XS, 33.2), (XS, 22.2), (XS, 22), (XS, 6), (XS, -8)]
 PATHS = {
     "south_road": dict(kind="road", pts=[(12, 252), (16, 228), (22, 208), (20, 186), (10, 160), (3, 134), (XS, 112), (XS, 88)]),
     "camp_walk": dict(kind="trail", pts=[(22, 200), (28, 199), (31, 198.4)]),
-    "avenue": dict(kind="street", pts=[*AVENUE, (XS, -42.5)]),
-    "canal_walk": dict(kind="street", pts=[(XS, 80), (-4.5, 77.6), (-6.4, 70), (XC, 70), (-13.2, 70), (-13.2, 82), (-13.2, 62)]),
-    "canal_walk_2": dict(kind="street", pts=[(XS, 49), (-6.2, 42), (XC, 42), (-13.2, 42), (-13.2, 50)]),
-    "market_gate": dict(kind="street", pts=[(XS, 80), (11, 76), (22, 76), (31, 76), (36.6, 75.0), (41, 71), (41, 63.5), (41, 57), (36.3, 53.4), (36.3, 45.4), (36.3, 40.0), (36.3, 35.5), (31, 31.5)]),
-    "market_east": dict(kind="street", pts=[(41, 71), (46.5, 76.0), (53, 71.6), (54.6, 70.8), (58.8, 70.8), (59.8, 62), (58.4, 53.6), (53.6, 53), (50.3, 51.8), (50.3, 44), (50.3, 38), (50.2, 31)]),
-    "garden_walk": dict(kind="street", pts=[(50.2, 31), (45.4, 27.4), (40.6, 24.6), (33, 21), (26, 13.6), (20, 12), (11, 12), (7.5, 20), (XS, 21)]),
-    "back_lane": dict(kind="street", pts=[(22, 76), (22, 60), (22, 44), (22, 28), (22, 14), (20, 12)]),
-    "square_walk": dict(kind="street", pts=[(XS, -24), (-13.5, -28), (-13.8, -44.6), (12.0, -45.0), (11.4, -28), (XS, -24)]),
+    "avenue": dict(kind="street", pts=[*AVENUE, (XS, -22.5)]),
+    "canal_walk": dict(kind="street", pts=[(XS, 80), (-4.5, 73.8), (-6.4, 70), (XC, 70), (-13.2, 70), (-13.2, 78), (-13.2, 60)]),
+    "canal_walk_2": dict(kind="street", pts=[(XS, 53.4), (-6.2, 50), (XC, 50), (-13.2, 50), (-13.2, 54)]),
+    "market_gate": dict(kind="street", pts=[(XS, 80), (11, 76), (22, 76), (31, 76), (36.6, 76.0), (39.0, 74.0), (42, 73.6), (42, 66.4), (40.6, 63.4), (36.3, 61.4), (36.3, 53.4), (36.3, 48.0), (36.3, 43.5), (33, 33), (31, 31)]),
+    "market_east": dict(kind="street", pts=[(42, 73.6), (45.2, 75.6), (47, 76), (54.4, 76), (54.4, 64.4), (54.0, 60.6), (50.3, 59.8), (50.3, 52), (50.3, 46), (50.2, 31)]),
+    "garden_walk": dict(kind="street", pts=[(50.2, 31), (45.4, 27.4), (40.6, 24.6), (33, 23), (26, 28), (20, 28), (11, 28), (6.9, 35.2), (XS, 36.4)]),
+    "back_lane": dict(kind="street", pts=[(22, 76), (22, 60), (22, 44), (22, 28), (22, 14)]),
+    "square_walk": dict(kind="street", pts=[(XS, -4), (-13.5, -8), (-13.8, -20.0), (-6, -20.4), (12.0, -20.0), (11.4, -8), (XS, -4)]),
 }
 LEGS = [("1", "Dal campo alla porta dei guardiani", ["south_road"]), ("2", "Il viale fino alla Cancelleria", ["avenue"])]
 
@@ -53,11 +53,11 @@ POIS = [
     poi("K03", "Gate of the Lamassu", "quest", XS, 104, 7, ["M-12"], ["c12_gates"], "Due basamenti vuoti: i lamassu li mette la sessione delle creature"),
     poi("K04", "The Lock", "quest", -6.4, 62, 5, ["M-12"], ["c12_canal"], "La chiusa bassa del canale: hodag corretto o barcaiolo di Wyrmcrest"),
     poi("K05", "Tannery Grating", "lore", 22, 84, 4, ["S-CA1"], ["c12_tunnels"], "Il vicolo dietro il viale: qui sbuca la via dei cunicoli"),
-    poi("K06", "Two-Level Market", "rest", 41, 71, 6, zone="Market", note="Piazza bassa, fontana e banchi; riposo"),
+    poi("K06", "Two-Level Market", "rest", 41.4, 73.6, 6, zone="Market", note="Piazza bassa, fontana e banchi; riposo"),
     poi("K07", "Clock Garden", "vista", 45.4, 27.4, 6, zone="Garden", note="Giardino alto dietro la torre dell'orologio, ricongiunge mercato e viale"),
-    poi("K08", "The Physician's Door", "quest", 9, 20, 5, ["M-12"], ["c12_nue_warning"], "Quartiere alto: una lampada ogni tre finestre"),
-    poi("K09", "Chancellery Square", "reserved", XS, -24, 14, ["M-12"], ["c12_nue_after"], "Arena del nue: 46 x 30 m, da progettare con la sessione dei combattimenti", phase="F"),
-    poi("K10", "Chancellery Door", "exit", XS, -42, 5, ["M-13"], [], "Ingresso alla sala della prima pagina (capitolo 13)", phase="F"),
+    poi("K08", "The Physician's Door", "quest", 9, 34, 5, ["M-12"], ["c12_nue_warning"], "Quartiere alto: una lampada ogni tre finestre"),
+    poi("K09", "Chancellery Square", "reserved", XS, -10, 14, ["M-12"], ["c12_nue_after"], "Arena del nue: 46 x 28 m, da progettare con la sessione dei combattimenti", phase="F"),
+    poi("K10", "Chancellery Door", "exit", XS, -22, 5, ["M-13"], [], "Ingresso alla sala della prima pagina (capitolo 13)", phase="F"),
 ]
 
 
@@ -106,7 +106,7 @@ def build():
     camp = np.hypot(X - CX, Z - CZ)
     flat = float(h[int(CZ + HALF), int(CX + HALF)])
     h = np.where(away > 0, flat + (h - flat) * smooth(8, 20, camp), h)
-    trough = (X >= XC - 1.6) & (X <= XC + 1.6) & (Z > -16) & (Z <= 90)
+    trough = (X >= XC - 1.6) & (X <= XC + 1.6) & (Z > 8) & (Z <= 90)
     h = np.where(trough, h - 2.3, h)
     return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32), away
 
@@ -170,8 +170,8 @@ def main():
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
         terrain=dict(size_m=N, region_size=256, regions="2 x 2", vertex_spacing=1.0, height_range=[H_MIN, H_MAX], r16_file="scrivenhold_height.r16",
                      r16_format="uint16 little-endian, righe da nord a sud, colonne da ovest a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)", water_level_y=None),
-        objects=objects, occluders=city.occluders(objects), decks=city.decks(), falls=city.falls(), canal=city.water(), fires=[[CX, CZ, 0.1, 1.0]], lamps=lights, lamp_fade=130, puddles=[],
-        smokes=[[30.4 + 2, 41, 11.0 - 3.6, 1.0], [63.6 + 2, 41, 11.0 - 3.6, 1.0], [-17.6, 44, 17.6, 1.2], [15.6, 28, 17.6, 1.2], [15.6, 68, 17.6, 1.2], [-17.6, 4, 17.6, 1.2]],
+        objects=objects, occluders=city.occluders(objects), decks=city.decks(), falls=city.falls(), canal=city.water(), fires=[[CX, CZ, 0.1, 1.0]], lamps=lights, lamp_fade=130, puddles=city.puddles(), streaks=city.streaks([(q[0], q[1]) for q in lights]), drips=city.drips(objects),
+        smokes=[[30.4 + 2, 49, 11.0 - 3.6, 1.0], [59.6 + 2, 49, 11.0 - 3.6, 1.0], [-17.6, 44, 17.6, 1.2], [15.6, 28, 17.6, 1.2], [15.6, 68, 17.6, 1.2], [-17.6, 4, 17.6, 1.2]],
         paved=PAVED, trodden=[[x, z, 12.0] for x in range(int(WEST), int(EAST) + 8, 12) for z in range(int(NORTH), int(SOUTH) + 8, 12)], lines={},
         paths={k: dict(kind=v["kind"], length_m=length(v["pts"]), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS], inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
