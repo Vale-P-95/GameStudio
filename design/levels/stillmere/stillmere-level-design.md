@@ -598,3 +598,8 @@ pontiletto stretto e le bricole. Costruttori in `tools/blender/village_kit/boats
 pontili si camminano. Il suolo non cambia.
 
 Da tre edifici del villaggio (barca-bottega, affumicatoio, casa a due piani) sale il fumo, fino a 90 m (`CHIMNEYS` in `stillmere_levels.gd`), come nel concept 05.
+## Santuario infoltito (23/12/2026)
+
+Dal concept `03-stillmere-ontani`: corona di ontani nell'acqua, ninfee, canne, ceppi, tronchi, felci e rocce
+muschiose sull'isolotto (regole `shrine_*` in `stillmere_dressing.json`). Attorno ai muretti
+`marsh_retain_250` la vegetazione si ferma a 1,2 m invece di 3 (`CLEAR_WALL`).
