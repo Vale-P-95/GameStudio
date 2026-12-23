@@ -47,6 +47,7 @@ const AXE_RANGE := 140.0
 const MODEL_COVER := "forest_log_giant/forest_log_giant"
 const COVER_LENGTH := 9.0
 const PEOPLE_PATH := "res://src/levels/cedar_deep/data/cedar_deep_people.json"
+const ROOMS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_rooms.json"
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
@@ -286,6 +287,11 @@ func _sound_sawmill(water: Node3D, data: Dictionary) -> void:
 	var cascade: Array = data["cascade"]
 	var fall := Vector3(cascade[0], cascade[1] - float(cascade[5]) * 0.5, cascade[2])
 	_add_spot(water, "CascadeSound", load(AUDIO_DIR + CASCADE_BED), fall, 28.0)
+
+
+## The houses of the hamlet with a furnished inside, each with its doors in meta "doors".
+func _furnished_houses() -> Array[Node3D]:
+	return HouseRooms.furnish(objects, ROOMS_PATH)
 
 
 func _build_timber_yard() -> void:
