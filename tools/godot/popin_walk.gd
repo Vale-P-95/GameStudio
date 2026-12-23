@@ -16,6 +16,8 @@ const LANDS := {
 	"stillmere": "res://src/levels/stillmere/stillmere_world.tscn",
 	"cedar_deep": "res://src/levels/cedar_deep/cedar_deep_world.tscn",
 	"hollow_plains": "res://src/levels/hollow_plains/hollow_plains_world.tscn",
+	"eight_vales": "res://src/levels/eight_vales/eight_vales_world.tscn",
+	"floe": "res://src/levels/floe/floe_world.tscn",
 }
 ## Running speed of Wren (m/s) and height of the eye over the ground (m).
 const SPEED := 4.5
@@ -91,6 +93,7 @@ func _ready() -> void:
 	var spikes: Array = []
 	var last := Time.get_ticks_usec()
 	var compiled := _pipelines()
+	var before_counts := _counts()
 	for frame in frames:
 		_stand(camera, world, from + way * speed * frame / 60.0, way)
 		await RenderingServer.frame_post_draw
@@ -105,6 +108,7 @@ func _ready() -> void:
 		var wall := (now - last) / 1000.0
 		last = now
 		var built := _pipelines()
+		var counts := _counts()
 		if not film and wall > SPIKE_MS:
 			(
 				spikes
@@ -119,10 +123,20 @@ func _ready() -> void:
 						"process_ms":
 						snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, 0.01),
 						"pipelines_built": built - compiled,
+						"setup_cpu_ms": snappedf(RenderingServer.get_frame_setup_time_cpu(), 0.01),
+						"physics_ms":
+						snappedf(
+							Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, 0.01
+						),
+						"new_nodes": counts[0] - before_counts[0],
+						"new_resources": counts[1] - before_counts[1],
+						"new_memory_kb": (counts[2] - before_counts[2]) / 1024,
+						"new_video_kb": (counts[3] - before_counts[3]) / 1024,
 					}
 				)
 			)
 		compiled = built
+		before_counts = counts
 		if flicker:
 			recent.append(get_viewport().get_texture().get_image())
 			if recent.size() > 3:
@@ -148,6 +162,8 @@ func _ready() -> void:
 		total += t
 	var report := {
 		"gpu": RenderingServer.get_video_adapter_name(),
+		# The true size of the picture: get_visible_rect() gives the canvas, not the window.
+		"size": str(get_viewport().get_texture().get_image().get_size()),
 		"gpu_ms_mean": snappedf(total / times.size(), 0.01),
 		"gpu_ms_p99": snappedf(times[int(times.size() * 0.99)], 0.01),
 		"draw_calls_max": draws,
@@ -192,6 +208,20 @@ func _pipelines() -> int:
 	]:
 		total += int(Performance.get_monitor(monitor))
 	return total
+
+
+## What grew since the frame before tells what a slow frame was doing: nodes, resources,
+## memory and video memory.
+func _counts() -> Array[int]:
+	var counts: Array[int] = []
+	for monitor in [
+		Performance.OBJECT_NODE_COUNT,
+		Performance.OBJECT_RESOURCE_COUNT,
+		Performance.MEMORY_STATIC,
+		Performance.RENDER_VIDEO_MEM_USED,
+	]:
+		counts.append(int(Performance.get_monitor(monitor)))
+	return counts
 
 
 ## Mean absolute difference of two small pictures, 0 to 1.
