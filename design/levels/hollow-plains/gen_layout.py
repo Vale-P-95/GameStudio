@@ -774,7 +774,7 @@ def place_objects():
         ux, uz = near[0] - c[0], near[1] - c[1]
         length = math.hypot(ux, uz) or 1.0
         x, z = c[0] + ux / length * r * 0.55, c[1] + uz / length * r * 0.55
-        k = "outcrop_b" if i % 2 else "outcrop_a"
+        k = "outcrop_a"                     # outcrop_b, alto e stretto, da lontano sembra una pila di vasi
         pl.put(k, x, z, math.degrees(math.atan2(ux, uz)) + rng.uniform(-20, 20), 3.2, zone, rng.uniform(1.0, 1.45))
         pl.put("outcrop_a", c[0] - ux / length * r * 0.2, c[1] - uz / length * r * 0.2, rng.uniform(0, 360), 3.2, zone, rng.uniform(0.7, 1.0))
     for c, r, rise in KNOLLS:

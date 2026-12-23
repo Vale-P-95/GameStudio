@@ -24,11 +24,11 @@ la differenza.
 
 Tempo per fotogramma non misurato sulla GTX 1660 Super. Qui il numero di primitive è simile a prima.
 
-## La salita al borgo (in corso, 2026-12-23)
+## La salita al borgo
 
-`approach_land()`, `APPROACH`, `HILL_FIELDS`, `KNOLLS`, `HILL_GROVES` in `gen_layout.py`; 9 oggetti nuovi da
-`tools/blender/hollow_plains_roadside.py`. Porte raggiunte: 42, nessun problema.
+`approach_land()`, `APPROACH`, `HILL_FIELDS`, `KNOLLS`, `HILL_GROVES` in `gen_layout.py`: ondulazioni, via incassata
+con cordoli e muretti, due campi di grano, poggi rocciosi, alberi. Nove oggetti da
+`tools/blender/hollow_plains_roadside.py`; il grano si tinge d'oro con `tint` nel catalogo. Confronto:
+`production/qa/evidence/environments/hollow-plains-salita-2026-12-23.jpg`.
 
-Da fare prima di unire: il grano nel gioco è verde scuro (in Blender è dorato; il materiale dell'erba ignora la
-scelta di paglia fatta nelle UV); affioramenti e sassi da controllare da vicino (un sasso di `field_rocks` è
-zebrato); confronto col concept; confronto Godot/Blender dei nuovi oggetti; misura sul PC.
+Da controllare sul PC: tempo per fotogramma sulla salita; resa Godot/Blender dei nuovi oggetti con `model_lab.py`.

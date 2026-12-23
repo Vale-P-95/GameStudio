@@ -208,8 +208,8 @@
   "kerb_stones_b": {"kit": "kerb_stones_b", "steps": [18, 45], "shape": "", "size": [3.22, 0.34, 1.1], "collide": "none", "visible_to": 220, "shadow": true},
   "waymark_cairn": {"kit": "waymark_cairn", "shape": "", "size": [1.86, 1.19, 1.82], "collide": "kit", "visible_to": 450, "shadow": true},
   "milestone": {"kit": "milestone", "shape": "", "size": [1.29, 1.2, 1.43], "collide": "kit", "visible_to": 450, "shadow": true},
-  "wheat_clump_a": {"kit": "wheat_clump_a", "steps": [16, 40], "cell": 16, "far_shadow": false, "shape": "", "size": [2.39, 1.04, 2.46], "collide": "none", "visible_to": 260, "shadow": true},
-  "wheat_clump_b": {"kit": "wheat_clump_b", "steps": [16, 40], "cell": 16, "far_shadow": false, "shape": "", "size": [2.62, 1.04, 2.59], "collide": "none", "visible_to": 260, "shadow": true},
+  "wheat_clump_a": {"kit": "wheat_clump_a", "tint": "#FFDC86", "brighten": 1.6, "steps": [16, 40], "cell": 16, "far_shadow": false, "shape": "", "size": [2.39, 1.04, 2.46], "collide": "none", "visible_to": 260, "shadow": true},
+  "wheat_clump_b": {"kit": "wheat_clump_b", "tint": "#FFDC86", "brighten": 1.6, "steps": [16, 40], "cell": 16, "far_shadow": false, "shape": "", "size": [2.62, 1.04, 2.59], "collide": "none", "visible_to": 260, "shadow": true},
   "outcrop_a": {"kit": "outcrop_a", "shape": "", "size": [6.15, 2.42, 3.65], "collide": "kit", "visible_to": 900, "shadow": true},
   "outcrop_b": {"kit": "outcrop_b", "shape": "", "size": [5.22, 4.15, 4.08], "collide": "kit", "visible_to": 900, "shadow": true},
   "field_gate": {"kit": "field_gate", "steps": [38, 80], "shape": "", "size": [5.29, 1.42, 1.27], "collide": "kit", "visible_to": 450, "shadow": true}
