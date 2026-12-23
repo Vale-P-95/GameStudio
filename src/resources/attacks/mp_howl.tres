@@ -21,3 +21,4 @@ min_phase = 2
 cooldown = 9.0
 aim_cutoff = 0.45
 hit_type = 2
+follow_ups = Array[StringName]([&"mp_palm_swing"])

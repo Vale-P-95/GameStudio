@@ -7,8 +7,8 @@ extends Node
 
 const WORLD := "res://src/levels/stillmere/stillmere_world.tscn"
 ## Creature and Wren start here (x, z). To fit a whole fight in half a minute the film sets
-## four things by hand: a used attack rests for `REST` seconds so that all of them are seen,
-## the second phase starts at `phase`, the posture cracks at `cracked` and it yields at the end.
+## three things by hand: the second phase starts at `phase`, the posture cracks at `cracked` and
+## it yields at the end.
 ## `flank` is where Wren strikes a long body, in metres to its side and ahead of its centre.
 const SCENES := {
 	"hodag":
@@ -35,8 +35,6 @@ const WARMUP := 240
 const RETREAT := 6.0
 ## Seconds left when it gives in.
 const YIELD_LEFT := 4.0
-## The game picks the strongest attack in reach every time.
-const REST := 8.0
 ## This long before the posture cracks Wren breaks away, so that there is ground to chase over.
 const STEP_BACK := 3.0
 const DODGE_LEAD := 0.16
@@ -120,7 +118,6 @@ func _place(node: Node3D, at: Vector2, toward: Vector2) -> void:
 
 func _on_attack(attack: AttackData) -> void:
 	_answered = false
-	_foe.cooldowns[attack.id] = attack.total_time() + REST
 	print("FILM %.2f attacco %s" % [_time, attack.id])
 
 
