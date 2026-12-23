@@ -284,7 +284,7 @@ func _sound_sawmill(water: Node3D, data: Dictionary) -> void:
 	var flume: Array = data["flume"]
 	var wheel := Vector3(flume[0], flume[1], flume[2]) + WHEEL_UNDER_FLUME
 	_add_spot(water, "WheelSound", load(AUDIO_DIR + WHEEL_BED), wheel, 32.0)
-	var cascade: Array = data["cascade"]
+	var cascade: Array = data["cascades"][0]  # the wider tongue of the step carries the sound
 	var fall := Vector3(cascade[0], cascade[1] - float(cascade[5]) * 0.5, cascade[2])
 	_add_spot(water, "CascadeSound", load(AUDIO_DIR + CASCADE_BED), fall, 28.0)
 
