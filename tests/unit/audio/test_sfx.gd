@@ -12,7 +12,7 @@ func test_takes_of_a_missing_sound_is_null() -> void:
 
 
 func test_painted_grounds_have_their_own_step() -> void:
-	for ground: String in ["gravel", "leaves", "snow", "ice"]:
+	for ground: String in ["gravel", "leaves", "snow", "ice", "sand"]:
 		assert_str(PlayerSounds.step_for(ground, false)).is_equal("wren_step_" + ground)
 
 

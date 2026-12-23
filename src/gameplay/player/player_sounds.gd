@@ -39,6 +39,7 @@ const TAKES := {
 	&"wren_step_leaves": 2,
 	&"wren_step_snow": 2,
 	&"wren_step_ice": 1,
+	&"wren_step_sand": 2,
 	&"wren_bow_draw": 2,
 	&"wren_bow_release": 1,
 	&"wren_blade_hit": 2,
@@ -181,7 +182,7 @@ static func step_for(floor_name: String, wading: bool) -> StringName:
 		return &"wren_step_water"
 	var said := floor_name.to_lower()
 	# The painted grounds of the lands name their material outright.
-	if said in ["gravel", "leaves", "snow", "ice"]:
+	if said in ["gravel", "leaves", "snow", "ice", "sand"]:
 		return StringName("wren_step_" + said)
 	for word in WOOD_WORDS:
 		if said.contains(word):
