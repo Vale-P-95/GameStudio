@@ -128,7 +128,8 @@ func _build_level_content() -> void:
 	for course: Dictionary in layout.data.get("brooks", []):
 		var brook := Brook.new()
 		brook.name = String(course["id"]).to_pascal_case()
-		brook.setup(course["pts"], float(course["width_m"]), height_at)
+		var look := {"flow": String(course["id"])}
+		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
 	_add_land_bed()

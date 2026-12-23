@@ -4,6 +4,8 @@ class_name Brook
 extends MeshInstance3D
 
 const WATER := preload("res://assets/art/shaders/storybook_brook.gdshader")
+## Flow maps baked in Blender (tools/blender/bake_flow_map.py), by river name.
+const FLOW_MAP := "res://assets/art/textures/water/flow_%s.png"
 ## Distance between two cross sections (m).
 const STEP := 0.4
 ## The water over the bottom of the groove (m).
@@ -18,6 +20,8 @@ const SWELL := 0.22
 
 ## `points` are x, z pairs from the spring down; `height_at` gives the ground at x, z. `look`
 ## replaces uniforms of the water shader (water_color, light_color, foam_color, mirror, clearness).
+## With `look.flow`, the name of a baked flow map, the river runs on the lake shader instead: its
+## current, its foam and a real mirror.
 func setup(points: Array, width: float, height_at: Callable, look := {}) -> void:
 	var curve := Curve2D.new()
 	for i in points.size():
@@ -28,13 +32,34 @@ func setup(points: Array, width: float, height_at: Callable, look := {}) -> void
 	var start := curve.sample_baked(0.0)
 	position = Vector3(start.x, height_at.call(start.x, start.y), start.y)
 	mesh = _build(curve, width, height_at)
-	var material := ShaderMaterial.new()
-	material.shader = WATER
-	for key: String in look:
-		material.set_shader_parameter(key, look[key])
-	material_override = material
+	if look.has("flow"):
+		material_override = _flowing(look, width, curve.get_baked_length())
+	else:
+		var material := ShaderMaterial.new()
+		material.shader = WATER
+		for key: String in look:
+			material.set_shader_parameter(key, look[key])
+		material_override = material
 	visibility_range_end = VISIBLE_TO
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _flowing(look: Dictionary, width: float, length: float) -> ShaderMaterial:
+	var material := StorybookAtmosphere.make_water_material("river")
+	var water: Color = look.get("water_color", Color(0.2, 0.39, 0.46))
+	var light: Color = look.get("light_color", Color(0.46, 0.65, 0.7))
+	material.set_shader_parameter("deep_color", water)
+	material.set_shader_parameter("shallow_color", water.lerp(light, 0.6))
+	material.set_shader_parameter("foam_color", look.get("foam_color", Color(0.93, 0.95, 0.9)))
+	material.set_shader_parameter("reflection_strength", float(look.get("mirror", 1.0)))
+	material.set_shader_parameter("alpha_shallow", 1.0 - 0.45 * float(look.get("clearness", 0.6)))
+	# A narrow bed: the shore bands and the soft edge of a lake would cover it all.
+	material.set_shader_parameter("foam_strength", 0.0)
+	material.set_shader_parameter("shore_fade", 0.25)
+	material.set_shader_parameter("flow_map", load(FLOW_MAP % look["flow"]))
+	material.set_shader_parameter("flow_length", length)
+	material.set_shader_parameter("flow_width", width)
+	return material
 
 
 func _spot(pair: Array) -> Vector2:
@@ -70,4 +95,6 @@ func _build(curve: Curve2D, width: float, height_at: Callable) -> ArrayMesh:
 			for corner: int in [back, back + 1, here, back + 1, here + 1, here]:
 				tool.add_index(corner)
 	tool.generate_normals()
+	# The lake shader bends its ripples along the tangents.
+	tool.generate_tangents()
 	return tool.commit()

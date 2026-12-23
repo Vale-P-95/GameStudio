@@ -1,7 +1,7 @@
 // Painted still water (design/art/stillmere-bibbia-visiva.md section 7).
 // Depth fade from shallow to deep colour, slow waves from two scrolling normal maps, thin
-// painted foam bands on the shore. No refraction and no screen-space reflection: the
-// reflection is the sky radiance plus any ReflectionProbe the level places (village).
+// painted foam bands on the shore, rings where feet step in. No refraction. Banks, houses and
+// trees mirror in screen space; what is off screen comes from the sky and any ReflectionProbe.
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
@@ -45,8 +45,31 @@ uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 // How much of the banks, houses and trees shows in the water (screen space, 0 turns it off).
 uniform float reflection_strength : hint_range(0.0, 1.0) = 1.0;
+// How far the wind ripples bend the mirror: low keeps shapes readable.
+uniform float reflection_ripple = 0.035;
+// Rings from the steps of Wren and the creatures (WaterRippleField): x, z, age (s), strength.
+uniform vec4 ripples[12];
+uniform int ripple_count = 0;
+
+// Rivers: the flow map baked in Blender (tools/blender/bake_flow_map.py). UV.x runs across,
+// UV.y downstream in metres; rg = velocity across and downstream, b = foam. COLOR.r is how
+// steep the water falls. flow_length 0 means still water.
+uniform sampler2D flow_map : filter_linear, repeat_disable;
+uniform float flow_length = 0.0;
+uniform float flow_width = 4.0;
+// Metres per second of the current where the map says 1.
+uniform float flow_speed = 0.9;
 
 varying vec2 world_xz;
+
+// Two copies of the pattern carried half a cycle apart, each faded out before it stretches.
+vec4 carried(sampler2D tex, vec2 at, vec2 velocity, vec2 tiling) {
+	float a = fract(TIME * 0.5);
+	float b = fract(TIME * 0.5 + 0.5);
+	vec4 first = texture(tex, (at - velocity * a * 2.0) * tiling);
+	vec4 second = texture(tex, (at - velocity * b * 2.0) * tiling + vec2(0.37, 0.61));
+	return mix(first, second, abs(1.0 - 2.0 * a));
+}
 
 // The same three waves as WaterWaves (src/levels/atmosphere/water_waves.gd).
 void add_wave(vec2 p, float angle, float length_m, float amp, inout float h, inout vec2 grad) {
@@ -72,10 +95,11 @@ float scene_z(vec2 uv, mat4 inv_projection) {
 }
 
 // March the mirrored view ray over the screen. rgb = what it hits, a = how sure we are.
+// Long strides to find the bank, then the last one is halved until the outline is sharp.
 vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 	vec3 p = origin;
 	float stride = 0.5;
-	for (int i = 0; i < 28; i++) {
+	for (int i = 0; i < 22; i++) {
 		p += ray * stride;
 		vec4 clip = projection * vec4(p, 1.0);
 		if (clip.w <= 0.0) {
@@ -87,12 +111,40 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 		}
 		float behind = scene_z(uv, inv_projection) - p.z;
 		if (behind > 0.0 && behind < stride * 2.0 + 0.5) {
+			float half_step = stride * 0.5;
+			vec3 q = p - ray * half_step;
+			for (int j = 0; j < 4; j++) {
+				vec4 c = projection * vec4(q, 1.0);
+				uv = c.xy / c.w * 0.5 + 0.5;
+				half_step *= 0.5;
+				q += ray * (scene_z(uv, inv_projection) > q.z ? -half_step : half_step);
+			}
 			vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
-			return vec4(textureLod(screen_texture, uv, 0.5).rgb, edge.x * edge.y);
+			return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
 		}
-		stride *= 1.17;
+		stride *= 1.23;
 	}
 	return vec4(0.0);
+}
+
+// Height slope (xz) of the step rings here, and in z how much of a crest there is.
+vec3 step_rings(vec2 at) {
+	vec3 sum = vec3(0.0);
+	for (int i = 0; i < ripple_count; i++) {
+		vec4 r = ripples[i];
+		vec2 away = at - r.xy;
+		float dist = length(away);
+		// The front widens at walking pace; two crests follow it.
+		float band = dist - (0.2 + r.z * 0.85);
+		if (abs(band) > 0.45 || dist < 0.001) {
+			continue;
+		}
+		float left = 1.0 - clamp(r.z / 2.0, 0.0, 1.0);
+		float power = r.w * left * left * (1.0 - smoothstep(0.2, 0.45, abs(band)));
+		sum.xy += away / dist * sin(band * 20.0) * power;
+		sum.z += max(cos(band * 20.0), 0.0) * power;
+	}
+	return sum;
 }
 
 void vertex() {
@@ -144,21 +196,45 @@ void fragment() {
 	// The red channel of the normal map swings around 0.5: use it to tear the foam apart.
 	float tear = texture(normal_a, world_xz * 0.11 + wind_field.xy * TIME * 0.01).r;
 	foam *= smoothstep(0.46, 0.56, tear) * foam_strength;
+	bool river = flow_length > 0.0;
+	vec2 along = vec2((UV.x - 0.5) * flow_width, UV.y);
+	vec2 velocity = vec2(0.0);
+	if (river) {
+		vec4 flow = texture(flow_map, vec2(UV.x, UV.y / flow_length));
+		float fall = COLOR.r;
+		velocity = (flow.rg * 2.0 - 1.0) * 2.0 * flow_speed * (1.0 + 2.0 * fall);
+		// Threads of foam drawn out along the current, thick behind stones and on the falls.
+		float lace = carried(normal_a, along, velocity, vec2(0.55, 0.16)).r * 0.6
+				+ carried(normal_b, along, velocity, vec2(1.3, 0.45)).g * 0.4;
+		float wanted = clamp(flow.b + smoothstep(0.25, 0.9, fall), 0.0, 1.0);
+		float threads = smoothstep(0.66 - wanted * 0.3, 0.74 - wanted * 0.24, lace);
+		foam = max(foam, threads * mix(0.25, 0.95, wanted));
+	}
 	col = mix(col, foam_color, foam);
+
+	vec3 rings = step_rings(world_xz);
+	col = mix(col, foam_color, clamp(rings.z * 0.3, 0.0, 0.45));
+	vec3 ring_tilt = (VIEW_MATRIX * vec4(-rings.x * 0.12, 0.0, -rings.y * 0.12, 0.0)).xyz;
+	NORMAL = normalize(NORMAL + ring_tilt);
 
 	vec2 uv = world_xz * wave_scale;
 	vec3 na = texture(normal_a, uv + wind_field.xy * length(wave_dir_a) * TIME).rgb;
 	vec3 nb = texture(normal_b, uv * 1.7 + vec2(-wind_field.y, wind_field.x) * length(wave_dir_b) * TIME).rgb;
+	if (river) {
+		na = carried(normal_a, along, velocity, vec2(0.3, 0.14)).rgb;
+		nb = carried(normal_b, along, velocity, vec2(0.7, 0.4)).rgb;
+	}
 	NORMAL_MAP = normalize(mix(na, nb, 0.5));
 	NORMAL_MAP_DEPTH = wave_strength * clamp(wind_field.z, 0.5, 1.8);
 
 	// Ripples from the two normal maps break the mirror into painted strokes.
-	vec2 ripple = (na.xy + nb.xy - 1.0) * 0.06 * clamp(wind_field.z, 0.5, 1.8);
+	vec2 ripple = (na.xy + nb.xy - 1.0) * reflection_ripple * clamp(wind_field.z, 0.5, 1.8);
 	vec3 up = normalize(NORMAL + TANGENT * ripple.x + BINORMAL * ripple.y);
 	vec3 ray = reflect(-VIEW, up);
 	float mirror = 0.0;
 	vec3 seen = vec3(0.0);
-	if (reflection_strength > 0.0 && FRONT_FACING) {
+	// Foam hides the mirror: do not pay for the march under it.
+	if (reflection_strength > 0.0 && FRONT_FACING && foam < 0.95) {
 		vec4 hit = reflection(VERTEX, ray, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
 		float facing = clamp(dot(up, VIEW), 0.0, 1.0);
 		mirror = hit.a * reflection_strength * mix(1.0, 0.7, facing) * (1.0 - foam);
@@ -171,5 +247,7 @@ void fragment() {
 	SPECULAR = 0.5;
 	float body = mix(alpha_shallow, alpha_deep, deep);
 	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));
-	ALPHA = clamp(body + foam, 0.0, 1.0);
+	// The ribbon of a river thins out at its own edges.
+	float rim_fade = river ? smoothstep(1.0, 0.86, abs(UV.x - 0.5) * 2.0) : 1.0;
+	ALPHA = clamp(body + foam, 0.0, 1.0) * rim_fade;
 }
