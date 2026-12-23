@@ -1,6 +1,6 @@
 # Interni di Hollow Plains (22/12/2026)
 
-Cinquantadue stanze arredate: trentasei per ventuno edifici di Hollow Plains, quattordici (`marsh_*`) per le case di Stillmere e due (`floe_*`) per la costa di Floe, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
+Sessanta stanze arredate: trentasei per ventuno edifici di Hollow Plains, ventidue (`marsh_*`) per le case di Stillmere e due (`floe_*`) per la costa di Floe, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
 `assets/art/concept/environments/hollow-plains-interni-*.jpg`, `stillmere-interni-*.jpg` e `floe-interni-*.jpg`. Ogni piano è una stanza a sé. Le misure seguono l'edificio visto
 da fuori, con un po' di respiro in più; finestre, botole, abbaini e grate stanno dove sono all'esterno. Fucina e carradore da
 fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vetri in alto. Il livello di riferimento, approvato da Valerio, è la sala comune della locanda.
@@ -57,6 +57,14 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `marsh_cobbler_cabin` | Casetta del ciabattino | 5,7 x 5,5 x 4,6 | 238.849 | 30 | fuori |
 | `marsh_smoke_hall` | Affumicatoio | 8,3 x 6,2 x 3,5 | 261.666 | 26 | fuori |
 | `marsh_smoke_home` | Affumicatoio, casa accanto | 9,4 x 6,2 x 5,1 | 279.384 | 43 | fuori |
+| `marsh_herb_house` | Casa delle erbe | 7,3 x 6,2 x 5,1 | 252.871 | 27 | fuori |
+| `marsh_pickle_hall` | Bottega dei sottaceti | 8,3 x 6,2 x 3,5 | 328.789 | 30 | fuori |
+| `marsh_pickle_home` | Casa sopra i sottaceti | 9,4 x 6,2 x 5,1 | 210.336 | 59 | fuori |
+| `marsh_whistle_cabin` | Casetta del fischiettaio | 5,7 x 5,5 x 4,6 | 192.021 | 24 | fuori |
+| `marsh_candle_cabin` | Casetta della candelaia | 5,7 x 5,5 x 4,6 | 203.085 | 36 | fuori |
+| `marsh_duck_cabin` | Casetta delle anatre | 5,7 x 5,5 x 4,6 | 186.818 | 24 | fuori |
+| `marsh_wash_shop` | Lavanderia | 7,0 x 5,5 x 2,8 | 150.709 | 29 | fuori |
+| `marsh_wash_home` | Casa sopra la lavanderia | 7,4 x 5,7 x 5,0 | 256.873 | 34 | fuori |
 | `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,3 x 6,0 x 3,5 | 242.043 | 30 | fuori |
 | `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,7 x 7,7 x 4,4 | 272.611 | 14 | fuori |
 
