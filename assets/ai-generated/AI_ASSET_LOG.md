@@ -740,3 +740,14 @@ FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both a
 
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
+
+### Sei suoni rifatti, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_sawmill_saw_01..02` | One person sawing a thick log with a large hand saw, long even strokes, back and forth. Dry, close, seamless loop, no music, no voices. |
+| `amb_sawmill_flume_01..02` | A steady stream of water running along a wooden gutter, soft even gurgle. Seamless loop, no music, no voices. |
+| `amb_room_weaver_01` | A quiet room where someone weaves by hand: soft wooden clack, then threads sliding, unhurried. Seamless loop, no music, no voices. |
+| `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
+| `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
+| `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
+
