@@ -1,8 +1,8 @@
 {
  "source": "design/levels/cedar-deep/cedar-deep-level-design.md §9. Misure in metri; i moduli sono in assets/art/3d/environments/cedar_deep/",
  "kinds": {
-  "forest_log_bridge": {"kit": "forest_log_bridge", "shape": "", "size": [18, 3.4, 2.8], "collide": "kit", "visible_to": 600, "shadow": true},
-  "forest_rope_bridge_18": {"kit": "forest_rope_bridge_18", "shape": "", "size": [18, 2.2, 1.6], "collide": "kit", "visible_to": 600, "shadow": true},
+  "forest_log_bridge": {"kit": "forest_log_bridge", "steps": [38, 80], "shape": "", "size": [18, 3.4, 2.8], "collide": "kit", "visible_to": 600, "shadow": true},
+  "forest_rope_bridge_18": {"kit": "forest_rope_bridge_18", "steps": [38, 80], "shape": "", "size": [18, 2.2, 1.6], "collide": "kit", "visible_to": 600, "shadow": true},
   "forest_trunk_ring": {"kit": "forest_trunk_ring", "shape": "", "size": [11.2, 2.6, 11.2], "collide": "kit", "visible_to": 600, "shadow": true},
   "forest_trunk_ring_hatch": {"kit": "forest_trunk_ring_hatch", "shape": "", "size": [11.2, 2.6, 11.2], "collide": "kit", "visible_to": 600, "shadow": true},
   "forest_rope_rail": {"kit": "forest_rope_rail", "shape": "", "size": [3, 1.1, 0.2], "collide": "kit", "visible_to": 140, "shadow": true, "far_shadow": false},

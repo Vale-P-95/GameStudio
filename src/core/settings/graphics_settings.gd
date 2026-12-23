@@ -91,7 +91,14 @@ func apply_window(window: Window) -> void:
 func apply_picture(viewport: Viewport, land: Node = null) -> void:
 	if land != null and land.has_method("apply_quality"):
 		land.call("apply_quality", quality != Quality.LOW)
-	var shadows := 4096 if quality == Quality.HIGH else 2048
-	RenderingServer.directional_shadow_atlas_set_size(shadows, true)
+	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size(land), true)
 	viewport.msaa_3d = MSAA[antialiasing]
 	viewport.scaling_3d_scale = SCALES[render_scale]
+
+
+## Side of the shadow map of the sun: a land may ask for a smaller one (`shadow_map_size`).
+func shadow_map_size(land: Node = null) -> int:
+	if quality != Quality.HIGH:
+		return 2048
+	var asked: Variant = land.get(&"shadow_map_size") if land != null else null
+	return int(asked) if asked != null else 4096

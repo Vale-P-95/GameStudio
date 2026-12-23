@@ -42,6 +42,7 @@ func setup(info: Dictionary, item: Dictionary, layer: int) -> void:
 
 func _add_levels(holder: Node3D, piece: String, folder: String, reach: float, steps: Array) -> void:
 	var from := 0.0
+	var parts: Array = []
 	for level in KitLibrary.LOD_SUFFIXES.size():
 		var part := MeshInstance3D.new()
 		part.name = "LOD%d" % level
@@ -51,6 +52,8 @@ func _add_levels(holder: Node3D, piece: String, folder: String, reach: float, st
 		part.visibility_range_end = float(steps[level]) if level < steps.size() else reach
 		from = part.visibility_range_end
 		holder.add_child(part)
+		parts.append(part)
+	LodBounds.share(holder, parts)
 	var shadow := MeshInstance3D.new()
 	shadow.name = "Shadow"
 	shadow.mesh = KitLibrary.mesh(piece, 2, folder)

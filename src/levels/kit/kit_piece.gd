@@ -15,6 +15,7 @@ const OUTLINE_MAX := 0.006
 
 
 func _ready() -> void:
+	var parts: Array = []
 	for level in KitLibrary.LOD_SUFFIXES.size():
 		var part := MeshInstance3D.new()
 		part.name = "LOD%d" % level
@@ -28,6 +29,8 @@ func _ready() -> void:
 		if level == 0 and line > 0.0:
 			_thin_outline(part)
 		add_child(part)
+		parts.append(part)
+	LodBounds.share(self, parts)
 
 
 ## A piece ready to be added to the tree.

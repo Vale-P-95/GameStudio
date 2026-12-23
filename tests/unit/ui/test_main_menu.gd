@@ -45,6 +45,17 @@ func test_picture_options_are_kept() -> void:
 	assert_bool(read.vsync).is_false()
 
 
+func test_a_land_may_ask_for_a_smaller_shadow_map() -> void:
+	var settings := GraphicsSettings.new()
+	var land: StillmereWorld = auto_free(StillmereWorld.new())
+	assert_int(settings.shadow_map_size()).is_equal(4096)
+	assert_int(settings.shadow_map_size(land)).is_equal(4096)
+	land.shadow_map_size = 2048
+	assert_int(settings.shadow_map_size(land)).is_equal(2048)
+	settings.quality = GraphicsSettings.Quality.LOW
+	assert_int(settings.shadow_map_size()).is_equal(2048)
+
+
 func test_impossible_values_are_brought_back_in_range() -> void:
 	var path := create_temp_dir("graphics").path_join("broken.cfg")
 	var config := ConfigFile.new()

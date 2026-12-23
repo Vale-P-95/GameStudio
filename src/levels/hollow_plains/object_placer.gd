@@ -167,11 +167,14 @@ func _add_kit_levels(
 ) -> void:
 	var steps: Array = info.get("steps", info.get("lod", KIT_STEPS))
 	near.visibility_range_end = float(steps[0])
+	var parts: Array = [near]
 	for level: int in [1, 2]:
 		var far := _kit_group(near, spots, info, level)
 		far.visibility_range_begin = float(steps[level - 1])
 		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
 		add_child(far)
+		parts.append(far)
+	LodBounds.share(self, parts)
 	near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if info["shadow"]:
 		_add_kit_shadow(near, spots, info, float(steps[0]))

@@ -99,6 +99,9 @@ const BOARDWALK_LIFT := 0.35
 ## Higher graphics quality measured on the GTX 1660 Super (design/art/art-direction.md, PR 215
 ## and 216): soft shadows on a 4096 atlas, MSAA 2x, anisotropic 8x, light glow. SSAO stays off.
 @export var high_quality: bool = true
+## Side of the shadow map of the sun at high quality. A land where the sun draws a whole forest
+## can halve it: under the crowns the shadows are soft anyway.
+@export var shadow_map_size: int = 4096
 ## Light preset file of this land.
 @export var lighting_path: String = StillmereLighting.DEFAULT_PATH
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
@@ -202,7 +205,7 @@ func _build_level_content() -> void:
 ## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
 ## restores the starting values.
 func apply_quality(high: bool) -> void:
-	RenderingServer.directional_shadow_atlas_set_size(4096 if high else 2048, true)
+	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size if high else 2048, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		(
 			RenderingServer.SHADOW_QUALITY_SOFT_HIGH
