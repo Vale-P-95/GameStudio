@@ -1138,6 +1138,11 @@ def straighten_wrist(side, keep=3.0):
         place(hand.name, turn.to_matrix() @ hand.matrix.to_3x3())
 
 
+# Where the walk looks, degrees from level (negative is down). The exported head
+# reads 3 degrees higher than this, so -6 gives the wanted -3.
+WALK_GAZE = -6.0
+
+
 def mocap_clip(kind, cyclic=True):
     with open(MOCAP, encoding="utf-8") as file:
         raw = json.load(file)[kind]
@@ -1206,6 +1211,12 @@ def mocap_clip(kind, cyclic=True):
         for m in mids:
             m.y = level + (m.y - level) * WALK_BOUNCE
 
+    # The walking actor looks at the floor: lift the head to just under level.
+    lift = 0.0
+    if kind == "walk":
+        looks = sorted((turn_of(q) @ vec(0.0, 0.0, 1.0)).normalized().z for q in turns["Head"])
+        lift = WALK_GAZE - math.degrees(math.asin(looks[len(looks) // 2]))
+
     for f in range(frames):
         for pb in PB:
             pb.matrix_basis = Matrix.Identity(4)
@@ -1227,8 +1238,9 @@ def mocap_clip(kind, cyclic=True):
         for i, name in enumerate(("DEF-spine.001", "DEF-spine.002", "DEF-spine.003")):
             q = hips_turn.slerp(chest_turn, (i + 1) / 3.0)
             place(name, bend @ turn_of(q) @ B[name].matrix_local.to_3x3())
-        for name, q in (("DEF-neck", chest_turn.slerp(head_turn, 0.5)), ("DEF-head", head_turn)):
-            place(name, turn_of(q) @ B[name].matrix_local.to_3x3())
+        for name, q, share in (("DEF-neck", chest_turn.slerp(head_turn, 0.5), 0.4),
+                               ("DEF-head", head_turn, 1.0)):
+            place(name, pitch_matrix(-lift * share) @ turn_of(q) @ B[name].matrix_local.to_3x3())
         for prefix, side, sign in (("Left", "L", 1.0), ("Right", "R", -1.0)):
             foot = "DEF-foot." + side
             knee = data[prefix + "Leg"][f] - (data[prefix + "UpLeg"][f] + data[prefix + "Foot"][f]) * 0.5
