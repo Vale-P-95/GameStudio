@@ -414,6 +414,11 @@ In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, p
 | `floe_ice_crystals_b` | come sopra, bassi e larghi | 3,4 x 2,4 x 0,7 | 1.938 / 467 / 69 | - |
 | `floe_iceberg_a` | iceberg con guglia (quota 0 = pelo dell'acqua) | 16,6 x 13,0 x 7,5 | 6.438 / 1.583 / 289 | - |
 | `floe_iceberg_b` | iceberg a tavola | 12,9 x 10,0 x 3,0 | 6.438 / 1.583 / 289 | - |
+| `floe_whale_bones` | scheletro di balena sulla neve: si passa fra le costole | 7,5 x 22,7 x 5,1 | 24.055 / 7.354 / 1.555 | - |
+| `floe_serac_a` | torre di ghiaccio spezzata | 9,1 x 7,2 x 6,2 | 8.762 / 2.039 / 387 | - |
+| `floe_serac_b` | torre di ghiaccio bassa e larga | 11,1 x 5,9 x 3,0 | 8.871 / 2.033 / 387 | - |
+| `floe_ice_arch` | arco di ghiaccio con stalattiti: ci si passa sotto | 15,0 x 5,7 x 6,1 | 6.948 / 1.582 / 321 | - |
+| `floe_rock_tor` | torrione di roccia con neve sulle cenge | 9,9 x 7,8 x 6,8 | 10.463 / 2.499 / 645 | - |
 | `floe_mountain_a` | montagna da sfondo | 90,0 x 60,0 x 38,1 | 16.931 / 4.233 / 1.059 | - |
 | `floe_mountain_b` | come sopra, due cime | 70,0 x 48,0 x 29,8 | 16.931 / 4.233 / 1.059 | - |
 
