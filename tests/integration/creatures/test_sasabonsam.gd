@@ -197,6 +197,7 @@ func test_his_body_is_heard_where_the_clip_puts_it() -> void:
 		&"foot_hit",
 		&"getup",
 		&"grab_snap",
+		&"hooks_break",
 		&"hook_click",
 		&"rage",
 		&"slam",
@@ -211,15 +212,12 @@ func test_his_body_is_heard_where_the_clip_puts_it() -> void:
 	assert_bool(sounds.players[&"dive_land"].playing).is_false()
 
 
-func test_each_blow_but_the_dive_has_a_warning_of_his_own() -> void:
+func test_each_blow_has_a_warning_of_its_own_that_ends_before_it_lands() -> void:
 	var voice := _him.get_node("Voice") as CreatureVoice
 	for attack in _him.data.attacks:
-		assert_bool(voice.attack_warnings.has(attack.id)).is_equal(attack.id != Sasabonsam.DIVE)
-		if attack.id != Sasabonsam.DIVE:
-			# The warning is over when the blow lands.
-			assert_float(voice.attack_warnings[attack.id].get_length()).is_less(
-				attack.windup + 0.05
-			)
+		var warning: AudioStream = voice.attack_warnings.get(attack.id)
+		assert_object(warning).override_failure_message(attack.id).is_not_null()
+		assert_float(warning.get_length()).is_less(attack.windup + 0.05)
 
 
 func test_a_blow_on_his_hooks_rings() -> void:

@@ -29,7 +29,7 @@ const CUES: Dictionary[StringName, Array] = {
 	Sasabonsam.YIELD: [[0.2, &"yield", 0.0]],
 }
 ## Sounds that answer to something that happens to him or to Wren.
-const EVENTS: Array[StringName] = [&"call", &"caught", &"foot_hit", &"rage"]
+const EVENTS: Array[StringName] = [&"call", &"caught", &"foot_hit", &"hooks_break", &"rage"]
 const REACH := 70.0
 
 ## Seconds between two calls while he sits on the bough and waits for nobody.
@@ -83,6 +83,7 @@ func _listen() -> void:
 			_add_player(cue[1])
 	for sound in EVENTS:
 		_add_player(sound)
+	_hooks.broken.connect(play.bind(&"hooks_break"))
 	_hooks.broken.connect(play.bind(&"rage"))
 	Events.hit_landed.connect(_on_hit_landed)
 

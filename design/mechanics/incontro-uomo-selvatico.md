@@ -41,7 +41,7 @@ I gesti sono legati al numero della riga: un test avvisa se qualcuno aggiunge o 
 
 `src/gameplay/creatures/wild_man/wild_man.gd` (portata e forza dell'urlo, tempo dell'avviso, passo), `leaf_fall.gd` (foglie), `src/levels/stillmere/wild_man_scenes.gd` (luoghi, gesti, conversazioni).
 
-Suoni scelti da Valerio: `audio/sfx/sfx_wild_man_sniff_01.wav`, `_club_01` e `_grunt_01`. Manca l'urlo, che entra da solo quando c'è il file `_shout_01`.
+Suoni scelti da Valerio: `audio/sfx/sfx_wild_man_sniff_01.wav`, `_club_01`, `_grunt_01` e `_shout_01`.
 
 ## Fuori da qui
 

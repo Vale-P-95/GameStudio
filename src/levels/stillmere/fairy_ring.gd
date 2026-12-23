@@ -57,6 +57,9 @@ const COLOURS := {
 }
 const NO_TINT := Color(1.0, 1.0, 1.0)
 const GLOW := Color(0.86, 0.95, 0.62)
+const PASS := "res://audio/sfx/sfx_fairy_pass_%02d.wav"
+## Seconds between two passes that are heard while they dance.
+const PASS_EVERY := Vector2(4.5, 9.0)
 
 var mood := Mood.HIDDEN
 var fairies: Array[Fairy] = []
@@ -70,6 +73,10 @@ var _was_dancing_hour := false
 var _clock: DayNightCycle
 var _light: OmniLight3D
 var _motes: CPUParticles3D
+## A rustle of wings on each fairy, and whether it has set off since the mood changed.
+var _wings: Array[AudioStreamPlayer3D] = []
+var _off: Array[bool] = []
+var _next_pass := 0.0
 
 
 ## Discs [x, z, radius] that the dressing keeps free, so the ring is seen.
@@ -105,6 +112,7 @@ static func create(ground: Callable) -> FairyRing:
 		fairy.position = ring._hideout(i)
 		fairy.goal = fairy.position
 		ring.fairies.append(fairy)
+		ring._add_wings(fairy)
 	return ring
 
 
@@ -183,6 +191,11 @@ func advance(delta: float, wren: Node3D, hour: float) -> void:
 	if next != mood:
 		mood = next
 		_mood_time = 0.0
+		_off.fill(false)
+	_next_pass -= delta
+	if mood == Mood.DANCING and _off.all(func(up: bool) -> bool: return up) and _next_pass <= 0.0:
+		_next_pass = randf_range(PASS_EVERY.x, PASS_EVERY.y)
+		_wings.pick_random().play()
 	if gap > SEES:
 		_greeted = false
 	elif gap < GREETS and mood != Mood.WARY and not _greeted:
@@ -203,6 +216,11 @@ func _place(i: int, seen: Vector3, gap: float) -> void:
 	fairy.watched = seen + Vector3.UP * 1.5 if gap < SEES else Vector3.ZERO
 	if not up:
 		return
+	if not _off[i]:
+		_off[i] = true
+		_next_pass = PASS_EVERY.x
+		if fairy.visible:
+			_wings[i].play()
 	match mood:
 		Mood.HIDDEN:
 			fairy.goal = _hideout(i) + breath * 0.035
@@ -213,6 +231,25 @@ func _place(i: int, seen: Vector3, gap: float) -> void:
 		Mood.WARY:
 			fairy.goal = _hideout(i) * Vector3(0.9, 0.0, 0.9) + breath * 0.12
 			fairy.goal.y += WARY_HEIGHT + 0.22 * i
+
+
+func _add_wings(fairy: Fairy) -> void:
+	var takes := AudioStreamRandomizer.new()
+	takes.random_pitch = 1.12
+	var n := 1
+	while ResourceLoader.exists(PASS % n):
+		takes.add_stream(-1, load(PASS % n))
+		n += 1
+	var wings := AudioStreamPlayer3D.new()
+	wings.stream = takes
+	wings.bus = &"SFX"
+	wings.volume_db = -8.0
+	wings.unit_size = 4.0
+	wings.max_distance = 26.0
+	fairy.add_child(wings)
+	_wings.append(wings)
+	# They are already in the reeds when the level opens: nothing to hear.
+	_off.append(true)
 
 
 ## By its clump, on the side of the ring.

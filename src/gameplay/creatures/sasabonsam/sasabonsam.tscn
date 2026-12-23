@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_sasabonsam_grab_tell_01.wav" id="10_grab"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_sasabonsam_rake_tell_01.wav" id="11_rake"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_sasabonsam_slam_tell_01.wav" id="12_slam"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_sasabonsam_dive_tell_01.wav" id="15_dive"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_sasabonsam_call_branch_01.wav" id="13_call"]
 [ext_resource type="Script" path="res://src/gameplay/creatures/sasabonsam/sasabonsam_sounds.gd" id="14_sounds"]
 
@@ -121,6 +122,7 @@ max_distance = 90.0
 bus = &"SFX"
 script = ExtResource("9_voice")
 attack_warnings = Dictionary[StringName, AudioStream]({
+&"s_dive": ExtResource("15_dive"),
 &"s_grab": ExtResource("10_grab"),
 &"s_rake": ExtResource("11_rake"),
 &"s_slam": ExtResource("12_slam")
