@@ -511,3 +511,9 @@ Tutti con "Dry close recording, instant attack, no music, no voice."
 | `audio/sfx/sfx_combat_impact_bark_01..02` | An axe blade biting into the thick bark of a living tree, one woody chop with a little splinter crack. |
 | `audio/sfx/sfx_combat_impact_shell_01..02` | A blade striking a large turtle shell, one hollow hard knock. |
 | `audio/sfx/sfx_combat_impact_scales_01..02` | A blade sliding across large hard reptile scales, one short rasping scrape ending in a dull hit. |
+
+## Concept mancanti, primo giro (23/12/2026)
+
+| File | Tool | Prompt | Data | Licenza/termini | Modifiche manuali |
+|---|---|---|---|---|---|
+| 26 tavole in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |
