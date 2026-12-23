@@ -341,6 +341,139 @@ def windward(f, wall='#93C4BE', wall2='#6C9FA8', shut='#D8744C'):
         try: return f(R)
         finally: PINK, PINK2, TEAL = old
     return go
+# ---------- seconda ondata (concept 09): case fitte sulla rupe, con sagome diverse fra loro
+def loft_house(R):
+    """Casa del loft delle reti: zoccolo di pietra di due piani, stanza di legno col timpano sul fronte, ballatoio su pali, grandi reti appese e scala esterna a destra."""
+    mb = MB(); a, b, F, X, Y, H = 1.6, 1.3, 2.6, 1.5, 1.2, 2.0; top = F+H
+    for q, (x, y, rz, w) in enumerate(face_sides(-a, a, -b, b)):
+        with put(mb, x, y, 0, rz), tint(mb, '#AFA397'): stone_wall(mb, R, w, F-.25, z0=-.5, hole=(.55, 1.65, -1, 2.05) if q == 0 else None, row=(.24, .38), wd=(.32, .70))
+    with put(mb, -.50, -b-.02, .05): door(mb, R, .95, 1.90, arch=False, col=TEAL, stones=False)
+    with put(mb, .90, -b-.08, .95): win(mb, R, .55, .60, frame=TEAL, shutters=TEAL, lit=True)
+    x0, x1, y0, y1 = -2.25, 2.1, -2.3, b+.15; slab(mb, R, x0, x1, y0, y1, F)
+    with tint(mb, OLDW):
+        for x in (x0+.18, x1-.18): log(mb, R, (x, y0+.2, -.5), (x+.04, y0+.2, F+.95), .12, .09, wob=.16); wrap(mb, x+.03, y0+.2, F-.5, .14, 3)
+        for x in (-1.0, 1.0): log(mb, R, (x, -b, F-1.0), (x, y0+.35, F-.22), .08, wob=.12)
+    for q, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y, Y)):                                   # stanza di legno, con intonaco rosa sotto il davanzale
+        gp = {0: [(.30, 1.20, F, F+1.75), (1.55, 2.70, F+.80, F+1.65)], 1: [(.60, 1.75, F+.80, F+1.60)], 2: [(.95, 2.05, F+.80, F+1.55)], 3: [(.55, 1.80, F+.80, F+1.60)]}[q]
+        with put(mb, x, y, 0, rz):
+            wall_boards(mb, R, 0, w, 0, F, top, ('#B4935F', '#9E8157', '#C4A470', '#8E7550'), .20, gp); quad(mb, [(0, .04, F), (w, .04, F), (w, .04, top), (0, .04, top)], PLASTER, (.22, .16, .12))
+            for g_ in gp:
+                if g_[2] > F:
+                    with put(mb, (g_[0]+g_[1])/2, -.05, g_[2]): win(mb, R, g_[1]-g_[0]-.08, g_[3]-g_[2]-.04, frame='#8A5A3C', lit=True, shutters=TEAL if q == 0 else None)
+                else:
+                    with put(mb, (g_[0]+g_[1])/2, -.03, F): door(mb, R, g_[1]-g_[0], 1.75, arch=False, col=TEAL, stones=False, step=False)
+            with tint(mb, OLDW): [log(mb, R, (x_, -.05, F-.05), (x_, -.05, top+.05), .085, wob=.12) for x_ in (0, w)]; log(mb, R, (-.1, -.07, top), (w+.1, -.07, top), .09, wob=.1); log(mb, R, (-.05, -.07, F+.72), (w+.05, -.07, F+.72), .05, wob=.1) if q else None
+    with put(mb, 0, 0, 0, 90): swept_gable(mb, R, -Y-.80, Y+.55, X+.70, top-.40, top+1.05, col='#8A7152', spots=(), sag=.24, board=DRIFT, su=.34, sv=.50, lift=.22)
+    for y, rz in ((-Y, 0), (Y, 180)):
+        with put(mb, 0, y, top, rz): tri_front(mb, R, X, 1.12, col='#B4935F', wood=OLDW); glow(mb, R, 0, -.06, .22, .42, .40, False)
+    for p, q in (((x0+.12, y0+.1), (x1-.12, y0+.1)), ((x0+.12, y0+.1), (x0+.12, y1-.2)), ((x1-.12, y0+.1), (x1-.12, -1.0))): rail(mb, R, (*p, F), (*q, F), .88, 3)
+    for x in (x0+.18, x1-.18): branch(mb, R, [(x, y0+.2, F+.9), (x*1.02, y0+.05, F+1.25), (x*1.06, y0-.12, F+1.30)], .07, .05, OLDW)
+    hung_net(mb, R, x0+.1, -.95, y0+.02, F+.86, 2.75, 2.); hung_net(mb, R, .55, x1-.05, y0+.02, F+.86, 2.15, 4.)
+    with put(mb, x0-.02, -.3, 0, -90): hung_net(mb, R, -1.5, 1.2, 0, F+.86, 2.2, 6.)
+    stair(mb, R, (a+.95, -2.9, 0), (a+.95, .45, F), .95, rails=(1, -1)); slab(mb, R, x1-.05, a+1.45, .40, y1, F)
+    for y in (.6, y1-.1): log(mb, R, (a+1.35, y, -.4), (a+1.33, y, F-.15), .09, wob=.14)
+    for x, y, z in ((x0+.18, y0-.12, F+1.20), (x1-.18, y0-.12, F+1.20), (-1.15, -b-.25, 2.05), (.35, -Y-.55, top-.35)): lantern(mb, R, x, y, z)
+    for i, x in enumerate((-.55, -.15, .25)):
+        cord(mb, [Vector((x, y0, F-.18)), Vector((x, y0, F-.50-.14*(i % 2)))], .012)
+        with put(mb, x, y0, F-.74-.14*(i % 2)), tint(mb, ('#6FB6A8', '#C98E52')[i % 2]): lathe(mb, [(0, 0, .7), (.09, .04, 1), (.12, .13, 1.2), (.09, .22, 1.1), (0, .26, 1)], PLASTER, n=L3(10, 7, 5))
+    log(mb, R, (.45, -b-.45, 2.05), (1.75, -b-.45, 2.05), .04, wob=.1); fishes(mb, R, (.55, -b-.45, 2.03), (1.65, -b-.45, 2.03), 6, .42)
+    goods(mb, R, F+.01, (('trap', -1.9, -1.9), ('rope', -1.85, .2), ('barrel', 1.7, -1.85), ('pot', .9, -2.0))); goods(mb, R, 0, (('barrel', -1.95, -1.3), ('crate', -2.0, -.45), ('barrel', 1.25, -b-.55), ('basket', .55, -b-.6), ('trap', -1.6, -2.0), ('rope', .2, -2.0)))
+    cushions_(mb, R, [(R.uniform(-1.8, 1.8), R.choice((-b-.2, b+.25)), 0, R.uniform(.16, .30)) for _ in range(7)]); tufts_at(mb, R, -a, a, b+.1, b+.5, 0, L3(12, 6, 3))
+    return mb, [((-a-.1, -b-.1, -.5), (a+.1, b+.1, F-.25)), ((x0, y0, F-.25), (x1, y1, F)), ((-X, -Y, F), (X, Y, top+.9)), ((a+.45, -2.9, -.3), (a+1.45, .45, F), 0., F), ((x1, .40, F-.25), (a+1.45, y1, F)),
+                ((x0+.05, y0+.08, -.5), (x0+.32, y0+.34, F-.25)), ((x1-.32, y0+.08, -.5), (x1-.05, y0+.34, F-.25))]
+def gallery_houses(R):
+    """Due case rosa alte unite da una galleria coperta di legno: timpano sul fronte a sinistra, gronda sul fronte a destra, passaggio sotto."""
+    mb = MB(); X, Y, z = 1.40, 1.55, .50; cx = 2.85; G, gy0, gy1 = 2.55, -1.35, .55; heads = []
+    for sg, H in ((-1, 3.15), (1, 3.55)):
+        top = z+H; heads.append(top)
+        with put(mb, sg*cx, 0, 0):
+            stone_plinth(mb, R, X+.12, Y+.12, z)
+            for q, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y, Y)):
+                inner = q == (1 if sg < 0 else 3)
+                with put(mb, x, y, 0, rz):
+                    with thick(1.10): timber_wall(mb, R, w, H, z, PINK if sg < 0 else PINK2, 2, brace=(), wood=OLDW)
+                    with tint(mb, OLDW): beam(mb, R, (-.05, G-.08), (w+.05, G-.08), .15, .18); beam(mb, R, (-.05, top-.05), (w+.05, top-.05), .19, .20)
+                    if q == 0:
+                        with put(mb, w/2+sg*.35, -.05, z): door(mb, R, .98, 1.90, arch=False, col=TEAL, stones=False, step=False)
+                        with put(mb, w/2-sg*.75, -.07, z+.90): win(mb, R, .58, .66, frame=TEAL, lit=True, shutters=None)
+                        for dx in (-.62, .62):
+                            with put(mb, w/2+dx, -.07, G+.30): win(mb, R, .56, .66, frame=TEAL, lit=True, shutters=TEAL if dx*sg > 0 else None, box=sg < 0 and dx < 0)
+                    elif not inner:
+                        with put(mb, w/2, -.07, z+.90): win(mb, R, .68, .72, frame=TEAL, lit=True, shutters=TEAL)
+                        with put(mb, w/2, -.07, G+.30): win(mb, R, .60, .66, frame=TEAL, lit=True)
+                    else:
+                        lx = (gy0+gy1)/2; lx = (lx+Y) if sg < 0 else (Y-lx)
+                        with put(mb, lx, -.04, G): door(mb, R, .90, 1.60, arch=False, col=TEAL, stones=False, step=False)
+            if sg < 0:
+                with put(mb, 0, 0, 0, 90): swept_gable(mb, R, -Y-.62, Y+.45, X+.55, top-.40, top+1.20, col=COAL_, spots=(), sag=.28, board=DRIFT, su=.44, sv=.38)
+                for y, rz in ((-Y, 0), (Y, 180)):
+                    with put(mb, 0, y, top, rz): tri_front(mb, R, X, 1.26, col=PINK, wood=OLDW)
+            else:
+                swept_gable(mb, R, -X-.45, X+.60, Y+.65, top-.40, top+1.15, col='#6E5A55', spots=(), sag=.34, board=DRIFT, su=.44, sv=.38)
+                for x, rz in ((-X, -90), (X, 90)):
+                    with put(mb, x, 0, top, rz): tri_front(mb, R, Y, 1.20, col=PINK2, wood=OLDW)
+            with put(mb, sg*.35, 0, 0): steps_stone(mb, R, -Y-.14, 1.35, 3, .165, .28)
+            lantern(mb, R, sg*.35-.72, -Y-.32, G-.45); brick_stack(mb, R, sg*.55, .55, top+.35, top+1.75, .19)
+    gx = cx-X                                                                                      # la galleria
+    slab(mb, R, -gx-.05, gx+.05, gy0, gy1, G)
+    with tint(mb, OLDW):
+        for sg in (-1, 1):
+            for y in (gy0+.15, gy1-.15): log(mb, R, (sg*gx, y, G-.85), (sg*(gx-.55), y, G-.20), .07, wob=.1, seg=2)
+        for x in (-.55, .55): log(mb, R, (x, gy0+.08, G-.1), (x, gy0+.08, G+1.62), .065, wob=.1); log(mb, R, (x, gy1-.08, G-.1), (x, gy1-.08, G+1.62), .065, wob=.1)
+        log(mb, R, (-gx, gy0+.08, G+1.60), (gx, gy0+.08, G+1.63), .075, wob=.08); log(mb, R, (-gx, gy1-.08, G+1.60), (gx, gy1-.08, G+1.63), .075, wob=.08)
+        wall_boards(mb, R, -gx, gx, gy1-.04, G, G+1.58, ('#A8875A', '#93764F', '#B8986A'), .22, [(-1.0, -.2, G+.6, G+1.25), (.2, 1.0, G+.6, G+1.25)])
+    for x in (-.6, .6): glow(mb, R, x, gy1-.08, G+.62, .70, .60, False)
+    rail(mb, R, (-gx, gy0+.08, G), (gx, gy0+.08, G), .88, 3)
+    with put(mb, 0, (gy0+gy1)/2, 0): swept_gable(mb, R, -gx+.02, gx-.02, (gy1-gy0)/2+.38, G+1.20, G+2.05, col='#9A7A54', spots=(), sag=.06, board=DRIFT, su=.30, sv=.42, lift=.20)
+    lantern(mb, R, .0, gy0-.10, G+1.30); hung_net(mb, R, -gx+.15, -.35, gy0+.02, G+.82, 1.25, 3.); draped(mb, R, .55, gy0+.08, G+.90, .55, .62, '#5E9384', '#D9D0A8'); draped(mb, R, 1.10, gy0+.08, G+.90, .36, .45, '#B9563E', '#E8C978')
+    log(mb, R, (-gx+.1, gy1-.1, G-.35), (gx-.1, gy1-.1, G-.35), .04, wob=.1); fishes(mb, R, (-.95, gy1-.1, G-.38), (.95, gy1-.1, G-.38), 9, .44)
+    goods(mb, R, 0, (('barrel', -.95, .65), ('barrel', -.45, .95), ('crate', .85, .75), ('basket', .35, -.2), ('trap', -cx-.9, -Y-.6), ('barrel', cx+1.05, -Y-.55), ('pot', -cx+1.15, -Y-.55), ('rope', cx-1.1, -Y-.75)))
+    fish_heap(mb, R, .35, -.2, .16, .15, 5)
+    bushes(mb, R, ((-cx-1.35, -Y-.35, 0, .55), (cx+1.35, -Y-.1, 0, .6)), bloom='#E8D9E0'); cushions_(mb, R, [(R.uniform(-4.2, 4.2), Y+.3, 0, R.uniform(.16, .30)) for _ in range(9)]); tufts_at(mb, R, -cx-X, cx+X, Y+.15, Y+.5, 0, L3(14, 6, 3))
+    return mb, [((-cx-X-.15, -Y-.15, -.5), (-cx+X+.15, Y+.15, heads[0]+.7)), ((cx-X-.15, -Y-.15, -.5), (cx+X+.15, Y+.15, heads[1]+.7)), ((-gx, gy0, G-.22), (gx, gy1, G+1.9)),
+                ((-cx-.33, -Y-.98, -.4), (-cx-.35+.70, -Y-.12, 0), 0., z), ((cx+.35-.68, -Y-.98, -.4), (cx+.35+.68, -Y-.12, 0), 0., z)]
+def shell_house(R):
+    """Casa stretta a due piani: piano di sopra a sbalzo, tetto ripido di conchiglie rosa col timpano sul fronte, rastrelliera di pesci e banco a sinistra."""
+    mb = MB(); X, Y, z, H1, H2, o = 1.45, 1.45, .45, 2.05, 1.65, .26; mid = z+H1; top = mid+H2; te = TEAL; stone_plinth(mb, R, X+.12, Y+.12, z)
+    for q, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y, Y)):
+        with put(mb, x, y, 0, rz):
+            with tint(mb, PINK2): plaster_wall(mb, R, w, mid, z-.1, foot=.72)
+            with tint(mb, OLDW): [log(mb, R, (x_, -.05, z-.1), (x_, -.05, mid), .095, wob=.14) for x_ in (0, w)]
+            if q == 0:
+                with put(mb, w/2+.40, -.07, z): door(mb, R, .98, 1.88, arch=False, col=te, stones=False, step=False)
+                with put(mb, w/2-.70, -.09, z+.90): win(mb, R, .66, .70, frame=te, shutters=te, lit=True)
+            else:
+                with put(mb, w/2, -.09, z+.90): win(mb, R, .64, .70, frame=te, shutters=te if q == 1 else None, lit=True)
+    for q, (x, y, rz, w) in enumerate(face_sides(-X-o, X+o, -Y-o, Y+o)):
+        with put(mb, x, y, 0, rz):
+            with thick(1.10): timber_wall(mb, R, w, H2, mid, PINK, 3, brace=(0,) if q % 2 else (), wood=OLDW)
+            with tint(mb, OLDW): beam(mb, R, (-.08, mid), (w+.08, mid), .22, .22); beam(mb, R, (-.05, top-.05), (w+.05, top-.05), .19, .20); [log(mb, R, (x_, .45, mid-.55), (x_, -.02, mid-.06), .065, wob=.1, seg=2) for x_ in (.3, w/2, w-.3)]
+            if q != 2:
+                for x_ in ((w/2-.62, w/2+.62) if q == 0 else (w/2,)):
+                    with put(mb, x_, -.07, mid+.50): win(mb, R, .60, .70, frame=te, lit=True, shutters=te, box=q == 0)
+    with put(mb, 0, 0, 0, 90):
+        L_ = Y+o; hw = X+o; zE, zR = top-.18, top+1.75
+        for sg in (-1, 1):
+            f = lambda u, v, sg=sg: Vector((lerp(-L_-.62, L_+.45, u), sg*(hw+.55)*(1-v), lerp(zE-.14, zR, v**1.16)+.46*(2*u-1)**2*(1 if u < .5 else .6)*(.3+.7*v)))
+            shell_roof(mb, R, f)
+            for u in (0, 1): branch(mb, R, [f(u, v)+Vector((0, 0, .09)) for v in (1, .75, .5, .25, 0)]+[f(u, 0)+Vector((0, sg*.24, -.04)), f(u, 0)+Vector((0, sg*.40, .14))], .12, .06)
+        P_ = [Vector((lerp(-L_-.62, L_+.45, u), 0, zR+.10+.46*(2*u-1)**2*(1 if u < .5 else .6))) for u in [i/7 for i in range(8)]]
+        branch(mb, R, [P_[0]+Vector((-.34, 0, .24))]+P_+[P_[-1]+Vector((.24, 0, .12))], .12, .13, forks=((1, (.15, .25, .36)), (7, (-.2, -.22, .40))))
+    for y, rz in ((-Y-o, 0), (Y+o, 180)):
+        with put(mb, 0, y, top, rz): tri_front(mb, R, X+o, 1.62, col=PINK, wood=OLDW); glow(mb, R, 0, -.06, .34, .48, .48, False)
+    with put(mb, .40, 0, 0): steps_stone(mb, R, -Y-.14, 1.4, 3, .15, .28)
+    with tint(mb, '#8A6F58'): [plank(mb, R, (-X-.55, lerp(-Y, Y, (i+.5)/11), mid-.32), (1.25, .25, .05), Matrix.Rotation(math.radians(-18), 4, 'Y')) for i in range(11)]                      # tettoia di sinistra
+    for y in (-Y+.1, Y-.1): log(mb, R, (-X-1.08, y, -.3), (-X-1.06, y, mid-.45), .075, wob=.15)
+    log(mb, R, (-X-.95, -Y+.1, mid-.70), (-X-.95, Y-.1, mid-.70), .04, wob=.1); fishes(mb, R, (-X-.95, -Y+.25, mid-.73), (-X-.95, Y-.25, mid-.73), 11, .46)
+    slab(mb, R, -X-1.15, -X-.15, -.7, .7, .72)
+    for y in (-.5, .5): log(mb, R, (-X-.95, y, -.3), (-X-.95, y, .55), .07, wob=.15)
+    fish_heap(mb, R, -X-.65, .0, .76, .25, 8)
+    lantern(mb, R, -.20, -Y-.30, z+1.85); lantern(mb, R, X+.12, -Y-o-.10, mid-.05); lantern(mb, R, -X-1.0, -Y-.05, mid-.55)
+    brick_stack(mb, R, X-.35, .55, top+.4, top+1.95, .20)
+    goods(mb, R, 0, (('barrel', -.95, -Y-.55), ('barrel', -1.55, -Y-.35), ('basket', -.40, -Y-.60), ('crate', X+.35, -Y-.3), ('pot', X+.45, .5), ('trap', X+.55, Y-.3), ('rope', -X-.6, -Y-.65)))
+    hung_net(mb, R, -X+.2, X-.3, Y+.16, mid-.3, 1.3, 7.); cushions_(mb, R, [(R.uniform(-2, 2), R.choice((-Y-.25, Y+.3)), 0, R.uniform(.15, .28)) for _ in range(7)]); tufts_at(mb, R, -X, X, Y+.1, Y+.5, 0, L3(12, 6, 3))
+    return mb, [((-X-.15, -Y-.15, -.5), (X+.15, Y+.15, mid-.2)), ((-X-o, -Y-o, mid-.2), (X+o, Y+o, top+1.2)), ((-X-1.15, -Y, -.4), (-X-.15, Y, .75)), ((-.30, -Y-.98, -.4), (1.10, -Y-.12, 0), 0., z)]
+CRAG = {"coast_loft_house": weathered(loft_house), "coast_gallery_houses": weathered(gallery_houses), "coast_shell_house": weathered(shell_house)}   # in coda a tutto: i semi dei pezzi vecchi restano
 COAST = {"coast_house_pink": house_pink, "coast_house_pink_long": house_pink_long, "coast_boat_cabin_a": boat_cabin('a'), "coast_boat_cabin_b": boat_cabin('b'), "coast_net_house": net_house, "coast_quay_house": quay_house,
          "coast_quay_300_a": quay('a'), "coast_quay_300_b": quay('b'), "coast_quay_300_corner": quay('corner'), "coast_quay_300_deck": quay('deck'), "coast_quay_300_steps": quay('steps'), "coast_smack": coast_boat(6.4, 2.3, .95, ('#5C4638', '#6E5342', '#7C604B', '#64503F', '#6E5342', '#4F9690', '#6A5040'), True),
          "coast_rowboat": coast_boat(3.7, 1.35, .58, ('#6E5342', '#86644A', '#745540', '#94735A', '#7A5A44', '#86644A', '#5E4838')), "coast_rowboat_teal": coast_boat(3.4, 1.3, .56, ('#6A5040', '#7A5C48', '#8A6A52', '#7A5C48', '#86644A', '#4F9690', '#5C4638')), "coast_catch": coast_catch, "coast_house_teal": windward(house_pink), "coast_house_teal_long": windward(house_pink_long, wall='#6C9FA8'), "coast_boat_cabin_teal": windward(boat_cabin('a')), "coast_quay_house_teal": windward(quay_house), "coast_stairs": in_stone(coast_stairs, ('#B9AEA2', '#A79C94', '#C9BDAE'))}
