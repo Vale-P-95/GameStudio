@@ -200,7 +200,7 @@ void fragment() {
 	// Soft edges on the rim and on the bands: hard cuts drew white tiles along the shore.
 	float wave = sin((shore * foam_bands + TIME * foam_speed) * 6.2831853);
 	float bands = smoothstep(0.1, 0.9, wave);
-	float foam = clamp(smoothstep(0.75, 0.95, shore) + bands * smoothstep(0.0, 0.35, shore), 0.0, 1.0);
+	float foam = clamp(smoothstep(0.75, 0.95, shore) + bands * smoothstep(0.0, 0.35, shore) * 0.6, 0.0, 1.0);
 	// The red channel of the normal map swings around 0.5: use it to tear the foam apart.
 	// A coarse tear for the patches and a fine one for their lace.
 	float tear = texture(normal_a, world_xz * 0.11 + wind_field.xy * TIME * 0.01).r * 0.55
