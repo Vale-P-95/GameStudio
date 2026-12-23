@@ -656,3 +656,15 @@ PERFORMANCE, left to right: 0.0-1.6 s: UPRIGHT sprint from the far left, long fa
 
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
+
+### Urlo, guardia, caduta e rottura, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `sfx_mapinguari_howl_01..02` | The roar of a gigantic four metre jungle beast, one long deep open-throated bellow from a huge belly. |
+| `sfx_mapinguari_howl_03` | A huge angry bull elephant seal bellowing, deep wet gargling roar from a cavernous mouth, one long call. |
+| `wren_guard_block_01..02` | A sword blade catching a heavy wooden club strike, one solid thud of wood on steel. |
+| `wren_guard_block_03..04` | A heavy punch hitting a thick padded leather shield, one deep soft thump with a small grunt of creaking leather. |
+| `sfx_combat_fall_01` | A huge tree trunk hitting wet ground, one massive deep boom. |
+| `sfx_combat_fall_02` | A giant animal collapsing on its side on dry earth, knees first then the whole body, two heavy thuds. |
+| `sfx_combat_part_break_01..02` | A thick dry branch snapping in two, one loud sharp crack. |
+| `sfx_combat_part_break_03..04` | A large clay pot shell cracking open under a hammer blow, one crunchy break with a few shards. |
