@@ -15,7 +15,9 @@ const VIEWS := {
 	"sperone": [Vector3(44.0, 1.8, -56.0), Vector3(-20.0, 14.0, 30.0), 72.0, "15.5"],
 	"sopravvento": [Vector3(-44.0, 1.8, 40.0), Vector3(-76.0, 17.0, 12.0), 75.0, "10.0"],
 	"banco": [Vector3(4.0, 1.8, 66.0), Vector3(-50.0, 16.0, 20.0), 72.0, "10.0"],
-	"stretto": [Vector3(44.0, 2.4, -132.0), Vector3(-8.0, 12.0, -160.0), 78.0, "15.5"],
+	# Scylla's cave from the water under it, and from the west cliff by the Whirl Lookout (N10).
+	"stretto": [Vector3(-9.0, 2.6, -133.0), Vector3(24.0, 23.0, -150.0), 58.0, "15.5"],
+	"grotta_n10": [Vector3(-33.0, 9.0, -141.0), Vector3(24.0, 23.0, -150.0), 36.0, "15.5"],
 	"notte": [Vector3(18.0, 1.8, 46.0), Vector3(46.0, 20.0, -4.0), 75.0, "22.0"],
 	"arrivo": [Vector3(84.0, 1.8, 208.0), Vector3(20.0, 14.0, 60.0), 66.0, "15.5"],
 }
@@ -79,7 +81,9 @@ func _ready() -> void:
 
 
 func _above(world: NarrowsWorld, at: Vector3) -> Vector3:
-	return Vector3(at.x, world.height_at(at.x, at.z) + at.y, at.z)
+	# Over the water the height is counted from the sea, not from its bed.
+	var floor_y := maxf(world.height_at(at.x, at.z), world.layout.water_level())
+	return Vector3(at.x, floor_y + at.y, at.z)
 
 
 ## `light` is the name of a preset, or an hour of the day cycle ("9.5"), as in the game.

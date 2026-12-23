@@ -14,6 +14,9 @@ HOMES = [("coast_fishmonger", 41.2, -20.4, -90, QUAY), ("coast_quay_house", 42.0
          ("coast_quay_house_teal", -66.8, 36.0, 90, 13.0), ("coast_boat_cabin_teal", -66.6, 11.4, 90, 13.0),
          ("coast_house_teal", -81.0, 7.4, 90, 16.25), ("coast_house_teal_long", -80.6, 26.6, 90, 16.25)]
 ROOM = dict(coast_fishmonger=5.4, coast_tide_tower=4.6)
+# le case un poco piu' grandi, come nel concept: presenza dal mare e stanze ampie per Wren
+HOME_SCALE = 1.2
+SCALE = dict(coast_tide_tower=1.12)
 BOATS = [("coast_smack", 23.4, 15.0, 24), ("coast_rowboat_teal", 27.0, 26.6, 118), ("coast_rowboat", 24.8, 3.0, -36), ("coast_rowboat", 30.6, -9.4, 70), ("coast_rowboat_teal", 25.4, -20.0, 152),
          ("coast_rowboat", 25.0, 52.0, 30), ("coast_smack", -48.6, 12.0, 200), ("coast_rowboat_teal", -50.0, 26.0, 60), ("coast_rowboat_teal", -47.0, 44.0, 140), ("coast_rowboat", -52.0, -6.0, 20)]
 AFLOAT = [("coast_rowboat", 12.6, 36.0, 70), ("coast_smack", 4.0, 14.0, 80), ("coast_rowboat_teal", -34.0, 4.0, 100), ("coast_smack", -26.0, -24.0, 262), ("coast_rowboat", 11.4, 118.4, 20)]
@@ -68,8 +71,9 @@ def objects(ground, field, paths):
 
     at = lambda name, p: float(field[name][int(np.clip(p[1] + HALF, 0, 511)), int(np.clip(p[0] + HALF, 0, 511))])
     for kind, x, z, yaw, y in HOMES:
-        put(kind, x, z, yaw, y, zone="home")
-        taken.append((x, z, ROOM.get(kind, 4.6)))
+        grow = SCALE.get(kind, HOME_SCALE)
+        put(kind, x, z, yaw, y, grow, zone="home")
+        taken.append((x, z, ROOM.get(kind, 4.6) * grow))
     for kind, x, z, yaw, y in quay():
         put(kind, x, z, yaw, y, zone="quay")
         taken.append((x, z, 3.4))
@@ -133,7 +137,7 @@ def lights():
     lamps = []
     for kind, x, z, yaw, y in HOMES:
         a = math.radians(yaw)
-        lamps.append([round(x + 4.0 * math.sin(a), 2), round(z + 4.0 * math.cos(a), 2), 2.1, warm, 2.6, 9.0])
+        lamps.append([round(x + 4.6 * math.sin(a), 2), round(z + 4.6 * math.cos(a), 2), 2.4, warm, 2.6, 9.0])
     lamps += [[x, z, 2.3, warm, 2.2, 8.0] for kind, x, z, _ in YARD if kind == "marsh_lamp_post"]
     lamps += [[40.8, 23.0, 8.6, "#FFD890", 7.0, 26.0], [-12, 60, 1.2, "#FF9A48", 3.4, 15.0], [g.HUT[0] + 3.6, g.HUT[1], 3.4, warm, 2.4, 9.0]]
     return dict(lamps=lamps, fires=[[-12, 60, 0.1, 1.0]],

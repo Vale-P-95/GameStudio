@@ -135,15 +135,17 @@ def shape(X, Z, noise):
     h = np.maximum(h, h * (1 - w) + (SEA + 0.66 - 0.075 * np.maximum(30.6 - X, 0)) * w)
     # banco di sabbia, rivo di marea, pozze
     away, level = line_field(X, Z, BAR)
-    w = smoothstep(17, 7, away + 2.2 * mid)
+    w = bar = smoothstep(17, 7, away + 2.2 * mid)
     h = np.where(h < level, h * (1 - w) + level * w, h)
     away, level = line_field(X, Z, CHANNEL)
     h = np.minimum(h, level + 0.42 * np.maximum(away - 1.9 - 0.8 * fine, 0))
     beach = (np.minimum(ec, 0) < -1.5) & (wc < -1.5) & (h > SEA) & (h < SEA + 1.5)
     beach &= (np.abs(Z + 1.5) > 5) | (X < 25)                              # asciutto ai piedi delle due scale di banchina
     beach &= (np.abs(Z - 22.5) > 5) | (X > -49) | (X < -60)
-    pool = smoothstep(0.16, 0.40, 0.45 * mid + 0.75 * fine)
-    h = np.where(beach, h - np.minimum(pool * 0.7, h - SEA + 0.13) * (pool > 0), h)
+    pool = smoothstep(0.07, 0.30, 0.45 * mid + 0.75 * fine)
+    # conche dal bordo morbido: uno scalino netto su celle di 1 m si vede a quadretti
+    dip = np.where(beach, np.minimum(pool * 0.8, h - SEA + 0.22) * (pool > 0), 0)
+    h = h - nd.gaussian_filter(dip, 1.3) * (h > SEA) * (1 - bar)      # il banco resta asciutto
     h = ramps(X, Z, h, STAIRS)
     return h, dict(es=es, ws=ws, ec=de, wc=dw)
 

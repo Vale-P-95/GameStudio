@@ -30,23 +30,23 @@ const SAND_UNDER_CLIFF := 1.0
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7}
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.98, 1.52, 1.10),
+	"rock_tint": Vector3(1.96, 1.60, 1.12),
 	"moss_gain": 0.22,
 	"moss_light": Color("#98A050"),
 	"moss_deep": Color("#56703A"),
 	"ink_color": Color("#3A2A2C"),
-	"shadow_tint": Color(0.64, 0.53, 0.68),
+	"shadow_tint": Color(0.62, 0.55, 0.62),
 }
 const SEA_LOOK := {
-	"deep_color": Color("#0A4A6A"),
-	"shallow_color": Color("#2FA6AC"),
+	"deep_color": Color("#0C5A72"),
+	"shallow_color": Color("#5CD0C4"),
 	"foam_color": Color("#F4FBF4"),
-	"depth_fade": 3.2,
-	"alpha_shallow": 0.56,
+	"depth_fade": 4.2,
+	"alpha_shallow": 0.5,
 	"alpha_deep": 0.96,
 	"sky_shine": 0.32,
-	"foam_distance": 0.24,
-	"foam_strength": 0.75,
+	"foam_distance": 0.34,
+	"foam_strength": 0.9,
 	"wave_scale": 0.07,
 	"wave_strength": 0.85,
 	"fresnel_strength": 0.24,
@@ -156,6 +156,10 @@ func _build_level_content() -> void:
 	walls.use(ROCK_DIR, ROCK_TILES, DATA_DIR + "narrows_boulders.json")
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), ROCK_LOOK)
+	var cave := ScyllaCave.new()
+	cave.name = "ScyllaCave"
+	add_child(cave)
+	cave.build((walls.get_child(0) as MeshInstance3D).material_override)
 	LevelDecks.build(self, layout.data["decks"])
 	_build_whirlpool()
 	_add_sounds()
@@ -191,9 +195,7 @@ func _add_sounds() -> void:
 		for i in range(1, shore.size(), SHORE_SOUND_STEP):
 			var spot := LandSpot.new()
 			spot.stream = load(SHORE_BED)
-			spot.position = Vector3(
-				float(shore[i][0]), layout.water_level(), float(shore[i][1])
-			)
+			spot.position = Vector3(float(shore[i][0]), layout.water_level(), float(shore[i][1]))
 			spot.max_distance = SHORE_SOUND_REACH
 			spot.unit_size = SHORE_SOUND_REACH / 8.0
 			add_child(spot)

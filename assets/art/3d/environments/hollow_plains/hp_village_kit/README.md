@@ -308,6 +308,10 @@ In `../../narrows/`, script `coast.py`, concept `09-narrows-porto.jpg`. Intonaco
 | `coast_boat_cabin_b` | la stessa idea, più piccola e senza camino | 6,5 x 5,2 x 4,9 | 25.304 / 6.748 / 2.616 | 1 |
 | `coast_net_house` | casa delle reti: torre di pietra di 3 m e casotto di legno con ballatoio. Il retro si accosta a un gradone di 3 m, da cui si entra | 5,4 x 4,8 x 6,7 | 70.862 / 19.038 / 6.805 | 2 |
 | `coast_quay_house` | casa bassa di assi rosse con tettoia e pesci appesi | 9,4 x 5,3 x 4,7 | 34.701 / 9.893 / 4.524 | 1 |
+| `coast_house_teal` | `coast_house_pink` in color acqua con imposte corallo, per la riva sopravvento (piano interno a 0,95 m) | 6,5 x 6,7 x 6,1 | 47.831 / 14.280 / 6.273 | 1 |
+| `coast_house_teal_long` | `coast_house_pink_long` in un acqua più scuro, con loggia di legno (piano a 0,45 m) | 9,6 x 5,4 x 5,4 | 47.060 / 12.326 / 5.681 | 1 |
+| `coast_boat_cabin_teal` | `coast_boat_cabin_a` in color acqua: capanna sotto lo scafo rovesciato | 7,0 x 5,4 x 5,4 | 26.718 / 7.354 / 2.787 | 1 |
+| `coast_quay_house_teal` | `coast_quay_house` in color acqua | 9,3 x 5,2 x 4,7 | 33.903 / 9.441 / 4.296 | 1 |
 | `coast_quay_300_a` | banchina, modulo di 3 m: muro, pali, cordolo, lastricato profondo 2 m. Calpestio a 2 m sopra la sabbia | 3,9 x 3,6 x 2,5 | 5.844 / 1.665 / 443 |  |
 | `coast_quay_300_b` | come sopra, con scaletta e attrezzi | 3,9 x 3,6 x 2,6 | 10.845 / 2.663 / 726 |  |
 | `coast_quay_300_corner` | come sopra, con lo spigolo a destra | 4,0 x 3,5 x 2,9 | 6.506 / 2.243 / 630 |  |
