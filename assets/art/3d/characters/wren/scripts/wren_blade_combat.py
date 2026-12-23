@@ -645,9 +645,99 @@ def record(name, posed):
     action.use_fake_user = True
 
 
+# --- Bow ---------------------------------------------------------------------
+# Side-on archery, traced by eye on a Higgsfield reference video. The bow hangs
+# from the left fist as EquipmentRig.off_hand_offset places it and its string
+# follows bow_visual.gd, so the drawing hand is solved from the same numbers.
+BOW_STRING_REST, BOW_STRING_DRAWN = 0.157, 0.602
+BOW_GRIP_OFFSET = (0.028, 0.042, 0.0)
+# Draw amounts that get their own clip; the game blends between them.
+BOW_DRAWS = {"Bow_00": 0.0, "Bow_25": 0.25, "Bow_50": 0.5, "Bow_75": 0.75, "Bow_100": 1.0}
+BOW_BODY = pose(
+    hip=(0.0, -0.10, 0.0), yaw=-28.0, twist=-52.0, lean=3.0, lf=(0.12, 0.09, 0.27), rf=(-0.17, 0.09, -0.24),
+    lfy=4.0, rfy=-68.0, gaze=1.0, fyaw=4.0, fpitch=3.0, froll=0.0,
+)
+# draw amount: bow arm (pitch below level, degrees; grip lowered, m; drawn in, m)
+BOW_RAISE = ((0.0, 34.0, 0.24, 0.12), (0.25, 17.0, 0.11, 0.05), (0.5, 5.0, 0.03, 0.01), (1.0, 0.0, 0.0, 0.0))
+
+
+def bow_raise(d):
+    for (d0, *a), (d1, *b) in zip(BOW_RAISE, BOW_RAISE[1:]):
+        if d <= d1:
+            k = (d - d0) / (d1 - d0)
+            return [x + (y - x) * k for x, y in zip(a, b)]
+    return list(BOW_RAISE[-1][1:])
+
+
+def bow_pose(d, breath=0.0, past=0.0, tip_over=0.0, lower=0.0):
+    """Pose the archer with the string pulled `d` (0-1). `past` slides the string
+    hand back beyond the anchor and `tip_over` rolls the bow forward: the shot."""
+    body = dict(BOW_BODY, hip=(0.0, BOW_BODY["hip"][1] - 0.008 * breath, 0.0), lean=BOW_BODY["lean"] + 0.8 * breath)
+    apply(body)
+    ahead, up = vec(0.0, 0.0, 1.0), vec(0.0, 1.0, 0.0)
+    head = PB["DEF-head"].head.copy()
+    anchor = head + vec(-0.095, 0.02, 0.07)  # beside the cheek
+    pitch, drop, closer = bow_raise(d if lower <= 0.0 else 1.0 - lower)
+    turn = pitch_matrix(pitch)
+    forward, rise = turn @ ahead, turn @ up
+    # The bow's grip when fully raised: one arrow length ahead of the anchor.
+    origin = anchor + forward * (BOW_STRING_DRAWN - closer) + vec(0.0, -0.03 - drop, 0.0)
+    shoulder = PB["DEF-upper_arm.L"].head.copy()
+    reach = ARM_LENGTH * 0.995 + 0.05
+    if (origin - shoulder).length > reach:
+        origin = shoulder + (origin - shoulder).normalized() * reach
+    tipped = pitch_matrix(pitch + tip_over)
+    bow_forward, bow_up = tipped @ ahead, tipped @ up
+    frame = hand_frame(bow_up, bow_forward)
+    wrist = origin - frame @ Vector(BOW_GRIP_OFFSET)
+    for _ in range(2):
+        solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", wrist, vec(0.5, -0.8, 0.1), vec(0.0, 0.0, -1.0))
+    place("DEF-hand.L", frame, PB["DEF-forearm.L"].tail.copy())
+    fist("L")
+    # The string hand: its fingers hook the string where the arrow is nocked.
+    pull = BOW_STRING_REST + (BOW_STRING_DRAWN - BOW_STRING_REST) * d
+    # A loosed hand keeps the line of the shot: it does not follow the bow.
+    nock = origin - (bow_forward if past <= 0.0 else forward) * pull + up * 0.03 - forward * past + vec(-0.04, 0.01, 0.0) * (past * 8.0)
+    fingers = vec(0.75, 0.05, 0.65).normalized()
+    grip = hand_frame(bow_up, fingers)
+    hold = nock - grip.col[1] * 0.085 - vec(0.01, 0.0, 0.0)
+    for _ in range(2):
+        solve_limb("DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", hold, vec(-0.7, 0.25 * d + 0.05, -0.65),
+                   vec(0.0, 0.0, -1.0))
+    roll_forearm(grip)
+    place("DEF-hand.R", grip, PB["DEF-forearm.R"].tail.copy())
+    fist("R", 0.75 if past <= 0.0 else 0.45)
+    update()
+
+
+def bow_hold(d, seconds=2.0):
+    """A held draw, breathing."""
+    for f in range(round(seconds * FPS) + 1):
+        bow_pose(d, 0.5 - 0.5 * math.cos(2.0 * math.pi * f / (seconds * FPS)))
+        yield
+
+
+def bow_release(seconds=0.5):
+    """From the full draw: the string hand slips back past the ear, the bow
+    rocks forward, then both arms come down toward the next arrow."""
+    for f in range(round(seconds * FPS) + 1):
+        t = seconds * f / (round(seconds * FPS))
+        snap = 1.0 - (1.0 - min(t / 0.09, 1.0)) ** 3
+        down = min(max((t - 0.24) / (seconds - 0.24), 0.0), 1.0)
+        down = down * down * (3.0 - 2.0 * down)
+        if down <= 0.0:
+            bow_pose(1.0, past=0.14 * snap, tip_over=22.0 * snap)
+        else:
+            bow_pose(1.0 - down, past=0.14 * (1.0 - down), tip_over=22.0 * (1.0 - down))
+        yield
+
+
 record("Blade_Guard_Loop", traced_guard())
 for number in (1, 2, 3):
     record("Blade_Cut%d" % number, traced_cut(traced(number)))
+for name, amount in BOW_DRAWS.items():
+    record(name, bow_hold(amount))
+record("Bow_Release", bow_release())
 for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for pb in PB:

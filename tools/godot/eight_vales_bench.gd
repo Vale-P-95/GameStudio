@@ -36,6 +36,19 @@ const LEVELS: Dictionary[String, Dictionary] = {
 			"porta": [Vector3(6.0, 2.0, 138.0), Vector3(1.5, 12.0, 90.0), 70.0],
 		},
 	},
+	"floe":
+	{
+		"scene": "res://src/levels/floe/floe_world.tscn",
+		"preset": "floe_day",
+		"hour": 17.6,
+		"views":
+		{
+			"campo": [Vector3(-1.0, 12.5, 82.0), Vector3(4.0, 13.0, 14.0), 62.0],
+			"riva": [Vector3(-6.0, 7.5, 57.0), Vector3(-9.0, 12.0, 14.0), 72.0],
+			"grotta": [Vector3(20.0, 1.8, 12.0), Vector3(24.0, 14.5, -8.0), 75.0],
+			"fuoco": [Vector3(13.0, 2.4, 60.0), Vector3(-8.0, 13.0, 18.0), 75.0],
+		},
+	},
 }
 const WARMUP := 20
 const FRAMES := 90
