@@ -6,9 +6,9 @@
 emission_shape = 3
 emission_box_extents = Vector3(7, 0.15, 3)
 direction = Vector3(1, 0, 0.2)
-spread = 15.0
-initial_velocity_min = 0.08
-initial_velocity_max = 0.18
+spread = 180.0
+initial_velocity_min = 0.01
+initial_velocity_max = 0.04
 gravity = Vector3(0, 0, 0)
 scale_min = 0.8
 scale_max = 1.4
@@ -16,6 +16,7 @@ scale_max = 1.4
 [sub_resource type="ShaderMaterial" id="Mat_fog"]
 render_priority = 0
 shader = ExtResource("1_fog")
+shader_parameter/opacity = 0.52
 
 [sub_resource type="QuadMesh" id="Quad_fog"]
 material = SubResource("Mat_fog")

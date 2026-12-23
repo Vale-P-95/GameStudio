@@ -31,6 +31,15 @@ func test_single_thing_is_pushed_further_and_dithers() -> void:
 	assert_int(paint.distance_fade_mode).is_equal(BaseMaterial3D.DISTANCE_FADE_DISABLED)
 
 
+func test_a_thing_taken_out_of_the_land_before_its_turn_is_still_softened() -> void:
+	# The softening is deferred: a rebuilt village may have dropped the piece by then.
+	var piece: Node3D = auto_free(Node3D.new())
+	var lamp := _box(100.0)
+	piece.add_child(lamp)
+	_softener.soften(lamp)
+	assert_float(lamp.visibility_range_end).is_greater(100.0)
+
+
 func test_softening_twice_changes_nothing() -> void:
 	var rock := _box(100.0)
 	_land.add_child(rock)

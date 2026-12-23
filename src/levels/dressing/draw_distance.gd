@@ -75,7 +75,8 @@ func _is_level_switch(node: GeometryInstance3D, end: float) -> bool:
 	if _takes_over(_starts_of(holder), end):
 		return true
 	var land := get_parent()
-	while holder != land and holder.get_child_count() <= PIECE_PARTS:
+	# A piece taken out of the land before its turn has no land to climb to.
+	while holder != null and holder != land and holder.get_child_count() <= PIECE_PARTS:
 		for part in holder.find_children("*", "GeometryInstance3D", true, false):
 			if part != node and _starts_at(part, end):
 				return true

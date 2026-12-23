@@ -332,7 +332,7 @@ def lived_village(pl, near_road):
                          ("crate_apples", -300.0, 74.6, 80), ("crate_apples", -300.0, 73.4, 95), ("basket_wool", -300.0, 72.2, 0), ("sack_pile", -300.2, 70.6, 50), ("barrel_water", -300.1, 75.8, 0),
                          ("bench", -304.4, 76.6, 0), ("basket_straw", -302.6, 76.7, 0), ("crate_apples", -306.8, 76.4, 12), ("cask", -307.3, 75.4, 60), ("sack_pile", -307.2, 73.8, 90),
                          ("barrel_water", -309.9, 81.4, 0), ("crate_apples", -312.6, 81.2, 24), ("basket_wool", -309.6, 81.6, 0), ("big_jar", -306.6, 81.9, 0), ("pot", -305.8, 82.0, 0),
-                         ("spinning_wheel", -314.4, 77.0, 80), ("skein_rack", -313.4, 70.4, 60), ("stool", -311.6, 72.2, 0), ("stool", -308.4, 71.8, 0), ("trestle", -312.6, 75.2, 15),
+                         ("spinning_wheel", -314.4, 77.0, 80), ("skein_rack", -313.4, 70.4, 60), ("dye_tub_indigo", -315.4, 67.4, 0), ("dye_tub_madder", -315.2, 65.8, 40), ("stool", -311.6, 72.2, 0), ("stool", -308.4, 71.8, 0), ("trestle", -312.6, 75.2, 15),
                          ("cask_table", -290.4, 74.0, 0), ("stool", -291.4, 73.8, 0), ("stool", -290.2, 74.8, 0), ("barrel_water", -290.8, 82.0, 0), ("cask", -289.4, 77.9, 60)]:
         s.put(k, x, z, yaw, 0.4)
     for x, z, yaw in [(-299.6, 67.0, 5), (-293.4, 67.7, 0)]:                       # vasi ai piedi della scalinata

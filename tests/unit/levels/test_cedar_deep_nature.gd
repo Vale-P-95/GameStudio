@@ -112,6 +112,42 @@ func test_roots_start_on_the_ground_around_the_tree() -> void:
 		assert_float(foot.y).is_equal_approx(_slope(foot.x, foot.z), 0.05)
 
 
+func test_a_trunk_sits_on_the_lowest_side_of_its_foot() -> void:
+	for at in _spots(_scatter([_rule({"seat": 3.0, "sink": 0.5, "count": 12})]), "wood"):
+		assert_float(at.origin.y).is_equal_approx(_slope(at.origin.x - 3.0, 0.0) - 0.5, 0.05)
+
+
+func test_a_model_lies_on_its_middle() -> void:
+	var bush := {
+		"model": "tree_cedar_root_a",
+		"atlas": "cedar",
+		"lod_ends": [12, 34, 95],
+		"lying": 8.0,
+		"middle": 4.0,
+		"sink": 0.2
+	}
+	for at in _spots(_scatter([_rule({"bush": bush, "count": 12})]), "wood"):
+		for along: float in [1.0, 4.0, 7.0]:
+			var point := at * Vector3(along, 0.0, 0.0)
+			assert_float(point.y).is_equal_approx(_slope(point.x, 0.0) - 0.2, 0.05)
+
+
+func test_moss_follows_the_slope() -> void:
+	var rule := {
+		"id": "mat",
+		"count": 20,
+		"colors": ["#FFFFFF"],
+		"shape": "moss",
+		"hug": true,
+		"grass": {"colours": {}},
+	}
+	var dressing := _scatter([rule])
+	assert_that(dressing._along_the_ground(10.0, 10.0).x).is_equal_approx(
+		Vector3(1.0, 0.2, 0.0), Vector3.ONE * 0.01
+	)
+	assert_int(dressing.placed("mat")).is_greater(0)
+
+
 func test_every_model_of_the_forest_is_complete() -> void:
 	for rule: Dictionary in LandDressing.load_rules(DRESSING)["rules"]:
 		if not rule.has("bush"):

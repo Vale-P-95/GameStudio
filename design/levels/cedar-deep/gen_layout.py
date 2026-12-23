@@ -25,6 +25,7 @@ import shutil
 import numpy as np
 from PIL import Image
 
+import gen_floor as floor
 import gen_gorge as gorge
 import gen_village as village
 
@@ -41,15 +42,43 @@ LESHY_LOOP = dict(c=(-190.0, 250.0), r=120.0)
 
 RIVER = [(-30, -330), (-55, -210), *gorge.COURSE, (60, 180), (90, 280), (120, 380), (140, 500)]
 
+
+def winding(pts, seed, reach=3.2, step=9.0):
+    """Un sentiero di bosco non corre dritto: passa per gli stessi punti ma ondeggia tra l'uno e
+    l'altro, al piu di `reach` metri."""
+    rng = np.random.default_rng(seed)
+    out = [tuple(pts[0])]
+    for (x0, z0), (x1, z1) in zip(pts[:-1], pts[1:]):
+        long = math.hypot(x1 - x0, z1 - z0)
+        n = max(1, int(round(long / step)))
+        side = rng.choice([-1, 1]) * min(reach, long * 0.06)
+        waves, phase = rng.uniform(1.2, 2.2), rng.uniform(-0.4, 0.4)
+        for i in range(1, n):
+            t = i / n
+            off = side * math.sin(math.pi * t) ** 0.7 * math.sin(math.pi * waves * t + phase)
+            out.append((round(x0 + t * (x1 - x0) - off * (z1 - z0) / long, 2), round(z0 + t * (z1 - z0) + off * (x1 - x0) / long, 2)))
+        out.append((x1, z1))
+    return out
+
+
+def ring(c, r, n=32):
+    """Il giro del leshy: tondo e un po' storto, si chiude su se stesso."""
+    out = []
+    for i in range(n):
+        a = i * 2 * math.pi / n + 0.35
+        rr = r + 3.0 * math.sin(3 * a + 0.6) + 1.8 * math.sin(7 * a + 2.0) - 3.0
+        out.append((round(c[0] + rr * math.cos(a), 2), round(c[1] + rr * math.sin(a), 2)))
+    return out + [out[0]]
+
+
 # kind: road | trail | tracking | loop | rope | slide | return
 PATHS = {
     "road_gate_refuge": dict(kind="road", pts=[(-100, 470), (-122, 456), (-150, 440)]),
     "road_refuge_yard": dict(kind="road", pts=[(-150, 440), (-124, 436), (-92, 438), (-60, 434), *village.ROAD[:village.HUB + 1]]),
-    "yard_to_loop": dict(kind="road", pts=[*village.ROAD[village.HUB:], (-84, 332), (-110, 310), (-150, 280), (-175, 262)]),
-    "leshy_loop": dict(kind="loop", pts=[(-190 + 120 * math.cos(a), 250 + 120 * math.sin(a))
-                                          for a in [i * math.pi / 4 + 0.35 for i in range(9)]]),
-    "loop_to_glen": dict(kind="trail", pts=[(-90, 215), (-130, 175), (-190, 150), (-250, 185), (-290, 210)]),
-    "glen_to_camp": dict(kind="trail", pts=[(-290, 210), (-240, 170), (-190, 140), (-130, 130), (-60, 120)]),
+    "yard_to_loop": dict(kind="road", pts=[*village.ROAD[village.HUB:], *winding([(-84, 332), (-110, 310), (-150, 280), (-175, 262)], 47, 2.2)]),
+    "leshy_loop": dict(kind="loop", pts=ring(LESHY_LOOP["c"], LESHY_LOOP["r"])),
+    "loop_to_glen": dict(kind="trail", pts=winding([(-90, 215), (-130, 175), (-190, 150), (-250, 185), (-290, 210)], 41)),
+    "glen_to_camp": dict(kind="trail", pts=winding([(-290, 210), (-240, 170), (-190, 140), (-130, 130), (-60, 120)], 43)),
     "camp_to_watch": dict(kind="trail", pts=[(-60, 120), *gorge.RIM_PATH, gorge.LOG_BRIDGE["b"], (28, 22), (60, -35), (85, -95)]),
     "log_bridge": dict(kind="rope", pts=[gorge.LOG_BRIDGE["a"], gorge.LOG_BRIDGE["b"]]),
     "rope_bridge_2": dict(kind="rope", pts=[(72, -58), (86, -80)]),
@@ -139,6 +168,9 @@ for _i in range(7):
     _a = math.radians(-90 + _i * 360 / 7)
     SEVEN_FIRES.append(dict(id="F%d" % (_i + 1), x=round(GREAT_CEDARS["c"][0] + 70 * math.cos(_a), 1),
                             z=round(GREAT_CEDARS["c"][1] + 70 * math.sin(_a), 1), r=16))
+
+# Il ceppo di pane e sale, al centro dell'anello (gli indizi stanno in leshy_clues.gd).
+LESHY_OBJECTS = [dict(k="forest_offering_stump", x=-190.0, z=250.0, yaw=38, zone="leshy")]
 
 LOOP_CLUES = [dict(id=p["id"], x=p["x"], z=p["z"]) for p in POIS if p["id"].startswith("C04") and p["id"] not in ("C04a", "C04b", "C04c", "C04j")]
 
@@ -266,12 +298,41 @@ def build_height():
     # villaggio dei boscaioli al Timber Yard (concept 02-cedar-boscaioli)
     gorge_info["yard_y"] = round(yard_h, 2)
     h = village.shape(X, Z, h, gorge_info["yard_y"])
+    h = forest_floor(X, Z, h)
     # sorgenti: una piccola conca
     for p in POIS:
         if p["kind"] == "inkwell":
             dd = np.hypot(X - p["x"], Z - p["z"])
             h = h - 0.5 * smoothstep(p["r"], p["r"] * 0.3, dd)
     return X, Z, gorge_info, np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
+
+
+def forest_floor(X, Z, h):
+    """Dossi, buche e sponde del sottobosco (gen_floor), lontano da cio che deve restare com'e."""
+    to_path = np.full(h.shape, 1e9, dtype=np.float32)
+    for p in PATHS.values():
+        if p["kind"] in ("road", "trail", "return", "slide", "loop"):
+            to_path = np.minimum(to_path, dist_to_polyline(X, Z, p["pts"]))
+    # gola e fiume, villaggio e cantiere, bordo della terra
+    keep = smoothstep(16, 26, dist_to_polyline(X, Z, RIVER))
+    ty = TIMBER_YARD
+    keep = keep * smoothstep(ty["r"] + 18, ty["r"] + 34, np.hypot(X - ty["c"][0], Z - ty["c"][1]))
+    keep = keep * smoothstep(490, 470, np.maximum(np.abs(X), np.abs(Z)))
+    # nelle arene il terreno resta leggibile: solo un terzo del rilievo
+    gc, ridge = GREAT_CEDAR_ARENA, WATCH_RIDGE
+    keep = keep * (0.35 + 0.65 * smoothstep(80, 125, np.hypot(X - gc["center"][0], Z - gc["center"][1])))
+    keep = keep * (0.2 + 0.8 * smoothstep(1.0, 1.5, np.hypot((X - ridge["center"][0]) / ridge["rx"], (Z - ridge["center"][1]) / ridge["rz"])))
+    for p in POIS:
+        if p["id"] in ("C09a", "C07e", "C03a", "C04a") or p["kind"] == "reserved":
+            continue
+        dd = np.hypot(X - p["x"], Z - p["z"])
+        r = min(p["r"], 14)
+        keep = keep * smoothstep(r * 0.75, r + 6, dd)
+    for f in SEVEN_FIRES:
+        keep = keep * smoothstep(3.5, 8, np.hypot(X - f["x"], Z - f["z"]))
+    for t in ridge["cedars"] + [GREAT_CEDAR_ARENA["great_cedar"]]:
+        keep = keep * smoothstep(t["trunk_r"] + 1.5, t["trunk_r"] + 6, np.hypot(X - t["x"], Z - t["z"]))
+    return floor.shape(X, Z, h, fbm(SEED + 23, 22, 2), fbm(SEED + 29, 64, 2), to_path, keep)
 
 
 def to_r16(h):
@@ -519,8 +580,8 @@ def main():
         stream=dict(pts=[list(p) for p in gorge.COURSE], width_m=4.6),   # tratto con massi e felci fitti
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
-        gorge=gorge_info, objects=gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]), fires=fires, lamps=lamps + gorge.lamps(), yard_paint=village.paint(), smokes=village.smokes(), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
-        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()],
+        gorge=gorge_info, objects=gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + LESHY_OBJECTS, fires=fires, lamps=lamps + gorge.lamps(), yard_paint=village.paint(), smokes=village.smokes(), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
+        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,
         arenas=dict(leshy=LESHY_ARENA, sasabonsam=WATCH_RIDGE, humbaba=GREAT_CEDAR_ARENA),

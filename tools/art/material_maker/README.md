@@ -181,3 +181,7 @@ earth with pebbles and straw, loose gravel. Copy the pairs over `assets/art/envi
 `village_surfaces.py <dir>` finishes the village atlas used by Hollow Plains and Scrivenhold
 (wood, stone, plaster zones; same layout). It rewrites the files in place, so run it once, after
 `village_kit/atlas.py`, `relief.py` and `light.py`.
+
+`house_stone_relief.py <dir>` rebuilds the relief of the sixteen stone squares of the house atlas
+(dry walls, field rocks, boundary stones of Hollow Plains). The old normal was steep noise that
+read as leopard or zebra skin. Run it once, after `hollow_plains_house_atlas.py`.

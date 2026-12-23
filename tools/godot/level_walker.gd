@@ -77,8 +77,10 @@ func _drop(at: Vector2) -> void:
 	# Terrain3D builds its collision around the walker a few frames later.
 	for i in 10:
 		await get_tree().physics_frame
+	# A pier over deep water stands far above the ground.
+	var top := maxf(ground, _world.layout.water_level())
 	var ray := PhysicsRayQueryParameters3D.create(
-		Vector3(at.x, ground + 4.0, at.y), Vector3(at.x, ground - 1.0, at.y), collision_mask
+		Vector3(at.x, top + 4.0, at.y), Vector3(at.x, ground - 1.0, at.y), collision_mask
 	)
 	ray.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)

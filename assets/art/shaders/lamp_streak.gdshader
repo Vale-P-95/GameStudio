@@ -25,7 +25,7 @@ void vertex() {
 	float eye = CAMERA_POSITION_WORLD.y - foot.y;
 	float mirror = reach * lamp.x / (lamp.x + max(eye, 0.05));
 	float along = mix(mirror * 0.35, mix(mirror, reach, 0.62), UV.y);
-	float across = (UV.x - 0.5) * (0.55 + 0.045 * reach);
+	float across = (UV.x - 0.5) * (0.8 + 0.06 * reach);
 	vec2 at = foot.xz + towards * along + vec2(-towards.y, towards.x) * across;
 	VERTEX = vec3(at.x, foot.y + lift, at.y);
 	spot = VERTEX;
