@@ -12,6 +12,8 @@ const AHEAD := 8.0
 const ABOVE := 1.0
 const LEAF := Vector2(0.13, 0.18)
 const LIFE := 7.0
+## Leaves nearer to the camera than this (m) shrink away.
+const NEAR_HIDE := 3.0
 ## Sideways speed of a leaf per unit of wind strength (m/s), and its fall (m/s).
 const CARRY := 1.1
 const FALL := 0.35
@@ -48,6 +50,7 @@ static func create(spec: Dictionary) -> LeafDrift:
 	drift.process_material = motion
 	var material := ShaderMaterial.new()
 	material.shader = SHADER
+	material.set_shader_parameter("near_hide", NEAR_HIDE)
 	var colors: Array = spec.get("colors", [])
 	for i in mini(colors.size(), 3):
 		material.set_shader_parameter(["color_a", "color_b", "color_c"][i], Color(colors[i]))

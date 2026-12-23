@@ -14,7 +14,7 @@ extends Node3D
 const SCENE_PATH := "res://src/vfx/water_ripple.tscn"
 
 ## Seconds from spawn until the ripple is gone.
-@export var lifetime: float = 1.4
+@export var lifetime: float = 2.0
 ## Radius of the ring at the end of its life (m).
 @export var end_radius: float = 0.9
 ## Opacity at spawn, 0..1.

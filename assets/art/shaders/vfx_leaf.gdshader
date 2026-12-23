@@ -16,6 +16,9 @@ uniform float vein_width : hint_range(0.0, 0.1) = 0.025;
 uniform float tumble_min = 1.5;
 uniform float tumble_max = 4.0;
 uniform float alpha_cut : hint_range(0.0, 1.0) = 0.5;
+// Metres from the camera within which a leaf shrinks away: close up it fills the view like a
+// flat disc. 0 leaves every leaf alone.
+uniform float near_hide = 0.0;
 
 group_uniforms ramp;
 uniform vec3 shadow_tint : source_color = vec3(0.64, 0.62, 0.84);
@@ -46,6 +49,9 @@ void vertex() {
 	float speed = mix(tumble_min, tumble_max, hash11(id + 29.0));
 	mat3 rot = axis_rotation(axis, TIME * speed + hash11(id + 41.0) * 6.283);
 	VERTEX = rot * VERTEX;
+	if (near_hide > 0.0) {
+		VERTEX *= smoothstep(near_hide * 0.5, near_hide, distance(MODEL_MATRIX[3].xyz, CAMERA_POSITION_WORLD));
+	}
 	NORMAL = rot * NORMAL;
 	float pick = hash11(id + 57.0);
 	v_color = pick < 0.4 ? color_a : (pick < 0.75 ? color_b : color_c);
