@@ -90,6 +90,10 @@ const STEP_CLIPS := {
 ## state -> clip. The sprint brake replaces the landing used for the skid.
 const UPGRADES := {
 	&"skid": &"Sprint_Stop",
+	# Pole: both hands on the haft, once the combat pack has these clips.
+	&"thrust": &"combat/Pole_Thrust",
+	&"spin": &"combat/Pole_Spin",
+	&"slam": &"combat/Pole_Slam",
 	# Third wave (design/art/wren-animazioni.md): traversal and interactions.
 	&"vault": &"Vault",
 	&"ledge": &"Ledge_Climb",

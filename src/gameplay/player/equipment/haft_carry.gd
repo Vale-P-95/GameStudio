@@ -38,8 +38,8 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var body := Basis(fwd.cross(up).normalized(), up.normalized(), fwd.normalized())
 	match stance:
 		Stance.CARRY:
-			var grip := _at(skeleton, RIGHT[0]) + body * Vector3(0.23, -0.40, 0.19)
-			var axis := (body * Vector3(0.20, 1.0, 0.18)).normalized()
+			var grip := _at(skeleton, RIGHT[0]) + body * Vector3(0.27, -0.37, 0.24)
+			var axis := (body * Vector3(0.06, 1.0, 0.30)).normalized()
 			_hold(skeleton, RIGHT, right_socket, grip, axis, body * Vector3(0.6, -0.6, -0.6))
 			_close(skeleton, right_fist)
 		Stance.GUARD:
@@ -58,8 +58,8 @@ func _process_modification_with_delta(_delta: float) -> void:
 			_hold(skeleton, RIGHT, right_socket, grip, axis, body * Vector3(0.6, -0.4, -0.7))
 			_close(skeleton, right_fist)
 		Stance.BOW:
-			var grip := _at(skeleton, LEFT[0]) + body * Vector3(-0.30, -0.38, 0.20)
-			var axis := (body * Vector3(0.22, 1.0, 0.42)).normalized()
+			var grip := _at(skeleton, LEFT[0]) + body * Vector3(-0.38, -0.36, 0.24)
+			var axis := (body * Vector3(0.14, 1.0, 0.22)).normalized()
 			_hold(skeleton, LEFT, left_socket, grip, axis, body * Vector3(-0.6, -0.6, -0.6))
 			_close(skeleton, left_fist)
 
