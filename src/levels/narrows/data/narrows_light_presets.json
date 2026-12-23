@@ -2,54 +2,23 @@
  "source": "design/art/art-direction.md e concept 09 (22/12/2026): mare turchese, sole caldo del pomeriggio, ombre viola. Orologio di Stillmere (D-056)",
  "atmosphere": {
   "narrows_mist": {
-   "size": [
-    13,
-    6
-   ],
+   "size": [13, 6],
    "color": "#EAF4FA",
    "opacity": 0.2,
    "at": [
-    [
-     -2,
-     41,
-     123
-    ],
-    [
-     -6,
-     41,
-     125
-    ],
-    [
-     3,
-     41,
-     124
-    ],
-    [
-     -2,
-     49,
-     101
-    ],
-    [
-     -5,
-     49,
-     103
-    ],
-    [
-     2,
-     49,
-     102
-    ]
+    [-2, 41, 123],
+    [-6, 41, 125],
+    [3, 41, 124],
+    [-2, 49, 101],
+    [-5, 49, 103],
+    [2, 49, 102]
    ]
   }
  },
  "day_cycle": {
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
-  "noon_elevation": 46,
-  "exposure": [
-   1.25,
-   0.95,
-   1.1
-  ],
+  "noon_elevation": 40,
+  "exposure": [1.2, 0.9, 1.1],
   "keys": [
    {
     "hour": 0,
@@ -77,44 +46,44 @@
    {
     "hour": 8.5,
     "preset": "narrows_morning",
-    "sky_top": "#2478CC",
-    "sky_horizon": "#BFE2EC",
-    "cloud_light": "#FFF6E2",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#C4E0E0",
+    "cloud_light": "#FFE6C2",
     "cloud_coverage": 0.42,
     "horizon_curve": 0.45,
-    "cloud_shade": "#9AA8D0"
+    "cloud_shade": "#A098C4"
    },
    {
     "hour": 10.5,
     "preset": "narrows_morning",
-    "sky_top": "#2478CC",
-    "sky_horizon": "#BFE2EC",
-    "cloud_light": "#FFF6E2",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#C4E0E0",
+    "cloud_light": "#FFE6C2",
     "cloud_coverage": 0.42,
     "horizon_curve": 0.4,
     "energy": 2.7,
-    "cloud_shade": "#9AA8D0"
+    "cloud_shade": "#A098C4"
    },
    {
     "hour": 13,
     "preset": "narrows_noon",
-    "sky_top": "#2478CC",
-    "sky_horizon": "#BFE2EC",
-    "cloud_light": "#FFF6E2",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#CDE0D8",
+    "cloud_light": "#FFE6C2",
     "cloud_coverage": 0.42,
     "horizon_curve": 0.4,
-    "cloud_shade": "#9AA8D0"
+    "cloud_shade": "#A098C4"
    },
    {
     "hour": 16,
     "preset": "narrows_noon",
-    "light_color": "#FFDDA4",
-    "sky_top": "#2478CC",
-    "sky_horizon": "#BFE2EC",
-    "cloud_light": "#FFF6E2",
-    "cloud_coverage": 0.42,
+    "light_color": "#FFC67C",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#EAD9B8",
+    "cloud_light": "#FFE6C2",
+    "cloud_coverage": 0.45,
     "horizon_curve": 0.5,
-    "cloud_shade": "#9AA8D0"
+    "cloud_shade": "#A098C4"
    },
    {
     "hour": 17.8,
@@ -150,7 +119,8 @@
    "narrows_noon": 13.0,
    "narrows_dusk": 17.8,
    "narrows_night": 0.0
-  }
+  },
+  "fog_sun_scatter": 0.25
  },
  "presets": {
   "narrows_dawn": {
@@ -166,25 +136,25 @@
   },
   "narrows_morning": {
    "moment": 2,
-   "light_color": "#FFC27A",
-   "energy": 2.6,
+   "light_color": "#FFBE72",
+   "energy": 2.8,
    "rot_x": -27,
    "rot_y": 45,
-   "ambient_color": "#6F88D0",
-   "ambient_energy": 0.72,
-   "fog_color": "#A4CCD2",
-   "fog_density": 0.0017
+   "ambient_color": "#7C7CC8",
+   "ambient_energy": 0.5,
+   "fog_color": "#86BCC6",
+   "fog_density": 0.0009
   },
   "narrows_noon": {
    "moment": 3,
-   "light_color": "#FFDCA8",
-   "energy": 2.4,
+   "light_color": "#FFD294",
+   "energy": 2.6,
    "rot_x": -60,
    "rot_y": 5,
-   "ambient_color": "#9A9ADA",
-   "ambient_energy": 0.8,
-   "fog_color": "#8CC4C8",
-   "fog_density": 0.0017
+   "ambient_color": "#857FC8",
+   "ambient_energy": 0.55,
+   "fog_color": "#7FB8C0",
+   "fog_density": 0.0009
   },
   "narrows_dusk": {
    "moment": 4,
