@@ -180,7 +180,7 @@ func pick_attack(distance: float) -> AttackData:
 		if last_fire and _last_red and not attack.parryable:
 			continue
 		pool.append(attack)
-	return AttackSelector.choose(pool, distance, 1, cooldowns)
+	return AttackSelector.next_for(self, pool, distance, 1)
 
 
 ## Resolve fraction at which the current fire started.
