@@ -66,7 +66,9 @@ func test_wren_walks_on_her_own_feet_and_swings_on_the_blow() -> void:
 	player.read_device_input = false
 	add_child(player)
 	var sounds := player.get_node("PlayerSounds") as PlayerSounds
-	assert_object(FootContacts.find_under(player, player)).is_not_null()
+	var watcher := FootContacts.find_under(player, player)
+	assert_object(watcher).is_not_null()
+	watcher.free()
 	var attacks: Array = (player.get(&"_light_attacks") as Array).duplicate()
 	attacks.append(player.get(&"_heavy_attack"))
 	for attack: AttackData in attacks:
@@ -75,9 +77,6 @@ func test_wren_walks_on_her_own_feet_and_swings_on_the_blow() -> void:
 		var strike := sounds.strike_time(attack)
 		# The blow is seen inside the swing, never before it or in its last third.
 		assert_float(strike).is_between(0.03, attack.total_time() * 0.67)
-	for node in player.find_children("*", "Node", true, false):
-		if node is FootContacts:
-			(node as FootContacts).free()
 
 
 func _is_gesture(file: String) -> bool:
