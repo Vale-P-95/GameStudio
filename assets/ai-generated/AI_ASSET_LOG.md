@@ -423,6 +423,10 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 ### Uomo selvatico con scheletro (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 14 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/homo_salvadego/README.md`); ritratto dei dialoghi `assets/ui/portraits/wild_man.png` scattato in Godot dallo stesso modello.
 
+### Squonk vivo nella radura (23/12/2026)
+- Nessun credito Higgsfield: occhi, palpebre, lacrime, scheletro e 7 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/squonk/README.md`).
+- `audio/sfx/sfx_squonk_sob_01.wav`: ElevenLabs `eleven_text_to_sound_v3` (versione 1, scelta da Valerio il 23/12). Prompt: "A small shy forest creature quietly sobbing and sniffling, wet tiny hiccups, fine drips of tears falling on leaves. Gentle, sad, animal not human. Dry close isolated game SFX, instant attack, no music, no voice."
+
 ### Leshy con scheletro e oggetti dei suoi indizi (23/12/2026)
 - Nessuna generazione, nessun credito: scheletro, pesi e 11 clip scritti in Blender e numpy sul modello già registrato (`assets/art/concept/creatures/leshy/README.md`); quattro oggetti costruiti e simulati in Blender (`assets/art/3d/environments/cedar_deep/leshy_clues/`, script `tools/creature_pipeline/examples/leshy/indizi.py`); ritratto dei dialoghi `assets/ui/portraits/wife.png` scattato in Godot da una figura già registrata.
 
