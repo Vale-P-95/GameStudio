@@ -53,31 +53,35 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 tex = texture(leaves_tex, UV);
 	// Sprays seen edge-on give thin lines: they dissolve instead.
 	vec3 face = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
 	float edge_on = 1.0 - smoothstep(0.08, 0.34, abs(dot(face, VIEW)));
 	// Mipmaps thin the leaves out: give the cover back with distance.
 	vec2 texel = UV * vec2(textureSize(leaves_tex, 0));
 	float mip = max(0.0, 0.5 * log2(max(dot(dFdx(texel), dFdx(texel)), dot(dFdy(texel), dFdy(texel)))));
+	// The shadow maps only ask where the leaf is: one plain sample at that mip instead of the
+	// anisotropic one, and no paint. It is the pass that runs over every crown again and again.
+	vec4 tex = IN_SHADOW_PASS ? textureLod(leaves_tex, UV, mip) : texture(leaves_tex, UV);
 	ALPHA = clamp(tex.a * (1.0 + mip * 0.22) - edge_on * 0.7, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
 	ALPHA_ANTIALIASING_EDGE = 0.3;
 	ALPHA_TEXTURE_COORDINATE = texel;
 
-	vec3 paint = tex.rgb * v_tint;
-	paint *= 1.0 + (v_tone - 0.5) * tone_variation;
-	// Some sprays lean to gold, some to green.
-	paint *= mix(vec3(1.06, 1.0, 0.86), vec3(0.94, 1.02, 1.04), fract(v_tone * 7.0));
-	float open_part = smoothstep(0.15, 0.85, v_open);
-	paint *= mix(deep_tint, vec3(1.0), open_part);
-	paint *= mix(vec3(1.0), sunny_tint * 1.12, smoothstep(0.75, 1.0, v_open));
-	ALBEDO = clamp(paint, 0.0, 1.0);
-	// Godot turns the normal of back faces: the clump normal is right on both sides.
-	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
-	ROUGHNESS = 1.0;
-	SPECULAR = 0.0;
-	AO = mix(0.70, 1.0, open_part);
+	if (!IN_SHADOW_PASS) {
+		vec3 paint = tex.rgb * v_tint;
+		paint *= 1.0 + (v_tone - 0.5) * tone_variation;
+		// Some sprays lean to gold, some to green.
+		paint *= mix(vec3(1.06, 1.0, 0.86), vec3(0.94, 1.02, 1.04), fract(v_tone * 7.0));
+		float open_part = smoothstep(0.15, 0.85, v_open);
+		paint *= mix(deep_tint, vec3(1.0), open_part);
+		paint *= mix(vec3(1.0), sunny_tint * 1.12, smoothstep(0.75, 1.0, v_open));
+		ALBEDO = clamp(paint, 0.0, 1.0);
+		// Godot turns the normal of back faces: the clump normal is right on both sides.
+		NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
+		ROUGHNESS = 1.0;
+		SPECULAR = 0.0;
+		AO = mix(0.70, 1.0, open_part);
+	}
 }
 
 void light() {
