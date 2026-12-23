@@ -297,7 +297,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 		"cloud_coverage": values.get("cloud_coverage", 0.5),
 		"horizon_curve": values.get("horizon_curve", 0.7),
 	}
-	for key: String in ["sky_top", "sky_horizon", "cloud_light"]:
+	for key: String in ["sky_top", "sky_horizon", "cloud_light", "cloud_shade"]:
 		if values.has(key):
 			preset[key] = (values[key] as Color).to_html(false)
 	StorybookAtmosphere.apply_sky(env.sky, preset)
