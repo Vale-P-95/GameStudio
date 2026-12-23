@@ -1,5 +1,7 @@
 # Costa di Floe: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** L'akhlut è fuori dal gioco: l'arena I11 e le orme (I05) sono da riassegnare a un'altra creatura. Dettagli nelle schede del bestiario.
+
 *Capitolo 11, il ghiaccio. Pilota di 512 × 512 m, 22 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/capitoli-atto3.md` (capitolo 11), `design/narrative/act3-narrows-floe-script.md` (11.1–11.4), `design/art/art-direction.md` (ghiaccio, blu notte, osso, aurora), concept 10 "costa di Floe", approvato da Valerio il 22/12/2026.*
 
 **Skill usate:** `level-design`, `blender-environment-kits`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.

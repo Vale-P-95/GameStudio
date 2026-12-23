@@ -1,5 +1,7 @@
 # Scrivenhold, la capitale: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** Lamassu e nunda sono fuori dal gioco: il nome e la funzione della porta (K03) e lo scontro finale sono da ridefinire. I basamenti restano vuoti. Dettagli nelle schede del bestiario.
+
 *Capitoli 12 e 13. Pilota di 512 × 512 m, 23 dicembre 2026, sessione Ambienti. Fonti: `docs/world-lore.md` (Scrivenhold, due lamassu alle porte, nue sul tetto della Cancelleria, cunicoli), `docs/quest-registry.md` (M-12, M-13, S-CA1), concept `assets/art/concept/environments/07-scrivenhold-viale.jpg` e `08-scrivenhold-mercato.jpg`.*
 
 **Skill usate:** `level-design`, `blender-environment-kits`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
