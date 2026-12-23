@@ -162,6 +162,8 @@ func _ready() -> void:
 		total += t
 	var report := {
 		"gpu": RenderingServer.get_video_adapter_name(),
+		# The true size of the picture: get_visible_rect() gives the canvas, not the window.
+		"size": str(get_viewport().get_texture().get_image().get_size()),
 		"gpu_ms_mean": snappedf(total / times.size(), 0.01),
 		"gpu_ms_p99": snappedf(times[int(times.size() * 0.99)], 0.01),
 		"draw_calls_max": draws,
