@@ -352,65 +352,179 @@ def thistle(mb, R):
 
 
 # ---------- 6. guglia in rovina all'orizzonte (tavola 132): si vede da lontano, non ci si arriva
-def block(mb, R, c, size, tint=WHITE, yaw=0.0, n=(6, 3, 2), rough=.04, sq=14.0):
-    """Concio gigante: pochi triangoli, si legge la sagoma a corsi."""
-    rock(mb, random.Random(R.random()), c, size, tint, sq=sq, chips=6, rough=rough, n=n, period=max(size) * .8,
-         rot=Matrix.Rotation(yaw, 4, 'Z'))
+HAZE = (.90, .94, 1.0)          # pietra vista attraverso l'aria: chiara, meno gialla, ombre lilla
 
 
-def shaft(mb, R, cx, width, depth, z0, z1, taper=.35, lean=0.0, holes=()):
-    """Fusto a corsi di conci che si stringe salendo; `holes` = [(centro z, raggio)]: occhi e archi passanti."""
-    course = 4.6
-    z = z0
-    while z < z1:
-        f = (z - z0) / (z1 - z0)
-        w = width * (1 - taper * f) * R.uniform(.94, 1.04)
-        if f > .86:
-            w *= max(.3, 1 - (f - .86) * 5 * R.uniform(.6, 1.0))        # cima rotta
-        mid = cx + lean * f + (R.uniform(-.25, .25) * width * .5 if f > .9 else 0)
+def slab(mb, R, x0, x1, y0, y1, z0, z1, tint, jitter=.45):
+    """Concio squadrato a facce piane e spigoli vivi (senza il fondo); `jitter` scheggia gli angoli."""
+    def j():
+        return R.uniform(-jitter, jitter)
+    v = [Vector((x + j(), y + j() * .6, z + j())) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+    faces = ((0, 1, 5, 4), (3, 2, 6, 7), (2, 0, 4, 6), (1, 3, 7, 5), (4, 5, 7, 6))
+    r = STONES[R.choice((13, 1, 14))]            # le pietre piu' chiare: da lontano il rudere e' pallido
+    u0, w0 = R.uniform(0, .4), R.uniform(0, .4)
+    us = [uv(r, u0, w0), uv(r, u0 + .6, w0), uv(r, u0 + .6, w0 + .6), uv(r, u0, w0 + .6)]
+    for k, f in enumerate(faces):
+        t = (1.0, .96, .84, .84, 1.06)[k]                           # fianchi in ombra, cima in luce
+        air = (1.0, 1.0, 1.0) if k in (0, 4) else (.95, .93, 1.08)    # ombre lilla
+        mb.add([v[i] for i in f], [(0, 1, 2, 3)], lambda fi, i: us[i],
+               [tuple(min(1, c * t * a) for c, a in zip(tint, air))] * 4, smooth=False)
+
+
+def lancet(z, zb, zs, zt, half):
+    """Mezza larghezza di un'apertura ogivale alla quota z."""
+    if z < zb or z > zt:
+        return 0.0
+    if z < zs:
+        return half * min(1.0, .7 + (z - zb) / 8)
+    return half * max(0.0, 1 - ((z - zs) / (zt - zs)) ** 2)
+
+
+def shaft(mb, R, cx, width, depth, z0, z1, taper=.35, lean=0.0, holes=(), slant=0.0, buttress=True):
+    """Torre in rovina a corsi sfalsati: cima spezzata in diagonale (`slant` = metri persi da un lato all'altro),
+    aperture ogivali `holes` = [(base, imposta, vertice, mezza larghezza)], crepe e contrafforti."""
+    course = (3.4, 3.4, 8.5)[LOD]
+    block_w = (5.5, 6.5, 14.0)[LOD]
+    teeth = [R.uniform(-4.5, 4.5) for _ in range(24)]
+
+    def top(x, mid, w):
+        u = min(1, max(0, (x - mid) / w + .5))
+        return z1 - abs(slant) * (u if slant > 0 else 1 - u) + lerp(teeth[int(u * 22)], teeth[int(u * 22) + 1], u * 22 % 1)
+
+    def centre(z):
+        return cx + lean * (z - z0) / (z1 - z0)
+
+    def width_at(z):
+        return width * (1 - taper * min(1, (z - z0) / (z1 - z0)))
+
+    z, row = z0, 0
+    while z < z1 + 4.5:
+        mid, w = centre(z), width_at(z)
+        d = depth * (1 - taper * .7 * min(1, (z - z0) / (z1 - z0)))
         spans = [(mid - w / 2, mid + w / 2)]
-        for hz, hr in holes:
-            d = abs(z + course / 2 - hz)
-            if d < hr:
-                half = math.sqrt(hr * hr - d * d) * .8
-                spans = [part for a, b in spans for part in ((a, min(b, mid - half)), (max(a, mid + half), b))
-                         if part[1] - part[0] > 1.5]
+        for zb, zs, zt, half in holes:
+            h = lancet(z + course / 2, zb, zs, zt, half)
+            if h > .5:
+                spans = [part for a, b in spans for part in ((a, min(b, mid - h)), (max(a, mid + h), b))
+                         if part[1] - part[0] > 1.2]
         for a, b in spans:
-            count = max(1, round((b - a) / 7.5))
-            step = (b - a) / count
-            for i in range(count):
-                shade = R.uniform(.9, 1.0)
-                block(mb, R, (a + step * (i + .5), R.uniform(-.4, .4), z + course / 2),
-                      (step * 1.04, depth * (1 - taper * f * .8), course * 1.04),
-                      tuple(j * shade for j in WHITE))
+            x = a
+            while x < b - .3:
+                nx = min(b, x + block_w * R.uniform(.6, 1.35) * (.55 if row % 2 and x == a else 1))
+                if b - nx < 2.2:
+                    nx = b
+                xm = (x + nx) / 2
+                if z + course * .5 < top(xm, mid, w):
+                    shade = R.uniform(.83, 1.0)
+                    out = R.uniform(-.55, .55)
+                    slab(mb, R, x - .3, nx + .3, -d / 2 + out, d / 2 - out, z - .35, z + course + .2,
+                         tuple(c * shade for c in HAZE), jitter=(.3, .3, 0)[LOD])
+                x = nx
         z += course
+        row += 1
+    if LOD == 2:
+        return
+    if buttress:                                                    # lesene verticali sugli spigoli, a riseghe
+        for side in (-1, 1):
+            low = min(top(cx + side * width_at(z1 * .8) * .42, centre(z1), width_at(z1)), z1) - 6
+            z = z0
+            for k in range(4):
+                nz = z0 + (low - z0) * (k + 1) / 4
+                if nz - z < 3:
+                    break
+                x = centre((z + nz) / 2) + side * width_at(nz) * .47
+                half = max(1.0, width * .07 * (1 - k * .16))
+                d = depth * (1 - taper * .7 * k / 4) / 2 + 2.2 - k * .4
+                slab(mb, R, x - half, x + half, -d, -d + 3.2, z, nz, tuple(c * .96 for c in HAZE), jitter=.3)
+                z = nz
+    for k in range(int(width * (z1 - z0) / 420)):                    # crepe scure a zig zag sul fronte
+        z = R.uniform(z0 + 10, max(z0 + 11, z1 - abs(slant) - 8))
+        x = centre(z) + R.uniform(-.38, .38) * width_at(z)
+        for i in range(R.randint(4, 8)):
+            nx, nz = x + R.uniform(-1.8, 1.8), z - R.uniform(2.0, 3.6)
+            if any(lancet(q, *h_[:3], h_[3]) > abs(px - centre(q)) - 1 for px, q in ((x, z), (nx, nz)) for h_ in holes) \
+                    or abs(nx - centre(nz)) > width_at(nz) * .46 or nz < z0:
+                break
+            y = -depth * (1 - taper * .7 * (z - z0) / (z1 - z0)) / 2 - .75
+            ww = .75 * (1 - i * .09)
+            pts = [Vector((x - ww, y, z)), Vector((nx - ww * .8, y, nz)), Vector((nx + ww * .8, y, nz)),
+                   Vector((x + ww, y, z))]
+            us = [uv(STONES[0], 0, 0), uv(STONES[0], .1, 0), uv(STONES[0], .1, .1), uv(STONES[0], 0, .1)]
+            mb.add(pts, [(0, 1, 2, 3)], lambda fi, i_: us[i_], [tuple(c * .42 for c in HAZE)] * 4, smooth=False)
+            x, z = nx, nz
+
+
+def hill_z(x, y):
+    """Quota della collina della guglia: cresta larga sotto il torrione, fianchi che muoiono a terra."""
+    u, v = min(1.0, abs(x) / 135), min(1.0, max(0.0, -y - 4) / 58)
+    side = 1 - u * u * (3 - 2 * u)
+    front = 1 - v * v * (3 - 2 * v)
+    return -12 + 50 * side ** .8 * front
+
+
+def x0_end(y):
+    return -112.0 if y < -30 else -80.0
+
+
+def mound(mb, R):
+    """Collina di sabbia e sterpi, a falda continua: i muri vi poggiano sopra e si leggono chiari."""
+    nx, ny = ((40, 14), (24, 9), (12, 5))[LOD]
+    pts, cols, us = [], [], []
+    r = STONES[13]
+    for j in range(ny + 1):
+        y = -64 + 94 * j / ny
+        for i in range(nx + 1):
+            x = -138 + 276 * i / nx
+            rough = n3(Vector((x / 23, y / 17, 0)), 1.0, 3.0)
+            z = hill_z(x, min(y, -4)) + rough * 2.6 - max(0, y - 10) * 1.6
+            pts.append(Vector((x, y + rough * 3, z)))
+            t = .86 + .16 * n3(Vector((x / 41, y / 13, z / 9)), 1.0, 9.0)
+            cols.append((min(1, .98 * t), min(1, .84 * t), min(1, .66 * t)))
+            us.append(uv(r, tri_wave(x / 90), tri_wave((y + z) / 60)))
+    for j in range(ny):
+        for i in range(nx):
+            a = j * (nx + 1) + i
+            f = (a, a + 1, a + nx + 2, a + nx + 1)
+            mb.add([pts[k] for k in f], [(0, 1, 2, 3)], lambda fi, q, f=f: us[f[q]], [cols[k] for k in f])
 
 
 def far_spire(mb, R):
-    # collina di strati d'arenaria
-    for i, (z, h, w) in enumerate(((-12, 22, 250), (8, 14, 200), (20, 12, 155), (30, 10, 118))):
-        parts = 7 - i
-        for k in range(parts):
-            x = -w / 2 + (k + .5) * w / parts + R.uniform(-6, 6)
-            block(mb, R, (x, R.uniform(-8, 8), z + h / 2 - abs(x) / w * h * .7), (w / parts * 1.25, w * .42, h),
-                  BEDS[(0, 4, 2, 0)[i]], yaw=R.uniform(-.2, .2), n=(14, 7, 3), rough=.1, sq=6.0)
-    # la guglia: due fusti che si cercano in alto, con l'occhio in mezzo
-    shaft(mb, R, -2, 34, 16, 36, 158, taper=.45, holes=((68, 11), (112, 9)))
-    shaft(mb, R, -26, 13, 12, 36, 104, taper=.3, lean=3)
-    shaft(mb, R, 25, 11, 11, 36, 82, taper=.3, lean=-2)
-    shaft(mb, R, -5, 7, 8, 150, 182, taper=.6, lean=-3)
-    # mura, torri mozze e case attorno al piede
-    for x, w, top in ((-92, 9, 50), (-70, 15, 44), (-50, 11, 60), (46, 13, 52), (64, 17, 40), (88, 8, 56), (108, 12, 30),
-                      (-112, 10, 26)):
-        shaft(mb, R, x, w, w * .8, 30 - abs(x) * .16, top, taper=.15)
-    x = -100.0
-    while x < 100:
-        h = R.uniform(5, 12)
-        block(mb, R, (x, -30 + R.uniform(-8, 8), 33 - abs(x) * .12 + h / 2), (R.uniform(7, 13), 7, h),
-              R.choice((WHITE, CHALK, WARM)))
-        x += R.uniform(9, 16)
+    mound(mb, R)
+    # la guglia: torrione spezzato con occhio ovale e grande ogiva, fusti e schegge attorno
+    shaft(mb, R, -1, 36, 15, 35, 184, taper=.62, lean=-7, slant=42, holes=((48, 74, 92, 8.5), (104, 126, 140, 5.5)))
+    shaft(mb, R, -27, 12, 11, 35, 104, taper=.35, lean=2, slant=14)
+    shaft(mb, R, 23, 13, 11, 35, 98, taper=.45, lean=-3, slant=-20)
+    # torri mozze attorno al piede
+    for x, w, z_top in ((-92, 9, 44), (-66, 15, 46), (-45, 8, 62), (46, 14, 52), (68, 17, 36), (90, 8, 48),
+                        (-112, 11, 24), (110, 12, 24)):
+        y = -8
+        base = hill_z(x, y) - 3
+        shaft(mb, R, x, w, w * .7, base, max(base + 14, z_top), taper=.18, slant=R.uniform(-9, 9), buttress=False,
+              holes=((z_top - 17, z_top - 12, z_top - 9, 1.8),) if w > 12 else ())
+    # due cinte di mura merlate e spezzate, con le case in rovina fra l'una e l'altra
+    for y, gap, high in ((-42, .05, 10.0), (-22, .18, 7.5)):
+        x = -112.0 if y < -30 else -80.0
+        while x < -x0_end(y):
+            w = R.uniform(9, 19)
+            if R.random() > gap:
+                base = hill_z(x + w / 2, y) - 1.5
+                top = base + high * R.uniform(.6, 1.25) + 1.5
+                tint = tuple(c * R.uniform(.9, 1.0) for c in HAZE)
+                slab(mb, R, x, x + w + .4, y - 1.2, y + 1.2, base - 2, top, tint, jitter=.5)
+                if LOD < 2:
+                    for k in range(int(w / 4)):
+                        slab(mb, R, x + k * 4 + .6, x + k * 4 + 2.6, y - 1.2, y + 1.2, top - .3,
+                             top + R.uniform(.8, 2.4), tint, jitter=.3)
+            x += w
+    for k in range(16):                                                  # case sventrate: due spalle e il timpano
+        x, y = R.uniform(-90, 90), R.uniform(-34, -27)
+        base, w, h = hill_z(x, y) - 1, R.uniform(6, 10), R.uniform(4, 7)
+        tint = tuple(c * R.uniform(.88, 1.0) for c in HAZE)
+        slab(mb, R, x, x + w, y - 2.5, y + 2.5, base - 2, base + h, tint, jitter=.4)
+        slab(mb, R, x, x + w * .3, y - 2.5, y - 1.5, base + h - .3, base + h + R.uniform(2, 4), tint, jitter=.9)
     for k in range(90):                                                  # sterpi grandi sui ripiani
-        grass_clump(mb, R, R.uniform(-105, 105), -R.uniform(34, 50), 7, R.uniform(4, 8), spread=2.0, ears=False, z=22.0)
+        gx, gy = R.uniform(-115, 115), -R.uniform(26, 56)
+        grass_clump(mb, R, gx, gy, 7, R.uniform(4, 8), spread=2.0, ears=False, z=hill_z(gx, gy) - .8)
 
 
 # nome: (funzione, scatole di collisione (min, max), seme)
