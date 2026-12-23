@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_bone_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_bone_normal.webp" id="3"]
+
+[resource]
+resource_name = "horn"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.3569, 0.2745, 0.1961, 1)
+shader_parameter/contrast = 2.0
+shader_parameter/dark_colour = Color(0.1843, 0.1373, 0.1020, 1)
+shader_parameter/grime = 0.75
+shader_parameter/light_colour = Color(0.5529, 0.4510, 0.3137, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 1.2
+shader_parameter/roughness = 0.32
+shader_parameter/tiles = Vector2(4.0, 2.5)
+shader_parameter/wear = 0.45
+shader_parameter/worn_colour = Color(0.7216, 0.6039, 0.4235, 1)
+shader_parameter/worn_roughness = 0.42

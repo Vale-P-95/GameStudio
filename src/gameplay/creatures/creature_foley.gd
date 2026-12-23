@@ -24,6 +24,8 @@ const IMPACTS: Dictionary[int, String] = {
 	CreatureData.Surface.SHELL: "shell",
 	CreatureData.Surface.BARK: "bark",
 }
+## Creatures whose breaking parts have a sound of their own elsewhere.
+const OWN_BREAK: Array[StringName] = [&"sasabonsam"]
 const TELL_DIR := "res://audio/sfx/sfx_tell_%s_%s_01.wav"
 var tell: AudioStreamPlayer3D
 var players: Dictionary[StringName, AudioStreamPlayer3D] = {}
@@ -86,6 +88,14 @@ func _listen() -> void:
 		var takes := Sfx.takes("res://audio/sfx/sfx_combat_" + moment + "_%02d.wav")
 		if takes != null:
 			players[moment] = _make_player(takes)
+	var breaking := players.get(&"spine_break") as AudioStreamPlayer3D
+	if breaking == null and not OWN_BREAK.has(_creature.data.id):
+		breaking = _make_player(Sfx.takes("res://audio/sfx/sfx_combat_part_break_%02d.wav"))
+		players[&"spine_break"] = breaking
+	# A big body that gives up goes down with all its weight.
+	if _creature.data.size >= CreatureData.Size.LARGE:
+		players[&"fall"] = _make_player(Sfx.takes("res://audio/sfx/sfx_combat_fall_%02d.wav"))
+		Events.creature_yielded.connect(_on_moment.bind(&"fall"))
 	Events.creature_stunned.connect(_on_moment.bind(&"posture_break"))
 	Events.creature_yielded.connect(_on_moment.bind(&"yield"))
 	tell = _make_player(null)

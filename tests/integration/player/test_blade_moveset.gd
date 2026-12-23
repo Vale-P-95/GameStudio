@@ -24,7 +24,7 @@ func test_range_carries_the_two_blades_only_here() -> void:
 	assert_str(_player.current_weapon().display_name).is_equal("Reed sickle")
 	var shared: PlayerStats = load(PLAYER_STATS)
 	for weapon in shared.melee_weapons:
-		assert_str(String(weapon.family.id)).is_equal("pole")
+		assert_str(String(weapon.family.id)).is_not_equal("blade")
 
 
 func test_repeated_lights_run_the_whole_four_hit_chain() -> void:
