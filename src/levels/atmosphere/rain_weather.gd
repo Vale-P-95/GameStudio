@@ -16,6 +16,12 @@ const DRIZZLE_BEDS: Array[String] = [
 	"res://audio/ambience/amb_rain_drizzle_01.ogg", "res://audio/ambience/amb_rain_drizzle_02.ogg"
 ]
 const INDOOR_BED := "res://audio/ambience/amb_rain_indoor_01.ogg"
+## A paved city joins this group: there the rain falls on stone.
+const STONE_GROUP := &"rain_on_stone"
+const STONE_DRIZZLE := "res://audio/ambience/amb_rain_stone_light_01.ogg"
+const STONE_BEDS: Array[String] = [
+	"res://audio/ambience/amb_rain_stone_01.ogg", "res://audio/ambience/amb_rain_stone_02.ogg"
+]
 ## Lighter than this it is a drizzle.
 const DRIZZLE_UNDER := 0.45
 const THUNDER_NEAR := "res://audio/sfx/sfx_thunder_near_%02d.wav"
@@ -94,11 +100,8 @@ func set_indoors(inside: bool) -> void:
 
 
 func _pick_bed() -> void:
-	var path := BED
-	if _indoors:
-		path = INDOOR_BED
-	elif _amount < DRIZZLE_UNDER:
-		path = DRIZZLE_BEDS[_drizzle]
+	var stone := is_inside_tree() and get_tree().get_first_node_in_group(STONE_GROUP) != null
+	var path := bed_path(_indoors, stone, _amount, _drizzle)
 	if _bed.stream != null and _bed.stream.resource_path == path:
 		return
 	var bed: AudioStreamOggVorbis = load(path)
@@ -109,9 +112,19 @@ func _pick_bed() -> void:
 		_bed.play()
 
 
+## The loop for this weather; `turn` alternates the takes from shower to shower.
+static func bed_path(indoors: bool, stone: bool, amount: float, turn: int) -> String:
+	if indoors:
+		return INDOOR_BED
+	if amount < DRIZZLE_UNDER:
+		return STONE_DRIZZLE if stone else DRIZZLE_BEDS[turn]
+	return STONE_BEDS[turn] if stone else BED
+
+
 func _ready() -> void:
 	# Visits to houses tell the hush group when Wren goes in and out.
 	add_to_group(CreatureVoice.HUSH_GROUP)
+	_pick_bed()
 	if _amount > 0.01:
 		_bed.play()
 

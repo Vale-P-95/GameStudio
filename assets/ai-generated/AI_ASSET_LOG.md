@@ -474,4 +474,12 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 ### Scrivenhold, suono di città scelto il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
 | Asset | Richiesta |
 |---|---|
+| `amb_rain_stone_light_01` | Gentle steady rain falling on wide stone paving in a city street, soft even patter. |
+| `amb_rain_stone` (2) | Heavy rain on a stone boulevard with water pouring from a gutter spout and splashing into a drain. |
+| `amb_fountain_small_01` | A small stone fountain with one thin stream of water falling into a full basin, clear and calm. |
+| `amb_fountain_square_01` | A large city square fountain: several jets and spouts pouring into a wide stone basin. |
+| `amb_market_calm_01` | A calm morning outdoor market in an old stone city: a few people talking quietly, a crate set down, footsteps on paving. |
+| `amb_market_busy_01` | A busy medieval outdoor market crowd: many voices bargaining, a seller calling far away, baskets and coins. |
+| `sfx_bell_tower` (2) | One single strike of a large deep bronze tower bell heard across a city, long natural decay. |
+| `sfx_bell_tower_peal` (2) | Three slow solemn strikes of one deep old bronze bell, far away, echoing between tall stone walls. |
 | `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |
