@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_stillmere_reed_sling_hand.glb" id="1_model"]
+[ext_resource type="Script" path="res://src/gameplay/player/equipment/sling_swing.gd" id="2_swing"]
+
+[node name="Swing" type="Node3D"]
+script = ExtResource("2_swing")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

@@ -170,3 +170,44 @@ func test_the_fairies_dance_at_dusk_and_leave_when_their_ring_is_trodden() -> vo
 		assert_float(fairy.position.y).is_greater(2.0)
 	evening.call(1.0, 7.0)
 	assert_int(ring.mood).is_equal(FairyRing.Mood.HIDDEN)
+
+
+## The little folk market stands under the bridge by day; at dusk its lanterns are lit and
+## a fairy minds each of three stalls, standing over the counter.
+func test_the_little_folk_market_opens_at_dusk() -> void:
+	var market := _world.get_node("Details/LittleFolkMarket") as LittleFolkMarket
+	market.set_process(false)
+	var stalls := market.find_children("marsh_stall_*", "MeshInstance3D", false, false)
+	assert_int(stalls.size()).is_equal(LittleFolkMarket.STALLS.size())
+	for stall: MeshInstance3D in stalls:
+		assert_object(stall.mesh).is_not_null()
+	assert_int(market.fairies.size()).is_equal(LittleFolkMarket.KEPT.size())
+	market.advance(1.0 / 30.0, 5.0, 12.0)
+	for fairy in market.fairies:
+		assert_bool(fairy.visible).is_false()
+	market.advance(1.0 / 30.0, 5.0, 19.0)
+	for fairy in market.fairies:
+		assert_bool(fairy.visible).is_true()
+
+
+## At dusk the false lights run round the bog; turning the cloak puts them out and shows the
+## true way, and by day all is still.
+func test_the_turned_cloak_breaks_the_false_lights() -> void:
+	var marsh := _world.get_node("Details/MarshLights") as MarshLights
+	marsh.set_process(false)
+	marsh.advance(0.1, null, 12.0)
+	marsh.turn(null)
+	assert_int(marsh.state).is_equal(MarshLights.State.ASLEEP)
+	marsh.advance(0.1, null, 19.0)
+	assert_int(marsh.state).is_equal(MarshLights.State.LURING)
+	assert_bool(marsh.way.visible).is_false()
+	marsh.turn(null)
+	assert_int(marsh.state).is_equal(MarshLights.State.TURNING)
+	for i in roundi(MarshLights.EFFECT_AT * 10.0) + 1:
+		marsh.advance(0.1, null, 19.0)
+	assert_int(marsh.state).is_equal(MarshLights.State.REVEALED)
+	assert_bool(marsh.way.visible).is_true()
+	for light in marsh.lights:
+		assert_bool(light.visible).is_false()
+	marsh.advance(0.1, null, 9.0)
+	assert_int(marsh.state).is_equal(MarshLights.State.ASLEEP)

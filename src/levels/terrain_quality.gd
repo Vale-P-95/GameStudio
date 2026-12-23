@@ -17,6 +17,56 @@ const DUAL_SCALE_REDUCTION := 0.25
 const DUAL_SCALE_NEAR := 30.0
 const DUAL_SCALE_FAR := 90.0
 
+## Where the four vertices around a pixel carry the same single texture and the same
+## anti-repetition cell, the plugin's four passes give one value: one is enough. Same picture.
+const ONE_GROUND := """
+bool one_ground_here(uint control, ivec3 index[4]) {
+	if (any(lessThan(ivec4(index[0].z, index[1].z, index[2].z, index[3].z), ivec4(0)))) {
+		return false;
+	}
+	float blend = DECODE_BLEND(control);
+	int base = DECODE_BASE(control);
+	int over = DECODE_OVER(control);
+	float away = length(v_vertex - v_camera_pos);
+	float far_factor = smoothstep(dual_scale_near, dual_scale_far, away);
+	int id = base;
+	if (base != over) {
+		if (blend <= 0.0) {
+			if (far_factor > 0.0 && over == dual_scale_texture) {
+				return false;
+			}
+		} else if (blend >= 1.0) {
+			if (far_factor > 0.0 && base == dual_scale_texture) {
+				return false;
+			}
+			id = over;
+		} else {
+			return false;
+		}
+	}
+	float control_scale = DECODE_SCALE(control);
+	float angle = DECODE_ANGLE(control);
+	vec2 turn = vec2(cos(angle), sin(angle));
+	float near_scale = _texture_uv_scale_array[id];
+	float far_scale = near_scale;
+	if (far_factor > 0.0 && id == dual_scale_texture) {
+		far_scale = near_scale * dual_scale_reduction;
+	}
+	vec4 first = vec4(0.0);
+	for (int i = 0; i < 4; i++) {
+		vec2 spot = fma(_region_locations[index[i].z], vec2(_region_size), vec2(index[i].xy));
+		spot = rotate_vec2(spot * _vertex_spacing * control_scale, turn);
+		vec4 cell = floor(vec4(spot * near_scale, spot * far_scale) + 0.5);
+		if (i == 0) {
+			first = cell;
+		} else if (cell != first) {
+			return false;
+		}
+	}
+	return true;
+}
+
+"""
 const STORYBOOK_HEAD := """#include "res://assets/art/shaders/ground_patches.gdshaderinc"
 uniform vec3 meadow_color : source_color = vec3(0.8, 0.65, 0.35);
 uniform vec2 meadow_band = vec2(40.0, 110.0);
@@ -179,7 +229,7 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 		)
 	)
 	var patched := Shader.new()
-	patched.code = _inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW))
+	patched.code = one_ground(_inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW)))
 	mat.shader_override = patched
 	for p in params:
 		mat.set_shader_param(p, params[p])
@@ -187,6 +237,38 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 	mat.set_shader_param("detail_metres", DETAIL_METRES)
 	mat.set_shader_param("detail_strength", DETAIL_STRENGTH)
 	mat.set_shader_param("detail_fade", DETAIL_FADE)
+
+
+## Lets the terrain shader do one texture pass where its four passes would all be equal
+## (flat meadows, roads). Returns the code untouched if the plugin's shader has changed.
+static func one_ground(code: String) -> String:
+	var struct_line := "	// Struct to accumulate all texture data."
+	var first_pass := "weights[3], index[3], control[3], t_weights[3]"
+	var other_passes := "if (bilerp) {\n		accumulate_material("
+	for needed: String in [
+		struct_line, first_pass, other_passes, "void fragment() {", "dual_scale_far"
+	]:
+		if not code.contains(needed):
+			push_warning("TerrainQuality: the terrain shader changed, it keeps its four passes")
+			return code
+	var steep := SIDE_VIEW.get_slice("<= ", 1)
+	var test := (
+		"""	bool one_ground = false;
+	if (bilerp && control[0] == control[3] && control[1] == control[3] && control[2] == control[3]
+			&& min(min(index_normal[0].y, index_normal[1].y),
+					min(index_normal[2].y, index_normal[3].y)) > %s) {
+		one_ground = one_ground_here(control[3], index);
+	}
+
+"""
+		% steep
+	)
+	code = code.replace("void fragment() {", ONE_GROUND + "void fragment() {")
+	code = code.replace(struct_line, test + struct_line)
+	code = code.replace(
+		first_pass, "one_ground ? 1.0 : weights[3], index[3], control[3], t_weights[3]"
+	)
+	return code.replace(other_passes, "if (bilerp && !one_ground) {\n		accumulate_material(")
 
 
 ## The plugin reads its region tables with index -1 past the border of the land: most drivers

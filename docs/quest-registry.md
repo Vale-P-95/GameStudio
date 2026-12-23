@@ -50,6 +50,7 @@ Registro delle missioni, nel formato della skill `quest-narrative-coherence`. La
 | S-VA2 | Le case nella roccia | discovery | Un messo della Cancelleria | Le Eight Vales | Ufficio del Correttore | Favore della Cancelleria, oppure appunti | M-07 iniziata | Nessuno |
 | S-ST1 | La pelle nascosta | side | Una donna del porto | I Narrows | Nessuna | Passage della selkie | M-10 iniziata | Nessuno |
 | S-ST2 | Costruito in una notte | timed | Un vecchio pescatore | I Narrows | Nessuna | Aiuto dei menehune per M-10 | M-10 iniziata | Nessuno |
+| S-PP1 | Le lanterne perdute | discovery | Nessuno (si trova) | Torbiera ovest di Stillmere, carro rotto | Nessuna | Appunti sulle fate | M-01 | Nessuno |
 | S-BA1 | La risata nel vento | escort | Un cacciatore | Il Floe | Nessuna | Passage del mahaha | M-11 iniziata | Nessuno |
 | S-BA2 | Più furbo dello stallo | side | Una famiglia assediata | Il Floe | Nessuna | Appunti, un oggetto del mestiere | M-11 iniziata | Nessuno |
 | S-CA1 | Monete nel vicolo | discovery | Nessuno: si trova | Scrivenhold | Nessuna | La via dei cunicoli per M-12 | Arrivo a Scrivenhold | Nessuno |
@@ -94,6 +95,7 @@ Nessuna moneta è ancora prevista: le ricompense sono Passage, inchiostro vivo, 
 | S-VA2 | Nessuna | Favore della Cancelleria, oppure appunti | Da definire |
 | S-ST1 | Nessuna | Passage della selkie | Da definire |
 | S-ST2 | Nessuna | Aiuto dei menehune per M-10 | Da definire |
+| S-PP1 | Nessuna | Appunti sulle fate | Da definire |
 | S-BA1 | Nessuna | Passage del mahaha | Da definire |
 | S-BA2 | Nessuna | Appunti, un oggetto del mestiere | Da definire |
 | S-CA1 | Nessuna | La via dei cunicoli per M-12 | Da definire |

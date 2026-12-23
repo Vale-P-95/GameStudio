@@ -19,3 +19,4 @@ stamina_cost = 0.0
 reach = 22.0
 cooldown = 8.0
 aim_cutoff = 0.8
+follow_ups = Array[StringName]([&"h_stomp"])

@@ -1,0 +1,24 @@
+{
+  "questId": "S-PP1",
+  "name": "Le lanterne perdute",
+  "type": "Side",
+  "questKind": "discovery",
+  "goal": "Le luci false fanno girare in tondo: rivoltare il mantello, seguire il filo d'inchiostro e ritrovare le lanterne di baccello delle fate",
+  "offer": {
+    "giverNpcId": null,
+    "note": "Nessuno la dà a parole: si trova nella torbiera dell'ovest, dal tramonto all'alba (le fate non parlano)"
+  },
+  "prerequisites": [{"type": "QuestState", "questId": "M-01", "state": "Active"}],
+  "stages": [
+    {
+      "stageId": "s_pp1_s1",
+      "completionMode": "All",
+      "objectives": [
+        {"objectiveId": "s_pp1_turn", "type": "Custom", "description": "Rivolta il mantello mentre le luci ti fanno girare"},
+        {"objectiveId": "s_pp1_find", "type": "Discover", "description": "Segui il filo d'inchiostro fino alle lanterne presso il carro rotto"}
+      ]
+    }
+  ],
+  "rewards": [{"type": "Narrative", "description": "Appunti sulle fate"}],
+  "isFailable": false
+}
