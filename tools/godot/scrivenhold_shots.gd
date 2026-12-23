@@ -8,17 +8,17 @@ extends Node
 const LEVEL := "res://src/levels/scrivenhold/scrivenhold_world.tscn"
 const VIEWS := {
 	# As in the two concepts: the avenue on a wet night, the market on a golden morning.
-	"viale": [Vector3(1.5, 2.2, 86.0), Vector3(-1.0, 9.0, 40.0), 62.0, "22.0"],
+	"viale": [Vector3(1.5, 2.2, 81.0), Vector3(-0.8, 12.6, 40.0), 58.0, "22.0"],
 	"viale_alto": [Vector3(1.5, 46.0, 118.0), Vector3(1.5, 4.0, 10.0), 50.0, "22.0"],
-	"mercato": [Vector3(56.5, 8.5, 84.0), Vector3(45.0, 4.5, 58.0), 66.0, "9.5"],
+	"mercato": [Vector3(47.8, 8.0, 83.6), Vector3(43.8, 3.6, 67.0), 75.0, "9.5"],
 	"mercato_alto": [Vector3(66.0, 38.0, 104.0), Vector3(46.0, 2.0, 52.0), 52.0, "9.5"],
 	"porta": [Vector3(6.0, 2.0, 138.0), Vector3(1.5, 12.0, 90.0), 70.0, "18.0"],
 	"arrivo": [Vector3(20.0, 2.0, 206.0), Vector3(4.0, 14.0, 60.0), 62.0, "18.0"],
 	"chiusa": [Vector3(-6.0, 1.8, 66.0), Vector3(-10.0, 2.6, 52.0), 74.0, "22.0"],
-	"piazza": [Vector3(3.0, 1.9, -18.0), Vector3(0.5, 21.0, -50.0), 78.0, "22.0"],
+	"piazza": [Vector3(3.0, 1.9, 4.0), Vector3(0.5, 25.0, -30.0), 78.0, "22.0"],
 	"giardino": [Vector3(58.0, 2.2, 15.5), Vector3(43.0, 10.0, 36.0), 76.0, "9.5"],
-	"corte": [Vector3(46.0, 1.9, 69.5), Vector3(50.0, 6.0, 44.0), 78.0, "9.5"],
-	"fontana": [Vector3(41.5, 1.8, 78.5), Vector3(47.0, 4.0, 52.0), 78.0, "9.5"],
+	"corte": [Vector3(47.2, 1.9, 63.6), Vector3(39.0, 5.0, 50.0), 78.0, "9.5"],
+	"fontana": [Vector3(37.2, 1.9, 77.4), Vector3(46.5, 3.9, 68.0), 78.0, "9.5"],
 	"giorno": [Vector3(4.0, 1.8, 50.0), Vector3(-2.0, 10.0, 10.0), 76.0, "9.5"],
 	"citta": [Vector3(-120.0, 70.0, 170.0), Vector3(20.0, 0.0, 10.0), 50.0, "16.0"],
 }
@@ -92,7 +92,8 @@ func _set_light(world: ScrivenholdWorld, light: String) -> void:
 		world.apply_preset(light)
 		return
 	var cycle := world.get_node("DayNightCycle") as DayNightCycle
-	world.apply_preset("hold_noon")
+	var night := light.to_float() > 19.0 or light.to_float() < 5.5
+	world.apply_preset("hold_night" if night else "hold_noon")
 	cycle.day_minutes = 0.0
 	for i in 2:  # the cycle sees the preset and jumps to its hour: set ours after that
 		await get_tree().process_frame

@@ -1,7 +1,7 @@
 # Interni di Hollow Plains (22/12/2026)
 
-Trentasei stanze arredate per ventuno edifici, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
-`assets/art/concept/environments/hollow-plains-interni-*.jpg`. Ogni piano è una stanza a sé. Le misure seguono l'edificio visto
+Sessanta stanze arredate: trentasei per ventuno edifici di Hollow Plains, ventidue (`marsh_*`) per le case di Stillmere e due (`floe_*`) per la costa di Floe, più gli arredi sciolti di `furniture/`, fatti in Blender senza crediti dalle tavole
+`assets/art/concept/environments/hollow-plains-interni-*.jpg`, `stillmere-interni-*.jpg` e `floe-interni-*.jpg`. Ogni piano è una stanza a sé. Le misure seguono l'edificio visto
 da fuori, con un po' di respiro in più; finestre, botole, abbaini e grate stanno dove sono all'esterno. Fucina e carradore da
 fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vetri in alto. Il livello di riferimento, approvato da Valerio, è la sala comune della locanda.
 
@@ -43,6 +43,39 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `house_courtyard` | Casa a corte | 7,6 x 6,8 x 3,0 | 301.169 | 54 | fuori |
 | `house_bridge` | Casa ponte | 8,8 x 3,9 x 3,8 | 248.417 | 25 | fuori |
 | `house_wavy` | Casa onda | 8,4 x 5,5 x 3,5 | 355.781 | 43 | fuori |
+| `marsh_net_shop` | Casa a due piani, retaio | 7,0 x 5,5 x 2,8 | 254.525 | 29 | fuori |
+| `marsh_net_home` | Casa a due piani, abitazione del retaio | 7,4 x 5,7 x 5,0 | 244.368 | 37 | fuori |
+| `marsh_reed_shop` | Seconda casa a due piani, cestaio | 7,0 x 5,5 x 2,8 | 223.733 | 24 | fuori |
+| `marsh_reed_home` | Seconda casa a due piani, abitazione del cestaio | 7,4 x 5,7 x 5,0 | 274.831 | 23 | fuori |
+| `marsh_boat_house` | Casa ricavata da una barca | 8,3 x 5,1 x 3,6 | 164.485 | 33 | fuori |
+| `marsh_boat_yard` | Cantiere delle barche | 9,9 x 6,8 x 4,6 | 224.939 | 19 | fuori |
+| `marsh_boatmen_hall` | Sala dei barcaioli | 9,9 x 7,5 x 5,6 | 300.385 | 32 | fuori |
+| `marsh_gran_house` | Casa della nonna | 7,3 x 6,2 x 5,1 | 227.893 | 39 | fuori |
+| `marsh_oldest_house` | La casa più antica | 7,3 x 6,2 x 4,9 | 357.441 | 34 | fuori |
+| `marsh_fisher_cabin` | Casetta del pescatore | 5,7 x 5,5 x 4,6 | 210.089 | 29 | fuori |
+| `marsh_watch_room` | Torre di vedetta, stanza in cima | 6,1 x 6,1 x 4,8 | 152.546 | 23 | fuori |
+| `marsh_cobbler_cabin` | Casetta del ciabattino | 5,7 x 5,5 x 4,6 | 238.849 | 30 | fuori |
+| `marsh_smoke_hall` | Affumicatoio | 8,3 x 6,2 x 3,5 | 261.666 | 26 | fuori |
+| `marsh_smoke_home` | Affumicatoio, casa accanto | 9,4 x 6,2 x 5,1 | 279.384 | 43 | fuori |
+| `marsh_herb_house` | Casa delle erbe | 7,3 x 6,2 x 5,1 | 252.871 | 27 | fuori |
+| `marsh_pickle_hall` | Bottega dei sottaceti | 8,3 x 6,2 x 3,5 | 328.789 | 30 | fuori |
+| `marsh_pickle_home` | Casa sopra i sottaceti | 9,4 x 6,2 x 5,1 | 210.336 | 59 | fuori |
+| `marsh_whistle_cabin` | Casetta del fischiettaio | 5,7 x 5,5 x 4,6 | 192.021 | 24 | fuori |
+| `marsh_candle_cabin` | Casetta della candelaia | 5,7 x 5,5 x 4,6 | 203.085 | 36 | fuori |
+| `marsh_duck_cabin` | Casetta delle anatre | 5,7 x 5,5 x 4,6 | 186.818 | 24 | fuori |
+| `marsh_wash_shop` | Lavanderia | 7,0 x 5,5 x 2,8 | 150.709 | 29 | fuori |
+| `marsh_wash_home` | Casa sopra la lavanderia | 7,4 x 5,7 x 5,0 | 256.873 | 34 | fuori |
+| `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,3 x 6,0 x 3,5 | 242.043 | 30 | fuori |
+| `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,7 x 7,7 x 4,4 | 272.611 | 14 | fuori |
+
+## Misure: tutto sta su Wren
+
+Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio del 23/12/2026 (REGOLE §3.11): oggetti e stanze in proporzione a Wren, con molto pavimento libero.
+
+- **Pavimento comodo.** `walk` misura a piedi il pavimento raggiungibile dall'arrivo. Con mezzo metro abbondante attorno (raggio 0,55 m) ne servono almeno 6 m². Sotto i 5 m² la stanza è stretta.
+- **Si allarga il guscio, non i mobili.** `tools/blender/hollow_plains_interior_space.py` allarga muri, pavimento, tetto, porte e finestre. I mobili tengono la loro misura e seguono il muro a cui sono appoggiati: si apre il centro.
+- **La casa vista da fuori cresce uguale.** Stillmere: 1,3 in pianta e 1,15 in altezza (`HOUSE_GROW` in `gen_layout.py`). Floe: 1,3 (`GROWN` in `gen_camp.py`).
+- Le stanze di Hollow Plains hanno ancora le misure di prima: sono le prossime.
 
 ## Uso in Godot
 
@@ -88,3 +121,13 @@ Fuoco della locanda con lingue più profonde attorno ai ciocchi e braci più lar
 nella tavola 4.
 
 Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.jpg`.
+
+## Porte dei livelli
+
+`InteriorVisits` (`src/levels/interiors/interior_visits.gd`) porta Wren dentro e fuori: la stanza si costruisce quando si entra e si libera quando si esce, quindi all'aperto non pesa.
+
+- **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
+- **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
+- **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
+
+`step` è la distanza dall'anta a cui sta Wren (1,1 m se manca): sui ballatoi stretti va ridotta, altrimenti finisce oltre la ringhiera.

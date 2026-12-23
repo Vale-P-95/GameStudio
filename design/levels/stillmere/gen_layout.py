@@ -319,9 +319,9 @@ def doors(piece):
 def level_pieces():
     """Moduli appoggiati sul terreno: nome, posizione, rotazione y in gradi, scala y."""
     out = []
-    def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0, pitch=0.0):
+    def add(piece, x, y, z, yaw, sy=1.0, solid=True, lift=0.0, pitch=0.0, wide=1.0):
         out.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2), yaw=round(yaw, 2),
-                        sy=sy, solid=solid, lift=lift, pitch=pitch, doors=doors(piece)))
+                        sy=sy, **(dict(wide=wide) if wide != 1.0 else {}), solid=solid, lift=lift, pitch=pitch, doors=doors(piece)))
     dx, dz = BRIDGE_B[0] - BRIDGE_A[0], BRIDGE_B[1] - BRIDGE_A[1]
     length = math.hypot(dx, dz)
     ux, uz = dx / length, dz / length
@@ -358,6 +358,24 @@ def level_pieces():
     return out
 
 
+# Case a misura di Wren (regola di Valerio, 23/12/2026): crescono in pianta e in altezza, il
+# fronte e il piano da cui si entra restano dove sono.
+HOUSE_GROW = (1.3, 1.15)
+HOUSE_FRONT = {"marsh_house_two": 3.4, "marsh_boat_house": 3.3, "marsh_house_gable": 3.3,
+               "marsh_house_small": 3.0, "marsh_smokehouse": 4.4, "marsh_boat_shop": 3.8,
+               "marsh_watchtower": 2.9}
+HOUSE_PORCH = {"marsh_house_two": 1.2, "marsh_smokehouse": 1.2}  # ballatoio basso: resta alla sua quota
+
+
+def add_house(add, piece, x, y, z, yaw, deck=0.0):
+    """Posa una casa ingrandita; deck = quota, sullo zero del pezzo, del piano su cui poggia."""
+    wide, tall = HOUSE_GROW
+    back = HOUSE_FRONT[piece] * (wide - 1.0)
+    deck = HOUSE_PORCH.get(piece, deck)
+    add(piece, x - math.sin(math.radians(yaw)) * back, y - deck * (tall - 1.0),
+        z - math.cos(math.radians(yaw)) * back, yaw, tall, wide=wide)
+
+
 # ------------------------------------------------------- villaggio a terra
 def ground_y(x, z):
     """Quota dei moduli a terra: terrazza, oppure suolo del villaggio piu i dossi."""
@@ -382,7 +400,7 @@ def land_village(add):
         ("marsh_house_two", -232, 126, 90), ("marsh_house_small", -196, 112, -90),
         ("marsh_house_gable", -205, 86, -90),
     ]:
-        add(piece, float(x), ground_y(x, z), float(z), float(yaw))
+        add_house(add, piece, float(x), ground_y(x, z), float(z), float(yaw))
     for piece, x, z, yaw in [
         ("marsh_fish_rack", -218, 103, 10), ("marsh_net_rack", -218, 97, 80),
         ("marsh_net_rack", -213, 108, -25), ("marsh_laundry", -240, 66, 0),
@@ -416,6 +434,7 @@ def land_village(add):
 # Quota dei moduli: il piano dei pontili e a 0.6 m sul loro zero, quindi 0.35 lo porta
 # a 1.075, la quota delle tavole del molo (altrimenti al ritorno c'e uno scalino).
 PIER_Y = 0.475
+PIER_DECK = 0.6
 PIER_Z = 72.0
 
 
@@ -430,18 +449,18 @@ def stilt_village(add):
                  (-158, 74.6), (-149, 74.6), (-138, 74.6)]:
         add("marsh_pier_4", float(x), PIER_Y, z, 90.0)
     # case fitte, ballatoi a 2-4 m l'uno dall'altro come nel concept
-    add("marsh_house_two", -162.0, PIER_Y, 65.0, 0.0)
-    add("marsh_boat_house", -151.0, PIER_Y, 64.3, 0.0)
-    add("marsh_house_gable", -139.5, PIER_Y, 64.0, -10.0)
-    add("marsh_house_small", -158.0, PIER_Y, 77.0, 180.0)
-    add("marsh_smokehouse", -149.0, PIER_Y, 78.2, 180.0)
-    add("marsh_house_small", -138.5, PIER_Y, 77.0, 165.0)
+    add_house(add, "marsh_house_two", -162.0, PIER_Y, 65.0, 0.0, PIER_DECK)
+    add_house(add, "marsh_boat_house", -151.0, PIER_Y, 64.3, 0.0, PIER_DECK)
+    add_house(add, "marsh_house_gable", -139.5, PIER_Y, 64.0, -10.0, PIER_DECK)
+    add_house(add, "marsh_house_small", -158.0, PIER_Y, 77.0, 180.0, PIER_DECK)
+    add_house(add, "marsh_smokehouse", -149.0, PIER_Y, 78.2, 180.0, PIER_DECK)
+    add_house(add, "marsh_house_small", -138.5, PIER_Y, 77.0, 165.0, PIER_DECK)
     add("marsh_catwalk_6", -156.8, PIER_Y, 63.0, 90.0)
     add("marsh_catwalk_6", -144.6, PIER_Y, 63.0, 90.0)
     # torre di vedetta subito dietro, su un tratto di pontile in diagonale: la sua
     # piattaforma e a 0.9 m, 0.3 sopra il piano dei pontili
     add("marsh_pier_4", -131.0 + 2.0 * 0.7071, PIER_Y, 73.0 + 2.0 * 0.7071, 45.0)
-    add("marsh_watchtower", -125.8, PIER_Y - 0.3, 78.2, -135.0)
+    add_house(add, "marsh_watchtower", -125.8, PIER_Y - 0.3, 78.2, -135.0, 0.9)
     deck = PIER_Y + 0.6
     add("marsh_net_rack", -168.0, deck, 68.3, 0.0)
     add("marsh_laundry", -156.3, deck, 69.0, 0.0, solid=False)

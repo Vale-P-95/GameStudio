@@ -1,6 +1,6 @@
 # Piano: come spostarsi senza andare sempre a piedi
 
-> **Stato: APPROVATO da Valerio il 23/12/2026 (D-062): A1 guide dei rifugi, A2 strada conosciuta, T1 pagina del viaggio.** Le altre idee restano proposte. Niente di quanto segue è ancora costruito. La trama è sospesa: si usa solo quello che i documenti contengono già.
+> **Stato: APPROVATO da Valerio il 23/12/2026 (D-062): A1 guide dei rifugi, A2 strada conosciuta, T1 pagina del viaggio.** Le altre idee restano proposte. A1, A2 e T1 sono costruite in `src/` (A2 si attiva quando c’è la corsa veloce di Wren); le altre idee non sono costruite. La trama è sospesa: si usa solo quello che i documenti contengono già.
 
 ## 1. Com'è oggi
 

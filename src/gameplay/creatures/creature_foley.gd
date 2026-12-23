@@ -12,7 +12,7 @@ const SOUNDS: Array[StringName] = [&"hurt", &"step", &"spine_break", &"dish_spil
 ## Metres between two footsteps of a body without a skeleton (those with one
 ## step when their feet come down).
 const STRIDES: Dictionary[StringName, float] = {
-	&"hodag": 2.2, &"kappa": 0.9, &"humbaba": 3.6, &"tarantasio": 0.0
+	&"hodag": 2.2, &"kappa": 0.9, &"humbaba": 3.6, &"tarantasio": 0.0, &"mapinguari": 1.1
 }
 
 const TELL_DIR := "res://audio/sfx/sfx_tell_%s_%s_01.wav"

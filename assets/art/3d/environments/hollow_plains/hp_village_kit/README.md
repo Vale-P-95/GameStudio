@@ -448,8 +448,8 @@ Aperture, in coordinate Godot del pezzo (fronte +Z), per collegare gli interni:
 |---|---|---|---|
 | `floe_hull_shed` | 0; 0; 3,1 | 3,0 x 2,4 | già modellato, si entra senza cambio di scena |
 | `floe_snowbank_den` | 0; 0; 2,4 | 1,2 x 1,5 | già modellato; il cunicolo finisce a z 0,9 |
-| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | da fare; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
-| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | da fare; portello chiuso, soglia a filo di terra |
+| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | stanza `floe_outpost_room`; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
+| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | stanza `floe_ice_cellar`; portello chiuso, soglia a filo di terra |
 
 Il pontile parte dal bordo della banchisa: prima `floe_jetty_300` col centro 1,2 m oltre il bordo, poi un modulo ogni 3 m e la testata in fondo. La collisione del piano è una lastra continua da un modulo all'altro. Per appoggiarlo più in alto, `floe_jetty_ramp` va girata di 180 gradi all'attacco e il pontile alzato di 0,5 m.
 
@@ -592,6 +592,8 @@ In `../../scrivenhold/`, script `city.py` (e `avenue.py` per il palazzo con andr
 | `hold_cobbles_400` | cubetti del viale, si affianca senza giunti; `_b` seconda versione. Senza collisione | 4,0 x 4,1 x 0,5 | 3.049 / 336 / 63 |
 | `hold_kerb_400` | cordolo fra carreggiata e marciapiede, senza collisione | 1,0 x 4,0 x 0,5 | 197 / 112 / 45 |
 | `hold_palazzo_800_arch` | palazzo con androne passante largo 3 m | 8,9 x 6,7 x 17,9 | 60.785 / 13.978 / 6.892 |
+| `hold_palazzo_800_bay` | palazzo con bovindo e timpano, pietra calda, imposte rosso cera, gronda a 11,8 m | 9,0 x 7,0 x 16,7 | 66.800 / 15.300 / 7.800 |
+| `hold_palazzo_800_tall` | palazzo alto in pietra grigio azzurra, balcone lungo, balaustra sul tetto, due stendardi, gronda a 14,9 m | 9,1 x 6,7 x 19,8 | 73.300 / 17.100 / 8.100 |
 | `hold_palazzo_end` | testata di pietra di una fila di palazzi, origine sul giunto | 1,6 x 5,6 x 18,2 | 22.726 / 6.859 / 4.148 |
 | `hold_rampart_160` | muro di terrazza con balaustra, dislivello 1,6 m | 4,0 x 1,6 x 2,7 | 2.269 / 994 / 368 |
 | `hold_rampart_300` | come sopra, 3 m; `_b` seconda versione | 3,8 x 1,6 x 4,3 | 2.773 / 1.238 / 519 |

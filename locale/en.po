@@ -1198,3 +1198,72 @@ msgstr "High"
 
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
+
+msgid "UI.TRAVEL.OPEN"
+msgstr "Ask the guides"
+
+msgid "UI.TRAVEL.TITLE"
+msgstr "Where to?"
+
+msgid "UI.TRAVEL.PURSE"
+msgstr "The guide asks {fare} coins. You have {coins}."
+
+msgid "UI.TRAVEL.STAY"
+msgstr "Stay here"
+
+msgid "UI.TRAVEL.LAND.STILLMERE"
+msgstr "Stillmere"
+
+msgid "UI.TRAVEL.LAND.CEDAR_DEEP"
+msgstr "Cedar Deep"
+
+msgid "UI.TRAVEL.LAND.HOLLOW_PLAINS"
+msgstr "Hollow Plains"
+
+msgid "UI.TRAVEL.LAND.EIGHT_VALES"
+msgstr "Eight Vales"
+
+msgid "UI.TRAVEL.LAND.FLOE"
+msgstr "The Floe"
+
+msgid "UI.TRAVEL.REFUGE.S04f"
+msgstr "Reading Fire"
+
+msgid "UI.TRAVEL.REFUGE.S06f"
+msgstr "Woodcutters' Fire"
+
+msgid "UI.TRAVEL.REFUGE.S08a"
+msgstr "Drover's Camp"
+
+msgid "UI.TRAVEL.REFUGE.S09c"
+msgstr "Shrine Lantern"
+
+msgid "UI.TRAVEL.REFUGE.C02a"
+msgstr "The Refuge"
+
+msgid "UI.TRAVEL.REFUGE.C03c"
+msgstr "Yard Fire"
+
+msgid "UI.TRAVEL.REFUGE.C06b"
+msgstr "Camp Fire"
+
+msgid "UI.TRAVEL.REFUGE.C08a"
+msgstr "Hunter's Hollow"
+
+msgid "UI.TRAVEL.REFUGE.V03"
+msgstr "Traveller's Shelter"
+
+msgid "UI.TRAVEL.REFUGE.V10"
+msgstr "Village Rest"
+
+msgid "UI.TRAVEL.REFUGE.I04"
+msgstr "Bone Hall"
+
+msgid "UI.TRAVEL.REFUGE.HP05b"
+msgstr "Cellar Rest"
+
+msgid "UI.TRAVEL.REFUGE.HP06b"
+msgstr "East Road Shelter"
+
+msgid "UI.TRAVEL.REFUGE.HP09"
+msgstr "The Shelter"
