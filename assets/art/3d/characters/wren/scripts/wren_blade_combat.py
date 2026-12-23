@@ -1611,6 +1611,196 @@ for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for clip, clip_keys in {**wren_pole_keys.CLIPS, **wren_sling_keys.CLIPS, **wren_arms_keys.CLIPS}.items():
     record(clip, keyed_free(clip_keys))
+# Posture pass over every clip but the gaits: the hand is turned back towards the
+# line of the forearm and the knee stays over the foot. Only the frames past these
+# limits change. Bows keep their hands: turning one would move the aim.
+WRIST_LINE = 35.0
+KNEE_IN = 0.035  # metres the knee may sit inside the hip-ankle line
+AIMED = ("Bow", "Crossbow")
+TWO_HANDED = ("Pole_", "Maul_")  # the left hand stays where it was on the shaft
+
+
+def wrist_excess(side):
+    hand = PB["DEF-hand." + side].head
+    out = PB["DEF-f_middle.01." + side].head - hand
+    return math.degrees((hand - PB["DEF-forearm." + side].head).angle(out)) - WRIST_LINE
+
+
+def knee_turn(side):
+    """Smallest turn of the leg about hip-ankle that keeps the knee over the foot."""
+    start = PB["DEF-thigh." + side].head
+    joint, tip = PB["DEF-shin." + side].head, PB["DEF-foot." + side].head
+    hips = PB["DEF-hips"].matrix.to_3x3() @ B["DEF-hips"].matrix_local.to_3x3().inverted()
+    axis = (tip - start).normalized()
+    sign = 1.0 if side == "L" else -1.0
+
+    def outward(degrees):
+        knee = Matrix.Rotation(math.radians(degrees), 3, axis) @ (joint - start)
+        thigh, leg = hips.inverted() @ knee, hips.inverted() @ (tip - start)
+        return (thigh - leg * (thigh.dot(leg) / leg.dot(leg))).x * sign
+
+    if outward(0) >= -KNEE_IN:
+        return 0.0
+    turns = sorted(range(-32, 33, 4), key=abs)
+    good = [t for t in turns if outward(t) >= -KNEE_IN]
+    return float(good[0] if good else max(turns, key=outward))
+
+
+def swivel(upper, lower, end, degrees):
+    """Turn a whole limb about its root-to-tip line; the tip keeps its pose."""
+    tip = PB[end].head.copy()
+    held = PB[end].matrix.to_3x3()
+    turn = Matrix.Rotation(math.radians(degrees), 3, (tip - PB[upper].head).normalized())
+    for name in (upper, lower):
+        basis = turn @ PB[name].matrix.to_3x3()
+        place(name, basis, None if name == upper else PB[upper].tail.copy())
+        update()
+    place(end, held, PB[lower].tail.copy())
+    update()
+
+
+def move_wrist(side, target):
+    """Carry the wrist to `target` by bending the elbow and turning the shoulder
+    from the current pose, so neither bone picks up any new roll."""
+    upper, fore = "DEF-upper_arm." + side, "DEF-forearm." + side
+    start, joint = PB[upper].head.copy(), PB[fore].head.copy()
+    tip = PB["DEF-hand." + side].head.copy()
+    a, b = (joint - start).length, (tip - joint).length
+    reach = max(min((target - start).length, (a + b) * 0.999), abs(a - b) * 1.001)
+    inner = math.acos(max(min((a * a + b * b - reach * reach) / (2 * a * b), 1.0), -1.0))
+    now = (start - joint).angle(tip - joint)
+    axis = (start - joint).cross(tip - joint).normalized()
+    opened = Matrix.Rotation(inner - now, 3, axis)
+    reached = joint + opened @ (tip - joint)
+    turn = (reached - start).rotation_difference(target - start).to_matrix()
+    forearm = turn @ opened @ PB[fore].matrix.to_3x3()
+    place(upper, turn @ PB[upper].matrix.to_3x3())
+    update()
+    place(fore, forearm, PB[upper].tail.copy())
+    update()
+
+
+def follow_shaft(held, last, first):
+    """Put the left hand back on the shaft at `held`, rolled round it as far as its
+    wrist likes (a fist can sit at any angle round a haft). Returns that roll."""
+    parts = ["DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L"]
+    knuckle = held @ (B[parts[2]].matrix_local.inverted() @ B["DEF-f_middle.01.L"].head_local)
+    palm = (held.translation + knuckle) * 0.5
+    right = (PB["DEF-hand.R"].head + PB["DEF-f_middle.01.R"].head) * 0.5
+    shaft = (palm - right).normalized()
+    elbow = PB[parts[1]].head.copy()
+
+    before = {n: PB[n].matrix_basis.copy() for n in parts}
+    rest = B[parts[1]].matrix_local.to_3x3().inverted() @ B[parts[2]].matrix_local.to_3x3()
+
+    def pose(degrees):
+        for n in parts:
+            PB[n].matrix_basis = before[n]
+        update()
+        turn = Matrix.Rotation(math.radians(degrees), 3, shaft)
+        wrist = palm + turn @ (held.translation - palm)
+        move_wrist("L", wrist)
+        place(parts[2], turn @ held.to_3x3(), PB[parts[1]].tail.copy())
+        update()
+
+    def cost(degrees):
+        pose(degrees)
+        fore, hand = PB[parts[1]].matrix.to_3x3(), PB[parts[2]].matrix.to_3x3()
+        q = (rest.inverted() @ fore.inverted() @ hand).to_quaternion()
+        twist = abs(math.degrees(math.remainder(2.0 * math.atan2(q.y, q.w), 2 * math.pi)))
+        return (max(wrist_excess("L"), 0.0) + max(twist - 42.0, 0.0)
+                + 0.03 * abs(degrees) + 0.2 * abs(degrees - last))
+
+    best = min(range(-180, 181, 10), key=cost)
+    if not first:
+        best = last + max(min(best - last, 14.0), -14.0)
+    pose(best)
+    return best
+
+
+def eased(values):
+    """Spread each correction over its neighbours so nothing snaps into place."""
+    n = len(values)
+    wide = [max(values[max(i - 3, 0):i + 4], key=abs) for i in range(n)]
+    for _ in range(2):
+        wide = [sum(wide[max(i - 2, 0):i + 3]) / len(wide[max(i - 2, 0):i + 3]) for i in range(n)]
+    return wide
+
+
+def tidy(action):
+    scene = bpy.context.scene
+    rig.animation_data.action = action
+    rig.animation_data.action_slot = action.slots[0]
+    frames = range(int(action.frame_range[0]), int(action.frame_range[1]) + 1)
+    poses, turns = [], []
+    for f in frames:
+        scene.frame_set(f)
+        poses.append({n: PB[n].matrix_basis.copy() for n in ORDER})
+    rig.animation_data.action = None
+
+    def show(posed):
+        for n in ORDER:
+            PB[n].matrix_basis = posed[n]
+        update()
+
+    for posed in poses:
+        show(posed)
+        turns.append([(max(wrist_excess(side), 0.0), 0.0 if action.name == "Bow" else knee_turn(side))
+                      for side in "LR"])
+    aimed = action.name.startswith(AIMED)
+    hands = [eased([t[i][0] for t in turns]) for i in range(2)]
+    legs = [eased([t[i][1] for t in turns]) for i in range(2)]
+    changed = []
+    spun = 0.0
+    for k, posed in enumerate(poses):
+        show(posed)
+        names = []
+        grip = None
+        if action.name.startswith(TWO_HANDED):
+            grip = PB["DEF-hand.R"].matrix.inverted() @ PB["DEF-hand.L"].matrix
+        for i, side in enumerate("RL"):
+            i = 1 - i  # the weapon hand first, the other follows it
+            if side == "L" and grip is not None:
+                if wrist_excess("L") > 0.0 or "DEF-hand.R" in names or abs(spun) > 1.0:
+                    held = PB["DEF-hand.R"].matrix @ grip
+                    parts = ["DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L"]
+                    spun = follow_shaft(held, spun, k == 0)
+                    names += parts
+            if abs(legs[i][k]) > 0.5:
+                parts = [f"DEF-{b}.{side}" for b in ("thigh", "shin", "foot")]
+                swivel(*parts, legs[i][k])
+                names += parts
+            if hands[i][k] > 0.5 and not aimed and not (side == "L" and grip is not None):
+                hand = PB["DEF-hand." + side]
+                out = PB["DEF-f_middle.01." + side].head - hand.head
+                turn = out.rotation_difference(hand.head - PB["DEF-forearm." + side].head)
+                part = min(hands[i][k] / max(math.degrees(turn.angle), 1.0), 1.0)
+                place(hand.name, Quaternion().slerp(turn, part).to_matrix() @ hand.matrix.to_3x3())
+                update()
+                names.append(hand.name)
+        changed.append({n: (PB[n].matrix_basis.to_quaternion(), PB[n].matrix_basis.to_translation())
+                        for n in set(names)})
+    touched = set().union(*changed)
+    if not touched:
+        return
+    rig.animation_data.action = action
+    rig.animation_data.action_slot = action.slots[0]
+    for n in touched:
+        previous = None
+        for k, f in enumerate(frames):
+            q, at = changed[k].get(n) or (poses[k][n].to_quaternion(), poses[k][n].to_translation())
+            if previous is not None and previous.dot(q) < 0:
+                q.negate()
+            previous = q.copy()
+            PB[n].rotation_quaternion, PB[n].location = q, at
+            PB[n].keyframe_insert("rotation_quaternion", frame=f)
+            PB[n].keyframe_insert("location", frame=f)
+    rig.animation_data.action = None
+
+
+for action in sorted(bpy.data.actions, key=lambda a: a.name):
+    if not action.name.startswith("Gait_"):
+        tidy(action)
 for pb in PB:
     pb.matrix_basis = Matrix.Identity(4)
 rig.animation_data.action = None
