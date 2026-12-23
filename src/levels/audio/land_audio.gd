@@ -27,6 +27,10 @@ extends Node
 ## How far music and ambience drop at the edge of a Warden's arena (I-10).
 @export var approach_drop_db := -30.0
 
+## Level change of the land bed while Wren is inside a house.
+@export var indoor_drop_db := -14.0
+
+var _indoors := false
 var _approach := 0.0
 var _wait := 0.0
 var _hush: Tween
@@ -84,9 +88,20 @@ func set_approach(amount: float) -> void:
 	if is_equal_approx(amount, _approach):
 		return
 	_approach = amount
-	_ambience_player.volume_db = ambience_volume_db + approach_drop_db * amount
+	_ambience_player.volume_db = _bed_volume_db()
 	if _music_player.playing and (_hush == null or not _hush.is_running()):
 		_music_player.volume_db = music_volume_db + approach_drop_db * amount
+
+
+## Behind walls the land is heard from far.
+func set_indoors(inside: bool) -> void:
+	_indoors = inside
+	_ambience_player.volume_db = _bed_volume_db()
+
+
+func _bed_volume_db() -> float:
+	var walls := indoor_drop_db if _indoors else 0.0
+	return ambience_volume_db + approach_drop_db * _approach + walls
 
 
 func is_music_playing() -> bool:

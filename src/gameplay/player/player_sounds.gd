@@ -11,7 +11,7 @@ const TAKES := {
 	&"wren_step_wood": 2,
 	&"wren_step_stone": 2,
 	&"wren_step_mud": 2,
-	&"wren_step_water": 3,
+	&"wren_step_water": 2,
 	&"wren_swim_stroke": 3,
 	&"wren_dodge": 1,
 	&"wren_swing_light": 1,
@@ -73,7 +73,17 @@ const STONE_WORDS: Array[String] = [
 	"well",
 	"threshing",
 ]
-## Metres walked between two footsteps.
+## Seconds from the start of each whoosh to its loudest part: it starts this
+## much before the blow, so the two are heard and seen together.
+const SWING_LEAD: Dictionary[StringName, float] = {
+	&"wren_swing_light": 0.03, &"wren_swing_heavy": 0.14
+}
+## Hands of Wren's skeleton, to find the blow inside a swing clip.
+const HANDS: Array[String] = ["DEF-hand.L", "DEF-hand.R"]
+## Seconds after a landing when the feet settling make no step.
+const LANDING_HOLD := 0.25
+## Metres walked between two swimming strokes, or two footsteps of a body
+## without a skeleton.
 const STRIDE := 1.6
 const SPRINT_STRIDE := 2.2
 ## Falls shorter than this make no landing sound.
@@ -89,6 +99,11 @@ var _last_state := Player.State.MOVE
 var _last_attack: AttackData
 var _sling_fired := false
 var _fall_speed := 0.0
+var _contacts: FootContacts
+var _step_hold := 0.0
+var _swing: StringName = &""
+var _swing_at := 0.0
+var _strikes: Dictionary[Animation, float] = {}
 var _counter_left := 0.0
 
 @onready var player := get_parent() as Player
@@ -117,6 +132,10 @@ func _listen() -> void:
 	player.health.damaged.connect(_on_damaged)
 	player.hitbox.hit_confirmed.connect(_on_hit_confirmed)
 	player.tool_used.connect(_on_tool_used)
+	_contacts = FootContacts.find_under(player, player)
+	if _contacts != null:
+		add_child(_contacts)
+		_contacts.planted.connect(_on_foot_planted)
 
 
 ## Which step sound a floor gives, from what is said of the body under Wren.
@@ -145,7 +164,8 @@ func _watch_actions() -> void:
 		var heavy: bool = (
 			attack == player.get(&"_heavy_attack") or attack == player.get(&"_heavy_followup")
 		)
-		_play(_body, &"wren_swing_heavy" if heavy else &"wren_swing_light")
+		_start_swing(attack, &"wren_swing_heavy" if heavy else &"wren_swing_light")
+	_watch_swing(state)
 	_watch_formula(state, entered)
 	if entered and state == Player.State.AIM:
 		_play(_body, &"wren_sling_stretch")
@@ -171,6 +191,44 @@ func _watch_actions() -> void:
 	_last_attack = attack
 
 
+## Holds the whoosh back until the blow is about to be seen.
+func _start_swing(attack: AttackData, sound: StringName) -> void:
+	_swing = sound
+	_swing_at = 0.0
+	if attack == null:
+		return
+	_swing_at = maxf(strike_time(attack) - SWING_LEAD[sound], 0.0)
+	# A held blow waits at the end of its windup: swing when it lets go.
+	if attack.charge_time > 0.0:
+		_swing_at = maxf(_swing_at, attack.windup + 0.01)
+
+
+## Seconds into `attack` when the blade is seen to strike: read from the clip
+## that shows it, or the end of the windup without one.
+func strike_time(attack: AttackData) -> float:
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	var clip := animator.attack_clip(attack) if animator != null else null
+	var skeletons := player.find_children("*", "Skeleton3D", true, false)
+	if clip == null or skeletons.is_empty():
+		return attack.windup
+	if not _strikes.has(clip):
+		_strikes[clip] = StrikeTiming.strike_fraction(clip, skeletons[0] as Skeleton3D, HANDS)
+	return _strikes[clip] * attack.total_time() if _strikes[clip] >= 0.0 else attack.windup
+
+
+func _watch_swing(state: Player.State) -> void:
+	if _swing == &"":
+		return
+	# A swing cut short by a dodge or a hit is never heard.
+	if state != Player.State.ATTACK:
+		_swing = &""
+		return
+	var elapsed: float = player.get(&"_state_time")
+	if elapsed >= _swing_at:
+		_play(_body, _swing)
+		_swing = &""
+
+
 ## The quill starts with the formula; the page seals it or it breaks off.
 func _watch_formula(state: Player.State, entered: bool) -> void:
 	if state == Player.State.FORMULA:
@@ -186,12 +244,14 @@ func _watch_formula(state: Player.State, entered: bool) -> void:
 
 
 func _watch_feet(delta: float) -> void:
+	_step_hold = maxf(_step_hold - delta, 0.0)
 	if not player.is_on_floor():
 		_fall_speed = maxf(_fall_speed, -player.velocity.y)
 		return
 	if _fall_speed >= MIN_LANDING_SPEED:
 		_play(_feet, &"wren_jump_land")
 		_walked = 0.0
+		_step_hold = LANDING_HOLD
 	_fall_speed = 0.0
 	if player.state != Player.State.MOVE:
 		return
@@ -199,15 +259,33 @@ func _watch_feet(delta: float) -> void:
 	if speed < 0.5:
 		_walked = 0.0
 		return
+	# On foot the steps come from the feet themselves (_on_foot_planted).
+	if _contacts != null and not _swimming():
+		return
 	_walked += speed * delta
 	var stride := SPRINT_STRIDE if speed > player.stats.walk_speed + 0.5 else STRIDE
 	if _walked >= stride:
 		_walked -= stride
-		var wading := not is_nan(player.water_surface_y) or player.environment_speed_scale < 1.0
-		if wading and player.water_surface_y - player.global_position.y > SWIM_DEPTH:
+		if _swimming():
 			_play(_feet, &"wren_swim_stroke")
 		else:
-			_play(_feet, _step(wading))
+			_play(_feet, _step(_wading()))
+
+
+func _on_foot_planted() -> void:
+	if player.state != Player.State.MOVE or not player.is_on_floor() or _step_hold > 0.0:
+		return
+	if Vector2(player.velocity.x, player.velocity.z).length() < 0.5 or _swimming():
+		return
+	_play(_feet, _step(_wading()))
+
+
+func _wading() -> bool:
+	return not is_nan(player.water_surface_y) or player.environment_speed_scale < 1.0
+
+
+func _swimming() -> bool:
+	return _wading() and player.water_surface_y - player.global_position.y > SWIM_DEPTH
 
 
 func _on_damaged(info: DamageInfo) -> void:
