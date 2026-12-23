@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_slate_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_slate_normal.webp" id="3"]
+
+[resource]
+resource_name = "auroscale"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.5412, 0.5255, 0.7412, 1)
+shader_parameter/contrast = 1.25
+shader_parameter/dark_colour = Color(0.3294, 0.3137, 0.5333, 1)
+shader_parameter/grime = 0.75
+shader_parameter/grime_colour = Color(0.1490, 0.1412, 0.2902, 1)
+shader_parameter/light_colour = Color(0.7373, 0.7255, 0.8863, 1)
+shader_parameter/metallic = 0.25
+shader_parameter/relief = 1.2
+shader_parameter/roughness = 0.2
+shader_parameter/tiles = Vector2(5.0, 5.0)
+shader_parameter/wear = 0.45
+shader_parameter/worn_colour = Color(0.8863, 0.8784, 0.9647, 1)
+shader_parameter/worn_roughness = 0.42

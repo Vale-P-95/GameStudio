@@ -62,6 +62,7 @@ var _earth: EarthBurst
 
 func _ready() -> void:
 	super._ready()
+	_howl_voice.stream = Sfx.takes("res://audio/sfx/sfx_mapinguari_howl_%02d.wav", 1.04)
 	hitbox_shape.shape = hitbox_shape.shape.duplicate()
 	_mark = SasabonsamMark.new()
 	_mark.width = leap_width

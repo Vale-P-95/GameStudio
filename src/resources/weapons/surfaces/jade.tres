@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_ice_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_ice_normal.webp" id="3"]
+
+[resource]
+resource_name = "jade"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.2471, 0.5608, 0.4627, 1)
+shader_parameter/contrast = 0.7
+shader_parameter/dark_colour = Color(0.1373, 0.3529, 0.2863, 1)
+shader_parameter/grime = 0.4
+shader_parameter/light_colour = Color(0.4863, 0.7647, 0.6667, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 0.3
+shader_parameter/roughness = 0.18
+shader_parameter/tiles = Vector2(6.0, 6.0)
+shader_parameter/wear = 0.4
+shader_parameter/worn_colour = Color(0.7137, 0.8863, 0.8157, 1)
