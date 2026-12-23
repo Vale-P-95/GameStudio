@@ -59,7 +59,7 @@ const WET_TINT := Color(0.74, 0.80, 0.95)
 const WETNESS := 0.85
 ## The market is dry and in full sun: its pale slabs lean to grey, or they burn out.
 const MARKET_PIECES: Array[String] = ["hold_paving_a", "hold_paving_b"]
-const MARKET_TINT := Color(0.80, 0.79, 0.84)
+const MARKET_TINT := Color(0.74, 0.72, 0.76)
 ## Glow of the glass of the street lamps.
 const LAMP_GLASS := 6.0
 const DRESSED := "scrivenhold_stone"

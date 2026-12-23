@@ -28,6 +28,19 @@ float ring(vec2 p, float t) {
 	return smoothstep(0.04, 0.0, abs(d - age * 0.25)) * (1.0 - age);
 }
 
+// The drop that has just hit: a short bright crown, in a new place every time.
+float splash(vec2 p, float t) {
+	vec2 id = floor(p);
+	float beat = t * 2.4 + hash(id);
+	float age = fract(beat) * 4.0;
+	if (age >= 1.0) {
+		return 0.0;
+	}
+	vec2 centre = vec2(hash(id + floor(beat)), hash(id.yx + floor(beat) * 1.7)) * 0.6 + 0.2;
+	float d = length(fract(p) - centre);
+	return smoothstep(0.05, 0.0, abs(d - 0.04 - age * 0.14)) * (1.0 - age);
+}
+
 void fragment() {
 	float depth = texture(depth_texture, SCREEN_UV).r;
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
@@ -48,6 +61,11 @@ void fragment() {
 	float near = 1.0 - smoothstep(fade_end * 0.5, fade_end, length(view.xyz));
 	float sheen = flat_ground * (grazing * 0.2 + puddle * (0.06 + grazing * 0.3));
 	sheen += ring(world.xz * 3.0, TIME) * puddle * near * 0.5;
+	// Splashes show only close by: farther they would be noise.
+	float close = 1.0 - smoothstep(9.0, 22.0, length(view.xyz));
+	if (close > 0.0) {
+		sheen += splash(world.xz * 2.6, TIME) * flat_ground * close * 0.55;
+	}
 	float soak = 0.28;
 	float total = soak + sheen;
 	ALBEDO = mix(soak_color.rgb, sheen_color.rgb, sheen / max(total, 0.001));
