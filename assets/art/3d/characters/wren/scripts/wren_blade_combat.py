@@ -1060,6 +1060,53 @@ def raised(v, degrees):
     return Vector((v.x, v.y * c + v.z * s, v.z * c - v.y * s))
 
 
+# Jumping with a weapon in the right hand: that arm stays low by the body and the free one
+# counter-balances without flying wide. Weight of the pull on the weapon arm, per clip.
+WEAPON_ARM = {"jump_start": 0.8, "jump_air": 0.85, "jump_land": 0.6,
+              "run_jump_start": 0.8, "run_jump": 0.85, "run_land": 0.6}
+FREE_ARM_SPREAD = 0.3
+
+
+def arm_hold(kind, side, k, arm, low):
+    """The arm directions (x left, y up, z ahead) after the game's own constraints."""
+    sign = 1.0 if side == "L" else -1.0
+    if kind == "roll":
+        # Coming up from the tumble the arms settle instead of staying out.
+        w = smooth(0.0, 1.0, max(k - 0.6, 0.0) / 0.4)
+        return (arm.lerp(Vector((sign * 0.25, -1.0, 0.1)), w).normalized(),
+                low.lerp(Vector((sign * 0.1, -0.8, 0.55)), w).normalized())
+    if kind not in WEAPON_ARM:
+        return arm, low
+    if side == "R":
+        w = WEAPON_ARM[kind]
+        return (arm.lerp(Vector((sign * 0.3, -1.0, 0.1)), w).normalized(),
+                low.lerp(Vector((sign * 0.12, -0.7, 0.7)), w).normalized())
+    for v in (arm, low):
+        v.x = sign * min(max(sign * v.x, 0.1), FREE_ARM_SPREAD)
+    return arm.normalized(), low.normalized()
+
+
+def braced(k):
+    """How far into the brace a stop is at `k` of its clip: in fast, held, mostly recovered."""
+    return smooth(0.0, 1.0, min(k / 0.3, 1.0)) * smooth(1.0, 0.25, max(k - 0.65, 0.0) / 0.35)
+
+
+def brace(kind, data):
+    """The captured stop barely reads: plant the lead foot ahead and sink onto it."""
+    if kind != "stop":
+        return
+    frames = len(data["Hips"])
+    for f in range(frames):
+        w = braced(f / (frames - 1))
+        for prefix, ahead in (("Left", 0.45), ("Right", -0.18)):
+            for part in ("Foot", "ToeBase", "Leg"):
+                v = data[prefix + part][f]
+                share = 0.5 if part == "Leg" else 1.0
+                data[prefix + part][f] = Vector((v.x, v.y * (1.0 - 0.8 * w * share), v.z + ahead * w * share))
+        for name in ("LeftUpLeg", "RightUpLeg"):
+            data[name][f] = data[name][f] - Vector((0.0, 0.16 * w, 0.06 * w))
+
+
 def tuck(kind, data):
     start, end = TUCK.get(kind, (0.0, 0.0))
     frames = len(data["Hips"])
@@ -1090,6 +1137,7 @@ def mocap_clip(kind, cyclic=True):
     frames = len(data["Hips"])
     deepen(kind, data)
     tuck(kind, data)
+    brace(kind, data)
     swing = ARM_SWING.get(kind, (0.0, 0.0))
     upright = pitch_matrix(-MOCAP_UPRIGHT.get(kind, 0.0))
     to_blender = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
@@ -1156,6 +1204,8 @@ def mocap_clip(kind, cyclic=True):
         bend = pitch_matrix(CROUCH_LEAN.get(kind, 0.0) * low_down)
         if kind == "stand":
             bend = pitch_matrix(-BREATH * math.sin(2.0 * math.pi * BREATHS * f / (frames - 1)))
+        if kind == "stop":
+            bend = pitch_matrix(-20.0 * braced(f / (frames - 1)))
         hips_turn = turns["Hips"][f]
         chest_turn = turns["Spine1"][f]
         head_turn = turns["Head"][f]
@@ -1212,6 +1262,11 @@ def mocap_clip(kind, cyclic=True):
             # A touch wider than the actor, to clear Wren's coat and belt.
             arm.x += sign * (0.07 if kind == "stand" else 0.16)
             low.x += sign * 0.05
+            if kind == "stop":
+                # Arms thrown ahead against the weight going back.
+                w = braced(f / (frames - 1))
+                arm, low = raised(arm, 30.0 * w).normalized(), raised(low, 35.0 * w).normalized()
+            arm, low = arm_hold(kind, side, f / (frames - 1), arm.normalized(), low.normalized())
             shoulder = PB[names[0]].head.copy()
             elbow_at = shoulder + vec(*arm.normalized()) * upper
             wrist = elbow_at + vec(*low.normalized()) * fore
