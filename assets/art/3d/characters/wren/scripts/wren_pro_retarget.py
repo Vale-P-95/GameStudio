@@ -222,6 +222,7 @@ def retarget_clip(wren, clip):
             rot[n] = delta @ align[n] @ wren.rest[n].to_3x3()
         hips = wren.head("DEF-hips") + (point(frame["DEF-hips"]) - src_hips) * k
         built.append(Pose(wren, rot, hips))
+    calm_trunk(built, clip.get("bob", 1.0), clip.get("twist", 1.0))
     feet = contacts(clip, poses, rest, yaw, k, built, ankle_rest)
     for f, pose in enumerate(built):
         for s in "LR":
@@ -238,6 +239,48 @@ def retarget_clip(wren, clip):
             fix_hinge(pose, f"DEF-thigh.{s}", f"DEF-shin.{s}", f"DEF-foot.{s}", Vector((0, 1, 0)))
             relax_fingers(pose, s, relaxed)
     return wren, built, k
+
+
+def yaw_of(pose, bone):
+    turn = pose.rot[bone].normalized() @ pose.wren.rest[bone].to_3x3().inverted()
+    ahead = turn @ Vector((0, -1, 0))
+    return math.atan2(ahead.x, -ahead.y)
+
+
+def calm_trunk(built, bob, twist):
+    """Scale the hips' rise and fall and the trunk's swing around their means."""
+    if bob != 1.0:
+        mean = sum(p.hips.z for p in built) / len(built)
+        for pose in built:
+            pose.hips.z = mean + (pose.hips.z - mean) * bob
+            pose.solve()
+    if twist != 1.0:
+        for bones, step in (
+            (("DEF-hips",), "DEF-hips"),
+            (("DEF-spine.001", "DEF-spine.002", "DEF-spine.003"), "DEF-spine.003"),
+        ):
+            mean = sum(yaw_of(p, step) for p in built) / len(built)
+            for pose in built:
+                extra = (mean - yaw_of(pose, step)) * (1.0 - twist)
+                for bone in bones:
+                    pose.turn(bone, Matrix.Rotation(extra / len(bones), 3, "Z"))
+
+
+def soften(frames, names, limit):
+    """Spread any one-frame snap of a joint over its neighbours."""
+    for n in names:
+        for _ in range(40):
+            snaps = [
+                i for i in range(1, len(frames))
+                if frames[i - 1][n][0].rotation_difference(frames[i][n][0]).angle % math.tau > limit
+                and math.tau - frames[i - 1][n][0].rotation_difference(frames[i][n][0]).angle > limit
+            ]
+            if not snaps:
+                break
+            for i in sorted({j for s in snaps for j in (s - 1, s) if 0 < j < len(frames) - 1}):
+                q, at = frames[i][n]
+                mid = frames[i - 1][n][0].slerp(frames[i + 1][n][0], 0.5)
+                frames[i][n] = (q.slerp(mid, 0.6), at)
 
 
 def runs(flags):
@@ -520,6 +563,7 @@ def write_action(wren, name, built, loop):
             previous[n] = q
             local[n] = (q, at)
         frames.append(local)
+    soften(frames, [n for n in wren.order if "f_" not in n and "thumb" not in n], math.radians(19.0))
     if loop:
         for n in wren.order:
             gap = frames[0][n][0] @ frames[-1][n][0].inverted()
