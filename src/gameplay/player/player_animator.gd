@@ -46,6 +46,19 @@ const CLIPS := {
 	&"flail_attack": &"Flail_Attack",
 	&"hook_attack": &"Hook_Attack",
 	&"crossbow_attack": &"Crossbow_Shoot",
+	&"maul_swing": &"Maul_Attack",
+	&"maul_slam": &"Maul_Attack",
+	&"flail_cut": &"Flail_Attack",
+	&"flail_return": &"Flail_Attack",
+	&"flail_whirl": &"Flail_Attack",
+	&"hook_haul": &"Hook_Attack",
+	&"hook_cast": &"Hook_Attack",
+	&"twin_jabs": &"Twin_Attack",
+	&"twin_scissor": &"Twin_Attack",
+	# Crossbow: aimed, shot and reloaded without a hand on a string.
+	&"crossbow_aim": &"Crossbow_Idle",
+	&"crossbow_shot": &"Crossbow_Shoot",
+	&"crossbow_reload": &"Crossbow_Idle",
 	# Quick-tool gesture stand-in (PR F).
 	&"use": &"Interact",
 	# Gathering: down on one knee, then up. Lifting from a table: a reach.
@@ -89,6 +102,18 @@ const STEP_CLIPS := {
 ## Clips from the Wren session that replace a stand-in when the .glb has them:
 ## state -> clip. The sprint brake replaces the landing used for the skid.
 const UPGRADES := {
+	&"maul_swing": &"combat/Maul_Swing",
+	&"maul_slam": &"combat/Maul_Slam",
+	&"flail_cut": &"combat/Flail_Cut",
+	&"flail_return": &"combat/Flail_Return",
+	&"flail_whirl": &"combat/Flail_Whirl",
+	&"hook_haul": &"combat/Hook_Haul",
+	&"hook_cast": &"combat/Hook_Cast",
+	&"twin_jabs": &"combat/Twin_Jabs",
+	&"twin_scissor": &"combat/Twin_Scissor",
+	&"crossbow_aim": &"combat/Crossbow_Aim",
+	&"crossbow_shot": &"combat/Crossbow_Shot",
+	&"crossbow_reload": &"combat/Crossbow_Reload",
 	&"skid": &"combat/Move_Stop",
 	# Motion capture (design/art/wren-animazioni.md): tumble and jump.
 	&"roll": &"combat/Move_Roll",
@@ -174,6 +199,15 @@ const AIM_WALK_CLIP := &"Sling_Aim_Walk"
 const STEP_FALLBACK := &"skid"
 ## Clips that loop while their state lasts.
 const LOOPING := [&"Sword_Idle", &"Crouch_Fwd", &"Push", &"Sling_Aim"]
+## Held guard of a family, shown standing when the pack has it.
+const GUARD_IDLES := {
+	&"maul": &"combat/Maul_Guard",
+	&"flail": &"combat/Flail_Guard",
+	&"hook": &"combat/Hook_Guard",
+	&"twin": &"combat/Twin_Guard",
+}
+## Pack clips that loop, on top of LOOPING.
+const PACK_LOOPS: Array[StringName] = [&"combat/Crossbow_Aim"]
 ## Grip idle of each weapon family: shown standing still and on guard.
 const FAMILY_IDLES := {
 	&"pole": &"Pole_Idle",
@@ -227,6 +261,15 @@ const GAIT_FOLLOW_RATE := 10.0
 ## Seconds of the blend into a state, when XFADE is not right: blows and
 ## reactions snap in faster, the return to standing eases out.
 const XFADE_INTO := {
+	&"twin_scissor": 0.16,
+	&"twin_jabs": 0.16,
+	&"hook_cast": 0.16,
+	&"hook_haul": 0.16,
+	&"flail_whirl": 0.16,
+	&"flail_return": 0.16,
+	&"flail_cut": 0.16,
+	&"maul_slam": 0.16,
+	&"maul_swing": 0.16,
 	&"archer_release": 0.05,
 	&"archer_aim": 0.16,
 	&"move": 0.18,
@@ -548,6 +591,9 @@ func gesture(id: StringName, seconds: float) -> void:
 func _on_stone_thrown(_stone: SlingStone) -> void:
 	if tree == null:
 		return
+	if _uses_crossbow():
+		_shoot_crossbow()
+		return
 	if player.shooter.has_bow():
 		# The release is a standing pose: on the move the legs keep walking.
 		if Vector2(player.velocity.x, player.velocity.z).length() > 0.5:
@@ -567,6 +613,28 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 	_smooth_into(&"throw")
 	_enter(&"throw")
 	current = &"throw"
+
+
+## True with a crossbow in hand and its own clips in the pack.
+func _uses_crossbow() -> bool:
+	return _family == &"crossbow" and animation_player.has_animation(UPGRADES[&"crossbow_aim"])
+
+
+## The shot, then the reload over what is left of its time, then the aim again.
+func _shoot_crossbow() -> void:
+	var shot := animation_player.get_animation(
+		clip_for(&"crossbow_shot", animation_player.has_animation)
+	)
+	var seconds := shot.length if shot != null else RELEASE_TIME
+	play_one_shot(&"crossbow_shot", seconds)
+	var reload := maxf(player.shooter.profile.reload_time - seconds, 0.1)
+	await get_tree().create_timer(seconds).timeout
+	if current != &"crossbow_shot" or not player.is_aiming():
+		return
+	play_one_shot(&"crossbow_reload", reload)
+	await get_tree().create_timer(reload).timeout
+	if current == &"crossbow_reload" and player.is_aiming():
+		_go(&"crossbow_aim")
 
 
 ## Back to drawing the next arrow when Wren is still aiming.
@@ -635,7 +703,10 @@ func _on_state_changed(state: Player.State) -> void:
 			play_one_shot(&"land", player.stats.hard_landing_time)
 		Player.State.AIM:
 			_draw = 0.0
-			_go(&"archer_aim" if player.shooter.has_bow() else &"aim")
+			if _uses_crossbow():
+				_go(&"crossbow_aim")
+			else:
+				_go(&"archer_aim" if player.shooter.has_bow() else &"aim")
 		Player.State.BOW:
 			play_one_shot(&"bow", player.stats.bow_time)
 		Player.State.TOOL:
@@ -801,6 +872,8 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	var idle := idle_clip(family, &"Idle")
 	if family in ARMED_STAND_FAMILIES and animation_player.has_animation(ARMED_STAND):
 		idle = ARMED_STAND
+	if GUARD_IDLES.has(family) and animation_player.has_animation(GUARD_IDLES[family]):
+		idle = GUARD_IDLES[family]
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
 	_family = family
@@ -833,83 +906,10 @@ func _dress_states(family: StringName) -> void:
 		(_machine.get_node(id) as AnimationNodeAnimation).animation = _trim(clip)
 
 
-## The draw poses blended by the pull, with the legs of the walk over them.
-func _archer_blend() -> AnimationNodeBlendTree:
-	var draw := AnimationNodeBlendSpace1D.new()
-	draw.min_space = 0.0
-	draw.max_space = 1.0
-	draw.sync = true
-	for clip: StringName in DRAW_POINTS:
-		animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-		var anim := AnimationNodeAnimation.new()
-		anim.animation = clip
-		draw.add_blend_point(anim, DRAW_POINTS[clip])
-	var walk := AnimationNodeAnimation.new()
-	walk.animation = &"Walk"
-	var legs := AnimationNodeBlend2.new()
-	legs.filter_enabled = true
-	var gait := animation_player.get_animation(&"Walk")
-	for track in gait.get_track_count():
-		var path := gait.track_get_path(track)
-		var bone := String(path.get_concatenated_subnames())
-		if LEG_BONES.any(func(part: String) -> bool: return bone.contains(part)):
-			legs.set_filter_path(path, true)
-	var blend := AnimationNodeBlendTree.new()
-	blend.add_node(&"draw", draw)
-	blend.add_node(&"walk", walk)
-	blend.add_node(&"scale", AnimationNodeTimeScale.new())
-	blend.add_node(&"legs", legs)
-	blend.connect_node(&"scale", 0, &"walk")
-	blend.connect_node(&"legs", 0, &"draw")
-	blend.connect_node(&"legs", 1, &"scale")
-	blend.connect_node(&"output", 0, &"legs")
-	return blend
-
-
-## A synced 1D blend (clip -> position) behind a time scale, as a blend tree
-## with "gait" and "scale" nodes.
-func _gait_blend(points: Dictionary) -> AnimationNodeBlendTree:
-	var blend := AnimationNodeBlendSpace1D.new()
-	blend.min_space = 0.0
-	blend.max_space = 1.0
-	blend.sync = true
-	for clip: StringName in points:
-		var anim := AnimationNodeAnimation.new()
-		anim.animation = clip
-		blend.add_blend_point(anim, points[clip])
-	var tree_node := AnimationNodeBlendTree.new()
-	tree_node.add_node(&"gait", blend)
-	tree_node.add_node(&"scale", AnimationNodeTimeScale.new())
-	tree_node.connect_node(&"scale", 0, &"gait")
-	tree_node.connect_node(&"output", 0, &"scale")
-	return tree_node
-
-
-## Holds the arm that carries a long weapon near its idle pose over the gaits.
-func _add_carry_arm(move_tree: AnimationNodeBlendTree) -> void:
-	var rest := AnimationNodeAnimation.new()
-	rest.animation = &"Idle"
-	var carry := AnimationNodeBlend2.new()
-	carry.filter_enabled = true
-	var idle := animation_player.get_animation(&"Idle")
-	for track in idle.get_track_count():
-		var path := idle.track_get_path(track)
-		var bone := String(path.get_concatenated_subnames())
-		var leg := LEG_BONES.any(func(part: String) -> bool: return bone.contains(part))
-		if bone.ends_with(".R") and not leg:
-			carry.set_filter_path(path, true)
-	move_tree.add_node(&"rest", rest)
-	move_tree.add_node(&"carry", carry)
-	move_tree.connect_node(&"carry", 0, &"scale")
-	move_tree.connect_node(&"carry", 1, &"rest")
-	move_tree.connect_node(&"output", 0, &"carry")
-
-
 func _build_tree() -> void:
-	for clip: StringName in LOOPING:
-		var anim := animation_player.get_animation(clip)
-		if anim != null:
-			anim.loop_mode = Animation.LOOP_LINEAR
+	for clip: StringName in LOOPING + PACK_LOOPS + GUARD_IDLES.values():
+		if animation_player.has_animation(clip):
+			animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_machine = AnimationNodeStateMachine.new()
 	var move := AnimationNodeBlendSpace1D.new()
 	move.min_space = 0.0
@@ -936,15 +936,17 @@ func _build_tree() -> void:
 	move_tree.add_node(&"gait", move)
 	move_tree.add_node(&"scale", AnimationNodeTimeScale.new())
 	move_tree.connect_node(&"scale", 0, &"gait")
-	_add_carry_arm(move_tree)
+	AnimationEdits.add_carry_arm(move_tree, animation_player, LEG_BONES)
 	_machine.add_node(&"move", move_tree)
 	_aim_walk = animation_player.has_animation(AIM_WALK_CLIP)
 	for id: StringName in CLIPS:
 		if id == &"aim" and _aim_walk:
-			_machine.add_node(id, _gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
+			_machine.add_node(id, AnimationEdits.gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
 			continue
 		if id == &"archer_aim":
-			_machine.add_node(id, _archer_blend())
+			_machine.add_node(
+				id, AnimationEdits.archer_blend(animation_player, DRAW_POINTS, LEG_BONES)
+			)
 			continue
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = _trim(clip_for(id, animation_player.has_animation))

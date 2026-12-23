@@ -1,4 +1,4 @@
-## Edits of animation clips and libraries for PlayerAnimator. All static.
+## Edits of animation clips, libraries and blend trees for PlayerAnimator. All static.
 extends RefCounted
 
 
@@ -86,3 +86,79 @@ static func prefer_cleaned(target: AnimationPlayer, library: StringName) -> void
 		own.add_animation(name, clip)
 	target.remove_animation_library(&"")
 	target.add_animation_library(&"", own)
+
+
+## The draw poses blended by the pull, with the legs of the walk over them.
+static func archer_blend(
+	animation_player: AnimationPlayer, draw_points: Dictionary, leg_bones: Array[String]
+) -> AnimationNodeBlendTree:
+	var draw := AnimationNodeBlendSpace1D.new()
+	draw.min_space = 0.0
+	draw.max_space = 1.0
+	draw.sync = true
+	for clip: StringName in draw_points:
+		animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		var anim := AnimationNodeAnimation.new()
+		anim.animation = clip
+		draw.add_blend_point(anim, draw_points[clip])
+	var walk := AnimationNodeAnimation.new()
+	walk.animation = &"Walk"
+	var legs := AnimationNodeBlend2.new()
+	legs.filter_enabled = true
+	var gait := animation_player.get_animation(&"Walk")
+	for track in gait.get_track_count():
+		var path := gait.track_get_path(track)
+		var bone := String(path.get_concatenated_subnames())
+		if leg_bones.any(func(part: String) -> bool: return bone.contains(part)):
+			legs.set_filter_path(path, true)
+	var blend := AnimationNodeBlendTree.new()
+	blend.add_node(&"draw", draw)
+	blend.add_node(&"walk", walk)
+	blend.add_node(&"scale", AnimationNodeTimeScale.new())
+	blend.add_node(&"legs", legs)
+	blend.connect_node(&"scale", 0, &"walk")
+	blend.connect_node(&"legs", 0, &"draw")
+	blend.connect_node(&"legs", 1, &"scale")
+	blend.connect_node(&"output", 0, &"legs")
+	return blend
+
+
+## A synced 1D blend (clip -> position) behind a time scale, as a blend tree
+## with "gait" and "scale" nodes.
+static func gait_blend(points: Dictionary) -> AnimationNodeBlendTree:
+	var blend := AnimationNodeBlendSpace1D.new()
+	blend.min_space = 0.0
+	blend.max_space = 1.0
+	blend.sync = true
+	for clip: StringName in points:
+		var anim := AnimationNodeAnimation.new()
+		anim.animation = clip
+		blend.add_blend_point(anim, points[clip])
+	var tree_node := AnimationNodeBlendTree.new()
+	tree_node.add_node(&"gait", blend)
+	tree_node.add_node(&"scale", AnimationNodeTimeScale.new())
+	tree_node.connect_node(&"scale", 0, &"gait")
+	tree_node.connect_node(&"output", 0, &"scale")
+	return tree_node
+
+
+## Holds the arm that carries a long weapon near its idle pose over the gaits.
+static func add_carry_arm(
+	move_tree: AnimationNodeBlendTree, animation_player: AnimationPlayer, leg_bones: Array[String]
+) -> void:
+	var rest := AnimationNodeAnimation.new()
+	rest.animation = &"Idle"
+	var carry := AnimationNodeBlend2.new()
+	carry.filter_enabled = true
+	var idle := animation_player.get_animation(&"Idle")
+	for track in idle.get_track_count():
+		var path := idle.track_get_path(track)
+		var bone := String(path.get_concatenated_subnames())
+		var leg := leg_bones.any(func(part: String) -> bool: return bone.contains(part))
+		if bone.ends_with(".R") and not leg:
+			carry.set_filter_path(path, true)
+	move_tree.add_node(&"rest", rest)
+	move_tree.add_node(&"carry", carry)
+	move_tree.connect_node(&"carry", 0, &"scale")
+	move_tree.connect_node(&"carry", 1, &"rest")
+	move_tree.connect_node(&"output", 0, &"carry")
