@@ -26,7 +26,8 @@ var _clock: DayNightCycle
 
 
 ## `width` and `drop` of the fall in metres; `bow` is the radius of the arc of colours (0: none).
-func setup(width: float, drop: float, bow := 0.0) -> void:
+## A small fall, such as the water over a lock, raises no spray.
+func setup(width: float, drop: float, bow := 0.0, with_spray := true) -> void:
 	for sheet in 2:
 		var part := MeshInstance3D.new()
 		part.name = "Sheet%d" % sheet
@@ -40,7 +41,8 @@ func setup(width: float, drop: float, bow := 0.0) -> void:
 		_place(part, VISIBLE_TO)
 	var foot := Vector3(0.0, 0.05 - drop, THROW + LIP * 0.6)
 	_add_boil(foot, width)
-	_add_spray(foot, width, drop)
+	if with_spray:
+		_add_spray(foot, width, drop)
 	if bow > 0.0:
 		_add_bow(foot, bow)
 

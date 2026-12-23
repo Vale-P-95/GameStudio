@@ -1,20 +1,42 @@
-## What each part of a view of the Eight Vales costs on the real GPU.
+## What each part of a view of a land costs on the real GPU: the Eight Vales, or Scrivenhold.
 ##
 ## Usage (Forward+, a GPU, vsync off):
 ##   godot --path . --rendering-method forward_plus --resolution 1920x1080 --disable-vsync \
-##     res://tools/godot/eight_vales_bench.tscn -- <out.json> [views]
+##     res://tools/godot/eight_vales_bench.tscn -- <out.json> [views|all] [level]
+## `level` is a key of LEVELS; without it, the Eight Vales.
 ## For every view it measures the frame as in the game, then switches off one part at a time and
 ## writes how many milliseconds the frame gets shorter.
 extends Node
 
-const WORLD := preload("res://src/levels/eight_vales/eight_vales_world.tscn")
-## Camera (height above the ground), target and field of view, as in eight_vales_shots.
-const VIEWS: Dictionary[String, Array] = {
-	"gola": [Vector3(4.0, 3.6, 151.0), Vector3(0.5, 53.0, 112.0), 58.0],
-	"gola_scale": [Vector3(13.5, 1.8, 139.0), Vector3(-1.0, 53.0, 116.0), 78.0],
-	"piazza": [Vector3(8.0, 1.8, 0.0), Vector3(4.0, 82.0, -22.0), 78.0],
+## Scene, noon preset, hour held still, and views: camera (height above the ground), target and
+## field of view, as in the shots tool of the land.
+const LEVELS: Dictionary[String, Dictionary] = {
+	"eight_vales":
+	{
+		"scene": "res://src/levels/eight_vales/eight_vales_world.tscn",
+		"preset": "vale_noon",
+		"hour": 10.5,
+		"views":
+		{
+			"gola": [Vector3(4.0, 3.6, 151.0), Vector3(0.5, 53.0, 112.0), 58.0],
+			"gola_scale": [Vector3(13.5, 1.8, 139.0), Vector3(-1.0, 53.0, 116.0), 78.0],
+			"piazza": [Vector3(8.0, 1.8, 0.0), Vector3(4.0, 82.0, -22.0), 78.0],
+		},
+	},
+	"scrivenhold":
+	{
+		"scene": "res://src/levels/scrivenhold/scrivenhold_world.tscn",
+		"preset": "hold_noon",
+		"hour": 22.0,
+		"views":
+		{
+			"viale": [Vector3(1.5, 2.2, 86.0), Vector3(-1.0, 9.0, 40.0), 62.0],
+			"mercato": [Vector3(46.0, 1.9, 69.5), Vector3(50.0, 6.0, 44.0), 78.0],
+			"piazza": [Vector3(3.0, 1.9, -18.0), Vector3(0.5, 21.0, -50.0), 78.0],
+			"porta": [Vector3(6.0, 2.0, 138.0), Vector3(1.5, 12.0, 90.0), 70.0],
+		},
+	},
 }
-const HOUR := 10.5
 const WARMUP := 20
 const FRAMES := 90
 ## Parts lighter than this (ms) are left out of the report.
@@ -37,14 +59,18 @@ var _cell := RegEx.create_from_string("_-?[0-9]+_-?[0-9]+.*$")
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out_path := args[0] if args.size() > 0 else "user://eight_vales_bench.json"
-	var wanted := args[1].split(",") if args.size() > 1 else PackedStringArray(VIEWS.keys())
+	var level: Dictionary = LEVELS[args[2] if args.size() > 2 else "eight_vales"]
+	var views: Dictionary = level["views"]
+	var wanted := PackedStringArray(views.keys())
+	if args.size() > 1 and args[1] != "all":
+		wanted = args[1].split(",")
 	_screen = get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(_screen, true)
 	var camera := Camera3D.new()
 	camera.far = 4000.0
 	add_child(camera)
 	camera.current = true
-	var world: EightValesWorld = WORLD.instantiate()
+	var world: StillmereWorld = load(level["scene"]).instantiate()
 	world.with_player = false
 	world.show_poi_labels = false
 	add_child(world)
@@ -52,11 +78,11 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
-	await _set_morning(world)
+	await _hold_hour(world, level)
 	var report := {"gpu": RenderingServer.get_video_adapter_name()}
 	report["resolution"] = str(get_viewport().get_visible_rect().size)
 	for view_name in wanted:
-		var view: Array = VIEWS[view_name]
+		var view: Array = views[view_name]
 		var spot: Vector3 = view[0]
 		spot.y += world.height_at(spot.x, spot.z)
 		camera.fov = view[2]
@@ -72,19 +98,19 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-## The hour of the gorge pictures, held still.
-func _set_morning(world: EightValesWorld) -> void:
+## The hour of the pictures of the land, held still.
+func _hold_hour(world: StillmereWorld, level: Dictionary) -> void:
 	var cycle := world.get_node("DayNightCycle") as DayNightCycle
-	world.apply_preset("vale_noon")
+	world.apply_preset(String(level["preset"]))
 	cycle.day_minutes = 0.0
 	for i in 2:  # the cycle sees the preset and jumps to its hour: set ours after that
 		await get_tree().process_frame
-	cycle.time_of_day = HOUR
+	cycle.time_of_day = float(level["hour"])
 	cycle.apply()
 	cycle.holding = true
 
 
-func _weigh(world: EightValesWorld) -> Dictionary:
+func _weigh(world: StillmereWorld) -> Dictionary:
 	var whole := await _measure()
 	var costs: Dictionary[String, float] = {}
 	for part in ENVIRONMENT_PARTS:
