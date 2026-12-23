@@ -16,7 +16,7 @@
 | 5 | Giacca verde petrolio in vita con due code dietro |
 | 6 | Casacca da palude in tela cerata |
 
-Controllo: a parità di altezza, spalle, vita, mani, ginocchia e piedi cadono alle stesse quote del corpo approvato; la testa è disegnata circa il 10% più grande. In 3D si usano corpo e testa veri.
+Controllo: a parità di altezza, spalle, vita, mani, ginocchia e piedi cadono alle stesse quote del corpo approvato; la testa è più grande dell'1-3% (misure in `design/art/wren-proporzioni-nuovo-3d.md`).
 
 ## Tavola 1
 
