@@ -41,7 +41,7 @@ const CANAL_LOOK := {
 	"wave_strength": 0.22,
 	"reflection_strength": 0.45,
 }
-const CITY_BED := "res://audio/ambience/amb_plains_day_01.ogg"
+const CITY_BED := "res://audio/ambience/amb_scrivenhold_01.ogg"
 const CANAL_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
 const LOCK_REACH := 30.0
 ## Pieces of the street that keep the rain: they mirror the lamps.

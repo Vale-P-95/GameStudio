@@ -4,6 +4,18 @@ class_name PlayKit
 extends RefCounted
 
 
+## Builds the land at `path` as the current scene, ready to play. Wren starts at `spot` when
+## given, else where the land puts her.
+static func open_land(tree: SceneTree, path: String, spot: Variant = null) -> Node:
+	var level: Node = (load(path) as PackedScene).instantiate()
+	tree.root.add_child(level)
+	tree.current_scene = level
+	attach(level)
+	if spot != null and level.get("player") is Node3D:
+		(level.get("player") as Node3D).global_position = spot + Vector3.UP * 0.3
+	return level
+
+
 ## Adds the missing pieces to `level`, which must already be in the tree.
 static func attach(level: Node) -> void:
 	var player := level.get("player") as Player

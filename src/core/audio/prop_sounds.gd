@@ -17,7 +17,7 @@ const BY_KIND := {
 	&"bucket": ["prop_wood_lift", "prop_bucket_set"],
 	&"candle": ["prop_wax", "prop_wax"],
 	&"chisel": ["prop_metal_lift", "prop_metal_set"],
-	&"coil": ["prop_rope", "prop_rope"],
+	&"coil": ["prop_rope_lift", "prop_rope_set"],
 	&"coins": ["prop_coins", "prop_coins"],
 	&"folded": ["prop_cloth", "prop_cloth"],
 	&"grapes": ["prop_food", "prop_food"],
