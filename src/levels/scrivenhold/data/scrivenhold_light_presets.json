@@ -15,20 +15,20 @@
     "preset": "hold_night",
     "sky_top": "#0E1440",
     "sky_horizon": "#34407E",
-    "cloud_light": "#7E8AC8",
-    "cloud_coverage": 0.38,
+    "cloud_light": "#4C588F",
+    "cloud_coverage": 0.66,
     "horizon_curve": 0.5,
-    "cloud_shade": "#1A2258"
+    "cloud_shade": "#161D4C"
    },
    {
     "hour": 5,
     "preset": "hold_night",
     "sky_top": "#182254",
     "sky_horizon": "#5A629C",
-    "cloud_light": "#9098C8",
-    "cloud_coverage": 0.36,
+    "cloud_light": "#4C588F",
+    "cloud_coverage": 0.66,
     "horizon_curve": 0.5,
-    "cloud_shade": "#2A3468"
+    "cloud_shade": "#161D4C"
    },
    {
     "hour": 6.8,
@@ -86,20 +86,20 @@
     "preset": "hold_night",
     "sky_top": "#141E54",
     "sky_horizon": "#6A5E94",
-    "cloud_light": "#A08AB8",
-    "cloud_coverage": 0.38,
+    "cloud_light": "#4C588F",
+    "cloud_coverage": 0.66,
     "horizon_curve": 0.5,
-    "cloud_shade": "#262C66"
+    "cloud_shade": "#161D4C"
    },
    {
     "hour": 21,
     "preset": "hold_night",
     "sky_top": "#0E1642",
     "sky_horizon": "#36427F",
-    "cloud_light": "#7E8AC8",
-    "cloud_coverage": 0.38,
+    "cloud_light": "#4C588F",
+    "cloud_coverage": 0.66,
     "horizon_curve": 0.5,
-    "cloud_shade": "#1A225A"
+    "cloud_shade": "#161D4C"
    }
   ],
   "preset_hours": {
@@ -108,6 +108,9 @@
    "hold_noon": 12.5,
    "hold_dusk": 18,
    "hold_night": 0
+  },
+  "rain": {
+   "hold_night": 0.32
   }
  },
  "presets": {
@@ -124,12 +127,12 @@
   },
   "hold_morning": {
    "moment": 2,
-   "light_color": "#FFCB8A",
-   "energy": 2.3,
-   "rot_x": -38,
-   "rot_y": 52,
-   "ambient_color": "#7A92D0",
-   "ambient_energy": 0.55,
+   "light_color": "#FFB868",
+   "energy": 2.2,
+   "rot_x": -36,
+   "rot_y": 38,
+   "ambient_color": "#7084D0",
+   "ambient_energy": 0.42,
    "fog_color": "#C8D4DE",
    "fog_density": 0.0006
   },
@@ -161,10 +164,10 @@
    "energy": 0.42,
    "rot_x": -42,
    "rot_y": 28,
-   "ambient_color": "#3A448C",
-   "ambient_energy": 0.5,
+   "ambient_color": "#33468A",
+   "ambient_energy": 0.42,
    "fog_color": "#262E62",
-   "fog_density": 0.0022
+   "fog_density": 0.0012
   }
  },
  "scene_presets": {

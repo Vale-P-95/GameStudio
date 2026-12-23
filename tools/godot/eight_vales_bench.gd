@@ -30,9 +30,9 @@ const LEVELS: Dictionary[String, Dictionary] = {
 		"hour": 22.0,
 		"views":
 		{
-			"viale": [Vector3(1.5, 2.2, 86.0), Vector3(-1.0, 9.0, 40.0), 62.0],
-			"mercato": [Vector3(46.0, 1.9, 69.5), Vector3(50.0, 6.0, 44.0), 78.0],
-			"piazza": [Vector3(3.0, 1.9, -18.0), Vector3(0.5, 21.0, -50.0), 78.0],
+			"viale": [Vector3(1.5, 2.2, 82.0), Vector3(-0.6, 13.0, 40.0), 58.0],
+			"mercato": [Vector3(37.2, 1.9, 77.4), Vector3(46.5, 3.9, 68.0), 78.0],
+			"piazza": [Vector3(3.0, 1.9, 4.0), Vector3(0.5, 25.0, -30.0), 78.0],
 			"porta": [Vector3(6.0, 2.0, 138.0), Vector3(1.5, 12.0, 90.0), 70.0],
 		},
 	},
