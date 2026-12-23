@@ -50,13 +50,70 @@ func setup(spec: Dictionary, half: float, height_at: Callable, patches: Dictiona
 	var mesas := MesaRange.new()
 	mesas.name = "Mesas"
 	mesas.build(
-		spec["mesas"],
+		spec.get("mesas", []),
 		func(at: Vector2) -> float: return _height(at, half, inner, height_at),
 		spec.get("mesa_colours", {}),
 		patches,
 		_rolling.seed
 	)
 	add_child(mesas)
+	if spec.has("woods"):
+		_add_woods(spec["woods"], half, inner, height_at)
+
+
+## Round crowns far beyond the border, in clumps: the soft wooded skyline of the concepts.
+## `woods`: count, seed, out (from, to: metres past the border), size (min, max: crown radius)
+## and colours. A few dozen triangles each, no texture and no shadow.
+func _add_woods(woods: Dictionary, half: float, inner: float, height_at: Callable) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(woods.get("seed", 1))
+	var clumps := FastNoiseLite.new()
+	clumps.seed = rng.seed
+	clumps.frequency = 0.008
+	var out: Array = woods.get("out", [4.0, 600.0])
+	var size: Array = woods.get("size", [5.0, 9.0])
+	var palette: Array = woods["colours"]
+	var crown := SphereMesh.new()
+	crown.radius = 1.0
+	crown.height = 2.0
+	crown.radial_segments = 7
+	crown.rings = 3
+	var paint := StandardMaterial3D.new()
+	paint.vertex_color_use_as_albedo = true
+	paint.vertex_color_is_srgb = true
+	paint.roughness = 1.0
+	paint.metallic_specular = 0.0
+	crown.material = paint
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_colors = true
+	many.mesh = crown
+	many.instance_count = int(woods.get("count", 2000))
+	var placed := 0
+	var attempts := many.instance_count * 4
+	while placed < many.instance_count and attempts > 0:
+		attempts -= 1
+		var side := half + rng.randf_range(float(out[0]), float(out[1]))
+		var along := rng.randf_range(-side, side)
+		var at := Vector2(along, side if rng.randf() < 0.5 else -side)
+		if rng.randf() < 0.5:
+			at = Vector2(at.y, at.x)
+		if clumps.get_noise_2dv(at) < 0.02:
+			continue
+		var radius := rng.randf_range(float(size[0]), float(size[1]))
+		var tall := radius * rng.randf_range(0.9, 1.7)
+		var basis := Basis.from_scale(Vector3(radius, tall, radius))
+		var height := _height(at, half, inner, height_at) + tall * 0.6
+		many.set_instance_transform(placed, Transform3D(basis, Vector3(at.x, height, at.y)))
+		var shade: Color = Color(palette[rng.randi() % palette.size()])
+		many.set_instance_color(placed, shade * rng.randf_range(0.9, 1.1))
+		placed += 1
+	many.visible_instance_count = placed
+	var node := MultiMeshInstance3D.new()
+	node.name = "Woods"
+	node.multimesh = many
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
 
 
 ## Height of the far land: the border of the terrain, then the rolling hills.
