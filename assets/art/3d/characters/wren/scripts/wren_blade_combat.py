@@ -732,12 +732,65 @@ def bow_release(seconds=0.5):
         yield
 
 
+# --- Road run ---
+# Flat out on a known road: two strides of 1.8 m in 0.4 s is 9 m/s, and each
+# foot moves back at that speed while it is down, so nothing slides.
+ROAD_FRAMES = 24
+ROAD_SPEED = 9.0
+ROAD_STANCE = 0.17  # share of the cycle a foot is on the ground
+# Swing of one foot: (phase, ahead, ankle height, toes down in degrees).
+ROAD_SWING = (
+    (ROAD_STANCE, -0.332, 0.16, 40.0), (0.31, -0.43, 0.42, 65.0), (0.49, -0.16, 0.48, 40.0),
+    (0.67, 0.22, 0.40, 5.0), (0.85, 0.39, 0.23, -12.0), (1.0, 0.28, 0.09, -4.0),
+)
+
+
+def road_foot(p):
+    """Ahead, height and pitch of a foot at phase `p` of its own cycle."""
+    if p <= ROAD_STANCE:
+        k = p / ROAD_STANCE
+        travelled = ROAD_SPEED * p * ROAD_FRAMES / FPS
+        return 0.28 - travelled, 0.09 + 0.07 * k**3, -4.0 + 44.0 * k**2
+    keys = ROAD_SWING
+    i = next(i for i in range(len(keys) - 1) if p <= keys[i + 1][0])
+    a, b = keys[i], keys[i + 1]
+    t = (p - a[0]) / (b[0] - a[0])
+    out = []
+    for c in (1, 2, 3):
+        m0 = (b[c] - keys[max(i - 1, 0)][c]) / (b[0] - keys[max(i - 1, 0)][0])
+        m1 = (keys[min(i + 2, len(keys) - 1)][c] - a[c]) / (keys[min(i + 2, len(keys) - 1)][0] - a[0])
+        h = b[0] - a[0]
+        out.append(
+            (2 * t**3 - 3 * t**2 + 1) * a[c] + (t**3 - 2 * t**2 + t) * h * m0
+            + (-2 * t**3 + 3 * t**2) * b[c] + (t**3 - t**2) * h * m1
+        )
+    return tuple(out)
+
+
+def road_run():
+    for f in range(ROAD_FRAMES + 1):
+        p = (f % ROAD_FRAMES) / ROAD_FRAMES
+        swing = math.cos(2.0 * math.pi * (p - 0.06))  # left leg ahead at 1
+        bounce = math.cos(4.0 * math.pi * (p - ROAD_STANCE / 2.0))
+        lz, ly, lp = road_foot(p)
+        rz, ry, rp = road_foot((p + 0.5) % 1.0)
+        apply(pose(
+            hip=(0.0, -0.095 - 0.028 * bounce, 0.02), yaw=-7.0 * swing, twist=13.0 * swing,
+            lean=21.0 + 2.0 * bounce, gaze=1.0, lf=(0.075, ly, lz), rf=(-0.075, ry, rz),
+            lfp=lp, rfp=rp, lfy=2.0, rfy=-2.0, ext=0.0, aim=(0.0, 0.0, 1.0),
+            rh=(-0.19, -0.19 + 0.11 * swing, 0.08 + 0.23 * swing), blade=(0.1, 0.45, 0.89),
+            lh=(0.20, -0.19 - 0.11 * swing, 0.08 - 0.23 * swing),
+        ))
+        yield
+
+
 record("Blade_Guard_Loop", traced_guard())
 for number in (1, 2, 3):
     record("Blade_Cut%d" % number, traced_cut(traced(number)))
 for name, amount in BOW_DRAWS.items():
     record(name, bow_hold(amount))
 record("Bow_Release", bow_release())
+record("Road_Run", road_run())
 for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for pb in PB:
