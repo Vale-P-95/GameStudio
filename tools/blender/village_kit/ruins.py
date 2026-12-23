@@ -3,18 +3,32 @@
 GOLD_, GOLD2, GOLD3 = '#F0CB8C', '#DDBB84', '#FBDDA0'; GOLDW = '#EAC588'; STEP_ = ('#DCC69C', '#D2BC94', '#E2CEA6', '#CDB48A')
 def sod(mb, R, x0, x1, top, y0, y1, lip=.16, hang=.14, dens=26, hgt=(.10, .30), gold=.5):
     """Zolla erbosa che copre un ciglio e ne scavalca il bordo: top(x) = quota, y0 = filo del muro davanti, y1 = dietro."""
-    nu, nv = max(2, round((x1-x0)/L3(.16, .38, .9))), L3(6, 4, 2); sd = R.uniform(0, 90)
+    nu, nv = max(2, round((x1-x0)/L3(.085, .30, .9))), L3(9, 5, 2); sd = R.uniform(0, 90)
+    clod = lambda x, y: max(0., n3((x*5.2, y*5.2, sd+7), 1.3)+.25)                                  # zolle: gobbe di un palmo, con solchi in ombra tra l'una e l'altra
     def f(u, v):
-        x = lerp(x0, x1, u); n = n3((x*1.7, sd, 0), 1.4); m = n3((x*4.1, v*3, sd), 1.4); z = top(x)
-        if v < .34: t = v/.34; e = lip*(.55+.9*max(-.4, n)); return Vector((x, y0-e*(1-.55*(1-t)**2)-.02, z-(hang*(.6+1.2*max(-.35, m)))*(1-t)+.05*t))
-        t = (v-.34)/.66; return Vector((x, lerp(y0-lip*(.55+.9*max(-.4, n)), y1, t), z+.05+.13*math.sin(math.pi*min(1, t*1.5))*(.8+.5*n)+.05*m))
-    vs, us, cs = [], [], []; a, b = hx('#A9AA50'), hx('#87984A'); c_ = hx('#CDB560'); o = getattr(mb, 't', None); mb.t = None
+        x = lerp(x0, x1, u); n = n3((x*1.7, sd, 0), 1.4); m = n3((x*4.1, v*3, sd), 1.4); z = top(x); rag = n3((x*9.5, sd+2, 0), 1.2)   # rag = orlo sfrangiato
+        if v < .34: t = v/.34; e = lip*(.55+.9*max(-.4, n))+.05*clod(x, t*.4); return Vector((x, y0-e*(1-.55*(1-t)**2)-.02, z-(hang*(.6+1.2*max(-.35, m)+.75*rag))*(1-t)+.05*t))
+        t = (v-.34)/.66; y = lerp(y0-lip*(.55+.9*max(-.4, n)), y1, t); return Vector((x, y, z+.05+.13*math.sin(math.pi*min(1, t*1.5))*(.8+.5*n)+.05*m+.085*clod(x, y)*math.sin(math.pi*min(1, .12+t))))
+    vs, us, cs = [], [], []; a, b = hx('#8F9A45'), hx('#6B8038'); c_ = hx('#BFA653'); d_ = hx('#6E5538'); o = getattr(mb, 't', None); mb.t = None
     for i in range(nu+1):
-        for j in range(nv+1): p = f(i/nu, j/nv); vs.append(p); us.append(uv(PLASTER, tri_wave(p.x/3.1), tri_wave((p.y+p.z)/1.7))); q = .5+.5*n3((p.x*.9, p.y*2, sd+4), 1.2); w = tuple(lerp(lerp(g, h, q), y, gold*max(0, n3((p.x*.6, sd+9, 0), 1.)+.35)) for g, h, y in zip(a, b, c_)); cs.append(tuple((.62 if j == 0 else 1.05)*z for z in w))
+        for j in range(nv+1):
+            p = f(i/nu, j/nv); vs.append(p); us.append(uv(PLASTER, tri_wave(p.x/1.3), tri_wave((p.y+p.z)/.9))); q = .5+.5*n3((p.x*2.6, p.y*4, sd+4), 1.2); k = clod(p.x, p.y)
+            w = [lerp(lerp(g, h, q), y, gold*max(0, n3((p.x*.6, sd+9, 0), 1.)+.35)) for g, h, y in zip(a, b, c_)]; e = max(0, 1-j/(nv*.22))                      # l'orlo mostra la terra e le radici
+            cs.append(tuple(lerp(g, h, .75*e)*(.30+.24*min(1, k*1.5))*(.8 if j == 0 else 1.) for g, h in zip(w, d_)))
     mb.add(vs, [(i*(nv+1)+j, (i+1)*(nv+1)+j, (i+1)*(nv+1)+j+1, i*(nv+1)+j+1) for i in range(nu) for j in range(nv)], us, cs); mb.t = o
-    for _ in range(round((x1-x0)*dens*L3(1, .42, .16))):
-        u, v = R.random(), R.random()**1.5; p = f(u, v); front = v < .4; g = R.choice((0, 1, 3, 3) if R.random() < gold else (0, 0, 2, 1))
-        blade(mb, R, p-Vector((0, 0, .02)), R.uniform(*hgt)*L3(1, 1.15, 1.5), L3(.024, .05, .11), R.uniform(.7, 1.6) if front else R.uniform(.15, .8), R.gauss(-1.57, .7) if front else R.uniform(0, 6.28), g, .72)
+    L = x1-x0; gu, gv, gw = max(2, round(L/L3(.062, .15, .5))), L3(15, 6, 2), L3(.040, .085, .2)      # tappeto: un filo corto a triangolo in ogni casella, cosi' la zolla non resta mai liscia
+    for i in range(gu):
+        for j in range(gv):
+            u, v = (i+R.random())/gu, .10+.90*(j+R.random())/gv; p = f(u, v)-Vector((0, 0, .02)); az = R.gauss(-1.57, .9) if v < .42 else R.uniform(0, 6.28); an = R.uniform(0, math.pi); h = R.uniform(.09, .19)*L3(1, 1.2, 1.5)
+            sx = Vector((math.cos(an), math.sin(an), 0))*gw/2; tip = p+Vector((math.cos(az), math.sin(az), 0))*h*R.uniform(.3, 1.1)+Vector((0, 0, h*(.45 if v < .3 else .85))); r = BLADES[R.choice((0, 0, 1, 2)) if R.random() > gold*.5 else 3]
+            mb.add([p-sx, p+sx, tip], [(0, 1, 2)], [uv(r, 0, 0), uv(r, 1, 0), uv(r, .5, 1)], [.62, .62, 1.], mat=1)
+    per = L3(9, 5, 3)                                                                  # i fili nascono a cespi: un ciuffo ogni palmo, piu' fitti sul bordo che ricade
+    N = round(L*dens*L3(3.4, .9, .22)/per)
+    for h_ in range(N):
+        cu, cv = (h_+R.random())/N, R.random()**1.25; front = cv < .42; g = R.choice((0, 1, 3, 3) if R.random() < gold else (0, 0, 2, 1)); H_ = R.uniform(*hgt)*R.uniform(.7, 1.15)*L3(1, 1.15, 1.5)
+        for i in range(per):
+            u, v = min(1, max(0, cu+R.gauss(0, .06)/L)), min(1, max(.03, cv+R.gauss(0, .06))); p = f(u, v); az = R.gauss(-1.57, .8) if front else R.uniform(0, 6.28)
+            blade(mb, R, p-Vector((0, 0, .025)), H_*R.uniform(.6, 1.1), L3(.027, .055, .12), R.uniform(.8, 1.9) if front else R.uniform(.2, .95), az, g if R.random() < .75 else R.choice((0, 1, 2)), .72)
 def falls(mb, R, x, z, w, L, k=6, y=-.17, s=.15, seed=1, dens=1., cols=('#86AC50', '#9DC25E', '#729C44', '#AECB6C', '#C6BC62')):
     """Edera che cade da un ciglio: k tralci di lunghezza diversa con rametti, foglie ai due lati, ciuffo fitto in alto. Gli stessi tralci in tutti i LOD, cosi' la sagoma resta irregolare anche da lontano."""
     V = random.Random(seed*97+int(x*50)); S = []
