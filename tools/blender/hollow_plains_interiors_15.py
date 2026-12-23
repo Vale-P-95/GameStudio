@@ -36,7 +36,7 @@ def vale_room(rm, R, X, Y, h, doors, wins=(), wood='#7A5030', cols=None, foot='#
         x, y = {'WallFront': (X-t, -Y+.14), 'WallBack': (-X+t, Y-.14), 'WallLeft': (-X+.14, -Y+t), 'WallRight': (X-.14, Y-t)}[g]; rm.exits.append(dict(to=to, at=[x, 0, -y]))
     d = doors[0] if doors else None; rm.info.update(size=[2*X, 2*Y, zr or h], cam='corner', sky=2.2 if top != 'beams' else 2.0)
     if d: x, y = {'WallFront': (X-d[1], -Y+.62), 'WallBack': (-X+d[1], Y-.62), 'WallLeft': (-X+.62, -Y+d[1]), 'WallRight': (X-.62, Y-d[1])}[d[0]]; rm.info['spawn'] = [x, .05, -y]
-    rm.ampia = True; return F
+    rm.ampia = True; rm.hole = hole; return F
 # ---------- mobili della valle
 def steamer(mb, R, x, y, z, r=.17, k=3, lid=True, buns=False):
     """Pila di cestelli di bambu' per la cottura al vapore."""
@@ -277,8 +277,8 @@ def ev_elders_house(R):
 def ev_weaver_house(R):
     rm = Room('ev_weaver_house'); X, Y, h, zr = 3.15, 2.75, 2.6, 4.3; D = X+1.10
     F = vale_room(rm, R, X, Y, h, [('WallFront', D, VERMV, '#6E4628', 'outside')], [('WallFront', 1.45, 1.05, 1.1, 1.1, VERMV), ('WallLeft', 1.5, 1.1, .95, .95, VERMV)], '#6A442C', {'*': BLUEV, 'WallBack': '#6E96B4'}, floor='x', fcol=('#9A6A44', '#8A5C3A', '#A8784E', '#7E5434'), top='x', zr=zr, n=4)
-    rm.put(p_loom(R), 1.75, -.75, 0); on_wall(rm, F, 'WallBack', p_vale_range(R, 1.9, .80, .78, '#8E5238', True, h, False), 1.25, out=.03); on_wall(rm, F, 'WallBack', p_kang(R, 2.5, 1.30, .42, 3, '#4E6A8E'), 4.88, out=.06); on_wall(rm, F, 'WallBack', p_jar_shelves(R, 1.35, 2, .28, .38), 4.7, 1.40, .05, False)
-    on_wall(rm, F, 'WallRight', p_skein_rack(R), 2.55, out=.08); on_wall(rm, F, 'WallLeft', p_spinning_wheel(R), 2.65, out=.45); on_wall(rm, F, 'WallFront', p_basket(R, .28, .30, 'wool') if False else p_rice_basket(R, .27, .30, False, '#C9698A'), 2.75, out=.42, solid=.8); on_wall(rm, F, 'WallFront', p_drying_rail(R, 1.3, ('pepper', 'herb', 'kaki', 'corn')), 2.95, 2.25, .06, False)
+    rm.put(p_loom(R), 2.05, -1.05, 0); on_wall(rm, F, 'WallBack', p_vale_range(R, 1.9, .80, .78, '#8E5238', True, h, False), 1.25, out=.03); on_wall(rm, F, 'WallBack', p_kang(R, 2.5, 1.30, .42, 3, '#4E6A8E'), 4.88, out=.06); on_wall(rm, F, 'WallBack', p_jar_shelves(R, 1.35, 2, .28, .38), 4.7, 1.40, .05, False)
+    on_wall(rm, F, 'WallRight', p_skein_rack(R), 2.05, out=.02); on_wall(rm, F, 'WallLeft', p_spinning_wheel(R), 2.75, out=.36); on_wall(rm, F, 'WallFront', p_basket(R, .28, .30, 'wool') if False else p_rice_basket(R, .27, .30, False, '#C9698A'), 2.95, out=.34, solid=.8); on_wall(rm, F, 'WallFront', p_drying_rail(R, 1.3, ('pepper', 'herb', 'kaki', 'corn')), 2.95, 2.25, .06, False)
     rm.put(p_rug(R, 2.5, 1.6, ('#4E6480', '#E0C890', '#A8402E', '#8AA0B0', '#5E7894')), -.85, -.45, 0, .003, solid=False); rm.put(p_low_table_ev(R, .95, .68), -.95, -.45, 6); cushions(rm, R, -.95, -.45, .85, .70, (5, 95, 185, 275), ('#B8402C', '#E4D4AE', '#4E6A8E', '#D8B26A'))
     on_wall(rm, F, 'WallFront', p_pegs(R, .7, ((-.16, .32, .9, '#7A3E4A'), (.17, .3, .8, '#4E6A5E'))), D+.95, 1.8, .06, False); on_wall(rm, F, 'WallFront', p_charm(R, .8), D-.95, 2.05, .06, False); flower_pot(rm, R, F, 'WallLeft', .50, .50, '#E2A03A')
     on_wall(rm, F, 'WallBack', p_scroll(R, .52, 1.10, 1), 2.75, 2.3, .03, False); on_wall(rm, F, 'WallRight', p_scroll(R, .52, 1.10, 0), 4.6, 2.3, .03, False)

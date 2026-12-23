@@ -92,6 +92,8 @@ def lit(rm, G, Gp):
     rd = lambda v: [round(float(q), 3) for q in v]; out = []
     for n, M, a, b in rm.loose_items:
         g = np.minimum(G[a:b], 3).mean(0)*1.25; q = M.to_quaternion(); t = M.translation; out.append(dict(name=n, pos=[round(t.x, 3), round(t.z, 3), round(-t.y, 3)], quat=[round(q.x, 4), round(q.z, 4), round(-q.y, 4), round(q.w, 4)], fire=rd(g[:3]), day=rd(g[3:])))
+    hole = getattr(rm, 'hole', None)                                                          # niente oggetti sciolti nel vano della scala
+    if hole: out = [q for q in out if not (hole[0] < q['pos'][0] < hole[1] and hole[2] < -q['pos'][2] < hole[3])]
     rm.prop_data = out; rm.probe['data'] = [round(float(v), 3) for v in np.minimum(Gp.reshape(-1, 6, 6).mean(1), 3).ravel()]
 def write_props(export):
     """Esporta i modelli degli oggetti usati e aggiorna props.json."""

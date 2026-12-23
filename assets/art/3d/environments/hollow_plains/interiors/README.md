@@ -67,6 +67,18 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `marsh_wash_home` | Casa sopra la lavanderia | 7,4 x 5,7 x 5,0 | 256.873 | 34 | fuori |
 | `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,3 x 6,0 x 3,5 | 242.043 | 30 | fuori |
 | `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,7 x 7,7 x 4,4 | 272.611 | 14 | fuori |
+| `ev_teahouse` | Eight Vales, casa del tè, sala | 8,9 x 6,8 x 2,92 | 243.347 | 48 | fuori, `ev_teahouse_up` |
+| `ev_teahouse_up` | Eight Vales, casa del tè, camere | 7,2 x 5,5 x 4,0 | 228.604 | 20 | `ev_teahouse` |
+| `ev_corner_shop` | Eight Vales, bottega d'angolo | 7,3 x 6,0 x 2,85 | 346.943 | 36 | fuori (due porte) |
+| `ev_tea_shop` | Eight Vales, bottega del tè | 8,0 x 6,2 x 2,95 | 311.994 | 38 | fuori (due porte) |
+| `ev_bakery` | Eight Vales, forno | 7,0 x 5,5 x 2,75 | 245.444 | 21 | fuori |
+| `ev_water_mill` | Eight Vales, mulino, macine | 5,5 x 6,2 x 3,05 | 117.255 | 31 | fuori, `ev_mill_loft` |
+| `ev_mill_loft` | Eight Vales, mulino, soffitta | 5,5 x 6,2 x 4,1 | 159.416 | 17 | fuori, `ev_water_mill` |
+| `ev_elders_house` | Eight Vales, casa degli anziani | 6,3 x 5,6 x 4,35 | 244.943 | 38 | fuori |
+| `ev_weaver_house` | Eight Vales, casa della tessitura | 6,3 x 5,5 x 4,3 | 222.997 | 22 | fuori |
+| `ev_slope_house` | Eight Vales, casa sul pendio | 6,2 x 5,8 x 4,55 | 330.380 | 26 | fuori |
+| `ev_balcony_house` | Eight Vales, casa col balcone | 6,0 x 5,5 x 2,8 | 175.670 | 29 | fuori, `ev_balcony_up` |
+| `ev_balcony_up` | Eight Vales, casa col balcone, piano di sopra | 6,0 x 5,5 x 3,95 | 153.549 | 16 | fuori, `ev_balcony_house` |
 
 ## Misure: tutto sta su Wren
 
