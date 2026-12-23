@@ -54,6 +54,7 @@ func build(
 			var box := Rect2(Vector2(i, j) * share - size * 0.5, share)
 			_add_strip(box, NEAR_GRID, paint, 0.0, NEAR_TO)
 			_add_strip(box, FAR_GRID, paint, NEAR_TO, visible_to)
+			LodBounds.share(self, get_children().slice(-2))
 
 
 ## Height of the soil above the ground at a point of the field, and its share of the ridge.
