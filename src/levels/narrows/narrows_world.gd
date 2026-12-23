@@ -57,11 +57,7 @@ const SEA_LOOK := {
 const SEA_SIZE := 6000.0
 const WHIRL_SHADER := preload("res://assets/art/shaders/whirlpool.gdshader")
 const WHIRL_RINGS := 40
-const SHORE_BED := "res://audio/ambience/amb_lake_shore_01.ogg"
-const HARBOUR_BED := "res://audio/ambience/amb_boatmen_village_01.ogg"
-## One point of the shore out of this many has the sound of the water.
-const SHORE_SOUND_STEP := 7
-const SHORE_SOUND_REACH := 46.0
+const HARBOUR_BED := "res://audio/ambience/amb_narrows_harbour_01.ogg"
 
 var objects: ObjectPlacer
 
@@ -184,18 +180,13 @@ func _build_whirlpool() -> void:
 	add_child(whirl)
 
 
-## The harbour over the whole land, and the wash of the sea along both shores.
+## The harbour over the whole land, and each voice where its piece stands.
 func _add_sounds() -> void:
 	var bed := LandAudio.new()
 	bed.name = "LandAudio"
 	bed.ambience = load(HARBOUR_BED)
 	add_child(bed)
-	for side: String in ["east", "west"]:
-		var shore: Array = layout.data["lines"][side][0]
-		for i in range(1, shore.size(), SHORE_SOUND_STEP):
-			var spot := LandSpot.new()
-			spot.stream = load(SHORE_BED)
-			spot.position = Vector3(float(shore[i][0]), layout.water_level(), float(shore[i][1]))
-			spot.max_distance = SHORE_SOUND_REACH
-			spot.unit_size = SHORE_SOUND_REACH / 8.0
-			add_child(spot)
+	var voices := NarrowsAudio.new()
+	voices.name = "NarrowsVoices"
+	add_child(voices)
+	voices.setup(layout.data, height_at, layout.water_level())
