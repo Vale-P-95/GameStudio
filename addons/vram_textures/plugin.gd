@@ -1,37 +1,36 @@
 @tool
 extends EditorPlugin
-## Compresses the 3D textures as soon as the editor has imported them, on every copy of the
+## Compresses the 3D textures after the editor has imported them, on every copy of the
 ## project, without anyone having to run a script.
+##
+## The work is done from a timer and in blocks: asking for an import from a signal of the
+## importer or from a deferred call crashes the editor.
 
-var _busy := false
+const BLOCK := 100
+## Seconds of calm between two looks.
+const PAUSE := 2.0
+
+var _pending := PackedStringArray()
 
 
 func _enter_tree() -> void:
-	var files := EditorInterface.get_resource_filesystem()
-	files.resources_reimported.connect(_on_reimported)
-	files.filesystem_changed.connect(_compress, CONNECT_DEFERRED)
-	_compress.call_deferred()
-
-
-func _exit_tree() -> void:
-	var files := EditorInterface.get_resource_filesystem()
-	files.resources_reimported.disconnect(_on_reimported)
-	files.filesystem_changed.disconnect(_compress)
-
-
-func _on_reimported(_paths: PackedStringArray) -> void:
-	_compress.call_deferred()
+	var timer := Timer.new()
+	timer.wait_time = PAUSE
+	timer.autostart = true
+	timer.timeout.connect(_compress)
+	add_child(timer)
 
 
 func _compress() -> void:
 	var files := EditorInterface.get_resource_filesystem()
-	if _busy or files.is_scanning() or not is_inside_tree():
+	if files.is_scanning():
 		return
-	_busy = true
-	var changed := PackedStringArray()
-	for root: String in VramTextures.ROOTS:
-		changed.append_array(VramTextures.fix_folder(root))
-	if not changed.is_empty():
-		print("VRAM textures: %d pictures compressed" % changed.size())
-		files.reimport_files(changed)
-	_busy = false
+	if _pending.is_empty():
+		for root: String in VramTextures.ROOTS:
+			_pending.append_array(VramTextures.fix_folder(root))
+		if _pending.is_empty():
+			return
+		print("VRAM textures: %d pictures to compress" % _pending.size())
+	var block := _pending.slice(0, BLOCK)
+	_pending = _pending.slice(BLOCK)
+	files.reimport_files(block)
