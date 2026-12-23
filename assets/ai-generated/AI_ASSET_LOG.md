@@ -471,6 +471,14 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 ### Leshy che torna albero, presa di Sasabonsam (23/12/2026)
 - Nessuna generazione, nessun credito. `assets/art/creatures/leshy/leshy_tronco.glb`: guscio di corteccia, radici e rami spezzati ricavato in numpy e Blender dalla posa finale di `Vanish` (`tools/creature_pipeline/examples/leshy/tronco.py`), con la corteccia d'ontano già in uso per gli alberi. `leshy_rigged.glb`: clip `Vanish` e `Part` rifatte (`clip_leshy.py`). `sasabonsam_rigged.glb`: dita e pollici chiusi sulla forma vera del ramo (`clip_sasabonsam.py`).
 
+### Mapinguari vivo a Cedar Deep (23/12/2026)
+- Nessun credito Higgsfield: gola, lingua, scheletro (35 ossa) e 13 clip scritti in Blender e numpy sul modello già registrato (`assets/art/creatures/mapinguari/README.md`).
+- Suoni ElevenLabs `eleven_text_to_sound_v3` scelti da Valerio il 23/12, tutti con la chiusa "Dry close isolated game SFX, instant attack, no music, no voice.":
+  - `audio/sfx/sfx_mapinguari_breath_01.wav`: "A massive slow forest beast breathing heavily close by: wet deep inhale, long rough exhale with a low stomach rumble, faint hiss of foul air."
+  - `audio/sfx/sfx_mapinguari_charge_tell_01..02.wav`: "A massive forest beast grunting before it charges: one deep short grunt rising from the belly, claws scraping bark. Original creature."
+  - `audio/sfx/sfx_mapinguari_hurt_01..02.wav`: "A huge shaggy beast hit: low pained bellow, short and thick, with a matted fur thud. Original creature, not a bear recording."
+  - `audio/sfx/sfx_mapinguari_step_01..03.wav`: "One enormous backward-footed beast footstep on forest floor: very deep soft thud, twigs crushed, roots groaning."
+
 ### Scrivenhold, suono di città scelto il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
 | Asset | Richiesta |
 |---|---|
