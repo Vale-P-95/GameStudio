@@ -6,6 +6,7 @@ class_name EightValesWorld
 extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/eight_vales/data/"
+const PEOPLE_PATH := DATA_DIR + "eight_vales_people.json"
 const OBJECTS_PATH := DATA_DIR + "eight_vales_objects.json"
 const LEDGES_PATH := DATA_DIR + "eight_vales_ledges.json"
 const ASSET_DIR := "res://assets/art/3d/environments/eight_vales/"
@@ -164,6 +165,7 @@ func _build_level_content() -> void:
 	banks.name = "RiceBanks"
 	banks.setup(layout.data["lines"]["rice_lips"], height_at)
 	add_child(banks)
+	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_add_sounds()
 
 

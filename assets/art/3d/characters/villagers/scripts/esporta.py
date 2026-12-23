@@ -190,7 +190,18 @@ def dati(p='/home/user/GameStudio/src/resources/villagers/villagers.json'):
     F['pim']['height']=1.25; F['farm_girl']['height']=round(F['farm_girl']['height']-.09,3)      # testa ridotta
     for n,(da,*_) in CAMBI.items(): F[n]=dict(F[da],model=da)
     json.dump(dict(settings=dict(blend_time=.25,roughness=.85,specular=.3,lod_distances=[0,14,32,0],outline=dict(color='#4a3021',width=.0022,distance_gain=.0003,max_width=.006,head_factor=.32)),figures=F),open(p,'w'),indent='\t'); print('dati scritti',len(F))
+def dati3(p='/home/user/GameStudio/src/resources/villagers/villagers.json'):
+    """aggiunge le figure delle Eight Vales al JSON, senza toccare le altre voci"""
+    from paesani3 import TUTTI3,CAMBI3; D=json.load(open(p)); F=D['figures']
+    for n in TUTTI3:
+        d=json.load(open(f'{W}fig/{n}.json')); tool=d.pop('tool'); d.pop('triangles'); d['idle']='Idle_Staff' if tool else 'Idle'; d['tool_clips']=['Stir'] if n=='vat_brewer' else ASTA if tool else []
+        if n=='vat_brewer': d['idle']='Idle'; d['carry_clips']=['Idle','Walk']
+        if d['base']=='man': d=dict(hand_scale=.85,**d)
+        if d['base']=='boy': d=dict(head_scale=.78,**d)
+        F[n]=d
+    for n,(da,*_) in CAMBI3.items(): F[n]=dict(F[da],model=da)
+    json.dump(D,open(p,'w'),indent='\t'); print('dati scritti',len(F))
 if __name__=='__main__':
-    from paesani2 import CAMBI
-    for n in sys.argv[1:]: anim() if n=='anim' else tinte(n) if n in CAMBI else figura(n)
+    from paesani2 import CAMBI; from paesani3 import CAMBI3; CAMBI={**CAMBI,**CAMBI3}
+    for n in sys.argv[1:]: dati3() if n=='dati3' else anim() if n=='anim' else tinte(n) if n in CAMBI else figura(n)
     if len(sys.argv)==1: dati()
