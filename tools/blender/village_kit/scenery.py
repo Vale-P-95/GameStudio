@@ -97,12 +97,12 @@ def marsh_stump_hollow(R):
     mb = MB(); n = 13
     for i in range(n):
         a = 6.2832*i/n; h = R.uniform(.75, 1.35) if i not in (8, 9) else R.uniform(.22, .38); r = .56
-        limb(mb, R, [(r*1.22*math.cos(a), r*1.22*math.sin(a), -.35), (r*math.cos(a), r*math.sin(a), h*.35), (r*.92*math.cos(a+.03), r*.92*math.sin(a+.03), h)], lambda t: lerp(.20, .10, t), '#6B5944', 8, .20, .20, .5, i)
+        limb(mb, R, [(r*1.22*math.cos(a), r*1.22*math.sin(a), -.35), (r*math.cos(a), r*math.sin(a), h*.35), (r*.92*math.cos(a+.03), r*.92*math.sin(a+.03), h)], lambda t: lerp(.20, .10, t), '#A78C68', 8, .20, .20, .5, i)
         if R.random() < .55: moss(mb, R, (r*.9*math.cos(a), r*.9*math.sin(a), h+.02), R.uniform(.09, .15), R.choice(SMUSCHIO), .42, .12)
-    with tint(mb, '#2E251C'): log(mb, R, (0, 0, -.4), (0, 0, .18), .52, .50, wob=.05)
+    with tint(mb, '#6A543A'): log(mb, R, (0, 0, -.4), (0, 0, .18), .52, .50, wob=.05)
     for i in range(7):
         a = 6.2832*i/7+R.uniform(-.3, .3); d = Vector((math.cos(a), math.sin(a), 0)); l = R.uniform(1.1, 1.75)
-        limb(mb, R, [d*.5+Vector((0, 0, .42)), d*.85+Vector((0, 0, .14)), d*l+Vector((0, 0, -.02)), d*(l+.3)+Vector((0, 0, -.35))], lambda t: lerp(.17, .04, t), '#5E4E3C', 7, .16, .18, .7, i*2.1)
+        limb(mb, R, [d*.5+Vector((0, 0, .42)), d*.85+Vector((0, 0, .14)), d*l+Vector((0, 0, -.02)), d*(l+.3)+Vector((0, 0, -.35))], lambda t: lerp(.17, .04, t), '#93795A', 7, .16, .18, .7, i*2.1)
         if i % 2 == 0: moss(mb, R, d*.82+Vector((0, 0, .26)), R.uniform(.12, .2), R.choice(SMUSCHIO))
     ring_reeds(mb, R, 1.25, 1.25, 10, .9)
     return mb, [((-.65, -.65, -.3), (.65, .65, 1.0))]
@@ -195,7 +195,7 @@ def marsh_weir(R):
 
 def marsh_arch_ruin(R):
     """Arco di pietra in rovina che esce dall'acqua, conci muschiati e cresta sbrecciata (tav. 86). Luce 2,2 m lungo X."""
-    mb = MB(); spring, rin, dep = 1.35, 1.10, .72; tone = ('#8E938A', '#7F867C', '#99988C', '#77807A')
+    mb = MB(); spring, rin, dep = 1.35, 1.10, .72; tone = ('#A2A892', '#939C86', '#ACA993', '#8C978A')
     for s_, tops in ((-1, (3.45, 3.05, 2.35)), (1, (2.75, 2.05, 1.45))):
         for k, top in enumerate(tops):
             x0 = rin+k*.56; z = -.6
@@ -216,6 +216,8 @@ def marsh_arch_ruin(R):
         worn(mb, R, (x, y, z+.22), (w, w*.7, .5), R.uniform(0, 90), (R.uniform(-22, 22), R.uniform(-22, 22)), col=R.choice(tone))
     for x, z in ((-2.45, 2.4), (-1.9, 3.08), (-1.4, 3.42), (-.55, 3.1), (.25, 3.02), (1.35, 2.75), (1.95, 2.08), (2.5, 1.47)):
         moss(mb, R, (x, R.uniform(-.2, .2), z), R.uniform(.18, .30), R.choice(SMUSCHIO), .36, .16)
+    for x in (-2.3, -1.7, -1.15, -.3, .5, 1.65, 2.25):
+        moss(mb, R, (x, -dep/2-.01, R.uniform(.05, .5) if abs(x) > 1.2 else R.uniform(2.55, 2.85)), R.uniform(.14, .24), R.choice(SMUSCHIO), .5, .3)
     tufts_at(mb, R, -2.4, -1.4, -.25, .25, 3.05, 6); tufts_at(mb, R, 1.4, 2.4, -.25, .25, 1.45, 4)
     ring_reeds(mb, R, 2.9, 1.0, 18, 1.2)
     return mb, [((-2.85, -.38, -.6), (-rin, .38, 2.9)), ((rin, -.38, -.6), (2.85, .38, 2.0)), ((-rin, -.38, 2.40), (rin, .38, 3.0))]
