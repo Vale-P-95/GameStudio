@@ -1,7 +1,7 @@
 """Eight Vales, il borgo della valle piu' bassa sul pendio, dal concept `06-eight-vales-borgo.jpg` (approvato da
 Valerio, 22/12/2026).
 
-`u` verso destra e `v` in profondita' da chi arriva dalle risaie. Sette ripiani in 26 m di salita, retti da muri
+`u` verso destra e `v` in profondita' da chi arriva dalle risaie. Undici ripiani in 29 m di salita, retti da muri
 a secco in moduli da 3 m e uniti da scale da 3,25 m; a destra il vuoto sulle nuvole, a sinistra la rupe e il
 ruscello che muove il mulino. Le quote sono relative alla piazza del forno.
 """
@@ -20,32 +20,41 @@ def w(p):
     return (round(ORIGIN[0] + p[0], 2), round(ORIGIN[1] - p[1], 2))
 
 
-# ripiani dal piu' basso al piu' alto: quota, poligono, lati con il muro (indici dei vertici di partenza) e file di muri
+# ripiani dal piu' basso al piu' alto: quota, poligono, lati con il muro (indici dei vertici di partenza) e file di muri.
+# Ogni livello sale di due scale (6,5 m) in circa 11 m di profondita': le case stanno una sopra l'altra, come nella tavola.
 SHELVES = [
-    dict(id="shop", y=-R, poly=[(6.5, -1.5), (20, -0.5), (22, 5), (21, 13), (8, 14.5), (6.5, 8)], walls=(0, 1, 2), rows=2),
-    dict(id="oven", y=0.0, poly=[(-8.4, 0.4), (4.6, 0.4), (5.4, 6), (5.4, 15), (4, 18), (-9.6, 18), (-10.2, 9)], walls=(0, 1, 2), rows=1),
-    dict(id="jar", y=0.2, poly=[(-23, 2), (-15.4, 2.6), (-15.0, 11), (-20, 13.5), (-25, 11)], walls=(0, 1), rows=1),
-    dict(id="lane", y=R, poly=[(-5.6, 17.4), (1.2, 17.4), (8.2, 16.2), (22, 15.2), (23.4, 21), (22.4, 28.5), (8, 29), (-5.6, 28.5)], walls=(0, 2, 3, 4), rows=1),
-    dict(id="mill", y=2.4, poly=[(-20.4, 18.8), (-11.8, 18.8), (-11.4, 27.4), (-20.4, 28)], walls=(0,), rows=1),
-    dict(id="tea", y=3 * R, poly=[(-13.0, 30.2), (2.4, 30.2), (3.0, 37), (3.0, 41.4), (9.4, 42.2), (9.4, 46.6), (-15.4, 46.6), (-14.6, 38)], walls=(0, 1, 2), rows=2),
-    dict(id="gate", y=3 * R, poly=[(13.8, 30.6), (22.6, 30.2), (24.4, 36), (22.6, 42), (14.0, 42)], walls=(0, 1, 2, 4), rows=2),
-    dict(id="high", y=5 * R, poly=[(-13.4, 48.0), (4, 48.0), (19, 47.4), (21, 53), (18.4, 60.6), (10.4, 60.8), (3.8, 63.9), (-15.2, 63.9), (-19.4, 60), (-19.4, 44.0), (-15.0, 44.0)], walls=(0, 1, 2, 3), rows=2),
-    dict(id="elder", y=7 * R, poly=[(-28, 64.2), (2.6, 64.2), (3.4, 61.4), (9.6, 61.4), (10.4, 68), (4, 78), (-27, 78)], walls=(0, 1, 2, 3, 4), rows=3),
+    dict(id="shop", y=-R, poly=[(6.5, -4.6), (20, -3.8), (22, 0.5), (21.6, 7.4), (6.5, 7.4)], walls=(0, 1), rows=2),
+    dict(id="oven", y=0.0, poly=[(-9.6, 0.4), (5.0, 0.4), (5.4, 6), (5.4, 11.4), (-10.0, 11.4), (-10.4, 6)], walls=(0, 1), rows=1),
+    dict(id="jar", y=0.2, poly=[(-23, 1.4), (-15.4, 1.8), (-15.0, 8), (-19, 10), (-25, 9)], walls=(0, 1), rows=1),
+    dict(id="steps", y=R, poly=[(9.0, 7.1), (18.4, 7.1), (18.4, 11.6), (9.0, 11.6)], walls=(), rows=0),
+    dict(id="turn", y=2 * R, poly=[(17.6, 7.1), (21.6, 7.1), (22.4, 12.0), (17.6, 12.0)], walls=(0, 1), rows=3),
+    dict(id="mill", y=4.6, poly=[(-20.4, 12.4), (-11.8, 12.4), (-11.4, 21), (-20.4, 21.6)], walls=(0,), rows=2),
+    dict(id="lane", y=2 * R, poly=[(-8.0, 11.2), (4, 11.2), (19.6, 11.2), (24.4, 11.6), (25.2, 16), (23.4, 20.6), (-7.6, 20.8)], walls=(0, 1, 2, 3), rows=2),
+    dict(id="tea", y=4 * R, poly=[(-14.4, 20.4), (2.4, 20.4), (2.4, 27.2), (-0.4, 27.6), (-0.4, 35), (-15, 35)], walls=(0, 1), rows=2),
+    dict(id="gate", y=4 * R, poly=[(14.2, 20.8), (23.8, 20.4), (24.8, 25), (23.6, 30.8), (14.2, 30.8)], walls=(0, 1, 2, 4), rows=2),
+    dict(id="high", y=6 * R, poly=[(-15.4, 35.6), (4, 35.6), (15, 35.6), (21.0, 35.4), (22, 41), (20.6, 48), (-16, 47.2)], walls=(0, 1, 2, 3), rows=2),
+    dict(id="elder", y=8 * R, poly=[(-19.6, 48.2), (0, 48.2), (13.8, 48.2), (15, 53), (13, 59), (3, 62.6), (-19, 62.6)], walls=(0, 1, 2), rows=2),
 ]
-# scale: piede e testa (u, v, quota)
-STAIRS = [((-1.6, -8.2, -R), (-1.6, -0.4, 0.0)), ((2.2, 9.6, 0.0), (4.6, 17.02, R)), ((6.4, 27.6, R), (6.0, 35.39, 2 * R)), ((6.0, 36.6, 2 * R), (5.8, 44.4, 3 * R)),
-          ((2.6, 46.6, 3 * R), (-5.2, 46.6, 4 * R)), ((-6.4, 46.6, 4 * R), (-14.2, 46.6, 5 * R)), ((-13.6, 62.5, 5 * R), (-5.8, 62.5, 6 * R)), ((-4.6, 62.5, 6 * R), (3.2, 62.5, 7 * R)),
-          ((8.6, 8.6, -R), (8.6, 16.4, 0.0))]
-STAIRS.pop()                                                                # la bottega si raggiunge dal piede della prima scala
-LINKS = [[(6.0, 35.39, 2 * R), (6.0, 36.6, 2 * R)], [(-5.2, 46.6, 4 * R), (-6.4, 46.6, 4 * R)], [(-5.8, 62.5, 6 * R), (-4.6, 62.5, 6 * R)],
-         [(-1.6, -9.5, -R - 0.1), (-1.6, -8.2, -R)], [(-1.6, -9.3, -R), (4.0, -4.6, -R), (8.5, 1.0, -R)], [(5.8, 44.4, 3 * R), (4.0, 45.0, 3 * R)], [(-14.2, 46.6, 5 * R), (-15.7, 46.9, 5 * R), (-15.4, 50.0, 5 * R)], [(3.2, 62.5, 7 * R), (5.2, 62.9, 7 * R), (4.6, 66.4, 7 * R)]]
+# scale: piede e testa (u, v, quota). Dalla piazza si sale di fianco, si passa sotto il ponte coperto e poi si va e viene lungo i muri
+STAIRS = [((-1.6, -8.2, -R), (-1.6, -0.4, 0.0)), ((1.0, 9.0, 0.0), (8.8, 9.0, R)), ((10.0, 9.0, R), (17.8, 9.0, 2 * R)), ((8.0, 18.6, 2 * R), (8.0, 26.4, 3 * R)), ((6.6, 29.2, 3 * R), (-1.2, 29.2, 4 * R)),
+          ((-1.2, 33.4, 4 * R), (6.6, 33.4, 5 * R)), ((7.8, 33.4, 5 * R), (15.6, 33.4, 6 * R)), ((17.0, 46.0, 6 * R), (9.2, 46.0, 7 * R)), ((8.0, 46.0, 7 * R), (0.2, 46.0, 8 * R))]
+# rampe di fianco ai muri: indice della scala e quota ai piedi del suo lato a valle
+FLANKS = [(1, -R), (2, -R), (5, 4 * R), (6, 3 * R), (7, 6 * R), (8, 6 * R)]
+# soglie fra una scala e l'altra: [0:5] uniscono due rampe, le altre raccordano le scale ai ripiani
+LINKS = [[(8.8, 9.0, R), (10.0, 9.0, R)], [(8.0, 26.4, 3 * R), (8.0, 29.2, 3 * R), (6.6, 29.2, 3 * R)], [(-1.2, 29.2, 4 * R), (-3.2, 31.3, 4 * R), (-1.2, 33.4, 4 * R)], [(6.6, 33.4, 5 * R), (7.8, 33.4, 5 * R)], [(9.2, 46.0, 7 * R), (8.0, 46.0, 7 * R)],
+         [(-1.6, -9.5, -R - 0.1), (-1.6, -8.2, -R)], [(-1.6, -9.3, -R), (4.0, -5.6, -R), (8.2, -2.6, -R)],
+         [(17.8, 9.0, 2 * R), (19.4, 9.6, 2 * R), (19.2, 13.0, 2 * R)], [(15.6, 33.4, 6 * R), (17.4, 34.0, 6 * R), (17.6, 37.0, 6 * R)], [(0.2, 46.0, 8 * R), (-1.6, 46.4, 8 * R), (-1.6, 50.0, 8 * R)]]
+# strada del borgo, da una rampa all'altra
+STREET = [(-1.6, -9.5), STAIRS[0][0], STAIRS[0][1], (0.2, 4.0), (0.0, 8.0), STAIRS[1][0], STAIRS[1][1], STAIRS[2][0], STAIRS[2][1], (19.4, 9.6), (19.2, 12.6), (8.4, 13.4), STAIRS[3][0], STAIRS[3][1], (8.0, 29.2), STAIRS[4][0], STAIRS[4][1], (-3.2, 31.3),
+          STAIRS[5][0], STAIRS[5][1], STAIRS[6][0], STAIRS[6][1], (17.4, 34.0), (17.6, 37.0), (18.4, 44.0), STAIRS[7][0], STAIRS[7][1], STAIRS[8][0], STAIRS[8][1], (-1.6, 46.4), (-1.6, 50.0)]
+SHOP_LANE = [(-1.6, -9.3), (4.0, -5.6), (8.2, -2.6), (13.0, -2.6)]
 # ruscello, dalla rupe al torrente delle risaie: (u, v, quota del letto)
-BROOK = [(-22.0, 46.0, 14.5), (-20.0, 36.0, 12.6), (-17.6, 31.2, 11.2), (-16.6, 28.9, 3.0), (-14.6, 17.4, 0.6), (-12.8, 14.0, -0.5), (-12.7, 6.5, -1.0), (-12.2, 1.0, -1.7), (-10.8, -1.4, -4.2)]
+BROOK = [(-22.0, 38.0, 20.0), (-20.0, 29.6, 17.6), (-17.6, 24.8, 15.4), (-16.6, 22.5, 5.2), (-14.6, 11.0, 2.8), (-12.8, 8.6, -0.5), (-12.7, 6.5, -1.0), (-12.2, 1.0, -1.7), (-10.8, -1.4, -4.2)]
 BROOK_HALF = 1.0
-ARC = ((-12.7, 8.0), 0.12)
+ARC = ((-12.7, 6.4), 0.12)
 # sentieri oltre le case: cresta dei pini, belvedere e ritorno breve alle risaie
-RIDGE = [(4.6, 66.4, 7 * R), (-1.0, 71.0, 7 * R), (-6, 79, 7 * R), (-15, 88, 23.8), (-24, 96, 25.4), (-20, 108, 29.5), (-6, 116, 33.5), (8, 121, 36.8), (17, 126, 38.5)]
-WEST = [(-24, 72, 7 * R), (-38, 74, 19.6), (-44, 60, 14.0), (-40, 44, 9.0), (-46, 28, 4.6), (-40, 12, 0.6), (-30, 6, -0.6), (-19, 7, 0.2)]
+RIDGE = [(-1.6, 50.0, 8 * R), (0.8, 58, 8 * R), (-1.0, 66, 27.8), (-10, 78, 31.4), (-20, 92, 34.6), (-16, 106, 36.4), (-6, 116, 37.4), (8, 121, 38.0), (17, 126, 38.5)]
+WEST = [(-17, 58, 8 * R), (-30, 63, 22.2), (-40, 62, 19.2), (-47, 55, 16.2), (-48.5, 44, 13.0), (-42, 31, 8.6), (-50, 18, 3.8), (-40, 9, 0.2), (-30, 5, -0.6), (-19, 6, 0.2)]
 
 
 def level_at(id):
@@ -53,37 +62,38 @@ def level_at(id):
 
 
 HOUSE_SIZE = 1.18                           # case grandi sui ripiani, come nella tavola: poco prato fra una e l'altra
-HOUSES = [("mountain_bakery", (-4.4, 12.6), facing(0.35, -0.94), "oven"), ("mountain_corner_shop", (14.2, 7.0), facing(-0.42, -0.9), "shop"),
-          ("mountain_house_green", (-1.4, 23.6), facing(0.25, -0.97), "lane"), ("mountain_house_red", (16.2, 22.8), facing(-0.4, -0.92), "lane"),
-          ("mountain_water_mill", (-16.4, 23.4), facing(0.25, -0.97), "mill"), ("mountain_teahouse", (-6.0, 35.6), facing(0.15, -0.99), "tea"),
-          ("mountain_gatehouse", (18.4, 35.8), facing(-0.2, -0.98), "gate"), ("mountain_house_balcony", (-3.6, 54.6), facing(0.1, -0.99), "high"),
-          ("mountain_pavilion", (12.0, 53.6), facing(-0.35, -0.94), "high"), ("mountain_tea_shop", (-14.0, 71.2), facing(0.5, -0.87), "elder"),
-          ("mountain_house_red", (6.0, 56.2), facing(0.0, -1.0), "high")]
+HOUSES = [("mountain_bakery", (-5.0, 6.8), facing(0.35, -0.94), "oven"), ("mountain_corner_shop", (15.0, 2.6), facing(-0.42, -0.9), "shop"),
+          ("mountain_house_green", (-2.8, 16.8), facing(0.25, -0.97), "lane"), ("mountain_house_red", (18.2, 17.2), facing(-0.25, -0.97), "lane"),
+          ("mountain_water_mill", (-16.4, 17.0), facing(0.25, -0.97), "mill"), ("mountain_teahouse", (-7.8, 26.0), facing(0.15, -0.99), "tea"),
+          ("mountain_gatehouse", (19.0, 26.0), facing(-0.2, -0.98), "gate"), ("mountain_house_balcony", (-6.6, 40.6), facing(0.1, -0.99), "high"),
+          ("mountain_pavilion", (9.6, 40.2), facing(-0.25, -0.97), "high"), ("mountain_tea_shop", (-11.0, 54.8), facing(0.4, -0.92), "elder"),
+          ("mountain_house_red", (8.0, 54.0), facing(-0.1, -1.0), "elder")]
 # cose della vita di ogni giorno: oggetto, (u, v), rotazione, ripiano
 THINGS = [
-    ("barrel_water", (0.2, 10.6), 0, "oven"), ("crate_apples", (-1.0, 9.0), 20, "oven"), ("sack_pile", (-8.4, 9.4), 60, "oven"), ("woodpile", (-8.6, 13.2), 90, "oven"), ("big_jar", (3.2, 7.6), 0, "oven"),
-    ("bench", (3.6, 4.2), -80, "oven"), ("basket", (-2.6, 8.4), 0, "oven"), ("spoke_barrel", (0.8, 11.8), 0, "oven"), ("pot", (-7.4, 7.4), 0, "oven"), ("pot", (-7.9, 6.7), 0, "oven"),
-    ("crate_empty", (18.6, 6.4), 10, "shop"), ("crate_apples", (18.4, 4.4), -15, "shop"), ("barrel", (9.6, 6.0), 0, "shop"), ("barrel_water", (9.0, 7.0), 0, "shop"), ("basket_straw", (11.0, 1.8), 0, "shop"),
-    ("table_set", (16.6, 1.6), 25, "shop"), ("big_jar", (19.6, 9.4), 0, "shop"), ("big_jar", (20.2, 8.4), 0, "shop"), ("packs", (8.4, 10.6), 40, "shop"), ("handcart", (12.6, 0.9), 70, "shop"),
-    ("eight_vales_wine_vat", (-16.6, 9.8), 0, "jar"), ("eight_vales_wine_vat", (-19.4, 11.2), 40, "jar"), ("big_jar", (-16.4, 3.6), 0, "jar"), ("garden_plot_herbs", (-21.0, 4.0), 10, "jar"),
-    ("barrel", (2.4, 21.4), 0, "lane"), ("pot", (2.6, 20.2), 0, "lane"), ("bench", (4.2, 25.2), -90, "lane"), ("basket", (12.0, 20.6), 0, "lane"), ("woodpile", (20.8, 25.4), 90, "lane"), ("crate_empty", (20.6, 19.2), 0, "lane"),
-    ("spades", (12.2, 24.8), 40, "lane"), ("big_jar", (10.4, 26.8), 0, "lane"), ("pot", (11.4, 27.0), 0, "lane"), ("wheelbarrow_clay", (9.8, 18.6), 60, "lane"),
-    ("sack_pile", (-12.8, 20.6), 0, "mill"), ("sack_pile", (-12.6, 22.4), 80, "mill"), ("barrel", (-12.8, 25.6), 0, "mill"),
-    ("table_set", (0.4, 32.8), 0, "tea"), ("table_set", (-11.2, 32.6), 30, "tea"), ("pot", (-1.8, 31.4), 0, "tea"), ("pot", (-9.0, 31.4), 0, "tea"), ("big_jar", (-12.0, 36.6), 0, "tea"), ("bench", (-3.2, 43.6), 180, "tea"),
-    ("barrel", (-9.6, 42.0), 0, "tea"), ("woodpile", (-12.6, 41.0), 90, "tea"), ("eight_vales_stone_lantern", (7.6, 43.4), 0, "tea"),
-    ("mountain_banners", (21.4, 32.4), 70, "gate"), ("pot", (15.4, 32.2), 0, "gate"), ("pot", (16.2, 31.8), 0, "gate"), ("bench", (16.0, 40.4), 180, "gate"),
-    ("table_set", (4.6, 51.6), 0, "high"), ("bench", (-9.4, 60.2), 180, "high"), ("mountain_banners", (17.6, 57.0), 60, "high"), ("garden_plot", (-14.6, 54.4), 90, "high"), ("garden_plot_beans", (-6.4, 59.6), 0, "high"),
-    ("well", (-9.4, 51.4), 0, "high"), ("big_jar", (-17.4, 49.6), 0, "high"), ("barrel_water", (-7.8, 57.8), 0, "high"), ("woodpile", (-18.0, 58.0), 90, "high"), ("eight_vales_stone_lantern", (18.8, 50.4), 0, "high"),
-    ("eight_vales_wine_vat", (-6.4, 73.8), 0, "elder"), ("eight_vales_wine_vat", (-8.0, 76.0), 0, "elder"), ("bench", (-5.0, 66.4), -20, "elder"), ("garden_plot_herbs", (-22.6, 67.4), 0, "elder"), ("garden_plot_squash", (3.4, 73.6), 0, "elder"),
-    ("eight_vales_stone_lantern", (-10.6, 65.6), 0, "elder"), ("eight_vales_stone_lantern", (7.6, 66.0), 0, "elder"),
+    ("barrel_water", (1.8, 6.4), 0, "oven"), ("crate_apples", (2.0, 5.3), 20, "oven"), ("sack_pile", (-9.2, 4.0), 60, "oven"), ("woodpile", (-8.5, 10.1), 90, "oven"),
+    ("big_jar", (3.2, 4.9), 0, "oven"), ("bench", (3.6, 2.8), -80, "oven"), ("basket", (2.1, 3.6), 0, "oven"), ("spoke_barrel", (2.9, 6.3), 0, "oven"),
+    ("pot", (-8.9, 2.9), 0, "oven"), ("pot", (-8.6, 1.7), 0, "oven"), ("crate_empty", (19.4, 1.0), 10, "shop"), ("crate_apples", (18.7, -0.3), -15, "shop"),
+    ("barrel", (9.3, 1.3), 0, "shop"), ("barrel_water", (8.9, 2.3), 0, "shop"), ("basket_straw", (10.6, -0.9), 0, "shop"), ("table_set", (18.2, -2.3), 25, "shop"),
+    ("big_jar", (20.3, 3.0), 0, "shop"), ("big_jar", (20.1, 1.9), 0, "shop"), ("packs", (8.4, 4.5), 40, "shop"), ("handcart", (15.3, -2.7), 70, "shop"),
+    ("eight_vales_wine_vat", (-16.6, 7.2), 0, "jar"), ("eight_vales_wine_vat", (-19.4, 8.3), 40, "jar"), ("big_jar", (-16.4, 2.7), 0, "jar"), ("garden_plot_herbs", (-21.0, 2.9), 10, "jar"),
+    ("barrel", (1.8, 15.7), 0, "lane"), ("pot", (2.1, 14.6), 0, "lane"), ("bench", (3.2, 18.2), -90, "lane"), ("basket", (12.1, 15.0), 0, "lane"),
+    ("woodpile", (23.4, 16.9), 90, "lane"), ("crate_empty", (22.3, 14.0), 0, "lane"), ("spades", (12.4, 17.9), 40, "lane"), ("big_jar", (10.5, 19.1), 0, "lane"),
+    ("pot", (11.6, 19.4), 0, "lane"), ("wheelbarrow_clay", (10.0, 15.0), 60, "lane"), ("sack_pile", (-12.8, 13.3), 0, "mill"), ("sack_pile", (-12.3, 19.9), 80, "mill"),
+    ("table_set", (-1.2, 22.8), 0, "tea"), ("table_set", (-12.5, 31.0), 30, "tea"), ("pot", (-4.4, 21.3), 0, "tea"), ("pot", (-12.9, 22.4), 0, "tea"),
+    ("big_jar", (-13.5, 26.0), 0, "tea"), ("bench", (-6.4, 32.3), 180, "tea"), ("barrel", (-10.9, 30.9), 0, "tea"), ("woodpile", (-13.0, 32.9), 90, "tea"),
+    ("eight_vales_stone_lantern", (-3.7, 34.1), 0, "tea"), ("mountain_banners", (22.0, 22.3), 70, "gate"), ("pot", (15.8, 22.2), 0, "gate"), ("pot", (15.2, 24.0), 0, "gate"),
+    ("bench", (16.3, 29.4), 180, "gate"), ("table_set", (5.0, 40.5), 0, "high"), ("bench", (-6.6, 45.6), 180, "high"), ("mountain_banners", (20.3, 42.2), 60, "high"),
+    ("garden_plot", (-12.0, 41.8), 90, "high"), ("garden_plot_beans", (-3.8, 45.2), 0, "high"), ("well", (-3.9, 36.7), 0, "high"), ("big_jar", (-14.1, 38.7), 0, "high"),
+    ("barrel_water", (-5.1, 44.5), 0, "high"), ("woodpile", (-14.4, 44.1), 90, "high"), ("eight_vales_stone_lantern", (19.9, 39.2), 0, "high"), ("eight_vales_wine_vat", (-1.5, 58.8), 0, "elder"),
+    ("eight_vales_wine_vat", (-1.9, 60.8), 0, "elder"), ("bench", (1.1, 52.3), -20, "elder"), ("garden_plot_herbs", (-17.5, 51.9), 0, "elder"), ("garden_plot_squash", (8.7, 58.7), 0, "elder"),
+    ("eight_vales_stone_lantern", (-3.9, 51.5), 0, "elder"), ("eight_vales_stone_lantern", (12.6, 52.0), 0, "elder"),
 ]
-GREEN = [("mountain_maple_a", (-22.0, 14.6), 1.15), ("mountain_maple_a", (24.6, 14.0), 1.0), ("mountain_maple_b", (-9.2, 28.8), 1.3), ("mountain_maple_a", (-22.5, 40.0), 1.2), ("mountain_maple_a", (8.4, 74.6), 1.1),
-         ("mountain_maple_b", (9.4, 45.8), 1.1), ("mountain_maple_a", (-25.4, 76.0), 1.1), ("mountain_maple_b", (21.6, 27.0), 1.2), ("mountain_cliff_pine", (23.0, 40.6), 1.2), ("mountain_cliff_pine", (21.6, 11.8), 1.15),
-         ("mountain_cliff_pine", (20.6, 58.4), 1.3), ("mountain_bamboo_b", (-7.6, 27.0), 0.9), ("mountain_bamboo_a", (-24.0, 20.0), 0.95), ("mountain_bamboo_a", (12.8, 71.5), 1.0), ("mountain_bamboo_c", (0.6, 81.0), 1.0),
-         ("mountain_bamboo_b", (22.4, 45.6), 0.9)]
-PAVED = [("oven", [(-1.6, 1.8), (2.0, 2.2), (-1.6, 5.4), (2.2, 6.4), (-5.4, 5.6), (-8.0, 7.6)]), ("shop", [(8.6, 1.6), (12.4, 1.8), (9.2, 4.6)]), ("lane", [(5.0, 18.8), (6.4, 22.2), (6.4, 25.8), (10.0, 20.4), (2.0, 19.0)]),
-         ("tea", [(-0.8, 44.2), (3.0, 44.0), (-4.8, 44.0), (-6.0, 31.0), (0.6, 40.2), (-2.4, 31.6)]), ("gate", [(16.6, 32.0), (20.0, 32.2)]), ("high", [(-15.6, 47.0), (-15.2, 50.8), (-3.4, 50.4), (0.6, 50.4), (8.0, 50.2), (4.4, 50.4), (-11.8, 50.6), (-12.8, 59.6)]),
-         ("elder", [(4.6, 65.4), (2.0, 67.0), (-1.2, 67.4), (-5.4, 68.6)])]
+GREEN = [("mountain_maple_a", (-22.4, 9.6), 1.15), ("mountain_maple_a", (25.0, 8.6), 1.0), ("mountain_maple_b", (-9.0, 19.2), 1.2), ("mountain_maple_a", (-22.5, 30.0), 1.2), ("mountain_maple_a", (14.4, 58.6), 1.1),
+         ("mountain_maple_b", (12.0, 28.6), 1.0), ("mountain_maple_a", (-18.0, 61.0), 1.1), ("mountain_maple_b", (24.6, 19.4), 1.1), ("mountain_maple_a", (-14.0, 45.4), 1.0), ("mountain_cliff_pine", (24.0, 29.4), 1.2),
+         ("mountain_cliff_pine", (21.0, 6.6), 1.05), ("mountain_cliff_pine", (20.6, 47.0), 1.3), ("mountain_cliff_pine", (13.6, 48.8), 1.1), ("mountain_cliff_pine", (-14.4, 33.8), 1.2), ("mountain_bamboo_b", (-13.4, 20.0), 0.9),
+         ("mountain_bamboo_a", (-24.0, 15.0), 0.95), ("mountain_bamboo_a", (9.4, 61.5), 1.0), ("mountain_bamboo_c", (-6.0, 65.0), 1.0), ("mountain_bamboo_b", (12.6, 25.4), 0.8)]
+PAVED = [("oven", [(-1.8, 1.9), (2.4, 2.2), (1.8, 5.2), (-6.0, 1.9)]), ("shop", [(8.4, -2.4), (12.0, -2.8)]), ("lane", [(15.2, 12.8), (11.2, 13.2), (7.6, 14.2), (3.6, 13.4), (-0.6, 12.8), (19.4, 12.2)]),
+         ("tea", [(0.2, 22.6), (0.4, 25.6), (-3.6, 31.6), (-7.4, 32.8)]), ("gate", [(16.4, 22.6)]), ("high", [(17.6, 37.2), (17.8, 41.4), (1.8, 37.8), (1.8, 41.8), (-13.2, 38.4)]), ("elder", [(-1.6, 50.2), (-1.6, 54.2), (2.4, 51.0)])]
 FIRES = []
 LANTERNS = [(-1.0, 3.6, 0, "#FFB45A"), (6.6, 4.6, 0, "#FFB45A")]
 
@@ -104,7 +114,7 @@ def lift(points):
 def shape(X, Z, h, mid, drop):
     """Pendio, ripiani, scale, ruscello e sentieri del borgo."""
     U, V = X - ORIGIN[0], ORIGIN[1] - Z
-    ramp = BASE + curve(V, [(-14, -R - 0.4), (0, -2.4), (16, 0.6), (30, 3.4), (48, 9.6), (62, 15.6), (78, 22.4), (100, 25.5)], 5)
+    ramp = BASE + curve(V, [(-14, -R - 0.4), (0, -2.4), (9, 0.6), (18, 5.4), (32, 12.4), (45, 19.2), (62, 26.0), (78, 34.0), (100, 39.0)], 4)
     rupe = np.maximum(-U - curve(V, [(0, 24), (14, 23), (30, 19), (48, 20), (70, 21), (90, 29)], 6), 0.0)          # la rupe a sinistra
     cliff = 2.4 * np.minimum(rupe, 7) + 0.7 * np.maximum(rupe - 7, 0) + 2.2 * mid * np.clip(rupe / 5, 0, 1)
     area = smoothstep(-16, -4, V) * smoothstep(118, 92, V) * smoothstep(-64, -36, U)
@@ -115,13 +125,15 @@ def shape(X, Z, h, mid, drop):
         soft = np.clip(1.0 + (edge + 0.2) / 5.0, 0, 1)                      # dietro si raccorda, davanti c'e' il muro
         h = np.where((edge < 0) & (h > top), np.minimum(h, top - edge * 2.2 + 0.12 * edge ** 2), h)
         h = np.where(edge > 0.75, top, h)
-    for line in LINKS:
+    for i, line in enumerate(LINKS):
         d, y = line_field(X, Z, lift(line))
-        k = np.clip(2.7 - d, 0, 1)
+        k = np.clip((1.9 if i in (0, 3, 4) else 2.7) - d, 0, 1)             # fra due rampe lungo un muro la terra non sporge
         h = h * (1 - k) + y * k
     for line in (RIDGE, WEST):
         h = shelf(X, Z, h, lift(line), 1.4, 1.5, 1.3, 10.0)
-    h = ramps(X, Z, h, [tuple(lift(s)) for s in STAIRS], 1.7)
+    beside_wall = {i for i, _ in FLANKS}
+    h = ramps(X, Z, h, [tuple(lift(s)) for i, s in enumerate(STAIRS) if i not in beside_wall], 1.7)
+    h = ramps(X, Z, h, [tuple(lift(STAIRS[i])) for i in sorted(beside_wall)], 0.9)                 # la terra resta dietro il fianco di pietra
     d, y = line_field(X, Z, lift(BROOK))
     return np.where(d < 4.5, np.minimum(h, y + 1.7 * np.maximum(d - BROOK_HALF, 0.0)), h)
 
@@ -145,7 +157,7 @@ def objects():
         put("mountain_stairs", ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), climb(a, b), a[2])
     for kind, p, yaw, id in THINGS:
         put(kind, p, yaw, level_at(id))
-    x, z, yaw = 18.6, 17.6, 6
+    x, z, yaw = 4.6, 15.6, 6
     put("clothesline_6", (x, z), yaw, level_at("lane") + 2.05)
     for side in (-2.96, 2.96):
         put("fence_post", (x + side * math.cos(math.radians(yaw)), z + side * math.sin(math.radians(yaw))), yaw, level_at("lane"), 1.75)
@@ -156,9 +168,9 @@ def objects():
             put("mountain_paving_" + "ab"[i % 2], p, 90 * int(rng.integers(4)) + rng.uniform(-6, 6), level_at(id) + 0.02)
     # ponte coperto fra casa da te' e torretta, sopra la scala
     for u in (5.4, 11.4):
-        put("mountain_covered_bridge", (u, 35.6), 0, 3 * R)
+        put("mountain_covered_bridge", (u, 23.6), 0, 4 * R)
     for u in (2.8, 14.0):
-        put("mountain_bridge_pillar", (u, 35.6), 90, 3 * R)
+        put("mountain_bridge_pillar", (u, 23.6), 90, 4 * R)
     put("mountain_bridge_arc", ARC[0], 0, ARC[1])
     # muri a secco dei ripiani
     for spec in SHELVES:
@@ -176,17 +188,31 @@ def objects():
                 for j in range(n):
                     t = (j + 0.5) / n
                     p = (a[0] + (b[0] - a[0]) * t + nu * (0.1 + 0.3 * row), a[1] + (b[1] - a[1]) * t + nv * (0.1 + 0.3 * row))
-                    if any(stair_gap(p, s) for s in STAIRS) or brook_gap(p):
+                    if any(stair_gap(p, s, 1.7 if abs((s[1][0] - s[0][0]) * dv - (s[1][1] - s[0][1]) * du) < 1.0 else 2.5) for s in STAIRS) or brook_gap(p):
                         continue
                     put("mountain_retain_300_" + rng.choice(("straight", "b", "c")), p, facing(nu, nv) + rng.uniform(-1.5, 1.5), spec["y"] - 3.0 * (row + 1) + 0.02)
-                    if row == 0 and spec["id"] != "mill" and lane_gap(p):                   # sponda bassa coperta di muschio sul ciglio
+                    if row == 0 and spec["id"] not in ("mill", "steps", "turn") and lane_gap(p):                   # sponda bassa coperta di muschio sul ciglio
                         q = (a[0] + (b[0] - a[0]) * t + nu * 0.05, a[1] + (b[1] - a[1]) * t + nv * 0.05)
                         put("mountain_retain_120_" + rng.choice(("straight", "b")), q, facing(nu, nv) + rng.uniform(-2, 2), spec["y"] - 1.04)
+    # fianchi in pietra delle rampe che corrono lungo i muri: ogni modulo segue i gradini
+    for i, base in FLANKS:
+        a, b = sorted(STAIRS[i])
+        n = round((b[0] - a[0]) / 2.6)
+        for j in range(n):
+            t = (j + 0.5) / n
+            top = a[2] + (b[2] - a[2]) * t + 0.1
+            for row in range(max(1, math.ceil((top - base - 0.4) / 3.0))):
+                put("mountain_retain_300_" + rng.choice(("straight", "b", "c")), (a[0] + (b[0] - a[0]) * t, a[1] - 1.8 - 0.25 * row), facing(0, -1) + rng.uniform(-1.5, 1.5), top - 3.0 * (row + 1))
+    for i, base in ((0, -R), (3, 3 * R), (4, 6 * R)):
+        a, b = LINKS[i][0], LINKS[i][-1]
+        for row in range(math.ceil((a[2] - base - 0.3) / 3.0)):
+            put("mountain_retain_300_b", ((a[0] + b[0]) / 2, a[1] - 1.86 - 0.25 * row), facing(0, -1), a[2] + 0.06 - 3.0 * (row + 1))
     # muretti lungo la prima scala e il ciglio, fiori ai piedi dei muri
     for p, way in (((-4.6, -1.4), (0, -1)), ((-4.8, -4.4), (-1, 0)), ((1.6, -4.4), (1, 0))):
         put("mountain_retain_120_b", p, facing(*way), -R + 0.6)
+    walled = [spec for spec in SHELVES if spec["walls"]]
     for _ in range(170):
-        spec = SHELVES[rng.integers(len(SHELVES))]
+        spec = walled[rng.integers(len(walled))]
         i = int(rng.choice(spec["walls"]))
         a, b = spec["poly"][i], spec["poly"][(i + 1) % len(spec["poly"])]
         t, off = rng.random(), rng.uniform(-1.7, -1.0) if rng.random() < 0.5 else rng.uniform(1.2, 2.2)
@@ -196,7 +222,7 @@ def objects():
         if not any(stair_gap(p, s) for s in STAIRS) and not brook_gap(p):
             put(rng.choice(("mountain_irises", "mountain_undergrowth_a", "mountain_undergrowth_b")), p, rng.uniform(0, 360), None, rng.uniform(0.6, 1.0))
     # cespugli, erbe alte e fiori sui ripiani: niente prato nudo fra le case
-    street = [q for s in STAIRS for q in s] + [(0.4, 5.0), (6.4, 22.0), (4.0, 45.0), (-15.4, 50.0), (-13.4, 58.0), (6.0, 18.0), (6.4, 26.0)]
+    street = [q for s in STAIRS for q in s] + STREET
     placed = tries = 0
     while placed < 110 and tries < 20000:
         tries += 1
@@ -217,7 +243,7 @@ def objects():
 
 def lane_gap(p, reach=2.4):
     """Vero se nessun sentiero scavalca qui il ciglio del ripiano."""
-    ways = [[(-1.6, -9.3), (4.0, -4.6), (8.5, 1.0), (10.0, 3.0)], RIDGE, WEST]
+    ways = [SHOP_LANE, STREET, RIDGE, WEST]
     return all(segment(np.array([p[0]]), np.array([p[1]]), a[:2], b[:2])[0][0] > reach for line in ways for a, b in zip(line, line[1:]))
 
 
@@ -246,7 +272,7 @@ DOOR_LIGHT = dict(mountain_bakery=(0.6, 1.5, 3.9, "#FF9A48", 2.6, 9.0), mountain
 CHIMNEYS = dict(mountain_bakery=(1.1, -0.4, 5.0, 0.62), mountain_corner_shop=(-1.2, -0.3, 5.3, 0.42), mountain_teahouse=(-1.4, -0.4, 8.2, 0.5), mountain_house_balcony=(1.6, -0.3, 7.0, 0.42),
                 mountain_tea_shop=(-1.6, -0.6, 9.4, 0.5))
 # ristagni sul lastricato dopo la pioggia: u, v, lunghezza, larghezza, rotazione
-PUDDLES = [(-0.6, 4.6, 1.5, 0.8, 20), (2.4, 7.4, 1.1, 0.6, -35), (5.0, 21.6, 1.4, 0.7, 60), (11.0, 21.0, 1.2, 0.6, 10), (3.8, 45.4, 1.2, 0.6, 80), (2.0, 51.0, 1.4, 0.7, 15), (7.0, 3.0, 1.1, 0.6, 40)]
+PUDDLES = [(1.4, 4.6, 1.5, 0.8, 20), (3.4, 2.4, 1.1, 0.6, -35), (6.0, 14.2, 1.4, 0.7, 60), (12.4, 13.4, 1.2, 0.6, 10), (0.6, 24.8, 1.2, 0.6, 80), (2.0, 39.0, 1.4, 0.7, 15), (8.8, -2.2, 1.1, 0.6, 40)]
 
 
 def beside(p, yaw, side, front):

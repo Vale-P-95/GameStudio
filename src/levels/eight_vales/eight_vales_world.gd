@@ -1,6 +1,6 @@
 ## The lowest of the Eight Vales, built at runtime from `eight_vales_layout.json`
 ## (design/levels/eight-vales/eight-vales-level-design.md): the bamboo gorge with its jade pool,
-## the two waterfalls and the red bridge, the rice terraces and the village on nine shelves above
+## the two waterfalls and the red bridge, the rice terraces and the village on eleven shelves above
 ## the sea of clouds. It reuses the generic parts of StillmereWorld.
 class_name EightValesWorld
 extends StillmereWorld
