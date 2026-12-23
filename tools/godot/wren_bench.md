@@ -59,3 +59,9 @@ python3 -I tools/audit/wren_motion_check.py <clip.glb> [clip ...]
 Una clip che non passa non entra nel video per Valerio, a meno che il numero sia spiegato dal gesto
 (per esempio il polso in un colpo di lama). I limiti non sostituiscono l'occhio: peso, anticipo, contatto
 dei piedi e silhouette si giudicano sul video.
+
+## Frenata
+
+`brake` rilascia lo stick e non suona nessuna clip di frenata. `Move_Stop` parte invertendo
+direzione: si prova con `--moves=turn_back`. L'animatore usa una copia rinforzata della clip,
+fatta all'avvio: per scambiarla si usa `--map=combat_Move_Stop:NuovaClip`.
