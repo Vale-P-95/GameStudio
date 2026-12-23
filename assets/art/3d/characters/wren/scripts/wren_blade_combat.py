@@ -481,13 +481,21 @@ def hold_left(grip, blade, p):
 def hold_shaft(grip, blade, p):
     """Close the left hand on the shaft at `grip`, thumb toward the pole's head."""
     forearm = (grip - PB["DEF-upper_arm.L"].head).normalized()
-    frame = hand_frame(blade, knuckles(p, "L", forearm, blade))
+
+    def holding(forearm):
+        # The second hand is free to take the haft from either side: on the
+        # long families it takes the side its wrist is already on.
+        if "smooth" in p:
+            return wrist_only(blade, "L")
+        return hand_frame(blade, knuckles(p, "L", forearm, blade))
+
+    frame = holding(forearm)
     for _ in range(4):
         wrist = grip - frame.col[1] * GRIP_ALONG - frame.col[0] * GRIP_PALM
         solve_limb("DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", wrist,
                    vec(p.get("lhx", 0.8), p.get("lhy", -0.8), p.get("lhz", -0.2)), vec(0.0, 0.0, -1.0))
         forearm = PB["DEF-forearm.L"].matrix.to_3x3().col[1].normalized()
-        frame = ease_wrist(hand_frame(blade, knuckles(p, "L", forearm, blade)), "L")
+        frame = ease_wrist(holding(forearm), "L")
     roll_forearm(frame, "L", True)
     place("DEF-hand.L", ease_wrist(frame, "L", True), PB["DEF-forearm.L"].tail.copy())
     fist("L")
@@ -858,6 +866,35 @@ def limit_arm(side, last):
         update()
 
 
+# Clips whose arm snaps are spread over neighbour frames. A fist that changes
+# side on the haft must slide round it, not jump.
+SOFTENED = ("Maul_", "Flail_", "Hook_", "Pole_Slam")
+SOFT_STEP = math.radians(24.0)  # the most an arm bone turns in one frame at 60 fps
+
+
+def soften(data):
+    """Average the arm bones' turns where they are faster than SOFT_STEP,
+    leaving the first and last frames as written."""
+    for n in ARMS:
+        keys = data[n]
+        for _ in range(60):
+            quats = [q.copy() for _, q, _ in keys]
+            fast = set()
+            for f in range(1, len(quats)):
+                if abs(quats[f - 1].dot(quats[f])) < math.cos(SOFT_STEP / 2):
+                    fast.update((f - 1, f))
+            fast -= {0, len(quats) - 1}
+            if not fast:
+                break
+            for f in fast:
+                mid = quats[f]
+                total = [2.0 * c for c in mid]
+                for near in (quats[f - 1], quats[f + 1]):
+                    sign = 1.0 if near.dot(mid) >= 0 else -1.0
+                    total = [t + sign * c for t, c in zip(total, near)]
+                keys[f] = (keys[f][0], Quaternion(total).normalized(), keys[f][2])
+
+
 def record(name, posed, loop=False):
     """Write an action from a generator that poses the rig once per frame."""
     data = {n: [] for n in ORDER}
@@ -886,6 +923,8 @@ def record(name, posed, loop=False):
                 (f, Quaternion().slerp(gap, f / last) @ q, at + drift * (f / last))
                 for f, q, at in keys
             ]
+    if name.startswith(SOFTENED):
+        soften(data)
     action = bpy.data.actions.new(name)
     slot = action.slots.new(id_type="OBJECT", name="Rig")
     bag = anim_utils.action_ensure_channelbag_for_slot(action, slot)
