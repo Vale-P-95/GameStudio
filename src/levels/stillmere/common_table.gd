@@ -8,6 +8,14 @@ const DATA_PATH := "res://src/levels/stillmere/data/stillmere_table.json"
 const CANDLE := "res://assets/art/3d/environments/hollow_plains/interiors/props/candle_15.glb"
 const FURNITURE := "res://assets/art/3d/environments/hollow_plains/interiors/furniture/%s.glb"
 
+const CANDLE_LIGHT := Color(1.0, 0.72, 0.4)
+const CANDLE_ENERGY := 0.7
+## The flame of the candle model: height over the table top and halo around it (m).
+const WICK := 0.16
+const CANDLE_HALO := 0.22
+## Beyond this the small halos of the candles are not drawn (m).
+const GLOW_SEEN := 30.0
+
 ## The diners' places on the benches of the long table.
 const SEATS: Array[Vector3] = [
 	Vector3(-0.4, 0.45, -0.72), Vector3(0.4, 0.45, -0.72), Vector3(-0.4, 0.45, 0.72)
@@ -16,6 +24,9 @@ const SEATS: Array[Vector3] = [
 var _data: Dictionary = {}
 var _diners := Node3D.new()
 var _seated_for := "-"
+var _candle_lights: Array[OmniLight3D] = []
+var _candle_glow: LampGlow
+var _time := 0.0
 
 
 func _ready() -> void:
@@ -27,10 +38,30 @@ func _ready() -> void:
 	_seat_diners()
 	Events.creature_catalogued.connect(func(_id: StringName) -> void: _seat_diners())
 	Events.game_loaded.connect(func(_slot: int) -> void: _seat_diners())
-	var station := Station.create(tr("Sit at the table") + "  [E]", 2.6)
+	var station := Station.create(tr("Sit at the table") + "  [{key}]", 2.6)
 	station.name = "Station"
 	station.used.connect(func(_player: Node3D) -> void: sit())
 	add_child(station)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	for i in _candle_lights.size():
+		_candle_lights[i].light_energy = CANDLE_ENERGY * LampGlow.flicker(_time, i + 1)
+	_candle_glow.tick(_time, 1.0)
+
+
+## A small halo round each candle flame; the flame itself is part of the model.
+func _add_candle_glow() -> void:
+	var halos: Array[Dictionary] = []
+	for i in _candle_lights.size():
+		var at := _candle_lights[i].position
+		at.y = 0.8 + WICK
+		var half := Vector2(0.03, 0.05)
+		halos.append(LampGlow.lamp(at, CANDLE_LIGHT, half, i + 1, false, false, CANDLE_HALO))
+	_candle_glow = LampGlow.create(halos)
+	_candle_glow.visibility_range_end = GLOW_SEEN
+	add_child(_candle_glow)
 
 
 ## The creature the table talks about now; empty when all are back.
@@ -88,10 +119,12 @@ func _build_table() -> void:
 		add_child(candle)
 		var flame := OmniLight3D.new()
 		flame.position = Vector3(x, 1.1, 0.05)
-		flame.light_color = Color(1.0, 0.72, 0.4)
-		flame.light_energy = 0.7
+		flame.light_color = CANDLE_LIGHT
+		flame.light_energy = CANDLE_ENERGY
 		flame.omni_range = 2.5
 		add_child(flame)
+		_candle_lights.append(flame)
+	_add_candle_glow()
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()

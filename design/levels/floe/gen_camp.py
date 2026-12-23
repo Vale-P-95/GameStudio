@@ -13,7 +13,8 @@ HOMES = [("floe_bone_hall", (-1.5, 24.5), (4.5, 52)), ("floe_sod_house", (20.5, 
          ("floe_tent_b", (-25.0, -33.0), (-18, -44)), ("floe_tent_a", (-16.0, -40.5), (-26, -46)), ("floe_tent_a", (-30.5, -46.0), (-20, -42)), ("floe_tent_b", (-19.5, -52.5), (-24, -42)),
          ("floe_sod_house", coast.FAMILY, (98, 52)), ("floe_tent_a", (118, 56), (106, 56)),
          ("floe_hull_shed", (24.6, 18.6), (10, 25)), ("floe_sled_shop", (19.4, 54.6), (6, 48)), ("floe_ice_house", (31.0, 38.6), (20, 43)),
-         ("floe_outpost", coast.OUTPOST, (82.5, -46)), ("floe_snowbank_den", coast.DEN, (43, -115.6)), ("floe_ice_house", (117.0, 45.4), (106, 49))]
+         ("floe_outpost", coast.OUTPOST, (82.5, -46)), ("floe_snowbank_den", coast.DEN, (43, -115.6)), ("floe_ice_house", (117.0, 45.4), (106, 49)),
+         ("floe_tent_b", (30.8, 51.4), (22, 50)), ("floe_tent_a", (32.0, 27.4), (24, 30)), ("floe_tent_b", (-3.8, 9.8), (5, 12)), ("floe_tent_a", (-10.8, -31.0), (-20, -36))]
 ROOM = dict(floe_bone_hall=6.0, floe_hull_shed=5.4, floe_outpost=5.6, floe_snowbank_den=5.0)              # ingombro (m)
 PILED = dict(floe_bone_hall=5.0, floe_sod_house=4.2, floe_hull_shed=4.4, floe_ice_house=3.2, floe_outpost=4.6)   # distanza dei cumuli dal centro
 GROWN = dict(floe_outpost=1.3, floe_ice_house=1.3)                                                       # case con la stanza dentro: a misura di Wren
@@ -34,10 +35,17 @@ THINGS = [("floe_fish_rack", (-7.6, 43.6), 78), ("floe_fish_rack", (11.0, 36.5),
           ("floe_log_pile", (109.4, 52.6), 100), ("floe_breathing_hole", (-30.4, 4.0), 40), ("floe_fire_ring", FIRE, 0), ("floe_fire_ring", (-23.5, -42.5), 40), ("floe_fire_ring", (103, 47), 0)]
 HOMES = [(kind, coast.snug(p), coast.snug(look)) for kind, p, look in HOMES]
 THINGS = [(kind, p if p == FIRE else coast.snug(p), yaw) for kind, p, yaw in THINGS]
-CRYSTALS = [("floe_ice_crystals_a", (37.6, 3.2), 30, 2.25), ("floe_ice_crystals_a", (34.6, 8.6), 110, 1.5), ("floe_ice_crystals_b", (33.0, 4.6), 10, 1.5), ("floe_ice_crystals_b", (14.4, 0.6), 200, 1.5),
+# grandi pezzi che riempiono i tratti fra un luogo e l'altro: scheletro di balena, archi di ghiaccio, stendardi di via
+MARKS = [("floe_whale_bones", (-27.4, -84.0), 172, 1.0, 11), ("floe_ice_arch", (-33.0, -140.0), 0, 1.0, 6), ("floe_ice_arch", (15.0, 229.0), -4, 1.3, 8),
+         ("floe_banner_post", (22.6, 205.0), 190, 1.0, 1.5), ("floe_banner_post", (23.4, 178.0), 170, 1.0, 1.5), ("floe_banner_post", (31.0, 118.0), 200, 1.0, 1.5), ("floe_banner_post", (16.6, 78.0), 180, 1.0, 1.5),
+         ("floe_banner_post", (-10.4, -90.0), 20, 1.0, 1.5), ("floe_banner_post", (-55.4, -204.0), 40, 1.0, 1.5), ("floe_sled", (24.6, 187.0), 34, 1.0, 2.0), ("floe_supplies", (26.6, 184.6), 70, 1.0, 1.5),
+         ("floe_breathing_hole", (-22.0, 104.0), 20, 1.0, 2.5), ("floe_windbreak_300", (-18.4, 106.4), 240, 1.0, 2.2), ("floe_harpoon_stand", (-19.8, 101.4), 120, 1.0, 1.5), ("floe_kayak", (-25.4, 98.4), 60, 1.0, 2.4)]
+CRYSTALS = [("floe_ice_crystals_b", (-11.0, 72.0), 30, 1.25), ("floe_ice_crystals_a", (-13.6, 68.4), 80, 0.75), ("floe_ice_plate_a", (17.6, 69.0), 200, 0.75), ("floe_ice_crystals_b", (20.4, 66.4), 120, 1.0), ("floe_ice_crystals_b", (0.4, 77.0), 60, 0.75), ("floe_serac_b", (31.0, 72.0), 70, 0.7), ("floe_serac_a", (37.4, 60.6), 20, 0.6), ("floe_serac_b", (-22.0, 82.4), 130, 0.6),
+            ("floe_ice_crystals_a", (37.6, 3.2), 30, 2.25), ("floe_ice_crystals_a", (34.6, 8.6), 110, 1.5), ("floe_ice_crystals_b", (33.0, 4.6), 10, 1.5), ("floe_ice_crystals_b", (14.4, 0.6), 200, 1.5),
             ("floe_ice_crystals_a", (11.6, -3.0), 160, 1.75), ("floe_ice_crystals_b", (17.4, 4.6), 80, 1.0), ("floe_ice_crystals_a", (30.8, 12.0), 60, 0.75), ("floe_ice_crystals_a", (19.4, -13.4), 20, 0.75), ("floe_ice_crystals_a", (29.0, -12.6), 190, 0.75)]
 TRACKS = [(16, 84), (9, 72), (2, 63), (-5, 57), (-11.6, 55.4)]            # zampe di lupo, dal pendio al bordo del ghiaccio
-BARE_ICE = [[24, 2, 9.0, 5.0], [24, -11, 7.5, 3.0], [-30, 4, 3.0, 6.0], [-14, 62, 2.0, 5.0], [18, 132, 5, 6], [26, 112, 4, 6], [16, 200, 6, 9], [-34, -120, 5, 7], [-44, -172, 9, 9], [36, 86, 3, 5], [-26, -84, 4, 6]]   # x, z, raggio, sfumatura
+TALL = ("floe_serac_a", "floe_rock_tor")          # pezzi larghi: su un pendio il lato a valle resterebbe sospeso
+BARE_ICE = [[24, 2, 9.0, 5.0], [24, -11, 7.5, 3.0], [-30, 4, 3.0, 6.0], [-14, 62, 2.0, 5.0], [18, 132, 5, 6], [26, 112, 4, 6], [16, 200, 6, 9], [-34, -120, 5, 7], [-44, -172, 9, 9], [36, 86, 3, 5], [-26, -84, 4, 6], [-4, 72, 3, 6], [10, 66, 2, 5], [20, 78, 3, 6], [-18, 48, 2, 6]]   # x, z, raggio, sfumatura
 TRODDEN = [[*FIRE, 6.5], *[[*p, 5.0] for _, p, _ in HOMES], [4, -3, 3.0], [-23.5, -42.5, 6.0], [*coast.LOOKOUT, 4.0], [*coast.OUTPOST, 7.0]]
 
 
@@ -90,6 +98,9 @@ def objects(ground, shore, bluff, paths):
         keep(p, 1.6 * s)
     put("floe_ice_cave", coast.CAVE, 0, coast.CAVE_SIZE, y=SHELF)
     keep(coast.CAVE, 14)
+    for kind, p, yaw, s, r in MARKS:
+        put(kind, p, yaw, s, zone="mark")
+        keep(p, r)
     (x, z, y), top = coast.STAIRS[0]
     put("floe_cliff_stairs", (x, z), 0, y=y)
     keep((x, z - 6), 8)
@@ -108,6 +119,13 @@ def objects(ground, shore, bluff, paths):
     for i, (a, b) in enumerate(zip(line, line[1:])):
         d = (b - a) / np.linalg.norm(b - a)
         put("floe_shelf_edge_400_" + "ab"[i % 2], (a + b) / 2, math.degrees(math.atan2(d[1] * -1, d[0] * 1)) + 180, y=SHELF + 0.04, zone="edge")
+    # il bordo si spezza: lastre accavallate, un po' sul ghiaccio e un po' in acqua, mai dove si cammina
+    for p in dense(line, 1.7):
+        q = p + rng.normal(0, 1.5, 2)
+        s = float(rng.choice([0.5, 0.75, 1.0, 1.25], p=[0.35, 0.3, 0.22, 0.13]))
+        if np.hypot(*(walks - q).T).min() < 2.6 + 1.6 * s or not free(q, 0.6 * s, 1.0):
+            continue
+        put("floe_ice_plate_" + rng.choice(["a", "b"]), q, rng.uniform(0, 360), s, y=ground(*q) - 0.1 * s if at(shore, q) > 0.4 else SEA + 0.1, pitch=rng.uniform(3, 14), zone="broken")
     # creste di pressione: lastre rizzate, cristalli, cumuli
     for ridge, tall in coast.RIDGES:
         spots = dense(ridge, 1.3)
@@ -129,7 +147,13 @@ def objects(ground, shore, bluff, paths):
             s = float(rng.choice(sizes))
             if not test(p) or not free(p, room * s, path):
                 continue
-            put(str(rng.choice(kinds)), p, rng.uniform(0, 360), s, None if level is None else level, zone=zone)
+            y = level
+            if kinds[0] in TALL:                                           # le torri affondano fino al punto piu' basso sotto di loro
+                rim = [ground(p[0] + r * s * math.cos(t), p[1] + r * s * math.sin(t)) for r in (2.2, 4.4) for t in np.arange(0, 6.28, 0.52)]
+                if max(rim) - min(rim) > 2.4 * s:
+                    continue
+                y = min(rim) + 0.05
+            put(str(rng.choice(kinds)), p, rng.uniform(0, 360), s, y, zone=zone)
             keep(p, room * s * 0.8)
             done += 1
 
@@ -137,9 +161,12 @@ def objects(ground, shore, bluff, paths):
     high = lambda p: at(bluff, p) > 5
     scatter(["floe_snow_rock_a", "floe_snow_rock_b"], 84, 2.0, [0.75, 1.0, 1.25, 1.75], lambda p: at(shore, p) > 4 and -7 < at(bluff, p) < -1.5)
     scatter(["floe_ice_crystals_a", "floe_ice_crystals_b", "floe_ice_plate_a"], 60, 1.7, [0.5, 0.75, 1.0], lambda p: low(p) and at(shore, p) < 14)
-    near = lambda p: low(p) and math.hypot(p[0] - 2, p[1] - 30) < 44                                   # attorno al campo la neve non resta vuota
-    scatter(["floe_snow_drift"], 46, 1.7, [0.5, 0.75, 1.0], near, 1.4)
-    scatter(["floe_ice_plate_a", "floe_ice_plate_b", "floe_ice_crystals_b", "floe_snow_rock_a"], 34, 1.5, [0.35, 0.5, 0.75], lambda p: near(p) and at(shore, p) < 20)
+    wild = lambda p: low(p) and math.hypot(p[0] - 2, p[1] - 28) > 46 and at(shore, p) > 6
+    scatter(["floe_serac_a", "floe_serac_b"], 30, 4.4, [0.6, 0.8, 1.0, 1.25], wild, 2.0)
+    scatter(["floe_rock_tor"], 34, 4.2, [0.6, 0.8, 1.0, 1.3], lambda p: 9 < at(bluff, p) < 95 and np.hypot(*(walks - p).T).min() < 30, 2.2)
+    near = lambda p: low(p) and math.hypot(p[0] - 2, p[1] - 38) < 56                                   # attorno al campo la neve non resta vuota
+    scatter(["floe_snow_drift"], 26, 1.7, [0.35, 0.5, 0.75], near, 1.4)
+    scatter(["floe_ice_plate_a", "floe_ice_plate_b", "floe_ice_crystals_b", "floe_snow_rock_a", "floe_snow_rock_b"], 130, 1.5, [0.35, 0.5, 0.75], near)
     scatter(["floe_snow_drift"], 130, 2.2, [0.75, 1.0, 1.25, 1.5], low, 1.6)
     scatter(["floe_snow_rock_a", "floe_snow_rock_b"], 90, 2.4, [0.75, 1.0, 1.25, 1.5], lambda p: high(p) and at(bluff, p) < 110)
     scatter(["floe_snow_hill"], 9, 8.0, [1.0], lambda p: 16 < at(bluff, p) < 90, 5.0)

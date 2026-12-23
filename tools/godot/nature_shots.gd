@@ -91,6 +91,18 @@ const CEDAR_VIEWS := {
 	["", Vector3(-80, 0, 402), Vector3(0, 2.4, 0), Vector3(30, 3, -22), 68.0, "cedar_noon"],
 	"cedar_suolo":
 	["", Vector3(-112, 0, 262), Vector3(0, 1.6, 0), Vector3(-4, 0, -4), 65.0, "cedar_noon"],
+	"cedar_leshy_ceppo":
+	["", Vector3(-190, 0, 250), Vector3(7.5, 2.3, 6.5), Vector3(-1, 1.2, -1), 65.0, "cedar_noon"],
+	"cedar_leshy_arrivo":
+	["", Vector3(-160, 0, 272), Vector3(3, 2.3, 2), Vector3(-10, 1.3, -8), 65.0, "cedar_noon"],
+	"cedar_leshy_anello":
+	["", Vector3(-300, 0, 270), Vector3(0, 2.3, 6), Vector3(0, 1.3, -10), 65.0, "cedar_noon"],
+	"cedar_leshy_tronco":
+	["", Vector3(-131, 0, 330), Vector3(6, 2.3, 6), Vector3(0, 0.8, 0), 65.0, "cedar_noon"],
+	"cedar_leshy_muschio":
+	["", Vector3(-243, 0, 316), Vector3(6, 2.3, -6), Vector3(0, 0.8, 0), 65.0, "cedar_noon"],
+	"cedar_leshy_bosco":
+	["", Vector3(-225, 0, 225), Vector3(5, 2.3, 5), Vector3(-6, 1.0, -8), 65.0, "cedar_noon"],
 	"cedar_tronco":
 	["rule:fallen_logs", 23, Vector3(3, 2.4, 9), Vector3(0, 0.6, 0), 62.0, "cedar_noon"],
 	"cedar_ceppo":

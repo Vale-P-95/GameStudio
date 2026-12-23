@@ -12,17 +12,20 @@ uniform float grown : hint_range(0.0, 1.0) = 1.0;
 // Moss follows the bark.
 uniform float moss_grown : hint_range(0.0, 1.0) = 1.0;
 // Share of the whole growth that a single point takes to swell.
-uniform float swell : hint_range(0.02, 0.5) = 0.2;
+uniform float swell : hint_range(0.02, 0.5) = 0.24;
+// How far the first tongues of bark run ahead of the last ones.
+uniform float tongues : hint_range(0.0, 0.8) = 0.42;
 
 group_uniforms surface;
 uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D bark_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float normal_depth : hint_range(0.0, 2.0) = 1.1;
-uniform vec3 weathering = vec3(0.80, 0.82, 0.78);
+// Old dead wood: greyer than the living cedars, but of the same red.
+uniform vec3 weathering = vec3(0.86, 0.92, 0.90);
 uniform vec3 moss_color : source_color = vec3(0.34, 0.40, 0.17);
-uniform vec3 lichen_color : source_color = vec3(0.66, 0.70, 0.56);
+uniform vec3 lichen_color : source_color = vec3(0.55, 0.56, 0.40);
 // Wood under the bark, seen along the edge that is still climbing.
-uniform vec3 young_color : source_color = vec3(0.56, 0.44, 0.30);
+uniform vec3 young_color : source_color = vec3(0.50, 0.33, 0.21);
 
 group_uniforms ink;
 uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
@@ -54,7 +57,11 @@ float tufts(vec2 p) {
 }
 
 void vertex() {
-	v_here = (grown * (1.0 + swell) - CUSTOM0.w) / swell;
+	// It climbs in tongues, along the grain, as roots do on a wall: never as a level line.
+	vec2 grain = vec2(VERTEX.x + VERTEX.z * 0.7, VERTEX.y);
+	float late = tufts(grain * vec2(11.0, 1.1)) * 0.7 + tufts(grain * vec2(26.0, 2.6) + 9.0) * 0.3;
+	late = smoothstep(0.15, 0.85, late) * tongues;
+	v_here = (grown * (1.0 + swell + tongues) - CUSTOM0.w - late) / swell;
 	float out_there = clamp(v_here, 0.0, 1.0);
 	// Quick to burst out of the cloth, slow to settle, with a last push past its place.
 	float eased = 1.0 - pow(1.0 - out_there, 2.2);
@@ -76,8 +83,8 @@ void fragment() {
 	float tuft = tufts(skin * 5.0) * 0.6 + tufts(skin * 14.0 + 7.0) * 0.4;
 	float nap = tufts(skin * 46.0) * 0.55 + tufts(skin * 110.0 + 5.0) * 0.45;
 	float crust = tufts(skin * vec2(13.0, 11.0) + 31.0) * 0.45 + tufts(skin.yx * 47.0 + 11.0) * 0.55;
-	float lichen = smoothstep(0.62, 0.72, crust) * moss_grown;
-	paint = mix(paint, lichen_color * (0.62 + luma * 0.9), lichen * 0.5);
+	float lichen = smoothstep(0.64, 0.80, crust) * moss_grown;
+	paint = mix(paint, lichen_color * (0.62 + luma * 0.9), lichen * 0.35);
 	float cover = COLOR.b + (tuft - 0.5) * 1.1 + (nap - 0.5) * 0.35 - (1.0 - moss_grown) * 1.6;
 	float moss = smoothstep(0.42, 0.56, cover);
 	vec3 green = moss_color * (0.36 + luma * 0.6 + tuft * 0.45 + nap * 0.85);

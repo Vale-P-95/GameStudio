@@ -203,6 +203,15 @@
   "walnut_tree": {"shape": "", "size": [1.1, 4.5, 1.1], "collide": "box", "visible_to": 1300, "shadow": true, "tree": {"model": ["tree_oak_a"], "atlas": "oak", "scale": 1.5, "leaf_tint": "#C8E8A8", "visible_to": 1300}},
   "tree_green": {"shape": "", "size": [0.9, 4.0, 0.9], "collide": "box", "visible_to": 1100, "shadow": true, "tree": {"model": ["tree_oak_a", "tree_oak_great_a", "tree_oak_tall_a", "tree_oak_b", "tree_oak_bent_a", "tree_oak_tall_b", "tree_oak_a", "tree_oak_small_a"], "atlas": "oak", "scale": 1.4, "leaf_tint": "#C2EEC0", "visible_to": 1100}},
   "tree_gold": {"shape": "", "size": [0.9, 4.0, 0.9], "collide": "box", "visible_to": 1100, "shadow": true, "tree": {"model": ["tree_oak_a", "tree_oak_great_a", "tree_oak_tall_a", "tree_oak_b", "tree_oak_bent_a", "tree_oak_tall_b", "tree_oak_a", "tree_oak_small_a"], "atlas": "oak", "scale": 1.4, "leaf_tint": "#FFCC70", "visible_to": 1100}},
-  "boulder": {"shape": "", "size": [1.4, 0.9, 1.4], "collide": "box", "visible_to": 400, "shadow": true, "model": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A89684", "deep": "#6E5C58", "lichen": "#BDAE72", "dust": "#A98460"}}
+  "boulder": {"shape": "", "size": [1.4, 0.9, 1.4], "collide": "box", "visible_to": 400, "shadow": true, "model": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A89684", "deep": "#6E5C58", "lichen": "#BDAE72", "dust": "#A98460"}},
+  "kerb_stones_a": {"kit": "kerb_stones_a", "steps": [18, 45], "shape": "", "size": [3.24, 0.34, 0.99], "collide": "none", "visible_to": 220, "shadow": true},
+  "kerb_stones_b": {"kit": "kerb_stones_b", "steps": [18, 45], "shape": "", "size": [3.22, 0.34, 1.1], "collide": "none", "visible_to": 220, "shadow": true},
+  "waymark_cairn": {"kit": "waymark_cairn", "shape": "", "size": [1.86, 1.19, 1.82], "collide": "kit", "visible_to": 450, "shadow": true},
+  "milestone": {"kit": "milestone", "shape": "", "size": [1.29, 1.2, 1.43], "collide": "kit", "visible_to": 450, "shadow": true},
+  "wheat_clump_a": {"kit": "wheat_clump_a", "tint": "#FFDC86", "brighten": 1.6, "steps": [16, 40], "cell": 16, "far_shadow": false, "shape": "", "size": [2.39, 1.04, 2.46], "collide": "none", "visible_to": 260, "shadow": true},
+  "wheat_clump_b": {"kit": "wheat_clump_b", "tint": "#FFDC86", "brighten": 1.6, "steps": [16, 40], "cell": 16, "far_shadow": false, "shape": "", "size": [2.62, 1.04, 2.59], "collide": "none", "visible_to": 260, "shadow": true},
+  "outcrop_a": {"kit": "outcrop_a", "shape": "", "size": [6.15, 2.42, 3.65], "collide": "kit", "visible_to": 900, "shadow": true},
+  "outcrop_b": {"kit": "outcrop_b", "shape": "", "size": [5.22, 4.15, 4.08], "collide": "kit", "visible_to": 900, "shadow": true},
+  "field_gate": {"kit": "field_gate", "steps": [38, 80], "shape": "", "size": [5.29, 1.42, 1.27], "collide": "kit", "visible_to": 450, "shadow": true}
  }
 }

@@ -125,7 +125,21 @@ static func build_theme() -> Theme:
 	theme.set_stylebox("slider", "HSlider", track)
 	theme.set_stylebox("grabber_area", "HSlider", filled)
 	theme.set_stylebox("grabber_area_highlight", "HSlider", filled)
+	theme.set_icon("grabber", "HSlider", _dot(INK))
+	theme.set_icon("grabber_highlight", "HSlider", _dot(UiPalette.LIVING_INK))
 	return theme
+
+
+## A round blot of ink for the slider grabber.
+static func _dot(color: Color) -> ImageTexture:
+	var side := roundi(px(30))
+	var image := Image.create_empty(side, side, false, Image.FORMAT_RGBA8)
+	var middle := Vector2(side, side) * 0.5
+	for y in side:
+		for x in side:
+			var edge := side * 0.5 - Vector2(x + 0.5, y + 0.5).distance_to(middle)
+			image.set_pixel(x, y, Color(color, clampf(edge, 0.0, 1.0)))
+	return ImageTexture.create_from_image(image)
 
 
 static func _with_fallback(file: String) -> Font:

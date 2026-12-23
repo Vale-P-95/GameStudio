@@ -20,6 +20,7 @@ func _ready() -> void:
 	MenuSheet.button(_column, "UI.MENU.CONTROLS", _open.bind(ControlsScreen))
 	MenuSheet.button(_column, "UI.PAUSE.MENU", _leave)
 	MenuSheet.button(_column, "UI.MENU.QUIT", func() -> void: get_tree().quit())
+	_column.add_child(MenuFooter.create(true))
 
 
 ## True while the menu is on screen.
@@ -33,6 +34,7 @@ func open() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_first.grab_focus()
+	MenuSheet.reveal(_column)
 
 
 func close() -> void:

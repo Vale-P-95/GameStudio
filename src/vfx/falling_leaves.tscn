@@ -30,6 +30,9 @@ turbulence_influence_max = 0.14
 [sub_resource type="ShaderMaterial" id="Mat_leaf"]
 render_priority = 0
 shader = ExtResource("1_leaf")
+shader_parameter/wind_carry = 0.22
+shader_parameter/zigzag = 0.17
+shader_parameter/life_time = 8.0
 
 [sub_resource type="QuadMesh" id="Quad_leaf"]
 material = SubResource("Mat_leaf")
@@ -40,6 +43,6 @@ amount = 40
 lifetime = 8.0
 preprocess = 8.0
 randomness = 0.3
-visibility_aabb = AABB(-3, -6, -3, 6, 7, 6)
+visibility_aabb = AABB(-9, -6, -9, 18, 8, 18)
 process_material = SubResource("Process_leaves")
 draw_pass_1 = SubResource("Quad_leaf")

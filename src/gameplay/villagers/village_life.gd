@@ -41,8 +41,8 @@ static func build(parent: Node3D, path: String, height_at: Callable) -> VillageL
 	return life
 
 
-## A thing somebody works at that the level does not have: "model", "at", "yaw" and "solid",
-## the size of the box one bumps into.
+## A thing somebody works at that the level does not have: "model", "at", "yaw", "scale" (1 when
+## missing) and "solid", the size in metres of the box one bumps into.
 static func _prop(data: Dictionary, height_at: Callable, settings: Dictionary) -> Node3D:
 	var prop := (load(data["model"]) as PackedScene).instantiate() as Node3D
 	var x := float(data["at"][0])
@@ -51,6 +51,7 @@ static func _prop(data: Dictionary, height_at: Callable, settings: Dictionary) -
 	prop.rotation_degrees.y = float(data["yaw"])
 	for node in prop.find_children("*", "MeshInstance3D", true, false):
 		(node as MeshInstance3D).visibility_range_end = float(settings["visible_to"])
+		(node as MeshInstance3D).scale *= float(data.get("scale", 1.0))
 	var box := BoxShape3D.new()
 	box.size = Vector3(data["solid"][0], data["solid"][1], data["solid"][2])
 	var shape := CollisionShape3D.new()

@@ -43,8 +43,7 @@ func _ready() -> void:
 		await world.ready
 	if world.layout == null:
 		return
-	var key := HintData.key_label(&"interact")
-	station = Station.create(tr("UI.NPC.TALK").format({"key": key}), radius)
+	station = Station.create(tr("UI.NPC.TALK"), radius)
 	station.position = world.layout.poi_position(poi)
 	station.used.connect(func(_player: Node3D) -> void: talk())
 	add_child(station)

@@ -111,6 +111,9 @@ Stato: Provisional. La fonte delle storie è `design/bestiary/bestiario.md`; il 
 ---
 
 ### Qilin
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026: il concept è troppo semplice). La scheda resta come riferimento e nessun file si cancella. Ruolo previsto e da ridefinire: premio della scelta in S-PI1 nelle Hollow Plains (HP-9) e immagine dell'epilogo (13-11).
+
 *Benevola · Trial · grande, circa 1,5 m al garrese, 2,2 m di lunghezza*
 
 **Aspetto per i prompt.** Stylized 3D fantasy game creature concept in a living storybook look: soft hand-painted materials, simple rounded forms, subtle paper grain, thin sepia ink outline, warm gold ink accents, muted-to-medium saturation. A sacred auspicious beast, about 1.5 m at the shoulder and 2.2 m long, slightly taller than Wren (1.7 m) at the head; gentle, elegant, light-footed posture, head high but soft. Deer-shaped body with a long graceful neck, a bull's tail with a tuft, cloven hooves, a single slim ivory horn. In another form, scales along the flank and a bearded chin. Coat of pale straw `#D8B35A` with soft scaled patches on the flanks in dusty cream, fine and almost pearl-like. Signature trait exaggerated by 30%: flames that do not burn, painted as soft translucent gold-white tongues of fire along the shoulders, lifting without scorching the grass. Large dark eyes, long lashes. Pose: walking lightly, one foreleg raised, the grass under it unbent. Setting: a fertile green patch on the dry plain, a few flowers blooming at its feet, dusty sky `#E7D9B8`. Soft low warm light from behind, gentle cool fill, strong gold rim light. Full body, three-quarter view, camera at chest height, 50 mm lens, centred, airy space around. Original design, no text, no logos, not a unicorn copy, not resembling any existing game or film creature.

@@ -47,68 +47,59 @@ func close() -> void:
 
 
 func _build() -> HSlider:
-	var shade := ColorRect.new()
-	shade.color = Color(UiPalette.PAPER, 0.96)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	var centre := CenterContainer.new()
-	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(centre)
-	var column := VBoxContainer.new()
-	column.custom_minimum_size.x = 560
-	column.add_theme_constant_override("separation", 14)
-	centre.add_child(column)
-	var title := Label.new()
-	title.text = "UI.AUDIO.TITLE"
-	title.add_theme_font_size_override("font_size", 32)
-	title.add_theme_color_override("font_color", UiPalette.SEPIA)
-	column.add_child(title)
+	var column := MenuSheet.build(self, Color(0.06, 0.04, 0.03, 0.93), "UI.AUDIO.TITLE", 760)
 	var first: HSlider
 	for bus in AudioVolumes.BUSES:
 		var slider := _slider(column, bus)
 		if first == null:
 			first = slider
-	var mono := CheckButton.new()
-	mono.text = "UI.AUDIO.MONO"
-	mono.button_pressed = volumes.mono
-	for state: String in ["font_color", "font_focus_color", "font_hover_color"]:
-		mono.add_theme_color_override(state, UiPalette.SEPIA)
-	for state: String in ["font_pressed_color", "font_hover_pressed_color"]:
-		mono.add_theme_color_override(state, UiPalette.LIVING_INK)
-	mono.toggled.connect(volumes.set_mono)
-	column.add_child(mono)
-	var done := Button.new()
-	done.text = "UI.AUDIO.DONE"
-	done.custom_minimum_size = Vector2(120, 40)
-	done.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	done.pressed.connect(close)
-	UiSounds.click(done)
-	column.add_child(done)
+	var row := HBoxContainer.new()
+	column.add_child(row)
+	var label := UiKit.label("UI.AUDIO.MONO", 30)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	var mono := MenuSheet.button(row, _on_off(volumes.mono), Callable())
+	mono.custom_minimum_size.x = UiKit.px(100)
+	mono.pressed.connect(
+		func() -> void:
+			volumes.set_mono(not volumes.mono)
+			mono.text = _on_off(volumes.mono)
+	)
+	MenuSheet.button(column, "UI.AUDIO.DONE", close)
+	column.add_child(MenuFooter.create(true))
+	MenuSheet.reveal(column)
 	return first
 
 
 func _slider(parent: Container, bus: StringName) -> HSlider:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
+	row.add_theme_constant_override("separation", roundi(UiKit.px(24)))
 	parent.add_child(row)
-	var label := Label.new()
-	label.text = LABELS[bus]
-	label.custom_minimum_size.x = 150
-	label.add_theme_color_override("font_color", UiPalette.SEPIA)
+	var label := UiKit.label(LABELS[bus], 30)
+	label.custom_minimum_size.x = UiKit.px(220)
 	row.add_child(label)
 	var slider := HSlider.new()
 	slider.name = String(bus)
 	slider.max_value = 1.0
 	slider.step = STEP
 	slider.value = volumes.value_of(bus)
-	slider.custom_minimum_size.y = 32
+	slider.custom_minimum_size.y = UiKit.px(48)
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(slider)
-	var percent := Label.new()
-	percent.custom_minimum_size.x = 56
+	# The chosen slider is told by the gold stroke under it, as buttons are.
+	var percent := UiKit.label(_percent(slider.value), 30, null, UiKit.INK_SOFT)
+	percent.custom_minimum_size.x = UiKit.px(100)
 	percent.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	percent.add_theme_color_override("font_color", UiPalette.GRAPHITE)
-	percent.text = _percent(slider.value)
+	slider.focus_entered.connect(
+		func() -> void:
+			label.add_theme_color_override("font_color", UiPalette.LIVING_INK)
+			percent.add_theme_color_override("font_color", UiPalette.LIVING_INK)
+	)
+	slider.focus_exited.connect(
+		func() -> void:
+			label.add_theme_color_override("font_color", UiKit.INK)
+			percent.add_theme_color_override("font_color", UiKit.INK_SOFT)
+	)
+	row.add_child(slider)
 	row.add_child(percent)
 	slider.value_changed.connect(
 		func(value: float) -> void:
@@ -116,6 +107,10 @@ func _slider(parent: Container, bus: StringName) -> HSlider:
 			percent.text = _percent(value)
 	)
 	return slider
+
+
+static func _on_off(on: bool) -> String:
+	return "UI.GRAPHICS.ON" if on else "UI.GRAPHICS.OFF"
 
 
 static func _percent(value: float) -> String:

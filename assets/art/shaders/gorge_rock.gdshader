@@ -19,6 +19,8 @@ uniform vec3 ink_color : source_color = vec3(0.20, 0.14, 0.14);
 uniform float relief = 1.0;
 // More or less moss than the sculpted mesh asks for.
 uniform float moss_gain : hint_range(-0.5, 0.5) = 0.0;
+// 1 where the alpha of the vertex colour fades the rock to black (the depth of a cave).
+uniform float depth_fade : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 v_world;
 varying vec3 v_normal;
@@ -61,7 +63,7 @@ void fragment() {
 	green = mix(green, cushion.rgb, 0.6);
 	paint = mix(paint, green, moss);
 	paint *= 1.0 - 0.45 * smoothstep(0.30, 0.42, grown) * (1.0 - moss);
-	ALBEDO = ground_pigment(paint);
+	ALBEDO = ground_pigment(paint) * mix(1.0, COLOR.a, depth_fade);
 	// Relief of the texture, laid on the normal of the mesh.
 	vec2 bump_x = texture(rock_normal, at.zy).rg * 2.0 - 1.0;
 	vec2 bump_z = texture(rock_normal, at.xy).rg * 2.0 - 1.0;

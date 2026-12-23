@@ -43,6 +43,7 @@ var _lean := Vector2.ZERO
 func setup(model: Node3D, beat: float) -> void:
 	add_child(model)
 	CreatureInk.apply(model)
+	CreaturePaint.apply(model)
 	_clips = model.find_children("*", "AnimationPlayer", true, false)[0]
 	for clip in LOOPS:
 		_clips.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
