@@ -1,4 +1,4 @@
-## What each part of a view of a land costs on the real GPU: the Eight Vales, or Scrivenhold.
+## What each part of a view of a land costs on the real GPU: Eight Vales, Scrivenhold or Narrows.
 ##
 ## Usage (Forward+, a GPU, vsync off):
 ##   godot --path . --rendering-method forward_plus --resolution 1920x1080 --disable-vsync \
@@ -34,6 +34,19 @@ const LEVELS: Dictionary[String, Dictionary] = {
 			"mercato": [Vector3(37.2, 1.9, 77.4), Vector3(46.5, 3.9, 68.0), 78.0],
 			"piazza": [Vector3(3.0, 1.9, 4.0), Vector3(0.5, 25.0, -30.0), 78.0],
 			"porta": [Vector3(6.0, 2.0, 138.0), Vector3(1.5, 12.0, 90.0), 70.0],
+		},
+	},
+	"narrows":
+	{
+		"scene": "res://src/levels/narrows/narrows_world.tscn",
+		"preset": "narrows_noon",
+		"hour": 15.5,
+		"views":
+		{
+			"porto": [Vector3(15.0, 9.5, 27.0), Vector3(48.0, 17.0, -4.0), 54.0],
+			"banchina": [Vector3(36.0, 1.8, -12.0), Vector3(40.0, 17.0, 20.0), 76.0],
+			"sopravvento": [Vector3(-44.0, 1.8, 40.0), Vector3(-76.0, 17.0, 12.0), 75.0],
+			"stretto": [Vector3(44.0, 2.4, -132.0), Vector3(-8.0, 12.0, -160.0), 78.0],
 		},
 	},
 	"floe":

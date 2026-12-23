@@ -1,6 +1,6 @@
 # Prompt Higgsfield: concept mancanti, primo giro (23/12/2026)
 
-Stato: **in attesa di approvazione di Valerio**. Le immagini sono nei file di progetto, `concept/giro-2026-12-23/`, e vanno in `assets/art/concept/` solo se approvate. Saldo: da 76,37 a 56,62 crediti (19,75 spesi: 10 tavole `seedream_5_5` e 19 `muse_image_2_0`, tutte 2k 16:9). Skill usate: nessuna di generazione; struttura da `design/art/guida-prompt-higgsfield.md`, soggetti delle creature da `design/bestiary/prompt-produzione/`.
+Stato: **tavole 09-26 approvate da Valerio il 23/12/2026**, in `assets/art/concept/environments/`. Delle creature tiene 04 qalupalik, 05 bakunawa e 07 scilla (`assets/art/concept/creatures/`); le altre cinque sono fuori dal gioco. Saldo: da 76,37 a 56,62 crediti (19,75 spesi: 10 tavole `seedream_5_5` e 19 `muse_image_2_0`, tutte 2k 16:9). Skill usate: nessuna di generazione; struttura da `design/art/guida-prompt-higgsfield.md`, soggetti delle creature da `design/bestiary/prompt-produzione/`.
 
 ## 01-lamassu
 
@@ -238,4 +238,128 @@ Generazione: `muse_image_2_0`, job `9b3e6888-da51-4471-bcb4-c7cd80097a7f`, rifer
 
 ```text
 Concept art prop sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on warm cream: boats and harbour kit of the fishing coast in the reference image. Same scale with one 1.7 m faceless grey figure: a small rowing skiff, a two-person fishing boat with patched sail, a larger cargo boat, a broken wreck, each in side view and three-quarter view; straight pier module, corner, steps to water, breakwater stones, a wooden crane with winch, net drying racks, fish baskets and barrels, anchor, rope coils, floats. Hulls painted in two village families: sea teal #2F7F86 with foam #A9D6CF, and coral #E2724A with peach #E9B79A; driftwood #8C7B65, iron. Soft even light. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable silhouettes. No text, no logos, no flags, original design.
+```
+
+## Secondo giro: creature più elaborate (23/12/2026)
+
+Stato: **approvate da Valerio il 23/12/2026** le tavole 27, 29 e 30 (in `assets/art/concept/creatures/`); la 28 (adaro) **non scelta**, il file resta solo nei file di progetto, `concept/giro-2026-12-23/`. 6 crediti, saldo 50,62. Criterio dalle tavole tenute: sagoma insolita, molti elementi, un'idea inquietante o spettacolare, mai un animale reale con poche modifiche.
+
+### 27-bulgasari
+
+`seedream_5_5`, job `c16735d6-f15c-4f4d-a8d9-a94c107717d6`
+
+```text
+Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A spectacular, strange and unmistakable monster: the Bulgasari, the metal-eating beast that was born as a tiny figure fed with needles and grew with every blade it swallowed; about 2 m at the shoulder, 3.5 m long. It must NOT look like a real animal with small changes. Anatomy: huge hunched bear-shaped body, a long thick elephant trunk coiled around a broken sword, small deep rhinoceros eyes glowing ember orange, tiger claws, a whip-like bull tail ending in a flail of fused nails. Signature: it wears the weapons it has eaten: a tall jagged mane-like crest of sword blades, spearheads, ploughshares and chains erupting from its spine and shoulders, plates of swallowed armour and pot lids fused into the hide, a belly cracked open by glowing molten seams like a forge furnace, iron tusks, heat haze and a few sparks. Materials: dark siena fur #B5683A, rough grey hide, rust, dull iron, molten orange glow, thin gold edges on the largest blade. Layout: left, large three-quarter front view, chewing metal, menacing and curious; centre, side view and back view; right, three insets: trunk and face, back crest of blades, the furnace seams when enraged and on fire; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading (violet-blue shadows, warm cream highlights), readable bold silhouette. CONSTRAINTS: no gore, no text, no labels, no logos, original design.
+```
+
+### 28-adaro
+
+`seedream_5_5`, job `c9c2ac46-4cca-4460-82da-b632d0609fd5`
+
+```text
+Concept art creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A spectacular and unsettling sea spirit: the Adaro, the malign part of a drowned person that stayed in the sea, coming to shore down a rainbow or inside a waterspout and killing fishermen with flying fish thrown like arrows. About 1.8 m tall including the rostrum. Anatomy: lean powerful humanlike torso, long sharp swordfish rostrum rising from the forehead, tall ragged shark-fin crest down the back, flared gill slits behind the ears, huge flat black predator eyes with a pale ring, wide thin mouth with needle teeth, long webbed hands, legs ending in great forked tail fins instead of feet. Signature: it floats upright on a twisting column of water that replaces its stance, surrounded by a fan of silver flying fish with stiff blade-like wings, and a thin arc of rainbow light behind its shoulders. Details: torn old fishing nets, floats, shells and hooks tangled around chest and arms, barnacles on the shoulders. Materials: drowned pale teal skin #A9D6CF darkening to deep sea #2F7F86 on the back, pearly belly, coral #E2724A fin membranes, translucent fin rays. Layout: left, large three-quarter front view hurling a flying fish; centre, side view and back view; right, three insets: face with rostrum and gills, one flying fish, the fin feet and water column; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable bold silhouette. CONSTRAINTS: not a mermaid, not cute, no gore, no text, no labels, no logos, original design.
+```
+
+### 29-mahaha
+
+`seedream_5_5`, job `4bbc12b5-41ba-46b4-8215-62466cda1cd1`
+
+```text
+Concept art creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A deeply unsettling winter creature: the Mahaha, who roams the frozen tundra seeking lone travellers, announced by a giggle on the wind, and tickles them until they die laughing. Small, about 1.1 m, but with a silhouette that is strange and unforgettable. Anatomy: wiry bony hunched body with faint ribs, knees bent backward-looking in a deep crouch, very long thin arms, hands as large as the torso with impossibly long many-jointed fingers ending in curved razor claws like icicles, long bare feet; a head tilted too far to one side, round unblinking ice-blue eyes #BFE1EE, a grin far too wide splitting the face, crowded crooked yellowed teeth. Signature: an enormous matted mane of night-blue hair #1D3552, three times the size of its body, frozen into thick ropes and hooks that trail and curl around it like a second set of hands, with small frozen belongings of past travellers knotted inside (a mitten, a lantern, a boot, a bell). Materials: cold bluish skin between #EFEFE6 and #BFE1EE, frost on shoulders, a few ragged hide strips at the waist, aurora-green #6FE3B3 glint on the claws. Layout: left, large three-quarter front view crouching and reaching toward the viewer with wiggling fingers; centre, side view and back view showing the mane; right, three insets: the grinning face, one hand, the trinkets in the hair; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable bold silhouette. CONSTRAINTS: no blood, no gore, no nudity, not a clown, not a goblin, no text, no labels, no logos, original design.
+```
+
+### 30-anzu
+
+`seedream_5_5`, job `f6d7b144-874b-4f25-8a1e-017f3f331629`
+
+```text
+Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A colossal, spectacular storm monster: Anzu, the lion-headed thunderbird who stole the tablet on which the fate of every being is written and hid on the highest peaks; wingspan about 18 m. It must read as a mythic storm given a body, not as an eagle or a griffon. Anatomy: gigantic raptor body, a fierce lion head with a huge mane of dark blade-like feathers swept back like a storm front, bared fangs, no beak, glaring amber eyes with lightning in them, two vast pairs of wings, the upper pair huge and the lower pair smaller, long bronze talons, a long split tail like torn banners of cloud. Signature: the flight feathers dissolve at the tips into boiling dark stormcloud with forks of pale gold lightning; the stolen tablet, a glowing slab of ink-gold script marks, is clutched to its chest in one talon; around it, arrows and spears fired at it are coming apart back into raw wood, ore and feathers, its spell. Materials: slate-blue #6C7FA3 and charcoal plumage, pale bronze talons, gold #D9A441 glow. Layout: left, large three-quarter view diving with wings spread; centre, front view and top view with wings open; right, three insets: the lion head, the tablet in the talon, an arrow unmaking itself; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable bold silhouette. CONSTRAINTS: no rider, no readable letters, no text, no labels, no logos, original design.
+```
+
+## Terzo giro (23/12/2026)
+
+Stato: **approvate da Valerio il 23/12/2026** le tavole 31 (Tupilaq) e 34 (Níðhöggr), in `assets/art/concept/creatures/`; 32 (Vukub-Cakix) e 33 (Boitatá) **scartate**. 6 crediti, saldo 44,62.
+
+### 31-tupilaq
+
+`seedream_5_5`, job `511de193-3068-40b8-8f83-1e4c7300f6d2`
+
+```text
+Concept art creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A deeply unsettling artificial creature made in secret for revenge: the Tupilaq, assembled by forbidden songs from the remains of the frozen shore, small (about 60 cm, knee height) but unforgettable. It must NOT look like a real animal. Anatomy: a crooked frame of weathered driftwood #8C7B65 and clean pale bones #E6E1D3 bound together with tight uneven sinew lashings and dried brown kelp #5E5A3A; three shapes fused as in old carved figurines: a crouching human-like torso with very long thin arms and jointed bone fingers, a bird's sharp beaked skull head with a ragged crest of black feathers, and a dog's hind legs and short tail covered in patches of grey fur. Long tangled dark hair knotted around the joints. Two small black pebble eyes with a faint cold blue glow. Signature, exaggerated: the seams and knots that barely hold it together, gaps between the pieces where you can see through its body, a few parts that are clearly the wrong size, shells, a fish hook and a torn scrap of net caught in the ribs. Layout: left, large three-quarter front view crawling out of shallow icy surf on all fours, beak forward, dripping, following a scent; centre, side view and back view in the same crouch; right, three insets: the beaked head, one sinew knot joining bone and wood, the creature mid-leap; the lower leg of a 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, soft hand-painted materials, painterly soft light, three-tone shading (violet-blue shadows, warm cream highlights), warm gold ink accents, readable bold silhouette. CONSTRAINTS: no flesh, no blood, no human remains, not a voodoo doll, no gore, no text, no labels, no logos, original design, not resembling any existing game or film creature.
+```
+
+### 32-vukub-cakix
+
+`seedream_5_5`, job `77affdb6-bce8-43b0-8b82-cbde6e689080`
+
+```text
+Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A spectacular, vain and dangerous mythic bird-man: Vukub-Cakix, Seven Macaw, who proclaimed himself the sun and the moon before the true sun existed; about 2.5 m tall perched, wingspan over 6 m. It must read as a self-appointed false sun god, not as a large parrot. Anatomy: upright manlike posture with puffed-out chest, strong muscular human-like arms with clawed hands held separately in front of two huge wings, scarlet macaw head with an enormous curved pale bone-coloured beak open to reveal a row of shining teeth like cut jade and turquoise gemstones, powerful taloned legs, an extremely long tapering tail. Plumage: brilliant scarlet #C8302A, wings banded yellow #E8C23A and deep blue #2C5DA8, dusted with gold ink and jewel flecks. Signature, exaggerated: eyes of polished silver radiating emerald-green light #3FBF8A, a towering fan crest holding seven small golden points of light like seven stars, a radiant halo of spread tail and wing feathers like a fake sunburst behind him, the creature itself being the only strong light source. Layout: left, large three-quarter front view from a low angle, perched on a massive fruit tree branch, one clawed hand holding a ripe orange fruit, wings half spread to show off; centre, front view and back view with wings open; right, three insets: the face with silver eyes and gem teeth, one clawed hand with the fruit, the raging state with feathers bristling and one arm torn off replaced by a ragged burst of feathers; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, soft hand-painted materials, painterly soft light, three-tone shading (violet-blue shadows, warm cream highlights), warm gold ink accents, readable bold silhouette. CONSTRAINTS: not a phoenix, no real cultural ornaments or glyphs, no blood, no gore, no text, no labels, no logos, original design, not resembling any existing game or film creature.
+```
+
+### 33-boitata
+
+`seedream_5_5`, job `2e4c0c7f-42d0-425b-9965-526de3d12fba`
+
+```text
+Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A spectacular and eerie fire spirit: the Boitata, the thing of fire that guards forests and fields against those who set them alight; a great serpent about 12 m long, as thick as a tree trunk. It must NOT look like a real snake on fire. Anatomy: a long sinuous body made entirely of living flame, no hide and no bones, layered tongues of fire orange #F07A2A with yellow-white core #FFD27A shaped into soft rounded scale-like ripples, a crest of tall flames along the back, the tail thinning into wisps and sparks; a long blunt head with a wide jaw of white heat. Signature, exaggerated: two enormous round lantern eyes casting two visible beams of pale gold light into the mist, and dozens of smaller open glowing eyes scattered inside the translucent flames along its whole body, the eyes it has swallowed, each a small point of light looking in a different direction. Layout: left, large view gliding in a long S curve low over black marsh water and reeds, head raised toward the viewer, reflection in the water, painted as a self-contained vignette; centre, side view of the whole body and top view of its coil; right, three insets: the head and eyes, the cluster of small eyes inside the flames, its disguise as a burning fallen log with one eye opening; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, soft hand-painted materials, painterly soft light, three-tone shading (violet-blue shadows, warm cream highlights), warm gold ink accents, readable bold silhouette. CONSTRAINTS: no wings, no legs, not a western fire dragon, no burning people or animals, no gore, no text, no labels, no logos, original design, not resembling any existing game or film creature.
+```
+
+### 34-nidhoggr
+
+`seedream_5_5`, job `f39c9c1d-582a-42e4-bfe4-9230b7aaf0d7`
+
+```text
+Concept art colossal boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A monstrous, hateful dragon of the deepest underworld: Nidhoggr, who gnaws without rest at a root of the world tree; about 25 m long. It must NOT look like a classic scaly fantasy dragon. Anatomy: long serpentine body, short strong clawed legs, very long coiling tail, broad ragged wings folded tight, the whole body covered not in scales but in thick dark raven-like feathers, black-brown #2A2224 with oily blue-green sheen #2E4A4E; a long narrow featherless head like weathered horn, a heavy lower jaw with huge chisel-like rodent gnawing teeth worn and splintered from the wood, small burning red-orange eyes full of spite. Signature, exaggerated: tangled in the plumage of its wings and back, many pale wrapped shroud bundles of the dead, faceless and quiet, and a knot of smaller black serpents writhing around its legs and neck; frost pale #BFD0D8 on the feather tips. Layout: left, large three-quarter view from below, teeth sunk into a gigantic black-brown world tree root #2E241E that crosses the frame, head turned upward in a snarl, a dark icy spring below, painted as a self-contained vignette; centre, side view and top view with wings fully open showing the bundles; right, three insets: the head and teeth, the feathers with one shrouded bundle, the small serpents; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, soft hand-painted materials, painterly soft light, three-tone shading (violet-blue shadows, warm cream highlights), warm gold ink accents, readable bold silhouette. CONSTRAINTS: no corpse faces, no runes, no gore, no text, no labels, no logos, original design, not resembling any existing game or film creature.
+```
+
+## Quarto giro: mondo (23/12/2026)
+
+Stato: **approvate da Valerio il 23/12/2026**, in `assets/art/concept/environments/`. Le 38, 39 e 40 valgono come luoghi: chi li abita non è deciso. 1,5 crediti (il primo tentativo della 40 è fallito).
+
+### 35-eight-vales-case-terrazze
+
+`muse_image_2_0`, job `80c2d862-88b4-4b29-9272-c241770107f8`
+
+```text
+Game environment kit sheet, one 16:9 plate. The Eight Vales, a mountain land of steep river valleys under very high peaks and seas of cloud. Palette: pale limewash #D9CDB4, slate blue #6C7FA3, brick red #A65A45, dark slate #4A5568, verdigris #4E9A7A, vermilion accents #C8452F, gold ochre #C79A4B. Materials: slate, weathered timber, vermilion paint, stacked dry stone; roofs with very wide eaves. Subject: the hillside houses and farming terraces. Upper half: a large three-quarter view of a slope with five different houses stepped one above the other, each with a distinct shape (projecting upper floor on brackets, house leaning on the rock with one-pitch roof, house with a wooden gallery all around, eight-sided house with lantern skylight, twin bodies joined by a high covered passage), linked by stone stairs. Lower half: separate modular pieces on a plain cream background: five retaining wall modules (straight, corner, with stair, with water spout, broken), two terraced paddy sections with water, a drying rack, baskets, a door and two windows. A 1.7 m person beside one house for scale; doors 2.2 m high. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: invented fantasy architecture not copied from any real-world culture, no torii, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 36-cedar-case-segheria
+
+`muse_image_2_0`, job `2be7374f-1bd0-428a-a046-c37051fabbde`
+
+```text
+Game environment kit sheet, one 16:9 plate. Cedar Deep, an ancient forest of gigantic cedars whose trunks are wider than houses, filtered green light and mist. Palette: rust red #7A3E2A, cedar tan #A8794F, dark stone #6B6A60, deep green #1F3A2E, ochre fabrics #C27B3A. Materials: cedar beams, split wooden shingles, rope, mossy dark stone; long low roofs. Subject: loggers' homes and the water-powered sawmill. Upper half: a large three-quarter view of the sawmill on a fast stream, big wooden water wheel, open-sided saw hall with a long frame saw and a log carriage, a log chute coming down the slope between giant trunks. Lower half: five different loggers' cabins (long low house, cabin built against a cedar root, house with gallery and porch, small A-shaped bunkhouse, house on short stilts), three styles of stacked timber piles, a sledge, axes and two-man saws on a rack, on a plain cream background. A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: invented fantasy architecture not copied from any real-world culture, no torii, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 37-eight-vales-mulini-ponti
+
+`muse_image_2_0`, job `6f43478c-1806-49d9-9707-82399a15da15`
+
+```text
+Game environment kit sheet, one 16:9 plate. The Eight Vales, a mountain land of steep river valleys under very high peaks and seas of cloud. Palette: pale limewash #D9CDB4, slate blue #6C7FA3, brick red #A65A45, dark slate #4A5568, verdigris #4E9A7A, vermilion accents #C8452F, gold ochre #C79A4B. Materials: slate, weathered timber, vermilion paint, stacked dry stone; roofs with very wide eaves. Subject: water mills, the elders' house and mountain crossings. Upper half: a deep gorge vista with two different water mills on a torrent, a tall arched bridge in vermilion timber on stone piers, a long stair carved up a cliff. Lower half on a plain cream background: the elders' house (large, with a round council porch), three different signal towers with bronze gongs or fire baskets, four kinds of stone lantern, a rope bridge module, a small roadside rest shelter. A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: invented fantasy architecture not copied from any real-world culture, no torii, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 38-radici-profonde
+
+`muse_image_2_0`, job `c071c7bb-93d8-44ab-a0bd-45f4abe31a8b`
+
+```text
+Game environment concept, one 16:9 plate, the arena of a huge dark feathered dragon that gnaws the roots of the world tree (the creature is NOT shown). Deep underworld cavern: colossal black-brown roots #2E241E forming arches, ramps and walkable paths, one giant root scarred with deep gnaw marks and heaps of splinters, a round icy black spring #3E5C6E with frost #BFD0D8 rimming it in the centre, drifts of dark feathers, cold earth #4A4038, pale light rising from the water, darkness above. A wide flat combat ground about 60 m across with clear cover from fallen root pieces. Main view large on the left and centre; right column three insets: a top-down plan of the arena, the gnawed root detail, a small set of prop pieces (root arch, broken root cover, frozen stones). A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: no dragon or other creature, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 39-nido-tempesta
+
+`muse_image_2_0`, job `72849505-5761-4b5f-8aa3-b0a2025759ef`
+
+```text
+Game environment concept, one 16:9 plate, the arena of a colossal lion-headed storm bird (the creature is NOT shown). The highest peak of a mountain land above a sea of clouds: a broad wind-scoured summit plateau about 60 m across, an enormous nest built of whole broken tree trunks, bent weapons and torn banners, long bronze claw scratches on the rocks, lightning-fused glassy stone, a narrow climbing path with iron chains, storm clouds slate blue #6C7FA3 and charcoal with pale gold lightning #D9A441. Main view large; right column three insets: top-down plan, the nest detail, prop pieces (lightning rock, chain post, broken spear cluster, giant feather). A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: no bird or other creature, no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
+```
+
+### 40-stretto-scilla
+
+`muse_image_2_0`, job `e4843334-3182-4834-a203-b29b576ccea9`
+
+```text
+Game environment concept, one 16:9 plate: a boss arena in a narrow sea strait, no creatures in the picture. Two towering dark rock cliffs facing each other across churning teal water #2F7F86, a whirlpool on one side, a sea cave mouth high in one cliff with long scrape marks on the stone, jagged reefs, broken wooden boats and torn sails caught on rocks, walkable rock ledges, wooden walkways and rope anchors at different heights, pale foam #A9D6CF, overcast light with a warm break in the clouds. Main view large; right column three insets: top-down plan of the strait, the cave mouth, modular pieces (cliff block, reef rock, wreck piece, rope anchor). A 1.7 m person for scale. STYLE: stylized storybook 3D look of a game world, chunky simplified shapes, thin sepia ink outlines, soft hand-painted materials, three-tone shading with violet-blue shadows and warm cream highlights, readable silhouettes. CONSTRAINTS: no film grain, no vignette, no text, no labels, no logos, no watermark, original design.
 ```

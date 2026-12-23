@@ -12,7 +12,10 @@ void vertex() {
 	vec3 look = INV_VIEW_MATRIX[3].xyz - center;
 	look.y = 0.0;
 	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), look + vec3(0.0001, 0.0, 0.0)));
-	VERTEX = (VIEW_MATRIX * vec4(center + side * VERTEX.x + vec3(0.0, VERTEX.y, 0.0), 1.0)).xyz;
+	float wide = length(MODEL_MATRIX[0].xyz);
+	float tall = length(MODEL_MATRIX[1].xyz);
+	vec3 world = center + side * VERTEX.x * wide + vec3(0.0, VERTEX.y * tall, 0.0);
+	VERTEX = (VIEW_MATRIX * vec4(world, 1.0)).xyz;
 }
 
 void fragment() {

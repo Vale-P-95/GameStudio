@@ -25,6 +25,7 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 	var village := VillageChanges.new()
 	node.add_child(village)
 	node.add_child(HodagTraces.create(ground))
+	node.add_child(KeepSilhouette.create(ground))
 	node.add_child(FairyRing.create(ground))
 	var route := PackedVector3Array()
 	for at: Array in layout.paths().get(TRACKING_PATH, {}).get("pts", []):
