@@ -668,3 +668,21 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `sfx_combat_fall_02` | A giant animal collapsing on its side on dry earth, knees first then the whole body, two heavy thuds. |
 | `sfx_combat_part_break_01..02` | A thick dry branch snapping in two, one loud sharp crack. |
 | `sfx_combat_part_break_03..04` | A large clay pot shell cracking open under a hammer blow, one crunchy break with a few shards. |
+
+### Segheria, interni e armi nuove, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_sawmill_wheel_01` | A large wooden water wheel turning slowly, paddles slapping water, old axle creaking. Seamless loop, no music, no voices. |
+| `amb_sawmill_cascade_01` | A small low cascade in a forest stream splashing over mossy stones. Seamless loop, no birds, no music, no voices. |
+| `amb_room_mill_01..02` | Inside an old water mill: wooden gears clacking steadily, millstone grinding, muffled water outside. Seamless loop, no music, no voices. |
+| `amb_room_bakery_01..02` | Inside a small village bakery: a wood fired bread oven crackling softly, now and then a wooden peel scraping stone. Seamless loop, quiet, no music, no voices. |
+| `amb_room_tea_01` | Inside a quiet teahouse: an iron kettle simmering on coals, a ceramic cup set down now and then. Seamless loop, quiet, no music, no voices. |
+| `sfx_weapon_maul_swing_01` | A very heavy oak mallet swung through the air, one deep slow whoosh. Dry, no impact, no music, no voice. |
+| `sfx_weapon_maul_hit_01..02` | An iron banded wooden maul slamming into a heavy body, one huge dull crunching thud. Dry close recording, no music, no voice. |
+| `sfx_weapon_flail_swing_01` | A wooden threshing flail swung in one circle, chain links rattling with a whirring whoosh. Dry, no impact, no music, no voice. |
+| `sfx_weapon_flail_hit_01..02` | A flail bar on a short chain cracking against a target, one sharp wooden whack with a chain jingle. Dry close recording, no music, no voice. |
+| `sfx_weapon_hookline_throw_01` | A small iron grapnel thrown on a rope, one whoosh and rope paying out fast. Dry, no music, no voice. |
+| `sfx_weapon_twin_swing_01..02` | Two short daggers slashing the air in quick succession, two light sharp swishes. Dry, no impact, no music, no voice. |
+| `sfx_weapon_twin_hit_01..02` | Two quick dagger cuts into leather hide, two short crisp hits. Dry close recording, no music, no voice. |
+| `sfx_weapon_crossbow_shot_01..02` | A wooden hunting crossbow firing one bolt, a hard string snap and a dull stock thunk. Dry close recording, no music, no voice. |
+| `sfx_weapon_crossbow_load_01` | Reloading a wooden crossbow by hand: string drawn back with creaking wood, one latch click, a bolt laid in the groove. Dry close recording, no music, no voice. |
