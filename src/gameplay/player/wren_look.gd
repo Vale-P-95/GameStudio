@@ -7,11 +7,13 @@ const BODY := preload("res://assets/art/shaders/wren_body.gdshader")
 const SKIN := preload("res://assets/art/shaders/wren_skin.gdshader")
 const HAIR := preload("res://assets/art/shaders/wren_hair.gdshader")
 const EYE := preload("res://assets/art/shaders/wren_eye.gdshader")
+## Gains over the face texture that lift the mask painted around the eyes.
+const SOCKET_GAIN := preload("res://assets/art/shaders/wren_socket_gain.png")
 const FACE_SCRIPT := preload("res://src/gameplay/player/wren_face.gd")
 const FACE_NODE := "WrenFace"
-const INK := preload("res://assets/art/shaders/creature_ink.gdshader")
+const INK := preload("res://assets/art/shaders/wren_ink.gdshader")
 ## Metres of the line, a little finer than a creature of Wren's size: the camera stays close.
-const INK_WIDTH := 0.0011
+const INK_WIDTH := 0.0006
 
 
 ## Paints every mesh under `model`.
@@ -90,15 +92,20 @@ static func painted(plain: BaseMaterial3D) -> ShaderMaterial:
 	if plain.ao_enabled and plain.ao_texture != null:
 		paint.set_shader_parameter(&"occlusion_tex", plain.ao_texture)
 	if paint.shader == BODY or paint.shader == HAIR:
-		paint.next_pass = _line(plain.albedo_texture)
+		paint.next_pass = _line(plain.albedo_texture, paint.shader == HAIR)
 	if paint.shader == BODY:
 		paint.set_shader_parameter(&"shade_tint", Color(0.68, 0.65, 0.72))
 	if paint.shader == SKIN:
 		paint.set_shader_parameter(&"wrap", 0.35)
-		paint.set_shader_parameter(&"blush_edge", Color(0.22, 0.09, 0.06))
-		paint.set_shader_parameter(&"shade_tint", Color(0.74, 0.66, 0.68))
+		paint.set_shader_parameter(&"socket_gain", SOCKET_GAIN)
+		paint.set_shader_parameter(&"blush_edge", Color(0.07, 0.03, 0.025))
+		paint.set_shader_parameter(&"shade_tint", Color(0.72, 0.68, 0.72))
 	elif paint.shader == HAIR:
-		paint.set_shader_parameter(&"wrap", 0.2)
+		# The ears and the forehead share this surface: lit like the face they meet.
+		paint.set_shader_parameter(&"wrap", 0.35)
+		paint.set_shader_parameter(&"blush_edge", Color(0.07, 0.03, 0.025))
+		paint.set_shader_parameter(&"shade_tint", Color(0.72, 0.68, 0.72))
+		paint.set_shader_parameter(&"hair_shade_tint", Color(0.66, 0.62, 0.68))
 		var loose := plain.resource_name.ends_with("_Locks_Hair")
 		paint.set_shader_parameter(&"all_hair", 1.0 if loose else 0.0)
 	elif paint.shader == EYE:
@@ -108,10 +115,11 @@ static func painted(plain: BaseMaterial3D) -> ShaderMaterial:
 
 ## The thin sepia line of the storybook, as on the creatures (design/art/art-direction.md, D-049).
 ## The face, with its eyes and mouth, has none: a line would blacken them.
-static func _line(skin: Texture2D) -> ShaderMaterial:
+static func _line(skin: Texture2D, hair_only: bool) -> ShaderMaterial:
 	var line := ShaderMaterial.new()
 	line.shader = INK
 	line.set_shader_parameter(&"width", INK_WIDTH)
+	line.set_shader_parameter(&"hair_only", hair_only)
 	line.set_shader_parameter(&"distance_gain", CreatureInk.DISTANCE_GAIN)
 	line.set_shader_parameter(&"max_width", CreatureInk.FAR_WIDTH)
 	if skin != null:

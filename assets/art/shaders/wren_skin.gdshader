@@ -18,6 +18,12 @@ const vec2 BROW_B = vec2(0.69, 0.140);
 const vec2 BROW_HALF = vec2(0.17, 0.062);
 const vec2 LIPS = vec2(0.465, 0.757);
 
+// The base paints a dark mask around the eyes, on top of the shade the light already gives: gains
+// (halved) that bring that skin back to its neighbours, leaving a little of the socket.
+uniform sampler2D socket_gain : filter_linear, repeat_disable;
+
+uniform vec3 lid_colour : source_color = vec3(0.66, 0.47, 0.39);
+
 float spot(vec2 uv, vec2 centre, vec2 half_size) {
 	vec2 away = (uv - centre) / half_size;
 	return 1.0 - smoothstep(0.55, 1.0, length(away));
@@ -49,10 +55,14 @@ void fragment() {
 		float hair = hash(floor(cell));
 		colour *= mix(1.0, 0.55 + 1.15 * hair * hair, brow);
 	}
-	float above = max(spot(UV, vec2(0.235, 0.278), vec2(0.115, 0.045)),
-			spot(UV, vec2(0.70, 0.268), vec2(0.115, 0.045)));
-	float lash = above * (1.0 - smoothstep(0.05, 0.16, value));
-	colour = mix(colour, vec3(0.20, 0.10, 0.07), lash * blink * 0.75);
+	float eyes_skin = smoothstep(0.05, 0.12, value);
+	colour *= mix(vec3(1.0), texture(socket_gain, UV).rgb * 2.0, eyes_skin);
+	colour = natural_skin(colour);
+	// Under a lid that comes down, the painted eye and its lashes turn into skin.
+	float socket = max(spot(UV, vec2(0.235, 0.30), vec2(0.125, 0.085)),
+			spot(UV, vec2(0.70, 0.29), vec2(0.125, 0.085)));
+	float painted_eye = socket * (1.0 - smoothstep(0.08, 0.22, value));
+	colour = mix(colour, natural_skin(lid_colour) * 0.92, painted_eye * smoothstep(0.3, 0.9, blink) * 0.85);
 	ALBEDO = colour;
 	v_albedo = colour;
 	NORMAL_MAP = texture(relief_tex, UV).rgb;
@@ -61,7 +71,8 @@ void fragment() {
 	// Skin is never a mirror nor chalk; the lips and the tip of the nose catch a little light.
 	float nose = spot(UV, vec2(0.465, 0.56), vec2(0.09, 0.07));
 	ROUGHNESS = mix(clamp(texture(orm_tex, UV).g * roughness, 0.52, 0.72), 0.3, max(lips, nose * 0.25));
-	SPECULAR = 0.35;
+	SPECULAR = 0.25;
 	v_occlusion = 1.0;
 	v_hair = 0.0;
+	v_strand_fade = 0.0;
 }

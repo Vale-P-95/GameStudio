@@ -22,4 +22,5 @@ void fragment() {
 	v_occlusion = texture(occlusion_tex, UV).r;
 	AO = v_occlusion;
 	v_hair = 0.0;
+	v_strand_fade = 0.0;
 }
