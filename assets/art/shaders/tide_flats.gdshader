@@ -1,19 +1,21 @@
 // Wet sand, tide pools and rivulets on the flats left by the ebb (Narrows, concept 09).
 // Everything comes from world position and height, so the mesh needs no UVs.
 shader_type spatial;
-render_mode blend_mix, depth_draw_never, cull_back, specular_disabled;
+render_mode blend_mix, depth_draw_never, cull_back, specular_disabled, diffuse_lambert;
 
 // four unrelated noises, one per channel: one fetch serves several uses
 uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 uniform float sea = 10.0;
-uniform vec3 wet_color : source_color = vec3(0.40, 0.30, 0.30);
+uniform vec3 wet_color : source_color = vec3(0.37, 0.29, 0.23);
 uniform vec3 damp_color : source_color = vec3(0.68, 0.52, 0.39);
 uniform vec3 pool_shallow : source_color = vec3(0.38, 0.77, 0.75);
 uniform vec3 pool_deep : source_color = vec3(0.07, 0.41, 0.54);
+// still water gives back the sky when seen low
+uniform vec3 sky_color : source_color = vec3(0.50, 0.82, 0.93);
 uniform vec3 foam_color : source_color = vec3(0.93, 0.95, 0.90);
 // beyond these distances from the camera the skin thins out and is gone (m)
-uniform float fade_from = 130.0;
-uniform float fade_to = 170.0;
+uniform float fade_from = 115.0;
+uniform float fade_to = 155.0;
 
 varying vec3 world;
 
@@ -91,6 +93,13 @@ void fragment() {
 
 	vec3 color = mix(sand, water, pool);
 	color = mix(color, foam_color, max(foam * 0.6, wash * 0.7));
+
+	// water, not paint: the sky lies on it at a low angle and the bank darkens its rim
+	float mirror = pow(1.0 - clamp(dot(normalize((VIEW_MATRIX * vec4(up_normal, 0.0)).xyz), VIEW), 0.0, 1.0), 4.0);
+	color = mix(color, sky_color, pool * mirror * smoothstep(0.42, 0.62, broad + small - 0.5) * 0.75);
+	float lip = smoothstep(-soft, soft, field) * (1.0 - smoothstep(0.008, 0.028, field)) * open_water;
+	color = mix(color, wet_color * 0.75, lip * 0.65);
+	alpha = max(alpha, lip * 0.7 * fade);
 
 	ALBEDO = color;
 	ALPHA = alpha;
