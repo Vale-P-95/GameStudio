@@ -10,11 +10,6 @@ class_name ClothRig
 extends Node
 
 const BONE_PREFIX := "CLOTH-"
-## Chains that carry a bag instead of cloth: the book satchel, the side pouch and
-## the front pouch. Leather around a load swings less and settles sooner.
-const BAG_CHAINS := ["CLOTH-7.1", "CLOTH-8.1", "CLOTH-9.1"]
-const BAG_STIFFNESS := 2.5
-const BAG_DRAG := 0.6
 ## Leg bones the colliders of a dressed body's coat tails follow: length (m)
 ## and radius (m).
 const LEGS := {
@@ -85,6 +80,7 @@ static func attach_body(
 	var rig := ClothRig.new()
 	rig.name = "BodyCloth"
 	owner_node.add_child(rig)
+	rig.lap = CoatLap.attach(skeleton)
 	rig.setup(skeleton, skeleton, settings, roots, LEGS)
 	return rig
 
@@ -132,13 +128,11 @@ func setup(
 		simulator.set_end_bone_name(i, end_name)
 		simulator.set_extend_end_bone(i, true)
 		simulator.set_end_bone_length(i, _segment_length(cloth, roots[i], end_name))
-		var bag := BAG_CHAINS.has(roots[i])
-		var stiffness := settings.cloth_stiffness * (BAG_STIFFNESS if bag else 1.0)
-		simulator.set_stiffness(i, stiffness)
-		simulator.set_drag(i, maxf(settings.cloth_drag, BAG_DRAG if bag else 0.0))
+		simulator.set_stiffness(i, settings.cloth_stiffness)
+		simulator.set_drag(i, settings.cloth_drag)
 		simulator.set_gravity(i, settings.cloth_gravity)
 		simulator.set_radius(i, settings.cloth_radius)
-		simulator.set_enable_all_child_collisions(i, not bag)
+		simulator.set_enable_all_child_collisions(i, true)
 	for bone: StringName in _followed:
 		if body.find_bone(bone) < 0:
 			continue

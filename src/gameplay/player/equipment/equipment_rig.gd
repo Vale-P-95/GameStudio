@@ -270,8 +270,6 @@ func _apply_body_scene(scene: PackedScene) -> void:
 	root.free()
 	skeleton.add_child(dressed)
 	dressed.skeleton = dressed.get_path_to(skeleton)
-	if body_cloth() != null:
-		body_cloth().lap = CoatLap.attach(skeleton, dressed)
 
 
 func _on_weapon_changed(weapon: Weapon) -> void:
