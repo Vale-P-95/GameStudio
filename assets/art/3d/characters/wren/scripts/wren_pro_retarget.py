@@ -240,6 +240,8 @@ def retarget_clip(wren, clip):
     if clip.get("pump"):
         for s in "LR":
             run_arms(built, s, *clip["pump"])
+    if clip.get("mode") == "gait":
+        level_head(built)
     fist = relaxed_hand(wren, clip.get("curl", 1.0))
     for i, pose in enumerate(built):
         for s in "LR":
@@ -251,6 +253,25 @@ def retarget_clip(wren, clip):
             fix_hinge(pose, f"DEF-thigh.{s}", f"DEF-shin.{s}", f"DEF-foot.{s}", Vector((0, 1, 0)))
             relax_fingers(pose, s, fist)
     return wren, built, k
+
+
+def level_head(built, aim=-2.0, keep=0.5):
+    """In the gaits Wren looks ahead: centre the gaze just under level and halve
+    the source's nodding. Degrees; neck and head share the correction."""
+
+    def gaze(pose):
+        turn = pose.rot["DEF-head"].normalized() @ pose.wren.rest["DEF-head"].to_3x3().inverted()
+        ahead = turn @ Vector((0, -1, 0))
+        return math.asin(max(-1.0, min(1.0, ahead.z))), ahead
+
+    pitches = [gaze(p)[0] for p in built]
+    mean = sum(pitches) / len(pitches)
+    for pose, pitch in zip(built, pitches):
+        goal = math.radians(aim) + keep * (pitch - mean)
+        for bone, share in (("DEF-neck", 0.5), ("DEF-head", 1.0)):
+            now, ahead = gaze(pose)
+            axis = ahead.cross(Vector((0, 0, 1))).normalized()
+            pose.turn(bone, Matrix.Rotation((goal - now) * share, 3, axis))
 
 
 def yaw_of(pose, bone):
