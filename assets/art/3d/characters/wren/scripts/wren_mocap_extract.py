@@ -21,11 +21,16 @@ FRAMES = 40
 SHOTS = {
     "stop": ("127_05", 55, 135, False),
     "roll": ("127_23", 55, 205, False),
-    # A deep standing jump to take off and land, the legs of a running one in the air.
-    "jump_start": ("16_03", 152, 192, True),
-    "jump_air": ("127_25", 82, 100, True),
-    "jump_land": ("16_03", 250, 292, True),
+    # One standing forward jump: load and push with the arms swinging up, the flight,
+    # and the absorbed landing.
+    "jump_start": ("13_11", 212, 262, True),
+    "jump_air": ("13_11", 258, 286, True),
+    "jump_land": ("13_11", 282, 356, True),
+    # Standing at ease, the hands low.
+    "stand": ("137_28", 1450, 1930, False),
 }
+# Trials that wander on the spot: their heading comes from the hips.
+FACE_HIPS = ("137_28",)
 JOINTS = ("LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase", "RightUpLeg", "RightLeg", "RightFoot",
           "RightToeBase", "LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand")
 TURNS = ("Hips", "Spine1", "Head")
@@ -95,7 +100,7 @@ def cycle(folder, trial, first, last, shot=False, lift=False):
     # A one-off move may end where it began: take the heading from the whole trial.
     travel = hips[-1] - hips[0] if shot else hips[last] - hips[first]
     travel[1] = 0.0
-    if shot and np.linalg.norm(travel) < 20.0:
+    if shot and (np.linalg.norm(travel) < 20.0 or trial in FACE_HIPS):
         # Jumping on the spot: face where the hips face.
         travel = np.cross(joint["LeftUpLeg"][first] - joint["RightUpLeg"][first], (0.0, 1.0, 0.0))
     forward = travel / np.linalg.norm(travel)

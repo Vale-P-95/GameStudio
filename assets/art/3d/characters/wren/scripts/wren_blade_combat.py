@@ -210,6 +210,30 @@ def fist(side, close=1.0):
         aim_bone(f"{name}.{side}", target - PB[f"{name}.{side}"].head)
 
 
+# A hand at ease, degrees for the three joints of each finger (measured on the rig).
+RELAXED_BEND = {
+    "index": (12.0, 22.0, 10.0), "middle": (18.0, 28.0, 14.0), "ring": (24.0, 34.0, 18.0),
+    "pinky": (30.0, 38.0, 20.0), "thumb": (0.0, 15.0, 12.0),
+}
+
+
+def relax(side):
+    """Let the fingers of an empty hand hang with a slight curl."""
+    sign = 1.0 if side == "R" else -1.0
+    palm_axis = PB[f"DEF-hand.{side}"].matrix.to_3x3().col[0].normalized() * -sign
+    for name in ORDER:
+        if not name.endswith("." + side) or not ("f_" in name or "thumb" in name):
+            continue
+        finger = "thumb" if "thumb" in name else name.split("f_")[1].split(".")[0]
+        joint = 0 if ".01." in name else (1 if ".02." in name else 2)
+        bone = PB[name].matrix.to_3x3()
+        axis = bone.col[1].cross(palm_axis)
+        if axis.length < 1e-4:
+            continue
+        turn = Matrix.Rotation(math.radians(RELAXED_BEND[finger][joint]), 3, axis.normalized())
+        place(name, turn @ bone)
+
+
 # --- Poses ---------------------------------------------------------------------------
 # A low, wide fencing guard: sword side back, free arm out for balance.
 GUARD = dict(
@@ -814,6 +838,60 @@ SHOTS = {
     "Move_Land": "jump_land",
 }
 ANKLE = 0.09
+# How far the right (weapon) and left hands close; None is an empty hand at ease.
+MOCAP_GRIP = {"walk": (0.6, None), "stand": (0.95, None), "jog": (0.95, 0.5), "sprint": (0.95, 0.5)}
+# Weight going into the legs bends the back and swings the arms ahead, in degrees at the
+# deepest point of the load and of the landing.
+CROUCH_LEAN = {"jump_start": 16.0, "jump_land": 26.0}
+CROUCH_REACH = 32.0
+
+
+# The captured flight keeps the legs straight: the knees are pulled up by hand, rising
+# through the take-off and opening again for the landing. Weight at the first and last
+# frame of the clip.
+TUCK = {"jump_start": (0.0, 1.0), "jump_air": (1.0, 0.0)}
+# Added to each ankle at full tuck, in leg lengths (up, ahead): the left leg leads.
+TUCK_FEET = {"Left": (0.42, 0.18), "Right": (0.24, -0.14)}
+# The actor's arm swing is shy for a game: degrees added upwards at the top of the jump,
+# and weight at the first and last frame of the clip.
+ARM_RAISE = 55.0
+ARM_SWING = {"jump_start": (0.0, 1.0), "jump_air": (1.0, 0.1)}
+# How much further than the actor the hips sink to load the jump and absorb the landing.
+DEEPEN = {"jump_start": 1.5, "jump_land": 1.8}
+STANDING_HIP = 0.975  # hip height of the standing actor over the ankles, in leg lengths
+
+
+def smooth(start, end, k):
+    return start + (end - start) * k * k * (3.0 - 2.0 * k)
+
+
+def deepen(kind, data):
+    scale = DEEPEN.get(kind, 1.0)
+    for f in range(len(data["Hips"])):
+        mid = (data["LeftUpLeg"][f].y + data["RightUpLeg"][f].y) * 0.5
+        sink = max(STANDING_HIP - mid, 0.0) * (scale - 1.0)
+        for name in ("LeftUpLeg", "RightUpLeg"):
+            data[name][f] = data[name][f] - Vector((0.0, sink, 0.0))
+
+
+def raised(v, degrees):
+    """`v` (x left, y up, z ahead) swung from hanging towards ahead and up."""
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return Vector((v.x, v.y * c + v.z * s, v.z * c - v.y * s))
+
+
+def tuck(kind, data):
+    start, end = TUCK.get(kind, (0.0, 0.0))
+    frames = len(data["Hips"])
+    for f in range(frames):
+        k = f / (frames - 1)
+        if start < end:
+            k = max(k - 0.35, 0.0) / 0.65  # the push comes first, legs long
+        weight = smooth(start, end, k)
+        for prefix, (up, ahead) in TUCK_FEET.items():
+            data[prefix + "Foot"][f] += Vector((0.0, up, ahead)) * weight
+            data[prefix + "ToeBase"][f] += Vector((0.0, up - 0.06, ahead - 0.04)) * weight
+            data[prefix + "Leg"][f] += Vector((0.0, up * 0.5, ahead * 0.5 + 0.12)) * weight
 
 
 def mocap_clip(kind, cyclic=True):
@@ -824,6 +902,9 @@ def mocap_clip(kind, cyclic=True):
         k: [Matrix(m).to_quaternion() for m in raw[k + "_turn"]] for k in ("Hips", "Spine1", "Head")
     }
     frames = len(data["Hips"])
+    deepen(kind, data)
+    tuck(kind, data)
+    swing = ARM_SWING.get(kind, (0.0, 0.0))
     upright = pitch_matrix(-MOCAP_UPRIGHT.get(kind, 0.0))
     to_blender = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
     thigh = B["DEF-thigh.L"]
@@ -879,6 +960,9 @@ def mocap_clip(kind, cyclic=True):
         for pb in PB:
             pb.matrix_basis = Matrix.Identity(4)
         update()
+        # 0 standing, 1 as low as the load or the landing gets.
+        low_down = min(max(STANDING_HIP - mids[f].y, 0.0) / 0.4, 1.0) if kind in CROUCH_LEAN else 0.0
+        bend = pitch_matrix(CROUCH_LEAN.get(kind, 0.0) * low_down)
         hips_turn = turns["Hips"][f]
         chest_turn = turns["Spine1"][f]
         head_turn = turns["Head"][f]
@@ -888,7 +972,7 @@ def mocap_clip(kind, cyclic=True):
               centre + turn_of(hips_turn) @ above)
         for i, name in enumerate(("DEF-spine.001", "DEF-spine.002", "DEF-spine.003")):
             q = hips_turn.slerp(chest_turn, (i + 1) / 3.0)
-            place(name, turn_of(q) @ B[name].matrix_local.to_3x3())
+            place(name, bend @ turn_of(q) @ B[name].matrix_local.to_3x3())
         for name, q in (("DEF-neck", chest_turn.slerp(head_turn, 0.5)), ("DEF-head", head_turn)):
             place(name, turn_of(q) @ B[name].matrix_local.to_3x3())
         for prefix, side, sign in (("Left", "L", 1.0), ("Right", "R", -1.0)):
@@ -920,8 +1004,14 @@ def mocap_clip(kind, cyclic=True):
             fore = (B[names[2]].head_local - B[names[1]].head_local).length
             arm = (data[prefix + "ForeArm"][f] - data[prefix + "Arm"][f]).normalized()
             low = (data[prefix + "Hand"][f] - data[prefix + "ForeArm"][f]).normalized()
+            swung = smooth(*swing, f / (frames - 1))
+            arm = raised(arm, CROUCH_REACH * low_down).normalized()
+            low = raised(low, CROUCH_REACH * low_down).normalized()
+            arm = raised(arm, ARM_RAISE * swung).normalized()
+            low = raised(low, ARM_RAISE * swung).normalized()
+            arm.x += sign * 0.22 * swung
             # A touch wider than the actor, to clear Wren's coat and belt.
-            arm.x += sign * 0.16
+            arm.x += sign * (0.07 if kind == "stand" else 0.16)
             low.x += sign * 0.05
             shoulder = PB[names[0]].head.copy()
             elbow_at = shoulder + vec(*arm.normalized()) * upper
@@ -931,7 +1021,11 @@ def mocap_clip(kind, cyclic=True):
                 solve_limb(names[0], names[1], names[2], wrist, hint, vec(0.0, 0.0, -1.0))
             rest = B[names[1]].matrix_local.to_3x3().inverted() @ B[names[2]].matrix_local.to_3x3()
             place(names[2], PB[names[1]].matrix.to_3x3() @ rest, PB[names[1]].tail.copy())
-            fist(side, 0.45 if kind == "walk" else 0.95)
+            close = MOCAP_GRIP.get(kind, (0.95, None))[0 if side == "R" else 1]
+            if close is None:
+                relax(side)
+            else:
+                fist(side, close)
         update()
         yield
 
@@ -945,6 +1039,7 @@ record("Bow_Release", bow_release())
 record("Road_Run", road_run())
 for name, kind in GAITS.items():
     record(name, mocap_clip(kind), loop=True)
+record("Stand_Armed_Loop", mocap_clip("stand"), loop=True)
 for name, kind in SHOTS.items():
     record(name, mocap_clip(kind, cyclic=False))
 for clip, clip_keys in CLIPS.items():
