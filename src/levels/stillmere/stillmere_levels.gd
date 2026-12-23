@@ -26,6 +26,16 @@ const DECKS: Dictionary[String, float] = {
 	"marsh_jetty_narrow": 4.0,
 	"marsh_catwalk_6": 6.0,
 }
+## Mouth of the flue of each house, in the metres of its model; smoke rises from it (concept 05).
+const CHIMNEYS: Dictionary[String, Vector3] = {
+	"marsh_house_small": Vector3(0.75, 7.75, -0.7),
+	"marsh_house_gable": Vector3(-1.0, 8.2, -0.9),
+	"marsh_house_two": Vector3(1.35, 8.82, -0.75),
+	"marsh_boat_house": Vector3(1.55, 7.15, -0.35),
+	"marsh_smokehouse": Vector3(-0.98, 10.9, 0.03),
+}
+## Width of a puff at the mouth of a house chimney (m).
+const SMOKE_SIZE := 0.5
 ## Rooms behind the doors of the houses.
 const ROOMS_PATH := "res://src/levels/stillmere/data/stillmere_rooms.json"
 ## Farthest a house may stand from the place its rooms are listed at (m).
@@ -194,6 +204,11 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 		solid.free()
 	KitExtras.add(body, piece, scale)
 	PropVariety.weather(body, piece, body.position)
+	if CHIMNEYS.has(piece):
+		var smoke := ChimneySmoke.new()
+		smoke.position = CHIMNEYS[piece] * scale
+		smoke.size = SMOKE_SIZE
+		body.add_child(smoke)
 	return body
 
 
