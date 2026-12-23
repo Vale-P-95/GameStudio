@@ -95,6 +95,13 @@ def tired_walk(rig, cfg):
                  lambda _c, t: 15.0 + 5.0 * math.sin(TAU * 2 * t / 2.0))
 
 
+def tired_run(rig, cfg):
+    """Insegue sfinito: striscia in fretta con il ventre basso e la bocca aperta, la colonna fa quasi tutto il lavoro."""
+    p = 0.8
+    return crawl(rig, cfg, "TiredRun", p, .50, .52, .050, 1.0, {"z": -.065, "neck": 5.0, "head": 3.0, "tail": -5.0, "spine": 3.0},
+                 lambda _c, t: 17.0 + 6.0 * math.sin(TAU * 2 * t / p))
+
+
 def tired_idle(rig, cfg):
     """Sfinito: ventre basso, bocca aperta che ansima, una zampa cede e si raddrizza."""
     n = 4.4
@@ -384,7 +391,7 @@ def yield_(rig, cfg):
 def clips(sk, cfg):
     rig = Rig(sk, cfg)
     at = cfg["attacchi"]
-    out = [idle(rig, cfg), walk(rig, cfg), run(rig, cfg), hit(rig, cfg), yield_(rig, cfg), roar(rig, cfg), tired_idle(rig, cfg), tired_walk(rig, cfg)]
+    out = [idle(rig, cfg), walk(rig, cfg), run(rig, cfg), hit(rig, cfg), yield_(rig, cfg), roar(rig, cfg), tired_idle(rig, cfg), tired_walk(rig, cfg), tired_run(rig, cfg)]
     make = {
         "affondo": lambda t, n: lunge(rig, cfg, *t, n), "nebbia": lambda t, n: lunge(rig, cfg, *t, n, side=1.0),
         "morsi": lambda t, n: bite_pair(rig, cfg, *t, n), "schiocco": lambda t, n: tail_blow(rig, cfg, *t, n, low=False),

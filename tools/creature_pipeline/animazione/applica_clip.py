@@ -3,7 +3,7 @@
 Uso: python applica_clip.py --glb hodag_rigged.glb --npz hodag.npz --modulo clip_quadrupede --config hodag_rig.toml --out nuovo.glb
 Per le creature a due gambe (`clip_incontri.py` e simili, che salvano le pose): `--pose kappa_clip.npz` al posto di modulo e config,
 con `--npz` i pesi da cui è nato lo scheletro.
-Si sostituiscono solo le clip che il file contiene già; `--clip Walk,Run` ne sceglie alcune. Lo scheletro del GLB e quello del
+Si sostituiscono solo le clip che il file contiene già; `--clip Walk,Run` ne sceglie alcune, `--aggiungi TiredRun` ne mette di nuove. Lo scheletro del GLB e quello del
 `npz` devono coincidere: lo script lo controlla e si ferma se un osso è spostato di più di 2 mm.
 """
 
@@ -131,6 +131,7 @@ def main():
     for name in ("modulo", "config", "pose"):
         p.add_argument("--" + name)
     p.add_argument("--clip", default="")
+    p.add_argument("--aggiungi", default="")
     a = p.parse_args()
     doc, blob = read_glb(a.glb)
     sk = Posed(a.npz, a.pose) if a.pose else motore.Skeleton.load(a.npz)
@@ -139,6 +140,8 @@ def main():
     gap = max(float(np.abs(rest[i][1] - TO_GLTF @ sk.H[sk.i[n]]).max()) for n, i in bone.items())
     if len(bone) != len(sk.names) or gap > 0.002:
         sys.exit(f"scheletro diverso: {len(bone)}/{len(sk.names)} ossa, scarto {gap:.4f} m")
+    here = {x["name"] for x in doc["animations"]}
+    doc["animations"] += [{"name": n, "samplers": [], "channels": []} for n in a.aggiungi.split(",") if n and n not in here]
     wanted = {x["name"] for x in doc["animations"]} & (set(a.clip.split(",")) if a.clip else {x["name"] for x in doc["animations"]})
     if a.pose:
         made = sk.clips()

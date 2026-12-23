@@ -77,6 +77,9 @@ func follow(sun: DirectionalLight3D, environment: Environment, hour: float) -> v
 	if _spires != null:
 		_spires.material.set_shader_parameter("air_color", top.lerp(horizon, 0.62))
 		_spires.material.set_shader_parameter("air_light", day)
+		_spires.material.set_shader_parameter("sun_way", to_sun.normalized())
+		_spires.material.set_shader_parameter("sun_light", sun.light_color)
+		_spires.material.set_shader_parameter("sky_light", top.lerp(horizon, 0.5))
 
 
 func _process(delta: float) -> void:
