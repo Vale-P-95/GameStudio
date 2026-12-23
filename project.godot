@@ -12,8 +12,8 @@ config_version=5
 
 config/name="The Last Word of the Bestiary"
 config/description="Fantasy RPG open world 3D con creature da mitologie e folklore."
-config/features=PackedStringArray("4.7", "Forward Plus")
 run/main_scene="res://src/ui/menu/main_menu.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
@@ -23,14 +23,18 @@ Events="*res://src/core/events.gd"
 GameSession="*res://src/core/game_session.gd"
 PipelineWarmup="*res://src/vfx/pipeline_warmup.gd"
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
-
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/terrain_3d/plugin.cfg", "res://addons/vram_textures/plugin.cfg")
+
+[filesystem]
+
+import/blender/enabled=false
 
 [gui]
 
@@ -227,18 +231,7 @@ bow={
 [internationalization]
 
 locale/translations=PackedStringArray("res://locale/en.po", "res://locale/it.po")
-locale/translations_pot_files=PackedStringArray("res://design/narrative/dialogue/vertical_slice.dialogue", "res://design/narrative/dialogue/act2_eight_vales.dialogue", "res://design/narrative/dialogue/act2_hollow_plains.dialogue", "res://design/narrative/dialogue/act2_cedar_deep.dialogue", "res://design/narrative/dialogue/act3_narrows_floe.dialogue", "res://design/narrative/dialogue/act3_scrivenhold_ending.dialogue", "res://design/narrative/dialogue/act3_pulpwater_stillmere.dialogue")
-
-[shader_globals]
-
-wind_field={
-"type": "vec4",
-"value": Vector4(0.94, 0.33, 1, 0)
-}
-water_time={
-"type": "float",
-"value": 0.0
-}
+locale/translations_pot_files=PackedStringArray("res://design/narrative/dialogue/vertical_slice.dialogue", "res://design/narrative/dialogue/act2_eight_vales.dialogue", "res://design/narrative/dialogue/act2_hollow_plains.dialogue", "res://design/narrative/dialogue/act2_cedar_deep.dialogue", "res://design/narrative/dialogue/act3_narrows_floe.dialogue", "res://design/narrative/dialogue/act3_scrivenhold_ending.dialogue", "res://design/narrative/dialogue/act3_pulpwater_stillmere.dialogue", "res://src/levels/stillmere/dialogue/stillmere_hearth.dialogue", "res://src/data/dialogue/vertical_slice.dialogue")
 
 [layer_names]
 
@@ -252,13 +245,20 @@ water_time={
 
 [physics]
 
-common/physics_interpolation=true
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
 limits/global_shader_variables/buffer_size=1048576
 
-[filesystem]
+[shader_globals]
 
-import/blender/enabled=false
+wind_field={
+"type": "vec4",
+"value": Vector4(0.94, 0.33, 1, 0)
+}
+water_time={
+"type": "float",
+"value": 0.0
+}
