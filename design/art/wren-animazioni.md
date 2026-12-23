@@ -127,4 +127,10 @@ Sono un ciclo delle prove CMU 07_01, 35_17 e 127_06, ritagliato da `scripts/wren
 (`wren_mocap_gaits.json`) e adattato allo scheletro di Wren da `scripts/wren_blade_combat.py`. La falcata di
 jogging e scatto è allungata (1,4 e 1,5) e lo scatto raddrizzato di 14 gradi. Velocità naturali: 1,6, 3,0 e 3,9 m/s.
 
+Dalla stessa fonte, come pose singole (`combat/Move_*`): frenata (127_05), capriola in tuffo (127_23),
+stacco e atterraggio (16_03) e volo con le gambe raccolte (127_25). Il salto da fermo sul posto ora passa
+davvero dallo stato di salto: prima le gambe continuavano a correre in aria. Per le partenze non c'è una
+clip (Wren è a piena velocità in pochi istanti e scivolerebbe): il busto si inclina con l'accelerazione.
+Le svolte usano l'inclinazione in curva già presente in `player.gd`.
+
 Sciarpa, borse e falde non hanno ossa proprie: il ritardo di stoffe e oggetti non si può animare con le clip.

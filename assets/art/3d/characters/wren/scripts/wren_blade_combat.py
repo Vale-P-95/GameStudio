@@ -805,10 +805,18 @@ MOCAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_mocap_gai
 MOCAP_STRIDE = {"walk": 1.0, "jog": 1.4, "sprint": 1.5}
 # The sprinting actor leans more than Wren should, in degrees.
 MOCAP_UPRIGHT = {"walk": 0.0, "jog": 0.0, "sprint": 14.0}
+# One-off moves of the same capture: clip name -> entry of the data file.
+SHOTS = {
+    "Move_Stop": "stop",
+    "Move_Roll": "roll",
+    "Move_Jump_Start": "jump_start",
+    "Move_Jump": "jump_air",
+    "Move_Land": "jump_land",
+}
 ANKLE = 0.09
 
 
-def mocap_gait(kind):
+def mocap_clip(kind, cyclic=True):
     with open(MOCAP, encoding="utf-8") as file:
         raw = json.load(file)[kind]
     data = {k: [Vector(v) for v in raw[k]] for k in raw if k != "seconds" and not k.endswith("_turn")}
@@ -816,13 +824,13 @@ def mocap_gait(kind):
         k: [Matrix(m).to_quaternion() for m in raw[k + "_turn"]] for k in ("Hips", "Spine1", "Head")
     }
     frames = len(data["Hips"])
-    upright = pitch_matrix(-MOCAP_UPRIGHT[kind])
+    upright = pitch_matrix(-MOCAP_UPRIGHT.get(kind, 0.0))
     to_blender = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
     thigh = B["DEF-thigh.L"]
     leg = (thigh.tail_local - thigh.head_local).length + (
         B["DEF-foot.L"].head_local - B["DEF-shin.L"].head_local
     ).length
-    stride = MOCAP_STRIDE[kind]
+    stride = MOCAP_STRIDE.get(kind, 1.0)
     hip_joints = (thigh.head_local + B["DEF-thigh.R"].head_local) * 0.5
     above = HIPS_REST - hip_joints
     mids = [(data["LeftUpLeg"][f] + data["RightUpLeg"][f]) * 0.5 for f in range(frames)]
@@ -839,8 +847,8 @@ def mocap_gait(kind):
         return vec(x, ANKLE + v.y * leg, ahead * leg)
 
     # Hips low enough for the longer stride to reach the planted foot.
-    drops = []
-    for f in range(frames):
+    drops = [] if cyclic else [0.0] * frames
+    for f in range(frames if cyclic else 0):
         drop = 0.0
         for prefix, side in (("Left", "L"), ("Right", "R")):
             if data[prefix + "Foot"][f].y > 0.12:
@@ -853,9 +861,9 @@ def mocap_gait(kind):
             drop = max(drop, (joint.z - target.z) - height)
         drops.append(drop)
     cycle = frames - 1
-    for _ in range(2):
+    for _ in range(2 if cyclic else 0):
         drops = [max(drops[f], 0.5 * (drops[(f - 3) % cycle] + drops[(f + 3) % cycle])) for f in range(frames)]
-    for _ in range(3):
+    for _ in range(3 if cyclic else 0):
         drops = [(drops[(f - 1) % cycle] + 2 * drops[f] + drops[(f + 1) % cycle]) / 4 for f in range(frames)]
 
     def pitch_of(prefix, f):
@@ -865,7 +873,7 @@ def mocap_gait(kind):
     flat_pitch = {}
     for prefix in ("Left", "Right"):
         planted = sorted(pitch_of(prefix, f) for f in range(frames) if data[prefix + "Foot"][f].y < 0.08)
-        flat_pitch[prefix] = planted[len(planted) // 2]
+        flat_pitch[prefix] = planted[len(planted) // 2] if planted else 25.0
 
     for f in range(frames):
         for pb in PB:
@@ -889,9 +897,23 @@ def mocap_gait(kind):
             solve_limb("DEF-thigh." + side, "DEF-shin." + side, foot, ankle(prefix, f),
                        vec(knee.x, knee.y, knee.z + 0.02), vec(0.0, 0.0, 1.0))
             d = data[prefix + "ToeBase"][f] - data[prefix + "Foot"][f]
-            yaw = max(min(math.degrees(math.atan2(d.x, d.z)), 14.0), -14.0)
-            toes = pitch_matrix(pitch_of(prefix, f) - flat_pitch[prefix])
-            place(foot, yaw_matrix(yaw) @ toes @ B[foot].matrix_local.to_3x3())
+            rest_foot = B[foot].matrix_local.to_3x3()
+            if not cyclic:
+                # Tumbling and flying, the foot keeps the actor's ankle angle to the shin:
+                # that never flips, however far the leg turns.
+                actor_shin = data[prefix + "Foot"][f] - data[prefix + "Leg"][f]
+                bend = actor_shin.angle(d) - math.radians(90.0 - flat_pitch[prefix])
+                shin = B["DEF-shin." + side].matrix_local.to_3x3()
+                angle = shin.col[1].angle(rest_foot.col[1]) + bend
+                place(foot, PB["DEF-shin." + side].matrix.to_3x3() @ shin.inverted() @ rest_foot,
+                      PB["DEF-shin." + side].tail.copy())
+                along = PB["DEF-shin." + side].matrix.to_3x3().col[1].normalized()
+                toward = across(vec(*d.normalized()), along).normalized()
+                aim_bone(foot, along * math.cos(angle) + toward * math.sin(angle))
+            else:
+                yaw = max(min(math.degrees(math.atan2(d.x, d.z)), 14.0), -14.0)
+                toes = pitch_matrix(pitch_of(prefix, f) - flat_pitch[prefix])
+                place(foot, yaw_matrix(yaw) @ toes @ rest_foot)
 
             names = ["DEF-upper_arm." + side, "DEF-forearm." + side, "DEF-hand." + side]
             upper = (B[names[0]].tail_local - B[names[0]].head_local).length
@@ -922,7 +944,9 @@ for name, amount in BOW_DRAWS.items():
 record("Bow_Release", bow_release())
 record("Road_Run", road_run())
 for name, kind in GAITS.items():
-    record(name, mocap_gait(kind), loop=True)
+    record(name, mocap_clip(kind), loop=True)
+for name, kind in SHOTS.items():
+    record(name, mocap_clip(kind, cyclic=False))
 for clip, clip_keys in CLIPS.items():
     bake(clip, clip_keys)
 for pb in PB:
