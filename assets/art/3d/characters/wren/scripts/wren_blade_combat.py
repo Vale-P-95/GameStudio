@@ -547,7 +547,7 @@ def knuckles(p, side, forearm, blade=None):
     if "lshaft" not in p:
         return forearm
     inward = 0.6 if side == "R" else -0.6
-    wanted = forearm * 0.35 + vec(inward, -0.45, 0.65)
+    wanted = vec(*p["kn"]) if "kn" in p else forearm * 0.35 + vec(inward, -0.45, 0.65)
     if "smooth" not in p or blade is None:
         return wanted
     # Where the wanted direction runs along the haft it says nothing: there the
@@ -868,7 +868,7 @@ def limit_arm(side, last):
 
 # Clips whose arm snaps are spread over neighbour frames. A fist that changes
 # side on the haft must slide round it, not jump.
-SOFTENED = ("Maul_", "Flail_", "Hook_", "Pole_Slam")
+SOFTENED = ("Maul_", "Flail_", "Hook_", "Pole_Slam", "Crossbow_Reload")
 SOFT_STEP = math.radians(24.0)  # the most an arm bone turns in one frame at 60 fps
 
 
