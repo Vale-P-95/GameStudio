@@ -48,7 +48,7 @@ def p_logger_hearth(R, h=2.5, w=1.75, d=.78):
         for x, y, rz, L in ((-a/2, -dd, 0, a), (a/2, -dd, 90, dd), (-a/2, 0, -90, dd)):
             with put(mb, x, y, 0, rz), tint(mb, '#96929C'): stone_field(mb, R, 0, L, za, zb, .11, row=(.15, .26), wd=(.20, .40))
     with put(mb, .06, -d+.02, min(h-.08, 2.42)): hide_scrap_wall(mb, R, .62, .74)
-    with put(mb, 0, -.52, .13): embers(mb, R, .52, .36, 34, .065, .9); [pole(mb, R, (-.26, y, .06+z), (.26, y+.05, .07+z), .050, '#5A4030') for y, z in ((-.09, 0), (.08, 0), (0, .08))]
+    with put(mb, 0, -.52, .13): embers(mb, R, .52, .36, 34, .065, .7); [pole(mb, R, (-.26, y, .06+z), (.26, y+.05, .07+z), .050, '#5A4030') for y, z in ((-.09, 0), (.08, 0), (0, .08))]
     with put(mb, 0, -.52, .20): flame(mb, R, .48, .40, 3)
     rod(mb, (-ow/2-.02, -.52, oh-.10), (ow/2+.02, -.52, oh-.10), .014, IRONC); [ring_rod(mb, (0, -.52, oh-.13-.045*i), .024, .006, IRONC, 10, 'y' if i % 2 else 'x') for i in range(4)]; tube(mb, [(-.15, -.52, .66), (0, -.52, .80), (.15, -.52, .66)], .009, col=IRONC, n=6, reg=PLASTER); turn(mb, [(0, .42, .5), (.12, .43, .7), (.185, .52, 1), (.180, .62, 1), (.155, .665, .9), (.175, .685, 1.1), (.155, .69, .9), (.14, .64, .4), (0, .63, .4)], '#3E3A3A', (0, -.52, 0), n=26, sm=1, reg=PLASTER)
     mossy(mb, R, [(-w/2+.05, -d-.05, 1.30), (w/2-.08, -d-.06, .62), (-w/2+.02, -d-.08, .16), (w/2+.05, -d-.40, .14), (-.45, -d+.02, 1.62), (.62, -.3, 1.62), (-t/2+.05, -d+.08, 2.05)], 1.1); [leaf(mb, R, Vector((-.55+R.gauss(0, .12), -d-.03+R.gauss(0, .05), 1.61+R.uniform(0, .05))), R.uniform(.05, .10), MOSSC) for _ in range(18)]
@@ -66,7 +66,7 @@ def saw_hung(mb, R, x, z, L=1.25, a=90, w=.17, y=-.05):
         P += [(L/2, -w*.5), (L/2, w*.28), (0, w*.42), (-L/2, w*.28)]; n = len(P)
         for s_ in (-1, 1): 
             V = [(p, s_*.005, q) for p, q in P]
-            with tint(mb, '#8E979C'): mb.add(V+[(0, s_*.005, 0)], [((n, i, (i+1) % n) if s_ < 0 else (n, (i+1) % n, i)) for i in range(n)], [uv(PLASTER, .5+p*.3, .5+q) for p, q in P]+[uv(PLASTER, .5, .5)], [.86 if i % 2 else 1.05 for i in range(n)]+[.95], smooth=False)
+            with tint(mb, '#6A747C'): mb.add(V+[(0, s_*.005, 0)], [((n, i, (i+1) % n) if s_ < 0 else (n, (i+1) % n, i)) for i in range(n)], [uv(PLASTER, .5+p*.3, .5+q) for p, q in P]+[uv(PLASTER, .5, .5)], [.86 if i % 2 else 1.05 for i in range(n)]+[.95], smooth=False)
         [(rod(mb, (s_*(L/2+.01), -.012, -w*.75), (s_*(L/2+.01), -.012, w*.95), .019, HONEYC, reg=W_PAINT[1]), box(mb, R, (s_*(L/2-.02), -.008, 0), (.06, .022, w*.5), IRONC, 2, bev=.004)) for s_ in (-1, 1)]
 def axe_hung(mb, R, x, z, L=.78, a=0, col='#A8743E', y=-.055):
     """Ascia appesa per la testa: manico curvo, ferro con filo chiaro."""
@@ -143,7 +143,12 @@ def trunk_red(mb, R, x0, x1, z, r):
     for x, s_ in ((x0, 90), (x1, -90)):
         with put(mb, x, 0, z, s_*-1 if False else (-90 if x == x0 else 90)): [turn_y_at(mb, (0, -.004*i+.03, 0), r*q, .034, c) for i, (q, c) in enumerate(((.97, '#C98E5A'), (.86, '#E2B27C'), (.66, '#CF9A64'), (.50, '#E6BA86'), (.30, '#CB935C'), (.16, '#B87A48')))]
 def dustfloor(rm, R, P):
-    for x, y, rx, ry in P: [soft(rm.g['Base'], (x+R.gauss(0, rx*.4), y+R.gauss(0, ry*.4), -.004), (rx*R.uniform(.9, 1.4), ry*R.uniform(.9, 1.4), .020), R.choice(('#D9A55C', '#E2B26E', '#CC9750')), 2, .2, 12, 4) for _ in range(6)]; wood_curls(rm.g['Base'], R, x, y, rx, ry, 18)
+    """Segatura sul pavimento: mucchietti bassi a granuli, piu' fitti al centro, coi trucioli sopra."""
+    m = rm.g['Base']; C_ = ('#B8894C', '#A97A40', '#C79A5C', '#9C6E38')
+    for x, y, rx, ry in P:
+        n = 26; sheet(m, lambda u, v: (lambda a, q: Vector((x+rx*q*math.cos(a), y+ry*q*math.sin(a), .004+.040*(1-v)**1.6+.010*n3((x+q*math.cos(a)*7, y+q*math.sin(a)*7, 1), 1.)*(1-v))))(6.2832*u, v*(1+.22*math.sin(3*6.2832*u+x)+.10*math.sin(7*6.2832*u+y))), n*2, 12, PLASTER, lambda u, v: tuple(c*(.80+.35*n3((u*60, v*22, x), 1.)+.12*(1-v)) for c in hx(C_[0])), lambda u, v: (.2+.6*abs(2*u-1), .8*v), flip=False)
+        for _ in range(170): a, q = R.uniform(0, 6.2832), abs(R.gauss(0, .55)); box(m, R, (x+rx*q*math.cos(a), y+ry*q*math.sin(a), .010+.03*max(0, 1-q)), (R.uniform(.012, .034), R.uniform(.008, .016), .006), R.choice(C_), 0, Matrix.Rotation(a*3, 4, 'Z'), 0)
+        wood_curls(m, R, x, y, rx, ry, 18)
 def p_big_roots(R, L=2.2):
     """Radice di cedro che corre sotto il soffitto, con rami, barbe sottili e muschio."""
     mb = MB(); P = [Vector((-L/2+L*i/6, R.uniform(-.13, .13), -.05-.05*math.sin(i*1.3))) for i in range(7)]; P[0].z = P[-1].z = .06; tube(mb, P, .085, .050, '#6E4632', 12, W_PAINT[1], 5, .12)
@@ -187,7 +192,7 @@ def cd_long_house(R):
     """Casa lunga dei taglialegna (riquadro sinistro del concept): tronchi rossi, focolare di sasso, tavola lunga, letti alti."""
     rm = Room('cd_long_house'); X, Y, h, zr = 3.9, 3.1, 2.60, 4.35; D = X+1.25
     F = cedar_room(rm, R, X, Y, h, [('WallFront', D, '#A03A28', '#8E5E34', 'outside')], [('WallFront', 1.2, 1.0, .95, .95, HONEYC), ('WallLeft', 1.35, 1.05, .9, 1.0, HONEYC), ('WallLeft', 4.75, 1.05, .9, 1.0, HONEYC)], n=4, top='x', zr=zr)
-    on_wall(rm, F, 'WallBack', p_logger_hearth(R, h), 2.35, out=.03); rm.light('omni', (-X+2.35, Y-1.35, .75), '#FF8A3A', 3.0, 6., True); on_wall(rm, F, 'WallBack', p_tool_wall(R, 2.35), 4.75, 1.0, .06, False); on_wall(rm, F, 'WallBack', p_pan_rack(R, .8), .75, 1.75, .06, False); on_wall(rm, F, 'WallBack', p_logs(R, .95, 4), .72, out=.42)
+    on_wall(rm, F, 'WallBack', p_logger_hearth(R, h), 2.35, out=.03); rm.light('omni', (-X+2.35, Y-1.60, .80), '#FF8A3A', 1.7, 6., True); on_wall(rm, F, 'WallBack', p_tool_wall(R, 2.35), 4.75, 1.0, .06, False); on_wall(rm, F, 'WallBack', p_pan_rack(R, .8), .75, 1.75, .06, False); on_wall(rm, F, 'WallBack', p_logs(R, .95, 4), .72, out=.42)
     on_wall(rm, F, 'WallBack', p_split_basket(R), 3.80, out=.42); on_wall(rm, F, 'WallBack', p_carved_chest(R, 1.25), 5.0, out=.08)
     on_wall(rm, F, 'WallRight', p_loft_bunk(R), 1.15, out=.06); on_wall(rm, F, 'WallRight', p_loft_bunk(R), 4.95, out=.06) if False else on_wall(rm, F, 'WallRight', p_log_bed(R), 4.95, out=.06); on_wall(rm, F, 'WallRight', p_antler_hooks(R), 2.95, 1.75, .06, False); on_wall(rm, F, 'WallRight', p_boot_rack(R), 3.0, out=.10); m = MB(); axe_hung(m, R, -.28, .1); saw_hung(m, R, .28, -.18, .9, 90, .15); on_wall(rm, F, 'WallRight', m, 4.95, 1.65, .06, False)
     rm.put(p_rug_oval(R, 2.0, 1.25, ('#A04A2C', '#A04A2C', '#46603A', '#46603A', '#C2A070', '#A04A2C', '#46603A')), -.35, -.55, 0, .004, solid=False)
@@ -225,7 +230,7 @@ def cd_stilt_hut(R):
     """Casa su pali: il cacciatore di pellicce e pescatore del torrente, pannelli chiari e legno di miele."""
     rm = Room('cd_stilt_hut'); X, Y, h, zr = 3.2, 2.85, 2.35, 3.90; D = X+.60
     F = cedar_room(rm, R, X, Y, h, [('WallFront', D, '#A03A28', '#8E5E34', 'outside')], [('WallFront', 1.35, 1.0, .9, .95, '#A04E2C'), ('WallRight', 3.9, 1.0, .9, .95, '#A04E2C')], {'*': ('intonaco', '#E2CC9E'), 'WallBack': ('tronchi', ('#B8783F', '#A86A36', '#C2864A', '#965C30'))}, wood='#8E5A32', n=4, floor='y', fcol=('#B8844C', '#A87440', '#C49058', '#986838'), top='x', zr=zr)
-    on_wall(rm, F, 'WallBack', p_logger_hearth(R, h, 1.55, .70), 1.35, out=.03); rm.light('omni', (-X+1.35, Y-1.25, .75), '#FF8A3A', 2.7, 5.6, True)
+    on_wall(rm, F, 'WallBack', p_logger_hearth(R, h, 1.55, .70), 1.35, out=.03); rm.light('omni', (-X+1.35, Y-1.50, .80), '#FF8A3A', 1.5, 5.6, True)
     on_wall(rm, F, 'WallBack', p_furs_wall(R), 3.35, 1.0, .05, False); on_wall(rm, F, 'WallBack', p_carved_chest(R, 1.3), 3.35, out=.08); on_wall(rm, F, 'WallBack', p_snowshoes(R), 4.75, 1.55, .06, False); on_wall(rm, F, 'WallBack', p_barrel(R, .30, .70), 4.75, out=.44)
     on_wall(rm, F, 'WallRight', p_log_bed(R, 1.0, 1.95, ('#C98A4A', '#EADFC6', '#6E8A4A', '#E2D2B0', '#A04E2C', '#D9C49A')), 1.25, out=.06); on_wall(rm, F, 'WallRight', p_work_bench(R, 1.7), 3.95, out=.08); on_wall(rm, F, 'WallRight', p_antler_hooks(R), 2.7, 1.75, .05, False)
     on_wall(rm, F, 'WallLeft', p_rods(R), 1.9, out=.10); on_wall(rm, F, 'WallLeft', p_shelf(R, 1.2, 2, .28, .38, '#8E5A32', fill_store_), 3.35, 1.1, .06, False); on_wall(rm, F, 'WallLeft', p_split_basket(R), 3.3, out=.45); m = MB(); fish_rail(m, R, (-.7, -.20, 0), (.7, -.20, .02), 5, ('#B8784A', '#A8683E', '#C98A56'), .36); on_wall(rm, F, 'WallLeft', m, 1.2, 2.1, .02, False); on_wall(rm, F, 'WallLeft', p_fish_basket(R, .8), .75, out=.42)
