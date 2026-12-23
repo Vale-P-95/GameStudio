@@ -163,6 +163,7 @@ func test_every_listed_house_opens_on_its_rooms(
 	_test_parameters := [
 		[[EightValesWorld.ROOMS_PATH, EightValesWorld.OBJECTS_PATH]],
 		[[NarrowsWorld.ROOMS_PATH, NarrowsWorld.OBJECTS_PATH]],
+		[[CedarDeepWorld.ROOMS_PATH, CedarDeepWorld.OBJECTS_PATH]],
 	]
 ) -> void:
 	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
