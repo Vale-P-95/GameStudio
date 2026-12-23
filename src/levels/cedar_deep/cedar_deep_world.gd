@@ -96,6 +96,10 @@ const FIRE_BEDS := [
 ]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
+const WHEEL_BED := "ambience/amb_sawmill_wheel_01.ogg"
+const CASCADE_BED := "ambience/amb_sawmill_cascade_01.ogg"
+## Where the wheel turns, from the foot of the flume piece (m).
+const WHEEL_UNDER_FLUME := Vector3(-0.66, 1.7, 0.0)
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
 const CUTTERS_BED := "ambience/amb_cutters_village_01.ogg"
 const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
@@ -267,11 +271,22 @@ func _build_sawmill(patches: Dictionary) -> void:
 	water.name = "SawmillWater"
 	water.setup(layout.data["sawmill_water"])
 	add_child(water)
+	_sound_sawmill(water, layout.data["sawmill_water"])
 	var stones := GorgeWalls.new()
 	stones.name = "SawmillBoulders"
 	stones.use(GorgeWalls.DIR, {}, SAWMILL_BOULDERS)
 	add_child(stones)
 	stones.build(patches)
+
+
+## The wheel under the mouth of the flume and the step of the stream below it.
+func _sound_sawmill(water: Node3D, data: Dictionary) -> void:
+	var flume: Array = data["flume"]
+	var wheel := Vector3(flume[0], flume[1], flume[2]) + WHEEL_UNDER_FLUME
+	_add_spot(water, "WheelSound", load(AUDIO_DIR + WHEEL_BED), wheel, 32.0)
+	var cascade: Array = data["cascade"]
+	var fall := Vector3(cascade[0], cascade[1] - float(cascade[5]) * 0.5, cascade[2])
+	_add_spot(water, "CascadeSound", load(AUDIO_DIR + CASCADE_BED), fall, 28.0)
 
 
 ## The houses of the hamlet with a furnished inside, each with its doors in meta "doors".

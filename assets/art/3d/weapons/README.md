@@ -7,7 +7,10 @@ Ogni `WeaponPart` (`src/resources/weapons/parts/*.tres`) ha nel campo `visual` i
 - L'unità è il metro. In Blender l'asse dell'arma è +Y, che in Godot diventa -Z dopo l'export Y-up.
 - L'origine di un **Haft** (manico) è il punto della presa. Il manico contiene due empty: `HeadSocket` (dove inizia la testa) e `BindingSocket` (dove sta la legatura).
 - **Head** (testa) e **Binding** (legatura) partono dalla propria origine e crescono lungo +Y.
-- Stile v02 (21/12/2026, `scripts/build_weapon_parts_v2.py`): fattura medievale dalla tavola `assets/art/concept/characters/wren/fantasy/wren_armi_fantasy.jpg`, con lame smussate e sgusce, bandelle, rivetti, fasciature a spirale, guardie, pomoli e maglie di catena. Piccole texture dipinte (256 px, venatura del legno lungo l'arma, ferro martellato, acciaio, cuoio, corda) generate dallo script e incluse in ogni GLB. Da 100 a 3.500 triangoli a pezzo. Gli innesti restano quelli della v01 (`scripts/build_weapon_parts.py`).
+- Stile v03 (23/12/2026, `scripts/build_weapon_parts_v3.py` con `scripts/weapon_kit.py`): lame forgiate con filo, sguscia e tacche, corde ritorte, cuoio sovrapposto e cucito, rivetti e maglie di catena modellati. Da 2.000 a 46.000 triangoli a pezzo, con i LOD di Godot. Stessi nomi e stessa presa della v02; le lame corte ora portano il filo in alto (+Y in Godot).
+- I GLB non hanno texture. Portano UV in metri e quattro maschere nel colore dei vertici (R spigolo consumato, G aria aperta, B sporco, A acciaio molato). `scripts/build_weapon_surfaces.py` dipinge le superfici ripetibili di `surfaces/` (60-140 px per centimetro d'arma) e `scripts/link_weapon_materials.py` scrive i materiali di `src/resources/weapons/surfaces/` e li collega ai GLB: i colori si cambiano nella sua tabella, non nei `.tres`.
+- La legatura di un innesto è il nodo `Tie`: `WeaponVisual` lo scala al raggio del manico.
+- Le armi intere di `hero/` tengono la loro texture 4K; `weapon_hero.gdshader` dà metallo e graffi alle parti grigie.
 
 ## Pezzi e innesti (v01)
 
@@ -74,7 +77,9 @@ Ogni manico ha tre empty `GraftSocket1..3` attorno alla legatura. `WeaponVisual`
 Per rifarli:
 
 ```
-blender -b --factory-startup --python scripts/build_weapon_parts.py -- parts
+python scripts/build_weapon_parts_v3.py parts        # serve bpy; un nome in coda rifà solo quel pezzo
+python scripts/build_weapon_surfaces.py surfaces
+python assets/art/3d/weapons/scripts/link_weapon_materials.py   # dalla radice, dopo il primo import in Godot
 ```
 
 ## Armi intere dai concept (`hero/`, 21/12/2026)
@@ -122,6 +127,32 @@ blender -b --python scripts/build_sling_hand.py -- hero/wpn_hero_sling.glb --hip
 ```
 
 `slim_shaft.py` parte dal modello originale: non va eseguito due volte sullo stesso file.
+
+## Armi delle terre (`regional/`, tavole 49-81, 23/12/2026)
+
+Armi intere costruite in Blender senza crediti: ogni arma nelle finiture di tre terre (palude di **Stillmere**, **Eight Vales**, ghiaccio del **Floe**), più due pezzi unici (`floe_wrecker_pick`, tavola 80; `stillmere_warden_spear`, tavola 81). Nome del file: `wpn_<terra>_<arma>.glb`.
+
+| Famiglia | Armi | In gioco |
+| --- | --- | --- |
+| Aste | `capped_spear`, `halberd`, `pitchfork`, `reed_spear`, `boathook`, `wrecker_pick`, `warden_spear` | `src/resources/weapons/regional/*.tres` |
+| Lame | `scale_cleaver`, `reed_knife`, `sickle`, `bone_knife`, `cleaver` | come sopra |
+| Fionde | `sack_sling`, `strap_sling`, `reed_sling`, `shell_sling`, `staff_sling` (al fianco) e `_hand` (tesa, con le ossa `SLING-1..4`) | come sopra |
+| Archi | `longbow`, `recurve_bow`, `horn_bow`, `wrapped_bow`, `dark_bow`, shape key `Draw` | come sopra |
+| Munizioni | `quiver_a..d`, `arrow_broad`, `arrow_blunt` | freccia sull'arco; faretre pronte |
+| Magli, mazzafrusti, ganci, gemelle, balestre | gli script le costruiscono già | i modelli e le risorse arrivano con le mosse della famiglia |
+
+- **Come sono fatte.** `scripts/regional_kit.py` dà a ogni forma il legno, le legature, i collari e i pendagli della terra; `build_regional_weapons.py`, `regional_arms.py`, `regional_ranged.py` e `regional_uniques.py` disegnano le armi; `regional_export.py` scrive i GLB.
+- **Materiali.** Stesso shader e stesse maschere dei pezzi modulari. Le 15 superfici 4K di `surfaces/` sono condivise; otto vengono da Material Maker (grafi in `surfaces/graphs/`). Colori e tessitura stanno nella tabella di `link_weapon_materials.py`.
+- **Numeri.** Ogni arma prende i valori dai pezzi modulari indicati nella tabella di `make_regional_resources.py`: il bilanciamento resta in `src/resources/weapons/parts/`. Al banco, cambiando un pezzo, si torna ai pezzi modulari.
+- **Fogli sottili** (stracci, piume, foglie): servono due facce chiuse sul bordo (`hem`), altrimenti il ricalcolo delle normali ne nasconde una.
+
+```
+python scripts/build_regional_weapons.py <cartella> [terra_arma | arma | famiglia ...]   # serve bpy
+python assets/art/3d/weapons/scripts/link_weapon_materials.py                            # dalla radice, dopo l'import in Godot
+python assets/art/3d/weapons/scripts/make_regional_resources.py                          # dalla radice
+```
+
+Confronti con le tavole: `production/qa/evidence/armi-regionali/`.
 
 ## Da fare
 
