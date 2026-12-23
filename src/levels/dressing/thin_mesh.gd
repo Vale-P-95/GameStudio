@@ -28,8 +28,22 @@ static func of(source: Mesh) -> ArrayMesh:
 	return thin
 
 
+## A lighter patch of grass, leaves or flowers: one blade in `keep_one_in`, wider by `growth` but
+## no taller. The blades that stay are those of `source`, so nothing moves at the switch.
+static func of_patch(source: Mesh, keep_one_in: int, growth: float) -> ArrayMesh:
+	var thin := ArrayMesh.new()
+	for i in source.get_surface_count():
+		var arrays := _fewer_sprays(
+			source.surface_get_arrays(i), keep_one_in, Vector3(growth, 1.0, growth)
+		)
+		thin.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return thin
+
+
 ## A spray is a group of triangles that share vertices.
-static func _fewer_sprays(arrays: Array) -> Array:
+static func _fewer_sprays(
+	arrays: Array, keep_one_in := KEEP_ONE_IN, growth := Vector3.ONE * GROWTH
+) -> Array:
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var boss := PackedInt32Array(range(points.size()))
@@ -47,7 +61,7 @@ static func _fewer_sprays(arrays: Array) -> Array:
 	var turn := 0
 	for spray in sprays:
 		turn += 1
-		if turn % KEEP_ONE_IN != 1:
+		if turn % keep_one_in != 1:
 			continue
 		var members: Dictionary[int, bool] = {}
 		for v in sprays[spray]:
@@ -56,7 +70,7 @@ static func _fewer_sprays(arrays: Array) -> Array:
 		for v in members:
 			middle += points[v] / members.size()
 		for v in members:
-			points[v] = middle + (points[v] - middle) * GROWTH
+			points[v] = middle + (points[v] - middle) * growth
 		kept.append_array(sprays[spray])
 	arrays[Mesh.ARRAY_VERTEX] = points
 	arrays[Mesh.ARRAY_INDEX] = kept

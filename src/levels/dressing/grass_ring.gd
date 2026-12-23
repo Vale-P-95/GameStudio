@@ -17,6 +17,8 @@ const CELLS_PER_FRAME := 2
 ## Time all the rings of a land share in one frame to fill cells while the viewer walks
 ## (microseconds). A longer queue means a start or a jump, and is filled at full pace.
 const FRAME_BUDGET_USEC := 3000
+## Farthest a blade can stand from the centre of its cell, against the side of the cell.
+const CELL_RADIUS := 1.0
 const COLOUR_KEYS := {
 	"root": "root_color",
 	"body": "body_color",
@@ -211,9 +213,27 @@ func _new_holder() -> Node3D:
 		# The patches never move: interpolating their transforms would be wasted work.
 		part.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_limit_range(part)
 		holder.add_child(part)
 	add_child(holder)
 	return holder
+
+
+## A cell whose blades are all sunk is not drawn: seen from a height, that is most of a ring.
+func _limit_range(part: MultiMeshInstance3D) -> void:
+	# The distance is measured from the centre of the cell; a slope makes it taller.
+	var radius := _cell * CELL_RADIUS
+	# In the shader each blade fades up to half a band earlier or later than the others.
+	if _spec.has("fade_out"):
+		var out: Array = _spec["fade_out"]
+		part.visibility_range_end = 1.5 * float(out[1]) - 0.5 * float(out[0]) + radius
+	if _spec.has("fade_in"):
+		var from: Array = _spec["fade_in"]
+		part.visibility_range_begin = maxf(
+			0.0, 1.5 * float(from[0]) - 0.5 * float(from[1]) - radius
+		)
+	# The blades already sink one by one.
+	part.set_meta(DrawDistance.DONE, true)
 
 
 func _fill(holder: Node3D, cell: Vector2i) -> void:

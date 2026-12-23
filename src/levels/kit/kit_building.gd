@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 ## leaves the doors ajar, `still` stops the sails.
 func setup(info: Dictionary, item: Dictionary, layer: int) -> void:
 	var piece := String(info["kit"])
-	_add_levels(self, piece, piece, float(info["visible_to"]), info.get("lod", LOD_STEPS))
+	add_levels(self, piece, piece, float(info["visible_to"]), info.get("lod", LOD_STEPS))
 	_add_body(piece, layer)
 	for door: Dictionary in info.get("doors", []):
 		_add_door(piece, door, bool(item.get("open", false)))
@@ -35,12 +35,15 @@ func setup(info: Dictionary, item: Dictionary, layer: int) -> void:
 		hub.position = _vector(info["sails"]["at"])
 		add_child(hub)
 		var sails := String(info["sails"]["file"])
-		_add_levels(hub, sails, sails, float(info["visible_to"]), LOD_STEPS)
+		add_levels(hub, sails, sails, float(info["visible_to"]), LOD_STEPS)
 		if not item.get("still", false):
 			_sails = hub
 
 
-func _add_levels(holder: Node3D, piece: String, folder: String, reach: float, steps: Array) -> void:
+## Puts the levels of detail of `piece` and its cheap shadow under `holder`.
+static func add_levels(
+	holder: Node3D, piece: String, folder: String, reach: float, steps: Array = LOD_STEPS
+) -> void:
 	var from := 0.0
 	var parts: Array = []
 	for level in KitLibrary.LOD_SUFFIXES.size():
