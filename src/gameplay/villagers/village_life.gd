@@ -17,6 +17,7 @@ var _settings: Dictionary = {}
 var _near: Array[VillagerRoutine] = []
 var _wait := 0.0
 var _night := false
+var _clock: DayNightCycle
 
 
 ## Adds the people of `path` under `parent`; null when the file is missing or not valid.
@@ -111,8 +112,13 @@ static func is_night(hour: float, hours: Array) -> bool:
 
 
 func _hour() -> float:
-	var clocks := get_tree().root.find_children("*", "DayNightCycle", true, false)
-	return (clocks[0] as DayNightCycle).time_of_day if not clocks.is_empty() else 12.0
+	# Searching the whole land costs 11 ms: the clock is found once and kept.
+	if not is_instance_valid(_clock):
+		var clocks := get_tree().root.find_children("*", "DayNightCycle", true, false)
+		if clocks.is_empty():
+			return 12.0
+		_clock = clocks[0]
+	return _clock.time_of_day
 
 
 func _eye(wren: Node3D) -> Vector3:

@@ -87,7 +87,7 @@ def ringer(rm, ap):
 def dim(rm, k):
     """Riscala le luci di una stanza piccola e chiara."""
     for l in rm.lights: l['energy'] = round(l['energy']*k, 3)
-def walk(rm, name, st=.1, rad=.27, up=.36):
+def walk(rm, name, st=.1, rad=.35, up=.36):
     """Percorribilita': riempie le superfici raggiungibili dal punto d'ingresso con un corpo di raggio rad e gradini <= up, poi
     sceglie per ogni uscita il punto di arrivo libero piu' comodo. Stampa le uscite che non si raggiungono."""
     import numpy as np
@@ -116,7 +116,10 @@ def walk(rm, name, st=.1, rad=.27, up=.36):
     for e in rm.exits:
         q = e['at']; D = [(math.hypot(p[0]-q[0], p[2]-q[2])+abs(p[1]-q[1]), p) for p in P if abs(p[1]-q[1]) < 1.3]
         if not D or min(D)[0] > 1.25: print('IRRAGGIUNGIBILE', name, e['to'], round(min(D)[0], 2) if D else None); continue
-        lim = max(e.pop('lontano', .75), min(D)[0]+.15); far = [d for d in D if d[0] > lim]; p = min(far or D)[1]; e['arrive'] = [round(v, 2) for v in p]
+        lim = max(e.pop('lontano', .75), min(D)[0]+.15); far = [d for d in D if d[0] > lim]; p = min(far or D)[1]
+        if hasattr(rm, 'ampia') and abs(p[1]-q[1]) < .1:                                               # stanza allargata: si arriva un passo dentro, davanti alla porta, e la telecamera ha posto alle spalle
+            sp = rm.info['spawn']; dx, dz = (sp[0]-q[0], sp[2]-q[2]) if e['to'] == 'outside' else (-q[0], -q[2]); v = max(math.hypot(dx, dz), .01); near = [(math.hypot(t[0]-q[0]-1.3*dx/v, t[2]-q[2]-1.3*dz/v), t) for _, t in D if abs(t[1]-q[1]) < .1]; p = min(near)[1] if min(near)[0] < .8 else p
+        e['arrive'] = [round(v, 2) for v in p]
     rm.info['walk_m2'] = round(len({(i, j) for _, i, j in seen})*st*st, 1)
 # ---------- forno
 def bakery_cellar(R):

@@ -627,41 +627,42 @@
    "z": 32.28,
    "yaw": -69.6,
    "zone": "home",
+   "s": 1.3,
    "y": 11.28
   },
   {
    "k": "floe_snow_drift",
-   "x": 27.17,
-   "z": 35.48,
+   "x": 27.2,
+   "z": 36.44,
    "yaw": -2.6,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 29.61,
-   "z": 34.23,
+   "x": 30.37,
+   "z": 34.82,
    "yaw": 50.7,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 30.05,
-   "z": 31.09,
+   "x": 30.94,
+   "z": 30.74,
    "yaw": 108.8,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 27.89,
-   "z": 29.19,
+   "x": 28.14,
+   "z": 28.26,
    "yaw": 154.8,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 25.1,
-   "z": 29.76,
+   "x": 24.51,
+   "z": 29.01,
    "yaw": 225.0,
    "zone": "home"
   },
@@ -671,41 +672,42 @@
    "z": -56.0,
    "yaw": -8.5,
    "zone": "home",
+   "s": 1.3,
    "y": 26.0
   },
   {
    "k": "floe_snow_drift",
-   "x": 88.27,
-   "z": -54.29,
+   "x": 89.55,
+   "z": -53.78,
    "yaw": 70.0,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 87.98,
-   "z": -58.3,
+   "x": 89.18,
+   "z": -59.0,
    "yaw": 125.4,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 84.77,
-   "z": -60.54,
+   "x": 85.0,
+   "z": -61.9,
    "yaw": 176.7,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 80.45,
-   "z": -58.92,
+   "x": 79.38,
+   "z": -59.8,
    "yaw": 227.8,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 79.67,
-   "z": -54.43,
+   "x": 78.38,
+   "z": -53.97,
    "yaw": 289.7,
    "zone": "home"
   },
@@ -723,41 +725,42 @@
    "z": 45.4,
    "yaw": -71.9,
    "zone": "home",
+   "s": 1.3,
    "y": 24.0
   },
   {
    "k": "floe_snow_drift",
-   "x": 117.71,
-   "z": 48.52,
+   "x": 117.92,
+   "z": 49.46,
    "yaw": 5.1,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 119.74,
-   "z": 47.06,
+   "x": 120.56,
+   "z": 47.56,
    "yaw": 59.9,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 120.15,
-   "z": 44.85,
+   "x": 121.1,
+   "z": 44.68,
    "yaw": 99.8,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 118.36,
-   "z": 42.51,
+   "x": 118.77,
+   "z": 41.64,
    "yaw": 156.9,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 114.84,
-   "z": 43.04,
+   "x": 114.2,
+   "z": 42.33,
    "yaw": 219.6,
    "zone": "home",
    "s": 0.75
@@ -11632,12 +11635,12 @@
    "s": 0.75
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 34.39,
-   "z": 33.78,
-   "yaw": 139.0,
+   "k": "floe_snow_rock_b",
+   "x": 54.44,
+   "z": 183.62,
+   "yaw": 343.7,
    "zone": "floe",
-   "s": 1.25
+   "s": 0.75
   },
   {
    "k": "floe_snow_rock_b",
@@ -11677,22 +11680,6 @@
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 55.86,
-   "z": 181.86,
-   "yaw": 251.4,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 79.52,
-   "z": 230.4,
-   "yaw": 185.9,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
    "k": "floe_snow_rock_a",
    "x": -22.94,
    "z": -132.1,
@@ -11700,35 +11687,12 @@
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 83.6,
-   "z": 244.29,
-   "yaw": 231.8,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 36.06,
-   "z": 50.88,
-   "yaw": 201.9,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": -10.57,
-   "z": -22.99,
-   "yaw": 210.2,
+   "k": "floe_snow_rock_a",
+   "x": -21.2,
+   "z": -148.58,
+   "yaw": 103.0,
    "zone": "floe",
    "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 55.82,
-   "z": 185.4,
-   "yaw": 195.1,
-   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_a",
@@ -11739,34 +11703,34 @@
   },
   {
    "k": "floe_snow_rock_b",
-   "x": 37.97,
-   "z": 35.87,
-   "yaw": 147.8,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": -47.5,
-   "z": -207.51,
-   "yaw": 271.1,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": -2.82,
-   "z": -62.5,
-   "yaw": 238.6,
+   "x": 35.32,
+   "z": 33.19,
+   "yaw": 355.4,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_rock_b",
-   "x": -52.08,
-   "z": -207.14,
-   "yaw": 286.5,
+   "x": -50.02,
+   "z": -209.52,
+   "yaw": 293.1,
    "zone": "floe",
-   "s": 1.25
+   "s": 1.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": -10.68,
+   "z": -56.77,
+   "yaw": 288.9,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 58.19,
+   "z": 181.76,
+   "yaw": 318.2,
+   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_a",
@@ -11792,10 +11756,34 @@
    "zone": "floe"
   },
   {
+   "k": "floe_snow_rock_b",
+   "x": 57.73,
+   "z": 185.92,
+   "yaw": 117.0,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 34.98,
+   "z": 13.5,
+   "yaw": 318.5,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": -0.15,
+   "z": -92.7,
+   "yaw": 42.7,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
    "k": "floe_ice_plate_a",
-   "x": -43.39,
-   "z": -157.47,
-   "yaw": 15.3,
+   "x": -27.02,
+   "z": -99.92,
+   "yaw": 274.9,
    "zone": "floe",
    "s": 0.5
   },
@@ -11806,6 +11794,22 @@
    "yaw": 305.7,
    "zone": "floe",
    "s": 0.75
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": -27.18,
+   "z": 32.36,
+   "yaw": 88.4,
+   "zone": "floe",
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -14.91,
+   "z": 36.91,
+   "yaw": 8.3,
+   "zone": "floe",
+   "s": 0.5
   },
   {
    "k": "floe_ice_crystals_a",
@@ -12244,19 +12248,22 @@
    "s": 0.75
   },
   {
-   "k": "floe_ice_crystals_b",
-   "x": -5.08,
-   "z": 68.73,
-   "yaw": 42.8,
+   "k": "floe_serac_b",
+   "x": 28.19,
+   "z": 222.79,
+   "yaw": 96.6,
    "zone": "floe",
-   "s": 0.5
+   "s": 0.8,
+   "y": 12.2
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -22.37,
-   "z": 121.6,
-   "yaw": 354.7,
-   "zone": "floe"
+   "k": "floe_serac_b",
+   "x": 46.42,
+   "z": 135.77,
+   "yaw": 311.4,
+   "zone": "floe",
+   "s": 0.8,
+   "y": 11.06
   },
   {
    "k": "floe_serac_b",
@@ -12303,31 +12310,31 @@
    "y": 14.06
   },
   {
-   "k": "floe_serac_a",
-   "x": 43.96,
-   "z": 134.1,
-   "yaw": 9.1,
-   "zone": "floe",
-   "s": 1.25,
-   "y": 10.88
-  },
-  {
    "k": "floe_serac_b",
-   "x": 3.94,
-   "z": 127.73,
-   "yaw": 139.7,
+   "x": 5.45,
+   "z": 89.5,
+   "yaw": 275.0,
    "zone": "floe",
    "s": 0.6,
-   "y": 10.86
+   "y": 11.1
   },
   {
    "k": "floe_serac_b",
-   "x": -42.92,
-   "z": -118.62,
-   "yaw": 46.3,
+   "x": 36.38,
+   "z": 77.67,
+   "yaw": 223.2,
    "zone": "floe",
-   "s": 0.8,
-   "y": 12.52
+   "s": 0.6,
+   "y": 11.15
+  },
+  {
+   "k": "floe_serac_a",
+   "x": -52.33,
+   "z": -185.43,
+   "yaw": 95.1,
+   "zone": "floe",
+   "s": 0.6,
+   "y": 10.97
   },
   {
    "k": "floe_serac_a",
@@ -12507,146 +12514,107 @@
    "y": 11.62
   },
   {
-   "k": "floe_serac_b",
-   "x": 24.12,
-   "z": 80.41,
-   "yaw": 327.9,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 11.32
-  },
-  {
-   "k": "floe_serac_b",
-   "x": -22.21,
-   "z": 218.34,
-   "yaw": 299.8,
+   "k": "floe_rock_tor",
+   "x": 62.42,
+   "z": 107.99,
+   "yaw": 197.4,
    "zone": "floe",
    "s": 0.8,
-   "y": 13.48
+   "y": 16.64
   },
   {
    "k": "floe_rock_tor",
-   "x": 86.07,
-   "z": 49.02,
-   "yaw": 30.7,
+   "x": 73.01,
+   "z": 122.53,
+   "yaw": 118.6,
    "zone": "floe",
-   "y": 21.77
+   "y": 18.05
   },
   {
    "k": "floe_rock_tor",
-   "x": 14.17,
-   "z": -104.08,
-   "yaw": 181.9,
+   "x": -8.79,
+   "z": -184.72,
+   "yaw": 225.1,
    "zone": "floe",
-   "s": 1.3,
-   "y": 17.05
+   "s": 0.6,
+   "y": 19.33
   },
   {
    "k": "floe_rock_tor",
    "x": 89.13,
    "z": 140.74,
-   "yaw": 306.5,
+   "yaw": 155.7,
    "zone": "floe",
-   "s": 1.3,
-   "y": 18.05
+   "y": 18.6
   },
   {
    "k": "floe_rock_tor",
    "x": 59.28,
    "z": -14.26,
-   "yaw": 255.3,
+   "yaw": 76.3,
    "zone": "floe",
-   "s": 1.3,
-   "y": 18.27
+   "s": 0.8,
+   "y": 18.9
   },
   {
    "k": "floe_rock_tor",
-   "x": 89.19,
-   "z": 76.22,
+   "x": 76.22,
+   "z": -5.24,
    "yaw": 208.9,
    "zone": "floe",
-   "s": 0.8,
-   "y": 21.03
+   "y": 21.85
   },
   {
    "k": "floe_rock_tor",
-   "x": 72.06,
-   "z": 99.43,
+   "x": 99.43,
+   "z": 119.54,
    "yaw": 34.1,
    "zone": "floe",
-   "s": 0.8,
-   "y": 18.55
+   "y": 19.06
   },
   {
    "k": "floe_rock_tor",
-   "x": 68.0,
-   "z": 56.9,
-   "yaw": 294.0,
+   "x": 14.06,
+   "z": -94.97,
+   "yaw": 341.9,
    "zone": "floe",
-   "s": 0.8,
-   "y": 19.86
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 126.9,
-   "z": 62.9,
-   "yaw": 220.5,
-   "zone": "floe",
-   "s": 0.8,
-   "y": 19.38
+   "s": 0.6,
+   "y": 16.37
   },
   {
    "k": "floe_rock_tor",
    "x": -12.5,
    "z": -177.8,
-   "yaw": 128.5,
+   "yaw": 286.9,
    "zone": "floe",
-   "s": 0.8,
-   "y": 19.78
+   "y": 19.61
   },
   {
    "k": "floe_rock_tor",
-   "x": 15.95,
-   "z": -36.32,
-   "yaw": 295.8,
+   "x": -31.12,
+   "z": -215.09,
+   "yaw": 81.6,
    "zone": "floe",
-   "y": 19.91
+   "s": 0.8,
+   "y": 19.33
   },
   {
    "k": "floe_rock_tor",
-   "x": 102.01,
-   "z": 124.2,
-   "yaw": 325.4,
+   "x": 81.15,
+   "z": 158.37,
+   "yaw": 340.2,
    "zone": "floe",
-   "s": 0.8,
-   "y": 19.79
+   "s": 1.3,
+   "y": 18.43
   },
   {
    "k": "floe_rock_tor",
    "x": -48.41,
    "z": -227.14,
-   "yaw": 163.4,
+   "yaw": 249.3,
    "zone": "floe",
-   "s": 1.3,
-   "y": 17.79
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 98.0,
-   "z": 94.14,
-   "yaw": 204.1,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 20.85
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 22.71,
-   "z": -77.05,
-   "yaw": 53.4,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 16.48
+   "s": 0.8,
+   "y": 18.26
   },
   {
    "k": "floe_rock_tor",
@@ -12694,29 +12662,117 @@
   },
   {
    "k": "floe_rock_tor",
-   "x": 0.72,
-   "z": -132.66,
-   "yaw": 61.3,
+   "x": 89.78,
+   "z": 51.86,
+   "yaw": 202.0,
    "zone": "floe",
    "s": 0.8,
-   "y": 18.25
+   "y": 22.26
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 100.12,
+   "z": -6.73,
+   "yaw": 234.8,
+   "zone": "floe",
+   "s": 0.6,
+   "y": 23.73
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 0.72,
+   "z": -132.66,
+   "yaw": 284.3,
+   "zone": "floe",
+   "s": 1.3,
+   "y": 18.27
   },
   {
    "k": "floe_rock_tor",
    "x": 58.69,
    "z": -25.78,
-   "yaw": 299.0,
+   "yaw": 166.1,
    "zone": "floe",
-   "y": 17.09
+   "s": 0.8,
+   "y": 17.14
   },
   {
    "k": "floe_rock_tor",
-   "x": 62.65,
-   "z": 107.99,
-   "yaw": 245.8,
+   "x": 49.71,
+   "z": -18.22,
+   "yaw": 11.3,
+   "zone": "floe",
+   "y": 19.17
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 72.49,
+   "z": 98.53,
+   "yaw": 139.7,
+   "zone": "floe",
+   "y": 18.59
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 21.58,
+   "z": -73.62,
+   "yaw": 349.3,
    "zone": "floe",
    "s": 0.8,
-   "y": 16.7
+   "y": 16.24
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 10.01,
+   "z": -110.08,
+   "yaw": 205.4,
+   "zone": "floe",
+   "y": 17.11
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 22.96,
+   "z": -82.34,
+   "yaw": 137.2,
+   "zone": "floe",
+   "s": 0.8,
+   "y": 16.4
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 83.54,
+   "z": 36.66,
+   "yaw": 280.3,
+   "zone": "floe",
+   "s": 0.8,
+   "y": 20.86
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": -30.31,
+   "z": -203.24,
+   "yaw": 328.5,
+   "zone": "floe",
+   "s": 0.8,
+   "y": 18.48
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 97.75,
+   "z": -47.4,
+   "yaw": 188.4,
+   "zone": "floe",
+   "s": 0.6,
+   "y": 31.28
+  },
+  {
+   "k": "floe_rock_tor",
+   "x": 51.55,
+   "z": -32.67,
+   "yaw": 70.8,
+   "zone": "floe",
+   "s": 0.6,
+   "y": 17.07
   },
   {
    "k": "floe_rock_tor",
@@ -12738,12 +12794,12 @@
   },
   {
    "k": "floe_rock_tor",
-   "x": -33.88,
-   "z": -215.52,
-   "yaw": 14.7,
+   "x": 65.33,
+   "z": -5.56,
+   "yaw": 125.2,
    "zone": "floe",
-   "s": 0.8,
-   "y": 18.96
+   "s": 1.3,
+   "y": 19.84
   },
   {
    "k": "floe_rock_tor",
@@ -12755,82 +12811,76 @@
    "y": 18.78
   },
   {
-   "k": "floe_rock_tor",
-   "x": 85.54,
-   "z": 149.98,
-   "yaw": 46.7,
+   "k": "floe_snow_drift",
+   "x": -9.98,
+   "z": 63.61,
+   "yaw": 321.0,
    "zone": "floe",
-   "y": 18.21
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 74.93,
-   "z": 125.12,
-   "yaw": 74.5,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 17.53
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 103.68,
-   "z": 78.18,
-   "yaw": 294.8,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 22.05
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 24.29,
-   "z": -81.75,
-   "yaw": 274.8,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 16.43
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 68.37,
-   "z": 75.63,
-   "yaw": 232.4,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 19.06
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 124.1,
-   "z": 74.63,
-   "yaw": 152.6,
-   "zone": "floe",
-   "s": 0.8,
-   "y": 19.94
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 80.66,
-   "z": 12.24,
-   "yaw": 258.4,
-   "zone": "floe",
-   "y": 20.85
-  },
-  {
-   "k": "floe_rock_tor",
-   "x": 100.51,
-   "z": 12.45,
-   "yaw": 297.8,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 23.59
+   "s": 0.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 30.91,
-   "z": 65.47,
-   "yaw": 236.3,
+   "x": -29.26,
+   "z": 21.64,
+   "yaw": 212.6,
+   "zone": "floe",
+   "s": 0.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -9.91,
+   "z": 86.19,
+   "yaw": 8.7,
+   "zone": "floe",
+   "s": 0.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -9.33,
+   "z": 44.15,
+   "yaw": 169.9,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -19.45,
+   "z": 28.28,
+   "yaw": 251.8,
+   "zone": "floe",
+   "s": 0.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 33.15,
+   "z": 71.31,
+   "yaw": 185.0,
    "zone": "floe",
    "s": 0.35
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 28.04,
+   "z": 51.23,
+   "yaw": 108.3,
+   "zone": "floe",
+   "s": 0.35
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -13.82,
+   "z": 87.36,
+   "yaw": 228.8,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -29.71,
+   "z": 32.43,
+   "yaw": 143.9,
+   "zone": "floe",
+   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
@@ -12874,51 +12924,51 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 36.09,
-   "z": 14.12,
-   "yaw": 41.0,
+   "x": -28.59,
+   "z": 36.44,
+   "yaw": 288.0,
    "zone": "floe",
    "s": 0.35
   },
   {
    "k": "floe_snow_drift",
-   "x": 26.97,
-   "z": 50.44,
-   "yaw": 304.2,
+   "x": -2.01,
+   "z": 81.42,
+   "yaw": 319.9,
    "zone": "floe",
-   "s": 0.35
+   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -1.2,
-   "z": 49.49,
-   "yaw": 298.4,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 18.73,
-   "z": 78.01,
-   "yaw": 258.2,
-   "zone": "floe",
-   "s": 0.35
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 15.41,
-   "z": 91.38,
-   "yaw": 161.2,
-   "zone": "floe",
-   "s": 0.35
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 12.32,
-   "z": 59.44,
+   "x": -32.91,
+   "z": 12.32,
    "yaw": 327.7,
    "zone": "floe",
-   "s": 0.5
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 10.51,
+   "z": 55.57,
+   "yaw": 53.5,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 31.02,
+   "z": 38.79,
+   "yaw": 90.7,
+   "zone": "floe",
+   "s": 0.35
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 30.48,
+   "z": 78.69,
+   "yaw": 141.4,
+   "zone": "floe",
+   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
@@ -12969,55 +13019,39 @@
    "s": 0.35
   },
   {
-   "k": "floe_snow_drift",
+   "k": "floe_ice_plate_b",
    "x": 2.46,
    "z": 75.37,
-   "yaw": 145.4,
+   "yaw": 32.8,
    "zone": "floe",
    "s": 0.35
   },
   {
-   "k": "floe_snow_drift",
-   "x": 37.41,
-   "z": 44.78,
-   "yaw": 67.6,
+   "k": "floe_snow_rock_b",
+   "x": -7.51,
+   "z": 82.89,
+   "yaw": 276.2,
    "zone": "floe",
    "s": 0.35
   },
   {
-   "k": "floe_snow_drift",
-   "x": -7.87,
-   "z": 73.38,
-   "yaw": 116.3,
-   "zone": "floe",
-   "s": 0.35
-  },
-  {
-   "k": "floe_snow_drift",
+   "k": "floe_ice_plate_b",
    "x": -25.25,
    "z": 13.83,
-   "yaw": 69.0,
+   "yaw": 239.7,
    "zone": "floe",
    "s": 0.5
   },
   {
-   "k": "floe_snow_drift",
-   "x": 26.05,
-   "z": 71.88,
-   "yaw": 78.7,
-   "zone": "floe",
-   "s": 0.35
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -24.71,
-   "z": 10.12,
-   "yaw": 101.4,
+   "k": "floe_ice_crystals_b",
+   "x": 0.71,
+   "z": 72.78,
+   "yaw": 115.9,
    "zone": "floe",
    "s": 0.75
   },
   {
-   "k": "floe_snow_drift",
+   "k": "floe_snow_rock_b",
    "x": 31.87,
    "z": 37.49,
    "yaw": 98.4,
@@ -13025,12 +13059,20 @@
    "s": 0.35
   },
   {
-   "k": "floe_snow_drift",
-   "x": 19.12,
-   "z": 60.92,
-   "yaw": 148.0,
+   "k": "floe_ice_crystals_b",
+   "x": -0.59,
+   "z": 50.74,
+   "yaw": 15.4,
    "zone": "floe",
-   "s": 0.5
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 22.19,
+   "z": 83.36,
+   "yaw": 222.5,
+   "zone": "floe",
+   "s": 0.35
   },
   {
    "k": "floe_ice_plate_a",
@@ -13090,9 +13132,9 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -7.94,
-   "z": 83.33,
-   "yaw": 120.2,
+   "x": -10.85,
+   "z": -3.61,
+   "yaw": 319.5,
    "zone": "floe",
    "s": 0.5
   },
@@ -13297,26 +13339,26 @@
    "s": 0.35
   },
   {
+   "k": "floe_ice_plate_a",
+   "x": 29.51,
+   "z": 62.81,
+   "yaw": 220.7,
+   "zone": "floe",
+   "s": 0.35
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": -6.22,
+   "z": 43.3,
+   "yaw": 75.2,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
    "k": "floe_snow_rock_b",
-   "x": -9.29,
-   "z": 85.2,
-   "yaw": 16.1,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 0.56,
-   "z": 2.85,
-   "yaw": 172.8,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": -0.19,
-   "z": 1.33,
-   "yaw": 141.1,
+   "x": 25.13,
+   "z": 54.11,
+   "yaw": 348.3,
    "zone": "floe",
    "s": 0.5
   },
@@ -13433,12 +13475,12 @@
    "s": 0.35
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": 30.8,
-   "z": 62.49,
-   "yaw": 19.0,
+   "k": "floe_ice_plate_a",
+   "x": 19.55,
+   "z": 33.11,
+   "yaw": 183.3,
    "zone": "floe",
-   "s": 0.75
+   "s": 0.35
   },
   {
    "k": "floe_snow_rock_a",
@@ -13465,26 +13507,26 @@
    "s": 0.35
   },
   {
-   "k": "floe_ice_crystals_b",
-   "x": -9.1,
-   "z": 45.09,
-   "yaw": 72.9,
+   "k": "floe_ice_plate_a",
+   "x": 34.84,
+   "z": 52.5,
+   "yaw": 55.6,
    "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 36.57,
-   "z": 64.73,
-   "yaw": 56.8,
-   "zone": "floe",
-   "s": 0.5
+   "s": 0.35
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 18.55,
-   "z": 33.9,
-   "yaw": 109.5,
+   "x": 33.9,
+   "z": 61.06,
+   "yaw": 227.6,
+   "zone": "floe",
+   "s": 0.5
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": -5.27,
+   "z": -11.7,
+   "yaw": 174.3,
    "zone": "floe",
    "s": 0.75
   },
@@ -13497,42 +13539,42 @@
    "s": 0.5
   },
   {
-   "k": "floe_ice_crystals_b",
-   "x": 0.6,
-   "z": 73.33,
-   "yaw": 53.4,
+   "k": "floe_ice_plate_a",
+   "x": 5.29,
+   "z": 74.21,
+   "yaw": 213.8,
    "zone": "floe",
    "s": 0.75
   },
   {
-   "k": "floe_ice_crystals_b",
-   "x": -13.52,
-   "z": 43.0,
-   "yaw": 50.2,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 25.13,
-   "z": 53.68,
-   "yaw": 292.0,
+   "k": "floe_snow_rock_a",
+   "x": 16.58,
+   "z": 63.46,
+   "yaw": 331.2,
    "zone": "floe",
    "s": 0.75
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 20.17,
-   "z": 52.94,
-   "yaw": 6.5,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_ice_crystals_b",
+   "k": "floe_ice_plate_b",
    "x": 32.52,
    "z": 55.07,
    "yaw": 231.7,
+   "zone": "floe",
+   "s": 0.35
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 33.45,
+   "z": 76.04,
+   "yaw": 168.4,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 32.31,
+   "z": 39.35,
+   "yaw": 268.8,
    "zone": "floe",
    "s": 0.35
   },
@@ -13561,28 +13603,28 @@
    "s": 0.35
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -22.75,
-   "z": 5.94,
-   "yaw": 66.0,
+   "k": "floe_ice_crystals_b",
+   "x": 26.08,
+   "z": 72.64,
+   "yaw": 304.4,
    "zone": "floe",
    "s": 0.5
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": 4.85,
-   "z": 73.57,
-   "yaw": 259.7,
+   "k": "floe_ice_crystals_b",
+   "x": -4.25,
+   "z": 51.31,
+   "yaw": 184.4,
    "zone": "floe",
-   "s": 0.5
+   "s": 0.75
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 10.92,
-   "z": 50.84,
-   "yaw": 352.2,
+   "k": "floe_snow_rock_a",
+   "x": -2.11,
+   "z": -1.81,
+   "yaw": 333.9,
    "zone": "floe",
-   "s": 0.5
+   "s": 0.75
   },
   {
    "k": "floe_ice_plate_b",
@@ -13601,20 +13643,20 @@
    "s": 0.5
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -9.66,
-   "z": 89.43,
-   "yaw": 0.6,
+   "k": "floe_ice_crystals_b",
+   "x": 23.08,
+   "z": 79.06,
+   "yaw": 357.4,
    "zone": "floe",
-   "s": 0.35
+   "s": 0.5
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -9.73,
-   "z": 87.86,
-   "yaw": 223.7,
+   "k": "floe_snow_rock_a",
+   "x": -14.97,
+   "z": -12.13,
+   "yaw": 187.7,
    "zone": "floe",
-   "s": 0.35
+   "s": 0.5
   },
   {
    "k": "floe_ice_plate_a",
@@ -13633,12 +13675,12 @@
    "s": 0.35
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -3.58,
-   "z": 81.57,
-   "yaw": 127.5,
+   "k": "floe_ice_plate_b",
+   "x": 24.67,
+   "z": 80.11,
+   "yaw": 150.2,
    "zone": "floe",
-   "s": 0.5
+   "s": 0.35
   },
   {
    "k": "floe_ice_crystals_b",
@@ -13689,75 +13731,328 @@
    "s": 0.75
   },
   {
-   "k": "floe_ice_crystals_b",
-   "x": -2.58,
-   "z": 1.52,
-   "yaw": 54.2,
-   "zone": "floe",
-   "s": 0.35
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 0.58,
-   "z": 51.61,
-   "yaw": 171.0,
+   "k": "floe_snow_drift",
+   "x": 73.23,
+   "z": 234.66,
+   "yaw": 56.4,
    "zone": "floe",
    "s": 0.75
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -15.67,
-   "z": 36.42,
-   "yaw": 24.6,
+   "k": "floe_snow_drift",
+   "x": -19.05,
+   "z": 246.45,
+   "yaw": 166.3,
    "zone": "floe",
-   "s": 0.35
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 19.66,
-   "z": 74.05,
-   "yaw": 170.6,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": -24.92,
-   "z": 32.38,
-   "yaw": 75.5,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 6.69,
-   "z": 87.07,
-   "yaw": 47.4,
-   "zone": "floe",
-   "s": 0.5
+   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -122.37,
-   "z": -239.83,
-   "yaw": 330.3,
+   "x": -12.45,
+   "z": 213.48,
+   "yaw": 154.0,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -36.16,
+   "z": 199.52,
+   "yaw": 108.0,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -31.43,
+   "z": 101.33,
+   "yaw": 135.7,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -104.4,
+   "z": -240.45,
+   "yaw": 16.2,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 5.62,
-   "z": 210.99,
-   "yaw": 290.9,
+   "x": -27.52,
+   "z": -15.72,
+   "yaw": 246.8,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -15.12,
-   "z": 229.17,
-   "yaw": 233.3,
+   "x": -27.17,
+   "z": -64.92,
+   "yaw": 51.7,
    "zone": "floe",
    "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -38.86,
+   "z": -134.01,
+   "yaw": 345.5,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 80.8,
+   "z": 235.72,
+   "yaw": 95.1,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -67.33,
+   "z": -221.97,
+   "yaw": 159.8,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -44.63,
+   "z": -115.84,
+   "yaw": 51.3,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -42.8,
+   "z": 234.61,
+   "yaw": 51.2,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -4.2,
+   "z": 200.92,
+   "yaw": 252.8,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -41.29,
+   "z": -40.46,
+   "yaw": 238.2,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -0.72,
+   "z": 179.33,
+   "yaw": 280.8,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -13.75,
+   "z": 102.34,
+   "yaw": 143.5,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -30.08,
+   "z": 234.13,
+   "yaw": 121.7,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -29.37,
+   "z": -55.67,
+   "yaw": 294.6,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 40.53,
+   "z": 233.1,
+   "yaw": 269.8,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -43.68,
+   "z": 248.59,
+   "yaw": 287.3,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -5.14,
+   "z": 186.89,
+   "yaw": 85.5,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 7.53,
+   "z": 212.3,
+   "yaw": 194.2,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -13.11,
+   "z": 244.54,
+   "yaw": 275.7,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -15.6,
+   "z": 225.01,
+   "yaw": 326.1,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 52.29,
+   "z": 222.17,
+   "yaw": 281.9,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 42.78,
+   "z": 128.42,
+   "yaw": 296.8,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 42.56,
+   "z": 167.87,
+   "yaw": 205.3,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 35.98,
+   "z": 189.74,
+   "yaw": 95.7,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -30.51,
+   "z": -130.75,
+   "yaw": 107.0,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -107.07,
+   "z": -245.78,
+   "yaw": 111.5,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 25.29,
+   "z": 242.75,
+   "yaw": 55.7,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 17.0,
+   "z": 100.56,
+   "yaw": 208.0,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -37.95,
+   "z": -117.89,
+   "yaw": 237.3,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -10.09,
+   "z": 143.73,
+   "yaw": 153.5,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 30.13,
+   "z": 171.86,
+   "yaw": 12.0,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 79.39,
+   "z": 221.2,
+   "yaw": 44.1,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 41.67,
+   "z": 214.97,
+   "yaw": 52.4,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -107.31,
+   "z": -236.11,
+   "yaw": 331.9,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -88.41,
+   "z": -212.92,
+   "yaw": 255.7,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -31.87,
+   "z": -62.39,
+   "yaw": 210.1,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 7.35,
+   "z": 96.8,
+   "yaw": 108.5,
+   "zone": "floe",
+   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
@@ -13816,9 +14111,9 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 32.21,
-   "z": 173.62,
-   "yaw": 259.1,
+   "x": -77.1,
+   "z": -197.3,
+   "yaw": 340.9,
    "zone": "floe",
    "s": 0.75
   },
@@ -13853,50 +14148,11 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -38.97,
-   "z": -132.94,
-   "yaw": 68.3,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 31.08,
-   "z": 81.26,
-   "yaw": 323.1,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -110.14,
-   "z": -249.11,
-   "yaw": 127.1,
+   "x": -78.91,
+   "z": -229.09,
+   "yaw": 19.3,
    "zone": "floe",
    "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -36.59,
-   "z": 116.06,
-   "yaw": 171.2,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -12.36,
-   "z": 95.77,
-   "yaw": 209.3,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -15.77,
-   "z": 196.8,
-   "yaw": 238.6,
-   "zone": "floe",
-   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
@@ -13963,24 +14219,25 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -11.62,
-   "z": 185.26,
-   "yaw": 91.0,
-   "zone": "floe"
+   "x": -113.67,
+   "z": -249.21,
+   "yaw": 206.8,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 6.02,
-   "z": 192.49,
-   "yaw": 234.7,
+   "x": 35.49,
+   "z": 111.85,
+   "yaw": 289.1,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -124.12,
-   "z": -245.07,
-   "yaw": 19.1,
+   "x": 28.18,
+   "z": 207.46,
+   "yaw": 157.6,
    "zone": "floe",
    "s": 1.25
   },
@@ -14039,9 +14296,9 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -29.53,
-   "z": -58.97,
-   "yaw": 197.3,
+   "x": -0.26,
+   "z": 135.14,
+   "yaw": 55.8,
    "zone": "floe",
    "s": 0.75
   },
@@ -14055,25 +14312,9 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 21.48,
-   "z": 83.84,
-   "yaw": 101.8,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -43.71,
-   "z": -152.8,
-   "yaw": 158.7,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 46.12,
-   "z": 236.0,
-   "yaw": 220.1,
+   "x": -8.83,
+   "z": 177.07,
+   "yaw": 190.0,
    "zone": "floe",
    "s": 0.75
   },
@@ -14081,31 +14322,9 @@
    "k": "floe_snow_drift",
    "x": 35.55,
    "z": 94.85,
-   "yaw": 69.6,
+   "yaw": 158.2,
    "zone": "floe",
    "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -6.28,
-   "z": 136.52,
-   "yaw": 85.4,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -24.46,
-   "z": -15.05,
-   "yaw": 162.5,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -9.38,
-   "z": -94.64,
-   "yaw": 43.4,
-   "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
@@ -14116,11 +14335,11 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -6.54,
-   "z": 221.93,
-   "yaw": 122.4,
+   "x": -46.36,
+   "z": -151.35,
+   "yaw": 142.6,
    "zone": "floe",
-   "s": 1.5
+   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
@@ -14186,11 +14405,10 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -20.83,
-   "z": -150.49,
-   "yaw": 277.0,
-   "zone": "floe",
-   "s": 0.75
+   "x": -21.15,
+   "z": 241.43,
+   "yaw": 107.0,
+   "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
@@ -14241,90 +14459,51 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -19.29,
-   "z": 237.24,
-   "yaw": 66.6,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 59.44,
-   "z": 226.34,
-   "yaw": 171.9,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -30.35,
-   "z": -107.93,
-   "yaw": 354.4,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -9.48,
-   "z": 195.83,
-   "yaw": 170.0,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 27.34,
-   "z": 203.86,
-   "yaw": 315.7,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
    "x": 49.98,
    "z": 172.71,
    "yaw": 60.0,
    "zone": "floe",
-   "s": 0.75
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": -74.0,
-   "z": -198.06,
-   "yaw": 333.2,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -102.12,
-   "z": -203.63,
-   "yaw": 325.8,
+   "x": -5.84,
+   "z": 70.78,
+   "yaw": 332.6,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 6.2,
-   "z": 83.52,
-   "yaw": 257.4,
+   "x": -30.44,
+   "z": -105.55,
+   "yaw": 268.7,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 27.89,
-   "z": 229.99,
-   "yaw": 23.1,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -28.36,
-   "z": -10.7,
-   "yaw": 282.9,
+   "x": 35.22,
+   "z": 120.93,
+   "yaw": 245.7,
    "zone": "floe",
    "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -23.06,
+   "z": -172.12,
+   "yaw": 52.4,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 42.21,
+   "z": 158.62,
+   "yaw": 247.7,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
@@ -14359,55 +14538,17 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -52.29,
-   "z": -182.05,
-   "yaw": 54.6,
+   "x": 42.61,
+   "z": 200.38,
+   "yaw": 249.5,
    "zone": "floe",
-   "s": 0.75
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 23.9,
-   "z": 143.12,
-   "yaw": 304.2,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 79.77,
-   "z": 238.15,
-   "yaw": 78.6,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 49.4,
-   "z": 194.84,
-   "yaw": 183.5,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 43.85,
-   "z": 246.56,
-   "yaw": 209.6,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -104.59,
-   "z": -207.11,
-   "yaw": 329.6,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -43.42,
-   "z": -187.44,
-   "yaw": 75.2,
+   "x": -25.86,
+   "z": 241.49,
+   "yaw": 68.8,
    "zone": "floe",
    "s": 0.75
   },
@@ -14421,11 +14562,11 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -7.1,
-   "z": 42.64,
-   "yaw": 129.8,
+   "x": -6.96,
+   "z": 227.95,
+   "yaw": 315.8,
    "zone": "floe",
-   "s": 0.75
+   "s": 1.25
   },
   {
    "k": "floe_snow_drift",
@@ -14436,10 +14577,11 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 5.89,
-   "z": 77.05,
-   "yaw": 345.2,
-   "zone": "floe"
+   "x": -55.67,
+   "z": -128.21,
+   "yaw": 56.8,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
@@ -14451,10 +14593,11 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 46.71,
-   "z": 158.56,
-   "yaw": 318.4,
-   "zone": "floe"
+   "x": -8.19,
+   "z": 122.42,
+   "yaw": 310.7,
+   "zone": "floe",
+   "s": 1.25
   },
   {
    "k": "floe_snow_drift",
@@ -14466,11 +14609,11 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 39.56,
-   "z": 199.85,
-   "yaw": 290.2,
+   "x": 49.94,
+   "z": 208.78,
+   "yaw": 295.1,
    "zone": "floe",
-   "s": 1.5
+   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
@@ -14526,248 +14669,395 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -40.81,
-   "z": -40.79,
-   "yaw": 34.3,
+   "x": 70.56,
+   "z": 223.43,
+   "yaw": 254.0,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -41.37,
-   "z": 246.47,
-   "yaw": 299.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 9.71,
-   "z": 90.99,
-   "yaw": 248.8,
+   "x": -8.12,
+   "z": 182.6,
+   "yaw": 315.4,
    "zone": "floe",
    "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 40.65,
-   "z": 111.22,
-   "yaw": 129.0,
-   "zone": "floe",
-   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
    "x": -59.39,
    "z": -191.86,
-   "yaw": 2.6,
+   "yaw": 206.7,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 76.42,
+   "z": 229.02,
+   "yaw": 11.7,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 8.31,
+   "z": 130.86,
+   "yaw": 197.5,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 37.25,
-   "z": 183.66,
-   "yaw": 105.0,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -9.23,
-   "z": 214.44,
-   "yaw": 72.8,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 73.27,
-   "z": 234.26,
-   "yaw": 301.6,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -13.08,
-   "z": 150.51,
-   "yaw": 238.0,
+   "x": -77.64,
+   "z": -216.19,
+   "yaw": 270.6,
    "zone": "floe",
    "s": 0.75
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -43.36,
+   "z": -120.69,
+   "yaw": 255.5,
+   "zone": "floe",
+   "s": 1.25
   },
   {
    "k": "floe_snow_drift",
    "x": -40.21,
    "z": 237.57,
-   "yaw": 287.2,
+   "yaw": 182.9,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
    "x": -6.62,
    "z": -104.8,
-   "yaw": 22.6,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -105.21,
-   "z": -234.72,
-   "yaw": 45.8,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 15.05,
-   "z": 124.13,
-   "yaw": 23.6,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 60.82,
-   "z": 167.35,
-   "yaw": 147.0,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 6.18,
-   "z": 102.72,
-   "yaw": 357.9,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -80.27,
-   "z": -240.17,
-   "yaw": 107.8,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -28.58,
-   "z": 219.94,
-   "yaw": 42.6,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 39.68,
-   "z": 172.33,
-   "yaw": 301.5,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -15.52,
-   "z": 190.05,
-   "yaw": 177.9,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -101.08,
-   "z": -228.28,
-   "yaw": 259.2,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -45.78,
-   "z": -143.62,
-   "yaw": 226.0,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -0.43,
-   "z": 107.11,
-   "yaw": 291.1,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -46.62,
-   "z": 207.77,
-   "yaw": 164.8,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -25.42,
-   "z": -176.23,
-   "yaw": 336.5,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -20.63,
-   "z": 170.33,
-   "yaw": 270.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -109.31,
-   "z": -211.0,
-   "yaw": 169.2,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -3.08,
-   "z": -78.37,
-   "yaw": 195.0,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -46.72,
-   "z": 216.97,
-   "yaw": 298.5,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 71.13,
-   "z": 113.87,
-   "yaw": 267.6,
+   "yaw": 179.0,
    "zone": "floe",
    "s": 0.75
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 139.91,
-   "z": 141.8,
-   "yaw": 99.2,
+   "x": 153.85,
+   "z": 141.34,
+   "yaw": 119.9,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 127.54,
+   "z": 51.08,
+   "yaw": 329.5,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 74.14,
+   "z": 188.54,
+   "yaw": 46.8,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 83.33,
+   "z": -99.97,
+   "yaw": 263.5,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 102.4,
+   "z": 100.65,
+   "yaw": 98.0,
    "zone": "floe",
    "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": -25.35,
+   "z": -226.7,
+   "yaw": 254.9,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 54.2,
+   "z": 17.66,
+   "yaw": 9.9,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": -7.91,
+   "z": -249.35,
+   "yaw": 23.0,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 112.02,
+   "z": 247.09,
+   "yaw": 320.9,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 171.75,
+   "z": 171.69,
+   "yaw": 272.1,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 74.55,
+   "z": -205.7,
+   "yaw": 343.8,
+   "zone": "floe",
+   "s": 1.25
   },
   {
    "k": "floe_snow_rock_b",
    "x": 109.71,
-   "z": 67.54,
-   "yaw": 221.7,
+   "z": -58.79,
+   "yaw": 272.9,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 128.85,
+   "z": 59.68,
+   "yaw": 113.7,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 109.98,
+   "z": 238.0,
+   "yaw": 12.6,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 63.83,
+   "z": -177.05,
+   "yaw": 43.3,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 143.2,
+   "z": 177.6,
+   "yaw": 335.2,
    "zone": "floe",
    "s": 1.5
   },
   {
    "k": "floe_snow_rock_b",
+   "x": 35.17,
+   "z": -195.26,
+   "yaw": 14.6,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 68.58,
+   "z": -156.32,
+   "yaw": 339.4,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 103.87,
+   "z": 166.06,
+   "yaw": 287.1,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 52.04,
+   "z": 59.5,
+   "yaw": 247.0,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 152.11,
+   "z": 246.21,
+   "yaw": 257.1,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 157.46,
+   "z": 99.35,
+   "yaw": 287.4,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 64.93,
+   "z": -198.23,
+   "yaw": 262.5,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 63.54,
+   "z": -79.66,
+   "yaw": 302.6,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": -1.49,
+   "z": -226.2,
+   "yaw": 230.5,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 164.93,
+   "z": 175.2,
+   "yaw": 43.1,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 21.35,
+   "z": -201.19,
+   "yaw": 302.0,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 133.6,
+   "z": 114.6,
+   "yaw": 213.5,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 71.11,
+   "z": 60.1,
+   "yaw": 145.7,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 96.77,
+   "z": 104.42,
+   "yaw": 304.4,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 20.8,
+   "z": -110.2,
+   "yaw": 36.8,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 141.56,
+   "z": 213.5,
+   "yaw": 259.5,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 69.03,
+   "z": 22.11,
+   "yaw": 128.7,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 21.88,
+   "z": -189.4,
+   "yaw": 264.0,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 99.61,
+   "z": -119.18,
+   "yaw": 63.3,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 70.93,
+   "z": 182.69,
+   "yaw": 256.6,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 137.05,
+   "z": 249.65,
+   "yaw": 278.8,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 142.31,
+   "z": 237.39,
+   "yaw": 145.2,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 8.32,
+   "z": -202.91,
+   "yaw": 72.8,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
+   "x": 71.13,
+   "z": 113.87,
+   "yaw": 267.6,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 158.78,
+   "z": 139.91,
+   "yaw": 346.9,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
    "x": 134.32,
    "z": 67.38,
    "yaw": 77.3,
@@ -14780,18 +15070,18 @@
    "z": 81.81,
    "yaw": 156.9,
    "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 69.68,
-   "z": -144.1,
-   "yaw": 47.9,
-   "zone": "floe",
    "s": 1.25
   },
   {
-   "k": "floe_snow_rock_a",
+   "k": "floe_snow_rock_b",
+   "x": 10.22,
+   "z": -247.75,
+   "yaw": 129.2,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_rock_b",
    "x": 23.19,
    "z": -103.19,
    "yaw": 167.5,
@@ -14800,34 +15090,18 @@
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 177.1,
-   "z": 237.38,
-   "yaw": 194.2,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 109.68,
-   "z": 23.04,
-   "yaw": 91.2,
+   "x": 23.04,
+   "z": -46.24,
+   "yaw": 260.7,
    "zone": "floe",
    "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 112.13,
-   "z": -44.23,
-   "yaw": 168.4,
-   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_b",
    "x": 58.19,
    "z": 35.93,
    "yaw": 331.5,
-   "zone": "floe",
-   "s": 1.25
+   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_b",
@@ -14930,21 +15204,38 @@
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 145.53,
-   "z": 205.79,
-   "yaw": 117.2,
+   "x": -52.19,
+   "z": -223.35,
+   "yaw": 190.6,
    "zone": "floe",
    "s": 0.75
   },
   {
+   "k": "floe_snow_rock_a",
+   "x": 86.79,
+   "z": 150.08,
+   "yaw": 292.2,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
    "k": "floe_snow_rock_b",
-   "x": 97.55,
-   "z": -74.03,
-   "yaw": 205.2,
-   "zone": "floe"
+   "x": -36.26,
+   "z": -231.65,
+   "yaw": 102.8,
+   "zone": "floe",
+   "s": 1.25
   },
   {
    "k": "floe_snow_rock_a",
+   "x": 97.55,
+   "z": -74.03,
+   "yaw": 205.2,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_rock_b",
    "x": -43.37,
    "z": -222.09,
    "yaw": 151.4,
@@ -14952,106 +15243,86 @@
   },
   {
    "k": "floe_snow_rock_b",
+   "x": 163.09,
+   "z": 119.65,
+   "yaw": 327.7,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
    "x": 79.36,
    "z": 76.47,
    "yaw": 355.9,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 154.99,
-   "z": 208.59,
-   "yaw": 353.3,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
    "k": "floe_snow_rock_b",
-   "x": -5.0,
-   "z": -34.15,
-   "yaw": 66.6,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 51.87,
-   "z": 28.6,
-   "yaw": 259.7,
-   "zone": "floe",
-   "s": 0.75
+   "x": 101.08,
+   "z": 171.89,
+   "yaw": 55.3,
+   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 105.11,
-   "z": 30.72,
-   "yaw": 54.8,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 19.35,
-   "z": -134.56,
-   "yaw": 43.0,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 16.31,
-   "z": -120.91,
-   "yaw": 187.2,
+   "x": 89.59,
+   "z": -157.54,
+   "yaw": 337.5,
    "zone": "floe",
    "s": 1.5
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 132.64,
-   "z": 247.09,
-   "yaw": 34.7,
+   "k": "floe_snow_rock_a",
+   "x": -57.3,
+   "z": -235.61,
+   "yaw": 9.9,
    "zone": "floe",
-   "s": 1.5
+   "s": 1.25
   },
   {
    "k": "floe_snow_rock_b",
+   "x": 60.11,
+   "z": -221.3,
+   "yaw": 200.6,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 73.08,
+   "z": -179.9,
+   "yaw": 202.1,
+   "zone": "floe",
+   "s": 0.75
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 48.5,
+   "z": 10.02,
+   "yaw": 12.8,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_rock_a",
    "x": 53.87,
    "z": -138.59,
    "yaw": 237.4,
    "zone": "floe",
-   "s": 0.75
+   "s": 1.25
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 83.29,
-   "z": -88.16,
-   "yaw": 193.2,
+   "k": "floe_snow_rock_b",
+   "x": 18.35,
+   "z": -170.82,
+   "yaw": 27.6,
    "zone": "floe",
-   "s": 0.75
+   "s": 1.25
   },
   {
    "k": "floe_snow_rock_a",
    "x": -20.11,
    "z": -192.84,
    "yaw": 337.8,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 148.33,
-   "z": 88.92,
-   "yaw": 321.3,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 143.42,
-   "z": 96.7,
-   "yaw": 142.8,
-   "zone": "floe",
-   "s": 1.25
+   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_a",
@@ -15140,18 +15411,19 @@
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 10.69,
-   "z": -177.88,
-   "yaw": 263.0,
+   "x": 100.45,
+   "z": 11.25,
+   "yaw": 51.9,
    "zone": "floe",
-   "s": 1.25
+   "s": 0.75
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 144.08,
-   "z": 209.49,
-   "yaw": 280.1,
-   "zone": "floe"
+   "x": 140.8,
+   "z": 98.52,
+   "yaw": 38.7,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_rock_b",
@@ -15162,357 +15434,228 @@
    "s": 1.5
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 61.24,
-   "z": -226.59,
-   "yaw": 33.8,
+   "k": "floe_snow_hill",
+   "x": 149.19,
+   "z": 219.75,
+   "yaw": 213.6,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 131.6,
-   "z": -28.19,
-   "yaw": 246.4,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 75.38,
-   "z": 41.23,
-   "yaw": 272.0,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 145.55,
-   "z": 110.43,
-   "yaw": 135.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 150.21,
-   "z": 35.54,
-   "yaw": 268.5,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 66.94,
-   "z": -68.94,
-   "yaw": 277.9,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 204.97,
-   "z": 247.63,
-   "yaw": 149.0,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 51.41,
-   "z": -221.73,
-   "yaw": 260.5,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 136.49,
-   "z": 104.36,
-   "yaw": 79.3,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 102.38,
-   "z": 177.41,
-   "yaw": 349.7,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 123.67,
-   "z": 37.36,
+   "k": "floe_snow_hill",
+   "x": 37.36,
+   "z": -174.07,
    "yaw": 41.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 81.62,
-   "z": -187.26,
-   "yaw": 197.2,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 136.51,
-   "z": -32.15,
-   "yaw": 101.3,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 110.46,
-   "z": 98.29,
-   "yaw": 255.5,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
+   "k": "floe_snow_hill",
    "x": 112.09,
    "z": 185.81,
-   "yaw": 293.5,
+   "yaw": 298.5,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 145.76,
-   "z": 125.32,
-   "yaw": 76.4,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 98.58,
-   "z": 0.43,
-   "yaw": 119.0,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 158.7,
-   "z": 131.6,
-   "yaw": 44.7,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_b",
+   "k": "floe_snow_hill",
    "x": 110.77,
    "z": 136.97,
-   "yaw": 326.8,
-   "zone": "floe",
-   "s": 0.75
+   "yaw": 253.5,
+   "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_a",
+   "k": "floe_snow_hill",
    "x": 57.39,
    "z": -158.45,
-   "yaw": 331.7,
-   "zone": "floe",
-   "s": 1.5
+   "yaw": 66.0,
+   "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
+   "k": "floe_snow_hill",
    "x": 165.64,
    "z": 221.31,
-   "yaw": 187.2,
-   "zone": "floe",
-   "s": 1.5
+   "yaw": 255.4,
+   "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_a",
+   "k": "floe_snow_hill",
    "x": -8.98,
    "z": -203.9,
-   "yaw": 230.4,
-   "zone": "floe",
-   "s": 0.75
+   "yaw": 16.7,
+   "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
+   "k": "floe_snow_hill",
    "x": 72.91,
    "z": -87.19,
-   "yaw": 118.5,
+   "yaw": 134.5,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 85.26,
-   "z": -80.43,
-   "yaw": 295.2,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 125.04,
-   "z": 28.62,
-   "yaw": 124.6,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 75.01,
-   "z": 179.67,
-   "yaw": 110.6,
+   "k": "floe_snow_hill",
+   "x": 67.66,
+   "z": 81.39,
+   "yaw": 79.7,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 190.15,
-   "z": 236.54,
-   "yaw": 31.8,
+   "k": "floe_snow_drift",
+   "x": 133.57,
+   "z": 190.15,
+   "yaw": 10.7,
    "zone": "floe",
-   "s": 1.5
+   "s": 1.25
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 46.04,
-   "z": -208.99,
-   "yaw": 74.4,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_b",
+   "k": "floe_snow_drift",
    "x": 18.55,
    "z": -216.77,
    "yaw": 214.5,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 83.82,
-   "z": -130.29,
-   "yaw": 122.1,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 61.53,
-   "z": -138.95,
-   "yaw": 76.4,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 155.02,
-   "z": 177.61,
-   "yaw": 187.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": -10.46,
-   "z": -157.86,
-   "yaw": 220.0,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 41.71,
-   "z": -181.67,
-   "yaw": 193.6,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 159.53,
-   "z": 229.96,
-   "yaw": 266.6,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 169.38,
-   "z": 138.23,
-   "yaw": 237.1,
+   "k": "floe_snow_drift",
+   "x": -10.46,
+   "z": -157.86,
+   "yaw": 184.1,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 55.5,
+   "z": -38.28,
+   "yaw": 128.0,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 126.23,
+   "z": 3.17,
+   "yaw": 32.0,
    "zone": "floe",
    "s": 1.5
   },
   {
-   "k": "floe_snow_hill",
+   "k": "floe_snow_drift",
+   "x": 33.96,
+   "z": -140.28,
+   "yaw": 257.3,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 62.6,
+   "z": 18.89,
+   "yaw": 338.0,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 96.51,
+   "z": 189.85,
+   "yaw": 294.9,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 92.36,
+   "z": 179.35,
+   "yaw": 108.0,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
    "x": 44.34,
    "z": -133.0,
    "yaw": 323.8,
-   "zone": "floe"
+   "zone": "floe",
+   "s": 1.5
   },
   {
-   "k": "floe_snow_hill",
-   "x": 71.08,
-   "z": -155.21,
-   "yaw": 232.3,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_hill",
+   "k": "floe_snow_drift",
    "x": 56.77,
    "z": 6.35,
-   "yaw": 223.2,
+   "yaw": 140.2,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_hill",
-   "x": 96.41,
-   "z": 167.36,
-   "yaw": 204.1,
+   "k": "floe_snow_drift",
+   "x": 66.62,
+   "z": -115.81,
+   "yaw": 145.8,
    "zone": "floe"
   },
   {
-   "k": "floe_snow_hill",
+   "k": "floe_snow_drift",
+   "x": 41.21,
+   "z": -205.9,
+   "yaw": 228.2,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 38.55,
+   "z": -62.22,
+   "yaw": 197.7,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
    "x": 106.15,
    "z": -12.72,
    "yaw": 48.4,
-   "zone": "floe"
+   "zone": "floe",
+   "s": 1.5
   },
   {
-   "k": "floe_snow_hill",
-   "x": 8.69,
-   "z": -198.14,
-   "yaw": 157.4,
-   "zone": "floe"
+   "k": "floe_snow_drift",
+   "x": 128.28,
+   "z": 237.17,
+   "yaw": 232.3,
+   "zone": "floe",
+   "s": 1.25
   },
   {
-   "k": "floe_snow_hill",
-   "x": 31.55,
-   "z": -33.05,
+   "k": "floe_snow_drift",
+   "x": 132.88,
+   "z": 31.55,
    "yaw": 304.4,
-   "zone": "floe"
+   "zone": "floe",
+   "s": 1.25
   },
   {
-   "k": "floe_snow_hill",
-   "x": 23.62,
-   "z": -242.38,
-   "yaw": 69.9,
-   "zone": "floe"
+   "k": "floe_snow_drift",
+   "x": 142.58,
+   "z": 186.85,
+   "yaw": 199.8,
+   "zone": "floe",
+   "s": 1.25
   },
   {
-   "k": "floe_snow_hill",
-   "x": 50.69,
-   "z": -34.43,
-   "yaw": 283.7,
+   "k": "floe_snow_drift",
+   "x": 144.02,
+   "z": 155.75,
+   "yaw": 8.1,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 35.46,
+   "z": -41.19,
+   "yaw": 299.7,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": -29.07,
-   "z": -198.82,
-   "yaw": 205.5,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 150.83,
-   "z": 246.16,
-   "yaw": 146.9,
-   "zone": "floe"
+   "x": 111.16,
+   "z": 97.79,
+   "yaw": 299.7,
+   "zone": "floe",
+   "s": 1.25
   },
   {
    "k": "floe_snow_drift",
@@ -15586,65 +15729,27 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 144.23,
-   "z": 217.75,
-   "yaw": 341.8,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 86.52,
-   "z": 187.24,
-   "yaw": 262.0,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 36.38,
-   "z": -156.58,
-   "yaw": 74.2,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
    "x": 30.7,
    "z": -44.52,
-   "yaw": 222.6,
+   "yaw": 69.4,
    "zone": "floe",
    "s": 1.25
   },
   {
    "k": "floe_snow_drift",
-   "x": 1.1,
-   "z": -124.19,
+   "x": 80.17,
+   "z": 1.1,
    "yaw": 48.1,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 75.97,
-   "z": 36.9,
-   "yaw": 320.7,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 61.45,
-   "z": -2.77,
-   "yaw": 11.3,
    "zone": "floe",
    "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 107.24,
-   "z": 117.55,
-   "yaw": 90.9,
+   "x": 133.04,
+   "z": 41.26,
+   "yaw": 234.7,
    "zone": "floe",
-   "s": 1.25
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
@@ -15664,34 +15769,34 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 127.66,
-   "z": 128.7,
-   "yaw": 222.3,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 62.35,
-   "z": 45.81,
-   "yaw": 300.6,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 112.05,
-   "z": 76.58,
-   "yaw": 60.8,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 134.03,
-   "z": 186.49,
-   "yaw": 135.7,
+   "x": 21.67,
+   "z": -131.99,
+   "yaw": 70.2,
    "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 128.7,
+   "z": 219.47,
+   "yaw": 165.5,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 65.26,
+   "z": 49.86,
+   "yaw": 234.9,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 2.8,
+   "z": -123.74,
+   "yaw": 112.7,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
@@ -15703,70 +15808,32 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 142.3,
-   "z": 248.35,
-   "yaw": 81.9,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 38.42,
-   "z": -123.76,
-   "yaw": 118.6,
+   "x": 24.37,
+   "z": -194.86,
+   "yaw": 72.9,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 124.46,
-   "z": 122.39,
-   "yaw": 47.2,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 44.09,
-   "z": -195.74,
-   "yaw": 52.1,
+   "x": -6.05,
+   "z": -157.75,
+   "yaw": 115.2,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 61.55,
-   "z": 86.95,
-   "yaw": 17.5,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 110.02,
-   "z": -26.01,
+   "x": 93.19,
+   "z": 110.02,
    "yaw": 95.6,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 74.71,
-   "z": -70.37,
-   "yaw": 42.3,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 141.14,
-   "z": 187.28,
-   "yaw": 334.6,
+   "x": -16.79,
+   "z": -214.76,
+   "yaw": 233.8,
    "zone": "floe",
    "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 70.0,
-   "z": -72.48,
-   "yaw": 171.7,
-   "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
@@ -15777,10 +15844,11 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -4.91,
-   "z": -171.03,
-   "yaw": 328.4,
-   "zone": "floe"
+   "x": 60.0,
+   "z": 2.5,
+   "yaw": 131.4,
+   "zone": "floe",
+   "s": 1.25
   },
   {
    "k": "floe_snow_drift",
@@ -15791,26 +15859,64 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -14.27,
-   "z": -215.19,
-   "yaw": 69.8,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 69.21,
-   "z": -91.4,
-   "yaw": 47.8,
+   "x": 62.09,
+   "z": -31.27,
+   "yaw": 177.0,
    "zone": "floe",
    "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 37.35,
-   "z": -198.43,
-   "yaw": 264.2,
+   "x": 76.4,
+   "z": -73.07,
+   "yaw": 180.5,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 164.84,
+   "z": 236.33,
+   "yaw": 113.6,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 86.04,
+   "z": 166.07,
+   "yaw": 258.4,
    "zone": "floe",
    "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -40.14,
+   "z": -244.74,
+   "yaw": 32.2,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 146.32,
+   "z": 133.86,
+   "yaw": 193.9,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 83.67,
+   "z": -3.39,
+   "yaw": 68.0,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 27.04,
+   "z": -25.2,
+   "yaw": 92.1,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
@@ -15821,17 +15927,16 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 96.78,
-   "z": 118.22,
-   "yaw": 229.7,
-   "zone": "floe",
-   "s": 1.25
+   "x": 69.07,
+   "z": -72.41,
+   "yaw": 255.6,
+   "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 145.47,
-   "z": 158.52,
-   "yaw": 158.8,
+   "x": 109.9,
+   "z": 23.37,
+   "yaw": 284.7,
    "zone": "floe",
    "s": 1.5
   },
@@ -15889,86 +15994,71 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 92.38,
-   "z": -66.68,
-   "yaw": 318.6,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 52.35,
-   "z": -96.06,
-   "yaw": 171.5,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 174.56,
-   "z": 217.6,
-   "yaw": 235.7,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 31.61,
-   "z": -137.52,
-   "yaw": 195.1,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 79.94,
-   "z": 161.31,
-   "yaw": 248.4,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 77.43,
-   "z": -73.85,
-   "yaw": 39.2,
+   "x": 57.25,
+   "z": -1.1,
+   "yaw": 93.7,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 144.83,
-   "z": 137.38,
-   "yaw": 253.9,
-   "zone": "floe"
+   "x": 129.57,
+   "z": 154.09,
+   "yaw": 251.6,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 5.56,
-   "z": -118.88,
-   "yaw": 299.4,
+   "x": 41.92,
+   "z": -195.05,
+   "yaw": 70.0,
    "zone": "floe",
    "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 140.0,
+   "z": 165.11,
+   "yaw": 273.2,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 74.4,
+   "z": -60.98,
+   "yaw": 80.8,
+   "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
    "x": 78.94,
    "z": 50.19,
-   "yaw": 122.2,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 125.43,
-   "z": 144.19,
-   "yaw": 92.2,
+   "yaw": 53.6,
    "zone": "floe",
    "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 10.13,
-   "z": -49.62,
-   "yaw": 157.7,
+   "x": 141.82,
+   "z": 111.26,
+   "yaw": 7.5,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 78.95,
+   "z": 94.07,
+   "yaw": 243.2,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 99.39,
+   "z": -0.94,
+   "yaw": 322.9,
    "zone": "floe",
    "s": 1.25
   },
@@ -15976,23 +16066,40 @@
    "k": "floe_snow_drift",
    "x": 41.64,
    "z": -15.9,
-   "yaw": 16.1,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -65.57,
-   "z": -245.44,
-   "yaw": 168.3,
+   "yaw": 46.2,
    "zone": "floe",
    "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 128.18,
-   "z": 56.82,
-   "yaw": 83.8,
+   "x": -65.57,
+   "z": -245.44,
+   "yaw": 258.1,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 130.34,
+   "z": 160.6,
+   "yaw": 164.5,
    "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 99.89,
+   "z": 156.95,
+   "yaw": 214.4,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 163.69,
+   "z": 192.27,
+   "yaw": 104.1,
+   "zone": "floe",
+   "s": 1.25
   },
   {
    "k": "floe_snow_drift",
@@ -16020,9 +16127,9 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 124.56,
-   "z": 167.27,
-   "yaw": 351.2,
+   "x": 133.59,
+   "z": 243.73,
+   "yaw": 10.9,
    "zone": "floe",
    "s": 1.5
   },
@@ -16036,77 +16143,116 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 116.39,
-   "z": -46.62,
-   "yaw": 115.8,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 71.36,
-   "z": 184.35,
-   "yaw": 197.1,
+   "x": 78.68,
+   "z": 13.68,
+   "yaw": 2.5,
    "zone": "floe",
    "s": 1.25
   },
   {
    "k": "floe_snow_drift",
-   "x": 172.87,
-   "z": 240.89,
-   "yaw": 124.1,
+   "x": 58.03,
+   "z": -175.77,
+   "yaw": 228.2,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 67.88,
-   "z": 124.81,
-   "yaw": 183.6,
+   "x": 116.39,
+   "z": -46.62,
+   "yaw": 97.9,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 23.71,
+   "z": -244.67,
+   "yaw": 81.7,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": -9.02,
+   "z": -154.16,
+   "yaw": 306.4,
+   "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 78.36,
+   "z": 43.67,
+   "yaw": 127.3,
+   "zone": "floe",
+   "s": 1.5
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 59.13,
+   "z": -45.26,
+   "yaw": 118.5,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
    "x": 45.41,
    "z": 18.07,
-   "yaw": 140.8,
+   "yaw": 38.4,
    "zone": "floe",
    "s": 1.5
   },
   {
    "k": "floe_snow_drift",
-   "x": 60.58,
-   "z": -128.23,
-   "yaw": 314.8,
-   "zone": "floe",
-   "s": 1.25
+   "x": 147.22,
+   "z": 126.01,
+   "yaw": 87.7,
+   "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 16.24,
-   "z": -68.24,
-   "yaw": 84.0,
-   "zone": "floe"
+   "x": 112.44,
+   "z": 67.05,
+   "yaw": 277.3,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
    "x": 115.95,
    "z": 168.76,
-   "yaw": 105.6,
+   "yaw": 129.2,
    "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
    "x": 64.32,
    "z": -37.16,
-   "yaw": 229.1,
-   "zone": "floe",
-   "s": 1.5
+   "yaw": 102.0,
+   "zone": "floe"
   },
   {
    "k": "floe_snow_drift",
-   "x": 78.31,
-   "z": 152.45,
-   "yaw": 198.4,
+   "x": -4.42,
+   "z": -245.48,
+   "yaw": 130.1,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 52.21,
+   "z": -187.71,
+   "yaw": 5.6,
    "zone": "floe"
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 25.62,
+   "z": -140.26,
+   "yaw": 264.8,
+   "zone": "floe",
+   "s": 1.5
   },
   {
    "k": "floe_snow_drift",
@@ -16133,25 +16279,25 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 9.81,
-   "z": -23.73,
-   "yaw": 125.3,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 150.43,
-   "z": 162.05,
-   "yaw": 22.1,
+   "x": 55.39,
+   "z": -10.06,
+   "yaw": 322.5,
    "zone": "floe",
    "s": 1.25
   },
   {
    "k": "floe_snow_drift",
-   "x": 111.16,
-   "z": 131.75,
-   "yaw": 68.2,
+   "x": 85.25,
+   "z": 84.54,
+   "yaw": 11.8,
+   "zone": "floe",
+   "s": 1.25
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 172.69,
+   "z": 239.32,
+   "yaw": 187.1,
    "zone": "floe"
   },
   {
@@ -16192,172 +16338,21 @@
    "zone": "floe"
   },
   {
-   "k": "floe_snow_drift",
-   "x": -28.57,
-   "z": -211.99,
-   "yaw": 144.2,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 115.81,
-   "z": 128.34,
-   "yaw": 84.1,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -38.7,
-   "z": -210.5,
-   "yaw": 313.6,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 89.21,
-   "z": 10.12,
-   "yaw": 251.5,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 21.85,
-   "z": -114.02,
-   "yaw": 348.0,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -32.84,
-   "z": -228.14,
-   "yaw": 156.8,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 54.3,
-   "z": 65.7,
-   "yaw": 12.8,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 106.21,
-   "z": 147.19,
-   "yaw": 28.4,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 64.0,
-   "z": -164.04,
-   "yaw": 32.2,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 5.07,
-   "z": -171.49,
-   "yaw": 183.4,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 163.34,
-   "z": 245.32,
-   "yaw": 192.2,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 51.34,
-   "z": 13.83,
-   "yaw": 186.7,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 117.39,
-   "z": 223.35,
-   "yaw": 35.3,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 90.88,
-   "z": 68.99,
-   "yaw": 244.1,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 42.16,
-   "z": -239.6,
-   "yaw": 230.9,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 109.03,
-   "z": -32.56,
-   "yaw": 209.8,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 167.22,
-   "z": 230.0,
-   "yaw": 138.8,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 123.73,
-   "z": -21.24,
-   "yaw": 50.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 72.04,
-   "z": -55.58,
-   "yaw": 270.8,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -42.95,
-   "z": -17.1,
-   "yaw": 211.7,
+   "k": "floe_ice_plate_b",
+   "x": -22.56,
+   "z": 52.04,
+   "yaw": 0.9,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -81.17,
-   "z": -189.15,
-   "yaw": 260.4,
+   "x": -134.1,
+   "z": -226.71,
+   "yaw": 123.3,
    "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -39.11,
-   "z": 98.41,
-   "yaw": 62.6,
-   "zone": "drift",
-   "s": 0.75,
+   "s": 1.5,
    "y": 10.0
   },
   {
@@ -16366,6 +16361,25 @@
    "z": -44.21,
    "yaw": 329.2,
    "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -58.86,
+   "z": 214.53,
+   "yaw": 223.2,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -46.98,
+   "z": -101.57,
+   "yaw": 58.4,
+   "zone": "drift",
+   "s": 1.5,
    "y": 10.0
   },
   {
@@ -16420,27 +16434,11 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -21.75,
-   "z": 51.19,
-   "yaw": 7.9,
+   "x": -43.92,
+   "z": 121.85,
+   "yaw": 196.3,
    "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -44.08,
-   "z": -27.84,
-   "yaw": 342.6,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -47.93,
-   "z": -103.66,
-   "yaw": 101.6,
-   "zone": "drift",
-   "s": 1.5,
+   "s": 0.75,
    "y": 10.0
   },
   {
@@ -16449,6 +16447,23 @@
    "z": -37.64,
    "yaw": 81.7,
    "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -48.6,
+   "z": -105.54,
+   "yaw": 204.8,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -74.99,
+   "z": -182.27,
+   "yaw": 286.1,
+   "zone": "drift",
+   "s": 1.5,
    "y": 10.0
   },
   {
@@ -16790,64 +16805,81 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -42.2,
-   "z": 120.31,
-   "yaw": 9.0,
+   "k": "floe_ice_plate_b",
+   "x": -31.66,
+   "z": 44.38,
+   "yaw": 268.1,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -37.64,
-   "z": 91.11,
-   "yaw": 58.3,
+   "x": -39.81,
+   "z": -15.88,
+   "yaw": 196.8,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -59.93,
+   "z": -144.91,
+   "yaw": 61.4,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -108.5,
+   "z": -196.14,
+   "yaw": 80.3,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -33.24,
+   "z": 178.63,
+   "yaw": 345.7,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
+   "k": "floe_ice_plate_b",
    "x": -114.78,
    "z": -204.51,
    "yaw": 37.7,
    "zone": "drift",
+   "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -143.98,
-   "z": -238.24,
-   "yaw": 170.1,
+   "x": -36.83,
+   "z": 40.41,
+   "yaw": 158.5,
    "zone": "drift",
    "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -38.45,
+   "z": 98.78,
+   "yaw": 300.1,
+   "zone": "drift",
+   "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -32.63,
-   "z": 43.68,
-   "yaw": 157.5,
+   "x": -40.29,
+   "z": 196.56,
+   "yaw": 64.2,
    "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -39.25,
-   "z": -73.73,
-   "yaw": 122.1,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -69.75,
-   "z": -183.81,
-   "yaw": 284.8,
-   "zone": "drift",
-   "s": 1.5,
    "y": 10.0
   },
   {
@@ -16856,33 +16888,148 @@
    "z": -122.32,
    "yaw": 80.5,
    "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -73.79,
-   "z": -183.44,
-   "yaw": 319.3,
-   "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -53.51,
-   "z": 0.39,
-   "yaw": 82.4,
+   "x": -36.39,
+   "z": 93.36,
+   "yaw": 300.1,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -44.76,
+   "z": 67.65,
+   "yaw": 117.8,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -149.53,
+   "z": -227.19,
+   "yaw": 199.0,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -162.05,
+   "z": -230.52,
+   "yaw": 186.3,
    "zone": "drift",
    "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -156.65,
-   "z": -232.96,
-   "yaw": 105.2,
+   "x": -51.59,
+   "z": 3.06,
+   "yaw": 280.1,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -56.4,
+   "z": -73.98,
+   "yaw": 54.8,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -89.62,
+   "z": -186.22,
+   "yaw": 2.9,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -65.76,
+   "z": 184.27,
+   "yaw": 208.3,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -62.36,
+   "z": -13.08,
+   "yaw": 122.0,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -72.69,
+   "z": -143.13,
+   "yaw": 194.9,
    "zone": "drift",
    "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -60.05,
+   "z": -82.67,
+   "yaw": 37.9,
+   "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -59.99,
+   "z": -162.16,
+   "yaw": 66.8,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -48.88,
+   "z": 112.17,
+   "yaw": 312.6,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -59.91,
+   "z": -66.02,
+   "yaw": 7.5,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -77.89,
+   "z": 215.51,
+   "yaw": 4.2,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -69.19,
+   "z": 235.89,
+   "yaw": 83.9,
+   "zone": "drift",
+   "s": 2.0,
    "y": 10.0
   },
   {
@@ -16913,38 +17060,12 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -36.36,
-   "z": 37.92,
-   "yaw": 101.3,
+   "k": "floe_ice_plate_b",
+   "x": -68.9,
+   "z": -124.78,
+   "yaw": 210.9,
    "zone": "drift",
    "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -69.2,
-   "z": 210.84,
-   "yaw": 188.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -114.96,
-   "z": -198.82,
-   "yaw": 218.2,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -64.9,
-   "z": 121.72,
-   "yaw": 130.4,
-   "zone": "drift",
-   "s": 2.0,
    "y": 10.0
   },
   {
@@ -16953,34 +17074,60 @@
    "z": -249.65,
    "yaw": 50.3,
    "zone": "drift",
-   "s": 1.5,
+   "s": 1.25,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_b",
+   "k": "floe_ice_plate_a",
+   "x": -41.35,
+   "z": 54.36,
+   "yaw": 177.9,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
    "x": -54.79,
    "z": 42.6,
    "yaw": 235.9,
    "zone": "drift",
-   "s": 1.25,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -51.47,
-   "z": -73.96,
-   "yaw": 195.2,
+   "k": "floe_ice_plate_a",
+   "x": -50.91,
+   "z": 162.9,
+   "yaw": 290.4,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -28.73,
+   "z": 70.74,
+   "yaw": 169.1,
    "zone": "drift",
    "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -73.71,
-   "z": -123.11,
-   "yaw": 143.3,
+   "x": -154.33,
+   "z": -220.49,
+   "yaw": 240.1,
    "zone": "drift",
    "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -58.32,
+   "z": 23.7,
+   "yaw": 71.4,
+   "zone": "drift",
+   "s": 2.0,
    "y": 10.0
   },
   {
@@ -17020,28 +17167,28 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -153.03,
-   "z": -222.91,
-   "yaw": 307.9,
+   "k": "floe_ice_plate_b",
+   "x": -69.18,
+   "z": 247.29,
+   "yaw": 36.4,
    "zone": "drift",
-   "s": 1.25,
+   "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -35.68,
-   "z": 48.7,
-   "yaw": 68.0,
+   "x": -42.47,
+   "z": 81.23,
+   "yaw": 350.4,
    "zone": "drift",
-   "s": 0.75,
+   "s": 1.5,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -58.0,
-   "z": -74.82,
-   "yaw": 174.4,
+   "k": "floe_ice_plate_b",
+   "x": -98.89,
+   "z": -188.87,
+   "yaw": 196.7,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
@@ -17090,10 +17237,11 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -73.28,
-   "z": 230.94,
-   "yaw": 52.9,
+   "x": -69.75,
+   "z": -151.8,
+   "yaw": 256.0,
    "zone": "drift",
+   "s": 1.25,
    "y": 10.0
   },
   {
@@ -17106,65 +17254,20 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -74.19,
-   "z": -144.49,
-   "yaw": 30.2,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -89.38,
-   "z": -171.42,
-   "yaw": 205.8,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
    "k": "floe_ice_plate_b",
-   "x": -60.3,
-   "z": -111.97,
-   "yaw": 289.9,
+   "x": -132.16,
+   "z": -203.17,
+   "yaw": 82.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -115.1,
+   "z": -187.12,
+   "yaw": 78.3,
    "zone": "drift",
    "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -46.45,
-   "z": 101.05,
-   "yaw": 124.0,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -137.05,
-   "z": -228.75,
-   "yaw": 154.5,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -151.15,
-   "z": -236.75,
-   "yaw": 69.6,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -59.07,
-   "z": -14.86,
-   "yaw": 251.5,
-   "zone": "drift",
    "y": 10.0
   },
   {
@@ -17195,55 +17298,55 @@
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -42.97,
-   "z": -66.69,
-   "yaw": 259.9,
+   "x": -44.0,
+   "z": -18.27,
+   "yaw": 244.8,
    "zone": "drift",
-   "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -59.16,
-   "z": -162.37,
-   "yaw": 168.1,
+   "x": -46.97,
+   "z": 147.82,
+   "yaw": 199.4,
    "zone": "drift",
-   "s": 1.5,
+   "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -49.15,
-   "z": 139.48,
-   "yaw": 183.1,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -42.97,
-   "z": 88.12,
-   "yaw": 88.3,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -61.26,
-   "z": 99.56,
-   "yaw": 255.2,
+   "x": -66.69,
+   "z": -91.74,
+   "yaw": 24.9,
    "zone": "drift",
    "s": 1.25,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -127.29,
-   "z": -200.18,
-   "yaw": 330.1,
+   "k": "floe_ice_plate_b",
+   "x": -154.53,
+   "z": -236.12,
+   "yaw": 184.7,
    "zone": "drift",
-   "s": 0.75,
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -47.19,
+   "z": 128.4,
+   "yaw": 230.2,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -105.84,
+   "z": -184.67,
+   "yaw": 203.2,
+   "zone": "drift",
+   "s": 1.25,
    "y": 10.0
   },
   {
@@ -17255,30 +17358,12 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -116.1,
-   "z": -189.76,
-   "yaw": 171.2,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -51.85,
-   "z": 102.7,
-   "yaw": 126.2,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
    "k": "floe_ice_plate_a",
-   "x": -93.4,
-   "z": -194.69,
-   "yaw": 80.1,
+   "x": -66.16,
+   "z": -49.82,
+   "yaw": 64.8,
    "zone": "drift",
-   "s": 2.0,
+   "s": 1.25,
    "y": 10.0
   },
   {
@@ -17287,57 +17372,32 @@
    "z": -213.5,
    "yaw": 70.7,
    "zone": "drift",
-   "s": 1.25,
+   "s": 0.75,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -48.36,
-   "z": 14.64,
-   "yaw": 213.8,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -51.8,
-   "z": 110.35,
-   "yaw": 120.3,
+   "k": "floe_ice_plate_b",
+   "x": -44.15,
+   "z": 149.94,
+   "yaw": 167.9,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -37.44,
-   "z": 65.03,
-   "yaw": 76.2,
+   "x": -63.48,
+   "z": 124.35,
+   "yaw": 136.8,
    "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -53.56,
-   "z": 87.23,
-   "yaw": 272.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -60.02,
-   "z": 131.77,
-   "yaw": 40.9,
-   "zone": "drift",
-   "s": 1.25,
+   "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -50.62,
-   "z": 184.45,
-   "yaw": 173.8,
+   "x": -56.97,
+   "z": -117.57,
+   "yaw": 332.1,
    "zone": "drift",
    "s": 2.0,
    "y": 10.0
@@ -17352,73 +17412,29 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -72.18,
-   "z": 245.06,
-   "yaw": 122.7,
+   "x": -30.68,
+   "z": 155.56,
+   "yaw": 304.3,
    "zone": "drift",
+   "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -60.85,
-   "z": -34.55,
-   "yaw": 334.5,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -67.11,
-   "z": 236.99,
-   "yaw": 196.9,
+   "x": -63.18,
+   "z": -37.64,
+   "yaw": 99.8,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -52.13,
-   "z": 150.03,
-   "yaw": 230.3,
+   "x": -39.8,
+   "z": 88.68,
+   "yaw": 225.4,
    "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -78.52,
-   "z": -119.09,
-   "yaw": 342.1,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -52.24,
-   "z": -57.42,
-   "yaw": 58.4,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -74.49,
-   "z": -174.9,
-   "yaw": 243.8,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -24.95,
-   "z": 62.99,
-   "yaw": 18.5,
-   "zone": "drift",
-   "s": 1.5,
+   "s": 0.75,
    "y": 10.0
   },
   {
@@ -17440,10 +17456,55 @@
   },
   {
    "k": "floe_ice_plate_b",
+   "x": -59.18,
+   "z": 99.39,
+   "yaw": 115.2,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -159.55,
+   "z": -246.43,
+   "yaw": 109.6,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -64.74,
+   "z": -166.66,
+   "yaw": 356.2,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
    "x": -140.03,
    "z": -223.15,
    "yaw": 82.5,
    "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -77.07,
+   "z": -168.66,
+   "yaw": 43.7,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -21.27,
+   "z": 74.42,
+   "yaw": 27.1,
+   "zone": "drift",
+   "s": 0.75,
    "y": 10.0
   },
   {
@@ -17463,11 +17524,12 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -110.79,
-   "z": -186.7,
-   "yaw": 21.8,
+   "k": "floe_ice_plate_b",
+   "x": -51.89,
+   "z": 190.31,
+   "yaw": 289.1,
    "zone": "drift",
+   "s": 0.75,
    "y": 10.0
   },
   {
@@ -17489,11 +17551,29 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -38.72,
-   "z": -13.96,
-   "yaw": 298.9,
+   "k": "floe_ice_plate_b",
+   "x": -79.25,
+   "z": -173.99,
+   "yaw": 142.0,
    "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -60.6,
+   "z": -100.81,
+   "yaw": 78.3,
+   "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -84.5,
+   "z": -124.49,
+   "yaw": 169.9,
+   "zone": "drift",
+   "s": 2.0,
    "y": 10.0
   },
   {
@@ -17502,75 +17582,57 @@
    "z": -65.0,
    "yaw": 337.8,
    "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -137.77,
-   "z": -198.62,
-   "yaw": 147.8,
-   "zone": "drift",
    "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -43.59,
-   "z": 50.5,
-   "yaw": 269.2,
+   "x": -43.14,
+   "z": -84.68,
+   "yaw": 327.1,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -66.9,
-   "z": -60.76,
-   "yaw": 51.0,
+   "x": -47.6,
+   "z": -77.89,
+   "yaw": 77.0,
    "zone": "drift",
-   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -69.13,
+   "z": -182.63,
+   "yaw": 253.0,
+   "zone": "drift",
+   "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -59.85,
-   "z": -41.27,
-   "yaw": 48.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -28.57,
-   "z": 74.79,
-   "yaw": 82.3,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -69.71,
-   "z": -28.31,
-   "yaw": 268.1,
+   "x": -95.9,
+   "z": -172.42,
+   "yaw": 61.0,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -102.68,
-   "z": -178.48,
-   "yaw": 176.5,
+   "x": -52.45,
+   "z": 92.36,
+   "yaw": 81.3,
    "zone": "drift",
-   "s": 0.75,
+   "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -140.98,
-   "z": -215.98,
-   "yaw": 340.6,
+   "x": -57.68,
+   "z": 132.11,
+   "yaw": 148.5,
    "zone": "drift",
    "y": 10.0
   },
@@ -17611,11 +17673,29 @@
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -32.61,
-   "z": 61.21,
-   "yaw": 264.0,
+   "x": -52.46,
+   "z": 149.74,
+   "yaw": 100.9,
+   "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -58.16,
+   "z": -58.24,
+   "yaw": 315.6,
    "zone": "drift",
    "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -68.29,
+   "z": 188.94,
+   "yaw": 4.4,
+   "zone": "drift",
+   "s": 0.75,
    "y": 10.0
   },
   {
@@ -17628,19 +17708,19 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -35.69,
-   "z": 178.59,
-   "yaw": 88.7,
+   "k": "floe_ice_plate_a",
+   "x": -78.85,
+   "z": -142.4,
+   "yaw": 32.1,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -72.72,
-   "z": 223.26,
-   "yaw": 190.2,
+   "x": -117.6,
+   "z": -196.22,
+   "yaw": 299.8,
    "zone": "drift",
    "s": 2.0,
    "y": 10.0
@@ -17651,6 +17731,15 @@
    "z": -138.47,
    "yaw": 68.3,
    "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -73.09,
+   "z": -170.3,
+   "yaw": 264.4,
+   "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
@@ -17660,37 +17749,28 @@
    "z": -157.72,
    "yaw": 335.5,
    "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -71.31,
-   "z": 205.29,
-   "yaw": 189.1,
-   "zone": "drift",
-   "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -59.16,
-   "z": 184.87,
-   "yaw": 29.3,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -100.1,
-   "z": -189.6,
-   "yaw": 297.8,
+   "x": -41.94,
+   "z": -71.31,
+   "yaw": 117.0,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_b",
+   "k": "floe_ice_plate_a",
+   "x": -166.31,
+   "z": -242.12,
+   "yaw": 63.0,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
    "x": -40.27,
    "z": 44.93,
    "yaw": 316.0,
@@ -17699,12 +17779,37 @@
    "y": 10.0
   },
   {
+   "k": "floe_ice_plate_a",
+   "x": -45.99,
+   "z": 49.99,
+   "yaw": 252.5,
+   "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
    "k": "floe_ice_plate_b",
-   "x": -61.71,
-   "z": 24.3,
-   "yaw": 239.8,
+   "x": -87.9,
+   "z": 236.3,
+   "yaw": 47.4,
    "zone": "drift",
    "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -75.19,
+   "z": 245.61,
+   "yaw": 190.1,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -71.47,
+   "z": 205.62,
+   "yaw": 340.4,
+   "zone": "drift",
    "y": 10.0
   },
   {
@@ -17718,20 +17823,60 @@
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -59.24,
-   "z": -91.5,
-   "yaw": 155.0,
+   "x": -28.32,
+   "z": 62.31,
+   "yaw": 40.8,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -87.82,
+   "z": -194.49,
+   "yaw": 118.5,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -50.82,
+   "z": -23.88,
+   "yaw": 351.0,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -65.54,
-   "z": -118.32,
-   "yaw": 150.2,
+   "k": "floe_ice_plate_b",
+   "x": -55.51,
+   "z": -48.66,
+   "yaw": 121.4,
    "zone": "drift",
-   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -65.76,
+   "z": -41.45,
+   "yaw": 244.9,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -47.07,
+   "z": 85.48,
+   "yaw": 326.1,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -74.62,
+   "z": 200.38,
+   "yaw": 106.7,
+   "zone": "drift",
    "y": 10.0
   },
   {
@@ -17762,125 +17907,127 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -49.49,
-   "z": 82.81,
-   "yaw": 205.0,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -83.81,
-   "z": -131.27,
-   "yaw": 204.6,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -56.26,
-   "z": -118.91,
-   "yaw": 311.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -50.6,
-   "z": 133.25,
-   "yaw": 294.2,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -92.96,
-   "z": -186.0,
-   "yaw": 237.1,
+   "x": -99.29,
+   "z": -179.9,
+   "yaw": 260.2,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
+   "x": -34.85,
+   "z": 53.06,
+   "yaw": 56.5,
+   "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -53.08,
+   "z": 141.72,
+   "yaw": 157.5,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
    "x": -45.58,
    "z": -12.38,
    "yaw": 223.6,
    "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -90.62,
+   "z": -180.02,
+   "yaw": 118.3,
+   "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -42.9,
-   "z": 196.78,
-   "yaw": 232.2,
+   "x": -52.14,
+   "z": -18.92,
+   "yaw": 185.1,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -68.42,
+   "z": -116.45,
+   "yaw": 215.5,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -55.06,
+   "z": -94.5,
+   "yaw": 165.7,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -55.34,
+   "z": 185.81,
+   "yaw": 190.1,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -51.36,
+   "z": 100.53,
+   "yaw": 234.1,
    "zone": "drift",
    "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -152.76,
-   "z": -242.9,
-   "yaw": 70.9,
+   "x": -156.91,
+   "z": -227.26,
+   "yaw": 97.7,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -48.25,
-   "z": -93.02,
-   "yaw": 63.4,
+   "x": -137.64,
+   "z": -211.56,
+   "yaw": 72.0,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -46.43,
+   "z": 179.69,
+   "yaw": 106.6,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -64.97,
-   "z": -46.07,
-   "yaw": 119.2,
+   "x": -46.82,
+   "z": -7.48,
+   "yaw": 133.4,
    "zone": "drift",
    "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -84.81,
-   "z": 222.34,
-   "yaw": 46.0,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -65.03,
-   "z": -125.7,
-   "yaw": 284.3,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -48.14,
-   "z": -86.14,
-   "yaw": 282.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -67.78,
-   "z": -164.49,
-   "yaw": 117.8,
-   "zone": "drift",
-   "s": 1.25,
    "y": 10.0
   },
   {
@@ -17894,28 +18041,45 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -85.47,
-   "z": 242.22,
-   "yaw": 328.4,
+   "x": -76.45,
+   "z": 225.98,
+   "yaw": 299.3,
+   "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -69.4,
+   "z": 213.26,
+   "yaw": 90.3,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -70.34,
-   "z": -133.33,
-   "yaw": 18.0,
+   "x": -40.57,
+   "z": 58.4,
+   "yaw": 283.9,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -52.76,
-   "z": 95.84,
-   "yaw": 285.6,
+   "x": -79.74,
+   "z": -115.62,
+   "yaw": 118.1,
    "zone": "drift",
-   "s": 1.25,
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -85.79,
+   "z": 246.65,
+   "yaw": 242.6,
+   "zone": "drift",
    "y": 10.0
   },
   {
@@ -17924,40 +18088,67 @@
    "z": 51.94,
    "yaw": 132.0,
    "zone": "drift",
+   "s": 0.75,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -37.24,
-   "z": 173.65,
-   "yaw": 25.2,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -42.92,
-   "z": 59.06,
-   "yaw": 297.3,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -45.76,
-   "z": -79.21,
-   "yaw": 221.7,
+   "k": "floe_ice_plate_a",
+   "x": -41.79,
+   "z": 140.05,
+   "yaw": 277.1,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -57.15,
-   "z": -45.81,
-   "yaw": 198.2,
+   "x": -73.77,
+   "z": -153.95,
+   "yaw": 7.8,
    "zone": "drift",
    "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -64.99,
+   "z": -69.88,
+   "yaw": 297.6,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -67.37,
+   "z": -136.18,
+   "yaw": 180.5,
+   "zone": "drift",
+   "s": 1.25,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -46.03,
+   "z": 97.91,
+   "yaw": 231.7,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -63.25,
+   "z": -152.87,
+   "yaw": 85.7,
+   "zone": "drift",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -60.83,
+   "z": 183.92,
+   "yaw": 338.1,
+   "zone": "drift",
    "y": 10.0
   },
   {
@@ -17988,44 +18179,17 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -43.15,
-   "z": -88.31,
-   "yaw": 275.6,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -57.93,
-   "z": 212.9,
-   "yaw": 249.8,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -28.77,
-   "z": 152.53,
-   "yaw": 32.1,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -162.86,
-   "z": -234.53,
-   "yaw": 54.2,
+   "x": -41.35,
+   "z": 63.79,
+   "yaw": 272.4,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -98.07,
-   "z": -183.04,
-   "yaw": 203.0,
+   "x": -57.38,
+   "z": -110.81,
+   "yaw": 37.0,
    "zone": "drift",
    "s": 0.75,
    "y": 10.0
@@ -18036,205 +18200,754 @@
    "z": -11.46,
    "yaw": 136.5,
    "zone": "drift",
-   "s": 1.5,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
+   "k": "floe_ice_plate_b",
    "x": -132.6,
    "z": -194.8,
    "yaw": 121.7,
    "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -56.55,
-   "z": 114.8,
-   "yaw": 109.1,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -159.43,
-   "z": -243.04,
-   "yaw": 101.2,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -79.56,
-   "z": -160.06,
-   "yaw": 358.9,
-   "zone": "drift",
-   "s": 0.75,
+   "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -60.95,
-   "z": -68.0,
-   "yaw": 133.9,
+   "x": -89.77,
+   "z": -94.85,
+   "yaw": 52.3,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -109.78,
-   "z": -175.89,
-   "yaw": 224.0,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -46.01,
-   "z": 127.64,
-   "yaw": 50.5,
+   "x": -71.46,
+   "z": 45.61,
+   "yaw": 292.6,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -95.68,
-   "z": -172.86,
-   "yaw": 286.0,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -61.09,
-   "z": -25.41,
-   "yaw": 296.0,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -53.69,
-   "z": -69.9,
-   "yaw": 1.3,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -78.51,
-   "z": -137.33,
-   "yaw": 136.8,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -61.85,
-   "z": 105.35,
-   "yaw": 345.7,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -62.91,
-   "z": -54.45,
-   "yaw": 225.7,
-   "zone": "drift",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -62.23,
-   "z": 14.41,
-   "yaw": 211.6,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -59.04,
-   "z": -57.52,
-   "yaw": 3.5,
-   "zone": "drift",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -53.08,
-   "z": 7.54,
-   "yaw": 122.0,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -187.59,
-   "z": -180.12,
-   "yaw": 308.4,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -97.78,
-   "z": -154.1,
-   "yaw": 83.4,
+   "x": -96.66,
+   "z": 228.2,
+   "yaw": 339.0,
    "zone": "drift",
    "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -74.01,
-   "z": 145.73,
-   "yaw": 283.9,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -177.55,
-   "z": -238.58,
-   "yaw": 51.2,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -127.87,
-   "z": -56.58,
-   "yaw": 104.1,
+   "x": -75.05,
+   "z": 81.26,
+   "yaw": 134.0,
    "zone": "drift",
    "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -105.06,
-   "z": 0.99,
-   "yaw": 337.1,
+   "x": -90.45,
+   "z": 4.62,
+   "yaw": 40.7,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -115.15,
+   "z": 116.2,
+   "yaw": 248.2,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -103.12,
+   "z": 169.3,
+   "yaw": 67.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -196.2,
+   "z": -177.96,
+   "yaw": 236.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -150.95,
+   "z": -204.47,
+   "yaw": 30.8,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -90.66,
+   "z": 194.29,
+   "yaw": 80.2,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -147.83,
+   "z": -167.27,
+   "yaw": 125.7,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -76.67,
+   "z": 53.1,
+   "yaw": 318.7,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -129.45,
+   "z": -159.53,
+   "yaw": 64.8,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -77.37,
+   "z": 110.63,
+   "yaw": 193.9,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -153.59,
-   "z": -183.91,
-   "yaw": 149.5,
+   "x": -110.55,
+   "z": 191.28,
+   "yaw": 305.7,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -107.31,
+   "z": -93.8,
+   "yaw": 1.7,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -133.7,
+   "z": 199.79,
+   "yaw": 270.8,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -226.9,
+   "z": -229.24,
+   "yaw": 151.1,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -98.14,
+   "z": -13.68,
+   "yaw": 152.6,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -57.77,
+   "z": 67.84,
+   "yaw": 295.9,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -128.97,
+   "z": 135.61,
+   "yaw": 39.2,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -96.69,
+   "z": 107.88,
+   "yaw": 304.5,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -117.71,
+   "z": 70.29,
+   "yaw": 111.0,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -118.0,
+   "z": -109.71,
+   "yaw": 180.7,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -88.03,
+   "z": -74.33,
+   "yaw": 83.8,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -65.04,
+   "z": 34.38,
+   "yaw": 341.8,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -195.41,
+   "z": -243.14,
+   "yaw": 111.0,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -109.22,
+   "z": -148.37,
+   "yaw": 291.4,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -179.87,
+   "z": -179.47,
+   "yaw": 52.7,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -124.59,
+   "z": 220.68,
+   "yaw": 296.2,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -76.09,
+   "z": 18.25,
+   "yaw": 120.8,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -72.42,
+   "z": 173.35,
+   "yaw": 58.9,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -151.94,
+   "z": -183.96,
+   "yaw": 349.7,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -126.52,
+   "z": 27.11,
+   "yaw": 215.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -145.21,
+   "z": -118.06,
+   "yaw": 295.1,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -84.77,
+   "z": 173.15,
+   "yaw": 271.2,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -167.08,
+   "z": -137.36,
+   "yaw": 71.5,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -72.48,
+   "z": -81.34,
+   "yaw": 335.6,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -176.89,
+   "z": -203.99,
+   "yaw": 42.7,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -119.88,
+   "z": 34.38,
+   "yaw": 195.9,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -128.31,
+   "z": 186.29,
+   "yaw": 125.2,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -117.49,
+   "z": -10.14,
+   "yaw": 326.8,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -71.91,
+   "z": 157.09,
+   "yaw": 95.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -99.5,
+   "z": 33.91,
+   "yaw": 96.9,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -120.52,
+   "z": 177.83,
+   "yaw": 156.3,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -111.06,
+   "z": 125.73,
+   "yaw": 239.7,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -94.81,
+   "z": -45.57,
+   "yaw": 219.0,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -98.7,
+   "z": -61.39,
+   "yaw": 169.8,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -116.24,
+   "z": -32.88,
+   "yaw": 295.4,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -140.29,
+   "z": -181.12,
+   "yaw": 166.2,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -81.43,
+   "z": 103.27,
+   "yaw": 2.9,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -94.07,
+   "z": -163.18,
+   "yaw": 198.5,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -99.42,
+   "z": -74.97,
+   "yaw": 128.9,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -152.04,
+   "z": -148.12,
+   "yaw": 3.3,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -89.3,
+   "z": -106.4,
+   "yaw": 224.8,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -81.4,
+   "z": 60.37,
+   "yaw": 58.6,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -87.51,
+   "z": 35.97,
+   "yaw": 78.7,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -144.2,
+   "z": -103.93,
+   "yaw": 229.5,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -111.14,
+   "z": 100.22,
+   "yaw": 162.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -183.31,
+   "z": -232.81,
+   "yaw": 340.2,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -86.61,
+   "z": 87.4,
+   "yaw": 236.7,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -104.08,
+   "z": 23.42,
+   "yaw": 325.0,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -115.76,
+   "z": -166.62,
+   "yaw": 192.5,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -95.42,
+   "z": 157.09,
+   "yaw": 51.3,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -201.6,
+   "z": -188.97,
+   "yaw": 77.8,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -193.14,
+   "z": -210.29,
+   "yaw": 225.8,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -148.89,
+   "z": -133.25,
+   "yaw": 206.4,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -171.4,
+   "z": -191.37,
+   "yaw": 259.8,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -119.45,
+   "z": -85.73,
+   "yaw": 226.0,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -151.74,
+   "z": 228.53,
+   "yaw": 245.7,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -107.35,
+   "z": 204.55,
+   "yaw": 205.1,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -82.84,
+   "z": -24.56,
+   "yaw": 26.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -115.27,
+   "z": 5.8,
+   "yaw": 197.3,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -100.89,
+   "z": 186.83,
+   "yaw": 169.9,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -85.1,
+   "z": 142.17,
+   "yaw": 319.0,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -142.79,
+   "z": 243.46,
+   "yaw": 229.6,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -95.64,
+   "z": 215.5,
+   "yaw": 23.4,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -96.94,
+   "z": 56.37,
+   "yaw": 106.3,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -213.33,
+   "z": -227.89,
+   "yaw": 327.8,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -62.24,
+   "z": 148.27,
+   "yaw": 89.4,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -122.52,
+   "z": -53.08,
+   "yaw": 146.0,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -80.62,
+   "z": 164.26,
+   "yaw": 44.9,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -180.12,
+   "z": -244.4,
+   "yaw": 61.4,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -100.13,
+   "z": 69.96,
+   "yaw": 156.8,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -94.1,
+   "z": -29.39,
+   "yaw": 157.2,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
@@ -18245,168 +18958,62 @@
    "z": 116.01,
    "yaw": 173.3,
    "zone": "drift",
-   "s": 2.0,
+   "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -78.15,
-   "z": 49.74,
-   "yaw": 329.4,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -147.22,
-   "z": 208.55,
-   "yaw": 26.8,
+   "x": -144.48,
+   "z": 203.76,
+   "yaw": 207.0,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -167.6,
-   "z": -226.91,
-   "yaw": 340.2,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -139.51,
-   "z": -96.85,
-   "yaw": 284.6,
+   "x": -174.78,
+   "z": -163.11,
+   "yaw": 205.6,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -210.52,
-   "z": -237.93,
-   "yaw": 256.7,
+   "x": -77.89,
+   "z": -71.39,
+   "yaw": 120.3,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -109.88,
-   "z": -28.75,
-   "yaw": 354.4,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -153.16,
-   "z": -133.53,
-   "yaw": 68.9,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -126.23,
-   "z": 112.77,
-   "yaw": 321.8,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -89.74,
-   "z": 81.46,
-   "yaw": 204.2,
+   "x": -109.61,
+   "z": -78.49,
+   "yaw": 176.4,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -166.61,
-   "z": -191.07,
-   "yaw": 281.0,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -163.11,
-   "z": -143.87,
-   "yaw": 65.8,
+   "x": -86.55,
+   "z": 66.74,
+   "yaw": 71.5,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -86.95,
-   "z": 149.16,
-   "yaw": 205.4,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -66.9,
-   "z": 73.88,
-   "yaw": 189.2,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -209.54,
-   "z": -212.92,
-   "yaw": 160.5,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -129.67,
-   "z": 198.16,
-   "yaw": 288.4,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -104.88,
-   "z": 198.5,
-   "yaw": 273.5,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -111.26,
-   "z": 40.56,
-   "yaw": 354.0,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
    "x": -118.66,
    "z": 25.87,
    "yaw": 323.3,
    "zone": "drift",
+   "s": 1.5,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
+   "k": "floe_ice_plate_b",
    "x": -83.05,
    "z": -13.46,
    "yaw": 112.3,
@@ -18420,171 +19027,57 @@
    "z": 209.13,
    "yaw": 176.4,
    "zone": "drift",
-   "s": 2.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -116.17,
-   "z": -14.7,
-   "yaw": 353.2,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -80.01,
-   "z": 6.1,
-   "yaw": 85.8,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -75.07,
-   "z": 23.37,
-   "yaw": 91.6,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -104.04,
-   "z": 138.04,
-   "yaw": 55.6,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -109.78,
-   "z": -68.42,
-   "yaw": 232.8,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -203.26,
-   "z": -177.89,
-   "yaw": 328.1,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -98.1,
-   "z": 163.65,
-   "yaw": 338.2,
+   "x": -143.5,
+   "z": 215.68,
+   "yaw": 160.3,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -156.44,
-   "z": -158.84,
-   "yaw": 93.3,
+   "x": -156.39,
+   "z": -166.25,
+   "yaw": 48.4,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -79.36,
+   "z": 175.95,
+   "yaw": 202.9,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -115.06,
+   "z": 140.01,
+   "yaw": 260.0,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -177.02,
+   "z": -149.82,
+   "yaw": 90.6,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -122.44,
+   "z": -124.48,
+   "yaw": 9.0,
    "zone": "drift",
    "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -218.76,
-   "z": -222.64,
-   "yaw": 168.8,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -106.72,
-   "z": -119.15,
-   "yaw": 353.7,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -83.62,
-   "z": 29.88,
-   "yaw": 52.5,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -124.16,
-   "z": -171.47,
-   "yaw": 127.4,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -111.65,
-   "z": 191.47,
-   "yaw": 170.8,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -207.02,
-   "z": -188.37,
-   "yaw": 183.6,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -191.76,
-   "z": -237.5,
-   "yaw": 249.3,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -102.76,
-   "z": 247.69,
-   "yaw": 205.4,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -94.96,
-   "z": -113.03,
-   "yaw": 297.3,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -123.85,
-   "z": 17.05,
-   "yaw": 207.0,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -84.05,
-   "z": 166.67,
-   "yaw": 317.5,
-   "zone": "drift",
-   "s": 1.5,
    "y": 10.0
   },
   {
@@ -18613,309 +19106,140 @@
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -93.97,
-   "z": -167.32,
-   "yaw": 350.8,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -95.7,
-   "z": -32.44,
-   "yaw": 223.3,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -81.51,
-   "z": 91.45,
-   "yaw": 294.2,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -106.72,
-   "z": -138.18,
-   "yaw": 352.1,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -118.05,
-   "z": 125.12,
-   "yaw": 240.0,
+   "x": -118.25,
+   "z": 234.37,
+   "yaw": 75.3,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -68.21,
-   "z": 44.56,
-   "yaw": 211.0,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -132.1,
-   "z": -172.41,
-   "yaw": 201.4,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -147.43,
-   "z": 237.28,
-   "yaw": 348.7,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -123.55,
-   "z": -145.35,
-   "yaw": 163.2,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -188.39,
-   "z": -217.5,
-   "yaw": 15.2,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -96.05,
-   "z": -127.65,
-   "yaw": 272.4,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -117.68,
-   "z": 235.77,
-   "yaw": 340.7,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -117.18,
-   "z": 221.57,
-   "yaw": 54.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -105.84,
-   "z": -98.98,
-   "yaw": 54.3,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -100.56,
-   "z": 224.9,
-   "yaw": 180.5,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -94.22,
-   "z": -23.23,
-   "yaw": 53.1,
+   "x": -207.33,
+   "z": -213.17,
+   "yaw": 350.2,
    "zone": "drift",
    "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -172.63,
-   "z": -162.82,
-   "yaw": 320.1,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -87.75,
-   "z": 174.68,
-   "yaw": 239.4,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -116.47,
-   "z": 96.2,
-   "yaw": 101.1,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -203.59,
-   "z": -227.57,
-   "yaw": 349.8,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -65.16,
-   "z": 87.09,
-   "yaw": 275.3,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -222.36,
-   "z": -205.99,
-   "yaw": 102.3,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -121.03,
-   "z": 189.08,
-   "yaw": 11.0,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -119.92,
-   "z": -87.95,
-   "yaw": 317.6,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -116.14,
-   "z": -127.84,
-   "yaw": 242.1,
+   "x": -110.97,
+   "z": 55.09,
+   "yaw": 3.9,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -186.57,
-   "z": -246.33,
-   "yaw": 14.8,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -200.31,
-   "z": -239.28,
-   "yaw": 159.5,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -102.07,
-   "z": 54.84,
-   "yaw": 146.3,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -92.42,
-   "z": 18.29,
-   "yaw": 107.3,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -131.65,
-   "z": -43.97,
-   "yaw": 96.4,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -136.55,
-   "z": 188.8,
-   "yaw": 261.4,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -104.69,
-   "z": 63.78,
-   "yaw": 91.2,
+   "x": -103.13,
+   "z": -120.94,
+   "yaw": 153.4,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -171.9,
-   "z": -206.42,
-   "yaw": 319.1,
+   "x": -131.88,
+   "z": 176.38,
+   "yaw": 61.1,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
+   "x": -98.39,
+   "z": 133.19,
+   "yaw": 211.8,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -75.07,
+   "z": 139.44,
+   "yaw": 189.5,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -105.26,
+   "z": 131.27,
+   "yaw": 26.6,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -86.81,
+   "z": -59.68,
+   "yaw": 155.6,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -95.15,
+   "z": 170.73,
+   "yaw": 152.9,
+   "zone": "drift",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
    "x": -127.3,
    "z": -97.46,
    "yaw": 134.0,
    "zone": "drift",
-   "s": 2.0,
+   "s": 2.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -92.38,
-   "z": 130.74,
-   "yaw": 165.5,
+   "x": -128.14,
+   "z": 108.1,
+   "yaw": 139.9,
+   "zone": "drift",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -75.41,
+   "z": 122.29,
+   "yaw": 21.3,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -106.68,
+   "z": -19.75,
+   "yaw": 12.2,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -108.97,
+   "z": -130.74,
+   "yaw": 304.0,
    "zone": "drift",
    "s": 1.5,
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -120.44,
-   "z": 152.17,
-   "yaw": 144.9,
+   "k": "floe_ice_plate_b",
+   "x": -111.13,
+   "z": 86.16,
+   "yaw": 207.4,
    "zone": "drift",
    "s": 2.0,
    "y": 10.0
@@ -18930,78 +19254,79 @@
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -103.66,
-   "z": 21.9,
-   "yaw": 2.7,
+   "x": -92.45,
+   "z": 28.74,
+   "yaw": 113.7,
    "zone": "drift",
    "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -74.18,
-   "z": 104.44,
-   "yaw": 271.9,
-   "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -151.9,
-   "z": -174.63,
-   "yaw": 90.3,
+   "x": -166.4,
+   "z": -170.87,
+   "yaw": 197.2,
    "zone": "drift",
-   "s": 1.5,
+   "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -78.5,
-   "z": 66.57,
-   "yaw": 297.5,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -95.18,
-   "z": 50.49,
-   "yaw": 200.5,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
    "x": -134.69,
    "z": -116.11,
    "yaw": 149.0,
    "zone": "drift",
+   "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -198.73,
-   "z": -198.33,
-   "yaw": 134.5,
+   "x": -104.74,
+   "z": 178.26,
+   "yaw": 1.0,
    "zone": "drift",
+   "s": 1.5,
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -98.5,
-   "z": 98.95,
-   "yaw": 238.2,
+   "x": -83.89,
+   "z": 186.7,
+   "yaw": 336.2,
+   "zone": "drift",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -125.5,
+   "z": 18.46,
+   "yaw": 159.6,
    "zone": "drift",
    "y": 10.0
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -66.71,
-   "z": -17.16,
-   "yaw": 185.0,
+   "x": -106.48,
+   "z": -4.77,
+   "yaw": 188.1,
    "zone": "drift",
-   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -105.25,
+   "z": 141.46,
+   "yaw": 170.1,
+   "zone": "drift",
+   "y": 10.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -111.67,
+   "z": 32.73,
+   "yaw": 66.1,
+   "zone": "drift",
    "y": 10.0
   },
   {
@@ -19013,627 +19338,327 @@
    "y": 10.0
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -169.14,
-   "z": -179.06,
-   "yaw": 43.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -110.71,
-   "z": -42.71,
-   "yaw": 343.4,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -122.58,
-   "z": 4.12,
-   "yaw": 282.7,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -138.21,
-   "z": -181.64,
-   "yaw": 88.9,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -134.32,
-   "z": -105.58,
-   "yaw": 264.3,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -109.09,
-   "z": 242.71,
-   "yaw": 350.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -133.33,
-   "z": 233.61,
-   "yaw": 45.0,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -125.75,
-   "z": 226.63,
-   "yaw": 316.6,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -118.66,
-   "z": 48.91,
-   "yaw": 11.5,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -211.14,
-   "z": -194.4,
-   "yaw": 70.6,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -68.92,
-   "z": 98.24,
-   "yaw": 188.0,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -94.8,
-   "z": 224.09,
-   "yaw": 301.4,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -57.21,
-   "z": 63.01,
-   "yaw": 15.9,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -82.19,
-   "z": 129.08,
-   "yaw": 21.2,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -138.96,
-   "z": 219.48,
-   "yaw": 111.4,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -142.94,
-   "z": -165.47,
-   "yaw": 170.0,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -119.83,
-   "z": 59.96,
-   "yaw": 352.8,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -119.25,
-   "z": -106.57,
-   "yaw": 357.5,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -94.92,
-   "z": 67.8,
-   "yaw": 177.3,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -124.97,
-   "z": -126.73,
-   "yaw": 245.4,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -132.68,
-   "z": 172.56,
-   "yaw": 99.5,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -91.58,
-   "z": -68.35,
-   "yaw": 343.0,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -129.85,
-   "z": -75.4,
-   "yaw": 220.6,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -189.16,
-   "z": -164.4,
-   "yaw": 338.6,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -74.93,
-   "z": 181.36,
-   "yaw": 342.5,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -108.7,
-   "z": 162.38,
-   "yaw": 91.1,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -128.81,
-   "z": 246.26,
-   "yaw": 61.1,
-   "zone": "drift",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -53.56,
-   "z": 160.82,
-   "yaw": 47.9,
-   "zone": "drift",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -172.39,
-   "z": -186.56,
-   "yaw": 328.9,
-   "zone": "drift",
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -228.2,
-   "z": -219.31,
-   "yaw": 141.1,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -116.26,
-   "z": -58.7,
-   "yaw": 154.7,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -102.86,
-   "z": 171.43,
-   "yaw": 82.4,
-   "zone": "drift",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -85.29,
-   "z": 195.3,
-   "yaw": 252.4,
-   "zone": "drift",
-   "s": 2.0,
+   "k": "floe_iceberg_a",
+   "x": -136.06,
+   "z": -41.78,
+   "yaw": 58.2,
+   "zone": "berg",
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -147.66,
-   "z": 99.9,
-   "yaw": 124.4,
+   "x": -249.9,
+   "z": -142.7,
+   "yaw": 175.3,
    "zone": "berg",
    "s": 0.75,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -169.18,
-   "z": 87.37,
-   "yaw": 267.1,
+   "x": -202.18,
+   "z": 51.05,
+   "yaw": 67.1,
    "zone": "berg",
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -161.81,
-   "z": -4.37,
-   "yaw": 198.8,
+   "x": -220.84,
+   "z": 205.58,
+   "yaw": 130.8,
+   "zone": "berg",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_b",
+   "x": -184.2,
+   "z": -10.13,
+   "yaw": 59.1,
+   "zone": "berg",
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_b",
+   "x": -219.67,
+   "z": 170.33,
+   "yaw": 165.2,
+   "zone": "berg",
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_b",
+   "x": -249.04,
+   "z": -223.96,
+   "yaw": 103.9,
+   "zone": "berg",
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_b",
+   "x": -196.84,
+   "z": 16.95,
+   "yaw": 166.7,
+   "zone": "berg",
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_b",
+   "x": -225.88,
+   "z": 221.94,
+   "yaw": 80.5,
+   "zone": "berg",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -181.64,
+   "z": -72.57,
+   "yaw": 53.9,
+   "zone": "berg",
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_b",
+   "x": -160.12,
+   "z": 212.34,
+   "yaw": 276.6,
+   "zone": "berg",
+   "s": 0.75,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_b",
+   "x": -170.64,
+   "z": -100.96,
+   "yaw": 322.4,
    "zone": "berg",
    "s": 1.25,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -185.35,
-   "z": 156.0,
-   "yaw": 95.8,
+   "x": -3.47,
+   "z": -382.44,
+   "yaw": 246.5,
    "zone": "berg",
-   "s": 0.75,
+   "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -186.58,
-   "z": -136.48,
-   "yaw": 144.7,
-   "zone": "berg",
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -159.6,
-   "z": 39.64,
-   "yaw": 177.4,
-   "zone": "berg",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -228.21,
-   "z": -84.14,
-   "yaw": 308.2,
-   "zone": "berg",
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -167.03,
-   "z": 117.88,
-   "yaw": 328.5,
-   "zone": "berg",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -212.45,
-   "z": 233.65,
-   "yaw": 340.1,
-   "zone": "berg",
-   "s": 1.25,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -195.77,
-   "z": -75.45,
-   "yaw": 143.6,
-   "zone": "berg",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -232.55,
-   "z": -191.35,
-   "yaw": 78.3,
-   "zone": "berg",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -142.75,
-   "z": 72.83,
-   "yaw": 182.5,
-   "zone": "berg",
-   "s": 0.75,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -5.86,
-   "z": -573.41,
-   "yaw": 6.7,
+   "x": -66.83,
+   "z": -613.03,
+   "yaw": 193.0,
    "zone": "berg",
    "s": 2.5,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -47.77,
-   "z": -549.75,
-   "yaw": 261.7,
-   "zone": "berg",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -174.29,
-   "z": -497.69,
-   "yaw": 87.7,
+   "x": -160.83,
+   "z": -555.42,
+   "yaw": 97.1,
    "zone": "berg",
    "s": 1.5,
    "y": 10.0
   },
   {
+   "k": "floe_iceberg_a",
+   "x": -265.59,
+   "z": -483.09,
+   "yaw": 212.8,
+   "zone": "berg",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -206.4,
+   "z": -309.67,
+   "yaw": 25.5,
+   "zone": "berg",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -394.7,
+   "z": -364.68,
+   "yaw": 317.6,
+   "zone": "berg",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -396.42,
+   "z": -260.07,
+   "yaw": 62.0,
+   "zone": "berg",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -487.46,
+   "z": -240.73,
+   "yaw": 33.6,
+   "zone": "berg",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -553.21,
+   "z": -148.12,
+   "yaw": 187.7,
+   "zone": "berg",
+   "s": 1.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -391.25,
+   "z": -53.17,
+   "yaw": 311.8,
+   "zone": "berg",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -583.4,
+   "z": 34.21,
+   "yaw": 82.0,
+   "zone": "berg",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
    "k": "floe_iceberg_b",
-   "x": -215.32,
-   "z": -452.7,
-   "yaw": 79.1,
+   "x": -401.18,
+   "z": 100.89,
+   "yaw": 66.6,
    "zone": "berg",
    "s": 2.5,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -223.48,
-   "z": -338.03,
-   "yaw": 359.6,
+   "x": -555.65,
+   "z": 214.16,
+   "yaw": 353.3,
    "zone": "berg",
    "s": 2.5,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -413.77,
-   "z": -404.12,
-   "yaw": 60.0,
-   "zone": "berg",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -455.51,
-   "z": -324.74,
-   "yaw": 61.8,
+   "x": -302.4,
+   "z": 192.73,
+   "yaw": 70.1,
    "zone": "berg",
    "s": 2.5,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_a",
-   "x": -298.97,
-   "z": -140.3,
-   "yaw": 133.0,
+   "x": -438.97,
+   "z": 333.72,
+   "yaw": 128.6,
+   "zone": "berg",
+   "s": 2.0,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -249.74,
+   "z": 269.07,
+   "yaw": 351.5,
+   "zone": "berg",
+   "s": 2.5,
+   "y": 10.0
+  },
+  {
+   "k": "floe_iceberg_a",
+   "x": -282.34,
+   "z": 519.96,
+   "yaw": 81.5,
    "zone": "berg",
    "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_b",
-   "x": -403.2,
-   "z": -106.26,
-   "yaw": 39.7,
+   "x": -207.74,
+   "z": 568.71,
+   "yaw": 191.3,
    "zone": "berg",
    "s": 2.5,
    "y": 10.0
   },
   {
-   "k": "floe_iceberg_b",
-   "x": -595.59,
-   "z": -92.42,
-   "yaw": 337.3,
+   "k": "floe_iceberg_a",
+   "x": -117.76,
+   "z": 529.9,
+   "yaw": 52.7,
    "zone": "berg",
    "s": 2.0,
    "y": 10.0
   },
   {
    "k": "floe_iceberg_b",
-   "x": -525.95,
-   "z": -2.02,
-   "yaw": 39.3,
+   "x": -22.15,
+   "z": 396.48,
+   "yaw": 197.1,
    "zone": "berg",
    "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -516.37,
-   "z": 96.24,
-   "yaw": 189.1,
-   "zone": "berg",
-   "s": 2.0,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -469.96,
-   "z": 199.95,
-   "yaw": 314.7,
-   "zone": "berg",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -374.06,
-   "z": 225.42,
-   "yaw": 335.1,
-   "zone": "berg",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -480.59,
-   "z": 387.95,
-   "yaw": 220.6,
-   "zone": "berg",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -349.42,
-   "z": 424.43,
-   "yaw": 350.7,
-   "zone": "berg",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -245.95,
-   "z": 371.28,
-   "yaw": 347.7,
-   "zone": "berg",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_a",
-   "x": -169.75,
-   "z": 469.3,
-   "yaw": 315.7,
-   "zone": "berg",
-   "s": 2.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -83.53,
-   "z": 368.6,
-   "yaw": 89.3,
-   "zone": "berg",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": -23.75,
-   "z": 413.41,
-   "yaw": 92.7,
-   "zone": "berg",
-   "s": 1.5,
-   "y": 10.0
-  },
-  {
-   "k": "floe_iceberg_b",
-   "x": 40.94,
-   "z": 499.21,
-   "yaw": 7.2,
-   "zone": "berg",
-   "s": 2.5,
    "y": 10.0
   },
   {
    "k": "floe_mountain_a",
    "x": 27.22,
    "z": -779.52,
-   "yaw": 317.4,
+   "yaw": 207.7,
    "zone": "far",
-   "s": 1.75,
+   "s": 2.25,
    "y": 8.0
   },
   {
    "k": "floe_mountain_b",
    "x": -168.84,
    "z": -884.02,
-   "yaw": 307.3,
+   "yaw": 249.6,
    "zone": "far",
-   "s": 2.25,
+   "s": 1.75,
    "y": 8.0
   },
   {
    "k": "floe_mountain_a",
    "x": -408.76,
    "z": -934.51,
-   "yaw": 103.8,
+   "yaw": 286.5,
    "zone": "far",
-   "s": 2.75,
+   "s": 2.25,
    "y": 8.0
   },
   {
    "k": "floe_mountain_b",
    "x": -463.28,
    "z": -627.51,
-   "yaw": 345.8,
+   "yaw": 268.6,
    "zone": "far",
-   "s": 2.25,
+   "s": 2.75,
    "y": 8.0
   },
   {
    "k": "floe_mountain_a",
    "x": -681.81,
    "z": -587.48,
-   "yaw": 197.8,
+   "yaw": 83.9,
    "zone": "far",
    "s": 2.25,
    "y": 8.0
@@ -19642,43 +19667,43 @@
    "k": "floe_mountain_b",
    "x": -901.13,
    "z": -477.88,
-   "yaw": 286.8,
+   "yaw": 194.6,
    "zone": "far",
-   "s": 2.25,
+   "s": 2.75,
    "y": 8.0
   },
   {
    "k": "floe_mountain_a",
    "x": -752.98,
    "z": -203.52,
-   "yaw": 230.9,
+   "yaw": 55.8,
    "zone": "far",
-   "s": 2.25,
+   "s": 1.75,
    "y": 8.0
   },
   {
    "k": "floe_mountain_b",
    "x": -899.27,
    "z": -36.31,
-   "yaw": 235.1,
+   "yaw": 300.1,
    "zone": "far",
-   "s": 1.75,
+   "s": 2.75,
    "y": 8.0
   },
   {
    "k": "floe_mountain_a",
    "x": -1002.92,
    "z": 185.88,
-   "yaw": 7.2,
+   "yaw": 159.6,
    "zone": "far",
-   "s": 1.75,
+   "s": 2.75,
    "y": 8.0
   },
   {
    "k": "floe_mountain_b",
    "x": -716.32,
    "z": 308.68,
-   "yaw": 30.3,
+   "yaw": 237.2,
    "zone": "far",
    "s": 2.75,
    "y": 8.0
@@ -19687,7 +19712,7 @@
    "k": "floe_mountain_a",
    "x": -726.96,
    "z": 530.59,
-   "yaw": 47.7,
+   "yaw": 241.2,
    "zone": "far",
    "s": 2.75,
    "y": 8.0
@@ -19696,25 +19721,25 @@
    "k": "floe_mountain_b",
    "x": -670.02,
    "z": 769.07,
-   "yaw": 69.7,
+   "yaw": 305.1,
    "zone": "far",
-   "s": 2.75,
+   "s": 2.25,
    "y": 8.0
   },
   {
    "k": "floe_mountain_a",
    "x": -369.19,
    "z": 687.09,
-   "yaw": 314.8,
+   "yaw": 278.0,
    "zone": "far",
-   "s": 2.75,
+   "s": 2.25,
    "y": 8.0
   },
   {
    "k": "floe_mountain_b",
    "x": -239.57,
    "z": 867.53,
-   "yaw": 155.1,
+   "yaw": 295.8,
    "zone": "far",
    "s": 2.25,
    "y": 8.0
@@ -19723,27 +19748,27 @@
    "k": "floe_mountain_a",
    "x": -46.71,
    "z": 1018.93,
-   "yaw": 315.7,
+   "yaw": 93.3,
    "zone": "far",
-   "s": 1.75,
+   "s": 2.25,
    "y": 8.0
   },
   {
    "k": "floe_mountain_b",
    "x": 137.96,
    "z": 767.7,
-   "yaw": 120.8,
+   "yaw": 196.6,
    "zone": "far",
-   "s": 2.75,
+   "s": 2.25,
    "y": 8.0
   },
   {
    "k": "floe_mountain_a",
    "x": 351.66,
    "z": 828.45,
-   "yaw": 128.0,
+   "yaw": 326.7,
    "zone": "far",
-   "s": 2.25,
+   "s": 2.75,
    "y": 8.0
   }
  ],

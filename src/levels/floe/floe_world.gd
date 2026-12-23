@@ -197,6 +197,12 @@ func _build_level_content() -> void:
 	_add_sounds()
 
 
+func _furnished_houses() -> Array[Node3D]:
+	var houses: Array[Node3D] = []
+	houses.assign(objects.buildings())
+	return houses
+
+
 ## Unseen floors at the two ends of the stairs: the hero cannot step up, so every walk is one
 ## surface.
 func _build_decks() -> void:

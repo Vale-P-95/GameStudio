@@ -36,7 +36,7 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 | I05 | Where the Feet Stop | Scena `c11_edge`: le orme finiscono in acqua |
 | I06 | Ice Cave | Grotta turchese, si entra |
 | I07 | Lookout Cairn | Vista su tutta la costa |
-| I08 | Chancellery Outpost | Avamposto di Calla: cubo di pietra grigia col sigillo; l'interno è affidato alla sessione degli interni |
+| I08 | Chancellery Outpost | Avamposto di Calla: cubo di pietra grigia col sigillo; dentro si entra (`floe_outpost_room`). Dal 23/12/2026 è 1,3 volte più grande, come le due ghiacciaie |
 | I09 | Snowbank Shelter | Scena `c11_storm`: la notte di tempesta con Calla, nella stanza scavata nella neve |
 | I10 | Besieged House | La famiglia assediata |
 | I11, I12 | Wolf's Door, Knocking Ice | Riservati: arena dell'akhlut e qalupalik, da progettare con la sessione dei combattimenti |

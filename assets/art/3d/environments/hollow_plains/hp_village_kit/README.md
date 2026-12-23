@@ -414,6 +414,11 @@ In `../../floe/`, script `floe.py`, concept `10-floe-costa.jpg`. Ossa e corna, p
 | `floe_ice_crystals_b` | come sopra, bassi e larghi | 3,4 x 2,4 x 0,7 | 1.938 / 467 / 69 | - |
 | `floe_iceberg_a` | iceberg con guglia (quota 0 = pelo dell'acqua) | 16,6 x 13,0 x 7,5 | 6.438 / 1.583 / 289 | - |
 | `floe_iceberg_b` | iceberg a tavola | 12,9 x 10,0 x 3,0 | 6.438 / 1.583 / 289 | - |
+| `floe_whale_bones` | scheletro di balena sulla neve: si passa fra le costole | 7,5 x 22,7 x 5,1 | 24.055 / 7.354 / 1.555 | - |
+| `floe_serac_a` | torre di ghiaccio spezzata | 9,1 x 7,2 x 6,2 | 8.762 / 2.039 / 387 | - |
+| `floe_serac_b` | torre di ghiaccio bassa e larga | 11,1 x 5,9 x 3,0 | 8.871 / 2.033 / 387 | - |
+| `floe_ice_arch` | arco di ghiaccio con stalattiti: ci si passa sotto | 15,0 x 5,7 x 6,1 | 6.948 / 1.582 / 321 | - |
+| `floe_rock_tor` | torrione di roccia con neve sulle cenge | 9,9 x 7,8 x 6,8 | 10.463 / 2.499 / 645 | - |
 | `floe_mountain_a` | montagna da sfondo | 90,0 x 60,0 x 38,1 | 16.931 / 4.233 / 1.059 | - |
 | `floe_mountain_b` | come sopra, due cime | 70,0 x 48,0 x 29,8 | 16.931 / 4.233 / 1.059 | - |
 
@@ -448,13 +453,8 @@ Aperture, in coordinate Godot del pezzo (fronte +Z), per collegare gli interni:
 |---|---|---|---|
 | `floe_hull_shed` | 0; 0; 3,1 | 3,0 x 2,4 | già modellato, si entra senza cambio di scena |
 | `floe_snowbank_den` | 0; 0; 2,4 | 1,2 x 1,5 | già modellato; il cunicolo finisce a z 0,9 |
-| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | da fare; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
-| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | da fare; portello chiuso, soglia a filo di terra |
-| `floe_whale_bones` | scheletro di balena sulla neve: si passa fra le costole | 7,5 x 22,7 x 5,1 | 24.055 / 7.354 / 1.555 | - |
-| `floe_serac_a` | torre di ghiaccio spezzata | 9,1 x 7,2 x 6,2 | 8.762 / 2.039 / 387 | - |
-| `floe_serac_b` | torre di ghiaccio bassa e larga | 11,1 x 5,9 x 3,0 | 8.871 / 2.033 / 387 | - |
-| `floe_ice_arch` | arco di ghiaccio con stalattiti: ci si passa sotto | 15,0 x 5,7 x 6,1 | 6.948 / 1.582 / 321 | - |
-| `floe_rock_tor` | torrione di roccia con neve sulle cenge | 9,9 x 7,8 x 6,8 | 10.463 / 2.499 / 645 | - |
+| `floe_outpost` | 0; 0,42; 2,37 | 1,05 x 2,05 | stanza `floe_outpost_room`; anta `floe_outpost_door.glb` in `stats.json`, gradini con collisione a rampa |
+| `floe_ice_house` | 0; 0; 2,24 | 0,84 x 1,0 | stanza `floe_ice_cellar`; portello chiuso, soglia a filo di terra |
 
 Il pontile parte dal bordo della banchisa: prima `floe_jetty_300` col centro 1,2 m oltre il bordo, poi un modulo ogni 3 m e la testata in fondo. La collisione del piano è una lastra continua da un modulo all'altro. Per appoggiarlo più in alto, `floe_jetty_ramp` va girata di 180 gradi all'attacco e il pontile alzato di 0,5 m.
 

@@ -231,6 +231,23 @@ Appunti sciolti (osservazioni che non scrivono una riga da sole, servono alle de
 | caught | Resolve a zero e formula tenuta 2 s | `mapinguari_catalogued=true` | — |
 | fled | Wren sbiadisce | `mapinguari_lost_hunt=true` | torna nel folto con metà della Resolve persa; il taccuino scrive una riga (I-33) |
 
+### In gioco (23/12/2026)
+
+Il mapinguari vive nella Mapinguari Marsh di Cedar Deep (F01), fuori dall'asse principale. Scena `src/gameplay/creatures/mapinguari/mapinguari.tscn`, numeri in `src/resources/creatures/mapinguari.tres` e `src/resources/attacks/mp_*.tres`.
+
+| Mossa | Come si legge e come si evita |
+| --- | --- |
+| Balzo d'agguato | Si acquatta, l'occhio cerca Wren. A 0,67 s smette di girarsi: il punto dove cadranno i pugni si segna a terra in rosso. Vola lì qualunque cosa faccia Wren; un tronco lo ferma |
+| Morso verticale | Le labbra si aprono di lato dal naso al ventre, le braccia si allargano; il lampo bianco dice che si para |
+| Urlo | Afferra le proprie labbra e le strappa di lato. L'onda arriva a 6 m, toglie postura e spinge via; oltre non tocca. L'ombelico resta scoperto fino a 0,35 s dopo l'urlo |
+| Ramo strappato | Strappa dal suolo un ramo di cedro caduto, lo porta dietro la spalla destra e falcia da destra a sinistra; poi lo lascia cadere |
+
+- **Ombelico**: fuori dall'urlo il punto non prende colpi. Un colpo pesante toglie il 25% di Resolve, scrive la riga `navel` e lo piega in due per 3,5 s.
+- **Bocca**: rotta (70 punti) scrive la riga `one_eye` e toglie il morso verticale.
+- **Seconda metà**: il balzo sparisce, entrano urlo e ramo.
+- **Scelte da confermare**: a Cedar Deep non ci sono palme, quindi la clava è un ramo di cedro; la riga `bends_palms` resta nel libro ma le palme piegate non sono ancora nel livello.
+- **Da fare**: la perdita della guardia per 2 s (Wren non ha ancora questo stato: per ora c'è il solo danno alla postura), gli indizi a terra e il fatto `mapinguari_lost_hunt`.
+
 
 ## 7. Volpe a nove code: la dama della corte in rovina
 
