@@ -804,7 +804,7 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 
 ![Mapinguari nella sua palude](../../production/qa/evidence/creature-pipeline/mapinguari/mapinguari_palude.jpg)
 
-![Mapinguari, le mosse: balzo, morso, urlo, ramo](../../production/qa/evidence/creature-pipeline/mapinguari/mapinguari_mosse.jpg)
+![Mapinguari, le mosse: urlo, morso, balzo, ramo](../../production/qa/evidence/creature-pipeline/mapinguari/mapinguari_mosse.jpg)
 
 ![Mapinguari, modello 3D in stile C (vista 3/4)](../../assets/art/concept/creatures/mapinguari/mapinguari_stile_c_34.jpg)
 
