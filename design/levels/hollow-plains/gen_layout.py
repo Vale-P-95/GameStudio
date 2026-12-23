@@ -66,6 +66,15 @@ ROWS = [
     ((-205, 372), (-130, 384), 11), ((-150, 262), (-222, 205), 14), ((22, 640), (18, 520), 15), ((-210, 132), (-120, 134), 15),
 ]
 
+# la salita al borgo (design/levels/hollow-plains/borgo-colle-design.md): via incassata sul sentiero della rovina,
+# due campi, poggi di roccia e gruppi di alberi che incorniciano il colle
+APPROACH = [(-262, -154), (-270, -161), (-294, -196), (-322, -238), (-343, -270), (-350, -281), (-364, -304)]
+HILL_FIELDS = [dict(id="hill_field_1", c=(-300, -308), size=(32, 24), yaw=34),
+               dict(id="hill_field_2", c=(-384, -250), size=(34, 24), yaw=28)]
+# centro, raggio, altezza (m): pareti abbastanza ripide da far affiorare la roccia
+KNOLLS = [((-330, -331), 15, 5.0), ((-384, -290), 13, 4.2), ((-296, -256), 17, 5.5), ((-372, -214), 20, 4.5), ((-268, -214), 14, 3.6)]
+HILL_GROVES = [((-398, -272), 13, 7), ((-322, -344), 12, 6), ((-268, -270), 16, 9), ((-378, -196), 18, 9), ((-300, -180), 11, 5)]
+
 # campi: centro, lati (m), rotazione (gradi). I solchi corrono lungo il lato x.
 FIELDS = [
     dict(id="field_1", c=(-395, 20), size=(60, 44), yaw=12),
@@ -347,6 +356,34 @@ def crag_keeps():
     return out
 
 
+def approach_land(h, X, Z):
+    """Ondulazioni, un avvallamento, poggi e la via incassata nella piana sotto il borgo."""
+    road = rounded(APPROACH)
+    d_road = dist_to_polyline(X, Z, road)
+    hill = np.hypot(X - NW_HILL["c"][0], Z - NW_HILL["c"][1])
+    w = smoothstep(72.0, 105.0, hill) * smoothstep(175.0, 95.0, np.hypot(X + 328, Z + 262))
+    for f in HILL_FIELDS:                                            # i campi restano piani
+        w = w * smoothstep(max(f["size"]) * 0.55, max(f["size"]) * 0.55 + 14, np.hypot(X - f["c"][0], Z - f["c"][1]))
+    h += w * (2.6 * fbm(SEED + 51, 96, 2) + 1.3 * fbm(SEED + 53, 40, 2))
+    gully = rounded([(-398, -318), (-372, -283), (-352, -262), (-322, -256), (-296, -228), (-250, -232)])
+    h -= 2.2 * w * smoothstep(13.0, 2.0, dist_to_polyline(X, Z, gully))
+    for c, r, rise in KNOLLS:
+        ragged = 1 + 0.9 * fbm(SEED + 57, 24, 3)
+        for k, (du, dv, part) in enumerate(((0, 0, 1.0), (0.75, 0.35, 0.65), (-0.6, -0.5, 0.55))):    # tre gobbe, non una torta
+            turn = c[0] * 0.13 + c[1] * 0.07
+            x = c[0] + r * (du * math.cos(turn) - dv * math.sin(turn))
+            z = c[1] + r * (du * math.sin(turn) + dv * math.cos(turn))
+            d = np.hypot(X - x, Z - z) * ragged
+            bump = rise * part * smoothstep(r * (1.25 - 0.25 * k), r * 0.3, d) * smoothstep(3.0, 9.0, d_road)
+            lift = bump if k == 0 else np.maximum(lift, bump)
+        h += lift
+    # la via: fondo regolare e sponde alte, il terreno ai lati resta mosso
+    soft = box_blur(box_blur(h, 11), 11)
+    k = smoothstep(7.0, 2.5, d_road)
+    ends = np.minimum(np.hypot(X - road[0][0], Z - road[0][1]), np.hypot(X - road[-1][0], Z - road[-1][1]))
+    h[:] = h * (1 - k) + soft * k - 1.3 * smoothstep(5.2, 2.0, d_road) * smoothstep(0.0, 16.0, ends)
+
+
 def build_height():
     ax = np.arange(N, dtype=np.float32) - HALF
     X, Z = np.meshgrid(ax, ax)
@@ -369,6 +406,8 @@ def build_height():
     h = flatten(h, X, Z, *OPEN_ARENA["c"], 28, 60)
     for f in FIELDS:
         h = flatten(h, X, Z, *f["c"], max(f["size"]) * 0.6, 18)
+    for f in HILL_FIELDS:
+        h = flatten(h, X, Z, *f["c"], max(f["size"]) * 0.55, 14)
     for cx, cz, r in [(-180, -60, 18), (-100, 120, 14), (400, -104, 10), (125, 165, 40)]:
         h = flatten(h, X, Z, cx, cz, r, 14)
     hill_shelves(h, X, Z)
@@ -388,6 +427,7 @@ def build_height():
     h -= places.SUNKEN["drop"] * smoothstep(places.SUNKEN["half"] + places.SUNKEN["bank"], places.SUNKEN["half"], d) * smoothstep(0, 14, ends)
     for t in places.TERRACES:                                       # bordo netto: lo tiene il muro
         h += t["rise"] * polygon_mask(t["poly"])
+    approach_land(h, X, Z)
     return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
 
 
@@ -403,7 +443,7 @@ def build_zones(items):
     meadow = smoothstep(75, 18, dist_to_polyline(X, Z, STREAM) + 40 * broad + 20 * fine)
     for v in (EMPTY_VILLAGE, LIVED_VILLAGE):
         meadow = np.maximum(meadow, 0.8 * near(v["c"], 60, 150))
-    for c, r, _ in GROVES:
+    for c, r, _ in GROVES + HILL_GROVES:
         meadow = np.maximum(meadow, 0.9 * near(c, r * 0.8, r + 34, 30))
     meadow = np.maximum(meadow, 0.75 * smoothstep(0.12, 0.42, broad + 0.35 * fine))   # chiazze nella pianura
     heath = np.maximum(near(NW_HILL["c"], 150, 330), near((-60, -470), 120, 300))
@@ -426,6 +466,7 @@ def build_zones(items):
             earth = np.maximum(earth, smoothstep(6.0, 2.5, dist_to_polyline(X, Z, p["pts"])))
     for area in places.PAVED:                                        # e il selciato resta chiaro
         earth = np.maximum(earth, polygon_mask(area["poly"]))
+    earth = np.maximum(earth, smoothstep(3.6, 1.4, dist_to_polyline(X, Z, rounded(APPROACH)) + 0.8 * fine))
     spots = [(*EMPTY_VILLAGE["c"], 20), (*LIVED_VILLAGE["c"], 19)] + [(i["x"], i["z"], TRODDEN[i["k"]] * i.get("s", 1.0)) for i in items if i["k"] in TRODDEN]
     for x, z, r in spots:
         i, j, k = int(z) + HALF, int(x) + HALF, int(r) + 8
@@ -683,6 +724,71 @@ def place_objects():
             if max(abs(x), abs(z)) < HALF - 20 and pl.free(x, z, 2.0):
                 pl.put("boulder", x, z, rng.uniform(0, 360), 2.0, "mesa", rng.uniform(1.0, 3.0))
     pl.scatter("rubble", 10, SCOOP["c"], 112, 140, 1.2, "scoop", s=(0.8, 1.8))
+
+    # --- La salita al borgo: in coda, cosi' il resto della mappa non si rimescola
+    zone = "hill_approach"
+    road = rounded(APPROACH)
+    for f in HILL_FIELDS:
+        corners = rect_corners(f["c"], (f["size"][0] + 5, f["size"][1] + 5), f["yaw"])
+        for i in range(4):
+            fence_line(pl, corners[i], corners[(i + 1) % 4], zone, gap=0.4)
+            pl.put("boundary_stone", *corners[i], rng.uniform(0, 360), 0.6, zone)
+        pl.scatter("haystack", 5, f["c"], max(f["size"]) * 0.6, max(f["size"]) * 0.6 + 12, 1.3, zone, s=(0.8, 1.2))
+        pl.scatter("sheaf", 9, f["c"], 4, min(f["size"]) * 0.45, 0.6, zone, road=False)
+        pl.put("scarecrow", f["c"][0] + rng.uniform(-6, 6), f["c"][1] + rng.uniform(-5, 5), rng.uniform(0, 360), 0.0, zone)
+    # muretti a secco in cima alle sponde, rotti qua e la'; massi e pietre al piede
+    for side in (-1, 1):
+        for x, z, ux, uz in places.along(road, 3.0, 4.0):
+            px, pz = x - side * uz * 4.7, z + side * ux * 4.7
+            patch = math.sin(x * 0.11 + side * 2.1) + math.sin(z * 0.073)
+            if patch < -0.55 or not pl.free(px, pz, 0.4, road=False):
+                continue
+            k = "drystone_broken" if patch < -0.2 else rng.choice(("drystone_a", "drystone_b", "wall_low_straight"))
+            pl.put(k, px, pz, -math.degrees(math.atan2(uz, ux)), 0.4, zone)
+        for x, z, ux, uz in places.along(road, 3.05, 2.0):     # cordoli: il lato strada e' +Z del modello
+            px, pz = x - side * uz * 1.9, z + side * ux * 1.9
+            if rng.random() < 0.12:
+                continue
+            pl.put(rng.choice(("kerb_stones_a", "kerb_stones_b")), px, pz,
+                   -math.degrees(math.atan2(uz, ux)) + (180 if side == 1 else 0), 0.0, zone)
+        for x, z, ux, uz in places.along(road, 7.0, 3.5 + side):
+            off = rng.uniform(2.8, 3.6)
+            pl.put("field_rocks", x - side * uz * off, z + side * ux * off, rng.uniform(0, 360), 0.0, zone, rng.uniform(0.45, 0.9))
+    for k, x, z in [("waymark_cairn", -263, -165), ("milestone", -297, -194), ("milestone", -346, -266), ("waymark_cairn", -360, -301)]:
+        near = min(places.along(road, 0.5), key=lambda q: math.hypot(q[0] - x, q[1] - z))
+        away = 1 if (x - near[0]) * -near[3] + (z - near[1]) * near[2] >= 0 else -1
+        pl.put(k, near[0] - away * near[3] * 3.4, near[1] + away * near[2] * 3.4, rng.uniform(0, 360), 0.9, zone)
+    for f in HILL_FIELDS:                     # il grano: file di ciuffi con un margine e qualche vuoto
+        a = math.radians(f["yaw"])
+        w, d = f["size"][0] - 4, f["size"][1] - 4
+        for i in range(int(w / 2.1) + 1):
+            for j in range(int(d / 2.1) + 1):
+                lx, lz = -w / 2 + i * 2.1 + rng.uniform(-0.3, 0.3), -d / 2 + j * 2.1 + rng.uniform(-0.3, 0.3)
+                x, z = f["c"][0] + lx * math.cos(a) + lz * math.sin(a), f["c"][1] - lx * math.sin(a) + lz * math.cos(a)
+                if rng.random() < 0.06 or dist_to_polyline(np.float32(x), np.float32(z), road) < 6.0:
+                    continue
+                k = "wheat_clump_b" if rng.random() < 0.35 else "wheat_clump_a"
+                pl.put(k, x, z, f["yaw"] + rng.uniform(-12, 12), 0.0, zone, rng.uniform(0.85, 1.1))
+    for i, (c, r, rise) in enumerate(KNOLLS):  # la roccia affiora sul fianco che guarda la via
+        near = min(places.along(road, 1.0), key=lambda q: math.hypot(q[0] - c[0], q[1] - c[1]))
+        ux, uz = near[0] - c[0], near[1] - c[1]
+        length = math.hypot(ux, uz) or 1.0
+        x, z = c[0] + ux / length * r * 0.55, c[1] + uz / length * r * 0.55
+        k = "outcrop_b" if i % 2 else "outcrop_a"
+        pl.put(k, x, z, math.degrees(math.atan2(ux, uz)) + rng.uniform(-20, 20), 3.2, zone, rng.uniform(1.0, 1.45))
+        pl.put("outcrop_a", c[0] - ux / length * r * 0.2, c[1] - uz / length * r * 0.2, rng.uniform(0, 360), 3.2, zone, rng.uniform(0.7, 1.0))
+    for c, r, rise in KNOLLS:
+        pl.scatter("boulder", 7, c, r * 0.6, r * 1.25, 1.6, zone, s=(0.5, 1.6))
+        pl.scatter("boulder", 4, c, r * 1.1, r * 1.6, 0.8, zone, s=(0.25, 0.6))
+    for c, radius, count in HILL_GROVES:
+        for _ in range(count * 14):
+            if count == 0:
+                break
+            a, d = rng.uniform(0, 2 * math.pi), radius * math.sqrt(rng.random())
+            count -= tree(c[0] + d * math.cos(a), c[1] + d * math.sin(a), zone, 2.4)
+    for c in [(-300, -215), (-352, -296), (-318, -205), (-392, -232)]:
+        pl.scatter("thorn_tree", 2, c, 0, 14, 2.2, zone, s=(0.8, 1.7))
+    pl.scatter("boulder", 22, (-330, -262), 8, 85, 1.4, zone, s=(0.35, 1.1))
     return pl.items
 
 
@@ -769,6 +875,9 @@ def main():
     h = build_height()
     crit = critical_path()
     seat_walls(items, h)
+    for i in items:                        # gli affioramenti escono dal terreno, non ci stanno appoggiati
+        if i["k"].startswith("outcrop_"):
+            i["y"] = round(sample_height(h, i["x"], i["z"]) - 0.65 * i.get("s", 1.0), 2)
     worst, where = poi_coverage(crit)
     pois = [dict(p, y=round(sample_height(h, p["x"], p["z"]), 2)) for p in POIS]
     data = dict(
@@ -776,16 +885,17 @@ def main():
         terrain=dict(size_m=N, region_size=256, regions="6 x 6", vertex_spacing=1.0, height_range=[H_MIN, H_MAX],
                      r16_file="hollow_plains_height.r16", import_position=[-HALF, 0, -HALF], water_level_y=None),
         stream=dict(name="Dry Stream", width_m=11, pts=[list(p) for p in STREAM]),
-        lanes=[dict(id="hill_lane", width_m=1.7, pts=[list(borgo.world(p)) for p in borgo.LANE])],
+        lanes=[dict(id="hill_lane", width_m=1.7, pts=[list(borgo.world(p)) for p in borgo.LANE]),
+               dict(id="hill_road", width_m=2.8, pts=[list(p) for p in rounded(APPROACH)])],
         no_cliffs=crag_keeps(),
         lines=dict(**borgo.green_lines(lambda x, z: any(places.gap(i, x, z) < 0.5 for i in items if i["k"] in places.FOOT and i["zone"] == "nw_hill")),
                    house_foot=places.house_feet(items, near_road)),
         fires=[list(fire) for fire in places.FIRES],
         lamps=[list(lamp) for lamp in places.LAMPS],
         smokes=places.smokes(items),
-        worn=borgo.worn(random.Random(SEED + 77)) + places.ruts(places.WEST_LANE[2:7]),
+        worn=borgo.worn(random.Random(SEED + 77)) + places.ruts(places.WEST_LANE[2:7]) + places.ruts(rounded(APPROACH), strength=0.75),
         brooks=[dict(id="hill_brook", width_m=0.95, pts=[list(borgo.world(p)) for p in borgo.BROOK])],
-        fields=[dict(id=f["id"], c=list(f["c"]), size=list(f["size"]), yaw=f["yaw"]) for f in FIELDS],
+        fields=[dict(id=f["id"], c=list(f["c"]), size=list(f["size"]), yaw=f["yaw"]) for f in FIELDS + HILL_FIELDS],
         villages=[dict(id="empty_village", c=list(EMPTY_VILLAGE["c"]), r=26), dict(id="lived_village", c=list(LIVED_VILLAGE["c"]), r=10)],
         trodden=[[i["x"], i["z"], round(TRODDEN[i["k"]] * i.get("s", 1.0), 1)] for i in items if i["k"] in TRODDEN],
         paved=[dict(layer=p["layer"], poly=[[round(c, 1) for c in q] for q in p["poly"]]) for p in places.PAVED],
