@@ -72,7 +72,7 @@ const POSES := {
 		["DEF-head", Y, -30]
 	],
 }
-const POSE_SECONDS := 1.2
+const POSE_SECONDS := 0.6
 ## Cameras as offsets from Wren, who travels toward -Z: [name, offset, aim height, fov].
 const VIEWS := [
 	["side", Vector3(4.2, 0.0, 0.0), 0.95, 30.0],
@@ -156,6 +156,13 @@ func _show_poses() -> void:
 	var clips := animator.get("animation_player") as AnimationPlayer
 	animator.process_mode = Node.PROCESS_MODE_DISABLED
 	clips.active = false
+	var trees := _player.find_children("*", "AnimationTree", true, false)
+	for tree: AnimationTree in trees:
+		tree.active = false
+	# Weapons and tools would hide the arms.
+	var held := _skeleton.find_children("*", "BoneAttachment3D", true, false)
+	for mount: Node3D in held:
+		mount.visible = false
 	for pose: String in POSES:
 		_label.text = pose
 		print("BENCH pose_%s start_frame=%d" % [pose, Engine.get_process_frames() - _first])
@@ -170,6 +177,10 @@ func _show_poses() -> void:
 				_skeleton.set_bone_global_pose(bone, at)
 			await get_tree().physics_frame
 	clips.active = true
+	for tree: AnimationTree in trees:
+		tree.active = true
+	for mount: Node3D in held:
+		mount.visible = true
 	animator.process_mode = Node.PROCESS_MODE_INHERIT
 
 
