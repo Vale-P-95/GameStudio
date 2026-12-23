@@ -106,45 +106,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # LFS scaricato a parte, con cache: lfs: true riscaricava ~5,5 GB a ogni giro
-          # e consumava la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
+          # LFS scaricato a parte, dalla scorta: lfs: true riscaricherebbe tutto a ogni giro
+          # e consumerebbe la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
           lfs: false
 
-      - name: Elenco dei file LFS che servono
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git lfs install --local
-          # Solo i file che Godot importa: le cartelle con .gdignore e i .blend restano puntatori.
-          git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
-          echo "File LFS da scaricare: $(wc -l < .lfs-oids.txt)"
-
-      # Solo ripristino: la cache LFS (circa 5 GB) si salva solo su main (passo in fondo),
-      # altrimenti ogni PR con asset nuovi aggiunge 5 GB e GitHub, oltre i 10 GB per repository,
-      # toglie la cache dell'import (import da zero di oltre 20 minuti).
-      - name: Cache degli oggetti LFS
-        id: lfs-cache
-        uses: actions/cache/restore@v4
+      - name: File LFS
+        uses: ./.github/actions/lfs
         with:
-          path: .git/lfs
-          key: lfs-v1-${{ hashFiles('.lfs-oids.txt') }}
-          restore-keys: |
-            lfs-v1-
-
-      - name: Scarica i file LFS mancanti
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Con la cache ripristinata scarica solo gli oggetti nuovi o cambiati.
-          git lfs pull -X "$LFS_EXCLUDE"
-
-      - name: Salva la cache LFS (solo main)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .git/lfs
-          key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
+          token: ${{ github.token }}
 
       # Cache dell'import: si salva solo su main (passo dopo l'import), le PR la leggono soltanto,
       # così non riempiono il limite di 10 GB. Godot estrae le texture dei .glb accanto al
@@ -264,8 +233,10 @@ jobs:
 
   export:
     name: Export ${{ matrix.platform }}
-    needs: check
+    # Dopo i test, per trovare già nella scorta i file LFS nuovi invece di riscaricarli tre volte.
+    needs: [check, tests]
     if: >-
+      !cancelled() && needs.check.result == 'success' &&
       needs.check.outputs.has_presets == 'true' &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && github.ref == 'refs/heads/main'))
@@ -290,45 +261,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # LFS scaricato a parte, con cache: lfs: true riscaricava ~5,5 GB a ogni giro
-          # e consumava la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
+          # LFS scaricato a parte, dalla scorta: lfs: true riscaricherebbe tutto a ogni giro
+          # e consumerebbe la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
           lfs: false
 
-      - name: Elenco dei file LFS che servono
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git lfs install --local
-          # Solo i file che Godot importa: le cartelle con .gdignore e i .blend restano puntatori.
-          git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
-          echo "File LFS da scaricare: $(wc -l < .lfs-oids.txt)"
-
-      # Solo ripristino: la cache LFS (circa 5 GB) si salva solo su main (passo in fondo),
-      # altrimenti ogni PR con asset nuovi aggiunge 5 GB e GitHub, oltre i 10 GB per repository,
-      # toglie la cache dell'import (import da zero di oltre 20 minuti).
-      - name: Cache degli oggetti LFS
-        id: lfs-cache
-        uses: actions/cache/restore@v4
+      - name: File LFS
+        uses: ./.github/actions/lfs
         with:
-          path: .git/lfs
-          key: lfs-v1-${{ hashFiles('.lfs-oids.txt') }}
-          restore-keys: |
-            lfs-v1-
-
-      - name: Scarica i file LFS mancanti
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Con la cache ripristinata scarica solo gli oggetti nuovi o cambiati.
-          git lfs pull -X "$LFS_EXCLUDE"
-
-      - name: Salva la cache LFS (solo main)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .git/lfs
-          key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
+          token: ${{ github.token }}
 
       - name: Verifica preset
         id: preset

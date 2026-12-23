@@ -1,0 +1,62 @@
+# File LFS per la CI, scaricando da LFS (banda gratuita: 10 GiB al mese) solo i file mai visti.
+name: File LFS dalla scorta
+description: Prende i file LFS dagli artifact "lfs-store", scarica il resto e lo aggiunge alla scorta.
+inputs:
+  token:
+    description: github.token (basta actions read)
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Elenco dei file LFS che servono
+      shell: bash
+      run: |
+        set -euo pipefail
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        git lfs install --local
+        # Solo i file che Godot importa: le cartelle con .gdignore e i .blend restano puntatori.
+        git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
+        echo "File LFS che servono: $(wc -l < .lfs-oids.txt)"
+
+    - name: Prendi i file dalla scorta
+      id: scorta
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        python3 tools/ci/lfs_store.py restore
+        echo "vuota=$([ -s .lfs-store-oids ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+
+    # Solo finché la scorta è vuota: si parte dalla vecchia cache, se c'è ancora.
+    - name: Vecchia cache LFS
+      if: steps.scorta.outputs.vuota == 'true'
+      uses: actions/cache/restore@v4
+      with:
+        path: .git/lfs
+        key: lfs-v1-${{ hashFiles('.lfs-oids.txt') }}
+        restore-keys: |
+          lfs-v1-
+
+    - name: Scarica i file LFS mancanti
+      shell: bash
+      run: git lfs pull -X "$LFS_EXCLUDE"
+
+    - name: Raccogli i file nuovi
+      id: nuovi
+      shell: bash
+      run: python3 tools/ci/lfs_store.py stage
+
+    - name: Aggiungi i file nuovi alla scorta
+      if: steps.nuovi.outputs.nuovi != '0'
+      uses: actions/upload-artifact@v4
+      with:
+        name: lfs-store
+        path: .lfs-new/
+        include-hidden-files: true
+        compression-level: 0
+        retention-days: 30
+
+    - name: Pulisci
+      shell: bash
+      run: rm -rf .lfs-new .lfs-store-oids
