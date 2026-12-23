@@ -1922,6 +1922,12 @@ msgctxt "dialogue"
 msgid "He protects those who leave something. That was never written."
 msgstr "Protegge chi lascia qualcosa. Questo non l’aveva mai scritto nessuno."
 
+msgid "UI.FOOTER.CHOOSE"
+msgstr "Scegli"
+
+msgid "UI.FOOTER.BACK"
+msgstr "Indietro"
+
 msgid "UI.TRAVEL.OPEN"
 msgstr "Chiedi alle guide"
 

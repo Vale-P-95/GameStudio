@@ -159,6 +159,7 @@ func _build() -> void:
 		button.add_theme_font_size_override("font_size", roundi(UiKit.px(32)))
 		button.pressed.connect(entry[1])
 		footer.add_child(button)
+	column.add_child(MenuFooter.create(true))
 
 
 func _on_reset() -> void:
