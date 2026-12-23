@@ -701,6 +701,26 @@ static func add_combat_clips(target: AnimationPlayer) -> void:
 	var source := pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	target.add_animation_library(COMBAT_LIBRARY, source.get_animation_library(&""))
 	pack.free()
+	_prefer_cleaned(target)
+
+
+## A clip of the pack named like one of the body's replaces it under the body's
+## name (cleaned captures, pole and sling), keeping the body's loop.
+static func _prefer_cleaned(target: AnimationPlayer) -> void:
+	if not target.has_animation_library(&""):
+		return
+	var pack := target.get_animation_library(COMBAT_LIBRARY)
+	var own := AnimationLibrary.new()
+	var body := target.get_animation_library(&"")
+	for name in body.get_animation_list():
+		var clip := body.get_animation(name)
+		if pack.has_animation(name):
+			var cleaned := pack.get_animation(name).duplicate() as Animation
+			cleaned.loop_mode = clip.loop_mode
+			clip = cleaned
+		own.add_animation(name, clip)
+	target.remove_animation_library(&"")
+	target.add_animation_library(&"", own)
 
 
 ## The part of `source` between `from` and `to` seconds, resampled at 30
