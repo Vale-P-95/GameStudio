@@ -35,7 +35,7 @@ Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anc
 | Corsa, scatto e arresto | passa 1 e 5 |
 | Asta e fionda | guardate da vicino, nessuno scatto visibile; la scia dell'asta è accorciata e segue l'arco (controllata con i test, da rivedere in filmato) |
 
-Da fare: criterio 6. Il GLB di Wren non ha ossa per falde del cappotto, corda e capelli; le aggiunge il thread del modello, poi vanno collegate alle molle (`cloth_rig.gd`). Creature: con le sessioni che le animano.
+Criterio 6: dal 23/12 i sei vestiti con falde hanno le ossa `CLOTH-*` collegate alle molle (`cloth_rig.gd`). I capelli non ne hanno. Creature: con le sessioni che le animano.
 
 ## Lame di Wren: clip di combattimento (22/12/2026)
 
