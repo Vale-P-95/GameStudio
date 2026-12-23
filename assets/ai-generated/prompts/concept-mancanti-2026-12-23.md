@@ -1,6 +1,6 @@
 # Prompt Higgsfield: concept mancanti, primo giro (23/12/2026)
 
-Stato: **in attesa di approvazione di Valerio**. Le immagini sono nei file di progetto, `concept/giro-2026-12-23/`, e vanno in `assets/art/concept/` solo se approvate. Saldo: da 76,37 a 56,62 crediti (19,75 spesi: 10 tavole `seedream_5_5` e 19 `muse_image_2_0`, tutte 2k 16:9). Skill usate: nessuna di generazione; struttura da `design/art/guida-prompt-higgsfield.md`, soggetti delle creature da `design/bestiary/prompt-produzione/`.
+Stato: **tavole 09-26 approvate da Valerio il 23/12/2026**, in `assets/art/concept/environments/`. Delle creature tiene 04 qalupalik, 05 bakunawa e 07 scilla (`assets/art/concept/creatures/`); le altre cinque sono fuori dal gioco. Saldo: da 76,37 a 56,62 crediti (19,75 spesi: 10 tavole `seedream_5_5` e 19 `muse_image_2_0`, tutte 2k 16:9). Skill usate: nessuna di generazione; struttura da `design/art/guida-prompt-higgsfield.md`, soggetti delle creature da `design/bestiary/prompt-produzione/`.
 
 ## 01-lamassu
 
@@ -238,4 +238,40 @@ Generazione: `muse_image_2_0`, job `9b3e6888-da51-4471-bcb4-c7cd80097a7f`, rifer
 
 ```text
 Concept art prop sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on warm cream: boats and harbour kit of the fishing coast in the reference image. Same scale with one 1.7 m faceless grey figure: a small rowing skiff, a two-person fishing boat with patched sail, a larger cargo boat, a broken wreck, each in side view and three-quarter view; straight pier module, corner, steps to water, breakwater stones, a wooden crane with winch, net drying racks, fish baskets and barrels, anchor, rope coils, floats. Hulls painted in two village families: sea teal #2F7F86 with foam #A9D6CF, and coral #E2724A with peach #E9B79A; driftwood #8C7B65, iron. Soft even light. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable silhouettes. No text, no logos, no flags, original design.
+```
+
+## Secondo giro: creature più elaborate (23/12/2026)
+
+Stato: **in attesa di approvazione di Valerio**. Immagini nei file di progetto, `concept/giro-2026-12-23/`. 6 crediti, saldo 50,62. Criterio dalle tavole tenute: sagoma insolita, molti elementi, un'idea inquietante o spettacolare, mai un animale reale con poche modifiche.
+
+### 27-bulgasari
+
+`seedream_5_5`, job `c16735d6-f15c-4f4d-a8d9-a94c107717d6`
+
+```text
+Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A spectacular, strange and unmistakable monster: the Bulgasari, the metal-eating beast that was born as a tiny figure fed with needles and grew with every blade it swallowed; about 2 m at the shoulder, 3.5 m long. It must NOT look like a real animal with small changes. Anatomy: huge hunched bear-shaped body, a long thick elephant trunk coiled around a broken sword, small deep rhinoceros eyes glowing ember orange, tiger claws, a whip-like bull tail ending in a flail of fused nails. Signature: it wears the weapons it has eaten: a tall jagged mane-like crest of sword blades, spearheads, ploughshares and chains erupting from its spine and shoulders, plates of swallowed armour and pot lids fused into the hide, a belly cracked open by glowing molten seams like a forge furnace, iron tusks, heat haze and a few sparks. Materials: dark siena fur #B5683A, rough grey hide, rust, dull iron, molten orange glow, thin gold edges on the largest blade. Layout: left, large three-quarter front view, chewing metal, menacing and curious; centre, side view and back view; right, three insets: trunk and face, back crest of blades, the furnace seams when enraged and on fire; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading (violet-blue shadows, warm cream highlights), readable bold silhouette. CONSTRAINTS: no gore, no text, no labels, no logos, original design.
+```
+
+### 28-adaro
+
+`seedream_5_5`, job `c9c2ac46-4cca-4460-82da-b632d0609fd5`
+
+```text
+Concept art creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A spectacular and unsettling sea spirit: the Adaro, the malign part of a drowned person that stayed in the sea, coming to shore down a rainbow or inside a waterspout and killing fishermen with flying fish thrown like arrows. About 1.8 m tall including the rostrum. Anatomy: lean powerful humanlike torso, long sharp swordfish rostrum rising from the forehead, tall ragged shark-fin crest down the back, flared gill slits behind the ears, huge flat black predator eyes with a pale ring, wide thin mouth with needle teeth, long webbed hands, legs ending in great forked tail fins instead of feet. Signature: it floats upright on a twisting column of water that replaces its stance, surrounded by a fan of silver flying fish with stiff blade-like wings, and a thin arc of rainbow light behind its shoulders. Details: torn old fishing nets, floats, shells and hooks tangled around chest and arms, barnacles on the shoulders. Materials: drowned pale teal skin #A9D6CF darkening to deep sea #2F7F86 on the back, pearly belly, coral #E2724A fin membranes, translucent fin rays. Layout: left, large three-quarter front view hurling a flying fish; centre, side view and back view; right, three insets: face with rostrum and gills, one flying fish, the fin feet and water column; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable bold silhouette. CONSTRAINTS: not a mermaid, not cute, no gore, no text, no labels, no logos, original design.
+```
+
+### 29-mahaha
+
+`seedream_5_5`, job `4bbc12b5-41ba-46b4-8215-62466cda1cd1`
+
+```text
+Concept art creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A deeply unsettling winter creature: the Mahaha, who roams the frozen tundra seeking lone travellers, announced by a giggle on the wind, and tickles them until they die laughing. Small, about 1.1 m, but with a silhouette that is strange and unforgettable. Anatomy: wiry bony hunched body with faint ribs, knees bent backward-looking in a deep crouch, very long thin arms, hands as large as the torso with impossibly long many-jointed fingers ending in curved razor claws like icicles, long bare feet; a head tilted too far to one side, round unblinking ice-blue eyes #BFE1EE, a grin far too wide splitting the face, crowded crooked yellowed teeth. Signature: an enormous matted mane of night-blue hair #1D3552, three times the size of its body, frozen into thick ropes and hooks that trail and curl around it like a second set of hands, with small frozen belongings of past travellers knotted inside (a mitten, a lantern, a boot, a bell). Materials: cold bluish skin between #EFEFE6 and #BFE1EE, frost on shoulders, a few ragged hide strips at the waist, aurora-green #6FE3B3 glint on the claws. Layout: left, large three-quarter front view crouching and reaching toward the viewer with wiggling fingers; centre, side view and back view showing the mane; right, three insets: the grinning face, one hand, the trinkets in the hair; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable bold silhouette. CONSTRAINTS: no blood, no gore, no nudity, not a clown, not a goblin, no text, no labels, no logos, original design.
+```
+
+### 30-anzu
+
+`seedream_5_5`, job `f6d7b144-874b-4f25-8a1e-017f3f331629`
+
+```text
+Concept art boss creature model sheet for a stylized 3D fantasy action RPG, one single 16:9 plate on a plain warm parchment-cream background. A colossal, spectacular storm monster: Anzu, the lion-headed thunderbird who stole the tablet on which the fate of every being is written and hid on the highest peaks; wingspan about 18 m. It must read as a mythic storm given a body, not as an eagle or a griffon. Anatomy: gigantic raptor body, a fierce lion head with a huge mane of dark blade-like feathers swept back like a storm front, bared fangs, no beak, glaring amber eyes with lightning in them, two vast pairs of wings, the upper pair huge and the lower pair smaller, long bronze talons, a long split tail like torn banners of cloud. Signature: the flight feathers dissolve at the tips into boiling dark stormcloud with forks of pale gold lightning; the stolen tablet, a glowing slab of ink-gold script marks, is clutched to its chest in one talon; around it, arrows and spears fired at it are coming apart back into raw wood, ore and feathers, its spell. Materials: slate-blue #6C7FA3 and charcoal plumage, pale bronze talons, gold #D9A441 glow. Layout: left, large three-quarter view diving with wings spread; centre, front view and top view with wings open; right, three insets: the lion head, the tablet in the talon, an arrow unmaking itself; a small 1.7 m human silhouette for scale. STYLE: stylized storybook 3D look with thin sepia ink outlines, painterly soft light, three-tone shading, readable bold silhouette. CONSTRAINTS: no rider, no readable letters, no text, no labels, no logos, original design.
 ```

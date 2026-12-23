@@ -1,5 +1,7 @@
 # Il nunda: boss di Scrivenhold
 
+> **Scelta di Valerio, 23/12/2026.** Il nunda è fuori dal gioco: questa specifica non si implementa finché non c'è un nuovo boss di Scrivenhold. Dettagli nelle schede del bestiario.
+
 21 dicembre 2026 · Specifica di design per il prototipo Godot · Stesse regole di [boss-non-letali.md](boss-non-letali.md)
 
 Il nunda è l'ultimo scontro di Scrivenhold: nella sala senza tetto e poi nella piazza, con i lamassu che tengono chiusa la porta. Questo documento lo specifica come boss. I dati stanno in [data/incontri-nunda.json](data/incontri-nunda.json); [check_encounters.py](../../tools/balance/check_encounters.py) e [check_boss_budget.py](../../tools/balance/check_boss_budget.py) li controllano.
