@@ -496,3 +496,18 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 | `sfx_bell_tower` (2) | One single strike of a large deep bronze tower bell heard across a city, long natural decay. |
 | `sfx_bell_tower_peal` (2) | Three slow solemn strikes of one deep old bronze bell, far away, echoing between tall stone walls. |
 | `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |
+
+### Parata e barcollo, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `audio/wren/wren_parry_01..03` | A steel sword parrying a heavy blow, one sharp bright metal clang with a very short ring. Dry close recording, instant attack, no music, no voice. |
+| `audio/sfx/sfx_combat_posture_break_01..03` | A very heavy large animal losing balance, two quick heavy foot stomps on packed earth. Dry close recording, no music, no voice. |
+
+### Colpi per materiale, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+Tutti con "Dry close recording, instant attack, no music, no voice."
+| Asset | Richiesta |
+|---|---|
+| `audio/sfx/sfx_combat_impact_flesh_01..03` | A steel blade striking a thick animal hide, one heavy dull leathery thwack. |
+| `audio/sfx/sfx_combat_impact_bark_01..02` | An axe blade biting into the thick bark of a living tree, one woody chop with a little splinter crack. |
+| `audio/sfx/sfx_combat_impact_shell_01..02` | A blade striking a large turtle shell, one hollow hard knock. |
+| `audio/sfx/sfx_combat_impact_scales_01..02` | A blade sliding across large hard reptile scales, one short rasping scrape ending in a dull hit. |
