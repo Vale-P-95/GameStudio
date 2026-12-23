@@ -102,6 +102,8 @@ const BOARDWALK_LIFT := 0.35
 ## Side of the shadow map of the sun at high quality. A land where the sun draws a whole forest
 ## can halve it: under the crowns the shadows are soft anyway.
 @export var shadow_map_size: int = 4096
+## Softness of the shadow edges: a finer one costs more where shadows fill the view.
+@export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 ## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
 @export var shadow_distance: float = 190.0
 ## Light preset file of this land.
@@ -209,11 +211,7 @@ func _build_level_content() -> void:
 func apply_quality(high: bool) -> void:
 	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size if high else 2048, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
-		(
-			RenderingServer.SHADOW_QUALITY_SOFT_HIGH
-			if high
-			else RenderingServer.SHADOW_QUALITY_SOFT_LOW
-		)
+		shadow_filter if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	)
 	sun.shadow_blur = 1.6 if high else 1.0
 	var viewport := get_viewport()
