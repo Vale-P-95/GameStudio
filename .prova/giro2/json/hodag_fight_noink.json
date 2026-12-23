@@ -1,0 +1,37 @@
+{
+  "attacks": {
+    "hodag_charge": 1,
+    "hodag_gore": 3,
+    "hodag_spine_sweep": 2
+  },
+  "cpu_render_ms": {
+    "max": 9.32,
+    "mean": 1.96,
+    "p95": 2.8,
+    "p99": 3.34
+  },
+  "draw_calls_max": 1683,
+  "frames": 1656,
+  "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+  "gpu_ms": {
+    "max": 34.21,
+    "mean": 23.82,
+    "p95": 25.77,
+    "p99": 32.73
+  },
+  "over_budget_percent": 100.0,
+  "physics_ms": {
+    "max": 15.47,
+    "mean": 2.74,
+    "p95": 5.76,
+    "p99": 15.47
+  },
+  "physics_ms_max": 15.47,
+  "resolution": "(1920, 1080)",
+  "wall_ms": {
+    "max": 43.93,
+    "mean": 24.17,
+    "p95": 26.15,
+    "p99": 33.23
+  }
+}
