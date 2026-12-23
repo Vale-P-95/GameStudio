@@ -91,6 +91,7 @@ PATHS = {
     "curupira_trail": dict(kind="tracking", pts=[(-290, 210), (-340, 130), (-345, 40)]),
     "fox_trail": dict(kind="tracking", pts=[(-60, -80), (-170, -110), (-300, -125), (-385, -125)]),
     "mapinguari_trail": dict(kind="tracking", pts=[(120, 380), (210, 340), (290, 300)]),
+    "moss_trail": dict(kind="trail", pts=[(-53, 432), (-52, 440), (-49, 447), (-47, 453)]),
 }
 
 # percorso critico: ogni tratto e una scena del capitolo (via PATTO; la via FORZA aggiunge i sette fuochi)
@@ -136,6 +137,7 @@ POIS = [
     poi("C06a", "Old Cutters' Camp", "Old Cutters' Camp", "L", "quest", -60, 120, 16, ["M-05"], ["c5_old_cutters"], ["Cutters' songs"], "Campo dei vecchi boscaioli: primo Annotate su un Warden (5.4)"),
     poi("C06b", "Camp Fire (R2)", "Old Cutters' Camp", "L", "rest", -78, 112, 6, ["M-05"], note="Riposo R2; punto di partenza della scorciatoia del log slide"),
     poi("C06c", "Cutters' Spring", "Old Cutters' Camp", "L", "lore", -40, 150, 6, lore=["Cutters' songs"], note="Sorgente del campo, facoltativa"),
+    poi("C11d", "Notched Stump Clearing", "Road", "L", "lore", -46, 458, 11, lore=["Tre tacche parallele: il ceppo e' delle donne del muschio"], note="Radura dei ceppi (concept 213): rifugio del piccolo popolo del muschio fuori dalla strada; facoltativa"),
     poi("C06d", "Log Slide Top", "Old Cutters' Camp", "L", "shortcut", -60, 135, 7, note="Scivolo per i tronchi: discesa a senso unico verso il Timber Yard (si apre dall'alto)"),
     poi("C07a", "Cedar Trunk Bridge", "Watchman's Path", "L", "shortcut", 1, 53, 8, note="Cedro caduto e spianato sopra la gola del Cedar Run; il ponte di corda passa 6 m piu in alto"),
     poi("C07b", "Climbing Rope Marker", "Watchman's Path", "L", "vista", 35, 15, 7, note="Superfice segnata da arrampicare (solo qui il mondo la marca)"),
@@ -210,6 +212,30 @@ INKWELLS = [dict(id="C09b", scale="major", note="Grande cedro: 5.6 e 5.8"),
 
 
 # ------------------------------------------------------------ geometria base
+
+def moss_clearing():
+    """Radura dei ceppi: nove ceppi con le tre tacche, porte fra i cedri e stenditoi (coordinate: u a destra, v in fondo, entrando dal sentiero)."""
+    cx, cz, fx, fz = -46.0, 458.0, 0.26, 0.97
+    def at(u, v): return (round(cx - fz * u + fx * v, 2), round(cz + fx * u + fz * v, 2))
+    def put(k, x, z, yaw, s=1.0): return dict(k=k, x=x, z=z, yaw=round(yaw), zone="moss", s=s)
+    front = math.degrees(math.atan2(-fx, -fz))   # le tacche guardano chi arriva
+    out = []
+    for kind, u, v, turn, s in (("big", 0.0, -1.5, 0, 1.0), ("a", -3.6, 1.0, 14, 1.0), ("b", -2.7, 3.9, -18, 1.1), ("c", -4.9, 5.4, 9, 1.0), ("a", -1.3, 7.6, -11, 0.85),
+                                ("b", 2.9, 1.5, 21, 0.95), ("c", 3.5, 4.8, -8, 0.9), ("b", 1.5, 6.5, 6, 0.85), ("a", 5.1, 2.3, -22, 0.9)):
+        out.append(put("forest_notch_stump_" + kind, *at(u, v), front + turn, s))
+    heart = at(0.0, 3.0)
+    def facing(x, z): return math.degrees(math.atan2(heart[0] - x, heart[1] - z))
+    for u, v, s in ((-7.0, 3.2, 1.0), (6.8, 5.0, 0.9), (0.6, 10.2, 1.1)):
+        x, z = at(u, v); yaw = facing(x, z)
+        out.append(put("forest_moss_door", x, z, yaw, s))
+        back = 3.1
+        out.append(put("giant_cedar", round(x - math.sin(math.radians(yaw)) * back, 2), round(z - math.cos(math.radians(yaw)) * back, 2), 0))
+    for u, v in ((-6.3, 6.4), (6.0, 7.8), (3.4, 9.6)):
+        x, z = at(u, v)
+        out.append(put("forest_herb_rack", x, z, facing(x, z)))
+    return out
+
+
 def smoothstep(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
     return t * t * (3 - 2 * t)
@@ -582,7 +608,7 @@ def main():
         stream=dict(pts=[list(p) for p in gorge.COURSE], width_m=4.6),   # tratto con massi e felci fitti
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
-        gorge=gorge_info, objects=gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps(), yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
+        gorge=gorge_info, objects=gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS + moss_clearing(), fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps(), yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
                 sawmill_water=sawmill.water(h), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
         trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},

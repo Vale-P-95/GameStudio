@@ -659,3 +659,84 @@ PERFORMANCE, left to right: 0.0-1.6 s: UPRIGHT sprint from the far left, long fa
 
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
+
+### Urlo, guardia, caduta e rottura, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `sfx_mapinguari_howl_01..02` | The roar of a gigantic four metre jungle beast, one long deep open-throated bellow from a huge belly. |
+| `sfx_mapinguari_howl_03` | A huge angry bull elephant seal bellowing, deep wet gargling roar from a cavernous mouth, one long call. |
+| `wren_guard_block_01..02` | A sword blade catching a heavy wooden club strike, one solid thud of wood on steel. |
+| `wren_guard_block_03..04` | A heavy punch hitting a thick padded leather shield, one deep soft thump with a small grunt of creaking leather. |
+| `sfx_combat_fall_01` | A huge tree trunk hitting wet ground, one massive deep boom. |
+| `sfx_combat_fall_02` | A giant animal collapsing on its side on dry earth, knees first then the whole body, two heavy thuds. |
+| `sfx_combat_part_break_01..02` | A thick dry branch snapping in two, one loud sharp crack. |
+| `sfx_combat_part_break_03..04` | A large clay pot shell cracking open under a hammer blow, one crunchy break with a few shards. |
+
+### Segheria, interni e armi nuove, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_sawmill_wheel_01` | A large wooden water wheel turning slowly, paddles slapping water, old axle creaking. Seamless loop, no music, no voices. |
+| `amb_sawmill_cascade_01` | A small low cascade in a forest stream splashing over mossy stones. Seamless loop, no birds, no music, no voices. |
+| `amb_room_mill_01..02` | Inside an old water mill: wooden gears clacking steadily, millstone grinding, muffled water outside. Seamless loop, no music, no voices. |
+| `amb_room_bakery_01..02` | Inside a small village bakery: a wood fired bread oven crackling softly, now and then a wooden peel scraping stone. Seamless loop, quiet, no music, no voices. |
+| `amb_room_tea_01` | Inside a quiet teahouse: an iron kettle simmering on coals, a ceramic cup set down now and then. Seamless loop, quiet, no music, no voices. |
+| `sfx_weapon_maul_swing_01` | A very heavy oak mallet swung through the air, one deep slow whoosh. Dry, no impact, no music, no voice. |
+| `sfx_weapon_maul_hit_01..02` | An iron banded wooden maul slamming into a heavy body, one huge dull crunching thud. Dry close recording, no music, no voice. |
+| `sfx_weapon_flail_swing_01` | A wooden threshing flail swung in one circle, chain links rattling with a whirring whoosh. Dry, no impact, no music, no voice. |
+| `sfx_weapon_flail_hit_01..02` | A flail bar on a short chain cracking against a target, one sharp wooden whack with a chain jingle. Dry close recording, no music, no voice. |
+| `sfx_weapon_hookline_throw_01` | A small iron grapnel thrown on a rope, one whoosh and rope paying out fast. Dry, no music, no voice. |
+| `sfx_weapon_twin_swing_01..02` | Two short daggers slashing the air in quick succession, two light sharp swishes. Dry, no impact, no music, no voice. |
+| `sfx_weapon_twin_hit_01..02` | Two quick dagger cuts into leather hide, two short crisp hits. Dry close recording, no music, no voice. |
+| `sfx_weapon_crossbow_shot_01..02` | A wooden hunting crossbow firing one bolt, a hard string snap and a dull stock thunk. Dry close recording, no music, no voice. |
+| `sfx_weapon_crossbow_load_01` | Reloading a wooden crossbow by hand: string drawn back with creaking wood, one latch click, a bolt laid in the groove. Dry close recording, no music, no voice. |
+
+## Dungeon «La Sentina di Wyrmcrest» (23/12/2026)
+
+| Data | Asset | Strumento e costo | File | Note |
+|---|---|---|---|---|
+| 2026-12-23 | Dungeon «La Sentina di Wyrmcrest»: 25 tavole, 23 tenute (301-303 e 305-324), di esterni, ingressi, stanze, boss, arredi e pianta | Higgsfield muse_image_2_0 2k 16:9, 25 generazioni riuscite, 6,25 crediti (una fallita e rimborsata) | `assets/art/concept/environments/sentina-wyrmcrest/` | Prompt completi e job in `assets/ai-generated/prompts/dungeon-sentina-wyrmcrest-2026-12-23.md`; riferimenti: concept della rocca, look H di Wren, kappa, Tarantasio. Skill: level-design, game-bosses. Piano Higgsfield a pagamento; concept, in attesa della scelta di Valerio |
+
+### Terza ripresa di salto e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 10 crediti in due, approvati da Valerio.
+
+**Salto con raccolta e braccia contrapposte** (job `56003167-a74d-48ce-ae95-b2fd5146e79c`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete clearing an invisible knee-high obstacle with a RUNNING PRECISION JUMP, filmed like a biomechanics study. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. No coat, no bag, no gloves, no props. Bare open relaxed hands, never fists.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 45 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right, four clearly readable key poses:
+1) RUN-UP (0.0-1.4 s): three running strides with normal sprinting arms, always OPPOSITE: when the left leg is forward the right arm is forward and the left arm is behind.
+2) LOAD AND PUSH (1.4-1.8 s): sinks on the left leg, knee and hip clearly bent, then drives up from the left foot; the RIGHT KNEE drives forward-up while the LEFT ARM punches forward-up to eye level and the RIGHT ARM swings back behind the hip. The two arms are NEVER parallel and never move together.
+3) APEX TUCK (1.8-2.2 s): compact tuck, BOTH knees pulled up under the chest together, feet close together under the hips, NO split legs, elbows bent and out to the sides for balance, one hand higher than the other.
+4) LANDING (2.2-3.0 s): legs extend down side by side, lands on the balls of both feet, sinks into a soft half squat with hands just in front of the knees, then immediately rises and steps out into a run to the right (3.0-5.0 s).
+
+PHYSICS: normal Earth gravity, airborne about 0.7 seconds, no floating, real weight and momentum, correct joints, five fingers per hand, no rubber limbs, no foot sliding.
+```
+
+**Frenata su una gamba** (job `08430b9c-8dfe-4896-9331-94f2c4cc6594`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult athlete performing a SPRINT followed by an abrupt ONE-LEG BRAKING STOP, the way a tennis or football player stops to change direction. This is not a jump and not a squat. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. Nothing loose, no props. Bare open relaxed hands.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 40 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right:
+1) 0.0-1.5 s: upright sprint, long strides, arms opposite to legs.
+2) 1.5-2.0 s: PLANT: the right leg reaches FAR FORWARD almost straight and its heel digs into the floor in front of the body; the torso leans clearly BACKWARD behind that foot; the hips stay high, never below knee height; the left leg stays behind, bent, toe touching the floor; arms are ASYMMETRIC: left arm forward, right arm out and back.
+3) 2.0-2.5 s: the front foot slides a few centimetres, the front knee bends moderately and takes the weight, the torso comes forward to vertical over it.
+4) 2.5-5.0 s: recovers to a tall upright standing position, left foot stepping up beside the right, arms relaxing down, then stands still and upright, legs almost straight.
+
+FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both arms held straight forward.
+
+PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
+```

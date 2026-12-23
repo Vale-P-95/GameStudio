@@ -208,3 +208,11 @@ saw arcs and a mossy bark rim. `KitLibrary.SOAKED` makes the timber of `forest_w
 one would cost about 28 MB of video memory, so `KitSurface.set_weather(grime, frost)` paints them
 in `kit_surface.gdshader`: warmer and cooler stones, rain streaks and splash (`kit_grime`);
 frozen grass, snow on what faces up and rime from the foot (`kit_frost`).
+
+## Weapon surfaces (23 December)
+
+`weapon_materials.py <out_dir>` writes the graphs of eight tileable 4096 px surfaces for the weapons
+(lacquer, driftwood, ice, cloth, fur, rust, bronze, slate); `pack_weapon_surfaces.py` turns the
+Material Maker exports into the `detail` and `normal` pairs of
+`assets/art/3d/weapons/surfaces/`. The graphs are kept in `surfaces/graphs/`. Colours are not in
+the textures: they live in the table of `link_weapon_materials.py`.

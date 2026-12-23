@@ -51,7 +51,7 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 
 ### Stato dei modelli (21/12/2026)
 
-- Armi: i 35 pezzi rifatti con `assets/art/3d/weapons/scripts/build_weapon_parts_v2.py` (PR 221).
+- Armi: i 35 pezzi rifatti con `assets/art/3d/weapons/scripts/build_weapon_parts_v2.py` (PR 221), e di nuovo il 23/12/2026 insieme ai 16 innesti con `build_weapon_parts_v3.py` (confronto in `production/qa/evidence/armi-v3/`).
 - Oggetti rapidi: rifatti con `assets/art/3d/props/quick_tools/build_quick_tools_v2.py`.
 - Outfit: `assets/art/3d/characters/wren/scripts/build_outfit_v2.py` aggiunge cintura da scrivano, bracciali allacciati, mantellina a scaglie, mantella cerata, parabracci di canne, corda e galleggiante, scialle di lana e lanterna di corno, e rifà cappello cerato, berretto di pelliccia e maschera. Ogni outfit li monta come accessori (`src/resources/equipment/outfits/`): giacca rilegata con cintura e bracciali; Fever con mantellina, maschera e bracciali; Water con mantella, cappello, parabracci, corda; Cold con scialle, berretto e lanterna.
 - Corretto l'orientamento degli accessori: l'offset nei `.tres` era la rotazione di riposo dell'osso invece della sua inversa. Su testa e bacino lo scarto era piccolo (5 e 30 gradi), sugli avambracci era evidente. Ora lo script stampa l'offset giusto.

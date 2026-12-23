@@ -39,7 +39,30 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"M_bone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bone.tres"
+},
+"M_cord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
+},
+"M_silk": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/silk.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/silk.tres"
+},
+"M_brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/brass.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/brass.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

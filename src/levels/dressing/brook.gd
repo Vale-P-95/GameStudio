@@ -16,6 +16,9 @@ const VISIBLE_TO := 260.0
 ## Vertices of a cross section, and how much the width swells and shrinks along the course.
 const ACROSS := 5
 const SWELL := 0.22
+## Below this width (m) a course also opens into pools, this much wider.
+const NARROW := 1.5
+const POOL := 1.3
 
 
 ## `points` are x, z pairs from the spring down; `height_at` gives the ground at x, z. `look`
@@ -78,12 +81,16 @@ func _build(curve: Curve2D, width: float, height_at: Callable) -> ArrayMesh:
 		var along := i * STEP
 		var at := curve.sample_baked(along)
 		var ahead := curve.sample_baked(along + 0.1) - curve.sample_baked(along - 0.1)
-		var wide := width * (1.0 + SWELL * sin(along * 1.3) * cos(along * 0.47))
-		var across := ahead.normalized().orthogonal() * wide * 0.5
 		var bed: float = height_at.call(at.x, at.y)
 		var before := level
 		level = minf(level, bed + DEPTH)  # water never climbs
 		var fall := clampf((before - level) / STEP / FALL_SLOPE, 0.0, 1.0) if i > 0 else 0.0
+		var wide := width * (1.0 + SWELL * sin(along * 1.3) * cos(along * 0.47))
+		if width < NARROW:
+			# A hill brook pools where it rests and pinches where it drops, or it is a pipe.
+			var pool := maxf(sin(along * 0.55) * sin(along * 0.21 + 1.0), 0.0)
+			wide *= (1.0 + POOL * pool) * lerpf(1.15, 0.55, fall)
+		var across := ahead.normalized().orthogonal() * wide * 0.5
 		for j in ACROSS:
 			var side := 2.0 * j / (ACROSS - 1) - 1.0
 			var spot := at + across * side
