@@ -223,6 +223,7 @@ func _build_level_content() -> void:
 		+ HodagTraces.footprints()
 		+ FairyRing.footprints()
 		+ LittleFolkMarket.footprints()
+		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 	)
 	_build_hodag_arena()

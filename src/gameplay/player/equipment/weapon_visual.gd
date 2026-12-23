@@ -11,11 +11,20 @@ const HEAD_SOCKET := &"HeadSocket"
 const BINDING_SOCKET := &"BindingSocket"
 ## Grafts go on GraftSocket1..3, in the order of Weapon.grafts.
 const GRAFT_SOCKET_PREFIX := "GraftSocket"
+## Lashing of a graft: a circle around the haft, modelled for this radius.
+const GRAFT_TIE := &"Tie"
+const GRAFT_TIE_RADIUS := 0.02
 ## Group of every node built here, so callers can find and clear them.
 const GROUP := &"weapon_visual"
 ## Hero models grow along +Y (scripts/prepare_hero_weapon.py); weapons point
 ## their head along -Z, like the parts.
 const HERO_BASIS := Basis(Vector3.RIGHT, -PI / 2.0)
+## Gives the painted hero models bare metal with scratches (weapon_hero.gdshader).
+const HERO_SHADER := preload("res://assets/art/shaders/weapon_hero.gdshader")
+const HERO_STEEL := preload("res://assets/art/3d/weapons/surfaces/srf_steel_detail.webp")
+
+## Imported material -> its hero version, so weapons built twice share it.
+static var _hero_materials: Dictionary[StandardMaterial3D, ShaderMaterial] = {}
 
 
 ## Returns a new Node3D named after the weapon. Empty if no part has a model.
@@ -29,6 +38,7 @@ static func build(weapon: Weapon) -> Node3D:
 		var roll := Basis(Vector3.UP, deg_to_rad(weapon.hero_roll_degrees))
 		hero.transform.basis = HERO_BASIS * roll * hero.transform.basis
 		root.add_child(hero)
+		_dress_hero(hero)
 		return root
 	if weapon.haft == null or weapon.haft.visual == null:
 		return root
@@ -58,6 +68,32 @@ static func is_complete(weapon: Weapon) -> bool:
 	return true
 
 
+static func _dress_hero(hero: Node3D) -> void:
+	for node in hero.find_children("*", "MeshInstance3D", true, false):
+		var piece := node as MeshInstance3D
+		if piece.mesh == null:
+			continue
+		for i in piece.mesh.get_surface_count():
+			var painted := piece.get_active_material(i) as StandardMaterial3D
+			if painted != null and painted.albedo_texture != null:
+				piece.set_surface_override_material(i, _hero_material(painted))
+
+
+static func _hero_material(painted: StandardMaterial3D) -> ShaderMaterial:
+	if _hero_materials.has(painted):
+		return _hero_materials[painted]
+	var made := ShaderMaterial.new()
+	made.shader = HERO_SHADER
+	made.set_shader_parameter(&"albedo_map", painted.albedo_texture)
+	made.set_shader_parameter(&"normal_map", painted.normal_texture)
+	made.set_shader_parameter(&"orm_map", painted.roughness_texture)
+	made.set_shader_parameter(&"colour", painted.albedo_color)
+	made.set_shader_parameter(&"normal_depth", painted.normal_scale)
+	made.set_shader_parameter(&"steel_detail", HERO_STEEL)
+	_hero_materials[painted] = made
+	return made
+
+
 static func _attach(
 	root: Node3D, haft: Node3D, socket_name: StringName, part: WeaponPart, label: String
 ) -> void:
@@ -76,6 +112,16 @@ static func _place(
 	root.add_child(node)
 	if socket != null:
 		node.transform = _relative_to(root, socket)
+		_fit_tie(node, socket)
+
+
+## Scales a graft's lashing to the haft: the socket's distance from the haft's
+## axis (Z) is the haft's radius there.
+static func _fit_tie(node: Node3D, socket: Node3D) -> void:
+	var tie := node.find_child(String(GRAFT_TIE), true, false) as Node3D
+	if tie != null:
+		var around := Vector2(socket.position.x, socket.position.y).length() / GRAFT_TIE_RADIUS
+		tie.scale = Vector3(around, around, 1.0)
 
 
 ## Transform of `node` in `root`'s space, without needing the tree.

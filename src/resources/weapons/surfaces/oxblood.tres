@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_leather_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_leather_normal.webp" id="3"]
+
+[resource]
+resource_name = "oxblood"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.4549, 0.1490, 0.1216, 1)
+shader_parameter/contrast = 1.2
+shader_parameter/dark_colour = Color(0.2706, 0.0784, 0.0627, 1)
+shader_parameter/grime = 0.7
+shader_parameter/light_colour = Color(0.5922, 0.2510, 0.2275, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 0.9
+shader_parameter/roughness = 0.55
+shader_parameter/tiles = Vector2(3.0, 3.0)
+shader_parameter/wear = 0.65
+shader_parameter/worn_colour = Color(0.6784, 0.3882, 0.3137, 1)
+shader_parameter/worn_roughness = 0.45

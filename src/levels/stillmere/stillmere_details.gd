@@ -2,7 +2,7 @@
 ## ink thread on the deer trail (I-26), the silence and the birds before the
 ## Warden (I-10, I-122), the common table (I-118), the leprechaun's bench (I-114),
 ## the fairies' ring and the bell on the road (I-156), the little folk market under the
-## Plank Bridge. Kept apart from StillmereWorld, which
+## Plank Bridge, the false lights of the west bog. Kept apart from StillmereWorld, which
 ## builds the land itself.
 class_name StillmereDetails
 extends Node3D
@@ -29,6 +29,7 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 	node.add_child(KeepSilhouette.create(ground))
 	node.add_child(FairyRing.create(ground))
 	node.add_child(LittleFolkMarket.create(ground))
+	node.add_child(MarshLights.create(ground))
 	var route := PackedVector3Array()
 	for at: Array in layout.paths().get(TRACKING_PATH, {}).get("pts", []):
 		route.append(Vector3(float(at[0]), 0.0, float(at[1])))
