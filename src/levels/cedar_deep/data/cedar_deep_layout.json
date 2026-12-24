@@ -2181,7 +2181,7 @@
    "k": "forest_log_cradle",
    "x": 33.0,
    "z": 180.0,
-   "y": 33.36,
+   "y": 33.38,
    "yaw": 64.0,
    "zone": "sawmill"
   },
@@ -2197,7 +2197,7 @@
    "k": "forest_plank_stack",
    "x": 25.0,
    "z": 188.0,
-   "y": 32.12,
+   "y": 32.14,
    "yaw": 96.0,
    "zone": "sawmill"
   },
@@ -2237,7 +2237,7 @@
    "k": "forest_log_giant",
    "x": 34.0,
    "z": 170.0,
-   "y": 34.94,
+   "y": 34.99,
    "yaw": -38.0,
    "zone": "sawmill"
   },
@@ -3658,17 +3658,17 @@
   },
   {
    "k": "forest_trail_kerb_dressed",
-   "x": 42.24,
-   "z": 278.46,
+   "x": 42.15,
+   "z": 277.63,
    "y": 17.86,
    "yaw": 88.6,
    "zone": "props"
   },
   {
    "k": "forest_boundary_post_d",
-   "x": 13.42,
-   "z": 331.17,
-   "y": 13.94,
+   "x": 13.92,
+   "z": 330.5,
+   "y": 14.06,
    "yaw": 61.2,
    "zone": "props"
   }
@@ -5736,13 +5736,13 @@
    1.8
   ],
   [
-   42.2,
-   278.5,
+   42.1,
+   277.6,
    2.0
   ],
   [
-   13.4,
-   331.2,
+   13.9,
+   330.5,
    1.6
   ],
   [
@@ -6535,11 +6535,15 @@
   },
   "watch_to_hollow": {
    "kind": "trail",
-   "length_m": 128,
+   "length_m": 129,
    "pts": [
     [
      85,
      -95
+    ],
+    [
+     85.5,
+     -120
     ],
     [
      75,
@@ -6579,7 +6583,7 @@
   },
   "pact_return": {
    "kind": "return",
-   "length_m": 773,
+   "length_m": 774,
    "pts": [
     [
      -20,
@@ -6640,6 +6644,14 @@
     [
      45,
      170
+    ],
+    [
+     35,
+     183
+    ],
+    [
+     34.5,
+     190
     ],
     [
      30,
@@ -6707,11 +6719,19 @@
   },
   "basajaun_trail": {
    "kind": "tracking",
-   "length_m": 322,
+   "length_m": 323,
    "pts": [
     [
      30,
      200
+    ],
+    [
+     37,
+     202.5
+    ],
+    [
+     58,
+     203
     ],
     [
      130,
@@ -7321,7 +7341,7 @@
    ],
    "lore": [],
    "note": "Arena del sasabonsam: cedri enormi, piattaforme, ganci. [da allineare: redazione]",
-   "y": 80.9
+   "y": 80.91
   },
   {
    "id": "C07f",
@@ -8376,12 +8396,16 @@
   {
    "leg": "6",
    "name": "Dalla cresta al Hunter's Hollow e ai Great Cedars (5.6)",
-   "length_m": 236,
+   "length_m": 237,
    "climb_m": 5,
    "pts": [
     [
      85,
      -95
+    ],
+    [
+     85.5,
+     -120
     ],
     [
      75,
@@ -8412,8 +8436,8 @@
   {
    "leg": "7",
    "name": "Via PATTO: ritorno al Timber Yard (5.7) e di nuovo ai cedri (5.8)",
-   "length_m": 773,
-   "climb_m": 2,
+   "length_m": 774,
+   "climb_m": 1,
    "pts": [
     [
      -20,
@@ -8476,6 +8500,14 @@
      170
     ],
     [
+     35,
+     183
+    ],
+    [
+     34.5,
+     190
+    ],
+    [
      30,
      200
     ],
@@ -8518,7 +8550,7 @@
    ]
   }
  ],
- "critical_path_total_m": 2206,
+ "critical_path_total_m": 2208,
  "max_distance_to_poi_m": 102,
  "walk_speed_mps": 4.5,
  "machines": [

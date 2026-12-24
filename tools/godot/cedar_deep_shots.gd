@@ -48,6 +48,7 @@ const VIEWS := {
 	"acqua_guado": [Vector3(-24, 4, -51), Vector3(-33, 2, -56), 72.0, "cedar_noon"],
 	"acqua_chiusa": [Vector3(122, 4, 365), Vector3(114, 1, 356), 72.0, "cedar_noon"],
 	"acqua_ponte": [Vector3(133, 3.5, 385), Vector3(122, 1.5, 392), 72.0, "cedar_noon"],
+	"scivolo": [Vector3(34.6, 2.5, 172), Vector3(36, 2.0, 188), 72.0, "cedar_noon"],
 	"oggetti_rocce": [Vector3(-180, 4.0, 48), Vector3(-169, 3.0, 57), 72.0, "cedar_noon"],
 	"oggetti_arco": [Vector3(347, 3.0, 73), Vector3(357, 3.0, 79), 72.0, "cedar_noon"],
 	"leshy": [Vector3(-150, 1.8, 280), Vector3(-190, 3, 250), 65.0, "cedar_noon"],
