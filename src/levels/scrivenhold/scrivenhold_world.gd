@@ -78,6 +78,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	super._exit_tree()
 	get_viewport().use_occlusion_culling = false
 
 
@@ -94,6 +95,7 @@ func _init() -> void:
 	spawn_poi = "K01"
 	start_preset = "hold_dusk"
 	kit_grime = 0.85
+	kit_atlas = "scrivenhold"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_GRAVEL
