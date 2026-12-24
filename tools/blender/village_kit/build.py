@@ -61,6 +61,11 @@ exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), g
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
 exec(compile(open(f"{HERE}/coast_land.py").read(), "coast_land.py", "exec"), globals()); ALL.update(LAND_N); SEED_AT.update({k: list(ALL).index(k) - len(STORY) - len(MACHINES) for k in LAND_N})   # paesaggio dei Narrows: tiene il seme con cui e' stato approvato
 exec(compile(open(f"{HERE}/coast_rocks.py").read(), "coast_rocks.py", "exec"), globals()); ALL.update(ROCKS_N)   # rocce e sentiero dei Narrows, sempre in coda
+DETAIL = {}   # dettagli dei Narrows (PR 668): un file per famiglia, sempre in coda
+for _f in sorted(__import__("glob").glob(f"{HERE}/detail_*.py")):
+    try: exec(compile(open(_f).read(), os.path.basename(_f), "exec"), globals())
+    except Exception as e: print("DETAIL", _f, "non caricato:", repr(e))
+ALL.update(DETAIL)
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
