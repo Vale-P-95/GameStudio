@@ -72,6 +72,7 @@ const SHORE_SOUND_REACH := 42.0
 const COLD_DEPTH := 0.9
 const COLD_SECONDS := 1.4
 
+var ground_memory: GroundMemory
 var objects: ObjectPlacer
 var _last_dry := Vector3.INF
 var _cold_time := 0.0
@@ -252,6 +253,26 @@ func _add_sounds() -> void:
 		spot.max_distance = SHORE_SOUND_REACH
 		spot.unit_size = SHORE_SOUND_REACH / 8.0
 		add_child(spot)
+
+
+## At high quality the ground is painted once around the camera and read back (GroundMemory):
+## the same picture for less work at every pixel, which the camp seen from the bluff needs.
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	# The first call comes before the terrain is built: wait for the end of _ready.
+	_remember_ground.call_deferred(high)
+
+
+func _remember_ground(high: bool) -> void:
+	if not high:
+		if ground_memory != null:
+			ground_memory.forget()
+		return
+	if ground_memory == null:
+		ground_memory = GroundMemory.new()
+		ground_memory.name = "GroundMemory"
+		add_child(ground_memory)
+	ground_memory.keep(terrain)
 
 
 func _physics_process(delta: float) -> void:
