@@ -253,7 +253,13 @@ func _scatter(rule: Dictionary) -> void:
 		if rule.has("seat"):
 			h = _seat(x, z, h, float(rule["seat"]) * scale)
 		h -= float(rule.get("sink", 0.0)) * scale
-		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
+		# `yaw` (degrees, with `yaw_jitter`): all the instances face one way, like trees that a
+		# wind has bent; without it every instance turns at random.
+		var turn := rng.randf() * TAU
+		if rule.has("yaw"):
+			var jitter := float(rule.get("yaw_jitter", 0.0))
+			turn = deg_to_rad(float(rule["yaw"]) + (turn / TAU * 2.0 - 1.0) * jitter)
+		var basis := Basis(Vector3.UP, turn).scaled(Vector3(1, flat, 1) * scale)
 		if rule.has("tilt"):
 			var lean := deg_to_rad(rng.randf_range(0.0, float(rule["tilt"])))
 			basis = basis.rotated(Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU), lean)
@@ -532,7 +538,11 @@ func _add_bushes(
 	var level := int(spec.get("shadow_level", 1))
 	var shade := steps.slice(0, steps.size() - level)
 	shade.append(maxf(THIN_SHADOW, float(shade[-1]) * 1.5 if shade else 0.0))
-	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+	# `shadow`: false for the small plants of a marsh, whose shade nobody misses.
+	if spec.get("shadow", true):
+		_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+	else:
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if spec.has("trunk"):
 		_add_trunks(part, spots, spec)
 	if spec.has("roots"):
