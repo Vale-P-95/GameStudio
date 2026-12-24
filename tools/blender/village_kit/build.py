@@ -60,12 +60,17 @@ LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'jo
 SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                                     # nato in parallelo agli oggetti della conca: tiene il seme con cui e' stato approvato
 # Floe, tavole 173-189 ed estensione: su righe proprie, lontano dalla coda dove gli altri aggiungono pezzi, cosi' non va in conflitto
 for part in ("floe_wood.py", "floe_flora.py", "floe_water.py", "floe_ruins.py", "floe_ground.py", "floe_kitchen.py", "floe_tools.py", "floe_furniture.py", "floe_containers.py", "floe_lights.py", "floe_signs.py", "floe_rites.py", "floe_fabrics.py", "floe_shipcave.py", "floe_views.py", "floe_camp_spring.py", "floe_camp_seal.py", "floe_camp_light.py", "floe_shops.py", "floe_corners.py", "floe_walls.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
-FLOE_LATE = {**FLOE_WOOD, **FLOE_FLORA, **FLOE_WATER, **FLOE_RUINS, **FLOE_GROUND, **FLOE_KITCHEN, **FLOE_TOOLS, **FLOE_FURNITURE, **FLOE_CONTAINERS, **FLOE_LIGHTS, **FLOE_SIGNS, **FLOE_RITES, **FLOE_FABRICS, **FLOE_SHIPCAVE, **FLOE_VIEWS, **FLOE_CAMP_SPRING, **FLOE_CAMP_SEAL, **FLOE_CAMP_LIGHT, **FLOE_SHOPS_PIECES, **FLOE_CORNERS, **FLOE_WALLS}; ALL.update(FLOE_LATE)
+FLOE_LATE = {**FLOE_WOOD, **FLOE_FLORA, **FLOE_WATER, **FLOE_RUINS, **FLOE_GROUND, **FLOE_KITCHEN, **FLOE_TOOLS, **FLOE_FURNITURE, **FLOE_CONTAINERS, **FLOE_LIGHTS, **FLOE_SIGNS, **FLOE_RITES, **FLOE_FABRICS, **FLOE_SHIPCAVE, **FLOE_VIEWS, **FLOE_CAMP_SPRING, **FLOE_CAMP_SEAL, **FLOE_CAMP_LIGHT, **FLOE_SHOPS_PIECES, **FLOE_CORNERS, **FLOE_WALLS}
 exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), globals()); ALL.update(PROPS_N)   # oggetti di scena dei Narrows, in coda: i semi degli altri pezzi non cambiano
 exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), globals()); ALL.update(STORY)   # oggetti di storia delle tavole 209-221, sempre in coda
+CEDAR_WEST_SEED = len(ALL)   # i nuclei a ovest sono nati subito dopo STORY: tengono quel seme anche se altri entrano prima
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
 ALL.update(FLORA)
-for i, (v, fn) in enumerate(sorted(ALL.items(), key=lambda kv: kv[0] in FLOE_LATE)):   # Floe contata per ultima: i semi degli altri non cambiano
+for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "cedar_shop_resin.py", "cedar_shop_whet.py", "cedar_corner_colliers.py", "cedar_corner_spring.py", "cedar_flora_west.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+CEDAR_WEST = {**CHARCOAL, **HERBALIST, **SHOP_HERB, **SHOP_RESIN, **SHOP_WHET, **CORNER_COLLIERS, **CORNER_SPRING, **FLORA_WEST}   # nuclei di Cedar Deep
+ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumerate(CEDAR_WEST)})
+ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
+for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
     os.makedirs(f"{OUT}/{land(v)}/{v}", exist_ok=True)

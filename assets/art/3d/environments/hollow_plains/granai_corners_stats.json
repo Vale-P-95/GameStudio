@@ -1,0 +1,50 @@
+{
+ "granai_hoist": {
+  "triangoli": [
+   18590,
+   3787,
+   1141
+  ],
+  "misure_m": [
+   3.0,
+   3.97,
+   1.54
+  ]
+ },
+ "granai_cart_broken": {
+  "triangoli": [
+   9994,
+   3796,
+   2145
+  ],
+  "misure_m": [
+   4.54,
+   1.47,
+   2.52
+  ]
+ },
+ "granai_woodpile": {
+  "triangoli": [
+   8502,
+   3121,
+   1369
+  ],
+  "misure_m": [
+   4.16,
+   0.87,
+   2.27
+  ]
+ },
+ "granai_dryline": {
+  "triangoli": [
+   13606,
+   3849,
+   1322
+  ],
+  "misure_m": [
+   3.77,
+   2.17,
+   1.28
+  ]
+ }
+}

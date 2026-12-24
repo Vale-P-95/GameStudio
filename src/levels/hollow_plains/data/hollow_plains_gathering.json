@@ -1,6 +1,9 @@
 {
   "schema": 1,
   "points": [
+    {"id": "offering_granary", "item": "offering", "count": 2, "x": -136.9, "z": 292.0, "y": 22.56},
+    {"id": "offering_loft", "item": "offering", "count": 3, "x": -110.3, "z": 315.2, "y": 22.48},
+    {"id": "herbs_oven", "item": "herbs", "count": 2, "x": -106.5, "z": 299},
     {"id": "herbs_signpost", "item": "herbs", "count": 2, "x": -22, "z": 475},
     {"id": "herbs_loom", "item": "herbs", "count": 2, "x": -116, "z": 334},
     {"id": "herbs_pasture", "item": "herbs", "count": 2, "x": 68, "z": 132},
