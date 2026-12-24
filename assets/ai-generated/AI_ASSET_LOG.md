@@ -754,6 +754,7 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
 | `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
 | `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
+| 2026-12-24 | Basi 3D di donna del muschio, domovoj e klabautermann | Higgsfield hunyuan3d_v3_1_image_to_3d, 3 job (92d8ce9b, 906a459b, 0b41f0c9), 66 crediti | `assets/art/creatures/{donna_muschio,domovoj,klabautermann}/`; viste e prompt in `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` |
 
 ### Animali, luoghi nuovi e Sentina, scelti il 24/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
 | Asset | Richiesta |
