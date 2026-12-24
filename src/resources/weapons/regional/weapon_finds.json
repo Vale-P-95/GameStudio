@@ -1,0 +1,138 @@
+{
+	"source": "design/mechanics/armi-oggetti-valuta.md §15; prices before the scale per land, places from the points of interest of the layouts",
+	"scale_per_land": 0.25,
+	"page_rewards": {
+		"page_coins": 10,
+		"discount_pct": 5,
+		"discount_max_pages": 4
+	},
+	"lands": {
+		"stillmere": {
+			"pages": [
+				"hodag",
+				"kappa",
+				"tarantasio"
+			],
+			"bundle": {
+				"leather": 1,
+				"waxed_thread": 2,
+				"paper": 1
+			},
+			"finds": [
+				{"id": "find_stillmere_boathook", "weapon": "stillmere_boathook", "x": -341, "z": -104, "yaw": 0, "set": "camp"},
+				{"id": "find_stillmere_reed_knife", "weapon": "stillmere_reed_knife", "x": -124, "z": 161, "yaw": 0, "set": "log"},
+				{"id": "find_stillmere_longbow", "weapon": "stillmere_longbow", "x": -296, "z": 424, "yaw": 0, "set": "pack"},
+				{"id": "find_stillmere_cleaver", "weapon": "stillmere_cleaver", "x": 49, "z": 376, "yaw": 0, "set": "log"},
+				{"id": "find_stillmere_bone_knife", "weapon": "stillmere_bone_knife", "x": 146, "z": 126, "yaw": 0, "set": "log"},
+				{"id": "find_stillmere_strap_sling", "weapon": "stillmere_strap_sling", "x": -151, "z": 452, "yaw": 0, "set": "bag"},
+				{"id": "find_stillmere_reed_spear", "weapon": "stillmere_reed_spear", "x": -261, "z": 154, "yaw": 0, "set": "camp"}
+			],
+			"chests": [
+				{"id": "chest_fair_wagon", "weapon": "stillmere_capped_spear", "coins": 20, "x": -319.5, "z": -55.5, "yaw": 0},
+				{"id": "chest_hill_crest", "weapon": "stillmere_horn_bow", "coins": 20, "x": -451, "z": 391, "yaw": 0},
+				{"id": "chest_shrine_mooring", "weapon": "stillmere_staff_sling", "coins": 0, "x": 138, "z": 141.6, "yaw": 0},
+				{"id": "chest_hodag_lair", "weapon": "stillmere_warden_spear", "coins": 0, "x": -455, "z": -216.5, "yaw": 0}
+			],
+			"shop": {
+				"id": "shop_stillmere",
+				"x": -216,
+				"z": 112,
+				"yaw": 180,
+				"keeper": "cartwright",
+				"goods": [
+					{"weapon": "stillmere_pitchfork", "price": 45},
+					{"weapon": "stillmere_sickle", "price": 40},
+					{"weapon": "stillmere_sack_sling", "price": 35},
+					{"weapon": "stillmere_reed_sling", "price": 35},
+					{"weapon": "stillmere_shell_sling", "price": 45},
+					{"weapon": "stillmere_wrapped_bow", "price": 60},
+					{"weapon": "stillmere_recurve_bow", "price": 65},
+					{"weapon": "stillmere_scale_cleaver", "price": 150, "major": true},
+					{"weapon": "stillmere_halberd", "price": 200, "major": true},
+					{"weapon": "stillmere_dark_bow", "price": 250, "major": true}
+				]
+			}
+		},
+		"eight_vales": {
+			"pages": [],
+			"bundle": {
+				"sinew": 1,
+				"waxed_thread": 2
+			},
+			"finds": [
+				{"id": "find_vales_pitchfork", "weapon": "vales_pitchfork", "x": -25, "z": 40, "yaw": 0, "set": "camp"},
+				{"id": "find_vales_sickle", "weapon": "vales_sickle", "x": -14, "z": 54, "yaw": 0, "set": "log"},
+				{"id": "find_vales_capped_spear", "weapon": "vales_capped_spear", "x": 18, "z": 14, "yaw": 0, "set": "camp"},
+				{"id": "find_vales_sack_sling", "weapon": "vales_sack_sling", "x": -29, "z": 252, "yaw": 0, "set": "bag"},
+				{"id": "find_vales_wrapped_bow", "weapon": "vales_wrapped_bow", "x": 23, "z": -122, "yaw": 0, "set": "pack"},
+				{"id": "find_vales_reed_knife", "weapon": "vales_reed_knife", "x": -10, "z": 4, "yaw": 0, "set": "log"},
+				{"id": "find_vales_shell_sling", "weapon": "vales_shell_sling", "x": 28, "z": 46, "yaw": 0, "set": "bag"}
+			],
+			"chests": [
+				{"id": "chest_red_bridge", "weapon": "vales_longbow", "coins": 20, "x": -15.1, "z": 100.5, "yaw": 0},
+				{"id": "chest_vale_road", "weapon": "vales_strap_sling", "coins": 20, "x": -44.3, "z": 245, "yaw": 0},
+				{"id": "chest_poisoned_pass", "weapon": "vales_cleaver", "coins": 0, "x": -34, "z": -114, "yaw": 0}
+			],
+			"shop": {
+				"id": "shop_vales",
+				"x": 12,
+				"z": 9,
+				"yaw": -90,
+				"keeper": "dyer",
+				"goods": [
+					{"weapon": "vales_boathook", "price": 45},
+					{"weapon": "vales_reed_spear", "price": 45},
+					{"weapon": "vales_bone_knife", "price": 40},
+					{"weapon": "vales_reed_sling", "price": 35},
+					{"weapon": "vales_staff_sling", "price": 50},
+					{"weapon": "vales_recurve_bow", "price": 65},
+					{"weapon": "vales_dark_bow", "price": 65},
+					{"weapon": "vales_scale_cleaver", "price": 150, "major": true},
+					{"weapon": "vales_halberd", "price": 200, "major": true},
+					{"weapon": "vales_horn_bow", "price": 250, "major": true}
+				]
+			}
+		},
+		"floe": {
+			"pages": [],
+			"bundle": {
+				"ox_bone": 1,
+				"ox_horn": 1
+			},
+			"finds": [
+				{"id": "find_floe_bone_knife", "weapon": "floe_bone_knife", "x": -13.6, "z": 56.1, "yaw": 0, "set": "log"},
+				{"id": "find_floe_boathook", "weapon": "floe_boathook", "x": -29.2, "z": 11.8, "yaw": 0, "set": "camp"},
+				{"id": "find_floe_capped_spear", "weapon": "floe_capped_spear", "x": -5, "z": -28, "yaw": 0, "set": "camp"},
+				{"id": "find_floe_strap_sling", "weapon": "floe_strap_sling", "x": 5, "z": 146, "yaw": 0, "set": "bag"},
+				{"id": "find_floe_recurve_bow", "weapon": "floe_recurve_bow", "x": 86.6, "z": -58.6, "yaw": 0, "set": "pack"},
+				{"id": "find_floe_cleaver", "weapon": "floe_cleaver", "x": 113, "z": 48, "yaw": 0, "set": "log"},
+				{"id": "find_floe_reed_spear", "weapon": "floe_reed_spear", "x": 18, "z": 236, "yaw": 0, "set": "camp"}
+			],
+			"chests": [
+				{"id": "chest_snowbank", "weapon": "floe_longbow", "coins": 20, "x": 56, "z": -114, "yaw": 0},
+				{"id": "chest_scrivenhold_road", "weapon": "floe_staff_sling", "coins": 20, "x": -88, "z": -230, "yaw": 0},
+				{"id": "chest_wolfs_door", "weapon": "floe_reed_knife", "coins": 0, "x": -40, "z": -162, "yaw": 0},
+				{"id": "chest_ice_cave", "weapon": "floe_wrecker_pick", "coins": 0, "x": 27, "z": -6, "yaw": 0}
+			],
+			"shop": {
+				"id": "shop_floe",
+				"x": 6.2,
+				"z": 43.1,
+				"yaw": 180,
+				"keeper": "woodcutter",
+				"goods": [
+					{"weapon": "floe_pitchfork", "price": 45},
+					{"weapon": "floe_sickle", "price": 40},
+					{"weapon": "floe_sack_sling", "price": 35},
+					{"weapon": "floe_reed_sling", "price": 35},
+					{"weapon": "floe_shell_sling", "price": 45},
+					{"weapon": "floe_wrapped_bow", "price": 60},
+					{"weapon": "floe_horn_bow", "price": 65},
+					{"weapon": "floe_scale_cleaver", "price": 150, "major": true},
+					{"weapon": "floe_halberd", "price": 200, "major": true},
+					{"weapon": "floe_dark_bow", "price": 250, "major": true}
+				]
+			}
+		}
+	}
+}
