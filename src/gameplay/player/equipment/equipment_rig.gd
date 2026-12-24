@@ -95,6 +95,7 @@ var _hands_free := false
 func _ready() -> void:
 	if player != null:
 		player.weapon_changed.connect(_on_weapon_changed)
+		player.weapon_drawn_changed.connect(_on_weapon_drawn_changed)
 		player.state_changed.connect(_on_state_changed)
 		player.stone_thrown.connect(_on_stone_thrown)
 	if outfit != null or wear != null:
@@ -141,7 +142,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		hand_mount.add_child(model)
 		has_model = model.get_child_count() > 0
 	if placeholder != null:
-		placeholder.visible = not has_model and not is_bow
+		placeholder.visible = active != null and not has_model and not is_bow
 	var off_hand := slot(off_hand_bone)
 	if active != null and off_hand != null and (is_bow or is_two_handed(active)):
 		var copy := WeaponVisual.build(active)
@@ -278,12 +279,20 @@ func _apply_body_scene(scene: PackedScene) -> void:
 	dressed.skeleton = dressed.get_path_to(skeleton)
 
 
+func _on_weapon_drawn_changed(_drawn: bool) -> void:
+	if player.stats.melee_weapons.is_empty():
+		return
+	_on_weapon_changed(player.current_weapon())
+	set_hands_free(_hands_free)
+
+
 func _on_weapon_changed(weapon: Weapon) -> void:
+	var in_hand := weapon if player.weapon_drawn else null
 	var stowed: Array[Weapon] = []
 	for other in player.stats.melee_weapons:
-		if other != weapon:
+		if other != in_hand:
 			stowed.append(other)
-	show_weapons(weapon, stowed, player.stats.ranged_weapon)
+	show_weapons(in_hand, stowed, player.stats.ranged_weapon)
 	_bow = _held_bow()
 	var quiver := player.shooter.quiver
 	if quiver != null and not quiver.changed.is_connected(_count_arrows):
@@ -307,6 +316,7 @@ func _carry_weapon(delta: float) -> void:
 	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
 	var wanted := HaftCarry.Stance.NONE
 	var shown := not _hands_free and player.state in [Player.State.MOVE, Player.State.BLOCK]
+	shown = shown and player.weapon_drawn
 	if shown and player.is_on_floor():
 		if carried_long.has(family):
 			var blocking := player.state == Player.State.BLOCK

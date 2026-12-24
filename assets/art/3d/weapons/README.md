@@ -139,7 +139,11 @@ Armi intere costruite in Blender senza crediti: ogni arma nelle finiture di tre 
 | Fionde | `sack_sling`, `strap_sling`, `reed_sling`, `shell_sling`, `staff_sling` (al fianco) e `_hand` (tesa, con le ossa `SLING-1..4`) | come sopra |
 | Archi | `longbow`, `recurve_bow`, `horn_bow`, `wrapped_bow`, `dark_bow`, shape key `Draw` | come sopra |
 | Munizioni | `quiver_a..d`, `arrow_broad`, `arrow_blunt` | freccia sull'arco; faretre pronte |
-| Magli, mazzafrusti, ganci, gemelle, balestre | gli script le costruiscono già | i modelli e le risorse arrivano con le mosse della famiglia |
+| Magli | `barrel_mallet`, `beam_mallet`, `binders_mallet`, `pestle`, `root_club`, `stone_hammer` | solo modelli: risorse con le mosse della famiglia |
+| Mazzafrusti (con ossa per l'oscillazione) | `bell_flail`, `netted_stone`, `spiked_ball`, `threshing_bar`, `triple_sticks` | solo modelli |
+| Ganci | `anchor`, `bone_hook`, `chain_hook`, `harpoon`, `pruning_hook`, `reel_grapnel` | solo modelli |
+| Gemelle | `awl`, `binding_knife`, `chisel`, `corded_knife`, `cutter`, `needle`, `twin_sickle` | solo modelli |
+| Balestre e dardi | `carved_crossbow`, `crank_crossbow`, `hunting_crossbow`, `lever_crossbow`, `light_crossbow`, `linden_crossbow`, `bolt` | solo modelli |
 
 - **Come sono fatte.** `scripts/regional_kit.py` dà a ogni forma il legno, le legature, i collari e i pendagli della terra; `build_regional_weapons.py`, `regional_arms.py`, `regional_ranged.py` e `regional_uniques.py` disegnano le armi; `regional_export.py` scrive i GLB.
 - **Materiali.** Stesso shader e stesse maschere dei pezzi modulari. Le 15 superfici 4K di `surfaces/` sono condivise; otto vengono da Material Maker (grafi in `surfaces/graphs/`). Colori e tessitura stanno nella tabella di `link_weapon_materials.py`.
@@ -153,6 +157,12 @@ python assets/art/3d/weapons/scripts/make_regional_resources.py                 
 ```
 
 Confronti con le tavole: `production/qa/evidence/armi-regionali/`.
+
+### Dove si trovano nel gioco (24/12/2026)
+
+Luoghi, casse, botteghe e prezzi: `src/resources/weapons/regional/weapon_finds.json` (regole in `design/mechanics/armi-oggetti-valuta.md` §15).
+Gli oggetti attorno (ceppo, zaino, cassa, banco, rastrelliera) sono in `../props/binder_kit/`, fatti da `scripts/build_binder_kit.py`.
+Per rivederle sul posto: `tools/godot/capture_finds.gd`.
 
 ## Da fare
 

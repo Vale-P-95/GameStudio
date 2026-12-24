@@ -630,3 +630,10 @@ In `../../scrivenhold/`, script `city.py` (e `avenue.py` per il palazzo con andr
 | `hold_wall_tower` | torre delle mura | 7,4 x 7,6 x 19,9 | 36.736 / 10.278 / 5.415 |
 | `hold_city_gate` | porta della città con due torri | 22,3 x 7,8 x 23,1 | 87.035 / 26.218 / 14.175 |
 | `hold_guardian_plinth` | basamento di un lamassu | 4,4 x 5,9 x 1,5 | 2.005 / 544 / 293 |
+
+## Oggetti di storia (24/12/2026)
+
+Quindici oggetti dalle tavole 209-221 (`tools/blender/village_kit/story_props.py`), solo quelli che nel gioco non c'erano:
+`marsh_fog_horn`, `marsh_toy_boats`, `forest_tally_board`, `forest_boot_bench`, `forest_resin_tap`, `forest_cone_shrine`,
+`field_abandoned_table`, `mountain_lot_drum` (otto gettoni), `coast_shore_prows`, `coast_salt_trough`, `floe_story_box`,
+`floe_ice_fishing`, `hold_message_post`, `hold_page_bin`, `hold_sickbed`. Non sono ancora posati nei livelli.
