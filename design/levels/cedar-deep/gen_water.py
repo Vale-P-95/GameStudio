@@ -32,7 +32,8 @@ CHANNEL = [
 # cascata e polla (fall_cleft, root_pool) restano fuori: senza un piano d'acqua loro non si leggono.
 SHORE = []
 # sponde modulari: (z del primo, lato, quanti), una ogni 4 m di corrente
-BANKS = [(-202.0, 1, 3), (346.0, 1, 2), (363.0, -1, 3), (399.0, 1, 3)]
+# sponde modulari (bank_edge) fuori: nel gioco sembravano oggetti posati e pesavano sulle viste d'acqua
+BANKS = []
 BANK_OFFSET = 2.5                       # asse del modulo dal filo: il terreno sale di 0,8 m fra 2,2 e 3,2 m
 BANK_LIFT = 0.25                        # ciglio della scarpata a filo della sponda
 BRIDGE_LIFT = 0.45                      # le teste della passerella poggiano sopra la sponda, non dentro
