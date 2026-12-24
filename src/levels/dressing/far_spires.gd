@@ -17,9 +17,13 @@ const ROCK_WARM := Color(0.66, 0.62, 0.60)
 const MOSS := Color(0.16, 0.30, 0.17)
 const PINE := Color(0.10, 0.23, 0.20)
 const MASONRY := Color(0.52, 0.52, 0.58)
-const LACQUER := Color(0.66, 0.22, 0.17)
-const SLATE := Color(0.24, 0.30, 0.44)
-const GILT := Color(0.86, 0.68, 0.30)
+# The fortress carries its own warmth in the vertex alpha (below one): the shader lights it from
+# within and clears the air in front of it, so that the red reads from the valley (boards 150-153).
+const LACQUER := Color(0.68, 0.27, 0.20, 0.65)
+const SLATE := Color(0.30, 0.36, 0.48, 0.80)
+const GILT := Color(0.92, 0.76, 0.42, 0.35)
+const FORTRESS_STONE := Color(0.50, 0.55, 0.66, 0.90)
+const FORTRESS_SCALE := 1.5
 
 ## Shared by rock, pines and bridges: HighHorizon hands it the colour of the air.
 var material := ShaderMaterial.new()
@@ -253,8 +257,12 @@ func _add_fortress(spot: Array) -> void:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_smooth_group(-1)
 	# The base reaches down into the rock, so that no gap shows under it.
-	_add_tower(tool, Vector3(0, -18, 0), 13.5, 21.0, MASONRY.darkened(0.25))
-	_add_tower(tool, Vector3(0, 3, 0), 15.0, 3.0, MASONRY)
+	# Stepped courses that grow out of the needle: narrow at the foot, as wide as the keep on top.
+	for course in 6:
+		var low := -30.0 + 5.5 * course
+		var tone := FORTRESS_STONE.darkened(0.3 - 0.05 * course)
+		_add_tower(tool, Vector3(0, low, 0), 6.0 + 1.6 * course, 5.7, tone)
+	_add_tower(tool, Vector3(0, 3, 0), 15.0, 3.0, FORTRESS_STONE)
 	var level := 6.0
 	for storey in 3:
 		var half := 13.0 - 3.0 * storey
@@ -265,9 +273,15 @@ func _add_fortress(spot: Array) -> void:
 	_add_tower(tool, Vector3(0, level, 0), 0.7, 11.0, GILT)
 	for side: float in [-1.0, 1.0]:
 		var at := Vector3(side * 19.0, -4.0, side * 3.0)
-		_add_tower(tool, at + Vector3.DOWN * 16.0, 4.6, 22.0, MASONRY.darkened(0.25))
+		_add_tower(tool, at + Vector3.DOWN * 16.0, 4.6, 22.0, FORTRESS_STONE.darkened(0.25))
 		_add_tower(tool, at + Vector3.UP * 6.0, 4.0, 8.0, LACQUER)
 		_add_roof(tool, at + Vector3.UP * 14.0, 7.0, 0.5, 8.0)
+	# The halls in front, one on each side of the gate.
+	for side: float in [-1.0, 1.0]:
+		var at := Vector3(side * 9.5, 0.0, 14.0)
+		_add_tower(tool, at + Vector3.DOWN * 14.0, 5.6, 17.0, FORTRESS_STONE.darkened(0.2))
+		_add_tower(tool, at + Vector3.UP * 3.0, 5.2, 6.5, LACQUER)
+		_add_roof(tool, at + Vector3.UP * 9.5, 8.6, 2.6, 3.6)
 	tool.generate_normals()
 	tool.set_material(material)
 	var node := MeshInstance3D.new()
@@ -275,6 +289,7 @@ func _add_fortress(spot: Array) -> void:
 	node.mesh = tool.commit()
 	node.position = Vector3(spot[0], spot[2], spot[1])
 	node.rotation.y = deg_to_rad(spot[3])
+	node.scale = Vector3.ONE * FORTRESS_SCALE
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 
