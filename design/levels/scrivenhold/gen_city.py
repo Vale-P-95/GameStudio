@@ -106,7 +106,7 @@ def avenue(p):
         for z in range(south - 2, north, -4):
             bridge = z in (70, 50, 34, 18)
             p.put("hold_canal_400_bridge" if bridge else "hold_canal_400", XC, z, 0, y)
-            p.put("hold_paving_grey", -13.7, z, p.rng.choice((0, 90, 180, 270)), y - 0.02)
+            p.put("hold_flags_400", -13.7, z, p.rng.choice((0, 90, 180, 270)), y - 0.02)
             for x in (-5.6, 9.0, 11.2):                                     # marciapiedi di lastre, carreggiata di cubetti
                 p.put("hold_paving_grey", x, z, p.rng.choice((0, 90, 180, 270)), y - 0.02 - (0.03 if x == 11.2 else 0))
             for x in (-1.6, 2.4):
@@ -115,6 +115,19 @@ def avenue(p):
             p.put("hold_kerb_400", -3.2, z, 0, y)
             p.put("hold_kerb_400", 7.0, z, 180, y)
     p.put("hold_canal_mouth", XC, 88, 180, 0)
+    # tavola 204: chiatte sull'acqua, lampioni sulla riva ovest e paletti lungo il parapetto
+    quay = []
+    for i, z in enumerate((79, 62, 44, 28, 13)):                             # lontane da ponti e chiuse
+        p.put("hold_barge", XC + (0.45 if i % 2 else -0.45), z, 180 * (i % 2), level(XC + 3.0, z) - 1.3)
+    for y, south, north in TERRACES[:-1]:
+        for z in range(south - 4, north, -12):
+            if min(abs(z - b) for b in (70, 50, 34, 18)) > 2:
+                p.put("hold_street_lamp", XC - 3.0, z, 90, y)
+                quay.append((XC - 3.0, z))
+        for z in range(south - 6, north, -8):
+            if min(abs(z - b) for b in (70, 50, 34, 18)) > 2:
+                for dx in (-2.55, 2.55):
+                    p.put("hold_bollard_iron", XC + dx, z, 0, y)
     # lampioni ai due lati della scalea, bacheche ai piedi, siepi a palla, paletti lungo il canale
     lamps = []
     for z in (84, 77, 70.5, 64.5, 59, 53, 47.5, 42.6, 37, 31.5, 26.6, 21, 15.5, 10.6, 5, 0):
@@ -135,7 +148,7 @@ def avenue(p):
     p.put("hold_handcart", 10.9, 68, 200)
     p.put("crate_empty", 11.5, 43.4, 30)
     p.put("barrel", 11.6, 44.6, 0)
-    return lamps
+    return lamps + quay
 
 
 def archive_yard(p):

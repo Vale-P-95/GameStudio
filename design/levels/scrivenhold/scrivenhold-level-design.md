@@ -57,6 +57,10 @@ Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cort
 
 **Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,45). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
 
+## Il canale (tavola 204)
+
+Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` in `tools/blender/village_kit/canal204.py`): parapetto a pilastrini e pannelli di ferro, ponte ad arco con balaustra, lanterne e stendardi. Cinque chiatte (`hold_barge`, senza collisione), lampioni e paletti sulla riva ovest, lastre grandi sulla stessa riva. Pianta, quote e collisioni non cambiano: il canale resta largo 3,6 m, più stretto di quello della tavola.
+
 ## 5. Verifiche
 
 - `tools/godot/verify_scrivenhold.tscn`: una capsula delle dimensioni di Wren percorre i dieci sentieri nei due sensi, scale, ponticelli e androni compresi.
