@@ -215,33 +215,24 @@ def mountain_crag_pinnacle(_):
 
 
 def mountain_crag_arch(_):
-    """Arco naturale: passaggio largo 2,6 m e alto 3, piedritti a lastre, chiave innevata."""
+    """Arco naturale: passaggio largo 2,6 m e alto 3, piedritti di massi sovrapposti, chiave innevata."""
     mb = MB(); S, R = el_rng('mountain_crag_arch')
     for sg in (-1, 1):
-        z = 0.
-        for i, h in enumerate((.62, .50, .58, .46, .55, .5)):
-            w = (2.0, 1.75, 1.55, 1.7, 1.45, 1.6)[i] if sg < 0 else (1.85, 1.6, 1.7, 1.45, 1.6, 1.5)[i]
-            d = (2.0, 1.75, 1.6, 1.7, 1.5, 1.55)[i]; inner = 1.32+S.uniform(-.06, .14); cut = S.uniform(.38, .62); col = S.choice(EL_ROCK)
-            el_core(mb, (sg*(inner+w/2), 0, z+h/2), (w*.6, d*.6, h*.96))
-            for a, b in ((0, cut), (cut, 1)):
-                for yy in (-1, 1):
-                    el_block(mb, S, (sg*(inner+(a+b)/2*w), yy*d*.25+S.uniform(-.08, .08), z+h/2), ((b-a)*w+.03, d*.52, h*S.uniform(.92, 1.02)), S.uniform(-7, 7), col if S.random() < .55 else None, .13)
-            z += h
-    # conci dell'arco
+        z = .28
+        for i, (rx, ry, rz) in enumerate(((1.15, 1.05, .52), (.98, .92, .46), (.90, .86, .50), (.82, .80, .44), (.78, .82, .48))):
+            x = sg*(1.32+rx*.92+S.uniform(-.08, .10))
+            el_core(mb, (x, 0, z), (rx*.8, ry*.8, rz*1.5))
+            el_rock(mb, S, (x, S.uniform(-.12, .12), z), (rx, ry, rz), S.uniform(0, 180), moss=.7 if i % 2 else 0., tilt=S.uniform(-8, 8))
+            z += rz*1.22
+    # massi dell'arco
     N = 7
     for i in range(N):
-        a = math.pi*(i+.5)/N; x, z = -math.cos(a)*2.0, 2.72+math.sin(a)*1.22
-        for yy, dd in ((-.38, .82), (.40, .78)):
-            el_block(mb, S, (x+S.uniform(-.05, .05), yy, z), (.90, dd+S.uniform(-.06, .14), S.uniform(.78, 1.0)), S.uniform(-4, 4), None, .11, ry=(i-(N-1)/2)*21)
-    for x, y, z, sx, sy, sz in ((-1.55, .05, 4.0, 1.3, 1.45, .55), (-.35, -.05, 4.4, 1.45, 1.5, .5), (.95, .05, 4.22, 1.35, 1.4, .55), (2.0, 0, 3.55, 1.0, 1.35, .7), (-2.35, .05, 3.45, .9, 1.4, .6)):
-        el_block(mb, S, (x, y, z), (sx, sy, sz), S.uniform(-8, 8), None, .16)
+        a = math.pi*(i+.5)/N; x, z = -math.cos(a)*2.0, 2.90+math.sin(a)*1.18
+        el_rock(mb, S, (x, S.uniform(-.1, .1), z), (.66, .78, .56), S.uniform(-15, 15), moss=.7 if i % 3 == 1 else 0., snow=.55 if 1 < i < 5 else 0., tilt=(i-(N-1)/2)*21)
     el_snow(mb, R, [(-.6, -.15, 4.65), (.1, .1, 4.68), (-1.5, -.1, 4.29), (.75, -.25, 4.5)], (.34, .55))
     for x, y, z, s_ in ((2.0, -.3, 3.9, .7), (1.25, .1, 4.5, .55), (-2.25, -.3, 3.72, .62), (-2.95, -.75, 1.55, .5), (2.6, -.6, 1.05, .55)): el_bush(mb, R, (x, y, z), s_, 80)
     el_moss(mb, R, [(x, -.72+R.uniform(-.05, .1), z) for x, z in ((-1.9, 4.25), (-.9, 4.66), (.4, 4.66), (1.5, 4.48), (2.3, 3.9), (-2.6, 3.75), (-2.5, 1.1), (2.55, 2.18), (-2.0, 2.7))], (.16, .28))
     el_grass(mb, R, [(x, -.55, z) for x, z in ((1.65, 4.45), (2.25, 3.92), (-1.0, 4.66), (-2.45, 3.75), (.55, 4.66))], 1.15)
-    el_bracket(mb, R, -1.85, -.86, 2.25, 1.15, .34)
-    es_red(mb, R, (1.78, -1.05, 1.02), (.95, .19, .2), rz=5, long=0)
-    es_plate(mb, R, (2.0, -1.17, .96), (.16, .05, .32), rivets=((0, -.03, .09), (0, -.03, -.09)))
     for sg in (-1, 1):
         for x, y, rx, rz_, a in ((3.05, -.7, .55, .7, 20), (3.2, .55, .65, .85, -30), (1.6, -1.05, .38, .42, 50), (1.7, 1.0, .5, .6, 5)):
             el_rock(mb, S, (sg*x, y+S.uniform(-.1, .1), rz_*.4), (rx, rx*.9, rz_), sg*a, moss=.6, tilt=sg*14)

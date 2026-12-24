@@ -10781,9 +10781,16 @@
    "zone": "vale"
   },
   {
+   "k": "mountain_crag_arch",
+   "x": -29.62,
+   "z": 62.94,
+   "yaw": 101.3,
+   "zone": "vale"
+  },
+  {
    "k": "mountain_ruin_tower",
-   "x": -29.02,
-   "z": 61.18,
+   "x": -20.7,
+   "z": 61.66,
    "yaw": 101.3,
    "zone": "vale"
   },
@@ -10791,7 +10798,7 @@
    "k": "mountain_fallen_pieces",
    "x": -7.2,
    "z": 34.0,
-   "yaw": 160.0,
+   "yaw": 297.5,
    "zone": "vale"
   },
   {
@@ -10847,56 +10854,56 @@
    "k": "mountain_crag_pinnacle",
    "x": -29.2,
    "z": -83.91,
-   "yaw": 180.0,
+   "yaw": 317.5,
    "zone": "vale"
   },
   {
    "k": "mountain_crag_pinnacle",
    "x": 44.2,
    "z": 60.0,
-   "yaw": 317.5,
+   "yaw": 95.0,
    "zone": "vale"
   },
   {
    "k": "mountain_crag_pinnacle",
    "x": 21.92,
    "z": -105.23,
-   "yaw": 95.0,
+   "yaw": 232.5,
    "zone": "vale"
   },
   {
    "k": "mountain_snow_boulder",
    "x": -16.29,
    "z": -107.0,
-   "yaw": 232.5,
+   "yaw": 10.0,
    "zone": "vale"
   },
   {
    "k": "mountain_snow_boulder",
    "x": 16.81,
    "z": -103.6,
-   "yaw": 10.0,
+   "yaw": 147.5,
    "zone": "vale"
   },
   {
    "k": "mountain_snow_boulder",
-   "x": -30.82,
-   "z": 66.65,
-   "yaw": 147.5,
+   "x": -31.8,
+   "z": 69.2,
+   "yaw": 285.0,
    "zone": "vale"
   },
   {
    "k": "mountain_snow_boulder",
    "x": 36.76,
    "z": 31.56,
-   "yaw": 285.0,
+   "yaw": 62.5,
    "zone": "vale"
   },
   {
    "k": "mountain_fallen_pieces",
    "x": 12.58,
    "z": -100.94,
-   "yaw": 62.5,
+   "yaw": 200.0,
    "zone": "vale"
   },
   {
@@ -11219,13 +11226,6 @@
    "x": -3.44,
    "z": 41.05,
    "yaw": 21.5,
-   "zone": "vale"
-  },
-  {
-   "k": "mountain_crag_arch",
-   "x": -13.0,
-   "z": 61.0,
-   "yaw": -168.7,
    "zone": "vale"
   }
  ],

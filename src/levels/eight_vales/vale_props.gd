@@ -595,7 +595,7 @@ func _lantern(hook: Vector3, form: int) -> void:
 	var high := size * (2.4 if form == 2 else 2.0)
 	var centre := hook + Vector3.DOWN * (high * 0.5 + 0.08)
 	var paper := _pick(PAPER)
-	var sides: int = [4, 12, 6][form]
+	var sides: int = [4, 18, 6][form]
 	var bulge: float = [1.0, 1.28, 1.08][form]
 	var spin := PI / 4 if form == 0 else _rng.randf()
 	# A rounded profile, lit from inside: bright at the waist, dim towards the frames.
@@ -625,11 +625,11 @@ func _lantern(hook: Vector3, form: int) -> void:
 		)
 		for i in sides:
 			var j := (i + 1) % sides
-			var tone := paper.darkened(dim[band] + (0.16 if i % 2 == 0 else 0.0))
+			var tone := paper.darkened(dim[band] + (0.07 if i % 2 == 0 else 0.0))
 			_glow_quad(lower[i], lower[j], upper[j], upper[i], centre, tone)
-			_beam(lower[i], upper[i], 0.008, 0.008, 3, IRON)
-			if band > 0:
-				_beam(lower[i], lower[j], 0.004, 0.004, 3, IRON)
+			# Thin ribs of bamboo, every other face on the round one.
+			if form != 1 or i % 3 == 0:
+				_beam(lower[i], upper[i], 0.004, 0.004, 3, paper.darkened(0.5))
 	var cap := centre + Vector3.UP * high * 0.5
 	var roof := SLATE if form != 1 else Color("#9E3A28")
 	_beam(cap, cap + Vector3.UP * 0.07, size * 1.25, size * 0.2, maxi(sides, 4), roof, roof)

@@ -36,14 +36,15 @@ WISHED = [
     ("snow_patch", -10.0, -104.0), ("snow_patch", 2.0, -112.0), ("snow_patch", -2.0, -122.0), ("snow_patch", 12.0, -128.0), ("snow_patch", 26.0, -132.0), ("snow_patch", -14.0, -92.0),
 ]# Tavole 136 e 139-141: pezzi grandi, fuori dalla gola (che è al limite dei millisecondi).
 LARGE = [
+    ("crag_arch", -34.0, 58.0),
     ("ruin_tower", -30.0, 30.0), ("fallen_pieces", -24.0, 34.0), ("ruin_wall_tree", -38.0, 46.0), ("ruin_plinth", -24.0, 22.0),
     ("ruin_wall_tree", 34.0, -92.0), ("spring_basin", 30.0, 22.0), ("sluice_cascade", -62.0, 72.0), ("terrace_ledge", -58.0, -84.0),
     ("ledge_steps", -28.0, -96.0), ("crag_pinnacle", -48.0, -80.0), ("crag_pinnacle", 46.0, 60.0), ("crag_pinnacle", 34.0, -134.0),
     ("snow_boulder", -20.0, -124.0), ("snow_boulder", 24.0, -104.0), ("snow_boulder", -32.0, 62.0), ("snow_boulder", 40.0, 30.0),
     ("fallen_pieces", 20.0, -138.0),
 ]
-# A cavallo di un sentiero, a mano: l'arco di roccia fa da porta della valle (passaggio di 2,6 m).
-FIXED = [{"k": "mountain_crag_arch", "x": -13.0, "z": 61.0, "yaw": -168.7, "zone": "vale"}]
+# Pezzi messi a mano (nessuno: l'arco sul sentiero copriva il borgo ed ora sta di lato).
+FIXED = []
 SOFT = ("paving", "irises", "undergrowth", "wild_bank", "pool_shore", "path_", "stairs", "retain", "ford")
 
 
@@ -159,7 +160,7 @@ def main():
         taken.append((x, z, radius))
     out += edges(layout["paths"], ground, [(o["x"], o["z"]) for o in layout["objects"] if any(w in o["k"] for w in ("stairs", "bridge", "gallery"))])
     (HERE / "props_placed.json").write_text(json.dumps(out + FIXED, indent=1) + "\n")
-    for name in sorted({n for n, _, _ in WISHED + LARGE} | {"crag_arch", "red_rail", "chain_post", "snow_patch"}):
+    for name in sorted({n for n, _, _ in WISHED + LARGE} | {"red_rail", "chain_post", "snow_patch"}):
         key = f"mountain_{name}"
         span = glb_size(name)
         kinds_line = {"kit": key, "shape": "", "size": span, "collide": "kit", "visible_to": 140 if name in ("red_rail", "chain_post", "snow_patch") else 420 if max(span) > 3.0 else 95 if max(span) < 2.5 else 160, "shadow": True}
