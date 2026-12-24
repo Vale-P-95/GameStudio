@@ -52,6 +52,10 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
+| Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | in prova |
+| Pennellate ancorate in lontananza | ciuffi in luce e in ombra lontano | in prova |
+| Regista del fotogramma | niente scatti da lavori pesanti | in prova |
+| Lontananza in cartolina | fluidità nelle vedute | in prova |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -217,6 +221,42 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** nelle prove 2D e 3D differiscono sugli arti di 8-26 gradi (mediana): la profondità da una sola camera è debole.
 - **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
 - **Licenze e tecniche complete:** `docs/tech/studio-animazione-licenze.md` (PR 687). Le clip vanno dichiarate nel modulo IA di Steam.
+
+### Ombre d'orizzonte
+- **Stato:** in prova (prototipo separato, non agganciato al gioco).
+- **Problema:** lontano le ombre mancano, o costano care.
+- **Come funziona:** un calcolo sulla scheda scrive dall'alto dove arriva l'ombra di colline, case e chiome.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud: draw d'ombra 21-50 contro 91-142. Millisecondi sul PC non misurati.
+- **Limiti:** serve uno shader per ogni materiale; Terrain3D non provato.
+- **Dove sta:** [prototypes/grafica-nuova/ombre-orizzonte](../prototypes/grafica-nuova/ombre-orizzonte/README.md).
+
+### Pennellate ancorate in lontananza
+- **Stato:** in prova (prototipo separato, non agganciato al gioco).
+- **Problema:** erba, chiome e suolo lontani sono masse uniformi.
+- **Come funziona:** un passaggio a schermo aggiunge masse di ciuffi ancorate alle superfici, di misura quasi costante.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud: contrasto locale lontano 4,1 -> 7,4. Millisecondi sul PC non misurati.
+- **Limiti:** con MSAA 2x nel cloud non si vede; scivola sugli oggetti in movimento.
+- **Dove sta:** [prototypes/grafica-nuova/pennellate-stabili](../prototypes/grafica-nuova/pennellate-stabili/README.md).
+
+### Regista del fotogramma
+- **Stato:** in prova (prototipo separato, non agganciato al gioco).
+- **Problema:** istanziare e costruire tutto insieme dà scatti.
+- **Come funziona:** i lavori diventano passi piccoli, eseguiti entro il tempo che resta.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud, resto del gioco simulato: fotogrammi oltre 16,7 ms da 229 a 2. Millisecondi sul PC non misurati.
+- **Limiti:** non accorcia un passo grosso; l'anticipo sul movimento non ha dato vantaggi.
+- **Dove sta:** [prototypes/grafica-nuova/regista-fotogramma](../prototypes/grafica-nuova/regista-fotogramma/README.md).
+
+### Lontananza in cartolina
+- **Stato:** in prova (prototipo separato, non agganciato al gioco).
+- **Problema:** nelle vedute molto lavoro sta lontano e cambia poco.
+- **Come funziona:** il lontano si disegna di rado in una cache e si ricompone con la parallasse.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud: draw da circa 500 a 100 da fermi. Millisecondi sul PC non misurati.
+- **Limiti:** si rompe dall'alto; guadagno gonfiato dalla scena di prova.
+- **Dove sta:** [prototypes/grafica-nuova/lontananza-in-cartolina](../prototypes/grafica-nuova/lontananza-in-cartolina/README.md).
 
 ## Strumenti per misurare e controllare
 
