@@ -4,13 +4,10 @@ Uso:  python tools/blender/village_kit/build.py <cartella atlante case> <uscita>
 Riusa le primitive di hollow_plains_house_kit.py (pietre, travi, assi, erba) e aggiunge tinte, tetti e forme nuove.
 Ogni edificio e' una funzione (random) -> (MB, scatole di collisione): fronte verso -Y, origine al centro a terra, metri.
 Con una lista di nomi rifa' solo quelli: piu' processi in parallelo non si pestano, le statistiche vanno in <uscita>/stats/.
-I pezzi nuovi non si aggiungono a questo file: ognuno sta in pieces/<terra>_<tema>.py, caricato da solo (pieces/LEGGIMI.md).
 """
-import glob
 import os
 import sys
 import tempfile
-import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(f"{HERE}/../hollow_plains_house_kit.py").read()
@@ -63,13 +60,6 @@ exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), g
 exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), globals()); ALL.update(STORY)   # oggetti di storia delle tavole 209-221, sempre in coda
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
 ALL.update(FLORA)
-# Qui sopra l'elenco e' chiuso: il posto di un pezzo decide il suo seme. I pezzi nuovi vanno in pieces/, un file per terra e tema.
-for path in sorted(glob.glob(f"{HERE}/pieces/*.py")):
-    part = os.path.basename(path); PIECES, SEED_FROM = {}, None; known = {k: q for k, q in globals().items() if callable(q)}
-    exec(compile(open(path).read(), path, "exec"), globals())
-    if clash := [k for k in PIECES if k in ALL]: raise SystemExit(f"{part}: pezzi gia' presenti: {', '.join(clash)}")
-    if redone := [k for k, q in known.items() if globals()[k] is not q]: raise SystemExit(f"{part}: funzioni gia' usate da altri, da rinominare: {', '.join(redone)}")
-    ALL.update(PIECES); SEED_AT.update({k: zlib.crc32(k.encode()) % 100000 if SEED_FROM is None else SEED_FROM+n for n, k in enumerate(PIECES)})
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue

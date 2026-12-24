@@ -26,21 +26,8 @@ var _placed: Dictionary[String, int] = {}
 var _far: Dictionary[String, Dictionary] = {}
 
 
-## Reads the catalogue file; an empty dictionary when it is missing or not valid JSON. The kinds of
-## the files in the folder of the same name join it (`<land>_objects/<theme>.json`, each a
-## { "kinds": {...} }), so that two pieces of work never edit the same file.
+## Reads the catalogue file; an empty dictionary when it is missing or not valid JSON.
 static func load_kinds(path: String) -> Dictionary:
-	var kinds := _kinds_in(path)
-	var folder := path.get_basename()
-	if not DirAccess.dir_exists_absolute(folder):
-		return kinds
-	for file in DirAccess.get_files_at(folder):
-		if file.get_extension() == "json":
-			kinds.merge(_kinds_in(folder.path_join(file)))
-	return kinds
-
-
-static func _kinds_in(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
