@@ -59,11 +59,11 @@ LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'jo
 SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                                     # nato in parallelo agli oggetti della conca: tiene il seme con cui e' stato approvato
 # Floe, tavole 173-175: su righe proprie, lontano dalla coda dove gli altri aggiungono pezzi, cosi' non va in conflitto
 for part in ("floe_wood.py", "floe_flora.py", "floe_water.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
-ALL.update(FLOE_WOOD); ALL.update(FLOE_FLORA); ALL.update(FLOE_WATER)
+FLOE_LATE = {**FLOE_WOOD, **FLOE_FLORA, **FLOE_WATER}; ALL.update(FLOE_LATE)
 exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), globals()); ALL.update(PROPS_N)   # oggetti di scena dei Narrows, in coda: i semi degli altri pezzi non cambiano
 exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), globals()); ALL.update(STORY)   # oggetti di storia delle tavole 209-221, sempre in coda
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
-for i, (v, fn) in enumerate(ALL.items()):
+for i, (v, fn) in enumerate(sorted(ALL.items(), key=lambda kv: kv[0] in FLOE_LATE)):   # Floe contata per ultima: i semi degli altri non cambiano
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
     os.makedirs(f"{OUT}/{land(v)}/{v}", exist_ok=True)
