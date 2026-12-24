@@ -43,6 +43,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Fumo illuminato da sei lati | resa di fumo e polvere | spenta |
 | Ombre di contatto | erba e oggetti che toccano terra | spenta |
 | Impronte su neve e fango | tracce che restano e si seguono | spenta |
+| Luce del cielo che sa che cosa la copre | ombre profonde e viola-blu, incavi scuri | spenta |
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
@@ -183,6 +184,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** cloud: allontanandosi 60 m e tornando l'immagine è identica. Memoria 5,2 MB. Millisecondi **non misurati**, stima sotto 0,2 ms.
 - **Limiti:** tracce deboli sulla neve a sole alto; svaniscono a circa 14 m davanti alla camera; non si salvano su disco; non ancora legate ai piedi animati; zoccolo e `follow()` mai guardati a schermo.
 - **Dove sta:** `src/rendering/footprint_field.gd`, `.glsl`, `footprint_ground.gdshaderinc`; prova `tools/godot/footprint_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §B.
+
+### Luce del cielo che sa che cosa la copre
+- **Stato:** spenta, in attesa che Valerio veda il confronto e della misura sul PC.
+- **Problema:** la luce d'ambiente è un colore caldo uguale ovunque: sotto gronde, chiome e muri non c'è buio, e l'ombra ha la tinta del sole.
+- **Come funziona:** dalla profondità dell'immagine si calcola, a metà risoluzione, quanto cielo è coperto attorno a ogni punto e quanta luce rimbalza dalle cose vicine. Il risultato va al motore al posto della sua occlusione, che resta spenta: vale per tutti i materiali senza toccarne gli shader. La luce d'ambiente vira al viola-blu ma tiene la forza decisa dall'ora e dal tempo.
+- **Come si usa:** `SkyShade.apply(world_environment, SkyShade.new())`; con `null` si toglie. Manopole: `radius`, `power`, `sky_hue`, `sky_share`, `sky_fill`, `on_lights`, `bounce`.
+- **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4%. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha la riga "con luce del cielo coperta".
+- **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata negli interni, di notte e con il disegno su filo separato.
+- **Dove sta:** `src/rendering/sky_shade.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §9.
 
 ## Tecniche in prova
 

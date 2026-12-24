@@ -18,6 +18,7 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 | 6 | **Ombre di contatto nello spazio schermo** (sezione 6) | Bend Studio (Days Gone) | costa, non guadagna: stimato 0,7–1,3 ms | **migliora** l'erba, che oggi non fa ombra; quasi nulla per stivali e sassi vicini | medio: sfarfallio da vicino | fatto il prototipo | **prototipo 5**, spento |
 | 7 | **Risoluzione dinamica** | Unreal, Unity | quanto serve | perde nitidezza nei momenti pesanti | medio: in Godot ogni cambio dà uno scatto | 2 sessioni | sconsigliata, solo rete di sicurezza |
 | 8 | **Bordi pieni, colori su un quarto dei punti** (sezione 8) | checkerboard di Battlefield 1 e Rainbow Six Siege, upscaler temporali di Unreal | da misurare: la mappa dei costi ha la riga | più vicina al nativo dell'FSR 2 a parità di pixel, ma più morbida del nativo | medio: cambia chi disegna la scena | fatto il prototipo | **prototipo 4**, spento |
+| 9 | **Luce del cielo che sa che cosa la copre** (sezione 9) | GTAO di Activision, visibility bitmask | costa, non guadagna: stimato 1,4 ms | **migliora**: incavi scuri e ombre viola-blu come nelle tavole | medio: usa due texture interne del motore | fatto il prototipo | spento, da vedere e misurare |
 
 Le voci 2 e 5 si sommano solo in parte: agiscono entrambe sul costo per pixel del terreno.
 
@@ -142,6 +143,20 @@ Ritagli del borgo in movimento: `production/qa/evidence/tecniche-rendering/bordi
   sfocatura di campo, esposizione automatica, scatti di camera, altre terre. Otto fotogrammi per prova, non una corsa.
 - **Da non sommare** all'FSR 2: fanno lo stesso mestiere. Se rende, è un'alternativa per il gradino medio della qualità automatica.
 - Regolazioni: `patience` (fotogrammi raccolti), `leeway` (quanto il passato può scostarsi), `reach` (portata di un punto: meno è più nitido e più mosso).
+
+## 9. Luce del cielo che sa che cosa la copre
+
+**I tre punti che appiattiscono le terre**, dal confronto fra le viste del gioco e le tavole approvate (servono al controllo generale):
+
+1. Manca il buio morbido sotto gronde e chiome e ai piedi dei muri: all'aperto non c'è occlusione, tolta a dicembre perché costava 2,35 ms.
+2. Luce e ombra hanno la stessa tinta. Nelle tavole il sole è caldo e l'ombra viola-blu. Causa: in Hollow Plains la luce d'ambiente è (0,73; 0,66; 0,58) a
+   0,57, un solo colore caldo. Rendere più scure le tinte d'ombra degli shader non cambia quasi nulla; spegnendo l'ambiente la profondità torna subito.
+3. Erba e chiome sono masse uniformi, senza ciuffi in luce e in ombra. **Ancora aperto:** questa tecnica dà un po' di corpo all'erba vicina, non a quella lontana.
+
+`SkyShade` lavora sui primi due. Prima dei colori calcola occlusione e rimbalzo, li scrive nelle texture che il motore riserva alla propria occlusione
+(`rb_ssao`) e alla propria luce indiretta (`rb_ssil`) e accende i due interruttori solo per la durata di quel disegno: il motore ha già deciso di non
+calcolare i suoi. Se un aggiornamento di Godot cambia quei nomi, l'effetto sparisce o resta scuro: va ricontrollato a ogni cambio di versione.
+Immagini: `production/qa/evidence/tecniche-rendering/luce-del-cielo.jpg`.
 
 ## A. Terreno che sente chi passa
 

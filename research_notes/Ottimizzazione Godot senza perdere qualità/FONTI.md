@@ -975,3 +975,8 @@ Base del setaccio delle istanze, [docs/tech/setaccio-istanze.md](../../docs/tech
 
 - Inside Bend: Screen Space Shadows (blog tecnico; codice Apache 2.0). https://www.bendstudio.com/blog/inside-bend-screen-space-shadows/
 - Contact Shadows in Unreal Engine (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/contact-shadows-in-unreal-engine
+
+### Luce del cielo coperta (occlusione e rimbalzo)
+
+- Screen Space Indirect Lighting with Visibility Bitmask, Therrien e altri (2023, articolo). https://arxiv.org/abs/2301.11376
+- Practical Realtime Strategies for Accurate Indirect Occlusion, Jimenez e altri (Activision, 2016, rapporto tecnico). https://www.iryoku.com/downloads/Practical-Realtime-Strategies-for-Accurate-Indirect-Occlusion.pdf
