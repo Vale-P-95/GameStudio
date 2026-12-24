@@ -214,7 +214,9 @@ func _build_level_content() -> void:
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
 	# The pier too stands on bare mud, or tall grass comes up between its planks.
-	for line: Array in StillmereLevels.deck_lines(levels_path):
+	for line: Array in (
+		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
+	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
 	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
