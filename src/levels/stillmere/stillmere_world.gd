@@ -162,6 +162,9 @@ func _ready() -> void:
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	KitSurface.set_stone_tint(stone_tint)
+	# The marsh has its own walls, stones and reed roofs; the lands built on this one keep theirs.
+	if kit_atlas == "" and get_script() == StillmereWorld:
+		kit_atlas = "stillmere"
 	KitSurface.set_place_atlas(kit_atlas)
 	KitSurface.set_weather(kit_grime, kit_frost)
 	_build_environment()
