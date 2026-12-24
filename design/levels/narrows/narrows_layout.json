@@ -2631,11 +2631,11 @@
   },
   {
    "k": "coast_far_bougain",
-   "x": -64.2,
-   "z": -31.6,
+   "x": -56.8,
+   "z": 5.6,
    "yaw": 90.0,
    "zone": "farshore",
-   "y": 14.63
+   "y": 10.18
   },
   {
    "k": "coast_far_ivybeam",

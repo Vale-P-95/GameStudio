@@ -27,7 +27,7 @@ CORNERS = [("coast_far_winch", -64.2, -22.8, 90, None), ("coast_far_restnook", -
 FLORA = [("samphire", -56.6, -5.4, 20), ("samphire", -56.4, -3.2, 130), ("samphire", -60.4, -32.8, 250), ("samphire", -57.0, -33.0, 80),
          ("marram", -56.4, 2.6, 0), ("marram", -61.0, 4.6, 90), ("marram", -53.2, -28.8, 40), ("marram", -46.0, -47.4, 170), ("marram", -56.6, -37.0, 10),
          ("barnacles", -47.0, -16.0, 30), ("barnacles", -46.2, -30.6, 200), ("mossrock", -54.2, -49.0, 60), ("mossrock", -66.4, 3.0, 300),
-         ("fernrock", -66.4, -3.8, 90), ("herbbed", -53.0, -46.8, 90), ("lemonpot", -53.2, -40.6, 0), ("bougain", -64.2, -31.6, 90),
+         ("fernrock", -66.4, -3.8, 90), ("herbbed", -53.0, -46.8, 90), ("lemonpot", -53.2, -40.6, 0), ("bougain", -56.8, 5.6, 90),
          ("ivybeam", -56.6, -40.0, 90), ("rosemary", -61.4, 2.4, 0), ("rosemary", -53.4, -36.6, 120)]
 DRY = [[-68.0, -31.0, -56.0, 1.0]]                  # la bassa marea non bagna le saline
 CLEAR = (-68.0, -43.0, -42.0, 5.0)                   # dentro non restano scogli e merci sparse

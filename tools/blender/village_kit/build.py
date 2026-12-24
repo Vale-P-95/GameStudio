@@ -61,8 +61,6 @@ exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), g
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
 ALL.update(FLORA)
 exec(compile(open(f"{HERE}/coast_farshore.py").read(), "coast_farshore.py", "exec"), globals()); ALL.update(FARSHORE)   # palafitte e saline dei Narrows, sempre in coda
-for _p, _d in (("flora1", "FARSHORE_flora1"), ("flora2", "FARSHORE_flora2"), ("corner_landing", "FARSHORE_CORNER_LANDING"), ("corner_rest", "FARSHORE_corner_rest"), ("corner_laundry", "FARSHORE_CORNER_LAUNDRY"), ("corner_winch", "FARSHORE_corner_winch")):
-    exec(compile(open(f"{HERE}/coast_farshore_{_p}.py").read(), f"coast_farshore_{_p}.py", "exec"), globals()); ALL.update(globals()[_d])   # angoli e flora della riva ovest
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue

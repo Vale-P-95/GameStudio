@@ -98,7 +98,9 @@ func test_the_stilt_houses_stand_in_the_water_and_the_pans_on_dry_ground() -> vo
 		seen[kind] = seen.get(kind, 0) + 1
 		if kind.begins_with("coast_stilt"):
 			assert_float(float(item["y"])).is_equal_approx(sea, 0.01)
-		else:
+		elif kind == "coast_far_landing":
+			assert_float(float(item["y"])).is_equal_approx(sea, 0.01)
+		elif kind.begins_with("coast_salt_pans"):
 			assert_float(float(item["y"])).is_between(sea + 0.2, sea + 0.6)
 	for kind: String in kinds:
 		assert_int(seen.get(kind, 0)).override_failure_message(kind).is_greater(0)

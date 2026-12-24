@@ -112,3 +112,13 @@ A nord del villaggio sopravvento, fra la rupe e il mare: tre case su pali nell'a
 Il sale non è ancora un materiale dell'inventario: aggiungerlo è una scelta di economia. Le porte delle palafitte sono soglie, senza interno.
 
 File: `gen_farshore.py` (piana, pezzi, sentiero, luoghi), `tools/blender/village_kit/coast_farshore.py` (quattro modelli), `narrows_farshore.json` (catalogo). Foto: `tools/godot/farshore_shots.tscn`; confronto in `production/qa/evidence/environments/narrows-riva-ovest-2026-12-24.jpg`. Non misurato sul PC.
+
+### Angoli e flora (tavole di dettaglio 3 e 4)
+
+- Quattro angoli: argano del sale accanto alle vasche, sosta con panca sulla rupe, bucato a sud delle palafitte, approdo con barca in acqua.
+- Dieci piante e rocce: salicornia, erba delle dune, rocce con balani, muschio e felci, aiuola, limone in vaso, bouganville, edera, rosmarino.
+- La casa grande sull'acqua è rosa come nella tavola; le altre due restano verde acqua.
+
+Prossimo passo, non fatto: usare le superfici 4K dei Narrows (PR 682: salt_crust, coral_plaster, fish_net) su saline e palafitte;
+grotta, pontile e scala dell'approdo come nella tavola; il sale come materiale d'inventario (scelta di economia); misura sul PC.
+

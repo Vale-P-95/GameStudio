@@ -125,3 +125,5 @@ def salt_pans_b(R):
 
 
 FARSHORE = {"coast_stilt_house_a": stilt_house_a, "coast_stilt_house_b": stilt_house_b, "coast_salt_pans_a": salt_pans_a, "coast_salt_pans_b": salt_pans_b}
+for _p, _d in (("flora1", "FARSHORE_flora1"), ("flora2", "FARSHORE_flora2"), ("corner_landing", "FARSHORE_CORNER_LANDING"), ("corner_rest", "FARSHORE_corner_rest"), ("corner_laundry", "FARSHORE_CORNER_LAUNDRY"), ("corner_winch", "FARSHORE_corner_winch")):
+    exec(compile(open(f"{HERE}/coast_farshore_{_p}.py").read(), f"coast_farshore_{_p}.py", "exec"), globals()); FARSHORE.update(globals()[_d])   # angoli e flora della riva ovest, in coda
