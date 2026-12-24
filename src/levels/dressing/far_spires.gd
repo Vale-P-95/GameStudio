@@ -19,10 +19,10 @@ const PINE := Color(0.10, 0.23, 0.20)
 const MASONRY := Color(0.52, 0.52, 0.58)
 # The fortress carries its own warmth in the vertex alpha (below one): the shader lights it from
 # within and clears the air in front of it, so that the red reads from the valley (boards 150-153).
-const LACQUER := Color(0.86, 0.24, 0.14, 0.35)
-const SLATE := Color(0.27, 0.34, 0.50, 0.55)
-const GILT := Color(1.0, 0.80, 0.36, 0.0)
-const FORTRESS_STONE := Color(0.66, 0.62, 0.60, 0.55)
+const LACQUER := Color(0.68, 0.27, 0.20, 0.65)
+const SLATE := Color(0.30, 0.36, 0.48, 0.80)
+const GILT := Color(0.92, 0.76, 0.42, 0.35)
+const FORTRESS_STONE := Color(0.50, 0.55, 0.66, 0.90)
 const FORTRESS_SCALE := 1.5
 
 ## Shared by rock, pines and bridges: HighHorizon hands it the colour of the air.
@@ -257,7 +257,11 @@ func _add_fortress(spot: Array) -> void:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_smooth_group(-1)
 	# The base reaches down into the rock, so that no gap shows under it.
-	_add_tower(tool, Vector3(0, -18, 0), 13.5, 21.0, FORTRESS_STONE.darkened(0.25))
+	# Stepped courses that widen into the rock, so that the base does not read as one block.
+	for course in 4:
+		var low := -18.0 + 5.2 * course
+		var tone := FORTRESS_STONE.darkened(0.25 - 0.06 * course)
+		_add_tower(tool, Vector3(0, low, 0), 14.6 - 0.7 * course, 5.4, tone)
 	_add_tower(tool, Vector3(0, 3, 0), 15.0, 3.0, FORTRESS_STONE)
 	var level := 6.0
 	for storey in 3:
