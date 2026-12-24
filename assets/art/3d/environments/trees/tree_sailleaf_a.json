@@ -1,0 +1,25 @@
+{
+ "name": "tree_sailleaf_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 14138,
+   "bytes": 467612
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 6126,
+   "bytes": 217136
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 874,
+   "bytes": 42092
+  }
+ ],
+ "size_m": [
+  6.33,
+  4.01,
+  9.53
+ ]
+}
