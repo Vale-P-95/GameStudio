@@ -16,6 +16,8 @@
   }
  },
  "day_cycle": {
+  "cloud_place": [0.21, 0.54],
+  "cumulus": 1.05,
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
   "noon_elevation": 46,
   "exposure": [1.2, 0.88, 1.1],

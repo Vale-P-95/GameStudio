@@ -106,7 +106,7 @@ def avenue(p):
         for z in range(south - 2, north, -4):
             bridge = z in (70, 50, 34, 18)
             p.put("hold_canal_400_bridge" if bridge else "hold_canal_400", XC, z, 0, y)
-            p.put("hold_paving_grey", -13.7, z, p.rng.choice((0, 90, 180, 270)), y - 0.02)
+            p.put("hold_flags_400", -13.7, z, p.rng.choice((0, 90, 180, 270)), y - 0.02)
             for x in (-5.6, 9.0, 11.2):                                     # marciapiedi di lastre, carreggiata di cubetti
                 p.put("hold_paving_grey", x, z, p.rng.choice((0, 90, 180, 270)), y - 0.02 - (0.03 if x == 11.2 else 0))
             for x in (-1.6, 2.4):
@@ -115,6 +115,34 @@ def avenue(p):
             p.put("hold_kerb_400", -3.2, z, 0, y)
             p.put("hold_kerb_400", 7.0, z, 180, y)
     p.put("hold_canal_mouth", XC, 88, 180, 0)
+    # tavola 207: l'acquedotto scavalca il viale, le mescite con le tende rosse stanno sotto le case di destra
+    p.put("hold_aqueduct", XS, 36.2, 0, terrace(36.2))
+    for i, z in enumerate((68, 60, 45, 37, 13)):             # non davanti agli androni (z 76 e 28)
+        p.put("hold_tavern_" + "ab"[i % 2], XE - 0.75, z, -90, terrace(z))
+    warm = [(XE - 1.8, z) for z in (68, 60, 45, 37, 13)] + [(XS - 6.2, 38.0), (XS + 6.2, 38.0)]  # mescite e pile
+    # tavole 201 e 203: insegne sopra le botteghe, bucato nel vicolo di ponente, tende a righe, colonne con la campana e cippi
+    for i, z in enumerate((81, 72, 56, 49, 33, 22, 9)):
+        p.put("hold_sign_" + ("book", "key", "boot", "mug", "anvil")[i % 5], XE - 0.75, z, -90, terrace(z) + 3.6)
+    for i, z in enumerate((72, 49, 22)):
+        p.put("hold_awning_blue", XE - 0.75, z, -90, terrace(z) + 2.9)
+    for z in (66, 52, 40):                                                   # nel vicolo dietro le case di levante
+        p.put("hold_laundry", 22.0, z, 0, level(22.0, z) + 4.6)
+    for z in (66, 30):
+        p.put("hold_bell_post", -3.9, z, 90, terrace(z))
+        p.put("hold_chain_stones", -3.9, z - 3.4, 90, terrace(z))
+    # tavola 204: chiatte sull'acqua, lampioni sulla riva ovest e paletti lungo il parapetto
+    quay = []
+    for i, z in enumerate((79, 62, 44, 28, 13)):                             # lontane da ponti e chiuse
+        p.put("hold_barge", XC + (0.45 if i % 2 else -0.45), z, 180 * (i % 2), level(XC + 3.0, z) - 1.3)
+    for y, south, north in TERRACES[:-1]:
+        for z in range(south - 4, north, -12):
+            if min(abs(z - b) for b in (70, 50, 34, 18)) > 2:
+                p.put("hold_street_lamp", XC - 3.0, z, 90, y)
+                quay.append((XC - 3.0, z))
+        for z in range(south - 6, north, -8):
+            if min(abs(z - b) for b in (70, 50, 34, 18)) > 2:
+                for dx in (-2.55, 2.55):
+                    p.put("hold_bollard_iron", XC + dx, z, 0, y)
     # lampioni ai due lati della scalea, bacheche ai piedi, siepi a palla, paletti lungo il canale
     lamps = []
     for z in (84, 77, 70.5, 64.5, 59, 53, 47.5, 42.6, 37, 31.5, 26.6, 21, 15.5, 10.6, 5, 0):
@@ -135,7 +163,10 @@ def avenue(p):
     p.put("hold_handcart", 10.9, 68, 200)
     p.put("crate_empty", 11.5, 43.4, 30)
     p.put("barrel", 11.6, 44.6, 0)
-    return lamps
+    # le luci aggiunte sono accenti vicini: (energia, portata, distanza a cui si spengono). Portata corta = meno costo in QHD
+    taverns, piers = warm[:-2], warm[-2:]
+    return (lamps + [(x, z, 5.5, 9.0, 45.0) for x, z in quay] + [(x, z, 6.5, 9.0, 40.0) for x, z in taverns[::2]]
+            + [(x, z, 8.0, 10.0, 60.0) for x, z in piers])
 
 
 def archive_yard(p):
@@ -298,6 +329,22 @@ def garden(p):
             p.put("hold_paving_a", x, z, 90, GARDEN - 0.02)
     for x in (*range(20, 42, 4), 51.4, 55.4, 59.4):
         p.put("hold_paving_b", x + (0.4 if x < 42 else 0), 28.0 if x < 30 else 21.0, 0)
+    # tavola 206: pergole, aiuole fiorite, graticci d'edera e comignoli accesi sui tetti
+    for x, z in ((33.0, 21.0), (57.6, 21.0), (37.6, 31.5), (53.0, 31.5)):
+        p.put("hold_pergola", x, z, 0, GARDEN)
+    for i, (x, z, yaw) in enumerate(((33.0, 17.5, 0), (60.0, 17.5, 0), (33.0, 24.5, 0), (60.0, 24.5, 0), (29.0, 43.0, 0), (33.0, 39.0, 90), (55.0, 43.0, 0), (60.0, 43.0, 0))):
+        p.put("hold_bed_" + "ab"[i % 2], x, z, yaw, GARDEN)
+    for x in (30.0, 38.0, 46.0, 54.0, 62.0):
+        p.put("hold_trellis", x + 2.4, 8.8, 0, GARDEN)
+        p.put("hold_trellis", x - 2.4, 8.8, 0, GARDEN)
+    for z in (10.5, 17.0, 25.0):                                              # verde fitto contro le case di levante
+        p.put("hold_trellis", 65.2, z, -90, GARDEN)
+    for i, x in enumerate((34.0, 42.0, 50.0, 58.0)):
+        p.put("hold_bed_" + "ab"[i % 2], x, 10.0, 0, GARDEN)
+    for i, x in enumerate((30, 38, 46, 54, 62)):
+        p.put("hold_roof_chimney", x + (-2.6, 2.4)[i % 2], 4.6, 0, GARDEN + 16.2)
+    for i, z in enumerate((76, 60, 44, 28, 12)):
+        p.put("hold_roof_chimney", (XW - 3.4) if i % 2 else (XE + 3.4), z, 90, terrace(z) + 16.2)
     lamps = [(42.0, 14.0), (49.0, 28.0), (28.8, 21.8), (39.6, 40.0), (58.4, 18.0), (24.4, 35.0), (24.4, 53.0)]
     for x, z in lamps:
         p.put("hold_street_lamp", x, z, 0)

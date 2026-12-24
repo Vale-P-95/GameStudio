@@ -164,7 +164,7 @@ def main():
         return away[int(z + HALF), int(x + HALF)] > 16 and d > 9 and math.hypot(x - CX, z - CZ) > 22 and not (abs(x - 8) < 34 and z > 90)
 
     objects, lamps = city.objects(ground, free)
-    lights = [[x, z, 3.15, "#FFB050", 5.5, 13.0] for x, z in lamps] + [[XS, SOUTH, 5.0, "#FFB45E", 2.4, 9.0]]
+    lights = [[x, z, 3.15, "#FFB050", *(near or (5.5, 13.0))] for x, z, *near in lamps] + [[XS, SOUTH, 5.0, "#FFB45E", 2.4, 9.0]]
     legs = [dict(leg=n, name=name, length_m=length([p for k in keys for p in PATHS[k]["pts"]]), pts=[list(p) for k in keys for p in PATHS[k]["pts"]]) for n, name, keys in LEGS]
     data = dict(
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",

@@ -28,12 +28,15 @@ static var _hero_materials: Dictionary[StandardMaterial3D, ShaderMaterial] = {}
 
 
 ## Returns a new Node3D named after the weapon. Empty if no part has a model.
-static func build(weapon: Weapon) -> Node3D:
+## `in_hand` shows the model that moves on its own while in use (a flail whose
+## chain swings), when the weapon has one.
+static func build(weapon: Weapon, in_hand := false) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Weapon_%s" % weapon.display_name.validate_node_name().replace(" ", "_")
 	root.add_to_group(GROUP)
 	if weapon.shows_hero():
-		var hero := weapon.hero_scene.instantiate() as Node3D
+		var swings := in_hand and weapon.hand_scene != null
+		var hero := (weapon.hand_scene if swings else weapon.hero_scene).instantiate() as Node3D
 		hero.name = "Hero"
 		var roll := Basis(Vector3.UP, deg_to_rad(weapon.hero_roll_degrees))
 		hero.transform.basis = HERO_BASIS * roll * hero.transform.basis
@@ -58,6 +61,22 @@ static func build(weapon: Weapon) -> Node3D:
 				"Graft%d" % (i + 1)
 			)
 	return root
+
+
+## Buckles the weapon's strap on its carried model `root`, already turned to lie on the back.
+static func add_holder(root: Node3D, weapon: Weapon) -> void:
+	if weapon.stow_holder == null or not weapon.shows_hero():
+		return
+	var holder := weapon.stow_holder.instantiate() as Node3D
+	holder.name = "Holder"
+	var upright := root.transform.basis.inverse()
+	var wide := weapon.stow_holder_fit.y
+	holder.transform = Transform3D(
+		upright * HERO_BASIS * Basis.from_scale(Vector3(wide, 1.0, wide)),
+		upright * Vector3.FORWARD * weapon.stow_holder_fit.x
+	)
+	root.add_child(holder)
+	_dress_hero(holder)
 
 
 ## True when the haft, head and binding all have a model.

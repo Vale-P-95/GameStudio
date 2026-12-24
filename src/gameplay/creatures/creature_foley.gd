@@ -95,9 +95,8 @@ func _listen() -> void:
 	# A big body that gives up goes down with all its weight.
 	if _creature.data.size >= CreatureData.Size.LARGE:
 		players[&"fall"] = _make_player(Sfx.takes("res://audio/sfx/sfx_combat_fall_%02d.wav"))
-		Events.creature_yielded.connect(_on_moment.bind(&"fall"))
 	Events.creature_stunned.connect(_on_moment.bind(&"posture_break"))
-	Events.creature_yielded.connect(_on_moment.bind(&"yield"))
+	Events.creature_yielded.connect(_on_yielded)
 	tell = _make_player(null)
 	_creature.attack_started.connect(_on_attack_started)
 	for part in _creature.find_children("*", "BreakablePart", true, false):
@@ -148,6 +147,12 @@ func _on_hit_landed(info: DamageInfo) -> void:
 func _on_moment(creature_id: StringName, moment: StringName) -> void:
 	if creature_id == _creature.data.id:
 		play(moment)
+
+
+## One connection for both sounds: Godot refuses a second one with another bound argument.
+func _on_yielded(creature_id: StringName) -> void:
+	_on_moment(creature_id, &"yield")
+	_on_moment(creature_id, &"fall")
 
 
 func _on_dive_changed(diving: bool) -> void:
