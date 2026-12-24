@@ -11,6 +11,12 @@ Tavole: `assets/art/concept/environments/stillmere-estensione-*.jpg` (mappa, ved
 | Campanile mezzo affondato | campana come segnale, scrigno sulle travi, edicola (salvataggio), canne come materiale, assi crollate (pericolo) |
 | Guado con chiusa | ruota che apre il guado, capanna del custode |
 
+## Già costruiti (PR 648)
+
+Torbiera (-30, 268), capanne (264, 218), chiusa (116, 223) e campanile (-112, -84) ci sono già in gioco (tavole 82-99): queste tavole servono ad arricchirli, non a rifarli.
+Per eventuali nuclei nuovi, spazio asciutto indicato dal lavoro su Stillmere (x, z, fuori dalla fetta giocabile, controllando i luoghi riservati F): (480, 360), (480, 200), (320, 520), (-320, -440), (80, -440), (480, -200).
+La strada d'ingresso, il villaggio, la passerella S05 e la radura dell'hodag restano al lavoro su Stillmere. Nelle aree di pozze serve `pools.dry` sotto i nuovi elementi.
+
 ## Da risolvere prima di costruire
 
 - Posizioni da confrontare con i punti di interesse già in `stillmere_layout.json` (arene e percorso critico restano liberi).
