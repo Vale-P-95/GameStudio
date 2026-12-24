@@ -72,7 +72,7 @@ vec3 stars(vec3 dir, float t) {
 
 // The heaps on the horizon. rgb = their colour, a = how much they cover. Sampled on a circle,
 // so the bank closes on itself with no seam.
-// The billows of the great cloud, back to front: x along the bearing (in half widths), y the
+// The billows of a cumulus, back to front: x along the bearing (in half widths), y the
 // climb (in heights), z the radius (in heights).
 const int GREAT_BILLOWS = 14;
 const vec3 GREAT_SHAPE[GREAT_BILLOWS] = {
@@ -83,33 +83,32 @@ const vec3 GREAT_SHAPE[GREAT_BILLOWS] = {
 	vec3(-0.08, 0.20, 0.30), vec3(0.34, 0.15, 0.24)
 };
 
-// Built from round billows instead of noise alone, so it keeps the solid, climbing shape
-// of a painted cumulus; the noise only roughens their rims.
-vec4 great_heap(vec3 dir, vec3 sun_dir, float t) {
-	vec2 round_about = normalize(dir.xz + vec2(1e-5));
-	vec2 centre = normalize(great_cloud.xy);
-	// Signed angle from the centre of the cloud, positive to the right of who looks at it.
-	float off = atan(centre.x * round_about.y - centre.y * round_about.x, dot(centre, round_about));
-	float high = great_cloud.z;
-	vec2 p = vec2(off / great_cloud.w, dir.y / high);
+// One cumulus standing on the horizon: `off` is the angle from its centre, `wide` and `high`
+// its half width (radians) and climb (dir.y), `flip` -1 mirrors its billows. Built from
+// round billows instead of noise alone, so it keeps the solid, climbing shape of a painted
+// cumulus; the noise only roughens their rims.
+vec4 cumulus_cloud(vec3 dir, vec3 sun_dir, float t, float off, float wide, float high,
+		float flip) {
+	vec2 p = vec2(off / wide, dir.y / high);
 	if (abs(p.x) > 1.5 || p.y > 1.2 || dir.y < -0.01) {
 		return vec4(0.0);
 	}
 	// From here both axes are in heights, so the billows stay round.
-	p.x *= great_cloud.w / high;
+	p.x *= wide / high;
 	vec2 uv = vec2(off * 1.9, dir.y * 1.9) + vec2(t * cloud_speed * 0.1);
 	float rough = textureLod(cloud_noise, uv, 0.0).r - 0.5;
 	float fine = textureLod(cloud_noise, uv * 3.3 + vec2(0.37, 0.11), 0.0).r - 0.5;
-	vec2 q = p + vec2(rough * 0.1, fine * 0.045);
+	vec2 q = p + vec2(rough * 0.17, fine * 0.07);
+	vec2 centre = normalize(dir.xz + vec2(1e-5));
 	float side = dot(vec2(-centre.y, centre.x), sun_dir.xz) < 0.0 ? -1.0 : 1.0;
 	vec2 light_from = normalize(vec2(side * 0.7, 0.75));
 	float lit = 0.0;
 	float body = 0.0;
 	for (int i = 0; i < GREAT_BILLOWS; i++) {
-		vec2 from = q - vec2(GREAT_SHAPE[i].x * great_cloud.w / high, GREAT_SHAPE[i].y);
+		vec2 from = q - vec2(GREAT_SHAPE[i].x * flip * wide / high, GREAT_SHAPE[i].y);
 		float r = GREAT_SHAPE[i].z;
 		float away = length(from);
-		float depth = r - away + rough * 0.06 + fine * 0.025;
+		float depth = r - away + rough * 0.09 + fine * 0.035;
 		float cover = smoothstep(-0.012, 0.012, depth);
 		if (cover <= 0.0) {
 			continue;
@@ -128,47 +127,45 @@ vec4 great_heap(vec3 dir, vec3 sun_dir, float t) {
 	return vec4(colour, body * 0.96);
 }
 
-vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
+vec4 great_heap(vec3 dir, vec3 sun_dir, float t) {
 	vec2 round_about = normalize(dir.xz + vec2(1e-5));
-	vec2 drift = vec2(t * cloud_speed * 0.15) + cloud_place;
-	// Where a tower stands and how high it climbs.
-	float tower = textureLod(cloud_noise, round_about * 0.27 + drift, 0.0).r;
-	// Broad domes, never a thin column: the square root fattens the flanks of each heap.
-	// A low bank, and here and there a head that towers over it as in the concepts.
-	float bank = sqrt(smoothstep(0.42, 0.7, tower)) * smoothstep(0.42, 0.56, tower) * 0.25;
-	float head = sqrt(smoothstep(0.46, 0.72, textureLod(cloud_noise, round_about * 0.2 + drift + 0.4, 0.0).r));
-	// A head only rises out of a bank, or it stands alone as a column.
-	float top = bank * (1.0 + head * 0.9) * cumulus;
-	// Below a few degrees a heap would be a stray puff, cut out and pasted on.
-	if (top <= 0.001 || dir.y > top + 0.12) {
+	vec2 centre = normalize(great_cloud.xy);
+	// Signed angle from the centre of the cloud, positive to the right of who looks at it.
+	float off = atan(centre.x * round_about.y - centre.y * round_about.x, dot(centre, round_about));
+	return cumulus_cloud(dir, sun_dir, t, off, great_cloud.w, great_cloud.z, 1.0);
+}
+
+// The bank: the horizon is cut in cells, each with its own heap or none. A heap never
+// reaches past the next cell, so a pixel looks at two of them.
+const float HEAP_CELLS = 8.0;
+
+vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
+	if (dir.y > 0.62 * cumulus || cumulus <= 0.0) {
 		return vec4(0.0);
 	}
-	// Round billows, two sizes, as wide as they are tall. The whole turns of the tile around
-	// the circle (9, 27) close it with no seam.
-	float turn = atan(dir.z, dir.x) / 6.2831853 + drift.x;
-	vec2 puff_uv = vec2(turn * 9.0, dir.y * 1.43);
-	float big = textureLod(cloud_noise, puff_uv, 0.0).r - 0.5;
-	float small = textureLod(cloud_noise, puff_uv * 3.0 + vec2(0.31, 0.77), 0.0).r - 0.5;
-	// The outline alone shapes the sides: a fade that followed only the bearing cut them
-	// with straight vertical lines. A low bank sinks under the horizon by itself.
-	float edge = top - 0.045
-			+ (big * (0.18 + head * 0.08) + small * 0.09) * smoothstep(0.0, 0.14, top);
-	// The crown is crisp where it is lit and frays on the far side, like a brush running dry.
-	float fray = 0.022 + 0.05 * smoothstep(-0.05, 0.2, -small - big * 0.5);
-	float body = smoothstep(fray, -fray, dir.y - edge) * 0.9;
-	// Lit crowns over cool bellies; the billows inside catch the light on their upper side.
-	float above = textureLod(cloud_noise, puff_uv + vec2(0.02, 0.05), 0.0).r - 0.5;
-	float height = clamp(dir.y / max(edge, 0.02), 0.0, 1.0);
-	float facing = dot(round_about, normalize(sun_dir.xz + vec2(1e-5)));
-	float lit = clamp(height * 0.9 + (big - above) * 2.6 + small * 0.5 + facing * 0.12, 0.0, 1.0);
-	lit = smoothstep(0.15, 0.85, lit);
-	vec3 colour = mix(mix(cloud_shade_color, sky_horizon_color, 0.25), cloud_light_color, lit);
-	// The rim takes the colour of the air behind it: a painted edge, not a paper cut.
-	colour = mix(colour, mix(sky_horizon_color, sky_top_color, dir.y),
-			smoothstep(edge - 0.05, edge, dir.y) * 0.45);
-	// The foot dissolves in the haze of the horizon.
-	colour = mix(sky_horizon_color, colour, smoothstep(0.0, 0.07, dir.y));
-	return vec4(colour, body);
+	float around = atan(dir.z, dir.x) / 6.2831853 * HEAP_CELLS + t * cloud_speed * 0.4;
+	float own = floor(around);
+	float next = own + (fract(around) < 0.5 ? -1.0 : 1.0);
+	vec4 bank = vec4(0.0);
+	for (int i = 0; i < 2; i++) {
+		float cell = i == 0 ? next : own;
+		float id = mod(cell, HEAP_CELLS) + floor(cloud_place.x * 31.0 + cloud_place.y * 57.0);
+		vec3 dice = fract(vec3(id * 0.1031, id * 0.1137, id * 0.0973));
+		dice += dot(dice, dice.yzx + 33.33);
+		dice = fract((dice.xxy + dice.yzz) * dice.zyx);
+		// Some cells stay open sky.
+		if (dice.x < 0.22) {
+			continue;
+		}
+		// Mostly low heaps, here and there one that towers over them.
+		float high = (0.15 + dice.y * dice.y * 0.25) * cumulus / 0.8;
+		float wide = min(high * (1.2 + dice.z * 0.8), 0.44);
+		float off = (around - cell - 0.35 - dice.z * 0.3) / HEAP_CELLS * 6.2831853;
+		vec4 heap = cumulus_cloud(dir, sun_dir, t, off, wide, high, dice.x < 0.65 ? -1.0 : 1.0);
+		bank = vec4(mix(bank.rgb, heap.rgb, max(heap.a, step(bank.a, 0.0))),
+				max(bank.a, heap.a));
+	}
+	return bank;
 }
 
 void sky() {
