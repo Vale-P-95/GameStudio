@@ -1,0 +1,25 @@
+{
+ "name": "tree_geranium_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1770,
+   "bytes": 98440
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 644,
+   "bytes": 37752
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 246,
+   "bytes": 15360
+  }
+ ],
+ "size_m": [
+  0.57,
+  0.53,
+  0.58
+ ]
+}
