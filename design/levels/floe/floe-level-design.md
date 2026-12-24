@@ -50,6 +50,7 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 - **Riva.** Una spezzata con denti di qualche metro; il bordo è fatto con i pezzi `floe_shelf_edge_*`, e le lastre che si staccano gli stanno addosso.
 - **Neve mossa.** Dune di vento, gradini di ghiaccio e creste di pressione fra un luogo e l'altro; vicino alle rampe il terreno resta dolce. Sul cammino: scheletro di balena, due archi di ghiaccio, torri di ghiaccio, torrioni di roccia sul piano alto. Il bordo della banchisa è coperto di lastre accavallate, mai dove si cammina.
 - **Roccia e ghiaccio dei pezzi (tavola concept 172).** Lastroni blu notte e ghiaccio sfaccettato con le superfici condivise `rock_mountain` e `ice_glacier` (copie in `materials/floe/`, rifatte da `tools/art/material_maker/floe_surfaces.py`), shader `floe_rock` e `floe_ice` senza contorno sui due materiali (il contorno si apriva sugli spigoli vivi), coltri di neve spessa dal costruttore `floe.py`.
+- **Ossa, legni, piante e rive (tavole 173-175).** Archi di zanne, alberi morti, pali incisi, tronchi, ceppi e cespugli (`floe_wood.py`), fiori di gelo, arbusti, licheni, erbe e funghi (`floe_flora.py`), passerelle, paletti del buco da pesca, frittelle di ghiaccio e fessure fumanti (`floe_water.py`). Grana di osso e corteccia dalle superfici condivise (shader `floe_grain`). Posati nel layout con `zone` `wood`, `flora`, `water`.
 - **Mare.** Blu scuro come nel concept: riflette poco il cielo viola (`SEA_LOOK`), resta la striscia d'oro sotto il sole.
 - **Riva dei cacciatori.** Pontile di tre moduli e testata con la barca da carico e il kayak in acqua, dritto davanti alle tende; rimessa sotto lo scafo rovesciato (si entra), bottega delle slitte, ghiacciaia, tamburo, telai di pelli e rastrelliere di arpioni attorno al fuoco; il buco nel ghiaccio sta a I12.
 - **Rocce.** Rupe e gradoni del piano alto scolpiti in coordinate di livello (`rock_sculpt.py`), con la neve al posto del muschio.
@@ -66,4 +67,5 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 - `tools/godot/floe_shots.tscn`: l'inquadratura del concept e le altre viste.
 - Immagini: `production/qa/evidence/environments/floe-concept-2026-12-23.jpg`; concept, prima e dopo in `floe-prima-dopo-2026-12-23.jpg`.
 - Rocce e ghiaccio contro la tavola 172: `floe-rocce-172-2026-12-23.jpg`.
+- Tavole 173-175: `floe-ossa-piante-rive-173-175-2026-12-24.jpg`.
 - Peso alla qualità ridotta: circa 1.000 chiamate di disegno e 1,1 milioni di triangoli sul campo, 2,9 milioni davanti alla grotta. Il tempo sulla GTX 1660 Super è da misurare con `eight_vales_bench` (livello `floe`).

@@ -24,9 +24,13 @@ const LEAF_MATERIAL := "M_HP_HouseLeaf"
 ## Shared 4K surfaces (materials/surfaces/README.md) worn by the rock and the ice of the Floe.
 const FLOE_ROCK := "res://assets/art/environments/materials/floe/floe_rock_%s.webp"
 const FLOE_ICE := "res://assets/art/environments/materials/floe/floe_ice_%s.webp"
+const FLOE_BONE := "res://assets/art/environments/materials/floe/floe_bone_%s.webp"
+const FLOE_WOOD := "res://assets/art/environments/materials/floe/floe_wood_%s.webp"
 ## Surface of the GLB -> shader.
 const FLOE_SURFACES: Dictionary[String, String] = {
-	"M_HP_FloeRock": "floe_rock", "M_HP_FloeIce": "floe_ice"
+	"M_HP_FloeRock": "floe_rock", "M_HP_FloeIce": "floe_ice",
+	"M_HP_FloeBone": "floe_grain",
+	"M_HP_FloeWood": "floe_grain",
 }
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 ## Pieces of this land have living leaves (wind, light through them), by the word after the
@@ -154,7 +158,7 @@ static func _add_floe_surfaces(target: Mesh) -> void:
 			target.surface_set_material(i, _floe_material(plain.resource_name))
 
 
-## No ink hull here: on hard faceted blocks it opens at every edge and shows as broken strokes.
+## Bone and wood keep the thin sepia ink of the kit. No ink hull on slate and ice: on hard faceted blocks it opens at every edge and shows as broken strokes.
 static func _floe_material(label: String) -> ShaderMaterial:
 	if _floe_materials.has(label):
 		return _floe_materials[label]
@@ -166,9 +170,19 @@ static func _floe_material(label: String) -> ShaderMaterial:
 		made.set_shader_parameter("rock_albedo", load(FLOE_ROCK % "albedo"))
 		made.set_shader_parameter("rock_normal", load(FLOE_ROCK % "normal"))
 		made.set_shader_parameter("snow_albedo", load(FloeWorld.SNOW_ALBEDO))
-	else:
+	elif file == "floe_ice":
 		made.set_shader_parameter("ice_albedo", load(FLOE_ICE % "albedo"))
 		made.set_shader_parameter("ice_normal", load(FLOE_ICE % "normal"))
+	else:
+		var bony := label == "M_HP_FloeBone"
+		var path := FLOE_BONE if bony else FLOE_WOOD
+		made.set_shader_parameter("grain_albedo", load(path % "albedo"))
+		made.set_shader_parameter("grain_normal", load(path % "normal"))
+		# Linear luminance of the two albedo textures.
+		made.set_shader_parameter("mean", 0.616 if bony else 0.068)
+		made.set_shader_parameter("strength", 0.6 if bony else 0.55)
+		made.set_shader_parameter("along_uv", not bony)
+		made = KitSurface.inked(made, LandDressing.ink_material()) as ShaderMaterial
 	_floe_materials[label] = made
 	return made
 
