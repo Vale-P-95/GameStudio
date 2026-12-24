@@ -153,6 +153,8 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
 | Borgo sotto la rovina | collina nord-ovest (-430, -380) | Collina di 26 m con otto quote irregolari tra 0 e -10,9 m, muri a secco con edera, scala consumata in due rampe da 3,25 m, ruscello a curve con felci e ciottoli, orto rotondo delle arnie, case nella collina, mura di cresta continue che scendono dal mastio, grande arco d'ingresso, mastio squarciato su un rialzo di 4,6 m | Luogo facoltativo, landmark visibile da lontano |
 
+Dalla tavola concept 133 (approvata il 23/12): al centro dell'aia sta una fontana asciutta con bacili di rame ossidato, attorno gli alberi da frutto del villaggio con la frutta caduta, una pergola con i teli e le funi con i panni lungo la via.
+
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
 | Edificio | Sotto | Accesso |
 | --- | --- | --- |

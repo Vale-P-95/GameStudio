@@ -136,8 +136,8 @@
    "energy": 2.6,
    "rot_x": -27,
    "rot_y": 45,
-   "ambient_color": "#647CC4",
-   "ambient_energy": 0.38,
+   "ambient_color": "#9298BC",
+   "ambient_energy": 0.55,
    "fog_color": "#C6D2DC",
    "fog_density": 0.0004
   },

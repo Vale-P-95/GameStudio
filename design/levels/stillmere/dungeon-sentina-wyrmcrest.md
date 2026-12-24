@@ -124,3 +124,37 @@ La parte destra della 305 (sala gotica) è superata dalla 324. Il grafo delle st
 - **Meccaniche:** l'acqua a tre altezze è una regola nuova, locale al dungeon; il prototipo va fatto in grigio prima di modellare.
 - **Prototipo:** misure da verificare col controller reale (skill `level-design`, test del salto).
 - **Art direction:** le tavole sono concept, non modelli 3D; il 3D parte solo dopo la scelta di Valerio.
+
+## 12. La versione in grigio (23/12/2026)
+
+Scena `src/levels/sentina/sentina_graybox.tscn` (si avvia dall'editor con F6; muoversi come sempre, «interagisci» per volantini e leve). Misure in `src/levels/sentina/data/sentina_layout.json`. La prova `tests/integration/levels/test_sentina_walkthrough.gd` fa percorrere a Wren vera tutto il percorso, dall'approdo al camino.
+
+Cosa la prova ha confermato e le scelte fatte costruendola:
+
+- Acqua a -2,3 (bassa), -0,1 (media), +2,0 (alta) rispetto al pavimento della sala della ruota; cambia in 3 s dopo 1 s di campana.
+- Con l'acqua media le porte basse sono chiuse dall'architrave (Wren a galla non ci passa sotto).
+- La barca sta accanto al volantino ALTA: si tira la leva e si sale a bordo mentre suona la campana.
+- Il dormitorio è a +2,4, così il fuoco di lettura resta asciutto anche con l'acqua alta.
+
+Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno sotto il ballatoio, montacarichi (per ora è un punto che porta all'approdo).
+
+### I primi meccanismi (24/12/2026)
+
+`tools/blender/sentina_mechanisms.py` scrive in `assets/art/3d/environments/sentina/` la ruota a pedana (14 m), i suoi cavalletti, la catena a secchi, il volantino delle chiuse e la barca (tavole 302 e 315), senza crediti. I GLB portano solo i nomi dei materiali: `SentinaProps` li veste nel gioco con copie delle superfici condivise (`sentina/textures/`, perché la cartella delle superfici non viene importata da Godot) e col contorno seppia. Foto: `production/qa/evidence/levels/sentina-meccanismi.jpg`.
+
+### La rocca, la porta dell'approdo e il camino (24/12/2026)
+
+- Modelli in Blender (`tools/blender/sentina_castle.py`, base comune `tools/blender/sentina_model.py`): `castle.glb` (rupe, mura, torri, mastio, portone, ponte, approdo orientale, scarichi), `water_gate.glb` e `hearth.glb`. Tavole 305, 314, 321-324.
+- La porta dell'approdo e il camino sono già nella versione in grigio. La rocca è un modello a sé: entra in scena quando il livello si collega a Stillmere.
+- Il soffitto della sala grande passa da 12 a 15,5 m per la cappa del camino.
+- Evidenza: `production/qa/evidence/levels/sentina-rocca.jpg`.
+- Da rifinire: ponte e rupe contro il terreno vero di Stillmere, fluidità (rocca 231 mila triangoli, senza livelli di dettaglio).
+
+### Stanze e arredi (24/12/2026)
+
+- Muri, pavimenti e soffitti hanno le superfici dipinte (proiettate sui tre assi, quindi le pietre restano a misura): muschio nelle stanze basse e bagnate, pietra asciutta in alto.
+- Le rampe si vedono come scale di pietra; sotto resta il piano inclinato liscio. Ogni soglia ha il suo portale.
+- Kit e arredi in Blender (`tools/blender/sentina_furnishings.py`, tavole 307, 314, 316): letti a castello, tavolo, stufa, attaccapanni, botti, casse, funi, secchi, bracieri, lanterne, scudi, stendardi, lavagne dei turni, pilastri, grata, vasca e capriate.
+- La disposizione sta in `sentina_layout.json` (`dressing` e `dressing_solids`). Lanterne, bracieri e stufa fanno luce, senza ombre.
+- Evidenza: `production/qa/evidence/levels/sentina-stanze.jpg`. Percorso completo di Wren riprovato (3 casi).
+- Mancano: volte a botte vere, la Gola, il boss, la fluidità misurata sul PC.

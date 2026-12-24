@@ -8,6 +8,8 @@
 class_name CedarDeepWorld
 extends StillmereWorld
 
+## Where the moss woman stands [x, z].
+const MOSS_WOMAN_SPOT := Vector2(-45.0, 458.2)
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {
 	"road": [1.3, 1.7],
@@ -98,6 +100,8 @@ const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
 const WHEEL_BED := "ambience/amb_sawmill_wheel_01.ogg"
 const CASCADE_BED := "ambience/amb_sawmill_cascade_01.ogg"
+const GLADE_BED := "ambience/amb_stump_clearing_01.ogg"
+const MOSS_DOORS := ["sfx/sfx_moss_door_01.wav", "sfx/sfx_moss_door_02.wav"]
 ## Where the wheel turns, from the foot of the flume piece (m).
 const WHEEL_UNDER_FLUME := Vector3(-0.66, 1.7, 0.0)
 ## The middle of the channel and the saw bench under its far end, from the same foot.
@@ -123,6 +127,7 @@ func _init() -> void:
 	shadow_map_size = 2048
 	# 0.8 ms less in the gorge on a GTX 1660 Super, with the same look.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	# The trunks and the mist close the view long before.
 	shadow_distance = 140.0
 	start_preset = "cedar_morning"
@@ -199,6 +204,8 @@ func _build_level_content() -> void:
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
+	_sound_stump_clearing()
+	_add_moss_woman()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
@@ -307,6 +314,23 @@ func _furnished_houses() -> Array[Node3D]:
 ## A looping stream that keeps one of `takes`, picked when the land loads.
 func _either(takes: Array) -> AudioStream:
 	return load(AUDIO_DIR + takes[randi() % takes.size()])
+
+
+## The moss woman stands by the great notched stump (S-PP4).
+func _add_moss_woman() -> void:
+	var at := _ground(MOSS_WOMAN_SPOT.x, MOSS_WOMAN_SPOT.y)
+	add_child(LittleDweller.create("donna_muschio", at, 40.0))
+
+
+## The Notched Stump Clearing: the hush of the moss folk and, now and then, one of their doors.
+func _sound_stump_clearing() -> void:
+	var at := layout.poi_position("C11d")
+	var here := _ground(at.x, at.z)
+	_add_spot(self, "StumpClearing", load(AUDIO_DIR + GLADE_BED), here + Vector3.UP, 26.0)
+	var doors := AudioStreamRandomizer.new()
+	for take: String in MOSS_DOORS:
+		doors.add_stream(-1, load(AUDIO_DIR + take))
+	_add_spot(self, "MossDoor", doors, here + Vector3.UP * 0.2, 14.0, Vector2(9.0, 24.0))
 
 
 func _build_timber_yard() -> void:

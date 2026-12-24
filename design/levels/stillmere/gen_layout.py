@@ -659,6 +659,66 @@ def scenery_pieces(h, taken):
     return out
 
 
+# ------------------------------------------------- oggetti del villaggio (tavole 88-91 e 95)
+VILLAGE_CRAFTS = ("marsh_fish_stall", "marsh_cook_pot", "marsh_eel_rack", "marsh_net_frame",
+                  "marsh_drying_line", "marsh_basket_stack", "marsh_barrel_table", "marsh_pantry",
+                  "marsh_tool_rack", "marsh_work_bench", "marsh_herb_stand", "marsh_chest",
+                  "marsh_cloak_stand", "marsh_backpack", "marsh_cradle", "marsh_rugs")
+CRAFT_HALF = {"marsh_fish_stall": 1.3, "marsh_drying_line": 1.7, "marsh_net_frame": 1.3,
+              "marsh_eel_rack": 1.1, "marsh_barrel_table": 1.2, "marsh_cradle": 1.1}
+
+
+def village_crafts(h, taken):
+    """Banchi, cucine e panni nei vuoti fra le case: all'asciutto, mai su porte, strade o punti di gioco."""
+    rng = np.random.default_rng(8895)
+    spots = placed_spots()
+    houses = [(p["x"], p["z"]) for p in taken if p["piece"] in HOUSE_FRONT]
+    solid = []
+    for p in taken:
+        r = 8.5 if p["piece"] in HOUSE_FRONT else 3.2
+        solid.append((p["x"], p["z"], r))
+    solid += [(x, z, r - 1.0) for x, z, r in spots if r <= 6]
+    roads = [np.array(v["pts"], float) for v in PATHS.values()]
+
+    def road_gap(x, z):
+        best = 1e9
+        for pts in roads:
+            a, b = pts[:-1], pts[1:]
+            d = b - a
+            t = np.clip(((np.array([x, z]) - a) * d).sum(1) / (d * d).sum(1), 0.0, 1.0)
+            best = min(best, float(np.hypot(*(a + d * t[:, None] - (x, z)).T).min()))
+        return best
+
+    v = SCENERY_VILLAGE
+    free = []
+    for x in np.arange(v[0], v[1], 2.0):
+        for z in np.arange(v[2], v[3], 2.0):
+            near = min(math.hypot(x - a, z - b) for a, b in houses)
+            if not 8.5 <= near <= 13.5 or sample_height(h, x, z) - WATER_Y < 0.3 or road_gap(x, z) < 3.2:
+                continue
+            if abs(sample_height(h, x + 1.5, z) - sample_height(h, x - 1.5, z)) > 0.35:
+                continue
+            free.append((float(x), float(z), near))
+    order = rng.permutation(len(free))
+    out, k = [], 0
+    for i in order:
+        x, z, _ = free[i]
+        piece = VILLAGE_CRAFTS[k % len(VILLAGE_CRAFTS)]
+        half = CRAFT_HALF.get(piece, 0.9)
+        if any(math.hypot(x - a, z - b) < r + half for a, b, r in solid):
+            continue
+        # il fronte guarda la casa piu' vicina
+        hx, hz = min(houses, key=lambda q: math.hypot(x - q[0], z - q[1]))
+        yaw = math.degrees(math.atan2(hx - x, hz - z)) + 180.0 + float(rng.uniform(-25, 25))
+        out.append(dict(piece=piece, x=round(x, 2), y=round(ground_y(x, z) - 0.02, 2), z=round(z, 2),
+                        yaw=round(yaw, 2), sy=1.0, solid=True, lift=0.0, pitch=0.0, doors=[]))
+        solid.append((x, z, half + 1.6))
+        k += 1
+        if k >= 32:
+            break
+    return out
+
+
 # ------------------------------------------------------------ suolo mosso
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src",
                         "levels", "stillmere", "data")
@@ -1198,7 +1258,7 @@ def main():
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + scenery_pieces(h, built)), f, indent=1)
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + scenery_pieces(h, built + crafts)), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)

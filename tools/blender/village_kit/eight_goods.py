@@ -728,13 +728,13 @@ def mountain_blue_awning(R):
     def f(u, v):
         x = lerp(lerp(-1.48, -.35, v**.8), lerp(1.18, 1.82, v), u)
         if v <= .84:
-            t = v/.84; y = lerp(.46, -1.24, t); z = lerp(2.50, 1.035, t)-.46*math.sin(math.pi*t)*(.55+.45*math.sin(math.pi*u))+.05*math.sin(u*19+t*3)*math.sin(math.pi*t)
+            t = v/.84; y = lerp(.46, -1.24, t); z = lerp(2.50, 1.035, t)-.46*math.sin(math.pi*t)*(.55+.45*math.sin(math.pi*u))+.13*math.sin(u*25+t*3)*math.sin(math.pi*t)**.6+.04*math.sin(t*17+u*5)*math.sin(math.pi*t)
         else:
-            t = (v-.84)/.16; y = -1.24-.10*math.sin(t*1.8); z = 1.035-.34*t-.05*math.sin(u*13)*t
+            t = (v-.84)/.16; y = -1.24-.10*math.sin(t*1.8); z = 1.035-.34*t-.10*math.sin(u*25+3)**2*t; y += .07*math.sin(u*25+3)*t
         return Vector((x, y, z))
     def step(base, a): return lambda u: base+a*(0 if (u*3) % 1 < .25 else .5 if (u*3) % 1 < .42 else 1 if (u*3) % 1 < .75 else .5)
     wg = lambda u, v: .30*math.sin(math.pi*min(1, v/.9))+max(0, v-.84)*1.5
-    eg_cloth(mb, f, [i/24 for i in range(25)], [step(.66, .075), step(.69, .075), step(.79, .075), step(.83, .075), lambda u: .965], [EG_BLUE, EG_WHITE, EG_RED, EG_WHITE, EG_TEAL, EG_WHITE], 14, weight=wg)
+    eg_cloth(mb, f, [i/48 for i in range(49)], [step(.66, .075), step(.69, .075), step(.79, .075), step(.83, .075), lambda u: .965], [EG_BLUE, EG_WHITE, EG_RED, EG_WHITE, EG_TEAL, EG_WHITE], 14, weight=wg)
     for u0, v0, w, h, col in ((.06, .34, .20, .12, EG_TEAL), (.72, .46, .18, .11, '#C8C0B0')):
         g = lambda u, v, u0=u0, v0=v0, w=w, h=h: f(u0+u*w+v*.03, v0+v*h)
         eg_cloth(mb, lambda u, v: g(u, v)+Vector((0, -.008, .012)), [0, .5, 1], [], [col], 5, weight=lambda u, v: wg(u0+u*w, v0+v*h))
