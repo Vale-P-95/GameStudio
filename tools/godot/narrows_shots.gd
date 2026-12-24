@@ -24,7 +24,8 @@ const VIEWS := {
 	# Scylla's cave from the water under it, and from the west cliff by the Whirl Lookout (N10).
 	"stretto": [Vector3(-9.0, 2.6, -133.0), Vector3(24.0, 23.0, -150.0), 58.0, "15.5"],
 	"grotta_n10": [Vector3(-33.0, 9.0, -141.0), Vector3(24.0, 23.0, -150.0), 36.0, "15.5"],
-	"notte": [Vector3(18.0, 1.8, 46.0), Vector3(46.0, 20.0, -4.0), 75.0, "22.0"],
+	"notte": [Vector3(22.0, 2.4, 58.0), Vector3(30.0, 16.0, -4.0), 75.0, "22.0"],
+	"notte_alta": [Vector3(6.0, 30.0, 80.0), Vector3(12.0, 14.0, -10.0), 66.0, "22.0"],
 	"arrivo": [Vector3(84.0, 1.8, 208.0), Vector3(20.0, 14.0, 60.0), 66.0, "15.5"],
 }
 
