@@ -119,9 +119,14 @@ scheda grafica e costa uguale con un filo d'erba o con un milione; i fili leggon
 - Fino a 16 corpi e 8 raffiche insieme. Chi salta non calpesta. Quando nulla si muove il calcolo si ferma.
 - Memoria: meno di 1 MB. Tempo sulla scheda: da misurare sul PC.
 - Confronto: `production/qa/evidence/tecniche-rendering/erba-che-sente-chi-passa.jpg`. Filmato e misura: `tools/godot/touch_field_film.tscn`. Spento nel gioco finché Valerio non lo vede.
-- Passi dopo il sì: agganciarlo a Wren, alle creature e ai loro colpi; poi le impronte su neve e fango (voce B) con la stessa griglia.
+- Collegamento a Wren, alle creature e ai colpi pesanti: `src/rendering/meadow_steps.gd`, si accende con `grass_feels_steps` su una terra.
+- Passi dopo il sì: accenderlo e guardarlo in uno scontro vero; poi le impronte su neve e fango (voce B) con la stessa griglia.
 
 ## Come misurarle sul PC
+
+**Mappa dei costi**, per scegliere su cosa lavorare: `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land hollow_plains
+--views arrivo,borgo_alto,piazza_alto --out <cartella>`. Disegna ogni vista intera e poi senza una parte alla volta, e legge il tempo di ogni passata
+dal profilo del motore. Vale per ogni terra che ha uno script `<terra>_shots.gd` con le viste.
 
 Un solo comando, circa cinque minuti, scrive immagini, mappe e `report.json`:
 
