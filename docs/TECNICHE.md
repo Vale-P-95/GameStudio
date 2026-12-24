@@ -39,7 +39,10 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Grafica automatica | fluidità su computer diversi | spenta |
 | Memoria del suolo | fluidità nelle viste dall'alto | spenta |
 | Terreno che sente chi passa | erba che reagisce ai corpi | spenta |
-| Bordi pieni, colori su un quarto dei punti | fluidità in QHD | in prova |
+| Bordi pieni, colori su un quarto dei punti | fluidità in QHD | spenta |
+| Fumo illuminato da sei lati | resa di fumo e polvere | spenta |
+| Ombre di contatto | erba e oggetti che toccano terra | spenta |
+| Impronte su neve e fango | tracce che restano e si seguono | spenta |
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | in prova |
 | Superfici proprie di Stillmere | resa degli edifici | in prova |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
@@ -135,16 +138,43 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** non provata in uno scontro vero; fino a 16 corpi e 8 raffiche insieme.
 - **Dove sta:** `src/rendering/touch_field.gd`, `touch_field.glsl`, `meadow_steps.gd` (PR 647); E-103.
 
-## Tecniche in prova
-
 ### Bordi pieni, colori su un quarto dei punti
-- **Stato:** in prova, spenta (PR 661 aperta).
+- **Stato:** spenta.
 - **Problema:** in QHD quasi tutto il tempo cresce con il numero di punti da colorare.
 - **Come funziona:** bordi e fili d'erba restano a piena risoluzione, i colori si calcolano su un quarto dei punti. L'immagine si ricompone usando anche i fotogrammi precedenti.
 - **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
 - **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. Millisecondi **non ancora misurati** sul PC.
 - **Limiti:** immagine più morbida; non provata con Wren e creature in movimento; non va sommata all'FSR 2.
-- **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl` sul ramo della PR 661.
+- **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl` (PR 661); [tech](tech/tecniche-nuove-rendering-2026-12.md) §8.
+
+### Fumo illuminato da sei lati
+- **Stato:** spenta: nessuna scena la usa.
+- **Problema:** il fumo dei camini ha una luce finta e in controluce resta grigio; la nube di gas ignora le luci.
+- **Come funziona:** due texture dicono quanta luce attraversa lo sbuffo da destra, sinistra, alto, basso, davanti e dietro. Lo shader le mescola secondo la posizione di ogni luce.
+- **Come si usa:** `SixWaySmoke.chimney(misura)`, `.campfire()`, `.heavy_blow(raggio).burst(nodo, punto)`.
+- **Misurato:** cloud: rende in controluce e al tramonto, di lato e dall'alto è quasi pari a oggi. Letture per punto: 2,0 in media contro 2,3 di oggi, su un'area del 44% più piccola. Millisecondi **non misurati**.
+- **Limiti:** in controluce ogni sbuffo ha un bordo chiaro, troppo evidente nella polvere; non riceve ombra da case e alberi; non provato in una terra vera.
+- **Dove sta:** `src/vfx/six_way_smoke.gd`, `assets/art/shaders/six_way_smoke.gdshader`; le texture si rifanno con `tools/vfx/make_six_way_smoke.py`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §C.
+
+### Ombre di contatto
+- **Stato:** spenta: nessuno shader del gioco la legge.
+- **Problema:** l'erba non sta nella mappa delle ombre, quindi non fa ombra e sembra appoggiata.
+- **Come funziona:** prima dei colori un calcolo parte da ogni punto dello schermo e cerca verso il sole se qualcosa lo copre. Il risultato toglie solo la luce del sole: lampade, cielo e ciò che è già in ombra non cambiano.
+- **Come si usa:** `effect.sun = sole; ContactShadows.apply(world_environment, effect)`, e gli shader devono includere `contact_shade.gdshaderinc`.
+- **Misurato:** cloud: differenza 0 su muro in ombra, lampada e cielo; il prato si scurisce da 128 a 120 su 255. Millisecondi **non misurati**, stima 0,7-1,3 ms in QHD.
+- **Limiti:** le ombre dei fili sottili sono tratteggiate e da vicino sfarfallano di più (da 2,8 a 7,4 nella prova a 720p, ombre in movimento comprese). Per stivali e sassi vicini il guadagno è minimo. Agisce solo su ciò che è a schermo.
+- **Dove sta:** `src/rendering/contact_shadows.gd` e `.glsl`; prova `tools/godot/contact_shadows_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §6.
+
+### Impronte su neve e fango
+- **Stato:** spenta: il terreno del gioco non la legge ancora.
+- **Problema:** neve e fango restano intatti dove si cammina, e una pista non si può seguire (I-128).
+- **Come funziona:** ogni impronta sta in una lista con forma (stivale, zampa, zoccolo, solco), profondità ed età. Una mappa di 20 m attorno alla camera, 2 cm a punto, ridisegna solo i riquadri che cambiano. Tornando sul posto le impronte ci sono ancora, invecchiate.
+- **Come si usa:** nodo `FootprintField`, poi `dress(materiale)`, `lit_by(sole)` e `stamp(...)` a ogni piede che tocca terra.
+- **Misurato:** cloud: allontanandosi 60 m e tornando l'immagine è identica. Memoria 5,2 MB. Millisecondi **non misurati**, stima sotto 0,2 ms.
+- **Limiti:** tracce deboli sulla neve a sole alto; svaniscono a circa 14 m davanti alla camera; non si salvano su disco; non ancora legate ai piedi animati; zoccolo e `follow()` mai guardati a schermo.
+- **Dove sta:** `src/rendering/footprint_field.gd`, `.glsl`, `footprint_ground.gdshaderinc`; prova `tools/godot/footprint_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §B.
+
+## Tecniche in prova
 
 ### Scelta pianta per pianta sulla scheda grafica ("setaccio")
 - **Stato:** in prova, spento; non ancora pubblicato in una PR.

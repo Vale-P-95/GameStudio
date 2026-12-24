@@ -15,7 +15,7 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 | 3 | **Ombre lontane aggiornate a turno** | Unity HDRP, Cyberpunk 2077, Insomniac | stimato 0,7–1 ms | piccoli scatti nelle ombre lontane che si muovono | medio-alto: Godot compilato da noi | 3–4 sessioni | rimandata |
 | 4 | **Erba scelta dalla scheda grafica** | Ghost of Tsushima | da stimare dopo la misura per parti in QHD | uguale, o più erba a parità di costo | medio | 3 sessioni | rimandata |
 | 5 | **Precisione di calcolo adattiva** (VRS guidato dal contenuto) | Gears 5, Unreal, NVIDIA Adaptive Shading | **misurato** 0: sul PC la mappa non toglie nulla | differenze sotto la soglia dell'occhio, regolabile | basso: si spegne con un interruttore | fatto il prototipo | accantonata |
-| 6 | **Ombre di contatto nello spazio schermo** | Bend Studio (Days Gone) | costa, non guadagna (stimato 0,3–0,6 ms) | **migliora**: fili d'erba, sassi e zampe toccano terra | basso | 1–2 sessioni | da fare quando c'è margine |
+| 6 | **Ombre di contatto nello spazio schermo** (sezione 6) | Bend Studio (Days Gone) | costa, non guadagna: stimato 0,7–1,3 ms | **migliora** l'erba, che oggi non fa ombra; quasi nulla per stivali e sassi vicini | medio: sfarfallio da vicino | fatto il prototipo | **prototipo 5**, spento |
 | 7 | **Risoluzione dinamica** | Unreal, Unity | quanto serve | perde nitidezza nei momenti pesanti | medio: in Godot ogni cambio dà uno scatto | 2 sessioni | sconsigliata, solo rete di sicurezza |
 | 8 | **Bordi pieni, colori su un quarto dei punti** (sezione 8) | checkerboard di Battlefield 1 e Rainbow Six Siege, upscaler temporali di Unreal | da misurare: la mappa dei costi ha la riga | più vicina al nativo dell'FSR 2 a parità di pixel, ma più morbida del nativo | medio: cambia chi disegna la scena | fatto il prototipo | **prototipo 4**, spento |
 
@@ -29,8 +29,8 @@ I costi sono **stime** finché non li misuriamo sul PC.
 | # | Tecnica | Da dove viene | Che cosa si vede | Costo in QHD | Lavoro | Stato |
 |---|---|---|---|---|---|---|
 | A | **Terreno che sente chi passa** (I-129): l'erba si apre, resta calpestata, si rialza e risponde ai colpi d'ala | God of War, Horizon, Ghost of Tsushima | Wren e le creature toccano davvero il prato; una creatura nascosta si tradisce | stimato sotto 0,2 ms: una griglia di 256 × 256 punti e una lettura per vertice | fatto il prototipo | **prototipo 3** |
-| B | **Impronte e solchi su neve e fango** (I-128) | Horizon Frozen Wilds, God of War | le tracce restano dietro ai passi, si possono seguire | piccolo: usa la stessa griglia di A, letta dal terreno | 1–2 sessioni | la prossima, dopo A |
-| C | **Fumo e polvere illuminati da sei lati** | Unity VFX Graph (six-way lighting), Unreal | il fumo dei camini e delle esplosioni prende luce e ombra dal sole vero invece di restare piatto | quasi nullo: due letture in più per pixel di fumo | 1–2 sessioni, più le immagini fatte in Blender | da fare |
+| B | **Impronte e solchi su neve e fango** (I-128) | Horizon Frozen Wilds, God of War | le tracce restano dietro ai passi, si possono seguire | piccolo: usa la stessa griglia di A, letta dal terreno | fatto il prototipo | **prototipo 6**, spento |
+| C | **Fumo e polvere illuminati da sei lati** | Unity VFX Graph (six-way lighting), Unreal | il fumo dei camini e delle esplosioni prende luce e ombra dal sole vero invece di restare piatto | quasi nullo: due letture in più per pixel di fumo | fatto il prototipo | **prototipo 7**, spento |
 | D | **Particelle che rimbalzano su ciò che si vede** | Unity VFX Graph, Unreal Niagara (urto sulla profondità) | scintille, foglie e pioggia si fermano su muri e rocce senza preparare volumi a mano | piccolo, solo per le particelle accese | 1–2 sessioni | da fare |
 | E | **Stoffa calcolata a piccoli passi sulla scheda grafica** (XPBD) | Macklin e altri, "Small Steps"; Unreal Chaos Cloth | mantelli, bandiere e vele con pieghe vere | da misurare | 3 sessioni | dopo, il mantello attuale regge |
 | F | **Fumo e acqua come fluido** in un piccolo volume | Unreal Niagara Fluids | nebbia che si apre al passaggio | alto: diversi millisecondi sulla nostra scheda | 4 sessioni | sconsigliata ora |
@@ -105,6 +105,17 @@ fotogramma guardando quello precedente, riproiettato, e rimette tutto a piena pr
   soglia (0,01: 9%; 0,02: 11%; 0,03: 12%). Nella vista `arrivo` si sale al 27%, ma è tutto cielo. In QHD il risparmio può salire, perché lo stesso dettaglio copre più pixel, ma non
   arriveremo ai guadagni pubblicati per altri giochi. Per questo la voce è scesa nella classifica.
 
+## 6. Ombre di contatto
+
+`ContactShadows` calcola le ombre dopo la profondità e prima dei colori, e gli shader la leggono nella `light()`. La strada più semplice, scurire
+l'immagine finita, è scartata: un muro già in ombra passava da 171 a 117 e la lampada si spegneva a metà. Con la strada scelta la differenza lì è 0.
+Immagini: `production/qa/evidence/tecniche-rendering/ombre-di-contatto.jpg`.
+
+**Per accenderla** servono la variabile globale `contact_shade_map` (sampler2D) in `project.godot` e, nelle `light()` di `storybook_grass`,
+`storybook_ramp.gdshaderinc`, `terrain_quality.gd` e `creature_paint.gdshaderinc`:
+`float seen = ATTENUATION * contact_shade(FRAGCOORD.xy, VIEWPORT_SIZE, LIGHT_IS_DIRECTIONAL);`, con `seen` al posto di `ATTENUATION`.
+Costo: al massimo 3,8 letture di profondità per pixel con 48 passi, 2,9 con 24. Prima di adottarla vanno misurati i ms e risolto lo sfarfallio dei fili.
+
 ## 8. Bordi pieni, colori su un quarto dei punti
 
 In QHD circa l'80% del tempo cresce con i pixel (stima dalle misure di Floe in 1080p e QHD): il guadagno grosso sta nel calcolare meno colori.
@@ -149,6 +160,22 @@ scheda grafica e costa uguale con un filo d'erba o con un milione; i fili leggon
 - Confronto: `production/qa/evidence/tecniche-rendering/erba-che-sente-chi-passa.jpg`. Filmato e misura: `tools/godot/touch_field_film.tscn`. Spento nel gioco finché Valerio non lo vede.
 - Collegamento a Wren, alle creature e ai colpi pesanti: `src/rendering/meadow_steps.gd`, si accende con `grass_feels_steps` su una terra.
 - Passi dopo il sì: accenderlo e guardarlo in uno scontro vero; poi le impronte su neve e fango (voce B) con la stessa griglia.
+
+## B. Impronte su neve e fango
+
+La griglia dell'erba (16 cm a punto) è troppo grossa: a 4 cm le dita si impastano, a 1 cm servono 21 MB. Scelti 2 cm su 20,5 m, 5,2 MB.
+Immagini: `production/qa/evidence/tecniche-rendering/impronte.jpg`.
+
+**Aggancio proposto a chi cura il terreno**, in `src/levels/terrain_quality.gd`: includere `res://src/rendering/footprint_ground.gdshaderinc` in testa e
+chiamare `footprints_on(v_vertex, v_camera_pos, VIEW_MATRIX, ALBEDO, NORMAL, roughness);` alla fine del `fragment()`. Provato su un piccolo Terrain3D con
+lo shader del gioco. Letture in più per pixel: 0 fuori dalla finestra, 1 su suolo intatto, fino a 10 dentro un'impronta. Per timbrare sotto il piede vero
+`foot_contacts.gd` dovrebbe dire quale osso ha toccato terra.
+
+## C. Fumo illuminato da sei lati
+
+`SixWaySmoke` può sostituire `ChimneySmoke` in `village_lights.gd` e `stillmere_levels.gd` con `SixWaySmoke.chimney(misura)`. Un foglio di 64 momenti,
+2,8 MB. Consiglio: camini e fuochi sì, dopo che Valerio ha visto il confronto; polvere solo dopo aver tolto il bordo chiaro in controluce.
+Immagini: `production/qa/evidence/tecniche-rendering/fumo-sei-luci.jpg`.
 
 ## Come misurarle sul PC
 
