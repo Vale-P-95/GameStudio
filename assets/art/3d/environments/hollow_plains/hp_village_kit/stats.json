@@ -14788,11 +14788,775 @@
    0.7
   ]
  },
+ "marsh_stilt_dredger": {
+  "tri": [
+   35242,
+   8062,
+   2842
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.9,
+   4.6,
+   6.5
+  ],
+  "parti": [
+   {
+    "file": "marsh_stilt_dredger_part_crank.glb",
+    "pos": [
+     1.95,
+     -0.55,
+     4.15
+    ],
+    "asse": "x",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 480
+   },
+   {
+    "file": "marsh_stilt_dredger_part_boom.glb",
+    "pos": [
+     0,
+     -1.35,
+     3.95
+    ],
+    "asse": "x",
+    "moto": "rot",
+    "corsa": [
+     -28,
+     22
+    ],
+    "tri": 2736
+   }
+  ]
+ },
+ "forest_listening_horn": {
+  "tri": [
+   38150,
+   6187,
+   1815
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.2,
+   7.5,
+   2.2
+  ],
+  "parti": [
+   {
+    "file": "forest_listening_horn_part_turntable.glb",
+    "pos": [
+     0,
+     0,
+     1.27
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     -180,
+     180
+    ],
+    "tri": 16408
+   },
+   {
+    "file": "forest_listening_horn_part_wheel.glb",
+    "pos": [
+     1.55,
+     -1.75,
+     2.1
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3708
+   }
+  ]
+ },
+ "field_wind_wagon": {
+  "tri": [
+   9839,
+   3099,
+   1757
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   7.3,
+   3.1,
+   6.3
+  ],
+  "parti": [
+   {
+    "file": "field_wind_wagon_part_sail.glb",
+    "pos": [
+     0.62,
+     0,
+     1.05
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     -40,
+     40
+    ],
+    "tri": 1448
+   },
+   {
+    "file": "field_wind_wagon_part_wheel1.glb",
+    "pos": [
+     -2.0,
+     -1.62,
+     0.95
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3868
+   },
+   {
+    "file": "field_wind_wagon_part_wheel2.glb",
+    "pos": [
+     2.0,
+     -1.62,
+     0.95
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3868
+   },
+   {
+    "file": "field_wind_wagon_part_wheel3.glb",
+    "pos": [
+     -2.0,
+     1.62,
+     0.95
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3868
+   },
+   {
+    "file": "field_wind_wagon_part_wheel4.glb",
+    "pos": [
+     2.0,
+     1.62,
+     0.95
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3868
+   },
+   {
+    "file": "field_wind_wagon_part_tiller.glb",
+    "pos": [
+     -2.75,
+     0,
+     1.8
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     -35,
+     35
+    ],
+    "tri": 240
+   }
+  ]
+ },
+ "mountain_tip_bridge": {
+  "tri": [
+   26531,
+   6860,
+   2894
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   11.9,
+   4.1,
+   2.7
+  ],
+  "parti": [
+   {
+    "file": "mountain_tip_bridge_part_span.glb",
+    "pos": [
+     0,
+     0,
+     2.4
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     -20,
+     0
+    ],
+    "tri": 11272
+   },
+   {
+    "file": "mountain_tip_bridge_part_lever.glb",
+    "pos": [
+     4.9,
+     -1.55,
+     2.6
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     45
+    ],
+    "tri": 428
+   }
+  ]
+ },
+ "coast_moon_mirror": {
+  "tri": [
+   6819,
+   2953,
+   1045
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   5.7,
+   5.8,
+   0.9
+  ],
+  "parti": [
+   {
+    "file": "coast_moon_mirror_part_capstan.glb",
+    "pos": [
+     0,
+     0,
+     0.93
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 1608
+   },
+   {
+    "file": "coast_moon_mirror_part_turret.glb",
+    "pos": [
+     0,
+     0,
+     0.22
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     -180,
+     180
+    ],
+    "tri": 5830,
+    "su": "capstan"
+   },
+   {
+    "file": "coast_moon_mirror_part_dish.glb",
+    "pos": [
+     0,
+     0,
+     2.55
+    ],
+    "asse": "x",
+    "moto": "rot",
+    "corsa": [
+     -35,
+     25
+    ],
+    "tri": 4112,
+    "su": "turret"
+   }
+  ]
+ },
+ "floe_sledge_house": {
+  "tri": [
+   32933,
+   6777,
+   2639
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.2,
+   4.2,
+   4.0
+  ],
+  "parti": [
+   {
+    "file": "floe_sledge_house_part_door.glb",
+    "pos": [
+     -1.29,
+     -1.07,
+     0.88
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     -100,
+     0
+    ],
+    "tri": 504
+   }
+  ]
+ },
+ "hold_correcting_engine": {
+  "tri": [
+   1773,
+   451,
+   277
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.2,
+   2.0,
+   0.2
+  ],
+  "parti": [
+   {
+    "file": "hold_correcting_engine_part_carriage.glb",
+    "pos": [
+     0,
+     0,
+     0.08
+    ],
+    "asse": "x",
+    "moto": "slide",
+    "corsa": [
+     -2.6,
+     2.6
+    ],
+    "tri": 14588
+   },
+   {
+    "file": "hold_correcting_engine_part_wheel1.glb",
+    "pos": [
+     -0.8,
+     -0.75,
+     0.31
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3068,
+    "su": "carriage"
+   },
+   {
+    "file": "hold_correcting_engine_part_wheel2.glb",
+    "pos": [
+     0.8,
+     -0.75,
+     0.31
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3068,
+    "su": "carriage"
+   },
+   {
+    "file": "hold_correcting_engine_part_wheel3.glb",
+    "pos": [
+     -0.8,
+     0.75,
+     0.31
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3068,
+    "su": "carriage"
+   },
+   {
+    "file": "hold_correcting_engine_part_wheel4.glb",
+    "pos": [
+     0.8,
+     0.75,
+     0.31
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 3068,
+    "su": "carriage"
+   },
+   {
+    "file": "hold_correcting_engine_part_brush_arm.glb",
+    "pos": [
+     -0.72,
+     -0.42,
+     3.07
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     -35,
+     30
+    ],
+    "tri": 7320,
+    "su": "carriage"
+   },
+   {
+    "file": "hold_correcting_engine_part_lens_arm.glb",
+    "pos": [
+     -0.35,
+     -0.42,
+     3.02
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     -40,
+     40
+    ],
+    "tri": 1980,
+    "su": "carriage"
+   },
+   {
+    "file": "hold_correcting_engine_part_wall.glb",
+    "pos": [
+     -2.6,
+     -1.85,
+     0
+    ],
+    "asse": "z",
+    "moto": "slide",
+    "corsa": [
+     -2.9,
+     0
+    ],
+    "tri": 2068
+   }
+  ]
+ },
+ "hold_archive_carousel": {
+  "tri": [
+   8031,
+   2895,
+   1109
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.2,
+   6.2,
+   4.9
+  ],
+  "parti": [
+   {
+    "file": "hold_archive_carousel_part_drum.glb",
+    "pos": [
+     0,
+     0,
+     0.08
+    ],
+    "asse": "z",
+    "moto": "rot",
+    "corsa": [
+     -180,
+     180
+    ],
+    "tri": 45288
+   },
+   {
+    "file": "hold_archive_carousel_part_treadle.glb",
+    "pos": [
+     -0.35,
+     -3.05,
+     0.78
+    ],
+    "asse": "y",
+    "moto": "rot",
+    "corsa": [
+     0,
+     360
+    ],
+    "tri": 1080
+   }
+  ]
+ },
+ "coast_stilt_house_a": {
+  "tri": [
+   58050,
+   12919,
+   4403
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   6.6,
+   8.5,
+   7.3
+  ],
+  "porte": [
+   {
+    "file": "coast_stilt_house_a_door.glb",
+    "pos": [
+     -0.49,
+     -0.995,
+     2.4
+    ],
+    "rot_z": 0.0,
+    "largh": 0.98,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
+ "coast_stilt_house_b": {
+  "tri": [
+   60294,
+   13012,
+   4475
+  ],
+  "check": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "misure": [
+   8.7,
+   8.3,
+   7.5
+  ],
+  "porte": [
+   {
+    "file": "coast_stilt_house_b_door.glb",
+    "pos": [
+     0.96,
+     -0.995,
+     2.4
+    ],
+    "rot_z": 0.0,
+    "largh": 0.98,
+    "alt": 1.95,
+    "apri": -70,
+    "tri": 415
+   }
+  ]
+ },
  "coast_salt_pans_a": {
   "tri": [
-   118848,
-   25334,
-   815
+   18678,
+   4916,
+   808
   ],
   "check": [
    [
@@ -14822,9 +15586,9 @@
  },
  "coast_salt_pans_b": {
   "tri": [
-   99908,
-   20716,
-   1123
+   29136,
+   6336,
+   1125
   ],
   "check": [
    [
@@ -14850,100 +15614,6 @@
    6.0,
    3.9,
    1.4
-  ]
- },
- "coast_stilt_house_a": {
-  "tri": [
-   57960,
-   12943,
-   4422
-  ],
-  "check": [
-   [
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    0,
-    0,
-    0,
-    0
-   ]
-  ],
-  "misure": [
-   7.3,
-   8.3,
-   7.3
-  ],
-  "porte": [
-   {
-    "file": "coast_stilt_house_a_door.glb",
-    "pos": [
-     -0.49,
-     -0.995,
-     2.4
-    ],
-    "rot_z": 0.0,
-    "largh": 0.98,
-    "alt": 1.95,
-    "apri": -70,
-    "tri": 415
-   }
-  ]
- },
- "coast_stilt_house_b": {
-  "tri": [
-   60959,
-   12966,
-   4469
-  ],
-  "check": [
-   [
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    0,
-    0,
-    0,
-    0
-   ]
-  ],
-  "misure": [
-   8.4,
-   8.3,
-   7.5
-  ],
-  "porte": [
-   {
-    "file": "coast_stilt_house_b_door.glb",
-    "pos": [
-     0.96,
-     -0.995,
-     2.4
-    ],
-    "rot_z": 0.0,
-    "largh": 0.98,
-    "alt": 1.95,
-    "apri": -70,
-    "tri": 415
-   }
   ]
  }
 }

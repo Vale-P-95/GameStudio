@@ -2,7 +2,8 @@
 ## measured as it is, then once for every part switched off alone. The difference from "tutto" is
 ## what that part costs.
 ##
-## Usage: godot --path . --resolution 1920x1080 res://tools/godot/village_probe.tscn -- <out.json>
+## Usage: godot --path . --resolution 2560x1440 res://tools/godot/village_probe.tscn -- <out.json>
+## [filter]. With a filter, only "tutto" and the parts whose name contains it are measured.
 ## Do not run it on software rendering: the numbers mean nothing there.
 extends Node
 
@@ -10,6 +11,20 @@ const Shots := preload("res://tools/godot/hollow_plains_shots.gd")
 const WANTED: Array[String] = ["borgo_alto", "piazza_alto"]
 const WARMUP_FRAMES := 90
 const MEASURED_FRAMES := 180
+## Part name: the text of the ground shader to replace, and what replaces it.
+const TERRAIN_SWITCHES := {
+	"terreno_un_passaggio": ["if (bilerp && !one_ground) {", "if (false) {"],
+	"terreno_normali_semplici":
+	[
+		"cross region artifacts\n\tif (bilerp) {",
+		"cross region artifacts\n\tif (bilerp && v_vertex.y > 1e9) {"
+	],
+	"terreno_senza_dettaglio":
+	["texture(detail_tex, v_vertex.xz / detail_metres).rgb * 2.0", "vec3(1.0)"],
+	"terreno_senza_scala_lontana":
+	["if (far_factor > 0. && any(", "if (false && far_factor > 0. && any("],
+	"terreno_senza_proiezione": ["if (i_normal.y <= 0.84)", "if (i_normal.y <= -2.0)"],
+}
 
 var _world: HollowPlainsWorld
 var _camera: Camera3D
@@ -58,6 +73,11 @@ func _ready() -> void:
 		"ombre_delle_piante": _no_plant_shadows,
 		"anisotropia_2x": _less_anisotropy,
 	}
+	# One piece of the ground shader switched off at a time, the rest left as it is
+	for part: String in TERRAIN_SWITCHES:
+		var switch: Array = TERRAIN_SWITCHES[part]
+		parts[part] = _terrain_code.bind(switch[0], switch[1])
+	var filter := args[1] if args.size() > 1 else ""
 	for view_name in WANTED:
 		var view: Array = Shots.VIEWS[view_name]
 		_camera.fov = view[2]
@@ -65,6 +85,8 @@ func _ready() -> void:
 		_camera.look_at(_above(view[1]))
 		var found := {}
 		for part: String in parts:
+			if filter and part != "tutto" and not part.contains(filter):
+				continue
 			parts[part].call()
 			found[part] = await _measure()
 			while not _undo.is_empty():
