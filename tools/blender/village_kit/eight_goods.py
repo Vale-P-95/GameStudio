@@ -359,28 +359,30 @@ def mountain_steamer_oven(R):
     for k in range(3):                                                                             # tre piani di vaporiere e coperchio
         z = .93+k*.155
         with put(mb, -.06, .02, z, k*23):
-            es_rev(mb, ((.40, 0, .75), (.41, .14, 1.05), (.385, .15, .7), (0, .148, .6)), L3(28, 18, 10), ('#C99C58', '#BC8E4C', '#D2A662')[k], r=WICK)
-            for zz in (.022, .128): es_ring(mb, (0, 0, zz), .41, .017, '#A87838', 'z', L3(28, 18, 10))
+            es_rev(mb, ((.40, 0, .75), (.41, .14, 1.05), (.385, .15, .7), (0, .148, .6)), L3(28, 18, 10), ('#E2B868', '#D6A956', '#EAC274')[k])
+            for zz in (.022, .128): es_ring(mb, (0, 0, zz), .41, .017, '#A8742E', 'z', L3(28, 18, 10))
             if C.lod < 2:
                 for i in range(8): a = i*math.pi/4; es_block(mb, R, (math.cos(a)*.412, math.sin(a)*.412, .075), (.012, .05, .12), '#A87838', math.degrees(a), jit=0, bev=0, r=W_PAINT[1])
-    eg_wicker(mb, (-.06, .02, 1.40), ((.41, 0), (.34, .05), (.18, .085), (0, .095)), '#D4AC66', rims=((.41, .0, .022), (.20, .082, .012)))
+    with put(mb, -.06, .02, 1.40):                                                                  # coperchio di bambu' chiaro a corone
+        es_rev(mb, ((.41, 0, .9), (.34, .05, 1.1), (.335, .046, .75), (.18, .085, 1.15), (.175, .08, .75), (0, .095, 1.05)), L3(28, 18, 10), '#E0B564')
+        for rr, zz, t_ in ((.41, .0, .022), (.20, .086, .012)): es_ring(mb, (0, 0, zz), rr, t_, '#A8742E', 'z', L3(28, 18, 10))
     es_tube(mb, [(-.19, .02, 1.48), (-.13, .02, 1.53), (.01, .02, 1.53), (.07, .02, 1.48)], .018, '#8A5E30', L3(6, 4, 3))
     with put(mb, .50, .28, .91):
         es_rev(mb, ((0, 0, .8), (.11, 0, .8), (.11, .26, 1.1), (.125, .27, 1.2), (.11, .31, .9), (0, .33, 1.)), L3(14, 10, 6), '#9A7A36'); es_dome(mb, (0, 0, .32), .035, EG_IRON, (0, 0, 1))
         for zz in (.05, .22): es_ring(mb, (0, 0, zz), .112, .009, EG_BRONZE, 'z', L3(14, 10, 6))
     for y in (-.26, -.16): eg_cyl(mb, (.30, y, .93), (.66, y+.14, .93), .018, EG_BRASS, 6); es_ring(mb, (.69, y+.155, .93), .028, .009, EG_BRASS, 'z', 8)
-    eg_drape(mb, R, (-.47, -.57, .915), .34, .46, .10, EG_TEAL, depth=.04)
+    eg_drape(mb, R, (-.47, -.62, .915), .34, .46, .10, EG_TEAL, depth=.10)          # davanti ai conci: niente pietre che bucano il panno
     for x, y, z, s_ in ((-.62, -.52, .03, .12), (.66, -.5, .05, .10), (-.66, .2, .30, .07), (.6, .55, .45, .08)): es_moss(mb, R, (x, y, z), s_)
     es_grass(mb, R, [(-.75, -.45), (.78, -.3), (-.7, .55)], .8)
     return mb, [((-.70, -.66, -.2), (.70, .58, .92)), ((-.50, -.42, .92), (.40, .46, 1.55))]
 def mountain_rice_sacks(R):
     """Sacchi di riso rattoppati, cassetta colma, paletta col riso sparso e ciotola."""
     mb = MB()
-    eg_bag(mb, R, -.52, .28, 0, .30, .80, '#C4AC80', patch='#4E8E78', rz=12)
-    eg_bag(mb, R, .10, .46, 0, .33, 1.02, '#B8A486', patch='#6A84A8', emblem=True)
-    eg_bag(mb, R, .68, .20, 0, .32, .82, '#C9B590', patch='#5A78A6', emblem=True, rz=-10)
-    eg_bag(mb, R, .14, -.10, 0, .33, .66, '#D2BC92', patch='#5F86A8', emblem=True, open_=True)
-    eg_bag(mb, R, .88, -.30, 0, .19, .42, '#C2AA7E')
+    eg_bag(mb, R, -.52, .28, 0, .30, .80, '#B4966A', patch='#4E8E78', rz=12)
+    eg_bag(mb, R, .10, .46, 0, .33, 1.02, '#A89070', patch='#6A84A8', emblem=True)
+    eg_bag(mb, R, .68, .20, 0, .32, .82, '#B9A076', patch='#5A78A6', emblem=True, rz=-10)
+    eg_bag(mb, R, .14, -.10, 0, .33, .66, '#C2A87C', patch='#5F86A8', emblem=True, open_=True)
+    eg_bag(mb, R, .88, -.30, 0, .19, .42, '#B09264')
     with put(mb, -.56, -.14, 0, -8):
         es_block(mb, R, (0, 0, .16), (.52, .42, .30), '#6E4428', jit=.0, bev=.015, r=W_PAINT[1], k=.9)
         for sg in (-1, 1): es_wood(mb, R, (0, sg*.21, .34), (.58, .06, .07), '#8A5832', 0, bev=.012); es_wood(mb, R, (sg*.26, 0, .34), (.06, .36, .07), '#8A5832', 1, bev=.012)
@@ -477,7 +479,7 @@ def mountain_haul_sled(R):
     """Slitta da carico: due pattini curvi con le punte rosse, traverse a piolo, centine incrociate, pianale di assi e staffe di ferro blu."""
     mb = MB()
     for y in (-.56, .56):
-        eg_sweep(mb, R, [(-1.55, y, .36), (-1.15, y, .22), (-.3, y, .13), (.55, y, .13), (1.05, y, .16), (1.50, y, .24)], .17, .22, '#86603C', ends=EG_RED)
+        eg_sweep(mb, R, [(-1.55, y, .36), (-1.15, y, .22), (-.3, y, .13), (.55, y, .13), (1.05, y, .16), (1.50, y, .24)], .17, .22, '#86603C', ends='#DC4418')
         for x, z in ((-1.02, .22), (-.05, .15), (.66, .15)):
             es_block(mb, R, (x, y, z), (.20, .21, .26), EG_IRON, jit=.03, bev=.025, r=S_PAINT[2], k=1.)
             sg = -1 if y < 0 else 1
@@ -494,7 +496,7 @@ def mountain_haul_sled(R):
     eg_sweep(mb, R, [(-.40, -.17, .53), (-.38, -.02, .70), (-.36, .17, .53)], .16, .05, '#A8845C', L3(8, 6, 3), side=(1, 0, 0))
     for i in range(5):
         y = -.44+i*.22; es_wood(mb, R, (1.00+R.uniform(-.04, .03), y, .295+R.uniform(-.004, .004)), (1.00, .205, .06), ('#8E6C48', '#9A7A52', '#86603C')[i % 3], 0, bev=.014)
-        if i in (0, 4): es_red(mb, R, (1.46, y, .297), (.12, .21, .068), chips=4, long=0)
+        if i in (0, 4): es_wood(mb, R, (1.46, y, .297), (.12, .21, .068), '#DC4418', 0, 0., 4, .022)
     es_block(mb, R, (.66, 0, .345), (.13, 1.16, .035), '#8A6A38', jit=.02, bev=.01, r=PLASTER, k=1.)
     for i in range(5): es_dome(mb, (.66, -.44+i*.22, .36), .026, EG_BRASS, (0, 0, 1))
     for x, y, col in ((-.60, -.56, EG_TEAL), (.34, -.56, EG_RED)):
@@ -607,20 +609,20 @@ def eg_roll(mb, R, a, b, r, col, tie=EG_ROPE):
 def mountain_red_chest(R):
     """Baule rosso a coperchio bombato: cantonali blu, ferri di bronzo, cinghie verdi, anello di chiusura, toppe e panno arrotolato."""
     mb = MB(); X, Y, H = .70, .38, .62; zb = .06
-    es_block(mb, R, (0, 0, zb+H/2), (2*X-.06, 2*Y-.06, H-.03), '#8E2A14', jit=0, bev=.01, r=W_PAINT[1], k=.9)
+    es_block(mb, R, (0, 0, zb+H/2), (2*X-.06, 2*Y-.06, H-.03), '#AA3214', jit=0, bev=.01, r=W_PAINT[1], k=.9)
     for i in range(6):
         x = -X+.08+(i+.5)*(2*X-.16)/6
-        for sg in (-1, 1): es_wood(mb, R, (x, sg*(Y-.018), zb+H/2), ((2*X-.16)/6-.006, .045, H-.10), EG_RED if i % 2 else '#AC321A', 2, chips=3 if sg < 0 else 0, bev=.008)
+        for sg in (-1, 1): es_wood(mb, R, (x, sg*(Y-.018), zb+H/2), ((2*X-.16)/6-.006, .045, H-.10), '#E04A1A' if i % 2 else '#CC3C16', 2, chips=3 if sg < 0 else 0, bev=.008)
     for sg in (-1, 1):
-        es_wood(mb, R, (sg*(X-.02), 0, zb+H/2), (.05, 2*Y-.14, H-.08), '#AC321A', 1, chips=2, bev=.008)
+        es_wood(mb, R, (sg*(X-.02), 0, zb+H/2), (.05, 2*Y-.14, H-.08), '#CC3C16', 1, chips=2, bev=.008)
         for sy in (-1, 1):
-            es_red(mb, R, (sg*(X-.04), sy*(Y-.04), zb+H/2), (.11, .11, H), chips=4, long=2)
+            es_wood(mb, R, (sg*(X-.04), sy*(Y-.04), zb+H/2), (.11, .11, H), '#DC4418', 2, 0., 4, .022)
             for z in (zb+.07, zb+H-.07):
                 es_block(mb, R, (sg*(X-.035), sy*(Y-.032), z), (.135, .12, .13), EG_BRONZE, jit=.02, bev=.012, r=PLASTER, k=1.)
                 es_dome(mb, (sg*(X-.05), sy*(Y+.028), z), .022, EG_BRASS, (0, sy, 0))
             es_block(mb, R, (sg*(X-.10), sy*(Y-.09), .035), (.18, .16, .075), '#6A2C18', jit=.03, bev=.02, r=W_PAINT[1])
     for z in (zb+.035, zb+H-.02):
-        for sg in (-1, 1): es_red(mb, R, (0, sg*(Y-.006), z), (2*X-.14, .055, .075), chips=6, long=0); es_red(mb, R, (sg*(X-.006), 0, z), (.055, 2*Y-.14, .075), chips=3, long=1)
+        for sg in (-1, 1): es_wood(mb, R, (0, sg*(Y-.006), z), (2*X-.14, .055, .075), '#DC4418', 0, 0., 6, .022); es_wood(mb, R, (sg*(X-.006), 0, z), (.055, 2*Y-.14, .075), '#DC4418', 1, 0., 3, .022)
     z0 = zb+H+.022; rise = .27; m = L3(10, 7, 4)
     def arc(t, k=1.): return (-(Y+.012*k)*math.cos(t*math.pi), z0+(rise+.012*k)*math.sin(t*math.pi)**.75)
     def strip(x0, x1, col, k=0., r=W_PAINT[1], ks=1.):
@@ -628,12 +630,12 @@ def mountain_red_chest(R):
         for i in range(m+1):
             y, z = arc(i/m, k); vs += [Vector((x0, y, z)), Vector((x1, y, z))]
         es_add(mb, vs, [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(m)], col, ks=[ks*(.92+.2*math.sin(math.pi*(i//2)/m)) for i in range(2*m+2)], r=r)
-    for i in range(6): a = -X+i*2*X/6; strip(a+.004, a+2*X/6-.004, EG_RED if i % 2 else '#AC321A', (i % 2)*.3)
+    for i in range(6): a = -X+i*2*X/6; strip(a+.004, a+2*X/6-.004, '#E04A1A' if i % 2 else '#CC3C16', (i % 2)*.3)
     strip(-X, X, '#6A2414', -1.0, ks=.7)
     for sg in (-1, 1):
         strip(sg*X-.075, sg*X+.075, EG_IRON, 1.4, r=S_PAINT[2])
         vs = [Vector((sg*(X+.004), *arc(i/m, 1.))) for i in range(m+1)]
-        es_add(mb, vs, [tuple(range(len(vs))) if sg < 0 else tuple(range(len(vs)))[::-1]], '#A22E18', .85, r=W_PAINT[1])
+        es_add(mb, vs, [tuple(range(len(vs))) if sg < 0 else tuple(range(len(vs)))[::-1]], '#C23814', .85, r=W_PAINT[1])
         strip(sg*.42-.055, sg*.42+.055, EG_WOOD if sg < 0 else EG_TEAL, 2.0)
         for t in (.10, .32, .68, .90):
             y, z = arc(t, 2.3); es_dome(mb, (sg*X, y, z), .022, EG_BRASS, (0, y*.6, z-z0+.05)); es_dome(mb, (sg*.42, y, z), .018, EG_BRASS, (0, y*.6, z-z0+.05))
@@ -763,7 +765,11 @@ def mountain_wave_hanging(R):
     def wave(base, ph, a=.032): return lambda u: max(.045, min(.93, base+.36*u+a*math.sin(u*19+ph)))
     eg_cloth(mb, f, us, [lambda u: .022, wave(.17, 0), wave(.205, .5), wave(.30, 1.2, .04), wave(.345, 1.7, .04), wave(.46, 2.4, .045), wave(.52, 2.9, .045), lambda u: .945, lambda u: .975],
              [EG_WHITE, inner(EG_NAVY), inner(EG_WHITE), inner(EG_BLUE), inner(EG_WHITE), inner(EG_TEAL), inner(EG_WHITE), inner('#356E82'), EG_RED, EG_WHITE], 16, top=0)
-    eg_cloth(mb, lambda u, v: f(.66+.20*u, .66+.14*v)+Vector((0, -.008, 0)), [0, .5, 1], [], ['#B9BCC0'], 4, top=0)
+    pf = lambda u, v: f(.66+.20*u+.02*v, .66+.13*v)+Vector((0, -.008, 0))                        # toppa cucita
+    eg_cloth(mb, pf, [0, .5, 1], [], ['#8E9CB4'], 4, top=0)
+    if C.lod == 0:
+        for q in (.15, .5, .85):
+            for a, b in (((q, -.09), (q, .11)), ((q, .89), (q, 1.09)), ((-.07, q), (.09, q)), ((.91, q), (1.07, q))): eg_line(mb, pf, [a, b], .012, '#E0CFA4', off=(0, -.012, 0), mat=3, top=0)
     for sg in (-1, 1):
         x = sg*.51
         es_rope(mb, [(x*.98, -.05, -.02), (x*.98, -.01, .04), (x, .045, -.04)], .014)
@@ -799,7 +805,7 @@ def mountain_straw_cape(R):
     es_wood(mb, R, (0, .06, .80), (.09, .09, 1.60), '#7E5432', 2)
     for a in (-90, 30, 150): a = math.radians(a); es_beam2(mb, R, (math.cos(a)*.36, .06+math.sin(a)*.36, .03), (0, .06, .34), .07, .07, EG_WOOD)
     eg_rail(mb, R, -.36, .36, 1.36, .035, .06)
-    gap = .52
+    gap = .12
     def shell(z0, z1, r0, r1, n, col, k, jag):
         o = getattr(mb, 't', None); mb.t = None; c0 = hx(col)
         for i in range(n):
@@ -807,29 +813,29 @@ def mountain_straw_cape(R):
             sh = R.uniform(.74, 1.16)*k; drop = R.uniform(-jag, jag*.6); lift = R.uniform(-.014, .014)
             def P_(da, t):
                 r = lerp(r0, r1, t**.8)+lift*t+.028*math.sin(a*7)*t; return Vector((math.cos(a+da)*r, .04+math.sin(a+da)*r*.80, lerp(z0, z1+drop, t)))
-            mb.add([P_(-w*.62, 0), P_(w*.62, 0), P_(w*.55, .62), P_(-w*.55, .62)], [(0, 3, 2, 1)], [uv(THATCH, .1+.8*(i % 2), .9), uv(THATCH, .2+.7*(i % 2), .9), uv(THATCH, .2+.7*(i % 2), .5), uv(THATCH, .1+.8*(i % 2), .5)], [tuple(min(1, q*sh*f) for q in c0) for f in (.78, .78, 1., 1.)], mat=2, smooth=False)
+            mb.add([P_(-w*.62, 0), P_(w*.62, 0), P_(w*.55, .62), P_(-w*.55, .62)], [(0, 3, 2, 1)], [es_uv(i), es_uv(i, 1), es_uv(i, 2), es_uv(i, 3)], [tuple(min(1, q*sh*f) for q in c0) for f in (.78, .78, 1., 1.)], mat=2, smooth=False)
             for s_ in ((-.28, .28) if C.lod == 0 else (0,)):
                 ws = w*(.30 if C.lod == 0 else .56)
                 vs = [P_(w*s_-ws, .60), P_(w*s_+ws, .60), P_(w*s_+R.uniform(-.01, .01), 1.0+R.uniform(-.06, .10))]
-                mb.add(vs, [(0, 2, 1)], [uv(THATCH, .1, .5), uv(THATCH, .2, .5), uv(THATCH, .15, .1)], [tuple(min(1, q*sh*f) for q in c0) for f in (1., 1., 1.12)], mat=2, smooth=False)
+                mb.add(vs, [(0, 2, 1)], [es_uv(i, 1), es_uv(i, 2), es_uv(i, 3)], [tuple(min(1, q*sh*f) for q in c0) for f in (1., 1., 1.12)], mat=2, smooth=False)
         mb.t = o
     n = L3(70, 40, 18)
-    shell(.90, .30, .34, .60, n, '#D8AC56', .92, .06)
-    shell(1.18, .70, .26, .50, n, EG_STRAW, 1.0, .05)
-    shell(1.38, 1.02, .16, .46, n, '#E0B660', 1.06, .045)
-    shell(1.48, 1.26, .12, .33, L3(52, 30, 14), '#DCB25C', 1.1, .035)
+    shell(.90, .30, .34, .60, n, '#C9A85C', .92, .06)
+    shell(1.18, .70, .26, .50, n, '#D6B668', 1.0, .05)
+    shell(1.38, 1.02, .16, .46, n, '#DEC074', 1.06, .045)
+    shell(1.48, 1.26, .12, .33, L3(52, 30, 14), '#E2C67C', 1.1, .035)
     nu, nv = L3(16, 12, 8), L3(6, 4, 3)                                                             # cappuccio: calotta aperta sul davanti
     def hd(u, v, k=1.):
         a = -math.pi/2+.80+(2*math.pi-1.60)*u
         r = (.235*math.sin(math.pi*(.55-.47*v))+.01)*k; z = 1.45+.40*v+.02*math.sin(u*9)*(1-v)
         return Vector((math.cos(a)*r, .04+math.sin(a)*r*.95+.05*v*v, z))
-    for k, col, sh in ((1.0, EG_STRAW, 1.0), (.90, '#6E4E28', .55)):
+    for k, col, sh in ((1.0, '#D6B668', 1.0), (.90, '#6E4E28', .55)):
         vs = [hd(i/nu, j/nv, k) for j in range(nv+1) for i in range(nu+1)]
-        es_add(mb, vs, [(j*(nu+1)+i, j*(nu+1)+i+1, (j+1)*(nu+1)+i+1, (j+1)*(nu+1)+i) for j in range(nv) for i in range(nu)], col, ks=[sh*(1.1 if (v_ % 2) else .86) for v_ in range(len(vs))], r=THATCH)
-    es_tube(mb, [hd(0, j/6, 1.03) for j in range(7)]+[hd(1, 1-j/6, 1.03) for j in range(7)], .030, '#C89A48', L3(6, 4, 3), jit=.35)
+        es_add(mb, vs, [(j*(nu+1)+i, j*(nu+1)+i+1, (j+1)*(nu+1)+i+1, (j+1)*(nu+1)+i) for j in range(nv) for i in range(nu)], col, ks=[sh*(1.1 if (v_ % 2) else .86) for v_ in range(len(vs))])
+    es_tube(mb, [hd(0, j/6, 1.03) for j in range(7)]+[hd(1, 1-j/6, 1.03) for j in range(7)], .030, '#C4A256', L3(6, 4, 3), jit=.35)
     for i in range(L3(24, 12, 5)):
         a, b = R.uniform(0, 6.28), R.uniform(.06, .16); p = Vector((0, .09, 1.83))
-        es_add(mb, [p+Vector((-.014, 0, 0)), p+Vector((.014, 0, 0)), p+Vector((math.cos(a)*b*.6, math.sin(a)*b*.6, R.uniform(.03, .13)))], [(0, 1, 2), (2, 1, 0)], EG_STRAW, 1.05)
+        es_add(mb, [p+Vector((-.014, 0, 0)), p+Vector((.014, 0, 0)), p+Vector((math.cos(a)*b*.6, math.sin(a)*b*.6, R.uniform(.03, .13)))], [(0, 1, 2), (2, 1, 0)], '#DEC074', 1.05)
     k = Vector((0, -.27, 1.34)); es_knot(mb, k, .034, EG_NAVY)
     for sg in (-1, 1):
         es_tube(mb, [(sg*.14, -.15, 1.44), k, k+Vector((sg*.04, -.04, -.18)), k+Vector((sg*.05, -.08, -.30))], .012, EG_NAVY, L3(6, 4, 3))
@@ -849,10 +855,10 @@ def mountain_parasol(R):
     def pt(i, u, v):
         a0, a1 = 2*math.pi*i/n, 2*math.pi*(i+1)/n; p = Vector((math.cos(a0), math.sin(a0), 0)).lerp(Vector((math.cos(a1), math.sin(a1), 0)), u)
         return p*RR*v+Vector((0, 0, .10-.55*v**1.45-.045*math.sin(math.pi*u)*v))
-    base = (EG_TEAL, EG_WHITE, '#4A68A0', EG_WHITE, EG_TEAL, EG_WHITE, '#4A68A0', EG_TEAL)
+    base = (EG_TEAL, '#4A68A0', EG_TEAL, EG_WHITE, EG_TEAL, '#4A68A0', EG_TEAL, '#4A68A0')   # verde e blu come nella tavola, un solo spicchio chiaro
     for i in range(n):
         f = lambda u, v, i=i: pt(i, u, max(.03, v))
-        other = EG_WHITE if base[i] != EG_WHITE else (EG_TEAL if i % 4 == 1 else '#4A68A0')
+        other = EG_WHITE if base[i] != EG_WHITE else EG_TEAL
         def zig(h, a_=.11): return lambda u: h-a_*(1-abs(2*u-1))
         eg_cloth(mb, f, [0, .06, .25, .5, .75, .94, 1], [zig(.55), zig(.68), lambda u: .93], [base[i], other, base[i], EG_RED], 9, weight=lambda u, v: .06*v)
         eg_cloth(mb, lambda u, v, i=i: pt(i, u, 1)+Vector((0, 0, -v*(.11+.05*math.sin(math.pi*u)))), [0, .25, .5, .75, 1], [lambda u: .55], [base[i], EG_RED], 2, weight=lambda u, v: .08+.1*v)
@@ -887,7 +893,7 @@ def mountain_sash_rolls(R):
                 for sg in (-1, 1):
                     es_add(mb, [P_(a0, sg*w/2), P_(a1, sg*w/2), Vector((sg*w/2, math.sin(a1)*q(a1)*.80, zc+math.cos(a1)*q(a1)*.80))], [(0, 1, 2) if sg > 0 else (0, 2, 1)], (ground, edge)[t_ % 2], .75)
             def f(u, v, zc=zc):
-                L = [(0, zc+r), (-.19, zc+.06), (-.28, .54), (-.34, .47), (-.36, .20), (-.40, .035), (-.60, .03)]
+                L = [(0, zc+r), (-.24, zc+.06), (-.365, .555), (-.385, .47), (-.39, .20), (-.42, .035), (-.60, .03)]
                 t = max(0, min(1, v))*(len(L)-1); j = min(len(L)-2, int(t)); s_ = t-j
                 return Vector(((u-.5)*w, lerp(L[j][0], L[j+1][0], s_)-.008*math.sin(u*7)*v, lerp(L[j][1], L[j+1][1], s_)+.006))
             def side(col, edge=edge): return lambda u: edge if u < .13 or u > .87 else col
