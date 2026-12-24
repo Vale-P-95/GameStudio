@@ -848,3 +848,7 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 ## Confronto tra quattro modelli (24/12/2026)
 
 16 tavole 2k (4 soggetti x muse_image_2_0, nano_banana_3, gpt_image_2_6 alta, flux_3_1_image), 20 crediti (tetto approvato da Valerio: 40), in `assets/art/concept/model-comparison/2026-12-24/`. Prompt, allegati, job ed esito: [prompts/confronto-quattro-modelli-2026-12-24.md](prompts/confronto-quattro-modelli-2026-12-24.md). Stato: di confronto, non approvate per la modellazione.
+
+## Tavole di varieta' per le sette terre (24/12/2026)
+
+38 tavole (32 muse_image_2_0, 6 gpt_image_2_6 alta), 20 crediti, in `assets/art/concept/variety-2026-12-24/`. Prompt, allegati e job: [prompts/tavole-varieta-2026-12-24.md](prompts/tavole-varieta-2026-12-24.md). Stato: da approvare.
