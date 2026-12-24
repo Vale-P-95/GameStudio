@@ -22,10 +22,9 @@ BOXES = {
     "bank_edge": (-2.2, 2.2, -1.2, 1.3),
 }
 # in alveo: (pezzo, z, giro in piu' rispetto alla corrente)
+# gradoni e chiusa (stream_steps, log_weir) fuori: +1,5 ms in QHD nelle loro viste sul PC; i costruttori restano.
 CHANNEL = [
-    ("stream_steps", -105.0, 0.0),      # il letto scende di circa 1,4 m in 9 m, sotto il ritorno del patto
     ("ford_stones", -56.0, 90.0),       # asse Y di traverso alla corrente
-    ("log_weir", 356.0, 0.0),           # tratto piano a valle della segheria
     ("arch_footbridge", 392.0, 0.0),    # asse X di traverso: porta all'inizio della pista del mapinguari
 ]
 # in riva: (pezzo, z, lato, distanza dal filo dell'acqua); lato +1 = a destra guardando a monte (est dove scorre a sud)
