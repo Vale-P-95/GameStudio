@@ -292,9 +292,13 @@ func _label(text: String, at: Vector3) -> void:
 
 func _build_point(point: Dictionary) -> void:
 	var at := _vec(point["at"])
-	_box(
-		Vector3(0.25, 1.0, 0.25), Transform3D(Basis.IDENTITY, at + Vector3.UP * 0.5), "point", false
-	)
+	if point.has("water"):
+		var sluice := SentinaProps.create("hand_wheel")
+		sluice.position = at
+		add_child(sluice)
+	else:
+		var post := Vector3(0.25, 1.0, 0.25)
+		_box(post, Transform3D(Basis.IDENTITY, at + Vector3.UP * 0.5), "point", false)
 	_label(point["label"], at + Vector3.UP * 1.7)
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1.0, 0.8, 0.45)
@@ -341,15 +345,9 @@ func _build_boat() -> void:
 	boat.name = "Boat"
 	boat.collision_layer = WORLD_LAYER
 	boat.collision_mask = 0
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	mesh.material = _material("wood")
-	var view := MeshInstance3D.new()
-	view.mesh = mesh
-	view.position.y = 0.15
 	var shape := _shape(size)
 	shape.position.y = 0.15
-	boat.add_child(view)
+	boat.add_child(SentinaProps.create("punt"))
 	boat.add_child(shape)
 	boat.position = Vector3(info["at"][0], 0.0, info["at"][1])
 	add_child(boat)
@@ -363,24 +361,28 @@ func _build_wheel() -> void:
 	_wheel.name = "Wheel"
 	_wheel.position = center
 	add_child(_wheel)
-	for i in 16:
-		var turn := Basis(Vector3.RIGHT, TAU * i / 16.0)
-		var paddle := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(info["width"], 0.3, TAU * radius / 16.0)
-		mesh.material = _material("wood")
-		paddle.mesh = mesh
-		paddle.transform = Transform3D(turn, turn * Vector3(0, -radius + 0.2, 0))
-		_wheel.add_child(paddle)
-	# The frame that carries the wheel is what Wren bumps into.
-	for end: float in [-1.0, 1.0]:
-		var foot := Vector3(center.x + end * (float(info["width"]) * 0.5 + 0.3), 0.0, center.z)
-		_box(
-			Vector3(0.5, center.y, 1.2),
-			Transform3D(Basis.IDENTITY, foot + Vector3.UP * center.y * 0.5),
-			"wood",
-			true
-		)
+	_wheel.add_child(SentinaProps.create("great_wheel"))
+	var ground := Vector3(center.x, 0.0, center.z)
+	var frame := SentinaProps.create("wheel_frame")
+	frame.position = ground
+	add_child(frame)
+	# Wren stops at the frame and at the low part of the rim.
+	var reach := float(info["width"]) + 1.1
+	_block(Vector3(reach, 2.0, radius * 1.32), ground + Vector3.UP)
+	var chain := SentinaProps.create("bucket_chain")
+	chain.position = _vec(info["buckets"])
+	add_child(chain)
+	_block(Vector3(2.6, 2.0, 4.6), chain.position + Vector3(0, 1.0, 1.4))
+
+
+## An unseen solid box: the collision of a model.
+func _block(size: Vector3, center: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = WORLD_LAYER
+	body.collision_mask = 0
+	body.position = center
+	body.add_child(_shape(size))
+	add_child(body)
 
 
 func _build_water() -> void:
