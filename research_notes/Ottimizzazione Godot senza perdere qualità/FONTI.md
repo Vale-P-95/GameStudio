@@ -952,3 +952,12 @@ Usate da `docs/tech/tecniche-nuove-rendering-2026-12.md`. Tipo di fonte fra pare
 - Position-Based Simulation Methods (dispense Eurographics 2017). https://animation.rwth-aachen.de/media/papers/2017-EG-CourseNotes.pdf
 - Velvet, stoffa XPBD su GPU (codice; licenza da verificare). https://github.com/vitalight/Velvet
 - Unreal, Fluid Simulation overview (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/fluid-simulation-in-unreal-engine---overview
+
+### Bordi pieni, colori su un quarto dei punti (trovate con una ricerca web il 24/12/2026, non lette per intero)
+
+- Rendering Rainbow Six Siege, El Mansouri (GDC 2016, presentazione). https://archive.org/download/GDC2016Mansouri/GDC2016-Mansouri.pdf
+- 4K Checkerboard in Battlefield 1 and Mass Effect Andromeda, DICE (presentazione). https://es.slideshare.net/DICEStudio/4k-checkerboard-in-battlefield-1-and-mass-effect-andromeda
+- Checkerboard Rendering for Real-Time Upscaling on Intel Integrated Graphics (articolo tecnico). https://intel.com/content/dam/develop/external/us/en/documents/checkerboard-rendering-for-real-time-upscaling-on-intel-integrated-graphics.pdf
+- An Excursion in Temporal Supersampling, Salvi (GDC 2016, presentazione). https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf
+- A Survey of Temporal Antialiasing Techniques, Yang e altri (2020). https://research.nvidia.com/labs/rtr/publication/yang2020survey
+- Decoupled Coverage Anti-Aliasing (HPG 2015). https://research.nvidia.com/sites/default/files/pubs/2015-08_Decoupled-Coverage-Anti-Aliasing/hpg15_DCAA.pdf
