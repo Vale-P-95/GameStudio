@@ -160,6 +160,10 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 		if body != null:
 			_add_collider(body, kind, at)
 	if info.has("kit"):
+		# A layout object can end its group's shadow sooner (the small dressing of a far ledge).
+		if items[0].has("shadow_to"):
+			info = info.duplicate()
+			info["shadow_to"] = items[0]["shadow_to"]
 		_add_kit_levels(instance, spots, info)
 	_placed[kind] = placed(kind) + items.size()
 
@@ -218,6 +222,7 @@ func _add_kit_shadow(
 	)
 	if _is_merged(info):
 		shade.visibility_range_end = minf(shade.visibility_range_end, MERGE_FROM + MERGE_CELL)
+	shade.visibility_range_end = minf(shade.visibility_range_end, float(info.get("shadow_to", INF)))
 	add_child(shade)
 
 

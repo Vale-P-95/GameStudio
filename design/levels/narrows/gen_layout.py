@@ -151,6 +151,7 @@ def main():
     h, field = build()
     ground = lambda x, z: at(h, x, z)
     objects = harbour.objects(ground, field, [v["pts"] for v in PATHS.values()])
+    terraces.trim_shadows(objects)
     lights = harbour.lights()
     for key, more in terraces.lights().items():
         lights[key] += more

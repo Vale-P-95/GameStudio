@@ -132,6 +132,17 @@ DRESSING = {
 }
 
 
+# Oltre questa distanza (m) l'ombra di un piccolo oggetto di scena dei ripiani vale pochi pixel.
+SHADOW_TO = 75.0
+
+
+def trim_shadows(objects):
+    """Ferma prima le ombre degli oggetti minuti: gli edifici (terrace_home) e i pini le tengono."""
+    for item in objects:
+        if item["zone"] in ("terrace", "terrace_edge"):
+            item["shadow_to"] = SHADOW_TO
+
+
 def objects(put):
     """Posa i pezzi con `put(kind, x, z, yaw, y, s, zone=...)` di gen_harbour."""
     for kind, x, z, yaw, y, s in BUILT:
