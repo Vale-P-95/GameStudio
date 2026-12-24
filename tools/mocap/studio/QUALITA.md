@@ -20,8 +20,9 @@ I limiti sono un punto di partenza: si correggono quando una clip approvata da V
 
 `python -m tools.mocap.studio.clean.gate <take.npz> [--kp2d f.kp2d.npz]` (vedi `clean/README.md`).
 Ogni voce è `pass`, `fail` o `not-measurable`; una voce non misurata non conta mai come superata
-(verdetto `INCOMPLETE`). La voce 5 su un file `.npz` controlla solo un sottoinsieme (gomiti, ginocchia,
-polsi, torsioni, lunghezza delle ossa): per dirsi superata serve `--glb` con la clip esportata.
+(verdetto `INCOMPLETE`). La voce 5 su una presa di Wren esporta un `.glb` temporaneo ed esegue il controllo
+completo; per altri scheletri, senza `--glb`, resta `not-measurable`. Nella voce 1 le sbandate volute
+dichiarate (o riconosciute, vedi `clean/README.md`) sono escluse ed elencate.
 
 ## Taratura del tremolio (24/12, voce 4)
 
@@ -37,6 +38,21 @@ Catture GEM-X non pulite: busto e braccia 0,116 (salto in corsa) e 0,154 (frenat
 Busto e gambe si misurano separati perché l'appoggio del piede è alta frequenza vera: un numero unico
 (0,11-0,14 nelle andature) non distingueva una cattura tremolante da una buona. Il margine sulla corsa leggera
 (0,064 contro 0,065) e sulle gambe della camminata (0,199 contro 0,20) è minimo, con sole tre clip di riferimento.
+
+### Prove sulle altre catture (24/12, limiti invariati)
+
+Sette catture GEM-X (salto ×2, camminata, corsa, capriola, frenata ×2), busto e braccia / gambe e piedi.
+Non sono clip approvate: mostrano solo che il limite separa il grezzo dal pulito.
+
+| Presa | grezza | pulita |
+| --- | --- | --- |
+| rj2 | 0,199 / 0,077 | 0,064 / 0,034 |
+| rj3 | 0,116 / 0,084 | 0,005 / 0,065 |
+| rollt | 0,090 / 0,144 | 0,028 / 0,046 |
+| runt | 0,114 / 0,103 | 0,027 / 0,085 |
+| stop3t | 0,154 / 0,089 | 0,005 / 0,040 |
+| stopt | 0,082 / 0,082 | 0,023 / 0,023 |
+| walkt | 0,171 / 0,105 | 0,104 / 0,074 (ancora non passa) |
 
 ## Clip approvate che oggi non passano (da decidere, limiti non cambiati)
 

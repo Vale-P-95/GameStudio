@@ -6,7 +6,8 @@ from dataclasses import dataclass
 import numpy as np
 
 from ..motion import Motion
-from . import feet, filters, rig
+from . import feet, filters, grips, rig
+from . import skid as skids
 
 
 @dataclass
@@ -24,6 +25,9 @@ class Options:
     feet: bool = True
     balance: bool = True
     mapping: object = None
+    skids: tuple = ()  # declared skids, {"foot": "l", "frames": [first, last]} in source frames
+    auto_skid: bool = True  # also find the clear ones (braking)
+    grip: bool = True  # put palms back on meta["grips"]
 
 
 def apply_visibility(take: Motion, kp2d_path: str, mapping=None) -> Motion:
@@ -43,6 +47,18 @@ def _state(parents, Q, off, roles, take):
     return pos, soles
 
 
+def _retime_grips(meta, source):
+    """Report frame numbers and target points of the take's grips, moved to the warped timing."""
+    frame = lambda f: int(np.argmin(np.abs(source - f)))
+    for key in ("grips", "grip_report"):
+        value = meta.get(key)
+        if isinstance(value, list):
+            meta[key] = [dict(g, frames=[frame(f) for f in g["frames"]]) for g in value]
+        elif isinstance(value, dict):
+            near = np.round(source).astype(int)
+            meta[key] = {s: [points[i] for i in near] for s, points in value.items()}
+
+
 def clean(take: Motion, options: Options = Options()) -> Motion:
     """Return the cleaned take; meta["clean"] says what was changed and what was made up."""
     take.validate()
@@ -55,6 +71,10 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
     report = {"filled": [], "spikes": 0, "limits": {}, "warnings": []}
     root = [j for j in range(J) if parents[j] < 0]
     movers = sorted(set(root + [roles["pelvis"]]))  # joints whose translation is motion
+    held = grips.capture(take, roles) if opt.grip else []
+    wanted_skids = [dict(e, source="declared") for e in opt.skids]
+    wanted_skids += [e for e in take.meta.get("skids", []) if e.get("source") != "auto"]
+    skid = skids.mask(wanted_skids, T)
 
     # 1. spans the source did not see
     for j in range(J):
@@ -90,6 +110,12 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
         off = np.concatenate([off[:core] + (k - 1) * travel for k in range(3)])
         conf = np.concatenate([conf[:core]] * 3)
         Q = rig.continuous(Q)
+        skid = np.concatenate([skid[:core]] * 3)
+        held = grips.retime(held, np.tile(np.arange(core), 3))
+        if held and travel.any():  # world targets move on with a travelling cycle
+            step = travel.sum(0)  # joints that do not move were zeroed
+            turns = np.repeat([-1, 0, 1], core)[:, None]
+            held = [dict(g, local=g["local"] + turns * step) if g["anchor"] is None else g for g in held]
     N = len(Q)
     keys = [int(k) for k in take.keyposes]
     if opt.loop:
@@ -125,6 +151,8 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
         Q, off, conf = filters.resample(Q, off, conf, source)
         N = len(Q)
         core = N
+        skid = skid[np.round(source).astype(int)]
+        held = grips.retime(held, source)
         keys = [int(np.argmin(np.abs(source - k))) for k in keys]
 
     # 6. joint limits
@@ -134,7 +162,15 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
     # 7-8. ground level and contacts
     pos, soles = _state(parents, Q, off, roles, take)
     belt = feet.belt_velocity(soles, fps) if opt.in_place else np.zeros(2)
-    contacts = feet.detect(soles, fps, belt)
+    def supports(soles):
+        """Contacts, plus the declared skid frames where the foot is down (whatever its speed)."""
+        found = feet.detect(soles, fps, belt)
+        lows = np.stack([p[..., 1].min(1) for p in soles], axis=1)
+        half = max(1, int(0.7 * fps))
+        floor = np.array([lows[max(0, t - half):t + half + 1].min() for t in range(len(lows))])
+        return found | (skid & (lows - floor[:, None] < feet.OFF_HEIGHT))
+
+    contacts = supports(soles)
     top = [j for j in range(J) if parents[j] < 0]
     if opt.ground and contacts.any():
         lift = feet.level(soles, contacts)
@@ -142,11 +178,16 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
             off[:, j, 1] += lift
         report["ground_shift_cm"] = [round(float(lift.min()) * 100, 1), round(float(lift.max()) * 100, 1)]
         pos, soles = _state(parents, Q, off, roles, take)
-        contacts = feet.detect(soles, fps, belt)
+        contacts = supports(soles)
+
+    auto = np.zeros((N, 2), bool)
+    if opt.auto_skid:
+        auto = skids.detect(soles, contacts, feet.center_of_mass(pos, roles), fps, belt) & ~skid
+    skidding = skid | auto
 
     # 9-10. balance of still poses and foot lock
     if opt.feet:
-        fixes = [feet.lock_targets(soles[s], contacts[:, s], fps, belt) for s in range(2)]
+        fixes = [feet.lock_targets(soles[s], contacts[:, s], fps, belt, skid=skidding[:, s]) for s in range(2)]
         # a contact that could only be held by straightening the leg has ended: release its ends
         for _ in range(12):
             released = False
@@ -157,7 +198,7 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
                         if far[max(end - 1, a):min(end + 2, b + 1)].any():
                             contacts[end, s] = False
                             released = True
-                fixes[s] = feet.lock_targets(soles[s], contacts[:, s], fps, belt)
+                fixes[s] = feet.lock_targets(soles[s], contacts[:, s], fps, belt, skid=skidding[:, s])
             if not released:
                 break
         shift = np.zeros((N, 2))
@@ -179,9 +220,16 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
         report["balance_shift_cm"] = round(float(np.linalg.norm(shift, axis=1).max()) * 100, 1)
         report["pelvis_drop_cm"] = round(float(-move[:, 1].min()) * 100, 1)
 
+    # 11. hands back on their grips
+    wanted = {}
+    if held:
+        Q, wanted = grips.solve(parents, Q, off, roles, held)
+
     if opt.loop:
         cut = slice(core, 2 * core + 1)
         Q, off, conf, contacts = Q[cut], off[cut], conf[cut], contacts[cut]
+        skid, auto = skid[cut], auto[cut]
+        wanted = {s: p[cut] for s, p in wanted.items()}
         keys = sorted({k - core for k in keys if core <= k < 2 * core})
 
     D, pos = rig.fk(parents, Q, off)
@@ -194,6 +242,16 @@ def clean(take: Motion, options: Options = Options()) -> Motion:
         report["warp"] = [round(float(s), 3) for s in source]
     report["belt"] = [round(float(v), 3) for v in belt]
     meta = dict(take.meta, clean=report, loop=opt.loop, in_place=opt.in_place)
+    meta.pop("skids", None)
+    found = skids.entries(skid, "declared") + skids.entries(auto, "auto")
+    if found:
+        meta["skids"] = found
+    if wanted:
+        meta["grip_targets"] = grips.as_json(wanted)
+        report["grip_error_cm"] = grips.errors(pos, roles, wanted)
+        report["warnings"] += [f"grip {s} hand out of reach: {v} cm" for s, v in report["grip_error_cm"].items() if v > 2]
+    if source is not None:  # the grips follow the new timing
+        _retime_grips(meta, source)
     out = Motion(fps, take.names, parents, take.rest_pos, pos, rig.quats(D), conf, all_contacts,
                  np.array(keys, int), meta)
     out.validate()

@@ -11,8 +11,8 @@ from scipy.spatial.transform import Rotation
 
 from tools.mocap.studio.from_gem import PARENT_OF
 from tools.mocap.studio.motion import CONTACTS, Motion
-from tools.mocap.studio.retarget import export_glb, import_glb, load_rig, retarget
-from tools.mocap.studio.retarget import gltf, metrics
+from tools.mocap.studio.retarget import export_clips, export_glb, import_glb, load_rig, retarget
+from tools.mocap.studio.retarget import body, constraints as cons, gltf, metrics, phases
 from tools.mocap.studio.retarget.rig import normalise
 
 BODY = {  # name: (parent, rest position of the left side), metres
@@ -51,6 +51,57 @@ def skeleton(path, scale=1.0, legs=1.0):
     doc = {"asset": {"version": "2.0"}, "nodes": nodes, "scenes": [{"nodes": [0]}], "scene": 0,
            "skins": [{"joints": list(range(len(names)))}], "bufferViews": [], "accessors": []}
     gltf.write(str(path), doc, b"")
+
+
+WREN = Path(__file__).resolve().parents[4] / "assets/art/3d/characters/wren/char_wren_v01.glb"
+GAME = Path(__file__).resolve().parents[4] / "src/gameplay/player"
+
+
+def walker(frames=80, period=24, speed=1.2):
+    """A capture walking forward with bent wrists, feet down on the lower half of each step."""
+    take = performer(frames)
+    names, rest = take.names, take.rest_pos
+    turns = np.tile(np.eye(3), (frames, len(names), 1, 1))
+    phase = 2 * np.pi * np.arange(frames) / period
+    contacts = np.zeros((frames, 4), bool)
+    for f in range(frames):
+        for i, (side, sign) in enumerate((("Left", 1), ("Right", -1))):
+            swing = np.sin(phase[f]) * sign
+            x = lambda a: Rotation.from_euler("x", a, degrees=True).as_matrix()
+            arm = x(25 * swing) @ Rotation.from_euler("z", -75 * sign, degrees=True).as_matrix()
+            bent = x(-40) @ arm
+            for part, value in (("Leg", x(-30 * swing)), ("Shin", x(-30 * swing + 25 * max(swing * 0 + np.cos(phase[f]) * sign, 0))),
+                                ("Arm", arm), ("ForeArm", arm), ("Hand", bent)):
+                turns[f, names.index(side + part)] = value
+            contacts[f, i] = np.cos(phase[f]) * sign <= 0
+    pos = np.zeros((frames, len(names), 3))
+    for f in range(frames):
+        for j, p in enumerate(take.parents):
+            pos[f, j] = rest[j] if p < 0 else pos[f, p] + turns[f, p] @ (rest[j] - rest[p])
+    pos[:, :, 2] += speed * np.arange(frames)[:, None] / 30
+    take.pos = pos
+    take.rot = Rotation.from_matrix(turns.reshape(-1, 3, 3)).as_quat().reshape(frames, len(names), 4)
+    take.contacts = contacts
+    return take
+
+
+def jumper(rig, take):
+    """A retargeted take turned into a jump: flight and no foot contact between frames 40 and 55."""
+    t = np.clip((np.arange(take.frames) - 39) / 16, 0, 1)
+    out = phases.shift(take, np.outer(np.sin(np.pi * t), [0, 0.6, 0]))
+    out.meta.pop("root_path")
+    out.meta["in_place"] = False
+    out.contacts[40:56, :2] = False
+    return out
+
+
+def wrist_angle(rig, take, side):
+    R = Rotation.from_quat(take.rot[:, rig.roles[f"hand.{side}"]]).as_matrix()
+    hand, fore, knuckle = (rig.roles[f"{n}.{side}"] for n in ("hand", "forearm", "knuckle"))
+    a = take.pos[:, hand] - take.pos[:, fore]
+    b = R @ (rig.rest_pos[knuckle] - rig.rest_pos[hand])
+    cos = (a * b).sum(1) / np.linalg.norm(a, axis=1) / np.linalg.norm(b, axis=1)
+    return np.degrees(np.arccos(np.clip(cos, -1, 1)))
 
 
 def performer(frames=20):
@@ -146,7 +197,7 @@ class Retarget(unittest.TestCase):
                  {"type": "surface", "hand": "hand_l", "point": [0, -1, 0], "normal": [0, 1, 0], "frames": [17, 19],
                   "blend": 1}]
         _, _, take = self.run_on("grip", items)
-        report = {(g["type"], g["hand"]): g for g in take.meta["grips"]}
+        report = {(g["type"], g["hand"]): g for g in take.meta["grip_report"]}
         self.assertTrue(report["grip", "hand_r"]["ok"], report)
         self.assertTrue(report["two_hands", "hand_l"]["ok"], report)
         self.assertFalse(report["surface", "hand_l"]["ok"], "an unreachable target must be reported")
@@ -174,6 +225,140 @@ class Retarget(unittest.TestCase):
         gltf.write(str(path), {"asset": {"version": "2.0"}, "nodes": nodes, "skins": [{"joints": [0, 1, 2]}]}, b"")
         with self.assertRaisesRegex(ValueError, "quadruped"):
             load_rig(str(path))
+
+    def test_grip_points_are_saved_as_the_gate_reads_them(self):
+        items = [{"type": "grip", "hand": "hand_r", "point": [-0.1, 1.15, 0.28], "frames": [5, 14]}]
+        path, _, take = self.run_on("points", items)
+        points = take.meta["grips"]["r"]
+        self.assertEqual(len(points), take.frames)
+        self.assertIsNone(points[0])
+        self.assertEqual(take.meta["grip_report"][0]["frames"], [5, 14])
+        hand = take.names.index("hand.R")
+        fore = take.names.index("forearm.R")
+        self.assertLess(np.linalg.norm(np.array(points[9]) - take.pos[9, hand]),
+                        np.linalg.norm(take.pos[9, hand] - take.pos[9, fore]))
+        out = self.dir / "points_clip.glb"
+        export_glb(take, str(path), str(out), "held")
+        back = import_glb(str(out), "held")
+        self.assertEqual(back.meta["grips"], take.meta["grips"])
+        self.assertTrue(back.contacts[5:15, CONTACTS.index("hand_r")].all())
+
+    def test_jump_and_roll_clips_have_the_games_names_and_lengths(self):
+        path, rig, take = self.run_on("cut")
+        long = retarget(performer(100), rig, [{"type": "grip", "hand": "hand_r", "point": [-0.3, 1.2, 0.2],
+                                               "frames": [0, 99]}], smooth=0)
+        clips = phases.cut(jumper(rig, long), rig, "jump")
+        self.assertEqual({n: c.frames for n, c in clips.items()},
+                         {n: phases.LENGTHS[n] for n in ("Jump_Start", "Jump_Loop", "Jump_Land")})
+        hips = rig.roles["hips"]
+        for name, clip in clips.items():
+            clip.validate()
+            np.testing.assert_allclose(clip.pos[:, hips][:, [0, 2]], 0, atol=1e-6, err_msg=name)
+            self.assertEqual(len(clip.meta["grips"]["r"]), clip.frames, name)
+            self.assertEqual(clip.meta["grip_report"][0]["frames"], [0, clip.frames - 1], name)
+        loop = clips["Jump_Loop"]
+        self.assertLess(np.abs(loop.pos[0] - loop.pos[-1]).max(), 1e-6)
+        self.assertLess(np.ptp(loop.pos[:, hips, 1]), 1e-6)
+        rolled = phases.cut(take, rig, "roll", phases.parse_knots("0:0,8:12,19:26"))["Roll"]
+        self.assertEqual(rolled.frames, 27)
+        self.assertAlmostEqual(rolled.meta["source_frames"][12], 8.0)
+        out = self.dir / "both.glb"
+        export_clips(clips, str(path), str(out))
+        self.assertEqual(import_glb(str(out), "Jump_Land").frames, 22)
+
+    def test_walk_cycle_closes_in_place_with_straight_wrists(self):
+        path = self.dir / "walk.glb"
+        skeleton(path)
+        rig = load_rig(str(path))
+        rig.roles.update({f"knuckle.{s}": -1 for s in "LR"})
+        take = retarget(walker(), rig, smooth=0)
+        # the synthetic skeleton has no fingers: a knuckle 9 cm along the hand stands in
+        rig, take = with_knuckles(rig, take)
+        self.assertGreater(wrist_angle(rig, take, "L").max(), 20)
+        clip = phases.cut(take, rig, "walk")["Gait_Walk"]
+        self.assertEqual(clip.frames, 21)
+        self.assertTrue(clip.meta["loop"])
+        np.testing.assert_allclose(clip.pos[0], clip.pos[-1], atol=1e-6)
+        self.assertLess(np.abs(clip.pos[:, rig.roles["hips"], 2]).max(), 0.01)
+        for side in "LR":
+            self.assertLess(wrist_angle(rig, clip, side).max(), 8.0)
+        ahead = clip.pos[:, rig.roles["foot.L"], 2]
+        self.assertGreater(ahead[0], ahead.max() - 0.04, "frame 0 is the left foot forward")
+        self.assertAlmostEqual(clip.meta["cycle"]["period_frames"], 24, delta=2)
+
+    def test_hands_leave_the_body_and_nothing_stays_underground(self):
+        path = self.dir / "body.glb"
+        skeleton(path)
+        rig = load_rig(str(path))
+        inside = [{"type": "grip", "hand": "hand_l", "point": [0.02, 1.15, 0.0], "frames": [5, 14]}]
+        take = retarget(self.src, rig, inside, smooth=0)
+        take.contacts[:, CONTACTS.index("hand_l")] = False  # a free hand that strayed into the chest
+        caps = body.capsules(rig)
+        before = body.check(take, rig, caps)
+        fixed = body.fix(take, rig, caps)
+        after = fixed.meta["body"]["after"]
+        self.assertGreater(before["arm_in_body_cm.L"], 5)
+        self.assertLess(after["arm_in_body_cm.L"], 1)
+        sunk = phases.shift(retarget(self.src, rig, smooth=0), np.tile([0, -0.9, 0], (20, 1)))
+        fixed = body.fix(sunk, rig, caps)
+        self.assertGreater(fixed.meta["body"]["before"]["under_ground_cm"], 5)
+        self.assertLess(fixed.meta["body"]["after"]["under_ground_cm"], 1)
+
+    def test_weapon_socket_and_second_hand_on_the_haft(self):
+        _, rig, _ = self.run_on("weapon")
+        rig.sockets = {s: {"at": [0, -0.04, 0], "axis": [0, 0, 1]} for s in "LR"}
+        items = [{"type": "grip", "weapon": "punt_pole", "hand": "hand_r", "point": [-0.15, 1.0, 0.3],
+                  "axis": [1, 0, 0], "frames": [5, 14]},
+                 {"type": "two_hands", "weapon": "punt_pole", "hand": "hand_r", "other": "hand_l",
+                  "distance": 0.2, "frames": [5, 14]}]
+        take = retarget(self.src, rig, items, smooth=0)
+        for entry in take.meta["grip_report"]:
+            self.assertTrue(entry["ok"], take.meta["grip_report"])
+        with self.assertRaisesRegex(ValueError, "unknown weapon"):
+            retarget(self.src, rig, [{"type": "grip", "weapon": "spoon", "hand": "hand_r", "point": [0, 1, 0],
+                                      "frames": [0, 1]}])
+
+    @unittest.skipUnless(WREN.exists() and WREN.stat().st_size > 1000, "needs the Wren model (git lfs)")
+    def test_wren_volumes_come_from_the_mesh(self):
+        rig = load_rig(str(WREN))
+        caps = body.capsules(rig)
+        self.assertTrue(0.05 < caps["chest"].rx < 0.16, caps["chest"].rx)
+        self.assertTrue(0.015 < caps["forearm.L"].rx < 0.06, caps["forearm.L"].rx)
+        self.assertGreater(caps["thigh.L"].rx, caps["forearm.L"].rx)
+
+    def test_weapon_sockets_match_the_game(self):
+        """The profile repeats the PoleSocket of player.tscn and EquipmentRig.off_hand_offset."""
+        import json
+        import re
+        profile = json.loads((Path(cons.__file__).parent / "rigs" / "wren.json").read_text())["sockets"]
+        scene = re.search(r'name="PoleSocket".*\ntransform = Transform3D\(([^)]*)\)', (GAME / "player.tscn").read_text())
+        rig_code = (GAME / "equipment" / "equipment_rig.gd").read_text()
+        v = [float(x) for x in scene.group(1).split(",")]
+        np.testing.assert_allclose(profile["R"]["at"], v[9:], atol=1e-3)
+        np.testing.assert_allclose(profile["R"]["axis"], -np.array(v[:9]).reshape(3, 3)[:, 2], atol=1e-3)
+        self.assertIn("Vector3(%s, %s, 0.0)" % tuple(profile["L"]["at"][:2]), rig_code)
+
+
+def with_knuckles(rig, take):
+    """Add a knuckle joint under each hand (rest 9 cm further along the forearm line)."""
+    names, parents, rest = list(rig.names), list(rig.parents), list(rig.rest_pos)
+    pos, rot, conf = take.pos, take.rot, take.conf
+    for s in "LR":
+        h, f = rig.roles[f"hand.{s}"], rig.roles[f"forearm.{s}"]
+        offset = 0.09 * (rig.rest_pos[h] - rig.rest_pos[f]) / np.linalg.norm(rig.rest_pos[h] - rig.rest_pos[f])
+        rig.roles[f"knuckle.{s}"] = len(names)
+        names.append(f"knuckle.{s}")
+        parents.append(h)
+        rest.append(rig.rest_pos[h] + offset)
+        world = Rotation.from_quat(rot[:, h]).apply(offset)
+        pos = np.concatenate([pos, (pos[:, h] + world)[:, None]], 1)
+        rot = np.concatenate([rot, rot[:, h:h + 1]], 1)
+        conf = np.concatenate([conf, conf[:, h:h + 1]], 1)
+    rig.names, rig.parents, rig.rest_pos = names, np.array(parents), np.array(rest)
+    rig.rest_rot = np.concatenate([rig.rest_rot, np.tile(np.eye(3), (2, 1, 1))])
+    out = Motion(take.fps, names, rig.parents.copy(), rig.rest_pos.copy(), pos, rot, conf, take.contacts,
+                 meta=take.meta)
+    return rig, out
 
 
 if __name__ == "__main__":

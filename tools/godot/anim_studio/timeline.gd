@@ -13,14 +13,19 @@ const ROW_H := 17.0
 var panel  ## main.gd
 var _drag_key := -1
 var _scrubbing := false
+var _drag_span := 0.0  ## scala fissata all'inizio del trascinamento: la clip può cambiare durata sotto il mouse
 
 
 func _init() -> void:
 	custom_minimum_size = Vector2(0, ROW_H * ROWS.size() + 4)
 
 
+func _span() -> float:
+	return _drag_span if _drag_key >= 0 else maxf(1.0, panel.total_frames() - 1)
+
+
 func _x(frame: float) -> float:
-	return LEFT + (size.x - LEFT - 8) * frame / maxf(1.0, panel.total_frames() - 1)
+	return LEFT + (size.x - LEFT - 8) * frame / _span()
 
 
 func _frame(x: float) -> int:
@@ -78,6 +83,7 @@ func _gui_input(event: InputEvent) -> void:
 			if p.y >= ROW_H and p.y < ROW_H * 2:
 				for i in panel.corr.keys.size():
 					if absf(_x(panel.corr.keys[i][1]) - p.x) <= 8:
+						_drag_span = maxf(1.0, panel.total_frames() - 1)
 						_drag_key = i
 						scrubbed.emit(panel.corr.keys[i][1])
 						key_drag_started.emit(i)
@@ -92,7 +98,7 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion:
 		if _drag_key >= 0:
 			# oltre il bordo destro l'ultima posa può allungare la clip
-			var f := int(round((event.position.x - LEFT) / maxf(1.0, size.x - LEFT - 8) * (panel.total_frames() - 1)))
+			var f := int(round((event.position.x - LEFT) / maxf(1.0, size.x - LEFT - 8) * _drag_span))
 			key_dragged.emit(_drag_key, maxi(f, 0), event.shift_pressed)
 		elif _scrubbing:
 			scrubbed.emit(_frame(event.position.x))

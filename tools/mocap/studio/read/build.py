@@ -101,6 +101,30 @@ def joint_confidence(conf: np.ndarray, hands_used: np.ndarray, score: np.ndarray
     return turned, seen_.copy(), seen_
 
 
+LIMB_BONES = (("Arm", "ForeArm", o.SH_L, o.EL_L), ("ForeArm", "Hand", o.EL_L, o.WR_L),
+              ("Leg", "Shin", o.HIP_L, o.KN_L), ("Shin", "Foot", o.KN_L, o.AN_L))
+SHORT = 0.5  # a limb drawn this much shorter than its 3D length points at or away from the camera
+
+
+def foreshortened(turned: np.ndarray, obs: o.Observation) -> np.ndarray:
+    """[T,J] rotation confidence with limbs along the view axis marked as not measured.
+
+    Their direction is all depth, and one camera only guesses whether they go towards it or away.
+    """
+    turned = turned.copy()
+    for t in np.flatnonzero(obs.found):
+        one = o.Observation(obs.size, *(getattr(obs, n)[t:t + 1] for n in (
+            "px", "world", "vis", "found", "hand_px", "hand_world", "hand_score")))
+        ppm = pixels_per_metre(one)
+        for side, step in (("Left", 0), ("Right", 1)):  # right landmarks follow the left ones
+            for upper, _, a, b in LIMB_BONES:
+                length = np.linalg.norm(obs.world[t, a + step] - obs.world[t, b + step]) * ppm
+                if np.linalg.norm(obs.px[t, a + step] - obs.px[t, b + step]) < SHORT * length:
+                    j = INDEX[side + upper]
+                    turned[t, j] = min(turned[t, j], 0.45)
+    return turned
+
+
 def keypoints(obs: o.Observation) -> np.ndarray:
     """[T,J,2] pixel position of every joint of the skeleton (nearest landmark or midpoint)."""
     px = obs.px
@@ -234,6 +258,7 @@ def motion_from_observation(obs: o.Observation, source_fps: float, fps: float = 
 
     rot, root, hands = solve_motion(obs, conf, fps, smooth)
     turned, point, _ = joint_confidence(conf, hands, obs.hand_score)
+    turned = foreshortened(turned, obs)
     turned[~found] = 0
     point[~found] = 0
     rot, pos = to_studio(rot, root, contacts=contacts, fps=fps)
@@ -241,6 +266,6 @@ def motion_from_observation(obs: o.Observation, source_fps: float, fps: float = 
     keys, events = key_poses(pos, NAMES, fps)
     take = Motion(fps, list(NAMES), PARENTS.copy(), REST - [0, REST[:, 1].min(), 0], pos, quats(rot), turned,
                   contacts, keys, {"stage": "capture", "from": "mediapipe", "events": events,
-                                   "swapped_frames": swaps, "times": [round(float(x), 4) for x in times],
+                                   "swapped_frames": swaps, "depth_conf": 0.3, "times": [round(float(x), 4) for x in times],
                                    "note": "depth comes from one camera: weak; conf below 0.5 = not measured"})
     return take, obs, {"kp": keypoints(obs), "vis": point, "conf": conf, "hands": hands}

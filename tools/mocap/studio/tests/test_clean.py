@@ -10,7 +10,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from tools.mocap.studio.motion import Motion
-from tools.mocap.studio.clean import feet, filters, gate, rig
+from tools.mocap.studio.clean import feet, filters, gate, grips, rig
 from tools.mocap.studio.clean.pipeline import Options, clean
 
 FPS = 30
@@ -183,6 +183,122 @@ class Cleanup(unittest.TestCase):
         take.contacts[:, :2] = True
         self.assertEqual(gate.run(take)["items"]["8_weight"]["status"], "fail")
         self.assertLess(outside(clean(take)), outside(take) - 0.02)
+
+
+def slide_take(frames=40, speed=0.3, brake=False):
+    """Both feet down while the whole body travels forward: a skid, or the slide of a bad capture."""
+    Q, off = make(frames, crouch=0.08)
+    v = speed * (np.linspace(1, 0, frames) if brake else np.ones(frames))
+    off[:, 0, 2] += np.cumsum(v) / FPS
+    take = motion(Q, off)
+    take.contacts[:, :2] = True
+    return take
+
+
+def travelled(take):
+    return float(np.ptp(take.pos[:, NAMES.index("LeftFoot"), 2]))
+
+
+class Skids(unittest.TestCase):
+    def test_undeclared_drift_is_locked_and_a_declared_skid_is_kept(self):
+        take = slide_take()  # 0.3 m/s at constant speed: nothing says it is on purpose
+        locked = clean(take, Options(balance=False))
+        self.assertLess(travelled(locked), 0.3 * travelled(take))  # as far as the legs reach
+        self.assertNotIn("skids", locked.meta)
+        declared = (dict(foot="l", frames=[0, 39]), dict(foot="r", frames=[0, 39]))
+        kept = clean(take, Options(balance=False, skids=declared))
+        self.assertAlmostEqual(travelled(kept), travelled(take), delta=0.02)
+        self.assertEqual([e["source"] for e in kept.meta["skids"]], ["declared", "declared"])
+        kept.contacts[:, :2] = True
+        self.assertEqual(gate.run(kept)["items"]["1_feet_still"]["status"], "not-measurable")
+        self.assertNotEqual(gate.run(kept)["verdict"], "FAIL")
+
+    def test_partly_declared_skid_still_judges_the_planted_part(self):
+        take = slide_take()
+        take.meta["skids"] = [dict(foot=f, frames=[0, 19], source="declared") for f in "lr"]
+        item = gate.run(take)["items"]["1_feet_still"]
+        self.assertEqual(item["status"], "fail")  # frames 20-39 drift and were not declared
+        self.assertAlmostEqual(item["value"], 19, delta=1)
+        self.assertIn("skids left out", item["detail"])
+
+    def test_braking_skid_is_found(self):
+        take = slide_take(speed=0.85, brake=True)
+        out = clean(take, Options(balance=False))
+        self.assertEqual({e["source"] for e in out.meta["skids"]}, {"auto"})
+        self.assertGreater(travelled(out), 0.8 * travelled(take))
+        off = clean(take, Options(balance=False, auto_skid=False))
+        self.assertLess(travelled(off), 0.6 * travelled(take))
+        self.assertNotIn("skids", off.meta)
+
+
+class Grips(unittest.TestCase):
+    def test_grip_is_re_satisfied_after_cleanup(self):
+        arm = np.tile([0.0, 40.0, 0], (40, 1))  # elbow bent forward
+        arm[:, 1] *= -1
+        take = motion(*make(40, crouch=0.08, RightForeArm=-arm, RightArm=wave(40, 6)))
+        roles = rig.Roles(take)
+        goal = grips.palm(take.pos, roles, "r") + [0.0, -0.04, 0.0]
+        take.meta["grips"] = {"r": goal.tolist()}
+        self.assertEqual(gate.run(take)["items"]["9_grip"]["status"], "fail")
+        out = clean(take)
+        self.assertEqual(gate.run(out)["items"]["9_grip"]["status"], "pass", out.meta["clean"])
+        self.assertEqual(out.meta["grips"], take.meta["grips"])
+
+    def test_targets_are_judged_only_on_the_reported_frames(self):
+        take = motion(*make(40, RightArm=wave(40, 20)))
+        points = grips.palm(take.pos, rig.Roles(take), "r")
+        points[:10] += 0.2  # not held there: whatever is written does not count
+        take.meta.update(grips={"r": points.tolist()}, grip_report=[
+            {"type": "grip", "hand": "hand_r", "frames": [10, 39], "palm_error_cm_max": 0.0, "ok": True}])
+        self.assertEqual(gate.run(take)["items"]["9_grip"]["status"], "pass")
+        out = clean(take, Options(keys=((20, 15),)))
+        self.assertEqual(len(out.meta["grips"]["r"]), out.frames)
+        self.assertEqual(out.meta["grip_report"][0]["frames"], [7, out.frames - 1])
+        self.assertEqual(gate.run(out)["items"]["9_grip"]["status"], "pass")
+
+    def test_retarget_report_is_measured_against_the_source(self):
+        take = motion(*make(40, RightArm=wave(40, 20)))
+        take.meta["grips"] = [{"type": "grip", "hand": "hand_r", "frames": [10, 30], "palm_error_cm_max": 0.0,
+                               "ok": True}]
+        self.assertEqual(gate.run(take)["items"]["9_grip"]["status"], "not-measurable")
+        out = clean(take, Options(keys=((20, 15),)))
+        self.assertEqual(out.meta["grips"][0]["frames"], [7, 24])
+        self.assertEqual(gate.run(out)["items"]["9_grip"]["status"], "pass")
+        moved = motion(*make(40, RightArm=wave(40, 40)))
+        moved.meta = dict(take.meta)
+        self.assertEqual(gate.run(moved, source=take)["items"]["9_grip"]["status"], "fail")
+        take.meta["grips"][0].update(ok=False, palm_error_cm_max=7.0)
+        self.assertEqual(gate.run(take)["items"]["9_grip"]["status"], "fail")
+
+
+class FootRoll(unittest.TestCase):
+    def test_heel_strike_then_flat_is_not_flattened(self):
+        Q, off = make(40, crouch=0.08)
+        pitch = np.zeros(40)
+        pitch[:12], pitch[12:15] = -18, [-12, -6, -1]  # toes up, then down flat in three frames
+        for side in ("Left", "Right"):
+            j = NAMES.index(side + "Foot")
+            Q[:, j] = (Rotation.from_quat(Q[:, j]) * Rotation.from_euler("x", pitch[:, None], degrees=True)).as_quat()
+        take = motion(Q, off)
+        out = clean(take, Options(balance=False))
+        foot = NAMES.index("LeftFoot")
+        self.assertLess(rig.angle_between(out.rot[:, foot], take.rot[:, foot]).max(), 2.5)
+
+
+class Audit(unittest.TestCase):
+    SKELETON = gate.REPO / "assets/art/3d/characters/wren/char_wren_blade_combat.glb"
+
+    def test_full_joint_audit_on_a_take(self):
+        if not self.SKELETON.exists() or self.SKELETON.stat().st_size < 1000:
+            self.skipTest("Wren skeleton not pulled from LFS")
+        from tools.mocap.studio.clean import glb
+        take = glb.load(str(self.SKELETON), "Gait_Walk")
+        self.assertEqual(gate.run(take)["items"]["5_joints"]["status"], "not-measurable")
+        # the DEF- subset cannot be exported back; the retargeter's full joint list can
+        from tools.mocap.studio.retarget.clip import import_glb
+        full = import_glb(str(self.SKELETON), "Gait_Walk")
+        item = gate.run(full, clip="Gait_Walk")["items"]["5_joints"]
+        self.assertIn("Gait_Walk:", item["detail"], item)
 
 
 class Gate(unittest.TestCase):

@@ -5,7 +5,7 @@ import numpy as np
 
 from ..motion import Motion
 from . import observe as o
-from .build import fill_lost, joint_confidence, keypoints, motion_from_observation, resample
+from .build import LIMB_BONES, fill_lost, joint_confidence, keypoints, motion_from_observation, resample
 from .camera import project, robust_fit
 from .confidence import fix_swaps, landmark_confidence, pixels_per_metre, swap_sides
 from .skeleton import NAMES, matrices, quats
@@ -116,6 +116,12 @@ def merge(gem: Motion, obs: o.Observation, source_fps: float, offset: float | No
     off = np.linalg.norm(project(camera, gem.pos) - kp, axis=2) > 0.12 * ppm
     off[:, [i for i, n in enumerate(NAMES) if n not in ANCHORS]] = False
     seen_conf[off] = np.minimum(seen_conf[off], DISAGREE)
+    # A bone whose far end was not seen has a direction GEM made up, however clear its near end.
+    for side in ("Left", "Right"):
+        for upper, lower, _, _ in LIMB_BONES:
+            j, child = NAMES.index(side + upper), NAMES.index(side + lower)
+            hid = seen_conf[:, child] < 0.5
+            seen_conf[hid, j] = np.minimum(seen_conf[hid, j], DISAGREE)
 
     order = [NAMES.index(n) for n in gem.names]
     events = [{"frame": 0, "type": "start"}]
@@ -129,6 +135,7 @@ def merge(gem: Motion, obs: o.Observation, source_fps: float, offset: float | No
     meta.update({"from": "gem-x+mediapipe", "note": "body motion from GEM; conf, hands, 2D and key poses "
                  "from MediaPipe; conf below 0.5 = the video did not show it", "events": events,
                  "video_offset_s": round(offset, 4), "camera_error_px": round(error, 2),
+                 "conf_meaning": "seen in the picture, not 3D accuracy: GEM depth is unverified",
                  "camera": np.round(camera, 8).tolist(), "swapped_frames": swapped,
                  "times": [round(float(x), 4) for x in times]})
     # Planted feet are read better on the picture than on the 3D take's small speeds.

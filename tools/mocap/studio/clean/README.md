@@ -5,9 +5,11 @@ Lavora sul formato `Motion` (`../motion.py`), sia sulla cattura sia sul rig del 
 ```sh
 python -m tools.mocap.studio.clean in.npz out.npz [--loop] [--in-place] [--keys 30:26,50:44]
                                    [--keyposes 12,30] [--kp2d f.kp2d.npz] [--map wren|soma|mappa.json]
+                                   [--skid l:30:55,r:10:20] [--no-auto-skid] [--no-grip]
 python -m tools.mocap.studio.clean.gate take.npz [--kp2d f.kp2d.npz] [--json esito.json]
                                    [--source prima.npz --keys 30:26] [--glb clip.glb --clip Nome]
                                    [--loop] [--in-place] [--contacts-from pulita.npz]
+                                   [--skeleton rig.glb] [--skid l:30:55]
 python -m tools.mocap.studio.clean.glb rig.glb Gait_Walk out.npz    # clip di un .glb -> Motion
 ```
 
@@ -29,7 +31,27 @@ Uscita del controllo: 0 `PASS`, 1 `FAIL`, 2 `INCOMPLETE` (niente fallisce, qualc
 10. Piedi bloccati con IK a due ossa; il bacino scende al massimo di 5 cm; la gamba non viene mai tesa oltre
     il 98,5% (un appoggio che lo richiederebbe è considerato finito) né piegata al contrario.
 
-Ogni passo ha il suo `--no-...` (`dejitter`, `despike`, `limits`, `ground`, `feet`, `balance`).
+11. Impugnature: le braccia tornano con IK sui punti di `meta["grips"]` (solo nei fotogrammi di
+    `meta["grip_report"]`); la mano tiene il suo orientamento. Scrive `meta["grip_targets"]` ed errore in cm.
+
+Ogni passo ha il suo `--no-...` (`dejitter`, `despike`, `limits`, `ground`, `feet`, `balance`, `grip`).
+
+## Sbandate volute (frenate, scivolate)
+
+Si dichiarano con `--skid piede:primo:ultimo` (fotogrammi della presa in ingresso, inclusi) o con
+`meta["skids"] = [{"foot": "l", "frames": [30, 55]}]`. In quei fotogrammi il piede resta a terra ma conserva
+il suo percorso, e il controllo non lo conta come scivolamento (lo scrive nel dettaglio della voce 1).
+
+In automatico (`skid.py`) si riconosce solo il caso netto: almeno 0,2 s, piede oltre 0,2 m/s per almeno 10 cm,
+in linea retta, nella direzione del corpo, con il corpo sopra 0,5 m/s che rallenta di almeno il 20%. Lo
+scivolamento da cattura somiglia a una sbandata, quindi i casi dubbi restano bloccati: vanno dichiarati. Le
+sbandate trovate così sono segnate `auto` e vanno guardate a occhio.
+
+## Controllo delle articolazioni
+
+Per una presa sullo scheletro di Wren il controllo esporta da solo un `.glb` temporaneo (scheletro da
+`meta["skeleton"]` o `--skeleton`) e lancia `wren_motion_check.py`. Per altri scheletri serve `--glb`. Il nome
+della clip (`--clip`, altrimenti quello del file) decide se valgono i limiti delle andature.
 
 ## Nomi delle articolazioni
 
@@ -40,11 +62,12 @@ guardi +Z, con la sinistra a +X e il terreno a y = 0.
 
 ## Limiti noti
 
-- Un appoggio vero e uno scivolamento voluto (frenata strisciata) non si distinguono: una sbandata sotto
-  0,9 m/s viene bloccata. In quel caso usare `--no-feet`.
+- Sbandate brevi o a velocità costante non si riconoscono da sole: senza dichiararle vengono bloccate.
 - Terreno piatto presunto (gradini e casse: `--no-ground`).
 - La deriva in profondità della cattura non si corregge, solo lo scivolamento durante gli appoggi.
-- Impugnature (voce 9): la pulizia non le mantiene; il controllo le misura solo con `meta["grips"]`.
+- Impugnature: si correggono le braccia, non busto né spalle; un punto fuori portata viene segnalato. Il
+  contatto `surface` del retargeting non ha punti in `meta["grips"]`, quindi non viene ripristinato.
+- Rotolamento del piede (tallone, poi pianta): la pulizia tiene l'orientamento del piede, non lo appiattisce.
 - La voce 6 stima una sola camera ferma dagli stessi punti 2D: assorbe parte dell'errore di direzione.
 - Voce 7: serve la ripresa di partenza; non la confronta direttamente col video.
 - Contatti delle mani copiati dall'ingresso, non ricalcolati.

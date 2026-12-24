@@ -14,8 +14,10 @@ Da terminale, nella radice del repository (gli argomenti stanno dopo `--`, i per
 godot --path tools/godot/anim_studio -- --video=C:/lavoro/fotogrammi --clip=C:/lavoro/salto.glb --out=C:/lavoro/uscita
 ```
 
-Altri argomenti: `--anim=nome`, `--clip-b=`, `--anim-b=`, `--char=personaggio.glb` (predefinito: Wren),
-`--hints=file.hints.json`, `--video-fps=24`, `--offset=0.35`, `--view=video`, `--overlay=0.4`,
+Il modo più rapido: **"Apri cartella risultato…"** (o `--result=cartella`), vedi sotto.
+
+Altri argomenti: `--kp2d=punti.kp2d.npz`, `--take=presa.npz`, `--report=gate.json`, `--ab=0..3`, `--anim=nome`, `--clip-b=`, `--anim-b=`, `--char=personaggio.glb` (predefinito: Wren),
+`--hints=file.hints.json`, `--video-fps=24`, `--video-offset=0.35` (o `--offset=`), `--view=video`, `--overlay=0.4`,
 `--frame=50`, `--bone=DEF-hand.R`, `--shot=foto.jpg` (salva una schermata ed esce), `--demo`.
 
 Godot non legge gli mp4. Estrarre i fotogrammi (poi "Video (cartella)…"):
@@ -25,13 +27,37 @@ ffmpeg -i video.mp4 -q:v 3 -start_number 0 fotogrammi/f%05d.jpg
 ```
 
 Se `ffmpeg` è nel PATH, "Immagine / mp4…" lo fa da solo. Una singola immagine (tavola di pose) resta ferma.
-Impostare **fps** del video (quello del file, spesso 24) e **scarto** (secondi di video al fotogramma 0 della clip).
+**fps** del video e **scarto** (secondi di video al fotogramma 0 della clip) si leggono dalla presa
+(`meta.video_offset_s`, `meta.source_fps`, oppure `pannello/sync.json`); le cartelle di fotogrammi `.frames` e
+`pannello/frames` sono già numerate come la presa (30 fps, scarto 0). `--video-offset` e `--video-fps` prevalgono.
+
+## Cartella risultato
+
+Riconosce la cartella di `tools.mocap.studio.pipeline` (si può scegliere anche la sua `pannello/`): clip `<nome>.glb`
+(usata anche come personaggio), `pannello/frames`, `kp2d.npz`, `hints.json`, `sync.json`, `gate.json`; le correzioni
+vanno in `pannello/correzioni`. In alternativa una cartella con `*.glb`, `*.kp2d.npz`, `<presa>.frames/` (o un mp4),
+`*.hints.json` e un report di `clean.gate --json`. Tra più candidati vince il più recente.
+
+## Camera "come il video"
+
+Con clip e punti 2D (`Punti 2D…`, o la cartella risultato) la camera si calcola da sola: posizione, imbardata,
+beccheggio e fov che sovrappongono le articolazioni del personaggio ai punti visti (rollio nullo, camera fissa).
+La riga di stato dà lo scarto mediano in pixel e avvisa se supera il 4% dell'altezza del video. Una regolazione a
+mano (trascinamento o rotella) resta, anche nelle correzioni salvate, finché non si preme **Camera dal video**.
+Il personaggio ha proporzioni diverse dall'attore: qualche decina di pixel di scarto è normale, e il fov calcolato
+non è la lente vera.
+
+## Report di qualità
+
+Scheda **Qualità** (`Report qualità…`): voci fallite, non misurate e superate di `clean.gate`. Un clic su una voce
+fallita porta al fotogramma indicato nel dettaglio (con l'intervallo I-O, e l'osso se è nominato); i numeri sono
+quelli della clip originale e seguono i cambi di ritmo.
 
 ## Uso
 
-- A sinistra il video, a destra il personaggio. "Come il video" è una camera fissa: si regola trascinando
+- A sinistra il video, a destra il personaggio. "Come il video" è una camera fissa: si può ritoccare trascinando
   (sinistro ruota, destro sposta, rotella avvicina) con "video sopra il 3D" acceso; si salva con le correzioni.
-  Le altre viste seguono il bacino. La vista di partenza è di lato (camera a -X): **non è calcolata dal video**.
+  Le altre viste seguono il bacino. Senza punti 2D la vista di partenza è di lato (camera a -X).
 - Clip B: confronto A/B (Tab), fantasma sovrapposto o affiancato.
 - Linea del tempo: clic per scorrere; `I`/`O` definiscono l'intervallo (ripetizione, contatti, parti nascoste).
   Spazio, frecce, Inizio/Fine, velocità 0,1× - 1×.
@@ -97,5 +123,6 @@ python apply_corrections.py --hints presa.npz presa.hints.json
 
 ```sh
 python tests/test_apply.py [clip.glb nome_clip]     # con GODOT=/percorso/godot prova anche la parità col pannello
+godot --headless --path . -s res://tests/smoke_auto.gd -- --result=CARTELLA_PIPELINE --out=CARTELLA_VUOTA
 godot --headless --path . -s res://tests/smoke_ui.gd -- --video=CARTELLA --clip=CLIP.glb --out=CARTELLA_VUOTA
 ```

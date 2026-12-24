@@ -6,11 +6,12 @@ import os
 import tempfile
 import unittest
 
+import cv2
 import numpy as np
 from scipy.spatial.transform import Rotation
 
 from tools.mocap.studio.motion import Motion
-from tools.mocap.studio.read import board, build, check, merge
+from tools.mocap.studio.read import board, build, check, merge, observe
 from tools.mocap.studio.read import observe as o
 from tools.mocap.studio.read.confidence import OUTSIDE, fix_swaps, landmark_confidence
 from tools.mocap.studio.read.events import contacts_from_pixels, key_poses
@@ -204,6 +205,67 @@ class Takes(unittest.TestCase):
         self.assertEqual(list(take.keyposes), [0, 1, 3])
         self.assertTrue(take.hidden()[2].all())
         self.assertLessEqual(take.conf.max(), board.DEPTH_CAP)
+
+    def test_merge_carries_a_seen_hand_onto_every_finger(self):
+        rots, roots = walking(40)
+        obs, pos = observe_poses(rots, roots)
+        points = np.zeros((21, 3))
+        for k, finger in enumerate(("Thumb", "Index", "Middle", "Ring", "Pinky")):
+            names = ["1", "2", "3", "End"] if finger == "Thumb" else ["2", "3", "4", "End"]
+            for n, part in enumerate(names):
+                points[1 + 4 * k + n] = REST[INDEX[f"LeftHand{finger}{part}"]] - REST[INDEX["LeftHand"]]
+        obs.hand_world[:, :] = points
+        obs.hand_px[:, :] = obs.px[:, None, None, o.WR_L]
+        obs.hand_score[:] = 0.9
+        gem = Motion(30.0, list(NAMES), PARENTS.copy(), REST.copy(), pos - pos[0, 0], quats(np.array(rots)),
+                     np.ones((40, len(NAMES))), np.zeros((40, 4), bool), meta={"from": "gem-x"})
+        take, _, _ = merge.merge(gem, obs, 30.0)
+        take.validate()
+
+    def test_merge_does_not_trust_a_bone_whose_far_end_is_hidden(self):
+        rots, roots = walking(40)
+        obs, pos = observe_poses(rots, roots)
+        obs.vis[:, o.WR_R] = 0.1
+        gem = Motion(30.0, list(NAMES), PARENTS.copy(), REST.copy(), pos - pos[0, 0], quats(np.array(rots)),
+                     np.ones((40, len(NAMES))), np.zeros((40, 4), bool), meta={"from": "gem-x"})
+        take, _, _ = merge.merge(gem, obs, 30.0)
+        self.assertLessEqual(take.conf[:, take.index("RightForeArm")].max(), merge.DISAGREE)
+
+    def test_a_limb_along_the_view_is_not_measured(self):
+        obs, _ = observe_poses(*[x[:1] for x in walking()])
+        obs.px[0, o.EL_R] = obs.px[0, o.SH_R] + [2, 0]
+        turned = build.foreshortened(np.ones((1, len(NAMES))), obs)
+        self.assertLess(turned[0, INDEX["RightArm"]], 0.5)
+        self.assertEqual(turned[0, INDEX["LeftLeg"]], 1)
+
+    def test_panels_that_cannot_be_read_are_refused_or_flagged(self):
+        obs, _ = observe_poses(*[x[:1] for x in walking()])
+        px = obs.px[0]
+        self.assertEqual(board.judge(px, px, None, SIZE), ("", ""))
+        self.assertIn("whole", board.judge(px + [0, SIZE[1] / 2], px, None, SIZE)[0])
+        self.assertIn("drawing", board.judge(px, px, np.zeros(SIZE[::-1], bool), SIZE)[0])
+        torso = np.linalg.norm(px[[o.SH_L, o.SH_R]].mean(0) - px[[o.HIP_L, o.HIP_R]].mean(0))
+        self.assertIn("human", board.judge(px, px + [torso, 0], None, SIZE)[0])
+        self.assertTrue(board.judge(px, px + [0.3 * torso, 0], None, SIZE)[1])
+        self.assertTrue(board.judge(px, None, None, SIZE)[1])
+
+    def test_doubtful_panel_counts_as_not_measured(self):
+        obs, _ = observe_poses(*[x[:2] for x in walking()])
+        take, _, _ = board.board_motion(obs, {}, {1: "why"})
+        self.assertTrue(take.hidden()[1].all())
+        self.assertFalse(take.hidden()[0].all())
+
+    def test_second_person_and_moving_camera_are_noticed(self):
+        obs, _ = observe_poses(*[x[:1] for x in walking()])
+        px = obs.px[0]
+        self.assertFalse(observe.distinct([px, px + 5]))
+        self.assertTrue(observe.distinct([px, px + [500, 0]]))
+        wall = (np.random.default_rng(1).random((36, 64)) * 255).astype(np.uint8)
+        wall = cv2.cvtColor(cv2.resize(wall, (640, 360), interpolation=cv2.INTER_CUBIC), cv2.COLOR_GRAY2BGR)
+        self.assertLess(observe.camera_motion([wall] * 5), 1)
+        moving = [np.roll(wall, 6 * i, axis=1) for i in range(5)]
+        self.assertAlmostEqual(observe.camera_motion(moving), 24, delta=4)
+        self.assertIsNone(observe.camera_motion([np.full((360, 640, 3), 128, np.uint8)] * 5))
 
     def test_panel_grid(self):
         self.assertEqual(board.grid("4x2", 100, 100), (4, 2, 8))

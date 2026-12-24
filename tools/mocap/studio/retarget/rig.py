@@ -24,7 +24,7 @@ NAMES = {  # normalised bone name -> role
     "toe": ("toe", "toebase", "ball"),
 }
 DEFAULTS = {"wrist_swing": 35.0, "wrist_twist": 35.0, "forearm_twist": 45.0, "elbow_flex": 145.0,
-            "knee_in": 0.035, "arm_out": 0.0}
+            "knee_in": 0.035, "arm_out": 0.0, "wrist_line": 7.0, "grip_wrist_swing": 60.0}
 
 
 @dataclass
@@ -42,6 +42,7 @@ class Rig:
     neck: list[int] = field(default_factory=list)
     fingers: dict = field(default_factory=dict)  # joint index -> curl in degrees about its local X
     limits: dict = field(default_factory=dict)
+    sockets: dict = field(default_factory=dict)  # "L"/"R" -> weapon socket in hand bone axes
     profile: str = "auto"
 
     def index(self, name: str) -> int:
@@ -156,5 +157,6 @@ def load_rig(path: str, profile: str | dict | None = None) -> Rig:
         if m and m.group(1) in curls:
             rig.fingers[j] = float(curls[m.group(1)][int(m.group(2)) - 1])
     rig.limits = {**DEFAULTS, **profile.get("limits", {})}
+    rig.sockets = profile.get("sockets", {})
     rig.profile = profile.get("name", "auto")
     return rig

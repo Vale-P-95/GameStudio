@@ -202,3 +202,75 @@ def read_video(path: str) -> tuple[list[np.ndarray], float]:
     if not frames:
         raise ValueError(f"no frames in {path}")
     return frames, fps
+
+
+CAMERA_STILL = 0.02   # of the picture height: more drift than this and the camera moved
+
+
+def people(frames: list[np.ndarray], samples: int = 12) -> float:
+    """Share of sampled pictures that hold a second person (the reader follows only one)."""
+    import mediapipe as mp
+
+    vision = mp.tasks.vision
+    finder = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
+        base_options=mp.tasks.BaseOptions(model_asset_path=_model(POSE_MODEL)), num_poses=3))
+    picked = np.unique(np.linspace(0, len(frames) - 1, samples).round().astype(int))
+    crowded = 0
+    try:
+        for i in picked:
+            rgb = np.ascontiguousarray(frames[i][:, :, ::-1])
+            found = finder.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)).pose_landmarks
+            h, w = frames[i].shape[:2]
+            bodies = [np.array([[p.x * w, p.y * h] for p in marks]) for marks in found]
+            crowded += distinct(bodies)
+    finally:
+        finder.close()
+    return crowded / len(picked)
+
+
+def distinct(bodies: list[np.ndarray]) -> bool:
+    """True when two of the [33,2] poses are different people, not one person found twice."""
+    for n, a in enumerate(bodies):
+        for b in bodies[n + 1:]:
+            hips = [p[[HIP_L, HIP_R]].mean(0) for p in (a, b)]
+            torso = max(np.linalg.norm(p[[SH_L, SH_R]].mean(0) - p[[HIP_L, HIP_R]].mean(0)) for p in (a, b))
+            if np.linalg.norm(hips[0] - hips[1]) > torso:
+                return True
+    return False
+
+
+def camera_motion(frames: list[np.ndarray], obs: Observation | None = None) -> float | None:
+    """Largest drift of the background from the first picture, in pixels.
+
+    None when the background has too little texture to tell (a smooth studio backdrop).
+    """
+    height, width = frames[0].shape[:2]
+    scale = min(1.0, 640 / width)
+    grey = [cv2.cvtColor(cv2.resize(f, None, fx=scale, fy=scale), cv2.COLOR_BGR2GRAY) for f in frames]
+    h, w = grey[0].shape
+    corners = np.array([[0, 0, 1], [w, 0, 1], [0, h, 1], [w, h, 1]], float).T
+    total, worst, measured = np.eye(3), 0.0, 0
+    for i in range(1, len(grey)):
+        mask = np.full((h, w), 255, np.uint8)
+        if obs is not None and obs.found[i - 1]:  # the person and the shadow are not background
+            x0, y0, x1, y1 = _clip([v * scale for v in body_box(obs, i - 1, 0.1)], mask.shape)
+            mask[y0:y1, x0:x1] = 0
+            feet = int(obs.px[i - 1, [HEEL_L, HEEL_R, TOE_L, TOE_R], 1].max() * scale)
+            mask[max(0, min(h, feet - h // 20)):] = 0
+        points = cv2.goodFeaturesToTrack(grey[i - 1], 200, 0.02, 8, mask=mask)
+        if points is None or len(points) < 20:
+            continue
+        moved, ok, _ = cv2.calcOpticalFlowPyrLK(grey[i - 1], grey[i], points, None)
+        keep = ok.ravel() == 1
+        if keep.sum() < 20:
+            continue
+        spread = np.percentile(points[keep, 0], 95, axis=0) - np.percentile(points[keep, 0], 5, axis=0)
+        if spread[0] < 0.4 * w or spread[1] < 0.2 * h:  # one patch cannot speak for the camera
+            continue
+        step = cv2.estimateAffinePartial2D(points[keep], moved[keep])[0]
+        if step is None:
+            continue
+        total = np.vstack([step, [0, 0, 1]]) @ total
+        worst = max(worst, float(np.linalg.norm((total @ corners - corners)[:2], axis=0).max()))
+        measured += 1
+    return worst / scale if measured >= (len(grey) - 1) / 2 else None

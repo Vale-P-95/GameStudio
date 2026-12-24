@@ -44,24 +44,32 @@ def export_glb(take: Motion, skeleton: str, out: str, name: str = "", keep: bool
 
     Meshes, skins and textures are copied byte for byte. Other animations are dropped unless `keep`.
     """
+    name = name or Path(out).stem
+    _write_clips({name: take}, skeleton, out, keep)
+    info = sidecar(take, name)
+    Path(out).with_suffix(".json").write_text(json.dumps(info, indent=1))
+    return info
+
+
+def export_clips(takes: dict, skeleton: str, out: str, keep: bool = False) -> dict:
+    """Like export_glb with several clips ({name: take}) in one file; sidecar {"clips": [...]}."""
+    _write_clips(takes, skeleton, out, keep)
+    info = {"clips": [sidecar(t, n) for n, t in takes.items()]}
+    Path(out).with_suffix(".json").write_text(json.dumps(info, indent=1))
+    return info
+
+
+def _write_clips(takes: dict, skeleton: str, out: str, keep: bool) -> None:
     if Path(out).resolve() == Path(skeleton).resolve():
         raise ValueError("refusing to overwrite the skeleton file")
     rig = read_skeleton(skeleton)
-    if rig.names != take.names:
+    if not takes or any(rig.names != t.names for t in takes.values()):
         raise ValueError("the take was not made for this skeleton (joint names differ)")
-    name = name or Path(out).stem
     doc, blob = gltf.read(skeleton)
     doc = copy.deepcopy(doc)
     world = gltf.rest_world(doc)
     up = gltf.parents(doc)
-    T, J = take.frames, len(take.names)
     node_of = {n: j for j, n in enumerate(rig.nodes)}
-    R = Rotation.from_quat(take.rot.reshape(-1, 4)).as_matrix().reshape(T, J, 3, 3)
-    now = np.tile(np.eye(4), (T, J, 1, 1))
-    for j, n in enumerate(rig.nodes):
-        now[:, j, :3, :3] = R[:, j] @ world[n][:3, :3]
-        now[:, j, :3, 3] = take.pos[:, j]
-
     blob = bytearray(blob)
 
     def add(values: np.ndarray, kind: str, bounds: bool = False) -> int:
@@ -75,31 +83,37 @@ def export_glb(take: Motion, skeleton: str, out: str, name: str = "", keep: bool
         doc["accessors"].append(acc)
         return len(doc["accessors"]) - 1
 
-    times = add(np.arange(T, dtype=float) / take.fps, "SCALAR", True)
-    samplers, channels = [], []
-    for j, n in enumerate(rig.nodes):
-        parent = up.get(n)
-        if parent is None:
-            local = now[:, j]
-        else:
-            base = now[:, node_of[parent]] if parent in node_of else np.broadcast_to(world[parent], (T, 4, 4))
-            local = np.linalg.inv(base) @ now[:, j]
-        q = Rotation.from_matrix(gltf.orthonormal(local[:, :3, :3])).as_quat()
-        for f in range(1, T):
-            if q[f] @ q[f - 1] < 0:
-                q[f] = -q[f]
-        for path, values, kind in (("translation", local[:, :3, 3], "VEC3"), ("rotation", q, "VEC4")):
-            samplers.append({"input": times, "output": add(values, kind), "interpolation": "LINEAR"})
-            channels.append({"sampler": len(samplers) - 1, "target": {"node": n, "path": path}})
-    anim = {"name": name, "samplers": samplers, "channels": channels}
-    old = [a for a in doc.get("animations", []) if a.get("name") != name] if keep else []
-    doc["animations"] = old + [anim]
+    anims = []
+    for name, take in takes.items():
+        T, J = take.frames, len(take.names)
+        R = Rotation.from_quat(take.rot.reshape(-1, 4)).as_matrix().reshape(T, J, 3, 3)
+        now = np.tile(np.eye(4), (T, J, 1, 1))
+        for j, n in enumerate(rig.nodes):
+            now[:, j, :3, :3] = R[:, j] @ world[n][:3, :3]
+            now[:, j, :3, 3] = take.pos[:, j]
+
+        times = add(np.arange(T, dtype=float) / take.fps, "SCALAR", True)
+        samplers, channels = [], []
+        for j, n in enumerate(rig.nodes):
+            parent = up.get(n)
+            if parent is None:
+                local = now[:, j]
+            else:
+                base = now[:, node_of[parent]] if parent in node_of else np.broadcast_to(world[parent], (T, 4, 4))
+                local = np.linalg.inv(base) @ now[:, j]
+            q = Rotation.from_matrix(gltf.orthonormal(local[:, :3, :3])).as_quat()
+            for f in range(1, T):
+                if q[f] @ q[f - 1] < 0:
+                    q[f] = -q[f]
+            for path, values, kind in (("translation", local[:, :3, 3], "VEC3"), ("rotation", q, "VEC4")):
+                samplers.append({"input": times, "output": add(values, kind), "interpolation": "LINEAR"})
+                channels.append({"sampler": len(samplers) - 1, "target": {"node": n, "path": path}})
+        anims.append({"name": name, "samplers": samplers, "channels": channels})
+    old = [a for a in doc.get("animations", []) if a.get("name") not in takes] if keep else []
+    doc["animations"] = old + anims
     doc, data = gltf.prune(doc, bytes(blob))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     gltf.write(out, doc, data)
-    info = sidecar(take, name)
-    Path(out).with_suffix(".json").write_text(json.dumps(info, indent=1))
-    return info
 
 
 def animations(path: str) -> list[str]:
@@ -196,5 +210,24 @@ def import_glb(path: str, clip: str = "", fps: float = 30.0, profile: str | None
                   contacts, meta={"stage": "rig", "skeleton": path, "profile": rig.profile, "source": path,
                                   "clip": anim.get("name", ""), "from": "glb",
                                   "note": "contacts are estimated from foot height and speed"})
+    _restore(take, path, anim.get("name", ""))
     take.validate()
     return take
+
+
+def _restore(take: Motion, path: str, name: str) -> None:
+    """Grips, contacts and key poses saved next to the .glb by export, when present."""
+    side = Path(path).with_suffix(".json")
+    if not side.exists():
+        return
+    data = json.loads(side.read_text())
+    info = next((c for c in data.get("clips", [data]) if c.get("name") == name), None)
+    if not info or info.get("frames") != take.frames:
+        return
+    take.meta.update(info.get("meta", {}))
+    take.meta.update({"stage": "rig", "source": path, "clip": name, "root_path": info.get("root_path", [])})
+    for i, c in enumerate(CONTACTS):
+        take.contacts[:, i] = False
+        for a, b in info["contacts"].get(c, []):
+            take.contacts[int(round(a * take.fps)):int(round(b * take.fps)) + 1, i] = True
+    take.keyposes = np.array([k["frame"] for k in info.get("keyposes", [])], int)

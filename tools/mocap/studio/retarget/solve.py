@@ -66,6 +66,16 @@ def spans(mask: np.ndarray) -> list[tuple[int, int]]:
     return list(zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1) - 1))
 
 
+def wrist_line(forearm: np.ndarray, hand: np.ndarray, degrees: float) -> np.ndarray:
+    """[T,3,3] rotations bringing `hand` directions within `degrees` of `forearm` directions."""
+    a, b = unit(hand), unit(forearm)
+    axis = np.cross(a, b)
+    s = np.linalg.norm(axis, axis=1)
+    angle = np.arctan2(s, (a * b).sum(1))
+    extra = np.maximum(angle - np.radians(degrees), 0)
+    return Rotation.from_rotvec(axis / np.maximum(s, 1e-9)[:, None] * extra[:, None]).as_matrix()
+
+
 def two_bone(root: np.ndarray, target: np.ndarray, a: float, b: float, pole: np.ndarray):
     """(mid joint, end joint) of a two bone chain reaching for target, bending towards pole."""
     to = target - root
@@ -374,6 +384,16 @@ class Solver:
                 self.put(j, res[:, k], f"{src}{name}")
             self.arm_data[side] = (Dh, roll)
 
+    def align_wrists(self, degrees: float) -> None:
+        """Turn each hand until wrist-to-knuckle is within `degrees` of the forearm line."""
+        for side in SIDES:
+            fore, hand, knuckle = (self.role(f"{n}.{side}") for n in ("forearm", "hand", "knuckle"))
+            if knuckle < 0:
+                continue
+            line = self.D[:, fore] @ self.offset[hand]
+            along = self.D[:, hand] @ (self.rig.rest_pos[knuckle] - self.rig.rest_pos[hand])
+            self.D[:, hand] = wrist_line(line, along, degrees) @ self.D[:, hand]
+
     # ---- clean-up ----------------------------------------------------------------------------
     def limit_pops(self, degrees: float = 40.0) -> int:
         """Spread out single-frame snaps of the torso (limbs keep their contacts, grips and hinges)."""
@@ -396,8 +416,9 @@ class Solver:
 
 
 def retarget(src: Motion, rig: Rig, constraints: list | None = None, in_place: bool = False,
-             smooth: float = 0.8) -> Motion:
-    """A capture Motion moved onto `rig`. `constraints`: see constraints.py."""
+             smooth: float = 0.8, gait: bool = False) -> Motion:
+    """A capture Motion moved onto `rig`. `constraints`: see constraints.py. `gait` (walk, jog, run)
+    keeps free hands in line with the forearms (limits["wrist_line"], degrees)."""
     if src.meta.get("stage") not in (None, "capture"):
         raise ValueError("the input must be a capture Motion")
     solver = Solver(src, rig, smooth)
@@ -408,6 +429,8 @@ def retarget(src: Motion, rig: Rig, constraints: list | None = None, in_place: b
     solver.reach(ankles)
     solver.legs(ankles)
     solver.arms()
+    if gait:
+        solver.align_wrists(rig.limits["wrist_line"])
     travel = solver.hip_path.copy()
     if in_place:  # the game moves the capsule: remove the ground path, keep height and sway
         rest = rig.rest_pos[rig.roles["hips"]]
@@ -420,6 +443,7 @@ def retarget(src: Motion, rig: Rig, constraints: list | None = None, in_place: b
     grips, pos = cons.apply(solver, pos, hips, constraints or [], travel - hips)
     popped = solver.limit_pops()
     pos = solver.fk(hips)
+    points = cons.grip_points(solver, pos, grips)
 
     rot = Rotation.from_matrix(solver.D.reshape(-1, 3, 3)).as_quat().reshape(solver.T, solver.J, 4)
     for f in range(1, solver.T):
@@ -439,7 +463,7 @@ def retarget(src: Motion, rig: Rig, constraints: list | None = None, in_place: b
         "root_path": np.round((travel - hips)[:, [0, 2]], 4).tolist() if in_place else [],
         "pelvis_drop_cm_max": round(float(solver.pelvis_drop.max() * 100), 1),
         "ankle_unreached_cm_max": round(float(max(m.max() for m in solver.unreached.values()) * 100), 1),
-        "pops_smoothed": popped, "grips": grips["report"],
+        "pops_smoothed": popped, "grips": points, "grip_report": grips["report"],
         "rigid_bones": [n for j, n in enumerate(rig.names) if not solver.done[j] and j not in rig.fingers and n != "root"],
     })
     out = Motion(src.fps, list(rig.names), rig.parents.copy(), rig.rest_pos.copy(), pos, rot,

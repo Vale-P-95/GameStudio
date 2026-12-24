@@ -4,6 +4,7 @@ import json
 
 from ..motion import Motion
 from .pipeline import Options, apply_visibility, clean
+from .skid import parse as parse_skids
 
 
 def pairs(text):
@@ -20,6 +21,9 @@ def main(argv=None):
     ap.add_argument("--keys", type=pairs, default=(), help="time warp, source:clip[,source:clip...]")
     ap.add_argument("--keyposes", default="", help="frames to protect from smoothing, comma separated")
     ap.add_argument("--kp2d", help="2D reader file: unseen joints lose confidence")
+    ap.add_argument("--skid", type=parse_skids, default=[], help="intentional skids, foot:first:last[,...], foot l or r")
+    ap.add_argument("--no-auto-skid", action="store_true", help="lock every contact that is not declared")
+    ap.add_argument("--no-grip", action="store_true", help="do not move hands back onto meta['grips']")
     ap.add_argument("--fill-below", type=float, default=0.3)
     ap.add_argument("--map", help="preset (soma, wren) or JSON file role:joint")
     for name in ("dejitter", "despike", "limits", "ground", "feet", "balance"):
@@ -31,6 +35,7 @@ def main(argv=None):
     if a.kp2d:
         take = apply_visibility(take, a.kp2d, a.map)
     opt = Options(loop=a.loop, in_place=a.in_place, keys=a.keys, fill_below=a.fill_below, mapping=a.map,
+                  skids=tuple(a.skid), auto_skid=not a.no_auto_skid, grip=not a.no_grip,
                   **{n: not getattr(a, f"no_{n}") for n in ("dejitter", "despike", "limits", "ground", "feet", "balance")})
     out = clean(take, opt)
     out.save(a.output)

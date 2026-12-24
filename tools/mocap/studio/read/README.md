@@ -54,15 +54,59 @@ Sotto 0,5 = **non misurato** (`Motion.hidden()`): la posa c'è, ma è una stima.
   collo e spalle (clavicole) sono dedotti (≤ 0,45); occhi, mandibola, `HeadEnd` e `ToeEnd` non hanno rotazione (0);
 - in `merge` il corpo è di GEM, quindi conta solo ciò che si vede; dove GEM e i pixel non combaciano, ≤ 0,45;
 - dita: valgono solo se la mano è stata trovata con il polso visibile, altrimenti 0 o 0,15 (interpolate);
-- `image`: mai oltre 0,6, la profondità da un disegno è un'ipotesi.
+- `image`: mai oltre 0,6, la profondità da un disegno è un'ipotesi; riquadro dubbio ≤ 0,45;
+- arto disegnato lungo meno di metà della sua lunghezza 3D (punta verso la camera): ≤ 0,45;
+- in `merge` un osso con l'estremità lontana nascosta vale ≤ 0,45.
+
+**`conf` dice «visto nell'immagine», non «3D esatto».** Sui tre video di prova, gli arti di `video` e di `merge`
+differiscono in 3D di 15° (mediana) e 28° (p90), con `conf` alta o bassa senza differenza. Una presa `from_gem`
+non passata da `merge` ha `conf` 1 ovunque: non dice cosa ha indovinato.
 
 `vis` del file 2D è la visibilità del punto; `conf` è la fiducia nella rotazione (può essere più bassa).
 
 ## Contatti e radice
 
 I contatti dei piedi si leggono sui pixel (tallone o punta fermi, sulla linea del terreno, senza strisciare). Valgono
-anche per `merge`; quelli di GEM restano in `meta['contacts_gem']`. Camera **fissa** obbligatoria. Il lettore non
+anche per `merge`; quelli di GEM restano in `meta['contacts_gem']`. Camera **fissa** necessaria. Il lettore non
 blocca i piedi: lo fa la pulizia (`studio.clean`).
+
+## Guardie
+
+- Video con più di una persona in almeno un quarto dei campioni: **rifiutato** (senza guardia: errore mediano 33° con
+  solo il 5% degli arti dichiarati nascosti). Ritaglia il video sull'attore.
+- Camera che si muove (deriva dello sfondo oltre il 2% dell'altezza): avviso, `meta['camera_moved']`, contatti
+  vuoti, spostamento da non usare. Su fondo liscio senza trama non è rilevabile (`camera_drift_px` = null).
+- `image`: un riquadro è **rifiutato** (posa a riposo, `conf` 0, `meta['refused_panels']`) se non c'è una persona,
+  il corpo non è intero, lo scheletro non sta sul disegno o la lettura specchiata è del tutto diversa; è
+  **dubbio** (`meta['doubtful_panels']`) se la lettura specchiata differisce poco o manca. Se nessun riquadro
+  si legge il comando fallisce.
+
+## Tavole disegnate e rendering (provate il 24/12/2026 su `assets/art/concept/`)
+
+| Tavola | Esito |
+| --- | --- |
+| paesani (4 turnaround), `ref_outfit_default`, `wren_looks_tavola` (rendering) | lette tutte |
+| `01-wren-turnaround` | fronte bene; profilo e retro dubbi (gambe incrociate di dietro); riquadro del busto rifiutato |
+| leprecauno | fronte e profilo bene, retro dubbio, secondo profilo non trovato |
+| varianti di Wren (figura e primi piani nella stessa cella) | 2, 4, 6 lette; busti, mani e figure tagliate rifiutati |
+| domovoj (tozzo, barba), kappa | nessuna persona: rifiutate |
+| hodag, jorogumo | scheletri inventati su coda e zampe: ora rifiutati |
+
+Le tavole provate hanno solo pose neutre (e il kappa): **pose d'azione disegnate non sono state provate**. La griglia
+è a celle uguali, quindi le tavole con riquadri irregolari vanno ritagliate a mano. Soglie tarate su queste 40 celle.
+
+## Video non da studio (prove simulate a partire da `rj3.mp4`)
+
+| Prova | Direzione arti contro l'originale, mediana (p90) | Esito |
+| --- | --- | --- |
+| Stanza o bosco dipinti come sfondo, camera fissa | 3° (7°) | usabile |
+| Camera a mano / panoramica | 3° (8°) | segnalata: pose sì, spostamento e contatti no |
+| Verticale, persona piccola, buio e rumore | 7° (78°) | scadente: molti fotogrammi nascosti, da rifare |
+| Seconda persona in quadro | 33° (88°) | rifiutato |
+
+Lo sfondo è stato sostituito con una maschera e il movimento di camera è artificiale: non è un vero telefono
+(mosso, rolling shutter, frame rate variabile e prospettiva non sono provati). Lo script GEM `tools/mocap/run.py`
+richiede ancora il fondo grigio.
 
 ## Misure sui due video a pagamento (24/12/2026, 4 core, nessuna GPU)
 
@@ -73,7 +117,7 @@ Persona trovata in 121/121; mano sinistra/destra trovate in 77/87 (salto) e 118/
 | --- | --- | --- | --- | --- |
 | Direzione degli arti contro i punti 2D, media (p90) | 6,3° (12,8°) | 8,2° (18,8°) | 3,4° (7,0°) | 3,1° (5,4°) |
 | Scarto di riproiezione mediano | 17 px | 18 px | 8 px | 6 px |
-| Arti segnati nascosti | 29% | 13% | 17% | 5% |
+| Arti segnati nascosti | 29% | 13% | 23% | 8% |
 | Scatto massimo in 1/30 s | 38° | 20° | 25° | 17° |
 | Piede che scivola nei contatti, mediana (max), **prima della pulizia** | 15 (32) cm | 16 (30) cm | 14 (28) cm | 9 (15) cm |
 | Dopo `studio.clean` + `gate`, piedi fermi | 0,2 cm | 0,0 cm | 0,02 cm | 0,3 cm |
@@ -92,8 +136,7 @@ il 2D combacia, il 3D no.
 - Nel percorso `video` la torsione di avambracci, polsi e busto è approssimata e i piedi scivolano.
 - Arti nascosti: la posa è un'ipotesi del modello o un'interpolazione, segnata in `conf`.
 - Mani piccole, mosse o coperte non vengono lette.
-- Vesti lunghe o personaggi non umani: MediaPipe non è fatto per loro. `image` è stato provato solo con riquadri presi
-  da un video, **non con tavole disegnate o rendering stilizzati**.
+- Vesti lunghe o personaggi non umani: MediaPipe non è fatto per loro.
 - Armi e oggetti non sono tracciati.
 
 ## Licenze (controllate il 24/12/2026; non è un parere legale)

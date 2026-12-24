@@ -98,11 +98,12 @@ def level(soles_by_side, contacts, sigma=3.0):
     return gaussian_filter1d(offset, sigma, mode="nearest")
 
 
-def lock_targets(points, contact, fps, belt=(0.0, 0.0), ramp=5):
+def lock_targets(points, contact, fps, belt=(0.0, 0.0), ramp=5, skid=None):
     """[T,3] correction of one foot: supporting point pinned during contacts, soles on the ground.
 
     The pinned position is chosen as the mean of the source one, so the foot moves as little
-    as possible; the correction fades in and out over ``ramp`` frames.
+    as possible; the correction fades in and out over ``ramp`` frames. Steps marked in ``skid``
+    [T] are on purpose: the foot stays on the ground and keeps its own horizontal travel.
     """
     T = len(points)
     p = _without_belt(points, fps, belt)
@@ -111,7 +112,8 @@ def lock_targets(points, contact, fps, belt=(0.0, 0.0), ramp=5):
     for a, b in rig.spans(contact):
         shift = np.zeros((b - a + 1, 2))
         for t, k in pivots(p, a, b):
-            shift[t - a] = shift[t - a - 1] - (p[t, k, [0, 2]] - p[t - 1, k, [0, 2]])
+            free = skid is not None and skid[t] and skid[t - 1]
+            shift[t - a] = shift[t - a - 1] - (0 if free else p[t, k, [0, 2]] - p[t - 1, k, [0, 2]])
         shift -= shift.mean(0)
         fix[a:b + 1, 0], fix[a:b + 1, 2] = shift[:, 0], shift[:, 1]
         fix[a:b + 1, 1] = -points[a:b + 1, :, 1].min(1)
@@ -140,16 +142,16 @@ def _align(a, b):
     return Rotation.from_rotvec(axis / n * np.arctan2(n, a @ b)).as_matrix()
 
 
-def two_bone(hip, knee, ankle, target, side_axis):
+def two_bone(hip, knee, ankle, target, side_axis, straight=STRAIGHT):
     """World rotations (thigh, shin extra) that bring the ankle to the target, keeping the bend plane.
 
     ``side_axis`` is the axis a knee bends about (positive = the right way): a straight or
     hyperextended leg is always bent that way, never backwards. The leg is never straightened
-    past 98.5% of its length unless the source already had it there.
+    past ``straight`` (98.5%) of its length unless the source already had it there.
     """
     u, v = knee - hip, ankle - knee
     lu, lv = np.linalg.norm(u), np.linalg.norm(v)
-    longest = max(np.linalg.norm(ankle - hip), (lu + lv) * STRAIGHT)
+    longest = max(np.linalg.norm(ankle - hip), (lu + lv) * straight)
     reach = np.clip(np.linalg.norm(target - hip), abs(lu - lv) + 1e-5, longest)
     axis = np.cross(u, v)
     sign = 1.0 if axis @ side_axis >= 0 else -1.0

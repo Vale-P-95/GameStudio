@@ -11,6 +11,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,9 @@ from scipy.signal import butter, sosfiltfilt
 from scipy.spatial.transform import Rotation
 
 from ..motion import Motion
-from . import feet, filters, rig
+from ..retarget.clip import export_glb
+from . import feet, filters, grips, rig
+from . import skid as skids
 
 # Thresholds (see QUALITA.md for where they come from).
 SLIDE_CM = 2.0
@@ -34,6 +37,7 @@ TIMING_FRAMES = 2
 BALANCE_CM = 10.0
 GRIP_CM = 2.0
 UNSEEN = 0.5
+REPO = Path(__file__).resolve().parents[4]
 SEGMENTS = [(f"{s}_{a}", f"{s}_{b}") for s in rig.SIDES
             for a, b in (("upper_arm", "forearm"), ("forearm", "hand"), ("thigh", "shin"), ("shin", "foot"))]
 
@@ -70,21 +74,27 @@ class Context:
                 self.contact_source = "detected by the gate"
             else:
                 self.contacts, self.contact_source = take.contacts[:, :2], "from the take"
+        self.skids = take.meta.get("skids", [])
+        self.skid = skids.mask(self.skids, take.frames)
         self.impacts = sorted({a for s in range(2) for a, _ in rig.spans(self.contacts[:, s]) if a > 0})
 
 
 def check_slide(c):
     found = []
     for s, side in enumerate(rig.SIDES):
-        for a, b in rig.spans(c.contacts[:, s]):
-            if b > a:
+        for x, y in rig.spans(c.contacts[:, s]):
+            for a, b in skids.planted_spans(x, y, c.skid[:, s]):
                 found.append((feet.slide(c.soles[s], a, b, c.take.fps, c.belt) * 100, side, a, b))
+    note = ""
+    if c.skids:
+        note = "; skids left out: " + ", ".join(
+            f"{e['foot']} {e['frames'][0]}-{e['frames'][1]} ({e.get('source', 'declared')})" for e in c.skids)
     if not found:
-        return unknown("no foot contact of two frames or more")
+        return unknown("no planted foot contact of two frames or more" + note)
     worst = max(found)
     over = sum(v[0] > SLIDE_CM for v in found)
     return verdict(worst[0], SLIDE_CM, f"{len(found)} contacts ({c.contact_source}), {over} over; "
-                                       f"worst {worst[1]} foot frames {worst[2]}-{worst[3]}")
+                                       f"worst {worst[1]} foot frames {worst[2]}-{worst[3]}" + note)
 
 
 def check_ground(c):
@@ -152,8 +162,8 @@ def check_jitter(c):
                 "; ".join(notes) + f"; {used} frames")
 
 
-def check_joints(c, glb=None, clip=None):
-    """The limits of wren_motion_check that can be read from a take; the audit itself needs a .glb."""
+def check_joints(c, glb=None, clip=None, skeleton=None):
+    """Limits readable from the take, plus wren_motion_check on the given .glb or a temporary export."""
     take, roles, Q = c.take, c.roles, c.Q
     bad, seen = [], []
 
@@ -182,20 +192,50 @@ def check_joints(c, glb=None, clip=None):
                 twist = 2 * np.degrees(np.arctan2(q[:, :3] @ axis, q[:, 3]))
                 test(label, np.abs((twist + 180) % 360 - 180), limit)
     bone = take.parents >= 0
+    bone[roles["pelvis"]] = False  # the root-to-pelvis offset is motion, not a bone
     rest = np.linalg.norm(take.rest_pos[bone] - take.rest_pos[take.parents[bone]], axis=1)
     now = np.linalg.norm(take.pos[:, bone] - take.pos[:, take.parents[bone]], axis=2)
     test("bone stretch %", (np.abs(now[:, rest > 0.02] / rest[rest > 0.02] - 1) * 100).max(1), 1)
     if glb:
-        audit = Path(__file__).resolve().parents[3] / "audit" / "wren_motion_check.py"
-        run = subprocess.run([sys.executable, str(audit), glb, *([clip] if clip else [])],
-                             capture_output=True, text=True)
-        lines = run.stdout.strip().splitlines()
-        ok = run.returncode == 0 and any(l.startswith("ok") for l in lines) and not any(l.startswith("FAIL") for l in lines)
-        return item("pass" if ok and not bad else "fail", len(bad), 0, "; ".join(bad + lines))
+        return _audit(glb, clip, bad)
+    with tempfile.TemporaryDirectory() as folder:
+        out = str(Path(folder) / "take.glb")
+        name = clip or take.meta.get("clip") or "take"
+        reason = _temporary_glb(take, skeleton, out, name)
+        if not reason:
+            return _audit(out, name, bad)
     if bad:
         return item("fail", len(bad), 0, "; ".join(bad))
     return item("not-measurable", 0, 0, f"{len(seen)} limits of the take are within range, but "
-                                         "wren_motion_check.py was not run: give --glb of the exported clip")
+                                         f"wren_motion_check.py was not run: {reason}")
+
+
+def _temporary_glb(take, skeleton, out, name):
+    """Export the take for the audit; returns why it cannot be done, or ""."""
+    if "DEF-hips" not in take.names:
+        return "it only reads the Wren skeleton (give --glb of the exported clip otherwise)"
+    skeleton = skeleton or take.meta.get("skeleton")
+    if not skeleton:
+        return "the take names no skeleton: give --skeleton or --glb"
+    path = Path(skeleton) if Path(skeleton).exists() else REPO / skeleton
+    try:
+        export_glb(take, str(path), out, name)
+    except (OSError, ValueError, KeyError) as error:
+        return f"export on {skeleton} failed: {error}"
+    return ""
+
+
+def _audit(glb, clip, bad):
+    """Run tools/audit/wren_motion_check.py and merge its verdict with the limits read from the take."""
+    audit = REPO / "tools" / "audit" / "wren_motion_check.py"
+    run = subprocess.run([sys.executable, str(audit), glb, *([clip] if clip else [])],
+                         capture_output=True, text=True)
+    lines = [l.strip() for l in run.stdout.strip().splitlines()]
+    ran = run.returncode == 0 and any(l.startswith(("ok", "FAIL")) for l in lines)
+    if not ran and not bad:
+        return item("not-measurable", 0, 0, f"the audit did not run: {(run.stderr.strip().splitlines() or lines or ['no clip'])[-1]}")
+    ok = ran and not any(l.startswith("FAIL") for l in lines)
+    return item("pass" if ok and not bad else "fail", len(bad), 0, "; ".join(bad + lines))
 
 
 def fit_camera(points, pixels, size):
@@ -311,20 +351,36 @@ def check_balance(c):
     return verdict(worst, BALANCE_CM, f"{int(still.sum())} still frames; worst frame {at}")
 
 
-def check_grip(c):
-    grips = c.take.meta.get("grips")
-    if not grips:
-        return unknown("the take carries no grip points (meta['grips'] = {side: [T][x,y,z]})")
-    worst = 0.0
-    for side, points in grips.items():
-        hand = c.roles.ids.get(f"{side}_hand")
-        palm = c.roles.ids.get(f"{side}_palm", hand)
-        points = np.asarray(points, float)
-        if hand is None or len(points) != c.take.frames:
-            return unknown(f"grip '{side}' does not match the take")
-        centre = (c.take.pos[:, hand] + c.take.pos[:, palm]) / 2
-        worst = max(worst, float(np.linalg.norm(centre - points, axis=1).max()) * 100)
-    return verdict(worst, GRIP_CM, f"sides {sorted(grips)}")
+def check_grip(c, source=None):
+    """Palms against their targets on the held frames; an old report-only take needs --source."""
+    reported = grips.reports(c.take)
+    missed = [f"{g['hand']} {g['frames'][0]}-{g['frames'][1]}: {g['palm_error_cm_max']} cm"
+              for g in reported if not g.get("ok", True)]
+    if missed:
+        return item("fail", max(g["palm_error_cm_max"] for g in reported), GRIP_CM,
+                    f"the retargeter could not reach: {'; '.join(missed)}")
+    try:
+        wanted = grips.targets(c.take, c.roles)
+        if wanted is None and reported and source is not None:
+            ref = source if isinstance(source, Motion) else Motion.load(source)
+            warp = c.take.meta.get("clean", {}).get("warp") or np.arange(c.take.frames)
+            found = grips.retime(grips.capture(ref, rig.Roles(ref)), warp)
+            D = rig.matrices(c.take.rot)
+            wanted = {}
+            for g in found:  # anchors are joints of the source: find them by name in this take
+                anchor = None if g["anchor"] is None else c.take.names.index(ref.names[g["anchor"]])
+                goal = g["local"] if anchor is None else c.take.pos[:, anchor] + np.einsum(
+                    "tab,tb->ta", D[:, anchor], g["local"])
+                wanted.setdefault(g["side"], np.full((c.take.frames, 3), np.nan))[g["held"]] = goal[g["held"]]
+    except ValueError as error:
+        return unknown(str(error))
+    if not wanted:
+        return unknown("the retargeter's grip report has no targets: give --source (the take before cleanup)"
+                       if reported else "the take carries no grip points (meta['grips'])")
+    errors = grips.errors(c.take.pos, c.roles, wanted)
+    if not errors:
+        return unknown("no frame is held")
+    return verdict(max(errors.values()), GRIP_CM, "worst per hand " + ", ".join(f"{s} {v} cm" for s, v in errors.items()))
 
 
 def check_honesty(c, kp2d):
@@ -348,14 +404,15 @@ def check_honesty(c, kp2d):
                    + str(take.meta.get("note", "")))
 
 
-def run(take, kp2d=None, source=None, keys=(), glb=None, clip=None, mapping=None, contacts=None):
+def run(take, kp2d=None, source=None, keys=(), glb=None, clip=None, mapping=None, contacts=None,
+        skeleton=None):
     """Return {"verdict": "PASS"|"FAIL"|"INCOMPLETE", "items": {name: item}}."""
     take.validate()
     c = Context(take, mapping, contacts)
     items = {"1_feet_still": check_slide(c), "2_ground": check_ground(c), "3_pops": check_pop(c),
-             "4_jitter": check_jitter(c), "5_joints": check_joints(c, glb, clip),
+             "4_jitter": check_jitter(c), "5_joints": check_joints(c, glb, clip, skeleton),
              "6_similarity": check_similarity(c, kp2d), "7_timing": check_timing(c, source, keys),
-             "8_weight": check_balance(c), "9_grip": check_grip(c), "10_honesty": check_honesty(c, kp2d)}
+             "8_weight": check_balance(c), "9_grip": check_grip(c, source), "10_honesty": check_honesty(c, kp2d)}
     states = [i["status"] for i in items.values()]
     overall = "FAIL" if "fail" in states else "INCOMPLETE" if "not-measurable" in states else "PASS"
     return {"verdict": overall, "frames": take.frames, "items": items}
@@ -369,7 +426,9 @@ def main(argv=None):
     ap.add_argument("--source", help="take before cleanup, for the timing check")
     ap.add_argument("--keys", default="", help="source:clip[,source:clip...]")
     ap.add_argument("--glb", help="exported clip, to run tools/audit/wren_motion_check.py")
-    ap.add_argument("--clip")
+    ap.add_argument("--clip", help="clip name (decides whether the audit applies the gait limits)")
+    ap.add_argument("--skeleton", help=".glb to export the take on for the audit (default: the take's own)")
+    ap.add_argument("--skid", type=skids.parse, default=[], help="intentional skids, foot:first:last[,...]")
     ap.add_argument("--map")
     ap.add_argument("--loop", action="store_true", help="the take is one cycle")
     ap.add_argument("--in-place", action="store_true", help="cycle on the spot: feet are judged on a moving ground")
@@ -379,7 +438,10 @@ def main(argv=None):
     contacts = Motion.load(a.contacts_from).contacts if a.contacts_from else None
     take = Motion.load(a.take)
     take.meta.update({k: True for k, on in (("loop", a.loop), ("in_place", a.in_place)) if on})
-    report = run(take, a.kp2d, a.source, keys, a.glb, a.clip, a.map, contacts)
+    if a.skid:
+        take.meta["skids"] = take.meta.get("skids", []) + a.skid
+    take.meta.setdefault("clip", a.clip or Path(a.take).stem)
+    report = run(take, a.kp2d, a.source, keys, a.glb, a.clip, a.map, contacts, a.skeleton)
     for name, i in report["items"].items():
         value = "" if i["value"] is None else f" {i['value']} (limit {i['limit']})"
         print(f"{i['status']:15s} {name:13s}{value}  {i['detail']}")
