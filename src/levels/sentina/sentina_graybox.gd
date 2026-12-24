@@ -69,6 +69,8 @@ func _ready() -> void:
 		_build_point(point)
 	for prop: Dictionary in layout.data["props"]:
 		_build_prop(prop["kind"], _vec(prop["at"]))
+	for placed: Dictionary in layout.data["models"]:
+		_build_model(placed)
 	_build_boat()
 	_build_wheel()
 	_build_water()
@@ -336,6 +338,21 @@ func _build_prop(kind: String, at: Vector3) -> void:
 			light.omni_range = 10.0
 			light.position = at + Vector3.UP
 			add_child(light)
+
+
+## A painted model of the plan, with its boxes to bump into: [x, y, z, side] is a cube and
+## [x, y, z, width, height, depth] a box, both in the space of the model.
+func _build_model(placed: Dictionary) -> void:
+	var model := SentinaProps.create(placed["model"])
+	model.position = _vec(placed["at"])
+	model.rotation_degrees.y = placed["turn"]
+	add_child(model)
+	for box: Array in placed["solids"]:
+		var size := Vector3(box[3], box[3], box[3])
+		if box.size() > 4:
+			size = Vector3(box[3], box[4], box[5])
+		var at := model.transform * Vector3(box[0], box[1], box[2])
+		_block((model.basis * size).abs(), at)
 
 
 func _build_boat() -> void:
