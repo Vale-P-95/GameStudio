@@ -21,3 +21,7 @@ La strada d'ingresso, il villaggio, la passerella S05 e la radura dell'hodag res
 
 - Posizioni da confrontare con i punti di interesse già in `stillmere_layout.json` (arene e percorso critico restano liberi).
 - Fluidità: un nucleo alla volta, con misura.
+
+## Arricchimento chiesto da Valerio (24/12/2026), tavola 6
+
+La palude tra i nuclei si riempie di piccole tracce di vita, non di altri villaggi: passerelle sulle pozze nere (percorso), canneti da taglio (materiale), nasse ed essiccatoio (cibo), barchini ormeggiati o affondati (traversata, bottino), riparo del pescatore (riposo), pali con lanterna (segnavia), carro e scheletro di chiatta nel fango (bottino), edicola di pietra, tronchi di salice come ponti. La parte a sud del villaggio tocca il tratto dei primi 15 minuti, che resta al lavoro su Stillmere.
