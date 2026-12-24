@@ -4,6 +4,7 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 
 ## Come si usa
 
+- **Come funzionano le tecniche e gli strumenti** sta in [TECNICHE.md](TECNICHE.md). Qui restano errori e correzioni.
 - **È il registro del know-how del progetto** (richiesta di Valerio, ribadita il 23/12/2026). Non raccoglie solo gli errori delle sessioni: ci va **ogni correzione che Valerio chiede** guardando il gioco, i video o le immagini. La riga si apre subito (`Aperto`), si completa con causa, soluzione e verifica, e si chiude quando il difetto non c'è più. Una strada provata e bocciata si scrive lo stesso, con il perché. Le lezioni riusabili vanno nelle sezioni in fondo.
 - **Ogni sessione registra qui i propri errori**, appena la causa è chiara, con una PR (o la propone al coordinatore). Non si cancellano righe: un errore risolto cambia stato.
 - **Un errore senza regola non è chiuso.** Se la soluzione è una regola, va in REGOLE.md e qui si indica il punto; se è solo una correzione una tantum, si scrive "nessuna regola" e perché.

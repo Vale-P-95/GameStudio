@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"twin_light_2"
+display_name = "Return jabs"
+damage = 1.0
+poise_damage = 1.0
+knockback = 0.3
+windup = 0.06
+active = 0.1
+recovery = 0.2
+hitstop = 0.025
+shake = 0.1
+stamina_cost = 1.0
+reach = 1.6
+hit_width = 0.9
+anim = &"twin_jabs"
+cancel_into_dodge = true
+part_bonus = 1.5
+trail_color = Color(0.12, 0.09, 0.06, 0.7)
+trail_life = 0.1

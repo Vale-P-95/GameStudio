@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"twin_stitch"
+display_name = "Stitch"
+damage = 2.0
+poise_damage = 1.6
+knockback = 0.8
+windup = 0.1
+active = 0.3
+recovery = 0.35
+hitstop = 0.06
+shake = 0.25
+stamina_cost = 2.5
+reach = 1.7
+hit_width = 1.0
+anim = &"twin_jabs"
+cancel_into_dodge = false
+heavy = true
+effect = &"stitch"
+part_bonus = 1.5
+trail_color = Color(0.12, 0.09, 0.06, 0.7)
+trail_life = 0.1
