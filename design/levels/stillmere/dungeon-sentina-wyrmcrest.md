@@ -137,3 +137,7 @@ Cosa la prova ha confermato e le scelte fatte costruendola:
 - Il dormitorio è a +2,4, così il fuoco di lettura resta asciutto anche con l'acqua alta.
 
 Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno sotto il ballatoio, montacarichi (per ora è un punto che porta all'approdo).
+
+### I primi meccanismi (24/12/2026)
+
+`tools/blender/sentina_mechanisms.py` scrive in `assets/art/3d/environments/sentina/` la ruota a pedana (14 m), i suoi cavalletti, la catena a secchi, il volantino delle chiuse e la barca (tavole 302 e 315), senza crediti. I GLB portano solo i nomi dei materiali: `SentinaProps` li veste nel gioco con copie delle superfici condivise (`sentina/textures/`, perché la cartella delle superfici non viene importata da Godot) e col contorno seppia. Foto: `production/qa/evidence/levels/sentina-meccanismi.jpg`.
