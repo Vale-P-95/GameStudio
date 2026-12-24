@@ -14,6 +14,14 @@ const KIT := "res://assets/art/3d/props/piccolo_popolo_kit/piccolo_popolo_kit.gl
 const THINGS := {"domovoj": "Domovoj", "klabautermann": "Caulker", "donna_muschio": "Moss"}
 ## The embers in the domovoj's pot, from the dweller's origin.
 const EMBERS := Vector3(-0.2, 0.2, 0.24)
+## Said when it greets Wren; the caulker spirit is only ever heard knocking in the hull.
+const VOICES := {
+	"domovoj": "res://audio/sfx/sfx_domovoj_voice_%02d.wav",
+	"donna_muschio": "res://audio/sfx/sfx_moss_woman_voice_%02d.wav",
+}
+const KNOCK := "res://audio/sfx/sfx_klabautermann_knock_%02d.wav"
+## Seconds between one round of knocks and the next.
+const KNOCK_EVERY := 11.0
 ## Metres at which it greets, and at which its clips and model stop.
 const GREETS_WITHIN := 4.0
 const AWAKE_WITHIN := 35.0
@@ -28,6 +36,8 @@ var night_only := false
 var _body: Node3D
 var _clips: AnimationPlayer
 var _greeted := false
+var _creature: String
+var _knock_in := 2.0
 var _clock: DayNightCycle
 
 
@@ -35,6 +45,7 @@ var _clock: DayNightCycle
 static func create(creature: String, at: Vector3, yaw_degrees: float) -> LittleDweller:
 	var dweller := LittleDweller.new()
 	dweller.name = creature.to_pascal_case()
+	dweller._creature = creature
 	dweller.position = at
 	dweller.rotation.y = deg_to_rad(yaw_degrees)
 	var model := (load(MODEL % [creature, creature]) as PackedScene).instantiate() as Node3D
@@ -95,6 +106,7 @@ func advance(delta: float, wren: Node3D, hour: float) -> void:
 	var out := not night_only or FairyRing.is_dance_hour(hour)
 	_body.visible = out and gap > shy_radius
 	_clips.active = _body.visible and gap < AWAKE_WITHIN
+	_knock(delta, out and gap < AWAKE_WITHIN)
 	if not _clips.active:
 		return
 	var near := gap < GREETS_WITHIN
@@ -108,9 +120,22 @@ func advance(delta: float, wren: Node3D, hour: float) -> void:
 		_greeted = true
 		_clips.play(BOW, BLEND)
 		_clips.queue(TALK)
+		if VOICES.has(_creature):
+			Sfx.play_at(self, global_position + Vector3.UP * 0.4, VOICES[_creature], 3.0)
 	elif not near and _greeted:
 		_greeted = false
 		_clips.play(IDLE, BLEND)
+
+
+## The knocks are how it is found: they go on while it hides.
+func _knock(delta: float, audible: bool) -> void:
+	if _creature != "klabautermann" or not audible:
+		return
+	_knock_in -= delta
+	if _knock_in > 0.0:
+		return
+	_knock_in = KNOCK_EVERY
+	Sfx.play_at(self, global_position, KNOCK, 6.0)
 
 
 func _hour() -> float:
