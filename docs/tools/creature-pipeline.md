@@ -354,6 +354,14 @@ corsa trascinata: corpo basso, testa che cade sul lato sano, appoggi più lunghi
 scivolano (3,18 / 3,77 / 2,07 / 3,85). Senza clip o senza valore resta l'andatura normale. Le pose vengono da `tired_run` (`clip_quadrupede.py`, `clip_tarantasio.py`) e da
 `marcia_*(corsa=True, stanco=True)` (`clip_incontri.py`); `applica_clip.py --aggiungi TiredRun` la aggiunge a un GLB finito. Prova: `test_a_worn_out_chase_limps`.
 
+**Guardare un duello a velocità normale.** `tools/film/combattimento_creature.tscn` mette Wren contro l'Hodag o il Tarantasio nello Stillmere, visti di lato (`vista=gioco` per la telecamera del gioco):
+`godot --path . --write-movie OUT.avi --fixed-fps 60 --resolution 1920x1080 res://tools/film/combattimento_creature.tscn -- creatura=hodag` (o `creatura=tarantasio`).
+Senza `--write-movie` stampa il registro di clip, attacchi e colpi. Le forzature (fase, postura, resa) sono scritte in testa allo script.
+
+**Quale attacco viene dopo.** `AttackSelector.next` non ripete la stessa mossa finché un'altra arriva a Wren. Con probabilità `CreatureData.follow_chance` (0,65) segue la catena
+del design (colonna "Poi" degli incontri, campo `follow_ups` di `AttackData`), altrimenti pesca fra le mosse a portata, le più forti più spesso. Un attacco nuovo va aggiunto alle catene.
+Prova: `test_attack_variety.gd`.
+
 **Zampe corte e pose basse.** `Settle(..., arm=(davanti, dietro))` cambia il braccio con cui testa e coda reagiscono, per i corpi piccoli.
 
 **Una clip per attacco.** In `[clips.attacchi.<movimento>]` si scrivono il nome, uguale ad `AttackData.id`, e i tempi di anticipazione, colpo e

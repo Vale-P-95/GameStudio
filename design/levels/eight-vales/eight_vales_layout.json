@@ -10415,6 +10415,818 @@
    "yaw": 224.7,
    "zone": "village",
    "s": 0.53
+  },
+  {
+   "k": "mountain_market_stall",
+   "x": 19.28,
+   "z": 6.14,
+   "yaw": -144.5,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_steamer_oven",
+   "x": 4.99,
+   "z": 4.13,
+   "yaw": 90.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_rice_sacks",
+   "x": 4.24,
+   "z": -12.56,
+   "yaw": 51.6,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_tea_tray",
+   "x": 9.0,
+   "z": -26.0,
+   "yaw": 180.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_parasol",
+   "x": 23.12,
+   "z": 5.79,
+   "yaw": -177.8,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_blue_awning",
+   "x": 26.27,
+   "z": 6.78,
+   "yaw": -142.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_sash_rolls",
+   "x": 18.5,
+   "z": 9.6,
+   "yaw": -144.5,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_noodle_rack",
+   "x": 15.61,
+   "z": -12.61,
+   "yaw": 105.9,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_glazed_jars",
+   "x": 15.12,
+   "z": -17.41,
+   "yaw": 94.4,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_water_yoke",
+   "x": 10.04,
+   "z": -12.79,
+   "yaw": 14.2,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_red_chest",
+   "x": 23.8,
+   "z": -37.4,
+   "yaw": 84.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_straw_cape",
+   "x": 12.92,
+   "z": -43.23,
+   "yaw": 180.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_coal_brazier",
+   "x": 15.62,
+   "z": -37.22,
+   "yaw": 0.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_incense_burner",
+   "x": 4.0,
+   "z": -50.0,
+   "yaw": 90.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_gong_stand",
+   "x": 14.0,
+   "z": -59.0,
+   "yaw": -77.3,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_tablet_rack",
+   "x": 6.2,
+   "z": -56.0,
+   "yaw": 73.3,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_wishing_tree",
+   "x": 21.73,
+   "z": 38.83,
+   "yaw": -118.8,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_slate_lantern",
+   "x": 4.6,
+   "z": 15.75,
+   "yaw": 100.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_standing_stone",
+   "x": -8.8,
+   "z": 52.0,
+   "yaw": -101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_ribbon_cairns",
+   "x": 13.6,
+   "z": 31.75,
+   "yaw": -118.8,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chime_post",
+   "x": -7.82,
+   "z": 48.65,
+   "yaw": -101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_flag_pole",
+   "x": 26.87,
+   "z": 44.41,
+   "yaw": -118.8,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_torch_post",
+   "x": -16.0,
+   "z": 70.0,
+   "yaw": 87.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_torch_post",
+   "x": -7.6,
+   "z": 86.0,
+   "yaw": -96.1,
+   "zone": "gorge"
+  },
+  {
+   "k": "mountain_flag_pole",
+   "x": 16.71,
+   "z": -60.69,
+   "yaw": -77.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_ribbon_cairns",
+   "x": 3.03,
+   "z": -84.43,
+   "yaw": -54.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_standing_stone",
+   "x": -14.0,
+   "z": -100.0,
+   "yaw": 74.1,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chime_post",
+   "x": 9.77,
+   "z": -105.02,
+   "yaw": -135.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_bowl_shelf",
+   "x": -28.04,
+   "z": -76.62,
+   "yaw": 5.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_pack_frame",
+   "x": 17.4,
+   "z": 132.16,
+   "yaw": -81.2,
+   "zone": "gorge"
+  },
+  {
+   "k": "mountain_coal_brazier",
+   "x": 22.88,
+   "z": 135.41,
+   "yaw": -105.3,
+   "zone": "gorge"
+  },
+  {
+   "k": "mountain_blossom_tree",
+   "x": 29.2,
+   "z": 36.0,
+   "yaw": -113.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_cloud_shrub",
+   "x": 3.37,
+   "z": -1.98,
+   "yaw": 67.8,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_cloud_shrub",
+   "x": 0.62,
+   "z": -44.93,
+   "yaw": 100.7,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_mound_shrub",
+   "x": -6.0,
+   "z": -1.0,
+   "yaw": -149.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_mound_shrub",
+   "x": 23.37,
+   "z": -15.98,
+   "yaw": -4.2,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_mound_shrub",
+   "x": -5.6,
+   "z": 44.0,
+   "yaw": -132.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_mound_shrub",
+   "x": 23.2,
+   "z": -70.0,
+   "yaw": -74.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_rock_blooms",
+   "x": 19.95,
+   "z": -5.22,
+   "yaw": 180.0,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_rock_blooms",
+   "x": 1.88,
+   "z": -32.12,
+   "yaw": 80.5,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_rock_blooms",
+   "x": -17.88,
+   "z": 58.12,
+   "yaw": 101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_plume_grass",
+   "x": -29.37,
+   "z": 0.03,
+   "yaw": 158.2,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_plume_grass",
+   "x": 34.0,
+   "z": 24.0,
+   "yaw": -87.1,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_plume_grass",
+   "x": -34.0,
+   "z": 66.0,
+   "yaw": 101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_plume_grass",
+   "x": 0.0,
+   "z": -90.0,
+   "yaw": -54.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_stump_sapling",
+   "x": -24.78,
+   "z": 58.97,
+   "yaw": 101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_stump_fern",
+   "x": -27.9,
+   "z": -79.58,
+   "yaw": 5.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_toadstools",
+   "x": -31.61,
+   "z": 57.79,
+   "yaw": 95.8,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_toadstools",
+   "x": -27.79,
+   "z": -73.05,
+   "yaw": 5.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_snow_patch",
+   "x": -11.62,
+   "z": -103.22,
+   "yaw": 74.1,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_snow_patch",
+   "x": 4.71,
+   "z": -104.69,
+   "yaw": -135.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_snow_patch",
+   "x": -15.37,
+   "z": -95.97,
+   "yaw": 74.1,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_crag_arch",
+   "x": -29.62,
+   "z": 62.94,
+   "yaw": 101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_ruin_tower",
+   "x": -20.7,
+   "z": 61.66,
+   "yaw": 101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_fallen_pieces",
+   "x": -7.2,
+   "z": 34.0,
+   "yaw": 297.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_ruin_wall_tree",
+   "x": -37.61,
+   "z": 62.8,
+   "yaw": 101.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_ruin_plinth",
+   "x": -9.0,
+   "z": 22.0,
+   "yaw": 17.8,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_ruin_wall_tree",
+   "x": 19.37,
+   "z": -97.42,
+   "yaw": -160.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_spring_basin",
+   "x": 30.0,
+   "z": 22.0,
+   "yaw": -87.1,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_sluice_cascade",
+   "x": -56.2,
+   "z": 70.45,
+   "yaw": 87.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_terrace_ledge",
+   "x": -36.61,
+   "z": -113.7,
+   "yaw": 74.1,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_ledge_steps",
+   "x": -29.77,
+   "z": -113.31,
+   "yaw": 72.9,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_crag_pinnacle",
+   "x": -29.2,
+   "z": -83.91,
+   "yaw": 317.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_crag_pinnacle",
+   "x": 44.2,
+   "z": 60.0,
+   "yaw": 95.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_crag_pinnacle",
+   "x": 21.92,
+   "z": -105.23,
+   "yaw": 232.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_snow_boulder",
+   "x": -16.29,
+   "z": -107.0,
+   "yaw": 10.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_snow_boulder",
+   "x": 16.81,
+   "z": -103.6,
+   "yaw": 147.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_snow_boulder",
+   "x": -31.8,
+   "z": 69.2,
+   "yaw": 285.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_snow_boulder",
+   "x": 36.76,
+   "z": 31.56,
+   "yaw": 62.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_fallen_pieces",
+   "x": 12.58,
+   "z": -100.94,
+   "yaw": 200.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -44.05,
+   "z": 253.78,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -42.9,
+   "z": 250.9,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -41.75,
+   "z": 248.02,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -40.6,
+   "z": 245.15,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -39.44,
+   "z": 242.27,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -38.29,
+   "z": 239.39,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -37.14,
+   "z": 236.51,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -35.99,
+   "z": 233.63,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -34.84,
+   "z": 230.75,
+   "yaw": 68.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -33.71,
+   "z": 227.67,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -36.84,
+   "z": 223.49,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -35.95,
+   "z": 220.52,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -35.06,
+   "z": 217.56,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -30.15,
+   "z": 215.79,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -29.25,
+   "z": 212.82,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -28.36,
+   "z": 209.85,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -27.47,
+   "z": 206.89,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -26.58,
+   "z": 203.92,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -25.69,
+   "z": 200.95,
+   "yaw": 73.3,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -24.8,
+   "z": 197.96,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -23.93,
+   "z": 194.98,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -23.07,
+   "z": 192.01,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -22.2,
+   "z": 189.03,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -21.33,
+   "z": 186.06,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -20.46,
+   "z": 183.08,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -19.59,
+   "z": 180.1,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -18.73,
+   "z": 177.13,
+   "yaw": 73.7,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -17.87,
+   "z": 174.28,
+   "yaw": 70.4,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -16.83,
+   "z": 171.36,
+   "yaw": 70.4,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -15.79,
+   "z": 168.43,
+   "yaw": 70.4,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -14.75,
+   "z": 165.51,
+   "yaw": 70.4,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -13.72,
+   "z": 162.59,
+   "yaw": 70.4,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chain_post",
+   "x": -12.68,
+   "z": 159.67,
+   "yaw": 70.4,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": 11.59,
+   "z": -1.86,
+   "yaw": 67.8,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": 29.59,
+   "z": -7.43,
+   "yaw": 20.6,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": 31.33,
+   "z": -12.25,
+   "yaw": 93.8,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": 29.57,
+   "z": -35.02,
+   "yaw": 86.2,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": 29.83,
+   "z": -38.01,
+   "yaw": 83.5,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": 30.18,
+   "z": -41.09,
+   "yaw": 83.5,
+   "zone": "village"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": -7.75,
+   "z": -56.04,
+   "yaw": 159.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": -23.47,
+   "z": -4.13,
+   "yaw": -21.8,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": -16.53,
+   "z": -3.21,
+   "yaw": 5.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": -13.44,
+   "z": -3.49,
+   "yaw": 5.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": -10.35,
+   "z": -3.77,
+   "yaw": 5.2,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": -10.57,
+   "z": 41.33,
+   "yaw": 47.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_red_rail",
+   "x": -3.44,
+   "z": 41.05,
+   "yaw": 21.5,
+   "zone": "vale"
   }
  ],
  "decks": [

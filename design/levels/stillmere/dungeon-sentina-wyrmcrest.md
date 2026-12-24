@@ -1,0 +1,151 @@
+# La Sentina di Wyrmcrest (The Bilge of Wyrmcrest)
+
+> **Stato: PROPOSTA (23/12/2026), chiesta da Valerio. Non è canone finché non la approva.**
+> Dungeon sotto la [rocca di Wyrmcrest](../../../assets/art/concept/environments/stillmere-rocca-wyrmcrest-concept.jpg) (S06 del [catalogo](../catalogo-strutture-e-oggetti.md)): nessun castello nuovo.
+> Fonti: [lore di Stillmere](../../narrative/lore-stillmere.md), [scena 9.4](../../narrative/act3-pulpwater-stillmere-script.md), [meccaniche](../../mechanics/meccaniche-di-gioco.md) §2 e §3, [livello di Stillmere](stillmere-level-design.md) §5.1, schede di Tarantasio e kappa nel [bestiario](../../bestiary/bestiario.md).
+> Tavole 301-324 (muse, 23/12/2026): [`assets/art/concept/environments/sentina-wyrmcrest/`](../../../assets/art/concept/environments/sentina-wyrmcrest/). Prompt e job: [registro dei prompt](../../../assets/ai-generated/prompts/dungeon-sentina-wyrmcrest-2026-12-23.md).
+
+## 1. L'idea
+
+Il motto della casata è **ONCE IS PROOF**: il drago è stato ucciso una volta, e basta. Sotto il castello, però, la casata **aggotta il lago ogni notte da quattrocento anni**, come si vuota la sentina di una barca che perde. Nessuno che creda alla propria prova farebbe girare una ruota tutte le notti.
+
+- **Fantasia del giocatore:** leggere l'acqua. Il dungeon si capisce guardando a che altezza è il lago.
+- **Cosa si scopre senza testi obbligatori:** le tacche di gesso di ogni notte, gli scudi ridipinti (il drago vivo, poi il santo, poi il cavaliere, poi solo la testa), i letti dei turni, la spilla col serpente girata verso la coperta.
+- **Cosa non decide:** chi fermò il drago. Le due versioni restano entrambe possibili, come nel bestiario.
+- **Nessuna magia oltre all'inchiostro vivo:** tutto è legno, ferro, corda e acqua.
+
+## 2. Quando
+
+Gioco completo, **capitolo 9, tra la scena 9.3 e la 9.4**: il drago è tornato nel lago, l'acqua sale, la ruota non ce la fa più. Wren scende perché sotto c'è gente. Si esce dal camino della sala grande e parte la scena 9.4 già scritta: la scelta sull'hodag non cambia. Durata stimata (non ancora provata): 45-60 minuti.
+
+## 3. La regola del dungeon: tre altezze d'acqua
+
+Un solo livello per tutto il dungeon, cambiato dai tre volantini della Galleria delle chiuse. Ogni parete ha la riga di marea, così l'altezza si legge ovunque.
+
+| Acqua | Apre | Chiude o rischia |
+|---|---|---|
+| **Bassa** | porte basse, fondo delle vasche, cunicoli | il fango scoperto libera il fiato di febbre; barche in secca |
+| **Media** | guadi (65% di velocità) e passaggi normali | niente di nuovo: è lo stato sicuro |
+| **Alta** | le barche salgono fino ai ballatoi e fanno da gradino | porte basse allagate; si nuota (stamina, doppia per Wren) |
+
+## 4. Pianta
+
+Misure a scala di Wren (1,70 m): porte di almeno 1,4 × 2,4 m, passaggi di almeno 3 m, soffitti di almeno 3,5 m, stanze da almeno 6 × 6 m (la camera sta a 4 m, minimo 2,2). Niente doppio salto: si sale con scale, barche e secchi; si scavalca fino a 1,2 m.
+
+| # | Stanza | Cosa si fa | Misure | Ritmo (0-1) |
+|---|---|---|---|---|
+| 1 | **Porta dell'approdo** (ingresso dal molo) | si impara la riga di marea | 10 × 8 m | insegna 0,1 |
+| 2 | **Scala bagnata** | discesa; quattrocento anni di tacche | pozzo 12 m, scala 3 m | riposo 0,1 |
+| 3 | **Dormitorio dei turni** | fuoco di lettura (salvataggio) | 18 × 7 m | riposo 0,1 |
+| 4 | **Sala della ruota** (centro) | si incontra chi cammina nella ruota | 24 × 24 × 18 m | vista 0,3 |
+| 5 | **Galleria delle chiuse** | i tre volantini, prima prova sicura | 16 × 14 m, vasca 10 m | insegna 0,4 |
+| 6 | **Pozzo del kappa** (ramo nord) | kappa incastrato nella griglia: patto o lotta | 14 m di diametro | prova 0,5 |
+| 7 | **Sala di sotto** (ramo est, facoltativo) | gli scudi e il registro di casa di Ilda | 22 × 10 m | riposo 0,2 |
+| 8 | **Volte della febbre** | nebbia: aprire sfiatatoi o bruciare canne | 3 campate, passerella 3 m | prova 0,7 |
+| 9 | **La ruota in fuga** (boss) | la sala 4, con l'acqua che impazzisce | 24 m | culmine 1,0 |
+| 10 | **La Gola** | la grande chiusa, l'occhio del drago | 12 × 30 m | rilascio 0,2 |
+| 11 | **Camino della sala grande** | uscita e scorciatoia | scala 3 m | 0 |
+
+```text
+                    [11 Camino]  <- sala grande del castello
+                         |
+[1 Approdo] - [2 Scala] - [3 Dormitorio] - [4 RUOTA] - [5 Chiuse] - [6 Kappa]
+                                              |   \
+                                    [7 Sala di sotto] [8 Febbre] - [10 La Gola]
+```
+
+**Scorciatoie:** il montacarichi a secchi (4 → 1) si sblocca alla prima visita della ruota; la barca lasciata sotto il ballatoio (5 → 4) resta con l'acqua alta; il camino (3 → sala grande) si apre dall'interno e resta aperto.
+
+**Porte e chiavi:** non ci sono chiavi. Si passa con l'altezza dell'acqua, con il peso (montacarichi) e con la presa del kappa (*River grip*).
+
+| Passaggio | Richiede |
+|---|---|
+| 5 → 6 | acqua **alta** (barca fino al ballatoio) |
+| 6 → porta sommersa | promessa del kappa, oppure *River grip* |
+| 4 → 7 | acqua **bassa** (porta bassa) |
+| 4 → 8 | acqua **bassa** e porta sommersa del pozzo aperta |
+| 8 → 10 | ruota riparata (boss battuto) |
+
+## 5. Enigmi
+
+1. **La barca e il ballatoio** (stanza 5): alzare l'acqua per salire. Si sbaglia senza danno.
+2. **Il prezzo del fango** (4 → 7 e 8): abbassare apre la porta ma libera la febbre; si torna sugli sfiatatoi già visti.
+3. **La promessa** (stanza 6): inchino, cetriolo, liberazione. Il kappa mantiene la parola e apre la porta sott'acqua (è il suo mito). La lotta resta possibile e la porta si apre con la presa.
+4. **Il vento** (stanza 8): aprire i portelli in ordine perché il cono d'aria accompagni fino all'uscita.
+
+## 6. Incontri
+
+Nessuna creatura inventata e nessuna creatura contro il suo mito. Sanguisughe, anguille e fiato di febbre sono pericoli d'ambiente; il kappa è l'unica creatura, con il modello che esiste già. L'hodag di guardia resta fuori, alla porta, come da sceneggiatura.
+
+## 7. Boss: la ruota in fuga
+
+È una macchina, quindi il boss è **non letale per natura**: il piolo del freno si spezza e la ruota di 14 m corre da sola.
+
+| Fase | Domanda al giocatore | Mosse, con segnale → finestra | Come si passa |
+|---|---|---|---|
+| 1 | leggere il ritmo | pale che spazzano (cigolio → 1,2 s dopo il passaggio); secchio che si rovescia (ombra a terra → pozza per 3 s) | spezzare i due perni del freno |
+| 2 | usare l'acqua | il livello sale e scende da solo (campana della catena → nuovo livello in 4 s); i secchi diventano piattaforme | raggiungere il volantino sul ballatoio e fermare l'acqua alta |
+| 3 | unire le due | la ruota esce dal cuscinetto e ara il pavimento (schianto → 2 s incagliata); nebbia dalla grata | piantare la pertica a gancio nel tamburo, tirando con *River grip* |
+
+Regole: gli attacchi da schivare brillano di rosso inchiostro, il cambio di fase arriva a fine giro, c'è sempre una via di almeno 3 m, lo studio fatto prima (tacche della ruota nella stanza 4) accorcia la fase 1. Se si muore si riparte dalla fase raggiunta.
+
+## 8. La Gola e la scelta
+
+Davanti alla grande chiusa il Tarantasio guarda, non attacca. **Proposta facoltativa** (da approvare con la trama): lasciare la leva chiusa (la casata continua ad aggottare, ma ora sapendo con chi) oppure aprirla (il lago riprende la sua altezza, la Sala di sotto si allaga e si visita a nuoto, i canali dei barcaioli si alzano). Senza approvazione, la stanza resta un momento di silenzio.
+
+## 9. Ricompense
+
+| Cosa | Dove | A cosa serve |
+|---|---|---|
+| Registro di casa di Lady Ilda (già citato nella [lore](../../narrative/lore-stillmere.md): «Read in the full game, at the keep») | 7 | lore |
+| Piombo a serpente | 7 | innesto per le armi in asta |
+| Pertica col gancio | dopo il boss | pezzo per la famiglia in asta |
+| Cappuccio di tela cerata dei turni | 3, a fine dungeon | aspetto di Wren |
+| Montacarichi e camino | 4 e 11 | scorciatoie che restano |
+
+## 10. Le tavole
+
+| Tema | Tavole |
+|---|---|
+| Castello fuori (lati, ore, dettagli), fedele al concept approvato | 322, 323, 321 |
+| Ingressi: porta dell'approdo, camino della sala grande | 305 (a sinistra), 324 |
+| Sezione e pianta | 301, 320 |
+| Stanze 2-5 | 306, 307, 302, 308 |
+| Stanze 6-8 e 10 | 309, 303, 310, 319, 311, 312 |
+| Boss e scena di Ilda | 313, 318 |
+| Kit, meccanismi, arredi, ricompense | 314, 315, 316, 317 |
+
+La parte destra della 305 (sala gotica) è superata dalla 324. Il grafo delle stanze con le tre altezze è stato controllato con la prova di raggiungibilità della skill `level-design`: tutte le stanze si raggiungono, il boss si chiude e da ogni stato si torna al fuoco di lettura.
+
+## 11. Da decidere con le altre sessioni
+
+- **Trama:** Lady Ilda cammina di notte nella ruota (tavola 318). È l'idea più forte e tocca il suo personaggio: serve l'approvazione. L'alternativa è un turno di barcaioli che pagano così il pedaggio.
+- **Trama:** il nome (*The Bilge*) va in `nomi.md` solo se approvato; la leva della Gola (§8).
+- **Meccaniche:** l'acqua a tre altezze è una regola nuova, locale al dungeon; il prototipo va fatto in grigio prima di modellare.
+- **Prototipo:** misure da verificare col controller reale (skill `level-design`, test del salto).
+- **Art direction:** le tavole sono concept, non modelli 3D; il 3D parte solo dopo la scelta di Valerio.
+
+## 12. La versione in grigio (23/12/2026)
+
+Scena `src/levels/sentina/sentina_graybox.tscn` (si avvia dall'editor con F6; muoversi come sempre, «interagisci» per volantini e leve). Misure in `src/levels/sentina/data/sentina_layout.json`. La prova `tests/integration/levels/test_sentina_walkthrough.gd` fa percorrere a Wren vera tutto il percorso, dall'approdo al camino.
+
+Cosa la prova ha confermato e le scelte fatte costruendola:
+
+- Acqua a -2,3 (bassa), -0,1 (media), +2,0 (alta) rispetto al pavimento della sala della ruota; cambia in 3 s dopo 1 s di campana.
+- Con l'acqua media le porte basse sono chiuse dall'architrave (Wren a galla non ci passa sotto).
+- La barca sta accanto al volantino ALTA: si tira la leva e si sale a bordo mentre suona la campana.
+- Il dormitorio è a +2,4, così il fuoco di lettura resta asciutto anche con l'acqua alta.
+
+Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno sotto il ballatoio, montacarichi (per ora è un punto che porta all'approdo).
+
+### I primi meccanismi (24/12/2026)
+
+`tools/blender/sentina_mechanisms.py` scrive in `assets/art/3d/environments/sentina/` la ruota a pedana (14 m), i suoi cavalletti, la catena a secchi, il volantino delle chiuse e la barca (tavole 302 e 315), senza crediti. I GLB portano solo i nomi dei materiali: `SentinaProps` li veste nel gioco con copie delle superfici condivise (`sentina/textures/`, perché la cartella delle superfici non viene importata da Godot) e col contorno seppia. Foto: `production/qa/evidence/levels/sentina-meccanismi.jpg`.
+
+### La rocca, la porta dell'approdo e il camino (24/12/2026)
+
+- Modelli in Blender (`tools/blender/sentina_castle.py`, base comune `tools/blender/sentina_model.py`): `castle.glb` (rupe, mura, torri, mastio, portone, ponte, approdo orientale, scarichi), `water_gate.glb` e `hearth.glb`. Tavole 305, 314, 321-324.
+- La porta dell'approdo e il camino sono già nella versione in grigio. La rocca è un modello a sé: entra in scena quando il livello si collega a Stillmere.
+- Il soffitto della sala grande passa da 12 a 15,5 m per la cappa del camino.
+- Evidenza: `production/qa/evidence/levels/sentina-rocca.jpg`.
+- Da rifinire: ponte e rupe contro il terreno vero di Stillmere, fluidità (rocca 231 mila triangoli, senza livelli di dettaglio).

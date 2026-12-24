@@ -35,7 +35,7 @@ static func create(row: Dictionary, player_layer: int) -> CollectibleSpot:
 	collider.position.y = 0.8
 	spot.add_child(collider)
 	spot._build_look(String(row["model"]))
-	spot._motes = _make_motes()
+	spot._motes = make_motes()
 	spot.add_child(spot._motes)
 	return spot
 
@@ -52,7 +52,7 @@ func on_found() -> void:
 		visible = false
 
 
-static func _make_motes() -> CPUParticles3D:
+static func make_motes() -> CPUParticles3D:
 	var glow := Gradient.new()
 	glow.set_color(0, Color(1.0, 0.86, 0.45, 1.0))
 	glow.set_color(1, Color(1.0, 0.7, 0.2, 0.0))

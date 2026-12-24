@@ -51,7 +51,7 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 
 ### Stato dei modelli (21/12/2026)
 
-- Armi: i 35 pezzi rifatti con `assets/art/3d/weapons/scripts/build_weapon_parts_v2.py` (PR 221).
+- Armi: i 35 pezzi rifatti con `assets/art/3d/weapons/scripts/build_weapon_parts_v2.py` (PR 221), e di nuovo il 23/12/2026 insieme ai 16 innesti con `build_weapon_parts_v3.py` (confronto in `production/qa/evidence/armi-v3/`).
 - Oggetti rapidi: rifatti con `assets/art/3d/props/quick_tools/build_quick_tools_v2.py`.
 - Outfit: `assets/art/3d/characters/wren/scripts/build_outfit_v2.py` aggiunge cintura da scrivano, bracciali allacciati, mantellina a scaglie, mantella cerata, parabracci di canne, corda e galleggiante, scialle di lana e lanterna di corno, e rifà cappello cerato, berretto di pelliccia e maschera. Ogni outfit li monta come accessori (`src/resources/equipment/outfits/`): giacca rilegata con cintura e bracciali; Fever con mantellina, maschera e bracciali; Water con mantella, cappello, parabracci, corda; Cold con scialle, berretto e lanterna.
 - Corretto l'orientamento degli accessori: l'offset nei `.tres` era la rotazione di riposo dell'osso invece della sua inversa. Su testa e bacino lo scarto era piccolo (5 e 30 gradi), sugli avambracci era evidente. Ora lo script stampa l'offset giusto.
@@ -67,6 +67,10 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 - Volto e luce (22/12/2026): il viso scuro nelle foto di prova dipendeva dalla scena, che illumina Wren da dietro con poca luce ambiente. La pelle della texture è chiara: sulle guance 171, 113, 95 nel look di base e 207, 136, 105 su Narrows, contro 209, 135, 103 del concept illuminato. Con il preset `morning_hodag` di Stillmere il viso è luminoso. I primi piani si fanno con `tools/godot/capture_face.gd ... day`. Prova: `production/qa/evidence/wren-volto/09-volti-luce-stillmere-e-concept.jpg`.
 - Sopracciglia di Cedar Deep, Narrows e Scrivenhold (22/12/2026): nella base il disegno era spostato rispetto al rilievo e restava un bordo chiaro. `scripts/head_from_base/brow_colour.py` colora il rilievo lungo il suo spigolo, senza toccare la texture.
 - Accessori dei nuovi look (22/12/2026): tre dei nove concept sono in 3D e montati sul loro outfit: cappuccio di Cedar Deep (`acc_cedar_cowl`), cappello cerato di Narrows (`acc_narrows_hat`), cartella di Scrivenhold (`acc_scriven_case`). Metodo D-051, texture 4K. Prova: `production/qa/evidence/wren-look-nuovi/04-tre-accessori-in-gioco.jpg`. Gli altri sei restano concept finchè Valerio non ha visto questi (`assets/art/concept/characters/wren/accessori/`).
+
+## Nuovi vestiti di base (23/12/2026, approvati)
+
+Il cappotto chiaro di base non convince Valerio, che chiede alternative che non falsino le proporzioni del corpo. Sei proposte aderenti, senza volumi su busto e spalle e con le gambe libere, in due tavole: `assets/art/concept/characters/wren/vestiti-base/`. 1 giacca corta ocra, 2 farsetto allacciato, 3 tunica incrociata, 4 maglione con imbracatura, 5 giacca con due code, 6 casacca da palude. Valerio le ha approvate entrambe (23/12) e vuole il 3D da zero: proporzioni e struttura in [wren-proporzioni-nuovo-3d.md](wren-proporzioni-nuovo-3d.md). Il cappotto attuale resta come provvisorio.
 
 ## Modelli 3D dai concept (21/12/2026, sostituiscono quelli da script)
 

@@ -1,0 +1,148 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://t7843l86vhj"
+path="res://.godot/imported/wpn_stillmere_warden_spear.glb-c6740e901c0447ee4e1a261332a2cc1b.scn"
+
+[deps]
+
+source_file="res://assets/art/3d/weapons/regional/wpn_stillmere_warden_spear.glb"
+dest_files=["res://.godot/imported/wpn_stillmere_warden_spear.glb-c6740e901c0447ee4e1a261332a2cc1b.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"M_redwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redwood.tres"
+},
+"M_wardstone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/wardstone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/wardstone.tres"
+},
+"M_gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/gold.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/gold.tres"
+},
+"M_hemp": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
+},
+"M_greenhide": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/greenhide.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/greenhide.tres"
+},
+"M_redcord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redcord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redcord.tres"
+},
+"M_copper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/copper.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/copper.tres"
+},
+"M_wardscale": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/wardscale.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/wardscale.tres"
+},
+"M_resin": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/resin.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/resin.tres"
+},
+"M_bone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bone.tres"
+},
+"M_barkcord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
+},
+"M_oldbone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/oldbone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/oldbone.tres"
+},
+"M_darkfeather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/darkfeather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/darkfeather.tres"
+},
+"M_greenfeather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/greenfeather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/greenfeather.tres"
+},
+"M_gilttip": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/gilttip.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/gilttip.tres"
+},
+"M_vermilion": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
+},
+"M_reed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/reed.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/reed.tres"
+},
+"M_wardbone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/wardbone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/wardbone.tres"
+},
+"M_mossrag": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossrag.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/mossrag.tres"
+},
+"M_wardsteel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/wardsteel.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/wardsteel.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

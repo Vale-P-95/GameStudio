@@ -15,12 +15,21 @@ func before_test() -> void:
 	await PhysicsTicks.run(self, 5)
 
 
-func test_active_weapon_model_rides_in_the_hand() -> void:
-	var models := _player.weapon_pivot.get_children().filter(
-		func(n: Node) -> bool: return n.is_in_group(WeaponVisual.GROUP)
-	)
-	assert_int(models.size()).is_equal(1)
+func test_active_weapon_model_rides_in_the_hand_once_drawn() -> void:
+	var held := func() -> Array:
+		return _player.weapon_pivot.get_children().filter(
+			func(n: Node) -> bool:
+				return n.is_in_group(WeaponVisual.GROUP) and not n.is_queued_for_deletion()
+		)
+	# Wren starts with free hands: the weapon comes out when the player asks.
+	assert_int(held.call().size()).is_equal(0)
 	assert_bool(_player.weapon_pivot.get_node("PoleMesh").visible).is_false()
+	_player.weapon_drawn = true
+	await PhysicsTicks.run(self, 2)
+	assert_int(held.call().size()).is_equal(1)
+	_player.weapon_drawn = false
+	await PhysicsTicks.run(self, 2)
+	assert_int(held.call().size()).is_equal(0)
 
 
 func test_switching_moves_the_other_pole_to_the_back() -> void:

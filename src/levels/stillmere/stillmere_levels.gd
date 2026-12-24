@@ -18,7 +18,68 @@ const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 const CLEAR_MODULE := 3.0
 const CLEAR_HOUSE := 6.0
 ## The low walls of the shrine are mossy: rocks and ferns grow right against them (concept 03).
-const CLEAR_WALL: Dictionary[String, float] = {"marsh_retain_250": 1.2}
+const CLEAR_WALL: Dictionary[String, float] = {
+	"marsh_lamp_hanging": 1.0,
+	"marsh_lamp_crook": 1.2,
+	"marsh_candle_raft": 0.6,
+	"marsh_fire_bowl": 1.6,
+	"marsh_post_notched": 0.8,
+	"marsh_heron_totem": 1.2,
+	"marsh_shell_chime": 1.0,
+	"marsh_marker_stakes": 0.9,
+	"marsh_tether_stump": 1.2,
+	"marsh_offering_basket": 1.0,
+	"marsh_offering_boats": 1.0,
+	"marsh_offering_box": 1.4,
+	"marsh_stone_cairn": 1.2,
+	"marsh_wish_willow": 1.4,
+	"marsh_retain_250": 1.2,
+	"marsh_crag": 3.6,
+	"marsh_step_slabs": 1.8,
+	"marsh_peat_bank": 3.0,
+	"marsh_menhir": 2.2,
+	"marsh_stump_hollow": 2.2,
+	"marsh_log_bridge": 2.4,
+	"marsh_snag": 1.8,
+	"marsh_loosestrife": 0.8,
+	"marsh_fungus_log": 2.0,
+	"marsh_weir": 1.4,
+	"marsh_arch_ruin": 3.0,
+	"marsh_sunk_roof": 3.0,
+	"marsh_hull_ribs": 3.0,
+	"marsh_old_posts": 1.4,
+	"marsh_sluice": 1.8,
+	"marsh_reed_mat": 2.2,
+	"marsh_wattle": 1.6,
+	"marsh_path_litter": 2.0,
+}
+## Distance where the small scenery pieces stop being drawn; the ones left out read from afar.
+const SEEN_UNTIL: Dictionary[String, float] = {
+	"marsh_lamp_crook": 130,
+	"marsh_candle_raft": 110,
+	"marsh_fire_bowl": 170,
+	"marsh_post_notched": 170,
+	"marsh_shell_chime": 150,
+	"marsh_marker_stakes": 170,
+	"marsh_tether_stump": 130,
+	"marsh_offering_basket": 120,
+	"marsh_offering_boats": 100,
+	"marsh_offering_box": 110,
+	"marsh_stone_cairn": 130,
+	"marsh_step_slabs": 140,
+	"marsh_stump_hollow": 150,
+	"marsh_loosestrife": 120,
+	"marsh_fungus_log": 110,
+	"marsh_weir": 150,
+	"marsh_reed_mat": 120,
+	"marsh_wattle": 130,
+	"marsh_path_litter": 100,
+	"marsh_peat_bank": 190,
+	"marsh_log_bridge": 190,
+	"marsh_old_posts": 190,
+	"marsh_hull_ribs": 220,
+	"marsh_sluice": 220,
+}
 ## Length in metres of the modules people walk on, laid along their local Z.
 const DECKS: Dictionary[String, float] = {
 	"marsh_pier_4": 4.0,
@@ -173,6 +234,8 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			parts.append(mesh)
 			if level + 1 < LOD_RANGES.size():
 				mesh.visibility_range_end = LOD_RANGES[level + 1]
+			else:
+				mesh.visibility_range_end = SEEN_UNTIL.get(piece, 0.0)
 			if level == 0:
 				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			elif level == 1:

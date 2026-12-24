@@ -50,6 +50,9 @@ const WET_PIECES: Array[String] = [
 	"hold_cobbles_400_b",
 	"hold_kerb_400",
 	"hold_paving_grey",
+	"hold_flags_400",
+	"hold_flags_400_b",
+	"hold_square_inlay",
 	"hold_grand_stairs",
 	"hold_stair_block_160",
 	"hold_stair_block_320",
@@ -81,6 +84,7 @@ func _exit_tree() -> void:
 func _init() -> void:
 	# The streets are narrow: a shorter reach of the shadows is lighter and finer.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	shadow_distance = 120.0
 	layout_path = DATA_DIR + "scrivenhold_layout.json"
 	heightmap_path = DATA_DIR + "scrivenhold_height.r16"

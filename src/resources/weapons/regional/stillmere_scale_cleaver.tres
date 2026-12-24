@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="1"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/blade.tres" id="2"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_serpent_blade.tres" id="3"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_short_oak.tres" id="4"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_waxed_cord.tres" id="5"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_stillmere_scale_cleaver.glb" id="6"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Stillmere scaled cleaver"
+family = ExtResource("2")
+head = ExtResource("3")
+haft = ExtResource("4")
+binding = ExtResource("5")
+hero_scene = ExtResource("6")
+hero_head = ExtResource("3")
+hero_haft = ExtResource("4")
+hero_binding = ExtResource("5")
+trail_span = Vector2(0.15, 0.7)

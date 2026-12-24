@@ -521,6 +521,9 @@ msgstr "Reeds it is."
 msgid "Sit at the table"
 msgstr "Sit at the table"
 
+msgid "Turn the cloak"
+msgstr "Turn the cloak"
+
 msgid "The little hammer"
 msgstr "The little hammer"
 
@@ -1216,6 +1219,87 @@ msgstr "Added to the notebook: {name}"
 
 msgid "UI.COLL.FAMILY_DONE"
 msgstr "All the {name} of Stillmere are in the notebook."
+
+msgid "UI.HUD.OPEN_CHEST"
+msgstr "{key}  Open the chest"
+
+msgid "UI.HUD.OPEN_STALL"
+msgstr "{key}  Look at the weapons for sale"
+
+msgid "UI.ARMS.FOUND"
+msgstr "Found: {name}. Choose it at the bench of a refuge"
+
+msgid "UI.ARMS.COINS"
+msgstr "+{count} coins"
+
+msgid "UI.ARMS.THANKS"
+msgstr "Those who live with it thank you: +{count} coins"
+
+msgid "Woodcutters' bow"
+msgstr "Woodcutters' bow"
+
+msgid "Leather sling"
+msgstr "Leather sling"
+
+msgid "Punt pole"
+msgstr "Punt pole"
+
+msgid "UI.ARMS.STALL"
+msgstr "Weapon stall"
+
+msgid "UI.ARMS.RACK"
+msgstr "Weapon rack"
+
+msgid "UI.ARMS.OPEN"
+msgstr "Choose the weapons"
+
+msgid "UI.ARMS.PURSE"
+msgstr "Coins: {coins}"
+
+msgid "UI.ARMS.COUNT"
+msgstr "Weapons found: {count}"
+
+msgid "UI.ARMS.PRICE"
+msgstr "{name}  ·  {price} coins"
+
+msgid "UI.ARMS.FREE"
+msgstr "{name}  ·  a gift"
+
+msgid "UI.ARMS.OWNED"
+msgstr "{name}  ·  yours"
+
+msgid "UI.ARMS.BUNDLE"
+msgstr "From those who told you of the creature: {list}"
+
+msgid "UI.ARMS.DISCOUNT"
+msgstr "The complete pages of this land lower the price of the finest pieces."
+
+msgid "UI.ARMS.FREE_PIECE"
+msgstr "Every page of this land is complete: one of the finest pieces is a gift."
+
+msgid "UI.ARMS.SLOT_1"
+msgstr "First weapon: {name}"
+
+msgid "UI.ARMS.SLOT_2"
+msgstr "Second weapon: {name}"
+
+msgid "UI.ARMS.SLOT_SLING"
+msgstr "Sling: {name}"
+
+msgid "UI.ARMS.NONE"
+msgstr "none"
+
+msgid "UI.ARMS.NUMBERS"
+msgstr "Damage {damage} ({hit})  ·  Balance {posture}  ·  Reach {reach}%  ·  Pace {speed}%"
+
+msgid "UI.ARMS.SLASH"
+msgstr "cut"
+
+msgid "UI.ARMS.PIERCE"
+msgstr "point"
+
+msgid "UI.ARMS.BLUNT"
+msgstr "blow"
 
 msgid "UI.HUD.TAKE_KEEPSAKE"
 msgstr "{key}  Pick up: {name}"
@@ -1984,3 +2068,459 @@ msgstr "\"...if it answers you in your own voice, do not ask it the way.\""
 
 msgid "COLL.CD_PAGE_KEEPER.HINT"
 msgstr "A hollow in the west that repeats what you say."
+
+msgid "Stillmere iron-shod spear"
+msgstr "Stillmere iron-shod spear"
+
+msgid "Eight Vales iron-shod spear"
+msgstr "Eight Vales iron-shod spear"
+
+msgid "Floe iron-shod spear"
+msgstr "Floe iron-shod spear"
+
+msgid "Stillmere bill halberd"
+msgstr "Stillmere bill halberd"
+
+msgid "Eight Vales bill halberd"
+msgstr "Eight Vales bill halberd"
+
+msgid "Floe bill halberd"
+msgstr "Floe bill halberd"
+
+msgid "Stillmere hay fork"
+msgstr "Stillmere hay fork"
+
+msgid "Eight Vales hay fork"
+msgstr "Eight Vales hay fork"
+
+msgid "Floe hay fork"
+msgstr "Floe hay fork"
+
+msgid "Stillmere reed spear"
+msgstr "Stillmere reed spear"
+
+msgid "Eight Vales reed spear"
+msgstr "Eight Vales reed spear"
+
+msgid "Floe reed spear"
+msgstr "Floe reed spear"
+
+msgid "Stillmere boathook"
+msgstr "Stillmere boathook"
+
+msgid "Eight Vales boathook"
+msgstr "Eight Vales boathook"
+
+msgid "Floe boathook"
+msgstr "Floe boathook"
+
+msgid "Stillmere scaled cleaver"
+msgstr "Stillmere scaled cleaver"
+
+msgid "Eight Vales scaled cleaver"
+msgstr "Eight Vales scaled cleaver"
+
+msgid "Floe scaled cleaver"
+msgstr "Floe scaled cleaver"
+
+msgid "Stillmere cane blade"
+msgstr "Stillmere cane blade"
+
+msgid "Eight Vales cane blade"
+msgstr "Eight Vales cane blade"
+
+msgid "Floe cane blade"
+msgstr "Floe cane blade"
+
+msgid "Stillmere sickle"
+msgstr "Stillmere sickle"
+
+msgid "Eight Vales sickle"
+msgstr "Eight Vales sickle"
+
+msgid "Floe sickle"
+msgstr "Floe sickle"
+
+msgid "Stillmere bone-hafted knife"
+msgstr "Stillmere bone-hafted knife"
+
+msgid "Eight Vales bone-hafted knife"
+msgstr "Eight Vales bone-hafted knife"
+
+msgid "Floe bone-hafted knife"
+msgstr "Floe bone-hafted knife"
+
+msgid "Stillmere cleaver"
+msgstr "Stillmere cleaver"
+
+msgid "Eight Vales cleaver"
+msgstr "Eight Vales cleaver"
+
+msgid "Floe cleaver"
+msgstr "Floe cleaver"
+
+msgid "Stillmere beam mallet"
+msgstr "Stillmere beam mallet"
+
+msgid "Eight Vales beam mallet"
+msgstr "Eight Vales beam mallet"
+
+msgid "Floe beam mallet"
+msgstr "Floe beam mallet"
+
+msgid "Stillmere binder's mallet"
+msgstr "Stillmere binder's mallet"
+
+msgid "Eight Vales binder's mallet"
+msgstr "Eight Vales binder's mallet"
+
+msgid "Floe binder's mallet"
+msgstr "Floe binder's mallet"
+
+msgid "Stillmere paper pestle"
+msgstr "Stillmere paper pestle"
+
+msgid "Eight Vales paper pestle"
+msgstr "Eight Vales paper pestle"
+
+msgid "Floe paper pestle"
+msgstr "Floe paper pestle"
+
+msgid "Stillmere root club"
+msgstr "Stillmere root club"
+
+msgid "Eight Vales root club"
+msgstr "Eight Vales root club"
+
+msgid "Floe root club"
+msgstr "Floe root club"
+
+msgid "Stillmere stone hammer"
+msgstr "Stillmere stone hammer"
+
+msgid "Eight Vales stone hammer"
+msgstr "Eight Vales stone hammer"
+
+msgid "Floe stone hammer"
+msgstr "Floe stone hammer"
+
+msgid "Stillmere cask mallet"
+msgstr "Stillmere cask mallet"
+
+msgid "Eight Vales cask mallet"
+msgstr "Eight Vales cask mallet"
+
+msgid "Floe cask mallet"
+msgstr "Floe cask mallet"
+
+msgid "Stillmere threshing flail"
+msgstr "Stillmere threshing flail"
+
+msgid "Eight Vales threshing flail"
+msgstr "Eight Vales threshing flail"
+
+msgid "Floe threshing flail"
+msgstr "Floe threshing flail"
+
+msgid "Stillmere spiked flail"
+msgstr "Stillmere spiked flail"
+
+msgid "Eight Vales spiked flail"
+msgstr "Eight Vales spiked flail"
+
+msgid "Floe spiked flail"
+msgstr "Floe spiked flail"
+
+msgid "Stillmere netted stone"
+msgstr "Stillmere netted stone"
+
+msgid "Eight Vales netted stone"
+msgstr "Eight Vales netted stone"
+
+msgid "Floe netted stone"
+msgstr "Floe netted stone"
+
+msgid "Stillmere bell flail"
+msgstr "Stillmere bell flail"
+
+msgid "Eight Vales bell flail"
+msgstr "Eight Vales bell flail"
+
+msgid "Floe bell flail"
+msgstr "Floe bell flail"
+
+msgid "Stillmere three-stick flail"
+msgstr "Stillmere three-stick flail"
+
+msgid "Eight Vales three-stick flail"
+msgstr "Eight Vales three-stick flail"
+
+msgid "Floe three-stick flail"
+msgstr "Floe three-stick flail"
+
+msgid "Stillmere harpoon"
+msgstr "Stillmere harpoon"
+
+msgid "Eight Vales harpoon"
+msgstr "Eight Vales harpoon"
+
+msgid "Floe harpoon"
+msgstr "Floe harpoon"
+
+msgid "Stillmere reel grapnel"
+msgstr "Stillmere reel grapnel"
+
+msgid "Eight Vales reel grapnel"
+msgstr "Eight Vales reel grapnel"
+
+msgid "Floe reel grapnel"
+msgstr "Floe reel grapnel"
+
+msgid "Stillmere chain hook"
+msgstr "Stillmere chain hook"
+
+msgid "Eight Vales chain hook"
+msgstr "Eight Vales chain hook"
+
+msgid "Floe chain hook"
+msgstr "Floe chain hook"
+
+msgid "Stillmere bone hook"
+msgstr "Stillmere bone hook"
+
+msgid "Eight Vales bone hook"
+msgstr "Eight Vales bone hook"
+
+msgid "Floe bone hook"
+msgstr "Floe bone hook"
+
+msgid "Stillmere boat anchor"
+msgstr "Stillmere boat anchor"
+
+msgid "Eight Vales boat anchor"
+msgstr "Eight Vales boat anchor"
+
+msgid "Floe boat anchor"
+msgstr "Floe boat anchor"
+
+msgid "Stillmere twin sickles"
+msgstr "Stillmere twin sickles"
+
+msgid "Eight Vales twin sickles"
+msgstr "Eight Vales twin sickles"
+
+msgid "Floe twin sickles"
+msgstr "Floe twin sickles"
+
+msgid "Stillmere binder's awls"
+msgstr "Stillmere binder's awls"
+
+msgid "Eight Vales binder's awls"
+msgstr "Eight Vales binder's awls"
+
+msgid "Floe binder's awls"
+msgstr "Floe binder's awls"
+
+msgid "Stillmere binder's knives"
+msgstr "Stillmere binder's knives"
+
+msgid "Eight Vales binder's knives"
+msgstr "Eight Vales binder's knives"
+
+msgid "Floe binder's knives"
+msgstr "Floe binder's knives"
+
+msgid "Stillmere sail needles"
+msgstr "Stillmere sail needles"
+
+msgid "Eight Vales sail needles"
+msgstr "Eight Vales sail needles"
+
+msgid "Floe sail needles"
+msgstr "Floe sail needles"
+
+msgid "Stillmere wire cutters"
+msgstr "Stillmere wire cutters"
+
+msgid "Eight Vales wire cutters"
+msgstr "Eight Vales wire cutters"
+
+msgid "Floe wire cutters"
+msgstr "Floe wire cutters"
+
+msgid "Stillmere chisels"
+msgstr "Stillmere chisels"
+
+msgid "Eight Vales chisels"
+msgstr "Eight Vales chisels"
+
+msgid "Floe chisels"
+msgstr "Floe chisels"
+
+msgid "Stillmere pruning hooks"
+msgstr "Stillmere pruning hooks"
+
+msgid "Eight Vales pruning hooks"
+msgstr "Eight Vales pruning hooks"
+
+msgid "Floe pruning hooks"
+msgstr "Floe pruning hooks"
+
+msgid "Stillmere corded knives"
+msgstr "Stillmere corded knives"
+
+msgid "Eight Vales corded knives"
+msgstr "Eight Vales corded knives"
+
+msgid "Floe corded knives"
+msgstr "Floe corded knives"
+
+msgid "Stillmere staff sling"
+msgstr "Stillmere staff sling"
+
+msgid "Eight Vales staff sling"
+msgstr "Eight Vales staff sling"
+
+msgid "Floe staff sling"
+msgstr "Floe staff sling"
+
+msgid "Stillmere strap sling"
+msgstr "Stillmere strap sling"
+
+msgid "Eight Vales strap sling"
+msgstr "Eight Vales strap sling"
+
+msgid "Floe strap sling"
+msgstr "Floe strap sling"
+
+msgid "Stillmere reed sling"
+msgstr "Stillmere reed sling"
+
+msgid "Eight Vales reed sling"
+msgstr "Eight Vales reed sling"
+
+msgid "Floe reed sling"
+msgstr "Floe reed sling"
+
+msgid "Stillmere shell sling"
+msgstr "Stillmere shell sling"
+
+msgid "Eight Vales shell sling"
+msgstr "Eight Vales shell sling"
+
+msgid "Floe shell sling"
+msgstr "Floe shell sling"
+
+msgid "Stillmere sack sling"
+msgstr "Stillmere sack sling"
+
+msgid "Eight Vales sack sling"
+msgstr "Eight Vales sack sling"
+
+msgid "Floe sack sling"
+msgstr "Floe sack sling"
+
+msgid "Stillmere tall bow"
+msgstr "Stillmere tall bow"
+
+msgid "Eight Vales tall bow"
+msgstr "Eight Vales tall bow"
+
+msgid "Floe tall bow"
+msgstr "Floe tall bow"
+
+msgid "Stillmere recurve bow"
+msgstr "Stillmere recurve bow"
+
+msgid "Eight Vales recurve bow"
+msgstr "Eight Vales recurve bow"
+
+msgid "Floe recurve bow"
+msgstr "Floe recurve bow"
+
+msgid "Stillmere wrapped bow"
+msgstr "Stillmere wrapped bow"
+
+msgid "Eight Vales wrapped bow"
+msgstr "Eight Vales wrapped bow"
+
+msgid "Floe wrapped bow"
+msgstr "Floe wrapped bow"
+
+msgid "Stillmere horn bow"
+msgstr "Stillmere horn bow"
+
+msgid "Eight Vales horn bow"
+msgstr "Eight Vales horn bow"
+
+msgid "Floe horn bow"
+msgstr "Floe horn bow"
+
+msgid "Stillmere dark bow"
+msgstr "Stillmere dark bow"
+
+msgid "Eight Vales dark bow"
+msgstr "Eight Vales dark bow"
+
+msgid "Floe dark bow"
+msgstr "Floe dark bow"
+
+msgid "Stillmere hunting crossbow"
+msgstr "Stillmere hunting crossbow"
+
+msgid "Eight Vales hunting crossbow"
+msgstr "Eight Vales hunting crossbow"
+
+msgid "Floe hunting crossbow"
+msgstr "Floe hunting crossbow"
+
+msgid "Stillmere light crossbow"
+msgstr "Stillmere light crossbow"
+
+msgid "Eight Vales light crossbow"
+msgstr "Eight Vales light crossbow"
+
+msgid "Floe light crossbow"
+msgstr "Floe light crossbow"
+
+msgid "Stillmere linden crossbow"
+msgstr "Stillmere linden crossbow"
+
+msgid "Eight Vales linden crossbow"
+msgstr "Eight Vales linden crossbow"
+
+msgid "Floe linden crossbow"
+msgstr "Floe linden crossbow"
+
+msgid "Stillmere crank crossbow"
+msgstr "Stillmere crank crossbow"
+
+msgid "Eight Vales crank crossbow"
+msgstr "Eight Vales crank crossbow"
+
+msgid "Floe crank crossbow"
+msgstr "Floe crank crossbow"
+
+msgid "Stillmere carved crossbow"
+msgstr "Stillmere carved crossbow"
+
+msgid "Eight Vales carved crossbow"
+msgstr "Eight Vales carved crossbow"
+
+msgid "Floe carved crossbow"
+msgstr "Floe carved crossbow"
+
+msgid "Stillmere lever crossbow"
+msgstr "Stillmere lever crossbow"
+
+msgid "Eight Vales lever crossbow"
+msgstr "Eight Vales lever crossbow"
+
+msgid "Floe lever crossbow"
+msgstr "Floe lever crossbow"
+
+msgid "Floe wrecker's pick"
+msgstr "Floe wrecker's pick"
+
+msgid "Stillmere warden's spear"
+msgstr "Stillmere warden's spear"

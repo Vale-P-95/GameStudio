@@ -19,3 +19,4 @@ stamina_cost = 0.0
 reach = 30.0
 cooldown = 6.0
 aim_cutoff = 0.0
+follow_ups = Array[StringName]([&"h_flood_voice", &"h_fist_sweep"])
