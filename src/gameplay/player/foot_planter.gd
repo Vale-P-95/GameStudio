@@ -320,7 +320,8 @@ func _track(
 	height = clampf(height, -max_drop, max_raise)
 	var blend := 1.0 if _fresh else 1.0 - exp(-ground_rate * delta)
 	leg.height = lerpf(leg.height, height, blend)
-	leg.normal = leg.normal.slerp(normal.normalized(), blend).normalized()
+	# Not slerp: between almost equal normals its axis is not always a unit vector for the engine.
+	leg.normal = leg.normal.lerp(normal.normalized(), blend).normalized()
 
 
 ## The walkable ground under the foot at `at`, or an empty Dictionary.
