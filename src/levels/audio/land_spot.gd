@@ -3,6 +3,12 @@
 class_name LandSpot
 extends AudioStreamPlayer3D
 
+## Places of the marsh with their own sound [x, z]: the peat bog, the lock house
+## and the bell tower that stands in the lake.
+const PEAT_BOG := Vector2(-30.0, 268.0)
+const LOCK_HOUSE := Vector2(116.0, 223.0)
+const BELL_TOWER := Vector2(-112.0, -84.0)
+
 ## Seconds of rest between two plays, picked at random in this range. Both at
 ## zero means the stream loops without rest.
 @export var pause_min := 0.0
@@ -46,6 +52,31 @@ static func add_shrine(parent: Node, at: Vector3) -> void:
 	spot.max_distance = 30.0
 	spot.position = at
 	parent.add_child(spot)
+
+
+## The peat bog, the lock house and the drowned bell of Stillmere.
+static func add_marsh(parent: Node, height_at: Callable, water_level: float) -> void:
+	var places := {
+		"PeatBog": [PEAT_BOG, 30.0, load("res://audio/ambience/amb_peat_bog_01.ogg")],
+		"LockHouse": [LOCK_HOUSE, 28.0, load("res://audio/ambience/amb_lock_house_01.ogg")],
+		"DrownedBell":
+		[BELL_TOWER, 110.0, Sfx.takes("res://audio/sfx/sfx_drowned_bell_%02d.wav", 1.02)],
+	}
+	for key: String in places:
+		var at: Vector2 = places[key][0]
+		var reach: float = places[key][1]
+		var spot := LandSpot.new()
+		spot.name = key
+		spot.stream = places[key][2]
+		spot.unit_size = reach / 6.0
+		spot.max_distance = reach
+		var ground: float = height_at.call(at.x, at.y)
+		spot.position = Vector3(at.x, maxf(ground, water_level) + 2.0, at.y)
+		if key == "DrownedBell":
+			# It strikes now and then, and carries over the water.
+			spot.pause_min = 25.0
+			spot.pause_max = 60.0
+		parent.add_child(spot)
 
 
 ## Water lapping at four points of the edge of a lake ellipse (`c`, `a`, `b`).

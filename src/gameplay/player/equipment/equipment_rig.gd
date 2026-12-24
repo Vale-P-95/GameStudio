@@ -336,6 +336,9 @@ func _on_weapon_drawn_changed(drawn: bool) -> void:
 		return
 	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
 	var wait := animator.gestures.play(drawn) if animator != null else 0.0
+	var sounds := player.get_node_or_null("PlayerSounds") as PlayerSounds
+	if sounds != null:
+		sounds.weapon_moved(drawn, wait)
 	_swap_serial += 1
 	_swap_pending = wait > 0.0
 	if not _swap_pending:
@@ -674,6 +677,9 @@ func _swap_sling(aiming: bool) -> void:
 	_sling_serial += 1
 	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
 	var wait := animator.gestures.reach_hip() if aiming and animator != null else 0.0
+	var sounds := player.get_node_or_null("PlayerSounds") as PlayerSounds
+	if sounds != null:
+		sounds.sling_moved(aiming, wait)
 	if wait <= 0.0:
 		show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
 		return

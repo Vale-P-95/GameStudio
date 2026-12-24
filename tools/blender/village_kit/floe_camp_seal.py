@@ -48,6 +48,12 @@ def floe_sea_ice_c(R):
     """Lastra staccata a otto lati, 4 m: tappa fra un campo e l'altro, con l'acqua attorno."""
     mb = MB(); _sea(mb, R, [(2.0*math.cos(math.radians(45*i+22.5))*k, 2.0*math.sin(math.radians(45*i+22.5))*k) for i, k in enumerate((1.04, .96, 1.08, .92, 1.0, 1.08, .94, 1.02))], ((-1.7, .2, -12), (.8, 1.5, 250)), ((.6, -.8, .45), (-.8, .7, .35)))
     return mb, [((-1.7, -1.25, SEA_LOW), (1.7, 1.25, SEA_TOP)), ((-1.25, -1.7, SEA_LOW), (1.25, 1.7, SEA_TOP))]
+def floe_sea_ice_field(R):
+    """La banchisa del campo dei cacciatori, un solo lastrone frastagliato di circa 21 x 19 m, piano calpestabile a +0,35 m."""
+    mb = MB()
+    out = [(-11, -.5), (-9.5, -5), (-6, -8.4), (-1, -9.2), (3, -7.6), (7, -8.5), (10.2, -5), (9.5, -2.2), (11.6, -1.7), (11.7, 1.7), (10.0, 2.4), (8, 6.5), (4, 8.8), (0, 8.2), (-4.5, 9.5), (-9, 8), (-10.5, 4)]
+    _sea(mb, R, out, ((-10.2, .4, 6), (9.6, -3.0, 172), (-3.5, 8.8, 268), (2.4, -8.0, 96), (7.0, 6.4, 225)), ((-7.5, 5.6, .9), (6.8, -5.4, .8), (-6.6, -6.2, .65), (5.6, 6.0, .5), (8.6, .8, .45), (-2.0, 7.4, .55), (1.6, -6.4, .4)))
+    return mb, [((-8.6, -6.8, SEA_LOW), (8.2, 6.8, SEA_TOP)), ((-10.2, -3.8, SEA_LOW), (-8.6, 5.0, SEA_TOP)), ((8.2, -3.6, SEA_LOW), (9.6, 4.6, SEA_TOP)), ((-5.0, 6.8, SEA_LOW), (2.0, 8.0, SEA_TOP)), ((-5.6, -8.2, SEA_LOW), (-1.0, -6.8, SEA_TOP))]
 def floe_ice_brittle(R):
     """Pericolo: modulo di 4 x 4 m gia' rotto in pezzi, con l'acqua nera e il chiarore turchese nelle fessure. Stesso piano dei moduli (+0,35 m): il gioco lo fa cedere."""
     mb = MB(); j = lambda: R.uniform(-.35, .35); G = {(i, k): (i*4/3-2+(j() if 0 < i < 3 else 0), k*4/3-2+(j() if 0 < k < 3 else 0)) for i in range(4) for k in range(4)}
@@ -179,4 +185,4 @@ def floe_shore_ramp(R):
     return mb, []
 
 
-FLOE_CAMP_SEAL = {n_: no_skirt(f_) for n_, f_ in (("floe_rib_shelter", floe_rib_shelter), ("floe_fishing_hole", floe_fishing_hole), ("floe_harpoon_sheaf", floe_harpoon_sheaf), ("floe_umiak_upturned", floe_umiak_upturned), ("floe_rag_post", floe_rag_post), ("floe_ice_crack", floe_ice_crack), ("floe_ice_brittle", floe_ice_brittle), ("floe_sea_ice_a", floe_sea_ice_a), ("floe_sea_ice_b", floe_sea_ice_b), ("floe_sea_ice_c", floe_sea_ice_c), ("floe_shore_ramp", floe_shore_ramp))}
+FLOE_CAMP_SEAL = {n_: no_skirt(f_) for n_, f_ in (("floe_rib_shelter", floe_rib_shelter), ("floe_fishing_hole", floe_fishing_hole), ("floe_harpoon_sheaf", floe_harpoon_sheaf), ("floe_umiak_upturned", floe_umiak_upturned), ("floe_rag_post", floe_rag_post), ("floe_ice_crack", floe_ice_crack), ("floe_ice_brittle", floe_ice_brittle), ("floe_sea_ice_a", floe_sea_ice_a), ("floe_sea_ice_b", floe_sea_ice_b), ("floe_sea_ice_c", floe_sea_ice_c), ("floe_shore_ramp", floe_shore_ramp), ("floe_sea_ice_field", floe_sea_ice_field))}

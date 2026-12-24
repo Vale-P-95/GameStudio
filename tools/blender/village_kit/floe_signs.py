@@ -51,7 +51,7 @@ def floe_bell_tree(R):
     for x, zz, L_ in ((-.30, z-.05, .30), (.36, z+.02, .34)): fl_branch(mb, R, [(x*.4, .05, z-.3), (x, .08, zz), (x*1.55, .10, zz+L_*.6)], .055, .034)
     for p, ax in (((-.12, 0, z+1.04), (0, 0, 1)), ((.04, 0, z+1.90), (0, 0, 1)), ((.48, -.02, z+2.11), (1, 0, .4))): fl_lash(mb, p, ax, .155 if p[0] < .3 else .10, 7, .020)
     bell(mb, R, (.46, -.03, z+2.05), .19, .10, glow=True); chime(mb, R, (.82, -.04, z+2.18), 3, .42, .10)
-    cord(mb, [Vector((.95, -.04, z+2.22)), Vector((.95, -.04, z+1.30))], .010, FL_NAVY); painted(mb, M_BONE, lambda: (ball(mb, R, (.95, -.04, z+1.24), .075, TUSK, n=9), ball(mb, R, (.95, -.04, z+1.13), .055, TUSK, n=8)))
+    cord(mb, [Vector((.95, -.04, z+2.22)), Vector((.95, -.04, z+1.30))], .010, FL_NAVY); fl_tassel(mb, R, (.95, -.04, z+1.32), .42)
     cord(mb, sag((-.62, 0, z+1.34), (-.12, -.12, z+1.02), .22), .016, FL_NAVY); fl_tassel(mb, R, (-.62, -.03, z+1.32), .52)
     ice_block(mb, R, Vector((-.20, -.02, z+1.88)), Vector((1, 0, 0)), Vector((0, -1, 0)), Vector((-.5, 0, 1)).normalized(), .12, .08, .42, 1.0)
     return mb, [((-.9, -.9, 0), (.9, .9, 1.5), 'rot', 0)]

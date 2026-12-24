@@ -108,7 +108,7 @@ def p_tray_rack(R, w=1.5, n=5, d=.60, gap=.34, fills=('tea', 'tea', 'kaki', 'tea
     for k in range(n):
         z = .22+gap*k; [pole(mb, R, (-w/2-.08, y, z), (w/2+.08, y, z), .016, c, .04) for y in (-.04, -d/2, -d+.04)]; [lash(mb, (sx*w/2, y, z), .028, (0, 0, 1), 3, .006) for sx in (-1, 0, 1) for y in (-.04, -d+.04)]; [flat_basket(mb, R, x, -d/2, z+.018, min(.31, w/4-.03), fills[(k+i) % len(fills)]) for i, x in enumerate((-w/4, w/4))]
     return mb
-def p_mat(R, w=1.9, d=.95, edge=JADEV):
+def p_silk_mat(R, w=1.9, d=.95, edge=JADEV):
     """Stuoia di paglia con bordo di seta."""
     mb = MB(); n = round(d/.022); mb_quad(mb, [(-w/2, -d/2, .006), (w/2, -d/2, .006), (w/2, d/2, .006), (-w/2, d/2, .006)], '#C9B47A'); [box(mb, R, (0, -d/2+d*(i+.5)/n, .013), (w-.10, d/n*.88, .010), R.choice(('#D9C58A', '#CDB87A', '#C2AD6E', '#E0CE98')), 0, bev=.003) for i in range(n)]
     for sx in (-1, 1): box(mb, R, (sx*(w/2-.035), 0, .014), (.075, d, .014), edge, 1, bev=.004); [soft(mb, (sx*(w/2-.035), -d/2+d*(i+.5)/9, .020), (.028, .028, .006), '#D9B45A', 2, 0, 7, 4) for i in range(9)]
@@ -120,7 +120,7 @@ def p_paper_screen(R, n=3, w=.62, h=1.62, wood='#5E3A24', paint=True):
         a = 22*sg
         with put(mb, x, y, 0, a):
             [box(mb, R, (q, 0, h/2+.03), (.045, .036, h), wood, 2, bev=.007) for q in (.0225, w-.0225)]; [box(mb, R, (w/2, 0, z), (w, .036, .05), wood, 0, bev=.007) for z in (.07, .46, h)]; box(mb, R, (w/2, 0, .265), (w-.07, .016, .36), '#7A4E30', 0, bev=.004)
-            soft_card(mb, .04, w-.04, .48, h-.02, -.002, '#F2E8D0')
+            box(mb, R, (w/2, 0, (h+.46)/2), (w-.08, .008, h-.50), '#F2E8D0', 0, bev=.001)
             [box(mb, R, (w*(j+1)/4, 0, (h+.46)/2), (.010, .022, h-.48), wood, 2, bev=.002) for j in range(3)]; [box(mb, R, (w/2, 0, .48+(h-.5)*(j+1)/6), (w-.07, .022, .010), wood, 0, bev=.002) for j in range(5)]
             if paint:
                 P = [(w*.05, -.016, .52+.12*i), (w*.4, -.016, .82+.10*i), (w*.7, -.016, 1.02+.12*i), (w*.95, -.016, 1.12+.10*i)]; tube(mb, P, .010, .004, '#5E4434', 5, PLASTER, 4)
@@ -140,7 +140,7 @@ def p_silk_rack(R, w=1.7, h=1.85):
         with put(mb, x, -.535, h-.40): drape(mb, .40, L, q, 0, 0, 2, .020, x*9); 
         [soft(mb, (x+dx, -.575, h-.40-L*t), (.032, .010, .032), tuple_hex(q, 1.5), 2, 0, 7, 5) for t in (.2, .45, .7, .9) for dx in (-.11, .02, .13)]
     return mb
-def gear(mb, R, r, w, n, col='#7E5636', spokes=6, pegs='#A8804E', hub=.10):
+def tooth_gear(mb, R, r, w, n, col='#7E5636', spokes=6, pegs='#A8804E', hub=.10):
     """Ruota dentata di legno sul piano XZ, asse lungo Y."""
     k = 24
     for q, rr in ((-1, r), (1, r)): pass
@@ -153,7 +153,7 @@ def gear(mb, R, r, w, n, col='#7E5636', spokes=6, pegs='#A8804E', hub=.10):
 def p_mill_gear(R, r=1.02):
     """Ruota grande del mulino sull'albero che entra dal muro, coi denti nella lanterna verticale."""
     mb = MB(); z = 1.32
-    with put(mb, 0, -.62, z): gear(mb, R, r, .17, 28)
+    with put(mb, 0, -.62, z): tooth_gear(mb, R, r, .17, 28)
     log(mb, R, (0, 0, z), (0, -1.18, z), .13, .13, '#6E4A30', wob=0, seg=1, n=10) if False else tube(mb, [(0, .02, z), (0, -1.20, z)], .125, col='#6E4A30', n=12, reg=W_PAINT[1], k=1); [ring_rod(mb, (0, y, z), .135, .014, IRONC, 20, 'y') for y in (-.12, -.36, -.92, -1.12)]
     [box(mb, R, (sx*.17, -1.16, z/2-.06), (.16, .16, z-.12), '#7A5030', 2, bev=.02) for sx in (-1, 1)]; box(mb, R, (0, -1.16, z-.19), (.56, .20, .14), '#6E4628', 0, bev=.02); box(mb, R, (0, -1.16, .06), (.90, .26, .12), '#6E4628', 0, bev=.02); return mb
 def p_millstones(R, h=.74):
@@ -191,7 +191,7 @@ def p_stair_head(R, w=.95, L=1.55, h=.92, wood='#7A4E2C'):
     e = .05; A, B_, C, D_ = (L/2, -w/2-e), (-L/2-e, -w/2-e), (-L/2-e, w/2+e), (L/2, w/2+e); rail(A, B_); rail(B_, C); rail(C, D_); [(box(mb, R, (*p, h/2+.05), (.10, .10, h+.12), wood, 2, bev=.016), soft(mb, (*p, h+.10), (.10, .10, .10), wood, 2.2, 0, 12, 8)) for p in (A, B_, C, D_)]; return mb
 def vale_mats(rm, R, x, y, nx, ny, edge=JADEV, a=0):
     for i in range(nx):
-        for j in range(ny): rm.put(p_mat(R, 1.80, .90, edge), x+(i-(nx-1)/2)*1.83, y+(j-(ny-1)/2)*.93, 0, 0, solid=False)
+        for j in range(ny): rm.put(p_silk_mat(R, 1.80, .90, edge), x+(i-(nx-1)/2)*1.83, y+(j-(ny-1)/2)*.93, 0, 0, solid=False)
 def flower_pot(rm, R, F, g, t, out, col, s=1.3, k=1.5): m = MB(); plant(m, R, 0, 0, 0, s, col, k); on_wall(rm, F, g, m, t, out=out, solid=.7)
 def rice_basket(rm, F, R, g, t, out=.34, fill='#E8D9A8', lid=True, r=.24): on_wall(rm, F, g, p_rice_basket(R, r, .30, lid, fill), t, out=out, solid=.85)
 def cushions(rm, R, x, y, rx, ry, angs, cols):
