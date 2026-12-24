@@ -210,6 +210,10 @@ func restock() -> void:
 	_player.belt.refill()
 	if gathering != null:
 		gathering.regrow()
+	var keys: Array[String] = []
+	for node in get_tree().get_nodes_in_group(Machine.GROUP):
+		keys.append((node as Machine).key)
+	GameSession.machines.rested(keys)
 
 
 ## Opens the binder's bench over the game.
