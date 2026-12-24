@@ -51,11 +51,11 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 
 ## Il cortile del Grande Archivio (tavole 195, 200, 202, 205; 23 dicembre 2026)
 
-Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cortile della tavola 205: lastricato a grandi lastre bagnate con le righe color ceralacca, medaglione col libro aperto sul timpano, stendardi, lanterne a muro, cippi col sigillo e, contro i muri, il cantiere (impalcature, scale, castello di travi, gru a calcatrice, casse e risme). Il lampione di tutta la città è ora quello della tavola 200. Pezzi in `tools/blender/village_kit/chancery.py`, posa in `archive_yard` (`gen_city.py`).
+Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cortile della tavola 205: lastricato a grandi lastre bagnate con le righe color ceralacca, medaglione col libro aperto sul portale, stendardi, lanterne a muro, cippi col sigillo e, contro i muri, il cantiere (impalcature, scale, castello di travi, gru a calcatrice, casse e risme). Il lampione di tutta la città è ora quello della tavola 200. Pezzi in `tools/blender/village_kit/chancery.py`, posa in `archive_yard` (`gen_city.py`).
 
 **Arena.** Il centro resta libero tra le due file di lampioni (circa 36 × 28 m; prima si contavano 46 × 28 m da muro a muro). La sessione dei combattimenti lo tenga presente.
 
-**Ancora diverso dal concept:** le facciate sono di mattone caldo e non di calcare chiaro (materiali condivisi), e il corpo centrale è il palazzo di prima, non la torre a contrafforti.
+**Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,45). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
 
 ## 5. Verifiche
 
