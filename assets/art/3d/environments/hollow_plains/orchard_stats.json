@@ -1,0 +1,50 @@
+{
+ "dry_fountain": {
+  "triangoli": [
+   42090,
+   12912,
+   4372
+  ],
+  "misure_m": [
+   7.6,
+   2.62,
+   8.31
+  ]
+ },
+ "cloth_pergola": {
+  "triangoli": [
+   32880,
+   9672,
+   1632
+  ],
+  "misure_m": [
+   6.55,
+   2.9,
+   4.24
+  ]
+ },
+ "cloth_posts": {
+  "triangoli": [
+   19040,
+   5363,
+   875
+  ],
+  "misure_m": [
+   4.83,
+   1.56,
+   1.0
+  ]
+ },
+ "orchard_fruit": {
+  "triangoli": [
+   20800,
+   9048,
+   36
+  ],
+  "misure_m": [
+   6.08,
+   5.09,
+   6.16
+  ]
+ }
+}
