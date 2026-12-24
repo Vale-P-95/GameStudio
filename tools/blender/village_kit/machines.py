@@ -9,6 +9,71 @@ SLATE, VERMIL, BRONZE, BRONZEG, INKBLUE, STONEG = '#6C7FA3', '#C8452F', '#B98C48
 HIDEW, FNIGHT, BONEC, SNOWC, THATCHC, RUSTC = '#DCD6C4', '#2F4C7A', '#D9D2BC', '#EEF4F8', '#C9A961', '#8A5A3A'
 
 
+# ---- materiali veri (superfici 4K condivise): il colore di ogni pezzo dice di che cosa e' fatto ----
+MATTERS = json.load(open(f"{HERE}/../../../src/levels/machines/materials.json"))
+_COLOURS = {
+    'ink': '#0E0C18 #12101A #15141C #1A1A22 #4A4652 #6A6670',
+    'iron': '#4A4A52 #2E2E36 #4A4E5C #5A5E6A #6B7182', 'rust': '#8A5A3A',
+    'brass': '#E3B75C #B98C48 #9A7A3C #C9A06A', 'verdigris': '#5E9C86', 'mirror': '#D9C48E', 'glass': '#8FD6E6 #9FD0DA',
+    'stone': '#C9C4B8 #BDB8AC #D4CFC2 #B5AD98 #A8A08C #BFB7A2 #96907E #8E8C86 #9A978F #84827C #A8A49A #6C7FA3 #A9A49C #B4AFA6 #8E8A88 #A39E98',
+    'paint': '#7E8F5A #8A9A62 #C8452F #A63A2C #2F4C7A #294470 #3A5A8A #3E4E9A #566E9C #2E3A5A',
+    'coral': '#D2674A #2F7F86',
+    'canvas': '#A08C50 #E2B668 #D99A4E #E8C47A #C9783E #DCD6C4', 'bone': '#D9D2BC #EADFC8 #F2EBDA #FFFFFF',
+    'snow': '#EEF4F8', 'ice': '#CFE7F2 #E6F4FA #B8DAEC', 'moss': '#86A83E #A3BD4C #6F9436',
+    'rope': '#C9AD78 #8C6A3C #8C7A44 #7A6A3A #B59A58', 'thatch': '#C9A961',
+    'fire': '#FFB04A #7FE0A0',                                                                          # restano le celle accese dell'atlante
+}
+COLOUR_OF = {tuple(round(q, 4) for q in hx(h, b)): m for m, hs in _COLOURS.items() for h in hs.split() for b in (.80, .55)}
+MATTER_ON, MATTER_SLOT = [False], {}
+for _name in MATTERS:
+    _m = bpy.data.materials.new(f"m_{_name}"); MATTER_SLOT[_name] = len(MATS); MATS.append(_m)
+
+
+def matter_of(mb, r0):
+    """La materia di una faccia: dal colore del pezzo, o dalla cella dell'atlante se non e' tinto. None = resta l'atlante."""
+    t = getattr(mb, 't', None)
+    if t is not None:
+        m = COLOUR_OF.get(tuple(round(q, 4) for q in t), 'wood')
+        return None if m == 'fire' else m
+    u, v = r0
+    inside = lambda r: r[0]-.01 <= u <= r[0]+r[2]+.01 and r[1]-.01 <= v <= r[1]+r[3]+.01
+    if inside(FIRE): return None
+    if any(inside(r) for r in list(S_NAT)+list(S_PAINT)): return 'rock'
+    if inside(IRON): return 'iron'
+    if inside(THATCH): return 'thatch'
+    return 'wood'
+
+
+def _box_uv(world, size):
+    """Proiezione a scatola in metri; l'asse U segue il lato piu' lungo della faccia (venatura per il lungo)."""
+    n = Vector()
+    for i in range(len(world)): n += world[i].cross(world[(i+1) % len(world)])
+    drop = max(range(3), key=lambda k: abs(n[k]))
+    a, b = [k for k in range(3) if k != drop]
+    if max(p[b] for p in world)-min(p[b] for p in world) > max(p[a] for p in world)-min(p[a] for p in world)+1e-4: a, b = b, a
+    return [(p[a]/size, p[b]/size) for p in world]
+
+
+_atlas_add = MB.add
+
+
+def _matter_add(s, vs, fs, uvs, cs, mat=0, smooth=True):
+    if not MATTER_ON[0] or mat != 0 or not fs: return _atlas_add(s, vs, fs, uvs, cs, mat, smooth)
+    first = uvs(0, fs[0][0]) if callable(uvs) else uvs[fs[0][0]]
+    name = matter_of(s, first)
+    if name is None: return _atlas_add(s, vs, fs, uvs, cs, mat, smooth)
+    spec = MATTERS[name]; t = getattr(s, 't', None)
+    world = [s.M @ Vector(v) for v in vs]
+    shade = [c if isinstance(c, tuple) else (c, c, c) for c in cs]
+    if spec.get('tinted') and t: shade = [tuple(q*k for q, k in zip(c, t)) for c in shade]
+    shade = [tuple(min(1., q) for q in c) for c in shade]
+    faces = [dict(zip(f, _box_uv([world[i] for i in f], spec['size']))) for f in fs]
+    _add(s, vs, fs, lambda fi, i: faces[fi][i], shade, MATTER_SLOT[name], smooth)
+
+
+MB.add = _matter_add
+
+
 def mover(name, mb, pivot, axis, kind, lo, hi, parent=None):
     MOVERS.append((name, mb, [round(v, 3) for v in pivot], axis, kind, lo, hi, parent))
 
@@ -375,9 +440,9 @@ def hold_correcting_engine(R):
             x = bx-.90+i*1.80/(n-1); l = R.uniform(.62, .86)
             sp_post(br, R, (x, by+j, bz-.13), (x+R.uniform(-.04, .04), by+j+R.uniform(-.04, .04), bz-l), .048, .016, '#12101A', .05)
     for i in range(L3(14, 9, 4)):                                                                       # inchiostro che cola
-        x = bx-.85+i*1.70/L3(14, 9, 4)+R.uniform(-.04, .04); z = bz-R.uniform(.78, .92); l = R.uniform(.12, .55)
-        sp_post(br, R, (x, by+R.uniform(-.1, .1), z), (x, by, z-l), .030, .008, '#0E0C18', .02)
-        sp_round(br, '#0E0C18', [(.001, -.11, .9), (.055, -.05, 1.3), (.025, .02, 1.1), (.001, .07, 1.0)], c=(x, by, z-l-.06-R.uniform(0, .1)), n=L3(8, 6, 4))
+        x = bx-.85+i*1.70/L3(14, 9, 4)+R.uniform(-.04, .04); y = by+R.uniform(-.1, .1); z = bz-.45; l = R.uniform(.45, .90)
+        with tint(br, '#0E0C18'): log(br, R, (x, y, z), (x, y, z-l), .042, .016, wob=.02)
+        sp_round(br, '#0E0C18', [(.001, -.085, .9), (.048, -.052, 1.3), (.042, -.010, 1.2), (.017, .040, 1.0), (.001, .075, 1.0)], c=(x, y, z-l), n=L3(8, 6, 4))
     mover('brush_arm', br, (-.72, -.42, 3.15), 'y', 'rot', -35, 30, 'carriage')
     ln = MB()
     for d in (-.12, .12): mc_bar(ln, R, (0, d, 0), (.70, d-.25, .12), .095, '#6B7182'); mc_bar(ln, R, (.70, d-.25, .12), (1.10, d-.45, -.15), .080, '#6B7182')
@@ -665,8 +730,12 @@ def orn_archive(R, mb, parts):
 
 def rifinito(f, orna):
     def g(R):
-        mb, boxes = f(R)
-        orna(R, mb, {m[0]: m[1] for m in MOVERS})
+        MATTER_ON[0] = True
+        try:
+            mb, boxes = f(R)
+            orna(R, mb, {m[0]: m[1] for m in MOVERS})
+        finally:
+            MATTER_ON[0] = False
         return mb, boxes
     g.__name__ = f.__name__
     return g

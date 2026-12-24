@@ -41,6 +41,19 @@ func test_every_machine_has_its_body_and_parts() -> void:
 			assert_object(machine.find_child(part, true, false)).is_not_null()
 
 
+func test_the_surfaces_are_made_of_their_matter() -> void:
+	var machine := _machine("hold_correcting_engine", MachineState.new(), Stores.new())
+	var seen: Dictionary[String, bool] = {}
+	for node in machine.find_children("*", "MeshInstance3D", true, false):
+		var mesh := (node as MeshInstance3D).mesh
+		for i in mesh.get_surface_count():
+			var material := mesh.surface_get_material(i) as StandardMaterial3D
+			if material != null and material.resource_name.begins_with("m_"):
+				seen[material.resource_name] = true
+				assert_bool(material.vertex_color_use_as_albedo).is_true()
+	assert_array(seen.keys()).contains(["m_stone", "m_iron", "m_brass", "m_glass", "m_ink"])
+
+
 func test_the_lever_lowers_the_bridge_and_the_save_keeps_it() -> void:
 	var state := MachineState.new()
 	var machine := _machine("mountain_tip_bridge", state, Stores.new())
