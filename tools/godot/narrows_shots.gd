@@ -21,6 +21,14 @@ const VIEWS := {
 	"stretto": [Vector3(-9.0, 2.6, -133.0), Vector3(24.0, 23.0, -150.0), 58.0, "15.5"],
 	"grotta_n10": [Vector3(-33.0, 9.0, -141.0), Vector3(24.0, 23.0, -150.0), 36.0, "15.5"],
 	"notte": [Vector3(18.0, 1.8, 46.0), Vector3(46.0, 20.0, -4.0), 75.0, "22.0"],
+	# The three terraces over the harbour: from the water, from above, and at the hero's height.
+	"terrazze": [Vector3(8.0, 30.0, 44.0), Vector3(96.0, 34.0, -14.0), 52.0, "15.5"],
+	"terrazze_alto": [Vector3(56.0, 40.0, 52.0), Vector3(104.0, 34.0, -12.0), 62.0, "15.5"],
+	"veleria": [Vector3(83.6, 2.4, 12.0), Vector3(86.0, 33.0, -24.0), 72.0, "15.5"],
+	"montacarichi": [Vector3(68.0, 5.0, -20.0), Vector3(76.0, 29.5, -26.0), 72.0, "15.5"],
+	"affumicatoio": [Vector3(107.0, 2.6, -5.0), Vector3(116.0, 40.0, -19.0), 74.0, "15.5"],
+	"osservatorio": [Vector3(137.6, 3.0, 2.0), Vector3(145.0, 47.6, -12.0), 76.0, "15.5"],
+	"osservatorio_mare": [Vector3(152.0, 7.0, 0.0), Vector3(40.0, 14.0, 4.0), 66.0, "15.5"],
 	"arrivo": [Vector3(84.0, 1.8, 208.0), Vector3(20.0, 14.0, 60.0), 66.0, "15.5"],
 }
 
