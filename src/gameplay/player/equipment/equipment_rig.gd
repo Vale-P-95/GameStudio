@@ -96,6 +96,9 @@ const OUTFIT_BODY := "OutfitBody"
 var _bow: BowVisual
 var _haft: HaftCarry
 var _hands_free := false
+## The weapon is still waiting for the hand to reach it (PlayerAnimator).
+var _swap_pending := false
+var _swap_serial := 0
 
 
 func _ready() -> void:
@@ -291,9 +294,26 @@ func _apply_body_scene(scene: PackedScene) -> void:
 	dressed.skeleton = dressed.get_path_to(skeleton)
 
 
-func _on_weapon_drawn_changed(_drawn: bool) -> void:
+func _on_weapon_drawn_changed(drawn: bool) -> void:
 	if player.stats.melee_weapons.is_empty():
 		return
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	var wait := animator.on_weapon_drawn(drawn) if animator != null else 0.0
+	_swap_serial += 1
+	_swap_pending = wait > 0.0
+	if not _swap_pending:
+		_show_drawn()
+		return
+	get_tree().create_timer(wait, false, true).timeout.connect(_finish_swap.bind(_swap_serial))
+
+
+func _finish_swap(serial: int) -> void:
+	if serial == _swap_serial and _swap_pending:
+		_show_drawn()
+
+
+func _show_drawn() -> void:
+	_swap_pending = false
 	_on_weapon_changed(player.current_weapon())
 	set_hands_free(_hands_free)
 
@@ -328,7 +348,7 @@ func _carry_weapon(delta: float) -> void:
 	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
 	var wanted := HaftCarry.Stance.NONE
 	var shown := not _hands_free and player.state in [Player.State.MOVE, Player.State.BLOCK]
-	shown = shown and player.weapon_drawn
+	shown = shown and player.weapon_drawn and not _gesturing()
 	if shown and player.is_on_floor():
 		if carried_long.has(family):
 			var blocking := player.state == Player.State.BLOCK
@@ -345,6 +365,12 @@ func _carry_weapon(delta: float) -> void:
 	var target := 0.0 if wanted == HaftCarry.Stance.NONE else 1.0
 	_haft.influence = move_toward(_haft.influence, target, delta * CARRY_EASE)
 	_haft.active = _haft.influence > 0.0
+
+
+## The draw or stow gesture moves the carrying arm by itself.
+func _gesturing() -> bool:
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	return animator != null and animator.is_gesturing()
 
 
 func _moving() -> bool:
@@ -562,6 +588,8 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 
 
 func _on_state_changed(state: Player.State) -> void:
+	if _swap_pending and state != Player.State.MOVE:
+		_show_drawn()
 	var aiming := state == Player.State.AIM and player != null and not player.shooter.has_bow()
 	show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
 	if state == Player.State.TOOL:

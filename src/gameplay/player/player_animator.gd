@@ -109,6 +109,19 @@ const UPGRADES := {
 ## and its animations only, added to the AnimationPlayer as "combat/<clip>".
 const COMBAT_PACK := preload("res://assets/art/3d/characters/wren/char_wren_blade_combat.glb")
 const COMBAT_LIBRARY := &"combat"
+## Draw and stow gestures, built by wren_gesture_pack.py, added as
+## "gesture/<clip>" and played over whatever Wren is doing with her legs.
+const GESTURE_PACK := preload("res://assets/art/3d/characters/wren/char_wren_blade_gestures.glb")
+const GESTURE_LIBRARY := &"gesture"
+## Family -> [draw clip, stow clip]; the others swap at once until they have one.
+const GESTURES := {&"blade": [&"gesture/Draw_Back", &"gesture/Stow_Back"]}
+## Share of the clip at which the weapon changes hands: draw, stow.
+const GESTURE_SWAP := [0.45, 0.55]
+## Seconds into the gesture when the standing pose under it may change unseen.
+const GESTURE_STANCE_AT := [0.6, 0.2]
+## Below this ground speed the gesture moves the whole body, above it only
+## the chest, arms and head, so the legs keep walking.
+const GESTURE_STILL_SPEED := 0.5
 ## Back step of a family with its own, instead of the body's Dodge_Back.
 const FAMILY_BACK_STEPS := {&"blade": &"combat/Dodge_Back"}
 ## Clips cut to the part that reads in a short hit: clip -> start and end in
@@ -227,12 +240,16 @@ var _carry := 0.0
 var _string_hand: StringHand
 var _draw := 0.0
 var _gait_speed := 0.0
+var _gesture_layer: AnimationNodeOneShot
+var _gesture_clip: AnimationNodeAnimation
+var _gesture_serial := 0
 
 
 func _ready() -> void:
 	if player == null or animation_player == null:
 		return
 	add_combat_clips(animation_player)
+	add_gesture_clips(animation_player)
 	_build_tree()
 	_add_string_hand()
 	player.state_changed.connect(_on_state_changed)
@@ -254,6 +271,8 @@ func _physics_process(delta: float) -> void:
 	_gait_speed = lerpf(_gait_speed, 0.0 if stepping else flat.length(), follow)
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
 	tree.set(&"parameters/move/carry/blend_amount", _carry)
+	if flat.length() > GESTURE_STILL_SPEED:
+		_gesture_layer.filter_enabled = true
 	var gait_scale := gait_time_scale(_gait_speed)
 	if has_road_run():
 		gait_scale = road_time_scale(_gait_speed, gait_scale)
@@ -470,6 +489,8 @@ func _end_one_shot(id: StringName) -> void:
 
 
 func _on_state_changed(state: Player.State) -> void:
+	if state != Player.State.MOVE:
+		_stop_gesture()
 	match state:
 		Player.State.DODGE:
 			var id := &"roll"
@@ -546,6 +567,85 @@ static func add_combat_clips(target: AnimationPlayer) -> void:
 	var source := pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	target.add_animation_library(COMBAT_LIBRARY, source.get_animation_library(&""))
 	pack.free()
+
+
+## Adds the clips of GESTURE_PACK to `target` as the GESTURE_LIBRARY library.
+static func add_gesture_clips(target: AnimationPlayer) -> void:
+	if target.has_animation_library(GESTURE_LIBRARY):
+		return
+	var pack := GESTURE_PACK.instantiate()
+	var source := pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	target.add_animation_library(GESTURE_LIBRARY, source.get_animation_library(&""))
+	pack.free()
+
+
+## Shows the weapon coming out or going back. Returns the seconds after which
+## it changes hands; 0 means at once (no gesture: an attack, a guard or a
+## family without its own clip).
+func on_weapon_drawn(drawn: bool) -> float:
+	if tree == null:
+		return 0.0
+	_stop_gesture()
+	var weapon := player.current_weapon()
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	var clips: Array = GESTURES.get(family, [])
+	var asked := player.input != null and player.input.weapon_toggle_pressed
+	var free := player.state == Player.State.MOVE and player.is_on_floor()
+	if clips.is_empty() or not asked or not free:
+		_on_weapon_changed(weapon)
+		return 0.0
+	var index := 0 if drawn else 1
+	var length := animation_player.get_animation(clips[index]).length
+	_gesture_clip.animation = clips[index]
+	_gesture_layer.filter_enabled = (
+		Vector2(player.velocity.x, player.velocity.z).length() > GESTURE_STILL_SPEED
+	)
+	tree.set(&"parameters/move/gesture/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	get_tree().create_timer(GESTURE_STANCE_AT[index], false, true).timeout.connect(
+		_stance_under_gesture.bind(_gesture_serial)
+	)
+	return length * GESTURE_SWAP[index]
+
+
+## True while a draw or a stow owns the arms.
+func is_gesturing() -> bool:
+	return tree != null and tree.get(&"parameters/move/gesture/active")
+
+
+func _stance_under_gesture(serial: int) -> void:
+	if serial == _gesture_serial:
+		_on_weapon_changed(player.current_weapon())
+
+
+## Cuts a gesture short and settles on the stance it was leading to.
+func _stop_gesture() -> void:
+	_gesture_serial += 1
+	if not tree.get(&"parameters/move/gesture/active"):
+		return
+	tree.set(&"parameters/move/gesture/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	_on_weapon_changed(player.current_weapon())
+
+
+## A one-shot over the move blend, filtered to everything above the pelvis.
+func _add_gesture_layer(move_tree: AnimationNodeBlendTree) -> void:
+	_gesture_clip = AnimationNodeAnimation.new()
+	_gesture_clip.animation = GESTURES[&"blade"][0]
+	_gesture_layer = AnimationNodeOneShot.new()
+	_gesture_layer.fadein_time = 0.15
+	_gesture_layer.fadeout_time = 0.25
+	var clip := animation_player.get_animation(_gesture_clip.animation)
+	for track in clip.get_track_count():
+		var path := clip.track_get_path(track)
+		var bone := String(path.get_concatenated_subnames())
+		var leg := LEG_BONES.any(func(part: String) -> bool: return bone.contains(part))
+		if not leg and bone != "root" and bone != "DEF-spine" and not bone.contains("pelvis"):
+			_gesture_layer.set_filter_path(path, true)
+	move_tree.disconnect_node(&"output", 0)
+	move_tree.add_node(&"gesture_clip", _gesture_clip)
+	move_tree.add_node(&"gesture", _gesture_layer)
+	move_tree.connect_node(&"gesture", 0, &"carry")
+	move_tree.connect_node(&"gesture", 1, &"gesture_clip")
+	move_tree.connect_node(&"output", 0, &"gesture")
 
 
 ## The part of `source` between `from` and `to` seconds, resampled at 30
@@ -690,11 +790,12 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 	if tree == null:
 		return
 	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
-	var idle := idle_clip(family, &"Idle")
+	# With the weapon put away Wren stands empty-handed.
+	var idle := idle_clip(family, &"Idle") if player.weapon_drawn else &"Idle"
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
 	_idle_node.animation = idle
-	_carry = CARRY_STILL.get(family, 0.0)
+	_carry = CARRY_STILL.get(family, 0.0) if player.weapon_drawn else 0.0
 	if _machine.has_node(&"step_back"):
 		var back := _machine.get_node(&"step_back") as AnimationNodeAnimation
 		back.animation = FAMILY_BACK_STEPS.get(family, STEP_CLIPS[&"step_back"])
@@ -804,6 +905,7 @@ func _build_tree() -> void:
 	move_tree.add_node(&"scale", AnimationNodeTimeScale.new())
 	move_tree.connect_node(&"scale", 0, &"gait")
 	_add_carry_arm(move_tree)
+	_add_gesture_layer(move_tree)
 	_machine.add_node(&"move", move_tree)
 	_aim_walk = animation_player.has_animation(AIM_WALK_CLIP)
 	for id: StringName in CLIPS:
