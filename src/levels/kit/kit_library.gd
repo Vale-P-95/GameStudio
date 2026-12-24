@@ -184,7 +184,8 @@ static func _floe_material(label: String) -> ShaderMaterial:
 		made.set_shader_parameter("mean", 0.616 if bony else 0.068)
 		made.set_shader_parameter("strength", 0.6 if bony else 0.55)
 		made.set_shader_parameter("along_uv", not bony)
-		made = KitSurface.inked(made, LandDressing.ink_material()) as ShaderMaterial
+		# Not KitSurface.inked: its copies are re-dressed with the atlas of each land.
+		made.next_pass = LandDressing.ink_material()
 	_floe_materials[label] = made
 	return made
 
