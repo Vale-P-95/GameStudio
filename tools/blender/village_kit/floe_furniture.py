@@ -1,13 +1,13 @@
 # ---------- The Floe: mobili (tavola concept 180): stufa di pietre e ossa col fuoco, letto di pelli, stendino delle pelli, tavolo basso, sgabello di cuoio
 WOOD_P, FUR_W, DEEP, PALE, MINT = ('#A8987C', '#968468', '#B4A488'), ('#DCD8CC', '#C8C4B8'), '#1F3A6E', '#A8C8DC', '#7FBFAE'
-def fl_flame(mb, R, x, y, z, h):
+def fl_flame(mb, R, x, y, z, h, mat=2):
     o = getattr(mb, 't', None); mb.t = None
     for k_ in range(L3(5, 4, 2)):
         cx = x+R.uniform(-.14, .14); hh = h*R.uniform(.55, 1.); w = hh*.28
         for a in (0, 1.57):
             d = Vector((math.cos(a), math.sin(a), 0))*w; c = Vector((cx, y+R.uniform(-.05, .05), z))
             vs = [c+d*.6, c+d+Vector((0, 0, hh*.3)), c+Vector((0, 0, hh)), c-d+Vector((0, 0, hh*.3)), c-d*.6]
-            for f in ((0, 1, 2, 3, 4),): mb.add(vs, [f], [uv(PLASTER, .5, .5)]*5, [(1.7, .75, .2), (1.8, 1.0, .3), (1.8, 1.6, .8), (1.8, 1.0, .3), (1.7, .75, .2)], mat=2, smooth=False)
+            for f in ((0, 1, 2, 3, 4),): mb.add(vs, [f], [uv(PLASTER, .5, .5)]*5, [(1.7, .75, .2), (1.8, 1.0, .3), (1.8, 1.6, .8), (1.8, 1.0, .3), (1.7, .75, .2)], mat=mat, smooth=False)
     mb.t = o
 def fl_cushion(mb, R, c, sx, sy, sz, col, fuzz=0, rz=0):
     """Volume morbido (materasso, guanciale) con il pelo a ciuffi."""

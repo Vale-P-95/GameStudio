@@ -27614,70 +27614,6 @@
    "zone": "camp_spring"
   },
   {
-   "k": "floe_sea_ice_a",
-   "x": -50.5,
-   "z": -68,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_a",
-   "x": -50.5,
-   "z": -62,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_a",
-   "x": -50.5,
-   "z": -56,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_a",
-   "x": -56.5,
-   "z": -68,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_a",
-   "x": -56.5,
-   "z": -62,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_a",
-   "x": -56.5,
-   "z": -56,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_a",
-   "x": -62.5,
-   "z": -62,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_b",
-   "x": -50.5,
-   "z": -72.5,
-   "yaw": 0,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
    "k": "floe_sea_ice_c",
    "x": -68.5,
    "z": -59,
@@ -27812,38 +27748,6 @@
    "s": 1.5
   },
   {
-   "k": "floe_sea_ice_b",
-   "x": -46.4,
-   "z": -62,
-   "yaw": 90,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_c",
-   "x": -62,
-   "z": -68.8,
-   "yaw": 15,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_c",
-   "x": -64.5,
-   "z": -66,
-   "yaw": 75,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
-   "k": "floe_sea_ice_c",
-   "x": -63,
-   "z": -55.5,
-   "yaw": 40,
-   "zone": "camp_seal",
-   "y": 10
-  },
-  {
    "k": "floe_sea_ice_c",
    "x": -60.5,
    "z": -52.5,
@@ -27882,6 +27786,329 @@
    "yaw": 0,
    "zone": "camp_seal",
    "y": 10
+  },
+  {
+   "k": "floe_sea_ice_field",
+   "x": -56.5,
+   "z": -62,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_shop_furs",
+   "x": -7.25,
+   "z": 104.21,
+   "yaw": 97.0,
+   "zone": "market"
+  },
+  {
+   "k": "floe_shop_bone",
+   "x": 35.66,
+   "z": 127.67,
+   "yaw": 234.9,
+   "zone": "market"
+  },
+  {
+   "k": "floe_shop_oils",
+   "x": -13.07,
+   "z": 104.08,
+   "yaw": 89.2,
+   "zone": "market"
+  },
+  {
+   "k": "floe_shop_sleds",
+   "x": 25.63,
+   "z": 142.86,
+   "yaw": 211.3,
+   "zone": "market"
+  },
+  {
+   "k": "floe_fishing_set",
+   "x": 6.36,
+   "z": 105.91,
+   "yaw": 159.4,
+   "zone": "market"
+  },
+  {
+   "k": "floe_harness",
+   "x": 7.04,
+   "z": 108.16,
+   "yaw": 175.2,
+   "zone": "market"
+  },
+  {
+   "k": "floe_snowshoes",
+   "x": 4.91,
+   "z": 105.31,
+   "yaw": 135.2,
+   "zone": "market"
+  },
+  {
+   "k": "floe_bow_drill",
+   "x": 2.82,
+   "z": 102.55,
+   "yaw": 89.8,
+   "zone": "market"
+  },
+  {
+   "k": "floe_needle_kit",
+   "x": 3.86,
+   "z": 104.68,
+   "yaw": 122.7,
+   "zone": "market"
+  },
+  {
+   "k": "floe_snow_goggles",
+   "x": 5.0,
+   "z": 106.49,
+   "yaw": 151.2,
+   "zone": "market"
+  },
+  {
+   "k": "floe_knives",
+   "x": 3.74,
+   "z": 97.78,
+   "yaw": 54.6,
+   "zone": "market"
+  },
+  {
+   "k": "floe_scraper_frame",
+   "x": 3.32,
+   "z": 106.03,
+   "yaw": 132.9,
+   "zone": "market"
+  },
+  {
+   "k": "floe_barrel_nook",
+   "x": 4.31,
+   "z": 112.86,
+   "yaw": 172.1,
+   "zone": "market"
+  },
+  {
+   "k": "floe_log_seat",
+   "x": 11.13,
+   "z": 90.46,
+   "yaw": 330.8,
+   "zone": "market"
+  },
+  {
+   "k": "floe_strap_rail",
+   "x": -0.96,
+   "z": 110.55,
+   "yaw": 129.5,
+   "zone": "market"
+  },
+  {
+   "k": "floe_rope_post",
+   "x": -18.21,
+   "z": 83.85,
+   "yaw": 285.3,
+   "zone": "market"
+  },
+  {
+   "k": "floe_anchor",
+   "x": -17.55,
+   "z": 82.34,
+   "yaw": 312.0,
+   "zone": "market"
+  },
+  {
+   "k": "floe_harpoon_float",
+   "x": -19.51,
+   "z": 87.82,
+   "yaw": 192.8,
+   "zone": "market"
+  },
+  {
+   "k": "floe_sled_berth",
+   "x": 14.91,
+   "z": -89.62,
+   "yaw": 104.4,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_snow_nook",
+   "x": 21.92,
+   "z": -89.42,
+   "yaw": 256.7,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_warm_moss",
+   "x": 20.77,
+   "z": -86.53,
+   "yaw": 182.5,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_willow_red",
+   "x": 14.78,
+   "z": -87.31,
+   "yaw": 120.5,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_birch_gold",
+   "x": 19.07,
+   "z": -85.52,
+   "yaw": 155.9,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_turf_wall",
+   "x": 6.71,
+   "z": 124.07,
+   "yaw": 267.5,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_hide_dome",
+   "x": 5.3,
+   "z": 130.94,
+   "yaw": 162.4,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_gut_window",
+   "x": 8.44,
+   "z": 126.37,
+   "yaw": 218.2,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_block_corner",
+   "x": 12.0,
+   "z": 121.69,
+   "yaw": 287.0,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_snow_roof",
+   "x": 10.82,
+   "z": 124.79,
+   "yaw": 269.1,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_skin_rail",
+   "x": -0.35,
+   "z": 125.01,
+   "yaw": 90.3,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_saxifrage",
+   "x": 2.78,
+   "z": 123.53,
+   "yaw": 78.5,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_vertebra",
+   "x": 5.37,
+   "z": 119.38,
+   "yaw": 4.5,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_blue_ice_wall",
+   "x": -17.11,
+   "z": 209.32,
+   "yaw": 256.0,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_drift_cairn",
+   "x": -19.28,
+   "z": 211.56,
+   "yaw": 177.6,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_lichen_crag",
+   "x": -21.34,
+   "z": 210.5,
+   "yaw": 163.7,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_kelp_ice",
+   "x": -15.99,
+   "z": 206.8,
+   "yaw": 277.2,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_icicle_ledge",
+   "x": -19.67,
+   "z": 209.58,
+   "yaw": 198.7,
+   "zone": "walls"
+  },
+  {
+   "k": "floe_summit_beacon",
+   "x": 120.08,
+   "z": 92.16,
+   "yaw": 37.7,
+   "zone": "camp_beacon"
+  },
+  {
+   "k": "floe_spear_bundle",
+   "x": -60.5,
+   "z": -67.0,
+   "yaw": 40.0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_tent_a",
+   "x": -64.2,
+   "z": -58.4,
+   "yaw": 115.0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_fishing_hole",
+   "x": -50.6,
+   "z": -66.4,
+   "yaw": 40.0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_fishing_hole",
+   "x": -61.5,
+   "z": -53.8,
+   "yaw": 200.0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_fish_frame",
+   "x": -58.0,
+   "z": -68.2,
+   "yaw": 10.0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_camp_hearth",
+   "x": -56.5,
+   "z": -64.6,
+   "yaw": 30.0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_ice_crack",
+   "x": -51.5,
+   "z": -63.0,
+   "yaw": 100.0,
+   "zone": "camp_seal",
+   "y": 10.35
   }
  ],
  "decks": [
@@ -28288,6 +28515,12 @@
    -88,
    0.25,
    1.0
+  ],
+  [
+   -56.5,
+   -64.6,
+   4.76,
+   0.8
   ]
  ],
  "smokes": [
@@ -28350,6 +28583,24 @@
    43.5,
    2.5,
    0.5
+  ],
+  [
+   29.0,
+   -91.0,
+   0.3,
+   1.3
+  ],
+  [
+   27.6,
+   -89.6,
+   0.3,
+   0.9
+  ],
+  [
+   30.6,
+   -92.2,
+   0.3,
+   0.9
   ]
  ],
  "puddles": [],

@@ -140,7 +140,7 @@ def stump(kind):
         rings = [(-.15, .98), (.12, .80), (.40, .66), (H*.7, .60), (H, .62)]; vs, cs, us = [], [], []
         for z, r in rings:
             for i in range(n):
-                g = 6.28*i/n; q = r*K[i]*(1+.11*(1 if i % 3 == 0 else -.45))*(1+.18*max(0, .5-z)*math.sin(g*7)); vs.append(Vector((math.cos(g)*q, math.sin(g)*q, z+(.05*n3((i*.7, 3, 1), 1.) if z == H else 0)))); cs.append((.62 if i % 3 else 1.08)*(.9+.2*n3((i*.4, z*2, 7), 1.))); us.append(uv(CLEAN, tri_wave(z/1.6+i*.07), tri_wave(i*.25)))
+                g = 6.28*i/n; q = r*K[i]*(1+.11*(1-.85*max(0., min(1., z/H))**2 if a_ else 1)*(1 if i % 3 == 0 else -.45))*(1+.18*max(0, .5-z)*math.sin(g*7)); vs.append(Vector((math.cos(g)*q, math.sin(g)*q, z+(.05*n3((i*.7, 3, 1), 1.) if z == H else 0)))); cs.append((.62 if i % 3 else 1.08)*(.9+.2*n3((i*.4, z*2, 7), 1.))); us.append(uv(CLEAN, tri_wave(z/1.6+i*.07), tri_wave(i*.25)))
         def bark():
             with tint(mb, DEAD): mb.add(vs, [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(len(rings)-1) for i in range(n)], us, cs, smooth=False)
         painted(mb, M_WOOD, bark)
@@ -149,7 +149,9 @@ def stump(kind):
             for i in range(n): tv.append(mid.lerp(top[i], (j/m)*(.985+.015*n3((i, j, 2), 1.)))+Vector((0, 0, .012*(j % 2)))); tc.append((1.14 if j % 2 else .74) if j < m else .9)
         F = [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+(j-1)*n+i, 1+j*n+i, 1+j*n+(i+1) % n, 1+(j-1)*n+(i+1) % n) for j in range(1, m) for i in range(n)]
         with tint(mb, '#C4AA82' if a_ else '#7E6E56'): mb.add(tv, F, [uv(PLASTER, .5, .5)]*len(tv), tc, smooth=False)
-        if a_: [cord(mb, [mid+Vector((0, 0, .022)), mid.lerp(top[i], .55)+Vector((R.uniform(-.04, .04), R.uniform(-.04, .04), .022)), top[i]+Vector((0, 0, .012))], .011, '#5A4A38') for i in (3, n//2+2, n-5)[:L3(3, 2, 0)]]
+        if a_:   # una sola spaccatura di stagionatura dal midollo, e un velo di neve a mezzaluna
+            if C.lod < 2: cord(mb, [mid+Vector((0, 0, .020)), mid.lerp(top[3], .45)+Vector((.03, -.02, .020)), mid.lerp(top[3], .8)+Vector((0, 0, .014))], .007, '#5A4A38')
+            snow_heap(mb, R, -.20, .22, .30, .17, .07, -40, H+.02)
         else:
             for i in range(L3(11, 7, 4)): a = 2.4*i; q = .50*math.sqrt(i/L3(11, 7, 4)); moss(mb, R, (math.cos(a)*q, math.sin(a)*q, H+.02), .17, '#6E9474', .5, .05)
             for i in range(0, n, 2): moss(mb, R, top[i]+Vector((0, 0, -.02)), .09, '#7BA383', .5, .12)
