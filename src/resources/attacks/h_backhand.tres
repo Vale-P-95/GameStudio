@@ -20,3 +20,4 @@ reach = 5.8
 cooldown = 1.0
 aim_cutoff = 0.6
 follow_ups = Array[StringName]([&"h_fist_sweep"])
+step_in = 0.7
