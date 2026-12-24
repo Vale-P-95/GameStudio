@@ -91,6 +91,43 @@ func test_three_hooks_on_the_drum_stop_the_wheel() -> void:
 	assert_bool(_world.has_flag(&"ruota_ferma")).is_true()
 
 
+func test_a_fall_restarts_the_phase_at_the_door() -> void:
+	await _place(Vector3(6, 0.05, 12))
+	_world.boss.start()
+	await _until(&"bucket_warn")
+	_wren.health.current = 1.0
+	var spent := 0
+	while _wren.state != Player.State.DEAD and spent < 600:
+		await PhysicsTicks.run(self, STEP_TICKS)
+		spent += STEP_TICKS
+	assert_int(_wren.state).is_equal(Player.State.DEAD)
+	assert_bool(_world.boss.active).is_false()
+	assert_str(String(_world.interact())).is_empty()
+	spent = 0
+	while _wren.state == Player.State.DEAD and spent < 1800:
+		_wren.input.jump_pressed = true
+		await PhysicsTicks.run(self, STEP_TICKS)
+		spent += STEP_TICKS
+	await PhysicsTicks.run(self, 30)
+	assert_float(_wren.global_position.distance_to(_world.restart_at)).is_less(1.0)
+	_world.boss.start()
+	assert_int(_world.boss.phase).is_equal(1)
+
+
+func test_the_drum_cannot_be_hooked_from_the_balcony() -> void:
+	_world.boss.start()
+	for pin: SentinaBoss.BrakePin in _world.boss.pins:
+		var info := DamageInfo.new()
+		info.amount = 100.0
+		pin.apply_damage(info)
+	_world.boss.stop_water()
+	await _settle()
+	await _place(Vector3(22.3, 3.25, 21.0))
+	await _until(&"stuck")
+	_wren.global_position = Vector3(21.0, 3.25, 20.0)
+	assert_bool(_world.boss.hook()).is_false()
+
+
 func _place(at: Vector3) -> void:
 	_wren.global_position = at
 	_wren.velocity = Vector3.ZERO

@@ -63,6 +63,9 @@ var boss: SentinaBoss
 ## Buckets fallen off the chain: they float, and Wren rides them up to the balcony.
 var floats: Array[AnimatableBody3D] = []
 var watcher: Node3D
+## Where Wren comes back after a fall; the landing until something else sets it.
+var restart_at := Vector3.ZERO
+var _was_dead := false
 
 var _water: MeshInstance3D
 var _swim: AnimatableBody3D
@@ -118,12 +121,20 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# During the fight the boss drives the wheel itself.
+	var voice := get_node_or_null(^"WheelSound") as Node3D
+	if voice != null:
+		voice.position = _wheel.position
 	if not boss.active:
 		_wheel.rotate_x(delta * (0.0 if has_flag(&"ruota_ferma") else 0.35))
 	if _clock >= 0.0:
 		_move_water(delta)
 	if player == null:
 		return
+	var dead := player.state == Player.State.DEAD
+	if _was_dead and not dead:
+		player.global_position = restart_at
+		player.reset_physics_interpolation()
+	_was_dead = dead
 	var depth := water_level - player.global_position.y
 	player.environment_speed_scale = StillmereWater.speed_scale(depth)
 	player.sprint_allowed = not StillmereWater.blocks_sprint(depth)
@@ -137,7 +148,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Uses the nearest point within reach. Returns its id, empty if there is none.
 func interact() -> StringName:
-	if player == null:
+	if player == null or player.state == Player.State.DEAD:
 		return &""
 	if boss.hook():
 		return &"pertica"
@@ -610,6 +621,9 @@ func _build_light() -> void:
 
 func _build_player() -> void:
 	player = PLAYER.instantiate()
+	restart_at = _vec(layout.data["spawn"])
+	# Set before the Player is ready, which keeps it as her own restart point.
+	player.position = restart_at
 	add_child(player)
 	player.collision_mask |= SWIM_LAYER
 	player.global_position = _vec(layout.data["spawn"])

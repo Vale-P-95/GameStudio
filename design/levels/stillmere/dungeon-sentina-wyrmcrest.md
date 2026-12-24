@@ -166,4 +166,4 @@ Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno so
 - Alla vittoria l'acqua scende e la via per la Gola è asciutta.
 - La Gola ha la grande chiusa e il Tarantasio che guarda dall'acqua: modello e clip `Idle` esistenti, senza cervello e senza danni.
 - Differenze dalla scheda di sezione 7, da rifinire: niente nebbia dalla grata, la fase 1 non si accorcia con le tacche, mancano suoni e animazioni della rottura. La scelta di sezione 8 resta da approvare.
-- Prove: `test_sentina_boss.gd` (5 casi) e il percorso completo. Evidenza: `production/qa/evidence/levels/sentina-boss-gola.jpg`.
+- Prove: `test_sentina_boss.gd` (7 casi) e il percorso completo. Evidenza: `production/qa/evidence/levels/sentina-boss-gola.jpg`.

@@ -16,6 +16,8 @@ const RED_INK := Color(0.72, 0.16, 0.12, 0.6)
 const POOL_INK := Color(0.2, 0.34, 0.36, 0.75)
 const CREATURE_HURT_LAYER := 16
 const WHEEL_SPIN := 1.3
+## Above this height Wren is out of the reach of the wheel and of the drum (m).
+const FLOOR_REACH := 2.0
 
 
 ## One of the two pegs that hold the brake: the pole breaks it.
@@ -83,6 +85,10 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	wheel.rotate_x(delta * WHEEL_SPIN * (0.0 if move == &"stuck" else 1.0))
+	# Outside its hall the machine only turns, and waits for Wren to come back.
+	if move == &"rest" and not _wren_in_hall():
+		_clock = 0.0
+		return
 	_clock += delta
 	if phase == 3:
 		_plough(delta)
@@ -96,6 +102,9 @@ func _physics_process(delta: float) -> void:
 func hook() -> bool:
 	var player := world.player
 	if not active or phase != 3 or move != &"stuck" or player == null:
+		return false
+	# The drum is hooked from the floor, not from the balcony.
+	if player.global_position.y > FLOOR_REACH:
 		return false
 	var away := (
 		Vector2(player.global_position.x, player.global_position.z)
@@ -201,6 +210,9 @@ func _attack() -> void:
 			if _clock >= float(bucket["warn"]):
 				if _in_circle(bucket["radius"]):
 					_strike(bucket["damage"], false)
+				# The blow may have felled her: the phase is already reset.
+				if not active:
+					return
 				(_mark.material_override as StandardMaterial3D).albedo_color = POOL_INK
 				_next(&"pool")
 		&"pool":
@@ -242,7 +254,12 @@ func _plough(_delta: float) -> void:
 			wheel.position.z = lerpf(_roll_from, _roll_to, t * t)
 			var at := world.player.global_position
 			var under := absf(at.x - _lane) <= float(plough["half_width"])
-			if not _struck and under and absf(at.z - wheel.position.z) <= 2.0 and at.y < 2.0:
+			if (
+				not _struck
+				and under
+				and absf(at.z - wheel.position.z) <= 2.0
+				and at.y < FLOOR_REACH
+			):
 				_strike(plough["damage"], false)
 			if t >= 1.0:
 				_clear_mark()
@@ -253,14 +270,19 @@ func _plough(_delta: float) -> void:
 				_next(&"rest")
 
 
+func _wren_in_hall() -> bool:
+	var at := world.player.global_position
+	return SentinaLayout.rect_of(world.layout.space("ruota")).has_point(Vector2(at.x, at.z))
+
+
 func _in_box(half_width: float, half_depth: float) -> bool:
 	var away := world.player.global_position - _mark.global_position
-	return absf(away.x) <= half_width and absf(away.z) <= half_depth
+	return absf(away.x) <= half_width and absf(away.z) <= half_depth and away.y < FLOOR_REACH
 
 
 func _in_circle(radius: float) -> bool:
 	var away := world.player.global_position - _mark.global_position
-	return Vector2(away.x, away.z).length() <= radius
+	return Vector2(away.x, away.z).length() <= radius and away.y < FLOOR_REACH
 
 
 ## One red-ink blow: it cannot be parried; the sweep passes under a jump.
@@ -338,7 +360,8 @@ func _on_pin_broken() -> void:
 	_enter(2)
 
 
-## A fall restarts the phase reached: the wheel goes back to its bearing and Wren to the door.
+## A fall restarts the phase reached: the wheel goes back to its bearing. The Player respawns by
+## herself; the level then puts her at the door of the hall.
 func _on_actor_died(actor: Node) -> void:
 	if not active or actor != world.player:
 		return
@@ -346,10 +369,5 @@ func _on_actor_died(actor: Node) -> void:
 	_next(&"rest")
 	wheel.transform = _home
 	world.set_water("mid")
-	await get_tree().create_timer(float(data["respawn_delay"]), false).timeout
-	if not is_inside_tree():
-		return
-	world.player.respawn()
 	var entry: Array = data["entry"]
-	world.player.global_position = Vector3(entry[0], entry[1], entry[2])
-	world.player.reset_physics_interpolation()
+	world.restart_at = Vector3(entry[0], entry[1], entry[2])
