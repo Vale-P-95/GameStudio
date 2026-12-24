@@ -2,7 +2,7 @@
 
 20 dicembre 2026 · Copia del documento Claude: https://claude.ai/artifact/MtvHhv77xcdMtjR2TqEmaJ
 
-Questo bestiario descrive 106 creature del mondo di gioco, raggruppate per l’ambiente in cui vivono. Il mondo è inventato: le creature sono ispirate ai miti e al folklore della Terra e restano fedeli ad aspetto, comportamento, ambientazione e storia, ma le schede non nominano popoli, paesi o religioni reali.
+Questo bestiario descrive 109 creature del mondo di gioco, raggruppate per l’ambiente in cui vivono. Il mondo è inventato: le creature sono ispirate ai miti e al folklore della Terra e restano fedeli ad aspetto, comportamento, ambientazione e storia, ma le schede non nominano popoli, paesi o religioni reali.
 
 Nel mondo di gioco ogni creatura nasce da una sorgente di inchiostro vivo, già con la sua forma definitiva, e ha un solo aspetto, quello descritto qui. Le testimonianze di chi la incontra non la cambiano: dicono dove trovarla, cosa teme, come affrontarla o conviverci. La scrittura con l'inchiostro vivo la ferma nella pagina. Sono fatte d'inchiostro: per questo sanguinano nero e non muoiono mai. La regola completa è in [bibbia-narrativa.md](../narrative/bibbia-narrativa.md), "Come nasce una creatura".
 
@@ -484,6 +484,26 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 **Storia.** Il re degli dèi gettò il serpente in mare. Lì crebbe tanto da circondare il mondo. Un giorno il dio del tuono andò a pesca con un gigante e usò una testa di bue come esca. Il serpente abboccò, ma il gigante tagliò la lenza per la paura. Alla fine del mondo il dio del tuono lo uccide, fa nove passi e muore per il suo veleno.
 
+### Klabautermann
+
+*Mari · ambigua · minuscola*
+
+**Misure.** Altezza e ingombro: 65 cm. Peso: 12 kg.
+
+**Descrizione.** Il klabautermann è lo spirito calafato delle barche. Ripara gli scafi di notte.
+
+**Aspetto.** È un piccolo marinaio dalle spalle larghe, con il naso rosso, la barba corta incrostata di sale, occhi color vetro di mare, un mazzuolo e un rotolo di cima incatramata.
+
+**Comportamento.** Si fa sentire con colpi nel legno. Sentirlo porta fortuna; vederlo annuncia che la barca affonderà.
+
+**Ambientazione.** I Narrows, sulle barche tirate in secca.
+
+**Storia.** I marinai del Mare del Nord e del Baltico raccontano di un folletto che calafata lo scafo mentre l’equipaggio dorme e che abbandona la nave quando è perduta.
+
+**Immagini.**
+
+![Klabautermann, tavola multivista Higgsfield](../../assets/art/concept/creatures/klabautermann/klabautermann_tavola_multivista.jpg)
+
 ### Menehune
 
 *Mari · benevola · piccola*
@@ -661,6 +681,26 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Ambientazione.** Vive nelle pinete selvagge e paludose, lontano dalle città.
 
 **Storia.** Si racconta che una madre avesse già dodici figli. Quando nacque il tredicesimo, lo maledisse dicendo: “Che il bambino sia il diavolo!”. Il neonato sembrava normale, ma presto gli spuntarono ali, coda e artigli. Volò via e sparì nelle pinete. Ogni tanto torna, e i villaggi vivono giorni di terrore.
+
+### Donna del muschio
+
+*Foreste · benevola · minuscola*
+
+**Misure.** Altezza e ingombro: 55 cm. Peso: 4 kg.
+
+**Descrizione.** La donna del muschio è una vecchia del piccolo popolo dei boschi. Conosce le erbe che guariscono e fugge il rumore delle scuri.
+
+**Aspetto.** Ha il viso scuro e rugoso come corteccia, occhi d’ambra con la pupilla orizzontale e capelli di lichene. Porta un mantello di cuscini di muschio e una gerla di scorza.
+
+**Comportamento.** È timida e non si lascia avvicinare in fretta. Riposa sui ceppi segnati con tre tacche, dove nessun cacciatore la può toccare. Ricambia il pane con un consiglio sulle erbe, ma rifiuta quello con il cumino.
+
+**Ambientazione.** Cedar Deep, tra i cedri antichi che i boscaioli stanno tagliando.
+
+**Storia.** Nei racconti tedeschi il popolo del muschio è inseguito dal cacciatore selvaggio. Si salva sui ceppi che il boscaiolo ha segnato mentre l’albero cadeva.
+
+**Immagini.**
+
+![Donna del muschio, tavola multivista Higgsfield](../../assets/art/concept/creatures/donna_muschio/donna_muschio_tavola_multivista.jpg)
 
 ### Eloko
 
@@ -1731,6 +1771,26 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 **Ambientazione.** Percorre le strade di campagna, i sentieri tra i villaggi e le vie notturne.
 
 **Storia.** Si racconta che i due cani siano nati dall’eterna lotta tra bene e male. Il nero è visto come una forma del maligno. Il bianco veglia sui viandanti fino a casa. Gli anziani li collegano agli spiriti che prendono forma animale. Ricordano anche i cani che guidano i morti nell’aldilà.
+
+### Domovoj
+
+*Villaggi · benevola · minuscola*
+
+**Misure.** Altezza e ingombro: 55 cm. Peso: 9 kg.
+
+**Descrizione.** Il domovoj è lo spirito della casa. Veglia sul focolare e sulla famiglia che ci abita, anche quando la famiglia non c’è più.
+
+**Aspetto.** È un vecchio piccolo e tozzo, coperto di pelo grigio, con una barba color cenere, occhi color brace e mani grandi da lavoratore.
+
+**Comportamento.** Spazza, tiene viva una brace e conta chi manca. Non lascia la casa se non viene invitato: pane e sale, un vecchio stivale per il viaggio e la brace in una pentola.
+
+**Ambientazione.** Le case vuote delle Hollow Plains, in particolare la casa del telaio.
+
+**Storia.** Nel folklore slavo chi trasloca porta con sé la brace del vecchio forno e invita il domovoj con pane e sale, perché la casa nuova non resti senza custode.
+
+**Immagini.**
+
+![Domovoj, tavola multivista Higgsfield](../../assets/art/concept/creatures/domovoj/domovoj_tavola_multivista.jpg)
 
 ### Kikimora
 
