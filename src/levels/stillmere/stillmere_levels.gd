@@ -46,6 +46,9 @@ const ALDER := {
 	"lod_ends": [32.0, 90.0],
 	"visible_to": 560.0,
 }
+## Solid stem of those alders at scale 1, in metres.
+const ALDER_TRUNK_RADIUS := 0.4
+const ALDER_TRUNK_HEIGHT := 4.0
 ## Distance in metres at which each level of detail takes over.
 const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 ## Metres around a module, and around a house or a tower, where no plant grows.
@@ -427,7 +430,24 @@ static func _build_alder(entry: Dictionary) -> Node3D:
 	spec["scale"] = grow
 	var tree := TreeLibrary.build(spec, Transform3D(turn, foot), variant)
 	tree.name = ALDER_PIECE
+	if bool(entry.get("solid", false)):
+		tree.add_child(_alder_trunk())
 	return tree
+
+
+## Solid stem of a hand-placed alder, in the tree's own frame: the tree carries the scale.
+static func _alder_trunk() -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = "Trunk"
+	body.collision_layer = StillmereWorld.LAYER_WORLD
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = ALDER_TRUNK_RADIUS
+	cylinder.height = ALDER_TRUNK_HEIGHT
+	var shape := CollisionShape3D.new()
+	shape.shape = cylinder
+	shape.position = Vector3.UP * ALDER_TRUNK_HEIGHT * 0.5
+	body.add_child(shape)
+	return body
 
 
 static func _instance(piece: String, suffix: String) -> Node3D:

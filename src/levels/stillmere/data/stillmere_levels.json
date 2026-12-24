@@ -1043,7 +1043,7 @@
    "z": 74.9,
    "yaw": 20.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1055,7 +1055,7 @@
    "z": 69.0,
    "yaw": 0.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1067,7 +1067,7 @@
    "z": 69.3,
    "yaw": 60.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1079,7 +1079,7 @@
    "z": 75.0,
    "yaw": 110.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1091,7 +1091,7 @@
    "z": 69.6,
    "yaw": 35.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1103,7 +1103,7 @@
    "z": 68.6,
    "yaw": 95.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1115,7 +1115,7 @@
    "z": 76.0,
    "yaw": 80.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1139,7 +1139,7 @@
    "z": 69.0,
    "yaw": 82.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1151,7 +1151,7 @@
    "z": 76.6,
    "yaw": 120.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1163,7 +1163,7 @@
    "z": 63.5,
    "yaw": 20.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1223,7 +1223,7 @@
    "z": 54.0,
    "yaw": 12.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1235,7 +1235,7 @@
    "z": 82.4,
    "yaw": 92.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1247,7 +1247,7 @@
    "z": 82.0,
    "yaw": 86.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1259,7 +1259,7 @@
    "z": 86.5,
    "yaw": 104.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1271,7 +1271,7 @@
    "z": 69.4,
    "yaw": 8.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1283,7 +1283,7 @@
    "z": 58.4,
    "yaw": 158.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1295,7 +1295,7 @@
    "z": 56.0,
    "yaw": 6.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1307,7 +1307,7 @@
    "z": 88.5,
    "yaw": 192.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1319,7 +1319,7 @@
    "z": 85.6,
    "yaw": 28.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1331,7 +1331,7 @@
    "z": 54.5,
    "yaw": 74.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1343,7 +1343,7 @@
    "z": 89.0,
    "yaw": 214.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1355,7 +1355,7 @@
    "z": 84.6,
    "yaw": 4.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1367,7 +1367,7 @@
    "z": 83.6,
    "yaw": 176.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1391,7 +1391,7 @@
    "z": 71.0,
    "yaw": 70.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1403,7 +1403,7 @@
    "z": 57.5,
    "yaw": 140.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1415,7 +1415,7 @@
    "z": 87.0,
    "yaw": 215.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -1427,7 +1427,7 @@
    "z": 56.0,
    "yaw": 300.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2022,7 +2022,7 @@
    "z": 100.0,
    "yaw": 0.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2034,7 +2034,7 @@
    "z": 77.0,
    "yaw": 71.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2046,7 +2046,7 @@
    "z": 62.0,
    "yaw": 142.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2058,7 +2058,7 @@
    "z": 63.0,
    "yaw": 213.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2070,7 +2070,7 @@
    "z": 116.0,
    "yaw": 284.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2082,7 +2082,7 @@
    "z": 118.0,
    "yaw": 355.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2094,7 +2094,7 @@
    "z": 100.0,
    "yaw": 66.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2106,7 +2106,7 @@
    "z": 108.0,
    "yaw": 137.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2118,7 +2118,7 @@
    "z": 50.0,
    "yaw": 208.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2166,7 +2166,7 @@
    "z": 147.0,
    "yaw": 0.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2178,7 +2178,7 @@
    "z": 141.0,
    "yaw": 97.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2190,7 +2190,7 @@
    "z": 148.0,
    "yaw": 194.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2202,7 +2202,7 @@
    "z": 122.0,
    "yaw": 291.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2214,7 +2214,7 @@
    "z": 42.0,
    "yaw": 28.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2226,7 +2226,7 @@
    "z": 40.0,
    "yaw": 125.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2238,7 +2238,7 @@
    "z": 56.0,
    "yaw": 222.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2250,7 +2250,7 @@
    "z": 64.0,
    "yaw": 319.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2262,7 +2262,7 @@
    "z": 140.0,
    "yaw": 56.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2274,7 +2274,7 @@
    "z": 148.0,
    "yaw": 153.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2286,7 +2286,7 @@
    "z": 30.0,
    "yaw": 250.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2298,7 +2298,7 @@
    "z": 122.0,
    "yaw": 347.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2310,7 +2310,7 @@
    "z": 99.0,
    "yaw": 84.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2322,7 +2322,7 @@
    "z": 80.0,
    "yaw": 181.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -2334,7 +2334,7 @@
    "z": 118.0,
    "yaw": 278.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -3006,7 +3006,7 @@
    "z": 120.0,
    "yaw": 0.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -3018,7 +3018,7 @@
    "z": 127.0,
    "yaw": 137.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
@@ -3030,7 +3030,7 @@
    "z": 118.0,
    "yaw": 274.0,
    "sy": 1.0,
-   "solid": false,
+   "solid": true,
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
