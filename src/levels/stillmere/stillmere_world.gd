@@ -397,6 +397,7 @@ func _build_terrain() -> void:
 	)
 	var rules := LandDressing.load_rules(dressing_path)
 	MarshPools.carve(image, layout, rules.get("pools", {}))
+	MarshPools.round_off(image, layout)
 	_shape_terrain(image)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME

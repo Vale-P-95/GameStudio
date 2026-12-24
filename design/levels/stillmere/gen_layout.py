@@ -731,6 +731,30 @@ PLACE_SETS = (
         ("marsh_peat_bank", -8.5, -3.0, 90.0, "land", False),
         ("marsh_tool_rack", 3.6, 5.4, -15.0, "land", False),
         ("marsh_lamp_crook", 1.6, 7.6, 180.0, "land", False),
+        ("marsh_lookout", 12.0, -9.0, 20.0, "land", False),
+        ("marsh_work_bench", 5.5, 3.5, -35.0, "land", False),
+        ("marsh_tool_rack", 8.0, 1.0, -70.0, "land", False),
+        ("marsh_fire_bowl", 1.5, 6.0, 0.0, "land", False),
+        ("marsh_peat_stack", -9.0, 5.0, 30.0, "land", False),
+        ("marsh_peat_stack", -12.0, -4.0, -15.0, "land", False),
+        ("marsh_peat_bank", -14.0, 8.0, 60.0, "land", False),
+        ("marsh_reed_boat", 12.0, 7.0, 75.0, "water", False),
+        ("marsh_boat_skiff", -13.0, 13.0, -40.0, "water", False),
+        ("marsh_basket_stack", 3.0, -5.5, 90.0, "land", False),
+        ("marsh_corner_reedshelter", -18.0, -8.0, 20.0, "land", False),
+        ("marsh_kit_peat", -6.0, 7.5, 40.0, "land", False),
+        ("marsh_mod_peatwall", -16.0, 2.0, 90.0, "land", False),
+        ("marsh_mod_peatwall", -16.0, 4.1, 90.0, "land", False),
+        ("marsh_mod_wovenfence", -4.0, -9.0, 0.0, "land", False),
+        ("marsh_mod_wovenfence", -2.0, -9.0, 0.0, "land", False),
+        ("marsh_shop_candles", 17.0, 4.0, -60.0, "land", False),
+        ("marsh_tuft_cottongrass", 7.0, 11.0, 0.0, "land", False),
+        ("marsh_moss_mound", -8.0, 12.0, 0.0, "land", False),
+        ("marsh_fungus_stump", 15.0, -4.0, 0.0, "land", False),
+        ("marsh_dead_snag2", -20.0, 12.0, 0.0, "land", False),
+        ("marsh_mod_frame", 10.0, 13.0, 15.0, "land", False),
+        ("marsh_mod_plankwall", -9.0, -13.0, 0.0, "land", False),
+        ("marsh_kit_mooring", 5.0, 13.0, 0.0, "land", False),
     )),
     ("capanne", (262.0, 214.0), (
         ("marsh_round_hut", 0.0, 0.0, 0.0, "land", True),
@@ -743,6 +767,26 @@ PLACE_SETS = (
         ("marsh_wattle", 5.0, -11.5, 0.0, "land", False),
         ("marsh_wattle", -11.0, -9.0, 70.0, "land", False),
         ("marsh_lamp_crook", 2.2, 6.4, 180.0, "land", False),
+        ("marsh_eel_rack", -1.5, 9.5, 0.0, "land", False),
+        ("marsh_fire_bowl", 0.5, 5.6, 0.0, "land", False),
+        ("marsh_net_frame", 11.5, 2.0, -40.0, "land", False),
+        ("marsh_net_rack", -12.5, 3.0, 70.0, "land", False),
+        ("marsh_fish_rack", 12.5, -11.0, -20.0, "land", False),
+        ("marsh_boat_skiff", 8.0, 12.0, 40.0, "water", False),
+        ("marsh_reed_boat", -10.0, 11.0, -60.0, "water", False),
+        ("marsh_shrine_aedicule", -8.0, 9.0, 20.0, "land", False),
+        ("marsh_shop_fish", 15.0, 6.0, -55.0, "land", False),
+        ("marsh_shop_weaver", -16.0, -4.0, 60.0, "land", False),
+        ("marsh_corner_understilt", -4.0, 17.0, 180.0, "bank", False),
+        ("marsh_kit_netmend", 5.0, 7.5, 30.0, "land", False),
+        ("marsh_kit_lantern", -2.5, 7.0, 0.0, "land", False),
+        ("marsh_mod_reedfence", -4.0, -17.0, 0.0, "land", False),
+        ("marsh_mod_reedfence", -2.0, -17.0, 0.0, "land", False),
+        ("marsh_mod_reedfence", 0.0, -17.0, 0.0, "land", False),
+        ("marsh_mod_wattlewall", 9.0, -14.0, 30.0, "land", False),
+        ("marsh_tuft_iris", 12.0, 13.0, 0.0, "bank", False),
+        ("marsh_tuft_cattail", -14.0, 9.0, 0.0, "bank", False),
+        ("marsh_tuft_marigold", 8.0, 9.0, 0.0, "land", False),
     )),
     ("chiusa", (120.0, 222.0), (
         ("marsh_peat_hut", 0.0, 0.0, 0.0, "land", True),
@@ -751,6 +795,22 @@ PLACE_SETS = (
         ("marsh_basket_stack", 4.8, 2.6, 0.0, "land", False),
         ("marsh_wattle", 5.8, -2.5, 80.0, "land", False),
         ("marsh_lamp_crook", -2.0, 6.0, 180.0, "land", False),
+        ("marsh_net_frame", 6.5, 6.0, -30.0, "land", False),
+        ("marsh_fish_rack", -2.0, -7.0, 10.0, "land", False),
+        ("marsh_work_bench", 3.0, 5.5, 160.0, "land", False),
+        ("marsh_boat_skiff", -12.0, 7.0, 70.0, "water", False),
+        ("marsh_mooring_post", -9.5, 6.0, 0.0, "bank", False),
+        ("marsh_shop_boatyard", 11.0, 3.0, -70.0, "land", False),
+        ("marsh_kit_mooring", -6.0, 6.0, 0.0, "land", False),
+        ("marsh_kit_mudshoes", 2.0, 4.5, 0.0, "land", False),
+        ("marsh_kit_spears", -4.0, -4.0, 45.0, "land", False),
+        ("marsh_mod_stonebase", -10.0, -6.0, 0.0, "land", False),
+        ("marsh_mod_ropedeck", -12.0, 11.0, 70.0, "water", False),
+        ("marsh_mod_ropedeck", -10.0, 13.0, 70.0, "bank", False),
+        ("marsh_mod_ropedeck", -9.0, 9.0, 0.0, "land", False),
+        ("marsh_tuft_cattail", -11.0, -2.0, 0.0, "bank", False),
+        ("marsh_fallen_log2", 6.0, -8.0, 40.0, "land", False),
+        ("marsh_tuft_iris", 8.0, 8.0, 0.0, "land", False),
     )),
     ("campanile", (-112.0, -84.0), (
         ("marsh_bell_tower", 0.0, 0.0, 0.0, "water", True),
@@ -762,9 +822,22 @@ PLACE_SETS = (
         ("marsh_hull_ribs", -6.5, -3.5, 50.0, "water", False),
         ("marsh_candle_raft", 4.0, 5.0, 0.0, "float", False),
         ("marsh_candle_raft", -3.0, 13.0, 40.0, "float", False),
+        ("marsh_shrine_aedicule", -6.5, 17.0, 100.0, "water", False),
+        ("marsh_chest", 2.6, 9.0, -70.0, "deck", False),
+        ("marsh_reed_mat", -2.5, 2.5, 20.0, "float", False),
+        ("marsh_wreck_a", 9.0, -4.0, -30.0, "water", False),
+        ("marsh_fish_rack", -8.0, 9.0, 50.0, "water", False),
+        ("marsh_fever_reeds_a", 5.0, -6.0, 0.0, "water", False),
+        ("marsh_fever_reeds_b", -6.5, 0.5, 90.0, "water", False),
+        ("marsh_corner_shrine", -16.0, 8.0, 120.0, "water", False),
+        ("marsh_kit_reedcut", 3.0, 13.0, 0.0, "deck", False),
+        ("marsh_tuft_cattail", 7.0, 0.0, 0.0, "water", False),
+        ("marsh_tuft_cattail", -5.0, -7.0, 0.0, "water", False),
+        ("marsh_tuft_iris", -9.0, 4.0, 0.0, "water", False),
     )),
 )
-PLACE_HALF = {"marsh_peat_hut": 4.0, "marsh_round_hut": 3.0, "marsh_bell_tower": 3.5, "marsh_pier_4": 1.5}
+PLACE_HALF = {"marsh_shop_fish": 3.6, "marsh_shop_weaver": 3.8, "marsh_shop_boatyard": 3.9, "marsh_shop_candles": 3.5, "marsh_corner_understilt": 5.0,
+              "marsh_corner_shrine": 4.0, "marsh_corner_reedshelter": 4.0, "marsh_peat_hut": 4.0, "marsh_round_hut": 3.0, "marsh_bell_tower": 3.5, "marsh_pier_4": 1.5}
 
 
 def places(h, taken):
@@ -819,7 +892,7 @@ def places(h, taken):
                         ground, sample_height(h, x, z) - 0.05)
                     found.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2),
                                       yaw=round(yaw + turn, 2), sy=1.0, solid=ground != "float",
-                                      lift=0.0, pitch=0.0, doors=[]))
+                                      lift=0.0, pitch=0.0, doors=doors(piece)))
                 elif needed:
                     missing = True
                     break
@@ -830,6 +903,44 @@ def places(h, taken):
                 break
         else:
             print("luogo", name, "senza posto")
+    return out
+
+
+# ------------------------------------------------- ciglio della strada d'ingresso (primi 15 minuti)
+VERGE = ("marsh_wattle", "marsh_tuft_cattail", "marsh_tuft_iris", "marsh_mod_wovenfence", "marsh_tuft_cottongrass", "marsh_marker_stakes", "marsh_path_litter", "marsh_stone_cairn",
+         "marsh_tether_stump", "marsh_path_litter", "marsh_post_notched", "marsh_old_posts")
+VERGE_EVERY = 11.0
+
+
+def road_verge(h, taken):
+    """Staccionate di canne, pietre, paline e ceppi sui due cigli, dalla porta al villaggio."""
+    rng = np.random.default_rng(1500)
+    solid = [(p["x"], p["z"]) for p in taken]
+    spots = [(x, z, r) for x, z, r in placed_spots() if r > 3]
+    out, k, walked, side = [], 0, 6.0, 1
+    pts = PATHS["archive_road"]["pts"]
+    for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+        length = math.hypot(bx - ax, bz - az)
+        ux, uz = (bx - ax) / length, (bz - az) / length
+        while walked < length:
+            off = (2.7 + float(rng.uniform(0.0, 0.4))) * side
+            x, z = ax + ux * walked - uz * off, az + uz * walked + ux * off
+            y = sample_height(h, x, z)
+            v = SCENERY_VILLAGE
+            if (not (v[0] <= x <= v[1] and v[2] <= z <= v[3]) and y - WATER_Y > 0.3
+                    and math.hypot(x - SIGN_CLEAR[0], z - SIGN_CLEAR[1]) > SIGN_CLEAR[2]
+                    and abs(y - sample_height(h, ax + ux * walked, az + uz * walked)) < 0.9
+                    and all(math.hypot(x - a, z - b) > 4.0 for a, b in solid)
+                    and all(math.hypot(x - a, z - b) > r for a, b, r in spots)):
+                piece = VERGE[k % len(VERGE)]
+                # la staccionata corre lungo la strada, il resto sta come capita
+                yaw = math.degrees(math.atan2(ux, uz)) + 90.0 if piece == "marsh_wattle" else float(rng.uniform(-180, 180))
+                out.append(dict(piece=piece, x=round(x, 2), y=round(y - 0.05, 2), z=round(z, 2), yaw=round(yaw, 2),
+                                sy=1.0, solid=True, lift=0.0, pitch=0.0, doors=[]))
+                solid.append((x, z))
+                k, side = k + 1, -side
+            walked += VERGE_EVERY
+        walked -= length
     return out
 
 
@@ -1372,7 +1483,7 @@ def main():
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + (spots_ := places(h, built + crafts)) + scenery_pieces(h, built + crafts + spots_)), f, indent=1)
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + (spots_ := places(h, built + crafts)) + scenery_pieces(h, built + crafts + spots_) + road_verge(h, built + crafts + spots_)), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)
