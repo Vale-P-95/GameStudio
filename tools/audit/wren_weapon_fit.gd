@@ -97,6 +97,7 @@ func _run() -> void:
 			stats.melee_weapons = carried
 			_player.stats = stats
 			_player.equip(0)
+			_player.weapon_drawn = true
 			for pose: String in _poses:
 				var found: Dictionary = await _measure(outfit, weapon, pose)
 				for key: String in found:

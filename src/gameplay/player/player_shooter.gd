@@ -65,6 +65,8 @@ func start() -> void:
 	_quick = false
 	_on_release = true
 	_reload_left = 0.0
+	if has_bow():
+		p.weapon_drawn = true
 	p._set_state(Player.State.AIM)
 
 

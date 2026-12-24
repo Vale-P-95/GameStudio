@@ -5,6 +5,8 @@
 ##
 ## Usage: godot --path . --resolution 2560x1440 res://tools/godot/rendering_ideas_probe.tscn \
 ##   -- <out_dir> [view,view...] [sensitivity,sensitivity...]
+## With `shadows` as fourth argument it only measures the sun's shadow: 16 readings a pixel, 8 and 4
+## with the same softness of the edge.
 ## The views are those of hollow_plains_shots. The variants take turns, so that a card that warms
 ## up favours none. On software rendering only the pictures and the maps count.
 extends Node
@@ -24,6 +26,7 @@ var _world: HollowPlainsWorld
 var _camera: Camera3D
 var _node: WorldEnvironment
 var _out := ""
+var _only_shadows := false
 var _memory := GroundMemory.new()
 
 
@@ -32,6 +35,7 @@ func _ready() -> void:
 	_out = args[0] if args.size() > 0 else "user://adaptive_shading"
 	var views := (args[1] if args.size() > 1 else WANTED).split(",")
 	var levels := (args[2] if args.size() > 2 else "0.01,0.02,0.03").split_floats(",")
+	_only_shadows = args.size() > 3 and args[3] == "shadows"
 	DirAccess.make_dir_recursive_absolute(_out)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
@@ -72,18 +76,20 @@ func _ready() -> void:
 		for ring in _world.ground.grass:
 			ring.finish()
 		var found := {}
+		if _only_shadows:
+			for round_index in 0 if software else ROUNDS:
+				await _measure_shadows(found)
+			await _shoot_shadows(view_name)
+			report["views"][view_name] = found
+			print(view_name, " ", JSON.stringify(found))
+			continue
 		if not software:
 			for round_index in ROUNDS:
 				_note(found, "off", await _measure(null))
 				found["video_mb_off"] = _video_mb()
 				for level in levels:
 					_note(found, str(level), await _measure(_effect(level)))
-				# What the soft edge of the sun's shadow costs: 16 readings a pixel against 4.
-				RenderingServer.directional_soft_shadow_filter_set_quality(
-					RenderingServer.SHADOW_QUALITY_SOFT_LOW
-				)
-				_note(found, "sun_shadow_4_taps", await _measure(null))
-				RenderingServer.directional_soft_shadow_filter_set_quality(_world.shadow_filter)
+				await _measure_shadows(found)
 				await _remember()
 				_note(found, "ground_memory", await _measure(null))
 				_note(found, "both", await _measure(_effect(0.02)))
@@ -128,6 +134,41 @@ func _effect(level: float) -> AdaptiveShading:
 	effect.sensitivity = level
 	effect.rehearse = true
 	return effect
+
+
+## Readings a pixel for the soft edge of the sun's shadow, and the blur that gives each the same
+## width: the engine spreads HIGH over a circle of 3, MEDIUM and LOW over one of 2.
+func _set_sun_shadow(taps: int) -> void:
+	var filters := {
+		16: RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
+		8: RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
+		4: RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+	}
+	RenderingServer.directional_soft_shadow_filter_set_quality(filters[taps])
+	_world.sun.shadow_blur = 1.6 if taps == 16 else 2.4
+
+
+func _measure_shadows(found: Dictionary) -> void:
+	for taps: int in [16, 8, 4]:
+		_set_sun_shadow(taps)
+		_note(found, "sun_shadow_%d" % taps, await _measure(null))
+	_world.apply_quality(true)
+
+
+## The same instant with 16, 8 and 4 readings, then a few steps ahead: grain shows when moving.
+func _shoot_shadows(view_name: String) -> void:
+	for i in 8:
+		await get_tree().process_frame
+	Engine.time_scale = 0.0
+	var start := _camera.position
+	for step in 4:
+		_camera.position = start - _camera.basis.z * 0.037 * step
+		for taps: int in [16, 8, 4]:
+			_set_sun_shadow(taps)
+			await _shoot("%s_sun_%d_step%d" % [view_name, taps, step], 3)
+	_camera.position = start
+	Engine.time_scale = 1.0
+	_world.apply_quality(true)
 
 
 ## Waits until the ground around the camera is all painted.
