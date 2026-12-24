@@ -199,7 +199,7 @@ BARE.update(FLORA_WEST)                                                         
 
 # Secondo giro dei nuclei a ovest (superfici condivise, arredi, rio, piattaforma, attrezzi e muri): caricati
 # da qui, in coda a FLORA_WEST, cosi' build.py non cambia e i semi dei pezzi di prima restano gli stessi.
-for part_ in ("cedar_herb_extra.py", "cedar_cascade.py", "cedar_platform.py", "cedar_wall_tools.py"):
+for part_ in ("cedar_herb_extra.py", "cedar_cascade.py", "cedar_platform.py", "cedar_wall_tools.py", "cedar_bridge.py", "cedar_wall_planks.py", "cedar_wall_door.py", "cedar_wall_window.py", "cedar_wall_palisade.py", "cedar_wall_roof.py"):
     exec(compile(open(f"{HERE}/{part_}").read(), part_, "exec"), globals())
-for extra_ in (HERB_EXTRA, CASCADE, PLATFORM, WALL_TOOLS):
+for extra_ in (HERB_EXTRA, CASCADE, PLATFORM, WALL_TOOLS, BRIDGE, WPLANKS, WDOOR, WWINDOW, WPALISADE, WROOF):
     FLORA_WEST.update(extra_)

@@ -165,9 +165,82 @@ def forest_herb_house(R):
     """Bottega aperta sul fronte: zoccolo di pietra, assito a 0,28 m, scandole rosse, banco, scaffali, mazzi appesi, stendardi e lanterne."""
     mb = MB(); X, Yf, Yb, F = 2.9, -2.1, 1.9, .28
     HB_FAR[0] = True
-    # zoccolo, assito e gradino
+    # versioni leggere, solo per la casa (budget LOD0 17k triangoli): stessa sagoma a 6-15 m, meno segmenti e niente fondi nascosti
+    @contextmanager
+    def lite():
+        """Nel livello vicino costruisce con la definizione di LOD1 le parti che a 6 m non cambiano."""
+        global C
+        old = C
+        if old.lod == 0: C = LodCfg(1)
+        try: yield
+        finally: C = old
+    def hb_jar(mb, R, x, y, z, r, h, col, cork=True):
+        if hb_far(): return
+        with tint(mb, col): lathe(mb, [(r*.8, 0, .65), (r, h*.45, 1.15), (r*.52, h*.88, .85), (0, h*.9, .5)], PLASTER, (x, y, z), n=L3(6, 5, 4))
+        if cork and C.lod == 0:
+            with tint(mb, '#A87C4A'): lathe(mb, [(r*.42, h*.9, .8), (r*.36, h*1.05, 1), (0, h*1.05, 1)], PLASTER, (x, y, z), n=4)
+    def hb_bottle(mb, R, x, y, z, s, col, cork=True):
+        if hb_far(): return
+        with tint(mb, col): lathe(mb, [(.047*s, 0, .7), (.052*s, .07*s, 1.2), (.015*s, .14*s, .9), (.016*s, .21*s, 1.3), (0, .21*s, .8)], PLASTER, (x, y, z), n=L3(5, 4, 4))
+    def hb_bowl(mb, x, y, z, r, col, fill=None):
+        if hb_far(): return
+        with tint(mb, col): lathe(mb, [(r*.6, 0, .6), (r*1.03, r*.64, 1.15), (r*.86, r*.66, .7), (0, r*.3, .45)], PLASTER, (x, y, z), n=L3(7, 6, 5))
+        if fill:
+            with tint(mb, fill): lathe(mb, [(r*.86, r*.57, .9), (0, r*.68, 1.1)], PLASTER, (x, y, z), n=L3(7, 6, 5))
+    def hb_mortar(mb, R, x, y, z, r, col='#8C8C86', pestle=True):
+        if hb_far(): return
+        with tint(mb, col): lathe(mb, [(r*.8, 0, .6), (r*.62, r*.2, .7), (r*1.09, r*1.22, 1.2), (r*.82, r*1.28, .8), (0, r*.72, .4)], PLASTER, (x, y, z), n=L3(9, 7, 6))
+        if pestle:
+            with lite(), tint(mb, '#B07A44'): log(mb, R, Vector((x-r*.1, y, z+r*.85)), Vector((x+r*1.25, y-r*.35, z+r*2.05)), r*.24, r*.13, wob=.06, seg=1)
+    def hb_basket(mb, x, y, z, r, h):
+        if hb_far(): return
+        with tint(mb, '#A87C46'): lathe(mb, [(r*.72, 0, .6), (r*.90, h*.28, 1.1), (r*.86, h*.5, .65), (r*1.0, h*.73, 1.12), (r*1.07, h, 1.15), (r*.86, h, .7), (0, h*.7, .35)], WOODS[1], (x, y, z), n=L3(9, 7, 6), rep=4)
+    def barrel(mb, R, r=.30, h=.75, col=None):
+        n = L3(9, 8, 6)
+        with tint(mb, col): lathe(mb, [(r*.82, 0, .7), (r*1.02, h*.5, 1), (r*.86, h, 1), (r*.74, h, .8), (r*.72, h*.86, .4)], WOODS[1], n=n, rep=3)
+        for z in (.18, .80):
+            q = r*lerp(.82, 1.02, z*2 if z < .5 else 2-2*z)
+            lathe(mb, [(q+.014, h*z-.03, .8), (q+.018, h*z+.03, .9)], IRON, n=n)
+        with tint(mb, '#4A3626'): lathe(mb, [(r*.73, h*.86, 1.), (0, h*.87, 1.)], PLASTER, n=n)
+    def crate(mb, R, s=.55, h=.4):
+        for z in (h*.25, h*.75):
+            for sg in (-1, 1): hb_box(mb, R, (0, sg*s*.5, z), (s, .03, h*.42), 0); hb_box(mb, R, (sg*s*.5, 0, z), (.03, s, h*.42), 1)
+        quad(mb, [(-s/2, -s/2, h*.62), (s/2, -s/2, h*.62), (s/2, s/2, h*.62), (-s/2, s/2, h*.62)], DARK, 1.)
+    def hx_pot(mb, R, x, y, z, r, k, col='#A8603A'):
+        hb_jar(mb, R, x, y, z, r, r*1.5, col, False); hb_leaves(mb, R, (x, y, z+r*1.35), (r*.95, r*.95, r*1.1), k*3//4, HB_LEAF, r*1.15, r*.45, .9)
+    def hb_row(mb, R, x0, x1, y, z):
+        if hb_far(): return
+        x = x0+.09
+        while x < x1-.07:
+            k = R.random()
+            if k < .45: r = R.uniform(.055, .085); hb_jar(mb, R, x, y, z, r*1.12, R.uniform(.16, .27), R.choice(('#A8603A', '#C98A4A', '#5E7A68', '#8E4A30', '#D0AE7A')), False); x += r*2+.13
+            elif k < .80: hb_bottle(mb, R, x, y, z, R.uniform(1., 1.35), R.choice(HB_GLASSES)); x += .22
+            else: hb_bowl(mb, x, y, z, .10, R.choice(('#8A5030', '#6E6A66'))); x += .28
+    def hb_shelves(mb, R, x0, x1, y, z0, levels, d=.26):
+        H = levels[-1]+.34
+        with tint(mb, HB_DARK):
+            for x in (x0, x1): hb_box(mb, R, (x, y-d/2, (z0+H)/2), (.06, d, H-z0), 2)
+        with tint(mb, HB_WOOD):
+            for z in levels+[H]: hb_box(mb, R, ((x0+x1)/2, y-d/2, z), (x1-x0+.1, d+.02, .045), 0)
+        for z in levels: hb_row(mb, R, x0+.03, x1-.03, y-d/2, z+.022)
+    def hb_table(mb, R, x0, x1, y0, y1, z0, h):
+        if hb_far():
+            with tint(mb, HB_WOOD): hb_box(mb, R, ((x0+x1)/2, (y0+y1)/2, z0+h-.035), (x1-x0+.08, y1-y0, .07), 0)
+            return
+        with tint(mb, HB_WOOD):
+            for i in range(3): hb_box(mb, R, ((x0+x1)/2, lerp(y0, y1, (i+.5)/3), z0+h-.035), (x1-x0+.08, (y1-y0)/3-.01, .07), 0)
+            for x in (x0+.07, x1-.07):
+                for y in (y0+.07, y1-.07): hb_box(mb, R, (x, y, z0+(h-.07)/2), (.09, .09, h-.07), 2)
+                hb_box(mb, R, (x, (y0+y1)/2, z0+h-.12), (.06, y1-y0-.1, .09), 1)
+            for y in (y0+.07, y1-.07): hb_box(mb, R, ((x0+x1)/2, y, z0+h-.12), (x1-x0-.1, .05, .09), 0)
+            hb_box(mb, R, ((x0+x1)/2, (y0+y1)/2, z0+.22), (x1-x0-.08, y1-y0-.1, .045), 0)
+    def bunch(mb, R, x, y, z, L, cols, turn=0.):
+        """Una sola variante di herb_bundle per tutta la casa (una copia della lista: hx_bunch sceglie la variante per identita')."""
+        with lite(): hx_bunch(mb, R, x, y, z, L, list(cols), turn)
+    # zoccolo, assito e gradino (pietra del kit: niente superficie in piu', il muschio lo danno i cuscini al piede)
+    # pietre, travi, muri e tronchetti si fanno sotto lite(): niente smussi e meno lati, cosi' il decimate quasi non serve
     for x0, y0, rz, w in face_sides(-X, X, Yf, Yb):
-        with surf(mb, 'moss_stone', None, 1.2), put(mb, x0, y0, 0, rz), tint(mb, '#8E9092'): stone_field(mb, R, 0, w, -.22, .21, .09, row=(.42, .43), wd=(.45, .85))
+        with lite(), put(mb, x0, y0, 0, rz), tint(mb, '#8E9092'): stone_field(mb, R, 0, w, -.22, .21, .09, row=(.42, .43), wd=(1., 1.5) if rz == 180 else (.5, .9))
     with tint(mb, HB_WOOD):
         for i in range(L3(15, 10, 5)): k = L3(15, 10, 5); hb_box(mb, R, (lerp(-X, X, (i+.5)/k), (Yf-.05+Yb)/2, F-.035+R.uniform(-.003, .003)), (2*X/k-.014, Yb-Yf+.05+R.uniform(-.03, .03), .07), 1)
         plank(mb, R, (0, Yf-.06, F-.075), (2*X+.12, .10, .13))
@@ -177,16 +250,16 @@ def forest_herb_house(R):
         for x in (-.75, .85, 2.45): hb_box(mb, R, (x, Yf-.27, .045), (.14, .30, .12), 1)
     # muri a graticcio (dentro e fuori)
     H = 2.17
-    with put(mb, -X, Yb, 0): hb_wall(mb, R, 2*X, H, F, HB_PLASTER, 4, (0, -3))
-    with put(mb, X, Yb+.12, 0, 180): hb_wall(mb, R, 2*X, H, F, HB_PLASTER, 4, (0, -3))
-    with put(mb, -X, Yb, 0, -90): hb_wall(mb, R, Yb-Yf-.1, H, F, HB_PLASTER, 3, (0, -2), wood=HB_WOOD)
-    with put(mb, -X+.12, Yf+.1, 0, 90): hb_wall(mb, R, Yb-Yf-.1, H, F, HB_PLASTER, 3, (0,), wood=HB_WOOD)
-    with put(mb, X, .15, 0, 90): hb_wall(mb, R, Yb-.15, H, F, HB_PLASTER, 2, (0, -1), wood=HB_WOOD)
-    with put(mb, X-.12, Yb, 0, -90): hb_wall(mb, R, Yb-.15, H, F, HB_PLASTER, 2, (), wood=HB_WOOD)
+    with lite(), put(mb, -X, Yb, 0): hb_wall(mb, R, 2*X, H, F, HB_PLASTER, 4, (0, -3))
+    with lite(), put(mb, X, Yb+.12, 0, 180): hb_wall(mb, R, 2*X, H, F, HB_PLASTER, 2, ())                      # esterno sul retro: solo il telaio
+    with lite(), put(mb, -X, Yb, 0, -90): hb_wall(mb, R, Yb-Yf-.1, H, F, HB_PLASTER, 3, (0, -2), wood=HB_WOOD)
+    with lite(), put(mb, -X+.12, Yf+.1, 0, 90): hb_wall(mb, R, Yb-Yf-.1, H, F, HB_PLASTER, 3, (0,), wood=HB_WOOD)
+    with lite(), put(mb, X, .15, 0, 90): hb_wall(mb, R, Yb-.15, H, F, HB_PLASTER, 2, (0, -1), wood=HB_WOOD)
+    with lite(), put(mb, X-.12, Yb, 0, -90): hb_wall(mb, R, Yb-.15, H, F, HB_PLASTER, 2, (), wood=HB_WOOD)
     # parapetto del lato aperto a destra
-    with tint(mb, HB_WOOD): rail(mb, R, (X, Yf+.25, F), (X, .1, F), .82, 2)
+    with lite(), tint(mb, HB_WOOD): rail(mb, R, (X, Yf+.25, F), (X, .1, F), .82, 2)
     # pali, architravi, saette
-    with tint(mb, HB_WOOD):
+    with lite(), tint(mb, HB_WOOD):
         for x in (-X, -1.05, X):
             plank(mb, R, (x, Yf+.1, F+H/2), (.19, .19, H), long=2, bev=.028)
             for sg in (-1, 1):
@@ -201,20 +274,22 @@ def forest_herb_house(R):
     bow = lambda u, v: .10*(2*u-1)**2*v+.04*(2*u-1)**2*(1-v)-.09*math.sin(math.pi*v)
     fr = lambda u, v: Vector((lerp(-RX, RX, u), lerp(yef, yr, v), lerp(zef, zr, v)+bow(u, v)))
     bk = lambda u, v: Vector((lerp(-RX, RX, u), lerp(yeb, yr, v), lerp(zeb, zr, v)+bow(u, v)))
+    q, m = (1.7, 2.5) if C.lod == 0 else (1., 1.)                                  # sotto lite(): stesse file, falda e fodera meno fitte
     for f in (fr, bk):
-        hx_shakes(mb, R, f, (0, yr, 2.2), ex=.34 if f is fr else .46, w=.33 if f is fr else .50, th=.05, cols=HB_SHAKES, lining=HB_LINING, moss=.10)
-        for u, sx in ((0, -1), (1, 1)): ch_barge(mb, R, f, u, (sx*.04, 0, .015), HB_WOOD, L3(5, 3, 2), .18)
-    with tint(mb, HB_WOOD):
+        with lite(): hx_shakes(mb, R, f, (0, yr, 2.2), ex=(.35 if f is fr else .52)/q, w=(.35 if f is fr else .60)/q, th=.05, cols=HB_SHAKES, lining=HB_LINING, moss=.10*m)
+        with lite():
+            for u, sx in ((0, -1), (1, 1)): ch_barge(mb, R, f, u, (sx*.04, 0, .015), HB_WOOD, L3(3, 3, 2), .18)
+    with lite(), tint(mb, HB_WOOD):
         for i in range(3):
             a, b_ = i/3, (i+1)/3; hz = lambda t: zr+.14-.06*math.sin(math.pi*t)
             log(mb, R, (lerp(-RX-.14, RX+.14, a), yr, hz(a)), (lerp(-RX-.14, RX+.14, b_), yr, hz(b_)), .09, .09, wob=.08, seg=1, ends=(i == 0, i == 2))
-    with tint(mb, HB_WOOD):                                                                       # puntoni incrociati in cima ai timpani
+    with lite(), tint(mb, HB_WOOD):                                                               # puntoni incrociati in cima ai timpani
         for sx in (-1, 1):
             for sg in (-1, 1): log(mb, R, (sx*(RX+.07), yr+sg*.30, zr-.04), (sx*(RX+.07), yr-sg*.27, zr+.55), .05, .032, wob=.05, seg=2)
             plank(mb, R, (sx*(RX+.07), yr, zr+.30), (.05, .24, .06), long=1)
     # timpani
     for sg in (-1, 1):
-        with put(mb, sg*(X+.0), 0, 0, 90*sg):
+        with lite(), put(mb, sg*(X+.0), 0, 0, 90*sg):
             u = lambda y: sg*y
             pts = [(u(Yf+.05), 2.50), (u(Yb), 2.50), (u(Yb), 2.74), (u(yr), 3.98), (u(Yf+.05), 2.67)]
             cp_prism(mb, R, pts, .09, HB_PLASTER, wood=False)
@@ -223,8 +298,8 @@ def forest_herb_house(R):
                 for y0 in (-1.15, 1.05): beam(mb, R, (u(y0), 2.55), (u(yr), 3.30), .12, .16)
                 beam(mb, R, (u(Yf+.05), 2.68), (u(yr), 3.99), .14, .17); beam(mb, R, (u(Yb), 2.76), (u(yr), 3.99), .14, .17)
     # finestre accese sul retro e sul fianco sinistro
-    with put(mb, 1.15, Yb-.04, 1.27): win(mb, R, .86, .80, lit=True, frame=HB_WOOD)
-    with put(mb, -X-.02, .55, 1.25, -90): win(mb, R, .70, .74, lit=True, frame=HB_WOOD)
+    with lite(), put(mb, 1.15, Yb-.04, 1.27): win(mb, R, .86, .80, lit=True, frame=HB_WOOD)
+    with lite(), put(mb, -X-.02, .55, 1.25, -90): win(mb, R, .70, .74, lit=True, frame=HB_WOOD)
     # scaffali: fondo sinistro e fianco destro
     hb_shelves(mb, R, -2.62, -.40, Yb-.04, F, [.62, 1.12, 1.60])
     with put(mb, X-.14, 1.66, 0, -90): hb_shelves(mb, R, 0, 1.18, 0, F, [.78, 1.30], .24)
@@ -244,15 +319,15 @@ def forest_herb_house(R):
     hb_leaves(mb, R, (-1.34, Yf+.28, top+.01), (.11, .07, .03), 16, HB_DRY[1], .09, .024, .05)
     for x in (-2.45, -1.95, -1.50): hb_jar(mb, R, x, Yf+.45, F+.245, .12, .25, R.choice(('#A8603A', '#8E4A30', '#D0AE7A')))
     # mazzi appesi: fitti lungo la gronda (corti sull'ingresso), sul fianco sinistro, dentro e in fondo
-    for i, x in enumerate((-2.62, -2.27, -1.92, -1.57, -1.27)): hx_bunch(mb, R, x, Yf-.07-.04*(i % 2), 2.37, R.uniform(.68, .78), HB_DRY[(0, 1, 3, 1, 2)[i]])
-    for i, x in enumerate((-.66, -.26, .14, .54, .94)): hx_bunch(mb, R, x, Yf-.05, 2.38, R.uniform(.38, .43), HB_DRY[(1, 0, 2, 3, 1)[i]])
-    for i, x in enumerate((1.34, 1.70, 2.06, 2.42)): hx_bunch(mb, R, x, Yf-.07-.04*(i % 2), 2.37, R.uniform(.58, .68), HB_DRY[(3, 1, 0, 2)[i]])
-    with tint(mb, HB_DARK):
+    for i, x in enumerate((-2.62, -2.27, -1.92, -1.57, -1.27)): bunch(mb, R, x, Yf-.07-.04*(i % 2), 2.37, R.uniform(.68, .78), HB_DRY[(0, 1, 3, 1, 2)[i]])
+    for i, x in enumerate((-.66, -.26, .14, .54, .94)): bunch(mb, R, x, Yf-.05, 2.38, R.uniform(.38, .43), HB_DRY[(1, 0, 2, 3, 1)[i]])
+    for i, x in enumerate((1.34, 1.70, 2.06, 2.42)): bunch(mb, R, x, Yf-.07-.04*(i % 2), 2.37, R.uniform(.58, .68), HB_DRY[(3, 1, 0, 2)[i]])
+    with lite(), tint(mb, HB_DARK):
         log(mb, R, (-X-.17, -1.90, 2.22), (-X-.17, -.20, 2.22), .03, .03, wob=.04, seg=2)
         for y in (-1.85, -.25): log(mb, R, (-X, y, 2.22), (-X-.20, y, 2.22), .03, seg=1)
-    for i, y in enumerate((-1.74, -1.36, -.98, -.60, -.26)): hx_bunch(mb, R, -X-.20, y, 2.20, R.uniform(.70, .84), HB_DRY[(1, 0, 1, 3, 2)[i]], 90)
-    for i, x in enumerate((-2.5, -2.1, -1.7, -.15, .20)): hx_bunch(mb, R, x, Yb-.34, 2.42, R.uniform(.44, .56), HB_PURPLE if i == 2 else HB_DRY[i % 4])
-    for i, y in enumerate((-.9, -.3, .3)): hx_bunch(mb, R, -1.05, y, 2.46, .42, HB_DRY[(i+1) % 4], 90)
+    for i, y in enumerate((-1.74, -1.36, -.98, -.60, -.26)): bunch(mb, R, -X-.20, y, 2.20, R.uniform(.70, .84), HB_DRY[(1, 0, 1, 3, 2)[i]], 90)
+    for i, x in enumerate((-2.5, -2.1, -1.7, -.15, .20)): bunch(mb, R, x, Yb-.34, 2.42, R.uniform(.44, .56), HB_PURPLE if i == 2 else HB_DRY[i % 4])
+    for i, y in enumerate((-.9, -.3, .3)): bunch(mb, R, -1.05, y, 2.46, .42, HB_DRY[(i+1) % 4], 90)
     # banco di destra sul fronte: vasi di erbe, orci, ciotole e cesto
     rx0, rx1 = 1.50, 2.70; hb_table(mb, R, rx0, rx1, Yf+.16, Yf+.66, F, .80); rt = F+.80
     hx_pot(mb, R, 1.68, Yf+.46, rt, .10, 34); hb_jar(mb, R, 1.93, Yf+.50, rt, .09, .26, '#C98A4A'); hb_jar(mb, R, 2.12, Yf+.34, rt, .065, .17, '#5E7A68')
@@ -268,22 +343,23 @@ def forest_herb_house(R):
     hb_row(mb, R, -2.60, -.42, Yb-.17, 1.96)
     for x, k, c in (() if C.lod == 2 else ((-2.45, 40, HB_DRY[1]), (-1.90, 40, HB_DRY[0]), (2.30, 40, HB_DRY[2]))):
         hb_basket(mb, x, Yb-.50, F, .20, .24); hb_leaves(mb, R, (x, Yb-.50, F+.20), (.16, .16, .10), k, c, .11, .034, .8)
-    for x, y in (() if C.lod == 2 else ((-1.36, Yb-.48), (-.98, Yb-.46))): cp_puff(mb, R, (x, y, F+.17), (.34, .30, .38), '#B89A66', p=3, rough=.09)
+    for x, y in (() if C.lod == 2 else ((-1.36, Yb-.48), (-.98, Yb-.46))): cp_puff(mb, R, (x, y, F+.17), (.34, .30, .38), '#B89A66', p=3, rough=.09, n=L3(8, 7, 5), m=L3(5, 4, 3))
     # merce fitta sul banco di sinistra
     hx_pot(mb, R, -2.62, Yf+.66, F+.84, .085, 28); hb_bowl(mb, -1.66, Yf+.62, F+.84, .09, '#8A5030', '#A89A3A'); hb_jar(mb, R, -2.20, Yf+.34, F+.84, .055, .15, '#C98A4A')
     # stendardi e lanterne
-    with put(mb, -X-.14, .05, 3.42, -90): hb_banner(mb, R, .62, 1.02)
-    with put(mb, X-.02, Yf-.12, 2.22): hb_banner(mb, R, .48, .92)
-    with tint(mb, HB_DARK):
+    with lite(), put(mb, -X-.14, .05, 3.42, -90): hb_banner(mb, R, .62, 1.02)
+    with lite(), put(mb, X-.02, Yf-.12, 2.22): hb_banner(mb, R, .48, .92)
+    with lite(), tint(mb, HB_DARK):
         for x, dx in ((-1.05, .0), (X, .34)):
             log(mb, R, (x, Yf+.05, 2.26), (x+dx, Yf-.30, 2.26), .032, .028, wob=.05, seg=1); log(mb, R, (x, Yf+.03, 1.98), (x+dx*.6, Yf-.19, 2.25), .022, seg=1)
     lantern(mb, R, -1.05, Yf-.27, 2.07); lantern(mb, R, X+.31, Yf-.27, 2.07); lantern(mb, R, .35, .2, 2.20)
     # tettoia di fianco a destra con botti e casse
     a0, a1 = -.25, Yb+.15
     side = lambda u, v: Vector((lerp(X+1.02, X+.02, v), lerp(a0, a1, u), lerp(1.95, 2.46, v)-.04*math.sin(math.pi*v)))
-    hx_shakes(mb, R, side, (X+.4, .8, 1.2), ex=.30, w=.30, th=.044, cols=HB_SHAKES, lining=HB_LINING, moss=.08)
-    for u, sy in ((0, -1), (1, 1)): ch_barge(mb, R, side, u, (0, sy*.04, .01), HB_WOOD, L3(3, 2, 1), .13)
-    with tint(mb, HB_WOOD):
+    with lite(): hx_shakes(mb, R, side, (X+.4, .8, 1.2), ex=.31/q, w=.32/q, th=.044, cols=HB_SHAKES, lining=HB_LINING, moss=.08*m)
+    with lite():
+        for u, sy in ((0, -1), (1, 1)): ch_barge(mb, R, side, u, (0, sy*.04, .01), HB_WOOD, L3(2, 2, 1), .13)
+    with lite(), tint(mb, HB_WOOD):
         for y in (a0+.14, a1-.14):
             plank(mb, R, (X+.86, y, .95), (.13, .13, 1.96), long=2, bev=.02); log(mb, R, (X+.86, y, 1.58), (X+.45, y, 2.08), .04, seg=1)
         plank(mb, R, (X+.86, (a0+a1)/2, 1.95), (.12, a1-a0, .12), long=1)
@@ -305,8 +381,8 @@ def forest_herb_house(R):
     # muschio, felci ed erba al piede
     for x, y in ((-X-.1, Yf-.1), (-X-.1, Yb+.1), (X+.05, Yb+.15), (-2.0, Yf-.12), (2.7, Yf-.1), (-X-.12, .3), (.3, Yb+.2)):
         hb_moss_patch(mb, R, x, y, .03, .28, .14, 3, .14)
-    for x, y, s in () if C.lod == 2 else ((-X-.35, Yf+.1, .5), (-X-.3, .9, .45), (X+.5, Yf+.6, .42), (-1.0, Yb+.4, .45), (1.8, Yb+.35, .4)): fern(mb, R, x, y, 0, s, 3)
-    cp_grass(mb, R, [(-X-.2, Yf-.3), (-.95, Yf-.40), (2.95, Yf-.45), (-X-.25, -.6), (-X-.25, 1.4), (X+1.1, 1.3), (-1.6, Yb+.3), (1.0, Yb+.3)], .7)
+    for x, y, s in () if C.lod == 2 else ((-X-.35, Yf+.1, .5), (-X-.3, .9, .45), (X+.5, Yf+.6, .42)): fern(mb, R, x, y, 0, s, 3)
+    cp_grass(mb, R, [(-X-.2, Yf-.3), (-.95, Yf-.40), (2.95, Yf-.45), (-X-.25, -.6), (-X-.25, 1.4), (X+1.1, 1.3)], .7)
     W = .13
     b = [((-X, Yf, 0), (X, Yb, F)), ((-.80, Yf-.62, 0), (2.50, Yf, F), .02, F),                    # assito e rampa sul gradino
          ((-X-.02, Yb-.02, 0), (X+.02, Yb+W, 2.5)), ((-X-.04, Yf, 0), (-X+W, Yb, 2.5)), ((X-W, .12, 0), (X+.04, Yb, 2.5)), ((X-.07, Yf+.2, 0), (X+.07, .12, F+.85)),
@@ -325,55 +401,74 @@ def forest_spring_pool(R):
     """Bacino di pietre muschiose (acqua di raggio 2,25 a z = 0,28, aggiunta nel gioco), masso sul retro con la cascatella."""
     mb = MB()
     HB_FAR[0] = True
+    # due sole superfici (erba e kit): foglie e petali sono piccoli solidi chiusi del kit, cosi' il contorno non li sporca
+    def leaf(p, d, L, w, col, k=1.):
+        d = Vector(d).normalized(); s_ = d.cross(Vector((0, 0, 1))); s_ = s_.normalized() if s_.length > .05 else Vector((1, 0, 0)); up = s_.cross(d); m = Vector(p)+d*L*.45
+        cp_flat(mb, [Vector(p), m+s_*w, Vector(p)+d*L-Vector((0, 0, L*.16)), m-s_*w, m+up*w*.3, m-up*w*.3], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]+([(1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)] if C.lod == 0 else [(0, 3, 2, 1)]), col, [q*k for q in (.72, 1.22, 1.5, 1.08, 1.2, .7)])
+    def clump(c, rad, k, cols, L, w, up, lift=0.):
+        for _ in range(k):
+            a = R.uniform(0, 6.28); d = math.sqrt(R.random()); o = Vector((math.cos(a)*rad[0]*d, math.sin(a)*rad[1]*d, rad[2]*R.random()*(1-.5*d)))
+            leaf(Vector(c)+o, (math.cos(a)*(.4+d)+R.gauss(0, .3), math.sin(a)*(.4+d)+R.gauss(0, .3), up+lift+R.gauss(0, .35)), L*R.uniform(.75, 1.3), w, R.choice(cols), R.uniform(.85, 1.15))
     # fondo: ghiaia scura, piu' profonda al centro
-    n, m = L3(32, 20, 12), L3(6, 4, 2)
+    n, m = L3(28, 20, 12), L3(4, 3, 2)
     with tint(mb, '#5E7470'): sheet(mb, lambda u, v: Vector((math.cos(2*math.pi*u)*2.36*v, math.sin(2*math.pi*u)*2.36*v, .012+.075*v**4+.012*n3((math.cos(2*math.pi*u)*v*4, math.sin(2*math.pi*u)*v*4, 0), 1.))), n, m, PLASTER, lambda u, v: .62+.45*v*v, lambda u, v: (tri_wave(u*6), v), flip=False)
-    for _ in range(L3(20, 12, 6)):
+    for _ in range(L3(10, 8, 5)):
         a = R.uniform(0, 6.28); d = 2.05*math.sqrt(R.random()); s = R.uniform(.11, .32)
-        hb_rock(mb, R, (math.cos(a)*d, math.sin(a)*d, .04), (s, s*R.uniform(.7, 1.), s*.45), R.choice(('#7A8A86', '#8E9A8A', '#6A7E78', '#9A9484', '#748A62')), R.uniform(0, 180), p=2.4, n=L3(6, 5, 4), m=L3(3, 3, 2))
+        hb_rock(mb, R, (math.cos(a)*d, math.sin(a)*d, .04), (s, s*R.uniform(.7, 1.), s*.45), R.choice(('#7A8A86', '#8E9A8A', '#6A7E78', '#9A9484', '#748A62')), R.uniform(0, 180), p=2.4, n=L3(5, 5, 4), m=L3(2, 2, 2))
     # orlo: grandi conci in cima, sassi al piede
     K = 19
     for i in range(K):
         a = 360*i/K+R.uniform(-3, 3)+7;
         if 68 < a % 360 < 92: continue                                                            # li' sta il masso della cascata
         c = math.radians(a); W = 2*math.pi*2.48/K*R.uniform(.98, 1.14); d = R.uniform(.52, .62); hh = R.uniform(.44, .52); rr = 2.17+d/2
-        hb_rock(mb, R, (math.cos(c)*rr, math.sin(c)*rr, .45-hh/2), (d, W, hh), R.choice(HB_STONE), a, p=3.6, rough=.12, n=L3(9, 8, 6), m=L3(5, 4, 3))
-        hb_moss_patch(mb, R, math.cos(c)*(rr+.06), math.sin(c)*(rr+.06), .435, .24, .24, R.randint(3, 5), .17)
-    for i in range(L3(26, 18, 10)):
-        a = 6.283*i/L3(26, 18, 10)+R.uniform(-.1, .1); rr = R.uniform(2.70, 2.88); s = R.uniform(.24, .46)
-        hb_rock(mb, R, (math.cos(a)*rr, math.sin(a)*rr, s*.18), (s, s*R.uniform(.8, 1.1), s*.62), R.choice(HB_STONE), R.uniform(0, 180), p=3, n=L3(7, 6, 5), m=L3(4, 3, 3))
-        if i % 3 == 0: hb_moss_patch(mb, R, math.cos(a)*rr, math.sin(a)*rr, s*.44, s*.3, s*.3, 3, .08)
+        hb_rock(mb, R, (math.cos(c)*rr, math.sin(c)*rr, .45-hh/2), (d, W, hh), R.choice(HB_STONE), a, p=3.6, rough=.12, n=L3(8, 7, 6), m=L3(4, 3, 3))
+        hb_moss_patch(mb, R, math.cos(c)*(rr+.06), math.sin(c)*(rr+.06), .435, .22, .22, L3(2, 3, 2+i % 2), .195)
+    for i in range(L3(20, 16, 10)):
+        a = 6.283*i/L3(20, 16, 10)+R.uniform(-.1, .1); rr = R.uniform(2.70, 2.88); s = R.uniform(.24, .46)
+        hb_rock(mb, R, (math.cos(a)*rr, math.sin(a)*rr, s*.18), (s, s*R.uniform(.8, 1.1), s*.62), R.choice(HB_STONE), R.uniform(0, 180), p=3, n=L3(6, 5, 5), m=L3(3, 3, 3))
+        if i % 3 == 0: hb_moss_patch(mb, R, math.cos(a)*rr, math.sin(a)*rr, s*.44, s*.3, s*.3, L3(1, 2, 2), .13)
     # masso alto sul retro, a gradoni
     for c, s, col, rz, moss in (((.42, 2.70, .40), (1.35, .92, 1.05), '#6C7A86', 6, 0), ((.50, 2.78, .98), (1.02, .80, .72), '#7E8A94', -12, 16),
                                 ((-.42, 2.66, .44), (.80, .80, .98), '#72808A', 24, 9), ((1.30, 2.52, .34), (.86, .78, .82), '#828E96', -28, 9),
                                 ((-1.02, 2.50, .24), (.66, .60, .60), '#687682', 10, 6), ((1.90, 2.12, .22), (.60, .62, .56), '#788690', -42, 5), ((.55, 3.20, .34), (1.20, .70, .86), '#687682', 0, 8),
                                 ((-.02, 2.46, 1.00), (.42, .46, .50), '#848E96', 15, 6), ((.90, 2.45, .98), (.40, .46, .52), '#74828C', -15, 6)):
-        with surf(mb, 'moss_stone', None, 1.7): hb_rock(mb, R, c, s, '#8A949A', rz, p=3.4, rough=.15, n=L3(11, 9, 6), m=L3(7, 5, 4))
-        if moss: hb_moss_patch(mb, R, c[0], c[1]-.02, c[2]+s[2]*.45, s[0]*.34, s[1]*.32, moss, .16)
+        hb_rock(mb, R, c, s, R.choice(('#8C96A0', '#98A0A8', '#848E9A')), rz, p=3.4, rough=.15, n=L3(9, 8, 6), m=L3(5, 4, 4))
+        if moss: hb_moss_patch(mb, R, c[0], c[1]-.02, c[2]+s[2]*.45, s[0]*.34, s[1]*.32, L3(moss*5//8, moss*3//4, moss*3//4), .18)
     hb_rock(mb, R, (.42, 2.34, .92), (.50, .42, .15), '#9AA09A', 0, p=5)                          # soglia da cui scende l'acqua
     # lama della cascatella: strisce che si allargano dal labbro al pelo dell'acqua, piu' la schiuma
     def fall(t, u, off): return Vector((HB_LIP[0]+(u-.5)*(.30+.16*t)+.012*math.sin(t*9+u*11), lerp(HB_LIP[1], HB_FOOT[1], min(1, t*1.5)**.6)-off, lerp(HB_LIP[2], HB_FOOT[2]-.02, t**1.7)))
     for i, col in enumerate(('#8CC8D8', '#CDEFF4', '#7AB8CC', '#E8FAFA', '#9AD4E0', '#C0E8EE', '#84C0D2')):
         u0 = i/7; off = .012*(i % 2); f = lambda u, v, u0=u0, off=off: fall(1-v, u0+u/7*1.06, off+.018*math.sin(math.pi*u))
         cp_cloth_q = [.88+.22*((i*3+j) % 4)/3 for j in range(4)]
-        with tint(mb, col): sheet(mb, f, 2, L3(8, 5, 3), PLASTER, lambda u, v, i=i: 1.02+.12*math.sin(v*11+i*2.3), lambda u, v: (.3+.4*u, .2+.6*v))
-    for _ in range(L3(22, 12, 5)):
+        with tint(mb, col): sheet(mb, f, 2, L3(6, 4, 3), PLASTER, lambda u, v, i=i: 1.02+.12*math.sin(v*11+i*2.3), lambda u, v: (.3+.4*u, .2+.6*v))
+    for _ in range(L3(15, 10, 5)):
         p = (HB_FOOT[0]+R.gauss(0, .17), HB_FOOT[1]+R.gauss(-.02, .07), HB_FOOT[2]+R.uniform(-.015, .03))
         cp_bead(mb, p, R.uniform(.022, .050), R.choice(('#D8F2F4', '#F2FCFC', '#B4E0E8')), .022)
     # ninfee a filo d'acqua
     for x, y, r in ((-1.45, -.60, .22), (-1.12, -.92, .15), (-1.66, -.98, .12), (1.30, .50, .19), (1.55, .20, .12), (-.55, 1.35, .14), (.75, -1.55, .16)):
         hb_pad(mb, R, x, y, .296, r, R.choice(('#6F9A3E', '#587F34', '#82A848')))
     for x, y in ((-1.45, -.60), (1.30, .50)):
-        for k in range(L3(7, 5, 0)): a = 6.283*k/max(1, L3(7, 5, 1)); lam(mb, Vector((x, y, .305)), Vector((math.cos(a), math.sin(a), .55)), .09, .028, hx('#D8C8F0'), 1.1)
+        for k in range(L3(7, 5, 0)): a = 6.283*k/max(1, L3(7, 5, 1)); leaf((x, y, .305), (math.cos(a), math.sin(a), .55), .09, .028, '#D8C8F0', 1.1)
     # piante attorno: felci, trifogli, cespi fioriti dietro il masso
-    for a, rr, s in ((20, 2.85, .50), (44, 2.95, .62), (115, 2.95, .66), (138, 2.90, .46), (200, 2.95, .42), (300, 2.90, .40), (345, 2.92, .48)):
-        p = polar(rr, a); fern(mb, R, p.x, p.y, .02, s, 4)
+    for a, rr, s in ((20, 2.85, .50), (44, 2.95, .62), (115, 2.95, .66), (138, 2.90, .46), (300, 2.90, .40), (345, 2.92, .48)):
+        p = polar(rr, a); fern(mb, R, p.x, p.y, .02, s, 3)
     for a, rr in ((32, 2.72), (58, 2.95), (105, 2.90), (152, 2.82), (232, 2.90), (262, 2.84), (322, 2.86), (8, 2.80)):
-        p = polar(rr, a); hb_leaves(mb, R, (p.x, p.y, .04), (.26, .22, .20), 46, HB_LEAF, .10, .042, .7)
+        p = polar(rr, a); clump((p.x, p.y, .04), (.26, .22, .20), L3(16, 11, 3), HB_LEAF, L3(.12, .16, .24), L3(.044, .064, .11), .7)
         if a in (58, 105, 322):
-            for _ in range(L3(14, 6, 2)): cp_bead(mb, (p.x+R.gauss(0, .14), p.y+R.gauss(0, .12), .22+R.uniform(0, .14)), .022, R.choice(('#E8E4D0', '#C8B8E8')))
+            for _ in range(L3(9, 5, 2)): cp_bead(mb, (p.x+R.gauss(0, .14), p.y+R.gauss(0, .12), .22+R.uniform(0, .14)), .025, R.choice(('#E8E4D0', '#C8B8E8')))
+    # cespi d'erbe: 1 menta, 2 lavanda, 3 camomilla, 4 basilico
     for a, rr, k in (() if C.lod == 2 else ((14, 2.74, 2), (128, 2.82, 2), (188, 2.90, 1), (288, 2.84, 3), (338, 2.80, 4))):
-        p = polar(rr, a); hx_plant(mb, R, p.x, p.y, .02, .19, R.uniform(.28, .40), k)
+        p = polar(rr, a); h = R.uniform(.28, .40)
+        cols = (('#56783A', '#6E9048', '#446430') if k == 2 else ('#8AAE46', '#6E9438') if k == 3 else ('#7CAA38', '#94BC48', '#5E8A2E') if k == 4 else ('#4F8A34', '#66A040', '#3E7230'))
+        clump((p.x, p.y, .02), (.19, .19, h*.9), L3(15, 9, 0), cols, L3(.13, .18, .2), L3(.036, .065, .08), .8, .2)
+        if k == 2:
+            for _ in range(L3(4, 2, 0)):
+                q = Vector((p.x+R.gauss(0, .09), p.y+R.gauss(0, .09), h*.55)); t = q+Vector((R.gauss(0, .04), R.gauss(0, .04), R.uniform(.28, .42)))
+                for u in (0., .5): leaf(q.lerp(t, u), t-q, (t-q).length*.55, .042 if u else .006, '#8A68B8' if u else '#5A7434', 1.05)
+        if k == 3:
+            for _ in range(L3(8, 4, 0)):
+                q = (p.x+R.gauss(0, .1), p.y+R.gauss(0, .1), .02+h*1.05+R.uniform(0, .09))
+                cp_bead(mb, q, .045, '#F8F6E8', .014); cp_bead(mb, (q[0], q[1], q[2]+.014), .018, '#E8B830', .012)
     cp_grass(mb, R, [(math.cos(a)*r, math.sin(a)*r) for a, r in ((.15, 2.95), (1.0, 3.0), (2.2, 3.0), (3.0, 2.95), (3.7, 2.98), (4.3, 2.92), (4.9, 3.0), (5.6, 2.96))], .75)
     K = 16
     b = [((2.20, -.55, 0), (2.76, .55, .45), 'rot', 360*i/K) for i in range(K) if not 3 <= i <= 4]+[((-.95, 2.15, 0), (1.70, 3.35, 1.30)), ((-1.35, 2.05, 0), (-.90, 2.95, .55)), ((1.60, 1.80, 0), (2.25, 2.60, .50))]
