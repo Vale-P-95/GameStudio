@@ -47,3 +47,12 @@ func test_every_voice_waits_a_long_and_uneven_time() -> void:
 			var pause: Array = spec["pause"]
 			assert_float(float(pause[0])).is_greater_equal(5.0)
 			assert_float(float(pause[1])).is_greater(float(pause[0]))
+
+
+func test_a_running_wren_scares_from_farther_than_a_still_one() -> void:
+	var still := Wildlife.flee_reach(4.0, 0.0)
+	var walking := Wildlife.flee_reach(4.0, Wildlife.WALK_PACE)
+	var running := Wildlife.flee_reach(4.0, Wildlife.RUN_PACE)
+	assert_float(still).is_less(walking)
+	assert_float(walking).is_equal_approx(4.0, 0.001)
+	assert_float(running).is_equal_approx(6.0, 0.001)

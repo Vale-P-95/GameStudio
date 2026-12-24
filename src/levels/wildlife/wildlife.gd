@@ -21,6 +21,16 @@ const HYSTERESIS := 8.0
 const FINE_RANGE := 24.0
 ## The transform of an animal that is not to be seen.
 const GONE := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
+## Wren's walking and running paces (m/s): a still Wren is let closer, a running one is not.
+const WALK_PACE := 4.5
+const RUN_PACE := 6.0
+## Animals notice Wren this many times farther than they flee, and lift their heads.
+const WARY := 1.7
+## Seconds a bird takes to glide back to its perch.
+const LANDING := 2.6
+## Seconds a frog gathers itself, and then is in the air.
+const CROUCH := 0.12
+const LEAP := 0.55
 
 @export_file("*.json") var data_path := ""
 
@@ -32,6 +42,9 @@ var _clock: DayNightCycle
 var _meshes: Dictionary = {}
 var _frame := 0
 var _time := 0.0
+var _wren_was := Vector3.INF
+var _wren_speed := 0.0
+var _wind: WindField
 
 
 class Group:
@@ -59,6 +72,15 @@ class Animal:
 	var pace := 0.0
 	var timer := 0.0
 	var state := &"idle"
+	## Eased pose values: the head (down above zero, up below) and the work of wings or tail.
+	var head := 0.0
+	var flap := 0.0
+	## Where a bird on its perch is turning to look.
+	var face_to := 0.0
+	## Seconds before it follows a neighbour that took fright; zero when none did.
+	var alarm := 0.0
+	## Grows from 0 to 1 when an animal comes back, so it never pops into sight.
+	var grow := 1.0
 
 
 func _ready() -> void:
@@ -75,6 +97,7 @@ func _ready() -> void:
 		group.seed_value = hash("%s %d" % [group.kind, i])
 		groups.append(group)
 	_world = get_parent()
+	_wind = _world.get_node_or_null("WindField") as WindField
 	var voices := WildlifeVoices.new()
 	voices.name = "Voices"
 	add_child(voices)
@@ -93,6 +116,7 @@ func _process(delta: float) -> void:
 	_frame += 1
 	_time += delta
 	var wren := player.global_position
+	_follow_pace(wren, delta)
 	var at := Vector2(wren.x, wren.z)
 	var hour := _clock.time_of_day if _clock != null else 12.0
 	var wet := _is_wet(hour)
@@ -113,6 +137,20 @@ func _process(delta: float) -> void:
 				_move(group, delta * 2.0, wren)
 		else:
 			_move(group, delta, wren)
+
+
+func _follow_pace(wren: Vector3, delta: float) -> void:
+	var moved := _flat_distance(wren, _wren_was) if _wren_was.is_finite() else 0.0
+	_wren_was = wren
+	# A jump to another place (travel, a capture) is not a sprint.
+	if delta > 0.0 and moved < 3.0:
+		_wren_speed = lerpf(_wren_speed, moved / delta, minf(1.0, 5.0 * delta))
+
+
+## How far off an animal takes fright, given its kind's distance and Wren's pace (m/s).
+static func flee_reach(flee: float, pace: float) -> float:
+	var walking := lerpf(0.75, 1.0, clampf(pace / WALK_PACE, 0.0, 1.0))
+	return flee * (walking + 0.5 * clampf((pace - WALK_PACE) / (RUN_PACE - WALK_PACE), 0.0, 1.0))
 
 
 ## Whether a kind is about at this hour and in this weather.
@@ -153,6 +191,7 @@ func _build(group: Group) -> void:
 		animal.at = spot
 		animal.goal = spot
 		animal.yaw = rng.randf() * TAU
+		animal.face_to = animal.yaw
 		animal.size = rng.randf_range(float(scales[0]), float(scales[1]))
 		animal.phase = rng.randf() * TAU
 		animal.timer = rng.randf_range(0.2, 3.0)
@@ -333,7 +372,8 @@ func _scare(group: Group, animal: Animal, wren: Vector3, state: StringName) -> v
 ## Turns smoothly to face a direction of travel (the models look toward -Z).
 static func _face(animal: Animal, direction: Vector3, delta: float, rate := 9.0) -> void:
 	if Vector2(direction.x, direction.z).length_squared() > 0.0001:
-		animal.yaw = lerp_angle(animal.yaw, atan2(-direction.x, -direction.z), rate * delta)
+		var toward := atan2(-direction.x, -direction.z)
+		animal.yaw = lerp_angle(animal.yaw, toward, minf(1.0, rate * delta))
 
 
 static func _write(
@@ -346,7 +386,7 @@ static func _write(
 	roll := 0.0
 ) -> void:
 	var basis := Basis.from_euler(Vector3(pitch, animal.yaw, roll)).scaled(
-		Vector3.ONE * animal.size
+		Vector3.ONE * animal.size * smoothstep(0.0, 1.0, animal.grow)
 	)
 	var at := animal.at + Vector3(0.0, lift, 0.0)
 	node.multimesh.set_instance_transform(index, Transform3D(basis, at))
@@ -360,62 +400,145 @@ static func _peck(timer: float, phase: float) -> float:
 	return maxf(0.0, sin(timer * 9.0 + phase)) * 0.9
 
 
+## The neighbours of one that bolts follow it, each a moment later.
+func _spread_alarm(group: Group) -> void:
+	for other in group.animals:
+		if (other.state == &"idle" or other.state == &"walk") and other.alarm <= 0.0:
+			other.alarm = 0.08 + fposmod(other.phase, 1.0) * 0.4
+
+
+## Whether Wren, or a neighbour's fright, sends this one off now.
+func _bolts(animal: Animal, distance: float, reach: float, delta: float) -> bool:
+	if animal.alarm > 0.0:
+		animal.alarm -= delta
+		if animal.alarm <= 0.0:
+			return true
+	return distance < reach
+
+
+func _take_off(group: Group, animal: Animal, index: int) -> void:
+	group.rest.multimesh.set_instance_transform(index, GONE)
+	animal.state = &"air"
+	animal.timer = 4.5
+	animal.alarm = 0.0
+	var speed := float(group.spec["speed"])
+	animal.velocity = animal.velocity * speed * 0.6 + Vector3.UP * speed * 0.65
+
+
 func _perch(group: Group, animal: Animal, index: int, delta: float, wren: Vector3) -> void:
-	var flee := float(group.spec["flee"])
-	if animal.state == &"idle":
-		if animal.at.distance_to(wren) < flee:
-			_scare(group, animal, wren, &"rise")
-			# Not all at once: the flock goes up in a ragged burst.
-			animal.timer = fposmod(animal.phase, 1.0) * 0.35
-			group.rest.multimesh.set_instance_transform(index, GONE)
-			return
-		if animal.timer <= 0.0:
-			animal.timer = 0.8 + fposmod(animal.phase * 7.0 + animal.timer, 2.5)
-			animal.yaw += sin(animal.phase + animal.at.x + _time * 60.0) * 1.4
-		# A hop between one look and the next.
-		var hop := sin(clampf(animal.timer / 0.22, 0.0, 1.0) * PI) * 0.05
-		var drive := Color(0.0, animal.phase, 0.0, _peck(animal.timer, animal.phase))
-		_write(group.rest, index, animal, drive, 0.0, hop)
-	elif animal.state == &"rise":
-		if animal.timer > 0.0:
-			_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, 0.0))
-			return
-		group.rest.multimesh.set_instance_transform(index, GONE)
-		animal.state = &"air"
-		animal.timer = 4.5
-		var speed := float(group.spec["speed"])
-		animal.velocity = animal.velocity * speed * 0.6 + Vector3.UP * speed * 0.65
-	elif animal.state == &"air":
-		var heading := Vector3(animal.velocity.x, 0.0, animal.velocity.z).normalized()
-		animal.velocity += heading.rotated(Vector3.UP, sin(animal.phase) * 1.2) * delta * 3.0
-		animal.velocity.y = move_toward(animal.velocity.y, 0.6, delta * 1.6)
-		animal.at += animal.velocity * delta
-		_face(animal, animal.velocity, delta)
-		# Bursts of wingbeats and short glides, rising and sinking with them.
-		var cycle := fposmod(animal.timer * 2.2 + animal.phase, 1.6)
-		var beat := 1.0 if cycle > 0.45 else 0.12
-		var bob := sin(cycle * TAU / 1.6) * 0.08
-		var pitch := atan2(
-			animal.velocity.y, Vector2(animal.velocity.x, animal.velocity.z).length()
-		)
-		var shrink := clampf(animal.timer, 0.0, 1.0)
-		var size := animal.size
-		animal.size = size * shrink
-		_write(group.fly, index, animal, Color(beat, animal.phase, 0.0, 0.0), pitch * 0.6, bob)
-		animal.size = size
-		if animal.timer <= 0.0:
-			group.fly.multimesh.set_instance_transform(index, GONE)
-			animal.state = &"away"
-			animal.timer = float(group.spec["back_after"])
-	elif animal.timer <= 0.0 and animal.home.distance_to(wren) > flee * 2.2:
+	var reach := flee_reach(float(group.spec["flee"]), _wren_speed)
+	match animal.state:
+		&"idle":
+			_sit(group, animal, index, delta, wren, reach)
+		&"rise":
+			if animal.timer > 0.0:
+				_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, animal.head))
+			else:
+				_take_off(group, animal, index)
+		&"air":
+			_flee_on_wing(group, animal, index, delta)
+		&"back":
+			if animal.at.distance_to(wren) < reach:
+				group.fly.multimesh.set_instance_transform(index, GONE)
+				_scare(group, animal, wren, &"rise")
+				_take_off(group, animal, index)
+			else:
+				_land(group, animal, index, delta)
+		_:
+			if animal.timer <= 0.0 and animal.home.distance_to(wren) > reach * 2.2:
+				_head_home(animal)
+
+
+func _sit(
+	group: Group, animal: Animal, index: int, delta: float, wren: Vector3, reach: float
+) -> void:
+	var distance := animal.at.distance_to(wren)
+	if _bolts(animal, distance, reach, delta):
+		var first := distance < reach
+		_scare(group, animal, wren, &"rise")
+		# Not all at once: the flock goes up in a ragged burst.
+		animal.timer = fposmod(animal.phase, 1.0) * 0.15
+		if first:
+			_spread_alarm(group)
+		return
+	var wary := distance < reach * WARY
+	var was := animal.timer + delta
+	if was > 0.22 and animal.timer <= 0.22 and not wary:
+		animal.face_to = animal.yaw + sin(animal.phase + animal.at.x + _time * 60.0) * 1.4
+	if animal.timer <= 0.0:
+		animal.timer = 0.8 + fposmod(animal.phase * 7.0 + animal.timer, 2.5)
+	# A hop between one look and the next, turning while it is in the air.
+	var hop := sin(clampf(animal.timer / 0.22, 0.0, 1.0) * PI) * 0.05
+	var head := _peck(animal.timer, animal.phase)
+	if wary:
+		# Head up, side on to Wren, one eye on them.
+		var to := wren - animal.at
+		animal.face_to = atan2(-to.x, -to.z) + (1.1 if sin(animal.phase) > 0.0 else -1.1)
+		head = -0.8
+		hop = 0.0
+	animal.yaw = lerp_angle(animal.yaw, animal.face_to, minf(1.0, 14.0 * delta))
+	animal.head = move_toward(animal.head, head, delta * 9.0)
+	_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, animal.head), 0.0, hop)
+
+
+func _flee_on_wing(group: Group, animal: Animal, index: int, delta: float) -> void:
+	var heading := Vector3(animal.velocity.x, 0.0, animal.velocity.z).normalized()
+	animal.velocity += heading.rotated(Vector3.UP, sin(animal.phase) * 1.2) * delta * 3.0
+	animal.velocity.y = move_toward(animal.velocity.y, 0.6, delta * 1.6)
+	animal.at += animal.velocity * delta
+	_face(animal, animal.velocity, delta)
+	# Bursts of wingbeats and short glides, rising and sinking with them.
+	var cycle := fposmod(animal.timer * 2.2 + animal.phase, 1.6)
+	animal.flap = move_toward(animal.flap, 1.0 if cycle > 0.45 else 0.12, delta * 8.0)
+	var bob := sin(cycle * TAU / 1.6) * 0.08
+	var pitch := atan2(animal.velocity.y, Vector2(animal.velocity.x, animal.velocity.z).length())
+	animal.grow = clampf(animal.timer, 0.0, 1.0)
+	_write(group.fly, index, animal, Color(animal.flap, animal.phase, 0.0, 0.0), pitch * 0.6, bob)
+	if animal.timer <= 0.0:
+		group.fly.multimesh.set_instance_transform(index, GONE)
+		animal.state = &"away"
+		# They do not all come back together either.
+		animal.timer = float(group.spec["back_after"]) + fposmod(animal.phase * 2.0, 4.0)
+
+
+func _head_home(animal: Animal) -> void:
+	var out := Vector2.from_angle(animal.phase * 3.0 + _time)
+	animal.goal = animal.home + Vector3(out.x * 9.0, 4.5, out.y * 9.0)
+	animal.at = animal.goal
+	animal.grow = 0.0
+	animal.flap = 1.0
+	animal.state = &"back"
+	animal.timer = LANDING
+
+
+## Glides in along a curve, brakes with its wings and settles on the perch.
+func _land(group: Group, animal: Animal, index: int, delta: float) -> void:
+	var done := 1.0 - clampf(animal.timer / LANDING, 0.0, 1.0)
+	var eased := 1.0 - pow(1.0 - done, 1.7)
+	var over := animal.home.lerp(animal.goal, 0.2) + Vector3.UP * 0.8
+	var was := animal.at
+	animal.at = animal.goal.lerp(over, eased).lerp(over.lerp(animal.home, eased), eased)
+	_face(animal, animal.at - was, delta)
+	animal.grow = minf(1.0, animal.grow + delta * 2.0)
+	var braking := done > 0.72
+	var gliding := done > 0.35 and not braking
+	animal.flap = move_toward(animal.flap, 0.12 if gliding else 1.0, delta * 6.0)
+	var pitch := 0.55 * smoothstep(0.65, 0.9, done) * (1.0 - smoothstep(0.9, 1.0, done))
+	_write(group.fly, index, animal, Color(animal.flap, animal.phase, 0.0, 0.0), pitch)
+	if animal.timer <= 0.0:
+		group.fly.multimesh.set_instance_transform(index, GONE)
 		animal.at = animal.home
+		animal.face_to = animal.yaw
+		animal.head = 0.0
 		animal.state = &"idle"
+		animal.timer = 1.0
+		_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, 0.0))
 
 
 func _walk(
 	group: Group, animal: Animal, index: int, delta: float, wren: Vector3, afloat: bool
 ) -> void:
-	var flee := float(group.spec["flee"])
+	var flee := flee_reach(float(group.spec["flee"]), _wren_speed)
 	var speed := float(group.spec["speed"])
 	var stays := bool(group.spec.get("stays", false))
 	if animal.state == &"away":
@@ -423,11 +546,23 @@ func _walk(
 		if animal.timer <= 0.0 and animal.home.distance_to(wren) > flee * 2.2:
 			animal.at = animal.home
 			animal.pace = 0.0
+			animal.grow = 0.0
 			animal.state = &"idle"
 		return
-	if animal.state != &"flee" and _flat_distance(animal.at, wren) < flee:
+	var distance := _flat_distance(animal.at, wren)
+	if animal.state != &"flee" and _bolts(animal, distance, flee, delta):
+		var first := distance < flee
 		_scare(group, animal, wren, &"flee")
 		animal.timer = 0.9 if stays else 2.6
+		# Wild ones warn each other; the hens and ducks of the village only step aside.
+		if first and not stays:
+			_spread_alarm(group)
+	var wary := animal.state != &"flee" and distance < flee * WARY
+	if wary:
+		# Whatever it was doing, it stops to watch.
+		animal.state = &"idle"
+		animal.timer = maxf(animal.timer, 0.8)
+		_face(animal, wren - animal.at, delta, 1.8)
 	var head := 0.0
 	var wanted := 0.0
 	var heading := Vector3.ZERO
@@ -446,7 +581,7 @@ func _walk(
 			animal.state = &"idle"
 			animal.timer = 1.0 + fposmod(animal.phase * 3.0 + _time, 3.0)
 	else:
-		head = _peck(animal.timer, animal.phase)
+		head = -0.8 if wary else _peck(animal.timer, animal.phase)
 		if animal.timer <= 0.0:
 			var turn := animal.phase * 5.0 + _time
 			var reach := minf(group.radius * 0.4, 2.5)
@@ -485,15 +620,17 @@ func _walk(
 		pitch = cos(bound * PI) * 0.32 * moving
 	if afloat:
 		lift = sin(_time * 2.1 + animal.phase) * 0.012
-	var size := animal.size
+	animal.head = move_toward(animal.head, head, delta * 9.0)
 	if animal.state == &"flee" and not stays:
-		animal.size = size * clampf(animal.timer / 0.35, 0.0, 1.0)
-	_write(group.rest, index, animal, Color(0.0, animal.phase, moving, head), pitch, lift)
-	animal.size = size
+		animal.grow = clampf(animal.timer / 0.35, 0.0, 1.0)
+	else:
+		animal.grow = minf(1.0, animal.grow + delta * 2.0)
+	_write(group.rest, index, animal, Color(0.0, animal.phase, moving, animal.head), pitch, lift)
 
 
 func _swim(group: Group, animal: Animal, index: int, delta: float, wren: Vector3) -> void:
-	if animal.state != &"flee" and _flat_distance(animal.at, wren) < float(group.spec["flee"]):
+	var reach := flee_reach(float(group.spec["flee"]), _wren_speed)
+	if animal.state != &"flee" and _flat_distance(animal.at, wren) < reach:
 		_scare(group, animal, wren, &"flee")
 		animal.timer = 1.1
 	var speed := float(group.spec["speed"])
@@ -521,34 +658,40 @@ func _swim(group: Group, animal: Animal, index: int, delta: float, wren: Vector3
 		var depth := minf(float(group.spec["depth"]), (water - bed) * 0.6)
 		animal.at = Vector3(to.x, water - depth, to.z)
 		_face(animal, heading, delta, 5.0)
-	_write(group.rest, index, animal, Color(0.0, animal.phase, urge, 0.0))
+	# The tail works up and dies down, never from one frame to the next.
+	animal.flap = move_toward(animal.flap, urge, delta * 3.0)
+	_write(group.rest, index, animal, Color(0.0, animal.phase, animal.flap, 0.0))
 
 
-func _leap(group: Group, animal: Animal, index: int, _delta: float, wren: Vector3) -> void:
-	var flee := float(group.spec["flee"])
+func _leap(group: Group, animal: Animal, index: int, delta: float, wren: Vector3) -> void:
+	var flee := flee_reach(float(group.spec["flee"]), _wren_speed)
 	if animal.state == &"idle":
 		if _flat_distance(animal.at, wren) < flee:
 			_scare(group, animal, wren, &"leap")
 			animal.goal = _water_near(animal.at, animal.velocity)
-			animal.timer = 0.55
-			_face(animal, animal.goal - animal.at, 1.0, 1.0)
+			animal.timer = LEAP + CROUCH
 		# The throat beats while it sits.
+		animal.grow = minf(1.0, animal.grow + delta * 2.0)
 		var throat := maxf(0.0, sin(_time * 7.0 + animal.phase))
 		_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, -throat))
 	elif animal.state == &"leap":
-		var done := 1.0 - clampf(animal.timer / 0.55, 0.0, 1.0)
-		var from := animal.home
-		animal.at = from.lerp(animal.goal, done)
-		var pitch := lerpf(0.6, -0.7, done)
+		var done := 1.0 - clampf(animal.timer / LEAP, 0.0, 1.0)
+		# It gathers itself and swings round before it springs.
+		var gather := 1.0 - clampf((animal.timer - LEAP) / CROUCH, 0.0, 1.0)
+		_face(animal, animal.goal - animal.home, delta, 18.0)
+		animal.at = animal.home.lerp(animal.goal, done)
+		var pitch := lerpf(0.6, -0.7, done) * gather
 		var lift := sin(done * PI) * 0.45
-		_write(group.rest, index, animal, Color(0.0, animal.phase, 1.0, 0.0), pitch, lift)
+		_write(group.rest, index, animal, Color(0.0, animal.phase, gather, 0.0), pitch, lift)
 		if animal.timer <= 0.0:
 			animal.state = &"away"
 			animal.timer = float(group.spec["back_after"])
 			group.rest.multimesh.set_instance_transform(index, GONE)
+			WaterRipple.spawn(self, animal.goal + Vector3.UP * 0.04)
 			startled.emit("splash", animal.goal)
 	elif animal.timer <= 0.0 and animal.home.distance_to(wren) > flee * 2.0:
 		animal.at = animal.home
+		animal.grow = 0.0
 		animal.state = &"idle"
 
 
@@ -565,7 +708,8 @@ func _water_near(from: Vector3, away: Vector3) -> Vector3:
 func _fly_about(
 	group: Group, animal: Animal, index: int, delta: float, wren: Vector3, darting: bool
 ) -> void:
-	var near := animal.at.distance_to(wren + Vector3.UP * 0.6) < float(group.spec["flee"])
+	var reach_off := flee_reach(float(group.spec["flee"]), _wren_speed)
+	var near := animal.at.distance_to(wren + Vector3.UP * 0.6) < reach_off
 	var speed := float(group.spec["speed"])
 	var time := _time
 	if near and animal.state != &"flee":
@@ -586,6 +730,13 @@ func _fly_about(
 	var wanted := to.normalized() * pace * clampf(to.length() * (3.0 if darting else 1.0), 0.0, 1.0)
 	animal.velocity = animal.velocity.lerp(wanted, clampf((10.0 if darting else 2.5) * delta, 0, 1))
 	animal.at += animal.velocity * delta
+	if not darting and _wind != null:
+		# The gusts that bend the grass push the butterflies about.
+		var gust := WindField.strength_at(
+			_time, _wind.strength, _wind.breathing, _wind.breathing_period
+		)
+		var along := _wind.direction()
+		animal.at += Vector3(along.x, 0.0, along.y) * gust * 0.25 * delta
 	_face(animal, animal.velocity, delta, 8.0 if darting else 4.0)
 	var lift := sin(time * 3.0 + animal.phase) * 0.015
 	var roll := 0.0
