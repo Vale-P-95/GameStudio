@@ -8,6 +8,7 @@ extends RefCounted
 
 signal changed
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 var coins: int = 0
 ## Pantry of materials, unlimited.
 var materials: Dictionary[StringName, int] = {}
@@ -175,23 +176,25 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> void:
-	coins = int(state.get("coins", 0))
-	_read_counts(materials, state.get("materials", {}))
-	_read_counts(kit, state.get("kit", {}))
-	_read_counts(spares, state.get("spares", {}))
-	_read_counts(pouches, state.get("pouches", {}))
-	_read_counts(grafts, state.get("grafts", {}))
+	coins = SaveRead.as_int(state.get("coins"))
+	_read_counts(materials, state.get("materials"))
+	_read_counts(kit, state.get("kit"))
+	_read_counts(spares, state.get("spares"))
+	_read_counts(pouches, state.get("pouches"))
+	_read_counts(grafts, state.get("grafts"))
 	parts.clear()
-	for entry: Dictionary in state.get("parts", []):
-		parts.append(PartInstance.from_dict(entry))
+	for entry: Variant in SaveRead.as_array(state.get("parts")):
+		if entry is Dictionary:
+			parts.append(PartInstance.from_dict(entry))
 	weapons.clear()
-	for entry: Dictionary in state.get("weapons", []):
-		weapons.append(WeaponInstance.from_dict(entry))
-	_next_uid = int(state.get("next_uid", 1))
-	belt_tools.assign(
-		state.get("belt_tools", []).map(func(id: String) -> StringName: return StringName(id))
-	)
-	stocked = bool(state.get("stocked", false))
+	for entry: Variant in SaveRead.as_array(state.get("weapons")):
+		if entry is Dictionary:
+			weapons.append(WeaponInstance.from_dict(entry))
+	_next_uid = SaveRead.as_int(state.get("next_uid"), 1)
+	belt_tools.clear()
+	for id in SaveRead.as_texts(state.get("belt_tools")):
+		belt_tools.append(StringName(id))
+	stocked = SaveRead.as_bool(state.get("stocked"))
 	changed.emit()
 
 
@@ -209,7 +212,8 @@ static func _to_plain(counts: Dictionary[StringName, int]) -> Dictionary:
 	return out
 
 
-static func _read_counts(into: Dictionary[StringName, int], from: Dictionary) -> void:
+static func _read_counts(into: Dictionary[StringName, int], from: Variant) -> void:
 	into.clear()
-	for id: String in from:
-		into[StringName(id)] = int(from[id])
+	var counts := SaveRead.as_dict(from)
+	for id: Variant in counts:
+		into[StringName(str(id))] = SaveRead.as_int(counts[id])
