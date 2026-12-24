@@ -182,7 +182,7 @@ def p_gourd_ring(R, r=.86, drop=2.25, top=1.05):
             for zz, rr, q in ((.10, .108, .030), (.145, .092, .019), (.055, .102, .019)):
                 if q < .02 or k % 2 == i % 2:
                     u = t+(.314 if q < .02 else 0)
-                    with glow(mb, '#FFC65E'): soft(mb, (x+rr*s*math.cos(u), y+rr*s*math.sin(u), zb+zz*s-q*s/2), (q*s*.62, q*s*.62, q*s*1.1), '#FFC65E', 2, 0, 7, 4)
+                    with glow(mb, '#FFC65E'): soft(mb, (x+rr*s*math.cos(u), y+rr*s*math.sin(u), zb+zz*s-q*s/2), (q*s*.62, q*s*.62, q*s*1.1), '#FFC65E', 2, 0, 5, 3)
                     mb.t = None
     for i in range(8):                                                                                   # tra una zucca e l'altra: canne e perle di legno
         a = 6.2832*i/8; x, y = r*math.cos(a), r*math.sin(a)
@@ -192,9 +192,9 @@ def p_gourd_ring(R, r=.86, drop=2.25, top=1.05):
 @enrich('marsh_oldest_house')
 def _(rm, R, F):                                                                                        # la prima casa della palude: le mani di chi ci ha vissuto, la fascia di famiglia, le zucche accese sul fuoco
     relight(rm, 1.18); at = lambda x, y: at_final(rm, x, y); z = 4.84/1.15; rm.put(p_gourd_ring(R), .03, 0, 0, z, 'Ceiling', False)
-    [rm.light('omni', (.03+.62*math.cos(a), .62*math.sin(a), z-2.42), '#FFB45E', 1.25, 4.6, True) for a in (.6, 2.7, 4.8)]
-    x, _y = at(2.42, 3.0); on_wall(rm, F, 'WallBack', p_hand_wall(R), x+2.8, 1.46, out=.055, solid=False); _x, y = at(3.5, -.53); on_wall(rm, F, 'WallRight', p_lineage_band(R), 2.4-y, 1.82, out=.05, solid=False); rm.light('omni', (*at(2.9, -.5), 1.6), '#FFB45E', .9, 2.8)
-    rm.put(p_fur_hide(R, .66, ('#C2A07A', '#A47E5C', '#DCC4A0', '#8E6E50')), *at(-2.55, 1.16), 6, .002, solid=False)
+    rm.light('omni', (.03, 0, z-2.50), '#FFB45E', 1.04, 2.9, True)                                    # una luce sola al centro del cerchio: tre costavano 1,7 ms in QHD
+    x, _y = at(2.42, 3.0); on_wall(rm, F, 'WallBack', p_hand_wall(R), x+2.8, 1.46, out=.055, solid=False); _x, y = at(3.5, -.53); on_wall(rm, F, 'WallRight', p_lineage_band(R), 2.4-y, 1.82, out=.05, solid=False)
+    rm.put(p_fur_hide(R, .66, ('#C2A07A', '#A47E5C', '#DCC4A0', '#8E6E50'), 3400), *at(-2.55, 1.16), 6, .002, solid=False)
 # ---------- stanza di guardia
 def bearing_patch(mb, P, z, col, w=.10, s=2.2):
     """Pezza di vernice a terra, consumata a chiazze: P antioraria vista dall'alto."""

@@ -14,7 +14,7 @@ def p_fur_stump(R, col='#A8876A'):
     for q, k, dz in ((.245, 64, -.13), (.225, 58, -.09), (.19, 52, -.05), (.145, 42, -.02), (.095, 28, 0), (.045, 14, .005)):                                      # ciocche a giri, dal bordo al centro
         for i in range(k):
             a = 6.2832*(i+R.uniform(-.3, .3))/k; c, d = math.cos(a), math.sin(a); l = R.uniform(.06, .11); z = .478+dz*.55 if q < .2 else .455+dz*.35; w = R.uniform(-.25, .25)
-            tube(mb, [(q*c, q*d, z+.012), ((q+l*.55)*math.cos(a+w*.3), (q+l*.55)*math.sin(a+w*.3), z+.020-(.02 if q > .2 else 0)), ((q+l)*math.cos(a+w*.6), (q+l)*math.sin(a+w*.6), z-.012-(.085 if q > .2 else .012))], .0125, .002, tuple_hex(col, R.uniform(.80, 1.16)), 5, PLASTER, 2)
+            tube(mb, [(q*c, q*d, z+.012), ((q+l*.55)*math.cos(a+w*.3), (q+l*.55)*math.sin(a+w*.3), z+.020-(.02 if q > .2 else 0)), ((q+l)*math.cos(a+w*.6), (q+l)*math.sin(a+w*.6), z-.012-(.085 if q > .2 else .012))], .0125, .002, tuple_hex(col, R.uniform(.80, 1.16)), 4, PLASTER, 2)
     return mb
 def p_fire_ring(R, r=.60):
     """Focolare di pietre a terra, braci, ceppi incrociati, treppiede con catena e paiolo."""
