@@ -14,6 +14,10 @@ const WALL := 0.6
 const WORLD_LAYER := 1
 const SWIM_LAYER := 64
 const USE_RANGE := 2.2
+const WHEEL_BED := preload("res://audio/ambience/amb_sentina_wheel_01.ogg")
+const RISE_SOUND := preload("res://audio/sfx/sfx_sentina_water_rise_01.wav")
+const HANDWHEEL_SOUND := preload("res://audio/sfx/sfx_sentina_handwheel_01.wav")
+const GATE_SOUNDS := "res://audio/sfx/sfx_sentina_gate_%02d.wav"
 ## The boat deck over the water it floats on (m).
 const BOAT_FREEBOARD := 0.35
 const COLORS := {
@@ -111,6 +115,7 @@ func use(id: String) -> bool:
 		if point.has("needs") and not has_flag(StringName(point["needs"])):
 			return false
 		if point.has("water"):
+			_play(HANDWHEEL_SOUND, _vec(point["at"]) + Vector3.UP)
 			set_water(point["water"])
 		if point.has("flag"):
 			set_flag(StringName(point["flag"]))
@@ -130,6 +135,9 @@ func set_water(level: String) -> void:
 	_from = water_level
 	_to = layout.water_height(level)
 	_clock = 0.0
+	# Only the rising water has a voice for now.
+	if _to > _from:
+		_play(RISE_SOUND, Vector3(_water.position.x, _to, _water.position.z), 80.0)
 
 
 ## True while the water has not reached its new height.
@@ -146,8 +154,14 @@ func set_flag(flag: StringName) -> void:
 	if has_flag(flag):
 		return
 	flags[flag] = true
-	for body: Node in _gates.get(flag, []):
+	var opened: Array = _gates.get(flag, [])
+	if not opened.is_empty():
+		_play(load(GATE_SOUNDS % randi_range(1, 2)), (opened[0] as Node3D).position)
+	for body: Node in opened:
 		body.queue_free()
+	var wheel_voice := get_node_or_null(^"WheelSound") as LandSpot
+	if flag == &"ruota_ferma" and wheel_voice != null:
+		wheel_voice.stop()
 	flag_set.emit(flag)
 
 
@@ -168,6 +182,19 @@ func _place_water() -> void:
 	_swim.position.y = water_level - StillmereWater.DEEP_MIN - 0.5
 	var rest: float = layout.data["boat"]["rest"]
 	boat.position.y = maxf(rest + 0.3, water_level + BOAT_FREEBOARD) - 0.3
+
+
+## One sound at one place, freed when it ends.
+func _play(stream: AudioStream, at: Vector3, reach := 40.0) -> void:
+	var voice := AudioStreamPlayer3D.new()
+	voice.stream = stream
+	voice.bus = &"SFX"
+	voice.position = at
+	voice.unit_size = reach / 8.0
+	voice.max_distance = reach
+	add_child(voice)
+	voice.finished.connect(voice.queue_free)
+	voice.play()
 
 
 func _build_space(entry: Dictionary) -> void:
@@ -372,6 +399,13 @@ func _build_wheel() -> void:
 	var chain := SentinaProps.create("bucket_chain")
 	chain.position = _vec(info["buckets"])
 	add_child(chain)
+	var voice := LandSpot.new()
+	voice.name = "WheelSound"
+	voice.stream = WHEEL_BED
+	voice.position = center
+	voice.unit_size = 6.0
+	voice.max_distance = 60.0
+	add_child(voice)
 	_block(Vector3(2.6, 2.0, 4.6), chain.position + Vector3(0, 1.0, 1.4))
 
 
