@@ -71,3 +71,10 @@ Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` i
 
 - Misura sul PC di Valerio contro i 16,7 ms.
 - Lamassu, nue e arena; interni delle case; abitanti.
+
+## La strada sotto l'acquedotto (tavola 207)
+
+- `hold_aqueduct`: 30 m in calcare a tre archi, cornice, parapetto di ferro, stendardi, lanterne e pinnacoli, sul viale a z 36,2. Modello in `tools/blender/village_kit/aqueduct207.py`.
+- `hold_tavern_a/b`: mescite con tenda rossa, tavolino, sgabelli, botti e lanterna, lungo il lato est a z 68, 60, 45, 37 e 13. Non vanno davanti agli androni (z 76 e 28), dove fermano le camminate.
+- Portale della torre dell'Archivio: androne profondo, due ante di quercia semiaperte e scaffali di faldoni in controluce.
+- Prova: `production/qa/evidence/scrivenhold_acquedotto/`. `verify_scrivenhold` passa.
