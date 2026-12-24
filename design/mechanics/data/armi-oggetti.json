@@ -1179,6 +1179,18 @@
    "name": "Legno di tiglio",
    "land": 5,
    "how": "raccolta"
+  },
+  {
+   "id": "honey",
+   "name": "Miele",
+   "land": 2,
+   "how": "raccolta"
+  },
+  {
+   "id": "dried_food",
+   "name": "Carne e pesce essiccati",
+   "land": 2,
+   "how": "raccolta"
   }
  ],
  "recipes": {

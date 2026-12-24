@@ -132,6 +132,7 @@ func _init() -> void:
 	shadow_distance = 140.0
 	start_preset = "cedar_morning"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
+	gathering_path = "res://src/levels/cedar_deep/data/cedar_deep_gathering.json"
 	landing_path = ""
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
 	ground.painted_paths = PAINTED_PATHS

@@ -1598,6 +1598,12 @@ msgstr "Bandage"
 msgid "Barbed bolts"
 msgstr "Barbed bolts"
 
+msgid "Honey"
+msgstr "Honey"
+
+msgid "Dried meat and fish"
+msgstr "Dried meat and fish"
+
 msgid "Beeswax"
 msgstr "Beeswax"
 
