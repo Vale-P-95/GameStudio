@@ -47,6 +47,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
+| Memoria della posa | carne con inerzia, muscoli, pennellata sui colpi | in prova |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
@@ -279,3 +280,12 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 ## Idee non ancora provate
 
 Classifica con stime e fonti in [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md): impronte su neve e fango, fumo illuminato da sei lati, particelle che rimbalzano, ombre di contatto. Ricerche: [tech/ricerca-tecniche-godot-2026-12.md](tech/ricerca-tecniche-godot-2026-12.md), [tech/salto-grafico-godot-4.7.md](tech/salto-grafico-godot-4.7.md). Strumenti esterni provati e messi da parte: fine di [ERRORI.md](ERRORI.md).
+
+### Memoria della posa (animazione viva)
+- **Stato:** in prova, in un progetto a sé (`prototypes/anim_viva/`). Il gioco non è cambiato.
+- **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
+- **Come funziona:** per ogni osso si tengono la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità) e quella di un decimo di secondo prima; una piccola texture le porta agli shader. Ne nascono carne che ondeggia, muscoli che si gonfiano e una pennellata sui colpi. La mappa di quanto è molle ogni punto si ricava da sola dal modello.
+- **Come si usa:** `LivingBody.attach(modello)`; `smear(1.5)` e `smear(0.0)` attorno alla finestra di colpo.
+- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa). Costo sulla scheda video non misurato.
+- **Limiti:** va incluso negli shader delle creature del gioco; vettori di movimento (TAA, FSR2) non aggiornati, da provare; la mappa va preparata all'importazione.
+- **Dove sta:** `prototypes/anim_viva/README.md`.
