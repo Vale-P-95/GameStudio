@@ -1,4 +1,5 @@
-## Films one creature on a neutral stage through a fixed sequence of its states, to judge its animation
+## Films one creature on a neutral stage through a fixed sequence of its states, to judge its
+## animation
 ## before and after a change (design/art/guida-animazioni.md). The behaviour tree is off: the script
 ## drives the real Creature, so blends, attack timelines and hit reactions are those of the game.
 ##
@@ -7,14 +8,16 @@
 ##     -s res://tools/godot/film_creature.gd -- <creature.tscn> [timeline] [view] [distance]
 ## <timeline> is "second:action/..." (or "-" for the default). Actions: walk, run, stop, turn,
 ## attack=<id>, hit, heavy, break, yield, roar, end.
-## <view> is side, quarter (default), front or face (close on the head). <distance> scales the camera.
+## <view> is side, quarter (default), front or face (close on the head). <distance> scales the
+## camera.
 ## The name of each action is written on the frame. The first WARMUP frames are black: cut them.
 extends SceneTree
 
 const WARMUP := 30
 const YAWS := {"side": 90.0, "quarter": 45.0, "front": 8.0, "face": 30.0}
 
-var _creature: Creature
+# Untyped on purpose: with -s this script compiles before the autoloads, so no game class names.
+var _creature: CharacterBody3D
 var _dummy: Node3D
 var _camera: Camera3D
 var _label: Label
@@ -100,7 +103,7 @@ void fragment() {
 
 
 func _spawn() -> void:
-	_creature = (load(_args[0]) as PackedScene).instantiate() as Creature
+	_creature = (load(_args[0]) as PackedScene).instantiate() as CharacterBody3D
 	root.add_child(_creature)
 	_dummy = Node3D.new()
 	root.add_child(_dummy)
@@ -118,7 +121,7 @@ func _spawn() -> void:
 func _default_timeline() -> String:
 	var out := PackedStringArray(["0:stop", "4:walk", "8:run", "11:stop", "13:roar"])
 	var t := 16.0
-	for attack: AttackData in _creature.data.attacks:
+	for attack in _creature.data.attacks:
 		out.append("%.2f:attack=%s" % [t, attack.id])
 		t += attack.total_time() + 1.2
 	for step in [["hit", 1.4], ["heavy", 1.6], ["break", 3.2], ["yield", 3.5], ["end", 0.0]]:
@@ -153,15 +156,16 @@ func _physics_process(delta: float) -> bool:
 		if action == "end":
 			return true
 		_apply(action)
-	var ahead := _creature.global_position + _creature.facing() * 30.0
+	var forward: Vector3 = _creature.facing()
+	var ahead := _creature.global_position + forward * 30.0
 	if _turning:
-		ahead = _creature.global_position + _creature.facing().rotated(Vector3.UP, 0.6) * 30.0
+		ahead = _creature.global_position + forward.rotated(Vector3.UP, 0.6) * 30.0
 	if _move > 0.0 and not _creature.is_attacking() and not _creature.resolve.is_incapacitated():
 		_creature.move_toward_point(ahead, _move, delta)
 	elif not _creature.is_attacking():
 		_creature.stop()
 	if not _creature.is_attacking():
-		var foe := _creature.global_position + _creature.facing() * _size.z
+		var foe := _creature.global_position + forward * _size.z
 		_dummy.global_position = foe
 	_creature.bt_player.blackboard.set_var(&"target", _dummy)
 	_aim_camera()
@@ -177,7 +181,8 @@ func _aim_camera() -> void:
 		target = head
 		reach = maxf(_size.y * 1.1, 1.2) * _scale
 	_focus = target if _frame < WARMUP else _focus.lerp(target, 0.12)
-	var dir := _creature.facing().rotated(Vector3.UP, yaw)
+	var forward: Vector3 = _creature.facing()
+	var dir := forward.rotated(Vector3.UP, yaw)
 	var up := 0.05 if _view == "face" else 0.22
 	_camera.global_position = _focus + (dir + Vector3.UP * up).normalized() * reach
 	_camera.look_at(_focus)
@@ -191,7 +196,8 @@ func _head() -> Vector3:
 		var bone := skeleton.find_bone("head")
 		if bone >= 0:
 			return skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin
-	return _creature.global_position + Vector3.UP * _size.y * 0.8 + _creature.facing() * _size.z * 0.4
+	var forward: Vector3 = _creature.facing()
+	return _creature.global_position + Vector3.UP * _size.y * 0.8 + forward * _size.z * 0.4
 
 
 func _apply(action: String) -> void:
@@ -206,11 +212,11 @@ func _apply(action: String) -> void:
 			_move = 0.0
 		"attack":
 			_move = 0.0
-			for attack: AttackData in _creature.data.attacks:
+			for attack in _creature.data.attacks:
 				if attack.id == StringName(action.get_slice("=", 1)):
 					_creature.start_attack(attack)
 		"hit", "heavy":
-			var info := DamageInfo.new()
+			var info: RefCounted = load("res://src/gameplay/combat/damage_info.gd").new()
 			info.amount = 6.0
 			info.heavy = action == "heavy"
 			info.direction = -_creature.facing()
@@ -222,4 +228,6 @@ func _apply(action: String) -> void:
 			_creature.resolve.yielded.emit()
 		"roar":
 			_move = 0.0
-			_creature.roar_started.emit(_creature.roar_duration if _creature.roar_duration > 0.0 else 1.6)
+			_creature.roar_started.emit(
+				_creature.roar_duration if _creature.roar_duration > 0.0 else 1.6
+			)
