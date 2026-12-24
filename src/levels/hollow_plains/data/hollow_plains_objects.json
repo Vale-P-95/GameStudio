@@ -205,6 +205,7 @@
   "dry_fountain": {"kit": "dry_fountain", "steps": [30, 80], "shape": "", "size": [7.6, 2.6, 7.6], "collide": "kit", "visible_to": 450, "shadow": true},
   "cloth_pergola": {"kit": "cloth_pergola", "steps": [25, 60], "shape": "", "size": [6.5, 2.6, 2.9], "collide": "kit", "visible_to": 300, "shadow": true},
   "cloth_posts": {"kit": "cloth_posts", "steps": [18, 45], "shape": "", "size": [4.8, 1.6, 1.0], "collide": "kit", "visible_to": 220, "shadow": true},
+  "pear_fruit": {"kit": "pear_fruit", "steps": [25, 70], "shape": "", "size": [6.0, 6.0, 6.0], "collide": "none", "visible_to": 130, "shadow": false},
   "orchard_fruit": {"kit": "orchard_fruit", "steps": [25, 70], "shape": "", "size": [6.0, 6.0, 6.0], "collide": "none", "visible_to": 130, "shadow": false},
   "orchard_tree": {"shape": "", "size": [0.8, 3.0, 0.8], "collide": "box", "visible_to": 900, "shadow": true, "tree": {"model": ["tree_oak_a", "tree_oak_b"], "atlas": "oak", "scale": 0.7, "leaf_tint": "#F0D888", "visible_to": 900}},
   "cave_cliff": {"kit": "cave_cliff", "steps": [45, 120], "shape": "", "size": [46, 16, 14], "collide": "kit", "visible_to": 900, "shadow": true},

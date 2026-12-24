@@ -177,8 +177,8 @@ def ivy_post(mb, R):
 def straw_pile(mb, R):
     """Paglia sparsa: cupola bassa di fili incrociati, ci si cammina sopra."""
     base_grass(mb, R, 1.0, .95, 12, (.10, .24))
-    lathe(mb, (0, 0, -.02), [(.68, 0), (.50, .06), (.28, .11), (.04, .14)], PLASTER, (.90, .70, .32), seg=(24, 14, 10))
-    for _ in range((900, 300, 90)[LOD]):
+    lathe(mb, (0, 0, -.04), [(.34, 0), (.24, .06), (.12, .10), (.02, .12)], PLASTER, (.72, .52, .22), seg=(16, 10, 8))
+    for _ in range((1100, 360, 100)[LOD]):
         a, d = R.uniform(0, 6.28), 1.08 * math.sqrt(R.random())
         h = max(.012, .18 * (1 - (d / 1.0) ** 2))
         p = Vector((d * math.cos(a), d * math.sin(a), h + R.uniform(-.01, .03)))
