@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://2d73v5ashswp"
+path="res://.godot/imported/split_shading.glsl-5ff7fdb0450b026e229d55ebb13bd200.res"
+
+[deps]
+
+source_file="res://src/rendering/split_shading.glsl"
+dest_files=["res://.godot/imported/split_shading.glsl-5ff7fdb0450b026e229d55ebb13bd200.res"]
+
+[params]
+
