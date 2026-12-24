@@ -40,6 +40,9 @@ const ROOM_BEDS := {
 	"bakery": "bakery",
 	"teahouse": "tea",
 	"tea_shop": "tea",
+	"weaver": "weaver",
+	"hull_cabin": "hull",
+	"shell_shop": "shells",
 }
 const ROOM_BED := "res://audio/ambience/amb_room_%s_%02d.ogg"
 ## Hours the inn is full, and the hours it only has a few guests; asleep otherwise.

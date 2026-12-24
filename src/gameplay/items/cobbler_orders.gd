@@ -75,6 +75,9 @@ func apply_to(player: Player) -> void:
 	stats.melee_weapons = weapons
 	player.stats = stats
 	player.equip(player.weapon_index)
+	# His pieces go on the weapons Wren started with; the chosen ones go back over them.
+	ArsenalFit.note_own(player)
+	ArsenalFit.apply(player, GameSession.arsenal)
 
 
 func save_state() -> Dictionary:

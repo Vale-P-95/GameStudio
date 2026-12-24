@@ -741,3 +741,15 @@ FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both a
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
 | 2026-12-23 | Suoni del mantello al rovescio: richiamo delle luci false (anello) e rivelazione | Higgsfield seed_audio con immagine di riferimento (tavola 209), 3 job (seed_audio 8a23d9ee per il richiamo, mirelo_text_to_sfx_2 c9d31b09 per la rivelazione; 3cb226f8 scartato perché lungo e senza gli eventi) | `audio/sfx/sfx_false_lights_loop_01.wav`, `sfx_turned_cloak_reveal_01.wav`; prompt in `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` |
+| 2026-12-23 | Nuovi vestiti di base di Wren: due tavole, sei proposte (fronte, lato, retro, dettagli) | Higgsfield muse_image_2_0 2k 1:1, job dfa47d82 e 70d1f4db, 0,50 crediti | `assets/art/concept/characters/wren/vestiti-base/` | Prompt completi in `assets/ai-generated/prompts/wren-vestiti-base-2026-12-23.md`; riferimento: corpo nuovo (proporzioni H) e volto. Approvate entrambe da Valerio (23/12) |
+| 2026-12-23 | Viste pulite per il nuovo Wren 3D: corpo base e vestito 1 (fronte, sinistra, retro, destra) | Higgsfield seedream_5_5 4K 21:9, job 350e4bbb (corpo) e da96b961 (vestito 1), 5 crediti | base dei modelli 3D, non spedite nel gioco | Prompt completi e aggiunte in `assets/ai-generated/prompts/wren-nuovo-3d-viste-2026-12-23.md` |
+
+### Sei suoni rifatti, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_sawmill_saw_01..02` | One person sawing a thick log with a large hand saw, long even strokes, back and forth. Dry, close, seamless loop, no music, no voices. |
+| `amb_sawmill_flume_01..02` | A steady stream of water running along a wooden gutter, soft even gurgle. Seamless loop, no music, no voices. |
+| `amb_room_weaver_01` | A quiet room where someone weaves by hand: soft wooden clack, then threads sliding, unhurried. Seamless loop, no music, no voices. |
+| `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
+| `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
+| `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
