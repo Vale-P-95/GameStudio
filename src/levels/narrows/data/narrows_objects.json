@@ -59,6 +59,12 @@
   "coast_succulent": {"kit": "coast_succulent", "shape": "", "size": [0.9, 0.4, 0.6], "collide": "kit", "visible_to": 45, "shadow": false, "steps": [9, 20]},
   "coast_lavender": {"kit": "coast_lavender", "shape": "", "size": [0.9, 0.7, 0.7], "collide": "kit", "visible_to": 55, "shadow": false, "steps": [10, 24]},
   "coast_kelp": {"kit": "coast_kelp", "shape": "", "size": [1.6, 0.3, 1.5], "collide": "kit", "visible_to": 50, "shadow": false, "steps": [10, 24]},
-  "coast_anemones": {"kit": "coast_anemones", "shape": "", "size": [1.5, 0.5, 1.2], "collide": "kit", "visible_to": 40, "shadow": false, "steps": [8, 18]}
+  "coast_anemones": {"kit": "coast_anemones", "shape": "", "size": [1.5, 0.5, 1.2], "collide": "kit", "visible_to": 40, "shadow": false, "steps": [8, 18]},
+  "coast_strata": {"kit": "coast_strata", "shape": "", "size": [4.5, 2.6, 3], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+  "coast_poolslab": {"kit": "coast_poolslab", "shape": "", "size": [4.5, 0.6, 3.1], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [16, 40]},
+  "coast_boulders": {"kit": "coast_boulders", "shape": "", "size": [2.7, 1.2, 1.7], "collide": "kit", "visible_to": 120, "shadow": true, "steps": [14, 36]},
+  "coast_ropefence": {"kit": "coast_ropefence", "shape": "", "size": [3.4, 1.1, 0.5], "collide": "kit", "visible_to": 90, "shadow": true, "steps": [12, 30]},
+  "coast_paving": {"kit": "coast_paving", "shape": "", "size": [3.1, 0.1, 2.5], "collide": "none", "visible_to": 90, "shadow": false, "steps": [12, 30]},
+  "coast_corals": {"kit": "coast_corals", "shape": "", "size": [1.3, 0.6, 0.9], "collide": "none", "visible_to": 45, "shadow": false, "steps": [9, 20]}
  }
 }

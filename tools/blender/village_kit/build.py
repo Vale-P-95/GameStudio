@@ -60,6 +60,7 @@ exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), g
 exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), globals()); ALL.update(STORY)   # oggetti di storia delle tavole 209-221, sempre in coda
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
 exec(compile(open(f"{HERE}/coast_land.py").read(), "coast_land.py", "exec"), globals()); ALL.update(LAND_N); SEED_AT.update({k: list(ALL).index(k) - len(STORY) - len(MACHINES) for k in LAND_N})   # paesaggio dei Narrows: tiene il seme con cui e' stato approvato
+exec(compile(open(f"{HERE}/coast_rocks.py").read(), "coast_rocks.py", "exec"), globals()); ALL.update(ROCKS_N)   # rocce e sentiero dei Narrows, sempre in coda
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue

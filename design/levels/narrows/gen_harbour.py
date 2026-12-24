@@ -17,7 +17,7 @@ HOMES = [("coast_fishmonger", 41.2, -20.4, -90, QUAY), ("coast_quay_house", 42.0
          ("coast_quay_house_teal", -66.8, 36.0, 90, 13.0), ("coast_boat_cabin_teal", -66.6, 11.4, 90, 13.0),
          ("coast_house_teal", -81.0, 7.4, 90, 16.25), ("coast_house_teal_long", -80.6, 26.6, 90, 16.25)]
 ROOM = dict(coast_fishmonger=5.4, coast_tide_tower=4.6)
-ROOM_LAND = dict(coast_wreck=5.5, coast_fallen_light=3.8, coast_ruin_arch=3.0, coast_windpine=2.0)
+ROOM_LAND = dict(coast_wreck=5.5, coast_strata=2.4, coast_poolslab=2.4, coast_paving=1.8, coast_ropefence=1.8, coast_fallen_light=3.8, coast_ruin_arch=3.0, coast_windpine=2.0)
 # le case un poco piu' grandi, come nel concept: presenza dal mare e stanze ampie per Wren
 HOME_SCALE = 1.2
 SCALE = dict(coast_tide_tower=1.12)
@@ -46,6 +46,33 @@ LAND = [("coast_wreck", 17.0, 45.0, 40, -0.3, 1.0), ("coast_fallen_light", -49.5
         ("coast_driftroot", -52.0, 90.0, 0, 0.1, 1.0), ("coast_driftroot", 20.0, 71.0, 150, 0.15, 0.8), ("coast_driftroot", -55.0, -34.0, 70, 0.1, 1.2),
         ("coast_stump", -62.0, 108.0, 20, 0.08, 1.0), ("coast_stump", 40.0, 70.0, 200, 0.08, 0.9), ("coast_stump", -68.0, 57.0, 130, 0.08, 1.1),
         ("coast_windpine", -73.0, 62.0, 15, 0.1, 1.15), ("coast_windpine", -68.0, 92.0, -30, 0.1, 0.95), ("coast_windpine", 47.0, 66.0, 160, 0.1, 1.2), ("coast_windpine", 52.0, 104.0, 200, 0.1, 1.0), ("coast_windpine", -71.0, 130.0, 40, 0.1, 1.3)]
+
+# tavole 154 e 159 (coast_rocks.py): sentiero con la corda e le lastre, rocce a strati, pozze e massi
+LAND += [("coast_ropefence", 34.7, 89.6, -70, 0.0, 1.0),
+         ("coast_ropefence", 35.9, 92.8, -70, 0.0, 1.0),
+         ("coast_ropefence", 37.0, 96.0, -70, 0.0, 1.0),
+         ("coast_ropefence", 38.2, 99.2, -70, 0.0, 1.0),
+         ("coast_ropefence", 39.3, 102.4, -70, 0.0, 1.0),
+         ("coast_ropefence", 40.5, 105.6, -70, 0.0, 1.0),
+         ("coast_paving", 29.6, 66.7, -72, 0.0, 1.0),
+         ("coast_paving", 30.6, 69.8, -72, 0.0, 1.0),
+         ("coast_paving", 31.6, 72.8, -72, 0.0, 1.0),
+         ("coast_paving", 34.0, 80.0, -72, 0.0, 1.0),
+         ("coast_paving", 9.2, 65.1, 162, 0.0, 1.0),
+         ("coast_paving", 6.1, 64.0, 162, 0.0, 1.0),
+         ("coast_paving", -14.0, 60.3, -171, 0.0, 1.0),
+         ("coast_paving", -17.1, 60.9, -171, 0.0, 1.0),
+         ("coast_paving", -20.3, 61.4, -171, 0.0, 1.0),
+         ("coast_strata", -54.0, 80.0, 30, 0.1, 1.2),
+         ("coast_strata", 42.0, 96.0, 200, 0.1, 1.0),
+         ("coast_strata", -46.0, -47.0, 110, 0.3, 1.35),
+         ("coast_poolslab", -30.0, 66.8, 10, 0.2, 1.0),
+         ("coast_poolslab", 23.0, 92.0, 75, 0.2, 1.1),
+         ("coast_poolslab", -44.0, 96.0, 140, 0.12, 1.0),
+         ("coast_boulders", -48.0, 67.0, 0, 0.1, 1.0),
+         ("coast_boulders", 31.0, 54.0, 120, 0.1, 0.8),
+         ("coast_boulders", -60.0, 120.0, 210, 0.1, 1.3),
+         ("coast_boulders", 30.0, 100.0, 60, 0.1, 1.1)]
 
 
 def dense(points, step=1.0):
@@ -155,6 +182,7 @@ def objects(ground, field, paths):
     scatter(["coast_succulent"], 45, 0.5, (0.7, 1.3), dry, 0.7, "plants", 0.03, 140)
     scatter(["coast_lavender"], 55, 0.5, (0.8, 1.3), lambda p: dry(p) and ground(*p) > 11.2, 0.7, "plants", 0.03, 140)
     scatter(["coast_kelp"], 90, 0.5, (0.6, 1.4), lambda p: tide(p, 9.75, 10.45), 0.4, "plants", 0.02, 140)
+    scatter(["coast_corals"], 36, 0.8, (0.7, 1.2), lambda p: tide(p, 9.7, 10.4), 0.8, "plants", 0.03, 140)
     scatter(["coast_anemones"], 40, 0.6, (0.7, 1.2), lambda p: tide(p, 9.55, 10.05), 0.6, "plants", 0.03, 140)
     return out
 
