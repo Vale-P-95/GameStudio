@@ -81,17 +81,19 @@ var grounded := true
 
 var legs: Array[Leg] = []
 
-var _creature: Creature
+var _body: Node3D
 var _hips := -1
 var _still := 0.0
 var _gait_time := 0.0
 var _rest_height := 0.0
 var _last_origin := Vector3.INF
+var _velocity := Vector3.ZERO
 
 
-## Finds the legs. False when the skeleton has none the pipeline knows.
-func configure(creature: Creature, skeleton: Skeleton3D) -> bool:
-	_creature = creature
+## Finds the legs of `body`, the node that moves with its origin on the ground. False when the
+## skeleton has none the pipeline knows.
+func configure(body: Node3D, skeleton: Skeleton3D) -> bool:
+	_body = body
 	_hips = skeleton.find_bone("hips")
 	for side: String in [".L", ".R"]:
 		_add(skeleton, "hind_upper", "hind_lower", "hind_foot", "hind_toe", side)
@@ -129,17 +131,18 @@ func release() -> void:
 
 func _process_modification_with_delta(delta: float) -> void:
 	var skeleton := get_skeleton()
-	if skeleton == null or _creature == null or delta <= 0.0:
+	if skeleton == null or _body == null or delta <= 0.0:
 		return
 	if not grounded or not _is_near():
 		release()
 		return
 	var frame := skeleton.get_global_transform_interpolated()
-	var ground := _creature.get_global_transform_interpolated().origin
+	var ground := _body.get_global_transform_interpolated().origin
 	if _last_origin != Vector3.INF and ground.distance_to(_last_origin) > 2.0:
 		release()
 	_still = _still + delta if ground.is_equal_approx(_last_origin) else 0.0
 	_gait_time = _gait_time + delta if in_gait else 0.0
+	_velocity = _pace_of(ground, delta)
 	_last_origin = ground
 	_measure(skeleton, frame)
 	var aims: Array[Vector3] = []
@@ -155,11 +158,22 @@ func _process_modification_with_delta(delta: float) -> void:
 		_reach(skeleton, legs[i], to_skeleton * aims[i])
 
 
+## How fast the body goes over the ground; one without physics is seen from its steps.
+func _pace_of(ground: Vector3, delta: float) -> Vector3:
+	var pace := Vector3.ZERO
+	if _body is CharacterBody3D:
+		pace = (_body as CharacterBody3D).velocity
+	elif _last_origin != Vector3.INF:
+		pace = (ground - _last_origin) / delta
+	pace.y = 0.0
+	return pace
+
+
 func _is_near() -> bool:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return true
-	var near := camera.global_position.distance_squared_to(_creature.global_position)
+	var near := camera.global_position.distance_squared_to(_body.global_position)
 	return near < reach_of_view * reach_of_view
 
 
@@ -235,9 +249,8 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 func _leaves(leg: Leg, sole: Vector3, delta: float) -> bool:
 	if leg.last_sole == Vector3.INF:
 		return false
-	var body := Vector3(_creature.velocity.x, 0.0, _creature.velocity.z)
 	var moved := (sole - leg.last_sole) / delta
-	return moved.dot(body) > LEAVING * body.length_squared()
+	return moved.dot(_velocity) > LEAVING * _velocity.length_squared()
 
 
 func _plant(leg: Leg, sole: Vector3) -> void:
@@ -270,8 +283,9 @@ func _feel_land(leg: Leg, at: Vector3, ground: Vector3, delta: float) -> void:
 	var top := Vector3(at.x, ground.y + reach, at.z)
 	var query := PhysicsRayQueryParameters3D.create(top, top + Vector3.DOWN * reach * 2.0)
 	query.collision_mask = LAYER_WORLD
-	query.exclude = [_creature.get_rid()]
-	var hit := _creature.get_world_3d().direct_space_state.intersect_ray(query)
+	if _body is CollisionObject3D:
+		query.exclude = [(_body as CollisionObject3D).get_rid()]
+	var hit := _body.get_world_3d().direct_space_state.intersect_ray(query)
 	var wanted := 0.0
 	if not hit.is_empty() and hit["collider"] is not CharacterBody3D:
 		wanted = (hit["position"] as Vector3).y - ground.y

@@ -358,6 +358,9 @@ Un colpo, una botta o la resa sfumano dalla posa in corso in 0,14 s: prima `Anim
 - *Colpi ricevuti.* Ferma, la creatura usa la clip `Hit` intera. In corsa, durante un attacco o già colpita, `HitLayer` somma la stessa clip solo dal tronco in su e torce il corpo dalla parte opposta al colpo.
   Il primo fotogramma di `Hit` deve quindi essere la posa di riposo.
 
+*Leshy e Uomo Selvatico* non sono `Creature` (non combattono) ma usano lo stesso `CreatureFooting`: `configure(nodo, scheletro)` accetta qualunque nodo che si muove con l'origine a terra.
+Rallentano prima di arrivare e, se qualcosa interrompe il cammino, il passo si spegne in 0,3 s. Prova: `test_walkers_feet.gd`; fotogrammi su 14° in `production/qa/evidence/creature-pipeline/movimenti/leshy-uomo-selvatico-pendenza-2026-12-24.jpg`.
+
 `AttackData.step_in` sono i metri di cui il corpo si butta dentro il colpo (da 0,1 s prima a 0,2 s dopo il contatto), se il bersaglio lascia spazio. L'area di danno arretra della stessa misura: la portata non cambia.
 
 **Misurare i movimenti nel gioco.** `tools/godot/creature_motion_audit.tscn` fa combattere una creatura contro Wren su un piano e stampa, per ogni stato, quanto scivolano i piedi, i cambi di velocità bruschi e i salti di posa:
