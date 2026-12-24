@@ -21,6 +21,8 @@ const DEPTH := 1.0
 const BODY := 0.25
 ## Share of the ways to the middle that are stopped when a thing has a solid core.
 const CORE := 0.75
+## The middle is tried this high over the ground: the collider of a stump is low (m).
+const CORE_HEIGHT := 0.35
 ## Share of the visible points without a collider that makes a thing hollow.
 const HOLLOW := 0.7
 ## A piece is near a path under this distance: the player will meet it (m).
@@ -81,7 +83,9 @@ func _check_solids() -> void:
 		places.sort_custom(func(a: Vector3, b: Vector3) -> bool: return _to_path(a) < _to_path(b))
 		var near := _to_path(places[0])
 		var size: Vector3 = piece["size"]
-		var big := size.y >= SMALL_HEIGHT and maxf(size.x, size.z) >= SMALL_WIDTH
+		# The land leaves roots without a collider on purpose: worth a line, not an alarm.
+		var root := piece_name.contains("root")
+		var big := not root and size.y >= SMALL_HEIGHT and maxf(size.x, size.z) >= SMALL_WIDTH
 		_book.add(
 			"senza collisione",
 			FindingBook.Severity.MEDIUM if near < NEAR_PATH and big else FindingBook.Severity.MINOR,
@@ -115,7 +119,7 @@ func _has_core(thing: VisualIndex.Thing) -> bool:
 	if _is_tree(thing):
 		middle = thing.place.origin
 		reach = TRUNK_REACH
-	middle.y = _world.height_at(middle.x, middle.z) + 0.5
+	middle.y = _world.height_at(middle.x, middle.z) + CORE_HEIGHT
 	var stopped := 0
 	for i in DIRECTIONS:
 		var out := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / DIRECTIONS)
@@ -142,15 +146,16 @@ func _blocked(from: Vector3, to: Vector3) -> bool:
 ## The pieces that the land itself lists as having no collider, on purpose.
 func _walked_through() -> Dictionary[String, bool]:
 	var out: Dictionary[String, bool] = {}
-	var land := _world.scene_file_path.get_base_dir()
-	var path := "%s/data/%s_objects.json" % [land, land.get_file()]
-	if not FileAccess.file_exists(path):
+	var placer := _world.get(&"objects") as ObjectPlacer
+	if placer == null:
 		return out
-	var kinds: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))["kinds"]
-	for kind: String in kinds:
-		if kinds[kind].get("collide", "") == "none":
-			out[kind] = true
-			out[String(kinds[kind].get("kit", kind))] = true
+	for kind: String in placer._kinds:
+		var info: Dictionary = placer._kinds[kind]
+		if String(info.get("collide", "")) != "none":
+			continue
+		out[kind] = true
+		out[String(info.get("kit", kind))] = true
+		out[String((info.get("tree", {}) as Dictionary).get("model", kind)).get_file()] = true
 	return out
 
 
@@ -165,7 +170,7 @@ static func _is_find(node: Node) -> bool:
 
 
 func _is_tree(thing: VisualIndex.Thing) -> bool:
-	return thing.box.size.y > TREE_HEIGHT and thing.node is MultiMeshInstance3D
+	return thing.box.size.y > TREE_HEIGHT and VisualIndex.tree_of(thing.mesh) != ""
 
 
 ## Points of the thing seen from outside at the height of a body, on dry reachable ground, each
@@ -183,17 +188,21 @@ func _points_of(thing: VisualIndex.Thing) -> Array[Array]:
 	var ground := _world.height_at(centre.x, centre.z)
 	if is_nan(ground) or thing.box.position.y > ground + 1.0:
 		return out
-	for height in HEIGHTS:
-		for i in DIRECTIONS:
-			var out_there := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / DIRECTIONS) * reach
-			var middle := Vector3(centre.x, ground + height, centre.z)
-			var found := _index.hit(thing, middle + out_there, middle)
-			if found.is_empty():
+	for i in DIRECTIONS:
+		var way := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / DIRECTIONS)
+		# As high as somebody who comes from that side: a wall that holds a terrace is met from below.
+		var foot := _world.height_at(centre.x + way.x * reach, centre.z + way.z * reach)
+		if is_nan(foot):
+			continue
+		for height in HEIGHTS:
+			var middle := Vector3(centre.x, foot + height, centre.z)
+			var found := _index.hit(thing, middle + way * reach, middle)
+			if found.is_empty() or not found["front"]:
 				continue
 			var point: Vector3 = found["position"]
 			var over := point.y - _world.height_at(point.x, point.z)
 			if over > 0.4 and over < 1.7 and point.y > _world.layout.water_level() + 0.2:
-				out.append([point, out_there.normalized()])
+				out.append([point, way])
 	return out
 
 

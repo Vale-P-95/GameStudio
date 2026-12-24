@@ -11,6 +11,9 @@ const SLOW_MS := 33.0
 const FREEZE_MS := 100.0
 ## Frames after a jump of the camera that are not counted.
 const SETTLE := 20
+const SETTLE_USEC := 1_000_000
+## The card answers with the time of a frame some frames old.
+const CARD_DELAY := 3
 const JUMP := 4.0
 ## Frames of a stretch, and how near two slow stretches are the same place (m).
 const STRETCH := 60
@@ -37,6 +40,7 @@ var _stretch := PackedFloat32Array()
 var _last_usec := 0
 var _last_at := Vector3.INF
 var _settle := SETTLE
+var _settled_from := 0
 var _counts: Array[int] = [0, 0, 0]
 var _pictures: Array[Image] = []
 var _lights: Array[PackedByteArray] = []
@@ -49,6 +53,14 @@ func _ready() -> void:
 	RenderingServer.frame_post_draw.connect(_on_frame_drawn)
 
 
+## What comes now is the work of the tool, or a jump: the frames until it settles do not count.
+func skip() -> void:
+	_settle = SETTLE
+	_settled_from = Time.get_ticks_usec()
+	_pictures.clear()
+	_lights.clear()
+
+
 func _on_frame_drawn() -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
@@ -58,11 +70,9 @@ func _on_frame_drawn() -> void:
 	var wall := (now - _last_usec) / 1000.0
 	var counts := _count()
 	if _last_at.distance_to(at) > JUMP:
-		_settle = SETTLE
-		_pictures.clear()
-		_lights.clear()
+		skip()
 	_last_at = at
-	if _settle > 0:
+	if _settle > 0 or now - _settled_from < SETTLE_USEC:
 		_settle -= 1
 	elif watch_picture:
 		_look(at)
@@ -81,8 +91,14 @@ func _time(at: Vector3, wall: float, counts: Array[int]) -> void:
 		_draws, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 	)
 	_video = maxi(_video, counts[2])
+	for i in range(_slow.size() - 1, -1, -1):
+		if _wall.size() - int(_slow[i]["frame"]) > CARD_DELAY:
+			break
+		_slow[i]["gpu"] = maxf(_slow[i]["gpu"], gpu)
 	if wall > SLOW_MS:
-		_slow.append({"at": at, "ms": wall, "cause": _cause(wall, gpu, counts)})
+		_slow.append(
+			{"at": at, "ms": wall, "cause": _cause(counts), "gpu": gpu, "frame": _wall.size()}
+		)
 	_stretch.append(gpu)
 	if _stretch.size() == STRETCH:
 		var mean := _mean(_stretch)
@@ -91,8 +107,8 @@ func _time(at: Vector3, wall: float, counts: Array[int]) -> void:
 		_stretch.clear()
 
 
-## What the engine did during a slow frame.
-func _cause(wall: float, gpu: float, counts: Array[int]) -> String:
+## What the engine did during a slow frame, or "" when it is only a matter of time.
+func _cause(counts: Array[int]) -> String:
 	var built := counts[0] - _counts[0]
 	var nodes := counts[1] - _counts[1]
 	var loaded := (counts[2] - _counts[2]) / 1048576.0
@@ -102,7 +118,7 @@ func _cause(wall: float, gpu: float, counts: Array[int]) -> String:
 		return "%.0f MB caricati nella memoria video" % loaded
 	if nodes > 20:
 		return "%d nodi creati in un colpo" % nodes
-	return "scheda grafica (%.0f ms)" % gpu if gpu > wall * 0.6 else "processore"
+	return ""
 
 
 func _count() -> Array[int]:
@@ -137,6 +153,12 @@ func _look(at: Vector3) -> void:
 	_spots.append(spots)
 	if spots < FLASH_SPOTS:
 		return
+	for known in _flashes:
+		if (known["at"] as Vector3).distance_to(at) < SAME_PLACE:
+			if known["spots"] >= spots:
+				return
+			_flashes.erase(known)
+			break
 	_flashes.append({"at": at, "spots": spots, "pictures": _pictures.duplicate()})
 	_flashes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["spots"] > b["spots"])
 	if _flashes.size() > KEPT_FLASHES:
@@ -159,6 +181,10 @@ static func count_flashes(
 
 ## Writes the slow places and the flashes in the book.
 func report(book: FindingBook) -> void:
+	for moment in _slow:
+		if moment["cause"] == "":
+			var card: bool = moment["gpu"] > moment["ms"] * 0.6
+			moment["cause"] = "scheda grafica (%.0f ms)" % moment["gpu"] if card else "processore"
 	for place in _by_place(_slow):
 		book.add(
 			"scatto",

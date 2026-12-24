@@ -13,6 +13,8 @@ const SIZES: Array[String] = ["1920x1080", "2560x1440"]
 const BUDGET_MS := 16.7
 const QHD_MARGIN := 0.8
 const DIFFERENCE_GAIN := 6.0
+## A copy of the game that has not answered after this many minutes is closed.
+const LIMIT_MINUTES := 20.0
 
 
 func _initialize() -> void:
@@ -59,14 +61,36 @@ func _initialize() -> void:
 func _run(game: String, land: String, folder: String, size: String, views: String) -> Dictionary:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var words := ["--path", game, "--resolution", size, "--disable-vsync"]
-	words.append_array(["res://tools/godot/playtester/view_bench.tscn", "--", land, folder])
+	words.append_array(
+		["res://tools/godot/playtester/view_bench.tscn", "--", land, folder, "size=" + size]
+	)
 	if views != "":
 		words.append(views)
 	print("measuring ", folder)
-	OS.execute(OS.get_executable_path(), words)
-	if not FileAccess.file_exists(folder + "/views.json"):
+	var answer := folder + "/views.json"
+	# The numbers of an older run must not stand in for these.
+	if FileAccess.file_exists(answer):
+		DirAccess.remove_absolute(answer)
+	var game_id := OS.create_process(OS.get_executable_path(), words)
+	if game_id <= 0:
 		return {}
-	return JSON.parse_string(FileAccess.get_file_as_string(folder + "/views.json"))
+	var began := Time.get_ticks_msec()
+	while OS.is_process_running(game_id):
+		OS.delay_msec(500)
+		if Time.get_ticks_msec() - began > LIMIT_MINUTES * 60000.0:
+			printerr("closed after %d minutes: %s" % [LIMIT_MINUTES, folder])
+			OS.kill(game_id)
+			return {}
+	if OS.get_process_exit_code(game_id) != 0 or not FileAccess.file_exists(answer):
+		return {}
+	var measure: Variant = JSON.parse_string(FileAccess.get_file_as_string(answer))
+	if not measure is Dictionary:
+		return {}
+	var real: Array = measure["size"]
+	if "%dx%d" % [real[0], real[1]] != size:
+		printerr("asked for %s, the picture is %d x %d" % [size, real[0], real[1]])
+		return {}
+	return measure
 
 
 func _table(lines: PackedStringArray, size: String, main: Array, branch: Array) -> bool:

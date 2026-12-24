@@ -12,10 +12,13 @@
 ## paths; `photos=<n>` most photos; `from=<resoconto.json>` does not walk: takes the photos of a
 ## report made without a graphics card (see README.md).
 ## `merge=<folder>,<folder>` does not open the land: one report out of those of the shares.
+## `size=<w>x<h>` size of the window, in place of the one the player chose; `limit=<minutes>` closes
+## the game if the round is not over by then (180).
 ## `selfcheck` tries the playtester itself on defects made on purpose.
 ## Exit code 0 when the round is complete, 1 when it could not be done: defects are observations.
 extends Node
 
+const Stage := preload("res://tools/godot/playtester/stage.gd")
 const FindingBook := preload("res://tools/godot/playtester/finding_book.gd")
 const VisualIndex := preload("res://tools/godot/playtester/visual_index.gd")
 const Track := preload("res://tools/godot/playtester/track.gd")
@@ -37,6 +40,7 @@ const OFF_ROAD := 45.0
 const GRID := 25.0
 ## Said only without a graphics card, by the engine's stand-in for it: not a defect of the game.
 const BLIND_NOISE: Array[String] = ["Multimesh that is a different size"]
+const LIMIT_MINUTES := 180.0
 const SAVE_FOLDER := "user://playtester"
 
 var _book := FindingBook.new()
@@ -44,6 +48,7 @@ var _ear := ErrorEar.new()
 var _world: StillmereWorld
 var _driver: HeroDriver
 var _facts: Array = []
+var _limit := LIMIT_MINUTES
 
 
 func _ready() -> void:
@@ -56,6 +61,8 @@ func _ready() -> void:
 		get_tree().quit(ReportWriter.merge(words[1], _word(words, "merge", "").split(",")))
 		return
 	OS.add_logger(_ear)
+	_limit = float(_word(words, "limit", str(LIMIT_MINUTES)))
+	Stage.prepare(get_window(), _word(words, "size", ""))
 	DirAccess.make_dir_recursive_absolute(words[1])
 	# Never the player's own save.
 	GameSession.save_service = SaveService.new(SAVE_FOLDER)
@@ -69,14 +76,17 @@ func _ready() -> void:
 	if words.has("selfcheck"):
 		code = await _check_itself()
 	elif source != "":
-		await _photograph_report(source, words)
+		code = await _photograph_report(source, words)
 	else:
-		await _test_land(words)
+		code = await _test_land(words)
 	OS.remove_logger(_ear)
 	get_tree().quit(code)
 
 
 func _process(_delta: float) -> void:
+	if Time.get_ticks_msec() > _limit * 60000.0:
+		printerr("playtester: out of time")
+		get_tree().quit(1)
 	for line in _ear.take():
 		var said: String = line["text"]
 		if (
@@ -118,6 +128,11 @@ func _open_land(land: String) -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
+	# One light for the whole round: two rounds can be compared, and the photos are not at night.
+	for cycle: DayNightCycle in _world.find_children("*", "DayNightCycle", true, false):
+		cycle.day_minutes = 0.0
+	# The ring of the leshy carries Wren away until his quest is done.
+	GameSession.story.leshy_path_open = true
 	# Nobody to fight and no scene to watch: they would take Wren away from her round.
 	for group: String in ["creature_placeholder", "creature_spawn", "scene_trigger"]:
 		for node in get_tree().get_nodes_in_group(group):
@@ -126,9 +141,14 @@ func _open_land(land: String) -> void:
 		await get_tree().physics_frame
 
 
-func _test_land(words: PackedStringArray) -> void:
+func _test_land(words: PackedStringArray) -> int:
 	var began := Time.get_ticks_msec()
-	var ways := _ways(_word(words, "paths", ""))
+	var asked := _word(words, "paths", "")
+	var ways := _ways(asked)
+	for path in asked.split(",", false):
+		if not ways.has(path):
+			printerr("playtester: no path %s here, only %s" % [path, ", ".join(_ways("").keys())])
+			return 1
 	var tracks: Array = ways.values().map(
 		func(way: Dictionary) -> Track: return Track.new(way["line"])
 	)
@@ -145,6 +165,7 @@ func _test_land(words: PackedStringArray) -> void:
 		meter.watch_picture = words.has("flashes")
 		meter.folder = words[1]
 		add_child(meter)
+		_driver.interrupted.connect(meter.skip)
 	var metres := 0.0
 	for way_name: String in ways:
 		if words.has("nopaths"):
@@ -159,11 +180,14 @@ func _test_land(words: PackedStringArray) -> void:
 	metres = _driver.walked
 	# Half a round is already worth reading, if the other half takes long.
 	_write(words, ways, index, began, metres, null)
+	if meter != null:
+		meter.skip()
 	var grid := float(_word(words, "grid", str(GRID)))
 	if grid > 0.0:
 		await _off_road(tracks, grid, _word(words, "part", "1/1"))
 		print("off road done, %.1f s" % _since(began))
-	await _write(words, ways, index, began, metres, meter)
+	await _write(words, ways, index, began, metres, meter, true)
+	return 0
 
 
 ## The report of what was found so far; with `meter` the round is over, and the photos come too.
@@ -173,7 +197,8 @@ func _write(
 	index: VisualIndex,
 	began: int,
 	metres: float,
-	meter: FrameMeter
+	meter: FrameMeter,
+	whole := false
 ) -> void:
 	_process(0.0)
 	var walked := [] if words.has("nopaths") else ways.keys()
@@ -187,6 +212,8 @@ func _write(
 		"minutes": _since(began) / 60.0,
 	}
 	_facts = [["Scheda grafica", _card()]]
+	if not whole:
+		_facts.append(["Stato", "GIRO A METÀ: si è interrotto prima della fine"])
 	if meter != null:
 		_facts.append_array(meter.facts())
 		meter.report(_book)
@@ -199,6 +226,8 @@ func _write(
 		"findings": _book.ranked(),
 	}
 	if meter != null:
+		# The photos come last: whatever happens to them, the numbers are safe.
+		ReportWriter.write(words[1], run)
 		await Photographer.new(_world).shoot(
 			run["findings"], words[1], int(_word(words, "photos", "60"))
 		)
@@ -221,12 +250,16 @@ func _check_itself() -> int:
 
 
 ## Second round, with a renderer: photos of the defects of a report made without one.
-func _photograph_report(source: String, words: PackedStringArray) -> void:
-	var run: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(source))
+func _photograph_report(source: String, words: PackedStringArray) -> int:
+	var run: Variant = JSON.parse_string(FileAccess.get_file_as_string(source))
+	if not run is Dictionary:
+		printerr("playtester: no report in ", source)
+		return 1
 	await Photographer.new(_world).shoot(
 		run["findings"], words[1], int(_word(words, "photos", "60"))
 	)
 	ReportWriter.write(words[1], run)
+	return 0
 
 
 ## The paths of the land as {name: {line, height}}: the height is that of the built way, so a

@@ -34,13 +34,13 @@ VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a godot --path . --renderi
   -- stillmere /tmp/giro from=/tmp/giro/resoconto.json
 ```
 
-Sul PC, tutto in un giro solo, foto e fluidità comprese (dura quanto la camminata vera):
+Sul PC, i sentieri con foto e fluidità (dura quanto la camminata vera, circa mezz'ora per Stillmere). `grid=0` salta il fuori strada, che si fa nel cloud. Lo strumento mette da parte la sincronia verticale, il limite di fotogrammi e la finestra scelti dal giocatore, senza salvare nulla:
 
 ```sh
-godot --path . --resolution 2560x1440 --disable-vsync res://tools/godot/playtester/playtester.tscn -- stillmere C:/Dev/gs_bench_out/giro grid=0
+godot --path . res://tools/godot/playtester/playtester.tscn -- stillmere C:/Dev/gs_bench_out/giro size=2560x1440 grid=0
 ```
 
-Sul PC, i lampi (legge ogni immagine, quindi non misura i tempi): la stessa riga con `--fixed-fps 60` e la parola `flashes` in fondo.
+Sul PC, i lampi (legge ogni immagine, quindi non misura i tempi): la stessa riga con `--fixed-fps 60`, la parola `flashes` in fondo e **un'altra cartella di uscita**, altrimenti copre il resoconto dei tempi.
 
 Sul PC, un ramo contro main, in 1080p e QHD, a giri alternati, con verdetto:
 
@@ -61,6 +61,8 @@ Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narro
 | `merge=<cartella>,<cartella>` | non apre la terra: un solo resoconto da quelli delle parti |
 | `photos=<n>` | numero massimo di foto (60) |
 | `from=<resoconto.json>` | non cammina: fotografa i difetti di un giro già fatto |
+| `size=<l>x<a>` | misura della finestra |
+| `limit=<minuti>` | dopo tanti minuti chiude il gioco, se il giro non è finito (180) |
 | `flashes` | cerca i lampi invece di misurare i tempi |
 | `selfcheck` | prova il collaudatore su difetti messi apposta; uscita 1 se non li vede |
 
@@ -68,9 +70,13 @@ Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narro
 
 | Tipo | Gravità | Quando |
 | --- | --- | --- |
-| blocco, muro invisibile | critico | sul sentiero non passa in nessun modo; invisibile se lì non si vede nulla |
+| blocco, muro invisibile | critico | sul sentiero non passa in nessun modo; invisibile se lì non si vede nulla. Grave se girandogli intorno cade sotto il terreno, medio se davanti non c'è niente di riconoscibile |
 | trappola | critico | fuori strada non esce in otto direzioni, nemmeno saltando |
 | caduta sotto il terreno, stato bloccato | critico | finisce sotto la mappa, o resta 10 s nella stessa mossa |
+| cade dal percorso | medio | resta sotto il piano del sentiero |
+| caduta alta | medio o lieve | cade da circa 4 m o più |
+| posizione rotta | grave | un oggetto con posto o misura non validi |
+| spostata, avviso nel registro | lieve | una scena la porta altrove; un avviso del motore |
 | errore nel registro, materiale mancante, bordo aperto | grave | con lo script e la riga che lo causano |
 | intralcio | medio o lieve | passa solo aggirando o saltando |
 | senza collisione | medio o lieve | oggetto visibile all'altezza del corpo che Wren attraversa; medio se è grande e vicino a un sentiero |

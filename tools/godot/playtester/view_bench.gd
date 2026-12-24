@@ -3,12 +3,15 @@
 ## for two copies of the game and gives the verdict.
 ##
 ## Usage: godot --path . --resolution 1920x1080 --disable-vsync \
-##   res://tools/godot/playtester/view_bench.tscn -- <land> <out folder> [view,view...]
+##   res://tools/godot/playtester/view_bench.tscn -- <land> <out folder> [size=<w>x<h>] [view,...]
 extends Node
 
+const Stage := preload("res://tools/godot/playtester/stage.gd")
 const Photographer := preload("res://tools/godot/playtester/photographer.gd")
 
 const WARM_UP := 60
+## Real minutes after which something has gone wrong and the window closes by itself.
+const LIMIT_MINUTES := 15.0
 const MEASURED := 180
 ## Frames on a software card, where the numbers mean nothing: only to try the tool.
 const DRAFT_FRAMES := 2
@@ -25,16 +28,23 @@ func _ready() -> void:
 	var land := words[0]
 	var views: Dictionary = load("res://tools/godot/%s_shots.gd" % land).get(&"VIEWS")
 	var wanted: Array = views.keys()
-	if words.size() > 2:
-		wanted = Array(words[2].split(",", false))
-	for view_name: String in wanted:
+	var window_size := ""
+	for word in words.slice(2):
+		if word.begins_with("size="):
+			window_size = word.trim_prefix("size=")
+		else:
+			wanted = Array(word.split(",", false))
+	# A view that only the branch has is left out here: the comparison calls it new.
+	for view_name: String in wanted.duplicate():
 		if not views.has(view_name):
 			printerr("view_bench: no view %s in %s" % [view_name, land])
-			get_tree().quit(1)
-			return
+			wanted.erase(view_name)
+	if wanted.is_empty():
+		get_tree().quit(1)
+		return
 	DirAccess.make_dir_recursive_absolute(words[1])
 	GameSession.save_service = SaveService.new("user://playtester")
-	Engine.max_fps = 0
+	Stage.prepare(get_window(), window_size)
 	var rid := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(rid, true)
 	if Photographer.is_software():
@@ -83,6 +93,12 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+func _process(_delta: float) -> void:
+	if Time.get_ticks_msec() > LIMIT_MINUTES * 60000.0:
+		printerr("view_bench: out of time")
+		get_tree().quit(1)
+
+
 ## Every view sets its own light and hour: nothing of the view before stays on.
 func _measure(camera: Camera3D, view: Array, rid: RID) -> Dictionary:
 	await _set_light(String(view[3]))
@@ -123,6 +139,8 @@ func _set_light(light: String) -> void:
 	if cycle != null:
 		cycle.holding = false
 		cycle.day_minutes = 0.0
+		# Two views with the same preset: without this the second keeps the hour of the first.
+		cycle._seen_preset = ""
 	var by_hour := light.is_valid_float()
 	_world.apply_preset(_world.start_preset if by_hour else light)
 	if not by_hour or cycle == null:

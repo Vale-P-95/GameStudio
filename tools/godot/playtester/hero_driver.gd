@@ -2,11 +2,16 @@
 ## not advance, tries what a player would try to get free, and writes down where it went wrong.
 extends RefCounted
 
+## The tool itself is about to keep the game busy, or has moved Wren: not a time to measure.
+signal interrupted
+
 const FindingBook := preload("res://tools/godot/playtester/finding_book.gd")
 const VisualIndex := preload("res://tools/godot/playtester/visual_index.gd")
 const Track := preload("res://tools/godot/playtester/track.gd")
 
 const NEAR := 0.8
+## More than this in one tick is not a step: a scene of the land has moved her (m).
+const CARRIED := 8.0
 const LOOK_AHEAD := 1.6
 ## No advance of STEP metres in this many ticks: she is stuck.
 const PATIENCE := 75
@@ -54,6 +59,8 @@ var _last := Vector3.ZERO
 var _in_state := 0
 var _state := Player.State.MOVE
 var _last_move := Player.State.MOVE
+var _carried := false
+var _fell_trying := false
 
 
 func _init(world: StillmereWorld, book: FindingBook, index: VisualIndex) -> void:
@@ -80,6 +87,11 @@ func follow(path: String, line: PackedVector2Array, height: Callable) -> void:
 		_steer(track.at(minf(best + LOOK_AHEAD, turn)))
 		await _tick()
 		best = maxf(best, minf(_metre_on(track, best, 3.0), turn))
+		if _carried:
+			best = await _place_on(track, best + 3.0, height)
+			mark = best
+			still = 0
+			continue
 		if best - mark > STEP:
 			mark = best
 			still = 0
@@ -159,6 +171,7 @@ func leave_land(from: Vector2, outward: Vector2) -> void:
 ## taken by something solid.
 func place(at: Vector2, height: float) -> bool:
 	_stop()
+	interrupted.emit()
 	var ground := _world.height_at(at.x, at.y)
 	if is_nan(ground):
 		return false
@@ -180,6 +193,12 @@ func place(at: Vector2, height: float) -> bool:
 		top = (hit["position"] as Vector3).y
 	_hero.global_position = Vector3(at.x, top + 0.05, at.y)
 	_hero.reset_physics_interpolation()
+	# The way down to here was not a fall, and old wounds are not of this place.
+	_hero.traversal.forget_fall()
+	_hero.health.reset()
+	if _hero.camera_rig != null:
+		_hero.camera_rig.snap()
+	_carried = false
 	_last = _hero.global_position
 	return _is_free(_hero.global_position)
 
@@ -215,6 +234,8 @@ func _get_past(track: Track, best: float, height: Callable) -> float:
 		)
 		return await _place_on(track, best + 3.0, height)
 	var wall := _wall_ahead(track.at(best + LOOK_AHEAD))
+	interrupted.emit()
+	_fell_trying = false
 	for way: Array in WAYS:
 		_hero.global_position = stuck_at
 		_hero.velocity = Vector3.ZERO
@@ -235,20 +256,21 @@ func _get_past(track: Track, best: float, height: Callable) -> float:
 			)
 			return got
 	var unseen: bool = wall["unseen"]
-	(
-		_book
-		. add(
-			"muro invisibile" if unseen else "blocco",
-			# Nothing in front of her: more likely the round went wrong than the land.
-			FindingBook.Severity.CRITICAL if wall["node"] != "" else FindingBook.Severity.MEDIUM,
-			stuck_at,
-			label,
-			(
-				"Sul percorso %s Wren si ferma contro %s e non trova modo di passare."
-				% [label, wall["name"]]
-			),
-			wall
-		)
+	var severity := FindingBook.Severity.CRITICAL
+	var end := "non trova modo di passare"
+	if wall["node"] == "":
+		# Nothing in front of her: more likely the round went wrong than the land.
+		severity = FindingBook.Severity.MEDIUM
+	elif _fell_trying:
+		severity = FindingBook.Severity.SERIOUS
+		end = "girandogli intorno cade sotto il terreno: da provare a mano"
+	_book.add(
+		"muro invisibile" if unseen else "blocco",
+		severity,
+		stuck_at,
+		label,
+		"Sul percorso %s Wren si ferma contro %s e %s." % [label, wall["name"], end],
+		wall
 	)
 	return await _place_on(track, best + 3.0, height)
 
@@ -267,6 +289,7 @@ func _try_way(track: Track, best: float, way: Array) -> float:
 		_steer(_flat() + (side + forward * 0.25) * 5.0)
 		await _tick()
 		if _fell_under():
+			_fell_trying = true
 			return best
 	_hero.input.jump_pressed = way[2]
 	var got := best
@@ -274,6 +297,7 @@ func _try_way(track: Track, best: float, way: Array) -> float:
 		_steer(track.at(got + LOOK_AHEAD))
 		await _tick()
 		if _fell_under():
+			_fell_trying = true
 			return best
 		got = maxf(got, _metre_on(track, best, 6.0))
 		if got > best + 1.5 and _hero.is_on_floor():
@@ -297,10 +321,13 @@ func _wall_ahead(goal: Vector2) -> Dictionary:
 	var chest := Vector3(feet.x, clampf(point.y, feet.y + 0.2, feet.y + 1.6), feet.z)
 	var to_wall := (point - chest) * Vector3(1.0, 0.0, 1.0)
 	var beyond := chest + to_wall.normalized() * (to_wall.length() + 0.9)
-	var piece := _index.first_between(chest, beyond)
-	if piece == "":
-		var low := Vector3.DOWN * 0.35
-		piece = _index.first_between(chest + low, beyond + low)
+	var piece := ""
+	# Slim beams need more than one ray, and one that comes back finds what she already stands in.
+	for lift: float in [0.0, -0.35, 0.35]:
+		var up := Vector3.UP * lift
+		for ray: Array in [[chest, beyond], [beyond, chest]]:
+			if piece == "":
+				piece = _index.first_between(ray[0] + up, ray[1] + up)
 	return {
 		"name": "«%s»" % (piece if piece != "" else _readable(body)),
 		"node": String(_world.get_path_to(body)),
@@ -413,6 +440,15 @@ func _tick() -> void:
 	ticks += 1
 	var at := _hero.global_position
 	var step := at.distance_to(_last)
+	if step > CARRIED:
+		_carried = true
+		_book.add(
+			"spostata",
+			FindingBook.Severity.MINOR,
+			_last,
+			label,
+			"Una scena sposta Wren di %.0f m in un colpo (%s)." % [step, label]
+		)
 	if step < 1.0:
 		walked += step
 	_last = at

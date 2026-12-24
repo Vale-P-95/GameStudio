@@ -71,7 +71,18 @@ const SOFT_WORDS: Array[String] = [
 	"toadstool",
 	"snow_drift",
 	"laundry",
+	"lavender",
+	"barley",
+	"plume",
+	"daisies",
+	"broom",
+	"borgo_banks",
+	"branches",
 ]
+## Never soft, whatever grows on them: a mossy rock is a rock.
+const HARD_WORDS: Array[String] = ["rock", "stone", "crag", "slab", "cliff"]
+## The ink line around a thing is a second copy of it.
+const INK_LINES: Array[String] = ["outline", "land_line"]
 
 
 ## One thing to see: node, mesh, place in the world, box in the world.
@@ -84,12 +95,15 @@ class Thing:
 
 static var _cell_name := RegEx.create_from_string("(_-?\\d+){2}(?=$|_roots|_outline|_crags)")
 
+static var _trees: Dictionary[Mesh, String] = {}
+
 var things: Array[Thing] = []
 ## Copies whose place is not known (see `_places_of`).
 var unseen := 0
 
 var _cells: Dictionary[Vector2i, Array] = {}
 var _solids: Dictionary[Mesh, TriangleMesh] = {}
+var _faces: Dictionary[Mesh, PackedVector3Array] = {}
 
 
 ## Reads the land. What hangs under one of `skip` is left out (the player, the ground).
@@ -134,7 +148,17 @@ func _places_of(node: MultiMeshInstance3D) -> Array[Transform3D]:
 static func is_soft(thing: Thing) -> bool:
 	var words := "%s %s %s" % [name_of(thing), thing.node.name, thing.node.get_parent().name]
 	words = words.to_snake_case().to_lower()
+	if HARD_WORDS.any(func(word: String) -> bool: return words.contains(word)):
+		return false
 	return SOFT_WORDS.any(func(word: String) -> bool: return words.contains(word))
+
+
+## The model of a tree of the library, or "" for any other mesh.
+static func tree_of(mesh: Mesh) -> String:
+	if not _trees.has(mesh):
+		var key: Variant = TreeLibrary._meshes.find_key(mesh)
+		_trees[mesh] = "" if key == null else String(key).get_slice("|", 0).get_file()
+	return _trees[mesh]
 
 
 ## The name of the piece: its file, or the mesh, or the first node with a name of its own. The
@@ -145,9 +169,8 @@ static func name_of(thing: Thing) -> String:
 		return path.get_file().get_basename()
 	if thing.node is MultiMeshInstance3D:
 		return _cell_name.sub(String(thing.node.name), "")
-	var tree: Variant = TreeLibrary._meshes.find_key(thing.mesh)
-	if tree != null:
-		return String(tree).get_slice("|", 0).get_file().get_basename()
+	if tree_of(thing.mesh) != "":
+		return tree_of(thing.mesh)
 	if thing.mesh.resource_name != "":
 		return thing.mesh.resource_name
 	var node: Node = thing.node
@@ -181,7 +204,8 @@ func first_between(from: Vector3, to: Vector3) -> String:
 	return best
 
 
-## First solid triangle of `thing` between two points: {position, normal} in the world, or {}.
+## First solid triangle of `thing` between two points, or {}: its position in the world, and
+## whether it is seen from its front.
 func hit(thing: Thing, from: Vector3, to: Vector3) -> Dictionary:
 	var solid := solid_of(thing)
 	if solid == null:
@@ -190,7 +214,13 @@ func hit(thing: Thing, from: Vector3, to: Vector3) -> Dictionary:
 	var found := solid.intersect_segment(back * from, back * to)
 	if found.is_empty():
 		return {}
-	return {"position": thing.place * (found["position"] as Vector3)}
+	var first := int(found["face_index"]) * 3
+	var faces := _faces[thing.mesh]
+	var normal := Plane(faces[first], faces[first + 1], faces[first + 2]).normal
+	return {
+		"position": thing.place * (found["position"] as Vector3),
+		"front": normal.dot(back.basis * (to - from)) < 0.0,
+	}
 
 
 ## The triangles of the opaque surfaces of a mesh: leaves and grass cards do not count.
@@ -221,6 +251,7 @@ func solid_of(thing: Thing) -> TriangleMesh:
 		if not solid.create_from_faces(faces):
 			solid = null
 	_solids[mesh] = solid
+	_faces[mesh] = faces
 	return solid
 
 
@@ -246,6 +277,16 @@ func _see_through(node: GeometryInstance3D, mesh: Mesh, surface: int) -> bool:
 	return false
 
 
+static func _is_outline(node: GeometryInstance3D, mesh: Mesh) -> bool:
+	if mesh.get_surface_count() == 0:
+		return true
+	var ink := material_of(node, mesh, 0) as ShaderMaterial
+	if ink == null or ink.shader == null:
+		return false
+	var file := ink.shader.resource_path.get_file()
+	return INK_LINES.any(func(word: String) -> bool: return file.contains(word))
+
+
 func _worth(mesh: Mesh, grown := 1.0) -> bool:
 	var size := mesh.get_aabb().size * grown
 	return size.y >= MIN_HEIGHT and maxf(size.x, size.z) >= MIN_WIDTH
@@ -253,6 +294,8 @@ func _worth(mesh: Mesh, grown := 1.0) -> bool:
 
 func _add(node: GeometryInstance3D, mesh: Mesh, place: Transform3D) -> void:
 	var box := place * mesh.get_aabb()
+	if _is_outline(node, mesh):
+		return
 	if box.size.y < MIN_HEIGHT or maxf(box.size.x, box.size.z) < MIN_WIDTH:
 		return
 	var thing := Thing.new()
