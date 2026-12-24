@@ -1,0 +1,25 @@
+{
+ "name": "tree_seedlings_cone_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2054,
+   "bytes": 99156
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 672,
+   "bytes": 37612
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 222,
+   "bytes": 14348
+  }
+ ],
+ "size_m": [
+  1.19,
+  1.09,
+  0.42
+ ]
+}

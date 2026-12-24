@@ -18,6 +18,8 @@ HOMES = [("coast_fishmonger", 41.2, -20.4, -90, QUAY), ("coast_quay_house", 42.0
          ("coast_quay_house_teal", -66.8, 36.0, 90, 13.0), ("coast_boat_cabin_teal", -66.6, 11.4, 90, 13.0),
          ("coast_house_teal", -81.0, 7.4, 90, 16.25), ("coast_house_teal_long", -80.6, 26.6, 90, 16.25)]
 ROOM = dict(coast_fishmonger=5.4, coast_tide_tower=4.6)
+ROOM_LAND = dict(coast_wreck=5.5, coast_strata=2.4, coast_poolslab=2.4, coast_paving=1.8, coast_ropefence=1.8, coast_fallen_light=3.8, coast_ruin_arch=3.0, coast_windpine=2.0,
+                 coast_shop_ropes=3.6, coast_shop_fish=3.6, coast_shop_sails=3.6, coast_shop_charts=3.6, coast_yard_winch=2.8, coast_yard_crates=2.6, coast_yard_nets=2.6, coast_alley_stoop=2.8)
 # le case un poco piu' grandi, come nel concept: presenza dal mare e stanze ampie per Wren
 HOME_SCALE = 1.2
 SCALE = dict(coast_tide_tower=1.12)
@@ -36,10 +38,105 @@ YARD = [("coast_drying_rack", 44.4, -12.2, 90), ("coast_drying_rack", 37.4, 19.0
         ("coast_fish_stall", 40.4, -14.6, -90), ("coast_shell_stall", 40.5, -2.0, -90), ("coast_clay_oven", 43.4, -16.8, -60), ("coast_salt_mats", 38.0, 22.4, 30), ("coast_jar_cluster", 45.4, 18.0, -40),
         ("coast_signal_post", 37.0, 25.2, 0), ("coast_brazier", 41.4, -8.0, 0), ("coast_sea_chest", 37.6, -19.4, -80), ("coast_awning", 40.0, -24.2, -90),
         ("coast_fish_stall", -62.6, 33.4, 90), ("coast_shell_stall", -63.0, 11.6, 70), ("coast_awning", -70.0, 27.0, 90), ("coast_brazier", -61.6, 19.0, 0), ("coast_sea_chest", -72.4, 23.2, 60),
-        ("coast_jar_cluster", -60.0, 27.6, 0), ("coast_salt_mats", -64.6, 24.4, -20)]
+        ("coast_jar_cluster", -60.0, 27.6, 0), ("coast_salt_mats", -64.6, 24.4, -20),
+        # macchine della PR 665: la vasca del sale accanto al porto
+        ("coast_salt_trough", 40.4, 9.0, -90)]
 GOODS = [("barrel", 37.6, -10.2), ("barrel", 38.2, -10.9), ("crate_empty", 38.4, -9.4), ("sack_pile", 43.6, -10.6), ("barrel_water", 37.4, 17.9), ("crate_empty", 37.2, 6.4), ("basket", 38.2, 6.0), ("barrel", 51.6, -10.2), ("basket", 51.8, -27.0),
          ("crate_empty", 46.4, -35.0), ("barrel", 46.9, 21.3), ("basket", 59.2, -25.4), ("barrel_water", 50.8, 6.6), ("bench", 66.6, -2.2), ("sack_pile", 64.4, 4.0), ("barrel", -62.0, 41.6), ("crate_empty", -61.6, 15.6), ("basket", -61.4, 7.6),
          ("bench", -77.2, 20.4), ("barrel", -77.6, 1.4), ("crate_apples", -78.0, 31.6), ("sack_pile", -71.8, 28.0), ("barrel", 9.0, 119.4), ("basket", 41.0, 3.2)]
+# paesaggio delle tavole 154-159 (coast_land.py): relitto, ancore, faro caduto, arco, legni e pini piegati dal vento. pezzo, x, z, yaw, affondo, scala
+LAND = [("coast_wreck", 17.0, 45.0, 40, -0.3, 1.0), ("coast_fallen_light", -49.5, -27.0, 62, 0.4, 1.1), ("coast_ruin_arch", -40.0, 50.0, 100, 0.0, 1.15), ("coast_anchors", 21.5, 33.0, -35, 0.1, 1.0), ("coast_anchors", -50.5, 61.0, 130, 0.15, 0.85),
+        ("coast_driftlog", -45.0, 74.0, 40, 0.05, 1.0), ("coast_driftlog", 27.0, 84.0, -65, 0.05, 1.2), ("coast_driftlog", -20.0, 56.5, 8, 0.1, 0.9), ("coast_driftlog", 22.0, -50.0, 100, 0.05, 1.0), ("coast_driftlog", -50.0, -18.0, -20, 0.08, 1.15),
+        ("coast_driftroot", -52.0, 90.0, 0, 0.1, 1.0), ("coast_driftroot", 20.0, 71.0, 150, 0.15, 0.8), ("coast_driftroot", -55.0, -34.0, 70, 0.1, 1.2),
+        ("coast_stump", -62.0, 108.0, 20, 0.08, 1.0), ("coast_stump", 40.0, 70.0, 200, 0.08, 0.9), ("coast_stump", -68.0, 57.0, 130, 0.08, 1.1),
+        ("coast_windpine", -80.0, 60.0, 15, 0.1, 1.15), ("coast_windpine", -68.0, 92.0, -30, 0.1, 0.95), ("coast_windpine", 47.0, 66.0, 160, 0.1, 1.2), ("coast_windpine", 52.0, 104.0, 200, 0.1, 1.0), ("coast_windpine", -71.0, 130.0, 40, 0.1, 1.3)]
+
+# tavole 154 e 159 (coast_rocks.py): sentiero con la corda e le lastre, rocce a strati, pozze e massi
+LAND += [("coast_ropefence", 34.7, 89.6, -70, 0.0, 1.0),
+         ("coast_ropefence", 35.9, 92.8, -70, 0.0, 1.0),
+         ("coast_ropefence", 37.0, 96.0, -70, 0.0, 1.0),
+         ("coast_ropefence", 38.2, 99.2, -70, 0.0, 1.0),
+         ("coast_ropefence", 39.3, 102.4, -70, 0.0, 1.0),
+         ("coast_ropefence", 40.5, 105.6, -70, 0.0, 1.0),
+         ("coast_paving", 29.6, 66.7, -72, 0.0, 1.0),
+         ("coast_paving", 30.6, 69.8, -72, 0.0, 1.0),
+         ("coast_paving", 31.6, 72.8, -72, 0.0, 1.0),
+         ("coast_paving", 34.0, 80.0, -72, 0.0, 1.0),
+         ("coast_paving", 9.2, 65.1, 162, 0.0, 1.0),
+         ("coast_paving", 6.1, 64.0, 162, 0.0, 1.0),
+         ("coast_paving", -14.0, 60.3, -171, 0.0, 1.0),
+         ("coast_paving", -17.1, 60.9, -171, 0.0, 1.0),
+         ("coast_paving", -20.3, 61.4, -171, 0.0, 1.0),
+         ("coast_strata", -54.0, 80.0, 30, 0.1, 1.2),
+         ("coast_strata", 42.0, 96.0, 200, 0.1, 1.0),
+         ("coast_strata", -46.0, -47.0, 110, 0.3, 1.35),
+         ("coast_poolslab", -30.0, 66.8, 10, 0.2, 1.0),
+         ("coast_poolslab", 23.0, 92.0, 75, 0.2, 1.1),
+         ("coast_poolslab", -44.0, 96.0, 140, 0.12, 1.0),
+         ("coast_boulders", -48.0, 67.0, 0, 0.1, 1.0),
+         ("coast_boulders", 31.0, 54.0, 120, 0.1, 0.8),
+         ("coast_boulders", -60.0, 120.0, 210, 0.1, 1.3),
+         ("coast_boulders", 30.0, 100.0, 60, 0.1, 1.1),
+         ("coast_shore_prows", 20.0, 55.0, -15, 0.12, 1.0)]
+
+# tavole di dettaglio (PR 668): negozi, angoli, strumenti, muri e piante di porto e centro (tools/blender/village_kit/detail_*.py)
+LAND += [("coast_shop_ropes", 42, 35, -90, 0.04, 1.0),
+         ("coast_shop_fish", 42, 43.2, -90, 0.04, 1.0),
+         ("coast_yard_winch", 42.6, 52.5, -90, 0.04, 1.0),
+         ("coast_yard_crates", 38, 58, -70, 0.04, 1.0),
+         ("coast_yard_nets", 45, 62.5, -90, 0.04, 1.0),
+         ("coast_tool_buoypole", 36.6, 33, -90, 0.04, 1.0),
+         ("coast_tool_anchor", 37.6, 30.4, -40, 0.04, 1.0),
+         ("coast_tool_hook", 38.2, 35.2, -90, 0.04, 1.0),
+         ("coast_tool_lantern", 38.6, 36.8, -90, 0.04, 1.0),
+         ("coast_tool_rod", 38.2, 38.8, -90, 0.04, 1.0),
+         ("coast_tool_fishbasket", 38.4, 42, -70, 0.04, 1.0),
+         ("coast_tool_fid", 38.6, 43.6, -90, 0.04, 1.0),
+         ("coast_tool_spyglass", 38.6, 45, -60, 0.04, 1.0),
+         ("coast_tool_net", 38.2, 46.8, -90, 0.04, 1.0),
+         ("coast_tool_trap", 37, 48.6, 20, 0.04, 1.0),
+         ("coast_tool_harpoon", 46.2, 39, -90, 0.04, 1.0),
+         ("coast_tool_oars", 36.4, 43, -90, 0.04, 1.0),
+         ("coast_tool_tarpot", 36.8, 53, 0, 0.04, 1.0),
+         ("coast_tool_pulley", 39.2, 55.2, 30, 0.04, 1.0),
+         ("coast_tool_mallet", 44.4, 48.2, -90, 0.04, 1.0),
+         ("coast_tool_saltrake", 43.6, 68.6, -120, 0.04, 1.0),
+         ("coast_wall_ropefence", 35.8, 62, -90, 0.04, 1.0),
+         ("coast_wall_quay", 39, 66.5, -90, 0.04, 1.0),
+         ("coast_wall_stonestair", 39.5, 73, 0, 0.04, 1.0),
+         ("coast_wall_rockstair", 45.5, 57.5, -90, 0.04, 1.0),
+         ("coast_wall_hangingbox", 46, 47.6, -90, 0.04, 1.0),
+         ("coast_wall_pierposts", 34.6, 56.5, 0, 0.04, 1.0),
+         ("coast_wall_slateroof", 45.5, 72, -90, 0.04, 1.0),
+         ("coast_plant_lemon", 45.8, 31.5, 0, 0.04, 1.0),
+         ("coast_plant_rosemary", 46, 35, 0, 0.04, 1.0),
+         ("coast_plant_thrift", 38.4, 31.8, 0, 0.04, 1.0),
+         ("coast_shop_sails", -71, 49, 90, 0.04, 1.0),
+         ("coast_shop_charts", -71.2, 57, 90, 0.04, 1.0),
+         ("coast_wall_door", -66, 64, -90, 0.04, 1.0),
+         ("coast_wall_porthole", -66, 67.6, -90, 0.04, 1.0),
+         ("coast_wall_plaster", -72, 64, 90, 0.04, 1.0),
+         ("coast_wall_plank", -72, 67.6, 90, 0.04, 1.0),
+         ("coast_alley_stoop", -72.2, 72, 90, 0.04, 1.0),
+         ("coast_alley_laundry", -69, 65.8, 0, 0.04, 1.0),
+         ("coast_alley_ladder", -71.3, 68, 90, 0.04, 1.0),
+         ("coast_wall_tileroof", -72, 77, 90, 0.04, 1.0),
+         ("coast_paving", -69, 62, 90, 0.0, 1.0), ("coast_paving", -69, 65, 90, 0.0, 1.0), ("coast_paving", -69, 68, 90, 0.0, 1.0), ("coast_paving", -69, 71, 90, 0.0, 1.0),
+         # il vicolo: volumi coperti dietro le facciate, cosi' sono case e non pannelli
+         ("coast_wall_slateroof", -73.7, 64, 90, 0.04, 1.0),
+         ("coast_wall_tileroof", -73.6, 67.7, 90, 0.04, 1.0),
+         ("coast_wall_tileroof", -64.6, 64, -90, 0.04, 1.0),
+         ("coast_wall_slateroof", -64.5, 67.7, -90, 0.04, 1.0),
+         ("coast_plant_bougainvillea", -65.8, 60.4, -90, 0.04, 1.0),
+         ("coast_plant_lemon", -70.6, 62, 90, 0.04, 1.0),
+         ("coast_plant_vegbed", -76.5, 64, 0, 0.04, 1.0),
+         ("coast_plant_ivybeam", -66.2, 71.6, -90, 0.04, 1.0),
+         ("coast_plant_thrift", -66.2, 52, 0, 0.04, 1.0),
+         ("coast_plant_rosemary", -66.6, 54, 0, 0.04, 1.0),
+         ("coast_plant_thrift", -65.6, 73.6, 40, 0.04, 1.0),
+         ("coast_plant_rosemary", -75.4, 59, 80, 0.04, 1.0),
+         ("coast_tool_oars", -66.4, 46, 90, 0.04, 1.0),
+         ("coast_tool_saltrake", -66.2, 57.5, 90, 0.04, 1.0)]
 
 
 def dense(points, step=1.0):
@@ -117,6 +214,10 @@ def objects(ground, field, paths):
         put("marsh_pier_4", x, hz, 90, SEA - 0.1, zone="hut")
     taken.append((hx, hz, 7))
 
+    for kind, x, z, yaw, sunk, size in LAND:
+        put(kind, x, z, yaw, ground(x, z) - sunk * size, size, zone="shore")
+        taken.append((x, z, ROOM_LAND.get(kind, 1.4) * size))
+
     def scatter(kinds, count, room, sizes, test, path=1.6, zone="shore", sunk=0.1, area=250):
         done = tries = 0
         while done < count and tries < 12000:
@@ -138,6 +239,16 @@ def objects(ground, field, paths):
     scatter(["mountain_gorge_rock_a", "mountain_gorge_rock_b"], 90, 2.0, (0.6, 1.7), reef, 0.0, "reef", 0.2)
     terraces.objects(put)
     scatter(["basket", "barrel", "crate_empty"], 34, 0.7, (0.9, 1.1), lambda p: sand(p) and near(p), 0.8, sunk=0.05)
+    # piante di costa sulle due rive vicine al paese, alghe sulla battigia e anemoni nelle pozze
+    coast = lambda p: abs(p[0]) < 90 and -75 < p[1] < 135
+    dry = lambda p: coast(p) and 10.35 < ground(*p) < 14.5 and ((at("es", p) > 0 and at("ec", p) <= 0) or (at("ws", p) > 0 and at("wc", p) <= 0))
+    tide = lambda p, a, b: coast(p) and a < ground(*p) < b
+    scatter(["coast_thrift"], 70, 0.5, (0.7, 1.3), dry, 0.7, "plants", 0.03, 140)
+    scatter(["coast_succulent"], 45, 0.5, (0.7, 1.3), dry, 0.7, "plants", 0.03, 140)
+    scatter(["coast_lavender"], 55, 0.5, (0.8, 1.3), lambda p: dry(p) and ground(*p) > 11.2, 0.7, "plants", 0.03, 140)
+    scatter(["coast_kelp"], 90, 0.5, (0.6, 1.4), lambda p: tide(p, 9.75, 10.45), 0.4, "plants", 0.02, 140)
+    scatter(["coast_corals"], 36, 0.8, (0.7, 1.2), lambda p: tide(p, 9.7, 10.4), 0.8, "plants", 0.03, 140)
+    scatter(["coast_anemones"], 40, 0.6, (0.7, 1.2), lambda p: tide(p, 9.55, 10.05), 0.6, "plants", 0.03, 140)
     return out
 
 

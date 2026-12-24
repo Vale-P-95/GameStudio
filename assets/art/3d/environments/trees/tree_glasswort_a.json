@@ -1,0 +1,25 @@
+{
+ "name": "tree_glasswort_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2456,
+   "bytes": 103156
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 544,
+   "bytes": 25072
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 204,
+   "bytes": 10788
+  }
+ ],
+ "size_m": [
+  1.39,
+  0.76,
+  0.6
+ ]
+}

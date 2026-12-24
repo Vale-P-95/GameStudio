@@ -1,0 +1,25 @@
+{
+ "name": "tree_myrtle_a",
+ "lods": [
+  {
+   "bark_tris": 840,
+   "leaf_tris": 952,
+   "bytes": 80432
+  },
+  {
+   "bark_tris": 252,
+   "leaf_tris": 252,
+   "bytes": 29568
+  },
+  {
+   "bark_tris": 84,
+   "leaf_tris": 112,
+   "bytes": 13712
+  }
+ ],
+ "size_m": [
+  1.38,
+  1.31,
+  1.12
+ ]
+}

@@ -6,6 +6,8 @@ extends StillmereWorld
 
 ## In the hull of the rowboat north of the Lee Harbour (S-PP3).
 const CAULKER_SPOT := Vector3(24.8, 10.5, 3.0)
+## The moon mirror stands on top of the Pine Spur, looking over the whole strait.
+const MIRROR_SPOT := Vector2(42.4, -61.0)
 const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
 const TERRACE_LIFT := preload("res://src/levels/narrows/terrace_lift.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
@@ -164,6 +166,11 @@ func _build_level_content() -> void:
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
+	var mirror := Machine.create("coast_moon_mirror", "narrows_mirror")
+	mirror.position = Vector3(
+		MIRROR_SPOT.x, height_at.call(MIRROR_SPOT.x, MIRROR_SPOT.y), MIRROR_SPOT.y
+	)
+	add_child(mirror)
 	VillageLights.build(objects, layout.data, height_at)
 	var caulker := LittleDweller.create("klabautermann", CAULKER_SPOT, -54.0)
 	caulker.night_only = true

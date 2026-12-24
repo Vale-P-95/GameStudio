@@ -1094,6 +1094,14 @@
    "y": 13.01
   },
   {
+   "k": "coast_salt_trough",
+   "x": 40.4,
+   "z": 9.0,
+   "yaw": -90.0,
+   "zone": "harbour",
+   "y": 12.59
+  },
+  {
    "k": "barrel",
    "x": 37.6,
    "z": -10.2,
@@ -1419,6 +1427,874 @@
    "yaw": 90.0,
    "zone": "hut",
    "y": 9.9
+  },
+  {
+   "k": "coast_wreck",
+   "x": 17.0,
+   "z": 45.0,
+   "yaw": 40.0,
+   "zone": "shore",
+   "y": 10.22
+  },
+  {
+   "k": "coast_fallen_light",
+   "x": -49.5,
+   "z": -27.0,
+   "yaw": 62.0,
+   "zone": "shore",
+   "y": 9.69,
+   "s": 1.1
+  },
+  {
+   "k": "coast_ruin_arch",
+   "x": -40.0,
+   "z": 50.0,
+   "yaw": 100.0,
+   "zone": "shore",
+   "y": 9.88,
+   "s": 1.15
+  },
+  {
+   "k": "coast_anchors",
+   "x": 21.5,
+   "z": 33.0,
+   "yaw": -35.0,
+   "zone": "shore",
+   "y": 10.09
+  },
+  {
+   "k": "coast_anchors",
+   "x": -50.5,
+   "z": 61.0,
+   "yaw": 130.0,
+   "zone": "shore",
+   "y": 10.0,
+   "s": 0.85
+  },
+  {
+   "k": "coast_driftlog",
+   "x": -45.0,
+   "z": 74.0,
+   "yaw": 40.0,
+   "zone": "shore",
+   "y": 10.52
+  },
+  {
+   "k": "coast_driftlog",
+   "x": 27.0,
+   "z": 84.0,
+   "yaw": -65.0,
+   "zone": "shore",
+   "y": 10.29,
+   "s": 1.2
+  },
+  {
+   "k": "coast_driftlog",
+   "x": -20.0,
+   "z": 56.5,
+   "yaw": 8.0,
+   "zone": "shore",
+   "y": 10.27,
+   "s": 0.9
+  },
+  {
+   "k": "coast_driftlog",
+   "x": 22.0,
+   "z": -50.0,
+   "yaw": 100.0,
+   "zone": "shore",
+   "y": 9.58
+  },
+  {
+   "k": "coast_driftlog",
+   "x": -50.0,
+   "z": -18.0,
+   "yaw": -20.0,
+   "zone": "shore",
+   "y": 9.77,
+   "s": 1.15
+  },
+  {
+   "k": "coast_driftroot",
+   "x": -52.0,
+   "z": 90.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 10.23
+  },
+  {
+   "k": "coast_driftroot",
+   "x": 20.0,
+   "z": 71.0,
+   "yaw": 150.0,
+   "zone": "shore",
+   "y": 10.42,
+   "s": 0.8
+  },
+  {
+   "k": "coast_driftroot",
+   "x": -55.0,
+   "z": -34.0,
+   "yaw": 70.0,
+   "zone": "shore",
+   "y": 10.32,
+   "s": 1.2
+  },
+  {
+   "k": "coast_stump",
+   "x": -62.0,
+   "z": 108.0,
+   "yaw": 20.0,
+   "zone": "shore",
+   "y": 10.63
+  },
+  {
+   "k": "coast_stump",
+   "x": 40.0,
+   "z": 70.0,
+   "yaw": 200.0,
+   "zone": "shore",
+   "y": 11.21,
+   "s": 0.9
+  },
+  {
+   "k": "coast_stump",
+   "x": -68.0,
+   "z": 57.0,
+   "yaw": 130.0,
+   "zone": "shore",
+   "y": 11.52,
+   "s": 1.1
+  },
+  {
+   "k": "coast_windpine",
+   "x": -80.0,
+   "z": 60.0,
+   "yaw": 15.0,
+   "zone": "shore",
+   "y": 12.55,
+   "s": 1.15
+  },
+  {
+   "k": "coast_windpine",
+   "x": -68.0,
+   "z": 92.0,
+   "yaw": -30.0,
+   "zone": "shore",
+   "y": 11.18,
+   "s": 0.95
+  },
+  {
+   "k": "coast_windpine",
+   "x": 47.0,
+   "z": 66.0,
+   "yaw": 160.0,
+   "zone": "shore",
+   "y": 11.78,
+   "s": 1.2
+  },
+  {
+   "k": "coast_windpine",
+   "x": 52.0,
+   "z": 104.0,
+   "yaw": 200.0,
+   "zone": "shore",
+   "y": 11.64
+  },
+  {
+   "k": "coast_windpine",
+   "x": -71.0,
+   "z": 130.0,
+   "yaw": 40.0,
+   "zone": "shore",
+   "y": 10.44,
+   "s": 1.3
+  },
+  {
+   "k": "coast_ropefence",
+   "x": 34.7,
+   "z": 89.6,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 11.28
+  },
+  {
+   "k": "coast_ropefence",
+   "x": 35.9,
+   "z": 92.8,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 11.36
+  },
+  {
+   "k": "coast_ropefence",
+   "x": 37.0,
+   "z": 96.0,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 11.24
+  },
+  {
+   "k": "coast_ropefence",
+   "x": 38.2,
+   "z": 99.2,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 11.07
+  },
+  {
+   "k": "coast_ropefence",
+   "x": 39.3,
+   "z": 102.4,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 11.44
+  },
+  {
+   "k": "coast_ropefence",
+   "x": 40.5,
+   "z": 105.6,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 11.5
+  },
+  {
+   "k": "coast_paving",
+   "x": 29.6,
+   "z": 66.7,
+   "yaw": -72.0,
+   "zone": "shore",
+   "y": 11.08
+  },
+  {
+   "k": "coast_paving",
+   "x": 30.6,
+   "z": 69.8,
+   "yaw": -72.0,
+   "zone": "shore",
+   "y": 11.16
+  },
+  {
+   "k": "coast_paving",
+   "x": 31.6,
+   "z": 72.8,
+   "yaw": -72.0,
+   "zone": "shore",
+   "y": 11.19
+  },
+  {
+   "k": "coast_paving",
+   "x": 34.0,
+   "z": 80.0,
+   "yaw": -72.0,
+   "zone": "shore",
+   "y": 11.25
+  },
+  {
+   "k": "coast_paving",
+   "x": 9.2,
+   "z": 65.1,
+   "yaw": 162.0,
+   "zone": "shore",
+   "y": 10.43
+  },
+  {
+   "k": "coast_paving",
+   "x": 6.1,
+   "z": 64.0,
+   "yaw": 162.0,
+   "zone": "shore",
+   "y": 10.3
+  },
+  {
+   "k": "coast_paving",
+   "x": -14.0,
+   "z": 60.3,
+   "yaw": -171.0,
+   "zone": "shore",
+   "y": 10.64
+  },
+  {
+   "k": "coast_paving",
+   "x": -17.1,
+   "z": 60.9,
+   "yaw": -171.0,
+   "zone": "shore",
+   "y": 10.47
+  },
+  {
+   "k": "coast_paving",
+   "x": -20.3,
+   "z": 61.4,
+   "yaw": -171.0,
+   "zone": "shore",
+   "y": 10.3
+  },
+  {
+   "k": "coast_strata",
+   "x": -54.0,
+   "z": 80.0,
+   "yaw": 30.0,
+   "zone": "shore",
+   "y": 10.36,
+   "s": 1.2
+  },
+  {
+   "k": "coast_strata",
+   "x": 42.0,
+   "z": 96.0,
+   "yaw": 200.0,
+   "zone": "shore",
+   "y": 10.59
+  },
+  {
+   "k": "coast_strata",
+   "x": -46.0,
+   "z": -47.0,
+   "yaw": 110.0,
+   "zone": "shore",
+   "y": 9.64,
+   "s": 1.35
+  },
+  {
+   "k": "coast_poolslab",
+   "x": -30.0,
+   "z": 66.8,
+   "yaw": 10.0,
+   "zone": "shore",
+   "y": 10.11
+  },
+  {
+   "k": "coast_poolslab",
+   "x": 23.0,
+   "z": 92.0,
+   "yaw": 75.0,
+   "zone": "shore",
+   "y": 9.98,
+   "s": 1.1
+  },
+  {
+   "k": "coast_poolslab",
+   "x": -44.0,
+   "z": 96.0,
+   "yaw": 140.0,
+   "zone": "shore",
+   "y": 9.7
+  },
+  {
+   "k": "coast_boulders",
+   "x": -48.0,
+   "z": 67.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 10.49
+  },
+  {
+   "k": "coast_boulders",
+   "x": 31.0,
+   "z": 54.0,
+   "yaw": 120.0,
+   "zone": "shore",
+   "y": 10.58,
+   "s": 0.8
+  },
+  {
+   "k": "coast_boulders",
+   "x": -60.0,
+   "z": 120.0,
+   "yaw": 210.0,
+   "zone": "shore",
+   "y": 10.29,
+   "s": 1.3
+  },
+  {
+   "k": "coast_boulders",
+   "x": 30.0,
+   "z": 100.0,
+   "yaw": 60.0,
+   "zone": "shore",
+   "y": 10.11,
+   "s": 1.1
+  },
+  {
+   "k": "coast_shore_prows",
+   "x": 20.0,
+   "z": 55.0,
+   "yaw": -15.0,
+   "zone": "shore",
+   "y": 10.15
+  },
+  {
+   "k": "coast_shop_ropes",
+   "x": 42.0,
+   "z": 35.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.44
+  },
+  {
+   "k": "coast_shop_fish",
+   "x": 42.0,
+   "z": 43.2,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.41
+  },
+  {
+   "k": "coast_yard_winch",
+   "x": 42.6,
+   "z": 52.5,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.24
+  },
+  {
+   "k": "coast_yard_crates",
+   "x": 38.0,
+   "z": 58.0,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 11.03
+  },
+  {
+   "k": "coast_yard_nets",
+   "x": 45.0,
+   "z": 62.5,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.67
+  },
+  {
+   "k": "coast_tool_buoypole",
+   "x": 36.6,
+   "z": 33.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.26
+  },
+  {
+   "k": "coast_tool_anchor",
+   "x": 37.6,
+   "z": 30.4,
+   "yaw": -40.0,
+   "zone": "shore",
+   "y": 10.59
+  },
+  {
+   "k": "coast_tool_hook",
+   "x": 38.2,
+   "z": 35.2,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.62
+  },
+  {
+   "k": "coast_tool_lantern",
+   "x": 38.6,
+   "z": 36.8,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.78
+  },
+  {
+   "k": "coast_tool_rod",
+   "x": 38.2,
+   "z": 38.8,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.71
+  },
+  {
+   "k": "coast_tool_fishbasket",
+   "x": 38.4,
+   "z": 42.0,
+   "yaw": -70.0,
+   "zone": "shore",
+   "y": 10.93
+  },
+  {
+   "k": "coast_tool_fid",
+   "x": 38.6,
+   "z": 43.6,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.92
+  },
+  {
+   "k": "coast_tool_spyglass",
+   "x": 38.6,
+   "z": 45.0,
+   "yaw": -60.0,
+   "zone": "shore",
+   "y": 10.73
+  },
+  {
+   "k": "coast_tool_net",
+   "x": 38.2,
+   "z": 46.8,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.38
+  },
+  {
+   "k": "coast_tool_trap",
+   "x": 37.0,
+   "z": 48.6,
+   "yaw": 20.0,
+   "zone": "shore",
+   "y": 10.29
+  },
+  {
+   "k": "coast_tool_harpoon",
+   "x": 46.2,
+   "z": 39.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.78
+  },
+  {
+   "k": "coast_tool_oars",
+   "x": 36.4,
+   "z": 43.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.13
+  },
+  {
+   "k": "coast_tool_tarpot",
+   "x": 36.8,
+   "z": 53.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 10.78
+  },
+  {
+   "k": "coast_tool_pulley",
+   "x": 39.2,
+   "z": 55.2,
+   "yaw": 30.0,
+   "zone": "shore",
+   "y": 10.72
+  },
+  {
+   "k": "coast_tool_mallet",
+   "x": 44.4,
+   "z": 48.2,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.57
+  },
+  {
+   "k": "coast_tool_saltrake",
+   "x": 43.6,
+   "z": 68.6,
+   "yaw": -120.0,
+   "zone": "shore",
+   "y": 11.57
+  },
+  {
+   "k": "coast_wall_ropefence",
+   "x": 35.8,
+   "z": 62.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 10.85
+  },
+  {
+   "k": "coast_wall_quay",
+   "x": 39.0,
+   "z": 66.5,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.15
+  },
+  {
+   "k": "coast_wall_stonestair",
+   "x": 39.5,
+   "z": 73.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 11.21
+  },
+  {
+   "k": "coast_wall_rockstair",
+   "x": 45.5,
+   "z": 57.5,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.69
+  },
+  {
+   "k": "coast_wall_hangingbox",
+   "x": 46.0,
+   "z": 47.6,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.76
+  },
+  {
+   "k": "coast_wall_pierposts",
+   "x": 34.6,
+   "z": 56.5,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 10.73
+  },
+  {
+   "k": "coast_wall_slateroof",
+   "x": 45.5,
+   "z": 72.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.76
+  },
+  {
+   "k": "coast_plant_lemon",
+   "x": 45.8,
+   "z": 31.5,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 11.79
+  },
+  {
+   "k": "coast_plant_rosemary",
+   "x": 46.0,
+   "z": 35.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 11.77
+  },
+  {
+   "k": "coast_plant_thrift",
+   "x": 38.4,
+   "z": 31.8,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 10.66
+  },
+  {
+   "k": "coast_shop_sails",
+   "x": -71.0,
+   "z": 49.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.82
+  },
+  {
+   "k": "coast_shop_charts",
+   "x": -71.2,
+   "z": 57.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.84
+  },
+  {
+   "k": "coast_wall_door",
+   "x": -66.0,
+   "z": 64.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.45
+  },
+  {
+   "k": "coast_wall_porthole",
+   "x": -66.0,
+   "z": 67.6,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.52
+  },
+  {
+   "k": "coast_wall_plaster",
+   "x": -72.0,
+   "z": 64.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.96
+  },
+  {
+   "k": "coast_wall_plank",
+   "x": -72.0,
+   "z": 67.6,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 12.03
+  },
+  {
+   "k": "coast_alley_stoop",
+   "x": -72.2,
+   "z": 72.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 12.1
+  },
+  {
+   "k": "coast_alley_laundry",
+   "x": -69.0,
+   "z": 65.8,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 11.73
+  },
+  {
+   "k": "coast_alley_ladder",
+   "x": -71.3,
+   "z": 68.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.97
+  },
+  {
+   "k": "coast_wall_tileroof",
+   "x": -72.0,
+   "z": 77.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.89
+  },
+  {
+   "k": "coast_paving",
+   "x": -69.0,
+   "z": 62.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.71
+  },
+  {
+   "k": "coast_paving",
+   "x": -69.0,
+   "z": 65.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.75
+  },
+  {
+   "k": "coast_paving",
+   "x": -69.0,
+   "z": 68.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.81
+  },
+  {
+   "k": "coast_paving",
+   "x": -69.0,
+   "z": 71.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.88
+  },
+  {
+   "k": "coast_wall_slateroof",
+   "x": -73.7,
+   "z": 64.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 12.11
+  },
+  {
+   "k": "coast_wall_tileroof",
+   "x": -73.6,
+   "z": 67.7,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 12.17
+  },
+  {
+   "k": "coast_wall_tileroof",
+   "x": -64.6,
+   "z": 64.0,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.33
+  },
+  {
+   "k": "coast_wall_slateroof",
+   "x": -64.5,
+   "z": 67.7,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.4
+  },
+  {
+   "k": "coast_plant_bougainvillea",
+   "x": -65.8,
+   "z": 60.4,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.4
+  },
+  {
+   "k": "coast_plant_lemon",
+   "x": -70.6,
+   "z": 62.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.81
+  },
+  {
+   "k": "coast_plant_vegbed",
+   "x": -76.5,
+   "z": 64.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 12.35
+  },
+  {
+   "k": "coast_plant_ivybeam",
+   "x": -66.2,
+   "z": 71.6,
+   "yaw": -90.0,
+   "zone": "shore",
+   "y": 11.62
+  },
+  {
+   "k": "coast_plant_thrift",
+   "x": -66.2,
+   "z": 52.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 11.37
+  },
+  {
+   "k": "coast_plant_rosemary",
+   "x": -66.6,
+   "z": 54.0,
+   "yaw": 0.0,
+   "zone": "shore",
+   "y": 11.47
+  },
+  {
+   "k": "coast_plant_thrift",
+   "x": -65.6,
+   "z": 73.6,
+   "yaw": 40.0,
+   "zone": "shore",
+   "y": 11.5
+  },
+  {
+   "k": "coast_plant_rosemary",
+   "x": -75.4,
+   "z": 59.0,
+   "yaw": 80.0,
+   "zone": "shore",
+   "y": 12.21
+  },
+  {
+   "k": "coast_tool_oars",
+   "x": -66.4,
+   "z": 46.0,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 12.11
+  },
+  {
+   "k": "coast_tool_saltrake",
+   "x": -66.2,
+   "z": 57.5,
+   "yaw": 90.0,
+   "zone": "shore",
+   "y": 11.43
   },
   {
    "k": "mountain_gorge_rock_b",
@@ -2025,24 +2901,6 @@
   },
   {
    "k": "mountain_gorge_rock_b",
-   "x": -36.98,
-   "z": 47.76,
-   "yaw": 60.4,
-   "zone": "reef",
-   "y": 9.31,
-   "s": 0.63
-  },
-  {
-   "k": "mountain_gorge_rock_a",
-   "x": -38.24,
-   "z": 113.92,
-   "yaw": 285.0,
-   "zone": "reef",
-   "y": 6.95,
-   "s": 1.65
-  },
-  {
-   "k": "mountain_gorge_rock_a",
    "x": 11.22,
    "z": 83.9,
    "yaw": 35.5,
@@ -2079,24 +2937,6 @@
   },
   {
    "k": "mountain_gorge_rock_b",
-   "x": 9.59,
-   "z": 67.29,
-   "yaw": 114.1,
-   "zone": "reef",
-   "y": 10.29,
-   "s": 0.93
-  },
-  {
-   "k": "mountain_gorge_rock_a",
-   "x": 23.7,
-   "z": 117.82,
-   "yaw": 341.7,
-   "zone": "reef",
-   "y": 9.39,
-   "s": 0.99
-  },
-  {
-   "k": "mountain_gorge_rock_a",
    "x": 39.0,
    "z": 167.75,
    "yaw": 315.9,
@@ -2139,6 +2979,24 @@
    "zone": "reef",
    "y": 9.21,
    "s": 1.66
+  },
+  {
+   "k": "mountain_gorge_rock_a",
+   "x": -41.52,
+   "z": 110.29,
+   "yaw": 104.9,
+   "zone": "reef",
+   "y": 9.11,
+   "s": 1.18
+  },
+  {
+   "k": "mountain_gorge_rock_a",
+   "x": 11.4,
+   "z": 4.91,
+   "yaw": 1.1,
+   "zone": "reef",
+   "y": 8.68,
+   "s": 0.9
   },
   {
    "k": "mountain_gorge_rock_b",
@@ -2229,6 +3087,24 @@
    "zone": "reef",
    "y": 9.96,
    "s": 0.88
+  },
+  {
+   "k": "mountain_gorge_rock_b",
+   "x": -36.38,
+   "z": 101.01,
+   "yaw": 203.8,
+   "zone": "reef",
+   "y": 6.76,
+   "s": 1.19
+  },
+  {
+   "k": "mountain_gorge_rock_b",
+   "x": -48.46,
+   "z": 138.16,
+   "yaw": 121.5,
+   "zone": "reef",
+   "y": 9.36,
+   "s": 0.98
   },
   {
    "k": "coast_terrace_sail_loft",
@@ -3512,6 +4388,3030 @@
    "yaw": -122.0,
    "zone": "tree",
    "y": 45.01
+  },
+  {
+   "k": "coast_thrift",
+   "x": -45.48,
+   "z": 76.65,
+   "yaw": 326.3,
+   "zone": "plants",
+   "y": 10.44,
+   "s": 1.29
+  },
+  {
+   "k": "coast_thrift",
+   "x": 20.23,
+   "z": 60.78,
+   "yaw": 316.3,
+   "zone": "plants",
+   "y": 10.41,
+   "s": 0.85
+  },
+  {
+   "k": "coast_thrift",
+   "x": -76.81,
+   "z": 127.87,
+   "yaw": 186.6,
+   "zone": "plants",
+   "y": 11.52,
+   "s": 1.07
+  },
+  {
+   "k": "coast_thrift",
+   "x": 34.43,
+   "z": 70.11,
+   "yaw": 349.1,
+   "zone": "plants",
+   "y": 10.89,
+   "s": 0.9
+  },
+  {
+   "k": "coast_thrift",
+   "x": -60.94,
+   "z": -20.83,
+   "yaw": 114.5,
+   "zone": "plants",
+   "y": 10.49,
+   "s": 0.77
+  },
+  {
+   "k": "coast_thrift",
+   "x": -65.16,
+   "z": 2.57,
+   "yaw": 72.3,
+   "zone": "plants",
+   "y": 10.4,
+   "s": 1.05
+  },
+  {
+   "k": "coast_thrift",
+   "x": 29.81,
+   "z": 2.67,
+   "yaw": 149.0,
+   "zone": "plants",
+   "y": 10.56,
+   "s": 0.73
+  },
+  {
+   "k": "coast_thrift",
+   "x": -63.94,
+   "z": 75.63,
+   "yaw": 245.1,
+   "zone": "plants",
+   "y": 11.26,
+   "s": 0.71
+  },
+  {
+   "k": "coast_thrift",
+   "x": -71.0,
+   "z": 116.69,
+   "yaw": 332.5,
+   "zone": "plants",
+   "y": 11.27,
+   "s": 1.21
+  },
+  {
+   "k": "coast_thrift",
+   "x": 27.88,
+   "z": 78.32,
+   "yaw": 335.1,
+   "zone": "plants",
+   "y": 10.37,
+   "s": 0.81
+  },
+  {
+   "k": "coast_thrift",
+   "x": -72.76,
+   "z": -4.04,
+   "yaw": 357.6,
+   "zone": "plants",
+   "y": 12.48,
+   "s": 1.3
+  },
+  {
+   "k": "coast_thrift",
+   "x": 42.65,
+   "z": 87.31,
+   "yaw": 179.5,
+   "zone": "plants",
+   "y": 11.32,
+   "s": 1.25
+  },
+  {
+   "k": "coast_thrift",
+   "x": 53.04,
+   "z": 78.7,
+   "yaw": 26.8,
+   "zone": "plants",
+   "y": 12.32,
+   "s": 1.16
+  },
+  {
+   "k": "coast_thrift",
+   "x": 19.52,
+   "z": 59.44,
+   "yaw": 264.8,
+   "zone": "plants",
+   "y": 10.39,
+   "s": 1.03
+  },
+  {
+   "k": "coast_thrift",
+   "x": 34.59,
+   "z": 98.23,
+   "yaw": 170.9,
+   "zone": "plants",
+   "y": 10.53,
+   "s": 1.17
+  },
+  {
+   "k": "coast_thrift",
+   "x": 39.25,
+   "z": -36.89,
+   "yaw": 267.9,
+   "zone": "plants",
+   "y": 10.4,
+   "s": 0.71
+  },
+  {
+   "k": "coast_thrift",
+   "x": -68.39,
+   "z": 105.83,
+   "yaw": 139.9,
+   "zone": "plants",
+   "y": 10.57,
+   "s": 0.98
+  },
+  {
+   "k": "coast_thrift",
+   "x": -52.48,
+   "z": 70.92,
+   "yaw": 173.5,
+   "zone": "plants",
+   "y": 10.6,
+   "s": 1.0
+  },
+  {
+   "k": "coast_thrift",
+   "x": 38.17,
+   "z": 88.41,
+   "yaw": 166.2,
+   "zone": "plants",
+   "y": 11.29,
+   "s": 0.85
+  },
+  {
+   "k": "coast_thrift",
+   "x": -63.65,
+   "z": 129.56,
+   "yaw": 317.1,
+   "zone": "plants",
+   "y": 10.42,
+   "s": 1.25
+  },
+  {
+   "k": "coast_thrift",
+   "x": -76.15,
+   "z": 126.75,
+   "yaw": 51.3,
+   "zone": "plants",
+   "y": 11.48,
+   "s": 0.9
+  },
+  {
+   "k": "coast_thrift",
+   "x": -64.3,
+   "z": -23.57,
+   "yaw": 229.4,
+   "zone": "plants",
+   "y": 10.73,
+   "s": 1.12
+  },
+  {
+   "k": "coast_thrift",
+   "x": 55.37,
+   "z": 104.08,
+   "yaw": 255.8,
+   "zone": "plants",
+   "y": 11.99,
+   "s": 0.91
+  },
+  {
+   "k": "coast_thrift",
+   "x": -61.53,
+   "z": -27.36,
+   "yaw": 206.9,
+   "zone": "plants",
+   "y": 10.54,
+   "s": 1.08
+  },
+  {
+   "k": "coast_thrift",
+   "x": -52.62,
+   "z": -42.18,
+   "yaw": 319.0,
+   "zone": "plants",
+   "y": 10.4,
+   "s": 0.92
+  },
+  {
+   "k": "coast_thrift",
+   "x": -69.22,
+   "z": 118.47,
+   "yaw": 250.6,
+   "zone": "plants",
+   "y": 10.99,
+   "s": 0.81
+  },
+  {
+   "k": "coast_thrift",
+   "x": 58.26,
+   "z": 116.6,
+   "yaw": 244.4,
+   "zone": "plants",
+   "y": 11.66,
+   "s": 1.27
+  },
+  {
+   "k": "coast_thrift",
+   "x": -62.17,
+   "z": 82.02,
+   "yaw": 102.5,
+   "zone": "plants",
+   "y": 10.44,
+   "s": 1.02
+  },
+  {
+   "k": "coast_thrift",
+   "x": 44.54,
+   "z": 114.58,
+   "yaw": 155.2,
+   "zone": "plants",
+   "y": 11.64,
+   "s": 0.82
+  },
+  {
+   "k": "coast_thrift",
+   "x": -76.26,
+   "z": 77.35,
+   "yaw": 3.9,
+   "zone": "plants",
+   "y": 12.27,
+   "s": 1.01
+  },
+  {
+   "k": "coast_thrift",
+   "x": 46.06,
+   "z": 76.12,
+   "yaw": 83.9,
+   "zone": "plants",
+   "y": 11.75,
+   "s": 1.07
+  },
+  {
+   "k": "coast_thrift",
+   "x": 35.63,
+   "z": 76.74,
+   "yaw": 320.6,
+   "zone": "plants",
+   "y": 11.1,
+   "s": 0.73
+  },
+  {
+   "k": "coast_thrift",
+   "x": 44.25,
+   "z": 77.11,
+   "yaw": 6.1,
+   "zone": "plants",
+   "y": 11.58,
+   "s": 1.2
+  },
+  {
+   "k": "coast_thrift",
+   "x": 48.39,
+   "z": 53.16,
+   "yaw": 90.9,
+   "zone": "plants",
+   "y": 12.31,
+   "s": 1.16
+  },
+  {
+   "k": "coast_thrift",
+   "x": 53.66,
+   "z": 74.22,
+   "yaw": 70.4,
+   "zone": "plants",
+   "y": 12.41,
+   "s": 0.88
+  },
+  {
+   "k": "coast_thrift",
+   "x": -50.21,
+   "z": 65.44,
+   "yaw": 147.8,
+   "zone": "plants",
+   "y": 10.47,
+   "s": 0.7
+  },
+  {
+   "k": "coast_thrift",
+   "x": 31.89,
+   "z": 78.01,
+   "yaw": 196.7,
+   "zone": "plants",
+   "y": 11.2,
+   "s": 1.02
+  },
+  {
+   "k": "coast_thrift",
+   "x": -70.98,
+   "z": 99.48,
+   "yaw": 158.0,
+   "zone": "plants",
+   "y": 11.27,
+   "s": 1.11
+  },
+  {
+   "k": "coast_thrift",
+   "x": 32.55,
+   "z": -45.75,
+   "yaw": 312.2,
+   "zone": "plants",
+   "y": 10.32,
+   "s": 1.17
+  },
+  {
+   "k": "coast_thrift",
+   "x": 53.77,
+   "z": 99.62,
+   "yaw": 74.6,
+   "zone": "plants",
+   "y": 11.93,
+   "s": 1.18
+  },
+  {
+   "k": "coast_thrift",
+   "x": 61.83,
+   "z": 124.73,
+   "yaw": 98.3,
+   "zone": "plants",
+   "y": 11.71,
+   "s": 0.89
+  },
+  {
+   "k": "coast_thrift",
+   "x": -76.55,
+   "z": 91.71,
+   "yaw": 286.8,
+   "zone": "plants",
+   "y": 11.98,
+   "s": 0.97
+  },
+  {
+   "k": "coast_thrift",
+   "x": -60.37,
+   "z": 54.15,
+   "yaw": 159.2,
+   "zone": "plants",
+   "y": 10.97,
+   "s": 1.12
+  },
+  {
+   "k": "coast_thrift",
+   "x": -66.61,
+   "z": 129.58,
+   "yaw": 335.7,
+   "zone": "plants",
+   "y": 10.38,
+   "s": 0.85
+  },
+  {
+   "k": "coast_thrift",
+   "x": -74.44,
+   "z": 131.56,
+   "yaw": 217.4,
+   "zone": "plants",
+   "y": 10.77,
+   "s": 0.89
+  },
+  {
+   "k": "coast_thrift",
+   "x": 50.18,
+   "z": 75.05,
+   "yaw": 87.5,
+   "zone": "plants",
+   "y": 12.12,
+   "s": 0.81
+  },
+  {
+   "k": "coast_thrift",
+   "x": 40.02,
+   "z": 83.0,
+   "yaw": 13.2,
+   "zone": "plants",
+   "y": 11.13,
+   "s": 0.8
+  },
+  {
+   "k": "coast_thrift",
+   "x": -76.39,
+   "z": 67.12,
+   "yaw": 224.6,
+   "zone": "plants",
+   "y": 12.43,
+   "s": 0.72
+  },
+  {
+   "k": "coast_thrift",
+   "x": 45.34,
+   "z": 83.54,
+   "yaw": 241.6,
+   "zone": "plants",
+   "y": 11.68,
+   "s": 0.72
+  },
+  {
+   "k": "coast_thrift",
+   "x": 53.11,
+   "z": 88.17,
+   "yaw": 142.9,
+   "zone": "plants",
+   "y": 12.13,
+   "s": 0.95
+  },
+  {
+   "k": "coast_thrift",
+   "x": -79.56,
+   "z": 87.14,
+   "yaw": 259.2,
+   "zone": "plants",
+   "y": 12.3,
+   "s": 1.12
+  },
+  {
+   "k": "coast_thrift",
+   "x": 54.75,
+   "z": 76.66,
+   "yaw": 230.4,
+   "zone": "plants",
+   "y": 12.49,
+   "s": 0.75
+  },
+  {
+   "k": "coast_thrift",
+   "x": 55.93,
+   "z": 117.86,
+   "yaw": 338.8,
+   "zone": "plants",
+   "y": 11.44,
+   "s": 0.73
+  },
+  {
+   "k": "coast_thrift",
+   "x": -47.38,
+   "z": 61.79,
+   "yaw": 96.7,
+   "zone": "plants",
+   "y": 10.45,
+   "s": 0.83
+  },
+  {
+   "k": "coast_thrift",
+   "x": 68.11,
+   "z": 131.98,
+   "yaw": 318.4,
+   "zone": "plants",
+   "y": 12.14,
+   "s": 1.05
+  },
+  {
+   "k": "coast_thrift",
+   "x": 49.55,
+   "z": 83.37,
+   "yaw": 195.8,
+   "zone": "plants",
+   "y": 12.03,
+   "s": 0.74
+  },
+  {
+   "k": "coast_thrift",
+   "x": 63.94,
+   "z": 123.87,
+   "yaw": 310.7,
+   "zone": "plants",
+   "y": 11.91,
+   "s": 1.07
+  },
+  {
+   "k": "coast_thrift",
+   "x": -76.39,
+   "z": 80.67,
+   "yaw": 86.4,
+   "zone": "plants",
+   "y": 12.2,
+   "s": 0.92
+  },
+  {
+   "k": "coast_thrift",
+   "x": -62.35,
+   "z": 123.23,
+   "yaw": 353.1,
+   "zone": "plants",
+   "y": 10.5,
+   "s": 1.28
+  },
+  {
+   "k": "coast_thrift",
+   "x": -64.17,
+   "z": 81.73,
+   "yaw": 56.9,
+   "zone": "plants",
+   "y": 10.81,
+   "s": 0.88
+  },
+  {
+   "k": "coast_thrift",
+   "x": -68.59,
+   "z": 116.8,
+   "yaw": 13.1,
+   "zone": "plants",
+   "y": 10.97,
+   "s": 0.86
+  },
+  {
+   "k": "coast_thrift",
+   "x": 38.5,
+   "z": -37.14,
+   "yaw": 195.7,
+   "zone": "plants",
+   "y": 10.34,
+   "s": 0.92
+  },
+  {
+   "k": "coast_thrift",
+   "x": 58.57,
+   "z": 86.54,
+   "yaw": 143.7,
+   "zone": "plants",
+   "y": 13.17,
+   "s": 0.72
+  },
+  {
+   "k": "coast_thrift",
+   "x": -73.76,
+   "z": 116.9,
+   "yaw": 314.1,
+   "zone": "plants",
+   "y": 11.54,
+   "s": 0.81
+  },
+  {
+   "k": "coast_thrift",
+   "x": -65.02,
+   "z": 90.78,
+   "yaw": 204.9,
+   "zone": "plants",
+   "y": 10.63,
+   "s": 1.23
+  },
+  {
+   "k": "coast_thrift",
+   "x": 70.91,
+   "z": 128.06,
+   "yaw": 297.3,
+   "zone": "plants",
+   "y": 12.41,
+   "s": 0.9
+  },
+  {
+   "k": "coast_thrift",
+   "x": 56.8,
+   "z": 92.35,
+   "yaw": 165.0,
+   "zone": "plants",
+   "y": 12.32,
+   "s": 1.3
+  },
+  {
+   "k": "coast_thrift",
+   "x": -47.08,
+   "z": 64.45,
+   "yaw": 341.4,
+   "zone": "plants",
+   "y": 10.55,
+   "s": 1.22
+  },
+  {
+   "k": "coast_thrift",
+   "x": 37.95,
+   "z": 84.14,
+   "yaw": 281.5,
+   "zone": "plants",
+   "y": 11.23,
+   "s": 0.7
+  },
+  {
+   "k": "coast_thrift",
+   "x": 66.87,
+   "z": 121.54,
+   "yaw": 210.1,
+   "zone": "plants",
+   "y": 12.2,
+   "s": 1.06
+  },
+  {
+   "k": "coast_succulent",
+   "x": -75.9,
+   "z": 111.11,
+   "yaw": 38.9,
+   "zone": "plants",
+   "y": 11.8,
+   "s": 0.77
+  },
+  {
+   "k": "coast_succulent",
+   "x": 56.96,
+   "z": 94.66,
+   "yaw": 25.7,
+   "zone": "plants",
+   "y": 12.3,
+   "s": 0.81
+  },
+  {
+   "k": "coast_succulent",
+   "x": 42.77,
+   "z": 118.94,
+   "yaw": 227.8,
+   "zone": "plants",
+   "y": 10.46,
+   "s": 0.95
+  },
+  {
+   "k": "coast_succulent",
+   "x": 42.2,
+   "z": 92.81,
+   "yaw": 295.3,
+   "zone": "plants",
+   "y": 10.6,
+   "s": 1.23
+  },
+  {
+   "k": "coast_succulent",
+   "x": -72.71,
+   "z": 106.38,
+   "yaw": 68.9,
+   "zone": "plants",
+   "y": 11.53,
+   "s": 1.16
+  },
+  {
+   "k": "coast_succulent",
+   "x": 67.66,
+   "z": 121.91,
+   "yaw": 260.4,
+   "zone": "plants",
+   "y": 12.27,
+   "s": 0.73
+  },
+  {
+   "k": "coast_succulent",
+   "x": 66.38,
+   "z": 134.1,
+   "yaw": 227.1,
+   "zone": "plants",
+   "y": 11.99,
+   "s": 1.13
+  },
+  {
+   "k": "coast_succulent",
+   "x": -44.01,
+   "z": 79.36,
+   "yaw": 32.3,
+   "zone": "plants",
+   "y": 10.32,
+   "s": 0.94
+  },
+  {
+   "k": "coast_succulent",
+   "x": 49.83,
+   "z": 113.67,
+   "yaw": 14.7,
+   "zone": "plants",
+   "y": 10.86,
+   "s": 0.78
+  },
+  {
+   "k": "coast_succulent",
+   "x": -52.09,
+   "z": 65.79,
+   "yaw": 88.7,
+   "zone": "plants",
+   "y": 10.48,
+   "s": 0.84
+  },
+  {
+   "k": "coast_succulent",
+   "x": -75.33,
+   "z": 82.47,
+   "yaw": 15.4,
+   "zone": "plants",
+   "y": 12.06,
+   "s": 0.81
+  },
+  {
+   "k": "coast_succulent",
+   "x": -60.7,
+   "z": 75.12,
+   "yaw": 293.1,
+   "zone": "plants",
+   "y": 11.11,
+   "s": 0.98
+  },
+  {
+   "k": "coast_succulent",
+   "x": 65.18,
+   "z": 126.72,
+   "yaw": 145.0,
+   "zone": "plants",
+   "y": 11.95,
+   "s": 1.07
+  },
+  {
+   "k": "coast_succulent",
+   "x": 54.43,
+   "z": 113.24,
+   "yaw": 80.7,
+   "zone": "plants",
+   "y": 11.43,
+   "s": 1.18
+  },
+  {
+   "k": "coast_succulent",
+   "x": -58.95,
+   "z": 53.19,
+   "yaw": 49.8,
+   "zone": "plants",
+   "y": 10.86,
+   "s": 0.73
+  },
+  {
+   "k": "coast_succulent",
+   "x": 47.56,
+   "z": 52.36,
+   "yaw": 221.8,
+   "zone": "plants",
+   "y": 11.9,
+   "s": 0.71
+  },
+  {
+   "k": "coast_succulent",
+   "x": -49.41,
+   "z": 78.65,
+   "yaw": 335.1,
+   "zone": "plants",
+   "y": 10.39,
+   "s": 0.86
+  },
+  {
+   "k": "coast_succulent",
+   "x": 47.25,
+   "z": 73.77,
+   "yaw": 324.0,
+   "zone": "plants",
+   "y": 11.89,
+   "s": 1.04
+  },
+  {
+   "k": "coast_succulent",
+   "x": -67.13,
+   "z": 105.26,
+   "yaw": 140.5,
+   "zone": "plants",
+   "y": 10.51,
+   "s": 1.11
+  },
+  {
+   "k": "coast_succulent",
+   "x": -80.61,
+   "z": 94.85,
+   "yaw": 6.1,
+   "zone": "plants",
+   "y": 12.31,
+   "s": 0.85
+  },
+  {
+   "k": "coast_succulent",
+   "x": -67.2,
+   "z": 107.44,
+   "yaw": 44.4,
+   "zone": "plants",
+   "y": 10.7,
+   "s": 0.92
+  },
+  {
+   "k": "coast_succulent",
+   "x": -57.07,
+   "z": 73.51,
+   "yaw": 50.3,
+   "zone": "plants",
+   "y": 10.96,
+   "s": 0.99
+  },
+  {
+   "k": "coast_succulent",
+   "x": 66.09,
+   "z": 127.56,
+   "yaw": 209.3,
+   "zone": "plants",
+   "y": 12.01,
+   "s": 1.09
+  },
+  {
+   "k": "coast_succulent",
+   "x": -59.28,
+   "z": 80.59,
+   "yaw": 130.1,
+   "zone": "plants",
+   "y": 10.7,
+   "s": 1.1
+  },
+  {
+   "k": "coast_succulent",
+   "x": -79.72,
+   "z": 56.49,
+   "yaw": 277.3,
+   "zone": "plants",
+   "y": 12.59,
+   "s": 1.18
+  },
+  {
+   "k": "coast_succulent",
+   "x": -81.61,
+   "z": 110.3,
+   "yaw": 160.8,
+   "zone": "plants",
+   "y": 12.29,
+   "s": 0.78
+  },
+  {
+   "k": "coast_succulent",
+   "x": -59.06,
+   "z": 67.62,
+   "yaw": 171.5,
+   "zone": "plants",
+   "y": 10.96,
+   "s": 0.99
+  },
+  {
+   "k": "coast_succulent",
+   "x": -77.83,
+   "z": 56.38,
+   "yaw": 148.4,
+   "zone": "plants",
+   "y": 12.45,
+   "s": 0.81
+  },
+  {
+   "k": "coast_succulent",
+   "x": 49.9,
+   "z": 108.18,
+   "yaw": 170.2,
+   "zone": "plants",
+   "y": 10.97,
+   "s": 1.0
+  },
+  {
+   "k": "coast_succulent",
+   "x": -79.45,
+   "z": 92.09,
+   "yaw": 11.2,
+   "zone": "plants",
+   "y": 12.22,
+   "s": 1.08
+  },
+  {
+   "k": "coast_succulent",
+   "x": 58.74,
+   "z": 90.71,
+   "yaw": 222.0,
+   "zone": "plants",
+   "y": 12.61,
+   "s": 1.01
+  },
+  {
+   "k": "coast_succulent",
+   "x": 36.48,
+   "z": 73.98,
+   "yaw": 92.4,
+   "zone": "plants",
+   "y": 10.96,
+   "s": 1.18
+  },
+  {
+   "k": "coast_succulent",
+   "x": -66.19,
+   "z": 127.4,
+   "yaw": 20.6,
+   "zone": "plants",
+   "y": 10.68,
+   "s": 0.73
+  },
+  {
+   "k": "coast_succulent",
+   "x": -72.5,
+   "z": 1.9,
+   "yaw": 344.1,
+   "zone": "plants",
+   "y": 12.11,
+   "s": 0.97
+  },
+  {
+   "k": "coast_succulent",
+   "x": 58.54,
+   "z": 122.54,
+   "yaw": 77.6,
+   "zone": "plants",
+   "y": 11.41,
+   "s": 1.0
+  },
+  {
+   "k": "coast_succulent",
+   "x": -84.04,
+   "z": 131.8,
+   "yaw": 22.5,
+   "zone": "plants",
+   "y": 12.0,
+   "s": 1.02
+  },
+  {
+   "k": "coast_succulent",
+   "x": 41.26,
+   "z": 74.05,
+   "yaw": 327.6,
+   "zone": "plants",
+   "y": 11.35,
+   "s": 0.94
+  },
+  {
+   "k": "coast_succulent",
+   "x": 50.38,
+   "z": 119.98,
+   "yaw": 288.5,
+   "zone": "plants",
+   "y": 11.76,
+   "s": 1.13
+  },
+  {
+   "k": "coast_succulent",
+   "x": 58.36,
+   "z": 129.72,
+   "yaw": 66.1,
+   "zone": "plants",
+   "y": 11.16,
+   "s": 1.1
+  },
+  {
+   "k": "coast_succulent",
+   "x": -64.25,
+   "z": 123.98,
+   "yaw": 60.9,
+   "zone": "plants",
+   "y": 10.67,
+   "s": 0.84
+  },
+  {
+   "k": "coast_succulent",
+   "x": 58.91,
+   "z": 97.9,
+   "yaw": 10.2,
+   "zone": "plants",
+   "y": 12.42,
+   "s": 0.74
+  },
+  {
+   "k": "coast_succulent",
+   "x": 57.41,
+   "z": 95.7,
+   "yaw": 313.7,
+   "zone": "plants",
+   "y": 12.32,
+   "s": 0.76
+  },
+  {
+   "k": "coast_succulent",
+   "x": -63.67,
+   "z": 42.73,
+   "yaw": 40.9,
+   "zone": "plants",
+   "y": 12.98,
+   "s": 0.85
+  },
+  {
+   "k": "coast_succulent",
+   "x": 26.76,
+   "z": 68.94,
+   "yaw": 67.9,
+   "zone": "plants",
+   "y": 10.77,
+   "s": 0.74
+  },
+  {
+   "k": "coast_succulent",
+   "x": -48.53,
+   "z": 77.19,
+   "yaw": 260.3,
+   "zone": "plants",
+   "y": 10.45,
+   "s": 0.73
+  },
+  {
+   "k": "coast_lavender",
+   "x": 58.68,
+   "z": 132.57,
+   "yaw": 67.2,
+   "zone": "plants",
+   "y": 11.26,
+   "s": 1.27
+  },
+  {
+   "k": "coast_lavender",
+   "x": -69.46,
+   "z": 24.02,
+   "yaw": 201.1,
+   "zone": "plants",
+   "y": 12.96,
+   "s": 0.9
+  },
+  {
+   "k": "coast_lavender",
+   "x": 48.49,
+   "z": 79.23,
+   "yaw": 209.9,
+   "zone": "plants",
+   "y": 11.94,
+   "s": 1.17
+  },
+  {
+   "k": "coast_lavender",
+   "x": -77.37,
+   "z": 125.5,
+   "yaw": 109.2,
+   "zone": "plants",
+   "y": 11.67,
+   "s": 1.06
+  },
+  {
+   "k": "coast_lavender",
+   "x": 60.84,
+   "z": 124.88,
+   "yaw": 56.9,
+   "zone": "plants",
+   "y": 11.6,
+   "s": 0.9
+  },
+  {
+   "k": "coast_lavender",
+   "x": -75.72,
+   "z": 76.34,
+   "yaw": 151.4,
+   "zone": "plants",
+   "y": 12.26,
+   "s": 0.84
+  },
+  {
+   "k": "coast_lavender",
+   "x": -82.44,
+   "z": 118.43,
+   "yaw": 34.6,
+   "zone": "plants",
+   "y": 12.24,
+   "s": 0.89
+  },
+  {
+   "k": "coast_lavender",
+   "x": 51.42,
+   "z": 118.72,
+   "yaw": 62.5,
+   "zone": "plants",
+   "y": 11.32,
+   "s": 0.98
+  },
+  {
+   "k": "coast_lavender",
+   "x": -73.23,
+   "z": 61.42,
+   "yaw": 106.4,
+   "zone": "plants",
+   "y": 12.04,
+   "s": 0.97
+  },
+  {
+   "k": "coast_lavender",
+   "x": 49.72,
+   "z": 61.65,
+   "yaw": 248.1,
+   "zone": "plants",
+   "y": 12.51,
+   "s": 0.87
+  },
+  {
+   "k": "coast_lavender",
+   "x": 44.82,
+   "z": 117.46,
+   "yaw": 330.2,
+   "zone": "plants",
+   "y": 11.59,
+   "s": 1.14
+  },
+  {
+   "k": "coast_lavender",
+   "x": -72.33,
+   "z": 0.8,
+   "yaw": 282.9,
+   "zone": "plants",
+   "y": 11.49,
+   "s": 0.96
+  },
+  {
+   "k": "coast_lavender",
+   "x": 48.75,
+   "z": 41.22,
+   "yaw": 196.0,
+   "zone": "plants",
+   "y": 12.11,
+   "s": 0.87
+  },
+  {
+   "k": "coast_lavender",
+   "x": -77.74,
+   "z": 131.68,
+   "yaw": 174.7,
+   "zone": "plants",
+   "y": 11.54,
+   "s": 0.87
+  },
+  {
+   "k": "coast_lavender",
+   "x": -81.6,
+   "z": 88.83,
+   "yaw": 317.8,
+   "zone": "plants",
+   "y": 12.44,
+   "s": 1.26
+  },
+  {
+   "k": "coast_lavender",
+   "x": 39.83,
+   "z": 63.27,
+   "yaw": 88.0,
+   "zone": "plants",
+   "y": 11.24,
+   "s": 0.96
+  },
+  {
+   "k": "coast_lavender",
+   "x": 51.36,
+   "z": 84.11,
+   "yaw": 139.1,
+   "zone": "plants",
+   "y": 12.14,
+   "s": 0.83
+  },
+  {
+   "k": "coast_lavender",
+   "x": 52.82,
+   "z": 90.68,
+   "yaw": 167.4,
+   "zone": "plants",
+   "y": 12.02,
+   "s": 1.16
+  },
+  {
+   "k": "coast_lavender",
+   "x": -75.03,
+   "z": 126.7,
+   "yaw": 284.5,
+   "zone": "plants",
+   "y": 11.31,
+   "s": 1.3
+  },
+  {
+   "k": "coast_lavender",
+   "x": -82.42,
+   "z": 114.4,
+   "yaw": 295.3,
+   "zone": "plants",
+   "y": 12.31,
+   "s": 1.02
+  },
+  {
+   "k": "coast_lavender",
+   "x": -69.46,
+   "z": 83.52,
+   "yaw": 274.6,
+   "zone": "plants",
+   "y": 11.51,
+   "s": 0.91
+  },
+  {
+   "k": "coast_lavender",
+   "x": 48.48,
+   "z": 70.24,
+   "yaw": 174.1,
+   "zone": "plants",
+   "y": 12.01,
+   "s": 1.24
+  },
+  {
+   "k": "coast_lavender",
+   "x": 47.48,
+   "z": 126.86,
+   "yaw": 258.5,
+   "zone": "plants",
+   "y": 11.62,
+   "s": 1.18
+  },
+  {
+   "k": "coast_lavender",
+   "x": 60.69,
+   "z": 108.69,
+   "yaw": 95.0,
+   "zone": "plants",
+   "y": 12.15,
+   "s": 1.07
+  },
+  {
+   "k": "coast_lavender",
+   "x": 51.94,
+   "z": 124.31,
+   "yaw": 236.5,
+   "zone": "plants",
+   "y": 11.94,
+   "s": 1.13
+  },
+  {
+   "k": "coast_lavender",
+   "x": 43.2,
+   "z": 89.58,
+   "yaw": 68.1,
+   "zone": "plants",
+   "y": 11.25,
+   "s": 0.88
+  },
+  {
+   "k": "coast_lavender",
+   "x": -77.4,
+   "z": 49.54,
+   "yaw": 165.7,
+   "zone": "plants",
+   "y": 12.31,
+   "s": 1.2
+  },
+  {
+   "k": "coast_lavender",
+   "x": -73.7,
+   "z": 91.52,
+   "yaw": 123.2,
+   "zone": "plants",
+   "y": 11.74,
+   "s": 1.17
+  },
+  {
+   "k": "coast_lavender",
+   "x": 54.34,
+   "z": 107.11,
+   "yaw": 349.7,
+   "zone": "plants",
+   "y": 11.76,
+   "s": 1.02
+  },
+  {
+   "k": "coast_lavender",
+   "x": 47.84,
+   "z": 88.37,
+   "yaw": 91.5,
+   "zone": "plants",
+   "y": 11.7,
+   "s": 1.09
+  },
+  {
+   "k": "coast_lavender",
+   "x": 40.25,
+   "z": 77.79,
+   "yaw": 114.8,
+   "zone": "plants",
+   "y": 11.23,
+   "s": 0.95
+  },
+  {
+   "k": "coast_lavender",
+   "x": 64.9,
+   "z": 124.76,
+   "yaw": 87.4,
+   "zone": "plants",
+   "y": 11.96,
+   "s": 1.29
+  },
+  {
+   "k": "coast_lavender",
+   "x": 47.09,
+   "z": 113.18,
+   "yaw": 154.9,
+   "zone": "plants",
+   "y": 11.6,
+   "s": 1.19
+  },
+  {
+   "k": "coast_lavender",
+   "x": -74.79,
+   "z": 79.42,
+   "yaw": 259.5,
+   "zone": "plants",
+   "y": 12.08,
+   "s": 0.96
+  },
+  {
+   "k": "coast_lavender",
+   "x": -70.97,
+   "z": 119.85,
+   "yaw": 72.3,
+   "zone": "plants",
+   "y": 11.22,
+   "s": 1.06
+  },
+  {
+   "k": "coast_lavender",
+   "x": 53.31,
+   "z": 92.68,
+   "yaw": 53.3,
+   "zone": "plants",
+   "y": 12.0,
+   "s": 1.09
+  },
+  {
+   "k": "coast_lavender",
+   "x": -68.43,
+   "z": 42.08,
+   "yaw": 180.4,
+   "zone": "plants",
+   "y": 12.97,
+   "s": 1.18
+  },
+  {
+   "k": "coast_lavender",
+   "x": 46.53,
+   "z": 83.81,
+   "yaw": 72.0,
+   "zone": "plants",
+   "y": 11.79,
+   "s": 0.84
+  },
+  {
+   "k": "coast_lavender",
+   "x": 49.28,
+   "z": 59.15,
+   "yaw": 289.0,
+   "zone": "plants",
+   "y": 12.37,
+   "s": 0.97
+  },
+  {
+   "k": "coast_lavender",
+   "x": -78.21,
+   "z": 92.5,
+   "yaw": 311.6,
+   "zone": "plants",
+   "y": 12.11,
+   "s": 1.16
+  },
+  {
+   "k": "coast_lavender",
+   "x": 59.74,
+   "z": 105.87,
+   "yaw": 23.0,
+   "zone": "plants",
+   "y": 12.22,
+   "s": 0.87
+  },
+  {
+   "k": "coast_lavender",
+   "x": 41.11,
+   "z": 63.63,
+   "yaw": 43.3,
+   "zone": "plants",
+   "y": 11.35,
+   "s": 1.2
+  },
+  {
+   "k": "coast_lavender",
+   "x": -79.84,
+   "z": 124.16,
+   "yaw": 10.5,
+   "zone": "plants",
+   "y": 11.9,
+   "s": 1.06
+  },
+  {
+   "k": "coast_lavender",
+   "x": -64.71,
+   "z": 27.63,
+   "yaw": 197.4,
+   "zone": "plants",
+   "y": 12.97,
+   "s": 0.95
+  },
+  {
+   "k": "coast_lavender",
+   "x": -75.64,
+   "z": 40.55,
+   "yaw": 170.0,
+   "zone": "plants",
+   "y": 11.89,
+   "s": 0.81
+  },
+  {
+   "k": "coast_lavender",
+   "x": 57.4,
+   "z": 98.6,
+   "yaw": 249.5,
+   "zone": "plants",
+   "y": 12.27,
+   "s": 0.87
+  },
+  {
+   "k": "coast_lavender",
+   "x": 38.8,
+   "z": 0.71,
+   "yaw": 168.7,
+   "zone": "plants",
+   "y": 12.58,
+   "s": 1.05
+  },
+  {
+   "k": "coast_lavender",
+   "x": 49.65,
+   "z": 60.12,
+   "yaw": 104.7,
+   "zone": "plants",
+   "y": 12.62,
+   "s": 1.01
+  },
+  {
+   "k": "coast_lavender",
+   "x": 42.92,
+   "z": 57.73,
+   "yaw": 152.3,
+   "zone": "plants",
+   "y": 11.47,
+   "s": 0.86
+  },
+  {
+   "k": "coast_lavender",
+   "x": 53.57,
+   "z": 85.07,
+   "yaw": 168.6,
+   "zone": "plants",
+   "y": 12.25,
+   "s": 1.29
+  },
+  {
+   "k": "coast_lavender",
+   "x": 41.08,
+   "z": -5.25,
+   "yaw": 187.8,
+   "zone": "plants",
+   "y": 12.57,
+   "s": 0.93
+  },
+  {
+   "k": "coast_lavender",
+   "x": 39.61,
+   "z": -11.0,
+   "yaw": 170.2,
+   "zone": "plants",
+   "y": 12.57,
+   "s": 0.85
+  },
+  {
+   "k": "coast_lavender",
+   "x": 60.76,
+   "z": 130.59,
+   "yaw": 100.2,
+   "zone": "plants",
+   "y": 11.5,
+   "s": 1.03
+  },
+  {
+   "k": "coast_lavender",
+   "x": 49.86,
+   "z": 73.4,
+   "yaw": 122.5,
+   "zone": "plants",
+   "y": 12.12,
+   "s": 0.85
+  },
+  {
+   "k": "coast_lavender",
+   "x": -74.26,
+   "z": 41.68,
+   "yaw": 152.1,
+   "zone": "plants",
+   "y": 11.81,
+   "s": 1.17
+  },
+  {
+   "k": "coast_kelp",
+   "x": -49.9,
+   "z": -40.38,
+   "yaw": 216.4,
+   "zone": "plants",
+   "y": 10.33,
+   "s": 1.2
+  },
+  {
+   "k": "coast_kelp",
+   "x": -50.86,
+   "z": 5.01,
+   "yaw": 208.0,
+   "zone": "plants",
+   "y": 10.24,
+   "s": 1.37
+  },
+  {
+   "k": "coast_kelp",
+   "x": 32.96,
+   "z": 127.23,
+   "yaw": 303.0,
+   "zone": "plants",
+   "y": 9.87,
+   "s": 0.98
+  },
+  {
+   "k": "coast_kelp",
+   "x": 17.22,
+   "z": 56.25,
+   "yaw": 246.8,
+   "zone": "plants",
+   "y": 10.28,
+   "s": 1.23
+  },
+  {
+   "k": "coast_kelp",
+   "x": 23.87,
+   "z": -35.04,
+   "yaw": 24.7,
+   "zone": "plants",
+   "y": 10.12,
+   "s": 0.62
+  },
+  {
+   "k": "coast_kelp",
+   "x": -66.46,
+   "z": 100.34,
+   "yaw": 242.1,
+   "zone": "plants",
+   "y": 10.33,
+   "s": 1.32
+  },
+  {
+   "k": "coast_kelp",
+   "x": 5.43,
+   "z": 59.55,
+   "yaw": 183.5,
+   "zone": "plants",
+   "y": 10.21,
+   "s": 0.73
+  },
+  {
+   "k": "coast_kelp",
+   "x": 15.88,
+   "z": 53.99,
+   "yaw": 329.7,
+   "zone": "plants",
+   "y": 10.04,
+   "s": 0.93
+  },
+  {
+   "k": "coast_kelp",
+   "x": -39.44,
+   "z": -56.0,
+   "yaw": 302.0,
+   "zone": "plants",
+   "y": 9.91,
+   "s": 1.14
+  },
+  {
+   "k": "coast_kelp",
+   "x": -48.33,
+   "z": 34.87,
+   "yaw": 160.0,
+   "zone": "plants",
+   "y": 10.24,
+   "s": 1.27
+  },
+  {
+   "k": "coast_kelp",
+   "x": 31.78,
+   "z": 94.66,
+   "yaw": 132.5,
+   "zone": "plants",
+   "y": 10.41,
+   "s": 1.02
+  },
+  {
+   "k": "coast_kelp",
+   "x": 25.2,
+   "z": 100.75,
+   "yaw": 144.2,
+   "zone": "plants",
+   "y": 9.77,
+   "s": 1.26
+  },
+  {
+   "k": "coast_kelp",
+   "x": 20.84,
+   "z": -17.36,
+   "yaw": 291.5,
+   "zone": "plants",
+   "y": 10.02,
+   "s": 1.22
+  },
+  {
+   "k": "coast_kelp",
+   "x": -45.07,
+   "z": 21.93,
+   "yaw": 271.1,
+   "zone": "plants",
+   "y": 9.79,
+   "s": 0.92
+  },
+  {
+   "k": "coast_kelp",
+   "x": 26.49,
+   "z": -40.14,
+   "yaw": 320.4,
+   "zone": "plants",
+   "y": 10.19,
+   "s": 0.74
+  },
+  {
+   "k": "coast_kelp",
+   "x": 26.47,
+   "z": 7.11,
+   "yaw": 62.3,
+   "zone": "plants",
+   "y": 10.31,
+   "s": 0.88
+  },
+  {
+   "k": "coast_kelp",
+   "x": -40.41,
+   "z": -44.5,
+   "yaw": 162.5,
+   "zone": "plants",
+   "y": 9.99,
+   "s": 1.26
+  },
+  {
+   "k": "coast_kelp",
+   "x": -43.8,
+   "z": -64.98,
+   "yaw": 38.3,
+   "zone": "plants",
+   "y": 10.17,
+   "s": 0.92
+  },
+  {
+   "k": "coast_kelp",
+   "x": -22.52,
+   "z": 65.4,
+   "yaw": 164.0,
+   "zone": "plants",
+   "y": 10.13,
+   "s": 0.91
+  },
+  {
+   "k": "coast_kelp",
+   "x": -51.96,
+   "z": -39.17,
+   "yaw": 39.2,
+   "zone": "plants",
+   "y": 10.36,
+   "s": 0.83
+  },
+  {
+   "k": "coast_kelp",
+   "x": -57.13,
+   "z": 85.66,
+   "yaw": 168.0,
+   "zone": "plants",
+   "y": 9.97,
+   "s": 0.87
+  },
+  {
+   "k": "coast_kelp",
+   "x": 32.69,
+   "z": 101.61,
+   "yaw": 295.5,
+   "zone": "plants",
+   "y": 10.38,
+   "s": 1.11
+  },
+  {
+   "k": "coast_kelp",
+   "x": -47.43,
+   "z": -60.11,
+   "yaw": 98.1,
+   "zone": "plants",
+   "y": 9.97,
+   "s": 1.35
+  },
+  {
+   "k": "coast_kelp",
+   "x": -43.13,
+   "z": 37.67,
+   "yaw": 56.6,
+   "zone": "plants",
+   "y": 9.94,
+   "s": 0.64
+  },
+  {
+   "k": "coast_kelp",
+   "x": 32.64,
+   "z": 110.17,
+   "yaw": 318.5,
+   "zone": "plants",
+   "y": 10.34,
+   "s": 0.65
+  },
+  {
+   "k": "coast_kelp",
+   "x": -41.43,
+   "z": 41.83,
+   "yaw": 123.3,
+   "zone": "plants",
+   "y": 9.9,
+   "s": 1.27
+  },
+  {
+   "k": "coast_kelp",
+   "x": 28.35,
+   "z": -62.46,
+   "yaw": 95.8,
+   "zone": "plants",
+   "y": 10.06,
+   "s": 0.86
+  },
+  {
+   "k": "coast_kelp",
+   "x": 29.86,
+   "z": -73.46,
+   "yaw": 292.6,
+   "zone": "plants",
+   "y": 10.16,
+   "s": 0.98
+  },
+  {
+   "k": "coast_kelp",
+   "x": 29.67,
+   "z": 47.35,
+   "yaw": 59.7,
+   "zone": "plants",
+   "y": 9.9,
+   "s": 0.97
+  },
+  {
+   "k": "coast_kelp",
+   "x": 23.7,
+   "z": 8.9,
+   "yaw": 183.5,
+   "zone": "plants",
+   "y": 10.22,
+   "s": 0.99
+  },
+  {
+   "k": "coast_kelp",
+   "x": 23.5,
+   "z": 41.8,
+   "yaw": 5.4,
+   "zone": "plants",
+   "y": 10.25,
+   "s": 1.27
+  },
+  {
+   "k": "coast_kelp",
+   "x": 33.64,
+   "z": 100.73,
+   "yaw": 136.7,
+   "zone": "plants",
+   "y": 10.43,
+   "s": 0.96
+  },
+  {
+   "k": "coast_kelp",
+   "x": 33.63,
+   "z": 49.06,
+   "yaw": 13.9,
+   "zone": "plants",
+   "y": 9.97,
+   "s": 1.2
+  },
+  {
+   "k": "coast_kelp",
+   "x": -43.18,
+   "z": -67.26,
+   "yaw": 197.3,
+   "zone": "plants",
+   "y": 10.19,
+   "s": 1.04
+  },
+  {
+   "k": "coast_kelp",
+   "x": -46.35,
+   "z": 8.5,
+   "yaw": 131.7,
+   "zone": "plants",
+   "y": 9.86,
+   "s": 1.04
+  },
+  {
+   "k": "coast_kelp",
+   "x": -67.45,
+   "z": -3.4,
+   "yaw": 89.5,
+   "zone": "plants",
+   "y": 9.77,
+   "s": 1.06
+  },
+  {
+   "k": "coast_kelp",
+   "x": 28.99,
+   "z": -72.11,
+   "yaw": 153.0,
+   "zone": "plants",
+   "y": 10.21,
+   "s": 1.04
+  },
+  {
+   "k": "coast_kelp",
+   "x": 28.45,
+   "z": 106.85,
+   "yaw": 326.3,
+   "zone": "plants",
+   "y": 10.21,
+   "s": 1.01
+  },
+  {
+   "k": "coast_kelp",
+   "x": -65.87,
+   "z": -0.82,
+   "yaw": 358.6,
+   "zone": "plants",
+   "y": 9.9,
+   "s": 0.76
+  },
+  {
+   "k": "coast_kelp",
+   "x": 33.06,
+   "z": -38.56,
+   "yaw": 96.2,
+   "zone": "plants",
+   "y": 10.39,
+   "s": 1.23
+  },
+  {
+   "k": "coast_kelp",
+   "x": -35.34,
+   "z": 59.85,
+   "yaw": 322.3,
+   "zone": "plants",
+   "y": 10.4,
+   "s": 1.06
+  },
+  {
+   "k": "coast_kelp",
+   "x": 17.57,
+   "z": -0.66,
+   "yaw": 248.7,
+   "zone": "plants",
+   "y": 9.88,
+   "s": 0.67
+  },
+  {
+   "k": "coast_kelp",
+   "x": 20.95,
+   "z": -0.66,
+   "yaw": 9.9,
+   "zone": "plants",
+   "y": 10.01,
+   "s": 1.36
+  },
+  {
+   "k": "coast_kelp",
+   "x": 17.01,
+   "z": 23.93,
+   "yaw": 170.3,
+   "zone": "plants",
+   "y": 9.89,
+   "s": 0.83
+  },
+  {
+   "k": "coast_kelp",
+   "x": -67.26,
+   "z": -13.18,
+   "yaw": 72.8,
+   "zone": "plants",
+   "y": 9.87,
+   "s": 0.79
+  },
+  {
+   "k": "coast_kelp",
+   "x": 20.13,
+   "z": 9.49,
+   "yaw": 41.0,
+   "zone": "plants",
+   "y": 10.13,
+   "s": 1.1
+  },
+  {
+   "k": "coast_kelp",
+   "x": -63.48,
+   "z": -4.95,
+   "yaw": 180.2,
+   "zone": "plants",
+   "y": 9.94,
+   "s": 1.32
+  },
+  {
+   "k": "coast_kelp",
+   "x": -64.98,
+   "z": -6.14,
+   "yaw": 14.5,
+   "zone": "plants",
+   "y": 9.9,
+   "s": 1.2
+  },
+  {
+   "k": "coast_kelp",
+   "x": -47.63,
+   "z": 101.83,
+   "yaw": 67.3,
+   "zone": "plants",
+   "y": 10.11,
+   "s": 0.88
+  },
+  {
+   "k": "coast_kelp",
+   "x": 28.26,
+   "z": 110.39,
+   "yaw": 289.6,
+   "zone": "plants",
+   "y": 10.19,
+   "s": 0.71
+  },
+  {
+   "k": "coast_kelp",
+   "x": 21.13,
+   "z": 75.67,
+   "yaw": 199.8,
+   "zone": "plants",
+   "y": 10.35,
+   "s": 0.86
+  },
+  {
+   "k": "coast_kelp",
+   "x": -41.66,
+   "z": 86.03,
+   "yaw": 246.6,
+   "zone": "plants",
+   "y": 10.05,
+   "s": 1.03
+  },
+  {
+   "k": "coast_kelp",
+   "x": -60.9,
+   "z": 100.16,
+   "yaw": 249.7,
+   "zone": "plants",
+   "y": 9.99,
+   "s": 1.26
+  },
+  {
+   "k": "coast_kelp",
+   "x": 16.18,
+   "z": 88.28,
+   "yaw": 198.2,
+   "zone": "plants",
+   "y": 9.9,
+   "s": 0.68
+  },
+  {
+   "k": "coast_kelp",
+   "x": 36.09,
+   "z": 129.58,
+   "yaw": 118.0,
+   "zone": "plants",
+   "y": 9.83,
+   "s": 1.29
+  },
+  {
+   "k": "coast_kelp",
+   "x": -57.87,
+   "z": -19.73,
+   "yaw": 203.6,
+   "zone": "plants",
+   "y": 10.34,
+   "s": 0.78
+  },
+  {
+   "k": "coast_kelp",
+   "x": 25.15,
+   "z": -63.47,
+   "yaw": 15.9,
+   "zone": "plants",
+   "y": 9.82,
+   "s": 1.18
+  },
+  {
+   "k": "coast_kelp",
+   "x": 35.01,
+   "z": 117.93,
+   "yaw": 133.7,
+   "zone": "plants",
+   "y": 9.92,
+   "s": 1.1
+  },
+  {
+   "k": "coast_kelp",
+   "x": -49.83,
+   "z": -51.2,
+   "yaw": 328.3,
+   "zone": "plants",
+   "y": 10.0,
+   "s": 1.25
+  },
+  {
+   "k": "coast_kelp",
+   "x": -28.15,
+   "z": 55.06,
+   "yaw": 346.6,
+   "zone": "plants",
+   "y": 9.89,
+   "s": 1.04
+  },
+  {
+   "k": "coast_kelp",
+   "x": -43.01,
+   "z": 42.28,
+   "yaw": 182.5,
+   "zone": "plants",
+   "y": 9.93,
+   "s": 1.21
+  },
+  {
+   "k": "coast_kelp",
+   "x": -59.57,
+   "z": 97.88,
+   "yaw": 298.7,
+   "zone": "plants",
+   "y": 9.79,
+   "s": 1.32
+  },
+  {
+   "k": "coast_kelp",
+   "x": 29.47,
+   "z": 88.01,
+   "yaw": 114.6,
+   "zone": "plants",
+   "y": 10.42,
+   "s": 0.9
+  },
+  {
+   "k": "coast_kelp",
+   "x": -32.16,
+   "z": 69.37,
+   "yaw": 185.4,
+   "zone": "plants",
+   "y": 10.37,
+   "s": 1.17
+  },
+  {
+   "k": "coast_kelp",
+   "x": 22.37,
+   "z": -70.55,
+   "yaw": 103.0,
+   "zone": "plants",
+   "y": 10.05,
+   "s": 1.22
+  },
+  {
+   "k": "coast_kelp",
+   "x": 16.02,
+   "z": 5.55,
+   "yaw": 292.6,
+   "zone": "plants",
+   "y": 9.85,
+   "s": 1.06
+  },
+  {
+   "k": "coast_kelp",
+   "x": 6.74,
+   "z": 69.79,
+   "yaw": 199.0,
+   "zone": "plants",
+   "y": 10.38,
+   "s": 1.1
+  },
+  {
+   "k": "coast_kelp",
+   "x": 18.12,
+   "z": 89.17,
+   "yaw": 249.7,
+   "zone": "plants",
+   "y": 10.08,
+   "s": 0.87
+  },
+  {
+   "k": "coast_kelp",
+   "x": 26.73,
+   "z": 110.86,
+   "yaw": 34.8,
+   "zone": "plants",
+   "y": 10.11,
+   "s": 1.26
+  },
+  {
+   "k": "coast_kelp",
+   "x": -44.09,
+   "z": -69.22,
+   "yaw": 253.2,
+   "zone": "plants",
+   "y": 10.25,
+   "s": 1.19
+  },
+  {
+   "k": "coast_kelp",
+   "x": 32.31,
+   "z": -41.93,
+   "yaw": 213.3,
+   "zone": "plants",
+   "y": 10.34,
+   "s": 1.34
+  },
+  {
+   "k": "coast_kelp",
+   "x": 32.2,
+   "z": -73.02,
+   "yaw": 61.5,
+   "zone": "plants",
+   "y": 9.93,
+   "s": 0.83
+  },
+  {
+   "k": "coast_kelp",
+   "x": -50.43,
+   "z": -15.02,
+   "yaw": 284.1,
+   "zone": "plants",
+   "y": 9.89,
+   "s": 1.14
+  },
+  {
+   "k": "coast_kelp",
+   "x": -70.66,
+   "z": -0.48,
+   "yaw": 61.9,
+   "zone": "plants",
+   "y": 10.1,
+   "s": 1.29
+  },
+  {
+   "k": "coast_kelp",
+   "x": -4.43,
+   "z": 66.25,
+   "yaw": 196.4,
+   "zone": "plants",
+   "y": 10.24,
+   "s": 1.19
+  },
+  {
+   "k": "coast_kelp",
+   "x": 34.27,
+   "z": 108.86,
+   "yaw": 155.7,
+   "zone": "plants",
+   "y": 10.33,
+   "s": 1.0
+  },
+  {
+   "k": "coast_kelp",
+   "x": 8.51,
+   "z": 55.69,
+   "yaw": 18.4,
+   "zone": "plants",
+   "y": 10.19,
+   "s": 0.9
+  },
+  {
+   "k": "coast_kelp",
+   "x": 35.63,
+   "z": 119.01,
+   "yaw": 135.1,
+   "zone": "plants",
+   "y": 9.83,
+   "s": 1.21
+  },
+  {
+   "k": "coast_kelp",
+   "x": -42.21,
+   "z": 46.28,
+   "yaw": 220.7,
+   "zone": "plants",
+   "y": 10.1,
+   "s": 1.06
+  },
+  {
+   "k": "coast_kelp",
+   "x": 36.07,
+   "z": -43.5,
+   "yaw": 116.1,
+   "zone": "plants",
+   "y": 10.42,
+   "s": 0.96
+  },
+  {
+   "k": "coast_kelp",
+   "x": -59.14,
+   "z": 125.6,
+   "yaw": 20.3,
+   "zone": "plants",
+   "y": 10.09,
+   "s": 0.97
+  },
+  {
+   "k": "coast_kelp",
+   "x": -42.94,
+   "z": 92.68,
+   "yaw": 42.5,
+   "zone": "plants",
+   "y": 9.77,
+   "s": 0.76
+  },
+  {
+   "k": "coast_kelp",
+   "x": 37.59,
+   "z": 115.26,
+   "yaw": 338.6,
+   "zone": "plants",
+   "y": 9.92,
+   "s": 1.04
+  },
+  {
+   "k": "coast_kelp",
+   "x": -36.05,
+   "z": -71.7,
+   "yaw": 112.1,
+   "zone": "plants",
+   "y": 10.12,
+   "s": 0.68
+  },
+  {
+   "k": "coast_kelp",
+   "x": 22.76,
+   "z": 19.34,
+   "yaw": 306.6,
+   "zone": "plants",
+   "y": 10.22,
+   "s": 0.73
+  },
+  {
+   "k": "coast_kelp",
+   "x": 32.57,
+   "z": 35.47,
+   "yaw": 302.3,
+   "zone": "plants",
+   "y": 9.95,
+   "s": 1.09
+  },
+  {
+   "k": "coast_kelp",
+   "x": 25.13,
+   "z": 74.59,
+   "yaw": 333.7,
+   "zone": "plants",
+   "y": 10.32,
+   "s": 0.95
+  },
+  {
+   "k": "coast_kelp",
+   "x": -44.89,
+   "z": 57.02,
+   "yaw": 120.0,
+   "zone": "plants",
+   "y": 10.2,
+   "s": 0.83
+  },
+  {
+   "k": "coast_kelp",
+   "x": 20.94,
+   "z": -36.66,
+   "yaw": 198.5,
+   "zone": "plants",
+   "y": 9.93,
+   "s": 1.02
+  },
+  {
+   "k": "coast_kelp",
+   "x": 17.66,
+   "z": 31.88,
+   "yaw": 281.6,
+   "zone": "plants",
+   "y": 10.02,
+   "s": 0.95
+  },
+  {
+   "k": "coast_corals",
+   "x": -43.21,
+   "z": -34.78,
+   "yaw": 329.2,
+   "zone": "plants",
+   "y": 9.95,
+   "s": 1.17
+  },
+  {
+   "k": "coast_corals",
+   "x": -44.98,
+   "z": -38.65,
+   "yaw": 127.4,
+   "zone": "plants",
+   "y": 10.16,
+   "s": 0.81
+  },
+  {
+   "k": "coast_corals",
+   "x": -41.52,
+   "z": -50.14,
+   "yaw": 325.4,
+   "zone": "plants",
+   "y": 9.81,
+   "s": 1.12
+  },
+  {
+   "k": "coast_corals",
+   "x": 32.89,
+   "z": 134.76,
+   "yaw": 239.1,
+   "zone": "plants",
+   "y": 9.69,
+   "s": 0.73
+  },
+  {
+   "k": "coast_corals",
+   "x": -51.84,
+   "z": -36.93,
+   "yaw": 173.4,
+   "zone": "plants",
+   "y": 10.34,
+   "s": 0.74
+  },
+  {
+   "k": "coast_corals",
+   "x": -33.42,
+   "z": 61.2,
+   "yaw": 78.2,
+   "zone": "plants",
+   "y": 10.34,
+   "s": 0.99
+  },
+  {
+   "k": "coast_corals",
+   "x": 14.75,
+   "z": 17.93,
+   "yaw": 144.1,
+   "zone": "plants",
+   "y": 9.87,
+   "s": 0.82
+  },
+  {
+   "k": "coast_corals",
+   "x": 22.77,
+   "z": 105.05,
+   "yaw": 172.3,
+   "zone": "plants",
+   "y": 9.91,
+   "s": 0.81
+  },
+  {
+   "k": "coast_corals",
+   "x": -22.48,
+   "z": 57.31,
+   "yaw": 162.1,
+   "zone": "plants",
+   "y": 10.19,
+   "s": 0.88
+  },
+  {
+   "k": "coast_corals",
+   "x": -57.32,
+   "z": -2.45,
+   "yaw": 237.3,
+   "zone": "plants",
+   "y": 9.76,
+   "s": 0.72
+  },
+  {
+   "k": "coast_corals",
+   "x": -60.77,
+   "z": 94.65,
+   "yaw": 265.6,
+   "zone": "plants",
+   "y": 10.11,
+   "s": 0.9
+  },
+  {
+   "k": "coast_corals",
+   "x": 25.23,
+   "z": 96.31,
+   "yaw": 101.9,
+   "zone": "plants",
+   "y": 9.84,
+   "s": 0.75
+  },
+  {
+   "k": "coast_corals",
+   "x": -54.66,
+   "z": 127.35,
+   "yaw": 30.0,
+   "zone": "plants",
+   "y": 10.13,
+   "s": 0.8
+  },
+  {
+   "k": "coast_corals",
+   "x": 42.56,
+   "z": 132.68,
+   "yaw": 90.4,
+   "zone": "plants",
+   "y": 10.1,
+   "s": 0.73
+  },
+  {
+   "k": "coast_corals",
+   "x": 19.32,
+   "z": 94.25,
+   "yaw": 230.3,
+   "zone": "plants",
+   "y": 9.91,
+   "s": 0.97
+  },
+  {
+   "k": "coast_corals",
+   "x": -41.49,
+   "z": -60.04,
+   "yaw": 147.2,
+   "zone": "plants",
+   "y": 10.06,
+   "s": 0.73
+  },
+  {
+   "k": "coast_corals",
+   "x": -25.55,
+   "z": 70.03,
+   "yaw": 153.4,
+   "zone": "plants",
+   "y": 10.14,
+   "s": 1.09
+  },
+  {
+   "k": "coast_corals",
+   "x": -60.31,
+   "z": 3.2,
+   "yaw": 215.4,
+   "zone": "plants",
+   "y": 9.92,
+   "s": 1.0
+  },
+  {
+   "k": "coast_corals",
+   "x": 18.93,
+   "z": 29.54,
+   "yaw": 81.1,
+   "zone": "plants",
+   "y": 9.83,
+   "s": 1.03
+  },
+  {
+   "k": "coast_corals",
+   "x": -40.32,
+   "z": -40.04,
+   "yaw": 266.0,
+   "zone": "plants",
+   "y": 9.88,
+   "s": 1.1
+  },
+  {
+   "k": "coast_corals",
+   "x": -21.12,
+   "z": 64.56,
+   "yaw": 149.5,
+   "zone": "plants",
+   "y": 10.21,
+   "s": 0.78
+  },
+  {
+   "k": "coast_corals",
+   "x": 26.2,
+   "z": 79.2,
+   "yaw": 21.5,
+   "zone": "plants",
+   "y": 10.28,
+   "s": 1.04
+  },
+  {
+   "k": "coast_corals",
+   "x": -48.76,
+   "z": -32.78,
+   "yaw": 184.2,
+   "zone": "plants",
+   "y": 10.17,
+   "s": 1.02
+  },
+  {
+   "k": "coast_corals",
+   "x": 16.26,
+   "z": 82.84,
+   "yaw": 133.1,
+   "zone": "plants",
+   "y": 9.82,
+   "s": 0.86
+  },
+  {
+   "k": "coast_corals",
+   "x": -55.46,
+   "z": 58.48,
+   "yaw": 153.1,
+   "zone": "plants",
+   "y": 10.19,
+   "s": 0.98
+  },
+  {
+   "k": "coast_corals",
+   "x": 25.21,
+   "z": -32.56,
+   "yaw": 283.0,
+   "zone": "plants",
+   "y": 10.14,
+   "s": 0.89
+  },
+  {
+   "k": "coast_corals",
+   "x": -39.84,
+   "z": -69.15,
+   "yaw": 185.9,
+   "zone": "plants",
+   "y": 10.14,
+   "s": 0.77
+  },
+  {
+   "k": "coast_corals",
+   "x": 14.81,
+   "z": 81.26,
+   "yaw": 234.1,
+   "zone": "plants",
+   "y": 9.71,
+   "s": 1.05
+  },
+  {
+   "k": "coast_corals",
+   "x": -49.11,
+   "z": 36.48,
+   "yaw": 201.5,
+   "zone": "plants",
+   "y": 10.06,
+   "s": 0.8
+  },
+  {
+   "k": "coast_corals",
+   "x": -63.64,
+   "z": -14.34,
+   "yaw": 167.6,
+   "zone": "plants",
+   "y": 9.84,
+   "s": 0.87
+  },
+  {
+   "k": "coast_corals",
+   "x": 46.45,
+   "z": 133.66,
+   "yaw": 213.5,
+   "zone": "plants",
+   "y": 10.32,
+   "s": 0.82
+  },
+  {
+   "k": "coast_corals",
+   "x": -59.15,
+   "z": -30.28,
+   "yaw": 222.9,
+   "zone": "plants",
+   "y": 10.07,
+   "s": 0.76
+  },
+  {
+   "k": "coast_corals",
+   "x": 21.05,
+   "z": 78.51,
+   "yaw": 24.4,
+   "zone": "plants",
+   "y": 10.21,
+   "s": 0.98
+  },
+  {
+   "k": "coast_corals",
+   "x": -65.98,
+   "z": -13.29,
+   "yaw": 355.5,
+   "zone": "plants",
+   "y": 9.76,
+   "s": 1.08
+  },
+  {
+   "k": "coast_corals",
+   "x": -40.0,
+   "z": 43.95,
+   "yaw": 251.2,
+   "zone": "plants",
+   "y": 9.84,
+   "s": 0.89
+  },
+  {
+   "k": "coast_corals",
+   "x": 36.94,
+   "z": 127.86,
+   "yaw": 183.9,
+   "zone": "plants",
+   "y": 9.76,
+   "s": 1.01
+  },
+  {
+   "k": "coast_anemones",
+   "x": -58.76,
+   "z": 85.47,
+   "yaw": 216.9,
+   "zone": "plants",
+   "y": 9.95,
+   "s": 0.85
+  },
+  {
+   "k": "coast_anemones",
+   "x": -45.38,
+   "z": 51.02,
+   "yaw": 255.5,
+   "zone": "plants",
+   "y": 10.01,
+   "s": 0.94
+  },
+  {
+   "k": "coast_anemones",
+   "x": 23.74,
+   "z": -64.45,
+   "yaw": 288.0,
+   "zone": "plants",
+   "y": 9.84,
+   "s": 1.08
+  },
+  {
+   "k": "coast_anemones",
+   "x": -1.57,
+   "z": 69.49,
+   "yaw": 300.6,
+   "zone": "plants",
+   "y": 9.89,
+   "s": 0.72
+  },
+  {
+   "k": "coast_anemones",
+   "x": -41.95,
+   "z": 88.87,
+   "yaw": 154.0,
+   "zone": "plants",
+   "y": 9.78,
+   "s": 1.06
+  },
+  {
+   "k": "coast_anemones",
+   "x": 22.35,
+   "z": -47.53,
+   "yaw": 262.2,
+   "zone": "plants",
+   "y": 9.87,
+   "s": 1.17
+  },
+  {
+   "k": "coast_anemones",
+   "x": -58.96,
+   "z": -6.14,
+   "yaw": 264.5,
+   "zone": "plants",
+   "y": 9.77,
+   "s": 0.92
+  },
+  {
+   "k": "coast_anemones",
+   "x": 10.22,
+   "z": 78.38,
+   "yaw": 105.2,
+   "zone": "plants",
+   "y": 9.67,
+   "s": 0.9
+  },
+  {
+   "k": "coast_anemones",
+   "x": 21.2,
+   "z": 103.52,
+   "yaw": 236.1,
+   "zone": "plants",
+   "y": 9.72,
+   "s": 0.92
+  },
+  {
+   "k": "coast_anemones",
+   "x": 22.34,
+   "z": 96.34,
+   "yaw": 16.4,
+   "zone": "plants",
+   "y": 9.79,
+   "s": 1.13
+  },
+  {
+   "k": "coast_anemones",
+   "x": 11.33,
+   "z": 79.24,
+   "yaw": 309.1,
+   "zone": "plants",
+   "y": 9.65,
+   "s": 0.78
+  },
+  {
+   "k": "coast_anemones",
+   "x": -37.15,
+   "z": -54.61,
+   "yaw": 89.3,
+   "zone": "plants",
+   "y": 9.88,
+   "s": 1.0
+  },
+  {
+   "k": "coast_anemones",
+   "x": 16.56,
+   "z": 9.76,
+   "yaw": 17.1,
+   "zone": "plants",
+   "y": 9.96,
+   "s": 0.78
+  },
+  {
+   "k": "coast_anemones",
+   "x": 24.49,
+   "z": 114.63,
+   "yaw": 93.4,
+   "zone": "plants",
+   "y": 9.83,
+   "s": 1.14
+  },
+  {
+   "k": "coast_anemones",
+   "x": -52.04,
+   "z": 54.68,
+   "yaw": 336.5,
+   "zone": "plants",
+   "y": 10.01,
+   "s": 0.87
+  },
+  {
+   "k": "coast_anemones",
+   "x": -44.61,
+   "z": 91.88,
+   "yaw": 95.9,
+   "zone": "plants",
+   "y": 10.0,
+   "s": 1.05
+  },
+  {
+   "k": "coast_anemones",
+   "x": 18.01,
+   "z": 36.18,
+   "yaw": 346.8,
+   "zone": "plants",
+   "y": 9.62,
+   "s": 0.92
+  },
+  {
+   "k": "coast_anemones",
+   "x": -67.0,
+   "z": -1.63,
+   "yaw": 19.0,
+   "zone": "plants",
+   "y": 9.8,
+   "s": 0.79
+  },
+  {
+   "k": "coast_anemones",
+   "x": -44.64,
+   "z": 23.66,
+   "yaw": 28.8,
+   "zone": "plants",
+   "y": 9.64,
+   "s": 1.12
+  },
+  {
+   "k": "coast_anemones",
+   "x": 37.87,
+   "z": 113.66,
+   "yaw": 22.9,
+   "zone": "plants",
+   "y": 9.91,
+   "s": 0.96
+  },
+  {
+   "k": "coast_anemones",
+   "x": 12.64,
+   "z": 26.01,
+   "yaw": 110.8,
+   "zone": "plants",
+   "y": 9.76,
+   "s": 0.87
+  },
+  {
+   "k": "coast_anemones",
+   "x": -44.73,
+   "z": 54.85,
+   "yaw": 0.2,
+   "zone": "plants",
+   "y": 9.99,
+   "s": 1.19
+  },
+  {
+   "k": "coast_anemones",
+   "x": 33.47,
+   "z": -72.15,
+   "yaw": 269.0,
+   "zone": "plants",
+   "y": 9.99,
+   "s": 0.79
+  },
+  {
+   "k": "coast_anemones",
+   "x": 34.47,
+   "z": 133.67,
+   "yaw": 161.3,
+   "zone": "plants",
+   "y": 9.89,
+   "s": 0.89
+  },
+  {
+   "k": "coast_anemones",
+   "x": -36.56,
+   "z": -46.32,
+   "yaw": 84.4,
+   "zone": "plants",
+   "y": 9.61,
+   "s": 0.98
+  },
+  {
+   "k": "coast_anemones",
+   "x": -39.32,
+   "z": 84.31,
+   "yaw": 86.2,
+   "zone": "plants",
+   "y": 9.95,
+   "s": 1.04
+  },
+  {
+   "k": "coast_anemones",
+   "x": -56.94,
+   "z": -0.36,
+   "yaw": 188.0,
+   "zone": "plants",
+   "y": 9.75,
+   "s": 1.08
+  },
+  {
+   "k": "coast_anemones",
+   "x": 11.67,
+   "z": 23.1,
+   "yaw": 177.9,
+   "zone": "plants",
+   "y": 9.59,
+   "s": 1.14
+  },
+  {
+   "k": "coast_anemones",
+   "x": 19.25,
+   "z": -3.56,
+   "yaw": 8.5,
+   "zone": "plants",
+   "y": 9.98,
+   "s": 1.1
+  },
+  {
+   "k": "coast_anemones",
+   "x": 14.34,
+   "z": 29.82,
+   "yaw": 50.4,
+   "zone": "plants",
+   "y": 9.82,
+   "s": 0.78
+  },
+  {
+   "k": "coast_anemones",
+   "x": 14.87,
+   "z": 32.67,
+   "yaw": 130.1,
+   "zone": "plants",
+   "y": 9.7,
+   "s": 0.88
+  },
+  {
+   "k": "coast_anemones",
+   "x": 22.69,
+   "z": 110.02,
+   "yaw": 120.4,
+   "zone": "plants",
+   "y": 9.77,
+   "s": 0.86
+  },
+  {
+   "k": "coast_anemones",
+   "x": -47.16,
+   "z": -20.59,
+   "yaw": 94.4,
+   "zone": "plants",
+   "y": 9.86,
+   "s": 1.18
+  },
+  {
+   "k": "coast_anemones",
+   "x": 31.59,
+   "z": 124.92,
+   "yaw": 1.0,
+   "zone": "plants",
+   "y": 9.87,
+   "s": 1.17
+  },
+  {
+   "k": "coast_anemones",
+   "x": -53.9,
+   "z": -2.07,
+   "yaw": 119.7,
+   "zone": "plants",
+   "y": 9.87,
+   "s": 1.01
+  },
+  {
+   "k": "coast_anemones",
+   "x": -43.72,
+   "z": 54.13,
+   "yaw": 325.2,
+   "zone": "plants",
+   "y": 9.94,
+   "s": 0.99
+  },
+  {
+   "k": "coast_anemones",
+   "x": -64.3,
+   "z": -7.52,
+   "yaw": 350.0,
+   "zone": "plants",
+   "y": 9.92,
+   "s": 0.86
+  },
+  {
+   "k": "coast_anemones",
+   "x": -39.98,
+   "z": -57.77,
+   "yaw": 222.6,
+   "zone": "plants",
+   "y": 9.94,
+   "s": 1.1
+  },
+  {
+   "k": "coast_anemones",
+   "x": 21.96,
+   "z": 97.69,
+   "yaw": 331.9,
+   "zone": "plants",
+   "y": 9.78,
+   "s": 1.09
+  },
+  {
+   "k": "coast_anemones",
+   "x": -62.79,
+   "z": -2.76,
+   "yaw": 116.2,
+   "zone": "plants",
+   "y": 9.79,
+   "s": 1.17
   }
  ],
  "decks": [

@@ -54,6 +54,31 @@ static func carve(heights: Image, layout: StillmereLayout, spec: Dictionary) -> 
 				heights.set_pixelv(at, Color(lerpf(high, bed, pool) + rise * mound, 0.0, 0.0))
 
 
+## The arena pools come from the heightmap as small discs with a steep bank, which at one vertex a
+## metre read as squares of water: here their shore wanders and their bank slopes.
+static func round_off(heights: Image, layout: StillmereLayout) -> void:
+	if not layout.data.get("arenas", {}).has("hodag"):
+		return
+	var noise := FastNoiseLite.new()
+	noise.seed = 208
+	noise.frequency = 0.16
+	var half := heights.get_width() / 2
+	for pool: Dictionary in layout.arena("hodag").get("pools", []):
+		var centre := Vector2(float(pool["x"]), float(pool["z"]))
+		var radius := float(pool["r"])
+		var bed := heights.get_pixelv(Vector2i(centre) + Vector2i(half, half)).r
+		var reach := int(ceilf(radius * 1.8))
+		var rim := heights.get_pixelv(Vector2i(centre) + Vector2i(half + reach, half)).r
+		for z in range(-reach, reach + 1):
+			for x in range(-reach, reach + 1):
+				var at := Vector2i(centre) + Vector2i(x, z)
+				var away := Vector2(x, z).length() * (1.0 + 0.7 * noise.get_noise_2d(at.x, at.y))
+				var bank := smoothstep(radius * 0.25, radius * 1.45, away)
+				if bank < 1.0:
+					var pixel := at + Vector2i(half, half)
+					heights.set_pixelv(pixel, Color(lerpf(bed, rim, bank), 0.0, 0.0))
+
+
 ## 1 where the ground may change, 0 where it must not, for every metre of `box`.
 static func _dry_map(box: Rect2i, layout: StillmereLayout, path: float) -> PackedFloat32Array:
 	var map := PackedFloat32Array()

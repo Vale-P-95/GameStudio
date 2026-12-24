@@ -1,0 +1,25 @@
+{
+ "name": "tree_foxglove_purple_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2450,
+   "bytes": 97596
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 672,
+   "bytes": 31716
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 208,
+   "bytes": 13212
+  }
+ ],
+ "size_m": [
+  1.03,
+  1.01,
+  1.77
+ ]
+}

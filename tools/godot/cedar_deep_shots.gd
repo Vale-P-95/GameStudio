@@ -26,6 +26,14 @@ const VIEWS := {
 	"segheria_alto": [Vector3(28.0, 34.0, 246.0), Vector3(40.0, 0.0, 198.0), 60.0, "11.0"],
 	"capanna_radici": [Vector3(27.0, 2.2, 204.0), Vector3(12.0, 2.5, 195.0), 72.0, "cedar_morning"],
 	"capanne": [Vector3(34.0, 2.0, 232.0), Vector3(18.0, 3.0, 198.0), 72.0, "cedar_morning"],
+	# The small nuclei among the cedars (plates of 24/12): rope village, apiary, hunters.
+	"funi": [Vector3(2.0, 2.4, 278.0), Vector3(-12.0, 8.0, 248.0), 75.0, "cedar_morning"],
+	"funi_alto": [Vector3(-4.0, 13.0, 276.0), Vector3(-13.0, 6.0, 248.0), 72.0, "11.0"],
+	"funi_ponte": [Vector3(14.0, 8.2, 259.0), Vector3(-30.0, 6.0, 243.0), 75.0, "cedar_noon"],
+	"apicoltori": [Vector3(-108.0, 3.6, 398.0), Vector3(-117.0, 0.8, 387.0), 70.0, "cedar_morning"],
+	"apicoltori_alto": [Vector3(-108.0, 10.0, 401.0), Vector3(-116.0, 0.0, 388.0), 65.0, "11.0"],
+	"cacciatori": [Vector3(70.0, 3.2, 452.0), Vector3(66.0, 2.0, 437.0), 72.0, "cedar_morning"],
+	"cacciatori_alto": [Vector3(72.0, 10.0, 451.0), Vector3(66.0, 0.0, 438.0), 68.0, "11.0"],
 	# Objects of plates 100-113.
 	"oggetti_cantiere": [Vector3(-20, 6.0, 414), Vector3(-28, 1.0, 388), 72.0, "cedar_morning"],
 	"oggetti_campo": [Vector3(-46, 5.0, 134), Vector3(-61, 1.0, 119), 72.0, "cedar_noon"],
@@ -75,6 +83,11 @@ func _ready() -> void:
 	# The comfort preset screen opens on a first launch: it pauses the game and covers the view.
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
+	# The shader warm-up screen would cover the first views with black.
+	var warmup := get_node_or_null("/root/PipelineWarmup")
+	# The warm-up also draws effects and creatures in front of the camera: away with it.
+	if warmup != null:
+		warmup.queue_free()
 	get_tree().paused = false
 	for view_name in wanted:
 		var view: Array = VIEWS[view_name]

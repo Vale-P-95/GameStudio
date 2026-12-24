@@ -27,6 +27,28 @@ SEED = 1941
 ROCKS = 6                        # modelli di masso
 
 
+def ground(land, x, z):
+    """Quota del terreno fra i campioni (bilineare)."""
+    fx, fz = np.clip(x + HALF, 0, N - 1.001), np.clip(z + HALF, 0, N - 1.001)
+    j, i = fx.astype(int), fz.astype(int)
+    tx, tz = fx - j, fz - i
+    return (land[i, j] * (1 - tx) + land[i, j + 1] * tx) * (1 - tz) + (land[i + 1, j] * (1 - tx) + land[i + 1, j + 1] * tx) * tz
+
+
+def unbury(land, spots, models):
+    """Sul pendio la quota minima attorno al centro seppellisce il masso: se ne esce meno del 15% della sua
+    altezza, lo si alza finche' ne esce il 45%. Non tocca il generatore di numeri casuali."""
+    for spot in spots:
+        model, x, y, z, turn, size = spot
+        v = models[model] * size
+        c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        out = (y + v[:, 1] - ground(land, x + c * v[:, 0] + s * v[:, 2], z - s * v[:, 0] + c * v[:, 2])).max()
+        tall = np.ptp(v[:, 1])
+        if out < 0.15 * tall:
+            spot[2] = round(float(y + 0.45 * tall - out), 2)
+    return spots
+
+
 def boulders(land, layout):
     """Massi nel torrente, sulle rive e sui cigli: [modello, x, y, z, giro, misura]. Il sentiero di ritorno resta libero."""
     rng = np.random.default_rng(SEED + 1)
@@ -80,9 +102,12 @@ def main():
     for name, place in places(info, layout["paths"]).items():
         print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
     rng = np.random.default_rng(SEED)
+    models = []
     for n in range(ROCKS):
-        rock.write_glb(OUT / f"boulder_{n}.glb", *rock.boulder(rng))
-    spots = boulders(land, layout)
+        shape = rock.boulder(rng)
+        rock.write_glb(OUT / f"boulder_{n}.glb", *shape)
+        models.append(shape[0])
+    spots = unbury(land, boulders(land, layout), models)
     rock.write_boulders(DATA, "gen_gorge_rock.py", spots)
     print("ok:", len(spots), "massi")
 

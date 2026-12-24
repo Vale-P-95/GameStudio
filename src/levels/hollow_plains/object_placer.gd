@@ -139,6 +139,7 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 	multi.instance_count = items.size()
 	var instance := MultiMeshInstance3D.new()
 	instance.name = key
+	instance.set_meta("rule_id", kind)
 	instance.position = origin
 	instance.multimesh = multi
 	_set_visibility(instance, info)

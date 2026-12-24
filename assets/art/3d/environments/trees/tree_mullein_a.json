@@ -1,0 +1,25 @@
+{
+ "name": "tree_mullein_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1458,
+   "bytes": 74084
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 460,
+   "bytes": 25804
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 138,
+   "bytes": 9748
+  }
+ ],
+ "size_m": [
+  1.13,
+  1.17,
+  1.59
+ ]
+}

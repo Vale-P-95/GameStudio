@@ -1,0 +1,25 @@
+{
+ "name": "tree_juniper_cliff_a",
+ "lods": [
+  {
+   "bark_tris": 844,
+   "leaf_tris": 1366,
+   "bytes": 147512
+  },
+  {
+   "bark_tris": 356,
+   "leaf_tris": 458,
+   "bytes": 55044
+  },
+  {
+   "bark_tris": 74,
+   "leaf_tris": 138,
+   "bytes": 17016
+  }
+ ],
+ "size_m": [
+  5.07,
+  4.16,
+  7.4
+ ]
+}
