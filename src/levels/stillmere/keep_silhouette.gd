@@ -19,15 +19,15 @@ static func create(ground: Callable) -> Node3D:
 	# Turned to face the village.
 	root.rotation.y = atan2(-235.0 - AT.x, 80.0 - AT.y)
 	_tower(root, Vector3.ZERO, 9.0, 30.0)
-	_tower(root, Vector3(-22.0, -2.0, 4.0), 5.5, 19.0)
+	_tower(root, Vector3(-22.0, -7.5, 4.0), 5.5, 24.5)
 	_tower(root, Vector3(20.0, -3.0, 6.0), 4.5, 16.0)
-	_box(root, Vector3(-11.0, 6.0, 5.0), Vector3(20.0, 13.0, 3.0), SHADE)
+	_box(root, Vector3(-11.0, 4.5, 5.0), Vector3(20.0, 16.0, 3.0), SHADE)
 	_box(root, Vector3(10.0, 5.0, 6.0), Vector3(19.0, 12.0, 3.0), STONE)
 	for i in 14:
 		var x := -20.0 + 3.0 * i
 		_box(root, Vector3(x, 13.2 if x < 0.0 else 11.7, 5.5), Vector3(1.5, 1.6, 3.2), STONE)
-	_box(root, Vector3(0.0, 42.0, 0.0), Vector3(0.5, 16.0, 0.5), ROOF)
-	_box(root, Vector3(4.0, 47.5, 0.0), Vector3(8.0, 3.6, 0.3), CLOTH)
+	_box(root, Vector3(0.0, 40.0, 0.0), Vector3(0.5, 16.0, 0.5), ROOF)
+	_box(root, Vector3(4.0, 45.5, 0.0), Vector3(8.0, 3.6, 0.3), CLOTH)
 	return root
 
 
