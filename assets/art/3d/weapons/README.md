@@ -97,7 +97,7 @@ Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle
 | `wpn_hero_maul.glb` | 1,0 m | 0,15 | — |
 | `wpn_hero_flail.glb` | 0,8 m | 0,15 | — |
 | `wpn_hero_grapnel.glb` | 1,5 m | 0,20 | — |
-| `wpn_hero_crossbow.glb` | 0,75 m | 0,35 | — |
+| `wpn_hero_crossbow.glb` (in gioco dalla scena `hunting_crossbow.tscn`: arco in avanti, scala 0,8) | 0,75 m | 0,35 | — |
 | `wpn_hero_punt_pole.glb` | 2,1 m | 0,32 | — (`punt_pole.tres` resta modulare: è l'arma dei test e del banco) |
 | `wpn_hero_serpent_blade.glb` | 0,95 m | 0,12 | `serpent_blade.tres` (testa `head_serpent_blade`, impugnatura d'osso, fascia di cuoio) |
 | `wpn_hero_marsh_fork.glb` | 1,9 m | 0,32 | `marsh_fork.tres` (testa `head_pitchfork`, asta di frassino, filo cerato) |
@@ -139,12 +139,14 @@ Armi intere costruite in Blender senza crediti: ogni arma nelle finiture di tre 
 | Fionde | `sack_sling`, `strap_sling`, `reed_sling`, `shell_sling`, `staff_sling` (al fianco) e `_hand` (tesa, con le ossa `SLING-1..4`) | come sopra |
 | Archi | `longbow`, `recurve_bow`, `horn_bow`, `wrapped_bow`, `dark_bow`, shape key `Draw` | come sopra |
 | Munizioni | `quiver_a..d`, `arrow_broad`, `arrow_blunt` | freccia sull'arco; faretre pronte |
-| Magli | `barrel_mallet`, `beam_mallet`, `binders_mallet`, `pestle`, `root_club`, `stone_hammer` | solo modelli: risorse con le mosse della famiglia |
-| Mazzafrusti (con ossa per l'oscillazione) | `bell_flail`, `netted_stone`, `spiked_ball`, `threshing_bar`, `triple_sticks` | solo modelli |
-| Ganci | `anchor`, `bone_hook`, `chain_hook`, `harpoon`, `pruning_hook`, `reel_grapnel` | solo modelli |
-| Gemelle | `awl`, `binding_knife`, `chisel`, `corded_knife`, `cutter`, `needle`, `twin_sickle` | solo modelli |
-| Balestre e dardi | `carved_crossbow`, `crank_crossbow`, `hunting_crossbow`, `lever_crossbow`, `light_crossbow`, `linden_crossbow`, `bolt` | solo modelli |
+| Magli | `barrel_mallet`, `beam_mallet`, `binders_mallet`, `pestle`, `root_club`, `stone_hammer` | `src/resources/weapons/regional/*.tres` |
+| Mazzafrusti (con ossa per l'oscillazione) | `bell_flail`, `netted_stone`, `spiked_ball`, `threshing_bar`, `triple_sticks` | come sopra |
+| Ganci | `anchor`, `bone_hook`, `chain_hook`, `harpoon`, `reel_grapnel` | come sopra |
+| Gemelle | `awl`, `binding_knife`, `chisel`, `corded_knife`, `cutter`, `needle`, `pruning_hook`, `twin_sickle` | come sopra |
+| Cinghia per portarle | `stow_frog` | `Weapon.stow_holder` |
+| Balestre e dardi | `carved_crossbow`, `crank_crossbow`, `hunting_crossbow`, `lever_crossbow`, `light_crossbow`, `linden_crossbow`, `bolt` | come sopra |
 
+- **In mano e riposte.** I mazzafrusti usano `*_hand.tscn` con `SlingSwing`, le balestre `CrossbowVisual` (corda e dardo). `stow_frog` (`scripts/regional_holder.py`) è la cinghia che tiene l'arma sulla schiena.
 - **Come sono fatte.** `scripts/regional_kit.py` dà a ogni forma il legno, le legature, i collari e i pendagli della terra; `build_regional_weapons.py`, `regional_arms.py`, `regional_ranged.py` e `regional_uniques.py` disegnano le armi; `regional_export.py` scrive i GLB.
 - **Materiali.** Stesso shader e stesse maschere dei pezzi modulari. Le 15 superfici 4K di `surfaces/` sono condivise; otto vengono da Material Maker (grafi in `surfaces/graphs/`). Colori e tessitura stanno nella tabella di `link_weapon_materials.py`.
 - **Numeri.** Ogni arma prende i valori dai pezzi modulari indicati nella tabella di `make_regional_resources.py`: il bilanciamento resta in `src/resources/weapons/parts/`. Al banco, cambiando un pezzo, si torna ai pezzi modulari.

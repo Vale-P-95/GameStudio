@@ -11,6 +11,9 @@ extends Node3D
 signal used(state: int)
 
 const DATA_PATH := "res://src/levels/machines/machines.json"
+## What each surface of the models is made of (also read by the Blender builder).
+const MATERIALS_PATH := "res://src/levels/machines/materials.json"
+const SURFACES := "res://assets/art/environments/materials/machines/"
 ## Nodes a listening horn can point at.
 const HINT_GROUP := &"machine_hint"
 ## Nodes the moon mirror shows while it is lit.
@@ -25,6 +28,8 @@ const PART_SEEN := 140.0
 const LAYER_WORLD := 1
 
 static var _data: Dictionary = {}
+static var _matters: Dictionary[String, StandardMaterial3D] = {}
+static var _dressed: Dictionary[Mesh, Mesh] = {}
 
 var kind := ""
 var key := ""
@@ -64,6 +69,51 @@ static func create(
 	machine._state = state if state != null else GameSession.machines
 	machine._stores = stores if stores != null else GameSession.stores
 	return machine
+
+
+## The shared material of a matter of materials.json ("stone", "brass", "glass"...).
+static func matter(matter_name: String) -> StandardMaterial3D:
+	if _matters.has(matter_name):
+		return _matters[matter_name]
+	var spec: Dictionary = (
+		JSON.parse_string(FileAccess.get_file_as_string(MATERIALS_PATH))[matter_name]
+	)
+	var made := StandardMaterial3D.new()
+	made.resource_name = "m_" + matter_name
+	var gain: Array = spec["gain"]
+	var tone := Color(gain[0], gain[1], gain[2]).linear_to_srgb()
+	tone.a = spec.get("alpha", 1.0)
+	made.albedo_color = tone
+	made.vertex_color_use_as_albedo = true
+	made.roughness = spec["rough"]
+	made.metallic = spec["metal"]
+	if spec["albedo"] != "":
+		made.albedo_texture = load(SURFACES + spec["albedo"])
+	if spec["normal"] != "":
+		made.normal_enabled = true
+		made.normal_texture = load(SURFACES + spec["normal"])
+	if spec.get("two_sided", false):
+		made.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if spec.has("alpha"):
+		made.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	else:
+		made.next_pass = LandDressing.ink_material()
+	_matters[matter_name] = made
+	return made
+
+
+## `source` with the matters on the surfaces the model names; the rest stays as the kit made it.
+static func _dress(source: Mesh) -> Mesh:
+	if source == null:
+		return null
+	if not _dressed.has(source):
+		var copy := source.duplicate() as Mesh
+		for i in copy.get_surface_count():
+			var given := copy.surface_get_material(i)
+			if given != null and given.resource_name.begins_with("m_"):
+				copy.surface_set_material(i, matter(given.resource_name.trim_prefix("m_")))
+		_dressed[source] = copy
+	return _dressed[source]
 
 
 ## A point of the model (x, y to the back, z up, as in machines.json) in Godot's axes.
@@ -330,7 +380,7 @@ func _build_body() -> void:
 	for level in KitLibrary.LOD_SUFFIXES.size():
 		var shown := MeshInstance3D.new()
 		shown.name = "Lod%d" % level
-		shown.mesh = KitLibrary.mesh(kind, level)
+		shown.mesh = _dress(KitLibrary.mesh(kind, level))
 		shown.visibility_range_begin = [0.0, 30.0, 80.0][level]
 		shown.visibility_range_end = [30.0, 80.0, 300.0][level]
 		add_child(shown)
@@ -347,7 +397,7 @@ func _build_parts() -> void:
 		_goals[part] = 0.0
 		_speeds[part] = 1.0
 		var shown := MeshInstance3D.new()
-		shown.mesh = KitLibrary.mesh("%s_part_%s" % [kind, part], 0, kind)
+		shown.mesh = _dress(KitLibrary.mesh("%s_part_%s" % [kind, part], 0, kind))
 		shown.visibility_range_end = PART_SEEN
 		node.add_child(shown)
 		if solids.has(part):

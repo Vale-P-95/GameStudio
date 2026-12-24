@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "points": [
+    {"id": "herbs_spring_a", "item": "herbs", "count": 2, "x": -186, "z": 462},
+    {"id": "herbs_spring_b", "item": "herbs", "count": 2, "x": -196, "z": 483},
+    {"id": "herbs_spring_c", "item": "herbs", "count": 2, "x": -182, "z": 475},
+    {"id": "wood_colliers", "item": "oak_wood", "count": 2, "x": -219, "z": 434},
+    {"id": "wood_resin", "item": "ash_wood", "count": 1, "x": -211, "z": 452}
+  ]
+}

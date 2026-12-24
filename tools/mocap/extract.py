@@ -45,6 +45,9 @@ save = {"names": np.array([str(n) for n in names]),
         "cam_P": cam["joints"].numpy(), "cam_T": cam["transforms"].numpy(),
         "conf": result["static_conf_logits"].numpy(),
         "boxes": np.asarray(result["tracking"]["boxes_xyxy"])}
+sample_fps = result.get("video", {}).get("source", {}).get("sample_fps")
+if sample_fps:  # run.py gave GEM the true pictures: they are this far apart in time
+    save["sample_fps"] = np.float64(sample_fps)
 try:
     post = postprocess_motion_result(result, soma_assets=ASSETS)
     o2, _ = fk(post["pred_soma_params_global"])
@@ -53,5 +56,5 @@ except Exception as e:
     print("postprocess failed:", repr(e))
 np.savez_compressed(sys.argv[2], **save)
 for k, v in save.items():
-    print(k, v.shape)
+    print(k, np.shape(v))
 print(list(save["names"]))

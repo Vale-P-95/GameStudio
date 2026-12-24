@@ -33,17 +33,17 @@ def lwall(mb, x0, x1, z0, z1, cols=(), k=1.):
         q(cx-hw, cx+hw, low, z1)
     q(at, x1, z0, z1)
 
-def lopening(mb, R, cx, hw, sill, zs, lit=True, depth=.34, ring=.22, bars=True, door=False, hood=True):
+def lopening(mb, R, cx, hw, sill, zs, lit=True, depth=.34, ring=.22, bars=True, door=False, hood=True, glow=None):
     """Vano ad arco: spallette in ombra, vetro (acceso o spento) sul fondo, piombature, ghiera di conci di calcare, davanzale."""
     n = L3(12, 8, 4); out = [(cx-hw, sill)]+arc(cx, hw, zs, n)+[(cx+hw, sill)]
     for (xa, za), (xb, zb) in zip(out, out[1:]+out[:1]): lface(mb, [(xa, depth, za), (xb, depth, zb), (xb, 0, zb), (xa, 0, za)], .62, 'yz' if abs(xa-xb) < abs(za-zb) else 'xy')
     glass = [(x, depth-.02, z) for x, z in out[::-1]][::-1]
     top = zs+hw
-    with tint(mb, '#FFC45C' if lit else '#27304E'), fired(lit):
+    with tint(mb, glow or ('#FFC45C' if lit else '#27304E')), fired(lit):
         mb.add(glass, [tuple(range(len(glass)))], [uv(LITC if lit else PLASTER, .3+.4*(x-cx+hw)/(2*hw), .3+.4*(z-sill)/max(.1, top-sill)) for x, _, z in glass], [1.1 if z > zs-.2 else .92 for _, _, z in glass], smooth=False)
     if bars and C.lod < 2:
         with tint(mb, '#4A3528' if door else '#3A3A44'):
-            for t in ((-.36, 0, .36) if hw > .8 else (0,)): cut_box(mb, cx+t*hw-.04, cx+t*hw+.04, depth-.09, depth-.03, sill, zs+hw*math.sqrt(1-t*t)-sill, 1.)
+            for t in ((-.36, 0, .36) if hw > .8 else (0,)): cut_box(mb, cx+t*hw-.04, cx+t*hw+.04, depth-.09, depth-.03, zs+hw*math.sqrt(1-t*t), zs+hw*math.sqrt(1-t*t)-sill, 1.)
             z = sill+(.85 if door else .7)
             while z < zs+.1: cut_box(mb, cx-hw, cx+hw, depth-.085, depth-.035, z, .075, 1.); z += .95 if door else .66
     if bars and C.lod < 2:                                                                        # telaio di legno lungo l'arco e lunetta a raggi
@@ -143,7 +143,34 @@ def archive_tower(R):
     # ordine 1: portale e finestre
     with put(mb, 0, -Y, 0):
         lwall(mb, -X, X, -.3, 9.0, [(0, 1.55, [(-.3, 3.3)]), (-4.6, .55, [(1.3, 2.9)]), (4.6, .55, [(1.3, 2.9)])])
-        lopening(mb, R, 0, 1.55, -.3, 3.3, True, .55, .26, True, True)
+        lopening(mb, R, 0, 1.55, -.3, 3.3, True, 1.25, .26, False, False, glow='#8A5426')     # androne profondo, luce calda in fondo
+        with tint(mb, '#2E2018'):                                                               # scaffali d'archivio in controluce
+            for x_ in (-1.45, -.50, .45, 1.40): cut_box(mb, x_-.04, x_+.04, 1.08, 1.20, 3.15, 3.15, 1.)
+            for z_ in (.12, .88, 1.64, 2.40, 3.15): cut_box(mb, -1.5, 1.5, 1.05, 1.20, z_, .08, 1.)
+        for row, z_ in enumerate((.12, .88, 1.64, 2.40)):
+            x_, n_ = -1.38, 0
+            while x_ < 1.34 and C.lod < 2:                                                      # faldoni di altezze e colori diversi
+                w_ = .10+.05*((n_*7+row*3) % 4)/3
+                if (n_+row*2) % 7 != 5:
+                    with tint(mb, ('#5A2620', '#3E3424', '#6A4A2A', '#2C3040', '#7A6038')[(n_*3+row) % 5]): cut_box(mb, x_, x_+w_, 1.07, 1.19, z_+.42+.05*((n_*5+row) % 4), .42+.05*((n_*5+row) % 4), 1.)
+                x_ += w_+.015; n_ += 1
+        for sg in (-1, 1):                                                                      # due ante di quercia semiaperte, con bandelle e borchie
+            with put(mb, sg*1.52, .12, -.3, 0 if sg < 0 else 180, 0, 0):
+                with put(mb, 0, 0, 0, 38 if sg < 0 else -38):
+                    w = 1.30
+                    with tint(mb, '#7A5236'):
+                        for i in range(5): cut_box(mb, i*w/5+.008, (i+1)*w/5-.008, -.06, .05, 3.55, 3.55, .9+.09*(i % 2))
+                    for face in (-.085, .065):
+                        with tint(mb, KIRON):
+                            for z_ in (.45, 1.75, 3.0): cut_box(mb, .02, w-.06, face, face+.025, z_+.12, .12, 1.)
+                        with tint(mb, KGOLD):
+                            for z_ in (.51, 1.81, 3.06):
+                                for i in range(L3(5, 3, 0)): cut_box(mb, .12+i*.24, .17+i*.24, face-.012, face+.037, z_+.03, .06, 1.1)
+                            cut_box(mb, w-.22, w-.14, face-.03, face+.055, 1.45, .10, 1.15)
+        lbox(mb, -1.55, 1.55, .02, .30, 3.25, 3.52, 1.05)                                        # architrave e lunetta a raggi di ferro
+        with tint(mb, KIRON):
+            for r_ in (.55, 1.05, 1.5): cord(mb, [Vector((-r_*math.cos(math.pi*i/14), .24, 3.5+r_*.86*math.sin(math.pi*i/14))) for i in range(15)], .03, KIRON)
+            for i in range(1, 6): rod(mb, R, (0, .24, 3.52), (-1.5*math.cos(math.pi*i/6), .24, 3.5+1.3*math.sin(math.pi*i/6)), .025)
         for i, (r, d, k) in enumerate(((1.82, .26, 1.10), (2.10, .16, 1.0))):                     # ghiere sovrapposte del portale
             m = L3(19, 13, 9)
             for j in range(m):
