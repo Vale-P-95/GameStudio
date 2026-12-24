@@ -1,0 +1,227 @@
+# Know-how: tecniche e strumenti Godot
+
+Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecnica o strumento nuovo. Gli errori e le correzioni restano in [ERRORI.md](ERRORI.md): qui si cita solo il numero (E-nn), senza ripeterne il contenuto.
+
+## Quando si aggiorna
+
+- **Chi crea, accende, spegne o scarta una tecnica o uno strumento aggiorna questa pagina nella stessa PR.** Si aggiunge la scheda e la riga nella tabella, oppure si cambia lo stato.
+- Si riportano solo **misure fatte davvero**, con dove sono state fatte. Una stima si scrive come stima. Se non è stato misurato, si scrive "non misurato".
+- Una tecnica scartata non si cancella: si scrive il perché, così nessuno la rifà.
+- I dettagli lunghi (tabelle, fonti, confronti) stanno nei documenti di `docs/tech/`: qui si mette il collegamento.
+
+## Modello di scheda
+
+```markdown
+### Nome
+- **Stato:** in uso | spenta | in prova | scartata
+- **Problema:** che cosa non andava.
+- **Come funziona:** in parole semplici.
+- **Come si usa:** interruttore o comando.
+- **Misurato:** numero, dove (PC o cloud), data o PR. Altrimenti "non misurato".
+- **Limiti:** che cosa non fa, che cosa può rompere.
+- **Dove sta:** file, PR, documento.
+```
+
+**Gli stati.** *In uso*: agisce nel gioco, o lo strumento si usa. *Spenta*: il codice è in `main` ma non agisce. *In prova*: ancora in una PR aperta o in lavorazione. *Scartata*: provata e abbandonata.
+
+**Le misure.** "PC" è il computer di Valerio (GTX 1660 Super). "Cloud" è il disegno fatto dal processore, senza scheda grafica: vale per confrontare le immagini e contare i triangoli, **non** per i millisecondi. Le regole di misura sono in [tech/misure-prestazioni.md](tech/misure-prestazioni.md).
+
+## Indice (stato al 24/12/2026)
+
+| Tecnica o strumento | A che serve | Stato |
+|---|---|---|
+| Ombra del sole con metà letture | fluidità | in uso |
+| Dissolvenza in lontananza | niente oggetti che compaiono di colpo | in uso |
+| Stesso punto di misura per i livelli di dettaglio | case che non spariscono | in uso |
+| Effetti preparati in caricamento | niente scatto al primo effetto | in uso |
+| Erba: ciuffi invisibili saltati e fili lontani coricati | fluidità | in uso |
+| Terreno: un passaggio dove il suolo è uniforme | fluidità | in uso |
+| Grafica automatica | fluidità su computer diversi | spenta |
+| Memoria del suolo | fluidità nelle viste dall'alto | spenta |
+| Terreno che sente chi passa | erba che reagisce ai corpi | spenta |
+| Bordi pieni, colori su un quarto dei punti | fluidità in QHD | in prova |
+| Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | in prova |
+| Superfici proprie di Stillmere | resa degli edifici | in prova |
+| Sonda del borgo | dove vanno i millisecondi | in uso |
+| Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
+| Lente dei costi | oggetti più costosi e lavoro sprecato | in prova |
+| Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
+| Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
+| Precisione di calcolo adattiva | fluidità | scartata |
+| Altre prove di alleggerimento | fluidità | scartate |
+
+## Tecniche nel gioco
+
+### Ombra del sole con metà letture
+- **Stato:** in uso in Pianure, Stillmere, Narrows e Floe. Le altre terre leggevano già 8 punti.
+- **Problema:** il bordo morbido dell'ombra costa caro, perché ogni punto dello schermo legge la mappa delle ombre 16 volte.
+- **Come funziona:** si legge 8 volte e si allarga la sfumatura (`sun_shadow_blur` da 1,6 a 2,4). Il bordo resta uguale.
+- **Come si usa:** è già attiva. Si torna indietro rimettendo i due valori.
+- **Misurato:** PC, QHD: da 0,6 a 1,4 ms in meno (PR 638 e 642). Cloud, 1080p: differenza media dell'immagine 0,14 su 255.
+- **Limiti:** con 4 letture da vicino si vede la grana. In movimento lo sfarfallio è stato controllato solo nel cloud.
+- **Dove sta:** PR 642; [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md) §1.
+
+### Dissolvenza in lontananza
+- **Stato:** in uso.
+- **Problema:** erba, rocce, cespugli, fiumi e pareti comparivano o sparivano a blocchi (E-62, E-70, E-71).
+- **Come funziona:** Godot nasconde un gruppo di oggetti tutto insieme, misurando dal suo centro. `DrawDistance` tiene in vita il gruppo più a lungo e fa ritirare ogni cosa per conto suo, rimpicciolendola nello shader o sfumandola a puntini. I pezzi grandi restano finché il loro bordo più vicino è lontano abbastanza.
+- **Come si usa:** agisce da sola. Per shader e oggetti nuovi valgono le regole di [tech/pop-in.md](tech/pop-in.md).
+- **Misurato:** PC: fotogrammi oltre 20 ms da 26-39 a 1-2 a Stillmere e da 30-37 a 4-6 nelle Pianure, insieme al limite sulla creazione dell'erba (PR 462). Bambù che sfuma fra 90 e 109 m; comparse nel Floe da 185 a 8 punti dello schermo (PR 561).
+- **Limiti:** uno shader nuovo che non include `far_fade.gdshaderinc` torna a far comparire le cose di colpo.
+- **Dove sta:** `src/levels/dressing/draw_distance.gd`; test `tests/unit/levels/test_draw_distance.gd`.
+
+### Stesso punto di misura per i livelli di dettaglio
+- **Stato:** in uso.
+- **Problema:** correndo verso una casa, per un istante non si disegnava (E-73).
+- **Come funziona:** un oggetto ha più versioni, dettagliata da vicino e semplice da lontano. Ognuna misurava la distanza dal proprio centro. Ora hanno tutte lo stesso riquadro.
+- **Come si usa:** `LodBounds.share(radice, parti)` quando si costruiscono i livelli.
+- **Misurato:** 55 pezzi su 82 avevano centri diversi di oltre 2 cm (PR 486).
+- **Limiti:** vale solo per chi lo chiama.
+- **Dove sta:** `src/levels/dressing/lod_bounds.gd`.
+
+### Effetti preparati in caricamento
+- **Stato:** in uso.
+- **Problema:** la prima volta che compare un effetto la scheda deve preparare il suo programma, e il gioco fa uno scatto.
+- **Come funziona:** appena c'è una camera 3D, ogni effetto viene disegnato una volta dietro uno schermo nero.
+- **Come si usa:** automatico. Un effetto creato a gioco avviato va aggiunto qui; il test elenca quelli attesi.
+- **Misurato:** non ho trovato misure annotate.
+- **Limiti:** copre solo gli effetti dell'elenco.
+- **Dove sta:** `src/vfx/pipeline_warmup.gd`; test `tests/unit/vfx/test_pipeline_warmup.gd`.
+
+### Erba: meno lavoro per ciò che non si vede
+- **Stato:** in uso.
+- **Problema:** l'erba pesa molto, anche per i ciuffi fuori dalla dissolvenza e per i fili lontani più sottili di un punto dello schermo.
+- **Come funziona:** i ciuffi fuori dalle distanze non calcolano colori, vento e onde (tutte le terre). Nelle Pianure, fra 20 e 32 m, una parte dei fili si corica; le spighe restano.
+- **Come si usa:** la seconda parte si regola con `thin_share` e `thin_over` (0 la spegne).
+- **Misurato:** ciuffi saltati: 0,05% di punti diversi nell'immagine, millisecondi non misurati (PR 560). Fili coricati: nessuna misura annotata.
+- **Limiti:** il guadagno in millisecondi non è noto.
+- **Dove sta:** `assets/art/shaders/storybook_grass.gdshader`, `src/levels/dressing/grass_ring.gd`.
+
+### Terreno: un passaggio dove il suolo è uniforme
+- **Stato:** in uso.
+- **Problema:** il plugin del terreno legge le texture quattro volte per punto, anche quando il risultato è identico.
+- **Come funziona:** se i quattro angoli hanno lo stesso suolo, si legge una volta sola.
+- **Come si usa:** automatico.
+- **Misurato:** cloud: immagine uguale (differenza massima 1 su 255), il 63-76% del suolo prende la via breve. PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
+- **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
+- **Dove sta:** `src/levels/terrain_quality.gd`, PR 619.
+
+## Tecniche pronte ma spente
+
+### Grafica automatica
+- **Stato:** spenta di default, finché Valerio non vede il confronto. Si accende dal menu Grafica.
+- **Problema:** lo stesso gioco deve restare fluido su computer diversi.
+- **Come funziona:** fa una prima scelta in base a scheda e schermo, poi guarda il tempo della scheda. Se è lenta abbassa a gradini la risoluzione del 3D e, per ultimo, la qualità. Se c'è margine risale. Sotto il 100% l'immagine si ricostruisce con FSR 1.
+- **Come si usa:** menu Grafica, "Grafica automatica". Confronto sul PC: `tools/godot/graphics_compare.tscn`.
+- **Misurato:** non misurata sul PC.
+- **Limiti:** sotto il 100% l'immagine perde qualcosa; da controllare contorno, erba e foglie in movimento.
+- **Dove sta:** `src/core/settings/auto_graphics.gd` e `auto_graphics_driver.gd`; [note di prova](../production/qa/evidence/grafica-automatica/README.md).
+
+### Memoria del suolo
+- **Stato:** spenta.
+- **Problema:** il terreno rimescola a ogni fotogramma le stesse texture, che non cambiano mai.
+- **Come funziona:** dipinge il suolo una volta, visto dall'alto, in tre anelli attorno alla camera, poi lo rilegge. Camminando dipinge solo le strisce nuove.
+- **Come si usa:** nessuna scena la usa. Si prova con `tools/godot/rendering_ideas_probe.tscn`.
+- **Misurato:** PC, QHD: 1,4-2,4 ms in meno nelle viste dall'alto, niente a piedi. Memoria video in più: circa 680-850 MB (PR 638).
+- **Limiti:** in gioco si sta quasi sempre a piedi, dove l'erba copre il suolo. A Stillmere la memoria video è già quasi al limite.
+- **Dove sta:** `src/rendering/ground_memory.gd` e `ground_memory_code.gd`; E-101; [tech](tech/tecniche-nuove-rendering-2026-12.md) §2.
+
+### Terreno che sente chi passa
+- **Stato:** spenta (`grass_feels_steps` è falso).
+- **Problema:** Wren e le creature attraversano l'erba senza toccarla.
+- **Come funziona:** una griglia di 40 m attorno alla camera, calcolata sulla scheda grafica. Dove passa un corpo l'erba si corica, resta calpestata, si rialza in una decina di secondi. I colpi d'ala la scuotono.
+- **Come si usa:** `grass_feels_steps` sulla terra. Filmato e tempi: `tools/godot/touch_field_film.tscn`.
+- **Misurato:** memoria prevista meno di 1 MB. Tempo sulla scheda **non ancora misurato** sul PC (la stima è sotto 0,2 ms).
+- **Limiti:** non provata in uno scontro vero; fino a 16 corpi e 8 raffiche insieme.
+- **Dove sta:** `src/rendering/touch_field.gd`, `touch_field.glsl`, `meadow_steps.gd` (PR 647); E-103.
+
+## Tecniche in prova
+
+### Bordi pieni, colori su un quarto dei punti
+- **Stato:** in prova, spenta (PR 661 aperta).
+- **Problema:** in QHD quasi tutto il tempo cresce con il numero di punti da colorare.
+- **Come funziona:** bordi e fili d'erba restano a piena risoluzione, i colori si calcolano su un quarto dei punti. L'immagine si ricompone usando anche i fotogrammi precedenti.
+- **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
+- **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. Millisecondi **non ancora misurati** sul PC.
+- **Limiti:** immagine più morbida; non provata con Wren e creature in movimento; non va sommata all'FSR 2.
+- **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl` sul ramo della PR 661.
+
+### Scelta pianta per pianta sulla scheda grafica ("setaccio")
+- **Stato:** in prova, spento; non ancora pubblicato in una PR.
+- **Problema:** Godot sceglie cosa disegnare a blocchi di piante, quindi disegna anche ciò che è fuori vista, nascosto o troppo fine.
+- **Come funziona:** la scheda grafica controlla ogni pianta e disegna solo quelle che servono, con il dettaglio giusto.
+- **Come si usa:** comandi non ancora pubblicati.
+- **Misurato:** cloud, conteggi: cantiere di Cedar Deep da 4,0 a 2,5 milioni di triangoli e da 3665 a 1481 chiamate di disegno; borgo delle Pianure da 7,0 a 2,9 milioni. Millisecondi **non misurati**.
+- **Limiti:** riguarda alberi, oggetti e decorazione sparsa, non l'erba ad anelli. Il contatore dei triangoli di Godot non è affidabile con questi disegni.
+- **Dove sta:** `src/rendering/instance_sieve.gd` e `.glsl` (ramo ancora da pubblicare).
+
+### Superfici proprie di Stillmere
+- **Stato:** in prova (PR 654 aperta).
+- **Problema:** gli edifici di Stillmere usavano le texture del villaggio delle Pianure.
+- **Come funziona:** un atlante 4K composto dalle superfici dipinte già esistenti, con la stessa disposizione, così nessun modello cambia.
+- **Come si usa:** `tools/art/material_maker/surface_atlas.py`.
+- **Misurato:** memoria video in più circa 45 MB.
+- **Limiti:** confrontato in Blender, non ancora nel gioco.
+- **Dove sta:** PR 654.
+
+## Strumenti per misurare e controllare
+
+### Sonda del borgo
+- **Stato:** in uso.
+- **Problema:** non si sapeva quale parte pesasse, e si ottimizzava a caso (E-74).
+- **Come funziona:** misura una vista intera, poi spegne una parte alla volta. La differenza è il costo di quella parte.
+- **Come si usa:** `godot --path . --resolution 1920x1080 res://tools/godot/village_probe.tscn -- <uscita.json>` sul PC.
+- **Misurato:** nelle viste alte del borgo il terreno costa 5-6 ms in 1080p.
+- **Limiti:** solo le due viste alte delle Pianure; nel cloud i numeri non valgono.
+- **Dove sta:** `tools/godot/village_probe.gd` (PR 578).
+
+### Mappa dei costi
+- **Stato:** in uso; la prima corsa sul PC è in coda.
+- **Problema:** serve la stessa misura per ogni terra e per ogni passata del motore.
+- **Come funziona:** disegna ogni vista intera e senza una parte alla volta, e legge il profilo del motore.
+- **Come si usa:** `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land <terra> --views <viste> --out <cartella>`.
+- **Misurato:** non ancora sul PC.
+- **Limiti:** serve Python; le parti si coprono, quindi la somma non fa il totale. Nel conteggio dei triangoli il motore sbaglia per le piante con livelli di dettaglio (i millisecondi sono giusti).
+- **Dove sta:** `tools/audit/gpu_cost_map.py`, `tools/godot/gpu_cost_map.gd` (PR 647).
+
+### Lente dei costi
+- **Stato:** in prova, non ancora pubblicata.
+- **Problema:** la mappa dei costi dice quale parte pesa, non quali oggetti.
+- **Come funziona:** per ogni inquadratura elenca gli oggetti più costosi e quanto lavoro finisce fuori vista o nascosto.
+- **Come si usa:** comandi non ancora pubblicati.
+- **Misurato:** cloud: nel borgo da terra circa metà dei 7 milioni di triangoli è fuori inquadratura o più fine del necessario; al cantiere di Cedar Deep il 40% è nascosto.
+- **Limiti:** conta il lavoro, non i millisecondi.
+- **Dove sta:** stesso lavoro del setaccio.
+
+### Camminata anti pop-in (`popin_walk`)
+- **Stato:** in uso.
+- **Problema:** scatti, lampi e comparse si vedono solo muovendosi.
+- **Come funziona:** la camera percorre una linea. In `film` salva i fotogrammi e segna quelli che cambiano di colpo; in `bench` elenca i fotogrammi lenti e dove è andato il tempo; `flicker` cerca i lampi.
+- **Come si usa:** `tools/godot/popin_walk.tscn -- <terra> <x0> <z0> <x1> <z1> <uscita> [film|bench|flicker]`.
+- **Misurato:** ha trovato uno scatto di 11,6 ms ogni 0,4 s nelle Pianure, poi corretto (PR 521, E-72).
+- **Limiti:** `flicker` scatta anche per il solo movimento di erba e corpi.
+- **Dove sta:** `tools/godot/popin_walk.gd`.
+
+### Collaudatore automatico
+- **Stato:** in prova (PR 666 aperta).
+- **Problema:** blocchi, cadute e oggetti attraversabili si scoprivano solo giocando.
+- **Come funziona:** Wren percorre da sola i sentieri e il fuori strada con il controllo vero, poi scrive un resoconto per gravità con mappa e foto. `compare_views.gd` alterna `main` e un ramo sulle stesse viste e dà un verdetto.
+- **Come si usa:** `tools/godot/playtester/README.md` sul ramo della PR.
+- **Misurato:** cloud, primo giro su Stillmere: 30 km, 52.891 oggetti controllati, 64 difetti.
+- **Limiti:** fluidità e lampi richiedono il PC; non guarda creature, dialoghi e interni; non giudica la bellezza. Sul PC gira da solo solo per una notte di prova, approvata una volta.
+- **Dove sta:** `tools/godot/playtester/`.
+
+## Scartate
+
+### Precisione di calcolo adattiva (VRS)
+- **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.
+- **Misurato:** PC: 0 ms. Cloud: salta solo l'11% dei colori, quasi tutti nel cielo e nel prato lontano (E-102).
+- **Perché no:** il nostro stile ha pennellate e fili d'erba ovunque.
+- **Dove sta:** `src/rendering/adaptive_shading.gd` e `.glsl`, spento.
+
+### Altre prove di alleggerimento
+Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m e letture di texture condivise sul terreno (PR 583, non unita) non hanno dato guadagno o cambiavano l'immagine (E-74). Le ombre fuse fra un livello e l'altro (`blend_splits`) costavano circa 1,1 ms (PR 462).
+
+## Idee non ancora provate
+
+Classifica con stime e fonti in [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md): impronte su neve e fango, fumo illuminato da sei lati, particelle che rimbalzano, ombre di contatto. Ricerche: [tech/ricerca-tecniche-godot-2026-12.md](tech/ricerca-tecniche-godot-2026-12.md), [tech/salto-grafico-godot-4.7.md](tech/salto-grafico-godot-4.7.md). Strumenti esterni provati e messi da parte: fine di [ERRORI.md](ERRORI.md).
