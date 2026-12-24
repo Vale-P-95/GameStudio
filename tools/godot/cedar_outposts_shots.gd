@@ -55,6 +55,11 @@ func _ready() -> void:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		var image := get_viewport().get_texture().get_image()
+		var counts := [
+			RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME,
+			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
+		].map(func(info: int) -> int: return RenderingServer.get_rendering_info(info))
+		print("cost ", view_name, " draws ", counts[0], " primitives ", counts[1])
 		image.save_jpg(out_dir.path_join(view_name + ".jpg"), 0.9)
 		print("shot ", view_name)
 	# The teardown of the level takes minutes on a software renderer: leave at once.
