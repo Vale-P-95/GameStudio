@@ -1,0 +1,2 @@
+# Calcare del cortile: texture 4K pesanti, in Git LFS
+*.webp filter=lfs diff=lfs merge=lfs -text

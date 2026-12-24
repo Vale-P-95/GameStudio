@@ -86,6 +86,7 @@ var objects: ObjectPlacer
 func _init() -> void:
 	# As in Cedar Deep: the walls of the gorge close the view, and a shorter reach is lighter.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	shadow_distance = 140.0
 	layout_path = DATA_DIR + "eight_vales_layout.json"
 	heightmap_path = DATA_DIR + "eight_vales_height.r16"

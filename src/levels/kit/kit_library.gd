@@ -33,6 +33,8 @@ const FLOE_SURFACES: Dictionary[String, String] = {
 	"M_HP_FloeBone": "floe_grain",
 	"M_HP_FloeWood": "floe_grain",
 }
+## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
+const LIMESTONE_MATERIAL := "M_HP_Limestone"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 ## Pieces of this land have living leaves (wind, light through them), by the word after the
 ## land in their name; "" is the look of the others.
@@ -65,6 +67,8 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	if found != null and level == 0:
 		_add_outline(found)
 	_add_floe_surfaces(found)
+	if found != null:
+		_face_with_limestone(found, level == 0)
 	if found != null and piece.begins_with(LEAF_LAND):
 		_enliven_leaves(found, piece.get_slice("_", 1))
 	_meshes[key] = found
@@ -142,6 +146,13 @@ static func _add_grain(target: Mesh, land: String) -> void:
 		var plain := target.surface_get_material(i) as BaseMaterial3D
 		if plain != null and plain.resource_name == SOLID_MATERIAL:
 			target.surface_set_material(i, KitSurface.from(plain, land))
+
+
+static func _face_with_limestone(target: Mesh, inked: bool) -> void:
+	for i in target.get_surface_count():
+		var flat := target.surface_get_material(i)
+		if flat != null and flat.resource_name == LIMESTONE_MATERIAL:
+			target.surface_set_material(i, KitSurface.limestone(inked))
 
 
 static func _soak(target: Mesh, amount: float) -> void:

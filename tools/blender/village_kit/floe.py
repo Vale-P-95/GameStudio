@@ -2,7 +2,7 @@
 # Osso, pelli scure cucite, legno scarso, neve azzurrata e ghiaccio celeste. Quota 0 = neve calpestata; il mare sta a -1,2 m sotto il bordo della banchisa.
 BONE, HIDES, FWOOD, ICE_T, ICE_M, ICE_D = '#D9CDB2', ('#7E5A40', '#6B4C38', '#8E6A4A', '#5C4436'), '#7A5238', '#D8EEFB', '#62BEE2', '#17628E'
 FSNOW = '#DCE8F4'; FROCK = ('#3F465C', '#4B546C', '#333A50')
-M_ROCK, M_ICE = 4, 5                                                                                # superfici "ardesia" e "ghiaccio": nel gioco hanno i materiali di Material Maker
+M_ROCK, M_ICE = 5, 6                                                                                # superfici "ardesia" e "ghiaccio": nel gioco hanno i materiali di Material Maker
 def slate(mb, f):
     """Tutto quello che f() aggiunge diventa ardesia: nel colore dei vertici R = chiaro e scuro, G = neve."""
     nf, nv = len(mb.f), len(mb.v); f(); C_ = mb.c[nv:]; mean = sum(sum(c) for c in C_)/max(1, 3*len(C_))

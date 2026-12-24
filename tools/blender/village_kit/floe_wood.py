@@ -1,5 +1,5 @@
 # ---------- The Floe: ossa di zanna, alberi morti, ceppi, tronchi e cespugli piegati dal vento (tavola concept 173)
-M_BONE, M_WOOD = 6, 7                                                                               # nel gioco: grana dell'osso e della corteccia sopra il colore dei vertici
+M_BONE, M_WOOD = 7, 8                                                                               # nel gioco: grana dell'osso e della corteccia sopra il colore dei vertici
 DEAD, DEAD_D, TUSK, LEAF_F = '#96846A', '#6E5F4E', '#E6DCC4', '#4F8A6A'
 def painted(mb, slot, f):
     """Tutto quello che f() aggiunge prende la superficie slot (il colore resta nei vertici)."""
