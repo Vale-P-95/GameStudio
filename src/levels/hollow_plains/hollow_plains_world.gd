@@ -28,7 +28,7 @@ const PAINTED_PATHS := {
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
-const DIRT_TINT := Color(1.38, 1.32, 1.26)
+const DIRT_TINT := Color(1.66, 1.62, 1.52)
 ## The earth of a kitchen garden: half length of its heart line and full width around it (m).
 const GARDEN_HALF := 1.0
 const GARDEN_CORE := 1.5
@@ -160,12 +160,11 @@ func _add_land_bed() -> void:
 
 ## The hill brook trickles at three points along its course.
 func _add_brook_sound(points: Array) -> void:
-	var stream: AudioStream = load("res://audio/ambience/amb_plains_stream_01.ogg")
 	for i in [2, points.size() / 2, points.size() - 3]:
 		var at := Vector2(float(points[i][0]), float(points[i][1]))
 		var spot := LandSpot.new()
 		spot.name = "Brook%d" % i
-		spot.stream = stream
+		spot.stream = load("res://audio/ambience/amb_brook_pools_%02d.ogg" % (i % 2 + 1))
 		spot.position = Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y)
 		spot.unit_size = 3.0
 		spot.max_distance = 25.0
