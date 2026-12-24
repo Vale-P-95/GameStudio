@@ -91,3 +91,25 @@ Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` i
 - `hold_sign_*` (libro, chiave, stivale, boccale, incudine) e `hold_awning_blue` sulle facciate est del viale; `hold_laundry` nel vicolo a x 22; `hold_bell_post` e `hold_chain_stones` sul marciapiede ovest. Modelli in `tools/blender/village_kit/street201.py`.
 - Il filo delle facciate est è a `XE - 0,75` (profondità dei palazzi 6,7 m): insegne, tende e mescite vanno lì, a `XE` finiscono dentro il muro.
 - Prove in `production/qa/evidence/scrivenhold_strada/`.
+
+## Oggetti di rito e fuochi (tavole 202 e 200)
+
+- `hold_shrine`, `hold_chest_stack`, `hold_ash_basin`, `hold_papers`, `hold_scales`, `hold_brazier` sul lato ovest del viale. Modelli in `tools/blender/village_kit/rites202.py`.
+- Il marciapiede ovest è il percorso `canal_walk` (x -13,2): gli oggetti stanno a x <= -14.
+- Prove in `production/qa/evidence/scrivenhold_riti/`.
+
+## Cartai, scalinata dei lampionai, mura e botteghe (tavole 197, 199 e tavole 3, 4, 6 dell'estensione; 24 dicembre 2026)
+
+- **Quartiere dei cartai** (nord-est, x 33..68, z -6..-30, quota 12,8): due file di case che si guardano sul cortile con vasche, canaletta, ruota ad acqua, stenditoi, risme, stracci e festoni di lanterne.
+- **Scalinata dei lampionai** (x 46, da z -44 verso le mura nord): due rampe con lanterne, casa e bottega del lampionaio, rastrelliere, scale e botti ai piedi.
+- **Mura:** bracieri, stendardi, lanterne, fari, garitte, caditoie, balliste, mangani e calderoni alternati sui quattro lati.
+- **Botteghe** nel vicolo dietro il viale (inchiostri, rilegatore, sigilli, lampade, mappe) e angoli di lettura, torchio, montacarichi e banchi di strada.
+- Costruzione: `quarters()` in `gen_city.py`; moduli `cartai3a/3b`, `lampstairs4`, `muri5`, `negozi1`, `angoli3`, `trades197`, `goods199` in `tools/blender/village_kit/`.
+- Verifica: percorsi di `verify_scrivenhold`; catture in `production/qa/evidence/scrivenhold_quartieri/`.
+
+## Distretto degli archivi e borgo della cartiera (tavola 6 dell'estensione; 24 dicembre 2026)
+
+- **Ovest del viale:** al posto della fila di palazzi uguali, dall'alto in basso case degli studiosi, sala di copia, Torre degli Indici, arco del distretto, chiostro con giardino di lettura, montacarichi dei libri, mercato dei libri, fonderia di cere e sigilli.
+- **Fuori le mura, a ovest:** borgo della cartiera (mulino con ruota, capannone, due case, torre dei piccioni, stazione di posta, staccionata, vasche) con la postierla nelle mura.
+- Solo scenografia: rivelare la mappa, riposo, scambi, creazione, pericolo del fuoco, montacarichi e porta della postierla non hanno ancora logica di gioco; i tetti degli studiosi non sono collegati a un percorso verificato.
+- Costruzione: `west_district()` in `gen_city.py`; moduli `west_*.py` nel kit. Catture in `production/qa/evidence/scrivenhold_ovest/`.
