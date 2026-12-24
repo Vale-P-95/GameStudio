@@ -75,7 +75,9 @@ func _rope_village() -> void:
 	# Round the deck away from the hatch, over to the middle cedar and on to the last one.
 	route.append_array(_arc(up, 0.0, -180.0, 4.7))
 	var middle: Dictionary = _objects("forest_trunk_ring")[0]
-	var toward_last := 0.0 if _around(middle, 0.0, 5.0).distance_to(_around(down, 0.0, 0.0)) < 29.0 else 180.0
+	var toward_last := (
+		0.0 if _around(middle, 0.0, 5.0).distance_to(_around(down, 0.0, 0.0)) < 29.0 else 180.0
+	)
 	route.append(_around(middle, toward_last + 180.0, 5.0))
 	route.append_array(_arc(middle, toward_last + 180.0, toward_last + 360.0, 4.7))
 	route.append(_around(down, 180.0, 5.0))
