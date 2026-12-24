@@ -129,8 +129,9 @@ func _settings(view_name: String) -> void:
 	await get_tree().process_frame
 	# What the light of the sky that knows what covers it would cost.
 	for node: WorldEnvironment in _world.find_children("*", "WorldEnvironment", true, false):
-		SkyShade.apply(node, SkyShade.new())
-		await _measure(view_name, "con luce del cielo coperta")
+		for slices: int in [2, 1]:
+			SkyShade.apply(node, SkyShade.new(slices))
+			await _measure(view_name, "con luce del cielo coperta, giri %d" % slices)
 		SkyShade.apply(node, null)
 
 

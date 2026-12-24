@@ -14,6 +14,8 @@ const SCOPE := &"sky_shade"
 const ENGINE_SHADE := &"rb_ssao"
 const ENGINE_BOUNCE := &"rb_ssil"
 const FINAL := &"final"
+## Slices of the look around each point: 2 is the full version, 1 the light one.
+const FULL_SLICES := 2
 ## Bytes of the constants handed to the shader.
 const PUSH_BYTES := 128
 const PASSES: Array[StringName] = [
@@ -37,18 +39,21 @@ const PASSES: Array[StringName] = [
 @export_range(0.5, 4.0, 0.1) var power := 1.8
 ## Share of the darkness that falls on the sun and the lamps too, as a painter would. The
 ## storybook light fills its shadows by itself, so without it the shadows would stay flat.
-@export_range(0.0, 1.0, 0.05) var on_lights := 0.35
+@export_range(0.0, 1.0, 0.05) var on_lights := 0.2
 ## Strength of the light thrown back.
-@export_range(0.0, 4.0, 0.1) var bounce := 1.5
+@export_range(0.0, 4.0, 0.1) var bounce := 2.0
 ## Hue of the light of the sky, violet blue in the painted plates. Only its hue counts: how strong
 ## the light is comes from the environment, so night, rain and rooms keep their own.
-@export var sky_hue := Color(0.55, 0.57, 0.78)
+@export var sky_hue := Color(0.53, 0.6, 0.79)
 ## How much of the plain ambient light of the land gives way to that hue.
-@export_range(0.0, 1.0, 0.05) var sky_share := 0.75
+@export_range(0.0, 1.0, 0.05) var sky_share := 0.7
 ## Strength of that light against the plain one: below 1 the shade is deeper than today.
-@export_range(0.2, 1.5, 0.05) var sky_fill := 0.7
+@export_range(0.2, 1.5, 0.05) var sky_fill := 0.9
 
+var _slices := FULL_SLICES
+var _node: WorldEnvironment
 var _environment: Environment
+var _lit := false
 var _tail: Tail
 var _rd: RenderingDevice
 var _shaders: Dictionary[StringName, RID] = {}
@@ -76,7 +81,8 @@ class Tail:
 			head._keep_light(buffers)
 
 
-func _init() -> void:
+func _init(slices := FULL_SLICES) -> void:
+	_slices = slices
 	effect_callback_type = EFFECT_CALLBACK_TYPE_PRE_OPAQUE
 	RenderingServer.call_on_render_thread(_build)
 
@@ -99,6 +105,7 @@ static func apply(node: WorldEnvironment, effect: SkyShade) -> void:
 		func(one: CompositorEffect) -> bool: return not (one is SkyShade or one is Tail)
 	)
 	if effect != null:
+		effect._node = node
 		effect._environment = node.environment
 		# Held by the compositor alone: it knows the head, the head does not know it.
 		others.append_array([effect, Tail.new(effect)])
@@ -112,7 +119,13 @@ func _build() -> void:
 	for pass_name in PASSES:
 		var shader := _rd.shader_create_from_spirv(CODE.get_spirv(pass_name))
 		_shaders[pass_name] = shader
-		_pipelines[pass_name] = _rd.compute_pipeline_create(shader)
+		var constants: Array[RDPipelineSpecializationConstant] = []
+		if pass_name == &"look":
+			var slices := RDPipelineSpecializationConstant.new()
+			slices.constant_id = 0
+			slices.value = _slices
+			constants.append(slices)
+		_pipelines[pass_name] = _rd.compute_pipeline_create(shader, constants)
 	_nearest = _rd.sampler_create(RDSamplerState.new())
 	var soft := RDSamplerState.new()
 	soft.min_filter = RenderingDevice.SAMPLER_FILTER_LINEAR
@@ -122,7 +135,7 @@ func _build() -> void:
 
 func _render_callback(_type: int, data: RenderData) -> void:
 	var buffers := data.get_render_scene_buffers() as RenderSceneBuffersRD
-	if _rd == null or buffers == null or _environment == null:
+	if _rd == null or buffers == null or not is_outdoors():
 		return
 	var size := buffers.get_internal_size()
 	var half := (size + Vector2i.ONE) / 2
@@ -158,9 +171,13 @@ func _render_callback(_type: int, data: RenderData) -> void:
 	)
 	# From here to the end of the frame the engine believes these are its own.
 	_switch(true)
+	_lit = true
 
 
 func _keep_light(buffers: RenderSceneBuffersRD) -> void:
+	if not _lit:
+		return
+	_lit = false
 	_switch(false)
 	if _rd == null or not buffers.has_texture(SCOPE, &"light"):
 		return
@@ -182,6 +199,12 @@ func _switch(on: bool) -> void:
 	)
 	# The server hides this one from scripts: the resource passes it on at once.
 	_environment.ssil_enabled = on
+
+
+## Rooms put their own environment on the same node, with their own light and occlusion: there the
+## effect steps aside.
+func is_outdoors() -> bool:
+	return _environment != null and is_instance_valid(_node) and _node.environment == _environment
 
 
 func _ambient() -> Color:
