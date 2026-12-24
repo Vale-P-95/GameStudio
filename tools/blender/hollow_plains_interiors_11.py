@@ -322,7 +322,7 @@ def p_bunks(R, L=1.86, w=.80):
         f = lambda u, v: Vector((L/2-.50-D*v, -w/2+(u-.5)*W*1.12, hz+.028*math.sin(v*9+u*4+seed)*math.sin(u*7+seed)-(.20*max(0, (abs(u-.5)-.42)/.08)**1.5 if u < .5 else .03*max(0, (u-.92)/.08))))
         for i in range(12):
             for j in range(18):
-                with tint(mb, pat(i, j)): sheet(mb, lambda u, v: f((i+u)/12, (j+v)/18), 2, 2, PLASTER, 1., lambda u, v: (.3+.1*u, .3+.1*v), flip=True)
+                with tint(mb, pat(i, j)): sheet(mb, lambda u, v: f((i+u)/12, (j+v)/18), 2, 2, PLASTER, 1., lambda u, v: (.3+.1*u, .3+.1*v), flip=False)
         with put(mb, L/2-.06, -w/2, 0, -90): cushion(mb, (0, -.24, z+.23), .46, '#CDBFA6', -48, 6*(-1)**seed, .15)
     for z in (.62, .86): pole(mb, R, (-L/2+.05, -w-.0, z), (-L/2+.38, -w-.0, z), .020, '#8E7A62')
     [pole(mb, R, (x, -w-.01, .1), (x, -w-.01, 1.40), .024, '#8E7A62') for x in (-L/2+.38,)]; mb.s = getattr(mb, 's', None) or None; return mb
