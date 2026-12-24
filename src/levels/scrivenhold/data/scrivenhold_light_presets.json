@@ -2,6 +2,8 @@
  "source": "design/art/art-direction.md: blu inchiostro #1E2A44, ambra #F0A93C, pietra #8E8C86; concept 07 (notte dopo la pioggia) e 08 (mattina dorata). L'orologio e' quello di Stillmere (D-056)",
  "atmosphere": {},
  "day_cycle": {
+  "cloud_place": [0.86, 0.37],
+  "cumulus": 0.7,
   "source": "D-056",
   "sun_turn": -60,
   "exposure": [
