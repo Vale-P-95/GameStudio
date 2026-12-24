@@ -18,6 +18,11 @@ const VIEWS := {
 	"frutteto": [Vector3(-50.5, 3.4, 327), Vector3(-60, 1.6, 298), 66.0, "plains_morning"],
 	"fontana": [Vector3(-52, 2.0, 309), Vector3(-61, 1.2, 299), 66.0, "plains_morning"],
 	"frutto_vicino": [Vector3(-61, 2.0, 330), Vector3(-67, 2.6, 319), 66.0, "plains_morning"],
+	"gola": [Vector3(199, 5.0, -38), Vector3(232, 6.0, -88), 66.0, "14.8"],
+	"gola_vicino": [Vector3(214, 2.6, -68), Vector3(236, 6.0, -82), 68.0, "14.8"],
+	"gola_fronte": [Vector3(196, 9.0, -74), Vector3(230, 6.0, -80), 66.0, "14.8"],
+	"cerchio": [Vector3(462, 7.0, -212), Vector3(480, 3.0, -250), 66.0, "14.8"],
+	"cerchio_vicino": [Vector3(473, 3.0, -232), Vector3(481, 3.0, -251), 66.0, "14.8"],
 	"villaggio_vuoto_alto": [Vector3(-20, 34, 400), Vector3(-65, 0, 290), 60.0, "plains_morning"],
 	"villaggio_abitato": [Vector3(-262, 24, 150), Vector3(-312, 2, 70), 62.0, "plains_noon"],
 	"sala_capifamiglia": [Vector3(-290, 2.2, 78), Vector3(-318, 4, 98), 65.0, "plains_noon"],
@@ -84,8 +89,18 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
+	var views := VIEWS.duplicate()
+	for spec: Dictionary in world.layout.data.get("views", []):  # views of the zone files
+		var eye: Array = spec["eye"]
+		var target: Array = spec["target"]
+		views[spec["name"]] = [
+			Vector3(eye[0], eye[1], eye[2]), Vector3(target[0], target[1], target[2]),
+			float(spec.get("fov", 62.0)), String(spec.get("light", "plains_morning"))
+		]
+	if args.size() < 2:
+		wanted = PackedStringArray(views.keys())
 	for view_name in wanted:
-		var view: Array = VIEWS[view_name]
+		var view: Array = views[view_name]
 		camera.fov = view[2]
 		await _set_light(world, view[3])
 		camera.global_position = _above(world, view[0])

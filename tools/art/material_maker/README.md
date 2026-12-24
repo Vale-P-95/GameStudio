@@ -216,3 +216,10 @@ frozen grass, snow on what faces up and rime from the foot (`kit_frost`).
 Material Maker exports into the `detail` and `normal` pairs of
 `assets/art/3d/weapons/surfaces/`. The graphs are kept in `surfaces/graphs/`. Colours are not in
 the textures: they live in the table of `link_weapon_materials.py`.
+
+## Narrows and Cedar Deep atlases and surfaces (24 December)
+
+`surface_atlas_narrows.py` and `surface_atlas_cedar.py` now build the two land atlases from the shared
+painted surfaces and replace the `narrows` and `cedar_deep` branches of `land_atlas.py`: do not run
+those two branches again, they would bring the old atlases back. `narrows_materials.py` and
+`cedar_materials.py` make the new surfaces; `surface_library.py` turns any surface into a Blender material.

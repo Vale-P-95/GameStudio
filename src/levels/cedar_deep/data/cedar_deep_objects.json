@@ -116,6 +116,18 @@
   "forest_trunk_tent": {"kit": "forest_trunk_tent", "steps": [25, 70], "shape": "", "size": [4.5, 3.8, 4.8], "collide": "kit", "visible_to": 220, "shadow": true},
   "forest_wall_torch": {"kit": "forest_wall_torch", "steps": [18, 45], "shape": "", "size": [0.3, 1.6, 0.8], "collide": "none", "visible_to": 80, "shadow": false},
   "giant_cedar": {"tree": {"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"], "atlas": "cedar", "lod_ends": [60, 170], "visible_to": 1100}, "shape": "", "size": [6.8, 40, 6.8], "collide": "trunk", "visible_to": 1100, "shadow": true},
-  "cedar_root": {"tree": {"model": ["tree_cedar_root_a", "tree_cedar_root_b"], "atlas": "cedar", "lod_ends": [22, 60], "visible_to": 130}, "shape": "", "size": [9, 1, 1], "collide": "none", "visible_to": 130, "shadow": true}
+  "cedar_root": {"tree": {"model": ["tree_cedar_root_a", "tree_cedar_root_b"], "atlas": "cedar", "lod_ends": [22, 60], "visible_to": 130}, "shape": "", "size": [9, 1, 1], "collide": "none", "visible_to": 130, "shadow": true},
+  "forest_hollow_cedar": {"kit": "forest_hollow_cedar", "steps": [25, 70], "shape": "", "size": [11.4, 8.9, 10.3], "collide": "kit", "visible_to": 220, "shadow": true},
+  "forest_split_cedar": {"kit": "forest_split_cedar", "steps": [25, 70], "shape": "", "size": [7.9, 10.8, 7.3], "collide": "kit", "visible_to": 220, "shadow": true},
+  "forest_sawn_stump": {"kit": "forest_sawn_stump", "steps": [25, 70], "shape": "", "size": [6.5, 2.7, 6.4], "collide": "kit", "visible_to": 220, "shadow": true},
+  "forest_log_stair": {"kit": "forest_log_stair", "steps": [25, 70], "shape": "", "size": [12.0, 3.8, 3.6], "collide": "kit", "visible_to": 220, "shadow": true},
+  "forest_nurse_log": {"kit": "forest_nurse_log", "steps": [25, 70], "shape": "", "size": [6.0, 2.8, 2.3], "collide": "kit", "visible_to": 220, "shadow": true},
+  "forest_glow_caps": {"kit": "forest_glow_caps", "steps": [14, 32], "shape": "", "size": [1.6, 1.1, 1.0], "collide": "none", "visible_to": 70, "shadow": false},
+  "forest_bracket_chunk": {"kit": "forest_bracket_chunk", "steps": [14, 32], "shape": "", "size": [2.1, 1.1, 1.3], "collide": "kit", "visible_to": 70, "shadow": false},
+  "forest_berry_bush": {"kit": "forest_berry_bush", "steps": [14, 32], "shape": "", "size": [1.9, 1.7, 1.8], "collide": "none", "visible_to": 70, "shadow": false},
+  "forest_sword_fern_giant": {"kit": "forest_sword_fern_giant", "steps": [14, 32], "shape": "", "size": [2.3, 2.3, 2.3], "collide": "none", "visible_to": 70, "shadow": false},
+  "forest_fiddlehead_clump": {"kit": "forest_fiddlehead_clump", "steps": [14, 32], "shape": "", "size": [0.9, 1.3, 1.0], "collide": "none", "visible_to": 70, "shadow": false},
+  "forest_moss_mound": {"kit": "forest_moss_mound", "steps": [25, 70], "shape": "", "size": [2.9, 1.2, 2.0], "collide": "kit", "visible_to": 220, "shadow": true},
+  "forest_flora_outcrop": {"kit": "forest_flora_outcrop", "steps": [25, 70], "shape": "", "size": [4.5, 4.4, 3.0], "collide": "kit", "visible_to": 220, "shadow": true}
  }
 }
