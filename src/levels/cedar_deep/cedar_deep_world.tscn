@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/levels/cedar_deep/cedar_deep_world.gd" id="1"]
 [ext_resource type="PackedScene" path="res://src/levels/audio/cedar_deep_audio.tscn" id="2_audio"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="atmo_day"]
 [ext_resource type="Script" path="res://src/ui/dialogue/npc_talk.gd" id="3_talk"]
 [ext_resource type="Script" path="res://src/levels/cedar_deep/leshy_scenes.gd" id="4_leshy"]
+[ext_resource type="Script" path="res://src/levels/wildlife/wildlife.gd" id="wild_life"]
 
 [node name="CedarDeepWorld" type="Node3D"]
 script = ExtResource("1")
@@ -28,3 +29,7 @@ script_path = "res://src/data/dialogue/act2_cedar_deep.dialogue"
 
 [node name="LeshyScenes" type="Node" parent="."]
 script = ExtResource("4_leshy")
+
+[node name="Wildlife" type="Node3D" parent="."]
+script = ExtResource("wild_life")
+data_path = "res://src/levels/wildlife/data/cedar_deep_wildlife.json"
