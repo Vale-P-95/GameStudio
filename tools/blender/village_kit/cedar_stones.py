@@ -4,10 +4,10 @@ from mathutils.bvhtree import BVHTree
 # Roccia = poliedri convessi tagliati a piani (facce vive, spigoli smussati e schiariti, texture di pietra per faccia),
 # muschio = calotte irregolari sulle facce che guardano in su, radici e legno di cedro rosso. Fronte -Y, origine a terra.
 # Ogni elemento prende un seme proprio da R: i tre LOD hanno la stessa sagoma.
-ST_ROCK = ('#76859C', '#8391A6', '#697790', '#86929C', '#77809C')
+ST_ROCK = ('#747A6E', '#7E8276', '#6A7268', '#848678', '#727468')
 ST_SHADE, ST_WOOD, ST_RED, ST_DARK, ST_PALE = '#5A5878', '#8A4A30', '#733522', '#5C3828', '#D89A5E'
 ST_MOSS = ('#253B15', '#4A661A', '#93982C'); ST_LICHEN = ('#8C9C84', '#B7C4A4', '#D6DDBA')
-ST_EDGE = ('#98A2B2', '#B0AC9C', '#7F8AA2')
+ST_EDGE = ('#A6A896', '#B8B29C', '#8E9284')
 ST_CFG = {'crag': False, 'dens': 10., 'hi': True}                                                  # scelti da st_piece per ogni elemento
 def st_sub(R): return random.Random(R.randrange(1 << 30))
 def st_clip(faces, n, d):
@@ -139,7 +139,7 @@ def st_cracks(mb, R, faces, tile, k):
     side = [(f, st_nrm(f), st_nrm_area(f)) for f in faces]; side = [q for q in side if abs((M3 @ q[1]).z) < .75 and q[2] > .03]
     if not side: return
     w_ = [q[2] for q in side]; up = M3.inverted() @ Vector((0, 0, 1))
-    dark = hx('#171B2A'); lit = hx('#8E96A8')
+    dark = hx('#22261F'); lit = hx('#A2A492')
     for _ in range(k):
         f, n, _a = R.choices(side, weights=w_)[0]; a_, b_ = R.random(), R.random(); p = sum(f, Vector())/len(f); p = p.lerp(f[R.randrange(len(f))], R.random()*.8)
         d = -up+Vector((R.uniform(-.8, .8), R.uniform(-.8, .8), R.uniform(-.3, .3))); wid = R.uniform(.02, .042); seg = R.randint(3, 5)
@@ -213,7 +213,8 @@ def st_solid(mb, R, faces, bev=.05, tone=None, moss=0., lichen=0., rough=.07, ba
         st_strip(mb, a+e*L*R.uniform(0, .12)+o_, b-e*L*R.uniform(0, .12)+o_, a.lerp(b, R.uniform(.3, .7))+v*wid+o_, col, tile, n)
     if crag:
         area = sum(st_nrm_area(f) for f in shown); st_cracks(mb, st_sub(R), shown, tile, min(18, int(area*ST_CFG.get('cracks', .35))+1))
-    tops = [(f, st_nrm(f)) for f in faces if (M3 @ st_nrm(f)).normalized().z > .55]
+    tops = [(f, st_nrm(f)) for f in faces if (M3 @ st_nrm(f)).normalized().z > (.4 if moss else .55)]
+    if moss: moss = max(moss, .72)
     for f, n in tops:
         area = st_nrm_area(f)
         if moss and R.random() < moss and area > .03: st_moss(mb, st_sub(R), f, n, hang=hang)
@@ -589,7 +590,7 @@ def forest_rock_flat_slab(R):
     top = levels[-1]; c = Vector((0, 0, .66)); inner = [p.lerp(c, .5)+Vector((0, 0, T.uniform(-.01, .025))) for p in top]
     for i in range(n):
         j = (i+1) % n
-        for f in ([top[i], top[j], inner[j], inner[i]], [inner[i], inner[j], c]): st_face(mb, T, f, st_nrm(f), '#687486', tile, shade=T.uniform(1.0, 1.2))
+        for f in ([top[i], top[j], inner[j], inner[i]], [inner[i], inner[j], c]): st_face(mb, T, f, st_nrm(f), '#787C70', tile, shade=T.uniform(1.0, 1.2))
     up = Vector((0, 0, 1))
     for x, y, r in ((-.95, .1, .62), (.15, .65, .55), (.55, -.35, .6), (1.15, .35, .42), (-.35, -.75, .4)):                      # licheni
         q = [Vector((x+math.cos(a)*r*(k_ := T.uniform(.45, 1.3)), y+math.sin(a)*r*.75*k_, .668)) for a in (6.283*i/15 for i in range(15))]

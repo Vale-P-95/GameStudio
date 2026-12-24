@@ -18,8 +18,8 @@ for _file in ("cedar_deep/data/cedar_deep_objects.json", "hollow_plains/data/hol
 
 # (centro x, z, distanza minima dal centro, pezzi)
 GROUPS = [
-    # il cantiere del legname: mercato, cucina, mestieri e stoffe
-    ((-28, 390), 11, ["cauldron_kitchen", "market_stall", "mushroom_rack", "berry_trays", "flour_sacks", "stump_table+served_food",
+    # il mercato dei boscaioli accanto al rifugio: cucina, mestieri e stoffe
+    ((-150, 440), 17, ["cauldron_kitchen", "market_stall", "mushroom_rack", "berry_trays", "flour_sacks", "stump_table+served_food",
                       "carved_chest", "open_barrel", "bark_basket", "plank_bench", "tool_wall", "blanket_rack", "shawl_rail",
                       "drum_frame", "bell_post", "shingle_lantern"]),
     # il rifugio
@@ -37,10 +37,11 @@ GROUPS = [
     ((-58, -100), 2.5, ["memory_cairn"] * 6 + ["boundary_rock", "ribboned_stump"]),
     # rovine e rocce nei luoghi appartati
     ((-385, -125), 9, ["ruin_shrine_plinth", "incense_bowl", "rock_shards", "rock_rooted_boulder"]),
-    ((330, 100), 10, ["slab_arch", "rock_stairs", "rock_flat_slab", "rock_shards"]),
+    ((330, 100), 10, ["slab_arch", "rock_stairs"]),
+    ((-250, -40), 8, ["rock_flat_slab", "rock_shards"]),
     ((-345, 40), 6, ["rock_rooted_boulder", "trail_root_edge"]),
     ((-70, -88), 3, ["ruin_wall_roots"]),
-    ((-22, 166), 7, ["rock_root_cliff", "rock_flat_slab", "rock_shards"]),
+    ((-182, 45), 7, ["rock_root_cliff", "rock_flat_slab", "rock_shards"]),
     ((-52, -160), 11, ["ruin_tree_platform", "rock_rooted_boulder"]),
     ((-290, 210), 12, ["rock_root_cliff", "rock_rooted_boulder", "rock_shards", "carved_face_stump"]),
     ((30, -205), 8, ["stump_table", "plank_bench", "boundary_post_b", "shingle_lantern"]),
@@ -52,8 +53,10 @@ VERGE = ["trail_kerb_dressed", "trail_litter_heap", "rock_shards", "trail_kerb_r
          "trail_litter_heap", "boundary_rock", "trail_kerb_dressed", "trail_litter_scatter", "boundary_post_d"]
 VERGE_PATHS = ["road_gate_refuge", "road_refuge_yard", "yard_to_loop", "loop_to_glen", "glen_to_camp", "camp_to_watch", "pact_return"]
 VERGE_EVERY = 31.0
-LIGHTS = {"cauldron_kitchen": (1.2, "#FF9A40", 1.8, 7.0), "cauldron_hearth": (0.9, "#FF8226", 2.2, 9.0),
-          "shingle_lantern": (0.6, "#FFB450", 1.4, 6.0)}
+# Nessuna luce propria: tre lampade in più costavano circa un millisecondo in QHD; le fiamme restano emissive.
+LIGHTS = {}
+# Il cantiere del legname è già al limite dei 16,7 ms senza oggetti: nessun pezzo entro questo raggio (x, z, m).
+FULL = ((-28.0, 390.0, 70.0),)
 FLAT = ("trail_needle_carpet", "trail_litter_scatter", "trail_sawdust", "trail_mud_ruts", "token_string", "berry_trays")
 
 
@@ -83,6 +86,8 @@ def place(h, taken_objects, paths, river, people):
     out, trodden, lamps = [], [], []
 
     def free(x, z, r, gap, tolerance):
+        if any(math.hypot(x - fx, z - fz) < far for fx, fz, far in FULL):
+            return False
         for pts, half in lines:
             if any(_segment((x, z), a, b) < r * gap + half for a, b in zip(pts, pts[1:])):
                 return False
