@@ -28752,7 +28752,6 @@
   {"k": "millstone_remains", "x": -118.8, "z": 120.0, "yaw": 100, "zone": "open_plain"},
   {"k": "dead_tree", "x": 255.0, "z": 232.4, "yaw": 58, "zone": "open_plain", "s": 0.93},
   {"k": "dead_tree", "x": 222.4, "z": 6.5, "yaw": 73, "zone": "open_plain", "s": 1.05},
-  {"k": "dead_tree", "x": -33.9, "z": 341.9, "yaw": 178, "zone": "open_plain", "s": 0.91},
   {"k": "dead_tree", "x": -321.3, "z": -288.2, "yaw": 109, "zone": "open_plain", "s": 1.04},
   {"k": "dead_tree", "x": 381.9, "z": -132.6, "yaw": 293, "zone": "open_plain", "s": 0.96},
   {"k": "dead_tree", "x": 53.3, "z": 3.7, "yaw": 162, "zone": "open_plain", "s": 1.18},
