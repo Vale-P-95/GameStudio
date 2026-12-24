@@ -10,7 +10,7 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 
 | # | Tecnica | Da dove viene | Guadagno in QHD | Effetto sull'immagine | Rischio | Lavoro | Stato |
 |---|---|---|---|---|---|---|---|
-| 1 | **Memoria del suolo già dipinto** | Unreal (Runtime Virtual Texture), Battlefield 3, Far Cry 4 | stimato 2–5 ms dall'alto, 1–2 ms a piedi | uguale a occhio: differenza media 0,8 su 255, nitidezza 99–100% | medio: 1 GB di memoria video | fatto il prototipo | da misurare sul PC |
+| 1 | **Memoria del suolo già dipinto** | Unreal (Runtime Virtual Texture), Battlefield 3, Far Cry 4 | stimato 2–5 ms dall'alto, meno di 1 ms a piedi nell'erba | uguale a occhio: differenza media 0,8 su 255, nitidezza 99–100% | medio: 1 GB di memoria video | fatto il prototipo | da misurare sul PC |
 | 2 | **Ombra del sole con meno letture dove non serve** | GPU Gems 2, cap. 17 | stimato circa 1 ms | identica fuori dai bordi | medio: serve un Godot compilato da noi | 2–3 sessioni | la sonda ne misura già il tetto massimo |
 | 3 | **Ombre lontane aggiornate a turno** | Unity HDRP, Cyberpunk 2077, Insomniac | stimato 0,7–1 ms | piccoli scatti nelle ombre lontane che si muovono | medio-alto: Godot compilato da noi | 3–4 sessioni | rimandata |
 | 4 | **Erba scelta dalla scheda grafica** | Ghost of Tsushima | da stimare dopo la misura per parti in QHD | uguale, o più erba a parità di costo | medio | 3 sessioni | rimandata |
@@ -34,7 +34,8 @@ sola, visto dall'alto, in quattro anelli attorno alla camera (24, 48, 96 e 192 m
 - Provata sulle Pianure vere (borgo dall'alto, 1280×720): differenza media 0,8 livelli su 255, l'1,2% dei pixel si scosta di oltre 8, solo nella
   grana del prato e della terra. Confronto: `production/qa/evidence/tecniche-rendering/memoria-del-suolo.jpg`. Immagini fatte senza filtro
   anisotropico, che il disegno software non regge: il confronto definitivo è quello del PC in QHD.
-- Limite: a piedi, con la camera bassa, molti pixel sono entro i 12 m e non guadagnano.
+- Limite, visto nella vista `arrivo`: a piedi l'erba copre quasi tutto il suolo e quello scoperto è spesso entro i 12 m. Il guadagno sta nelle viste
+  dall'alto, nelle piazze e sulle strade, che sono anche quelle oltre i 16,7 ms.
 
 ## 5. Precisione adattiva
 
@@ -46,7 +47,7 @@ fotogramma guardando quello precedente, riproiettato, e rimette tutto a piena pr
 - Il cloud non ha questa funzione della scheda: qui si vedono solo la mappa e una simulazione del risultato.
 - **Risultato sulle Pianure (borgo dall'alto, 1280×720): si risparmia solo l'11% dei colori**, quasi tutti nel cielo e nel prato lontano, che
   costano già poco. Il nostro stile ha pennellate e fili d'erba ovunque, quindi l'83% dei riquadri resta a piena precisione anche alzando la
-  soglia (0,01: 9%; 0,02: 11%; 0,03: 12%). In QHD il risparmio può salire, perché lo stesso dettaglio copre più pixel, ma non
+  soglia (0,01: 9%; 0,02: 11%; 0,03: 12%). Nella vista `arrivo` si sale al 27%, ma è tutto cielo. In QHD il risparmio può salire, perché lo stesso dettaglio copre più pixel, ma non
   arriveremo ai guadagni pubblicati per altri giochi. Per questo la voce è scesa nella classifica.
 
 ## Come misurarle sul PC
