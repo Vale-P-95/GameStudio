@@ -117,8 +117,10 @@ static func to_html(run: Dictionary) -> String:
 	out.append("<h1>Collaudo di %s</h1><p><b>%s</b></p><table>" % [run["land"], headline(run)])
 	for fact: Array in _facts_of(run):
 		out.append("<tr><th>%s</th><td>%s</td></tr>" % [fact[0], str(fact[1]).xml_escape()])
-	out.append("</table><h2>Mappa</h2>")
-	out.append(_map(run))
+	out.append("</table>")
+	if not (run["paths"] as Dictionary).is_empty():
+		out.append("<h2>Mappa</h2>")
+		out.append(_map(run))
 	var severity := -1
 	for finding: Dictionary in run["findings"]:
 		if int(finding["severity"]) != severity:
