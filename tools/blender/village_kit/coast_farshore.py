@@ -1,6 +1,7 @@
 # ---------- riva ovest dei Narrows (tavole di estensione, PR 660): case su palafitte e vasche delle saline
 # Quota 0 = pelo dell'acqua per le palafitte, suolo per le saline. Fronte verso -Y.
-WATER_WALL, WATER_WALL2, CORAL_SHUT, SALT, SALT_HI, BRINE, BRINE2, CLAY = '#93C4BE', '#6C9FA8', '#D8744C', '#F1EDE2', '#FFFCF4', '#2FAFB8', '#55CBC6', '#C7A477'
+WATER_WALL, WATER_WALL2, CORAL_SHUT, SALT, SALT_HI, BRINE, BRINE2, CLAY = '#93C4BE', '#6C9FA8', '#D8744C', '#F1EDE2', '#FFFCF4', '#0F9FAE', '#22B9BC', '#C7A477'
+PINK_WALL, PINK_WALL2 = '#E0917C', '#D77F68'                                              # il rosa della tavola, sulla casa grande
 STILT_F = 2.4   # calpestio delle palafitte sull'acqua
 
 
@@ -11,14 +12,14 @@ def _stilt_house(R, X, x1, big):
     legs(mb, R, xs, ys, F, .14); slab(mb, R, x0, x1, y0, y1, F)
     H = 2.25; rise = 1.5 if big else 1.35
     with put(mb, 0, yc, 0):
-        panel_house(mb, R, X, Y, F, H, doors=((0, X*2-1.0 if big else X, CORAL_SHUT),),
+        panel_house(mb, R, X, Y, F, H, doors=((0, X*2-1.0 if big else X, WATER_WALL2 if big else CORAL_SHUT),),
                     wins=(((0, 1.0, .85, .80, CORAL_SHUT), (0, 2.3, .60, .66), (1, Y, .75, .75, CORAL_SHUT), (2, 1.2, .80, .75, CORAL_SHUT), (2, 3.6, .70, .70), (3, Y, .75, .75, CORAL_SHUT)) if big else
                           ((1, Y, .75, .75, CORAL_SHUT), (2, X, .85, .80, CORAL_SHUT), (3, Y, .75, .75, CORAL_SHUT), (0, .62, .60, .66))),
-                    col=WATER_WALL, wood=OLDW, bays=(4 if big else 3, 2), stone_h=0)
+                    col=PINK_WALL if big else WATER_WALL, wood=OLDW, bays=(4 if big else 3, 2), stone_h=0)
         top = F+H
         swept_gable(mb, R, -X-.55, X+.55, Y+.68, top-.40, top+rise+.10, col=COAL_, spots=(), sag=.38, board=DRIFT, su=.46, sv=.40)
         for x, rz in ((-X, -90), (X, 90)):
-            with put(mb, x, 0, top, rz): tri_front(mb, R, Y, rise-.06, col=WATER_WALL2, wood=OLDW)
+            with put(mb, x, 0, top, rz): tri_front(mb, R, Y, rise-.06, col=PINK_WALL2 if big else WATER_WALL2, wood=OLDW)
     front = yc-Y
     rail(mb, R, (x0+.1, y0+.1, F), (-.72, y0+.1, F), .95, 2); rail(mb, R, (.72, y0+.1, F), (x1-.1, y0+.1, F), .95, 2)
     for sg in (-1, 1): rail(mb, R, (sg*(x1-.1), y0+.1, F), (sg*(x1-.1), y1-.12, F), .95, 4)
@@ -72,15 +73,15 @@ def _pans(mb, R, nx, ny):
             for u in range(n):
                 for v in range(n):
                     p = [(lerp(a, c, (u+du)/n), lerp(b, d, (v+dv)/n), .11) for du, dv in ((0, 0), (1, 0), (1, 1), (0, 1))]
-                    with tint(mb, col): quad(mb, p, PLASTER, R.uniform(.92, 1.12))
+                    with tint(mb, col): quad(mb, p, PLASTER, R.uniform(.82, 1.0))
             if R.random() < .75:                                                                  # riflesso chiaro in diagonale
                 u, v, l = R.uniform(a+.2, c-.5), R.uniform(b+.2, d-.3), R.uniform(.35, .7)
                 with tint(mb, '#E4F6F0'): quad(mb, [(u, v, .114), (u+l, v+.04, .114), (u+l+.08, v+.11, .114), (u+.05, v+.07, .114)], PLASTER, 1.1)
-            for ex0, ex1, ey0, ey1 in ((a, c, b, b+.10), (a, c, d-.10, d), (a, a+.10, b, d), (c-.10, c, b, d)): _salt_crust(mb, R, ex0, ex1, ey0, ey1, .11, 16)
+            for ex0, ex1, ey0, ey1 in ((a, c, b, b+.10), (a, c, d-.10, d), (a, a+.10, b, d), (c-.10, c, b, d)): _salt_crust(mb, R, ex0, ex1, ey0, ey1, .11, 5)
     for i in range(nx+1):
         x = x0+i*POOL_W
         with tint(mb, R.choice((SEA_WOOD, SEA_WOOD2))): log(mb, R, (x, y0-.14, POOL_RIM*.55), (x+R.uniform(-.03, .03), -y0+.14, POOL_RIM*.55), .095, .085, wob=.12, flat=.95)
-        _salt_crust(mb, R, x-.06, x+.06, y0, -y0, POOL_RIM-.02, 10)
+        _salt_crust(mb, R, x-.06, x+.06, y0, -y0, POOL_RIM-.02, 4)
     for j in range(ny+1):
         y = y0+j*POOL_D
         with tint(mb, R.choice((SEA_WOOD, SEA_WOOD2))): log(mb, R, (x0-.16, y, POOL_RIM*.5), (-x0+.16, y+R.uniform(-.03, .03), POOL_RIM*.5), .088, .08, wob=.12, flat=.95)

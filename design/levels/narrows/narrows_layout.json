@@ -2460,6 +2460,206 @@
    "yaw": 0.0,
    "zone": "farshore",
    "y": 9.64
+  },
+  {
+   "k": "coast_far_winch",
+   "x": -64.2,
+   "z": -22.8,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_restnook",
+   "x": -63.6,
+   "z": -28.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.54
+  },
+  {
+   "k": "coast_far_laundry",
+   "x": -55.0,
+   "z": -44.6,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.38
+  },
+  {
+   "k": "coast_far_landing",
+   "x": -47.6,
+   "z": -2.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.0
+  },
+  {
+   "k": "coast_rowboat_teal",
+   "x": -45.0,
+   "z": -0.4,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.8
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -56.6,
+   "z": -5.4,
+   "yaw": 20.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -56.4,
+   "z": -3.2,
+   "yaw": 130.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -60.4,
+   "z": -32.8,
+   "yaw": 250.0,
+   "zone": "farshore",
+   "y": 10.59
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -57.0,
+   "z": -33.0,
+   "yaw": 80.0,
+   "zone": "farshore",
+   "y": 10.35
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -56.4,
+   "z": 2.6,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.18
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -61.0,
+   "z": 4.6,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.17
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -53.2,
+   "z": -28.8,
+   "yaw": 40.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -46.0,
+   "z": -47.4,
+   "yaw": 170.0,
+   "zone": "farshore",
+   "y": 9.99
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -56.6,
+   "z": -37.0,
+   "yaw": 10.0,
+   "zone": "farshore",
+   "y": 10.48
+  },
+  {
+   "k": "coast_far_barnacles",
+   "x": -47.0,
+   "z": -16.0,
+   "yaw": 30.0,
+   "zone": "farshore",
+   "y": 9.61
+  },
+  {
+   "k": "coast_far_barnacles",
+   "x": -46.2,
+   "z": -30.6,
+   "yaw": 200.0,
+   "zone": "farshore",
+   "y": 9.98
+  },
+  {
+   "k": "coast_far_mossrock",
+   "x": -54.2,
+   "z": -49.0,
+   "yaw": 60.0,
+   "zone": "farshore",
+   "y": 10.64
+  },
+  {
+   "k": "coast_far_mossrock",
+   "x": -66.4,
+   "z": 3.0,
+   "yaw": 300.0,
+   "zone": "farshore",
+   "y": 10.42
+  },
+  {
+   "k": "coast_far_fernrock",
+   "x": -66.4,
+   "z": -3.8,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.24
+  },
+  {
+   "k": "coast_far_herbbed",
+   "x": -53.0,
+   "z": -46.8,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.35
+  },
+  {
+   "k": "coast_far_lemonpot",
+   "x": -53.2,
+   "z": -40.6,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_bougain",
+   "x": -64.2,
+   "z": -31.6,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 14.63
+  },
+  {
+   "k": "coast_far_ivybeam",
+   "x": -56.6,
+   "z": -40.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.5
+  },
+  {
+   "k": "coast_far_rosemary",
+   "x": -61.4,
+   "z": 2.4,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.3
+  },
+  {
+   "k": "coast_far_rosemary",
+   "x": -53.4,
+   "z": -36.6,
+   "yaw": 120.0,
+   "zone": "farshore",
+   "y": 10.36
   }
  ],
  "decks": [
@@ -3066,6 +3266,22 @@
    "#FFB058",
    2.2,
    8.0
+  ],
+  [
+   -63.6,
+   -28.0,
+   2.4,
+   "#FFB058",
+   1.8,
+   6.0
+  ],
+  [
+   -47.6,
+   -2.0,
+   3.45,
+   "#FFB058",
+   2.0,
+   7.0
   ]
  ],
  "fires": [

@@ -1,9 +1,23 @@
 {
-  "source": "design/levels/narrows/gen_farshore.py; modelli in tools/blender/village_kit/coast_farshore.py (tavole di estensione, PR 660).",
+  "source": "design/levels/narrows/gen_farshore.py; modelli in tools/blender/village_kit/coast_farshore*.py (tavole di estensione, PR 660).",
   "kinds": {
     "coast_stilt_house_a": {"kit": "coast_stilt_house_a", "shape": "", "size": [7.3, 7.3, 8.3], "collide": "kit", "visible_to": 600, "shadow": true, "building": true, "lod": [26, 70], "door_shadows": false, "doors": [{"file": "coast_stilt_house_a_door", "at": [-0.49, 2.4, 0.995], "yaw": 0.0, "width": 0.98, "open": -70}]},
     "coast_stilt_house_b": {"kit": "coast_stilt_house_b", "shape": "", "size": [8.4, 7.5, 8.3], "collide": "kit", "visible_to": 600, "shadow": true, "building": true, "lod": [26, 70], "door_shadows": false, "doors": [{"file": "coast_stilt_house_b_door", "at": [0.96, 2.4, 0.995], "yaw": 0.0, "width": 0.98, "open": -70}]},
     "coast_salt_pans_a": {"kit": "coast_salt_pans_a", "shape": "", "size": [7.4, 1.4, 3.9], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
-    "coast_salt_pans_b": {"kit": "coast_salt_pans_b", "shape": "", "size": [6.0, 1.4, 3.9], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]}
+    "coast_salt_pans_b": {"kit": "coast_salt_pans_b", "shape": "", "size": [6.0, 1.4, 3.9], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+    "coast_far_samphire": {"kit": "coast_far_samphire", "shape": "", "size": [2.0, 1.1, 1.9], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_marram": {"kit": "coast_far_marram", "shape": "", "size": [2.2, 1.3, 1.5], "collide": "none", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_barnacles": {"kit": "coast_far_barnacles", "shape": "", "size": [2.5, 1.0, 1.8], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_mossrock": {"kit": "coast_far_mossrock", "shape": "", "size": [2.4, 1.0, 2.1], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_fernrock": {"kit": "coast_far_fernrock", "shape": "", "size": [2.1, 2.1, 1.9], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_herbbed": {"kit": "coast_far_herbbed", "shape": "", "size": [2.5, 0.8, 2.1], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_lemonpot": {"kit": "coast_far_lemonpot", "shape": "", "size": [1.7, 2.0, 1.6], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_bougain": {"kit": "coast_far_bougain", "shape": "", "size": [2.6, 2.5, 1.5], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_ivybeam": {"kit": "coast_far_ivybeam", "shape": "", "size": [2.3, 2.6, 1.3], "collide": "kit", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_rosemary": {"kit": "coast_far_rosemary", "shape": "", "size": [1.7, 1.2, 1.3], "collide": "none", "visible_to": 160, "shadow": true, "steps": [14, 40]},
+    "coast_far_landing": {"kit": "coast_far_landing", "shape": "", "size": [6.1, 2.7, 5.0], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+    "coast_far_restnook": {"kit": "coast_far_restnook", "shape": "", "size": [5.2, 3.5, 3.8], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+    "coast_far_laundry": {"kit": "coast_far_laundry", "shape": "", "size": [7.5, 3.2, 2.7], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+    "coast_far_winch": {"kit": "coast_far_winch", "shape": "", "size": [5.1, 3.7, 4.0], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]}
   }
 }

@@ -21,6 +21,14 @@ PROPS = [("coast_salt_mats", -58.6, -3.0, 20), ("coast_awning", -63.5, -1.0, 90)
          ("marsh_net_rack", -59.0, 3.6, 80), ("coast_drying_rack", -53.0, -14.8, 90), ("marsh_fish_traps", -57.6, -30.4, 30),
          ("marsh_lamp_post", -57.0, -0.4, 90), ("marsh_lamp_post", -57.0, -29.0, 90), ("marsh_mooring_post", -51.0, -3.0, 0)]
 PATH = [(-53.6, 22.5), (-51.2, 17.0), (-51.6, 13.0), (-54.0, 8.0), (-55.0, 0.0), (-55.0, -27.0), (-52.4, -31.0), (-51.8, -36.0), (-51.8, -40.0)]
+# angoli e flora dalle tavole di dettaglio (x, z, verso; None = posati a terra, SEA = a pelo d'acqua)
+CORNERS = [("coast_far_winch", -64.2, -22.8, 90, None), ("coast_far_restnook", -63.6, -28.0, 90, None), ("coast_far_laundry", -55.0, -44.6, 90, None),
+           ("coast_far_landing", -47.6, -2.0, 90, SEA), ("coast_rowboat_teal", -45.0, -0.4, 0, SEA - 0.2)]
+FLORA = [("samphire", -56.6, -5.4, 20), ("samphire", -56.4, -3.2, 130), ("samphire", -60.4, -32.8, 250), ("samphire", -57.0, -33.0, 80),
+         ("marram", -56.4, 2.6, 0), ("marram", -61.0, 4.6, 90), ("marram", -53.2, -28.8, 40), ("marram", -46.0, -47.4, 170), ("marram", -56.6, -37.0, 10),
+         ("barnacles", -47.0, -16.0, 30), ("barnacles", -46.2, -30.6, 200), ("mossrock", -54.2, -49.0, 60), ("mossrock", -66.4, 3.0, 300),
+         ("fernrock", -66.4, -3.8, 90), ("herbbed", -53.0, -46.8, 90), ("lemonpot", -53.2, -40.6, 0), ("bougain", -64.2, -31.6, 90),
+         ("ivybeam", -56.6, -40.0, 90), ("rosemary", -61.4, 2.4, 0), ("rosemary", -53.4, -36.6, 120)]
 DRY = [[-68.0, -31.0, -56.0, 1.0]]                  # la bassa marea non bagna le saline
 CLEAR = (-68.0, -43.0, -42.0, 5.0)                   # dentro non restano scogli e merci sparse
 
@@ -54,6 +62,11 @@ def apply(objects, ground):
         put(kind, x, z, yaw)
         if kind == "marsh_lamp_post":
             lamps.append([x, z, 2.3, "#FFB058", 2.2, 8.0])
+    for kind, x, z, yaw, y in CORNERS:
+        put(kind, x, z, yaw, y)
+    for kind, x, z, yaw in FLORA:
+        put("coast_far_" + kind, x, z, yaw)
+    lamps += [[-63.6, -28.0, 2.4, "#FFB058", 1.8, 6.0], [-47.6, -2.0, round(SEA + 2.2 - ground(-47.6, -2.0), 2), "#FFB058", 2.0, 7.0]]
     pois = [dict(id="N13", name="Salt Pans", zone="Windward Shore", phase="L", kind="vista", x=-56.6, z=-13.0, r=5, quests=[], dialogue=[], lore=[],
                  note="Le saline della riva di Dorric: il sale per il pesce"),
             dict(id="N14", name="Stilt Houses", zone="Windward Shore", phase="L", kind="rest", x=-55.0, z=-22.0, r=4, quests=[], dialogue=[], lore=[],
