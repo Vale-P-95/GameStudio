@@ -7,14 +7,13 @@ look = "#define LOOK";
 smooth_out = "#define SMOOTH";
 spread = "#define SPREAD";
 spread_points = "#define SPREAD\n#define MANY_POINTS";
-light = "#define LIGHT";
 
 #[compute]
 #version 450
 
 #VERSION_DEFINES
 
-// What stands around each point: how much of the sky it hides, and the light it throws back.
+// What stands around each point: how much of the sky it hides.
 // Worked out at half the width and height from the depth of the picture, then laid over the
 // full picture without crossing the edges of things.
 //
@@ -25,7 +24,6 @@ light = "#define LIGHT";
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 
 layout(push_constant, std430) uniform Params {
-	mat4 to_last;  // clip space of this frame -> clip space of the frame before
 	vec4 lens;  // 1 / scale x, 1 / scale y, shift x, shift y
 	vec2 deep;  // turns the depth into metres
 	ivec2 size;  // of what this pass writes
@@ -34,9 +32,7 @@ layout(push_constant, std430) uniform Params {
 	float distance_end;  // m
 	float lens_pixels;  // half pixels that a metre covers one metre away
 	float strength;
-	float bounce;
 	float power;
-	uint sky;  // light of the sky by our own account, and how much of the engine's it replaces
 }
 p;
 
@@ -90,8 +86,7 @@ void main() {
 layout(set = 0, binding = 0) uniform sampler2D far_0;
 layout(set = 0, binding = 1) uniform sampler2D far_1;
 layout(set = 0, binding = 2) uniform sampler2D far_2;
-layout(set = 0, binding = 3) uniform sampler2D light_before;  // a quarter of the picture
-layout(rgba16f, set = 0, binding = 4) uniform restrict writeonly image2D seen_out;
+layout(r8, set = 0, binding = 3) uniform restrict writeonly image2D seen_out;
 
 const float PI = 3.14159265;
 layout(constant_id = 0) const int SLICES = 2;
@@ -118,7 +113,7 @@ void main() {
 	}
 	float far = texelFetch(far_0, at, 0).r;
 	if (far > p.distance_end) {
-		imageStore(seen_out, at, vec4(0.0, 0.0, 0.0, 1.0));
+		imageStore(seen_out, at, vec4(1.0));
 		return;
 	}
 	vec2 texel = 1.0 / vec2(p.size);
@@ -137,17 +132,11 @@ void main() {
 	normal *= dot(normal, view) < 0.0 ? -1.0 : 1.0;
 
 	float reach = min(p.radius * p.lens_pixels / far, WIDEST);
-	// Where the light of this point was one frame ago; its surroundings moved about as much.
-	vec2 clip = uv * 2.0 - 1.0;
-	vec4 was = p.to_last * vec4(clip, p.deep.y / far - p.deep.x, 1.0);
-	vec2 drift = was.xy / was.w * 0.5 + 0.5 - uv;
-
 	int turn = (at.x & 3) + (at.y & 3) * 4;
 	float spin = (TURNS[turn] + 0.5) / 16.0;
 	float stagger = fract(TURNS[(turn * 7 + 3) & 15] / 16.0 + 0.03);
 	float open = 0.0;
 	float total = 0.0;
-	vec3 thrown = vec3(0.0);
 	for (int i = 0; i < SLICES; i++) {
 		float angle = (float(i) + spin) * PI / float(SLICES);
 		vec2 way = vec2(cos(angle), sin(angle));
@@ -179,12 +168,7 @@ void main() {
 				uint first = uint(edges.x * 31.99);
 				uint count = uint(ceil((edges.y - edges.x) * 32.0));
 				uint arc = count == 0u ? 0u : (0xFFFFFFFFu >> (32u - min(count, 32u))) << first;
-				uint fresh = arc & ~hidden;
 				hidden |= arc;
-				if (fresh != 0u) {
-					float share = float(bitCount(fresh)) / 32.0 * max(dot(normal, apart) / gap, 0.0);
-					thrown += textureLod(light_before, spot + drift, 0.0).rgb * share * weight;
-				}
 			}
 		}
 		open += (1.0 - float(bitCount(hidden)) / 32.0) * weight;
@@ -193,14 +177,14 @@ void main() {
 	float fade = 1.0 - smoothstep(p.distance_end * 0.6, p.distance_end, far);
 	// Things so far that the reach is a couple of pixels have nothing to say.
 	fade *= smoothstep(1.0, 4.0, reach);
-	imageStore(seen_out, at, vec4(thrown / total * fade, mix(1.0, open / total, fade)));
+	imageStore(seen_out, at, vec4(mix(1.0, open / total, fade)));
 }
 #endif
 
 #ifdef SMOOTH
 layout(set = 0, binding = 0) uniform sampler2D seen;
 layout(set = 0, binding = 1) uniform sampler2D far_0;
-layout(rgba16f, set = 0, binding = 2) uniform restrict writeonly image2D seen_out;
+layout(r8, set = 0, binding = 2) uniform restrict writeonly image2D seen_out;
 
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
@@ -208,18 +192,16 @@ void main() {
 		return;
 	}
 	float far = texelFetch(far_0, at, 0).r;
-	vec4 sum = vec4(0.0);
+	float sum = 0.0;
 	float total = 0.0;
-	// Four by four: every turn of the pattern once.
-	for (int y = -2; y < 2; y++) {
-		for (int x = -2; x < 2; x++) {
-			ivec2 near = clamp(at + ivec2(x, y), ivec2(0), p.size - 1);
-			float w = exp(-abs(texelFetch(far_0, near, 0).r - far) / (0.03 * far + 0.02)) + 1e-4;
-			sum += texelFetch(seen, near, 0) * w;
-			total += w;
-		}
+	// Four by four, four at a time: every turn of the pattern once.
+	for (int i = 0; i < 4; i++) {
+		vec2 uv = (vec2(at) + vec2(i & 1, i >> 1) * 2.0 - 1.0) / vec2(p.size);
+		vec4 w = exp(-abs(textureGather(far_0, uv) - far) / (0.03 * far + 0.02)) + 1e-4;
+		sum += dot(textureGather(seen, uv), w);
+		total += dot(w, vec4(1.0));
 	}
-	imageStore(seen_out, at, sum / total);
+	imageStore(seen_out, at, vec4(sum / total));
 }
 #endif
 
@@ -232,7 +214,6 @@ layout(set = 0, binding = 0) uniform sampler2D depth_now;
 layout(set = 0, binding = 1) uniform sampler2D seen;
 layout(set = 0, binding = 2) uniform sampler2D far_0;
 layout(r8, set = 0, binding = 3) uniform restrict writeonly image2D shade_out;
-layout(rgba16f, set = 0, binding = 4) uniform restrict writeonly image2D bounce_out;
 
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
@@ -241,48 +222,18 @@ void main() {
 	}
 	float depth = texelFetch(depth_now, at, 0).r;
 	float far = metres(depth);
-	vec4 sky = unpackUnorm4x8(p.sky);
 	if (depth <= 0.0 || far > p.distance_end) {
 		imageStore(shade_out, at, vec4(1.0));
-		imageStore(bounce_out, at, vec4(sky.rgb * sky.a, sky.a));
 		return;
 	}
 	vec2 spot = (vec2(at) + 0.5) * 0.5 - 0.5;
-	ivec2 corner = ivec2(floor(spot));
-	vec2 f = spot - vec2(corner);
-	ivec2 last = textureSize(seen, 0) - 1;
-	vec4 sum = vec4(0.0);
-	float total = 0.0;
-	for (int i = 0; i < 4; i++) {
-		ivec2 o = ivec2(i & 1, i >> 1);
-		ivec2 near = clamp(corner + o, ivec2(0), last);
-		vec2 b = mix(1.0 - f, f, vec2(o));
-		float w = (b.x * b.y + 0.02) * (exp(-abs(texelFetch(far_0, near, 0).r - far) / (0.02 * far + 0.01)) + 1e-3);
-		sum += texelFetch(seen, near, 0) * w;
-		total += w;
-	}
-	sum /= total;
-	float open = mix(1.0, pow(clamp(sum.a, 0.0, 1.0), p.power), p.strength);
-	imageStore(shade_out, at, vec4(open));
-	imageStore(bounce_out, at, vec4(sum.rgb * p.bounce + sky.rgb * sky.a * open, sky.a));
-}
-#endif
-
-#ifdef LIGHT
-layout(set = 0, binding = 0) uniform sampler2D picture;
-layout(rgba16f, set = 0, binding = 1) uniform restrict writeonly image2D light_out;
-
-void main() {
-	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
-	if (any(greaterThanEqual(at, p.size))) {
-		return;
-	}
-	vec2 texel = 1.0 / vec2(textureSize(picture, 0));
-	vec2 uv = (vec2(at) + 0.5) / vec2(p.size);
-	vec3 sum = vec3(0.0);
-	for (int i = 0; i < 4; i++) {
-		sum += min(textureLod(picture, uv + (vec2(i & 1, i >> 1) * 2.0 - 1.0) * texel, 0.0).rgb, vec3(3.0));
-	}
-	imageStore(light_out, at, vec4(max(sum * 0.25, vec3(0.0)), 1.0));
+	vec2 corner = floor(spot);
+	vec2 f = spot - corner;
+	vec2 uv = (corner + 1.0) / vec2(textureSize(seen, 0));
+	// The four neighbours in the order of textureGather: from below on the left, going round.
+	vec4 w = vec4((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y)) + 0.02;
+	w *= exp(-abs(textureGather(far_0, uv) - far) / (0.02 * far + 0.01)) + 1e-3;
+	float open = dot(textureGather(seen, uv), w) / dot(w, vec4(1.0));
+	imageStore(shade_out, at, vec4(mix(1.0, pow(clamp(open, 0.0, 1.0), p.power), p.strength)));
 }
 #endif

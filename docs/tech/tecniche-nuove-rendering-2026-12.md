@@ -18,7 +18,7 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 | 6 | **Ombre di contatto nello spazio schermo** (sezione 6) | Bend Studio (Days Gone) | costa, non guadagna: stimato 0,7–1,3 ms | **migliora** l'erba, che oggi non fa ombra; quasi nulla per stivali e sassi vicini | medio: sfarfallio da vicino | fatto il prototipo | **prototipo 5**, spento |
 | 7 | **Risoluzione dinamica** | Unreal, Unity | quanto serve | perde nitidezza nei momenti pesanti | medio: in Godot ogni cambio dà uno scatto | 2 sessioni | sconsigliata, solo rete di sicurezza |
 | 8 | **Bordi pieni, colori su un quarto dei punti** (sezione 8) | checkerboard di Battlefield 1 e Rainbow Six Siege, upscaler temporali di Unreal | da misurare: la mappa dei costi ha la riga | più vicina al nativo dell'FSR 2 a parità di pixel, ma più morbida del nativo | medio: cambia chi disegna la scena | fatto il prototipo | **prototipo 4**, spento |
-| 9 | **Luce del cielo che sa che cosa la copre** (sezione 9) | GTAO di Activision, visibility bitmask | costa, non guadagna: stimato 1,4 ms | **migliora**: incavi scuri e ombre viola-blu come nelle tavole | medio: usa due texture interne del motore | fatto il prototipo | spento, da vedere e misurare |
+| 9 | **Luce del cielo che sa che cosa la copre** (sezione 9) | GTAO di Activision, visibility bitmask | costa: 1,1-1,9 ms la prima versione, la seconda da misurare | **migliora**: incavi scuri e ombre viola-blu come nelle tavole | medio: usa una texture interna del motore | fatto il prototipo | spento, da vedere e misurare |
 
 Le voci 2 e 5 si sommano solo in parte: agiscono entrambe sul costo per pixel del terreno.
 
@@ -153,10 +153,14 @@ Ritagli del borgo in movimento: `production/qa/evidence/tecniche-rendering/bordi
    0,57, un solo colore caldo. Rendere più scure le tinte d'ombra degli shader non cambia quasi nulla; spegnendo l'ambiente la profondità torna subito.
 3. Erba e chiome sono masse uniformi, senza ciuffi in luce e in ombra. **Ancora aperto:** questa tecnica dà un po' di corpo all'erba vicina, non a quella lontana.
 
-`SkyShade` lavora sui primi due. Prima dei colori calcola occlusione e rimbalzo, li scrive nelle texture che il motore riserva alla propria occlusione
-(`rb_ssao`) e alla propria luce indiretta (`rb_ssil`) e accende i due interruttori solo per la durata di quel disegno: il motore ha già deciso di non
-calcolare i suoi. Se un aggiornamento di Godot cambia quei nomi, l'effetto sparisce o resta scuro: va ricontrollato a ogni cambio di versione.
+`SkyShade` lavora sui primi due. Prima dei colori calcola quanto cielo è coperto, lo scrive nella texture che il motore riserva alla propria occlusione
+(`rb_ssao`) e accende l'interruttore solo per la durata di quel disegno: il motore ha già deciso di non calcolare la sua. Negli stessi istanti la luce
+d'ambiente vira al viola-blu, poi torna com'era. Se un aggiornamento di Godot cambia quel nome, il buio sparisce: va ricontrollato a ogni cambio di versione.
 Immagini: `production/qa/evidence/tecniche-rendering/luce-del-cielo.jpg`.
+
+La prima versione dava al motore anche la luce rimbalzata (`rb_ssil`). Sul PC costava 1,1-1,9 ms in QHD, e la differenza fra una e due passate di ricerca
+(0,2-0,65 ms) spiega solo una parte del costo. Per questo la riscrittura toglie la seconda immagine a piena grandezza e la copia del fotogramma precedente.
+La vista `borgo_alto` in 1080p è già a 17,02 ms senza la tecnica, sopra i 16,7: lì serve anche un risparmio altrove, come la memoria del suolo.
 
 ## A. Terreno che sente chi passa
 

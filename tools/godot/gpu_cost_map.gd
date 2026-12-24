@@ -127,12 +127,37 @@ func _settings(view_name: String) -> void:
 	_beside.clear()
 	split.queue_free()
 	await get_tree().process_frame
-	# What the light of the sky that knows what covers it would cost.
+	await _sky_and_ground(view_name)
+
+
+## What the light of the sky that knows what covers it costs, and what is left of that cost when
+## the ground is kept painted: the two may go on together.
+func _sky_and_ground(view_name: String) -> void:
+	var sky: WorldEnvironment
 	for node: WorldEnvironment in _world.find_children("*", "WorldEnvironment", true, false):
-		for slices: int in [2, 1]:
-			SkyShade.apply(node, SkyShade.new(slices))
-			await _measure(view_name, "con luce del cielo coperta, giri %d" % slices)
-		SkyShade.apply(node, null)
+		sky = node
+	if sky == null:
+		return
+	SkyShade.apply(sky, SkyShade.new())
+	await _measure(view_name, "con luce del cielo coperta")
+	SkyShade.apply(sky, null)
+	var memory := GroundMemory.new()
+	add_child(memory)
+	var by_frame := memory.tiles_per_frame
+	memory.tiles_per_frame = 256
+	if memory.keep(_world.get("terrain")):
+		for i in 60:
+			await get_tree().process_frame
+			if i > 3 and memory.missing() == 0:
+				break
+		memory.tiles_per_frame = by_frame
+		await _measure(view_name, "con memoria del suolo")
+		SkyShade.apply(sky, SkyShade.new())
+		await _measure(view_name, "con memoria del suolo e luce del cielo")
+		SkyShade.apply(sky, null)
+	memory.forget()
+	memory.queue_free()
+	await get_tree().process_frame
 
 
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:
