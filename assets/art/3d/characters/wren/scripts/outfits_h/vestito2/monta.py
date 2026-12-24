@@ -95,11 +95,26 @@ for a in range(49):
     for b in range(NT):
         q=HF[max(0,a-1):a+2][:,[(b+k)%(NT-1) for k in range(-3,4)]]; q=q[~np.isnan(q)]
         if len(q)>=8: med[a,b]=np.percentile(q,35)
+# i punti senza misura prendono la media dei vicini, se la fodera li circonda
+for _ in range(14):
+    vuoti=np.isnan(med); nuovo=med.copy()
+    for a,b in zip(*np.nonzero(vuoti)):
+        q=med[max(0,a-2):a+3][:,[(b+k)%(NT-1) for k in range(-2,3)]]; q=q[~np.isnan(q)]
+        if len(q)>=9: nuovo[a,b]=q.mean()
+    if np.isnan(nuovo).sum()==vuoti.sum(): break
+    med=nuovo
+# celle della fodera, senza i dentini sul bordo (apertura 5x5)
+cel=np.zeros((48,NT-1),bool)
+for a in range(48):
+    for b in range(NT-1):
+        qs=((a,b),(a,b+1),(a+1,b+1),(a+1,b)); cel[a,b]=not(abs(TH[b])<math.radians(38) or any(np.isnan(med[q]) for q in qs) or np.ptp([med[q] for q in qs])>.05)
+def scorri(c,f): return f([np.roll(np.pad(c,((2,2),(0,0)),mode='edge')[2+i:50+i],j,1) for i in range(-2,3) for j in range(-2,3)],axis=0)
+cel=scorri(scorri(cel,np.all),np.any)&cel
 vf=[];fc=[];ide={}
 for a in range(48):
     for b in range(NT-1):
         qs=((a,b),(a,b+1),(a+1,b+1),(a+1,b))
-        if abs(TH[b])<math.radians(38) or any(np.isnan(med[q]) for q in qs) or np.ptp([med[q] for q in qs])>.03: continue
+        if not cel[a,b]: continue
         f=[]
         for q in qs:
             if q not in ide: ide[q]=len(vf); vf.append((Vector((0,CY,ZF[q[0]]))+dr_(TH[q[1]])*(np.fmin(med[q],HF[q])-.0014))[:])
