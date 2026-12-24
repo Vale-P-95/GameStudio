@@ -362,6 +362,7 @@ Un colpo, una botta o la resa sfumano dalla posa in corso in 0,14 s: prima `Anim
 
 **Misurare i movimenti nel gioco.** `tools/godot/creature_motion_audit.tscn` fa combattere una creatura contro Wren su un piano e stampa, per ogni stato, quanto scivolano i piedi, i cambi di velocità bruschi e i salti di posa:
 `godot --headless --fixed-fps 60 --path . res://tools/godot/creature_motion_audit.tscn -- creatura=hodag` (`piedi=no` per il confronto, `pendenza=14` per una discesa; con `--write-movie` e `vista=lato` si guarda).
+Fotogrammi prima, dopo e nello Stillmere: `production/qa/evidence/creature-pipeline/movimenti/peso-e-piedi-2026-12-24.jpg`.
 Tempo passato a scivolare, prima e dopo: Hodag 51% e 0%, Kappa 55% e 8%, Ḫumbaba 57% e 3%, Tarantasio 46% e 7%, Mapinguari 47% e 4%, Sasabonsam a terra 38% e 0%.
 
 **Inseguire da sfiniti (`TiredRun`).** Con la postura incrinata una creatura insegue al 65% della corsa. Hodag, Tarantasio, Kappa e Ḫumbaba hanno per questo una
