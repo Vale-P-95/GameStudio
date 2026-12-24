@@ -68,33 +68,25 @@ vec3 stars(vec3 dir, float t) {
 // so the bank closes on itself with no seam.
 vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	vec2 round_about = normalize(dir.xz + vec2(1e-5));
-	// Far above the tallest head: nothing to draw.
-	if (dir.y > 0.45) {
-		return vec4(0.0);
-	}
 	vec2 drift = vec2(t * cloud_speed * 0.15);
-	// Round billows, two sizes, as wide as they are tall. The whole turns of the tile around
-	// the circle (9, 27) close it with no seam.
-	float turn = atan(dir.z, dir.x) / 6.2831853 + drift.x;
-	vec2 puff_uv = vec2(turn * 9.0, dir.y * 1.43);
-	float big = textureLod(cloud_noise, puff_uv, 0.0).r - 0.5;
-	float small = textureLod(cloud_noise, puff_uv * 3.0 + vec2(0.31, 0.77), 0.0).r - 0.5;
-	// The billows also push the flanks sideways. Without this the height of a heap depends on
-	// the azimuth alone, and where it falls away the cloud ends in a straight vertical wall.
-	float sway = big * 0.16 + small * 0.07;
-	vec2 flank = mat2(vec2(cos(sway), sin(sway)), vec2(-sin(sway), cos(sway))) * round_about;
 	// Where a tower stands and how high it climbs.
-	float tower = textureLod(cloud_noise, flank * 0.27 + drift, 0.0).r;
+	float tower = textureLod(cloud_noise, round_about * 0.27 + drift, 0.0).r;
 	// Broad domes, never a thin column: the square root fattens the flanks of each heap.
 	// A low bank, and here and there a head that towers over it as in the concepts.
 	float bank = sqrt(smoothstep(0.42, 0.7, tower)) * smoothstep(0.42, 0.56, tower) * 0.22;
-	float head = sqrt(smoothstep(0.46, 0.72, textureLod(cloud_noise, flank * 0.2 + drift + 0.4, 0.0).r));
+	float head = sqrt(smoothstep(0.46, 0.72, textureLod(cloud_noise, round_about * 0.2 + drift + 0.4, 0.0).r));
 	// A head only rises out of a bank, or it stands alone as a column.
 	float top = bank * (1.0 + head * 0.9) * cumulus;
 	// Below a few degrees a heap would be a stray puff, cut out and pasted on.
 	if (top < 0.07 || dir.y > top + 0.12) {
 		return vec4(0.0);
 	}
+	// Round billows, two sizes, as wide as they are tall. The whole turns of the tile around
+	// the circle (9, 27) close it with no seam.
+	float turn = atan(dir.z, dir.x) / 6.2831853 + drift.x;
+	vec2 puff_uv = vec2(turn * 9.0, dir.y * 1.43);
+	float big = textureLod(cloud_noise, puff_uv, 0.0).r - 0.5;
+	float small = textureLod(cloud_noise, puff_uv * 3.0 + vec2(0.31, 0.77), 0.0).r - 0.5;
 	float edge = top + big * (0.15 + head * 0.08) + small * 0.07;
 	// The crown is crisp where it is lit and frays on the far side, like a brush running dry.
 	float fray = 0.022 + 0.05 * smoothstep(-0.05, 0.2, -small - big * 0.5);
