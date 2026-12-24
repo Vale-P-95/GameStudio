@@ -32,6 +32,9 @@ uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
 // Tall heaps of cloud standing on the horizon, as in the concepts (0 none). Only by day.
 uniform float cumulus : hint_range(0.0, 1.0) = 0.8;
+// One towering cloud at a bearing of the land, as a concept paints it behind its landmark:
+// xy the bearing on the ground (x, z), z how high it climbs (dir.y), w its half width (radians).
+uniform vec4 great_cloud = vec4(0.0);
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float star_density : hint_range(0.0, 0.1) = 0.032;
@@ -66,6 +69,62 @@ vec3 stars(vec3 dir, float t) {
 
 // The heaps on the horizon. rgb = their colour, a = how much they cover. Sampled on a circle,
 // so the bank closes on itself with no seam.
+// The billows of the great cloud, back to front: x along the bearing (in half widths), y the
+// climb (in heights), z the radius (in heights).
+const int GREAT_BILLOWS = 14;
+const vec3 GREAT_SHAPE[GREAT_BILLOWS] = {
+	vec3(1.05, 0.12, 0.17), vec3(-1.05, 0.14, 0.16), vec3(0.78, 0.22, 0.22),
+	vec3(0.42, 0.62, 0.24), vec3(0.12, 0.82, 0.21), vec3(-0.08, 0.66, 0.24),
+	vec3(-0.66, 0.42, 0.22), vec3(-0.80, 0.24, 0.20), vec3(0.50, 0.34, 0.28),
+	vec3(0.16, 0.50, 0.29), vec3(-0.38, 0.34, 0.27), vec3(0.72, 0.16, 0.17),
+	vec3(-0.08, 0.20, 0.30), vec3(0.34, 0.15, 0.24)
+};
+
+// Built from round billows instead of noise alone, so it keeps the solid, climbing shape
+// of a painted cumulus; the noise only roughens their rims.
+vec4 great_heap(vec3 dir, vec3 sun_dir, float t) {
+	vec2 round_about = normalize(dir.xz + vec2(1e-5));
+	vec2 centre = normalize(great_cloud.xy);
+	// Signed angle from the centre of the cloud, positive to the right of who looks at it.
+	float off = atan(centre.x * round_about.y - centre.y * round_about.x, dot(centre, round_about));
+	float high = great_cloud.z;
+	vec2 p = vec2(off / great_cloud.w, dir.y / high);
+	if (abs(p.x) > 1.5 || p.y > 1.2 || dir.y < -0.01) {
+		return vec4(0.0);
+	}
+	// From here both axes are in heights, so the billows stay round.
+	p.x *= great_cloud.w / high;
+	vec2 uv = vec2(off * 1.9, dir.y * 1.9) + vec2(t * cloud_speed * 0.1);
+	float rough = textureLod(cloud_noise, uv, 0.0).r - 0.5;
+	float fine = textureLod(cloud_noise, uv * 3.3 + vec2(0.37, 0.11), 0.0).r - 0.5;
+	vec2 q = p + vec2(rough * 0.1, fine * 0.045);
+	float side = dot(vec2(-centre.y, centre.x), sun_dir.xz) < 0.0 ? -1.0 : 1.0;
+	vec2 light_from = normalize(vec2(side * 0.7, 0.75));
+	float lit = 0.0;
+	float body = 0.0;
+	for (int i = 0; i < GREAT_BILLOWS; i++) {
+		vec2 from = q - vec2(GREAT_SHAPE[i].x * great_cloud.w / high, GREAT_SHAPE[i].y);
+		float r = GREAT_SHAPE[i].z;
+		float away = length(from);
+		float depth = r - away + rough * 0.06 + fine * 0.025;
+		float cover = smoothstep(-0.012, 0.012, depth);
+		if (cover <= 0.0) {
+			continue;
+		}
+		// A lit crown on the sun's side of every billow, a cool belly under it.
+		float turn = dot(from / max(r, 0.001), light_from);
+		float own = smoothstep(0.12, 0.42, turn + fine * 0.35 + rough * 0.4 + (p.y - 0.55) * 0.8);
+		// The rim of a billow in front melts into the one behind where both are in shade.
+		float over = cover * max(smoothstep(0.0, 0.09, depth), max(own, 1.0 - body));
+		lit = mix(lit, own, over);
+		body = max(body, cover);
+	}
+	vec3 shade = mix(cloud_shade_color, sky_horizon_color, 0.15 + 0.35 * (1.0 - clamp(p.y * 2.0, 0.0, 1.0)));
+	vec3 colour = mix(shade, cloud_light_color, lit);
+	colour = mix(sky_horizon_color, colour, smoothstep(0.0, 0.09, dir.y));
+	return vec4(colour, body * 0.96);
+}
+
 vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	vec2 round_about = normalize(dir.xz + vec2(1e-5));
 	vec2 drift = vec2(t * cloud_speed * 0.15);
@@ -146,9 +205,14 @@ void sky() {
 		col = mix(col, cloud, d * cloud_opacity * fade);
 		float day = 1.0 - night_amount;
 		if (cumulus > 0.0 && day > 0.0) {
+			// An overcast sky swallows them all. The great one stands behind the bank.
+			float clear = day * (1.0 - smoothstep(0.6, 0.85, cloud_coverage));
+			if (great_cloud.z > 0.0) {
+				vec4 great = great_heap(dir, sun_dir, t);
+				col = mix(col, great.rgb, great.a * clear);
+			}
 			vec4 bank = heaps(dir, sun_dir, t);
-			// An overcast sky swallows them.
-			col = mix(col, bank.rgb, bank.a * day * (1.0 - smoothstep(0.6, 0.85, cloud_coverage)));
+			col = mix(col, bank.rgb, bank.a * clear);
 		}
 	}
 	if (LIGHT0_ENABLED && dir.y > -0.02) {

@@ -53,6 +53,8 @@ var _clouds: CloudShadows
 var _shadow_clouds := 0.0
 ## How much darker than usual those shadows are, and they keep it under a low sun.
 var _shadow_weight := 1.0
+## The land's one towering cloud (`great_cloud` of its day cycle): bearing x, z, height, width.
+var _great_cloud := Vector4.ZERO
 ## Glow of the fog toward the sun, when the day cycle asks for one.
 var _sun_scatter := -1.0
 var _rain: RainWeather
@@ -240,6 +242,8 @@ func _load() -> bool:
 	# A pale land (Hollow Plains) asks for less opening up than a forest.
 	_shadow_clouds = float(cycle.get("cloud_shadow_bias", 0.0))
 	_shadow_weight = float(cycle.get("cloud_shadow_weight", 1.0))
+	var great: Array = cycle.get("great_cloud", [0.0, 0.0, 0.0, 0.0])
+	_great_cloud = Vector4(great[0], great[1], great[2], great[3])
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
 	noon_elevation = float(cycle.get("noon_elevation", noon_elevation))
 	sun_turn = float(cycle.get("sun_turn", sun_turn))
@@ -302,6 +306,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 			preset[key] = (values[key] as Color).to_html(false)
 	StorybookAtmosphere.apply_sky(env.sky, preset)
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
+	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("great_cloud", _great_cloud)
 
 
 ## Thin volumetric haze that the sun lights: trees and walls cut shafts out of it.
