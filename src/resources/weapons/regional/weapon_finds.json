@@ -69,14 +69,14 @@
 				{"id": "find_vales_shell_sling", "weapon": "vales_shell_sling", "x": 28, "z": 46, "yaw": 0, "set": "bag"}
 			],
 			"chests": [
-				{"id": "chest_red_bridge", "weapon": "vales_longbow", "coins": 20, "x": -15.1, "z": 100.5, "yaw": 0},
+				{"id": "chest_red_bridge", "weapon": "vales_longbow", "coins": 20, "x": -15.2, "z": 100.5, "yaw": 90},
 				{"id": "chest_vale_road", "weapon": "vales_strap_sling", "coins": 20, "x": -44.3, "z": 245, "yaw": 0},
 				{"id": "chest_poisoned_pass", "weapon": "vales_cleaver", "coins": 0, "x": -34, "z": -114, "yaw": 0}
 			],
 			"shop": {
 				"id": "shop_vales",
 				"x": 12,
-				"z": 9,
+				"z": 10.2,
 				"yaw": -90,
 				"keeper": "dyer",
 				"goods": [
@@ -110,7 +110,7 @@
 			],
 			"chests": [
 				{"id": "chest_snowbank", "weapon": "floe_longbow", "coins": 20, "x": 56, "z": -114, "yaw": 0},
-				{"id": "chest_scrivenhold_road", "weapon": "floe_staff_sling", "coins": 20, "x": -88, "z": -230, "yaw": 0},
+				{"id": "chest_scrivenhold_road", "weapon": "floe_staff_sling", "coins": 20, "x": -89, "z": -229, "yaw": 0},
 				{"id": "chest_wolfs_door", "weapon": "floe_reed_knife", "coins": 0, "x": -40, "z": -162, "yaw": 0},
 				{"id": "chest_ice_cave", "weapon": "floe_wrecker_pick", "coins": 0, "x": 27, "z": -6, "yaw": 0}
 			],

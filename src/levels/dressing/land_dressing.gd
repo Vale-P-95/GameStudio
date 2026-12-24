@@ -731,7 +731,8 @@ func _add_trunks(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dic
 			shape.basis = at.basis.orthonormalized()
 			shape.position = at.origin + at.basis.y * radius * 0.74
 		else:
-			var tall := float(spec.get("trunk_height", TRUNK_HEIGHT / size)) * size
+			# The cylinder starts a metre under the ground: a low stump still stands out of it.
+			var tall := float(spec.get("trunk_height", TRUNK_HEIGHT / size)) * size + 1.0
 			shape.shape = _trunk_shape(snappedf(radius * size, TRUNK_STEP), snappedf(tall, 0.1))
 			shape.position = at.origin + Vector3.UP * (tall * 0.5 - 1.0)
 		body.add_child(shape)
