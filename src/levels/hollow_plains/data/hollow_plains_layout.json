@@ -22785,7 +22785,7 @@
   },
   "stream_trail": {
    "kind": "tracking",
-   "length_m": 463,
+   "length_m": 469,
    "pts": [
     [
      215,
@@ -22808,12 +22808,24 @@
      -38.1
     ],
     [
-     210.3,
-     -27.2
+     213.6,
+     -31.5
     ],
     [
-     208.4,
-     -14.1
+     218.0,
+     -25.0
+    ],
+    [
+     218.6,
+     -18.5
+    ],
+    [
+     215.0,
+     -12.0
+    ],
+    [
+     208.6,
+     -9.0
     ],
     [
      206.2,
@@ -27723,7 +27735,7 @@
   {"k": "shrine", "x": 160, "z": -10, "yaw": 0, "zone": "east_road"},
   {"k": "signpost", "x": 145, "z": 6, "yaw": 280, "zone": "east_road"},
   {"k": "rubble", "x": 290, "z": -136, "yaw": 0, "zone": "open_arena", "s": 1.4},
-  {"k": "plank_bridge", "x": 207, "z": -18.3, "yaw": 17, "zone": "dry_stream"},
+  {"k": "plank_bridge", "x": 207, "z": -18.3, "yaw": 17, "up": 1.2, "zone": "dry_stream"},
   {"k": "boulder", "x": 186.56, "z": -394.05, "yaw": 326.4, "zone": "dry_stream", "s": 1.0},
   {"k": "boulder", "x": 187.51, "z": -438.97, "yaw": 59.3, "zone": "dry_stream", "s": 0.59},
   {"k": "boulder", "x": 203.75, "z": -380.09, "yaw": 187.8, "zone": "dry_stream", "s": 0.61},
