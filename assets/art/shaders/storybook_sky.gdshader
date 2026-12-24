@@ -31,7 +31,9 @@ uniform float brush_strength : hint_range(0.0, 1.0) = 0.6;
 uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
 // Tall heaps of cloud standing on the horizon, as in the concepts (0 none). Only by day.
-uniform float cumulus : hint_range(0.0, 1.0) = 0.8;
+uniform float cumulus : hint_range(0.0, 1.3) = 0.8;
+// Where in the noise a land reads its clouds: two lands never stand under the same sky.
+uniform vec2 cloud_place = vec2(0.0);
 // One towering cloud at a bearing of the land, as a concept paints it behind its landmark:
 // xy the bearing on the ground (x, z), z how high it climbs (dir.y), w its half width (radians).
 uniform vec4 great_cloud = vec4(0.0);
@@ -42,6 +44,7 @@ uniform float star_density : hint_range(0.0, 0.1) = 0.032;
 // `wind` is the direction on the ground. Minus: the pattern then travels downwind.
 float cloud_density(vec2 uv, vec2 wind, float t) {
 	vec2 drift = wind * cloud_speed * t;
+	uv += cloud_place;
 	float a = texture(cloud_noise, uv - drift).r;
 	float b = texture(cloud_noise, uv * 2.3 - drift * 1.7 + vec2(0.37, 0.11)).r;
 	// A stroke: noise stretched along the wind, so edges drag like a loaded brush.
@@ -127,7 +130,7 @@ vec4 great_heap(vec3 dir, vec3 sun_dir, float t) {
 
 vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	vec2 round_about = normalize(dir.xz + vec2(1e-5));
-	vec2 drift = vec2(t * cloud_speed * 0.15);
+	vec2 drift = vec2(t * cloud_speed * 0.15) + cloud_place;
 	// Where a tower stands and how high it climbs.
 	float tower = textureLod(cloud_noise, round_about * 0.27 + drift, 0.0).r;
 	// Broad domes, never a thin column: the square root fattens the flanks of each heap.
