@@ -2,24 +2,29 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://croltx4vp88qn"
-valid=false
+uid="uid://bqt3ueam2663q"
+path.bptc="res://.godot/imported/surface_bronze_verderame_albedo.jpg-2f47bfeafb0f2864aa0e76834579cdb0.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
-source_file="res://src/levels/hollow_plains/data/hollow_plains_tint.png"
+source_file="res://assets/art/environments/materials/machines/surface_bronze_verderame_albedo.jpg"
+dest_files=["res://.godot/imported/surface_bronze_verderame_albedo.jpg-2f47bfeafb0f2864aa0e76834579cdb0.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
