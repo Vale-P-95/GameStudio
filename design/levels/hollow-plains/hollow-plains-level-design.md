@@ -323,3 +323,5 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.
 2. P0 pronti: pozzi, carri, alberi di spine, staccionate semplici.
 3. P1 dopo il blockout approvato; P2 in rifinitura. Nessuna nuova base Hunyuan per ora (decisione di Valerio del 22 dicembre).
+
+**Dettagli delle tavole approvate (24/12).** `data/zones/dettagli.json`: girasoli secchi, achillea, fichi d'India, pali con edera, paglia, argano da corda, mantice, tavolo abbandonato, pere al posto delle arance su quattro alberi e il carro a vela su 36 m di piano a sud-ovest del borgo (`machines`, costruito da `hollow_plains_world.gd`). Negozi, muri e angoli sono nei kit di botteghe, granai e porta. Il sentiero `evening_return` ora gira attorno alla parete della gola.
