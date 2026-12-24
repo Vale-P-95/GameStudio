@@ -154,8 +154,12 @@ func _walked_through() -> Dictionary[String, bool]:
 		if String(info.get("collide", "")) != "none":
 			continue
 		out[kind] = true
-		out[String(info.get("kit", kind))] = true
-		out[String((info.get("tree", {}) as Dictionary).get("model", kind)).get_file()] = true
+		out[str(info.get("kit", kind))] = true
+		var tree: Variant = info.get("tree")
+		if tree is Dictionary:
+			var models: Variant = tree.get("model", kind)
+			for model: String in models if models is Array else [models]:
+				out[model.get_file()] = true
 	return out
 
 
