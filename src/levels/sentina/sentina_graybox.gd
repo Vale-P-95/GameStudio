@@ -38,6 +38,8 @@ const WET_BELOW := 0.5
 const TREAD := 0.5
 ## Frame height and width of the doorway model (m).
 const DOOR := Vector2(4.0, 3.4)
+## Where the furnishings of each zone are listed.
+const DRESSING := "res://src/levels/sentina/data/dressing/"
 ## Furnishings that give light: position in the model, energy and reach.
 const LAMPS := {
 	"wall_lantern": [Vector3(0.0, -0.2, 0.6), 1.5, 7.5],
@@ -104,8 +106,7 @@ func _ready() -> void:
 		_build_prop(prop["kind"], _vec(prop["at"]))
 	for placed: Dictionary in layout.data["models"]:
 		_build_model(placed)
-	for item: Array in layout.data["dressing"]:
-		_build_dressing(item)
+	_build_dressings()
 	_build_boat()
 	_build_wheel()
 	_build_floats()
@@ -374,21 +375,36 @@ func _build_doorway(link: Dictionary) -> void:
 	add_child(frame)
 
 
+## The furnishings of each zone: every file of DRESSING holds "dressing" as [model, x, y, z, turn],
+## "solids" as the box to bump into by model, and "lamps" as [x, y, z, energy, reach] by model.
+func _build_dressings() -> void:
+	for file in DirAccess.get_files_at(DRESSING):
+		if not file.ends_with(".json"):
+			continue
+		var zone: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DRESSING + file))
+		var lamps := LAMPS.duplicate()
+		for piece: String in zone["lamps"]:
+			var lamp: Array = zone["lamps"][piece]
+			lamps[piece] = [_vec(lamp.slice(0, 3)), lamp[3], lamp[4]]
+		for item: Array in zone["dressing"]:
+			_build_dressing(item, zone["solids"], lamps)
+
+
 ## One furnishing: [model, x, y, z, turn], with the box to bump into and the light of its kind.
-func _build_dressing(item: Array) -> void:
+func _build_dressing(item: Array, boxes: Dictionary, lamps: Dictionary) -> void:
 	var piece: String = item[0]
 	var solids: Array = []
-	if layout.data["dressing_solids"].has(piece):
-		solids.append(layout.data["dressing_solids"][piece])
+	if boxes.has(piece):
+		solids.append(boxes[piece])
 	_build_model({"model": piece, "at": item.slice(1, 4), "turn": item[4], "solids": solids})
-	if not LAMPS.has(piece):
+	if not lamps.has(piece):
 		return
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1.0, 0.72, 0.42)
-	lamp.light_energy = LAMPS[piece][1]
-	lamp.omni_range = LAMPS[piece][2]
+	lamp.light_energy = lamps[piece][1]
+	lamp.omni_range = lamps[piece][2]
 	var turned := Basis(Vector3.UP, deg_to_rad(item[4]))
-	lamp.position = _vec(item.slice(1, 4)) + turned * (LAMPS[piece][0] as Vector3)
+	lamp.position = _vec(item.slice(1, 4)) + turned * (lamps[piece][0] as Vector3)
 	add_child(lamp)
 
 
